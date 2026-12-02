@@ -9,4 +9,4 @@
 
 ## Connectivity check
 
-Created through the GitHub connector on 2026-12-03 (JST); read-back and update verification pending.
+Created through the GitHub connector on 2026-12-03 (JST). Initial read-back succeeded. This revision tests subsequent update and read-back.
