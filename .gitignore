@@ -1,0 +1,22 @@
+# Lean / Lake build products
+.lake/
+**/.lake/
+build/
+**/build/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.trace
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets and logs
+.env
+.env.*
+*.log
+__pycache__/
