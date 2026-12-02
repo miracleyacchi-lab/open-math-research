@@ -1,0 +1,75 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/lean-check.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.lean'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/lean-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check pinned versions and active module coverage
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          assert Path("lean-toolchain").read_text().strip() == "leanprover/lean4:v4.33.1"
+          packages = {p["name"]: p for p in json.loads(Path("lake-manifest.json").read_text())["packages"]}
+          assert packages["formal_conjectures"]["rev"] == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          assert packages["mathlib"]["rev"] == "0df444a360eaa60ab8c11dca51a86af692955474"
+          active = sorted(Path("ResearchVerification").rglob("*.lean"))
+          assert active, "No active Lean verification modules"
+          imports = {line.strip().split()[1] for line in Path("ResearchVerification.lean").read_text().splitlines()
+                     if line.strip().startswith("import ")}
+          for file in active:
+              module = ".".join(file.with_suffix("").parts)
+              assert module in imports, f"Missing active root import: {module}"
+              print("ACTIVE_MODULE", module)
+          PY
+      - name: Build, recheck kernel environment, and audit axioms
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          build: "true"
+          build-args: "--wfail"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "true"
+          leanchecker: "true"
+          axiom-audit: "true"
+          axiom-audit-root: "ResearchVerification"
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+      - name: Report verified commit
+        run: |
+          echo "Verified commit: ${GITHUB_SHA}"
+          echo "Only active modules in ResearchVerification are covered."
