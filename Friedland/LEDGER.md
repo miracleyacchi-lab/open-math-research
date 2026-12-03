@@ -410,3 +410,9 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 - p|R,c=tR/pなら全体の完全充足式と共通因子minor積による全射。特に全偶数a>=4で grank_C(a,3a,(2a-1)(3a-4)/2)=a(3a-4)。Gale normal次元2。F055独立/F056,F057均等群menuは全軸で不可（証明参照）。他の既存証明との重複・文献新規性は未確認。
 - 実検算: 22106整数routing、14元局所Jacobian（GF101/1009）、6独立列消去。共通因子の4x12x28 (r32) と5x6x18 (r20) 両素数で全block・元全Jacobian全域。6x18x77 (r84) GF101 全7block 1188、第二素数は時間切れ、全密行列未実施。最初独立消去のiterator実装誤りを修正後再検証。local lean/lake exit127。完全原稿・再現コード・ログ・SHA256 manifestは会話ZIP。新Leanは補助6定理のみ、元全rank証明やofficial checkerは未受理。残: p非倍数、非整数余剰、一般lane割当、全域証明（4x9x22のm3,t11ではk+q>a-1）。
 
+
+## 2026-12-03 手動 — Plücker多重次数による一般余核の整除定理
+**M（一般数学証明）＋C（厳密検算）、Lean P、元予想 O。** [証明](Research/2026-12-03/plucker-divisibility/PROOF.md)、[検証](Research/2026-12-03/plucker-divisibility/AUDIT.md)、[Lean候補](Research/2026-12-03/plucker-divisibility/PluckerDivisibilityArithmetic.lean)。F058までの台帳を開始時に確認、別手法として研究した。
+- 任意正整数a,b,c,rのgeneric tangent rank ρ、δ=abc−ρに対し L=lcm(gcd(a,r),gcd(b,r),gcd(c,r)) | δ。原始Plücker多項式、ラベル置換・各因子スケール対称性、SLの中心と可換化を用いた証明。さらにr≥max(a,b,c),δ>0,p=ρ_r−ρ_(r−1)なら正整数α,β,γが a|rα+δ,b|rβ+δ,c|rγ+δ、α≤min(b+c−2,p−1)等、合計≤2pを満たす。必要条件であって一般非欠損性は未証明。
+- 任意group size n_hで実座標群余核U=Σmax(0,(a−n_h)_+(b−n_h)_+−(r−n_h))。U<Lなら全域。任意奇数5≤a≤b,r=(a−2)(b−2)+1,c=r/2、および任意4の倍数8≤a≤b,r=(a−2)(b−2),c=r/2で1送信点の実摂動によりUを1または2減らし整除性から全域。13×35×183;r364,U271,L91は合同式からδ91,182を排除。先行研究との重複可能性あり。
+- 118624算術形式中U<Lで86、次数条件で追加6の正U例、既知独立性を仮定した条件付き28043。40通常sample、26特殊証明書、26独立dense全階数、26保存係数replay。両素数1009/1013。完全ZIP SHA256 349999ed74ae8f8a28501b89341a915bea8528f1315bf8cfc0d0711d0c22a747。GitHubには要約版数学証明・実行記録・Lean原本、完全原稿/コード/実係数/ログは会話ZIP。local lake127、active CI・公式PR未変更。残: L=1やU≥Lの場合の全排除、幾何部分の形式化。
