@@ -7,10 +7,10 @@ Lean formal proofs and mathematical research ledgers
 
 | 区分 | 保存先 |
 |---|---|
-| Friedland 予想 | [研究台帳](Friedland/LEDGER.md) · [今回の原稿・Lean索引](Friedland/CHAT_ARCHIVE_20261203.md) · [Lean原本](Friedland/Lean/) |
-| Erdős 1052 | [研究台帳](Erdos1052/LEDGER.md) · [Lean原本](Erdos1052/Lean/) |
-| その他の問題 | [OtherProblems](OtherProblems/) |
+| Friedland 予想 | [研究台帳](Friedland/LEDGER.md) · [全回収資料の索引](Friedland/DEDUP_RESEARCH_INDEX_20261203.md) · [チャット原稿索引](Friedland/CHAT_ARCHIVE_20261203.md) · [Lean原本](Friedland/Lean/) |
+| Erdős 1052 | [研究台帳](Erdos1052/LEDGER.md) · [全回収資料の索引](Erdos1052/DEDUP_RESEARCH_INDEX_20261203.md) · [Lean原本](Erdos1052/Lean/) |
+| その他の問題 | [全回収資料の索引](OtherProblems/DEDUP_RESEARCH_INDEX_20261203.md) · [OtherProblems](OtherProblems/) |
 | 現在のLean検証対象 | [ResearchVerification](ResearchVerification/) · [検証状況](VERIFICATION.md) |
 | 移管記録 | [原本移管一覧](migration/20261203_archive/DIRECT_LEAN_IMPORT.md) · [移管状況と未回収資料](migration/20261203_archive/STATUS.md) |
 
-研究原稿・コード・ログ・証明書を問題別、日付別、テーマ別に保管する。歴史的なLean原本や候補は検証用モジュールと区別する。大規模な過去資料の一括移管は準備済みだが、リモート反映の完了とは区別する。
+研究原稿・コード・ログ・証明書を問題別、日付別、テーマ別に保管する。歴史的なLean原本や候補は検証用モジュールと区別する。回収した過去資料の一括移管は完了（[eb72d66](https://github.com/miracleyacchi-lab/open-math-research/commit/eb72d6688de4a98d711068be4af643e7687b3dca)）。完全重複0件を確認済み。旧パスの対応と復元手順は[重複排除移管概要](migration/20261203_archive/DEDUPLICATED_IMPORT.md)を参照する。新規Lean検証合格とは区別する。
