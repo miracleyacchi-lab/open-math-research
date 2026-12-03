@@ -66,6 +66,7 @@ jobs:
           use-mathlib-cache: "true"
           use-github-cache: "true"
           leanchecker: "true"
+          leanchecker-args: "ResearchVerification"
           axiom-audit: "true"
           axiom-audit-root: "ResearchVerification"
           axiom-audit-allow: "propext,Classical.choice,Quot.sound"
