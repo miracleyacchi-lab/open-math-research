@@ -1,0 +1,21 @@
+GF1009, NumPy integer modular RREF. Columns: a,t,k, independent rank-one dummy count, rank of square pt coefficient matrix, attempt.
+3 2 1 3 6 1
+3 5 1 9 30 1
+4 3 2 7 15 1
+4 11 1 32 132 1
+5 4 3 13 28 1
+5 7 2 26 63 1
+6 5 4 21 45 1
+7 9 5 49 126 1
+4 17 2 49 323 1
+8 8 6 50 112 1
+Seed attempt 1 rejected before rank test; attempt 2 rank396/396.
+Extended actual 4x20x11, R56, rank880/880.
+Independent scalar reconstruction and row elimination:
+seed rank396 shape (396,576)
+extended rank880 shape (880,1960)
+SymPy family identity abc-R(a+b+c-2)=0; gap 2+11n.
+Local lean/lake: command not found, exit127 each.
+Code, actual coefficients, raw logs, full proof and SHA256 in conversation ZIP.
+F059 CoupledMarkBudget run47031025297 job143995671218 completed success, pinned/coverage, build/recheck/audit, report verified commit each success; only three arithmetic lemmas verified, not F059 geometry.
+F060 active module commit 2d1c310703d6faa492f2066d09e8676425078951; CI status separate. Original problem open.
