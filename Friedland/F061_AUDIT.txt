@@ -27,3 +27,5 @@ audit.log SHA256 833b73f7141e261bcd9e54bdf60f075aef7472241a25826f134a9a99188bf78
 seed.py SHA256 b51d824303109e298088063c9c22f7e6e72aa9cdb6cc247bef721cd9dab71fa9
 seed.log SHA256 3a71feca475a7eb85797bbef7fee3c4fa6c808928c46675199619a692dd0cd1f
 seed.json SHA256 2fc4e75ed36c2b0cf9708a24f5ac330d58c155cfc74b7ad17b602dca846a6c08
+
+Additional general rank formula audit: 240 cases (a=1,2,3,4,5,7; u,t in (2,3),(3,4),(4,5),(5,7); includes p=0,q=0, low counts, large counts and middle cases), one retry of random finite-field coefficients, 16 independent transpose checks. All matched exact formula. See local general_audit.py/log.
