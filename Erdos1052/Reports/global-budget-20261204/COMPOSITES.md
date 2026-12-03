@@ -1,0 +1,16 @@
+# A 7/3 exponent on all composite indices apart from prime squares
+
+The independently developed [near-quadratic first-layer theorem](../near-quadratic-20261204/README.md), proof commit cef056f9da76f624113897b6e4fa2ed816adf309, appeared on main during this work. In odd-$e$ H2, for every fixed $\eta>0$ it gives $M_{2,q}>q^{2-\eta}$ for all sufficiently large exceptional prime divisors $q\mid s$, uniformly in the forest. It uses an actual minimum-charge root, the [fixed-logarithm estimate](../paired-adic-growth-20261204/GAUDRON.md), and the $p$-adic Subspace Theorem for the resulting primitive pair of multipliers. This first-layer theorem is credited to that report. Here we combine it with the previously proved two-base bounds.
+
+Put $R=\omega(s)\ge2$. For every fixed $0<\eta<1/3$ there is a positive constant $c_\eta$, independent of $s,R$ and the forest, such that
+$$
+ M_2\ge c_\eta s^{2-\eta+(R-1)(1/3-\eta)}.
+$$
+
+**Pure layers.** For $q^m\parallel s$, $m\ge2$, the product of its pure layers exceeds $q^{2m}$ by [the repeated-layer theorem, M3](../mixed-sign-pairs-20261204/README.md). For $m=1$ the lower bound $q^{2-\eta}$ holds for all sufficiently large primes by the new parallel theorem and the existing nonexceptional bound. At each of the finitely many exceptions the trivial lower bound 1 loses at most $q^{2-\eta}$, and each small prime base is counted at most once. This also covers the factor $7/9$ at $q=3$, where $v_3(s)\le1$. Hence the product over all pure layers is at least a fixed positive multiple of $s^{2-\eta}$.
+
+**Two-base layers.** Write $A_i=q_i^{v_{q_i}(s)}$. For every unordered pair $i<j$ use the single packet with index $d=A_iA_j$. Each such packet has $M_{2,d}>(4/25)d^{1/3}$ by [the two-base root lemma](../paired-adic-growth-20261204/ALL_PAIRS.md). When $d>(25/4)^{1/\eta}$ this exceeds $d^{1/3-\eta}$. The product of losses at smaller $d$ is bounded by a constant depending only on $\eta$, since the indices are distinct integers and each local product is at least one. Different pairs and pure powers have disjoint packets and disjoint ordinary children. Finally $\prod_{i<j}A_iA_j=s^{R-1}$. Multiplication proves the stated inequality without an $R$-dependent constant.
+
+In particular for every $\varepsilon>0$ all sufficiently large $s$ with $R\ge2$ satisfy $M_2>s^{7/3-\varepsilon}$; take small enough $\eta$ and absorb the fixed prefactor. If $s=q^m$ with $m\ge3$, the inherited pure-layer exponent $m(m+1)/2+\lfloor m/2\rfloor^2\ge7m/3$ gives the same conclusion. Thus the lower limit of $\log M_2/\log s$ over all composite $s$ except prime squares is at least $7/3$. For prime squares the separate [square estimate](SQUARE_RATE.md) grows beyond every constant multiple of $s^2$ without proving exponent $7/3$.
+
+If $s=qr$ with distinct primes and at least one in the two exceptional classes, the [mixed-pair theorem](../mixed-sign-pairs-20261204/README.md) supplies $M_{2,qr}>2qr$. Together with the two pure-layer bounds this gives $M_2\gg_\eta s^{3-\eta}$. When neither prime is exceptional, $M_2/s^{7/3}\to\infty$ along such semiprimes: for the larger unbounded prime the local ratio $M_{2,q}/q^2\to\infty$, the other ratio is bounded below (including $q=3$), and $M_{2,qr}>(4/25)s^{1/3}$. These lower bounds do not exclude a single exponent for which the actual child product is sufficiently large.
