@@ -15,3 +15,4 @@ import ResearchVerification.Erdos1052.InternalAnchor
 import ResearchVerification.Friedland.MixedMarkRouting
 import ResearchVerification.Friedland.CoupledMarkBudget
 import ResearchVerification.Friedland.MarkedColumnGrowth
+import ResearchVerification.Friedland.BalancedFourierCycle
