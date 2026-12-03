@@ -35,7 +35,7 @@ theorem complementWeight {ι : Type*} [Fintype ι]
   rw [← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro i _
-  cases h : mark i <;> simp [h]
+  cases mark i <;> simp
 
 /-- Exact dimension budget for the new four-row perfect family. -/
 theorem fourRowPerfect (k : ℤ) :

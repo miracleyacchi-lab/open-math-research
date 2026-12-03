@@ -6,7 +6,7 @@ namespace Erdos1052FrontierGap
 
 -- Algebraic core; the forest-to-numerator bridge is in the written proof.
 theorem weighted_gap_cross {r b z g : ℚ}
-    (hr : 0 < r) (hb : 0 < b) (hb2 : b < 2*r)
+    (hr : 0 < r) (_hb : 0 < b) (hb2 : b < 2*r)
     (hz : 0 < z) (hg : 0 < g) (hgb : g ≤ b)
     (hnum : g ≤ (2*r-b)*z-b) :
     (2*r-b)*g*(z+1) ≤ 4*r*((2*r-b)*z-b) := by
@@ -37,7 +37,7 @@ theorem weighted_gap {r b z g : ℚ}
     (2*r-b)*g/(4*r^2) ≤ 2*z/(z+1)-b/r := by
   have hz1 : 0 < z+1 := by linarith
   have he : 2*z/(z+1)-b/r = ((2*r-b)*z-b)/(r*(z+1)) := by
-    field_simp [ne_of_gt hr, ne_of_gt hz1] <;> ring
+    field_simp [ne_of_gt hr, ne_of_gt hz1]; ring
   rw [he]
   apply (div_le_div_iff₀ (by positivity : 0 < 4*r^2)
     (by positivity : 0 < r*(z+1))).2

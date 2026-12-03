@@ -393,3 +393,12 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 - 任意の幅partitionで局所R_i≤r,Σp_i≤rなら全域。特に r/c=p/t, p=am≤b,t|cと上記条件で期待ランク達成。非完全充足型(4,14,20;r32)も成立。全k≥1でgrank(4,10k+8,15k+10)=24k+16、F055独立標識の幅partitionは3軸全てで不可能。全m≥2,k≥2でa=2m+2,b=m((2m+1)k−2),c=(2m+1)((m+1)k−2),r=am((m+1)k−2)も成立。既存研究・文献との重複は否定しない。
 - 検証: 5050 packing,83285 routing,5205 perfect中1403適用・97は独立幅menu全軸不可（新規解決数でない）。最終12個の元局所Jacobian(GF101/1009)全域、独立56 limit rows・6元局所全域。元全体(4,14,20) rank1120,(4,18,25) rank1800,(5,18,42) 6個630全域→gluing。失敗2回再試行、巨大例の時間切れ・構文修正あり。実行コード・literal係数・ログは会話ZIP。原稿SHA256 f2e24abd0e8635efdbef75b0940f57e492dc4847927c6853b372e005497cc399。
 - 新規Leanは二段階摂動・swap・整数budget・complement・4行族の5補題だけ。環境smokeや以前のCIを流用しない。原命題・全局所rank・gluingは未形式化。残課題：不均等群、両因子従属(p>b)、丸め損失、一般非block構成。旧repo提出・PR操作なし。
+
+
+## 29. 2026-12-03 F-057 — 両因子従属・不均一群・厳密な整数丸め
+**M（一般十分条件）＋C（厳密有限検算）、Lean P（補助定理のCI確認待ち）、元予想O。** [証明](F057_DEPENDENT_ROUNDED_TRANSFER.md)、[検証](F057_AUDIT.txt)、[Lean](../ResearchVerification/Friedland/DependentRoundedTransfer.lean)。元問題 Arxiv.0805.3777.isGenericRank_of_le_critical。
+- 任意の群サイズm_i、残余係数幅h_i、prep C_i=b-m_i-h_i、p=Σm_i≥t、R=ab−Σh_i。固定点なし置換piと転送d_ij、Σ_j d_ij≤C_i。各行jのh_j個laneに相異なる群のラベルを配分し各laneのΣm_i≥t−m_j、iの使用回数≤d_ij+(pi(i)=jならm_i、他は1)なら実接空間全域。第二因子は全て自由変数とする。個々のraw行で自群yとprepで商を作り、他群yの像を自由に選び、full-spark zでlane消去。非零minor積と二段階摂動で全行同時。**p>a,bも許容。** 任意の全パラメータの配分存在までは未証明。
+- F056全weight条件を保持し、b≥pだけ不要と証明。一般weighted構成のzは自由選択。新丸め定理：t=(k+1)m,1≤k≤a−1,p=am,s=a+b−2=(k+1)h+d,0≤d≤k,n=floor(ad/(k+1)); h≥m,kh≥a+m−2,b−m≥h+1_{n>0}なら **R=ab−floor(ps/t)** で全域。n行だけh+1。低行d、高行d−1の余剰、各高行追加k、自己辺禁止、単位容量の全cutを厳密に証明。固定full-spark zで成立。max-flowとlane配分の構成、非零minor積を使用。旧一様hのn点損失を解消。
+- 全v≥5で grank_C(7,3v−2,4v+4)=12v−8。v=35u+5の全u≥0で両軸従属が必要な今回の配置、旧独立/F056(p≤b) menuは全軸で不可、最大軸でrも割り切れない。既存他手法・文献との重複を否定しない。丸め例(7,8,8;r22)は既存有限例の別証明構成。
+- 検算: 16元局所J全域、126 limit rows（独立再検証全件）、3元J独立再検証、2回再試行。17303丸め参数、94725 cut、324実整数flow。元全体(7,6,22;r28)924、(6,10,21;r36)1260、(9,5,8;r18)360、(8,7,8;r22)448、共通因子で全行階数。初回global seed失敗、巨大cut sweep中断、縮小版完了。5205 perfect形式の旧menu3308→4155（+847、解決数ではない）。証明SHA256 310618e944450c7e3290c59497904322b6e0f5efede21e67e6e55b7c64dab90a、Lean候補 cb40f76f721457cf06237b44c2034eff23ab8d7a09aabd391d25f0e5dc05adda。会話ZIPに完全原稿・実行コード・係数・成功失敗ログ。local Lean/lake127。
+- F056 CI 47017559097 は --wfail の警告（GroupedTransfer simp引数、FrontierGapのbinderとtactic focus）で停止。意味を変えない警告修正のみ同時反映。新規Leanは任意線形写像のswap/transfer、span消去、全cut不等式・算術3件、全7補助定理。元命題・max-flow存在・全接空間構成は未形式化。CIは該当SHAで確認する。旧repo正式提出なし。残：任意不均等群への配分存在、一般全域証明、正式Lean。
