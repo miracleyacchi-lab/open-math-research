@@ -1,0 +1,90 @@
+{
+  "families": [
+    {
+      "extensions": [
+        {
+          "a": 2514,
+          "all_exponent_filters": true,
+          "all_labels_coprime_to_10": false,
+          "j": 1,
+          "labels_divisible_by_5": 209,
+          "new_labels": 838
+        },
+        {
+          "a": 7542,
+          "all_exponent_filters": true,
+          "all_labels_coprime_to_10": false,
+          "j": 2,
+          "labels_divisible_by_5": 628,
+          "new_labels": 2514
+        },
+        {
+          "a": 22626,
+          "all_exponent_filters": true,
+          "all_labels_coprime_to_10": false,
+          "j": 3,
+          "labels_divisible_by_5": 1885,
+          "new_labels": 7542
+        }
+      ],
+      "seed": {
+        "H2": 585,
+        "H5": 253,
+        "N2": 297,
+        "N5": 130,
+        "T2": 108,
+        "T5": 33,
+        "X": 109,
+        "Y": 253,
+        "a": 838,
+        "all_exponent_filters": true,
+        "e": 142,
+        "source5_valuation": 1
+      }
+    },
+    {
+      "extensions": [
+        {
+          "a": 2520,
+          "all_exponent_filters": false,
+          "all_labels_coprime_to_10": true,
+          "j": 1,
+          "labels_divisible_by_5": 0,
+          "new_labels": 840
+        },
+        {
+          "a": 7560,
+          "all_exponent_filters": false,
+          "all_labels_coprime_to_10": true,
+          "j": 2,
+          "labels_divisible_by_5": 0,
+          "new_labels": 2520
+        },
+        {
+          "a": 22680,
+          "all_exponent_filters": false,
+          "all_labels_coprime_to_10": true,
+          "j": 3,
+          "labels_divisible_by_5": 0,
+          "new_labels": 7560
+        }
+      ],
+      "seed": {
+        "H2": 587,
+        "H5": 253,
+        "N2": 299,
+        "N5": 130,
+        "T2": 109,
+        "T5": 33,
+        "X": 109,
+        "Y": 253,
+        "a": 840,
+        "all_exponent_filters": false,
+        "e": 142,
+        "source5_valuation": 0
+      }
+    }
+  ],
+  "scope": "First family retains formal exponent filters and bare balance but introduces 5-divisible composite labels. Second retains genuine local 2,5 valuations and distinct 5-free odd labels but fails the original dyadic filter. Neither is a genuine solution; no unconditional bound or counterexample to H2.",
+  "status": "RELAXED_IDENTITIES_ONLY_NOT_H2"
+}

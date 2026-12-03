@@ -1,0 +1,179 @@
+{
+  "forests": {
+    "compatible_binary_sources": [
+      {
+        "X": 1,
+        "Y": 2,
+        "a": 2,
+        "contains_three": false
+      },
+      {
+        "X": 1,
+        "Y": 2,
+        "a": 6,
+        "contains_three": false
+      },
+      {
+        "X": 2,
+        "Y": 4,
+        "a": 10,
+        "contains_three": true
+      },
+      {
+        "X": 3,
+        "Y": 6,
+        "a": 18,
+        "contains_three": true
+      },
+      {
+        "X": 4,
+        "Y": 9,
+        "a": 22,
+        "contains_three": false
+      }
+    ],
+    "counts": {
+      "actual_balances": 3,
+      "pure_ratio_below_two": 4,
+      "quotients_factored": 35,
+      "valid_supply_forests": 9
+    },
+    "pure_controls": [
+      {
+        "M": 1,
+        "q": 3,
+        "vertices": [
+          3
+        ]
+      },
+      {
+        "M": 1,
+        "q": 5,
+        "vertices": [
+          3,
+          11
+        ]
+      },
+      {
+        "M": 1,
+        "q": 7,
+        "vertices": [
+          3,
+          11,
+          43
+        ]
+      },
+      {
+        "M": 2,
+        "q": 3,
+        "vertices": [
+          7,
+          13
+        ]
+      }
+    ]
+  },
+  "normalized": {
+    "even_prime_power_forced_leaf_gap": 360,
+    "mobius_and_interval": 1005,
+    "odd_exponent_packet_cases": 106,
+    "odd_nonsquarefree_negative_gap": 6,
+    "odd_squarefree_negative_gap": 76,
+    "odd_squarefree_positive_gap": 24,
+    "positive_tight_interval": 495
+  },
+  "periods": {
+    "constants": [
+      {
+        "D": 6,
+        "b": 2,
+        "ell": 7,
+        "r": 3,
+        "v": 1
+      },
+      {
+        "D": 4,
+        "b": 4,
+        "ell": 3,
+        "r": 5,
+        "v": 2
+      },
+      {
+        "D": 4,
+        "b": 8,
+        "ell": 5,
+        "r": 3,
+        "v": 3
+      },
+      {
+        "D": 16,
+        "b": 16,
+        "ell": 3,
+        "r": 17,
+        "v": 4
+      },
+      {
+        "D": 96,
+        "b": 32,
+        "ell": 97,
+        "r": 3,
+        "v": 5
+      },
+      {
+        "D": 4,
+        "b": 64,
+        "ell": 3,
+        "r": 5,
+        "v": 6
+      },
+      {
+        "D": 4,
+        "b": 128,
+        "ell": 5,
+        "r": 3,
+        "v": 7
+      },
+      {
+        "D": 256,
+        "b": 256,
+        "ell": 3,
+        "r": 257,
+        "v": 8
+      },
+      {
+        "D": 28,
+        "b": 512,
+        "ell": 29,
+        "r": 3,
+        "v": 9
+      },
+      {
+        "D": 4,
+        "b": 1024,
+        "ell": 3,
+        "r": 5,
+        "v": 10
+      }
+    ],
+    "counts": {
+      "even_budget_controls": 5000,
+      "odd_e_budget_controls": 10000,
+      "periodic_composite_certificates": 4960
+    }
+  },
+  "pure_cap": {
+    "A": "45760/36771",
+    "B": "256/243",
+    "C": "64/63",
+    "V": "3072/3071",
+    "cap": "767725404160/576249850323",
+    "case_bounds": {
+      "no_103": "152/123",
+      "no_13": "128/111",
+      "no_487": "224/213",
+      "no_61": "28/27"
+    },
+    "gap": "607729604/576249850323"
+  },
+  "status": "PRIME_POWER_BUDGET_EXACT_CONTROLS_ACCEPTED"
+}

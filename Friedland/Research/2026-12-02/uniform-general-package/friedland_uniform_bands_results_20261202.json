@@ -1,0 +1,76 @@
+{
+  "kind": "exact_integer_regression_not_a_proof_of_infinite_claim",
+  "pairs_a_b_3_to_150": 11026,
+  "near_boundary_verified_widths": 347445,
+  "checked_last_plateau_lower_transition": 11026,
+  "third_band_a_eq_b_or_b_eq_a_plus_1_a_4_to_10000": 19994,
+  "gap_one_b_eq_a_plus_2_a_4_to_10000": 9997,
+  "zero_pad_obstruction_n_4_to_10000_count": 9997,
+  "zero_pad_examples": [
+    {
+      "n": 4,
+      "old": 7,
+      "new": 8,
+      "new_terms": 1,
+      "deficit": 2
+    },
+    {
+      "n": 5,
+      "old": 10,
+      "new": 11,
+      "new_terms": 1,
+      "deficit": 6
+    },
+    {
+      "n": 6,
+      "old": 14,
+      "new": 15,
+      "new_terms": 1,
+      "deficit": 11
+    },
+    {
+      "n": 7,
+      "old": 19,
+      "new": 20,
+      "new_terms": 1,
+      "deficit": 17
+    },
+    {
+      "n": 8,
+      "old": 24,
+      "new": 26,
+      "new_terms": 2,
+      "deficit": 10
+    },
+    {
+      "n": 9,
+      "old": 30,
+      "new": 32,
+      "new_terms": 2,
+      "deficit": 17
+    },
+    {
+      "n": 10,
+      "old": 36,
+      "new": 38,
+      "new_terms": 2,
+      "deficit": 26
+    },
+    {
+      "n": 11,
+      "old": 43,
+      "new": 46,
+      "new_terms": 3,
+      "deficit": 15
+    },
+    {
+      "n": 12,
+      "old": 51,
+      "new": 54,
+      "new_terms": 3,
+      "deficit": 24
+    }
+  ],
+  "explicit_q2_family": "(n,n+2,n^2-n-1) has rank ceiling n^2-2 and slack 2 for all n>=4",
+  "independent_GF3_4x6x11": "264x294, rank 264, right inverse all 69696 entries verified separately"
+}

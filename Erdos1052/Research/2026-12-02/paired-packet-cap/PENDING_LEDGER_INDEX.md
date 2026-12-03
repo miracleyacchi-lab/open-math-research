@@ -1,0 +1,28 @@
+# Pending non-destructive append, 2026-12-02 JST
+
+Fetch latest ledger and index before applying; use latest blob SHA; append only if marker absent. Initial ledger 712acf203d3d0911fb9752bed7880e770dab355e, initial index 9f2b67a992aa5ffe9f874c499fa78db58c0702fc. Prior packet-orbit report read back at 31c386109bce1b884c1abbe24bf8f8895a1ff82c, all 12 SHA256SUMS and archive SHA256 matched. Prior pure-tree SHA256SUMS matched. Current README commit cfbd10d3af40c900f4c95559fe0b95033c582cd6, readback blob e4a8698837577fd583c79a345f09f8a3db0100c8 matches. audit.py upload timed out, but readback blob 6e6df9df669bf05a419ab81e176d5715af80b675 matched. Other files not published. Ledger operation returned 429; do not assume ledger updated or retry repeatedly. Index not updated. Recover prior pending index entries for joint-parent packing, pure-tree, and packet-charge-orbit without overwriting concurrent additions. Original H2 open, K increment 0.
+
+## Proposed ledger append (if absent)
+
+<!-- packet-charge-orbit-20261202 -->
+## 2026-12-02 — Recovered previous packet charge-orbit report
+[Prior report](erdos1052-research/reports/packet_charge_orbit_20261202/README.md), commit 83c31f298df6f870e7032f4964f67ff7305e09c6, now readback blob 31c386109bce1b884c1abbe24bf8f8895a1ff82c. Prior 12 SHA256SUMS entries and archive SHA256 08e6a2d5b88d44accbd7b6873b66772ac266d940aa05c5b8989c1b94b68ae3d0 verified. For fixed b,q, bounded distinct charges or bounded mixed-packet count give effective v_q(u) caps. Prior 576 exact caps; P+(u)<=97 and <=4 distinct charges per chain imply e<10^2031. Pure nonbase 3-free e=4u,P+(u)<=97 class excluded; 38 primality nodes, 64 Pocklington witness checks. Not new results. Full raw code/log publication unconfirmed. Original H2 open.
+
+<!-- paired-packet-cap-20261202 -->
+## 2026-12-02 — Paired cyclotomic packets and bounded multiplicative defects (M/C/O)
+[Full proof](erdos1052-research/reports/paired_packet_cap_20261202/README.md) commit cfbd10d3af40c900f4c95559fe0b95033c582cd6, readback e4a8698837577fd583c79a345f09f8a3db0100c8; [audit.py](erdos1052-research/reports/paired_packet_cap_20261202/audit.py) readback 6e6df9df669bf05a419ab81e176d5715af80b675. For exact balance e=b*u,b=1,2,4,u odd, fix odd q|u. K=log2((5^b+1)^q/(5^(bq)+1)), K-c log2(5) never an integer by rational valuations and strict size. Exact separation gamma for |c|<=C and cutoff R with 2q*5^(-bR)/(1-5^-b)<=gamma/2. Good squarefree d pairs Q_d,Q_(qd) with all primes >=R and |T_(qd)-(q-1)T_d|<=C consume delta_d+delta_(qd)>=gamma/[2(q-1)]. At most M bad pairs, k other prime factors >=R gives k<=floor(log2(1+M+floor(2(q-1)/gamma))). No cap on their magnitudes assumed, but only count controlled. Near saturation log2(U/F_q)<gamma/[2(q-1)] excludes every other prime >=R with a good pair. For q-power chain D_j=b(q-1)q^(j-1), eta_j=H_j+log2(5)(T_j-D_j), sum |eta_j|<1, |eta_j|>=1/(2*5^D_j). If |T_(j+1)-qT_j|<=C except M transitions, at most J=M+2(q+1)5^C nonzero defects, zero run length L<1+3D_j, v_q(u)<=f^(J+1)(1) with f(j)=j+3D_j+2. Arbitrary charge magnitudes and many distinct values permitted. Both conditions remain unproved in general. Near saturation plus all-good pairs and bounded defects on remaining chains can bound e, then prior conditional divisor-chain cap gives a bound for a=2s,Omega(s)>=R2(X), not general H2.
+For e=4u,3 absent D5,pure nonbase (X=e-1),653|u: with old pure U0=767725404160/576249850323, gamma=1/4,R=2, remaining log budget <1/10000<1/5216, excludes every other prime; Q653^2 ratio>U0 implies e=2612. Revised leaf31 path bound 2048/1947 (after 31,61,487 next>=3895 since 973 composite), refined pure U1=558345748480/419737545297, F653>U1, excludes whole class independently. Do not double count. Exact arithmetic no huge quotient factorization asserted. 192 exact cap rows independently verified, 150 identities, 39648 rational gap, 434 zero-run, 1500 independent recurrence controls, repeated outputs byte-identical. Independent verifier/logs local only; SHA256SUMS included. New Lean K=0, no axiom audit. General H2 unresolved. No official submission or lease change.
+
+## Proposed index append (if absent)
+
+<!-- joint-parent-packing-20261202-index -->
+[Recovered prior simultaneous-parent packing proof](reports/joint_parent_packing_20261202/README.md) commit 182e759b1339dbc06e60ae86027dab040b2f12c2. Prior 1010/1667 relaxed prefix classes excluded, 657 remaining. No new counts.
+
+<!-- pure-tree-cap-20261202-index -->
+[Prior finite pure-tree closure](reports/pure_tree_cap_20261202/README.md), commit 21b115bbf91ae50d51e22ca3e6991b390a0cb395. Under pure nonbase 3-free e=4u, h<=11 gives e<=28; unary h<=193 gives e<=4. Prior full certificate regenerable. No new counts.
+
+<!-- packet-charge-orbit-20261202-index -->
+[Prior charge-orbit report](reports/packet_charge_orbit_20261202/README.md) commit 83c31f298df6f870e7032f4964f67ff7305e09c6, readback confirmed. Prior fixed-q caps, pure 97-smooth class exclusion; raw original archive local. No new counts.
+
+<!-- paired-packet-cap-20261202-index -->
+[New paired-packet proof](reports/paired_packet_cap_20261202/README.md) commit cfbd10d3af40c900f4c95559fe0b95033c582cd6, readback matched; [audit.py](reports/paired_packet_cap_20261202/audit.py) readback matched. Fixed-q bounded charge differences bound number of other primes, near saturation can bound their magnitudes, bounded multiplicative defects bound multiplicity. Pure 653-anchor class excluded without other-prime cutoff. 192 explicit caps independently checked, new Lean K=0. H2 still open. Full local original archive preserved; independent verifier and logs not confirmed public.

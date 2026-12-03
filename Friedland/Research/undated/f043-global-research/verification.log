@@ -1,0 +1,30 @@
+CUBE n=3 r=4 rho=2 product_lower=0 ratio=0.000000000
+CUBE n=4 r=7 rho=2 product_lower=1 ratio=0.015625000
+CUBE n=5 r=10 rho=2 product_lower=3 ratio=0.024000000
+CUBE n=8 r=24 rho=2 product_lower=17 ratio=0.033203125
+CUBE n=10 r=36 rho=3 product_lower=82 ratio=0.082000000
+CUBE n=20 r=138 rho=5 product_lower=881 ratio=0.110125000
+CUBE n=30 r=307 rho=6 product_lower=2650 ratio=0.098148148
+CUBE n=50 r=845 rho=10 product_lower=14026 ratio=0.112208000
+CUBE n=100 r=3356 rho=19 product_lower=116229 ratio=0.116229000
+CUBE n=200 r=13378 rho=38 product_lower=971529 ratio=0.121441125
+CUBE n=500 r=83445 rho=93 product_lower=15240271 ratio=0.121922168
+CUBE n=1000 r=333556 rho=184 product_lower=121630609 ratio=0.121630609
+RANK_STRATUM_ARITHMETIC_SCREEN 57292 EXCLUDED 19868
+LIFT 3x3x3 r=4 p=101 base=24/27 dJ_projected=2 certified_bound=26 eps=1 actual=26
+HESSIAN_IDENTITY 3x3x3 p=101 f_r=26 f_prev=21 eta=2 common_nullities=[2, 2, 2, 2]
+LIFT 3x5x5 r=7 p=101 base=63/75 dJ_projected=10 certified_bound=73 eps=1 actual=74
+HESSIAN_IDENTITY 3x5x5 p=101 f_r=74 f_prev=66 eta=3 common_nullities=[6, 6, 6, 6, 6, 6, 6]
+LIFT 4x5x6 r=10 p=101 base=104/120 dJ_projected=16 certified_bound=120 eps=1 actual=120
+LIFT 5x6x8 r=15 p=101 base=201/240 dJ_projected=39 certified_bound=240 eps=1 actual=240
+LIFT 5x7x16 r=22 p=101 base=448/560 dJ_projected=112 certified_bound=560 eps=1 actual=560
+LIFT 7x8x9 r=23 p=101 base=408/504 dJ_projected=96 certified_bound=504 eps=1 actual=504
+LIFT 3x3x3 r=4 p=103 base=24/27 dJ_projected=2 certified_bound=26 eps=1 actual=26
+HESSIAN_IDENTITY 3x3x3 p=103 f_r=26 f_prev=21 eta=2 common_nullities=[2, 4, 4, 4]
+LIFT 3x5x5 r=7 p=103 base=63/75 dJ_projected=10 certified_bound=73 eps=1 actual=74
+HESSIAN_IDENTITY 3x5x5 p=103 f_r=74 f_prev=66 eta=3 common_nullities=[6, 6, 6, 6, 6, 6, 6]
+LIFT 4x5x6 r=10 p=103 base=104/120 dJ_projected=16 certified_bound=120 eps=1 actual=120
+LIFT 5x6x8 r=15 p=103 base=201/240 dJ_projected=39 certified_bound=240 eps=1 actual=240
+LIFT 5x7x16 r=22 p=103 base=448/560 dJ_projected=112 certified_bound=560 eps=1 actual=560
+LIFT 7x8x9 r=23 p=103 base=408/504 dJ_projected=96 certified_bound=504 eps=1 actual=504
+ALL_12_DIFFERENTIAL_LIFT_TESTS_PASSED

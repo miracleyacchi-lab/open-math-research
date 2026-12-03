@@ -1,0 +1,5 @@
+<!-- asymmetric-ray-20261203-index -->
+### 2026-12-03 — Arbitrary valuation spreads and algebraic affine-error separation
+
+- [Mathematical proof](reports/asymmetric_ray_20261203/README.md): fixed seed, k growing paths, either fixed e with >=2 binary rays or >=2 growing rays per source. No bound on H_i-H_j or T_i-T_j. Delta=B spread(x_i)>B^eta eventually for every eta<1/(k+1); positive rational affine line and rapid algebraic tuple approximation excluded. Exact polynomial dependence excluded with both source products diverging even one path per source via two ESS applications. Original H2 open.
+- [Arithmetic checks](reports/asymmetric_ray_20261203/audit.py), [independent verifier](reports/asymmetric_ray_20261203/verify.py), [logs](reports/asymmetric_ray_20261203/verification.json), [independent log](reports/asymmetric_ray_20261203/independent.json), [Lean candidate](reports/asymmetric_ray_20261203/AsymmetricRayArithmetic.lean). No new Lean acceptance; no concrete numerical exponent cap. Local replay verified; publication pending, no GitHub operations this run.

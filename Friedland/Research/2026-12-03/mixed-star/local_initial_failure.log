@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/data/friedland-mixed-star-20261203/verify.py", line 162, in <module>
+    local_case(k,pdim,prime,20261203+prime*101+k*100+pdim);count+=1
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/friedland-mixed-star-20261203/verify.py", line 55, in local_case
+    else:raise AssertionError(('limit failed',k,pdim,prime))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('limit failed', 2, 1, 1009)

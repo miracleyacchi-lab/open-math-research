@@ -1,0 +1,4 @@
+<!-- mixed-ray-limit-20261202-index -->
+### 2026-12-02 — Rational mixed unary-ray obstruction
+
+- [Proof](reports/mixed_ray_limit_20261202/README.md), [generator](reports/mixed_ray_limit_20261202/audit.py), [independent verifier](reports/mixed_ray_limit_20261202/verify.py). For a limit with F=2, finite leaves, exactly one infinite component, let R be the product of roots of the other finite components. R=1 impossible elementarily; R>1 forces smooth ray multipliers M<2R and a finite anchor graph. Complete R<=10000 exclusion: 3999 candidates, 3167 invalid closures, all 832 valid closures excluded by DAGs. Allows infinitely many mixed charges; no bound on original a,e,X or ray length. Original H2 O; remaining multiple components, infinite leaves, R>10000. New K=0. Pending publication after HTTP 429.

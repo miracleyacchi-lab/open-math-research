@@ -1,0 +1,254 @@
+{
+  "general": [
+    {
+      "B": 8,
+      "J": 22,
+      "Q": 6,
+      "W": 1,
+      "Xcap_expression": "1*2234^27",
+      "delta": "1/32",
+      "eps": "3/8",
+      "eta": "1/4",
+      "g": "1/16",
+      "mmax": 2233,
+      "rmax": 27,
+      "small_b": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "B": 8,
+      "J": 22,
+      "Q": 6,
+      "W": 2,
+      "Xcap_expression": "2*2234^27",
+      "delta": "1/32",
+      "eps": "7/32",
+      "eta": "1/4",
+      "g": "1/16",
+      "mmax": 2233,
+      "rmax": 27,
+      "small_b": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "B": 8,
+      "J": 37,
+      "Q": 6,
+      "W": 3,
+      "Xcap_expression": "3*3314^42",
+      "delta": "77/4096",
+      "eps": "3/128",
+      "eta": "1/4",
+      "g": "77/2048",
+      "mmax": 3313,
+      "rmax": 42,
+      "small_b": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "B": 8,
+      "J": 37,
+      "Q": 6,
+      "W": 4,
+      "Xcap_expression": "4*3314^42",
+      "delta": "77/4096",
+      "eps": "3/128",
+      "eta": "113/512",
+      "g": "77/2048",
+      "mmax": 3313,
+      "rmax": 42,
+      "small_b": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "B": 8,
+      "J": 37,
+      "Q": 6,
+      "W": 5,
+      "Xcap_expression": "5*3314^42",
+      "delta": "77/4096",
+      "eps": "3/128",
+      "eta": "113/512",
+      "g": "77/2048",
+      "mmax": 3313,
+      "rmax": 42,
+      "small_b": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "B": 8,
+      "J": 104,
+      "Q": 8,
+      "W": 6,
+      "Xcap_expression": "6*8138^111",
+      "delta": "3481/524288",
+      "eps": "3/128",
+      "eta": "113/512",
+      "g": "3481/262144",
+      "mmax": 8137,
+      "rmax": 111,
+      "small_b": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "B": 8,
+      "J": 104,
+      "Q": 8,
+      "W": 7,
+      "Xcap_expression": "7*8138^111",
+      "delta": "3481/524288",
+      "eps": "3/128",
+      "eta": "12589/65536",
+      "g": "3481/262144",
+      "mmax": 8137,
+      "rmax": 111,
+      "small_b": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "B": 8,
+      "J": 104,
+      "Q": 8,
+      "W": 8,
+      "Xcap_expression": "8*8138^111",
+      "delta": "3481/524288",
+      "eps": "3/128",
+      "eta": "12589/65536",
+      "g": "3481/262144",
+      "mmax": 8137,
+      "rmax": 111,
+      "small_b": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "small": {
+    "Xcaps": {
+      "b2_r1": 19,
+      "b2_r2": 16,
+      "high_b": 15,
+      "odd": 9
+    },
+    "collision_primes": [
+      13,
+      7,
+      279073,
+      139537
+    ],
+    "comparisons": [
+      {
+        "label": "odd pure first packet impossible",
+        "lhs": "1024/683",
+        "rhs": "1024/705"
+      },
+      {
+        "label": "odd three distinct primes",
+        "lhs": "512000000/318611987",
+        "rhs": "939/640"
+      },
+      {
+        "label": "odd two primes and another charged packet",
+        "lhs": "6396875/3731912",
+        "rhs": "939/640"
+      },
+      {
+        "label": "odd one prime and two further charged packets",
+        "lhs": "2618880625/1432354816",
+        "rhs": "939/640"
+      },
+      {
+        "label": "b2 four negative squarefree packets",
+        "lhs": "2958340087890625/1424967069597696",
+        "rhs": "313/160"
+      },
+      {
+        "label": "b2 two negative plus two charged nonsquarefree",
+        "lhs": "599656640625/274877906944",
+        "rhs": "313/160"
+      },
+      {
+        "label": "b2 one negative plus three charged nonsquarefree",
+        "lhs": "76837359375/34359738368",
+        "rhs": "313/160"
+      },
+      {
+        "label": "b2 positive pure nonsquarefree",
+        "lhs": "63/32",
+        "rhs": "313/160"
+      },
+      {
+        "label": "high b four charged packets",
+        "lhs": "2642656640625/1099511627776",
+        "rhs": "313/160"
+      }
+    ],
+    "grid": [
+      {
+        "R": "2/3",
+        "U_min": "25/32",
+        "grid": [
+          "1",
+          "5/4",
+          "25/32",
+          "125/128"
+        ],
+        "label": "odd first"
+      },
+      {
+        "R": "59/75",
+        "U_min": "125/128",
+        "grid": [
+          "1",
+          "5/4",
+          "25/16",
+          "125/128"
+        ],
+        "label": "b2 negative squarefree"
+      },
+      {
+        "R": "63/64",
+        "U_min": "5/4",
+        "grid": [
+          "5/4",
+          "25/16",
+          "125/64"
+        ],
+        "label": "large M>=6"
+      },
+      {
+        "R": "255/256",
+        "U_min": "5/4",
+        "grid": [
+          "5/4",
+          "25/16",
+          "125/64"
+        ],
+        "label": "high b>=8"
+      }
+    ]
+  },
+  "status": "ALL_PACKET_LOCAL_CAPS_EXACT"
+}

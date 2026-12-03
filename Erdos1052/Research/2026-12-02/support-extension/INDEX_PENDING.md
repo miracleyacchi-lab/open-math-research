@@ -1,0 +1,4 @@
+<!-- support-extension-gap-index-20261202 -->
+### Binary support extension without exponent divisibility (2026-12-02)
+
+[Proof and limitations](reports/support_extension_20261202/README.md), [audit](reports/support_extension_20261202/audit.py), [independent verifier](reports/support_extension_20261202/verify.py). At equal X, a1<a2<2a1 and nested binary supports force one added chain. Cross-dyadic edge only a1=2^k-1,a2=2^k with Fermat prime; same dyadic requires a2=b*q^j. Exact binary blocks force q=r+2 between distinct prime odd parts when both source quotients are prime. Any such sub-doubling support chain contains <=4 elements, without exponent divisibility. For arbitrary pair at equal X, r added vertices give a2<1+2^r*a1+(2^r-1)log2(2r+3). Exact independent arithmetic replay; not an absolute a cap. Original H2 open; API 429 blocked current ledger retrieval/publication, no new Lean acceptance.

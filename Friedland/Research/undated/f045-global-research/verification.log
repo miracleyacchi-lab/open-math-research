@@ -1,0 +1,44 @@
+ABSTRACT d=5 p=101 subset_checks=31 symmetric_rank=9/10 asymmetric_rank=10/10 section_rank=4 cycle_W=3
+ABSTRACT d=7 p=101 subset_checks=127 symmetric_rank=13/14 asymmetric_rank=14/14 section_rank=6 cycle_W=5
+ABSTRACT d=9 p=101 subset_checks=511 symmetric_rank=17/18 asymmetric_rank=18/18 section_rank=8 cycle_W=7
+ABSTRACT d=11 p=101 subset_checks=2047 symmetric_rank=21/22 asymmetric_rank=22/22 section_rank=10 cycle_W=9
+ABSTRACT d=5 p=103 subset_checks=31 symmetric_rank=9/10 asymmetric_rank=10/10 section_rank=4 cycle_W=3
+ABSTRACT d=7 p=103 subset_checks=127 symmetric_rank=13/14 asymmetric_rank=14/14 section_rank=6 cycle_W=5
+ABSTRACT d=9 p=103 subset_checks=511 symmetric_rank=17/18 asymmetric_rank=18/18 section_rank=8 cycle_W=7
+ABSTRACT d=11 p=103 subset_checks=2047 symmetric_rank=21/22 asymmetric_rank=22/22 section_rank=10 cycle_W=9
+ABSTRACT_SUBSETS_TOTAL 5432
+FINITE_HALL attempt=1 subspaces=42176 max_excess=1
+FINITE_HALL attempt=2 subspaces=42176 max_excess=1
+FINITE_HALL attempt=3 subspaces=42176 max_excess=1
+FINITE_HALL attempt=4 subspaces=42176 max_excess=1
+FINITE_HALL attempt=5 subspaces=42176 max_excess=0
+FINITE_HALL_WITNESS [[0, 2, 1, 4, 1], [2, 0, 2, 2, 4], [1, 2, 0, 3, 3], [4, 2, 3, 0, 2], [1, 4, 3, 2, 0]]
+SYNC 4x4x4 r=7 p=101 rank=61/64 corank_lower=1
+SYNC 4x4x5 r=8 p=101 rank=74/80 corank_lower=5
+SYNC 4x5x5 r=9 p=101 rank=94/100 corank_lower=6
+SYNC 5x5x5 r=10 p=101 rank=115/125 corank_lower=10
+SYNC 5x7x11 r=19 p=101 rank=292/385 corank_lower=93
+SYNC 5x7x16 r=22 p=101 rank=374/560 corank_lower=186
+ACTUAL 3x3x3 r=4 p=101 J=26 code=26 delta=1 Delta=2 W=3 U=2
+ACTUAL 3x5x5 r=7 p=101 J=74 code=74 delta=1 Delta=3 W=3 U=5
+ACTUAL 4x4x4 r=7 p=101 J=64 code=64 delta=0 Delta=6 W=0 U=9
+ACTUAL 4x4x5 r=8 p=101 J=80 code=80 delta=0 Delta=8 W=0 U=8
+ACTUAL 4x5x6 r=10 p=101 J=120 code=120 delta=0 Delta=10 W=0 U=10
+ACTUAL 5x6x8 r=15 p=101 J=240 code=240 delta=0 Delta=15 W=0 U=15
+ACTUAL 5x7x11 r=19 p=101 J=385 code=385 delta=0 Delta=14 W=0 U=16
+SYNC 4x4x4 r=7 p=103 rank=61/64 corank_lower=1
+SYNC 4x4x5 r=8 p=103 rank=74/80 corank_lower=5
+SYNC 4x5x5 r=9 p=103 rank=94/100 corank_lower=6
+SYNC 5x5x5 r=10 p=103 rank=115/125 corank_lower=10
+SYNC 5x7x11 r=19 p=103 rank=292/385 corank_lower=93
+SYNC 5x7x16 r=22 p=103 rank=374/560 corank_lower=186
+ACTUAL 3x3x3 r=4 p=103 J=26 code=26 delta=1 Delta=2 W=3 U=2
+ACTUAL 3x5x5 r=7 p=103 J=74 code=74 delta=1 Delta=3 W=3 U=5
+ACTUAL 4x4x4 r=7 p=103 J=64 code=64 delta=0 Delta=6 W=0 U=9
+ACTUAL 4x4x5 r=8 p=103 J=80 code=80 delta=0 Delta=8 W=0 U=8
+ACTUAL 4x5x6 r=10 p=103 J=120 code=120 delta=0 Delta=10 W=0 U=10
+ACTUAL 5x6x8 r=15 p=103 J=240 code=240 delta=0 Delta=15 W=0 U=15
+ACTUAL 5x7x11 r=19 p=103 J=385 code=385 delta=0 Delta=14 W=0 U=16
+ALL_F045_MATRIX_CHECKS_PASSED
+
+LITERAL_GF5_HALL (42176, 0) GALE_RANK 9/10

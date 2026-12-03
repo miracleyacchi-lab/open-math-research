@@ -1,0 +1,4 @@
+<!-- matched-transfer-pruning-20261202-index -->
+### 2026-12-02 — Simultaneous source pruning and positive five-packet transfers
+
+[Proof](reports/matched_transfer_20261202/README.md): for every original solution, retained odd-quotient source divisors c,f give a unitary-perfect number iff their integer transfer indices agree; f>=41 then gives an original H2 solution. All five-packet net transfers positive, opposing strict odd-divisibility of exponent pairs forbidden without fixed X. Aggregate scalar models illustrate the remaining gap, not actual solutions. [Exact audit](reports/matched_transfer_20261202/audit.py), [independent verifier](reports/matched_transfer_20261202/verify.py), [results](reports/matched_transfer_20261202/verification.json). Replay matched, K=0, no unconditional a-bound or new complete H2 exclusion. Ledger retrieval 429, local pending append.

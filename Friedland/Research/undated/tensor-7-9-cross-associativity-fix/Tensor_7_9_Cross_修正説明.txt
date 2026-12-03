@@ -1,0 +1,20 @@
+# 追加修正 (2026-11-28)
+
+本ZIPは先の 7×8×8 証明で発見された「和の各項の乗法順序が一致しない」問題を、7×9×9 の証明と 7×2×2 Cross 補題にも予防的に適用したものです。
+
+* Tensor_7_9_standalone.assoc-fixed.lean: 複素数上の接空間の全射性から有限の和に直す最後の証明に Finset.sum_congr と ring を追加。コメントの次元表記を訂正。
+* TensorSevenCross.assoc-fixed.lean: 同じ方法で最後の等式を修正。
+
+いずれも現時点では Lean 4.33.1 の型検査・公理監査を通過していません。GF(2) の数値証明書が通過したこととは区別してください。
+
+Windows (Git Bash) での確認 (7×8×8のチェック終了後に実施):
+  cd ~/open-math-agents/.oma/formal-conjectures
+  cp "$HOME/Downloads/TensorSevenCross.assoc-fixed.lean" .
+  cp "$HOME/Downloads/Tensor_7_9_standalone.assoc-fixed.lean" .
+  lake env lean TensorSevenCross.assoc-fixed.lean
+  lake env lean Tensor_7_9_standalone.assoc-fixed.lean
+
+先に還元のモジュールがビルドされていなければ: 
+  lake build OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R1
+
+上記はローカルの診断用。正式な課題の提出には追加の還元と既存の正式チェッカーが必要です。

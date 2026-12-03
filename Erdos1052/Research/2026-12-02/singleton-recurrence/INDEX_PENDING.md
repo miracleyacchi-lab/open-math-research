@@ -1,0 +1,4 @@
+<!-- singleton-recurrence-20261202-index -->
+### 2026-12-02 — Singleton square-window rigidity and bounded-return forests
+
+- [Proof](reports/singleton_recurrence_20261202/README.md), [gap search](reports/singleton_recurrence_20261202/gap_search.py), [independent verifier](reports/singleton_recurrence_20261202/verify.py). Evertse's 1984 Theorem 2, with nondegenerate positive S-unit deficits, excludes bounded vertex counts in (p,p^2] at arbitrarily large singleton-root prefixes of rational infinite forests. R(B,K) (no K consecutive high cuts with >1 high root) excludes even infinite-leaf rational limits and gives computable a cap for each fixed B,K, no X/e/leaf/valuation bound. 11 exact closed gap rows, 4 resource-open, 1420 window controls, 40318 component-restriction controls. No new Lean acceptance. Unconditional H2 still open. Publication pending after 429.

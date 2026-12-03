@@ -1,0 +1,9 @@
+GLOBAL 7 13 21 49 p 1009 clusters 7 initial_corank 112 gain 112
+LITERAL 7 13 21 49 p 1009 eps 1 rank 1897 target 1911
+LITERAL 7 13 21 49 p 1009 eps 2 rank 1911 target 1911
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/mnt/data/friedland-routed-surplus-20261203/verify.py", line 141, in global_test
+    G=labels(ms,7*l);k,W=cluster(X,Y,V,U,G,routes,3,p);d=sum(w.shape[1] for w in W);assert k==d==2*u+4;gain+=k;deficit+=d
+                                                                                           ^^^^^^^^^^^
+AssertionError

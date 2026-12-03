@@ -1,0 +1,127 @@
+{
+  "b2_envelope": {
+    "B": 10000,
+    "U": "216692167867637029691762423163539476142419377051905607033912557568/109057860421227506674652437189342085805702291278889179229736328125",
+    "dp_states": 21,
+    "fixed": [
+      7,
+      13
+    ],
+    "leaves": 13,
+    "options": 19,
+    "vertices": 69,
+    "witness": [
+      3,
+      7,
+      13,
+      19,
+      31,
+      37,
+      61,
+      73,
+      79,
+      127,
+      157,
+      199,
+      313,
+      397,
+      487,
+      499,
+      997,
+      1249,
+      1279,
+      1459,
+      1993,
+      1999,
+      2503,
+      2539,
+      2557,
+      2917,
+      4999,
+      5077,
+      5113,
+      5119,
+      8191,
+      9739
+    ],
+    "witness_F": "59029581035870565171200000000000000000000000/29808315749508891096804724610737189597641711"
+  },
+  "b4_relaxed_witness": {
+    "B": 10000,
+    "U": "1733537342941096237534099385308315809139355016415244856271300460544/863369980228273287190257634455187066641971312306787967681884765625",
+    "dp_states": 21,
+    "fixed": [
+      79,
+      157,
+      313
+    ],
+    "leaves": 13,
+    "options": 21,
+    "vertices": 110,
+    "witness": [
+      3,
+      7,
+      13,
+      19,
+      31,
+      37,
+      61,
+      73,
+      79,
+      103,
+      127,
+      157,
+      199,
+      313,
+      397,
+      487,
+      499,
+      823,
+      997,
+      1249,
+      1279,
+      1459,
+      1993,
+      1999,
+      2539,
+      2557,
+      2917,
+      4999,
+      5077,
+      5113,
+      5119,
+      8191,
+      9739
+    ],
+    "witness_F": "472236648286964521369600000000000000000000000/235981201904107097257008520698278659552011651"
+  },
+  "binary_source_tests": 32,
+  "binary_steps": 74,
+  "five_source_tests": 18,
+  "five_steps": 49,
+  "limitations": "Synthetic and source-only cases are not H2 solutions. Matveev is an external paper theorem, not tested by this code. b2 exclusion reuses known type of Graham envelope; b4 witness disproves only a uniform product cap in the relaxed class.",
+  "root_leaf_prime_tests": [
+    {
+      "p": 1249,
+      "t": 4,
+      "v2ord2": 2
+    },
+    {
+      "p": 31249,
+      "t": 6,
+      "v2ord2": 2
+    },
+    {
+      "p": 305175781249,
+      "t": 16,
+      "v2ord2": 1
+    }
+  ],
+  "root_leaf_t_range": [
+    1,
+    18
+  ],
+  "status": "EXACT_SOURCE_HEIGHT_AND_ENVELOPE_REGRESSIONS_ACCEPTED",
+  "synthetic_steps": 4506,
+  "synthetic_tests": 1000
+}

@@ -1,0 +1,4 @@
+<!-- intermediate-cut-gap-20261202-index -->
+### 2026-12-02 — Intermediate source cuts: finite smooth exponent families
+
+[Proof](reports/intermediate_cut_20261202/README.md), [audit](reports/intermediate_cut_20261202/audit.py), [independent verifier](reports/intermediate_cut_20261202/verify.py), [results](reports/intermediate_cut_20261202/verification.json). Two determinant certificates 2^40->125->27 yield a uniform small-charge separation. In every simultaneous nested strict-e pair, the smaller exponent gains a new prime greater than its square, even when the final multiplier is arbitrarily large. Bounded v2(a) and fixed finite prime support of a,e imply bounded a without transfer/topology bounds. High dyadic and escaping-prime branches remain; original H2 not proved. Lean K=0, API429, pending append.

@@ -1,0 +1,402 @@
+{
+  "identity_tests": 324,
+  "gap_tests": 1740,
+  "control_sources": 6,
+  "squarefree_pair_bounds": [
+    {
+      "k": 2,
+      "q_min": 5,
+      "groups": 2,
+      "binary": {
+        "elementary": 2,
+        "exact_grid": 2,
+        "best": 2,
+        "last_nonzero_layer": 0
+      },
+      "five": {
+        "elementary": 4,
+        "exact_grid": 8,
+        "best": 8,
+        "last_nonzero_layer": 4
+      },
+      "transfer_X_from_five": 4,
+      "prior_binary": 5
+    },
+    {
+      "k": 3,
+      "q_min": 7,
+      "groups": 4,
+      "binary": {
+        "elementary": 4,
+        "exact_grid": 28,
+        "best": 28,
+        "last_nonzero_layer": 15
+      },
+      "five": {
+        "elementary": 8,
+        "exact_grid": 20,
+        "best": 20,
+        "last_nonzero_layer": 6
+      },
+      "transfer_X_from_five": 9,
+      "prior_binary": 58
+    },
+    {
+      "k": 4,
+      "q_min": 11,
+      "groups": 8,
+      "binary": {
+        "elementary": 12,
+        "exact_grid": 113,
+        "best": 113,
+        "last_nonzero_layer": 21
+      },
+      "five": {
+        "elementary": 17,
+        "exact_grid": 48,
+        "best": 48,
+        "last_nonzero_layer": 6
+      },
+      "transfer_X_from_five": 21,
+      "prior_binary": 226
+    },
+    {
+      "k": 5,
+      "q_min": 13,
+      "groups": 16,
+      "binary": {
+        "elementary": 28,
+        "exact_grid": 319,
+        "best": 319,
+        "last_nonzero_layer": 27
+      },
+      "five": {
+        "elementary": 42,
+        "exact_grid": 104,
+        "best": 104,
+        "last_nonzero_layer": 6
+      },
+      "transfer_X_from_five": 45,
+      "prior_binary": 618
+    },
+    {
+      "k": 6,
+      "q_min": 17,
+      "groups": 32,
+      "binary": {
+        "elementary": 68,
+        "exact_grid": 767,
+        "best": 767,
+        "last_nonzero_layer": 27
+      },
+      "five": {
+        "elementary": 107,
+        "exact_grid": 216,
+        "best": 216,
+        "last_nonzero_layer": 6
+      },
+      "transfer_X_from_five": 93,
+      "prior_binary": 1479
+    },
+    {
+      "k": 7,
+      "q_min": 19,
+      "groups": 64,
+      "binary": {
+        "elementary": 164,
+        "exact_grid": 2430,
+        "best": 2430,
+        "last_nonzero_layer": 86
+      },
+      "five": {
+        "elementary": 268,
+        "exact_grid": 1935,
+        "best": 1935,
+        "last_nonzero_layer": 71
+      },
+      "transfer_X_from_five": 829,
+      "prior_binary": 3281
+    },
+    {
+      "k": 8,
+      "q_min": 23,
+      "groups": 128,
+      "binary": {
+        "elementary": 360,
+        "exact_grid": 10122,
+        "best": 10122,
+        "last_nonzero_layer": 145
+      },
+      "five": {
+        "elementary": 653,
+        "exact_grid": 10313,
+        "best": 10313,
+        "last_nonzero_layer": 136
+      },
+      "transfer_X_from_five": 4420,
+      "prior_binary": 6995
+    },
+    {
+      "k": 9,
+      "q_min": 29,
+      "groups": 256,
+      "binary": {
+        "elementary": 872,
+        "exact_grid": 28810,
+        "best": 28810,
+        "last_nonzero_layer": 145
+      },
+      "five": {
+        "elementary": 1550,
+        "exact_grid": 36663,
+        "best": 36663,
+        "last_nonzero_layer": 475
+      },
+      "transfer_X_from_five": 15713,
+      "prior_binary": 14485
+    },
+    {
+      "k": 10,
+      "q_min": 31,
+      "groups": 512,
+      "binary": {
+        "elementary": 1896,
+        "exact_grid": 86762,
+        "best": 86762,
+        "last_nonzero_layer": 788
+      },
+      "five": {
+        "elementary": 3599,
+        "exact_grid": 243650,
+        "best": 243650,
+        "last_nonzero_layer": 1024
+      },
+      "transfer_X_from_five": 104422,
+      "prior_binary": 29527
+    },
+    {
+      "k": 11,
+      "q_min": 37,
+      "groups": 1024,
+      "binary": {
+        "elementary": 4344,
+        "exact_grid": 598110,
+        "best": 598110,
+        "last_nonzero_layer": 1024
+      },
+      "five": {
+        "elementary": 8208,
+        "exact_grid": 768450,
+        "best": 768450,
+        "last_nonzero_layer": 1024
+      },
+      "transfer_X_from_five": 329336,
+      "prior_binary": null
+    },
+    {
+      "k": 12,
+      "q_min": 41,
+      "groups": 2048,
+      "binary": {
+        "elementary": 9464,
+        "exact_grid": 1647710,
+        "best": 1647710,
+        "last_nonzero_layer": 1024
+      },
+      "five": {
+        "elementary": 18449,
+        "exact_grid": 1818050,
+        "best": 1818050,
+        "last_nonzero_layer": 1024
+      },
+      "transfer_X_from_five": 779164,
+      "prior_binary": null
+    },
+    {
+      "k": 13,
+      "q_min": 43,
+      "groups": 4096,
+      "binary": {
+        "elementary": 20676,
+        "exact_grid": 3746910,
+        "best": 3746910,
+        "last_nonzero_layer": 1024
+      },
+      "five": {
+        "elementary": 40978,
+        "exact_grid": 3917250,
+        "best": 3917250,
+        "last_nonzero_layer": 1024
+      },
+      "transfer_X_from_five": 1678822,
+      "prior_binary": null
+    },
+    {
+      "k": 14,
+      "q_min": 47,
+      "groups": 8192,
+      "binary": {
+        "elementary": 45252,
+        "exact_grid": 7945310,
+        "best": 7945310,
+        "last_nonzero_layer": 1024
+      },
+      "five": {
+        "elementary": 90131,
+        "exact_grid": 8115650,
+        "best": 8115650,
+        "last_nonzero_layer": 1024
+      },
+      "transfer_X_from_five": 3478136,
+      "prior_binary": null
+    },
+    {
+      "k": 15,
+      "q_min": 53,
+      "groups": 16384,
+      "binary": {
+        "elementary": 95164,
+        "exact_grid": 16342110,
+        "best": 16342110,
+        "last_nonzero_layer": 1024
+      },
+      "five": {
+        "elementary": 196628,
+        "exact_grid": 16512450,
+        "best": 16512450,
+        "last_nonzero_layer": 1024
+      },
+      "transfer_X_from_five": 7076764,
+      "prior_binary": null
+    },
+    {
+      "k": 16,
+      "q_min": 59,
+      "groups": 32768,
+      "binary": {
+        "elementary": 209852,
+        "exact_grid": 33135710,
+        "best": 33135710,
+        "last_nonzero_layer": 1024
+      },
+      "five": {
+        "elementary": 426005,
+        "exact_grid": 33306050,
+        "best": 33306050,
+        "last_nonzero_layer": 1024
+      },
+      "transfer_X_from_five": 14274022,
+      "prior_binary": null
+    }
+  ],
+  "prime_power_bounds": [
+    {
+      "q": 7,
+      "m": 10,
+      "bound": {
+        "elementary": 15,
+        "exact_grid": 70,
+        "best": 70
+      }
+    },
+    {
+      "q": 7,
+      "m": 100,
+      "bound": {
+        "elementary": 270,
+        "exact_grid": 2500,
+        "best": 2500
+      }
+    },
+    {
+      "q": 7,
+      "m": 1000,
+      "bound": {
+        "elementary": 4220,
+        "exact_grid": 153726,
+        "best": 153726
+      }
+    },
+    {
+      "q": 7,
+      "m": 10000,
+      "bound": {
+        "elementary": 56095,
+        "exact_grid": 9345922,
+        "best": 9345922
+      }
+    },
+    {
+      "q": 11,
+      "m": 10,
+      "bound": {
+        "elementary": 5,
+        "exact_grid": 8,
+        "best": 8
+      }
+    },
+    {
+      "q": 11,
+      "m": 100,
+      "bound": {
+        "elementary": 120,
+        "exact_grid": 1100,
+        "best": 1100
+      }
+    },
+    {
+      "q": 11,
+      "m": 1000,
+      "bound": {
+        "elementary": 1845,
+        "exact_grid": 55649,
+        "best": 55649
+      }
+    },
+    {
+      "q": 11,
+      "m": 10000,
+      "bound": {
+        "elementary": 26095,
+        "exact_grid": 4220922,
+        "best": 4220922
+      }
+    },
+    {
+      "q": 13,
+      "m": 10,
+      "bound": {
+        "elementary": 15,
+        "exact_grid": 70,
+        "best": 70
+      }
+    },
+    {
+      "q": 13,
+      "m": 100,
+      "bound": {
+        "elementary": 270,
+        "exact_grid": 2500,
+        "best": 2500
+      }
+    },
+    {
+      "q": 13,
+      "m": 1000,
+      "bound": {
+        "elementary": 4220,
+        "exact_grid": 153726,
+        "best": 153726
+      }
+    },
+    {
+      "q": 13,
+      "m": 10000,
+      "bound": {
+        "elementary": 56095,
+        "exact_grid": 9345922,
+        "best": 9345922
+      }
+    }
+  ]
+}

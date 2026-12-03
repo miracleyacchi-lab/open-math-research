@@ -1,0 +1,3 @@
+# Global margins research package
+
+Read THEOREM.md for the precise statements, proofs and limitations. Run the Python commands listed in section 6 to reproduce completed tests (NumPy, SciPy, SymPy, Numba). They are offline; no repository or network is used. The randomized searches are finite heuristics, not complete algorithms for the all-dimensional theorem. The explicit deterministic rank configuration is mathematically uniform but impractical in large dimensions. Lean candidates are supplementary only; use check_lean.sh in an existing MSYS2 UCRT64 Mathlib environment. The original conjecture remains unproved.

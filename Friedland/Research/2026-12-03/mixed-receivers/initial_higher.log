@@ -1,0 +1,10 @@
+HIGHER {'a': 6, 'b': 13, 'n': [3, 3], 'm': 3, 'r': 31, 'p': 1009, 'd': [2, 2], 'rank': 4, 'extra': 22, 'attempts': 22}
+HIGHER {'a': 6, 'b': 15, 'n': [3, 3], 'm': 3, 'r': 36, 'p': 1009, 'd': [3, 3], 'rank': 6, 'extra': 27, 'attempts': 27}
+Traceback (most recent call last):
+  File "/mnt/data/friedland-mixed-line-20261203/higher.py", line 53, in <module>
+    r=(a-n)*(b-n)+n-d;run(a,b,[n]*k,m,r,p,20261203+a+b+p)
+                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/friedland-mixed-line-20261203/higher.py", line 6, in run
+    assert min(ds)>0 and all(D-d<=n for n,d in zip(ns,ds)) and b>=N+2*e and r>=N and a-max(ns)>=m and a-max(ns)>=2 and D<=m*(m-1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

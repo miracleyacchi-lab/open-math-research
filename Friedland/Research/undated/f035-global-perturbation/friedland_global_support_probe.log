@@ -1,0 +1,19 @@
+3x3x3 r=4 residual=3 eq=4 slack=1 overcoverage=0 [('consecutive', 1, 2), ('consecutive', 2, 2), ('consecutive', 3, 2), ('switched', 1, 2), ('switched', 2, 2), ('switched', 3, 2)]
+3x5x5 r=7 residual=12 eq=14 slack=2 overcoverage=0 [('consecutive', 1, 10), ('consecutive', 2, 10), ('consecutive', 3, 10), ('switched', 1, 10), ('switched', 2, 10), ('switched', 3, 10)]
+5x5x5 r=10 residual=15 eq=20 slack=5 overcoverage=0 [('consecutive', 1, 15)]
+6x6x6 r=14 residual=32 eq=40 slack=8 overcoverage=0 [('consecutive', 1, 32)]
+  DIRECT_FULL 6x6x6 r=14 p=1009 rank=216/216 eps=1
+7x8x9 r=23 residual=96 eq=98 slack=2 overcoverage=0 [('consecutive', 1, 96)]
+  DIRECT_FULL 7x8x9 r=23 p=1009 rank=504/504 eps=1
+8x9x10 r=29 residual=139 eq=144 slack=5 overcoverage=0 [('consecutive', 1, 139)]
+  DIRECT_FULL 8x9x10 r=29 p=1009 rank=720/720 eps=1
+9x10x11 r=36 residual=186 eq=204 slack=18 overcoverage=0 [('consecutive', 1, 186)]
+10x10x10 r=36 residual=184 eq=192 slack=8 overcoverage=0 [('consecutive', 1, 184)]
+7x9x14 r=32 residual=186 eq=200 slack=14 overcoverage=0 [('consecutive', 1, 186)]
+10x12x13 r=48 residual=304 eq=328 slack=24 overcoverage=0 [('consecutive', 1, 304)]
+10x11x20 r=57 residual=487 eq=510 slack=23 overcoverage=0 [('consecutive', 1, 487)]
+12x12x12 r=51 residual=330 eq=336 slack=6 overcoverage=0 [('consecutive', 1, 330)]
+5x12x23 r=37 residual=290 eq=316 slack=26 overcoverage=0 [('consecutive', 1, 290)]
+5x15x35 r=50 residual=545 eq=570 slack=25 overcoverage=0 [('consecutive', 1, 475), ('consecutive', 2, 475), ('consecutive', 3, 475), ('switched', 1, 495), ('switched', 2, 495), ('switched', 3, 495)]
+6x18x49 r=75 residual=1071 eq=1104 slack=33 overcoverage=0 [('consecutive', 1, 1026), ('consecutive', 2, 1026), ('consecutive', 3, 1026), ('switched', 1, 1026), ('switched', 2, 1026), ('switched', 3, 1026)]
+FIRST_ORDER_FULL 11/15 (finite tests only)

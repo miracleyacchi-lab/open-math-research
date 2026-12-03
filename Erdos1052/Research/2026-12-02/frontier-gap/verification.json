@@ -1,0 +1,73 @@
+{
+  "broad_cutoff": {
+    "a_cap_if_F_le_F0": 11,
+    "grid": "155473/1024000000",
+    "leaf_count": 19,
+    "leaves": [
+      3,
+      7,
+      19,
+      31,
+      79,
+      127,
+      199,
+      499,
+      1249,
+      1279,
+      1999,
+      4999,
+      5119,
+      8191,
+      12799,
+      20479,
+      31249,
+      49999,
+      51199
+    ],
+    "relaxed_F": "52428800000000/26214941609467",
+    "relaxed_prefix": [
+      3,
+      7,
+      11,
+      13,
+      19,
+      37,
+      79,
+      109,
+      157,
+      313,
+      1249,
+      1279
+    ],
+    "relaxed_scope": "local closure and unique supply only; exact source identities not imposed",
+    "threshold": "11627001390479563269764184951781907027/5820766091346740722656250000128000000",
+    "uniform_tail": "607821/256000000"
+  },
+  "counts": {
+    "anchored_paths": 20780,
+    "binary_gap": 57,
+    "cutoffs": 11455,
+    "discrete_e": 75516,
+    "forests": 241,
+    "outside_leaf_paths": 31959,
+    "path_checks": 52739,
+    "total_gap": 75516,
+    "transfer_X": 57,
+    "uniform_a": 267887
+  },
+  "demonstration": {
+    "B": 65536,
+    "F": "32768000/16410277",
+    "N": 32768000,
+    "R": 16410277,
+    "X_cap": 5,
+    "a_cap": 10,
+    "delta_e_ge_41": "109859673826463222212623800404911397567201/100161910406220704317092895510015083703037952",
+    "eta": "4831679551835/4405167406075904",
+    "new_tail_bound_for_abundance": "565249/268439552",
+    "old_K25_bound_for_abundance": "291/16384",
+    "r": 4
+  },
+  "scope": "finite arithmetic regressions; universal proof in README; P0 is not an H2 solution; no Lean acceptance",
+  "status": "PASS"
+}

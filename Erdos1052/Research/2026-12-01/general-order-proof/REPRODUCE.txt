@@ -1,0 +1,14 @@
+Run with Python 3.10+ (standard library only):
+
+  python verify.py
+  python independent.py
+
+The first verifies all claimed primality and exact orders by exhaustive trial
+division and modular exponentiation. The second checks 1,529 independent
+representative cyclotomic congruences and all explicit paths.
+
+Mathematical lifting from each witness to infinitely many k uses the theorem
+in README.md; finite sample checks alone do not constitute that lifting.
+
+Proof status: mathematical argument and exact integer certificates only.
+No Lean build or official H2 resolution/CI is claimed.

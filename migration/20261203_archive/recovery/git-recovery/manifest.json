@@ -1,0 +1,436 @@
+{
+  "repo": "miracleyacchi-lab/open-math-agents",
+  "branch": "research/erdos1052-shared-ledger",
+  "files": {
+    "diagnostics/erdos1052-research/RECOVERY_ARCHIVES_20261201.md": {
+      "bytes": 4657,
+      "sha256": "de36db78255bfd899d7e30d67aa4dbf0b2c8e0c5c236141724ba7221b107ad5b",
+      "git_blob": "b036398cd50294a190ec761f2edf6d54cba1d78f"
+    },
+    "diagnostics/erdos1052-research/archive/adaptive_cutoff_20261130.zip": {
+      "bytes": 20245,
+      "sha256": "3e10c46c112cb6ce86e3bff5dc766ebf41270764d73c42d2c2ec90d364d0c9e0",
+      "git_blob": "dd8cf0bb8e6925404f2df7a6d0e384512a8c978f"
+    },
+    "diagnostics/erdos1052-research/archive/critical_resolution_20261130.zip": {
+      "bytes": 131674,
+      "sha256": "2ff817e83c698de9eaee3e4a1c2bb6e6ae01d358a66c894374202247038ffae3",
+      "git_blob": "2fd954b03079e9260b545f1df506ddd8c8e8fa0f"
+    },
+    "diagnostics/erdos1052-research/archive/deterministic_five_prefix_20261201.zip": {
+      "bytes": 29942,
+      "sha256": "394a65e9ffbe03420966843f7a3cd2084203d1810f478fad7b636da425809c70",
+      "git_blob": "9dcb97924808958e163d5bb819154b57996b23bb"
+    },
+    "diagnostics/erdos1052-research/archive/five_adic_digit_language_20261201.zip": {
+      "bytes": 51711,
+      "sha256": "eef1d23755ad7af7a3fc31fed7f2cfcbc46dc2801694864fafb4f4264ff22f89",
+      "git_blob": "6ce793fdc9b605525f7e2cb8563e8fea66f025ec"
+    },
+    "diagnostics/erdos1052-research/archive/five_source_gap_20261201.zip": {
+      "bytes": 115888,
+      "sha256": "61a4360a4de8695c789f78b8de12d7e96c34fcfcf9a9b2aff3d756a1ca5826e2",
+      "git_blob": "d1ea7e463472e1f79777ab48f8fa7ad813dc0c82"
+    },
+    "diagnostics/erdos1052-research/archive/forced_fork_20261201.zip": {
+      "bytes": 44311,
+      "sha256": "a5a07690fe27ff0461c0265fa15152645387bf6b5a0a1a838af583f31a5ffbc8",
+      "git_blob": "0920eecf6d4a4ad8438b0b075092f6485c80a53e"
+    },
+    "diagnostics/erdos1052-research/archive/frontier_gap_20261130.zip": {
+      "bytes": 19199,
+      "sha256": "f7242b9cab87d00d46a18057da6ad2d53b6e79224c96cc085c64f8d962f5cee3",
+      "git_blob": "298cf10ed116b9411d3c7c46ec069bc621c4af9a"
+    },
+    "diagnostics/erdos1052-research/archive/frontier_prefix_20261130.zip": {
+      "bytes": 9880,
+      "sha256": "96e87151b1c3a5743784685d7a430f9ce9e74dcf1781ad4e2ceb0d0340b0f1b6",
+      "git_blob": "9f23f8544cb52f45d6d8a93fca645ca9521f4e3d"
+    },
+    "diagnostics/erdos1052-research/archive/leaf_packing_20261201.zip": {
+      "bytes": 71020,
+      "sha256": "1cdc8664d7a7106b59b7dae0112ad7532710ba59bb647ddd63c75b939a1cfbda",
+      "git_blob": "00a578dbf97d90d929efee3614e1aae4609dc7e6"
+    },
+    "diagnostics/erdos1052-research/archive/modular_scc_20261201.zip": {
+      "bytes": 20270,
+      "sha256": "574e3bb73a9c4e0c48959a5248929d50b8895d125d21acf9286b8ee4da4cea03",
+      "git_blob": "65d273fa34a75447c9d79ac6fbe6a3c738ccf3c8"
+    },
+    "diagnostics/erdos1052-research/archive/modular_tail_20261130.zip": {
+      "bytes": 96014,
+      "sha256": "6515b12b7f0519748bd9fb12f6a819d6031ec32d44c22e532e60120a882bfcd7",
+      "git_blob": "d181445acca974535770f94ace6705f4a525a492"
+    },
+    "diagnostics/erdos1052-research/archive/multiplier_variation_20261130.zip": {
+      "bytes": 46854,
+      "sha256": "05b106bbf7ad15d55b428dbd9f96b624ba60533936231bb7343acc82218849e0",
+      "git_blob": "b9ac08b8848fae1891c4a40c71334806c3dff050"
+    },
+    "diagnostics/erdos1052-research/archive/one_budget_packets_20261201.zip": {
+      "bytes": 11070,
+      "sha256": "f7986bdc6a5ef4e4256ccfc52f92a988a2aa7bc16aa5f75fcec9e500b6151a2b",
+      "git_blob": "4cf356df4493d41042bec310f962d950fd960a1e"
+    },
+    "diagnostics/erdos1052-research/archive/owner_chain_20261130.zip": {
+      "bytes": 52381,
+      "sha256": "812e7728880428215176064aa607648ac341ec435024f1e6d337d908358730d8",
+      "git_blob": "c0723e06bb4c1ba2691207c794249630733439e7"
+    },
+    "diagnostics/erdos1052-research/archive/packet_budget_global_20261201.zip": {
+      "bytes": 26844,
+      "sha256": "8dd08b530afbee659cab03884595d8a6e764c4dff5c87a6455d5ffd141e320a5",
+      "git_blob": "b1b07c1ff960fd2e57e09627cd3a7237d006b97d"
+    },
+    "diagnostics/erdos1052-research/archive/packet_leaf_20261201.zip": {
+      "bytes": 14044,
+      "sha256": "9109cd3f9b8ce29253ee218f723643e6e7a9fa00542ef5be323dce6864db3905",
+      "git_blob": "82076843c549fe13f502e14f0d06c14c2af966ff"
+    },
+    "diagnostics/erdos1052-research/archive/packet_ray_gap_20261201.zip": {
+      "bytes": 8697846,
+      "sha256": "6620a26750482144151609030f9b1cf6347d6c87a6e42c10c6ddf20f0532acf3",
+      "git_blob": "5673502a95b85855cd3efe8db041fe480fce85b0"
+    },
+    "diagnostics/erdos1052-research/archive/packing_dual_20261130.zip": {
+      "bytes": 12394,
+      "sha256": "38029c5f191970e4e12f82722d832b81814368221808191a5e3c83ff3483f39c",
+      "git_blob": "d68d2c104eb4d78c1532542b35009c5d7ec660a7"
+    },
+    "diagnostics/erdos1052-research/archive/paired_packet_growth_20261201.zip": {
+      "bytes": 30777,
+      "sha256": "8b49072e9259e885b43426afc3ed46fc782d6f8012dd9c8878d48ab7c409f4c2",
+      "git_blob": "4fae327ed9798fd105cf34b0962fc60b34e51818"
+    },
+    "diagnostics/erdos1052-research/archive/prefix_tree_20261130.zip": {
+      "bytes": 1013474,
+      "sha256": "666afb26297d2f26bd6d12063fd66b6ea5e11d0724a123e65fa82baf13416466",
+      "git_blob": "34d16d9284c26f440d22a672231539301cdb5201"
+    },
+    "diagnostics/erdos1052-research/archive/replay_fermat_20261130.zip": {
+      "bytes": 560632,
+      "sha256": "491d5b8b7726f3179adf100f7f629ef515f9a4610aca22794e59cd71f26848a0",
+      "git_blob": "e3e9cb3bad9f9e7afc25c1a204524e8ba9cb93c1"
+    },
+    "diagnostics/erdos1052-research/archive/residue_languages_20261201.zip": {
+      "bytes": 27396,
+      "sha256": "32fd5c1a115fba0ec1404a158b1fc5c1322c62a1aed055efd2319118742ac8fe",
+      "git_blob": "59c4f7578c0f0681e4b465c3b34d4206a43fb642"
+    },
+    "diagnostics/erdos1052-research/archive/root_source_20261130.zip": {
+      "bytes": 9549,
+      "sha256": "140e831f8da471cd5f8e68ed4c3329732d5c1a23d247187bff2d2d4b77b10208",
+      "git_blob": "41f3c8a9be366f233ed65733110fa3fd711432fa"
+    },
+    "diagnostics/erdos1052-research/archive/twin_mersenne_packets_20261201.zip": {
+      "bytes": 105220,
+      "sha256": "72d5362f6f1e63ce7c5b4bc99763acb15a8dded520af772dd7d167c4071038eb",
+      "git_blob": "6eda5150bfed69c6d55ab78b6462e3f6f33b5a71"
+    },
+    "diagnostics/erdos1052-research/reports/adaptive_cutoff_20261130/README.md": {
+      "bytes": 1974,
+      "sha256": "b215717fc6349767151f004899d981253bec0f35c64017ccf7baf2c451cd097a",
+      "git_blob": "f2e146df6febc986d0fa174acad542eb73d00899"
+    },
+    "diagnostics/erdos1052-research/reports/critical_resolution_20261130/independent.log": {
+      "bytes": 54,
+      "sha256": "060f174554a72f22dff255b81a24245ed25faefa7d3538f4e58788b4f6d09c43",
+      "git_blob": "02c59a880f91be261e73c5e72395294f97ff7227"
+    },
+    "diagnostics/erdos1052-research/reports/deterministic_five_prefix_20261201/LEDGER_PENDING.md": {
+      "bytes": 2996,
+      "sha256": "778105b3ca65e8df28a9238a8a500e177c752bf82b9de83e75aba6f3aa602b7a",
+      "git_blob": "3b0f3e61252ea608dcf150443ac47a1cab7d6fec"
+    },
+    "diagnostics/erdos1052-research/reports/deterministic_five_prefix_20261201/README.md": {
+      "bytes": 8940,
+      "sha256": "9636ab94b8530765214c75b5fa42b7e3ff9f964bb57e17e8bbdbaf240c6f1f12",
+      "git_blob": "dcc6eb009dec988f098ef7ec98fbee2d3c7ebf45"
+    },
+    "diagnostics/erdos1052-research/reports/deterministic_five_prefix_20261201/verification.txt": {
+      "bytes": 106,
+      "sha256": "2a52673420f8099ede16cec949c60c92fc356249727576271b3fee743af7e79c",
+      "git_blob": "fdbaecbd8475da6a617446afeaa19a81aa9b792b"
+    },
+    "diagnostics/erdos1052-research/reports/five_adic_digit_language_20261201/LEDGER_PENDING.md": {
+      "bytes": 4371,
+      "sha256": "80db2fbe88d7e3872cf9fcd901c7873fc94756a9f3c7a0f630d7c40962cdd550",
+      "git_blob": "55722933815cf8daa8703852dd24cb16af6879aa"
+    },
+    "diagnostics/erdos1052-research/reports/five_adic_digit_language_20261201/README.md": {
+      "bytes": 10774,
+      "sha256": "760e272ed6d12a1f24a61765a0da7f3f16c71532a43fbcbd6ee3cc26786ecdbd",
+      "git_blob": "cbce26655b98cd52eff3258b8aa591a4aa7ca063"
+    },
+    "diagnostics/erdos1052-research/reports/five_adic_digit_language_20261201/verification.txt": {
+      "bytes": 241,
+      "sha256": "e8c239221461d19a2d5db910cb80358da0a40dc3ce0f01ba124d7641df2f1b58",
+      "git_blob": "718a86c91c6fecd7030a4ecda7d451c826948de3"
+    },
+    "diagnostics/erdos1052-research/reports/five_source_gap_20261201/LEDGER_PENDING.md": {
+      "bytes": 4357,
+      "sha256": "3a5ead13941c05a21ad06ccc3e694f5bfd6c314076660b969af03813b042ce5c",
+      "git_blob": "151cf42afbae7a5816bc09762a62910829fc5c1a"
+    },
+    "diagnostics/erdos1052-research/reports/five_source_gap_20261201/README.md": {
+      "bytes": 10432,
+      "sha256": "32b5342e4377497d1b1d81eefefb942728a3c29821ede718f9234c2482404c0b",
+      "git_blob": "3eeb8bb35e0fa4c8ba103d798388d6c3632e7dc9"
+    },
+    "diagnostics/erdos1052-research/reports/five_source_gap_20261201/verification.txt": {
+      "bytes": 378,
+      "sha256": "e219020763a53bf8e19d689f0c5fefd380e879691183221a28b50e4120de1e13",
+      "git_blob": "86ea7dc3a612ae29b3635be313225065cdfb7074"
+    },
+    "diagnostics/erdos1052-research/reports/forced_fork_20261201/LEDGER_PENDING.md": {
+      "bytes": 5232,
+      "sha256": "ff03d29030a3fe8dabcf47c26ee3745b43afe39af5dc2ab3d94bb60ac50c3fb8",
+      "git_blob": "549edc7987371d5a98b68b819e2641a71e144a77"
+    },
+    "diagnostics/erdos1052-research/reports/forced_fork_20261201/README.md": {
+      "bytes": 9059,
+      "sha256": "6076ae5071905f2081ea1a941c8878682507bc07f79fe2b2b0dc0d07c153d180",
+      "git_blob": "000e617ff54e561657e85713fa6f8a4e0fdf137f"
+    },
+    "diagnostics/erdos1052-research/reports/forced_fork_20261201/verification.txt": {
+      "bytes": 109,
+      "sha256": "9a9cc0c05e32119dc108e86fbada35239dcec229829a90be245fb49d971211d9",
+      "git_blob": "4ad5bb0ade530fd415633ee30b46ce39270e30a7"
+    },
+    "diagnostics/erdos1052-research/reports/leaf_packing_20261201/LEDGER_PENDING.md": {
+      "bytes": 5684,
+      "sha256": "4d2f23fffd6d19bdc7c529df84bb54bb84abbdf589f43d0a0bbd5f429d74fdb0",
+      "git_blob": "9e97e72829687125e83dd72cad6588acc3927b32"
+    },
+    "diagnostics/erdos1052-research/reports/leaf_packing_20261201/README.md": {
+      "bytes": 14551,
+      "sha256": "5f48ebe9931a2ce7fe0e3baf4f667effeb3db21437e6d7ea0c48dfa5d155aa16",
+      "git_blob": "6fb2fce0934f92a77f4ee70762adc294418dd6ad"
+    },
+    "diagnostics/erdos1052-research/reports/leaf_packing_20261201/independent.log": {
+      "bytes": 196,
+      "sha256": "6f0b4861d8958d5a87068bf216c8c990fb39132f4200f4f320ba81d2c58f13cd",
+      "git_blob": "d768d2cc227fafb3878f4a08f1e34e2c82b5868d"
+    },
+    "diagnostics/erdos1052-research/reports/leaf_packing_20261201/validation.log": {
+      "bytes": 290,
+      "sha256": "a5660ee0ed51f2a2f30458853ffa0a279f61f04209d930ecf00e2a9717d40abe",
+      "git_blob": "595cd26fd5860562f5d9be582102dc649d2ea065"
+    },
+    "diagnostics/erdos1052-research/reports/legacy_loose/Erdos1052FrontierCutoff.lean": {
+      "bytes": 1142,
+      "sha256": "fbaf06ee6f60dddd1d55e379df40219ed2b0dea053270f7611642cffdf56e534",
+      "git_blob": "c32a40d42ca0bd03309c929c4fc3e4738454f2a7"
+    },
+    "diagnostics/erdos1052-research/reports/legacy_loose/Erdos1052ParityFrontier.lean": {
+      "bytes": 1848,
+      "sha256": "11036bf09bc7f07ab6d884d6f414c597b3d9f4797eb850eaf0f8ecba4b4bbf40",
+      "git_blob": "1e0a8b5060bd33add6d76756d85963afdfeaafb7"
+    },
+    "diagnostics/erdos1052-research/reports/legacy_loose/FRONTIER_CUTOFF_20261130.md": {
+      "bytes": 4087,
+      "sha256": "1971637c415d3a11c83fc9b4b0bb7cc6ffdfa54839ea64234714560b1dade997",
+      "git_blob": "69445b6568005a7878cbf827676b34109fcc9a60"
+    },
+    "diagnostics/erdos1052-research/reports/legacy_loose/PARITY_BRANCH_20261130.md": {
+      "bytes": 4014,
+      "sha256": "dedb1db5f1ca9e6af2fa8695aa795b63a651ec84cafe0c2acc171a9fffc21629",
+      "git_blob": "695dc611966d52d2073e5c0bea37db92cd137bd9"
+    },
+    "diagnostics/erdos1052-research/reports/legacy_loose/branch_bound_v2.py": {
+      "bytes": 5627,
+      "sha256": "d41cc2f794fa985a59b7ffc4a3bfe07cd306dcc88223e42320f12dfe10700faa",
+      "git_blob": "1df0414aba5b88513a64b00e7d16a51296680419"
+    },
+    "diagnostics/erdos1052-research/reports/legacy_loose/branch_bound_v2_result.json": {
+      "bytes": 1024068,
+      "sha256": "d18ff2cc2befc18f0d54adb9c98c753bc3882fb11d2b7591a09fa4b22a18ebea",
+      "git_blob": "78ea43bbaba7c8d98a9b881275c46081e1cdb203"
+    },
+    "diagnostics/erdos1052-research/reports/legacy_loose/disjoint_result.json": {
+      "bytes": 62984,
+      "sha256": "2fe21772c2df064e05ea1cac76a21909d795602ee8a52f2cd9eb31f592d68fc1",
+      "git_blob": "31f0c301bfb166c45601ba4729c74576a23fd684"
+    },
+    "diagnostics/erdos1052-research/reports/legacy_loose/disjoint_source_result.json": {
+      "bytes": 3776,
+      "sha256": "85c50f06b62d11f5134ebb13fcc9cc3b78b21593f2aca026e8ab2504efa13660",
+      "git_blob": "9ef5eed2544d0ba3c85b870af69ed323590069be"
+    },
+    "diagnostics/erdos1052-research/reports/legacy_loose/frontier_bound.py": {
+      "bytes": 6550,
+      "sha256": "68f4633d7649e18d5fd5a0776224e5f3aeb773d9415e6a724df4e97e9eb1ad13",
+      "git_blob": "f0cec44a7944f58b92e1e2a2126c8d6d60c440f7"
+    },
+    "diagnostics/erdos1052-research/reports/legacy_loose/frontier_bound_5m.json": {
+      "bytes": 3918,
+      "sha256": "f4735d30c645700a74a65171a1e35a0e44b958f043d600c6cc48bdc4e8e6a8e5",
+      "git_blob": "a8a2d4b2a05fc4e795d01386fe888c9469cdda3d"
+    },
+    "diagnostics/erdos1052-research/reports/modular_scc_20261201/PUBLICATION.md": {
+      "bytes": 1542,
+      "sha256": "cef101a5a3bdffcc07e3cd5c2262cad024256b01612012551c9a7311a6ffd754",
+      "git_blob": "58e6f65de44b4e4f9642600c488d946ee4ad62e7"
+    },
+    "diagnostics/erdos1052-research/reports/modular_scc_20261201/README.md": {
+      "bytes": 10999,
+      "sha256": "4bbdbf9eecf6c864c4fb443fb29360fa4ecb82ee6c008aacea416909768a25c4",
+      "git_blob": "bff634e0e3f192777ec5beb613e957a743538c11"
+    },
+    "diagnostics/erdos1052-research/reports/modular_scc_20261201/validation.log": {
+      "bytes": 156,
+      "sha256": "c24a2c297b2120bda319731ab651e7c7d6ab167bb1b0d5129acac2c302ba2fde",
+      "git_blob": "80e16f5bad6467a281bc2e4077600ce29f9e1cd6"
+    },
+    "diagnostics/erdos1052-research/reports/multiplier_variation_20261130/README.md": {
+      "bytes": 11726,
+      "sha256": "a7ca937d9f0690a1ab9eb5b428c6c5f771f27dfcc960f03a2e8a0283b4e38f9c",
+      "git_blob": "6d2710f851380dbb10ed6a124646b9df398f624c"
+    },
+    "diagnostics/erdos1052-research/reports/multiplier_variation_20261130/independent.log": {
+      "bytes": 55,
+      "sha256": "df2e801bf14e593936fca7d8e0d2cc8c7978808a6171923200be423035305fda",
+      "git_blob": "4a8ce85b85368938cd8f55f479259779abbeba05"
+    },
+    "diagnostics/erdos1052-research/reports/one_budget_packets_20261201/LEDGER_PENDING.md": {
+      "bytes": 3662,
+      "sha256": "01bd2aeaab870ce618d85473d3791bed89aac7994eb3da27e34ae194694989f3",
+      "git_blob": "cc93c43d86235838e079bcf3761c9c279072ba05"
+    },
+    "diagnostics/erdos1052-research/reports/one_budget_packets_20261201/README.md": {
+      "bytes": 8963,
+      "sha256": "203c873b250c40ea7dbec75179b9d25db7acce21da8dbe23c3af7078862cab9a",
+      "git_blob": "91fc40760efb74dd006b488777ae8ca2481b96da"
+    },
+    "diagnostics/erdos1052-research/reports/one_budget_packets_20261201/validation.log": {
+      "bytes": 174,
+      "sha256": "3cc7d8e74af9432bce0b84463ac4bc5731e2c7003b3f8ac5a51e084b4ae7874a",
+      "git_blob": "4af21ca551c887a78cc72d611212bdaa1a60d6fa"
+    },
+    "diagnostics/erdos1052-research/reports/owner_chain_20261130/README.md": {
+      "bytes": 3254,
+      "sha256": "8d5da961e9e6fc8b36867da49bdae6a2ece364da109ca02dd235ff0309cd4216",
+      "git_blob": "f2b5a68361e6813e2c0a736550a0b7a2786efb59"
+    },
+    "diagnostics/erdos1052-research/reports/packet_budget_global_20261201/LEDGER_PENDING.md": {
+      "bytes": 4461,
+      "sha256": "db1ab12202db8be7c2d0e14e5bc4fc4ec9c54a9054ac71c82a926157dbd00a5c",
+      "git_blob": "01b8e11ad973dd9cc3f69ae326b436c61c2e30b3"
+    },
+    "diagnostics/erdos1052-research/reports/packet_budget_global_20261201/README.md": {
+      "bytes": 9787,
+      "sha256": "25dcfe6c92ae0771bbbfc608d79ab5ae0faf9667d3617b431d8459d7b3d1c8ee",
+      "git_blob": "1bfb164a729649152f2bc0469dc401b0d69b2ee4"
+    },
+    "diagnostics/erdos1052-research/reports/packet_budget_global_20261201/validation.log": {
+      "bytes": 264,
+      "sha256": "4057a32b6f8cdd771d0ed5a7beda71441939c1ba6d889f660a0068f48fdf6b9b",
+      "git_blob": "ac90249e53414891a388428b0b531f4b272519b3"
+    },
+    "diagnostics/erdos1052-research/reports/packet_leaf_20261201/LEDGER_PENDING.md": {
+      "bytes": 4838,
+      "sha256": "bd57ae9c315314b2a250e78993d6eda9c766adab916d0e04cfc7a83e93c48c00",
+      "git_blob": "0c493292fbeae3a815d4d508d23e2053ca5bc6e2"
+    },
+    "diagnostics/erdos1052-research/reports/packet_leaf_20261201/README.md": {
+      "bytes": 5674,
+      "sha256": "5f3886365af3e5935bd8b297421d99974357f86751c6cbb0fb0fbdd37f7fc37e",
+      "git_blob": "37f3ac2236bd14ec02775b2cce94a36028ede57e"
+    },
+    "diagnostics/erdos1052-research/reports/packet_leaf_20261201/validation.log": {
+      "bytes": 331,
+      "sha256": "fd76c4d2bc361318121c190eb43415fb28252d0e7d1bb74f41f4d214d663ecd2",
+      "git_blob": "43d9df7b829ab811f0219c0fcbf3725bcb24bbb0"
+    },
+    "diagnostics/erdos1052-research/reports/packet_ray_gap_20261201/LEDGER_PENDING.md": {
+      "bytes": 5872,
+      "sha256": "6aee342beed7c1c60d2d96aacb491ad2bc7e37fdb9f30a85986c981273091f4e",
+      "git_blob": "880ca46e0bdcb651d966bfef3784d2aa83a0a427"
+    },
+    "diagnostics/erdos1052-research/reports/packet_ray_gap_20261201/README.md": {
+      "bytes": 13318,
+      "sha256": "184fcc9871e5e4b9d323b54e22207185521d05ce7d66527a74df310d4bd6c185",
+      "git_blob": "b557a889e58b44104a50d5bd484f9564ec4c5803"
+    },
+    "diagnostics/erdos1052-research/reports/packet_ray_gap_20261201/validation.log": {
+      "bytes": 458,
+      "sha256": "78b2dc518331f678ffcceec583a19ed7d20c0c93923ca2e1e52c8a189045ca84",
+      "git_blob": "056e9b68fff1318341aa486a42b4b5d269e626ff"
+    },
+    "diagnostics/erdos1052-research/reports/packet_ray_gap_20261201/verification.json": {
+      "bytes": 829,
+      "sha256": "81fe72d0c0be848f0527cad491ba519ba311a2acd6c000591b44c7ddac084515",
+      "git_blob": "9492e738c3e34ffd166902069ebea4c2bd9e7f82"
+    },
+    "diagnostics/erdos1052-research/reports/paired_packet_growth_20261201/LEDGER_PENDING.md": {
+      "bytes": 6981,
+      "sha256": "93c08c6159ac9ba80aae7aaf34fb4ac8f13cb053bc9cacc5d0a89be455e8641d",
+      "git_blob": "99d0a171494e3bfe376841bd55676ad6a3c7ec02"
+    },
+    "diagnostics/erdos1052-research/reports/paired_packet_growth_20261201/README.md": {
+      "bytes": 11776,
+      "sha256": "4cc1e6105f217d9ba1af474d18081338e3dc9edb102205dcf215d6e7b1c02cef",
+      "git_blob": "ab0e4fb23d4ca8393345a3005f642ca0d6c6c24b"
+    },
+    "diagnostics/erdos1052-research/reports/paired_packet_growth_20261201/validation.log": {
+      "bytes": 144,
+      "sha256": "b7da8dc46f81695c3ed7dadef6cfb6f12efadc8d19e756b4b5a352d5180f472f",
+      "git_blob": "9ab19016f63a0bbf56c1e8f246f96053edb79e38"
+    },
+    "diagnostics/erdos1052-research/reports/prefix_tree_20261130/README.md": {
+      "bytes": 5206,
+      "sha256": "bc2dda9559c07ca9e493a543b226054c1b6fd02e15c5f618c0787891fba7d9aa",
+      "git_blob": "854e28bb9898291a8dddd010786141ef2b2342d8"
+    },
+    "diagnostics/erdos1052-research/reports/residue_languages_20261201/LEDGER_PENDING.md": {
+      "bytes": 6111,
+      "sha256": "2be9341ae696c972292f2407f852a3099fe627e1ef91fa6e59af4b9312b33ac5",
+      "git_blob": "d1fed8220eea902e40bdd0d5cd97afbb60d54144"
+    },
+    "diagnostics/erdos1052-research/reports/residue_languages_20261201/README.md": {
+      "bytes": 13684,
+      "sha256": "c410919842e19bb37484251a8764ca8ff49841d17584f446989493ccdc8acb68",
+      "git_blob": "611adc4566e4317b829a3d34a2b9f9bd7d714715"
+    },
+    "diagnostics/erdos1052-research/reports/residue_languages_20261201/validation.log": {
+      "bytes": 316,
+      "sha256": "147f0dcbd7bccfd05a586323512be1f17ecfb090a6683d64b2912b59dde269ad",
+      "git_blob": "d6296ea27e809563742d1e0370f729cf5512a1a9"
+    },
+    "diagnostics/erdos1052-research/reports/source_count_matveev_20261201/Erdos1052SourceCount.lean": {
+      "bytes": 941,
+      "sha256": "d91538333f565dcde448e78ee08bdf0cb62e83ef679f742ef4c0c6946bb01f81",
+      "git_blob": "017304203b2eccab7096fba10fb3b6529392bef6"
+    },
+    "diagnostics/erdos1052-research/reports/source_count_matveev_20261201/README.md": {
+      "bytes": 5619,
+      "sha256": "529755b4931ad886737bd774604a38793bc20cd2e4c44d0b8e8babe82c30106d",
+      "git_blob": "0f38a768ede5f3cd0bdc607533ec8a12b9633991"
+    },
+    "diagnostics/erdos1052-research/reports/source_count_matveev_20261201/audit.py": {
+      "bytes": 3231,
+      "sha256": "8fed5a6a55521bd886406d3be8d648ea42fb2a499d331a8c277c95c91ee93d55",
+      "git_blob": "934e8eb3db0bd1f6978c1e84e6bc57253a388ebb"
+    },
+    "diagnostics/erdos1052-research/reports/source_count_matveev_20261201/verification.json": {
+      "bytes": 948,
+      "sha256": "726a6593c3ad1f7c93c825726728a9db3e24aeb60bf58ada58c6afdace06f4de",
+      "git_blob": "22658879ef79d9ed09a25509d52ec8231934bcaa"
+    },
+    "diagnostics/erdos1052-research/reports/twin_mersenne_packets_20261201/LEDGER_PENDING.md": {
+      "bytes": 6796,
+      "sha256": "c60493a0f500abfab271de62420cc15b4cc9a2749e886d6735d00a4663b0dfdd",
+      "git_blob": "31819b9083739438e2add8f77ca642e860c3aea5"
+    },
+    "diagnostics/erdos1052-research/reports/twin_mersenne_packets_20261201/README.md": {
+      "bytes": 15228,
+      "sha256": "d92d1e89c7ca803b921c7f87de6cd78e3779b4473fe0f2b4ae133722c81122b6",
+      "git_blob": "8c8df8877bba508dd1d601dc290804217742603d"
+    },
+    "diagnostics/erdos1052-research/reports/twin_mersenne_packets_20261201/validation.log": {
+      "bytes": 162,
+      "sha256": "db5e2488352ba0a6195f3483ccad7f72dfc36bf99f44abfe228850459668e8f1",
+      "git_blob": "40e812faaf6d33318e62afb51e481e600f424c70"
+    }
+  }
+}

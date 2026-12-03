@@ -1,0 +1,4 @@
+<!-- common-prefix-cover-index-20261202 -->
+### 2026-12-02 — Uniform common-prefix cover for arbitrary H2 families
+
+[Mathematical proof](reports/common_prefix_cover_20261202/README.md), [audit](reports/common_prefix_cover_20261202/audit.py), [independent checker](reports/common_prefix_cover_20261202/verify.py). Explicit m(K) ensures a>m => at least K+1 ordinary primes <=2^m, without fixed X/e or inclusion. Families where no r members share >K ordinary primes have a finite explicit cardinality bound; every divergent family must have arbitrarily large common finite downward-closed sets among infinitely many members. Conditional family-size cap, not unconditional a cap or a bound on shared descendants. Exact arithmetic replay, no new Lean acceptance. Latest ledger retrieval blocked by 429; append pending.

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-12-01T03:49:21.041110+00:00",
+  "purpose": "Transport-only supplement to the frozen research snapshot: formal branch ancestry and single-file-change evidence, with the shallow-clone three-dot limitation disclosed.",
+  "frozen_snapshot_modified": false,
+  "new_main_fetch_performed": false,
+  "current_main_reference": "e26322f602db05ee63eb5fc67dc7343af1391b23",
+  "current_main_three_dot_diff_verified": false,
+  "current_main_three_dot_limit": "The shallow checkout does not establish a merge base for git diff e26322f...<formal head>. Latest-main target/rule compatibility is recorded separately and does not itself prove full branch ancestry.",
+  "erdos1052_r2": {
+    "source_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+    "original_public_head": "3fcc99e08f810e63d629b551344830161f348bc3",
+    "original_tree": "c7d7f87fcb6ef1485c5dd6abd60532d80604ba95",
+    "original_parent_from_actual_commit_object": "e0807e95447a30fddee935b1500e5408393f354c",
+    "original_parent_check": {
+      "command": "git show --no-patch --format=raw 3fcc99e",
+      "exit_code": 0,
+      "kind": "fresh local Git commit-object inspection"
+    },
+    "historical_one_file_evidence": {
+      "record": "source/fork_recovery/r2_previous_verification_status.json",
+      "record_sha256": "78b6b904c6402f449029b2b45b3566ddb5639196ace17ca90e9cf50c2f300702",
+      "record_scope": "Recovered fixed historical publication/verification receipt, not a new GitHub comparison.",
+      "source_changed_files": 1,
+      "source_git_blob": "e11608fafc0a2ca9b2f6f919fd75d593e2645994",
+      "source_sha256": "5237bdc89cc5594c9e5574d98a4fccb8d9d2acd9cf4ef0f8b3fed028fd9d76da",
+      "remote_bytes_and_blob_verified": true,
+      "matching_historical_body": "source/fork_recovery/R2_PREVIOUS_PR_BODY.md",
+      "body_sha256": "ec14acb55372572569da8836ff48274b0d15215d4f09192c080ddd483229add6",
+      "body_exact_statement": "Exactly one new Lean file is added."
+    },
+    "local_repair_head": "1a2101e6b3a825c81fa03d9e12a48ce3e400ed95",
+    "local_repair_tree": "3f5a66315e864e1a5e9bc31ce90d1158e5937050",
+    "local_repair_parent_from_actual_commit_object": "3fcc99e08f810e63d629b551344830161f348bc3",
+    "fresh_repair_diff": {
+      "command": "git diff-tree --no-commit-id --name-status -r 3fcc99e08f810e63d629b551344830161f348bc3 1a2101e6b3a825c81fa03d9e12a48ce3e400ed95",
+      "exit_code": 0,
+      "changes": [
+        {
+          "status": "M",
+          "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean"
+        }
+      ],
+      "other_changed_paths": []
+    },
+    "original_parent_tree_diff_attempt": {
+      "command": "git diff-tree --no-commit-id --name-status -r e0807e95447a30fddee935b1500e5408393f354c 3fcc99e08f810e63d629b551344830161f348bc3",
+      "status": "cancelled after missing-object/network wait with no output",
+      "exit_code": 130,
+      "result_verified": false
+    },
+    "github_current_compare_attempt": {
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/compare/e26322f602db05ee63eb5fc67dc7343af1391b23...3fcc99e08f810e63d629b551344830161f348bc3",
+      "status": "ReadTimeout",
+      "result_verified": false,
+      "repeat_attempts": 0
+    },
+    "conclusion": "The exact old receipt reports a one-file public submission and the actual old head is a direct child of e0807e9. The fresh local repair changes only that same file. No diagnostics changes are indicated by this evidence. A latest-main three-dot diff was not independently completed in this shallow checkout."
+  },
+  "friedland_seven_split": {
+    "source_path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+    "local_head": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+    "local_tree": "31dfe991d7294e5b1b912cf2bd6360ef377a4bc3",
+    "parent_from_actual_commit_object": "31c30ca6899c6dd1a66b267570edeed880b662a1",
+    "fresh_parent_diff": {
+      "command": "git diff-tree --no-commit-id --name-status -r 31c30ca6899c6dd1a66b267570edeed880b662a1 8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+      "exit_code": 0,
+      "changes": [
+        {
+          "status": "A",
+          "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean"
+        }
+      ],
+      "other_changed_paths": []
+    },
+    "conclusion": "A fresh direct one-file addition to the recorded main base is confirmed by actual local commit/tree objects; latest-main three-dot ancestry remains limited by the shallow checkout."
+  },
+  "relation_to_other_checks": {
+    "compatibility_record": "verification/FINAL_MAIN_COMPATIBILITY.json",
+    "compatibility_scope": "Exact actual ancestors, rules and free submission slots at final main; not a full fork-branch merge-base proof.",
+    "lean_scope": "Both formal sources separately have complete local official-checker acceptance; mathematical/kernel acceptance does not prove GitHub diff cleanliness.",
+    "remote_status": "No new formal remote branch update or upstream PR creation is claimed."
+  },
+  "transport_check": "In a normally authenticated checkout with the relevant main ancestry available, confirm git diff --name-status origin/main...<formal branch> contains exactly the expected new reduction file before creating the PR. The preserved one-file patch can also be applied to a fresh main branch if an unexpected diff appears.",
+  "active_read_session_after_check": null
+}

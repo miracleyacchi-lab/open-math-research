@@ -1,0 +1,12 @@
+reuse {'a': 5, 'b': 8, 'ns': [2, 2], 'm': 3, 'r': 18, 'p': 1009, 'ds': [2, 2], 'rank': 4, 'extra': 11, 'attempts': 11, 'old_aux_condition': False}
+reuse {'a': 6, 'b': 9, 'ns': [3, 3], 'm': 3, 'r': 18, 'p': 1009, 'ds': [3, 3], 'rank': 6, 'extra': 9, 'attempts': 10, 'old_aux_condition': False}
+reuse {'a': 7, 'b': 12, 'ns': [4, 4], 'm': 3, 'r': 25, 'p': 1009, 'ds': [3, 3], 'rank': 6, 'extra': 14, 'attempts': 14, 'old_aux_condition': False}
+reuse {'a': 6, 'b': 12, 'ns': [3, 3, 3], 'm': 3, 'r': 29, 'p': 1009, 'ds': [1, 1, 1], 'rank': 3, 'extra': 17, 'attempts': 17, 'old_aux_condition': False}
+Traceback (most recent call last):
+  File "/mnt/data/friedland-shared-pivot-20261203/verify.py", line 85, in <module>
+    construct(a,b,[n]*k,m,d,p,20261203+a+b+p,'reuse')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/friedland-shared-pivot-20261203/verify.py", line 8, in construct
+    assert k>=2 and min(ds)>0 and r>=N and a-max(ns)>=m>=2 and K<=m*(m-1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

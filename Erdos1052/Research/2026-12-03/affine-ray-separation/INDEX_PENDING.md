@@ -1,0 +1,4 @@
+<!-- affine-ray-separation-20261203-index -->
+### 2026-12-03 — Multiple affine-ray error separation
+
+[Proof and verification](reports/affine_ray_separation_20261203/README.md). For a fixed seed with unary extensions of common cumulative 2,5-valuation totals up to fixed offsets, both-source exact resultant plus the p-adic Subspace Theorem excludes polynomially small affine-error spread; fixed-e binary-only case uses first-order algebraic approximation and the same theorem. Bounded spread / common word yields conditional uniform a bound, not original H2. Non-effective existence proof, no numerical bound claimed. [Audit](reports/affine_ray_separation_20261203/audit.py) and [independent verifier](reports/affine_ray_separation_20261203/verify.py). No GitHub communication or new Lean acceptance; pending local append.

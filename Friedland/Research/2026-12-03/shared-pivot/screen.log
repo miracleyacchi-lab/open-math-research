@@ -1,0 +1,12 @@
+formats excluding known odd-square exceptions 117686
+(False, False, False) 107939 (3, 3, 4, 5, [None, None, None])
+(False, False, True) 1291 (8, 14, 34, 71, [None, None, (3, (2, 2), [3, 3], 7)])
+(False, True, False) 368 (3, 4, 4, 6, [None, (2, (1, 1), [1, 1], 4), None])
+(True, True, False) 1301 (3, 6, 8, 10, [(2, (1, 1), [1, 1], 4), (2, (1, 1), [1, 1], 4), None])
+(True, True, True) 6787 (5, 7, 20, 24, [(2, (1, 1), [1, 1], 4), (2, (1, 1), [1, 1], 4), (2, (1, 1), [1, 1], 4)])
+old aux condition (at least one pair) 8088
+new reuse (at least one pair) 8456
+two-axis (at least one pair) 8078
+reuse new beyond old 368
+two-axis new beyond reuse 1291
+These are local applicability counts, not full-rank certificates.

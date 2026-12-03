@@ -1,0 +1,4 @@
+<!-- dominant-frontier-20261203-index -->
+### 2026-12-03 — Dominant-root square-window rigidity and bounded-return cap
+
+- [Proof](reports/dominant_frontier_20261203/README.md), [exact audit](reports/dominant_frontier_20261203/audit.py), [independent verifier](reports/dominant_frontier_20261203/verify.py). For a rational infinite complete ordinary forest, fixed K,C and eta<1/(2K+2), only finitely many cuts with other-root product Q<=C*p^eta and at most K vertices in (p,p^2]. Evertse Theorem 2 with outside-S factors, no smoothness assumption on the integer residual r. D(B0,C,K), no K consecutive high prefixes violating Q<=C*p^(1/[4(K+1)]), gives a computable exponent cap without X/e/leaf-count caps; permits multiple high roots. 720 exact controls and 12 closed gap rows, independent agreement. Unconditional H2 remains open; no Lean acceptance. Publication pending after 429.
