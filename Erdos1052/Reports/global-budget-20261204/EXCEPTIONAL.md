@@ -47,7 +47,7 @@ Because $11\notin\mathcal P$, one has $11\mid Q/d$ and $u\not\equiv0\bmod11$. Th
 $$
  \sum_{a\in U}T(a,b)
  \le\frac{\varphi(d)}d
- \left(\sum_{\substack{k\in\mathcal T\\(k,Q/d)=1}}\frac1k-2^{-9}\right)
+ \left(\sum_{\substack{k\in\mathcal T\$k,Q/d)=1}}\frac1k-2^{-9}\right)
  \le\prod_{\substack{p\in\mathcal P\\p>y}}(1-1/p)^{-1}-2^{-9}/B. \tag{2}
 $$
 In the main Euler product the factors for $p\mid d$ cancel $\varphi(d)/d$, and $\varphi(d)/d\ge 1/B$. The right side is independent of $b$ and tends to $1-2^{-9}/B$. Fix $y$ sufficiently large, and fix a constant $\rho<1$ strictly larger than every column sum. Fix also $c$ with $\rho<c<1$.
@@ -82,6 +82,12 @@ $$
 $$
 
 Here $(p+1)^\sigma/p^\sigma\le1+1/X_0$. The three bounds sum to at most $\delta$. Since $V_{X_0}=0$, the induction holds at every cutoff. Taking the limit gives (1) because $F$ is fixed and finite. In particular $\#\{p\in\mathcal P:p\le z\}\ll z^\sigma$.
+
+## The one possible exceptional path for either parity of the exponent of 5
+
+In every exact FiveSupport forest, with either parity of $e$, all ordinary labels outside the same set $\mathcal P$ lie on at most one directed path. In particular among any mutually incomparable ordinary labels at most one can be outside $\mathcal P$.
+
+Indeed, there is at most one ordinary prime $b>5$ with $b\equiv2\bmod3$, since two such labels would both supply the ordinary prime 3 by their successors, whereas 3 has valuation at most one on the right of the exact balance. If there is no such $b$, increasing induction places every label in $\mathcal P$. Otherwise an ordinary $p\notin\mathcal P$ either equals $b$ or has an ordinary child outside $\mathcal P$ by its defining recursion. The seeds include 2, 3 and 5. Descent reaches $b$, and uniqueness of the supplier of every ordinary prime makes its chain of ancestors a single path. For a parent $p$ and ordinary child $r$, evenness of $p+1$ gives $p-1\ge2(r-1)$. Consequently the portion of that path above $Y\ge2$ has reciprocal sum at most $2/(Y-1)$. Together with (1) this gives a uniform ordinary abundancy tail $\sum_{p>Y}\log(1+1/p)\ll Y^{\sigma-1}$ in any exact FiveSupport forest. For individual forests the stronger $O((\log Y)^2/Y)$ estimate was already proved in [ledger K25](../../LEDGER.md). The structural conclusion concerns the same prime set across all solutions and permits one exception per antichain.
 
 ## Exceptional packet count
 

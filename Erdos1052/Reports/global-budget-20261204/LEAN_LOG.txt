@@ -1,0 +1,44 @@
+BUILD denotes a temporary directory. The pinned bin directory is on PATH; LEAN_PATH=$BUILD.
+[global-budget-20261204] $ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0
+[global-budget-20261204] $ lean -o $BUILD/BudgetCore.olean BudgetCore.lean
+'Erdos1052.GlobalBudget.chainTelescopes' depends on axioms: [propext, Quot.sound]
+'Erdos1052.GlobalBudget.dyadicStep' depends on axioms: [propext, Quot.sound]
+'Erdos1052.GlobalBudget.anchoredRayAbundancy' depends on axioms: [propext, Quot.sound]
+'Erdos1052.GlobalBudget.count_le_charge_sum' depends on axioms: [propext, Quot.sound]
+'Erdos1052.GlobalBudget.fiveBlockOddCofactor' depends on axioms: [propext, Quot.sound]
+'Erdos1052.GlobalBudget.numberOutsideFive_le_binaryExponent' depends on axioms: [propext, Quot.sound]
+'Erdos1052.GlobalBudget.weakBudgetSqueeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+[global-budget-20261204] $ leanchecker -v BudgetCore
+replaying BudgetCore
+exit 0
+[paired-adic-growth-20261204] $ lean -o $BUILD/PacketBounds.olean PacketBounds.lean
+'Erdos1052.PairedAdic.distinguished_bound' depends on axioms: [propext, Quot.sound]
+'Erdos1052.PairedAdic.remaining_charge_bound' depends on axioms: [propext, Quot.sound]
+'Erdos1052.PairedAdic.linear_from_squares' depends on axioms: [propext, Quot.sound]
+exit 0
+[paired-adic-growth-20261204] $ leanchecker -v PacketBounds
+replaying PacketBounds
+exit 0
+[paired-adic-growth-20261204] $ lean -o $BUILD/DigitCertificate.olean DigitCertificate.lean
+'Erdos1052.DigitCertificate.excludeLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.DigitCertificate.excludeHighRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.DigitCertificate.highCheck' does not depend on any axioms
+'Erdos1052.DigitCertificate.lowCheck' does not depend on any axioms
+'Erdos1052.DigitCertificate.checkAllK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.DigitCertificate.highCandidatePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.DigitCertificate.excludeHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+[paired-adic-growth-20261204] $ leanchecker -v DigitCertificate
+replaying DigitCertificate
+exit 0
+
+[global-budget-20261204] $ lean -o $BUILD/Equivalence.olean Equivalence.lean
+'Erdos1052.GlobalBudget.boundedInitialFibers' depends on axioms: [propext, Quot.sound]
+'Erdos1052.GlobalBudget.globalExponentEquivalence' depends on axioms: [propext, Quot.sound]
+exit 0
+[global-budget-20261204] $ LEAN_PATH=$BUILD leanchecker -v Equivalence
+replaying Equivalence
+exit 0
