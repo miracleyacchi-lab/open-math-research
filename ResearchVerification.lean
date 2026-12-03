@@ -1,1 +1,7 @@
 import ResearchVerification.Smoke
+import ResearchVerification.Friedland.MarkedSeedReductionArithmetic
+import ResearchVerification.Friedland.OvermarkedThreeArithmetic
+import ResearchVerification.Erdos1052.Erdos1052AnchoredBinaryCut
+import ResearchVerification.Erdos1052.Erdos1052ForestExpansionGap
+import ResearchVerification.Erdos1052.Erdos1052TransferPrefix
+import ResearchVerification.Erdos1052.Erdos1052NoCarry
