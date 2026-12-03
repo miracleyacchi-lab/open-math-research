@@ -1,0 +1,6 @@
+# Local research handoff — 2026-12-03
+
+- Target unchanged, original H2 open; M = paper proof of paired-packet uniform total charge caps (binary/five), top binary packet degree cap and multi-prime odd-part multiplicity bound. C = integer/rational regression verified by two implementations. P = six Lean arithmetic candidates, not compiled. No new kernel or checker evidence. No absolute a cap.
+- Bounded-X residual: H_top unbounded, persistent finite core/infinite residual remains. Multi-prime odd part has all multiplicities bounded but its labels and dyadic layer may be unbounded. Unbounded-X residual: both per-source maximum packet charges must diverge, no proof eliminating this.
+- Next priority: use both actual source root products and order constraints to exclude simultaneous high packet charges; also handle bounded-X top packet large dyadic charge. Do not count existing leaf/charge lower bounds or sample expansion as progress.
+- Source/target paths, historical blobs, proofs, assumptions and version provenance in README.md and target_from_log.txt. Local material unpublished; all remote work intentionally suspended. No official submission/lease operation; do not change old record or declare DONE.

@@ -1,0 +1,8 @@
+# Pending / local-only
+
+- Original H2 ID unchanged: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.
+- New verified computation: low forest exact disjoint packing and infinite-tail cap, 14 cases; closed structural class if source root3 and one of twelve labels absent, after excluding a<=8 under original parent restrictions.
+- Negative theorem: actual finite prime graphs with required frozen components can exceed ratio 2; two explicit relaxed prefixes pass both source ratio intervals, all displayed exponent congruences and small-source root divisibilities through 16384, both signed-half windows in the odd-e branch, and the projected exact transfer and budget inequalities. Density gives arbitrary late charge hits, hence unbounded a in the relaxation even for fixed X, and also with unbounded X. Not actual solutions or high extensions, and not a claim for all cutoffs.
+- Unresolved: force complete high-source product equality with unique suppliers; bounded X requires actual fixed-e closure, not just small residue constraints; unbounded X requires a genuine global restriction beyond the relaxed ratios. No new full H2 proof or completion-rate increase.
+- Lean: 21 auxiliary candidates, 0 newly kernel-accepted, no checker/axiom audit. Missing pinned parent/checker/toolchain and full formal bridge. See environment.log, UCRT64.md, target_from_log.txt.
+- GitHub remote ledger/index, PR, official note/beat and submission: not attempted per latest instruction. Local original evidence preserved. No assignment, lease, schedule changes. No claim of remote integration or comparison with unseen current ledger.

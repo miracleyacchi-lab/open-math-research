@@ -1,0 +1,109 @@
+{
+  "five_quotient_gaps": 1760,
+  "lattice": [
+    {
+      "minimum": 1,
+      "shape": [
+        1,
+        1
+      ],
+      "tested": 16,
+      "valid": 12
+    },
+    {
+      "minimum": 1,
+      "shape": [
+        2,
+        1
+      ],
+      "tested": 64,
+      "valid": 44
+    },
+    {
+      "minimum": 2,
+      "shape": [
+        2,
+        2
+      ],
+      "tested": 512,
+      "valid": 304
+    },
+    {
+      "minimum": 2,
+      "shape": [
+        3,
+        2
+      ],
+      "tested": 4096,
+      "valid": 2316
+    },
+    {
+      "minimum": 2,
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "tested": 256,
+      "valid": 128
+    },
+    {
+      "minimum": 2,
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "tested": 4096,
+      "valid": 1792
+    },
+    {
+      "minimum": 3,
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "tested": 65536,
+      "valid": 20480
+    }
+  ],
+  "quotient": {
+    "coprime_packets": 395,
+    "normalizations": 474,
+    "small_positive_charge_gaps": 4428
+  },
+  "root_order": 38000,
+  "sources": {
+    "examples": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        6,
+        1,
+        2
+      ],
+      [
+        10,
+        2,
+        3
+      ],
+      [
+        18,
+        3,
+        7
+      ],
+      [
+        22,
+        4,
+        6
+      ]
+    ],
+    "source_controls": 5,
+    "source_edges": 5
+  }
+}

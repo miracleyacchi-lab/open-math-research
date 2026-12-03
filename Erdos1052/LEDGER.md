@@ -1116,3 +1116,53 @@ M: exact positive balance, e=4u with u odd and 3 absent from D5 (in particular 4
 M/C: construct finite closed supersets C(S) of possible root labels per disjoint leaf subset; include every leaf, every merge of smaller disjoint blocks, and every unary transition q->2^h*q-1 for the necessary alphabet. The independent verifier proves closure by checking every transition/merge and explicit rejection witness; induction over arbitrary finite actual trees proves coverage without a depth/vertex/root-count cutoff. Rejections only exact size/residue/fixed-label incompatibility, nontrivial divisor or explicit strong Miller-Rabin compositeness witness. Retained labels may be composite, safe for the upper bound. Apply exact order condition at true roots, then maximize products over disjoint leaf sets. Case A (all D5' h<=11, arbitrary branching): 4631 states, 56701 rejection witnesses, 61326 closure checks, Pmax=7938783664608283349041, Q(36)>Pmax, e<=28. Case B (all D5' h<=193, unary): 691 states, 33217 rejection witnesses, 33859 closure checks; all root-candidate sets empty, Q<=1, e<=4. Both contradict e>=41 and close entire stated structural classes independent of a,X,depth and exponent-search range. These additional structural assumptions are not proved universally.
 
 C: generator and independent verifier run and rerun byte-identically, ALL_PURE_TREE_UPPER_BOUND_CERTIFICATES_REPRODUCED. [Report and scripts](erdos1052-research/reports/pure_tree_cap_20261202/README.md), fixed complete public reproducibility bundle commit 21b115bbf91ae50d51e22ca3e6991b390a0cb395. Readbacks all exact: README 4a05d7f056d4377c27312e4773d3aafd8aa6357b, audit.py 35106d736bfc3c08a77ce0cba7b90be381eabe57, verify.py 2458f8b0db538a1b1e21fa70152d6d6804dc5266, verification.json efac7fb058c8e48c2c9dd80032e5a1e32fc4e62e, independent.json 2252911075e23b93b24f6302a17a3f0a5945dd65, RUN.sh d031f8b37686a1e5c9f784bf44d362aa43994348, SHA256SUMS 230ca05bbf40c8909d34632d22b1eaec60fd92d9. Raw certificate.json generated locally and preserved, SHA256 a38bc350c942d27b0076a7280f56f7ca39c355c7ba3f4008ef2f475e157f972a; reproducible from public generator, not claimed separately uploaded. Python 3.10+ standard library; bash RUN.sh. Lean/lake absent; no kernel acceptance or axiom audit, K increment 0. O: unrestricted h and arbitrary positive t or branching outside the proved classes; general H2 absolute upper bound still open. No numeric completion increase, no further lower-bound-only campaign. Next seek control of arbitrary mixed five-source trees and high binary source product, not just a larger H cutoff.
+
+
+<!-- 20261203-conversation-recovery-v1 -->
+## 2026-12-03 — Recovery of conversation-only research records (archival, no new K)
+
+Recovered 40 missing text files from eight December 3 conversation bundles, with exact Git blob SHA-1 match to the independently inspected local ZIP members. These are previous research results, not new proof discoveries or new verification. Existing files and imports were preserved. The original H2 remains open. These archived Lean files are NOT active ResearchVerification modules and must be ported and separately checked before claiming kernel acceptance. The original ZIPs also contain reproduction scripts and logs not all accessible through the text-file transfer; the remaining files are pending an exact-byte import. No claim of completeness for all older archives. No change to official target, submission, assignment, or lease.
+
+| Archived path | Original blob SHA |
+|---|---|
+| [persistent_core/README.md](Research/2026-12-03/Recovered/persistent_core/README.md) | `7ab874299c8bb6e56c508bab9af993d165d68f72` |
+| [persistent_core/PersistentCoreArithmetic.lean](Research/2026-12-03/Recovered/persistent_core/PersistentCoreArithmetic.lean) | `e08898a6430e7cc7bdbb3f072c333b14bb8ae148` |
+| [persistent_core/independent.json](Research/2026-12-03/Recovered/persistent_core/independent.json) | `1b39a19c6df595099df1181d4a067b2e6502babe` |
+| [persistent_core/UCRT64.md](Research/2026-12-03/Recovered/persistent_core/UCRT64.md) | `eba042d61699fe9c320302ba5c9a0f0cf61b79c6` |
+| [cyclotomic_charge/README.md](Research/2026-12-03/Recovered/cyclotomic_charge/README.md) | `a874eafe9cab9ebc0ae243452699d69a131a82c1` |
+| [cyclotomic_charge/CyclotomicChargeArithmetic.lean](Research/2026-12-03/Recovered/cyclotomic_charge/CyclotomicChargeArithmetic.lean) | `4f4b8ee64956ce8bbf211c9d977fa74d67346ea6` |
+| [cyclotomic_charge/independent.json](Research/2026-12-03/Recovered/cyclotomic_charge/independent.json) | `d9aaf35aa3ec335d14e803871c5aa05382eaed50` |
+| [cyclotomic_charge/UCRT64.md](Research/2026-12-03/Recovered/cyclotomic_charge/UCRT64.md) | `946d46d0e503d58d9502d091eb59dfbf46faca8d` |
+| [cyclotomic_charge/PENDING_LOCAL.md](Research/2026-12-03/Recovered/cyclotomic_charge/PENDING_LOCAL.md) | `f1b52fe2596d85422b69a8eac19f0ad7a2b0b6c5` |
+| [gap_growth/README.md](Research/2026-12-03/Recovered/gap_growth/README.md) | `8dba0e5221f99ae8694bdca1881f5aee86b0ae15` |
+| [gap_growth/GapGrowthArithmetic.lean](Research/2026-12-03/Recovered/gap_growth/GapGrowthArithmetic.lean) | `31a43a7c85dc03b841a914c14147629e282c63ca` |
+| [gap_growth/independent.json](Research/2026-12-03/Recovered/gap_growth/independent.json) | `85835d2148527472d1b2f7ea080e5d4cef39ccb0` |
+| [gap_growth/UCRT64.md](Research/2026-12-03/Recovered/gap_growth/UCRT64.md) | `4350ab90ded555883a10e1c5ce4f829d58456094` |
+| [gap_growth/PENDING_LOCAL.md](Research/2026-12-03/Recovered/gap_growth/PENDING_LOCAL.md) | `bbea98d12007a923bc9cdc0aeb6e93ef2a913bfb` |
+| [valuation_skeleton/README.md](Research/2026-12-03/Recovered/valuation_skeleton/README.md) | `24e39e0e31740b290159b59f1ee3490ba6ae6c86` |
+| [valuation_skeleton/ValuationSkeletonArithmetic.lean](Research/2026-12-03/Recovered/valuation_skeleton/ValuationSkeletonArithmetic.lean) | `bf6bc341b18b680efe8d8943f48f5d2113cb76d1` |
+| [valuation_skeleton/independent.json](Research/2026-12-03/Recovered/valuation_skeleton/independent.json) | `cbad1f7b8a2e01b0d585f6ffeeef257b6526f4bd` |
+| [valuation_skeleton/UCRT64.md](Research/2026-12-03/Recovered/valuation_skeleton/UCRT64.md) | `d338c649b69fbe942eb8f10987be0fb77fe46252` |
+| [valuation_skeleton/PENDING_LOCAL.md](Research/2026-12-03/Recovered/valuation_skeleton/PENDING_LOCAL.md) | `2a2ded02e0e30fff8a16cd4105fe364407afbf57` |
+| [pruning_blocks/README.md](Research/2026-12-03/Recovered/pruning_blocks/README.md) | `ea362f2a655bef3b2d4c2497326bf9242afb3eae` |
+| [pruning_blocks/PruningBlockArithmetic.lean](Research/2026-12-03/Recovered/pruning_blocks/PruningBlockArithmetic.lean) | `a4e319fb924dbcb4e01e314aaba93856f918b7b3` |
+| [pruning_blocks/independent.json](Research/2026-12-03/Recovered/pruning_blocks/independent.json) | `fbdc68497e353074c206e42df952c99687f7e939` |
+| [pruning_blocks/UCRT64.md](Research/2026-12-03/Recovered/pruning_blocks/UCRT64.md) | `9a7f3a8ccfc68627b2081494b71233003362b581` |
+| [pruning_blocks/PENDING_LOCAL.md](Research/2026-12-03/Recovered/pruning_blocks/PENDING_LOCAL.md) | `000ee07b54294b13afebdf23e9aea8a10c7cb1f0` |
+| [run_compression/README.md](Research/2026-12-03/Recovered/run_compression/README.md) | `fb7b13b74c8246476582371f1972cd03a721069a` |
+| [run_compression/RunCompressionArithmetic.lean](Research/2026-12-03/Recovered/run_compression/RunCompressionArithmetic.lean) | `f5bce68bd2e97233abbebae4a90c58c6d6bec707` |
+| [run_compression/anchor_independent.json](Research/2026-12-03/Recovered/run_compression/anchor_independent.json) | `ced3c1986141245bf1abc7bc0a65d8669b6c306d` |
+| [run_compression/UCRT64.md](Research/2026-12-03/Recovered/run_compression/UCRT64.md) | `3166b2e62b07c6aaf7a6f2ce6ed0fa58868926fe` |
+| [run_compression/PENDING_LOCAL.md](Research/2026-12-03/Recovered/run_compression/PENDING_LOCAL.md) | `5b58a1489c05e12766c3d3f340b8f31e3cc5557d` |
+| [anchor13/README.md](Research/2026-12-03/Recovered/anchor13/README.md) | `a96bd9fb3b4469523b4651d2ec1845024fe6d331` |
+| [anchor13/Anchor13Arithmetic.lean](Research/2026-12-03/Recovered/anchor13/Anchor13Arithmetic.lean) | `fdd6704f4c2e0d55ac94b63c6eb0e9c1479c174d` |
+| [anchor13/independent.json](Research/2026-12-03/Recovered/anchor13/independent.json) | `ed7566868f364b61ce0aba6d53d188fb67bf89d2` |
+| [anchor13/UCRT64.md](Research/2026-12-03/Recovered/anchor13/UCRT64.md) | `dd5d8bf10a1e2a4eaecec7c99b8aa78fee95d2f6` |
+| [anchor13/PENDING_LOCAL.md](Research/2026-12-03/Recovered/anchor13/PENDING_LOCAL.md) | `787c90a863b79c6e2bbd42e01f8da69673cc1ffe` |
+| [packing_relaxation/README.md](Research/2026-12-03/Recovered/packing_relaxation/README.md) | `221971a1eb521b17920f537475a4b4acc0b089a6` |
+| [packing_relaxation/PackingArithmetic.lean](Research/2026-12-03/Recovered/packing_relaxation/PackingArithmetic.lean) | `ff94c9e31af02e12f8da0c2b90a519a75eb41ed5` |
+| [packing_relaxation/independent.json](Research/2026-12-03/Recovered/packing_relaxation/independent.json) | `1a9f0b1480b83e65f718d543f0c71130b74a82ee` |
+| [packing_relaxation/local_relaxation.json](Research/2026-12-03/Recovered/packing_relaxation/local_relaxation.json) | `a4f0f318c183ec62e6af9d3332b0a0ce2820896f` |
+| [packing_relaxation/UCRT64.md](Research/2026-12-03/Recovered/packing_relaxation/UCRT64.md) | `9657c653a5e523bfa090cdf3625d06d3582f40f7` |
+| [packing_relaxation/PENDING_LOCAL.md](Research/2026-12-03/Recovered/packing_relaxation/PENDING_LOCAL.md) | `dec7134be6b3a13faa60f872bf413c45ab6fefa1` |
+
