@@ -47,7 +47,7 @@ Because $11\notin\mathcal P$, one has $11\mid Q/d$ and $u\not\equiv0\bmod11$. Th
 $$
  \sum_{a\in U}T(a,b)
  \le\frac{\varphi(d)}d
- \left(\sum_{\substack{k\in\mathcal T\$k,Q/d)=1}}\frac1k-2^{-9}\right)
+ \left(\sum_{\substack{k\in\mathcal T,\;\gcd(k,Q/d)=1}}\frac1k-2^{-9}\right)
  \le\prod_{\substack{p\in\mathcal P\\p>y}}(1-1/p)^{-1}-2^{-9}/B. \tag{2}
 $$
 In the main Euler product the factors for $p\mid d$ cancel $\varphi(d)/d$, and $\varphi(d)/d\ge 1/B$. The right side is independent of $b$ and tends to $1-2^{-9}/B$. Fix $y$ sufficiently large, and fix a constant $\rho<1$ strictly larger than every column sum. Fix also $c$ with $\rho<c<1$.
