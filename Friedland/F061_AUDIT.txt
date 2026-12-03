@@ -1,0 +1,29 @@
+F061 exact audit, 2026-12-03. Python NumPy 2.3.5, SymPy primitive roots and primality. No floating point rank.
+GRAPH_RANK_EXACT 23104
+JACOBIAN (u,t,k,l; field; rank/dim rows x cols):
+4,4,2,2;1009;48/48x48
+5,5,2,3;1021;75/75x75
+7,7,3,4;1009;147/147x147
+9,9,4,5;1009;243/243x243
+13,13,5,8;1093;507/507x507
+5,7,3,3;1051;105/105x106
+5,7,3,2;1051;99/105x99
+7,11,5,4;2003;231/231x233
+7,11,5,3;2003;222/231x222
+3,8,5,1;1009;71/72x71
+3,8,5,2;1009;72/72x79
+8,3,1,5;1009;71/72x71
+1,7,3,0;1009;17/21x17
+1,7,3,1;1009;21/21x24
+6,10,4,3;1021;174/180x174
+6,10,5,3;1021;180/180x180
+6,10,6,3;1021;180/180x186
+Independent scalar reconstruction and transpose elimination: all except square widths 9 and 13, 15/15.
+Seed (4,5,7,r10) GF1009 and 1013 both rank140/140x160 via both eliminations. Family arithmetic 10201/10201.
+Random preliminary 51/51. First tool attempt to start streaming command failed before execution; rerun succeeded.
+Local lean/lake/elan not found. No official checker.
+audit.py SHA256 dcb8975fa0b7f3cdeeb3d0264804ecb2f42f1565c87ac50a17cfe58dd891a588
+audit.log SHA256 833b73f7141e261bcd9e54bdf60f075aef7472241a25826f134a9a99188bf782
+seed.py SHA256 b51d824303109e298088063c9c22f7e6e72aa9cdb6cc247bef721cd9dab71fa9
+seed.log SHA256 3a71feca475a7eb85797bbef7fee3c4fa6c808928c46675199619a692dd0cd1f
+seed.json SHA256 2fc4e75ed36c2b0cf9708a24f5ac330d58c155cfc74b7ad17b602dca846a6c08
