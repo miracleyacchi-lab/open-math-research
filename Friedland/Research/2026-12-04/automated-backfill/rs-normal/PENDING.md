@@ -1,0 +1,6 @@
+# Local handoff — not remotely reflected
+Target: Arxiv.0805.3777.isGenericRank_of_le_critical. Full conjecture remains unsolved in this research.
+- Proven on paper: normal intersection formula for all subsets, exact normal sum formula for s<=a (δ>=2), with necessary two-normal defect; actual Reed–Solomon realization, monomial degeneration, two-finite-root carry, arbitrary even/odd δ=2 boundary; unconditional generic rank when r<=kq. See PROOF.md.
+- Important obstruction: generic normals are NOT freely independent Grassmannian subspaces; pair sum can be K−2. Reciprocal specialization at s=5 fails; do not use it universally.
+- Next: mixed Gale coordinates across groups for r>kq; prove the one-shared-normal carry test for actual common pairs; generalize marked-coordinate model past s>a. Even exact unweighted sum ranks cannot be assumed sufficient for weighted rank. Need all-format upper and Lean geometry.
+- Exact original type and official checker not retrieved under GitHub pause. No formal submission, Lean environment unavailable (exit 127), all new Lean uncompiled. No remote ledger retrieval or write, no CI. All files here are unreflected; do not overwrite any newer ledger or import archive indiscriminately.
