@@ -23,3 +23,15 @@ Of the retained blocks only $37+1$ supplies 19, to the first power. (The block $
 ```sh
 python verify_no_five.py
 ```
+
+## The prime 7 is also compulsory
+
+Every unitary perfect number with at most seven anchors other than $6,60,90,87360$ is divisible by $105$. The preceding result and the [missing-3 bound](MISSING_PRIMES.md) force 3 and 5. Assume 7 were absent. Delete a large run as above, retaining at most six runs with product $G>U$. The roots 3 and possibly 5 occur among these runs.
+
+For roots other than 3,5,7 the five largest upper bounds obtained by starting from the smallest allowed exponent and continuing the run until its first composite are, in order,
+$$ 80/73,\ 12/11,\ 18/17,\ 64/61,\ 24/23, $$
+at $19,11,17,31,23$. If each remaining source must avoid 3, the corresponding list is
+$$ 80/73,\ 64/61,\ 44/43,\ 320/313,\ 196/193, $$
+at $19,31,43,79,97$. These lists only require checking primes up to 151: above that point the envelope $(b+1)/(b-1)$ is below both fifth-place bounds. At a root that must avoid 3, use exponent at least two when $b\equiv2\pmod3$.
+
+If 3 and 5 have separate runs, their product is at most $(4/3)(26/25)$ and the first four entries of the first list bound the other runs. This gives $G<1.842$. If 3 has exponent at least two and its run contains 5, this run contributes at most $4/3$. The five entries of the first list give $G<1.848$. In the remaining case the run is precisely $3,5$, both singleton. Then the other roots must avoid 3 since $5+1=6$ exhausts it; multiplying the second list by $8/5$ gives $G<1.955$. All three bounds contradict the threshold.

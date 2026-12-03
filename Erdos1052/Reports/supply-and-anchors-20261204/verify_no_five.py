@@ -58,5 +58,27 @@ def check_core():
     assert records == [expected]
 
 
+def check_missing_seven():
+    threshold = F(4096, 2049) * F(1530, 1532)
+    rankings = []
+    for avoid_three in [False, True]:
+        bounds = []
+        for b in range(11, 152, 2):
+            if not prime(b):
+                continue
+            t = 1 if valid_anchor(b, 1) and (not avoid_three or b % 3 != 2) else 2
+            path = list(prefixes(b))[-1]
+            bounds.append((2 ** (len(path) - 1) * F(b, path[-1]) * (1 + F(1, b ** t)), b))
+        top = sorted(bounds, reverse=True)[:5]
+        assert top[-1][0] > F(152, 150)
+        rankings.append([v for v, _ in top])
+        print("five largest roots by run bound, avoid 3 =", avoid_three, [p for _, p in top])
+    free, restricted = rankings
+    assert F(4, 3) * F(26, 25) * prod(free[:4]) < threshold
+    assert F(4, 3) * prod(free) < threshold
+    assert F(8, 5) * prod(restricted) < threshold
+
+
 if __name__ == "__main__":
     check_core()
+    check_missing_seven()

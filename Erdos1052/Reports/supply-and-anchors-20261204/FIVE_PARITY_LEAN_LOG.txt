@@ -1,0 +1,15 @@
+BUILD is a fresh scratch directory on the Lean search path.
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+$ python five_parity_signatures.py
+FiveParity.lean input matches the regenerated signature histogram.
+exit 0
+$ lean -o BUILD/FiveParity.olean FiveParity.lean
+'Erdos1052.FiveParity.block20' does not depend on any axioms
+'Erdos1052.FiveParity.signature_counts' does not depend on any axioms
+'Erdos1052.FiveParity.all_parities_three_short' depends on axioms: [propext, Quot.sound]
+'Erdos1052.FiveParity.no_dyadic_equality' depends on axioms: [propext, Quot.sound]
+exit 0
+$ leanchecker -v FiveParity
+replaying FiveParity
+exit 0

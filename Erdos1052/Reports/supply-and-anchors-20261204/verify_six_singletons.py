@@ -2,7 +2,10 @@
 from fractions import Fraction as F
 from math import prod
 
-from verify_three_runs import prefixes, prime, valid_anchor
+from itertools import product
+
+from verify_five_mid_exponents import solve, geometric_factor
+from verify_three_runs import prefixes, prime, valid_anchor, v_two
 
 
 def weight(b, min_t=1, missing=(), even_if=()):
@@ -61,12 +64,39 @@ def main():
     no7 = F(8,5)*prod(w for w,b in allowed[1:])
     assert no7 < lower
     seven_repeated = (1+F(1,7**3))*F(14,13)
-    assert F(8,5)*seven_repeated*allowed[0+1][0]*allowed[2+1][0]*allowed[3+1][0] < lower
-    assert F(8,5)*F(1+F(1,7**3))*prod(w for w,b in allowed[1:4]) < lower
+    assert F(8,5)*seven_repeated*allowed[1][0]*allowed[3][0]*allowed[4][0] < lower
+    assert F(8,5)*(1+F(1,7**3))*prod(w for w,b in allowed[1:4]) < lower
     for b in (19,31):
         other = 19 if b==31 else 31
         assert (F(8,5)*seven_repeated*weight(b, min_t=2)*
                 weight(other)*weight(43)) < lower
+
+    before_y = F(8,5)*seven_repeated*weight(19)*weight(31)
+    y_cutoff = 1+2*before_y/(lower-before_y)
+    assert 420 < y_cutoff < 421
+    assert before_y*(1+F(1,17**2)) < lower
+    h_y = max(v_two(y+1)+len(run)-1 for y in range(11,421,2)
+              if prime(y) for run in prefixes(y))
+    assert h_y == 7
+    assert all((2**a+1)%p == 0 for a,p in [(12,17),(20,17),(24,257)])
+    assert prime(65537) and 2**16+1 == 65537
+    cases = exact = 0
+    for y in range(11,421,2):
+        if not prime(y) or y in (13,19,31):
+            continue
+        for r19, r31, ry in product(prefixes(19), prefixes(31), prefixes(y)):
+            fixed = {3,5,7,13,65537,*r19,*r31}
+            if fixed.intersection(ry):
+                continue
+            base = F(8,5)*F(14,13)*F(20,19)*geometric_factor(r19)
+            base *= F(32,31)*geometric_factor(r31)*geometric_factor(ry)
+            cases += 1
+            for assignment in solve(base,(7,y,65537),F(2*65536,65537)):
+                if dict(assignment)[7] >= 3:
+                    print('unexpected solution',y,r19,r31,ry,assignment)
+                    exact += 1
+    print('t7 at least 3: a=16 geometries',cases,'exact candidates',exact)
+    assert exact == 0
 
 
 if __name__ == '__main__':

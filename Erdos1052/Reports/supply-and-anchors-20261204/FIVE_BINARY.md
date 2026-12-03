@@ -34,6 +34,21 @@ There are 70 partial geometries before the one-root completion and the special $
 $$
  a+1=6+l+h(b,t_b)+h(c,t_c)+h(d,t_d).
 $$
-All eight exponent parities are checked, subject only to the forced even exponent for $p\equiv2\bmod3$. **None of the 501 geometries admits even one such parity assignment.** Their counts by exponent are $1,116,58,86,4,126,100,2,4,4$ for $a=18,20,28,32,34,38,40,44,48,52$, respectively. Thus no unknown root exponent requires an artificial cutoff. This excludes every remaining five-anchor case.
+Each root charge is at most $v_2(p+1)$. Taking the three charges simultaneously at these maxima already falls short of $a+1$ on every geometry. This final inequality holds for all eight parity assignments, including assignments inconsistent with the modulo-three condition. The earlier modulo-three restrictions used to obtain the geometries still apply.
 
-The [standard-Python certificate](verify_five_binary.py) imports two local routines from the earlier exact gap computations. Run it in this directory with `python verify_five_binary.py` to reproduce the [full per-index counts](FIVE_BINARY_LOG.txt). A second researcher independently reviewed the reverse-path coverage, abundance inequalities, and dyadic count and reproduced all 501 exclusions. The five-anchor classification itself has not been formalized in Lean.
+| $a$ | Geometries with a label above 20000 | Largest unrestricted charge | Smallest shortfall from $a+1$ |
+|---:|---:|---:|---:|
+| 18 | 1 | 16 | 3 |
+| 20 | 116 | 17 | 4 |
+| 28 | 58 | 16 | 13 |
+| 32 | 86 | 17 | 16 |
+| 34 | 4 | 13 | 22 |
+| 38 | 126 | 18 | 21 |
+| 40 | 100 | 17 | 24 |
+| 44 | 2 | 10 | 35 |
+| 48 | 4 | 11 | 38 |
+| 52 | 4 | 11 | 42 |
+
+The [standard-Python certificate](verify_five_binary.py) reconstructs the paths and checks the admissible parities. The [signature extractor](five_parity_signatures.py) groups the 501 geometries by $a$, extension count, and the three roots' sorted valuation/modulo-three permission pairs, giving 165 distinct signatures. Run it to check that the Lean table agrees with the regenerated histogram. [Full enumeration counts](FIVE_BINARY_LOG.txt)
+
+The [Lean certificate](FiveParity.lean) proves that each listed signature misses the required charge by at least three for every choice of exponents' parities. It checks the ten block maxima and counts using ordinary kernel reduction. The geometric coverage, abundance estimates and connection of the signatures to actual integers use the paper argument and Python enumeration. The signature total is axiom-free; the abstract all-parities theorem uses standard propositional extensionality and quotient soundness. Lean 4.33.1 and a separate replay by leanchecker both succeeded. [Kernel log](FIVE_PARITY_LEAN_LOG.txt)
