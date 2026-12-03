@@ -4,7 +4,7 @@ import numpy as np
 def rank(M,prime):
  M=np.array(M,dtype=np.int64,copy=True)%prime; h,w=M.shape;k=0;cols=[]
  for j in range(w):
-  nz=np.flatnonzero(M[k:,j])
+  nz=np.flatnonzero(M[k:,j]);
   if not len(nz):continue
   i=k+int(nz[0]);M[[i,k]]=M[[k,i]];M[k,j:]=M[k,j:]*pow(int(M[k,j]),-1,prime)%prime
   M[k+1:,j:]=(M[k+1:,j:]-M[k+1:,j,None]*M[k,None,j:])%prime
@@ -15,9 +15,9 @@ def rank(M,prime):
 def det_transpose(M,prime):
  A=np.array(M.T,dtype=np.int64,copy=True)%prime;n=A.shape[0];d=1
  for i in range(n):
-  nz=np.flatnonzero(A[i:,i])
+  nz=np.flatnonzero(A[i:,i]);
   if not len(nz):return 0
-  j=i+int(nz[0])
+  j=i+int(nz[0]);
   if j!=i:A[[j,i]]=A[[i,j]];d=-d
   v=int(A[i,i]);d=d*v%prime
   f=A[i+1:,i]*pow(v,-1,prime)%prime
