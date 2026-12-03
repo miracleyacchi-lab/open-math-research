@@ -1,0 +1,10 @@
+F059 exact execution, 2026-12-03. Python NumPy integer modular elimination.
+4233 integer routing cases a=4..24, all v and L in the stated range satisfying (p-3)L>=a.
+Independent set-based lane checker: 1181 cases, 151770 lanes, all exact distinct mark counts and dummy budgets.
+Actual local Jacobian ranks (each at both primes 101 and 1009):
+(a,v,L)=(4,0,2) 48/48; (4,1,2) 96/96; (4,3,2) 240/240;
+(5,1,3) 300/300; (5,2,2) 270/270; (5,5,2) 675/675; (6,1,3) 504/504.
+Initial eps=1 (marked x_i=e_i+e_pred for singleton groups) failed 4 times at GF101 for (4,0,2), rank40/48; corrected to eps=2 with marked eps^2 and dummy eps, all 14 checks succeeded at seed 1. No extrapolation from finite tests.
+Global (5,12,35;r42) GF101 seed20261203, shared x,y, Vandermonde z in seven disjoint blocks: all seven 300x924 matrices rank300; direct whole 2100x2184 rank2100.
+Local lean and lake absent, exit127. Active Lean module contains six arithmetic lemmas only, no proof of full geometry or original conjecture. Local ZIP contains code, logs, paper, SHA256SUMS.
+F058 run 47024060418 jobs verified completed success, step build/recheck/audit success; does not certify paper geometry. F059 CI status to be checked separately.
