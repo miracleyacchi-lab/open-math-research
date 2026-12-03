@@ -1,0 +1,750 @@
+{
+  "format": 1,
+  "destination": "miracleyacchi-lab/open-math-research",
+  "status": "recovered archive originals; no new build or remote publication claim",
+  "lean_count": 73,
+  "expected_legacy_plan_lean_count": 76,
+  "missing_groups": [
+    "seed-link",
+    "cross-standalone",
+    "gale-two-row"
+  ],
+  "original_archives": [
+    {
+      "name": "math_submission_20261201.zip",
+      "sha256": "d43ec4c9591b7ca232d931f45316f776d1ed0398bf2eabda89ff4b7fccb0e288"
+    },
+    {
+      "name": "erdos1052_git_recovery_20261201.zip",
+      "sha256": "65d0d1420cbe853df878dd905383a96f19fd294ec7bc22918854198a6ce17c9f"
+    }
+  ],
+  "source_integrity": {
+    "submission_root_records": 3532,
+    "phase9_manifest_records": 281,
+    "phase9_sources_matching_historical_verifier": 66,
+    "historical_unique_audited_declarations": 293
+  },
+  "files": [
+    {
+      "destination": "Erdos1052/Lean/legacy/critical-resolution/Erdos1052CriticalResolution.lean",
+      "bytes": 2125,
+      "sha256": "d872e01ef0260843f841969d7b90fd514c104f975445550255af2af422af79ad",
+      "blob": "f52d99edd26055e52b0766c6d7f70d092f65b4b7",
+      "source": "erdos1052_git_recovery_20261201.zip::diagnostics/erdos1052-research/archive/critical_resolution_20261130.zip::Erdos1052CriticalResolution.lean",
+      "source_commit": "45d1bdbb58820cefddfa89d136982a98cc0c48ea",
+      "evidence": "Outer recovery manifest and nested archive SHA256SUMS; historical ledger source commit not independently refetched"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/even-five/Erdos1052EvenFiveNinetyFour.lean",
+      "bytes": 7973,
+      "sha256": "5e2a6b244cd9a5e622b1e7ecc7c716a5f727bc44b9f9ffdbd6ec589ac7f5d4de",
+      "blob": "062c71dce109124240b784e055f6228feefd5bb8",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/erdos_prior_extra/erdos1052-h2-odd-exponent-dyadic-20261129/diagnostics/Erdos1052EvenFiveNinetyFour.lean",
+      "source_commit": "46c6cf7ea41400edd8144bb96b24854e2cad57c4",
+      "evidence": "Recovery manifest Git blob and SHA256; historical branch snapshot"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/frontier-gap/Erdos1052FrontierGap.lean",
+      "bytes": 2271,
+      "sha256": "0d197ec03154f6ebe6fb347b65d132d7795db1d180e3b1f86a7d30fa0ff22e2d",
+      "blob": "c3bb6a5ed136f3f333702e8b17dc8b48b0351bc2",
+      "source": "erdos1052_git_recovery_20261201.zip::diagnostics/erdos1052-research/archive/frontier_gap_20261130.zip::Erdos1052FrontierGap.lean",
+      "source_commit": "24336302a9d269bba16dda0a24014889d2feb0aa",
+      "evidence": "Outer recovery manifest and nested archive SHA256SUMS; historical ledger source commit not independently refetched; exact blob also matches ledger"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/odd-five/Erdos1052OddFiveTwoAdic.lean",
+      "bytes": 15187,
+      "sha256": "3355161c2edcb213efbede2b9ab5226aa21262ada0f6b01983e8a2f32d365f3d",
+      "blob": "93467262cf58be770d2fd6d5871e57c20344cac5",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/erdos_prior_extra/erdos1052-h2-odd-exponent-dyadic-20261129/diagnostics/Erdos1052OddFiveTwoAdic.lean",
+      "source_commit": "46c6cf7ea41400edd8144bb96b24854e2cad57c4",
+      "evidence": "Recovery manifest Git blob and SHA256; historical branch snapshot"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/periodic-affine/Erdos1052PeriodicAffine.lean",
+      "bytes": 1277,
+      "sha256": "6c9683d014215606c95920fa5e44064f68804cdd20c69b3d04bb67ec3832a463",
+      "blob": "916071a82a5bcf6294d2b22624b3d4877cc0fd5b",
+      "source": "erdos1052_git_recovery_20261201.zip::diagnostics/erdos1052-research/archive/modular_scc_20261201.zip::modular_scc_20261201/Erdos1052PeriodicAffine.lean",
+      "source_commit": "b07208f7117515a79867e19e54b4f9fcbd4e6429",
+      "evidence": "Outer recovery manifest and nested archive SHA256SUMS; historical ledger source commit not independently refetched"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ActualSmoothTail.lean",
+      "bytes": 7350,
+      "sha256": "46b9a60be8097eda9b9e8bbd7e3d229549a6a448e1281238c9ecef23d63fcdfe",
+      "blob": "8fd4ce8716c8db188f0449a905450538ced4ac4a",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ActualSmoothTail.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/AurifeuilleSource.lean",
+      "bytes": 7184,
+      "sha256": "cc733640ec2952f523fa6aa37627b825f853b29b2c46e4347f4946e4db68f4ed",
+      "blob": "bbb6f9ff3a2f929335436990bd55d6959ac4d17e",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/AurifeuilleSource.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/BalanceCore.lean",
+      "bytes": 6521,
+      "sha256": "a5869e9b04d710458448e33c68d96a515953009c8da10b1ce80cd2263481da74",
+      "blob": "5bd7d567ba4f135585044b136aecd216cbe95347",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/BalanceCore.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/BinarySource.lean",
+      "bytes": 4090,
+      "sha256": "171ec9bd79b79de935569fa1e8e001094bc57755c30fcece68472ee93bc556a2",
+      "blob": "39406268bdad61a4a300db4f2e401024334048e3",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/BinarySource.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/BinarySourceWitnesses.lean",
+      "bytes": 5609,
+      "sha256": "27bb2ebf377db90b4892626c99b823849d73322785425c2e5af3bf4eb5d6e211",
+      "blob": "9e194d0c5fa29c8aaeb922f7c9ee8af9d9da52c4",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/BinarySourceWitnesses.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/BranchDefectAggregation.lean",
+      "bytes": 8682,
+      "sha256": "ced540118dac4ce12ff269308f003923fbe3597fd70754f39ebf84df9a0024b1",
+      "blob": "94528a88cda04181b95bc6d44f11d99aefc239fb",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/BranchDefectAggregation.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/CompletePureFiveObstruction.lean",
+      "bytes": 4791,
+      "sha256": "51f795ee7162a6226e045cad56a828b7f5e9aafe9adeb479468a057566e2f575",
+      "blob": "71b0258cb7d755fd0cba4853dbe5fc3dc71036e8",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/CompletePureFiveObstruction.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/CompleteQuotientPureObstruction.lean",
+      "bytes": 2391,
+      "sha256": "2b68c7a1fe442d725a5121517546a41b5682fff734d7b18412baa968182dd810",
+      "blob": "dccec602cae5e99e0e8c17d08aa96ebfe219bf0b",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/CompleteQuotientPureObstruction.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/CunninghamRayObstruction.lean",
+      "bytes": 2618,
+      "sha256": "6c0c5da7333fd6a4026a8f77a8396898f1c3e2c0747ae74cb52a3fd3c668818b",
+      "blob": "fcc1db7416e0efd1e31bc3ca6108100bfcd9f055",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/CunninghamRayObstruction.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/CyclotomicPackets.lean",
+      "bytes": 4027,
+      "sha256": "505915e6d90ff0b76d70638b0e2c1fbef4438097b8d0ea15fb25e3996eb94627",
+      "blob": "16961a6be4deb2d1c7ca97e434dd0d721a961112",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/CyclotomicPackets.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/DoublingSignedSums.lean",
+      "bytes": 3825,
+      "sha256": "fde012f9a8bdc345edccedbcd7c40dfae1eaa1d910311b468c84640d2ad1004a",
+      "blob": "60925d0d3f4247653cac2e62b5a4f92622d8b083",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/DoublingSignedSums.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/DyadicChainDigits.lean",
+      "bytes": 6774,
+      "sha256": "3af093801583266da7018149fffc94334f7d8c2ff1c9e47bd50c361c4387c646",
+      "blob": "db4d2806af465c1875caeb58287a4632f865eda6",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/DyadicChainDigits.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ExactAbundanceGap.lean",
+      "bytes": 8250,
+      "sha256": "dd63ade82e087b3550d78c63130399023b24559253160df0962dd1456ae8650f",
+      "blob": "7c8e13c0219c3544734bca2ee56f1caf8b0bb9fb",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ExactAbundanceGap.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ExactBinaryForest.lean",
+      "bytes": 6767,
+      "sha256": "93d47c74ba9e7a9a476292e5629965852f265837a7e2af7248d1dc2d33855177",
+      "blob": "db0bdd25fc9bb8c11891ad77a90d54a567cc33dd",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ExactBinaryForest.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ExactBinaryForestAudit.lean",
+      "bytes": 347,
+      "sha256": "839ff0ced6efc2e432def200cb3a79dcd510a2482535e2f67aec23417c5406ee",
+      "blob": "f2e2490e6a0a30e372b2c2afb342fd6a1bd814ba",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ExactBinaryForestAudit.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ExactExplicitBound.lean",
+      "bytes": 4416,
+      "sha256": "9805fff3e1db8bbc4e2aac2a7fe4f931dbb661a5748d869918fc26ccd174da1a",
+      "blob": "1c7e31ce01b5380b479bba769146a41ee12d53df",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ExactExplicitBound.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ExactFiveForest.lean",
+      "bytes": 13493,
+      "sha256": "9e8c256f18387fd0c0631fae2f7a5027a74c8396881b76e54e665cd58acf456c",
+      "blob": "5b8950cf64de835cf91d32ed83b7af7c082104ef",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ExactFiveForest.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ExactForestCutoff.lean",
+      "bytes": 10650,
+      "sha256": "103721eba705b5a9cd565d415dbbc5129b017c4b01b9c2286c2fd7d17004e475",
+      "blob": "de87d5ed0bfd3039c65d14ec60cd829bd7794991",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ExactForestCutoff.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ExactPrefixCompletion.lean",
+      "bytes": 6922,
+      "sha256": "a3ff4e2245fa2cd761566defd20276c7cd20ef751d28216eed8d635b00b90605",
+      "blob": "d8d796a7f90f14609f4de2719a94e2b526585fc0",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ExactPrefixCompletion.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ExactPrefixRootProduct.lean",
+      "bytes": 5441,
+      "sha256": "ac0660bda5ec2b8f3736cb227201d74768693d8cc3f07035f54af4dded3e2035",
+      "blob": "1a934aee8289109a5619a47c95297e67dae5126e",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ExactPrefixRootProduct.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ExactProductTail.lean",
+      "bytes": 4704,
+      "sha256": "b8c1ac0a6942c0ceec01d2ac189233fc3bc407392d30ca38b5a2f4d1a50789c9",
+      "blob": "2241ad50dee455ecdfbe2e1fe5e04715457665aa",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ExactProductTail.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/FiniteCunninghamSegments.lean",
+      "bytes": 3115,
+      "sha256": "acb3a08a004f78aaf1aeefd1b572fa24bca1a0e577b5c9d631f965e90fce7919",
+      "blob": "191f4578383544992f25cbea31b8571d30ac8281",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/FiniteCunninghamSegments.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/FiniteCutoffNumerics.lean",
+      "bytes": 3751,
+      "sha256": "a3027a457c7de231013df94fb6d8cd0eff6a334419d811cd8f3f483775210777",
+      "blob": "1b215c68832ea977afb913589ee1ac3399a25ada",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/FiniteCutoffNumerics.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/FiniteThresholdRecurrence.lean",
+      "bytes": 4962,
+      "sha256": "1a40619f5155978dc386c2452a1f537d2cad90c37b56107842ca9ab865677bae",
+      "blob": "103925a0cb7311841d323856a7d79e3bfdf2a0a1",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/FiniteThresholdRecurrence.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/FiveDivisorCount.lean",
+      "bytes": 6258,
+      "sha256": "ccaa9198c62badc5c9f79d50d73fd9610263c763e651cc827f62b336f575990d",
+      "blob": "f4a64eb0ee7e4ac308707db92f8b803ecbbf6e8b",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/FiveDivisorCount.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/FiveLeafResidual.lean",
+      "bytes": 2913,
+      "sha256": "df5817f1ddd892e3a7a502bceb7e66acdd2500b3eba290d37fdcbdd1a684be23",
+      "blob": "86c72aedd8f04c4e0b3fd763ec4ec001c487a128",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/FiveLeafResidual.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/FiveSourceBound.lean",
+      "bytes": 9472,
+      "sha256": "b023054d65c7e83e45e36301b7779dfb2ce5847cbb79b0d6561f3ba7059b5507",
+      "blob": "6d1365702f5f5cfbad0dd5d4653b64fcc7fb965b",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/FiveSourceBound.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ForestCharges.lean",
+      "bytes": 5344,
+      "sha256": "e576681abd743d7d47d171ccfeb45de2164f27c1cad7baec3e8c6c7ee59264bc",
+      "blob": "d1a307ba78ad18b30de8b7797a03e9b037aa57f4",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ForestCharges.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ForestCore.lean",
+      "bytes": 11786,
+      "sha256": "6140ea87cc9194d6f53be60fdc4e1ab221b493034f42f92a70a0f05bb4f5271d",
+      "blob": "d13e8fca9697100597d3810bd50caf72ac13bbc3",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ForestCore.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ForestOddFourAudit.lean",
+      "bytes": 948,
+      "sha256": "31e7a7b24066311b561b38f96d4460fe9a71eed866b4e3eefa87dbe5cfb5d79a",
+      "blob": "87e752bd331481c07e8f599848155f73864ce767",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ForestOddFourAudit.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/ForestReciprocalTail.lean",
+      "bytes": 9774,
+      "sha256": "9cc4bc076057360369b51aafa3193e7d42383ed0bb952ff80b96c421756af249",
+      "blob": "978e6459ca3e51c429199e9eb00260a67c705076",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/ForestReciprocalTail.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/FourDivSource.lean",
+      "bytes": 6670,
+      "sha256": "a8acf29eb899d55c37c0310117fa61f0bd46bdce900313e66cd955cb50f21a76",
+      "blob": "6bdc062da5b260a180deea7ff8e5356ba489a23d",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/FourDivSource.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/FourStepFork.lean",
+      "bytes": 5610,
+      "sha256": "5c175b4d633602d1c3a2c603af61d8d118fdfbbe98b58e8729a228c545ab855b",
+      "blob": "c2402de045cf80d77b6c8d67b34e6728ff188e84",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/FourStepFork.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/GrahamPenalties.lean",
+      "bytes": 7101,
+      "sha256": "eb2f43316aab52d010691e74ea238008ec0135ae556aa2ee65ea7699a7ceaf74",
+      "blob": "9b5c0c6ca816780303b61fdf094ee8b22aeebe77",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/GrahamPenalties.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/GrahamPenaltyTail.lean",
+      "bytes": 6021,
+      "sha256": "b8949b22630b70a19834d850eeb188c9218084f7c16bf2dc359b7e0d2ad0e941",
+      "blob": "8a0fe9c50029f7ce5605774db86cb0996597e428",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/GrahamPenaltyTail.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/H2BinaryLeaves.lean",
+      "bytes": 1623,
+      "sha256": "0df46ceb2557c289ad98c709e7a06193abb1d16f0ba1d6877b592a2a2d8d8cf0",
+      "blob": "735da8882e9113f71e34c19328445df86071b8a0",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/H2BinaryLeaves.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/InterceptPrimeCap.lean",
+      "bytes": 1914,
+      "sha256": "0a56d1a08804d90ad7ecf4f9906c672fcb3999788577ee668d17e6a5d73210bf",
+      "blob": "632efe637c03caf6f610bdc5174857044ef5bdb8",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/InterceptPrimeCap.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/InterceptSourceArithmetic.lean",
+      "bytes": 7138,
+      "sha256": "41a072effb123da4dcbb98de118cba6771ce50f20713c98ab852f9b7acaec72d",
+      "blob": "fd2d54236afe613f785211372e03824c33a26172",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/InterceptSourceArithmetic.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/InterceptSupport.lean",
+      "bytes": 4836,
+      "sha256": "8f46451777eb9e11dc1db2b4d70e8edc4abfa9aceb7f928b6bec14a0c407c3fb",
+      "blob": "249f9aa73e57c1510f045e71f7de32fb7ebe29dc",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/InterceptSupport.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/MANIFEST.json",
+      "bytes": 64347,
+      "sha256": "ad61073d3020b1c06644227fbd07e7550e16dd26868157a6a1a3358e74cc0a57",
+      "blob": "f6e06004391b586c6599289c071f1f8a46dd4c63",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/MANIFEST.json",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Original archived evidence or verifier; not newly executed"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/MinusFork.lean",
+      "bytes": 8702,
+      "sha256": "19a1c566c677a9757c9a20d0cb129927064602e90102cb0e2803f351e3ffd8e0",
+      "blob": "d382ab28ab449355dc3c20711229e51acf302df5",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/MinusFork.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/MultiChildGraham.lean",
+      "bytes": 3948,
+      "sha256": "f427134e8df1cd87190c19662d54dfe9c1dab845dd729e66dd8d0c9854f67b7f",
+      "blob": "3f4232f64baace492d7e81a94feead57e115ed00",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/MultiChildGraham.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/MultiplierTwoSourceObstruction.lean",
+      "bytes": 5763,
+      "sha256": "52e3a636ccdfe138286c02843eb10263b32133fd6f83176e5031132db0da1e8a",
+      "blob": "9389794d8b6f9af087a6917dade08709da751527",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/MultiplierTwoSourceObstruction.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/OddSource.lean",
+      "bytes": 8152,
+      "sha256": "1a812d57bf2ab41afda3add9a6a78cc2f7d0df4f63486c933b1076cf0a85cfd3",
+      "blob": "e4798c06891e5926a5a23b3a6c1777584f67d57a",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/OddSource.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/PRIOR_PHASE8_verification.json",
+      "bytes": 68061,
+      "sha256": "29e29cc5a894012adfc9c6d28b599accc05c5f5bba6e2be6f1cad997aec01e90",
+      "blob": "5bb6942e1264aadae8170020771a0aed18e590ec",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/PRIOR_PHASE8_verification.json",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Original archived evidence or verifier; not newly executed"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/PROVENANCE.json",
+      "bytes": 2523,
+      "sha256": "f9d67b43de2c944664c44a48aa37805ad1c66a84e6428e64de8ba92b676f0bd2",
+      "blob": "9e962d3a0b949d3f2df370434eb5e68a25efa12e",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/PROVENANCE.json",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Original archived evidence or verifier; not newly executed"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/PositiveMonomialRigidity.lean",
+      "bytes": 6013,
+      "sha256": "59c2f1c2c79a5d64a05c2abe638789fffab1dfae2ced358cc724e3141b47e69f",
+      "blob": "36705027119fd56e440903610462e979c639f2e0",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/PositiveMonomialRigidity.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/PrefixResolution.lean",
+      "bytes": 7902,
+      "sha256": "e6e293890f9eea4765d6c945dc378ec23b9aca8351c7ba14a8186fc615f7fc9c",
+      "blob": "6fea9eff61cd7a578f983dcf48759b9372541893",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/PrefixResolution.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/PrefixRootCertificates.lean",
+      "bytes": 7720,
+      "sha256": "ad2f8bb89b0d2c37b9576e38872007693cc4a705d437cd5341fc822432b99086",
+      "blob": "5a3e4ee0f2a06188c908c3053a6c58b8f2d34050",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/PrefixRootCertificates.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/PureFiveChainObstruction.lean",
+      "bytes": 13278,
+      "sha256": "9858d2f67fc7577c4d971a62421a5e31f65ee6ccc0308ea244a8968704567fb3",
+      "blob": "0030f71e1ac8be0555e616a39ed1125da8b857aa",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/PureFiveChainObstruction.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/PureForestQuotientObstruction.lean",
+      "bytes": 4403,
+      "sha256": "123b8d35d23e67867e365ddd8e283b68c76fec2fa2b618552cce1969a49eef15",
+      "blob": "b08ba05b3b13d401f8f98edb6a4399e013b96f12",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/PureForestQuotientObstruction.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/SmallBinaryLowerBound.lean",
+      "bytes": 4614,
+      "sha256": "8c7e3be49890f4c2076a85046ed8bfbaaf1fddba27b1e376784bf45078cb9f15",
+      "blob": "0fb4491dd24e3630010df87a3f8ccbe4d7e71ed9",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/SmallBinaryLowerBound.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/SmallExponentExclusion.lean",
+      "bytes": 10464,
+      "sha256": "21c2869e0674c2a03068d0ea0799bcc1ab45ea86b00ae1997a1b7f8ad26327f6",
+      "blob": "9fc244b977ed0adc1488447d7491a8477e2e8ce9",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/SmallExponentExclusion.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/SmoothGridTail.lean",
+      "bytes": 7194,
+      "sha256": "4a85ef9a0e40f6488bc8fd90b0393715e6ee2721a64617ed7f595f3165e19698",
+      "blob": "47ff02f2fb3c1bf4bd0cd1739344dd19786d713b",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/SmoothGridTail.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/SmoothLeafTail.lean",
+      "bytes": 8660,
+      "sha256": "535f52a834b27f8a567d282911c215240b852a564b288c2cfe9f2833f18f0e14",
+      "blob": "25a385f696c4951b373b4122d924d2a1d139e254",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/SmoothLeafTail.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/SmoothTailModulus.lean",
+      "bytes": 2452,
+      "sha256": "89e0e8357e648b45446f8afa083ded23f67fe870cb576a1434ee8e92c073ba3f",
+      "blob": "10086eca37bff0f24c3275cedcff91336ccd21ee",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/SmoothTailModulus.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/SourceFiveCap.lean",
+      "bytes": 4529,
+      "sha256": "53d7cb414091c6fb07223c35bd43d73ef9b352c38db86669fb2d6d4fcbc40591",
+      "blob": "3d1b4e90ce283bc145d534b4a410cf631011fe04",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/SourceFiveCap.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/SourceModEight.lean",
+      "bytes": 1841,
+      "sha256": "7104ed8961c105dc397b1e667cb561c1b17a9a93c8fafe4791fd28a5d53fb5bd",
+      "blob": "f4e62370da2bb6be01f76e80479e1a8fda29ffdb",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/SourceModEight.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/SourceSupportUniqueness.lean",
+      "bytes": 1585,
+      "sha256": "bd6bbad029ebe1764190f09ad4be4316706156db166e88a25a196bb0d3fab1d5",
+      "blob": "59f56b68f497b99b2176fa7209b9e57f8e590385",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/SourceSupportUniqueness.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/TriangularPositiveCore.lean",
+      "bytes": 3717,
+      "sha256": "67760a65c544ff5353a3f098779ff08a311829ff226333585ef7535fda85358f",
+      "blob": "d5d4123848a89581d218ce347acee51921e2bccb",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/TriangularPositiveCore.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/TwoLeafClassification.lean",
+      "bytes": 1577,
+      "sha256": "b3dc6975d68044c4e51aca583e31214655879ed737a19636c528a51c416b6d2c",
+      "blob": "2fabcbaf2a5de100cd3a3d136ba782c313e99597",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/TwoLeafClassification.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/UnaryArithmetic.lean",
+      "bytes": 7228,
+      "sha256": "d25150d98b05b2d9680f019f632ff0119b361c3264104d59a818ccc12884e31f",
+      "blob": "cd9a2c6d7deea2813e68b4f448edbfcddf981b19",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/UnaryArithmetic.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/UnarySegmentLoss.lean",
+      "bytes": 5715,
+      "sha256": "df5d13751c8014b0ac6523c63c38cbf3bcc736c733576b91075d84e34e98f0bd",
+      "blob": "94ae034e7e133ab280462affb52799f43d37b483",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/UnarySegmentLoss.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/UniformAbundanceGap.lean",
+      "bytes": 3700,
+      "sha256": "c408ef3437bbcc512292734b0307748263f60a618de6ec4ba11c98d9878e18d1",
+      "blob": "ef1c0b89df6bd0decfbaa9e0f3efbc7426548278",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/UniformAbundanceGap.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/UniformTailExclusion.lean",
+      "bytes": 3253,
+      "sha256": "7fb063f73af06c5be66fa434c881b8ac57d0c84dc7c5f51617c59356a38431e5",
+      "blob": "fd09ab526bb45e749ecf1ebc45120d581b913c66",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/UniformTailExclusion.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/UnitaryNormalization.lean",
+      "bytes": 15114,
+      "sha256": "353aa07ff7a5e68baeac157b66260ee72887908ff3943f5f4c65f3eddedb27a0",
+      "blob": "59ad5b4ccbc537fec725fd6a0e8e51a7b2060284",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/UnitaryNormalization.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/UpstreamDefinitions.lean",
+      "bytes": 1457,
+      "sha256": "58e360642ab2c36512ec19074820be40a45e6030b2ed19d35066b205733cd3f1",
+      "blob": "b059ac72f06c7b3b7af423c38dc801657b6bc48e",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/UpstreamDefinitions.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/UpstreamDivisorCount.lean",
+      "bytes": 2430,
+      "sha256": "63afb5de92f5ca41a49665c67f1acca03383aa83c6ef1683361eb75a9d82876a",
+      "blob": "80a60bfbf32c69a46dd7c725a33c8794c2338ed6",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/UpstreamDivisorCount.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/UpstreamExplicitBound.lean",
+      "bytes": 3467,
+      "sha256": "3c37d9a3bb9308edb568f87456f5721eeed9d94f52c589b30df49bd1bf55b501",
+      "blob": "5ac1f28aaddf9cdf9f545c83b578cce3db5c28b8",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/UpstreamExplicitBound.lean",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Archived phase9 manifest SHA256 and Git blob, historical verification source SHA256; no current remote recheck"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/verification.json",
+      "bytes": 81044,
+      "sha256": "56928f1863081bb19b2bec2562e89dcbd81de68f6afd7cb4b31fc3c87b760670",
+      "blob": "d7e84331fd984b7d8a7dbba8f046acd7cce6102a",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/verification.json",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Original archived evidence or verifier; not newly executed"
+    },
+    {
+      "destination": "Erdos1052/Lean/legacy/phase9-378456c/verify.py",
+      "bytes": 10189,
+      "sha256": "281d5754f8f048e0eb01992e7f3c1b169a26656a49ef34628a2893fe2c385fae",
+      "blob": "acf2ad571ba03cfd79f281dca1f25b5d38eb135f",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/phase9/verify.py",
+      "source_commit": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "evidence": "Original archived evidence or verifier; not newly executed"
+    },
+    {
+      "destination": "Friedland/Lean/legacy/seven-square-family/SevenSquareFamilyClosure.lean",
+      "bytes": 7132,
+      "sha256": "401f9e9d7afcfeecf9c3fa63b501a79475adbedf7e6586887039855fb7a12423",
+      "blob": "3bf42c11697614af4f8c1bcdab0d04edbc146c4c",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/source/other_math/recovered_git/seven_family/diagnostics/SevenSquareFamilyClosure.lean",
+      "source_commit": "52d95abda6bfebd6c6181cd7f990a7b13ed6d9b9",
+      "evidence": "Historical fixed-commit Git blob and SHA256 in source manifest"
+    },
+    {
+      "destination": "Friedland/Lean/legacy/submitted-reduction/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+      "bytes": 2402,
+      "sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+      "blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/submissions/friedland_seven_split/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+      "source_commit": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+      "evidence": "Historical checked submission source SHA256 and local commit in STATUS.json; not current upstream readback"
+    },
+    {
+      "destination": "Friedland/Lean/legacy/submitted-reduction/SUBMISSION.original.json",
+      "bytes": 3982,
+      "sha256": "c73feb41a6d65ed66a5595638262467cc05b88ef714fbd8769855c9bb04a8ee2",
+      "blob": "dda95e2697a52f01b3e7d8ff6bbad17a0832c641",
+      "source": "math_submission_20261201.zip::math_submission_20261201/submission_preparation_20261201/submissions/friedland_seven_split/SUBMISSION.json",
+      "source_commit": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+      "evidence": "Historical submission preparation record"
+    },
+    {
+      "destination": "migration/library_recovery/LICENSE",
+      "bytes": 11359,
+      "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+      "blob": "6b0b1270ff0ca8f03867efcd09ba6ddb6392b1e1",
+      "source": "math_submission_20261201.zip::math_submission_20261201/LICENSE",
+      "source_commit": null,
+      "evidence": "Original archive license"
+    }
+  ]
+}
