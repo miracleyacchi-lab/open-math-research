@@ -1,0 +1,9 @@
+# Offline library recovery, 2026-12-03
+
+The previous legacy-plan recovery from the old repository stopped at HTTP 502 without writing any sources. A separate offline ZIP assembled from archived research materials recovers 73 of the 76 planned Lean sources. It is an external, executable Python ZIP; the old repository is not needed for import. Three Friedland files remain missing: SevenSquareSeedLink.lean, SevenSquareCrossStandalone.lean, and GaleTwoRowRounding.lean.
+
+The 66-module Erdos1052 phase9 snapshot matches the original archived Git blob/SHA256 manifest and historical verifier's source inventory. The original historical verification reports 293 distinct audited declarations. This is not a claim of a new CI run or complete proof of H2. Other recovered items have their individual provenance recorded in the import manifest.
+
+The independent [phase9 workflow](../../.github/workflows/legacy-phase9-check.yml) will run on a push changing the phase9 archive. It checks pinned evidence hashes, provisions the same Lean and Mathlib versions, and executes the original verifier in a temporary directory, adapting only its Lake environment lookup. It compares fresh results with the 293 historical audited declarations. This workflow is not yet end-to-end verified; its first actual run requires the recovered archive to be uploaded. It does not validate the other seven recovered sources or submit anything upstream. Existing active ResearchVerification CI remains independent.
+
+The ZIP importer does not commit or push automatically, will not overwrite conflicting files, and checks staged Git blob IDs. Review its output and commit only the recovered files and evidence. Keep legacy proof sources separate from the active ResearchVerification library until their compatibility and dependencies are checked.

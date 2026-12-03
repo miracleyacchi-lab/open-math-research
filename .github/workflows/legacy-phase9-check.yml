@@ -1,0 +1,40 @@
+name: Legacy Erdos1052 phase9 verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Erdos1052/Lean/legacy/phase9-378456c/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase9-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-phase9:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm recovered source inventory
+        run: python3 migration/verify_phase9.py --check-only
+      - name: Provision pinned Lean and Mathlib
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          build: "true"
+          build-args: "--wfail"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "true"
+      - name: Fresh rebuild and historical axiom report comparison
+        run: python3 -u migration/verify_phase9.py
