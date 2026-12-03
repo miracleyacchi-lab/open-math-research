@@ -22,3 +22,4 @@ import ResearchVerification.Friedland.RestrictionCarry
 import ResearchVerification.Friedland.CauchyFourierObstruction
 import ResearchVerification.Friedland.RectangularDualTransfer
 import ResearchVerification.Friedland.UniversalGridCell
+import ResearchVerification.Erdos1052.PrimitiveRadicalGapArithmetic
