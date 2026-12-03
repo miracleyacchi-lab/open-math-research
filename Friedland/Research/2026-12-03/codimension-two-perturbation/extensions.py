@@ -33,7 +33,7 @@ def seed5():
     # Store literal integer seeds, independently verified over both primes.
     from collections import Counter
     seeds=[]
-    for a,base,bs in [(3,225,[8,10,11]),(4,502,list(range(7,12)))]:
+    for a,base,bs in [(3,225,[8,10,11,12,14]),(4,502,list(range(7,12)))]:
         t,p=5,7;h=(a-1)*(t-1)+1-p
         for b in bs:
             D=p*h+(a*t-p)*(b-p);qf=D//t;qc=(D+t-1)//t
@@ -50,6 +50,22 @@ def seed5():
             seeds.append(dict(a=a,b=b,t=t,p=p,X=X.tolist(),Z=Z.tolist(),DX=DX.tolist(),DY=DY.tolist(),floor=qf,ceil=qc))
     Path('WIDTH5_SEEDS.json').write_text(json.dumps(seeds,indent=2)+'\n')
     print('width5 seeds',len(seeds),flush=True)
+    # Literal lower-rank and adjacent optimal-rank certificates. A separate
+    # characteristic-zero Koszul argument proves the missing upper bounds.
+    defect_seeds=[]
+    for b,q in [(7,3),(9,6)]:
+        a,t,p=3,5,7;D=14+8*(b-p)
+        rng=np.random.default_rng(9300+b*100)
+        X=rng.integers(1,100,(p,a));Z=rng.integers(1,100,(p,t));DX=rng.integers(1,100,(q+1,a));DY=rng.integers(1,100,(q+1,b));Y=np.eye(b,dtype=np.int64)[:p]
+        target=[a*b*t-D+5*(q-1),a*b*t-1,a*b*t]
+        for P in [1009,1013]:
+            ranks=[]
+            for k in [q-1,q,q+1]:
+                J=jac(X,Y,Z,DX[:k],DY[:k],P);v=rr(J,P);assert rank(J.T,P)==v;ranks.append(v)
+            assert ranks==target
+            print('width5 exceptional',P,b,'q',q,'adjacent ranks',ranks,flush=True)
+        defect_seeds.append(dict(a=a,b=b,t=t,p=p,X=X.tolist(),Z=Z.tolist(),DX=DX.tolist(),DY=DY.tolist(),q=q))
+    Path('WIDTH5_DEFECT_SEEDS.json').write_text(json.dumps(defect_seeds,indent=2)+'\n')
     # This is exploratory evidence only, not a characteristic-zero upper bound.
     for P in [1009,1013]:
         for b in [7,9]:
