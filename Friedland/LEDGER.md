@@ -416,3 +416,6 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 - 任意正整数a,b,c,rのgeneric tangent rank ρ、δ=abc−ρに対し L=lcm(gcd(a,r),gcd(b,r),gcd(c,r)) | δ。原始Plücker多項式、ラベル置換・各因子スケール対称性、SLの中心と可換化を用いた証明。さらにr≥max(a,b,c),δ>0,p=ρ_r−ρ_(r−1)なら正整数α,β,γが a|rα+δ,b|rβ+δ,c|rγ+δ、α≤min(b+c−2,p−1)等、合計≤2pを満たす。必要条件であって一般非欠損性は未証明。
 - 任意group size n_hで実座標群余核U=Σmax(0,(a−n_h)_+(b−n_h)_+−(r−n_h))。U<Lなら全域。任意奇数5≤a≤b,r=(a−2)(b−2)+1,c=r/2、および任意4の倍数8≤a≤b,r=(a−2)(b−2),c=r/2で1送信点の実摂動によりUを1または2減らし整除性から全域。13×35×183;r364,U271,L91は合同式からδ91,182を排除。先行研究との重複可能性あり。
 - 118624算術形式中U<Lで86、次数条件で追加6の正U例、既知独立性を仮定した条件付き28043。40通常sample、26特殊証明書、26独立dense全階数、26保存係数replay。両素数1009/1013。完全ZIP SHA256 349999ed74ae8f8a28501b89341a915bea8528f1315bf8cfc0d0711d0c22a747。GitHubには要約版数学証明・実行記録・Lean原本、完全原稿/コード/実係数/ログは会話ZIP。local lake127、active CI・公式PR未変更。残: L=1やU≥Lの場合の全排除、幾何部分の形式化。
+
+## 2026-12-03 手動 — consecutive defect filter
+[証明・検証](Research/2026-12-03/consecutive-defect/PROOF.md)。前回Plucker整除定理に依存。離散凸性と各項数の整除・座標群上界を組み合わせ、5×14×17の期待rank35を証明。JS 33416形式、168上界改善、1追加零、L=1追加零なし。Lean算術2候補未コンパイル。元予想未解決。

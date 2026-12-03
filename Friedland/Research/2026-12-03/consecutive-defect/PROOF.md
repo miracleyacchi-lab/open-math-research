@@ -1,0 +1,9 @@
+# Consecutive defect constraints
+Conditional on the preceding primitive Plucker divisibility theorem (see ../plucker-divisibility/PROOF.md). No new full conjecture proof.
+
+For generic tangent spans S_j, p_j=dim S_j-dim S_(j-1) is nonincreasing: compare adding T_j to S_(j-2) and S_(j-1); generic label symmetry identifies the former increment with p_(j-1). Thus delta_(j-2)+delta_j>=2delta_(j-1), and 0<=p_j<=d=a+b+c-2. Put N=abc, L_j=lcm(gcd(a,j),gcd(b,j),gcd(c,j)). For c<=j<=ab, balanced coordinate groups give U_j=(c-k)Q(m)+kQ(m+1), m=floor(j/c), k=j mod c, Q(n)=max(0,max(a-n,0)*max(b-n,0)-j+n). The preceding theorem gives L_j|delta_j. Round U_j down to V_j=L_j floor(U_j/L_j).
+For delta_r=x, a necessary condition is that [max(x,N-(r-1)d,0), min(V_(r-1),x+d,floor((V_(r-2)+x)/2))] contains a multiple of L_(r-1). This follows from monotonicity, dimension count, increment bound and convexity. More generally retain paths of integer defects with these constraints at every consecutive triple; actual generic defects always form such a path. This is a finite necessary-condition filter, not a proof of sufficiency.
+
+Example (5,14,17), N=1190,d=34,r=35. At j=33,34,35 the coordinate upper bounds are 100,68,48; divisors 1,34,35. If delta_35>0 then delta_35=35. Monotonicity and divisibility force delta_34=68. Convexity implies delta_33>=101, contradicting 100. Hence generic rank 35, conditional only on preceding mathematical divisibility theorem. No novelty claim.
+
+Actual JS integer scan: 4<=a<=20,a<=b<=40,b<=c<=min(100,(a-1)(b-1)), r=ceil(N/d), r-2>=c. 33416 formats, 168 improved rounded coordinate upper bound, 1 newly zero bound (example above), zero newly zero bounds with L_r=1. A separate three-step scan including previous degree constraints on 6111 formats (a<=12,b<=22,c<=70) improved 270 bounds relative to two-step degree filter, one newly zero. These are arithmetic tests, not new Jacobian or Lean runs. The complete conjecture remains open.
