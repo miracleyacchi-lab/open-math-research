@@ -1,0 +1,20 @@
+F062 2026-12-03 actual executed local integer/rational audits.
+Proof local SHA256 cd5b046edd8fdf5238016f6cda98260cb473a2a9d217c4168f512b113eccd409 (remote proof condensed).
+audit.py babd793b00df9fac4f9d86cd9c43c09d823697f2def231b9e300423f49a318a8
+audit.log c04b162271272192d873665ac5e9ee33d279c9b8a29e70f9aae1bc0d6a8d369f
+SPECIALIZED 1009 168; GENERIC_BATCHES 1009 125 RETRIES 0
+SPECIALIZED 1013 336; GENERIC_BATCHES 1013 250 RETRIES 1
+PASS 336 250 34 retries 1
+extended.py 01423bee4e1023ce10781bb5559007efa53929e895904a56f149e440dd800b14
+extended.log efd7c9cea1c02640f8ce61a2b94f87291f12e3c7f2170e4f137cd244a628ccc3
+EXTENDED 1009 27 9 RETRIES 0
+EXTENDED 1013 54 18 RETRIES 0
+PASS 54 18 0
+global_check.py a2d24307763e833ddbf464db4b6574d04df3dc46f4aebd4e938d16805ef21c43
+global_check.log 80d76a79491d018a868510981de05eba39def37c1bf480c60f1851fe8aa066ff
+Independent literal-index Jacobian assembly and incremental column elimination, PASS 24 retries 0.
+Example GF1009 direct 3,3,h1,q1 (36,43) rank34 (exception), q2 (36,46) rank36; 4,3,h1,q2 (72,84) rank72; 3,5,h1,q2 (120,138) rank120; 3,6,h2,q3 (162,180) rank162; 4,6,h2,q5 (336,366) rank336; 3,9,h3,q5 (378,409) rank378. Same ranks GF1013.
+small_exact.py b48b2ccd9b0552331265abab70b3931683802d458f37e7504fed515bdb0631f8
+small_exact.log 122b6c6747bad2d78d4a3a0c52dad70df49c29a3e0d67fe05b4657744f721a67
+Rational 4,3 normal evaluation det -371/2600, four 3,3 frame normals alternating, PASS.
+Lean local lookup absent; lake command not found, exit127. No official checker. Lean support blob 5ef73150411b92b4ad77424b8c2dcdfa1576cb03 matches local git blob. Import commit 4a63f2f81cafa08881ee82eccac4ac2038e10a32, CI run47054959407 in_progress at check. F061 prior run47046665478 completed success including build/kernel/axiom audit. F062 geometric theorem not Lean formalized. Full conjecture open.
