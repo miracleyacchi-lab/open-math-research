@@ -4,7 +4,7 @@ namespace ResearchVerification
 
 /-- Exact bin budget for an odd normal dimension, with one leftover label. -/
 theorem crossCarryOddBudget (d t k : ℤ)
-    (hd : 0 ≤ d) (h : (2*t+1)*(2*d+1) ≤ 2*k) :
+    (_hd : 0 ≤ d) (h : (2*t+1)*(2*d+1) ≤ 2*k) :
     t*(2*d+1)+d+1 ≤ k := by
   have he : (2*t+1)*(2*d+1) = 2*(t*(2*d+1)+d)+1 := by ring
   rw [he] at h

@@ -6,7 +6,7 @@ namespace ResearchVerification.Friedland
 theorem hierarchicalCancel {F : Type*} [Field F]
     (x y z e f : F) (he : e ≠ 0) :
     ((x + e * y) - (x + e * f * z)) / e = y - f * z := by
-  field_simp [he] <;> ring
+  (field_simp [he]; ring)
 
 /-- Primary and outgoing rows exhaust the group budget. -/
 theorem hierarchicalBudget (n h : ℤ) :

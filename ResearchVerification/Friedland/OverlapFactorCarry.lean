@@ -29,7 +29,7 @@ theorem overlapClusterBudget (e q m s n B Bs : ℕ) (he : e = q * m + s) :
   ring
 
 theorem overlapPairInterval (B v L j : ℤ)
-    (hv : 2 ≤ v) (hl : 1 ≤ L) (hL : L ≤ v) (hd : L ≤ B-v)
+    (_hv : 2 ≤ v) (_hl : 1 ≤ L) (hL : L ≤ v) (hd : L ≤ B-v)
     (hj : 0 ≤ j) (hj' : j < L) :
     0 ≤ j ∧ j < B-v ∧ B-v ≤ B-L+j ∧ B-L+j < B ∧
     v ≤ B-L+j := by omega

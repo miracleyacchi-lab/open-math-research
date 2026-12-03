@@ -56,7 +56,7 @@ theorem doubleMarkPathOverlap (B v D : ℕ) (hv : 2 ≤ v)
 
 /-- Disjointness of successive overlap windows in the integer exponent model. -/
 theorem doubleMarkDisjointWindow (x D B i j : ℤ)
-    (h : B ≤ 2*D) (hi : x+D ≤ i) (hi' : i < x+B)
+    (h : B ≤ 2*D) (_hi : x+D ≤ i) (hi' : i < x+B)
     (hj : x+2*D ≤ j) : i < j := by linarith
 
 /-- Exact bin quotient dimension. -/
