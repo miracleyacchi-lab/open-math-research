@@ -17,7 +17,7 @@ theorem normalBatchCoefficientSymm {K : Type*} [Field K]
     (vi*wj-vj*wi)/(vj-vi) = (vj*wi-vi*wj)/(vi-vj) := by
   have h₁ : vj-vi ≠ 0 := sub_ne_zero.mpr hne
   have h₂ : vi-vj ≠ 0 := sub_ne_zero.mpr (Ne.symm hne)
-  field_simp [h₁, h₂] <;> ring
+  field_simp [h₁, h₂]; ring
 
 /-- Orthogonality of the evaluation of a three-by-three alternating form. -/
 theorem normalBatchSkewOrthogonal {K : Type*} [CommRing K]
