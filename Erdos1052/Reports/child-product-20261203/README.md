@@ -1,0 +1,37 @@
+# Direct-child products, root congruences, and an all-size small-product exclusion (2026-12-03; M/C/O)
+
+Original H2 remains OPEN. Exact target unchanged: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2. Start ledger 5651a5afdb97c81ef4be3dfed67fab90910c95df, source record 415f59307cc1fdff4b94a752a5bb85cc0a4c4b44, VERIFICATION.md bcec3ec0a1c0ed584594f683baf2ca583a594cfb. Prior terminal_polynomial manifest verified. Inherit unique ordinary prime supply and complete disjoint two-source forests of exact balance E. The earlier global mixed-five-leaf gcd estimate and first-layer minimum w result were found in the ledger; not recounted as new.
+
+## 1. Setting and individual prime-power packets (M)
+For positive a,e and distinct ordinary primes P excluding 2,5, assume
+(2^a+1)(5^e+1) prod(p+1)=2^(a+1)5^e prod p.
+Use p+1=2^h5^w prod ordinary children, and X=v5(2^a+1)+sum_D2 w<=e. For even e=b*v, b=2 or4, v odd, nonbase five-source packets C_d=Phi_(2d)(5^b), d|v,d>1, are odd and five-free. Their ordinary roots are disjoint, and each p|C_d has exact order 2bd for 5: a smaller odd order part would also supply p via a proper divisor source, contrary to unique supply. Thus h=1 and p>=2bd+1. Base complete trees are 13->7 or313->157->79. M5 denotes product of all immediate ordinary child labels of nonbase five-source roots (not a product of all descendants). All child products are pairwise coprime and squarefree.
+For q^j|v put N=b*q^j, C=(5^N+1)/(5^(N/q)+1). Each leaf root p=2*5^w-1 has even w (else divisible by3, p>3), so 2^N=1 mod p. Leaf-root product L divides 2^N-1. Internal-root product I=C/L>(25/26)*5^(2N/3)/2^N>(7/5)^N: N>=6 and [5^(2/3)/(14/5)]^3=3125/2744>26/25. Hence every prime-power packet has at least one internal root.
+
+## 2. Direct-child e upper bound (M)
+In first-layer packet C_q, C_q=1 mod5 and v5(C_q-1)=b by alternating expansion. Minimum root w is 0 if root count odd, <=b otherwise, by reducing root product mod5^w. Such a root is internal: leaf candidates 1,49,1249 for even w<=4 are nonprime or have wrong order (ord_1249(5)=624, two-part16). Select this root per first layer and any internal root in each higher q-power layer. k=Omega(v); M*=product of their direct children, M* divides M5, M*>=3^k. First-layer child product J_q obeys bq<=5^w J_q-1<=5^b J_q-1. Consequently
+e<=b*floor(5^b*M*/b)^floor(log_3 M*)<=b*floor(5^b*M5/b)^floor(log_3 M5).
+More sharply P_l=prod_(i=1..l)(2i+1), P_0=1. Since other k-1 selected roots have distinct ordinary child labels, J_q*P_(k-1)<=M*. Thus for k>=1 e<=b*floor((5^b*floor(M*/P_(k-1))-1)/b)^k; maximize over feasible k<=floor(log_3 M*), including empty case e=b. If v squarefree, v<(5^b/b)^k*M*. No cap on X, root count, w or descendant depth assumed. M5 itself not bounded universally.
+
+## 3. Exact divisor constraint for any nonbase packet (M)
+For d>1|v, gcd(5,d)=1 as in original H2, set n=b*phi(d), N=bd, s=root count, J=product of immediate child labels of these roots, W=sum root w. Normalizer rho=C_d/5^n belongs to [9/10,10/9] by Mobius formula and sum of odd powers 5^-b/(1-5^-2b)<=25/624. As p>=2N+1 and C_d<=5^N+1, s<N. P0=prod(1-1/(p+1))>=1-s/(2N+2)>1/2. Exact 5^delta=2^s J P0/rho for delta=n-W. Since 2^s P0>= (3/2)^s>10/9, delta>=1 and 5^delta>J. Moreover
+(9/20)*2^s J <5^delta<(10/9)*2^s J.
+Endpoint ratio 200/81<5, so at most ONE integer delta for given s,J. Since p=1 mod2bd, multiply 5^w child_product=1 mod d across all roots. Euler 5^n=1 mod d then gives
+d divides 5^delta-J, and 0<5^delta-J<((10/9)*2^s-1)J.
+In particular d=v gives e<=b(5^delta-J), determined by top packet s,J alone. This is a conditional cap and finite divisor filter, not an unconditional a or e bound.
+
+## 4. Joint bound with direct binary children (M)
+M2=product of ordinary immediate children of ALL binary roots. Binary roots have h<=2 (even a gives h=1 by order of2; odd a excludes p=7 mod8 by supplementary quadratic reciprocity). Internal root count<=log_3 M2, leaf roots with w>0 number<=X, at most one pure leaf3. Multiplying root successors and including source v5 gives 2^a+1<=4*20^X*M2^3<=4*20^e*M2^3. If a even, h=1 and no pure leaf root, improved 2^a+1<=10^X*M2^2<=10^e*M2^2. Combined with section2, explicit simultaneous cap on a,e in terms of M2,M5 for even e. Neither product proved uniformly bounded.
+
+## 5. ALL even-e H2: M5<=50000 impossible (M/C)
+Let B=50000. H2 e>=41, gcd(v,105)=1 by d=6,10,14 (b2) or12,20,28 (b4); also exclude the three listed large prime divisors. Every ordinary five-source root is 1 mod3: no 3 in even source; product (5^e+1)/2=1 mod3, so even number of 2-mod3 roots, at most one by unique supply of3. Hence first-layer selected root p=2*5^w*J-1, J odd squarefree >1, no 3 or5 or base labels in J, w<=b, p=1 mod3 and2b, exact ord5/(2b)=allowed odd prime q, with complete closure disjoint from base and no repeated ordinary factors. The descendants may contain3; no restriction on its source membership. Enumerate all such J<=B, w<=b. Exact forward enumeration and independent reverse Eratosthenes enumeration through 62,500,001 agree on all rows:
+b=2: candidate J 10293, residue-filtered labels15433, prime labels4218, order-filtered105, complete closure survivors8, minJ367.
+b=4: candidate J12389, labels15454, primes3999, order-filtered82, survivors22, minJ229.
+Both minima squared>B. If M5<=B, v=q^m for a single prime q (distinct first layers would consume disjoint child products). For any of the 30 candidate first roots p0 with J0, (5^b+1)p0<5^41+1 implies some other root. Min w among remaining roots is <=Z0=max(v5((5^b+1)p0-1),v5((5^b+1)p0+1)) by reducing entire source product modulo 5^minw (e>=minw). Every remaining leaf root must have positive w divisible by ord_q(5), since q|p-1. Exact certificate for EVERY row verifies ord_q(5)>Z0, Z0<=b, floor(B/J0)<min first-layer J, and 2*5^Z0*floor(B/J0)-1<2b*q^2+1. Hence the next minimum-w root cannot be leaf, cannot be in the first layer (child product too small), and cannot be in any higher layer (prime too small for exact order). Contradiction for every m>=1, arbitrary a,e,X and descendant size/depth. Therefore M5>50000 for all original H2 even e. This is a genuine all-size exclusion of an additional structural class, not a bound on all H2.
+
+## 6. Verification
+[Executed primary](audit.py) exact local blob 8ff2135fac784350eeeb1337334f677ec3629bc7, [independent reverse check](verify.py) 0a29fe00d0b54fe1b787232f0b1d3a9babc1a5ea, [final 30-row inequalities](close_small_product.py) a948cbfd6fe13a7a5bbef13498e1f3ce0a154c2a; all read back byte-identically. Reproduce:
+python audit.py > audit.json
+python verify.py > independent.json
+python close_small_product.py > closure.json
+300 normalization,80 prime-power parameter,5 exact small packet,80 abstract bound controls. Both full enumerations identical. All30 final cases closed. Current full local RUN.sh succeeded with ALL_CHILD_PRODUCT_CERTIFICATES_REPRODUCED, manifest and ZIP verified. Full local archive erdos1052_child_product_20261203.zip SHA256 1036e65f54fda0e4e4d26495843d8834595b81b8d956bef6528b044403246627; full local README blob 0f64d656a4458d236022c8f45349836691c6110f. Remote report condensed, raw JSON/archive not uploaded. No local Lean/lake or kernel/axiom verification, no official submission/lease changes. O: universal M2/M5 upper bounds, odd-e analogue, arbitrary X,t,a; X33/39/45/51 not newly re-enumerated. No claim of complete H2 or complete historical novelty.
