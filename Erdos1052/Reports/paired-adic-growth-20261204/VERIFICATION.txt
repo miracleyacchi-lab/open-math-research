@@ -1,0 +1,57 @@
+Verification of the standalone research files (2026-12-04 JST).
+The Lean compiler and leanchecker are from the repository-pinned official release.
+
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0
+
+$ lean -o PacketBounds.olean PacketBounds.lean
+'Erdos1052.PairedAdic.distinguished_bound' depends on axioms: [propext, Quot.sound]
+'Erdos1052.PairedAdic.remaining_charge_bound' depends on axioms: [propext, Quot.sound]
+'Erdos1052.PairedAdic.linear_from_squares' depends on axioms: [propext, Quot.sound]
+exit 0
+
+$ leanchecker -v PacketBounds
+replaying PacketBounds
+exit 0
+
+$ lean -o DigitCertificate.olean DigitCertificate.lean
+'Erdos1052.DigitCertificate.excludeLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.DigitCertificate.excludeHighRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.DigitCertificate.highCheck' does not depend on any axioms
+'Erdos1052.DigitCertificate.lowCheck' does not depend on any axioms
+'Erdos1052.DigitCertificate.checkAllK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.DigitCertificate.highCandidatePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.DigitCertificate.excludeHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+
+$ leanchecker -v DigitCertificate
+replaying DigitCertificate
+exit 0
+
+$ python3 verify_digits.py
+C | max q allowed by coupled digits | (r, sign, h, k, b) | max depth
+100 | 2 | (1, 1, 1, 1, 0) | 2
+1000 | 1736 | (1, 1, 5, 10, 4) | 5
+10000 | 17361 | (1, 1, 5, 10, 4) | 5
+1000000 | 1736111 | (1, 1, 5, 10, 4) | 8
+1000000000 | 1736111111 | (1, 1, 5, 10, 4) | 12
+1000000000000 | 3154601186606 | (1, 1, 15, 53744385, 14) | 16
+1000000000000000000 | 7724466192441037653 | (1, -1, 25, 214342911969036, 24) | 26
+1000000000000000000000000000000 | 7724466192441037653535854116239 | (1, -1, 25, 214342911969036, 24) | 41
+10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | 161264096834451301605278221105664636164383179548420261860827219616024628306066554523514782274186335932 | (3, -1, 143, 3089586980378120270327488064488065973663555326999306973122999538398318874000763852753416730746109, 142) | 143
+KNOWN_FIVE_AND_COUPLED_DIGITS_PASS
+exit 0
+
+$ python3 verify_uniform_slope.py
+depth5_residues=10 upper=173611 indices=65 tuples=67 divisors=0
+exit 0
+
+Replayed prior reports from their original directories using their committed scripts.
+python3 ../mixed-sign-pairs-20261204/reproduce.py — exit 0, 4000 mixed valuations, 7140 same-sign rows, 2046 allocation checks.
+python3 ../squarefree-signed-20261204/reproduce_cap.py — exit 0, K=100000000, 775 prime candidates, 13 witness rows, complete_first_layers only q=11, all_H2_odd_e_excluded=true.
+The inherited H2 packet structure and the p-adic logarithm and almost-unit theorems are used on paper. No official H2 or original problem submission.
+
+$ python3 verify_square_layers.py
+second_layer_period=5000 residues=375 residual= [(1283, 61, -1), (3147, 584, 1), (3849, 199, -1)]
+exit 0

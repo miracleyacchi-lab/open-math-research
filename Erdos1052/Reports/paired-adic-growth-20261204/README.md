@@ -1,13 +1,70 @@
-# Two signed factors at the same 5-adic place
+# Erdős #1052 — 二次成長の残余を二つの素数合同類に絞る
 
-Research checkpoint, 2026-12-04 JST. Baseline main 12fb4247ac38e75b06ebfe6deda9a7b0ed5ae553; shared-ledger blob 1743b730255397487723ee9c04f896c53fb89f3c. The [exact H2](../../Research/legacy/phase9/target_H2.txt) and the original finiteness problem remain open.
+2026年12月4日（日本時間）。Erdős #1052 と現在担当中の H2 の完全証明は、どちらも未解決である。
 
-## A uniform restriction on odd-e H2
+## 今回証明したこと
 
-Write a=2s and let M₂ be the product of all ordinary immediate children of true binary-source roots, in the notation of the [preceding report](../mixed-sign-pairs-20261204/README.md). For every fixed C>0, the set of admissible s with M₂≤Cs is bounded. The assertion quantifies over all odd-e solutions of this H2 and places no bound on e, M₅, depth, or number of roots.
+現在の H2 で e が奇数なら a=2s と書ける。M₂ は、2ᵃ+1 の通常素因数 p について、p+1 から 2 と 5 の因子をすべて除いた部分 Jₚ を掛け合わせた整数である。「通常素因数」は 2,5 以外の素因数を指す。各 Jₚ はその根の直接の子の積に等しい。すべての適格な s について
 
-The preceding report gives M₂>s² for composite s and for all primes outside two classes. For the two remaining classes s=q prime, factor Φ₄q(2)=N_q D_q. With y=χ(q)2^((q−1)/2), the two integer factors are N_q=1+2y²−2y, D_q=(1+2y²+2y)/5. In N_q there is a root p₀=1+12kq with J₀=(p₀+1)/2=1+6kq. Every other root p has p+1=2·5ʷJ and 5ʷJ≥6q+1. D_q has an internal root with J≥7, and D_q≡−1 mod 5. These are inherited first-layer facts.
+$$
+ M_2>\max\{10{,}000s,\ s^{1+\delta}\},\qquad \delta=\frac{1}{10^{320}+1}.
+$$
 
-Suppose M₂≤Cq with q unbounded. Extract constant k, a fixed q mod 8, a 5-adic limit ξ of q and a fixed parity for the number of remaining N_q roots. Their individual J's are bounded by C/6, so every w apart from the distinguished root tends uniformly to infinity. At any fixed precision the products of the remaining roots are just their parity signs; this holds for unbounded root counts too. Thus D_q→−1 and N_q→ε(1+12kξ). Passing to a subsequence, y tends to a 5-adic unit z satisfying z²+z+3=0 and −5−4z=ε(1+12kξ). Consequently ξ is algebraic. Write log₅ for the 5-adic logarithm killing roots of unity; 2log₅ z=(ξ−1)log₅ 2. But z and 2 have independent logarithms over the rationals: take fourth powers, use injectivity on 1+5Z₅ and norms from ℚ(√−11), with Norm(z)=3 and Norm(2)=4. Baker–Brumer gives independence over the algebraic numbers, a contradiction. This excludes an entire asymptotic regime beyond the previously proved candidate-count estimate. It does not bound M₂ from above.
+さらに、**合成数 s の全体と、例外合同類以外の素数 s の全体で、s→∞ に沿って M₂/s²→∞** を示した。正確には、各固定 C>0 に対し、これらの分岐で M₂≤Cs² を満たし得る指数 s は有限個である。前回の二次下界は、この比が一定値の近くにとどまる可能性を残していた。
 
-[Brumer (1967)](https://doi.org/10.1112/S0025579300003703). Mathematical argument, independently checked on paper; no kernel certification of this result.
+| 指数 s の種類 | 今回の結論 |
+|---|---|
+| 異なる素因数を2種類以上持つ | M₂>s^(2+δ)。相異なる二素数の積で少なくとも一方が例外類に属する場合を除けば M₂>s^(2+1/12) |
+| s=qᵐ、q 素数、m≥3 | 既存の層別評価から M₂>s^(2+1/3) |
+| 素数平方 s=q² | M₂/s²→∞。375剰余類の検算後に残る3類も5進極限と実数の大小比較で処理。全平方に共通の指数 2+δ は未確定 |
+| 素数 s=q、q が 67,3649 mod 5000 のどちらでもない | M₂/q²→∞。二つの符号それぞれの根と、子を持たない根に強制される乗法位数を利用 |
+| 素数 s=q、q がいずれかの例外類 | 全域で M₂>max(10,000q,q^(1+δ))。固定 C で M₂≤Cq² の可能性を残す指数は、各固定 h について有限個を除き 8·5ʰ を法とする高々2類に入る。素数全体に占める相対自然密度は0 |
+
+ここで δ=1/(10^320+1) は最適化していない明示定数である。例外素数で M₂≤Cq² が成り立つ未排除の系列があるとすれば、根 p₀=1+12kq の整数 k は k→∞ かつ k/q→0 を満たす。[異なる二素数の因子](ALL_PAIRS.md)・[平方指数の証明](SQUARES.md)・[素数指数の証明と残余](TWO_LOW_ROOTS.md)
+
+| 適用範囲 | 得た結論 | 詳細 |
+|---|---|---|
+| 奇数 e の H2 全域 | 上記の固定べき下界。例外素数で二つの因子の5進合同を同時に使う | [Gaudron の出版版の定理を適用した証明](GAUDRON.md) |
+| 同じ分岐の有限計算と全域への接続 | M₂>10,000s。有限な s の上限を設けずに成立 | [合同と桁の証明](CERTIFICATES.md)・[再現コード](verify_uniform_slope.py) |
+| s=q が例外素数、固定 0<θ≤1、ord_q(5)≥q^θ | 任意の ε>0 について、十分大きな適格 q で M₂>q^(1+θ−ε) | [最初の葉と乗法位数](ORDER.md) |
+| 2 と 5 の各源、指数と根数が変動 | 根数と子の積の定量的不等式。子の積が指数 n の多項式以下なら根は少なくとも (1−o(1))log n/log log n 個必要 | [根を小さい順に置換する証明](FIXED_ROOT_COUNT.md) |
+| 両源の任意の大きな根 | 大きな根を持つには、その直下の子の対数和も大きい。根の対数の平方和で全体を評価 | [各根の評価](SOURCE_ROOTS.md)・[平方和の評価](CONCENTRATION.md) |
+| すべてのユニタリ完全数 | 2ᵃ+1 の素数冪成分が大きいと、その素数が次に供給する因子には固定有限素数集合の外に指数的に大きな部分がある。奇素数の重複を許す | [一般の正規化と証明](UNRESTRICTED.md) |
+
+## どこで前回の壁を越えたか
+
+従来、s=q が 5000 を法として 67 または 3649 の素数のときに、M₂≤Cq の可能性が残った。C は任意の固定定数である。先行研究は、片方の因子が許す q の5進合同類を決定し、候補の個数を抑えていた。
+
+今回は、もう片方の因子に p₀=1+12kq の形の実際の素因数があり、k<M₂/(42q) であることを同時に使った。M₂/q が小さいと、p₀ を除く根がすべて高い5の冪を法として −1 になる。根の個数に上限を仮定する必要はない。二つの合同を合わせると、ある固定された二次体 ℚ(√−11) の代数的数の5進対数の一次形式が高い精度で 0 に近くなる。ノルムの素因数 3 により対数の有理独立性を示せる。一次形式の係数の高さを k で評価し、Gaudron の定理に代入すると固定べき下界が従う。
+
+Baker–Brumer だけで M₂/s→∞ を得る短い証明、Fuchs–Pham による定量版も保存した。Kaufman による歴史的な別証の記述では公刊サーベイを参照した。上の明示定数は Gaudron の出版版を直接照合して得た。[定性的な証明と最初の定量版](PROOFS.md)・[別証と候補の間隔](KAUFMAN.md)
+
+同時進行の研究も同じ二次体に到達した。そちらは最小の5進付値を与える根を選び、別の整数乗数に Yu の定理を適用した。M₂≤Cq の候補は q≤T に O_C(log log T) 個、C=10,000 では s≤10^300 の全域を除外した。今回の固定べき評価と全 s での M₂>10,000s はその先を扱う。二次体の発見や重なる合同計算を別々の新発見として数えていない。[並行研究の証明](../quadratic-norm-20261204/README.md)
+
+## 先行研究と定義
+
+ユニタリ約数は d∣N かつ gcd(d,N/d)=1 を満たす d である。pᵗ∥N は t=vₚ(N) の意味で、ユニタリ完全性は σ*(N)=∏(pᵗ+1)=2N と同値である。Subbarao–Warren は全解の偶数性、素因数の種類数を固定した場合の有限性を示した。N が偶数なら、各奇素数 p について v₂(pᵗ+1) は、t が偶数なら 1、t が奇数なら v₂(p+1) である。よって正確に Σ_{p奇数} v₂(pᵗ+1)=v₂(N)+1。ここから得られる素因数の個数の上界も v₂(N) に依存する。[原論文](https://doi.org/10.4153/CMB-1966-018-4)
+
+Wall は第5例を確定し、新しい解には相異なる奇素数が少なくとも9個必要であることを示した。Goto の上界 N<2^(2^ω(N)) と Subbarao–Warren の定理を合わせて見ると、ω(N) が無制限に増える可能性が残る。Graham の奇数部分が平方因子を持たない場合の分類は 6,60,87360 の3例である。Hagis の1984年の数値的下界は乗数 k>2 の σ*(N)=kN を対象としており、ここで乗数2の下界として使わない。[Wall 1975](https://doi.org/10.4153/CMB-1975-021-9)・[Wall 1988](https://www.fq.math.ca/Scanned/26-4/wall.pdf)・[Goto 2007](https://doi.org/10.1216/rmjm/1194275935)・[Graham 1989](https://www.fq.math.ca/Scanned/27-5/graham.pdf)・[Hagis 1984](https://www.mathstat.dal.ca/FQ/Scanned/22-2/hagis.pdf)
+
+Hargrave の公開研究資料 §7.7 は、5 以外に重複する奇素数のない形で a≤1500 を計算し、60,87360,Wall の数だけと報告する。著者は単一実装の計算で、162行の実行時素数証明書が保存されていないと明記している。§7.8 の全域分類は未証明の仮定 HP(5) に依存する。いずれも今回の証明の入力としていない。[原資料 §§7.7–7.8](https://zenodo.org/records/24713536/files/STATEMENT.md?download=1)
+
+このリポジトリでいう H2 は、N=2ᵃ5ᵉ∏p、5 が平方で割り切る唯一の奇素数、e≥41、および親還元の指定する合同条件をすべて満たす N に対する a の一様上界を求める個別命題である。奇数 e では a≡2 (mod 4)。元問題はほかの重複素数もすべて含む。[正確な H2](../../Research/legacy/phase9/target_H2.txt)・[Erdős #1052](https://www.erdosproblems.com/1052)
+
+## 検証範囲
+
+開始時の main は 12fb4247ac38e75b06ebfe6deda9a7b0ed5ae553、台帳 blob は 1743b730255397487723ee9c04f896c53fb89f3c。全3,096追跡ファイルを読み取り、3,051件の UTF-8 本文を索引・検索した。Erdos1052/ 配下は1,601件。関連する台帳・原命題・移管索引・証明・検証記録について内容を突き合わせた。この棚卸しに全履歴の Lean 再ビルドや全原稿の逐行査読は含まれない。執筆中に追加された quadratic-norm の結論も上記の通り照合した。
+
+既知の5例について、素因数と積 ∏(pᵗ+1) を独立に再計算した。結果は順に 12、120、180、174720、292723892372917125120000 で、すべて 2N と一致した。v₅(N) は順に 0,1,1,1,4 で、H2 に必要な e≥41 はどれも満たさない。[検算コード](verify_digits.py)
+
+今回の3つの Python 検算に加え、先行する mixed-sign-pairs の reproduce.py と squarefree-signed の reproduce_cap.py を再実行した。後者は M₂≤10^8 の全除外を再現した。C=10,000 の新しい有限証明では 5000 を法とする両合同類の整数を素数性で間引かず、低位部分の65指数・67組を検査した。どの候補も必要な割り切り条件を満たさなかった。[算術の Lean ファイル](PacketBounds.lean)・[有限合同計算の Lean ファイル](DigitCertificate.lean)
+
+## 残った問題と次の証明対象
+
+元の目的は a の上界であり、今回得たのは子の積の下界である。例えば M₂ が s² 以上で発散する場合は下界と両立する。主な残余は、二進源と五進源の両方に多くの相異なる子を配置し、なお同じ N の素因数ごとの供給回数をすべて守れるかどうかである。深さを増やす際には、二段目の素数は一般に元の 2ᵃ+1 の因数ではない。根に対する位数定理を子にそのまま再適用することはできない。
+
+二次以下の例外系列に対しては、5進合同で許された k が実際に 1+12kq ∣ N(q) を満たすか、さらにその子が五進源で既に使われた素数を消費するかを同時に調べることが次の課題である。次に検証したい命題は、指数が素数 q の場合に強制される葉 p=2·5ʷ−1（ordₚ(2)=4q、ord_q(5)∣w）と、五進源の根・子に強制される通常素数との重複である。指数を一つずつ除外する代わりに、両源の正確な2進・5進付値の総量と、同じ通常素数を二度供給できない条件を同時に使う。重複の一様な強制、偶数 e の残余、および全問題の有限性は未証明である。
+
+## 形式検証の範囲
+
+リポジトリ指定の Lean 4.33.1 で両ファイルを実行した。有限列挙 highCheck、lowCheck は追加公理なしで通り、excludeHigh は q に上限を置かない周期還元を含む。依存公理の出力、コマンド、整数計算の結果を同梱した。H2 から算術入力への接続、Gaudron・Xiao の適用、元の有限性に対する Lean 証明は含まない。[再現ログ](VERIFICATION.txt)
