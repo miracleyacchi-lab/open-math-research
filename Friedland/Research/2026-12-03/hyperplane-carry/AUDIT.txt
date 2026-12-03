@@ -1,0 +1,16 @@
+2026-12-03 exact GF1009, GF1013 verification (NumPy 2.3.5, integer modular RREF).
+RETRY 1009 3 2 2 4 normal restriction
+RETRY 1009 3 4 3 3 normal restriction
+RETRY 1009 4 2 3 2 external prefix
+RETRY 1013 2 2 1 0 normal restriction
+RETRY 1013 2 4 2 3 normal restriction
+RETRY 1013 3 6 2 1 normal restriction
+RETRY 1013 4 4 4 2 normal restriction
+CONSTRUCTED_EXACT 574 DIRECT_JACOBIANS 116 BOTH_REMAINDERS 168 TWO_LAST_DUMMIES 42 MULTILAYER_BOTH 112 RETRIES 7
+BALANCED_SLOT_CASES 63700
+GLOBAL 1009 5 6 9 15 (270, 300) 270
+GLOBAL 1009 6 14 18 42 (1512, 1596) 1512
+GLOBAL 1013 5 6 9 15 (270, 300) 270
+GLOBAL 1013 6 14 18 42 (1512, 1596) 1512
+Local lean/lake/elan exit 127. Exact execution is not Lean acceptance or proof of unbounded ranks.
+Full reproducible scripts in conversation ZIP. verify.py SHA256 8c439b24f77c9bf397c9bca04821bc15336ba592bacae70a9774564d41531c9e; audit.log SHA256 2683d65a304579cc5f89e17154a2a81a63caf524674cfcf6458451867bd76406.
