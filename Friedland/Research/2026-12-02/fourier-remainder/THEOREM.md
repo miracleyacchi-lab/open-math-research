@@ -1,0 +1,84 @@
+# Two-stage Fourier perturbation: partial remainder directions
+2026-12-02 JST. ID FOURIER-REMAINDER-20261202. M (general mathematical proof), C (exact finite checks), Lean P, original conjecture O. No literature novelty or count of previously unsolved formats is claimed. This is independent of F031/F034 local constructions. It extends the preceding FOURIER-MULTI-ACTIVE-20261202 construction, not the entire original conjecture.
+
+## 1. Theorem
+Let k>=3, q=k-1, h>=k divisible by k, write h=Lq+d with 1<=d<=q (L=floor((h-1)/q)). Set a=h+k. For every integer b>=a, put c=(h/k)(a+b-2) and r=hb. Then
+
+    grank_C(a,b,c)=r
+
+in either of the following cases:
+
+(A) d=q, equivalently k(k-1) divides h. No parity condition on h/q.
+
+(B) 2<=d<q and d divides k.
+
+The previous theorem treated d=1 (h=k mod k(k-1)), with a single-stage full direction decomposition. Thus combining it with (A),(B) treats ALL multiples h of k for k=3 and k=4. Example (9,9,32;r=54) is (A) with h=6, k=3. Example (12,b,2b+20;r=8b) is (B) with h=8, k=4 and all b>=12. This is not all shapes with first dimension divisible by 3 or 4: c is fixed by h,k,b. The exact integer r remains a multiple of b.
+
+The ordered critical condition holds because b>=a, c>=b, and c<=2(h/k)(b-1)<=(a-1)(b-1). Also c<=r since a+b-2<=kb. The identity abc=r(a+b+c-2) is immediate. Hence the parameter-count lower bound is r. Only the upper bound is needed below.
+
+## 2. Universal Fourier and two-stage criterion
+Let M be the dual Jacobian of the r-term rank-one sum map: its rows record H(-,y_l,z_l), H(x_l,-,z_l), H(x_l,y_l,-) for dual tensors H, l=0,...,r-1. Full column rank at some factors proves dominance over C, and hence grank<=r. Take a primitive rth root zeta, and exponents A,B,C in Z/r (distinct within axes). Use factor coordinates zeta^(l alpha_i), zeta^(l beta_j), zeta^(l gamma_v). The Fourier transform in l on each contraction, with row label shifted by the exponent of its free coordinate, decomposes M(0) into weight blocks M_T. Each column is a triple with total exponent T and has 1 at its three coordinate rows.
+
+Set A={0,...,h-1} union {h,...,h+k-1}, B={hj:0<=j<b}. Set C={hv+g:g in Z/h, v in C_g subset Z/b}. We will choose C_g so their sizes are periodic mod k and the sum in every k-window is b+h+k-2. It follows c=(h/k)(a+b-2), and every block M_T has c+b+h+k-2=a+b+c-2 columns. Write T=hQ+w with 0<=w<h. The active x-residues are u=0,...,k-1. For each matched z coordinate of residue g=(w-u) mod h and exponent hv+g, the two active columns have y-index j=Q-v-1_{u>w} mod b and j-1. (Inactive x-residues have just one column, killed by the z equation.) By the z row these two active coefficients are F_u(j),-F_u(j). The remaining equations are exactly
+
+    sum_j F_u(j)=0  (each u),     sum_u F_u(j)=0  (each j).
+
+Indeed the y equations say the latter sums are constant in j; the group sums imply that constant is zero. The support of F_u is J_u=Q-C_((w-u) mod h)-1_{u>w}. Under the bijection j->Q-j it is C_g+1_{u>w}. The moments below always use actual j in 0,...,b-1, and the support bijection merely describes equality of positions. In both constructions all b positions are covered, and all active supports have a common position. Thus the bipartite flow graph is connected, and the dimension of each block kernel is (b+h+k-2)-(b+k-1)=h-1.
+
+For each target weight U and x residue i mod h, let lambda_(U,i) be the sum of x-free rows of residue i minus the sum of z-free rows of residue U-i. It annihilates M_U. Write Y={v in C^h:sum_i v_i=0}, S_h e_i=e_(i+1). Perturb only y coordinates with a mode of weight shift s and coefficient eta_j: multiply y_(l,j) by 1+epsilon eta_j zeta^(ls). The derivative of the x-free and z-free rows has the same multiplier eta_j, while the y-free rows do not change. Its lambda output from source T to target T+s is exactly
+
+    (I-S_h^s)W,   W_u=sum_j F_u(j)(eta_j-eta_(j-1)),   W_u=0 for u>=k.
+
+This follows by summing the active pair of entries F_u(j),-F_u(j-1's column) at the same x residue and the same z coordinate. Sum_u W_u=0 by the column-sum conditions. For moment degree p choose cyclic differences eta_j-eta_(j-1)=b*j^p-sum_{v=0}^{b-1}v^p. Their sum is zero, so eta exists. Then W=b times the degree p group moment, using sum_j F_u(j)=0.
+
+Let D_i=e_i-e_(i+1) in Y. The active W-space is span(D_0,...,D_(q-1)). For the first L modes s_p=pq, p=1,...,L, their image directions D_i-D_(i+pq) (0<=i<q) are independent. In the coefficient space of the D_i, they form the edges of a forest: the first L-1 shifts attach new leaves with indices i+pq; the last shift attaches leaves for i<d and joins base i to i-d for i>=d. The forest has exactly d components, each labeled by i mod d for base vertices i<q; all attached leaves inherit their base label. The only relation among all D_i is the constant coefficient vector. It meets the coefficient sum-zero space trivially over C, so the h-d edge directions are independent in Y. For a target weight U, each mode receives exactly one source U-pq mod r. Their direction spaces are a direct sum. Thus the kernel of the first-stage lambda derivative A1 is exactly the collection of F with all group moments of degrees 0,...,L zero (as well as column sums).
+
+Define Q_f:Y -> {v in C^d:sum v=0} by taking the unique coefficient vector alpha with sum alpha=0 and sum alpha_i D_i=W, and summing its coordinates in each forest component. It annihilates the first L direction spaces; its kernel equals their sum. This works for every remainder d. A second mode of degree L+1 with shift s gives a lambda derivative A2. If for every source block the map Q_f(I-S_h^s)W^(L+1) is injective on the first-stage residual flows, then Q_f A2 is injective on ker A1 globally: the shift is a bijection of weights. Since Q_f annihilates im A1, A1+delta A2 is injective over C(delta). This is the standard first-variation argument: a Laurent-series kernel vector with nonzero leading coefficient F0 would have A1 F0=0 and A1 F1+A2 F0=0, contradicting injectivity in the quotient. Consequently the whole derivative of the original M into its cokernel is injective for some delta; applying the same argument to M(0)+epsilon(M1+delta M2) proves full column rank for some epsilon. M is actually linear in epsilon because only y changes. This is a two-stage argument within the first variation, not a claim about second-order derivatives of the original Jacobian. No pointwise independence of different shared factor variables is assumed.
+
+## 3. Case (A): maximal remainder d=q, three pairs of labels
+Now h=(L+1)q and h divisible k. Put m=h/q>=k. Let S={0,...,L-1}, of size L. Partition the remaining b-L positions into consecutive nonempty private intervals P_(k-1),...,P_0 in this descending order. Choose P_0 of length >=5; possible since b>=h+k and b-L>=k+4. Pick three consecutive *interior* positions v,v+1,v+2 of P_0. Denote the pool Z={v,v+1,v+2}. Remove Z from every private interval. Define three pairs
+
+    E0={v,v+2}, E1={v+1,v+2}, E2={v,v+1}.
+
+Partition g=0,...,h-1 into m consecutive blocks of length q. Assign E0,E1 alternately to the first m-1 blocks; assign E2 to the final block. Adjacent blocks including the cyclic last/first pair carry distinct pairs. Define
+
+    C_g = S union (P_(g mod k) minus Z) union E_(block label of g).
+
+The sizes are periodic mod k because every label-pair has size 2, and k consecutive sizes sum to kL+(b-L)-3+2k=b+h+k-2. The k active g values w,w-1,...,w-q form a cyclic window of q+1 consecutive residues. It intersects exactly two adjacent blocks of length q, giving two nonempty contiguous classes of u with endpoints u=0,q in different classes.
+
+No wrap (w>=q): every regular private position is present once and the two label-pairs cover Z. The union of the two classes' supports intersects only in S and the one common pool position (L+1 positions). The class aggregate sum of F satisfies moments 0..L and is supported in that intersection, since the two class sums add to zero. By the Vandermonde determinant on distinct actual j, each class sum vanishes pointwise. Each individual F can now be supported only on its class's S plus its two pool positions: at all other positions at most one class member is present, hence the class-sum condition kills it.
+
+Wrap (0<=w<q): colors 0,...,w are unshifted, colors w+1,...,k-1 shifted by +1. All unshifted residues are in block 0 (pair E0), all shifted in the final block (pair E2). For ordinary private positions the shift of the consecutive initial private block leaves exactly one collision at the first position p0 of P_w; the shifted S+1 fills the vacated first private position. No private interval wraps through b. Since Z lies strictly inside unshifted P_0, the unshifted pair E0 and shifted E2+1={v+1,v+2} cover precisely Z, intersecting once and not meeting p0. The intersection of the two classes' union supports consists of the L-1 common positions of S and S+1, the collision p0, and the one shared pool position, i.e. L+1 positions. All positions covered. The class aggregate moment argument again kills the class sums. In particular each collision contribution vanishes since it has just one member from each class. Thus every F is supported on its class's S or S+1 together with its two actual pool positions, at most L+2 distinct positions.
+
+In both cases, the degree L+1 moments W have sum zero separately on each class; if W=0, the full L+2 moments kill every F. Each W is supported in u=0,...,q. Define pi:Y->C^q by summing coordinates with the same residue modulo q; it annihilates the first-stage directions since s_p=pq. On the supported W-space its only possible kernel is span(e_0-e_q), which meets the class-sum-zero subspace trivially because 0,q lie in different classes. Also pi(I-S_h)W=(I-S_q)pi(W). The shift difference I-S_q is injective on zero-sum vectors. Therefore the additional mode s=1, degree L+1, has injective projected derivative on the residual flows. Section 2 proves the theorem. This removes the parity requirement of the simpler two-pool construction (which used common S of length L+1, two interior positions in P_0 and P_(k-1), and alternating single labels in q-blocks; that scheme requires 2q|h). The three-pair proof above suffices on its own.
+
+## 4. Case (B): proper divisor remainder d|k
+Let 2<=d<q and d|k. Set S={0,...,L} of length L+1. Partition its complement into nonempty consecutive private intervals P_(k-1),...,P_0 descending. Choose P_(k-d) of length >=2; b>=a ensures room. Let v be its first position. Mark colors k-d,...,k-1 and define
+
+    C_g=S union P_(g mod k) union {v if g mod k is marked}.
+
+The extra membership count is d-1; periodic sizes sum to b+q(L+1)+d-1=b+h+k-2. In every weight, the marked u form a cyclic interval of d consecutive indices in Z/k. Coverage and common interior follow from the same base interval construction. We show that after the first L moments unmarked groups vanish, and that adding degree L+1 kills all flows.
+
+No wrap: only S and v can be multiply covered. Unmarked groups are supported in S and vanish after L+1 moments (degrees 0..L). Marked groups are supported in S+{v}; one further moment kills each.
+
+Wrap with w<k-d: all marked colors shifted. The only common positions between the unions of shifted and unshifted classes are the L positions of S intersect S+1 and the ordinary collision p0=first P_w. The extra v+1 is within the shifted private part, distinct from p0 since P_(k-d) has length>=2. The class aggregate has moments 0..L, so it vanishes on that intersection. The collision contribution is zero individually on each side. All unmarked F are then supported in S or S+1 and vanish; marked F can additionally use v+1, so degree L+1 kills each.
+
+Wrap with w>=k-d (and w<q): all shifted groups are marked. The ordinary collision p0 is between marked boundary groups; the only extra shared positions outside S/S+1 are v and v+1 (v+1 belongs to the unshifted owner P_(k-d) and shifted marked groups). Neither is a private position of an unmarked group. Thus each unmarked group vanishes after 0..L moments. Now suppose the last moment also vanishes. The shifted class aggregate is supported on the union-intersection of the L common positions, p0, and v+1, at most L+2 positions. All its moments 0..L+1 vanish, so this aggregate is zero. At p0 there is only one shifted group (even if p0=v, p0 is distinct from v+1), so its collision contribution vanishes. Each shifted F is supported in S+1 and v+1, and vanishes. With shifted groups gone, all unshifted F are supported in S and v (other private positions occur singly), so they vanish too. This proves injectivity of W^(L+1) on the residual flows, with W supported only on the d marked u and sum zero.
+
+Use second shift s=-1 mod r. For W supported u=0,...,q, write W=sum_(i=0)^(q-1) alpha_i D_i where alpha_i=sum_(u=0)^i W_u and other coefficients zero. The coefficient vector (I-shift^(-1))alpha has sum zero. Forest labels of i<q are i mod d, and the label of h-1 is d-1. Telescoping therefore gives the exact quotient formula
+
+    Q_f((I-S_h^(-1))W) = -sum_(u=0)^q W_u e_((u-1) mod d).
+
+Indeed the component-difference sum is sum_i alpha_i(E_i-E_(i-1)), with E_i=e_(i mod d) on base vertices and E_(-1)=e_(d-1). Since d divides k, a cyclic interval of d active indices in Z/k contains all d residue labels exactly once. The displayed map is injective on W supported in that interval. Section 2 now proves the upper bound, which equals the lower bound.
+
+## 5. Consequences and remaining gap
+For k=3, q=2, the previous d=1 proof and (A) cover all h divisible by 3. For k=4, q=3, d=1 (previous), d=2 (B), d=3 (A) cover all h divisible by 4. For larger k this covers d=1, q, and all proper divisors of k within 2..q-1. E.g. k=6 covers d=1,2,3,5 but not d=4; k=5 covers d=1,4 but not d=2,3. The general forest quotient above is available also at all remaining d; its injectivity on actual residual flows is not yet shown. We do not have a proof for arbitrary r not divisible by b, or arbitrary c; this is still a restricted family, not the whole conjecture. The exact plateau under projection c->c-delta>0 follows from r-abc'/(a+b+c'-2)=kb*delta/(a+b+c-2-delta): equality persists iff (kb+1)delta<a+b+c-2 (as a sufficient inference from this construction). No literature priority claim.
+
+Correction to the previous chat table: k=3,t=1,private equal d=3 gives (a,b,c)=(12,14,72), r=126, not (12,14,63). The earlier general formula was correct; this is a numerical example correction.
+
+## 6. Executed exact verification and limitations
+- Two-pool (parity-restricted precursor): `python verify.py --all`, GF1009/1013, 32 format/prime pairs and 3384 flow weights; 12 format/prime pairs and 436 directly constructed Fourier incidence/derivative source blocks, including all 180 weights for k3,h12,b15 in both fields.
+- Three-pair case (A): `python verify_three_pool.py --all`, GF1009/1013, 32 format/prime pairs and 2448 flow weights; 12 format/prime pairs and 184 actual Fourier source blocks, including all 54 weights for k3,h6,b9 in both fields.
+- Divisor case (B): `python verify_divisor.py --all` (default small grid, same loops as executed inline), GF1009/1013, 28 format/prime pairs and 1956 flow weights; 12 format/prime pairs and 272 actual Fourier source blocks, including all 96 weights for k4,h8,b12 in both fields. General forest quotient identity checked as part of this verifier. A larger preliminary run was interrupted at 30s; successful prefix retained in `verification_divisor_interrupted.log`, not counted in completed totals. `--large` is optional and was not completed.
+- Direct untransformed polynomial Jacobian: `g++ -O3 -march=native rank_mod.cpp -o rank_mod && python verify_literal.py`. Actual root of unity, y factors with epsilon=delta=1, 54 terms of (9,9,32), rows 2700 and columns 2592 of dual matrix, exact ranks 2592/2592 over GF109 and GF163. C++ uses exact modular Gaussian elimination; no numerical rank. No assertion that epsilon=delta=1 works generally. The finite certificate gives complex full rank too (the actual root is primitive and cyclotomic reduction lifts; equivalently a nonzero modular minor of the polynomial Jacobian establishes a nonzero integer polynomial minor).
+- Totals of completed tests: 7788 flow weights, 892 actual Fourier source blocks, 2 full untransformed Jacobians. Counts include overlaps and field repetitions; not counts of independently solved problems. The general proof does not depend on these computations. Lean/lake unavailable, no new kernel acceptance or official PR change. Shared ledger start reads failed with HTTP 429; remote persistence must be checked separately. Literature sources Friedland arXiv:0805.3777 (Conj. 5.1), Abo–Ottaviani–Peterson arXiv:math/0607191, FormalConjectures `TensorRank.isGenericRank_of_le_critical`. Current work has not established novelty relative to all prior papers or branches.
