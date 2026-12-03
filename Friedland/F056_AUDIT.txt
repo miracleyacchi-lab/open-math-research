@@ -1,0 +1,19 @@
+F056 actual execution summary (Python 3.13.5, NumPy 2.3.5, Numba 0.65.1)
+Commands: python audit.py; python general.py; python general_audit.py.
+EUCLIDEAN_PACKINGS 5050
+GENERAL_ROUTINGS 83285 nondivisible_s 76220
+PERFECT_FORMS 5205 eligible_uniform_group 1403 outside_independent_all_axes 97
+GENERAL_LITERAL 4 18 5 marks8 GF101/GF1009 rank360; independent both
+GENERAL_LITERAL 5 18 7 marks10 GF101/GF1009 rank630; independent both
+GENERAL_LITERAL 5 21 8 marks15 GF101/GF1009 rank840
+GENERAL_LITERAL 6 18 11 marks18 GF101/GF1009 rank1188; first GF101 seed rejected
+GENERAL_LITERAL 4 23 10 marks16 GF101/GF1009 rank920 (scaled)
+GENERAL_LITERAL 4 14 5 marks8 GF101/GF1009 rank280; independent both; first GF101 seed rejected
+56 independent augmented row eliminations (division-free forward); six independent full checks.
+GLOBAL 4 14 20 r32 GF1009 local [280,280,280,280] dense1120
+GLOBAL 4 18 25 r40 GF1009 local [360,360,360,360,360] dense1800
+GLOBAL 5 18 42 r60 GF1009 local [630,630,630,630,630,630] no dense check
+Earlier larger runs timed out; unfinished third global not counted. Syntax edit failure corrected. Local Lean unavailable; CI pending until confirmed.
+SHA256 final_audit.log 4b4426b02ba1a07814cbfbd1fd35f8348758690f9d5465b3984940e1b26845b1
+SHA256 general_slack.log 54ed83bee49dabddfda87549f341e1627c7849e4e6e97ba34e2abc8b4396d115
+SHA256 global.log 29da0add6d7a1ceba3a9374ab9c97c58133c3d41a4aee193b8412f9ec3423e92

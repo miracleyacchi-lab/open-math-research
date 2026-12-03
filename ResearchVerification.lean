@@ -8,3 +8,4 @@ import ResearchVerification.Erdos1052.Erdos1052NoCarry
 import ResearchVerification.Erdos1052.Erdos1052CriticalResolution
 import ResearchVerification.Erdos1052.Erdos1052FrontierGap
 import ResearchVerification.Erdos1052.Erdos1052PeriodicAffine
+import ResearchVerification.Friedland.GroupedTransfer
