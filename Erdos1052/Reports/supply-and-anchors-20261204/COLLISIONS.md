@@ -85,3 +85,21 @@ For standard estimates used only in the optional logarithmic refinement, see [Me
 [Independent checker](verify_collisions.py) recomputed all 640 pairs of the rectangle $1\le a\le32,\ 1\le e\le20$ from the [prior factor certificates](../global-budget-20261204/pseudoforest_factors.json). Three distinct traversal schedules, breadth-first waves, smallest pending prime, and largest pending prime, returned identical label sets and valuation vectors for every pair. Exactly 492 pairs had a target with at least three distinct *ordinary parent primes*, and in 94 pairs one such target exceeded 3. For the separate, numerically H2-eligible $(134,43)$ instance there were sixteen distinct ordinary parents of 3, these contributed 23 occurrences, and the five-source contributed one more, so $c_3=24$. On all rectangle rows the verifier checks the weighted identity (1), a maximum matching, the path decomposition, (3), and all edge multiplicities. The checked grids are finite experiments. The matching and order-independence proofs give the unrestricted-in-$a,e$ assertions.
 
 For provenance, the 22 files of the preceding global-budget report were recovered from the main-branch connector and compared with the current checkout by computing each Git blob hash locally; all 22 matched. The shared ledger read during this audit had blob f01378126c47b66b959bdff7bdd321cab2722c34, including the separately developed near-quadratic and all-divisor-order results. Earlier complete factorizations were replayed through their certified representation; no independent primality oracle is an input to the matching proof.
+
+## A finite forest with odd abundancy exceeding two
+
+The independent-leaf and unique-supply conditions alone permit an odd abundancy exceeding 2. Consider the set
+$$
+\begin{split}
+S=\{&3,7,13,19,31,37,61,73,79,103,127,157,199,313,397,487,\\
+&499,823,997,1249,1279,1459,1993,1999,2503,2539,2557,2917,4999\}.
+\end{split}
+$$
+All 29 labels are prime, and every label greater than 3 lies in the residue class 1 modulo 6. Remove the powers of 2 and 5 from $\prod_{p\in S}(p+1)$. The remaining factors occur to exponent one and belong to $S$. The label 3 has no incoming ordinary edge. Direct multiplication gives
+$$
+\prod_{p\in S}\left(1+\frac1p\right)
+=\frac{1125899906842624000000000000000000000}{562855524995554946869694753048303451}>2.
+$$
+In the reduced fraction the numerator exceeds twice the denominator by $188856851514106260610493903393098$. This rules out a uniform upper bound of 2 derived solely from hereditary inclusion of ordinary children, their unique incoming supply, isolation of 3, and the residue condition modulo 3.
+
+The source congruences exclude this specific set. The root 1999 occurs in no shifted ordinary label, and $2^{999}\equiv5^{999}\equiv1\pmod{1999}$. Both orders are odd, so neither source can supply this root. The function forest_relaxation in [the checker](verify_collisions.py) verifies primality by trial division, the exact factor multiplicities and the rational product using integer arithmetic.

@@ -68,4 +68,4 @@ For $B=20000$, the admissible binary exponents are $1,2,3,4,5,6,7,8,9,10,11,12,1
 | 7 | — | 70338 | $146361946186458562560000$ |
 | 8 | — | 142175 | — |
 
-Wall's number has seven anchor runs: $(3)$, $(5^4)$, $(7,13)$, $(11)$, $(19,37)$, $(79,157,313)$, $(109)$. This is a check of the full multiplicity and chain conventions. The rows for four through seven anchors apply only to greatest prime factor at most 20000. They do not classify unrestricted solutions with those anchor counts. [Wall, *The fifth unitary perfect number*](https://doi.org/10.4153/CMB-1975-021-9)
+Wall's number has seven anchor runs: $(3)$, $(5^4)$, $(7,13)$, $(11)$, $(19,37)$, $(79,157,313)$, $(109)$. This is a check of the full multiplicity and chain conventions. The enumeration in this table is bounded by greatest prime factor 20000. The large-prime cases at [four anchors](FOUR_NETWORKS.md) and [five anchors](FIVE_BINARY.md) are treated separately. The entries at six and seven anchors remain bounded results. [Wall, *The fifth unitary perfect number*](https://doi.org/10.4153/CMB-1975-021-9)

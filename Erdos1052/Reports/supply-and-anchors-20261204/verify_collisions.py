@@ -104,7 +104,33 @@ def evaluate(a, e):
     return includes_three, incoming, counts, excess, len(extras)
 
 
+def forest_relaxation():
+    vertices = {3, 7, 13, 19, 31, 37, 61, 73, 79, 103, 127, 157, 199,
+                313, 397, 487, 499, 823, 997, 1249, 1279, 1459, 1993,
+                1999, 2503, 2539, 2557, 2917, 4999}
+    received = Counter()
+    for p in vertices:
+        assert all(p % d for d in range(2, isqrt(p) + 1))
+        assert p == 3 or p % 6 == 1
+        residue = p + 1
+        for d in (2, 5):
+            while residue % d == 0:
+                residue //= d
+        for q in vertices:
+            while residue % q == 0:
+                received[q] += 1
+                residue //= q
+        assert residue == 1
+    assert max(received.values()) == 1 and received[3] == 0
+    assert 1999 not in received and pow(2, 999, 1999) == pow(5, 999, 1999) == 1
+    abundance = prod(Fraction(p + 1, p) for p in vertices)
+    assert abundance == Fraction(1125899906842624000000000000000000000,
+                                 562855524995554946869694753048303451)
+    assert abundance > 2
+
+
 if __name__ == "__main__":
+    forest_relaxation()
     leaf_constant()
     triple_rows = nonthree_rows = 0
     for a, e in product(range(1, 33), range(1, 21)):

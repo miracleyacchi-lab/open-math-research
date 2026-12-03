@@ -1,4 +1,4 @@
-# Which prime five-layers can avoid paying for ordinary children?
+# Distinct terminal descendants and subpolynomial counts of prime layers
 
 In the odd-exponent FiveSupport branch, fix any prime divisor $t>5$ of the five-exponent $e$. The five-layer $C_t=(5^t+1)/6$ is the product of its distinct ordinary prime roots $p$. Each has $\operatorname{ord}_p(5)=2t$. Write $p+1=2^{h_p}5^{w_p}J_p$ and let $M_t=\prod_{p\mid C_t}J_p$. Distinct roots consume disjoint ordinary children, including across the binary and five sources. In this note all logarithms are natural. The [all-divisor order report](../all-divisor-order-20261204/README.md) proves the packet decomposition for all $d>1$ dividing $e$. Its bounds using $d/\operatorname{rad}(d)$ alone do not distinguish a typical prime index.
 
@@ -30,7 +30,7 @@ $$
 $$
 For each root select any ordinary child. These children form an antichain, since all underlying roots are pairwise incomparable. The subtrees below them are mutually disjoint by uniqueness of ordinary supply. In each subtree choose a terminal vertex, possibly the selected child itself. This associates $I$ different terminals to the selected children, each at most the corresponding child because ordinary edges strictly descend.
 
-A terminal label $z$ satisfies $z+1=2^h5^w$ with $h\ge1,w\ge0$. The terminals of size at most $y$ arise from at most $n(n+1)/2\le n^2$ possible pairs, where $n=\lfloor\log_2(y+1)\rfloor$; indeed $h+w\le n$. If the selected children are $c_1<\cdots<c_I$, then the first $j$ require at least $j$ different terminals of size at most $c_j$. Hence $\log c_j\ge(\sqrt j-1)\log 2$. Sum over $j$, using $\sum_{j\le I}\sqrt j\ge\int_0^I\sqrt u\,du$ and $K\ge\prod c_j$. The smooth description of terminal labels and injection into exponent pairs underlies the previously formalized [dyadic tail, ledger K25](../../LEDGER.md). Inequality (2) charges disjoint terminals against the actual child products rather than treating those products as arbitrary pairwise coprime integers.
+A terminal label $z$ satisfies $z+1=2^h5^w$ with $h\ge1,w\ge0$. The terminals of size at most $y$ arise from at most $n(n+1)/2\le n^2$ possible pairs, where $n=\lfloor\log_2(y+1)\rfloor$; indeed $h+w\le n$. If the selected children are $c_1<\cdots<c_I$, then the first $j$ require at least $j$ different terminals of size at most $c_j$. Hence $\log c_j\ge(\sqrt j-1)\log 2$. Sum over $j$, using $\sum_{j\le I}\sqrt j\ge\int_0^I\sqrt u\,du$ and $K\ge\prod c_j$. For a finite natural-number form, let $n\ge1$ be any integer. Then $K\ge (2^n-1)^{\max(0,I-n^2)}$: at most $n^2$ chosen children are below $2^n-1$. Given the list of distinct witness pairs and their bounds $2^h5^w\le c+1$, this precise finite product inequality was compiled and replayed in [TerminalGrid.lean](TerminalGrid.lean), with [kernel log](TERMINAL_GRID_LEAN_LOG.txt). The smooth description of terminal labels and injection into exponent pairs underlies the previously formalized [dyadic tail, ledger K25](../../LEDGER.md). Inequality (2) charges disjoint terminals against the actual child products rather than treating those products as arbitrary pairwise coprime integers.
 
 ## First nonbase leaf and a subpolynomial count of possible prime indices
 
@@ -64,6 +64,12 @@ $$
 $$
 The terminal witnesses in (4) are disjoint also from every ordinary descendant of $p_0$; the forbidden actual descendants can be deleted when counting the available terminal pairs. The argument follows the successor subtrees of the true roots and does not use a direct overlap of the two original source integers.
 
+There is also a direct constraint on the intermediate multiplier $k$. Suppose $M_{2,q}\le Cq^2$, let $M'=M_{2,q}/J_0$, and put $m=\operatorname{ord}_q(5)$. Then for sufficiently large $q$,
+$$
+ \log(2+m)\ll_C [1+\log(1+q/k)]^{2/3}\log\log(9q).                 \tag{4a}
+$$
+Begin the full-source prefix in (3) with $p_0$ already processed, and sort the remaining roots increasingly. The prefix inequality still applies to each subsequent step: only the unprocessed suffix needed to be sorted in the replacement proof, and its remaining child product is at most $M'$. Its initial height is now $1+\log M'+\log p_0=O_C(\log q)$, since $6kq+1\le Cq^2$ and $p_0=12kq+1$. Inequality (2) bounds the remaining internal count by $O(1+(\log M')^{2/3})$. If these roots exhausted the packet before the first remaining leaf, iteration would bound $\log((4^q+1)/5)$ by $\exp(O_C((\log q)^{2/3}\log\log q))=o(q)$, which is impossible. For the first leaf, $m\ll\log p\le O_C(\log q)[B\log(3q)]^{1+I_2'}$. Using $M'\le Cq^2/(6kq+1)$ proves (4a). The elementary lower bound $m\ge\log_5(q+1)$ alone leaves intermediate multipliers possible.
+
 As a further consequence, fix a prime $b>5$ and let $b^m\mid e$, $K=K_{b^m}=\prod_{j=1}^m M_{b^j}$, and $R=\sum_{j=1}^m I_{b^j}$. In the notation of [the all-divisor order report, M2](../all-divisor-order-20261204/README.md) put $u=\max(v_b(2^{b-1}-1),v_b(5^{b-1}-1))$. For $m>u$ its summed inequality reads
 $$
  \tfrac12(m-u)(m-u+1)\log b\le R\log U +m\log(LU)
@@ -77,6 +83,6 @@ If $\log K>m^3$, the normalized ratio already tends to infinity. The full expone
 
 ## What the many isolated binary leaves contribute to an abundancy upper bound
 
-For a fixed binary index $q$, every true leaf is already a root, or belongs elsewhere in the forest. Here consider only the leaves which themselves are roots in the $q$ packet. They have the form $p_j=2\cdot5^{jm}-1$ with $m=\operatorname{ord}_q(5)$, $j\ge1$. A chain estimate attributing a potential factor $(p_j+1)/(p_j-1)$ to such a leaf changes to the exact isolated factor $(p_j+1)/p_j$ once it is known to be a true root. The ratio is $1-1/p_j$. Even if all possible $j$ were present, their reciprocal sum is $O(5^{-m})=O(1/q)$ by a geometric series and $q\mid5^m-1$. Thus localization of arbitrarily many such isolated leaves yields only a multiplicative $1+O(1/q)$ change to that particular estimate. A fixed saving through deeper binary vertices would require information about smaller internal subtrees.
+For a fixed binary index $q$, consider the leaves which themselves are true roots in its packet. They have the form $p_j=2\cdot5^{jm}-1$ with $m=\operatorname{ord}_q(5)$, $j\ge1$. A chain estimate attributing a potential factor $(p_j+1)/(p_j-1)$ to such a leaf changes to the exact isolated factor $(p_j+1)/p_j$ once it is known to be a true root. The ratio is $1-1/p_j$. Even if all possible $j$ were present, their reciprocal sum is $O(5^{-m})=O(1/q)$ by a geometric series and $q\mid5^m-1$. Thus localization of arbitrarily many such isolated leaves yields only a multiplicative $1+O(1/q)$ change to that particular estimate. A fixed saving through deeper binary vertices would require information about smaller internal subtrees.
 
-The bounds do not guarantee a collision for every admissible $(q,e)$. Large actual child products can pay for a large number of disjoint terminals. No part of this note is asserted to be Lean-checked.
+The bounds do not guarantee a collision for every admissible $(q,e)$. Large actual child products can pay for a large number of disjoint terminals. The extraction of distinct witnesses from the exact forest and the analytic consequences (1)–(5) have paper proofs. The Lean file checks the finite product inequality after the witness data are supplied.

@@ -1,0 +1,10 @@
+BUILD is a temporary directory; LEAN_PATH=BUILD.
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0
+$ lean -o BUILD/TerminalGrid.olean TerminalGrid.lean
+'Erdos1052.TerminalGrid.terminal_witness_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ leanchecker -v TerminalGrid
+replaying TerminalGrid
+exit 0

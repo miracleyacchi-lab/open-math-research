@@ -56,12 +56,12 @@ def check_inequalities():
     r3 = 0
     for a in range(1,33):
         for e in range(1,21):
-            b2,b5,_,excess,_,has_three = closure(a,e)
+            b2,b5,labels,excess,_,has_three = closure(a,e)
             for A in range(a,33,2*a):
                 for E in range(e,21,2*e):
                     if (a,e) == (A,E):
                         continue
-                    B2,B5,_,extra,_,_ = closure(A,E)
+                    B2,B5,all_labels,extra,_,_ = closure(A,E)
                     jumps = extra-excess
                     assert jumps>=0 and B2>=b2 and B5>=b5
                     C = F(55,32) if has_three else F(11,4)
@@ -69,11 +69,15 @@ def check_inequalities():
                     if e == E:
                         horizontal += 1
                         assert A-B2 >= a-b2
+                        if B5>b5 or jumps:
+                            assert A-B2 > a-b2
                     if a == A:
                         vertical += 1
-                        assert E-B5 >= e-b5
+                        assert E-B5 > e-b5
+                        assert F(5)**(E-B5-e+b5)>F(3,2)**(all_labels-labels)*3**jumps
                     r3 += int(has_three)
                     active += 1
+    assert 3-closure(2,4)[0] == 7-closure(6,4)[0] == -4
     print('comparisons', active, 'fixed e',horizontal,'fixed a',vertical,'containing 3',r3)
 
 
@@ -88,6 +92,7 @@ def check_chain():
         costs[q] = F(q+1,q)*max([F(first_above+1,first_above-1)] + parents)
     leaves = [p for p in costs if (p+1)&p == 0]
     assert sorted(leaves) == [3,7,31,127]
+    assert [costs[p] for p in sorted(leaves)] == [F(256,171),F(96,77),F(1024,973),F(96,95)]
     upper = F(512,511)*prod(costs[p] for p in leaves)
     assert upper == F(137438953472,69103758955) < 2
     rectangle = [2**h*5**w-1 for h in range(1,8) for w in range(4)]
@@ -97,6 +102,60 @@ def check_chain():
     assert small == F(13107200000000,4901062098933)
     assert tail == F(753,31750) and small/(1-tail)<F(11,4)
     print('zero-five chain upper', upper)
+
+
+@cache
+def trial(n):
+    f = Counter()
+    d = 2
+    while d*d <= n:
+        while n%d == 0:
+            f[d] += 1
+            n //= d
+        d = d+1 if d == 2 else d+2
+    if n > 1:
+        f[n] += 1
+    return f
+
+
+@cache
+def multihub(a, hubs):
+    incoming = Counter(trial(2**a+1))
+    bases = {p for p,e in hubs}
+    for p,e in hubs:
+        incoming.update(trial(p**e+1))
+    labels = set()
+    while front := incoming.keys() - {2} - bases - labels:
+        for p in front:
+            incoming.update(trial(p+1))
+        labels.update(front)
+    deficits = {p:e-incoming[p] for p,e in hubs}
+    return a+1-incoming[2],deficits,labels,sum(incoming[p]-1 for p in labels)
+
+
+def check_multihub():
+    from itertools import product
+    horizontal = vertical = 0
+    for bases in ((),(3,),(5,),(7,),(3,5),(3,7),(5,7),(7,11),(3,5,7)):
+        for exps in product((1,2),repeat=len(bases)):
+            hubs = tuple(zip(bases,exps))
+            for a in range(1,9):
+                d,old,labels,excess = multihub(a,hubs)
+                if ({3,5} & (set(bases)|labels)):
+                    new = multihub(3*a,hubs)
+                    assert new[0] >= d
+                    horizontal += 1
+                if not bases:
+                    continue
+                for changes in product((1,3),repeat=len(bases)):
+                    if max(changes) == 1:
+                        continue
+                    larger = tuple((p,e*u) for (p,e),u in zip(hubs,changes))
+                    _,later,new_labels,new_E = multihub(a,larger)
+                    lhs = prod(F(p)**(later[p]-old[p]) for p in bases)
+                    assert lhs > F(3,2)**len(new_labels-labels)*3**(new_E-excess)
+                    vertical += 1
+    print('multihub comparisons',horizontal,'binary',vertical,'odd prime powers')
 
 
 def main():
@@ -121,6 +180,7 @@ def main():
     print('certified',len(new_factors),'new factorizations',len(proofs),'additional prime certificates')
     check_chain()
     check_inequalities()
+    check_multihub()
     indices = [n for n in range(91,250,2) if previous.admissible_s(n)]
     assert data['indices'] == indices+[561]
     for n in indices:

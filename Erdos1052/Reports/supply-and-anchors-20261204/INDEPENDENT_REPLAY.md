@@ -1,0 +1,19 @@
+# Independent verification of the five-anchor classification
+
+For an odd primary block \(p^v\), call it an anchor if \(v>1\) or if \((p+1)/2\) is not an odd prime. Every remaining odd block is a singleton with an adjacent smaller odd prime. A number with at most five such anchors is one of \(6,60,90,87360\). The evidence below separates complete finite elimination from individual numerical instances.
+
+| Step | Independent check |
+|---|---|
+| Small binary exponent | Theorems 1 and 2 of Subbarao–Cook–Newberry–Weber give the stated solutions or exclusions for \(1\le a\le10\). [Original paper, page 157](https://www.math.ualberta.ca/~subbarao/documents/Subbarao_Cook_Newberry_Weber1972.pdf#page=3) |
+| Every prime at most 20000 | The separate exact source-driven search at seven permitted anchors returned all five known unitary perfect numbers. Wall's number has seven anchors. At bound 457 and three permitted anchors it returned the four smaller numbers. [Verifier](verify_networks.py) |
+| At most four anchors | Checked the three-run maxima and the large-label enumeration of 176684 cases used for the fourth anchor. [Four-anchor proof](FOUR_NETWORKS.md) |
+| Four-run strict gap | Replayed all 17 ceilings, with the largest subcritical product at ceiling 2 equal to \(314804224/157402115\). The largest resulting fifth-root bound is \(2148787887\) at \(a=14\). Each finite power loop has an actual improved incumbent when its baseline is above the old one. [Exact gap verifier](verify_five_anchor_gap.py) |
+| Dyadic ceiling at five anchors | For a large prime base \(b\) supporting \(L\) prime extensions, any prime \(\ell<b\) with primitive root 2 and \(\ell-2\le L\) divides \(b-1\). Otherwise one extension would be a composite multiple of \(\ell\). Replayed the five sorted root bounds and five dyadic cost ceilings \(4,6,7,14,24\), giving \(a\le54\). [Verifier](verify_five_dyadic.py) |
+| Forced prime powers | Checked the local abundancy proof of the singleton blocks \(3,5,7\) and the exact core path \(3,5\). The factor \(5+1\) exhausts incoming supply of 3, so \(a\) is even and every further prime \(p\equiv2\bmod3\) has even exponent. [Proof](FIVE_REDUCTION.md) |
+| Large-label elimination | Replayed all 22 even binary exponents \(12\) through \(54\). There are 501 remaining geometries containing a prime above 20000. None meets the binary valuation equation. [Verifier](verify_five_binary.py) |
+
+For the last row, each prime of \(2^a+1\) must appear in an odd path. Following \((p+1)/2\) until the result fails to be an odd prime lists all candidates for the root of that path. Taking all distinct choices and all disjoint forward path prefixes therefore retains every actual geometry. If one root is unassigned, its path factor is strictly less than \((x+1)/(x-1)\). The greatest subcritical abundancy of the four specified paths gives the finite bound on \(x\). Among the realized four-path patterns the largest such bound is 1851. The separate \(a=16\) case forces the even-exponent, unextended root 65537. Its factor at most \(1+65537^{-2}\) cannot close the certified four-path gap.
+
+The three singleton blocks \(3,5,7\) contribute \(2+1+3=6\) to the binary valuation. Every further regular extension contributes one. An extra anchor \(p\) contributes \(1\) at an even exponent and \(v_2(p+1)\) at an odd exponent. Enumerating these three parity choices across all allowed patterns proves the final exclusion by integer arithmetic. No upper bound on the odd exponents is assumed.
+
+I independently compiled and kernel-replayed AnchorLocalization, SupplierCount, SourceDeficit, and TerminalGrid with Lean 4.33.1 in separate fresh output directories. Their printed dependencies are propext and Quot.sound, with Classical.choice also reported for TerminalGrid. These are formal proofs of the stated auxiliary inequalities. The five-anchor classification uses the mathematical reductions and the exact Python computations above.
