@@ -18,3 +18,11 @@ small_exact.py b48b2ccd9b0552331265abab70b3931683802d458f37e7504fed515bdb0631f8
 small_exact.log 122b6c6747bad2d78d4a3a0c52dad70df49c29a3e0d67fe05b4657744f721a67
 Rational 4,3 normal evaluation det -371/2600, four 3,3 frame normals alternating, PASS.
 Lean local lookup absent; lake command not found, exit127. No official checker. Lean support blob 5ef73150411b92b4ad77424b8c2dcdfa1576cb03 matches local git blob. Import commit 4a63f2f81cafa08881ee82eccac4ac2038e10a32, CI run47054959407 in_progress at check. F061 prior run47046665478 completed success including build/kernel/axiom audit. F062 geometric theorem not Lean formalized. Full conjecture open.
+
+ADDITIONAL: final local proof SHA256 8ef8b8e1e752206fad29590ce5d5c1297f4910cfdce137b5d562549c663a7dc4 (prior hash refers to pre-bridge version).
+glue_check.py 8a16e4cbc513d75a2d53f265cc1935d93829d643af1f8b993c4a58592de96862
+glue_check.log 90f43870912501383653750335e56e817f5e98de3bc8b99dbd1dced1057dd72e
+GLUE 1009 0 0 (1116,1166) 1116; GLUE 1009 0 1 (1116,1166) 1116
+GLUE 1013 0 0 (1116,1166) 1116; GLUE 1013 0 1 (1116,1166) 1116
+PASS four local blocks, two shared-factor global witnesses; no full dense global elimination.
+First CI run47054959407 job144075940910 completed failure. Actual log: warning NormalBatch.lean:20:22 Used tac1 <;> tac2 where (tac1; tac2) would suffice. Five #print axioms output entries contained only allowed axioms, but lake build --wfail failed, audit skipped. Corrected only tactic separator at commit 2f6e851694cc399a0a1f8799c2d5ad9d84cec629, blob 0bea4d7eac4293cd9de5f8615806d3de5619a0fb. Corrected run47055378595 job144077283957 pinned coverage successful, build/kernel/audit still in_progress at check.
