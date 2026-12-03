@@ -1,9 +1,11 @@
 # Reconstructing singleton anchor paths from the terminal primes that remain unsupplied
 
-Suppose that $5^e$, $e\ge2$, is the only repeated odd primary block of a unitary perfect number $N$. An odd base $p$ is called an anchor if its exponent exceeds one or $(p+1)/2$ is not an odd prime. Among such numbers with at most eleven anchors, the only example is Wall's
+Suppose that $5^e$, $e\ge2$, is the only repeated odd primary block of a unitary perfect number $N$. An odd base $p$ is called an anchor if its exponent exceeds one or $(p+1)/2$ is not an odd prime. Among such numbers with at most thirteen anchors, the only example is Wall's
 $$
 146361946186458562560000=2^{18}3\,5^4\,7\,11\,13\,19\,37\,79\,109\,157\,313 .
 $$
+The [low-exponent completion](LOW_EXPONENTS.md) eliminates $2\le e\le40$ beyond the example under the same thirteen-anchor bound. As an independent check, the entire forced path is $(7,13)$ for $e=2$ or $(79,157,313)$ for $e=4$. The other exponents in that interval have repeated ordinary supply. Install each required path before choosing any further roots, and remove all its labels from the available tips: the upper endpoint is already supplied by $5^e+1$ and each earlier label by its regular successor. The two fixed roots consume no other ordinary tips. This leaves the initial available tip set $\{3\}$, and allows later roots below 79. The [fixed-path verifier](verify_fixed_five_paths.py) uses a separate bisection, direct binary five-valuation and recursive prime certificates for the collision test. All eligible counts at twelve and thirteen anchors agree with the first verifier. [Independent log](FIXED_FIVE_PATHS_LOG.txt).
+
 For $e\ge41$ the search excludes all numbers in this class with at most thirteen anchors. It applies to either parity of $e$ and does not require the extra congruence restrictions on the exponents in H2.
 
 ## Exact generation of possible roots
@@ -79,3 +81,5 @@ Under the odd-$e$ H2 hypotheses of the all-divisor theorem, for a fixed prime $b
 [verify_ordered_tips.py](verify_ordered_tips.py) accepts the first and last anchor counts, an optional exponent floor and the switch `--all-leaves` to visit last roots that already fail the five-charge bound. Use `python verify_ordered_tips.py 2 11 --emin 2` and `python verify_ordered_tips.py 2 13`. At $E=2,m=10$ the main search completes 346,291 configurations, of which 346,080 pass the exponent floors, and none gives equality. Wall's number occurs once at $m=7$. At $E=2,m=11$, the 3,372,637 completed configurations include 3,372,334 meeting the two exponent floors and none gives equality. At $E=41,m=12$ the unrestricted last step gives 1,441,820 complete configurations, only two with the required five-exponent and neither exact. The pruned search tests 1,356 completions at this $m$ and retains the same two. At $E=41,m=13$ there are 6,015,326 recursion nodes and 98,226 complete configurations after pruning. Exactly 735 meet the two exponent floors; all fail the abundance equality. Separate implementations use a wider root interval, a different order of enumeration and independent primality/valuation procedures; the raw counts need not agree for different supersets. [Primary run log](ORDERED_TIPS_LOG.txt).
 
 The classification is a finite exact-arithmetic proof. It does not bound the number of anchors in all H2 solutions or settle finiteness. The complete enumeration has not been formalized in Lean.
+
+The [fixed-exponent extension](LOW_EXPONENTS.md) now covers all the remaining $2\le e\le40$ through thirteen anchors as well. Combined with the high-exponent search, Wall's number is the only solution in the entire repeated-five class through thirteen anchors.
