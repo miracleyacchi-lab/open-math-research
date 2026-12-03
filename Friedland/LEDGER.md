@@ -440,3 +440,10 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 - GF101/1009 各3seedで全53 incoming dummy triples/field、合計318 quotient matrices。m,k,h=(3,1,3) 最大23/24、(5,2,5) 最大63/65、(4,2,4) 最大40/40。有限検算で全称化はしない。追加Lean 3算術補題、幾何未形式化。次は高次Schur結合の構成または別の大域的方法。公式提出なし。
 
 F059 CI追記：`0e37e7ba45212e44af2056249e7465f02e19e988` の [run 47030481075](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47030481075) completed success、job 143993816989 の pinned/coverage, build/recheck/audit, verified commit 各step成功確認。MixedMarkRoutingの6算術補助定理のみLean検証済み。CoupledMarkBudget追加後の `aa5fe3982c71fef420bc508212a2ba18f515acde` の [run 47031025297](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47031025297) は確認時実行中、追加3補題は未確認。元命題と幾何証明の形式化は未完。
+
+## 2026-12-03 手動 — Plücker次数下界と共有因子の共通核
+**M（一般証明）＋C（厳密検算）、Lean P、元予想 O。** [証明](Research/2026-12-03/degree-distance/PROOF.md)、[検証](Research/2026-12-03/degree-distance/AUDIT.md)、[Lean](Research/2026-12-03/degree-distance/DegreeDistanceArithmetic.lean)。開始時95c5a7dの台帳・出典・VERIFICATIONとF059まで確認。前回primitive Plücker/partial-armおよび混合型整除に依存。
+- 任意の多項式Plücker代表Pのdegree-distance定理: δ−dim(K(u)∩K(v))≤変更変数block次数和。直線制限で基底graph [I;M(s)],M(0)=0、外部方向kのPlücker minorはs^k可除、終点非零。任意treeの共通核へedge cost和で一般化。Segreの最後の第一因子のみt独立方向に変化させると δ≤(t−1)α+D_A(t)、同様β,γ。t2共通核零ならα≥δ。
+- m=r−1、2≤t<a、任意0≤k≤mで D_A(t)≤M(t,b−1,c−1;k,m−k)+M(a−t,b,c;m−k,k+1)。t=aはD_A(a)=M(a,b−1,c−1;m,0)。前段を2ブロックに特殊化し一方の行列stripを商、両local開集合同時成立。mixed coordinate group＋gcd整除で明示上界、従来の次数上界と合同式に下限を追加。
+- 1894形式endpoint(t2,a)で1318改善(495 coprime),14零、全tで追加642改善(258 coprime),2零。先行独立を仮定した比較ではendpoint24零(2 coprime)、全t追加11零。新規解決数や全既存手法との比較でない。(4,6,8;r12)はδ12のみ許容、α≥12かつ≤11で矛盾。L=1の(3,11,17;r20),(4,10,23;r27)は先行rank551,910、δ_prev10、β≥δと合同式で全域。先行4、共有因子全域10、GF1009/1013全14独立replay成功。
+- 完全ZIP FRIEDLAND_DEGREE_DISTANCE_20261203.zip SHA256 79a1b1ee55427a65043f62532b04466d1a1aa7fc2b5d900fd1448b9cb3c20af6、19 files、CRC/manifest一致。GitHub要約証明・Lean・監査・既存module再利用scan、完全原稿と元コード・実係数・ログは会話ZIP。Lean5算術候補、lake127、active CI・公式提出未変更。全正余核排除未証明。残: 小正余核を排除する共有因子の大域的構造。
