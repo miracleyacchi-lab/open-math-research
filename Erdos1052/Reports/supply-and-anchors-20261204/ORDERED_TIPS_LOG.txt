@@ -1,4 +1,4 @@
-$ python verify_ordered_tips.py 2 10 --emin 2
+$ python verify_ordered_tips.py 2 11 --emin 2
 2 {'complete': 1, 'max_e_complete': 1, 'nodes': 1}
 3 {'max_cap': 5, 'nodes': 1}
 4 {'complete': 1, 'max_cap': 12, 'max_e_complete': 0, 'nodes': 4}
@@ -8,7 +8,8 @@ $ python verify_ordered_tips.py 2 10 --emin 2
 8 {'complete': 3797, 'max_cap': 1048578, 'max_e_complete': 13, 'nodes': 5022, 'supply_eligible': 3695}
 9 {'complete': 36350, 'max_cap': 59710313, 'max_e_complete': 19, 'nodes': 45536, 'supply_eligible': 36197}
 10 {'complete': 346291, 'max_cap': 59576789464, 'max_e_complete': 26, 'nodes': 430732, 'supply_eligible': 346080}
-$ python verify_ordered_tips.py 2 12
+11 {'complete': 3372637, 'max_cap': 4215716611796, 'max_e_complete': 40, 'nodes': 4176394, 'supply_eligible': 3372334}
+$ python verify_ordered_tips.py 2 13
 2 {'complete': 1, 'max_e_complete': 1, 'nodes': 1}
 3 {'max_cap': 5, 'nodes': 1}
 4 {'max_cap': 10, 'nodes': 3, 'shortfall': 1}
@@ -19,4 +20,5 @@ $ python verify_ordered_tips.py 2 12
 9 {'max_cap': 30188423, 'nodes': 1591, 'shortfall': 684}
 10 {'max_cap': 1077525285, 'nodes': 10190, 'shortfall': 5364}
 11 {'complete': 4, 'max_cap': 72393843880, 'max_e_complete': 33, 'nodes': 80786, 'shortfall': 45015}
-12 {'complete': 1356, 'supply_eligible': 2, 'max_cap': 3168348467165, 'max_e_complete': 41, 'nodes': 683688, 'shortfall': 382035}
+12 {'complete': 1356, 'max_cap': 3168348467165, 'max_e_complete': 41, 'nodes': 683688, 'shortfall': 382035, 'supply_eligible': 2}
+13 {'complete': 98226, 'max_cap': 102809368318242, 'max_e_complete': 52, 'nodes': 6015326, 'shortfall': 3223406, 'supply_eligible': 735}

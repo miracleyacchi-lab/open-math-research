@@ -56,7 +56,7 @@ $$
  m=i+\Omega_{S'}(2^a+1)
        +\sum_{b\ \mathrm{odd\ anchor}}\Omega_{S'}(b^{v_b(N)}+1).
 $$
-Every path other than an isolated repeated anchor ends in one singleton tip. Every other singleton is already supplied by its regular successor. The only possible remaining suppliers are exactly the binary source and the anchor blocks, so the singleton valuation equations give the identity with no restriction on the repeated set. It bounds anchor count from below whenever one or more blocks need many different singleton primes in their successors.
+Every path other than an isolated repeated anchor ends in one singleton tip. Every other singleton is already supplied by its regular successor. The only possible remaining suppliers are exactly the binary source and the anchor blocks, so the singleton valuation equations give the identity with no restriction on the repeated set. It bounds anchor count from below whenever one or more blocks need many different singleton primes in their successors. The [five known controls](verify_tip_identity.py) check the identity from their actual prime-power factorizations. For Wall the unrestricted right-hand contributions are $1,3,3$, since the last term also includes the repeated 5-source.
 
 Write $a=2^u s$ and $e=2^w v$ with $s,v$ odd. For each $d\mid v$, the exponent $2^{w+1}d$ yields a distinct primitive prime of $5^{2^{w+1}d}-1$ dividing $5^e+1$. For base 5 there is no exception here, including at order 2, when the prime is 3. For each $d\mid s$ the analogous construction with 2 and order $2^{u+1}d$ gives an ordinary prime dividing $2^a+1$, except that order 6 has no primitive prime and the order 4 prime is 5. Across the two sources the ordinary primes are distinct by exact supply. Thus (1) yields
 $$
@@ -64,6 +64,13 @@ $$
                  +\sum_{b\ \mathrm{ordinary\ anchor}}\omega(J_b).    \tag{2}
 $$
 In particular for odd-$e$ H2, where $a=2s$ and $s$ is odd, $m\ge\tau(s)+\tau(e)+\sum_b\omega(J_b)$. Interchanging many distinct prime exponent factors for a fixed small number of anchors is impossible. [Zsigmondy's primitive divisor theorem and its exact exceptions](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0998-3.pdf#page=2).
+
+For unrestricted unitary perfect numbers, let $\rho$ count the repeated odd bases and $n_b$ denote the odd part of $t_b=v_b(N)$ for each such base. Write $[x]_+=\max(0,x)$ and set $\varepsilon_2=\mathbf1_{u=0,\,3\mid s}$, $\varepsilon_b=\mathbf1_{t_b\ \mathrm{odd},\ b+1\text{ a power of }2}$. The unrestricted identity and the same primitive-divisor theorem give
+$$
+ m-i\ \ge\ [\tau(s)-\rho-\varepsilon_2]_+
+   +\sum_{b\ \mathrm{repeated}}[\tau(n_b)-(\rho-1)-\varepsilon_b]_+.
+$$
+Indeed each repeated base $b$ has distinct required primitive orders $2^{v_2(t_b)+1}d$, $d\mid n_b$. Only the order-two Mersenne exception applies to an odd base. Of these required primes at most $\rho-1$ are other repeated bases, since a fixed prime has only one order for $b$, and $b$ itself never divides its successor block. For the binary source at most $\rho$ guaranteed primes are repeated. The remaining occurrences belong to distinct singleton tips by the exact identity. In particular every unrestricted solution obeys $\tau(s)\le2m+1$ and $\tau(n_b)\le2m$ for each repeated odd base, even if its odd primary powers have unbounded multiplicities.
 
 Under the odd-$e$ H2 hypotheses of the all-divisor theorem, for a fixed prime $b>5$ dividing $e$, the same count also transfers the all-divisor order estimate to anchors: if $b^k\mid e$ and $\log K_{b^k}\le k^A$ with fixed $A$, the [summed order inequality](GRANDCHILDREN.md) gives $\sum_{j=1}^k I_{b^j}\ge(\tfrac12\log b-o(1))k^2/\log k$. The roots counted by these $I_{b^j}$ are distinct five-source primes, so the entire sum is at most $R_5\le m-1$. The conclusion is conditional on the child products in those layers. Formulae (1) and (2) have no upper-budget assumption.
 
