@@ -5,3 +5,6 @@ import ResearchVerification.Erdos1052.Erdos1052AnchoredBinaryCut
 import ResearchVerification.Erdos1052.Erdos1052ForestExpansionGap
 import ResearchVerification.Erdos1052.Erdos1052TransferPrefix
 import ResearchVerification.Erdos1052.Erdos1052NoCarry
+import ResearchVerification.Erdos1052.Erdos1052CriticalResolution
+import ResearchVerification.Erdos1052.Erdos1052FrontierGap
+import ResearchVerification.Erdos1052.Erdos1052PeriodicAffine
