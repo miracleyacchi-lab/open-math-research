@@ -57,3 +57,7 @@ $$
 Double-counting the entire internal edge matrix includes repeated entries. The position of the terminal in the enumeration is arbitrary. In particular $R\le1+\sum_j(c_j-1)$. The identity applies to the ancestors of a terminal once the closed incoming edges and internal nonterminal successors have been identified. [SupplierCount.lean](SupplierCount.lean)
 
 Both modules use the pinned Lean 4.33.1 standard library. The logs record the reported axiom dependencies and separate kernel replay of the compiled objects. [Anchor log](ANCHOR_LEAN_LOG.txt) · [Supplier log](SUPPLIER_LEAN_LOG.txt)
+
+## Verification of the eight modules in this report
+
+The [fresh kernel replay](KERNEL_REPLAY.txt) records a build and a separate leanchecker pass for each of the eight modules with Lean 4.33.1. [EndpointCofactor](EndpointCofactor.lean) proves the two lower bounds on the multiple of the charge modulus from its residue modulo 12 and the two possible residues of the complementary product modulo 25. The order and quadratic reciprocity argument supplying its inputs is given in [the endpoint proof](TIP_RESIDUE.md).
