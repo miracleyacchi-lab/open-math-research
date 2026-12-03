@@ -419,3 +419,10 @@ ID clarification (2026-12-02): F-035-local refers to the overmarked three-slice 
 
 ## 2026-12-03 手動 — consecutive defect filter
 [証明・検証](Research/2026-12-03/consecutive-defect/PROOF.md)。前回Plucker整除定理に依存。離散凸性と各項数の整除・座標群上界を組み合わせ、5×14×17の期待rank35を証明。JS 33416形式、168上界改善、1追加零、L=1追加零なし。Lean算術2候補未コンパイル。元予想未解決。
+
+## 2026-12-03 手動 — partial-arm Plücker degree budgets
+**M（一般数学証明）＋C（厳密検算）、Lean P、元予想 O。** [証明](Research/2026-12-03/partial-arm-degree/PROOF.md)、[検証](Research/2026-12-03/partial-arm-degree/AUDIT.md)、[Lean候補](Research/2026-12-03/partial-arm-degree/PartialArmDegreeArithmetic.lean)。開始時に89d999cの台帳・出典・VERIFICATIONを確認。前回Plucker原始ベクトル定理に依存、群transferの未形式化条件に依存しない。
+- 任意のpartial arm types、x_i=e_g の座標群で厳密余核W=Σmax(0,(b−u_g)_+(c−v_g)_+−A0+w_g)。u_g=C-arm数,v_g=B-arm数,w_g=Aと他armが共存する数,A0=全A-arm数。generic partial corank<=W。互いに素なk_A,k_B,k_C labelsで各一armのみ保持、他fullなら同一原始Plucker次数に k_Aα+k_Bβ+k_Cγ+δ<=W。特にm=qc+t fullと残りC-onlyで(r−m)γ+δ<= (c−t)Q(q)+tQ(q+1),Q(j)=max(0,(a−j)_+(b−j)_+−r+j)。端点のみ検査で全m。
+- incidence補強: matrix space dim k、全nonzero rank>=λなら共通bilinear zero locus codim>=min(k,λ)。λ(u,v;s)=min{l:l(u+v−l)>s}。m=r−1>=max dims、marked normals n_AB=λ(a−1,b−1;m−1)等、scalar s_BC=λ(b,c;m)等からq_A=min(max(n_AB,n_AC),s_BC)、cyclic。δ>0なら最後のA-arm増分>=q_A、従ってα<=p−q_A等。r≥cの先行独立性を証明済みと仮定する場合も明示。
+- 全一般形式への十分条件: r>c>=s=a+b−2、r(s+c)>=abc、L_r=r、gcd(r,c)=1ならδ=0。δ=rh>0仮定しγ+h>=c、m=c budgetから h<=ab−2r+c−s<=(s−c)(r/c−1)<=0。特に全k>=2,a=2k,b>=a,b≡1 mod 2k(k−1),c=a+b−2,r=kb はperfectかつ全域。a4では全奇数b>=5。文献新規性は未確認。
+- Python 34273形式: all-arm+incidenceで304上界改善（L=1で43）、先行独立を仮定すると470追加零（L=1で118）。全m端点で追加1974改善（L=1で157）、320零（L=1で0）。比較は一項数での次数フィルタ、全既存研究との比較・新規解決数でない。16 mixed公式検算、6 preceding rank certificates (7×9×23;r40,7×15×19;r52,5×17×25;r48、L=1、各両素数GF1009/1013)、22独立replay全成功、10000無限族算術。初回時間切れ、改良版完了。ZIP SHA256 2b4ecc1eafd8d285057238d0e9d78b8acbac18cb627092ec0544d7ae24529901。GitHub要約原稿、算術候補、監査概要、統合再現コード; 全原稿/元コード/係数は会話ZIP。local lake127、active CI・公式提出未変更。残: L=1の高rank候補全排除、任意混合配置の最適化、幾何証明の形式化。
