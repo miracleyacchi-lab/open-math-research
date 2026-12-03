@@ -1,0 +1,13 @@
+# Selected Lean source migration (2026-12-03 JST)
+
+Archived snapshots only; not active CI modules. The source ledger's K/P/reduction distinctions remain in force. This is not a complete inventory or fresh verification.
+
+| File | Source commit | Exact source blob |
+|---|---|---|
+| [Friedland/Lean/MarkedSeedReductionArithmetic.lean](./Friedland/Lean/MarkedSeedReductionArithmetic.lean) | [4a77f7398c6e](https://github.com/miracleyacchi-lab/open-math-agents/blob/4a77f7398c6e19d3e3ab7fa36853ca9a517b996a/diagnostics/friedland-research/MarkedSeedReductionArithmetic.lean) | `f35cd58b15aace067c3b47c153089306910ef3ac` |
+| [Friedland/Lean/OvermarkedThreeArithmetic.lean](./Friedland/Lean/OvermarkedThreeArithmetic.lean) | [43fb50765b6b](https://github.com/miracleyacchi-lab/open-math-agents/blob/43fb50765b6b10aebccbb834c1959be2be638404/diagnostics/friedland-research/OvermarkedThreeArithmetic.lean) | `053f437ac179cb50c96193483fe26d31b9ffedcc` |
+| [Erdos1052/Lean/Erdos1052AnchoredBinaryCut.lean](./Erdos1052/Lean/Erdos1052AnchoredBinaryCut.lean) | [087dc7daa7ef](https://github.com/miracleyacchi-lab/open-math-agents/blob/087dc7daa7ef1ee067652d8340bb53bb0cd6c7c1/diagnostics/erdos1052-research/reports/anchored_binary_cut_20261201/Erdos1052AnchoredBinaryCut.lean) | `7c92b827be10ccb676a4e28b6546ba3833281053` |
+| [Erdos1052/Lean/Erdos1052ForestExpansionGap.lean](./Erdos1052/Lean/Erdos1052ForestExpansionGap.lean) | [46aa46878248](https://github.com/miracleyacchi-lab/open-math-agents/blob/46aa4687824873484051d73528f6b19cd7b3d819/diagnostics/erdos1052-research/reports/forest_expansion_gap_20261201/Erdos1052ForestExpansionGap.lean) | `7ba5cb34d9d4dfa543d2764b966cdd418d22a2c9` |
+| [Erdos1052/Lean/Erdos1052TransferPrefix.lean](./Erdos1052/Lean/Erdos1052TransferPrefix.lean) | [e8075459bb0d](https://github.com/miracleyacchi-lab/open-math-agents/blob/e8075459bb0d82541b21dffd40ebf88fa33e2b91/diagnostics/erdos1052-research/reports/transfer_prefix_20261202/Erdos1052TransferPrefix.lean) | `b3b686c61af78bcf4c338adbb0130e296fe76bdf` |
+| [Erdos1052/Lean/Erdos1052NoCarry.lean](./Erdos1052/Lean/Erdos1052NoCarry.lean) | [4d937ac04e2d](https://github.com/miracleyacchi-lab/open-math-agents/blob/4d937ac04e2da3cccb066887ca4dcb82c4bf3262/diagnostics/erdos1052-research/reports/transfer_no_carry_20261202/Erdos1052NoCarry.lean) | `727a8dbe9886a82e4c4b58910c04a81a5f6b4c9a` |
+| [Erdos1052/Lean/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean](./Erdos1052/Lean/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean) | [1a2101e6b3a8](https://github.com/miracleyacchi-lab/open-math-agents/blob/1a2101e6b3a825c81fa03d9e12a48ce3e400ed95/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean) | `f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6` |
