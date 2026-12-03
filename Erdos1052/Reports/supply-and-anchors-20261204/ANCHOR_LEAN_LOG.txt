@@ -1,0 +1,17 @@
+BUILD is a temporary output directory. LEAN_PATH=$BUILD and the pinned bin directory is on PATH.
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0
+$ lean -o $BUILD/AnchorLocalization.olean AnchorLocalization.lean
+'Erdos1052.AnchorLocalization.rationalGap' depends on axioms: [propext, Quot.sound]
+'Erdos1052.AnchorLocalization.tailUnionBound' depends on axioms: [propext, Quot.sound]
+'Erdos1052.AnchorLocalization.tailThreshold' depends on axioms: [propext, Quot.sound]
+'Erdos1052.AnchorLocalization.rayDeficit' depends on axioms: [propext, Quot.sound]
+'Erdos1052.AnchorLocalization.rayLengthAtReturn' depends on axioms: [propext, Quot.sound]
+'Erdos1052.AnchorLocalization.localize' depends on axioms: [propext, Quot.sound]
+'Erdos1052.AnchorLocalization.fixedAnchorBound' depends on axioms: [propext, Quot.sound]
+'Erdos1052.AnchorLocalization.effectiveAnchorBound' depends on axioms: [propext, Quot.sound]
+exit 0
+$ leanchecker -v AnchorLocalization
+replaying AnchorLocalization
+exit 0

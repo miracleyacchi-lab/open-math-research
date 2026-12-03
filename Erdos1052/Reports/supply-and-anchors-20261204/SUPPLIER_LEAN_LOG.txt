@@ -1,0 +1,12 @@
+BUILD is a temporary output directory. LEAN_PATH=$BUILD and the pinned bin directory is on PATH.
+$ lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0
+$ lean -o $BUILD/SupplierCount.olean SupplierCount.lean
+'Erdos1052.SupplierCount.total_swap' depends on axioms: [propext, Quot.sound]
+'Erdos1052.SupplierCount.ancestorSupply' depends on axioms: [propext, Quot.sound]
+'Erdos1052.SupplierCount.rootBound' depends on axioms: [propext, Quot.sound]
+exit 0
+$ leanchecker -v SupplierCount
+replaying SupplierCount
+exit 0
