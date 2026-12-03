@@ -26,6 +26,7 @@ def mu_terms(fac):
     return [(d//prod(q for q,b in zip(fac,bs) if b),(-1)**sum(bs)) for bs in product((0,1),repeat=len(fac))]
 
 def chi(n):return 1 if n%8 in (1,7) else -1
+
 def norm(f,mod):
     z=pow(4,f,5*mod)+1
     assert z%5==0
