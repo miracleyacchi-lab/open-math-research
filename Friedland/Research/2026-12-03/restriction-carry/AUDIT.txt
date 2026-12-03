@@ -1,0 +1,25 @@
+2026-12-03 restriction-carry exact audit; NumPy 2.3.5, Python integer modular elimination.
+PRIME_DONE 1009 cumulative 102
+PRIME_DONE 1013 cumulative 204
+CONSTRUCTED 204 DIRECT_ORIGINAL_JACOBIANS 14 BOTH_REMAINDERS 96 TWO_FINAL_DUMMIES 32 SAVED_DUMMY 64 RETRIES 0 MAX_LAMBDA 1 BY_H0 {1: 126, 2: 44, 3: 20, 4: 14} HIST {(True, True): 96, (True, False): 44, (False, True): 12, (False, False): 52}
+DELIBERATE_CANCELLATIONS 1012 REPAIRED 1012
+FAMILY_IDENTITIES 2886
+GLOBAL 1009 (4, 6, 8, 12) (192, 216) 192
+GLOBAL 1009 (4, 8, 10, 16) (320, 352) 320
+GLOBAL 1013 (4, 6, 8, 12) (192, 216) 192
+GLOBAL 1013 (4, 8, 10, 16) (320, 352) 320
+WIDTH3_ENDPOINT_CERTIFICATES 12 RETRIES 3
+Independent pure Python replay:
+BASE_OK 4 4 1009 12 4 0 48
+BASE_OK 4 4 1013 12 4 0 48
+BASE_OK 4 5 1009 20 6 2 60
+BASE_OK 4 5 1013 20 6 2 60
+BASE_OK 5 4 1009 20 6 2 60
+BASE_OK 5 4 1013 20 6 2 60
+BASE_OK 5 5 1009 31 10 1 75
+BASE_OK 5 5 1013 31 10 1 75
+BASE_OK 6 4 1009 28 9 1 72
+BASE_OK 6 4 1013 28 9 1 72
+BASE_OK 6 5 1009 42 14 0 90
+BASE_OK 6 5 1013 42 14 0 90
+Local lean/lake exit 127. Full lifting code/logs in local conversation archive; replay.py and SEEDS.json are independently executable proof certificates. No official checker. Conditional general theorem, not full conjecture.
