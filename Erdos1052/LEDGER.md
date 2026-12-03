@@ -1166,3 +1166,32 @@ Recovered 40 missing text files from eight December 3 conversation bundles, with
 | [packing_relaxation/UCRT64.md](Research/2026-12-03/Recovered/packing_relaxation/UCRT64.md) | `9657c653a5e523bfa090cdf3625d06d3582f40f7` |
 | [packing_relaxation/PENDING_LOCAL.md](Research/2026-12-03/Recovered/packing_relaxation/PENDING_LOCAL.md) | `dec7134be6b3a13faa60f872bf413c45ab6fefa1` |
 
+
+
+## 2026-12-03 — Additional exact-byte archive recovery (M/C/P, original H2 O)
+
+Additional earlier conversation files missing from main were recovered by matching each archived file to its original Git blob SHA. The original proofs and verification statuses are unchanged; no new kernel acceptance or official submission is claimed. Archive candidates are not added to the active build. Full ZIP-only members, including reproduction programs and raw certificates, still need the separate deduplicated import.
+
+| Archived file | Original Git blob SHA |
+|---|---|
+| [Research/2026-12-02/Recovered/charged_prefix/README.md](Research/2026-12-02/Recovered/charged_prefix/README.md) | `139bed4737fd5a7913f190cd3b77bc71144889f7` |
+| [Research/2026-12-02/Recovered/charged_prefix/PENDING_INDEX.md](Research/2026-12-02/Recovered/charged_prefix/PENDING_INDEX.md) | `f67db22e9fcf3b529bde92cc37e4e73c7b52f516` |
+| [Research/2026-12-02/Recovered/mixed_tree_cap/README.md](Research/2026-12-02/Recovered/mixed_tree_cap/README.md) | `99a8065afebd51d2e864899ec4a9b23401d1470e` |
+| [Research/2026-12-02/Recovered/mixed_tree_cap/PENDING_INDEX.md](Research/2026-12-02/Recovered/mixed_tree_cap/PENDING_INDEX.md) | `4bd767a85a2d0ea37c61dd20673b6c8fb4a038b5` |
+| [Research/2026-12-02/Recovered/mixed_tree_cap/PENDING_LEDGER.md](Research/2026-12-02/Recovered/mixed_tree_cap/PENDING_LEDGER.md) | `82260ab1c39cd5f8715821697b28a395e9d82f15` |
+| [Research/2026-12-02/Recovered/frontier_gap/README.md](Research/2026-12-02/Recovered/frontier_gap/README.md) | `93a3fb92f5dfa7310941a885b37ea06fec688a08` |
+| [Research/2026-12-02/Recovered/frontier_gap/PENDING_INDEX.md](Research/2026-12-02/Recovered/frontier_gap/PENDING_INDEX.md) | `2fd97be8d7629ea43a76dda7698104fff5c22bc1` |
+| [Research/2026-12-02/Recovered/frontier_gap/PENDING_LEDGER.md](Research/2026-12-02/Recovered/frontier_gap/PENDING_LEDGER.md) | `2f8d7783acde4ba9cc9d84c101571b96834ed598` |
+| [Research/2026-12-02/Recovered/pure_prefix_cap/README.md](Research/2026-12-02/Recovered/pure_prefix_cap/README.md) | `aa84276ba5dacbca801cf18a24fae43f4bd25230` |
+| [Research/2026-12-02/Recovered/pure_prefix_cap/independent.json](Research/2026-12-02/Recovered/pure_prefix_cap/independent.json) | `e660e1fd6e689c459c291b4b12e7c89845729efd` |
+| [Research/2026-12-03/Recovered/two_charge_remainder/README.md](Research/2026-12-03/Recovered/two_charge_remainder/README.md) | `b55bbfe50802ceb98725875fc4bd128a27fc9b0f` |
+| [Research/2026-12-03/Recovered/two_charge_remainder/independent.json](Research/2026-12-03/Recovered/two_charge_remainder/independent.json) | `e2e03e245165f4dab144613abab6e5c94aacb73f` |
+| [Research/2026-12-03/Recovered/pure_half_gap/README.md](Research/2026-12-03/Recovered/pure_half_gap/README.md) | `cda9375e92f1d4ced0b6d7728e2df37f4ce4323d` |
+| [Research/2026-12-03/Recovered/pure_half_gap/PacketGapArithmetic.lean](Research/2026-12-03/Recovered/pure_half_gap/PacketGapArithmetic.lean) | `ef7a93e2fae10bc7f6738a65988d457af74f743d` |
+| [Research/2026-12-03/Recovered/pure_half_gap/charge_independent.json](Research/2026-12-03/Recovered/pure_half_gap/charge_independent.json) | `66c08ace721e9fe8f3a58ef414f8450b38cf8340` |
+| [Research/2026-12-03/Recovered/pure_half_gap/UCRT64.md](Research/2026-12-03/Recovered/pure_half_gap/UCRT64.md) | `a2161a4293cf6c6894cf3601204732a0465b94b4` |
+| [Research/2026-12-03/Recovered/nested_divisibility/README.md](Research/2026-12-03/Recovered/nested_divisibility/README.md) | `5846df34c40fa8a08e14e02da93ef8ed94c3503a` |
+| [Research/2026-12-03/Recovered/nested_divisibility/NestedDivisibilityArithmetic.lean](Research/2026-12-03/Recovered/nested_divisibility/NestedDivisibilityArithmetic.lean) | `118c4b51042a8803bb6965d775527b851ff46368` |
+| [Research/2026-12-03/Recovered/nested_divisibility/target_from_log.txt](Research/2026-12-03/Recovered/nested_divisibility/target_from_log.txt) | `f9f47fa804e12a70b601ac74e3308fca41ba89e5` |
+| [Research/2026-12-03/Recovered/nested_divisibility/independent.json](Research/2026-12-03/Recovered/nested_divisibility/independent.json) | `6ef6cb5c0146917859123e917b51c13b9ee70580` |
+| [Research/2026-12-03/Recovered/nested_divisibility/UCRT64.md](Research/2026-12-03/Recovered/nested_divisibility/UCRT64.md) | `7db6a7b5bf2477e2f3928b9ede191bc970987f60` |

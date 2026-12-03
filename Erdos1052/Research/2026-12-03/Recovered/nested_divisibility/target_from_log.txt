@@ -1,0 +1,24 @@
+Saved evidence: user-uploaded log `貼り付けたテキスト（1）(20261129-232651).txt`, read locally via file search/read, lines 1–25 (original output has mojibake in Unicode mathematical symbols). This is a manual reconstruction of the displayed type, NOT a byte-identical parent Lean file or new checked declaration. Verify against the pinned parent before submission.
+
+Original problem ID: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2
+Official file path from the log: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.lean
+Parent path: reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean
+Previous target blob b4cacd7f1dd8fc29de375938c713eb77fdb3a623 (integration 2e097d213e8b7e4447bcde38f84bdfc2da48dc40).
+Previous parent blob bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8.
+
+Displayed type (Unicode restored for readability):
+
+def H2 : Prop := ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →
+    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n → p = 5) → 41 ≤ n.factorization 5 →
+    (Odd (n.factorization 5) → n.factorization 5 % 6 = 1) →
+    (∀ d ∈ ({5, 6, 7, 8, 10, 12, 13, 14, 16, 19, 20, 22, 26, 28, 29, 31, 32, 34, 37, 38} : Finset ℕ),
+      n.factorization 5 % (2 * d) ≠ d) →
+    padicValNat 2 n % 6 ≠ 3 → padicValNat 2 n % 6 ≠ 5 → padicValNat 2 n % 10 ≠ 5 →
+    padicValNat 2 n % 14 ≠ 7 →
+    (∀ r ∈ ({2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32} : Finset ℕ),
+      padicValNat 2 n % 2 ^ (r + 1) ≠ 2 ^ r) →
+    (¬ 8 ∣ n.factorization 5) →
+    (∀ l ∈ ({11497, 18013, 11071} : Finset ℕ), ¬ l ∣ n.factorization 5) →
+    padicValNat 2 n ≤ A
+
+The new research only uses the stronger-scope exact balance consequences K05/K06, not any modified H2. No proof of this reconstructed or original target is claimed.
