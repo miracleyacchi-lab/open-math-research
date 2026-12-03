@@ -21,3 +21,4 @@ import ResearchVerification.Friedland.HyperplaneCarry
 import ResearchVerification.Friedland.RestrictionCarry
 import ResearchVerification.Friedland.CauchyFourierObstruction
 import ResearchVerification.Friedland.RectangularDualTransfer
+import ResearchVerification.Friedland.UniversalGridCell
