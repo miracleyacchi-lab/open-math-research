@@ -8,7 +8,7 @@ theorem protectedThreeCutRank (n T S r : ℤ)
     (r + 1) * T ≤ n + r := by
   calc
     (r + 1) * T = r * T + T := by ring
-    _ ≤ S + T := add_le_add_right hs T
+    _ ≤ S + T := by omega
     _ ≤ n + r := by omega
 
 /-- The exposure potential doubles at most at each added vertex. -/
