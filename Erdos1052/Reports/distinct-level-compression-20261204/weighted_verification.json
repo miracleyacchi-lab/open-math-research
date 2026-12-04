@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "counts": {
+    "weightedBoxes": 500,
+    "uniformSecondaryBoxes": 500,
+    "repeatedAnchors": 964,
+    "signedOffsets": 11,
+    "largeExactRationalChecks": 4000,
+    "weightedDegreeChecks": 1000,
+    "gcdThresholdChecks": 4000,
+    "localGcdControls": 8,
+    "aggregateGcdControls": 10000
+  },
+  "scope": "Exact mixed-box, rational threshold and gcd implication regressions; small local closures are not global H2 solutions.",
+  "correction": "An initial assertion bounding each mixed-precision denominator by the uniform denominator was false. The final proof uses the uniform construction separately; the mixed construction uses its own product bound."
+}
