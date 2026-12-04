@@ -31,7 +31,7 @@ theorem leafBudgetMixedCube (r V W S : ℝ)
 
 /-- Once the full-source log mass is close to n, the affine bound forces n<16*r*B. -/
 theorem leafBudgetFullRootMass (n r B S : ℝ)
-    (hn : 64 ≤ n) (hr : 1 ≤ r) (hB : 0 ≤ B) (hS0 : 0 ≤ S)
+    (hn : 64 ≤ n) (hr : 1 ≤ r) (hB : 0 ≤ B) (_hS0 : 0 ≤ S)
     (hS : S^2 ≤ 2*n*(r*B)) (hmass : n-5 < 7*B+S) :
     n < 16*(r*B) := by
   by_contra! h
@@ -50,7 +50,7 @@ theorem leafBudgetFullRootMass (n r B S : ℝ)
 
 /-- The analogous arithmetic when the actual packet log mass is at least n/3. -/
 theorem leafBudgetPacketRootMass (n r B S : ℝ)
-    (hn : 0 < n) (hr : 1 ≤ r) (hB : 0 ≤ B) (hS0 : 0 ≤ S)
+    (hn : 0 < n) (hr : 1 ≤ r) (hB : 0 ≤ B) (_hS0 : 0 ≤ S)
     (hS : S^2 ≤ 2*n*(r*B)) (hmass : n/3 ≤ 7*B+S) :
     n < 64*(r*B) := by
   by_contra! h
