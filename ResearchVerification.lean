@@ -55,3 +55,4 @@ import ResearchVerification.Erdos1052.ModularWordCompressionArithmetic
 import ResearchVerification.Friedland.ProjectedCommonRow
 import ResearchVerification.Erdos1052.FractionalLaurentArithmetic
 import ResearchVerification.Erdos1052.CoupledTransferDeterminant
+import ResearchVerification.Friedland.DependentLabelPacking
