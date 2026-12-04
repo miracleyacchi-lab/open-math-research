@@ -1,0 +1,30 @@
+Q3 determinant 414720 pairs [([-1, -2, -2, 0], [0, 2, 2, 2]), ([2, -1, -1, 0], [-2, 2, -2, -2]), ([0, 0, -1, 2], [-1, -2, -1, -2]), ([1, -1, 2, 1], [-2, -1, 1, 0])]
+uniform 2 1009 PASS
+uniform 3 1009 PASS
+uniform 4 1021 PASS
+uniform 5 1009 PASS
+uniform 6 1009 PASS
+uniform 7 1013 PASS
+uniform 8 1093 PASS
+uniform 9 1021 PASS
+uniform 10 1021 PASS
+uniform 2 2003 PASS
+uniform 3 2011 PASS
+uniform 4 2011 PASS
+uniform 5 2003 PASS
+uniform 6 2017 PASS
+uniform 7 2003 PASS
+uniform 8 2003 PASS
+uniform 9 2011 PASS
+uniform 10 2143 PASS
+multi 2 2 1009 cumulative 3
+multi 2 2 2003 cumulative 6
+multi 3 2 1009 cumulative 10
+multi 3 2 2011 cumulative 20
+multi 2 3 1009 cumulative 4
+multi 2 3 2003 cumulative 8
+multi 3 3 1009 cumulative 6
+multi 3 3 2011 cumulative 12
+multi 4 2 1021 cumulative 14
+multi 4 2 2011 cumulative 28
+COUNTS {'square': 18, 'group': 16, 'axis': 30, 'multi_base': 74, 'multi_group': 10, 'multi_axis': 10} RETRIES 1 FAILED []

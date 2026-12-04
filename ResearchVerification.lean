@@ -45,3 +45,4 @@ import ResearchVerification.Erdos1052.LatticeNormArithmetic
 import ResearchVerification.Erdos1052.CircularPacketArithmetic
 import ResearchVerification.Friedland.CommonRowGrowth
 import ResearchVerification.Erdos1052.EntropyPacketArithmetic
+import ResearchVerification.Friedland.UniformCommonRow
