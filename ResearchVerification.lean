@@ -41,3 +41,4 @@ import ResearchVerification.Erdos1052.PolynomialTopPacketArithmetic
 import ResearchVerification.Friedland.SourceStarRouting
 import ResearchVerification.Erdos1052.SimultaneousCompressionArithmetic
 import ResearchVerification.Friedland.SurplusPairFiltration
+import ResearchVerification.Erdos1052.LatticeNormArithmetic
