@@ -63,3 +63,4 @@ import ResearchVerification.Erdos1052.DenseAntichainArithmetic
 import ResearchVerification.Friedland.MixedWeightRouting
 import ResearchVerification.Erdos1052.DyadicRootProductArithmetic
 import ResearchVerification.Friedland.IndependentPriority
+import ResearchVerification.Friedland.CyclicEndpointLoad
