@@ -1,0 +1,78 @@
+{
+  "synthetic_forests": 700,
+  "negative_offsets": 1980,
+  "amgm_applicable": 700,
+  "packets": {
+    "full": 7,
+    "quotient": 12,
+    "primitive": 17
+  },
+  "scales": 332,
+  "nonconstant": 110,
+  "five_scales": 36,
+  "aligned_scales": 15,
+  "critical_caps": {
+    "quotient": {
+      "H0": 200,
+      "R_over_H": "1/20",
+      "upper_ratio": "393/400",
+      "n_strict_cap": 40000
+    },
+    "full": {
+      "H0": 400,
+      "R_over_H": "1/10",
+      "upper_ratio": "799/800",
+      "n_strict_cap": 160000
+    },
+    "aligned_quotient_or_full": {
+      "H0": 250,
+      "R_over_H": "1/4",
+      "upper_ratio": "2981/3000",
+      "n_strict_cap": 62500
+    },
+    "aligned_primitive": {
+      "H0": 1024,
+      "R_over_H": "1/4",
+      "upper_ratio": "6139/6144",
+      "n_strict_cap": 1048576
+    }
+  },
+  "critical_endpoint_checks": 64,
+  "relaxed_prime_exponent_profiles": [
+    [
+      20,
+      7,
+      82,
+      31,
+      "1"
+    ],
+    [
+      50,
+      14,
+      340,
+      82,
+      "1"
+    ],
+    [
+      100,
+      24,
+      1082,
+      168,
+      "1"
+    ],
+    [
+      250,
+      52,
+      5880,
+      424,
+      "1"
+    ],
+    [
+      1000,
+      167,
+      76292,
+      1724,
+      "1"
+    ]
+  ]
+}
