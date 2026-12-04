@@ -7,6 +7,7 @@ def v(n,p):
     k=0
     while n%p==0: n//=p; k+=1
     return k
+
 def closure(x):
     seen=set(); children={}
     def add(y):
@@ -23,12 +24,14 @@ def closure(x):
 
 def tree(p,ch):
     return [p]+[q for c in ch[p] for q in tree(c,ch)]
+
 def affine(p,mark,ch,b):
     if p==mark: return (p+1)//b**v(p+1,b),1
     cs=[q for q in ch[p] if mark in tree(q,ch)]
     assert len(cs)==1
     q=cs[0]; C,D=affine(q,mark,ch,b); A=(p+1)//q
     return A*C,A*D+1
+
 def check_pairs(pairs,V,W):
     m=len(pairs)
     assert 2*m**3<=9*V*W
