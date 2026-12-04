@@ -22,7 +22,7 @@ theorem colorStarTotalBudget (a b r t m z : ℤ) :
       ((a-t)*(b-t)-(r-t))+((a-m)*(b-m)-(r-m))-(m*(m-1)-z) := by ring
 
 /-- Simplification of the partial block rank when its last bound is the receiver kernel. -/
-theorem colorStarPartialRank (x y beta : ℤ) (hx : 0 ≤ x) (hb : 0 ≤ beta) :
+theorem colorStarPartialRank (x y beta : ℤ) (_hx : 0 ≤ x) (_hb : 0 ≤ beta) :
     x + max 0 y - max 0 (max (x+y-beta) y) = min x (beta+max 0 (-y)) := by
   omega
 
