@@ -1,0 +1,11 @@
+# Executed audit, 2026-12-04 JST
+Exact integer finite-field elimination GF(1009), GF(1013), NumPy/Numba. 
+- 150 pair tests, 21 nonzero overlaps, 12 strict losses relative to naive min-capacity; all match exact formula.
+- 177 graph tests (2--4 receivers, arbitrary color partitions), 96 without primary surplus exact, 23 strict full-rank improvements over cross lower bound with surplus; all bounds verified.
+- 12 actual global routed setups (6 triples x 2 primes), 70 source filtration checks, full Theta and finite-epsilon Gale injection; 4 dense original Jacobian checks: 7x7x7 rank343; 7x8x8 rank448 both primes. Finite epsilon1 failed for two triples and epsilon2 succeeded.
+- 6 explicit family setups (m,u)=(2,8),(2,9),(3,10) x 2 primes; 184 source filtration checks, all Theta injective; 4 full finite-epsilon Gale checks for m=2. m=3 dense original/full finite-epsilon Gale not run. 
+- 600 family arithmetic checks. Greedy planner found 15 examples after 20 examined with min group >=2 and max H>max C, all non-surplus; not exhaustive or proof of arbitrary route existence.
+- Initial verification failure: empty vstack for singleton receiver, corrected by omitting its zero block; initial log retained. No local Lean/Lake/Elan/leanchecker. Seven candidate algebraic Lean declarations, CI pending; geometric theorem not formalized.
+- Prior CI run47243106247 failed preflight due to missing ResearchVerification.Erdos1052.PolynomialTopPacketArithmetic import at that SHA; current root includes it. ColorStarFiltration run47241426739 cancelled, no claim of success. No old repo changes.
+- Archive FRIEDLAND_SOURCE_STAR_ROUTING_20261204.zip, SHA256 4be6901294eb326f88ea9133a64bbb09c6bb42ad6a34790eeebfb3424b845f32, 18 entries, manifest and CRC passed. Full proof SHA256 296a3810388b496cbab4b83e45f67b61ae3039533becca7f4847dffb29c0677c; Lean SHA256 6634f2fd3e18d13085ce149d8552184239340eae390035d1540b437fdc4e1660. Repo proof compact (different bytes).
+- Reproduce: python planner.py --min-group 2; python planner.py --family; python verify.py; python verify_graph.py; python verify_family.py. Use exact pinned Lean repo and lake build --wfail, lake env leanchecker ResearchVerification, namespace axiom audit. No official submission.
