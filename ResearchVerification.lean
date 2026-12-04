@@ -36,3 +36,4 @@ import ResearchVerification.Friedland.MixedTokenCokernel
 import ResearchVerification.Friedland.FirstOrderBlockRank
 import ResearchVerification.Erdos1052.AdaptiveDyadicAlphabet
 import ResearchVerification.Erdos1052.AggregateAffineArithmetic
+import ResearchVerification.Friedland.ColorStarFiltration
