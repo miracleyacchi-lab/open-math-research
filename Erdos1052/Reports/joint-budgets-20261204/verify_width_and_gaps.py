@@ -7,8 +7,8 @@ from math import prod
 from verify_ancestor_bounds import factor, val
 
 
-def ordinary(factors):
-    return [(p, exponent) for p, exponent in factors.items() if p not in (2, 5)]
+def ordinary(factors, blocked):
+    return [(p, exponent) for p, exponent in factors.items() if p not in blocked]
 
 
 def add_to_product(left, right):
@@ -27,8 +27,9 @@ def expansion(children, constant, weight):
     return {i: a for i, a in coefficients.items() if a}
 
 
-def width_controls(e):
-    root = 5**e + 1
+def width_controls(e, base=5, foreign=()):
+    root = base**e + 1
+    blocked = {2, base, *foreign}
     parents = defaultdict(list)
     pending = [0]
     seen = set()
@@ -37,12 +38,12 @@ def width_controls(e):
         if p in seen:
             continue
         seen.add(p)
-        for q, count in ordinary(factor(p + 1 if p else root)):
+        for q, count in ordinary(factor(p + 1 if p else root), blocked):
             parents[q].extend([p] * count)
             pending.append(q)
 
-    positive = {p for p in parents if (p + 1) % 5 == 0}
-    deficit = e - sum(val(p + 1, 5) for p in positive)
+    positive = {p for p in parents if (p + 1) % base == 0}
+    deficit = e - sum(val(p + 1, base) for p in positive)
     for select in (min, max):
         chosen = {p: select(sources) for p, sources in parents.items()}
         frozen_products = {p: 1 for p in seen}
@@ -56,17 +57,19 @@ def width_controls(e):
 
         @cache
         def polynomial(p):
-            constant = frozen_products[p] * (2 ** val(p + 1, 2) if p else 2)
-            weight = val(p + 1, 5) if p else 0
+            block = p + 1 if p else root
+            constant = frozen_products[p] * 2**val(block, 2)
+            constant *= prod(q**val(block, q) for q in foreign)
+            weight = val(block, base)
             return expansion((polynomial(q) for q in children[p]), constant, weight)
 
         coefs = polynomial(0)
-        assert sum(c * 5**s for s, c in coefs.items()) == 5**e
+        assert sum(c * base**s for s, c in coefs.items()) == base**e
         assert coefs[0] % 2 and all(c % 2 == 0 for s, c in coefs.items() if s)
         length = sum(abs(c) for c in coefs.values())
-        assert length <= 5**(3 * deficit + 1)
+        assert length <= base**(3 * deficit + 1)
         exponents = sorted(coefs) + [e]
-        assert all(5**(y - x) <= length for x, y in zip(exponents, exponents[1:]))
+        assert all(base**(y - x) <= length for x, y in zip(exponents, exponents[1:]))
         has_charged_descendant = set()
         for q in positive:
             v = chosen[q]
@@ -84,6 +87,7 @@ def width_controls(e):
 
 def gap_controls(base, t):
     source = base**t + 1
+    blocked = {2, 5} if base in (2, 5) else {2, base}
     count = 0
     eligible = 0
     top = factor(source)
@@ -93,7 +97,7 @@ def gap_controls(base, t):
         p = path[-1]
         endpoint = factor(p + 1)
         u = endpoint.get(base, 0)
-        if (base == 5 and u) or (base == 2 and t >= 7 and u >= 3):
+        if (base != 2 and base**u >= 5) or (base == 2 and t >= 7 and u >= 3):
             eligible += 1
             n, d, x = t - u, t - 2 * u, base**u
             Q, A = base**d, (p + 1) // x
@@ -110,6 +114,8 @@ def gap_controls(base, t):
             assert (M, K) == (cofactor, intercept)
             assert M <= max(2 * B**2, 2 * Q) * (4 * Q)**(len(path) - 1)
             assert base**n <= 32 * 4**(len(path) - 1) * Q**(len(path) + 1)
+            if len(path) == 1:
+                assert 3 * u + 1 <= t
             assert val(B, base) == sum(val(v + 1, base) for v in path[:-1])
             assert 2 * u + val(B, base) <= t + (base == 2)
             parts = entries + Counter(endpoint)
@@ -119,15 +125,16 @@ def gap_controls(base, t):
             if base == 2:
                 assert len(path) - 1 <= d + 1 and n <= d**2 + 7*d + 11
             else:
-                assert len(path) - 1 <= val(base**n + B, 2) and B % 4 == 3
+                assert len(path) - 1 <= val(base**n + B, 2)
+                assert (B + base**n) % 4 == 0
 
-        for child, _ in ordinary(endpoint):
+        for child, _ in ordinary(endpoint, blocked):
             branch = Counter(endpoint)
             branch[child] -= 1
             walk(path + (child,), entries + branch,
                  cofactor * ((p + 1) // child), intercept + cofactor)
 
-    for p, _ in ordinary(top):
+    for p, _ in ordinary(top, blocked):
         entries = Counter(top)
         entries[p] -= 1
         walk((p,), entries, source // p, 0)
@@ -142,6 +149,14 @@ if __name__ == '__main__':
         rows = [gap_controls(q, t) for t in exponents]
         print('base', q, 'sources', len(rows), 'paths', sum(t[0] for t in rows),
               'eligible', sum(t[1] for t in rows))
+    for q in [3, 7, 11, 13]:
+        rows = []
+        for t in range(1, 7):
+            width_controls(t, base=q)
+            width_controls(t, base=q, foreign=(5,))
+            rows.append(gap_controls(q, t))
+        print('general odd hub', q, 'width forests', 24, 'paths', sum(r[0] for r in rows),
+              'eligible', sum(r[1] for r in rows))
     known = [{2:1,3:1}, {2:2,3:1,5:1}, {2:1,3:2,5:1},
              {2:6,3:1,5:1,7:1,13:1},
              {2:18,3:1,5:4,7:1,11:1,13:1,19:1,37:1,79:1,109:1,157:1,313:1}]

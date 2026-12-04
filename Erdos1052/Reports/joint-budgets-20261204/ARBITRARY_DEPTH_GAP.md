@@ -49,6 +49,8 @@ $$
 $$
 A direct source prime has $u\le t/3+O(1)$, and after one ordinary edge one has $u\le2t/5+O(1)$. The additive constant is uniform in the depth, and the bound allows branching at each traversed prime.
 
+For a direct source prime there is the sharp integer conclusion $3u+1\le t$ throughout the eligible ranges. Indeed $K=0$, and $Y=(Ax-1)(Bx-1)$, hence $z=(A+B)/x=AB-Q$ is a positive integer. As $(A-1)(B-1)\ge0$, one has $Q\ge(x-1)z-1\ge x-2$. The power $Q$ of $\lambda$ therefore satisfies $Q\ge x$, since $x\ge5$. If $Q=x$, the identity $(A-1)(B-1)=x+1-(x-1)z$ forces $z=1$, hence $(A-1)(B-1)=2$, $\{A,B\}=\{2,3\}$ and $x=A+B=5$. The endpoint $Ax-1$ would be 9 or 14. This excludes equality and proves the assertion. The [Lean certificate](DirectSourceThird.lean) proves the normalized complementary-factor inequality and its natural-number source specialization for any integer base at least two, subject to the elementary input $t=2u+d$, $d\ge0$. It uses only the standard library and verifies the prime-root step by excluding the two possible composites.
+
 Every step multiplier is even. Moreover $M_0=Y/v_0$ is coprime to $\lambda$, and removing the ordinary child label from $v+1$ leaves its $\lambda$-valuation unchanged. Since $B\le4Q<Qx=\lambda^n$, equation (2) yields the path identity
 $$
  v_\lambda(B)=v_\lambda(M)
@@ -76,6 +78,25 @@ $$
 $$
 Since $B\le(5/4)5^d$, this proves the second bound in (1). Bounded $B$ in the five-source case implies $d\gg_B n/\log(2n)$, while bounded path length in either case gives $d\gg_j n$ directly from (5).
 
+## Arbitrary odd repeated sources in an unrestricted unitary perfect number
+
+Let $q$ be any odd prime and start from $q^t+1$. Stop at 2, $q$, and any additional chosen odd hubs; all vertices on the chosen path are odd and different from $q$. This includes every singleton in the source tree of any repeated odd prime of an actual unitary perfect number. Set $u=v_q(p+1)$ and assume $x=q^u\ge5$. Then
+$$
+ 2u\le t,\qquad
+ (1+t-2u)\log(2q)\gg
+   \sqrt{\frac{t-u}{\log(2(t-u))}} .                              \tag{12}
+$$
+The implied constant is independent of $q,t$, other hubs and the path. In particular bounded integer loss $t-2u$ along any unbounded sequence of returning exponents forces $q\ge\exp(c\sqrt{(t-u)/\log(2(t-u))})$ for some positive $c$ depending only on that bound. At fixed depth $j$ the previous interpolation applies with $q$ replacing $\lambda$; for a direct source prime the exact conclusion is $3u+1\le t$.
+
+Indeed $p\le(q^t+1)/2$ shows $u\le t$, so the elementary affine congruence at $p$ gives $x\mid M+K+1$ and $x\le 2M$. Since $q^t=M p-K-1\ge M(p-1)$ and the even integer $(p+1)/x$ is at least two, $q^t\ge x(x-1)>x^2/q$. Therefore $t\ge2u$ and $Q=q^{t-2u}$ is an integer even when the initial deficit vanishes. All determinant identities, the $4Q$ cutoff, (5), and the proof for direct primes require only $Q\ge1$ and $x\ge5$. The first equality of (6) still holds with $q$ replacing $\lambda$.
+
+The $2$-adic estimate corresponding to (8) is now
+$$
+ j\le v_2(q^{t-u}+B)
+ \ll \log(2q)(1+\log B)\log(2(t-u)).
+$$
+Only the height of the first rational base changes in Yu's bound at 2. Since $q\ge3$, the uniform path estimate from (5) gives $t-u\ll(1+t-2u)(j+1)$, and $B\le(5/4)q^{t-2u}$. This proves (12) for $t-u\ge3$; the remaining positive indices follow by enlarging the absolute constant. The condition $x\ge5$ removes only $q=3,u=1$ among positive odd-prime charges; (12) also holds directly in this bounded-$u$ case. The direct-root cube bound is asserted only in its stated $x\ge5$ range.
+
 ## A separate large-prime and height constraint
 
 Since $B\le4Q< Qx=\lambda^n$, the $\lambda$-part of $\lambda^n+B$ is at most $B$. A prime $\ell\ne\lambda$ dividing $B$ does not divide $\lambda^n+B$. For every other prime divisor with $\ell\le4Q$, and $n\ge3$, the rational form of Yu's theorem gives
@@ -100,3 +121,5 @@ The unrestricted paths here extend beyond the earlier [five-source regular-path 
 
 
 [Exact controls](verify_width_and_gaps.py) checked every path in the binary closures at exponents 1 through 32 and 1122, and the five closures at exponents 1 through 20 and 43. The respective counts were 639 and 231 paths, including 153 and 41 eligible for the near-half determinant. The checks cover the large-prime product with multiplicity, the coefficient recurrence, the height and length restrictions, the exact valuation accumulation and the explicit binary bound. They also verify the defining identity for all five known unitary perfect numbers and the local inequalities for their source exponents. The asymptotic use of Yu rests on the cited theorem.
+
+For the general odd-source extension the same program visited 97 paths over bases 3, 7, 11 and 13 at exponents 1 through 6, including seven eligible for the near-half invariant.

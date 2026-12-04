@@ -32,3 +32,18 @@ For fixed $L$ substitute $r\ll d$ into (1). For the last assertion first note th
 
 
 [Exact controls](verify_width_and_gaps.py) evaluate all integer polynomial coefficients on the certified five-source closures for exponents 1 through 20 and 43, taking both the least and greatest available parent at every vertex. All 42 marked forests satisfy the coefficient parity, norm, individual gaps, support counts and width bound. The five known unitary perfect integers pass their defining integer equation and the applicable single-source controls.
+
+## Self-return width at any repeated odd source
+
+For any odd prime $q^t\parallel N$ in a unitary perfect number, choose 2 and all repeated odd primes as hubs, including $q$, and expand only the singleton tree of $q^t+1$. If $q$ is a singleton, one may designate it as an additional hub. Every other singleton belongs to its unique source tree, since its incoming occurrence is unique and a singleton supplier strictly exceeds its child. Define $d=t-W$ for the total $q$-valuation $W$ returning from the tree, and define $r,L$ using positively $q$-charged singletons there. By the exact global budget, $d$ is precisely the total incoming $q$-valuation from all other source trees. With $k=v_2(q^t+1)$ and $E$ the product of all outgoing powers of foreign odd hubs, the identity
+$$
+ q^d=\frac{2^{k+H}E}{(1+q^{-t})F},\qquad
+ F=\prod_{p\text{ in the tree}}(1+1/p)
+$$
+gives $d\log q\ge(k+H)\log(3/2)+\log E$ using $F\le(4/3)^H$ and $k\ge1$. The root polynomial now has first coefficient factor $2^k E_0$, and foreign hub factors throughout are frozen in the integer coefficients. The norm satisfies $\|G\|_1\le 2(3/2)^{|U|}2^{k+H}E$, so $\log_q\|G\|_1\le3d+1$. It has odd constant coefficient and all other coefficients even. The identical ideal-count argument yields
+$$
+ t\le (3d+1)(1+r/L)^L,\qquad r\le (d\log q)/\log(3/2)
+$$
+for $L>0$, while $t=d$ for $L=0$. Thus an upper bound $L_0$ on self-return width forces $(1+d)^{L_0+1}(\log(2q))^{L_0}\gg_{L_0} t$ at each such hub without any bound on the number of other repeated primes in $N$. [Earlier arbitrary-base loss](../supply-and-anchors-20261204/EVEN_SUPPLY.md)
+
+The exact verifier additionally tested 96 marked forests over bases 3, 7, 11 and 13 and exponents 1 through 6, both with and without freezing 5 as a foreign hub.
