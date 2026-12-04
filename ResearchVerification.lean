@@ -81,3 +81,4 @@ import ResearchVerification.Friedland.RectangularPoleArithmetic
 import ResearchVerification.Friedland.MixedGraphCompletionArithmetic
 import ResearchVerification.Erdos1052.ProjectivePrimeUnitArithmetic
 import ResearchVerification.Friedland.ResidueMultiAnchorArithmetic
+import ResearchVerification.Friedland.RepeatedPoleArithmetic
