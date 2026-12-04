@@ -37,6 +37,7 @@ theorem colorStarPairInjective {U V W Z : Type*}
   have hz := congrArg p h
   simp only [map_add, hp, zero_add] at hz
   have hv : x.2 = y.2 := hg hz
+  change f x.1 + g x.2 = f y.1 + g y.2 at h
   rw [hv] at h
   have hu : x.1 = y.1 := hf (add_right_cancel h)
   exact Prod.ext hu hv
