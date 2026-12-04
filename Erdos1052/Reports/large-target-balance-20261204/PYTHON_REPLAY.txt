@@ -1,0 +1,155 @@
+Python 3.12.16
+
+## verify_boundary_shells.py
+2-3-5 n bits 7995 m 341 support 378 high 143 high repeated 1 updates 9 gap 8.289672817414E-6 first discrepancy prime,target,incoming (7, 4, 83)
+2-3-5-7-11 n bits 8881 m 363 support 398 high 163 high repeated 1 updates 9 gap 3.790612373349E-6 first discrepancy prime,target,incoming (13, 3, 48)
+through-17 n bits 11523 m 432 support 474 high 239 high repeated 2 updates 9 gap 2.654947296788E-6 first discrepancy prime,target,incoming (19, 1, 43)
+through-23 n bits 10951 m 411 support 451 high 216 high repeated 2 updates 9 gap 9.853786085599E-2 first discrepancy prime,target,incoming (29, 1, 17)
+through-31 n bits 11452 m 421 support 464 high 229 high repeated 2 updates 9 gap 4.794542144929E-1 first discrepancy prime,target,incoming (37, 2, 23)
+exit 0
+
+## verify_exceptional.py
+known 6 maximum exponent 1
+known 60 maximum exponent 2
+known 90 maximum exponent 2
+known 87360 maximum exponent 6
+known 146361946186458562560000 maximum exponent 18
+effective sufficient B 1 2048
+effective sufficient B 2 8192
+signed half product controls 200
+nested syntax odd denominator tests 1024
+periodic prime obstruction tests 1944
+exit 0
+
+## verify_frontier_cut.py
+n 6 max exponent 1 Q=7 exact, per-entry upper, per-row upper (1, 1, 1)
+n 60 max exponent 2 Q=7 exact, per-entry upper, per-row upper (1, 1, 1)
+n 90 max exponent 2 Q=7 exact, per-entry upper, per-row upper (1, 1, 1)
+n 87360 max exponent 6 Q=7 exact, per-entry upper, per-row upper (13, 13, 13)
+n 146361946186458562560000 max exponent 18 Q=7 exact, per-entry upper, per-row upper (42539163116879, 6670140776726627200000, 2457477827342814890673285989449258042831360000000)
+exact integer cuts, frontier checks, and rounded moment comparisons 339
+exit 0
+
+## verify_giant_returns.py
+6 band comparisons, positive payment cuts, mutual cluster cuts (2, 1, 2)
+60 band comparisons, positive payment cuts, mutual cluster cuts (8, 2, 8)
+90 band comparisons, positive payment cuts, mutual cluster cuts (8, 1, 16)
+87360 band comparisons, positive payment cuts, mutual cluster cuts (54, 4, 54)
+146361946186458562560000 band comparisons, positive payment cuts, mutual cluster cuts (504, 8, 728)
+exit 0
+
+## verify_incidence_resultant.py
+five known full identities; exhaustive nonisolated graphs on 2..5 types: 814
+degree 1 triangle rank/size (7, 8) path rank/size (5, 8)
+degree 2 triangle rank/size (27, 27) path rank/size (24, 27)
+degree 3 triangle rank/size (64, 64) path rank/size (61, 64)
+degree 4 triangle rank/size (125, 125) path rank/size (122, 125)
+exit 0
+
+## verify_interpolated_packets.py
+five known full identities; 200 interpolations with 1..8 types and two-adic specialization tests passed
+exit 0
+
+## verify_mass_cuts.py
+6 (1, [], 1)
+60 (3, [], 3)
+90 (8, [(3, 2, 1, 1, 1)], 3)
+87360 (26, [], 15)
+146361946186458562560000 (302, [(5, 4, 1, 3, 3)], 2047)
+compressed paths, stopping capacities, signed truncations and self-return deficits passed
+exit 0
+
+## verify_measurements.py
+kappa=1/208; rows T=t>=20, complete certified factorizations
+SWEEP 2 rows 192 lowest,highest leak/input [(64, '0.000000000'), (30, '0.456728264')]
+SWEEP 3 rows 1 lowest,highest leak/input [(64, '0.009858277'), (64, '0.009858277')]
+SWEEP 5 rows 18 lowest,highest leak/input [(92, '0.004681267'), (86, '0.060770806')]
+ROW 2 64 floorQ 129 number of distinct primes 2 small product 1 large/input 1.000000000 leak/input 0.000000000
+FACTORS 2 64 274177 * 67280421310721
+ROW 2 128 floorQ 260 number of distinct primes 2 small product 1 large/input 1.000000000 leak/input 0.000000000
+FACTORS 2 128 59649589127497217 * 5704689200685129054721
+ROW 3 64 floorQ 129 number of distinct primes 2 small product 2 large/input 0.990141723 leak/input 0.009858277
+FACTORS 3 64 2 * 1716841910146256242328924544641
+ROW 5 92 floorQ 186 number of distinct primes 4 small product 2 large/input 0.995318733 leak/input 0.004681267
+FACTORS 5 92 2 * 313 * 150220315444217 * 214752088491462210591995581828628861192144614553
+ROW 2 243 floorQ 493 number of distinct primes 10 small product 2257713 large/input 0.913142261 leak/input 0.086857739
+FACTORS 2 243 3^6 * 19 * 163 * 1459 * 87211 * 135433 * 139483 * 272010961 * 10429407431911334611 * 918125051602568899753
+ROW 2 729 floorQ 1483 number of distinct primes 15 small product 9882009801 large/input 0.954455203 leak/input 0.045544797
+FACTORS 2 729 3^7 * 19 * 163 * 1459 * 87211 * 135433 * 139483 * 227862073 * 272010961 * 3110690934667 * 10429407431911334611 * 918125051602568899753 * 216892513252489863991753 * 1102099161075964924744009 * 393063301203384521164229656203691748263012766081190297429488962985651210769817
+ROW 2 961 floorQ 1956 number of distinct primes 8 small product 3 large/input 0.998350715 leak/input 0.001649285
+FACTORS 2 961 3 * 715827883 * 12787096753 * 845740940776943899258211 * 22340510647512915642585947 * 173358852321881774082560487367455990875736173100402581895739236563 * 509316262559228095574264710471451912417422770195003285299718421722649 * 425461237633097246584101245115679524381617352586647983482956735625804715562918736614131
+ROW 2 978 floorQ 1991 number of distinct primes 13 small product 42445 large/input 0.984280872 leak/input 0.015719128
+FACTORS 2 978 5 * 13 * 653 * 9781 * 23473 * 7807049 * 4826612561 * 168007642969 * 1279966048012066420189837 * 9716134201585679932947173 * 11692013098647223345629483497433542615764159168513 * 350000113790274485117608195498144854771206594206143335374881117929449 * 813672329919907795509032808672504412860070139160393241021029067559172251750472021321961
+ROW 2 1122 floorQ 2285 number of distinct primes 31 small product 2911656487193285 large/input 0.954215008 leak/input 0.045784992
+FACTORS 2 1122 5 * 13 * 137 * 397 * 409 * 953 * 2113 * 3061 * 5237 * 13669 * 26317 * 56101 * 312709 * 365773 * 4327489 * 10118197 * 350575633 * 551353793 * 1326700741 * 4696014313 * 26509131221 * 1819762572673 * 12749191040653 * 9120980814730753 * 35155077044989397 * 4029292065629191839853 * 135322045917118601273437 * 370578512312247796290757 * 101818114822337622659422429 * 3399145557982913274426317197 * 727151598136704709175817482455241543644981786172521
+TARGET after (N or a),T: floorQ M_high F_high F_low C_overQ overrun shortfall U_minus_F repeat-suppliers singleton-suppliers
+KNOWN 6 2 4 0.000000000 0.000000000 0.000000000 0.000000000 0.000000000 0.000000000 0.000000000 0 0
+KNOWN 60 2 4 1.386294361 1.609437912 0.000000000 1.609437912 0.000000000 0.000000000 0.000000000 1 0
+KNOWN 90 2 4 2.197224577 1.609437912 0.000000000 1.609437912 0.000000000 0.000000000 0.000000000 1 0
+KNOWN 87360 2 4 4.158883083 4.174387270 1.945910149 6.120297419 0.000000000 0.000000000 0.000000000 1 1
+KNOWN 87360 6 12 4.158883083 2.564949357 0.000000000 2.564949357 0.000000000 0.000000000 1.609437912 1 0
+KNOWN 146361946186458562560000 2 4 18.914400900 18.222856255 21.542251796 39.765108051 0.000000000 0.000000000 0.000000000 2 7
+KNOWN 146361946186458562560000 18 36 12.476649250 8.302265795 15.171896848 23.474162643 0.000000000 0.000000000 8.181720455 2 2
+MESH 9 2 4 8.435549202 4.553876892 3.555348061 11.462631671 1.609437912 4.962844630 3.295836866 2 2
+MESH 9 3 6 6.238324625 2.944438979 1.945910149 9.853193758 0.000000000 4.962844630 3.295836866 1 1
+MESH 9 9 18 6.238324625 2.944438979 0.000000000 2.944438979 0.000000000 0.000000000 3.295836866 1 0
+MESH 27 2 4 25.902631039 19.485310702 27.213407788 55.524786782 9.382190629 18.208258921 8.788898309 3 7
+MESH 27 3 6 22.010810741 16.266434877 22.385094051 53.915348870 2.944438979 18.208258921 13.617212047 2 4
+MESH 27 5 10 18.714973875 14.320524728 20.439183902 50.023528572 2.944438979 18.208258921 11.419987469 1 3
+MESH 27 27 54 18.714973875 11.376085749 14.359250706 25.735336455 0.000000000 0.000000000 11.572994638 1 2
+MESH 81 2 4 79.210896425 69.634166835 131.626474420 229.881610244 56.562698606 85.183667595 31.859756371 6 31
+MESH 81 5 10 61.637983069 54.762734046 113.899753453 222.770914121 31.075240973 85.183667595 57.095899576 5 20
+MESH 81 9 18 56.144921625 50.651860182 97.455666738 209.743747530 23.547446986 85.183667595 61.873752421 4 14
+MESH 81 81 164 56.144921625 42.613671002 43.531901818 86.145572820 0.000000000 0.000000000 41.217971847 1 4
+MESH 243 2 4 227.607753017 211.223869523 645.222273614 957.524002899 277.685152262 378.763012024 104.368167423 10 111
+MESH 243 6 12 175.026438608 166.133550585 557.717221405 942.062168169 160.551615846 378.763012024 226.867160509 9 78
+MESH 243 15 30 168.434764876 158.898652165 448.134867689 918.303629903 67.492901975 378.763012024 289.989214055 8 50
+MESH 243 243 493 168.434764876 153.804901964 246.230482770 469.118199170 0.000000000 69.082814435 121.961391101 1 16
+MESH 729 2 4 612.269235899 590.616729342 2778.928202664 3676.060071696 1197.735463625 1504.250603314 312.005889982 16 351
+MESH 729 7 14 512.994580649 503.918457410 2357.849908449 3649.515094917 716.503874257 1504.250603314 802.896097708 16 268
+MESH 729 27 54 505.304294628 494.669569628 1908.280724021 3586.718107806 320.482789157 1504.250603314 1143.095269217 9 163
+MESH 729 729 1483 505.304294628 482.290312879 1100.469917857 2190.550028316 7.450660796 615.240458376 386.757792313 3 36
+FIXED_SHELL a,m,floorQ,support,high count,N bits 729 361 1483 392 157 7721
+FIXED_SHELL gap in (532866,532867)*10^-18; at 3 numerator,target 243 7
+FIXED_SHELL high fixed after updates 9 cut: 1483 505.304294628 482.290312879 2080.521378585 2562.811691464 0.000000000 0.000000000 1400.616843134 66 69
+exit 0
+
+## verify_product_tags.py
+known 6 {2: 1, 3: 1}
+known 60 {2: 2, 3: 1, 5: 1}
+known 90 {2: 1, 3: 2, 5: 1}
+known 87360 {2: 6, 3: 1, 5: 1, 7: 1, 13: 1}
+known 146361946186458562560000 {2: 18, 3: 1, 5: 4, 7: 1, 11: 1, 13: 1, 19: 1, 37: 1, 79: 1, 109: 1, 157: 1, 313: 1}
+symbolic arithmetic checks and all four high/low masks 768
+repeat offset, parity, Wall source, quadratic and mixed packet checks passed
+exit 0
+
+## verify_rough_frontiers.py
+6 max exponent 1 source/subset counts, separated cases [(2, (4, 0))]
+60 max exponent 2 source/subset counts, separated cases [(2, (8, 0))]
+90 max exponent 2 source/subset counts, separated cases [(2, (2, 0)), (3, (4, 4))]
+87360 max exponent 6 source/subset counts, separated cases [(2, (31, 0))]
+146361946186458562560000 max exponent 18 source/subset counts, separated cases [(2, (163, 163)), (5, (16, 16))]
+128 sharpness controls; no evaluation of the asymptotic threshold
+exit 0
+
+## verify_self_dispersion.py
+known N, checked subsets 6 1
+known N, checked subsets 60 3
+known N, checked subsets 90 1
+known N, checked subsets 87360 15
+known N, checked subsets 146361946186458562560000 128
+one-source configurations, admissible nonempty subset tests 142 4110
+exit 0
+
+## verify_small_leakage.py
+known 6 max exponent 1 all arrivals exact
+known 60 max exponent 2 all arrivals exact
+known 90 max exponent 2 all arrivals exact
+known 87360 max exponent 6 all arrivals exact
+known 146361946186458562560000 max exponent 18 all arrivals exact
+t, p, marked multiplicities, exact certified leakage prime part 4 13077541 [1, 0] 2
+t, p, marked multiplicities, exact certified leakage prime part 8 58083986941 [2, 1] 2
+t, p, marked multiplicities, exact certified leakage prime part 4 205981861 [0, 1] 2
+1000 exact packet generating functions; 5 complete known controls; three-row CRT matrix passed
+exit 0
