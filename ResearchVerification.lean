@@ -43,3 +43,4 @@ import ResearchVerification.Erdos1052.SimultaneousCompressionArithmetic
 import ResearchVerification.Friedland.SurplusPairFiltration
 import ResearchVerification.Erdos1052.LatticeNormArithmetic
 import ResearchVerification.Erdos1052.CircularPacketArithmetic
+import ResearchVerification.Friedland.CommonRowGrowth
