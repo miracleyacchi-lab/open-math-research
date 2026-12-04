@@ -6,11 +6,31 @@ namespace ResearchVerification.Erdos1052AdaptiveAlphabet
 
 theorem edge_one (r s : ℕ) (hr : 1 ≤ r ∧ r ≤ 3) (hs : 1 ≤ s ∧ s ≤ 3)
     (he : s = (2*r+4)%5) : (r=1 ∧ s=1) ∨ (r=2 ∧ s=3) := by
-  omega
+  have hr' : r = 1 ∨ r = 2 ∨ r = 3 := by omega
+  rcases hr' with h | h | h
+  · subst r
+    norm_num at he
+    exact Or.inl ⟨rfl, he⟩
+  · subst r
+    norm_num at he
+    exact Or.inr ⟨rfl, he⟩
+  · subst r
+    norm_num at he
+    omega
 
 theorem edge_three (r s : ℕ) (hr : 1 ≤ r ∧ r ≤ 3) (hs : 1 ≤ s ∧ s ≤ 3)
     (he : s = (3*r+4)%5) : (r=1 ∧ s=2) ∨ (r=3 ∧ s=3) := by
-  omega
+  have hr' : r = 1 ∨ r = 2 ∨ r = 3 := by omega
+  rcases hr' with h | h | h
+  · subst r
+    norm_num at he
+    exact Or.inl ⟨rfl, he⟩
+  · subst r
+    norm_num at he
+    omega
+  · subst r
+    norm_num at he
+    exact Or.inr ⟨rfl, he⟩
 
 theorem residue_monotone (r s : ℕ) (hr : 1 ≤ r ∧ r ≤ 3) (hs : 1 ≤ s ∧ s ≤ 3)
     (he : s = (2*r+4)%5 ∨ s = (3*r+4)%5) : r ≤ s := by
@@ -35,7 +55,7 @@ theorem cutoff_gap (l d q : ℚ) (hl : 1 ≤ l) (hd : 0 < d) (hq : 0 < q) :
   rw [← add_div]
   apply (div_lt_iff₀ hp).2
   have hcancel : (1/(d*q))*(64*l*d*q) = 64*l := by
-    field_simp [ne_of_gt hd, ne_of_gt hq] <;> ring
+    field_simp [ne_of_gt hd, ne_of_gt hq]
   rw [hcancel]
   linarith
 
