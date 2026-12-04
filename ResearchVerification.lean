@@ -73,3 +73,4 @@ import ResearchVerification.Erdos1052.UnsignedPacketCoverArithmetic
 import ResearchVerification.Friedland.ExactCrossRankArithmetic
 import ResearchVerification.Erdos1052.TwoSignFrontierArithmetic
 import ResearchVerification.Friedland.TangentQuotientArithmetic
+import ResearchVerification.Friedland.RotatingCellArithmetic
