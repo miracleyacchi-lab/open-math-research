@@ -58,3 +58,4 @@ import ResearchVerification.Erdos1052.CoupledTransferDeterminant
 import ResearchVerification.Friedland.DependentLabelPacking
 import ResearchVerification.Erdos1052.AllDenominatorArithmetic
 import ResearchVerification.Friedland.TensorGraphDual
+import ResearchVerification.Erdos1052.PhaseBasisArithmetic
