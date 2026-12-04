@@ -12,14 +12,14 @@ def rightProduct : List (Int × Int) → Int
 
 /-- Take the entries of a selected cut in any order. -/
 theorem product_difference (entries : List (Int × Int)) (modulus : Int)
-    (local : ∀ pair ∈ entries, modulus ∣ pair.2 - pair.1) :
+    (localDivides : ∀ pair ∈ entries, modulus ∣ pair.2 - pair.1) :
     modulus ∣ rightProduct entries - leftProduct entries := by
   induction entries with
   | nil => simp [rightProduct, leftProduct]
   | cons pair rest ih =>
     obtain ⟨u,v⟩ := pair
-    obtain ⟨s, hs⟩ := local (u,v) (by simp)
-    obtain ⟨t, ht⟩ := ih (fun p hp => local p (by simp [hp]))
+    obtain ⟨s, hs⟩ := localDivides (u,v) (by simp)
+    obtain ⟨t, ht⟩ := ih (fun p hp => localDivides p (by simp [hp]))
     change v-u = modulus*s at hs
     refine ⟨s * rightProduct rest + u*t, ?_⟩
     simp only [leftProduct,rightProduct]
@@ -28,10 +28,10 @@ theorem product_difference (entries : List (Int × Int)) (modulus : Int)
 /-- The products outside the cut have been absorbed into a,b. -/
 theorem source_cut (a b sourceB sourceF : Int)
     (entries : List (Int × Int)) (modulus : Int)
-    (local : ∀ pair ∈ entries, modulus ∣ pair.2 - pair.1)
+    (localDivides : ∀ pair ∈ entries, modulus ∣ pair.2 - pair.1)
     (binary : sourceB=b*leftProduct entries)
     (five : sourceF=a*rightProduct entries) : modulus ∣ b*sourceF-a*sourceB := by
-  obtain ⟨z,hz⟩ := product_difference entries modulus local
+  obtain ⟨z,hz⟩ := product_difference entries modulus localDivides
   refine ⟨a*b*z, ?_⟩
   grind
 

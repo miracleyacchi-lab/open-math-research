@@ -3,10 +3,10 @@
 Let $2^a+1=Cp_0$, where $C$ is an odd positive integer and $p_0$ is an ordinary prime (odd, different from 5). Suppose that $p_i+1=2^{h_i}5^{w_i}p_{i+1}$ along a unary path with $h_i\ge1$, $w_i\ge0$. All inspected rows $p_i$ must be primes. The final child can be an ordinary prime or the symbol $1$ for a genuine terminal row. Let $H=\sum h_i$ and $W=\sum w_i$ over these rows. No hypothesis on the other components, on $e$, or on residue classes beyond primality is imposed.
 
 **Theorem.** For every fixed $C$, there is an effective $K_C$ with
-$$H\le K_C5^{W/2}.$$
-There is also a completely elementary, computation-free bound $H\ll_C5^{\theta W}$ with $\theta=\log_2((1+\sqrt5)/2)$. On a complete single path $a\le \log_2 C+H+W\log_2 5$. Thus for fixed $C$ such a path requires $W\ge2\log_5 a-O_C(1)$. For variable $C$ and all parities we prove the uniform refinement
-$$H\ll C^2\log(2C)+\sqrt{C5^W}.$$
-In particular, for every fixed $\delta>0$, along a complete single path with $C\le a^{1/2-\delta}$ one has $W\ge2\log_5 a-\log_5 C-O(1)$ as $a\to\infty$. These bounds leave paths paying the required transfer.
+$$H\le K_C5^{W/3}.$$
+There is also a completely elementary, computation-free bound $H\ll_C5^{\theta W}$ with $\theta=\log_2((1+\sqrt5)/2)$. On a complete single path $a\le \log_2 C+H+W\log_2 5$. Thus for fixed $C$ such a path requires $W\ge3\log_5 a-O_C(1)$. For variable $C$ and all parities we prove the uniform refinement
+$$H\ll C^{5/4}\log(2C)+(C5^W)^{1/3}.$$
+In particular, for every fixed $\delta>0$, along a complete single path with $C\le a^{4/5-\delta}$ one has $W\ge3\log_5 a-\log_5 C-O(1)$ as $a\to\infty$. These bounds leave paths paying the required transfer.
 
 The earlier [gap automaton](../../Research/2026-12-02/gap-automaton/README.md) obtained the golden-ratio exponent for a single charged Aurifeuillean half in the odd-$e$ problem. Its numerator has a different form. Here the numerator is $2^a+1$, the complementary factor is an arbitrary fixed $C$, and all parities are included. The finite-state estimate below improves the exponent in this setting. The [earlier one-leaf periodic argument](../../Research/2026-12-01/one-leaf-binary-periodic/README.md) is relevant to the low transfer levels.
 
@@ -38,6 +38,12 @@ Take $k=1+\lceil\log_2(105D)\rceil$. Distinct orbit points have distinct first $
 
 For a short proof with no finite computation, use $3D$ in the denominator of the fractional orbit. The cylinder $[3/8,1/2)$ is forbidden because it gives an odd ceiling congruent to 3 modulo 6. Words avoiding 011 consist of an initial string of ones, and then a suffix without consecutive ones, so their number is $O(\phi^k)$, $\phi=(1+\sqrt5)/2$. The same injection gives exponent $\log_2\phi$.
 
+A sharper count follows directly on the ceiling residues. For $D>1$, write $c_v=\lceil2^v/D\rceil$, $r_v=Dc_v-2^v\in(0,D)$. Then $b_v=\lfloor2r_v/D\rfloor\in\{0,1\}$ satisfies
+$$c_{v+1}=2c_v-b_v,\qquad r_{v+1}=2r_v-Db_v.$$
+Thus the first $k=\lceil\log_2 D\rceil$ bits distinguish all distinct $r_v$. On a plateau at $2^v>13D$, an odd next ceiling is a prime greater than 13. With $M=30030=2\cdot3\cdot5\cdot7\cdot11\cdot13$ define $A_0(x)=1$ and, with indices reduced modulo $M$,
+$$A_{i+1}(x)=A_i(2x)+{\bf1}_{\gcd(2x-1,M)=1}A_i(2x-1).$$
+The maximum of $A_{300}$ is exactly $12127970047629005355572425068<2^{100}$. Splitting into blocks bounds the number of $k$-bit extensions from any starting residue by $O(2^{k/3})$. The fixed $M$ possible residues give the same order for their union. At least $\min(\operatorname{ord}_D2,\max(0,L-k))$ distinct remainders occur among the initial windows of an avoiding interval of length $L$. It follows that either $\operatorname{ord}_D2\ll D^{1/3}$ or the plateau has length $O(D^{1/3})$, including its $O(\log(2D))$ low bits. For fixed $C$, $\operatorname{ord}_{C5^T}2\ge4\cdot5^{T-1}$ for $T\ge1$, so the latter estimate applies for all sufficiently large $T$. This gives the stated $1/3$ in place of $1/2$.
+
 For each remaining $T$ there is an effective bound even when an entire orbit might avoid the selected intervals. For $D>1$ set $d=\operatorname{ord}_D(2)$, $r=(2^{d+1}+D-2)/D$. This is an odd integer $>1$. On $v\equiv d+1\pmod{\operatorname{ord}_{Dr}(2)}$ the ceiling $(2^v+D-2)/D$ is an odd multiple of $r$, and exceeds $r$ for $2^v>2Dr$. Thus every high enough interval longer than this period is interrupted. For $D=1$, the high labels would be $2^v+1$, composite at every odd $v\ge3$. Summing the finitely many low-level bounds and the geometric series over all higher $T\le W$ proves the theorem.
 
 ## A short-period trap giving a uniform estimate for growing cofactors
@@ -48,7 +54,15 @@ Let $g=\gcd(D,r)$. As $2^{j+1}\equiv1\pmod r$ we have $g\mid\Delta+2^{k-j-1}<2\D
 
 At every $v\equiv k+j\pmod{\operatorname{ord}_{Dr}2}$ the ceiling is again an odd multiple of $r$: its difference from $r$ is an integer multiple of $r$, even as a difference of two even powers divided by odd $D$. It is composite when $2^v>2Dr$. Consequently each plateau consumes $O(d\sqrt D\log(2D))$ bits, including the low bits. This periodic trap also supplies an elementary upper bound independent of the previous finite-state computation.
 
-Apply it only when $d_*=\operatorname{ord}_{105D}2\le K\sqrt D$, the remaining cases being handled by the word count. Since $d\le d_*$ and $4\cdot5^T\le d_*$ for $D=C5^T$, these low-period plateaus have $5^T\ll C$ and consume $O(D\log(2D))$ bits each. The geometric sum over them is $O(C^2\log(2C))$. The other plateaus consume $O(\sqrt{C5^W})$ bits altogether. This proves the uniform estimate. If $C\le a^{1/2-\delta}$ then $C^2\log(2C)=o(a)$. In the complete path inequality, either $W\log_25\ge a/2$ already or $H\gg a$, which yields the asserted transfer lower bound.
+Apply this only to the low-order case $d\ll D^{1/3}$, whose cost per plateau is $O(D^{5/6}\log(2D))$. Since $4\cdot5^{T-1}\le d$ for $T\ge1$, we have $5^T\ll C^{1/2}$ and $D\ll C^{3/2}$ (also for $T=0$). The geometric sum over this set of plateaus is $O(C^{5/4}\log(2C))$. All other plateaus together cost $O((C5^W)^{1/3})$. If $C\le a^{4/5-\delta}$ then $C^{5/4}\log(2C)=o(a)$. In the complete path estimate either $W\log_25\ge a/2$ already or $H\gg a$, which yields the stated transfer lower bound.
+
+## Allowing any number of side branches on the chosen path
+
+In an arbitrary binary source forest choose one ordinary child at each step until the endpoint of the path. At an internal step let $u_i$ be the product of the ordinary siblings of the chosen child, counted with multiplicity. Then $p_i+1=2^{h_i}5^{w_i}u_i p_{i+1}$. At a terminal row put $u_i=p_{i+1}=1$. Set $C_i=C\prod_{j<i}u_j$, $C_*=C\prod_j u_j$ and $D_i=C_i5^{T_i}$ where $T_i$ is the five-expenditure before row $i$. For this general path we still have
+$$ H_{\rm path}\ll C_*^{5/4}\log(2C_*)+(C_*5^{W_{\rm path}})^{1/3}.$$
+In particular, any full path with $C_*\le a^{4/5-\delta}$ requires $W_{\rm path}\ge3\log_5 a-\log_5 C_*-O(1)$ for sufficiently large $a$. The side factors can come from unboundedly many rows and the argument does not use squarefreeness.
+
+Indeed the affine identity with multipliers $2^{h_i}5^{w_i}u_i$ still gives $D_i p_i=2^{a-H_i}+U_i$ with $0<U_i\le D_i$. Within a row, the intermediate-bit argument uses only $v_2(p_i+1)=h_i$. Each change of $D_i$ multiplies it by at least 3, including changes with $w_i=0$. Each low-period plateau has $D_i\ll C_i^{3/2}\le C_*^{3/2}$, and the sum of its $O(D_i^{5/6}\log(2D_i))$ bounds over these geometrically spaced values is $O(C_*^{5/4}\log(2C_*))$. The other bounds sum to $O((C_*5^{W_{\rm path}})^{1/3})$. Finally a path ending in a terminal row satisfies $2^a\le C_*2^{H_{\rm path}}5^{W_{\rm path}}$ by the same affine identity. The number of branching rows by itself gives no estimate of their product $C_*$.
 
 ## Variable compatible cofactors
 

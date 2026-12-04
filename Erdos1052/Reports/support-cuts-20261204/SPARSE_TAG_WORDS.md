@@ -29,4 +29,4 @@ Thus in a sequence with a fixed five scaffold, a matching calibration for every 
 
 In Wall's example \(a=18,e=4\), \(2^{18}+1=(513-32)(513+32)=481\cdot545=(37\cdot13)(109\cdot5)\). The genuine letter \((1,0)\) sends the fixed tips \(7,157\) to \(13,313\); the five equation is \(2\cdot313=1+5^4\). [Integer and nested-word controls](verify_sparse_words.py). The unit equation theorem and the infinite-sequence argument are paper proofs.
 
-
+[Extension to ratios of sparse expressions and automatic assignment of growing binary packets](SPARSE_PACKET_FACTORS.md). [Lean 4.33.1 recursive pruning and positivity](SparseTag.lean). The minimal vanishing-block technique appeared already in the [critical-residue analysis](../../Research/2026-12-03/critical-residue/README.md); its use here is the valuation separation after calibrating independent maps.
