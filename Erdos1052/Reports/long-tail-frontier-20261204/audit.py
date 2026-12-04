@@ -15,6 +15,7 @@ def log5(p):
         m=1<<(i+3)
         if pow(5,j,m)!=x%m:j+=1<<i
         assert pow(5,j,m)==x%m
+    assert pow(5,j,MOD)==x
     return j
 
 def trial_prime(p):
