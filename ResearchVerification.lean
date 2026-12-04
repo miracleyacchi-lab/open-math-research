@@ -65,3 +65,4 @@ import ResearchVerification.Erdos1052.DyadicRootProductArithmetic
 import ResearchVerification.Friedland.IndependentPriority
 import ResearchVerification.Friedland.CyclicEndpointLoad
 import ResearchVerification.Erdos1052.StarFrontierArithmetic
+import ResearchVerification.Friedland.ExtraArmKernel
