@@ -87,3 +87,4 @@ import ResearchVerification.Erdos1052.HankelRankArithmetic
 import ResearchVerification.Friedland.MultiTargetPoleArithmetic
 import ResearchVerification.Erdos1052.WeightedForestAlphabetArithmetic
 import ResearchVerification.Friedland.BalancedMultigraphArithmetic
+import ResearchVerification.Erdos1052.SignedChildCapArithmetic
