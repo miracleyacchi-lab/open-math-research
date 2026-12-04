@@ -85,3 +85,4 @@ import ResearchVerification.Friedland.RepeatedPoleArithmetic
 import ResearchVerification.Erdos1052.SignedTwoLayerArithmetic
 import ResearchVerification.Erdos1052.HankelRankArithmetic
 import ResearchVerification.Friedland.MultiTargetPoleArithmetic
+import ResearchVerification.Erdos1052.WeightedForestAlphabetArithmetic
