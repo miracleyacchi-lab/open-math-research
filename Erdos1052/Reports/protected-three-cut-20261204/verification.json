@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "counts": {
+    "syntheticForests": 700,
+    "cuts": 2939,
+    "refinedNorms": 2939,
+    "protectedThreeCuts": 1385,
+    "strictImprovements": 1678,
+    "negativePathChecks": 2939,
+    "expandedPolynomials": 2939,
+    "coefficientValuations": 11644,
+    "evaluationIdentities": 2939,
+    "minimumParityChecks": 2325,
+    "evenMinima": 203,
+    "pairPrecisionChecks": 1260,
+    "localSources": 5,
+    "rejectedSources": 21,
+    "localSourceCuts": 32,
+    "integerBudgets": 32,
+    "strictBudgets": 24,
+    "rankChecks": 0,
+    "highPrecisionThreeControls": 100,
+    "localLatticeChecks": 100,
+    "fivePacketControls": 3,
+    "fiveBudgetChecks": 7,
+    "constantComparisons": 3
+  },
+  "scope": "Exact BigInt controls of signed cut norms, protected three, multiaffine valuations, and actual small local source closures. Synthetic labels may be composite/repeated; no full H2 solution or proof by testing. Local source cases need not extend to full E."
+}
