@@ -1,0 +1,22 @@
+{
+  "status": "EXACT_CORE_CHECKS_PASSED",
+  "counts": {
+    "syntheticTrees": 400,
+    "affineExpansions": 3230,
+    "divisibilityInputs": 107184,
+    "divisibilityHits": 1070,
+    "nearestMultipleChecks": 1070,
+    "congruencePairs": 5585,
+    "congruenceHits": 20121,
+    "nonunitCoefficientHits": 3919,
+    "coefficientCounts": 12,
+    "quotientBounds": 606,
+    "sourceRoots": 42,
+    "sourceFactorizationRows": 30,
+    "thresholdEndpoints": 572,
+    "primeSieveChecks": 99985,
+    "rootMassControls": 174
+  },
+  "scope": "Finite arithmetic controls, synthetic trees and exact small source factors; not actual H2 solutions or proof by numerical testing.",
+  "floatingPoint": "Only supplementary finite comparisons of square-root height and prime count use Math.sqrt/log2; the central affine, modular, divisibility, counting and threshold checks use exact BigInt/integer comparisons."
+}
