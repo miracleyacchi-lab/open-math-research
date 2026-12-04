@@ -15,7 +15,7 @@ theorem projectedRow_growth (a b r t n m L : ℤ) :
 
 /-- An exact-rank obstruction to adding unequal normal dimensions. -/
 theorem projectedRow_strictGap (h s d v : ℤ)
-    (h₁ : 2*s ≤ h) (h₂ : h-2*s < d) (h₃ : v < 2*s) :
+    (_h₁ : 2*s ≤ h) (h₂ : h-2*s < d) (h₃ : v < 2*s) :
     h-2*s+v < min (d+v) h := by
   exact lt_min (by omega) (by omega)
 
