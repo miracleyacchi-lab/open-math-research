@@ -1,0 +1,9 @@
+# Audit 2026-12-05
+Start ledger 49d833506fd70b024d8c5f9e54eb405bfbf8080a; source pointer 10df24fcdb1eb7ac3d97c3a6226adbfb7c696128 (fixed source de4c0efe6f5b15b0994c9d4acdd21c450c700c8e); prewrite head 4055f0c98af987be73f949d8aded855a2cf80e11, ledger 49d833506fd70b024d8c5f9e54eb405bfbf8080a, root 4cdcc29928c6077bfcd3974ad8977126c650dce6. Verification/workflow read; previous mixed run47410120077 job145311064312 cancelled at build/kernel/audit; not success for that run. No whole historical independent audit. Local lean/lake absent, five arithmetic declarations P pending exact CI. No geometric Lean/official submission.
+
+Executed GF1009/1013 via NumPy2.3.5/Numba0.65.1:
+- 40222 endpoint/midpoint interval tests (20768 outside previous ratio), 20000 generated residue plans, 138 literal one-sided cores (2 retries), 332 literal shared cells (166 parameter sets, 3 additional retries), max352. All final rank/transpose checks pass.
+- 30 explicit multi-anchor pole systems incl joint contraction kernel, h>m, s>m, n<hs (22 complete K, 2 exceed lower bound, max296); 9504 exhaustive small mixed-budget DP comparisons; 186 actual marked local cells (30 perfect, max495, retry0).
+- 8 literal local irregular grid matrices at both primes, max1152, retry0. Global rank follows mathematical gluing, not direct giant matrix.
+- 60000 random flow candidate draws, 22847 actual input attempts, two distinct successes both uniform, zero prime-rank example. Initial lower-bound-only filter corrected, same results. This is a failed coverage attempt, not evidence of necessary impossibility.
+- Local SHA256 archive 0d4ba61db1da14072cd2ca130027c97a731b66ffd5a864c9cb15df0270ba17e0, 14 entries CRC and 13 manifest hashes checked; detailed local PROOF.md SHA256 d0024a421e6a24bb99c94ad2ee898be74eec06189438462483d4427ba260ea28 (repo concise version differs); local Lean blob 9589decfddbb18d78d7718edffba86d1768a5f64. No old repo writes.
