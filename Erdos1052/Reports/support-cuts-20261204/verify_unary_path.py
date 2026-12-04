@@ -1,6 +1,5 @@
 """Integer verification for path carries and signed cumulative-cut encodings."""
 from collections import Counter
-from functools import cache
 from math import comb, prod
 from pathlib import Path
 import sys
@@ -57,7 +56,7 @@ def checked_binary(a, s):
         return ('cut',), (0,0,0)
     labels = Counter()
 
-    def visit(p, cumulative, last_record):
+    def visit(p, cumulative):
         labels[p] += 1
         f = product_check(p+1)
         w,h = f.get(5,0),f[2]
@@ -65,7 +64,7 @@ def checked_binary(a, s):
         mass = cumulative+w
         if mass >= s:
             return None,1,0,0,0
-        rows = [visit(q,mass,max(w,last_record)) for q in children]
+        rows = [visit(q,mass) for q in children]
         negative = sum(row[0] is None for row in rows) % 2
         code = (h,w,negative,tuple(row[0] for row in rows if row[0] is not None))
         return (code, max(1,sum(r[1] for r in rows)),
@@ -76,7 +75,7 @@ def checked_binary(a, s):
         h,w,minus,children=node
         return (-1)**minus*2**h*5**w*prod(map(value,children))-1
 
-    rows = [visit(p,b0,b0) for p in ordinary_factors(source)]
+    rows = [visit(p,b0) for p in ordinary_factors(source)]
     code = (b0,sum(r[0] is None for r in rows)%2,tuple(r[0] for r in rows if r[0] is not None))
     v = (-1)**code[1]*5**b0*prod(map(value,code[2]))
     assert (v - 2**a - 1) % 5**s == 0
