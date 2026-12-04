@@ -83,3 +83,4 @@ import ResearchVerification.Erdos1052.ProjectivePrimeUnitArithmetic
 import ResearchVerification.Friedland.ResidueMultiAnchorArithmetic
 import ResearchVerification.Friedland.RepeatedPoleArithmetic
 import ResearchVerification.Erdos1052.SignedTwoLayerArithmetic
+import ResearchVerification.Erdos1052.HankelRankArithmetic
