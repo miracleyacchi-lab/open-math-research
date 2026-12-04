@@ -16,7 +16,7 @@ theorem latticeLinearOrSquare (B M U V : ℝ) (hB : 0 < B)
     (h : B * B < 4 * M * U * B + 4 * M ^ 2 * V) :
     B < 8 * M * U ∨ B ^ 2 < 8 * M ^ 2 * V := by
   by_contra hn
-  push_neg at hn
+  push Not at hn
   have h₁ := mul_le_mul_of_nonneg_right hn.1 hB.le
   nlinarith [h₁, hn.2]
 
