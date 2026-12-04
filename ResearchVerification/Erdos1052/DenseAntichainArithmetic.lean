@@ -19,7 +19,8 @@ theorem denseAntichain_middle_capacity (m M c n q : ℝ)
     nlinarith only [mul_lt_mul_of_pos_right hlo hp]
   have heq : (q * M / n + 2) * (4 * c * n / (q * m) + 1) =
       4 * c * M / m + q * M / n + 8 * c * n / (q * m) + 2 := by
-    field_simp [ne_of_gt hn, ne_of_gt hq, ne_of_gt hm] <;> ring
+    field_simp [ne_of_gt hn, ne_of_gt hq, ne_of_gt hm]
+    ring
   rw [heq]
   calc
     4 * c * M / m + q * M / n + 8 * c * n / (q * m) + 2 <
