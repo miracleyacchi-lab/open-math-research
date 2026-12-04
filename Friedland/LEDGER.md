@@ -753,3 +753,9 @@ Final CI read-back: corrected run47055378595, job144077283957 completed SUCCESS.
 - **全軸・group size無界族**：任意m>=2,u>=2m+4,a=2m+3,b=(m+1)u-3,c=(m+2)(u-2),r=(m+1)c-1。次元恒等式(m+1)(h+c)-ab=3、1<=3c/(h+c)<2より期待r。1小group H(m)=m(m+1)+b-1、c-1大group H(m+1)=m(m+1)-2。大groupをcycleでm-1 rowsずつ処理、残2label。小groupをq=ceil(H(m)/2) receiversへ分割、2 shelvesでq squares fit、全rank。balanced single-receiver方式ではH(m)>max C、失敗する全族。文献/他手法との重複未調査。
 - GF1009/1013 exact: 150 pair (overlap21,strict12),177 arbitrary graph (non-surplus exact96,surplus strict gain23),12 actual global setups/70 filtration/12 full Gale/4 dense Jacobian,6 family setups/184 filtration/4 full Gale,600 arithmetic identities。15 min-group>=2 witness formats after20 explored、被覆率ではない。初回singleton empty-vstackを修正、epsilon1不足は2で再検証。ZIP FRIEDLAND_SOURCE_STAR_ROUTING_20261204.zip SHA256 4be6901294eb326f88ea9133a64bbb09c6bb42ad6a34790eeebfb3424b845f32、18 entries、CRC/manifest一致、全実行コード・生ログ収録。repoは完全な要約証明と監査、Lean source。local Leanなし。CI47243106247 preflight missing Erdos import（現在rootには存在）、ColorStarFiltration run47241426739 cancelled。今回CI別途確認まで未検証。公式提出未変更。
 - 残：非packingの全graph d_G、primary surplusを含む一般joint independence、任意row共有・大域割当、高次Schur、全幾何Lean。元予想未解決。
+
+## 2026-12-04 — 共有 Lean 検証の復旧（補助宣言）
+
+- `ColorStarFiltration.lean` の `colorStarPairInjective` は仮定のラムダ適用を `change` で展開してから書き換えるよう修正。`colorStarPartialRank` の `omega` に必要な二つの仮定は保持し、未使用名警告のみ解消した。
+- [Lean verification #50](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47251878172) は `81bddb012392c29474dda03d218eabc48e1465ff` で成功。共有ルートのビルド、`leanchecker ResearchVerification`、公理監査（582 宣言、`propext`, `Classical.choice`, `Quot.sound` の範囲内）を実行ログで確認。対象には `ColorStarFiltration`、`SourceStarRouting`、Erdős 側の `AggregateAffineArithmetic`、`PolynomialTopPacketArithmetic` を含む。
+- 対象は共有ルートに含まれる Lean 補助宣言であり、幾何学的主張全体、元の予想、または Left to Solve の公式受理を意味しない。
