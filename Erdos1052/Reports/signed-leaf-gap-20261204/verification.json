@@ -1,0 +1,40 @@
+{
+  "exact_checks": {
+    "upper": 61495,
+    "early_lower": 60760,
+    "odd_boundary_lower": 30625,
+    "factor": 166
+  },
+  "denominator_controls": [
+    {
+      "h": 61,
+      "d": 121,
+      "first_found_composite": [
+        1,
+        37
+      ],
+      "mersenne_exponents": [
+        89,
+        107
+      ],
+      "not_excluded": [],
+      "prior_first_five_already_excluded": true
+    },
+    {
+      "h": 2281,
+      "d": 4561,
+      "first_found_composite": [
+        1,
+        131
+      ],
+      "mersenne_exponents": [
+        3217,
+        4253,
+        4423
+      ],
+      "not_excluded": [],
+      "prior_first_five_already_excluded": true
+    }
+  ],
+  "scope": "Finite regression and negative denominator certificates only; no actual H2 solutions or universal exponent cap."
+}
