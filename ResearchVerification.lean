@@ -69,3 +69,4 @@ import ResearchVerification.Friedland.ExtraArmKernel
 import ResearchVerification.Erdos1052.DyadicPaddingArithmetic
 import ResearchVerification.Friedland.ExtraArmPencil
 import ResearchVerification.Erdos1052.ProtectedThreeCutArithmetic
+import ResearchVerification.Erdos1052.UnsignedPacketCoverArithmetic
