@@ -78,3 +78,4 @@ import ResearchVerification.Erdos1052.CorrelatedRayArithmetic
 import ResearchVerification.Friedland.VariableCellArithmetic
 import ResearchVerification.Erdos1052.EffectiveSignedCurveArithmetic
 import ResearchVerification.Friedland.RectangularPoleArithmetic
+import ResearchVerification.Friedland.MixedGraphCompletionArithmetic
