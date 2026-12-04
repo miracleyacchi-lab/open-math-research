@@ -53,3 +53,4 @@ import ResearchVerification.Friedland.PairedCrossRouting
 import ResearchVerification.Friedland.UnequalCrossRouting
 import ResearchVerification.Erdos1052.ModularWordCompressionArithmetic
 import ResearchVerification.Friedland.ProjectedCommonRow
+import ResearchVerification.Erdos1052.FractionalLaurentArithmetic
