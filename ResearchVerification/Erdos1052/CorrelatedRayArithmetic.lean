@@ -39,9 +39,9 @@ theorem correlatedRaySignedConic (u d B y eps : ℚ)
 
 /-- The leading and first-order coefficients of two signed roots cannot both match. -/
 theorem correlatedRaySignedCoefficients (b c E : ℚ)
-    (hb : 0 < b) (hc : 0 < c) (hs : E = b + c) (hp : E^2 = 2 * b * c) : False := by
+    (hb : 0 < b) (_hc : 0 < c) (hs : E = b + c) (hp : E^2 = 2 * b * c) : False := by
   rw [hs] at hp
-  nlinarith [mul_pos hb hb, mul_pos hc hc]
+  nlinarith [mul_pos hb hb, mul_pos _hc _hc]
 
 end ResearchVerification
 

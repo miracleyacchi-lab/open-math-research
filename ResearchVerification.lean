@@ -76,3 +76,4 @@ import ResearchVerification.Friedland.TangentQuotientArithmetic
 import ResearchVerification.Friedland.RotatingCellArithmetic
 import ResearchVerification.Erdos1052.CorrelatedRayArithmetic
 import ResearchVerification.Friedland.VariableCellArithmetic
+import ResearchVerification.Erdos1052.EffectiveSignedCurveArithmetic
