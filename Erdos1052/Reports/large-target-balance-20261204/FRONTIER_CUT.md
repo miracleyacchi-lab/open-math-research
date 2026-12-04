@@ -1,6 +1,6 @@
 # A parent-only upper bound for the total mass above the same threshold
 
-Write \(t_p=v_p(N)\) for an exact unitary perfect integer, let \(Q\ge2\) be real, and let \(I_Q=\prod_{q\mid N,\ q>Q}q^{t_q}\). For a set \(A\) of primary source bases define \(R_p(Q)=\prod_{q>Q}q^{v_q(p^{t_p}+1)}\), \(L_p(Q)=(p^{t_p}+1)/R_p(Q)\). Then for any partition of all sources into \(A,B\) the exact cut is
+Write \(t_p=v_p(N)\) for an exact unitary perfect integer, let \(Q\ge2\) be real, and let \(I_Q=\prod_{q\mid N,\ q>Q}q^{t_q}\). For any row base \(p\) define \(R_p(Q)=\prod_{q>Q}q^{v_q(p^{t_p}+1)}\), \(L_p(Q)=(p^{t_p}+1)/R_p(Q)\). Then for any partition of all row bases into \(A,B\) the exact cut is
 \[
  I_Q\prod_{p\in A}L_p(Q)=
  \prod_{p\in A}(p^{t_p}+1)\prod_{p\in B}R_p(Q).

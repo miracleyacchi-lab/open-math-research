@@ -2,7 +2,7 @@
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
-from math import prod
+from math import gcd, prod
 from pathlib import Path
 import sys
 
@@ -95,7 +95,25 @@ def verify(n):
             assert u < 3*d+sum(w for w in ws if w < u)
         assert 1 <= d and t[b] < 3*d*b**d
         deficits.append((b, t[b], exits[b], d, len(observed)))
-    return walks, deficits
+    clusters = 0
+    for selection in subsets(set(t) - {2}):
+        if not selection:
+            continue
+        U = set(selection)
+        E = prod(q**e for p in t if p not in U for q,e in rows[p].items() if q in U)
+        O = prod(q**e for p in U for q,e in rows[p].items() if q not in U)
+        powers = sorted(p**t[p] for p in U)
+        blocks = len(U)
+        assert gcd(E,O) == 1 and 2**blocks <= O < 2*E and E < O
+        assert Fraction(O,E) == prod(Fraction(x+1,x) for x in powers)
+        D = E
+        for j, x in enumerate(powers):
+            assert x <= 2*(blocks-j)*D
+            assert x <= (3*blocks*E)**(2**j)
+            D *= x+1
+        assert prod(powers) <= (3*blocks*E)**(2**blocks-1)
+        clusters += 1
+    return walks, deficits, clusters
 
 
 if __name__ == "__main__":

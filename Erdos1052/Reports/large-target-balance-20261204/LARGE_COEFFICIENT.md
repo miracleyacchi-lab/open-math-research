@@ -4,7 +4,7 @@ Let \(S\) be a fixed finite set of primes containing 2 and 5. For a nonzero inte
 \[
                        u_1+\cdots+u_n=0
 \]
-with precisely two odd summands \(u_i,u_j\). Put \(e=|v_5(u_i)-v_5(u_j)|\). For every \(\epsilon>0\), uniformly for all such equations of at most \(n\) terms and sufficiently large \(e=e(n,S,\epsilon)\) in the sense \(e\ge e_0(n,S,\epsilon)\), one must have
+with precisely two odd summands \(u_i,u_j\). Put \(e=|v_5(u_i)-v_5(u_j)|\). For every \(\epsilon>0\), uniformly for all such equations of at most \(n\) terms and all \(e\ge e_0(n,S,\epsilon)\), one must have
 \[
                  \prod_i u_i^{[S]}\ \ge\ 5^{(1-\epsilon)e}.                 \tag{1}
 \]
@@ -34,3 +34,30 @@ Every term of \(2F\) is even. Coefficients \(\pm1\) and copies of powers of 2 an
 \]
 For primes outside \(S\), \(z_i^{[S]}=z_i\); for primes in \(S\) the term disappears. This conclusion allows both arbitrary top heights and arbitrary complexity inside the marked subtrees. For a compressed calculation with denominators independent of the marked inputs it remains valid whenever their signed expansion has exactly one odd term and all its factors are \(S\)-units (check before grouping coalescing terms): multiply through by that denominator, whose unique odd term is \(d\), and apply (1) to the endpoints \(-d,-5^e d\). Count \(d_i\) in the resulting expansion. There is no requirement to match the marked subtrees to binary source roots. For fixed overhead, (2) forces at least one *exponentially large* missing tag or growing expression length. It is compatible with the previously proved bounds and does not prove boundedness of \(e\) on arbitrary forests. See [the bounded-expression theorem](PRODUCT_TAGS.md).
 
+## Unconditional frontier inequality for H2, even with arbitrarily large fan-out
+
+Start with the actual five-source forest of any H2 solution. Expand **any at most \(k\) ordinary vertices**, in parent-before-child order, without a bound on the number of roots, children, or the sizes of the rest of their subtrees. The frontier is the set of roots and children that have been exposed but not yet expanded. Let \(Z\) be the product of their prime labels (empty product one). Joining an arbitrary number of as-yet-unexpanded siblings costs one product and introduces no extra addition. Replacing any visible label \(v\) by \(2^h5^w\prod z_i-1\) at most doubles the number of expanded monomials. Each frontier label has exponent zero or one in every monomial, since the actual forest has unique ordinary supply. Thus
+\[
+                \prod_j u_j^{[\{2,5\}]}\ \mid\ Z^{2^k},
+      \qquad n\le 2^k+2 .
+\]
+This is independent of the choice of expanded vertices. Formula (1) proves that for fixed \(k,\epsilon>0\), uniformly in **all** H2 solutions of sufficiently large \(e\),
+\[
+                 \log Z\ \ge\ (1-\epsilon)\,2^{-k}e\log5.                 \tag{3}
+\]
+For the binary forest whenever \(5\mid 2^a+1\), use \(5^{v_5(2^a+1)}\prod z_i=2^a+1\) and interchange the separating prime and the prime of the valuation gap. The bound is \(\log Z\ge(1-\epsilon)2^{-k}a\log2\). The latter applies to both exceptional classes for *every* candidate, with no symmetry of the two source trees, including candidates with bounded \(e\). For variable \(k\) there is no assertion that the ineffective threshold is uniform in \(k\).
+
+These bounds also measure the budget consumed by the expanded rows. If \(C\) is the actual distinguished source factor (2 or a power of 5), if \(x\) is the source power (\(5^e\) or \(2^a\)), and if \(V\) is the expanded set, exact telescoping gives
+\[
+       C Z\,\prod_{p\in V}2^{h_p}5^{w_p}
+          =(x+1)\prod_{p\in V}(1+1/p).
+\]
+The last product is less than 2 by perfection. Hence the combined log charge of the inspected rows plus \(\log C\) is at most
+\((1-(1-\epsilon)2^{-k})\log x+O(1)\). Branch counts and cofactors are unrestricted.
+
+For a *single* expanded root with the product \(D\) of its ordinary children and the product \(B\) of the other roots, the two ordinary monomials give the sharper estimate
+\(\log D+2\log B\ge (1-\epsilon)\log x\). This comes from the rough product \(D B^2\); no matter how large the dyadic and five-adic multipliers of this root are, a small complementary root product forces large children. The inequality allows one enormous child, so iterating (3) with \(k\) fixed does not bound \(a\). [Finite and structural controls](verify_rough_frontiers.py).
+
+
+
+**Moving common divisor variant.** The matroid argument only needs that a zero subsum cannot contain just one of the two distinguished terms. This holds if some integer d>1 divides every other term and divides neither distinguished term. This divisor and all its prime factors may vary between instances, and it need not be supported on S. The valuation gap is still measured at a fixed prime of S. The proof and bound are unchanged.
