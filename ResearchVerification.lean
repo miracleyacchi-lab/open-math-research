@@ -61,3 +61,4 @@ import ResearchVerification.Friedland.TensorGraphDual
 import ResearchVerification.Erdos1052.PhaseBasisArithmetic
 import ResearchVerification.Erdos1052.DenseAntichainArithmetic
 import ResearchVerification.Friedland.MixedWeightRouting
+import ResearchVerification.Erdos1052.DyadicRootProductArithmetic
