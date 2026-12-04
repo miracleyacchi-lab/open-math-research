@@ -39,3 +39,4 @@ import ResearchVerification.Erdos1052.AggregateAffineArithmetic
 import ResearchVerification.Friedland.ColorStarFiltration
 import ResearchVerification.Erdos1052.PolynomialTopPacketArithmetic
 import ResearchVerification.Friedland.SourceStarRouting
+import ResearchVerification.Erdos1052.SimultaneousCompressionArithmetic
