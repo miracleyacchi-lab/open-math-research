@@ -51,3 +51,4 @@ import ResearchVerification.Friedland.GeneralGroupRouting
 import ResearchVerification.Erdos1052.LeafBudgetRootMassArithmetic
 import ResearchVerification.Friedland.PairedCrossRouting
 import ResearchVerification.Friedland.UnequalCrossRouting
+import ResearchVerification.Erdos1052.ModularWordCompressionArithmetic
