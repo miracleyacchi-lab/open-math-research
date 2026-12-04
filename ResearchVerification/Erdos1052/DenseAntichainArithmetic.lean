@@ -21,7 +21,11 @@ theorem denseAntichain_middle_capacity (m M c n q : ℝ)
       4 * c * M / m + q * M / n + 8 * c * n / (q * m) + 2 := by
     field_simp [ne_of_gt hn, ne_of_gt hq, ne_of_gt hm] <;> ring
   rw [heq]
-  linarith only [h₁, h₂]
+  calc
+    4 * c * M / m + q * M / n + 8 * c * n / (q * m) + 2 <
+        4 * c * M / m + c * M / m + 16 * c * M / m + 2 :=
+      add_lt_add_right (add_lt_add (add_lt_add_left h₁ _) h₂) 2
+    _ = 21 * c * M / m + 2 := by ring
 
 /-- The capacity inequality contradicts the dense-antichain threshold. -/
 theorem denseAntichain_middle_impossible (m M c n q : ℝ)
