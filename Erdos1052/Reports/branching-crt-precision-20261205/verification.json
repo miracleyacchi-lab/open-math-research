@@ -1,0 +1,101 @@
+{
+  "counts": {
+    "all_residue_checks": 161647,
+    "branching_trees": 79,
+    "exact_resultants": 143,
+    "local_trees": 161,
+    "offset_residue_checks": 805,
+    "precision_2": 203,
+    "precision_3": 203,
+    "precision_4": 203,
+    "source_profiles": 203,
+    "source_square_skips": 0,
+    "strict_cost_improvements": 46
+  },
+  "examples": [
+    {
+      "branch_cost": 7,
+      "p": 83,
+      "path_cost": 12,
+      "tree": "(83, 4, ((3, 4, ()), (7, 8, ())))",
+      "vertices": 3
+    },
+    {
+      "branch_cost": 10,
+      "p": 167,
+      "path_cost": 24,
+      "tree": "(167, 8, ((3, 4, ()), (7, 8, ())))",
+      "vertices": 3
+    },
+    {
+      "branch_cost": 7,
+      "p": 307,
+      "path_cost": 28,
+      "tree": "(307, 4, ((7, 8, ()), (11, 4, ((3, 4, ()),))))",
+      "vertices": 4
+    },
+    {
+      "branch_cost": 11,
+      "p": 311,
+      "path_cost": 24,
+      "tree": "(311, 8, ((3, 4, ()), (13, 2, ((7, 8, ()),))))",
+      "vertices": 4
+    },
+    {
+      "branch_cost": 7,
+      "p": 331,
+      "path_cost": 12,
+      "tree": "(331, 4, ((83, 4, ((3, 4, ()), (7, 8, ()))),))",
+      "vertices": 4
+    },
+    {
+      "branch_cost": 13,
+      "p": 389,
+      "path_cost": 30,
+      "tree": "(389, 10, ((3, 4, ()), (13, 2, ((7, 8, ()),))))",
+      "vertices": 4
+    },
+    {
+      "branch_cost": 22,
+      "p": 419,
+      "path_cost": 60,
+      "tree": "(419, 20, ((3, 4, ()), (7, 8, ())))",
+      "vertices": 3
+    },
+    {
+      "branch_cost": 19,
+      "p": 569,
+      "path_cost": 30,
+      "tree": "(569, 10, ((3, 4, ()), (19, 20, ())))",
+      "vertices": 3
+    },
+    {
+      "branch_cost": 8,
+      "p": 571,
+      "path_cost": 44,
+      "tree": "(571, 4, ((11, 4, ((3, 4, ()),)), (13, 2, ((7, 8, ()),))))",
+      "vertices": 5
+    },
+    {
+      "branch_cost": 7,
+      "p": 601,
+      "path_cost": 14,
+      "tree": "(601, 2, ((7, 8, ()), (43, 4, ((11, 4, ((3, 4, ()),)),))))",
+      "vertices": 5
+    },
+    {
+      "branch_cost": 7,
+      "p": 613,
+      "path_cost": 28,
+      "tree": "(613, 2, ((307, 4, ((7, 8, ()), (11, 4, ((3, 4, ()),)))),))",
+      "vertices": 5
+    },
+    {
+      "branch_cost": 9,
+      "p": 643,
+      "path_cost": 28,
+      "tree": "(643, 4, ((7, 8, ()), (23, 8, ((3, 4, ()),))))",
+      "vertices": 4
+    }
+  ]
+}
