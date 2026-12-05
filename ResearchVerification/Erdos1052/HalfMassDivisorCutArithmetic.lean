@@ -5,7 +5,7 @@ namespace ResearchVerification
 /-- Elementary interval used in the two-factor localization. -/
 theorem halfMass_interval (z x f : ℚ)
     (hz : 0 < z) (hz' : z ≤ 1/16)
-    (hx : 0 ≤ x) (hx' : x ≤ z/4)
+    (_hx : 0 ≤ x) (hx' : x ≤ z/4)
     (hf : 1 ≤ f) (hf' : f ≤ 1+z/3) :
     (1+x)*f < 1+z := by
   have h₁ : (1+x)*f ≤ (1+z/4)*(1+z/3) := by
