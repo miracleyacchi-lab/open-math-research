@@ -32,7 +32,7 @@ def rank(A,p):
         if not len(nz):continue
         i=r+int(nz[0]);A[[r,i]]=A[[i,r]]
         A[r,j:]=A[r,j:]*pow(int(A[r,j]),-1,p)%p
-        A[r+1:,j:]=(A[r+1:,j:]-A[r+1:,j:j+1]*A[r:r+1,j:])%p;r+=1
+        A[r+1:,j:]=(A[r+1:,j:]-A[r+1:,j:j+1]*A[r,j:])%p;r+=1
     return r
 
 def field(k,base):
