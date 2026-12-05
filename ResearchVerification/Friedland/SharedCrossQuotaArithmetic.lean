@@ -21,7 +21,7 @@ theorem sharedCross_bandOne (h u eta : ℕ) (he : 1 ≤ eta) :
   have hb : h * (2 * eta - 1) + h = 2 * h * eta := by
     calc
       h * (2 * eta - 1) + h = h * ((2 * eta - 1) + 1) := by ring
-      _ = h * (2 * eta) := by congr 1 <;> omega
+      _ = h * (2 * eta) := by congr 1; omega
       _ = 2 * h * eta := by ring
   rw [hl, hr, hb]
   omega
