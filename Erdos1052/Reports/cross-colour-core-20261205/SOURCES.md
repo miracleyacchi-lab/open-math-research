@@ -1,0 +1,3 @@
+Analytic input: Bugeaud–Mignotte–Siksek, Theorem 2, printed p.52, https://doi.org/10.1112/S0010437X05001739; original Matveev theorem https://doi.org/10.1070/IM2000v064n06ABEH000314. The weighted-B formulation and constants were checked against the PDF page image.
+
+The elementary order-chain proof for 2^x=5^y+3 uses the small-prime chain published by JXCantab (13 Sep 2025, edited 19 Sep 2025) in https://math.stackexchange.com/questions/3493828/solve-diophantine-equation-2x-5y3-for-non-negative-integers-x-y/3494267 . We adapted it to the cross-colour support equality and independently certified the prime and order facts using exact integer calculations. The exponential-equation result itself is not a novelty claim.
