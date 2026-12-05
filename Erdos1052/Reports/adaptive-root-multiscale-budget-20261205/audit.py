@@ -138,7 +138,8 @@ for m,R in sorted(seen_groups):
     assert (6*c*R)**(k+1)>n*int(sp.totient(R))**(k+1)
     for T in range(1,n+1):
         kT=max(len({x[2] for x in flatten(t) if x[2]>=T}) for t in trees)
-        assert (6*c*R)**(kT+1)*T>n*int(sp.totient(R))**(kT+1)
+        assert ((3*H+1)*R)**(kT+1)*T>n*int(sp.totient(R))**(kT+1)
+        assert (4*c*R)**(kT+1)*T>n*int(sp.totient(R))**(kT+1)
         counts['local_threshold_checks']+=1
     fixtures.append({'m':m,'R':R,'n':n,'c':c,'k':k,'roots':[t[0] for t in trees]})
     for t in trees:
