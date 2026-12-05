@@ -110,3 +110,4 @@ import ResearchVerification.Erdos1052.OpposedFrontierArithmetic
 import ResearchVerification.Friedland.PacketPrefixArithmetic
 import ResearchVerification.Friedland.CoefficientPacketArithmetic
 import ResearchVerification.Erdos1052.HalfMassDivisorCutArithmetic
+import ResearchVerification.Friedland.SourceOverlapArithmetic
