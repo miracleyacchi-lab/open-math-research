@@ -125,3 +125,4 @@ import ResearchVerification.Erdos1052.SignedDigitRigidityArithmetic
 import ResearchVerification.Friedland.FourierMaskArithmetic
 import ResearchVerification.Erdos1052.CarryWidthArithmetic
 import ResearchVerification.Erdos1052.CrossColourCoreArithmetic
+import ResearchVerification.Friedland.PrefixCongruenceArithmetic
