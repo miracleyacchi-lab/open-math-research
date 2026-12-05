@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "scope": "local source quotient forests n<=30 and <=13 vertices, not H2 solutions; finite arithmetic controls",
+  "counts": {
+    "base_2_forests": 59,
+    "base_5_forests": 84,
+    "convexity_grid_checks": 16128,
+    "exception_pair_checks": 4,
+    "exceptional_cuts": 7,
+    "exceptional_saturation_checks": 20,
+    "explicit_bound_checks": 2002,
+    "independent_parity_rounding_checks": 37440,
+    "local_forests": 143,
+    "nontrivial_exceptional_cuts": 3,
+    "positive_charge_cuts": 514,
+    "quotient_gcd_checks": 1440,
+    "quotient_inputs": 72,
+    "regular_cuts": 507,
+    "regular_one_path_checks": 602,
+    "saturation_thresholds": 2467
+  },
+  "exception_examples": [
+    {
+      "m": 1,
+      "q": 3,
+      "roots": [
+        3
+      ],
+      "A": [
+        3
+      ],
+      "H": 2,
+      "r": 1,
+      "z": 1
+    },
+    {
+      "m": 1,
+      "q": 5,
+      "roots": [
+        11
+      ],
+      "A": [
+        11
+      ],
+      "H": 2,
+      "r": 3,
+      "z": 3
+    },
+    {
+      "m": 1,
+      "q": 5,
+      "roots": [
+        11
+      ],
+      "A": [
+        3,
+        11
+      ],
+      "H": 4,
+      "r": 1,
+      "z": 1
+    },
+    {
+      "m": 2,
+      "q": 3,
+      "roots": [
+        13
+      ],
+      "A": [
+        7,
+        13
+      ],
+      "H": 4,
+      "r": 1,
+      "z": 1
+    },
+    {
+      "m": 1,
+      "q": 7,
+      "roots": [
+        43
+      ],
+      "A": [
+        43
+      ],
+      "H": 2,
+      "r": 5,
+      "z": 11
+    },
+    {
+      "m": 1,
+      "q": 7,
+      "roots": [
+        43
+      ],
+      "A": [
+        11,
+        43
+      ],
+      "H": 4,
+      "r": 3,
+      "z": 3
+    },
+    {
+      "m": 1,
+      "q": 7,
+      "roots": [
+        43
+      ],
+      "A": [
+        3,
+        11,
+        43
+      ],
+      "H": 6,
+      "r": 1,
+      "z": 1
+    }
+  ]
+}
