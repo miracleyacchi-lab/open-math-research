@@ -139,3 +139,4 @@ import ResearchVerification.Friedland.MixedSliceDegreeArithmetic
 import ResearchVerification.Erdos1052.NestedRayMonomialArithmetic
 import ResearchVerification.Friedland.MixedLatticeBudgetArithmetic
 import ResearchVerification.Erdos1052.NestedPacketGapArithmetic
+import ResearchVerification.Friedland.SmallSupportBalanceArithmetic
