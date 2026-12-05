@@ -94,3 +94,4 @@ import ResearchVerification.Friedland.CrossGaleArithmetic
 import ResearchVerification.Erdos1052.ExactIntegerPaddingArithmetic
 import ResearchVerification.Friedland.AnchorPairArithmetic
 import ResearchVerification.Erdos1052.CloseInclusionArithmetic
+import ResearchVerification.Erdos1052.ChargedOrderQuadraticArithmetic
