@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "counts": {
+    "primeTests": 3498,
+    "localTrees": 311,
+    "forestPairs": 2801,
+    "pathProductIdentities": 5602,
+    "pairedPaths": 802,
+    "unpairedPaths": 6232,
+    "wideGap": 542,
+    "threeGap": 187,
+    "nearParents": 73,
+    "pureFirstPairs": 214,
+    "oppositeLabelChecks": 6961,
+    "localBinarySources": 5,
+    "rejectedSources": 32,
+    "sameTransferSourcePairs": 1,
+    "incomparableSourcePairs": 0,
+    "pureDifferenceSourcePairs": 0,
+    "exactCancellationChecks": 0,
+    "constructedCancellationProfiles": 11990,
+    "cofactorThresholds": 11990,
+    "sourceMinChecks": 0,
+    "tailChecks": 14
+  },
+  "hosts": [
+    {
+      "a": 2,
+      "X": 1,
+      "roots": []
+    },
+    {
+      "a": 6,
+      "X": 1,
+      "roots": [
+        "13"
+      ]
+    },
+    {
+      "a": 10,
+      "X": 2,
+      "roots": [
+        "41"
+      ]
+    },
+    {
+      "a": 18,
+      "X": 3,
+      "roots": [
+        "13",
+        "37",
+        "109"
+      ]
+    },
+    {
+      "a": 22,
+      "X": 4,
+      "roots": [
+        "397",
+        "2113"
+      ]
+    }
+  ],
+  "sourcePairs": [],
+  "table": [
+    {
+      "p": "3",
+      "twoSidedMinCutoff": "2048",
+      "opposedPureCutoff": "65536"
+    },
+    {
+      "p": "7",
+      "twoSidedMinCutoff": "8192",
+      "opposedPureCutoff": "262144"
+    },
+    {
+      "p": "31",
+      "twoSidedMinCutoff": "32768",
+      "opposedPureCutoff": "1048576"
+    },
+    {
+      "p": "127",
+      "twoSidedMinCutoff": "262144",
+      "opposedPureCutoff": "8388608"
+    },
+    {
+      "p": "1021",
+      "twoSidedMinCutoff": "2097152",
+      "opposedPureCutoff": "67108864"
+    },
+    {
+      "p": "10007",
+      "twoSidedMinCutoff": "33554432",
+      "opposedPureCutoff": "1073741824"
+    },
+    {
+      "p": "1000003",
+      "twoSidedMinCutoff": "4294967296",
+      "opposedPureCutoff": "137438953472"
+    }
+  ],
+  "scope": "Exact rational finite regressions on genuine local prime forests, binary-source closures, and abstract cancellation arithmetic. Local binary closures are not asserted to satisfy full E or original H2. Universal theorems have separate proofs."
+}
