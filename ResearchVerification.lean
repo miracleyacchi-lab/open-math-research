@@ -100,3 +100,4 @@ import ResearchVerification.Erdos1052.DivisibilityTransferArithmetic
 import ResearchVerification.Erdos1052.LowTransferConeArithmetic
 import ResearchVerification.Friedland.UnequalCrossArithmetic
 import ResearchVerification.Erdos1052.LeafPacketAttributionArithmetic
+import ResearchVerification.Erdos1052.TwoPathWitnessArithmetic
