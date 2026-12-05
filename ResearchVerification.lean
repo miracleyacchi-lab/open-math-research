@@ -113,3 +113,4 @@ import ResearchVerification.Erdos1052.HalfMassDivisorCutArithmetic
 import ResearchVerification.Friedland.SourceOverlapArithmetic
 import ResearchVerification.Erdos1052.MissingPrimePackingArithmetic
 import ResearchVerification.Erdos1052.AdaptiveModulusArithmetic
+import ResearchVerification.Friedland.DoubleOverlapArithmetic
