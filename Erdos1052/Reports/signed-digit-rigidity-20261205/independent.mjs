@@ -24,8 +24,7 @@ cnt=0;for(let k=1;k<10;k++)for(let n=0n;n<2n**BigInt(k);n++)for(let i=0;i<k;i++)
 cnt=0;let run=0;
 for(let D=3n;D<130n;D+=2n){let B=D.toString(2).length-1;let rem=1n,prev=-1n,len=0;
   for(let n=1;n<=128;n++){rem*=2n;let digit=rem/D;rem%=D;len=digit===prev?len+1:1;prev=digit;if(len>B)throw Error('run');run++;
-    const a=2n**BigInt(n)+1n;if(a%D===0n){if(n>B*(2*w(a/D,2n)+3))throw Error('general divisor');cnt++;}
-  }
+    const a=2n**BigInt(n)+1n;if(a%D===0n){if(n>B*(2*w(a/D,2n)+3))throw Error('general divisor');cnt++;}}
 }out.rational_digit_runs=run;out.rational_divisors=cnt;
 // Signed dyadic-floor term count. No floating point; use an explicit denominator.
 let s=1234567n;function rnd(n){s=(1103515245n*s+12345n)%2147483648n;return Number(s%BigInt(n));}
