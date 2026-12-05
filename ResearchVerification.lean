@@ -96,3 +96,4 @@ import ResearchVerification.Friedland.AnchorPairArithmetic
 import ResearchVerification.Erdos1052.CloseInclusionArithmetic
 import ResearchVerification.Erdos1052.ChargedOrderQuadraticArithmetic
 import ResearchVerification.Friedland.SharedCrossQuotaArithmetic
+import ResearchVerification.Erdos1052.DivisibilityTransferArithmetic

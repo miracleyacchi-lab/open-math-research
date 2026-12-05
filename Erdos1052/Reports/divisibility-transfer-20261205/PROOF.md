@@ -1,0 +1,47 @@
+# Fixed-transfer odd-multiple chain termination and charged-packet potential (2026-12-05 JST)
+
+M: elementary mathematical proof; C: exact regression; P: arithmetic Lean candidates, not yet compiled; O: H2 open. Starting ledger 6371847be509920d94c745f37946e8b7ed7b4226, original H2 saved blob b4cacd7f1dd8fc29de375938c713eb77fdb3a623, source pointer 2af18641bc79b67323f67bc34727402349b5560e, verification bcec3ec0a1c0ed584594f683baf2ca583a594cfb, workflow 31654a76c02d8d9d5108cc31f32268eb530e61c2 checked. Prior [unsigned-packet-cover](../unsigned-packet-cover-20261204/PROOF.md) 47fea98078bfa3ef1c892f481de3eb9278b06d9c and [support-antichain](../support-antichain-20261204/PROOF.md) 8e9af005b6cfb4d0af46c1373075769100280f10 read, compared close-inclusion, exact-integer-padding, transfer-spacing and related charged-core/charged-order results. Inherited odd-e signed monotonicity, unsigned-packet estimates and tripling obstruction are not new. Not an archive-wide reproof or literature-priority claim.
+
+## Exact setting
+
+E(a,e,P): a,e>=1, distinct primes P outside 2,5, and
+(2^a+1)(5^e+1) prod_P(p+1)=2^(a+1)5^e prod_P p.
+Ordinary valuation one gives disjoint complete source forests D2,D5; children strictly descend. Let h_p=v2(p+1), w_p=v5(p+1), F(S)=prod_S(1+1/p), c=v5(2^a+1), X=c+sum_D2 w, Y=sum_D5 h. Exact identities: (1+2^-a)F(D2)=5^X/2^Y=T_X in (1,2), (1+5^-e)F(D5)=2/T_X, Y=floor(log2 5^X), a=Y+sum_D2 h, e=X+sum_D5 w. In particular 1<=X<=e. Actual H2 further requires e>=41, 8∤e and displayed filters. Compare any two actual E balances with a'=ra, odd r>=3. This is not arbitrary divisibility with an even quotient.
+
+Since 2^a+1 divides 2^a'+1, every old ordinary source root stays a source root, its complete ordinary descendant tree is intrinsic, and unique supply gives disjoint complete new forest B=D2' minus D2 rooted in ordinary factors of the source quotient. c'≥c, X'-X=c'-c+sum_B w≥0. Equal transfer forces every new w=0 and c'=c, with
+F(B)=(1+2^-a)/(1+2^-a')<1+2^-a, sum_B h=a'-a, every new p>2^a.
+For pure forests every leaf is a Mersenne prime 2^h-1 with prime exponent h. Partition upward paths by one selected child per internal vertex; each path starts at a distinct leaf. A path starting at q has F≤(q+1)/(q-1) by induction using next p≥2q-1 and (1+1/q)(p+1)/(p-1)≤(q+1)/(q-1). Thus F≤1/(1-sum_leaves 2^(1-h)) whenever sum<1.
+
+## M1. All e parities, odd a or a=2 mod4
+
+Equal transfer and odd a≥3 impossible: put x=2^-a. New leaf exponents are distinct odd primes h>a, so sum≤2x/3. But F(B)=(1+x)/(1+x^r)≥1/(1-x+x²)>1/(1-2x/3). Contradiction.
+
+For a=2s, s odd≥3, t=rs, A_s^eps=2^s+eps 2^((s+1)/2)+1. The two factors are odd coprime. For r=1,3,5,7 mod8, A_s^eps divides A_t^eta with eta=eps,-eps,-eps,eps respectively: modulo A_s^eps use U=2^s,V=2^((s+1)/2), U²=-1,U+1=-eps V and substitute U^r+eta V U^((r-1)/2)+1. Quotient integers Q_eps are disjoint factors of the new source quotient; at equal transfer their complete ordinary forests B_eps pure. Put x=2^(-(s-1)/2),y=2^(-(t-1)/2), 0<y<x≤1/2,y≤x³≤1/8, f_eps(z)=1+eps z+z²/2. Normalized quotient R_eps=Q_eps/2^(t-s)=f_eta(y)/f_eps(x). R_->1 from (x-y)(2-x-y)>0; R_+>1/2 since numerator≥7/8 and denominator≤13/8. Pure cancellation gives U_eps=R_eps F(B_eps) integral dyadic power, so U_-≥2,U_+≥1 but U_-U_+=1. Contradiction. This extends earlier odd-e result to either e parity. a=2 boundary deliberately not excluded (known e=1 true E at a=2,6 have X=1).
+
+## Inherited high-dyadic packet criterion, with assumptions explicit
+
+Let k=v2(a)=v2(a')≥3, b=2^k, u=a/b,u'=a'/b. Ordinary factors Q_d=Phi_(2d)(2^b), d|u', squarefree and disjoint by true ordinary supply (5∤source), determine mutually disjoint complete forests S_d. Their charge W_d=sum_S_d w, H_d=sum_S_d h, Q_d F(S_d)=2^H_d5^W_d. For d|u the packet forest is unchanged, so X'-X=sum_(d|u',d∤u)W_d. Write R=rad(d), m=bd/R≥8, x=2^-m, D=b phi(d), eps=mu(R). Exact Mobius f=Q_d/2^D=(1+x)^eps prod_(j|R,j>1)(1+x^j)^mu(R/j). Tail between 1-S and 1/(1-S), S=x³/(1-x²), from elementary product bounds. eps=+1 implies 1<f<320/313; eps=-1 gives 1-x<f<1-x+2x²<1 (S<x²,2S<x²,1/(1-S)≤1+2S). All f>1/2. If 8∤e', the intrinsic five-base forests for 5^1+1,5²+1,5⁴+1 are respectively {3},{13,7},{313,157,79}, abundance 4/3,16/13,320/313; thus F(D2')<313/160. Alternatively for a new packet at equal transfer F(S_d)≤F(B)<257/256<313/160, no restriction on e'. Consequently W_d=0 implies fF(S_d) in (1/2,2), a dyadic power, necessarily 1. Thus eps=+1 (even radical size) always charges.
+
+For eps=-1 and pure, F=1/f<1/(1-x) implies all Mersenne leaf exponents h>m. No leaf3 and no label 2mod3 (it would supply3), so all h_p odd by row congruence mod3. If the even-m leaf exponent m+1 is absent, other distinct odd h≥m+3 give sum≤x/3 and F≤1/(1-x/3)<1/f. Hence ell=2^(m+1)-1 prime. If no first parent or effective multiplier not2, it is ≥8 (odd h_p≥3 or ordinary sibling≥7). Main path F≤(ell+1)/ell *8ell/(8ell-2)=1/(1-5x/8), other leaves contribute ≤1/(1-x/3). Their product is strictly less than 1/(1-x+2x²) by x(1-43x)/24>0. Contradiction. Thus actual first parent 2^(m+2)-3 prime. The pure packet is impossible at m=2 mod3 or 4 mod5 (leaf exponent composite), or 6 mod10 (parent divisible11). Every squarefree packet has m=b, forbidden because k odd gives b=2 mod3, k even b=±1 mod5 (even b=1mod5 implies6mod10). These are prior packet lemmas rederived, not new.
+
+## M2. Equal-transfer successor classification (new, arbitrary jump ratio)
+
+At X'=X all new W_d=0. A new distinct q would give new squarefree d=q, impossible. Thus rad(u')=rad(u). If some q's multiplicity increases from j≥1 and another r divides u', new d=q^(j+1)r has even radical and must charge. Hence u=q^j,u'=q^(j+l), l≥1. q=3 impossible: new tripling packet (2^(3m)+1)/(2^m+1), m=b3^j≥24, pure H=2m, every leaf h>m, hence one leaf and one unary chain, all labels 1+2^v(2^m-1),1≤v≤m forced by exact downward successor factorization (for v≥2, two valuation one). Since 5∤m and ord11(2)=10, one of v=1..10 is divisible by11 and larger11. This is prior tripling obstruction.
+
+For k odd, q≠3, all even layer indices i force m=bq^i=2 mod3. For k even q≠5, all even i force m=±1 mod5, hence 4mod5 or6mod10. For k even q=5, all odd i force m=2mod3. The new layer indices j,...,j+l-1 cannot contain two consecutive integers, since one would be charged. **l=1**, and q≥5. For k odd the only possible j odd,q=2mod3; for k even q≠5 the only possible j odd,q=2 or3mod5; for k even q=5 j even. Thus **a'=qa≤a²/2^k**, at most one same-transfer proper odd-multiple successor above fixed anchor a≥3. No existence assertion for that exception.
+
+## M3. Bounded-transfer chain termination (new)
+
+An actual H2 chain of strictly increasing binary exponents with each successor an odd multiple of the previous has nondecreasing X. At equal X there cannot be three exponents: in high k first-to-third violates the single-layer result; in odd and 2mod4 branches no pair with lower exponent≥3; possible a=1 or2 adds at most one initial exponent. H2 excludes k=2. **At most two exponents per X, so at most 2K exponents if X≤K**, no bound on jump ratios, leaves, labels, branching or depth. Unlike prior close-inclusion theorem, this requires true source divisibility and does not assume close ratios. General forest inclusion alone does not imply source divisibility.
+
+## M4. Exact charged-packet potential (new)
+
+Assume high k≥3,8∤e'. For odd u with prime exponents j_q, set t=omega(u) and
+C(u)=[prod(1+j_q)+prod(1-j_q)]/2 + (2^(t-1) if t≥1 else0).
+C(1)=1. Counts all even-radical divisors (expand the product) and squarefree odd-radical divisors. They all charge; selected index sets nested for u|u'. **X'-X≥C(u')-C(u)**, even if X unbounded. Further t'=omega(u')≥2 gives
+**X'-X≥2^t'-2^t+2^(t'-2)[Omega(u')-t'-Omega(u)+t]**.
+Count new squarefree divisors, plus divisors with unique repeated prime q at exponent i>v_q(u), i≥2, and odd-cardinality subset of the other t'-1 primes with exponent1. Every (q,i) gives 2^(t'-2) disjoint new even-radical divisors, never squarefree. This proves strict increase at any proper odd-multiple growth with t'≥2. This is an actual cross-solution budget, not an upper bound on X or a.
+
+## Verification and limits
+
+Local Python (Fraction/exact integers) twice byte-identical: 65,415 arithmetic checks; independent Node BigInt and recursive actual divisor enumeration twice byte-identical: 65,296 checks and all 11 common counters agree. Outputs in this folder. Counts overlap and include known E controls outside H2, not actual H2 solution enumeration. Local Lean/Lake/elan/leanchecker absent, five arithmetic helper candidates only. Exact prior corrected CloseInclusionArithmetic push d59c4bda0e03d2de77a763116a7285eb9b34150d run47469095509 job145513038988 completed success with pinned active coverage, build/kernel/axiom audit, verified commit step; earlier arithmetic only. New CI to be checked separately. No old-repo operation, official checker/submission, role or lease change. Original H2 remains open: infinite source-divisibility antichains and nondivisibility inclusions are not excluded at bounded X; unbounded X may obey M4. No absolute a bound or completion-percentage increase. Next: actual charge migration across different source roots, not assume any comparability. Public problem https://www.erdosproblems.com/1052 checked open; Graham, Fibonacci Quarterly 27 (1989), 317–321, previous closure/path method, not an applicable classification at e>=41.
