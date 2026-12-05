@@ -43,7 +43,7 @@ def make_cols(a,b,k,w,u,p):
 def matrix(probes,cols,w,p):
     A=np.zeros((len(probes)*w,len(cols)),dtype=np.int64)
     if len(probes)==0:return A
-    X=np.array([x for x,y in probes]);Y=np.array([y for x,y in probes])
+    X=np.array([x for x,y in probes]);Y=np.array([y for x,y in probes]);
     for j,(i,k,coef) in enumerate(cols):A[:,j]=((X[:,i]*Y[:,k])[:,None]*coef[None,:]%p).ravel()
     return A
 
