@@ -127,3 +127,4 @@ import ResearchVerification.Erdos1052.CarryWidthArithmetic
 import ResearchVerification.Erdos1052.CrossColourCoreArithmetic
 import ResearchVerification.Friedland.PrefixCongruenceArithmetic
 import ResearchVerification.Erdos1052.PartialPrecisionArithmetic
+import ResearchVerification.Erdos1052.HeterogeneousPrecisionArithmetic
