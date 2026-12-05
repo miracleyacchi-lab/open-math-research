@@ -115,3 +115,4 @@ import ResearchVerification.Erdos1052.MissingPrimePackingArithmetic
 import ResearchVerification.Erdos1052.AdaptiveModulusArithmetic
 import ResearchVerification.Friedland.DoubleOverlapArithmetic
 import ResearchVerification.Erdos1052.BalancedDigitBudgetArithmetic
+import ResearchVerification.Friedland.FourierJetBudget
