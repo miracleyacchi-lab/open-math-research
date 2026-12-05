@@ -10,9 +10,10 @@ theorem carry_not_dvd (ell d M A q prev cur : ℤ)
   have h1 : ell ∣ M * cur := dvd_mul_of_dvd_right hc M
   have h2 : ell ∣ d * A := dvd_mul_of_dvd_left hd A
   rw [he] at h1
-  have h3 := dvd_sub h1 h2
-  apply hp
-  convert h3 using 1 <;> ring
+  have h3 : ell ∣ d * A + q^2 * prev - d * A := dvd_sub h1 h2
+  have hcancel : d * A + q^2 * prev - d * A = q^2 * prev := by ring
+  rw [hcancel] at h3
+  exact hp h3
 
 /-- The small complementary-source alternative scales by its actual factor. -/
 theorem small_source (d M V Q : ℤ) (hd : 0 < d)
