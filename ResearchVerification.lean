@@ -136,3 +136,4 @@ import ResearchVerification.Erdos1052.FiniteSieveLimitArithmetic
 import ResearchVerification.Friedland.MarkedSliceInductionArithmetic
 import ResearchVerification.Erdos1052.PrimeReuseRayArithmetic
 import ResearchVerification.Friedland.MixedSliceDegreeArithmetic
+import ResearchVerification.Erdos1052.NestedRayMonomialArithmetic
