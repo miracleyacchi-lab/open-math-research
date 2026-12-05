@@ -5,7 +5,7 @@ namespace ResearchVerification
 /-- Multiplication of two rational-separation certificates at a common cut. -/
 theorem approximate_overlap_gap_product
     (r u c j z e f : ℝ)
-    (hr : 0 ≤ r) (hu : 0 ≤ u) (he : 0 ≤ e) (hf : 0 ≤ f)
+    (_hr : 0 ≤ r) (hu : 0 ≤ u) (he : 0 ≤ e) (hf : 0 ≤ f)
     (hcj : c * j ≤ z + 1)
     (h₁ : 1 ≤ r * c * e) (h₂ : 1 < 2 * u * r * j * f) :
     1 < 2 * u * r^2 * (z + 1) * e * f := by
@@ -21,8 +21,8 @@ theorem approximate_overlap_gap_product
 /-- Square-root scale in the nonincreasing-transfer case. -/
 theorem approximate_overlap_square_root_scale
     (r u z e f theta : ℝ)
-    (hr : 0 ≤ r) (hu : 0 ≤ u) (hz : 1 ≤ z)
-    (he : 0 ≤ e) (hf : 0 ≤ f) (ht : 0 ≤ theta)
+    (_hr : 0 ≤ r) (hu : 0 ≤ u) (hz : 1 ≤ z)
+    (_he : 0 ≤ e) (hf : 0 ≤ f) (ht : 0 ≤ theta)
     (he' : e ≤ 2 * theta) (hf' : f ≤ 7 * theta)
     (h : 1 < 2 * u * r^2 * (z + 1) * e * f) :
     1 < 56 * u * r^2 * z * theta^2 := by
