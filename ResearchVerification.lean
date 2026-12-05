@@ -92,3 +92,4 @@ import ResearchVerification.Friedland.OffsetCompression
 import ResearchVerification.Erdos1052.SignedSmoothCutArithmetic
 import ResearchVerification.Friedland.CrossGaleArithmetic
 import ResearchVerification.Erdos1052.ExactIntegerPaddingArithmetic
+import ResearchVerification.Friedland.AnchorPairArithmetic
