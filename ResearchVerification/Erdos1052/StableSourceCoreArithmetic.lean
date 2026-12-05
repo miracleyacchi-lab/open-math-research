@@ -8,7 +8,7 @@ theorem two_pow_ge_shifted_square (k : ℕ) : (k + 4)^2 ≤ 2^(k + 4) := by
   | zero => norm_num
   | succ k ih =>
     have hs : (k + 5)^2 ≤ 2 * (k + 4)^2 := by
-      nlinarith
+      nlinarith [Nat.zero_le (k * k), Nat.zero_le k]
     have hp : 2^(k + 5) = 2^(k + 4) * 2 := by
       rw [show k + 5 = (k + 4) + 1 by omega, pow_succ]
     have h : (k + 5)^2 ≤ 2^(k + 5) := by
@@ -26,8 +26,10 @@ theorem binary_core_divisor_cap (d Q : ℕ) (hd : 4 ≤ d)
   rw [hEq] at hsq
   by_contra hn
   have hle : 5 * Q ≤ d := by omega
-  have hm := Nat.mul_le_mul_left d hle
-  nlinarith
+  have hm : 5 * d * Q ≤ d ^ 2 := by
+    simpa [pow_two, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using
+      Nat.mul_le_mul_left d hle
+  omega
 
 /-- The corresponding source divisor bound when the 2-part is exactly 2. -/
 theorem five_core_divisor_cap (d Q : ℕ) (h : 5^d + 1 ≤ 2 * Q) : d < 2 * Q := by
