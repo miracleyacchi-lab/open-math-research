@@ -106,3 +106,4 @@ import ResearchVerification.Erdos1052.StableSourceCoreArithmetic
 import ResearchVerification.Erdos1052.SharedFrontierRayGapArithmetic
 import ResearchVerification.Friedland.PacketMatching
 import ResearchVerification.Erdos1052.SignedAllParityArithmetic
+import ResearchVerification.Erdos1052.OpposedFrontierArithmetic
