@@ -10,8 +10,8 @@ theorem mixedSlicePairBudget (n delta0 g lambda E : ℤ)
   have hh := mul_le_mul_of_nonneg_left hE (sub_nonneg.mpr hn)
   calc
     delta0 = (delta0 - g) + g := by ring
-    _ ≤ (n - 2) * E + g := add_le_add_right hcap g
-    _ ≤ (n - 2) * (g - lambda) + g := add_le_add_right hh g
+    _ ≤ (n - 2) * E + g := by simpa [add_comm] using (add_le_add_right hcap g)
+    _ ≤ (n - 2) * (g - lambda) + g := by simpa [add_comm] using (add_le_add_right hh g)
     _ = (n - 1) * g - (n - 2) * lambda := by ring
 
 /-- Difference of the old and mixed primitive exterior center congruences. -/
