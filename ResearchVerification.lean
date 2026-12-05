@@ -89,3 +89,4 @@ import ResearchVerification.Erdos1052.WeightedForestAlphabetArithmetic
 import ResearchVerification.Friedland.BalancedMultigraphArithmetic
 import ResearchVerification.Erdos1052.SignedChildCapArithmetic
 import ResearchVerification.Friedland.OffsetCompression
+import ResearchVerification.Erdos1052.SignedSmoothCutArithmetic
