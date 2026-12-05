@@ -122,3 +122,4 @@ import ResearchVerification.Erdos1052.SharedCoreAffineArithmetic
 import ResearchVerification.Friedland.WingPoolArithmetic
 import ResearchVerification.Friedland.StripGrowthArithmetic
 import ResearchVerification.Erdos1052.SignedDigitRigidityArithmetic
+import ResearchVerification.Friedland.FourierMaskArithmetic
