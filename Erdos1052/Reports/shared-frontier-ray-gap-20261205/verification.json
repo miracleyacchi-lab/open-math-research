@@ -1,0 +1,222 @@
+{
+  "status": "PASS",
+  "counts": {
+    "tailFormula": 4713,
+    "primeCorrections": 68,
+    "primeTests": 6029,
+    "tableRows": 20,
+    "tailComparisons": 120,
+    "thresholdChecks": 1,
+    "localTrees": 275,
+    "forestSamples": 700,
+    "frontierChecks": 4203,
+    "uniqueFrontierChains": 3483,
+    "antichainPairs": 846,
+    "actualCloseExamples": 1,
+    "exactEndpointModels": 551,
+    "positivePolynomialChecks": 551,
+    "properDenominatorChecks": 551,
+    "finitePairBounds": 551,
+    "extensionTelescopes": 1600,
+    "exactGapSteps": 0,
+    "shiftedDigitChecks": 6410,
+    "knownBalanceControls": 3
+  },
+  "table": [
+    {
+      "target": "5/4",
+      "B": 0,
+      "delta": "1/820",
+      "M": "524288",
+      "U": "20623571/51200000000",
+      "b": 19
+    },
+    {
+      "target": "5/4",
+      "B": 7,
+      "delta": "5/11796484",
+      "M": "4294967296",
+      "U": "162173865963/1310720000000000000",
+      "b": 32
+    },
+    {
+      "target": "25/16",
+      "B": 0,
+      "delta": "7/496",
+      "M": "32768",
+      "U": "554299/128000000",
+      "b": 15
+    },
+    {
+      "target": "25/16",
+      "B": 7,
+      "delta": "1/115344",
+      "M": "268435456",
+      "U": "6370147113/4096000000000000",
+      "b": 28
+    },
+    {
+      "target": "8/5",
+      "B": 0,
+      "delta": "8/155",
+      "M": "8192",
+      "U": "21939/1600000",
+      "b": 13
+    },
+    {
+      "target": "8/5",
+      "B": 7,
+      "delta": "8/409605",
+      "M": "67108864",
+      "U": "8924556051/1638400000000000",
+      "b": 26
+    },
+    {
+      "target": "32/25",
+      "B": 0,
+      "delta": "16/1575",
+      "M": "65536",
+      "U": "1234357/512000000",
+      "b": 16
+    },
+    {
+      "target": "32/25",
+      "B": 7,
+      "delta": "32/112525",
+      "M": "4194304",
+      "U": "265759919/4096000000000",
+      "b": 22
+    },
+    {
+      "target": "125/64",
+      "B": 0,
+      "delta": "107/448",
+      "M": "1024",
+      "U": "23351/320000",
+      "b": 10
+    },
+    {
+      "target": "125/64",
+      "B": 7,
+      "delta": "279/2240",
+      "M": "4096",
+      "U": "77357/3200000",
+      "b": 12
+    },
+    {
+      "target": "128/125",
+      "B": 0,
+      "delta": "16/8068375",
+      "M": "1073741824",
+      "U": "28855743169/65536000000000000",
+      "b": 30
+    },
+    {
+      "target": "128/125",
+      "B": 7,
+      "delta": "16/8068375",
+      "M": "1073741824",
+      "U": "28855743169/65536000000000000",
+      "b": 30
+    },
+    {
+      "target": "2",
+      "B": 0,
+      "delta": "2/7",
+      "M": "1024",
+      "U": "23351/320000",
+      "b": 10
+    },
+    {
+      "target": "2",
+      "B": 7,
+      "delta": "2/49",
+      "M": "16384",
+      "U": "991031/128000000",
+      "b": 14
+    },
+    {
+      "target": "5/3",
+      "B": 0,
+      "delta": "1/15",
+      "M": "8192",
+      "U": "21939/1600000",
+      "b": 13
+    },
+    {
+      "target": "5/3",
+      "B": 7,
+      "delta": "5/8847363",
+      "M": "4294967296",
+      "U": "162173865963/1310720000000000000",
+      "b": 32
+    },
+    {
+      "target": "25/13",
+      "B": 0,
+      "delta": "19/91",
+      "M": "2048",
+      "U": "6747/160000",
+      "b": 11
+    },
+    {
+      "target": "25/13",
+      "B": 7,
+      "delta": "43/455",
+      "M": "4096",
+      "U": "77357/3200000",
+      "b": 12
+    },
+    {
+      "target": "125/63",
+      "B": 0,
+      "delta": "17/63",
+      "M": "1024",
+      "U": "23351/320000",
+      "b": 10
+    },
+    {
+      "target": "125/63",
+      "B": 7,
+      "delta": "11/441",
+      "M": "16384",
+      "U": "991031/128000000",
+      "b": 14
+    }
+  ],
+  "refinedExample": {
+    "R": "2",
+    "B": 7,
+    "M": 2048,
+    "inspectionLimit": 131072,
+    "upperTail": "163539354899020552496576983160810237359/13005461162197862419611189196537344000000",
+    "includedSmoothPrimePairs": 22,
+    "candidateVertices": 32,
+    "compatiblePairs": 303,
+    "known": [
+      {
+        "a": 2,
+        "e": 1,
+        "frontier": []
+      },
+      {
+        "a": 6,
+        "e": 1,
+        "frontier": [
+          "13"
+        ]
+      },
+      {
+        "a": 18,
+        "e": 4,
+        "frontier": [
+          "13",
+          "19",
+          "11",
+          "79"
+        ]
+      }
+    ]
+  },
+  "scope": "Exact integer/rational regressions only. Local prime trees and three known E examples are not original H2 witnesses; synthetic endpoint/word profiles are not asserted to be actual nested solutions. General frontier and nested-ray statements have separate symbolic proofs."
+}
