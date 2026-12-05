@@ -119,3 +119,4 @@ import ResearchVerification.Friedland.FourierJetBudget
 import ResearchVerification.Erdos1052.JointChargeEliminationArithmetic
 import ResearchVerification.Friedland.CyclePacketArithmetic
 import ResearchVerification.Erdos1052.SharedCoreAffineArithmetic
+import ResearchVerification.Friedland.WingPoolArithmetic
