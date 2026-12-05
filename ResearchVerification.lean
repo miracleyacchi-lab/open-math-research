@@ -131,3 +131,4 @@ import ResearchVerification.Erdos1052.HeterogeneousPrecisionArithmetic
 import ResearchVerification.Friedland.MixedArmArithmetic
 import ResearchVerification.Erdos1052.EulerPositiveArithmetic
 import ResearchVerification.Erdos1052.AnalyticComponentArithmetic
+import ResearchVerification.Friedland.MarkedCrossTollArithmetic
