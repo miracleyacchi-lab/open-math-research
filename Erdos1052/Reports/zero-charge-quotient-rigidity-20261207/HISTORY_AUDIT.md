@@ -425,3 +425,111 @@ Each LR file below was fetched at the fixed snapshot, read in full, and locally 
 [Signed-charge-cores at the current fixed snapshot](https://github.com/miracleyacchi-lab/open-math-research/blob/cfb13a6736fcb84e78910593e96aa79109a06ba4/Erdos1052/Reports/signed-charge-cores-20261204/PROOF.md).
 
 The preceding continuation's unsigned-packet-cover and auxiliary-prime/local-charge readings are used only as explicitly identified continuity references. The external Graham theorem is used from the literature agent's previously verified primary-paper scope; it was not independently re-read here.
+
+
+---
+
+## 追加監査：公開途中に加わった関連報告
+
+以下は指定した固定版に対する独立監査者の記録全文。主定理の変更ではなく、適用域の取り違えを防ぐ履歴追記として保存する。
+
+# 並行追加報告の固定版監査：transition-digit-runs
+
+監査日：2026-12-07 JST。対象は **61146aecd2d9cf42e0ea9f715bdae02a034bab4b** の追加報告1件に限定する。以後の main や同研究の更新は追跡しない。GitHub への書込みは行っていない。
+
+## 結論
+
+**今回の zero-charge-quotient-rigidity と依存関係の循環・結論の重複・矛盾は確認されなかった。** 並行報告は、実際の二進源森林の包含で、複数の旧根を純 unary path によって同時に上へ延長するときの、増分 intercept の二進 run 数に対する必要条件を示す。一方、今回の報告は整数商 \(Q_m(t)=(2^{mt}+1)/(2^m+1)\) の独立した完全普通閉包を扱う。対象構造を同一視してはならない。
+
+この追加報告を新たな全域上界、H2 の解決、あるいは今回の純商候補の存在・非存在判定に合成する根拠はない。今回の主報告の数学的結論・新規性記述を変更すべき箇所は見つからなかった。
+
+## 1. 全文を読んだ固定原本
+
+| 原本 | 固定版の Git blob | 確認した範囲 |
+|---|---|---|
+| [PROOF.md](https://github.com/miracleyacchi-lab/open-math-research/blob/61146aecd2d9cf42e0ea9f715bdae02a034bab4b/Erdos1052/Reports/transition-digit-runs-20261207/PROOF.md) | 44a3389eaaf0352e2958d763347734d6e3cc3dbb | 全文。前提、整数合同、run 補題、最終帰結と限界。 |
+| [verification.json](https://github.com/miracleyacchi-lab/open-math-research/blob/61146aecd2d9cf42e0ea9f715bdae02a034bab4b/Erdos1052/Reports/transition-digit-runs-20261207/verification.json) | 82d80dd9039b66d21b3946ecb5691f45f1f11ef8 | 全文。記録された有限検証と未形式化の範囲。 |
+| [TransitionDigitRunArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/61146aecd2d9cf42e0ea9f715bdae02a034bab4b/ResearchVerification/Erdos1052/TransitionDigitRunArithmetic.lean) | 9778ab999184d3b7a7c4993836fd1405b325a4e5 | 全文。2個の整数補題のみ。 |
+
+原本3件は scratch に保存し、Git blob を照合した。台帳全体や並行研究の他の報告を追加で再読したという意味ではない。今回の主報告については、公開後のローカル PROOF の定義・冒頭の主張を照合した。この追記はその主報告全体に対する新しい release review ではない。
+
+## 2. 並行報告の正確な前提と結論
+
+前提は actual source forests \(D\subsetneq D'\)、同じ移送量 \(X\)、\(a<a'\) であり、差集合は \(r\ge2\) 本の非空・互いに素な純 unary path である。それぞれ旧根 \(p_i\) を新根 \(p_i'\) に延長し、他の根と直接の5因子は固定された奇数積 \(C>1\) をなす。したがって
+
+\[
+C\prod_i p_i=2^a+1,\qquad
+C\prod_i p_i'=2^{a'}+1,\qquad
+a'=a+\sum_i H_i,
+\]
+
+\[
+p_i'=2^{H_i}p_i-D_i,\qquad
+M=\min_i H_i,\qquad
+C\prod_iD_i\equiv(-1)^r\pmod{2^M}.
+\]
+
+\(b_i\) を \(D_i\bmod2^M\) の長さ \(M\) の二進語中の one-run 数、\(B=\lfloor\log_2(C+1)\rfloor\) とすると、
+
+\[
+M\le B\left(2^{r+1}\prod_i b_i+1\right).
+\]
+
+さらに旧根と源の大きさを使って
+
+\[
+C\frac{\prod_i p_i}{\max_i p_i}
+<
+2^{\,B(2^{r+1}\prod_i b_i+1)}
+\]
+
+を得る。従って \(r,C\) が固定で全旧端点が発散するような対象遷移列では、\(\max_i b_i\) が発散しなければならない。
+
+これは**増分に必要な run 複雑度の下界**である。run 数、path 数、固定部分 \(C\)、指数、あるいは一般解族の大きさを上から抑える定理ではない。同時に全端点が動く隣接遷移が常に存在するという主張もなく、必要なら複数の遷移をまとめるという条件付きの使用である。
+
+## 3. 今回の純商定理との関係
+
+### 3.1 共通の入力と独立した追加部分
+
+共通する既存入力は ordinary supplier uniqueness、正確な source cancellation、同じ \(X\) における abundance 比、純 dyadic path の affine 表現である。並行報告自身は weighted-monomial、nested-ray-monomial、nested-packet-gap、odd-quotient-packing、および旧 global digit-complexity 記録を参照する。
+
+この固定版には zero-charge-quotient-rigidity の分類、\(m=1\) の分岐排除、\(b=4\) の境界、\(\Omega(t)\) の charge-chain 系を用いる箇所はない。追加部分は、terminal \(M\) 桁に切り詰めた intercept の run 数と、固定奇数 \(C\) の逆元合同を結ぶ点である。
+
+### 3.2 差集合は完全閉包ではない
+
+重要な適用域の相違として、並行報告の \(D'\setminus D\) は**旧根に接続する開いた path 部分**である。各 path の最下段の ordinary child \(p_i\) は差集合の外にある。
+
+したがって、新しい行の \(v_5(p+1)\) がすべて零であることから、その差集合を standalone の complete pure closure \(\mathcal C(Q_m(t))\) として扱うことはできない。今回の純商定理を適用するには、別途正しい整数商とその完全 ordinary closure を得る必要がある。
+
+### 3.3 実際の source 整除遷移とは別の構造
+
+並行報告は \(a'=at\)（\(t\) 奇数）を仮定しない。もしこの条件を追加すれば \(2^a+1\mid2^{a'}+1\) なので、旧 source root \(p_i\) は新しい source からも供給される。一方、延長 path は同じ \(p_i\) を ordinary parent からも供給する。これは supplier uniqueness に反する。
+
+従って、非空の旧根延長を行う並行報告の配置は、今回の actual odd-source-divisibility の場合と実質的に別の領域である。今回の分類によって「一般の固定 \(X\) 森林包含」を排除した、または並行報告によって残りの \(m=2^kq^j,\ t=q\) 候補を排除した、と述べてはならない。
+
+## 4. 証明の限定点検
+
+原文の整数論部分を確認し、以下の推論に不整合は見つからなかった。
+
+- 奇数 \(C>1\) と \(\epsilon=\pm1\) に対する \(Cx\equiv\epsilon\bmod2^M\) では、\(k\ge1\) の剰余係数 \(t_k=(Cx_k-\epsilon)/2^k\) が \(1\le t_k\le C-1\) に入る。0-run は \(t_k\)、1-run は補数 \(C-t_k\) の dyadic divisibility を使い、初期1-run は \(2^\ell\mid C+\epsilon\) を使う。切り詰めた最終 run も含めて長さは \(B\) 以下となる。
+- modulo \(2^M\) の \(\pm2^j\) の加減算は、隣接 bit の等否を高々2箇所しか変えない。従って signed powers が \(L\) 個の和は高々 \(2L+1\) runs を持つ。
+- 各 one-run は2つの冪の差なので、積の signed expansion は高々 \(L=2^r\prod b_i\) 項となる。これに inverse-run bound を適用して表示式が得られる。
+- \(C=1\) の例 \((2^M-1)^2\equiv1\bmod2^M\) は、その仮定が必要なことを示す**合同式の反例**であり、actual H2 の反例ではない。
+- 固定 dyadic layer の共通 divisor \(2^b+1\) を unchanged factor \(C\) に含める部分は、true source root が親から再供給されないことを使う。ここから得られるのは \(C\ge2^b+1\) であり、\(C\) の上界ではない。
+
+この確認は記載された条件付き定理の点検であり、原報告が参照する nested normal form 全体を新たに証明したものではない。
+
+## 5. 検証記録と形式化の範囲
+
+固定 verification.json は、primary の inverse-run checks 31,680、signed-flip checks 36,868、intercept-product checks 10,000、\(C=1\) controls 299、independent の lifted-inverse checks 1,176、signed sums 10,000、signed updates 173,804 を記録する。両実装の byte-identical replay は**原報告の記録**であり、この追記の監査者はコードを再実行していない。
+
+同 JSON は actual H2 witnesses を0とし、exact relaxed control に all_prime=false を明示する。これは真正解の発見ではない。Lean status は candidate; no local Lean executable である。
+
+Lean 原本の宣言は次の2個に限られる。
+
+- transition_run_modulus_lt：\(t=qs,\ s\ge1,\ t<c\) から \(q<c\)。
+- transition_one_run_complement：\(t+c(q-1)=qu\) から \(q(c-u)=c-t\)。
+
+これらは基本的な整数計算補題であり、bit-run の組合せ論、prime forest、source transition、全体の条件付き定理を形式化したものではない。ファイル末尾の print axioms 命令の存在から、実行済みの kernel acceptance や公理監査を推定しない。
+
+この固定版で監査を閉じる。追加報告の先行性・依存関係を今回の履歴へ記録する以外に、主報告の修正や新たな GitHub 書込みは不要と判断する。

@@ -435,5 +435,40 @@
     }
   ],
   "audit_report": "/workspace/scratch/2206ad84c29d/leaf_return_history.md",
-  "final_main_report_reviewed": false
+  "final_main_report_reviewed": false,
+  "concurrent_fixed_snapshot_audit": {
+    "fixed_commit": "61146aecd2d9cf42e0ea9f715bdae02a034bab4b",
+    "scope": "One concurrent report and two directly related evidence/source files. Closed at this snapshot; no subsequent updates tracked.",
+    "records": [
+      {
+        "path": "Erdos1052/Reports/transition-digit-runs-20261207/PROOF.md",
+        "local_path": "/workspace/scratch/2206ad84c29d/leaf_return_concurrent_sources/PROOF.md",
+        "git_blob": "44a3389eaaf0352e2958d763347734d6e3cc3dbb",
+        "local_bytes": 3919,
+        "sha256": "9246cbd6fe0a7a4b713ed4a004bc518451e6ff071ea915ec227d7f6df813153b",
+        "read_scope": "Full text",
+        "programs_rerun": false
+      },
+      {
+        "path": "Erdos1052/Reports/transition-digit-runs-20261207/verification.json",
+        "local_path": "/workspace/scratch/2206ad84c29d/leaf_return_concurrent_sources/verification.json",
+        "git_blob": "82d80dd9039b66d21b3946ecb5691f45f1f11ef8",
+        "local_bytes": 630,
+        "sha256": "010130c80a62412eaf6a294ce7efb1e0144cc9aa6100bd1623aea8205d0528b5",
+        "read_scope": "Full text",
+        "programs_rerun": false
+      },
+      {
+        "path": "ResearchVerification/Erdos1052/TransitionDigitRunArithmetic.lean",
+        "local_path": "/workspace/scratch/2206ad84c29d/leaf_return_concurrent_sources/TransitionDigitRunArithmetic.lean",
+        "git_blob": "9778ab999184d3b7a7c4993836fd1405b325a4e5",
+        "local_bytes": 761,
+        "sha256": "bb63b49d25e31d7f0e6cf62dc6aea0a5305e36b9f276f26ad2986584aea143cd",
+        "read_scope": "Full text",
+        "programs_rerun": false
+      }
+    ],
+    "review": "/workspace/scratch/2206ad84c29d/leaf_return_concurrent_review.md",
+    "github_writes_by_this_reviewer": false
+  }
 }

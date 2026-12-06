@@ -121,9 +121,9 @@
     },
     {
       "file": "HISTORY_AUDIT.md",
-      "bytes": 34205,
-      "sha256": "0dddb79959919b775ab8c3bff29fabea1f38d39b33ebf1f943d5695137e97d5d",
-      "git_blob": "dba10fe36dadacea4802da0103d09e14d1e73c73"
+      "bytes": 43182,
+      "sha256": "8744b257c1e9c4a31b850f423a2e4f9daa7ee2f1e8b1996cfe4a7fd92fe680fe",
+      "git_blob": "b883373c4cf4dc39c92c84886a68e722dc439238"
     },
     {
       "file": "INDEPENDENT_REVIEW.md",
@@ -139,9 +139,9 @@
     },
     {
       "file": "README.md",
-      "bytes": 7301,
-      "sha256": "abe9a5b1d6567ca27159452258fb54b7b9ac1ea8aa7a64a6b7ea164584d25c76",
-      "git_blob": "a92f972e9b1e22cd5fa1de96fdbe2cf08f1ef2b5"
+      "bytes": 7778,
+      "sha256": "4895df0e94e175268dbf7ac5b0166046100228ed85b3a1a6d258a84ed57dbdf8",
+      "git_blob": "2bf1509acadb094c2beb8fa51318dbbc3619397b"
     },
     {
       "file": "RELEASE_REVIEW.md",
@@ -187,9 +187,9 @@
     },
     {
       "file": "history-manifest.json",
-      "bytes": 25862,
-      "sha256": "e0890a245b0e81ce05c22c4646e2c3e34d55f38f0992874da023f00a6956fedc",
-      "git_blob": "d59afac00ad47cfb2ca14de08becd27f127672e8"
+      "bytes": 27620,
+      "sha256": "1eae93a9f714549abf3b0b7da54c4cdc7db3c66914175f63f05417f57ffe31f8",
+      "git_blob": "c366b4fa7f8955476bc39f8aed6a92f09fde23c4"
     },
     {
       "file": "independent_check.json",
@@ -203,5 +203,27 @@
       "sha256": "376a5958424e3953b1428cddaa47b1089d8127101d9c8f26fae18034ec22e946",
       "git_blob": "727abf0d20cb60cef33c95e0626054ff17cd1a89"
     }
-  ]
+  ],
+  "concurrent_audit": {
+    "fixed_commit": "61146aecd2d9cf42e0ea9f715bdae02a034bab4b",
+    "full_read_files": 3,
+    "bytes": 5310,
+    "new_report_count": 1,
+    "programs_rerun": false,
+    "conclusion": "No circular dependency or contradictory conclusion; open extension paths are not standalone complete quotient forests. Main proof unchanged."
+  },
+  "initial_publication": {
+    "report_commit": "e78d83d2a22462c3c318a743bfbdb665af26c7c3",
+    "ledger_commit": "61146aecd2d9cf42e0ea9f715bdae02a034bab4b",
+    "files_read_back_in_full": 16,
+    "bytes_read_back": 240866,
+    "full_content_and_git_blob_matches": true,
+    "ledger_preserved_prefix_and_unique_marker": true,
+    "concurrent_full_content_preservation_checked": [
+      "ResearchVerification.lean",
+      "ResearchVerification/Erdos1052/WeightedMonomialArithmetic.lean",
+      "ResearchVerification/Erdos1052/TransitionDigitRunArithmetic.lean",
+      "Friedland/LEDGER.md"
+    ]
+  }
 }
