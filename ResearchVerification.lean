@@ -152,3 +152,4 @@ import ResearchVerification.Friedland.PairedRemainderArithmetic
 import ResearchVerification.Friedland.CommonClusterRoutingArithmetic
 import ResearchVerification.Erdos1052.SinglePathBlockArithmetic
 import ResearchVerification.Erdos1052.DistributedPathArithmetic
+import ResearchVerification.Friedland.FullMarkPencilArithmetic
