@@ -1,0 +1,159 @@
+{
+  "counts": {
+    "actual_source_exponential_fibers": 22012,
+    "actual_source_exponential_tail_checks": 8105,
+    "actual_source_nonempty_nontrivial_capacity_fibers": 0,
+    "actual_source_nonempty_tail_checks": 350,
+    "actual_source_scale_mean_checks": 2549,
+    "adjacent_block_gap_checks": 137100,
+    "adjacent_gap_refinements": 46349,
+    "all_j_mean_bounds": 46349,
+    "all_pair_bounds": 331824,
+    "block_cubes": 23577,
+    "blocks_with_internal_edges": 11509,
+    "cut_identity_checks": 671,
+    "dimension_1": 7264,
+    "dimension_2": 10770,
+    "dimension_3": 4691,
+    "dimension_4": 790,
+    "dimension_5": 60,
+    "dimension_6": 2,
+    "exact_consumed_root_denominators": 46349,
+    "families_with_nonsingleton_blocks": 19304,
+    "fiber_integer_divisibilities": 86247,
+    "genuine_source_prefix_identity_checks": 123,
+    "incomparable_pair_bounds": 116241,
+    "known_exact_E_controls": 3,
+    "multi_root_blocks": 18463,
+    "noncoprime_block_adjacent_pairs": 14497,
+    "nonsingleton_blocks": 24010,
+    "profiles_known_exact_E_outside_H2": 6,
+    "profiles_local_source": 8,
+    "profiles_relaxed_complete_prime_forest": 10,
+    "rejected_small_source_inputs": 64,
+    "scope_known_exact_E_outside_H2": 695,
+    "scope_local_source": 926,
+    "scope_relaxed_complete_prime_forest": 21956,
+    "source_excess_refinements": 46349,
+    "subset_gcd_product_checks": 133393
+  },
+  "epsilon_table": [
+    {
+      "decimal": 1.0,
+      "epsilon": "1",
+      "j": 1,
+      "r": 1
+    },
+    {
+      "decimal": 0.75,
+      "epsilon": "3/4",
+      "j": 1,
+      "r": 2
+    },
+    {
+      "decimal": 0.6666666666666666,
+      "epsilon": "2/3",
+      "j": 1,
+      "r": 3
+    },
+    {
+      "decimal": 0.625,
+      "epsilon": "5/8",
+      "j": 1,
+      "r": 4
+    },
+    {
+      "decimal": 0.5,
+      "epsilon": "1/2",
+      "j": 2,
+      "r": 8
+    },
+    {
+      "decimal": 0.375,
+      "epsilon": "3/8",
+      "j": 2,
+      "r": 16
+    },
+    {
+      "decimal": 0.3125,
+      "epsilon": "5/16",
+      "j": 2,
+      "r": 32
+    },
+    {
+      "decimal": 0.21875,
+      "epsilon": "7/32",
+      "j": 3,
+      "r": 64
+    },
+    {
+      "decimal": 0.171875,
+      "epsilon": "11/64",
+      "j": 3,
+      "r": 128
+    },
+    {
+      "decimal": 0.125,
+      "epsilon": "1/8",
+      "j": 4,
+      "r": 256
+    },
+    {
+      "decimal": 0.09375,
+      "epsilon": "3/32",
+      "j": 4,
+      "r": 512
+    },
+    {
+      "decimal": 0.0703125,
+      "epsilon": "9/128",
+      "j": 5,
+      "r": 1024
+    },
+    {
+      "decimal": 0.0390625,
+      "epsilon": "5/128",
+      "j": 6,
+      "r": 4096
+    }
+  ],
+  "examples": {
+    "exact_E_adjacent_failure": {
+      "T": 61,
+      "T_squared_exceeds_t": true,
+      "base": [
+        3,
+        11,
+        13,
+        109
+      ],
+      "base_delta": 61,
+      "base_u": 2379,
+      "beta": 2,
+      "block": [
+        7,
+        19,
+        37
+      ],
+      "block_gap": 61,
+      "block_numerator": 320,
+      "d": 6,
+      "density": 1,
+      "g_values": [
+        61,
+        61
+      ],
+      "is_H2": false,
+      "k": 3,
+      "scope": "known_exact_E_outside_H2",
+      "t": 61,
+      "weight": 259
+    }
+  },
+  "fixture_dependency": "../boolean-cut-cancellation-20261206/audit.py",
+  "python": "3.12.16",
+  "scope": "Finite exact checks. All disjoint admissible block families of each admitted small fixture are enumerated by root-prefix partitions. Local source closures need not extend to E/H2. Known exact E controls are outside H2. Relaxed prime forests are not true source witnesses. Counts overlap; enumeration caps are test choices only.",
+  "script_sha256": "cd76cdccc0295cde991c908755641c00a8610d2656d1cfeff79f39ccbb93faa7",
+  "status": "PASS",
+  "sympy": "1.14.0"
+}

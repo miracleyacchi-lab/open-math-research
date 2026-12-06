@@ -1,0 +1,279 @@
+{
+  "attempted_inputs": 112,
+  "cheap_true_source_return_pairs": [],
+  "counterexamples_to_unproved_power_bound": [],
+  "counts": {
+    "ordinary_collision": 50,
+    "repeated_row_ordinary_factor": 31,
+    "repeated_source_ordinary_factor": 22,
+    "source_transfer_interval": 1,
+    "true_source_comparable_support_pairs": 2,
+    "true_source_cut_identities": 75,
+    "true_source_modulus_max_chain_checks": 6,
+    "true_source_one_step_recurrences": 126
+  },
+  "elapsed_seconds": 0.13819063499977347,
+  "largest_observed_scores": [
+    {
+      "Q": "262145",
+      "beta": 2,
+      "modulus": "61",
+      "n": 18,
+      "score": 0.32948530690345207,
+      "support_count": 2,
+      "support_cuts": [
+        [
+          13,
+          109,
+          11,
+          3
+        ],
+        [
+          13,
+          7,
+          37,
+          19,
+          109,
+          11,
+          3
+        ]
+      ]
+    },
+    {
+      "Q": "626",
+      "beta": 5,
+      "modulus": "3",
+      "n": 4,
+      "score": 0.17060918032954042,
+      "support_count": 2,
+      "support_cuts": [
+        [
+          313
+        ],
+        [
+          313,
+          157,
+          79
+        ]
+      ]
+    },
+    {
+      "Q": "1025",
+      "beta": 2,
+      "modulus": "9",
+      "n": 10,
+      "score": 0.0,
+      "support_count": 1,
+      "support_cuts": [
+        [
+          41,
+          3,
+          7
+        ]
+      ]
+    },
+    {
+      "Q": "4194305",
+      "beta": 2,
+      "modulus": "113",
+      "n": 22,
+      "score": 0.0,
+      "support_count": 1,
+      "support_cuts": [
+        [
+          397,
+          199,
+          2113,
+          7,
+          151,
+          19
+        ]
+      ]
+    },
+    {
+      "Q": "6",
+      "beta": 5,
+      "modulus": "3",
+      "n": 1,
+      "score": 0.0,
+      "support_count": 1,
+      "support_cuts": [
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "Q": "26",
+      "beta": 5,
+      "modulus": "7",
+      "n": 2,
+      "score": 0.0,
+      "support_count": 1,
+      "support_cuts": [
+        [
+          13,
+          7
+        ]
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "beta": 2,
+      "cheap_pairs": 0,
+      "cuts": 1,
+      "d": 2,
+      "direct": 1,
+      "k": 1,
+      "labels": [],
+      "moduli": 0,
+      "n": 2,
+      "roots": [],
+      "t": 1
+    },
+    {
+      "beta": 2,
+      "cheap_pairs": 0,
+      "cuts": 3,
+      "d": 2,
+      "direct": 1,
+      "k": 1,
+      "labels": [
+        13,
+        7
+      ],
+      "moduli": 0,
+      "n": 6,
+      "roots": [
+        13
+      ],
+      "t": 1
+    },
+    {
+      "beta": 2,
+      "cheap_pairs": 0,
+      "cuts": 5,
+      "d": 4,
+      "direct": 2,
+      "k": 2,
+      "labels": [
+        41,
+        3,
+        7
+      ],
+      "moduli": 1,
+      "n": 10,
+      "roots": [
+        41
+      ],
+      "t": 9
+    },
+    {
+      "beta": 2,
+      "cheap_pairs": 0,
+      "cuts": 36,
+      "d": 6,
+      "direct": 1,
+      "k": 3,
+      "labels": [
+        13,
+        7,
+        37,
+        19,
+        109,
+        11,
+        3
+      ],
+      "moduli": 1,
+      "n": 18,
+      "roots": [
+        13,
+        37,
+        109
+      ],
+      "t": 61
+    },
+    {
+      "beta": 2,
+      "cheap_pairs": 0,
+      "cuts": 21,
+      "d": 9,
+      "direct": 1,
+      "k": 4,
+      "labels": [
+        397,
+        199,
+        2113,
+        7,
+        151,
+        19
+      ],
+      "moduli": 1,
+      "n": 22,
+      "roots": [
+        397,
+        2113
+      ],
+      "t": 113
+    },
+    {
+      "beta": 5,
+      "cheap_pairs": 0,
+      "cuts": 2,
+      "d": 1,
+      "direct": 1,
+      "k": 3,
+      "labels": [
+        3
+      ],
+      "moduli": 1,
+      "n": 1,
+      "roots": [
+        3
+      ],
+      "t": 3
+    },
+    {
+      "beta": 5,
+      "cheap_pairs": 0,
+      "cuts": 3,
+      "d": 2,
+      "direct": 1,
+      "k": 5,
+      "labels": [
+        13,
+        7
+      ],
+      "moduli": 1,
+      "n": 2,
+      "roots": [
+        13
+      ],
+      "t": 7
+    },
+    {
+      "beta": 5,
+      "cheap_pairs": 0,
+      "cuts": 4,
+      "d": 3,
+      "direct": 1,
+      "k": 7,
+      "labels": [
+        313,
+        157,
+        79
+      ],
+      "moduli": 1,
+      "n": 4,
+      "roots": [
+        313
+      ],
+      "t": 3
+    }
+  ],
+  "scope": "Exact one-source closures of beta^n+1, u(empty)=1 explicitly verified. Admission additionally requires the exact-E necessary transfer interval. These do not assert completion to paired E or H2. Nodes<=18 and ideals<=4096 are enumeration caps; factorization/closure has a 3-second per-input deadline. The power-count bound is a tested unproved conjecture, not an assertion; violations are recorded rather than rejected.",
+  "script_sha256": "beebfdd3d6a2cc3027e315683dd5134c7bfd851ffb94aaf6a5a9ae19494a64d6",
+  "status": "PASS",
+  "sympy": "1.14.0"
+}

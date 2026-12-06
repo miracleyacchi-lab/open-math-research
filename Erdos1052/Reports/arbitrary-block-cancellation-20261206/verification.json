@@ -1,0 +1,293 @@
+{
+  "date_jst": "2026-12-06",
+  "status": {
+    "paper_proof": "M: independently reviewed; final PROOF and README accepted after editorial corrections",
+    "finite_checks": "C: all four saved programs executed with PASS",
+    "H2": "OPEN",
+    "Erdos_1052": "OPEN",
+    "source_forcing_bridge": "OPEN",
+    "new_Lean_kernel_acceptance": false,
+    "worldwide_priority_claim": false
+  },
+  "repository": "miracleyacchi-lab/open-math-research",
+  "start_commit": "0278529680b8d3d7e14a8ff8c53a6eaccf0894f3",
+  "start_ledger_blob": "467ee0c68351ae9576249bccde396999b3d52240",
+  "preflight_commit": "a030188cfeb2ad941fc6bd8dd673695d90c7650d",
+  "preflight_ledger_unchanged": true,
+  "predecessors": [
+    {
+      "report": "weighted-cancellation-codes-20261206",
+      "commit": "7f1b772f12b0d7761cdb27ed77d106a1bb7561b5",
+      "proof_blob": "4a4796b2b4d370a5150beae58931f76e920f00f9",
+      "relation": "All-pair method for one-vertex blocks, geometric mean, all-positive-threshold exponential tail; reused."
+    },
+    {
+      "report": "weighted-chain-cancellation-20261206",
+      "proof_blob": "b6faa04eae8e79944efd56bed915cfee4950f539",
+      "relation": "Concurrent arbitrary disjoint-block setting, denominators, comparable-pair separation, gcd-product lemma, chain/Lubell and cheap-subcube bounds; original proof read fully and treated as prior work."
+    },
+    {
+      "report": "frontier-private-coordinates-20261206",
+      "proof_blob": "2d71e99df3d15efc164516f64d82d2a196954c51",
+      "relation": "Exact block denominators and updates, conditional protected-modulus packing; no favourable-block existence."
+    }
+  ],
+  "scope": {
+    "equation": "Exact E with a,e>=1, finite distinct prime set outside 2,5. Full H2 has further hypotheses, both e parities included.",
+    "blocks": "r>=1 nonempty pairwise disjoint subsets of the remaining source; each is independently ancestor-admissible at one common base. No bound on block depth, branching, or number of vertices.",
+    "new_statements": [
+      "All distinct-pair separation D(J,K)<product of consumed-root denominators in J symmetric_difference K, including incomparable selections.",
+      "Mean <=min(t,Q^epsilon_prime_r) with epsilon_prime_r=min_j(2^(-j)+j*2^j/(4r))->0.",
+      "All-positive Q-scale exponential tails, with the same formula as the one-vertex predecessor.",
+      "Exact-source-excess and adjacent-block-gap mean refinements, with the latter recovering the old singleton formula."
+    ],
+    "not_transferred": [
+      "Adjacent gcd=1",
+      "Prime-power support density<=1/2",
+      "Mean<=sqrt(t)",
+      "epsilon_prime_r<=1/2 for all r"
+    ],
+    "limitations": [
+      "Independent arbitrary-depth blocks are not an arbitrary dependent cut chain.",
+      "Each block consumes a distinct nonempty collection of base roots; r is at most base width.",
+      "No theorem forces large r or many large g from large a or e.",
+      "No upper residual-height bound or existence of protected inexpensive blocks is proved.",
+      "At bounded X, t_2 is bounded while binary Q may diverge; fixed-positive Q-scale tails then become empty trivially.",
+      "The Q-scale estimate is not claimed to dominate every relative-t conclusion of the concurrent chain report.",
+      "Fixed-X five-source finiteness and the low-leaf ancestor-order reduction are prior results, not new proofs here."
+    ]
+  },
+  "validation": {
+    "python": "3.12.16",
+    "sympy": "1.14.0",
+    "counts_overlap": true,
+    "primary": {
+      "script": "audit.py",
+      "result": "audit-result.json",
+      "counts": {
+        "actual_source_exponential_fibers": 22012,
+        "actual_source_exponential_tail_checks": 8105,
+        "actual_source_nonempty_nontrivial_capacity_fibers": 0,
+        "actual_source_nonempty_tail_checks": 350,
+        "actual_source_scale_mean_checks": 2549,
+        "adjacent_block_gap_checks": 137100,
+        "adjacent_gap_refinements": 46349,
+        "all_j_mean_bounds": 46349,
+        "all_pair_bounds": 331824,
+        "block_cubes": 23577,
+        "blocks_with_internal_edges": 11509,
+        "cut_identity_checks": 671,
+        "dimension_1": 7264,
+        "dimension_2": 10770,
+        "dimension_3": 4691,
+        "dimension_4": 790,
+        "dimension_5": 60,
+        "dimension_6": 2,
+        "exact_consumed_root_denominators": 46349,
+        "families_with_nonsingleton_blocks": 19304,
+        "fiber_integer_divisibilities": 86247,
+        "genuine_source_prefix_identity_checks": 123,
+        "incomparable_pair_bounds": 116241,
+        "known_exact_E_controls": 3,
+        "multi_root_blocks": 18463,
+        "noncoprime_block_adjacent_pairs": 14497,
+        "nonsingleton_blocks": 24010,
+        "profiles_known_exact_E_outside_H2": 6,
+        "profiles_local_source": 8,
+        "profiles_relaxed_complete_prime_forest": 10,
+        "rejected_small_source_inputs": 64,
+        "scope_known_exact_E_outside_H2": 695,
+        "scope_local_source": 926,
+        "scope_relaxed_complete_prime_forest": 21956,
+        "source_excess_refinements": 46349,
+        "subset_gcd_product_checks": 133393
+      },
+      "fixture_dependency": "../boolean-cut-cancellation-20261206/audit.py",
+      "fixture_blob": "0c6e7d6c9ad717adc049ec51ded6ebc04dd72ee8",
+      "reuse": "Only old source/prime-tree builders, factorization, valuations, abundance and ideals. All new block-family and inequality logic is in this report."
+    },
+    "independent": {
+      "script": "independent_check.py",
+      "result": "independent_check.json",
+      "counts": {
+        "all_observed_tail_thresholds": 1126,
+        "all_pair_weighted_gap_checks": 4567,
+        "block_adjacent_pairs": 2783,
+        "block_adjacent_pairs_with_nontrivial_gcd": 5,
+        "common_modulus_coordinate_projection_checks": 451,
+        "common_modulus_multiplicative_ball_checks": 202,
+        "common_modulus_nontrivial_pair_product_checks": 9,
+        "common_modulus_weighted_pair_checks": 9,
+        "deep_block_families": 926,
+        "dimension_1_families": 475,
+        "dimension_2_families": 388,
+        "dimension_3_families": 63,
+        "exponential_capacity_vacuous_five_sixths": 1726,
+        "exponential_capacity_vacuous_four_fifths": 1726,
+        "exponential_capacity_vacuous_one_fourth": 3006,
+        "exponential_capacity_vacuous_one_half": 3006,
+        "exponential_cube_bounds_five_sixths": 926,
+        "exponential_cube_bounds_four_fifths": 926,
+        "exponential_cube_bounds_one_fourth": 926,
+        "exponential_cube_bounds_one_half": 926,
+        "exponential_fibers_five_sixths": 1852,
+        "exponential_fibers_four_fifths": 1852,
+        "exponential_fibers_one_fourth": 3006,
+        "exponential_fibers_one_half": 3006,
+        "exponential_nonempty_fibers_five_sixths": 0,
+        "exponential_nonempty_fibers_four_fifths": 0,
+        "exponential_nonempty_fibers_one_fourth": 205,
+        "exponential_nonempty_fibers_one_half": 3,
+        "exponential_nonempty_nontrivial_five_sixths": 0,
+        "exponential_nonempty_nontrivial_four_fifths": 0,
+        "exponential_nonempty_nontrivial_one_fourth": 0,
+        "exponential_nonempty_nontrivial_one_half": 0,
+        "families_with_multiroot_block": 451,
+        "families_with_multivertex_block": 709,
+        "general_block_mean_product_checks": 1440,
+        "genuine_source_profiles": 8,
+        "known_exact_E_controls_outside_H2": 3,
+        "large_g_tail_coordinate_projection_checks": 459,
+        "large_g_tail_multiplicative_ball_checks": 210,
+        "large_g_tail_nontrivial_families": 17,
+        "large_g_tail_nontrivial_pair_product_checks": 17,
+        "large_g_tail_weighted_pair_checks": 17,
+        "mean_tail_checks_five_sixths": 1440,
+        "mean_tail_checks_four_fifths": 1440,
+        "mean_tail_checks_one_fourth": 1440,
+        "mean_tail_checks_one_half": 1440,
+        "mean_tail_nonempty_five_sixths": 0,
+        "mean_tail_nonempty_four_fifths": 0,
+        "mean_tail_nonempty_one_fourth": 346,
+        "mean_tail_nonempty_one_half": 3,
+        "true_source_cut_identities": 75,
+        "true_source_one_step_recurrences": 126
+      },
+      "reuse": "All disjoint nonempty base-admissible block families over every ideal of eight genuine source closures are enumerated. All pair gaps include incomparable cube vertices. Complete source/cut builders are copied from this agent's source_chain_probe.py; the block-family checker is separate and imports no primary audit. Single-source fixtures need not complete to E/H2; three exact-E controls lie outside H2. Finite fixtures are not a proof of the general theorem. Counts overlap."
+    },
+    "source_probe": {
+      "script": "source_probe.py",
+      "result": "source_probe.json",
+      "attempted_inputs": 112,
+      "admitted_profiles": 8,
+      "counts": {
+        "ordinary_collision": 50,
+        "repeated_row_ordinary_factor": 31,
+        "repeated_source_ordinary_factor": 22,
+        "source_transfer_interval": 1,
+        "true_source_comparable_support_pairs": 2,
+        "true_source_cut_identities": 75,
+        "true_source_modulus_max_chain_checks": 6,
+        "true_source_one_step_recurrences": 126
+      },
+      "scope": "Exact one-source closures of beta^n+1, u(empty)=1 explicitly verified. Admission additionally requires the exact-E necessary transfer interval. These do not assert completion to paired E or H2. Nodes<=18 and ideals<=4096 are enumeration caps; factorization/closure has a 3-second per-input deadline. The power-count bound is a tested unproved conjecture, not an assertion; violations are recorded rather than rejected.",
+      "timing_note": "elapsed_seconds is observational and may change on replay."
+    },
+    "source_controls": {
+      "script": "source_check.py",
+      "result": "source_check.json",
+      "known_exact_E_controls": 3,
+      "cut_checks": 48,
+      "pair_checks": 641,
+      "transfer_checks": 300,
+      "truncation_checks": 29700,
+      "uses_only_standard_library": true
+    },
+    "enumeration_crosscheck": "Both independent implementations enumerate exactly 926 nonempty admissible block families in the same eight true-source fixtures.",
+    "actual_source_nonempty_nontrivial_tail_capacity": 0,
+    "fixture_limits": "Local source closures need not extend to paired E/H2. Known E controls are (a,e)=(2,1),(6,1),(18,4), outside H2. Relaxed prime forests are explicitly labelled. Test caps are never theorem premises.",
+    "commands_from_repo_root": [
+      "python Erdos1052/Reports/arbitrary-block-cancellation-20261206/audit.py",
+      "python Erdos1052/Reports/arbitrary-block-cancellation-20261206/independent_check.py",
+      "python Erdos1052/Reports/arbitrary-block-cancellation-20261206/source_probe.py",
+      "python Erdos1052/Reports/arbitrary-block-cancellation-20261206/source_check.py"
+    ]
+  },
+  "review": {
+    "file": "INDEPENDENT_REVIEW.md",
+    "final_review_sha256": "d50370cc274f950c1054fa0118916514d7982fddf2aa8afb93a5a943d86b388d",
+    "proof_sha256": "c100f5900fff31c53268562817eb48650976e65a1fd46555473a691e7d43dead",
+    "readme_sha256": "1ce1c64f3a4f0dde4b6f105d4cc802f04d492c9a60d24e2cae076b452fa3c629",
+    "resolved_points": [
+      "README separates the every-j bound from taking a minimum.",
+      "Bounded X implies bounded t_2; fixed X implies fixed t_2.",
+      "X,Y, positivity and finite-set hypotheses stated.",
+      "Binary versus five-source grammar conclusions distinguished."
+    ]
+  },
+  "literature_and_history": {
+    "historical_audit": "SOURCE_HISTORY.md",
+    "chain_audit": "CHAIN_REVIEW.md",
+    "read_scope": "Seven relevant original archived reports read in full this continuation, plus targeted older ledger entries; previous broader literature audit reused. Not a full archive reproof or full rerun.",
+    "primary_pdf_reread": "https://www.fq.math.ca/Scanned/27-4/graham.pdf",
+    "external_theorems_used_in_new_proof": "None beyond elementary algebra and counting; older source-history results retain their own stated external dependencies."
+  },
+  "files": {
+    "CHAIN_REVIEW.md": {
+      "bytes": 8476,
+      "sha256": "ea8cb3687aec9082dcbd0e1990f0de22aef821da82b8a33b8c52dc7078d44360",
+      "git_blob_sha1": "41540307318d927a0cb004ff4f0d3983142215ff"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 17981,
+      "sha256": "d50370cc274f950c1054fa0118916514d7982fddf2aa8afb93a5a943d86b388d",
+      "git_blob_sha1": "b1ca5f7e857aab9100ccfd24b25fbac25830c2c1"
+    },
+    "PROOF.md": {
+      "bytes": 16994,
+      "sha256": "c100f5900fff31c53268562817eb48650976e65a1fd46555473a691e7d43dead",
+      "git_blob_sha1": "16b72ead0ff958af539c90a68c67202022c13fe2"
+    },
+    "README.md": {
+      "bytes": 9264,
+      "sha256": "1ce1c64f3a4f0dde4b6f105d4cc802f04d492c9a60d24e2cae076b452fa3c629",
+      "git_blob_sha1": "9b2b11e7c54004ae3dde440260f1fa6dbb2a4fb1"
+    },
+    "SOURCE_HISTORY.md": {
+      "bytes": 22310,
+      "sha256": "9fc5b2c4e45529f75e1fddecfeff0d8768d47f4029b12fbed962173372d59d0f",
+      "git_blob_sha1": "0a1f26dee0273ad9a92e6fee68c6f6705c6154d7"
+    },
+    "audit-result.json": {
+      "bytes": 3742,
+      "sha256": "dcdde9c01cf65f3eaaea2b284fc201c0e87fc6b7db205d01fabd22146c46da96",
+      "git_blob_sha1": "42837e300475d8c25be81333263494535d9ee51f"
+    },
+    "audit.py": {
+      "bytes": 11910,
+      "sha256": "cd76cdccc0295cde991c908755641c00a8610d2656d1cfeff79f39ccbb93faa7",
+      "git_blob_sha1": "4d6567a25e8238c6fb9aac3ca0c9c7734203a710"
+    },
+    "independent_check.json": {
+      "bytes": 3837,
+      "sha256": "4b4bfa3b75e5e618fb3329f6c4408af1e20c89d64fb1584985cd440d47886f31",
+      "git_blob_sha1": "0dd893819b6a4d52f7818bdfc8ee157ec0f60c13"
+    },
+    "independent_check.py": {
+      "bytes": 15262,
+      "sha256": "e503c2c0752b00cf52cc4ce95c1a8c88e3c782ef9b79eed13c4a7902ad7ea210",
+      "git_blob_sha1": "0eb74498bb9e5d8176667be9de7eaeae5af32b5a"
+    },
+    "source_check.json": {
+      "bytes": 1818,
+      "sha256": "33fc33bfe97cf20b26f2faa3fbdcf091747098ac19d580f093811ff21c06026c",
+      "git_blob_sha1": "f26288db44d19aaf58b527b40a5a56527f3b2270"
+    },
+    "source_check.py": {
+      "bytes": 6975,
+      "sha256": "7a8f77d2abeab57d66aab88636c808b2b3a3a2a419a895ddbce8db7a192e0f59",
+      "git_blob_sha1": "e2873b134874bb28aa6c7ffeeb7111989076dc46"
+    },
+    "source_probe.json": {
+      "bytes": 4797,
+      "sha256": "468fc67f3ac388d3ea2f0eaac28b810799914c168364b72b41e050ec7733bece",
+      "git_blob_sha1": "5ec7a63ae13f91c049d249d5f99fc7ff361f9473"
+    },
+    "source_probe.py": {
+      "bytes": 10797,
+      "sha256": "beebfdd3d6a2cc3027e315683dd5134c7bfd851ffb94aaf6a5a9ae19494a64d6",
+      "git_blob_sha1": "1b2b950a6d9749052e67aae87b5657dbe9516491"
+    }
+  },
+  "hash_note": "Companion files are hashed before publication. verification.json excludes itself. Immutable report readback and append-only ledger publication are separately recorded in the ledger."
+}
