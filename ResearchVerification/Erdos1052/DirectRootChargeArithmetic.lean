@@ -25,12 +25,13 @@ theorem row_two_charge_even (p w J : ℕ) (hp : p % 3 = 1)
       (2 * 5 ^ w) % 3 = ((2 % 3) * (5 ^ w % 3)) % 3 :=
         Nat.mul_mod 2 (5 ^ w) 3
       _ = 1 := by
-        rw [five_pow_mod_three] <;> norm_num [hw]
+        rw [five_pow_mod_three]
+        norm_num [hw]
   have hz : (2 * 5 ^ w * J) % 3 = 1 := by
     calc
       (2 * 5 ^ w * J) % 3 = (((2 * 5 ^ w) % 3) * (J % 3)) % 3 :=
         Nat.mul_mod (2 * 5 ^ w) J 3
-      _ = 1 := by rw [hm, hJ] <;> norm_num
+      _ = 1 := by rw [hm, hJ]
   rw [hrow, hz] at h
   omega
 
@@ -44,12 +45,13 @@ theorem row_four_charge_odd (p w J : ℕ) (hp : p % 3 = 1)
       (4 * 5 ^ w) % 3 = ((4 % 3) * (5 ^ w % 3)) % 3 :=
         Nat.mul_mod 4 (5 ^ w) 3
       _ = 1 := by
-        rw [five_pow_mod_three] <;> norm_num [hw]
+        rw [five_pow_mod_three]
+        norm_num [hw]
   have hz : (4 * 5 ^ w * J) % 3 = 1 := by
     calc
       (4 * 5 ^ w * J) % 3 = (((4 * 5 ^ w) % 3) * (J % 3)) % 3 :=
         Nat.mul_mod (4 * 5 ^ w) J 3
-      _ = 1 := by rw [hm, hJ] <;> norm_num
+      _ = 1 := by rw [hm, hJ]
   rw [hrow, hz] at h
   omega
 
