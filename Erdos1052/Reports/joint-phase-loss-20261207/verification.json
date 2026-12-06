@@ -1,0 +1,47 @@
+{
+  "status": "C finite regressions only; no actual H2 witnesses",
+  "primary": {
+    "known_exact_E_controls": [
+      [
+        2,
+        1,
+        1,
+        2
+      ],
+      [
+        6,
+        1,
+        1,
+        2
+      ],
+      [
+        18,
+        4,
+        3,
+        6
+      ]
+    ],
+    "ordered_pairs": 9,
+    "changed_transfer_pairs": 4,
+    "directional_loss_checks": 4,
+    "synthetic_scalar_profiles": 22350,
+    "phase_separation_checks": 22350,
+    "local_source_forests": 9,
+    "tail_checks": 207,
+    "tail_induction_regressions": 284
+  },
+  "independent": {
+    "known_exact_controls": 3,
+    "cross_product_checks": 18,
+    "independent_transfer_gaps": 15000,
+    "threshold_exponent_checks": 45000,
+    "tail_regressions": 73
+  },
+  "extra_larger_transfer_threshold_regressions": 960,
+  "replays": "primary and independent each run twice byte-identical",
+  "limitations": "counts overlap; synthetic scalar profiles not realized forests; finite checks not proofs of Matveev or limiting results; local Lean exit127 (command absent)",
+  "local_programs_sha256": {
+    "audit": "2b209b48baa9d671ddcdfb667616dff2bd144e223f49387886919e57bbcd68b3",
+    "independent": "4694b18036a12e1200303d92f9361c928c8fc425a60150ec81c8183b87a9dc0d"
+  }
+}
