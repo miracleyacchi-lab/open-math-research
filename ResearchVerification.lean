@@ -168,3 +168,4 @@ import ResearchVerification.Friedland.SharedCrossPairArithmetic
 import ResearchVerification.Erdos1052.PeriodicPathCompressionArithmetic
 import ResearchVerification.Erdos1052.NestedPowerGrammarArithmetic
 import ResearchVerification.Friedland.FractionalArmGrowthArithmetic
+import ResearchVerification.Erdos1052.CutLatticeArithmetic
