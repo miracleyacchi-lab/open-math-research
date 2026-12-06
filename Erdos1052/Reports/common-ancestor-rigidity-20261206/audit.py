@@ -36,7 +36,7 @@ def check(beta,n,d,Q,roots,kind,transfer=None):
     gamma=7-beta;par={};ch={}
     for p in roots:
         pp,cc=tree(p)
-        if set(pp)&set(par):return
+        if set(par)&set(pp):return
         par.update(pp);ch.update(cc)
     S=set(par)
     if not S or len(S)>13 or abundance(S)>=2:return
