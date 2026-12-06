@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-07",
+  "primary": {
+    "packet_residues": 32,
+    "packet_prime_residues": 49,
+    "packet_product_identities": 32,
+    "pure_odd_gap": 999,
+    "local_root_parity": 53,
+    "charged_local_root": 41,
+    "uncharged_local_root": 12
+  },
+  "independent": {
+    "packet_residues": 128,
+    "escape_subset_counts": 78,
+    "local_root_parity": 53,
+    "charged_local_root": 41,
+    "uncharged_local_root": 12
+  },
+  "replay": "both corrected programs twice byte identical; common counts and ten examples equal",
+  "scope": "local controls not H2 solutions; primary full odd source scan a<=63 only a=1 admissible; first independent successor bug corrected",
+  "prior_verified": {
+    "run": 47673250624,
+    "commit": "2345dd652e07c92a18be5c214a5170d4e39b1676",
+    "job": 146157115137,
+    "scope": "TransitionDigitRunArithmetic auxiliary arithmetic only"
+  },
+  "local_lean": "absent; new module unverified pending exact CI",
+  "sha256": {
+    "proof": "d87d7bccdf59f71260fe47f51352cbc36dbf25b6a84e39ec421de05a0acbf2b5",
+    "audit": "2543c8ba5fcebce7d7816eda8a22c7cadeb3101ed28810f7e88233e24631aa4b",
+    "independent": "4ef6c14471b6015dbfd9ed739f007648a55310a60042ef1620ea4fe27d669926",
+    "lean": "c90c73e949afbf2a8a8e763de1c33dd0aa6f261247c72eefe3e0be10a494ea2f"
+  }
+}
