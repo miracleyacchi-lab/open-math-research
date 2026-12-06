@@ -4,7 +4,7 @@ import numpy as np
 def rref(a,p):
  a=np.array(a,dtype=np.int64).copy()%p; nr,nc=a.shape;k=0;piv=[]
  for j in range(nc):
-  ix=np.flatnonzero(a[k:,j])
+  ix=np.flatnonzero(a[k:,j]);
   if not len(ix):continue
   i=k+int(ix[0]);a[[k,i]]=a[[i,k]];a[k]=a[k]*pow(int(a[k,j]),-1,p)%p
   f=a[:,j].copy();f[k]=0;a=(a-f[:,None]*a[k])%p;piv.append(j);k+=1
