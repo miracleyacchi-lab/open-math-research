@@ -179,3 +179,4 @@ import ResearchVerification.Erdos1052.WeightedChainCancellationArithmetic
 import ResearchVerification.Friedland.ExactMixedCutArithmetic
 import ResearchVerification.Friedland.MultiReceiverBudget
 import ResearchVerification.Erdos1052.WeightedMonomialArithmetic
+import ResearchVerification.Friedland.GrassmannProjectionCap
