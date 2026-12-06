@@ -18,8 +18,10 @@ theorem crossActiveSelectorBudget {Z : Type*} [Fintype Z] (A B q : ℕ)
     | inl x =>
       cases y with
       | inl y =>
-        have h₁ : active x.1 = active y.1 := congrArg Prod.fst h
-        have h₂ : x.2 = y.2 := congrArg Prod.snd h
+        have h' : (active x.1, x.2) = (active y.1, y.2) := h
+        have h₁ : active x.1 = active y.1 :=
+          congrArg (fun z : Z × Fin q => z.1) h'
+        have h₂ : x.2 = y.2 := congrArg (fun z : Z × Fin q => z.2) h'
         exact congrArg Sum.inl (Prod.ext (ha h₁) h₂)
       | inr y => exact False.elim (hd x.1 y (congrArg Prod.fst h))
     | inr x =>
