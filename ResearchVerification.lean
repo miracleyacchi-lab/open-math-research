@@ -172,3 +172,4 @@ import ResearchVerification.Erdos1052.CutLatticeArithmetic
 import ResearchVerification.Friedland.UniformRatioFlowArithmetic
 import ResearchVerification.Erdos1052.FrontierResidualRankArithmetic
 import ResearchVerification.Erdos1052.PrivateCoordinatePackingArithmetic
+import ResearchVerification.Friedland.ReciprocalGaleArithmetic
