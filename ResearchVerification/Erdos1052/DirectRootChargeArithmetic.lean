@@ -18,7 +18,8 @@ theorem five_pow_mod_three (w : ℕ) :
 theorem row_two_charge_even (p w J : ℕ) (hp : p % 3 = 1)
     (hJ : J % 3 = 1) (hrow : p + 1 = 2 * 5 ^ w * J) : w % 2 = 0 := by
   have h : (p + 1) % 3 = 2 := by omega
-  rw [hrow, Nat.mul_mod, hJ, Nat.mul_mod, five_pow_mod_three] at h
+  rw [hrow, Nat.mul_mod (2 * 5 ^ w) J 3, hJ,
+    Nat.mul_mod 2 (5 ^ w) 3, five_pow_mod_three] at h
   by_contra hn
   have hw : w % 2 = 1 := by omega
   norm_num [hw] at h
@@ -26,7 +27,8 @@ theorem row_two_charge_even (p w J : ℕ) (hp : p % 3 = 1)
 theorem row_four_charge_odd (p w J : ℕ) (hp : p % 3 = 1)
     (hJ : J % 3 = 1) (hrow : p + 1 = 4 * 5 ^ w * J) : w % 2 = 1 := by
   have h : (p + 1) % 3 = 2 := by omega
-  rw [hrow, Nat.mul_mod, hJ, Nat.mul_mod, five_pow_mod_three] at h
+  rw [hrow, Nat.mul_mod (4 * 5 ^ w) J 3, hJ,
+    Nat.mul_mod 4 (5 ^ w) 3, five_pow_mod_three] at h
   by_contra hn
   have hw : w % 2 = 0 := by omega
   norm_num [hw] at h
