@@ -5,7 +5,7 @@ namespace Erdos1052
 
 /-- One of the two interior integer shifts gives a height gap for spread three. -/
 theorem spread_three_height_gap (w0 w1 w2 w3 d : ℕ)
-    (h0 : d ≤ w0) (h3 : d ≤ w3) (hm : 2 * d ≤ w1 + w2) :
+    (_h0 : d ≤ w0) (_h3 : d ≤ w3) (hm : 2 * d ≤ w1 + w2) :
     (w0 + d ≤ w0 + w1 + w2 + w3 ∧
       w2 + 2 * w3 + d ≤ w0 + w1 + w2 + w3) ∨
     (w3 + d ≤ w0 + w1 + w2 + w3 ∧
