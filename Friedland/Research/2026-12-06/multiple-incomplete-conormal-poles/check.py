@@ -82,8 +82,7 @@ def witness(u,v,d,l,p,rng):
     for attempt in range(1,21):
         delta,eps,eta=map(int,rng.integers(1,p,3));tall=list(ts);Yall=[];Aall=[]
         for i,Yi in enumerate(Y):
-            Yi=Yi.copy();Yi[0]=(Yi[0]+delta*Yi[1])%p;Yall.append(Yi)
-            Aall.append(eta*cs[:,i]*np.arange(u-1)%p)
+            Yi=Yi.copy();Yi[0]=(Yi[0]+delta*Yi[1])%p;Yall.append(Yi);Aall.append(eta*cs[:,i]*np.arange(u-1)%p)
         for j,(a,i,Yi,eig) in enumerate(assigned,1):
             tnew=(ts[i]+eps*j)%p;tall.append(tnew);YY=[]
             for y in Yi:
