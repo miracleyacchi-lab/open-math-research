@@ -155,3 +155,4 @@ import ResearchVerification.Erdos1052.DistributedPathArithmetic
 import ResearchVerification.Friedland.FullMarkPencilArithmetic
 import ResearchVerification.Friedland.LocalPencilJetArithmetic
 import ResearchVerification.Erdos1052.MultiRootSlackArithmetic
+import ResearchVerification.Friedland.CyclicLineUnionArithmetic
