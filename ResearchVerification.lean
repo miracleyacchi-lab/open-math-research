@@ -195,3 +195,4 @@ import ResearchVerification.Friedland.ExpandedReserveTransport
 import ResearchVerification.Erdos1052.SwitchCorrectedPhaseArithmetic
 import ResearchVerification.Erdos1052.MinimumSourceStepArithmetic
 import ResearchVerification.Friedland.TransportDegreeObstruction
+import ResearchVerification.Erdos1052.NestedBandPackingArithmetic
