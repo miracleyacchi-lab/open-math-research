@@ -39,7 +39,7 @@ def check(a,b,c,d,qs,p,seed):
     H=null((X[:,:,None]*Y[:,None,:]).reshape(r,a*b),p);assert H.shape[1]==D
     H3=H.reshape(a,b,D);K=[]
     for i in range(r):
-        A=np.concatenate([(H3*Y[i][None,:,None]).sum(axis=1),(H3*X[i][:,None,None]).sum(axis=0)%p],axis=0)%p
+        A=np.concatenate([(H3*Y[i][None,:,None]).sum(axis=1),(H3*X[i][:,None,None]).sum(axis=0)],axis=0)%p
         N=null(A,p);assert N.shape[1]==d;K.append(N)
     src=[list(range(i*(L+1),(i+1)*(L+1))) for i in range(f)]
     start=f*(L+1);recv=[list(range(start+i*L,start+(i+1)*L)) for i in range(k-f)]
