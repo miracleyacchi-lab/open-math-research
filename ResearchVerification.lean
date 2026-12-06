@@ -183,3 +183,4 @@ import ResearchVerification.Friedland.GrassmannProjectionCap
 import ResearchVerification.Erdos1052.TransitionDigitRunArithmetic
 import ResearchVerification.Friedland.MultiAnchorGaleArithmetic
 import ResearchVerification.Erdos1052.DirectRootChargeArithmetic
+import ResearchVerification.Friedland.CollisionTreeBudget
