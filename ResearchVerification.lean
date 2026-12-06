@@ -176,3 +176,4 @@ import ResearchVerification.Friedland.ReciprocalGaleArithmetic
 import ResearchVerification.Friedland.TwoSliceArithmetic
 import ResearchVerification.Friedland.HighDensityRowJetArithmetic
 import ResearchVerification.Erdos1052.WeightedChainCancellationArithmetic
+import ResearchVerification.Friedland.ExactMixedCutArithmetic
