@@ -1,0 +1,59 @@
+{
+  "examples": [
+    {
+      "new": [
+        6,
+        1
+      ],
+      "old": [
+        2,
+        1
+      ],
+      "root_products": {
+        "2->2": 1,
+        "2->5": 1,
+        "5->2": 1,
+        "5->5": 3
+      }
+    },
+    {
+      "new": [
+        18,
+        4
+      ],
+      "old": [
+        2,
+        1
+      ],
+      "root_products": {
+        "2->2": 1,
+        "2->5": 1,
+        "5->2": 3,
+        "5->5": 1
+      }
+    },
+    {
+      "new": [
+        18,
+        4
+      ],
+      "old": [
+        6,
+        1
+      ],
+      "root_products": {
+        "2->2": 13,
+        "2->5": 1,
+        "5->2": 3,
+        "5->5": 1
+      }
+    }
+  ],
+  "new_color_partitions": 6,
+  "old_component_charge_checks": 12,
+  "old_root_partitions": 6,
+  "path_root_accounting": 3,
+  "proper_pairs": 3,
+  "same_base_root_divisibility": 6,
+  "switch_root_identity": 3
+}
