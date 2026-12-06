@@ -1,0 +1,309 @@
+{
+  "date_jst": "2026-12-06",
+  "status": {
+    "paper_proof": "M: complete; independently mathematically reviewed",
+    "finite_checks": "C: all three completed with PASS",
+    "new_lean_kernel_acceptance": false,
+    "H2": "OPEN",
+    "Erdos_1052": "OPEN",
+    "worldwide_priority_claim": false
+  },
+  "baseline": {
+    "repository": "miracleyacchi-lab/open-math-research",
+    "branch": "main",
+    "start_commit": "7440a70fbb9656d64db3d591ee634fc4fddc0a62",
+    "ledger_blob": "e08adf0fce37c935ca0d21f16102ec6ec13964a0",
+    "publication_preflight_head": "e32b62170098ed7fd3fb2458939cfa1d7723ed12",
+    "concurrent_changes": "Friedland two-slice artifacts and active scalar import added after baseline; preserve these through CAS publication. Erdős ledger content unchanged at preflight."
+  },
+  "theorem_scope": {
+    "equation": "(2^a+1)(5^e+1) product_(p in P)(p+1) = 2^(a+1) 5^e product_(p in P)p; a,e>=1; P distinct primes outside {2,5}",
+    "H2_parity": "Both parities; Odd e -> e % 6 = 1; e>=41 plus the archived remaining congruence conditions.",
+    "families": "Any r>=1 selected distinct currently removable roots at any ancestor ideal; all 2^r one-step Boolean removals. Promoted children are not removed in the same choice.",
+    "geometric_mean": "GM_B g_B <= Q^epsilon_r; epsilon_r=min_(1<=j<=r) (2^(-j)+j(2^j-2)/(4r)); epsilon_r -> 0 as r -> infinity.",
+    "all_theta_exponential_tail": "For 0<theta<1, s=ceil(2/theta), f=floor(s^2/4), j=floor(r(s theta-1)/f); #{g_B>=Q^theta}/2^r <= min(1,(s-1)2^(-j)). For theta>=1 the family is empty.",
+    "strong_high_threshold_counts": "#{g_B>=Q^(5/6)}<=2 and #{g_B>=Q^(4/5)}<=4 within each chosen one-step family.",
+    "not_proved": [
+      "A bound on a, e, X, frontier width, or all ancestor ideals",
+      "Existence of low-height blocks or large protected moduli",
+      "A bound on sparse cancellation returns on arbitrary deep cut chains",
+      "A relation forcing r to tend to infinity when a or e tends to infinity"
+    ],
+    "prior_fixed_X_result": "The older charged-prefix bound already bounds five-source e for fixed X. This continuation does not reprove or newly claim it; binary a divergence remains open."
+  },
+  "verification": {
+    "environment": {
+      "python": "3.12.16",
+      "sympy": "1.14.0",
+      "lean_or_lake_available": false
+    },
+    "commands_from_repository_root": [
+      "python Erdos1052/Reports/weighted-cancellation-codes-20261206/audit.py",
+      "python Erdos1052/Reports/weighted-cancellation-codes-20261206/independent_check.py",
+      "python Erdos1052/Reports/weighted-cancellation-codes-20261206/obstruction_check.py"
+    ],
+    "primary": {
+      "result": "audit-result.json",
+      "status": "PASS",
+      "counts": {
+        "abstract_code_families": 65812,
+        "abstract_code_multipoint_families": 65778,
+        "abstract_code_nonempty_families": 65808,
+        "abstract_families_are_not_source_witnesses": 1,
+        "all_coordinate_mean_bounds": 9098,
+        "all_theta_exponential_empty_tail": 1211,
+        "all_theta_exponential_fiber_capacity_trivial": 1204,
+        "all_theta_exponential_fiber_checks": 3450,
+        "all_theta_exponential_nonempty": 49,
+        "all_theta_exponential_tail_checks": 1260,
+        "arbitrary_small_subfamily_product_checks": 25784,
+        "arithmetic_pair_separation_checks": 94420,
+        "cube_scope_explicit_relaxed_controls": 51,
+        "cube_scope_known_exact_E_outside_H2": 70,
+        "cube_scope_local_source": 110,
+        "cube_scope_relaxed_complete_prime_forest": 4552,
+        "cubes": 4783,
+        "cut_residual_identities": 3069,
+        "exact_source_excess_refinements": 9098,
+        "exact_weighted_plotkin_checks": 68290,
+        "fiber_product_divisibilities": 18049,
+        "known_exact_E_controls": 3,
+        "plotkin_zero_or_one_member_boundaries": 23101,
+        "profiles_explicit_relaxed_controls": 3,
+        "profiles_known_exact_E_outside_H2": 6,
+        "profiles_local_source": 8,
+        "profiles_relaxed_complete_prime_forest": 252,
+        "rejected_small_source_inputs": 64,
+        "shared_modulus_families": 12947,
+        "shared_modulus_multipoint_families": 1821,
+        "shared_modulus_nonempty_families": 9322,
+        "source_exponential_tail_checks": 900,
+        "source_four_member_threshold_checks": 180,
+        "source_four_member_threshold_nonempty": 0,
+        "source_markov_nonempty_1_2": 4,
+        "source_markov_nonempty_1_4": 42,
+        "source_markov_nonempty_2_3": 0,
+        "source_markov_nonempty_3_4": 0,
+        "source_markov_nonempty_3_5": 3,
+        "source_markov_nonempty_4_5": 0,
+        "source_markov_nonempty_5_6": 0,
+        "source_markov_tail_checks": 1260,
+        "source_scale_mean_integer_checks": 307,
+        "source_two_member_threshold_checks": 180,
+        "source_two_member_threshold_nonempty": 0,
+        "weighted_ball_packing_checks": 91391,
+        "weighted_projection_checks": 151789,
+        "whole_g_tail_families": 12632,
+        "whole_g_tail_multipoint_families": 691,
+        "whole_g_tail_nonempty_families": 5952,
+        "width_1": 1834,
+        "width_2": 1931,
+        "width_3": 726,
+        "width_4": 240,
+        "width_5": 48,
+        "width_6": 4,
+        "zero_width_boundary_cubes": 269
+      },
+      "fixture_dependency": "../boolean-cut-cancellation-20261206/audit.py",
+      "fixture_dependency_blob": "0c6e7d6c9ad717adc049ec51ded6ebc04dd72ee8",
+      "independence": "Reuses only previous primary source/prime-tree builders; current inequality checks separately implemented."
+    },
+    "independent": {
+      "result": "independent_check.json",
+      "status": "PASS",
+      "counts": {
+        "actual_source_exponential_capacity_vacuous_five_sixths": 70,
+        "actual_source_exponential_capacity_vacuous_four_fifths": 70,
+        "actual_source_exponential_capacity_vacuous_one_fourth": 200,
+        "actual_source_exponential_capacity_vacuous_one_half": 200,
+        "actual_source_exponential_cube_bounds_five_sixths": 47,
+        "actual_source_exponential_cube_bounds_four_fifths": 47,
+        "actual_source_exponential_cube_bounds_one_fourth": 47,
+        "actual_source_exponential_cube_bounds_one_half": 47,
+        "actual_source_exponential_empty_fibers_five_sixths": 94,
+        "actual_source_exponential_empty_fibers_four_fifths": 94,
+        "actual_source_exponential_empty_fibers_one_fourth": 184,
+        "actual_source_exponential_empty_fibers_one_half": 198,
+        "actual_source_exponential_fibers_five_sixths": 94,
+        "actual_source_exponential_fibers_four_fifths": 94,
+        "actual_source_exponential_fibers_one_fourth": 200,
+        "actual_source_exponential_fibers_one_half": 200,
+        "actual_source_exponential_nonempty_fibers_five_sixths": 0,
+        "actual_source_exponential_nonempty_fibers_four_fifths": 0,
+        "actual_source_exponential_nonempty_fibers_one_fourth": 16,
+        "actual_source_exponential_nonempty_fibers_one_half": 2,
+        "actual_source_exponential_nonempty_nontrivial_capacity_five_sixths": 0,
+        "actual_source_exponential_nonempty_nontrivial_capacity_four_fifths": 0,
+        "actual_source_exponential_nonempty_nontrivial_capacity_one_fourth": 0,
+        "actual_source_exponential_nonempty_nontrivial_capacity_one_half": 0,
+        "actual_source_fixed_tail_at_least_two_five_sixths": 0,
+        "actual_source_fixed_tail_at_least_two_four_fifths": 0,
+        "actual_source_fixed_tail_five_sixths": 47,
+        "actual_source_fixed_tail_four_fifths": 47,
+        "actual_source_fixed_tail_nonempty_five_sixths": 0,
+        "actual_source_fixed_tail_nonempty_four_fifths": 0,
+        "actual_source_global_product_tail_five_sixths": 88,
+        "actual_source_global_product_tail_four_fifths": 88,
+        "actual_source_global_product_tail_nonempty_five_sixths": 0,
+        "actual_source_global_product_tail_nonempty_four_fifths": 0,
+        "actual_source_global_product_tail_nonempty_one_fourth": 28,
+        "actual_source_global_product_tail_nonempty_one_half": 2,
+        "actual_source_global_product_tail_one_fourth": 88,
+        "actual_source_global_product_tail_one_half": 88,
+        "actual_source_observed_threshold_five_sixths": 0,
+        "actual_source_observed_threshold_four_fifths": 0,
+        "all_k_global_product_bounds": 5965,
+        "cheap_return_relaxed_profiles": 1,
+        "common_modulus_ball_packings": 9449,
+        "common_modulus_coordinate_projections": 33180,
+        "common_modulus_empty_families": 0,
+        "common_modulus_families": 9449,
+        "common_modulus_nontrivial_pair_product_bounds": 1551,
+        "common_modulus_pair_distances": 5462,
+        "common_modulus_prefix_bounds": 9449,
+        "common_modulus_singleton_families": 7898,
+        "cube_pair_integer_inequalities": 85790,
+        "cubes_dimension_1": 794,
+        "cubes_dimension_2": 988,
+        "cubes_dimension_3": 657,
+        "cubes_dimension_4": 240,
+        "cubes_dimension_5": 48,
+        "cubes_dimension_6": 4,
+        "known_exact_E_controls_outside_H2": 3,
+        "large_g_tail_ball_packings": 2857,
+        "large_g_tail_coordinate_projections": 12396,
+        "large_g_tail_empty_families": 0,
+        "large_g_tail_families": 2857,
+        "large_g_tail_nontrivial_pair_product_bounds": 406,
+        "large_g_tail_pair_distances": 1847,
+        "large_g_tail_prefix_bounds": 2857,
+        "large_g_tail_singleton_families": 2451,
+        "local_source_profiles": 7,
+        "observed_tail_thresholds": 6439,
+        "positive_relaxed_saturation_profiles": 1,
+        "profile_ideals": 2992,
+        "rejected_local_source_inputs": 27,
+        "relaxed_prime_profiles": 252,
+        "small_k_collision_product_bounds": 5909,
+        "small_k_fiber_integer_divisibilities": 13637,
+        "small_subset_gcd_product_divisibilities": 169305,
+        "small_subset_with_multiple_nonunit_g": 30728,
+        "strict_strengthening_pair_instances": 85790,
+        "tail_thresholds_with_mu_at_most_one": 3582
+      },
+      "independence": "Standard-library trial division, complete-forest builder, ideal enumeration, abundance, and relaxed-target selection are copied/adapted from this agent's linear_independent_check.py. This is an independent weighted-check implementation, not a newly independent forest-builder implementation. No primary audit is imported."
+    },
+    "obstructions": {
+      "result": "obstruction_check.json",
+      "status": "PASS",
+      "counts": {
+        "relaxed_two_source_families": 4,
+        "dual_cut_checks": 64,
+        "weighted_pair_checks": 224,
+        "joint_low_prime_power_checks": 196,
+        "mixed_modulus_root_product_checks": 3360,
+        "genuine_E_control": 1
+      },
+      "independence": "Separate standard-library exact arithmetic; no primary or independent weighted checker imported."
+    },
+    "limits": [
+      "Counts overlap and are not numbers of independent theorems.",
+      "Small actual local source closures need not extend to exact E/H2.",
+      "Known exact-E controls (a,e)=(2,1),(6,1),(18,4) are outside H2.",
+      "Relaxed complete prime forests and abstract weighted codes are explicitly distinct from actual source witnesses.",
+      "High thresholds theta=4/5 and 5/6 have no nonempty actual-source family in these tests.",
+      "Independent all-theta source fixtures have zero nonempty fibers with nontrivial cardinality capacity for theta=1/4,1/2,4/5,5/6; positive examples at lower thresholds are explicitly marked capacity-trivial.",
+      "Finite caps are testing choices, never theorem premises.",
+      "Paper proofs, not extrapolation from finite examples, establish the unbounded-r statements."
+    ]
+  },
+  "review": {
+    "file": "INDEPENDENT_REVIEW.md",
+    "original_review_sha256": "91a362e9e0635efb77992638e0d3640f68487156b6f9bea549345a8685cf302e",
+    "review_result": "No mathematical error found in final proof, including (20a)-(20b). Editorial fixes applied: P_0 defined before use, theta domain clarified, missing LaTeX spacing backslashes repaired, companion file names normalized. Historical note uses the correct non-strict root bound R<=Q.",
+    "history_file": "HISTORY_AND_OBSTRUCTIONS.md",
+    "history_scope": "Searched full available ledger plus its latest tail; read relevant predecessor reports. Not a new full reproof of every historical file or a claim that every external article was retrieved.",
+    "final_release_review": "PASS: independent comparison of README/verification theorem scope, M/C/OPEN labels, all three result counts, manifest hashes, fixture blob, and exact epsilon table. Prior arbitrary-radius common-prime-power result explicitly acknowledged."
+  },
+  "primary_coding_sources": [
+    {
+      "author": "R. W. Hamming",
+      "year": 1950,
+      "title": "Error Detecting and Error Correcting Codes",
+      "doi": "10.1002/j.1538-7305.1950.tb00463.x",
+      "access": "Publisher bibliographic page; full text not claimed."
+    },
+    {
+      "author": "M. Plotkin",
+      "year": 1960,
+      "title": "Binary codes with specified minimum distance",
+      "doi": "10.1109/TIT.1960.1057584",
+      "access": "IEEE metadata/abstract retrieval; direct article open unavailable. All needed counting steps proved in PROOF.md."
+    },
+    {
+      "author": "R. C. Singleton",
+      "year": 1964,
+      "title": "Maximum Distance q-Nary Codes",
+      "doi": "10.1109/TIT.1964.1053661",
+      "access": "Original three-page paper retrieved; Theorem 1 and projection proof checked."
+    }
+  ],
+  "files": {
+    "CHAIN_OBSTRUCTION.md": {
+      "bytes": 5688,
+      "sha256": "5dc464f1001327d2c8b042147ebbd747cecb23d9577e6f58bf85adc30e75a0d6",
+      "git_blob_sha1": "a008927fafc90ad0105d6a1434ecbc6e40e51323"
+    },
+    "HISTORY_AND_OBSTRUCTIONS.md": {
+      "bytes": 18532,
+      "sha256": "696065c8a03d1aa08b4062de3bfcb9116fe0b9eaa5b5b53eaebaa94aeb56e49e",
+      "git_blob_sha1": "83809b60040880ca01c8f254f71ee7b577918441"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 25615,
+      "sha256": "91a362e9e0635efb77992638e0d3640f68487156b6f9bea549345a8685cf302e",
+      "git_blob_sha1": "af313266c6d279df9734e977561da9fceb5b837f"
+    },
+    "PROOF.md": {
+      "bytes": 22743,
+      "sha256": "177ced119d4f8082fa47ace6a8085bf6bbd9074b4b80ccad42f4ca789c846026",
+      "git_blob_sha1": "4a4796b2b4d370a5150beae58931f76e920f00f9"
+    },
+    "README.md": {
+      "bytes": 10930,
+      "sha256": "d08b1206f447607285d04574b818a6b616deee7d9b5433605a6fde8c21805fc4",
+      "git_blob_sha1": "bc624d53a3539079557288e0eef7d01f921258d6"
+    },
+    "audit-result.json": {
+      "bytes": 5090,
+      "sha256": "851e5776e78278a84fda96e4c5fec2264928157d64483e55ec61d34bb5f8e352",
+      "git_blob_sha1": "698aeb6688b29f46e329362078ca0c3c764792d0"
+    },
+    "audit.py": {
+      "bytes": 14761,
+      "sha256": "94a4773829d4ba4a67eac60ee8718edc9c3d3bdcb322d09ccbee15c7f23d2660",
+      "git_blob_sha1": "c82494b10491e959034d2722a572a8689616101c"
+    },
+    "independent_check.json": {
+      "bytes": 5873,
+      "sha256": "acc4d96133213c837c36baab73fa8fceef05504b3c9487a810a24b7935faa6c3",
+      "git_blob_sha1": "3f60147e9625158613b75dfc49350ec5bd39fb08"
+    },
+    "independent_check.py": {
+      "bytes": 22852,
+      "sha256": "5005fb6bf2ba2a4b8a87ff67ed832350654222a89d40455f1e3d267910023bde",
+      "git_blob_sha1": "19a7b08f56a2a02b17fdbba67b1327b798c95556"
+    },
+    "obstruction_check.json": {
+      "bytes": 4575,
+      "sha256": "22c305aead91a2348ca9dafba66c828fb69bef23693dbb0ef8f94df6ae9b7f9c",
+      "git_blob_sha1": "2c4fe234c0c69a8a710469ac9b77f4af74b53835"
+    },
+    "obstruction_check.py": {
+      "bytes": 7304,
+      "sha256": "9af30f23f92c2704d89790ac425eae7eb8b75cc830a5dcca3466add0d86d8297",
+      "git_blob_sha1": "828253d8594f4928516004b8376671351db7f696"
+    }
+  },
+  "hash_note": "Hashes cover the listed final companion files before immutable publication; verification.json excludes itself. Publication commits and readback evidence are recorded in the appended LEDGER entry and user-facing report."
+}

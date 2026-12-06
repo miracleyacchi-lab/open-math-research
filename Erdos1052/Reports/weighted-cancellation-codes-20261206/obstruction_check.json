@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "scope": "Exact finite checks for obstructions; not a proof of H2 or an independent replay of the main weighted-code theorem.",
+  "implementation": "Python standard library only; imports no main/previous audit code.",
+  "counts_overlap": true,
+  "counts": {
+    "relaxed_two_source_families": 4,
+    "dual_cut_checks": 64,
+    "weighted_pair_checks": 224,
+    "joint_low_prime_power_checks": 196,
+    "mixed_modulus_root_product_checks": 3360,
+    "genuine_E_control": 1
+  },
+  "leaf_sets": {
+    "binary": [
+      3,
+      7,
+      31
+    ],
+    "five": [
+      19,
+      79,
+      199
+    ]
+  },
+  "leaf_abundances": {
+    "binary": "1024/651",
+    "five": "320000/298699"
+  },
+  "known_E_control": {
+    "a": 18,
+    "e": 4,
+    "n": "146361946186458562560000",
+    "delta": 61,
+    "u": 2379,
+    "g": 61,
+    "cancellation_prime_divides_n": false,
+    "is_H2": false
+  },
+  "relaxed_models": [
+    {
+      "X": 18,
+      "Y": 41,
+      "transfer_ratio": "3814697265625/2199023255552",
+      "t2": "1615674010073",
+      "t5": "583349245479",
+      "binary": {
+        "min_nonempty_height": "2647998774667",
+        "max_nonempty_cancellation": 1,
+        "initial_residual": "231568106236627",
+        "initial_residual_equals_one": false,
+        "terminal_height": 1
+      },
+      "five": {
+        "min_nonempty_height": "78590938789",
+        "max_nonempty_cancellation": 99,
+        "initial_residual": "181619081680183",
+        "initial_residual_equals_one": false,
+        "terminal_height": 1
+      },
+      "is_actual_E_or_H2": false
+    },
+    {
+      "X": 21,
+      "Y": 48,
+      "transfer_ratio": "476837158203125/281474976710656",
+      "t2": "195362181492469",
+      "t5": "86112795218187",
+      "binary": {
+        "min_nonempty_height": "304611567766751",
+        "max_nonempty_cancellation": 1,
+        "initial_residual": "22190613838522631",
+        "initial_residual_equals_one": false,
+        "terminal_height": 1
+      },
+      "five": {
+        "min_nonempty_height": "289826487735607",
+        "max_nonempty_cancellation": 3,
+        "initial_residual": "30399799828110299",
+        "initial_residual_equals_one": false,
+        "terminal_height": 1
+      },
+      "is_actual_E_or_H2": false
+    },
+    {
+      "X": 49,
+      "Y": 113,
+      "transfer_ratio": "17763568394002504646778106689453125/10384593717069655257060992658440192",
+      "t2": "7378974676932849389717114031012933",
+      "t5": "3005619040136805867343878627427259",
+      "binary": {
+        "min_nonempty_height": "11752330313728892912090349434598607",
+        "max_nonempty_cancellation": 3,
+        "initial_residual": "930259058216303541822090972591227767",
+        "initial_residual_equals_one": false,
+        "terminal_height": 1
+      },
+      "five": {
+        "min_nonempty_height": "9835798342149201708188896807916199",
+        "max_nonempty_cancellation": 1,
+        "initial_residual": "1014440686150735203688923342855183243",
+        "initial_residual_equals_one": false,
+        "terminal_height": 1
+      },
+      "is_actual_E_or_H2": false
+    },
+    {
+      "X": 164,
+      "Y": 380,
+      "transfer_ratio": "4276423536147513033824858347442371006104315008168077916739099987456637825579408573872797205694951117038726806640625/2462625387274654950767440006258975862817483704404090416746768337765357610718575663213391640930307227550414249394176",
+      "t2": "1813798148872858083057418341183395143286831303763987499992331649691280214860832910659405564764643889488312557246449",
+      "t5": "648827238401796867710021665075580719530652400640102916754436688074077395857742752553986076165663338062101692147727",
+      "binary": {
+        "min_nonempty_height": "2978769059343919298404815017291209567043010206887872083230226611308483033863923068764825053363624440914523422345171",
+        "max_nonempty_cancellation": 7,
+        "initial_residual": "262223325462784315434124217775792241448805757007630137048463313962545031076373502460677940594778576180586959743410651",
+        "initial_residual_equals_one": false,
+        "terminal_height": 1
+      },
+      "five": {
+        "min_nonempty_height": "2012823498371656863166388322248415666244520150998469375398799271487708173929425931163234560363163076535301336041547",
+        "max_nonempty_cancellation": 1,
+        "initial_residual": "200609276445117475497289948588947149496207670761347409037449053629345706528603360181755143918162733733925378192542879",
+        "initial_residual_equals_one": false,
+        "terminal_height": 1
+      },
+      "is_actual_E_or_H2": false
+    }
+  ]
+}
