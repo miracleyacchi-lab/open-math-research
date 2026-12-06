@@ -1,0 +1,207 @@
+{
+  "status": "PASS",
+  "date_jst": "2026-12-07",
+  "repository": "miracleyacchi-lab/open-math-research",
+  "report_directory": "Erdos1052/Reports/zero-charge-quotient-rigidity-20261207",
+  "start_commit": "cfb13a6736fcb84e78910593e96aa79109a06ba4",
+  "start_ledger_blob": "3b4d37c0e312561d0ac3c9b1b2e880a40f0fc930",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "target_source_blob": "b4cacd7f1dd8fc29de375938c713eb77fdb3a623",
+  "target_declaration_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "proof_sha256": "3a2fa6d7c1211d3ecd44bc7475cb11b22dbd59afdc967885ada5f1e8fd83f840",
+  "reviews": [
+    {
+      "file": "RELEASE_REVIEW.md",
+      "status": "Mathematical PASS",
+      "reviewed_proof_sha256": "3a2fa6d7c1211d3ecd44bc7475cb11b22dbd59afdc967885ada5f1e8fd83f840"
+    },
+    {
+      "file": "SECOND_RELEASE_REVIEW.md",
+      "status": "Mathematical PASS",
+      "reviewed_proof_sha256": "3a2fa6d7c1211d3ecd44bc7475cb11b22dbd59afdc967885ada5f1e8fd83f840"
+    }
+  ],
+  "executed_checks": [
+    {
+      "program": "audit.py",
+      "output": "audit-result.json",
+      "executed_by": "root",
+      "status": "PASS",
+      "counts": {
+        "abstract_budget_profiles": 8064,
+        "abstract_prime_factor_orderings": 12544,
+        "actual_disjoint_additive_orderings": 10,
+        "admissible_actual_quotients": 10,
+        "admissible_binary_sources": 6,
+        "core_constant_checks": 9,
+        "empty_forest_positive_charge": 1,
+        "envelope_states": 18,
+        "envelope_trial_primality_checks": 68,
+        "envelope_unary_candidates": 69,
+        "exact_packet_normalizations": 96,
+        "first_parent_and_leaf_gap_profiles": 720,
+        "fully_factored_actual_quotients": 56,
+        "fully_factored_binary_sources": 42,
+        "known_E_controls_outside_H2": 3,
+        "nonquotient_admissible_forest_above_two": 1,
+        "potential_divisor_counts": 250,
+        "quotient_versus_full_source_controls": 3,
+        "relative_potential_counts": 250
+      }
+    },
+    {
+      "program": "baseline_check.py",
+      "output": "baseline_check.json",
+      "executed_by": "recent_audit; copied with exact source/output content",
+      "status": "PASS",
+      "counts": {
+        "b4_all_leaf_envelope_checks": 3,
+        "consecutive_layer_residue_controls": 3300,
+        "forbidden_leaf_product_checks": 3,
+        "inadmissible_quotients": 36,
+        "inherited_constant_identities": 3,
+        "m1_case_upper_bounds": 4,
+        "mod3_parent_parity_classes": 4,
+        "new_even_radical_packet_witnesses": 2474,
+        "nonempty_m1_pure_controls": 3,
+        "nonempty_m2_pure_controls": 1,
+        "ordinary_admissible_quotients": 10,
+        "path_and_branch_arithmetic": 6,
+        "quotients_fully_factored": 46,
+        "single_prime_axis_controls": 76,
+        "small_label_exclusions": 8,
+        "t9_source_square_control": 1,
+        "trivial_t1_control": 1
+      }
+    },
+    {
+      "program": "independent_check.py",
+      "output": "independent_check.json",
+      "executed_by": "literature_audit; copied with exact source/output content",
+      "status": "PASS",
+      "normalization_controls": 360,
+      "odd_base_controls": 750,
+      "signed_half_controls": 498,
+      "minus_unary_counts": {
+        "mod_eleven_witness": 200,
+        "multiple_five_q0_factor": 50,
+        "odd_k_leaf_factor": 250
+      },
+      "actual_quotients": 34,
+      "charge_chains": {
+        "legal_orderings": 10,
+        "multi_step_orderings": 1,
+        "note": "Finite controls do not instantiate all structural cases"
+      },
+      "actual_source_count": 36
+    }
+  ],
+  "historical_read_scope": {
+    "newly_fetched_full_originals": 29,
+    "newly_fetched_bytes": 272185,
+    "previously_saved_originals_reread": 1,
+    "previously_saved_bytes": 18821,
+    "not_archive_wide_reproof": true
+  },
+  "limitations": [
+    "All high-dyadic survivors are necessary shapes, not existence claims.",
+    "No finite factorization bound is a theorem hypothesis.",
+    "No admissible high-dyadic source occurred in the small executed controls.",
+    "The F>2 fixture is an ordinary admissible forest, not a quotient example.",
+    "The old odd-e H2 Omega<=X-4 and asymptotic divisor bounds are not improved numerically here.",
+    "No Lean/Lake execution or new formal acceptance.",
+    "Original H2 and Erdos 1052 remain open."
+  ],
+  "files_except_this_manifest": [
+    {
+      "file": "BASELINE_ONE.md",
+      "bytes": 17623,
+      "sha256": "de7785888c890282e1ad0b740d0284546871a40069e85f5e5b3ca2a52414da51",
+      "git_blob": "ab9df196f1fc3acd510701df32455780ad774ea2"
+    },
+    {
+      "file": "HISTORY_AUDIT.md",
+      "bytes": 34205,
+      "sha256": "0dddb79959919b775ab8c3bff29fabea1f38d39b33ebf1f943d5695137e97d5d",
+      "git_blob": "dba10fe36dadacea4802da0103d09e14d1e73c73"
+    },
+    {
+      "file": "INDEPENDENT_REVIEW.md",
+      "bytes": 24944,
+      "sha256": "1882f5f298ca1b9302b8ddd284aa3df67e062a67af321d8a9caa31e3eb5220f6",
+      "git_blob": "c3f2606082939fd0f82221a253823ec9ce5da6dd"
+    },
+    {
+      "file": "PROOF.md",
+      "bytes": 26013,
+      "sha256": "3a2fa6d7c1211d3ecd44bc7475cb11b22dbd59afdc967885ada5f1e8fd83f840",
+      "git_blob": "1688297e2e37cb7c242ff30cb8b10e3c79ff975f"
+    },
+    {
+      "file": "README.md",
+      "bytes": 7301,
+      "sha256": "abe9a5b1d6567ca27159452258fb54b7b9ac1ea8aa7a64a6b7ea164584d25c76",
+      "git_blob": "a92f972e9b1e22cd5fa1de96fdbe2cf08f1ef2b5"
+    },
+    {
+      "file": "RELEASE_REVIEW.md",
+      "bytes": 9312,
+      "sha256": "1cec6467c8f4f8df40535df4d61c97d53522907b6e4b75fabd14b99bff0386dd",
+      "git_blob": "19ab0c5503132010ed1916986ca68e657ed2850d"
+    },
+    {
+      "file": "SECOND_RELEASE_REVIEW.md",
+      "bytes": 11454,
+      "sha256": "8fe3b8eda33cde25fd8d4bd9ba8190c86c82fc50c9a51f25cdace9b704b498bf",
+      "git_blob": "8df9722ee2621d0b1e801c1cafa306965feb9c2e"
+    },
+    {
+      "file": "TARGET_H2.txt",
+      "bytes": 1386,
+      "sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f",
+      "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985"
+    },
+    {
+      "file": "audit-result.json",
+      "bytes": 11061,
+      "sha256": "ea9588bbe7bd89f18321d62fb59c033acc70dfefbf15a03cb149a90ac5a34e3a",
+      "git_blob": "a80a9dbc880f46fbbb2b22010935f6f13ad36e78"
+    },
+    {
+      "file": "audit.py",
+      "bytes": 11880,
+      "sha256": "779398a64c6d11450bd8b4d0e4a9473423e4913647a62acae9134b5c7e890f9b",
+      "git_blob": "6f4fea013753cf8cd675436428fdfef0649eb005"
+    },
+    {
+      "file": "baseline_check.json",
+      "bytes": 3539,
+      "sha256": "de1b4408c7f1b3af0418c4004f430f20982b7c2e902429edd038c52e031900dd",
+      "git_blob": "14583db89aa1f138dbe8d56cd564b8113ef3d068"
+    },
+    {
+      "file": "baseline_check.py",
+      "bytes": 9972,
+      "sha256": "4254ce1360c6b1c1d3c96102565f50db7293627a49c810c967dfb7310070d967",
+      "git_blob": "1eda4f8290a2771e78adaae6c50b72aad3f3c02a"
+    },
+    {
+      "file": "history-manifest.json",
+      "bytes": 25862,
+      "sha256": "e0890a245b0e81ce05c22c4646e2c3e34d55f38f0992874da023f00a6956fedc",
+      "git_blob": "d59afac00ad47cfb2ca14de08becd27f127672e8"
+    },
+    {
+      "file": "independent_check.json",
+      "bytes": 25925,
+      "sha256": "dd429cb697d197a15347637d06243dab460671d33ffd1b4c748b99f775e7341b",
+      "git_blob": "3db06e0519f047e178aa011993748f48a9cb0fd1"
+    },
+    {
+      "file": "independent_check.py",
+      "bytes": 12751,
+      "sha256": "376a5958424e3953b1428cddaa47b1089d8127101d9c8f26fae18034ec22e946",
+      "git_blob": "727abf0d20cb60cef33c95e0626054ff17cd1a89"
+    }
+  ]
+}
