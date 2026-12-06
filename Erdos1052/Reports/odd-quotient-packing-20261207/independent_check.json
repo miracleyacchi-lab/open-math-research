@@ -1,0 +1,650 @@
+{
+  "admissible_F_gt_2_forest": {
+    "F": "16384000000/8188728223",
+    "labels": [
+      3,
+      7,
+      11,
+      13,
+      19,
+      37,
+      79,
+      109,
+      157,
+      313,
+      499
+    ],
+    "source": 8188728223
+  },
+  "checker_sha256": "151f08ef49d2f4abb3fe84fc9a190c1fba7c3a246334aab0d1f0a5640041508f",
+  "coprime_leaf_collision_fixtures": [
+    {
+      "a0": 2,
+      "common_leaves": [
+        7
+      ],
+      "oversupplied": [
+        7
+      ],
+      "t1": 3,
+      "t2": 5
+    },
+    {
+      "a0": 2,
+      "common_leaves": [
+        7
+      ],
+      "oversupplied": [
+        7
+      ],
+      "t1": 3,
+      "t2": 11
+    },
+    {
+      "a0": 2,
+      "common_leaves": [
+        3,
+        7
+      ],
+      "oversupplied": [
+        3,
+        7
+      ],
+      "t1": 5,
+      "t2": 9
+    },
+    {
+      "a0": 2,
+      "common_leaves": [
+        7
+      ],
+      "oversupplied": [
+        7
+      ],
+      "t1": 5,
+      "t2": 11
+    },
+    {
+      "a0": 2,
+      "common_leaves": [
+        7,
+        19
+      ],
+      "oversupplied": [
+        7,
+        19
+      ],
+      "t1": 9,
+      "t2": 11
+    }
+  ],
+  "counts": {
+    "BT_numeric_sanity_controls": 17,
+    "admissible_F_gt_2_all_vertex_tail_controls": 11,
+    "admissible_mod3_refinements": 1,
+    "all_leaves_high_path_sum_controls": 24,
+    "all_vertex_tail_controls": 96,
+    "coprime_extension_leaf_collision_certificates": 5,
+    "exact_ancestor_cut_laws": 68,
+    "exact_low_mass_packings": 5,
+    "exact_root_layer_laws": 6,
+    "final_admissible_quotient_laws": 10,
+    "final_admissible_quotients_abundance_ge_2": 0,
+    "final_coprime_quotient_collision_certificates": 8,
+    "final_fully_factored_quotients": 53,
+    "final_leaf_threshold_inactive_controls": 0,
+    "final_nonempty_low_leaf_hits": 20,
+    "final_normalized_gap_and_threshold_checks": 20,
+    "final_quotients_in_inadmissible_full_sources": 5,
+    "fully_factored_binary_sources": 36,
+    "incompatibility_edge_controls": 12,
+    "independent_integer_path_controls": 252,
+    "known_exact_E_controls_outside_H2": 3,
+    "leaf_palette_enumerations": 113,
+    "local_quotient_laws": 5,
+    "nonempty_local_low_leaf_hits": 15,
+    "prime_extension_AP_controls": 17,
+    "rational_parameter_checks": 123,
+    "shared_leaf_not_direct_oversupply_controls": 1,
+    "signed_dyadic_normalization_controls": 2990
+  },
+  "final_collision_fixtures": [
+    {
+      "a0": 1,
+      "common_leaves": [
+        3
+      ],
+      "oversupplied": [
+        3
+      ],
+      "t1": 3,
+      "t2": 5
+    },
+    {
+      "a0": 1,
+      "common_leaves": [
+        3
+      ],
+      "oversupplied": [
+        3
+      ],
+      "t1": 3,
+      "t2": 7
+    },
+    {
+      "a0": 1,
+      "common_leaves": [
+        3
+      ],
+      "oversupplied": [
+        11
+      ],
+      "t1": 5,
+      "t2": 7
+    },
+    {
+      "a0": 2,
+      "common_leaves": [
+        7
+      ],
+      "oversupplied": [
+        7
+      ],
+      "t1": 3,
+      "t2": 5
+    },
+    {
+      "a0": 2,
+      "common_leaves": [
+        7
+      ],
+      "oversupplied": [
+        7
+      ],
+      "t1": 3,
+      "t2": 11
+    },
+    {
+      "a0": 2,
+      "common_leaves": [
+        3,
+        7
+      ],
+      "oversupplied": [
+        3,
+        7
+      ],
+      "t1": 5,
+      "t2": 9
+    },
+    {
+      "a0": 2,
+      "common_leaves": [
+        7
+      ],
+      "oversupplied": [
+        7
+      ],
+      "t1": 5,
+      "t2": 11
+    },
+    {
+      "a0": 2,
+      "common_leaves": [
+        7,
+        19
+      ],
+      "oversupplied": [
+        7,
+        19
+      ],
+      "t1": 9,
+      "t2": 11
+    }
+  ],
+  "final_quotient_fixtures": [
+    {
+      "Bt": 0,
+      "F": "4/3",
+      "a": 3,
+      "a0": 1,
+      "full_source_legal": false,
+      "leaves": [
+        3
+      ],
+      "quotient": 3,
+      "t": 3
+    },
+    {
+      "Bt": 0,
+      "F": "16/11",
+      "a": 5,
+      "a0": 1,
+      "full_source_legal": false,
+      "leaves": [
+        3
+      ],
+      "quotient": 11,
+      "t": 5
+    },
+    {
+      "Bt": 0,
+      "F": "64/43",
+      "a": 7,
+      "a0": 1,
+      "full_source_legal": false,
+      "leaves": [
+        3
+      ],
+      "quotient": 43,
+      "t": 7
+    },
+    {
+      "Bt": 0,
+      "F": "16/13",
+      "a": 6,
+      "a0": 2,
+      "full_source_legal": true,
+      "leaves": [
+        7
+      ],
+      "quotient": 13,
+      "t": 3
+    },
+    {
+      "Bt": 1,
+      "F": "64/41",
+      "a": 10,
+      "a0": 2,
+      "full_source_legal": true,
+      "leaves": [
+        3,
+        7
+      ],
+      "quotient": 205,
+      "t": 5
+    },
+    {
+      "Bt": 2,
+      "F": "102400/52429",
+      "a": 18,
+      "a0": 2,
+      "full_source_legal": true,
+      "leaves": [
+        3,
+        7,
+        19
+      ],
+      "quotient": 52429,
+      "t": 9
+    },
+    {
+      "Bt": 3,
+      "F": "1024000/838861",
+      "a": 22,
+      "a0": 2,
+      "full_source_legal": true,
+      "leaves": [
+        7,
+        19,
+        199
+      ],
+      "quotient": 838861,
+      "t": 11
+    },
+    {
+      "Bt": 1,
+      "F": "80/57",
+      "a": 9,
+      "a0": 3,
+      "full_source_legal": false,
+      "leaves": [
+        3,
+        19
+      ],
+      "quotient": 57,
+      "t": 3
+    },
+    {
+      "Bt": 2,
+      "F": "102400/61681",
+      "a": 20,
+      "a0": 4,
+      "full_source_legal": false,
+      "leaves": [
+        3,
+        7,
+        19
+      ],
+      "quotient": 61681,
+      "t": 5
+    },
+    {
+      "Bt": 2,
+      "F": "6400/4033",
+      "a": 18,
+      "a0": 6,
+      "full_source_legal": true,
+      "leaves": [
+        3,
+        19
+      ],
+      "quotient": 4033,
+      "t": 3
+    }
+  ],
+  "known_exact_E_controls": [
+    {
+      "X": 1,
+      "Y": 2,
+      "a": 2,
+      "binary_labels": [],
+      "e": 1
+    },
+    {
+      "X": 1,
+      "Y": 2,
+      "a": 6,
+      "binary_labels": [
+        7,
+        13
+      ],
+      "e": 1
+    },
+    {
+      "X": 3,
+      "Y": 6,
+      "a": 18,
+      "binary_labels": [
+        3,
+        7,
+        11,
+        13,
+        19,
+        37,
+        109
+      ],
+      "e": 4
+    }
+  ],
+  "legal_binary_sources_1_to_36": [
+    1,
+    2,
+    6,
+    10,
+    18,
+    22
+  ],
+  "limitations": [
+    "All exact E controls are known examples outside H2.",
+    "Local admissible source fixtures need not extend to exact E.",
+    "No actual pair of distinct large-prime H2 extensions was constructed.",
+    "BT formula evaluations use floating-point arithmetic only as sanity checks.",
+    "Universal arithmetic and tail statements are proved in the accompanying text.",
+    "A common leaf is an intersection certificate; oversupply may occur above it.",
+    "The packing bound concerns compatible subfamilies, not all extensions."
+  ],
+  "local_quotient_fixtures": [
+    {
+      "Bt": 0,
+      "a": 6,
+      "a0": 2,
+      "leaves": [
+        7
+      ],
+      "new_labels": [
+        7,
+        13
+      ],
+      "roots": [
+        13
+      ],
+      "t": 3,
+      "z": 0
+    },
+    {
+      "Bt": 1,
+      "a": 10,
+      "a0": 2,
+      "leaves": [
+        3,
+        7
+      ],
+      "new_labels": [
+        3,
+        7,
+        41
+      ],
+      "roots": [
+        41
+      ],
+      "t": 5,
+      "z": 2
+    },
+    {
+      "Bt": 2,
+      "a": 18,
+      "a0": 2,
+      "leaves": [
+        3,
+        7,
+        19
+      ],
+      "new_labels": [
+        3,
+        7,
+        11,
+        13,
+        19,
+        37,
+        109
+      ],
+      "roots": [
+        13,
+        37,
+        109
+      ],
+      "t": 9,
+      "z": 4
+    },
+    {
+      "Bt": 3,
+      "a": 22,
+      "a0": 2,
+      "leaves": [
+        7,
+        19,
+        199
+      ],
+      "new_labels": [
+        7,
+        19,
+        151,
+        199,
+        397,
+        2113
+      ],
+      "roots": [
+        397,
+        2113
+      ],
+      "t": 11,
+      "z": 7
+    },
+    {
+      "Bt": 2,
+      "a": 18,
+      "a0": 6,
+      "leaves": [
+        3,
+        19
+      ],
+      "new_labels": [
+        3,
+        11,
+        19,
+        37,
+        109
+      ],
+      "roots": [
+        37,
+        109
+      ],
+      "t": 3,
+      "z": 4
+    }
+  ],
+  "prime_extension_AP_fixtures": [
+    {
+      "a0": 1,
+      "ell": 7,
+      "legal": false,
+      "roots": [
+        43
+      ]
+    },
+    {
+      "a0": 1,
+      "ell": 11,
+      "legal": false,
+      "roots": [
+        683
+      ]
+    },
+    {
+      "a0": 1,
+      "ell": 13,
+      "legal": false,
+      "roots": [
+        2731
+      ]
+    },
+    {
+      "a0": 1,
+      "ell": 17,
+      "legal": false,
+      "roots": [
+        43691
+      ]
+    },
+    {
+      "a0": 1,
+      "ell": 19,
+      "legal": false,
+      "roots": [
+        174763
+      ]
+    },
+    {
+      "a0": 1,
+      "ell": 23,
+      "legal": false,
+      "roots": [
+        2796203
+      ]
+    },
+    {
+      "a0": 1,
+      "ell": 29,
+      "legal": false,
+      "roots": [
+        59,
+        3033169
+      ]
+    },
+    {
+      "a0": 1,
+      "ell": 31,
+      "legal": false,
+      "roots": [
+        715827883
+      ]
+    },
+    {
+      "a0": 1,
+      "ell": 37,
+      "legal": false,
+      "roots": [
+        1777,
+        25781083
+      ]
+    },
+    {
+      "a0": 2,
+      "ell": 7,
+      "legal": false,
+      "roots": [
+        29,
+        113
+      ]
+    },
+    {
+      "a0": 2,
+      "ell": 11,
+      "legal": true,
+      "roots": [
+        397,
+        2113
+      ]
+    },
+    {
+      "a0": 2,
+      "ell": 13,
+      "legal": false,
+      "roots": [
+        53,
+        157,
+        1613
+      ]
+    },
+    {
+      "a0": 2,
+      "ell": 17,
+      "legal": false,
+      "roots": [
+        137,
+        953,
+        26317
+      ]
+    },
+    {
+      "a0": 2,
+      "ell": 19,
+      "legal": false,
+      "roots": [
+        229,
+        457,
+        525313
+      ]
+    },
+    {
+      "a0": 3,
+      "ell": 7,
+      "legal": false,
+      "roots": [
+        43,
+        5419
+      ]
+    },
+    {
+      "a0": 3,
+      "ell": 11,
+      "legal": false,
+      "roots": [
+        67,
+        683,
+        20857
+      ]
+    },
+    {
+      "a0": 3,
+      "ell": 13,
+      "legal": false,
+      "roots": [
+        2731,
+        22366891
+      ]
+    }
+  ],
+  "status": "PASS"
+}

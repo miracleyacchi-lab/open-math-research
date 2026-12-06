@@ -1,0 +1,1111 @@
+{
+  "counts": {
+    "CRT_residue_family_checks": 5760,
+    "admissible_source_residue_checks": 15,
+    "allowed_residue_two_factor_checks": 1032,
+    "binary_split_prime_necessary_checks": 8,
+    "even_binary_root_sign_checks": 8,
+    "exact_E_controls_outside_H2": 3,
+    "five_source_root_residue_checks": 6,
+    "forty_one_in_uncharged_half_checks": 26,
+    "odd_source_residue_checks": 4,
+    "prime_index_character_checks": 52,
+    "retained_large_path_modular_controls": 1,
+    "signed_half_character_checks": 128,
+    "signed_quotient_character_checks": 512,
+    "signed_quotient_two_root_obstructions": 96,
+    "small_source_profiles": 52,
+    "two_signed_root_sign_obstructions": 51
+  },
+  "finite_residue_limit": {
+    "escape_index_prime": 17,
+    "examples": [
+      {
+        "common_modulus": 2042040,
+        "formal_residue_representatives": [
+          1021021,
+          1021021
+        ],
+        "root_count": 2,
+        "target_mod_old_product": 1
+      },
+      {
+        "common_modulus": 2042040,
+        "formal_residue_representatives": [
+          1021021,
+          1021021,
+          1021021
+        ],
+        "root_count": 3,
+        "target_mod_old_product": 1
+      },
+      {
+        "common_modulus": 2042040,
+        "formal_residue_representatives": [
+          1837837,
+          1354357
+        ],
+        "root_count": 2,
+        "target_mod_old_product": 4
+      },
+      {
+        "common_modulus": 2042040,
+        "formal_residue_representatives": [
+          1837837,
+          1354357,
+          1021021
+        ],
+        "root_count": 3,
+        "target_mod_old_product": 4
+      }
+    ],
+    "old_primes": [
+      3,
+      5,
+      7,
+      11,
+      13
+    ],
+    "scope": "Formal residue representatives only. No primality, exact odd order, source divisibility, or complete descendant realization is asserted. If one representative were prime, its class 5 mod8 would force v2(ord_p(2))=2."
+  },
+  "known_exact_E": [
+    {
+      "a": 2,
+      "bad_ordinary_primes": [],
+      "binary_bad_roots": [],
+      "e": 1,
+      "five_bad_roots": []
+    },
+    {
+      "a": 6,
+      "bad_ordinary_primes": [],
+      "binary_bad_roots": [],
+      "e": 1,
+      "five_bad_roots": []
+    },
+    {
+      "a": 18,
+      "bad_ordinary_primes": [
+        11
+      ],
+      "binary_bad_roots": [],
+      "e": 4,
+      "five_bad_roots": []
+    }
+  ],
+  "python": "3.12.16",
+  "research_date_jst": "2026-12-07",
+  "retained_large_path": {
+    "allowed_mod7_factorization": [
+      2,
+      3
+    ],
+    "bad_ordinary_root_already_known": 41,
+    "charged_half_sign": -1,
+    "index_character_passes": true,
+    "index_factorization": {
+      "5": 1,
+      "217361": 1
+    },
+    "known_roots_in_plus_half": [
+      41,
+      13041661
+    ],
+    "m": 1086805,
+    "n": 2173610,
+    "source_status": "UNRESOLVED; the new residue conditions do not reject this source.",
+    "unknown_root_product_mod7": 6
+  },
+  "scope": "Exact small replay of the mod-3 source and signed-factor restrictions.\n\nResearch date: 2026-12-07 JST. Standard library only; no primary audit import.\nThe supplier-map closure follows the earlier independent odd_order_probe.py;\ntrial factorization, character checks, and CRT controls are implemented here.\nNo large factor scan, complete large-source factorization, or prime/source\nexistence claim is made for the CRT residue representatives.",
+  "script_sha256": "ddbad12e4d52134937d9a8cde88d643e525157b7b2390cc9256cf72d8e152914",
+  "signed_halves": {
+    "forbidden_prime_indices_through_251": [
+      7,
+      13,
+      23,
+      29,
+      31,
+      37,
+      47,
+      53,
+      61,
+      71,
+      79,
+      101,
+      103,
+      109,
+      127,
+      149,
+      151,
+      157,
+      167,
+      173,
+      181,
+      191,
+      197,
+      199,
+      223,
+      229,
+      239
+    ],
+    "hereditary_control": {
+      "aggregate_character": 1,
+      "forbidden_divisor": 7,
+      "forced_roots": [
+        29,
+        113
+      ],
+      "m": 49
+    },
+    "odd_m_range": [
+      1,
+      255
+    ],
+    "q_five_exception": {
+      "bad_root_count": 1,
+      "normalized_halves": [
+        1,
+        41
+      ]
+    },
+    "two_root_sign_obstruction_indices": [
+      7,
+      13,
+      21,
+      23,
+      29,
+      31,
+      37,
+      39,
+      47,
+      53,
+      61,
+      63,
+      69,
+      71,
+      77,
+      79,
+      87,
+      93,
+      101,
+      103,
+      109,
+      111,
+      117,
+      119,
+      127,
+      133,
+      141,
+      143,
+      149,
+      151,
+      157,
+      159,
+      167,
+      173,
+      175,
+      181,
+      183,
+      189,
+      191,
+      197,
+      199,
+      207,
+      213,
+      221,
+      223,
+      229,
+      231,
+      237,
+      239,
+      247,
+      253
+    ]
+  },
+  "signed_quotients": {
+    "k_odd_range": [
+      1,
+      31
+    ],
+    "r_odd_range": [
+      1,
+      31
+    ]
+  },
+  "small_sources": {
+    "ordinary_admissible_indices": {
+      "2": [
+        1,
+        2,
+        6,
+        10,
+        18,
+        22
+      ],
+      "5": [
+        1,
+        2,
+        4
+      ]
+    },
+    "records": [
+      {
+        "beta": 2,
+        "conflicts": {},
+        "n": 1,
+        "ordinary_admissible": true,
+        "roots": [
+          3
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {},
+        "n": 2,
+        "ordinary_admissible": true,
+        "roots": []
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "source": 2
+          }
+        },
+        "n": 3,
+        "ordinary_admissible": false,
+        "roots": [
+          3
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "17": 2
+          }
+        },
+        "n": 4,
+        "ordinary_admissible": false,
+        "roots": [
+          17
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "source": 1
+          }
+        },
+        "n": 5,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          11
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {},
+        "n": 6,
+        "ordinary_admissible": true,
+        "roots": [
+          13
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "source": 1
+          }
+        },
+        "n": 7,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          43
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "257": 1
+          }
+        },
+        "n": 8,
+        "ordinary_admissible": false,
+        "roots": [
+          257
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "source": 3
+          }
+        },
+        "n": 9,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          19
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {},
+        "n": 10,
+        "ordinary_admissible": true,
+        "roots": [
+          41
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "683": 2,
+            "source": 1
+          }
+        },
+        "n": 11,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          683
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "17": 2
+          },
+          "11": {
+            "241": 2
+          }
+        },
+        "n": 12,
+        "ordinary_admissible": false,
+        "roots": [
+          17,
+          241
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "683": 2,
+            "source": 1
+          }
+        },
+        "n": 13,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          2731
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "113": 1,
+            "29": 1
+          }
+        },
+        "n": 14,
+        "ordinary_admissible": false,
+        "roots": [
+          29,
+          113
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "83": 1,
+            "source": 2
+          }
+        },
+        "n": 15,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          11,
+          331
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "65537": 2,
+            "83": 1
+          }
+        },
+        "n": 16,
+        "ordinary_admissible": false,
+        "roots": [
+          65537
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "43691": 1,
+            "83": 1,
+            "source": 1
+          }
+        },
+        "n": 17,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          43691
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {},
+        "n": 18,
+        "ordinary_admissible": true,
+        "roots": [
+          13,
+          37,
+          109
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "43691": 1,
+            "83": 1,
+            "source": 1
+          }
+        },
+        "n": 19,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          174763
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "17": 2,
+            "29": 1
+          }
+        },
+        "n": 20,
+        "ordinary_admissible": false,
+        "roots": [
+          17,
+          61681
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "17": 2,
+            "source": 2
+          }
+        },
+        "n": 21,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          43,
+          5419
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {},
+        "n": 22,
+        "ordinary_admissible": true,
+        "roots": [
+          397,
+          2113
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "17": 2,
+            "2796203": 1,
+            "source": 1
+          }
+        },
+        "n": 23,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          2796203
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "257": 1
+          },
+          "7": {
+            "13": 1,
+            "97": 2
+          },
+          "13": {
+            "337": 2
+          }
+        },
+        "n": 24,
+        "ordinary_admissible": false,
+        "roots": [
+          97,
+          257,
+          673
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "1013": 1,
+            "11": 1,
+            "251": 2,
+            "source": 1
+          },
+          "7": {
+            "13": 1,
+            "251": 1
+          },
+          "13": {
+            "1013": 2
+          }
+        },
+        "n": 25,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          11,
+          251,
+          4051
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "1613": 1,
+            "269": 3,
+            "53": 3
+          }
+        },
+        "n": 26,
+        "ordinary_admissible": false,
+        "roots": [
+          53,
+          157,
+          1613
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "21803": 1,
+            "23": 1,
+            "source": 4
+          }
+        },
+        "n": 27,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          19,
+          87211
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "1361": 1,
+            "17": 2,
+            "227": 1,
+            "5801": 1
+          },
+          "11": {
+            "967": 2
+          }
+        },
+        "n": 28,
+        "ordinary_admissible": false,
+        "roots": [
+          17,
+          15790321
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "23": 1,
+            "43331": 1,
+            "59": 1,
+            "source": 1
+          }
+        },
+        "n": 29,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          59,
+          3033169
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "41": 1,
+            "83": 1
+          },
+          "7": {
+            "13": 1,
+            "41": 1,
+            "83": 1
+          }
+        },
+        "n": 30,
+        "ordinary_admissible": false,
+        "roots": [
+          13,
+          41,
+          61,
+          1321
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "23": 1,
+            "43331": 1,
+            "59": 1,
+            "source": 1
+          }
+        },
+        "n": 31,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          715827883
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "107": 3,
+            "335021": 1,
+            "641": 1
+          }
+        },
+        "n": 32,
+        "ordinary_admissible": false,
+        "roots": [
+          641,
+          6700417
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "149": 1,
+            "17": 2,
+            "683": 2,
+            "source": 2
+          }
+        },
+        "n": 33,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          67,
+          683,
+          20857
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "137": 1,
+            "23": 1,
+            "47": 1,
+            "53": 3,
+            "953": 2
+          }
+        },
+        "n": 34,
+        "ordinary_admissible": false,
+        "roots": [
+          137,
+          953,
+          26317
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "167": 1,
+            "281": 1,
+            "47": 1,
+            "86171": 1,
+            "source": 1
+          },
+          "11": {
+            "43": 1,
+            "source": 1
+          },
+          "43": {
+            "86171": 1,
+            "source": 1
+          }
+        },
+        "n": 35,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          11,
+          43,
+          281,
+          86171
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "17": 2,
+            "173": 1,
+            "29": 1
+          },
+          "7": {
+            "38737": 1,
+            "433": 1
+          },
+          "11": {
+            "241": 2
+          }
+        },
+        "n": 36,
+        "ordinary_admissible": false,
+        "roots": [
+          17,
+          241,
+          433,
+          38737
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "17": 2,
+            "59": 1,
+            "920753": 3,
+            "source": 1
+          },
+          "7": {
+            "1777": 1,
+            "25781083": 1
+          },
+          "17": {
+            "920753": 2
+          }
+        },
+        "n": 37,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          1777,
+          25781083
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "11939": 1,
+            "23": 1
+          },
+          "229": {
+            "457": 1,
+            "source": 1
+          }
+        },
+        "n": 38,
+        "ordinary_admissible": false,
+        "roots": [
+          229,
+          457,
+          525313
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "251": 2,
+            "557": 2,
+            "683": 2,
+            "source": 2
+          }
+        },
+        "n": 39,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          2731,
+          22366891
+        ]
+      },
+      {
+        "beta": 2,
+        "conflicts": {
+          "3": {
+            "101": 1,
+            "10589741": 2,
+            "11": 1,
+            "17": 2,
+            "257": 1,
+            "34607": 1
+          },
+          "7": {
+            "13": 1,
+            "34607": 1
+          },
+          "17": {
+            "101": 1,
+            "10589741": 1
+          }
+        },
+        "n": 40,
+        "ordinary_admissible": false,
+        "roots": [
+          257,
+          4278255361
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {},
+        "n": 1,
+        "ordinary_admissible": true,
+        "roots": [
+          3
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {},
+        "n": 2,
+        "ordinary_admissible": true,
+        "roots": [
+          13
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {
+          "3": {
+            "source": 2
+          }
+        },
+        "n": 3,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          7
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {},
+        "n": 4,
+        "ordinary_admissible": true,
+        "roots": [
+          313
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {
+          "3": {
+            "29": 1,
+            "521": 2,
+            "source": 1
+          }
+        },
+        "n": 5,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          521
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {
+          "7": {
+            "13": 1,
+            "601": 1
+          }
+        },
+        "n": 6,
+        "ordinary_admissible": false,
+        "roots": [
+          13,
+          601
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {
+          "3": {
+            "29": 1,
+            "449": 2,
+            "source": 1
+          }
+        },
+        "n": 7,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          29,
+          449
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {
+          "3": {
+            "11489": 1,
+            "17": 2,
+            "383": 1
+          }
+        },
+        "n": 8,
+        "ordinary_admissible": false,
+        "roots": [
+          17,
+          11489
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {
+          "3": {
+            "17": 2,
+            "source": 3
+          }
+        },
+        "n": 9,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          7,
+          5167
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {
+          "3": {
+            "17": 2,
+            "41": 1,
+            "509": 1,
+            "9161": 2
+          },
+          "7": {
+            "13": 1,
+            "41": 1
+          }
+        },
+        "n": 10,
+        "ordinary_admissible": false,
+        "roots": [
+          13,
+          41,
+          9161
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {
+          "3": {
+            "17": 2,
+            "23": 1,
+            "source": 1
+          }
+        },
+        "n": 11,
+        "ordinary_admissible": false,
+        "roots": [
+          3,
+          23,
+          67,
+          5281
+        ]
+      },
+      {
+        "beta": 5,
+        "conflicts": {
+          "3": {
+            "11": 1,
+            "179": 2
+          }
+        },
+        "n": 12,
+        "ordinary_admissible": false,
+        "roots": [
+          313,
+          390001
+        ]
+      }
+    ],
+    "scope": "Ordinary capacity only; no transfer interval or full exact-E claim."
+  },
+  "status": "PASS"
+}
