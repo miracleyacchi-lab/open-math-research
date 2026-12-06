@@ -174,3 +174,4 @@ import ResearchVerification.Erdos1052.FrontierResidualRankArithmetic
 import ResearchVerification.Erdos1052.PrivateCoordinatePackingArithmetic
 import ResearchVerification.Friedland.ReciprocalGaleArithmetic
 import ResearchVerification.Friedland.TwoSliceArithmetic
+import ResearchVerification.Friedland.HighDensityRowJetArithmetic
