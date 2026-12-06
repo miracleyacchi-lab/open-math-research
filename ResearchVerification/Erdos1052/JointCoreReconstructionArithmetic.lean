@@ -33,7 +33,7 @@ theorem jointCore_fraction_gap (A B J : ℤ) (hA : 0 < A) (hB : 0 < B)
   have hAq : 0 < (A : ℚ) := by exact_mod_cast hA
   have hcross : (B : ℚ) * (J : ℚ) = (A : ℚ) * (q * f) := by
     rw [hrel]
-    field_simp [hBq] <;> ring
+    field_simp [hBq]
   have heq : (A : ℚ) * (q * f) - (A : ℚ) = (A : ℚ) * (q * f - 1) := by ring
   have habs : |(B : ℚ) * (J : ℚ) - (A : ℚ)| < 1 := by
     rw [hcross, heq, abs_mul, abs_of_pos hAq]
