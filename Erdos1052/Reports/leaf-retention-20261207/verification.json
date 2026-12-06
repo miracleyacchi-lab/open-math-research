@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-07 JST",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "target_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "primary": {
+    "python": "3.13.5",
+    "sympy": "1.14.0",
+    "source_cases": 58,
+    "accepted_local_forests": 8,
+    "vertices": 24,
+    "leaf_vertices": 12,
+    "mixed_vertices": 10,
+    "positive_ancestor_charge_vertices": 11,
+    "loss_bounds": 24,
+    "synthetic_affine_checks": 132,
+    "exact_E_controls": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        6,
+        1,
+        3
+      ],
+      [
+        18,
+        4,
+        10
+      ]
+    ]
+  },
+  "independent": {
+    "method": "trial division, whole-source substitutions, all upward-closed loss sets in small cases",
+    "source_cases": 41,
+    "accepted_local_forests": 8,
+    "vertices": 24,
+    "leaves": 12,
+    "loss_bottom_checks": 126,
+    "single_path_loss_charge_checks": 24
+  },
+  "local_cases": [
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      6,
+      2
+    ],
+    [
+      2,
+      10,
+      3
+    ],
+    [
+      2,
+      18,
+      7
+    ],
+    [
+      2,
+      22,
+      6
+    ],
+    [
+      5,
+      1,
+      1
+    ],
+    [
+      5,
+      2,
+      2
+    ],
+    [
+      5,
+      4,
+      3
+    ]
+  ],
+  "both_replay_byte_identical": true,
+  "common_cases_equal": true,
+  "original_H2_witnesses": 0,
+  "scope": "Finite regression only; synthetic and local cases are not H2 solutions. Exact E controls outside H2. No universal inference from tests.",
+  "lean": {
+    "blob": "304d3bbacc83fc2058a384ce5c7228a80e6d326a",
+    "import_commit": "80aeed8ef99dcf4205772b907245398f0435dd1d",
+    "local_exit": 127,
+    "full_theorem_formalized": false,
+    "prior_run": 47685536139,
+    "prior_job": 146196109786,
+    "prior_verified_commit": "bf20239a7a9de53ce67a9901dd3e3c850b839a",
+    "prior_result": "success; 1402 declarations under ResearchVerification allowed axioms; not new theorem verification"
+  },
+  "original_H2_solved": false
+}
