@@ -1,0 +1,35 @@
+{
+  "scope": "Finite arithmetic regression, not actual H2 solutions or proof of analytic input.",
+  "exact_controls": "(2,1),(6,1),(18,4), all e<41",
+  "primary": {
+    "core_denominator_checks": 84,
+    "cross_shift_divisibility": 36,
+    "cut_shift_identities": 84,
+    "exact_controls": 3,
+    "normalized_shift": 10,
+    "phase_identities": 18,
+    "phase_separation": 9,
+    "prime_witness_tail": 10,
+    "ratio_error": 18,
+    "root_partition": 36
+  },
+  "independent": {
+    "independent_cross": 18,
+    "independent_cut": 48,
+    "independent_normalized_shift": 10,
+    "independent_phase": 18,
+    "independent_tail": 10,
+    "integer_separation": 4000,
+    "synthetic_ratio_error": 4000
+  },
+  "replay": "Each Python script executed twice; cmp byte-identical. Independent code uses trial division and direct rational numerator/denominator cancellation.",
+  "local_sha256": {
+    "PROOF.md": "dce08f4a4d0107a792827cf5d4d3e3aede375b91af08e797dc352806b8698ac7",
+    "audit.py": "99c3c58b26437c08acdfd1f8d89c6d901d500992af631e66a529e471caffb897",
+    "independent.py": "8cefeb842f09c6fa2069fa5a6d79c2d033669a07efe8f998efda426f536ffcad",
+    "verification.json": "33ab4acddfd5dd041653f7bfb8c8dc5f5cd525e39c2f0f38be2b84827fd862b4",
+    "independent.json": "a04b59e855d923c1d47a31d0d77188df5c7e3db0295d8efcf83c479126500814"
+  },
+  "local_lean": "lean and lake command not found exit 127; main theorem not formalized; only arithmetic helper candidates.",
+  "prior_ci": "47710222074 job146273931553 completed success for pin/coverage, build/kernel/axiom audit and verified commit report; earlier NestedBandPackingArithmetic only."
+}
