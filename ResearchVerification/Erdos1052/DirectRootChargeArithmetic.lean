@@ -18,20 +18,40 @@ theorem five_pow_mod_three (w : ℕ) :
 theorem row_two_charge_even (p w J : ℕ) (hp : p % 3 = 1)
     (hJ : J % 3 = 1) (hrow : p + 1 = 2 * 5 ^ w * J) : w % 2 = 0 := by
   have h : (p + 1) % 3 = 2 := by omega
-  rw [hrow, Nat.mul_mod (2 * 5 ^ w) J 3, hJ,
-    Nat.mul_mod 2 (5 ^ w) 3, five_pow_mod_three] at h
   by_contra hn
   have hw : w % 2 = 1 := by omega
-  norm_num [hw] at h
+  have hm : (2 * 5 ^ w) % 3 = 1 := by
+    calc
+      (2 * 5 ^ w) % 3 = ((2 % 3) * (5 ^ w % 3)) % 3 :=
+        Nat.mul_mod 2 (5 ^ w) 3
+      _ = 1 := by
+        rw [five_pow_mod_three] <;> norm_num [hw]
+  have hz : (2 * 5 ^ w * J) % 3 = 1 := by
+    calc
+      (2 * 5 ^ w * J) % 3 = (((2 * 5 ^ w) % 3) * (J % 3)) % 3 :=
+        Nat.mul_mod (2 * 5 ^ w) J 3
+      _ = 1 := by rw [hm, hJ] <;> norm_num
+  rw [hrow, hz] at h
+  omega
 
 theorem row_four_charge_odd (p w J : ℕ) (hp : p % 3 = 1)
     (hJ : J % 3 = 1) (hrow : p + 1 = 4 * 5 ^ w * J) : w % 2 = 1 := by
   have h : (p + 1) % 3 = 2 := by omega
-  rw [hrow, Nat.mul_mod (4 * 5 ^ w) J 3, hJ,
-    Nat.mul_mod 4 (5 ^ w) 3, five_pow_mod_three] at h
   by_contra hn
   have hw : w % 2 = 0 := by omega
-  norm_num [hw] at h
+  have hm : (4 * 5 ^ w) % 3 = 1 := by
+    calc
+      (4 * 5 ^ w) % 3 = ((4 % 3) * (5 ^ w % 3)) % 3 :=
+        Nat.mul_mod 4 (5 ^ w) 3
+      _ = 1 := by
+        rw [five_pow_mod_three] <;> norm_num [hw]
+  have hz : (4 * 5 ^ w * J) % 3 = 1 := by
+    calc
+      (4 * 5 ^ w * J) % 3 = (((4 * 5 ^ w) % 3) * (J % 3)) % 3 :=
+        Nat.mul_mod (4 * 5 ^ w) J 3
+      _ = 1 := by rw [hm, hJ] <;> norm_num
+  rw [hrow, hz] at h
+  omega
 
 theorem prod_mod_eight_one (xs : List ℕ) (h : ∀ p ∈ xs, p % 8 = 1) :
     xs.prod % 8 = 1 := by
