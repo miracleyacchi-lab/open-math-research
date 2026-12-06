@@ -6,8 +6,7 @@ def rank(A,p):
  for j in range(n):
   I=np.flatnonzero(A[k:,j])
   if not len(I):continue
-  i=k+int(I[0]);A[[k,i]]=A[[i,k]]
-  A[k]=A[k]*pow(int(A[k,j]),-1,p)%p
+  i=k+int(I[0]);A[[k,i]]=A[[i,k]];A[k]=A[k]*pow(int(A[k,j]),-1,p)%p
   if k+1<m:A[k+1:]=(A[k+1:]-A[k+1:,j,None]*A[k])%p
   k+=1
   if k==m:break
@@ -47,7 +46,7 @@ def row_test(u,v,n,q,t,J,p,rng):
     if f[j,i]==h:
      for k in range(j+1,q):C.extend((outer(B[j],D[k]),outer(B[k],D[j])))
   if h<t:
-   C.extend(outer(e,Z[h]) for e in np.eye(U,dtype=np.int64))
+   C.extend(outer(e,Z[h]) for e in np.eye(U,dtype=np.int64));C.extend(outer(Y[h],e) for e in np.eye(V,dtype=np.int64))
    C.extend(outer(Y[h],e) for e in np.eye(V,dtype=np.int64))
   co=U*V-rank(C,p);pred=max(0,d+W-S) if h<t else max(0,d-(2*(q-1-dest[h][1]) if h in dest else 0))
   assert co==pred,(u,v,n,q,t,J,p,h,co,pred);total+=co
