@@ -38,7 +38,6 @@ theorem wc_sum_le_max_add_pairs (xs : List ℕ) :
         omega
       · have ha' : wcMax xs ≤ a := by omega
         rw [max_eq_left ha', min_eq_right ha']
-        omega
     omega
 
 theorem wc_max_le_of_forall (xs : List ℕ) (E : ℕ)
