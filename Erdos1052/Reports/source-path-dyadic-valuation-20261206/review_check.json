@@ -1,0 +1,34 @@
+{
+  "checker": "ancestor_valuation_review_check.py",
+  "implementation": "independent literature_audit subagent implementation; no other checker read or imported",
+  "arithmetic": "Python exact integers; direct forward recurrence versus reverse prediction",
+  "original_suite": {
+    "families": 936,
+    "tested_h_vectors": 97656,
+    "constructed_spectrum_witnesses": 3930,
+    "q": "3,5,7,9,11,13",
+    "m": "0..3",
+    "C_i": "1,3,5,7,9",
+    "h_i": "1..5, plus every critical vector and constructed spectrum witnesses",
+    "verdict": "PASS"
+  },
+  "generalized_A_B_and_threshold_suite": {
+    "families": 585,
+    "tested_h_vectors": 7065,
+    "threshold_comparisons": 51403,
+    "A": "1,3,5,7,9",
+    "B": "all positive odd B<=A",
+    "q": "3,5,7",
+    "m": "0..2",
+    "C_i": "1,3,5",
+    "h_i": "1..4, plus every critical vector",
+    "verdict": "PASS"
+  },
+  "limitations": [
+    "Finite checks only; universal proof is separate.",
+    "Does not certify primality or source completion.",
+    "No Lean execution."
+  ],
+  "verdict": "PASS",
+  "checker_sha256": "2f814a8d353e3070627c640df313703b14006475ebd67ca58e20e51dc8d22e42"
+}

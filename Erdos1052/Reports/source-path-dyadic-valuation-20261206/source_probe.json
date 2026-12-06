@@ -1,0 +1,859 @@
+{
+  "counts": {
+    "depth_one_prime_tree_candidates": 31,
+    "depth_two_complete_prime_chains": 7,
+    "depth_two_inherited_source_rejection_certificates": 5,
+    "depth_two_root_divisibility_rejected_odd_order": 1,
+    "genuine_source_leaf_paths": 9,
+    "large_root_own_charge_excluded_by_odd_order": 27,
+    "pure_ladder_exact_controls": 7,
+    "unexpanded_progression_prime_controls": 6
+  },
+  "genuine_binary_source_paths": [
+    {
+      "direct_five_charge": 1,
+      "exponent": 2,
+      "forest_five_charge": 0,
+      "paths": [],
+      "roots": [],
+      "source": 5,
+      "total_cross_X": 1
+    },
+    {
+      "direct_five_charge": 1,
+      "exponent": 6,
+      "forest_five_charge": 0,
+      "paths": [
+        {
+          "affine_defect": 1,
+          "affine_multiplier": 2,
+          "edges": [
+            {
+              "child": 7,
+              "cross_five_charge": 0,
+              "full_affine_coefficient": 2,
+              "own_two_charge": 1,
+              "parent": 13,
+              "side_child_product": 1,
+              "side_children": [],
+              "smooth_multiplier": 2
+            }
+          ],
+          "leaf": 7,
+          "leaf_order": 3,
+          "nodes": [
+            {
+              "cross_five_charge": 0,
+              "label": 13,
+              "order_of_two": 12,
+              "own_two_charge": 1
+            },
+            {
+              "cross_five_charge": 0,
+              "label": 7,
+              "order_of_two": 3,
+              "own_two_charge": 3
+            }
+          ],
+          "path": [
+            13,
+            7
+          ],
+          "path_cross_five_charge_including_leaf": 0,
+          "root": 13,
+          "root_is_primitive_for_exponent": true,
+          "root_order": 12
+        }
+      ],
+      "roots": [
+        13
+      ],
+      "source": 65,
+      "total_cross_X": 1
+    },
+    {
+      "direct_five_charge": 2,
+      "exponent": 10,
+      "forest_five_charge": 0,
+      "paths": [
+        {
+          "affine_defect": 1,
+          "affine_multiplier": 14,
+          "edges": [
+            {
+              "child": 3,
+              "cross_five_charge": 0,
+              "full_affine_coefficient": 14,
+              "own_two_charge": 1,
+              "parent": 41,
+              "side_child_product": 7,
+              "side_children": [
+                7
+              ],
+              "smooth_multiplier": 2
+            }
+          ],
+          "leaf": 3,
+          "leaf_order": 2,
+          "nodes": [
+            {
+              "cross_five_charge": 0,
+              "label": 41,
+              "order_of_two": 20,
+              "own_two_charge": 1
+            },
+            {
+              "cross_five_charge": 0,
+              "label": 3,
+              "order_of_two": 2,
+              "own_two_charge": 2
+            }
+          ],
+          "path": [
+            41,
+            3
+          ],
+          "path_cross_five_charge_including_leaf": 0,
+          "root": 41,
+          "root_is_primitive_for_exponent": true,
+          "root_order": 20
+        },
+        {
+          "affine_defect": 1,
+          "affine_multiplier": 6,
+          "edges": [
+            {
+              "child": 7,
+              "cross_five_charge": 0,
+              "full_affine_coefficient": 6,
+              "own_two_charge": 1,
+              "parent": 41,
+              "side_child_product": 3,
+              "side_children": [
+                3
+              ],
+              "smooth_multiplier": 2
+            }
+          ],
+          "leaf": 7,
+          "leaf_order": 3,
+          "nodes": [
+            {
+              "cross_five_charge": 0,
+              "label": 41,
+              "order_of_two": 20,
+              "own_two_charge": 1
+            },
+            {
+              "cross_five_charge": 0,
+              "label": 7,
+              "order_of_two": 3,
+              "own_two_charge": 3
+            }
+          ],
+          "path": [
+            41,
+            7
+          ],
+          "path_cross_five_charge_including_leaf": 0,
+          "root": 41,
+          "root_is_primitive_for_exponent": true,
+          "root_order": 20
+        }
+      ],
+      "roots": [
+        41
+      ],
+      "source": 1025,
+      "total_cross_X": 2
+    },
+    {
+      "direct_five_charge": 1,
+      "exponent": 18,
+      "forest_five_charge": 2,
+      "paths": [
+        {
+          "affine_defect": 1,
+          "affine_multiplier": 2,
+          "edges": [
+            {
+              "child": 7,
+              "cross_five_charge": 0,
+              "full_affine_coefficient": 2,
+              "own_two_charge": 1,
+              "parent": 13,
+              "side_child_product": 1,
+              "side_children": [],
+              "smooth_multiplier": 2
+            }
+          ],
+          "leaf": 7,
+          "leaf_order": 3,
+          "nodes": [
+            {
+              "cross_five_charge": 0,
+              "label": 13,
+              "order_of_two": 12,
+              "own_two_charge": 1
+            },
+            {
+              "cross_five_charge": 0,
+              "label": 7,
+              "order_of_two": 3,
+              "own_two_charge": 3
+            }
+          ],
+          "path": [
+            13,
+            7
+          ],
+          "path_cross_five_charge_including_leaf": 0,
+          "root": 13,
+          "root_is_primitive_for_exponent": false,
+          "root_order": 12
+        },
+        {
+          "affine_defect": 1,
+          "affine_multiplier": 2,
+          "edges": [
+            {
+              "child": 19,
+              "cross_five_charge": 0,
+              "full_affine_coefficient": 2,
+              "own_two_charge": 1,
+              "parent": 37,
+              "side_child_product": 1,
+              "side_children": [],
+              "smooth_multiplier": 2
+            }
+          ],
+          "leaf": 19,
+          "leaf_order": 18,
+          "nodes": [
+            {
+              "cross_five_charge": 0,
+              "label": 37,
+              "order_of_two": 36,
+              "own_two_charge": 1
+            },
+            {
+              "cross_five_charge": 1,
+              "label": 19,
+              "order_of_two": 18,
+              "own_two_charge": 2
+            }
+          ],
+          "path": [
+            37,
+            19
+          ],
+          "path_cross_five_charge_including_leaf": 1,
+          "root": 37,
+          "root_is_primitive_for_exponent": true,
+          "root_order": 36
+        },
+        {
+          "affine_defect": 11,
+          "affine_multiplier": 40,
+          "edges": [
+            {
+              "child": 11,
+              "cross_five_charge": 1,
+              "full_affine_coefficient": 10,
+              "own_two_charge": 1,
+              "parent": 109,
+              "side_child_product": 1,
+              "side_children": [],
+              "smooth_multiplier": 10
+            },
+            {
+              "child": 3,
+              "cross_five_charge": 0,
+              "full_affine_coefficient": 4,
+              "own_two_charge": 2,
+              "parent": 11,
+              "side_child_product": 1,
+              "side_children": [],
+              "smooth_multiplier": 4
+            }
+          ],
+          "leaf": 3,
+          "leaf_order": 2,
+          "nodes": [
+            {
+              "cross_five_charge": 1,
+              "label": 109,
+              "order_of_two": 36,
+              "own_two_charge": 1
+            },
+            {
+              "cross_five_charge": 0,
+              "label": 11,
+              "order_of_two": 10,
+              "own_two_charge": 2
+            },
+            {
+              "cross_five_charge": 0,
+              "label": 3,
+              "order_of_two": 2,
+              "own_two_charge": 2
+            }
+          ],
+          "path": [
+            109,
+            11,
+            3
+          ],
+          "path_cross_five_charge_including_leaf": 1,
+          "root": 109,
+          "root_is_primitive_for_exponent": true,
+          "root_order": 36
+        }
+      ],
+      "roots": [
+        13,
+        37,
+        109
+      ],
+      "source": 262145,
+      "total_cross_X": 3
+    },
+    {
+      "direct_five_charge": 1,
+      "exponent": 22,
+      "forest_five_charge": 3,
+      "paths": [
+        {
+          "affine_defect": 1,
+          "affine_multiplier": 2,
+          "edges": [
+            {
+              "child": 199,
+              "cross_five_charge": 0,
+              "full_affine_coefficient": 2,
+              "own_two_charge": 1,
+              "parent": 397,
+              "side_child_product": 1,
+              "side_children": [],
+              "smooth_multiplier": 2
+            }
+          ],
+          "leaf": 199,
+          "leaf_order": 99,
+          "nodes": [
+            {
+              "cross_five_charge": 0,
+              "label": 397,
+              "order_of_two": 44,
+              "own_two_charge": 1
+            },
+            {
+              "cross_five_charge": 2,
+              "label": 199,
+              "order_of_two": 99,
+              "own_two_charge": 3
+            }
+          ],
+          "path": [
+            397,
+            199
+          ],
+          "path_cross_five_charge_including_leaf": 2,
+          "root": 397,
+          "root_is_primitive_for_exponent": true,
+          "root_order": 44
+        },
+        {
+          "affine_defect": 1,
+          "affine_multiplier": 302,
+          "edges": [
+            {
+              "child": 7,
+              "cross_five_charge": 0,
+              "full_affine_coefficient": 302,
+              "own_two_charge": 1,
+              "parent": 2113,
+              "side_child_product": 151,
+              "side_children": [
+                151
+              ],
+              "smooth_multiplier": 2
+            }
+          ],
+          "leaf": 7,
+          "leaf_order": 3,
+          "nodes": [
+            {
+              "cross_five_charge": 0,
+              "label": 2113,
+              "order_of_two": 44,
+              "own_two_charge": 1
+            },
+            {
+              "cross_five_charge": 0,
+              "label": 7,
+              "order_of_two": 3,
+              "own_two_charge": 3
+            }
+          ],
+          "path": [
+            2113,
+            7
+          ],
+          "path_cross_five_charge_including_leaf": 0,
+          "root": 2113,
+          "root_is_primitive_for_exponent": true,
+          "root_order": 44
+        },
+        {
+          "affine_defect": 15,
+          "affine_multiplier": 112,
+          "edges": [
+            {
+              "child": 151,
+              "cross_five_charge": 0,
+              "full_affine_coefficient": 14,
+              "own_two_charge": 1,
+              "parent": 2113,
+              "side_child_product": 7,
+              "side_children": [
+                7
+              ],
+              "smooth_multiplier": 2
+            },
+            {
+              "child": 19,
+              "cross_five_charge": 0,
+              "full_affine_coefficient": 8,
+              "own_two_charge": 3,
+              "parent": 151,
+              "side_child_product": 1,
+              "side_children": [],
+              "smooth_multiplier": 8
+            }
+          ],
+          "leaf": 19,
+          "leaf_order": 18,
+          "nodes": [
+            {
+              "cross_five_charge": 0,
+              "label": 2113,
+              "order_of_two": 44,
+              "own_two_charge": 1
+            },
+            {
+              "cross_five_charge": 0,
+              "label": 151,
+              "order_of_two": 15,
+              "own_two_charge": 3
+            },
+            {
+              "cross_five_charge": 1,
+              "label": 19,
+              "order_of_two": 18,
+              "own_two_charge": 2
+            }
+          ],
+          "path": [
+            2113,
+            151,
+            19
+          ],
+          "path_cross_five_charge_including_leaf": 1,
+          "root": 2113,
+          "root_is_primitive_for_exponent": true,
+          "root_order": 44
+        }
+      ],
+      "roots": [
+        397,
+        2113
+      ],
+      "source": 4194305,
+      "total_cross_X": 4
+    }
+  ],
+  "pure_multiplier_two_ladders": [
+    {
+      "first_failure": {
+        "factorization": {
+          "5": 1
+        },
+        "forbidden_ordinary_prime": true,
+        "label": 5,
+        "step": 1
+      },
+      "guaranteed_composite_label": "9",
+      "guaranteed_composite_step": 2,
+      "guaranteed_divisor": 3,
+      "leaf": 3,
+      "order_of_two": 2,
+      "prime_ordinary_ladder": [
+        3
+      ]
+    },
+    {
+      "first_failure": {
+        "factorization": {
+          "5": 2
+        },
+        "forbidden_ordinary_prime": false,
+        "label": 25,
+        "step": 2
+      },
+      "guaranteed_composite_label": "49",
+      "guaranteed_composite_step": 3,
+      "guaranteed_divisor": 7,
+      "leaf": 7,
+      "order_of_two": 3,
+      "prime_ordinary_ladder": [
+        7,
+        13
+      ]
+    },
+    {
+      "first_failure": {
+        "factorization": {
+          "5": 1,
+          "29": 1
+        },
+        "forbidden_ordinary_prime": false,
+        "label": 145,
+        "step": 3
+      },
+      "guaranteed_composite_label": "4718593",
+      "guaranteed_composite_step": 18,
+      "guaranteed_divisor": 19,
+      "leaf": 19,
+      "order_of_two": 18,
+      "prime_ordinary_ladder": [
+        19,
+        37,
+        73
+      ]
+    },
+    {
+      "first_failure": {
+        "factorization": {
+          "11": 2
+        },
+        "forbidden_ordinary_prime": false,
+        "label": 121,
+        "step": 2
+      },
+      "guaranteed_composite_label": "961",
+      "guaranteed_composite_step": 5,
+      "guaranteed_divisor": 31,
+      "leaf": 31,
+      "order_of_two": 5,
+      "prime_ordinary_ladder": [
+        31,
+        61
+      ]
+    },
+    {
+      "first_failure": {
+        "factorization": {
+          "5": 4
+        },
+        "forbidden_ordinary_prime": false,
+        "label": 625,
+        "step": 3
+      },
+      "guaranteed_composite_label": "42880953483265",
+      "guaranteed_composite_step": 39,
+      "guaranteed_divisor": 79,
+      "leaf": 79,
+      "order_of_two": 39,
+      "prime_ordinary_ladder": [
+        79,
+        157,
+        313
+      ]
+    },
+    {
+      "first_failure": {
+        "factorization": {
+          "11": 1,
+          "23": 1
+        },
+        "forbidden_ordinary_prime": false,
+        "label": 253,
+        "step": 1
+      },
+      "guaranteed_composite_label": "16129",
+      "guaranteed_composite_step": 7,
+      "guaranteed_divisor": 127,
+      "leaf": 127,
+      "order_of_two": 7,
+      "prime_ordinary_ladder": [
+        127
+      ]
+    },
+    {
+      "first_failure": {
+        "factorization": {
+          "13": 1,
+          "61": 1
+        },
+        "forbidden_ordinary_prime": false,
+        "label": 793,
+        "step": 2
+      },
+      "guaranteed_composite_label": "125497409422594710748173617332225",
+      "guaranteed_composite_step": 99,
+      "guaranteed_divisor": 199,
+      "leaf": 199,
+      "order_of_two": 99,
+      "prime_ordinary_ladder": [
+        199,
+        397
+      ]
+    }
+  ],
+  "python": "3.12.16",
+  "scope": "Exact finite ancestry and multiplicative-order calculations. Source builders are copied from this agent's source_chain_probe.py, not imported from a primary audit. Variable internal charges are tested through 48 only. Isolated complete prime chains with a verified root divisor of 2^n+1 are distinguished from full-source admission. No infinite prime family, uniform root-order bound, or H2 conclusion is inferred from the finite search.",
+  "script_sha256": "7b4264fb185cd140b9676c997adb3ff4494c7b378209f58d370e2cb0e39ff5b8",
+  "status": "PASS",
+  "sympy": "1.14.0",
+  "unexpanded_path_progression": {
+    "dirichlet_reference": "https://math.mit.edu/classes/18.785/2018fa/LectureNotes18.pdf, Theorem 18.1",
+    "examples": [
+      {
+        "direct_five_charge": 1,
+        "index": 1,
+        "minimal_source_exponent": 10658,
+        "root": 21317,
+        "root_order": 21316,
+        "selected_path_five_charge": 1,
+        "unexpanded_side_cofactor": 561
+      },
+      {
+        "direct_five_charge": 1,
+        "index": 18,
+        "minimal_source_exponent": 133398,
+        "root": 266797,
+        "root_order": 266796,
+        "selected_path_five_charge": 1,
+        "unexpanded_side_cofactor": 7021
+      },
+      {
+        "direct_five_charge": 1,
+        "index": 21,
+        "minimal_source_exponent": 155058,
+        "root": 310117,
+        "root_order": 310116,
+        "selected_path_five_charge": 1,
+        "unexpanded_side_cofactor": 8161
+      },
+      {
+        "direct_five_charge": 1,
+        "index": 22,
+        "minimal_source_exponent": 162278,
+        "root": 324557,
+        "root_order": 324556,
+        "selected_path_five_charge": 1,
+        "unexpanded_side_cofactor": 8541
+      },
+      {
+        "direct_five_charge": 1,
+        "index": 28,
+        "minimal_source_exponent": 205598,
+        "root": 411197,
+        "root_order": 411196,
+        "selected_path_five_charge": 1,
+        "unexpanded_side_cofactor": 10821
+      },
+      {
+        "direct_five_charge": 1,
+        "index": 33,
+        "minimal_source_exponent": 241698,
+        "root": 483397,
+        "root_order": 483396,
+        "selected_path_five_charge": 1,
+        "unexpanded_side_cofactor": 12721
+      }
+    ],
+    "modulus": 14440,
+    "residue": 6877,
+    "scope": "Only an unexpanded one-edge path with arbitrary side cofactor. No squarefreeness, complete side forest, bounded total forest cross charge, or actual source admission is asserted.",
+    "selected_leaf": 19
+  },
+  "variable_depth_one_root_divisibility_candidates": [
+    {
+      "complete_source_status": "complete_source_rejected:ordinary_collision",
+      "leaf": 3,
+      "minimal_source_exponent": 5,
+      "root": 11,
+      "root_order": 10,
+      "root_two_charge": 2
+    },
+    {
+      "complete_source_status": "admitted_complete_source",
+      "leaf": 7,
+      "minimal_source_exponent": 6,
+      "root": 13,
+      "root_order": 12,
+      "root_two_charge": 1
+    },
+    {
+      "complete_source_status": "admitted_complete_source",
+      "leaf": 19,
+      "minimal_source_exponent": 18,
+      "root": 37,
+      "root_order": 36,
+      "root_two_charge": 1
+    },
+    {
+      "complete_source_status": "admitted_complete_source",
+      "leaf": 199,
+      "minimal_source_exponent": 22,
+      "root": 397,
+      "root_order": 44,
+      "root_two_charge": 1
+    }
+  ],
+  "variable_depth_two_root_divisibility_candidates": [
+    {
+      "complete_source_status": "complete_source_rejected_by_explicit_inherited_certificate",
+      "direct_plus_tree_cross_charge": 0,
+      "inherited_source_conflict": {
+        "excludes_all_odd_multiples_of_minimal_n": true,
+        "kind": "source_root_3_and_descendant_3",
+        "prime": 3
+      },
+      "internal_two_charge": 2,
+      "leaf": 3,
+      "middle": 11,
+      "minimal_source_direct_five_charge": 0,
+      "minimal_source_exponent": 7,
+      "ordinary_side_cofactors": [
+        1,
+        1
+      ],
+      "path_cross_five_charge": 0,
+      "root": 43,
+      "root_order": 14,
+      "root_two_charge": 2,
+      "scope": "Complete isolated prime chain plus exact divisibility root|(2^n+1); not a claimed full source or exact-E solution."
+    },
+    {
+      "complete_source_status": "complete_source_rejected_by_explicit_inherited_certificate",
+      "direct_plus_tree_cross_charge": 2,
+      "inherited_source_conflict": {
+        "excludes_all_odd_multiples_of_minimal_n": true,
+        "forced_root": 809,
+        "kind": "forced_source_root_with_repeated_ordinary_child",
+        "multiplicity": 4,
+        "repeated_prime": 3,
+        "row": 810
+      },
+      "internal_two_charge": 5,
+      "leaf": 19,
+      "middle": 607,
+      "minimal_source_direct_five_charge": 1,
+      "minimal_source_exponent": 606,
+      "ordinary_side_cofactors": [
+        1,
+        1
+      ],
+      "path_cross_five_charge": 1,
+      "root": 1213,
+      "root_order": 1212,
+      "root_two_charge": 1,
+      "scope": "Complete isolated prime chain plus exact divisibility root|(2^n+1); not a claimed full source or exact-E solution."
+    },
+    {
+      "complete_source_status": "complete_source_rejected_by_explicit_inherited_certificate",
+      "direct_plus_tree_cross_charge": 0,
+      "inherited_source_conflict": {
+        "excludes_all_odd_multiples_of_minimal_n": true,
+        "kind": "source_root_3_and_descendant_3",
+        "prime": 3
+      },
+      "internal_two_charge": 7,
+      "leaf": 3,
+      "middle": 383,
+      "minimal_source_direct_five_charge": 0,
+      "minimal_source_exponent": 765,
+      "ordinary_side_cofactors": [
+        1,
+        1
+      ],
+      "path_cross_five_charge": 0,
+      "root": 1531,
+      "root_order": 1530,
+      "root_two_charge": 2,
+      "scope": "Complete isolated prime chain plus exact divisibility root|(2^n+1); not a claimed full source or exact-E solution."
+    },
+    {
+      "complete_source_status": "complete_source_rejected_by_explicit_inherited_certificate",
+      "direct_plus_tree_cross_charge": 0,
+      "inherited_source_conflict": {
+        "excludes_all_odd_multiples_of_minimal_n": true,
+        "kind": "source_root_3_and_descendant_3",
+        "prime": 3
+      },
+      "internal_two_charge": 11,
+      "leaf": 3,
+      "middle": 6143,
+      "minimal_source_direct_five_charge": 0,
+      "minimal_source_exponent": 4095,
+      "ordinary_side_cofactors": [
+        1,
+        1
+      ],
+      "path_cross_five_charge": 0,
+      "root": 24571,
+      "root_order": 8190,
+      "root_two_charge": 2,
+      "scope": "Complete isolated prime chain plus exact divisibility root|(2^n+1); not a claimed full source or exact-E solution."
+    },
+    {
+      "complete_source_status": "not_checked_full_source_exponent_above_80",
+      "direct_plus_tree_cross_charge": 4,
+      "inherited_source_conflict": null,
+      "internal_two_charge": 15,
+      "leaf": 199,
+      "middle": 6520831,
+      "minimal_source_direct_five_charge": 2,
+      "minimal_source_exponent": 2173610,
+      "ordinary_side_cofactors": [
+        1,
+        1
+      ],
+      "path_cross_five_charge": 2,
+      "root": 13041661,
+      "root_order": 4347220,
+      "root_two_charge": 1,
+      "scope": "Complete isolated prime chain plus exact divisibility root|(2^n+1); not a claimed full source or exact-E solution."
+    },
+    {
+      "complete_source_status": "complete_source_rejected_by_explicit_inherited_certificate",
+      "direct_plus_tree_cross_charge": 4,
+      "inherited_source_conflict": {
+        "excludes_all_odd_multiples_of_minimal_n": true,
+        "forced_roots": [
+          13,
+          41
+        ],
+        "kind": "two_forced_source_roots_supply_7",
+        "repeated_prime": 7
+      },
+      "internal_two_charge": 19,
+      "leaf": 199,
+      "middle": 104333311,
+      "minimal_source_direct_five_charge": 2,
+      "minimal_source_exponent": 34777770,
+      "ordinary_side_cofactors": [
+        1,
+        1
+      ],
+      "path_cross_five_charge": 2,
+      "root": 208666621,
+      "root_order": 69555540,
+      "root_two_charge": 1,
+      "scope": "Complete isolated prime chain plus exact divisibility root|(2^n+1); not a claimed full source or exact-E solution."
+    }
+  ]
+}

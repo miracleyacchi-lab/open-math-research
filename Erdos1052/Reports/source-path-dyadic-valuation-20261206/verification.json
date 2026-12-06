@@ -1,0 +1,238 @@
+{
+  "report": "source-path-dyadic-valuation-20261206",
+  "date_timezone": "2026-12-06 Asia/Tokyo",
+  "starting_main": "ccd4855cae550cb595ef58a4bf8912323f249b6a",
+  "starting_ledger_blob": "1b29600b1b4ceb3cc1ecd59f826fdbc966604f63",
+  "ledger_source_blob": "2af18641bc79b67323f67bc34727402349b5560e",
+  "ledger_source_contents": "415f59307cc1fdff4b94a752a5bb85cc0a4c4b44",
+  "workflow_blob": "31654a76c02d8d9d5108cc31f32268eb530e61c2",
+  "verification_rules_blob": "bcec3ec0a1c0ed584594f683baf2ca583a594cfb",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "h2_source_blob": "b4cacd7f1dd8fc29de375938c713eb77fdb3a623",
+  "h2_declaration_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "h2_scope": "e>=41, both parities; Odd e implies e%6=1; all archived conditions retained",
+  "publication_base_inspected": "6bd561fd22bff1b8020b71611a05d4002619a8b0",
+  "concurrent_changes_inspected": [
+    "Friedland/LEDGER.md",
+    "Friedland/Research/2026-12-06/global-singleton-jet-hall/PROOF.md",
+    "Friedland/Research/2026-12-06/dual-jet-matroid/PROOF.md",
+    "Friedland/Research/2026-12-06/dual-jet-matroid/verify.py",
+    "Friedland/Research/2026-12-06/dual-jet-matroid/verify.log"
+  ],
+  "proof_status": "Paper proof, independently reviewed; finite exact regressions PASS",
+  "lean_status": "No Lean/Lake execution, new kernel acceptance, or official submission in this turn",
+  "open": [
+    "original H2",
+    "full Erdos #1052",
+    "fixed-X binary escape",
+    "unbounded-X escape",
+    "odd part of true ancestor order",
+    "uniform bounds on path depth and ordinary side product"
+  ],
+  "read_scope": "Current ledger plus relevant original reports: nine main history reports and three overlap comparisons; not archive-wide reproof. Hargrave paper v2 and relevant bundle proofs/ERRATA, DeBoer 1993 publisher primary, classical audit reused.",
+  "independence": "Root audit and two independent arithmetic checkers do not import each other. source_probe copies its own author's prior source builder; new paths and orders separately verified. Arithmetic counts overlap.",
+  "runtime": {
+    "python": "3.12.16",
+    "sympy": "1.14.0 for source_probe only",
+    "other_checkers": "stdlib"
+  },
+  "checks": {
+    "audit-result.json": {
+      "constructed_spectrum_witnesses": 1530,
+      "critical_maxima": 317,
+      "evaluated_vectors": 5558,
+      "families": 317,
+      "families_box": 156,
+      "families_large_exponent": 1,
+      "families_seeded": 160,
+      "high_dyadic_source_controls": 26,
+      "noncritical_vectors": 5034,
+      "prime_paths_with_forbidden_maximum": 87,
+      "sharp_known_E_boundary_controls": 1,
+      "small_prime_paths": 127,
+      "source_prime_controls": 211,
+      "threshold_checks": 46237,
+      "vectors_box": 4116,
+      "vectors_large_exponent": 2,
+      "vectors_seeded": 1440
+    },
+    "independent_check.json": {
+      "constructive_full_spectrum_witnesses": 35928,
+      "critical_recurrence_checks": 245517,
+      "critical_vector_inside_box_groups": 7650,
+      "critical_vector_outside_box_groups": 1,
+      "exhaustive_maximum_groups": 7650,
+      "generalized_value_bound_checks": 1343214,
+      "genuine_source_path_checks": 9,
+      "large_exponent_profiles": 3000,
+      "noncritical_recurrence_checks": 1097607,
+      "noncritical_spectrum_upper_checks": 1332507,
+      "pure_leaf_seven_prime_paths_in_finite_box": 9,
+      "pure_two_exact_maximum_checks": 1287,
+      "sharpened_source_dyadic_order_checks": 36,
+      "source_root_order_checks": 303,
+      "targeted_outside_box_groups": 1,
+      "unweighted_charge_corollary_checks": 765
+    },
+    "review_check.json": {
+      "original_suite": {
+        "families": 936,
+        "tested_h_vectors": 97656,
+        "constructed_spectrum_witnesses": 3930,
+        "q": "3,5,7,9,11,13",
+        "m": "0..3",
+        "C_i": "1,3,5,7,9",
+        "h_i": "1..5, plus every critical vector and constructed spectrum witnesses",
+        "verdict": "PASS"
+      },
+      "generalized_suite": {
+        "families": 585,
+        "tested_h_vectors": 7065,
+        "threshold_comparisons": 51403,
+        "A": "1,3,5,7,9",
+        "B": "all positive odd B<=A",
+        "q": "3,5,7",
+        "m": "0..2",
+        "C_i": "1,3,5",
+        "h_i": "1..4, plus every critical vector",
+        "verdict": "PASS"
+      }
+    },
+    "source_probe.json": {
+      "depth_one_prime_tree_candidates": 31,
+      "depth_two_complete_prime_chains": 7,
+      "depth_two_inherited_source_rejection_certificates": 5,
+      "depth_two_root_divisibility_rejected_odd_order": 1,
+      "genuine_source_leaf_paths": 9,
+      "large_root_own_charge_excluded_by_odd_order": 27,
+      "pure_ladder_exact_controls": 7,
+      "unexpanded_progression_prime_controls": 6
+    }
+  },
+  "external_primary_checksums": {
+    "hargrave_v2_pdf": {
+      "url": "https://zenodo.org/api/records/24734755/files/unitary-perfect-nearly-squarefree-v2.pdf/content",
+      "sha256": "00bd7380e869ecb12d4fb2d0842d71a3e7d56d2bd571bc550dbc490f74e7c870",
+      "zenodo_md5_match": true
+    },
+    "hargrave_v6_statement": {
+      "sha256": "20c03cc2d179253a8928017a3ef4b8ef93940530fae56e672bbfdd6d7eb8cd05",
+      "zenodo_md5_match": true
+    },
+    "hargrave_v6_bundle": {
+      "sha256": "2be3a82e92a8400b17bae8920a741c6c091601078104708dff36ee02428fa4d5",
+      "zenodo_md5_match": true
+    },
+    "deboer_1993_issue": {
+      "url": "https://www.pme-math.org/journal/issues/PMEJ.Vol.9.No.9.pdf",
+      "sha256": "372f25f83747897ab2025275da608d6e9658ab3fe21e373b1835e4bc16d11cd7"
+    }
+  },
+  "publication_review_note": "INDEPENDENT_REVIEW includes the final PROOF and LIMIT_SUPPLIERS. Its reviewed README hash precedes only the later DeBoer bibliography addition, read by root from primary text and images; the mathematical README statements were unchanged.",
+  "file_count_including_this_manifest": 18,
+  "files": [
+    {
+      "name": "DEBOER_1993.md",
+      "bytes": 5405,
+      "sha256": "bf80b5de0a3791f8e27bc87dc904b92122a64dd1b816e086f486d9e0a247590b",
+      "git_blob_sha1": "cbc1347ba54fb86040a1e005440b2abcec566d2c"
+    },
+    {
+      "name": "HISTORY_AUDIT.md",
+      "bytes": 13040,
+      "sha256": "b4ed4021f15a9fad19cb2a26a67d5b7766f873215b075a8bdec604736f9aef0f",
+      "git_blob_sha1": "3a1b9c644c52729a8bdb7c9e887fb7054db71981"
+    },
+    {
+      "name": "INDEPENDENT_REVIEW.md",
+      "bytes": 17814,
+      "sha256": "b6feff385c44e6918c82335e8c7ec95fb5d13b6ce159e233adbb6792269bbb31",
+      "git_blob_sha1": "f312205a7c3c70794e99f6458cfd1b6e755ae9d9"
+    },
+    {
+      "name": "LIMIT_SUPPLIERS.md",
+      "bytes": 14704,
+      "sha256": "121fbde8c9a4d1b6904fbd1a7196e0eb5979161d2db27174313b3e656857f45e",
+      "git_blob_sha1": "14f3a908f5be075e093400eda44db0d4076273c3"
+    },
+    {
+      "name": "LITERATURE_AUDIT.md",
+      "bytes": 19332,
+      "sha256": "97594cb6815e84a81797d4f70a583e78e9f6e43aacb0e96dbe90d56f17353d54",
+      "git_blob_sha1": "01cb1c8b2dd55faed004ec8d75f19e626265aa63"
+    },
+    {
+      "name": "LOCAL_SOURCE_REVIEW.md",
+      "bytes": 17907,
+      "sha256": "d0ed4c9ab55a13da05d38851d2ba52bea4a9c6550467764ba99854bb249c8ce1",
+      "git_blob_sha1": "f7259a2d614d2af603da09688f471044effb7d15"
+    },
+    {
+      "name": "PROOF.md",
+      "bytes": 16840,
+      "sha256": "acc8b4f1b6a0a026a85e9b9065aa212bde7dfb9852b99b2c78cc67a5fad9c0bc",
+      "git_blob_sha1": "5f0052ff451f32a9e32817d57bd1fe6ed2579aac"
+    },
+    {
+      "name": "README.md",
+      "bytes": 13113,
+      "sha256": "7cf1667b3e835e9c83a64e2d7d9b64e2b8e90cd168273f7e56540f3ed709a6c4",
+      "git_blob_sha1": "a779ebbf69ef23a848e6ac2ecb91dcd2bfc4cf3e"
+    },
+    {
+      "name": "audit-result.json",
+      "bytes": 4489,
+      "sha256": "29cd4d960d51ec941d49e5fe20620e086957f2ef4673adb68de259c25c8309d7",
+      "git_blob_sha1": "dce9f9b3b1c68bc345fdd9e96f6446f1756abf63"
+    },
+    {
+      "name": "audit.py",
+      "bytes": 8451,
+      "sha256": "0300d1dac8c46031798d61efb7da912c30b6b686396bb18151648cbf1e10c311",
+      "git_blob_sha1": "3c68056754886a5612c494c7c7649afaf6eb3941"
+    },
+    {
+      "name": "history-manifest.json",
+      "bytes": 4461,
+      "sha256": "3eca196fe6bdee6d7e7bae525496bd3905f081b02a181728c4bd352c0348da7a",
+      "git_blob_sha1": "db56f5ff06ad398a310a51c76aa75649c1eecd2e"
+    },
+    {
+      "name": "independent_check.json",
+      "bytes": 5651,
+      "sha256": "15e61d77e06021bd6557861a556837303c4ef7f2cc92ff2c069b2f0f104b8e55",
+      "git_blob_sha1": "ce2ca8178b9dd46a05958464057ad67c79367fc0"
+    },
+    {
+      "name": "independent_check.py",
+      "bytes": 11542,
+      "sha256": "038b4481e8489a3b7f9a52274d5fe1e74a430994c5daa2818791515b628ba239",
+      "git_blob_sha1": "4fc854f9ad6c71afcd2c417d059f77379c888428"
+    },
+    {
+      "name": "review_check.json",
+      "bytes": 1138,
+      "sha256": "8abc9969c5b7dbe4c64f0c79d7d96dd5ceb293bc6b4d8a48d84cf1bc839b843d",
+      "git_blob_sha1": "258293817415251a219a0a3f644663fdc38b7cf9"
+    },
+    {
+      "name": "review_check.py",
+      "bytes": 6958,
+      "sha256": "2f814a8d353e3070627c640df313703b14006475ebd67ca58e20e51dc8d22e42",
+      "git_blob_sha1": "f58b5d101e1f1d4da9524d929bdf0c1ef4873bc6"
+    },
+    {
+      "name": "source_probe.json",
+      "bytes": 23280,
+      "sha256": "31caa13d44e3ac109986492f98baff8564acf8f39bf85fc708bf4809884c1774",
+      "git_blob_sha1": "f7784f66c5aff2850b8cbcd02b354f47363d2ebd"
+    },
+    {
+      "name": "source_probe.py",
+      "bytes": 14102,
+      "sha256": "7b4264fb185cd140b9676c997adb3ff4494c7b378209f58d370e2cb0e39ff5b8",
+      "git_blob_sha1": "7ccd7f3bae2a4414af36c106255210364cbafda7"
+    }
+  ],
+  "manifest_self_hash": "Omitted to avoid self-reference; immutable publication readback will compare every file including this manifest."
+}

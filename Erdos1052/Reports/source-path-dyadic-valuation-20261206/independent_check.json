@@ -1,0 +1,224 @@
+{
+  "counts": {
+    "constructive_full_spectrum_witnesses": 35928,
+    "critical_recurrence_checks": 245517,
+    "critical_vector_inside_box_groups": 7650,
+    "critical_vector_outside_box_groups": 1,
+    "exhaustive_maximum_groups": 7650,
+    "generalized_value_bound_checks": 1343214,
+    "genuine_source_path_checks": 9,
+    "large_exponent_profiles": 3000,
+    "noncritical_recurrence_checks": 1097607,
+    "noncritical_spectrum_upper_checks": 1332507,
+    "pure_leaf_seven_prime_paths_in_finite_box": 9,
+    "pure_two_exact_maximum_checks": 1287,
+    "sharpened_source_dyadic_order_checks": 36,
+    "source_root_order_checks": 303,
+    "targeted_outside_box_groups": 1,
+    "unweighted_charge_corollary_checks": 765
+  },
+  "examples": {
+    "critical_composite_spectrum_gap": {
+      "K": 3,
+      "coefficients": [
+        1,
+        1
+      ],
+      "critical_exponents": [
+        1,
+        1
+      ],
+      "critical_labels": [
+        7,
+        13,
+        25
+      ],
+      "finite_h_box": 32,
+      "integer_spectrum": [
+        1,
+        2,
+        3
+      ],
+      "leaf": 7,
+      "note": "The prime-path bound follows from uniqueness of the critical vector; no existence of a prime path in this finite box is inferred.",
+      "prime_path_valuation_upper_bound": 2,
+      "prime_paths_found": 9,
+      "sigma": 2
+    },
+    "critical_outside_box": {
+      "a_b": [
+        1,
+        1
+      ],
+      "box_h_max": 6,
+      "box_maximum": 7,
+      "coefficients": [
+        1,
+        127
+      ],
+      "critical_exponents": [
+        7,
+        1
+      ],
+      "note": "This targeted C=127 profile lies outside the small-coefficient exhaustive grid and explicitly exercises the outside-box condition.",
+      "q": 3,
+      "unrestricted_maximum": 10
+    },
+    "genuine_source_path_maxima": [
+      {
+        "actual_exponents": [
+          1
+        ],
+        "actual_v2_root_minus_one": 2,
+        "coefficients": [
+          1
+        ],
+        "critical_exponents": [
+          1
+        ],
+        "leaf": 7,
+        "root": 13,
+        "source_exponent": 6,
+        "unrestricted_maximum": 2
+      },
+      {
+        "actual_exponents": [
+          1
+        ],
+        "actual_v2_root_minus_one": 3,
+        "coefficients": [
+          7
+        ],
+        "critical_exponents": [
+          1
+        ],
+        "leaf": 3,
+        "root": 41,
+        "source_exponent": 10,
+        "unrestricted_maximum": 3
+      },
+      {
+        "actual_exponents": [
+          1
+        ],
+        "actual_v2_root_minus_one": 3,
+        "coefficients": [
+          3
+        ],
+        "critical_exponents": [
+          1
+        ],
+        "leaf": 7,
+        "root": 41,
+        "source_exponent": 10,
+        "unrestricted_maximum": 3
+      },
+      {
+        "actual_exponents": [
+          1
+        ],
+        "actual_v2_root_minus_one": 2,
+        "coefficients": [
+          1
+        ],
+        "critical_exponents": [
+          1
+        ],
+        "leaf": 7,
+        "root": 13,
+        "source_exponent": 18,
+        "unrestricted_maximum": 2
+      },
+      {
+        "actual_exponents": [
+          1
+        ],
+        "actual_v2_root_minus_one": 2,
+        "coefficients": [
+          1
+        ],
+        "critical_exponents": [
+          1
+        ],
+        "leaf": 19,
+        "root": 37,
+        "source_exponent": 18,
+        "unrestricted_maximum": 2
+      },
+      {
+        "actual_exponents": [
+          2,
+          1
+        ],
+        "actual_v2_root_minus_one": 2,
+        "coefficients": [
+          1,
+          5
+        ],
+        "critical_exponents": [
+          1,
+          1
+        ],
+        "leaf": 3,
+        "root": 109,
+        "source_exponent": 18,
+        "unrestricted_maximum": 4
+      },
+      {
+        "actual_exponents": [
+          1
+        ],
+        "actual_v2_root_minus_one": 2,
+        "coefficients": [
+          1
+        ],
+        "critical_exponents": [
+          1
+        ],
+        "leaf": 199,
+        "root": 397,
+        "source_exponent": 22,
+        "unrestricted_maximum": 2
+      },
+      {
+        "actual_exponents": [
+          1
+        ],
+        "actual_v2_root_minus_one": 6,
+        "coefficients": [
+          151
+        ],
+        "critical_exponents": [
+          1
+        ],
+        "leaf": 7,
+        "root": 2113,
+        "source_exponent": 22,
+        "unrestricted_maximum": 6
+      },
+      {
+        "actual_exponents": [
+          3,
+          1
+        ],
+        "actual_v2_root_minus_one": 6,
+        "coefficients": [
+          1,
+          7
+        ],
+        "critical_exponents": [
+          3,
+          1
+        ],
+        "leaf": 19,
+        "root": 2113,
+        "source_exponent": 22,
+        "unrestricted_maximum": 6
+      }
+    ]
+  },
+  "python": "3.12.16",
+  "scope": "Independent standard-library exact integer checks, no primary audit imports. Exhaustive q=3,5,...,19, depth 0..3, odd C in {1,3,5,7}, h in 1..6, and odd 1<=B<=A<=7. One additional C=(1,127) profile has critical h=(7,1) outside the h<=6 box; its unrestricted maximum 10 and boxed maximum 7 are checked separately. Every valuation 1..sigma has a separately constructed first-mismatch witness, and all noncritical observations are checked to be <=sigma. Stress cases include h=1024. Nine genuine-source path fixtures are copied from the separately checked ancestry data. The unrestricted optimizer theorem concerns integer-labelled paths; its optimizing labels need not be prime. Finite regressions are not the proof of the universal theorem.",
+  "script_sha256": "038b4481e8489a3b7f9a52274d5fe1e74a430994c5daa2818791515b628ba239",
+  "status": "PASS"
+}

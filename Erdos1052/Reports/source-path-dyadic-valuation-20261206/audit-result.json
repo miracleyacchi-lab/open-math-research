@@ -1,0 +1,295 @@
+{
+  "status": "PASS",
+  "python": "3.12.16",
+  "verification": "Finite exact regressions, not a universal proof or H2 witnesses",
+  "implementation": "stdlib, written independently of the other saved checkers",
+  "counts": {
+    "constructed_spectrum_witnesses": 1530,
+    "critical_maxima": 317,
+    "evaluated_vectors": 5558,
+    "families": 317,
+    "families_box": 156,
+    "families_large_exponent": 1,
+    "families_seeded": 160,
+    "high_dyadic_source_controls": 26,
+    "noncritical_vectors": 5034,
+    "prime_paths_with_forbidden_maximum": 87,
+    "sharp_known_E_boundary_controls": 1,
+    "small_prime_paths": 127,
+    "source_prime_controls": 211,
+    "threshold_checks": 46237,
+    "vectors_box": 4116,
+    "vectors_large_exponent": 2,
+    "vectors_seeded": 1440
+  },
+  "isolated_gap_examples": [
+    {
+      "q": 3,
+      "C": [],
+      "A": 3,
+      "B": 1,
+      "critical": [],
+      "sigma": 0,
+      "maximum": 3,
+      "residual": 8,
+      "omitted_levels": [
+        1,
+        2
+      ]
+    },
+    {
+      "q": 3,
+      "C": [],
+      "A": 5,
+      "B": 3,
+      "critical": [],
+      "sigma": 0,
+      "maximum": 2,
+      "residual": 12,
+      "omitted_levels": [
+        1
+      ]
+    },
+    {
+      "q": 3,
+      "C": [
+        1
+      ],
+      "A": 3,
+      "B": 1,
+      "critical": [
+        2
+      ],
+      "sigma": 2,
+      "maximum": 5,
+      "residual": 8,
+      "omitted_levels": [
+        3,
+        4
+      ]
+    },
+    {
+      "q": 3,
+      "C": [
+        3
+      ],
+      "A": 1,
+      "B": 1,
+      "critical": [
+        1
+      ],
+      "sigma": 1,
+      "maximum": 4,
+      "residual": 8,
+      "omitted_levels": [
+        2,
+        3
+      ]
+    },
+    {
+      "q": 3,
+      "C": [
+        3
+      ],
+      "A": 5,
+      "B": 3,
+      "critical": [
+        3
+      ],
+      "sigma": 3,
+      "maximum": 5,
+      "residual": 44,
+      "omitted_levels": [
+        4
+      ]
+    },
+    {
+      "q": 3,
+      "C": [
+        3
+      ],
+      "A": 7,
+      "B": 7,
+      "critical": [
+        1
+      ],
+      "sigma": 1,
+      "maximum": 4,
+      "residual": 56,
+      "omitted_levels": [
+        2,
+        3
+      ]
+    },
+    {
+      "q": 3,
+      "C": [
+        5
+      ],
+      "A": 3,
+      "B": 1,
+      "critical": [
+        2
+      ],
+      "sigma": 2,
+      "maximum": 4,
+      "residual": 44,
+      "omitted_levels": [
+        3
+      ]
+    },
+    {
+      "q": 3,
+      "C": [
+        1,
+        1
+      ],
+      "A": 3,
+      "B": 1,
+      "critical": [
+        2,
+        2
+      ],
+      "sigma": 4,
+      "maximum": 7,
+      "residual": 8,
+      "omitted_levels": [
+        5,
+        6
+      ]
+    }
+  ],
+  "source_control_examples": [
+    {
+      "p": 3,
+      "order": 2,
+      "n": 1,
+      "k": 0,
+      "root_value": 1
+    },
+    {
+      "p": 5,
+      "order": 4,
+      "n": 2,
+      "k": 1,
+      "root_value": 2
+    },
+    {
+      "p": 11,
+      "order": 10,
+      "n": 5,
+      "k": 0,
+      "root_value": 1
+    },
+    {
+      "p": 13,
+      "order": 12,
+      "n": 6,
+      "k": 1,
+      "root_value": 2
+    },
+    {
+      "p": 17,
+      "order": 8,
+      "n": 4,
+      "k": 2,
+      "root_value": 4
+    },
+    {
+      "p": 19,
+      "order": 18,
+      "n": 9,
+      "k": 0,
+      "root_value": 1
+    },
+    {
+      "p": 29,
+      "order": 28,
+      "n": 14,
+      "k": 1,
+      "root_value": 2
+    },
+    {
+      "p": 37,
+      "order": 36,
+      "n": 18,
+      "k": 1,
+      "root_value": 2
+    },
+    {
+      "p": 41,
+      "order": 20,
+      "n": 10,
+      "k": 1,
+      "root_value": 3
+    },
+    {
+      "p": 43,
+      "order": 14,
+      "n": 7,
+      "k": 0,
+      "root_value": 1
+    },
+    {
+      "p": 53,
+      "order": 52,
+      "n": 26,
+      "k": 1,
+      "root_value": 2
+    },
+    {
+      "p": 59,
+      "order": 58,
+      "n": 29,
+      "k": 0,
+      "root_value": 1
+    }
+  ],
+  "prime_boundary": {
+    "q": 7,
+    "C": [
+      1,
+      1
+    ],
+    "critical": [
+      7,
+      13,
+      25
+    ],
+    "sigma": 2,
+    "maximum": 3,
+    "prime_path": [
+      7,
+      13,
+      103
+    ]
+  },
+  "sharp_source_boundary": {
+    "a": 18,
+    "e": 4,
+    "inside_H2": false,
+    "q": 3,
+    "C": [
+      1,
+      5
+    ],
+    "critical": [
+      3,
+      5,
+      49
+    ],
+    "spectrum": [
+      1,
+      2,
+      4
+    ],
+    "sigma": 2,
+    "prime_path": [
+      3,
+      11,
+      109
+    ],
+    "actual_value": 2
+  },
+  "script_sha256": "0300d1dac8c46031798d61efb7da912c30b6b686396bb18151648cbf1e10c311"
+}
