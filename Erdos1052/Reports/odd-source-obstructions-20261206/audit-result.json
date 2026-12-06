@@ -1,0 +1,322 @@
+{
+  "status": "PASS",
+  "scope": "Finite exact audit; universal proof in PROOF.md; H2 OPEN.",
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "primality_scope": "All factored integers <2^64; SymPy isprime checks.",
+  "source_range": "1<=a<=60, all dyadic layers; backgrounds 1<=e<=12 when legal.",
+  "counts": {
+    "arbitrary_packet_subsets": 1296,
+    "arbitrary_subset_rejections": 1272,
+    "background_scope_boundary": 1,
+    "bounded_support_certificates": 2036,
+    "budget_decisions": 2160,
+    "certificate_type_budget": 29,
+    "certificate_type_pair": 144,
+    "certificate_type_unary": 1863,
+    "cyclotomic_values": 60,
+    "divisor_family_background_flags": 240,
+    "finite_list_survival_examples": 10,
+    "known_E_controls": 3,
+    "legal_binary_sources": 6,
+    "legal_host_exact_order_roots": 8,
+    "new_root_order_lower_bounds": 27,
+    "odd_multiple_inheritance": 14147,
+    "packet_valuation_formula": 2040,
+    "preserved_old_source_valuations": 65,
+    "prime_extension_modular_prime_tests": 7140
+  },
+  "legal_background_exponents": [
+    1,
+    2,
+    4
+  ],
+  "legal_source_controls": [
+    {
+      "a": 1,
+      "b": 1,
+      "u": 1,
+      "X": 0,
+      "roots": [
+        3
+      ],
+      "vertices": [
+        3
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "u": 1,
+      "X": 1,
+      "roots": [],
+      "vertices": []
+    },
+    {
+      "a": 6,
+      "b": 2,
+      "u": 3,
+      "X": 1,
+      "roots": [
+        13
+      ],
+      "vertices": [
+        7,
+        13
+      ]
+    },
+    {
+      "a": 10,
+      "b": 2,
+      "u": 5,
+      "X": 2,
+      "roots": [
+        41
+      ],
+      "vertices": [
+        3,
+        7,
+        41
+      ]
+    },
+    {
+      "a": 18,
+      "b": 2,
+      "u": 9,
+      "X": 3,
+      "roots": [
+        13,
+        37,
+        109
+      ],
+      "vertices": [
+        3,
+        7,
+        11,
+        13,
+        19,
+        37,
+        109
+      ]
+    },
+    {
+      "a": 22,
+      "b": 2,
+      "u": 11,
+      "X": 4,
+      "roots": [
+        397,
+        2113
+      ],
+      "vertices": [
+        7,
+        19,
+        151,
+        199,
+        397,
+        2113
+      ]
+    }
+  ],
+  "sharp_examples": {
+    "pair": {
+      "b": 2,
+      "indices": [
+        3,
+        5
+      ],
+      "lcm": 15,
+      "conflict": 7,
+      "excluded_exponent_odd_multiples_of": 30
+    },
+    "nonprimitive_packet": {
+      "b": 1,
+      "d": 3,
+      "Q": 3,
+      "actual_source_index": 1
+    }
+  },
+  "prime_extension_examples": [
+    {
+      "base_a": 1,
+      "ell": 7,
+      "new_a": 7
+    },
+    {
+      "base_a": 1,
+      "ell": 11,
+      "new_a": 11
+    },
+    {
+      "base_a": 1,
+      "ell": 13,
+      "new_a": 13
+    },
+    {
+      "base_a": 1,
+      "ell": 17,
+      "new_a": 17
+    },
+    {
+      "base_a": 1,
+      "ell": 19,
+      "new_a": 19
+    },
+    {
+      "base_a": 2,
+      "ell": 7,
+      "new_a": 14
+    },
+    {
+      "base_a": 2,
+      "ell": 11,
+      "new_a": 22
+    },
+    {
+      "base_a": 2,
+      "ell": 13,
+      "new_a": 26
+    },
+    {
+      "base_a": 2,
+      "ell": 17,
+      "new_a": 34
+    },
+    {
+      "base_a": 2,
+      "ell": 19,
+      "new_a": 38
+    },
+    {
+      "base_a": 6,
+      "ell": 17,
+      "new_a": 102
+    },
+    {
+      "base_a": 6,
+      "ell": 19,
+      "new_a": 114
+    },
+    {
+      "base_a": 6,
+      "ell": 23,
+      "new_a": 138
+    },
+    {
+      "base_a": 6,
+      "ell": 29,
+      "new_a": 174
+    },
+    {
+      "base_a": 6,
+      "ell": 31,
+      "new_a": 186
+    },
+    {
+      "base_a": 10,
+      "ell": 43,
+      "new_a": 430
+    },
+    {
+      "base_a": 10,
+      "ell": 47,
+      "new_a": 470
+    },
+    {
+      "base_a": 10,
+      "ell": 53,
+      "new_a": 530
+    },
+    {
+      "base_a": 10,
+      "ell": 59,
+      "new_a": 590
+    },
+    {
+      "base_a": 10,
+      "ell": 61,
+      "new_a": 610
+    },
+    {
+      "base_a": 18,
+      "ell": 113,
+      "new_a": 2034
+    },
+    {
+      "base_a": 18,
+      "ell": 127,
+      "new_a": 2286
+    },
+    {
+      "base_a": 18,
+      "ell": 131,
+      "new_a": 2358
+    },
+    {
+      "base_a": 18,
+      "ell": 137,
+      "new_a": 2466
+    },
+    {
+      "base_a": 18,
+      "ell": 139,
+      "new_a": 2502
+    },
+    {
+      "base_a": 22,
+      "ell": 2129,
+      "new_a": 46838
+    },
+    {
+      "base_a": 22,
+      "ell": 2131,
+      "new_a": 46882
+    },
+    {
+      "base_a": 22,
+      "ell": 2137,
+      "new_a": 47014
+    },
+    {
+      "base_a": 22,
+      "ell": 2141,
+      "new_a": 47102
+    },
+    {
+      "base_a": 22,
+      "ell": 2143,
+      "new_a": 47146
+    }
+  ],
+  "known_E": [
+    {
+      "a": 2,
+      "e": 1,
+      "X": 1,
+      "Y": 2,
+      "n": 60
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "X": 1,
+      "Y": 2,
+      "n": 87360
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "X": 3,
+      "Y": 6,
+      "n": 146361946186458562560000
+    }
+  ],
+  "checker_sha256": "16af3c873075d7deaa9523b1a3829b0e16be4761df82d312c0db0aac1c52e68b",
+  "limitations": [
+    "The finite source interval is not a bound for a.",
+    "No assertion that packet weights or number of packet labels are uniformly bounded.",
+    "The finite-list lemma applies to fixed divisibility certificates, not every use of a finite core.",
+    "New roots may have small descendants, including descendants in a fixed old core.",
+    "The target H2 and full Erdős #1052 remain open; no Lean execution."
+  ]
+}

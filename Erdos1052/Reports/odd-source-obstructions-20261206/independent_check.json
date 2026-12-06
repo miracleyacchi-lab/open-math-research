@@ -1,0 +1,700 @@
+{
+  "verdict": "PASS",
+  "implementation": "independent literature_audit; standard library exact arithmetic",
+  "finite_source_range": "1<=d<=36",
+  "locally_legal_source_exponents": [
+    1,
+    2,
+    6,
+    10,
+    18,
+    22
+  ],
+  "illegal_sources_with_at_most_two_root_certificate": 30,
+  "odd_multiple_certificate_modular_checks": 300,
+  "exact_old_boundary_checks": 300,
+  "active_internal_promotion_masks_in_complete_legal_bases": 0,
+  "legal_odd_divisor_inheritance_checks": 11,
+  "exact_relative_budget_identity_checks": 11,
+  "packet_regressions": {
+    "capacity_flag_comparisons": 36,
+    "exact_packet_weight_sums": 6,
+    "small_overload_lcm_witnesses": 11
+  },
+  "large_path_control": {
+    "verdict": "PASS",
+    "half_order": 2173610,
+    "known_product": "838860800/534708101",
+    "scope": "Exact primes, rows, order and rational phase controls only; full source not factored."
+  },
+  "illustrative_certificates": [
+    {
+      "kind": "closure_collision",
+      "generator": 30,
+      "roots": [
+        13,
+        41
+      ],
+      "root_half_orders": [
+        6,
+        10
+      ],
+      "ordinary_witness": 7,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 13,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 41,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "kind": "source_square",
+      "generator": 78,
+      "prime": 13,
+      "half_order": 6
+    },
+    {
+      "kind": "closure_collision",
+      "generator": 4086,
+      "roots": [
+        109,
+        5449
+      ],
+      "root_half_orders": [
+        18,
+        454
+      ],
+      "ordinary_witness": 109,
+      "suppliers": [
+        {
+          "kind": "source",
+          "prime": 109,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 5449,
+          "multiplicity": 1
+        }
+      ]
+    }
+  ],
+  "prime_power_promotion_checks": 13,
+  "promotion_scope": "Only roots 5449,109 and the explicit row are verified; no claim that the entire source at exponent 454 is legal.",
+  "extracted_certificates": [
+    {
+      "source_exponent": 3,
+      "kind": "source_square",
+      "generator": 3,
+      "prime": 3,
+      "half_order": 1
+    },
+    {
+      "source_exponent": 4,
+      "kind": "closure_collision",
+      "generator": 4,
+      "roots": [
+        17
+      ],
+      "root_half_orders": [
+        4
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 17,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "source_exponent": 5,
+      "kind": "closure_collision",
+      "generator": 5,
+      "roots": [
+        3,
+        11
+      ],
+      "root_half_orders": [
+        1,
+        5
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "source",
+          "prime": 3,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 11,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 7,
+      "kind": "closure_collision",
+      "generator": 7,
+      "roots": [
+        3,
+        43
+      ],
+      "root_half_orders": [
+        1,
+        7
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "source",
+          "prime": 3,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 11,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 8,
+      "kind": "closure_collision",
+      "generator": 8,
+      "roots": [
+        257
+      ],
+      "root_half_orders": [
+        8
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 11,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 257,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 9,
+      "kind": "source_square",
+      "generator": 3,
+      "prime": 3,
+      "half_order": 1
+    },
+    {
+      "source_exponent": 11,
+      "kind": "closure_collision",
+      "generator": 11,
+      "roots": [
+        683
+      ],
+      "root_half_orders": [
+        11
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 683,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "source_exponent": 12,
+      "kind": "closure_collision",
+      "generator": 4,
+      "roots": [
+        17
+      ],
+      "root_half_orders": [
+        4
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 17,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "source_exponent": 13,
+      "kind": "closure_collision",
+      "generator": 13,
+      "roots": [
+        2731
+      ],
+      "root_half_orders": [
+        13
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 683,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "source_exponent": 14,
+      "kind": "closure_collision",
+      "generator": 14,
+      "roots": [
+        29,
+        113
+      ],
+      "root_half_orders": [
+        14,
+        14
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 29,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 113,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 15,
+      "kind": "source_square",
+      "generator": 3,
+      "prime": 3,
+      "half_order": 1
+    },
+    {
+      "source_exponent": 16,
+      "kind": "closure_collision",
+      "generator": 16,
+      "roots": [
+        65537
+      ],
+      "root_half_orders": [
+        16
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 11,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 83,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 65537,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "source_exponent": 17,
+      "kind": "closure_collision",
+      "generator": 17,
+      "roots": [
+        43691
+      ],
+      "root_half_orders": [
+        17
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 11,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 83,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 43691,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 19,
+      "kind": "closure_collision",
+      "generator": 19,
+      "roots": [
+        174763
+      ],
+      "root_half_orders": [
+        19
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 11,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 83,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 43691,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 20,
+      "kind": "closure_collision",
+      "generator": 4,
+      "roots": [
+        17
+      ],
+      "root_half_orders": [
+        4
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 17,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "source_exponent": 21,
+      "kind": "source_square",
+      "generator": 3,
+      "prime": 3,
+      "half_order": 1
+    },
+    {
+      "source_exponent": 23,
+      "kind": "closure_collision",
+      "generator": 23,
+      "roots": [
+        2796203
+      ],
+      "root_half_orders": [
+        23
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 11,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 17,
+          "multiplicity": 2
+        },
+        {
+          "kind": "row",
+          "parent": 2796203,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 24,
+      "kind": "closure_collision",
+      "generator": 24,
+      "roots": [
+        97
+      ],
+      "root_half_orders": [
+        24
+      ],
+      "ordinary_witness": 7,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 97,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "source_exponent": 25,
+      "kind": "closure_collision",
+      "generator": 25,
+      "roots": [
+        251
+      ],
+      "root_half_orders": [
+        25
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 251,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "source_exponent": 26,
+      "kind": "closure_collision",
+      "generator": 26,
+      "roots": [
+        53
+      ],
+      "root_half_orders": [
+        26
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 53,
+          "multiplicity": 3
+        }
+      ]
+    },
+    {
+      "source_exponent": 27,
+      "kind": "source_square",
+      "generator": 3,
+      "prime": 3,
+      "half_order": 1
+    },
+    {
+      "source_exponent": 28,
+      "kind": "closure_collision",
+      "generator": 4,
+      "roots": [
+        17
+      ],
+      "root_half_orders": [
+        4
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 17,
+          "multiplicity": 2
+        }
+      ]
+    },
+    {
+      "source_exponent": 29,
+      "kind": "closure_collision",
+      "generator": 29,
+      "roots": [
+        3033169
+      ],
+      "root_half_orders": [
+        29
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 23,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 43331,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 30,
+      "kind": "closure_collision",
+      "generator": 30,
+      "roots": [
+        13,
+        41
+      ],
+      "root_half_orders": [
+        6,
+        10
+      ],
+      "ordinary_witness": 7,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 13,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 41,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 31,
+      "kind": "closure_collision",
+      "generator": 31,
+      "roots": [
+        715827883
+      ],
+      "root_half_orders": [
+        31
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 23,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 59,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 43331,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 32,
+      "kind": "closure_collision",
+      "generator": 32,
+      "roots": [
+        641
+      ],
+      "root_half_orders": [
+        32
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 107,
+          "multiplicity": 3
+        },
+        {
+          "kind": "row",
+          "parent": 641,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 33,
+      "kind": "source_square",
+      "generator": 3,
+      "prime": 3,
+      "half_order": 1
+    },
+    {
+      "source_exponent": 34,
+      "kind": "closure_collision",
+      "generator": 34,
+      "roots": [
+        137
+      ],
+      "root_half_orders": [
+        34
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 23,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 137,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 35,
+      "kind": "closure_collision",
+      "generator": 35,
+      "roots": [
+        281
+      ],
+      "root_half_orders": [
+        35
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 47,
+          "multiplicity": 1
+        },
+        {
+          "kind": "row",
+          "parent": 281,
+          "multiplicity": 1
+        }
+      ]
+    },
+    {
+      "source_exponent": 36,
+      "kind": "closure_collision",
+      "generator": 4,
+      "roots": [
+        17
+      ],
+      "root_half_orders": [
+        4
+      ],
+      "ordinary_witness": 3,
+      "suppliers": [
+        {
+          "kind": "row",
+          "parent": 17,
+          "multiplicity": 2
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Ordinary capacity and charge are necessary conditions, not the full E equation.",
+    "No guarantee that every prime-power extension eventually fails.",
+    "No finite universal list of obstruction generators is asserted.",
+    "Finite modular tests accompany separate universal proofs."
+  ],
+  "checker_sha256": "45c6b09bd669e7e2db877863343adf374493ddf5adf8a6639c0a318e1bfe259a"
+}

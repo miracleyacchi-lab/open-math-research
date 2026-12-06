@@ -1,0 +1,37 @@
+{
+  "cheap_result_sha256": "50ee1cd992a710d8213c82798a197fad88d042c14aa177dda2444b0ca6a1a8c2",
+  "command": [
+    "python",
+    "odd_order_probe.py",
+    "--scan-k",
+    "10000000"
+  ],
+  "python": "3.12.16",
+  "scan": {
+    "k_range": [
+      1,
+      10000000
+    ],
+    "prime_hits": [
+      {
+        "divides_smaller_packet": false,
+        "k": 15,
+        "prime": 13041661,
+        "row": {
+          "2": 1,
+          "6520831": 1
+        }
+      }
+    ],
+    "progression_candidates_tested": 10000000,
+    "progression_step": 869444,
+    "scope": "Finite progression search only; no complete factorization or full-source admission claim.",
+    "seconds": 23.484286242000962,
+    "upper_candidate": 8694440000001
+  },
+  "scope": "Saved output of the opt-in finite progression scan; no full source factorization.",
+  "script_sha256": "408c1f5d5c812f707b0f74876a5934551b542905259f57ef5f4530d35b815fc1",
+  "source_script_name": "odd_order_probe.py",
+  "status": "PASS",
+  "sympy": "1.14.0"
+}

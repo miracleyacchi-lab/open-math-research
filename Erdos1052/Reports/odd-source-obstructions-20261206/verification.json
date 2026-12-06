@@ -1,0 +1,230 @@
+{
+  "date_jst": "2026-12-06",
+  "status": "M/C; H2 and full Erdos1052 OPEN",
+  "start_main": "5dae4e70c4ff0c6331cb6eec7156e09d9b58551f",
+  "start_ledger_blob": "48c5f709af32b69d5365c8353746e21150a2b805",
+  "exact_h2": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "source_blob": "b4cacd7f1dd8fc29de375938c713eb77fdb3a623",
+  "declaration_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "workflow_blob": "31654a76c02d8d9d5108cc31f32268eb530e61c2",
+  "verification_rules_blob": "bcec3ec0a1c0ed584594f683baf2ca583a594cfb",
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "lean": {
+    "new_execution": false,
+    "new_kernel_acceptance": false,
+    "official_submission": false
+  },
+  "primary_counts": {
+    "arbitrary_packet_subsets": 1296,
+    "arbitrary_subset_rejections": 1272,
+    "background_scope_boundary": 1,
+    "bounded_support_certificates": 2036,
+    "budget_decisions": 2160,
+    "certificate_type_budget": 29,
+    "certificate_type_pair": 144,
+    "certificate_type_unary": 1863,
+    "cyclotomic_values": 60,
+    "divisor_family_background_flags": 240,
+    "finite_list_survival_examples": 10,
+    "known_E_controls": 3,
+    "legal_binary_sources": 6,
+    "legal_host_exact_order_roots": 8,
+    "new_root_order_lower_bounds": 27,
+    "odd_multiple_inheritance": 14147,
+    "packet_valuation_formula": 2040,
+    "preserved_old_source_valuations": 65,
+    "prime_extension_modular_prime_tests": 7140
+  },
+  "independent_checks": {
+    "verdict": "PASS",
+    "implementation": "independent literature_audit; standard library exact arithmetic",
+    "finite_source_range": "1<=d<=36",
+    "locally_legal_source_exponents": [
+      1,
+      2,
+      6,
+      10,
+      18,
+      22
+    ],
+    "illegal_sources_with_at_most_two_root_certificate": 30,
+    "odd_multiple_certificate_modular_checks": 300,
+    "exact_old_boundary_checks": 300,
+    "active_internal_promotion_masks_in_complete_legal_bases": 0,
+    "legal_odd_divisor_inheritance_checks": 11,
+    "exact_relative_budget_identity_checks": 11,
+    "packet_regressions": {
+      "capacity_flag_comparisons": 36,
+      "exact_packet_weight_sums": 6,
+      "small_overload_lcm_witnesses": 11
+    },
+    "large_path_control": {
+      "verdict": "PASS",
+      "half_order": 2173610,
+      "known_product": "838860800/534708101",
+      "scope": "Exact primes, rows, order and rational phase controls only; full source not factored."
+    },
+    "prime_power_promotion_checks": 13,
+    "promotion_scope": "Only roots 5449,109 and the explicit row are verified; no claim that the entire source at exponent 454 is legal.",
+    "limitations": [
+      "Ordinary capacity and charge are necessary conditions, not the full E equation.",
+      "No guarantee that every prime-power extension eventually fails.",
+      "No finite universal list of obstruction generators is asserted.",
+      "Finite modular tests accompany separate universal proofs."
+    ],
+    "checker_sha256": "45c6b09bd669e7e2db877863343adf374493ddf5adf8a6639c0a318e1bfe259a"
+  },
+  "source_probe_counts": {
+    "compatible_pair_extension_checks": 684,
+    "compatible_pairs": 171,
+    "inapplicable_trigger_negative_controls": 1,
+    "incompatible_pair_finite_index_checks": 99200,
+    "incompatible_pairs": 775,
+    "known_source_valuation_checks": 3,
+    "odd_multiple_conflict_inheritance_checks": 221,
+    "partial_abundance_no_carry_partition_checks": 88,
+    "partial_abundance_phase_checks": 253,
+    "partial_certificate_checks": 275,
+    "small_complete_source_comparisons": 40,
+    "smooth_five_noncollision_controls": 1,
+    "unforced_row_negative_controls": 1
+  },
+  "scan": {
+    "status": "PASS",
+    "k_range": [
+      1,
+      10000000
+    ],
+    "upper_candidate": 8694440000001,
+    "prime_hits": [
+      {
+        "divides_smaller_packet": false,
+        "k": 15,
+        "prime": 13041661,
+        "row": {
+          "2": 1,
+          "6520831": 1
+        }
+      }
+    ],
+    "execution": "recent_audit executed the opt-in scan and saved its exact receipt; root replayed the lightweight checker and matched all code/result/receipt hashes",
+    "renaming": "source_probe.py is byte-identical to original odd_order_probe.py; original executed command in scan receipt is preserved"
+  },
+  "root_replay": {
+    "audit.py": "PASS",
+    "independent_check.py": "PASS",
+    "source_probe.py": "PASS",
+    "scan_receipt_preserved": true,
+    "sha256_relations": "PASS"
+  },
+  "mathematical_review": {
+    "proof_sha256": "d265a2e7e97b2ecc12779c3b02f213828324c87f851932706baf9a330389fe4d",
+    "readme_sha256": "11bd6292d6bd602f09f649a957b6a581e7cb480fd9f54059b73fefec23e0c99e",
+    "independent_review": "PASS; exact snapshots in INDEPENDENT_REVIEW.md",
+    "history_review": "PASS; 19 targeted primary files read by historical auditor, root additionally read four key primaries in full",
+    "probe_review": "PASS; source status retained UNRESOLVED_BY_THIS_PROBE"
+  },
+  "scope": [
+    "Certificate support bound controls number of packets, not their indices, primes, paths or bit size.",
+    "Every divisor packet is activated; raw candidate roots need not have exact packet order.",
+    "Ordinary source compatibility and budget are necessary, not sufficient, for exact E or H2.",
+    "Finite fixed-divisor sieve survival is not an infinite family of admissible sources.",
+    "Moving-root lower bound does not lower-bound all new descendants.",
+    "Local X>=6/R2>=3 does not improve prior H2 X>=20; old finite checks not rerun.",
+    "All finite test counts overlap; finite ranges are not exponent bounds.",
+    "Targeted archive/literature audit, not a full archive reproof or world-priority claim."
+  ],
+  "files_excluding_this_manifest": [
+    {
+      "path": "HISTORY_AUDIT.md",
+      "bytes": 26651,
+      "sha256": "b9f4a3ad95ac20eecceaa6db9e335d9a8f2b418accbddd0ec86245ab0cbc8bc8",
+      "git_blob": "1298cf3ac226017eb012a7b68937b63580ed518b"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.md",
+      "bytes": 21738,
+      "sha256": "4f81307d71b46608d7f30a53fb9465c139d2c68d0dce97542ef0509f1bc2034e",
+      "git_blob": "24b94d85849aa572a6fdb08f72922cdaa54b64e8"
+    },
+    {
+      "path": "PROOF.md",
+      "bytes": 27133,
+      "sha256": "d265a2e7e97b2ecc12779c3b02f213828324c87f851932706baf9a330389fe4d",
+      "git_blob": "05652bd6255b9e64e40c5ba6edcf2eaa71577cbd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 15369,
+      "sha256": "11bd6292d6bd602f09f649a957b6a581e7cb480fd9f54059b73fefec23e0c99e",
+      "git_blob": "f18581b950aac90ded3f51a065fa80d9cdd3d2b2"
+    },
+    {
+      "path": "SOURCE_PROBE.md",
+      "bytes": 15810,
+      "sha256": "391b8b9a9d3f9c0b7d362b3e7d786fb39d9a7f0103e2dfe155d58aee94a16955",
+      "git_blob": "4e0f7c11c179e21f4e18f70f6b7bb8fd3b5f995b"
+    },
+    {
+      "path": "TARGET_H2.txt",
+      "bytes": 1386,
+      "sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f",
+      "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985"
+    },
+    {
+      "path": "audit-result.json",
+      "bytes": 5393,
+      "sha256": "d1cc3f954dba4f3bd41b2766a747c9f2f6cd2f22fd51dc7009bd906f4b237f66",
+      "git_blob": "3ae7cd5869664f0269fdf7429041eba7f10f6fae"
+    },
+    {
+      "path": "audit.py",
+      "bytes": 14313,
+      "sha256": "16af3c873075d7deaa9523b1a3829b0e16be4761df82d312c0db0aac1c52e68b",
+      "git_blob": "09681efa63219e010ea7bd0443dab2288f829198"
+    },
+    {
+      "path": "history-manifest.json",
+      "bytes": 11324,
+      "sha256": "fd73884420273c52c8c40da72b74a1f8cc1a2c9cbe41ce97a8e8f2b2c5383c85",
+      "git_blob": "a62d15e461f7580e9639a2ec293b85e1a380eb46"
+    },
+    {
+      "path": "independent_check.json",
+      "bytes": 13510,
+      "sha256": "17e690a9cb9aab89881ac242a36cc93672b3e1cc7fb89d807f68ce78b9263d50",
+      "git_blob": "18024d089da3b61f5c5cf86bd6819401fe41231d"
+    },
+    {
+      "path": "independent_check.py",
+      "bytes": 12611,
+      "sha256": "45c6b09bd669e7e2db877863343adf374493ddf5adf8a6639c0a318e1bfe259a",
+      "git_blob": "1f4cd58f46bd9d6d6eb3d9178f8c73cd5263b096"
+    },
+    {
+      "path": "source_probe.json",
+      "bytes": 31599,
+      "sha256": "50ee1cd992a710d8213c82798a197fad88d042c14aa177dda2444b0ca6a1a8c2",
+      "git_blob": "61cec6abc3dc8d3244086a5ea55dcea3963a79e1"
+    },
+    {
+      "path": "source_probe.py",
+      "bytes": 18627,
+      "sha256": "408c1f5d5c812f707b0f74876a5934551b542905259f57ef5f4530d35b815fc1",
+      "git_blob": "e02bed727e8647cbb6bcc5bc82087d62e66d8f2e"
+    },
+    {
+      "path": "source_probe_README.md",
+      "bytes": 2876,
+      "sha256": "9c68a6d340ab159113cd8cfe770a28111ed9134cc802720161d95d07daf8eb40",
+      "git_blob": "6a0f8ff4e3a350655f95e2e23f497339ff4d770b"
+    },
+    {
+      "path": "source_probe_scan_receipt.json",
+      "bytes": 998,
+      "sha256": "ef8e660a59ece198387063dba8c7f4a7cfe65021af5dc57ccf25cd2def460439",
+      "git_blob": "27ec72f6c0cee3c6bdba1e36be01dbdc5f8d4c6f"
+    }
+  ]
+}
