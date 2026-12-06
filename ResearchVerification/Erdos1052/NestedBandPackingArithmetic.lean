@@ -13,7 +13,6 @@ theorem multiplicity_pair_bound (k : ℕ) (hk : 1 ≤ k) :
     cases j with
     | zero => decide
     | succ l =>
-      change 2 * (l + 1 + 1) ≤ 2 + (l + 1 + 1) * (l + 1)
       have heq : 2 + (l + 1 + 1) * (l + 1) =
           2 * (l + 1 + 1) + l * (l + 1) := by ring
       rw [heq]
