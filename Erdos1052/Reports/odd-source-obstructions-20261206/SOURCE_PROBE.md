@@ -1,5 +1,9 @@
 # 固定 v2(a) と source の供給一意性：部分証明書による独立検査
 
+<!-- completion-audit-20261207:retained-source-status -->
+> **2026-12-07 JST 追記 — 完全な E への延長は排除済み。** 本文で保持した指数 a=2,173,610 は、過去の global-followup Theorem A と小指数 e=1,2 の検討を統合すると、どの正整数 e に対しても完全な積の等式 E を満たせません。a≡10 (mod 20) から 41|2^a+1 が従い、全 E における 41 の排除と矛盾します。局所経路の成立や、二進 source 全体の ordinary admissibility の未判定という本文の局所検査記録は維持します。[証明と独立再検算](../completion-audit-20261207/GLOBAL_41_COROLLARY.md)。H2 全体と原問題の解決は主張していません。
+<!-- completion-audit-20261207:retained-source-status:end -->
+
 2026-12-06 JST。前回 `ancestor_probe_review.md` で未確認だった指数 2173610 を対象にした継続検査。source の一源必要条件と、二源を結合する full E は区別する。
 
 ## 1. 今回確定したこと

@@ -1,0 +1,58 @@
+{
+  "date_jst": "2026-12-07",
+  "research_start_head": "ec566b34c935bbeb849c31239d39ec2ebd814e8f",
+  "research_start_ledger": "50fb6310d79bb45d52343f191b468270f1f96022",
+  "upstream_current_head": "da357ed8b6655481d90960969bd376caa516496b",
+  "upstream_r3_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean",
+  "upstream_r3": {
+    "bytes": 26452,
+    "sha256": "227bfa8276dcec52e09fd62446d54b021a78f4b0d2b1a12ed184e4b5f4d2eba5",
+    "git_blob": "bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8"
+  },
+  "h2_declaration_body_unchanged": true,
+  "h2_normalized_declaration_sha256": "7265c0f1e30b27fec5f538e44a59a3fc764c119398e8b982ffb1ec82d10baab7",
+  "upstream_full_descendant_proof_status_checked": false,
+  "upstream_listing_limit": "Large proofs/reductions tree fetches did not return usable results; no exhaustive live descendant-status assertion.",
+  "external_primary_sources": [
+    {
+      "author": "M. V. Subbarao and L. J. Warren",
+      "year": 1966,
+      "title": "Unitary Perfect Numbers",
+      "url": "https://doi.org/10.4153/CMB-1966-018-4",
+      "fresh_scope": "Primary PDF definition and Theorems 1,3,4 read; fixed a and fixed prime-factor-count finiteness."
+    },
+    {
+      "author": "S. W. Graham",
+      "year": 1989,
+      "title": "Unitary Perfect Numbers with Squarefree Odd Part",
+      "url": "https://www.mathstat.dal.ca/FQ/Scanned/27-4/graham.pdf",
+      "fresh_scope": "Primary theorem and closure/chain discussion; full original proof was also audited in preceding work."
+    },
+    {
+      "author": "Mason Hargrave",
+      "year": 2026,
+      "title": "Unitary perfect numbers with nearly squarefree odd part",
+      "url": "https://doi.org/10.5281/zenodo.24734755",
+      "version": "v2, record published 2026-12-02",
+      "fresh_scope": "Locally preserved original PDF text and prior detailed primary audit, especially sections 12.1-12.6. Latest-version endpoint not reachable this turn. No new Lean rebuild.",
+      "saved_pdf": {
+        "bytes": 705669,
+        "sha256": "00bd7380e869ecb12d4fb2d0842d71a3e7d56d2bd571bc550dbc490f74e7c870",
+        "git_blob": "6a6b3c9e79e33f7b8bdedbfa8cdee2a729343f9a"
+      }
+    },
+    {
+      "author": "Tom Maciejewski",
+      "year": 2026,
+      "title": "Bounded-box reductions in the Subbarao-Warren problem for unitary perfect numbers",
+      "url": "https://arxiv.org/abs/2605.20475v2",
+      "fresh_scope": "Primary abstract and version record; explicitly no finiteness proof. Not used for the proof of any new bound."
+    },
+    {
+      "author": "Formal Conjectures contributors",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1052.lean",
+      "fresh_scope": "Live problem definition and research-open finiteness declaration read."
+    }
+  ],
+  "coverage_note": "Targeted integration with exact read-scope manifests, not all-world-literature exhaustion or an archive-wide certificate rerun."
+}

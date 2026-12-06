@@ -1,0 +1,176 @@
+{
+  "additional_executions": "No Lean/kernel run, no GitHub write, no official submission by this child.",
+  "artifacts": [
+    {
+      "bytes": 21059,
+      "filename": "completion_unbounded_x.md",
+      "sha256": "9155be7f251e4e559f7cab6594bf371151906c12be161a3740c37073b0fc40a6"
+    },
+    {
+      "bytes": 7497,
+      "filename": "completion_unbounded_x_check.py",
+      "sha256": "abf07554ff99451dedc4c92aa2dbc72b8fc4bf8f9dcff007862d7c42f69dbbcb"
+    },
+    {
+      "bytes": 4941,
+      "filename": "completion_unbounded_x_check.json",
+      "sha256": "e76e999382c989d878aa33dd9cfe50cadab0b42c697a4e23dbb03cffcd33ee59"
+    }
+  ],
+  "claims": {
+    "H2_E_supports_constructed": 0,
+    "all_positive_e_41_corollary": true,
+    "hub_minors_reduce_to_exact_phase": true,
+    "infinite_scalar_profiles_with_all_literal_exponent_filters": true,
+    "uniform_X_bound": false,
+    "uniform_a_bound": false
+  },
+  "exact_target_source_blob": "b4cacd7f1dd8fc29de375938c713eb77fdb3a623",
+  "finite_check_command": "python -I -S completion_unbounded_x_check.py > completion_unbounded_x_check.json",
+  "ledger_blob": "50fb6310d79bb45d52343f191b468270f1f96022",
+  "main": "ec566b34c935bbeb849c31239d39ec2ebd814e8f",
+  "recovered_41_replay": {
+    "bytes": 847,
+    "filename": "completion_gap_41_original_replay.txt",
+    "replayed_by": "parent/historical-audit, not this child",
+    "sha256": "f16af883ab3aa5f34f069527fbc1da6e2a508a9f3e7695e8e0d47a58dc3f81f1",
+    "status": "PASS"
+  },
+  "repository": "miracleyacchi-lab/open-math-research",
+  "root_final_review": "Mathematical review PASS; two LaTeX-only corrections applied after child review.",
+  "scope": "Unbounded-X integration audit; no uniform exponent bound and no H2 support constructed.",
+  "snapshot_note": "Full downloaded bodies retained locally in completion_unbounded_x_source_snapshot.json; omitted from this compact manifest.",
+  "sources": [
+    {
+      "blob": "57bb68901ebe8d7fd15443a6c09aaa65b3d67426",
+      "bytes": 6862,
+      "computed_git_blob": "57bb68901ebe8d7fd15443a6c09aaa65b3d67426",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Reports/joint-budgets-20261204/README.md",
+      "path": "Erdos1052/Reports/joint-budgets-20261204/README.md",
+      "read_scope": "full text read this continuation",
+      "sha256": "ac274de0a21926cb44ee3c50d2ae08ec88261a9f41da05334a0da737ad0201c5"
+    },
+    {
+      "blob": "8c7d8053689a9e486eeca34d02f03df7977b63ef",
+      "bytes": 5169,
+      "computed_git_blob": "8c7d8053689a9e486eeca34d02f03df7977b63ef",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Reports/joint-budgets-20261204/HUB_MINORS.md",
+      "path": "Erdos1052/Reports/joint-budgets-20261204/HUB_MINORS.md",
+      "read_scope": "full text read this continuation",
+      "sha256": "d2c9ea3100fadd45e932b6b4241215183275d00a0412f2da62360ecce079e7ca"
+    },
+    {
+      "blob": "182f61fd2912551230831680aaa671b46d931952",
+      "bytes": 5321,
+      "computed_git_blob": "182f61fd2912551230831680aaa671b46d931952",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Reports/joint-budgets-20261204/CROSS_TRANSFER.md",
+      "path": "Erdos1052/Reports/joint-budgets-20261204/CROSS_TRANSFER.md",
+      "read_scope": "full text read this continuation",
+      "sha256": "dbbdf4104a9e3fd156db5aa13f140b09b64144c468a386b45872c1ec426cd381"
+    },
+    {
+      "blob": "be7e7f6585e43989c027c27a02ad9328917d2ec1",
+      "bytes": 6944,
+      "computed_git_blob": "be7e7f6585e43989c027c27a02ad9328917d2ec1",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Reports/stable-source-cores-20261205/PROOF.md",
+      "path": "Erdos1052/Reports/stable-source-cores-20261205/PROOF.md",
+      "read_scope": "full text read this continuation",
+      "sha256": "458e0d659bed708cf4f18792d9209a6002a9ec32125750949984a2f7cfc3ace0"
+    },
+    {
+      "blob": "9119cc1014d2491671975b8766205a5573dc05f6",
+      "bytes": 12494,
+      "computed_git_blob": "9119cc1014d2491671975b8766205a5573dc05f6",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Reports/joint-budgets-20261204/ANCESTOR_BOUND.md",
+      "path": "Erdos1052/Reports/joint-budgets-20261204/ANCESTOR_BOUND.md",
+      "read_scope": "full text read this continuation",
+      "sha256": "51168a0a5f688e6324d1da1ada4448ddcf628ed235842eaa52260cf1be31875d"
+    },
+    {
+      "blob": "d9c898f5981608b6331a84e421e1ad720971d6f1",
+      "bytes": 12002,
+      "computed_git_blob": "d9c898f5981608b6331a84e421e1ad720971d6f1",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Reports/joint-budgets-20261204/ARBITRARY_DEPTH_GAP.md",
+      "path": "Erdos1052/Reports/joint-budgets-20261204/ARBITRARY_DEPTH_GAP.md",
+      "read_scope": "full text read this continuation",
+      "sha256": "59c172abafa9f01515f49d7627ccd1d545d714a555a4e141871c42e159bfc5d8"
+    },
+    {
+      "blob": "d89cd6b511f10b902413155e63b58c8a1439d606",
+      "bytes": 6566,
+      "computed_git_blob": "d89cd6b511f10b902413155e63b58c8a1439d606",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Reports/joint-budgets-20261204/WIDTH.md",
+      "path": "Erdos1052/Reports/joint-budgets-20261204/WIDTH.md",
+      "read_scope": "full text read this continuation",
+      "sha256": "0aefe1bdf7b5690f7fa1da2d42820d51146fa0349b529bace6cb3ce745b6ca76"
+    },
+    {
+      "blob": "60d9e018085f382bfc786acbb4c5e9150e0e8834",
+      "bytes": 4947,
+      "computed_git_blob": "60d9e018085f382bfc786acbb4c5e9150e0e8834",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Reports/unit-signature-20261206/PROOF.md",
+      "path": "Erdos1052/Reports/unit-signature-20261206/PROOF.md",
+      "read_scope": "full text read this continuation",
+      "sha256": "6b4b0be6ee17e8dfbe0bb1d14fd08e46a95a675e7e827ce69d2bddb67985e9b4"
+    },
+    {
+      "blob": "aa84276ba5dacbca801cf18a24fae43f4bd25230",
+      "bytes": 13277,
+      "computed_git_blob": "aa84276ba5dacbca801cf18a24fae43f4bd25230",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Research/2026-12-02/Recovered/pure_prefix_cap/README.md",
+      "path": "Erdos1052/Research/2026-12-02/Recovered/pure_prefix_cap/README.md",
+      "read_scope": "full text read in preceding continuation; current blob rechecked",
+      "sha256": "64a4f873927aeccb6e4b5350df446dccb5feb9f2d572f26667a36516858bac71"
+    },
+    {
+      "blob": "1688297e2e37cb7c242ff30cb8b10e3c79ff975f",
+      "bytes": 26013,
+      "computed_git_blob": "1688297e2e37cb7c242ff30cb8b10e3c79ff975f",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Reports/zero-charge-quotient-rigidity-20261207/PROOF.md",
+      "path": "Erdos1052/Reports/zero-charge-quotient-rigidity-20261207/PROOF.md",
+      "read_scope": "full text read in preceding continuation; current blob rechecked",
+      "sha256": "3a2fa6d7c1211d3ecd44bc7475cb11b22dbd59afdc967885ada5f1e8fd83f840"
+    },
+    {
+      "blob": "44ede3b6859dab5d38731eff84aac547d54fc6b7",
+      "bytes": 11298,
+      "computed_git_blob": "44ede3b6859dab5d38731eff84aac547d54fc6b7",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ec566b34c935bbeb849c31239d39ec2ebd814e8f/Erdos1052/Research/undated/global-followup/erdos1052_global_followup_proof.md",
+      "path": "Erdos1052/Research/undated/global-followup/erdos1052_global_followup_proof.md",
+      "read_scope": "full text read this continuation; logical tail proof independently reviewed; numerical replay delegated to historical audit",
+      "sha256": "f329e9cd15b227b6c62344712a7095c6ec0437126dc7d1d419800f482fa14bb8"
+    },
+    {
+      "blob": "79cbb39d346803f074777d37a10275bf7c46b122",
+      "bytes": 25048,
+      "computed_git_blob": "79cbb39d346803f074777d37a10275bf7c46b122",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/178147928dcc4eb0ab9999d9b9336a894a540a14/Erdos1052/Reports/shared-frontier-ray-gap-20261205/PROOF.md",
+      "path": "Erdos1052/Reports/shared-frontier-ray-gap-20261205/PROOF.md",
+      "read_scope": "full text read in preceding continuation; local preserved copy and blob verified",
+      "sha256": "bc7b0c7c1c6b6990dad07b9958304a9216dcdaa4dead044c6aa10292ea052b80"
+    },
+    {
+      "blob": "b51ac23e6467218860d30ed24e61c018350188e3",
+      "bytes": 19102,
+      "computed_git_blob": "b51ac23e6467218860d30ed24e61c018350188e3",
+      "git_blob_matches": true,
+      "immutable_url": "https://github.com/miracleyacchi-lab/open-math-research/blob/178147928dcc4eb0ab9999d9b9336a894a540a14/Erdos1052/Reports/auxiliary-prime-local-charge-20261205/PROOF.md",
+      "path": "Erdos1052/Reports/auxiliary-prime-local-charge-20261205/PROOF.md",
+      "read_scope": "full text read in preceding continuation; local preserved copy and blob verified",
+      "sha256": "cf031e683c4633f0edf2ef33612fa785bb24e00984c8535e0c509b88e8c22fbb"
+    }
+  ],
+  "status": "PASS"
+}

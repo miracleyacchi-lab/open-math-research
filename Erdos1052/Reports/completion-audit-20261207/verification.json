@@ -1,0 +1,189 @@
+{
+  "status": "PASS for listed checks; H2 and original finiteness theorem NOT PROVED",
+  "date_jst": "2026-12-07",
+  "python": "3.12.16",
+  "exact_target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "target_archive_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "new_lean_run": false,
+  "official_submission": false,
+  "full_E_at_large_probe_possible": false,
+  "source_admissibility_at_large_probe_decided": false,
+  "uniform_a_bound_proved": false,
+  "uniform_X_bound_proved": false,
+  "proved_mathematical_scope": [
+    "Historical 41 theorem independently replayed with analytic infinite tail",
+    "All-positive-e corollary and source v5<=1",
+    "a=2173610 has no full E completion",
+    "H2 is logically equivalent to U and B",
+    "Zero residual charge at a fixed stable divisor core is a direct finite-case corollary of the prior quotient theorem",
+    "Two-hub minor interval is exactly the existing phase interval",
+    "Unbounded scalar profiles preserve specified finite tests but are not full prime supports"
+  ],
+  "executed_checks": [
+    {
+      "program": "Historical prove_41()",
+      "status": "PASS",
+      "receipt": "completion_gap_41_original_replay.txt",
+      "executor": "historical-audit reviewer; original source replay"
+    },
+    {
+      "program": "python -I -S completion_41_independent.py",
+      "status": "PASS",
+      "output": "completion_41_independent.json",
+      "counts": {
+        "eligible_primes": 27,
+        "components": 7,
+        "sum_of_component_feasible_subsets": 31
+      },
+      "executor": "root independent implementation and rerun"
+    },
+    {
+      "program": "python -I -S completion_bounded_x_check.py",
+      "status": "PASS",
+      "output": "completion_bounded_x_check.json",
+      "counts": {
+        "full_E_controls_outside_H2": 3,
+        "relative_quotients": 3,
+        "joined_source_obstructions": 1
+      },
+      "executor": "child implementation; root read and rerun"
+    },
+    {
+      "program": "python -I -S completion_unbounded_x_check.py",
+      "status": "PASS",
+      "output": "completion_unbounded_x_check.json",
+      "counts": {
+        "known_full_E_controls_outside_H2": 1,
+        "scalar_grid": 288,
+        "literal_filter_profiles": 2048,
+        "modular_checks": 45056,
+        "large_full_E_supports": 0
+      },
+      "executor": "child implementation; root read and rerun"
+    }
+  ],
+  "independent_paper_reviews": "Two reviewers; exact scopes and root clarifications recorded in RELEASE_REVIEW.md.",
+  "publication_readback": "Full immutable contents and Git blobs are to be fetched after publication and recorded in the subsequent ledger entry. This manifest makes no circular self-readback claim.",
+  "artifacts_excluding_this_manifest": [
+    {
+      "path": "GLOBAL_41_COROLLARY.md",
+      "bytes": 9136,
+      "sha256": "5cce44ec3e198a796828435dd7c9ba93ed3157892ffa973591ebd08cda3c8c36",
+      "git_blob": "9b00d4ca1e86c4c9a71f7ea67e71c291bd06cc15"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11912,
+      "sha256": "8e36e445f48125c9fd0c0ac6969f95184ea00b13580ee302ae3ed8e713d65d5d",
+      "git_blob": "e70ed9479a74d1423a7dda160b34d190f0153d14"
+    },
+    {
+      "path": "RELEASE_REVIEW.md",
+      "bytes": 3853,
+      "sha256": "35884072853d3ebad461deefa1693329920a457e3ed7e4ba8c10440f843cd556",
+      "git_blob": "9f5c586861e8941f5df74d06beaca1438cd52747"
+    },
+    {
+      "path": "TARGET_H2.txt",
+      "bytes": 1386,
+      "sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f",
+      "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985"
+    },
+    {
+      "path": "UPSTREAM_R3_SOURCE.txt",
+      "bytes": 26452,
+      "sha256": "227bfa8276dcec52e09fd62446d54b021a78f4b0d2b1a12ed184e4b5f4d2eba5",
+      "git_blob": "bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8"
+    },
+    {
+      "path": "completion_41_independent.json",
+      "bytes": 3526,
+      "sha256": "9150f36e06cefd36e32a73fb4c0534df27198e12c658e0865a91c1deb92e57ea",
+      "git_blob": "b4974e19d403d5c769c3449910c5273b1c07f582"
+    },
+    {
+      "path": "completion_41_independent.py",
+      "bytes": 6683,
+      "sha256": "ff9861f9ec8e925a3cd87a1ac4e8f16328d927abc05ada31fd4219e8b32d0539",
+      "git_blob": "9ea7d880646f3ff8810089ffefa9c6c5db5d1a59"
+    },
+    {
+      "path": "completion_bounded_x.md",
+      "bytes": 16969,
+      "sha256": "9811d466119842bfd0c15b8a7f1cd6561dd6681293fdf10b9229bb6b2e32fb70",
+      "git_blob": "530e96de21bdb9acbf98930b0ba62717bdfb0b00"
+    },
+    {
+      "path": "completion_bounded_x_check.json",
+      "bytes": 1526,
+      "sha256": "e4306e341016237d753c03799b9f5279db4b55a9e4b3851d3de55f7bbfb2812d",
+      "git_blob": "07ce1e89dc0fcf4950f400dc25ee54d6a88a6b85"
+    },
+    {
+      "path": "completion_bounded_x_check.py",
+      "bytes": 4453,
+      "sha256": "62e473428e22be89ea9310ad9cf256ca5ce1e78d22bf639be8dab081b44c324a",
+      "git_blob": "8a60140ef40c28b27c0e878af9b59c4f7e3feec3"
+    },
+    {
+      "path": "completion_bounded_x_sources.json",
+      "bytes": 3027,
+      "sha256": "04ec61e64b402e67507d3772227b28cf15bcd197a9e31a2d492a173c2e9a8995",
+      "git_blob": "4056fd88b6259c14929cf8aba5f8e6e8967e7172"
+    },
+    {
+      "path": "completion_gap_41_original_replay.txt",
+      "bytes": 847,
+      "sha256": "f16af883ab3aa5f34f069527fbc1da6e2a508a9f3e7695e8e0d47a58dc3f81f1",
+      "git_blob": "e91a99aefc1edf642aa2db24676148d24d64f899"
+    },
+    {
+      "path": "completion_gap_audit.md",
+      "bytes": 33216,
+      "sha256": "e5463bb7b329a491f53f3eb5170d53b5d5e3f3b43dfcd766eaf8eab6e3f7bd06",
+      "git_blob": "53db04fe86b98137aa5e5e8337700379c0db13c2"
+    },
+    {
+      "path": "completion_gap_manifest.json",
+      "bytes": 21920,
+      "sha256": "f6d2e8cda407a51be39fa6dffbd7f4caa1ec1ce4cb32fbb3c4742ece169001d9",
+      "git_blob": "53998d0159d09e38207c23b7eafa6dfca98f10d9"
+    },
+    {
+      "path": "completion_gap_retained_path_check.json",
+      "bytes": 821,
+      "sha256": "385789c6468f2568f2cc8edc49160ad1bd8b00dc5480a140bebeb6603f56ec42",
+      "git_blob": "a93d0108cb99f77a3e8826324860242b71ab9fbb"
+    },
+    {
+      "path": "completion_unbounded_x.md",
+      "bytes": 21059,
+      "sha256": "9155be7f251e4e559f7cab6594bf371151906c12be161a3740c37073b0fc40a6",
+      "git_blob": "922e9f4bc62d208ffc8ce9a8efafee753acf2c78"
+    },
+    {
+      "path": "completion_unbounded_x_check.json",
+      "bytes": 4941,
+      "sha256": "e76e999382c989d878aa33dd9cfe50cadab0b42c697a4e23dbb03cffcd33ee59",
+      "git_blob": "12719890b05172c65835bc061a2b7f8b66bcb484"
+    },
+    {
+      "path": "completion_unbounded_x_check.py",
+      "bytes": 7497,
+      "sha256": "abf07554ff99451dedc4c92aa2dbc72b8fc4bf8f9dcff007862d7c42f69dbbcb",
+      "git_blob": "966a1bbf680b786da6c039d26ef24d214139ea91"
+    },
+    {
+      "path": "completion_unbounded_x_manifest.json",
+      "bytes": 9975,
+      "sha256": "cddfdfb7d85ace4e1c3e5dcb37352bf8889618a7e6c77c0fd66ae9427a240c8e",
+      "git_blob": "abd133b609d4744edd54565cf91405999192b379"
+    },
+    {
+      "path": "source_freshness.json",
+      "bytes": 2962,
+      "sha256": "0e97164009df8ca4ac44af22e7673a5f30401971afccc2db3a7a9c7822eb025e",
+      "git_blob": "53b3536bb4fedfbf233e323329b9a68092e86650"
+    }
+  ]
+}

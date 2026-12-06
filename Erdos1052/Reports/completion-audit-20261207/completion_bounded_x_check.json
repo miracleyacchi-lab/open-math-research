@@ -1,0 +1,92 @@
+{
+  "known_exact_E_controls": [
+    {
+      "H2": false,
+      "X": 1,
+      "Y": 2,
+      "a": 2,
+      "e": 1,
+      "n": 60,
+      "ordinary_primes": [
+        3
+      ],
+      "reason_not_H2": "e < 41"
+    },
+    {
+      "H2": false,
+      "X": 1,
+      "Y": 2,
+      "a": 6,
+      "e": 1,
+      "n": 87360,
+      "ordinary_primes": [
+        3,
+        7,
+        13
+      ],
+      "reason_not_H2": "e < 41"
+    },
+    {
+      "H2": false,
+      "X": 3,
+      "Y": 6,
+      "a": 18,
+      "e": 4,
+      "n": 146361946186458562560000,
+      "ordinary_primes": [
+        3,
+        7,
+        11,
+        13,
+        19,
+        37,
+        79,
+        109,
+        157,
+        313
+      ],
+      "reason_not_H2": "e < 41"
+    }
+  ],
+  "nonclosure_under_join": {
+    "charges": [
+      1,
+      4
+    ],
+    "distinct_root_suppliers_of_7": [
+      13,
+      2113
+    ],
+    "full_E_claim_for_a22": false,
+    "individual_source_exponents": [
+      6,
+      22
+    ],
+    "individual_sources_ordinary_admissible": true,
+    "join_exponent": 66,
+    "join_source_ordinary_admissible": false,
+    "shared_leaf": 7
+  },
+  "relative_source_controls": [
+    {
+      "a": 6,
+      "g": 2,
+      "relative_charge": 0,
+      "t": 3
+    },
+    {
+      "a": 18,
+      "g": 2,
+      "relative_charge": 2,
+      "t": 9
+    },
+    {
+      "a": 18,
+      "g": 6,
+      "relative_charge": 2,
+      "t": 3
+    }
+  ],
+  "scope": "Finite actual integer controls only. No bounded-X finiteness proof and no H2 solution.",
+  "status": "PASS"
+}

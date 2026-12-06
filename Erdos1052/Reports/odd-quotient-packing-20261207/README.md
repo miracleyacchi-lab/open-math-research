@@ -1,5 +1,9 @@
 # Erdős 1052 継続研究：奇数倍率の商に現れる小さい葉と、拡張同士の衝突
 
+<!-- completion-audit-20261207:retained-source-status -->
+> **2026-12-07 JST 追記 — 完全な E への延長は排除済み。** 本文で保持した指数 a=2,173,610 は、過去の global-followup Theorem A と小指数 e=1,2 の検討を統合すると、どの正整数 e に対しても完全な積の等式 E を満たせません。a≡10 (mod 20) から 41|2^a+1 が従い、全 E における 41 の排除と矛盾します。局所経路の成立や、二進 source 全体の ordinary admissibility の未判定という本文の局所検査記録は維持します。[証明と独立再検算](../completion-audit-20261207/GLOBAL_41_COROLLARY.md)。H2 全体と原問題の解決は主張していません。
+<!-- completion-audit-20261207:retained-source-status:end -->
+
 2026年12月7日 JST。
 
 **今回の到達点は、追加の5進寄与が制限された商について、必ず現れる葉の素数を有限集合に閉じ込め、子孫集合を共有しない拡張の個数を抑えたことです。H2およびErdős #1052全体は未解決です。**

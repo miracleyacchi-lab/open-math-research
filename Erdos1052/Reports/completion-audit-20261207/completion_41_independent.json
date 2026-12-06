@@ -1,0 +1,218 @@
+{
+  "status": "PASS",
+  "scope": "historical 41 theorem and integrated consequences; not H2",
+  "cutoff": 1000,
+  "eligible_count": 27,
+  "eligible": [
+    3,
+    7,
+    19,
+    31,
+    37,
+    41,
+    61,
+    73,
+    79,
+    127,
+    151,
+    157,
+    163,
+    199,
+    313,
+    379,
+    397,
+    409,
+    487,
+    499,
+    607,
+    619,
+    631,
+    739,
+    757,
+    991,
+    997
+  ],
+  "component_count": 7,
+  "feasible_subset_count": 31,
+  "components": [
+    {
+      "vertices": [
+        3,
+        7,
+        41,
+        163,
+        409
+      ],
+      "feasible_subsets": 3,
+      "maximizer": [
+        3,
+        7,
+        41,
+        163
+      ],
+      "product": "256/163",
+      "root_maximum": 1
+    },
+    {
+      "vertices": [
+        19,
+        37,
+        73,
+        151,
+        379,
+        607,
+        739,
+        757
+      ],
+      "feasible_subsets": 9,
+      "maximizer": [
+        19,
+        37,
+        73
+      ],
+      "product": "80/73",
+      "root_maximum": 1
+    },
+    {
+      "vertices": [
+        31,
+        61,
+        487,
+        619,
+        991
+      ],
+      "feasible_subsets": 6,
+      "maximizer": [
+        31,
+        61,
+        487
+      ],
+      "product": "512/487",
+      "root_maximum": 1
+    },
+    {
+      "vertices": [
+        79,
+        157,
+        313,
+        631
+      ],
+      "feasible_subsets": 5,
+      "maximizer": [
+        79,
+        157,
+        313
+      ],
+      "product": "320/313",
+      "root_maximum": 1
+    },
+    {
+      "vertices": [
+        127
+      ],
+      "feasible_subsets": 2,
+      "maximizer": [
+        127
+      ],
+      "product": "128/127",
+      "root_maximum": 1
+    },
+    {
+      "vertices": [
+        199,
+        397
+      ],
+      "feasible_subsets": 3,
+      "maximizer": [
+        199,
+        397
+      ],
+      "product": "400/397",
+      "root_maximum": 1
+    },
+    {
+      "vertices": [
+        499,
+        997
+      ],
+      "feasible_subsets": 3,
+      "maximizer": [
+        499,
+        997
+      ],
+      "product": "1000/997",
+      "root_maximum": 1
+    }
+  ],
+  "prefix_bound": "171798691840000000/91174449403139467",
+  "small_root_bound": 7,
+  "smooth_tail_rows": [
+    {
+      "w": 0,
+      "first_h": 11,
+      "h_series": "1/1536"
+    },
+    {
+      "w": 1,
+      "first_h": 8,
+      "h_series": "1/960"
+    },
+    {
+      "w": 2,
+      "first_h": 7,
+      "h_series": "1/2400"
+    },
+    {
+      "w": 3,
+      "first_h": 4,
+      "h_series": "1/1500"
+    },
+    {
+      "first_w": 4,
+      "first_h": 1,
+      "infinite_w_step": 2,
+      "double_series": "1/900"
+    },
+    {
+      "first_w": 5,
+      "first_h": 2,
+      "infinite_w_step": 2,
+      "double_series": "1/9000"
+    }
+  ],
+  "smooth_tail": "2303/144000",
+  "total_reciprocal_tail": "4319/144000",
+  "global_upper": "24739011624960000000000/12735338267079923890027",
+  "required_lower": "1600/819",
+  "strict_margin": "115290706485638224043200/10430242040738457665932113",
+  "minus_one_mod_25_residues": [
+    10
+  ],
+  "retained_a": 2173610,
+  "retained_a_has_no_full_E_completion": true,
+  "full_binary_source_admissibility_tested": false,
+  "known_E_controls": [
+    {
+      "a": 2,
+      "e": 1,
+      "n": 60,
+      "exact_E": true,
+      "inside_H2": false
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "n": 87360,
+      "exact_E": true,
+      "inside_H2": false
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "n": 146361946186458562560000,
+      "exact_E": true,
+      "inside_H2": false
+    }
+  ],
+  "lean_checked": false
+}
