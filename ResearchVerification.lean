@@ -159,3 +159,4 @@ import ResearchVerification.Friedland.CyclicLineUnionArithmetic
 import ResearchVerification.Erdos1052.CommonCoreDefectArithmetic
 import ResearchVerification.Friedland.SparseForestArithmetic
 import ResearchVerification.Erdos1052.JointCoreReconstructionArithmetic
+import ResearchVerification.Friedland.MatchedLineArithmetic
