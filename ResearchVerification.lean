@@ -197,3 +197,4 @@ import ResearchVerification.Erdos1052.MinimumSourceStepArithmetic
 import ResearchVerification.Friedland.TransportDegreeObstruction
 import ResearchVerification.Erdos1052.NestedBandPackingArithmetic
 import ResearchVerification.Friedland.OverflowMatchingArithmetic
+import ResearchVerification.Erdos1052.SourceScalePhaseArithmetic
