@@ -47,7 +47,6 @@ def row_test(u,v,n,q,t,J,p,rng):
      for k in range(j+1,q):C.extend((outer(B[j],D[k]),outer(B[k],D[j])))
   if h<t:
    C.extend(outer(e,Z[h]) for e in np.eye(U,dtype=np.int64));C.extend(outer(Y[h],e) for e in np.eye(V,dtype=np.int64))
-   C.extend(outer(Y[h],e) for e in np.eye(V,dtype=np.int64))
   co=U*V-rank(C,p);pred=max(0,d+W-S) if h<t else max(0,d-(2*(q-1-dest[h][1]) if h in dest else 0))
   assert co==pred,(u,v,n,q,t,J,p,h,co,pred);total+=co
  return total,f,b,c,Y,Z
