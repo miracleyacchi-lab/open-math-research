@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "Exact arithmetic regressions only; no H2 finiteness assertion.",
+  "exact_E_controls": [
+    [
+      2,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      18,
+      4
+    ]
+  ],
+  "all_controls_outside_H2": true,
+  "genuine_fixed_e_nested_pairs": [
+    {
+      "old": [
+        2,
+        1
+      ],
+      "new": [
+        6,
+        1
+      ],
+      "X": 1,
+      "Y": 2,
+      "c": 1,
+      "ordinary_old_roots": [],
+      "ordinary_roots_retained_as_roots": [],
+      "delta": 4,
+      "steps": [
+        {
+          "p": 7,
+          "h": 3,
+          "J": 1,
+          "K": 5,
+          "M_before": 5,
+          "M_after": 35
+        },
+        {
+          "p": 13,
+          "h": 1,
+          "J": 7,
+          "K": 5,
+          "M_before": 35,
+          "M_after": 65
+        }
+      ],
+      "weighted_sum": 15
+    }
+  ],
+  "genuine_nondivisible_exponent_fixed_e_pairs": 0,
+  "arithmetic_gcd_box": {
+    "a_min": 1,
+    "a_max": 64,
+    "a_prime_min": 1,
+    "a_prime_max": 64,
+    "cases": 4096
+  },
+  "equal_c_increasing_arithmetic_pairs": 1206,
+  "nondivisibility_mass_bound_arithmetic_checks": 518,
+  "different_dyadic_arithmetic_checks": 597,
+  "arithmetic_box_claimed_to_be_E_or_admissible_sources": false,
+  "full_forest_theorem_formally_verified": false,
+  "lean_run": false
+}

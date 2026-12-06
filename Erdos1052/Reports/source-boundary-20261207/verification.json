@@ -1,0 +1,217 @@
+{
+  "status": "PASS",
+  "date_jst": "2026-12-07",
+  "target_declaration_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "main_theorem_status": "paper proof using Grieve-Wang; independently reviewed; not Lean verified",
+  "original_H2_solved": false,
+  "original_Erdos_1052_solved": false,
+  "external_primary": {
+    "url": "https://arxiv.org/pdf/1902.09109",
+    "observed_version": "1902.09109v2, 10 August 2021",
+    "doi": "10.1090/tran/8220",
+    "root_source_ref": "turn173479641view0",
+    "fixed_character_ref": "turn915527246view0",
+    "full_pdf_hash_verified": false
+  },
+  "exact_checks": {
+    "analytic_theorem_computationally_verified": false,
+    "counts": {
+      "ancestor_closed_cuts": 48,
+      "exact_balances": 3,
+      "h2_witnesses": 0,
+      "nonempty_cuts": 42,
+      "path_cuts": 14,
+      "small_loss_path_checks": 6,
+      "source_forests": 6
+    },
+    "exact_controls": [
+      {
+        "a": 2,
+        "c": 1,
+        "e": 1,
+        "n": 60,
+        "ordinary_primes": [
+          3
+        ]
+      },
+      {
+        "a": 6,
+        "c": 1,
+        "e": 1,
+        "n": 87360,
+        "ordinary_primes": [
+          3,
+          7,
+          13
+        ]
+      },
+      {
+        "a": 18,
+        "c": 1,
+        "e": 4,
+        "n": 146361946186458562560000,
+        "ordinary_primes": [
+          3,
+          7,
+          11,
+          13,
+          19,
+          37,
+          79,
+          109,
+          157,
+          313
+        ]
+      }
+    ],
+    "lean_verified": false,
+    "source_sha256": "afd9cef426f32d0c5d1f98437fc75d1a0c8c9290b2b3b83ad171120257985135",
+    "status": "PASS",
+    "synthetic_multiplier_words": 3906,
+    "synthetic_scope": "integer recurrence only; no primality or H2 assertion"
+  },
+  "replay": {
+    "status": "PASS",
+    "replays": [
+      {
+        "script": "new_boundary_check.py",
+        "stdout_matches_saved_bytes": true,
+        "output_sha256": "b810685ee02a0e71f1b3ee110454f96369f1e2898df733bc27ffa5a36302c9e7"
+      },
+      {
+        "script": "new_bounded_x_check.py",
+        "stdout_matches_saved_bytes": true,
+        "output_sha256": "5a2eb63139bebc58f95fba4b4bb1313257afefbf250a26119e53a893fbef0c26"
+      },
+      {
+        "script": "new_continuity_auxiliary.py",
+        "stdout_matches_saved_bytes": true,
+        "output_sha256": "7c49b1c63c2cd59ca3a3c9ea8fdc70d24976f0d3faf17471dc9d27b5a929b966"
+      }
+    ],
+    "proof_scope": "exact finite identities only; no computational proof of the analytic theorem"
+  },
+  "prior_originals": {
+    "count": 15,
+    "all_git_blobs_recomputed": true,
+    "details": "source_checks.json"
+  },
+  "independent_review": {
+    "recent_audit": "complete proof and exact-H2 corollary checked",
+    "historical_audit": "source-only scope, affine reductions, quantifiers, attribution and H2 monotonicity checked",
+    "scope_clarifications_incorporated": true
+  },
+  "prior_ci_readonly_observation": {
+    "run": 47706951301,
+    "head": "4619d86359e15582c787d21027c7a3e5b967c19a",
+    "status": "completed",
+    "conclusion": "success",
+    "new_paper_theorem_certified_by_this_run": false
+  },
+  "new_lean_run": false,
+  "official_submission": false,
+  "files_except_this_manifest": [
+    {
+      "file": "README.md",
+      "bytes": 18995,
+      "sha256": "30a3cd174cb38087e9808f21323806b21be3e0ac10efd8947f7cafc5a33da932",
+      "git_blob": "9e5c713246608adad1e371a5143c16eaaf57e3c6"
+    },
+    {
+      "file": "REVIEW.md",
+      "bytes": 4281,
+      "sha256": "1a1941dc0dfa18d8bc6fcc08ce9a42dc3126fc661257ce7400b72bfc85c5ba1a",
+      "git_blob": "e13d35cb06927a12a64cf58df667fb2c3c720ee6"
+    },
+    {
+      "file": "TARGET_H2.txt",
+      "bytes": 1386,
+      "sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f",
+      "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985"
+    },
+    {
+      "file": "new_boundary_check.json",
+      "bytes": 1038,
+      "sha256": "b810685ee02a0e71f1b3ee110454f96369f1e2898df733bc27ffa5a36302c9e7",
+      "git_blob": "d6ea359ac0193e364d5380812694c7f4a2be0284"
+    },
+    {
+      "file": "new_boundary_check.py",
+      "bytes": 6134,
+      "sha256": "afd9cef426f32d0c5d1f98437fc75d1a0c8c9290b2b3b83ad171120257985135",
+      "git_blob": "5931e0530a0341da5bfc14e8951382979964b7ab"
+    },
+    {
+      "file": "new_bounded_x_attempt.md",
+      "bytes": 18981,
+      "sha256": "90a124fc07e8b3cbf49a0a7b4e59d2c8cf63c224c4167170935477d9211d0081",
+      "git_blob": "9ba0f90fb4c839ec5a1193fc69d18916571743a5"
+    },
+    {
+      "file": "new_bounded_x_check.json",
+      "bytes": 1333,
+      "sha256": "5a2eb63139bebc58f95fba4b4bb1313257afefbf250a26119e53a893fbef0c26",
+      "git_blob": "9acba1ede65819f488ee8d865642c25b69da66f6"
+    },
+    {
+      "file": "new_bounded_x_check.py",
+      "bytes": 7385,
+      "sha256": "e89ce5ff5cb33b8b288441f333267f314d4bc1a53da896757e85bae26b23fa11",
+      "git_blob": "600040b0a727c7122b669b19f1e63127275cacdd"
+    },
+    {
+      "file": "new_bounded_x_sources.json",
+      "bytes": 9634,
+      "sha256": "c07e25e14a85c80b94394fca2817eb488bd2f315b0090c9c6a0434d4e033de1b",
+      "git_blob": "820695a82c9f7858a6eaae1d93355592d0b0a67c"
+    },
+    {
+      "file": "new_continuity_audit.md",
+      "bytes": 37795,
+      "sha256": "36b560717dc7e058dd0b7375ec56901fe2667c82cead2ec692353b792980dc5b",
+      "git_blob": "b6fd30469886b41438d7c27f51e59eeb533aaf7b"
+    },
+    {
+      "file": "new_continuity_auxiliary.json",
+      "bytes": 907,
+      "sha256": "7c49b1c63c2cd59ca3a3c9ea8fdc70d24976f0d3faf17471dc9d27b5a929b966",
+      "git_blob": "426d65e5f6fb738f954dde0269b6699e1c0d4fe0"
+    },
+    {
+      "file": "new_continuity_auxiliary.py",
+      "bytes": 2820,
+      "sha256": "550de1e35fcfe129975aee0d9f2a9ecd789139fdab7481e0f72372b9e2325606",
+      "git_blob": "59e462484811de02cd2a22456821e65ecf8a0f3c"
+    },
+    {
+      "file": "new_continuity_manifest.json",
+      "bytes": 19296,
+      "sha256": "c1282516490de296128309f09cd2642bd1dbf93a08a6b49b6ad54d410f0fda0c",
+      "git_blob": "9fb91284ba725ed6ed78be6c196d323e7686cf36"
+    },
+    {
+      "file": "new_unbounded_attempt.md",
+      "bytes": 22017,
+      "sha256": "b35c6f92e4d6787793a18e34ebfb59d58d3ac70e42ea710f4d59d826c1a345c9",
+      "git_blob": "343e6d669b678e426dee88ed291d3198ccac0f6a"
+    },
+    {
+      "file": "new_unbounded_attempt_manifest.json",
+      "bytes": 6745,
+      "sha256": "ae6f33c56a9cda303ab433814cf33bcf72fda986e3cdf3436764a2ab2710493e",
+      "git_blob": "8449ada751b02551349cece5581f9d1b81a12da1"
+    },
+    {
+      "file": "replay.json",
+      "bytes": 704,
+      "sha256": "cc439a4267f627dcc3380f896fd4e496cc518c9548932cc618bdc7bbe5358dd0",
+      "git_blob": "d79bcd1b7f2c6d433701652ae8fbb02885f73e5e"
+    },
+    {
+      "file": "source_checks.json",
+      "bytes": 2970,
+      "sha256": "67ca886a75de29627a4ff978b2425bf76207f9380e639dabd462cce0e14cb3b5",
+      "git_blob": "abd3078fcb02c3f14658b3489dd2e88b50c52869"
+    }
+  ]
+}

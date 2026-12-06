@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "replays": [
+    {
+      "script": "new_boundary_check.py",
+      "stdout_matches_saved_bytes": true,
+      "output_sha256": "b810685ee02a0e71f1b3ee110454f96369f1e2898df733bc27ffa5a36302c9e7"
+    },
+    {
+      "script": "new_bounded_x_check.py",
+      "stdout_matches_saved_bytes": true,
+      "output_sha256": "5a2eb63139bebc58f95fba4b4bb1313257afefbf250a26119e53a893fbef0c26"
+    },
+    {
+      "script": "new_continuity_auxiliary.py",
+      "stdout_matches_saved_bytes": true,
+      "output_sha256": "7c49b1c63c2cd59ca3a3c9ea8fdc70d24976f0d3faf17471dc9d27b5a929b966"
+    }
+  ],
+  "proof_scope": "exact finite identities only; no computational proof of the analytic theorem"
+}

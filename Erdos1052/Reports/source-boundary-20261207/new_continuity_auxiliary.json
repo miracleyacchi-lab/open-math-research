@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "Complete modulo-24 auxiliary implication and finite c,c',dW case split; not a search for E or H2 solutions.",
+  "used_e_predicate_period": 24,
+  "all_residue_classes_checked": 24,
+  "admitted_residues_mod_24": [
+    1,
+    2,
+    4,
+    7,
+    10,
+    13,
+    14,
+    19,
+    20,
+    22
+  ],
+  "admitted_residues_divisible_by_3": [],
+  "enumerated_auxiliary_charge_cases": 384,
+  "algebraically_possible_decrease_cases": 24,
+  "decrease_cases_surviving_both_H2_filters_and_odd_e_charge_rule": 0,
+  "surviving_auxiliary_cases": 47,
+  "large_dW_argument": "For every dW>=1 and c,c' in {0,1}, dW+c'-c>=0; only dW=0 can decrease.",
+  "conditional_arithmetic_conclusion": "If both e,e' satisfy the used H2 filters, c,c'<=1, odd e implies c=1 at each endpoint, and e'-e=dW+c'-c with dW>=0, then e'>=e.",
+  "full_forest_or_analytic_theorem_verified": false,
+  "lean_run": false
+}
