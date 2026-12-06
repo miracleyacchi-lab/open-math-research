@@ -180,3 +180,4 @@ import ResearchVerification.Friedland.ExactMixedCutArithmetic
 import ResearchVerification.Friedland.MultiReceiverBudget
 import ResearchVerification.Erdos1052.WeightedMonomialArithmetic
 import ResearchVerification.Friedland.GrassmannProjectionCap
+import ResearchVerification.Erdos1052.TransitionDigitRunArithmetic
