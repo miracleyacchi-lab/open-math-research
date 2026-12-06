@@ -170,3 +170,4 @@ import ResearchVerification.Erdos1052.NestedPowerGrammarArithmetic
 import ResearchVerification.Friedland.FractionalArmGrowthArithmetic
 import ResearchVerification.Erdos1052.CutLatticeArithmetic
 import ResearchVerification.Friedland.UniformRatioFlowArithmetic
+import ResearchVerification.Erdos1052.FrontierResidualRankArithmetic
