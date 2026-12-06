@@ -6,6 +6,7 @@ import json
 def strip(x,gamma):
     while x%gamma==0:x//=gamma
     return x
+
 def prime(n):
     if n<2:return False
     d=2
@@ -13,6 +14,7 @@ def prime(n):
         if n%d==0:return False
         d+=1
     return True
+
 def main():
     stats=dict(residue_candidates=0,exact=0,nonexact=0,source_distinctness=0,odd_exception_sizes=0,even_root_checks=0)
     for b in (2,5):
