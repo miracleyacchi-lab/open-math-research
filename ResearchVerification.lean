@@ -157,3 +157,4 @@ import ResearchVerification.Friedland.LocalPencilJetArithmetic
 import ResearchVerification.Erdos1052.MultiRootSlackArithmetic
 import ResearchVerification.Friedland.CyclicLineUnionArithmetic
 import ResearchVerification.Erdos1052.CommonCoreDefectArithmetic
+import ResearchVerification.Friedland.SparseForestArithmetic
