@@ -1,0 +1,80 @@
+{
+  "counts": {
+    "adjacent_coprimality": 25230,
+    "admitted_local_source_profiles": 8,
+    "all_faces_gcd_bound": 1974,
+    "arbitrary_pair_gcd": 86472,
+    "cube_scope_known_exact_E_outside_H2": 42,
+    "cube_scope_local_source": 67,
+    "cube_scope_relaxed_complete_forest": 2675,
+    "cube_vertices_with_repetitions": 16680,
+    "cubes": 2784,
+    "diamond_divisibility": 15625,
+    "dimension_1": 810,
+    "dimension_2": 1009,
+    "dimension_3": 672,
+    "dimension_4": 241,
+    "dimension_5": 48,
+    "dimension_6": 4,
+    "distinct_profile_cuts": 3051,
+    "high_level_ball_packings": 9802,
+    "known_exact_E_controls": 3,
+    "literature_inference_counterexamples": 3,
+    "prime_power_levels": 14428,
+    "radius_height_inequalities": 6072,
+    "radius_product_divisibility": 6072,
+    "rejected_local_source_inputs": 64,
+    "relaxed_forest_profiles": 253,
+    "strict_face_bound_improvements": 1840,
+    "strict_radius_bound_improvements": 4543,
+    "vandermonde_checks": 2196
+  },
+  "examples": {
+    "relaxed_four_leaf_cube": {
+      "actual_cancellation_product": 61,
+      "beta": 2,
+      "cancellation_factors": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        61
+      ],
+      "cube_size": 16,
+      "d": 6,
+      "gcd_t_E": 1,
+      "k": 3,
+      "new_radius_one_bound": 226981,
+      "old_product_bound": 191707312997281,
+      "primes": [
+        7,
+        19,
+        31,
+        79
+      ],
+      "radius_modulus_gcds": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "scope": "Complete leaf forest with relaxed transfer; not an exact source or H2 solution",
+      "t": 61
+    }
+  },
+  "python": "3.12.16",
+  "scope": "Exact integer and Fraction regressions; local sources are not asserted to complete to H2. Known exact E controls lie outside H2. Relaxed complete forests are not source-equation witnesses. Counts overlap.",
+  "status": "PASS",
+  "sympy": "1.14.0"
+}

@@ -1,0 +1,214 @@
+{
+  "status": "PASS",
+  "date_jst": "2026-12-06",
+  "start_commit": "c0849779b58cad018e05b81061345c8d1baaaefb",
+  "start_ledger_blob": "385401bd0dae2c78dc0344518d1a9930000123e6",
+  "exact_H2_source_blob": "b4cacd7f1dd8fc29de375938c713eb77fdb3a623",
+  "classification": {
+    "mathematical_proof": "M, elementary arbitrary-r and arbitrary-radius theorem",
+    "finite_checks": "C, exact integer/Fraction tests with separate combinatorial implementation",
+    "new_lean_kernel_acceptance": false,
+    "original_H2": "OPEN",
+    "erdos_1052": "OPEN"
+  },
+  "inventory": {
+    "tree_truncated": false,
+    "tree_entries": 5531,
+    "erdos_blob_paths": 2561
+  },
+  "review_scope": {
+    "ledger_lines": 3397,
+    "lines_1_to_1700": "full reading",
+    "lines_1701_to_3397": "headings, principal claims, corrections and unresolved points",
+    "all_archive_originals_reproved": false,
+    "all_historical_programs_rerun": false,
+    "selected_original_proofs_read": true,
+    "prior_dual_residual_audit": "independently fetched exact blob 4514ec5cdcbb09930e4bb49b62d9710421357b87 and run by reviewer; PASS, counts agree with prior ledger"
+  },
+  "primary_check": {
+    "counts": {
+      "adjacent_coprimality": 25230,
+      "admitted_local_source_profiles": 8,
+      "all_faces_gcd_bound": 1974,
+      "arbitrary_pair_gcd": 86472,
+      "cube_scope_known_exact_E_outside_H2": 42,
+      "cube_scope_local_source": 67,
+      "cube_scope_relaxed_complete_forest": 2675,
+      "cube_vertices_with_repetitions": 16680,
+      "cubes": 2784,
+      "diamond_divisibility": 15625,
+      "dimension_1": 810,
+      "dimension_2": 1009,
+      "dimension_3": 672,
+      "dimension_4": 241,
+      "dimension_5": 48,
+      "dimension_6": 4,
+      "distinct_profile_cuts": 3051,
+      "high_level_ball_packings": 9802,
+      "known_exact_E_controls": 3,
+      "literature_inference_counterexamples": 3,
+      "prime_power_levels": 14428,
+      "radius_height_inequalities": 6072,
+      "radius_product_divisibility": 6072,
+      "rejected_local_source_inputs": 64,
+      "relaxed_forest_profiles": 253,
+      "strict_face_bound_improvements": 1840,
+      "strict_radius_bound_improvements": 4543,
+      "vandermonde_checks": 2196
+    },
+    "examples": {
+      "relaxed_four_leaf_cube": {
+        "actual_cancellation_product": 61,
+        "beta": 2,
+        "cancellation_factors": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          61
+        ],
+        "cube_size": 16,
+        "d": 6,
+        "gcd_t_E": 1,
+        "k": 3,
+        "new_radius_one_bound": 226981,
+        "old_product_bound": 191707312997281,
+        "primes": [
+          7,
+          19,
+          31,
+          79
+        ],
+        "radius_modulus_gcds": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "scope": "Complete leaf forest with relaxed transfer; not an exact source or H2 solution",
+        "t": 61
+      }
+    },
+    "python": "3.12.16",
+    "scope": "Exact integer and Fraction regressions; local sources are not asserted to complete to H2. Known exact E controls lie outside H2. Relaxed complete forests are not source-equation witnesses. Counts overlap.",
+    "status": "PASS",
+    "sympy": "1.14.0"
+  },
+  "independent_check": {
+    "status": "PASS",
+    "python_version": "3.12.16",
+    "totals": {
+      "cube_subsets": 65812,
+      "mixed_prime_power_arrays": 9600,
+      "nested_capacity_cases": 80448,
+      "radius_subset_checks": 262948
+    },
+    "source_sha256": "e9e9bcf300c476542357a57f593f5cd7ca32d1b0cb59a51665320b1ccfb1e3e7",
+    "copied_script_replay": "PASS; byte-identical JSON to reviewer run"
+  },
+  "primary_command": "python audit.py",
+  "independent_command": "python independent_check.py",
+  "independence": "independent_check.py imports only Python stdlib and does not import the forest audit. It independently tests finite cube/capacity arithmetic, not the entire mathematical source construction.",
+  "known_exact_E_controls": {
+    "a_e_pairs": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        18,
+        4
+      ]
+    ],
+    "inside_original_H2": false
+  },
+  "limitations": [
+    "No new H2 witness or uniform exponent bound.",
+    "No a priori bound on collision modulus or reduced height.",
+    "Relaxed complete forests are not claimed to satisfy source equations.",
+    "Finite counts overlap and are not counts of new theorems or solutions.",
+    "No local Lean or Lake executable; no new Lean module added."
+  ],
+  "upstream_pr": {
+    "number": 169273,
+    "state": "closed",
+    "merged": true,
+    "merged_at_utc": "2026-12-05T00:05:04Z",
+    "merge_sha": "2d4d65e7a174a7b5b4c91becba28b861bb367b9c",
+    "meaning": "Reduction to uniform leaf bound and exception bound at fixed leaf count; not full H2 proof."
+  },
+  "prior_active_lean_run": {
+    "run_id": 47644041480,
+    "head_sha": "00c236c0217f44cd1a77c6ce1dd443c8b924f604",
+    "job_id": 146064765896,
+    "build_kernel_axiom_step": "success",
+    "covers_current_new_proof": false
+  },
+  "files": {
+    "HISTORY_AUDIT.md": {
+      "bytes": 16720,
+      "sha256": "7e1cf9b9ed2125374e051a1baa182206b24a4bd01f64e47f96aa29b533c3b8b1",
+      "git_blob_sha1": "ad6d4fb0817bb88f97e61fbab8c0251d1a8e7aed"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 9449,
+      "sha256": "751552a138bcce58fc1a33af3deacf551a5d5bc882580d0f5aa63a27398c801a",
+      "git_blob_sha1": "222f7fd487e60a65f3078a347d77ef91e23fd68d"
+    },
+    "LITERATURE_AUDIT.md": {
+      "bytes": 9599,
+      "sha256": "d93a55cc1a4d44c839bf635aa69333fe052cc0ff5481349d743a1385871a1d8b",
+      "git_blob_sha1": "a83165c9ad98d72902e08a550d8b0e3b1b80f2d5"
+    },
+    "PROOF.md": {
+      "bytes": 10896,
+      "sha256": "3fefeac8080270badcc17080589a938457d111285175cffeed7d9ff139caf8e7",
+      "git_blob_sha1": "0b137a2bff18df166a72a2415aa974c1d5f8a3ea"
+    },
+    "README.md": {
+      "bytes": 4371,
+      "sha256": "6b9be72b5e33f3d2037eb28203b2a42735809d7bd6f2869f94834b1473cdb6aa",
+      "git_blob_sha1": "e0e0ef440110c83c27ab0e578679b930d51bfd71"
+    },
+    "RECENT_AUDIT.md": {
+      "bytes": 8731,
+      "sha256": "91bb57fa3c1acaca9016532a8998c2c15fad116eba6b502d42635813c865fa8e",
+      "git_blob_sha1": "63ba4e1184cc3e490a1a25866905bb7e54f2a21e"
+    },
+    "audit-result.json": {
+      "bytes": 2036,
+      "sha256": "0e7baad439f6b87f04b86448743896cfee3a2ae03eadfd89503f3d3bf553cbd6",
+      "git_blob_sha1": "481559934d86a42c01d5855bb3bf5905960b0b72"
+    },
+    "audit.py": {
+      "bytes": 12350,
+      "sha256": "5c94d47bc587a5cca399573dd871084ba50a50769632616327ebfc63a974cd06",
+      "git_blob_sha1": "0c6e7d6c9ad717adc049ec51ded6ebc04dd72ee8"
+    },
+    "independent_check.json": {
+      "bytes": 4917,
+      "sha256": "15d4c29b9415c8496433e2fefd9aef906cfb681707fd33b4ec3f5ce20e6b59e7",
+      "git_blob_sha1": "f92914e7d9f961a5d649aef8320458604d1da265"
+    },
+    "independent_check.py": {
+      "bytes": 9229,
+      "sha256": "e9e9bcf300c476542357a57f593f5cd7ca32d1b0cb59a51665320b1ccfb1e3e7",
+      "git_blob_sha1": "1102eca20268556f4505a2eca1cef69ff888c0cb"
+    }
+  }
+}

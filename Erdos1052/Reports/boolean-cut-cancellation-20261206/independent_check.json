@@ -1,0 +1,172 @@
+{
+  "dimensions": [
+    {
+      "adjacency_free_subsets": 3,
+      "cube_vertices": 2,
+      "dimension": 1,
+      "largest_adjacency_free_size": 1,
+      "mixed_prime_power_checks": {
+        "arrays": 960,
+        "arrays_with_multiple_nontrivial_vertices": 250,
+        "checked_prime_power_levels": 8640,
+        "nontrivial_exceptional_factors": 952,
+        "strict_matching_bound_improvements": 0
+      },
+      "nested_two_level_checks": {
+        "capacity_cases": 15,
+        "nested_pairs": 5,
+        "nontrivial_products": 12,
+        "strict_matching_bound_improvements": 0
+      },
+      "radii": [
+        {
+          "admissible_subsets": 3,
+          "ball_size": 2,
+          "largest_admissible_size": 1,
+          "radius": 1,
+          "sphere_capacity": 1
+        }
+      ],
+      "subsets_checked": 4
+    },
+    {
+      "adjacency_free_subsets": 7,
+      "cube_vertices": 4,
+      "dimension": 2,
+      "largest_adjacency_free_size": 2,
+      "mixed_prime_power_checks": {
+        "arrays": 1920,
+        "arrays_with_multiple_nontrivial_vertices": 1626,
+        "checked_prime_power_levels": 17280,
+        "nontrivial_exceptional_factors": 1904,
+        "strict_matching_bound_improvements": 1792
+      },
+      "nested_two_level_checks": {
+        "capacity_cases": 82,
+        "nested_pairs": 34,
+        "nontrivial_products": 76,
+        "strict_matching_bound_improvements": 48
+      },
+      "radii": [
+        {
+          "admissible_subsets": 5,
+          "ball_size": 3,
+          "largest_admissible_size": 1,
+          "radius": 1,
+          "sphere_capacity": 1
+        },
+        {
+          "admissible_subsets": 5,
+          "ball_size": 4,
+          "largest_admissible_size": 1,
+          "radius": 2,
+          "sphere_capacity": 1
+        }
+      ],
+      "subsets_checked": 16
+    },
+    {
+      "adjacency_free_subsets": 35,
+      "cube_vertices": 8,
+      "dimension": 3,
+      "largest_adjacency_free_size": 4,
+      "mixed_prime_power_checks": {
+        "arrays": 2880,
+        "arrays_with_multiple_nontrivial_vertices": 2833,
+        "checked_prime_power_levels": 25920,
+        "nontrivial_exceptional_factors": 2856,
+        "strict_matching_bound_improvements": 2688
+      },
+      "nested_two_level_checks": {
+        "capacity_cases": 923,
+        "nested_pairs": 531,
+        "nontrivial_products": 914,
+        "strict_matching_bound_improvements": 392
+      },
+      "radii": [
+        {
+          "admissible_subsets": 13,
+          "ball_size": 4,
+          "largest_admissible_size": 2,
+          "radius": 1,
+          "sphere_capacity": 2
+        },
+        {
+          "admissible_subsets": 9,
+          "ball_size": 7,
+          "largest_admissible_size": 1,
+          "radius": 2,
+          "sphere_capacity": 1
+        },
+        {
+          "admissible_subsets": 9,
+          "ball_size": 8,
+          "largest_admissible_size": 1,
+          "radius": 3,
+          "sphere_capacity": 1
+        }
+      ],
+      "subsets_checked": 256
+    },
+    {
+      "adjacency_free_subsets": 743,
+      "cube_vertices": 16,
+      "dimension": 4,
+      "largest_adjacency_free_size": 8,
+      "mixed_prime_power_checks": {
+        "arrays": 3840,
+        "arrays_with_multiple_nontrivial_vertices": 3812,
+        "checked_prime_power_levels": 34560,
+        "nontrivial_exceptional_factors": 3808,
+        "strict_matching_bound_improvements": 3584
+      },
+      "nested_two_level_checks": {
+        "capacity_cases": 79428,
+        "nested_pairs": 63748,
+        "nontrivial_products": 79416,
+        "strict_matching_bound_improvements": 15680
+      },
+      "radii": [
+        {
+          "admissible_subsets": 57,
+          "ball_size": 5,
+          "largest_admissible_size": 2,
+          "radius": 1,
+          "sphere_capacity": 3
+        },
+        {
+          "admissible_subsets": 17,
+          "ball_size": 11,
+          "largest_admissible_size": 1,
+          "radius": 2,
+          "sphere_capacity": 1
+        },
+        {
+          "admissible_subsets": 17,
+          "ball_size": 15,
+          "largest_admissible_size": 1,
+          "radius": 3,
+          "sphere_capacity": 1
+        },
+        {
+          "admissible_subsets": 17,
+          "ball_size": 16,
+          "largest_admissible_size": 1,
+          "radius": 4,
+          "sphere_capacity": 1
+        }
+      ],
+      "subsets_checked": 65536
+    }
+  ],
+  "python_version": "3.12.16",
+  "scope": "Independent exhaustive cube subset checks for r=1..4; exhaustive nested two-level supports; deterministic abstract mixed prime-power supports. No imports from source/forest audit. Not a universal proof or H2 solutions.",
+  "script_sha256": "e9e9bcf300c476542357a57f593f5cd7ca32d1b0cb59a51665320b1ccfb1e3e7",
+  "status": "PASS",
+  "totals": {
+    "cube_subsets": 65812,
+    "mixed_prime_power_arrays": 9600,
+    "nested_capacity_cases": 80448,
+    "radius_subset_checks": 262948
+  }
+}
