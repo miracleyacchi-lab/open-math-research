@@ -12,7 +12,8 @@ def null(A,p):
         if not len(ids):continue
         i=k+int(ids[0]);A[[i,k]]=A[[k,i]]
         A[k]=A[k]*pow(int(A[k,j]),-1,p)%p
-        col=A[:,j].copy();col[k]=0;A=(A-col[:,None]*A[k])%p
+        col=A[:,j].copy();col[k]=0
+        A=(A-col[:,None]*A[k])%p
         P.append(j);k+=1
     F=[j for j in range(n) if j not in P]
     Z=np.zeros((len(F),n),np.int64);Z[np.arange(len(F)),F]=1
