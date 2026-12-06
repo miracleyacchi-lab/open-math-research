@@ -1,0 +1,96 @@
+{
+  "counts": {
+    "actual_source_quadratic_threshold_checks": 0,
+    "all_ideal_saturation_counts": 865,
+    "complete_prime_pair_forests": 841,
+    "complete_prime_tree_forests": 180,
+    "compressed_unary_exact_checks": 618,
+    "cubic_saturation_exclusion_checks": 1,
+    "distinct_marked_root_product_checks": 75,
+    "known_exact_E_controls_outside_H2": 3,
+    "linear_frontier_root_product_checks": 1,
+    "local_source_cancellation_profiles": 7,
+    "local_source_forests": 7,
+    "marked_modulus_forests": 17212,
+    "marked_vertex_occurrences": 20941,
+    "nonempty_saturated_base_families": 1,
+    "positive_marked_branch_forests": 1,
+    "positive_relaxed_saturation_cancellation_profiles": 1,
+    "positive_relaxed_saturation_forests": 1,
+    "profile_ideals": 2974,
+    "quadratic_prime_power_root_product_checks": 41,
+    "rejected_local_source_inputs": 27,
+    "rejected_prime_root_inputs": 248,
+    "relaxed_integer_forests": 240,
+    "relaxed_prime_cancellation_profiles": 252,
+    "root_product_inequalities": 17212,
+    "saturation_support_checks": 2952,
+    "strict_three_factor_improvements": 36,
+    "three_factor_divisibility_cubes": 945
+  },
+  "examples": {
+    "nonempty_saturation": {
+      "all_cancellation_factors": [
+        "1",
+        "7",
+        "7",
+        "1",
+        "7",
+        "1",
+        "1",
+        "109922897"
+      ],
+      "beta": 2,
+      "degree": 27,
+      "frontier": [
+        3,
+        31,
+        199
+      ],
+      "modulus": 7,
+      "scope": "positive_relaxed_saturation",
+      "support_masks": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "t": "109922897",
+      "transfer": 12
+    },
+    "nontrivial_marked_chain": {
+      "compressed_roots": 1,
+      "lhs": "27",
+      "marked_labels": [
+        59,
+        3
+      ],
+      "modulus": 7,
+      "root_product_squared": "3481",
+      "roots": [
+        59
+      ],
+      "scope": "complete_prime_tree",
+      "unary_vertices": 1
+    },
+    "strict_three_factor": {
+      "actual_product": "2187",
+      "beta": 2,
+      "c_linear": 3,
+      "c_quadratic": 9,
+      "degree": 4,
+      "frontier": [
+        7,
+        19,
+        79
+      ],
+      "scope": "relaxed_prime",
+      "t": "9",
+      "transfer": 2
+    }
+  },
+  "python": "3.12.16",
+  "scope": "Independent standard-library exact integer and Fraction checks. No primary-audit imports. Complete prime forests and relaxed integer forests are separate. Local source closures need not extend to E or H2. Known exact E controls are outside H2. Finite width/depth limits are enumeration choices only; finite regressions do not prove the universal theorems. Counts overlap.",
+  "script_sha256": "ff34dd627790c406c25eabe637914792d3c3ea897bf5b07575c02abd793ab959",
+  "status": "PASS"
+}

@@ -1,0 +1,128 @@
+{
+  "counts": {
+    "all_ideal_exception_counts": 464,
+    "compressed_branch_antichain_checks": 433,
+    "compressed_unary_affine_checks": 1760,
+    "excluded_frontiers_width_below_three": 2230,
+    "known_exact_E_controls": 3,
+    "labelled_forests_actual_prime_rows": 386,
+    "labelled_forests_empty": 1,
+    "labelled_forests_long_all_marked_integer_chains": 8,
+    "labelled_forests_relaxed_integer_rows": 240,
+    "large_level_quarter_density_checks": 456,
+    "linear_gcd_root_product_bounds": 2,
+    "marked_nonempty_cases": 10024,
+    "marked_root_product_integer_checks": 34956,
+    "nonempty_equality_cases": 489,
+    "positive_half_density_states": 218,
+    "positive_large_half_density_states": 2,
+    "prime_power_density_classifications": 2424,
+    "profile_cut_gcd_identities": 3235,
+    "profiles_known_exact_E_outside_H2": 6,
+    "profiles_local_source": 8,
+    "profiles_relaxed_complete_prime_forest": 268,
+    "profiles_relaxed_positive_saturation_fixture": 1,
+    "quadratic_prime_power_root_product_checks": 42,
+    "rejected_extra_relaxed_forests": 1,
+    "rejected_prime_tree_candidates": 841,
+    "rejected_small_source_inputs": 64,
+    "simultaneous_level_union_checks": 2264,
+    "source_scale_uniform_bounds": 98,
+    "strict_product_bound_improvements": 36,
+    "three_factor_product_divisibilities": 1005
+  },
+  "examples": {
+    "all_marked_binary_prime_tree": {
+      "K": 3,
+      "compressed_roots": 1,
+      "m": 7,
+      "roots": [
+        1193
+      ],
+      "rows": {
+        "1193": [
+          3,
+          199
+        ]
+      }
+    },
+    "cancellation_without_supply_capacity": {
+      "Delta": 61,
+      "L": 39,
+      "P": [
+        3,
+        7,
+        11,
+        13,
+        19,
+        37,
+        79,
+        109,
+        157,
+        313
+      ],
+      "R": 259,
+      "V": 320,
+      "a": 18,
+      "all_actual_supply_rows_coprime_to_61": true,
+      "d": 6,
+      "e": 4,
+      "g": 61,
+      "h": 6,
+      "inside_H2": false,
+      "j": 2,
+      "k": 3,
+      "n": 146361946186458562560000,
+      "rest": [
+        7,
+        19,
+        37
+      ],
+      "u": 2379,
+      "w": 1
+    },
+    "positive_large_half_density": {
+      "beta": 5,
+      "cube_size": 8,
+      "d": 4,
+      "frontier": [
+        3,
+        31,
+        199
+      ],
+      "k": 10,
+      "m": 7,
+      "root_product": 18507,
+      "scope": "relaxed_complete_prime_forest",
+      "support": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "t": 399
+    },
+    "strict_three_factor_improvement": {
+      "actual_product": 2187,
+      "beta": 2,
+      "c_L": 3,
+      "c_Q": 9,
+      "d": 4,
+      "frontier": [
+        7,
+        19,
+        79
+      ],
+      "k": 2,
+      "new_bound": 2187,
+      "old_bound": 6561,
+      "scope": "relaxed_complete_prime_forest",
+      "t": 9
+    }
+  },
+  "fixture_dependency": "../boolean-cut-cancellation-20261206/audit.py",
+  "python": "3.12.16",
+  "scope": "Finite exact checks; local sources need not complete to E or H2. Known exact E controls lie outside H2. Relaxed prime and integer forests are not source-equation witnesses. Counts overlap. No test cap is a theorem premise.",
+  "status": "PASS",
+  "sympy": "1.14.0"
+}

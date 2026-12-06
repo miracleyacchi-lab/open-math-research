@@ -1,0 +1,163 @@
+{
+  "date_jst": "2026-12-06",
+  "repository": "miracleyacchi-lab/open-math-research",
+  "starting_main": "bba795aa993dcf136963f8159b15577bf1b2b572",
+  "starting_ledger_blob": "e317f1c663c86efdbb566773e700a8feea66b6d7",
+  "predecessor_report_commit": "253bb4789f00e360cc5d20b0f07f6799447107cb",
+  "predecessor_proof_blob": "0b137a2bff18df166a72a2415aa974c1d5f8a3ea",
+  "predecessor_audit_dependency_blob": "0c6e7d6c9ad717adc049ec51ded6ebc04dd72ee8",
+  "exact_H2_lean_source_blob": "b4cacd7f1dd8fc29de375938c713eb77fdb3a623",
+  "H2_declaration_text_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "statuses": {
+    "paper_proof": "M: independently reviewed elementary proof",
+    "finite_verification": "C: primary and independently implemented finite exact regressions passed",
+    "new_Lean_acceptance": false,
+    "H2": "OPEN",
+    "Erdos1052": "OPEN",
+    "uniform_source_exponent_bound_proved": false,
+    "uniform_leaf_bound_proved": false
+  },
+  "environment": {
+    "python": "3.12.16",
+    "sympy": "1.14.0",
+    "lean_available": false,
+    "lake_available": false
+  },
+  "commands": [
+    "python Erdos1052/Reports/linear-cancellation-mass-20261206/audit.py",
+    "python Erdos1052/Reports/linear-cancellation-mass-20261206/independent_check.py"
+  ],
+  "primary_counts": {
+    "all_ideal_exception_counts": 464,
+    "compressed_branch_antichain_checks": 433,
+    "compressed_unary_affine_checks": 1760,
+    "excluded_frontiers_width_below_three": 2230,
+    "known_exact_E_controls": 3,
+    "labelled_forests_actual_prime_rows": 386,
+    "labelled_forests_empty": 1,
+    "labelled_forests_long_all_marked_integer_chains": 8,
+    "labelled_forests_relaxed_integer_rows": 240,
+    "large_level_quarter_density_checks": 456,
+    "linear_gcd_root_product_bounds": 2,
+    "marked_nonempty_cases": 10024,
+    "marked_root_product_integer_checks": 34956,
+    "nonempty_equality_cases": 489,
+    "positive_half_density_states": 218,
+    "positive_large_half_density_states": 2,
+    "prime_power_density_classifications": 2424,
+    "profile_cut_gcd_identities": 3235,
+    "profiles_known_exact_E_outside_H2": 6,
+    "profiles_local_source": 8,
+    "profiles_relaxed_complete_prime_forest": 268,
+    "profiles_relaxed_positive_saturation_fixture": 1,
+    "quadratic_prime_power_root_product_checks": 42,
+    "rejected_extra_relaxed_forests": 1,
+    "rejected_prime_tree_candidates": 841,
+    "rejected_small_source_inputs": 64,
+    "simultaneous_level_union_checks": 2264,
+    "source_scale_uniform_bounds": 98,
+    "strict_product_bound_improvements": 36,
+    "three_factor_product_divisibilities": 1005
+  },
+  "independent_counts": {
+    "actual_source_quadratic_threshold_checks": 0,
+    "all_ideal_saturation_counts": 865,
+    "complete_prime_pair_forests": 841,
+    "complete_prime_tree_forests": 180,
+    "compressed_unary_exact_checks": 618,
+    "cubic_saturation_exclusion_checks": 1,
+    "distinct_marked_root_product_checks": 75,
+    "known_exact_E_controls_outside_H2": 3,
+    "linear_frontier_root_product_checks": 1,
+    "local_source_cancellation_profiles": 7,
+    "local_source_forests": 7,
+    "marked_modulus_forests": 17212,
+    "marked_vertex_occurrences": 20941,
+    "nonempty_saturated_base_families": 1,
+    "positive_marked_branch_forests": 1,
+    "positive_relaxed_saturation_cancellation_profiles": 1,
+    "positive_relaxed_saturation_forests": 1,
+    "profile_ideals": 2974,
+    "quadratic_prime_power_root_product_checks": 41,
+    "rejected_local_source_inputs": 27,
+    "rejected_prime_root_inputs": 248,
+    "relaxed_integer_forests": 240,
+    "relaxed_prime_cancellation_profiles": 252,
+    "root_product_inequalities": 17212,
+    "saturation_support_checks": 2952,
+    "strict_three_factor_improvements": 36,
+    "three_factor_divisibility_cubes": 945
+  },
+  "scope_notes": [
+    "All finite input limits are test-enumeration choices, never theorem hypotheses.",
+    "Known exact E controls have (a,e)=(2,1),(6,1),(18,4) and all lie outside the e>=41 H2 domain.",
+    "Local source closures need not complete to E or H2. Relaxed prime forests and integer-labelled forests are not source-equation witnesses.",
+    "The independent checker uses only Python standard library, with no primary or prior audit imports.",
+    "The primary checker reuses the predecessor fixture builder and factorization helpers, but implements the new inequalities and cut support checks.",
+    "The all-level union counts distinct base cuts with full-frontier width>=3 and density>3/8 at some eligible prime-power level, not all large-g cuts or cut-level pairs.",
+    "The independent local-source fixtures have zero levels at the source-Q quarter-density threshold; this is explicit in its result.",
+    "The bounded-order note is a separately reviewed algebraic extension, not a dependency of the main proof or a claim of external literature priority.",
+    "No new Lean build or kernel acceptance is claimed. No external official submission or assignment change was made."
+  ],
+  "files_excluding_this_manifest": {
+    "BOUNDED_ORDER_NOTE.md": {
+      "bytes": 10072,
+      "sha256": "beb103cdf73dbdaf5b71b09a5328db338fc40707d7b7b8453884ee2287acb58c",
+      "git_blob_sha1": "5f641b32a2acce1dfe1e92a2795f2d2e386366c3"
+    },
+    "HISTORY_AND_COUNTEREXAMPLE.md": {
+      "bytes": 12149,
+      "sha256": "f7d6d543f7551d283a672370556b3c2bb87afe9386a5253a03691d3f9452aac1",
+      "git_blob_sha1": "080e450ca4a215e879c08c3ba50a550de1a90089"
+    },
+    "INDEPENDENT_COMPUTATION_NOTES.md": {
+      "bytes": 18621,
+      "sha256": "be4c5b034bb04892045fd7121254aede5654de0ea8a5b260aea332c61e8dfa95",
+      "git_blob_sha1": "db3b8ea99ae30bdf8aed690e4797e202f6534625"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 12290,
+      "sha256": "0ed593248816ff87cef4468b6e22fad4681b8a5f974db5785ca8bb0d592e987d",
+      "git_blob_sha1": "ae2df9dc95e7ef0ada82fb95e8fffd5856035d50"
+    },
+    "PROOF.md": {
+      "bytes": 19329,
+      "sha256": "3d2eefdd89d1bc061c2f3bdaebd33b305093ea5d8a6da1078db1d00ba967abee",
+      "git_blob_sha1": "921d3fb1efa24689548bb95d45e84e6fe69c5a1b"
+    },
+    "README.md": {
+      "bytes": 9265,
+      "sha256": "49f6320872e409e9ffca4fc7b992a295c7802538928070cba4348b113634c62f",
+      "git_blob_sha1": "2a104875763d958100f233186cb49f7ae7ff4e78"
+    },
+    "audit-result.json": {
+      "bytes": 3204,
+      "sha256": "9d756174e1d4fe3be00b7a1c349503beaf1085751e0026f6b388c3a5a825b25a",
+      "git_blob_sha1": "77082ae9387a3fc5d818a92bd9be6b433bd595de"
+    },
+    "audit.py": {
+      "bytes": 16276,
+      "sha256": "629f2fd90f793d4a34b40532ffcae2024b3b1593fab7b1fa055d6a5f4315246a",
+      "git_blob_sha1": "800d3ac855282b57cf208024407d376e3376a137"
+    },
+    "independent_check.json": {
+      "bytes": 2769,
+      "sha256": "703f018deb0401e2886c2407c010c871a6cb06ba3c404e679b5ad39fa84ec4ff",
+      "git_blob_sha1": "d87405e59164adeb337f5d46773ac18b20474dbc"
+    },
+    "independent_check.py": {
+      "bytes": 19358,
+      "sha256": "ff34dd627790c406c25eabe637914792d3c3ea897bf5b07575c02abd793ab959",
+      "git_blob_sha1": "e768434b9751a8c10cce938459356410b4e5456d"
+    }
+  },
+  "publication_verification": "After GitHub commit, compare every blob with this local manifest and compare complete proof and appended ledger text at immutable commit refs.",
+  "prepublication_main_checked": "ed89685998f4caae7aac460768982e72efe83f02",
+  "prepublication_ledger_blob_checked": "a586974007a84d6ede284af22e60823da1297726",
+  "concurrent_report_reviewed": {
+    "commit": "7a3305b158384241478d3e47ed430ca7839164a0",
+    "proof_blob": "2d71e99df3d15efc164516f64d82d2a196954c51",
+    "verification_blob": "933249d6b437e190ce31608b253026ac2c691caf",
+    "scope": "Full published proof and verification output read; no full code rerun; no favourable-block existence or small residual-product conclusion inferred."
+  }
+}
