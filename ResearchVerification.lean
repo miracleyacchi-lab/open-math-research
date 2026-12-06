@@ -151,3 +151,4 @@ import ResearchVerification.Erdos1052.ResidueSourceBlockArithmetic
 import ResearchVerification.Friedland.PairedRemainderArithmetic
 import ResearchVerification.Friedland.CommonClusterRoutingArithmetic
 import ResearchVerification.Erdos1052.SinglePathBlockArithmetic
+import ResearchVerification.Erdos1052.DistributedPathArithmetic
