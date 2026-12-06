@@ -7,7 +7,7 @@ def solve(A,b,p):
  m,n=A.shape;E=np.hstack((A,b));P=[];k=0
  for j in range(n):
   if k==m:break
-  ids=np.flatnonzero(E[k:,j])
+  ids=np.flatnonzero(E[k:,j]);
   if not len(ids):continue
   i=k+int(ids[0]);E[[i,k]]=E[[k,i]];E[k]=E[k]*pow(int(E[k,j]),-1,p)%p
   col=E[:,j].copy();col[k]=0;E=(E-col[:,None]*E[k])%p;P.append(j);k+=1
@@ -59,7 +59,6 @@ def test(u,v,n,q,p,rng):
  if best: assert actual==n, (u,v,n,q,p,actual,cert) # independent check; random rank failure possible, not logical implication mod p sample
  print('CASE',p,(u,v,n),q,'slack',S-n,'jet',cert,'attempts',attempts,'generic_rank',actual,flush=True)
  return cert,actual==n
-
 
 if __name__=='__main__':
  from collections import Counter
