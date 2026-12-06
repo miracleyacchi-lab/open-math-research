@@ -5,6 +5,7 @@ import json
 
 def prime(n):
     return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+
 def iterate(z,seq):
     for m in seq:z=m*z-1
     return z
