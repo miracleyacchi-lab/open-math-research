@@ -165,3 +165,4 @@ import ResearchVerification.Erdos1052.LowLeafHullArithmetic
 import ResearchVerification.Friedland.SharpConormalRouting
 import ResearchVerification.Friedland.OneGroupLineArithmetic
 import ResearchVerification.Friedland.SharedCrossPairArithmetic
+import ResearchVerification.Erdos1052.PeriodicPathCompressionArithmetic
