@@ -187,3 +187,4 @@ import ResearchVerification.Friedland.CollisionTreeBudget
 import ResearchVerification.Friedland.VectorCollisionMatchingArithmetic
 import ResearchVerification.Erdos1052.LocalRootWitnessArithmetic
 import ResearchVerification.Friedland.SharedReserveStarArithmetic
+import ResearchVerification.Erdos1052.LeafRetentionArithmetic
