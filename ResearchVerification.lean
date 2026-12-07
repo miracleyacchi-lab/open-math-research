@@ -203,3 +203,4 @@ import ResearchVerification.Erdos1052.SignedEditRectangleArithmetic
 import ResearchVerification.Friedland.MultiPrimaryElimination
 import ResearchVerification.Erdos1052.BoundaryTwoEditsArithmetic
 import ResearchVerification.Friedland.EvenSquareMixedTailArithmetic
+import ResearchVerification.Friedland.PairedPoleArithmetic
