@@ -1,0 +1,85 @@
+{
+  "scope": "RELAXED_INTEGER_LABEL_CONTROL_NOT_UPN_OR_H2",
+  "ordinary_prime_supply_fails": "label 9=3^2 overlaps five-source ordinary prime 3",
+  "additional_composite": "label 121=11^2",
+  "fixed_e": 1,
+  "stages": [
+    {
+      "a": 4,
+      "integer_label_count": 3,
+      "binary_H": 2,
+      "binary_W": 1,
+      "X": 1,
+      "Y": 2,
+      "P_at_1": 3,
+      "max_coefficient_abs": 5,
+      "max_carry_abs": 2
+    },
+    {
+      "a": 12,
+      "integer_label_count": 7,
+      "binary_H": 10,
+      "binary_W": 1,
+      "X": 1,
+      "Y": 2,
+      "P_at_1": -9,
+      "max_coefficient_abs": 5,
+      "max_carry_abs": 4,
+      "padding_old_n": 4,
+      "carry_at_old_n_minus_1": -2
+    },
+    {
+      "a": 36,
+      "integer_label_count": 19,
+      "binary_H": 34,
+      "binary_W": 1,
+      "X": 1,
+      "Y": 2,
+      "P_at_1": 99,
+      "max_coefficient_abs": 14,
+      "max_carry_abs": 13,
+      "padding_old_n": 12,
+      "carry_at_old_n_minus_1": 10
+    },
+    {
+      "a": 108,
+      "integer_label_count": 55,
+      "binary_H": 106,
+      "binary_W": 1,
+      "X": 1,
+      "Y": 2,
+      "P_at_1": -3465,
+      "max_coefficient_abs": 126,
+      "max_carry_abs": 122,
+      "padding_old_n": 36,
+      "carry_at_old_n_minus_1": -98
+    },
+    {
+      "a": 324,
+      "integer_label_count": 163,
+      "binary_H": 322,
+      "binary_W": 1,
+      "X": 1,
+      "Y": 2,
+      "P_at_1": 370755,
+      "max_coefficient_abs": 3770,
+      "max_carry_abs": 3759,
+      "padding_old_n": 108,
+      "carry_at_old_n_minus_1": 3466
+    },
+    {
+      "a": 972,
+      "integer_label_count": 487,
+      "binary_H": 970,
+      "binary_W": 1,
+      "X": 1,
+      "Y": 2,
+      "P_at_1": -119753865,
+      "max_coefficient_abs": 379876,
+      "max_carry_abs": 379787,
+      "padding_old_n": 324,
+      "carry_at_old_n_minus_1": -370754
+    }
+  ],
+  "status": "all exact diagnostic assertions passed"
+}

@@ -1,0 +1,71 @@
+{
+  "date_jst": "2026-12-07",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "outcome": "NO_PROOF_OF_H2_OR_GLOBAL_FINITE_THEOREM",
+  "new_uniform_a_bound": false,
+  "new_uniform_e_bound": false,
+  "new_uniform_transfer_bound": false,
+  "new_unconditional_fixed_e_finiteness": false,
+  "new_uniform_leaf_or_exception_bound": false,
+  "paper_results": [
+    "Elementary equivalence of fixed-e actual finiteness and uniform optimally ordered defect peaks, using the inherited bounded-defect termination theorem.",
+    "Exact upper-cut defect identity and genuine source-cofactor cancellation; no uniform bound on the cancellation.",
+    "Inductive relaxed integer-label family with fixed five-degree and complete formal source equations but unbounded exact binary carries; composite labels prevent any UPN or H2 counterexample.",
+    "Independent audit of the inherited canonical-closure weak-budget characterization; its global quantifier remains unproved."
+  ],
+  "verification": {
+    "actual_exact_equation_controls": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        18,
+        4
+      ]
+    ],
+    "actual_closed_binary_cuts": 40,
+    "source_root_cuts": 11,
+    "single_final_root_cuts": 4,
+    "real_valuation_diagnostic_values": 81,
+    "author_relaxed_endpoint_a": [
+      4,
+      12,
+      36,
+      108,
+      324,
+      972
+    ],
+    "independent_relaxed_endpoint_a": [
+      4,
+      12,
+      36,
+      108,
+      324
+    ],
+    "independent_carry_steps": 489,
+    "independent_generic_polynomial_controls": 31,
+    "new_H2_witnesses": 0,
+    "endpoint_sets_overlap": true,
+    "finite_checks_do_not_prove_finiteness": true,
+    "author_script_rerun_by_root_and_reviewer": true,
+    "independent_script_executed_by_reviewer": true,
+    "lean_available": false,
+    "fresh_lean_runs": 0,
+    "formal_submissions": 0
+  },
+  "independent_review": {
+    "file": "REVIEW.md",
+    "sha256": "19f63bd910ca370d78a84ed23b16efc753f18143521b8dee184f7ef69c23a22f",
+    "scope": "Mathematical claims and quantifiers, not a repeat of repository census or API status checks."
+  },
+  "source_integrity": {
+    "target_source_git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+    "sources_manifest": "SOURCES.json"
+  },
+  "remaining_obligation": "For all sufficiently large a and every e satisfying the literal target exponent predicates, prove B2<=a or B5<=e-1 for the complete two-source prime closure; equivalently prove the literal H2 bound."
+}
