@@ -1,0 +1,33 @@
+# Density-parametric rectangular triple tiles (2026-12-08 JST)
+
+Assigned parent Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2 OPEN. Mathematical proof with actual finite-field certificates; no geometric Lean acceptance.
+
+## Theorem
+
+For integers b>=8, c>=b, b<t<=floor(10b/7), E>=0, the generic conormal dimension of t full affine Segre tangents in C^3⊗C^b⊗C^c plus E independent first-axis-only arms equals [3bc-t(b+c+1)-3E]_+. Both width dimensions may be smaller than t. Lower bound is dimension counting.
+
+## Parametric reduction
+
+For n>=1 put U=3n,W=6n+3,rho=(3n+1)/(2n+1)=3/2-1/(4n+2). Let b>=5,t=b+u,1<=u, Wu<=Ub,b>=2u+2. Normal diagonal blocks (width,mark count)=(3,3),(W,W+U). Put q=floor((u-1)/U),v=u-qU,w=b-qW; 1<=v<=U and w>=ceil(Wv/U). Define h(v)=max(5,2v+2,ceil(Wv/U)). If w>=h(v), choose l=h(v)+((w-h(v)) mod3),j=(w-l)/3. Use q W-blocks,j 3-blocks, one residual (l,l+v). If w<h(v), q>=1; either w=2v+1 with v<=n, or v=1,w=4. Merge one W-block, giving residual l=w+W,v'=v+U and q-1 normal W-blocks. Now l>=2v'+4. In either case counts and widths sum correctly. At most 10n+1 residual types; max width W+max(2n+1,4). Diagonal coranks D=3l²-t_l(2l+1)>=0 (normal W gives9n+6); cross D=3bc-t_b*c-t_c*b>=0 by densities <3/2. All normal-involving tiles have corank divisible by3 except a residual diagonal may have a remainder.
+
+For each finite type certify actual rank-one evaluation prefixes: rank=N-D before external probes, min(N,N-D+3e) after e probes. Place own marks in matching diagonal blocks. Each tangent decomposes into diagonal tangent and pure cross arms because varied B,C directions split. Each minor is a nonzero polynomial in the SAME common marked factors and separately supported external pairs. Their product is nonzero; hence every local certificate can be attained simultaneously. Fill divisible tiles first, residual last. Summing D gives the global expected corank. This is a finite-type implication for each n, not a proof of all n.
+
+## Rectangles without congruence condition
+
+Pure row-mark tile 3×d×e (e=1,2,3) with t marks and no column marks: if t is a multiple of3 kill t/3 coordinate rows by 3 coordinate marks each, leaving free rows. If t≡1 mod3 and t>=4,3d-t>=5, use a three-row gadget with four marks; if t≡2 mod3 and t>=5,3d-t>=4, use three-row gadget with five marks. Indeed d=3+(t-t_g)/3+(3d-t-(9-t_g))/3. Other rows are fully killed or free. Six small gadget checks certify optimal prefixes; free row/column coordinate probes eliminate3 each. All our row types qualify. Every tile of e=3 has corank divisible3.
+
+Write c-b=3s+e. Add s unmarked three-column blocks. If e>0 and residual diagonal D_l divisible by3, add e unmarked columns separately; only their cross with residual row can have nonmultiple corank. If D_l not divisible by3, merge e into residual column block and use finite diagonal certificate (l,l+e,t_l,t_l). Normal-row cross with enlarged residual column remains exact by specializing column marks into old l coordinates, square cross certificate plus free e-column cross (both divisible3). That is a nonzero polynomial on the full enlarged parameter space and coexists with the enlarged diagonal open. Reverse cross unchanged. Thus at most one tile nondivisible by3 and sum D=3bc-t(b+c+1). At most 50n+16 total templates of width<=8n+7 suffice for each n. Arbitrary fixed density below 3/2 reduces to some such finite list; certification as n varies remains open.
+
+## Executed n=3
+
+W=21,U=9. b>=8,7u<=3b implies 2u+2<=b: otherwise b<=2u+1 implies u<=3,b<=7. Low list 5,6,8,10,12,14,17,19,21; repair (24,34),(25,35),(26,37),(28,40). 95 distinct square/cross,28 rectangular residual diagonal,6 small unmarked gadgets, total129 exact GF101 certificates. Each prefix tested. Nonzero modular minor lifts to integer and complex nonzero minor. replay.py enumerates exactly the successful seed/argument/D manifests; prior.py is exact pinned verifier. Run OPENBLAS_NUM_THREADS=1 python -u replay.py square and likewise rect, or square:INDEX/rect:INDEX to split. Python3.13.5 NumPy2.3.5 Numba0.65.1. Earlier n=2 68 checks passed; superseded. Initial GF3 attempt was unsuccessful and interrupted; no inference of complex defect. GF101 square and rect runs interrupted at93/95 and33/34 and completed missing cases. Ten failed GF101 specializations retried successfully. Independent literal rank sweep interrupted after21 successful checks; no claim of full independent audit. Full detailed original proof SHA256 ced938b0e3f00fbf9896bd84a21f9d1d1b8af5a2ff861255fe132a8da7884e2b; complete local raw logs/manifest in separately supplied bundle.
+
+## General odd near-balanced reduction
+
+a>=9 odd,a<=b<=c,c<=b+a-2,11c<=10(a+b-2). r=ceil(abc/(a+b+c-2)),p=(a-3)/2,L=b+c-2,T=floor(2r/a),V=floor(3r/a),U=min(V,floor(10b/7)),k=r-pT-U. Then 2<=T<=b, b<=U<=floor(10b/7),0<=k<=p+1. Proof: 2bc/(a+b+c-2)<=b,3bc/(a+b+c-2)>=b, and strip gives <=10b/7 for the latter quotient. Strict rounding slack <3/a<1 means the cap removes at most one. For a>=21 slack<=1/7, no cap. Uncapped k is sum of p+1 fractional parts, integer <=p. Cap needed e.g. a19,b=c170.
+
+First factor p pair groups and one triple; respective own counts T,U and outside first arms r-T,r-U, including k unassigned mixed points. Prior exact pair/triple theorems and new theorem coexist via common polynomial opens. Exact partial corank p*[2(bc-r)-LT]_+ + [3(bc-r)-LU]_+ <=kL: write S=r(a+L)-abc>=0, raw group corank=L(dr/a-x)-dS/a for group size d, own count x<=dr/a. Remain k actual common long-arm maps. No claim of their joint injectivity. k=0 full rank; more generally no-mixed partition a=2P+3Q,t2=max(2,ceil(2(bc-r)/L)),t3=max(3,ceil(3(bc-r)/L)),t2<=b if P>0,7t3<=10b if Q>0,Pt2+Qt3<=r gives full span. Square strip now m<=10(a-2) vs old4(a-2). Each full-span conclusion gives generic rank r via dominance/lower bound and fixed Fin(2am²+1) factors for the square parent via original polynomial minor of degree<=2am².
+
+Arithmetic scan:214062 partitions,562172 odd square formats (a9..501), old comparable no-mixed criterion2694,new6955,added4261,k0=2166,cap1. Strict rectangles a9..81:305597,cap10,k0=6335,no-mixed with t3>c=15043. Counts compare specific criteria, not new literature results. Concurrent compressed-surplus quadratic tail reviewed; gap, arbitrary mixed maps, general rectangles outside the strip, and original parent remain open.
+
+Primary sources https://arxiv.org/abs/0805.3777 and https://arxiv.org/abs/math/0607191; prior exact pair, triple and overmark proofs in this repo. No exhaustive archive audit or priority claim. Prior SquareOvermarkTileBudget CI47860071685 succeeded, arithmetic only. New Lean module arithmetic only; local lean/lake absent. No official submission or old-repo write.
