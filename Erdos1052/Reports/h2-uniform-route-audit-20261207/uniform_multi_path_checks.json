@@ -1,0 +1,38 @@
+{
+  "status": "exact controls passed",
+  "scope": "proof identities and constants only; no infinite prime family generated; no H2 endpoint tested",
+  "seed": {
+    "primes": [
+      3,
+      7,
+      11,
+      13,
+      17
+    ],
+    "F": "4608/2431",
+    "x": "2304/127"
+  },
+  "warmup_controls": [
+    {
+      "new_prime": 19,
+      "F": "92160/46189",
+      "x": "46080/109"
+    },
+    {
+      "new_prime": 431,
+      "F": "39813120/19907459",
+      "x": "19906560/899"
+    }
+  ],
+  "deficit_updates": 3724,
+  "enlarged_modulus_controls": 2450,
+  "moving_cofactor_controls": 189,
+  "cycle_length": 220,
+  "growth_exponent": "45/44",
+  "certificates": [
+    "45^44 > 2*44^44",
+    "45^220 > 32*44^220",
+    "(4^44)^5 > 12^11",
+    "4^44 >= 6^22"
+  ]
+}

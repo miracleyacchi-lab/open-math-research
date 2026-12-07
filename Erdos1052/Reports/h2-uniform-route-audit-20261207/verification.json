@@ -1,0 +1,105 @@
+{
+  "date_jst": "2026-12-07",
+  "original_H2": "UNPROVED",
+  "new_result": "A fixed finite prime prefix plus220 fixed arbitrary-integer-multiplier prime paths has abundance tending to2 from below.",
+  "scope": "A proof-relaxation obstruction; all multipliers divisible by6, ordinary3supply repeated; no exactE endpoint.",
+  "external_input": "Haynes-White Theorem1.6, unconditional.",
+  "review": "Full proof independently read by bounded_leaves, then by parent; primary theorem and Section3 read. Japanese synthesis independently reviewed; four scope/initialization/modulus clarifications applied.",
+  "checks": {
+    "status": "exact controls passed",
+    "scope": "proof identities and constants only; no infinite prime family generated; no H2 endpoint tested",
+    "seed": {
+      "primes": [
+        3,
+        7,
+        11,
+        13,
+        17
+      ],
+      "F": "4608/2431",
+      "x": "2304/127"
+    },
+    "warmup_controls": [
+      {
+        "new_prime": 19,
+        "F": "92160/46189",
+        "x": "46080/109"
+      },
+      {
+        "new_prime": 431,
+        "F": "39813120/19907459",
+        "x": "19906560/899"
+      }
+    ],
+    "deficit_updates": 3724,
+    "enlarged_modulus_controls": 2450,
+    "moving_cofactor_controls": 189,
+    "cycle_length": 220,
+    "growth_exponent": "45/44",
+    "certificates": [
+      "45^44 > 2*44^44",
+      "45^220 > 32*44^220",
+      "(4^44)^5 > 12^11",
+      "4^44 >= 6^22"
+    ]
+  },
+  "parent_replay_byte_identical": true,
+  "formal_verification": "No new Lean run, kernel acceptance, or official submission.",
+  "files_except_this_manifest": [
+    {
+      "path": "README.md",
+      "bytes": 12141,
+      "git_blob": "f0d33b0e56f693ba73e499569ee65c1330820312",
+      "sha256": "3967cc6b3f72f1c7991341575cb286aa720a1612cbe2e09185cb9c75359b0b48"
+    },
+    {
+      "path": "SOURCES.json",
+      "bytes": 5798,
+      "git_blob": "a4617211d36beb19135f1f5a1e961b2e672c5d62",
+      "sha256": "a056c6e5d8abadab6e0792701097b48d9993f4c308cd21bfca226ad1d106bc7c"
+    },
+    {
+      "path": "TARGET_H2.txt",
+      "bytes": 1386,
+      "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+      "sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f"
+    },
+    {
+      "path": "uniform_bounded_leaves.md",
+      "bytes": 7703,
+      "git_blob": "14ac7777921c1272d4af70ef84f13a1db88cee88",
+      "sha256": "b8a37e18394f6a4d18967b26922f75c946d970ca808be802a94fcf209bc08f8f"
+    },
+    {
+      "path": "uniform_multi_path_attempt.md",
+      "bytes": 12232,
+      "git_blob": "503129327baa07023622affeb7091565dac360c4",
+      "sha256": "cd035f54aa18705870da277b28223848aa773b62be7b0ac1f04185a695f8169c"
+    },
+    {
+      "path": "uniform_multi_path_checks.json",
+      "bytes": 754,
+      "git_blob": "dcad8239c34829a61c37c10d94c0a5a114a408e7",
+      "sha256": "df0792863580f379e552a0afc9c88055efa4f2265bdfd82a7670782de49d9924"
+    },
+    {
+      "path": "uniform_multi_path_checks.py",
+      "bytes": 3333,
+      "git_blob": "94c5ba5759ad7b1726594b7914a93c52c6c9b401",
+      "sha256": "da5cd1c6aa2d19f5a427bb9c978a091c7ee42d28fcbd14c7d32780ea6a1bbad5"
+    },
+    {
+      "path": "uniform_multi_path_review.md",
+      "bytes": 4952,
+      "git_blob": "d87fd4028225622976ede373b58a6cbbb0749a0e",
+      "sha256": "6efd71323f6567a0a840a9515d35f3440b63f6fc940c8a55040fb1713abf1121"
+    },
+    {
+      "path": "uniform_source_attempt.md",
+      "bytes": 7877,
+      "git_blob": "7dade57d6500f9a3cea16a0c68b7e264297e1792",
+      "sha256": "294f845f4d30c796f033dda9cc083596dfde56a5aa87358f499bb5e4c9434a46"
+    }
+  ],
+  "publication_verification": "Immutable full-content readback and independent Git-blob recomputation to be recorded in ledger after publication."
+}

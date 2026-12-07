@@ -1,0 +1,112 @@
+{
+  "date_jst": "2026-12-07",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "target_declaration_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "starting_ledger_blob": "5c1c7ec75f28a40f5344d1910e46efa69bfaa7de",
+  "prepublication_ledger_blob": "5c1c7ec75f28a40f5344d1910e46efa69bfaa7de",
+  "prepublication_main": "467b617b94e03db5c80f43775fad437eaed4d319",
+  "archive": [
+    {
+      "title": "Submitted R2 reduction",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/169273",
+      "source_git_blob": "f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6",
+      "source_sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+      "use": "Exact leaf and internal-exception definitions; existing conditional bound. No new Lean run."
+    },
+    {
+      "title": "Two-path witness",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/blob/45b6386f5f918304fb1be094d5bc46b4e70890ed/Erdos1052/Reports/two-path-witness-20261205/PROOF.md",
+      "git_blob": "fc319982266a23fc49a34201018c1bc1c04f5985",
+      "read": "Full proof freshly read by parent and two investigators."
+    },
+    {
+      "title": "Bounded-defect and diagonal analysis",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/tree/8020a4a331d437d8a1ad2f68077a3a2d253124c5/Erdos1052/Reports/h2-defect-embedding-20261207",
+      "use": "Prior conditional termination theorem and unresolved uniform-defect boundary; not new this turn."
+    },
+    {
+      "title": "Weighted monomial relations",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/commit/7866913a47d8d1f8e58ab940358199e2039d2f63",
+      "git_blob": "7972433074d42820ea9965874503df5765acccd5",
+      "read": "Full proof freshly read by bounded_leaves investigator; parent reviewed the resulting scope audit."
+    },
+    {
+      "title": "Previous Hargrave primary-source audit",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/blob/d87e1187097a153709a16f6dd93aa105eaed7b2c/Erdos1052/Reports/source-path-dyadic-valuation-20261206/LITERATURE_AUDIT.md",
+      "git_blob": "01cb1c8b2dd55faed004ec8d75f19e626265aa63",
+      "read": "Full audit freshly fetched and read; actual paper reacquired below."
+    },
+    {
+      "title": "Root-core packet leaf gcd cap",
+      "git_blob_as_identified_in_ledger": "5b759718b9c1e58cbdecfe99f2e285e7b8377992",
+      "read": "Ledger entry only; old full proof retrieval returned404. Elementary leaf divisibility rederived. Not claimed new."
+    }
+  ],
+  "primary_literature": [
+    {
+      "authors": [
+        "Alan Haynes",
+        "Christopher J. White"
+      ],
+      "title": "Group automorphisms with prescribed growth of periodic points, and small primes in arithmetic progressions in intervals",
+      "publication": "Advances in Mathematics252(2014),572-585",
+      "doi": "10.1016/j.aim.2013.11.014",
+      "url": "https://arxiv.org/abs/1309.2562",
+      "pdf_url": "https://arxiv.org/pdf/1309.2562",
+      "pdf_bytes": 192125,
+      "pdf_sha256": "5a31dd2ba3b96875dea322936da4769a98164f0f33692b5d22e913b9556828e8",
+      "read": "Theorem1.6 and complete Section3 proof, parent and independent reviewers.",
+      "role": "Unconditional external theorem used in new prime-path construction; no GRH assumed."
+    },
+    {
+      "author": "Darrel Edwin Welch",
+      "title": "Some Problems Involving Prime Numbers",
+      "publication": "Cardiff University PhD thesis2007",
+      "url": "https://orca.cardiff.ac.uk/id/eprint/56147/3/U584908%20DEC%20PAGE%20REMOVED.pdf",
+      "read": "Theorem6.3.1; independent reviewer also read printed page102 visually.",
+      "role": "Initial alternative 6000-path route; not required by final220-path proof."
+    },
+    {
+      "author": "Mason Hargrave",
+      "title": "Unitary perfect numbers with nearly squarefree odd part",
+      "version": "paper v2, record24734755, bundlev6",
+      "url": "https://zenodo.org/records/24734755",
+      "pdf_url": "https://zenodo.org/api/records/24734755/files/unitary-perfect-nearly-squarefree-v2.pdf/content",
+      "pdf_bytes": 705669,
+      "pdf_sha256": "00bd7380e869ecb12d4fb2d0842d71a3e7d56d2bd571bc550dbc490f74e7c870",
+      "statement_sha256": "20c03cc2d179253a8928017a3ef4b8ef93940530fae56e672bbfdd6d7eb8cd05",
+      "metadata_checksums_match": true,
+      "read": "Paper9.2,11,12 freshly read by parent and source investigator after download.",
+      "role": "Prior work and explicit arbitrary5e/multiple-smooth-chain gaps; no independent Lean build or certification reproduction."
+    },
+    {
+      "authors": [
+        "Y. Bugeaud",
+        "P. Corvaja",
+        "U. Zannier"
+      ],
+      "publication": "Mathematische Zeitschrift243(2003),79-84",
+      "doi": "10.1007/s00209-002-0449-z",
+      "primary_author_statement": "https://www.rnta.eu/9MSRNTA/Corvaja.pdf",
+      "read": "Source investigator read coauthor theorem statement; original PostScript did not render.",
+      "role": "Inherited fixed-base gcd argument only; not a new global bound."
+    },
+    {
+      "author": "S.W.Graham",
+      "title": "Unitary Perfect Numbers with Squarefree Odd Part",
+      "publication": "Fibonacci Quarterly27(1989),317-322",
+      "url": "https://www.fq.math.ca/Scanned/27-4/graham.pdf",
+      "read": "Theorem statement checked this turn; previous full-paper audit retained.",
+      "role": "Squarefree odd-part classification; no arbitrary repeated5 exponent inference."
+    }
+  ],
+  "claims_not_made": [
+    "exhaustive worldwide literature review",
+    "original H2 proof or either child solved",
+    "uniform a,e,X,L,K bound from H2",
+    "counterexample to complete smooth forests or exactE",
+    "refutation for exactly2or3paths",
+    "new Lean kernel acceptance",
+    "new finiteH2exclusion"
+  ]
+}
