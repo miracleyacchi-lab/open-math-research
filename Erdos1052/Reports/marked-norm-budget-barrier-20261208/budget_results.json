@@ -1,0 +1,60 @@
+{
+  "base_sharpness": "R=1, active={1}, r=1 gives alpha=1/2 exactly",
+  "counts": {
+    "all_active_subset_controls": 98721,
+    "all_active_subset_profiles": 32907,
+    "all_core_rank_controls": 24423,
+    "common_scale_half_bounds": 2000,
+    "common_scale_product_sums": 1000,
+    "constant_mark_aggregates": 20000,
+    "exact_degree_sums": 1000,
+    "missing_prime_cost_controls": 32907,
+    "mixed_mark_aggregates": 4000,
+    "noncore_active_subset_profiles": 32876,
+    "optimal_prefix_controls": 98721,
+    "positive_coefficients": 2429,
+    "radical_profiles": 219,
+    "source_profiles": 4000,
+    "strong_coefficient_controls": 24423
+  },
+  "limitations": [
+    "Finite controls supplement the symbolic proof, not replace it.",
+    "No synthetic exponent profile is asserted to be a prime forest or H2 solution.",
+    "The scalar aggregation ceiling is not a proof that all combinations of rank inequalities and other arithmetic facts are ineffective.",
+    "No absolute exponent bound and no Lean verification."
+  ],
+  "method": "Python stdlib integers and fractions; no floating point",
+  "nonbase_sharpness_controls": [
+    {
+      "coefficient": "1/6",
+      "degree_ratio": "1/4",
+      "q": 3
+    },
+    {
+      "coefficient": "3/10",
+      "degree_ratio": "3/8",
+      "q": 5
+    },
+    {
+      "coefficient": "5/14",
+      "degree_ratio": "5/12",
+      "q": 7
+    },
+    {
+      "coefficient": "99/202",
+      "degree_ratio": "99/200",
+      "q": 101
+    },
+    {
+      "coefficient": "1007/2018",
+      "degree_ratio": "1007/2016",
+      "q": 1009
+    },
+    {
+      "coefficient": "10005/20014",
+      "degree_ratio": "10005/20012",
+      "q": 10007
+    }
+  ],
+  "status": "PASS"
+}

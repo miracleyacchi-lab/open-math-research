@@ -1,0 +1,192 @@
+{
+  "checks": [
+    {
+      "command": "python3 Erdos1052/Reports/marked-norm-budget-barrier-20261208/audit.py",
+      "counts": {
+        "adjacent_rows": 3940,
+        "base_one_mark_scale_checks": 7,
+        "boundary_controls": 2,
+        "common_scale_rank_checks": 204,
+        "coordinate_bounds": 1534,
+        "forest_norm_checks": 799,
+        "host_inputs": 46,
+        "independent_source_rank_checks": 496,
+        "known_exact_E": 3,
+        "locally_admissible_packets": 18,
+        "new_cost_equal": 96,
+        "new_cost_larger": 26,
+        "new_cost_smaller": 578,
+        "nonbase_one_mark_scale_checks": 50,
+        "ordinary_admissible_hosts": 9,
+        "primitive_inputs": 46,
+        "primitive_size_checks": 13,
+        "rank_systems": 700,
+        "subtree_norm_checks": 4135,
+        "uniform_full_source_checks": 41,
+        "zero_clusters": 700
+      },
+      "result": "audit_results.json",
+      "result_sha256": "6401e62e2297a7d2e33ab4d6ceab365f9379baa996cbb94ade6084116c5b5546",
+      "status": "PASS",
+      "two_parent_runs_byte_identical": true
+    },
+    {
+      "command": "python3 Erdos1052/Reports/marked-norm-budget-barrier-20261208/independent_norm.py",
+      "counts": {
+        "actual_E_controls": 3,
+        "actual_source_forests": 6,
+        "actual_source_mark_subsets": 145,
+        "forest_norm_checks": 3549,
+        "grouped_cases": 390,
+        "independent_cases": 3159,
+        "long_chain_cases": 54,
+        "marked_occurrences": 12280,
+        "pure_leaf_marks": 947,
+        "sharp_pure_leaf_chains": 150,
+        "vertex_norm_checks": 75527
+      },
+      "result": "independent_norm_results.json",
+      "result_sha256": "e2c49a6e700616b178683340ab85d8f70d0fb542b3abac395eb3706af19d8ad5",
+      "status": "PASS",
+      "two_parent_runs_byte_identical": true
+    },
+    {
+      "command": "python3 Erdos1052/Reports/marked-norm-budget-barrier-20261208/budget_audit.py",
+      "counts": {
+        "all_active_subset_controls": 98721,
+        "all_active_subset_profiles": 32907,
+        "all_core_rank_controls": 24423,
+        "common_scale_half_bounds": 2000,
+        "common_scale_product_sums": 1000,
+        "constant_mark_aggregates": 20000,
+        "exact_degree_sums": 1000,
+        "missing_prime_cost_controls": 32907,
+        "mixed_mark_aggregates": 4000,
+        "noncore_active_subset_profiles": 32876,
+        "optimal_prefix_controls": 98721,
+        "positive_coefficients": 2429,
+        "radical_profiles": 219,
+        "source_profiles": 4000,
+        "strong_coefficient_controls": 24423
+      },
+      "result": "budget_results.json",
+      "result_sha256": "7d02936154d9e8f84b94978922f355346b26d066483609cf0bf673287baf0f44",
+      "status": "PASS",
+      "two_parent_runs_byte_identical": true
+    }
+  ],
+  "date_jst": "2026-12-08",
+  "dependencies": "Python standard library only for all three checkers",
+  "files": {
+    "AGGREGATION.md": {
+      "bytes": 8074,
+      "git_blob": "bf23899b0cc0b9340ae4cf59804783ab5c79a5bd",
+      "sha256": "97a304f4807e72f875515744f268587a17557d8f842bc6988bfc028a2e8e90b6"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 6355,
+      "git_blob": "039e3a38622baea26ad682d02be41b904596db6c",
+      "sha256": "d6a438e67706be3fa881fff819f16884d93a68135bb369d124c1c9c3c81bb5b0"
+    },
+    "PROOF.md": {
+      "bytes": 21665,
+      "git_blob": "48ac7618234e8ae4643db4e51c84bd5988ee0db6",
+      "sha256": "d5c023d38a10851676e8aa538666b4790aa5b2a0140ef6447624f227c3181c62"
+    },
+    "README.md": {
+      "bytes": 5899,
+      "git_blob": "91e0ff6431cc17820c3696b639477aaef12c2fcb",
+      "sha256": "76aa9df62b2756998d358a19b7ebbd3418d6d4b00f5c9bf8de1a3d47b597fae9"
+    },
+    "RELEASE_REVIEW.md": {
+      "bytes": 8069,
+      "git_blob": "c16592dd3f52d64c5331eda28ea55a4bf9878520",
+      "sha256": "2603c09e27ddbe677b1f42ddde860e00a9dcb66e769564facf390afd16b11ffd"
+    },
+    "REVIEW_BUDGET.md": {
+      "bytes": 8773,
+      "git_blob": "26897b44ad0525d12f64d9d80eead3b73a01a9ff",
+      "sha256": "4db5cd3416fac831d7aff976e4a6a9d52d1bae555eefaa249b50d7ece9689058"
+    },
+    "SOURCES.md": {
+      "bytes": 7171,
+      "git_blob": "2c7d33331a73cc34e70ed6d799088b1d9a3c8cf0",
+      "sha256": "ffa19f88570cf68f0e8d061dde50751248d5a0bfb8196f55f9c25b0eb8d8d0dd"
+    },
+    "TARGET_H2.txt": {
+      "bytes": 1386,
+      "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+      "sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f"
+    },
+    "audit.py": {
+      "bytes": 11649,
+      "git_blob": "4964a28ad8bcd80f126ea8fea123766541353a6f",
+      "sha256": "488a99cf2937cbce1b770dc648888747f696fcf8375b784c114d4c17d2e039ab"
+    },
+    "audit_results.json": {
+      "bytes": 863,
+      "git_blob": "208f0778ec8656301e5fd298940fa14896b0979c",
+      "sha256": "6401e62e2297a7d2e33ab4d6ceab365f9379baa996cbb94ade6084116c5b5546"
+    },
+    "budget_audit.py": {
+      "bytes": 8019,
+      "git_blob": "0e56e32e385f6d677e71744ec673b3a68002c8bf",
+      "sha256": "2f735439cd6337d397229c92a3371dc695760d9d4a3480bba17ff8cdd2988430"
+    },
+    "budget_results.json": {
+      "bytes": 1702,
+      "git_blob": "2ca411fcd3bc4d7eaf52a11eca5d6d68249df808",
+      "sha256": "7d02936154d9e8f84b94978922f355346b26d066483609cf0bf673287baf0f44"
+    },
+    "independent_norm.py": {
+      "bytes": 6225,
+      "git_blob": "daf61b4d9d14d6353d1752aaa10c4443522dce6b",
+      "sha256": "af276ed53ef2afbcb8e7604202dcd2774c8c247bf664a26c938827c28f7192c7"
+    },
+    "independent_norm_results.json": {
+      "bytes": 467,
+      "git_blob": "88f8b386d6214c45abce4d75986e9409df5f00f4",
+      "sha256": "e2c49a6e700616b178683340ab85d8f70d0fb542b3abac395eb3706af19d8ad5"
+    }
+  },
+  "h2_witnesses": 0,
+  "independent_paper_reviews": [
+    "RELEASE_REVIEW.md",
+    "REVIEW_BUDGET.md"
+  ],
+  "known_exact_E_controls": [
+    [
+      2,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      18,
+      4
+    ]
+  ],
+  "limits": [
+    "Finite regressions supplement symbolic proofs; counts overlap and are not numbers of H2 solutions.",
+    "Local source factors and synthetic integer forests need not extend to exact E.",
+    "All-active-subset aggregation theorem covers primitive Mobius factors with the top exponent active, not every imaginable weighted or cross-packet relation.",
+    "Section 4 is a weaker rederivation of stronger prior concentration, not new progress.",
+    "Prior forest-size-independent O(r) coefficient norm is retained; the new result refines its constants.",
+    "No absolute a/e/X/forest-complexity bound."
+  ],
+  "local_lake_available": false,
+  "local_lean_available": false,
+  "new_lean_run": false,
+  "new_official_checker_run": false,
+  "prepublication_ledger_blob": "b99707f80b769c6c7f4fd8783c6a8d376757611b",
+  "prepublication_main": "5f11913baf8b313257d29cd663e124689ff8f4a1",
+  "publication_readback": "To be recorded in the append-only shared ledger after immutable readback.",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "reviewed_proof_sha256": "d5c023d38a10851676e8aa538666b4790aa5b2a0140ef6447624f227c3181c62",
+  "start_ledger_blob": "fdf750f225abd81c82bc9969708595495a4f0fb6",
+  "start_main": "74cb66dccec67b01e666f8660562bac6dd19871e",
+  "status": "M/C/O; literal H2 open",
+  "target_git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985"
+}
