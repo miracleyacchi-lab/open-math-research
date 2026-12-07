@@ -212,3 +212,4 @@ import ResearchVerification.Erdos1052.PrimeAxisLockArithmetic
 import ResearchVerification.Friedland.ReducedPairCoreBudget
 import ResearchVerification.Friedland.GenericCoreQuotaArithmetic
 import ResearchVerification.Erdos1052.ChargeFootprintArithmetic
+import ResearchVerification.Friedland.MultiOwnerCoreArithmetic
