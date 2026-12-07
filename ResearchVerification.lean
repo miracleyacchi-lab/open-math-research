@@ -207,3 +207,4 @@ import ResearchVerification.Friedland.PairedPoleArithmetic
 import ResearchVerification.Erdos1052.StarExtensionArithmetic
 import ResearchVerification.Friedland.RectanglePoleCycle
 import ResearchVerification.Friedland.DistributedCoreBudget
+import ResearchVerification.Friedland.SegreKernelBudget
