@@ -1,0 +1,45 @@
+{
+  "status": "M/C/P/O; H2 unproved",
+  "initial_ledger": "54ca5aada408a84260dee36a24756c63b2ed8358",
+  "preappend_ledger": "54ca5aada408a84260dee36a24756c63b2ed8358",
+  "parent": "bf156e277cffcc0b75eacd0793cb6363c1b09238",
+  "exact_H2_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "python": "3.13.5",
+  "sympy": "1.14.0",
+  "primary": {
+    "admissible_local_sources": 8,
+    "cut_identity": 3146,
+    "cyclic_partitions": 86,
+    "exact_matches": 743,
+    "frozen_cases": 4200,
+    "known_E_outside_H2": 3,
+    "nonzero_threshold_or_one_sided": 2984,
+    "partitions": 1050,
+    "relative_error_bound": 2466,
+    "source_inputs": 73,
+    "unit_outside_mass": 1050
+  },
+  "independent": {
+    "exact_match_divisibility": 4170,
+    "matveev_prefactor_integer_check": 1,
+    "one_sided": 2609,
+    "outside_bound": 4170,
+    "signed_product_error": 11769,
+    "threshold": 2106,
+    "unit_cuts_and_local_forms": 145
+  },
+  "repeat": "each implementation twice byte-identical",
+  "initial_failure": "local source K=0 not admissible for actual E; filter and proof justification corrected",
+  "local_lean_exit": 127,
+  "local_lake_exit": 127,
+  "prior_ci": {
+    "run_id": 47928221343,
+    "job_id": 147009234414,
+    "conclusion": "cancelled",
+    "pin_coverage": "success",
+    "kernel_axiom": "cancelled"
+  },
+  "new_ci": "unconfirmed at commit",
+  "H2_witnesses": 0,
+  "scope": "finite arithmetic regressions only, main theorem paper proof, Lean scalar candidate only; complete scripts local, no official checker/submission"
+}
