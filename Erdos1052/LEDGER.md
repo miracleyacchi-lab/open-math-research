@@ -4130,3 +4130,66 @@ Applies to D2, D5, their union and every complete genuine forest with these prop
 
 **O.** The odd-e limitation of the previous root-disk argument is now resolved. Original H2 and all #1052 remain unresolved: a fixed disk and irreducibility do not give a degree bound, Z-1 multiplicity bound, total charge bound, component-count bound, or source-order/exponent bound. Real roots in (1,rho) remain possible. The all-target-pairs canonical deficit B2<=a OR B5<=e-1 for all sufficiently large a is still unproved. No new H2 witness or uniform a/e/X bound; no completion-percentage increase. No old-repository, lease/assignment/role, automation or unrelated-file changes.
 <!-- all-branches-prime-polynomials-20261207:end -->
+
+
+## 2026-12-07 JST — Genuine bivariate prime cores and uniform two-source derivative bounds
+
+**Status: mathematical partial results with independent paper review and exact finite controls; original H2 remains OPEN.** Continued the literal universal target from baseline 348fdcd461456f04e40f2b330acefa65075764ce. The e>=41 hypothesis still includes even e, and every saved exclusion remains in TARGET_H2.txt (SHA256 24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f). No assumed bound on degree, charge, leaf count, source count, or exponent was introduced.
+
+### Durable report and review
+
+Report: [source-jacobian-20261207](https://github.com/miracleyacchi-lab/open-math-research/tree/c9a3772de11a09f88aa8764d420c6226f3b4edb3/Erdos1052/Reports/source-jacobian-20261207), immutable report commit c9a3772de11a09f88aa8764d420c6226f3b4edb3. All 23 published files were fetched back at this commit and compared byte-for-byte with the intended contents; all matched. The SHA256 manifest covers the other 22 files. README SHA256 7126dae7bf5059ffe8efcb437ae977dafe200a1ee6c02641811b3584bc4c9aa4. TWO_VARIABLE.md SHA256 2e93efa1c207f58ca01b15e9ebd59b9ab6ad3dc6db564068fcc134e25b287da7. POLYNOMIAL_ARITHMETIC.md SHA256 4232383c6960376d015a90d1205c6d47398be005480ecd975c372629dd8489aa.
+
+Four full proof manuscripts, a root review and four independent reviews, exact target, sources, four executable controls with outputs, verification record, draft-to-published provenance, and manifest are included. Reference-only renames in published copies are documented; reviewer hashes refer to the original reviewed drafts. Earlier completed reports remain unchanged.
+
+### New universal structure, using the true complete rows
+
+For p+1=2^h_p 5^w_p product_child q, h_p>=1,w_p>=0, let P_p(Z,U)=Z^h_p U^w_p product_child P_q-1; let H_p and W_p be subtree charge sums.
+
+1. The actual specialization P_p(2,U) has all roots strictly inside |U|<1. If W_p>0 it is primitive and irreducible, since every nonconstant integer factor has absolute value >1 at U=5 whereas P_p(2,5)=p is prime. With kappa_p the multiplicity of Z-1 in Q[Z,U], R_p=P_p/(Z-1)^kappa_p is irreducible over Q[Z,U] on every branch. Distinct genuine vertices have pairwise coprime R_p. This uses the inherited all-branches rho<3/2 disk to identify any remaining Z-only unit-at-2 factors.
+
+2. If q is a genuine child of p, with F_p=P_p(Z,5), k_p=ord_1 F_p, G_p=F_p/(Z-1)^k_p, and D_p=deg_Z P_p, then
+   |G_q(1)|^k_p |Res(G_q,G_p)|=5^(W_q D_p),
+   Res_Z(R_q,R_p)=±U^(W_q D_p).
+   These are exact row-compatible identities; their exponents retain unrestricted D_p.
+
+3. For any finite complete genuine unique-supply forest F, let A_F be its root product and H_F,W_F its total row charges. Define epsilon_Z=z partial_z log A_F-H_F and epsilon_U=u partial_u log A_F-W_F. The absolute bounds
+   0<=epsilon_Z(2,5)<197/24 and 0<=epsilon_U(2,5)<65/48
+   require no size, depth, degree, or charge cap. Exact ancestor weights are bounded by 2/(p-1); selected-child path partitions pay their sums by distinct actual leaves. The two complete leaf-grid sums give these constants. Empty and zero-charge cases are handled separately. Both excesses decrease or stay fixed as z>=2,u>=5 increases. The binary excess also obeys epsilon_Z(z,5)<=(2/z)epsilon_Z(2,5) and an exact leading-term integral identity.
+
+### Both literal sources, with all e parities retained
+
+Use X=c+W(D2),Y=H(D5),c=v5(2^a+1). The inherited small-X exclusion is rederived on the odd, 2 mod4, and 4 mod8 branches: e>=41 and 8 not dividing e imply X>=4,Y>=9.
+
+Set S2=U^c A_D2 and S5=2 A_D5 (the direct coefficient 2 is fixed). For f=log[S2/(z^a+1)], g=log[S5/(u^e+1)], the logarithmic-coordinate Jacobian is exactly
+  [ -Y+epsilon_2Z+a/(z^a+1),  X+epsilon_2U;
+     Y+epsilon_5Z,          -X+epsilon_5U+e/(u^e+1) ].
+On z>=2,u>=5, its diagonal entries are respectively <-7/24 and <-587/240, with magnitudes below Y,X; the off-diagonal entries are positive and at least X,Y. Hence det J<0 throughout that quadrant, and at (2,5),
+  det J < -X log[2/((1+2^-a)(1+5^-e))] <0.
+This proves quantitative transverse intersection for each genuine source pair.
+
+The one-variable binary source discrepancy has derivative <-7(2^a+1)/48 at 2; the five source and the product-source discrepancy also have exactly simple factors Z-2. Joint intersection uniqueness in the upper quadrant alone has a direct proof for every exact E, by multiplying all rows; it is not counted as a result requiring the new derivative constants. None of these fixed-polynomial statements bounds the degree of the varying forest family.
+
+### Genuine local controls and exact signature classification
+
+- Pure tree rooted at 19051: H=15,W=0,k=2,F''(1)=-46. Charged tree rooted at 4089307: H=18,W=2,k=2,F''(1)=-1070. Thus k<=1 fails under genuine complete unique supply.
+- Chain 79,157,313,2503,20023 gives P=UZ^12-Z^8-Z^7-Z^6-Z^3-1, P(1,U)=U-5, kappa=0<k=1. Bivariate and specialized multiplicities cannot be substituted for one another.
+- Three-free pure tree {7,31,127,223,7873,14045431} has H=24,W=0,k=2 and epsilon_G(2)=-18477374/14045431<-1. It refutes the proposed uniform lower bound -1 for the irreducible core, without refuting the possible existence of some other uniform constant.
+- The existing local tree 1231 provides positive second logarithmic derivative 9 at 1; its vertex 11 provides a negative value. Concavity at 1 is not inferred from concavity in the proved z>=2 region.
+- A nontrivial cyclotomic divisor of F_p occurs exactly for a pure Mersenne leaf p=2^h-1 with h prime, and is Phi_h. Thus F_p(-1)=0 exactly for p=3. The actual binary source product has gcd Z+1 with Z^a+1 precisely for odd a, and gcd1 for even a. Its nonexceptional source resultants are nonzero, but their bounds retain charge and degree.
+
+All explicit trees above are local controls, not claimed completions of both sources or H2 counterexamples. The zero-value vertex count 2L-1 retains the uncontrolled leaf count; the multiplicity bound k<197/24+[rho/(2+rho)]deg G retains uncontrolled degree.
+
+### Why the exponent bound is still missing
+
+Fixed-source norms give p<=2^d M(G)^a and separately p<5^(aW)(1+rho^a)^d. The five-source norm gives p<2^W L^e with a moving leading coefficient L<=2^D. These are not degree bounds.
+
+For any charged numerical triple C=5^W>=5,D>=2,C2^(D-1)<p<C2^D, binary completion constructs Q=CZ^D-cZ^(D-1)-B_R with constant -1, Q(2)=p, all roots |z|<7/5, and irreducible prime core. It can retain a source root's numerical p,D,W but fails to retain genuine rows, direct-charge signatures, bivariate structure, and edge resultants. The corrected true value F_109(1)=-6 versus artificial Q_109(1)=0 makes this explicit. No unbounded family satisfying every full-source numerical condition was constructed; no general impossibility theorem about full-source methods is claimed.
+
+Integrating the combined genuine source excess returns exactly the original abundance, with the degree terms cancelling. Extra integer points supply no extra source equalities. The required uniform bound on a over all literal H2 solutions is therefore still absent.
+
+### Executed controls and formal status
+
+Four standard-library exact checks passed after integration. The finite root<=200000 probe retained 2663 genuine local trees; derivative checks covered 13339 ancestor paths, 2331 positive-U-degree specializations, and 44 decay controls. Five fixed signature trees contain 19 distinct primes, each proved prime by trial division through its square root; a separate reviewer independently checked those primes and the critical derivative value. The known Wall E control (a,e)=(18,4) is outside H2. No finite check is the universal proof. New H2 witnesses:0. Fresh Lean runs:0. No formal acceptance, official submission, old-repository mutation, assignment/lease change, or automation change.
+
+Primary source status was rechecked with a fresh search and the arXiv version history: Maciejewski 2605.20475 remains retrieved as v2 (24 May2026) and expressly does not prove finiteness. The problem-page search result remains OPEN but is not claimed as a live editorial read. Relevant local proof comparisons and their scope are recorded in SOURCES.md; no worldwide exhaustive-review or priority claim is made.
