@@ -1,0 +1,41 @@
+{
+  "status": "paper proofs and exact finite controls; new Lean unverified locally",
+  "start_ledger": "f48bd562cebe6c1b6541b43cf280ca31146b50de",
+  "target_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "primary": {
+    "trees": 1321,
+    "forests": 3637,
+    "curvature_checks": 7274,
+    "rank_witness_checks": 5344,
+    "known_E": 3,
+    "H2_witnesses": 0,
+    "trace_cap": 4656
+  },
+  "independent": {
+    "trees": 1321,
+    "polynomial_cases": 2280,
+    "checks": 6840,
+    "rank_checks": 4560
+  },
+  "common": {
+    "pure_cap": "1180591620717411303424/600933325557896522919",
+    "smooth_leaves": 25,
+    "tail_B": "85176250281121532826372912611549678496653303209/6674352133637642614212421251262413733232466984960",
+    "replay": "both byte-identical"
+  },
+  "local_sha256": {
+    "PROOF.md": "ba356ae1b49920b0dac2b1c774ec88267b657d12a3f38cceb655e137ea4c8575",
+    "audit.py": "107ef2369724bb0417152328874bea479bb153dd722da50d30c4a3870d08a01e",
+    "audit.json": "1aa6e7099c129717856fe426ab9c2da393d6e739b1627008b7d50a5f12b93608",
+    "independent.py": "3ab6f0b98c9c058f22e7f3860f83c98466d084cbe07a2f3beb3d9266abc2f4a8",
+    "independent.json": "ac4d44e2dd1acfe94773a6c23654e13e57dd9d280eb3106925fafbd78f38e1df",
+    "BivariateCurvatureArithmetic.lean": "3f0f70a839999df1a7e0e4c4db8243de29916a88c8d1397bd31fa6dba675dc70",
+    "lean_environment.log": "b3e7c85647237f477d1f86a64765b82df88553a59d44589e02bf10c4a9e36829"
+  },
+  "prior_CI": {
+    "commit": "5f11913baf8b313257d29cd663e124689ff8f4a1",
+    "run": 47866841763,
+    "conclusion": "success",
+    "steps": "pin/coverage, build/kernel/axioms, verified commit"
+  }
+}

@@ -237,3 +237,4 @@ import ResearchVerification.Erdos1052.ModularSegmentArithmetic
 import ResearchVerification.Friedland.SquareOvermarkTileBudget
 import ResearchVerification.Erdos1052.AntichainQuotientArithmetic
 import ResearchVerification.Friedland.DensityTileArithmetic
+import ResearchVerification.Erdos1052.BivariateCurvatureArithmetic
