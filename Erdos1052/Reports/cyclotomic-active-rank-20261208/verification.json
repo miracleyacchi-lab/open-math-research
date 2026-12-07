@@ -1,0 +1,103 @@
+{
+  "counts": {
+    "hostInputs": 44,
+    "hostAdmissible": 9,
+    "packetInputs": 90,
+    "packetAdmissible": 60,
+    "mobiusIdentities": 90,
+    "packetProductChecks": 44,
+    "primitiveOrders": 18,
+    "groupedPackets": 6,
+    "rankSystems": 628,
+    "allActive": 251,
+    "selective": 157,
+    "commonScale": 220,
+    "groupedMarks": 64,
+    "zeroClusters": 628,
+    "adjacentRows": 2229,
+    "fullRank": 628,
+    "heightBounds": 1196,
+    "binomialProfiles": 9000,
+    "nontrivialBinomialProfiles": 8875,
+    "binomialWitnesses": 8875,
+    "exactE": 3,
+    "actualPackets": 9
+  },
+  "known": [
+    {
+      "a": 2,
+      "e": 1,
+      "packets": [
+        {
+          "beta": 2,
+          "n": 2,
+          "rootCount": 0,
+          "vertices": 0
+        },
+        {
+          "beta": 5,
+          "n": 1,
+          "rootCount": 1,
+          "vertices": 1
+        }
+      ]
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "packets": [
+        {
+          "beta": 2,
+          "n": 2,
+          "rootCount": 0,
+          "vertices": 0
+        },
+        {
+          "beta": 2,
+          "n": 6,
+          "rootCount": 1,
+          "vertices": 2
+        },
+        {
+          "beta": 5,
+          "n": 1,
+          "rootCount": 1,
+          "vertices": 1
+        }
+      ]
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "packets": [
+        {
+          "beta": 2,
+          "n": 2,
+          "rootCount": 0,
+          "vertices": 0
+        },
+        {
+          "beta": 2,
+          "n": 6,
+          "rootCount": 1,
+          "vertices": 2
+        },
+        {
+          "beta": 2,
+          "n": 18,
+          "rootCount": 2,
+          "vertices": 5
+        },
+        {
+          "beta": 5,
+          "n": 4,
+          "rootCount": 1,
+          "vertices": 3
+        }
+      ]
+    }
+  ],
+  "scope": "Local admissibility need not imply an actual full E. Synthetic Laurent products test algebra, not H2 existence. Known E controls outside H2. Counts overlap. Finite arithmetic regressions do not prove universal theorem.",
+  "repeatIdentical": true,
+  "lean": "not executed"
+}
