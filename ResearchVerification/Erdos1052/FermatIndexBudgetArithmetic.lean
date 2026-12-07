@@ -12,7 +12,7 @@ theorem prod_mod8_one (xs : List ℕ)
       have ht : ∀ y ∈ xs, y % 8 = 1 := by
         intro y hy
         exact h y (by simp [hy])
-      rw [List.prod_cons, Nat.mul_mod, hx, ih ht] <;> norm_num
+      rw [List.prod_cons, Nat.mul_mod, hx, ih ht]
 
 theorem packet_mod8_witness (xs : List ℕ)
     (h : ∀ x ∈ xs, x % 8 = 1 ∨ x % 8 = 3)
