@@ -1,0 +1,43 @@
+{
+  "status": "Exact arithmetic regressions passed; universal forest proofs are mathematical, not Lean-verified",
+  "python": "3.13.5",
+  "primary": {
+    "gap_checks": 43791,
+    "large_gap_cases": 13493,
+    "small_gap_cases": 30298,
+    "private_checks": 4896,
+    "private_large_g": 1091,
+    "private_small_g": 3805,
+    "modular_returns": 302,
+    "prime_unary_edges": 60,
+    "max_unary_length": 4,
+    "threshold_checks": 98,
+    "local_trees": 606,
+    "local_branch_rows": 417,
+    "tail_checks": 8484,
+    "known_E_controls": 3,
+    "H2_examples": 0,
+    "unit_closure_maxima": {
+      "3": 3,
+      "7": 41,
+      "11": 857,
+      "13": 857
+    }
+  },
+  "independent": {
+    "shared_fields_equal": 11,
+    "induction_samples": 3000
+  },
+  "reruns": "Both exact implementations run twice, output byte-identical",
+  "full_local_sha256": {
+    "proof": "14ca8c1c14c787e4aae1e6d3e7400504ff409c8c9a7dfe1cf4062aee671be688",
+    "audit": "2e8c2ed3d781bf214181cdbc5827b17dd04b6516b940dc9ee84ebac131d3c8f4",
+    "independent": "4820567786a87f535ab6b551306a5725cce7ec1350c0190c1199c154b0fc1e73",
+    "primary_output": "aee3ed1f54bdb0ce5f7f7aa8feaa20345650c2e1c381eda45b59b176a7387b75",
+    "independent_output": "beec93453824e04dc4cfd04a2de1bfa9b5f3aea48ba712e5f9f0392bf5f342bf",
+    "lean": "4e88c8d3595a6960a898de7fdf9b352bbf9ba43242ca7caa14dadfb4d2bf2925"
+  },
+  "local_lean": "lake command not found, exit 127",
+  "prior_private_charge_run": "47835521799 completed cancelled during build/recheck/audit; not accepted",
+  "limitations": "Synthetic rational tests and genuine local trees do not imply full source solvability. No new H2 witness. No uniform exceptional count or unconditional exponent cap."
+}
