@@ -215,3 +215,4 @@ import ResearchVerification.Erdos1052.ChargeFootprintArithmetic
 import ResearchVerification.Friedland.MultiOwnerCoreArithmetic
 import ResearchVerification.Erdos1052.MarkedDerivativeArithmetic
 import ResearchVerification.Friedland.UniformQuotaIdentity
+import ResearchVerification.Erdos1052.GlobalDerivativeNumeratorArithmetic
