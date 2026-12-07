@@ -204,3 +204,4 @@ import ResearchVerification.Friedland.MultiPrimaryElimination
 import ResearchVerification.Erdos1052.BoundaryTwoEditsArithmetic
 import ResearchVerification.Friedland.EvenSquareMixedTailArithmetic
 import ResearchVerification.Friedland.PairedPoleArithmetic
+import ResearchVerification.Erdos1052.StarExtensionArithmetic
