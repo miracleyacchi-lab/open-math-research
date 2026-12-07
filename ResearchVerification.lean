@@ -214,3 +214,4 @@ import ResearchVerification.Friedland.GenericCoreQuotaArithmetic
 import ResearchVerification.Erdos1052.ChargeFootprintArithmetic
 import ResearchVerification.Friedland.MultiOwnerCoreArithmetic
 import ResearchVerification.Erdos1052.MarkedDerivativeArithmetic
+import ResearchVerification.Friedland.UniformQuotaIdentity
