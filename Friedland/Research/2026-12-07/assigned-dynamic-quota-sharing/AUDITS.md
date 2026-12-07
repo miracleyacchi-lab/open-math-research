@@ -36,7 +36,7 @@ NEAR 100 602 603 121203 q2,q3 96 3
 
 Both primes GF1009 and GF1013 independently:
 - normalized simultaneous common-factor limit corank = bound for (a,m) (10,16):0, (12,15):0, (12,25):0, (14,21):0, (16,21):36, (18,40):18, (22,35):0, (26,27):12.
-- All 16 actual compressed systems with explicit nonzero epsilon powers and actual slope arrays have corank 0. Three limit/actual strip retries across the suite, all first final rank trials. Full raw output in local check.log.
+- All 16 actual compressed systems with explicit nonzero epsilon powers and actual slope arrays have corank 0. Four limit/actual strip retries across the suite, all first final rank trials. Full raw output in local check.log.
 - Exact finite exceptions for near-cube family, verbatim stdout:
 
 ```
