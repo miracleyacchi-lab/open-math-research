@@ -1,0 +1,35 @@
+{
+  "status": "arithmetic regression only; H2 OPEN; local Lean unavailable",
+  "primary": {
+    "mersenne_rows": 15,
+    "squarefree_packet_residues": 403,
+    "actual_squarefree_packet_checks": 10,
+    "actual_order_residue_checks": 24,
+    "index_cap_controls": 4999,
+    "joint_cap_controls": 960,
+    "mersenne_lte_controls": 15,
+    "prime19_controls": 31,
+    "small_fermat_negative_controls": [
+      3,
+      4
+    ]
+  },
+  "independent": {
+    "mersenne_rows": 15,
+    "squarefree_packet_residues": 403,
+    "actual_squarefree_packet_checks": 10,
+    "actual_order_residue_checks": 24
+  },
+  "shared_fields_match": 4,
+  "primary_replay_identical": true,
+  "independent_replay_identical": true,
+  "local_SHA256": {
+    "proof": "a3878feda92082183ec925ce32cc9cc174af84a2e8b1fa4fa11016613130968f",
+    "audit": "5bca8ce0f946a3540b160b6934a151f6392af1b0d62c7fbacccbe659b88351a2",
+    "independent": "0643469457e1e416f2e8035ae3f566516e37406effacf4491b3c55cdf67ecc90",
+    "verification": "8802ada6fcf3d3b7d1b0f2acb7af41709095f147eed5b41ea505aa8cd987a927",
+    "independent_output": "e2c1408cf68410dca5239e714c7a86921aa14688d9b646cf778e2c3d89c163ff",
+    "lean": "ee096ae6e9d8b373d3f571c17822a0188d1ede833ef7f24eede130561e2d6946"
+  },
+  "lean_local_exit": 127
+}
