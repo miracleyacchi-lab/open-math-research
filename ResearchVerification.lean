@@ -209,3 +209,4 @@ import ResearchVerification.Friedland.RectanglePoleCycle
 import ResearchVerification.Friedland.DistributedCoreBudget
 import ResearchVerification.Friedland.SegreKernelBudget
 import ResearchVerification.Erdos1052.PrimeAxisLockArithmetic
+import ResearchVerification.Friedland.ReducedPairCoreBudget
