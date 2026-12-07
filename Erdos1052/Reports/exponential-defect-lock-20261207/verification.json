@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "thresholds": 4160,
+    "pureLeaf": 1897,
+    "unary": 5851,
+    "largeSyntheticUnary": 144,
+    "lock": 144,
+    "periodic": 231,
+    "actualPrefix": 654,
+    "actualEdge": 651
+  },
+  "controls": [
+    {
+      "a": 2,
+      "e": 1,
+      "X": 1,
+      "Y": 2,
+      "binaryVertices": 0,
+      "orderCount": 1,
+      "minIntegerD": "1",
+      "maxObservedDefect": "1"
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "X": 1,
+      "Y": 2,
+      "binaryVertices": 2,
+      "orderCount": 1,
+      "minIntegerD": "3",
+      "maxObservedDefect": "3"
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "X": 3,
+      "Y": 6,
+      "binaryVertices": 7,
+      "orderCount": 210,
+      "minIntegerD": "1195",
+      "maxObservedDefect": "10083"
+    }
+  ],
+  "scope": "Exact integer arithmetic; synthetic unary profiles are not H2 candidates. All actual E controls are outside H2. No finite test is a universal proof.",
+  "repeatIdentical": true,
+  "lean": "not executed (local lean/lake unavailable)"
+}
