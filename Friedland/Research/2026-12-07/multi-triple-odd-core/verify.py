@@ -21,7 +21,7 @@ def rank(A,p):
 def det(A,p):
  A=np.asarray(A,dtype=np.int64).copy()%p;n=len(A);d=1
  for j in range(n):
-  w=np.flatnonzero(A[j:,j])
+  w=np.flatnonzero(A[j:,j]);
   if not len(w):return 0
   i=j+w[0]
   if i!=j:A[[j,i]]=A[[i,j]];d=-d
