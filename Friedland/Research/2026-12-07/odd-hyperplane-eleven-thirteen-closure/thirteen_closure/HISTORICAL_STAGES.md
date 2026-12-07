@@ -1,0 +1,1 @@
+The final close_thirteen.py covers all 21 literal finite seeds. supplement_thirteen.py and its logs are retained solely as an exact record of the historical two-case addendum. Do not run that historical driver after the complete generator: it appends duplicate summary entries. The proof reproduction commands correctly omit it.

@@ -1,0 +1,95 @@
+{
+  "scope": "Odd a=5..101; a<=m<=2a^2. Numerical child gates are NOT geometric proofs.",
+  "totals": {
+    "cases": 351134,
+    "perfect": 388,
+    "first_three_numeric": 183541,
+    "first_three_multiple_numeric": 88111,
+    "two_three_menu": 3296,
+    "rank_multiple_first": 3149,
+    "perfect_first_split_blocked": 164
+  },
+  "examples": {
+    "perfect_first_split_blocked": {
+      "a": 5,
+      "m": 6,
+      "r": 12,
+      "J": 10,
+      "L": 24,
+      "sigma": 0,
+      "three_interval": [
+        8,
+        7
+      ],
+      "q": 3,
+      "pair_need": 5
+    },
+    "numeric_without_multiple": {
+      "a": 5,
+      "m": 10,
+      "r": 22,
+      "J": 18,
+      "L": 78,
+      "sigma": 6,
+      "three_interval": [
+        13,
+        13
+      ],
+      "q": 5,
+      "pair_need": 9
+    },
+    "menu_not_divisible": {
+      "a": 7,
+      "m": 7,
+      "r": 19,
+      "J": 12,
+      "L": 30,
+      "sigma": 18,
+      "three_interval": [
+        8,
+        9
+      ],
+      "q": 3,
+      "pair_need": 5
+    },
+    "multiple_without_menu": {
+      "a": 9,
+      "m": 10,
+      "r": 34,
+      "J": 18,
+      "L": 66,
+      "sigma": 18,
+      "three_interval": [
+        11,
+        12
+      ],
+      "q": 4,
+      "pair_need": 8
+    }
+  },
+  "obstruction_family_checks": 499,
+  "obstruction_first": [
+    {
+      "a": 5,
+      "m": 21,
+      "r": 49
+    },
+    {
+      "a": 7,
+      "m": 85,
+      "r": 289
+    },
+    {
+      "a": 9,
+      "m": 217,
+      "r": 961
+    },
+    {
+      "a": 11,
+      "m": 441,
+      "r": 2401
+    }
+  ],
+  "identity_checks": 15525
+}
+ALL_AUXILIARY_ARM_ARITHMETIC_CHECKS_PASS
