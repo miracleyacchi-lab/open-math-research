@@ -241,3 +241,4 @@ import ResearchVerification.Erdos1052.BivariateCurvatureArithmetic
 import ResearchVerification.Friedland.UniformSatelliteBudget
 import ResearchVerification.Erdos1052.SignedPathRankArithmetic
 import ResearchVerification.Friedland.QuadrupleSatelliteBudget
+import ResearchVerification.Erdos1052.CompleteBlockDefectArithmetic
