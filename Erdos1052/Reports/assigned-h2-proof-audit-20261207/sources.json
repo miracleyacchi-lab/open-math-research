@@ -1,0 +1,101 @@
+{
+  "date_jst": "2026-12-07",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "start_research_head": "1b67272b9469674505ca512c939f157731468afa",
+  "start_ledger_blob": "e762e5346d7ef1c07f7f5304ae4c2e1db745387f",
+  "upstream_head": "b0e885d2487d6f824fbab8460b0bae887e1bb635",
+  "target_body_equal_after_outer_whitespace_trim": true,
+  "fresh_sources_and_preserved_originals": [
+    {
+      "file": "assigned_h2_live_R3.lean",
+      "bytes": 26452,
+      "git_blob": "bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8",
+      "sha256": "227bfa8276dcec52e09fd62446d54b021a78f4b0d2b1a12ed184e4b5f4d2eba5",
+      "expected_blob": "bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8",
+      "read_scope": "fresh upstream full read",
+      "match": true
+    },
+    {
+      "file": "assigned_h2_live_R1.lean",
+      "bytes": 14160,
+      "git_blob": "15d8d9ae762ee7d4d472a24b849e3a423ded2bfc",
+      "sha256": "62baffec9971035582fc9166eeaf47239d176525bc4b1dc31e5d673434120e0a",
+      "expected_blob": "15d8d9ae762ee7d4d472a24b849e3a423ded2bfc",
+      "read_scope": "fresh upstream full read",
+      "match": true
+    },
+    {
+      "file": "assigned_h2_live_R2.lean",
+      "bytes": 64827,
+      "git_blob": "f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6",
+      "sha256": "7884d55d4077d0d2e571b88d20cf89cab99e91cba7583666d665aec996185c33",
+      "expected_blob": "f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6",
+      "read_scope": "fresh upstream full read",
+      "match": true
+    },
+    {
+      "file": "assigned_h2_signed_rectangle.md",
+      "bytes": 5126,
+      "git_blob": "f873b0b855dad11ba9142f9b9a2e4cf10f18975a",
+      "sha256": "692b36b106b440ad27693a8343d23caea0d081ecae5cd1fb9f741cd3bb6fb1e6",
+      "expected_blob": "f873b0b855dad11ba9142f9b9a2e4cf10f18975a",
+      "read_scope": "fresh immutable shared-repository full read",
+      "match": true
+    },
+    {
+      "file": "one-sided-overlap-20261207/TARGET_H2.txt",
+      "bytes": 1386,
+      "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+      "sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f",
+      "expected_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+      "read_scope": "prior exact declaration reread and compared with live",
+      "match": true
+    },
+    {
+      "file": "one-sided-overlap-20261207/README.md",
+      "bytes": 19304,
+      "git_blob": "1431eed6e6edab11b30a4a394854b715ac28d124",
+      "sha256": "58222718ea4de796c8d7d116e2b8e86db98b7e332f93157992cc1bda31178d75",
+      "expected_blob": "1431eed6e6edab11b30a4a394854b715ac28d124",
+      "read_scope": "prior immutable report preserved locally and relevant sections reread",
+      "match": true
+    },
+    {
+      "file": "new_continuity_sources/C13_joint-charge-elimination-20261205_PROOF.md",
+      "bytes": 7677,
+      "git_blob": "9461db07137f07b5d93248f96fab2351f4b233a0",
+      "sha256": "62aaf3496e0b152ac377cc2699088dc7d7e856d1d6387cecf3dd24f12ca3ae41",
+      "expected_blob": "9461db07137f07b5d93248f96fab2351f4b233a0",
+      "read_scope": "full original reread by unbounded-case reviewer; inherited analytic theorem",
+      "match": true
+    }
+  ],
+  "workflow_blob": "31654a76c02d8d9d5108cc31f32268eb530e61c2",
+  "verification_rules_blob": "bcec3ec0a1c0ed584594f683baf2ca583a594cfb",
+  "inherited_charged_prefix_blob": "139bed4737fd5a7913f190cd3b77bc71144889f7",
+  "inherited_charged_prefix_freshly_reproved": false,
+  "upstream_descendant_scan_exhaustive": false,
+  "live_authenticated_assignment_lease_checked": false,
+  "later_upstream_rate_limit": "429; further upstream GitHub calls stopped; research repository remained available",
+  "primary_literature_checked": [
+    {
+      "item": "Subbarao-Warren 1966, Theorems 3-4",
+      "url": "https://doi.org/10.4153/CMB-1966-018-4",
+      "scope": "primary full PDF retrieved; fixed-a/fixed-total-prime-count applicability checked"
+    },
+    {
+      "item": "Graham 1989",
+      "url": "https://www.fq.math.ca/Scanned/27-4/graham.pdf",
+      "scope": "primary PDF retrieved; squarefree odd-part hypothesis checked"
+    },
+    {
+      "item": "Maciejewski arXiv 2605.20475v2",
+      "url": "https://arxiv.org/abs/2605.20475",
+      "scope": "primary abstract freshly read; no finiteness claim, not used as a global bridge"
+    },
+    {
+      "item": "Hargrave Zenodo 24734755 / 24709184",
+      "scope": "endpoints unavailable; prior archived audit retained, no fresh full-version claim"
+    }
+  ]
+}

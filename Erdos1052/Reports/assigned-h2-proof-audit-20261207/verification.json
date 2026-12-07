@@ -1,0 +1,118 @@
+{
+  "status": "paper proofs and scoped audit; H2 not proved",
+  "H2_proved": false,
+  "uniform_A_established": false,
+  "new_Lean_run": false,
+  "official_submission": false,
+  "new_PR": false,
+  "role_or_lease_change": false,
+  "independent_review": "INDEPENDENT_REVIEW.md",
+  "reviewed_blobs": {
+    "PROOF.md": "f9103ccd7160f74fbea581a05acc5ccec20d5db8",
+    "README.md": "752fadff728893db5a8325ae7819f3775734e326",
+    "BOUNDED_X.md": "f9151fac3186ece3dfb72c1c864b3086d6b4c4b3",
+    "UNBOUNDED_X.md": "0a59b4e7c62a0b19ea48de90acdfdace0d118555",
+    "INDEPENDENT_REVIEW.md": "07192bcefda6187500bfddef5c78bf088b830579"
+  },
+  "exact_script_replays": [
+    {
+      "script": "audit.py",
+      "command": [
+        "python",
+        "-I",
+        "-S",
+        "audit.py"
+      ],
+      "returncode": 0,
+      "stdout_byte_identical": true,
+      "stdout_sha256": "4f2bea27103f0922f01f7575c13bcb3698938b4e332915254fcb5dd17335e423"
+    },
+    {
+      "script": "bounded_check.py",
+      "command": [
+        "python",
+        "-I",
+        "-S",
+        "bounded_check.py"
+      ],
+      "returncode": 0,
+      "stdout_byte_identical": true,
+      "stdout_sha256": "b59fb49842acc359f00a09c3ce22ebf56b8a4763221738f479336a0d78a632de"
+    }
+  ],
+  "counts": {
+    "known_unitary_perfect_controls": 5,
+    "exact_E_controls_among_them": 3,
+    "H2_controls": 0,
+    "product_prefix_steps": 25,
+    "signed_gcd_tests": 4096,
+    "canonical_gcd_tests": 3072,
+    "local_component_vertices": 6,
+    "large_full_binary_source_examples": 0
+  },
+  "counts_overlap_and_do_not_prove_universal_statements": true,
+  "source_hashes_match": true,
+  "target_body_matches": true,
+  "files": {
+    "BOUNDED_X.md": {
+      "bytes": 10581,
+      "git_blob": "f9151fac3186ece3dfb72c1c864b3086d6b4c4b3",
+      "sha256": "316fa73e7af87b28345ee958ca1a40a41a1b543f0c8c5307e0b3e8bf1f7bdbb0"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 19822,
+      "git_blob": "07192bcefda6187500bfddef5c78bf088b830579",
+      "sha256": "d2c78842a080f8dba0ba1664b33f543d0eabf7f3408a3f0e5a42bbe947f5eac0"
+    },
+    "PROOF.md": {
+      "bytes": 15419,
+      "git_blob": "f9103ccd7160f74fbea581a05acc5ccec20d5db8",
+      "sha256": "f69a81bc4672adce2a31076aaebea07dc481db42c55922c5c9b0c7f2cb660493"
+    },
+    "README.md": {
+      "bytes": 7580,
+      "git_blob": "752fadff728893db5a8325ae7819f3775734e326",
+      "sha256": "ace6fbe5a8642115eeaadd3588a7465aee1c596587399a1aea07938b7d0e45c5"
+    },
+    "TARGET_H2.txt": {
+      "bytes": 1386,
+      "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+      "sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f"
+    },
+    "UNBOUNDED_X.md": {
+      "bytes": 10484,
+      "git_blob": "0a59b4e7c62a0b19ea48de90acdfdace0d118555",
+      "sha256": "95b3530c7859fa998f35fd864c2fd5b52cedf2babac720c43c73f3097dac6918"
+    },
+    "audit.json": {
+      "bytes": 1153,
+      "git_blob": "01af58059c5c614050cfca73a65bf53731f5de2a",
+      "sha256": "4f2bea27103f0922f01f7575c13bcb3698938b4e332915254fcb5dd17335e423"
+    },
+    "audit.py": {
+      "bytes": 2538,
+      "git_blob": "bf9542189a8fcae231eb8867b3094171bab64403",
+      "sha256": "ac5f14a244c9cec40b63b17083e2d350f38f8862a125e701658f6f01859af781"
+    },
+    "bounded_check.json": {
+      "bytes": 821,
+      "git_blob": "9deb79c9a38309e6afec46df53d131bcb8665a7c",
+      "sha256": "b59fb49842acc359f00a09c3ce22ebf56b8a4763221738f479336a0d78a632de"
+    },
+    "bounded_check.py": {
+      "bytes": 1811,
+      "git_blob": "3e7fadff4719b652996248608de1d6dfacc6359c",
+      "sha256": "c5c58138e371f7bb8210f15419638ce9eec23439c50c2de4ac99dc687871d02e"
+    },
+    "review_manifest.json": {
+      "bytes": 2764,
+      "git_blob": "9eb24793e7cd7567595e64b3696ed7f2bf6a6557",
+      "sha256": "ec1aa88107c2077fe73eef833e908deca3d0a323e23ec2d66d5807dd1663c3fa"
+    },
+    "sources.json": {
+      "bytes": 4432,
+      "git_blob": "91be0de7b37996bd668a6c6d97075f5d9aa683ae",
+      "sha256": "22a3a81d5826a78bd04ea4013efd2d1e06ec743541e4af0f1f250d8bdac19ba4"
+    }
+  }
+}
