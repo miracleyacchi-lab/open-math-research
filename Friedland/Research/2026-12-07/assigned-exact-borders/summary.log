@@ -1,0 +1,48 @@
+EXPLICIT_FULL_RANK 312 RANDOM_BELOW_THRESHOLD_UPPER_BOUND 132
+TAIL 7 85 rank 289 increment 4 border_min 251 sufficient True
+TAIL 9 217 rank 961 increment 5 border_min 860 sufficient True
+TAIL 8 33 rank 121 increment 4 border_min 126 sufficient False
+TAIL 10 76 rank 361 increment 5 border_min 370 sufficient False
+TAIL 12 145 rank 841 increment 6 border_min 855 sufficient False
+LITERAL_ODD_TAIL_BORDER 7 85 4 251 (1197, 1218) 1197
+ALL_REDUCED_BORDER_CASES 12
+ALL_STRONG_CASES 15
+REPRESENTED_GADGET_5 prefix 12 full 15
+REPRESENTED_GADGET_3 prefix 8 full 9
+REPRESENTED_L5 5 prefix 117 full 120
+REPRESENTED_L5 6 prefix 139 full 140
+DOMINANCE 101 q,d,s 1 2 1 seed 109 res (3, 2, 3)
+DOMINANCE 101 q,d,s 1 3 1 seed 100 res (3, 3, 3)
+DOMINANCE 101 q,d,s 2 2 1 seed 100 res (2, 4, 4)
+DOMINANCE 101 q,d,s 3 2 1 seed 100 res (1, 3, 3)
+DOMINANCE 101 q,d,s 1 2 3 seed 109 res (1, 2, 3)
+DOMINANCE 101 q,d,s 1 3 3 seed 100 res (1, 3, 3)
+DOMINANCE 101 q,d,s 2 2 3 seed 100 res (2, 4, 4)
+DOMINANCE 101 q,d,s 3 2 3 seed 100 res (3, 3, 3)
+DOMINANCE 103 q,d,s 1 2 1 seed 109 res (3, 2, 3)
+DOMINANCE 103 q,d,s 1 3 1 seed 100 res (3, 3, 3)
+DOMINANCE 103 q,d,s 2 2 1 seed 100 res (2, 4, 4)
+DOMINANCE 103 q,d,s 3 2 1 seed 100 res (1, 3, 3)
+DOMINANCE 103 q,d,s 1 2 3 seed 109 res (1, 2, 3)
+DOMINANCE 103 q,d,s 1 3 3 seed 100 res (1, 3, 3)
+DOMINANCE 103 q,d,s 2 2 3 seed 100 res (2, 4, 4)
+DOMINANCE 103 q,d,s 3 2 3 seed 100 res (3, 3, 3)
+EXACT_SHARED_BORDER 6 6 5 remainders 1 3 r 17 (168, 178) 168 seed 9121
+EXACT_SHARED_BORDER 7 8 5 remainders 1 2 r 32 (252, 263) 252 seed 9121
+EXACT_SHARED_BORDER 8 8 5 remainders 1 1 r 40 (288, 300) 288 seed 9121
+EXACT_SHARED_BORDER 8 9 5 remainders 3 1 r 45 (320, 330) 320 seed 9121
+EXACT_SHARED_BORDER 8 8 7 remainders 1 1 r 27 (288, 304) 288 seed 9121
+EXACT_SHARED_BORDER 8 9 7 remainders 3 1 r 31 (320, 334) 320 seed 9121
+EXACT_SHARED_BORDER 9 10 7 remainders 1 2 r 45 (396, 411) 396 seed 9121
+EXACT_SHARED_BORDER 10 10 7 remainders 1 3 r 54 (440, 454) 440 seed 9121
+EXACT_SHARED_BORDER 16 16 9 remainders 1 1 r 160 (1088, 1108) 1088 seed 9121
+EXACT_SHARED_BORDER 18 18 15 remainders 1 3 r 132 (1368, 1398) 1368 seed 9121
+EXACT_SHARED_BORDER 20 20 17 remainders 1 1 r 157 (1680, 1716) 1680 seed 9121
+EXACT_SHARED_BORDER 14 16 13 remainders 1 3 r 82 (952, 978) 952 seed 9121
+EXACT_SHARED_BORDER 16 20 15 remainders 1 1 r 119 (1344, 1376) 1344 seed 9121
+ALL_EXACT_SHARED_CASES 13
+ANCHOR_INVERSE_BRUTE_MATCH_4_TO_40
+TOTALS_A9_TO_100 {'prior_anchors': 31769, 'simple_removed': 6786, 'strong_removed': 6891, 'remaining': 24878, 'dimension_obstruction': 24632, 'rounding_gap': 62, 'width_one_removed': 0}
+ODD_TAIL_ARITHMETIC 998 EVEN_OBSTRUCTION_ARITHMETIC 5988
+EXACT_COUNTS {'previous': 31769, 'separate': 6891, 'exact': 6953, 'remaining': 24816, 'initial': 184, 'dimension_impossible': 24632}
+TABLE a previous separate exact remaining [(9, 11, 0, 0, 11), (10, 12, 0, 0, 12), (11, 15, 0, 0, 15), (12, 18, 0, 0, 18), (13, 23, 2, 2, 21), (14, 25, 2, 3, 22), (15, 31, 4, 4, 27), (16, 33, 2, 3, 30), (20, 52, 7, 9, 43), (30, 110, 19, 20, 90), (50, 266, 57, 57, 209), (100, 831, 191, 193, 638)]
