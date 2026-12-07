@@ -1,0 +1,49 @@
+{
+  "audit": {
+    "hierarchies": 810,
+    "internal_cut_packets": 572,
+    "negative_defects": 5171,
+    "packets": 1706,
+    "signed_polynomial_controls": 1,
+    "top_checks": 8530,
+    "transfer_checks": 4050,
+    "true_balances": 3,
+    "zero_own_macro_descendants": 275
+  },
+  "independent": {
+    "elementary_gap": 72,
+    "ideals": 98474,
+    "negative_defects": 18191,
+    "nonzero_top": 5000,
+    "profiles": 5000,
+    "transfer_arithmetic": 3756,
+    "zero_own_ancestor": 2896
+  },
+  "effective": {
+    "actual_partitions": 480,
+    "matveev_prefactor_check": 1,
+    "norm_checks": 480,
+    "smooth_relative_gap_checks": 1591,
+    "smooth_suffix_checks": 1591,
+    "suffix_checks": 1591,
+    "threshold_cases": 421,
+    "unit_target_cases": 24
+  },
+  "repeat_identical": true,
+  "actual_E_controls": [
+    [
+      2,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      18,
+      4
+    ]
+  ],
+  "H2_witnesses": 0,
+  "notes": "Python 3.13.5 standard library; effective imports primary, overlapping counts not additional independent evidence. Synthetic slopes/trees and adjusted-target accounting not actual escape. Finite arithmetic checks not proof of Subspace Theorem/Matveev. Local Lean/Lake exit127. Prior run47922799532 head6a016a856197290a43836f03a5975e8ccc9ff429 job146990044917 success incl pinned coverage, build, kernel recheck and axioms; new helper pending."
+}
