@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "scope": "Proof regressions and three known E controls; no H2 exclusion search",
+  "pure_leaf_checks": 1440,
+  "synthetic_exact_states": 1201,
+  "cofactor_comparisons": 1102,
+  "locking_checks": 703,
+  "finite_predecessor_graphs": 480,
+  "predecessor_edges": 1054,
+  "simple_cycles": 322,
+  "affine_modular_returns": 1288,
+  "known_E_controls": [
+    {
+      "a": 2,
+      "e": 1,
+      "X": 1,
+      "Y": 2,
+      "binary_vertices": 0,
+      "closed_prefixes": 1,
+      "row_identity_checks": 0,
+      "minimum_peak_over_all_bottom_up_orders": 1,
+      "one_optimal_order": [],
+      "inside_H2": false
+    },
+    {
+      "a": 6,
+      "e": 1,
+      "X": 1,
+      "Y": 2,
+      "binary_vertices": 2,
+      "closed_prefixes": 3,
+      "row_identity_checks": 2,
+      "minimum_peak_over_all_bottom_up_orders": 3,
+      "one_optimal_order": [
+        7,
+        13
+      ],
+      "inside_H2": false
+    },
+    {
+      "a": 18,
+      "e": 4,
+      "X": 3,
+      "Y": 6,
+      "binary_vertices": 7,
+      "closed_prefixes": 36,
+      "row_identity_checks": 75,
+      "minimum_peak_over_all_bottom_up_orders": 2389,
+      "one_optimal_order": [
+        3,
+        7,
+        11,
+        13,
+        19,
+        37,
+        109
+      ],
+      "inside_H2": false
+    }
+  ],
+  "formal_verification": false,
+  "H2_proved": false,
+  "script_sha256": "647de4b001520eb909bb3e6176274cabc5a1dcbc9e89cbf414a43fdd3b559ccf"
+}

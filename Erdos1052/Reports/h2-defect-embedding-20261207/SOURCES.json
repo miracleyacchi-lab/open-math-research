@@ -1,0 +1,98 @@
+{
+  "date_jst": "2026-12-07",
+  "exact_target": {
+    "name": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+    "blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+    "copied_verbatim": true,
+    "even_e_included": true,
+    "minimum_e": 41
+  },
+  "primary_literature": [
+    {
+      "author": "J. B. Kruskal",
+      "title": "Well-quasi-ordering, the Tree Theorem, and Vazsonyi’s conjecture",
+      "journal": "Transactions of the American Mathematical Society",
+      "volume": 95,
+      "year": 1960,
+      "pages": "210-225",
+      "url": "https://www.ams.org/tran/1960-095-02/S0002-9947-1960-0111704-1/S0002-9947-1960-0111704-1.pdf#page=3",
+      "scope_used": "Section 2 labeled structured rooted-tree theorem; no arithmetic statement about primes"
+    },
+    {
+      "author": "S. W. Graham",
+      "title": "Unitary Perfect Numbers with Squarefree Odd Part",
+      "journal": "Fibonacci Quarterly",
+      "volume": 27,
+      "year": 1989,
+      "pages": "317-322",
+      "url": "https://www.fq.math.ca/Scanned/27-4/graham.pdf",
+      "scope_used": "All six pages reviewed; squarefree odd-part hypothesis retained; no direct application to repeated 5^e"
+    },
+    {
+      "authors": [
+        "J. Hancl",
+        "O. Kolouch"
+      ],
+      "title": "Erdos’ method for determining the irrationality of products",
+      "journal": "Bulletin of the Australian Mathematical Society",
+      "volume": 84,
+      "year": 2011,
+      "pages": "414-424",
+      "doi": "10.1017/S0004972711002309",
+      "url": "https://doi.org/10.1017/S0004972711002309",
+      "scope_used": "Primary publisher PDF read by fixed-e investigator; growth hypothesis not derived here; not used as a proof input"
+    }
+  ],
+  "prior_reports": [
+    {
+      "label": "general proof audit",
+      "commit": "182a1e1ced12855f5104ab3a3effd39fa8715326",
+      "path": "Erdos1052/Reports/h2-general-proof-audit-20261207/README.md"
+    },
+    {
+      "label": "common-core defect",
+      "commit": "e3b246a146a636c761b9871c8e15ffaa22dd4554",
+      "blob": "6183af817abe906866896fb9758e2a2c5e240e5d",
+      "path": "Erdos1052/Reports/common-core-defect-20261206/PROOF.md"
+    },
+    {
+      "label": "two-path witness",
+      "commit": "45b6386f5f918304fb1be094d5bc46b4e70890ed",
+      "blob": "fc319982266a23fc49a34201018c1bc1c04f5985",
+      "path": "Erdos1052/Reports/two-path-witness-20261205/PROOF.md"
+    },
+    {
+      "label": "prime-reuse ray",
+      "commit": "30f7c4568d80871e33755446b236ed815f2d7368",
+      "blob": "282432a4082dcc0fdeccf5737f66f5b0470d9c18",
+      "path": "Erdos1052/Reports/prime-reuse-ray-20261206/PROOF.md"
+    },
+    {
+      "label": "relaxed integer padding",
+      "commit": "79d2c132bcb8d13f7adf653a89ad3ff894b36694",
+      "blob": "387397e27a419134fb8fd9772b06551f395bc012",
+      "path": "Erdos1052/Reports/exact-integer-padding-20261205/PROOF.md"
+    },
+    {
+      "label": "all-packet cut (ledger comparison)",
+      "commit": "8792ddfd354b380e7134bacc262e7200d69fa4c1",
+      "blob": "8e71dfa9761034007194d8840ad2e8779306d883",
+      "path": "Erdos1052/Reports/all-packet-cut-20261204/PROOF.md"
+    },
+    {
+      "label": "first high frontier (ledger comparison)",
+      "commit": "88720e0b282113f350bbed505954c1514d8df34b",
+      "blob": "866c43f0eda8c749c4de67682592f24216b526d2",
+      "path": "Erdos1052/Reports/first-high-frontier-20261204/PROOF.md"
+    }
+  ],
+  "claims_not_made": [
+    "H2 proved",
+    "unconditional fixed-e finiteness",
+    "uniform X bound",
+    "automatic bounded-defect scheduling",
+    "new Lean verification",
+    "official submission",
+    "exhaustive worldwide literature review"
+  ]
+}
