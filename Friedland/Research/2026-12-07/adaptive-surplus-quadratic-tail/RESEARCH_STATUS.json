@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-07 JST",
+  "assigned_parent": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2",
+  "assigned_parent_status": "OPEN",
+  "formal_lean_status": "Geometric proofs not verified by Lean; no acceptance claimed.",
+  "proof_status": "Paper proof; independent mathematical audits; exact finite controls.",
+  "main_theorem": "For every odd a>=13 and every m>=3*a*a, Spans(a,m,ceil(a*m*m/(a+2*m-2))).",
+  "sharp_sufficient_start": {
+    "generic": "a odd>=13, a!=15: s=(a-1)/2, G=a-4*ceil(a/5), tau=G+2, C=a*(a-2)^2, L=s+2*ceil((C-tau*(2*a-3))/(4*tau)).",
+    "exception_a15": 416,
+    "asymptotic": "(5/2)*a^2+O(a)",
+    "both_parities": true
+  },
+  "bounded_factors": "Fixed x,y,z in Fin(2*a*m*m+1), chosen before arbitrary T, via nonzero original Jacobian minor.",
+  "finite_verification": {
+    "literal_cases": 18,
+    "scalar_coefficient_controls": 3654,
+    "arithmetic_dimensions": 23
+  },
+  "source_review": "Targeted primary-source and predecessor audit; not exhaustive; no global priority claim.",
+  "start_head": "a171dfad464c15cb64c91293a9c86ed9f7154474",
+  "concurrent_head_reviewed": "0142a522a6bccbad82c08efdb04424d00852f88b",
+  "concurrent_ledger_addition": "exact-triple-tile-rectangular-20261207",
+  "remaining": "Unbounded odd first axes and pre-tail widths not covered by prior results; current restriction k<=a-gamma in nu3 forces gamma<=a/5."
+}
