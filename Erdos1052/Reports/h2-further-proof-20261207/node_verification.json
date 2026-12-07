@@ -1,0 +1,500 @@
+{
+  "status": "passed",
+  "verifier": "Independent Node.js BigInt implementation; did not read or import verify.py",
+  "input_sha256": "110fe979efd08ff9b8a8bfa8668ee81887b7cfa0e853b2bd03971873bd06901c",
+  "verifier_sha256": "108571c3c0093c6c4a5b0abbba26167c115bef3e3dfde4a36dd9c56f54509c17",
+  "checked_cases": 47,
+  "excluded_dyadic_levels": [
+    172,
+    255,
+    284,
+    286,
+    287,
+    297,
+    298,
+    299,
+    316,
+    329,
+    334,
+    338,
+    343,
+    353,
+    370,
+    375,
+    376,
+    398,
+    416,
+    417,
+    425,
+    431,
+    452,
+    459,
+    468,
+    480,
+    517,
+    544,
+    547,
+    556,
+    569,
+    579,
+    600,
+    620,
+    635,
+    637,
+    642,
+    666,
+    667,
+    692,
+    723,
+    744,
+    851,
+    885,
+    931,
+    943,
+    971
+  ],
+  "checked_prime_certificates": 100,
+  "prime_methods": {
+    "trial": 45,
+    "proth": 48,
+    "pocklington": 7
+  },
+  "pocklington_rows": 11,
+  "largest_trial_prime": "1500337",
+  "verified_fermat_roots": 48,
+  "verified_ordinary_edges": 47,
+  "terminal_obstructions": {
+    "square": 28,
+    "collision": 19
+  },
+  "direct_prime_labels": 89,
+  "prime_dependency_closure": 100,
+  "unused_prime_certificates": [],
+  "claim_scope": "Each listed v2(a) is impossible for every positive exact E, independently of e; no upper bound on a and no proof of H2.",
+  "formal_verification": false,
+  "cases": [
+    {
+      "level": 172,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "13",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 255,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 284,
+      "roots": 2,
+      "edges": 0,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 286,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "11",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 287,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 297,
+      "roots": 1,
+      "edges": 3,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 4,
+      "valid": true
+    },
+    {
+      "level": 298,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 299,
+      "roots": 1,
+      "edges": 2,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 3,
+      "valid": true
+    },
+    {
+      "level": 316,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "41",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 329,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 334,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 338,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 343,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 353,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "11",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 370,
+      "roots": 1,
+      "edges": 3,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 4,
+      "valid": true
+    },
+    {
+      "level": 375,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 376,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 398,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 416,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 417,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 425,
+      "roots": 1,
+      "edges": 4,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 5,
+      "valid": true
+    },
+    {
+      "level": 431,
+      "roots": 1,
+      "edges": 3,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 4,
+      "valid": true
+    },
+    {
+      "level": 452,
+      "roots": 1,
+      "edges": 2,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "7",
+      "forced_prime_labels": 3,
+      "valid": true
+    },
+    {
+      "level": 459,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 468,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 480,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 517,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 544,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 547,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "7",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 556,
+      "roots": 1,
+      "edges": 2,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 3,
+      "valid": true
+    },
+    {
+      "level": 569,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "7",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 579,
+      "roots": 1,
+      "edges": 2,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "7",
+      "forced_prime_labels": 3,
+      "valid": true
+    },
+    {
+      "level": 600,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 620,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 635,
+      "roots": 1,
+      "edges": 2,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "7",
+      "forced_prime_labels": 3,
+      "valid": true
+    },
+    {
+      "level": 637,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 642,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 666,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 667,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 692,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 723,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 1,
+      "valid": true
+    },
+    {
+      "level": 744,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 851,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 885,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 931,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "collision",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 943,
+      "roots": 1,
+      "edges": 1,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 2,
+      "valid": true
+    },
+    {
+      "level": 971,
+      "roots": 1,
+      "edges": 0,
+      "terminal": "square",
+      "repeated_ordinary_prime": "3",
+      "forced_prime_labels": 1,
+      "valid": true
+    }
+  ]
+}

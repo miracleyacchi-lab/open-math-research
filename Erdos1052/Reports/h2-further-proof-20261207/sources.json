@@ -1,0 +1,88 @@
+{
+  "date_jst": "2026-12-07",
+  "target": {
+    "identifier": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+    "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+    "file": "TARGET_H2.txt",
+    "scope": "Exact unchanged e>=41 target, even e included."
+  },
+  "start": {
+    "main": "49dfa5bda75c1292b597832be3d9379ed29db6ed",
+    "ledger_blob": "0b6f8e19183802be73f30d2cbecc7dfc6bbea498",
+    "fresh_this_turn": true
+  },
+  "inherited": [
+    {
+      "name": "Earlier 66 Fermat-level exclusions",
+      "git_blob": "057a3494155329da7d89b7dacdcba7a3d3b0dcb9",
+      "commit": "e41f8a811c3159724dc897df791a70fe95e15b73",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/blob/e41f8a811c3159724dc897df791a70fe95e15b73/Erdos1052/Research/2026-12-05/fermat-levels-36-275/README.md",
+      "read": "Fresh full text via GitHub this turn; older full certificate not rerun."
+    },
+    {
+      "name": "Upstream exact leaf/internal-exception finiteness reduction",
+      "git_blob": "f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/b0e885d2487d6f824fbab8460b0bae887e1bb635/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+      "read": "Pinned local full source from preceding turn; definitions and explicit cutoff_count_bound/bounded_complexity recurrence re-read this turn.",
+      "use": "FIXED_E conditional corollary only. Not used by new 47-level theorem.",
+      "new_lean_run": false
+    },
+    {
+      "name": "Prior assigned-H2 proof audit",
+      "commit": "b0eacd8b50527a111f868485f59deda68248a225",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/tree/b0eacd8b50527a111f868485f59deda68248a225/Erdos1052/Reports/assigned-h2-proof-audit-20261207",
+      "read": "Local full PROOF and targeted prior files; not an exhaustive reproof of all archival reports."
+    },
+    {
+      "name": "Weighted-forest-alphabet parity exception mechanism",
+      "commit": "9b84d2f593b5f5045d41ec36a37db046d9d52a8c",
+      "git_blob": "390d0e073bf6ae19d4dfa6351c71ed7bbe026b6f",
+      "read": "Provenance found in full cached LEDGER; short global modulo-3 proof independently reconstructed in FIXED_E. No novelty claim."
+    }
+  ],
+  "primary_web": [
+    {
+      "name": "Fermat Search factor list",
+      "url": "https://www.fermatsearch.org/factors/faclist.php",
+      "refs": [
+        "turn488463461view0",
+        "turn886204007view0",
+        "turn353451318view0"
+      ],
+      "read": "Selected table interval and four old residuals.",
+      "use": "Candidate triples only. All mathematical input used by proof re-certified arithmetically."
+    },
+    {
+      "name": "Hagis-Lord 1984 author letter and Wall response",
+      "url": "https://www.mathstat.dal.ca/FQ/Scanned/22-4/letter.pdf",
+      "ref": "turn718649120view0",
+      "read": "Complete one-page primary document.",
+      "use": "Authors identify fixed-omega finiteness as their 1975 Theorem2; no fixed-e theorem inferred."
+    },
+    {
+      "name": "Hasanalizade 2026",
+      "doi": "10.1017/S0004972726101324",
+      "url": "https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/upper-bounds-for-infinitary-harmonic-numbers-and-infinitary-harmonious-tuples/C279A32C3F4F71DB46A7573D03793AF8",
+      "refs": [
+        "turn718649120view1",
+        "turn438703951view0",
+        "turn438703951view1",
+        "turn438703951view2"
+      ],
+      "read": "Reviewer full theorem interfaces; root separately opened and found definitions/Theorem1.1/Lemmas2.4–2.5.",
+      "use": "Literature scope only; divisor function and finiteness parameter do not close H2."
+    }
+  ],
+  "unavailable_or_limited": [
+    "No fresh full-text read of original Hagis-Lord1975 or Goto2007; not used to assert a new applicable theorem.",
+    "DeBoer1993 catalogue/title only; no mathematical theorem inferred.",
+    "No readable fresh Hargrave Zenodo24734755 primary text.",
+    "No live signed-in LefttoSolve assignment state or new upstream CI/kernel result checked this turn."
+  ],
+  "claims": {
+    "all_47_exclusions": "paper proof plus two independent exact certificate verifications",
+    "fixed_e": "explicit corollaries of inherited forest-complexity theorem; uniform pure-row count not proved",
+    "unbounded_X": "no uniform cap proved",
+    "full_H2": false
+  }
+}
