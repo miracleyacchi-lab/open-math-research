@@ -2628,3 +2628,13 @@ Complete proof SHA256 `cbc3a3a904e90d5a0b579185510d3a50c44e9aea1afec58c6b6e7fb68
 Rejected structured nu3 candidates with Hrank41 and the codimension-one single-orbit obstruction are recorded separately. They do not refute the new codimension-three family or the conjecture. Literature review remains scoped to primary sources and applicable hypotheses; no exhaustive bibliography, archive-wide independent reproof, or priority claim.
 
 Remaining: uniform control of necessary anchors m<M_e(a) for unbounded odda, general rectangular formats, geometric Lean formalization and original-parent official verification. No new active Lean module, no local Lean/lake, no official checker/submission or old-repository write. Earlier arithmetic CI success does not certify this geometry. Original assigned parent remainsOPEN.
+
+
+<!-- borel-prior-multitriple-scope-20261207 -->
+### 2026-12-07 — Exact prior-result overlap clarified; geometric theorem and certificates unchanged
+
+The full prior width-one transfer proof was re-read in the final overlap check. Its Section5 ALREADY explicitly proves the same both-parity threshold M_e(a) for every a=1mod4,a>=17; this is not a newly noticed consequence. The prior multi-triple theorem at a=4u+1,h=2u,k=u+1 has surplus3 and its condition10k<=3a-1 is equivalent to u>=4, so it already supplies exact conormal[Z-3q]+ in that regime. At a13 the preceding126-block torus certificate contains all3rows of each of the first125blocks in a nonzero376-row minor, so its prefixes also supply the expected3q rank; a13 already had all-width closure.
+
+Accordingly, the ENTIRE nu1 series is described as an alternate uniform Borel proof. The main newly resolved simultaneous-rank range is nu3,a=4u+3,u>=3, where the former q>=Z-2 bound is improved to q>=ceil(Z/3). This extends the common M_e(a) onset to the previously missing odd residue class. No change is made to the main theorem, its proof body, finite certificates, or the independent mathematical audits.
+
+Exact prior sources: multi-triple PROOF blob `5447854ed664471ce6670d11c185635e3070a4a4`; WIDTH_ONE_TRANSFER_OF_CONCURRENT.md blob `e160529073dfb5febe1e0ef016eb165b883ed729`, Section5; previous a13 torus proof. The [comparison](Research/2026-12-07/borel-six-plane-uniform-stacking/PRIOR_MULTI_TRIPLE_COMPARISON.md) and Japanese report make this distinction explicit. The artifact now has57 files, tree `7857774d64fc2e1b7962436e11bb5aa163420301`; all57 remote blob hashes match. The root manifest verifies56 bodies and12 source copies. Updated ZIP:508724bytes, SHA256 `1d6de3c97feea3456603e0f282a9e6618f6f5b70241c0d11d43f9663d86a8b83`. The earlier56-file tree remains recorded as publication history. Original parent remainsOPEN.
