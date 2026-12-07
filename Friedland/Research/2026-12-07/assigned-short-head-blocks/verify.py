@@ -26,10 +26,12 @@ def rank(A,p):return len(rr(A,p)[1])
 def inv(A,p):
     n=len(A); Z,ps=rr(np.concatenate([A,np.eye(n,dtype=np.int64)],axis=1),p,n)
     return Z[:,n:] if len(ps)==n else None
+
 def randmat(rng,n,p):
     while True:
         X=rng.integers(p,size=(n,n),dtype=np.int64); Y=inv(X,p)
         if Y is not None:return X,Y
+
 def core(d,K,L,p,keep):
     s=d+1;n=len(keep);idx={v:i for i,v in enumerate(keep)}
     J=np.zeros((2*K*(d-1),2*s*n),dtype=np.int64);row=0
@@ -130,7 +132,6 @@ def verify(d,K,m,bs,p):
         print('ACTUAL_GENERAL_HEADS',p,'a,m,K',2*s,m,K,'blocks',bs,'shape',A.shape,'rank',rk,'retry',retry,'trial',trial,flush=True)
         if rk==need:return
     raise AssertionError('full rank not found')
-
 
 if __name__=='__main__':
     cases=[(4,2),(5,2),(6,3),(7,3),(4,3),(5,3),(6,4),(7,4)]
