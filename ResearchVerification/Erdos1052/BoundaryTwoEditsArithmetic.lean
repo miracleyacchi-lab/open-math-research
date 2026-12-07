@@ -55,8 +55,11 @@ theorem erdos1052_two_isolated_mod4 (A B : ℤ)
   have hb4 : B % 4 = 1 ∨ B % 4 = 3 := by omega
   rw [Int.add_emod] at hs
   rw [Int.mul_emod] at hp
-  rcases ha4 with ha4 | ha4 <;> rcases hb4 with hb4 | hb4 <;>
-    norm_num [ha4, hb4] at hs hp
+  rcases ha4 with ha4 | ha4 <;> rcases hb4 with hb4 | hb4
+  · norm_num [ha4, hb4] at hs
+  · norm_num [ha4, hb4] at hp
+  · norm_num [ha4, hb4] at hp
+  · norm_num [ha4, hb4] at hs
 
 /-- Arithmetic obstruction for ordered dyadic multipliers, with their elementary
     divisibility/parity properties made explicit. This is not the original H2. -/
