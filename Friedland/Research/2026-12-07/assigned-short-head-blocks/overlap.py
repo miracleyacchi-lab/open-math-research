@@ -26,7 +26,6 @@ def check(d,K,B,p,rng):
         if rk==need:return trial,rk
     raise AssertionError((d,K,B,p,rk,need))
 
-
 if __name__=='__main__':
  for p in (1009,1013):
     rng=np.random.default_rng(20261207+p);total=high=retry=0
