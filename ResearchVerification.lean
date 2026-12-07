@@ -229,3 +229,4 @@ import ResearchVerification.Friedland.FullComponentBudget
 import ResearchVerification.Friedland.MultiTripleBudget
 import ResearchVerification.Erdos1052.FermatDivisorDeterminantArithmetic
 import ResearchVerification.Erdos1052.FermatIndexBudgetArithmetic
+import ResearchVerification.Erdos1052.PrivateChargeGapArithmetic
