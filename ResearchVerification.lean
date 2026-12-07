@@ -246,3 +246,4 @@ import ResearchVerification.Erdos1052.FiniteRankDefectArithmetic
 import ResearchVerification.Friedland.BalancedSatelliteArithmetic
 import ResearchVerification.Erdos1052.SlowDefectBudgetArithmetic
 import ResearchVerification.Erdos1052.HierarchicalDefectArithmetic
+import ResearchVerification.Friedland.EvenHalfSatelliteArithmetic
