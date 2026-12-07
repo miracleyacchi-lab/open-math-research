@@ -1,0 +1,63 @@
+{
+  "run_id": 47805406070,
+  "head_sha": "72ff305aa587f4ee0d5e2f8e88296d75cfe5ebe7",
+  "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47805406070",
+  "status": "completed",
+  "conclusion": "success",
+  "updated_at_utc": "2026-12-07T11:11:03Z",
+  "jobs": [
+    {
+      "id": 146581943027,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47805406070,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Check pinned versions and active module coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Build, recheck kernel environment, and audit axioms",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Report verified commit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ],
+  "scope": "AsymmetricCoreFiniteReduction.lean signed integer budget and abstract two-step induction, plus existing imported auxiliary declarations. The geometric full-span theorems and finite certificate reflection are not thereby Lean-verified."
+}
