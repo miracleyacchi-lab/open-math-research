@@ -249,3 +249,4 @@ import ResearchVerification.Erdos1052.HierarchicalDefectArithmetic
 import ResearchVerification.Friedland.EvenHalfSatelliteArithmetic
 import ResearchVerification.Erdos1052.ArbitraryPacketFreezingArithmetic
 import ResearchVerification.Erdos1052.PolynomialCutArithmetic
+import ResearchVerification.Friedland.JointColumnRounding
