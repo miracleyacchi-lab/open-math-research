@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-07",
+  "status": "paper theorem; exact arithmetic controls pass; Lean candidates UNVERIFIED",
+  "primary": {
+    "abstract_congruence_checks": 4000,
+    "actual_H2_witnesses": 0,
+    "admissible_odd_source_exponents": [
+      1
+    ],
+    "core_checks": 1,
+    "gcd_checks": 9950,
+    "geometric_moments": [
+      2,
+      2,
+      6,
+      26
+    ],
+    "mersenne_checks": 389,
+    "pair_checks": 1,
+    "period_checks": 27696,
+    "uniform_derivative_cap": 152
+  },
+  "independent": {
+    "determinant": 9216,
+    "gcd": 2544,
+    "period": 2007,
+    "quotient": 192
+  },
+  "replay": "Both programs executed twice, outputs identical per implementation; counts overlap. Abstract tests not actual transfers; b=1 local source not H2.",
+  "exploration": "2^20 packing: 1392 local trees,189 eligible; timed out; no inference.",
+  "local_lean_exit": 127,
+  "prior_run": {
+    "id": 47816151521,
+    "conclusion": "cancelled",
+    "build_kernel_audit": "cancelled"
+  },
+  "lean_module_commit": "a6bf0f0e782df220d234fa181eff3fcf10dd104f",
+  "active_import_commit": "e3d00888df146a2361875f8ed17e44415c0ae73f",
+  "exact_push_run": "not yet returned at query",
+  "sha256": {
+    "local_full_proof": "b3f9ce67a9c44698a27852af714038759f61fff4a0237ced22712e3e12264d24",
+    "verify_py": "5ac7ffadd8c3cfd9e796456d595743903ba2b38245babd255c9a47ed7cebfd22",
+    "verification_json": "f1b496cbe2d4a8c64f9a9a6dc8727b7285ea40f52c21889ae2580d9f970e42b3",
+    "independent_py": "3228fce25460c9911e816f5a9f045b4e0130c3becc21a2af4439c5d32313cfec",
+    "independent_json": "2f665bc5bba2adff480357a20cc7eb6b160074e2867cfe8efcd2d7eb05dd54ed",
+    "lean": "a3f2793c0eb088bf25431aca69850770423cf1dea708463a42aaf0c32e642610"
+  }
+}
