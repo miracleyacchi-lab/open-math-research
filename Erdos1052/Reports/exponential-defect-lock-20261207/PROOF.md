@@ -19,7 +19,7 @@ All these identities are inherited, not claimed new.
 (ii) no pure leaf can be added at such a state;
 (iii) a pure unary update q -> 2^h q-1 requires q>2^(2k/5), and the product A=5^K*(product of other frontier roots) is <2^(2k'/5). Thus after the first pure unary update in a consecutive pure unary stretch, no competing root can be updated anywhere in that stretch. No bound on X,K,Y, number of roots or ordinary prime sizes is used for this local claim.
 
-**Theorem B (finite history):** For any FIXED X>=0,Y>=1,D>=1, only finitely many admissible complete prime-forest histories from empty have 1<=delta<=D*2^(k/16) at EVERY prefix. Thus their endpoints have a computable uniform upper bound on k, in particular a for actual binary endpoints. No assumed leaf, width, branching, depth, vertex count or individual height bound. This strictly relaxes the former constant-defect termination hypothesis at the history level. It does NOT prove an envelope for actual H2 forests.
+**Theorem B (finite history):** For any FIXED X>=0,Y>=1,D>=1, only finitely many admissible complete prime-forest histories from empty have 1<=delta<=D*2^(k/16) at EVERY prefix. Thus their endpoints have a computable uniform upper bound on k, in particular a for actual binary endpoints. No assumed leaf, width, branching, depth, vertex count or individual height bound. This relaxes the former constant-defect termination hypothesis at the history level. It does NOT prove an envelope for actual H2 forests.
 
 ## 2. Local height and pure leaf exclusion
 
@@ -49,7 +49,7 @@ at k>=k0 (3k>80d+200). In particular every competing root s divides B<=A<2^(2k'/
 
 Suppose a history is infinite with fixed X,Y,D. k increases by at least one per transition, so reaches k0. No further pure leaves after k0. Charged rows, including charged leaves, consume a unit of the total budget X, so there are only finitely many. Every merge of at least two frontier roots decreases their number; there are only finitely many leaf insertions to increase it. Hence after some finite stage every row is pure unary and k>=k0. Theorem A now locks the process to one ray. The fixed other-root product B and fixed K give A=5^K B, a positive odd integer. The ray satisfies
 delta'=2^h delta-A.
-If delta>A at any such state, then delta'-A>=2^h(delta-A), since 2^h>=2. After arbitrary further increases in k, delta_j>A+2^(k_j-k_start)(delta_start-A). This eventually exceeds D*2^(k_j/16), contradiction. So every defect on this infinite ray is an odd integer in [1,A].
+If delta>A at any such state, then delta'-A>=2^h(delta-A), since 2^h>=2. After arbitrary further increases in k, delta_j>=A+2^(k_j-k_start)(delta_start-A). This eventually exceeds D*2^(k_j/16), contradiction. So every defect on this infinite ray is an odd integer in [1,A].
 
 For any successor delta', the predecessor and multiplier are uniquely determined:
 h=v2(A+delta'), delta=(A+delta')/2^h,
