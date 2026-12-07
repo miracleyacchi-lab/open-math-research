@@ -1,0 +1,10 @@
+shared actual 4 2 15 1009 core_columns 72 limit_rank 72 actual_rank 72 trial 0
+retry 5 1009 0 ArithmeticError('singular strip or head matrix')
+shared actual 5 3 28 1009 core_columns 160 limit_rank 160 actual_rank 160 trial 1
+retry 8 1009 0 ArithmeticError('singular strip or head matrix')
+shared actual 8 4 91 1009 core_columns 784 limit_rank 784 actual_rank 784 trial 1
+shared actual 4 2 15 1013 core_columns 72 limit_rank 72 actual_rank 72 trial 0
+shared actual 5 3 28 1013 core_columns 160 limit_rank 160 actual_rank 160 trial 0
+retry 8 1013 0 ArithmeticError('singular strip or head matrix')
+shared actual 8 4 91 1013 core_columns 784 limit_rank 784 actual_rank 784 trial 1
+ALL SELECTED SHARED ACTUAL CHECKS PASS
