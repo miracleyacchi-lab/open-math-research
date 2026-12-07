@@ -1,0 +1,102 @@
+{
+  "date_jst": "2026-12-07",
+  "status": "PAPER_PROOFS_REVIEWED_EXACT_FINITE_REPLAYS_PASS_H2_OPEN",
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "original_h2_proved": false,
+  "original_erdos_1052_proved": false,
+  "new_uniform_a_bound": false,
+  "new_H2_witnesses": 0,
+  "fresh_lean_runs": 0,
+  "formal_submission": false,
+  "scope_of_positive_result": "Odd-e actual binary forests: rho_3 root disk, fixed-point prime-value irreducibility after all Z-1 factors are removed, distinct cores coprime; no degree bound.",
+  "scope_of_density_result": "Every fixed ordinary capacity fails for a relative-density-one subset of the specified prime-parent family, uniformly over e; not a finite exceptional-set result.",
+  "reviews": {
+    "continuation_global_arithmetic.md": {
+      "review": "continuation_rank_review.md",
+      "reviewer": "prime_rigidity",
+      "manuscript_sha256": "050da01b3709a22e0adcf45091a0848780891305815c46565731d96cf64b3448",
+      "review_sha256": "2c578c0a2d48d139398b013ca1cca3b433c5aa6e72435be70b4b27d72f97430a",
+      "result": "PASS_FOR_STATED_SCOPE"
+    },
+    "continuation_positive_check.md": {
+      "review": "continuation_root_disk_review.md",
+      "reviewer": "prime_rigidity; contributions and cross-check provenance disclosed",
+      "manuscript_sha256": "c067c981dcee8bb8c844631f289333ceb6ba406a52a9a2f6368bc1acf928629d",
+      "review_sha256": "dda69df33a1c62e5d1dab6a7c4dbda0be7efae76f4698f1754a14489366fd763",
+      "result": "PASS_FOR_STATED_SCOPE"
+    },
+    "continuation_prime_rigidity.md": {
+      "review": "continuation_ray_review.md",
+      "reviewer": "source_obstruction",
+      "manuscript_sha256": "7bc621bdb326459904cfb4a101eb75fd05f79af688041b500366cf79617975f7",
+      "review_sha256": "92df6a488d9f62c8391256f8091558e0b3eadb1b3f180729ce1e727af5d3880e",
+      "result": "PASS_FOR_STATED_SCOPE"
+    },
+    "continuation_source_obstruction.md": {
+      "review": "continuation_parent_review.md",
+      "reviewer": "root",
+      "manuscript_sha256": "7a7e754eab945bba6fc93e8c20833cbc7494c178b222bc78e52381fee60dcfd4",
+      "review_sha256": "e676770e7f1161eced302a579afe431d948c825ac80a86d1f553c1cc792609cf",
+      "result": "PASS_FOR_STATED_SCOPE"
+    },
+    "continuation_closure_final_attack.md": {
+      "review": "continuation_closure_review.md",
+      "reviewer": "root",
+      "manuscript_sha256": "e7568179447ca3ff7a10c410d9e8cfbae3645c5f65b9bc59d9b8884eedb33a40",
+      "review_sha256": "66a51a435b033da4f8914b6d334df8b9b7aedbd9865a37beeb528697b19796d3",
+      "result": "PASS_FOR_STATED_SCOPE"
+    }
+  },
+  "integration_review": {
+    "reviewer": "prime_rigidity",
+    "readme_sha256": "1724bde724116154e4a41278ba2680d99c0cd6d69a067f0b4e95867d7fb569b4",
+    "result": "PASS",
+    "scope": "Original problem vs exact H2; odd-e vs odd-a; structural conclusions vs missing degree bound; density zero vs finiteness."
+  },
+  "packaged_replay": {
+    "continuation_prescribed_core_verify.py": {
+      "status": "PASS",
+      "saved_json_semantically_equal": true,
+      "stderr_empty": true,
+      "method": "standard_library_Lucas_certificate_and_exact_integer_replay"
+    },
+    "continuation_algebra_check.py": {
+      "status": "PASS",
+      "saved_json_semantically_equal": true,
+      "stderr_empty": true
+    }
+  },
+  "finite_controls": {
+    "local_parent_records": 25,
+    "recursive_Lucas_certified_primes": 215,
+    "complete_collision_free_three_free_local_forests": 1,
+    "binary_source_rank_controls": 27,
+    "five_source_rank_controls": 13,
+    "row_lattice_controls": 6,
+    "free_polynomial_controls": 61,
+    "even_H_primitive_linear_polynomial_controls": 31,
+    "Wall_control": {
+      "a": 18,
+      "e": 4,
+      "is_H2_witness": false
+    }
+  },
+  "target_byte_identical_to_previous_report": true,
+  "no_finite_numerical_sampling_used_as_root_disk_proof": true,
+  "worldwide_novelty_claim": false,
+  "archive_wide_reproof_claim": false,
+  "concurrent_source_check": {
+    "main": "cb824586580ec1560e7fb1cb5686d1f0515a6f49",
+    "ledger_blob": "35c4ff149c1a31ebe7d0bcf371ee7906bfca3fb6",
+    "old_ledger_exact_prefix": true,
+    "proof": {
+      "path": "Erdos1052/Reports/prime-axis-lock-20261207/PROOF.md",
+      "source_commit": "cb824586580ec1560e7fb1cb5686d1f0515a6f49",
+      "bytes": 7448,
+      "sha256": "2597f42fa60f7b3d38e8e62dffe0437ddc509e8289915c4442a7930f1f0b4856",
+      "git_blob": "067f7455533797020e5d66edc49ca126911ea704",
+      "read_scope": "Root read full condensed proof and entire new ledger entry before publication; no fresh rerun of its code or Lean helpers."
+    }
+  }
+}
