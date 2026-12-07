@@ -1,0 +1,237 @@
+{
+  "H2_solved": false,
+  "a22_is_full_E_or_H2_claim": false,
+  "binary_source_controls": [
+    {
+      "F": [
+        1,
+        1
+      ],
+      "H": 0,
+      "W": 1,
+      "a": 2,
+      "charged_labels": [],
+      "root_own_w": {},
+      "roots": [],
+      "rows": {},
+      "signed_root_bound": 5,
+      "source": 5
+    },
+    {
+      "F": [
+        16,
+        13
+      ],
+      "H": 4,
+      "W": 1,
+      "a": 6,
+      "charged_labels": [],
+      "root_own_w": {
+        "13": 0
+      },
+      "roots": [
+        13
+      ],
+      "rows": {
+        "13": {
+          "2": 1,
+          "7": 1
+        },
+        "7": {
+          "2": 3
+        }
+      },
+      "signed_root_bound": 13,
+      "source": 65
+    },
+    {
+      "F": [
+        102400,
+        52429
+      ],
+      "H": 12,
+      "W": 3,
+      "a": 18,
+      "charged_labels": [
+        19,
+        109
+      ],
+      "root_own_w": {
+        "109": 1,
+        "13": 0,
+        "37": 0
+      },
+      "roots": [
+        13,
+        37,
+        109
+      ],
+      "rows": {
+        "109": {
+          "2": 1,
+          "5": 1,
+          "11": 1
+        },
+        "11": {
+          "2": 2,
+          "3": 1
+        },
+        "13": {
+          "2": 1,
+          "7": 1
+        },
+        "19": {
+          "2": 2,
+          "5": 1
+        },
+        "3": {
+          "2": 2
+        },
+        "37": {
+          "2": 1,
+          "19": 1
+        },
+        "7": {
+          "2": 3
+        }
+      },
+      "signed_root_bound": 545,
+      "source": 262145
+    },
+    {
+      "F": [
+        1024000,
+        838861
+      ],
+      "H": 13,
+      "W": 4,
+      "a": 22,
+      "charged_labels": [
+        19,
+        199
+      ],
+      "root_own_w": {
+        "2113": 0,
+        "397": 0
+      },
+      "roots": [
+        397,
+        2113
+      ],
+      "rows": {
+        "151": {
+          "2": 3,
+          "19": 1
+        },
+        "19": {
+          "2": 2,
+          "5": 1
+        },
+        "199": {
+          "2": 3,
+          "5": 2
+        },
+        "2113": {
+          "2": 1,
+          "7": 1,
+          "151": 1
+        },
+        "397": {
+          "2": 1,
+          "199": 1
+        },
+        "7": {
+          "2": 3
+        }
+      },
+      "signed_root_bound": 2113,
+      "source": 4194305
+    }
+  ],
+  "counts": {
+    "H2_witnesses": 0,
+    "fixed_charged_label_component_controls": 2,
+    "genuine_E_pairs_in_large_signed_antichain_domain": 0,
+    "normalized_loss_lower_bound_controls": 257,
+    "ordinary_admissible_binary_source_controls": 4,
+    "signed_factor_and_coprimality_controls": 257,
+    "strict_square_root_envelope_controls": 256
+  },
+  "fixed_charged_label_components": [
+    {
+      "F": [
+        40,
+        37
+      ],
+      "H": 3,
+      "W": 1,
+      "charged_labels": [
+        19
+      ],
+      "full_plus_power_source_admissibility_checked": false,
+      "half_order": 18,
+      "order_two": 36,
+      "root_own_w": {
+        "37": 0
+      },
+      "roots": [
+        37
+      ],
+      "rows": {
+        "19": {
+          "2": 2,
+          "5": 1
+        },
+        "37": {
+          "2": 1,
+          "19": 1
+        }
+      },
+      "source": 37
+    },
+    {
+      "F": [
+        655360,
+        622477
+      ],
+      "H": 17,
+      "W": 1,
+      "charged_labels": [
+        19
+      ],
+      "full_plus_power_source_admissibility_checked": false,
+      "half_order": 311238,
+      "order_two": 622476,
+      "root_own_w": {
+        "622477": 0
+      },
+      "roots": [
+        622477
+      ],
+      "rows": {
+        "16381": {
+          "2": 1,
+          "8191": 1
+        },
+        "19": {
+          "2": 2,
+          "5": 1
+        },
+        "622477": {
+          "2": 1,
+          "19": 1,
+          "16381": 1
+        },
+        "8191": {
+          "2": 13
+        }
+      },
+      "source": 622477
+    }
+  ],
+  "general_antichain_theorem_computationally_proved": false,
+  "lean_verified": false,
+  "proof_scope": "exact identities and finite source/component controls only",
+  "script_sha256": "3157e2cfd92f9c3384f0274811c3f8d7dcbae0ed894548b046eda8ffc43d4d52",
+  "status": "PASS"
+}

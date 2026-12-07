@@ -1,0 +1,46 @@
+{
+  "date_jst": "2026-12-07",
+  "files": [
+    {
+      "bytes": 9746,
+      "file": "edit_rigidity_signed_turnover.md",
+      "git_blob": "98f07f5e0d59479e2f022419788aaed4ae7dfe33",
+      "sha256": "aea15a614e906284a42d513172490a765f11cd61e7eae79296d247a630407c5a"
+    },
+    {
+      "bytes": 2544,
+      "file": "edit_rigidity_signed_check.py",
+      "git_blob": "8a6d85181973456df0ec92b3849f15f74bd50c69",
+      "sha256": "f585843737753e6a05eb14504ba6f8d9a0014d55809d38bcc7ed787cdd87e853"
+    },
+    {
+      "bytes": 639,
+      "file": "edit_rigidity_signed_check.json",
+      "git_blob": "ab01efa47101164bc497d0b2f75a83e1f3264389",
+      "sha256": "e47987cd29e3184edb5fe891a1658b782ddffe04df7640a9a02cab34bfea9978"
+    }
+  ],
+  "independent_review": "continuation_audit verified ratios, constants, migration, finite phase extraction and limits; cutoff corrected to <= at power-of-two equality; after removing no-carry, intermediate plus-side cardinality bound corrected to (2a'+4)2^m. Old-minus and uniform-tail bounds unchanged.",
+  "main_status": "Elementary paper corollary of inherited signed identities and a reciprocal-tail bound; not Lean verified",
+  "no_carry_dependency": "Not needed for the phase-assumed turnover theorem or finite phase extraction; needed only for optional implication fixed half charges -> fixed phases",
+  "original_Erdos_1052_solved": false,
+  "original_H2_solved": false,
+  "primary_originals": [
+    {
+      "bytes": 9136,
+      "file": "even_source_prior_signed_all_parity.md",
+      "git_blob": "35caa8713d1e1ad361ee3d129b6e93d2057c7317",
+      "sha256": "5d6886ba14a0ce7d4e82da87c31e9906dedf837534ff6decba185cea40cd8e17"
+    },
+    {
+      "bytes": 16196,
+      "file": "edit_rigidity_prior_opposed_frontier.md",
+      "git_blob": "d1af0006fec51dd70775788594a8772fff7e21ce",
+      "sha256": "73a220245024068317440fd5705ef524fbcfd1c28c6e5c38c0cd9bc123352b12"
+    }
+  ],
+  "remote_mutations_by_reviewer": false,
+  "replay_byte_identical": true,
+  "scope": "All positive exact E with signed a=4m+2,m>=6 and equal ordered normalized phases; migration decomposition additionally fixed e; no actual qualifying E pairs tested.",
+  "status": "PASS"
+}

@@ -1,0 +1,260 @@
+{
+  "corrections_incorporated": [
+    "Signed a=2mod4 nested/AI closures are earlier results, not residual open inclusion cases.",
+    "Turnover cutoff 2^t <= 32R2^m, including power-of-two equality.",
+    "Phase-assumed turnover does not require 8 not dividing e.",
+    "Without no-carry new-plus count gives (2a'+4)2^m; shared tail cutoff unaffected.",
+    "Same total X alone is not same ordered half phases.",
+    "Signed migration is not genuine uncoloured loss."
+  ],
+  "date_jst": "2026-12-07",
+  "exact_checks": {
+    "actual_H2_controls": 0,
+    "controls_are_not_universal_proof": true,
+    "fixed_e_unordered_pairs": 4,
+    "one_sided": {
+      "coloured_bounds": 36,
+      "exact_balances": 3,
+      "fixed_e_pairs": 5,
+      "fixed_e_shift_identities": 10,
+      "global_ratio_identities": 9,
+      "h2_witnesses": 0,
+      "one_sided_bounds": 9,
+      "ordered_pairs": 9
+    },
+    "qualifying_large_signed_E_pair_controls": 0,
+    "signed_scalar": {
+      "cutoff_equalities": 183,
+      "h2_witnesses": 0,
+      "migration_splits": 1230,
+      "polynomial_identities": 246,
+      "qualifying_actual_E_pairs": 0,
+      "ratio_pairs": 3936,
+      "tail_cutoffs": 16482,
+      "terminal_limits": 246
+    },
+    "signed_source": {
+      "H2_witnesses": 0,
+      "fixed_charged_label_component_controls": 2,
+      "genuine_E_pairs_in_large_signed_antichain_domain": 0,
+      "normalized_loss_lower_bound_controls": 257,
+      "ordinary_admissible_binary_source_controls": 4,
+      "signed_factor_and_coprimality_controls": 257,
+      "strict_square_root_envelope_controls": 256
+    },
+    "true_E_controls": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        18,
+        4
+      ]
+    ]
+  },
+  "files_except_this_manifest": [
+    {
+      "bytes": 19304,
+      "file": "README.md",
+      "git_blob": "1431eed6e6edab11b30a4a394854b715ac28d124",
+      "sha256": "58222718ea4de796c8d7d116e2b8e86db98b7e332f93157992cc1bda31178d75"
+    },
+    {
+      "bytes": 5146,
+      "file": "REVIEW.md",
+      "git_blob": "2858bb370a62b0e78c3271300ebd5c55b538cfb8",
+      "sha256": "006f94eb6577f563587639f330e57a42f93625b814f8c071c1119a96c471e001"
+    },
+    {
+      "bytes": 1386,
+      "file": "TARGET_H2.txt",
+      "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+      "sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f"
+    },
+    {
+      "bytes": 398,
+      "file": "continuation_audit_ci.json",
+      "git_blob": "127da0395d7606c4a1595531bd7a3096b38e5d0d",
+      "sha256": "0a36e8f80f80de4e2e04094a9cbef6570928f98493115bfe929db738773901d5"
+    },
+    {
+      "bytes": 13347,
+      "file": "continuation_audit_fixed_e.md",
+      "git_blob": "9237bb45c8cd6e8be4e5fa760c6398b29d8e9ad8",
+      "sha256": "f7ac42b12bdd08dbdf75b8b52778c2fedc328a8a528898ba39dd0223d2f2f1c3"
+    },
+    {
+      "bytes": 1164,
+      "file": "continuation_audit_fixed_e_check.json",
+      "git_blob": "7a116075e07ca1329a1823524ee90d4c375aba59",
+      "sha256": "5a3586715d8a3898c6a395bec36fcd3dee808099b561249279be09318586937b"
+    },
+    {
+      "bytes": 3399,
+      "file": "continuation_audit_fixed_e_check.py",
+      "git_blob": "d8cb931a0c33ffc9af38299181c036f8408ea1bb",
+      "sha256": "ae11c1db7757d6c8bbd23bcf5fcf8542dee82cc60e38a5b3fa3595220537e77d"
+    },
+    {
+      "bytes": 5209,
+      "file": "continuation_audit_manifest.json",
+      "git_blob": "47ad7befa14f242604b32f0ca8bdf6915abfc000",
+      "sha256": "12375e35136c6ee5686413b895da03ea1b9ed535a72a01f646a4524306513785"
+    },
+    {
+      "bytes": 9749,
+      "file": "continuation_audit_signed_review.md",
+      "git_blob": "e41fc632a8cd5b9334b7b21ca644c47b88aea43a",
+      "sha256": "a30c7bc05e836bca2490f6b080751238ea98c01f9f35fee1ece32404478e6ae9"
+    },
+    {
+      "bytes": 11822,
+      "file": "edit_rigidity_audit.md",
+      "git_blob": "2e446139fd615876d95de21f788103e418a2562f",
+      "sha256": "82ba05d3aa4bc31bb33eed90f88c4b95992049af775fff7cffb97f91c4b0926b"
+    },
+    {
+      "bytes": 881,
+      "file": "edit_rigidity_check.json",
+      "git_blob": "321523efbb301f7ee5b5e3568caad8b89ab9730a",
+      "sha256": "debdd4ebc80c284d1696c1881f01a3dcbaf5bcc26ccf5f26517897de4cc7babe"
+    },
+    {
+      "bytes": 4782,
+      "file": "edit_rigidity_check.py",
+      "git_blob": "1de941105a7cc695c82e1f52e939cbeacd0be16c",
+      "sha256": "c73898209ec6f506b4c5d7c6a39b241ea139941ab0f562c4429ca790e6442c2b"
+    },
+    {
+      "bytes": 639,
+      "file": "edit_rigidity_signed_check.json",
+      "git_blob": "ab01efa47101164bc497d0b2f75a83e1f3264389",
+      "sha256": "e47987cd29e3184edb5fe891a1658b782ddffe04df7640a9a02cab34bfea9978"
+    },
+    {
+      "bytes": 2544,
+      "file": "edit_rigidity_signed_check.py",
+      "git_blob": "8a6d85181973456df0ec92b3849f15f74bd50c69",
+      "sha256": "f585843737753e6a05eb14504ba6f8d9a0014d55809d38bcc7ed787cdd87e853"
+    },
+    {
+      "bytes": 2183,
+      "file": "edit_rigidity_signed_manifest.json",
+      "git_blob": "e40b346bb272158be50a526233b3b0e8f5f2e1d3",
+      "sha256": "eecc8860db7ca5b3803ccc63c3a9b10217c567a5d1c1fe052ec7ec69d1482f82"
+    },
+    {
+      "bytes": 9746,
+      "file": "edit_rigidity_signed_turnover.md",
+      "git_blob": "98f07f5e0d59479e2f022419788aaed4ae7dfe33",
+      "sha256": "aea15a614e906284a42d513172490a765f11cd61e7eae79296d247a630407c5a"
+    },
+    {
+      "bytes": 4102,
+      "file": "even_source_checks.json",
+      "git_blob": "a47c97af9ce369172908a476130a6b16ab24461f",
+      "sha256": "29ae0254ecc4ca03e42c2009bc04b3a12a4abe8b03c301025bcba43766e135c1"
+    },
+    {
+      "bytes": 4481,
+      "file": "even_source_checks.py",
+      "git_blob": "5f80dc717f4616171ac5b71febb37d1ddb29d07a",
+      "sha256": "3157e2cfd92f9c3384f0274811c3f8d7dcbae0ed894548b046eda8ffc43d4d52"
+    },
+    {
+      "bytes": 4136,
+      "file": "even_source_independent_review.md",
+      "git_blob": "cc29ee90cbc1a4848c122cd1f75986940493a5e5",
+      "sha256": "5067fe1e22f3d6fa9802504703978da400e5539c15634a607217768cb9612fa5"
+    },
+    {
+      "bytes": 13679,
+      "file": "even_source_signed_loss.md",
+      "git_blob": "cfbbe133c5d618de200a772b63786e4e63c2fa77",
+      "sha256": "fd4e969ee4846f57a1dee702d49cbcf9f88a1b4f861f506f08194db34f9fa145"
+    },
+    {
+      "bytes": 2301,
+      "file": "even_source_sources.json",
+      "git_blob": "d9a4a0b89db2f905d59c7d4c0a822d3305101c6c",
+      "sha256": "8f0a375b2e57aceaa231e84bb31068c022d624adaaa76a20fa2b2765ebb2ead1"
+    },
+    {
+      "bytes": 1061,
+      "file": "replay.json",
+      "git_blob": "013b14c250feefcbf0277271adb45e5e0a0bfd57",
+      "sha256": "a6109fdeb1f0a080300656e041abcb108d3b45b5353f2f7c14b32b44add03f7d"
+    },
+    {
+      "bytes": 6622,
+      "file": "source_checks.json",
+      "git_blob": "231bb4b8a207a4cfef8e06d5ebe6e639a6ceab69",
+      "sha256": "d2dbfb8236892321ff0aa20ecb70ff6ed55cb35f62b08ce34e75a11d4bf1cbfe"
+    }
+  ],
+  "independent_review_files": [
+    "even_source_independent_review.md",
+    "continuation_audit_signed_review.md",
+    "REVIEW.md"
+  ],
+  "main_status": "Paper deductions with explicitly inherited inputs; independently reviewed; not Lean formalized.",
+  "new_claims": [
+    "Exact all-E one-sided genuine-edit bound with log4.",
+    "Conditional narrow-source-band two-direction genuine witnesses from inherited phase rigidity.",
+    "Integrated signed true-root witness and uncoloured bounded-X sequence liminf at least one.",
+    "Elementary equal-ordered-phase signed turnover, explicit old-scale cutoff, migration-or-both-genuine alternative.",
+    "Inherited fixed-e defect integrated into exact same-base proportionality obstruction."
+  ],
+  "new_lean_execution": false,
+  "official_submission": false,
+  "original_Erdos_1052_solved": false,
+  "original_H2_solved": false,
+  "prepublication_ledger_observed": "8d1de17e30da9cc368431605e2a545db4a14216d",
+  "prepublication_main_observed": "2cdfbd55ebb701cfd6d0cf8711fb05cf71d5d381",
+  "prepublication_other_problem_update_preserved": true,
+  "prior_ci_readonly": {
+    "certifies_current_analytic_or_H2_proof": false,
+    "conclusion": "success",
+    "head": "22696925f5ea481adb167e605e5cd729ada8481c",
+    "run": 47716671746,
+    "status": "completed"
+  },
+  "replay": [
+    {
+      "isolated_stdlib_execution": true,
+      "output_sha256": "debdd4ebc80c284d1696c1881f01a3dcbaf5bcc26ccf5f26517897de4cc7babe",
+      "script": "edit_rigidity_check.py",
+      "stdout_matches_saved_bytes": true
+    },
+    {
+      "isolated_stdlib_execution": true,
+      "output_sha256": "e47987cd29e3184edb5fe891a1658b782ddffe04df7640a9a02cab34bfea9978",
+      "script": "edit_rigidity_signed_check.py",
+      "stdout_matches_saved_bytes": true
+    },
+    {
+      "isolated_stdlib_execution": true,
+      "output_sha256": "29ae0254ecc4ca03e42c2009bc04b3a12a4abe8b03c301025bcba43766e135c1",
+      "script": "even_source_checks.py",
+      "stdout_matches_saved_bytes": true
+    },
+    {
+      "isolated_stdlib_execution": true,
+      "output_sha256": "5a3586715d8a3898c6a395bec36fcd3dee808099b561249279be09318586937b",
+      "script": "continuation_audit_fixed_e_check.py",
+      "stdout_matches_saved_bytes": true
+    }
+  ],
+  "selected_originals_count": 14,
+  "selected_originals_full_text_hash_match": true,
+  "start_ledger": "8d1de17e30da9cc368431605e2a545db4a14216d",
+  "start_main": "e0edfa1db84596a13e94005f5c7f829e191d3baa",
+  "status": "PASS",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "target_declaration_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985"
+}

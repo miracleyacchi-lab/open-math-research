@@ -1,0 +1,31 @@
+{
+  "actual_H2_controls": 0,
+  "asymptotic_or_analytic_theorem_proved_by_testing": false,
+  "replays": [
+    {
+      "isolated_stdlib_execution": true,
+      "output_sha256": "debdd4ebc80c284d1696c1881f01a3dcbaf5bcc26ccf5f26517897de4cc7babe",
+      "script": "edit_rigidity_check.py",
+      "stdout_matches_saved_bytes": true
+    },
+    {
+      "isolated_stdlib_execution": true,
+      "output_sha256": "e47987cd29e3184edb5fe891a1658b782ddffe04df7640a9a02cab34bfea9978",
+      "script": "edit_rigidity_signed_check.py",
+      "stdout_matches_saved_bytes": true
+    },
+    {
+      "isolated_stdlib_execution": true,
+      "output_sha256": "29ae0254ecc4ca03e42c2009bc04b3a12a4abe8b03c301025bcba43766e135c1",
+      "script": "even_source_checks.py",
+      "stdout_matches_saved_bytes": true
+    },
+    {
+      "isolated_stdlib_execution": true,
+      "output_sha256": "5a3586715d8a3898c6a395bec36fcd3dee808099b561249279be09318586937b",
+      "script": "continuation_audit_fixed_e_check.py",
+      "stdout_matches_saved_bytes": true
+    }
+  ],
+  "status": "PASS"
+}
