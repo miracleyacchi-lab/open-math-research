@@ -1,0 +1,233 @@
+[
+  {
+    "family": "dynamic_quota",
+    "script": "family.py",
+    "args": [],
+    "status": 0,
+    "seconds": 0.115,
+    "sha256": "046c4754df8d70c7413b83f6694efe479123c75a345a75ea9149ab3bcc8d05a6",
+    "identical_to_original": true,
+    "tail": [
+      "FAMILY 101 81608 120801 3684611401 6120600 6130801",
+      "FAMILY 1001 8016008 12008001 36084061014001 6012006000 6013008001",
+      "FAMILY_SMALL_SCHEDULE_PASS 12"
+    ]
+  },
+  {
+    "family": "dynamic_quota",
+    "script": "near_cube.py",
+    "args": [],
+    "status": 0,
+    "seconds": 0.215,
+    "sha256": "42e7819c9394d6c37501bfd09136177d0a73c64d9bd9df3b9d2d05813e842025",
+    "identical_to_original": true,
+    "tail": [
+      "NEAR 8 50 51 867 q2,q3 4 3",
+      "NEAR 11 68 69 1587 q2,q3 10 1",
+      "NEAR 100 602 603 121203 q2,q3 96 3"
+    ]
+  },
+  {
+    "family": "dynamic_quota",
+    "script": "mixed.py",
+    "args": [],
+    "status": 0,
+    "seconds": 2.822,
+    "sha256": "146bd90762d5a04887750061ff144009d51707d864a3a485207c2d9ea18887d4",
+    "identical_to_original": true,
+    "tail": [
+      "EXHAUSTIVE_SMALL_COIN_PASS 1500",
+      "PERFECT_MIXED {'perfect': 1338, 'eligible': 1065, 'prior_dynamic': 965, 'mixed': 534, 'extra': 19}",
+      "EXTRA_EXAMPLES [(12, 45, (0, 7, 2)), (30, 280, (0, 65, 1)), (32, 33, (0, 4, 1)), (44, 77, (0, 12, 2)), (50, 51, (0, 4, 3)), (56, 57, (0, 8, 1)), (66, 352, (0, 79, 1)), (68, 69, (0, 10, 1)), (74, 75, (0, 8, 3)), (86, 87, (0, 10, 3)), (90, 1045, (0, 249, 1)), (92, 93, (0, 14, 1)), (104, 105, (0, 16, 1)), (110, 111, (0, 14, 3)), (122, 123, (0, 16, 3)), (128, 129, (0, 20, 1)), (140, 141, (0, 22, 1)), (146, 147, (0, 20, 3)), (158, 159, (0, 22, 3))]"
+    ]
+  },
+  {
+    "family": "dynamic_quota",
+    "script": "check.py",
+    "args": [],
+    "status": 0,
+    "seconds": 7.539,
+    "sha256": "8d2a2e948094d297acdb36f8210e060e9ab9444652b8b8e62c48f221a10ca7a7",
+    "identical_to_original": true,
+    "tail": [
+      "LIMIT 1013 26 27 bound 12 observed 12 head 1728 final 1860 retries 0",
+      "ACTUAL_POWER 1013 26 27 eps 345 bound 12 G 27 observed 0 head 324 need 468 retries 1 trial 0",
+      "ALL_DYNAMIC_QUOTA_RANK_CHECKS_PASS"
+    ]
+  },
+  {
+    "family": "priority_lane",
+    "script": "lanes.py",
+    "args": [
+      "40"
+    ],
+    "status": 0,
+    "seconds": 2.873,
+    "sha256": "f54331abfa40d2f6f251e33634652690e0b1189dfb45244369ab1327cf7eef70",
+    "identical_to_original": true,
+    "tail": [
+      "{'total': 43252, 'old': 8120, 'new': 6850, 'union': 10509, 'extra': 2389, 'extra_k_gt_h': 0}",
+      "examples [(10, 30, 4, 3, 26, 0, 13, 8, 13), (12, 13, 4, 3, 9, 1, 4, 2, 3), (12, 14, 4, 2, 10, 1, 4, 2, 5), (12, 16, 4, 2, 12, 1, 2, 2, 6), (12, 47, 5, 3, 42, 0, 22, 12, 21), (12, 49, 5, 3, 44, 0, 22, 12, 22), (12, 50, 5, 3, 45, 0, 22, 12, 21), (12, 51, 5, 3, 46, 0, 22, 12, 23), (12, 52, 5, 3, 47, 0, 22, 12, 22), (14, 19, 5, 4, 14, 1, 7, 4, 7), (14, 24, 5, 2, 19, 1, 4, 2, 8), (14, 25, 5, 2, 20, 1, 3, 2, 10), (14, 66, 6, 4, 60, 0, 32, 16, 30), (14, 68, 6, 4, 62, 0, 32, 16, 31), (14, 69, 6, 4, 63, 0, 32, 16, 30), (14, 70, 6, 4, 64, 0, 32, 16, 32), (14, 71, 6, 4, 65, 0, 32, 16, 31), (14, 72, 6, 4, 66, 0, 32, 16, 33), (14, 73, 6, 4, 67, 0, 32, 16, 32), (16, 26, 6, 4, 20, 1, 12, 6, 10), (16, 27, 6, 4, 21, 1, 11, 6, 9), (16, 28, 6, 4, 22, 1, 10, 6, 11), (16, 31, 6, 3, 25, 1, 8, 4, 11), (16, 89, 7, 5, 82, 0, 44, 22, 41), (16, 95, 7, 4, 88, 0, 45, 24, 44)]",
+      "linear [(1.0, 18, 18, 6, 5, 12, 2, 7, 4, 6), (1.0, 24, 24, 8, 6, 16, 3, 10, 6, 8), (1.0, 36, 36, 12, 9, 24, 5, 15, 8, 12), (1.0441176470588236, 68, 71, 23, 17, 48, 10, 32, 16, 24), (1.0535714285714286, 56, 59, 19, 14, 40, 8, 27, 14, 20), (1.06, 50, 53, 17, 13, 36, 7, 24, 12, 18), (1.0681818181818181, 44, 47, 15, 11, 32, 6, 22, 12, 16), (1.0731707317073171, 82, 88, 28, 21, 60, 12, 43, 22, 30), (1.0789473684210527, 38, 41, 13, 10, 28, 5, 19, 10, 14), (1.0789473684210527, 76, 82, 26, 20, 56, 11, 40, 20, 28), (1.0833333333333333, 12, 13, 4, 3, 9, 1, 4, 2, 3), (1.0833333333333333, 24, 26, 8, 4, 18, 3, 6, 4, 9), (1.1142857142857143, 70, 78, 24, 12, 54, 10, 24, 12, 27), (1.125, 24, 27, 8, 3, 19, 3, 4, 2, 8), (1.15625, 32, 37, 11, 6, 26, 4, 11, 6, 13)]"
+    ]
+  },
+  {
+    "family": "priority_lane",
+    "script": "check_lane.py",
+    "args": [],
+    "status": 0,
+    "seconds": 3.575,
+    "sha256": "59bacb025c988a9a72d915fb831194bdfe7aafc1819281e412f99b058e6c641d",
+    "identical_to_original": true,
+    "tail": [
+      "LANE_LIMIT 1013 a,m 24 24 h,k 8 6 blocks 8 max_simultaneous 6 head 1320 final 1392 need 1392 retries 0 trial 0",
+      "LANE_ACTUAL 1013 a,m 24 24 head 192 final 240 need 240 retries 0 trial 0",
+      "ALL_LANE_CHECKS_PASS"
+    ]
+  },
+  {
+    "family": "priority_lane",
+    "script": "family_arithmetic.py",
+    "args": [],
+    "status": 0,
+    "seconds": 0.033,
+    "sha256": "5ec9403d14e0ece56aac2666e16b0c470f2341df6146c0011385940dcda84406",
+    "identical_to_original": true,
+    "tail": [
+      "t 10 a,m,r 88 141 4755 h,k,W,e 33 3 108 10 lanes capacity 54",
+      "t 100 a,m,r 808 1221 370875 h,k,W,e 303 3 918 100 lanes capacity 459",
+      "t 1000 a,m,r 8008 12021 36108075 h,k,W,e 3003 3 9018 1000 lanes capacity 4509"
+    ]
+  },
+  {
+    "family": "reduced_core",
+    "script": "scan.py",
+    "args": [
+      "80"
+    ],
+    "status": 0,
+    "seconds": 2.521,
+    "sha256": "4146afed4763138d936ca09485de07c237b6c783c9c01b15eee869e6df157b2a",
+    "identical_to_original": true,
+    "tail": [
+      "d4..80 below prior sufficient continuous tail {'all': 344112, 'full': 41521, 'pure': 5475, 'nonpure': 36046, 'highK': 41521, 'nonpure_highK': 36046}",
+      "first nonpure examples beyond K_old>d [(16, 38, 6, 1, 2, 1, 9), (16, 39, 6, 1, 2, 1, 9), (16, 40, 6, 1, 2, 1, 9), (18, 43, 7, 3, 2, 1, 12), (18, 44, 7, 3, 2, 1, 12), (18, 46, 7, 2, 2, 1, 11), (18, 47, 7, 2, 2, 1, 11), (18, 48, 7, 2, 2, 1, 11), (18, 49, 7, 2, 2, 1, 11), (18, 51, 7, 1, 2, 1, 10), (18, 52, 7, 1, 2, 1, 10), (18, 53, 7, 1, 2, 1, 10), (18, 54, 7, 1, 2, 1, 10), (20, 57, 8, 3, 2, 1, 13)]",
+      "1000 infinite-family arithmetic checks PASS"
+    ]
+  },
+  {
+    "family": "dynamic_quota",
+    "script": "near_small.py",
+    "args": [],
+    "status": 0,
+    "seconds": 15.807,
+    "sha256": "2adfbf7a9d0837a902ed350563fe83c3077d3dab3c4838c2c7afe990e2a35d80",
+    "identical_to_original": true,
+    "tail": [
+      "NEAR_SMALL 1013 t 4 a,m,r 26 27 243 matrix (468, 468) rank 468 retry 0 trial 0",
+      "NEAR_SMALL 1013 t 6 a,m,r 38 39 507 matrix (988, 988) rank 988 retry 0 trial 0",
+      "ALL_NEAR_SMALL_PASS"
+    ]
+  },
+  {
+    "family": "dynamic_quota",
+    "script": "scan_new.py",
+    "args": [
+      "40"
+    ],
+    "status": 0,
+    "seconds": 19.076,
+    "sha256": "fb2b6696db2ce0c368ca7eeca4944cda166355620899da8f7ce0bc2832140310",
+    "identical_to_original": true,
+    "tail": [
+      "EXAMPLES [(10, 16, 0, 16, 2, 4), (10, 18, 0, 2, 2, 4), (10, 19, 0, 1, 2, 4), (10, 20, 0, 4, 2, 4), (10, 21, 0, 1, 2, 4), (10, 22, 0, 2, 2, 4), (10, 28, 0, 1, 2, 3), (10, 31, 0, 2, 2, 3), (12, 15, 0, 4, 2, 2), (12, 25, 0, 25, 2, 5), (12, 27, 0, 1, 2, 5), (12, 28, 0, 1, 2, 5), (12, 29, 0, 1, 2, 5), (12, 30, 0, 5, 2, 5), (12, 31, 0, 1, 2, 5), (12, 32, 0, 1, 2, 5), (12, 35, 0, 4, 3, 4), (12, 37, 0, 4, 2, 4), (12, 38, 0, 2, 3, 4), (12, 39, 0, 52, 2, 4), (12, 40, 0, 2, 2, 4), (12, 41, 0, 4, 2, 4), (12, 42, 0, 2, 2, 4), (12, 43, 0, 4, 2, 4), (12, 44, 0, 2, 2, 4), (14, 21, 0, 1, 2, 3), (14, 23, 0, 2, 3, 2), (14, 36, 0, 36, 3, 6), (14, 38, 0, 2, 2, 6), (14, 39, 0, 3, 3, 6), (14, 40, 0, 4, 2, 6), (14, 41, 0, 1, 2, 6), (14, 42, 0, 6, 2, 6), (14, 43, 0, 1, 2, 6), (14, 44, 0, 4, 2, 6), (14, 46, 0, 1, 2, 5), (14, 48, 0, 1, 2, 5), (14, 49, 0, 2, 2, 5), (14, 50, 0, 1, 2, 5), (14, 51, 0, 2, 2, 5)]",
+      "PERFECT [(10, 16, 0, 16, 2, 4), (12, 25, 0, 25, 2, 5), (14, 36, 0, 36, 3, 6), (16, 21, 36, 42, 2, 6), (16, 49, 0, 49, 3, 7), (16, 91, 8, 52, 2, 4), (18, 40, 18, 60, 3, 3), (18, 64, 0, 64, 2, 8), (18, 88, 12, 66, 2, 6), (20, 36, 0, 36, 2, 8), (20, 81, 0, 81, 2, 9), (20, 126, 36, 84, 3, 6), (22, 45, 0, 45, 2, 9), (22, 100, 0, 100, 3, 10), (24, 33, 0, 33, 2, 9), (24, 55, 60, 110, 3, 10), (24, 121, 44, 121, 2, 11), (24, 231, 12, 42, 2, 6), (26, 27, 12, 27, 3, 9), (26, 40, 0, 40, 3, 10), (26, 92, 40, 46, 3, 5), (26, 105, 12, 35, 2, 3), (26, 144, 0, 144, 2, 12), (26, 196, 6, 49, 2, 9), (26, 222, 24, 74, 3, 8), (28, 78, 0, 156, 3, 12), (28, 169, 0, 169, 2, 13), (28, 325, 0, 175, 3, 7), (30, 56, 0, 168, 2, 12), (30, 70, 30, 35, 2, 5), (30, 91, 0, 91, 3, 13), (30, 126, 60, 63, 2, 6), (30, 196, 56, 196, 2, 14), (32, 35, 16, 56, 2, 8), (32, 45, 72, 180, 3, 12), (32, 57, 28, 38, 3, 2), (32, 65, 0, 65, 2, 13), (32, 75, 32, 200, 2, 8), (32, 85, 24, 68, 2, 4), (32, 105, 84, 210, 2, 14)]",
+      "LARGEST_EXTRA_POSITIVE_CAP {'d': 35, 'm': 175, 'r': 5250, 'B': 2, 'cap': 300, 'G': 1050, 'T': [29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 36, 36, 36, 36, 36, 0], 'Z': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], 'h': 30, 'k': 30, 'W': 145, 'e': 5, 'A': 145, 'perfect': True}"
+    ]
+  },
+  {
+    "family": "reduced_core",
+    "script": "routing.py",
+    "args": [
+      "60"
+    ],
+    "status": 0,
+    "seconds": 6.935,
+    "sha256": "19d672e3996b6ec28b5e5bd8c6371a0eeabd1a6c7fca249571847b6e2aa1f05f",
+    "identical_to_original": true,
+    "tail": [
+      "d4..60 {'total': 145482, 'previous_new': 18107, 'routing': 24376, 'union': 27210, 'extra': 9103}",
+      "first additional [(16, 32, (6, 3, 26, 1, 7, 4, 2, 0)), (16, 34, (6, 2, 28, 1, 6, 4, 2, 0)), (16, 35, (6, 2, 29, 1, 6, 4, 2, 1)), (16, 36, (6, 2, 30, 1, 6, 4, 2, 2)), (16, 37, (6, 1, 31, 1, 4, 4, 2, 1)), (20, 60, (8, 2, 52, 1, 6, 6, 2, 0)), (20, 61, (8, 2, 53, 1, 6, 6, 2, 1)), (20, 65, (8, 1, 57, 1, 4, 6, 2, 1)), (20, 66, (8, 1, 58, 1, 4, 6, 2, 2)), (22, 67, (9, 4, 58, 1, 10, 6, 4, 0)), (22, 68, (9, 4, 59, 1, 10, 6, 4, 1)), (22, 69, (9, 3, 60, 1, 8, 6, 4, 0)), (22, 70, (9, 3, 61, 1, 8, 6, 4, 1)), (22, 71, (9, 3, 62, 1, 8, 6, 4, 2)), (22, 72, (9, 3, 63, 1, 8, 6, 4, 3)), (22, 73, (9, 3, 64, 1, 8, 6, 2, 10))]",
+      "lowest width ratio m/a among extra []"
+    ]
+  },
+  {
+    "family": "short_heads",
+    "script": "complete_arithmetic.py",
+    "args": [],
+    "status": 0,
+    "seconds": 0.215,
+    "sha256": "da8c36291c8953dcc0d3b11d8c0705e5c7504dc2502df9fc06bc58c2e16e3e55",
+    "identical_to_original": true,
+    "tail": [
+      "a 200 previous 20320 complete new tail 19699",
+      "a 1000 previous 501520 complete new tail 498499",
+      "ALL_COMPLETE_ARITHMETIC_PASS"
+    ]
+  },
+  {
+    "family": "reduced_core",
+    "script": "verify_route.py",
+    "args": [],
+    "status": 0,
+    "seconds": 5.486,
+    "sha256": "408bf67f1c5075c3410f59f1ebf27a3d5fc524fa1c1987da3ab3ae5a485c6b53",
+    "identical_to_original": true,
+    "tail": [
+      "ROUTE_ACTUAL 1013 a,m,r 20 60 522 h,K 8 2 pure_remaining 200 head_rank 200 all_rank 200 core_gain 0 retries 0 trial 0",
+      "ROUTE_ACTUAL 1013 a,m,r 22 73 707 h,K 9 3 pure_remaining 308 head_rank 308 all_rank 308 core_gain 0 retries 1 trial 0",
+      "ALL_ROUTING_ACTUAL_PASS"
+    ]
+  },
+  {
+    "family": "reduced_core",
+    "script": "verify.py",
+    "args": [],
+    "status": 0,
+    "seconds": 11.097,
+    "sha256": "e1dc53a8a38583615101d619c8bba0779d5c1970252b2c5e30bfb083d5bdb4b5",
+    "identical_to_original": true,
+    "tail": [
+      "ACTUAL 1013 a,m,r 20 57 493 h,K,e 8 3 1 pure_remaining 240 head_rows 294 rank 240 retries 0 trial 0",
+      "ACTUAL 1013 a,m,r 30 82 1051 h,K,e 12 1 2 pure_remaining 90 head_rows 140 rank 90 retries 1 trial 0",
+      "ALL_REDUCED_CORE_PASS"
+    ]
+  },
+  {
+    "family": "short_heads",
+    "script": "overlap.py",
+    "args": [],
+    "status": 0,
+    "seconds": 12.301,
+    "sha256": "441590a6454cf434b7bc3c57f0064bbd103c525ab1dc5e8bd66684b07504a577",
+    "identical_to_original": true,
+    "tail": [
+      "LOCAL_PAIR_PASS 1009 checks 316 overlap_checks 168 retries 4",
+      "LOCAL_PAIR_PASS 1013 checks 316 overlap_checks 168 retries 7"
+    ]
+  },
+  {
+    "family": "short_heads",
+    "script": "verify.py",
+    "args": [],
+    "status": 0,
+    "seconds": 15.909,
+    "sha256": "643f8567cb78c02b7e98f987fc9368b441ee4c5d7f06bf3c0357f546c872bef4",
+    "identical_to_original": true,
+    "tail": [
+      "ACTUAL_GENERAL_HEADS 1013 a,m,K 14 74 4 blocks [4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5] shape (584, 448) rank 448 retry 0 trial 0",
+      "ACTUAL_GENERAL_HEADS 1013 a,m,K 16 103 4 blocks [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6] shape (816, 720) rank 720 retry 0 trial 0",
+      "ALL_GENERAL_HEAD_CHECKS_PASS"
+    ]
+  }
+]

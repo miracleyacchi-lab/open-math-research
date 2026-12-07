@@ -1,0 +1,26 @@
+[
+  {
+    "name": "negative_single_point_1009",
+    "expected_rank": 24,
+    "expected_exit_code": 2,
+    "actual_exit_code": 2,
+    "stdout": "LITERAL_JACOBIAN p=1009 a=8 m=9 r=1 rows=648 columns=26 rank=24 corank=624\n",
+    "factor_sha256": "43f2581c5db18ef943293b389f5f43b423f9222b87ad1235e91d3e9e5c28dddc"
+  },
+  {
+    "name": "negative_strassen_3_3_3_r4_1009",
+    "expected_rank": 26,
+    "expected_exit_code": 2,
+    "actual_exit_code": 2,
+    "stdout": "LITERAL_JACOBIAN p=1009 a=3 m=3 r=4 rows=27 columns=36 rank=26 corank=1\n",
+    "factor_sha256": "88b884499ccf2142585d2e3db69f779f620dd8b22fa6318a978d1f080c421135"
+  },
+  {
+    "name": "negative_strassen_3_3_3_r4_1013",
+    "expected_rank": 26,
+    "expected_exit_code": 2,
+    "actual_exit_code": 2,
+    "stdout": "LITERAL_JACOBIAN p=1013 a=3 m=3 r=4 rows=27 columns=36 rank=26 corank=1\n",
+    "factor_sha256": "fc043270ccb221892f70da96effbfa30a6fcf860a8ddab0a3c833160981c1acf"
+  }
+]
