@@ -1,0 +1,48 @@
+{
+  "status": "paper-level partial; no H2 witness",
+  "primary": {
+    "limit": 100000,
+    "genuine_trees": 1697,
+    "charged_trees": 1445,
+    "disjoint_forests": 1600,
+    "F_gt_5_3": 954,
+    "invisible_occurrences": 0,
+    "split_tests": 1600,
+    "known_E_outside_H2": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        18,
+        4
+      ]
+    ],
+    "script_sha256": "3cef521f119487dc5afa8ea3335f9f93766258d0f02f93f8d585a20a835988dd",
+    "output_sha256": "2f9baae0a54bb692173264802ca7027c5508bbf4abf3a996c22b17af91afbb2a"
+  },
+  "independent": {
+    "limit": 20000,
+    "genuine_trees": 606,
+    "charged_trees": 477,
+    "disjoint_forests": 600,
+    "vertex_occurrences": 5837,
+    "F_gt_5_3": 386,
+    "script_sha256": "45eeeed2a27024e975a6ab467b451447c8a9babf57b136dd88f31c4376de956a",
+    "output_sha256": "c13b06db3c9d6a3e69033a377541976753c8954c69fa9ab4d488198d38644e1b"
+  },
+  "replays_byte_identical": true,
+  "initial_error_corrected": "cross-charge assertion used Z field instead of W; corrected then all checks repeated",
+  "finite_absence_of_invisible_roots_not_a_proof": true,
+  "local_lean_available": false,
+  "full_proof_sha256": "24aae75edb71cbf54e094636801609c56097156db25e7ac4d2df0bd0001ab787",
+  "lean_candidate_sha256": "141ac3259cd0574fd24477b72bab48a30708b69c894cf2547b1d488f4b00de0a",
+  "previous_CI_failure_run": 47772547616,
+  "previous_fix_commit": "0de634d670e98b2083bb40d96b73bb6b9a89373d",
+  "fix_run_status": "47774772812 cancelled",
+  "new_import_commit": "f1047c8c9bf26c8fb110b9b629af948055641427"
+}
