@@ -1,0 +1,49 @@
+{
+  "date_jst": "2026-12-08",
+  "original_parent": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2",
+  "original_parent_status": "OPEN",
+  "formal_lean_verified": false,
+  "global_priority_claim": false,
+  "exhaustive_bibliography_claim": false,
+  "main_coverage": "Every odd a>=17 and every integer m>=M(a)=max(M1,M3), with exact definitions in PROOF.md; both width parities directly.",
+  "threshold_asymptotic": "a^2 + sqrt(7/2)*a^(3/2) + O(a)",
+  "simple_sufficient_bound": "Odd a>=101, m>=a^2+4*a*ceil(sqrt(a))+4*a",
+  "original_factors": "Coordinates in Fin(2*a*m^2+1), fixed before arbitrary complex target T.",
+  "actual_map": "Original three-arm tangent map; nonzero original N-by-N minor of degree at most2N.",
+  "preserved_prior_commit": "b3e16e2267d4205db27158a543ea76903ed18e50",
+  "start_head": "74cb66dccec67b01e666f8660562bac6dd19871e",
+  "start_friedland_ledger_blob": "87a1823d64f6c74314663184a099580430c96f1a",
+  "reviewed_proof_sha256": "8225bc8e69b0a6a5b2ed86fd9c7f2c37a740afbbfe8e4a880d4b88c16e6d79af",
+  "independent_reviews": [
+    "core/FINAL_COMBINED_REVIEW.md",
+    "arithmetic/FINAL_ARITHMETIC_AND_SCOPE_AUDIT.md",
+    "interpolation/FINAL_INDEPENDENT_REVIEW.md"
+  ],
+  "finite_controls": {
+    "literal_original_equation_systems": 16,
+    "prime": 1000003,
+    "exact_arithmetic_dimensions": 17,
+    "parity_caps": 34,
+    "optional_bridge_endpoints": 51,
+    "obstruction_endpoint_dimensions": 12,
+    "all_h_core_formula_controls": 48
+  },
+  "established_obstruction": "Every odd a>=7,a<=m<=a^2: equal-codimension-critical-surplus reserve family fails for every eligible h; this is not a tensor defect.",
+  "unresolved": [
+    "Complete original square parent",
+    "All relevant widths below the combined previous and current sufficient ranges",
+    "Full fork-ideal actual detectors",
+    "Joint overflow minors and changed even-tail homogeneous detector",
+    "Geometric Lean formalization"
+  ],
+  "concurrent_review": {
+    "head": "64aad3766b9d516407044e3d924dc425c542e3f6",
+    "ledger_blob": "a26a3ee869c44830d1456dbde0c7018de095c996",
+    "proof_blob": "53b5a97163a1f77618ade46c03796e984fc855a2",
+    "audit_blob": "2ba8c77b0bdaf77489b655ba0aabf6e0628a23bd",
+    "main_theorem_dependency": false,
+    "reported_certificate_count": 129,
+    "certificates_rerun_here": false,
+    "whole_near_balanced_strip_solved": false
+  }
+}
