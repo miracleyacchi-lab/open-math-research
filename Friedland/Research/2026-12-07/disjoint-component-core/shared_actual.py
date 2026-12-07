@@ -137,7 +137,6 @@ def evaluate(s,p,trial):
         path.write_text(f'{2*s} {m} {r} {p}\n'+''.join(' '.join(map(str,np.concatenate(f)))+'\n' for f in factors))
     return
 
-
 if __name__=='__main__':
     import sys
     for p in (1009,1013):
