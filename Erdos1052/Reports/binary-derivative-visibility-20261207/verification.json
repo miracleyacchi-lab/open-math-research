@@ -1,0 +1,56 @@
+{
+  "status": "exact finite controls passed; H2 open; no local Lean",
+  "caps": {
+    "all": "2345966530956074222231295081936713791300488538962882467/432651528358792907181091782770583445429328207366062080",
+    "no3": "45984045051558486926365833119783152897585397778070344821/25180318950481747197939541757247956523986901668704813056",
+    "no3no7": "22284921333458018975363911465902723227950666795759932533/25180318950481747197939541757247956523986901668704813056",
+    "tail": "12311/1048576"
+  },
+  "primary": {
+    "leaves": 25,
+    "trees": 1697,
+    "no3": 449,
+    "no3no7": 218,
+    "paths": 8061,
+    "anchor_checks": 1697,
+    "invisible_roots": 0,
+    "source_divisor_checks": 9,
+    "synthetic_cancellation_checks": 1080,
+    "full_controls": [
+      {
+        "a": 2,
+        "e": 1,
+        "Z": "2/3"
+      },
+      {
+        "a": 6,
+        "e": 1,
+        "Z": "56/39"
+      },
+      {
+        "a": 18,
+        "e": 4,
+        "Z": "36224790/16410277"
+      }
+    ]
+  },
+  "independent": {
+    "leaves": 25,
+    "trees": 606,
+    "no3": 190,
+    "no3no7": 99,
+    "paths": 2479,
+    "local_source_controls": 371,
+    "threshold_hits": 19,
+    "invisible_roots": 0
+  },
+  "replays": "both twice byte identical, caps and leaf lists exact match",
+  "local_sha256": {
+    "PROOF.md": "927271d5d1142390cec75b71c1662389d719eed187cd69d38afbfa50b611bdb1",
+    "audit.py": "8ddb706454b72ef9fbaa9288ff2a4047abd68cdfc359178fbd0a77ff5366a2e8",
+    "audit.json": "f41a1ef70d6222c1ddcd6b565f4c387aea58db307f4f715605ec571c52c70847",
+    "independent.py": "3db5db0ac2d1f99eae169927c941017d12a5607ab14f1afdb5cbd1d996b3a3c4",
+    "independent.json": "d9611332740ba4f06ec0c015c239e24ef921792eb9f03f8da4643bc20d3336f0",
+    "BinaryDerivativeVisibilityArithmetic.lean": "0ba9474f2f0a22c45c9ac59c0a5344ccda85911214c94601eab188b770906e4d"
+  }
+}
