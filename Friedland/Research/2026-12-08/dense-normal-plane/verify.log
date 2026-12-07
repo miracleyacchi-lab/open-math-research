@@ -1,0 +1,18 @@
+chart cases 24 literal new-only cases [(4, 5, 2, 2, 'sum'), (5, 9, 4, 2, 'intersect'), (6, 7, 2, 2, 'sum'), (6, 6, 3, 2, 'sum'), (6, 11, 4, 2, 'intersect'), (6, 10, 5, 2, 'intersect'), (7, 11, 6, 2, 'intersect')]
+PASS chart field 1009 24
+PASS literal 1009 4 5 2 2 sum D 40 prefix 10 direct True
+PASS literal 1009 5 9 4 2 intersect D 148 prefix 30 direct False
+PASS literal 1009 6 7 2 2 sum D 84 prefix 14 direct False
+PASS literal 1009 6 6 3 2 sum D 95 prefix 16 direct False
+PASS literal 1009 6 11 4 2 intersect D 226 prefix 38 direct False
+PASS literal 1009 6 10 5 2 intersect D 243 prefix 41 direct False
+PASS literal 1009 7 11 6 2 intersect D 374 prefix 54 direct False
+PASS chart field 1013 24
+PASS literal 1013 4 5 2 2 sum D 40 prefix 10 direct True
+PASS literal 1013 5 9 4 2 intersect D 148 prefix 30 direct False
+PASS literal 1013 6 7 2 2 sum D 84 prefix 14 direct False
+PASS literal 1013 6 6 3 2 sum D 95 prefix 16 direct False
+PASS literal 1013 6 11 4 2 intersect D 226 prefix 38 direct False
+PASS literal 1013 6 10 5 2 intersect D 243 prefix 41 direct False
+PASS literal 1013 7 11 6 2 intersect D 374 prefix 54 direct False
+PASS totals 48 chart derivatives 406 literal prefix checks 4 direct Jacobian ranks 0 retries
