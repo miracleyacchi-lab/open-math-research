@@ -202,3 +202,4 @@ import ResearchVerification.Friedland.ForestOverlapArithmetic
 import ResearchVerification.Erdos1052.SignedEditRectangleArithmetic
 import ResearchVerification.Friedland.MultiPrimaryElimination
 import ResearchVerification.Erdos1052.BoundaryTwoEditsArithmetic
+import ResearchVerification.Friedland.EvenSquareMixedTailArithmetic
