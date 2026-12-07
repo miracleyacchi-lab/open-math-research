@@ -243,3 +243,4 @@ import ResearchVerification.Erdos1052.SignedPathRankArithmetic
 import ResearchVerification.Friedland.QuadrupleSatelliteBudget
 import ResearchVerification.Erdos1052.CompleteBlockDefectArithmetic
 import ResearchVerification.Erdos1052.FiniteRankDefectArithmetic
+import ResearchVerification.Friedland.BalancedSatelliteArithmetic
