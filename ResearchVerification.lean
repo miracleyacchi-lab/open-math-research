@@ -226,3 +226,4 @@ import ResearchVerification.Erdos1052.AnchorSplitArithmetic
 import ResearchVerification.Friedland.AsymmetricCoreFiniteReduction
 import ResearchVerification.Erdos1052.GlobalAnchorVisibilityArithmetic
 import ResearchVerification.Friedland.FullComponentBudget
+import ResearchVerification.Friedland.MultiTripleBudget
