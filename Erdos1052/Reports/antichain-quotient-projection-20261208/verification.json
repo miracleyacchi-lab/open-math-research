@@ -1,0 +1,47 @@
+{
+  "status": "M/C/P/O; H2 open; auxiliary Lean uncompiled at time of commit",
+  "primary": {
+    "admissible_sources": 17,
+    "antichains": 119,
+    "bounds": 119,
+    "degenerate_full": 0,
+    "degenerate_quotient": 4,
+    "exact_linear_cancels": 499,
+    "inputs": 70,
+    "internal_antichains": 79,
+    "known_E": 3,
+    "nondegenerate": 115,
+    "positive_sum_tests": 20000,
+    "positive_sum_triggers": 6924,
+    "projections": 284,
+    "quadratic_checks": 499
+  },
+  "independent": {
+    "adversarial_profiles": 54,
+    "coefficients": 131108,
+    "first_cluster_checks": 54,
+    "large_minimum_checks": 37,
+    "linear_coefficients": 3024,
+    "pair_inequalities": 9520,
+    "positive_gap_exhaustive": 45240,
+    "projection_checks": 3524,
+    "second_projection_checks": 54,
+    "unit_skeletons": 500
+  },
+  "repeat": "Each script run twice; cmp identical; Python 3.13.5; primary SymPy 1.14.0; independent standard library. Synthetic skeletons and cancellation controls not asserted prime forests. No actual H2 witnesses.",
+  "localSHA256": {
+    "PROOF.md": "22766f5b6976f1bdc31e9713d208e6a1e4d8d173e3e7fefa1ed24220b5f8b234",
+    "audit.py": "6573147e0f0882155e2139eb53954aea5bbcf97a883c7559ff4ac97402551b65",
+    "independent.py": "f29521c78fcda7d8cde2a29991bb18e6763ae5d6862c00782a78e6355184040d",
+    "audit.json": "8acb24bf2a5302d4e2f548a579cffed9810e6270fe33e8112079aae33d151077",
+    "independent.json": "1859b5922bfa2f521d7317e2042f28852c35388cc93d6d2cd518c759ba3620e3",
+    "AntichainQuotientArithmetic.lean": "e73f9c3f3f9649855b28b58fbbdce3e7b9f3470de163b23d4298c0a7815d4a3b"
+  },
+  "localLeanExit": 127,
+  "localLakeExit": 127,
+  "previousCI": {
+    "run": 47853891367,
+    "conclusion": "success",
+    "scope": "previous arithmetic module only"
+  }
+}

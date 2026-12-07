@@ -235,3 +235,4 @@ import ResearchVerification.Erdos1052.UnitRowCutArithmetic
 import ResearchVerification.Friedland.TripleTileBudget
 import ResearchVerification.Erdos1052.ModularSegmentArithmetic
 import ResearchVerification.Friedland.SquareOvermarkTileBudget
+import ResearchVerification.Erdos1052.AntichainQuotientArithmetic
