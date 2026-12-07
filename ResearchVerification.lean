@@ -222,3 +222,4 @@ import ResearchVerification.Erdos1052.AnchorVisibilityBudgetArithmetic
 import ResearchVerification.Erdos1052.AnchorAxisArithmetic
 import ResearchVerification.Friedland.DisjointComponentArithmetic
 import ResearchVerification.Erdos1052.AnchorDivisorRigidityArithmetic
+import ResearchVerification.Erdos1052.AnchorSplitArithmetic
