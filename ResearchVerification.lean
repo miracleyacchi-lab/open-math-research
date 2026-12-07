@@ -206,3 +206,4 @@ import ResearchVerification.Friedland.EvenSquareMixedTailArithmetic
 import ResearchVerification.Friedland.PairedPoleArithmetic
 import ResearchVerification.Erdos1052.StarExtensionArithmetic
 import ResearchVerification.Friedland.RectanglePoleCycle
+import ResearchVerification.Friedland.DistributedCoreBudget
