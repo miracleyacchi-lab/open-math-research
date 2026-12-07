@@ -1,0 +1,31 @@
+{
+  "status": "paper proof, no H2 solution, elementary Lean candidate unverified at publication",
+  "primary": {
+    "forests": 1445,
+    "genuine_local_trees": 133,
+    "known_E_outside_H2": 3,
+    "nested_cut_checks": 14152,
+    "path_denominator": 7435,
+    "pole_nonzero": 45944,
+    "signed_sums": 45990,
+    "synthetic_nonzero_gaps": 72468,
+    "valuation_parity": 45990
+  },
+  "independent": {
+    "even_minimum_checks": 472,
+    "prime_pole_checks": 60139,
+    "prime_pole_profiles": 12000,
+    "rational_gap_profiles": 11999,
+    "signed_parity_profiles": 12000
+  },
+  "replay": "both local scripts run twice, byte identical; independent arithmetic test not an independent full infinite-proof checker",
+  "previousCI": {
+    "sha": "d44f4e6a2b951d2dc7178ad247a29f9090f8af60",
+    "run": 47880150542,
+    "job": 146842377184,
+    "conclusion": "success",
+    "scope": "prior arithmetic module only"
+  },
+  "localLean": "not found",
+  "notes": "Finite fixtures do not prove limiting statements, no H2 witnesses, counts overlap. Full code and local logs in local bundle."
+}
