@@ -1,0 +1,35 @@
+PASS 1009 d,b,h,u 2 4 1 1 t 3 derivative 1 D 8 prefixes 4 direct True
+PASS 1009 d,b,h,u 3 5 1 1 t 8 derivative 2 D 15 prefixes 5 direct True
+PASS 1009 d,b,h,u 3 6 1 10 t 10 derivative 2 D 90 prefixes 30 direct True
+PASS 1009 d,b,h,u 3 6 1 2 t 10 derivative 2 D 26 prefixes 9 direct True
+PASS 1009 d,b,h,u 3 6 1 3 t 10 derivative 2 D 34 prefixes 12 direct True
+PASS 1009 d,b,h,u 4 4 1 1 t 9 derivative 3 D 16 prefixes 4 direct True
+PASS 1009 d,b,h,u 4 7 2 2 t 17 derivative 3 D 56 prefixes 14 direct False
+PASS 1009 d,b,h,u 5 5 1 1 t 16 derivative 4 D 25 prefixes 5 direct True
+PASS 1009 d,b,h,u 5 5 1 3 t 16 derivative 4 D 43 prefixes 9 direct True
+PASS 1009 d,b,h,u 6 6 1 1 t 25 derivative 5 D 36 prefixes 6 direct False
+PASS 1009 d,b,h,u 6 10 2 2 t 44 derivative 8 D 120 prefixes 20 direct False
+RETRY 1009 6 10 3 3 0 AssertionError((6, 10, 3, 3, 1009, 16, 95, 96))
+PASS 1009 d,b,h,u 6 10 3 3 t 43 derivative 5 D 180 prefixes 30 direct False
+PASS 1009 d,b,h,u 7 7 1 1 t 36 derivative 6 D 49 prefixes 7 direct False
+PASS 1009 d,b,h,u 8 8 1 1 t 49 derivative 7 D 64 prefixes 8 direct False
+PASS 1009 d,b,h,u 8 13 4 4 t 81 derivative 7 D 416 prefixes 52 direct False
+PASS 1009 d,b,h,u 4 5 1 2 t 12 derivative None D 28 prefixes 7 direct True
+PASS 1013 d,b,h,u 2 4 1 1 t 3 derivative 1 D 8 prefixes 4 direct True
+PASS 1013 d,b,h,u 3 5 1 1 t 8 derivative 2 D 15 prefixes 5 direct True
+PASS 1013 d,b,h,u 3 6 1 10 t 10 derivative 2 D 90 prefixes 30 direct True
+PASS 1013 d,b,h,u 3 6 1 2 t 10 derivative 2 D 26 prefixes 9 direct True
+PASS 1013 d,b,h,u 3 6 1 3 t 10 derivative 2 D 34 prefixes 12 direct True
+PASS 1013 d,b,h,u 4 4 1 1 t 9 derivative 3 D 16 prefixes 4 direct True
+PASS 1013 d,b,h,u 4 7 2 2 t 17 derivative 3 D 56 prefixes 14 direct False
+PASS 1013 d,b,h,u 5 5 1 1 t 16 derivative 4 D 25 prefixes 5 direct True
+PASS 1013 d,b,h,u 5 5 1 3 t 16 derivative 4 D 43 prefixes 9 direct True
+RETRY 1013 6 6 1 1 0 AssertionError((6, 6, 1, 1, 1013, 4, 23, 24))
+PASS 1013 d,b,h,u 6 6 1 1 t 25 derivative 5 D 36 prefixes 6 direct False
+PASS 1013 d,b,h,u 6 10 2 2 t 44 derivative 8 D 120 prefixes 20 direct False
+PASS 1013 d,b,h,u 6 10 3 3 t 43 derivative 5 D 180 prefixes 30 direct False
+PASS 1013 d,b,h,u 7 7 1 1 t 36 derivative 6 D 49 prefixes 7 direct False
+PASS 1013 d,b,h,u 8 8 1 1 t 49 derivative 7 D 64 prefixes 8 direct False
+PASS 1013 d,b,h,u 8 13 4 4 t 81 derivative 7 D 416 prefixes 52 direct False
+PASS 1013 d,b,h,u 4 5 1 2 t 12 derivative None D 28 prefixes 7 direct True
+PASS totals 444 actual prefix ranks; 18 literal Jacobian initial/final pairs; 980 family arithmetic checks
