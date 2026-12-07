@@ -29,7 +29,7 @@ theorem markedDerivative_dyadic_budget (A Q U V h m y w : ℕ)
   have hp := markedDerivative_scaled_gap A Q U V (2 ^ (h + (m + y))) hlt hgap
   have hh : 2 ^ h * 2 ^ (m + y) ≤ 2 ^ h * (U * 5 ^ w) := by
     calc
-      _ = 2 ^ (h + (m + y)) := by rw [pow_add]
+      _ = 2 ^ (h + (m + y)) := by simp only [pow_add]
       _ ≤ U * Q := hp
       _ ≤ U * (2 ^ h * 5 ^ w) := Nat.mul_le_mul_left U hden
       _ = _ := by ac_rfl
