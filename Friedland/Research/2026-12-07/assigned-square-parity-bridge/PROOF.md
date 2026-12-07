@@ -12,6 +12,10 @@ Indeed any full-rank witness could be taken in the open where the extra x vector
 `F_i(y,z) = y_* p_i(z') + z_* q_i(y') + c_i y_* z_*`.
 The extra y/z tangents force these slices to vanish identically for the first l slices. In each remaining slice, the l extra x-arm equations are `c_i + p_i(Z_j) + q_i(Y_j)=0`. Eliminate c using the first j, leaving at most l-1 equations per remaining slice. Each old point gives at most one condition on all p and one on all q. The dimension lower bound for a possible conormal is then exactly the difference in the displayed inequality. This rules out direct expected-rank width-one entry to all five residual seed formats listed below, not other growth schemes. In particular, for even `a=2s >= 8` with the stable affine rank `R_a(m)=s*m-s*(s-1)+1` and `l=s`, it fails because `2(s*(s-1)-1)>s*(s-1)`.
 
+### Cross-check of the sharp sufficiency construction
+
+Put h=l-1. For even h, spend h/2 in each arm by using extra-tail differences equal to distinct coordinate vectors in the direct sum, leaving m-h/2 independent coordinates on both sides per slice. One old point per coordinate pair per slice suffices. If h is odd, use (h-1)/2 coordinate deletions in each arm and one coupled difference p(0)+q(0)=0. Write t=m-(h-1)/2 >= 2. In each surviving first-axis slice use t-2 old points to pair and kill all but one uncoupled coordinate of p and q, leaving (P_i,U_i,V_i) with p(0)=P_i and q(0)=-P_i. For a pair of slices i,j, three more points suffice: x=e_i extracts U_i,V_i; x=e_j extracts U_j,-P_j; x=e_i+e_j extracts P_i+P_j,V_i+V_j. The coordinate functionals on the two arms are obtained independently by y and z. If a slice remains unpaired, two points suffice. The total is ceil((a-l)*(2m-l+1)/2), matching the necessary bound above. The parity bridge uses only the simpler pure-corner specialization.
+
 ## Both parity tails for every odd a >= 7
 
 Set `d=a-2`, `g=(a*d-1)/2`, and `M=d*g`. The earlier odd grid witness proves Spans(a,M,M,g^2). Here `M` is odd, `2M+d=a*d^2=C`, and `R_a(M)=g^2`. Using
@@ -24,7 +28,7 @@ Below are deterministic ranks of the exact tangent matrix in the upstream defini
 
 ### Replay
 
-Copy the code to `square-anchors.cjs` and run `node square-anchors.cjs`. It throws on any short rank; result columns are p,a,m,r,a*m*m,seed,rank,final generator state.
+Copy the code to `square-anchors.cjs` and run `node square-anchors.cjs`. It throws on any short rank. The linear 32-bit GF(2) generator is not a suitable generic candidate sampler at widths above 32; result columns are p,a,m,r,a*m*m,seed,rank,final generator state.
 
 ```js
 const rank2 = (a,m,seed)=>{
