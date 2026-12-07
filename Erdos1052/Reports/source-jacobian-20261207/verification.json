@@ -1,0 +1,73 @@
+{
+  "status": "PASS_FOR_EXACT_CONTROLS_AND_REVIEWED_PAPER_PARTIAL_RESULTS",
+  "date_jst": "2026-12-07",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "target_sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f",
+  "original_problem_solved": false,
+  "H2_solved": false,
+  "new_H2_witnesses": 0,
+  "fresh_lean_runs": 0,
+  "proof_status": "Elementary universal paper arguments, independent mathematical reviews; no formal-kernel acceptance claimed.",
+  "finite_check_scope": "Checks of intermediate identities and genuine local countercontrols; not an exponent-pair exclusion search and not the proof of the universal statements.",
+  "checks": [
+    {
+      "command": "python3 signature_probe.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "saved_output": "signature_probe.json",
+      "matches_reviewed_draft_output_semantically": true,
+      "script_sha256": "9f8883dff4e8b3dc6f136b05602a123302563cf6d9951d31b343628f2710da27",
+      "output_sha256": "de9a1780fd9d6a021cc0080f564b2ed93258a3d1d259ee5affef80214bb4bca7"
+    },
+    {
+      "command": "python3 verify_source_lift.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "saved_output": "verify_source_lift.json",
+      "matches_reviewed_draft_output_semantically": true,
+      "script_sha256": "2d73a592f979ad3e98fb5e2e07b59f563a84fcbff28da49de04e30b3e8f3fea1",
+      "output_sha256": "ccf6ee4f7911b47d508da1af5502d196862e27136d9749cae7058cb24d199661"
+    },
+    {
+      "command": "python3 verify_two_variables.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "saved_output": "verify_two_variables.json",
+      "matches_reviewed_draft_output_semantically": true,
+      "script_sha256": "85ffa2e2b850342f29c01ab64e4d0f875388b8a6e10a42cbaad829d8a646ce00",
+      "output_sha256": "bf8325b6d238e152afc200a7f535b1c490693cf80a9b268ec2b47366c7aad691"
+    },
+    {
+      "command": "python3 verify_signatures.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "saved_output": "verify_signatures.json",
+      "matches_reviewed_draft_output_semantically": true,
+      "script_sha256": "d2be19d84462145e4264b33c013fec9937219090291ae033917e0e3edf510602",
+      "output_sha256": "01f54f1433b4d571cdf799f676720e624cd1c347b9a1d16e3f7b0bce2a4b4613"
+    }
+  ],
+  "counts": {
+    "finite_probe_limit": 200000,
+    "genuine_tree_records": 2663,
+    "ancestor_paths": 13339,
+    "positive_U_degree_specializations": 2331,
+    "decay_controls": 44,
+    "fixed_signature_trees": 5,
+    "distinct_trial_division_primes_in_fixed_controls": 19
+  },
+  "known_complete_E_control": {
+    "a": 18,
+    "e": 4,
+    "within_H2": false
+  },
+  "no_global_bound_proved_for": [
+    "a",
+    "e",
+    "X",
+    "forest_degree",
+    "number_of_vertices",
+    "general_multiplicity_at_one"
+  ],
+  "publish_plan": "Fresh-main compare-and-swap; immutable content readback; append-only problem ledger in a separate commit; no official submission or automation mutation."
+}

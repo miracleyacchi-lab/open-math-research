@@ -1,0 +1,507 @@
+{
+  "status": "PASS",
+  "scope": "FINITE_GENUINE_TREE_SIGNATURE_PROBE_NOT_H2",
+  "limit": 200000,
+  "valid_prime_trees": 2663,
+  "multiplicity_histogram": {
+    "1": 72,
+    "0": 2589,
+    "2": 2
+  },
+  "examples_by_multiplicity": {
+    "1": [
+      {
+        "root": 3,
+        "h": 2,
+        "w": 0,
+        "children": [],
+        "labels": [
+          3
+        ],
+        "polynomial": [
+          -1,
+          0,
+          1
+        ],
+        "at_one": 0,
+        "at_minus_one": 0,
+        "multiplicity_one": 1,
+        "core": [
+          1,
+          1
+        ],
+        "complete_rows": [
+          {
+            "p": 3,
+            "factorization_p_plus_one": {
+              "2": 2
+            }
+          }
+        ]
+      },
+      {
+        "root": 7,
+        "h": 3,
+        "w": 0,
+        "children": [],
+        "labels": [
+          7
+        ],
+        "polynomial": [
+          -1,
+          0,
+          0,
+          1
+        ],
+        "at_one": 0,
+        "at_minus_one": -2,
+        "multiplicity_one": 1,
+        "core": [
+          1,
+          1,
+          1
+        ],
+        "complete_rows": [
+          {
+            "p": 7,
+            "factorization_p_plus_one": {
+              "2": 3
+            }
+          }
+        ]
+      },
+      {
+        "root": 31,
+        "h": 5,
+        "w": 0,
+        "children": [],
+        "labels": [
+          31
+        ],
+        "polynomial": [
+          -1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "at_one": 0,
+        "at_minus_one": -2,
+        "multiplicity_one": 1,
+        "core": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "complete_rows": [
+          {
+            "p": 31,
+            "factorization_p_plus_one": {
+              "2": 5
+            }
+          }
+        ]
+      }
+    ],
+    "0": [
+      {
+        "root": 11,
+        "h": 2,
+        "w": 0,
+        "children": [
+          3
+        ],
+        "labels": [
+          3,
+          11
+        ],
+        "polynomial": [
+          -1,
+          0,
+          -1,
+          0,
+          1
+        ],
+        "at_one": -1,
+        "at_minus_one": -1,
+        "multiplicity_one": 0,
+        "core": [
+          -1,
+          0,
+          -1,
+          0,
+          1
+        ],
+        "complete_rows": [
+          {
+            "p": 3,
+            "factorization_p_plus_one": {
+              "2": 2
+            }
+          },
+          {
+            "p": 11,
+            "factorization_p_plus_one": {
+              "2": 2,
+              "3": 1
+            }
+          }
+        ]
+      },
+      {
+        "root": 13,
+        "h": 1,
+        "w": 0,
+        "children": [
+          7
+        ],
+        "labels": [
+          7,
+          13
+        ],
+        "polynomial": [
+          -1,
+          -1,
+          0,
+          0,
+          1
+        ],
+        "at_one": -1,
+        "at_minus_one": 1,
+        "multiplicity_one": 0,
+        "core": [
+          -1,
+          -1,
+          0,
+          0,
+          1
+        ],
+        "complete_rows": [
+          {
+            "p": 7,
+            "factorization_p_plus_one": {
+              "2": 3
+            }
+          },
+          {
+            "p": 13,
+            "factorization_p_plus_one": {
+              "2": 1,
+              "7": 1
+            }
+          }
+        ]
+      },
+      {
+        "root": 19,
+        "h": 2,
+        "w": 1,
+        "children": [],
+        "labels": [
+          19
+        ],
+        "polynomial": [
+          -1,
+          0,
+          5
+        ],
+        "at_one": 4,
+        "at_minus_one": 4,
+        "multiplicity_one": 0,
+        "core": [
+          -1,
+          0,
+          5
+        ],
+        "complete_rows": [
+          {
+            "p": 19,
+            "factorization_p_plus_one": {
+              "2": 2,
+              "5": 1
+            }
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "root": 19051,
+        "h": 2,
+        "w": 0,
+        "children": [
+          11,
+          433
+        ],
+        "labels": [
+          3,
+          7,
+          11,
+          31,
+          433,
+          19051
+        ],
+        "polynomial": [
+          -1,
+          0,
+          1,
+          -1,
+          1,
+          -1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          -1,
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "at_one": 0,
+        "at_minus_one": 4,
+        "multiplicity_one": 2,
+        "core": [
+          -1,
+          -2,
+          -2,
+          -3,
+          -3,
+          -4,
+          -5,
+          -5,
+          -3,
+          -1,
+          1,
+          2,
+          2,
+          1
+        ],
+        "complete_rows": [
+          {
+            "p": 3,
+            "factorization_p_plus_one": {
+              "2": 2
+            }
+          },
+          {
+            "p": 7,
+            "factorization_p_plus_one": {
+              "2": 3
+            }
+          },
+          {
+            "p": 11,
+            "factorization_p_plus_one": {
+              "2": 2,
+              "3": 1
+            }
+          },
+          {
+            "p": 31,
+            "factorization_p_plus_one": {
+              "2": 5
+            }
+          },
+          {
+            "p": 433,
+            "factorization_p_plus_one": {
+              "2": 1,
+              "7": 1,
+              "31": 1
+            }
+          },
+          {
+            "p": 19051,
+            "factorization_p_plus_one": {
+              "2": 2,
+              "11": 1,
+              "433": 1
+            }
+          }
+        ]
+      },
+      {
+        "root": 163483,
+        "h": 2,
+        "w": 0,
+        "children": [
+          23,
+          1777
+        ],
+        "labels": [
+          3,
+          7,
+          23,
+          127,
+          1777,
+          163483
+        ],
+        "polynomial": [
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          1,
+          0,
+          -1,
+          1,
+          1,
+          1,
+          -1,
+          0,
+          0,
+          0,
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "at_one": 0,
+        "at_minus_one": 4,
+        "multiplicity_one": 2,
+        "core": [
+          -1,
+          -2,
+          -2,
+          -3,
+          -4,
+          -4,
+          -4,
+          -5,
+          -5,
+          -4,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          2,
+          1
+        ],
+        "complete_rows": [
+          {
+            "p": 3,
+            "factorization_p_plus_one": {
+              "2": 2
+            }
+          },
+          {
+            "p": 7,
+            "factorization_p_plus_one": {
+              "2": 3
+            }
+          },
+          {
+            "p": 23,
+            "factorization_p_plus_one": {
+              "2": 3,
+              "3": 1
+            }
+          },
+          {
+            "p": 127,
+            "factorization_p_plus_one": {
+              "2": 7
+            }
+          },
+          {
+            "p": 1777,
+            "factorization_p_plus_one": {
+              "2": 1,
+              "7": 1,
+              "127": 1
+            }
+          },
+          {
+            "p": 163483,
+            "factorization_p_plus_one": {
+              "2": 2,
+              "23": 1,
+              "1777": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "first_roots_by_value_at_one": {
+    "0": [
+      3,
+      7,
+      31,
+      127,
+      571,
+      2287,
+      2683,
+      3067,
+      4783,
+      6343,
+      8191,
+      9151
+    ],
+    "-1": [
+      11,
+      13,
+      23,
+      29,
+      41,
+      47,
+      59,
+      61,
+      83,
+      113,
+      139,
+      149
+    ],
+    "-2": [
+      43,
+      103,
+      163,
+      277,
+      331,
+      367,
+      463,
+      487,
+      613,
+      751,
+      907,
+      1201
+    ],
+    "2": [
+      73,
+      313,
+      1213,
+      4831,
+      5023,
+      5113,
+      15073,
+      19423,
+      21163,
+      26833,
+      56113,
+      61153
+    ],
+    "1": [
+      1117,
+      2503,
+      9343,
+      9661,
+      11953,
+      12037,
+      18127,
+      20983,
+      23581,
+      30013,
+      38167,
+      40063
+    ]
+  },
+  "new_H2_witnesses": 0,
+  "fresh_lean_runs": 0
+}
