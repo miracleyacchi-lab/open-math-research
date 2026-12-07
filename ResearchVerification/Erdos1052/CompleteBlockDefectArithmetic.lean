@@ -17,7 +17,7 @@ theorem matched_defect_factor (c d f s a : ℚ)
 theorem weighted_budget_identity (a b g : ℚ)
     (ha : a ≠ 0) (hb : b ≠ 0) (hg : g ≠ 0) :
     (a * b / g)^2 * (g^2 / (a * b)) = a * b := by
-  field_simp <;> ring
+  field_simp
 
 end ResearchVerification.CompleteBlockDefect
 

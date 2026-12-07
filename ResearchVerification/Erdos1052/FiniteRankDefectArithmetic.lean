@@ -23,7 +23,8 @@ theorem negative_binomial_positive_zero (c : ℝ) (hc : c < 0) :
     ∃ t : ℝ, 0 < t ∧ 1 + c * t = 0 := by
   have hn : c ≠ 0 := ne_of_lt hc
   refine ⟨-1 / c, div_pos_of_neg_of_neg (by norm_num) hc, ?_⟩
-  field_simp [hn] <;> ring
+  field_simp [hn]
+  ring
 
 #print axioms three_support_vectors_impossible
 #print axioms two_support_vectors_axes
