@@ -1,0 +1,33 @@
+{
+  "status": "PASS: exact finite arithmetic regressions; no H2 witness; major theorem paper-level only",
+  "primary": {
+    "threshold_checks": 10000,
+    "special_threshold_checks": 967,
+    "composite_divisor_checks": 7268,
+    "signed_factor_checks": 500,
+    "base_anchor_checks": 9,
+    "prime_quotient_checks": 4,
+    "order_checks": 5,
+    "abstract_denominator_checks": 140,
+    "fermat_congruence_checks": 8940
+  },
+  "independent": {
+    "threshold_checks": 10000,
+    "special_threshold_checks": 967,
+    "composite_divisor_checks": 7268,
+    "signed_factor_checks": 500,
+    "abstract_denominator_checks": 140,
+    "fermat_congruence_checks": 8940
+  },
+  "replay": "both byte-identical; six common new fields match; abstract child coefficients not actual derivative data",
+  "prior_anchor_controls": "previous independent scripts executed anew; 13 common fields exact match, including both anchor bounds",
+  "local_sha256": {
+    "proof": "d8cb52202988e370d4210ab8f803ac0794685b469d4f48303c9db0bb44136852",
+    "lean": "2e5cd9b350301942cfd575e0b3f5d03e7e041302d0e8073d1c5067d6674ae6b6",
+    "primary": "4f2096a23dd2fd5fc91f8edb93eb2cb79d3a5b08d7d3159359b36145b668592d",
+    "independent": "98a3198f1edb9f2e62bea21fa07094f18f0cbf22627e250a68c1185ecd08041b"
+  },
+  "target": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "lean_status": "Four arithmetic candidates, exact blob e2a37f4b5f4b5b7bfd65c94740b72679c3458e3a; no local Lean/Lake; check exact active import commit 641ce8ae774348495ee6ad93f4442e160625ab06; no successful verification assumed.",
+  "prior_ci": "47785590551 job 146514914206 failure, two Friedland/AsymmetricQuotaArithmetic warnings under strict build; no success claimed."
+}
