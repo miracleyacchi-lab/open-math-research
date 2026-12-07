@@ -1,0 +1,161 @@
+{
+  "status": "pass",
+  "input": "/workspace/scratch/fa03ab40c731/simultaneous_nu3/geometry/nu1_uniform_gadget.json",
+  "input_sha256": "af564f518b831ed3e9d82fa102a2aa853ecb69f9ca653bd9a4c392e82b8db0bd",
+  "kind": "nu1",
+  "dimensions": {
+    "a0": 13,
+    "k0": 4,
+    "nu": 1,
+    "homogeneous_rows": 16,
+    "homogeneous_columns": 13
+  },
+  "reconstruction": "Actual rational head rows from literal X, nodes, Y, Z; independent right-pivot Fraction elimination; no saved H,Q,L,B or coefficient data used.",
+  "v_column_scaling": [
+    1,
+    8,
+    27,
+    64,
+    125,
+    216,
+    343,
+    512,
+    729,
+    1000,
+    1331,
+    1728,
+    2197
+  ],
+  "maximal_minor_rows_zero_based": [
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3
+  ],
+  "integer_maximal_minor": "-241351974792947201310720",
+  "alpha_kernel": "X^T A=0; rank(A)=3",
+  "X_rank": 4,
+  "scalar_identity_convolution": [
+    {
+      "p_offset": 1,
+      "z_power": 4,
+      "coefficient": 1,
+      "maximum_extra_degree": 3
+    },
+    {
+      "p_offset": 2,
+      "z_power": 4,
+      "coefficient": 1,
+      "maximum_extra_degree": 4
+    },
+    {
+      "p_offset": 3,
+      "z_power": 4,
+      "coefficient": 1,
+      "maximum_extra_degree": 5
+    },
+    {
+      "p_offset": 1,
+      "z_power": 6,
+      "coefficient": 2,
+      "maximum_extra_degree": 5
+    },
+    {
+      "p_offset": 1,
+      "z_power": 5,
+      "coefficient": 1,
+      "maximum_extra_degree": 4
+    }
+  ],
+  "dominance_start_exponent": 6,
+  "families": {
+    "AA": {
+      "coefficient_groups": 30,
+      "largest_base": 1716,
+      "dominance_cutoff": 6,
+      "finite_prefix": {},
+      "strict_margin_at_cutoff": 244505631443185373542306586718894239221880691314463661413064999725562027394852737516800,
+      "dominant_at_cutoff": 244689365028757210405896638781650625511552527296655891441289598891587583318494543872000,
+      "other_absolute_terms_at_cutoff": 183733585571836863590052062756386289671835982192230028224599166025555923641806355200,
+      "direct_values": {
+        "6": 244598413108062367656233863521138633356588767778710941317140380977092841585429191680000,
+        "7": 419828863422063454588015092505148596897480897117547351356090621047014785595707424656377600
+      }
+    },
+    "BB": {
+      "coefficient_groups": 32,
+      "largest_base": 1716,
+      "dominance_cutoff": 6,
+      "finite_prefix": {},
+      "strict_margin_at_cutoff": 212895368883805003593205345307397677351853128036670659853349402105193776967454462163200,
+      "dominant_at_cutoff": 244689365028757210405896638781650625511552527296655891441289598891587583318494543872000,
+      "other_absolute_terms_at_cutoff": 31793996144952206812691293474252948159699399259985231587940196786393806351040081708800,
+      "direct_values": {
+        "6": 214211080660863612378506670031103146547895746204725605589181665704482555810026953312000,
+        "7": 402109558784101457264022558015889349579359762070267228182000236759285322224038807952902400
+      }
+    },
+    "CC": {
+      "coefficient_groups": 32,
+      "largest_base": 1716,
+      "dominance_cutoff": 6,
+      "finite_prefix": {},
+      "strict_margin_at_cutoff": 425790737767610007186410690614795354703706256073341319706698804210387553934908924326400,
+      "dominant_at_cutoff": 489378730057514420811793277563301251023105054593311782882579197783175166636989087744000,
+      "other_absolute_terms_at_cutoff": 63587992289904413625382586948505896319398798519970463175880393572787612702080163417600,
+      "direct_values": {
+        "6": -428422161321727224757013340062206293095791492409451211178363331408965111620053906624000,
+        "7": -804219117568202914528045116031778699158719524140534456364000473518570644448077615905804800
+      }
+    },
+    "AB": {
+      "coefficient_groups": 32,
+      "largest_base": 1716,
+      "dominance_cutoff": 6,
+      "finite_prefix": {},
+      "strict_margin_at_cutoff": 115636211319303064500774723097247324688257298522022126345062638081061261445249677691200,
+      "dominant_at_cutoff": 122344682514378605202948319390825312755776263648327945720644799445793791659247271936000,
+      "other_absolute_terms_at_cutoff": 6708471195075540702173596293577988067518965126305819375582161364732530213997594244800,
+      "direct_values": {
+        "6": -115839404760945609908283219511654009122260177380302100583718676363005759547788941971200,
+        "7": -206120626473280791320475414082832512376947990591661959769420864033636191880323296309614400
+      }
+    },
+    "AC": {
+      "coefficient_groups": 32,
+      "largest_base": 1716,
+      "dominance_cutoff": 6,
+      "finite_prefix": {},
+      "strict_margin_at_cutoff": 4920870706304482088993905309820723948507513960859790334306275905499256728455056318016000,
+      "dominant_at_cutoff": 5138476665603901418523829414414663135742603073229773720267081576723339249688385421312000,
+      "other_absolute_terms_at_cutoff": 217605959299419329529924104593939187235089112369983385960805671224082521233329103296000,
+      "direct_values": {
+        "6": -4927186151467600035809322930016578508201054082914446889045783908551490213821711908377600,
+        "7": -8693161272626035769137095332565213552270413998628520539510277072366008294861645036206579200
+      }
+    },
+    "BC": {
+      "coefficient_groups": 32,
+      "largest_base": 1716,
+      "dominance_cutoff": 6,
+      "finite_prefix": {},
+      "strict_margin_at_cutoff": 425790737767610007186410690614795354703706256073341319706698804210387553934908924326400,
+      "dominant_at_cutoff": 489378730057514420811793277563301251023105054593311782882579197783175166636989087744000,
+      "other_absolute_terms_at_cutoff": 63587992289904413625382586948505896319398798519970463175880393572787612702080163417600,
+      "direct_values": {
+        "6": 428422161321727224757013340062206293095791492409451211178363331408965111620053906624000,
+        "7": 804219117568202914528045116031778699158719524140534456364000473518570644448077615905804800
+      }
+    }
+  },
+  "uniform_conclusion": "All six determinant families are nonzero for every integer s>=6, by exact finite prefixes and strict permanent dominance of their largest positive exponential base."
+}

@@ -2573,3 +2573,58 @@ M/C/P, assigned square parent OPEN (Arxiv.0805.3777.isGenericRank_of_le_critical
 - For a=2s>=4,a<=b<=c<=b+a-2 at critical r, t=floor(r/s),k=r-st, exact balanced partial corank [abc-r(a+b+c-2)+k(b+c-2)]_+<=k(b+c-2). This uniformly reduces to fewer than s correlated mixed long-arm marks; k=0 gives full expected span including c=b+a-2. Does not solve arbitrary rectangles or new odd square anchors. Earlier even-square closure unchanged; singleton overlap and 3D group unresolved.
 - [verify.py](Research/2026-12-07/exact-pair-rectangular/verify.py) [log](Research/2026-12-07/exact-pair-rectangular/verify.log): 7048/7048 explicit local prefix checks (313 cases each at101/1009, opposite pivots), 94/94 actual global partial tangent ranks at1009/1013 (different random factors per prime), no retries. Local expected blob hashes verify.py e5ec7f8344a90fbcaa75ade02ccccf91ab63d968, log 53a4d2bf47023eeb18e395e2460874f5fa6be356, Lean ded40809b9cd9f637513f688dc0f3564dfc8ad4e. Local detailed proof SHA256 20a54482497063068d4b8641f73230ac9d9f1b2c62031d88e5ed372db5ea0b27, remote condensed. Reproduce OPENBLAS_NUM_THREADS=1 python -u verify.py.
 - ResearchVerification.Friedland.PairRectangularBudget contains two arithmetic identities; new CI pending, no geometric Lean proof. No official submission, no old-repo writes, no archive-wide independent reproof or literature novelty assertion. Next actual mixed long-arm injectivity, 3D group, odd pre-tail anchors, geometric Lean. Primary sources Friedland0805.3777 and AOP math/0607191; exact FC isGenericRank_of_le_critical.
+
+
+<!-- borel-six-plane-uniform-stacking-20261207 -->
+## 2026-12-07 — Uniform optimal three-row Schur stacking and every width from the final even anchor
+
+M (paper proof), C (executed exact certificates), original assigned parent OPEN. Target remains `Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2`, including its fixed bounded factors before the arbitrary output tensor. Unaccepted PR169348 children are not substituted. Start main `ef1202e41014ddcb7c68fb0fc5ce16bd9af2ecf3`, original ledger `b65b124c23168e907fa8c6f3dc90a91deb8f7fa1`. Publication parent `720f94a86f9082a2c43bec3420ffc5c6fd227754`, preappend ledger `83485aea66c0d9de8d71e39de62fd64bcda56d08`. The concurrent exact-pair-rectangular entry and its complete proof were read, scope-checked, and preserved; its partial rectangular result does not settle the odd pre-tail.
+
+Artifact: [Japanese report](Research/2026-12-07/borel-six-plane-uniform-stacking/README.md), [complete proof](Research/2026-12-07/borel-six-plane-uniform-stacking/PROOF.md), [reproduce](Research/2026-12-07/borel-six-plane-uniform-stacking/REPRODUCE.md). Artifact tree `1890c243f4a3b1a7c9e7a8c0223f05564aaf646b`:56 text/source/certificate files. All56 remote Git blob hashes matched local bodies; the main proof, report and both final independent audit bodies were read back exactly. Root manifest verifies55 bodies plus12 exact source copies and the three component manifests. ZIP SHA256 `3165d2357a159b839470a4c6cdf8fb74c2cde521afb72a9650735c5047585352`,506599bytes.
+
+### New uniform theorem
+
+For EVERY odd a>=13 and EVERY integer m>=M_e(a), both width parities,
+`Spans(a,m,m,ceil(am^2/(a+2m-2)))`, where
+
+`M_e(a)=2ceil((a(a-2)^2-3(a-2))/12).`
+
+Thus the complex generic rank equals that ceiling, and the original Jacobian minor of degree<=2am² gives fixed factors in `Fin(2am²+1)` with the original quantifier order. This M_e is exactly the final even width-two anchor from the earlier arithmetic reduction. The both-parity onset is asymptotic to a³/6, versus the prior general odd-grid a³/2. Examples a15:416, a17:630, a19:908, a21:1254, a23:1680. Prior a15/a19 hyperplane bounds were1228/2696; a13 was already closed at all widths and is not counted as a newly enlarged range. The earlier quadratic one-parity multi-triple theorem remains stronger on part of its own range.
+
+Stronger internal result: for every u>=3 and q>=1, m=h+2q,r=aq+k, the generic ORIGINAL conormal is exactly [Z-3q]+ in BOTH regimes:
+- a=4u+1,h=2u,k=u+1,nu1,Z=16u³-4u²-7u+1;
+- a=4u+3,h=2u+2,k=3u+3,nu3,Z=16u³+20u²+u-3.
+
+Hence the actual common-core stack has rank min(3q,Z), resolving the simultaneous-three-row question in these regimes. This does not assume independent abstract residual planes.
+
+### Geometric reason the three rows can be independent simultaneously
+
+Restrict common mixed factors to three fixed codimension-three subspaces. Generic core dimension is unchanged: k<=a-3 permits independent first vectors, and k-1<=(h-4)² makes the other marked product images independent modulo each full matrix tangent. Thus K has dimension a(h²-k)-2k(h-1)=Z on the same restricted irreducible mark space.
+
+The universally bad three-planes form a closed projective subset of Gr(3,K), invariant under the connected solvable group fixing the restricted mark spaces pointwise and acting triangularly on their three-dimensional complements. Borel fixed points apply. Shears show that a group-invariant three-plane with any marked-factor contraction would contain three independent unused-direction tensors plus a fourth tensor, impossible. It must lie in the unused3×3×3 product. The torus and triangular actions leave exactly six three-element lower ideals: AA,BB,CC,AB,AC,BC. Six actual rank-three detectors exclude them all. Therefore every residual subspace admits rank min(3,dimS) from one actual block; successive blocks use the SAME marks. Stack, strip and actual cross-head determinant opens intersect before the nonzero original minor is extended to unrestricted factors.
+
+Sources: Milne, Algebraic Groups and Arithmetic Groups, Theorem21.6; independently checked corrected2022 Algebraic Groups, Corollary17.3. The complete finite-type reduction and genericity argument are in [Borel proof](Research/2026-12-07/borel-six-plane-uniform-stacking/literature/BOREL_SIX_PLANE_REDUCTION.md). This theorem is not inferred from the previous family-span result.
+
+### Exact uniform detector certificates
+
+Fixed integer gadgets: nu1 uses13pure slices/4marks,H16×13 rank13; nu3 uses15slices/12marks,H48×45 rank45. In each, the integer left kernel has rank3. Actual radial interpolation gives the five nonhomogeneous starred terms alpha_i*t_i^s, alpha_i*t_i^(s+1), alpha_i*t_i^(s+2),2alpha_i*t_i^(s+2),alpha_i*t_i^(s+1). Their proof uses only polynomial degrees<=s+5<=2s-1, valid s>=6. Reserved covectors select Y powers(s+1,s+2,s+3) and Z powers(4,6,5). Actual core-tail corrections vanish on these specialized tensors because the marks are star/E-supported; they remain in the general and literal-check equations.
+
+All six determinants reduce to four exact Cauchy–Binet sums D(s)=sum c_b*b^s. The largest positive product base is1716 for nu1 and2730 for nu3. Exact dominant-term inequalities hold from cutoffs6/6/6/6 and7/14/15/15 for AA/BB/AB/AC. In the second case all23 preceding integer values are exactly nonzero. Dividing by the largest base to the s power makes the remaining ratios decrease, proving ALL exponents s>=6 or7. This is not finite-to-infinite extrapolation. Four-slice square invertible padding preserves the three surplus rows for arbitrary u; the three first covectors vanish on all padded slices.
+
+Gadget SHA256:
+- nu1 `af564f518b831ed3e9d82fa102a2aa853ecb69f9ca653bd9a4c392e82b8db0bd`;
+- nu3 `a7c21ceafae6d6af65bb44c4076a678a927a4f98b129990fc3fa558b8152338c`.
+
+The stdlib acceptance program rebuilds H,Q, checks LH=0,B=LQ,X^TA=0 exactly, verifies ranks at1009/1013 and every exponential coefficient/dominance/prefix. A separate Fraction/right-pivot implementation rebuilds the rational system and a NEW left kernel from literal factors only, expands ALL SIX families and independently accepts both gadgets. It trusts no saved H,L,B or coefficient tables. Root's independent raw radial+mixed-head reconstruction, without the interpolation functional, passed8 configurations (u3,4 in both regimes at1009/1013),48 augmented-rank tests; homogeneous ranks169,289,255,399. These are local actual-equation controls, not dense global matrices at the large thresholds.
+
+### Exact odd-width bridge, audits, and scope
+
+Full even span starts at q0=ceil(Z/3), with exact slack3q-Z. Width-one budget surpluses are q-2u²+u+1 and q-2u²-2u+1, positive from q0. Next odd slacks are5q-Z+4u+2 and5q-Z+4u+5, with strict ceiling gates q<=Z+4u-2 and q<=Z+4u+1. Both bridges end at M_o(a)-2, where M_o=(a(a-2)²-(a-2))/2; the established direct odd/grid theorem starts at M_o. At the switch the bridge would use one excess point, and the direct construction uses the smaller correct count. No width is skipped.
+
+A separate new a=1mod4,nu3,gamma1 family theorem is included: a=4u+1>=9,h=2u+1,k=3u+1,Z=16u³-4u²-3u, exact generic conormal[Z-q]+. Its fixed16×15 small integer certificate has nonzero minor-42859404288 and detector exponential whose5^s term dominates all others froms4. Its full-span onset equals the old odd grid; this is a structural theorem, not alone a new width range.
+
+Complete proof SHA256 `cbc3a3a904e90d5a0b579185510d3a50c44e9aea1afec58c6b6e7fb683920333`. Independent mathematical reviews: [combined route](Research/2026-12-07/borel-six-plane-uniform-stacking/literature/COMBINED_ROUTE_FINAL_AUDIT.md), SHA256 `f82e0bcbd54c59398270992e431e88a8d28854e4503d54d92e618a87a03057e8`; [separate factor-only audit](Research/2026-12-07/borel-six-plane-uniform-stacking/audit/THREE_ROW_BOREL_INDEPENDENT_AUDIT.md), blob `57c715bf2703b7cb67ca8461349d3673b6e5b055`. Both found no remaining gap in the stated chain. The original degree2N minor, not a cleared rational Schur numerator, is used for bounded factors.
+
+Rejected structured nu3 candidates with Hrank41 and the codimension-one single-orbit obstruction are recorded separately. They do not refute the new codimension-three family or the conjecture. Literature review remains scoped to primary sources and applicable hypotheses; no exhaustive bibliography, archive-wide independent reproof, or priority claim.
+
+Remaining: uniform control of necessary anchors m<M_e(a) for unbounded odda, general rectangular formats, geometric Lean formalization and original-parent official verification. No new active Lean module, no local Lean/lake, no official checker/submission or old-repository write. Earlier arithmetic CI success does not certify this geometry. Original assigned parent remainsOPEN.

@@ -1,0 +1,63 @@
+{
+  "status": "pass",
+  "input": "/workspace/scratch/fa03ab40c731/simultaneous_nu3/geometry/nu3_uniform_gadget.json",
+  "input_sha256": "a7c21ceafae6d6af65bb44c4076a678a927a4f98b129990fc3fa558b8152338c",
+  "kind": "nu3",
+  "dimensions": {
+    "a0": 15,
+    "k0": 12,
+    "nu": 3,
+    "homogeneous_rows": 48,
+    "homogeneous_columns": 45
+  },
+  "reconstruction": "Actual rational head rows from literal X, nodes, Y, Z; independent right-pivot Fraction elimination; no saved H,Q,L,B or coefficient data used.",
+  "integer_maximal_minor": "7897429330612666108532956809017905862386645620903903122264783314733355488465895746156502712320",
+  "alpha_kernel": "X^T A=0; rank(A)=3",
+  "X_rank": 12,
+  "dominance_start_exponent": 7,
+  "uniform_conclusion": "All six determinant families are nonzero for every integer s>=7, by exact finite prefixes and strict permanent dominance of their largest positive exponential base.",
+  "families": {
+    "AA": {
+      "groups": 220,
+      "largest_base": 2730,
+      "cutoff": 7,
+      "prefix_count": 0,
+      "margin_positive": true
+    },
+    "BB": {
+      "groups": 238,
+      "largest_base": 2730,
+      "cutoff": 14,
+      "prefix_count": 7,
+      "margin_positive": true
+    },
+    "CC": {
+      "groups": 238,
+      "largest_base": 2730,
+      "cutoff": 14,
+      "prefix_count": 7,
+      "margin_positive": true
+    },
+    "AB": {
+      "groups": 234,
+      "largest_base": 2730,
+      "cutoff": 15,
+      "prefix_count": 8,
+      "margin_positive": true
+    },
+    "AC": {
+      "groups": 236,
+      "largest_base": 2730,
+      "cutoff": 15,
+      "prefix_count": 8,
+      "margin_positive": true
+    },
+    "BC": {
+      "groups": 238,
+      "largest_base": 2730,
+      "cutoff": 14,
+      "prefix_count": 7,
+      "margin_positive": true
+    }
+  }
+}

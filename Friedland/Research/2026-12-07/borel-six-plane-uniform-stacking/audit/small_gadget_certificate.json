@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "matrix_shape": [
+    16,
+    15
+  ],
+  "deleted_row_for_minor": 0,
+  "integer_minor_after_column_scaling": -42859404288,
+  "minor_factorization": {
+    "2": 10,
+    "3": 4,
+    "516727": 1,
+    "-1": 1
+  },
+  "X_rank": 4,
+  "detector_scale": "-2",
+  "normalized_detector_coefficients": [
+    -19289421,
+    77157684,
+    -104399496,
+    -130834528,
+    522204375
+  ],
+  "dominant_term_at_exponent_4": 326377734375,
+  "sum_absolute_other_terms_at_exponent_4": 43203810709,
+  "strict_margin": 283173923666,
+  "proof": "For every s>=4, dividing all terms by 5^s only decreases the absolute ratios (i/5)^s for i<5; hence the normalized detector is strictly positive.",
+  "symbolic_core_dimension": "16*u**3 - 4*u**2 - 3*u",
+  "exact_slack": "q-Z",
+  "first_full_width": "M_odd"
+}
