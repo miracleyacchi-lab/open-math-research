@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "scope": "FINITE_PREFIX_CERTIFICATE_WITH_ANALYTIC_INFINITE_TAIL",
+  "cutoff": 1073741824,
+  "scale": 1000000000000000000,
+  "gap_radius": "1/1048576",
+  "tail_upper_bound": "33/33554432",
+  "three_free_pure_trees": 617,
+  "three_free_candidate_tests": 4134,
+  "three_free_leaves": [
+    7,
+    31,
+    127,
+    8191,
+    131071,
+    524287
+  ],
+  "leaf_group_sizes": [
+    507,
+    90,
+    4,
+    7,
+    6,
+    3
+  ],
+  "gap_checks": [
+    {
+      "target": "1/3",
+      "nodes": 629,
+      "terminal_exact_checks": 0,
+      "pruned_above": 525,
+      "pruned_below": 91,
+      "overlaps": []
+    },
+    {
+      "target": "1",
+      "nodes": 6905,
+      "terminal_exact_checks": 0,
+      "pruned_above": 3489,
+      "pruned_below": 2077,
+      "overlaps": []
+    },
+    {
+      "target": "4/3",
+      "nodes": 674,
+      "terminal_exact_checks": 0,
+      "pruned_above": 0,
+      "pruned_below": 508,
+      "overlaps": []
+    }
+  ],
+  "exhaustive_unpruned_replay": {
+    "disjoint_root_unions": 1515783,
+    "ambiguous_interval_checks": 0
+  },
+  "all_pure_trees": 6225,
+  "all_pure_candidate_tests": 41496,
+  "direct_three_pure_roots": 761,
+  "invisible_direct_three_roots": [],
+  "independent_spf_cutoff": 262144,
+  "independent_three_free_count": 73,
+  "independent_all_pure_count": 346,
+  "mixed_tail_cutoff": 1099511627776,
+  "mixed_tail_upper_bound": "25033/137438953472",
+  "mixed_tail_plus_root_correction": "200317/1099511627776",
+  "H2_witnesses": 0,
+  "Lean_runs": 0
+}
