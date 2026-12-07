@@ -14,9 +14,9 @@ theorem perfectReducedNumerator (s g u v r p q : ℤ)
     (hperfect : r*(u+v) = s*g*u^2) : u^2 ∣ r := by
   refine ⟨p^2*r + (2*p*q*u+q^2*(u+v))*s*g, ?_⟩
   calc
-    r = r*(p*u+q*(u+v))^2 := by rw [hbez] <;> ring
+    r = r*(p*u+q*(u+v))^2 := by rw [hbez]; ring
     _ = p^2*r*u^2 + (2*p*q*u+q^2*(u+v))*(r*(u+v)) := by ring
-    _ = u^2*(p^2*r + (2*p*q*u+q^2*(u+v))*s*g) := by rw [hperfect] <;> ring
+    _ = u^2*(p^2*r + (2*p*q*u+q^2*(u+v))*s*g) := by rw [hperfect]; ring
 
 end ResearchVerification.Friedland
 
