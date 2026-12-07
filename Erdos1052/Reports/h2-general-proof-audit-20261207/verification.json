@@ -1,0 +1,91 @@
+{
+  "status": "Reviewed unsuccessful general-proof attempt",
+  "general_proof": "NOT ESTABLISHED",
+  "independent_math_review": {
+    "general_X": "pass",
+    "fixed_e": "pass after wording correction",
+    "Japanese_readme": "pass",
+    "correction": "No uniform width/pure-complexity bound derived; not a proof that such a bound is impossible"
+  },
+  "exact_control_script": "check_controls.py",
+  "exact_controls": {
+    "status": "PASS",
+    "scope": "Exact finite controls for failed intermediate claims only",
+    "positive_E_controls": [
+      [
+        6,
+        1
+      ],
+      [
+        18,
+        4
+      ]
+    ],
+    "H2_controls": 0,
+    "binary_defects": [
+      1,
+      3,
+      1
+    ],
+    "global_defects": [
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        32,
+        21,
+        5
+      ],
+      [
+        8192000,
+        4141891,
+        45891
+      ],
+      [
+        16384000,
+        8231353,
+        39353
+      ],
+      [
+        32768000,
+        16410277,
+        26277
+      ]
+    ],
+    "enlarged_local_abundance": "1048576000/508718587",
+    "enlarged_is_E_solution": false,
+    "new_exclusions": 0,
+    "general_finiteness_proved": false,
+    "lean_run": false
+  },
+  "claims_not_made": [
+    "H2 solution",
+    "global X bound",
+    "fixed-e finiteness",
+    "uniform complexity count",
+    "new finite exclusions",
+    "new kernel acceptance"
+  ],
+  "original_agent_files": [
+    {
+      "file": "general_X_attempt.md",
+      "bytes": 10861,
+      "sha256": "6e9d8ee26a881a2b9db021a2419e10b7c61c98980bcacc57e5fd0d85658015c1",
+      "git_blob": "5feb846331efcd0638a18b719e01a9cdc8453ba7"
+    },
+    {
+      "file": "general_fixed_e_attempt.md",
+      "bytes": 23573,
+      "sha256": "db687ad1670e4968d20b2efcf5c6b34711b56f40d76d5008ebcdb4629583b77b",
+      "git_blob": "c27ebac88ca9e050eecfffb6e8fc8ac62d49ba5b"
+    },
+    {
+      "file": "general_literature_attempt.md",
+      "bytes": 13491,
+      "sha256": "3798bdbee1fd7e902626e94bf991d35025b8a9520675c9829855dae3bae6a0bf",
+      "git_blob": "45110923652d0def059de49268af69490a738dad"
+    }
+  ]
+}

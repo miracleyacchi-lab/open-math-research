@@ -1,0 +1,74 @@
+{
+  "date_jst": "2026-12-07",
+  "scope": "Targeted primary and archive audit; not exhaustive literature or archive reproof",
+  "start_ledger_blob": "1d8d5ef96ff339b070869aad66f2cd9834e98cf3",
+  "concurrent_ledger_blob": "f878857e0c374dac38c4733d2475de5b6b08f431",
+  "target": {
+    "name": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+    "source_declaration_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+    "copy": "TARGET_H2.txt",
+    "changed": false,
+    "fresh_assignment_or_lease_check": false
+  },
+  "archive": [
+    {
+      "name": "R2 conditional bounded complexity",
+      "blob": "f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/b0e885d2487d6f824fbab8460b0bae887e1bb635/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean",
+      "scope": "Saved primary source theorem and final assumptions reread; no new kernel run"
+    },
+    {
+      "name": "Uniform forest tail",
+      "blob": "9efd3effeb28c1540141b1e8b034da6642640035",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/blob/ebd5421a47a724ae046024115785a43621d8e9f3/Erdos1052/Reports/joint-uncoloured-core-20261206/TAIL.md",
+      "scope": "Saved primary source and complete elementary rederivation"
+    },
+    {
+      "name": "Source-specific vertex-count Matveev bound",
+      "blob": "0f38a768ede5f3cd0bdc607533ec8a12b9633991",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-research/git/blobs/0f38a768ede5f3cd0bdc607533ec8a12b9633991",
+      "scope": "Full report freshly read; N counts all vertices, not roots; original Matveev proof not rechecked"
+    },
+    {
+      "name": "Concurrent boundary and two edits",
+      "blob": "4d03c8af017a64e84735247abe00d2c0ec345980",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/blob/b34c27145765c6b4be181e9f22ff07bd7c4293d3/Erdos1052/Reports/boundary-two-edits-20261207/PROOF.md",
+      "scope": "Full published proof freshly read; inherited dependent path theorem not reproved"
+    }
+  ],
+  "primary_literature": [
+    {
+      "title": "S. W. Graham, Unitary Perfect Numbers with Squarefree Odd Part",
+      "year": 1989,
+      "url": "https://www.fq.math.ca/Scanned/27-4/graham.pdf",
+      "scope": "Full six-page paper read by reviewer; root verified theorem and ascent argument"
+    },
+    {
+      "title": "Evertse, Schlickewei and Schmidt, Linear equations in variables which lie in a multiplicative group",
+      "year": 2002,
+      "url": "https://arxiv.org/pdf/math/0409604",
+      "doi": "10.2307/3062133",
+      "scope": "Primary introduction, Theorem 1.1, dimension dependence and scalar/product-rank discussion"
+    },
+    {
+      "title": "DeBoer, Non-Existence of Certain Unitary Perfect Numbers",
+      "year": 1993,
+      "url": "https://www.jstor.org/stable/24339941",
+      "scope": "Primary bibliographic identity; primary article text inaccessible; third-party OCR distinguished; no theorem imported"
+    },
+    {
+      "title": "Hargrave nearly squarefree odd part records",
+      "year": 2026,
+      "url": "https://zenodo.org/records/24713536",
+      "scope": "Original and metadata inaccessible; no theorem imported"
+    }
+  ],
+  "status": {
+    "H2_proved": false,
+    "new_finite_exclusions": 0,
+    "uniform_bound_proved": false,
+    "fixed_e_finiteness_proved": false,
+    "new_Lean_run": false,
+    "official_submission": false
+  }
+}
