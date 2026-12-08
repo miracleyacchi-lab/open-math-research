@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "scope": "Static source and exact-blob inspection of current research workflows and the local H1 assembly helper chain; no generation, Lean run or workflow dispatch.",
+  "observed_research_main": "06c6933eb23af81409b1bf69debb222d0c317262",
+  "network_reads_by_this_agent": {
+    "kind": "native gh Git blob API, research repository only",
+    "calls": 4,
+    "successes": 4,
+    "retries": 0,
+    "remote_mutations": 0
+  },
+  "result": "No dependency on any selected old branch was found in the inspected helper chain. No workflow YAML change is required for the two obsolete transport refs.",
+  "sources": [
+    {
+      "path": ".github/workflows/friedland-h1-candidates.yml",
+      "git_blob": "a856a9abf51131bcdd38051e2a8354ca48cbc770",
+      "bytes": 5905,
+      "sha256": "e8e50c8b904f9919fa0806a0a784242111fb6e344bf278a0ec0a59d3a74e5e87",
+      "local_file": "/tmp/lefttosolve-migration-20261208/artifact-audit/new-research-h1-candidates.yml"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/boundary-submission-recovery/prepare_boundary.py",
+      "git_blob": "1f8bd7cf85f84f27a9231e3b9ec4a668c0b84fdd",
+      "bytes": 47509,
+      "sha256": "79236eab6bd01f7fe21a3d7b7ef0aeb83f878324bfb1ed6632f963578e561842",
+      "local_file": "/tmp/lefttosolve-migration-20261208/artifact-audit/new-prepare_boundary.py",
+      "imports": [
+        "import argparse, hashlib, json, re, subprocess, sys, shutil, tempfile, zipfile",
+        "from pathlib import Path",
+        "import numpy as np"
+      ],
+      "external_execution_calls": [
+        {
+          "line": 609,
+          "expression": "subprocess.run([sys.executable, str(script), *map(str, args)], check=True)"
+        },
+        {
+          "line": 674,
+          "expression": "subprocess.run(cmd, cwd=repo, stdout=f, stderr=subprocess.STDOUT, timeout=900 if kind == 'Conditional' else 2400)"
+        }
+      ],
+      "selected_branch_name_matches": []
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/compact-certificate-recovery/regenerate.py",
+      "git_blob": "712e4e57258f0feb2bd996766aeebc6385bfde00",
+      "bytes": 6827,
+      "sha256": "38f973351c09ac760a7ed752a010f65fad378f09984afc3e23f153a9ed2c2830",
+      "local_file": "/tmp/lefttosolve-migration-20261208/artifact-audit/redirect-helper-regenerate.py",
+      "imports": [
+        "import argparse, hashlib, json, random, time",
+        "from pathlib import Path",
+        "import numpy as np"
+      ],
+      "external_execution_calls": [],
+      "selected_branch_name_matches": []
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/official-layout-recovery/build_s28_oma.py",
+      "git_blob": "28b4a08d23b795f79a8c66c9615b3729ebd50397",
+      "bytes": 13495,
+      "sha256": "448528c70787d4891d715bbae12a3464934e6c72de02879d9d157085ec9f0125",
+      "local_file": "/tmp/lefttosolve-migration-20261208/artifact-audit/redirect-helper-build_s28_oma.py",
+      "imports": [
+        "import argparse, hashlib, json, re",
+        "from pathlib import Path"
+      ],
+      "external_execution_calls": [],
+      "selected_branch_name_matches": []
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/official-layout-recovery/audit_and_stage.py",
+      "git_blob": "6fad53da820a36d76f59d25b4017f19edd6c41e9",
+      "bytes": 7577,
+      "sha256": "87c807380f45175a8cdc8240c185e53e510cba13f5ddccf48bd535acfc29303b",
+      "local_file": "/tmp/lefttosolve-migration-20261208/artifact-audit/redirect-helper-audit_and_stage.py",
+      "imports": [
+        "import argparse, hashlib, json, re, shutil",
+        "from pathlib import Path"
+      ],
+      "external_execution_calls": [],
+      "selected_branch_name_matches": []
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/lean-candidate-reconstruction/reconstruct_lean.py",
+      "git_blob": "1f4c1be78bbb25154d4d7f6cea473ac8f87d64b4",
+      "bytes": 13178,
+      "sha256": "873a5314592ffa56661e0e377f7a0467b95d950e4dd15b244e59100f000fa322",
+      "local_file": "/tmp/lefttosolve-migration-20261208/artifact-audit/redirect-helper-reconstruct_lean.py",
+      "imports": [
+        "import argparse",
+        "import hashlib",
+        "import json",
+        "from pathlib import Path"
+      ],
+      "external_execution_calls": [],
+      "selected_branch_name_matches": []
+    },
+    {
+      "path": ".github/workflows/legacy-phase9-check.yml",
+      "git_blob": "a8afa89811513f4847a67d048ce9eced03d8821b",
+      "bytes": 1031,
+      "sha256": "196ea9206309d93a3062175d1b574bd442823754d29ad237c35bf72ee29ed49a",
+      "local_file": "/tmp/lefttosolve-migration-20261208/redirect-draft/inputs/.github/workflows/legacy-phase9-check.yml"
+    }
+  ],
+  "local_repository_inputs_present": [
+    {
+      "path": "Friedland/Submissions/2026-12-08/formal-submit/BATCH_MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "046362aa4ffb255f42c3042d994c3c0b1747df58"
+    },
+    {
+      "path": "lean-toolchain",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a8afa7d1b02d96f0671eba854a8dc4b416beb473"
+    },
+    {
+      "path": "Friedland/Research/legacy/priority_seven/seven-even-square-radix/diagnostics/SevenSquareRadix.lean.in",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "269f2b80d116b860eec7c2568501a810ddab99e5"
+    },
+    {
+      "path": "Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83"
+    },
+    {
+      "path": "Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4"
+    },
+    {
+      "path": "Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a"
+    },
+    {
+      "path": "Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5"
+    },
+    {
+      "path": "Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b"
+    },
+    {
+      "path": "Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9"
+    },
+    {
+      "path": "Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6"
+    },
+    {
+      "path": "Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+      "mode": "100644",
+      "type": "blob",
+      "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593"
+    }
+  ],
+  "execution_scope": [
+    "The H1 wrapper runs the four named local Python helper scripts and itself; optional diagnostics run lake env lean in the current research checkout.",
+    "The four helpers import only Python standard-library modules and NumPy; none invokes another script, dynamic code loader, Git command or network client.",
+    "Historical candidate bytes, BATCH_MANIFEST.json, the archived template and lean-toolchain are read from current research repository paths.",
+    "Workflow package setup, Lean/Mathlib provisioning and ordinary action downloads are not old-fork branch dependencies and were not re-audited as part of this bounded check."
+  ],
+  "limits": [
+    "This static inspection establishes source/branch dependency scope, not successful candidate generation, mathematical correctness or official acceptance.",
+    "Keep the current research source paths; the audit does not authorize removal of those files."
+  ]
+}

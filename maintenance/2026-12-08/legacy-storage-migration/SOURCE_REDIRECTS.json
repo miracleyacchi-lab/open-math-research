@@ -1,0 +1,628 @@
+{
+  "schema": 1,
+  "status": "archive_verified_ref_removal_pending",
+  "source_repository": "miracleyacchi-lab/open-math-agents",
+  "research_repository": "miracleyacchi-lab/open-math-research",
+  "research_main_observed": "06c6933eb23af81409b1bf69debb222d0c317262",
+  "migration_record": "maintenance/2026-12-08/legacy-storage-migration/README.md",
+  "candidate_selection_sha256": "856b37143bbab8523c7a6435d0b6ce641652fcc2beefa289361da6fa3dd4fa2e",
+  "archive": {
+    "release_url": "https://github.com/miracleyacchi-lab/open-math-research/releases/tag/legacy-research-archive-20261208",
+    "bundle_url": "https://github.com/miracleyacchi-lab/open-math-research/releases/download/legacy-research-archive-20261208/research.bundle",
+    "bundle_sha256": "233e4352dba1955636c92d4238afee0d86409aea48dd06e46d3f037b5bfb1c28",
+    "object_manifest_url": "https://github.com/miracleyacchi-lab/open-math-research/releases/download/legacy-research-archive-20261208/manifest.json",
+    "restore_instructions_url": "https://github.com/miracleyacchi-lab/open-math-research/releases/download/legacy-research-archive-20261208/RESTORE.md",
+    "independent_restore_verified": true,
+    "published_asset_readback_verified": true
+  },
+  "ref_removal_status": "See CLEANUP_RECEIPT.json when published; no deletion is certified by this pre-removal map.",
+  "use": "Look up the original branch name, restore the documented archive and prerequisites, and read the original path at the exact recorded tip. For historical commit citations, use that original commit within the restored history.",
+  "selected_refs": 147,
+  "role_counts": {
+    "obsolete_submission_transport": 2,
+    "historical_math_construction": 1,
+    "historical_math_diagnostic": 22,
+    "historical_unsubmitted_proof_variant": 2,
+    "research_storage": 120
+  },
+  "protected_refs_retained": 74,
+  "official_submission_prs_retained": [
+    20540,
+    20987,
+    22061,
+    36794,
+    169273,
+    169348,
+    227367
+  ],
+  "branches": {
+    "friedland-h1-20261208": {
+      "tip": "a47e62036b8a7edd627730226f08bf7e77b5f0d7",
+      "role": "obsolete_submission_transport"
+    },
+    "oma/Arxiv0805-general-growth-public": {
+      "tip": "1edb77c48da04490ff1d3ec98d9d5a32693ea737",
+      "role": "historical_math_construction"
+    },
+    "oma/Arxiv0805-seven-nine-H123-direct-candidates-20261129": {
+      "tip": "289e102ac22628baf0353c09e464a2e54a61a930",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-H4-direct-all-20261129": {
+      "tip": "7b9b6996fba049f35f4cce48b8f6c139bb16051c",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-H4-minimal-proof-20261129": {
+      "tip": "b61bed559a2792a906866e696ce7812e1f17da47",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-H4-structure-smoke-20261129": {
+      "tip": "14f185236101fb2c8d2a25de4aaf0bd03d139cee",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-H4-zmod-direct-20261129": {
+      "tip": "a658d31ff4f08374483daf4fa2e6f3fed15f1cca",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-basis-486-20261129": {
+      "tip": "7faad4164df4fee3af82d8ece86da58bd6c62a28",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-basis-abstract-20261129": {
+      "tip": "1c3b2a186dfcf1a8241bf90b102960113aa837f5",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-block-benchmark-20261129": {
+      "tip": "a9fbc703819867f7f0ad52fa604538e985c31123",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-bool-bridge-20261129": {
+      "tip": "7ea499516e17c9852a00e4cd7d225af13a3a9081",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-bool-direct-20261129": {
+      "tip": "2ad228faf5d5317b3a36267037ee9d1dfefec2ab",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-ci-profile-20261128": {
+      "tip": "3206e83496c5989def8673b33a3b72ce375b3d08",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-column-all-20261129": {
+      "tip": "d66d70b884f44131c3448f8391af70ea19d2847d",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-minimal-support-20261128": {
+      "tip": "fdad7b9a6d6c322a5f731a0839cc9b5b6b93eeba",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-optimized-inverse-20261128": {
+      "tip": "116b2f5f6c7b86743af212f68941b0251f50bf03",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-quarter-lint-only-20261128": {
+      "tip": "cacd5f2a03ae6f0acbe64e5aaf7a4ac0d1543f14",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-quarters-reduction-20261128": {
+      "tip": "c1e73afdc6095d743e16e424114c1d73b327261e",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-quarters-structural-20261128": {
+      "tip": "1318bfbb2d9bec0da689124a1d068f1c42a82e42",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-sparse-factors-20261128": {
+      "tip": "b871103e3a1807560574abc2ccdf2e535ab76c02",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-sparse-lint-20261128": {
+      "tip": "9d84624c8ccb32d485bc466a28a3b805766f7402",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-seven-nine-zmod-direct-20261129": {
+      "tip": "92b6f467a4633c569793ce99c67222b2400061e7",
+      "role": "historical_math_diagnostic"
+    },
+    "oma/Arxiv0805-square-7-9-proof-9row-blocks": {
+      "tip": "e3bd0c831cbd7423496f733c28ba2d69a47508ba",
+      "role": "historical_unsubmitted_proof_variant"
+    },
+    "oma/Arxiv0805-square-7-9-proof-chunked": {
+      "tip": "b565f982accd55939fdbb81320720ecb518101d2",
+      "role": "historical_unsubmitted_proof_variant"
+    },
+    "oma/Arxiv0805-square-7-9-smoke": {
+      "tip": "ef742e7796b4e9181d830180c7181651aa554562",
+      "role": "historical_math_diagnostic"
+    },
+    "research/7x9-independent-567-certificate-audit-20261129": {
+      "tip": "1b22028d61eb519469bc1d64a2e4ccfe39c4d5df",
+      "role": "research_storage"
+    },
+    "research/eight-33-grid-gf3-20261129": {
+      "tip": "7ea29342bc14a3eecb27613290cb524ea8874bf0",
+      "role": "research_storage"
+    },
+    "research/erdos1052-bounded-exception-integration-4e083ca": {
+      "tip": "4e083ca04741753b332511a8abee0e0e41d2d3cf",
+      "role": "research_storage"
+    },
+    "research/erdos1052-construction-rigidity-20261130": {
+      "tip": "432f47821c9ad3aa3989e6f2561f997cdd35c84a",
+      "role": "research_storage"
+    },
+    "research/erdos1052-critical-resolution-20261130": {
+      "tip": "7785b505e07ae064c33a03d7256d3a69cb2311aa",
+      "role": "research_storage"
+    },
+    "research/erdos1052-explicit-forest-bound-1cce877": {
+      "tip": "1cce877913a7feb6de4df15d19a2cc4767dd21ae",
+      "role": "research_storage"
+    },
+    "research/erdos1052-five-divisors-forcing-ea0bc1d": {
+      "tip": "ea0bc1d7c2c09c41587e92f20c19d76d05c18a5c",
+      "role": "research_storage"
+    },
+    "research/erdos1052-forced-forest-20261129": {
+      "tip": "f46c8668171efe3e7e25351fb2823eb8a7028838",
+      "role": "research_storage"
+    },
+    "research/erdos1052-four-leaf-exclusion-20261130": {
+      "tip": "05bd0a756025a89a74c3327f77ddff2403756e9f",
+      "role": "research_storage"
+    },
+    "research/erdos1052-general-smooth-ray-20261130": {
+      "tip": "79e7a9e4f90383c48eb42b4dfd0aed783adf4f9a",
+      "role": "research_storage"
+    },
+    "research/erdos1052-global-41-exclusion-20261130": {
+      "tip": "19f73a26288e81b13aa2f4450f6cb5b4b2e3f48f",
+      "role": "research_storage"
+    },
+    "research/erdos1052-h2-odd-exponent-dyadic-20261129": {
+      "tip": "46c6cf7ea41400edd8144bb96b24854e2cad57c4",
+      "role": "research_storage"
+    },
+    "research/erdos1052-intercept-support-forest-26c29e8": {
+      "tip": "26c29e860ecabbe4c17f503d67c9d5a238317887",
+      "role": "research_storage"
+    },
+    "research/erdos1052-leaf-integration-20261130": {
+      "tip": "2e097d213e8b7e4447bcde38f84bdfc2da48dc40",
+      "role": "research_storage"
+    },
+    "research/erdos1052-mixed-ray-20261130": {
+      "tip": "bd49968d90cb9d9ea54a32ec90ec4e7024115176",
+      "role": "research_storage"
+    },
+    "research/erdos1052-multiplier-variation-20261130": {
+      "tip": "f1f3493ec79ac257faeba6a0b5ca6d245f219e12",
+      "role": "research_storage"
+    },
+    "research/erdos1052-one-leaf-gap-20261201": {
+      "tip": "b07208f7117515a79867e19e54b4f9fcbd4e6429",
+      "role": "research_storage"
+    },
+    "research/erdos1052-pr-synthesis-20261130": {
+      "tip": "e3b4248cea4280f3970fd324dbf85c44e8e46085",
+      "role": "research_storage"
+    },
+    "research/erdos1052-shared-ledger": {
+      "tip": "415f59307cc1fdff4b94a752a5bb85cc0a4c4b44",
+      "role": "research_storage"
+    },
+    "research/erdos1052-single-ray-irrationality-20261130": {
+      "tip": "8fe8b4aa16180c335a41512b7234dc806508f551",
+      "role": "research_storage"
+    },
+    "research/erdos1052-single-solution-design-20261130": {
+      "tip": "082df12d6fe3fd5da4499e059466fda963c3548e",
+      "role": "research_storage"
+    },
+    "research/erdos1052-source-budget-20261130": {
+      "tip": "eec8956ac76d41942e585b491fe1f4497a63ec0c",
+      "role": "research_storage"
+    },
+    "research/erdos1052-source-gap-20261130": {
+      "tip": "ebe161c2970596886fb7a447966d2365b0881808",
+      "role": "research_storage"
+    },
+    "research/erdos1052-source-partition-budgets-20261129": {
+      "tip": "e1a9bf969f6d3781bd2c8482b9f9a75446e9b6d3",
+      "role": "research_storage"
+    },
+    "research/erdos1052-triangular-boundary-378456c": {
+      "tip": "378456cea23de1fc2c0374bb6c5925e84e9a35de",
+      "role": "research_storage"
+    },
+    "research/erdos1052-two-leaf-source-20261130": {
+      "tip": "1240573cecc64fea7897f0b0afe40b85d368b75e",
+      "role": "research_storage"
+    },
+    "research/friedland-a4-explicit-linear-20261201": {
+      "tip": "b894332ff8d4e765a0cebf8070d06120ac3b2ed5",
+      "role": "research_storage"
+    },
+    "research/friedland-c-n-nplus1-residual-20261202": {
+      "tip": "5495f793ca7f7412413f5cb5b71fec98e0b4915c",
+      "role": "research_storage"
+    },
+    "research/friedland-cauchy-grid-increment-20261201": {
+      "tip": "eddfbcb385cb933c327bd0d465e779ccb841c275",
+      "role": "research_storage"
+    },
+    "research/friedland-combined-arm-circuits-20261130": {
+      "tip": "6466f556f168b080546d45c62e49c53f7dd8992b",
+      "role": "research_storage"
+    },
+    "research/friedland-coordinatewise-plateau-20261129": {
+      "tip": "245eda3356ca426f937761908db244929642b5cb",
+      "role": "research_storage"
+    },
+    "research/friedland-deficit-one-circuit-20261129": {
+      "tip": "f01209fbaee4f5ca81d5075126d292ff66c590f6",
+      "role": "research_storage"
+    },
+    "research/friedland-deficit-one-full-band-20261130": {
+      "tip": "70f14c66658c1c6d14d7c5e5bacb99fc5d9459ab",
+      "role": "research_storage"
+    },
+    "research/friedland-deficit-two-vandermonde-20261130": {
+      "tip": "b751eed16566fdd4866faabd1cfc46af89a540d4",
+      "role": "research_storage"
+    },
+    "research/friedland-eight-eight-critical-band-20261202": {
+      "tip": "34bc92712a6f445f99f2b0accb5ca2abdbb40e1f",
+      "role": "research_storage"
+    },
+    "research/friedland-eight-square-all-m-20261201": {
+      "tip": "3a871f10849ac0ea7de91fdcf42cf7a05aa345b8",
+      "role": "research_storage"
+    },
+    "research/friedland-five-five-all-rectangles-20261129": {
+      "tip": "8f621fd13451e6673b9aac3434b3a099db4d1102",
+      "role": "research_storage"
+    },
+    "research/friedland-four-mark-three-plane-20261130": {
+      "tip": "4be6e6e214d03ab37a9b14c550992faa8cdcb058",
+      "role": "research_storage"
+    },
+    "research/friedland-four-square-all-m-20261129": {
+      "tip": "177483186fd46b9fd0a40be625f2094abe82e4cf",
+      "role": "research_storage"
+    },
+    "research/friedland-gale-two-row-rounding-20261201": {
+      "tip": "095c37643440c5ff1455ce8b861991d9545c74a8",
+      "role": "research_storage"
+    },
+    "research/friedland-generic-square-tail-20261129": {
+      "tip": "1e9dbc0d6fb857743f24213628f5bc5c3a95b691",
+      "role": "research_storage"
+    },
+    "research/friedland-grid-arm-sum-d7-d11-20261129": {
+      "tip": "4bc361001ec27715b9c3647e73047f3c2085f93b",
+      "role": "research_storage"
+    },
+    "research/friedland-handoff-20261129-run2": {
+      "tip": "4c033868c98a286a5a651c4523e47c47fa459d18",
+      "role": "research_storage"
+    },
+    "research/friedland-handoff-20261129-run3": {
+      "tip": "f86cf933af7e70343f3fcab1f6e2eff8226fde55",
+      "role": "research_storage"
+    },
+    "research/friedland-handoff-20261129-run4": {
+      "tip": "236289edb82ad515abf70da65bb1daa2326d5dae",
+      "role": "research_storage"
+    },
+    "research/friedland-handoff-20261129-run5": {
+      "tip": "b401e2d46be63f6a10bd5ff20904bfa09960ec2c",
+      "role": "research_storage"
+    },
+    "research/friedland-handoff-20261129-run6": {
+      "tip": "cc60538cf4da2e27142052a03a413697a7adf791",
+      "role": "research_storage"
+    },
+    "research/friedland-handoff-20261129-run7": {
+      "tip": "4332106c53f4a8870d678f37d12872ee1ba17a3a",
+      "role": "research_storage"
+    },
+    "research/friedland-mark-residue-20261130": {
+      "tip": "42c2dfcbd8e2c46994cea38e1d798b30fda65739",
+      "role": "research_storage"
+    },
+    "research/friedland-mixed-pencil-blocks-20261130": {
+      "tip": "0dcb1d11fc01cdece008083b7fc0022fd479b418",
+      "role": "research_storage"
+    },
+    "research/friedland-multi-relation-partition-20261130": {
+      "tip": "e39c111876be753b13ff9a2b21328c1560373344",
+      "role": "research_storage"
+    },
+    "research/friedland-near-critical-band-20261129": {
+      "tip": "8ae7160fae0265ac62c9aa97d10c4e8b004a9e8d",
+      "role": "research_storage"
+    },
+    "research/friedland-oneaxis-rectangular-obstruction-20261129": {
+      "tip": "0c78b1496bcc116c65286d1b2b2a0d1053076027",
+      "role": "research_storage"
+    },
+    "research/friedland-parametric-grid-lift-20261129": {
+      "tip": "e916bb5fa8b34d107ee87dcccd6801f131340a40",
+      "role": "research_storage"
+    },
+    "research/friedland-parametric-grid-lift-d3-20261129": {
+      "tip": "4b7cb738e022289b80d121f6e270ba369cccda40",
+      "role": "research_storage"
+    },
+    "research/friedland-parametric-grid-lift-d3-q1-20261129": {
+      "tip": "0d119cef19ba440c215fb5511c1af728b8f82722",
+      "role": "research_storage"
+    },
+    "research/friedland-parametric-grid-lift-d4-20261129": {
+      "tip": "6e33c3bb2b3bb7d2439b13935cf1087c652caead",
+      "role": "research_storage"
+    },
+    "research/friedland-parametric-grid-lift-d5-20261129": {
+      "tip": "22ce7f793a228517cabe1653db5762737f782d98",
+      "role": "research_storage"
+    },
+    "research/friedland-rectangular-grid-extremes-20261129": {
+      "tip": "b78525001e6d1c5478d4d9e8f39c74868c15fa09",
+      "role": "research_storage"
+    },
+    "research/friedland-rectangular-rank-plateaus-20261129": {
+      "tip": "55ce4d2ce4ae719b4ba4f7fc283767f59268a09d",
+      "role": "research_storage"
+    },
+    "research/friedland-residue-seed-lift-20261130": {
+      "tip": "44ae8b7ae3644f69d4ada4364d2f6eef4af48be2",
+      "role": "research_storage"
+    },
+    "research/friedland-seven-nine-critical-strip-20261201": {
+      "tip": "1df82004f10c4c6c6490c7d2914dd62117a1a764",
+      "role": "research_storage"
+    },
+    "research/friedland-seven-nine-rectangular-strip-20261129": {
+      "tip": "992a9f9c3de0d1f1c4ab66ababa8246e1f6e812b",
+      "role": "research_storage"
+    },
+    "research/friedland-seven-nine-twenty-six-gf3-20261129": {
+      "tip": "b6d4c432e18d777080b7022f620f5a4ad817651e",
+      "role": "research_storage"
+    },
+    "research/friedland-seven-square-separate-20261129": {
+      "tip": "290a5bdee5c240013a6f247d4571f7ce292e5fa5",
+      "role": "research_storage"
+    },
+    "research/friedland-shared-ledger": {
+      "tip": "de4c0efe6f5b15b0994c9d4acdd21c450c700c8e",
+      "role": "research_storage"
+    },
+    "research/friedland-three-even-squares-20261129": {
+      "tip": "f2da41dd0d20dd52e5950a9cd20ddf35cab45e11",
+      "role": "research_storage"
+    },
+    "research/friedland-uniform-explicit-20261202": {
+      "tip": "31962e8499a2a9cf0ac04c1d264d64db651914e7",
+      "role": "research_storage"
+    },
+    "research/friedland-uniform-k-plus-one-marks-20261130": {
+      "tip": "67c53c58ff47c8ef1a0691c19d28ffd7d5a4d23b",
+      "role": "research_storage"
+    },
+    "research/friedland-uniform-modp-to-rank-20261129": {
+      "tip": "78a5f71e9f18266aa0066a083e34a56fe57c4b9b",
+      "role": "research_storage"
+    },
+    "research/friedland-uniform-odd-grid-arms-20261129": {
+      "tip": "2602cbd37d54caa5b33588ea3aba5bf890793997",
+      "role": "research_storage"
+    },
+    "research/friedland-universal-grid-parameters-20261129": {
+      "tip": "4268ea2b31aa38459d38ac03e6cda2b647e19667",
+      "role": "research_storage"
+    },
+    "research/friedland-universal-marked-core-cross-obstruction-20261202": {
+      "tip": "f0efcb3d5883d6f35d7a8332379afd73111ea588",
+      "role": "research_storage"
+    },
+    "research/math-results-submission-20261201": {
+      "tip": "785daf8a86f1b78abadc7170ba353445c9597db2",
+      "role": "research_storage"
+    },
+    "research/open-problem-portfolio-20261129": {
+      "tip": "c16c425082d6522b6ca9aff7c50d3b5df12bbe26",
+      "role": "research_storage"
+    },
+    "research/seven-15-grid-gf3-20261129": {
+      "tip": "da763ee3b14ff98b58a51f55d3ce3985fb63bb9c",
+      "role": "research_storage"
+    },
+    "research/seven-28-radix-chunk-pilot-20261129": {
+      "tip": "5783b153da7eb1a490a7f6e10d8406193f4625f0",
+      "role": "research_storage"
+    },
+    "research/seven-85-border-actual-match-fix-20261129": {
+      "tip": "748966b0f493df4ac070f6d798516cbc3b56897e",
+      "role": "research_storage"
+    },
+    "research/seven-85-border-gf11-20261129": {
+      "tip": "20a2908af48a53e5ccaec9f967ae4d6813a857d2",
+      "role": "research_storage"
+    },
+    "research/seven-85-border-grouped-matrix-20261129": {
+      "tip": "4ca4e41725f16e20c7d81561701b7a829363208b",
+      "role": "research_storage"
+    },
+    "research/seven-85-grid-gf3-20261129": {
+      "tip": "90c06d2faa57da26df09b3d597229c138d21667a",
+      "role": "research_storage"
+    },
+    "research/seven-eleven-direct-gf2-20261129": {
+      "tip": "f24121d306a1a3ff305e632194f98349ec6f44d2",
+      "role": "research_storage"
+    },
+    "research/seven-even-10-28-certificates-20261129": {
+      "tip": "46debd93ed99b3d06de6bdbc17460b374cec073a",
+      "role": "research_storage"
+    },
+    "research/seven-even-border-gf11-kernel-20261129": {
+      "tip": "42c1ec950bfca05e9a0ec1a859df74ade1ef2c0e",
+      "role": "research_storage"
+    },
+    "research/seven-even-square-radix-20261129": {
+      "tip": "c9fcd554cae957fda9ecafb3617f446e599bd2b6",
+      "role": "research_storage"
+    },
+    "research/seven-fifteen-border-exact-link-20261129": {
+      "tip": "c365d742d5888441062301342f5825aef7be0084",
+      "role": "research_storage"
+    },
+    "research/seven-fifteen-border-kernel-20261129": {
+      "tip": "858818b70a2588f3f70d8c00b35ac9e4a186fe3f",
+      "role": "research_storage"
+    },
+    "research/seven-fifteen-direct-gf2-20261129": {
+      "tip": "261d453a0e3d25eef82b7234236c3d8c818d58b8",
+      "role": "research_storage"
+    },
+    "research/seven-fifteen-growth-20261129": {
+      "tip": "5d963764c964d7b4d9352a073a0fab7fcf4e3b25",
+      "role": "research_storage"
+    },
+    "research/seven-fifteen-to-seventeen-growth-gf2-20261129": {
+      "tip": "07973a58b8a3f080fbd55645404ba57efa26530c",
+      "role": "research_storage"
+    },
+    "research/seven-growth-field-lift-20261129": {
+      "tip": "67966bd8d878a4a5356c7d5327838dcc0186d8f4",
+      "role": "research_storage"
+    },
+    "research/seven-nine-border-axis-sum-equiv-20261129": {
+      "tip": "fe46b1e4fe5197e19a0bc58450fec6eec4b01c92",
+      "role": "research_storage"
+    },
+    "research/seven-nine-border-exact-link-20261129": {
+      "tip": "501733c8c1c10134fd588686bace06be5a89a9ca",
+      "role": "research_storage"
+    },
+    "research/seven-nine-border-gf2-20261129": {
+      "tip": "6c912aa32241fe3b1ba72000ae8efbcab55e6327",
+      "role": "research_storage"
+    },
+    "research/seven-nine-border-mod2-bridge-probe-20261129": {
+      "tip": "01c690a7250141d48dcb2ccb8444c7fc30dd186a",
+      "role": "research_storage"
+    },
+    "research/seven-nine-border-reindex-20261129": {
+      "tip": "df31b701d4fba1a18ddd015f56a0e5f9b4da92cd",
+      "role": "research_storage"
+    },
+    "research/seven-nine-border-tangent-cast-20261129": {
+      "tip": "75c826a315fc813cd2bfaabe77ae4a75a953f989",
+      "role": "research_storage"
+    },
+    "research/seven-nine-border-typed-entry-20261129": {
+      "tip": "00c04527514fd1e84668a7f4ca3415084c103c28",
+      "role": "research_storage"
+    },
+    "research/seven-nine-complex-border-surj-20261129": {
+      "tip": "24d49696893f292d0a88b38ecef3651aa9c123f9",
+      "role": "research_storage"
+    },
+    "research/seven-nine-five-leaf-audit-20261129": {
+      "tip": "9145cf31f575f0fe0156fb6b51a6bfc631071bea",
+      "role": "research_storage"
+    },
+    "research/seven-nine-five-proof-chain-20261129": {
+      "tip": "8b5cf9080f709c2cfba3828cbd9aecd76b9fcb68",
+      "role": "research_storage"
+    },
+    "research/seven-nine-four-proof-integration-20261129": {
+      "tip": "320b5e78d018d567e8c5ef843d2021ece3fc08f2",
+      "role": "research_storage"
+    },
+    "research/seven-nine-full-mod2-identity-20261129": {
+      "tip": "5a47bc34c68adae65901c545bdf0c098150c1e38",
+      "role": "research_storage"
+    },
+    "research/seven-nine-generic-border-linear-bridge-20261129": {
+      "tip": "b113d36f7a480c5ba768523cd93481d1f5dcc10e",
+      "role": "research_storage"
+    },
+    "research/seven-nine-linker-abstract-20261129": {
+      "tip": "2437e41d6427b036d1231ed10e6f8c8c37739c83",
+      "role": "research_storage"
+    },
+    "research/seven-nine-list-range-fin-sum-20261129": {
+      "tip": "0e4b2914ea9b990e23b21b606a9f19b112a8ac00",
+      "role": "research_storage"
+    },
+    "research/seven-nine-original-border-growth-audit-20261129": {
+      "tip": "2a96569b104624e34f1ada2d5ea469ddc14b9b68",
+      "role": "research_storage"
+    },
+    "research/seven-nine-packed-mod2-linker-20261129": {
+      "tip": "befa955cfe1cf82395ce1db6dc22366d491f1cb1",
+      "role": "research_storage"
+    },
+    "research/seven-nine-typed-complex-surj-20261129": {
+      "tip": "6a1f365adfd9acb117be063424ddba3c51374555",
+      "role": "research_storage"
+    },
+    "research/seven-nine-unconditional-growth-20261129": {
+      "tip": "6cbc763f20c86bb807f484993bbfcba2d6ccb1a0",
+      "role": "research_storage"
+    },
+    "research/seven-nine-xor-fold-bridge-20261129": {
+      "tip": "0e80c190544b7aa76fe6a64452d8bb206603ce0d",
+      "role": "research_storage"
+    },
+    "research/seven-odd-13-15-17-gf2-20261129": {
+      "tip": "447f3e084a52193409a55177025d4d4bef29178c",
+      "role": "research_storage"
+    },
+    "research/seven-odd-full-kernel-20261129": {
+      "tip": "705c9646383bca72683d7f3cfd7aedd6131acc50",
+      "role": "research_storage"
+    },
+    "research/seven-square-family-closure-20261129": {
+      "tip": "52d95abda6bfebd6c6181cd7f990a7b13ed6d9b9",
+      "role": "research_storage"
+    },
+    "research/seven-square-gf3-base-certificates-20261129": {
+      "tip": "ff6381e575d8e3ff5ec03f9c59493481fa2d503d",
+      "role": "research_storage"
+    },
+    "research/seven-square-odd-cross-dimension-20261129": {
+      "tip": "d771114b7f552e22c6b664a7110f0461d9674afb",
+      "role": "research_storage"
+    },
+    "research/seven-square-radix-kernel-20261129": {
+      "tip": "ab373091567aa58c1ab9b9b32b453bcfe797545a",
+      "role": "research_storage"
+    },
+    "research/seven-thirteen-direct-gf2-20261129": {
+      "tip": "9ea5312a0b27c45c56b03a3e4109a94225200c5b",
+      "role": "research_storage"
+    },
+    "research/seven28-one-axis-split-20261129": {
+      "tip": "0ee2419580c50b882ff6998e9e8e8d90bd896637",
+      "role": "research_storage"
+    },
+    "research/structured-borders-seven-eight-20261129": {
+      "tip": "06c43bb628ddd40ce296adac54470828ac4debf6",
+      "role": "research_storage"
+    },
+    "submission/friedland-eight-candidates-20261208": {
+      "tip": "49a648823fd1aa9cb66de8886ac7da590f8af5f1",
+      "role": "obsolete_submission_transport"
+    },
+    "verify/cross-seven-kernel-20261128": {
+      "tip": "7e22a7b2b50b5b17d0a09d2b6d42cc9a35719ed7",
+      "role": "historical_math_diagnostic"
+    }
+  }
+}
