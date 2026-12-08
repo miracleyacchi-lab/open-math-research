@@ -19,16 +19,13 @@ concurrency:
 jobs:
   assemble:
     if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           fetch-depth: 1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13.5'
       - name: Recover the seven unchanged historical candidates
         shell: bash
         run: |
@@ -62,8 +59,13 @@ jobs:
           path: ${{ runner.temp }}/friedland-first-seven-UNCOMPILED.zip
           retention-days: 7
           if-no-files-found: error
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
       - name: Install numerical generation dependency
-        run: python3 -m pip install numpy==2.3.5
+        run: |
+          python3 --version
+          python3 -m pip install numpy==2.3.5
       - name: Assemble and audit the 96-candidate packet
         shell: bash
         run: |
@@ -87,7 +89,7 @@ jobs:
   lean-conditional:
     needs: assemble
     if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
@@ -96,7 +98,7 @@ jobs:
           fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13.5'
+          python-version: '3.13'
       - run: python3 -m pip install numpy==2.3.5
       - uses: actions/download-artifact@v4
         with:
