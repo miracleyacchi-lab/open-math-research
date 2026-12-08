@@ -271,3 +271,4 @@ import ResearchVerification.Friedland.ForestCollisionBudget
 import ResearchVerification.Erdos1052.MonotoneFiveArithmetic
 import ResearchVerification.Friedland.GraphPacketBudget
 import ResearchVerification.Erdos1052.DivisorAlphabetArithmetic
+import ResearchVerification.Friedland.OneThirdGridArithmetic
