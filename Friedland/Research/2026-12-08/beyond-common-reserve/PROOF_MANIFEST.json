@@ -1,0 +1,617 @@
+{
+  "date_jst": "2026-12-08",
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2",
+  "source_snapshot": "bee8349fe4b3866e8f0d0310abadb1a4771b01dc",
+  "scope": "Audited paper proofs, exact controls and CI evidence. Geometric theorems are not Lean formalized.",
+  "bundle_files": [
+    {
+      "path": "EXACT_SHARP_TAIL.md",
+      "sha256": "7ac2b714a11e9aa347daac891bd2edc9f4ca1efc1c24ae46b2c6ab771baeecf9",
+      "bytes": 9609
+    },
+    {
+      "path": "FULL_ASSEMBLY_CHECKS.json",
+      "sha256": "35806fd7564e252f7af55d9701f9f2a1d5dd0362a111256ea3fca25e6a41e95a",
+      "bytes": 675
+    },
+    {
+      "path": "FULL_TAIL_SOURCE_MANIFEST.json",
+      "sha256": "792940b38cd3ab96f2c22140a7ec2fff48d37dc3b2f9d915827f63d69623908f",
+      "bytes": 1818
+    },
+    {
+      "path": "FULL_THREE_FIFTHS_TAIL.md",
+      "sha256": "3019cf7e4e4f81aa101fedf55961f2e372f93842e702984b1a0c411f06b8024d",
+      "bytes": 9460
+    },
+    {
+      "path": "FULL_UNIVERSAL_DETECTOR.md",
+      "sha256": "69f7dad69db5122a9c5d9836beee0f84a4d8daf27b725d26aed32c19a22a5105",
+      "bytes": 14260
+    },
+    {
+      "path": "FULL_UNIVERSAL_INDEPENDENT_AUDIT.md",
+      "sha256": "4e17814362bc7b017d6bac1b43c8ec4089e23117d31c25be4078f503818226ea",
+      "bytes": 7248
+    },
+    {
+      "path": "HISTORY_AND_LITERATURE.md",
+      "sha256": "13e077f4eb5b36e0ca233770a53b9edcdfa8e974c5f55bd08c3ff9a1d89f9f08",
+      "bytes": 8125
+    },
+    {
+      "path": "HISTORY_SOURCE_MANIFEST.json",
+      "sha256": "93fe22307373370fdbf5e56a3db4a685b65bc619836143a995c015dc9a7e3bdb",
+      "bytes": 3757
+    },
+    {
+      "path": "LEDGER_ENTRY.md",
+      "sha256": "7b144252d2cc745a5d1a9d4b2199e32380a5507a8f966775c3f3a4bd93f4cad6",
+      "bytes": 8684
+    },
+    {
+      "path": "OPEN_TASKS.md",
+      "sha256": "5cbb4dd01e3f0cfd1e5b10353a81bb656243cd92c96f67776d5c0dee75818774",
+      "bytes": 2929
+    },
+    {
+      "path": "README.md",
+      "sha256": "3e588c70aa936358ebbf5e35e4bda9c3567f5681b7a565640a55cd0de30e64d9",
+      "bytes": 8856
+    },
+    {
+      "path": "SHARP_TAIL_ARITHMETIC_CHECKS.json",
+      "sha256": "a6f8d469d322471311996455554a8ae017b31661a0bfe9d8c8f4f377843252b1",
+      "bytes": 2808
+    },
+    {
+      "path": "TAIL_SOURCE_MANIFEST.json",
+      "sha256": "845cea04554d0f2f326b7aad2dff463e1127c89e831aba1c6f8cef9ff9b0337e",
+      "bytes": 1649
+    },
+    {
+      "path": "THREE_FIFTHS_ARITHMETIC_CHECKS.json",
+      "sha256": "a29ea918cb4e64d7f6dece4744a298e6671282053866940c9f936872923dcab9",
+      "bytes": 6040
+    },
+    {
+      "path": "controls/FIRST_STRIPE_CHECKS.json",
+      "sha256": "09cb820e1acf2d71214ef4450cbea5174e94151624fd7b92130ad773736ae95d",
+      "bytes": 31033
+    },
+    {
+      "path": "controls/FIRST_STRIPE_RAW_AUDIT.md",
+      "sha256": "33ad4dd21df1f68aab13f76c00d305ac6b73792af8eb8e3869538e372cecef81",
+      "bytes": 10109
+    },
+    {
+      "path": "controls/INDEPENDENT_EIGHT_AUDIT.md",
+      "sha256": "03606dd873c8bdcaf13da1a7db64287c738e746541d514c481cc0617446368b4",
+      "bytes": 4889
+    },
+    {
+      "path": "controls/LEAN_ENVIRONMENT_STATUS.md",
+      "sha256": "c79d225a50152e9d7050b72cb1c6cd22cff8cceb82866380a3e6853b20c5e5bb",
+      "bytes": 6720
+    },
+    {
+      "path": "controls/MAIN_MERGE_VERIFICATION.json",
+      "sha256": "3822502c9686337bc2fb88a5b561667926b7b149f598336e95487163abae198d",
+      "bytes": 428971
+    },
+    {
+      "path": "controls/TEN_LOCAL_CHECKS.json",
+      "sha256": "b7e47b25637c913facd7cbf3a84ea0a5312f43f273b29013f7890e91a3c23df1",
+      "bytes": 6399
+    },
+    {
+      "path": "controls/TEN_LOCAL_COLUMN_THEOREM.md",
+      "sha256": "da6165f087eb7478104a4762f6256f511ddd3cb909bfe673d5eaa2b0984288b0",
+      "bytes": 10897
+    },
+    {
+      "path": "controls/first_stripe_controls.py",
+      "sha256": "a60059ba8d866a694e27e92362f02442e8fdce37315927050229e032763c2170",
+      "bytes": 14263
+    },
+    {
+      "path": "controls/verify_ten_local.py",
+      "sha256": "5310440c37c5acabc59beb74916ba133c41db94a04cc08c1ce63f451ff87eada",
+      "bytes": 7910
+    },
+    {
+      "path": "first_stripes/FIRST_STRIPE_CLASSIFICATION_AND_RECEIVERS.md",
+      "sha256": "06bee5f73c0ea15b17c5066f8da2c16948e8a3525b24e9e75f2f40bce0d32bb5",
+      "bytes": 21125
+    },
+    {
+      "path": "first_stripes/SOURCE_MANIFEST.json",
+      "sha256": "f6b7251c673bdafc5763c54c5a7ef1a7b0dd2e00744a2e9ff9fea1727c12fcf7",
+      "bytes": 1030
+    },
+    {
+      "path": "relations/EIGHT_LOCAL_CHECKS.json",
+      "sha256": "16c6fc0b2ef6d67d01b36991c923e86921a08391851bc66c83a509042a04e757",
+      "bytes": 777
+    },
+    {
+      "path": "relations/EIGHT_LOCAL_COLUMN_THEOREM.md",
+      "sha256": "cbb310a2714ce9ccb3952f13c9aba3438a3460d8c57925e05d05bbf66af73a69",
+      "bytes": 10180
+    },
+    {
+      "path": "relations/ELEVEN_LOCAL_CHECKS.json",
+      "sha256": "595c6e31b7bd1de32aa14b63f1e92c8b85cad09035f6a1b6f8cd1acc58636f33",
+      "bytes": 7285
+    },
+    {
+      "path": "relations/ELEVEN_LOCAL_COLUMN_THEOREM.md",
+      "sha256": "c55b96ab0d440ef9b015d00e3ecdf9e26369d747f0713cfe1b66a6efd8604a09",
+      "bytes": 9641
+    },
+    {
+      "path": "relations/ELEVEN_LOCAL_INDEPENDENT_REVIEW.md",
+      "sha256": "f4f9cf18aa33264d970c5f02cc99dff17dee0c03c6957cefde8f7175f6a5b4aa",
+      "bytes": 3954
+    },
+    {
+      "path": "relations/FIRST_STRIPE_INDEPENDENT_REVIEW.md",
+      "sha256": "8ee9a052ac07161fd4cc5b41faee1af70fa75976aa4e6019f8ad41cbf684f688",
+      "bytes": 3926
+    },
+    {
+      "path": "relations/FULL_TAIL_INDEPENDENT_REVIEW.md",
+      "sha256": "fee91f6bbfbecbd89bccf22f8fe78536e1227fb1d0fccff27c35b64c7607e35c",
+      "bytes": 4642
+    },
+    {
+      "path": "relations/FULL_UNIVERSAL_INDEPENDENT_REVIEW.md",
+      "sha256": "50aa7c93e7296cdd04067d69b9a872466ca923d0650f64b277ca30242c438c1d",
+      "bytes": 6952
+    },
+    {
+      "path": "relations/GLOBAL_ALLOCATION_AND_COUPLED_LOCAL_REVIEW.md",
+      "sha256": "6d95bf8d17e83b7779c3183f8ebeb816f3de05382c3241d481316f936f731028",
+      "bytes": 7263
+    },
+    {
+      "path": "relations/GLOBAL_ORDERED_ALLOCATION.md",
+      "sha256": "03f74ce49aed98e5b80e0a015217ed03d1b47d58e6a6bdcd9e32950ea9cbd860",
+      "bytes": 10578
+    },
+    {
+      "path": "relations/INDEPENDENT_AUDIT.md",
+      "sha256": "69eeaf7489c763403522dd980daf0adf4891996924bd81f94b822d1b100d212b",
+      "bytes": 7151
+    },
+    {
+      "path": "relations/ORDERED_ALLOCATION_CHECKS.json",
+      "sha256": "952f4f6132fb39be8c2b795e6fde9920cc70d3e38d1502e52580b74b0a335817",
+      "bytes": 399
+    },
+    {
+      "path": "relations/SHARP_RELATION_CHECKS.json",
+      "sha256": "12bd034c583fc7c714f343ea0a2cc7766ee5e04e2cc966649f2ef5badccda622",
+      "bytes": 4819
+    },
+    {
+      "path": "relations/SHARP_RELATION_STRATA.md",
+      "sha256": "e63b7ebc3c9acf63c2add0749db58487f6e55ede29ac353570b79eee1ba943e5",
+      "bytes": 18447
+    },
+    {
+      "path": "relations/SHARP_TAIL_INDEPENDENT_REVIEW.md",
+      "sha256": "3847d1c9c13601af22619ea832409ce12b6b6624886ec51e1758a292ef30c169",
+      "bytes": 3158
+    },
+    {
+      "path": "relations/SOURCE_MANIFEST.json",
+      "sha256": "60e4be0bc2543a7e24d7b01cb641493a323ab5b468b308c63aa91b4ade0bb203",
+      "bytes": 1328
+    },
+    {
+      "path": "relations/TEN_EIGHT_LOCAL_INDEPENDENT_REVIEW.md",
+      "sha256": "a2b5bcdfbf0407b8090fc0728182489e0e926903824189c933d02c5194d143a9",
+      "bytes": 5107
+    },
+    {
+      "path": "relations/verify_eight_local.py",
+      "sha256": "83bdaf7c75cb295488d07fa3a4744b393f93dff4d2e08e9f5ad51d83923b01e8",
+      "bytes": 4103
+    },
+    {
+      "path": "relations/verify_eleven_local.py",
+      "sha256": "46c427920222fca7f4db1227c734cd7fdfa888efaf3e5aefbb71cace7afd3b2e",
+      "bytes": 5486
+    },
+    {
+      "path": "relations/verify_ordered_allocation.py",
+      "sha256": "ef06b4e6724f7aa4f962583957f77bc2d1647a9b8ab3c3c231a1fb504de99692",
+      "bytes": 4739
+    },
+    {
+      "path": "relations/verify_sharp_relations.py",
+      "sha256": "acefa96616147f9b7ef750b642a45563ba160550966224f162c5294da70459a0",
+      "bytes": 4795
+    },
+    {
+      "path": "verify_bundle.py",
+      "sha256": "b3d5132f4d866b5ca4e687695644c6decd441b05cc980735efc47db3f7d2f6ea",
+      "bytes": 2197
+    },
+    {
+      "path": "verify_full_assembly.py",
+      "sha256": "f5811414d1f6287b01c4196d9f95c8d8874f60b6928232dce8c182df6a5ad8d5",
+      "bytes": 4190
+    },
+    {
+      "path": "verify_sharp_tail.py",
+      "sha256": "5cd6e9325718c902621aec75671602ad21d2fca90ba0dfc6fa849b690605f29a",
+      "bytes": 7283
+    },
+    {
+      "path": "verify_three_fifths_tail.py",
+      "sha256": "5780f00ee22d966e7f13c4e1dab5ab7f9e449b699c14283f2d044d8c7ecef507",
+      "bytes": 7949
+    }
+  ],
+  "pinned_inputs": [
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/root/LINEAR_CRITICAL_TAIL.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "8652977e170c8fc176a722b74412bd2713afc76aaf4a8554d6d8308dc932b4fe",
+      "bytes": 9503
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/ferrers/sources/OPENNESS_TRANSFER.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "3cd5d352547d86fdd30fbabe4875781961968d31e664e491288cb84d0cbbcb24",
+      "bytes": 10183
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/unrestricted-core-deformation-linear-tail/root/PARENT_QUANTIFIERS_AND_GRID.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "a50e7b5fb6c4b9268a542b2db368198213a7465256b40c6e029ec1be5f92c2b4",
+      "bytes": 4484
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/ci-stability-and-universal-detectors/HISTORY_AND_SCOPE.md",
+      "commit": "bee8349fe4b3866e8f0d0310abadb1a4771b01dc",
+      "sha256": "30fdfa2bf2384d7841d79a20b4bee68decd12202c78c84ca2b0832884866b4ce",
+      "bytes": 17823
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/ci-stability-and-universal-detectors/LITERATURE_AUDIT.md",
+      "commit": "bee8349fe4b3866e8f0d0310abadb1a4771b01dc",
+      "sha256": "99e62b75ebabd3deeb55a193533b2977a1c4e6d11256a03868d6bf00ab52b3d5",
+      "bytes": 9803
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/collision-normalized-jets/PROOF.md",
+      "commit": "bee8349fe4b3866e8f0d0310abadb1a4771b01dc",
+      "sha256": "e677a4c85585f034820b57b4af84fa65b47f5a65e2bdaf1a3a68ed37a18ccd17",
+      "bytes": 5475
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/collision-normalized-jets/AUDIT.md",
+      "commit": "bee8349fe4b3866e8f0d0310abadb1a4771b01dc",
+      "sha256": "2535992687532dc1330a4f755501e347e83ed1519968438525f7f6015faec729",
+      "bytes": 4397
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/collision-normalized-jets/verify.py",
+      "commit": "bee8349fe4b3866e8f0d0310abadb1a4771b01dc",
+      "sha256": "799d46321cedf43243a453579cb4af30da13a92eec551a1f93cf107aaf2ad1a9",
+      "bytes": 4128
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/collision-normalized-jets/valuation.py",
+      "commit": "bee8349fe4b3866e8f0d0310abadb1a4771b01dc",
+      "sha256": "e4aaeae5b89829ff9c9bbb87f5d4785f5a7840bd413f45f824e05b2f279be44a",
+      "bytes": 2833
+    },
+    {
+      "path": "ResearchVerification/Friedland/CollisionDifference.lean",
+      "commit": "bee8349fe4b3866e8f0d0310abadb1a4771b01dc",
+      "sha256": "5df4814d8b3dbdeb3e74729aa9d5dce44e3ba5ef1f5ba3380bbd860d5c2cfa7c",
+      "bytes": 1091
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/ci-stability-and-universal-detectors/EXACT_BOTH_PARITY_TAIL.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "df5a4762fc637bb3a82401179a9c3585ff8fb2f5551aa3ba24c30f152a9bd83f",
+      "bytes": 7420
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/ci-stability-and-universal-detectors/HISTORY_AND_SCOPE.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "30fdfa2bf2384d7841d79a20b4bee68decd12202c78c84ca2b0832884866b4ce",
+      "bytes": 17823
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/nu3/NONZERO_TAIL_PAIRED_REDUCTION.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "c9036c148a88bd558b2856bc9d6e9ea055bd0f4f06302c228606124b75319252",
+      "bytes": 12565
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/nu3/GEOMETRIC_PAIRED_SCALAR_RECEIVERS.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "2b8e3393ef0926b102d82ee8b4267fcf938ab21513e9c765a25ca9eb610f106f",
+      "bytes": 13221
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/ci-stability-and-universal-detectors/nu3/FULL_PAIRED_NU3_CAP.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "e090378d230b793aef3e983603d3733892f739a93f1bd4acaa44c4da2218c990",
+      "bytes": 20338
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/ci-stability-and-universal-detectors/INDEPENDENT_MATHEMATICAL_AUDIT.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "2f1a376c3082421c8f3db8b2a161a16ab378251f7ed65f717b5fa998bfa0f9de",
+      "bytes": 18634
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/ferrers/LINEAR_SURPLUS_UNIVERSAL_DETECTORS.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "8b800b1d2e90d8be0b6f632a740c5cc59a79c48e545e0ac0066f434bb079c9ef",
+      "bytes": 19912
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/ci-stability-and-universal-detectors/nu3/SOURCE_MANIFEST.json",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "7195be023efba714474920519f24f0f6043ead6ecda4fe7ce49c2c0f1c5278ca",
+      "bytes": 1217
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/nu3/NONZERO_TAIL_PAIRED_REDUCTION.md",
+      "commit": "1096ebd664365e0c77b14f076aded0253c16a6c5",
+      "sha256": "c9036c148a88bd558b2856bc9d6e9ea055bd0f4f06302c228606124b75319252",
+      "bytes": 12565
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/nu3/GEOMETRIC_PAIRED_SCALAR_RECEIVERS.md",
+      "commit": "1096ebd664365e0c77b14f076aded0253c16a6c5",
+      "sha256": "2b8e3393ef0926b102d82ee8b4267fcf938ab21513e9c765a25ca9eb610f106f",
+      "bytes": 13221
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/ferrers/LINEAR_SURPLUS_UNIVERSAL_DETECTORS.md",
+      "commit": "1096ebd664365e0c77b14f076aded0253c16a6c5",
+      "sha256": "8b800b1d2e90d8be0b6f632a740c5cc59a79c48e545e0ac0066f434bb079c9ef",
+      "bytes": 19912
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/ferrers/sources/OPENNESS_TRANSFER.md",
+      "commit": "1096ebd664365e0c77b14f076aded0253c16a6c5",
+      "sha256": "3cd5d352547d86fdd30fbabe4875781961968d31e664e491288cb84d0cbbcb24",
+      "bytes": 10183
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/efficient-shared-marks-coefficient-one-tail/core/EFFICIENT_STAR_AND_FULL_NU3_DETECTORS.md",
+      "commit": "1096ebd664365e0c77b14f076aded0253c16a6c5",
+      "sha256": "2effd3cd29ca44f8fef5c39f70ff639d5369d3a1d65a7aa0fe0d8f8039552f57",
+      "bytes": 20867
+    },
+    {
+      "path": "ResearchVerification.lean",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "06cc2b95b9b4b5af2dfe32ef05a0c263f8e50e5b124ca180c238cd410c08a639",
+      "bytes": 16463
+    },
+    {
+      "path": "ResearchVerification/Friedland/SparseRootNorm.lean",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "49a1397aa34202a6f855e4c087c55eb2efac599a14ca17722ecd6da653cb440e",
+      "bytes": 4939
+    },
+    {
+      "path": ".github/workflows/lean-check.yml",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "f826e8d86c94b18853e2434657b422f045a7def5eba7e9490d9940e489c4ea6d",
+      "bytes": 2677
+    },
+    {
+      "path": "scripts/lean_preflight.py",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "b66096c3a55dfe0b2d1dbf72fa629373fdf2894236a0d3c53f0ef917cb3bd878",
+      "bytes": 6791
+    },
+    {
+      "path": "scripts/test_lean_preflight.py",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "8c72f203a35995c0c6c513ae962247ba89be381c186f33c2570f16097276c78a",
+      "bytes": 4033
+    },
+    {
+      "path": "lean-toolchain",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "bytes": 25
+    },
+    {
+      "path": "lakefile.toml",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "7abb04102b9f41f2ce310f94edf8615b859a29356cb9214102ba0f803feabe67",
+      "bytes": 323
+    },
+    {
+      "path": "lake-manifest.json",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+      "bytes": 3943
+    },
+    {
+      "path": "RESEARCH_WORKFLOW.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "01df46a33512110ab4b28eca8a11e50c550f8f449aaef8ce1ebe9c6faf30e416",
+      "bytes": 2236
+    },
+    {
+      "path": "VERIFICATION.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "8f0888d674c38ba2c51303c5e73620d3d8b43537a6283dc985215bc493e5ac89",
+      "bytes": 6744
+    },
+    {
+      "path": "Verification/2026-12-08/lean-ci-failure-audit.json",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "a0aad2ff7db23c471b8a60d2cda9969698a55192409ccd702f966b758c7bfd08",
+      "bytes": 16270
+    },
+    {
+      "path": "Friedland/CHAT_ARCHIVE_20261203.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "90b13217a6b7cb65d72eba82165cfed168e09a50ba33d856f4c628650a13146c",
+      "bytes": 6404
+    },
+    {
+      "path": "Friedland/DEDUP_RESEARCH_INDEX_20261203.md",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "9bf74eacc76581b86abf4f159b11eb7a9cbae0f7c9773f607370f949cf098352",
+      "bytes": 198417
+    },
+    {
+      "path": "migration/20261203_archive/DEDUPLICATED_PATH_MAP.json",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "88c2e197ddc5a3211b9023d0d5e5cb6c6b9cccfee521d892f06627ff2b7c29ed",
+      "bytes": 3541430
+    },
+    {
+      "path": "Friedland/LEDGER.md",
+      "commit": "bee8349fe4b3866e8f0d0310abadb1a4771b01dc",
+      "sha256": "195e757656e277c1a9c9697f32dd0fa5e15095a4c24cd9e4c5e7f7e14030a097",
+      "bytes": 1299693
+    },
+    {
+      "path": "ResearchVerification.lean",
+      "commit": "89dae0179772864c9f9167bedbd474ffaa45ff0e",
+      "sha256": "292204ec7c2c4e6e2ad1f3afd9b6b6d70f6c8ce15bc3e2609b666ffd6c9e3186",
+      "bytes": 16521
+    },
+    {
+      "path": "ResearchVerification/Friedland/CollisionDifference.lean",
+      "commit": "89dae0179772864c9f9167bedbd474ffaa45ff0e",
+      "sha256": "5df4814d8b3dbdeb3e74729aa9d5dce44e3ba5ef1f5ba3380bbd860d5c2cfa7c",
+      "bytes": 1091
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/nu3/experiment_pair_gadget.py",
+      "commit": "6c5a91cbc90d993148b9e76510fb50fcc4479fd7",
+      "sha256": "f80df855b356f890b8104570ee5a83c75a3beaab4d2be1d8b34b2d06863060f6",
+      "bytes": 6070
+    }
+  ],
+  "executed_controls": [
+    {
+      "report": "FULL_ASSEMBLY_CHECKS.json",
+      "bound_hashes": {
+        "paper_sha256": "FULL_UNIVERSAL_DETECTOR.md",
+        "script_sha256": "verify_full_assembly.py"
+      }
+    },
+    {
+      "report": "SHARP_TAIL_ARITHMETIC_CHECKS.json",
+      "bound_hashes": {
+        "tail_sha256": "EXACT_SHARP_TAIL.md",
+        "script_sha256": "verify_sharp_tail.py"
+      }
+    },
+    {
+      "report": "THREE_FIFTHS_ARITHMETIC_CHECKS.json",
+      "bound_hashes": {
+        "tail_sha256": "FULL_THREE_FIFTHS_TAIL.md",
+        "script_sha256": "verify_three_fifths_tail.py",
+        "arithmetic_helper_sha256": "verify_sharp_tail.py",
+        "geometric_source_sha256": "FULL_UNIVERSAL_DETECTOR.md",
+        "geometric_review_sha256": "FULL_UNIVERSAL_INDEPENDENT_AUDIT.md"
+      }
+    },
+    {
+      "report": "controls/FIRST_STRIPE_CHECKS.json",
+      "bound_hashes": {
+        "verifier_sha256": "controls/first_stripe_controls.py"
+      }
+    },
+    {
+      "report": "controls/TEN_LOCAL_CHECKS.json",
+      "bound_hashes": {
+        "proof_sha256": "controls/TEN_LOCAL_COLUMN_THEOREM.md",
+        "verifier_sha256": "controls/verify_ten_local.py"
+      }
+    },
+    {
+      "report": "relations/EIGHT_LOCAL_CHECKS.json",
+      "bound_hashes": {
+        "paper_sha256": "relations/EIGHT_LOCAL_COLUMN_THEOREM.md",
+        "script_sha256": "relations/verify_eight_local.py"
+      }
+    },
+    {
+      "report": "relations/ELEVEN_LOCAL_CHECKS.json",
+      "bound_hashes": {
+        "proof_sha256": "relations/ELEVEN_LOCAL_COLUMN_THEOREM.md"
+      }
+    },
+    {
+      "report": "relations/ORDERED_ALLOCATION_CHECKS.json",
+      "bound_hashes": {
+        "proof_sha256": "relations/GLOBAL_ORDERED_ALLOCATION.md"
+      }
+    },
+    {
+      "report": "relations/SHARP_RELATION_CHECKS.json",
+      "bound_hashes": {
+        "proof_sha256": "relations/SHARP_RELATION_STRATA.md"
+      }
+    }
+  ],
+  "independent_reviews": [
+    {
+      "review": "FULL_UNIVERSAL_INDEPENDENT_AUDIT.md",
+      "paper": "FULL_UNIVERSAL_DETECTOR.md"
+    },
+    {
+      "review": "relations/FULL_UNIVERSAL_INDEPENDENT_REVIEW.md",
+      "paper": "FULL_UNIVERSAL_DETECTOR.md"
+    },
+    {
+      "review": "relations/FULL_TAIL_INDEPENDENT_REVIEW.md",
+      "paper": "FULL_THREE_FIFTHS_TAIL.md"
+    },
+    {
+      "review": "relations/SHARP_TAIL_INDEPENDENT_REVIEW.md",
+      "paper": "EXACT_SHARP_TAIL.md"
+    },
+    {
+      "review": "relations/INDEPENDENT_AUDIT.md",
+      "paper": "relations/SHARP_RELATION_STRATA.md"
+    },
+    {
+      "review": "relations/ELEVEN_LOCAL_INDEPENDENT_REVIEW.md",
+      "paper": "relations/ELEVEN_LOCAL_COLUMN_THEOREM.md"
+    },
+    {
+      "review": "relations/FIRST_STRIPE_INDEPENDENT_REVIEW.md",
+      "paper": "first_stripes/FIRST_STRIPE_CLASSIFICATION_AND_RECEIVERS.md"
+    },
+    {
+      "review": "relations/GLOBAL_ALLOCATION_AND_COUPLED_LOCAL_REVIEW.md",
+      "paper": "relations/GLOBAL_ORDERED_ALLOCATION.md"
+    },
+    {
+      "review": "relations/TEN_EIGHT_LOCAL_INDEPENDENT_REVIEW.md",
+      "paper": "controls/TEN_LOCAL_COLUMN_THEOREM.md"
+    },
+    {
+      "review": "relations/TEN_EIGHT_LOCAL_INDEPENDENT_REVIEW.md",
+      "paper": "relations/EIGHT_LOCAL_COLUMN_THEOREM.md"
+    },
+    {
+      "review": "controls/INDEPENDENT_EIGHT_AUDIT.md",
+      "paper": "relations/EIGHT_LOCAL_COLUMN_THEOREM.md"
+    }
+  ],
+  "pinned_input_policy": "Read each recorded Git commit. A later root import or current HEAD is not substituted."
+}

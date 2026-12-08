@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "scope": "exact integer/rational arithmetic only",
+  "symbolic": {
+    "division_identity": "PASS",
+    "constant_and_rounding_at_a257": "2539329/30725",
+    "strict_margin_below_83": "10846/30725",
+    "nu1_bound_difference_coefficients": [
+      "70",
+      "1208/225",
+      "1/15"
+    ]
+  },
+  "counts": {
+    "dimensions": 2004,
+    "thresholds": 31581,
+    "critical_widths": 197985,
+    "cap_equalities": 222,
+    "explicit_bounds": 2004,
+    "padding_endpoints": 2004,
+    "historical_cap_comparisons": 2004
+  },
+  "examples": [
+    {
+      "a": 257,
+      "nu1_cap": 151,
+      "nu3_cap20": 137,
+      "nu1_threshold": 55210,
+      "nu3_threshold": 60865,
+      "both_parity_threshold": 60865,
+      "frozen_cap128_threshold": 66719,
+      "older_published_both_parity_threshold": 65666,
+      "retained_union_threshold": 60865,
+      "explicit_bound": 61064
+    },
+    {
+      "a": 259,
+      "nu1_cap": 153,
+      "nu3_cap20": 139,
+      "nu1_threshold": 55777,
+      "nu3_threshold": 61408,
+      "both_parity_threshold": 61408,
+      "frozen_cap128_threshold": 67222,
+      "older_published_both_parity_threshold": 68299,
+      "retained_union_threshold": 61408,
+      "explicit_bound": 62005
+    },
+    {
+      "a": 301,
+      "nu1_cap": 179,
+      "nu3_cap20": 165,
+      "nu1_threshold": 75018,
+      "nu3_threshold": 81397,
+      "both_parity_threshold": 81397,
+      "frozen_cap128_threshold": 87791,
+      "older_published_both_parity_threshold": 91382,
+      "retained_union_threshold": 81397,
+      "explicit_bound": 83424
+    },
+    {
+      "a": 501,
+      "nu1_cap": 299,
+      "nu3_cap20": 273,
+      "nu1_threshold": 208362,
+      "nu3_threshold": 228231,
+      "both_parity_threshold": 228231,
+      "frozen_cap128_threshold": 238735,
+      "older_published_both_parity_threshold": 252280,
+      "retained_union_threshold": 228231,
+      "explicit_bound": 228980
+    },
+    {
+      "a": 1001,
+      "nu1_cap": 599,
+      "nu3_cap20": 553,
+      "nu1_threshold": 833390,
+      "nu3_threshold": 902755,
+      "both_parity_threshold": 902755,
+      "frozen_cap128_threshold": 922791,
+      "older_published_both_parity_threshold": 1000502,
+      "retained_union_threshold": 902755,
+      "explicit_bound": 907870
+    },
+    {
+      "a": 10001,
+      "nu1_cap": 5999,
+      "nu3_cap20": 5553,
+      "nu1_threshold": 83333890,
+      "nu3_threshold": 90027415,
+      "both_parity_threshold": 90027415,
+      "frozen_cap128_threshold": 90222397,
+      "older_published_both_parity_threshold": 100005002,
+      "retained_union_threshold": 90027415,
+      "explicit_bound": 90077890
+    }
+  ],
+  "tail_sha256": "7ac2b714a11e9aa347daac891bd2edc9f4ca1efc1c24ae46b2c6ab771baeecf9",
+  "script_sha256": "5cd6e9325718c902621aec75671602ad21d2fca90ba0dfc6fa849b690605f29a"
+}

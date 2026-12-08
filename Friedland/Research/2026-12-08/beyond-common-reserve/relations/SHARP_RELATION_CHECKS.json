@@ -1,0 +1,295 @@
+{
+  "status": "PASS",
+  "scope": "Arithmetic, symbolic interpolation and stratum-count controls. The uniform geometry and saturation classification use the paper proofs, not enumeration.",
+  "strong_high_projection_cases": 132005,
+  "a_max": 100001,
+  "all_gamma_checked_through_a": 2001,
+  "padding_counts": {
+    "0": 65452,
+    "4": 66553
+  },
+  "minimum_incidence_margins_by_k": [
+    92,
+    24,
+    41,
+    47,
+    0,
+    28,
+    46
+  ],
+  "symbolic_margins_at_strong_cap_and_epsilon4": [
+    "8*(2*a - 67)/5",
+    "16*(2*a + 13)/45",
+    "8*(a - 61)/5",
+    "8*(8*a + 7)/45",
+    "0",
+    "16*(a + 2)/9",
+    "16*(2*a + 13)/15",
+    "16*(a + 344)/45",
+    "4*(a + 11)/3"
+  ],
+  "symbolic_dominance_at_strong_cap_and_epsilon4": [
+    "8*(4*a - 109)/45",
+    "(19*a - 484)/45",
+    "(a - 46)/15"
+  ],
+  "full_universal_endpoint_cases": 49873,
+  "endpoint_examples": [
+    {
+      "a": 257,
+      "old_gamma_cap": 125,
+      "new_gamma_cap": 137,
+      "epsilon": 4,
+      "paired_blocks": {
+        "5": 2,
+        "7": 0,
+        "9": 27
+      },
+      "common_first_reserve": 143
+    },
+    {
+      "a": 259,
+      "old_gamma_cap": 127,
+      "new_gamma_cap": 139,
+      "epsilon": 4,
+      "paired_blocks": {
+        "5": 1,
+        "7": 1,
+        "9": 27
+      },
+      "common_first_reserve": 144
+    },
+    {
+      "a": 267,
+      "old_gamma_cap": 131,
+      "new_gamma_cap": 143,
+      "epsilon": 0,
+      "paired_blocks": {
+        "5": 3,
+        "7": 0,
+        "9": 28
+      },
+      "common_first_reserve": 149
+    },
+    {
+      "a": 501,
+      "old_gamma_cap": 261,
+      "new_gamma_cap": 273,
+      "epsilon": 0,
+      "paired_blocks": {
+        "5": 3,
+        "7": 0,
+        "9": 54
+      },
+      "common_first_reserve": 279
+    },
+    {
+      "a": 1001,
+      "old_gamma_cap": 541,
+      "new_gamma_cap": 553,
+      "epsilon": 4,
+      "paired_blocks": {
+        "5": 0,
+        "7": 1,
+        "9": 110
+      },
+      "common_first_reserve": 556
+    },
+    {
+      "a": 10001,
+      "old_gamma_cap": 5541,
+      "new_gamma_cap": 5553,
+      "epsilon": 4,
+      "paired_blocks": {
+        "5": 0,
+        "7": 1,
+        "9": 1110
+      },
+      "common_first_reserve": 5556
+    },
+    {
+      "a": 100001,
+      "old_gamma_cap": 55541,
+      "new_gamma_cap": 55553,
+      "epsilon": 4,
+      "paired_blocks": {
+        "5": 0,
+        "7": 1,
+        "9": 11110
+      },
+      "common_first_reserve": 55556
+    }
+  ],
+  "interpolation_identity": "Exact symbolic check at x and y and factor ratio (z+y)/(x+y)",
+  "first_strong_cases": [
+    {
+      "a": 257,
+      "gamma": 129,
+      "epsilon": 4,
+      "margins": [
+        119,
+        30,
+        128,
+        59,
+        74,
+        90,
+        94
+      ]
+    },
+    {
+      "a": 257,
+      "gamma": 133,
+      "epsilon": 0,
+      "margins": [
+        117,
+        30,
+        118,
+        59,
+        72,
+        90,
+        88
+      ]
+    },
+    {
+      "a": 257,
+      "gamma": 137,
+      "epsilon": 4,
+      "margins": [
+        110,
+        28,
+        101,
+        55,
+        69,
+        84,
+        79
+      ]
+    },
+    {
+      "a": 257,
+      "gamma": 141,
+      "epsilon": 0,
+      "margins": [
+        108,
+        28,
+        91,
+        55,
+        67,
+        84,
+        73
+      ]
+    },
+    {
+      "a": 257,
+      "gamma": 145,
+      "epsilon": 4,
+      "margins": [
+        101,
+        26,
+        74,
+        51,
+        58,
+        78,
+        64
+      ]
+    },
+    {
+      "a": 257,
+      "gamma": 149,
+      "epsilon": 0,
+      "margins": [
+        99,
+        26,
+        64,
+        51,
+        40,
+        66,
+        58
+      ]
+    },
+    {
+      "a": 257,
+      "gamma": 153,
+      "epsilon": 4,
+      "margins": [
+        92,
+        24,
+        47,
+        47,
+        13,
+        40,
+        49
+      ]
+    },
+    {
+      "a": 259,
+      "gamma": 127,
+      "epsilon": 0,
+      "margins": [
+        126,
+        32,
+        143,
+        63,
+        77,
+        96,
+        102
+      ]
+    },
+    {
+      "a": 259,
+      "gamma": 131,
+      "epsilon": 4,
+      "margins": [
+        119,
+        30,
+        126,
+        59,
+        74,
+        90,
+        93
+      ]
+    },
+    {
+      "a": 259,
+      "gamma": 135,
+      "epsilon": 0,
+      "margins": [
+        117,
+        30,
+        116,
+        59,
+        72,
+        90,
+        87
+      ]
+    },
+    {
+      "a": 259,
+      "gamma": 139,
+      "epsilon": 4,
+      "margins": [
+        110,
+        28,
+        99,
+        55,
+        69,
+        84,
+        78
+      ]
+    },
+    {
+      "a": 259,
+      "gamma": 143,
+      "epsilon": 0,
+      "margins": [
+        108,
+        28,
+        89,
+        55,
+        67,
+        84,
+        72
+      ]
+    }
+  ],
+  "proof_sha256": "e63b7ebc3c9acf63c2add0749db58487f6e55ede29ac353570b79eee1ba943e5"
+}

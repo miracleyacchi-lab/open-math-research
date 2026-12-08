@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "Exact identities and finite controls supplement the all-exponent paper proof.",
+  "paper_sha256": "cbb310a2714ce9ccb3952f13c9aba3438a3460d8c57925e05d05bbf66af73a69",
+  "script_sha256": "83bdaf7c75cb295488d07fa3a4744b393f93dff4d2e08e9f5ad51d83923b01e8",
+  "symbolic_checks": [
+    "five_chain_inverse_minor",
+    "three_chain_inverse_minor",
+    "two_pair_response_factorization",
+    "four_column_response"
+  ],
+  "homogeneous_test_exponents": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    64,
+    131,
+    132
+  ],
+  "nonzero_integer_pencil_tests": [
+    -7,
+    -2,
+    -1,
+    1,
+    2,
+    7
+  ],
+  "finite_pattern_controls": {
+    "four_same_first": 15,
+    "three_same_first": 20,
+    "two_plus_two": 225
+  }
+}

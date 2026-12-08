@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "scope": "exact arithmetic only; full geometric input separately paper-audited",
+  "symbolic_division_identity": "PASS",
+  "constant_and_rounding_at_a257": "12539/753",
+  "strict_margin_below_17": "262/753",
+  "counts": {
+    "dimensions": 2004,
+    "cap_equalities": 0,
+    "thresholds": 47279,
+    "critical_widths": 276475,
+    "small_axis_endpoint_cases": 10,
+    "large_axis_exact_dominance_cases": 49863
+  },
+  "examples": [
+    {
+      "a": 257,
+      "nu1_cap": 151,
+      "nu3_three_fifths_cap": 153,
+      "nu1_threshold": 55210,
+      "nu3_threshold": 54485,
+      "three_fifths_both_parity_threshold": 55210,
+      "intersection_cap": 153,
+      "intersection_nu3_threshold": 54485,
+      "intersection_both_parity_threshold": 55210,
+      "established_cap20_threshold": 60865,
+      "three_fifths_explicit_bound": 55358,
+      "both_parity_nu1_explicit_bound": 55211
+    },
+    {
+      "a": 259,
+      "nu1_cap": 153,
+      "nu3_three_fifths_cap": 155,
+      "nu1_threshold": 55777,
+      "nu3_threshold": 55056,
+      "three_fifths_both_parity_threshold": 55777,
+      "intersection_cap": 155,
+      "intersection_nu3_threshold": 55056,
+      "intersection_both_parity_threshold": 55777,
+      "established_cap20_threshold": 61408,
+      "three_fifths_explicit_bound": 56220,
+      "both_parity_nu1_explicit_bound": 56073
+    },
+    {
+      "a": 301,
+      "nu1_cap": 179,
+      "nu3_three_fifths_cap": 177,
+      "nu1_threshold": 75018,
+      "nu3_threshold": 75867,
+      "three_fifths_both_parity_threshold": 75867,
+      "intersection_cap": 181,
+      "intersection_nu3_threshold": 74187,
+      "intersection_both_parity_threshold": 75018,
+      "established_cap20_threshold": 81397,
+      "three_fifths_explicit_bound": 75869,
+      "both_parity_nu1_explicit_bound": 75698
+    },
+    {
+      "a": 501,
+      "nu1_cap": 299,
+      "nu3_three_fifths_cap": 297,
+      "nu1_threshold": 208362,
+      "nu3_threshold": 209767,
+      "three_fifths_both_parity_threshold": 209767,
+      "intersection_cap": 309,
+      "intersection_nu3_threshold": 201611,
+      "intersection_both_parity_threshold": 208362,
+      "established_cap20_threshold": 228231,
+      "three_fifths_explicit_bound": 209769,
+      "both_parity_nu1_explicit_bound": 209487
+    },
+    {
+      "a": 1001,
+      "nu1_cap": 599,
+      "nu3_three_fifths_cap": 597,
+      "nu1_threshold": 833390,
+      "nu3_threshold": 836185,
+      "three_fifths_both_parity_threshold": 836185,
+      "intersection_cap": 633,
+      "intersection_nu3_threshold": 788601,
+      "intersection_both_parity_threshold": 833390,
+      "established_cap20_threshold": 902755,
+      "three_fifths_explicit_bound": 836186,
+      "both_parity_nu1_explicit_bound": 835626
+    },
+    {
+      "a": 10001,
+      "nu1_cap": 5999,
+      "nu3_three_fifths_cap": 5997,
+      "nu1_threshold": 83333890,
+      "nu3_threshold": 83361685,
+      "three_fifths_both_parity_threshold": 83361685,
+      "intersection_cap": 6361,
+      "intersection_nu3_threshold": 78591133,
+      "intersection_both_parity_threshold": 83333890,
+      "established_cap20_threshold": 90027415,
+      "three_fifths_explicit_bound": 83361686,
+      "both_parity_nu1_explicit_bound": 83356126
+    }
+  ],
+  "small_axis_exact_table": [
+    {
+      "a": 257,
+      "intersection_cap": 153,
+      "nu1_threshold": 55210,
+      "intersection_nu3_threshold": 54485,
+      "intersection_both_parity_threshold": 55210,
+      "both_parity_nu1_explicit_bound": 55211
+    },
+    {
+      "a": 259,
+      "intersection_cap": 155,
+      "nu1_threshold": 55777,
+      "intersection_nu3_threshold": 55056,
+      "intersection_both_parity_threshold": 55777,
+      "both_parity_nu1_explicit_bound": 56073
+    },
+    {
+      "a": 261,
+      "intersection_cap": 157,
+      "nu1_threshold": 56350,
+      "intersection_nu3_threshold": 55629,
+      "intersection_both_parity_threshold": 56350,
+      "both_parity_nu1_explicit_bound": 56940
+    },
+    {
+      "a": 263,
+      "intersection_cap": 159,
+      "nu1_threshold": 56927,
+      "intersection_nu3_threshold": 56210,
+      "intersection_both_parity_threshold": 56927,
+      "both_parity_nu1_explicit_bound": 57815
+    },
+    {
+      "a": 265,
+      "intersection_cap": 157,
+      "nu1_threshold": 57510,
+      "intersection_nu3_threshold": 58245,
+      "intersection_both_parity_threshold": 58245,
+      "both_parity_nu1_explicit_bound": 58696
+    },
+    {
+      "a": 267,
+      "intersection_cap": 159,
+      "nu1_threshold": 59583,
+      "intersection_nu3_threshold": 58830,
+      "intersection_both_parity_threshold": 59583,
+      "both_parity_nu1_explicit_bound": 59584
+    },
+    {
+      "a": 269,
+      "intersection_cap": 161,
+      "nu1_threshold": 60172,
+      "intersection_nu3_threshold": 59423,
+      "intersection_both_parity_threshold": 60172,
+      "both_parity_nu1_explicit_bound": 60479
+    },
+    {
+      "a": 271,
+      "intersection_cap": 163,
+      "nu1_threshold": 60767,
+      "intersection_nu3_threshold": 60020,
+      "intersection_both_parity_threshold": 60767,
+      "both_parity_nu1_explicit_bound": 61380
+    },
+    {
+      "a": 273,
+      "intersection_cap": 165,
+      "nu1_threshold": 61366,
+      "intersection_nu3_threshold": 60621,
+      "intersection_both_parity_threshold": 61366,
+      "both_parity_nu1_explicit_bound": 62288
+    },
+    {
+      "a": 275,
+      "intersection_cap": 163,
+      "nu1_threshold": 61971,
+      "intersection_nu3_threshold": 62734,
+      "intersection_both_parity_threshold": 62734,
+      "both_parity_nu1_explicit_bound": 63202
+    }
+  ],
+  "tail_sha256": "3019cf7e4e4f81aa101fedf55961f2e372f93842e702984b1a0c411f06b8024d",
+  "script_sha256": "5780f00ee22d966e7f13c4e1dab5ab7f9e449b699c14283f2d044d8c7ecef507",
+  "arithmetic_helper_sha256": "5cd6e9325718c902621aec75671602ad21d2fca90ba0dfc6fa849b690605f29a",
+  "geometric_source_sha256": "69f7dad69db5122a9c5d9836beee0f84a4d8daf27b725d26aed32c19a22a5105",
+  "geometric_review_sha256": "4e17814362bc7b017d6bac1b43c8ec4089e23117d31c25be4078f503818226ea"
+}

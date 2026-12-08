@@ -1,0 +1,368 @@
+{
+  "status": "PASS",
+  "field": "Q for symbolic identities; C for the stated local theorem",
+  "uniform_exponent_range": "all integers n >= 4",
+  "monomial_injection_determinant": "62*(z - 8)*(z - 2)*(z - 1)*(2*z - 1)/z**8",
+  "local_ratio_list": [
+    "8",
+    "160/3",
+    "256",
+    "5120/3",
+    "8192"
+  ],
+  "all_two_row_C5_minors": {
+    "1,2": "-68",
+    "1,3": "124",
+    "1,4": "-1274",
+    "1,5": "2046",
+    "2,3": "-152",
+    "2,4": "1860",
+    "2,5": "-3052",
+    "3,4": "-544",
+    "3,5": "992",
+    "4,5": "-1216"
+  },
+  "arbitrary_difference_kernel": [
+    "1",
+    "(-z - 1)/z",
+    "1/z",
+    "(-z - 1)/z**2",
+    "z**(-2)"
+  ],
+  "arbitrary_difference_four_row_minor": "-z**4*(z - 1)**2",
+  "two_chain_coupling_determinant": "z*(z - 1)*(z**4 + z**3 + z**2 + z + 1)",
+  "support_controls": [
+    {
+      "pattern": "one_group_six",
+      "supports": [
+        [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9
+        ]
+      ],
+      "complementary_minor_rows": [
+        2,
+        5,
+        7,
+        10
+      ],
+      "complementary_minor": "305224220672"
+    },
+    {
+      "pattern": "2,2",
+      "supports": [
+        [
+          4,
+          5
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "complementary_minor_rows": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "complementary_minor": "151519232"
+    },
+    {
+      "pattern": "3,2",
+      "supports": [
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "complementary_minor_rows": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "complementary_minor": "-4558946304"
+    },
+    {
+      "pattern": "3,3",
+      "supports": [
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "complementary_minor_rows": [
+        1,
+        5,
+        6,
+        10
+      ],
+      "complementary_minor": "137170649088"
+    }
+  ],
+  "quotient_row": [
+    38,
+    31,
+    17,
+    0,
+    0
+  ],
+  "four_plus_two_quotient_function": "z**6*(31*z - 38)",
+  "central_pair_quotient_function": [
+    "-z*(31*z - 38)",
+    "z**6*(31*z - 38)"
+  ],
+  "partitions_of_six": [
+    [
+      6
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      1,
+      1
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      2,
+      1
+    ],
+    [
+      3,
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "multi_repeated_patterns": [
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      2
+    ]
+  ],
+  "finite_exact_transcription_controls": [
+    {
+      "pattern": "one_group_six",
+      "groups": [
+        [
+          "one_group_six",
+          [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ]
+      ],
+      "actual_augmented_rational_determinant": "-30855097209024638311321658720044788110076234826655927940380746131394314161356800"
+    },
+    {
+      "pattern": "4,2",
+      "groups": [
+        [
+          "four_plus_two",
+          [
+            4,
+            5,
+            8,
+            13
+          ]
+        ],
+        [
+          "pair_right",
+          [
+            4,
+            13
+          ]
+        ]
+      ],
+      "actual_augmented_rational_determinant": "4135564119113280702173975571556399834175147421252312314122543849332343245891582540105960001065556377600"
+    },
+    {
+      "pattern": "3,3",
+      "groups": [
+        [
+          "triple_left",
+          [
+            4,
+            8,
+            11
+          ]
+        ],
+        [
+          "triple_right",
+          [
+            4,
+            8,
+            11
+          ]
+        ]
+      ],
+      "actual_augmented_rational_determinant": "21548457990348923192994344636761942571263939101035499996120057265373227413512967076341350400"
+    },
+    {
+      "pattern": "2,2,2",
+      "groups": [
+        [
+          "pair_left",
+          [
+            4,
+            9
+          ]
+        ],
+        [
+          "pair_right",
+          [
+            4,
+            9
+          ]
+        ],
+        [
+          "central_pair",
+          [
+            4,
+            9
+          ]
+        ]
+      ],
+      "actual_augmented_rational_determinant": "-201742961587758086776524701432493216618071207907275366558122622901019749570383261466624"
+    }
+  ],
+  "six_singleton_transcription_controls": [
+    {
+      "exponents": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "last_basis_index": 0,
+      "actual_augmented_rational_determinant": "-4321951019312725464623797009169730627831740540953559040"
+    },
+    {
+      "exponents": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "last_basis_index": 1,
+      "actual_augmented_rational_determinant": "-13207188587883929692044701796395232048259248404205404160"
+    },
+    {
+      "exponents": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "last_basis_index": 2,
+      "actual_augmented_rational_determinant": "-3630082033018680941637009200064368265375392699944796160"
+    },
+    {
+      "exponents": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "last_basis_index": 3,
+      "actual_augmented_rational_determinant": "-134672350584988533926324495093367011825240304610569093120"
+    },
+    {
+      "exponents": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "last_basis_index": 4,
+      "actual_augmented_rational_determinant": "-418999952779267069203793448284583057278920556234628136960"
+    }
+  ],
+  "proof_sha256": "da6165f087eb7478104a4762f6256f511ddd3cb909bfe673d5eaa2b0984288b0",
+  "verifier_sha256": "5310440c37c5acabc59beb74916ba133c41db94a04cc08c1ce63f451ff87eada",
+  "scope": "The uniform theorem follows from the paper's factorizations, positive-node root argument and Zariski-open intersection. Sample determinants only check transcription. Global assignment and actual shared-factor assembly are separate obligations."
+}
