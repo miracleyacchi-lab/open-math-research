@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "source_manifest": "submit/evidence/BATCH_MANIFEST.json",
+  "source_manifest_sha256": "c56fb3a9cefa0823846c28e76a058f93f2b7d619b501c56145da00aae8dd41ae",
+  "prepared_commit": "2798b6e7d162f7cd2a2a6a6f8cc101b94bb85b70",
+  "publication_status_at_preparation": "The new nine-file batch has not been confirmed sent to Left to Solve; the prepared commit is not an official acceptance.",
+  "validation_scope": "Patch application and exact bytes/SHA-256/Git-blob identity only; no Lean, external API, network operation, or authentication/configuration inspection.",
+  "personal_git_configuration_disabled": true,
+  "source_checks": [
+    {
+      "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+      "bytes": 138351,
+      "sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
+      "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a",
+      "working_archive_and_prepared_commit_match": true
+    },
+    {
+      "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+      "bytes": 215982,
+      "sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
+      "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5",
+      "working_archive_and_prepared_commit_match": true
+    },
+    {
+      "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+      "bytes": 123112,
+      "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
+      "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b",
+      "working_archive_and_prepared_commit_match": true
+    },
+    {
+      "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+      "bytes": 459973,
+      "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
+      "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9",
+      "working_archive_and_prepared_commit_match": true
+    },
+    {
+      "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+      "bytes": 174429,
+      "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+      "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593",
+      "working_archive_and_prepared_commit_match": true
+    },
+    {
+      "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+      "bytes": 2482,
+      "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
+      "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4",
+      "working_archive_and_prepared_commit_match": true
+    },
+    {
+      "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+      "bytes": 303387,
+      "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
+      "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83",
+      "working_archive_and_prepared_commit_match": true
+    },
+    {
+      "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+      "bytes": 5004,
+      "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
+      "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6",
+      "working_archive_and_prepared_commit_match": true
+    },
+    {
+      "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+      "bytes": 2402,
+      "sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+      "git_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+      "working_archive_and_prepared_commit_match": true
+    }
+  ],
+  "patches": [
+    {
+      "patch": "against-main-71976a34.patch",
+      "base": "71976a34d7f9b77a3047a4973f67e497d3a0f2fd",
+      "bytes": 1446188,
+      "sha256": "b843ce52091fb6d15cbe81488549185b048d4c5e30c06b4b1f49fdc0939923f3",
+      "added_files": 9,
+      "modified_files": 0,
+      "deleted_files": 0,
+      "preexisting_unchanged_files": [],
+      "test": "A fresh temporary Git repository used the exact local base tree, a sparse working tree, and read-only alternate objects. git apply --check --index and git apply --index both succeeded.",
+      "all_nine_file_identities_match_manifest": true,
+      "applied_files": [
+        {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+          "bytes": 138351,
+          "sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
+          "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+          "bytes": 215982,
+          "sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
+          "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+          "bytes": 123112,
+          "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
+          "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+          "bytes": 459973,
+          "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
+          "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+          "bytes": 174429,
+          "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+          "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+          "bytes": 2482,
+          "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
+          "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+          "bytes": 303387,
+          "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
+          "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+          "bytes": 5004,
+          "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
+          "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+          "bytes": 2402,
+          "sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+          "git_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        }
+      ]
+    },
+    {
+      "patch": "against-pr-169348-8d17c3c1.patch",
+      "base": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+      "bytes": 1443320,
+      "sha256": "82327e8f01bafa11e74e4d2557cc42317aa9ba783c5a4bc71fb260964f3fd8a9",
+      "added_files": 8,
+      "modified_files": 0,
+      "deleted_files": 0,
+      "preexisting_unchanged_files": [
+        "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean"
+      ],
+      "test": "A fresh temporary Git repository used the exact local base tree, a sparse working tree, and read-only alternate objects. git apply --check --index and git apply --index both succeeded.",
+      "all_nine_file_identities_match_manifest": true,
+      "applied_files": [
+        {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+          "bytes": 138351,
+          "sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
+          "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+          "bytes": 215982,
+          "sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
+          "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+          "bytes": 123112,
+          "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
+          "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+          "bytes": 459973,
+          "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
+          "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+          "bytes": 174429,
+          "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+          "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+          "bytes": 2482,
+          "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
+          "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+          "bytes": 303387,
+          "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
+          "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+          "bytes": 5004,
+          "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
+          "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        },
+        {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+          "bytes": 2402,
+          "sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+          "git_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+          "matches_manifest": true,
+          "index_blob_matches": true
+        }
+      ]
+    }
+  ]
+}

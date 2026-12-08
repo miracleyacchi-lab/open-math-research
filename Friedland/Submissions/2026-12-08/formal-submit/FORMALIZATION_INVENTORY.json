@@ -1,0 +1,1748 @@
+{
+  "baseline_commit": "1025738f3b29c3ba53e7357279ec0fe02ca19f83",
+  "active_friedland_files": 138,
+  "explicit_theorems_and_lemmas": 497,
+  "not_a_count_of_independent_solutions": true,
+  "module_source_integrity_only": true,
+  "modules": [
+    {
+      "path": "ResearchVerification/Friedland/AnchorPairArithmetic.lean",
+      "bytes": 962,
+      "sha256": "8da945399dfcdaaea7c82b2dc30f59da05a2d69cea3f6531531458907f92b357",
+      "git_blob": "f30aacfd1bfb24048b1479e1581572c4d173f876",
+      "explicit_theorems_and_lemmas": [
+        "anchorPair_tile_capacity",
+        "anchorPair_budget",
+        "anchorPair_cross_deficit"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/AsymmetricCoreFiniteReduction.lean",
+      "bytes": 1281,
+      "sha256": "2db98c7d27a563cec3ce1a504dd34d8e9ece38dc88287b25c36613f153828e41",
+      "git_blob": "3d2f76c92a8e8c3c6c196551aa47de036623f5b7",
+      "explicit_theorems_and_lemmas": [
+        "asymmetricCoreBudgetIdentity",
+        "twoStepFiniteReduction"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/AsymmetricQuotaArithmetic.lean",
+      "bytes": 969,
+      "sha256": "440ae8a3fc317bd334ae43cd037982157dc1e446837606050a205a1028946ba3",
+      "git_blob": "f3b36bf5f8d2a7d4b24702343162d9e2f3998ce3",
+      "explicit_theorems_and_lemmas": [
+        "asymmetricQuotaParityBound",
+        "perfectReducedNumerator"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/BalancedFourierCycle.lean",
+      "bytes": 2217,
+      "sha256": "a4e7e15003c87e556733bd66b4c0e36a713ed16a1d829a76e2272ff0cc424573",
+      "git_blob": "bb966912c791ea325af3cf3acc9cce0cc7977282",
+      "explicit_theorems_and_lemmas": [
+        "fourierIntervalBound",
+        "fourierDoubleEdge",
+        "fourierChainProduct",
+        "fourierCycleZero",
+        "fourierRectangularBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/BalancedMultigraphArithmetic.lean",
+      "bytes": 1879,
+      "sha256": "7841f4e32e51cbe64b08bb551ea4af2581b888222ad0d1eb61d027612040bee3",
+      "git_blob": "4b69401a79852a66d4bf074047909412238e436e",
+      "explicit_theorems_and_lemmas": [
+        "degree_energy_decreases",
+        "column_capacity",
+        "swapped_capacity",
+        "even_budget",
+        "marked_budget",
+        "family_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/BalancedSatelliteArithmetic.lean",
+      "bytes": 917,
+      "sha256": "30e90117481423bbc3edc1734b12bc9232eaf43feda1723ec3cbf0bb14ea9e5f",
+      "git_blob": "e140fdda68d6847cb2d90618d6f835eb3177092d",
+      "explicit_theorems_and_lemmas": [
+        "balancedSatelliteSignedBudget",
+        "demotionSignedBudget",
+        "promotionSignedBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CauchyFourierObstruction.lean",
+      "bytes": 3006,
+      "sha256": "3c0662d607f3c0c2d07e0a89feed697c50329f9cb55ccabec4ec408683dad18f",
+      "git_blob": "07e94072a0f74e70a674b4117b410a10f617ed2c",
+      "explicit_theorems_and_lemmas": [
+        "koszulCyclicBlockInjective",
+        "oddMarkedFlatteningBudget",
+        "oddMarkedComplementBudget",
+        "cauchyGroupFloor",
+        "cauchyGroupCeiling",
+        "fourierEdgePathZero"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CoefficientPacketArithmetic.lean",
+      "bytes": 1328,
+      "sha256": "9da5599e4f423a8dcde24395270c7b9f16fbb78e2e9cec6e794f069dbbb61416",
+      "git_blob": "d999f3497df94c6f262eefa9725708f6d5585520",
+      "explicit_theorems_and_lemmas": [
+        "coefficientPacketSquare",
+        "sunflowerFootprint",
+        "sunflowerDistinctGap",
+        "sunflowerPerfectFamily",
+        "sunflowerFamilyQuota"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CollisionDifference.lean",
+      "bytes": 1091,
+      "sha256": "5df4814d8b3dbdeb3e74729aa9d5dce44e3ba5ef1f5ba3380bbd860d5c2cfa7c",
+      "git_blob": "a3b6d049a977f3aa08a7b5bf2ff76f18c53cbdd1",
+      "explicit_theorems_and_lemmas": [
+        "collision_difference_identity",
+        "collision_difference_mem"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CollisionTreeBudget.lean",
+      "bytes": 898,
+      "sha256": "71cf9a9eeec57bc38b8d66fb9a1d2e75b84cada813371ef6beb2bec83f180cd4",
+      "git_blob": "7486308e2931ca7877faf91385375d249e63521f",
+      "explicit_theorems_and_lemmas": [
+        "collisionTree_uniform_budget",
+        "collisionTree_ordered_pairs",
+        "collisionTree_threshold_identity"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ColorStarFiltration.lean",
+      "bytes": 2046,
+      "sha256": "c9544df07bc1011345346e193a5f61f1e1c1fe56215478bfead0239856ccbc24",
+      "git_blob": "cc0184c350624e11b1da9c6ad7d9f961950c0684",
+      "explicit_theorems_and_lemmas": [
+        "colorStarXDiff",
+        "colorStarCrossCount",
+        "colorStarLargestLine",
+        "colorStarTotalBudget",
+        "colorStarPartialRank",
+        "colorStarPairInjective"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CommonClusterRoutingArithmetic.lean",
+      "bytes": 999,
+      "sha256": "db653869cba3a7a3cf3554d19fdc5cd7f5550cc1694e6752e18376de10bd7aa6",
+      "git_blob": "577ae41e253e8924d9b4bdd501310d40f8ff7cd4",
+      "explicit_theorems_and_lemmas": [
+        "commonCluster_gain_le",
+        "commonCluster_gain_eq"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CommonRowGrowth.lean",
+      "bytes": 2257,
+      "sha256": "f0fa4a840c3592d0276ba45369f3390d2956b2a5c330f5f781c369ebadb88399",
+      "git_blob": "127654b8ecf21a2f5b0bf598ed71e5a2782e319f",
+      "explicit_theorems_and_lemmas": [
+        "commonRowColumnGrowth",
+        "commonRowMinGrowth",
+        "commonRowCorrectionBudget",
+        "commonRowProductInjective",
+        "commonRowProductSurjective",
+        "commonRowResidualBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ComponentReserveFlowArithmetic.lean",
+      "bytes": 905,
+      "sha256": "d428c823eabd0c5a6a1f3c056c948de969a6dc994dc616e3c9d9634ad50be11a",
+      "git_blob": "dc5c6122af85c11fe2e3192764b483c53f164fc1",
+      "explicit_theorems_and_lemmas": [
+        "component_cyclic_slot_cap",
+        "component_reserve_compensation"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ConormalArmPackingArithmetic.lean",
+      "bytes": 596,
+      "sha256": "d603d8f11476559a0b77c7317f2f7e78dec7d5cef931cd0772a67ce0ccd17703",
+      "git_blob": "af549377f717612d877edc5533aff1298603097c",
+      "explicit_theorems_and_lemmas": [
+        "conormalArmPackingBudget",
+        "conormalTripleArmBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CoupledMarkBudget.lean",
+      "bytes": 953,
+      "sha256": "580812f7f3fad02a7bd34b7951e7016a0e15c4cbaedd7cb136f628b5e17ac8a7",
+      "git_blob": "d8ed67fcac976320ff5263501d5579283ffdbb4a",
+      "explicit_theorems_and_lemmas": [
+        "coupledMarkDeficit",
+        "coupledMarkLarge",
+        "coupledMarkPredecessor"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CrossActiveSelectorBudget.lean",
+      "bytes": 1371,
+      "sha256": "5570040cb1b381f8b940f129eb8c7f5fe2ab062de8560dbf2b9a08e3c9768934",
+      "git_blob": "a22dd83b1c5b44dc45818b91c4bf49ae83e92043",
+      "explicit_theorems_and_lemmas": [
+        "crossActiveSelectorBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CrossCarry.lean",
+      "bytes": 4262,
+      "sha256": "12d7a7068cdbc6683bc8db28d92d9eede34a7d7852fb7c0b539a47c1223008ab",
+      "git_blob": "57d92cdaded514f6f633b78127ec318e2c5eab99",
+      "explicit_theorems_and_lemmas": [
+        "crossCarryOddBudget",
+        "crossCarryCore1RightInverse",
+        "crossCarryCore2RightInverse",
+        "crossCarryCore3RightInverse",
+        "crossCarryCore4RightInverse"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CrossGaleArithmetic.lean",
+      "bytes": 1463,
+      "sha256": "abf1042b6dfae9166984489e568ab1f129bc4f3a004e9466b30f647b1337f902",
+      "git_blob": "ccc1710897dd2e32354dbf474c7841332ec9ce1f",
+      "explicit_theorems_and_lemmas": [
+        "normal_budget",
+        "mixed_pair_budget",
+        "repaired_rank",
+        "perfect_local_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CyclePacketArithmetic.lean",
+      "bytes": 1825,
+      "sha256": "e90205c3620af64d6213b49ba2f6b3d3a624e0de0000be38457aea0fc15727f3",
+      "git_blob": "fb7e41d29bf95b33cdf546f23808dfce0e955e96",
+      "explicit_theorems_and_lemmas": [
+        "pairRankBudget",
+        "residualPacketBudget",
+        "halfTurnMixture"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CyclicEndpointLoad.lean",
+      "bytes": 2177,
+      "sha256": "c8754a6caae8f97e692d34cb1cd888dd5d917605f7e105d5249530798a37582e",
+      "git_blob": "a74fcebe273c3d1d39b5c2b6027834faefc6e96e",
+      "explicit_theorems_and_lemmas": [
+        "corrected_load",
+        "row_deficit",
+        "family_deficit",
+        "family_window",
+        "expected_window"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CyclicLineUnionArithmetic.lean",
+      "bytes": 1030,
+      "sha256": "189eaece38938e9a0ba9080064991b6c6ccbcc35b778a1fbec270b3d92486c77",
+      "git_blob": "75ea785ba385f7a223c88481b318cbaedf70fb9d",
+      "explicit_theorems_and_lemmas": [
+        "cyclicLineUnionCut",
+        "cyclicLineTwoMarkFamily"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CyclicNormalTransfer.lean",
+      "bytes": 2819,
+      "sha256": "1144106edca7c8ed7849c3b6a541c45f8f57b526d12b07f42d067e134804778d",
+      "git_blob": "7e1e134e972dbf463892af50f59088e99c8ea12f",
+      "explicit_theorems_and_lemmas": [
+        "cyclicDuplicateEquiv",
+        "cyclicZeroEquiv",
+        "cyclicTransferCount",
+        "cyclicResidualBudget",
+        "cyclicResidualNonneg",
+        "cyclicLocalMarkBound",
+        "cyclicPairResidualBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/CyclicOrbitDeficitArithmetic.lean",
+      "bytes": 631,
+      "sha256": "4bb6a88f85ced32534634173badbf65e026d8b6466c52e13a302ca4b770ef168",
+      "git_blob": "5fafebe04027dd16a86c76db604e083f60393617",
+      "explicit_theorems_and_lemmas": [
+        "cyclicOrbitDeficitArithmetic",
+        "cyclicOrbitPerfectObstruction"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/DenseNormalPlaneArithmetic.lean",
+      "bytes": 898,
+      "sha256": "0f2081b565b918586e3c1695c3686bc42b723593f8e302f28d9d0232bca36d73",
+      "git_blob": "8eac2f7f2d997c89e84fa6f50a61a690859d7481",
+      "explicit_theorems_and_lemmas": [
+        "denseNormalPlaneCapacity",
+        "denseNormalPlaneBudget",
+        "denseNormalPlaneGroupBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/DensityTileArithmetic.lean",
+      "bytes": 1125,
+      "sha256": "1a3721ef1e698b607d8623cceb80c4b41bde429006f9fc2022e1123f551b0d8a",
+      "git_blob": "b1374acb638e72eb16fdca68770ce3e63354b075",
+      "explicit_theorems_and_lemmas": [
+        "densityTenSeventhsSubcritical",
+        "densityRepair",
+        "densityNormalDiagonalBudget",
+        "densityRectangularStripProduct"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/DependentLabelPacking.lean",
+      "bytes": 1903,
+      "sha256": "2699a4ac7dbe3b53abe4c684cc1206b7fc4e7242361464e2420ddb2de3eae288",
+      "git_blob": "7a9716f2a443ca82e74326a15b3958c0f0a352c0",
+      "explicit_theorems_and_lemmas": [
+        "dependentPacking_reverseSpread",
+        "dependentPacking_maxLoad",
+        "dependentPacking_rowBudget",
+        "dependentPacking_adjacentDemand",
+        "dependentPacking_family",
+        "dependentPacking_slack"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/DependentRoundedTransfer.lean",
+      "bytes": 3580,
+      "sha256": "cb40f76f721457cf06237b44c2034eff23ab8d7a09aabd391d25f0e5dc05adda",
+      "git_blob": "231b4bd5ca803f6fe058e89462f8502f3a3ef79a",
+      "explicit_theorems_and_lemmas": [
+        "vectorSwap",
+        "vectorTransfer",
+        "spanZero",
+        "roundedCut",
+        "baseBudget",
+        "remainderBudget",
+        "sevenRowPerfect"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/DisjointComponentArithmetic.lean",
+      "bytes": 839,
+      "sha256": "f0447651d840c0fe31b2e865ac45bd3be0c02eeddf08af9f7b6a5a0a373f798d",
+      "git_blob": "e29aa2650454b351223c903d7d5805fc2a07d017",
+      "explicit_theorems_and_lemmas": [
+        "componentSplitOneTwo",
+        "componentHeadMargin"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/DistributedCoreBudget.lean",
+      "bytes": 751,
+      "sha256": "5f80fa3e17e9a282e956657b0d8ddf66ed07ed7757ac6d6f3cafe5a0d06b23f3",
+      "git_blob": "6ec879b14cd397339875d11c46141e39e5e1c629",
+      "explicit_theorems_and_lemmas": [
+        "distributed_core_budget",
+        "distributed_core_budget_le"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/DoubleMarkPath.lean",
+      "bytes": 2974,
+      "sha256": "97f2df0f85f814d134d336f69a1c8f85e079e71cced60acb7cae355526aedb14",
+      "git_blob": "00ef82440dcda80c7332998d7f398d48cf2d521f",
+      "explicit_theorems_and_lemmas": [
+        "doubleMarkRowConstraint",
+        "doubleMarkColConstraint",
+        "doubleMarkRootCount",
+        "doubleMarkPathOverlap",
+        "doubleMarkDisjointWindow",
+        "doubleMarkPairBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/DoubleOverlapArithmetic.lean",
+      "bytes": 1438,
+      "sha256": "876d624d309442b7087dded1702d8996e6e68ecbb6e2fee7524a368354d34e96",
+      "git_blob": "823353dfe41194b683625d8b5383f2a7490f80c6",
+      "explicit_theorems_and_lemmas": [
+        "doubleSourceScalarRecovery",
+        "doubleOverlapCompanionBudget",
+        "doubleOverlapFamilyIdentity",
+        "doubleOverlapFamilyFootprint"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/DualMixedQuotaArithmetic.lean",
+      "bytes": 494,
+      "sha256": "65dd38b7f7b8b77f8a410870464af9d72c971c693245e346c1a8ecd208bddd31",
+      "git_blob": "83b0a1c296f83f0bfd913868a32a52016966b436",
+      "explicit_theorems_and_lemmas": [
+        "dual_mixed_near_cube_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/EvenHalfSatelliteArithmetic.lean",
+      "bytes": 1367,
+      "sha256": "48edcd7b566d469ce1fb7166ce73818c0487d0bd0e463c7be1ace5e847115b57",
+      "git_blob": "25288548f0b474663fbbeafd58edeb82a484c79c",
+      "explicit_theorems_and_lemmas": [
+        "evenHalfSatelliteSignedBudget",
+        "evenHalfAnchorBudget",
+        "evenHalfStripPairBudget",
+        "proportionalPartialBudget",
+        "balancedPairRemainderBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/EvenSquareMixedTailArithmetic.lean",
+      "bytes": 967,
+      "sha256": "d9bab28a59ceed79c8183e9cf6d9aaef0c888bf60f8384f580a6cf4e7b7f087a",
+      "git_blob": "92705d8a567442fcf42503d5980949202ff3f699",
+      "explicit_theorems_and_lemmas": [
+        "evenSquareMixedTailIdentity",
+        "evenSquareMixedTailBounds"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ExactCrossRankArithmetic.lean",
+      "bytes": 1175,
+      "sha256": "4ef6a5328f99b73772c41a64e86010c59740f4f3d01be061654792ead4fe0524",
+      "git_blob": "f1bb0cf32f97fee66f6a01d2bd8fd2d8683a69e3",
+      "explicit_theorems_and_lemmas": [
+        "family_slack",
+        "family_slack_interval",
+        "balance_exchange",
+        "family_cross_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ExactMixedCutArithmetic.lean",
+      "bytes": 1003,
+      "sha256": "4fe0e5808533eb9d237ddcded783bf51283f8f7cc7c2a4db9e7c8c79a22966e5",
+      "git_blob": "5bf14bf0d3aa350ed93694e819cef92a99c042c9",
+      "explicit_theorems_and_lemmas": [
+        "exactMixedCutAllSupply",
+        "exactMixedCutPartial",
+        "exactMixedDeletion"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ExpandedReserveTransport.lean",
+      "bytes": 1063,
+      "sha256": "74c676d9cadc3ac7022febcf7a8302441bd6cbbf99dcf8adbfd8e2d23d3f24c0",
+      "git_blob": "ac8de1421dfaf633c8463f391d01ca1b1633aaf6",
+      "explicit_theorems_and_lemmas": [
+        "expanded_reserve_consumed_sum",
+        "expanded_reserve_transport_row",
+        "expanded_reserve_transport_column"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ExtraArmKernel.lean",
+      "bytes": 1180,
+      "sha256": "e7e63779408430e58b4fa0079b43b77121fba7a204fc151e1bd87a4728e815d8",
+      "git_blob": "0b2c8320c101e9740221a89db6d6dc9eefcce638",
+      "explicit_theorems_and_lemmas": [
+        "joint_injective_iff",
+        "residual_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ExtraArmPencil.lean",
+      "bytes": 1461,
+      "sha256": "d8f7d8182e6e31afa25bf439d40e8b086ea35e0b6707ac51f3227c3fc25d9225",
+      "git_blob": "50b7c9c4b8d3ec3d6882acd01afb40ced10d5171",
+      "explicit_theorems_and_lemmas": [
+        "pencilStep_mono",
+        "block_cut_from_loss",
+        "opposite_pair_deficit"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/FirstOrderBlockRank.lean",
+      "bytes": 1840,
+      "sha256": "6af2153377a9519d679b0e80bcf74946635cc932c1c1489c30339d082407e750",
+      "git_blob": "474597888312ff4f8c5a8b48d9e2d03185060477",
+      "explicit_theorems_and_lemmas": [
+        "firstOrderDistinctSlope",
+        "firstOrderTwoFormBudget",
+        "firstOrderColorBudget",
+        "firstOrderBlockRankArithmetic",
+        "firstOrderCriticalNumerator",
+        "firstOrderOddGroupBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ForestOverlapArithmetic.lean",
+      "bytes": 1090,
+      "sha256": "308f5a6359c5946883d4977d1fbf2f07df415c4f9a4e04e2c766880797313744",
+      "git_blob": "4fca5c0546ba8791160c21e14142947ab17ef470",
+      "explicit_theorems_and_lemmas": [
+        "forest_overlap_perfect_budget",
+        "forest_overlap_slot_budget",
+        "forest_overlap_unmatched_obstruction",
+        "forest_complement_common_cap"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/FourierJetBudget.lean",
+      "bytes": 932,
+      "sha256": "42cf9c45bd2c632d137300ee1f8595df90b1d7fc77d47a6e40fccbcf750b56c9",
+      "git_blob": "d33f8643cd3a3d23a36c3c03274bf4be5c1c8a4d",
+      "explicit_theorems_and_lemmas": [
+        "coefficient_budget",
+        "divisible_probe_budget",
+        "residual_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/FourierMaskArithmetic.lean",
+      "bytes": 851,
+      "sha256": "f599ebe84ebaf4a49b4453a53926457f70dcc6123fa3cb6b5449d921e1f1af3c",
+      "git_blob": "e102331cc7bf993bb79655ab4e0050041a97862c",
+      "explicit_theorems_and_lemmas": [
+        "windowBudget",
+        "nearDiagonalBudget",
+        "evenLabelImpossible"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/FractionalArmGrowthArithmetic.lean",
+      "bytes": 925,
+      "sha256": "538780e7269b6d3f1d7867f3e615c972a7da677ba37f178c7d085c66d07a7cd8",
+      "git_blob": "09f0f53763b1de18b5987874471718e6e0659f75",
+      "explicit_theorems_and_lemmas": [
+        "fractionalArmGrowthBudget",
+        "fractionalArmGrowthRemainder",
+        "fractionalArmThreeTwoPartition"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/FullComponentBudget.lean",
+      "bytes": 671,
+      "sha256": "4360af43a39ce9205ba7c7f712771b7a9adab78247dfea46d9298ba1c17dace8",
+      "git_blob": "b6e8fbed9b4efb1c19ed775fdf8843aae2cd67c2",
+      "explicit_theorems_and_lemmas": [
+        "fullComponentPartialBudget",
+        "fullComponentOneFreeBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/FullMarkPencilArithmetic.lean",
+      "bytes": 1332,
+      "sha256": "cd55fe17aefa5626a7e83905986698c8129b6ba01826ea50bf11349064b13fe3",
+      "git_blob": "a0afbb18203e61f58fd6250bda879503395eae19",
+      "explicit_theorems_and_lemmas": [
+        "fullMarkPencil_shiftedProduct",
+        "fullMarkPencil_smallAxis",
+        "fullMarkPencil_samplingFull"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/GeneralGroupRouting.lean",
+      "bytes": 2156,
+      "sha256": "04da1633d913a26d3bffb89aa8a743c1a9b83a54f2a51747c6443b96cd5bc0ee",
+      "git_blob": "60251bfde92e1c5c33db6fa199e8a89235a9b131",
+      "explicit_theorems_and_lemmas": [
+        "twoFormResidualThreshold",
+        "twoFormRankThreshold",
+        "generalGroupBudget",
+        "generalGroupTokenPrefix",
+        "generalGroupSquarePrefix",
+        "generalGroupPerfectProduct"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/GenericCoreQuotaArithmetic.lean",
+      "bytes": 899,
+      "sha256": "a97462f7316d55e286c9fe8e1da52413aa850c35b937eb75755e1220faaa95af",
+      "git_blob": "b3651bc2681d46266c19dfac1659b33245326758",
+      "explicit_theorems_and_lemmas": [
+        "genericCore_perfectBudget",
+        "genericCore_fourQuota"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/GlobalNormalLine.lean",
+      "bytes": 2393,
+      "sha256": "86965bb164df16b846672ae34cf880aebc180f0b76df533dcd34e32dc47ac657",
+      "git_blob": "df4a867352953f7275f876c4a5aaaf6c181c3ed5",
+      "explicit_theorems_and_lemmas": [
+        "galeHyperplaneBudget",
+        "normalLinePlateau",
+        "galeGroupedCoefficientZero"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/GrassmannProjectionCap.lean",
+      "bytes": 1090,
+      "sha256": "5a33fc2d92d7c3dc23f7c2676b9045ded9c71c7e3bb871f713a9fe4369402429",
+      "git_blob": "72c0713c03394935c59f04deac74296c79dd2505",
+      "explicit_theorems_and_lemmas": [
+        "rearrange",
+        "monotone",
+        "excludes_positive"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/GridBudgetObstruction.lean",
+      "bytes": 3110,
+      "sha256": "29b0117d2b34f2939f47a2562919a2374078aecf674db7748ed8ac144d612237",
+      "git_blob": "45ced883e5f6645a4b5f088ff56cb63995379723",
+      "explicit_theorems_and_lemmas": [
+        "perfectMarginalUnique",
+        "noPositiveMultipleBetween",
+        "slackOneNoProperSplit",
+        "slackOneMinimalDeficit",
+        "slackOneSquareFamily",
+        "slackOneSquareOrdering"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/GroupedCommutatorArithmetic.lean",
+      "bytes": 1301,
+      "sha256": "c7de3a834ce64d5050b5bd96a608a400fb5323d60f4f3e2ffc65cd4b76708b39",
+      "git_blob": "43bb1c8583433b9b5746e95102646804d9d4ef67",
+      "explicit_theorems_and_lemmas": [
+        "groupedCommutatorBudget",
+        "groupedCommutatorDivisible",
+        "groupedCommutatorHalf"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/GroupedTransfer.lean",
+      "bytes": 2004,
+      "sha256": "8107e63150d5ee6a1aad486f0d1d86a29a5cbacb42f8139fd15fef6d1a94b1ae",
+      "git_blob": "d5d6727bb633aa81541bc76724eb1e31cdf742af",
+      "explicit_theorems_and_lemmas": [
+        "twoScale",
+        "markSwap",
+        "groupedBudget",
+        "complementWeight",
+        "fourRowPerfect"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/HierarchicalTransfer.lean",
+      "bytes": 1390,
+      "sha256": "6d71a7823b6c8c46cd843a1be36a3c72ff4165c1c00c84a8c752bea44c3af262",
+      "git_blob": "e0ee9bda6ea19d1e30dbaa7d61d13e2938be0177",
+      "explicit_theorems_and_lemmas": [
+        "hierarchicalCancel",
+        "hierarchicalBudget",
+        "hierarchicalQuotientCount",
+        "hierarchicalOddTarget",
+        "hierarchicalPerfectFamily"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/HighDensityRowJetArithmetic.lean",
+      "bytes": 1161,
+      "sha256": "37a0eb067d8ac96eaadecf85000ed9f6b6f25c24448525a255d841f06e475613",
+      "git_blob": "35ad393aaa5e6ef98d5ac6bff11ab64efa3bcd66",
+      "explicit_theorems_and_lemmas": [
+        "high_density_cut_budget",
+        "high_density_cut_endpoint",
+        "high_density_three_slice_cut"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/HyperplaneCarry.lean",
+      "bytes": 2145,
+      "sha256": "fc156aa15404ced772362aab61858dca05c69a585689a806b7849a44b82699cd",
+      "git_blob": "08b51fd316b9d263e4750eb210fc3e703d2ccc89",
+      "explicit_theorems_and_lemmas": [
+        "hyperplaneCarryGroupZero",
+        "hyperplaneCarryCoordinateKernel",
+        "hyperplaneCarryMixedKernel",
+        "hyperplaneCarryBandBudget",
+        "hyperplaneCarryTotalBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/IndependentPriority.lean",
+      "bytes": 1609,
+      "sha256": "dc066c164af5048af378d52b1a25f227a28300382dd9cefca1b0f46d5f8dae02",
+      "git_blob": "9fb38628658159870c8e093d46646515b96021ca",
+      "explicit_theorems_and_lemmas": [
+        "priority_uniqueLeading",
+        "priority_omissionCapacity",
+        "priority_residualBudget",
+        "priority_dimensionSlack",
+        "priority_forcedLoad"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/JointColumnRounding.lean",
+      "bytes": 890,
+      "sha256": "e0c5c8fd0df61159835d1da3f3585f527fa17d0620ab6803c87a0153c06ca95d",
+      "git_blob": "d8b07f8e1291ac4b3d1d564686e5994fb791f1d8",
+      "explicit_theorems_and_lemmas": [
+        "jointColumnSignedBudget",
+        "jointColumnRemainderBudget",
+        "jointColumnPerfectFamily"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/LocalPencilJetArithmetic.lean",
+      "bytes": 652,
+      "sha256": "8b740206b73bc81ea1535ff77d33d456dfc36f0c8654c618645e56c039461f05",
+      "git_blob": "3fa2676bc5ff3c60d0add16c84d377f64c198439",
+      "explicit_theorems_and_lemmas": [
+        "localPencilJet_reparamInvariant",
+        "localPencilJet_crossExpansion"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ManyCrossArithmetic.lean",
+      "bytes": 2133,
+      "sha256": "490b8fa9346f51b8de4fa3d08cfb407ce158d4a9facd106e3e5e76423eeca444",
+      "git_blob": "02697a2f3dcbd69ebac1e3b2e3c213ba5c8ff55a",
+      "explicit_theorems_and_lemmas": [
+        "manyCross_budget",
+        "manyCross_family_product",
+        "manyCross_family_delta",
+        "manyCross_family_primary",
+        "manyCross_family_divisibility",
+        "manyCross_bounded_cluster_obstruction"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MarkedColumnGrowth.lean",
+      "bytes": 2603,
+      "sha256": "389215ea359357b55432f7348ad0f3467129fd8bb13ebbd664d4d19c3dafb3c8",
+      "git_blob": "e30bf2092b6c4a8fba1b3fb7a43aae5b490f5a07",
+      "explicit_theorems_and_lemmas": [
+        "columnGrowthRecover",
+        "columnGrowthSeparation",
+        "columnGrowthBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MarkedCrossTollArithmetic.lean",
+      "bytes": 834,
+      "sha256": "c4c1fb35d4f29699d009f628da0bbcf00a3f03b06ab572bbd49b3eba72a7c3a3",
+      "git_blob": "4d519da109d9f236f31842c93f82e6e9d2964529",
+      "explicit_theorems_and_lemmas": [
+        "markedCross_internal_external",
+        "markedCross_compression_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MarkedSeedReductionArithmetic.lean",
+      "bytes": 1004,
+      "sha256": "3c1bd4f8bc96b90fab4d1b99a463b75b04a0aaab8227937913d0038b80f38c19",
+      "git_blob": "008078a71d6dfb6558e21dad85c843e70481a2ab",
+      "explicit_theorems_and_lemmas": [
+        "residual_decomposition",
+        "arm_residual",
+        "perfect_family",
+        "perfect_deficit"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MarkedSliceInductionArithmetic.lean",
+      "bytes": 1516,
+      "sha256": "d36d7b6507fc94faeb111fd14f7475329ee064ba73d239cafbef78248527cf6e",
+      "git_blob": "776da54d8ce3d22b8e09b722966b6d4790f6d9b2",
+      "explicit_theorems_and_lemmas": [
+        "nonlargestMarkedSliceBudget",
+        "markedSliceTransferCap"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MatchedLineArithmetic.lean",
+      "bytes": 1346,
+      "sha256": "abd7fc3882a83ccc73716346b5563a40ec6e1980283726eebe7c8342367b6fad",
+      "git_blob": "f11242862fd40fc6ca107a5bcb695296c7df79d7",
+      "explicit_theorems_and_lemmas": [
+        "matchedSchurBudget",
+        "matchedLineBudget",
+        "matchedLinePacking"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MixedArmArithmetic.lean",
+      "bytes": 727,
+      "sha256": "72f168a695da62952a692b21a2d0d7a5679f8d3f9dc56d8fbdd6b61df028d9fc",
+      "git_blob": "1d7139e623dd81a302571eef4f3662a7c4798bd0",
+      "explicit_theorems_and_lemmas": [
+        "mixedArm_dvd_gain",
+        "mixedArm_kernel_identity",
+        "mixedArm_sum_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MixedGraphCompletionArithmetic.lean",
+      "bytes": 832,
+      "sha256": "8ac6c6e960b8434d7c57c29391c60b81272ef8f9a442cc1a9db75d47db8bf855",
+      "git_blob": "adb534bf5a4159879ad4ee8f5fb460315abcd9e5",
+      "explicit_theorems_and_lemmas": [
+        "mixed_cell_budget",
+        "graph_extension_budget",
+        "completion_count"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MixedLatticeBudgetArithmetic.lean",
+      "bytes": 1547,
+      "sha256": "e81dc2cd910befa8721daaa860b4f07278db1fa328b6549baf8123ac0985c0e3",
+      "git_blob": "9299456108334dc79fcb4bbe84ac1100d4774926",
+      "explicit_theorems_and_lemmas": [
+        "mixedLatticeBudgetCongruence",
+        "mixedLatticeBudgetWeightedSum"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MixedMarkRouting.lean",
+      "bytes": 1560,
+      "sha256": "2af48ae7ba42a3dbf0642e2c28e84a3852fa39eb3e2cca521850a0b2f30a4cf0",
+      "git_blob": "2208be1e2303c7e940b2f27b0784b9e9f86d6e54",
+      "explicit_theorems_and_lemmas": [
+        "mixedMarkTwoLanes",
+        "mixedMarkBudgetObstruction",
+        "mixedMarkTotalBound",
+        "mixedMarkOutgoing",
+        "mixedMarkFamilyPerfect",
+        "mixedMarkFamilyCritical"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MixedSliceDegreeArithmetic.lean",
+      "bytes": 1270,
+      "sha256": "575d1b70b36a4d1a3ad290ebc580c3cffc3f1e632340a97075c760f73caa6049",
+      "git_blob": "0c30bc491287602fec3f57330c0a08c6d33149c4",
+      "explicit_theorems_and_lemmas": [
+        "mixedSlicePairBudget",
+        "mixedSliceDegreeDifference"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MixedTokenCokernel.lean",
+      "bytes": 1345,
+      "sha256": "7a779462aceeafce02a419b8257628af81674f13bb1e78651507aaefedf34192",
+      "git_blob": "6bc2850f43891516b055e5c7f8a54ba8fff3619f",
+      "explicit_theorems_and_lemmas": [
+        "mixedTokenTriangularKernel",
+        "mixedCokernelBudget",
+        "mixedSurplusPerfect",
+        "mixedSurplusAtTwo",
+        "mixedSurplusPigeonholeBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MixedWeightRouting.lean",
+      "bytes": 1475,
+      "sha256": "c256a21aa5286a72afa7a4e00d8cd2b81e80cadad47107b1ebd815471f68554f",
+      "git_blob": "91875ce9299940a6d9ab9263f9fd4438d6f69603",
+      "explicit_theorems_and_lemmas": [
+        "mixedWeight_lowBudget",
+        "mixedWeight_threeBudget",
+        "mixedWeight_unitBins",
+        "mixedWeight_familyPerfect",
+        "mixedWeight_familyQuotas"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MultiAnchorGaleArithmetic.lean",
+      "bytes": 1100,
+      "sha256": "12ad3a52fb2e640656916cff3caa886eac51ad2cf98cad912c2487b29e66a4eb",
+      "git_blob": "91b63ba5ed582cad47c09486b713eea809eae0ee",
+      "explicit_theorems_and_lemmas": [
+        "signed_budget",
+        "perfect_budget",
+        "family_route"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MultiOwnerCoreArithmetic.lean",
+      "bytes": 640,
+      "sha256": "9b8f0ddb85fa46d1ceda4528c577c8a88d57600955797fdf6f60dcd1eb3b1ce7",
+      "git_blob": "2a5fbe3d4495adb2eed3410a51299da17fe414ad",
+      "explicit_theorems_and_lemmas": [
+        "multiOwner_balancedCut",
+        "multiOwner_radialBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MultiPrimaryElimination.lean",
+      "bytes": 1908,
+      "sha256": "10e43c4e428759c7fb32e8deea6630e2aabee244ac7cd6597b180576dd27abf8",
+      "git_blob": "20fb0e3af760e33178912f273df7d7d73ad088a7",
+      "explicit_theorems_and_lemmas": [
+        "multi_primary_elimination_iff",
+        "multi_primary_elimination_unique",
+        "multi_primary_signed_excess"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MultiReceiverBudget.lean",
+      "bytes": 697,
+      "sha256": "0980779b83ab582a4c31e59a60a78d315fab7ae094f24eb909512d1d6e1a6332",
+      "git_blob": "b749141cd3fe62917d02629660c5b03eff8403a3",
+      "explicit_theorems_and_lemmas": [
+        "multiReceiverBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MultiTargetPoleArithmetic.lean",
+      "bytes": 903,
+      "sha256": "05d3ce2873249eae9b430944a47dfec31b12b1c5b70acbf17c6bee5b55ede51d",
+      "git_blob": "133df6dc8d6b25f583b06bb4d237505f25a90178",
+      "explicit_theorems_and_lemmas": [
+        "cell_budget",
+        "perfect_family",
+        "critical_gap",
+        "column_capacity"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MultiTripleBudget.lean",
+      "bytes": 759,
+      "sha256": "44b0ddab9a8d55bf30ac4203af9b5986c72cfe78da471d7de43fb9eeb3e2c3c3",
+      "git_blob": "23c2684d0aa4eef4d5a6fb973873a412bf649c1f",
+      "explicit_theorems_and_lemmas": [
+        "multiTriplePacking",
+        "multiTripleThreshold"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/MultigradedMixedBudget.lean",
+      "bytes": 498,
+      "sha256": "3a94c03ca95924bbe7319637bdaaa910b277e32b1f39223e808f2771ce13c130",
+      "git_blob": "e04c7f6e90a41a69e837e174e3623b5dd00b9964",
+      "explicit_theorems_and_lemmas": [
+        "multigradedTwoPencilBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/NormalBatch.lean",
+      "bytes": 1771,
+      "sha256": "183e26ae7ba2bca8100f25931f30897d33bc1991ef4d409f7edfc8153a99351b",
+      "git_blob": "0bea4d7eac4293cd9de5f8615806d3de5619a0fb",
+      "explicit_theorems_and_lemmas": [
+        "normalBatchElimination",
+        "normalBatchCoefficientSymm",
+        "normalBatchSkewOrthogonal",
+        "normalBatchResidualBudget",
+        "normalBatchDivisibleBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/OffsetCompression.lean",
+      "bytes": 3394,
+      "sha256": "f38b6052a23fd33ae99ea3694a7b3b8ae9e2b6f7aa8ce32b3e5bae231bc520bb",
+      "git_blob": "d6fee63c1c11f6b0e37a9b76a7369a57f02d1382",
+      "explicit_theorems_and_lemmas": [
+        "factor_through_projection",
+        "offset_lift_iff",
+        "deficit",
+        "dense_waste_identity",
+        "dense_perfect_forces_boundary",
+        "obstruction_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/OneGroupLineArithmetic.lean",
+      "bytes": 630,
+      "sha256": "32c4335cfe9feebe8240aef74325d6eacbb2a513632573b0998705f60b0cd197",
+      "git_blob": "81fe52837a58cb9235bb2c916fcff1dc35a79e15",
+      "explicit_theorems_and_lemmas": [
+        "oneGroupLineSquareHalf",
+        "oneGroupLinePoleNumerator"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/OverflowMatchingArithmetic.lean",
+      "bytes": 934,
+      "sha256": "fe8da6636fe016312f58e75ae8702b04ebf9cb6b01748140efd74db55f9d44bc",
+      "git_blob": "80bb90926197a849cd188e2a553edc41c5bb2ce6",
+      "explicit_theorems_and_lemmas": [
+        "overflow_matching_budget_identity",
+        "overflow_matching_column_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/OverlapFactorCarry.lean",
+      "bytes": 1483,
+      "sha256": "e129c91cdce4de7c8bcbcbc20462d1e43754ee1a0eaab6acda780d24e0ded2d2",
+      "git_blob": "79bb212d6e0f2c844609fa6bc9d383652cc30de4",
+      "explicit_theorems_and_lemmas": [
+        "overlapCoprimeRelation",
+        "overlapDimensionIdentity",
+        "overlapRowExponent",
+        "overlapClusterBudget",
+        "overlapPairInterval"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/OvermarkedThreeArithmetic.lean",
+      "bytes": 984,
+      "sha256": "3bf130ce9c5f7185ab14709e3009fecdfdf9beec6d4545470c37b7a33dfc6a98",
+      "git_blob": "cf4a48aceda57fedcdd9249f77fab2487a5be6e7",
+      "explicit_theorems_and_lemmas": [
+        "residual_count",
+        "perfect_denominator",
+        "critical_margin",
+        "rank_margin"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/PacketMatching.lean",
+      "bytes": 2052,
+      "sha256": "b0d6ede5ccecad03839abe3a1669ccc22630ad716528d2f225d319770d8f4f81",
+      "git_blob": "050efbbe1b3d628e5c6542a9070df8b4476445d4",
+      "explicit_theorems_and_lemmas": [
+        "packetHyperplaneZero",
+        "packetDimensionSubtraction",
+        "packetClippedSubtraction",
+        "packetMixedClusterBudget",
+        "packetRatioPerfect"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/PacketPrefixArithmetic.lean",
+      "bytes": 722,
+      "sha256": "5fe73cc05c6b6d0e3cf0786867e1db550b12f52c18bb05c8aeb9b8b7586ef139",
+      "git_blob": "bd01aed3607271bd898b70ff80235a387f61b3f7",
+      "explicit_theorems_and_lemmas": [
+        "packetPrefixSquare",
+        "packetPrefixCapacity",
+        "packetConstantCoefficientGap"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/PairRectangularBudget.lean",
+      "bytes": 542,
+      "sha256": "efb34adb1714dfca15936c7e528705199b6636c0fa65b8175e18ac2b7a2efbba",
+      "git_blob": "ded40809b9cd9f637513f688dc0f3564dfc8ad4e",
+      "explicit_theorems_and_lemmas": [
+        "pair_rectangular_signed_budget",
+        "pair_rectangular_overmark_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/PairedCrossRouting.lean",
+      "bytes": 1741,
+      "sha256": "99ae2a9c80b4402862dd930fa9d8559ff18176044ff4843dcb146ee006cc9360",
+      "git_blob": "32008094eb648502db3905b72050978ab4868385",
+      "explicit_theorems_and_lemmas": [
+        "pairedCrossRankFormula",
+        "pairedCrossFullBudget",
+        "pairedCrossBoundaryBudget",
+        "pairedCrossPrefixStep",
+        "pairedCrossHalfResidue",
+        "pairedCrossPerfectAB"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/PairedPoleArithmetic.lean",
+      "bytes": 866,
+      "sha256": "a5bf7456abab6bbdf72428070c8128b5132867ef1c03c967ab967277908a6271",
+      "git_blob": "c4896c6e7121cb09e1eba4581950cfc4a180bbb5",
+      "explicit_theorems_and_lemmas": [
+        "pairedPole_rounding",
+        "pairedPole_square_identity",
+        "pairedPole_square_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/PairedRemainderArithmetic.lean",
+      "bytes": 1089,
+      "sha256": "f47472063d69113cb7f5e5f2f3c264f5f9b8e120712944a40b309e8e3876963c",
+      "git_blob": "a9e46c5f3be27b6de6b8ee241cc890056758d751",
+      "explicit_theorems_and_lemmas": [
+        "pairedRemainder_budget",
+        "pairedRemainder_cap_le",
+        "pairedRemainder_cap_zero"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/PrefixCongruenceArithmetic.lean",
+      "bytes": 951,
+      "sha256": "d3fd0b17266f9673d5d2e88dc4782bbcac851e5e591a565aae456daa1a2ee75b",
+      "git_blob": "754bae91535e5bc65269151234c9815d346c66f0",
+      "explicit_theorems_and_lemmas": [
+        "cancelBackground",
+        "strictTransition"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ProjectedCommonRow.lean",
+      "bytes": 1360,
+      "sha256": "9dab9bb35d695898557d2ffc12bbffb48a8e94b11b8f24f95186f9485f9f378a",
+      "git_blob": "0b13f7495757b171981a54e3367e62cbe33280ab",
+      "explicit_theorems_and_lemmas": [
+        "projectedRow_step",
+        "projectedRow_growth",
+        "projectedRow_strictGap",
+        "projectedRow_quotientBudget",
+        "projectedRow_example"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ProjectivePencilBudget.lean",
+      "bytes": 1115,
+      "sha256": "f9be27504883a3e271ef3188d86f2bc04970dec7f1b4f19469e938b974dd906b",
+      "git_blob": "559264a559d561df74ea4b0e0a3ea7e1c72892db",
+      "explicit_theorems_and_lemmas": [
+        "pencil_projective_gap",
+        "pencil_projective_budget_iff",
+        "quotient_frame_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/QuadrupleSatelliteBudget.lean",
+      "bytes": 1192,
+      "sha256": "76589a50ad97938457ff30a296da7a9b76569da4856d615f446a4b1ee385020b",
+      "git_blob": "aeade607b47e90ef0e4b7eb157778801f0b6a17f",
+      "explicit_theorems_and_lemmas": [
+        "generalSatelliteSignedBudget",
+        "quadrupleAnchorSignedBudget",
+        "mergedGroupSlackIdentity"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/RSNormalCore.lean",
+      "bytes": 1602,
+      "sha256": "2d404fc52666342966d8ebad439e5e4407413760b6ad789ee6265fb05b31f894",
+      "git_blob": "1b76b5f2ba9f4f4c498140d6e2e18e774958b426",
+      "explicit_theorems_and_lemmas": [
+        "rsSeparatedMonomials",
+        "rsCore4RightInverse"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ReciprocalGaleArithmetic.lean",
+      "bytes": 1327,
+      "sha256": "bdaaec6fe083e98405e82b201aaf8a716349cda7267eec8ff949a4264c96d3df",
+      "git_blob": "ef653fe3776fb87b75bead5145c8e92f4c28d9b8",
+      "explicit_theorems_and_lemmas": [
+        "reciprocal_gale_balance",
+        "reciprocal_gale_pair_counts",
+        "reciprocal_gale_pair_loss"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/RectanglePoleCycle.lean",
+      "bytes": 1974,
+      "sha256": "a4b63340f0d5743ebfdda10d83eeee9931731a5de34c2c16ebd1876d849d6041",
+      "git_blob": "cdf2ffa90a2cff27788d7f5d18d8ef2d66564af4",
+      "explicit_theorems_and_lemmas": [
+        "rectanglePole_cycle_kernel",
+        "rectanglePole_threshold",
+        "rectanglePole_core_budget",
+        "rectanglePole_matching_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/RectangularDualTransfer.lean",
+      "bytes": 1944,
+      "sha256": "99935d49b76f2900186bd8ecdea585aa315c2cc26a3a475ab48f1a82b27631f3",
+      "git_blob": "cce53dc98314597a03850884f95621bc5372da56",
+      "explicit_theorems_and_lemmas": [
+        "rectangularDualDimension",
+        "rectangularBalancedTotal",
+        "rectangularPositivePartNonneg",
+        "rectangularPositivePartNonpos",
+        "rectangularPerturbCoefficient"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/RectangularPoleArithmetic.lean",
+      "bytes": 1243,
+      "sha256": "4d1025135043f28e25b09a89bf654c35a71af8f7739d1c83207968d0de9e5545",
+      "git_blob": "33a72f52450c1e69a2777489f03c64fc2ea3c83a",
+      "explicit_theorems_and_lemmas": [
+        "cell_budget",
+        "grid_budget",
+        "obstruction_family",
+        "shared_det"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ReducedPairCoreBudget.lean",
+      "bytes": 997,
+      "sha256": "421714c10d8fda7c35481c1472959dfe52c186a103e0d87020c64ea4a8b3c93b",
+      "git_blob": "7fe53b1b1728f376fb49747001b11974e075eb29",
+      "explicit_theorems_and_lemmas": [
+        "reducedPairRectBudget",
+        "reducedPairMixedBudget",
+        "reducedPairMixedCapacity"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/RemainderRoutingArithmetic.lean",
+      "bytes": 766,
+      "sha256": "06a1d74083c86fc9aeb6df99efe0c96bb31bb76388eebd6f5ee3d3e81fd1c6b6",
+      "git_blob": "9acc0d54cfca814e53df6f19b004d8dcac345bde",
+      "explicit_theorems_and_lemmas": [
+        "groupedRemainder_onehot_le",
+        "groupedRemainder_divisible_zero"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/RepeatedMarkCarry.lean",
+      "bytes": 1530,
+      "sha256": "0fec3954316d5827bee830d214e75cbe506dae8cf484efae6677fbd5562077a2",
+      "git_blob": "b76fd3a3c505f0ffaae5ebada5c459f39b09bea0",
+      "explicit_theorems_and_lemmas": [
+        "repeatedMarkConstraint",
+        "repeatedMarkRootCount",
+        "repeatedMarkOverlapCount",
+        "repeatedMarkPairBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/RepeatedPoleArithmetic.lean",
+      "bytes": 1711,
+      "sha256": "3c23c8ab2a92bafe72e34c73b8f1ea0f5471b6236fd5c234c3093c9c965eb3c4",
+      "git_blob": "4c2b8774608f55a46ad5c24e4119de2dcfb4efee",
+      "explicit_theorems_and_lemmas": [
+        "repeated_dominates",
+        "repeated_uncapped",
+        "repeated_cell_budget",
+        "repeated_perfect_family",
+        "repeated_critical_gap"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/ResidueMultiAnchorArithmetic.lean",
+      "bytes": 1377,
+      "sha256": "306d7794a2fbce77a9939952cfc3bc60ef866f9affce41f3741bbbd449f15a3b",
+      "git_blob": "9589decfddbb18d78d7718edffba86d1768a5f64",
+      "explicit_theorems_and_lemmas": [
+        "one_sided_budget",
+        "residue_budget",
+        "multi_anchor_slack",
+        "mixed_graph_new_slice",
+        "mixed_group_size_sum"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/RestrictionCarry.lean",
+      "bytes": 2040,
+      "sha256": "43837bb73db304565bfdc142adbc2b5fb5a54d1bd4e679e713dd1290763235c0",
+      "git_blob": "d2173022bce2f1008d54b2775306ad469e49a2dd",
+      "explicit_theorems_and_lemmas": [
+        "restrictionCarryLift",
+        "restrictionCarryFinalKernel",
+        "restrictionCarryBudget",
+        "restrictionCarryPerfect"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/RotatingCellArithmetic.lean",
+      "bytes": 901,
+      "sha256": "0910e24dd12ab7130dd53b0b20470eadf49dd478e66c26a547e0609eb367aa6b",
+      "git_blob": "7e708d56190d79025a641954e2224e857e736c05",
+      "explicit_theorems_and_lemmas": [
+        "even_budget",
+        "odd_budget",
+        "perfect_family"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SegreKernelBudget.lean",
+      "bytes": 1280,
+      "sha256": "a2025239fc60a2c144117487a88dc0f7572480d0ffda8ff89cc4b12d4e50d53d",
+      "git_blob": "eb590d62b58e6a0ba51c6ed462ba82db60fa3c19",
+      "explicit_theorems_and_lemmas": [
+        "segre_kernel_cap_of_first_width",
+        "positive_part_balance"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SharedCrossPairArithmetic.lean",
+      "bytes": 926,
+      "sha256": "e3ae64182d85416835bfd8b11dcf70f3348fffc2e51237a77c2cf25cfa354314",
+      "git_blob": "715e54926d754ced5f2f931c352d2a7e19b80eca",
+      "explicit_theorems_and_lemmas": [
+        "sharedCrossPairBudget",
+        "sharedCrossBoundaryBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SharedCrossQuotaArithmetic.lean",
+      "bytes": 1516,
+      "sha256": "ece6aa3d721671379d92ac63a97abf87b9534813a481739873d7d463228070df",
+      "git_blob": "3b26705bd2e2c35092f4e447316a3672727a9428",
+      "explicit_theorems_and_lemmas": [
+        "sharedCross_bandZero",
+        "sharedCross_bandOne",
+        "sharedCross_slots"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SharedNormalChartArithmetic.lean",
+      "bytes": 678,
+      "sha256": "a00eb8424f1aba9e5662769da48bb4b4c8e132e8814686f30192bee648aab5a3",
+      "git_blob": "001bc221e6d52dc05be095a8b84585378d553ea3",
+      "explicit_theorems_and_lemmas": [
+        "sharedNormalBasisBudget",
+        "sharedNormalPerfectBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SharedReserveStarArithmetic.lean",
+      "bytes": 755,
+      "sha256": "f3ad69ee9da1bd876f93f842f4a5c90b8aab0799d5d8528ab87da4bd1fafd38e",
+      "git_blob": "fea7904d8fcbf41113bdeeff95347463d2072012",
+      "explicit_theorems_and_lemmas": [
+        "sharedReserveStar_capacity"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SharpConormalRouting.lean",
+      "bytes": 1293,
+      "sha256": "01bd3302ed8bec53cd854b5cdcd6561b121f3f6865ac3da693c1fa5e8215a08a",
+      "git_blob": "71054b22ed0dcc97fb869eaf4b00791088523c22",
+      "explicit_theorems_and_lemmas": [
+        "sharpConormalArmBudget",
+        "routedTripleIdentities",
+        "routedTripleEvaluation",
+        "routedLastTwo"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SmallSupportBalanceArithmetic.lean",
+      "bytes": 1064,
+      "sha256": "7a419c9835cec7487a6860f3f271c5a698ff96e29efbe2e3e128c34046cdad4c",
+      "git_blob": "fd5da97e6bfc6bae1fd8a3d4cd3fd52ba153ac7a",
+      "explicit_theorems_and_lemmas": [
+        "smallSupportBalanceArithmetic",
+        "smallSupportBalanceEquality",
+        "smallSupportNoSymmetricIntersection"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SourceOverlapArithmetic.lean",
+      "bytes": 1519,
+      "sha256": "a6543d471833ef15164bb51e7a048a1618eb16e4c0fcb4bcd5dba6691bd5ed93",
+      "git_blob": "cbe59d18ac4ae6369b3495f74ee210d167f94f17",
+      "explicit_theorems_and_lemmas": [
+        "sharedSourceScalarRecovery",
+        "sharedSourcePacketCount",
+        "sharedSourceBudget",
+        "sharedSourceNearCubic"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SourceStarRouting.lean",
+      "bytes": 1956,
+      "sha256": "6634f2fd3e18d13085ce149d8552184239340eae390035d1540b437fdc4e1660",
+      "git_blob": "5c48a4d0b019c37b98a60691acd5cf85a10859db",
+      "explicit_theorems_and_lemmas": [
+        "sourceStarCrossZero",
+        "sourceStarRowCapacity",
+        "sourceStarPairCapacity",
+        "sourceStarFamilyRatio",
+        "sourceStarFamilyLarge",
+        "sourceStarFamilySmall",
+        "sourceStarFamilyPacking"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SparseForestArithmetic.lean",
+      "bytes": 891,
+      "sha256": "58d3a6f096f05215a2725efd469c74f2dadb84a6467f2acd401eb128583ccec8",
+      "git_blob": "cacda15ced8d0241aab05c9a9e386a87f8c6d310",
+      "explicit_theorems_and_lemmas": [
+        "sparseForestPrivateBudget",
+        "sparseForestFamilyArithmetic"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SparseRootNorm.lean",
+      "bytes": 4939,
+      "sha256": "49a1397aa34202a6f855e4c087c55eb2efac599a14ca17722ecd6da653cb440e",
+      "git_blob": "b3b8bde74dcf7b5214471f97d8a2601e744c5458",
+      "explicit_theorems_and_lemmas": [
+        "norm_ne_zero",
+        "eval_norm_eq_zero",
+        "norm_natDegree_le",
+        "sparse_shared_roots_card_le",
+        "sparse_shared_roots_card_le_twice"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SplitMarkRouting.lean",
+      "bytes": 2432,
+      "sha256": "4e9a272751691d5390088b29c48a754fce109020e35b036d33e093a3dcf87a02",
+      "git_blob": "5d58bfb46cbbde2599f55efed386eebb57ff27e2",
+      "explicit_theorems_and_lemmas": [
+        "splitLaneZero",
+        "laneCount",
+        "fullSlotBudget",
+        "dummyBudget",
+        "perfectBudget",
+        "evenFamilyPerfect"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SquareOvermarkTileBudget.lean",
+      "bytes": 675,
+      "sha256": "c57edf3da41de33200be2e6f2c261c7e05f2f36268a8d1371721973ae13bf3bb",
+      "git_blob": "d5b004cbc0788e392e43c0e7bd233398a2b124ca",
+      "explicit_theorems_and_lemmas": [
+        "squareOvermarkTwoBlockBudget",
+        "squareOvermarkCrossMultiple"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/StripGrowthArithmetic.lean",
+      "bytes": 964,
+      "sha256": "ce249e3070401ad738151e06eeda0f244131d29567feb70d2ab10a0c28ac5293",
+      "git_blob": "dd2edf619392fc880bd0c88ecdf65ea34447c2e0",
+      "explicit_theorems_and_lemmas": [
+        "growthBudget",
+        "shiftedDecomposition",
+        "seedBand",
+        "interpolationBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SurplusPairFiltration.lean",
+      "bytes": 1339,
+      "sha256": "aff5a0336a3c64bb0b6191f4368982141710b4b6d958ddcff64355d203c86d63",
+      "git_blob": "f16186da676b5bb36f172238b2907209b3352b11",
+      "explicit_theorems_and_lemmas": [
+        "surplusPairBudget",
+        "surplusPairFirstCapacity",
+        "surplusPairFamilyAB",
+        "surplusPairFamilyPerfect",
+        "surplusPairFamilyResidual",
+        "surplusPairFamilyPacking"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/TangentQuotientArithmetic.lean",
+      "bytes": 1324,
+      "sha256": "7efbcd38ea691cf1bec2122ab32949ceeb48dc73d2601c5c70b16491daf4c0d5",
+      "git_blob": "311a33671f535a77427b76dfc9b72c640ab6d566",
+      "explicit_theorems_and_lemmas": [
+        "local_budget_difference",
+        "bilinear_expansion",
+        "family_budget",
+        "family_margins"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/TensorGraphDual.lean",
+      "bytes": 1746,
+      "sha256": "38df56d81c602113e91490ea328823b4107442cf43354e3ecb5157f6c0fd9662",
+      "git_blob": "4c96db441bd44423853f73aa98469dfdaf14ca14",
+      "explicit_theorems_and_lemmas": [
+        "tensorGraphDual_rowCount",
+        "tensorGraphDual_demandDiff",
+        "tensorGraphDual_complementCount",
+        "tensorGraphDual_familyPerfect",
+        "tensorGraphDual_familyCapacity",
+        "tensorGraphDual_familyGroups"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/TransportDegreeObstruction.lean",
+      "bytes": 2084,
+      "sha256": "dd5e3172de820e5bdad0aa5aba7fec8260607b5f93cd465204640964b5bca15f",
+      "git_blob": "6125f9d8864569e1332e57a80e90fae0ce341a4c",
+      "explicit_theorems_and_lemmas": [
+        "transport_degree_budget",
+        "transport_support_degree_bound",
+        "transport_family_degree_contradiction",
+        "transport_family_support_gap",
+        "transport_column_quadratic_gap"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/TripleTileBudget.lean",
+      "bytes": 564,
+      "sha256": "6f5b99bb72d4641cbae1f5d949401e2788853f7d0ec9949ff757f4e912842c1c",
+      "git_blob": "923d3e1b961d16916ee89aa95cf0105cac3972d7",
+      "explicit_theorems_and_lemmas": [
+        "triple_tile_residual_identity",
+        "triple_tile_mark_partition"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/TwoSliceArithmetic.lean",
+      "bytes": 1133,
+      "sha256": "b90efbd616508f1879b558e586b164704a40f5579d9189824046d139c17b3205",
+      "git_blob": "6d83c817b781fdfa5a7fb3d047fc6306a2bbeff5",
+      "explicit_theorems_and_lemmas": [
+        "pencil_pair_zero",
+        "pencil_strip_dimension",
+        "pencil_dependent_dimension",
+        "additive_axis_budget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/UnequalCrossArithmetic.lean",
+      "bytes": 2037,
+      "sha256": "dfc255e3cb3d157062102f3241e39f59911432237972f8d1a890130b42d350b3",
+      "git_blob": "c2bbd507960149aa23821e37cf3fed8c08737250",
+      "explicit_theorems_and_lemmas": [
+        "unequalCross_two_line_kernel",
+        "unequalCross_rank_budget",
+        "unequalCross_half_group_identity",
+        "unequalCross_family_perfect",
+        "unequalCross_family_primary"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/UnequalCrossRouting.lean",
+      "bytes": 1523,
+      "sha256": "7837c1fe978decbbd4641cb972f0c3dfc25f8a061c1237c6c3ea1e6a5ff40a71",
+      "git_blob": "cdf1f0d217f9931d20d208708afd4cf79243a4a9",
+      "explicit_theorems_and_lemmas": [
+        "unequalCrossDimensionDifference",
+        "unequalCrossCapacity",
+        "unequalHalfPerfect",
+        "unequalHalfDemands",
+        "unequalHalfBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/UniformCommonRow.lean",
+      "bytes": 1865,
+      "sha256": "6e39e95137a88a2f25ddc5c4cec6f01fb311e2311101bdd63d42cf82cb13c13f",
+      "git_blob": "a16b18da4eafa586e217381e84e1b6a724e40ddf",
+      "explicit_theorems_and_lemmas": [
+        "uniformCommonRowGroupGrowth",
+        "uniformCommonRowMixedAxis",
+        "uniformCommonRowBlockBudget",
+        "uniformCommonRowTwoColors",
+        "uniformCommonRowPerfect",
+        "uniformCommonRowPerfectResidual"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/UniformQuotaIdentity.lean",
+      "bytes": 383,
+      "sha256": "6e73c38862b168152343538df540c462c5d25a776a89909edbd3ebad4b33d8ca",
+      "git_blob": "bf8ba965bbf79017299461af564ca64862bdcf45",
+      "explicit_theorems_and_lemmas": [
+        "uniformQuotaIdentity"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/UniformRatioFlowArithmetic.lean",
+      "bytes": 1200,
+      "sha256": "9a3f932d3e9534a0d75b3e5c14b891bac3f5b0e4f0e9aa748c304516a810deaa",
+      "git_blob": "34fe2635cc24ec070100db0a2b52f7892a28033c",
+      "explicit_theorems_and_lemmas": [
+        "uniformRatioFlowBudget",
+        "uniformRatioMiddleCut",
+        "uniformRatioTwoComponentSaturation"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/UniformSatelliteBudget.lean",
+      "bytes": 1096,
+      "sha256": "d45139467db4411641b59111f4ec2275af3c4f7e415ee0cdef9994a45ef15b05",
+      "git_blob": "0c8469dcfc986617e1b2aa829cb568ab87a8ef26",
+      "explicit_theorems_and_lemmas": [
+        "uniformSatelliteBudget",
+        "uniformSatelliteSixAnchor",
+        "uniformSatelliteAnchorBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/UniversalGridCell.lean",
+      "bytes": 1566,
+      "sha256": "2a291d4acb35a762cb57d4257b4eb689780f2486d1a14fe43d7348028b3fc20f",
+      "git_blob": "be3c1129c631c94d0ad12f64e490c64fed19b9e1",
+      "explicit_theorems_and_lemmas": [
+        "universalGridCellBudget",
+        "universalGridRectangleBudget",
+        "universalGridCriticalGap",
+        "universalGridLineRecovery"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/VariableCellArithmetic.lean",
+      "bytes": 1895,
+      "sha256": "80d0a325c0d6dee8614a4cafcce596d5dcfe5bbad6cc14dd7baeb4d753c78242",
+      "git_blob": "5f874fbc84bbd14ab57113177b0f8b417d7f3982",
+      "explicit_theorems_and_lemmas": [
+        "width_cell_budget",
+        "two_row_budget",
+        "perfect_row_budget",
+        "odd_count_family",
+        "unbounded_block_denominators",
+        "equal_width_family"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/VectorCollisionMatchingArithmetic.lean",
+      "bytes": 865,
+      "sha256": "25dc131d3e2bb4152a298387438669311031f6d4cdf0bf40c53d7538b65317e0",
+      "git_blob": "8a7e3a74c41998a462354fc1d5a67b61d71ae72e",
+      "explicit_theorems_and_lemmas": [
+        "vectorCollision_complement_budget",
+        "vectorCollision_threshold_difference",
+        "vectorCollision_matched_defect"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    },
+    {
+      "path": "ResearchVerification/Friedland/WingPoolArithmetic.lean",
+      "bytes": 941,
+      "sha256": "e54cd1c85ec4869bb160f0be62127c235213ff0fa2ce92b46f11a0b13009584c",
+      "git_blob": "4baf9e71b94de6fefcb59b4b513a9b993944a799",
+      "explicit_theorems_and_lemmas": [
+        "pooledBand",
+        "mixedRemainders",
+        "combinedBudget"
+      ],
+      "scope": "supporting research module; not by itself an official target proof"
+    }
+  ]
+}

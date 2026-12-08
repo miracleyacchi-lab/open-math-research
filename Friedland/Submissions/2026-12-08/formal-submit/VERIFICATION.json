@@ -1,0 +1,873 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-08T06:14:19.476196+00:00",
+  "archive_date_jst": "2026-12-08",
+  "summary": "Nine complete source candidates are archived and pass official static lint. No new file in this batch has a successful local official-checker verdict. Three official attempts faulted while building unchanged ancestors before reaching candidate bodies. The latest standalone b85 full-body run timed out after 1800 seconds; final axiom audit and independent replay were not reached.",
+  "validation_levels": {
+    "static_lint": "Checks syntax policy, imports, target and file structure; it does not type-check the proof.",
+    "standalone_lean": "Lean type-checks the stated standalone source. A copied target or an isolated component is not the complete submitted import chain.",
+    "independent_kernel_replay": "A separate leanchecker replay; recorded only where explicitly executed successfully.",
+    "official_check": "The unchanged Left to Solve checker must reach the submitted source and return accepted; a fault is not acceptance or a proof rejection.",
+    "exact_external_computation": "An independent arithmetic or matrix diagnostic; it is not Lean acceptance."
+  },
+  "archived_source_identity": {
+    "source_count": 9,
+    "all_bytes_sha256_and_git_blobs_match_batch_manifest": true,
+    "files": [
+      {
+        "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+        "bytes": 138351,
+        "sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
+        "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a",
+        "submission_path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+        "matches_batch_manifest": true
+      },
+      {
+        "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+        "bytes": 215982,
+        "sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
+        "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5",
+        "submission_path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+        "matches_batch_manifest": true
+      },
+      {
+        "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+        "bytes": 123112,
+        "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
+        "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b",
+        "submission_path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+        "matches_batch_manifest": true
+      },
+      {
+        "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+        "bytes": 459973,
+        "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
+        "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9",
+        "submission_path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+        "matches_batch_manifest": true
+      },
+      {
+        "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+        "bytes": 174429,
+        "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+        "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593",
+        "submission_path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+        "matches_batch_manifest": true
+      },
+      {
+        "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+        "bytes": 2482,
+        "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
+        "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4",
+        "submission_path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+        "matches_batch_manifest": true
+      },
+      {
+        "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+        "bytes": 303387,
+        "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
+        "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83",
+        "submission_path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+        "matches_batch_manifest": true
+      },
+      {
+        "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+        "bytes": 5004,
+        "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
+        "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6",
+        "submission_path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+        "matches_batch_manifest": true
+      },
+      {
+        "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+        "bytes": 2402,
+        "sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+        "git_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+        "submission_path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+        "matches_batch_manifest": true
+      }
+    ]
+  },
+  "official_static_lint": {
+    "passed_file_count": 9,
+    "results": [
+      {
+        "submission_path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+        "source_sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
+        "status": "passed",
+        "evidence": {
+          "path": "submit/evidence/final-lint-Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.json",
+          "bytes": 726,
+          "sha256": "a327c38ba831dc776743a1e38038bfec0da12496094484119b713cd47be85b5a",
+          "git_blob": "ea860bfbb0a37136aff5f082ba938404bebbe9bf"
+        },
+        "result": {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+          "type": "step",
+          "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1",
+          "errors": [],
+          "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1.H1",
+          "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+          "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1"
+        },
+        "scope": "Official static lint only; not a Lean compilation or an accepted verdict."
+      },
+      {
+        "submission_path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+        "source_sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
+        "status": "passed",
+        "evidence": {
+          "path": "submit/evidence/final-lint-Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.json",
+          "bytes": 726,
+          "sha256": "6607f3738bc1ad1a686ce50111f4a16ab39db8821053be548125dca4f299a493",
+          "git_blob": "f6c990cf636bed8e875b46f33c178407c7f930f1"
+        },
+        "result": {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+          "type": "step",
+          "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1",
+          "errors": [],
+          "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1.H2",
+          "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+          "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1"
+        },
+        "scope": "Official static lint only; not a Lean compilation or an accepted verdict."
+      },
+      {
+        "submission_path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+        "source_sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
+        "status": "passed",
+        "evidence": {
+          "path": "submit/evidence/final-lint-Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.json",
+          "bytes": 726,
+          "sha256": "d8294deccbf98e3fa236096cfacf2432a7247f566ba7f19f063fa829e0752575",
+          "git_blob": "e323409a75d1eb3c17ba3c3534024c8385c79d6b"
+        },
+        "result": {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+          "type": "step",
+          "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1",
+          "errors": [],
+          "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1.H3",
+          "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+          "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1"
+        },
+        "scope": "Official static lint only; not a Lean compilation or an accepted verdict."
+      },
+      {
+        "submission_path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+        "source_sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
+        "status": "passed",
+        "evidence": {
+          "path": "submit/evidence/final-lint-Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.json",
+          "bytes": 726,
+          "sha256": "047eac4ecb7ced753c568de9c4bcf87f5f280b579ccd6827d3a25a86e4d0ebd3",
+          "git_blob": "c4ad7e57bcb23aba71881ede9dc9c5ac5ce49180"
+        },
+        "result": {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+          "type": "step",
+          "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1",
+          "errors": [],
+          "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1.H4",
+          "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+          "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1"
+        },
+        "scope": "Official static lint only; not a Lean compilation or an accepted verdict."
+      },
+      {
+        "submission_path": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+        "source_sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+        "status": "passed",
+        "evidence": {
+          "path": "submit/evidence/final-lint-Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.json",
+          "bytes": 690,
+          "sha256": "7840a6dea8f99226b8d0db5b9bd8a1930515c05b12c87546a7a5e2eebac5df0b",
+          "git_blob": "e30db0432fcc6e284528fac51de432f629c13e0c"
+        },
+        "result": {
+          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+          "type": "step",
+          "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1",
+          "errors": [],
+          "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1.H4",
+          "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+          "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1"
+        },
+        "scope": "Official static lint only; not a Lean compilation or an accepted verdict."
+      },
+      {
+        "submission_path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+        "source_sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
+        "status": "passed",
+        "evidence": {
+          "path": "submit/evidence/final-lint-Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.json",
+          "bytes": 2394,
+          "sha256": "29871951b692bb0f3547ded3808b8d14ba90fbf4e9a5951a2a60b58736eeaa4d",
+          "git_blob": "ff3ab6948d61b24f09d0bb17edcd902a6ab51923"
+        },
+        "result": {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+          "type": "reduction",
+          "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1",
+          "hypotheses": [
+            "∃ x : Fin 19 → Fin 7 → ℂ, ∃ y : Fin 19 → Fin 7 → ℂ, ∃ z : Fin 19 → Fin 7 → ℂ,\n      ∀ T : Fin 7 → Fin 7 → Fin 7 → ℂ, ∃ u : Fin 19 → Fin 7 → ℂ, ∃ v : Fin 19 → Fin 7 → ℂ,\n        ∃ w : Fin 19 → Fin 7 → ℂ, ∀ i j k,\n          T i j k = ∑ t, (u t i*(y t j*z t k) + x t i*(v t j*z t k) + x t i*(y t j*w t k))",
+            "∃ x : Fin 22 → Fin 7 → ℂ, ∃ y : Fin 22 → Fin 8 → ℂ, ∃ z : Fin 22 → Fin 8 → ℂ,\n      ∀ T : Fin 7 → Fin 8 → Fin 8 → ℂ, ∃ u : Fin 22 → Fin 7 → ℂ, ∃ v : Fin 22 → Fin 8 → ℂ,\n        ∃ w : Fin 22 → Fin 8 → ℂ, ∀ i j k,\n          T i j k = ∑ t, (u t i*(y t j*z t k) + x t i*(v t j*z t k) + x t i*(y t j*w t k))",
+            "∃ x : Fin 25 → Fin 7 → ℂ, ∃ y : Fin 25 → Fin 9 → ℂ, ∃ z : Fin 25 → Fin 9 → ℂ,\n      ∀ T : Fin 7 → Fin 9 → Fin 9 → ℂ, ∃ u : Fin 25 → Fin 7 → ℂ, ∃ v : Fin 25 → Fin 9 → ℂ,\n        ∃ w : Fin 25 → Fin 9 → ℂ, ∀ i j k,\n          T i j k = ∑ t, (u t i*(y t j*z t k) + x t i*(v t j*z t k) + x t i*(y t j*w t k))",
+            "∃ x : Fin 28 → Fin 7 → ℂ, ∃ y : Fin 28 → Fin 10 → ℂ, ∃ z : Fin 28 → Fin 10 → ℂ,\n      ∀ T : Fin 7 → Fin 10 → Fin 10 → ℂ, ∃ u : Fin 28 → Fin 7 → ℂ, ∃ v : Fin 28 → Fin 10 → ℂ,\n        ∃ w : Fin 28 → Fin 10 → ℂ, ∀ i j k,\n          T i j k = ∑ t, (u t i*(y t j*z t k) + x t i*(v t j*z t k) + x t i*(y t j*w t k))"
+          ],
+          "module": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1.main",
+          "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1",
+          "errors": [],
+          "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1.H1",
+          "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+          "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1"
+        },
+        "scope": "Official static lint only; not a Lean compilation or an accepted verdict."
+      },
+      {
+        "submission_path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+        "source_sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
+        "status": "passed",
+        "evidence": {
+          "path": "submit/evidence/final-lint-Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.json",
+          "bytes": 3114,
+          "sha256": "66f772ee0661110f8b1acead2859b47a4312b3402e89a6c7e1b937de78c4476a",
+          "git_blob": "9e9f3def258d3ba93b328d4ab4de930d4d82143c"
+        },
+        "result": {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+          "type": "reduction",
+          "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1",
+          "hypotheses": [
+            "∀ m r : ℕ, (m,r) ∈ ([(7,19),(8,22),(9,25),(10,28)] : List (ℕ × ℕ)) →\n  ∃ x : Fin r → Fin 7 → ℂ, ∃ y : Fin r → Fin m → ℂ, ∃ z : Fin r → Fin m → ℂ,\n      ∀ T : Fin 7 → Fin m → Fin m → ℂ, ∃ u : Fin r → Fin 7 → ℂ, ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ, ∀ i j k,\n          T i j k = ∑ t, (u t i*(y t j*z t k) + x t i*(v t j*z t k) + x t i*(y t j*w t k))",
+            "∀ d r : ℕ, (d,r) ∈ ([(10,28),(28,90)] : List (ℕ × ℕ)) →\n  ∃ X : Fin 7 → Fin 7 → ℂ, ∃ Y Z : Fin 7 → (Fin 2 ⊕ Fin d) → ℂ,\n    ∃ x : Fin r → Fin 7 → ℂ, ∃ y z : Fin r → Fin d → ℂ,\n      ∀ T : Fin 7 → (Fin 2 ⊕ Fin d) → (Fin 2 ⊕ Fin d) → ℂ,\n      ∃ U : Fin 7 → Fin 7 → ℂ, ∃ V W : Fin 7 → (Fin 2 ⊕ Fin d) → ℂ,\n      ∃ v w : Fin r → Fin 2 → ℂ, ∀ i j k, (j.isLeft=true ∨ k.isLeft=true) →\n        T i j k =\n          (∑ t, (U t i*(Y t j*Z t k) + X t i*(V t j*Z t k) + X t i*(Y t j*W t k))) +\n          ∑ t, (x t i*(j.elim (v t) (fun _ => 0) * k.elim (fun _ => 0) (z t)) +\n            x t i*(j.elim (fun _ => 0) (y t) * k.elim (w t) (fun _ => 0)))",
+            "∃ x : Fin 90 → Fin 7 → ℂ, ∃ y : Fin 90 → Fin 28 → ℂ, ∃ z : Fin 90 → Fin 28 → ℂ,\n      ∀ T : Fin 7 → Fin 28 → Fin 28 → ℂ, ∃ u : Fin 90 → Fin 7 → ℂ, ∃ v : Fin 90 → Fin 28 → ℂ,\n        ∃ w : Fin 90 → Fin 28 → ℂ, ∀ i j k,\n          T i j k = ∑ t, (u t i*(y t j*z t k) + x t i*(v t j*z t k) + x t i*(y t j*w t k))",
+            "∃ X : Fin 7 → Fin 7 → ℂ, ∃ Y Z : Fin 7 → (Fin 2 ⊕ Fin 85) → ℂ,\n    ∃ x : Fin 289 → Fin 7 → ℂ, ∃ y z : Fin 289 → Fin 85 → ℂ,\n      ∀ T : Fin 7 → (Fin 2 ⊕ Fin 85) → (Fin 2 ⊕ Fin 85) → ℂ,\n      ∃ U : Fin 7 → Fin 7 → ℂ, ∃ V W : Fin 7 → (Fin 2 ⊕ Fin 85) → ℂ,\n      ∃ v w : Fin 289 → Fin 2 → ℂ, ∀ i j k, (j.isLeft=true ∨ k.isLeft=true) →\n        T i j k =\n          (∑ t, (U t i*(Y t j*Z t k) + X t i*(V t j*Z t k) + X t i*(Y t j*W t k))) +\n          ∑ t, (x t i*(j.elim (v t) (fun _ => 0) * k.elim (fun _ => 0) (z t)) +\n            x t i*(j.elim (fun _ => 0) (y t) * k.elim (w t) (fun _ => 0)))"
+          ],
+          "module": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1.main",
+          "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1",
+          "errors": [],
+          "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1.H1",
+          "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+          "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1"
+        },
+        "scope": "Official static lint only; not a Lean compilation or an accepted verdict."
+      },
+      {
+        "submission_path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+        "source_sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
+        "status": "passed",
+        "evidence": {
+          "path": "submit/evidence/final-lint-Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.json",
+          "bytes": 3685,
+          "sha256": "be1788a2c4ea1d192b0c29a4c02f0bd05555f6cfda5f4273270a82e81d0568c9",
+          "git_blob": "eec5f3b85ff8f0583e86283d8fe6c56e32b92174"
+        },
+        "result": {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+          "type": "reduction",
+          "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1",
+          "hypotheses": [
+            "∀ a m : ℕ, 4 ≤ a → a % 2 = 0 → a ≠ 6 → a ≤ m →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+            "∀ a m : ℕ, (a = 3 ∨ a = 9 ∨ a = 11 ∨ a = 13) → a ≤ m →\n    (∀ p : ℕ, (a,m,m) ≠ (3,2*p+1,2*p+1)) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+            "∀ a m : ℕ, 257 ≤ a → a % 2 = 1 →\n    (45*a*a + 1271*a + 49100) ⌈/⌉ 50 ≤ m →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+            "∀ a m : ℕ, 15 ≤ a → a % 2 = 1 → a ≤ m →\n    (a < 257 ∨ m < (45*a*a + 1271*a + 49100) ⌈/⌉ 50) →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))"
+          ],
+          "module": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R1",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R1.main",
+          "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1",
+          "errors": [],
+          "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1.H2",
+          "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+          "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1"
+        },
+        "scope": "Official static lint only; not a Lean compilation or an accepted verdict."
+      },
+      {
+        "submission_path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+        "source_sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+        "status": "passed",
+        "evidence": {
+          "path": "submit/evidence/final-lint-Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.json",
+          "bytes": 2199,
+          "sha256": "0618c49a53798766541966ab231caae7c7c3381b9d1fb8836561586c0ad9331f",
+          "git_blob": "82b5c142e2b3ef90388ff86e10d8eca7fa2ed57b"
+        },
+        "result": {
+          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+          "type": "reduction",
+          "problem": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1",
+          "hypotheses": [
+            "∀ m : ℕ, 7 ≤ m →\n    let r := 7*m*m ⌈/⌉ (7+m+m-2)\n    let D := 2*(7*m*m)+1\n    ∃ x : Fin r → Fin 7 → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin 7 → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin 7 → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))",
+            "∀ a m : ℕ, 3 ≤ a → a ≤ m → m < (a-1)*(m-1) →\n    (∀ p : ℕ, (a,m,m) ≠ (3,2*p+1,2*p+1)) →\n    a ≠ 5 → a ≠ 6 → a ≠ 7 →\n    let r := a*m*m ⌈/⌉ (a+m+m-2)\n    let D := 2*(a*m*m)+1\n    ∃ x : Fin r → Fin a → Fin D,\n    ∃ y : Fin r → Fin m → Fin D,\n    ∃ z : Fin r → Fin m → Fin D,\n      ∀ T : Fin a → Fin m → Fin m → ℂ,\n        ∃ u : Fin r → Fin a → ℂ,\n        ∃ v : Fin r → Fin m → ℂ,\n        ∃ w : Fin r → Fin m → ℂ,\n          ∀ i j k,\n            T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +\n              ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))"
+          ],
+          "module": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1.main",
+          "imports": "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1",
+          "errors": [],
+          "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1.H2",
+          "prerequisite": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean",
+          "needsReduction": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1"
+        },
+        "scope": "Official static lint only; not a Lean compilation or an accepted verdict."
+      }
+    ]
+  },
+  "official_checker": {
+    "attempt_count": 3,
+    "accepted_verdict_count": 0,
+    "fault_verdict_count": 3,
+    "candidate_proof_rejection_count": 0,
+    "all_attempts_stopped_before_new_candidate_bodies": true,
+    "checker_sources_match_recorded_unmodified_snapshot": true,
+    "snapshot_checks": [
+      {
+        "path": "tools/check.sh",
+        "sha256": "c55e2bb843b262dfffc4ec9d13a83c282bd6a21086fa1448fb13e394722b2b1a",
+        "matches_recorded_official_snapshot": true
+      },
+      {
+        "path": "tools/lint.py",
+        "sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+        "matches_recorded_official_snapshot": true
+      },
+      {
+        "path": "tools/oma_stage.lean",
+        "sha256": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4",
+        "matches_recorded_official_snapshot": true
+      },
+      {
+        "path": "data/catalog.json",
+        "sha256": "c7302b2a3c6110f884b380a4d9b26743a9e88dd47e6b8e3829fd575f4083e015",
+        "matches_recorded_official_snapshot": true
+      },
+      {
+        "path": "VERIFY.md",
+        "sha256": "d3cd571ea02890031c05d4c3e7e4c71e0081e3883a9e2f5323b32d24551b1945",
+        "matches_recorded_official_snapshot": true
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "sha256": "87019eb58160508f9cdcca65b8606c765bcf0a2ef885af6f659b8b22cc3b1814",
+        "matches_recorded_official_snapshot": true
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "name": "root-reduction-ancestor-exit137",
+        "submitted_file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+        "static_lint_ok": true,
+        "official_verdict": "fault",
+        "reason": "could not build imported module OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1",
+        "new_candidate_body_reached": false,
+        "failure_stage": "build unchanged imported ancestor",
+        "confirmed_lean_exit_code_in_retained_verdict_log": 137,
+        "exit_code_note": "137 appears explicitly in the retained log.",
+        "verdict_evidence": {
+          "path": "submit/evidence/root-reduction-ancestor-exit137-verdict.json",
+          "bytes": 8521,
+          "sha256": "5945d65edd64486320f7a84d8fa4b96bf040d4d5220dbb0b52f1cb394ddd4fc7",
+          "git_blob": "9d484cba53edf1f2683983285458cd26ef5b579f"
+        },
+        "timing_log_evidence": {
+          "path": "submit/evidence/root-reduction-ancestor-exit137-check.log",
+          "bytes": 75,
+          "sha256": "0a4b919a6f3fbbb5a6209bc6ec552a8bb8b16d42389f96ef8a1198f51b5715e5",
+          "git_blob": "1b6ffbb3c07fefa1a529bd22324a030909c09537"
+        },
+        "timing_log": "check times: lint=0.47 prepare=0.18 stage=0.73 build=1099.59 total=1100.96\n",
+        "retained_checker_log": "the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\ninfo: stdout:\n{\"caption\":\"\",\"data\":\"The copyright header is incorrect. Please copy and paste the following one:\\n/-\\nCopyright 2026 The Formal Conjectures Authors.\\n\\nLicensed under the Apache License, Version 2.0 (the \\\"License\\\");\\nyou may not use this file except in compliance with the License.\\nYou may obtain a copy of the License at\\n\\n    https://www.apache.org/licenses/LICENSE-2.0\\n\\nUnless required by applicable law or agreed to in writing, software\\ndistributed under the License is distributed on an \\\"AS IS\\\" BASIS,\\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\\nSee the License for the specific language governi\n\nerror: Lean exited with code 137\nSome required targets logged failures:\n- OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2\nerror: build failed",
+        "ok_field_note": "The source verdict JSON inherits ok:true from static lint; official acceptance is determined by verdict, which is fault."
+      },
+      {
+        "attempt": 2,
+        "name": "root-reduction-serial-ancestor-exit137",
+        "submitted_file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+        "static_lint_ok": true,
+        "official_verdict": "fault",
+        "reason": "could not build imported module OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1",
+        "new_candidate_body_reached": false,
+        "failure_stage": "build unchanged imported ancestor",
+        "confirmed_lean_exit_code_in_retained_verdict_log": 137,
+        "exit_code_note": "137 appears explicitly in the retained log.",
+        "verdict_evidence": {
+          "path": "submit/evidence/root-reduction-serial-ancestor-exit137-verdict.json",
+          "bytes": 8529,
+          "sha256": "6cbbc6192ffd48f855e7f1273c0746fae9a9f15514c0288d016b46a379c072df",
+          "git_blob": "f7703915b8ab08e2d3bbf10b6178dbb93b3255f9"
+        },
+        "timing_log_evidence": {
+          "path": "submit/evidence/root-reduction-serial-ancestor-exit137-check.log",
+          "bytes": 73,
+          "sha256": "ec70fad0589fc03b12aec0aa99ca25e732525c2856e5b8485488fc918a71719f",
+          "git_blob": "09186164533186fd74b127303296b823ca58db71"
+        },
+        "timing_log": "check times: lint=0.94 prepare=0.14 stage=0.60 build=369.09 total=370.78\n",
+        "retained_checker_log": "s Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\ninfo: stdout:\n{\"caption\":\"\",\"data\":\"The copyright header is incorrect. Please copy and paste the following one:\\n/-\\nCopyright 2026 The Formal Conjectures Authors.\\n\\nLicensed under the Apache License, Version 2.0 (the \\\"License\\\");\\nyou may not use this file except in compliance with the License.\\nYou may obtain a copy of the License at\\n\\n    https://www.apache.org/licenses/LICENSE-2.0\\n\\nUnless required by applicable law or agreed to in writing, software\\ndistributed under the License is distributed on an \\\"AS IS\\\" BASIS,\\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\\nSee the License for the specific language governing permissions and\\nlimitations under the License.\\n-/\\n\\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\",\"endPos\":{\"column\":1,\"line\":1},\"fileName\":\"/workspace/scratch/6704817dcc7c/submit/.oma/formal-conjectures/OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_crit\n\nerror: Lean exited with code 137\nSome required targets logged failures:\n- OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2\nerror: build failed",
+        "ok_field_note": "The source verdict JSON inherits ok:true from static lint; official acceptance is determined by verdict, which is fault."
+      },
+      {
+        "attempt": 3,
+        "name": "root-reduction-relocated-ancestor-fault",
+        "submitted_file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+        "static_lint_ok": true,
+        "official_verdict": "fault",
+        "reason": "could not build imported module OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1",
+        "new_candidate_body_reached": false,
+        "failure_stage": "build unchanged imported ancestor",
+        "confirmed_lean_exit_code_in_retained_verdict_log": null,
+        "exit_code_note": "No explicit Lean exit code is retained; no signal or OOM cause is asserted.",
+        "verdict_evidence": {
+          "path": "submit/evidence/root-reduction-relocated-ancestor-fault-verdict.json",
+          "bytes": 8509,
+          "sha256": "e841c6c198285a15a0bfded592baaa930c7159b2dde8e1bb43cf098fcffac30a",
+          "git_blob": "f82a5c6811dc6d633f066edaaaefa239c91227b4"
+        },
+        "timing_log_evidence": {
+          "path": "submit/evidence/root-reduction-relocated-ancestor-fault-check.log",
+          "bytes": 73,
+          "sha256": "c35dc416245f17d993486f59ecbb6da08236c497d20b95be27b7b4baeacaba1f",
+          "git_blob": "468d08a93d17c602958e20c6d06c260d44b7fe77"
+        },
+        "timing_log": "check times: lint=0.46 prepare=0.23 stage=0.63 build=308.01 total=309.34\n",
+        "retained_checker_log": "\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`",
+        "ok_field_note": "The source verdict JSON inherits ok:true from static lint; official acceptance is determined by verdict, which is fault."
+      }
+    ],
+    "optional_serial_resource_prebuild": "prepared but not executed, as recorded in README.md; not counted as a successful check"
+  },
+  "successful_scoped_checks": {
+    "cross_seven_standalone": {
+      "source": {
+        "path": "closure-work/CrossSevenMinimal.lean",
+        "bytes": 2115,
+        "sha256": "22efd7a0ab19c1ef656312ed77f07eda19d89a9435ffb390d2ad265d1a2cfa09",
+        "git_blob": "7af38dcbc52b401e09b4ef63e6fa184db9a9e48c"
+      },
+      "theorem": "FriedlandSevenExplicit.cross_seven",
+      "lean_compile": {
+        "status": "passed",
+        "exit_code": 0,
+        "command": "lake env lean -DwarningAsError=true -o CrossSevenMinimal.olean CrossSevenMinimal.lean",
+        "cwd": "closure-work",
+        "log": {
+          "path": "closure-work/cross-minimal.log",
+          "bytes": 96,
+          "sha256": "b20dd560ed16d72e98021732073fca2ac72d403e6df27c9c741adac8200f4739",
+          "git_blob": "2c60f77393273b660af5b7f186166ed7b9d1a4f6"
+        }
+      },
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "independent_kernel_replay": {
+        "status": "passed",
+        "exit_code": 0,
+        "command": "lake env leanchecker CrossSevenMinimal",
+        "cwd": "closure-work",
+        "log": {
+          "path": "closure-work/cross-kernel.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        "exit_code_evidence": "Successful tool execution result observed in this session; the retained successful stdout log is empty."
+      },
+      "olean": {
+        "path": "closure-work/CrossSevenMinimal.olean",
+        "bytes": 2560776,
+        "sha256": "d0e04d7306022c7e9e56bb5279259797b8a65da1bb2247617acbc5c8be9e2323",
+        "git_blob": "d14619eb852ac397f9c02af82aadbe3fad3d20a2"
+      },
+      "lemma_matches_archived_seven_reduction": true,
+      "match_normalization": "Whitespace and the removed diagnostic #print command only.",
+      "scope_limit": "Proves the Cross(7,2,7) lemma only; does not verify the integrated seven-family reduction."
+    },
+    "remaining_families_coverage_standalone": {
+      "source": {
+        "path": "coverage-work/Standalone.lean",
+        "bytes": 6077,
+        "sha256": "6b1b02d4d551d40d5fc88076268df5bccedaeeb0309307a9e9a622e93c23037d",
+        "git_blob": "2f1985a24b999467fecf8a6e7db99d3942e246a9"
+      },
+      "submitted_source": {
+        "path": "coverage-work/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+        "bytes": 5004,
+        "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
+        "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6"
+      },
+      "status": "passed",
+      "exit_code": 0,
+      "exact_submitted_reduction_body_in_standalone": true,
+      "copied_parent_H2_sha256": "e995c9ae6055fb65053d8b352dbcc01ff1db93a1b96aba67e8267c4ea7762495",
+      "options": {
+        "autoImplicit": false,
+        "relaxedAutoImplicit": false
+      },
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": {
+        "path": "coverage-work/standalone.log",
+        "bytes": 146,
+        "sha256": "f37d6a781fa930b7644e5616e053c9305b0cbf2d233ad585a0fab9cf10285ec5",
+        "git_blob": "c1e401ebcf118eb68f96a29bb45d1fd542fe6193"
+      },
+      "independent_kernel_replay": "not_recorded_as_run",
+      "scope_limit": "Exact copied parent H2 plus the complete coverage reduction body; the actual imported ancestor chain was not validated by this standalone run."
+    },
+    "b85_components": [
+      {
+        "source": {
+          "path": "seven-work/EightyFiveHeaderCheck.lean",
+          "bytes": 20311,
+          "sha256": "88cead39a00fd73c29b727073bcc6a0429e06596693728844450831b254aa806",
+          "git_blob": "ff35e36db3151a970cf844f98d608b0919fde63e"
+        },
+        "status": "Lean compilation passed for this component only",
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "reported_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "log": {
+          "path": "seven-work/eightyfive_header.jsonl",
+          "bytes": 2406,
+          "sha256": "e6d4974ca5ba8c3b5a6f43c4867916bb32ddcadf4c01fecf06487fcc900e527a",
+          "git_blob": "630199c4f8370b3a90ff346bd776123ad9d80710"
+        },
+        "axiom_reports": [
+          "'OMA.Border85Blocks.restore_arms' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'OMA.Border85Grouped.col_left' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'OMA.BorderLinearBridge.border_of_surj' depends on axioms: [propext, Classical.choice, Quot.sound]",
+          "'OMA.GrowthFieldLift.complex_of_mod_surj' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "independent_leanchecker_replay": "not_run",
+        "resources": null
+      },
+      {
+        "source": {
+          "path": "seven-work/B85SymbolicCoefficients.lean",
+          "bytes": 15450,
+          "sha256": "fff5480dd655e1bde651e8519ba110b9ae0fe187f89f47084778541fb159bc99",
+          "git_blob": "ac43608ded4a626fffd40184a38f7ea0c7483326"
+        },
+        "status": "Lean compilation passed for this component only",
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "reported_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "log": {
+          "path": "seven-work/symbolic_coefficients.jsonl",
+          "bytes": 662,
+          "sha256": "1b3ce89d0a34dc7e08900439f0195b2848eaca900e8c92f11d9daabb2633c3cc",
+          "git_blob": "8a4e5ad91e877c8830fa54effa80658df9305b03"
+        },
+        "axiom_reports": [
+          "'_private.B85SymbolicCoefficients.0.OMA.Border85Blocks.old_coeff_matches' depends on axioms: [propext, Quot.sound]",
+          "'_private.B85SymbolicCoefficients.0.OMA.Border85Blocks.new_coeff_matches' depends on axioms: [propext, Quot.sound]"
+        ],
+        "independent_leanchecker_replay": "not_run",
+        "resources": null
+      },
+      {
+        "source": {
+          "path": "seven-work/B85ActualSupportCheck.lean",
+          "bytes": 37819,
+          "sha256": "2fb66ad2bb567678265b0b6fb9cbcabc8b1e90f7b6ebba10ae9299c032e6a910",
+          "git_blob": "0aa91d74291373eb9451b7e3fbf99e2a94758f6b"
+        },
+        "status": "Lean compilation passed for this component only",
+        "exit_code": 0,
+        "errors": 0,
+        "warnings": 0,
+        "reported_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "log": {
+          "path": "seven-work/eightyfive_support.jsonl",
+          "bytes": 2447,
+          "sha256": "bd6cb5829eb76fdc56d32a0a67c0956f3019a20d81c545e6643a7121b2b40c1b",
+          "git_blob": "00d00801c9f142183e0c0f4a51cb0e2c9b63c61a"
+        },
+        "axiom_reports": [
+          "'_private.B85ActualSupportCheck.0.OMA.Border85Blocks.offOld' depends on axioms: [propext, Quot.sound]",
+          "'_private.B85ActualSupportCheck.0.OMA.Border85Blocks.offLong' depends on axioms: [propext, Quot.sound]",
+          "'_private.B85ActualSupportCheck.0.OMA.Border85Blocks.centerOld' depends on axioms: [propext, Quot.sound]",
+          "'_private.B85ActualSupportCheck.0.OMA.Border85Blocks.centerLong' depends on axioms: [propext, Quot.sound]"
+        ],
+        "independent_leanchecker_replay": "not_run",
+        "resources": {
+          "source": "B85ActualSupportCheck.lean",
+          "exit": 0,
+          "elapsed_seconds": 17.765,
+          "max_rss_kib": 2926828,
+          "memory_limit_mb": 3500,
+          "threads": 1
+        }
+      }
+    ]
+  },
+  "pending_or_unrun_checks": {
+    "seven_family_combined_303387_byte_source": {
+      "status": "not_run_as_complete_candidate",
+      "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71"
+    },
+    "four_seed_packet_reduction": {
+      "status": "not_run",
+      "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4"
+    },
+    "seed7_seed8_seed10_new_wrappers": {
+      "status": "not_run",
+      "scope": "Current complete proof sources; old component history does not validate these new wrappers."
+    },
+    "seed9_new_combined_source": {
+      "status": "not_run",
+      "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f"
+    },
+    "private_name_probe": {
+      "status": "not_run",
+      "source": {
+        "path": "closure-work/PrivateNameProbe.lean",
+        "bytes": 1728,
+        "sha256": "4f1f9fa8c213e45d50edd212c2daded6dceef41b66e6fb3f1bb8ff298a58c1f9",
+        "git_blob": "02abf6a5556f1a562f3d496874a08c185d2fb1c2"
+      },
+      "private_name_count": 14,
+      "additional_public_name": "CriticalReduction.bounded_of_witness"
+    },
+    "b85_official_wrapper": {
+      "status": "not_run_as_official_wrapper",
+      "record": {
+        "path": "lint-check/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+        "bytes": 174429,
+        "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+        "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1.H4",
+        "full_lean_verified": false
+      }
+    },
+    "b85_full_optimized_body": {
+      "source": {
+        "path": "seven-work/EightyFiveOptimized.lean",
+        "bytes": 174165,
+        "sha256": "c19b324bfcab8d3aeee6b307ea22144631a64327465755a9f2b38cf5fd6c6824",
+        "git_blob": "91d0679ed8e938a826903e5f195d87bcbf83af3f"
+      },
+      "latest_resource_record": {
+        "source": "EightyFiveOptimized.lean",
+        "source_sha256": "c19b324bfcab8d3aeee6b307ea22144631a64327465755a9f2b38cf5fd6c6824",
+        "memory_limit_mb": 4500,
+        "threads": 1,
+        "wall_limit_seconds": 1800,
+        "started_utc": "2026-12-08T05:45:45.532996+00:00",
+        "status": "finished",
+        "exit": 124,
+        "elapsed_seconds": 1800.34,
+        "max_rss_kib": 2573112,
+        "verification_status": "timed_out_not_accepted",
+        "olean_exists": false,
+        "compiler_diagnostic_json_bytes": 0,
+        "stderr_bytes": 18,
+        "final_axiom_audit": "not_run",
+        "independent_kernel_replay": "not_run",
+        "command": [
+          "/home/agent/.elan/bin/lean",
+          "-j1",
+          "-M4500",
+          "--json",
+          "--profile",
+          "-o",
+          "EightyFiveOptimized.olean",
+          "EightyFiveOptimized.lean"
+        ],
+        "finished_utc": "2026-12-08T06:15:45.872996+00:00"
+      },
+      "resource_record": {
+        "path": "seven-work/eightyfive_optimized_resources.json",
+        "bytes": 802,
+        "sha256": "5e75340208d8e0b79909d31d222a83d9d4caaca6c556a0407efc9b60d42fc720",
+        "git_blob": "095c9cdfc1fd1b2abb3abfd5d566ddca5729bf72"
+      },
+      "log_paths": [
+        "seven-work/eightyfive_optimized.jsonl",
+        "seven-work/eightyfive_optimized_stderr.log"
+      ],
+      "scope_limit": "Standalone body run only. Exit 124 is the 1800-second wall timeout. Earlier component checks remain scoped to those components; no complete proof or official acceptance is inferred.",
+      "independent_kernel_replay": "not_run",
+      "target_audit": "B85TargetAudit.lean prepared but not run",
+      "status": "timed_out_not_accepted",
+      "logs": {
+        "stdout": {
+          "path": "seven-work/eightyfive_optimized.jsonl",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        "stderr": {
+          "path": "seven-work/eightyfive_optimized_stderr.log",
+          "bytes": 18,
+          "sha256": "0f4056e8c8e72bfe8bc29eae3fb40514c35ac6f5a40a1c966a615b3ca407322b",
+          "git_blob": "f1d1ba95c87d46945888fc10679f68e69b4ddd5e"
+        },
+        "stderr_text": "import took 1.54s\n",
+        "compiler_diagnostic_json_bytes": 0
+      },
+      "full_lean_compilation_succeeded": false,
+      "final_axiom_audit": "not_run",
+      "additional_runs_started_after_timeout": 0
+    }
+  },
+  "supplementary_exact_computations": {
+    "s9_reused_certificate": {
+      "rows": 567,
+      "matrix_columns": 625,
+      "checked_unit_vector_entries": 321489,
+      "mismatches": 0
+    },
+    "b85_literal_matrix": {
+      "source": "EightyFiveOptimized.lean",
+      "source_sha256": "c19b324bfcab8d3aeee6b307ea22144631a64327465755a9f2b38cf5fd6c6824",
+      "field": 11,
+      "matrix_shape": [
+        2408,
+        2423
+      ],
+      "entry_comparisons": 5834584,
+      "mismatches": 0,
+      "row_permutation_bijective": true,
+      "column_permutation_bijective": true,
+      "local_inverse_checks": 34,
+      "local_inverse_shape": [
+        35,
+        35
+      ],
+      "residual_matches": 34,
+      "residual_right_inverse_shape": [
+        62,
+        77
+      ],
+      "lean_acceptance_claim": false
+    },
+    "minimal_reduction_static_and_integer_audit": {
+      "source": "/workspace/scratch/6704817dcc7c/closure-work/SevenOfficialReduction.lean",
+      "sha256": "ff0fbe9681d9436eafa17ead496cbd0f92cd8b7b097be5c93ad64e893e381a76",
+      "raw_predicate_definition_matches": {
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true
+      },
+      "finite_ranges_checked": [
+        [
+          "odd9",
+          3,
+          "all exact integer ceil computations match"
+        ],
+        [
+          "odd15",
+          35,
+          "all exact integer ceil computations match"
+        ],
+        [
+          "even10",
+          9,
+          "all exact integer ceil computations match"
+        ]
+      ],
+      "diagnostic_partition_range": [
+        7,
+        10000
+      ],
+      "validation_scope": "Static source/polynomial audit plus integer diagnostics only; no new Lean process started. Official candidate not yet compiled/replayed."
+    },
+    "scope_limit": "These records supplement source review; they are not new full Lean or official acceptance results."
+  },
+  "research_ci_separate_scope": {
+    "record": {
+      "path": "research/Friedland/Submissions/2026-12-08/formal-submit/RESEARCH_CI.json",
+      "bytes": 1931,
+      "sha256": "7371adfbf2274473a2868c9be9f4c8129ac1dbac25b8c885681c9ed9928d60ad",
+      "git_blob": "2552ffbf1ad655a1966d26d02859aa3494615769"
+    },
+    "run_id": 47990300988,
+    "conclusion": "success",
+    "verified_commit": "89dae0179772864c9f9167bedbd474ffaa45ff0e",
+    "observed_main": "40f38b505045a3c079d7f78faa47c3f61441aa0e",
+    "active_module_count": 263,
+    "active_friedland_module_count": 138,
+    "verification_input_diff_to_observed_main": [],
+    "scope": "ResearchVerification active imports only. This is not proof of the full Friedland tensor predicates, and not official Left to Solve acceptance."
+  },
+  "delivery_record": {
+    "managed_separately_by_root": true,
+    "reference": "BATCH_MANIFEST.json and README.md",
+    "note": "This verification record makes no new submission or authentication claim. New upstream delivery results are to be appended by the root agent."
+  },
+  "actions_in_this_archiving_step": {
+    "external_api_calls": 0,
+    "new_lean_processes": 0
+  },
+  "updated_at_utc": "2026-12-08T06:17:42.301509+00:00",
+  "latest_execution_update": {
+    "recorded_at_utc": "2026-12-08T06:17:42.301509+00:00",
+    "component": "b85_full_optimized_body",
+    "result": "timed_out_not_accepted",
+    "exit_code": 124,
+    "elapsed_seconds": 1800.34,
+    "max_rss_kib": 2573112,
+    "final_axiom_audit": "not_run",
+    "independent_kernel_replay": "not_run"
+  }
+}

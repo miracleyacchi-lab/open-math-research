@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-08 06:30:42 UTC",
+  "delivery_status": "new_nine_file_batch_not_submitted",
+  "authorization": "User requested Lean preparation and Left to Solve submission, then authorized GitHub CLI authentication and confirmed the device flow.",
+  "github_cli": {
+    "authentication_completed": true,
+    "account": "miracleyacchi-lab",
+    "git_protocol": "https",
+    "credential_material_included": false
+  },
+  "pr": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
+    "number": 169348,
+    "state": "open",
+    "head": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+    "changed_files": 1,
+    "title": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1",
+    "original_body_restored": true
+  },
+  "preparation": {
+    "commit": "2798b6e7d162f7cd2a2a6a6f8cc101b94bb85b70",
+    "base": "71976a34d7f9b77a3047a4973f67e497d3a0f2fd",
+    "tree": "bf4933d50e9bc9685789231e5a8c89cc304cda1e",
+    "source_files": 9,
+    "reductions": 4,
+    "proof_candidates": 5,
+    "all_static_lint_passed": true
+  },
+  "durable_source_archive": {
+    "repository": "miracleyacchi-lab/open-math-research",
+    "revision": "1e0906962c2d85fbbe46068d88dfc57d9579f703",
+    "path": "Friedland/Submissions/2026-12-08/formal-submit/files",
+    "git_blob_readback_matches": 9
+  },
+  "attempts_after_authentication": [
+    {
+      "action": "PR title update using authenticated REST",
+      "response": "HTTP 502, but readback confirmed application; later restored"
+    },
+    {
+      "action": "Non-forced Git push of prepared commit",
+      "result": "wall timeout at 180 seconds, exit 124; PR head unchanged"
+    },
+    {
+      "action": "Git Database tree/commit/ref operations",
+      "result": "HTTP 502, empty JSON responses, or server errors; no branch publication confirmed"
+    },
+    {
+      "action": "Atomic createCommitOnBranch using authenticated GraphQL",
+      "result": "GitHub server error; subsequent readback retained the original one-file head"
+    },
+    {
+      "action": "Fork Contents API create through connector",
+      "result": "ReadTimeout; subsequent content reads returned HTTP 429 haproxy queue timeout"
+    },
+    {
+      "action": "Authenticated CLI Contents PUT after more than five minutes without GitHub content requests",
+      "result": "unexpected end of JSON input; subsequent PR readback retained original head and one changed file"
+    },
+    {
+      "action": "Temporary closure during staging, then restoration",
+      "result": "PR reopened with original title, original body, original head and one changed file; readback confirmed"
+    }
+  ],
+  "validation_scope": {
+    "official_new_batch_accepted": false,
+    "new_official_local_checks": "three faults building an unchanged ancestor before the new candidate bodies",
+    "b85_standalone": "exit 124 after 1800.34 seconds; complete proof and final axiom audit not obtained",
+    "research_ci_is_separate": true
+  },
+  "next_step": "After GitHub branch/content operations recover, verify the latest PR head and filenames, apply the prepared eight-addition patch or publish the identical nine sources atomically, set the reviewed batch title/body, and verify the nine-file PR and official per-file verdicts.",
+  "snapshot_rule": "A prepared file, a metadata edit, source archival, static lint or a local patch test is not formal submission or official acceptance.",
+  "research_evidence_publication": {
+    "status": "explicitly_approved_for_publication",
+    "repository": "miracleyacchi-lab/open-math-research",
+    "branch": "main",
+    "prepared_file_count": 18,
+    "block_source": "automatic approval review",
+    "reason": "Separate external destination and persistent main-branch publication were not explicitly authorized by the Left to Solve submission request; public sensitivity of the payload was not established by the review.",
+    "source_archive_already_saved_before_this_attempt": "1e0906962c2d85fbbe46068d88dfc57d9579f703",
+    "credential_material_in_payload": false,
+    "user_approval": "User explicitly approved public saving of these eighteen files to miracleyacchi-lab/open-math-research main on 2026-12-08 after the automatic-review rejection."
+  }
+}

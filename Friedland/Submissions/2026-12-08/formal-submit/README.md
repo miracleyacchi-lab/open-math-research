@@ -4,40 +4,82 @@ Date: 2026-12-08 JST. User-authorized preparation and submission to Left to Solv
 
 ## Current delivery status
 
-**Prepared, but the new nine-file batch has not been sent.** The existing
+**The new nine-file batch is prepared but has not been submitted to Left to Solve.**
+The final readback on 2026-12-08 at 15:30 JST confirmed that
 [PR 169348](https://github.com/lefttosolve2/open-math-agents/pull/169348)
-remains the earlier one-file submission. It must not be described as containing
-this new batch until its branch and metadata are successfully updated.
+was restored to **open**, with its original title and body, old head
+`8d17c3c15051e77a943e28d1aa026e2736fbb73d`, and exactly **one changed file**.
+The new batch must not be represented as present in that PR or awaiting its
+nine-file CI verdict.
 
-The local batch commit is
+The user's GitHub CLI authentication completed successfully as
+`miracleyacchi-lab`. Authentication is no longer the unresolved prerequisite.
+After authentication, a non-forced Git push timed out; the Git Database API,
+atomic GraphQL commit operation and Contents API returned server errors,
+empty responses or read timeouts. Content reads also returned HTTP 429
+`haproxy queue timeout`. A further authenticated Contents request after more
+than five minutes without content requests still did not change the PR head.
+The transient batch-title change and temporary closure were restored, and the
+original PR state was read back. No authentication secret or device code is
+included in this archive. See [PUBLICATION.json](PUBLICATION.json) for the
+observed actions and final state.
+
+All **nine source files** are durably archived under `files/`. Their Git blobs
+were read back and matched the prepared manifest 9/9 at research revision
+`1e0906962c2d85fbbe46068d88dfc57d9579f703`. This research archive is separate
+from formal submission. The prepared local merge commit is
 `2798b6e7d162f7cd2a2a6a6f8cc101b94bb85b70`, with exactly nine additions
 relative to official base `71976a34d7f9b77a3047a4973f67e497d3a0f2fd`:
-four reductions and five complete finite proof candidates. Every source passes
-the current official static lint. No new candidate is claimed accepted.
+four reductions and five finite proof candidates. Every source passes the
+current official static lint. **No new candidate is claimed accepted.**
 
-Delivery attempts were blocked: GitHub returned HTTP 403, `Resource not
-accessible by integration`, for PR metadata updates; the Git push was
-unauthenticated; the cloud browser displayed a GitHub HTTP 500 page twice.
-The GitHub CLI reports that it is not logged in. The ChatGPT-side GitHub
-permission already allows all actions, so no permission setting was weakened.
-The connector has an installation for all repositories of the owner, but the
-upstream PR edit remains inaccessible. No credential was requested or extracted.
+Two [re-submission patches](RESUBMIT.md) are provided: nine additions against
+the checked official main, or eight additions against the original PR head,
+which already contains the unchanged root reduction. Both were applied to
+separate temporary repositories and the resulting nine files matched all
+source byte counts, SHA-256 hashes and Git blobs. This checks patch fidelity,
+not Lean proof acceptance. `PR_BODY.md` and `PR_TITLE.txt` are the reviewed,
+**unposted** batch metadata.
 
-The official local checker was attempted repeatedly without changing its
+The official local checker was attempted three times without changing its
 source. Existing ancestor builds faulted before reaching the new submissions.
-Two runs explicitly reported Lean exit 137; a later run faulted without a
-confirmed signal in the retained checker log. Those are not proof rejections
-or successful verification. The optional serial resource-control prebuild was
-prepared but not executed. The official manual submission route for constrained
-local environments is documented in the current join protocol.
+Two runs explicitly reported Lean exit 137; the later run faulted without a
+confirmed signal in its retained log. The optional serial resource-control
+prebuild was prepared but not executed. The official manual submission route
+for constrained local environments is documented in the current join protocol.
+
+The complete standalone b85 run also remains unverified: one worker with
+`-M4500` reached its 1,800-second wall limit, exit 124 (1,800.34 seconds,
+maximum RSS 2,573,112 KiB), before producing a completed diagnostic or final
+axiom audit. Its header, two coefficient lemmas and four support lemmas passed
+separate checks. Those component successes do not verify the complete file.
+The exact scope of every check is recorded in [VERIFICATION.json](VERIFICATION.json)
+and the source derivations in [PROVENANCE.json](PROVENANCE.json).
 
 Separately, research CI run
 [47990300988](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47990300988)
 succeeded at `89dae0179772864c9f9167bedbd474ffaa45ff0e`, including strict build,
-kernel replay and axiom audit of all 263 active imports. Its verification inputs
-are identical to the observed research main
-`40f38b505045a3c079d7f78faa47c3f61441aa0e`. This certifies those imported research
-modules, not the full tensor geometry or the proposed Left to Solve batch.
+kernel replay and axiom audit of its 263 active imports. Its verification inputs
+were identical to research snapshot `40f38b505045a3c079d7f78faa47c3f61441aa0e`.
+This is a historical, exact-snapshot result; it is not certification of later
+concurrent changes, the full tensor geometry or the proposed submission batch.
+
+Even if all nine prepared candidates are accepted, `s28`, `b10` and `b28`
+remain open in the seven-slice reduction, and all four non-seven geometric
+children remain unproved in this batch. The full Friedland conjecture and
+formalization of all recorded paper results are not claimed complete.
+
+## Archival publication approval
+
+Automatic approval review initially blocked this eighteen-file update because
+publication to the separate public research repository main branch had not
+been explicitly authorized by the Left to Solve request. The user then
+explicitly approved public saving of these eighteen files on 2026-12-08.
+The approval covers the final records, re-submission patches and ledger append.
+The already-published nine-source archive at `1e0906962c2d85fbbe46068d88dfc57d9579f703`
+remains available. This archival approval is separate from the GitHub service
+failures that prevented the formal submission. The payload contains no
+credential material or device code.
 
 ## Exact target
 
@@ -101,7 +143,7 @@ again as a new result.
 ## Intended submission structure
 
 The existing PR 169348 separates the seven-slice family from other first axes.
-The integration preserves its original root reduction and prepares two nested
+The integration preserves its original root reduction and prepares three nested
 reductions:
 
 1. Seven slices: a finite collection of exact seeds and boundary predicates,
@@ -111,6 +153,8 @@ reductions:
    together with the remaining odd region. The sufficient tail threshold is
    `ceilDiv (45*a*a + 1271*a + 49100) 50`, exactly the documented bound
    `ceil(9*a^2/10 + 1271*a/50 + 982)`.
+3. The four-square seed packet: separate exact children for s7, s8, s9 and s10,
+   with one candidate proof for each child.
 
 These are **reductions**, not proofs of their hypotheses. A parent closes only
 after all of its children are proved. Any complete finite proof is listed

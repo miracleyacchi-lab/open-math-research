@@ -1,0 +1,62 @@
+{
+  "observed_at": "2026-12-08T05:29:30Z",
+  "observed_main": "40f38b505045a3c079d7f78faa47c3f61441aa0e",
+  "verified_commit": "89dae0179772864c9f9167bedbd474ffaa45ff0e",
+  "run": {
+    "id": 47990300988,
+    "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47990300988",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "jobs": [
+    {
+      "id": 147225315422,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T05:07:11Z",
+      "completed_at": "2026-12-08T05:25:28Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check pinned versions and active module coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build, recheck kernel environment, and audit axioms",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Report verified commit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "active_module_count": 263,
+  "active_friedland_module_count": 138,
+  "verification_input_sha256": "4617f59d846eb3e2208ba242410d309985a81dd0701aa694da41fa994b1cad65",
+  "verification_input_diff_to_observed_main": [],
+  "scope": "ResearchVerification active imports only. This is not proof of the full Friedland tensor predicates, and not official Left to Solve acceptance."
+}
