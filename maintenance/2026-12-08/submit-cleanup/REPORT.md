@@ -12,7 +12,7 @@
 | 異なるブランチ head | 221 | 221 | 全 head とその到達可能な履歴を保持 |
 | 旧フォーク内の open PR | 50 | 48 | 正式版が merged の旧 draft 2件を close |
 | うち draft | 48 | 46 | ソース・base ブランチは保持 |
-| Actions キャッシュ | 0 bytes | 0 bytes | 削減対象なし |
+| Actions キャッシュ | 初期監査で0 bytes | 削除操作なし | 削減対象なし |
 
 削除前に全 refs・対象 SHA・復元コマンドを [commit 040afb17627ab27ca52d4a03d1bc4a2b4a29e85b](https://github.com/miracleyacchi-lab/open-math-research/commit/040afb17627ab27ca52d4a03d1bc4a2b4a29e85b) に保存した。その後、head/base として open PR に使われていないこと、削除対象と保持対象の SHA が一致することを再確認し、期待 SHA を指定した atomic push で6本を削除した。削除後の全 refs 比較で、それ以外の ref が不変であることを確認した。
 
@@ -25,7 +25,7 @@
 | `research/erdos1052-universal-two-source-residue-20261129` | `research/erdos1052-three-class-source-7702-21566-20261129` |
 | `research/friedland-uniform-even-grid-increment-20261130` | `research/friedland-cauchy-grid-increment-20261201` |
 
-閉じた旧 draft は [fork #16](https://github.com/miracleyacchi-lab/open-math-agents/pull/16) と [fork #8](https://github.com/miracleyacchi-lab/open-math-agents/pull/8)。対応する正式版 [#169348](https://github.com/lefttosolve2/open-math-agents/pull/169348) と [#36794](https://github.com/lefttosolve2/open-math-agents/pull/36794) の merged 状態を確認した。旧 PR の URL・議論・ソースブランチは残っており、必要なら再オープンできる。他の48件は個別の役割があるため保持した。途中で不確かな応答・HTTP 502 があったため、同じ close を繰り返さず、読み戻しで closed と元の head を確認した。
+閉じた旧 draft は [fork #16](https://github.com/miracleyacchi-lab/open-math-agents/pull/16) と [fork #8](https://github.com/miracleyacchi-lab/open-math-agents/pull/8)。対応する正式版 [#169348](https://github.com/lefttosolve2/open-math-agents/pull/169348) と [#36794](https://github.com/lefttosolve2/open-math-agents/pull/36794) の merged 状態を確認した。旧 PR の URL・議論・ソースブランチは残っており、必要なら再オープンできる。残る48件は、正式版への置換を今回個別に確認していないため保持した。途中で不確かな応答・HTTP 502 があったため、同じ close を繰り返さず、読み戻しで closed と元の head を確認した。
 
 復元情報は [duplicate-alias-cleanup-manifest.json](duplicate-alias-cleanup-manifest.json) と [restore-duplicate-aliases.sh](restore-duplicate-aliases.sh)、測定値と読み戻し記録は [RESULTS.json](RESULTS.json) に保存している。
 
@@ -54,7 +54,7 @@
 
 重複ブランチ名の削除は ref の整理であり、保持した固有履歴のオブジェクト容量を大幅に減らすものではない。**サーバー上の約1.7 GiB相当の履歴容量が減ったとは主張しない。** 今回の主な改善は、日々の提出で全履歴・全ブランチ・上流の全ソースを取得しないことと、二重送信・反復エラーを避けることにある。
 
-GitHub は429/403を API の primary/secondary rate limit として説明しており、リポジトリサイズだけが原因とは断定できない。指定の待機時間を尊重して再試行を抑える運用が必要。今回 Git/API による提出が成功したことも、以後すべての経路が制限なく使えることを意味しない。
+GitHub は、API の primary/secondary rate limit に達した場合、403または429を返すことがあると説明している。403には権限不足など別の原因もあるため、応答本文とヘッダーで区別する必要がある。リポジトリサイズだけが原因とは断定できない。指定の待機時間を尊重して再試行を抑える運用が必要。今回 Git/API による提出が成功したことも、以後すべての経路が制限なく使えることを意味しない。
 
 - [GitHub: Rate limits for the REST API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 - [GitHub: Repository limits](https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits)

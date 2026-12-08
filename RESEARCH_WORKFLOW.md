@@ -15,7 +15,7 @@ Created through the GitHub connector on 2026-12-03 (JST). Initial read-back succ
 
 ## Current operation
 
-The environment smoke check passed on run 47010898739. The first migrated research batch passed on run 47012643505 (head 394fa1556a4ea42b776148da89e6d0c627aa46e5). See VERIFICATION_BATCH_20261203.md. No open conjecture is thereby solved. Both active research automations and the December 13 comparison use this repository. Old-repository Contents API still returns 429; avoid repeated requests. Use the bounded migration plan for local exact-blob recovery, not a whole-repository diff.
+The environment smoke check passed on run 47010898739. The first migrated research batch passed on run 47012643505 (head 394fa1556a4ea42b776148da89e6d0c627aa46e5). See VERIFICATION_BATCH_20261203.md. No open conjecture is thereby solved. Both active research automations and the December 13 comparison use this repository. During the migration, old-repository Contents API requests returned 429; avoid repeated requests after a new rate-limit response. Use the bounded migration plan for local exact-blob recovery, not a whole-repository diff.
 
 ## Lightweight formal submission transport (2026-12-08)
 
