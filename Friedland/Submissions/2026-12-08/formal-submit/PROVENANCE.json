@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recorded_at_utc": "2026-12-08T06:14:19.476196+00:00",
-  "scope": "Content-addressed source preparation and evidence snapshots for the nine archived candidates; source transformations and historical checks are not silently promoted to fresh Lean verification.",
+  "scope": "Content-addressed provenance for nine archived candidate sources and subsequent delivery of the eight new paths. The ninth root source is on inspected official main and its PR was confirmed merged. Preparation, scoped diagnostics, native branch delivery, new-PR creation, and official acceptance are recorded as distinct events.",
   "archive_sources": [
     {
       "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
@@ -82,7 +82,8 @@
     "tree": "bf4933d50e9bc9685789231e5a8c89cc304cda1e",
     "commit": "2798b6e7d162f7cd2a2a6a6f8cc101b94bb85b70",
     "archive_repository": "miracleyacchi-lab/open-math-research",
-    "archive_revision": "1e0906962c2d85fbbe46068d88dfc57d9579f703"
+    "archive_revision": "1e0906962c2d85fbbe46068d88dfc57d9579f703",
+    "scope": "Historical nine-source preparation commit; subsequent eight-file transport is recorded in current_submission."
   },
   "batch_manifest_record": {
     "path": "research/Friedland/Submissions/2026-12-08/formal-submit/BATCH_MANIFEST.json",
@@ -3236,7 +3237,7 @@
     "external_api_calls": 0,
     "new_lean_processes": 0
   },
-  "updated_at_utc": "2026-12-08T06:17:42.301509+00:00",
+  "updated_at_utc": "2026-12-08T07:21:49Z",
   "latest_b85_execution_snapshot": {
     "observed_at_utc": "2026-12-08T06:17:42.301509+00:00",
     "status": "timed_out_not_accepted",
@@ -3305,7 +3306,3107 @@
     "final_axiom_audit": "not_run",
     "independent_kernel_replay": "not_run",
     "official_wrapper_check": "not_completed",
-    "additional_runs_started_after_timeout": 0,
-    "scope": "Standalone body run only. Exit 124 is the 1800-second wall timeout. Earlier component checks remain scoped to those components; no complete proof or official acceptance is inferred."
+    "scope": "Standalone body run only. Exit 124 is the 1800-second wall timeout. Earlier component checks remain scoped to those components; no complete proof or official acceptance is inferred.",
+    "record_scope": "Latest complete standalone full-body execution attempt; later scoped numerical diagnostics are in b85_resource_diagnostics.",
+    "additional_full_body_runs_after_recorded_timeout": 0
+  },
+  "current_submission": {
+    "observed_at_utc": "2026-12-08T07:21:49Z",
+    "status": "root_merged_eight_pushed_to_fork_new_pr_creation_blocked",
+    "transport": "native_git_push",
+    "fork_repository": "miracleyacchi-lab/open-math-agents",
+    "upstream_repository": "lefttosolve2/open-math-agents",
+    "head_commit": "41b24dc4943529ca5e2c8ae64f506d6135659b61",
+    "prepared_base_commit": "8c2a11f467625c7267d4ab67026ed790e646b085",
+    "tree": "f665d4c0740aa9c57e71d1c722961383db30bb8e",
+    "branch": "submission/friedland-eight-candidates-20261208",
+    "changed_source_count": 8,
+    "reduction_count": 3,
+    "proof_candidate_count": 5,
+    "all_pushed_source_hashes_match_archived_candidates": true,
+    "all_eight_paths_absent_at_inspected_official_main": true,
+    "push": {
+      "status": "succeeded",
+      "exit_code": 0,
+      "elapsed_seconds": 33.251,
+      "force": false,
+      "record": {
+        "path": "coverage-work/EIGHT_FILE_PUSH_RESULT.json",
+        "bytes": 2799,
+        "sha256": "16a4df8b46f478d82530c6727ffaa903e326788897e076e0ddb480128c5d4b07",
+        "git_blob": "48a8c29bbc64c67afa6e3e86a78f3625fa125f4a"
+      }
+    },
+    "pull_request": {
+      "status": "creation_blocked_no_PR_found",
+      "number": null,
+      "url": null,
+      "exact_head_readback_at_utc": "2026-12-08T07:21:49Z",
+      "matching_pr_count": 0
+    },
+    "official_verification": "not_submitted_to_official_batch_queue",
+    "official_accepted_verdict_count_for_new_batch": 0,
+    "existing_root": {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+      "git_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+      "status": "already_in_official_main",
+      "observed_main": "8c2a11f467625c7267d4ab67026ed790e646b085",
+      "excluded_from_new_changed_files": true,
+      "archived_source": {
+        "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+        "bytes": 2402,
+        "sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+        "git_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc"
+      },
+      "source_url": "https://github.com/lefttosolve2/open-math-agents/blob/8c2a11f467625c7267d4ab67026ed790e646b085/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+      "pull_request": {
+        "number": 169348,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
+        "state": "closed",
+        "merged": true,
+        "merged_at_utc": "2026-12-08T07:11:06Z",
+        "merge_commit_sha": "b9b49a39aca29b69856b326d8e727f00147a13fb",
+        "evidence_kind": "Saved GitHub get_pr_info readback",
+        "head_commit": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+        "observed_at_utc": "2026-12-08T07:16:30Z",
+        "record": {
+          "path": "coverage-work/ROOT_PR_MERGED_READBACK.json",
+          "bytes": 5836,
+          "sha256": "7036c25761d819516d1ae58b2a3e53d86d5bc2adbd6836433b1e59ca52f45042",
+          "git_blob": "6242c0cf8ddb1ae4db6e68a7e3fd82154a8104ac"
+        }
+      },
+      "status_scope": "The exact source blob was found in inspected official main. Subsequent PR metadata confirmed the root PR was merged. This is separate from acceptance of the eight new candidates.",
+      "formal_merge": {
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
+        "number": 169348,
+        "state": "closed",
+        "merged": true,
+        "merged_at": "2026-12-08T07:11:06Z",
+        "merge_commit_sha": "b9b49a39aca29b69856b326d8e727f00147a13fb",
+        "head_sha": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+        "changed_files": 1,
+        "observed_at_utc": "2026-12-08 07:16:30 UTC"
+      }
+    },
+    "ancestor_and_checker_audit": {
+      "ancestor_count": 3,
+      "all_ancestors_unchanged": true,
+      "checker_file_count": 6,
+      "all_checker_files_unchanged": true,
+      "native_audit_record": {
+        "path": "coverage-work/LATEST_NATIVE_AUDIT.json",
+        "bytes": 1110,
+        "sha256": "75fe967dedb641d74f672e90fe091daa5418089ea00660d6773408727c684fd9",
+        "git_blob": "5a0b0ae161ece47248a9b36f83b90b56c4aa02df"
+      },
+      "checker_audit_record": {
+        "path": "coverage-work/LATEST_CHECKER_AUDIT.json",
+        "bytes": 1254,
+        "sha256": "a0bbab0878397dcb401675010297deb88b915f2a2cc174f6f8aa907ae23b3455",
+        "git_blob": "55fb17721c85dc3981abcf4454f0748f81f0acb5"
+      }
+    },
+    "manifest_record": {
+      "path": "coverage-work/EIGHT_FILE_SUBMISSION_MANIFEST.json",
+      "bytes": 3336,
+      "sha256": "daebaab215ac67fbdbd26a7d1a8e9799e0178dae665b1264685add014fe5e720",
+      "git_blob": "418283378e48e1fb54fcc20be0a6dbfd3da122a3"
+    },
+    "manifest_publication_field_at_snapshot": "not_sent",
+    "manifest_publication_interpretation": "The preparation manifest still says not_sent; the later successful native push result establishes branch delivery. New PR creation and official acceptance require separate evidence.",
+    "files": [
+      {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+        "bytes": 138351,
+        "sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
+        "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a",
+        "lint": "passed",
+        "official_verification": "not_submitted_new_PR_creation_blocked",
+        "archive_source": {
+          "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+          "bytes": 138351,
+          "sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
+          "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a"
+        },
+        "matches_archive_source": true,
+        "absent_at_inspected_official_main": true
+      },
+      {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+        "bytes": 215982,
+        "sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
+        "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5",
+        "lint": "passed",
+        "official_verification": "not_submitted_new_PR_creation_blocked",
+        "archive_source": {
+          "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+          "bytes": 215982,
+          "sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
+          "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5"
+        },
+        "matches_archive_source": true,
+        "absent_at_inspected_official_main": true
+      },
+      {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+        "bytes": 123112,
+        "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
+        "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b",
+        "lint": "passed",
+        "official_verification": "not_submitted_new_PR_creation_blocked",
+        "archive_source": {
+          "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+          "bytes": 123112,
+          "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
+          "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b"
+        },
+        "matches_archive_source": true,
+        "absent_at_inspected_official_main": true
+      },
+      {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+        "bytes": 459973,
+        "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
+        "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9",
+        "lint": "passed",
+        "official_verification": "not_submitted_new_PR_creation_blocked",
+        "archive_source": {
+          "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+          "bytes": 459973,
+          "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
+          "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9"
+        },
+        "matches_archive_source": true,
+        "absent_at_inspected_official_main": true
+      },
+      {
+        "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+        "bytes": 174429,
+        "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+        "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593",
+        "lint": "passed",
+        "official_verification": "not_submitted_new_PR_creation_blocked",
+        "archive_source": {
+          "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+          "bytes": 174429,
+          "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+          "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593"
+        },
+        "matches_archive_source": true,
+        "absent_at_inspected_official_main": true
+      },
+      {
+        "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+        "bytes": 2482,
+        "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
+        "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4",
+        "lint": "passed",
+        "official_verification": "not_submitted_new_PR_creation_blocked",
+        "archive_source": {
+          "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+          "bytes": 2482,
+          "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
+          "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4"
+        },
+        "matches_archive_source": true,
+        "absent_at_inspected_official_main": true
+      },
+      {
+        "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+        "bytes": 303387,
+        "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
+        "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83",
+        "lint": "passed",
+        "official_verification": "not_submitted_new_PR_creation_blocked",
+        "archive_source": {
+          "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+          "bytes": 303387,
+          "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
+          "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83"
+        },
+        "matches_archive_source": true,
+        "absent_at_inspected_official_main": true
+      },
+      {
+        "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+        "bytes": 5004,
+        "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
+        "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6",
+        "lint": "passed",
+        "official_verification": "not_submitted_new_PR_creation_blocked",
+        "archive_source": {
+          "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+          "bytes": 5004,
+          "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
+          "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6"
+        },
+        "matches_archive_source": true,
+        "absent_at_inspected_official_main": true
+      }
+    ],
+    "fork_ref_readback": {
+      "ref": "refs/heads/submission/friedland-eight-candidates-20261208",
+      "node_id": "REF_kwDOV-1AZdoAOXJlZnMvaGVhZHMvc3VibWlzc2lvbi9mcmllZGxhbmQtZWlnaHQtY2FuZGlkYXRlcy0yMDI2MTIwOA",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/refs/heads/submission/friedland-eight-candidates-20261208",
+      "object": {
+        "sha": "41b24dc4943529ca5e2c8ae64f506d6135659b61",
+        "type": "commit",
+        "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/commits/41b24dc4943529ca5e2c8ae64f506d6135659b61"
+      }
+    }
+  },
+  "submission_evidence_snapshots": [
+    {
+      "record": {
+        "path": "coverage-work/EIGHT_FILE_SUBMISSION_MANIFEST.json",
+        "bytes": 3336,
+        "sha256": "daebaab215ac67fbdbd26a7d1a8e9799e0178dae665b1264685add014fe5e720",
+        "git_blob": "418283378e48e1fb54fcc20be0a6dbfd3da122a3"
+      },
+      "content": {
+        "base": "8c2a11f467625c7267d4ab67026ed790e646b085",
+        "commit": "41b24dc4943529ca5e2c8ae64f506d6135659b61",
+        "tree": "f665d4c0740aa9c57e71d1c722961383db30bb8e",
+        "branch": "submission/friedland-eight-candidates-20261208",
+        "files": [
+          {
+            "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
+            "bytes": 138351,
+            "sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
+            "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a",
+            "lint": "passed",
+            "official_verification": "pending"
+          },
+          {
+            "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
+            "bytes": 215982,
+            "sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
+            "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5",
+            "lint": "passed",
+            "official_verification": "pending"
+          },
+          {
+            "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+            "bytes": 123112,
+            "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
+            "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b",
+            "lint": "passed",
+            "official_verification": "pending"
+          },
+          {
+            "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
+            "bytes": 459973,
+            "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
+            "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9",
+            "lint": "passed",
+            "official_verification": "pending"
+          },
+          {
+            "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+            "bytes": 174429,
+            "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+            "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593",
+            "lint": "passed",
+            "official_verification": "pending"
+          },
+          {
+            "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
+            "bytes": 2482,
+            "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
+            "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4",
+            "lint": "passed",
+            "official_verification": "pending"
+          },
+          {
+            "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+            "bytes": 303387,
+            "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
+            "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83",
+            "lint": "passed",
+            "official_verification": "pending"
+          },
+          {
+            "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+            "bytes": 5004,
+            "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
+            "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6",
+            "lint": "passed",
+            "official_verification": "pending"
+          }
+        ],
+        "existing_root": {
+          "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
+          "git_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+          "status": "already_in_official_main"
+        },
+        "publication": "not_sent"
+      }
+    },
+    {
+      "record": {
+        "path": "coverage-work/EIGHT_FILE_PUSH_RESULT.json",
+        "bytes": 2799,
+        "sha256": "16a4df8b46f478d82530c6727ffaa903e326788897e076e0ddb480128c5d4b07",
+        "git_blob": "48a8c29bbc64c67afa6e3e86a78f3625fa125f4a"
+      },
+      "content": {
+        "commit": "41b24dc4943529ca5e2c8ae64f506d6135659b61",
+        "base": "8c2a11f467625c7267d4ab67026ed790e646b085",
+        "branch": "submission/friedland-eight-candidates-20261208",
+        "force": false,
+        "push_negotiation": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "elapsed_seconds": 33.251,
+        "safe_command_markers": [
+          "push",
+          "fetch",
+          "pack-objects"
+        ],
+        "safe_child_markers": {
+          "fetch": true,
+          "pack-objects": true,
+          "git-remote-https": true,
+          "remote-https": true,
+          "rev-list": false
+        },
+        "stdout": "To https://github.com/miracleyacchi-lab/open-math-agents.git\n*\trefs/heads/submission/friedland-eight-candidates-20261208:refs/heads/submission/friedland-eight-candidates-20261208\t[new branch]\nDone\n",
+        "stderr": "Enumerating objects: 15, done.\nCounting objects:   6% (1/15)\nCounting objects:  13% (2/15)\nCounting objects:  20% (3/15)\nCounting objects:  26% (4/15)\nCounting objects:  33% (5/15)\nCounting objects:  40% (6/15)\nCounting objects:  46% (7/15)\nCounting objects:  53% (8/15)\nCounting objects:  60% (9/15)\nCounting objects:  66% (10/15)\nCounting objects:  73% (11/15)\nCounting objects:  80% (12/15)\nCounting objects:  86% (13/15)\nCounting objects:  93% (14/15)\nCounting objects: 100% (15/15)\nCounting objects: 100% (15/15), done.\nCompressing objects:   8% (1/12)\nCompressing objects:  16% (2/12)\nCompressing objects:  25% (3/12)\nCompressing objects:  33% (4/12)\nCompressing objects:  41% (5/12)\nCompressing objects:  50% (6/12)\nCompressing objects:  58% (7/12)\nCompressing objects:  66% (8/12)\nCompressing objects:  75% (9/12)\nCompressing objects:  83% (10/12)\nCompressing objects:  91% (11/12)\nCompressing objects: 100% (12/12)\nCompressing objects: 100% (12/12), done.\nWriting objects:   8% (1/12)\nWriting objects:  16% (2/12)\nWriting objects:  25% (3/12)\nWriting objects:  33% (4/12)\nWriting objects:  41% (5/12)\nWriting objects:  50% (6/12)\nWriting objects:  58% (7/12)\nWriting objects:  66% (8/12)\nWriting objects:  75% (9/12)\nWriting objects:  83% (10/12)\nWriting objects:  91% (11/12)\nWriting objects: 100% (12/12)\nWriting objects: 100% (12/12), 348.78 KiB | 3.49 MiB/s, done.\nTotal 12 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)\nremote: Resolving deltas:   0% (0/3)        \nremote: Resolving deltas:  33% (1/3)        \nremote: Resolving deltas:  66% (2/3)        \nremote: Resolving deltas: 100% (3/3)        \nremote: Resolving deltas: 100% (3/3), completed with 3 local objects.        \nremote: \nremote: Create a pull request for 'submission/friedland-eight-candidates-20261208' on GitHub by visiting:        \nremote:      https://github.com/miracleyacchi-lab/open-math-agents/pull/new/submission/friedland-eight-candidates-20261208        \nremote: \n",
+        "raw_trace_deleted": true
+      }
+    },
+    {
+      "record": {
+        "path": "coverage-work/LATEST_NATIVE_AUDIT.json",
+        "bytes": 1110,
+        "sha256": "75fe967dedb641d74f672e90fe091daa5418089ea00660d6773408727c684fd9",
+        "git_blob": "5a0b0ae161ece47248a9b36f83b90b56c4aa02df"
+      },
+      "content": {
+        "main": "8c2a11f467625c7267d4ab67026ed790e646b085",
+        "elapsed_seconds": 7.412,
+        "candidate_path_count": 9,
+        "candidate_paths_present": {
+          "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc"
+        },
+        "ancestors": [
+          {
+            "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean",
+            "expected": "34ef7941b6dc9418c877acd25fef135c4b446715",
+            "actual": "34ef7941b6dc9418c877acd25fef135c4b446715",
+            "unchanged": true
+          },
+          {
+            "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+            "expected": "673c04b5d83642f872bcde896424ac50edd7ae1e",
+            "actual": "673c04b5d83642f872bcde896424ac50edd7ae1e",
+            "unchanged": true
+          },
+          {
+            "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean",
+            "expected": "bc73a94c5ea4f7cc354ad490763be63b21276e26",
+            "actual": "bc73a94c5ea4f7cc354ad490763be63b21276e26",
+            "unchanged": true
+          }
+        ],
+        "eligible_paths_absent": false,
+        "all_ancestors_unchanged": true
+      }
+    },
+    {
+      "record": {
+        "path": "coverage-work/LATEST_CHECKER_AUDIT.json",
+        "bytes": 1254,
+        "sha256": "a0bbab0878397dcb401675010297deb88b915f2a2cc174f6f8aa907ae23b3455",
+        "git_blob": "55fb17721c85dc3981abcf4454f0748f81f0acb5"
+      },
+      "content": {
+        "snapshot": "8c2a11f467625c7267d4ab67026ed790e646b085",
+        "checks": [
+          {
+            "path": "tools/check.sh",
+            "expected": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+            "actual": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+            "unchanged": true
+          },
+          {
+            "path": "tools/lint.py",
+            "expected": "1de1860775096b64aa201a05483e73a5b8309d61",
+            "actual": "1de1860775096b64aa201a05483e73a5b8309d61",
+            "unchanged": true
+          },
+          {
+            "path": "tools/oma_stage.lean",
+            "expected": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+            "actual": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+            "unchanged": true
+          },
+          {
+            "path": "data/catalog.json",
+            "expected": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+            "actual": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+            "unchanged": true
+          },
+          {
+            "path": "VERIFY.md",
+            "expected": "c7e96ea862fb0be6798d1fbfb82728e89ee0b377",
+            "actual": "c7e96ea862fb0be6798d1fbfb82728e89ee0b377",
+            "unchanged": true
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "expected": "d8c4bf281fbe17f719d4fd2115425866d5ad4855",
+            "actual": "d8c4bf281fbe17f719d4fd2115425866d5ad4855",
+            "unchanged": true
+          }
+        ],
+        "all_unchanged": true
+      }
+    },
+    {
+      "record": {
+        "path": "coverage-work/ROOT_PR_MERGED_READBACK.json",
+        "bytes": 5836,
+        "sha256": "7036c25761d819516d1ae58b2a3e53d86d5bc2adbd6836433b1e59ca52f45042",
+        "git_blob": "6242c0cf8ddb1ae4db6e68a7e3fd82154a8104ac"
+      },
+      "content": {
+        "observed_at_utc": "2026-12-08 07:16:30 UTC",
+        "source": "GitHub get_pr_info",
+        "repository": "lefttosolve2/open-math-agents",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
+        "number": 169348,
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "body": "Lease: none\nAgent: ChatGPT\nModel: GPT-6 Astra Pro\n\n## Reduction\n\nThe parent is the residual square-format statement after removing the already isolated 7×8×8 instance. This PR separates its seven-slice family from the other first dimensions, exposing a family for which a finite-to-infinite construction has already been checked independently.\n\nIt adds two children:\n\n- H1: the bounded integral tangent witness for every 7×m×m with m≥7, at the original parameter-count ceiling.\n- H2: the original admissible square formats with first dimension different from seven, preserving the ordering, critical-range and defective-format exclusions, and the existing a≠5 and a≠6 assumptions.\n\nThe final theorem proves H1 → H2 → the unchanged parent by a case split on a=7. H1 includes the already isolated m=8 case; that is an explicit part of its statement. Both unbounded children remain open. No full Friedland proof or proof of the remaining finite seeds is claimed.\n\n## Verification and source\n\nPrepared as the one-file local commit `8d17c3c15051e77a943e28d1aa026e2736fbb73d` against upstream `31c30ca6899c6dd1a66b267570edeed880b662a1`. The final read-only comparison on 2026-12-01 found upstream main at `e26322f602db05ee63eb5fc67dc7343af1391b23`. All actual target ancestors, the catalog, CONTRIBUTING/VERIFY rules, lint, checker and checked support files are unchanged from the build base. The imported parent is also byte-for-byte identical to the recovered fork draft's parent. The target has no proof and no direct reduction on that final Git-tree snapshot, so R1 is a free slot structurally. This PR patch adds exactly one new reduction file.\n\nThe current static submission lint passed. The recovered draft's `#print axioms main` diagnostic was moved out of the submitted file because the current gate forbids diagnostic commands. The H1/H2 definitions and the main proof are unchanged.\n\nThe normal complete `tools/check.sh` run at the recorded build base passed: exit code 0, verdict `accepted`, with the actual ancestor modules, hypothesis guard, submitted main and final axiom audit. The accepted main uses only `propext`, `Classical.choice`, and `Quot.sound`. The successful complete attempt took 95.759 seconds and recorded a peak RSS of 6,379,592 KiB. The submitted source SHA256 is `54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5`; source and checker hashes were unchanged across the run. This is complete local kernel verification; GitHub CI acceptance remains to be obtained.\n\nThe initial attempt is retained as history: it stopped in the existing 4,291-line `R1.H2.R2` ancestor with Lean exit 1 and checker verdict `fault`, before reaching this main. Its initial cause was not established. An exact-source ancestor retry under unchanged pins and resource settings then succeeded, followed by the successful complete checker run reported above. No mathematical or checker-source change was made to obtain that success.\n\nThe historical successful run below verifies a separate conditional construction; it must not be treated as acceptance of this one-file reduction. The live project eligibility read returned HTTP 403, so queue/lease status and competing unmerged submissions were not verified through that endpoint.\n\n## Related verified construction\n\n[Run 46203442290](https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46203442290), at head `52d95abda6bfebd6c6181cd7f990a7b13ed6d9b9`, compiled the exact existing private `Spans`, `Border`, `Cross` and `grow` definitions, together with a conditional theorem using seven base witnesses and five border witnesses. Its log records the two conclusions `seven_square_spans_of_seeds` and `seven_square_bounded_of_seeds` with only `propext`, `Classical.choice`, and `Quot.sound`.\n\nThe twelve hypotheses are not discharged by that conditional theorem. It supplies a concrete route to H1, separate from the present two-child reduction.\n\n## Provenance\n\nPrepared by @miracleyacchi-lab with ChatGPT assistance. Recovered from [fork draft PR #16](https://github.com/miracleyacchi-lab/open-math-agents/pull/16), source commit `689daa75a39922e93d04f9fb0d29cf880744dbb6`. That draft's base is the author's fork, so it is not an existing upstream submission. The imported 7×8 reduction credits @LordMike; those declarations and credits are preserved.\n",
+        "title": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1",
+        "base": "main",
+        "base_sha": "843c85c633c397625fb1aaa13d6ef3c54e200fbf",
+        "head": "reduction/friedland-seven-square-r1-20261201",
+        "head_sha": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+        "head_repo_id": 1475166309,
+        "head_repo_full_name": "miracleyacchi-lab/open-math-agents",
+        "merge_commit_sha": "b9b49a39aca29b69856b326d8e727f00147a13fb",
+        "user": {
+          "login": "miracleyacchi-lab",
+          "name": "miracleyacchi-lab",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/335390011?v=4",
+          "id": 335390011
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": null,
+        "comments": null,
+        "created_at": "2026-12-01T13:54:04Z",
+        "updated_at": "2026-12-08T07:11:06Z",
+        "closed_at": "2026-12-08T07:11:06Z",
+        "merged_at": "2026-12-08T07:11:06Z",
+        "commits": 1,
+        "changed_files": 1,
+        "additions": 58,
+        "deletions": 0,
+        "display_url": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
+        "display_title": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1"
+      },
+      "interpretation": "API merged metadata confirms the old root PR. Claims inside its historical description are not substituted for fresh verification of the eight new candidates."
+    }
+  ],
+  "archive_source_checkpoint": {
+    "repository": "miracleyacchi-lab/open-math-research",
+    "commit": "92cfeb06a45f9012445cc0b36f3b261a6b75b287",
+    "scope": "Root-reported checkpoint containing the archived candidate package before this metadata update; eight transported source hashes were independently matched to local archive files in this update."
+  },
+  "b85_resource_diagnostics": {
+    "recorded_at_utc": "2026-12-08T07:20:04.609835+00:00",
+    "scope": "Local numerical/component resource diagnostics only. Passing these checks does not establish the complete b85 theorem, the official wrapper, or any official eight-file accepted verdict.",
+    "frozen_full_body_source": {
+      "path": "seven-work/EightyFiveOptimized.lean",
+      "bytes": 174165,
+      "sha256": "c19b324bfcab8d3aeee6b307ea22144631a64327465755a9f2b38cf5fd6c6824",
+      "git_blob": "91d0679ed8e938a826903e5f195d87bcbf83af3f"
+    },
+    "frozen_submitted_wrapper_source": {
+      "path": "research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
+      "bytes": 174429,
+      "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+      "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593"
+    },
+    "submitted_source_changed": false,
+    "prefix_source_relation": {
+      "matches_frozen_source_before_matrix_assembly_ignoring_trailing_whitespace": true,
+      "extra_trailing_newlines_before_diagnostic_prints": 1,
+      "diagnostic_additions": "Three #print axioms commands and namespace closure."
+    },
+    "default_and_synchronous_prefix_source_bytes_identical": true,
+    "comparison_interpretation": "The identical numerical-prefix source failed with a Lean memory_exception under default asynchronous elaboration and passed with diagnostic-only -DElab.async=false. A separate restructuring into three aggregate proofs also passed under default elaboration settings. These observations support a resource/scheduling hypothesis; they do not establish a unique cause or prove the complete frozen submission.",
+    "runs": {
+      "B85Block0": {
+        "name": "B85Block0",
+        "observed_at_utc": "2026-12-08T07:18:04.549612+00:00",
+        "status": "passed_scoped_diagnostic",
+        "scope": "Isolated blockCheck0 only.",
+        "submitted_source": false,
+        "source": {
+          "path": "seven-work/profiling/B85Block0.lean",
+          "bytes": 76442,
+          "sha256": "6dc7e60e9bc8b49416a4dc6424aec90bc4f6c64cd54ce385db21d52859d0bd77",
+          "git_blob": "bdb88fb7ed21355714c6d7ad40456fc48f2f43ee"
+        },
+        "resource_record": {
+          "path": "seven-work/profiling/B85Block0.resources.json",
+          "bytes": 972,
+          "sha256": "f05c9a144f37667180e6f0321667fd55041601c2b5aa73f23d2f5e897adf17dd",
+          "git_blob": "dfdd75ffac72c826b8621276d99e00b49926363d"
+        },
+        "resources": {
+          "source": "profiling/B85Block0.lean",
+          "source_sha256": "6dc7e60e9bc8b49416a4dc6424aec90bc4f6c64cd54ce385db21d52859d0bd77",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 600,
+          "started_utc": "2026-12-08T06:50:28.490856+00:00",
+          "status": "finished",
+          "samples": [
+            {
+              "elapsed_seconds": 10.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "2339264 kB",
+              "VmRSS": "2339264 kB",
+              "Threads": "6",
+              "cpu_ticks": 594
+            }
+          ],
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85Block0.olean",
+            "profiling/B85Block0.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 15.377,
+          "max_rss_kib": 3334440,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85Block0.0.OMA.Border85Blocks.blockCheck0' depends on axioms: [propext]"
+          ]
+        },
+        "logs": {
+          "stdout": {
+            "path": "seven-work/profiling/B85Block0.jsonl",
+            "bytes": 740,
+            "sha256": "067bee2685d8daf7643537558789753cd9ad7bad9e4adc9cf48ea972aac6166b",
+            "git_blob": "11153b8031e05a527fc6cd97091c17a702a801fc"
+          },
+          "stderr": {
+            "path": "seven-work/profiling/B85Block0.stderr.log",
+            "bytes": 669,
+            "sha256": "72e938514532dfb79e575904fdb8993848699b9c3350b090a3a1329e639f3aae",
+            "git_blob": "f755d16b7bbb9570ac9bce88a42e744ee805f28e"
+          },
+          "stderr_text": "import took 8.72s\ncumulative profiling times:\n\t.olean serialization 73.5ms\n\tattribute application 0.239ms\n\tblocked (unaccounted) 5.75s\n\tcompilation (IR) 13.1ms\n\tcompilation (LCNF base) 121ms\n\tcompilation (LCNF impure) 45.4ms\n\tcompilation (LCNF mono) 65.8ms\n\telaboration 589ms\n\tfix level params 0.63ms\n\timport 8.72s\n\tinitialization 142ms\n\tinstantiate metavars 1.02ms\n\tinterpretation 234ms\n\tlet-to-have transformation 14.5ms\n\tlinting 24.3ms\n\tmodule linting 0.0152ms\n\toverlappingInstancesLinter 4.86ms\n\tparsing 13.7ms\n\tprocess pre-definitions 21.7ms\n\tshare common exprs 4.2ms\n\ttactic execution 1.47ms\n\ttacticAnalysis 58.7ms\n\ttype checking 4.63s\n\ttypeclass inference 276ms\n"
+        },
+        "json_diagnostic_record_count": 3,
+        "json_diagnostic_unparsable_line_count": 0,
+        "json_error_count": 0,
+        "json_warning_count": 0,
+        "axiom_reports": [
+          "'_private.profiling.B85Block0.0.OMA.Border85Blocks.blockCheck0' depends on axioms: [propext]"
+        ],
+        "reported_axioms": [
+          "propext"
+        ],
+        "axiom_allowlist_passed": true,
+        "observed_max_thread_count": 6,
+        "nonofficial_cli_option_used": false,
+        "independent_leanchecker_replay": "not_run",
+        "full_b85_theorem_verified": false,
+        "official_acceptance": false,
+        "olean": {
+          "path": "seven-work/profiling/B85Block0.olean",
+          "bytes": 3545912,
+          "sha256": "d1341edc1b5321336ac0768fdab49143adc72091dd118b996aa4d4fcc9a7b0b6",
+          "git_blob": "2a66eaf0e8158ded08cdd542b39c158a9eddc18a"
+        },
+        "axiom_audit_status": "passed_for_reported_component_targets",
+        "diagnostics_complete": true
+      },
+      "B85Block33": {
+        "name": "B85Block33",
+        "observed_at_utc": "2026-12-08T07:18:04.549612+00:00",
+        "status": "passed_scoped_diagnostic",
+        "scope": "Isolated blockCheck33 only.",
+        "submitted_source": false,
+        "source": {
+          "path": "seven-work/profiling/B85Block33.lean",
+          "bytes": 76446,
+          "sha256": "7e7e136bf18872983f79689a95f35d2b8de43bfc449e9bf77f100c7f93f8ba4d",
+          "git_blob": "504fa843d537e0d86eeddbc9e922e50605c292db"
+        },
+        "resource_record": {
+          "path": "seven-work/profiling/B85Block33.resources.json",
+          "bytes": 977,
+          "sha256": "8411cc0a6b5726586ad22c5bf4530d36aa08995f4150a973b4b34976e03b9b5e",
+          "git_blob": "eadf3e1ffc264ef98cfc8b61532e35423c6ff02f"
+        },
+        "resources": {
+          "source": "profiling/B85Block33.lean",
+          "source_sha256": "7e7e136bf18872983f79689a95f35d2b8de43bfc449e9bf77f100c7f93f8ba4d",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 600,
+          "started_utc": "2026-12-08T06:52:09.429174+00:00",
+          "status": "finished",
+          "samples": [
+            {
+              "elapsed_seconds": 10.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4164168 kB",
+              "VmRSS": "4159156 kB",
+              "Threads": "6",
+              "cpu_ticks": 997
+            }
+          ],
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85Block33.olean",
+            "profiling/B85Block33.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 11.474,
+          "max_rss_kib": 4164168,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85Block33.0.OMA.Border85Blocks.blockCheck33' depends on axioms: [propext]"
+          ]
+        },
+        "logs": {
+          "stdout": {
+            "path": "seven-work/profiling/B85Block33.jsonl",
+            "bytes": 745,
+            "sha256": "8dc672c82b8236c1b9a6a8cfa970b4079e61ed3d20b9c8eb2a474a1b38af63ae",
+            "git_blob": "c3fca7487a7446835bb2a56a23d8764aed9fca4d"
+          },
+          "stderr": {
+            "path": "seven-work/profiling/B85Block33.stderr.log",
+            "bytes": 670,
+            "sha256": "061f06fc0c8ac613d0859754e9bc0532235ab4b3b4fde429023e42121f2e497c",
+            "git_blob": "373972cba7032794291d95b940eab3fb046d2703"
+          },
+          "stderr_text": "import took 1.23s\ncumulative profiling times:\n\t.olean serialization 75.8ms\n\tattribute application 0.228ms\n\tblocked (unaccounted) 9.5s\n\tcompilation (IR) 12.3ms\n\tcompilation (LCNF base) 115ms\n\tcompilation (LCNF impure) 43.9ms\n\tcompilation (LCNF mono) 70ms\n\telaboration 561ms\n\tfix level params 0.759ms\n\timport 1.23s\n\tinitialization 38.9ms\n\tinstantiate metavars 1.88ms\n\tinterpretation 230ms\n\tlet-to-have transformation 15.3ms\n\tlinting 25.6ms\n\tmodule linting 0.00158ms\n\toverlappingInstancesLinter 5.04ms\n\tparsing 13.4ms\n\tprocess pre-definitions 20.6ms\n\tshare common exprs 5.2ms\n\ttactic execution 0.493ms\n\ttacticAnalysis 58.4ms\n\ttype checking 8.37s\n\ttypeclass inference 257ms\n"
+        },
+        "json_diagnostic_record_count": 3,
+        "json_diagnostic_unparsable_line_count": 0,
+        "json_error_count": 0,
+        "json_warning_count": 0,
+        "axiom_reports": [
+          "'_private.profiling.B85Block33.0.OMA.Border85Blocks.blockCheck33' depends on axioms: [propext]"
+        ],
+        "reported_axioms": [
+          "propext"
+        ],
+        "axiom_allowlist_passed": true,
+        "observed_max_thread_count": 6,
+        "nonofficial_cli_option_used": false,
+        "independent_leanchecker_replay": "not_run",
+        "full_b85_theorem_verified": false,
+        "official_acceptance": false,
+        "olean": {
+          "path": "seven-work/profiling/B85Block33.olean",
+          "bytes": 3546032,
+          "sha256": "fd83414e880626430f7a03c9f77682d13252235cd6337d982cb1ae2c4ff054eb",
+          "git_blob": "59ae00e19e075e98a385ec1712c4c8d0195aae5f"
+        },
+        "axiom_audit_status": "passed_for_reported_component_targets",
+        "diagnostics_complete": true
+      },
+      "B85NewMatch0": {
+        "name": "B85NewMatch0",
+        "observed_at_utc": "2026-12-08T07:18:04.549612+00:00",
+        "status": "passed_scoped_diagnostic",
+        "scope": "Isolated newMatch0 only.",
+        "submitted_source": false,
+        "source": {
+          "path": "seven-work/profiling/B85NewMatch0.lean",
+          "bytes": 19578,
+          "sha256": "441946dd0d331f6e93262a666e772d46a73304e4bc988a74631fd0fa88e394ff",
+          "git_blob": "f52b7a0b85b388cac2cc3e3a73a9d006fdef260c"
+        },
+        "resource_record": {
+          "path": "seven-work/profiling/B85NewMatch0.resources.json",
+          "bytes": 791,
+          "sha256": "b16c20881be4ab2e62b298dfcf3631197a8f1ec23d00b469ad0b2a7f3086b6db",
+          "git_blob": "44eba768b0372ee67a620ea2a46ddbc16a8bf41c"
+        },
+        "resources": {
+          "source": "profiling/B85NewMatch0.lean",
+          "source_sha256": "441946dd0d331f6e93262a666e772d46a73304e4bc988a74631fd0fa88e394ff",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 300,
+          "started_utc": "2026-12-08T06:55:39.310366+00:00",
+          "status": "finished",
+          "samples": [],
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85NewMatch0.olean",
+            "profiling/B85NewMatch0.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 9.751,
+          "max_rss_kib": 2969460,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85NewMatch0.0.OMA.Border85Blocks.newMatch0' depends on axioms: [propext, Quot.sound]"
+          ]
+        },
+        "logs": {
+          "stdout": {
+            "path": "seven-work/profiling/B85NewMatch0.jsonl",
+            "bytes": 540,
+            "sha256": "dd942f08fb16fb1e56aa51144429dac0e3844e2ae0adea873303d1909e99e251",
+            "git_blob": "8a28adabea3fb8d48f183c34519f5fe4099acc3e"
+          },
+          "stderr": {
+            "path": "seven-work/profiling/B85NewMatch0.stderr.log",
+            "bytes": 671,
+            "sha256": "ed0070f4511fbeb7d16cdd2b098466e0dd909a43d7bd40fafbe4f82530a8edcd",
+            "git_blob": "1a4bbc1d2d7c725798bc7b4b8ce8e4582ccb4b98"
+          },
+          "stderr_text": "import took 3.54s\ncumulative profiling times:\n\t.olean serialization 67.3ms\n\tattribute application 1.5ms\n\tblocked (unaccounted) 5.51s\n\tcompilation (IR) 4.31ms\n\tcompilation (LCNF base) 81.9ms\n\tcompilation (LCNF impure) 20.5ms\n\tcompilation (LCNF mono) 38.1ms\n\telaboration 409ms\n\tfix level params 0.648ms\n\timport 3.54s\n\tinitialization 69.9ms\n\tinstantiate metavars 1.19ms\n\tinterpretation 378ms\n\tlet-to-have transformation 7.31ms\n\tlinting 30.2ms\n\tmodule linting 0.00134ms\n\toverlappingInstancesLinter 8.89ms\n\tparsing 18.3ms\n\tprocess pre-definitions 27.3ms\n\tshare common exprs 4.25ms\n\ttactic execution 113ms\n\ttacticAnalysis 53.3ms\n\ttype checking 4.23s\n\ttypeclass inference 388ms\n"
+        },
+        "json_diagnostic_record_count": 2,
+        "json_diagnostic_unparsable_line_count": 0,
+        "json_error_count": 0,
+        "json_warning_count": 0,
+        "axiom_reports": [
+          "'_private.profiling.B85NewMatch0.0.OMA.Border85Blocks.newMatch0' depends on axioms: [propext, Quot.sound]"
+        ],
+        "reported_axioms": [
+          "Quot.sound",
+          "propext"
+        ],
+        "axiom_allowlist_passed": true,
+        "observed_max_thread_count": null,
+        "nonofficial_cli_option_used": false,
+        "independent_leanchecker_replay": "not_run",
+        "full_b85_theorem_verified": false,
+        "official_acceptance": false,
+        "olean": {
+          "path": "seven-work/profiling/B85NewMatch0.olean",
+          "bytes": 1784912,
+          "sha256": "cf90b6d46aa6af1167f13a898abbd4642dca080840eb343f2279aa91b34c6552",
+          "git_blob": "c8d9146b031581ad4364947c5cf33c3af03966a4"
+        },
+        "axiom_audit_status": "passed_for_reported_component_targets",
+        "diagnostics_complete": true
+      },
+      "B85NumericalPrefix": {
+        "name": "B85NumericalPrefix",
+        "observed_at_utc": "2026-12-08T07:18:04.549612+00:00",
+        "status": "memory_exception_not_accepted",
+        "scope": "Copied numerical prefix through blockChecks, residualChecks and resInvChecks; excludes the final full b85 theorem. Default elaboration settings.",
+        "submitted_source": false,
+        "source": {
+          "path": "seven-work/profiling/B85NumericalPrefix.lean",
+          "bytes": 130582,
+          "sha256": "1b8c188dfda139e092360ee9dc36938e61205f655625a845f1cf245a1f530b15",
+          "git_blob": "5da7d415133a68c5cbdda16be36e947bebe9badb"
+        },
+        "resource_record": {
+          "path": "seven-work/profiling/B85NumericalPrefix.resources.json",
+          "bytes": 2529,
+          "sha256": "8b7043f3a162b1c657ea5ffdedbdc7a062def8b98046f82a1d8c7c80e8913666",
+          "git_blob": "a8ddeb84385463c5c163f75127c65f892ede2fac"
+        },
+        "resources": {
+          "source": "profiling/B85NumericalPrefix.lean",
+          "source_sha256": "1b8c188dfda139e092360ee9dc36938e61205f655625a845f1cf245a1f530b15",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 480,
+          "started_utc": "2026-12-08T07:00:35.878321+00:00",
+          "status": "finished",
+          "samples": [
+            {
+              "elapsed_seconds": 10.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "2458476 kB",
+              "VmRSS": "2458476 kB",
+              "Threads": "38",
+              "cpu_ticks": 892
+            },
+            {
+              "elapsed_seconds": 20.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3055764 kB",
+              "VmRSS": "3055764 kB",
+              "Threads": "139",
+              "cpu_ticks": 1924
+            },
+            {
+              "elapsed_seconds": 30.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3649388 kB",
+              "VmRSS": "3649388 kB",
+              "Threads": "139",
+              "cpu_ticks": 2955
+            },
+            {
+              "elapsed_seconds": 40.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3778188 kB",
+              "VmRSS": "3775160 kB",
+              "Threads": "139",
+              "cpu_ticks": 3954
+            },
+            {
+              "elapsed_seconds": 50.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3925040 kB",
+              "VmRSS": "3925040 kB",
+              "Threads": "139",
+              "cpu_ticks": 4955
+            },
+            {
+              "elapsed_seconds": 60.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4036368 kB",
+              "VmRSS": "4023244 kB",
+              "Threads": "139",
+              "cpu_ticks": 5954
+            },
+            {
+              "elapsed_seconds": 70.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4177604 kB",
+              "VmRSS": "4157884 kB",
+              "Threads": "139",
+              "cpu_ticks": 6955
+            },
+            {
+              "elapsed_seconds": 80.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4316132 kB",
+              "VmRSS": "4316132 kB",
+              "Threads": "139",
+              "cpu_ticks": 7958
+            },
+            {
+              "elapsed_seconds": 90.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4487136 kB",
+              "VmRSS": "4487136 kB",
+              "Threads": "139",
+              "cpu_ticks": 8959
+            }
+          ],
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85NumericalPrefix.olean",
+            "profiling/B85NumericalPrefix.lean"
+          ],
+          "exit": -6,
+          "elapsed_seconds": 99.919,
+          "max_rss_kib": 4609656,
+          "olean_exists": false,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": []
+        },
+        "logs": {
+          "stdout": {
+            "path": "seven-work/profiling/B85NumericalPrefix.jsonl",
+            "bytes": 4096,
+            "sha256": "454a0c06fdf5d79abef6d01ee97c0191bd611423c7819ad74091190c0e111007",
+            "git_blob": "9126fb6b4bd389c776f9e350b6f1bfae140043f6"
+          },
+          "stderr": {
+            "path": "seven-work/profiling/B85NumericalPrefix.stderr.log",
+            "bytes": 214,
+            "sha256": "a21b1060df7d3eafc50fe441cc323b6641440425a2d8a60c977a6b98ce96f1ad",
+            "git_blob": "e095b1a3862f0959295dccad3b5a0f887465f115"
+          },
+          "stderr_text": "import took 3.05s\nlibc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\n"
+        },
+        "json_diagnostic_record_count": 17,
+        "json_diagnostic_unparsable_line_count": 1,
+        "json_error_count": 0,
+        "json_warning_count": 0,
+        "axiom_reports": [],
+        "reported_axioms": [],
+        "axiom_allowlist_passed": null,
+        "observed_max_thread_count": 139,
+        "nonofficial_cli_option_used": false,
+        "independent_leanchecker_replay": "not_run",
+        "full_b85_theorem_verified": false,
+        "official_acceptance": false,
+        "axiom_audit_status": "not_completed",
+        "diagnostics_complete": false
+      },
+      "B85NumericalSequential": {
+        "name": "B85NumericalSequential",
+        "observed_at_utc": "2026-12-08T07:18:04.549612+00:00",
+        "status": "passed_scoped_diagnostic",
+        "scope": "The same numerical-prefix source bytes as B85NumericalPrefix, with a diagnostic-only synchronous elaboration CLI option.",
+        "submitted_source": false,
+        "source": {
+          "path": "seven-work/profiling/B85NumericalSequential.lean",
+          "bytes": 130582,
+          "sha256": "1b8c188dfda139e092360ee9dc36938e61205f655625a845f1cf245a1f530b15",
+          "git_blob": "5da7d415133a68c5cbdda16be36e947bebe9badb"
+        },
+        "resource_record": {
+          "path": "seven-work/profiling/B85NumericalSequential.resources.json",
+          "bytes": 8298,
+          "sha256": "d9d6a233ff6153964c89c64c0e2a04bc9c5629810800355d5fac81e4e0ec5000",
+          "git_blob": "92a204a85ab5948931e7c3be0f0abf11a2a0baae"
+        },
+        "resources": {
+          "source": "profiling/B85NumericalSequential.lean",
+          "source_sha256": "1b8c188dfda139e092360ee9dc36938e61205f655625a845f1cf245a1f530b15",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 480,
+          "started_utc": "2026-12-08T07:05:54.142650+00:00",
+          "status": "finished",
+          "samples": [
+            {
+              "elapsed_seconds": 10.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "2314352 kB",
+              "VmRSS": "2314352 kB",
+              "Threads": "5",
+              "cpu_ticks": 717
+            },
+            {
+              "elapsed_seconds": 20.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "2755120 kB",
+              "VmRSS": "2709184 kB",
+              "Threads": "5",
+              "cpu_ticks": 1716
+            },
+            {
+              "elapsed_seconds": 30.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3364464 kB",
+              "VmRSS": "3361244 kB",
+              "Threads": "5",
+              "cpu_ticks": 2714
+            },
+            {
+              "elapsed_seconds": 40.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3399664 kB",
+              "VmRSS": "3362140 kB",
+              "Threads": "5",
+              "cpu_ticks": 3713
+            },
+            {
+              "elapsed_seconds": 50.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3434312 kB",
+              "VmRSS": "3434312 kB",
+              "Threads": "5",
+              "cpu_ticks": 4711
+            },
+            {
+              "elapsed_seconds": 60.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3462628 kB",
+              "VmRSS": "3416464 kB",
+              "Threads": "5",
+              "cpu_ticks": 5710
+            },
+            {
+              "elapsed_seconds": 70.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3482276 kB",
+              "VmRSS": "3466356 kB",
+              "Threads": "5",
+              "cpu_ticks": 6706
+            },
+            {
+              "elapsed_seconds": 80.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3254024 kB",
+              "Threads": "5",
+              "cpu_ticks": 7704
+            },
+            {
+              "elapsed_seconds": 90.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3218524 kB",
+              "Threads": "5",
+              "cpu_ticks": 8701
+            },
+            {
+              "elapsed_seconds": 100.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3260696 kB",
+              "Threads": "5",
+              "cpu_ticks": 9697
+            },
+            {
+              "elapsed_seconds": 110.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3319340 kB",
+              "Threads": "5",
+              "cpu_ticks": 10694
+            },
+            {
+              "elapsed_seconds": 120.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3303688 kB",
+              "Threads": "5",
+              "cpu_ticks": 11692
+            },
+            {
+              "elapsed_seconds": 130.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3329060 kB",
+              "Threads": "5",
+              "cpu_ticks": 12690
+            },
+            {
+              "elapsed_seconds": 140.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3258084 kB",
+              "Threads": "5",
+              "cpu_ticks": 13688
+            },
+            {
+              "elapsed_seconds": 150.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3004824 kB",
+              "Threads": "5",
+              "cpu_ticks": 14685
+            },
+            {
+              "elapsed_seconds": 160.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "2940140 kB",
+              "Threads": "5",
+              "cpu_ticks": 15681
+            },
+            {
+              "elapsed_seconds": 170.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "2963968 kB",
+              "Threads": "5",
+              "cpu_ticks": 16676
+            },
+            {
+              "elapsed_seconds": 180.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3007796 kB",
+              "Threads": "5",
+              "cpu_ticks": 17673
+            },
+            {
+              "elapsed_seconds": 190.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3049580 kB",
+              "Threads": "5",
+              "cpu_ticks": 18671
+            },
+            {
+              "elapsed_seconds": 200.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "2979528 kB",
+              "Threads": "5",
+              "cpu_ticks": 19669
+            },
+            {
+              "elapsed_seconds": 210.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3055596 kB",
+              "Threads": "5",
+              "cpu_ticks": 20665
+            },
+            {
+              "elapsed_seconds": 220.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3114720 kB",
+              "Threads": "5",
+              "cpu_ticks": 21660
+            },
+            {
+              "elapsed_seconds": 230.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3170376 kB",
+              "Threads": "5",
+              "cpu_ticks": 22659
+            },
+            {
+              "elapsed_seconds": 240.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3199804 kB",
+              "Threads": "5",
+              "cpu_ticks": 23656
+            },
+            {
+              "elapsed_seconds": 250.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3246380 kB",
+              "Threads": "5",
+              "cpu_ticks": 24654
+            },
+            {
+              "elapsed_seconds": 260.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3274112 kB",
+              "Threads": "5",
+              "cpu_ticks": 25650
+            },
+            {
+              "elapsed_seconds": 270.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3322312 kB",
+              "Threads": "5",
+              "cpu_ticks": 26647
+            },
+            {
+              "elapsed_seconds": 280.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3356408 kB",
+              "Threads": "5",
+              "cpu_ticks": 27645
+            },
+            {
+              "elapsed_seconds": 290.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "3374196 kB",
+              "Threads": "5",
+              "cpu_ticks": 28644
+            },
+            {
+              "elapsed_seconds": 300.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "2643252 kB",
+              "Threads": "5",
+              "cpu_ticks": 29640
+            },
+            {
+              "elapsed_seconds": 310.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "2945780 kB",
+              "Threads": "5",
+              "cpu_ticks": 30632
+            },
+            {
+              "elapsed_seconds": 320.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "2929300 kB",
+              "Threads": "5",
+              "cpu_ticks": 31627
+            },
+            {
+              "elapsed_seconds": 330.05,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "2937060 kB",
+              "Threads": "5",
+              "cpu_ticks": 32617
+            },
+            {
+              "elapsed_seconds": 340.05,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "2780056 kB",
+              "Threads": "5",
+              "cpu_ticks": 33609
+            },
+            {
+              "elapsed_seconds": 350.05,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3504700 kB",
+              "VmRSS": "2789816 kB",
+              "Threads": "5",
+              "cpu_ticks": 34603
+            }
+          ],
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-DElab.async=false",
+            "-o",
+            "profiling/B85NumericalSequential.olean",
+            "profiling/B85NumericalSequential.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 354.98,
+          "max_rss_kib": 3504700,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85NumericalSequential.0.OMA.Border85Blocks.blockChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "'_private.profiling.B85NumericalSequential.0.OMA.Border85Blocks.residualChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "'_private.profiling.B85NumericalSequential.0.OMA.Border85Blocks.resInvChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+          ]
+        },
+        "logs": {
+          "stdout": {
+            "path": "seven-work/profiling/B85NumericalSequential.jsonl",
+            "bytes": 33045,
+            "sha256": "e8d3b32055aa82d65a2e16e18877ac78065e1e762da62ae030fee1757fd8a2f4",
+            "git_blob": "05f1838e6cd6b9238e5d751cd6726877b8d60e7c"
+          },
+          "stderr": {
+            "path": "seven-work/profiling/B85NumericalSequential.stderr.log",
+            "bytes": 775,
+            "sha256": "65005e6405e341bb64390e041a8dac58e223d096fe07195236bb72ce77686b92",
+            "git_blob": "27fbd587db9fc82cfe2e6e99965456c79be51058"
+          },
+          "stderr_text": "import took 8.05s\n.olean serialization took 1.33s\ncumulative profiling times:\n\t.olean serialization 1.33s\n\tattribute application 3.24ms\n\tblocked (unaccounted) 38.9ms\n\tcompilation (IR) 17.3ms\n\tcompilation (LCNF base) 177ms\n\tcompilation (LCNF impure) 60.3ms\n\tcompilation (LCNF mono) 92.4ms\n\tcongr simp thm 16.1ms\n\tdsimp 4.27ms\n\telaboration 1.76s\n\tfix level params 6.59ms\n\timport 8.05s\n\tinitialization 206ms\n\tinstantiate metavars 40.9ms\n\tinterpretation 1.46s\n\tlet-to-have transformation 22.2ms\n\tlinting 137ms\n\tmodule linting 0.00155ms\n\tnorm_num 1.52ms\n\toverlappingInstancesLinter 61.9ms\n\tparsing 118ms\n\tprocess pre-definitions 325ms\n\tring 18.2ms\n\tshare common exprs 40.8ms\n\tsimp 3.13s\n\ttactic execution 758ms\n\ttacticAnalysis 241ms\n\ttype checking 334s\n\ttypeclass inference 2.04s\n"
+        },
+        "json_diagnostic_record_count": 140,
+        "json_diagnostic_unparsable_line_count": 0,
+        "json_error_count": 0,
+        "json_warning_count": 0,
+        "axiom_reports": [
+          "'_private.profiling.B85NumericalSequential.0.OMA.Border85Blocks.blockChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+          "'_private.profiling.B85NumericalSequential.0.OMA.Border85Blocks.residualChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+          "'_private.profiling.B85NumericalSequential.0.OMA.Border85Blocks.resInvChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        ],
+        "reported_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axiom_allowlist_passed": true,
+        "observed_max_thread_count": 5,
+        "nonofficial_cli_option_used": true,
+        "independent_leanchecker_replay": "not_run",
+        "full_b85_theorem_verified": false,
+        "official_acceptance": false,
+        "cli_option_scope": "-DElab.async=false was used only for this local resource diagnostic. This is not an official checker run or a permitted submitted source option.",
+        "olean": {
+          "path": "seven-work/profiling/B85NumericalSequential.olean",
+          "bytes": 6864552,
+          "sha256": "2a9aa3ec5b085aa203401fe19111fd86c308468b7acb426cc1e1f76f50b0eeff",
+          "git_blob": "6b2856a47c32e287f0cf86a93a7e90490fbb213d"
+        },
+        "axiom_audit_status": "passed_for_reported_component_targets",
+        "diagnostics_complete": true
+      },
+      "B85NumericalBundled": {
+        "name": "B85NumericalBundled",
+        "observed_at_utc": "2026-12-08T07:20:04.609835+00:00",
+        "status": "passed_scoped_diagnostic",
+        "scope": "Diagnostic restructuring of the numerical prefix: 130 individual closed certificate declarations replaced by 3 aggregate proof bodies. Excludes later matching proofs and the final b85 theorem; not a submitted source.",
+        "submitted_source": false,
+        "source": {
+          "path": "seven-work/profiling/B85NumericalBundled.lean",
+          "bytes": 98117,
+          "sha256": "8114556a44fa47f37bd14bdcb439894de4499b6b766efde2974e7e369d7fec52",
+          "git_blob": "404470e5c46763c34921315dfcb24464dede8551"
+        },
+        "resource_record": {
+          "path": "seven-work/profiling/B85NumericalBundled.resources.json",
+          "bytes": 8229,
+          "sha256": "87457cc4dd881b8f7f38d9c14d1d720292d67bf9ad50448fca8f4956ac08d07d",
+          "git_blob": "a8aad9cf7b431faba67a399c54aa0d1b398c64bf"
+        },
+        "resources": {
+          "source": "profiling/B85NumericalBundled.lean",
+          "source_sha256": "8114556a44fa47f37bd14bdcb439894de4499b6b766efde2974e7e369d7fec52",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 480,
+          "started_utc": "2026-12-08T07:12:45.020937+00:00",
+          "status": "finished",
+          "samples": [
+            {
+              "elapsed_seconds": 10.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "2380672 kB",
+              "VmRSS": "2380128 kB",
+              "Threads": "9",
+              "cpu_ticks": 806
+            },
+            {
+              "elapsed_seconds": 20.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "2937644 kB",
+              "VmRSS": "2937480 kB",
+              "Threads": "12",
+              "cpu_ticks": 1808
+            },
+            {
+              "elapsed_seconds": 30.0,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3524112 kB",
+              "VmRSS": "3498184 kB",
+              "Threads": "12",
+              "cpu_ticks": 2807
+            },
+            {
+              "elapsed_seconds": 40.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3579236 kB",
+              "VmRSS": "3540068 kB",
+              "Threads": "12",
+              "cpu_ticks": 3805
+            },
+            {
+              "elapsed_seconds": 50.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3620232 kB",
+              "VmRSS": "3616316 kB",
+              "Threads": "12",
+              "cpu_ticks": 4803
+            },
+            {
+              "elapsed_seconds": 60.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3641956 kB",
+              "VmRSS": "3621716 kB",
+              "Threads": "12",
+              "cpu_ticks": 5801
+            },
+            {
+              "elapsed_seconds": 70.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3684836 kB",
+              "VmRSS": "3631444 kB",
+              "Threads": "12",
+              "cpu_ticks": 6799
+            },
+            {
+              "elapsed_seconds": 80.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3709540 kB",
+              "VmRSS": "3698388 kB",
+              "Threads": "12",
+              "cpu_ticks": 7796
+            },
+            {
+              "elapsed_seconds": 90.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3750552 kB",
+              "VmRSS": "3686380 kB",
+              "Threads": "12",
+              "cpu_ticks": 8793
+            },
+            {
+              "elapsed_seconds": 100.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3773152 kB",
+              "VmRSS": "3751712 kB",
+              "Threads": "12",
+              "cpu_ticks": 9791
+            },
+            {
+              "elapsed_seconds": 110.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3814048 kB",
+              "VmRSS": "3808800 kB",
+              "Threads": "12",
+              "cpu_ticks": 10789
+            },
+            {
+              "elapsed_seconds": 120.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3834592 kB",
+              "VmRSS": "3750208 kB",
+              "Threads": "12",
+              "cpu_ticks": 11787
+            },
+            {
+              "elapsed_seconds": 130.01,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3854472 kB",
+              "VmRSS": "3780596 kB",
+              "Threads": "12",
+              "cpu_ticks": 12784
+            },
+            {
+              "elapsed_seconds": 140.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3854472 kB",
+              "VmRSS": "3730036 kB",
+              "Threads": "12",
+              "cpu_ticks": 13782
+            },
+            {
+              "elapsed_seconds": 150.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3854472 kB",
+              "VmRSS": "3644328 kB",
+              "Threads": "12",
+              "cpu_ticks": 14780
+            },
+            {
+              "elapsed_seconds": 160.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3854472 kB",
+              "VmRSS": "3791836 kB",
+              "Threads": "12",
+              "cpu_ticks": 15778
+            },
+            {
+              "elapsed_seconds": 170.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3854472 kB",
+              "VmRSS": "3833244 kB",
+              "Threads": "12",
+              "cpu_ticks": 16776
+            },
+            {
+              "elapsed_seconds": 180.02,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3876988 kB",
+              "VmRSS": "3752868 kB",
+              "Threads": "12",
+              "cpu_ticks": 17775
+            },
+            {
+              "elapsed_seconds": 190.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3915772 kB",
+              "VmRSS": "3708112 kB",
+              "Threads": "12",
+              "cpu_ticks": 18771
+            },
+            {
+              "elapsed_seconds": 200.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3951344 kB",
+              "VmRSS": "3869636 kB",
+              "Threads": "12",
+              "cpu_ticks": 19767
+            },
+            {
+              "elapsed_seconds": 210.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "3990448 kB",
+              "VmRSS": "3936320 kB",
+              "Threads": "12",
+              "cpu_ticks": 20765
+            },
+            {
+              "elapsed_seconds": 220.03,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4031152 kB",
+              "VmRSS": "3980496 kB",
+              "Threads": "12",
+              "cpu_ticks": 21760
+            },
+            {
+              "elapsed_seconds": 230.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4070044 kB",
+              "VmRSS": "3932868 kB",
+              "Threads": "12",
+              "cpu_ticks": 22758
+            },
+            {
+              "elapsed_seconds": 240.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4108228 kB",
+              "VmRSS": "4087732 kB",
+              "Threads": "12",
+              "cpu_ticks": 23756
+            },
+            {
+              "elapsed_seconds": 250.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4145028 kB",
+              "VmRSS": "4133508 kB",
+              "Threads": "12",
+              "cpu_ticks": 24753
+            },
+            {
+              "elapsed_seconds": 260.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4184448 kB",
+              "VmRSS": "4184448 kB",
+              "Threads": "12",
+              "cpu_ticks": 25751
+            },
+            {
+              "elapsed_seconds": 270.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4263668 kB",
+              "VmRSS": "4260864 kB",
+              "Threads": "12",
+              "cpu_ticks": 26748
+            },
+            {
+              "elapsed_seconds": 280.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4302828 kB",
+              "VmRSS": "4299872 kB",
+              "Threads": "12",
+              "cpu_ticks": 27744
+            },
+            {
+              "elapsed_seconds": 290.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4302828 kB",
+              "VmRSS": "4150560 kB",
+              "Threads": "12",
+              "cpu_ticks": 28741
+            },
+            {
+              "elapsed_seconds": 300.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4302828 kB",
+              "VmRSS": "4161484 kB",
+              "Threads": "12",
+              "cpu_ticks": 29739
+            },
+            {
+              "elapsed_seconds": 310.04,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4302828 kB",
+              "VmRSS": "4146556 kB",
+              "Threads": "12",
+              "cpu_ticks": 30736
+            },
+            {
+              "elapsed_seconds": 320.05,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4302828 kB",
+              "VmRSS": "4148036 kB",
+              "Threads": "12",
+              "cpu_ticks": 31732
+            },
+            {
+              "elapsed_seconds": 330.05,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4302828 kB",
+              "VmRSS": "4149088 kB",
+              "Threads": "12",
+              "cpu_ticks": 32729
+            },
+            {
+              "elapsed_seconds": 340.05,
+              "Name": "lean",
+              "State": "S (sleeping)",
+              "VmHWM": "4302828 kB",
+              "VmRSS": "4101512 kB",
+              "Threads": "12",
+              "cpu_ticks": 33726
+            },
+            {
+              "elapsed_seconds": 350.05,
+              "Name": "lean",
+              "State": "Z (zombie)",
+              "Threads": "2",
+              "cpu_ticks": 34718
+            }
+          ],
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85NumericalBundled.olean",
+            "profiling/B85NumericalBundled.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 350.336,
+          "max_rss_kib": 4302828,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85NumericalBundled.0.OMA.Border85Blocks.blockChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "'_private.profiling.B85NumericalBundled.0.OMA.Border85Blocks.residualChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "'_private.profiling.B85NumericalBundled.0.OMA.Border85Blocks.resInvChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+          ]
+        },
+        "logs": {
+          "stdout": {
+            "path": "seven-work/profiling/B85NumericalBundled.jsonl",
+            "bytes": 6510,
+            "sha256": "27a8821941ab1317eb66f0fea156df82320a400858fbaccdacc59dbf642d9533",
+            "git_blob": "01e9bb64748abfd51a9233397a0bea275cb37945"
+          },
+          "stderr": {
+            "path": "seven-work/profiling/B85NumericalBundled.stderr.log",
+            "bytes": 773,
+            "sha256": "2e7c95486b01ac5fbd9ae21d50a80b20ce91f6aa31285bcc87425b6082347b5e",
+            "git_blob": "ceffb861e905105b18f915143ba911f772b3b966"
+          },
+          "stderr_text": "import took 6.44s\n.olean serialization took 840ms\ncumulative profiling times:\n\t.olean serialization 840ms\n\tattribute application 1.41ms\n\tblocked (unaccounted) 945s\n\tcompilation (IR) 16.4ms\n\tcompilation (LCNF base) 156ms\n\tcompilation (LCNF impure) 55.2ms\n\tcompilation (LCNF mono) 88.8ms\n\tcongr simp thm 16.5ms\n\tdsimp 4.17ms\n\telaboration 972ms\n\tfix level params 5.26ms\n\timport 6.44s\n\tinitialization 89ms\n\tinstantiate metavars 41.8ms\n\tinterpretation 885ms\n\tlet-to-have transformation 17.9ms\n\tlinting 91.8ms\n\tmodule linting 0.0163ms\n\tnorm_num 1.2ms\n\toverlappingInstancesLinter 26.9ms\n\tparsing 41.4ms\n\tprocess pre-definitions 81.5ms\n\tring 19.8ms\n\tshare common exprs 34.4ms\n\tsimp 2.92s\n\ttactic execution 666ms\n\ttacticAnalysis 141ms\n\ttype checking 334s\n\ttypeclass inference 1.76s\n"
+        },
+        "json_diagnostic_record_count": 12,
+        "json_diagnostic_unparsable_line_count": 0,
+        "json_error_count": 0,
+        "json_warning_count": 0,
+        "axiom_reports": [
+          "'_private.profiling.B85NumericalBundled.0.OMA.Border85Blocks.blockChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+          "'_private.profiling.B85NumericalBundled.0.OMA.Border85Blocks.residualChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+          "'_private.profiling.B85NumericalBundled.0.OMA.Border85Blocks.resInvChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        ],
+        "reported_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "axiom_allowlist_passed": true,
+        "observed_max_thread_count": 12,
+        "nonofficial_cli_option_used": false,
+        "independent_leanchecker_replay": "not_run",
+        "full_b85_theorem_verified": false,
+        "official_acceptance": false,
+        "axiom_audit_status": "passed_for_reported_component_targets",
+        "diagnostics_complete": true,
+        "olean": {
+          "path": "seven-work/profiling/B85NumericalBundled.olean",
+          "bytes": 6690912,
+          "sha256": "6433d7e3156a862bc637edb57b9d10df8a9e3f55618ec21f7b50565561ec937b",
+          "git_blob": "a9c81a29feacc48ee6487ccd4b41d02e8f0c7a7b"
+        }
+      }
+    },
+    "bundled_transformation": {
+      "record": {
+        "path": "seven-work/profiling/B85NumericalBundled.source.json",
+        "bytes": 788,
+        "sha256": "368be797963fed9163b4586b834f04bdbe7061c55e4380ee8716d0827f05dcbf",
+        "git_blob": "5807106eab54f9b221bb68d90f4491e238098b6c"
+      },
+      "content": {
+        "source": "profiling/B85NumericalBundled.lean",
+        "sha256": "8114556a44fa47f37bd14bdcb439894de4499b6b766efde2974e7e369d7fec52",
+        "bytes": 98117,
+        "original_source": "EightyFiveOptimized.lean",
+        "original_sha256": "c19b324bfcab8d3aeee6b307ea22144631a64327465755a9f2b38cf5fd6c6824",
+        "changes": "Remove 130 individual closed certificate declarations; replace the 3 corresponding aggregate theorem proof bodies with fin_cases and decide +kernel, preserving the complete aggregate propositions. Do not change any array, data definition, helper proof, kernel certificate tactic, or add a forbidden source option. resInvChecks j binder moved under forall to keep each decide goal closed; type is definitionally identical. Diagnostic has #print axioms, and is not a submitted source."
+      }
+    },
+    "full_body_result_remains": "timed_out_not_accepted",
+    "full_body_final_axiom_audit": "not_run",
+    "full_body_independent_kernel_replay": "not_run",
+    "official_wrapper_verification": "not_completed",
+    "official_eight_file_acceptance": "pending",
+    "bundled_static_audit": {
+      "status": "static_only",
+      "preserved_pre_certificate_prefix_bytes": 97251,
+      "pre_certificate_definitions_arrays_and_helpers_byte_identical": true,
+      "removed_individual_closed_certificate_declarations": 130,
+      "aggregate_names_preserved": [
+        "blockChecks",
+        "residualChecks",
+        "resInvChecks"
+      ],
+      "residual_inverse_j_kept_bound_under_forall": true,
+      "forbidden_Elab_async_source_option_added": false,
+      "independent_implementation_review": [
+        {
+          "record": {
+            "path": "runtime/lean4-v4.33.1/src/lean/Lean/Elab/Tactic/Decide.lean",
+            "bytes": 9135,
+            "sha256": "99e84ce67778157e77d7261aa25b64ed72da16e9d1f60031cf2aa26f5ea6ee68",
+            "git_blob": "929dd0a01dc12e7df21860ef791f6a2cf2a038c0"
+          },
+          "finding": "doKernel wraps mkAuxLemma with Elab.async false internally; source submission adds no such option."
+        },
+        {
+          "record": {
+            "path": "runtime/lean4-v4.33.1/src/lean/Lean/Elab/Tactic/BuiltinTactic.lean",
+            "bytes": 29437,
+            "sha256": "3f10287e43de9d2f2a240545b4cd2c1d947c6c242f31d61aa9a3b11b26e7b06a",
+            "git_blob": "9ac72035c41bb6175b7b6f262220e570d44586cd"
+          },
+          "finding": "evalAllGoals iterates through goals with a sequential for loop."
+        },
+        {
+          "record": {
+            "path": "runtime/lean4-v4.33.1/src/lean/Lean/Meta/Tactic/AuxLemma.lean",
+            "bytes": 3042,
+            "sha256": "a48e1a8c42503bf86f0edc9682ab95eb628f6f5608fcb3a3a80abb9b8e6c3c88",
+            "git_blob": "fc8a5bf2eb0b47579eb98ce755152d5fc70cc810"
+          },
+          "finding": "mkAuxLemma adds an ordinary theorem declaration and caches by type."
+        },
+        {
+          "record": {
+            "path": "runtime/lean4-v4.33.1/src/lean/Lean/Elab/MutualDef.lean",
+            "bytes": 77540,
+            "sha256": "73a278e79b6fa2a355c3076c40eec8f0cd607c8b68f21e1fa344b56d14e6c3b9",
+            "git_blob": "81f3d84a62a9cfc1ef4502eb8c2e6b69618d9b2f"
+          },
+          "finding": "Outer theorem bodies may still elaborate asynchronously."
+        }
+      ],
+      "scope_limit": "The restructuring preserves the intended propositions and kernel-certificate method by static review; runtime success and full-file memory bounds require separate evidence."
+    },
+    "all_recorded_resource_diagnostics_finished": true,
+    "bundled_runtime_result": "The separate 98,117-byte diagnostic passed with default elaboration settings and no Elab.async override. This restructuring is absent from the frozen submitted wrapper; later 102 actual-matching certificates and the final Border theorem have not been verified as one complete file.",
+    "diagnostic_agent_aggregate_record": {
+      "path": "seven-work/profiling/B85_PROFILING.json",
+      "bytes": 31988,
+      "sha256": "541566c7c9d25b9588a1366697c7e7f0cdf432a85e974cb8967e3eb747f9eb0f",
+      "git_blob": "a8d9fef91db7eefbb56a7ec8f3c531e06d519add"
+    },
+    "additional_heavy_diagnostic_runs_planned": false
+  },
+  "actions_in_this_metadata_update": {
+    "external_api_calls": 0,
+    "external_git_writes": 0,
+    "new_lean_processes": 0,
+    "changed_files": [
+      "VERIFICATION.json",
+      "PROVENANCE.json"
+    ]
+  },
+  "b85_profiling_aggregate_snapshot": {
+    "record": {
+      "path": "seven-work/profiling/B85_PROFILING.json",
+      "bytes": 31988,
+      "sha256": "541566c7c9d25b9588a1366697c7e7f0cdf432a85e974cb8967e3eb747f9eb0f",
+      "git_blob": "a8d9fef91db7eefbb56a7ec8f3c531e06d519add"
+    },
+    "content": {
+      "generated_utc": "2026-12-08T07:18:48.434941+00:00",
+      "scope": "Local diagnostics only. Submitted standalone body and official H4 wrapper unchanged. No official checker acceptance or full Border85 proof success is claimed.",
+      "frozen_files": {
+        "/workspace/scratch/6704817dcc7c/seven-work/EightyFiveOptimized.lean": "c19b324bfcab8d3aeee6b307ea22144631a64327465755a9f2b38cf5fd6c6824",
+        "/workspace/scratch/6704817dcc7c/seven-work/lint-check/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c"
+      },
+      "full_attempt": {
+        "source": "EightyFiveOptimized.lean",
+        "source_sha256": "c19b324bfcab8d3aeee6b307ea22144631a64327465755a9f2b38cf5fd6c6824",
+        "memory_limit_mb": 4500,
+        "threads": 1,
+        "wall_limit_seconds": 1800,
+        "started_utc": "2026-12-08T05:45:45.532996+00:00",
+        "status": "finished",
+        "exit": 124,
+        "elapsed_seconds": 1800.34,
+        "max_rss_kib": 2573112,
+        "verification_status": "timed_out_not_accepted",
+        "olean_exists": false,
+        "compiler_diagnostic_json_bytes": 0,
+        "stderr_bytes": 18,
+        "final_axiom_audit": "not_run",
+        "independent_kernel_replay": "not_run",
+        "command": [
+          "/home/agent/.elan/bin/lean",
+          "-j1",
+          "-M4500",
+          "--json",
+          "--profile",
+          "-o",
+          "EightyFiveOptimized.olean",
+          "EightyFiveOptimized.lean"
+        ],
+        "finished_utc": "2026-12-08T06:15:45.872996+00:00"
+      },
+      "runs": [
+        {
+          "source": "profiling/B85Block0.lean",
+          "source_sha256": "6dc7e60e9bc8b49416a4dc6424aec90bc4f6c64cd54ce385db21d52859d0bd77",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 600,
+          "started_utc": "2026-12-08T06:50:28.490856+00:00",
+          "status": "finished",
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85Block0.olean",
+            "profiling/B85Block0.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 15.377,
+          "max_rss_kib": 3334440,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85Block0.0.OMA.Border85Blocks.blockCheck0' depends on axioms: [propext]"
+          ],
+          "maximum_sampled_threads": 6,
+          "resource_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85Block0.resources.json",
+          "compiler_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85Block0.jsonl",
+          "profile_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85Block0.stderr.log",
+          "sample_count": 1
+        },
+        {
+          "source": "profiling/B85Block33.lean",
+          "source_sha256": "7e7e136bf18872983f79689a95f35d2b8de43bfc449e9bf77f100c7f93f8ba4d",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 600,
+          "started_utc": "2026-12-08T06:52:09.429174+00:00",
+          "status": "finished",
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85Block33.olean",
+            "profiling/B85Block33.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 11.474,
+          "max_rss_kib": 4164168,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85Block33.0.OMA.Border85Blocks.blockCheck33' depends on axioms: [propext]"
+          ],
+          "maximum_sampled_threads": 6,
+          "resource_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85Block33.resources.json",
+          "compiler_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85Block33.jsonl",
+          "profile_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85Block33.stderr.log",
+          "sample_count": 1
+        },
+        {
+          "source": "profiling/B85NewMatch0.lean",
+          "source_sha256": "441946dd0d331f6e93262a666e772d46a73304e4bc988a74631fd0fa88e394ff",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 300,
+          "started_utc": "2026-12-08T06:55:39.310366+00:00",
+          "status": "finished",
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85NewMatch0.olean",
+            "profiling/B85NewMatch0.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 9.751,
+          "max_rss_kib": 2969460,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85NewMatch0.0.OMA.Border85Blocks.newMatch0' depends on axioms: [propext, Quot.sound]"
+          ],
+          "maximum_sampled_threads": 0,
+          "resource_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NewMatch0.resources.json",
+          "compiler_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NewMatch0.jsonl",
+          "profile_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NewMatch0.stderr.log",
+          "sample_count": 0
+        },
+        {
+          "source": "profiling/B85PrefixBlock0.lean",
+          "source_sha256": "91118caf8039fcbd6dd62f152ab942d4f9841995d6106fec004f7d6cd4acd539",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 180,
+          "started_utc": "2026-12-08T06:56:34.011188+00:00",
+          "status": "finished",
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85PrefixBlock0.olean",
+            "profiling/B85PrefixBlock0.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 22.071,
+          "max_rss_kib": 3496084,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85PrefixBlock0.0.OMA.Border85Blocks.blockCheck0' depends on axioms: [propext]"
+          ],
+          "maximum_sampled_threads": 10,
+          "resource_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85PrefixBlock0.resources.json",
+          "compiler_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85PrefixBlock0.jsonl",
+          "profile_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85PrefixBlock0.stderr.log",
+          "sample_count": 2
+        },
+        {
+          "source": "profiling/B85NumericalPrefix.lean",
+          "source_sha256": "1b8c188dfda139e092360ee9dc36938e61205f655625a845f1cf245a1f530b15",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 480,
+          "started_utc": "2026-12-08T07:00:35.878321+00:00",
+          "status": "finished",
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85NumericalPrefix.olean",
+            "profiling/B85NumericalPrefix.lean"
+          ],
+          "exit": -6,
+          "elapsed_seconds": 99.919,
+          "max_rss_kib": 4609656,
+          "olean_exists": false,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [],
+          "maximum_sampled_threads": 139,
+          "resource_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NumericalPrefix.resources.json",
+          "compiler_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NumericalPrefix.jsonl",
+          "profile_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NumericalPrefix.stderr.log",
+          "sample_count": 9
+        },
+        {
+          "source": "profiling/B85NumericalSequential.lean",
+          "source_sha256": "1b8c188dfda139e092360ee9dc36938e61205f655625a845f1cf245a1f530b15",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 480,
+          "started_utc": "2026-12-08T07:05:54.142650+00:00",
+          "status": "finished",
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-DElab.async=false",
+            "-o",
+            "profiling/B85NumericalSequential.olean",
+            "profiling/B85NumericalSequential.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 354.98,
+          "max_rss_kib": 3504700,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85NumericalSequential.0.OMA.Border85Blocks.blockChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "'_private.profiling.B85NumericalSequential.0.OMA.Border85Blocks.residualChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "'_private.profiling.B85NumericalSequential.0.OMA.Border85Blocks.resInvChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+          ],
+          "maximum_sampled_threads": 5,
+          "resource_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NumericalSequential.resources.json",
+          "compiler_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NumericalSequential.jsonl",
+          "profile_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NumericalSequential.stderr.log",
+          "sample_count": 35
+        },
+        {
+          "source": "profiling/B85NumericalBundled.lean",
+          "source_sha256": "8114556a44fa47f37bd14bdcb439894de4499b6b766efde2974e7e369d7fec52",
+          "memory_limit_mb": 4500,
+          "threads": 1,
+          "wall_limit_seconds": 480,
+          "started_utc": "2026-12-08T07:12:45.020937+00:00",
+          "status": "finished",
+          "command": [
+            "/home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+            "-j1",
+            "-M4500",
+            "--json",
+            "--profile",
+            "-o",
+            "profiling/B85NumericalBundled.olean",
+            "profiling/B85NumericalBundled.lean"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 350.336,
+          "max_rss_kib": 4302828,
+          "olean_exists": true,
+          "errors": [],
+          "warnings": [],
+          "axiom_reports": [
+            "'_private.profiling.B85NumericalBundled.0.OMA.Border85Blocks.blockChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "'_private.profiling.B85NumericalBundled.0.OMA.Border85Blocks.residualChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+            "'_private.profiling.B85NumericalBundled.0.OMA.Border85Blocks.resInvChecks' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+          ],
+          "maximum_sampled_threads": 12,
+          "resource_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NumericalBundled.resources.json",
+          "compiler_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NumericalBundled.jsonl",
+          "profile_log": "/workspace/scratch/6704817dcc7c/seven-work/profiling/B85NumericalBundled.stderr.log",
+          "sample_count": 35
+        }
+      ],
+      "synchronous_prefix_timings": {
+        "note": "Source --profile only emits individual timings over its reporting threshold. Totals sum reported type-checking timings and may omit subthreshold declarations.",
+        "summary": {
+          "other": {
+            "count": 4,
+            "sum_seconds": 8.99,
+            "min_seconds": 2.07,
+            "max_seconds": 2.65,
+            "slowest": "col_left"
+          },
+          "blockCheck": {
+            "count": 34,
+            "sum_seconds": 258.11,
+            "min_seconds": 5.28,
+            "max_seconds": 12.5,
+            "slowest": "blockCheck33"
+          },
+          "residualCheck": {
+            "count": 34,
+            "sum_seconds": 25.006,
+            "min_seconds": 0.646,
+            "max_seconds": 0.915,
+            "slowest": "residualCheck5"
+          },
+          "resInvCheck": {
+            "count": 62,
+            "sum_seconds": 41.599,
+            "min_seconds": 0.578,
+            "max_seconds": 0.952,
+            "slowest": "resInvCheck21"
+          }
+        },
+        "timings": [
+          {
+            "name": "row_left",
+            "family": "other",
+            "line": 166,
+            "kernel_seconds": 2.12
+          },
+          {
+            "name": "row_right",
+            "family": "other",
+            "line": 169,
+            "kernel_seconds": 2.07
+          },
+          {
+            "name": "col_left",
+            "family": "other",
+            "line": 172,
+            "kernel_seconds": 2.65
+          },
+          {
+            "name": "col_right",
+            "family": "other",
+            "line": 176,
+            "kernel_seconds": 2.15
+          },
+          {
+            "name": "blockCheck0",
+            "family": "blockCheck",
+            "line": 2831,
+            "kernel_seconds": 5.28
+          },
+          {
+            "name": "residualCheck0",
+            "family": "residualCheck",
+            "line": 2838,
+            "kernel_seconds": 0.715
+          },
+          {
+            "name": "blockCheck1",
+            "family": "blockCheck",
+            "line": 2845,
+            "kernel_seconds": 6.02
+          },
+          {
+            "name": "residualCheck1",
+            "family": "residualCheck",
+            "line": 2852,
+            "kernel_seconds": 0.659
+          },
+          {
+            "name": "blockCheck2",
+            "family": "blockCheck",
+            "line": 2859,
+            "kernel_seconds": 6.4
+          },
+          {
+            "name": "residualCheck2",
+            "family": "residualCheck",
+            "line": 2866,
+            "kernel_seconds": 0.681
+          },
+          {
+            "name": "blockCheck3",
+            "family": "blockCheck",
+            "line": 2873,
+            "kernel_seconds": 6.17
+          },
+          {
+            "name": "residualCheck3",
+            "family": "residualCheck",
+            "line": 2880,
+            "kernel_seconds": 0.679
+          },
+          {
+            "name": "blockCheck4",
+            "family": "blockCheck",
+            "line": 2887,
+            "kernel_seconds": 6.28
+          },
+          {
+            "name": "residualCheck4",
+            "family": "residualCheck",
+            "line": 2894,
+            "kernel_seconds": 0.729
+          },
+          {
+            "name": "blockCheck5",
+            "family": "blockCheck",
+            "line": 2901,
+            "kernel_seconds": 5.89
+          },
+          {
+            "name": "residualCheck5",
+            "family": "residualCheck",
+            "line": 2908,
+            "kernel_seconds": 0.915
+          },
+          {
+            "name": "blockCheck6",
+            "family": "blockCheck",
+            "line": 2915,
+            "kernel_seconds": 6.76
+          },
+          {
+            "name": "residualCheck6",
+            "family": "residualCheck",
+            "line": 2922,
+            "kernel_seconds": 0.722
+          },
+          {
+            "name": "blockCheck7",
+            "family": "blockCheck",
+            "line": 2929,
+            "kernel_seconds": 6.93
+          },
+          {
+            "name": "residualCheck7",
+            "family": "residualCheck",
+            "line": 2936,
+            "kernel_seconds": 0.776
+          },
+          {
+            "name": "blockCheck8",
+            "family": "blockCheck",
+            "line": 2943,
+            "kernel_seconds": 6.82
+          },
+          {
+            "name": "residualCheck8",
+            "family": "residualCheck",
+            "line": 2950,
+            "kernel_seconds": 0.748
+          },
+          {
+            "name": "blockCheck9",
+            "family": "blockCheck",
+            "line": 2957,
+            "kernel_seconds": 7.23
+          },
+          {
+            "name": "residualCheck9",
+            "family": "residualCheck",
+            "line": 2964,
+            "kernel_seconds": 0.726
+          },
+          {
+            "name": "blockCheck10",
+            "family": "blockCheck",
+            "line": 2971,
+            "kernel_seconds": 7.33
+          },
+          {
+            "name": "residualCheck10",
+            "family": "residualCheck",
+            "line": 2978,
+            "kernel_seconds": 0.681
+          },
+          {
+            "name": "blockCheck11",
+            "family": "blockCheck",
+            "line": 2985,
+            "kernel_seconds": 7.07
+          },
+          {
+            "name": "residualCheck11",
+            "family": "residualCheck",
+            "line": 2992,
+            "kernel_seconds": 0.769
+          },
+          {
+            "name": "blockCheck12",
+            "family": "blockCheck",
+            "line": 2999,
+            "kernel_seconds": 6.8
+          },
+          {
+            "name": "residualCheck12",
+            "family": "residualCheck",
+            "line": 3006,
+            "kernel_seconds": 0.681
+          },
+          {
+            "name": "blockCheck13",
+            "family": "blockCheck",
+            "line": 3013,
+            "kernel_seconds": 6.94
+          },
+          {
+            "name": "residualCheck13",
+            "family": "residualCheck",
+            "line": 3020,
+            "kernel_seconds": 0.685
+          },
+          {
+            "name": "blockCheck14",
+            "family": "blockCheck",
+            "line": 3027,
+            "kernel_seconds": 7.6
+          },
+          {
+            "name": "residualCheck14",
+            "family": "residualCheck",
+            "line": 3034,
+            "kernel_seconds": 0.75
+          },
+          {
+            "name": "blockCheck15",
+            "family": "blockCheck",
+            "line": 3041,
+            "kernel_seconds": 7.61
+          },
+          {
+            "name": "residualCheck15",
+            "family": "residualCheck",
+            "line": 3048,
+            "kernel_seconds": 0.714
+          },
+          {
+            "name": "blockCheck16",
+            "family": "blockCheck",
+            "line": 3055,
+            "kernel_seconds": 7.51
+          },
+          {
+            "name": "residualCheck16",
+            "family": "residualCheck",
+            "line": 3062,
+            "kernel_seconds": 0.695
+          },
+          {
+            "name": "blockCheck17",
+            "family": "blockCheck",
+            "line": 3069,
+            "kernel_seconds": 6.38
+          },
+          {
+            "name": "residualCheck17",
+            "family": "residualCheck",
+            "line": 3076,
+            "kernel_seconds": 0.69
+          },
+          {
+            "name": "blockCheck18",
+            "family": "blockCheck",
+            "line": 3083,
+            "kernel_seconds": 6.72
+          },
+          {
+            "name": "residualCheck18",
+            "family": "residualCheck",
+            "line": 3090,
+            "kernel_seconds": 0.709
+          },
+          {
+            "name": "blockCheck19",
+            "family": "blockCheck",
+            "line": 3097,
+            "kernel_seconds": 7.25
+          },
+          {
+            "name": "residualCheck19",
+            "family": "residualCheck",
+            "line": 3104,
+            "kernel_seconds": 0.715
+          },
+          {
+            "name": "blockCheck20",
+            "family": "blockCheck",
+            "line": 3111,
+            "kernel_seconds": 7.01
+          },
+          {
+            "name": "residualCheck20",
+            "family": "residualCheck",
+            "line": 3118,
+            "kernel_seconds": 0.646
+          },
+          {
+            "name": "blockCheck21",
+            "family": "blockCheck",
+            "line": 3125,
+            "kernel_seconds": 7.12
+          },
+          {
+            "name": "residualCheck21",
+            "family": "residualCheck",
+            "line": 3132,
+            "kernel_seconds": 0.802
+          },
+          {
+            "name": "blockCheck22",
+            "family": "blockCheck",
+            "line": 3139,
+            "kernel_seconds": 7.46
+          },
+          {
+            "name": "residualCheck22",
+            "family": "residualCheck",
+            "line": 3146,
+            "kernel_seconds": 0.744
+          },
+          {
+            "name": "blockCheck23",
+            "family": "blockCheck",
+            "line": 3153,
+            "kernel_seconds": 7.85
+          },
+          {
+            "name": "residualCheck23",
+            "family": "residualCheck",
+            "line": 3160,
+            "kernel_seconds": 0.721
+          },
+          {
+            "name": "blockCheck24",
+            "family": "blockCheck",
+            "line": 3167,
+            "kernel_seconds": 8.09
+          },
+          {
+            "name": "residualCheck24",
+            "family": "residualCheck",
+            "line": 3174,
+            "kernel_seconds": 0.75
+          },
+          {
+            "name": "blockCheck25",
+            "family": "blockCheck",
+            "line": 3181,
+            "kernel_seconds": 8.2
+          },
+          {
+            "name": "residualCheck25",
+            "family": "residualCheck",
+            "line": 3188,
+            "kernel_seconds": 0.739
+          },
+          {
+            "name": "blockCheck26",
+            "family": "blockCheck",
+            "line": 3195,
+            "kernel_seconds": 8.31
+          },
+          {
+            "name": "residualCheck26",
+            "family": "residualCheck",
+            "line": 3202,
+            "kernel_seconds": 0.703
+          },
+          {
+            "name": "blockCheck27",
+            "family": "blockCheck",
+            "line": 3209,
+            "kernel_seconds": 9.08
+          },
+          {
+            "name": "residualCheck27",
+            "family": "residualCheck",
+            "line": 3216,
+            "kernel_seconds": 0.715
+          },
+          {
+            "name": "blockCheck28",
+            "family": "blockCheck",
+            "line": 3223,
+            "kernel_seconds": 9.09
+          },
+          {
+            "name": "residualCheck28",
+            "family": "residualCheck",
+            "line": 3230,
+            "kernel_seconds": 0.759
+          },
+          {
+            "name": "blockCheck29",
+            "family": "blockCheck",
+            "line": 3237,
+            "kernel_seconds": 9.34
+          },
+          {
+            "name": "residualCheck29",
+            "family": "residualCheck",
+            "line": 3244,
+            "kernel_seconds": 0.763
+          },
+          {
+            "name": "blockCheck30",
+            "family": "blockCheck",
+            "line": 3251,
+            "kernel_seconds": 9.25
+          },
+          {
+            "name": "residualCheck30",
+            "family": "residualCheck",
+            "line": 3258,
+            "kernel_seconds": 0.781
+          },
+          {
+            "name": "blockCheck31",
+            "family": "blockCheck",
+            "line": 3265,
+            "kernel_seconds": 9.62
+          },
+          {
+            "name": "residualCheck31",
+            "family": "residualCheck",
+            "line": 3272,
+            "kernel_seconds": 0.781
+          },
+          {
+            "name": "blockCheck32",
+            "family": "blockCheck",
+            "line": 3279,
+            "kernel_seconds": 10.2
+          },
+          {
+            "name": "residualCheck32",
+            "family": "residualCheck",
+            "line": 3286,
+            "kernel_seconds": 0.808
+          },
+          {
+            "name": "blockCheck33",
+            "family": "blockCheck",
+            "line": 3293,
+            "kernel_seconds": 12.5
+          },
+          {
+            "name": "residualCheck33",
+            "family": "residualCheck",
+            "line": 3300,
+            "kernel_seconds": 0.855
+          },
+          {
+            "name": "resInvCheck0",
+            "family": "resInvCheck",
+            "line": 3384,
+            "kernel_seconds": 0.692
+          },
+          {
+            "name": "resInvCheck1",
+            "family": "resInvCheck",
+            "line": 3392,
+            "kernel_seconds": 0.705
+          },
+          {
+            "name": "resInvCheck2",
+            "family": "resInvCheck",
+            "line": 3400,
+            "kernel_seconds": 0.629
+          },
+          {
+            "name": "resInvCheck3",
+            "family": "resInvCheck",
+            "line": 3408,
+            "kernel_seconds": 0.593
+          },
+          {
+            "name": "resInvCheck4",
+            "family": "resInvCheck",
+            "line": 3416,
+            "kernel_seconds": 0.704
+          },
+          {
+            "name": "resInvCheck5",
+            "family": "resInvCheck",
+            "line": 3424,
+            "kernel_seconds": 0.616
+          },
+          {
+            "name": "resInvCheck6",
+            "family": "resInvCheck",
+            "line": 3432,
+            "kernel_seconds": 0.603
+          },
+          {
+            "name": "resInvCheck7",
+            "family": "resInvCheck",
+            "line": 3440,
+            "kernel_seconds": 0.578
+          },
+          {
+            "name": "resInvCheck8",
+            "family": "resInvCheck",
+            "line": 3448,
+            "kernel_seconds": 0.803
+          },
+          {
+            "name": "resInvCheck9",
+            "family": "resInvCheck",
+            "line": 3456,
+            "kernel_seconds": 0.593
+          },
+          {
+            "name": "resInvCheck10",
+            "family": "resInvCheck",
+            "line": 3464,
+            "kernel_seconds": 0.581
+          },
+          {
+            "name": "resInvCheck11",
+            "family": "resInvCheck",
+            "line": 3472,
+            "kernel_seconds": 0.646
+          },
+          {
+            "name": "resInvCheck12",
+            "family": "resInvCheck",
+            "line": 3480,
+            "kernel_seconds": 0.586
+          },
+          {
+            "name": "resInvCheck13",
+            "family": "resInvCheck",
+            "line": 3488,
+            "kernel_seconds": 0.715
+          },
+          {
+            "name": "resInvCheck14",
+            "family": "resInvCheck",
+            "line": 3496,
+            "kernel_seconds": 0.671
+          },
+          {
+            "name": "resInvCheck15",
+            "family": "resInvCheck",
+            "line": 3504,
+            "kernel_seconds": 0.599
+          },
+          {
+            "name": "resInvCheck16",
+            "family": "resInvCheck",
+            "line": 3512,
+            "kernel_seconds": 0.582
+          },
+          {
+            "name": "resInvCheck17",
+            "family": "resInvCheck",
+            "line": 3520,
+            "kernel_seconds": 0.667
+          },
+          {
+            "name": "resInvCheck18",
+            "family": "resInvCheck",
+            "line": 3528,
+            "kernel_seconds": 0.606
+          },
+          {
+            "name": "resInvCheck19",
+            "family": "resInvCheck",
+            "line": 3536,
+            "kernel_seconds": 0.623
+          },
+          {
+            "name": "resInvCheck20",
+            "family": "resInvCheck",
+            "line": 3544,
+            "kernel_seconds": 0.748
+          },
+          {
+            "name": "resInvCheck21",
+            "family": "resInvCheck",
+            "line": 3552,
+            "kernel_seconds": 0.952
+          },
+          {
+            "name": "resInvCheck22",
+            "family": "resInvCheck",
+            "line": 3560,
+            "kernel_seconds": 0.758
+          },
+          {
+            "name": "resInvCheck23",
+            "family": "resInvCheck",
+            "line": 3568,
+            "kernel_seconds": 0.635
+          },
+          {
+            "name": "resInvCheck24",
+            "family": "resInvCheck",
+            "line": 3576,
+            "kernel_seconds": 0.613
+          },
+          {
+            "name": "resInvCheck25",
+            "family": "resInvCheck",
+            "line": 3584,
+            "kernel_seconds": 0.643
+          },
+          {
+            "name": "resInvCheck26",
+            "family": "resInvCheck",
+            "line": 3592,
+            "kernel_seconds": 0.67
+          },
+          {
+            "name": "resInvCheck27",
+            "family": "resInvCheck",
+            "line": 3600,
+            "kernel_seconds": 0.839
+          },
+          {
+            "name": "resInvCheck28",
+            "family": "resInvCheck",
+            "line": 3608,
+            "kernel_seconds": 0.652
+          },
+          {
+            "name": "resInvCheck29",
+            "family": "resInvCheck",
+            "line": 3616,
+            "kernel_seconds": 0.598
+          },
+          {
+            "name": "resInvCheck30",
+            "family": "resInvCheck",
+            "line": 3624,
+            "kernel_seconds": 0.728
+          },
+          {
+            "name": "resInvCheck31",
+            "family": "resInvCheck",
+            "line": 3632,
+            "kernel_seconds": 0.667
+          },
+          {
+            "name": "resInvCheck32",
+            "family": "resInvCheck",
+            "line": 3640,
+            "kernel_seconds": 0.681
+          },
+          {
+            "name": "resInvCheck33",
+            "family": "resInvCheck",
+            "line": 3648,
+            "kernel_seconds": 0.631
+          },
+          {
+            "name": "resInvCheck34",
+            "family": "resInvCheck",
+            "line": 3656,
+            "kernel_seconds": 0.629
+          },
+          {
+            "name": "resInvCheck35",
+            "family": "resInvCheck",
+            "line": 3664,
+            "kernel_seconds": 0.902
+          },
+          {
+            "name": "resInvCheck36",
+            "family": "resInvCheck",
+            "line": 3672,
+            "kernel_seconds": 0.658
+          },
+          {
+            "name": "resInvCheck37",
+            "family": "resInvCheck",
+            "line": 3680,
+            "kernel_seconds": 0.68
+          },
+          {
+            "name": "resInvCheck38",
+            "family": "resInvCheck",
+            "line": 3688,
+            "kernel_seconds": 0.895
+          },
+          {
+            "name": "resInvCheck39",
+            "family": "resInvCheck",
+            "line": 3696,
+            "kernel_seconds": 0.637
+          },
+          {
+            "name": "resInvCheck40",
+            "family": "resInvCheck",
+            "line": 3704,
+            "kernel_seconds": 0.656
+          },
+          {
+            "name": "resInvCheck41",
+            "family": "resInvCheck",
+            "line": 3712,
+            "kernel_seconds": 0.664
+          },
+          {
+            "name": "resInvCheck42",
+            "family": "resInvCheck",
+            "line": 3720,
+            "kernel_seconds": 0.679
+          },
+          {
+            "name": "resInvCheck43",
+            "family": "resInvCheck",
+            "line": 3728,
+            "kernel_seconds": 0.618
+          },
+          {
+            "name": "resInvCheck44",
+            "family": "resInvCheck",
+            "line": 3736,
+            "kernel_seconds": 0.633
+          },
+          {
+            "name": "resInvCheck45",
+            "family": "resInvCheck",
+            "line": 3744,
+            "kernel_seconds": 0.672
+          },
+          {
+            "name": "resInvCheck46",
+            "family": "resInvCheck",
+            "line": 3752,
+            "kernel_seconds": 0.668
+          },
+          {
+            "name": "resInvCheck47",
+            "family": "resInvCheck",
+            "line": 3760,
+            "kernel_seconds": 0.705
+          },
+          {
+            "name": "resInvCheck48",
+            "family": "resInvCheck",
+            "line": 3768,
+            "kernel_seconds": 0.658
+          },
+          {
+            "name": "resInvCheck49",
+            "family": "resInvCheck",
+            "line": 3776,
+            "kernel_seconds": 0.618
+          },
+          {
+            "name": "resInvCheck50",
+            "family": "resInvCheck",
+            "line": 3784,
+            "kernel_seconds": 0.626
+          },
+          {
+            "name": "resInvCheck51",
+            "family": "resInvCheck",
+            "line": 3792,
+            "kernel_seconds": 0.65
+          },
+          {
+            "name": "resInvCheck52",
+            "family": "resInvCheck",
+            "line": 3800,
+            "kernel_seconds": 0.612
+          },
+          {
+            "name": "resInvCheck53",
+            "family": "resInvCheck",
+            "line": 3808,
+            "kernel_seconds": 0.624
+          },
+          {
+            "name": "resInvCheck54",
+            "family": "resInvCheck",
+            "line": 3816,
+            "kernel_seconds": 0.648
+          },
+          {
+            "name": "resInvCheck55",
+            "family": "resInvCheck",
+            "line": 3824,
+            "kernel_seconds": 0.673
+          },
+          {
+            "name": "resInvCheck56",
+            "family": "resInvCheck",
+            "line": 3832,
+            "kernel_seconds": 0.682
+          },
+          {
+            "name": "resInvCheck57",
+            "family": "resInvCheck",
+            "line": 3840,
+            "kernel_seconds": 0.823
+          },
+          {
+            "name": "resInvCheck58",
+            "family": "resInvCheck",
+            "line": 3848,
+            "kernel_seconds": 0.662
+          },
+          {
+            "name": "resInvCheck59",
+            "family": "resInvCheck",
+            "line": 3856,
+            "kernel_seconds": 0.711
+          },
+          {
+            "name": "resInvCheck60",
+            "family": "resInvCheck",
+            "line": 3864,
+            "kernel_seconds": 0.658
+          },
+          {
+            "name": "resInvCheck61",
+            "family": "resInvCheck",
+            "line": 3872,
+            "kernel_seconds": 0.651
+          }
+        ]
+      },
+      "bundled_transformation": {
+        "source": "profiling/B85NumericalBundled.lean",
+        "sha256": "8114556a44fa47f37bd14bdcb439894de4499b6b766efde2974e7e369d7fec52",
+        "bytes": 98117,
+        "original_source": "EightyFiveOptimized.lean",
+        "original_sha256": "c19b324bfcab8d3aeee6b307ea22144631a64327465755a9f2b38cf5fd6c6824",
+        "changes": "Remove 130 individual closed certificate declarations; replace the 3 corresponding aggregate theorem proof bodies with fin_cases and decide +kernel, preserving the complete aggregate propositions. Do not change any array, data definition, helper proof, kernel certificate tactic, or add a forbidden source option. resInvChecks j binder moved under forall to keep each decide goal closed; type is definitionally identical. Diagnostic has #print axioms, and is not a submitted source."
+      },
+      "static_review": {
+        "reviewer": "formalization_audit",
+        "kernel_aux_generation": "Lean/Elab/Tactic/Decide.lean:116 explicitly uses withOptions (Elab.async.set · false) around mkAuxLemma for decide +kernel.",
+        "case_sequence": "Lean/Elab/Tactic/BuiltinTactic.lean:220 iterates all_goals with a for loop.",
+        "axiom_preservation": "Lean/Meta/Tactic/AuxLemma.lean:43 creates regular thmDecl via addDecl and caches by type; does not introduce a native computation axiom.",
+        "remaining_concurrency": "Separate outer theorems may still elaborate asynchronously (Lean/Elab/MutualDef.lean:1237/1313). Bundling does not guarantee exactly three OS threads or strict serial execution.",
+        "remaining_full_source_work": "The unchanged submitted source has 102 additional independent actual-match theorems. They were not bundled in this diagnostic; the final actual-matrix-to-Border assembly remains unverified as a whole."
+      }
+    },
+    "scope": "Seven diagnostic runs plus the earlier full-body timeout. None is an accepted official-wrapper or new-eight-file verdict."
+  },
+  "continuation_delivery_readback": {
+    "observed_at_utc": "2026-12-08T07:21:49Z",
+    "root_pr": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
+      "number": 169348,
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-12-08T07:11:06Z",
+      "merge_commit_sha": "b9b49a39aca29b69856b326d8e727f00147a13fb",
+      "head_sha": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+      "changed_files": 1,
+      "observed_at_utc": "2026-12-08 07:16:30 UTC"
+    },
+    "new_prs": [],
+    "fork_ref": {
+      "ref": "refs/heads/submission/friedland-eight-candidates-20261208",
+      "node_id": "REF_kwDOV-1AZdoAOXJlZnMvaGVhZHMvc3VibWlzc2lvbi9mcmllZGxhbmQtZWlnaHQtY2FuZGlkYXRlcy0yMDI2MTIwOA",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/refs/heads/submission/friedland-eight-candidates-20261208",
+      "object": {
+        "sha": "41b24dc4943529ca5e2c8ae64f506d6135659b61",
+        "type": "commit",
+        "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/commits/41b24dc4943529ca5e2c8ae64f506d6135659b61"
+      }
+    },
+    "attempts": [
+      {
+        "action": "Native Git push of eight-file branch",
+        "result": "succeeded",
+        "exit_code": 0,
+        "elapsed_seconds": 33.251,
+        "force": false,
+        "head": "41b24dc4943529ca5e2c8ae64f506d6135659b61"
+      },
+      {
+        "action": "Authenticated CLI REST pull-request creation",
+        "result": "unexpected end of JSON input; no PR found on exact-head readback"
+      },
+      {
+        "action": "GitHub connector pull-request creation",
+        "result": "HTTP 403 Resource not accessible by integration"
+      },
+      {
+        "action": "Authenticated GraphQL createPullRequest with qualified head and explicit head repository",
+        "result": "HTTP 502; no PR found on subsequent exact-head readback"
+      },
+      {
+        "action": "Authenticated GraphQL createPullRequest with unqualified head and explicit head repository",
+        "result": "GitHub internal GraphQL error at 2026-12-08T07:17:56Z; no PR found on subsequent readback"
+      },
+      {
+        "action": "GitHub browser compare / PR creation page",
+        "result": "HTTP 500 Server Error; one reload retained the same error",
+        "url": "https://github.com/lefttosolve2/open-math-agents/compare/main...miracleyacchi-lab:submission/friedland-eight-candidates-20261208?expand=1"
+      },
+      {
+        "action": "Standard gh pr create with exact head and prepared body file",
+        "result": {
+          "exit_code": 1,
+          "elapsed_seconds": 21.072,
+          "stdout": "",
+          "stderr": "pull request create failed: GraphQL: Something went wrong while executing your query on 2026-12-08T07:21:24Z. Please include `CD0A:1C4723:33DD29:93C402:6B17AFEB` when reporting this issue.\n"
+        }
+      },
+      {
+        "action": "Final GitHub exact-head PR lookup and fork-ref readback",
+        "observed_at_utc": "2026-12-08T07:21:49Z",
+        "matching_pr_count": 0,
+        "fork_head": "41b24dc4943529ca5e2c8ae64f506d6135659b61"
+      }
+    ]
+  },
+  "independent_cli_pr_readback": {
+    "recorded_at_utc": "2026-12-08 07:29:21 UTC",
+    "source": "Authenticated GitHub CLI GraphQL",
+    "query_scope": "repository.pullRequests(headRefName:submission/friedland-eight-candidates-20261208,states:[OPEN,CLOSED,MERGED])",
+    "repository": "lefttosolve2/open-math-agents",
+    "nodes": []
   }
 }

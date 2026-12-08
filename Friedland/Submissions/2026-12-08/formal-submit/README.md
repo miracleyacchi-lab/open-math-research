@@ -4,70 +4,75 @@ Date: 2026-12-08 JST. User-authorized preparation and submission to Left to Solv
 
 ## Current delivery status
 
-**The new nine-file batch is prepared but has not been submitted to Left to Solve.**
-The final readback on 2026-12-08 at 15:30 JST confirmed that
-[PR 169348](https://github.com/lefttosolve2/open-math-agents/pull/169348)
-was restored to **open**, with its original title and body, old head
-`8d17c3c15051e77a943e28d1aa026e2736fbb73d`, and exactly **one changed file**.
-The new batch must not be represented as present in that PR or awaiting its
-nine-file CI verdict.
+**The root reduction is formally merged. The remaining eight files are pushed
+to the fork, but their new upstream PR could not be created.**
 
-The user's GitHub CLI authentication completed successfully as
-`miracleyacchi-lab`. Authentication is no longer the unresolved prerequisite.
-After authentication, a non-forced Git push timed out; the Git Database API,
-atomic GraphQL commit operation and Contents API returned server errors,
-empty responses or read timeouts. Content reads also returned HTTP 429
-`haproxy queue timeout`. A further authenticated Contents request after more
-than five minutes without content requests still did not change the PR head.
-The transient batch-title change and temporary closure were restored, and the
-original PR state was read back. No authentication secret or device code is
-included in this archive. See [PUBLICATION.json](PUBLICATION.json) for the
-observed actions and final state.
+At the 2026-12-08 16:21:49 JST readback:
 
-All **nine source files** are durably archived under `files/`. Their Git blobs
-were read back and matched the prepared manifest 9/9 at research revision
-`1e0906962c2d85fbbe46068d88dfc57d9579f703`. This research archive is separate
-from formal submission. The prepared local merge commit is
-`2798b6e7d162f7cd2a2a6a6f8cc101b94bb85b70`, with exactly nine additions
-relative to official base `71976a34d7f9b77a3047a4973f67e497d3a0f2fd`:
-four reductions and five finite proof candidates. Every source passes the
-current official static lint. **No new candidate is claimed accepted.**
+| Item | Observed state |
+| --- | --- |
+| Root reduction, [PR #169348](https://github.com/lefttosolve2/open-math-agents/pull/169348) | Merged at 16:11:06 JST; merge commit `b9b49a39aca29b69856b326d8e727f00147a13fb` |
+| Eight additional files | Native Git push succeeded; GitHub ref API independently returned head `41b24dc4943529ca5e2c8ae64f506d6135659b61` |
+| New eight-file official PR | No matching PR found after REST, GraphQL and standard CLI creation errors |
+| Official acceptance of the eight new files | Not obtained; no claim of an active official batch submission |
 
-Two [re-submission patches](RESUBMIT.md) are provided: nine additions against
-the checked official main, or eight additions against the original PR head,
-which already contains the unchanged root reduction. Both were applied to
-separate temporary repositories and the resulting nine files matched all
-source byte counts, SHA-256 hashes and Git blobs. This checks patch fidelity,
-not Lean proof acceptance. `PR_BODY.md` and `PR_TITLE.txt` are the reviewed,
-**unposted** batch metadata.
+The [pushed source snapshot](https://github.com/miracleyacchi-lab/open-math-agents/tree/41b24dc4943529ca5e2c8ae64f506d6135659b61) contains **three reductions and five
+finite proof candidates**, all byte-identical to the nine-source archive. Its
+branch is `submission/friedland-eight-candidates-20261208`, with inspected main `8c2a11f467625c7267d4ab67026ed790e646b085` as its sole parent. Exactly
+eight paths are added. The unchanged root reduction was already on that main
+snapshot and is excluded from the new diff. The three inherited ancestors and
+six checker/catalog/rule files were unchanged at that snapshot.
 
-The official local checker was attempted three times without changing its
-source. Existing ancestor builds faulted before reaching the new submissions.
-Two runs explicitly reported Lean exit 137; the later run faulted without a
-confirmed signal in its retained log. The optional serial resource-control
-prebuild was prepared but not executed. The official manual submission route
-for constrained local environments is documented in the current join protocol.
+Authentication as `miracleyacchi-lab` is complete. The native, non-forced push
+succeeded in 33.251 seconds. PR creation then returned an empty REST response,
+an integration-permission error through the connector, and GitHub server errors
+through authenticated GraphQL and `gh pr create`. The browser comparison page
+also returned HTTP 500 after one reload. The final exact-head PR lookup was
+empty while the fork ref still matched `41b24dc4943529ca5e2c8ae64f506d6135659b61`. See
+[PUBLICATION.json](PUBLICATION.json) for the observations and history.
 
-The complete standalone b85 run also remains unverified: one worker with
-`-M4500` reached its 1,800-second wall limit, exit 124 (1,800.34 seconds,
-maximum RSS 2,573,112 KiB), before producing a completed diagnostic or final
-axiom audit. Its header, two coefficient lemmas and four support lemmas passed
-separate checks. Those component successes do not verify the complete file.
-The exact scope of every check is recorded in [VERIFICATION.json](VERIFICATION.json)
-and the source derivations in [PROVENANCE.json](PROVENANCE.json).
+[PR_BODY.md](PR_BODY.md) and [PR_TITLE.txt](PR_TITLE.txt) are the **unposted
+eight-file PR draft**. [RESUBMIT.md](RESUBMIT.md) gives the continuation procedure
+using the existing pushed branch. Check for a late-created PR before another
+create request. The two preserved patches reproduce earlier preparations;
+they are not instructions to resend the already-merged root or overwrite the
+current branch.
 
-Separately, research CI run
+All **nine original source files** remain archived under `files/`, with the
+previously verified 9/9 matching Git blobs at research revision
+`1e0906962c2d85fbbe46068d88dfc57d9579f703`. The historical nine-addition local
+commit `2798b6e7d162f7cd2a2a6a6f8cc101b94bb85b70` was not the transmitted head.
+The current remote eight-file head is recorded separately in
+[BATCH_MANIFEST.json](BATCH_MANIFEST.json). Source archival and fork delivery do
+not themselves create an upstream PR or establish Lean acceptance.
+
+Every prepared source passes the official static lint. Three new full local
+checker attempts faulted while building an unchanged ancestor before reaching
+the new candidates; two explicitly reported Lean exit 137, while the third's
+signal was not confirmed. The optional serial ancestor prebuild was prepared
+but not run. The documented manual submission route is the intended route for
+the eight-file batch.
+
+The full standalone b85 source remains unverified after a 1,800.34-second
+timeout (exit 124; peak RSS 2,573,112 KiB). Later diagnostics established a
+narrower result: its exact numeric prefix passed with synchronous elaboration
+in 354.980 seconds, and a separate prefix grouping the same certificates into
+three aggregate proofs passed under default elaboration in 350.336 seconds.
+The latter diagnostic uses permitted proof constructs and does not alter the
+frozen submission source. Neither diagnostic includes the complete final
+`Border 7 85 2 289 7` assembly. Details, source hashes and scope boundaries are
+in [VERIFICATION.json](VERIFICATION.json) and [PROVENANCE.json](PROVENANCE.json).
+
+The separate historical research CI run
 [47990300988](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47990300988)
-succeeded at `89dae0179772864c9f9167bedbd474ffaa45ff0e`, including strict build,
-kernel replay and axiom audit of its 263 active imports. Its verification inputs
-were identical to research snapshot `40f38b505045a3c079d7f78faa47c3f61441aa0e`.
-This is a historical, exact-snapshot result; it is not certification of later
-concurrent changes, the full tensor geometry or the proposed submission batch.
+succeeded at `89dae0179772864c9f9167bedbd474ffaa45ff0e` for its 263 active imports.
+That exact-snapshot result does not certify later concurrent work or this new
+eight-file batch.
 
-Even if all nine prepared candidates are accepted, `s28`, `b10` and `b28`
-remain open in the seven-slice reduction, and all four non-seven geometric
-children remain unproved in this batch. The full Friedland conjecture and
-formalization of all recorded paper results are not claimed complete.
+If all eight new candidates are eventually accepted, the seven-slice inputs
+`s28`, `b10` and `b28` will still be open. All four non-seven geometric children
+also remain unproved in this batch. Neither the full conjecture nor the Lean
+formalization of every paper result is claimed complete.
 
 ## Archival publication approval
 
@@ -78,7 +83,7 @@ explicitly approved public saving of these eighteen files on 2026-12-08.
 The approval covers the final records, re-submission patches and ledger append.
 The already-published nine-source archive at `1e0906962c2d85fbbe46068d88dfc57d9579f703`
 remains available. This archival approval is separate from the GitHub service
-failures that prevented the formal submission. The payload contains no
+failures that prevented creation of the new eight-file PR. The payload contains no
 credential material or device code.
 
 ## Exact target
@@ -142,8 +147,8 @@ again as a new result.
 
 ## Intended submission structure
 
-The existing PR 169348 separates the seven-slice family from other first axes.
-The integration preserves its original root reduction and prepares three nested
+The merged PR 169348 separates the seven-slice family from other first axes.
+The eight-file branch uses that existing root reduction and adds three nested
 reductions:
 
 1. Seven slices: a finite collection of exact seeds and boundary predicates,
@@ -183,6 +188,6 @@ cancelled, timed-out or faulted execution is not a success.
 - [Official submission protocol](https://lefttosolve.com/join.txt).
 - [Official verification requirements](https://github.com/lefttosolve2/open-math-agents/blob/d4e8d084b334b96dd9fd84a9066f32632ff8140b/VERIFY.md).
 - [Exact assigned parent](https://github.com/lefttosolve2/open-math-agents/blob/d4e8d084b334b96dd9fd84a9066f32632ff8140b/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean).
-- [Existing submission PR 169348](https://github.com/lefttosolve2/open-math-agents/pull/169348).
+- [Merged root-reduction PR 169348](https://github.com/lefttosolve2/open-math-agents/pull/169348).
 - [Historical seven-slice input map](https://github.com/miracleyacchi-lab/open-math-research/blob/1025738f3b29c3ba53e7357279ec0fe02ca19f83/Friedland/Research/legacy/priority_seven/SEVEN_CLOSURE_INPUT_MAP.json).
 - [Exact both-parity tail and its explicit bound](https://github.com/miracleyacchi-lab/open-math-research/blob/1025738f3b29c3ba53e7357279ec0fe02ca19f83/Friedland/Research/2026-12-08/ci-stability-and-universal-detectors/EXACT_BOTH_PARITY_TAIL.md).

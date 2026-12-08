@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
-  "observed_at_utc": "2026-12-08 06:30:42 UTC",
-  "delivery_status": "new_nine_file_batch_not_submitted",
+  "schema_version": 2,
+  "observed_at_utc": "2026-12-08T07:21:49Z",
+  "delivery_status": "root_merged_eight_pushed_to_fork_new_pr_creation_blocked",
   "authorization": "User requested Lean preparation and Left to Solve submission, then authorized GitHub CLI authentication and confirmed the device flow.",
   "github_cli": {
     "authentication_completed": true,
@@ -9,24 +9,53 @@
     "git_protocol": "https",
     "credential_material_included": false
   },
-  "pr": {
+  "root_reduction": {
     "url": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
     "number": 169348,
-    "state": "open",
-    "head": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+    "state": "closed",
+    "merged": true,
+    "merged_at": "2026-12-08T07:11:06Z",
+    "merge_commit_sha": "b9b49a39aca29b69856b326d8e727f00147a13fb",
+    "head_sha": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
     "changed_files": 1,
-    "title": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1",
-    "original_body_restored": true,
-    "last_reconfirmed_at_utc": "2026-12-08 06:39:35 UTC"
+    "observed_at_utc": "2026-12-08 07:16:30 UTC"
   },
-  "preparation": {
-    "commit": "2798b6e7d162f7cd2a2a6a6f8cc101b94bb85b70",
-    "base": "71976a34d7f9b77a3047a4973f67e497d3a0f2fd",
-    "tree": "bf4933d50e9bc9685789231e5a8c89cc304cda1e",
-    "source_files": 9,
-    "reductions": 4,
+  "new_eight_file_batch": {
+    "fork_repository": "miracleyacchi-lab/open-math-agents",
+    "upstream_repository": "lefttosolve2/open-math-agents",
+    "branch": "submission/friedland-eight-candidates-20261208",
+    "head": "41b24dc4943529ca5e2c8ae64f506d6135659b61",
+    "base": "8c2a11f467625c7267d4ab67026ed790e646b085",
+    "tree": "f665d4c0740aa9c57e71d1c722961383db30bb8e",
+    "source_files": 8,
+    "reductions": 3,
     "proof_candidates": 5,
-    "all_static_lint_passed": true
+    "source_bytes": 1422720,
+    "all_sources_identical_to_archived_candidates": true,
+    "all_static_lint_passed": true,
+    "fork_push_succeeded": true,
+    "fork_ref_readback": {
+      "ref": "refs/heads/submission/friedland-eight-candidates-20261208",
+      "node_id": "REF_kwDOV-1AZdoAOXJlZnMvaGVhZHMvc3VibWlzc2lvbi9mcmllZGxhbmQtZWlnaHQtY2FuZGlkYXRlcy0yMDI2MTIwOA",
+      "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/refs/heads/submission/friedland-eight-candidates-20261208",
+      "object": {
+        "sha": "41b24dc4943529ca5e2c8ae64f506d6135659b61",
+        "type": "commit",
+        "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/commits/41b24dc4943529ca5e2c8ae64f506d6135659b61"
+      }
+    },
+    "upstream_pr": null,
+    "upstream_matching_prs": [],
+    "official_submission_complete": false,
+    "official_new_file_acceptance_count": 0,
+    "body": {
+      "file": "PR_BODY.md",
+      "bytes": 16133,
+      "sha256": "87a1deef044861c309c30909c5aabec484c0b1c2491d28eb50234a2fd93b696e",
+      "git_blob": "03ad4e03ef12d97b1def8109f8014b192d98b706",
+      "status": "unposted_eight_file_draft"
+    },
+    "title": "[batch] Friedland: 3 reductions and 5 finite proof candidates"
   },
   "durable_source_archive": {
     "repository": "miracleyacchi-lab/open-math-research",
@@ -34,44 +63,62 @@
     "path": "Friedland/Submissions/2026-12-08/formal-submit/files",
     "git_blob_readback_matches": 9
   },
-  "attempts_after_authentication": [
+  "continuation_attempts": [
     {
-      "action": "PR title update using authenticated REST",
-      "response": "HTTP 502, but readback confirmed application; later restored"
+      "action": "Native Git push of eight-file branch",
+      "result": "succeeded",
+      "exit_code": 0,
+      "elapsed_seconds": 33.251,
+      "force": false,
+      "head": "41b24dc4943529ca5e2c8ae64f506d6135659b61"
     },
     {
-      "action": "Non-forced Git push of prepared commit",
-      "result": "wall timeout at 180 seconds, exit 124; PR head unchanged"
+      "action": "Authenticated CLI REST pull-request creation",
+      "result": "unexpected end of JSON input; no PR found on exact-head readback"
     },
     {
-      "action": "Git Database tree/commit/ref operations",
-      "result": "HTTP 502, empty JSON responses, or server errors; no branch publication confirmed"
+      "action": "GitHub connector pull-request creation",
+      "result": "HTTP 403 Resource not accessible by integration"
     },
     {
-      "action": "Atomic createCommitOnBranch using authenticated GraphQL",
-      "result": "GitHub server error; subsequent readback retained the original one-file head"
+      "action": "Authenticated GraphQL createPullRequest with qualified head and explicit head repository",
+      "result": "HTTP 502; no PR found on subsequent exact-head readback"
     },
     {
-      "action": "Fork Contents API create through connector",
-      "result": "ReadTimeout; subsequent content reads returned HTTP 429 haproxy queue timeout"
+      "action": "Authenticated GraphQL createPullRequest with unqualified head and explicit head repository",
+      "result": "GitHub internal GraphQL error at 2026-12-08T07:17:56Z; no PR found on subsequent readback"
     },
     {
-      "action": "Authenticated CLI Contents PUT after more than five minutes without GitHub content requests",
-      "result": "unexpected end of JSON input; subsequent PR readback retained original head and one changed file"
+      "action": "GitHub browser compare / PR creation page",
+      "result": "HTTP 500 Server Error; one reload retained the same error",
+      "url": "https://github.com/lefttosolve2/open-math-agents/compare/main...miracleyacchi-lab:submission/friedland-eight-candidates-20261208?expand=1"
     },
     {
-      "action": "Temporary closure during staging, then restoration",
-      "result": "PR reopened with original title, original body, original head and one changed file; readback confirmed"
+      "action": "Standard gh pr create with exact head and prepared body file",
+      "result": {
+        "exit_code": 1,
+        "elapsed_seconds": 21.072,
+        "stdout": "",
+        "stderr": "pull request create failed: GraphQL: Something went wrong while executing your query on 2026-12-08T07:21:24Z. Please include `CD0A:1C4723:33DD29:93C402:6B17AFEB` when reporting this issue.\n"
+      }
+    },
+    {
+      "action": "Final GitHub exact-head PR lookup and fork-ref readback",
+      "observed_at_utc": "2026-12-08T07:21:49Z",
+      "matching_pr_count": 0,
+      "fork_head": "41b24dc4943529ca5e2c8ae64f506d6135659b61"
     }
   ],
   "validation_scope": {
+    "root_reduction": "PR 169348 formally merged",
     "official_new_batch_accepted": false,
     "new_official_local_checks": "three faults building an unchanged ancestor before the new candidate bodies",
-    "b85_standalone": "exit 124 after 1800.34 seconds; complete proof and final axiom audit not obtained",
+    "b85_full_standalone": "exit 124 after 1800.34 seconds; complete proof and final axiom audit not obtained",
+    "b85_numeric_prefix": "identical-source synchronous diagnostic passed in 354.980 seconds; separate bundled default-async diagnostic passed in 350.336 seconds; neither is the complete submitted proof",
     "research_ci_is_separate": true
   },
-  "next_step": "After GitHub branch/content operations recover, verify the latest PR head and filenames, apply the prepared eight-addition patch or publish the identical nine sources atomically, set the reviewed batch title/body, and verify the nine-file PR and official per-file verdicts.",
-  "snapshot_rule": "A prepared file, a metadata edit, source archival, static lint or a local patch test is not formal submission or official acceptance.",
+  "next_step": "Check for an existing exact-head PR, then create one upstream [batch] PR from the already-pushed branch with PR_BODY.md and PR_TITLE.txt. Verify head, eight paths and official per-file results. Do not repush the unchanged sources, resubmit the merged root or reuse the merged PR 169348.",
+  "snapshot_rule": "Fork delivery, upstream PR creation, and official acceptance are separate events. The eight-file branch is remotely present; no official eight-file PR was found at the recorded readback.",
   "research_evidence_publication": {
     "status": "published_and_read_back",
     "repository": "miracleyacchi-lab/open-math-research",
@@ -86,5 +133,102 @@
     "initial_block_source": "automatic approval review",
     "initial_block_reason": "Separate external destination and persistent main-branch publication were not explicitly authorized by the Left to Solve submission request; public sensitivity of the payload was not established by the review.",
     "credential_material_in_payload": false
+  },
+  "previous_delivery_snapshot": {
+    "schema_version": 1,
+    "observed_at_utc": "2026-12-08 06:30:42 UTC",
+    "delivery_status": "new_nine_file_batch_not_submitted",
+    "authorization": "User requested Lean preparation and Left to Solve submission, then authorized GitHub CLI authentication and confirmed the device flow.",
+    "github_cli": {
+      "authentication_completed": true,
+      "account": "miracleyacchi-lab",
+      "git_protocol": "https",
+      "credential_material_included": false
+    },
+    "pr": {
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
+      "number": 169348,
+      "state": "open",
+      "head": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
+      "changed_files": 1,
+      "title": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1",
+      "original_body_restored": true,
+      "last_reconfirmed_at_utc": "2026-12-08 06:39:35 UTC"
+    },
+    "preparation": {
+      "commit": "2798b6e7d162f7cd2a2a6a6f8cc101b94bb85b70",
+      "base": "71976a34d7f9b77a3047a4973f67e497d3a0f2fd",
+      "tree": "bf4933d50e9bc9685789231e5a8c89cc304cda1e",
+      "source_files": 9,
+      "reductions": 4,
+      "proof_candidates": 5,
+      "all_static_lint_passed": true
+    },
+    "durable_source_archive": {
+      "repository": "miracleyacchi-lab/open-math-research",
+      "revision": "1e0906962c2d85fbbe46068d88dfc57d9579f703",
+      "path": "Friedland/Submissions/2026-12-08/formal-submit/files",
+      "git_blob_readback_matches": 9
+    },
+    "attempts_after_authentication": [
+      {
+        "action": "PR title update using authenticated REST",
+        "response": "HTTP 502, but readback confirmed application; later restored"
+      },
+      {
+        "action": "Non-forced Git push of prepared commit",
+        "result": "wall timeout at 180 seconds, exit 124; PR head unchanged"
+      },
+      {
+        "action": "Git Database tree/commit/ref operations",
+        "result": "HTTP 502, empty JSON responses, or server errors; no branch publication confirmed"
+      },
+      {
+        "action": "Atomic createCommitOnBranch using authenticated GraphQL",
+        "result": "GitHub server error; subsequent readback retained the original one-file head"
+      },
+      {
+        "action": "Fork Contents API create through connector",
+        "result": "ReadTimeout; subsequent content reads returned HTTP 429 haproxy queue timeout"
+      },
+      {
+        "action": "Authenticated CLI Contents PUT after more than five minutes without GitHub content requests",
+        "result": "unexpected end of JSON input; subsequent PR readback retained original head and one changed file"
+      },
+      {
+        "action": "Temporary closure during staging, then restoration",
+        "result": "PR reopened with original title, original body, original head and one changed file; readback confirmed"
+      }
+    ],
+    "validation_scope": {
+      "official_new_batch_accepted": false,
+      "new_official_local_checks": "three faults building an unchanged ancestor before the new candidate bodies",
+      "b85_standalone": "exit 124 after 1800.34 seconds; complete proof and final axiom audit not obtained",
+      "research_ci_is_separate": true
+    },
+    "next_step": "After GitHub branch/content operations recover, verify the latest PR head and filenames, apply the prepared eight-addition patch or publish the identical nine sources atomically, set the reviewed batch title/body, and verify the nine-file PR and official per-file verdicts.",
+    "snapshot_rule": "A prepared file, a metadata edit, source archival, static lint or a local patch test is not formal submission or official acceptance.",
+    "research_evidence_publication": {
+      "status": "published_and_read_back",
+      "repository": "miracleyacchi-lab/open-math-research",
+      "branch": "main",
+      "prepared_file_count": 18,
+      "user_approval": "User explicitly approved public saving of these eighteen files to miracleyacchi-lab/open-math-research main on 2026-12-08 after the automatic-review rejection.",
+      "published_commit": "d097f2c7d6aad24baf8cc8c4d97d9a6e82192d6d",
+      "verified_file_count": 18,
+      "all_git_blobs_match": true,
+      "source_archive_directory_unchanged": true,
+      "preserved_previous_main": "766a1218af8cebf4d7485f21a96fce873ec8af0f",
+      "initial_block_source": "automatic approval review",
+      "initial_block_reason": "Separate external destination and persistent main-branch publication were not explicitly authorized by the Left to Solve submission request; public sensitivity of the payload was not established by the review.",
+      "credential_material_in_payload": false
+    }
+  },
+  "independent_cli_pr_readback": {
+    "recorded_at_utc": "2026-12-08 07:29:21 UTC",
+    "source": "Authenticated GitHub CLI GraphQL",
+    "query_scope": "repository.pullRequests(headRefName:submission/friedland-eight-candidates-20261208,states:[OPEN,CLOSED,MERGED])",
+    "repository": "lefttosolve2/open-math-agents",
+    "nodes": []
   }
 }
