@@ -1,0 +1,85 @@
+{
+  "schema": "friedland-submission-receipt-v1",
+  "status": "submitted_official_verification_pending",
+  "pull_request": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/227367",
+    "repository": "lefttosolve2/open-math-agents",
+    "number": 227367,
+    "created_at_utc": "2026-12-08T12:29:07Z",
+    "state": "open",
+    "draft": false,
+    "base": "main",
+    "head_repository": "miracleyacchi-lab/open-math-agents",
+    "head_branch": "friedland-h1-main-20261208",
+    "head_commit": "ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f",
+    "changed_files": 98,
+    "check_runs_at_observed_snapshot": 0
+  },
+  "source_identity": {
+    "tree": "f4ffb1859c68c078ee82048fa5927b7807a94ca7",
+    "source_set_sha256": "598aaa21ad5415444eb8f51bfab90600c1adebdef9fec4ec0885f64d07660fb9",
+    "digest_definition": "SHA256 of the UTF-8, newline-terminated SHA256SUMS listing, sorted lexicographically by relative path.",
+    "files": 98,
+    "reductions": 25,
+    "proofs": 73,
+    "total_source_bytes": 27276529,
+    "largest_file_bytes": 459973
+  },
+  "scope": {
+    "merged_root_pr": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
+    "merged_root_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+    "h1_target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1",
+    "h1_dependency_files": 97,
+    "h1_reductions": 24,
+    "h1_proofs": 73,
+    "missing_h1_providers": [],
+    "h1_statement": "For every natural m >= 7, bounded integer factors give the original three-arm complex tangent-spanning identity, with the original ceiling and quantifier order.",
+    "additional_file": "One four-way reduction of the non-seven H2; all four child propositions remain open.",
+    "full_friedland_conjecture_proved": false
+  },
+  "local_verification": {
+    "unconditional_endpoints": [
+      "H1Integration.all_widths_spans",
+      "H1Integration.exact_literal_H1"
+    ],
+    "finite_inputs_discharged": 12,
+    "literal_h1_body_byte_equal_to_merged_source": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "static_lint_passed_files": 98,
+    "independent_readonly_audit": {
+      "source_hash_byte_length_and_git_blob_mismatches": 0,
+      "dependency_closure_files": 97,
+      "missing_dependencies": 0,
+      "rehashed_evidence_artifacts": 1148,
+      "rehashed_evidence_bytes": 333704362,
+      "artifact_mismatches": 0,
+      "raw_final_and_twelve_input_axiom_logs_checked": true,
+      "new_lean_execution": false
+    },
+    "final_h1_proof_record_sha256": "6fbac93282fb9bb762a5ca6cb0c11eb8392ed09750a11074bb43b1834f43994c",
+    "complete_verification_record_sha256": "faf4c9d88b2f53b680fc9eea1e2e489194b68b55d826d14c441931843530ddff",
+    "limits": [
+      "The complete submitted packet has not passed the actual official ancestor chain and registered-target checker.",
+      "Staged local body checks and source-correspondence audits are not a complete monolithic-wrapper verification.",
+      "A separate final H1 kernel replay has not been run; the recorded b85 module replay has narrower scope."
+    ]
+  },
+  "official_acceptance": false,
+  "note": "PR creation is submission, not acceptance. Zero check runs at this snapshot does not establish a verdict. No proof sources or large logs are duplicated in this receipt.",
+  "remote_file_readback": {
+    "observed_at_utc": "2026-12-08T12:29:50.154221+00:00",
+    "source_files": 98,
+    "all_git_blobs_match": true,
+    "all_added": true,
+    "no_deletions": true
+  },
+  "verification_route": {
+    "kind": "official_batch_queue",
+    "per_file_verdict_pending": true,
+    "workflow_url": "https://github.com/lefttosolve2/open-math-agents/blob/d42315f347401964c66bca67722f8cf2bbf85091/.github/workflows/batch-pr.yml"
+  }
+}
