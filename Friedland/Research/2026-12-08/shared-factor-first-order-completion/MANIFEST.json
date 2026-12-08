@@ -1,0 +1,187 @@
+{
+  "started_date_jst": "2026-12-08",
+  "completed_date_jst": "2026-12-09",
+  "baseline_published_commit": "3cb0f72d82fab51ca6f0def504e2e35760e0d6b3",
+  "preappend_ledger_sha256": "adac055ded3d932789e9d73f4c0d7b97d57480bf45fee0276c2463df330afc19",
+  "preappend_ledger_bytes": 1407946,
+  "ledger_append_bytes": 4740,
+  "integrated_parent_commit": "78d861497ea6f3af2350f7b319382bf34c9c3a71",
+  "scope": {
+    "full_conjecture_proved": false,
+    "low_own_half_arm_theorem_proved": true,
+    "pure_new_factor_exact_first_order_rank_identity_proved": true,
+    "universal_onto_first_order_map_proved": false,
+    "k1_actual_completion_criteria_proved": true,
+    "k1_generic_symmetry_rank_reduction_proved": true,
+    "k1_aggregate_rank_lower_bound_proved": false,
+    "all_format_mixed_map_injectivity_proved": false,
+    "geometric_lean_verification": false,
+    "official_submission_changed": false,
+    "exhaustive_literature_or_archive_reproof": false
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "verification": {
+    "primes": [
+      1009,
+      1013
+    ],
+    "same_integer_factors_across_primes": true,
+    "rank_dependent_retries": 0,
+    "local_constructed_prefixes_both_primes": 180,
+    "local_fixed_systems_both_primes": 98,
+    "local_exact_rank_computations": 572,
+    "moving_face_fixed_formats": 3,
+    "moving_face_literal_jacobians": 42,
+    "moving_face_tau2_and_common_shear_controls": true,
+    "general_proofs_reviewed_independently": true,
+    "finite_checks_are_not_uniform_completion_proof": true
+  },
+  "replay_commands": [
+    "python3 Friedland/Research/2026-12-08/shared-factor-first-order-completion/local/verify.py",
+    "python3 Friedland/Research/2026-12-08/shared-factor-first-order-completion/face/verify.py"
+  ],
+  "file_hashes": [
+    {
+      "path": "README.md",
+      "bytes": 18351,
+      "sha256": "ac288789427b3951386fd3921e9700772dfe16a557055898a206910ce19c43b1"
+    },
+    {
+      "path": "face/PROOF.md",
+      "bytes": 10708,
+      "sha256": "68989123ee475ac786f2ae7c81f789f8c7f1db132d01b71264f501f98fd5e4df"
+    },
+    {
+      "path": "face/VERIFICATION.json",
+      "bytes": 7124,
+      "sha256": "3b1d85efaab29d003716e2b0f939bfe6a6151d5206f84a9d6c94b6163faa6c57"
+    },
+    {
+      "path": "face/verify.py",
+      "bytes": 5840,
+      "sha256": "87fe54a72c92a0891df4c1566195bdeb4ff168e09531fca375923ddd29cc5e33"
+    },
+    {
+      "path": "global/PROOF.md",
+      "bytes": 13357,
+      "sha256": "cebbe2b89acaaacbc79cbbf8805e351b6636df1808157c785884df24f81963c3"
+    },
+    {
+      "path": "local/PROOF.md",
+      "bytes": 12380,
+      "sha256": "a665c79932c45399b114c9f573ed1e6fc36ab867bd9a81d9317d95b13260fba1"
+    },
+    {
+      "path": "local/VERIFICATION.json",
+      "bytes": 5081,
+      "sha256": "60e40ff0dee0fb095c4dafccf61e942f713b71baf7f975834a7f0e5cb0fb46a2"
+    },
+    {
+      "path": "local/verify.py",
+      "bytes": 8729,
+      "sha256": "32a541093b3ad612024fcdb7507f567b983e6073629faa820ae588ed764d5d7c"
+    },
+    {
+      "path": "review/FACE_COMPLETION_INDEPENDENT_AUDIT.md",
+      "bytes": 5222,
+      "sha256": "21c6bf0ba50cf5c7cff4302aea8fbe0f6148381a3a259b8ab05c872868918c4e"
+    },
+    {
+      "path": "review/K1_INDEPENDENT_AUDIT.md",
+      "bytes": 6212,
+      "sha256": "fcf7b4d7b9892c07196d3f0845e25740d2676255f612a3fecc83abf5392ae985"
+    },
+    {
+      "path": "review/LOW_OWN_HALF_ARM_INDEPENDENT_AUDIT.md",
+      "bytes": 5119,
+      "sha256": "8648c368b751b33fcb7b68f4b954baeb00645c72708f3b7215b19d840d1ac063"
+    },
+    {
+      "path": "review/RETAINED_DEFORMATIONS_AND_HORACE_SCOPE.md",
+      "bytes": 12425,
+      "sha256": "5d1402e17aca8e22a59cd3a1dc52369eac76e8176e0973315d32cf100cd9f46b"
+    }
+  ],
+  "source_dependencies": [
+    {
+      "path": "Friedland/Research/2026-12-07/exact-pair-rectangular/PROOF.md",
+      "role": "local baseline and full promotion",
+      "sha256": "06c4c215dd84fb3e45826939bdda96c952485e0eecac36dfc19f426d7fdd5962"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/actual-two-block-completion/pencil/PROOF.md",
+      "role": "complementary high-own range; boundary comparison",
+      "sha256": "6df28d0d217fa3a4dbc0941584c0342336b7e44eae3c3ff03bcba645edb2bc50"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/uniform-core-and-global-closure/global/PROOF.md",
+      "role": "canonical actual allocation and strict pair range",
+      "sha256": "a8c9350689871c5e208d04a28ea86055b50bdcba363247100ec5b97c6c86e3c5"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/uniform-core-and-global-closure/core/GLOBAL_GROWTH_LIMITS.md",
+      "role": "universal frozen-face deficit",
+      "sha256": "b1ba4706d522afba4115fe18d1013eb82799103f0f6456db5e2db07a4d2d04e6"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/full-proof-audit-and-two-arm-reconciliation/independent_check.py",
+      "role": "pinned literal Jacobian assembler used by face verifier",
+      "sha256": "6a5f0c90e52c05a16c0af100698ca3b76b7ce06dd91958bea504de969820f3c5"
+    },
+    {
+      "path": "Friedland/Research/2026-12-06/full-mark-common-pencil/PROOF.md",
+      "role": "retained remainder-one obstruction; scope comparison",
+      "sha256": "a9811dac937a09709229de8e2bbadac1d7186d4ff8acde7876c23ea97c59b7e9"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/linear-surplus-and-attainable-kernel-jets/mixed/ATTAINABLE_KERNEL_JETS.md",
+      "role": "retained actual kernel degeneration; scope comparison",
+      "sha256": "caa816d6da70cde5f3c53a95a742c27020e85c334bf1d5845c1880a4fbb69d5e"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/full-relation-jet-valuation/PROOF.md",
+      "role": "retained general higher-order affine pencil theorem",
+      "sha256": "8fe09dd51173c31dca1f7d84f0decc318494aa3ce01617435f298d914794991c"
+    },
+    {
+      "path": "Friedland/Research/2026-12-04/first-order-block-rank/PROOF.md",
+      "role": "retained individual source/receiver ranks; scope comparison",
+      "sha256": "f46229bae75374dbf58b5e07d63c209e92b4d95648820b77b3b46df573ff243a"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/uniform-satellite-overmark/PROOF.md",
+      "role": "retained actual satellite first-order gain",
+      "sha256": "5264a184cc3f16cd83df028093fd36f9798742fbbf902baf3b04f8e10c48d2a2"
+    },
+    {
+      "path": "Friedland/Research/2026-12-06/common-cluster-first-jet/PROOF.md",
+      "role": "retained actual common-cluster gain",
+      "sha256": "c6d5e09d78806b34a719f66632e4e19ad6ed28f517153c33d9752c03ebf24a14"
+    },
+    {
+      "path": "Friedland/Research/2026-12-06/local-base-jet/PROOF.md",
+      "role": "retained local gradient criterion",
+      "sha256": "5c18b356563795e783176921d91bd8ec600df7b7a1a7e75718bf73e77bf61cc0"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/unrestricted-core-deformation-linear-tail/bands/UNRESTRICTED_DEFORMATION_AND_LINEAR_ERROR_TAIL.md",
+      "role": "retained universal detector transfer; scope comparison",
+      "sha256": "7c6a7d91231a9c634e399558c1f2f482e0359a0d3510ce9bbcdff34b8e204310"
+    },
+    {
+      "path": "RESEARCH_WORKFLOW.md",
+      "role": "compact publication authorization and preservation rules",
+      "sha256": "4191e00806a2af7de0d111a954e67814919a0f54db39ec328ff6f256acc6d4f3"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/mixed-three-arm-grid/PROOF.md",
+      "role": "concurrent independent-arm grid growth; scope comparison only",
+      "sha256": "9b9286b002f35fbcaa358d7f94b3bdadc940f32f5a7ea69a65d3d386bbcb5f6d"
+    }
+  ],
+  "first_integrated_parent_commit": "8fce9869f5119f5db005f9c09622873df65e7c8a",
+  "initial_preappend_ledger_sha256": "facd33758f0a85d2194c41e415c1cd0695461b2f9112eea73c39e8f90d78e11a"
+}
