@@ -1,0 +1,185 @@
+{
+  "date_jst": "2026-12-08",
+  "baseline_published_commit": "19453925a0de8254f1e76cd0373e2c0f5a63ac83",
+  "integrated_parent_commit": "cc6fc642de443fc212b4edfb8f2195272d735b3f",
+  "preappend_ledger_sha256": "71f4720ab4edd30ca48f65d967b66f1583ca016b92b9a3c9b23a35daf3dd9253",
+  "scope": {
+    "full_conjecture_proved": false,
+    "single_long_cycle_uniform_nonvanishing_proved": false,
+    "bounded_cluster_supported_core_all_s_ge_3_proved": true,
+    "all_format_integer_allocation_proved": true,
+    "all_format_actual_mixed_map_injectivity_proved": false,
+    "geometric_lean_verification": false,
+    "official_submission_changed": false,
+    "exhaustive_literature_or_archive_reproof": false
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sympy": "1.14.0"
+  },
+  "verification": {
+    "fixed_bases_g": [
+      3,
+      4,
+      5
+    ],
+    "primes": [
+      1009,
+      1013
+    ],
+    "same_integer_factors_across_primes": true,
+    "independent_base_implementations": 2,
+    "rank_dependent_retries": 0,
+    "canonical_positive_formats": 8,
+    "canonical_excluded_controls": 2,
+    "global_finite_checks_are_not_uniform_proof": true,
+    "proofs_reviewed_independently": true
+  },
+  "file_hashes": [
+    {
+      "path": "BASE_VERIFICATION.json",
+      "bytes": 2471,
+      "sha256": "7f7dbed2f541b257882ac2c3b6d20e8d845ef2b7036dfeeef45559ee94ad2e3b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 19464,
+      "sha256": "f0e8f2915c38314f1a4bb5a89d2c6ddcb67763e40c8c2477e615011dbd59d5df"
+    },
+    {
+      "path": "core/GLOBAL_GROWTH_LIMITS.md",
+      "bytes": 7891,
+      "sha256": "b1ba4706d522afba4115fe18d1013eb82799103f0f6456db5e2db07a4d2d04e6"
+    },
+    {
+      "path": "core/PROOF.md",
+      "bytes": 13460,
+      "sha256": "60ed9d92c550902a71b570cc4262597d2244486e5afc1d0923152d78e7702992"
+    },
+    {
+      "path": "core/VERIFICATION.json",
+      "bytes": 3416,
+      "sha256": "4e925e97a9d87935f1cb405e2201939d3e54910870361c73a70c5266c4849a7a"
+    },
+    {
+      "path": "core/verify.py",
+      "bytes": 6418,
+      "sha256": "724fd0bbcf7b9c547260a721cf2eb80108a9ab81b8ca6f84d45feee817b1b74e"
+    },
+    {
+      "path": "global/CANONICAL_CHECK.json",
+      "bytes": 9423,
+      "sha256": "11c51b2b62d6ece1cec3ad9a060b751476de87752a3dfe4c1b3c345c2d5f045e"
+    },
+    {
+      "path": "global/PROOF.md",
+      "bytes": 13484,
+      "sha256": "a8c9350689871c5e208d04a28ea86055b50bdcba363247100ec5b97c6c86e3c5"
+    },
+    {
+      "path": "global/canonical_check.py",
+      "bytes": 3496,
+      "sha256": "6676e97e88c30f6d043223e8e78c3bca75c48321b61eb93dfa0e5bbfffea9eb6"
+    },
+    {
+      "path": "literature/CORE_THEOREM_SCOPE_AND_AOP.md",
+      "bytes": 5298,
+      "sha256": "07cabe253b8d2389973b6da4473d73a2212dc89a381cd1048a59019858d643d1"
+    },
+    {
+      "path": "literature/GENERAL_GROWTH_LIMITS_INDEPENDENT_AUDIT.md",
+      "bytes": 3612,
+      "sha256": "ead1640f3e650adab6d58c02c710ab718ee3e3f2cc4000957dc5432000e0923b"
+    },
+    {
+      "path": "literature/GLOBAL_FORMULATION_AND_CURRENT_SOURCES.md",
+      "bytes": 8691,
+      "sha256": "1c01eb6e3c4f1d75063055728fb8b8571951aaed68933484fac90be4f3d931e0"
+    },
+    {
+      "path": "literature/GROWTH_AND_GLUING_INDEPENDENT_AUDIT.md",
+      "bytes": 8260,
+      "sha256": "57f9d1aefcd7d158cb810215141b5d37eabf0b08aca046eb325f5c5933edc7b3"
+    },
+    {
+      "path": "verify_bases.py",
+      "bytes": 3908,
+      "sha256": "27d16d7274efcde4183595aa310e08ff34f442cd3bbf06ad6022da7005281771"
+    }
+  ],
+  "source_dependencies": [
+    {
+      "path": "Friedland/Research/2026-12-07/exact-pair-rectangular/PROOF.md",
+      "role": "local pair ranks and width-two quotient",
+      "sha256": "06c4c215dd84fb3e45826939bdda96c952485e0eecac36dfc19f426d7fdd5962"
+    },
+    {
+      "path": "Friedland/Research/2026-12-07/exact-triple-tile-rectangular/PROOF.md",
+      "role": "retained local triple ranges",
+      "sha256": "afd7074e4fabcb2cb67b38886715070fc0138400ab8294082053972c5b7646c1"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/uniform-satellite-overmark/PROOF.md",
+      "role": "retained triple formula and prior coverage",
+      "sha256": "5264a184cc3f16cd83df028093fd36f9798742fbbf902baf3b04f8e10c48d2a2"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/proportional-group-scaling/PROOF.md",
+      "role": "multiple-of-three local input",
+      "sha256": "e45f58b393e472a2f04aadd3d9aa8303b585f47f2d85c1a48c1e73ffb3c3f17d"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/dependent-receivers-and-staircase-packets/dependent/GENERAL_MULTIPLE_THREE.md",
+      "role": "alternate multiple-of-three formulation",
+      "sha256": "86a473b834d865789252cf0966f9dcc45038aeac59b5df6cd878d94d748fdfdd"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/all-residue-receivers-and-critical-rounding/critical_rounding_continuation/PROOF.md",
+      "role": "local input range cross-reference",
+      "sha256": "3b18ac69c48161356b96678085db508ef83e2e124be42266bd0ec4bb6bc9f883"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/shared-factor-completion/allocation/PROOF.md",
+      "role": "actual-factor allocation and singleton merging",
+      "sha256": "a6fb1466ad9f5ebb3ebe0ec245d420556178d84985127d910af53d08175c668f"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/actual-two-block-completion/local-construction/TRIPLE_SUPPORT_ATTEMPT.md",
+      "role": "ordinary-cell reduction and exact supported core",
+      "sha256": "1cc36af60c5f5a1a2c11cc575f540eaa3dc98526c82dc7df6a685af89f91d4a4"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/actual-two-block-completion/local-construction/PROOF.md",
+      "role": "own-column annihilation used by ordinary-cell reduction",
+      "sha256": "ccd9c78f4367669f2642d3720ccceb6533cbb4d37a19e3ee5b139ae51502a1b2"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/actual-two-block-completion/review/SUPPORT_CAPACITY.md",
+      "role": "three-support necessity",
+      "sha256": "69dd120ce0a94dc1e211753ab3f056e80fe84a588d14ab0413b0708e57982e98"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/full-proof-audit-and-two-arm-reconciliation/independent_check.py",
+      "role": "independent literal assembler and reversed elimination",
+      "sha256": "6a5f0c90e52c05a16c0af100698ca3b76b7ce06dd91958bea504de969820f3c5"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/actual-two-block-completion/CORE_CHECK.json",
+      "role": "two previously published identical integer bases",
+      "sha256": "8368c0d4b52f162aaf2576f6b7df34a6cff498c5555f5ef1ee1d826899bb6c9d"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/one-sided-seed-descent/PROOF.md",
+      "role": "concurrent result scope comparison, not a new proof input",
+      "sha256": "1b7e28625ad24ede20f87a76cc04fc189819ca0f32ec462b4a41120ba5942f5e"
+    },
+    {
+      "path": "RESEARCH_WORKFLOW.md",
+      "role": "compact publication and preservation instructions",
+      "sha256": "4191e00806a2af7de0d111a954e67814919a0f54db39ec328ff6f256acc6d4f3"
+    }
+  ],
+  "first_integrated_parent_commit": "09972a02cabafbe6670da8bd8623ec62514e6a26",
+  "publication_prefix_ledger_sha256": "a47a885528a99e871aa440648d2721454f726c7c9e98056a8343796e43a7e25f"
+}
