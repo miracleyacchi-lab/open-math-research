@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-08",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "status": "conditional elementary paper proof; original H2 open",
+  "primary": {
+    "local_groups": 21,
+    "known_labels": 18,
+    "missing_labels": 13,
+    "empty_groups": 1,
+    "row_gcds": 207,
+    "resultant_bounds": 172,
+    "exact_cuts": 11,
+    "polynomial_forest_rows": 254,
+    "polynomial_forest_instances": 83
+  },
+  "independent": {
+    "groups": 21,
+    "known_labels": 18,
+    "missing_labels": 13,
+    "pseudo_remainder_checks": 1000
+  },
+  "replay": "both executed twice, byte-identical outputs; common counters agree",
+  "limits": "synthetic controls not H2 solutions; genuine cuts from three known numbers outside H2; no inference of universal proof from finite checks; local lake unavailable exit127",
+  "local_sha256": {
+    "PROOF.md": "f3c547838c90e178035eb7c105285479142e7bc2c47b3e508dcf77d7cf85f283",
+    "audit.py": "378e5555648a90db3781bc055ed878c7bde9e583f38f9d954c0658cb475b39ed",
+    "independent.py": "402146b4d4a86fd6a3f0bfd9b5ccca152d87a8fc48baf35131bb261d4608ba38",
+    "controls.json": "52d4c76967d903dfa54e0bccb0e2d102db0b1ab3672107640fbcb34cca611611",
+    "audit.log": "18f61a175338d000e47c7a8d2a3a83db8b78a42dd3e68057df7e885ec4910559",
+    "independent.log": "7d9b8827b5f4d41494f0bc54a645858958300c412639e66cc507cb3fdba43f16",
+    "SiblingRecoveryArithmetic.lean": "2a6de868dcfd038fe8375f93860c09f71113d06188ff327703bf2f3029883a6b"
+  },
+  "remote_proof_blob": "222bc4b1af7a83bc9f5de027bcc8fdfe240e658b",
+  "lean_blob": "46c64cf255f48a473b8507ec41c39e4246bcf123",
+  "lean_import_commit": "9e0c1860332c872f4a9749c57a39b459ddbbb081",
+  "lean_actions": {
+    "run": 47986941395,
+    "job": 147209613296,
+    "status": "in_progress at inspection; no success confirmed"
+  },
+  "prior_actions": {
+    "run": 47978374416,
+    "job": 147181368062,
+    "status": "success including version/coverage/build/kernel/axioms, prior active helpers only"
+  }
+}
