@@ -1,0 +1,169 @@
+{
+  "concurrent_phase_proof_blob": "ab58a2aadcdba42eb6cc3802c367827e256f0257",
+  "execution": "Primary script executed once at final source; independent script executed by reviewer and rerun by root with byte-identical output. Counts overlap and do not measure new theorems.",
+  "files": {
+    "PROOF.md": {
+      "bytes": 16713,
+      "sha256": "8a651c86bfb27fe3327faaa143e01ae5aa333ba29435c186d1d3685663d94975"
+    },
+    "check.py": {
+      "bytes": 5783,
+      "sha256": "f7132ca171dc7f4349da1bb066f35ec2bd1e190c673fa1102af833f60e727356"
+    },
+    "independent.py": {
+      "bytes": 3121,
+      "sha256": "41e29c860b79b60e485e06ccf67542922c42b4ee3ffce3a4c3d8d6ff06d7ebb2"
+    }
+  },
+  "independent": {
+    "counts": {
+      "denominators": 204,
+      "prime_tests": 332,
+      "pure_steps": 882882,
+      "radical_tests": 204,
+      "rational_cycles": 16397,
+      "residue_orbits": 7986,
+      "translations": 23505
+    },
+    "fixtures": [
+      {
+        "B": 3279,
+        "good": [
+          3
+        ],
+        "order": 364,
+        "saturated": false
+      },
+      {
+        "B": 10533,
+        "good": [],
+        "order": 3510,
+        "saturated": true
+      },
+      {
+        "B": 73731,
+        "good": [
+          7
+        ],
+        "order": 3510,
+        "saturated": false
+      },
+      {
+        "B": 52665,
+        "good": [],
+        "order": 7020,
+        "saturated": true
+      }
+    ],
+    "scope": "arithmetic controls, not E witnesses",
+    "status": "PASS"
+  },
+  "lean": "lake unavailable; no new kernel, axiom or official-checker acceptance",
+  "limitations": [
+    "All numerical fixtures are arithmetic controls, not E or H2 witnesses.",
+    "No unrestricted fixed-e finiteness, uniform leaf/exception bound or absolute exponent cap.",
+    "Stable denominators and growing side products remain possible within the present argument."
+  ],
+  "mathematical_review": "Three independent reviewers checked exact order lifting, stable side-prime dependencies, endpoint exception and precision induction. Their review is mathematical reasoning, not Lean verification.",
+  "output_sha256": {
+    "independent": "9d565c14934906edd2582095c8cb36686c3c9c0956c2ac74651ce70ea758aca5",
+    "primary": "f2cfccc8827badc64ddd33cacfa94c1f401a3716cf789370dba418ee1e55c58c"
+  },
+  "primary": {
+    "counts": {
+      "cycle_translation_checks": 5181,
+      "denominators": 500,
+      "order_dependency_edges": 14,
+      "order_lifts": 871,
+      "parity_cycle_checks": 331,
+      "rational_cycles": 2613,
+      "rational_states": 101690,
+      "side_denominators": 392,
+      "signed_logs": 630,
+      "stable_side_denominators": 15
+    },
+    "fixed_side_7_signed_logs": [
+      {
+        "sign": -1,
+        "t": 8,
+        "z": 10
+      },
+      {
+        "sign": -1,
+        "t": 16,
+        "z": 3786
+      },
+      {
+        "sign": -1,
+        "t": 32,
+        "z": -525873462
+      },
+      {
+        "sign": -1,
+        "t": 64,
+        "z": -1656306398593036598
+      },
+      {
+        "sign": -1,
+        "t": 128,
+        "z": 29469446289851545544345971413406437066
+      }
+    ],
+    "fixtures": [
+      {
+        "B": 21,
+        "good_primes": [
+          7
+        ],
+        "order": 6,
+        "stable": false
+      },
+      {
+        "B": 3279,
+        "good_primes": [
+          3
+        ],
+        "order": 364,
+        "stable": false
+      },
+      {
+        "B": 10533,
+        "good_primes": [],
+        "order": 3510,
+        "stable": true
+      },
+      {
+        "B": 22953,
+        "good_primes": [],
+        "order": 1092,
+        "stable": true
+      },
+      {
+        "B": 52665,
+        "good_primes": [],
+        "order": 7020,
+        "stable": true
+      },
+      {
+        "B": 263325,
+        "good_primes": [
+          5
+        ],
+        "order": 7020,
+        "stable": false
+      }
+    ],
+    "scope": "finite arithmetic regression only",
+    "status": "passed"
+  },
+  "python": "3.12.16",
+  "start_ledger_blob": "e27e5b673635220608b71fb1adc6acdb79488f75",
+  "start_main": "3f525f1112b09c2fe420fdcbd9555ba3b18992f8",
+  "static_preflight": {
+    "active_modules": 280,
+    "fingerprint": "2b3c1c9b217b3472dbf9f5f575b506403d345c71291b02763de60f79f5d4ccdd",
+    "scope": "read-only shared checkout at 19453925a0de8254f1e76cd0373e2c0f5a63ac83; no Lean changes in this report",
+    "status": "pass"
+  },
+  "status": "paper proof and exact finite arithmetic checks; H2 remains open"
+}
