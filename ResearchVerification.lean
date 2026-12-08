@@ -266,3 +266,4 @@ import ResearchVerification.Friedland.FullRelationJetBudget
 import ResearchVerification.Erdos1052.NestedSourceGapArithmetic
 import ResearchVerification.Friedland.ExchangePencil
 import ResearchVerification.Friedland.ExchangeDeletionBudget
+import ResearchVerification.Erdos1052.TranslationArithmetic
