@@ -1,0 +1,98 @@
+{
+  "status": "M/C/P/O",
+  "python": "standard-library exact arithmetic; two byte-identical executions",
+  "crt_profiles": 1562,
+  "crt_barrier_positions": 5738,
+  "normalized_edge_checks": 3471224,
+  "independent_barrier_profiles": 1562,
+  "exception_budget_profiles": 15,
+  "max_relaxed_endpoint_count": 911,
+  "pure_fixture": {
+    "labels": [
+      601,
+      19231,
+      38461,
+      1230751,
+      630144511
+    ],
+    "heights": [
+      5,
+      1,
+      5,
+      9
+    ],
+    "modulus": 31,
+    "maps": [
+      [
+        32,
+        1
+      ],
+      [
+        32768,
+        16897
+      ]
+    ],
+    "closure": [
+      3,
+      7,
+      11,
+      43,
+      601,
+      19231,
+      38461,
+      1230751,
+      630144511
+    ],
+    "abundance": "1073741824/630144511",
+    "old_same_map_partitions": []
+  },
+  "mixed_fixture": {
+    "labels": [
+      11,
+      109,
+      2179,
+      4357,
+      217849,
+      1742791
+    ],
+    "multipliers": [
+      10,
+      20,
+      2,
+      50,
+      8
+    ],
+    "modulus": 7,
+    "maps": [
+      [
+        400,
+        43
+      ],
+      [
+        400,
+        9
+      ]
+    ],
+    "closure": [
+      3,
+      11,
+      109,
+      2179,
+      4357,
+      217849,
+      1742791
+    ],
+    "abundance": "2560000/1742791",
+    "old_same_map_partitions": []
+  },
+  "negative_controls": 2,
+  "h2_witnesses": 0,
+  "local_audit_sha256": "f32bc78e644d449f7a58fd27fdc34e0c52c35dadc0140d1d4b92c5be3f3aff32",
+  "local_output_sha256": "724e47516c6c320afbf5818b5f070273f3f88abd10804e77f235b4f6e0468fa0",
+  "local_lean_blob": "5c38152838f9e68148646840751ceb52ef2d6c36",
+  "local_lake_exit": 127,
+  "prior_run": 48029737252,
+  "prior_run_status": "success",
+  "new_kernel_status": "unverified",
+  "scope": "conditional full-forest cap, no H2 proof"
+}
