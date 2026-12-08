@@ -75,3 +75,7 @@ the test-merge commit `8c996a9d0c3d5fa7851dbbfe3ae7b499aa2541b4`.
 This does not certify later module additions. The final branch's exact check
 is linked in [PR 1](https://github.com/miracleyacchi-lab/open-math-research/pull/1).
 Passing Python preflight tests alone is not a Lean verification.
+
+## 2026-12-08 research repository storage guard
+
+Keep the shared research repository lightweight and independently reproducible. Before publication, read the [storage policy and compact recovery example](Friedland/Research/2026-12-08/compact-certificate-recovery/README.md), and run `python3 scripts/research_storage_guard.py` on the staged diff (or use `--base <previous> --head <candidate>`). For Git API publication, perform an equivalent exact check of the changed blob sizes and forbidden generated files before advancing main. The default budgets are 512 KiB per new/changed file, 2 MiB per commit of distinct changed uncompressed blobs, and review when reported repository size reaches 100 MiB; existing large ledgers have a narrow append-only exception. Keep unique handwritten mathematical/Lean sources and compact generators, but do not commit repeatedly generated certificates, binaries, caches, archives or raw CI logs; preserve irreproducible artifacts with verified independent backups. Do not delete or rewrite historical commits. Avoid repeated API calls on errors. The guard is not yet a CI gate and does not replace the mathematical or Lean checks. These are project safeguards, not GitHub limits.
