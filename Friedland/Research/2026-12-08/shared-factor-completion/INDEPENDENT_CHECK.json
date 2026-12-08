@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "scope": "eight independent literal-matrix controls",
+  "assembly": "explicit scalar column loops, distinct from both primary implementations",
+  "elimination": "reversed row order and last nonzero pivot selection",
+  "prior_verifier_sha256": "6a5f0c90e52c05a16c0af100698ca3b76b7ce06dd91958bea504de969820f3c5",
+  "rank_dependent_retries": 0,
+  "controls": [
+    {
+      "kind": "conic",
+      "h": 4,
+      "prime": 1009,
+      "rank": 188,
+      "ambient": 192,
+      "corank": 4
+    },
+    {
+      "kind": "conic",
+      "h": 6,
+      "prime": 1009,
+      "rank": 414,
+      "ambient": 432,
+      "corank": 18
+    },
+    {
+      "kind": "one_two_allocation",
+      "k": 0,
+      "prime": 1009,
+      "rank": 483,
+      "partial_rank": 483,
+      "ambient": 504,
+      "factors_sha256": "5b780cea5d5b5239b6b0cb103fb4a6564c4c58ecd374cb8e9719c697238566a8"
+    },
+    {
+      "kind": "one_two_allocation",
+      "k": 3,
+      "prime": 1009,
+      "rank": 504,
+      "partial_rank": 450,
+      "ambient": 504,
+      "factors_sha256": "dac0735e5b2748b4702b8a2c7411caaee1d0e306c9726e861ea0c59f3fc52df3"
+    },
+    {
+      "kind": "conic",
+      "h": 4,
+      "prime": 1013,
+      "rank": 188,
+      "ambient": 192,
+      "corank": 4
+    },
+    {
+      "kind": "conic",
+      "h": 6,
+      "prime": 1013,
+      "rank": 414,
+      "ambient": 432,
+      "corank": 18
+    },
+    {
+      "kind": "one_two_allocation",
+      "k": 0,
+      "prime": 1013,
+      "rank": 483,
+      "partial_rank": 483,
+      "ambient": 504,
+      "factors_sha256": "5b780cea5d5b5239b6b0cb103fb4a6564c4c58ecd374cb8e9719c697238566a8"
+    },
+    {
+      "kind": "one_two_allocation",
+      "k": 3,
+      "prime": 1013,
+      "rank": 504,
+      "partial_rank": 450,
+      "ambient": 504,
+      "factors_sha256": "efd15954b62ed124e3de1e510cad39fcbc12b964c673ff0f262d3225370d5862"
+    }
+  ],
+  "full_conjecture_proved": false
+}

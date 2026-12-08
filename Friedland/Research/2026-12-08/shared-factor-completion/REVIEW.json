@@ -1,0 +1,83 @@
+{
+  "baseline_commit": "bea16afe770f06436190518f1dad6537f2b6c593",
+  "status": "paper proofs and finite exact controls; full conjecture remains open",
+  "root_review": {
+    "allocation": "Independently derived tau endpoints, perfect iff, all-axis optimization, convex partial optimum, and cycle graph/scalar lemma; no mathematical gap found in these stated results.",
+    "conic": "Read entire proof; checked Krylov inverse, actual syzygy evaluations, polynomial module factorization, generic rank, and closure to repeated/infinite nodes.",
+    "odd_curve": "Checked the exact ceiling regime, low-degree dimension ell^2, actual coefficient count r(a-2), positive-width bound and closure.",
+    "peer_review": "The conic proof was independently reviewed by general_proof; the original allocation theorem was independently reviewed by literature; root additionally reviewed the all-axis and cycle extensions."
+  },
+  "verification": {
+    "independent_controls": "PASS",
+    "allocation": {
+      "critical_formats": 535,
+      "perfect_formats": 67,
+      "perfect_pure_successes": 20,
+      "perfect_divisible_overmarked_failures": 10,
+      "axis_threshold_checks": 1605,
+      "perfect_axis_permuted_successes": 41
+    },
+    "conic_cases": 12,
+    "python_syntax": "all three verifier scripts parsed",
+    "relative_links": "all local markdown references resolved"
+  },
+  "explicit_gaps": [
+    "actual two-block complementary-image condition in cycle construction",
+    "uniform full-tangent nonvanishing for every conjectured format"
+  ],
+  "no_active_lean_changes": true,
+  "files": [
+    {
+      "path": "INDEPENDENT_CHECK.json",
+      "bytes": 1916,
+      "sha256": "dc79ffada06937cda8e7e09b4cc9bb5ef6ea04c378454ea5960a90eb4151de27"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10635,
+      "sha256": "a1fd47b57a7fc942619e5a36db5ec1af6e4054b689f5708a4a4a246d894e13ca"
+    },
+    {
+      "path": "allocation/PROOF.md",
+      "bytes": 22271,
+      "sha256": "a6fb1466ad9f5ebb3ebe0ec245d420556178d84985127d910af53d08175c668f"
+    },
+    {
+      "path": "allocation/VERIFICATION.json",
+      "bytes": 3919,
+      "sha256": "d68eeeabb9a2490c4b69690035e3db11b10a6c54f85fd15e3e591b4a8bb0ea04"
+    },
+    {
+      "path": "allocation/verify.py",
+      "bytes": 9583,
+      "sha256": "e68bbe0b17fde19e019c88fc782280be7218b98b63728e3f4134f4bd14b00a18"
+    },
+    {
+      "path": "fiber/CONIC_INTERPOLATION_OBSTRUCTION.md",
+      "bytes": 11738,
+      "sha256": "3f80344a0c33552d3487a9ca22d2966ffd275ef63f6ffcca5438e8dc07e20ad0"
+    },
+    {
+      "path": "fiber/verify_conic.json",
+      "bytes": 3900,
+      "sha256": "341ea64205017b0aa56d10ac26ef7ba21958a7ace6c8013411e61330cf6e3f08"
+    },
+    {
+      "path": "fiber/verify_conic.py",
+      "bytes": 4679,
+      "sha256": "0a69761e569d65aabe2ee5fe4f13a74bab7e21caa4a55e90a79771f378fca5b7"
+    },
+    {
+      "path": "general/ODD_AXIS_CURVE_OBSTRUCTION.md",
+      "bytes": 6847,
+      "sha256": "ae8de7098ee47872aac21c957694af712c524a96e5daa7d875d5182fc43b706f"
+    },
+    {
+      "path": "independent_check.py",
+      "bytes": 4166,
+      "sha256": "a96abc89f9404fb38f3c24604951e4137af267c8b72aa5be2bee46cd66d3e56b"
+    }
+  ],
+  "publication_base_commit": "b64cd20cbc4f36fc24e5d993693df129741cc2f4",
+  "concurrent_source_read": "Read adaptive-rational-grid-periods/PROOF.md after concurrent update; retained its explicit unproved all-format base nonvanishing obligation. Its finite certificates were not rerun here."
+}
