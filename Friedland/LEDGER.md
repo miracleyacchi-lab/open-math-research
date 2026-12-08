@@ -3851,3 +3851,23 @@ RESUBMIT_VERIFICATION.jsonには最後の公開commitから準備済み版を再
 patchのSHA-256と、別indexへの適用で得たGit treeが準備済みtreeに一致することを検査済み。
 公開反映が未完でも、既存の公開commitとこのpatchから準備済みソースを復元できる。
 認証情報は含まれない。files/の旧9源と従来の2本のpatchは歴史資料として変更していない。
+
+
+<!-- full-proof-audit-two-arm-reconciliation-20261208 -->
+## 2026-12-08 — Complete-proof audit: exact two-arm threshold recovered from the earlier general theorem
+
+M/C (paper-level reconciliation and exact independent controls), O (full conjecture and assigned parent still open). [Report and source audit](Research/2026-12-08/full-proof-audit-and-two-arm-reconciliation/README.md), [proof](Research/2026-12-08/full-proof-audit-and-two-arm-reconciliation/PROOF.md). Baseline 95d401accaa5a27b61d580887474d8647d8c5eca; concurrent 370fa53948b01cde898d848437023dd6f6584a4d integrated without overwriting its H1 recovery or Erdos work.
+
+The latest Fourier record overlooked the complete two-arm generic-rank theorem retained at Research/2026-12-03/euclidean-pole-two-arm/PROOF.md. Its actual-factor Euclidean pole induction was independently reread. With E,B,C dimensions n,p,q, 1<=u<n,k=(n-u)p, the generic rank kq+min(upq,ns) holds for ALL q>=1,s>=0 exactly when up>=n and (n-u)p>=n, equivalently p>=ceil(n/min(u,n-u)). Sufficiency is the retained complete theorem with common dimension p, other dimensions n,q, counts s,k. Both necessities follow from its exact low-count cases; elementary coordinate witnesses independently rederive the k<=n maximum ns+k min(q,pq-s). This is reuse of an existing result, not a newly discovered low-count theorem. The original critical slope numerically satisfies the local threshold at p=b, but its auxiliary first dimension is n rather than a, with different label counts. No full-tangent base or globally compatible r-point construction follows.
+
+Corrected the reduced-denominator example: (9,10,10) gives n=3, not27; (9,11,11) gives29 but is already handled by the stored a=9 all-width proof. The particular balanced Fourier witness at(n,u,p,q,s)=(5,3,3,5,9) has rank<=72 although the unrestricted actual two-arm maximum is75. Thus the Euclidean construction must replace, not merely extend, that witness outside its hypotheses. Full conjecture and arbitrary mixed-map injectivity remain open.
+
+Executed1940 low-count systems at each of GF1009/GF1013,1940 explicit coordinate systems at GF2,434 arithmetic checks, and independent column-matrix controls (four two-arm systems at two primes, literal Fourier72 at GF1009/GF1021, known(3,4,4) at r5 rank44 and r6 rank48 at two primes). No retries. The AOP Proposition4.10 upper bound shows the written Conjecture5.2 is too strong; this is a known subgeneric exception, not a counterexample to Conjecture5.1. Latest stored all-even, a9/11/13 and11/14 odd-tail results retained; not an archive-wide reproof. Inventory1558 text paths/1103 distinct contents is metadata, not proof verification. Historical source read returned429 once;89 original sources remain unrecovered in the retained record, while new96-source variants have assembled. Start-head research CI48055480068 passed build/kernel/axioms; separate H1 candidate run48057064570 has assembly success and conditional Lean failure. No active Lean source, official submission or acceptance claim changed. Compact source/report/code only; generated certificate dumps are excluded.
+
+
+<!-- friedland-compact-save-authorized-20261208 -->
+## 2026-12-08 — Compact publication authorized; H1 status reconciled
+
+The user explicitly authorized ordinary lightweight research publication to this main branch without renewed permission, subject to avoiding the old repository's large accumulated payloads. The prepared ten-file proof-audit change is now integrated after preserving concurrent main `8aa3785efb2fc5bd36b7f3e8e4feee672066f89c`; no old submission payload or cache is imported. See [audit and sharp two-arm theorem](Research/2026-12-08/full-proof-audit-and-two-arm-reconciliation/README.md).
+
+The preceding audit's H1 failure/recovery status was historical through 21:22 JST. The later [PR #227367 receipt](Submissions/2026-12-08/formal-submit/PR_227367.md) records the unconditional literal H1 Lean proof and allowed-axiom audit, and 98 submitted candidates. A fresh GitHub metadata response confirms open, unmerged PR #227367 with head `ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f` and 98 changed files. Official registered-target acceptance remains unconfirmed; the four non-seven children and the full conjecture remain open. No H1 source payload is duplicated here.
