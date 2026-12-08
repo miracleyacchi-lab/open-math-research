@@ -1,0 +1,58 @@
+{
+  "date_jst": "2026-12-09",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "status": "M full elementary paper lemmas; C exact finite regression; O H2 OPEN",
+  "python_result": {
+    "status": "PASS",
+    "counts": {
+      "binary_packet_replay": 7,
+      "five_lte_controls": 21,
+      "five_packet_replay": 5,
+      "five_source_leaf_asymmetry": 1,
+      "genuine_local_roots_checked": 3430,
+      "mod8_supplier_root_controls": 69,
+      "prime_smooth_leaves_checked": 24,
+      "special_concrete_local_controls": 2,
+      "squarefree_binary_packet_samples": 7,
+      "squarefree_five_packet_samples": 5,
+      "tau_omega_controls": 125,
+      "zero_charge_special_roots": 1
+    },
+    "zero_charge_roots": [
+      [
+        2417,
+        12,
+        3,
+        5
+      ]
+    ],
+    "smooth_binary_leaf_examples": [
+      [
+        1,
+        4,
+        1249,
+        2
+      ],
+      [
+        1,
+        6,
+        31249,
+        2
+      ]
+    ],
+    "scope": "finite arithmetic checks and local genuine plus trees; no full-E/H2 witnesses"
+  },
+  "sha256": {
+    "PROOF.md": "b7d01f456b5a21a451d8b3e48e322948e7f00b399336e6335acb338b6f8355f6",
+    "check.py": "175a37495ad2a1e0600e91b798cac47b5cec2ae1d2b11d46a7cb7f983d87aeea"
+  },
+  "official_checker": "not run",
+  "lean_kernel": "not run",
+  "main_problem": "OPEN",
+  "limitations": [
+    "No uniform upper bound on leaves",
+    "No fixed-leaf internal exceptional bound",
+    "No absolute a bound",
+    "Examples are local plus-closed trees, not H2 or full E witnesses"
+  ]
+}
