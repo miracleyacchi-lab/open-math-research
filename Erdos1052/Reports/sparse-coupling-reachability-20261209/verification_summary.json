@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "note": "Local replay summary; full audit output SHA256 below; arithmetic and squarefree closure tests not actual H2 witnesses",
+  "local_audit_sha256": "408c78a56250245dea107688991723b4e76f5c315690da85aac2ee5cd75e6482",
+  "local_output_sha256": "6c34211d69eadad563fe3630f92d9808cb04436e36e7a703ae2b7c428a55135f",
+  "inherited_pure_gap_replays": {
+    "m": [
+      16,
+      20,
+      24,
+      28,
+      32,
+      36
+    ],
+    "states": [
+      62460,
+      129,
+      72,
+      21,
+      71,
+      4
+    ],
+    "survivors": [
+      4,
+      6,
+      3,
+      5,
+      2,
+      0
+    ],
+    "all_stage_fingerprints_equal": true
+  },
+  "two_parameter_margin": "83953181917896375504399/110768999648340014135445711965126656",
+  "one_parameter_margin": "3935305401051341215056207/40564819207303340847894502572032000000",
+  "squarefree_checked": 35,
+  "squarefree_n": [
+    6,
+    60,
+    87360
+  ],
+  "reachability_examples": 5,
+  "arithmetic": {
+    "ordinary_start": 5544,
+    "mixed_leaf": 539,
+    "charge_products": 120
+  },
+  "lean": "uncompiled report-only; no official checker"
+}

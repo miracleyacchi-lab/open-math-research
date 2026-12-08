@@ -1,0 +1,26 @@
+# Sparse ordinary-to-hub coupling and exact reachability (2026-12-09)
+
+M/C, using the previously closed pure-forest gap certificate, not a Lean proof of H2. Exact target blob b9ea54b770ec502f2dc5884bfa3e4178546b9985 read unchanged. All filters retained.
+
+## Reachability
+For arbitrary unitary perfect n=prod p^f, prod(p^f+1)=2n, n is even (odd n with >=2 components has left divisible by 4; one component or n=1 impossible). Directed edge p->q iff q divides p^f+1. Every q is a base of n. The set A reachable from 2 is forward closed. The numerator product on A divides 2 prod_A p^f by global valuations. Its quotient into this latter integer is positive and <2, hence equals 1. Abundance of A already 2, so A must contain all bases. Every odd base has an edge to 2; graph strongly connected. If R is the set of repeated odd bases and R nonempty, take a path from 2 to the first repeated base q, with ordinary intermediates. After the first edge odd ordinary-to-odd edges strictly decrease. Thus min R <= q <= P^+(2^a+1) <=2^a+1. In particular 2^-a <= t=sum_R 1/(q-1). H2 reachability X>0 is already known; no independent novelty claim.
+
+## Refined all-size bound
+P=ordinary odd bases, C={q in R : q|p+1 for some p in P}, t_c=sum_C 1/(q-1), s=sum_R q^-f. Use L=2-2^-35 from [previous pure-forest gap](../pure-forest-gap-20261209/PROOF.md), with no cap on pure forest size. Both prior exact replays were rerun locally, matching all stages/fingerprints.
+
+Let A be ordinary vertices whose full ordinary descendant subtree has no repeated charge; A is pure by unique ordinary supply. F(A)<L since F(A)<2. Also sum_A 1/p<5/6: log(1+x)>=5x/6 for x<=1/3, log2<25/36 by first five exp terms. Partition P minus A into paths by selecting a nonpure child whenever one exists. Each start has positive repeated charge itself. Graham path factor <=1+2/(p-1).
+- Start with an ordinary child r has all such children pure. Choose one r per start; they are distinct. For charged q in C, p+1>=2qr, so 2/(p-1)<=1/(qr-1)<=1/((q-1)r). Summed excess <=(5/6)t_c.
+- Start without ordinary child is p=2^h M-1, M=prod_C q^w>1. Unique tuples, h>=1. 2/(p-1)<=2^(1-h)/(M-1)<=2^(1-h)(1+t_c)/M. Sum over all tuples, including composite labels as upper bound, gives <=2(1+t_c)(prod_C(1-1/q)^(-1)-1)<=2(1+t_c)t_c/(1-t_c). Empty C gives zero.
+Define Z(t)=(5/6)t+2(1+t)t/(1-t). Product(1+x_i)<=1/(1-sum x_i) when sum x_i<1. Thus for Z(t_c)<1,s<1, exact abundance implies
+**2 < (1+2^-a)L / [(1-Z(t_c))(1-s)].**
+No assumed upper bound on depth, size, charge, or repeated component count. This distinguishes repeated bases actually charged by ordinary rows from repeated component abundance. Prior sparse-gap proof used 10t with t=sum over all R.
+
+## Consequences
+A. t_c<=2^-38 and s<=2^-42 imply a<=37 by monotonicity and the exact positive margin 2(1-Z(2^-38))(1-2^-42)-(1+2^-38)L. Total bases <=a+2<=39 by v2 balance; finite by fixed-component-count theorem (or subsequence of sorted prime-power components: fixed components' ratios would multiply to 2 in limit, contradiction for any additional component).
+B. **If t<=T=13/(50*2^36), then R empty.** If R nonempty, reachability gives 2^-a<=t, t_c<=t, s<=t^2. Exact margin 2(1-Z(T))(1-T^2)-(1+T)L>0 contradicts the strict bound. In particular t<=2^-38 suffices. Thus the entire sparse class consists of 6,60,87360, by Graham 1989 or the local exact closure replay: R empty and pure gap imply a<=35, then enumerate a=1..35 by descending prime supply and reject duplicate odd supply; exact H=a+1 iff complete balance. Two traversals matched. For nonempty R with |R|<=k, min R<1+k/T, and singleton repeated base q<1+(50/13)*2^36. No exponent bound at fixed q.
+
+## H2 status
+For R={5}, c=v5(2^a+1)<=2, e>=41, ordinary rows must charge 5. Therefore t_c=t=1/4, s=5^-e and Z(1/4)=25/24>1. This general result does not settle H2. Main H2-directed attempts: high-dyadic root orders plus reachability do not bound cut products because roots can have high children; bounded charge count alone does not bound charged labels or pure expansion complexity; fixed-e multi-ray rational product exclusion still missing. No new unconditional a cap or general bounded/unbounded-X branch closure. No percentage assigned. The two-parameter bound may be used on other repeated-base branches, not as a proof of the assigned theorem.
+
+## Verification
+Start ledger 67e4c0ca169ff392a9de7cc740a3f149ad91f2d8; source pointer 2af18641bc79b67323f67bc34727402349b5560e; workflow fb9b51954cdb05c7853fc7ecf13157b5167c76a1; verification fee1ace03945d460fdcefe86e70a28de4395f539. Targeted ledger review, not archive-wide reproof or literature priority claim. Graham 1989 DOI 10.1080/00150517.1989.12429544, Subbarao-Warren 1966 DOI 10.4153/CMB-1966-018-4. Previous pure gap report commit 47105e322ffbf019e6b9ff5f09aaaf7f35a3f849. Local audit twice byte-identical; 35 source exponents with two traversals, five known UPNs, 5544/539/120 exact synthetic arithmetic controls. Local verification JSON SHA256 6c34211d69eadad563fe3630f92d9808cb04436e36e7a703ae2b7c428a55135f; full local result in archive, compact summary here. Local Lake and Lean absent; report-only arithmetic draft, no active import, official checker or submission. No changes to role/lease, old fork or automation.
