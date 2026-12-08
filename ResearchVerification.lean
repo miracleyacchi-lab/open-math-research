@@ -274,3 +274,4 @@ import ResearchVerification.Erdos1052.DivisorAlphabetArithmetic
 import ResearchVerification.Friedland.OneThirdGridArithmetic
 import ResearchVerification.Erdos1052.DirectedCRTBarrierArithmetic
 import ResearchVerification.Friedland.ReciprocalGridGrowthArithmetic
+import ResearchVerification.Erdos1052.FrontierRankGapArithmetic
