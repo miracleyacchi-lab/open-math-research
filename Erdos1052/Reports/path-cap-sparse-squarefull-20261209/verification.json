@@ -1,0 +1,82 @@
+{
+  "status": "M/C/O; no K",
+  "local_executions_per_implementation": 2,
+  "byte_identical_replays": true,
+  "shared_constants_and_retained_root_sets_equal": true,
+  "C0": "13153337344/9947248461",
+  "C3": "112/75",
+  "T": "566049/25600000000",
+  "C": "1508529953308672000000/756741498953171844033",
+  "mixed": [
+    19,
+    79,
+    199,
+    499,
+    1249,
+    1279,
+    1999,
+    4999,
+    5119,
+    12799,
+    20479,
+    31249,
+    49999,
+    51199,
+    79999,
+    81919,
+    199999,
+    799999
+  ],
+  "prefixes": [
+    {
+      "B": 1024,
+      "A": 10,
+      "T": "1/1024",
+      "trees": 51,
+      "unions": 1560,
+      "retained": 24,
+      "common": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "B": 32768,
+      "A": 15,
+      "T": "1/32768",
+      "trees": 244,
+      "unions": 63390,
+      "retained": 18,
+      "common": [
+        3,
+        5,
+        7,
+        19,
+        31,
+        223
+      ]
+    },
+    {
+      "B": 65536,
+      "A": 24,
+      "T": "1/16777216",
+      "trees": 327,
+      "unions": 93747,
+      "retained": 8,
+      "common": [
+        3,
+        5,
+        7,
+        19,
+        31,
+        223,
+        607,
+        3967
+      ]
+    }
+  ],
+  "remote_replay": "condensed variant of locally executed independent implementation; remote copy itself not executed",
+  "lean": "not available",
+  "official": "not attempted"
+}
