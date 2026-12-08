@@ -1,0 +1,52 @@
+{
+  "date_jst": "2026-12-08",
+  "failed_run": 47995562669,
+  "failed_job": 147237937983,
+  "failed_commit": "c5a7ce6a6519110b4982e873916732cd65a93e13",
+  "inspected_main": "669bba96c9a1d5277050ebeb83ec8b3ed4b7711f",
+  "file": "ResearchVerification/Erdos1052/TwoSourceGapArithmetic.lean",
+  "theorem": "ResearchVerification.Erdos1052.unitStepModThree",
+  "before_sha256": "9811a92fde802cc5d115f8261f4ad80296c5803d9ac431512e42c51eb3079d12",
+  "after_sha256": "6106e437ef7f91b031052a7c0719a3060a87cc8e8d96d3c5c395ad2fdd400907",
+  "cause": "The sole omega call did not close the natural-number subtraction and modulo-three goal. CI correctly failed during the strict build. Static pins/import coverage had passed. No dependency-download or toolchain failure is reported by this log.",
+  "repair": "Use Nat.mod_add_div and Nat.mod_lt, split the two nonzero residues explicitly, and exhibit the integer multiples of three in each branch. The theorem statement and all hypotheses remain unchanged.",
+  "local_source_check": {
+    "command": "/home/agent/.elan/bin/lake env lean -DwarningAsError=true ResearchVerification/Erdos1052/TwoSourceGapArithmetic.lean",
+    "exit_code": 0,
+    "axioms": {
+      "unitStepModThree": [
+        "propext",
+        "Quot.sound"
+      ],
+      "twoSourcePrefixBudget": [
+        "propext",
+        "Quot.sound"
+      ],
+      "threeStepResidue": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "threeSourcePrefixBudget": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  },
+  "preflight": {
+    "active_modules": 264,
+    "verification_input_sha256": "7a33426d8f7391abece6cf5572d5e981a5ab4fbb12cf03b96090a74a4ce7a8c7"
+  },
+  "lean": "leanprover/lean4:v4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "full_ci_status": "Not yet verified for this repair at initial publication; inspect the exact successor run. Local source compilation is not a full-project kernel replay.",
+  "preserved_gates": [
+    "lake build --wfail",
+    "kernel environment replay",
+    "axiom allowlist propext, Classical.choice, Quot.sound",
+    "complete active root imports"
+  ],
+  "failed_log_path": "Verification/2026-12-08/two-source-gap-failed-job.log"
+}
+

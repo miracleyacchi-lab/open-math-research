@@ -7,7 +7,16 @@ its bottom label to be one modulo three. -/
 theorem unitStepModThree (p : ℕ) (hp : 3 ≤ p)
     (hp0 : p % 3 ≠ 0) (hq0 : (2 * p - 1) % 3 ≠ 0) :
     (p - 1) % 3 = 0 := by
-  omega
+  have hdiv := Nat.mod_add_div p 3
+  have hmod : p % 3 < 3 := Nat.mod_lt p (by decide)
+  have hcases : p % 3 = 1 ∨ p % 3 = 2 := by omega
+  rcases hcases with h | h
+  · have hsub : p - 1 = 3 * (p / 3) := by omega
+    rw [hsub]
+    simp
+  · have hstep : 2 * p - 1 = 3 * (2 * (p / 3) + 1) := by omega
+    have hz : (2 * p - 1) % 3 = 0 := by rw [hstep]; simp
+    exact (hq0 hz).elim
 
 /-- The sorted prefix budget grows at most geometrically. -/
 theorem twoSourcePrefixBudget (C : ℕ) (s : ℕ → ℕ)
