@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-08 JST",
+  "status": "paper proof and finite controls; H2 open; new Lean candidate uncompiled",
+  "primary": {
+    "genuine_local_trees": 1903,
+    "genuine_local_vertices": 9163,
+    "general_compression_checks": 1903,
+    "residue_words": 102,
+    "fixture_trial_prime_checks": 8,
+    "known_E_outside_H2": [
+      60,
+      87360,
+      "146361946186458562560000"
+    ],
+    "replay": "byte-identical"
+  },
+  "independent": {
+    "residue_words": 102,
+    "three_copy_mixed_word_checks": 32664,
+    "fixture_primes": 8,
+    "replay": "byte-identical"
+  },
+  "fixture": [
+    37591,
+    75181,
+    2405791,
+    4811581,
+    153970591
+  ],
+  "local_lake_exit": 127,
+  "local_full_artifact_hashes": {
+    "PROOF.md": "32f7c46535d7647a2bfa16ddb037d2e00cb54a7f1b357efa5fd5efa4e4cb25c4",
+    "audit.py": "d74ae5d365160bef94a507f2c5e65947342536918c25a0678799c6261de4979c",
+    "independent.py": "b50f496a2db484529a366e8cdf286b22dbb2a615bb17f394d9d8c6f635b04462",
+    "verification.json": "71290017548406c5ca9b2ca4ee9469763305ae0fa4333dd2fb15210d4dd21713",
+    "independent.json": "3b28f4a83a67186125a85cbc9b65dc0bbc6b733e07edd57cb247702844e24159",
+    "MonotoneFiveArithmetic.lean": "dc50abb1d96f0882ead1523d9ef6e046cf715b8d89c64f8f0fbcc91a4463b4f0"
+  },
+  "prior_run": 48011413316,
+  "prior_status": "completed success",
+  "scope": "No H2 witness; no formal verification of full paper proof; no absolute bound."
+}
