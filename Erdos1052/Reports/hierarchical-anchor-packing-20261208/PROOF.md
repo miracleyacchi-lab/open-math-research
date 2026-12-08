@@ -1,0 +1,53 @@
+# Hierarchical anchor packing and exact product budgets for low-charge binary packets
+2026-12-08 JST. Status M (paper derivation), C (executed exact rational/integer certificate), O (assigned H2 open). Exact assigned declaration Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2, blob b9ea54b770ec502f2dc5884bfa3e4178546b9985, unchanged. Starting ledger 4ca68fb833b32df2d27ff97c78dfea4ad9f8676c; source pointer 2af18641bc79b67323f67bc34727402349b5560e; workflow e8c2bf5f5e2a7ce6bd6531083cb1a30f0c694999; verification fee1ace03945d460fdcefe86e70a28de4395f539. Inventory 3165 Erdos1052 files and targeted historical ledger/proofs reviewed; not an archive-wide reproof or priority claim. Previous flat-packet-low-charge-anchors, divisibility-transfer, logarithmic-divisor-packing, refined-binary-divisor-parity, primitive-radical-gap, leaf-packet-attribution and packet-ray-gap compared. The existing O_eps(log(X+2)^(2+eps)) divisor-complexity theorem is stronger asymptotically than a fixed linear coefficient; the new contribution is an explicit small-charge anchor hierarchy, simultaneous product constraint, and a considerably stronger concrete budget. No general fixed-e finiteness or a bound.
+
+## 1. Exact setting and all-size 3-free path envelope
+
+E: (2^a+1)(5^e+1) prod_(p in P)(p+1)=2^(a+1)5^e prod_P p, positive a,e, P finite distinct ordinary primes outside {2,5}. Unique ordinary supply and strict descent give disjoint complete source forests. For a complete subforest S, F(S)=prod(1+1/p), W(S)=sum v5(p+1). The whole ordinary product is <2.
+
+If 3 is absent from S, every label is 1 mod3, since a label 2 mod3 supplies 3. Every leaf ell=2^h5^w-1, h>=1,w>=0, has h+w odd. Partition S into upward paths by choosing one child at each nonleaf. Each upward edge p to q has q>=2p-1; the product from p along any such path is <=(p+1)/(p-1), by the inherited Graham-type telescoping inequality. In a 3-free forest the effective multiplier (q+1)/p is even and 2 mod3, hence either 2 or >=8. For a path beginning at ell, enumerate the successive doubling candidates p_0=ell,p_(i+1)=2p_i-1 until the first composite. If the last doubling vertex before a stop or jump is p_j, the full path product is <=prod_(i=0..j)(1+1/p_i) * 8p_j/(8p_j-2). Indeed, if the path continues, its next label is at least 8p_j-1 and the entire later product is bounded by telescoping; if it stops the same bound is valid. Take the maximum over the finitely many doubling prefixes before the first composite. For six small starting leaves the exact caps are:
+7:64/51 (25 first composite), 19:320/291 (145), 31:256/243 (121), 79:1280/1251 (625), 127:512/507 (253), 199:1600/1587 (793).
+
+All leaf weights 2/(ell+1)=2^(1-h)5^(-w) with h+w odd sum, before primality filtering, to (4/3)(25/24)+(2/3)(5/24)=55/36. The rectangle 1<=h<=12,0<=w<=4 contains precisely the following prime leaves by exact trial division: 7,19,31,79,127,199,499,1249,1279,1999,4999,5119,12799,20479,51199,79999. ALL pairs outside the rectangle have combined weight 197/288000, including composite labels. Thus their distinct actual path products are <=1/(1-197/288000), using prod(1-x)>=1-sum x. This is an infinite tail bound, not a cutoff on allowed leaves, vertices, charges or exponents.
+
+Let A=(7,19,31,79), A_j its first j entries. For any complete 3-free forest also missing A_j, multiply the above path caps for each eligible leaf in the rectangle (use (ell+1)/(ell-1) for the remaining ten) and the tail factor. Exact rational comparison gives F(S)<U_j for j=0..4:
+U=(153/100,1219/1000,1109/1000,1053/1000,1029/1000).
+The comparisons and full path lists are reproduced by audit.py. They apply even if the missing labels would otherwise be internal vertices, because a missing vertex cannot be a leaf.
+
+## 2. Low charge hierarchy
+
+Write a=b*u, b=2^k, u odd, Q_d=Phi_(2bd)(2) for d|u, S_d complete packet forest, m=bd/rad(d), D=b*phi(d), c_d=v5(Q_d)+W(S_d), H_d=sum_Sd v2(p+1). Disjointness follows from ordinary valuation one. Exact cancellation Q_d F(S_d)=2^H_d 5^c_d, X=sum_d c_d<=e. With f=Q_d/2^D, Mobius normalization is prod_(v|rad(d))(1+2^(-mv))^mu(rad(d)/v). For m>=16, the sum over odd powers of x=2^-m is <=x/(1-x^2)<1/65535, so lambda<f<1/lambda for lambda=65534/65535.
+
+For 1<=c<=27 define T_c=5^c/2^floor(log2(5^c)), L_c=lambda*T_c. The normalization fF=5^c 2^(H-D) lies in (lambda,2/lambda). Exact integer comparisons T_c/2<=lambda and 2T_c>=2/lambda show its ONLY possible value is T_c, hence L_c<F<T_c/lambda.
+
+If 3 is absent, L_c>U_0 excludes c entirely. Otherwise choose the smallest j with L_c>U_j; then the packet must contain at least one of A_j. All remaining c<=27 have such a j. The exact classification:
+* impossible in a 3-free packet: 2,3,6,9,12,15,18,21,24,27;
+* contains 7: 1,4,5,8,11,14,17,20,23,26;
+* contains at least one of 7,19: 7,10,13,16;
+* contains at least one of 7,19,31: 19,22;
+* contains at least one of 7,19,31,79: 25.
+
+Consequently any number N of disjoint 3-free positive-charge flat packets includes at most four with c<=27. If one anchor is used externally, at most three. A necessary condition for any multiset of these low charges is an injection to the indicated anchor sets, since the actual forests are disjoint. The product of their lower bounds L_c is also a strict lower bound on their combined abundance. High charges c>=28 are not restricted by this finite classification; their contributions to F are >=1.
+
+## 3. High-dyadic binary source, both possible even e classes
+
+Assume k>=4 and 8 not dividing e. Q_1=2^b+1 is 5-free and 2 mod3. At least one ordinary root r0 is 2 mod3 and therefore supplies 3. Thus 3 belongs to S_1 and no other packet; odd e is impossible since the five source would supply 3 independently. Since every m>=b>=16, section2 applies to every positive packet. For the base packet F(S_1)>=4/3. Its charge is positive: if zero, (1+2^-b)F is a dyadic power >1 and thus >=2, forcing F>=2/(1+2^-b)>313/160. But for e=2 mod4 the five source contains {13,7}, abundance 16/13, and for e=4 mod8 it contains {313,157,79}, abundance 320/313. Hence F(D2)<13/8 or <313/160 respectively. The same forced forests block 7 or 79 from binary packets, respectively.
+
+For c_1<=27, F(S_1)<T_c1/lambda, so T_c1/lambda>=4/3 is necessary, with lower bound max(4/3,L_c1). For c_1>=28 use lower bound 4/3 and discount zero. Define discount delta(c)=max(0,28-c) for positive c. For the base and arbitrary collection of positive nonbase packets, only low-charge packets contribute a discount. Their labels must admit an injection into the three unblocked anchors and the product of their L_c times the base lower bound must be strictly below the binary source cap. Therefore this is a finite exact calculation IN THE LOW-CHARGE SPACE, not a finite search over a or e.
+
+The executed certificate enumerates all multisets of at most three low charges and all permitted base choices; independently it enumerates direct assignments of charges or absence to each of the three anchors. Both methods give:
+e=2 mod4: maximum total discount 29 (100 surviving relaxed multiset/base profiles); e=4 mod8: maximum total discount 53 (834 profiles). The latter maximizing profile has base charge 2 and one nonbase charge 1; the former includes base charge 2 and nonbase charge 25. These are relaxed necessary profiles, not actual H2 solutions. Thus for ANY number N_+ of positive binary packets, including the base, X>=28 N_+-29 or X>=28 N_+-53 respectively. No additional cap on N_+, number of roots, leaf count, branch or depth. For arbitrary collections of 3-free flat positive-charge packets with combined product <3/2 or <2 and all four anchors available, the same certificate gives total discount <=48 or <=60, hence respective lower bounds 28N-48 and 28N-60. In particular the <3/2 version applies to any such collection in the odd-e binary branch, where 3 is supplied by the five source and F(D2)<3/2.
+
+## 4. Consequences for unbounded exponent sizes
+
+Prior divisibility-transfer-20261205/PROOF.md M4, with its original k>=3 and 8 not dividing e hypotheses, proves every even-radical packet and every squarefree odd-radical packet has positive charge. For t=omega(u)>=1 and u=prod q^j_q, their count C(u)=[prod(1+j_q)+prod(1-j_q)]/2+2^(t-1), C(1)=1. Since N_+>=C(u), obtain
+X>=28 C(u)-D_e, e>=X, D_e=29 or53 by the two even classes.
+In particular 2^omega(u)<=(X+D_e)/28. For t>=2, counting all squarefree divisors plus those with one repeated prime power and an odd subset of the other distinct primes yields C(u)>=2^t+2^(t-2)(Omega(u)-t), hence
+28[2^t+2^(t-2)(Omega(u)-t)]<=X+D_e.
+For u=q^j, the inherited first-positive/no-consecutive-pure prime-power layers give N_+>=1+ceil(j/2), so 28(1+ceil(j/2))<=X+D_e. These are true constraints on the multiplicities of arbitrary primes, not bounds obtained by scanning exponent values. For fixed e, its five-source forest is intrinsic if admissible, so X=e-W(D5) is actually determined; using X rather than e may improve the tests. None of these inequalities bounds the sizes of the odd exponent primes or k. Existing asymptotic polylogarithmic divisor estimates remain in force; no claim of asymptotic improvement.
+
+## 5. Verification and sources
+
+Local Python standard-library exact audit run twice, identical outputs by cmp. SHA-256 of audit.py: 3085e5944c2b973fcefa27226909998dc28ae8f111f2c081c4cbc25c12757487. SHA-256 of verification.json: ab0849f5af6281d5c9c3f9d4edbd0c69751c7be62e8e9efec886e7c301ea31d0. Independent assignment enumeration checks each maximum. This does not prove general finiteness by computation: infinite leaf-path coverage and normalization are proved symbolically; computation verifies explicit finite rational certificates. Prior flat-packet constants independently reevaluated using Fraction: 1.2043897023816703, 1.5501446144278914, 1.5898919122337347. No new Lean kernel check or official checker/submission; no active module change. Public problem https://www.erdosproblems.com/1052 remains OPEN, Formal Conjectures research open; working report https://www.erdosproblemaday.com/report/1052 rechecked, Subbarao-Warren (1966) DOI 10.4153/CMB-1966-018-4 fixed-component/prime-count finiteness, Graham (1989) Fibonacci Quarterly 27 pp317-321 squarefree odd part and path method. Prior sources and related proofs compared; not a full new review of all literature.
+
+Unresolved: a uniform bound on positive flat packet's exponent at fixed charge, including few growing exponent primes and the growing dyadic scale. The finite anchor hierarchy does not establish this; moving ancestor roots and multiple infinite rays remain. Original H2 and #1052 open; no percentage increase.
