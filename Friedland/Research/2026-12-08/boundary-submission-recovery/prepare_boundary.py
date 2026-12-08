@@ -660,16 +660,16 @@ def assemble(repo,out):
         print('ASSEMBLED_96_CANDIDATES_NOT_LEAN_VERIFIED',manifest['counts'],flush=True)
 
 
-def verify_diagnostics(repo,folder,full=False):
+def verify_diagnostics(repo,folder,full=False,cases=(10,28)):
     """Run standalone checks only, in the pinned research environment.
     Fail closed on compiler failure, timeout, or unrecognized axiom output.
     """
     repo=repo.resolve();folder=folder.resolve();require((repo/'lean-toolchain').read_text().strip()=='leanprover/lean4:v4.33.1','unexpected Lean toolchain')
     allowed={'propext','Classical.choice','Quot.sound'}
-    for m in (10,28):
+    for m in cases:
         for kind in (['Conditional','Full'] if full else ['Conditional']):
             file=folder/f'B{m}{kind}.lean';require(file.is_file(),'missing '+str(file))
-            log=folder/(file.stem+'.log');cmd=['lake','env','lean','-j1','-M6500','-DautoImplicit=false','-DrelaxedAutoImplicit=false',str(file)]
+            log=folder/(file.stem+'.log');cmd=['lake','env','lean','-j1','-M6500','-DautoImplicit=false','-DrelaxedAutoImplicit=false','-DElab.async=false','--profile',str(file)]
             with log.open('w',encoding='utf-8') as f:
                 run=subprocess.run(cmd,cwd=repo,stdout=f,stderr=subprocess.STDOUT,timeout=900 if kind=='Conditional' else 2400)
             result=log.read_text(errors='replace');print(result[-6000:],flush=True);require(run.returncode==0,'Lean failure '+file.name)
@@ -680,9 +680,9 @@ def verify_diagnostics(repo,folder,full=False):
     print('NOT_OFFICIAL_ANCESTOR_OR_CHECKER_ACCEPTANCE',flush=True)
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--certificates',type=Path);p.add_argument('--out',type=Path,required=True);p.add_argument('--diagnostics',action='store_true');p.add_argument('--assemble',action='store_true');p.add_argument('--repo',type=Path);p.add_argument('--verify-diagnostics',action='store_true');p.add_argument('--full',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--certificates',type=Path);p.add_argument('--out',type=Path,required=True);p.add_argument('--diagnostics',action='store_true');p.add_argument('--assemble',action='store_true');p.add_argument('--repo',type=Path);p.add_argument('--verify-diagnostics',action='store_true');p.add_argument('--full',action='store_true');p.add_argument('--case',type=int,choices=(10,28),action='append');a=p.parse_args()
     if a.verify_diagnostics:
-        require(a.repo is not None,'verification requires --repo');verify_diagnostics(a.repo,a.out,a.full);return
+        require(a.repo is not None,'verification requires --repo');verify_diagnostics(a.repo,a.out,a.full,tuple(a.case or (10,28)));return
     if a.assemble:
         require(a.repo is not None,'assembly requires --repo');assemble(a.repo,a.out);return
     require(a.certificates is not None,'boundary generation requires --certificates')

@@ -88,6 +88,11 @@ jobs:
           if-no-files-found: error
   lean-conditional:
     needs: assemble
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case: [10, 28]
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -104,27 +109,33 @@ jobs:
         with:
           name: standalone-boundary-diagnostics
           path: ${{ runner.temp }}/boundary-diagnostics
+      - name: Restore existing pinned Lean dependency cache without saving duplicates
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake
+          key: lake-Linux-X64-3000596d704f59b6df5e67c1632d260077e1b74e1b501dc4471251c10634bb8f-01dec23df2435fd3f2eb46123760a0a93b84002b80a8778aca99a946270d407a-33973af8020d3b8929dead7fad6f1db4ef06c293
       - uses: leanprover/lean-action@v1.7.1
         with:
           build: 'false'
           test: 'false'
           lint: 'false'
           use-mathlib-cache: 'true'
-          use-github-cache: 'true'
+          use-github-cache: 'false'
           leanchecker: 'false'
           axiom-audit: 'false'
       - name: Check standalone algebra with explicit numerical assumptions
         shell: bash
         env:
-          RUN_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
+          RUN_FULL: ${{ github.event_name == 'push' || inputs.full }}
+          BOUNDARY_CASE: ${{ matrix.case }}
         run: |
           args=()
           if [[ "$RUN_FULL" == 'true' ]]; then args+=(--full); fi
-          python3 'Friedland/Research/2026-12-08/boundary-submission-recovery/prepare_boundary.py' --verify-diagnostics --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/boundary-diagnostics" "${args[@]}"
+          python3 'Friedland/Research/2026-12-08/boundary-submission-recovery/prepare_boundary.py' --verify-diagnostics --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/boundary-diagnostics" --case "$BOUNDARY_CASE" "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: standalone-diagnostic-logs
+          name: standalone-diagnostic-logs-b${{ matrix.case }}
           path: ${{ runner.temp }}/boundary-diagnostics/*.log
           retention-days: 3
           if-no-files-found: ignore
