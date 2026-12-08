@@ -16,3 +16,11 @@ Created through the GitHub connector on 2026-12-03 (JST). Initial read-back succ
 ## Current operation
 
 The environment smoke check passed on run 47010898739. The first migrated research batch passed on run 47012643505 (head 394fa1556a4ea42b776148da89e6d0c627aa46e5). See VERIFICATION_BATCH_20261203.md. No open conjecture is thereby solved. Both active research automations and the December 13 comparison use this repository. Old-repository Contents API still returns 429; avoid repeated requests. Use the bounded migration plan for local exact-blob recovery, not a whole-repository diff.
+
+## Lightweight formal submission transport (2026-12-08)
+
+Use [tools/submissions/submit_packet.py](tools/submissions/README.md) for already reviewed, additive-only packets. Validate offline first; `--prepare` fetches only official upstream `main` with `--depth=1 --filter=blob:none` and prepares an isolated local commit. `--submit` requires the reviewed digest and PR body, uses a dedicated fork branch, and verifies every submitted blob. This does not run Lean, acquire a lease, or establish official acceptance; check target eligibility and the official checker separately.
+
+Retain the same branch and work directory after an interrupted write. The helper checks for an existing matching PR before writing, refuses unexpected saved/live head changes, serializes one work directory with an exclusive lock, and stops on 429, 5xx or timeout without automatic retries. The [existing Friedland PR #227367](https://github.com/lefttosolve2/open-math-agents/pull/227367), branch `friedland-h1-main-20261208`, must not be resubmitted under a new branch.
+
+Selective authenticated Git/API operations succeeded on December 8 even though earlier Contents API requests returned 429. This is evidence that this submission route worked, not that the rate limit has permanently disappeared. Avoid all-branch fetches and large source uploads through JSON APIs. Preserve the old fork's unique commit history and cited verification runs. See the [cleanup report and reversible ref archive](maintenance/2026-12-08/submit-cleanup/REPORT.md); the small submission workspace is separate from the repository's historical storage size.
