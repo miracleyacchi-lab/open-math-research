@@ -1,189 +1,83 @@
 {
-  "schema_version": 3,
-  "archive_update_kind": "friedland_h1_20261208",
-  "recorded_at_utc": "2026-12-08T09:31:04Z",
+  "schema_version": 4,
+  "archive_update_kind": "friedland_h1_delivery_v2",
+  "recorded_at_utc": "2026-12-08T12:33:23.101577+00:00",
   "current": {
-    "root_reduction": {
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
-      "number": 169348,
-      "state": "closed",
-      "merged": true,
-      "merged_at": "2026-12-08T07:11:06Z",
-      "merge_commit_sha": "b9b49a39aca29b69856b326d8e727f00147a13fb",
-      "head_sha": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
-      "changed_files": 1,
-      "observed_at_utc": "2026-12-08 07:16:30 UTC"
-    },
-    "new_candidate_files": 96,
-    "reduction_files": 25,
-    "proof_candidate_files": 71,
-    "official_accepted_new_files": 0,
-    "h1_officially_accepted": false,
-    "seven_slice_status": "complete candidate dependency coverage; acceptance remains conditional",
-    "nonseven_H2_status": "four child propositions remain open; no proofs supplied by this packet",
+    "prepared_source_set_sha256": "598aaa21ad5415444eb8f51bfab90600c1adebdef9fec4ec0885f64d07660fb9",
+    "prepared_commit": "ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f",
+    "prepared_tree": "f4ffb1859c68c078ee82048fa5927b7807a94ca7",
+    "candidate_files": 98,
+    "reductions": 25,
+    "proofs": 73,
+    "total_source_bytes": 27276529,
+    "current_packet_published": true,
+    "local_unconditional_H1_checked": true,
+    "official_H1_accepted": false,
     "nonseven_open_children": [
-      "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.H1",
-      "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2",
-      "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.H3",
-      "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.H4"
+      {
+        "child": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.H1",
+        "parent_reduction": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+        "candidate_providers": []
+      },
+      {
+        "child": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.H2",
+        "parent_reduction": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+        "candidate_providers": []
+      },
+      {
+        "child": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.H3",
+        "parent_reduction": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+        "candidate_providers": []
+      },
+      {
+        "child": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.H4",
+        "parent_reduction": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
+        "candidate_providers": []
+      }
     ],
-    "full_Friedland_claim": false,
-    "local_checks_do_not_equal_official_acceptance": true,
-    "readback": {
-      "schema_version": 1,
-      "observed_at_utc": "2026-12-08T09:31:04Z",
-      "fork_repository": "miracleyacchi-lab/open-math-agents",
-      "branch": "submission/friedland-eight-candidates-20261208",
-      "head": "49a648823fd1aa9cb66de8886ac7da590f8af5f1",
-      "source_set_sha256": "047ddc5b274bcf1ab0baa71cf62b115bdb8153fca86c3a542503d3ef60be0e8e",
-      "fork_readback_verified": true,
-      "fork_ref_readback": {
-        "ref": "refs/heads/submission/friedland-eight-candidates-20261208",
-        "node_id": "REF_kwDOV-1AZdoAOXJlZnMvaGVhZHMvc3VibWlzc2lvbi9mcmllZGxhbmQtZWlnaHQtY2FuZGlkYXRlcy0yMDI2MTIwOA",
-        "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/refs/heads/submission/friedland-eight-candidates-20261208",
-        "object": {
-          "sha": "49a648823fd1aa9cb66de8886ac7da590f8af5f1",
-          "type": "commit",
-          "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/commits/49a648823fd1aa9cb66de8886ac7da590f8af5f1"
-        }
-      },
-      "upstream_repository": "lefttosolve2/open-math-agents",
-      "pr": null,
-      "no_pr": true,
-      "official_matching_prs": [],
-      "attempts": [
-        {
-          "action": "Initial 96-source native push",
-          "record": "H1_96_PUSH_RESULT.json",
-          "result": {
-            "exit_code": 0,
-            "stdout": "To https://github.com/miracleyacchi-lab/open-math-agents.git\n \tf4fc29df80143b491e3aba28f8b2caf07816f0ec:refs/heads/submission/friedland-eight-candidates-20261208\t7f1f319..f4fc29d\nDone\n",
-            "stderr": "",
-            "completed_at_utc": "2026-12-08T08:53:56.712317+00:00",
-            "elapsed_seconds": 30.378,
-            "commit": "f4fc29df80143b491e3aba28f8b2caf07816f0ec",
-            "previous_head": "7f1f319d9e9a92427beb0dc91fb366414d7ae132",
-            "force": false,
-            "file_count": 96,
-            "packet_source_set_sha256": "a80bde494844d50cc6457c3899861e4772bec5733cf6894d6cd3afdd112ebaab"
-          }
-        },
-        {
-          "action": "Corrected-source native push, first attempt",
-          "record": "H1_FINAL_PUSH_RESULT.json",
-          "result": {
-            "exit_code": 1,
-            "stdout": "To https://github.com/miracleyacchi-lab/open-math-agents.git\n!\t49a648823fd1aa9cb66de8886ac7da590f8af5f1:refs/heads/submission/friedland-eight-candidates-20261208\t[remote rejected] (fatal error in commit_refs_rules\n)\nDone\n",
-            "stderr": "remote: fatal error in commit_refs_rules        \nerror: failed to push some refs to 'https://github.com/miracleyacchi-lab/open-math-agents.git'\n",
-            "completed_at_utc": "2026-12-08T09:16:47.435197+00:00",
-            "elapsed_seconds": 22.749,
-            "commit": "49a648823fd1aa9cb66de8886ac7da590f8af5f1",
-            "previous_head": "f4fc29df80143b491e3aba28f8b2caf07816f0ec",
-            "force": false,
-            "file_count": 96,
-            "packet_source_set_sha256": "047ddc5b274bcf1ab0baa71cf62b115bdb8153fca86c3a542503d3ef60be0e8e"
-          }
-        },
-        {
-          "action": "Non-forced API reference update",
-          "record": "H1_FINAL_REF_UPDATE_RESULT.json",
-          "result": {
-            "exit_code": 1,
-            "stdout": "",
-            "stderr": "unexpected end of JSON input\n",
-            "completed_at_utc": "2026-12-08T09:19:46.649897+00:00",
-            "elapsed_seconds": 13.543,
-            "force": false,
-            "expected_parent": "f4fc29df80143b491e3aba28f8b2caf07816f0ec",
-            "commit": "49a648823fd1aa9cb66de8886ac7da590f8af5f1"
-          }
-        },
-        {
-          "action": "Corrected-source native push, successful retry",
-          "record": "H1_FINAL_PUSH_RETRY_RESULT.json",
-          "result": {
-            "exit_code": 0,
-            "stdout": "To https://github.com/miracleyacchi-lab/open-math-agents.git\n \t49a648823fd1aa9cb66de8886ac7da590f8af5f1:refs/heads/submission/friedland-eight-candidates-20261208\tf4fc29d..49a6488\nDone\n",
-            "stderr": "",
-            "completed_at_utc": "2026-12-08T09:21:55.976470+00:00",
-            "elapsed_seconds": 21.61,
-            "commit": "49a648823fd1aa9cb66de8886ac7da590f8af5f1",
-            "previous_head_readback": "f4fc29df80143b491e3aba28f8b2caf07816f0ec",
-            "force": false
-          }
-        },
-        {
-          "action": "REST PR creation, API version 2026-03-10",
-          "record": "H1_FINAL_PR_CREATE_RESULT.json",
-          "result": {
-            "exit_code": 1,
-            "stdout": "",
-            "stderr": "unexpected end of JSON input\n",
-            "completed_at_utc": "2026-12-08T09:22:47.206330+00:00",
-            "elapsed_seconds": 12.492,
-            "api_version": "2026-03-10",
-            "head": "49a648823fd1aa9cb66de8886ac7da590f8af5f1",
-            "source_files": 96,
-            "request_body_bytes": 4916
-          }
-        },
-        {
-          "action": "Minimal-response GraphQL PR creation",
-          "record": "H1_MINIMAL_GRAPHQL_CREATE_RESULT.json",
-          "result": {
-            "exit_code": 1,
-            "stdout": "<html>\n<head><title>502 Bad Gateway</title></head>\n<body>\n<center><h1>502 Bad Gateway</h1></center>\n<hr><center>nginx</center>\n</body>\n</html>\n",
-            "stderr": "gh: HTTP 502\n",
-            "completed_at_utc": "2026-12-08T09:25:46.851735+00:00",
-            "elapsed_seconds": 14.684,
-            "head": "49a648823fd1aa9cb66de8886ac7da590f8af5f1",
-            "response_fields": [
-              "id",
-              "number",
-              "url"
-            ]
-          }
-        },
-        {
-          "action": "Browser PR comparison page and one reload",
-          "result": "HTTP 500 after reload",
-          "issue_id": "8640fe70-11e4-44c9-b76f-d8b96c851837",
-          "url": "https://github.com/lefttosolve2/open-math-agents/compare/main...miracleyacchi-lab:submission/friedland-eight-candidates-20261208?expand=1"
-        }
-      ],
-      "official_verification": {
-        "status": "not_submitted_new_PR_creation_blocked",
-        "accepted_candidate_count": 0,
-        "h1_accepted": false
-      },
-      "b85_outcome": "full_standalone_passed",
-      "b85_evidence": [
-        "seven-work/profiling/B85FullCandidate.resources.json",
-        "seven-work/profiling/B85FullTargetAudit.resources.json",
-        "seven-work/profiling/B85FullCandidate.replay.resources.json",
-        "seven-work/b85-candidate/VERIFICATION.json",
-        "seven-work/b85-candidate/PROVENANCE.json",
-        "seven-work/b85-candidate/B85_VERIFICATION.md"
-      ],
-      "research_base_commit": "31bb229cacd01f21f6e544af7055859b6282ec7f",
-      "task_status": "continuing_full_H1_validation",
-      "snapshot_note": "This is a verified delivery checkpoint. The complete H1 validation continues; PR creation is externally blocked."
+    "complete_Friedland_conjecture_claimed": false
+  },
+  "history": {
+    "previous_published_research_commit": "370fa53948b01cde898d848437023dd6f6584a4d",
+    "previous_record_sha256": {
+      "README.md": "9382401ae1ecf7749d64397e7ee0ca88fc0d9df535ed58b3f7a36f58544524ca",
+      "PR_BODY.md": "b2667a2a959b09233c20c1bdcd08dfc8631afeba5c583b2c2704f8de32899a85",
+      "PR_TITLE.txt": "ce4173afd978ca76a824491b57931cbd3ea4ff5b6e9d863457ed8e36771c9e74",
+      "BATCH_MANIFEST.json": "8770b30e4e0ea56939bb1078c50a467d8ae940422f24efc6a756f77eea91d471",
+      "PUBLICATION.json": "bca15586c3ea0faae16e348ffef2ebc3d91906838cf47d8ffff45732ddf60d48",
+      "VERIFICATION.json": "a81c63d1d01a89399995af18ff8c98fca25a8e8d670244606952707a7ecb17ef",
+      "PROVENANCE.json": "aec68139c9c643a023aeb4f0e28d456d6f4bc5724b953583739f4b5aaee3a1d0",
+      "REMAINING_SEVEN_FEASIBILITY.md": "e9067f6ebcc8ce45a887d9b8bf6bc98da19e166980d93548b56ff79034f30258",
+      "FORMALIZATION_INVENTORY.json": "bde22d366c33bc4fbf8ca9f8e78c6af6c55ec3833830e8b44076734295a8e53d",
+      "CHECKER_PROVENANCE.json": "ba0ab3f2b19bd623bb93e09c75f701c9aafbfc897b9cddc0c93b7ad4e3212923",
+      "RESUBMIT.md": "21e8de8a976539d6e8f396fb22227200c37386212a3ceea5ff1c47aa90809d5f",
+      "RESUBMIT_VERIFICATION.json": "e0a7326ca882a547c6ac4ffa050c08f82a01c0d155808ca1fd32743669bcffef",
+      "LEDGER_ENTRY.md": "9270c5889df4e0def5675eeb42593220cd2cf9cc353981fdaa71b0d45a571696"
     },
-    "source_set_sha256": "047ddc5b274bcf1ab0baa71cf62b115bdb8153fca86c3a542503d3ef60be0e8e",
-    "total_source_bytes": 27371141,
-    "candidate_storage": "public fork at the exact read-back commit; not duplicated into the research nine-source archive",
-    "research_metadata_preparation": "local only; root publishes with a separately checked compare-and-swap and appends the current LEDGER without rewriting its prefix"
+    "historical_records_available_at": "https://github.com/miracleyacchi-lab/open-math-research/tree/370fa53948b01cde898d848437023dd6f6584a4d/Friedland/Submissions/2026-12-08/formal-submit",
+    "original_nine_source_sha256": {
+      "files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
+      "files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
+      "files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
+      "files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
+      "files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
+      "files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
+      "files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
+      "files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
+      "files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71"
+    },
+    "historical_patches_unchanged": true
   },
   "files": [
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
       "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1",
       "type": "reduction",
-      "group": "frozen_original_eight",
-      "bytes": 303387,
-      "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
-      "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83",
-      "origin": "/workspace/scratch/6704817dcc7c/research/Friedland/Submissions/2026-12-08/formal-submit/files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
+      "group": "seven_reduction_with_separate_global_boundaries",
+      "bytes": 78472,
+      "sha256": "c78ad87c3582945ac494df7c765343952a7303a13d478638c6524aa4a4fceb64",
+      "git_blob": "e9b2fc1dd986ce226c6c8bf8e3796ceca5a2dbf5",
+      "origin": "/workspace/scratch/6704817dcc7c/closure-work/h1-98-prepared/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
       "unchanged_from_origin": true,
       "imports": [
         "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1",
@@ -204,12 +98,11 @@
       "packet_dependencies": [],
       "hypothesis_characters": [
         367,
-        636,
+        651,
         308,
         589
       ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
-      "copied_into_research_archive": false
+      "conditional_H_and_main_check": "passed_exact_standalone_context"
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
@@ -244,9 +137,7 @@
         302,
         302,
         308
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
@@ -271,9 +162,7 @@
       "topological_position": 3,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
@@ -298,23 +187,32 @@
       "topological_position": 4,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
       "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3",
       "type": "proof",
-      "group": "frozen_original_eight",
-      "bytes": 123112,
-      "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
-      "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b",
-      "origin": "/workspace/scratch/6704817dcc7c/research/Friedland/Submissions/2026-12-08/formal-submit/files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
+      "group": "original_eight_with_checked_s9_replacement",
+      "bytes": 301521,
+      "sha256": "c749f1d5ec32be54aa8770f64733172eeb68fe6b0426fbdfd3f6cd7f1e63502f",
+      "git_blob": "386676b040e5ecd2e43759b6a823722d4df06cff",
+      "origin": "/workspace/scratch/6704817dcc7c/seven-work/h1-integration/prepared/seed9-radix/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
       "unchanged_from_origin": true,
       "imports": [
         "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H1_R1",
-        "Mathlib"
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Data.Nat.Bitwise",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Ring.GeomSum",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.IntervalCases",
+        "Mathlib.Tactic.NormNum"
       ],
       "module": null,
       "target_id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3",
@@ -326,8 +224,11 @@
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean"
       ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
-      "copied_into_research_archive": false
+      "standalone_full_check": "passed_complete_radix_body",
+      "literal_parent_target_check": "passed_exact_H3_copy",
+      "allowed_axioms_only": true,
+      "standalone_full_check_evidence": "evidence/S9_RADIX_VERIFICATION.json",
+      "standalone_full_check_evidence_sha256": "0aae6cc1a5e5da76fd60bd65997649c132fab636d72c8fb77b4830e78fc7a9d9"
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
@@ -352,19 +253,17 @@
       "topological_position": 6,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.lean",
       "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1",
       "type": "reduction",
       "group": "new_boundary_split_and_proofs",
-      "bytes": 2178,
-      "sha256": "9c7b1966bf2481a555f40cd2fdcbbabb2322ace769a9522e31898f9bc12592f6",
-      "git_blob": "c3c1995784bc2d40ac78226920767fbd50d92866",
-      "origin": "/workspace/scratch/6704817dcc7c/coverage-work/b10/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.lean",
+      "bytes": 3801,
+      "sha256": "8fb8330cc6e0b2a30323c17ee658b5d4908f2ea70e62676608170100075e86f7",
+      "git_blob": "d40b969647063ccfa9cabad65d90ade2bc738d79",
+      "origin": "/workspace/scratch/6704817dcc7c/closure-work/h1-98-prepared/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.lean",
       "unchanged_from_origin": true,
       "imports": [
         "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1"
@@ -373,7 +272,9 @@
       "target_id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2",
       "child_ids": [
         "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H1",
-        "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2"
+        "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2",
+        "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H3",
+        "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H4"
       ],
       "static_lint": "passed",
       "full_official_verification": "pending",
@@ -384,20 +285,21 @@
       ],
       "hypothesis_characters": [
         586,
+        586,
+        581,
         586
       ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.lean",
-      "copied_into_research_archive": false
+      "conditional_H_and_main_check": "passed_exact_standalone_context"
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H1.lean",
       "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H1",
       "type": "proof",
       "group": "new_boundary_split_and_proofs",
-      "bytes": 364297,
-      "sha256": "eee2cb0c855be4455538fc5e7a4d5bb5ab2a93eb7dc7719fa29a3ef5c67ec7d3",
-      "git_blob": "1f1510e07e041628f51503822a81caebdffc9c7c",
-      "origin": "/workspace/scratch/6704817dcc7c/coverage-work/b10/prime11-fixed/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H1.lean",
+      "bytes": 68144,
+      "sha256": "1c3641172ba9cc38f8d33058a4607608789eabd1b8b53ed8a19e79dec21f802b",
+      "git_blob": "39c18ff3cf4a38c4404ebcd17f88e0f20167f146",
+      "origin": "/workspace/scratch/6704817dcc7c/coverage-work/b10/gf3-alternative/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H1.lean",
       "unchanged_from_origin": true,
       "imports": [
         "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H2_R1",
@@ -413,24 +315,38 @@
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.lean"
       ],
-      "conditional_algebra_check": "passed_after_explicit_prime11_instance; finite_certificate_full_check_pending",
-      "conditional_algebra_source_sha256": "f53622677a43365bfc7f724261f2b9398930732e6727bbdc0e64e919d1ba1871",
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H1.lean",
-      "copied_into_research_archive": false
+      "standalone_full_check": "passed_complete_unconditional_GF3_body",
+      "literal_parent_target_check": "passed_exact_H1_copy",
+      "allowed_axioms_only": true,
+      "standalone_full_check_evidence": "evidence/B10_GF3_VERIFICATION.json",
+      "historical_GF11_conditional_check": {
+        "conditional_algebra_check": "passed_after_explicit_prime11_instance; finite_certificate_full_check_pending",
+        "conditional_algebra_source_sha256": "f53622677a43365bfc7f724261f2b9398930732e6727bbdc0e64e919d1ba1871"
+      },
+      "standalone_full_check_evidence_sha256": "e98f76506c9fe3e6acb29dae47d9ef541b80b625f7b780f8d7844dd67a8b67e8"
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2.lean",
       "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2",
       "type": "proof",
       "group": "new_boundary_split_and_proofs",
-      "bytes": 360608,
-      "sha256": "167c3abfbb91fcb92b131393d4ceeae16cd896db4c16b54f808f478a6763472a",
-      "git_blob": "95610fc6464df7a968ac98ff4ccc3346f5ad08be",
-      "origin": "/workspace/scratch/6704817dcc7c/coverage-work/b28/aggregated/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+      "bytes": 366537,
+      "sha256": "35d36d6b8f472adf17ca2fe00013702381281a1ceb8a6f7a202ee999837d65ce",
+      "git_blob": "6c415940cbda0bfe6169cd6e68d59b90a6269323",
+      "origin": "/workspace/scratch/6704817dcc7c/coverage-work/b28/verified-ranges/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2.lean",
       "unchanged_from_origin": true,
       "imports": [
         "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H2_R1",
-        "Mathlib"
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.Nat.Bitwise",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.SplitIfs",
+        "Mathlib.Tactic.IntervalCases"
       ],
       "module": null,
       "target_id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2",
@@ -442,8 +358,86 @@
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.lean"
       ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2.lean",
-      "copied_into_research_archive": false
+      "standalone_full_check": "passed_complete_staged_unconditional_proof",
+      "literal_parent_target_check": "passed_exact_current_H2_copy",
+      "allowed_axioms_only": true,
+      "standalone_full_check_evidence": "evidence/B28_RANGES_VERIFICATION.json",
+      "standalone_full_check_evidence_sha256": "4c82cd3dc9cf7d42bceb66d22548a593d63a3beb1e80b78f8d6cdd6d7f77aa3c",
+      "source_correspondence": "evidence/B28_SOURCE_CORRESPONDENCE.json",
+      "monolithic_default_async_compile": "not_run",
+      "separate_kernel_replay": "not_run"
+    },
+    {
+      "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H3.lean",
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H3",
+      "type": "proof",
+      "bytes": 79160,
+      "sha256": "98526379b3af5a3c7929f612ff4be64e708005dd113895980f9dc1a326c4b31d",
+      "git_blob": "49fbcbbaead01f65626b96e3d735dfe71d497d57",
+      "imports": [
+        "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H2_R1",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.Nat.Bitwise",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.SplitIfs"
+      ],
+      "target_id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H3",
+      "static_lint": "passed",
+      "full_official_verification": "pending",
+      "official_acceptance": false,
+      "topological_position": 10,
+      "origin": "/workspace/scratch/6704817dcc7c/seven-work/h1-integration/prepared/global-borders/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H3.lean",
+      "unchanged_from_origin": true,
+      "group": "checked_global_boundary_proofs",
+      "standalone_complete_proof": "passed_staged_unconditional",
+      "exact_literal_parent_child": "passed",
+      "canonical_official_ancestor_wrapper_compile": "not_run",
+      "standalone_verification_evidence": "evidence/B9_VERIFICATION.json",
+      "packet_dependencies": [
+        "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.lean"
+      ]
+    },
+    {
+      "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H4.lean",
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H4",
+      "type": "proof",
+      "bytes": 161335,
+      "sha256": "bd99fc85bfdec1da4a26a5d97efac952786a7d559795b3b5bb509f52986401df",
+      "git_blob": "269123f673cf43909bc8190b1949a057b7cf0e28",
+      "imports": [
+        "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H1_R1_H2_R1",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.Nat.Bitwise",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.SplitIfs"
+      ],
+      "target_id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H4",
+      "static_lint": "passed",
+      "full_official_verification": "pending",
+      "official_acceptance": false,
+      "topological_position": 11,
+      "origin": "/workspace/scratch/6704817dcc7c/seven-work/h1-integration/prepared/global-borders/coordinate-fixed/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H4.lean",
+      "unchanged_from_origin": true,
+      "group": "checked_global_boundary_proofs",
+      "standalone_complete_proof": "passed_staged_unconditional",
+      "exact_literal_parent_child": "passed",
+      "canonical_official_ancestor_wrapper_compile": "not_run",
+      "standalone_verification_evidence": "evidence/B15_VERIFICATION.json",
+      "packet_dependencies": [
+        "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.lean"
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.lean",
@@ -470,7 +464,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 10,
+      "topological_position": 12,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean"
       ],
@@ -479,9 +473,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
@@ -508,7 +500,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 11,
+      "topological_position": 13,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.lean"
       ],
@@ -517,9 +509,7 @@
         1818,
         1819,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
@@ -546,7 +536,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 12,
+      "topological_position": 14,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean"
       ],
@@ -555,9 +545,7 @@
         1817,
         1818,
         1818
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.lean",
@@ -579,12 +567,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 13,
+      "topological_position": 15,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.lean",
@@ -606,12 +592,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 14,
+      "topological_position": 16,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.lean",
@@ -633,12 +617,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 15,
+      "topological_position": 17,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.lean",
@@ -660,12 +642,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 16,
+      "topological_position": 18,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
@@ -692,7 +672,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 17,
+      "topological_position": 19,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean"
       ],
@@ -701,9 +681,7 @@
         1818,
         1818,
         1818
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.lean",
@@ -725,12 +703,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 18,
+      "topological_position": 20,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.lean",
@@ -752,12 +728,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 19,
+      "topological_position": 21,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H3.lean",
@@ -779,12 +753,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 20,
+      "topological_position": 22,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H4.lean",
@@ -806,12 +778,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 21,
+      "topological_position": 23,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.lean",
@@ -838,7 +808,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 22,
+      "topological_position": 24,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean"
       ],
@@ -847,9 +817,7 @@
         1818,
         1818,
         1819
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.H1.lean",
@@ -871,12 +839,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 23,
+      "topological_position": 25,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.H2.lean",
@@ -898,12 +864,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 24,
+      "topological_position": 26,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.H3.lean",
@@ -925,12 +889,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 25,
+      "topological_position": 27,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.H4.lean",
@@ -952,12 +914,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 26,
+      "topological_position": 28,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean",
@@ -984,7 +944,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 27,
+      "topological_position": 29,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean"
       ],
@@ -993,9 +953,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.H1.lean",
@@ -1017,12 +975,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 28,
+      "topological_position": 30,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.H2.lean",
@@ -1044,12 +1000,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 29,
+      "topological_position": 31,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.lean",
@@ -1071,12 +1025,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 30,
+      "topological_position": 32,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.lean",
@@ -1098,12 +1050,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 31,
+      "topological_position": 33,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
@@ -1130,7 +1080,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 32,
+      "topological_position": 34,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.lean"
       ],
@@ -1139,9 +1089,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean",
@@ -1168,7 +1116,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 33,
+      "topological_position": 35,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean"
       ],
@@ -1177,9 +1125,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.lean",
@@ -1201,12 +1147,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 34,
+      "topological_position": 36,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.lean",
@@ -1228,12 +1172,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 35,
+      "topological_position": 37,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.H3.lean",
@@ -1255,12 +1197,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 36,
+      "topological_position": 38,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.H4.lean",
@@ -1282,12 +1222,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 37,
+      "topological_position": 39,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean",
@@ -1314,7 +1252,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 38,
+      "topological_position": 40,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean"
       ],
@@ -1323,9 +1261,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.lean",
@@ -1347,12 +1283,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 39,
+      "topological_position": 41,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean",
@@ -1374,12 +1308,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 40,
+      "topological_position": 42,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3.lean",
@@ -1401,12 +1333,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 41,
+      "topological_position": 43,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H4.lean",
@@ -1428,12 +1358,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 42,
+      "topological_position": 44,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.lean",
@@ -1460,7 +1388,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 43,
+      "topological_position": 45,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean"
       ],
@@ -1469,9 +1397,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.lean",
@@ -1493,12 +1419,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 44,
+      "topological_position": 46,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H2.lean",
@@ -1520,12 +1444,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 45,
+      "topological_position": 47,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H3.lean",
@@ -1547,12 +1469,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 46,
+      "topological_position": 48,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H4.lean",
@@ -1574,12 +1494,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 47,
+      "topological_position": 49,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean",
@@ -1606,7 +1524,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 48,
+      "topological_position": 50,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.lean"
       ],
@@ -1615,9 +1533,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H1.lean",
@@ -1639,12 +1555,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 49,
+      "topological_position": 51,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H2.lean",
@@ -1666,12 +1580,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 50,
+      "topological_position": 52,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H3.lean",
@@ -1693,12 +1605,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 51,
+      "topological_position": 53,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H4.lean",
@@ -1720,12 +1630,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 52,
+      "topological_position": 54,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.lean",
@@ -1752,7 +1660,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 53,
+      "topological_position": 55,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.lean"
       ],
@@ -1761,9 +1669,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.lean",
@@ -1790,7 +1696,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 54,
+      "topological_position": 56,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.lean"
       ],
@@ -1799,9 +1705,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.H1.lean",
@@ -1823,12 +1727,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 55,
+      "topological_position": 57,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.lean",
@@ -1850,12 +1752,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 56,
+      "topological_position": 58,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.lean",
@@ -1877,12 +1777,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 57,
+      "topological_position": 59,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.H4.lean",
@@ -1904,12 +1802,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 58,
+      "topological_position": 60,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.lean",
@@ -1936,7 +1832,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 59,
+      "topological_position": 61,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.lean"
       ],
@@ -1945,9 +1841,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.lean",
@@ -1969,12 +1863,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 60,
+      "topological_position": 62,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.lean",
@@ -1996,12 +1888,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 61,
+      "topological_position": 63,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.lean",
@@ -2023,12 +1913,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 62,
+      "topological_position": 64,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.lean",
@@ -2050,12 +1938,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 63,
+      "topological_position": 65,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.lean",
@@ -2082,7 +1968,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 64,
+      "topological_position": 66,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.lean"
       ],
@@ -2091,9 +1977,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.lean",
@@ -2115,12 +1999,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 65,
+      "topological_position": 67,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H2.lean",
@@ -2142,12 +2024,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 66,
+      "topological_position": 68,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H3.lean",
@@ -2169,12 +2049,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 67,
+      "topological_position": 69,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.lean",
@@ -2196,12 +2074,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 68,
+      "topological_position": 70,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.lean",
@@ -2228,7 +2104,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 69,
+      "topological_position": 71,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.lean"
       ],
@@ -2237,9 +2113,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.H1.lean",
@@ -2261,12 +2135,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 70,
+      "topological_position": 72,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2.lean",
@@ -2288,12 +2160,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 71,
+      "topological_position": 73,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.H3.lean",
@@ -2315,12 +2185,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 72,
+      "topological_position": 74,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.H4.lean",
@@ -2342,12 +2210,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 73,
+      "topological_position": 75,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H3.R1.H4.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean",
@@ -2374,7 +2240,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 74,
+      "topological_position": 76,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.lean"
       ],
@@ -2383,9 +2249,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.lean",
@@ -2412,7 +2276,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 75,
+      "topological_position": 77,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean"
       ],
@@ -2421,9 +2285,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean",
@@ -2445,12 +2307,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 76,
+      "topological_position": 78,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H2.lean",
@@ -2472,12 +2332,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 77,
+      "topological_position": 79,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.lean",
@@ -2499,12 +2357,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 78,
+      "topological_position": 80,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H4.lean",
@@ -2526,12 +2382,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 79,
+      "topological_position": 81,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean",
@@ -2558,7 +2412,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 80,
+      "topological_position": 82,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean"
       ],
@@ -2567,9 +2421,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.lean",
@@ -2591,12 +2443,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 81,
+      "topological_position": 83,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.lean",
@@ -2618,12 +2468,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 82,
+      "topological_position": 84,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.lean",
@@ -2645,12 +2493,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 83,
+      "topological_position": 85,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.lean",
@@ -2672,12 +2518,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 84,
+      "topological_position": 86,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.lean",
@@ -2704,7 +2548,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 85,
+      "topological_position": 87,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean"
       ],
@@ -2713,9 +2557,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.lean",
@@ -2737,12 +2579,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 86,
+      "topological_position": 88,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H2.lean",
@@ -2764,12 +2604,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 87,
+      "topological_position": 89,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.lean",
@@ -2791,12 +2629,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 88,
+      "topological_position": 90,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.lean",
@@ -2818,12 +2654,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 89,
+      "topological_position": 91,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.lean",
@@ -2850,7 +2684,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 90,
+      "topological_position": 92,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.lean"
       ],
@@ -2859,9 +2693,7 @@
         1820,
         1820,
         1820
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H1.lean",
@@ -2883,12 +2715,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 91,
+      "topological_position": 93,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H1.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H2.lean",
@@ -2910,12 +2740,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 92,
+      "topological_position": 94,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H2.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H3.lean",
@@ -2937,12 +2765,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 93,
+      "topological_position": 95,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H3.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H4.lean",
@@ -2964,12 +2790,10 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 94,
+      "topological_position": 96,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.lean"
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H4.lean",
-      "copied_into_research_archive": false
+      ]
     },
     {
       "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
@@ -2998,7 +2822,7 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 95,
+      "topological_position": 97,
       "packet_dependencies": [
         "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean"
       ],
@@ -3018,9 +2842,7 @@
         "official_wrapper_ancestor_chain": "not_checked"
       },
       "b85_full_verification_record": "evidence/B85_VERIFICATION.json",
-      "b85_full_verification_sha256": "cac008d53ccb14d18102b42159b0b9cb5c31a16b284c167cc5f4916f93104e02",
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
-      "copied_into_research_archive": false
+      "b85_full_verification_sha256": "cac008d53ccb14d18102b42159b0b9cb5c31a16b284c167cc5f4916f93104e02"
     },
     {
       "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
@@ -3047,65 +2869,16 @@
       "static_lint": "passed",
       "full_official_verification": "pending",
       "official_acceptance": false,
-      "topological_position": 96,
+      "topological_position": 98,
       "packet_dependencies": [],
       "hypothesis_characters": [
         565,
         616,
         594,
         613
-      ],
-      "public_source_url": "https://github.com/miracleyacchi-lab/open-math-agents/blob/49a648823fd1aa9cb66de8886ac7da590f8af5f1/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
-      "copied_into_research_archive": false
+      ]
     }
   ],
-  "immutable_original_nine": {
-    "files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean": {
-      "bytes": 138351,
-      "sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
-      "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a"
-    },
-    "files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean": {
-      "bytes": 215982,
-      "sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
-      "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5"
-    },
-    "files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean": {
-      "bytes": 123112,
-      "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
-      "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b"
-    },
-    "files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean": {
-      "bytes": 459973,
-      "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
-      "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9"
-    },
-    "files/proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean": {
-      "bytes": 174429,
-      "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
-      "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593"
-    },
-    "files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean": {
-      "bytes": 2482,
-      "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
-      "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4"
-    },
-    "files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean": {
-      "bytes": 303387,
-      "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
-      "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83"
-    },
-    "files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean": {
-      "bytes": 5004,
-      "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
-      "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6"
-    },
-    "files/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean": {
-      "bytes": 2402,
-      "sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
-      "git_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc"
-    }
-  },
   "source_set_digest_definition": "SHA256 of SHA256SUMS, UTF-8, relative filenames lexicographically sorted, newline terminated",
   "topological_submission_order": [
     "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
@@ -3117,6 +2890,8 @@
     "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.lean",
     "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H1.lean",
     "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2.lean",
+    "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H3.lean",
+    "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H2.R1.H4.lean",
     "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.lean",
     "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.lean",
     "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.lean",
@@ -3204,259 +2979,5 @@
     "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.H4.R1.H4.R1.H4.lean",
     "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
     "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean"
-  ],
-  "size_report": {
-    "source_set_sha256": "047ddc5b274bcf1ab0baa71cf62b115bdb8153fca86c3a542503d3ef60be0e8e",
-    "files": 96,
-    "reductions": 25,
-    "proofs": 71,
-    "total_bytes": 27371141,
-    "total_mib": 26.1032,
-    "per_file_limit_bytes": 524288,
-    "largest_file": {
-      "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
-      "bytes": 459973,
-      "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b"
-    },
-    "largest_hypothesis": {
-      "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H3.R1.lean",
-      "hypothesis": "H2",
-      "characters": 1820
-    },
-    "groups": {
-      "frozen_original_eight": {
-        "files": 7,
-        "reductions": 3,
-        "proofs": 4,
-        "bytes": 1248291,
-        "maximum_bytes": 459973
-      },
-      "new_boundary_split_and_proofs": {
-        "files": 3,
-        "reductions": 1,
-        "proofs": 2,
-        "bytes": 727083,
-        "maximum_bytes": 364297
-      },
-      "s28_gf2_basis_partition": {
-        "files": 85,
-        "reductions": 21,
-        "proofs": 64,
-        "bytes": 25282862,
-        "maximum_bytes": 393102
-      },
-      "original_eight_with_checked_b85_replacement": {
-        "files": 1,
-        "reductions": 0,
-        "proofs": 1,
-        "bytes": 112905,
-        "maximum_bytes": 112905
-      }
-    }
-  },
-  "publication_record": "PUBLICATION.json",
-  "historical": {
-    "pre_h1_record": {
-      "base": "71976a34d7f9b77a3047a4973f67e497d3a0f2fd",
-      "previous_pr_head": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
-      "tree": "bf4933d50e9bc9685789231e5a8c89cc304cda1e",
-      "commit": "2798b6e7d162f7cd2a2a6a6f8cc101b94bb85b70",
-      "files": [
-        {
-          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
-          "bytes": 138351,
-          "sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
-          "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a",
-          "lint": "passed",
-          "official_verification": "not_submitted_new_PR_creation_blocked"
-        },
-        {
-          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
-          "bytes": 215982,
-          "sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
-          "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5",
-          "lint": "passed",
-          "official_verification": "not_submitted_new_PR_creation_blocked"
-        },
-        {
-          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
-          "bytes": 123112,
-          "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
-          "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b",
-          "lint": "passed",
-          "official_verification": "not_submitted_new_PR_creation_blocked"
-        },
-        {
-          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
-          "bytes": 459973,
-          "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
-          "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9",
-          "lint": "passed",
-          "official_verification": "not_submitted_new_PR_creation_blocked"
-        },
-        {
-          "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
-          "bytes": 174429,
-          "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
-          "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593",
-          "lint": "passed",
-          "official_verification": "not_submitted_new_PR_creation_blocked"
-        },
-        {
-          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
-          "bytes": 2482,
-          "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
-          "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4",
-          "lint": "passed",
-          "official_verification": "not_submitted_new_PR_creation_blocked"
-        },
-        {
-          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
-          "bytes": 303387,
-          "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
-          "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83",
-          "lint": "passed",
-          "official_verification": "not_submitted_new_PR_creation_blocked"
-        },
-        {
-          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
-          "bytes": 5004,
-          "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
-          "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6",
-          "lint": "passed",
-          "official_verification": "not_submitted_new_PR_creation_blocked"
-        },
-        {
-          "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean",
-          "bytes": 2402,
-          "sha256": "54935d342c3e257c96a28c5c7d0f46ac8dc387c72902fbb94fe91e093ff792c5",
-          "git_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
-          "lint": "passed",
-          "official_verification": "merged_in_PR_169348"
-        }
-      ],
-      "publication": "root_merged_eight_pushed_to_fork_new_pr_creation_blocked",
-      "pr": null,
-      "pr_url": null,
-      "schema_version": 2,
-      "top_level_commit_fields_scope": "Historical local nine-file preparation only; current remote eight-file branch is recorded separately below.",
-      "root_pr": {
-        "url": "https://github.com/lefttosolve2/open-math-agents/pull/169348",
-        "number": 169348,
-        "state": "closed",
-        "merged": true,
-        "merged_at": "2026-12-08T07:11:06Z",
-        "merge_commit_sha": "b9b49a39aca29b69856b326d8e727f00147a13fb",
-        "head_sha": "8d17c3c15051e77a943e28d1aa026e2736fbb73d",
-        "changed_files": 1,
-        "observed_at_utc": "2026-12-08 07:16:30 UTC"
-      },
-      "remote_eight_file_batch": {
-        "fork_repository": "miracleyacchi-lab/open-math-agents",
-        "upstream_repository": "lefttosolve2/open-math-agents",
-        "branch": "submission/friedland-eight-candidates-20261208",
-        "head": "41b24dc4943529ca5e2c8ae64f506d6135659b61",
-        "base": "8c2a11f467625c7267d4ab67026ed790e646b085",
-        "tree": "f665d4c0740aa9c57e71d1c722961383db30bb8e",
-        "source_files": 8,
-        "reductions": 3,
-        "proof_candidates": 5,
-        "source_bytes": 1422720,
-        "all_sources_identical_to_archived_candidates": true,
-        "all_static_lint_passed": true,
-        "fork_push_succeeded": true,
-        "fork_ref_readback": {
-          "ref": "refs/heads/submission/friedland-eight-candidates-20261208",
-          "node_id": "REF_kwDOV-1AZdoAOXJlZnMvaGVhZHMvc3VibWlzc2lvbi9mcmllZGxhbmQtZWlnaHQtY2FuZGlkYXRlcy0yMDI2MTIwOA",
-          "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/refs/heads/submission/friedland-eight-candidates-20261208",
-          "object": {
-            "sha": "41b24dc4943529ca5e2c8ae64f506d6135659b61",
-            "type": "commit",
-            "url": "https://api.github.com/repos/miracleyacchi-lab/open-math-agents/git/commits/41b24dc4943529ca5e2c8ae64f506d6135659b61"
-          }
-        },
-        "upstream_pr": null,
-        "upstream_matching_prs": [],
-        "official_submission_complete": false,
-        "official_new_file_acceptance_count": 0,
-        "body": {
-          "file": "PR_BODY.md",
-          "bytes": 16133,
-          "sha256": "87a1deef044861c309c30909c5aabec484c0b1c2491d28eb50234a2fd93b696e",
-          "git_blob": "03ad4e03ef12d97b1def8109f8014b192d98b706",
-          "status": "unposted_eight_file_draft"
-        },
-        "title": "[batch] Friedland: 3 reductions and 5 finite proof candidates",
-        "files": [
-          {
-            "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H1.lean",
-            "bytes": 138351,
-            "sha256": "fe705d002e9db72c5026d894a5abac79f2be507501dc0ba3a56687a7b39bb1de",
-            "git_blob": "c126a67b2f9c76e25e734f5e9e5173daf78b9e6a",
-            "lint": "passed",
-            "official_verification": "not_submitted_new_PR_creation_blocked"
-          },
-          {
-            "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H2.lean",
-            "bytes": 215982,
-            "sha256": "ebbfb0ce573ff944991e736576fcafd6e095c1abf21e62bb8560e7c8e7d97ffd",
-            "git_blob": "af8383e55ed13b25d5ddd17869b680f1dfeb1cb5",
-            "lint": "passed",
-            "official_verification": "not_submitted_new_PR_creation_blocked"
-          },
-          {
-            "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H3.lean",
-            "bytes": 123112,
-            "sha256": "27cb6a5acab2a9f0a0d01b65fcfb35d46c6b11241140cbdc7dcfd307e377c37f",
-            "git_blob": "3e9933403519a3a25ef809a4964894e68e23477b",
-            "lint": "passed",
-            "official_verification": "not_submitted_new_PR_creation_blocked"
-          },
-          {
-            "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.H4.lean",
-            "bytes": 459973,
-            "sha256": "86e1834a8bd5054b49f34334bb257a217eb1daf66eef8e3c965c7dbe2093976b",
-            "git_blob": "4c5049606f5bd3f372d84ba9f5893019a8a54ac9",
-            "lint": "passed",
-            "official_verification": "not_submitted_new_PR_creation_blocked"
-          },
-          {
-            "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H4.lean",
-            "bytes": 174429,
-            "sha256": "0b8a8a9671375ea8cd13920edeb4941f3e390f23604df7737ab955e75cf7b03c",
-            "git_blob": "a7fcfa0f6395ff7659cf97cc243a3ef758cc5593",
-            "lint": "passed",
-            "official_verification": "not_submitted_new_PR_creation_blocked"
-          },
-          {
-            "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.H1.R1.lean",
-            "bytes": 2482,
-            "sha256": "c72b53a30221259b86a61d657457755bb20184cc4455f5a1d3c53ab96a1f93a4",
-            "git_blob": "4bd32de6171ce38829334d74aafa5e3bdc16f8d4",
-            "lint": "passed",
-            "official_verification": "not_submitted_new_PR_creation_blocked"
-          },
-          {
-            "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1.R1.lean",
-            "bytes": 303387,
-            "sha256": "a61ea60d53788f4adc89c393e5df5b97865c58bf037e7eb1c2340f7e02c8dc71",
-            "git_blob": "3869a161e3bed6252f82bc6b7b673748ddb75b83",
-            "lint": "passed",
-            "official_verification": "not_submitted_new_PR_creation_blocked"
-          },
-          {
-            "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R1.lean",
-            "bytes": 5004,
-            "sha256": "2da8fd4e42989d658115c34bc890851e3b61ea918f6614962af65a4ba0d87ede",
-            "git_blob": "c6f393e111874c759fcd5d28074bb4cdcb9796c6",
-            "lint": "passed",
-            "official_verification": "not_submitted_new_PR_creation_blocked"
-          }
-        ]
-      },
-      "archive_repository": "miracleyacchi-lab/open-math-research",
-      "source_archive_revision": "1e0906962c2d85fbbe46068d88dfc57d9579f703",
-      "publication_record": "PUBLICATION.json"
-    }
-  }
+  ]
 }

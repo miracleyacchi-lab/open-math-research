@@ -1,41 +1,24 @@
-# H1 candidate batch: continuation procedure
+# Friedland H1 submission continuation
 
-- 最終確認: 2026-12-08 18:31 JST
-- 根の還元: [PR #169348](https://github.com/lefttosolve2/open-math-agents/pull/169348) はマージ済み。
-- 今回の候補: 96 ファイル（還元25、証明候補71）。公式 static lint は全件合格。
-- 公開 fork: [49a648823fd1aa9cb66de8886ac7da590f8af5f1](https://github.com/miracleyacchi-lab/open-math-agents/tree/49a648823fd1aa9cb66de8886ac7da590f8af5f1)、branch `submission/friedland-eight-candidates-20261208`。
-- source-set SHA-256: `047ddc5b274bcf1ab0baa71cf62b115bdb8153fca86c3a542503d3ef60be0e8e`。
-- 今回の upstream PR: 未作成（最終 readback で該当 PR を確認できていない）。
-- 公式受理: 新候補0件、H1の正式受理は未完。H2の4子命題は未証明。
-- b85 の選択された検査結果: `full_standalone_passed`。詳細は VERIFICATION.json の範囲付き記録。
+- 確認日時: 2026-12-08 21:33 JST
+- 候補: 98ファイル（還元25、証明73）。全件static lint合格。
+- 局所検査: Leanで仮定なしのH1を検査済み。最終定理の公理監査も合格。
+- 公開反映: 今回の全候補の公開反映をreadbackで確認済み。
+- 最後に確認したfork commit: `ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f`。
+- 提出PR: [227367](https://github.com/lefttosolve2/open-math-agents/pull/227367)
+- 公式受理: H1の受理は未確認。非seven H2の4子命題は未証明。
+- 現在のsource-set SHA-256: `598aaa21ad5415444eb8f51bfab90600c1adebdef9fec4ec0885f64d07660fb9`。
 
-## Use the exact current source snapshot
+## 再現
 
-Use the public fork commit above and the 96 paths in BATCH_MANIFEST.json.
-Verify the read-back commit, all SHA-256/Git-blob identities and the source-set
-digest before changing an upstream PR. The existing root reduction is already
-merged and is not a new addition. Check for the exact-head PR first; update the
-existing matching PR if present, and avoid parallel individual submissions.
+今回の全候補の一覧・hashはBATCH_MANIFEST.json、依存関係はFORMALIZATION_INVENTORY.jsonにある。
+RESUBMIT_VERIFICATION.jsonには最後の公開commitから準備済み版を再現する完全なpatchを保存している。
+patchのSHA-256と、別indexへの適用で得たGit treeが準備済みtreeに一致することを検査済み。
+公開反映が未完でも、既存の公開commitとこのpatchから準備済みソースを復元できる。
+認証情報は含まれない。files/の旧9源と従来の2本のpatchは歴史資料として変更していない。
 
-If no matching PR is confirmed, the authorized owner can create one upstream
-`[batch]` PR using PR_TITLE.txt and PR_BODY.md, then read back its head and all
-96 paths. Creation, receipt and official per-file acceptance must be recorded
-separately. The manual sandbox route is documented by the join protocol;
-the normal oma submit accepted-verdict requirement must not be bypassed by
-inventing an accepted local verdict.
+## 提出
 
-## Historical patches
-
-against-main-71976a34.patch and against-pr-169348-8d17c3c1.patch are unchanged
-historical artifacts for the former nine/eight-file snapshots. They do not
-reconstruct the present 96-file H1 batch and should not be used for this update.
-Their original application checks remain in the historical portion of
-RESUBMIT_VERIFICATION.json.
-
-## Remaining verification
-
-Observe the official per-file checks after PR creation. The 96 static gates,
-external exact arithmetic and scoped Lean diagnostics are not formal acceptance
-of H1. The four non-seven H2 children remain open. No credentials, account
-settings, lease request or external submission is changed by this metadata
-preparation script.
+復元後に全source hashを確認し、同じheadのPRが既に存在しないか調べる。
+PR_BODY.mdとPR_TITLE.txtを用いてLeft to Solveの公式GitHub repositoryへ一つのbatch PRを提出する。
+PRのheadと全候補pathをreadbackし、公式検査結果を別に記録する。

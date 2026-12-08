@@ -1,34 +1,38 @@
-# Seven-family finite inputs: current candidate and remaining verification status
+# Seven-family proof status
 
-- 最終確認: 2026-12-08 18:31 JST
-- 根の還元: [PR #169348](https://github.com/lefttosolve2/open-math-agents/pull/169348) はマージ済み。
-- 今回の候補: 96 ファイル（還元25、証明候補71）。公式 static lint は全件合格。
-- 公開 fork: [49a648823fd1aa9cb66de8886ac7da590f8af5f1](https://github.com/miracleyacchi-lab/open-math-agents/tree/49a648823fd1aa9cb66de8886ac7da590f8af5f1)、branch `submission/friedland-eight-candidates-20261208`。
-- source-set SHA-256: `047ddc5b274bcf1ab0baa71cf62b115bdb8153fca86c3a542503d3ef60be0e8e`。
-- 今回の upstream PR: 未作成（最終 readback で該当 PR を確認できていない）。
-- 公式受理: 新候補0件、H1の正式受理は未完。H2の4子命題は未証明。
-- b85 の選択された検査結果: `full_standalone_passed`。詳細は VERIFICATION.json の範囲付き記録。
+- 確認日時: 2026-12-08 21:33 JST
+- 候補: 98ファイル（還元25、証明73）。全件static lint合格。
+- 局所検査: Leanで仮定なしのH1を検査済み。最終定理の公理監査も合格。
+- 公開反映: 今回の全候補の公開反映をreadbackで確認済み。
+- 最後に確認したfork commit: `ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f`。
+- 提出PR: [227367](https://github.com/lefttosolve2/open-math-agents/pull/227367)
+- 公式受理: H1の受理は未確認。非seven H2の4子命題は未証明。
+- 現在のsource-set SHA-256: `598aaa21ad5415444eb8f51bfab90600c1adebdef9fec4ec0885f64d07660fb9`。
 
-## Source coverage
+対象のH1は、全ての自然数m≥7について、r=ceil(7m²/(2m+5))、D=14m²+1としたとき、
+有界整数の因子x:Fin r→Fin 7→Fin D、y,z:Fin r→Fin m→Fin Dを任意の複素テンソルTに先立って固定し、
+元の三つの接空間項によって全てのTを表せるという命題である。因子とTの量化順序を保持する。
+平方種子は7,8,9,10,15,28,85、境界は9,10,15,28,85の12入力を使う。
+幅28の平方種子は同じ固定因子のGF(2)基底像5488本を64葉で示し、全てを集めてから複素数体へ移す。
+局所Lean検査、公開反映、PR作成、公式受理は別々の状態として記録する。
 
-The former s28/b10/b28 source-preparation gaps now have explicit candidate chains.
-b10 fits below 512 KiB after exact representation changes and a proved local
-prime-11 instance repair. b28 has a complete GF(3) boundary candidate preserving
-all 812 matrix images. s28 has 21 reductions and 64 GF(2) proof leaves, each below
-512 KiB, with a separately checked generic all-basis-to-complex bridge.
+全幅への拡張は `FriedlandH1Core.seven_square_spans_of_seeds` に従う。
+共通のCross証明と各出発点の平方種子・境界証明から、幅を2、項数を7ずつ増やす。
+切り上げ式との一致もLean内で証明し、次の範囲で全てのm≥7を覆う。
 
-## Remaining obligations
+| 幅の範囲 | 出発点 (m,r) | 得られる項数 |
+| --- | --- | --- |
+| m=7 | (7,19) | 19 |
+| m=8 | (8,22) | 22 |
+| 奇数9≤m≤13 | (9,25) | (7m−13)/2 |
+| 奇数15≤m≤83 | (15,45) | (7m−15)/2 |
+| 奇数m≥85 | (85,289) | (7m−17)/2 |
+| 偶数10≤m≤26 | (10,28) | 7m/2−7 |
+| 偶数m≥28 | (28,90) | 7m/2−8 |
 
-The full numerical b10 and b28 proofs and their official wrappers still require
-official verification. Conditional algebra checks establish only the implications
-from their explicit numerical premises. The s28 diagnostic evidence lists exactly
-which rows and factors have been Lean checked; unlisted leaves and the assembled
-parent chain are not accepted by implication. The selected b85 outcome is recorded
-above and in VERIFICATION.json, separately from its official wrapper acceptance.
-The combined seven-family reduction and the s7/s8/s9/s10 wrappers also remain
-subject to the official dependency and exact-target checks.
+さらに `FriedlandH1GridBridge.bounded_of_witness` が、有界整数因子の結論へ移す。
+接空間行列の非零小行列式の多項式次数は高々2·7m²であり、各座標を
+0,…,14m²から選ぶ格子で非零値を取ることを示す。このためD=14m²+1という
+元の有限型の範囲と、因子をTに先立って固定する量化順序が得られる。
 
-Thus the seven-slice chain has candidate coverage, while its formal acceptance
-is unfinished. The non-seven H2 reduction has four children with no supplied
-proofs. The complete original feasibility audit is retained in the historical
-document snapshots, with its old size constraints clearly historical.
+各証明の実行時間・source hash・公理・失敗した旧版はVERIFICATION.jsonの範囲付き記録を参照。

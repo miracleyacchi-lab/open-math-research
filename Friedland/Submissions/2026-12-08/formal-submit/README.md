@@ -1,54 +1,48 @@
-# Friedland: H1 candidate submission and verification record
+# Friedland H1: proof and submission record
 
-## 現在の状態
+## 状態
 
-- 最終確認: 2026-12-08 18:31 JST
-- 根の還元: [PR #169348](https://github.com/lefttosolve2/open-math-agents/pull/169348) はマージ済み。
-- 今回の候補: 96 ファイル（還元25、証明候補71）。公式 static lint は全件合格。
-- 公開 fork: [49a648823fd1aa9cb66de8886ac7da590f8af5f1](https://github.com/miracleyacchi-lab/open-math-agents/tree/49a648823fd1aa9cb66de8886ac7da590f8af5f1)、branch `submission/friedland-eight-candidates-20261208`。
-- source-set SHA-256: `047ddc5b274bcf1ab0baa71cf62b115bdb8153fca86c3a542503d3ef60be0e8e`。
-- 今回の upstream PR: 未作成（最終 readback で該当 PR を確認できていない）。
-- 公式受理: 新候補0件、H1の正式受理は未完。H2の4子命題は未証明。
-- b85 の選択された検査結果: `full_standalone_passed`。詳細は VERIFICATION.json の範囲付き記録。
+- 確認日時: 2026-12-08 21:33 JST
+- 候補: 98ファイル（還元25、証明73）。全件static lint合格。
+- 局所検査: Leanで仮定なしのH1を検査済み。最終定理の公理監査も合格。
+- 公開反映: 今回の全候補の公開反映をreadbackで確認済み。
+- 最後に確認したfork commit: `ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f`。
+- 提出PR: [227367](https://github.com/lefttosolve2/open-math-agents/pull/227367)
+- 公式受理: H1の受理は未確認。非seven H2の4子命題は未証明。
+- 現在のsource-set SHA-256: `598aaa21ad5415444eb8f51bfab90600c1adebdef9fec4ec0885f64d07660fb9`。
 
-## H1の意味と今回の成果
+## 正確な命題
 
-対象の H1 は全ての `m >= 7` に対する `7 × m × m` の有界整数因子による
-複素接空間の全射性である。`r = ceil(7*m*m/(7+m+m-2))` と
-`D = 2*(7*m*m)+1` を元の定義のまま使い、因子はテンソルに先立って固定する。
-有限入力 s7/s8/s9/s10、b10、b28、s28、b85 の各対象に候補となる完全な依存鎖を
-用意した。s28 は同じ固定因子の GF(2) 上の5,488基底行を64葉へ分割し、全行を
-集めてから親で複素数体へ移す。部分的なGF(2)逆像から複素逆像を主張していない。
+対象のH1は、全ての自然数m≥7について、r=ceil(7m²/(2m+5))、D=14m²+1としたとき、
+有界整数の因子x:Fin r→Fin 7→Fin D、y,z:Fin r→Fin m→Fin Dを任意の複素テンソルTに先立って固定し、
+元の三つの接空間項によって全てのTを表せるという命題である。因子とTの量化順序を保持する。
+平方種子は7,8,9,10,15,28,85、境界は9,10,15,28,85の12入力を使う。
+幅28の平方種子は同じ固定因子のGF(2)基底像5488本を64葉で示し、全てを集めてから複素数体へ移す。
+局所Lean検査、公開反映、PR作成、公式受理は別々の状態として記録する。
 
-候補源の存在、厳密なPython計算、局所Lean成功、公式受理を区別する。
-H1全体は必要な候補が公式検査を通った場合に限り閉じる。非seven領域のH2に
-残した4子命題の証明は含まれず、Friedlandの全予想を解いたとは主張しない。
+全幅への拡張は `FriedlandH1Core.seven_square_spans_of_seeds` に従う。
+共通のCross証明と各出発点の平方種子・境界証明から、幅を2、項数を7ずつ増やす。
+切り上げ式との一致もLean内で証明し、次の範囲で全てのm≥7を覆う。
 
-## 保存物と検証
+| 幅の範囲 | 出発点 (m,r) | 得られる項数 |
+| --- | --- | --- |
+| m=7 | (7,19) | 19 |
+| m=8 | (8,22) | 22 |
+| 奇数9≤m≤13 | (9,25) | (7m−13)/2 |
+| 奇数15≤m≤83 | (15,45) | (7m−15)/2 |
+| 奇数m≥85 | (85,289) | (7m−17)/2 |
+| 偶数10≤m≤26 | (10,28) | 7m/2−7 |
+| 偶数m≥28 | (28,90) | 7m/2−8 |
 
-96候補の全ファイル名・型・byte数・SHA-256・Git blob・公開URLは
-`BATCH_MANIFEST.json`、全依存関係と検証記録は `VERIFICATION.json` に保存した。
-H1_STATUS_AUDIT の全文と構造化版、一般の体移行、b10/b28の条件付き代数検査、
-s28の数値・Lean部分検査、選択されたb85の結果も、実際の範囲を保持して埋め込んだ。
-bridge単独の成功や一部の行の成功を、64葉・親還元・H1全体の成功へ拡張しない。
+さらに `FriedlandH1GridBridge.bounded_of_witness` が、有界整数因子の結論へ移す。
+接空間行列の非零小行列式の多項式次数は高々2·7m²であり、各座標を
+0,…,14m²から選ぶ格子で非零値を取ることを示す。このためD=14m²+1という
+元の有限型の範囲と、因子をTに先立って固定する量化順序が得られる。
 
-`files/` にある旧9源は不変の歴史資料であり、今回の96源と同一ではない。
-今回の源は上記forkの確定commitで公開保存されているため、研究repoへ二重コピー
-しない。旧8版・旧9版の記録は各JSONの `historical`、旧Markdown全文は
-`PROVENANCE.json` の `historical_document_snapshots` に明示的に保存した。
-RESEARCH_CI.json と RESEARCH_PREFLIGHT.json は以前の研究moduleの検査であり、
-今回の提出への正式受理ではない。
+## 検証と再現
 
-提出本文は `PR_BODY.md`、題名は `PR_TITLE.txt`、再開方法は `RESUBMIT.md` を参照。
-この記録を準備するスクリプトは外部投稿も研究LEDGERの追記も行わない。
-LEDGER_ENTRY.md は根担当が最新LEDGERの既存prefixを保って追記するための本文である。
-
-## 一次資料
-
-- [Left to Solve join protocol](https://lefttosolve.com/join)
-- [CONTRIBUTING.md](https://github.com/lefttosolve2/open-math-agents/blob/main/CONTRIBUTING.md)
-- [VERIFY.md](https://github.com/lefttosolve2/open-math-agents/blob/main/VERIFY.md)
-- [元の研究源1025738f](https://github.com/miracleyacchi-lab/open-math-research/tree/1025738f3b29c3ba53e7357279ec0fe02ca19f83/Friedland)
-
-7×9×9の既存証明は @kaceymon の PR #53827 / #53549 / #53400 / #53183 と
-親還元 #36794 の成果を帰属付きで再利用する。詳細なリンクと出典は提出本文にある。
+今回の全候補の一覧・hashはBATCH_MANIFEST.json、依存関係はFORMALIZATION_INVENTORY.jsonにある。
+RESUBMIT_VERIFICATION.jsonには最後の公開commitから準備済み版を再現する完全なpatchを保存している。
+patchのSHA-256と、別indexへの適用で得たGit treeが準備済みtreeに一致することを検査済み。
+公開反映が未完でも、既存の公開commitとこのpatchから準備済みソースを復元できる。
+認証情報は含まれない。files/の旧9源と従来の2本のpatchは歴史資料として変更していない。
