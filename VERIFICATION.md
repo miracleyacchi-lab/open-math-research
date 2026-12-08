@@ -66,5 +66,12 @@ within `[propext, Classical.choice, Quot.sound]`. This audit concerns the observ
 window and does not establish that every historical environment was healthy.
 
 The shared preflight script, its regression checks, atomic publication rule and
-main concurrency change address the recurrence. These changes themselves need
-a fresh CI run; passing Python preflight tests alone is not a Lean verification.
+main concurrency change address the recurrence. The CI-only patch passed all
+gates in [run 47983018610](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47983018610):
+260 active modules, 1724 audited declarations, input fingerprint
+`bf65c61db819d133fb1dc84075e63915c8825e5e41a495e7b65be6b58306619b`.
+The PR head was `e06cae65b0cea205171d562783c95879cc14f7bc`; Actions verified
+the test-merge commit `8c996a9d0c3d5fa7851dbbfe3ae7b499aa2541b4`.
+This does not certify later module additions. The final branch's exact check
+is linked in [PR 1](https://github.com/miracleyacchi-lab/open-math-research/pull/1).
+Passing Python preflight tests alone is not a Lean verification.

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "CI-only patch before SparseRootNorm addition; full strict build, kernel replay and namespace axiom audit.",
+  "run_id": 47983018610,
+  "job_id": 147196636263,
+  "run_url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47983018610",
+  "head_sha": "e06cae65b0cea205171d562783c95879cc14f7bc",
+  "verified_test_merge_sha": "8c996a9d0c3d5fa7851dbbfe3ae7b499aa2541b4",
+  "active_modules": 260,
+  "audited_declarations": 1724,
+  "verification_input_sha256": "bf65c61db819d133fb1dc84075e63915c8825e5e41a495e7b65be6b58306619b",
+  "evidence": [
+    "2026-12-08T03:59:26.8728618Z   \"active_module_count\": 260,",
+    "2026-12-08T03:59:26.8729521Z   \"verification_input_sha256\": \"bf65c61db819d133fb1dc84075e63915c8825e5e41a495e7b65be6b58306619b\",",
+    "2026-12-08T04:00:48.7950337Z Build completed successfully (8967 jobs).",
+    "2026-12-08T04:16:59.6240757Z Build completed successfully (8967 jobs).",
+    "2026-12-08T04:17:06.2275757Z Build completed successfully (6 jobs).",
+    "2026-12-08T04:17:12.3296793Z axiom-audit: audited 1724 declaration(s) under 'ResearchVerification'; all within the allowlist [propext, Classical.choice, Quot.sound].",
+    "2026-12-08T04:17:12.4164575Z Verified commit: 8c996a9d0c3d5fa7851dbbfe3ae7b499aa2541b4"
+  ],
+  "final_revision_status": "See PR 1 exact-commit checks; this baseline does not certify additions in the next commit."
+}

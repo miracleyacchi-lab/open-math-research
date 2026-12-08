@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "scope": "Strict build, source compilation, printed theorem axioms and kernel replay for one active module; full-project status comes from CI.",
+  "module": "ResearchVerification.Friedland.SparseRootNorm",
+  "source_sha256": "49a1397aa34202a6f855e4c087c55eb2efac599a14ca17722ecd6da653cb440e",
+  "verification_input_sha256": "c8e6b7a4e0f8659a39f7da6966d54ec8a19a5cf6fe069719d739be0786985ae7",
+  "static_active_module_count": 261,
+  "theorem_axioms": {
+    "norm_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "eval_norm_eq_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "norm_natDegree_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sparse_shared_roots_card_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sparse_shared_roots_card_le_twice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/lean_preflight.py",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"toolchain\": \"leanprover/lean4:v4.33.1\",\n  \"dependency_revisions\": {\n    \"formal_conjectures\": \"9097e2f90e66d2f6244209cb1c07f7120d17ec53\",\n    \"mathlib\": \"0df444a360eaa60ab8c11dca51a86af692955474\"\n  },\n  \"active_module_count\": 261,\n  \"added_imports\": [],\n  \"verification_input_sha256\": \"c8e6b7a4e0f8659a39f7da6966d54ec8a19a5cf6fe069719d739be0786985ae7\",\n  \"scope\": \"static project checks only; Lean build, kernel and axiom audit remain required\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "--wfail",
+        "ResearchVerification.Friedland.SparseRootNorm"
+      ],
+      "exit_code": 0,
+      "stdout": "\u2139 [3006/3006] Replayed ResearchVerification.Friedland.SparseRootNorm\ninfo: ResearchVerification/Friedland/SparseRootNorm.lean:101:0: 'ResearchVerification.Friedland.SparseRootNorm.norm_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: ResearchVerification/Friedland/SparseRootNorm.lean:102:0: 'ResearchVerification.Friedland.SparseRootNorm.eval_norm_eq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: ResearchVerification/Friedland/SparseRootNorm.lean:103:0: 'ResearchVerification.Friedland.SparseRootNorm.norm_natDegree_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: ResearchVerification/Friedland/SparseRootNorm.lean:104:0: 'ResearchVerification.Friedland.SparseRootNorm.sparse_shared_roots_card_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: ResearchVerification/Friedland/SparseRootNorm.lean:105:0: 'ResearchVerification.Friedland.SparseRootNorm.sparse_shared_roots_card_le_twice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBuild completed successfully (3006 jobs).\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "ResearchVerification/Friedland/SparseRootNorm.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'ResearchVerification.Friedland.SparseRootNorm.norm_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ResearchVerification.Friedland.SparseRootNorm.eval_norm_eq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ResearchVerification.Friedland.SparseRootNorm.norm_natDegree_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ResearchVerification.Friedland.SparseRootNorm.sparse_shared_roots_card_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ResearchVerification.Friedland.SparseRootNorm.sparse_shared_roots_card_le_twice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "leanchecker",
+        "ResearchVerification.Friedland.SparseRootNorm"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "proof_sha256": "e090378d230b793aef3e983603d3733892f739a93f1bd4acaa44c4da2218c990",
+  "source_commit": "1096ebd664365e0c77b14f076aded0253c16a6c5",
+  "files": [
+    {
+      "path": "FULL_CAP_CHECKS.json",
+      "bytes": 3556,
+      "sha256": "3d6d42c479e12aef1c0d6042a30f47c033166f3e51a95e7e7e718225857882bd"
+    },
+    {
+      "path": "FULL_PAIRED_NU3_CAP.md",
+      "bytes": 20338,
+      "sha256": "e090378d230b793aef3e983603d3733892f739a93f1bd4acaa44c4da2218c990"
+    },
+    {
+      "path": "LITERAL_FACTORS_A23_G11.json",
+      "bytes": 10563,
+      "sha256": "737e30b6e5f5494fa2a6526c42ff7e408185cc2bb7b812793c16606a550fc492"
+    },
+    {
+      "path": "LITERAL_FACTORS_A27_G15.json",
+      "bytes": 14600,
+      "sha256": "fcaab6659a51cdfadb19fc1469500cf2898910ab6e6a6bd48dc79c76890443f3"
+    },
+    {
+      "path": "LITERAL_FACTORS_A31_G15.json",
+      "bytes": 17345,
+      "sha256": "cd096c1389884b038c059213c9943972c5aaf707c84151faa85d2163d73cc536"
+    },
+    {
+      "path": "LITERAL_FACTORS_A35_G19.json",
+      "bytes": 22455,
+      "sha256": "4240530ba5dea33c27610f019fe2e5ef68316600837ce4ea59a895c0cf434058"
+    },
+    {
+      "path": "LITERAL_STRIPE_CHECKS.json",
+      "bytes": 2889,
+      "sha256": "12d395187c3b9f7682ccd34a40ea833943e1efc74545868889a4a7215eb5a04a"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 1217,
+      "sha256": "7195be023efba714474920519f24f0f6043ead6ecda4fe7ce49c2c0f1c5278ca"
+    },
+    {
+      "path": "literal_stripe_controls.py",
+      "bytes": 7639,
+      "sha256": "08f547f66d72c375c26b211a1ea5ece26eaac9ea3786bcad405201133d66ed01"
+    },
+    {
+      "path": "verify_full_cap.py",
+      "bytes": 3654,
+      "sha256": "0ebf54fd16dbf5efbcab3ff4ae5868a6c8340cfa20560da6e50d497afc121951"
+    }
+  ],
+  "factor_hash_note": "factor_data_sha256 in LITERAL_STRIPE_CHECKS.json hashes the canonical JSON payload excluding its one trailing newline; this manifest hashes full file bytes."
+}
