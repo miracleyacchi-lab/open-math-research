@@ -276,3 +276,4 @@ import ResearchVerification.Erdos1052.DirectedCRTBarrierArithmetic
 import ResearchVerification.Friedland.ReciprocalGridGrowthArithmetic
 import ResearchVerification.Erdos1052.FrontierRankGapArithmetic
 import ResearchVerification.Friedland.FourierWindowArithmetic
+import ResearchVerification.Erdos1052.SignedBinaryPrefixArithmetic
