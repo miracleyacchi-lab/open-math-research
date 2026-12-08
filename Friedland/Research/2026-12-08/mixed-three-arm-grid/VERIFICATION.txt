@@ -1,0 +1,27 @@
+Commands: python verify.py; python final_check.py.
+two-dimensional 1009 total 2400 fails 4 [(3, 5, 4, 0, 4, 27, 28), (2, 3, 2, 0, 2, 8, 10), (3, 5, 2, 0, 10, 29, 30), (4, 4, 4, 4, 0, 31, 32)]
+two-dimensional 1013 total 2400 fails 1 [(2, 3, 2, 0, 2, 8, 10)]
+retry (3, 5, 4, 0, 4) [28, 28]
+retry (2, 3, 2, 0, 2) [10, 10]
+retry (3, 5, 2, 0, 10) [30, 30]
+retry (4, 4, 4, 4, 0) [32, 32]
+3D base 2 2 1 [11, 11]
+3D base 2 2 2 [12, 12]
+3D base 2 3 2 [18, 18]
+3D base 2 4 2 [22, 22]
+3D base 2 4 3 [24, 24]
+3D base 3 2 2 [18, 18]
+3D base 3 3 3 [27, 27]
+3D base 3 4 4 [36, 36]
+3D base 4 2 2 [22, 22]
+3D base 4 2 3 [24, 24]
+3D base 4 3 4 [36, 36]
+3D base 4 4 5 [47, 47]
+3D base 4 4 6 [48, 48]
+literal grid 4 5 5 9 [100, 100]
+literal grid 4 5 6 10 [120, 120]
+literal grid 5 6 6 12 [180, 180]
+literal grid 5 6 7 14 [210, 210]
+Additional 16 balanced ceil systems p,q=2..5 pass both primes.
+Local full logs SHA256 verify.log 3cac9fe5b73753e0786cc66ed9a75eda1a3fc0b8e51cc365c9412287132c31fb; final_check.log 35cf43b24de97eab3dcf6463021f7c000703841c567b9338c06396bdc7fd44b9.
+Local source SHA256 verify.py b4389380d3f36d41b847ef900556afefb5f086c17370f47e4afe3ac050a3abce; final_check.py deb4d3326994c7dfd786952894957b5c61c8e6b0492d266af591f3839fd47b2d; Lean f67c87017f737d5f1e3acea839c0a2bbcdd6e804ed5a186d928f845b1d78d994. No local lean/lake. Prior run48076779613 completed success. New CI not checked yet.
