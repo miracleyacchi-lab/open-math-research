@@ -253,3 +253,4 @@ import ResearchVerification.Friedland.JointColumnRounding
 import ResearchVerification.Friedland.DenseNormalPlaneArithmetic
 import ResearchVerification.Erdos1052.GcdLiftingArithmetic
 import ResearchVerification.Friedland.ProjectivePencilBudget
+import ResearchVerification.Friedland.SharedNormalChartArithmetic
