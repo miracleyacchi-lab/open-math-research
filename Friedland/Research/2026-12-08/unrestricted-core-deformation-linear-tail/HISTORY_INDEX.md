@@ -1,0 +1,542 @@
+# Ledger index at the start of this continuation
+
+Date: 2026-12-08 JST. Repository head `042f31c8f89d9b3c4906a3b42063079875451b36`; ledger blob `5922768b7cc4a26b8ca3d50aee2533eca06d16ec`.
+
+This is a navigation/provenance index, not a claim that every linked research item has been independently re-proved. The previous complete source manifest and the exact additional sources consulted this turn are preserved in SOURCE_MANIFEST.json.
+
+## Ledger headings
+
+- L1: Friedland予想 — 共通研究台帳 / Shared research ledger
+- L5: 1. 正確な対象と進捗区分
+- L14: 2. 7-slice 正方形系列
+- L16: F-001 — 2子還元 (L; upstream O)
+- L19: F-002 — 有限条件から無限族 (K-cond)
+- L22: F-003 — 正確な接続 (P)
+- L25: F-004 — 有限ケース・境界 (U/C/P 混在)
+- L31: 3. 独立した一般化研究（報告ベース）
+- L33: F-005 — d=7,11 格子arm直和 (M/C, Lean P)
+- L36: F-006 — 任意奇数 d≥3 の格子構成 (M/C, Lean P)
+- L39: F-007 — 偶数格子増分 (M/C, Lean P)
+- L42: 4. 未解決課題・優先順位
+- L50: 5. 更新規約
+- L54: 追記テンプレート
+- L64: 6. 2026-12-02 研究資料の回収と運用連携
+- L68: F-008 — 3-slice 偶数正方形 (M/C, Lean P)
+- L71: F-009 — 4-slice 全正方形 (M/C, Lean P)
+- L74: F-010 — 5×5×c 全臨界幅 (M/C, Lean P)
+- L77: F-011 — 7×9×c, 9≤c≤26 (M/C, Lean P)
+- L80: F-012 — 任意次元 modular→原命題橋渡し (P)
+- L83: F-013 — 完全証明の依存図と plateau (M/P)
+- L86: F-014 — q=2 二行Gale丸め (M/P, 依存未回収あり)
+- L91: 7. 2026-12-02 手動研究：過去成果の再監査と固定長方形帯
+- L95: F-015 — 第一軸4の明示的二値基底全幅 (M/C、Lean P)
+- L99: F-016 — 固定 (7,9) 長方形臨界帯 (M/C、Lean P)
+- L103: F-017 — 第一軸8全正方形幅 (M/C、Lean P)
+- L107: F-018 — 新規：固定 (8,8) 全臨界長方形帯 (M/C、Lean P)
+- L113: 8. 2026-12-02 手動研究：任意の第一・第二軸に通用する明示的証明と全次元障害
+- L117: F-019 — 任意 a,b の明示的整数接空間証人 (M / C, Lean P)
+- L121: F-020 — 全 a,b,c の線形整数格子への変換強化 (M、Lean P)
+- L125: F-021 — 全 n≥4 におけるゼロ埋め一軸拡張の不可能性 (M / C)
+- L129: F-022 — q=2 境界の1パラメータ系列と新しい有限証明書 (C / M-conditional / Lean P)
+- L138: 9. 2026-12-02 手動研究：正方形上位3ランク帯と二パラメータ長方形（F-023, F-024）
+- L142: F-023：正方形2軸の上位3ランク帯（M/C, Lean P）
+- L146: F-024：一般長方形の二パラメータ完全次元系列（M/C, Lean P）
+- L153: 10. 2026-12-02 手動研究：1余りの厳密長方形と複数余り共有点（F-025, F-026）
+- L157: F-025 — 第二軸に1余りの一般長方形（M/C、Lean P、先行研究と重複）
+- L161: F-026 — 一般的な局所次元障害（M）と共有点による候補（C/未証明）
+- L170: 11. 2026-12-02 手動研究：F-027 Hall–Rado 還元と F-028 完全明示係数候補
+- L183: F-029（索引に先行記録済み、台帳の照合追記）
+- L187: 12. 2026-12-02 自動研究：F-031 — 任意標識点数の有限種還元
+- L198: 13. 2026-12-02 手動研究 F-032：全次元 C(n,n) と X(n,n) の完全な数学的補題・交差幅障害・n=9,10 seeds
+- L211: F-032 追記：全nの X(n,n) を非数値の摂動証明で閉じ、C(n,n+j) の双対余核を縮約
+- L218: 14. 2026-12-02 手動研究 F-033 — C(n,n+1) の厳密 2n×2n 縮約、generic-mark 不変性、有限直接証明書
+- L233: 15. 2026-12-02 手動 F-034 — 全次元の標識中核・交差条件を整数フローで解消
+- L245: 16. 2026-12-02 手動方針転換 — 局所条件だけでは無限族を覆えない
+- L254: F-035-local | 2026-12-02 JST | Overmarked three-slice tangents (M/C; Lean P)
+- L264: 17. 2026-12-02 手動 F-035 — 大域的直接摂動による無限族・任意配置の正確な方程式予算
+- L277: 18. 2026-12-02 手動 F-036-global — 高密度・非均一長方形欠損の大域的直接構成
+- L289: 19. 2026-12-02 手動 F-037-global — 全支持配置の一次摂動障害と、障害を越える無限族の完全幅証明
+- L300: 20. 2026-12-02 手動 F-038-global — ユークリッド最適増分と2標識帯の全次元証明
+- L310: 21. 2026-12-02 手動 F-039-global — 増分丸めの完全な相互帰納と二軸成長
+- L321: 22. 2026-12-02 手動 F-040-global — 共有dummyによる二軸丸めの厳密解消と過剰標識障害
+- L332: 23. 2026-12-02 手動 F-041-global — 小さい共通整数配分で全F038基底の二軸丸めを解消
+- L344: 24. 2026-12-02 手動 F-042-global — 全形式の余核幾何・正確なGale同値・一様な構成上界
+- L357: 25. 2026-12-02 手動 F-043-global — 微分剛性・高次Schur階数増加（前回429の復旧）
+- L366: 26. 2026-12-02 手動 F-044-global — 全標識数の一般normal span・Gale核の真部分空間条件
+- L378: 27. 2026-12-02 手動 F-045-global — 構造的相殺の障害・左右Gale核・全形式の符号化同値
+- L389: 28. 2026-12-03 F-056-grouped — 従属標識の均等群と二段階摂動
+- L398: 29. 2026-12-03 F-057 — 両因子従属・不均一群・厳密な整数丸め
+- L406: 30. 2026-12-03 F-058 — 標識群の個別分割による非零余りの厳密な配分
+- L414: 2026-12-03 手動 — Plücker多重次数による一般余核の整除定理
+- L420: 2026-12-03 手動 — consecutive defect filter
+- L423: 2026-12-03 手動 — partial-arm Plücker degree budgets
+- L430: 2026-12-03 F-059 — 混合1/2標識群とsplit-mark方式の一般限界
+- L437: F059 追加 — 非座標laneの任意結合でも成立する必要条件
+- L444: 2026-12-03 手動 — Plücker次数下界と共有因子の共通核
+- L451: 2026-12-03 手動 — weighted-arm upper-degree exact dominance and barrier
+- L458: 2026-12-03 F-060 — dependent marked-column growth without routing
+- L467: 2026-12-03 手動 — 双対・既約分母による長方形成長（F060拡張）
+- L474: 2026-12-03 F-061 — balanced Fourier cycles
+- L482: 2026-12-03 手動 — Euclidean pole induction：全二腕部分接空間の一般階数を確定
+- L494: 2026-12-03 手動 — exact pencil seed ranks / coprime perfect reduction
+- L502: 2026-12-03 手動 — normal-line boundary：全外部幅・従属標識の厳密階数
+- L511: 2026-12-03 F-062 — under-marked Cauchy normal batches
+- L524: 2026-12-03 手動 — normal restriction / exact hyperplane bands
+- L534: 2026-12-03 — exact carry for arbitrary multiple hyperplane bands
+- L540: 2026-12-03 手動 — complementary normal intersections / balanced equality batches
+- L549: 2026-12-03 — exact restriction carry across a nonzero quotient normal space
+- L556: 2026-12-03 手動 — odd-width nested normal batches
+- L565: 2026-12-03 — equal Cauchy groups / Fourier spanning trees / genuine odd marked defect
+- L572: 2026-12-03 手動 — codimension-two normal batches / exact skew repair / width-five exceptions
+- L581: 2026-12-03 手動 — universal square normal batches / global disjoint-splitting obstruction
+- L590: 2026-12-03 — rectangular complementary kernel / balanced primal-dual bounds / residual transfer
+- L598: 2026-12-03 手動 — universal rectangular normal batches / interval forest global reduction
+- L609: 2026-12-03 — universal exact one-cell grid (all local widths, plus unequal counts)
+- L615: 2026-12-03 手動 — 全形式の幅2/3 path還元・局所profile確定・境界横断性
+- L624: 2026-12-03 手動 — flexible mixed carry / actual boundary pencils
+- L632: 2026-12-04 手動 — balanced boundary Kronecker structure
+- L640: 2026-12-04 手動 — full normal sums / flexible Gale-period gluing
+- L650: 2026-12-04 手動 — remainder-threshold / truncated Gale batches
+- L659: 2026-12-04 手動 — multiple independent cuts / full-coordinate Gale gluing
+- L670: 2026-12-04 自動研究の未反映分を同期（ユーザーによる新repo通信再開の再確認）
+- L684: 2026-12-04 手動 — optimized indicator-coordinate Gale gluing
+- L693: 2026-12-04 自動 — full first-order block rank
+- L701: 2026-12-04 手動 — hybrid augmented-cross Gale gluing
+- L711: 2026-12-04 手動 — displacement obstruction / universal graph-cut rule / selected polynomial blocks
+- L722: 2026-12-04 自動 — arbitrary color multiplicities / receiver-star filtration
+- L732: 2026-12-04 手動 — middle-ratio moment chains / selected-bearing blocks
+- L740: 2026-12-04 手動 — interpolation modules / freely prescribable moment relations
+- L749: 2026-12-04 自動 — actual source-star graph reduction / ordered many-to-many routing
+- L757: 2026-12-04 — 共有 Lean 検証の復旧（補助宣言）
+- L764: 2026-12-04 自動 — full-surplus row filtration / shared two-source evaluations
+- L772: 2026-12-04 自動 — common-row growth / exact nonzero correction
+- L780: 2026-12-04 自動 — uniform common-row / all group sizes
+- L788: 2026-12-04 手動 — dual Vandermonde exact rank / all-axis bounded-batch obstruction
+- L796: 2026-12-04 手動 — global grid token transport / perfect family beyond every bounded-batch orientation
+- L805: 2026-12-04 手動 — mixed terminal-pair parity repair / rational donor transport
+- L814: 2026-12-04 自動 — general group surplus routing / unrestricted two-form active count
+- L824: 2026-12-04 手動 — rowwise mixed-token majorization / arbitrary weights and odd budgets
+- L833: 2026-12-04 手動 — exact paired-row nested rank / nonperfect all-axis nondivisibility
+- L843: 2026-12-04 手動 — multi-donor flow rank / arbitrary rational imbalance / every prescribed remainder
+- L855: 2026-12-04 手動 — mixed row-cluster determinants / all-axis odd parity
+- L863: 2026-12-04 自動 — exact paired cross rank / paired-stage rounding repair
+- L873: 2026-12-04 手動 — overlapping-support coupling / sparse direction matching
+- L883: 2026-12-04 自動 — unequal cross rank / both-positive primary kernels
+- L892: 2026-12-04 手動 — active suffix routing / incidence-private coupling / exact sparse maxflow
+- L903: 2026-12-04 手動 — second-order active-overlap rectangles / multi-donor exact flow
+- L915: 2026-12-04 手動 — split second-order routing / exact partial rectangle flow / triangular parity
+- L927: 2026-12-04 自動 — projected common-row / arbitrary unequal one-row rank / mixed-axis growth
+- L936: 2026-12-04 自動 — dependent-label-packing / arbitrary remainder
+- L949: 2026-12-04 手動 — gcd-free bounded-donor interval transfer / all-axis coprime nonperfect
+- L958: 2026-12-04 手動 — weight-wise self-free matching / arbitrary-ratio odd quotas
+- L967: 2026-12-04 自動 — actual tensor-graph dual / no blank-column hypothesis / all-degree pure obstruction
+- L978: 2026-12-04 手動 — anchor packing without maximum-capacity bound / occupied-hole routing
+- L989: 2026-12-04 自動 — arbitrary mixed weights / deleted-two packing / no unit-only-capacity exclusion
+- L1000: 2026-12-04 — Independent monomial priorities; dense cyclic-hole construction
+- L1010: 2026-12-04 — Cyclic endpoint load correction / arbitrary positive remainder
+- L1022: 2026-12-04 — All extra arms / exact residual kernel / matroid-union criterion
+- L1033: 2026-12-04 手動 — exact triple-rectangle rank / two-sided saturation peeling / dense whole-donor obstruction
+- L1043: 2026-12-04 — Extra-arm support-capacity cuts / actual one-parameter pencil recovery
+- L1056: 2026-12-04 手動 — common hyperplane recovery / paired column supports / GM-MDS
+- L1067: 2026-12-04 — Exact paired-cross rank / optimized common quotient / repeated-line obstruction
+- L1080: 2026-12-05 — All-arm tangent quotient / distinct extra factors
+- L1091: 2026-12-05 手動 — dummy-augmented block gluing / arbitrary parity / odd-row common quotient
+- L1104: 2026-12-05 — Literal rotating cells, arbitrary row blocks, odd-column singleton
+- L1116: 2026-12-05 — Arbitrary widths, complete two-row marked rank, all-axis bounded-block obstruction
+- L1129: 2026-12-05 — Two-line pole graph completion / exact asymmetric rectangular cells
+- L1138: 2026-12-05 — Arbitrary mixed h-line graph completion (same research run supplement)
+- L1149: 2026-12-05 — Residue cores / multi-anchor mixed graph / arbitrary marked-grid criterion
+- L1161: 2026-12-05 — Repeated-row poles, independent anchor factors, unbounded rectangular improvement
+- L1171: 2026-12-05 — Multi-target columns via independent left-null lines
+- L1181: 2026-12-05 — Balanced evaluation multigraphs and multi-null poles
+- L1191: 2026-12-05 — First-factor offset obstruction / exact dense marked cells
+- L1199: 2026-12-05 — Under-marked mixed-arm Gale pairing and cyclic repair
+- L1208: 2026-12-05 — Anchor-only Gale pair transfer with actual projected-coordinate witnesses
+- L1218: 2026-12-05 — Shared crossing quota transfer: exact anchor-only transition bands
+- L1227: 2026-12-05 — Unequal two-source cross maps and mixed-size global routing
+- L1239: 2026-12-05 手動 — rotating tangent quotient / quadratic extra-arm recovery / exact perfect-band deficiency
+- L1252: 2026-12-05 — Arbitrary equal-source cross rank and unbounded cluster-order necessity
+- L1264: 2026-12-05 手動 — low-rank exclusion / uniform quadratic recovery / entire preceding perfect family
+- L1276: 2026-12-05 — Common-anchor packets: exact support matching for arbitrary heterogeneous sources
+- L1284: 2026-12-05 — Prefix strengthening: remove background budget, partial packing and arbitrary mixed token routing
+- L1297: 2026-12-05 手動 — rank-stratified quadratic recovery / unequal-group transfer
+- L1309: 2026-12-05 自動 — coefficient-aware packets / overlapping sunflower receiver squares
+- L1321: 2026-12-05 手動 — bridge forest transfer / automatic cluster divisibility / two-axis perfect growth
+- L1334: 2026-12-05 自動 — shared source-row cores / nonperiodic token routing
+- L1342: 2026-12-05 手動（前回未完了分の回収） — global conormal rank profiles / coupled determinantal incidence
+- L1348: 2026-12-05 手動 — universal paired two-arm independence / moving contact loci / common higher jets
+- L1360: 2026-12-05 — Double-source overlap / exact pivot quotas
+- L1371: 2026-12-05 手動 — global polynomial-module / Hermite arms / generic high residues / minimum-degree target
+- L1384: 2026-12-05 手動 — dual module / collision lower bound
+- L1388: 2026-12-05 手動 — universal two-jet collision / exact-budget residual
+- L1396: 2026-12-05 手動 — three-jet Steiner packets / exact odd-width transfer
+- L1403: 2026-12-05 手動 — arbitrary-h finite-tile reduction / h=3,4,5 / row-compressed three-jet
+- L1412: 2026-12-05 手動 — Rado exact line-source transfer / shared coefficient obstruction / rank-profile incidence
+- L1421: 2026-12-05 自動 — arbitrary-width Fourier jets / half-integral local ratios
+- L1431: 2026-12-05 手動 — exact generalized deletion weights / universal rank-one coefficient exclusion / minrank incidence
+- L1439: 2026-12-05 手動 — universal third-flattening rank-two exclusion via Kronecker pencils
+- L1448: 2026-12-05 手動 — greedy actual marked-basis conditioned incidence / uniform linear flattening lower bound
+- L1455: 2026-12-05 自動 — arbitrary cyclic Fourier packet rank / exact half-turn obstruction / partial-packet reduction
+- L1466: 2026-12-05 手動 — matching-zero marked bases / simultaneous three-axis conditional incidence
+- L1474: 2026-12-05 手動 — restricted third-arm incidence / dual short-circuit minimum rank / coupled corank bound
+- L1482: 2026-12-05 手動 — generic determinantal-section local normal form / quadratic recovery
+- L1491: 2026-12-05 自動 — arbitrary-width wing pooling and one-probe square/rectangle gluing
+- L1499: 2026-12-05 手動 — joint quadratic codimension / full Schur quotient / all-axis parity
+- L1510: 2026-12-05 手動 — symmetric dual edge-overlap and asymmetric span bound
+- L1518: 2026-12-05 自動 — rectangular Fourier strips / finite seed band for each coefficient width
+- L1527: 2026-12-05 手動 — dual second-order closure / projection dichotomy / support-saturated alternating forms
+- L1535: 2026-12-05 手動 — canonical slope maximizers / paired projection torus obstruction / noncommutative rank
+- L1545: 2026-12-05 自動 — Fourier frequency-mask graphs / exact critical criterion
+- L1554: 2026-12-05 手動 — projection dependency / scalar-nc equality / deletion curvature
+- L1562: 2026-12-05 手動 — primitive Pluecker degree / universal corank divisibility / arithmetic rank criterion
+- L1570: 2026-12-05 自動 — even cyclic masks / deletion-prefix congruence
+- L1579: 2026-12-05 手動 — full tangent strict deletion curvature / joint primitive degrees / cross-count modular DP
+- L1587: 2026-12-06 自動 — mixed pure-arm rank divisibility / rounded joint degrees
+- L1595: 2026-12-06 手動 — strict Pluecker degree descent / two-arm kernel criterion / degree-state chain
+- L1603: 2026-12-06 手動 — relation Pluecker congruences / repeated pure-arm degree tolls
+- L1611: 2026-12-06 自動 — 前回の未反映台帳・ログの回収 / marked cross degree compression
+- L1616: 2026-12-06 自動 — marked-slice dimension descent / coupled linear degree caps
+- L1626: 2026-12-06 自動 — mixed-arm subset degrees / new-label marked-slice transfer
+- L1635: 2026-12-06 自動 — common mixed-lattice exterior degrees / two-degree budget / full-first barrier
+- L1645: 2026-12-06 自動 — small-support geometric slope bound and equality classification
+- L1653: 2026-12-06 自動 — exact all-format edge-difference / commutator gauge reduction (same research round)
+- L1658: 2026-12-06 自動 — cyclic character blocks / perfect AP barrier / genuine harmonic first-order repair; prior edge recovery
+- L1671: 2026-12-06 自動 — exact quadratic grouped-basis quotient / cyclic basis routing / second Schur jet
+- L1681: 2026-12-06 自動 — actual nonradial grouped remainder, all-axis one-hot cap, exact cyclic line rank
+- L1691: 2026-12-06 manual — common invisible subspace of grouped remainder
+- L1696: 2026-12-06 manual — uniform two-mark row invisibility, support bounds, differential compression
+- L1700: 2026-12-06 — genuine paired grouped remainder and augmented cluster transfer
+- L1709: 2026-12-06 manual — exact two-label transposition kernel and optimized routing
+- L1714: 2026-12-06 manual — nonbijective commutator routing and arbitrary row resource allocation
+- L1718: 2026-12-06 — common-cluster two-axis first jet, arbitrary one-mark cluster size
+- L1726: 2026-12-06 manual — genuine column-valuated commutators, multi-packet transfer, parity barrier
+- L1729: 2026-12-06 — full-mark common pencil / contracted Grassmann differential (automated research)
+- L1736: 2026-12-06 — actual grouped pencils: local base-point second/third jet certificate
+- L1745: 2026-12-06 — recovery of prior cyclic-line-union entry
+- L1749: 2026-12-06 — actual all-dimensional residual tree transfer and sparse first-jet repair
+- L1759: 2026-12-06 manual — strict gradient-plane cuts remove nonlinear pencil obstruction
+- L1764: 2026-12-06 — uniform one-group high-remainder theorem via matched-line completion
+- L1775: 2026-12-06 — independent conormal packing, all anchor counts and exterior arms
+- L1784: 2026-12-06 — sharp conormal packing and all one-group d=1 targets
+- L1794: 2026-12-06 — shared-cross receivers remove odd fractional pairing loss
+- L1804: 2026-12-06 manual — tight gradient blocks and paired-permutation symmetry reduction
+- L1813: 2026-12-06 manual — exact paired-gradient rank and centered group-coordinate separation
+- L1823: 2026-12-06 manual — full centered group projection via unscaled-base cluster
+- L1831: 2026-12-06 manual — multidimensional conormal packing without the minimum-axis anchor bound
+- L1839: 2026-12-06 — fractional conormal arm growth, exact fixed-ratio base reduction
+- L1848: 2026-12-06 manual — sharp multidimensional conormal directness, all polynomial coefficients recovered
+- L1857: 2026-12-06 — all local ratios on pure rectangles via integral row-jet flow; arbitrary mixed-arm remainder
+- L1867: 2026-12-06 manual — sharp conormal directness for all d>=2 via multiple incomplete rows; corrected prior low-degree jet
+- L1877: 2026-12-06 manual — all independent-anchor local ratios, eliminating mixed initial carry
+- L1886: 2026-12-06 manual — bidirectional mixed row-jet maximum rank and optimal Farey corank bound
+- L1895: 2026-12-06 manual — indicator-Cauchy Gale gluing beyond minimum-axis anchors
+- L1904: 2026-12-06 manual — local mixed-arm divisibility, dual coefficient degrees, optimal indicator allocation
+- L1913: 2026-12-06 automated — high-density mixed row jets, arbitrary slice dimension
+- L1921: 2026-12-06 manual — five-direction Gale convexity and deletion-sensitive degree bounds
+- L1930: 2026-12-06 automated — exact high-density mixed tangent corank
+- L1937: 2026-12-06 manual — whole-prefix Gale tests and joint mixed-arm multidegrees
+- L1945: 2026-12-06 manual — global singleton-kernel jet Hall criterion
+- L1949: 2026-12-06 manual — multidimensional kernel jet, rank-one matroid and symmetric receiver reduction
+- L1956: 2026-12-06 manual — dominant receiver covectors and remainder-one all-r period
+- L1965: 2026-12-06 — multidimensional shared-receiver fractional Gale gluing
+- L1972: 2026-12-06 manual — general remainder receiver incidence at maximum rank
+- L1980: 2026-12-07 manual — bilinear nonannihilation Gale gluing beyond full quotient dominance
+- L1989: 2026-12-07 manual — multiple receiver incidence and residual corank cap
+- L1998: 2026-12-07 — Grassmannian projection-incidence corank cap
+- L2006: 2026-12-07 manual — two-sided Grassmannian incidence beyond B<e
+- L2014: 2026-12-07 manual — flexible private-receiver allocation and higher-left Schubert audit
+- L2022: 2026-12-07 manual — rectangular-prefix corank induction for uniform and mixed source types
+- L2030: 2026-12-07 — Multi-anchor coordinate-routed Gale bounds beyond the small-normal regime
+- L2041: 2026-12-07 automated — all-label collision-tree tangent routing, exact uniform corank, nonzero-parameter recovery controls
+- L2050: 2026-12-07 automated — vector-valued collision directions and actual scalar residual matching (whole middle-divisible branch)
+- L2058: 2026-12-07 automated — shared-reserve star recovery for arbitrary nonuniform vector collisions
+- L2065: 2026-12-07 follow-on — unequal private-reserve offsets and infinite obstruction to one-source receivers
+- L2071: 2026-12-07 automated — many-to-many component reserve flow with actual offset witnesses
+- L2079: 2026-12-07 automated — cross-active reserves, shared physical labels and compatible third-factor classes
+- L2089: 2026-12-07 automated — expanded reserve supports via unique determinant monomial; consumed-capacity transportation
+- L2098: 2026-12-07 automated — universal weighted-transportation obstruction across all orientations
+- L2108: 2026-12-07 manual — restricted quotient dominance and exact local triangular tiles
+- L2119: 2026-12-07 automated — virtual-covector overflow matching beyond weighted support
+- L2128: 2026-12-07 automated — forest overlap and complemented virtual covector matching
+- L2138: 2026-12-07 manual — deficient expanded receiver sums (Lu<e)
+- L2147: 2026-12-07 manual — indicator-group and clustered-source quotient routing (non-full-coordinate Lu<e)
+- L2154: 2026-12-07 — ORIGINAL ASSIGNED SQUARE PARENT: user priority correction; H1 mathematical closure and universal width-two border
+- L2167: 2026-12-07 automated — arbitrary multi-primary elimination of actual collision limits
+- L2175: 2026-12-07 — Assigned square parent: both odd-axis parity tails and 16 anchors
+- L2180: 2026-12-07 manual — ORIGINAL ASSIGNED SQUARE PARENT: exact width-one and arbitrary-extra width-two borders
+- L2191: 2026-12-07 automated — assigned square parent: mixed-point core transfer, all even-axis parity tails
+- L2199: 2026-12-07 — Assigned square parent: one-block paired poles and weighted two-arm incidence forest
+- L2206: 2026-12-07 manual — ORIGINAL ASSIGNED SQUARE PARENT: exact even stable tail, two-order pole allocation, and multiple mixed-point plateaus
+- L2218: 2026-12-07 — ORIGINAL ASSIGNED SQUARE PARENT: exact stable tail by weighted paired rectangles
+- L2226: 2026-12-07 — ORIGINAL ASSIGNED SQUARE PARENT: distributed prescribed kernels close earlier correction plateaus
+- L2237: 2026-12-07 manual — ORIGINAL ASSIGNED SQUARE PARENT: quadratic even-axis tail, all small correction plateaus via genuine reserved poles
+- L2248: 2026-12-07 — ORIGINAL ASSIGNED SQUARE PARENT: Segre linear sections remove small-kernel restriction
+- L2262: 2026-12-07 manual — ORIGINAL ASSIGNED SQUARE PARENT: arbitrary short head bases, pooled corrections, local overlap rank
+- L2274: 2026-12-07 manual — ORIGINAL ASSIGNED SQUARE PARENT: reduced-core rectangular compatibility and routed core labels
+- L2287: 2026-12-07 — exact unequal paired-group partial corank; rectangular/odd extension
+- L2298: 2026-12-07 manual — ORIGINAL ASSIGNED SQUARE PARENT: simultaneous priority poles and shared-width lane schedules
+- L2310: 2026-12-07 manual — ORIGINAL ASSIGNED SQUARE PARENT: dynamic pole quotas, perfect obstruction/recovery, and entire near-cube family
+- L2322: 2026-12-07 — Generic overmarked core, one-owner recovery (original assigned square parent)
+- L2331: 2026-12-07 — Multiple owner labels per pair: exact two-scalar core recovery and quota optimization
+- L2341: 2026-12-07 — Independent current-chain audit; arbitrary core width and unequal scalar quotas; all-t perfect-family construction
+- L2347: Audited proof dependencies and replay results
+- L2354: General arbitrary-core theorem and actual geometric transfer
+- L2361: Entire earlier perfect family, including multiples of five
+- L2371: Genuine shared-label local theorem; the remaining transfer is explicit
+- L2377: Literature correction and formal-status correction
+- L2387: 2026-12-07 — Uniform interval of even square formats, exact enlarged-core quotas
+- L2395: 2026-12-07 — Asymmetric head quotas, all large even perfect squares, at most floor(s/4) surviving first widths
+- L2404: 2026-12-07 — Disjoint-support coupled core transfer closes every large even square format
+- L2412: 2026-12-07 — all even square axes: finite closure relative to earlier actual geometry
+- L2422: 2026-12-07 — independent even-square closure audit and actual odd partial-rank theorem
+- L2451: 2026-12-07 — independent private triple rows give a quadratic odd parity tail
+- L2461: 2026-12-07 — Assigned square parent: both odd-axis parity tails, actual Schur rows, and independent concurrent audit
+- L2467: A. New literal width-one border and both parity tails
+- L2479: B. Actual extended cores and the Schur-family theorem
+- L2489: C. Independent review of concurrent simultaneous-row theorem, with a further combination
+- L2501: C2. Complete a=9 family: five remaining critical seeds certified
+- L2509: D. Auxiliary-arm theorem, arithmetic, and executed evidence
+- L2523: E. Formal status and remaining scope
+- L2535: 2026-12-07 — Independent continuation: all widths at a=11 and a=13, uniform odd seeds, and actual nu=3 Schur-family span
+- L2541: Exact all-width results
+- L2547: New uniform odd-axis reduction
+- L2551: New actual nu=3 family span and both-parity tail
+- L2557: Historical audit, literature and formal status
+- L2569: 2026-12-07 — Exact pair-group corank for arbitrary rectangles, including overmarking
+- L2579: 2026-12-07 — Uniform optimal three-row Schur stacking and every width from the final even anchor
+- L2585: New uniform theorem
+- L2600: Geometric reason the three rows can be independent simultaneously
+- L2608: Exact uniform detector certificates
+- L2620: Exact odd-width bridge, audits, and scope
+- L2634: 2026-12-07 — Exact prior-result overlap clarified; geometric theorem and certificates unchanged
+- L2644: 2026-12-07 — Exact three-dimensional marked group corank by bounded tile reduction
+- L2649: 2026-12-07 — Arbitrary-surplus adaptive Borel detectors and a quadratic both-parity square tail
+- L2669: 2026-12-08 — Exact overmarked triple square corank, near-diagonal odd square reduction
+- L2680: 2026-12-08 — Compressed shared cores, a 3a²/2 odd-square tail, and intermediate triple interpolation
+- L2694: 2026-12-08 — Density-parametric finite tiles and exact overmarked rectangular triple tangents
+- L2705: 2026-12-08 — Efficient shared-mark detectors and a coefficient-one both-parity square tail
+- L2727: 2026-12-08 — Uniform overmarked triple tangents by first-order satellite dependencies
+- L2739: 2026-12-08 — Exact four-slice partial tangents, arbitrary-d satellite jets and odd-square group merging
+- L2752: 2026-12-08 JST — Balanced arbitrary-dimensional satellite interpolation and remainder strip
+- L2764: 2026-12-08 JST — Proportional local tangent group scaling and independent even half-anchor interpolation
+- L2776: 2026-12-08 — Joint marked/free column rounding by a dominant evaluation-plane map
+- L2788: 2026-12-08 — Dense-normal differential chart and joint marked/free threshold composition
+- L2802: 2026-12-08 — All-odd maximal-reserve boundary detectors and exact near-quadratic bands
+- L2879: 2026-12-08 — Exact projective image dimension for normal line and pencil charts
+
+## Repository source paths in the ledger
+
+- [Friedland/GroupedTransfer.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/GroupedTransfer.lean)
+- [Friedland/DependentRoundedTransfer.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/DependentRoundedTransfer.lean)
+- [Friedland/SplitMarkRouting.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SplitMarkRouting.lean)
+- [Friedland/MixedMarkRouting.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MixedMarkRouting.lean)
+- [Friedland/CoupledMarkBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CoupledMarkBudget.lean)
+- [Friedland/MarkedColumnGrowth.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MarkedColumnGrowth.lean)
+- [Friedland/BalancedFourierCycle.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/BalancedFourierCycle.lean)
+- [Friedland/NormalBatch.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/NormalBatch.lean)
+- [Friedland/HyperplaneCarry.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/HyperplaneCarry.lean)
+- [Friedland/RestrictionCarry.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/RestrictionCarry.lean)
+- [Friedland/CauchyFourierObstruction.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CauchyFourierObstruction.lean)
+- [Friedland/RectangularDualTransfer.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/RectangularDualTransfer.lean)
+- [Friedland/UniversalGridCell.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/UniversalGridCell.lean)
+- [Friedland/FirstOrderBlockRank.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/FirstOrderBlockRank.lean)
+- [Friedland/SourceStarRouting.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SourceStarRouting.lean)
+- [Friedland/SurplusPairFiltration.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SurplusPairFiltration.lean)
+- [Friedland/CommonRowGrowth.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CommonRowGrowth.lean)
+- [Friedland/UniformCommonRow.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/UniformCommonRow.lean)
+- [Friedland/GeneralGroupRouting.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/GeneralGroupRouting.lean)
+- [Friedland/PairedCrossRouting.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/PairedCrossRouting.lean)
+- [Friedland/UnequalCrossRouting.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/UnequalCrossRouting.lean)
+- [Friedland/ProjectedCommonRow.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ProjectedCommonRow.lean)
+- [Friedland/DependentLabelPacking.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/DependentLabelPacking.lean)
+- [Friedland/TensorGraphDual.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/TensorGraphDual.lean)
+- [Friedland/MixedWeightRouting.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MixedWeightRouting.lean)
+- [Friedland/IndependentPriority.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/IndependentPriority.lean)
+- [Friedland/CyclicEndpointLoad.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CyclicEndpointLoad.lean)
+- [Friedland/ExtraArmKernel.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ExtraArmKernel.lean)
+- [Friedland/ExtraArmPencil.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ExtraArmPencil.lean)
+- [Friedland/ExactCrossRankArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ExactCrossRankArithmetic.lean)
+- [Friedland/TangentQuotientArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/TangentQuotientArithmetic.lean)
+- [Friedland/RotatingCellArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/RotatingCellArithmetic.lean)
+- [Friedland/VariableCellArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/VariableCellArithmetic.lean)
+- [Friedland/RectangularPoleArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/RectangularPoleArithmetic.lean)
+- [Friedland/MixedGraphCompletionArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MixedGraphCompletionArithmetic.lean)
+- [Friedland/ResidueMultiAnchorArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ResidueMultiAnchorArithmetic.lean)
+- [Friedland/RepeatedPoleArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/RepeatedPoleArithmetic.lean)
+- [Friedland/MultiTargetPoleArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MultiTargetPoleArithmetic.lean)
+- [Friedland/BalancedMultigraphArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/BalancedMultigraphArithmetic.lean)
+- [Friedland/OffsetCompression.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/OffsetCompression.lean)
+- [Friedland/CrossGaleArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CrossGaleArithmetic.lean)
+- [Friedland/AnchorPairArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/AnchorPairArithmetic.lean)
+- [Friedland/SharedCrossQuotaArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SharedCrossQuotaArithmetic.lean)
+- [Friedland/UnequalCrossArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/UnequalCrossArithmetic.lean)
+- [Friedland/ManyCrossArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ManyCrossArithmetic.lean)
+- [Friedland/PacketMatching.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/PacketMatching.lean)
+- [Friedland/PacketPrefixArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/PacketPrefixArithmetic.lean)
+- [Friedland/CoefficientPacketArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CoefficientPacketArithmetic.lean)
+- [Friedland/SourceOverlapArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SourceOverlapArithmetic.lean)
+- [Friedland/DoubleOverlapArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/DoubleOverlapArithmetic.lean)
+- [Friedland/FourierJetBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/FourierJetBudget.lean)
+- [Friedland/CyclePacketArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CyclePacketArithmetic.lean)
+- [Friedland/WingPoolArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/WingPoolArithmetic.lean)
+- [Friedland/StripGrowthArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/StripGrowthArithmetic.lean)
+- [Friedland/FourierMaskArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/FourierMaskArithmetic.lean)
+- [Friedland/PrefixCongruenceArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/PrefixCongruenceArithmetic.lean)
+- [Friedland/MixedArmArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MixedArmArithmetic.lean)
+- [Friedland/MarkedCrossTollArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MarkedCrossTollArithmetic.lean)
+- [Friedland/MarkedSliceInductionArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MarkedSliceInductionArithmetic.lean)
+- [Friedland/MixedSliceDegreeArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MixedSliceDegreeArithmetic.lean)
+- [Friedland/MixedLatticeBudgetArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MixedLatticeBudgetArithmetic.lean)
+- [Friedland/SmallSupportBalanceArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SmallSupportBalanceArithmetic.lean)
+- [Friedland/CyclicOrbitDeficitArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CyclicOrbitDeficitArithmetic.lean)
+- [Friedland/GroupedCommutatorArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/GroupedCommutatorArithmetic.lean)
+- [Friedland/RemainderRoutingArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/RemainderRoutingArithmetic.lean)
+- [Friedland/PairedRemainderArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/PairedRemainderArithmetic.lean)
+- [Friedland/CommonClusterRoutingArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CommonClusterRoutingArithmetic.lean)
+- [Friedland/CyclicLineUnionArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CyclicLineUnionArithmetic.lean)
+- [Friedland/SparseForestArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SparseForestArithmetic.lean)
+- [Friedland/MatchedLineArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MatchedLineArithmetic.lean)
+- [Friedland/ConormalArmPackingArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ConormalArmPackingArithmetic.lean)
+- [Friedland/SharpConormalRouting.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SharpConormalRouting.lean)
+- [Friedland/OneGroupLineArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/OneGroupLineArithmetic.lean)
+- [Friedland/SharedCrossPairArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SharedCrossPairArithmetic.lean)
+- [Friedland/FractionalArmGrowthArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/FractionalArmGrowthArithmetic.lean)
+- [Friedland/UniformRatioFlowArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/UniformRatioFlowArithmetic.lean)
+- [Friedland/HighDensityRowJetArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/HighDensityRowJetArithmetic.lean)
+- [Friedland/MultiReceiverBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MultiReceiverBudget.lean)
+- [Friedland/GrassmannProjectionCap.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/GrassmannProjectionCap.lean)
+- [Friedland/MultiAnchorGaleArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MultiAnchorGaleArithmetic.lean)
+- [Friedland/CollisionTreeBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CollisionTreeBudget.lean)
+- [Friedland/VectorCollisionMatchingArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/VectorCollisionMatchingArithmetic.lean)
+- [Friedland/SharedReserveStarArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SharedReserveStarArithmetic.lean)
+- [Friedland/ComponentReserveFlowArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ComponentReserveFlowArithmetic.lean)
+- [Friedland/CrossActiveSelectorBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/CrossActiveSelectorBudget.lean)
+- [Friedland/ExpandedReserveTransport.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ExpandedReserveTransport.lean)
+- [Friedland/TransportDegreeObstruction.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/TransportDegreeObstruction.lean)
+- [Friedland/OverflowMatchingArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/OverflowMatchingArithmetic.lean)
+- [Friedland/ForestOverlapArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ForestOverlapArithmetic.lean)
+- [Friedland/MultiPrimaryElimination.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MultiPrimaryElimination.lean)
+- [Friedland/EvenSquareMixedTailArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/EvenSquareMixedTailArithmetic.lean)
+- [Friedland/PairedPoleArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/PairedPoleArithmetic.lean)
+- [Friedland/RectanglePoleCycle.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/RectanglePoleCycle.lean)
+- [Friedland/DistributedCoreBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/DistributedCoreBudget.lean)
+- [Friedland/SegreKernelBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SegreKernelBudget.lean)
+- [Friedland/ReducedPairCoreBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ReducedPairCoreBudget.lean)
+- [Friedland/GenericCoreQuotaArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/GenericCoreQuotaArithmetic.lean)
+- [Friedland/MultiOwnerCoreArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MultiOwnerCoreArithmetic.lean)
+- [Friedland/UniformQuotaIdentity.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/UniformQuotaIdentity.lean)
+- [Friedland/AsymmetricQuotaArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/AsymmetricQuotaArithmetic.lean)
+- [Friedland/DisjointComponentArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/DisjointComponentArithmetic.lean)
+- [Friedland/AsymmetricCoreFiniteReduction.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/AsymmetricCoreFiniteReduction.lean)
+- [Friedland/MultiTripleBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/MultiTripleBudget.lean)
+- [Friedland/SquareOvermarkTileBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/SquareOvermarkTileBudget.lean)
+- [Friedland/DensityTileArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/DensityTileArithmetic.lean)
+- [Friedland/UniformSatelliteBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/UniformSatelliteBudget.lean)
+- [Friedland/QuadrupleSatelliteBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/QuadrupleSatelliteBudget.lean)
+- [Friedland/BalancedSatelliteArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/BalancedSatelliteArithmetic.lean)
+- [Friedland/EvenHalfSatelliteArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/EvenHalfSatelliteArithmetic.lean)
+- [Friedland/JointColumnRounding.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/JointColumnRounding.lean)
+- [Friedland/DenseNormalPlaneArithmetic.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/DenseNormalPlaneArithmetic.lean)
+- [Friedland/ProjectivePencilBudget.lean](https://github.com/miracleyacchi-lab/open-math-research/blob/042f31c8f89d9b3c4906a3b42063079875451b36/Friedland/ProjectivePencilBudget.lean)
+
+## Unique external linked sources
+
+- https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical
+- https://arxiv.org/abs/0805.3777
+- https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2
+- https://github.com/lefttosolve2/open-math-agents/pull/169348
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/8d17c3c15051e77a943e28d1aa026e2736fbb73d/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean
+- https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46203442290
+- https://github.com/lefttosolve2/open-math-agents/pull/36794
+- https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46203278306
+- https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46203214963
+- https://github.com/miracleyacchi-lab/open-math-agents/actions/runs/46203214970
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-cauchy-grid-increment-20261201/diagnostics/FRIEDLAND_GRID_ARM_SUM_D7_D11_HANDOFF.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-cauchy-grid-increment-20261201/diagnostics/FRIEDLAND_UNIFORM_ODD_GRID_ARMS_PROOF.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-cauchy-grid-increment-20261201/diagnostics/FRIEDLAND_EVEN_GRID_CHECKPOINT.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-three-even-squares-20261129/diagnostics/THREE_EVEN_SQUARE_FAMILY.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-four-square-all-m-20261129/diagnostics/FOUR_SQUARE_ALL_M.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-five-five-all-rectangles-20261129/diagnostics/FIVE_FIVE_ALL_RECTANGLES.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-seven-nine-rectangular-strip-20261129/diagnostics/SEVEN_NINE_RECTANGULAR_STRIP.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-seven-nine-twenty-six-gf3-20261129/diagnostics/SEVEN_NINE_TWENTY_SIX_GF3.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-uniform-modp-to-rank-20261129/diagnostics/UNIFORM_TANGENT_CERTIFICATE_STATUS.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-rectangular-rank-plateaus-20261129/diagnostics/FRIEDLAND_COMPLETE_PROOF_FLOW.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/55ac78f4c7d919100f3ffb66b96c2a7f1a8fb81f/diagnostics/FRIEDLAND_GALE_TWO_ROW_ROUNDING.md
+- https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-a4-explicit-linear-20261201/diagnostics/friedland-a4-binary-explicit-20261201
+- https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-seven-nine-critical-strip-20261201/diagnostics/friedland-seven-nine-critical-strip-20261201
+- https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-eight-square-all-m-20261201/diagnostics/friedland-eight-square-all-m-20261201
+- https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-eight-eight-critical-band-20261202/diagnostics/friedland-a8b8-critical-20261202
+- https://github.com/miracleyacchi-lab/open-math-agents/tree/research/friedland-uniform-explicit-20261202/diagnostics/friedland-uniform-explicit-20261202
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-gale-two-row-rounding-20261201/diagnostics/FRIEDLAND_GALE_TWO_ROW_ROUNDING.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/756985343e9f9693caa79e6ac2ce775a99784bdb/diagnostics/friedland-f032-universal-core-cross-20261202/THEOREMS.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/f0efcb3d5883d6f35d7a8332379afd73111ea588/diagnostics/friedland-f032-universal-core-cross-20261202/THEOREMS.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-c-n-nplus1-residual-20261202/diagnostics/friedland-f033-c-nplus1/THEOREM.md
+- https://github.com/miracleyacchi-lab/open-math-agents/blob/research/friedland-c-n-nplus1-residual-20261202/diagnostics/friedland-f033-c-nplus1/verify_residual.py
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47030481075
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47031025297
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47046665478
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47054959407
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47055378595
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47057119184
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47061890636
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47071489379
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47082184167
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47090825449
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47251878172
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47278926226/job/144859444872
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47302343369/job/144936751790
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47312744386
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47321160126
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47334736951/job/145047126485
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47334848329/job/145047492626
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47338674918
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47349423957
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47370576143
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47381637773
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47393017022
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47413641150
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47423209627
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47432248666
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47432248666/job/145388275846
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47451591661
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47458081661
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47458081661/job/145476504908
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47464012675
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47464012675/job/145496182082
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47470025886/job/145516080830
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47471575371/job/145521138438
+- https://github.com/miracleyacchi-lab/open-math-research/commit/e6cafadfa25ee016f28da1a977d8fc8475f5ef50
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47476755802
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47476755802/job/145537917164
+- https://github.com/miracleyacchi-lab/open-math-research/commit/0a631967b69f4324e20c072c30f64255d6163071
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47482181048
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47482181048/job/145555442108
+- https://github.com/miracleyacchi-lab/open-math-research/commit/2e620a1a7bae5635fffe25f94d3825c760774f69
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47489017954
+- https://github.com/miracleyacchi-lab/open-math-research/commit/7c337527238f468ef5298f1669b1919964845848
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47489782705
+- https://github.com/miracleyacchi-lab/open-math-research/commit/36fedd5a6afd48fd8dd9e3e833565c163c192570
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47492538734
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47497668150/job/145604342162
+- https://github.com/miracleyacchi-lab/open-math-research/commit/f7943acc9ade572febf6a57cb11c3f0ed449873a
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47501274070
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47507115175
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47511671141
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47511671141/job/145648128310
+- https://github.com/miracleyacchi-lab/open-math-research/commit/1541a189e95520ba8e5107f6273d6d6447d5f0cd
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47517189262
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47517189262/job/145665265964
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47522239843
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47527498084
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47590177103/job/145894465673
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47610482226/job/145958786301
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47616056773
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47616056773/job/145976315997
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47621309745/job/145992791694
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47622912660
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47626007479
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47630255501/job/146020921741
+- https://link.springer.com/article/10.1007/s13366-026-00854-w,
+- https://pi.math.cornell.edu/~hatcher/TN/TNbook.pdf
+- https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47745510356
+

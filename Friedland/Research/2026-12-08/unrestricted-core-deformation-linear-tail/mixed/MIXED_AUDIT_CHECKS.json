@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-08 JST",
+  "scope": "Exact finite controls; no extrapolation to arbitrary widths",
+  "chart_checks": [
+    {
+      "prime": 1009,
+      "d": 14,
+      "q": 1,
+      "p": 13,
+      "w": 4,
+      "k": 2,
+      "rank": 8,
+      "expected": 8
+    },
+    {
+      "prime": 1009,
+      "d": 9,
+      "q": 1,
+      "p": 8,
+      "w": 3,
+      "k": 3,
+      "rank": 8,
+      "expected": 8
+    },
+    {
+      "prime": 1009,
+      "d": 8,
+      "q": 7,
+      "p": 1,
+      "w": 2,
+      "k": 4,
+      "rank": 7,
+      "expected": 7
+    },
+    {
+      "prime": 1009,
+      "d": 7,
+      "q": 2,
+      "p": 5,
+      "w": 2,
+      "k": 5,
+      "rank": 10,
+      "expected": 10
+    },
+    {
+      "prime": 1009,
+      "d": 5,
+      "q": 3,
+      "p": 2,
+      "w": 2,
+      "k": 3,
+      "rank": 5,
+      "expected": 5
+    },
+    {
+      "prime": 1009,
+      "d": 9,
+      "q": 4,
+      "p": 5,
+      "w": 2,
+      "k": 2,
+      "rank": 4,
+      "expected": 4
+    },
+    {
+      "prime": 1009,
+      "d": 9,
+      "q": 4,
+      "p": 5,
+      "w": 2,
+      "k": 7,
+      "rank": 12,
+      "expected": 12
+    },
+    {
+      "prime": 1013,
+      "d": 14,
+      "q": 1,
+      "p": 13,
+      "w": 4,
+      "k": 2,
+      "rank": 8,
+      "expected": 8
+    },
+    {
+      "prime": 1013,
+      "d": 9,
+      "q": 1,
+      "p": 8,
+      "w": 3,
+      "k": 3,
+      "rank": 8,
+      "expected": 8
+    },
+    {
+      "prime": 1013,
+      "d": 8,
+      "q": 7,
+      "p": 1,
+      "w": 2,
+      "k": 4,
+      "rank": 7,
+      "expected": 7
+    },
+    {
+      "prime": 1013,
+      "d": 7,
+      "q": 2,
+      "p": 5,
+      "w": 2,
+      "k": 5,
+      "rank": 10,
+      "expected": 10
+    },
+    {
+      "prime": 1013,
+      "d": 5,
+      "q": 3,
+      "p": 2,
+      "w": 2,
+      "k": 3,
+      "rank": 5,
+      "expected": 5
+    },
+    {
+      "prime": 1013,
+      "d": 9,
+      "q": 4,
+      "p": 5,
+      "w": 2,
+      "k": 2,
+      "rank": 4,
+      "expected": 4
+    },
+    {
+      "prime": 1013,
+      "d": 9,
+      "q": 4,
+      "p": 5,
+      "w": 2,
+      "k": 7,
+      "rank": 12,
+      "expected": 12
+    }
+  ],
+  "pencil_controls": [
+    {
+      "prime": 1009,
+      "name": "full_column_chain",
+      "domain_dimension": 1,
+      "generic_pencil_rank": 1,
+      "coefficient_rows": 4,
+      "coefficient_columns": 1,
+      "coefficient_rank": 1
+    },
+    {
+      "prime": 1009,
+      "name": "right_singular_chain",
+      "domain_dimension": 1,
+      "generic_pencil_rank": 0,
+      "coefficient_rows": 4,
+      "coefficient_columns": 1,
+      "coefficient_rank": 0
+    },
+    {
+      "prime": 1009,
+      "name": "full_column_chain",
+      "domain_dimension": 2,
+      "generic_pencil_rank": 2,
+      "coefficient_rows": 9,
+      "coefficient_columns": 4,
+      "coefficient_rank": 4
+    },
+    {
+      "prime": 1009,
+      "name": "right_singular_chain",
+      "domain_dimension": 2,
+      "generic_pencil_rank": 1,
+      "coefficient_rows": 9,
+      "coefficient_columns": 4,
+      "coefficient_rank": 3
+    },
+    {
+      "prime": 1009,
+      "name": "full_column_chain",
+      "domain_dimension": 3,
+      "generic_pencil_rank": 3,
+      "coefficient_rows": 16,
+      "coefficient_columns": 9,
+      "coefficient_rank": 9
+    },
+    {
+      "prime": 1009,
+      "name": "right_singular_chain",
+      "domain_dimension": 3,
+      "generic_pencil_rank": 2,
+      "coefficient_rows": 16,
+      "coefficient_columns": 9,
+      "coefficient_rank": 8
+    },
+    {
+      "prime": 1009,
+      "name": "full_column_chain",
+      "domain_dimension": 5,
+      "generic_pencil_rank": 5,
+      "coefficient_rows": 36,
+      "coefficient_columns": 25,
+      "coefficient_rank": 25
+    },
+    {
+      "prime": 1009,
+      "name": "right_singular_chain",
+      "domain_dimension": 5,
+      "generic_pencil_rank": 4,
+      "coefficient_rows": 36,
+      "coefficient_columns": 25,
+      "coefficient_rank": 24
+    }
+  ],
+  "actual_dependent_columns": {
+    "prime": 1009,
+    "seed": 20261208,
+    "fixture": "ACTUAL_MIXED_FIXTURE.json",
+    "fixture_sha256": "6a432f60c5b21bcb618ccea79559fe90f5483e849d210ac177ae58bbd1432cb6",
+    "local_dimensions": [
+      8,
+      0,
+      4
+    ],
+    "joint_evaluation_rows": 28,
+    "intrinsic_target_dimension": 26,
+    "joint_evaluation_rank": 12,
+    "repeated_coefficient_rows": 140,
+    "repeated_coefficient_columns": 56,
+    "repeated_coefficient_rank": 56,
+    "pencil_direct_node_ranks": [
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "original_tangent_rank_by_literal_conormal_decomposition": 1764,
+    "claims_new_coverage": false
+  },
+  "counts": {
+    "targeted_chart_checks": 14,
+    "abstract_pencil_controls": 8,
+    "actual_dependent_column_configurations": 1
+  },
+  "status": "PASS"
+}
