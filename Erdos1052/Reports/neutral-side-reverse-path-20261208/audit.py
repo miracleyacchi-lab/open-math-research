@@ -127,6 +127,5 @@ def budget_checks():
         result.append(dict(K=K,max_formal_prefix_height=m,analytic_height_cap=S,analytic_precision_cap=bound(K)))
     return result
 
-
 if __name__=='__main__':
     print(json.dumps(dict(orbits=orbit_checks(),mixed=mixed_controls(),budgets=budget_checks(),memo_states=max_prefix.cache_info().currsize),sort_keys=True,indent=2))
