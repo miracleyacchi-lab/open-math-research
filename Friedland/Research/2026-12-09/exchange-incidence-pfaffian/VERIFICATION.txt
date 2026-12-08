@@ -1,0 +1,25 @@
+Commands (local): python3 verify.py --arithmetic; python3 verify.py --actual; python3 pfaffian.py
+Local log SHA256 arithmetic c431c9dd7e609f96c060e40dbc7b7909c9766cc65326fa61a7ef8fb155b93d95, actual 081d59f9d05d451a387efee6b5eae004733722c732e6b66f6022f9c4d4b05135, pfaffian 18ca5aabd5bab9379c3104104bf32b70ead871795cb3e6494c14e04714f88348.
+arithmetic profiles 494088 large reserve 427128 small support bound 114723 optimized mixed deletion controls 1323
+profile 9 9 r 30 delta 84 slack 21 k 2 full_delete 3 radial_delete 6 incidence lower 9
+profile 11 12 r 48 delta 198 slack 0 k 2 full_delete 4 radial_delete 10 incidence lower 12
+profile 15 17 r 93 delta 552 slack 36 k 3 full_delete 15 radial_delete 30 incidence lower 60
+profile 17 18 r 108 delta 765 slack 0 k 3 full_delete 17 radial_delete 33 incidence lower 68
+profile 31 32 r 342 delta 4774 slack 62 k 6 full_delete 63 radial_delete 144 incidence lower 441
+profile 257 258 r 22188 delta 2818005 slack 0 k 47 full_delete 5417 radial_delete 10793 incidence lower 260016
+profile 513 514 r 88066 delta 22456575 slack 1026 k 94 full_delete 21759 radial_delete 43263 incidence lower 2067105
+profile 1025 1026 r 350892 delta 179306325 slack 0 k 188 full_delete 87209 radial_delete 174249 incidence lower 16482501
+actual 9 9 1009 rank S 405 delta 84 rank Phi_F 105 deletions [(0, 6), (1, 5), (3, 0)] min active beta 8 local rank triples [(8, 8, 0)]
+actual 9 9 1013 rank S 405 delta 84 rank Phi_F 105 deletions [(0, 6), (1, 5), (3, 0)] min active beta 7 local rank triples [(6, 8, 2), (8, 7, 0), (8, 8, 0)]
+actual 9 10 1009 rank S 495 delta 99 rank Phi_F 117 deletions [(0, 3), (1, 2), (3, 0)] min active beta 8 local rank triples [(8, 8, 1)]
+actual 9 10 1013 rank S 495 delta 99 rank Phi_F 117 deletions [(0, 3), (1, 2), (3, 0)] min active beta 8 local rank triples [(8, 8, 1)]
+actual 11 12 1009 rank S 858 delta 198 rank Phi_F 198 deletions [(0, 10), (2, 8), (4, 0)] min active beta 10 local rank triples [(10, 10, 1)]
+actual 11 12 1013 rank S 858 delta 198 rank Phi_F 198 deletions [(0, 10), (2, 8), (4, 0)] min active beta 10 local rank triples [(10, 10, 1)]
+total actual deletion rank checks 18 actual profile/prime systems 6
+pfaffian/contact 9 9 1009 regular labels 30 / 30 contact rank 270 / 270 Phi rank 105 / 105
+pfaffian/contact 9 9 1013 regular labels 29 / 30 contact rank 270 / 270 Phi rank 105 / 105
+pfaffian/contact 9 10 1009 regular labels 34 / 34 contact rank 306 / 306 Phi rank 117 / 117
+pfaffian/contact 9 10 1013 regular labels 34 / 34 contact rank 306 / 306 Phi rank 117 / 117
+pfaffian/contact 11 12 1009 regular labels 48 / 48 contact rank 528 / 528 Phi rank 198 / 198
+pfaffian/contact 11 12 1013 regular labels 48 / 48 contact rank 528 / 528 Phi rank 198 / 198
+Singular label retained, not retried; no original J(1) full determinant in this run. Local Lean/lake unavailable. Draft pinned environment required but no compilation/checker/axiom audit. No official action.
