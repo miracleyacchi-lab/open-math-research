@@ -1,0 +1,70 @@
+{
+  "status": "M/C/O; no Lean or official verification",
+  "local_audit": {
+    "sha256": "3085e5944c2b973fcefa27226909998dc28ae8f111f2c081c4cbc25c12757487",
+    "stdout_sha256": "ab0849f5af6281d5c9c3f9d4edbd0c69751c7be62e8e9efec886e7c301ea31d0",
+    "runs": 2,
+    "identical": true,
+    "methods": [
+      "multiset enumeration with injective anchor matching",
+      "direct anchor assignment enumeration"
+    ]
+  },
+  "tail": "197/288000",
+  "prime_leaves": [
+    7,
+    19,
+    31,
+    79,
+    127,
+    199,
+    499,
+    1249,
+    1279,
+    1999,
+    4999,
+    5119,
+    12799,
+    20479,
+    51199,
+    79999
+  ],
+  "path_caps": {
+    "7": "64/51",
+    "19": "320/291",
+    "31": "256/243",
+    "79": "1280/1251",
+    "127": "512/507",
+    "199": "1600/1587"
+  },
+  "upper_caps": [
+    "153/100",
+    "1219/1000",
+    "1109/1000",
+    "1053/1000",
+    "1029/1000"
+  ],
+  "cases": [
+    {
+      "case": "e=2 mod4",
+      "max_discount": 29,
+      "admissible_relaxed_profiles": 100
+    },
+    {
+      "case": "e=4 mod8",
+      "max_discount": 53,
+      "admissible_relaxed_profiles": 834
+    },
+    {
+      "case": "3-free product <3/2",
+      "max_discount": 48,
+      "admissible_relaxed_profiles": 248
+    },
+    {
+      "case": "3-free product <2",
+      "max_discount": 60,
+      "admissible_relaxed_profiles": 603
+    }
+  ],
+  "note": "This is a summary of executed stdout, not the byte-identical stdout file; reproduce with python audit.py. Finite certificates do not prove full H2."
+}
