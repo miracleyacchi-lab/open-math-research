@@ -1,0 +1,294 @@
+{
+  "date_jst": "2026-12-09",
+  "status": "paper proofs independently reviewed; exact regressions passed",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "target_declaration_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+  "initial_main": "8fce9869f5119f5db005f9c09622873df65e7c8a",
+  "publication_base_checked": "04f9a82df723f033dd932bb7009a6b50fa2d8de5",
+  "ledger_base_blob": "dfff968fde1160b6bb35100d5141e4fae08dd0c9",
+  "results": {
+    "path": {
+      "status": "all assertions passed",
+      "scope": "finite genuine local prime trees and arithmetic controls; no claim of source-balanced E witnesses",
+      "enumeration_root_limit": 10000,
+      "counts": {
+        "affine_return_controls": 6318,
+        "even_numerator_boundary_states": 71,
+        "even_terminal_denominators": 596,
+        "genuine_local_roots": 386,
+        "odd_terminal_denominators": 50,
+        "paths": 646,
+        "rational_cycle_controls": 1053,
+        "regular_blocks": 100,
+        "regular_height": 121,
+        "rows": 1828,
+        "unit_phase_controls": 6,
+        "unmarked_leaf_rows": 15
+      },
+      "selected_controls": [
+        {
+          "path": [
+            2113,
+            7,
+            1
+          ],
+          "fractions": [
+            "1",
+            "1/151",
+            "19/151"
+          ],
+          "multipliers": [
+            302,
+            8
+          ],
+          "terminal_denominator": 151,
+          "five_charge": 0,
+          "leaf_row_marked": false
+        },
+        {
+          "path": [
+            281921,
+            2473,
+            1237,
+            619,
+            31,
+            1
+          ],
+          "fractions": [
+            "1",
+            "1/57",
+            "29/57",
+            "43/57",
+            "5/57",
+            "31/912"
+          ],
+          "multipliers": [
+            114,
+            2,
+            2,
+            20,
+            32
+          ],
+          "terminal_denominator": 912,
+          "five_charge": 1,
+          "leaf_row_marked": true
+        }
+      ],
+      "proof_sha256": "5160d6fbdd36513ce0c43002e3f18a644e5d1e5f5282fa51bd6d79399fcb4282"
+    },
+    "words": {
+      "status": "all independent checks passed",
+      "counts": {
+        "binary_words": 65535,
+        "modular_words": 8190,
+        "modular_starts": 32760,
+        "rational_cycles": 286,
+        "rational_states": 4141,
+        "window_runs": 9632,
+        "global_path_states": 5
+      },
+      "N_initial": [
+        1,
+        2,
+        4,
+        7,
+        11,
+        16,
+        23,
+        33,
+        47,
+        66,
+        92,
+        128,
+        178,
+        247,
+        342,
+        473,
+        654
+      ],
+      "global_local_control": [
+        {
+          "p": 2473,
+          "x": "1/57",
+          "denominator": 57,
+          "H": 0,
+          "W": 0
+        },
+        {
+          "p": 1237,
+          "x": "29/57",
+          "denominator": 57,
+          "H": 1,
+          "W": 0
+        },
+        {
+          "p": 619,
+          "x": "43/57",
+          "denominator": 57,
+          "H": 2,
+          "W": 0
+        },
+        {
+          "p": 31,
+          "x": "5/57",
+          "denominator": 57,
+          "H": 4,
+          "W": 1
+        },
+        {
+          "p": 1,
+          "x": "31/912",
+          "denominator": 912,
+          "H": 9,
+          "W": 1
+        }
+      ],
+      "scope": "finite arithmetic; not H2 witnesses"
+    },
+    "terminal": {
+      "complete_period_returns": 4,
+      "fixtures": [
+        {
+          "B": 3,
+          "a": 3,
+          "coprime_with_cofactor": false,
+          "height": 0,
+          "period": 2,
+          "root": 3
+        },
+        {
+          "B": 3,
+          "a": 5,
+          "coprime_with_cofactor": false,
+          "height": 2,
+          "period": 2,
+          "root": 11
+        },
+        {
+          "B": 3,
+          "a": 7,
+          "coprime_with_cofactor": false,
+          "height": 4,
+          "period": 2,
+          "root": 43
+        },
+        {
+          "B": 3,
+          "a": 11,
+          "coprime_with_cofactor": true,
+          "height": 0,
+          "period": 2,
+          "root": 683
+        },
+        {
+          "B": 3,
+          "a": 13,
+          "coprime_with_cofactor": true,
+          "height": 2,
+          "period": 2,
+          "root": 2731
+        },
+        {
+          "B": 5,
+          "a": 6,
+          "coprime_with_cofactor": true,
+          "height": 1,
+          "period": 4,
+          "root": 13
+        },
+        {
+          "B": 25,
+          "a": 10,
+          "coprime_with_cofactor": true,
+          "height": 0,
+          "period": 20,
+          "root": 41
+        },
+        {
+          "B": 17,
+          "a": 12,
+          "coprime_with_cofactor": true,
+          "height": 0,
+          "period": 8,
+          "root": 241
+        },
+        {
+          "B": 17,
+          "a": 20,
+          "coprime_with_cofactor": true,
+          "height": 1,
+          "period": 8,
+          "root": 61681
+        },
+        {
+          "B": 20165,
+          "a": 18,
+          "coprime_with_cofactor": true,
+          "height": 1,
+          "period": 36,
+          "root": 13
+        },
+        {
+          "B": 7085,
+          "a": 18,
+          "coprime_with_cofactor": true,
+          "height": 1,
+          "period": 36,
+          "root": 37
+        },
+        {
+          "B": 2405,
+          "a": 18,
+          "coprime_with_cofactor": true,
+          "height": 0,
+          "period": 36,
+          "root": 109
+        },
+        {
+          "B": 1,
+          "a": 16,
+          "coprime_with_cofactor": true,
+          "height": 0,
+          "period": 0,
+          "root": 65537
+        }
+      ],
+      "power_of_two_upper": 549755813888,
+      "pure_edges": 8,
+      "scope": "local source-prime controls, not E solutions; old matrix not rerun",
+      "source_fixtures": 13,
+      "status": "passed",
+      "window_constant_upper": "7726739090647/22"
+    }
+  },
+  "proof_review": {
+    "global_path": "endpoint explicitly stops at actual leaf; unique supply required; single parity boundary",
+    "source_suffix": "H<3L, 21 marked rows, binary orientation, constants and component corollary checked independently",
+    "finite_windows": "class-word recurrence, phase injection and aggregate constant 20 checked independently"
+  },
+  "inherited_matrix": {
+    "recomputed": false,
+    "record": "../pure-alphabet-contraction-20261208/verification.json",
+    "states": 22275,
+    "weighted_word_bound": 592726,
+    "sigma": "7/25"
+  },
+  "formal_status": {
+    "new_lean_files": 0,
+    "new_kernel_or_axiom_audit": false,
+    "official_submission": false,
+    "main_problem": "OPEN",
+    "exact_H2": "OPEN",
+    "fixed_e_finiteness": "OPEN"
+  },
+  "scope": "Finite controls are local prime trees and source-prime fixtures, not actual H2 solutions; counts overlap; uniform D(E), side products, and cofactors remain unbounded.",
+  "files_sha256": {
+    "FINITE_WINDOWS.md": "908585721168590e5a72d3da59f302f39cebdcf1918486f50fbf6dd2e7dc24ec",
+    "PROOF.md": "5160d6fbdd36513ce0c43002e3f18a644e5d1e5f5282fa51bd6d79399fcb4282",
+    "SOURCE_REVIEW.md": "669c6983977fe77f281401d76bda0a86385080ff40a6f0dcd2ded37cec0fff8b",
+    "TERMINAL_SOURCE.md": "025a920ccbfcf4071242ab7c129f97d400dd7b7d1da0ce2471a7d6bb4b320bc5",
+    "check_path.py": "97edc96727f74472edce50c001b73d0632d071572db6d99c1a55b92c58cb62e9",
+    "check_terminal.py": "aff36a8311f8fe9a07d91d0b8fd562360b6774a8e690803073806b86273453d3",
+    "check_words.py": "81fb8b5673a22d62ffa8d9a831f79b92d2fc60e2d452f482de5ea65daac03413"
+  }
+}
