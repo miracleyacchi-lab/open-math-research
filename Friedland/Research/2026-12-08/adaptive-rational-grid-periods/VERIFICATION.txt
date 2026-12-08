@@ -1,0 +1,17 @@
+2026-12-08. Exact integer control results.
+GF1009 forward and GF1013 transpose/reverse, same seed0 integer factors:
+B C a p q s row col rank1009 rank1013 target
+1 3 7 5 5 7 14 0 175 175 175
+2 2 7 5 5 7 7 7 175 175 175
+4 18 42 5 5 7 119 21 1050 1050 1050
+5 17 42 5 5 7 112 28 1050 1050 1050
+6 16 42 5 5 7 105 35 1050 1050 1050
+7 15 42 5 5 7 98 42 1050 1050 1050
+8 14 42 5 5 7 91 49 1050 1050 1050
+9 13 42 5 5 7 84 56 1050 1050 1050
+10 12 42 5 5 7 77 63 1050 1050 1050
+11 11 42 5 5 7 70 70 1050 1050 1050
+ARITHMETIC cases 1120 cell-growth gates 6562.
+GF2 attempts:128 seeds per base, none full. Last ranks in above order 160,154,1011,1009,1009,1009,1008,1005,1002,1001. No claim of generic failure in GF2. Odd prime rank proof does not depend on failed searches.
+Local git hashes: verify.py 32b032c9cb0bee97911a4e9d4f5894a41dd0ead0, prime.py 6e9a666d1b7bcb8e38504f89754b8e8d64e36a23, arithmetic.py 0fe1dcf4ebeff773a59525376c897793232c09b4, AdaptiveGridPeriodArithmetic.lean 93c7e252018d084f274e345fb7c559c2bfa1f9f4. The full local proof is a longer version than the compact PROOF.md; local proof Git hash efc9029aea267e841e2aeede07caa7310a37cd6e.
+Lean environment unavailable locally. Previous CI 48055480068 success including build/kernel/axioms. New arithmetic candidate unverified pending matching push CI. No official submission.
