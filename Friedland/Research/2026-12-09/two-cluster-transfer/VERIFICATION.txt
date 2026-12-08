@@ -1,0 +1,25 @@
+Local execution (NumPy 2.3.5, Numba 0.65.1); no floating point rank or adaptive retries. check.py timed out at 200s before (13,13), no result counted for it. Two further scripts completed.
+finite arithmetic remainder 496 tail polynomial positive at 40
+9x9x9 r=30 GF1009 half=255,255 first_jet=729/729 full=729/729
+9x9x9 r=30 GF1013 half=255,255 first_jet=729/729 full=729/729
+9x10x10 r=34 GF1009 half=306,306 first_jet=900/900 full=900/900
+9x10x10 r=34 GF1013 half=306,306 first_jet=900/900 full=900/900
+9x13x13 r=47 GF1009 half=483,504 first_jet=1521/1521 full=1521/1521
+9x13x13 r=47 GF1013 half=483,504 first_jet=1521/1521 full=1521/1521
+11x11x11 r=43 GF1009 half=441,462 first_jet=1331/1331 full=1331/1331
+11x11x11 r=43 GF1013 half=441,462 first_jet=1331/1331 full=1331/1331
+11x12x12 r=48 GF1009 half=528,528 first_jet=1584/1584 full=1584/1584
+11x12x12 r=48 GF1013 half=528,528 first_jet=1584/1584 full=1584/1584
+9 9 1 1009 cross+K 282 cap 282 jet 687 / 729
+9 9 1 1013 cross+K 282 cap 282 jet 687 / 729
+9 9 4 1009 cross+K 324 cap 324 jet 729 / 729
+9 9 4 1013 cross+K 324 cap 324 jet 729 / 729
+9 10 1 1009 cross+K 353 cap 353 jet 848 / 900
+9 10 1 1013 cross+K 353 cap 353 jet 848 / 900
+9 10 5 1009 cross+K 405 cap 405 jet 900 / 900
+9 10 5 1013 cross+K 405 cap 405 jet 900 / 900
+9 9 1009 E 180 Z 96 B1 75 B2 75 beta 0 sigma 21 theta 75 thetaZ 75
+9 9 1013 E 180 Z 96 B1 75 B2 75 beta 0 sigma 21 theta 75 thetaZ 75
+11 12 1009 E 396 Z 198 B1 132 B2 132 beta 0 sigma 0 theta 198 thetaZ 198
+11 12 1013 E 396 Z 198 B1 132 B2 132 beta 0 sigma 0 theta 198 thetaZ 198
+Local executed source Git blob hashes check.py 1e5dfbe2f8102771085688fab86cf795a6cf7a89; check_two_eigen.py 1f65c38a9106b3a9f2411d5626ee5f7b1bfe1667; check_residual.py f7384ea4a89da7057b3db1353f223aad17cf648f. Compare published bytes on readback. Lean draft 4da465b082344a08480dfcf3df77e155d3c3e01c. No Lean/lake, build or axiom audit; no new active imports; no official submission. Pins Lean4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, FC 9097e2f90e66d2f6244209cb1c07f7120d17ec53. Prior main 47105e322ffbf019e6b9ff5f09aaaf7f35a3f849 had zero push runs at query. Before deliberate activation run lean_preflight.py --sync-imports, review diff, lake exe cache get, lean_preflight.py --build, lake env leanchecker ResearchVerification, namespace axiom audit.
