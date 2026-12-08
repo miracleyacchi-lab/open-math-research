@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "fixed_shapes": 3,
+  "field_systems": 6,
+  "prefix_rank_checks": 18,
+  "resampling_attempts": 0,
+  "sum_control_seconds": 6.561455,
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "controls": [
+    {
+      "shape_b_c_t_Emax": [
+        4,
+        4,
+        6,
+        0
+      ],
+      "prime": 1009,
+      "coefficient_seed_integer": "8039443776137954266",
+      "configuration_sha256": "3d689fade92cb3b2d1bdb171b5412f447a22cdbb214d22e85511acafb45782f5",
+      "status": "PASS",
+      "result_file": "b4_c4_t6_E0_mod_1009.json",
+      "observed_prefix_ranks": [
+        48
+      ],
+      "expected_prefix_ranks": [
+        48
+      ],
+      "elapsed_seconds": 0.005992
+    },
+    {
+      "shape_b_c_t_Emax": [
+        4,
+        4,
+        6,
+        0
+      ],
+      "prime": 1013,
+      "coefficient_seed_integer": "8039443776137954266",
+      "configuration_sha256": "3d689fade92cb3b2d1bdb171b5412f447a22cdbb214d22e85511acafb45782f5",
+      "status": "PASS",
+      "result_file": "b4_c4_t6_E0_mod_1013.json",
+      "observed_prefix_ranks": [
+        48
+      ],
+      "expected_prefix_ranks": [
+        48
+      ],
+      "elapsed_seconds": 0.003385
+    },
+    {
+      "shape_b_c_t_Emax": [
+        5,
+        4,
+        6,
+        0
+      ],
+      "prime": 1009,
+      "coefficient_seed_integer": "1914485275673608154",
+      "configuration_sha256": "e72a9a385d9ad49164768befc3bf4f6515902be78f70a0a522990af534960e95",
+      "status": "PASS",
+      "result_file": "b5_c4_t6_E0_mod_1009.json",
+      "observed_prefix_ranks": [
+        60
+      ],
+      "expected_prefix_ranks": [
+        60
+      ],
+      "elapsed_seconds": 0.004935
+    },
+    {
+      "shape_b_c_t_Emax": [
+        5,
+        4,
+        6,
+        0
+      ],
+      "prime": 1013,
+      "coefficient_seed_integer": "1914485275673608154",
+      "configuration_sha256": "e72a9a385d9ad49164768befc3bf4f6515902be78f70a0a522990af534960e95",
+      "status": "PASS",
+      "result_file": "b5_c4_t6_E0_mod_1013.json",
+      "observed_prefix_ranks": [
+        60
+      ],
+      "expected_prefix_ranks": [
+        60
+      ],
+      "elapsed_seconds": 0.00486
+    },
+    {
+      "shape_b_c_t_Emax": [
+        11,
+        11,
+        15,
+        6
+      ],
+      "prime": 1009,
+      "coefficient_seed_integer": "10987506972113170012",
+      "configuration_sha256": "3defca748f4ec1ce886e902d1ea635444e83bbd3b9121eef267140a6564b1c03",
+      "status": "PASS",
+      "result_file": "b11_c11_t15_E6_mod_1009.json",
+      "observed_prefix_ranks": [
+        345,
+        348,
+        351,
+        354,
+        357,
+        360,
+        363
+      ],
+      "expected_prefix_ranks": [
+        345,
+        348,
+        351,
+        354,
+        357,
+        360,
+        363
+      ],
+      "elapsed_seconds": 3.692714
+    },
+    {
+      "shape_b_c_t_Emax": [
+        11,
+        11,
+        15,
+        6
+      ],
+      "prime": 1013,
+      "coefficient_seed_integer": "10987506972113170012",
+      "configuration_sha256": "3defca748f4ec1ce886e902d1ea635444e83bbd3b9121eef267140a6564b1c03",
+      "status": "PASS",
+      "result_file": "b11_c11_t15_E6_mod_1013.json",
+      "observed_prefix_ranks": [
+        345,
+        348,
+        351,
+        354,
+        357,
+        360,
+        363
+      ],
+      "expected_prefix_ranks": [
+        345,
+        348,
+        351,
+        354,
+        357,
+        360,
+        363
+      ],
+      "elapsed_seconds": 2.849569
+    }
+  ],
+  "scope": "Three focused actual raw full-tangent plus A-only-probe controls, not a proof of the general expected-rank formula. Failed initial choices, if any, are retained without resampling."
+}

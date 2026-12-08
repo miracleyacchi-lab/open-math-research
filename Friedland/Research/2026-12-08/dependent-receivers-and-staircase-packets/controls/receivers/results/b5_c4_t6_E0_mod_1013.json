@@ -1,0 +1,227 @@
+{
+  "status": "PASS",
+  "field_prime": 1013,
+  "configuration": {
+    "shape_b_c_t_Emax": [
+      5,
+      4,
+      6,
+      0
+    ],
+    "base_seed": 20261208,
+    "seed_derivation": "dependent-receiver-control-v1:20261208:5:4:6:0",
+    "coefficient_seed_integer": "1914485275673608154",
+    "rng": "Python random.Random (MT19937)",
+    "factor_recipe": "Generate own points in A,B,C order, then probes in B,C order. Each vector's first coordinate is a uniform choice in {-9,...,-1,1,...,9}; remaining coordinates are uniform integers in [-9,9].",
+    "attempt": 0,
+    "resampling_attempts": 0,
+    "actual_own_points": [
+      {
+        "A": [
+          -1,
+          5,
+          1
+        ],
+        "B": [
+          -5,
+          -3,
+          3,
+          2,
+          -8
+        ],
+        "C": [
+          -4,
+          -5,
+          7,
+          1
+        ]
+      },
+      {
+        "A": [
+          -8,
+          6,
+          -3
+        ],
+        "B": [
+          5,
+          0,
+          5,
+          6,
+          -1
+        ],
+        "C": [
+          -1,
+          -8,
+          7,
+          6
+        ]
+      },
+      {
+        "A": [
+          9,
+          0,
+          -4
+        ],
+        "B": [
+          -9,
+          7,
+          -2,
+          1,
+          -4
+        ],
+        "C": [
+          -4,
+          2,
+          8,
+          3
+        ]
+      },
+      {
+        "A": [
+          -2,
+          1,
+          7
+        ],
+        "B": [
+          -8,
+          7,
+          7,
+          3,
+          2
+        ],
+        "C": [
+          7,
+          4,
+          2,
+          8
+        ]
+      },
+      {
+        "A": [
+          -1,
+          -6,
+          -4
+        ],
+        "B": [
+          6,
+          -4,
+          2,
+          0,
+          1
+        ],
+        "C": [
+          -5,
+          -2,
+          7,
+          -9
+        ]
+      },
+      {
+        "A": [
+          4,
+          8,
+          0
+        ],
+        "B": [
+          -7,
+          1,
+          -5,
+          -1,
+          -8
+        ],
+        "C": [
+          -7,
+          -6,
+          -8,
+          -7
+        ]
+      }
+    ],
+    "actual_A_only_probes": []
+  },
+  "configuration_sha256": "e72a9a385d9ad49164768befc3bf4f6515902be78f70a0a522990af534960e95",
+  "basis_order": "lexicographic A,B,C coordinates; each stored vector is one Jacobian column",
+  "column_order": "Own points in order, all A arms then B arms then C arms per point; then A-only probe blocks in order",
+  "retains_all_three_arms_and_two_redundant_directions_per_point": true,
+  "ambient_dimension": 60,
+  "unclipped_expected_corank_at_E0": 0,
+  "prefixes": [
+    {
+      "E": 0,
+      "actual_rank": 60,
+      "expected_rank": 60,
+      "corank": 0,
+      "literal_Jacobian_shape": [
+        60,
+        72
+      ],
+      "integer_vector_rows_sha256": "4faf2a436a4571240780733ce76ac4e7cd11f59a089f487435bae91064df65bb",
+      "modular_vector_rows_sha256": "6987cc262634af6b5c88c24b22956133b1dd0298dc92de6792240122259f8212",
+      "echelon_basis_sha256": "a8ec259a8b3af2e2a3d57404e39da7e427cebd91e84755e1b8220977eb285a12",
+      "pivot_tensor_coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "status": "PASS"
+    }
+  ],
+  "elapsed_seconds": 0.00486
+}

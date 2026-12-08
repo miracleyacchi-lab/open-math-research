@@ -1,0 +1,18 @@
+{
+  "stage": "module_import_before_factor_generation",
+  "exception": "ModuleNotFoundError: No module named numba",
+  "rank_evaluations_before_failure": 0,
+  "factor_configurations_generated_before_failure": 0,
+  "coefficient_seed_changed": false,
+  "resampling_attempts": 0,
+  "initial_elimination_provenance": {
+    "origin": "/workspace/scratch/811277683bbe/research/Friedland/Research/2026-12-08/overmarked-square-tiles/verify.py",
+    "origin_sha256": "05757f0412f0e7213b39c9047483b5383c407e9e343b13093064c91a75c1cb8f",
+    "function": "insert",
+    "function_with_decorator_sha256": "48c51ded2aa98309d3d7d85feb893d45423cd1f7222ba437ba625049763e960b",
+    "copied_file": "linear_algebra.py",
+    "copied_file_sha256": "f19322568c6cbc1c14b11a2a8be69d0ffb0f8bfe3f0b4a1147f56b71e4385372",
+    "reuse": "Only the @njit insert elimination function is copied unchanged. No source rows, run_tile, random generation, expected corank assertion, templates, or retry loop is reused."
+  },
+  "resolution": "Use the unchanged NumPy-only rref from the earlier actual-normal verifier, rebuilding every E-prefix matrix independently."
+}

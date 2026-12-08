@@ -1,0 +1,2177 @@
+{
+  "status": "PASS",
+  "field": "Q",
+  "sympy_version": "1.14.0",
+  "cases": [
+    {
+      "status": "PASS",
+      "configuration": {
+        "dimensions_A_B_C": [
+          3,
+          3,
+          3
+        ],
+        "P_pairs": [
+          {
+            "A": [
+              1,
+              0,
+              0
+            ],
+            "B": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "A": [
+              0,
+              1,
+              0
+            ],
+            "B": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "A": [
+              0,
+              0,
+              1
+            ],
+            "B": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "Q_pairs": [
+          {
+            "A": [
+              1,
+              1,
+              0
+            ],
+            "C": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "A": [
+              0,
+              1,
+              1
+            ],
+            "C": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "A": [
+              1,
+              0,
+              1
+            ],
+            "C": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "A_only_probes": [
+          {
+            "B": [
+              1,
+              1,
+              0
+            ],
+            "C": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "B": [
+              0,
+              1,
+              1
+            ],
+            "C": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "B": [
+              1,
+              0,
+              1
+            ],
+            "C": [
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "coefficient_selection": "Explicit hand construction; no seed or search."
+      },
+      "basis_order": "lexicographic (A_index,B_index,C_index), zero-based",
+      "column_order": "P then Q then probes, each varying its free factor in coordinate order",
+      "raw_shape": [
+        27,
+        27
+      ],
+      "raw_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "raw_matrix_sha256": "42f766c36793b79dc72e633a9d911d2d15f4091710f765b892b9d79e41ec144c",
+      "exact_full_determinant": "-1",
+      "exact_full_rank": 27,
+      "all_column_prefix_ranks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "family_prefixes": [
+        {
+          "last_family": "P_1",
+          "column_count": 3,
+          "exact_rank": 3
+        },
+        {
+          "last_family": "P_2",
+          "column_count": 6,
+          "exact_rank": 6
+        },
+        {
+          "last_family": "P_3",
+          "column_count": 9,
+          "exact_rank": 9
+        },
+        {
+          "last_family": "Q_1",
+          "column_count": 12,
+          "exact_rank": 12
+        },
+        {
+          "last_family": "Q_2",
+          "column_count": 15,
+          "exact_rank": 15
+        },
+        {
+          "last_family": "Q_3",
+          "column_count": 18,
+          "exact_rank": 18
+        },
+        {
+          "last_family": "probe_1",
+          "column_count": 21,
+          "exact_rank": 21
+        },
+        {
+          "last_family": "probe_2",
+          "column_count": 24,
+          "exact_rank": 24
+        },
+        {
+          "last_family": "probe_3",
+          "column_count": 27,
+          "exact_rank": 27
+        }
+      ],
+      "probe_prefixes": [
+        {
+          "number_of_A_probes": 0,
+          "column_count": 18,
+          "exact_rank": 18,
+          "corank": 9
+        },
+        {
+          "number_of_A_probes": 1,
+          "column_count": 21,
+          "exact_rank": 21,
+          "corank": 6
+        },
+        {
+          "number_of_A_probes": 2,
+          "column_count": 24,
+          "exact_rank": 24,
+          "corank": 3
+        },
+        {
+          "number_of_A_probes": 3,
+          "column_count": 27,
+          "exact_rank": 27,
+          "corank": 0
+        }
+      ],
+      "column_labels": [
+        {
+          "type": "C_arm",
+          "P_index": 0,
+          "C_direction": 0
+        },
+        {
+          "type": "C_arm",
+          "P_index": 0,
+          "C_direction": 1
+        },
+        {
+          "type": "C_arm",
+          "P_index": 0,
+          "C_direction": 2
+        },
+        {
+          "type": "C_arm",
+          "P_index": 1,
+          "C_direction": 0
+        },
+        {
+          "type": "C_arm",
+          "P_index": 1,
+          "C_direction": 1
+        },
+        {
+          "type": "C_arm",
+          "P_index": 1,
+          "C_direction": 2
+        },
+        {
+          "type": "C_arm",
+          "P_index": 2,
+          "C_direction": 0
+        },
+        {
+          "type": "C_arm",
+          "P_index": 2,
+          "C_direction": 1
+        },
+        {
+          "type": "C_arm",
+          "P_index": 2,
+          "C_direction": 2
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 0,
+          "B_direction": 0
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 0,
+          "B_direction": 1
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 0,
+          "B_direction": 2
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 1,
+          "B_direction": 0
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 1,
+          "B_direction": 1
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 1,
+          "B_direction": 2
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 2,
+          "B_direction": 0
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 2,
+          "B_direction": 1
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 2,
+          "B_direction": 2
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 0,
+          "A_direction": 0
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 0,
+          "A_direction": 1
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 0,
+          "A_direction": 2
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 1,
+          "A_direction": 0
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 1,
+          "A_direction": 1
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 1,
+          "A_direction": 2
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 2,
+          "A_direction": 0
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 2,
+          "A_direction": 1
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 2,
+          "A_direction": 2
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "configuration": {
+        "dimensions_A_B_C": [
+          3,
+          3,
+          2
+        ],
+        "P_pairs": [
+          {
+            "A": [
+              1,
+              0,
+              0
+            ],
+            "B": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "A": [
+              0,
+              1,
+              0
+            ],
+            "B": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "A": [
+              0,
+              0,
+              1
+            ],
+            "B": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "Q_pairs": [
+          {
+            "A": [
+              1,
+              1,
+              0
+            ],
+            "C": [
+              1,
+              0
+            ]
+          },
+          {
+            "A": [
+              0,
+              1,
+              1
+            ],
+            "C": [
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              1,
+              0,
+              1
+            ],
+            "C": [
+              1,
+              1
+            ]
+          }
+        ],
+        "A_only_probes": [
+          {
+            "B": [
+              1,
+              1,
+              1
+            ],
+            "C": [
+              1,
+              2
+            ]
+          }
+        ],
+        "coefficient_selection": "Explicit hand construction; no seed or search."
+      },
+      "basis_order": "lexicographic (A_index,B_index,C_index), zero-based",
+      "column_order": "P then Q then probes, each varying its free factor in coordinate order",
+      "raw_shape": [
+        18,
+        18
+      ],
+      "raw_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2
+        ]
+      ],
+      "raw_matrix_sha256": "d8614dc15c23a3228a151e08be0bd024cc0bcd05601c3902ab7af1c094918104",
+      "exact_full_determinant": "-4",
+      "exact_full_rank": 18,
+      "all_column_prefix_ranks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "family_prefixes": [
+        {
+          "last_family": "P_1",
+          "column_count": 2,
+          "exact_rank": 2
+        },
+        {
+          "last_family": "P_2",
+          "column_count": 4,
+          "exact_rank": 4
+        },
+        {
+          "last_family": "P_3",
+          "column_count": 6,
+          "exact_rank": 6
+        },
+        {
+          "last_family": "Q_1",
+          "column_count": 9,
+          "exact_rank": 9
+        },
+        {
+          "last_family": "Q_2",
+          "column_count": 12,
+          "exact_rank": 12
+        },
+        {
+          "last_family": "Q_3",
+          "column_count": 15,
+          "exact_rank": 15
+        },
+        {
+          "last_family": "probe_1",
+          "column_count": 18,
+          "exact_rank": 18
+        }
+      ],
+      "probe_prefixes": [
+        {
+          "number_of_A_probes": 0,
+          "column_count": 15,
+          "exact_rank": 15,
+          "corank": 3
+        },
+        {
+          "number_of_A_probes": 1,
+          "column_count": 18,
+          "exact_rank": 18,
+          "corank": 0
+        }
+      ],
+      "column_labels": [
+        {
+          "type": "C_arm",
+          "P_index": 0,
+          "C_direction": 0
+        },
+        {
+          "type": "C_arm",
+          "P_index": 0,
+          "C_direction": 1
+        },
+        {
+          "type": "C_arm",
+          "P_index": 1,
+          "C_direction": 0
+        },
+        {
+          "type": "C_arm",
+          "P_index": 1,
+          "C_direction": 1
+        },
+        {
+          "type": "C_arm",
+          "P_index": 2,
+          "C_direction": 0
+        },
+        {
+          "type": "C_arm",
+          "P_index": 2,
+          "C_direction": 1
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 0,
+          "B_direction": 0
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 0,
+          "B_direction": 1
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 0,
+          "B_direction": 2
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 1,
+          "B_direction": 0
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 1,
+          "B_direction": 1
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 1,
+          "B_direction": 2
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 2,
+          "B_direction": 0
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 2,
+          "B_direction": 1
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 2,
+          "B_direction": 2
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 0,
+          "A_direction": 0
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 0,
+          "A_direction": 1
+        },
+        {
+          "type": "A_probe",
+          "probe_index": 0,
+          "A_direction": 2
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "configuration": {
+        "dimensions_A_B_C": [
+          3,
+          2,
+          2
+        ],
+        "P_pairs": [
+          {
+            "A": [
+              1,
+              0,
+              0
+            ],
+            "B": [
+              1,
+              0
+            ]
+          },
+          {
+            "A": [
+              0,
+              1,
+              0
+            ],
+            "B": [
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              0,
+              0,
+              1
+            ],
+            "B": [
+              1,
+              1
+            ]
+          }
+        ],
+        "Q_pairs": [
+          {
+            "A": [
+              1,
+              1,
+              0
+            ],
+            "C": [
+              1,
+              0
+            ]
+          },
+          {
+            "A": [
+              0,
+              1,
+              1
+            ],
+            "C": [
+              0,
+              1
+            ]
+          },
+          {
+            "A": [
+              1,
+              0,
+              1
+            ],
+            "C": [
+              1,
+              1
+            ]
+          }
+        ],
+        "A_only_probes": [],
+        "coefficient_selection": "Explicit hand construction; no seed or search."
+      },
+      "basis_order": "lexicographic (A_index,B_index,C_index), zero-based",
+      "column_order": "P then Q then probes, each varying its free factor in coordinate order",
+      "raw_shape": [
+        12,
+        12
+      ],
+      "raw_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "raw_matrix_sha256": "02349558571555c716bf11a7768736600d911a8590bf50b3436d6001d03a07d7",
+      "exact_full_determinant": "-1",
+      "exact_full_rank": 12,
+      "all_column_prefix_ranks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "family_prefixes": [
+        {
+          "last_family": "P_1",
+          "column_count": 2,
+          "exact_rank": 2
+        },
+        {
+          "last_family": "P_2",
+          "column_count": 4,
+          "exact_rank": 4
+        },
+        {
+          "last_family": "P_3",
+          "column_count": 6,
+          "exact_rank": 6
+        },
+        {
+          "last_family": "Q_1",
+          "column_count": 8,
+          "exact_rank": 8
+        },
+        {
+          "last_family": "Q_2",
+          "column_count": 10,
+          "exact_rank": 10
+        },
+        {
+          "last_family": "Q_3",
+          "column_count": 12,
+          "exact_rank": 12
+        }
+      ],
+      "probe_prefixes": [
+        {
+          "number_of_A_probes": 0,
+          "column_count": 12,
+          "exact_rank": 12,
+          "corank": 0
+        }
+      ],
+      "column_labels": [
+        {
+          "type": "C_arm",
+          "P_index": 0,
+          "C_direction": 0
+        },
+        {
+          "type": "C_arm",
+          "P_index": 0,
+          "C_direction": 1
+        },
+        {
+          "type": "C_arm",
+          "P_index": 1,
+          "C_direction": 0
+        },
+        {
+          "type": "C_arm",
+          "P_index": 1,
+          "C_direction": 1
+        },
+        {
+          "type": "C_arm",
+          "P_index": 2,
+          "C_direction": 0
+        },
+        {
+          "type": "C_arm",
+          "P_index": 2,
+          "C_direction": 1
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 0,
+          "B_direction": 0
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 0,
+          "B_direction": 1
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 1,
+          "B_direction": 0
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 1,
+          "B_direction": 1
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 2,
+          "B_direction": 0
+        },
+        {
+          "type": "B_arm",
+          "Q_index": 2,
+          "B_direction": 1
+        }
+      ]
+    }
+  ],
+  "scope": "Three hand-constructed actual cross certificates, including every prefix. These are focused base controls, not a claim of discovery or a parameter scan."
+}

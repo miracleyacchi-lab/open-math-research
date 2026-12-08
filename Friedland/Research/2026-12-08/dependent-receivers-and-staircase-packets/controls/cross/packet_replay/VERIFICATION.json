@@ -1,0 +1,2348 @@
+{
+  "status": "PASS",
+  "named_allocation_controls": 9,
+  "exact_interior_minimum_checks": [
+    {
+      "interval": [
+        2,
+        9
+      ],
+      "A": 1,
+      "B": 9,
+      "quadratic_threshold_z": 4,
+      "minimizer_x": 4,
+      "prefix_weight_Rx": 19,
+      "floor_ratio": 4
+    },
+    {
+      "interval": [
+        2,
+        99
+      ],
+      "A": 1,
+      "B": 100,
+      "quadratic_threshold_z": 14,
+      "minimizer_x": 14,
+      "prefix_weight_Rx": 205,
+      "floor_ratio": 14
+    }
+  ],
+  "count_only_controls": [
+    {
+      "receivers": 1,
+      "maximum_packet_size": 100,
+      "required_nontrivial_clusters": 0
+    },
+    {
+      "receivers": 2,
+      "maximum_packet_size": 100,
+      "required_nontrivial_clusters": 1
+    },
+    {
+      "receivers": 3,
+      "maximum_packet_size": 100,
+      "required_nontrivial_clusters": 2
+    },
+    {
+      "receivers": 4,
+      "maximum_packet_size": 2,
+      "required_nontrivial_clusters": 3
+    },
+    {
+      "receivers": 4,
+      "maximum_packet_size": 3,
+      "required_nontrivial_clusters": 4
+    },
+    {
+      "receivers": 5,
+      "maximum_packet_size": 3,
+      "required_nontrivial_clusters": 6
+    },
+    {
+      "receivers": 5,
+      "maximum_packet_size": null,
+      "required_nontrivial_clusters": 7
+    }
+  ],
+  "fixed_tuple_scope_control": {
+    "cluster_sizes": [
+      3,
+      3
+    ],
+    "demands": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "capacity": {
+      "total_packet_weight": 6,
+      "nontrivial_cluster_count": 2,
+      "maximum_packet_size": 2,
+      "height_counts": {
+        "2": 2
+      },
+      "universal_receiver_capacity": 3,
+      "capacity_is_unbounded": false,
+      "interval_certificates": [
+        {
+          "interval": [
+            1,
+            1
+          ],
+          "A": 2,
+          "B": 0,
+          "quadratic_threshold_z": 0,
+          "minimizer_x": 1,
+          "prefix_weight_Rx": 2,
+          "floor_ratio": 2
+        }
+      ]
+    },
+    "total_demand": 6,
+    "positive_demand_count": 4,
+    "status": "UNIVERSAL_GATE_NOT_MET",
+    "scope": "The specified tuple may still be feasible; no infeasibility conclusion."
+  },
+  "records": [
+    {
+      "case": "empty",
+      "result": {
+        "cluster_sizes": [],
+        "demands": [
+          0,
+          0
+        ],
+        "capacity": {
+          "total_packet_weight": 0,
+          "nontrivial_cluster_count": 0,
+          "maximum_packet_size": 0,
+          "height_counts": {},
+          "universal_receiver_capacity": null,
+          "capacity_is_unbounded": true,
+          "interval_certificates": []
+        },
+        "total_demand": 0,
+        "positive_demand_count": 0,
+        "status": "CERTIFIED",
+        "assignment": [],
+        "allocated_weight": [
+          0,
+          0
+        ],
+        "overfill": [
+          0,
+          0
+        ],
+        "unused_packet_weight": 0
+      }
+    },
+    {
+      "case": "singletons",
+      "result": {
+        "cluster_sizes": [
+          1,
+          1
+        ],
+        "demands": [
+          0
+        ],
+        "capacity": {
+          "total_packet_weight": 0,
+          "nontrivial_cluster_count": 0,
+          "maximum_packet_size": 0,
+          "height_counts": {},
+          "universal_receiver_capacity": null,
+          "capacity_is_unbounded": true,
+          "interval_certificates": []
+        },
+        "total_demand": 0,
+        "positive_demand_count": 0,
+        "status": "CERTIFIED",
+        "assignment": [],
+        "allocated_weight": [
+          0
+        ],
+        "overfill": [
+          0
+        ],
+        "unused_packet_weight": 0
+      }
+    },
+    {
+      "case": "unit_packets",
+      "result": {
+        "cluster_sizes": [
+          2,
+          2,
+          2
+        ],
+        "demands": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "capacity": {
+          "total_packet_weight": 3,
+          "nontrivial_cluster_count": 3,
+          "maximum_packet_size": 1,
+          "height_counts": {
+            "1": 3
+          },
+          "universal_receiver_capacity": null,
+          "capacity_is_unbounded": true,
+          "interval_certificates": []
+        },
+        "total_demand": 3,
+        "positive_demand_count": 3,
+        "status": "CERTIFIED",
+        "enlarged_demands": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "assignment": [
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 0
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 2,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 3
+          }
+        ],
+        "allocated_weight": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "overfill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unused_packet_weight": 0
+      }
+    },
+    {
+      "case": "uniform_higher_order",
+      "result": {
+        "cluster_sizes": [
+          4,
+          4,
+          4
+        ],
+        "demands": [
+          1,
+          1,
+          1,
+          15
+        ],
+        "capacity": {
+          "total_packet_weight": 18,
+          "nontrivial_cluster_count": 3,
+          "maximum_packet_size": 3,
+          "height_counts": {
+            "3": 3
+          },
+          "universal_receiver_capacity": 4,
+          "capacity_is_unbounded": false,
+          "interval_certificates": [
+            {
+              "interval": [
+                1,
+                2
+              ],
+              "A": 3,
+              "B": 0,
+              "quadratic_threshold_z": 0,
+              "minimizer_x": 1,
+              "prefix_weight_Rx": 3,
+              "floor_ratio": 3
+            }
+          ]
+        },
+        "total_demand": 18,
+        "positive_demand_count": 4,
+        "status": "CERTIFIED",
+        "enlarged_demands": [
+          1,
+          1,
+          1,
+          15
+        ],
+        "assignment": [
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 1,
+            "packet_weight": 3,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 1,
+            "packet_weight": 3,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 2,
+            "packet_first_endpoint": 1,
+            "packet_weight": 3,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 2,
+            "packet_weight": 2,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 2,
+            "packet_weight": 2,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 2,
+            "packet_first_endpoint": 2,
+            "packet_weight": 2,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 3,
+            "packet_weight": 1,
+            "receiver_index": 0
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 3,
+            "packet_weight": 1,
+            "receiver_index": 1
+          },
+          {
+            "cluster_index": 2,
+            "packet_first_endpoint": 3,
+            "packet_weight": 1,
+            "receiver_index": 2
+          }
+        ],
+        "allocated_weight": [
+          1,
+          1,
+          1,
+          15
+        ],
+        "overfill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unused_packet_weight": 0
+      }
+    },
+    {
+      "case": "wide_height_band",
+      "result": {
+        "cluster_sizes": [
+          4,
+          8
+        ],
+        "demands": [
+          1,
+          16,
+          17
+        ],
+        "capacity": {
+          "total_packet_weight": 34,
+          "nontrivial_cluster_count": 2,
+          "maximum_packet_size": 7,
+          "height_counts": {
+            "3": 1,
+            "7": 1
+          },
+          "universal_receiver_capacity": 3,
+          "capacity_is_unbounded": false,
+          "interval_certificates": [
+            {
+              "interval": [
+                1,
+                3
+              ],
+              "A": 2,
+              "B": 0,
+              "quadratic_threshold_z": 0,
+              "minimizer_x": 1,
+              "prefix_weight_Rx": 2,
+              "floor_ratio": 2
+            },
+            {
+              "interval": [
+                4,
+                6
+              ],
+              "A": 1,
+              "B": 6,
+              "quadratic_threshold_z": 3,
+              "minimizer_x": 4,
+              "prefix_weight_Rx": 16,
+              "floor_ratio": 4
+            }
+          ]
+        },
+        "total_demand": 34,
+        "positive_demand_count": 3,
+        "status": "CERTIFIED",
+        "enlarged_demands": [
+          1,
+          16,
+          17
+        ],
+        "assignment": [
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 1,
+            "packet_weight": 7,
+            "receiver_index": 1
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 2,
+            "packet_weight": 6,
+            "receiver_index": 1
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 3,
+            "packet_weight": 5,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 4,
+            "packet_weight": 4,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 1,
+            "packet_weight": 3,
+            "receiver_index": 1
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 5,
+            "packet_weight": 3,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 2,
+            "packet_weight": 2,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 6,
+            "packet_weight": 2,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 3,
+            "packet_weight": 1,
+            "receiver_index": 0
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 7,
+            "packet_weight": 1,
+            "receiver_index": 2
+          }
+        ],
+        "allocated_weight": [
+          1,
+          16,
+          17
+        ],
+        "overfill": [
+          0,
+          0,
+          0
+        ],
+        "unused_packet_weight": 0
+      }
+    },
+    {
+      "case": "interior_minimum",
+      "result": {
+        "cluster_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          11
+        ],
+        "demands": [
+          1,
+          1,
+          1,
+          1,
+          60
+        ],
+        "capacity": {
+          "total_packet_weight": 64,
+          "nontrivial_cluster_count": 10,
+          "maximum_packet_size": 10,
+          "height_counts": {
+            "1": 9,
+            "10": 1
+          },
+          "universal_receiver_capacity": 5,
+          "capacity_is_unbounded": false,
+          "interval_certificates": [
+            {
+              "interval": [
+                1,
+                1
+              ],
+              "A": 10,
+              "B": 0,
+              "quadratic_threshold_z": 0,
+              "minimizer_x": 1,
+              "prefix_weight_Rx": 10,
+              "floor_ratio": 10
+            },
+            {
+              "interval": [
+                2,
+                9
+              ],
+              "A": 1,
+              "B": 9,
+              "quadratic_threshold_z": 4,
+              "minimizer_x": 4,
+              "prefix_weight_Rx": 19,
+              "floor_ratio": 4
+            }
+          ]
+        },
+        "total_demand": 64,
+        "positive_demand_count": 5,
+        "status": "CERTIFIED",
+        "enlarged_demands": [
+          1,
+          1,
+          1,
+          1,
+          60
+        ],
+        "assignment": [
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 1,
+            "packet_weight": 10,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 2,
+            "packet_weight": 9,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 3,
+            "packet_weight": 8,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 4,
+            "packet_weight": 7,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 5,
+            "packet_weight": 6,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 6,
+            "packet_weight": 5,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 7,
+            "packet_weight": 4,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 8,
+            "packet_weight": 3,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 9,
+            "packet_weight": 2,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 0
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 1
+          },
+          {
+            "cluster_index": 2,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 3,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 4,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 5,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 6,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 7,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 8,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 10,
+            "packet_weight": 1,
+            "receiver_index": 4
+          }
+        ],
+        "allocated_weight": [
+          1,
+          1,
+          1,
+          1,
+          60
+        ],
+        "overfill": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unused_packet_weight": 0
+      }
+    },
+    {
+      "case": "larger_interior_minimum",
+      "result": {
+        "cluster_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          101
+        ],
+        "demands": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5136
+        ],
+        "capacity": {
+          "total_packet_weight": 5150,
+          "nontrivial_cluster_count": 101,
+          "maximum_packet_size": 100,
+          "height_counts": {
+            "1": 100,
+            "100": 1
+          },
+          "universal_receiver_capacity": 15,
+          "capacity_is_unbounded": false,
+          "interval_certificates": [
+            {
+              "interval": [
+                1,
+                1
+              ],
+              "A": 101,
+              "B": 0,
+              "quadratic_threshold_z": 0,
+              "minimizer_x": 1,
+              "prefix_weight_Rx": 101,
+              "floor_ratio": 101
+            },
+            {
+              "interval": [
+                2,
+                99
+              ],
+              "A": 1,
+              "B": 100,
+              "quadratic_threshold_z": 14,
+              "minimizer_x": 14,
+              "prefix_weight_Rx": 205,
+              "floor_ratio": 14
+            }
+          ]
+        },
+        "total_demand": 5150,
+        "positive_demand_count": 15,
+        "status": "CERTIFIED",
+        "enlarged_demands": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5136
+        ],
+        "assignment": [
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 1,
+            "packet_weight": 100,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 2,
+            "packet_weight": 99,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 3,
+            "packet_weight": 98,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 4,
+            "packet_weight": 97,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 5,
+            "packet_weight": 96,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 6,
+            "packet_weight": 95,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 7,
+            "packet_weight": 94,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 8,
+            "packet_weight": 93,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 9,
+            "packet_weight": 92,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 10,
+            "packet_weight": 91,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 11,
+            "packet_weight": 90,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 12,
+            "packet_weight": 89,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 13,
+            "packet_weight": 88,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 14,
+            "packet_weight": 87,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 15,
+            "packet_weight": 86,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 16,
+            "packet_weight": 85,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 17,
+            "packet_weight": 84,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 18,
+            "packet_weight": 83,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 19,
+            "packet_weight": 82,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 20,
+            "packet_weight": 81,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 21,
+            "packet_weight": 80,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 22,
+            "packet_weight": 79,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 23,
+            "packet_weight": 78,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 24,
+            "packet_weight": 77,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 25,
+            "packet_weight": 76,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 26,
+            "packet_weight": 75,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 27,
+            "packet_weight": 74,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 28,
+            "packet_weight": 73,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 29,
+            "packet_weight": 72,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 30,
+            "packet_weight": 71,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 31,
+            "packet_weight": 70,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 32,
+            "packet_weight": 69,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 33,
+            "packet_weight": 68,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 34,
+            "packet_weight": 67,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 35,
+            "packet_weight": 66,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 36,
+            "packet_weight": 65,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 37,
+            "packet_weight": 64,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 38,
+            "packet_weight": 63,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 39,
+            "packet_weight": 62,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 40,
+            "packet_weight": 61,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 41,
+            "packet_weight": 60,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 42,
+            "packet_weight": 59,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 43,
+            "packet_weight": 58,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 44,
+            "packet_weight": 57,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 45,
+            "packet_weight": 56,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 46,
+            "packet_weight": 55,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 47,
+            "packet_weight": 54,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 48,
+            "packet_weight": 53,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 49,
+            "packet_weight": 52,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 50,
+            "packet_weight": 51,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 51,
+            "packet_weight": 50,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 52,
+            "packet_weight": 49,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 53,
+            "packet_weight": 48,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 54,
+            "packet_weight": 47,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 55,
+            "packet_weight": 46,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 56,
+            "packet_weight": 45,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 57,
+            "packet_weight": 44,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 58,
+            "packet_weight": 43,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 59,
+            "packet_weight": 42,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 60,
+            "packet_weight": 41,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 61,
+            "packet_weight": 40,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 62,
+            "packet_weight": 39,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 63,
+            "packet_weight": 38,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 64,
+            "packet_weight": 37,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 65,
+            "packet_weight": 36,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 66,
+            "packet_weight": 35,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 67,
+            "packet_weight": 34,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 68,
+            "packet_weight": 33,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 69,
+            "packet_weight": 32,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 70,
+            "packet_weight": 31,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 71,
+            "packet_weight": 30,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 72,
+            "packet_weight": 29,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 73,
+            "packet_weight": 28,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 74,
+            "packet_weight": 27,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 75,
+            "packet_weight": 26,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 76,
+            "packet_weight": 25,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 77,
+            "packet_weight": 24,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 78,
+            "packet_weight": 23,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 79,
+            "packet_weight": 22,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 80,
+            "packet_weight": 21,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 81,
+            "packet_weight": 20,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 82,
+            "packet_weight": 19,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 83,
+            "packet_weight": 18,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 84,
+            "packet_weight": 17,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 85,
+            "packet_weight": 16,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 86,
+            "packet_weight": 15,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 87,
+            "packet_weight": 14,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 88,
+            "packet_weight": 13,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 89,
+            "packet_weight": 12,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 90,
+            "packet_weight": 11,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 91,
+            "packet_weight": 10,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 92,
+            "packet_weight": 9,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 93,
+            "packet_weight": 8,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 94,
+            "packet_weight": 7,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 95,
+            "packet_weight": 6,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 96,
+            "packet_weight": 5,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 97,
+            "packet_weight": 4,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 98,
+            "packet_weight": 3,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 99,
+            "packet_weight": 2,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 0
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 1
+          },
+          {
+            "cluster_index": 2,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 3,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 4,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 4
+          },
+          {
+            "cluster_index": 5,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 5
+          },
+          {
+            "cluster_index": 6,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 6
+          },
+          {
+            "cluster_index": 7,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 7
+          },
+          {
+            "cluster_index": 8,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 8
+          },
+          {
+            "cluster_index": 9,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 9
+          },
+          {
+            "cluster_index": 10,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 10
+          },
+          {
+            "cluster_index": 11,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 11
+          },
+          {
+            "cluster_index": 12,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 12
+          },
+          {
+            "cluster_index": 13,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 13
+          },
+          {
+            "cluster_index": 14,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 15,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 16,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 17,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 18,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 19,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 20,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 21,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 22,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 23,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 24,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 25,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 26,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 27,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 28,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 29,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 30,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 31,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 32,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 33,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 34,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 35,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 36,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 37,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 38,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 39,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 40,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 41,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 42,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 43,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 44,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 45,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 46,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 47,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 48,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 49,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 50,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 51,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 52,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 53,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 54,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 55,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 56,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 57,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 58,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 59,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 60,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 61,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 62,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 63,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 64,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 65,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 66,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 67,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 68,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 69,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 70,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 71,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 72,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 73,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 74,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 75,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 76,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 77,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 78,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 79,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 80,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 81,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 82,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 83,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 84,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 85,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 86,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 87,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 88,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 89,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 90,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 91,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 92,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 93,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 94,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 95,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 96,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 97,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 98,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 99,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 14
+          },
+          {
+            "cluster_index": 100,
+            "packet_first_endpoint": 100,
+            "packet_weight": 1,
+            "receiver_index": 14
+          }
+        ],
+        "allocated_weight": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          5136
+        ],
+        "overfill": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unused_packet_weight": 0
+      }
+    },
+    {
+      "case": "near_perfect",
+      "result": {
+        "cluster_sizes": [
+          4,
+          4,
+          4
+        ],
+        "demands": [
+          5,
+          5,
+          7
+        ],
+        "capacity": {
+          "total_packet_weight": 18,
+          "nontrivial_cluster_count": 3,
+          "maximum_packet_size": 3,
+          "height_counts": {
+            "3": 3
+          },
+          "universal_receiver_capacity": 4,
+          "capacity_is_unbounded": false,
+          "interval_certificates": [
+            {
+              "interval": [
+                1,
+                2
+              ],
+              "A": 3,
+              "B": 0,
+              "quadratic_threshold_z": 0,
+              "minimizer_x": 1,
+              "prefix_weight_Rx": 3,
+              "floor_ratio": 3
+            }
+          ]
+        },
+        "total_demand": 17,
+        "positive_demand_count": 3,
+        "status": "CERTIFIED",
+        "enlarged_demands": [
+          6,
+          5,
+          7
+        ],
+        "assignment": [
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 1,
+            "packet_weight": 3,
+            "receiver_index": 0
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 1,
+            "packet_weight": 3,
+            "receiver_index": 0
+          },
+          {
+            "cluster_index": 2,
+            "packet_first_endpoint": 1,
+            "packet_weight": 3,
+            "receiver_index": 1
+          },
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 2,
+            "packet_weight": 2,
+            "receiver_index": 1
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 2,
+            "packet_weight": 2,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 2,
+            "packet_first_endpoint": 2,
+            "packet_weight": 2,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 3,
+            "packet_weight": 1,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 3,
+            "packet_weight": 1,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 2,
+            "packet_first_endpoint": 3,
+            "packet_weight": 1,
+            "receiver_index": 2
+          }
+        ],
+        "allocated_weight": [
+          6,
+          5,
+          7
+        ],
+        "overfill": [
+          1,
+          0,
+          0
+        ],
+        "unused_packet_weight": 0
+      }
+    },
+    {
+      "case": "quadratic_threshold_tie",
+      "result": {
+        "cluster_sizes": [
+          2,
+          2,
+          2,
+          5
+        ],
+        "demands": [
+          1,
+          1,
+          1,
+          10
+        ],
+        "capacity": {
+          "total_packet_weight": 13,
+          "nontrivial_cluster_count": 4,
+          "maximum_packet_size": 4,
+          "height_counts": {
+            "1": 3,
+            "4": 1
+          },
+          "universal_receiver_capacity": 4,
+          "capacity_is_unbounded": false,
+          "interval_certificates": [
+            {
+              "interval": [
+                1,
+                1
+              ],
+              "A": 4,
+              "B": 0,
+              "quadratic_threshold_z": 0,
+              "minimizer_x": 1,
+              "prefix_weight_Rx": 4,
+              "floor_ratio": 4
+            },
+            {
+              "interval": [
+                2,
+                3
+              ],
+              "A": 1,
+              "B": 3,
+              "quadratic_threshold_z": 2,
+              "minimizer_x": 2,
+              "prefix_weight_Rx": 6,
+              "floor_ratio": 3
+            }
+          ]
+        },
+        "total_demand": 13,
+        "positive_demand_count": 4,
+        "status": "CERTIFIED",
+        "enlarged_demands": [
+          1,
+          1,
+          1,
+          10
+        ],
+        "assignment": [
+          {
+            "cluster_index": 3,
+            "packet_first_endpoint": 1,
+            "packet_weight": 4,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 3,
+            "packet_first_endpoint": 2,
+            "packet_weight": 3,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 3,
+            "packet_first_endpoint": 3,
+            "packet_weight": 2,
+            "receiver_index": 3
+          },
+          {
+            "cluster_index": 0,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 0
+          },
+          {
+            "cluster_index": 1,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 1
+          },
+          {
+            "cluster_index": 2,
+            "packet_first_endpoint": 1,
+            "packet_weight": 1,
+            "receiver_index": 2
+          },
+          {
+            "cluster_index": 3,
+            "packet_first_endpoint": 4,
+            "packet_weight": 1,
+            "receiver_index": 3
+          }
+        ],
+        "allocated_weight": [
+          1,
+          1,
+          1,
+          10
+        ],
+        "overfill": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unused_packet_weight": 0
+      }
+    }
+  ],
+  "scope": "Small exact implementation controls, not an allocation search or proof from a parameter scan."
+}

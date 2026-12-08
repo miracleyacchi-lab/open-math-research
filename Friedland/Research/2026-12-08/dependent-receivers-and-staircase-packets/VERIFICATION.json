@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "scope": "Root replay of final code and actual raw systems, combined with independent frozen-hash paper reviews. Not a formal Lean proof or an all-format Friedland proof.",
+  "root_replay_commands": [
+    "python3 cross_tile_controls/verify_cross.py",
+    "python3 packet_allocation_continuation/verify.py",
+    "python3 dependent_receiver_controls/verify.py --output dependent_receiver_root_replay"
+  ],
+  "cross_certificates": {
+    "exact_integer_determinants": [
+      -1,
+      -4,
+      -1
+    ],
+    "probe_prefix_ranks": [
+      [
+        18,
+        21,
+        24,
+        27
+      ],
+      [
+        15,
+        18
+      ],
+      [
+        12
+      ]
+    ],
+    "all_individual_column_prefixes_checked": true
+  },
+  "packet_controls": {
+    "named_allocations": 9,
+    "count_only_endpoints": 7,
+    "status": "PASS",
+    "isolated_replay_byte_identical": true
+  },
+  "receiver_controls": {
+    "field_systems": 6,
+    "E_prefix_checks": 18,
+    "primes": [
+      1009,
+      1013
+    ],
+    "rank_sequences": [
+      [
+        48
+      ],
+      [
+        60
+      ],
+      [
+        345,
+        348,
+        351,
+        354,
+        357,
+        360,
+        363
+      ]
+    ],
+    "resampling_attempts": 0,
+    "comparisons": [
+      {
+        "result": "VERIFICATION.json",
+        "equal_excluding_elapsed_measurements": true,
+        "original_sha256": "b4a1792e3a6cf313d17108d0473186ab26eca6e67b86ac6e71ef5bca99d8e2e9",
+        "root_replay_sha256": "d897c3ebd8bdd076f4e10d530c7b8947e7e4d0dbdec61fb90b0fa2fafb17566c"
+      },
+      {
+        "result": "b11_c11_t15_E6_mod_1009.json",
+        "equal_excluding_elapsed_measurements": true,
+        "original_sha256": "1cdc2c3f3bf71e9b2466b688e44a41595f7216b9c3c99149c80c30ad708d308c",
+        "root_replay_sha256": "5eb6ad7eab061b65e868f7f996d8f22088113cf243d3a8d18dc3bc8865ebd5cf"
+      },
+      {
+        "result": "b11_c11_t15_E6_mod_1013.json",
+        "equal_excluding_elapsed_measurements": true,
+        "original_sha256": "e84aa8cdcb63a5e20f7c6c5d93ceb494122319b708599dfa68a5d8cbe1d90a5b",
+        "root_replay_sha256": "86382926f9ac5d4fe7f01f2f24b8a8ffac02f5fd0c8df7773debfd91117a22f7"
+      },
+      {
+        "result": "b4_c4_t6_E0_mod_1009.json",
+        "equal_excluding_elapsed_measurements": true,
+        "original_sha256": "2dccce6962bbf36aa4bebb2764f57faa2a71fdbddde162ff5a4db18edc1a1045",
+        "root_replay_sha256": "6ca053a26ef1472d203482c9920cf18ae3e6d3ff9603171d68c34648306dfbd2"
+      },
+      {
+        "result": "b4_c4_t6_E0_mod_1013.json",
+        "equal_excluding_elapsed_measurements": true,
+        "original_sha256": "60339a52c247a315c6d3ae2d30e3611b6ecefffae8abe0eb5137801b82cfd011",
+        "root_replay_sha256": "69533dc56f14a6e0d0c3d2951d54d0d904ee8836116931fa9e1a06e1c20de7b3"
+      },
+      {
+        "result": "b5_c4_t6_E0_mod_1009.json",
+        "equal_excluding_elapsed_measurements": true,
+        "original_sha256": "a1a9a2bf1b0b16da4398f665681259335552f113e1f572e9c7245b4c75abec9b",
+        "root_replay_sha256": "948ffac0ecec2e76f74c1b5cd55e03fd721682846c3a56a1244ff4de1f4af7d5"
+      },
+      {
+        "result": "b5_c4_t6_E0_mod_1013.json",
+        "equal_excluding_elapsed_measurements": true,
+        "original_sha256": "9d71b131bd7867a83a5da9a2ed708abe64c30ecd2d2578e599f6547932265b91",
+        "root_replay_sha256": "b3d774274290cda9b6052c98ff2ac021be4785991cedb1a38aa98db2bc4fe1b9"
+      }
+    ]
+  },
+  "mathematical_reviews": [
+    "review/DEPENDENT_MARKED_FINAL_HASH_REVIEW.md",
+    "review/RECTANGULAR_FINAL_HASH_REVIEW.md",
+    "review/GENERAL_MULTIPLE_THREE_FINAL_HASH_REVIEW.md",
+    "review/STAIRCASE_FINAL_HASH_REVIEW.md",
+    "review/CRITICAL_BUDGET_FINAL_HASH_REVIEW.md",
+    "review/CROSS_TILE_SYMBOLIC_REVIEW.md"
+  ],
+  "supplement_not_used": "dependent/RHO_H_WORKING_SUPPLEMENT.md",
+  "environment_failure_scope": "Initial receiver launch had a missing numba import before factor generation or rank computation. Final code uses retained NumPy-only elimination; failed launch is saved in controls/receivers.",
+  "new_lean_verification": false,
+  "official_submission": false
+}
