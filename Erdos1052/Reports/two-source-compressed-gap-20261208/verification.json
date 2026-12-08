@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-08",
+  "primary": {
+    "valid_forests": 180,
+    "rejected_forests": 248,
+    "positive_unit_runs": 71,
+    "prefix_products": 2644,
+    "core_identity_denominator": 2644,
+    "ordinary_limit_nonsmooth": 2580,
+    "approximation_bound": 1014,
+    "mod3_controls": 33332
+  },
+  "independent": {
+    "valid_forests": 180,
+    "rejected_forests": 248,
+    "block_telescopes": 216,
+    "core_identity_denominator": 1791,
+    "approximation_bound": 1152,
+    "large_gap_tests": 6,
+    "genuine_prefix_bound": 45,
+    "genuine_complete_bound": 6,
+    "active_long_block_in_sorted_prefix_tests": 0,
+    "forced_active_examples": [
+      [
+        2,
+        1531,
+        12241,
+        "1024/765"
+      ],
+      [
+        8,
+        313,
+        160183,
+        "224/219"
+      ],
+      [
+        20,
+        31,
+        247579,
+        "152/147"
+      ],
+      [
+        50,
+        7873,
+        984122449,
+        "25088/24111"
+      ]
+    ],
+    "three_step_residue_survivors": 900,
+    "three_step_residue_rejected": 2820
+  },
+  "genuine_E": [
+    [
+      2,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      18,
+      4
+    ]
+  ],
+  "both_replays_byte_identical": true,
+  "counts_overlap": true,
+  "not_H2_witness": true,
+  "local_lean_exit": 127,
+  "local_sha256": {
+    "proof": "73db01cc546c1180290a99e90fa006f35e81040707f50f8113a1d1744cd43607",
+    "audit_py": "2ef78990745899ea31d325951ccdf020fd2e384f56fa6f5bea05e1482c91dbf0",
+    "audit_json": "85fba8151c1bdfe6294513f34f4b57b9ec14517e3978fb197209ee1805911c97",
+    "independent_py": "87499df6df03a4cb6861fffdacc3886705597acedd385ddf9e6833f776134bd4",
+    "independent_json": "a7fcf2f8c61a21c6a81a343dcde72059d47ef003a65324c6a79caacd1361f5a4",
+    "lean": "9811a92fde802cc5d115f8261f4ad80296c5803d9ac431512e42c51eb3079d12"
+  },
+  "status": "Paper theorem, independent finite arithmetic tests only. New Lean helpers uncompiled locally, CI pending verification. Full scripts in local archive; remote proof condensed."
+}
