@@ -1,0 +1,128 @@
+name: Friedland H1 candidate assembly
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/friedland-h1-candidates.yml'
+      - 'Friedland/Research/2026-12-08/boundary-submission-recovery/prepare_boundary.py'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Also attempt full standalone b10 and b28 numerical checks'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: friedland-h1-candidates-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  assemble:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Recover the seven unchanged historical candidates
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          repo=Path(os.environ['GITHUB_WORKSPACE'])
+          old=repo/'Friedland/Submissions/2026-12-08/formal-submit'
+          m=json.loads((old/'BATCH_MANIFEST.json').read_text())
+          selected=[f for f in m['files'] if f['group']=='frozen_original_eight']
+          assert len(selected)==7
+          dest=Path(os.environ['RUNNER_TEMP'])/'friedland-first-seven-UNCOMPILED.zip'
+          records=[];payload={}
+          for f in selected:
+              p=f['file'];parts=Path(p).parts
+              assert len(parts)==2 and parts[0] in ('reductions','proofs') and parts[1].endswith('.lean')
+              b=(old/'files'/p).read_bytes()
+              assert len(b)==f['bytes'] and hashlib.sha256(b).hexdigest()==f['sha256']
+              assert hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()==f['git_blob']
+              assert p not in payload;payload[p]=b;records.append(f)
+          with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for p,b in payload.items():z.writestr(p,b)
+              z.writestr('CANDIDATE_STATUS.json',json.dumps({'files':records,'official_check':'NOT_RUN','submission':'NOT_SUBMITTED'},indent=2)+'\n')
+          with zipfile.ZipFile(dest) as z:
+              assert z.testzip() is None and all(z.read(p)==b for p,b in payload.items())
+          print('SEVEN_EXACT_HISTORICAL_SOURCES',hashlib.sha256(dest.read_bytes()).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-seven-uncompiled
+          path: ${{ runner.temp }}/friedland-first-seven-UNCOMPILED.zip
+          retention-days: 7
+          if-no-files-found: error
+      - name: Install numerical generation dependency
+        run: python3 -m pip install numpy==2.3.5
+      - name: Assemble and audit the 96-candidate packet
+        shell: bash
+        run: |
+          python3 'Friedland/Research/2026-12-08/boundary-submission-recovery/prepare_boundary.py' --assemble --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/friedland-candidates"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-96-uncompiled
+          path: |
+            ${{ runner.temp }}/friedland-candidates/friedland-all-96-UNCOMPILED.zip
+            ${{ runner.temp }}/friedland-candidates/ASSEMBLY_MANIFEST.json
+            ${{ runner.temp }}/friedland-candidates/BOUNDARY_AUDIT.json
+            ${{ runner.temp }}/friedland-candidates/B85_REPORT.json
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: standalone-boundary-diagnostics
+          path: ${{ runner.temp }}/friedland-candidates/diagnostics
+          retention-days: 3
+          if-no-files-found: error
+  lean-conditional:
+    needs: assemble
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - run: python3 -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: standalone-boundary-diagnostics
+          path: ${{ runner.temp }}/boundary-diagnostics
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'true'
+          leanchecker: 'false'
+          axiom-audit: 'false'
+      - name: Check standalone algebra with explicit numerical assumptions
+        shell: bash
+        env:
+          RUN_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full }}
+        run: |
+          args=()
+          if [[ "$RUN_FULL" == 'true' ]]; then args+=(--full); fi
+          python3 'Friedland/Research/2026-12-08/boundary-submission-recovery/prepare_boundary.py' --verify-diagnostics --repo "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/boundary-diagnostics" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: standalone-diagnostic-logs
+          path: ${{ runner.temp }}/boundary-diagnostics/*.log
+          retention-days: 3
+          if-no-files-found: ignore
