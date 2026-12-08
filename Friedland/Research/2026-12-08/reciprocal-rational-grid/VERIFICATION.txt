@@ -1,0 +1,21 @@
+Commands: python verify.py 4 5 (growth and bases executed in separate invocations); python -c 'from verify import rational_base; assert not rational_base(2,5); assert not rational_base(2,7); assert not rational_base(3,7)'
+GROWTH controls passed 649
+BASE 4 cases 79 unresolved 0 []
+BASE 5 cases 177 unresolved 0 []
+RATIONAL_BASE 2 5 12 5 15 [300, 300] 300
+RATIONAL_BASE 2 5 12 10 10 [300, 300] 300
+RATIONAL_SUMMARY 2 5 2 []
+RATIONAL_BASE 2 7 16 7 35 [784, 784] 784
+RATIONAL_BASE 2 7 16 14 28 [784, 784] 784
+RATIONAL_BASE 2 7 16 21 21 [784, 784] 784
+RATIONAL_SUMMARY 2 7 3 []
+RATIONAL_BASE 3 7 9 7 7 [441, 441] 441
+RATIONAL_BASE 3 7 30 14 28 [1470, 1470] 1470
+RATIONAL_BASE 3 7 30 21 21 [1470, 1470] 1470
+RATIONAL_SUMMARY 3 7 3 []
+Initial n=5 exception rank146/147 over both initial probes; replaced base 7,27 rank392 both primes. Interrupted n=6 trial (not certified).
+Local SHA256:
+a09c8f82257dbd3e888624586ee40c6b0dede55c20639ece4811f8c961e41a5d  PROOF.md
+443315810dd5193138e2c425f585fd521514df3272bfce3e85a93fce24d28f40  verify.py
+e5c4cb94ae6b0f1a9325f5c51c3f4e05a2690305dbc60162fd7b8daea58dfa95  ReciprocalGridGrowthArithmetic.lean
+Prior run 48034422818 success. Lean/Lake absent; new candidate uncompiled. No official submission.
