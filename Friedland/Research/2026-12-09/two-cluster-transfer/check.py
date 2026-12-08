@@ -51,7 +51,8 @@ def controls():
     for a,m in [(9,9),(9,10),(9,13),(11,11),(11,12),(13,13)]:
         r=ceildiv(a*m*m,a+2*m-2);t=r//2;d=a+m-1
         rng=np.random.default_rng(2026120905+a*100+m)
-        X=rng.integers(1,997,(r,a));W=rng.integers(1,997,(r,m));U=np.zeros_like(W);U[:t]=W[:t]*np.arange(m)
+        X=rng.integers(1,997,(r,a));W=rng.integers(1,997,(r,m));U=np.zeros_like(W)
+        U[:t]=W[:t]*np.arange(m)
         S,C,K=mats(X,W,U);N=a*m*m
         J=np.block([[S,np.zeros((S.shape[0],K.shape[1]),np.int64)],[C,K]])
         Y=W+2*U;Z=W-2*U
