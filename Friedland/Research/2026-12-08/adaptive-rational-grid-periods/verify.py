@@ -12,7 +12,7 @@ def rank2(a,p,q,s,R,C,seed):
     def put(x):
         while x:
             k=x.bit_length()-1
-            if k not in piv:piv[k]=x; return
+            if k not in piv: piv[k]=x; return
             x^=piv[k]
     def row(x,y):
         xy=pair(x,y,p)
