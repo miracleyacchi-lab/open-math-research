@@ -1,7 +1,23 @@
-## 2026-12-08 16:21 JST — Friedland: root merged; eight-file branch pushed; PR creation blocked
+## 2026-12-08 18:31 JST — Friedland: 96-file H1 candidate chain; official acceptance pending
 
-- The root reduction is formally merged as [PR #169348](https://github.com/lefttosolve2/open-math-agents/pull/169348) at 2026-12-08 16:11:06 JST, merge commit `b9b49a39aca29b69856b326d8e727f00147a13fb`. Its source is the unchanged archived blob `9db47a73a371230a4a82175a6afa8d45ca6c8ddc`.
-- The other eight unchanged candidates, three reductions and five finite proof candidates, were successfully pushed without force to [head `41b24dc4943529ca5e2c8ae64f506d6135659b61`](https://github.com/miracleyacchi-lab/open-math-agents/tree/41b24dc4943529ca5e2c8ae64f506d6135659b61) on `submission/friedland-eight-candidates-20261208`. Its sole parent is inspected main `8c2a11f467625c7267d4ab67026ed790e646b085`. Exactly eight new paths were absent from that base; the three inherited ancestors and six checker/catalog/rule files were unchanged. Native Git and GitHub ref readbacks agreed on the head.
-- New upstream PR creation failed through authenticated REST, GraphQL and standard `gh pr create`; the connector returned a separate integration-permission error, and the browser compare page returned HTTP500. At 16:21:49 JST the exact-head PR query returned an empty list. **The eight-file branch is pushed, but there is no confirmed official eight-file submission or acceptance.** [Publication record](Submissions/2026-12-08/formal-submit/PUBLICATION.json), [manifest](Submissions/2026-12-08/formal-submit/BATCH_MANIFEST.json), and [continuation instructions](Submissions/2026-12-08/formal-submit/RESUBMIT.md) distinguish those states. The earlier 15:30 delivery-blocked entry is historical; its open-root-PR state is superseded by this merge observation.
-- All prepared source bytes and static-lint results are preserved. The complete b85 standalone run remains a 1800.34s timeout. Later numeric-prefix experiments passed: identical-source synchronous elaboration in354.980s, and a separate permitted bundled-prefix proof under default elaboration in350.336s, with only allowed axioms in the three aggregate reports. The latter source is not in the pushed submission, and neither diagnostic verifies the final Border theorem. [Verification](Submissions/2026-12-08/formal-submit/VERIFICATION.json) and [provenance](Submissions/2026-12-08/formal-submit/PROVENANCE.json) record the scopes and hashes.
-- If the eight candidates are ultimately accepted, seven-slice inputs s28, b10 and b28 remain open; all four non-seven geometric children also remain open. No complete Friedland proof, full paper-to-Lean formalization, or certification of later concurrent research commits is asserted. Source attribution, including @kaceymon's existing s9 certificates, is preserved.
+- 最終確認: 2026-12-08 18:31 JST
+- 根の還元: [PR #169348](https://github.com/lefttosolve2/open-math-agents/pull/169348) はマージ済み。
+- 今回の候補: 96 ファイル（還元25、証明候補71）。公式 static lint は全件合格。
+- 公開 fork: [49a648823fd1aa9cb66de8886ac7da590f8af5f1](https://github.com/miracleyacchi-lab/open-math-agents/tree/49a648823fd1aa9cb66de8886ac7da590f8af5f1)、branch `submission/friedland-eight-candidates-20261208`。
+- source-set SHA-256: `047ddc5b274bcf1ab0baa71cf62b115bdb8153fca86c3a542503d3ef60be0e8e`。
+- 今回の upstream PR: 未作成（最終 readback で該当 PR を確認できていない）。
+- 公式受理: 新候補0件、H1の正式受理は未完。H2の4子命題は未証明。
+- b85 の選択された検査結果: `full_standalone_passed`。詳細は VERIFICATION.json の範囲付き記録。
+
+- Prepared all finite H1 input sources with exact target predicates and a complete
+  new dependency chain; the packet consists of 25 reductions and 71 proof candidates.
+- Exact certificate computations, the generic GF(2)-to-complex bridge, boundary
+  conditional algebra, s28 partial diagnostics and the selected b85 outcome are
+  archived within their actual verification scopes. No accepted H1 or complete
+  Friedland proof is asserted.
+- The original nine archived Lean sources and old patches remain immutable;
+  the new 96 sources are referenced at their public fork commit without duplication.
+  Prior eight-file records remain explicitly historical.
+- Preserve the current research LEDGER prefix and append this entry once, using
+  the source-set digest above as the idempotency key. This preparation script
+  does not append or overwrite the LEDGER itself.
