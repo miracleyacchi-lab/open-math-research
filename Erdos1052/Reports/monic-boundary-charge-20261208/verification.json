@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-08",
+  "status": "M/C/P/O; original H2 open",
+  "primary": {
+    "actual_balances": 3,
+    "actual_charged_root_trees": 4,
+    "actual_complete_trees": 7,
+    "actual_markfree_child_projections": 6,
+    "exponent_bound": 178,
+    "hadamard": 178,
+    "local_residue": 178,
+    "multiaffine_norm": 178,
+    "projections": 178,
+    "resultant_nonzero_and_divisible": 178,
+    "scalar_rearrangements": 2000,
+    "synthetic_markfree_child_trees": 32,
+    "synthetic_trees": 128
+  },
+  "independent": {
+    "degenerate_no_local_certificate": 2,
+    "divisibility_and_hadamard": 48,
+    "independent_fixtures": 48,
+    "local_residue": 48,
+    "ordinary_prime_child_controls": 36,
+    "sylvester_determinants": 48
+  },
+  "repeated_outputs": "Both independent implementations separately repeated with byte-identical outputs; counts overlap",
+  "scope": "Actual balances (a,e)=(2,1),(6,1),(18,4) outside H2. Synthetic labels and moving P fixtures for arithmetic regressions only. No H2 witness. No finite proof of analytic theorem.",
+  "local_lean": "lean and lake command not found; both exit127; candidate only",
+  "local_sha256": {
+    "PROOF.md": "1d8ca797f261bd7ded836236b0ad955960b125ed88f312a520c8d7c2bbd45f47",
+    "audit.py": "28f18e58fc75bd304539d5476d12dae2e2e3e0fce187113105f988e4812963e8",
+    "independent.py": "2e36392260f2f17936827cbe124881c1b79a20c05dcc211750c8c746fe7ee358",
+    "verification.json": "3510d2643bfa9defb7899a7c8e0a044706c14a749f3f6df669c8e5677a608704",
+    "independent.json": "1b768bfec5c4b12e007f8b3d3171eba4303e330992dded605a60321ee59e839f",
+    "controls.json": "ef40e35987c00f418435dbfab711eef212b8f86b3175ea0af360de5cc1cb2a3d",
+    "MonicBoundaryChargeArithmetic.lean": "c772fbc46b0cc2bf3af334df0c5c94a07fdccf81d252e1e9f0250f669dd65e9a",
+    "lean.log": "e136e644941715604f5b2a7256628b7409ee21c14ff694559d5e781ae15ae4bb"
+  },
+  "remote_proof": "complete compact version, not byte-identical to local detailed proof",
+  "prior_polynomial_cut_ci": "47944047909 cancelled"
+}

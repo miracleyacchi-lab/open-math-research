@@ -1,0 +1,44 @@
+# Monic-polynomial boundary charge dispersion — 2026-12-08 JST
+
+M paper proof, C exact finite regressions, P uncompiled Lean scalar helper, O H2 open. Literal H2 target blob b9ea54b770ec502f2dc5884bfa3e4178546b9985 reread; both parities and every filter retained. Extends full plus-source marked charge concentration to fixed monic cut polynomials, not a new proof of the former theorem. Prior polynomial-cut proof cae8b3eb459eaa396fd2ee104d0f32564ba11a88 and antichain-scale-rank proof 629a64b3484c7927d6033a92bd25e685d1e14480 read; targeted historical review, not archive-wide reproof.
+
+## Statements
+
+Let beta,gamma be 2,5 in either order, P fixed monic integer polynomial of degree d>=1, g>=1 with P(beta^g)!=0. Any complete ordinary prime tree has exact rows p_v+1=beta^h_v gamma^w_v prod_child p_c, h_v,w_v>=0 integers with h_v+w_v>=1. Root p|P(beta^g), c_v=h_v+w_v log_beta gamma. Fix K>=1, delta>0 and <=K marked vertices M. Local condition LC: w_root>=1 OR an immediate child has no mark anywhere in its descendant subtree. Automatic for beta5, and for beta2 if root positively cross-charged or has more than K children.
+
+**A (ineffective):** for some epsilon>0 and all sufficiently large g, p>=beta^(delta*g) and LC imply sum_unmarked c_v>=epsilon*g. Same conclusion for arbitrary disjoint unions with root product>=beta^(delta*g), all roots dividing P(beta^g), LC on every constituent, global <=K marks.
+
+**B (effective):** N=||P||_1, D=d+ceil(log_beta(2N)), Q=max(2,ceil(4dK/delta)), M0=Q^K, C=K(D+1)(D+2d), R=sum_unmarked h+3 sum_all w. Under the same single-tree hypotheses, for all g,
+  3 delta g/4 <= 2d M0 R+C M0^2.
+If g>=4 C M0^2/delta then R>=delta*g/(4d M0). For the forest version either R>delta*g/2 or apply B to a marked tree with delta/(2K). No upper bound assumed on unmarked count, tree depth/branching or transfers.
+
+## Polynomial and local obstruction
+
+Child labels strictly decrease, so all row exponents O(g) since p<=N beta^(dg). Replace marked multipliers by independent variables and recurse f_v=m_v prod_child f_c-1. Root polynomial F(Y_1,...,Y_k) multiaffine, ||F||_1<=2^k prod_unmarked(m_v+1) by induction with majorants>=1. p<prod_all m_v by induction.
+
+Choose local prime ell=gamma when w_root>0; else ell is the ordinary label of a mark-free immediate child. After substituting all variables except X at their actual values, suppose each marked multiplier is a_i X^j_i, j_i>=0, a_i supported on beta,gamma and v_gamma(a_i)=w_i>=0. Coefficients integral at ell (ell!=beta). At any ell-integral algebraic X all recursive labels integral at a place over ell; root multiplier vanishes mod ell in first case, or constant mark-free child vanishes in second. Root label is -1 mod ell. Every root of P(beta^r X^q), 0<=r, q>=1, is ell-integral since leading beta^(rd) is an ell-unit. Thus no common root. Clearing beta-denominators or evaluating other Laurent variables at their nonzero actual S-unit values does not invalidate this certificate. The varying ordinary ell is ONLY for algebraic coprimality, not an added moving place in Subspace Theorem.
+
+## A: simultaneous marked charge, arbitrary unmarked complexity
+
+Suppose false, choose g_j->infty, log_beta p_j>=delta*g_j and residual o(g_j). Fix k<=K by thinning, k=0 impossible by p<prod m. Marked h_i/g,w_i/g bounded, thin to limits A_i,B_i. Coefficients of F have logs o(g), including number of unmarked rows since log_beta(m+1)<=2log_beta m for m>=2. Choose rational basis 1,theta_1,...,theta_u for span(1,A_i). Write A_i=a_i+sum b_ij theta_j. Shift theta_j by rational r_j close enough to original theta_j that adjusted a_i>0 for A_i>0; all coordinates zero if A_i=0. Independence retained. Separately choose basis eta_1,...,eta_v for span(B_i), empty if all zero. Clear denominators with fixed q; thin g=q l+r, r fixed. Use coordinates X=beta^l, Y_j=beta^floor(l theta_j), Z_j=gamma^floor(l eta_j). There are fixed integral slopes j_i>=0,b'_ij,c'_ij and integer errors u_i,v_i=o(g) with
+ h_i=j_i l+sum b'_ij floor(l theta_j)+u_i,
+ w_i=sum c'_ij floor(l eta_j)+v_i.
+Substitute beta^u_i gamma^v_i X^j_i prod Y^b' prod Z^c' in F. Laurent G has fixed finite possible support, rational coefficient heights o(g). Clear fixed monomial denominators in Y,Z (no X needed), get G+ whose value is p times S-unit, S={2,5,infty}. Remove monomial factor of P at zero to P*: if constant, no ordinary prime can divide its value. Fixed A(X)=P*(beta^r X^q) has nonzero constant. A and G+ coprime: a common irreducible factor of A is univariate in X, giving a root alpha!=0 where G vanishes identically in Y,Z. Specialize others to actual values, all gamma exponents exactly w_i; local certificate above contradicts f_root(alpha)=0. If G+ constant, its height o(g) contradicts p-divisibility outside S. Otherwise thin to fixed positive degree. Absolute coefficient heights o(g), not merely projective, by F norm, fixed support and scalar errors.
+
+Grieve-Wang, Trans AMS373(2020)8095-8126 DOI10.1090/tran/8220, arXiv1902.09109v2 Theorem1.2 printed p2 (primary text and screenshot checked): the two polynomials have fixed degrees, coprime, A nonzero constant, slow coefficient growth, S-unit coordinates max height Theta(g). Evaluated log gcd >=log p>=delta*g*log beta by ordinary p-place; choose epsilon small enough to exclude alternative (i) on this bad sequence. Alternative (ii) gives after thinning a fixed nonzero integral character of the coordinates of height o(g): proper algebraic subgroup is contained in kernel of such a character, and translating point has small height. But its beta-exponent/l is asymptotic to an integral combination of 1,theta_j, and gamma-exponent/l to one of eta_j. Independence within each group implies some nonzero limiting coefficient, and distinct prime valuations give height Omega(g). Contradiction. No fixed rank claimed for the number of all vertices; only K marked variables. For forest, unmarked trees contribute log root mass at most residual o(g), at most K marked trees, one has root log>=delta*g/(2K). This proves uniform epsilon and threshold by sequential contradiction.
+
+## B: elementary effective resultant
+
+k=0 immediate from p<prod m. Otherwise Dirichlet: Q^k+1 fractional-part vectors of n h_i/g in Q^k half-open boxes give 1<=q<=Q^k, integers j_i>=0 with |q h_i/g-j_i|<1/Q. g=qH+r, 0<=r<q; h_i/g<=D, hence |delta_i|=|h_i-j_iH|<=Dq+g/(qQ), j_i<=q(D+1). Substitute Y_i=beta^delta_i gamma^w_i Z^j_i, multiply F by beta^E with E=sum max(0,-delta_i), giving nonzero integer G(Z), G(beta^H)=beta^E p. Multiaffinity and the norm bound give
+ deg G<=kq(D+1),
+ log_beta||G||_1<=L=k+2R+kDq+kg/(qQ).
+A(Z)=P(beta^r Z^q), deg A=dq, log_beta||A||_1<=D+dq. Leading coefficient ell-unit; local obstruction makes Res(A,G)!=0. Both evaluate to 0 mod p at Z=beta^H, so p|Res(A,G). Hadamard on Sylvester rows (constant G case Res=G^(dq)) yields
+ log_beta p<=dq L+kq(D+1)(D+dq)
+ <=2dqR+dk g/Q+k(D+1)(D+2d)q^2.
+Use q<=M0, dk/Q<=delta/4, k<=K, derive B. All constants explicit, no external analytic input here. Forest reduction uses log root <= charge, at most K marked trees and total unmarked-root mass <=R.
+
+## Actual cut and limitations
+
+Inherited polynomial-cut theorem: five-source fixed-polynomial deficient cut has L=P(5^g) exactly, P monic proper leading truncation of Q. Downward A top product T, U nonempty, L=2^c S(U)T. Every top prime divides P(5^g), complete descendants lie in A, v2(p+1)>=1. If P=x^j P0 with P0(0)!=0, degree P0=b>0, log_5 T=b g+o(g) by inherited cross-valuation o(g) (Yu logarithmic bound suffices). P=x^d impossible since S(U) even. Thus lower A has residual charge Omega(g) outside ANY fixed K marks, even if marked cross-charge is large. B gives effective bound on unmarked own-charge in the sublinear total-cross regime given explicit log T/g lower bound. Binary cuts: for macroscopic union satisfying LC likewise; concentrated macroscopic pure-top subtree must have <=K children and each child subtree contains a mark. Pure unary top all-child-marked remains. No forced deficient cut, no uniform moving-degree claim, no contradiction for diffuse low charge; fixed-e and both bounded/unbounded X general escape unresolved. No absolute a/e/X cap or completion increment. Theorem A applies to arbitrary monic P, not just Q=x+1 previously covered.
+
+Local detailed manuscript, Python/SymPy and independent stdlib Bareiss scripts, logs and SHA256 packaged separately. Finite controls are arithmetic regressions, not proof of Grieve-Wang or H2. New Lean module checks only local residue-row nonzero and scalar rearrangement; local Lean/Lake absent. Official checker and submission not performed. Public original #1052 indexed OPEN: https://www.erdosproblems.com/1052 . Classical Subbarao-Warren 1966 DOI10.4153/CMB-1966-018-4 and Graham squarefree odd part indexed, no exhaustive new literature audit. No old repo, role or lease changes.
