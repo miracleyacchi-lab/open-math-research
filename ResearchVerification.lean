@@ -262,3 +262,4 @@ import ResearchVerification.Erdos1052.SiblingRecoveryArithmetic
 import ResearchVerification.Friedland.SparseRootNorm
 import ResearchVerification.Friedland.CollisionDifference
 import ResearchVerification.Erdos1052.TwoSourceGapArithmetic
+import ResearchVerification.Friedland.FullRelationJetBudget
