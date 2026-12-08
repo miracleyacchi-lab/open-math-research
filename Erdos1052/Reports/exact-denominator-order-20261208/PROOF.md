@@ -105,7 +105,7 @@ In the high-dyadic setting, an actual reduced denominator has the form
 
 B=3*5^b*J_B,
 
-where b>=0 and J_B is squarefree with prime factors >5, all congruent to 1 modulo 3. They are distinct actual side labels, disjoint from the selected path. Reduction may remove previously encountered factors; no such factor is introduced twice. In particular v_3(B)=1.
+where b>=0 and J_B is squarefree with prime factors >5, all congruent to 1 modulo 3. They are distinct actual side labels, disjoint from the selected path, and no such label is introduced twice. **Correction (2026-12-08):** in this positive recurrence an already retained denominator factor cannot cancel; only a newly introduced factor can cancel immediately. Indeed C=(A+B)/2^h is coprime to B, so B_next=B D/gcd(C,D) is a multiple of B. The earlier sentence allowing previously retained factors to disappear was inaccurate. The upper bounds below remain valid. See [the continuation proof](../denominator-persistence-return-20261208/PROOF.md) for the stronger invariant and its scope. In particular v_3(B)=1.
 
 Suppose S(B) is empty. Then:
 
@@ -221,4 +221,3 @@ Unresolved: arbitrary growing side products, exact prime realization/completion 
 - Earlier primary audits of DeBoer (1993), Hargrave, Wall, Hagis and Goto remain in ../source-path-dyadic-valuation-20261206/DEBOER_1993.md, ../source-path-dyadic-valuation-20261206/LITERATURE_AUDIT.md, ../source-completion-review-20261207/LITERATURE.md and ../boolean-cut-cancellation-20261206/LITERATURE_AUDIT.md. DeBoer/Zenodo originals were not newly reacquired successfully in this turn, and this report does not claim they were.
 - [Merged reduction PR #169273](https://github.com/lefttosolve2/open-math-agents/pull/169273).
 - [Erdős Problems #1052](https://www.erdosproblems.com/1052) and [Formal Conjectures source](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1052.lean): the global finiteness statement remains listed as open. The solved annotation for evenness is a different theorem.
-
