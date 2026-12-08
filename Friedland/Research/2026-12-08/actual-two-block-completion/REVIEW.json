@@ -1,0 +1,170 @@
+{
+  "date_jst": "2026-12-08",
+  "source_baseline": "06c6933eb23af81409b1bf69debb222d0c317262",
+  "integration_head": "3f525f1112b09c2fe420fdcbd9555ba3b18992f8",
+  "full_conjecture_proved": false,
+  "geometric_lean_verified": false,
+  "official_submission_changed": false,
+  "mathematical_review": [
+    {
+      "source": "local-construction/PROOF.md",
+      "reviewers": [
+        "root",
+        "independent literature agent"
+      ],
+      "scope": "entire actual-cell proof, point counts, shared minors, both complement orientations and cycle"
+    },
+    {
+      "source": "pencil/PROOF.md",
+      "reviewers": [
+        "root",
+        "independent literature agent"
+      ],
+      "scope": "all-parity half-arm theorem, n=2 exception, polynomial-open transfer, successive ranks, actual image, alternative complement"
+    },
+    {
+      "source": "review/SUPPORT_CAPACITY.md",
+      "reviewers": [
+        "root",
+        "independent literature agent"
+      ],
+      "scope": "full-map C and B capacity, extension to every fixed-support tuple, exact sister-family arithmetic"
+    },
+    {
+      "source": "local-construction/TRIPLE_SUPPORT_ATTEMPT.md",
+      "reviewers": [
+        "root",
+        "general_proof agent"
+      ],
+      "scope": "proved ordinary-cell reduction and exact square core; universal core nonvanishing remains unproved"
+    }
+  ],
+  "executed_checks": {
+    "half_arm_systems": 448,
+    "half_arm_mismatches": 0,
+    "full_promotion_mismatches": 0,
+    "baseline_specializations": 6,
+    "baseline_diagnosis": "Same unchanged integer tuple has equal projective first factors (69,69) and (55,55); initial FAIL and all six coranks retained.",
+    "primary_cell_checks": 4,
+    "primary_cycle_checks": 4,
+    "root_independent_full_matrix_checks": 12,
+    "root_actual_core_checks": 4,
+    "rank_dependent_retries": 0,
+    "same_integer_points_at_two_primes": true,
+    "finite_checks_are_not_uniform_proofs": true
+  },
+  "scope_limits": [
+    "Direct dependencies and named primary literature were checked; no all-history independent reproof or exhaustive bibliography is asserted.",
+    "The sharp two-block family was already solved by another split axis; no additional generic-rank family is claimed from it.",
+    "The a6 and a8 core certificates do not prove all even a."
+  ],
+  "dependencies": [
+    {
+      "path": "Friedland/Research/2026-12-07/exact-pair-rectangular/PROOF.md",
+      "sha256": "06c4c215dd84fb3e45826939bdda96c952485e0eecac36dfc19f426d7fdd5962",
+      "git_blob": "544e0497e9b211267da0cc9e2e4015ab167dacd8"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/shared-factor-completion/allocation/PROOF.md",
+      "sha256": "a6fb1466ad9f5ebb3ebe0ec245d420556178d84985127d910af53d08175c668f",
+      "git_blob": "b31bca439d2d581104dba3a1bc29169a35f2b7bc"
+    },
+    {
+      "path": "Friedland/Research/2026-12-03/euclidean-pole-two-arm/PROOF.md",
+      "sha256": "acdfe3e071060b7d7a599b9f582a070e1f4c9c99f1457945cad516d2e7e11f30",
+      "git_blob": "e249b4d6b61bbc4c41a98f6369772bf65d2f34ca"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/full-proof-audit-and-two-arm-reconciliation/independent_check.py",
+      "sha256": "6a5f0c90e52c05a16c0af100698ca3b76b7ce06dd91958bea504de969820f3c5",
+      "git_blob": "eec7a58a850a7607b91993259f45065a22dc2763"
+    }
+  ],
+  "files": [
+    {
+      "path": "CORE_CHECK.json",
+      "bytes": 1884,
+      "sha256": "8368c0d4b52f162aaf2576f6b7df34a6cff498c5555f5ef1ee1d826899bb6c9d"
+    },
+    {
+      "path": "HALF_ARM_CHECK.json",
+      "bytes": 17917,
+      "sha256": "3b6c96e30c79c20063075b219542c2b8f10a01f547d54161224faa88980cde32"
+    },
+    {
+      "path": "INDEPENDENT_CHECK.json",
+      "bytes": 4601,
+      "sha256": "5d77fa01018a30c23f04c9373ebf7a3f9468e4c4b8405f4734b0632c90219222"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14949,
+      "sha256": "27a5a9ed2e82ed26f2fac91bd977e18cce1b4c90d04197981fd9435dd7750ed9"
+    },
+    {
+      "path": "core_check.py",
+      "bytes": 3413,
+      "sha256": "0f59e204dac240f7ef9e2e2f851dea53e7118ad9478fe70277904c8ed92a43be"
+    },
+    {
+      "path": "half_arm_check.py",
+      "bytes": 6056,
+      "sha256": "762e90775d8e331832268eef49b69afb8f678abc4aa6385f2d049416d83afa54"
+    },
+    {
+      "path": "independent_check.py",
+      "bytes": 4202,
+      "sha256": "8dfc774d894b8798dfc802e5b3e5d5ba206d778943382600d94198b72d8c3b65"
+    },
+    {
+      "path": "local-construction/PROOF.md",
+      "bytes": 15354,
+      "sha256": "ccd9c78f4367669f2642d3720ccceb6533cbb4d37a19e3ee5b139ae51502a1b2"
+    },
+    {
+      "path": "local-construction/TRIPLE_SUPPORT_ATTEMPT.md",
+      "bytes": 8419,
+      "sha256": "1cc36af60c5f5a1a2c11cc575f540eaa3dc98526c82dc7df6a685af89f91d4a4"
+    },
+    {
+      "path": "local-construction/VERIFICATION.json",
+      "bytes": 4148,
+      "sha256": "f3a26e98b7b552feee028c4def3b2828ecead79ee4c429b283905795431efd53"
+    },
+    {
+      "path": "local-construction/verify.py",
+      "bytes": 9484,
+      "sha256": "6ce7529932113f51824e2cecffe215ee11a6d477e94acf3bd3c511207d08bd71"
+    },
+    {
+      "path": "pencil/PROOF.md",
+      "bytes": 15738,
+      "sha256": "6df28d0d217fa3a4dbc0941584c0342336b7e44eae3c3ff03bcba645edb2bc50"
+    },
+    {
+      "path": "review/CYCLE_AUDIT_AND_EXTENSION_OBSTRUCTION.md",
+      "bytes": 8964,
+      "sha256": "e8fca5157aea5aa9a50e98dfcce8baafd77a9920fd0799af551cf1f22e9cc787"
+    },
+    {
+      "path": "review/HALF_ARM_INDEPENDENT_AUDIT.md",
+      "bytes": 6329,
+      "sha256": "771788767a2ca6ffe845cf2d6c399cfa5ca1c5ebf0f348a46aba13a946daa552"
+    },
+    {
+      "path": "review/LOCAL_CONSTRUCTION_INDEPENDENT_AUDIT.md",
+      "bytes": 7676,
+      "sha256": "9e1d3b9a8da24f55ccc7dd5d985c83002216affc6fba1517cf2ae91b865d85d9"
+    },
+    {
+      "path": "review/SUPPORT_CAPACITY.md",
+      "bytes": 9062,
+      "sha256": "69dd120ce0a94dc1e211753ab3f056e80fe84a588d14ab0413b0708e57982e98"
+    },
+    {
+      "path": "review/TRIPLE_CORE_AUDIT.md",
+      "bytes": 7696,
+      "sha256": "7a7bbb86dc5690a27ec773822bd34b5e88695a49f76bfc9f63a27d2a01419a19"
+    }
+  ]
+}
