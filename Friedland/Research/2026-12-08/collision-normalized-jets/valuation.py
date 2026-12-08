@@ -6,7 +6,7 @@ def det(M,p):
     for j in range(len(A)):
         ix=np.flatnonzero(A[j:,j]);
         if not len(ix):return 0
-        k=j+int(ix[0])
+        k=j+int(ix[0]);
         if k!=j:A[[j,k]]=A[[k,j]];v=-v
         u=int(A[j,j]);v=v*u%p;A[j,j:]=A[j,j:]*pow(u,-1,p)%p
         A[j+1:,j:]=(A[j+1:,j:]-A[j+1:,j,None]*A[j,None,j:])%p
