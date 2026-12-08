@@ -1,6 +1,6 @@
 # 旧研究保存領域の移管（2026-12-08）
 
-旧 `miracleyacchi-lab/open-math-agents` から、保存用途の147ブランチの研究履歴を、新 `miracleyacchi-lab/open-math-research` の [Release](https://github.com/miracleyacchi-lab/open-math-research/releases/tag/legacy-research-archive-20261208) に移管する記録です。**独立した復元検証とアップロード後の全バイト読み戻し照合が完了しています。** 旧参照・artifact の削除結果は、実行後に追加する `CLEANUP_RECEIPT.json` を参照してください。
+旧 `miracleyacchi-lab/open-math-agents` から、保存用途の147ブランチの研究履歴を、新 `miracleyacchi-lab/open-math-research` の [Release](https://github.com/miracleyacchi-lab/open-math-research/releases/tag/legacy-research-archive-20261208) に移管する記録です。**147本すべての移管と旧ブランチ参照の削除が完了しました。** 旧forkは221本から74本になり、必要な74本は元のSHAを維持しています。独立した復元検証とアップロード後の全バイト読み戻し照合も完了しています。[最終報告](REPORT.md)と[削除・保持の最終記録](CLEANUP_RECEIPT.json)を参照してください。旧Actions成果物4件も移管後に削除し、一覧上の保存容量は8,940,201 bytesから14,061 bytesになりました。Git本体の物理容量削減量は未確認です。
 
 ## 保存範囲と形式
 
@@ -14,15 +14,15 @@
 | 共通基準点 | 13 |
 | 保存する元 Actions ZIP | 4件 / 8,926,140 bytes |
 
-現在の提出・未完了PR・検証基盤・提出準備に必要な74ブランチは保持対象です。147本は、研究保存120本、過去の数理診断22本、過去の構成研究1本、旧未提出証明案2本、役目を終えた提出用ブランチ2本で構成されます。詳細な事前分類は Release の `ROLE_CANDIDATE_SELECTION.json` にあります。
+現在の提出・未完了PR・検証基盤・提出準備に必要な74ブランチは、元のSHAのまま保持しました。147本は、研究保存120本、過去の数理診断22本、過去の構成研究1本、旧未提出証明案2本、役目を終えた提出用ブランチ2本で構成されます。詳細な事前分類は Release の `ROLE_CANDIDATE_SELECTION.json` にあります。
 
-本アーカイブは、13の明示した基準点から各対象 tip までの**すべての親経路**をたどり、途中で変更・削除された版も保存しています。基準点の snapshot と、それ以前の共通上流履歴はアーカイブ外です。[PREREQUISITES.json](PREREQUISITES.json) の正確な13コミットが復元に必要です。8件は保持する旧ブランチの当時の tip、残る5件には旧側に専用の軽量タグを確保します。これは共通の上流資料を新 `main` に重複して入れないための境界です。
+本アーカイブは、13の明示した基準点から各対象 tip までの**すべての親経路**をたどり、途中で変更・削除された版も保存しています。基準点の snapshot と、それ以前の共通上流履歴はアーカイブ外です。[PREREQUISITES.json](PREREQUISITES.json) の正確な13コミットが復元に必要です。8件は保持する旧ブランチの当時の tip、残る5件には旧側に専用の軽量タグを確保し、最終照合で正確なSHAを確認しました。これは共通の上流資料を新 `main` に重複して入れないための境界です。
 
-既に新リポジトリに移されていた Lean 原本などは再利用します。研究 bundle と元ZIPは Release 添付で保存し、通常の Git clone に追加しません。新 `main` には対応表、照合記録、復元コードだけを加えます。
+既に新リポジトリに移されていた Lean 原本などは再利用します。研究 bundle と元ZIPは Release 添付で保存し、通常の Git clone の取得対象に追加していません。新 `main` には対応表、照合記録、復元コードを加えました。
 
 ## 旧リンクから原本を探す
 
-[SOURCE_REDIRECTS.json](SOURCE_REDIRECTS.json) の `branches` で元のブランチ名を検索すると、正確な tip SHA と分類が分かります。保存済みの原本・報告書内の古いURLを一括改変せず、この対応表を現在の README・研究手順・台帳から案内します。復元後は、その SHA と元のパスで原本を取得できます。
+[SOURCE_REDIRECTS.json](SOURCE_REDIRECTS.json) の `branches` で元のブランチ名を検索すると、正確な tip SHA と分類が分かります。保存済みの原本・報告書内の古いURLを一括改変せず、この対応表を現在の README・研究手順・台帳から案内しています。復元後は、その SHA と元のパスで原本を取得できます。
 
 ```sh
 git --git-dir=restored-legacy/restore.git show '<exact-commit>:<original-path>'
@@ -64,4 +64,6 @@ python3 archive_history.py verify --manifest manifest.json --base legacy-prerequ
 
 74保持 tip と2生成元の103 workflow blobs、および直接呼び出される350 script blobsを調べ、別 run から対象4件を必要とする処理は見つかりませんでした。元 workflow は同一 run で生成した quarter artifact を同一 run の integrate job が使う構成です。旧 artifact 削除後に過去の integrate job だけを再実行すると、元の直接取得はできません。元 compiled bytes は Release のZIPから復元できます。workflow全体の実行では quarter の生成も行われますが、この保存検査は再コンパイル成功を保証しません。
 
-小さい20 artifacts（14,061 bytes）、うち12件の verdict、run logs、PRは保持対象です。旧 Actions の保存容量減少と Git repository の物理容量減少は別です。ブランチ削除後も GitHub が object を保持する場合があるため、Git の削減 bytes は別途確認できた場合だけ報告します。
+小さい20 artifacts（14,061 bytes）、うち12件の verdict は一覧のメタデータに変化がないことを確認しました。run logsとPRも保持しています。旧 Actions の保存容量減少と Git repository の物理容量減少は別です。ブランチ削除後も GitHub が object を保持する場合があるため、Git の削減 bytes は別途確認できた場合だけ報告します。
+
+Release添付のメタデータは保存・検証時点の原記録です。削除待ちを示す記述は、このディレクトリの最終報告・対応表・受領記録で補っています。

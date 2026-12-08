@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "archive_verified_ref_removal_pending",
+  "status": "archive_verified_source_refs_removed",
   "source_repository": "miracleyacchi-lab/open-math-agents",
   "research_repository": "miracleyacchi-lab/open-math-research",
   "research_main_observed": "06c6933eb23af81409b1bf69debb222d0c317262",
@@ -15,7 +15,7 @@
     "independent_restore_verified": true,
     "published_asset_readback_verified": true
   },
-  "ref_removal_status": "See CLEANUP_RECEIPT.json when published; no deletion is certified by this pre-removal map.",
+  "ref_removal_status": "Complete: all 147 selected source branch refs absent in the final complete remote heads/tags snapshot; all 74 retained heads and 13 prerequisites exact. See CLEANUP_RECEIPT.json.",
   "use": "Look up the original branch name, restore the documented archive and prerequisites, and read the original path at the exact recorded tip. For historical commit citations, use that original commit within the restored history.",
   "selected_refs": 147,
   "role_counts": {
@@ -624,5 +624,11 @@
       "tip": "7e22a7b2b50b5b17d0a09d2b6d42cc9a35719ed7",
       "role": "historical_math_diagnostic"
     }
-  }
+  },
+  "final_ref_observed_at_utc": "2026-12-08T15:20:03.373677+00:00",
+  "deleted_refs": 147,
+  "remaining_selected_refs": 0,
+  "final_legacy_branch_count": 74,
+  "cleanup_receipt": "CLEANUP_RECEIPT.json",
+  "cleanup_report": "REPORT.md"
 }
