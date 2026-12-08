@@ -1,0 +1,226 @@
+{
+  "date_jst": "2026-12-09",
+  "baseline_published_commit": "65d8e206cc64f5fa809d0f060287e6bd86c5b738",
+  "initial_integration_commit": "04f9a82df723f033dd932bb7009a6b50fa2d8de5",
+  "integrated_parent_commit": "d2ccaf811c4a83975ca63984e222cbea096440ea",
+  "preappend_ledger_sha256": "f932a99379bcf5fb8d8174987fd6be8a437b79d035bb7072bd82bfd949856762",
+  "preappend_ledger_bytes": 1417574,
+  "ledger_append_bytes": 6558,
+  "ledger_append_sha256": "fe5eea193e69f9f5d53e7657f52c9cbeff61172f03cefceead713652873a7675",
+  "scope": {
+    "full_conjecture_proved": false,
+    "canonical_even_residual_one_t_ge_5_any_positive_mixed_count_completed": true,
+    "canonical_even_k1_d1_a_ge_5_completed_with_concurrent_dependency": true,
+    "actual_one_own_chain_kernel_span_proved": true,
+    "actual_all_own_kernel_span_proved": true,
+    "scalar_mixed_gradient_exact_rank_proved": true,
+    "arbitrary_k_residual_line_symmetry_rank_formula_proved": true,
+    "moving_face_exact_relation_rank_without_old_fullness_proved": true,
+    "higher_residual_exterior_span_upper_bounds_proved": true,
+    "all_three_own_label_cases_completed": false,
+    "all_higher_residual_cases_completed": false,
+    "all_odd_axis_triple_cases_completed": false,
+    "all_format_actual_mixed_map_injectivity_proved": false,
+    "uniform_onto_moving_face_relation_map_proved": false,
+    "geometric_lean_verification": false,
+    "official_submission_changed": false,
+    "exhaustive_literature_or_archive_reproof": false,
+    "literature_novelty_claim": false
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "verification": {
+    "primes": [
+      1009,
+      1013
+    ],
+    "same_integer_factors_across_primes": true,
+    "rank_dependent_retries": 0,
+    "exchange_constructed_partial_matrices": 24,
+    "exchange_literal_full_jacobians": 12,
+    "gradient_fixed_and_chain_systems": 10,
+    "gradient_all_own_controls": 2,
+    "face_new_exact_rank_computations": 52,
+    "face_retained_full_records_reused_not_rerun": 18,
+    "concurrent_q1_k1_published_code_replay_checks": 22,
+    "concurrent_q1_k1_stdout_sha256": "b6a51161bfcde2d9d8bf8a0a8147219fed5f858a6c792ffa94979d75698b31bb",
+    "concurrent_q1_k1_stdout_matches_reported_hash": true,
+    "symbolic_main_proof_and_assembly_reviewed_independently": true,
+    "finite_checks_not_used_for_unbounded_extrapolation": true
+  },
+  "source_identity_notes": [
+    {
+      "path": "Friedland/Research/2026-12-09/k1-q1-completion/verify.py",
+      "published_bytes_sha256": "34746fd71a6f5ed80cdec804a351ee90c8d4c62d41b676a5524814f0d908db1f",
+      "prior_proof_reported_local_code_sha256": "2453d18e5f5bb64ea1b94de2488b461e61fccba72616477f3248b00b78c9c508",
+      "interpretation": "Different source identities. Exact published code was read and replayed successfully; its stdout hash matches the prior reported output. Historical file unchanged."
+    }
+  ],
+  "replay_commands": [
+    "python3 Friedland/Research/2026-12-09/actual-coupled-rank-continuation/exchange/verify.py",
+    "python3 Friedland/Research/2026-12-09/actual-coupled-rank-continuation/gradient/verify.py",
+    "python3 Friedland/Research/2026-12-09/actual-coupled-rank-continuation/face/verify.py",
+    "python3 Friedland/Research/2026-12-09/k1-q1-completion/verify.py"
+  ],
+  "file_hashes": [
+    {
+      "path": "README.md",
+      "bytes": 20106,
+      "sha256": "992d4b31443dda3431f56160ca9894de8d465fcf1ba36583dcdbb8bba46f26b7"
+    },
+    {
+      "path": "exchange/PROOF.md",
+      "bytes": 9440,
+      "sha256": "3107ae2042c71b4f3687664a0f0a755b6274d4117baea81247888323598d7db4"
+    },
+    {
+      "path": "exchange/VERIFICATION.json",
+      "bytes": 13763,
+      "sha256": "7b198926554b07460405ff128a0a39593cf20f764b4c6d5a113a2e7239828b30"
+    },
+    {
+      "path": "exchange/verify.py",
+      "bytes": 9381,
+      "sha256": "6a399924d3071fc7da837b9c8c497be03b0b94879024bdf43d4a99194a46fd2e"
+    },
+    {
+      "path": "face/PROOF.md",
+      "bytes": 14603,
+      "sha256": "3538db572e638a1aef170883fd0f1a4fd2397bb39791120f0245fb15faa29898"
+    },
+    {
+      "path": "face/VERIFICATION.json",
+      "bytes": 11367,
+      "sha256": "048039822544287b1a9a135031328f2b799740425f4fc41487e379cab6c239b7"
+    },
+    {
+      "path": "face/verify.py",
+      "bytes": 7002,
+      "sha256": "fcc35b1fc55dead7ff80d6a87f047d7247f1cf9ab41de134138c21e4fcd9ffd6"
+    },
+    {
+      "path": "gradient/PROOF.md",
+      "bytes": 19674,
+      "sha256": "75dbf8385ce47753fec375d877abb840635608ff63fc722ef9f69e19f4180854"
+    },
+    {
+      "path": "gradient/VERIFICATION.json",
+      "bytes": 6392,
+      "sha256": "3d72d8054904ff4b326116834be4adb2cfa106545b8f62ecbc9868c6945e36b0"
+    },
+    {
+      "path": "gradient/verify.py",
+      "bytes": 12076,
+      "sha256": "d295c6e960583143328b098e83c11bc7b05b894041b3a37e5e17870c3d93ffba"
+    },
+    {
+      "path": "review/ACTUAL_GRADIENT_MAP_AND_SOURCE_SCOPE.md",
+      "bytes": 17709,
+      "sha256": "c650767d97d99389206716e7d2ddc3b022e973393d37947d330700dcf7042ba1"
+    },
+    {
+      "path": "review/EXCHANGE_INDEPENDENT_AUDIT.md",
+      "bytes": 6601,
+      "sha256": "47afdf4fa3e989297efee341b4490225063cf7f8827fdd9b35008e507fc3880f"
+    },
+    {
+      "path": "review/FACE_INDEPENDENT_AUDIT.md",
+      "bytes": 6833,
+      "sha256": "9070e42d3dbfe5c41105bec29faa8a676d54e0d272930d0f21f6c2e701eb76c6"
+    },
+    {
+      "path": "review/GRADIENT_INDEPENDENT_AUDIT.md",
+      "bytes": 9047,
+      "sha256": "c34c2c85a8cc72235f87d569fcf227b39d90f0a97a570f7f29cf3161c58ec78b"
+    },
+    {
+      "path": "review/HIGHER_RESIDUAL_EXTERIOR_LIMIT.md",
+      "bytes": 5904,
+      "sha256": "1a5c11c5d02dc3fe77c0baee4f2028f32571edbc3cf79da19620e469345fad68"
+    },
+    {
+      "path": "review/MOVING_FACE_GRADIENT_CLOSURE_AUDIT.md",
+      "bytes": 5953,
+      "sha256": "9b5ca76d473ba89f2e697c1c5dd48f3231b81005b4a8f5332374c5977c26acea"
+    }
+  ],
+  "source_dependencies": [
+    {
+      "path": "Friedland/Research/2026-12-07/exact-pair-rectangular/PROOF.md",
+      "role": "exact actual local conormal dimensions",
+      "sha256": "06c4c215dd84fb3e45826939bdda96c952485e0eecac36dfc19f426d7fdd5962"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/uniform-core-and-global-closure/global/PROOF.md",
+      "role": "canonical allocation and strict pair range",
+      "sha256": "a8c9350689871c5e208d04a28ea86055b50bdcba363247100ec5b97c6c86e3c5"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/shared-factor-first-order-completion/local/PROOF.md",
+      "role": "actual half-arm and coordinate normal form",
+      "sha256": "a665c79932c45399b114c9f573ed1e6fc36ab867bd9a81d9317d95b13260fba1"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/shared-factor-first-order-completion/local/verify.py",
+      "role": "pinned partial-matrix assembler",
+      "sha256": "32a541093b3ad612024fcdb7507f567b983e6073629faa820ae588ed764d5d7c"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/shared-factor-first-order-completion/global/PROOF.md",
+      "role": "actual independent representatives and prior residual criteria",
+      "sha256": "cebbe2b89acaaacbc79cbbf8805e351b6636df1808157c785884df24f81963c3"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/shared-factor-first-order-completion/face/PROOF.md",
+      "role": "prior moving-face rank identity",
+      "sha256": "68989123ee475ac786f2ae7c81f789f8c7f1db132d01b71264f501f98fd5e4df"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/shared-factor-first-order-completion/face/VERIFICATION.json",
+      "role": "18 retained full-Jacobian records; not rerun",
+      "sha256": "3b1d85efaab29d003716e2b0f939bfe6a6151d5206f84a9d6c94b6163faa6c57"
+    },
+    {
+      "path": "Friedland/Research/2026-12-08/full-proof-audit-and-two-arm-reconciliation/independent_check.py",
+      "role": "pinned literal original Jacobian assembler",
+      "sha256": "6a5f0c90e52c05a16c0af100698ca3b76b7ce06dd91958bea504de969820f3c5"
+    },
+    {
+      "path": "Friedland/Research/2026-12-04/first-order-block-rank/PROOF.md",
+      "role": "source comparison of individual versus joint images",
+      "sha256": "f46229bae75374dbf58b5e07d63c209e92b4d95648820b77b3b46df573ff243a"
+    },
+    {
+      "path": "Friedland/Research/2026-12-06/full-mark-common-pencil/PROOF.md",
+      "role": "source comparison of actual pencil hypotheses",
+      "sha256": "a9811dac937a09709229de8e2bbadac1d7186d4ff8acde7876c23ea97c59b7e9"
+    },
+    {
+      "path": "Friedland/Research/2026-12-09/k1-q1-completion/PROOF.md",
+      "role": "concurrent proved q1 k1 closure combined with main theorem",
+      "sha256": "e19c718bc63bf64239ddb42627692ef399ad46439b18147a3ecd8880efb48676"
+    },
+    {
+      "path": "Friedland/Research/2026-12-09/k1-q1-completion/verify.py",
+      "role": "exact published bytes independently replayed, 22 checks",
+      "sha256": "34746fd71a6f5ed80cdec804a351ee90c8d4c62d41b676a5524814f0d908db1f"
+    },
+    {
+      "path": "Friedland/Research/2026-12-09/dense-three-arm-boundaries/PROOF.md",
+      "role": "concurrent independent-arm result read and preserved; not a coupled-rank substitute",
+      "sha256": "fba1c17f41f6051c4d2ec5818b1c6463a308e7407dbc26dd283c3f4ecff75d0c"
+    }
+  ],
+  "primary_source_urls": [
+    "https://arxiv.org/html/0805.3777v5",
+    "https://arxiv.org/html/math/0607191v3",
+    "https://arxiv.org/html/2511.03389v2",
+    "https://arxiv.org/html/2312.12335v2",
+    "https://arxiv.org/pdf/2406.20057",
+    "https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.70633",
+    "https://arxiv.org/html/2604.24879v3",
+    "https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Arxiv/%C2%AB0805.3777%C2%BB/TensorRank/"
+  ]
+}
