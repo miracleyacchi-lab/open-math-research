@@ -6,6 +6,7 @@
 - Keep Mathlib and Lean toolchain versions aligned with the official checker before formal verification. Do not commit dependency caches, build artifacts, credentials or unrelated source files.
 - Re-read the relevant ledger before editing; use the current file SHA for updates and resolve concurrent changes without overwriting other researchers' work. On HTTP 429, stop repeated attempts and retain local work for later synchronization.
 - Formal submissions must be checked against the official problem statement and checker in the original repository.
+- Publish active Lean source additions and all matching `ResearchVerification.lean` imports in one atomic commit. Run `python3 scripts/lean_preflight.py --sync-imports`, review the diff, and run `python3 scripts/lean_preflight.py --build` when Lean is available. With the GitHub API, use a single tree/commit plus an expected-head branch update, not separate per-file commits. Never suppress `--wfail`, the kernel recheck or the axiom audit to make a run pass. See `VERIFICATION.md` for the diagnosed 2026-12-08 failures and the complete publication procedure.
 
 ## Connectivity check
 

@@ -9,6 +9,8 @@ on:
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
+      - 'scripts/lean_preflight.py'
+      - 'scripts/test_lean_preflight.py'
       - '.github/workflows/lean-check.yml'
   pull_request:
     branches: [main]
@@ -18,6 +20,8 @@ on:
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
+      - 'scripts/lean_preflight.py'
+      - 'scripts/test_lean_preflight.py'
       - '.github/workflows/lean-check.yml'
   workflow_dispatch:
 
@@ -26,7 +30,9 @@ permissions:
 
 concurrency:
   group: lean-${{ github.ref }}
-  cancel-in-progress: true
+  # Let the running main check finish; newer main commits replace only the
+  # pending run. PR updates can still supersede an obsolete PR check.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
@@ -42,22 +48,9 @@ jobs:
       - name: Check pinned versions and active module coverage
         shell: bash
         run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          assert Path("lean-toolchain").read_text().strip() == "leanprover/lean4:v4.33.1"
-          packages = {p["name"]: p for p in json.loads(Path("lake-manifest.json").read_text())["packages"]}
-          assert packages["formal_conjectures"]["rev"] == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
-          assert packages["mathlib"]["rev"] == "0df444a360eaa60ab8c11dca51a86af692955474"
-          active = sorted(Path("ResearchVerification").rglob("*.lean"))
-          assert active, "No active Lean verification modules"
-          imports = {line.strip().split()[1] for line in Path("ResearchVerification.lean").read_text().splitlines()
-                     if line.strip().startswith("import ")}
-          for file in active:
-              module = ".".join(file.with_suffix("").parts)
-              assert module in imports, f"Missing active root import: {module}"
-              print("ACTIVE_MODULE", module)
-          PY
+          python3 -m unittest discover -s scripts -p test_lean_preflight.py
+          python3 scripts/lean_preflight.py --json > "$RUNNER_TEMP/lean-preflight.json"
+          cat "$RUNNER_TEMP/lean-preflight.json"
       - name: Build, recheck kernel environment, and audit axioms
         uses: leanprover/lean-action@v1.7.1
         with:
@@ -76,3 +69,12 @@ jobs:
         run: |
           echo "Verified commit: ${GITHUB_SHA}"
           echo "Only active modules in ResearchVerification are covered."
+          {
+            echo "## Lean verification passed"
+            echo "Commit: \`${GITHUB_SHA}\`"
+            echo 'Build with --wfail, kernel recheck, and three-axiom audit all passed.'
+            echo 'Only the active imported research modules are covered; this is not official acceptance.'
+            echo '```json'
+            cat "$RUNNER_TEMP/lean-preflight.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -259,3 +259,4 @@ import ResearchVerification.Friedland.MultigradedMixedBudget
 import ResearchVerification.Erdos1052.TwoRowPolynomialArithmetic
 import ResearchVerification.Friedland.DualMixedQuotaArithmetic
 import ResearchVerification.Erdos1052.SiblingRecoveryArithmetic
+import ResearchVerification.Friedland.SparseRootNorm

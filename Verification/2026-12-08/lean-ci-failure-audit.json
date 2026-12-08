@@ -1,0 +1,355 @@
+{
+  "scope": "Latest 100 repository workflow runs retrieved on 2026-12-08; all 29 failed jobs inspected",
+  "run_window_utc": {
+    "start": "2026-12-07T00:22:14Z",
+    "end": "2026-12-08T03:23:06Z"
+  },
+  "counts": {
+    "success": 38,
+    "failure": 29,
+    "cancelled": 32,
+    "queued": 1
+  },
+  "failure_counts": {
+    "missing_root_import": 20,
+    "warnings_as_errors": 6,
+    "lean_proof_error": 3,
+    "infrastructure_failure": 0
+  },
+  "latest_success": {
+    "run_id": 47978374416,
+    "sha": "9c45ab6cbb1dc2d82f1226f1c768a4fbe9482f4c",
+    "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47978374416",
+    "audited_declarations": 1723
+  },
+  "failures": [
+    {
+      "run_id": 47965543193,
+      "job_id": 147138406228,
+      "sha": "2ab06ae89aa61a4a7bd7028c30d0991859bc467b",
+      "created_at": "2026-12-08T01:47:43Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47965543193",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-08T01:47:58.0485539Z AssertionError: Missing active root import: ResearchVerification.Friedland.SharedNormalChartArithmetic"
+      ]
+    },
+    {
+      "run_id": 47957916385,
+      "job_id": 147112641332,
+      "sha": "222c0af9a4a9af00549ccf90e673c8d1e21fb917",
+      "created_at": "2026-12-08T00:54:12Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47957916385",
+      "category": "warnings_as_errors",
+      "diagnostics": [
+        "2026-12-08T00:56:47.1818152Z warning: ResearchVerification/Friedland/ProjectivePencilBudget.lean:17:4: `push_neg` has been deprecated. Prefer using `push Not` instead."
+      ]
+    },
+    {
+      "run_id": 47944531547,
+      "job_id": 147066553865,
+      "sha": "6565b8323eb7849b591decca73fc295ff9052dff",
+      "created_at": "2026-12-07T23:27:23Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47944531547",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T23:27:48.0076699Z AssertionError: Missing active root import: ResearchVerification.Friedland.JointColumnRounding"
+      ]
+    },
+    {
+      "run_id": 47916892466,
+      "job_id": 146969126689,
+      "sha": "e6de7f3fd4881a2a22dde752052a926101782f06",
+      "created_at": "2026-12-07T20:55:10Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47916892466",
+      "category": "warnings_as_errors",
+      "diagnostics": [
+        "2026-12-07T20:56:33.6307754Z warning: ResearchVerification/Erdos1052/FiniteRankDefectArithmetic.lean:26:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "2026-12-07T20:56:37.6854662Z warning: ResearchVerification/Erdos1052/CompleteBlockDefectArithmetic.lean:20:17: this tactic is never executed",
+        "2026-12-07T20:56:37.6856071Z warning: ResearchVerification/Erdos1052/CompleteBlockDefectArithmetic.lean:20:17: Unused tactic linter: `ring` does nothing"
+      ]
+    },
+    {
+      "run_id": 47916837362,
+      "job_id": 146968931589,
+      "sha": "926b52894b21c94e8564a2e3c01216a5c4be4727",
+      "created_at": "2026-12-07T20:54:51Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47916837362",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T20:54:58.9200308Z AssertionError: Missing active root import: ResearchVerification.Friedland.BalancedSatelliteArithmetic"
+      ]
+    },
+    {
+      "run_id": 47910587320,
+      "job_id": 146946655010,
+      "sha": "bfbad5a091217c7debc658aee93a3d8a712d6e47",
+      "created_at": "2026-12-07T20:22:16Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47910587320",
+      "category": "warnings_as_errors",
+      "diagnostics": [
+        "2026-12-07T20:23:37.1301994Z warning: ResearchVerification/Erdos1052/FiniteRankDefectArithmetic.lean:26:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "2026-12-07T20:23:41.6541585Z warning: ResearchVerification/Erdos1052/CompleteBlockDefectArithmetic.lean:20:17: this tactic is never executed",
+        "2026-12-07T20:23:41.6542983Z warning: ResearchVerification/Erdos1052/CompleteBlockDefectArithmetic.lean:20:17: Unused tactic linter: `ring` does nothing"
+      ]
+    },
+    {
+      "run_id": 47884999818,
+      "job_id": 146859592964,
+      "sha": "0dce0a0c6bc592b5212a028321bbc380d1637e36",
+      "created_at": "2026-12-07T17:57:52Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47884999818",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T17:58:00.2909781Z AssertionError: Missing active root import: ResearchVerification.Friedland.UniformSatelliteBudget"
+      ]
+    },
+    {
+      "run_id": 47831334260,
+      "job_id": 146670739143,
+      "sha": "e3113ab67854850ecbeb04386b444f1ef7235baa",
+      "created_at": "2026-12-07T13:30:39Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47831334260",
+      "category": "warnings_as_errors",
+      "diagnostics": [
+        "2026-12-07T13:32:04.3784341Z warning: ResearchVerification/Erdos1052/FermatIndexBudgetArithmetic.lean:15:54: this tactic is never executed",
+        "2026-12-07T13:32:04.3785959Z warning: ResearchVerification/Erdos1052/FermatIndexBudgetArithmetic.lean:15:54: Unused tactic linter: `norm_num` does nothing"
+      ]
+    },
+    {
+      "run_id": 47816111298,
+      "job_id": 146618591885,
+      "sha": "a7ed2d561dc93e7798aff33eb326f85acbe5715f",
+      "created_at": "2026-12-07T12:03:16Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47816111298",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T12:03:23.1441365Z AssertionError: Missing active root import: ResearchVerification.Erdos1052.GlobalAnchorVisibilityArithmetic"
+      ]
+    },
+    {
+      "run_id": 47805297486,
+      "job_id": 146581558571,
+      "sha": "d2c882ebe870d47b9df0edd93d562d670b836fa4",
+      "created_at": "2026-12-07T10:57:47Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47805297486",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T10:57:54.7453222Z AssertionError: Missing active root import: ResearchVerification.Friedland.AsymmetricCoreFiniteReduction"
+      ]
+    },
+    {
+      "run_id": 47794959464,
+      "job_id": 146546282765,
+      "sha": "379bdb3bf9a2cee39449d540bf142abf1d12f012",
+      "created_at": "2026-12-07T09:55:51Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47794959464",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T09:55:58.0838380Z AssertionError: Missing active root import: ResearchVerification.Erdos1052.AnchorDivisorRigidityArithmetic"
+      ]
+    },
+    {
+      "run_id": 47794926112,
+      "job_id": 146546200087,
+      "sha": "641ce8ae774348495ee6ad93f4442e160625ab06",
+      "created_at": "2026-12-07T09:55:39Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47794926112",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T09:55:48.5000891Z AssertionError: Missing active root import: ResearchVerification.Erdos1052.AnchorDivisorRigidityArithmetic"
+      ]
+    },
+    {
+      "run_id": 47793241239,
+      "job_id": 146540483199,
+      "sha": "4058f930e7ff284bc1c82a94f15041a28e2e3aee",
+      "created_at": "2026-12-07T09:45:40Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47793241239",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T09:45:46.2874007Z AssertionError: Missing active root import: ResearchVerification.Erdos1052.AnchorDivisorRigidityArithmetic"
+      ]
+    },
+    {
+      "run_id": 47792132115,
+      "job_id": 146536729409,
+      "sha": "88c9451a688e0ed646eea3a5c08bdaf4efe4ec32",
+      "created_at": "2026-12-07T09:39:07Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47792132115",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T09:39:15.2838584Z AssertionError: Missing active root import: ResearchVerification.Erdos1052.AnchorDivisorRigidityArithmetic"
+      ]
+    },
+    {
+      "run_id": 47785590551,
+      "job_id": 146514914206,
+      "sha": "3566c6075152be29faac634e9a05abbcffbf6d54",
+      "created_at": "2026-12-07T09:00:13Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47785590551",
+      "category": "warnings_as_errors",
+      "diagnostics": [
+        "2026-12-07T09:01:34.8736730Z warning: ResearchVerification/Friedland/AsymmetricQuotaArithmetic.lean:17:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "2026-12-07T09:01:34.8738181Z warning: ResearchVerification/Friedland/AsymmetricQuotaArithmetic.lean:19:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ]
+    },
+    {
+      "run_id": 47785563236,
+      "job_id": 146514828909,
+      "sha": "720eea94e7a412ce6205bd648e232aa07f684402",
+      "created_at": "2026-12-07T09:00:03Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47785563236",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T09:00:11.2626757Z AssertionError: Missing active root import: ResearchVerification.Erdos1052.AnchorVisibilityBudgetArithmetic"
+      ]
+    },
+    {
+      "run_id": 47784325283,
+      "job_id": 146510650519,
+      "sha": "a4d37acddbac6112f18400a1f1c095c57acc3c87",
+      "created_at": "2026-12-07T08:51:58Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47784325283",
+      "category": "warnings_as_errors",
+      "diagnostics": [
+        "2026-12-07T08:53:31.5043086Z warning: ResearchVerification/Friedland/AsymmetricQuotaArithmetic.lean:17:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "2026-12-07T08:53:31.5044562Z warning: ResearchVerification/Friedland/AsymmetricQuotaArithmetic.lean:19:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ]
+    },
+    {
+      "run_id": 47784196651,
+      "job_id": 146510351736,
+      "sha": "749a144b3f4f5632f7c89575d68d91a8124fbfc0",
+      "created_at": "2026-12-07T08:51:07Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47784196651",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T08:51:30.8962147Z AssertionError: Missing active root import: ResearchVerification.Friedland.AsymmetricQuotaArithmetic"
+      ]
+    },
+    {
+      "run_id": 47772547616,
+      "job_id": 146472123804,
+      "sha": "550e3d43086416ae1b216638cf94cdb54355410c",
+      "created_at": "2026-12-07T07:31:51Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47772547616",
+      "category": "lean_proof_error",
+      "diagnostics": [
+        "2026-12-07T07:33:07.6239078Z error: ResearchVerification/Erdos1052/MarkedDerivativeArithmetic.lean:32:31: unsolved goals"
+      ]
+    },
+    {
+      "run_id": 47772519280,
+      "job_id": 146472034184,
+      "sha": "64446965c031d6d2c951fecfcd66c4022f74f0e9",
+      "created_at": "2026-12-07T07:31:39Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47772519280",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T07:31:46.3090713Z AssertionError: Missing active root import: ResearchVerification.Erdos1052.MarkedDerivativeArithmetic"
+      ]
+    },
+    {
+      "run_id": 47766700310,
+      "job_id": 146453414619,
+      "sha": "468598a670a71f718a9d6dd40ee695e124c8701d",
+      "created_at": "2026-12-07T06:48:25Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47766700310",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T06:48:32.8953226Z AssertionError: Missing active root import: ResearchVerification.Friedland.MultiOwnerCoreArithmetic"
+      ]
+    },
+    {
+      "run_id": 47764057844,
+      "job_id": 146445032177,
+      "sha": "862f2c00b74fcc62232635afcb939c9fe556f0de",
+      "created_at": "2026-12-07T06:28:44Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47764057844",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T06:28:51.8952507Z AssertionError: Missing active root import: ResearchVerification.Erdos1052.ChargeFootprintArithmetic"
+      ]
+    },
+    {
+      "run_id": 47752145328,
+      "job_id": 146407206156,
+      "sha": "cdc06da6d11ddbf82730c98945f4a5c523f359f7",
+      "created_at": "2026-12-07T04:51:21Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47752145328",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T04:51:27.5045954Z AssertionError: Missing active root import: ResearchVerification.Friedland.ReducedPairCoreBudget"
+      ]
+    },
+    {
+      "run_id": 47747640053,
+      "job_id": 146392997177,
+      "sha": "f34173c4a55cb2306586dae5552550957e3e88a9",
+      "created_at": "2026-12-07T04:12:43Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47747640053",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T04:12:49.5969580Z AssertionError: Missing active root import: ResearchVerification.Erdos1052.PrimeAxisLockArithmetic"
+      ]
+    },
+    {
+      "run_id": 47745265258,
+      "job_id": 146385501099,
+      "sha": "b2048a01e86b53d57a62b4c97a215999e24d2fe8",
+      "created_at": "2026-12-07T03:51:52Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47745265258",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T03:52:00.4000168Z AssertionError: Missing active root import: ResearchVerification.Friedland.SegreKernelBudget"
+      ]
+    },
+    {
+      "run_id": 47741891404,
+      "job_id": 146374733440,
+      "sha": "58fe8ccd9131ad3b8dd57313152b163dc1fde4be",
+      "created_at": "2026-12-07T03:22:04Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47741891404",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T03:22:11.8673632Z AssertionError: Missing active root import: ResearchVerification.Friedland.DistributedCoreBudget"
+      ]
+    },
+    {
+      "run_id": 47738053251,
+      "job_id": 146362631374,
+      "sha": "d830b09060c99b11928f19745a47bb6f4094c93a",
+      "created_at": "2026-12-07T02:48:20Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47738053251",
+      "category": "missing_root_import",
+      "diagnostics": [
+        "2026-12-07T02:48:27.2535931Z AssertionError: Missing active root import: ResearchVerification.Erdos1052.StarExtensionArithmetic"
+      ]
+    },
+    {
+      "run_id": 47732921505,
+      "job_id": 146346201067,
+      "sha": "33a6b98fd82435fbe78140a8c447ad34292a9be9",
+      "created_at": "2026-12-07T02:02:47Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47732921505",
+      "category": "lean_proof_error",
+      "diagnostics": [
+        "2026-12-07T02:04:59.4927340Z error: ResearchVerification/Erdos1052/BoundaryTwoEditsArithmetic.lean:59:4: No goals to be solved",
+        "2026-12-07T02:04:59.4928169Z error: ResearchVerification/Erdos1052/BoundaryTwoEditsArithmetic.lean:59:4: No goals to be solved"
+      ]
+    },
+    {
+      "run_id": 47728950577,
+      "job_id": 146335300177,
+      "sha": "892b3f78ea037159b3777e387fb8cc687dfa088e",
+      "created_at": "2026-12-07T01:25:30Z",
+      "url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47728950577",
+      "category": "lean_proof_error",
+      "diagnostics": [
+        "2026-12-07T01:32:05.5788447Z error: ResearchVerification/Erdos1052/BoundaryTwoEditsArithmetic.lean:59:4: No goals to be solved",
+        "2026-12-07T01:32:05.5788972Z error: ResearchVerification/Erdos1052/BoundaryTwoEditsArithmetic.lean:59:4: No goals to be solved"
+      ]
+    }
+  ]
+}
