@@ -280,3 +280,4 @@ import ResearchVerification.Erdos1052.SignedBinaryPrefixArithmetic
 import ResearchVerification.Friedland.AdaptiveGridPeriodArithmetic
 import ResearchVerification.Erdos1052.PhaseReturnArithmetic
 import ResearchVerification.Friedland.OneSidedDescentArithmetic
+import ResearchVerification.Erdos1052.NearCorrelatedArithmetic
