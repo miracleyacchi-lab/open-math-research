@@ -1,0 +1,106 @@
+{
+  "status": "actual local integer regressions, two byte-identical runs per completed script; no H2 solutions or Lean kernel verification",
+  "pure": {
+    "precisions": [
+      24,
+      32,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80,
+      96,
+      112,
+      128,
+      160,
+      192,
+      256
+    ],
+    "subset_checks": 22144,
+    "counts": [
+      128,
+      256,
+      256,
+      256,
+      256,
+      512,
+      512,
+      512,
+      1024,
+      2048,
+      4096,
+      4096,
+      4096,
+      4096
+    ],
+    "minimum_root_charge_with_3_and_no_low_mixed": {
+      "40": "416174429",
+      "64": "25354590262677107",
+      "96": "37046114465741686786457525",
+      "128": "29704146614259187313570431121745163",
+      "256": "6124537453832175249555743152948705842501492779151539396383525632199623315"
+    },
+    "script_sha256": "b269c9991f94df90a7691eb6cdde18a98a500e099ee89f69a047873740a25882",
+    "output_sha256": "c72977666b1abe6007965ab12ea2b0e711115a50b70718665f9e03819fca3c81",
+    "remote_blob": "e075c5a608669402540775216dc5940796c2adfc"
+  },
+  "mixed": {
+    "precisions": [
+      40,
+      64,
+      96
+    ],
+    "checks": 1032960,
+    "budget_max": 3,
+    "candidate_counts": [
+      24,
+      32,
+      49
+    ],
+    "subset_counts_by_charge": [
+      [
+        1,
+        10,
+        53,
+        206
+      ],
+      [
+        1,
+        13,
+        89,
+        437
+      ],
+      [
+        1,
+        20,
+        205,
+        1454
+      ]
+    ],
+    "minimum_total_local_charge_by_low_mixed_budget": {
+      "40": [
+        "416174429",
+        "68321598",
+        "98965",
+        "98965"
+      ],
+      "64": [
+        "25354590262677107",
+        "546690037173984",
+        "63471507099607",
+        "63471507099607"
+      ],
+      "96": [
+        "37046114465741686786457525",
+        "1096352859741055848218687",
+        "122746303104040346284095",
+        "19582053732134520359264"
+      ]
+    },
+    "script_sha256": "0c6d4358d0496e4121e8654e58e47fbc70e7ca9df52ce0d0f018479648c1a4ee",
+    "output_sha256": "7fb61f29662cc74b638e66332c02428051ab930061980ffe9eb0f6d8daf17d38",
+    "remote_blob": "151bc28f140ca125ded76e95d7001ca348497021",
+    "incomplete_attempt": "budget6 through B128 timed out; excluded from results"
+  }
+}
