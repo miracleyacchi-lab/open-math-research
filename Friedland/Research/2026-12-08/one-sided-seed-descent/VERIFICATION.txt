@@ -1,0 +1,21 @@
+Executed local commands:
+python scan.py
+perfect formats 7305 axis tests 42948 arithmetically reducible 6642 recursive closures from literature base 5207
+independent perfect partition DP 485 PASS
+python recursive.py
+full two-arm formula comparisons 153792 PASS
+formats 2118 perfect closures 179 nonperfect closures 1085 not closed in this recursion 854
+memo CacheInfo(hits=27595, misses=2763, maxsize=None, currsize=2763)
+OPENBLAS_NUM_THREADS=1 python actual.py
+(5, 5, 7) permuted (5, 5, 7) r 12 blocks [(1, 2), (3, 5), (3, 5)] rank 175 175 target 175
+(5, 5, 8) permuted (5, 5, 8) r 13 blocks [(1, 2), (3, 5), (4, 6)] rank 200 200 target 200
+(5, 5, 9) permuted (5, 5, 9) r 14 blocks [(1, 2), (1, 2), (7, 10)] rank 225 225 target 225
+(5, 6, 6) permuted (6, 5, 6) r 12 blocks [(3, 6), (3, 6)] rank 180 180 target 180
+(5, 6, 11) permuted (6, 5, 11) r 17 blocks [(3, 5), (4, 6), (4, 6)] rank 330 330 target 330
+(5, 8, 9) permuted (8, 5, 9) r 18 blocks [(3, 6), (3, 6), (3, 6)] rank 360 360 target 360
+(5, 8, 11) permuted (11, 5, 8) r 20 blocks [(2, 5), (2, 5), (2, 5), (2, 5)] rank 440 440 target 440
+(7, 8, 8) permuted (7, 8, 8) r 22 blocks [(4, 11), (4, 11)] rank 448 448 target 448
+(7, 9, 10) permuted (10, 7, 9) r 27 blocks [(3, 9), (3, 9), (3, 9)] rank 630 630 target 630
+(8, 8, 9) permuted (8, 9, 8) r 26 blocks [(4, 13), (4, 13)] rank 576 576 target 576
+Local raw log SHA256 scan f2a460bc972d0567d09de41f20c1a39c0fb30036cc36aac07bb02f53da89c746; recursive 1f5d017d76054d0aac2325c08a7a315b6cad04632f79d7bb06a1615f62b13554; actual 0fc3ff19cdc3c69ebe79eb3430cf16fb5a4e4792c25b927656862f43ccbc5af6.
+Selected lines above; full logs in local research packet. Local lean/lake unavailable. Prior failed job147475680165 inspected, no success claimed for this commit.

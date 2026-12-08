@@ -279,3 +279,4 @@ import ResearchVerification.Friedland.FourierWindowArithmetic
 import ResearchVerification.Erdos1052.SignedBinaryPrefixArithmetic
 import ResearchVerification.Friedland.AdaptiveGridPeriodArithmetic
 import ResearchVerification.Erdos1052.PhaseReturnArithmetic
+import ResearchVerification.Friedland.OneSidedDescentArithmetic

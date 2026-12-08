@@ -25,7 +25,7 @@ theorem adaptiveGridGrowthBudget (n u h p q d k s : ℚ)
       rw [hn]
       ring
     _ ≤ d * (n * s) + q * (h * p * d) :=
-      add_le_add_right (mul_le_mul_of_nonneg_left hs hd) _
+      add_le_add (mul_le_mul_of_nonneg_left hs hd) le_rfl
     _ = n * (d * s + q * k) := by
       rw [← hk]
       ring
