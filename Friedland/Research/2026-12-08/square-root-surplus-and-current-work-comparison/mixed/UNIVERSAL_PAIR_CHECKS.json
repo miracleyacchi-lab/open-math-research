@@ -1,0 +1,506 @@
+{
+  "scope": "Exact formulation controls; no new Friedland case",
+  "abstract_pencils_are_not_actual_factor_witnesses": true,
+  "primes": {
+    "101": {
+      "sharp_abstract": [
+        {
+          "d": 1,
+          "coefficient_rank": 2,
+          "degree_d_kernel_dimension": 1,
+          "jumps": [
+            {
+              "mu": 0,
+              "source_dimension": 2,
+              "raw_columns": 4,
+              "raw_rank": 4
+            },
+            {
+              "mu": 1,
+              "source_dimension": 1,
+              "raw_columns": 4,
+              "raw_rank": 4
+            }
+          ],
+          "noninjective_receiver_rejected": true
+        },
+        {
+          "d": 2,
+          "coefficient_rank": 6,
+          "degree_d_kernel_dimension": 1,
+          "jumps": [
+            {
+              "mu": 0,
+              "source_dimension": 3,
+              "raw_columns": 9,
+              "raw_rank": 9
+            },
+            {
+              "mu": 1,
+              "source_dimension": 2,
+              "raw_columns": 9,
+              "raw_rank": 9
+            }
+          ],
+          "noninjective_receiver_rejected": true
+        },
+        {
+          "d": 3,
+          "coefficient_rank": 12,
+          "degree_d_kernel_dimension": 1,
+          "jumps": [
+            {
+              "mu": 0,
+              "source_dimension": 4,
+              "raw_columns": 16,
+              "raw_rank": 16
+            },
+            {
+              "mu": 1,
+              "source_dimension": 3,
+              "raw_columns": 16,
+              "raw_rank": 16
+            }
+          ],
+          "noninjective_receiver_rejected": true
+        },
+        {
+          "d": 5,
+          "coefficient_rank": 30,
+          "degree_d_kernel_dimension": 1,
+          "jumps": [
+            {
+              "mu": 0,
+              "source_dimension": 6,
+              "raw_columns": 36,
+              "raw_rank": 36
+            },
+            {
+              "mu": 1,
+              "source_dimension": 5,
+              "raw_columns": 36,
+              "raw_rank": 36
+            }
+          ],
+          "noninjective_receiver_rejected": true
+        },
+        {
+          "d": 8,
+          "coefficient_rank": 72,
+          "degree_d_kernel_dimension": 1,
+          "jumps": [
+            {
+              "mu": 0,
+              "source_dimension": 9,
+              "raw_columns": 81,
+              "raw_rank": 81
+            },
+            {
+              "mu": 1,
+              "source_dimension": 8,
+              "raw_columns": 81,
+              "raw_rank": 81
+            }
+          ],
+          "noninjective_receiver_rejected": true
+        }
+      ],
+      "literal_coordinate": [
+        {
+          "name": "invisible_off_star",
+          "m": 2,
+          "d": 1,
+          "actual_source_dimension": 6,
+          "universal": false,
+          "predicted": false,
+          "raw_nullity": 2,
+          "coefficient_nullity": 2
+        },
+        {
+          "name": "invisible_off_star",
+          "m": 2,
+          "d": 2,
+          "actual_source_dimension": 6,
+          "universal": false,
+          "predicted": false,
+          "raw_nullity": 6,
+          "coefficient_nullity": 6
+        },
+        {
+          "name": "two_dimensional_cell",
+          "m": 2,
+          "d": 1,
+          "actual_source_dimension": 4,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "two_dimensional_cell",
+          "m": 2,
+          "d": 2,
+          "actual_source_dimension": 4,
+          "universal": false,
+          "predicted": false,
+          "raw_nullity": 2,
+          "coefficient_nullity": 2
+        },
+        {
+          "name": "one_line_per_cell",
+          "m": 2,
+          "d": 1,
+          "actual_source_dimension": 2,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "one_line_per_cell",
+          "m": 2,
+          "d": 2,
+          "actual_source_dimension": 2,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "zero_kernel",
+          "m": 2,
+          "d": 1,
+          "actual_source_dimension": 0,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "zero_kernel",
+          "m": 2,
+          "d": 2,
+          "actual_source_dimension": 0,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "different_cell_lines",
+          "m": 3,
+          "d": 1,
+          "actual_source_dimension": 4,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "different_cell_lines",
+          "m": 3,
+          "d": 2,
+          "actual_source_dimension": 4,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        }
+      ],
+      "inactive_kernel": {
+        "m": 4,
+        "common_cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "desired_generic_dimensions": [
+          2,
+          0
+        ],
+        "special_dimensions": [
+          6,
+          6
+        ],
+        "active_universal_two_plane": true,
+        "active_full_special_rank": 6,
+        "entire_special_columns": 12,
+        "entire_special_rank": 6,
+        "entire_special_injectivity": false,
+        "purpose": "Inactive desired-zero groups are outside the coordinate corollary"
+      }
+    },
+    "1009": {
+      "sharp_abstract": [
+        {
+          "d": 1,
+          "coefficient_rank": 2,
+          "degree_d_kernel_dimension": 1,
+          "jumps": [
+            {
+              "mu": 0,
+              "source_dimension": 2,
+              "raw_columns": 4,
+              "raw_rank": 4
+            },
+            {
+              "mu": 1,
+              "source_dimension": 1,
+              "raw_columns": 4,
+              "raw_rank": 4
+            }
+          ],
+          "noninjective_receiver_rejected": true
+        },
+        {
+          "d": 2,
+          "coefficient_rank": 6,
+          "degree_d_kernel_dimension": 1,
+          "jumps": [
+            {
+              "mu": 0,
+              "source_dimension": 3,
+              "raw_columns": 9,
+              "raw_rank": 9
+            },
+            {
+              "mu": 1,
+              "source_dimension": 2,
+              "raw_columns": 9,
+              "raw_rank": 9
+            }
+          ],
+          "noninjective_receiver_rejected": true
+        },
+        {
+          "d": 3,
+          "coefficient_rank": 12,
+          "degree_d_kernel_dimension": 1,
+          "jumps": [
+            {
+              "mu": 0,
+              "source_dimension": 4,
+              "raw_columns": 16,
+              "raw_rank": 16
+            },
+            {
+              "mu": 1,
+              "source_dimension": 3,
+              "raw_columns": 16,
+              "raw_rank": 16
+            }
+          ],
+          "noninjective_receiver_rejected": true
+        },
+        {
+          "d": 5,
+          "coefficient_rank": 30,
+          "degree_d_kernel_dimension": 1,
+          "jumps": [
+            {
+              "mu": 0,
+              "source_dimension": 6,
+              "raw_columns": 36,
+              "raw_rank": 36
+            },
+            {
+              "mu": 1,
+              "source_dimension": 5,
+              "raw_columns": 36,
+              "raw_rank": 36
+            }
+          ],
+          "noninjective_receiver_rejected": true
+        },
+        {
+          "d": 8,
+          "coefficient_rank": 72,
+          "degree_d_kernel_dimension": 1,
+          "jumps": [
+            {
+              "mu": 0,
+              "source_dimension": 9,
+              "raw_columns": 81,
+              "raw_rank": 81
+            },
+            {
+              "mu": 1,
+              "source_dimension": 8,
+              "raw_columns": 81,
+              "raw_rank": 81
+            }
+          ],
+          "noninjective_receiver_rejected": true
+        }
+      ],
+      "literal_coordinate": [
+        {
+          "name": "invisible_off_star",
+          "m": 2,
+          "d": 1,
+          "actual_source_dimension": 6,
+          "universal": false,
+          "predicted": false,
+          "raw_nullity": 2,
+          "coefficient_nullity": 2
+        },
+        {
+          "name": "invisible_off_star",
+          "m": 2,
+          "d": 2,
+          "actual_source_dimension": 6,
+          "universal": false,
+          "predicted": false,
+          "raw_nullity": 6,
+          "coefficient_nullity": 6
+        },
+        {
+          "name": "two_dimensional_cell",
+          "m": 2,
+          "d": 1,
+          "actual_source_dimension": 4,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "two_dimensional_cell",
+          "m": 2,
+          "d": 2,
+          "actual_source_dimension": 4,
+          "universal": false,
+          "predicted": false,
+          "raw_nullity": 2,
+          "coefficient_nullity": 2
+        },
+        {
+          "name": "one_line_per_cell",
+          "m": 2,
+          "d": 1,
+          "actual_source_dimension": 2,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "one_line_per_cell",
+          "m": 2,
+          "d": 2,
+          "actual_source_dimension": 2,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "zero_kernel",
+          "m": 2,
+          "d": 1,
+          "actual_source_dimension": 0,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "zero_kernel",
+          "m": 2,
+          "d": 2,
+          "actual_source_dimension": 0,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "different_cell_lines",
+          "m": 3,
+          "d": 1,
+          "actual_source_dimension": 4,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        },
+        {
+          "name": "different_cell_lines",
+          "m": 3,
+          "d": 2,
+          "actual_source_dimension": 4,
+          "universal": true,
+          "predicted": true,
+          "raw_nullity": 0,
+          "coefficient_nullity": 0
+        }
+      ],
+      "inactive_kernel": {
+        "m": 4,
+        "common_cells": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "desired_generic_dimensions": [
+          2,
+          0
+        ],
+        "special_dimensions": [
+          6,
+          6
+        ],
+        "active_universal_two_plane": true,
+        "active_full_special_rank": 6,
+        "entire_special_columns": 12,
+        "entire_special_rank": 6,
+        "entire_special_injectivity": false,
+        "purpose": "Inactive desired-zero groups are outside the coordinate corollary"
+      }
+    }
+  },
+  "proof_sha256": "0b11b093fa390e4e8095707b61fa7a4cf6020a4695a8b5dadaa7ac8cd91cc5bb",
+  "verifier_sha256": "4b648cd8f74f66788293ecd4473920fcf2ae6e5c94942de15c59f7bdc94123a9"
+}
