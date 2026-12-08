@@ -1,0 +1,168 @@
+{
+  "schema": "exact-duplicate-branch-cleanup-plan-v1",
+  "prepared_at_utc": "2026-12-08T12:43:41.603085+00:00",
+  "repository": "miracleyacchi-lab/open-math-agents",
+  "status": "prepared_no_remote_mutation",
+  "source_snapshots": {
+    "old-fork-refs.tsv_sha256": "0eeb41a0483f555dad9785edf654685b5bee478f9e17f5b3a96fe46e759fb0f9",
+    "old-open-prs.json_sha256": "83f29084e62aecd53a12d492f4be4d9b03d3de738ef6263fd9d8e59d25c1a8ac",
+    "fork_open_pr_count": 50
+  },
+  "branch_counts": {
+    "before": 227,
+    "after_if_applied": 221,
+    "unique_heads_before": 221,
+    "unique_heads_after": 221
+  },
+  "active_official_pr": {
+    "number": 227367,
+    "ref": "refs/heads/friedland-h1-main-20261208",
+    "sha": "ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f",
+    "operation": "preserve_unchanged"
+  },
+  "preconditions": [
+    "Immediately recheck candidate and retained ref heads against each expected SHA.",
+    "Abort any pair whose head changed, whose retained ref is missing, or whose ref is now used by an open PR.",
+    "Use explicit expected-head lease for deleting each listed alias; never force-update another branch.",
+    "Store this manifest before applying deletions and read back all deleted and retained refs afterwards."
+  ],
+  "scope": [
+    "Exactly six redundant branch names, with identical commits remaining reachable through retained refs.",
+    "No unique commit, source tree, workflow, Actions run, cache, PR head or default branch is deleted.",
+    "Historical inventories remain unchanged snapshots; this manifest records the later alias removal.",
+    "This reduces advertised branch names from227to221; it does not shrink reachable object history or guarantee that rate limits disappear."
+  ],
+  "citation_scan_roots": [
+    "/workspace/scratch/6704817dcc7c/research",
+    "/workspace/scratch/c57bf2b5cb80/open-math-research",
+    "/workspace/scratch/b20e28b37a05/research-ledger-base.md"
+  ],
+  "candidates": [
+    {
+      "delete_ref": "refs/heads/friedland-h1-verified-20261208",
+      "expected_sha": "a47e62036b8a7edd627730226f08bf7e77b5f0d7",
+      "retain_ref": "refs/heads/friedland-h1-20261208",
+      "retain_expected_sha": "a47e62036b8a7edd627730226f08bf7e77b5f0d7",
+      "matching_open_fork_prs": [],
+      "source_url_or_fetch_command_matches": 0,
+      "historical_mention_count": 0,
+      "citation_audit_note": "No mentions found in the scanned research corpus.",
+      "restore_argv": [
+        "gh",
+        "api",
+        "--method",
+        "POST",
+        "repos/miracleyacchi-lab/open-math-agents/git/refs",
+        "--raw-field",
+        "ref=refs/heads/friedland-h1-verified-20261208",
+        "--raw-field",
+        "sha=a47e62036b8a7edd627730226f08bf7e77b5f0d7"
+      ]
+    },
+    {
+      "delete_ref": "refs/heads/research/friedland-gale-dual-general-20261201",
+      "expected_sha": "2c51b93c40315f0d44015065a3363a1ce9b3503f",
+      "retain_ref": "refs/heads/main",
+      "retain_expected_sha": "2c51b93c40315f0d44015065a3363a1ce9b3503f",
+      "matching_open_fork_prs": [],
+      "source_url_or_fetch_command_matches": 0,
+      "historical_mention_count": 0,
+      "citation_audit_note": "No mentions found in the scanned research corpus.",
+      "restore_argv": [
+        "gh",
+        "api",
+        "--method",
+        "POST",
+        "repos/miracleyacchi-lab/open-math-agents/git/refs",
+        "--raw-field",
+        "ref=refs/heads/research/friedland-gale-dual-general-20261201",
+        "--raw-field",
+        "sha=2c51b93c40315f0d44015065a3363a1ce9b3503f"
+      ]
+    },
+    {
+      "delete_ref": "refs/heads/research/friedland-heterogeneous-cauchy-20261201",
+      "expected_sha": "2c51b93c40315f0d44015065a3363a1ce9b3503f",
+      "retain_ref": "refs/heads/main",
+      "retain_expected_sha": "2c51b93c40315f0d44015065a3363a1ce9b3503f",
+      "matching_open_fork_prs": [],
+      "source_url_or_fetch_command_matches": 0,
+      "historical_mention_count": 0,
+      "citation_audit_note": "No mentions found in the scanned research corpus.",
+      "restore_argv": [
+        "gh",
+        "api",
+        "--method",
+        "POST",
+        "repos/miracleyacchi-lab/open-math-agents/git/refs",
+        "--raw-field",
+        "ref=refs/heads/research/friedland-heterogeneous-cauchy-20261201",
+        "--raw-field",
+        "sha=2c51b93c40315f0d44015065a3363a1ce9b3503f"
+      ]
+    },
+    {
+      "delete_ref": "refs/heads/research/friedland-uniform-short-axis-increment-20261201",
+      "expected_sha": "2c51b93c40315f0d44015065a3363a1ce9b3503f",
+      "retain_ref": "refs/heads/main",
+      "retain_expected_sha": "2c51b93c40315f0d44015065a3363a1ce9b3503f",
+      "matching_open_fork_prs": [],
+      "source_url_or_fetch_command_matches": 0,
+      "historical_mention_count": 14,
+      "citation_audit_note": "Historical inventory explicitly says this branch is only the old main baseline, with no identified new short-axis result. No live branch URL or fetch command found; historical inventory is retained.",
+      "restore_argv": [
+        "gh",
+        "api",
+        "--method",
+        "POST",
+        "repos/miracleyacchi-lab/open-math-agents/git/refs",
+        "--raw-field",
+        "ref=refs/heads/research/friedland-uniform-short-axis-increment-20261201",
+        "--raw-field",
+        "sha=2c51b93c40315f0d44015065a3363a1ce9b3503f"
+      ]
+    },
+    {
+      "delete_ref": "refs/heads/research/erdos1052-universal-two-source-residue-20261129",
+      "expected_sha": "fc37c6157781feb672f899be37486591b47a4c4e",
+      "retain_ref": "refs/heads/research/erdos1052-three-class-source-7702-21566-20261129",
+      "retain_expected_sha": "fc37c6157781feb672f899be37486591b47a4c4e",
+      "matching_open_fork_prs": [],
+      "source_url_or_fetch_command_matches": 0,
+      "historical_mention_count": 8,
+      "citation_audit_note": "Mentions found only in historical branch/provenance inventories. No live branch URL or fetch command found; inventories are retained.",
+      "restore_argv": [
+        "gh",
+        "api",
+        "--method",
+        "POST",
+        "repos/miracleyacchi-lab/open-math-agents/git/refs",
+        "--raw-field",
+        "ref=refs/heads/research/erdos1052-universal-two-source-residue-20261129",
+        "--raw-field",
+        "sha=fc37c6157781feb672f899be37486591b47a4c4e"
+      ]
+    },
+    {
+      "delete_ref": "refs/heads/research/friedland-uniform-even-grid-increment-20261130",
+      "expected_sha": "eddfbcb385cb933c327bd0d465e779ccb841c275",
+      "retain_ref": "refs/heads/research/friedland-cauchy-grid-increment-20261201",
+      "retain_expected_sha": "eddfbcb385cb933c327bd0d465e779ccb841c275",
+      "matching_open_fork_prs": [],
+      "source_url_or_fetch_command_matches": 0,
+      "historical_mention_count": 6,
+      "citation_audit_note": "Mentions found only in historical branch inventories. Live mathematical source URLs use the retained cauchy-grid branch.",
+      "restore_argv": [
+        "gh",
+        "api",
+        "--method",
+        "POST",
+        "repos/miracleyacchi-lab/open-math-agents/git/refs",
+        "--raw-field",
+        "ref=refs/heads/research/friedland-uniform-even-grid-increment-20261130",
+        "--raw-field",
+        "sha=eddfbcb385cb933c327bd0d465e779ccb841c275"
+      ]
+    }
+  ]
+}
