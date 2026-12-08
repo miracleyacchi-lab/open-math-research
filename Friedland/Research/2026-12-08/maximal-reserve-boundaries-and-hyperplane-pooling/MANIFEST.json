@@ -1,0 +1,668 @@
+{
+  "schema": 1,
+  "date": "2026-12-08 JST",
+  "repository": "miracleyacchi-lab/open-math-research",
+  "artifact_directory": "Friedland/Research/2026-12-08/maximal-reserve-boundaries-and-hyperplane-pooling",
+  "self_exclusion": "MANIFEST.json and the generated ZIP",
+  "files": [
+    {
+      "path": "ENVIRONMENT.json",
+      "bytes": 341,
+      "sha256": "f38985de8ea55370f9ce25345cbc0b3e43083f2a4fdbcf2ec32537d03bf3bbcf",
+      "git_blob": "416c005ed829331950e8979d0e87bed5505c1c3d"
+    },
+    {
+      "path": "HISTORY_INDEX.md",
+      "bytes": 93158,
+      "sha256": "35ad6f433bb3d4314f6467b5fa83a4063dda0fe4e6d3619dfed645cadd5fc711",
+      "git_blob": "1a6e36e3c710c48ee4fd6d313fa1d28f5f241aba"
+    },
+    {
+      "path": "LEDGER_ENTRY.md",
+      "bytes": 5228,
+      "sha256": "86755d1d316a1eb9d265a323e0036833b1cd029755af477a042317b121ff2215",
+      "git_blob": "36e72ce4ee34cc4467fddfe03b62328fd7f27df5"
+    },
+    {
+      "path": "PROOF.md",
+      "bytes": 67987,
+      "sha256": "968c5b83e240d305b7a3cc8dd7dcbe3bde43fbfe0dd3e37d6446e1eb236aacdc",
+      "git_blob": "19c040e4cf88711750165592b520570fba308377"
+    },
+    {
+      "path": "README.md",
+      "bytes": 14127,
+      "sha256": "457cc2ea8af3331464d19f68f1658d93b0ebf86ceadac5a6e955b893e353121f",
+      "git_blob": "a43eb365ecaec3646b01e4e715547c065887bc2a"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "bytes": 5548,
+      "sha256": "7b2849c0ba835b896e420dbf14638586bbaeabbe034b03ef722257395728ba93",
+      "git_blob": "55254c2726b533e44393e4b4b09db67e942774eb"
+    },
+    {
+      "path": "RESEARCH_STATUS.json",
+      "bytes": 2609,
+      "sha256": "dc145a1cb04a13d989796b71ecfda510396f013c59f4af7fa370e590454281c6",
+      "git_blob": "2a58934d317a44fa42cdb6c2f566cbb8a7536270"
+    },
+    {
+      "path": "REVIEW_LOCKS.json",
+      "bytes": 989,
+      "sha256": "2ba9ee30bc1604e9cacf6c1da151c0f264521cbccd98aa52b88b519d747bc636",
+      "git_blob": "fab61edda3f0e24c755f173a988080c7f6e18e9f"
+    },
+    {
+      "path": "ROOT_VERIFICATION.md",
+      "bytes": 5627,
+      "sha256": "13d01bb3d38286ddd4dac17fb5420d9a9be0cee2fb2f17e781fa61a86a2caf53",
+      "git_blob": "64222342ebde1e61b28f9549dca915c96ccbb5d9"
+    },
+    {
+      "path": "SOURCE_INDEX.md",
+      "bytes": 17749,
+      "sha256": "5cacdcb98f4cffe4618c2486788351c46e0a8b07877ed930a343bc955052254a",
+      "git_blob": "5380a6b429e2899eda6b7fce1b56d7adbf6a487b"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 21654,
+      "sha256": "ff9f3bfc026d4bd2874daac005c0c78e429d93a623b38b95395baac89fc35c0b",
+      "git_blob": "f2c783385c6961448a06ff1c7e05ec6b89c5d200"
+    },
+    {
+      "path": "START.json",
+      "bytes": 3259,
+      "sha256": "0a763e9a42f90e2ee1d439ef5efac2f17d8064dc071ab4efe83119ad893ed228",
+      "git_blob": "b6d2103635ea53947855d32ae1805e1907e3cade"
+    },
+    {
+      "path": "assemble_bundle.py",
+      "bytes": 18918,
+      "sha256": "6408d692c824881d22ee1f644367534b32d8902a3365957c0c34a2daca31afe5",
+      "git_blob": "3f92f3a675e164795658f4f8c17884f511c775eb"
+    },
+    {
+      "path": "audit/BOUNDARY_REPLAY.json",
+      "bytes": 434,
+      "sha256": "d2f6e7e777ccd516b11a855cdc37172c9d1236d20b5a127bc5305c2d3c8f13b9",
+      "git_blob": "10b46298d9e4764ba137e1d2b7d36b53290744f7"
+    },
+    {
+      "path": "audit/BOUNDARY_REVIEW.md",
+      "bytes": 13064,
+      "sha256": "d19576e958f9091fb8200634aed2185ee55a374d5d3aca8b598abeff307151e6",
+      "git_blob": "ef82505ab2c40e14719bb6ad7a840a89536c9ebb"
+    },
+    {
+      "path": "audit/F062_NORMAL_BATCH_SOURCE.md",
+      "bytes": 11118,
+      "sha256": "5c1df94be157a0755539745845eb1482386b6e5b4575d4631fa8de1a35c84d26",
+      "git_blob": "6416ad8ebc75914b93b8e3a8400b2e0bbf138bc2"
+    },
+    {
+      "path": "audit/FIXED_PAIR_DOMINANCE_REVIEW.md",
+      "bytes": 1877,
+      "sha256": "334dfdd0fe8b94bc109cb73b72f83ec28cc6b4b84203fa87fdeae113623ba9d6",
+      "git_blob": "acccca181404583b15d1d45f147b7b1506f13d46"
+    },
+    {
+      "path": "audit/HYPERPLANE_ENDPOINT_REVIEW.md",
+      "bytes": 5750,
+      "sha256": "5ad896b37980b21ca79dfd79a4ff0358b93e6f0e1d470b1e7734922ffc1cf5b0",
+      "git_blob": "76112b253222a3d6c3dcb7448ec5cfffe9c37e55"
+    },
+    {
+      "path": "audit/JOINT_COLUMN_ROUNDING_SOURCE.md",
+      "bytes": 7015,
+      "sha256": "d03af6daf0d2de3e9a26374216e6fa965caeb8060171e5e8102ee5be9b457cbe",
+      "git_blob": "40df6524c244f0edc7a0cbf98016dcb421a5e04a"
+    },
+    {
+      "path": "audit/NORMAL_BATCH_CHECKS.json",
+      "bytes": 162846,
+      "sha256": "36b03cf8dfc924d2efbf89e301231998c230329cc072153193796a46731913d7",
+      "git_blob": "f009e4af73b110f13cca877b34a0f868af04c859"
+    },
+    {
+      "path": "audit/NORMAL_BATCH_SATURATION.md",
+      "bytes": 8101,
+      "sha256": "29b1bf32745e44e0d284ba3859af49977680bc2237dc10343dbca614ee93ef3c",
+      "git_blob": "338b03ae17912157acecaf1e49171dfe176ea2b3"
+    },
+    {
+      "path": "audit/PRIMARY_SOURCE_AND_CURRENT_PROOF_AUDIT.md",
+      "bytes": 13120,
+      "sha256": "53e9e1477e6a75dbecc741185475a02a28c06e9116d6cebbb857b107f612f512",
+      "git_blob": "d09a007c1dcb7ebb52491aebe24f250d6b49347a"
+    },
+    {
+      "path": "audit/replay_boundary_certificates.py",
+      "bytes": 1973,
+      "sha256": "82fa001368dabf9ea848af02f3d61213192f857514d85d89a87c3aeecce02122",
+      "git_blob": "4e749b5b7d90be1b71178160c16f53bead850230"
+    },
+    {
+      "path": "audit/verify_normal_batch.py",
+      "bytes": 5795,
+      "sha256": "b8af6cb88cc85579a5e92ecce5571ee54b5cb4f11fb0054f3c0212e4e6eed480",
+      "git_blob": "ff0343034d87f33958100048154b5e807c85c2a5"
+    },
+    {
+      "path": "boundary/ADDITIONAL_SOURCE_PROVENANCE.json",
+      "bytes": 2703,
+      "sha256": "230ab028367f23ec2c1cb2452f2a4dffb17896bd6dc1c20eebbe8575bc3d7436",
+      "git_blob": "5531dfdc085524dda15298de84f10b29be85065c"
+    },
+    {
+      "path": "boundary/ALL_ODD_BOUNDARY_DETECTORS.md",
+      "bytes": 14463,
+      "sha256": "bd3e5bc61cb1ec9699fc7f07a565bc5a79661fe4d4f2ba4e64c676f6bc499d2c",
+      "git_blob": "b7dfdf0bb7d059e2b03e3c196ef336956840bff6"
+    },
+    {
+      "path": "boundary/ALL_ODD_SMALL_BASE_CERTIFICATES.json",
+      "bytes": 325437,
+      "sha256": "1f04895135e4d4e4e0ded90d706b8b62a6d3f88162054e7b37eed1b409742c1e",
+      "git_blob": "43391de08919663530f52560329cfb845d36ca5b"
+    },
+    {
+      "path": "boundary/BOREL_WITH_EXTRA_RESIDUAL_ROWS.md",
+      "bytes": 4207,
+      "sha256": "d4810b194cabb25eb16fa13d60f696717e95df7093740a79cfb571fdb4902018",
+      "git_blob": "032642752b305758430ca2613093931e72ebfd05"
+    },
+    {
+      "path": "boundary/CYCLIC_BOUNDARY_BASE_CERTIFICATES.json",
+      "bytes": 14655,
+      "sha256": "153ac487dd380c81a38e98580054ae7d7d1b9e19f60d1bb79a59ff7c3f52a7e7",
+      "git_blob": "1d6bac9277bdb6de04133c062499a93016137bd5"
+    },
+    {
+      "path": "boundary/INDEPENDENT_GLOBAL_ARITHMETIC_REVIEW.md",
+      "bytes": 5079,
+      "sha256": "e7e72fa03f921644ea8175d14aa7f65d47d84849ed75842b38f31c4b801b1596",
+      "git_blob": "75da9510bc30116e0e0631dff913fe265dd6da51"
+    },
+    {
+      "path": "boundary/LITERAL_BOUNDARY_CHECKS.json",
+      "bytes": 10205,
+      "sha256": "6e81b5b85c56120ca2c1c41816886c40c218fd1b68e7513007d703916ac5f965",
+      "git_blob": "819834ea7554385b98d7a44afeafac5f3e8e125b"
+    },
+    {
+      "path": "boundary/PATH_RESOLUTION.md",
+      "bytes": 8284,
+      "sha256": "7a6d596d5fa5694f6847a5c9eb18e11f15e948526d45fb0270398ad4941a113e",
+      "git_blob": "6a0dcff438e2123d5553fdf7b83af87ab83d20c7"
+    },
+    {
+      "path": "boundary/REPRODUCE.md",
+      "bytes": 1677,
+      "sha256": "11ed70004bbcc46f323c7729816638078922600c2beef91906f35ba430d555c6",
+      "git_blob": "56c5c9e0890c8be526c673effad04fbab9b7ecdd"
+    },
+    {
+      "path": "boundary/SOURCE_PROVENANCE.json",
+      "bytes": 2152,
+      "sha256": "d606c334286eedb645339fcdf2f5708e1a9df8ae99c8eba1a2b0493495741df6",
+      "git_blob": "732e91fe17eec7e757a734d01e1cd4fe071ba5f1"
+    },
+    {
+      "path": "boundary/sources/EFFICIENT_STAR_AND_FULL_NU3_DETECTORS.md",
+      "bytes": 20867,
+      "sha256": "2effd3cd29ca44f8fef5c39f70ff639d5369d3a1d65a7aa0fe0d8f8039552f57",
+      "git_blob": "52fb2523512efc953fce06af485ef3be0426ccae"
+    },
+    {
+      "path": "boundary/sources/EXACT_PAIR_RECTANGULAR.md",
+      "bytes": 6817,
+      "sha256": "06c4c215dd84fb3e45826939bdda96c952485e0eecac36dfc19f426d7fdd5962",
+      "git_blob": "544e0497e9b211267da0cc9e2e4015ab167dacd8"
+    },
+    {
+      "path": "boundary/sources/EXTENDED_CORE_BORDER_AND_SCHUR.md",
+      "bytes": 15334,
+      "sha256": "15b009f3049644919916e9e4f6f2f7e3e70d589a37f1d499857e7424b7f53caf",
+      "git_blob": "4de8cff192e6416b8e4f0ffe8ad3154809bb13c4"
+    },
+    {
+      "path": "boundary/sources/FIVE_SLICE_SCALAR_GADGET.md",
+      "bytes": 12851,
+      "sha256": "5b52af48f686192a9d24a5b99d0b49783c73c3c8b01dd034f6ca7f88ef2c3511",
+      "git_blob": "babb26bae7dac7dc0f56809476bf09cb8a9fb529"
+    },
+    {
+      "path": "boundary/sources/PREVIOUS_BOREL_AND_FERRERS_PROOF.md",
+      "bytes": 15102,
+      "sha256": "64f3c3fec173be751aefd75346e594c0c4203c4e742a4441d5aa86cb60767ee6",
+      "git_blob": "342b903d35ead3ad12509c939e5bb651a46caf92"
+    },
+    {
+      "path": "boundary/sources/PREVIOUS_SCALED_COPY_PROOF.md",
+      "bytes": 14359,
+      "sha256": "1de440ab5e4609951f93b0710171de74f899c689f46f34f95fce907e93803473",
+      "git_blob": "58b38a0e77e9288e849d7caaa6a897e475d1f40f"
+    },
+    {
+      "path": "boundary/sources/RADIAL_OVERFLOW_AND_FORK_NORMALIZATION.md",
+      "bytes": 12309,
+      "sha256": "34ad67530cb9eff9b01acab3a1bcbb679100ca8e6ea5a8a801f5d5c53ec46d1b",
+      "git_blob": "02fe959a108b774e65d0322438464e2f3eaacc64"
+    },
+    {
+      "path": "boundary/sources/UNIFORM_INTERPOLATION_IDENTITY.md",
+      "bytes": 7664,
+      "sha256": "88da86967d7bc704a670eb6894f685a0e5c593d5861a63b9840687f2ce774bf5",
+      "git_blob": "25867c898123160f873de5a483a8647a37d3a5ff"
+    },
+    {
+      "path": "boundary/verify_all_odd_small_bases.py",
+      "bytes": 6793,
+      "sha256": "5309fa668767f0dd059a10e8415d91a79346b87bc417448a6f81f34ce96997fd",
+      "git_blob": "898bd1732345fb34ea4c56f6f86456923374446a"
+    },
+    {
+      "path": "boundary/verify_cyclic_boundary.py",
+      "bytes": 4690,
+      "sha256": "bd4a9382d1fe6b7b118da6c07bf51f61c2b1f57223a6b768e9182334ddc75daa",
+      "git_blob": "0138c5c41f8c1465e877c707fe596e4c31bb8003"
+    },
+    {
+      "path": "boundary/verify_literal_boundary.py",
+      "bytes": 7000,
+      "sha256": "ac85ea7a85270dde3ef8af1c2400a4e39d4323a1d6162812885da35e37efe099",
+      "git_blob": "9ec3aa4f3fb8bdacc2c47bf8fa86a64166a0f3b9"
+    },
+    {
+      "path": "joint/DENSE_NORMAL_SOURCE_MANIFEST.json",
+      "bytes": 1483,
+      "sha256": "3bc953ebcd7aa9ec5f8bf1fa324861f7821f9ac8bba0431e7bdac25cad504b8b",
+      "git_blob": "522e21b9a8a160fe6172ac55744cd25117a8b359"
+    },
+    {
+      "path": "joint/DENSE_NORMAL_UPDATE.md",
+      "bytes": 8945,
+      "sha256": "b39d83d1b7113239760b93ab446d9c47c908126c67569a7cbd34b6aebf052b24",
+      "git_blob": "0eec386584338cf9bd1fd6bb2396b03901f586ed"
+    },
+    {
+      "path": "joint/FIXED_PAIR_DOMINANCE_OBSTRUCTION.md",
+      "bytes": 4067,
+      "sha256": "85b98d17408c80160f5d0e685b8157e16e1f77b64a9824a833029ef935a89021",
+      "git_blob": "d1a33ec14b437bc7ff88e40ab25cb954d8dfb558"
+    },
+    {
+      "path": "joint/FIXED_PAIR_OBSTRUCTION_CHECKS.json",
+      "bytes": 276845,
+      "sha256": "5d90030ef83cac8f6f122769b07d2e1b2c0d2fa6cb6a5f90b050fbd70a8827e8",
+      "git_blob": "6cfb22827cd0db456109230208947d1bba238c4e"
+    },
+    {
+      "path": "joint/HYPERPLANE_NORMAL_POOLING.md",
+      "bytes": 10547,
+      "sha256": "09e6790694583dfaec97c95b914a1a5c9c0410d0a53631c275419abde8b575c0",
+      "git_blob": "43312338c82f32412e0631a998f75f68185e18c7"
+    },
+    {
+      "path": "joint/HYPERPLANE_POOLING_CHECKS.json",
+      "bytes": 82533,
+      "sha256": "11a1ff6f2096f4cb2666ddb56ebdf99f54eca68f7c71fb35678246ad3b384374",
+      "git_blob": "520389c8ec9bb05796fc98fda166645dcd31744e"
+    },
+    {
+      "path": "joint/JOINT_AUDIT.md",
+      "bytes": 4397,
+      "sha256": "9329228774e7658ef4a4af9b8950d502894a7c96123a4de8058691da3e825d3d",
+      "git_blob": "18a23b0955ed3af0a60c1bafc16bdf3ed2344b94"
+    },
+    {
+      "path": "joint/SOURCE_MANIFEST.json",
+      "bytes": 2281,
+      "sha256": "1ba7dcd00f47b4fafa78eb7a0161f2e58cc0c0dcdd63ec5c632457647ceb1133",
+      "git_blob": "b993d8668f7f229082b0c77014ac7b51c384d5ea"
+    },
+    {
+      "path": "joint/boundary_literal/INDEPENDENT_BOUNDARY_REVIEW.md",
+      "bytes": 5802,
+      "sha256": "50a7a2ed0f6d397071c98f477582e8658c4c7c10dc3c8d95a011d20e6161ea33",
+      "git_blob": "9551f14f5315304d5f6cc5a635727888d3d5a456"
+    },
+    {
+      "path": "joint/boundary_literal/PREVIOUS_LITERAL_EQUATIONS.py",
+      "bytes": 15714,
+      "sha256": "2263a461683b7ba32ad973ec7784f41e3014a9e6c5d0a72b08954685df388042",
+      "git_blob": "924759da2370f5cb7aa7b0f077fff1b12762ffb9"
+    },
+    {
+      "path": "joint/boundary_literal/PURE_C_BOUNDARY_LITERAL_CHECKS.json",
+      "bytes": 45577,
+      "sha256": "5d769c01fae9ab47417bc89a9660eb2e6bfef0e788c914546722e1590899df81",
+      "git_blob": "a008dac3bf1e760cfa1ecf5624af08dd8bdbd2b3"
+    },
+    {
+      "path": "joint/boundary_literal/verify_pure_c_boundary.log",
+      "bytes": 1021,
+      "sha256": "0ec8cdd06b4c6d9cd956e3e0c62d0be712a2160981f35d07bec0419debb2762d",
+      "git_blob": "7753b3dc83748417b9e90ed217ed51cc714b8d88"
+    },
+    {
+      "path": "joint/boundary_literal/verify_pure_c_boundary.py",
+      "bytes": 5510,
+      "sha256": "3b66cfe61311b0d820690a89c291b9fe428e816aa2fa69bf17e06c3f5986c99d",
+      "git_blob": "92dfdab64768daf09b3abb43f572d6511be31771"
+    },
+    {
+      "path": "joint/check_fixed_pair_obstruction.py",
+      "bytes": 822,
+      "sha256": "ad8ecabf88e68fb6064a3db287b313fc2157321ae424074e46b2cf4667f74053",
+      "git_blob": "e4665ba87fbfc3c9b6e84bdda05451ccbca5e597"
+    },
+    {
+      "path": "joint/sources/COMPLEMENT_BATCHES_PROOF.md",
+      "bytes": 12918,
+      "sha256": "b8a8da8fb192855348fbe168e51f74615cf3b26c41559cada0638efad5c99d04",
+      "git_blob": "7d60b4d5b9c64320930c47f5e7e709b92bc6ada3"
+    },
+    {
+      "path": "joint/sources/DENSE_NORMAL_PLANE_PROOF.md",
+      "bytes": 6600,
+      "sha256": "948fa777e23f76c4a98f67f003bb9becf142b4d3e7f178292871e15f7d7268a2",
+      "git_blob": "25bf7a18662723ce68217d404f7cb1deaf2a7561"
+    },
+    {
+      "path": "joint/sources/DENSE_NORMAL_PLANE_VERIFY.py",
+      "bytes": 5939,
+      "sha256": "2ceb66357d2025115ded53ef86b672bf75da14c8fbff0633c73fe5c7070b5590",
+      "git_blob": "660abb5b024fc057225c43e36915afda2efb1d1c"
+    },
+    {
+      "path": "joint/sources/F062_NORMAL_BATCH.md",
+      "bytes": 11118,
+      "sha256": "5c1df94be157a0755539745845eb1482386b6e5b4575d4631fa8de1a35c84d26",
+      "git_blob": "6416ad8ebc75914b93b8e3a8400b2e0bbf138bc2"
+    },
+    {
+      "path": "joint/sources/JOINT_COLUMN_ROUNDING_PROOF.md",
+      "bytes": 7015,
+      "sha256": "d03af6daf0d2de3e9a26374216e6fa965caeb8060171e5e8102ee5be9b457cbe",
+      "git_blob": "40df6524c244f0edc7a0cbf98016dcb421a5e04a"
+    },
+    {
+      "path": "joint/sources/MIXED_NEXT.md",
+      "bytes": 2023,
+      "sha256": "6b170dc7f84b5e3964810391941c55c59e42214f4a5f504ae1285d608107d16f",
+      "git_blob": "f5c4918d870163de000d5b57ccc5bfca8cc4dec8"
+    },
+    {
+      "path": "joint/sources/NORMAL_RESTRICTION_PROOF.md",
+      "bytes": 10861,
+      "sha256": "e4481ab06507fe452d549359b36a4cf0538361dc9800832e80d1cdf2bb8b0d67",
+      "git_blob": "23e1d2b01cc3d0f77e35ac6c940292ed0c7a555d"
+    },
+    {
+      "path": "joint/sources/PROPORTIONAL_GROUP_SCALING_PROOF.md",
+      "bytes": 7109,
+      "sha256": "e45f58b393e472a2f04aadd3d9aa8303b585f47f2d85c1a48c1e73ffb3c3f17d",
+      "git_blob": "2271945792464a90b19c26a6fe988a5659f59a91"
+    },
+    {
+      "path": "joint/sources/QUADRUPLE_SATELLITE_PROOF.md",
+      "bytes": 9734,
+      "sha256": "c50eabef40e83e285e9f62dc748b9620987b1413bcedc7e45a94d227acab0fe4",
+      "git_blob": "25a939eca6d6d8f61020276bed7ea2bb128b4ba1"
+    },
+    {
+      "path": "joint/verify_hyperplane_pooling.log",
+      "bytes": 5052,
+      "sha256": "c39835f2b60736639a2a99112425694492839b305e83c4bc7dd6b99e05c479b6",
+      "git_blob": "5718803ecc8877775d4081a8859841f35b8d1e6d"
+    },
+    {
+      "path": "joint/verify_hyperplane_pooling.py",
+      "bytes": 7889,
+      "sha256": "b43fb0194264c5a37407b25cd5e3c7e3fbb7546ff78119ba6ef9926642f24512",
+      "git_blob": "c74757d13fd28b8d3a0306c3a9d550a59b97e212"
+    },
+    {
+      "path": "root/BOUNDARY_ARITHMETIC_CHECKS.json",
+      "bytes": 8951,
+      "sha256": "190f625e007d82794e13f1c5c2dd5e69d93cf0ccec3bd436375b5a2ff7a60334",
+      "git_blob": "81810749691cf50d41af15cdd15d7727e29c98d6"
+    },
+    {
+      "path": "root/NEAR_QUADRATIC_BOUNDARY_AND_BANDS.md",
+      "bytes": 9856,
+      "sha256": "c8aaceddf50d2cb3bb0e60ab92f6a4bed9c6cf138f18cffff6bdbac0a134a092",
+      "git_blob": "1ec421c69ce272a0d8cf82ad0f46b9aabb6f3f33"
+    },
+    {
+      "path": "root/SOURCE_PROVENANCE.json",
+      "bytes": 6960,
+      "sha256": "ae68450c6ff57f7f86acafab35e2272921590d305b98cbb5b08dddcc7c77ca1f",
+      "git_blob": "da46490b38312ea0f03b53b478732d8bf5cf4955"
+    },
+    {
+      "path": "root/check_boundary_arithmetic.py",
+      "bytes": 3008,
+      "sha256": "c6f7c1bc7f1a82f54ac889ce01d71cfb3809e8321f4bbf92fd32b7383e5bc7ba",
+      "git_blob": "011a6e754386e08af5cde21235ad16e12b3fc1bf"
+    },
+    {
+      "path": "root/verify_boundary_arithmetic.log",
+      "bytes": 4155,
+      "sha256": "28456958792fc29bd4ce98b432d0449062431bd8293ccdf35caf46a219b595c3",
+      "git_blob": "8d86f59174c94b414a883f5ed20818cfbe8ee1c8"
+    },
+    {
+      "path": "sources/ASSIGNED_PARENT_CONTEXT.lean",
+      "bytes": 2647,
+      "sha256": "93e0d7f48cf6cade05e5e7b0f1deb5df604fd31a25dabc2a75af9755299b525b",
+      "git_blob": "bc73a94c5ea4f7cc354ad490763be63b21276e26"
+    },
+    {
+      "path": "sources/EXTENDED_CORE_BORDER_AND_SCHUR.md",
+      "bytes": 15334,
+      "sha256": "15b009f3049644919916e9e4f6f2f7e3e70d589a37f1d499857e7424b7f53caf",
+      "git_blob": "4de8cff192e6416b8e4f0ffe8ad3154809bb13c4"
+    },
+    {
+      "path": "sources/Friedland__Research__2026-12-08__efficient-shared-marks-coefficient-one-tail__PROOF.md",
+      "bytes": 17745,
+      "sha256": "8225bc8e69b0a6a5b2ed86fd9c7f2c37a740afbbfe8e4a880d4b88c16e6d79af",
+      "git_blob": "fa5f4f2223d3c9b98568f390d712248b46c5227d"
+    },
+    {
+      "path": "sources/Friedland__Research__2026-12-08__efficient-shared-marks-coefficient-one-tail__arithmetic__COEFFICIENT_ONE_TAIL.md",
+      "bytes": 10253,
+      "sha256": "deb0e30c91bfb2f4d66ad74ccdcc589894478179a8978255a8e96fe86dacbbc5",
+      "git_blob": "06cb70a6d928ec06ca4fd361d1ff421f31741efa"
+    },
+    {
+      "path": "sources/Friedland__Research__2026-12-08__efficient-shared-marks-coefficient-one-tail__arithmetic__EQUAL_RESERVE_CORE_OBSTRUCTION.md",
+      "bytes": 11716,
+      "sha256": "2e0b56f122e0bf721e492b26aa77eb5ba88190679a9ac172b333fe165e0702e1",
+      "git_blob": "20859ab346edbeefb05618886f0efdb004d6e342"
+    },
+    {
+      "path": "sources/Friedland__Research__2026-12-08__efficient-shared-marks-coefficient-one-tail__core__EFFICIENT_STAR_AND_FULL_NU3_DETECTORS.md",
+      "bytes": 20867,
+      "sha256": "2effd3cd29ca44f8fef5c39f70ff639d5369d3a1d65a7aa0fe0d8f8039552f57",
+      "git_blob": "52fb2523512efc953fce06af485ef3be0426ccae"
+    },
+    {
+      "path": "sources/Friedland__Research__2026-12-08__joint-column-rounding__PROOF.md",
+      "bytes": 7015,
+      "sha256": "d03af6daf0d2de3e9a26374216e6fa965caeb8060171e5e8102ee5be9b457cbe",
+      "git_blob": "40df6524c244f0edc7a0cbf98016dcb421a5e04a"
+    },
+    {
+      "path": "sources/Friedland__Research__2026-12-08__proportional-group-scaling__PROOF.md",
+      "bytes": 7109,
+      "sha256": "e45f58b393e472a2f04aadd3d9aa8303b585f47f2d85c1a48c1e73ffb3c3f17d",
+      "git_blob": "2271945792464a90b19c26a6fe988a5659f59a91"
+    },
+    {
+      "path": "sources/MIXED_NEXT.md",
+      "bytes": 2023,
+      "sha256": "6b170dc7f84b5e3964810391941c55c59e42214f4a5f504ae1285d608107d16f",
+      "git_blob": "f5c4918d870163de000d5b57ccc5bfca8cc4dec8"
+    },
+    {
+      "path": "sources/PREVIOUS_PROOF.md",
+      "bytes": 24125,
+      "sha256": "1035e25638297dc2e08e8fa29c2b9000a5314eba872480f2fd3ffaf425bbf5f1",
+      "git_blob": "8ac2a9eb572e885e94be5b0451886fff6b53a107"
+    },
+    {
+      "path": "sources/PRIOR_ALL_WIDTHS_A11.md",
+      "bytes": 7924,
+      "sha256": "e7b22b7e7e5243a44c773a6900a965560ab3117bc1f229662eec4ebdad28a67a",
+      "git_blob": "354a68f3a765028a3a778e8095db0d75b9b85018"
+    },
+    {
+      "path": "sources/PRIOR_ALL_WIDTHS_A13.md",
+      "bytes": 10578,
+      "sha256": "ebc04d89e0479af6db15856a02e5d18ae3de18d6a9678d7eb317cb2f0fc8cbbe",
+      "git_blob": "b3e7dae1f6ecf0d66eb04d8ba2634d346ce26745"
+    },
+    {
+      "path": "sources/PRIOR_ALL_WIDTHS_A9.md",
+      "bytes": 12370,
+      "sha256": "4fb844b6d93e4eb9b4a78416c9a33a48873d2aa80846bfe42d8406e4ae7fa505",
+      "git_blob": "d88afc9b9bd874afc99f518b2fe2c6d2718a5962"
+    },
+    {
+      "path": "sources/PRIOR_EVEN_CLOSURE_AUDIT.md",
+      "bytes": 18074,
+      "sha256": "92cf80c1bbcce2983f57d57fc8c2f0df4900b73c799059497057ca0484ff45ec",
+      "git_blob": "9ef72524ab34e44ab1cfb7e3a3a7800d329aaac3"
+    },
+    {
+      "path": "sources/PRIOR_UNIVERSAL_BORDER.md",
+      "bytes": 19008,
+      "sha256": "cdd2ea6c18994227f8e4b357dfd5fa6fc78bfa5928bb89b3e31480c7f24ddc55",
+      "git_blob": "8a13ad2749218954d25d2368d71983664490c57e"
+    },
+    {
+      "path": "sources/PRIOR_WIDTH_ONE_AND_SCHUR.md",
+      "bytes": 26187,
+      "sha256": "c169c6418750c3743f64930cf965f62a518613d519355aebc575bde5d1452342",
+      "git_blob": "5ae1e99d0abb8568b5c826c7e91749aabdc8333b"
+    },
+    {
+      "path": "sources/RECTANGULAR_REDUCTION.md",
+      "bytes": 1502,
+      "sha256": "7824e106c43025544a4bb52deb1c4c1651e1045832e29cc8530122dcd0659fb8",
+      "git_blob": "0f3cfa528c5a55cfef3ec7c5d8e3476ae3673d92"
+    },
+    {
+      "path": "sources/RESEARCH_WORKFLOW.md",
+      "bytes": 1675,
+      "sha256": "b4b4bd28bc8886a576b1b2585da286d6c323bae3ee9a177a7ac43482d5f9407d",
+      "git_blob": "31654a76c02d8d9d5108cc31f32268eb530e61c2"
+    },
+    {
+      "path": "sources/RESTRICTED_CORE_WITH_DEPENDENT_FIRST_FACTORS.md",
+      "bytes": 12245,
+      "sha256": "36bc8a46227cd5988e6823c2baca32ed811400582cdfc01655ae27311abee60d",
+      "git_blob": "17ef0a7361d8d84826fa802e3b1e577a9824a0d0"
+    },
+    {
+      "path": "sources/VERIFICATION.md",
+      "bytes": 2557,
+      "sha256": "b99ab4b338796c5d921340d0796cb3aaab3073ca79c4cef28a7716579e5a9732",
+      "git_blob": "bcec3ec0a1c0ed584594f683baf2ca583a594cfb"
+    },
+    {
+      "path": "verify_bundle.py",
+      "bytes": 2102,
+      "sha256": "0453e94d40e5dab2b4a6a7244519efe620e6b08bf63858b3137309a7af9e8a1e",
+      "git_blob": "fcab25b86b0fa891b8258e7fe4806568f22ded82"
+    }
+  ],
+  "review_targets": [
+    {
+      "target": "boundary/ALL_ODD_BOUNDARY_DETECTORS.md",
+      "sha256": "bd3e5bc61cb1ec9699fc7f07a565bc5a79661fe4d4f2ba4e64c676f6bc499d2c",
+      "reviews": [
+        "audit/BOUNDARY_REVIEW.md",
+        "joint/boundary_literal/INDEPENDENT_BOUNDARY_REVIEW.md"
+      ]
+    },
+    {
+      "target": "boundary/BOREL_WITH_EXTRA_RESIDUAL_ROWS.md",
+      "sha256": "d4810b194cabb25eb16fa13d60f696717e95df7093740a79cfb571fdb4902018",
+      "reviews": [
+        "audit/BOUNDARY_REVIEW.md"
+      ]
+    },
+    {
+      "target": "root/NEAR_QUADRATIC_BOUNDARY_AND_BANDS.md",
+      "sha256": "c8aaceddf50d2cb3bb0e60ab92f6a4bed9c6cf138f18cffff6bdbac0a134a092",
+      "reviews": [
+        "audit/BOUNDARY_REVIEW.md",
+        "boundary/INDEPENDENT_GLOBAL_ARITHMETIC_REVIEW.md"
+      ]
+    },
+    {
+      "target": "joint/HYPERPLANE_NORMAL_POOLING.md",
+      "sha256": "09e6790694583dfaec97c95b914a1a5c9c0410d0a53631c275419abde8b575c0",
+      "reviews": [
+        "audit/HYPERPLANE_ENDPOINT_REVIEW.md"
+      ]
+    },
+    {
+      "target": "joint/FIXED_PAIR_DOMINANCE_OBSTRUCTION.md",
+      "sha256": "85b98d17408c80160f5d0e685b8157e16e1f77b64a9824a833029ef935a89021",
+      "reviews": [
+        "audit/FIXED_PAIR_DOMINANCE_REVIEW.md"
+      ]
+    }
+  ],
+  "verbatim_components": [
+    {
+      "part": "A",
+      "title": "Global boundary and exact width intervals",
+      "path": "root/NEAR_QUADRATIC_BOUNDARY_AND_BANDS.md",
+      "sha256": "c8aaceddf50d2cb3bb0e60ab92f6a4bed9c6cf138f18cffff6bdbac0a134a092"
+    },
+    {
+      "part": "B",
+      "title": "Actual all-odd maximal-reserve detectors",
+      "path": "boundary/ALL_ODD_BOUNDARY_DETECTORS.md",
+      "sha256": "bd3e5bc61cb1ec9699fc7f07a565bc5a79661fe4d4f2ba4e64c676f6bc499d2c"
+    },
+    {
+      "part": "C",
+      "title": "Borel stacking with extra residual rows",
+      "path": "boundary/BOREL_WITH_EXTRA_RESIDUAL_ROWS.md",
+      "sha256": "d4810b194cabb25eb16fa13d60f696717e95df7093740a79cfb571fdb4902018"
+    },
+    {
+      "part": "D",
+      "title": "Alternative proof of an already established hyperplane endpoint",
+      "path": "joint/HYPERPLANE_NORMAL_POOLING.md",
+      "sha256": "09e6790694583dfaec97c95b914a1a5c9c0410d0a53631c275419abde8b575c0"
+    },
+    {
+      "part": "E",
+      "title": "Saturation of a single actual normal batch",
+      "path": "audit/NORMAL_BATCH_SATURATION.md",
+      "sha256": "29b1bf32745e44e0d284ba3859af49977680bc2237dc10343dbca614ee93ef3c"
+    },
+    {
+      "part": "F",
+      "title": "Obstruction to one fixed-pair dominance method",
+      "path": "joint/FIXED_PAIR_DOMINANCE_OBSTRUCTION.md",
+      "sha256": "85b98d17408c80160f5d0e685b8157e16e1f77b64a9824a833029ef935a89021"
+    },
+    {
+      "part": "G",
+      "title": "Concurrent source comparison and stronger prior endpoint theorem",
+      "path": "joint/DENSE_NORMAL_UPDATE.md",
+      "sha256": "b39d83d1b7113239760b93ab446d9c47c908126c67569a7cbd34b6aebf052b24"
+    }
+  ]
+}
