@@ -1,0 +1,61 @@
+{
+  "date_jst": "2026-12-09",
+  "status": "paper deduction plus finite exact regression",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "python_command": "python3 check.py",
+  "result": "PASS",
+  "counts": {
+    "roots": 386,
+    "paths": 643,
+    "forks": 238,
+    "pairs": 279
+  },
+  "fermat": [
+    {
+      "k": 2,
+      "primes": [
+        17
+      ],
+      "nonone_mod5": [
+        17
+      ]
+    },
+    {
+      "k": 3,
+      "primes": [
+        257
+      ],
+      "nonone_mod5": [
+        257
+      ]
+    },
+    {
+      "k": 4,
+      "primes": [
+        65537
+      ],
+      "nonone_mod5": [
+        65537
+      ]
+    },
+    {
+      "k": 5,
+      "primes": [
+        641,
+        6700417
+      ],
+      "nonone_mod5": [
+        6700417
+      ]
+    }
+  ],
+  "scope": "Locally valid plus-closed trees and arithmetic controls only; no actual E witnesses",
+  "lean": "Not run for new theorem",
+  "official": "Not submitted",
+  "limitations": [
+    "No terminal-denominator upper bound",
+    "No e-independent absolute bound on a",
+    "No fixed-e finiteness proof",
+    "No claim of historical priority"
+  ]
+}
