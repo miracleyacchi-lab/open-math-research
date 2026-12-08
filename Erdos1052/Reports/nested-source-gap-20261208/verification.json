@@ -1,0 +1,36 @@
+{
+  "audit": {
+    "active_word": 1162,
+    "block_checks": 4829,
+    "exact_E": 3,
+    "exact_E_cuts": 312,
+    "forest_cuts": 2047,
+    "genuine_bad_even_local_forest": 1,
+    "mark_checks": 12430,
+    "mod3_admissible": 8,
+    "mod3_cases": 1530,
+    "nonsmooth_core": 279,
+    "partial_word_prefix": 75,
+    "prime_return_jump": 25,
+    "synthetic_forests": 240,
+    "word_detector": 4000
+  },
+  "nested": {
+    "active_nested": 1922,
+    "independent_prime_checks": 10,
+    "nested_cuts": 6341,
+    "nested_words": 1200
+  },
+  "audit_repeat_identical": true,
+  "nested_repeat_identical": true,
+  "local_lean_exit": 127,
+  "prior_run": 47995562669,
+  "prior_result": "failure at TwoSourceGapArithmetic.lean:10 omega; current main source revised, correction not yet verified here",
+  "local_sha256": {
+    "proof": "48cc86925fe925d11b8804104f0ec84ba3c620a495e832c47f82129c2013edc0",
+    "audit": "9ef024ad18955fd8f3156bbf93210ca550e4176a7b7ec823d6ba35bb172f97c1",
+    "nested": "92b65c1db3f99e800460e69f7a7ddfcacdd37fd87db0d328a933510ee6aecf7a",
+    "lean": "37211b241f7e090fb0827eea8199bb5c27f5340c44968865dcde5f43c2ac43ea"
+  },
+  "scope": "Counts overlap; exact controls, synthetic not H2, no proof by tests. Trial division independent for local counterexample, nested cut arithmetic separate implementation. No full Lean or official check."
+}
