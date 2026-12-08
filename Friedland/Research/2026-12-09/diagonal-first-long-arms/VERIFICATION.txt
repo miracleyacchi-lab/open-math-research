@@ -1,0 +1,17 @@
+integer determinants 378,-33; balanced arithmetic profiles 222108
+odd triple residual exact determinant -33
+structured symmetric checks 352 failures []
+SHEAR 9 9 1009 binary diag 369 residual 360 / 360 full 729 / 729
+SHEAR 9 9 1013 binary diag 369 residual 360 / 360 full 729 / 729
+SHEAR 9 9 1009 multi diag 369 residual 360 / 360 full 729 / 729
+SHEAR 9 9 1013 multi diag 369 residual 360 / 360 full 729 / 729
+SHEAR 11 12 1009 binary diag 792 residual 792 / 792 full 1584 / 1584
+SHEAR 11 12 1013 binary diag 792 residual 792 / 792 full 1584 / 1584
+SHEAR 9 9 1009 identity diag 369 residual 276 / 360 full 645 / 729
+SHEAR 9 9 1013 identity diag 369 residual 276 / 360 full 645 / 729
+
+Initial odd-triple fixture singular: l3(w2)=l3(w3)=-2; corrected w3=(11,14).
+Initial structured a9,q5 both endpoints rank134/135 at both primes; l1 evaluations 73,73 in first triple plane. Change last extra coordinate 73 to74, both ranks135. Degenerate witnesses, not counterexamples.
+Initial full verification timed out after five completed shear checks. Optimized elimination and reran.
+Remote compact.py is the executed determinant/arithmetic subset; full verification code/log in local packet, not claimed remote full replay.
+Lean candidate uncompiled, no local lean/lake, no checker/axiom audit.
