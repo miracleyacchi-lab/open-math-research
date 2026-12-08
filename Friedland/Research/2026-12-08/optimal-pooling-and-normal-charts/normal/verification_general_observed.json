@@ -1,0 +1,21 @@
+{
+  "status": "STOPPED_AT_SPECIALIZED_RANK_DROP",
+  "script": "verify_general.py",
+  "completed_first_prime": 1009,
+  "completed_first_prime_shapes": 201,
+  "failure": {
+    "q": 8,
+    "p": 5,
+    "w": 4,
+    "k": 9,
+    "prime": 1013,
+    "coefficient_seed": 82169,
+    "observed_rank": 35,
+    "generic_bound": 36,
+    "raw_entrywise_identity": "PASS",
+    "actual_product_basis": "PASS",
+    "actual_evaluation_rank": "PASS"
+  },
+  "rerun_with_new_random_coefficients": false,
+  "interpretation": "This particular auxiliary randomized finite-field specialization drops rank. It is preserved as observed; the general disjoint-block statement relies on its paper proof. The main pooling theorem has a separate deterministic witness and separate passing finite-field and rational raw controls."
+}

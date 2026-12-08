@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "Exact symbolic identities and literal augmented-matrix transcription controls; arbitrary exponent conclusions follow from NU1_CHAIN_RECEIVERS.md.",
+  "proof_sha256": "a107b205970576bbebb8309a014f7ed5bf624da479d43db1be763aac023088b7",
+  "script_sha256": "fba8f037a1d216e7e3970bcb66f6853978b6efbecc6bf612f319650e17dafb37",
+  "symbolic_chains": [
+    {
+      "slices": 5,
+      "marks": 2,
+      "output": 3,
+      "reserve": 3,
+      "arbitrary_q_minor": "-q**4*(q - 1)**2",
+      "high_monomial_minor": "62*x**4*(x - 2)*(x - 1)*(2*x - 1)*(8*x - 1)",
+      "all_pairwise_C_minors_nonzero": true
+    },
+    {
+      "slices": 7,
+      "marks": 3,
+      "output": 5,
+      "reserve": 4,
+      "arbitrary_q_minor": "-q**9*(q - 1)**3",
+      "high_monomial_minor": "62*x**4*(x - 2)*(x - 1)*(2*x - 1)*(8*x - 1)",
+      "all_pairwise_C_minors_nonzero": true
+    }
+  ],
+  "literal_cases": [
+    {
+      "pattern": "five_triple",
+      "columns": 3,
+      "residual_rank": 3,
+      "actual_augmented_rank": 8
+    },
+    {
+      "pattern": "five_pair",
+      "columns": 2,
+      "residual_rank": 2,
+      "actual_augmented_rank": 7
+    },
+    {
+      "pattern": "seven_quintuple",
+      "columns": 5,
+      "residual_rank": 5,
+      "actual_augmented_rank": 12
+    },
+    {
+      "pattern": "seven_three_plus_two",
+      "columns": 5,
+      "residual_rank": 5,
+      "actual_augmented_rank": 12
+    },
+    {
+      "pattern": "seven_two_plus_two",
+      "columns": 4,
+      "residual_rank": 4,
+      "actual_augmented_rank": 11
+    }
+  ],
+  "five_cell_partition_count": 7,
+  "seven_equal_exponent_output_rank": 4
+}

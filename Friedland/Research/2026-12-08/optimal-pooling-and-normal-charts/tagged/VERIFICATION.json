@@ -1,0 +1,524 @@
+{
+  "status": "PASS",
+  "same_integral_recipe_for_both_primes": true,
+  "script_sha256": "3d3d42ad54b29f1046b004562634d828fa6885c45ad981fe1e2a01cd4d3ab820",
+  "checks": [
+    {
+      "prime": 1009,
+      "local_partial_ranks": [
+        106,
+        106,
+        106
+      ],
+      "local_extra_arm_ranks": [
+        2,
+        2,
+        2
+      ],
+      "tagged_determinants": [
+        512,
+        367,
+        43
+      ],
+      "image_plane_normals_determinant": 865,
+      "cross_sector_prefixes": [
+        {
+          "ordered_anchors": [
+            0,
+            1
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        },
+        {
+          "ordered_anchors": [
+            0,
+            2
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        },
+        {
+          "ordered_anchors": [
+            1,
+            0
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        },
+        {
+          "ordered_anchors": [
+            1,
+            2
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        },
+        {
+          "ordered_anchors": [
+            2,
+            0
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        },
+        {
+          "ordered_anchors": [
+            2,
+            1
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        }
+      ],
+      "global_format": [
+        3,
+        18,
+        18
+      ],
+      "own_count": 21,
+      "baseline_external_count": 63,
+      "additional_external_count": 2,
+      "baseline_rank_from_exact_sector_decomposition": 966,
+      "literal_baseline_annihilates_block_kernel": true,
+      "pooled_response": [
+        [
+          797,
+          904,
+          342,
+          85,
+          0,
+          0
+        ],
+        [
+          963,
+          224,
+          820,
+          109,
+          0,
+          0
+        ],
+        [
+          697,
+          71,
+          764,
+          584,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          342,
+          85,
+          190,
+          90
+        ],
+        [
+          0,
+          0,
+          820,
+          109,
+          80,
+          445
+        ],
+        [
+          0,
+          0,
+          764,
+          584,
+          934,
+          532
+        ]
+      ],
+      "pooled_response_determinant": 893,
+      "odd_extra_arm_control": {
+        "two_anchor_rank": 3,
+        "residual_dimension": 1,
+        "projection_to_each_anchor_rank": 1,
+        "one_tag_augmented_rank": 4,
+        "three_anchor_one_arm_two_tags_rank": 6,
+        "actual_reduced_rows": [
+          [
+            797,
+            904,
+            342,
+            85,
+            0,
+            0
+          ],
+          [
+            963,
+            224,
+            820,
+            109,
+            0,
+            0
+          ],
+          [
+            697,
+            71,
+            764,
+            584,
+            0,
+            0
+          ],
+          [
+            306,
+            42,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            76,
+            144,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            681,
+            1008
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            40,
+            969
+          ]
+        ]
+      },
+      "dense_original_augmented_rank": 972
+    },
+    {
+      "prime": 1013,
+      "local_partial_ranks": [
+        106,
+        106,
+        106
+      ],
+      "local_extra_arm_ranks": [
+        2,
+        2,
+        2
+      ],
+      "tagged_determinants": [
+        150,
+        400,
+        3
+      ],
+      "image_plane_normals_determinant": 325,
+      "cross_sector_prefixes": [
+        {
+          "ordered_anchors": [
+            0,
+            1
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        },
+        {
+          "ordered_anchors": [
+            0,
+            2
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        },
+        {
+          "ordered_anchors": [
+            1,
+            0
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        },
+        {
+          "ordered_anchors": [
+            1,
+            2
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        },
+        {
+          "ordered_anchors": [
+            2,
+            0
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        },
+        {
+          "ordered_anchors": [
+            2,
+            1
+          ],
+          "ranks": [
+            84,
+            87,
+            90,
+            93,
+            96,
+            99,
+            102,
+            105,
+            108
+          ]
+        }
+      ],
+      "global_format": [
+        3,
+        18,
+        18
+      ],
+      "own_count": 21,
+      "baseline_external_count": 63,
+      "additional_external_count": 2,
+      "baseline_rank_from_exact_sector_decomposition": 966,
+      "literal_baseline_annihilates_block_kernel": true,
+      "pooled_response": [
+        [
+          326,
+          14,
+          358,
+          864,
+          0,
+          0
+        ],
+        [
+          341,
+          0,
+          515,
+          155,
+          0,
+          0
+        ],
+        [
+          741,
+          468,
+          947,
+          783,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          358,
+          864,
+          157,
+          212
+        ],
+        [
+          0,
+          0,
+          515,
+          155,
+          381,
+          641
+        ],
+        [
+          0,
+          0,
+          947,
+          783,
+          183,
+          215
+        ]
+      ],
+      "pooled_response_determinant": 374,
+      "odd_extra_arm_control": {
+        "two_anchor_rank": 3,
+        "residual_dimension": 1,
+        "projection_to_each_anchor_rank": 1,
+        "one_tag_augmented_rank": 4,
+        "three_anchor_one_arm_two_tags_rank": 6,
+        "actual_reduced_rows": [
+          [
+            326,
+            14,
+            358,
+            864,
+            0,
+            0
+          ],
+          [
+            341,
+            0,
+            515,
+            155,
+            0,
+            0
+          ],
+          [
+            741,
+            468,
+            947,
+            783,
+            0,
+            0
+          ],
+          [
+            188,
+            438,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            940,
+            348,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            910,
+            747
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            895,
+            305
+          ]
+        ]
+      },
+      "dense_original_augmented_rank": null
+    }
+  ],
+  "arithmetic": {
+    "rounding_and_packing_cases": 338000,
+    "critical_example": {
+      "a": 27,
+      "m": 36,
+      "r": 361,
+      "G": 7,
+      "D": 3,
+      "v": 4,
+      "t_per_donor": 27,
+      "pairs_per_donor": 7,
+      "extra_arms": 1,
+      "new_pairs_per_receiver": 3,
+      "old_total_demand": 28,
+      "new_total_demand": 21
+    }
+  }
+}

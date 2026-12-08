@@ -3299,3 +3299,337 @@ M (paper theorem and exact bounded arithmetic remainder), C (exact executed fini
 M (paper theorem using previous exchange block theorems), C (executed arithmetic and five actual modular controls), P (uncompiled Lean arithmetic candidate), O (assigned parent Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2 OPEN). Start main fbac3b3798cd9aafb0a563f976ba12b1992bc35f, ledger 06298bb1fb9300a60321b571ea01f317d7f3f63a. Preappend head fbac3b3798cd9aafb0a563f976ba12b1992bc35f, ledger 06298bb1fb9300a60321b571ea01f317d7f3f63a. Read source/workflow/verification, prior exchange proof, previous full-relation jet and concurrent tail entry. Previous run47999675517 completed success, no independent archive-wide reproof. [Proof](Research/2026-12-08/exchange-deletion-incidence/PROOF.md), [budget](Research/2026-12-08/exchange-deletion-incidence/budget.py), [audit](Research/2026-12-08/exchange-deletion-incidence/AUDIT.md). For all a>=9,m>=a, symmetric block remains onto after deleting any <=l labels (l=1 for a<100, floor(a²/128) otherwise); exact arithmetic covers all unbounded dimensions with 890 finite remainder cases, 39890 extra controls. Kernel projects onto every such block subset. For every nonzero alternating conormal F, rank(U->H(U)^*F)>=2l, so any fixed projective Z dim<2l detected generically, rank H>=min(delta,2l); joint images span Q. For any support of size j, local two kernel directions force rank H<=j(a+m-3). If complementary S0 onto then rank H<=delta+sigma-2j, impossible for full first jet at perfect budget delta>0. Actual GF1009/1013 five completed controls; sixth timed out. New [ExchangeDeletionBudget.lean](../ResearchVerification/Friedland/ExchangeDeletionBudget.lean) arithmetic consequence ONLY, no local Lean, geometric theorem not formalized. Atomic publication requested; new CI unconfirmed. Remains sharp incidence on entire conormal or mixed actual slopes outside independent deletion regime. No old-repo writes, official submission, priority or full conjecture claim.
 
 - Follow-up sharp actual sparse-support theorem: h=floor(am/2)-r>=a-1, j0=min(l,floor(m/2),floor(h/(a-1)))>=1. For every j<=min(floor(m/2),floor(h/(a-1))), remove j(a-1) marks from the full alternating 2/3-group construction, preserving protected odd partners in a distinguished 2-group. Actual radial pair columns gain j(a-1), extra long columns gain j(m-2), with per-cell independent first lines, yielding EXACT augmented alternating gain j(a+m-3). For j<=j0 intersect the nonempty common-factor open with S0 deletion surjectivity; exact supported H rank, generic H lower bound max(min(delta,2l),j0(a+m-3)). This solves sparse-support noncancellation but not dense mixed independence. [Full local verification source](Research/2026-12-08/exchange-deletion-incidence/verify.py), [partial executed log](Research/2026-12-08/exchange-deletion-incidence/verify.log), [protected-pair script](Research/2026-12-08/exchange-deletion-incidence/sharp.py), [10/10 completed log](Research/2026-12-08/exchange-deletion-incidence/sharp.log). Raw local SHA256 verify.py ceb5cb06fb75e4626534e93e328da288eb75de697a86c18e567d4a08b2872393; verify.log 394810a3267ce85d8ec9199974d21e3703d5ae0b3677091a66892f95ed7d4db8; sharp.py 7fd21550f152567c2fe964cb39614d495da79b95d9e3ea84d322f728fe7c650a; sharp.log cf257e5338db1c21e7e770c351d58df2f6e9e928201132ba3fbb021cbe5f2503; local detailed proof ffac827e62a11b5e71a8034e94e29ecbcd3772a505902adc695df890a4113071. Initial atomic commit ce07937ac4a9ef888341b69c2840fbc3ba2a75ef, proof/Lean/root/ledger readback all exact; run48009781589 pending at check. This follow-up is documentation/code only, no extra active Lean change. No full proof claim.
+
+
+<!-- prior-completed-package-import-20261208 -->
+The following uniform-collision-receivers entry and its original evidence package were completed in an earlier continuation and remained untracked at discovery. They are archived here unchanged as prior work. Historical CI observations refer only to their recorded exact commits; later concurrent exchange results retain their own verification status.
+
+<!-- uniform-collision-receivers-20261208 -->
+## 2026-12-08 — Full five-sevenths nu1 detection, eleven-fourteenths tails, actual donor jets and five-slice partial tangents
+
+M (independently reviewed general paper theorems), C (exact symbolic,
+arithmetic and fixed modular certificates), V (an active arithmetic
+proof repair with successful full-project Lean CI), O (assigned parent
+`Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2` remains
+OPEN). Mathematical starting snapshot
+`379710d8598533955cb30991f5e45adf193c2632`; prior Friedland ledger blob
+`d4ab4c56451d69e99f598da9876a1b1f3c5022fe`. Concurrent changes through
+the verification repair concerned other research/verification and are
+preserved. [Outcome and complete file guide](Research/2026-12-08/uniform-collision-receivers/README.md).
+
+Final integration fetched main `0bea10d4cb69d57df173605e10be11ba14f9c4a9`:
+the concurrent full-relation-jet-valuation paper, atomic
+FullRelationJetBudget module/import, nine archived submission candidates
+and their delivery report, and Erdős reports are preserved. The new
+Friedland proof/ledger and the submission report were read; see
+[reconciliation](Research/2026-12-08/uniform-collision-receivers/CONCURRENT_RESEARCH_RECONCILIATION.md).
+Those concurrent additions are not counted as this bundle's new results.
+
+### Full nu1 cap and exact critical tails
+
+[Full nu1 theorem](Research/2026-12-08/uniform-collision-receivers/nu1/FULL_NU1_FIVE_SEVENTHS_CAP.md),
+SHA256 `478d85bc5c96ec289a903b361ae0abae92daad1103430ffe76cb033daff396de`:
+for every odd a>=97 and positive gamma=4k-a, **7gamma<=5a** suffices for
+universal actual detection of every gamma-plane in the entire core
+conormal at a fixed independent star tuple. Exactly k mixed marks and
+a homogeneous strip columns are used. All actual corrections, rank
+strata, fixed-plane types, large/small projections and first-direction
+stripes are included. The head may depend on the plane; unrestricted
+expected-core openness and the original stacking interface are retained.
+
+New ingredients are the sharp actual-p quotient-line pencil bound ell,
+the saturated two-relation classification and actual source recovery,
+and actual five/seven-chain receivers. The latter have output/reserve
+dimensions 3/3 and 5/4. Seven-block columns cover every pattern of at
+most five cells except five equal exponents. General ordered allocation
+and lexicographic determinant weights exclude this bad pattern and
+prevent cancellation with repeated first factors. Whole outside-W
+stripes use the quotient of the full W base column. Local proof SHA256
+`a107b205970576bbebb8309a014f7ed5bf624da479d43db1be763aac023088b7`.
+Root and independent reviews found no gap. Controls: 423585 parameter
+cases, 49953 endpoints, symbolic chain minors and five literal augmented
+systems. Controls protect transcription, not the all-dimensional proof.
+
+[Both-parity tail](Research/2026-12-08/uniform-collision-receivers/IMPROVED_BOTH_PARITY_TAIL.md),
+SHA256 `a1438ff4db90057d86a18a6f7bef467bf1845b9374e3a04bbd98c132e747a060`:
+G1new=4floor(3a/7)-a and the frozen
+G3=4min(floor((41a-116)/45),floor(10a/11))-3a.
+With h_nu=(a+nu-2)/2,
+Z_nu(g)=a h_nu^2-((nu a+g)/4)(a+2h_nu-2),
+M_nu(g)=h_nu+2ceil(Z_nu(g)/g), every odd a>=257 has
+M1(G1new)<M3(G3). Thus the exact contiguous start from these two
+complete cap intervals is **T7=M3(G3)-1**. A uniform sufficient bound
+for BOTH parities is **ceil(11a^2/14+10a+600)**; for odd a>=1277 the
+sharper bound ceil(11a^2/14+83a/98+13) also holds.
+The point count remains exactly ceil(am²/(a+2m-2)); gammaD=C+4sigma
+and qgamma-Z_nu= sigma include every ceiling carry. Fixed factors in
+Fin(2am²+1) precede forall T, and all three original tangent arms remain.
+This is not a maximum-rank assertion. Exact starts at a257,301,1001,10001
+are 54484,74186,788600,78591132, compared with the previously published
+55210,75018,833390,83333890. Retain all earlier coverage. Exact controls
+check 49873 endpoints,196658 critical widths and the two positive-shift
+polynomial identities; independent reviews verify final hashes.
+
+### Actual multi-group donor construction
+
+[Repeated-pair donor theorem](Research/2026-12-08/uniform-collision-receivers/matrix/REPEATED_PAIR_DONORS.md):
+for first dimension2, t<=m own long pairs, repeated-slope clusters n_j,
+h=m-t,b_j=n_j(n_j-1),b=sum b_j, conditions
+2max n_j<=t and 2max b_j<=b give exact generic conormal
+[2mh+b-2E]+ after E actual external first arms. Core, strips and
+different-color head cells are eliminated by actual rank-one probes
+with gain2 at every prefix. The one-double-pair base is treated by a
+separate literal certificate, not the balance lemma.
+
+[Localized donor transfer](Research/2026-12-08/uniform-collision-receivers/matrix/DONOR_COLLISION_TRANSFER.md):
+move one member of an equal-first-vector pair to x+tau u. The two
+original long-arm differences divided by tau are exactly
+u tensor y_i tensor z_j and u tensor y_j tensor z_i. Assigning disjoint
+pairs to different first summands gives a block diagonal jet map on
+their conormals. With saturated donors and actual tagged receiver
+injection, the original full tangent matrix is full at nonzero tau.
+This does not assume independent abstract receiver images or arbitrary
+attainable quota planes.
+
+[Tagged receivers](Research/2026-12-08/uniform-collision-receivers/matrix/TAGGED_TRIPLE_RECEIVER.md)
+use fixed six-wide anchors and ordinary three-wide sectors. With 3|m,
+m>=6v, t=m+v, E0=m(m+2-2v)/3-(m+v), v disjoint tagged external pairs
+give 2v cross rows detecting the 2v-dimensional base conormal; extra
+external arms only shrink it. The new anchor-anchor cross type has its
+own fixed all-prefix certificate. Six literal certificates over
+GF1009/GF1013 were independently reconstructed using another elimination
+implementation: tagged triple106->108, one-pair donor72, and anchor
+cross84,87,...,108.
+
+[General criterion](Research/2026-12-08/uniform-collision-receivers/matrix/MULTI_RECEIVER_DONOR_CRITERION.md):
+a=3G+2D,3|m,m>=6v; donors have2<=p_l,2p_l<=t_l<=m.
+For r=G(m+v)+sum t_l, require r>=m(m+2-2v)/3,
+r-t_l>=m(m-t_l)+p_l, and sum p_l>=Gv. Then r actual complete
+tangents span. Example(a,m,r)=(27,36,361), G7,D3,v4, each donor
+t27,p10 satisfies all hypotheses at the exact critical count.
+Neither this numerical example nor the near-cube family is claimed new
+to the literature. The latter was already known by Friedland(5.6) and
+earlier internal allocation/divisibility. The previous single-mixed-
+point normalized determinant is not proved by this different donor arc.
+
+### Five-slice partial tangents and allocation
+
+[Five-slice theorem](Research/2026-12-08/uniform-collision-receivers/literature/FIVE_SLICE_PARTIAL_TANGENTS.md),
+SHA256 `e0b7ff51fa6bfad77cf86a266d82405e6d9ee71e43c37dbf92d4bf0b055a3f42`:
+for t>=m, q=floor((t-m)/3), p=t-m-3q in{0,1,2},v=m-2q-p>=5,
+the exact conormal of t full tangents plus E external first arms is
+**[5m²-t(2m+3)-5E]+** for every E. Width-two satellites contribute15
+actual derivative directions apiece; five-satellite packages have
+residual dimensions divisible5 and precede a final joint anchor.
+This gives the triangular optimal-prefix proof in every dimension.
+All106 fixed templates passed at both primes(212 records), with
+every satellite gain and external prefix checked. Independent reviews
+audited the original dependence rows, projected supports, shared anchor
+parameter space and full assembly; they do not claim all212 modular
+eliminations were independently rerun. A width-four coordinate anchor
+has a genuine invisible12-dimensional subspace, so that invalid
+extension is explicitly excluded by v>=5.
+
+[Allocation corollary](Research/2026-12-08/uniform-collision-receivers/literature/FIVE_SLICE_ALLOCATION_COROLLARY.md):
+for every odd a>=13,m>=a, the exact base/promoted counts for size5
+automatically lie in the theorem's range. Add size5 to the existing
+2/3/4 pure allocation bound, then apply unchanged primitive Pluecker
+divisibility. Exact comparison on5780 formats improves raw zero bounds
+762->1262 and the same divisibility-adjusted zero bounds790->1306.
+These compare two specified sufficient criteria, not worldwide new
+solutions or the union of all historical coverage.
+
+### Latest Lean proof failure repaired; full CI passed
+
+The concurrent module at c5a7ce6 failed its `unitStepModThree` proof,
+after version/import preflight passed. The sole omega tactic was
+replaced by explicit quotient/remainder decomposition and the two
+nonzero residue cases, without changing its theorem or weakening any
+gate. Repair commit **9c881cd70fe8cd8575a1c28f7db039f8b83958cd** passed
+[run47998344205](https://github.com/miracleyacchi-lab/open-math-research/actions/runs/47998344205),
+job147247116187:264 active modules, strict build,676941ms kernel replay,
+**1751 audited declarations** within propext/Classical.choice/Quot.sound.
+Verification fingerprint
+`7a33426d8f7391abece6cf5572d5e981a5ab4fbb12cf03b96090a74a4ce7a8c7`.
+The full decoded successful log and exact source/failure evidence are
+preserved; see [CI_STATUS.md](Research/2026-12-08/uniform-collision-receivers/CI_STATUS.md).
+No new geometry was added as an active Lean proof in this bundle.
+The previous pin/import/atomic-publication/concurrency repair remains.
+
+The subsequent concurrent active module was then verified separately:
+run **47999675517**, job147253464297 at exact commit
+`4073a052bb6c0ebaf62ceb9c6a1ba74eaab697b0` completed SUCCESS at
+15:26:50 JST. All265 active modules, strict build,688758ms kernel replay
+and **1753 audited declarations** passed. Input fingerprint
+`15039e1abbd8d4cbda00fe3e7323d0bc90cfe7b6d92b29fc789154ebaae1a045`.
+All269 input files match integration base0bea10d byte for byte; unchanged
+workflow/preflight controls are also checked. Complete log and metadata
+are saved in controls/LATEST_LEAN_VERIFICATION.json. Neither run covers
+the nine inactive archived official candidates or their official checker.
+
+[History and primary sources](Research/2026-12-08/uniform-collision-receivers/HISTORY_AND_SOURCES.md)
+retains the prior indexed archive integrity audit and distinguishes it
+from complete independent reproof. Reopened Friedland,AOP,BFZ,BC,JJ2026,
+the2026 rigidity paper and official FormalConjectures. No whole-world
+literature exhaustiveness, priority claim, official submission or full
+parent completion is asserted. Source and artifact manifests plus
+final-hash independent reviews accompany the bundle. Publication uses
+one tree, the latest ledger prefix and a nonforced expected-head update;
+readback checks every saved file.
+
+**Next obligations:** cover all remaining smaller widths with actual
+critical-budget constructions; sharpen tagged receiver costs and handle
+other width residues; improve the now-controlling nu3 full cap; formalize
+the complete geometric interfaces in Lean. The full parent remains OPEN.
+
+
+<!-- optimal-pooling-and-normal-charts-20261208 -->
+## 2026-12-08 — Optimal actual receiver pooling, closed donor capacity, and shared normal slots
+
+M (general paper proofs, independently reviewed at final source hashes),
+C (executed exact modular, rational and integer controls), O (assigned
+`Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2` remains
+OPEN). [Complete continuation and file guide](Research/2026-12-08/optimal-pooling-and-normal-charts/README.md).
+Historical baseline main `92cfeb06a45f9012445cc0b36f3b261a6b75b287`.
+The completed but previously untracked uniform-collision-receivers package
+is archived separately as PRIOR work; its eleven-fourteenths tail and
+five-slice theorem are not counted again as new results. Its original
+manifest and bundle verifier passed after the copy. The concurrent
+exchange-symmetric-pencil commit `4395269aae5d61bfcb4ab46792bbdde0b3dc9ccb`
+and the later exchange-deletion-incidence commit `ce07937ac4a9ef888341b69c2840fbc3ba2a75ef`
+were read and preserved before append, together with other-problem changes;
+see [reconciliation](Research/2026-12-08/optimal-pooling-and-normal-charts/CONCURRENT_RECONCILIATION.md) and
+[deletion-reserve addendum](Research/2026-12-08/optimal-pooling-and-normal-charts/CONCURRENT_DELETION_ADDENDUM.md).
+
+The subsequent protected-pair refinement at `b09307fae8336bb9cb4f2863471c926f55aded2b` was also read and preserved;
+[latest comparison](Research/2026-12-08/optimal-pooling-and-normal-charts/CONCURRENT_LATEST.md) records its sharper sparse-support gain and still-open dense mixed case.
+
+### Actual external arms attain the optimal tagged-pair demand
+
+[Receiver proof](Research/2026-12-08/optimal-pooling-and-normal-charts/tagged/PROOF.md),
+SHA256 `2eb3529bc56a5de2735d036b3382444891bd46cb4374856a3f03c31658040525`:
+for v>=1,3|m,m>=6v,t=m+v,E0=m(m+2-2v)/3-(m+v), every e>=0 actual
+additional external first arms give generic conormal dimension [2v-3e]+.
+Any w=ceil([2v-3e]+/2)=max(0,v-floor(3e/2)) designated disjoint pairs
+of external labels supply injective tagged cross equations with ONE
+common actual u per pair. This w is minimal by the universal dimension
+count; no generic independence is assumed for that lower bound.
+
+The existing width-six anchors leave two-dimensional K_i with injective
+actual evaluations L_i into C^3. Two pooled rank-one long pairs connect
+three anchors; the same L_2 in both equations and zero triple-plane
+intersection kill all six residual dimensions. For odd e, the last
+arm connects TWO remaining anchors, leaves one line projecting
+injectively to either anchor, and one existing tag kills it. Thus exact
+corank and optimal pair demand hold at one actual specialization, with
+no lost final scalar equation. All sector ranks and plane conditions
+intersect in the same irreducible actual-factor space. Specified tags
+can lie in the base E0 labels since E0>=2v>=2w.
+
+For a=3G+2D with heterogeneous receiver v_g, e_g=r-m(m+2-2v_g)/3>=0,
+the actual collision-transfer criterion now requires total donor pairs
+at least sum_g max(0,v_g-floor(3e_g/2)), retaining each donor's original
+2<=p_i,2p_i<=t_i<=m and r-t_i>=m(m-t_i)+p_i. This is a conditional
+critical-rank theorem, not a proof of allocation feasibility for every
+odd square. In the already known (27,36,361) example the same own-point
+allocation now uses p_i=7, supply21 instead of the old required28.
+No newly solved numerical format is asserted.
+
+### Closed elimination of ALL donor point and pair variables
+
+[Capacity theorem](Research/2026-12-08/optimal-pooling-and-normal-charts/tagged/DONOR_CAPACITY.md),
+SHA256 `78f7d7552ac0e744933230ff88dffe0ad8f7d791c5e366ec79ea6bf69bc14f18`:
+put H=m^2-r,h=m-1,T=r-sum_g(m+v_g),tau=max(4,ceil((H+2)/h)),
+p0=min(floor(tau/2),h*tau-H),delta=floor(tau/2)-p0. Feasibility is
+tau<=m and Dtau<=T<=Dm. For nl<=S<=nu define
+F(n,S,l,u)=(S-o)/2 with
+o=max(S mod2,n(l+(l mod2))-S,S-n(u-(u mod2)),0), and F(0,0,l,u)=0.
+This is the exact maximum sum floor(t_i/2) over interval counts of
+total S, proved constructively by minimizing the number of odd counts.
+If delta=0, Pmax=F(D,T,tau,m). Otherwise j=min(D,T-Dtau),
+Q=T-(D-j)tau and Pmax=(D-j)p0+F(j,Q,tau+1,m), with j0 giving Dp0.
+Only t=tau can lose capacity; a one-point exchange activates donors
+without reducing supply. No integer search over donor variables remains.
+For the specified receiver choices, feasibility plus Pmax>=sum w_g
+is exactly the donor gate. Failure is not a defectivity proof.
+
+### Actual projected-normal image dimension on a general arithmetic region
+
+[Normal proof, Section11](Research/2026-12-08/optimal-pooling-and-normal-charts/normal/PROOF.md),
+SHA256 `a91ceb758f2faa782736148dac3189eafb0d224014526521538171a7a9d1a889`:
+p,k>=1,q>=w>=2,d=p+q,dim B=k+w,t=dw-q. For generic fixed actual
+rank-one pairs spanning P and generic fixed y*, the image of
+Y->ev_y*((P+A tensor Y)^perp), Gr(k,B)-->Gr(q,A*), has dimension
+**I=min(kw,pq)** whenever **q-gcd(q,w)<=w(w-2)**. This includes every
+w<=q<=w(w-2)+1 for w>=3 and q=w*l,1<=l<=w-1, for all p,k.
+
+The literal common rank-one basis and normalized differentiation give
+D_alpha,j=ell_alpha tensor sum n_i a_ji-(ell_alpha,i n_i)_i tensor sum a_ji.
+Zero-sum actual lifts spanning U_j,dim U_j<=w-1, realize arbitrary
+ell_alpha tensor v_alpha,j with shared ell_alpha. One positive rational
+Vandermonde list and consecutive q-cell root intervals in w-cell slots
+give min(kw,pq) independent rows. The gcd bound keeps each root within
+w-1 slots; q>=w prevents repeated normals within a slot. A nonzero
+minor at ONE factor tuple gives the generic fixed-pair quantifiers.
+The earlier direct-block lower bound remains a lower bound outside its
+exact range. The new theorem alone does not solve arbitrary square
+tensor allocation, and (w,q)=(3,5) is not covered for all p,k.
+
+### Uniform cut feasibility and the exact scalar obstruction
+
+[Cut/quiver proof](Research/2026-12-08/optimal-pooling-and-normal-charts/cuts/PROOF.md),
+SHA256 `049a4b259e7aa9548d5f87cfc4d89e7a63c487a5d4c88982c67cc7d09e89baf2`:
+EVERY square critical budget 3<=a<=m admits an integral allocation
+passing every unrestricted label-subset cut with the exact generic
+actual capacity min(H,k(2m-k-1)),k<=m. The flow has label capacity
+2(m-1), label-axis capacity m-1 and axis demand H=m²-r. All mincuts
+reduce to r>=m and2r(m-1)>=aH, automatic at the critical ceiling.
+The excluded family a3,m2s+1 also passes all cuts although true generic
+rank is3s+2 rather than3s+1. Thus these counts alone cannot prove
+actual scalar tangent independence.
+
+For actual selected U_i inside V_i of total dimension aH, invertibility
+of sum x_i tensor U_i is exactly Hom(M,N_x)=Ext1(M,N_x)=0 for the
+inclusion-star quiver. Weight(-a;+1,...,+1) membership in the orbit
+semigroup at THIS actual representation is the scalar determinant
+condition. Semistability only supplies a positive multiple of the
+weight, hence a matrix blowup. Specific orbit saturation is still
+required. At a>=5 the faithful inclusion-star has at least five leaves,
+zero annihilator and wild path algebra, so the cited tame-quotient
+theorem is not automatic. The old slope-torus scalar/ncrank gap is
+inherited. The actual 3x3x3 control has common two-space Sym²/R and
+sum dim(U_i intersect W)>=7>6, missed by all label cuts.
+
+### Verification and scope
+
+Independent final-hash symbolic reviews cover both positive geometric
+proofs and the donor arithmetic formula; root independently reviewed
+the new cuts, actual derivatives, quantifiers and dependency interfaces.
+Root replayed final donor controls including the unreduced1014x972
+matrix of rank972 overGF1009; both primes1009/1013 use the SAME integer
+anchor recipe and pass all odd-e/cross-sector controls. Rounding and
+packing338000cases; capacity3159parity-DP and1613100original-capacity-DP
+comparisons. Deterministic normal controls:96literal finite-field
+systems and4exact rational raw solves, all entrywise equal to the
+slot construction. Cuts:33226critical arithmetic,175integral flows
+with allsubset capacities,500exceptional counts,8actual Hom controls.
+Finite checks supplement the universal proofs. The auxiliary generic
+normal specialization rank35 instead of36 overGF1013 is retained with
+its entrywise-agreement result, not silently resampled; the deterministic
+main construction is independent.
+
+History replay:334ledger headings,1187distinct Markdown destinations,
+1322archived aliases to1105unique bodies,41chat catalog blobs; zero
+source identity errors at92cfeb0. This is complete indexed integrity,
+not independent reproof of all history or worldwide literature coverage.
+Primary sources and exact limitations are in
+[literature audit](Research/2026-12-08/optimal-pooling-and-normal-charts/HISTORY_AND_LITERATURE.md).
+No new active Lean module, official submission, or geometric Lean
+verification is part of this continuation. The concurrent ExchangePencil
+candidate and earlier exact-commit CI are kept at their own status.
+
+**Remaining:** prove receiver allocation feasibility at every remaining
+odd critical format, remove divisibility/base-width restrictions, connect
+normal image results to all needed actual maps, prove uniform scalar
+noncancellation (including the concurrent reduced exchange jet), and
+formalize the geometric chain. The original parent remains OPEN.

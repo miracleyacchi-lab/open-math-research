@@ -1,0 +1,209 @@
+{
+  "status": "passed",
+  "arithmetic_formats": 33226,
+  "integer_flow_formats": 175,
+  "each_flow_checks_all_subset_capacities_by_sorted_prefix": true,
+  "exceptional_family_arithmetic_cases": 500,
+  "exceptional_examples": [
+    {
+      "p": 1,
+      "m": 3,
+      "count_rank": 4,
+      "known_generic_rank": 5
+    },
+    {
+      "p": 2,
+      "m": 5,
+      "count_rank": 7,
+      "known_generic_rank": 8
+    },
+    {
+      "p": 3,
+      "m": 7,
+      "count_rank": 10,
+      "known_generic_rank": 11
+    },
+    {
+      "p": 4,
+      "m": 9,
+      "count_rank": 13,
+      "known_generic_rank": 14
+    },
+    {
+      "p": 5,
+      "m": 11,
+      "count_rank": 16,
+      "known_generic_rank": 17
+    }
+  ],
+  "actual_factor_hom_kernel_controls": [
+    {
+      "a": 3,
+      "m": 3,
+      "r": 4,
+      "prime": 1009,
+      "selected_dimensions": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "tangent_size": 15,
+      "tangent_rank": 14,
+      "hom_ext_matrix_size": 45,
+      "hom_ext_matrix_rank": 44,
+      "common_nullity": 1,
+      "integer_factors_sha256": "8399a33d579db48802ac2af488d2c26b56517eb697288685d5a9caa2ba18b3eb"
+    },
+    {
+      "a": 3,
+      "m": 3,
+      "r": 4,
+      "prime": 1013,
+      "selected_dimensions": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "tangent_size": 15,
+      "tangent_rank": 14,
+      "hom_ext_matrix_size": 45,
+      "hom_ext_matrix_rank": 44,
+      "common_nullity": 1,
+      "integer_factors_sha256": "8399a33d579db48802ac2af488d2c26b56517eb697288685d5a9caa2ba18b3eb"
+    },
+    {
+      "a": 3,
+      "m": 4,
+      "r": 6,
+      "prime": 1009,
+      "selected_dimensions": [
+        6,
+        6,
+        6,
+        6,
+        3,
+        3
+      ],
+      "tangent_size": 30,
+      "tangent_rank": 30,
+      "hom_ext_matrix_size": 90,
+      "hom_ext_matrix_rank": 90,
+      "common_nullity": 0,
+      "integer_factors_sha256": "527aba85c9c1858abd0b2a3ac8f32757a874432d142a743954bbba94a13b5363"
+    },
+    {
+      "a": 3,
+      "m": 4,
+      "r": 6,
+      "prime": 1013,
+      "selected_dimensions": [
+        6,
+        6,
+        6,
+        6,
+        3,
+        3
+      ],
+      "tangent_size": 30,
+      "tangent_rank": 30,
+      "hom_ext_matrix_size": 90,
+      "hom_ext_matrix_rank": 90,
+      "common_nullity": 0,
+      "integer_factors_sha256": "527aba85c9c1858abd0b2a3ac8f32757a874432d142a743954bbba94a13b5363"
+    },
+    {
+      "a": 4,
+      "m": 4,
+      "r": 7,
+      "prime": 1009,
+      "selected_dimensions": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        0
+      ],
+      "tangent_size": 36,
+      "tangent_rank": 36,
+      "hom_ext_matrix_size": 144,
+      "hom_ext_matrix_rank": 144,
+      "common_nullity": 0,
+      "integer_factors_sha256": "b4551e03f2bf6bcb4771c1335d49b14cd6863e7644e0b4453e008d1e1d819fb2"
+    },
+    {
+      "a": 4,
+      "m": 4,
+      "r": 7,
+      "prime": 1013,
+      "selected_dimensions": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        0
+      ],
+      "tangent_size": 36,
+      "tangent_rank": 36,
+      "hom_ext_matrix_size": 144,
+      "hom_ext_matrix_rank": 144,
+      "common_nullity": 0,
+      "integer_factors_sha256": "b4551e03f2bf6bcb4771c1335d49b14cd6863e7644e0b4453e008d1e1d819fb2"
+    },
+    {
+      "a": 5,
+      "m": 5,
+      "r": 10,
+      "prime": 1009,
+      "selected_dimensions": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        4
+      ],
+      "tangent_size": 75,
+      "tangent_rank": 75,
+      "hom_ext_matrix_size": 375,
+      "hom_ext_matrix_rank": 375,
+      "common_nullity": 0,
+      "integer_factors_sha256": "c545a62231094191f9e44b7f0882dd6cd24f17fec000bd44ca6dd6024a88ed78"
+    },
+    {
+      "a": 5,
+      "m": 5,
+      "r": 10,
+      "prime": 1013,
+      "selected_dimensions": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        4
+      ],
+      "tangent_size": 75,
+      "tangent_rank": 75,
+      "hom_ext_matrix_size": 375,
+      "hom_ext_matrix_rank": 375,
+      "common_nullity": 0,
+      "integer_factors_sha256": "c545a62231094191f9e44b7f0882dd6cd24f17fec000bd44ca6dd6024a88ed78"
+    }
+  ],
+  "proof_scope": "Uniform flow and Hom-kernel identities proved on paper; no new generic-rank coverage, no geometric Lean verification.",
+  "elapsed_seconds": 0.908
+}
