@@ -1,0 +1,401 @@
+{
+  "field": "F_1000003",
+  "prime": 1000003,
+  "literal_product_rank": 46,
+  "expected_product_rank": 46,
+  "normal_evaluation_rank": 10,
+  "normalization_size": 56,
+  "normalization_inverse_exists": true,
+  "normalization_inverse_identity_checked": true,
+  "normalized_kernel_recovered_entrywise": true,
+  "raw_derivative_system_residual_zero": true,
+  "raw_equals_predicted_entrywise": true,
+  "entry_comparisons": 160,
+  "mismatch_count": 0,
+  "differential_rank": 4,
+  "expected_differential_rank": 4,
+  "root_U_ranks": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "source_dimension": 4,
+  "target_dimension": 40,
+  "raw_matrix_shape": [
+    40,
+    4
+  ],
+  "raw_derivative_sha256": "fd98695b336db742d724e2b93a525f5dce06fff4971678d8208eeb8fcafe56d5",
+  "predicted_derivative_sha256": "fd98695b336db742d724e2b93a525f5dce06fff4971678d8208eeb8fcafe56d5",
+  "status": "PASS",
+  "elapsed_seconds": 0.00563,
+  "configuration": {
+    "shape_w_q_p_k": [
+      4,
+      10,
+      4,
+      1
+    ],
+    "u": 3,
+    "attempt": 0,
+    "base_seed": 20261208,
+    "seed_derivation": "full-normal-band-v1:20261208:4:10:4:1",
+    "coefficient_seed_integer": "6556979383432095377",
+    "rng": "Python random.Random (MT19937), nested U[j][i][slot] then v[alpha][j][i]",
+    "coefficient_interval_inclusive": [
+      -9,
+      9
+    ],
+    "U": [
+      [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      [
+        [
+          -9
+        ],
+        [
+          9
+        ],
+        [
+          8
+        ]
+      ],
+      [
+        [
+          9
+        ],
+        [
+          3
+        ],
+        [
+          -5
+        ]
+      ],
+      [
+        [
+          -9
+        ],
+        [
+          -9
+        ],
+        [
+          7
+        ]
+      ]
+    ],
+    "v_coefficients": [
+      [
+        [
+          4,
+          0,
+          6
+        ],
+        [
+          9,
+          1,
+          9
+        ],
+        [
+          8,
+          -8,
+          5
+        ],
+        [
+          4,
+          5,
+          8
+        ]
+      ],
+      [
+        [
+          -9,
+          0,
+          7
+        ],
+        [
+          -7,
+          9,
+          -6
+        ],
+        [
+          -6,
+          -3,
+          -4
+        ],
+        [
+          -4,
+          6,
+          -2
+        ]
+      ],
+      [
+        [
+          -9,
+          -6,
+          4
+        ],
+        [
+          3,
+          3,
+          8
+        ],
+        [
+          -3,
+          7,
+          1
+        ],
+        [
+          -6,
+          -4,
+          6
+        ]
+      ],
+      [
+        [
+          -8,
+          8,
+          -9
+        ],
+        [
+          6,
+          9,
+          5
+        ],
+        [
+          9,
+          -9,
+          -3
+        ],
+        [
+          5,
+          -3,
+          -8
+        ]
+      ],
+      [
+        [
+          3,
+          -3,
+          8
+        ],
+        [
+          -6,
+          -1,
+          -8
+        ],
+        [
+          4,
+          4,
+          7
+        ],
+        [
+          -7,
+          8,
+          4
+        ]
+      ],
+      [
+        [
+          -5,
+          3,
+          5
+        ],
+        [
+          2,
+          -9,
+          4
+        ],
+        [
+          -5,
+          7,
+          -3
+        ],
+        [
+          1,
+          4,
+          -7
+        ]
+      ],
+      [
+        [
+          5,
+          4,
+          -8
+        ],
+        [
+          6,
+          -9,
+          9
+        ],
+        [
+          6,
+          1,
+          -7
+        ],
+        [
+          -8,
+          3,
+          -4
+        ]
+      ],
+      [
+        [
+          -2,
+          -8,
+          -1
+        ],
+        [
+          7,
+          -9,
+          -2
+        ],
+        [
+          -5,
+          0,
+          -4
+        ],
+        [
+          -3,
+          -6,
+          -8
+        ]
+      ],
+      [
+        [
+          -8,
+          5,
+          -6
+        ],
+        [
+          4,
+          -3,
+          -3
+        ],
+        [
+          6,
+          -8,
+          4
+        ],
+        [
+          -3,
+          -5,
+          4
+        ]
+      ],
+      [
+        [
+          6,
+          9,
+          0
+        ],
+        [
+          -9,
+          1,
+          9
+        ],
+        [
+          -3,
+          -9,
+          -8
+        ],
+        [
+          -1,
+          1,
+          4
+        ]
+      ]
+    ],
+    "vandermonde_nodes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "ell_integer": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        4,
+        8
+      ],
+      [
+        1,
+        3,
+        9,
+        27
+      ],
+      [
+        1,
+        4,
+        16,
+        64
+      ],
+      [
+        1,
+        5,
+        25,
+        125
+      ],
+      [
+        1,
+        6,
+        36,
+        216
+      ],
+      [
+        1,
+        7,
+        49,
+        343
+      ],
+      [
+        1,
+        8,
+        64,
+        512
+      ],
+      [
+        1,
+        9,
+        81,
+        729
+      ],
+      [
+        1,
+        10,
+        100,
+        1000
+      ]
+    ],
+    "rejected_nodes_for_common_denominators": [],
+    "denominator_primes_checked_together": [
+      1000003,
+      1000033
+    ],
+    "root_lift_rule": "a[j][i]=U[j][i] for i<u; a[j][u]=-sum_i U[j][i]",
+    "normal_rule": "n0=(v_coefficients[alpha][j],0); n=n0-(ell.n0/ell.ones)*ones; m=ell*n"
+  },
+  "configuration_sha256": "86c21229949ef35f531c2c50d4916a1b72e4b6787e2705328482a5a3bf2b8c2a"
+}

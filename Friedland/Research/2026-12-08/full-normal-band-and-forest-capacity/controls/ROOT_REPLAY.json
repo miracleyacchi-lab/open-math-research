@@ -1,0 +1,235 @@
+{
+  "status": "PASS",
+  "replayed_from": "controls/actual_normal/run_controls.py",
+  "fresh_output": "/workspace/scratch/811277683bbe/continuation_raw_replay/results",
+  "result_json_files_compared": 43,
+  "ignored_measurement_fields": [
+    "elapsed_seconds",
+    "sum_individual_control_seconds"
+  ],
+  "total_systems": 41,
+  "finite_field_systems": 38,
+  "exact_rational_systems": 3,
+  "entry_comparisons": 118307,
+  "all_entrywise_equal": true,
+  "initial_rank_drop_records_preserved": 2,
+  "explicit_coordinate_repair_records": 2,
+  "maximal_rank_witness_shapes_at_both_primes": 18,
+  "checks": [
+    {
+      "file": "overall_verification.json",
+      "semantic_match": true,
+      "canonical_sha256": "afc5f628c2f539ed8bb049974d2d08d59a43fb184186a3aba121bcaf39b6da4f"
+    },
+    {
+      "file": "verification.json",
+      "semantic_match": true,
+      "canonical_sha256": "7fc00169473570d00433524f58b6ecc764b24b6d4981679042b895a41ebd9cc5"
+    },
+    {
+      "file": "w2_q2_p2_k1_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "5f35cef43eabe98abd4258c59786555748961602792fee0f2592622bef6fbf5b"
+    },
+    {
+      "file": "w2_q2_p2_k1_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "df7f0f1c0dcc9a796cc3231ee1329a826cfbc5c1f777af8981f857058b8435b2"
+    },
+    {
+      "file": "w2_q2_p2_k3_coordinate_repair_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "f155a07165659291b1031d0b945326b753015a0a820b16f866ae4a244982dabe"
+    },
+    {
+      "file": "w2_q2_p2_k3_coordinate_repair_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "27b6615f5b9cbf5b14ce046fc30f554e9c399a46f0e2471788fb2e8715d43b1a"
+    },
+    {
+      "file": "w2_q2_p2_k3_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "126e69243c1c3db61dcfbdcca4ae8b395326e1660caeb63d87cc529ac1630e80"
+    },
+    {
+      "file": "w2_q2_p2_k3_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "1ee42222e1c1d7f24e26bda7af358d9f0814cfcc45653d172ad22843c57bc287"
+    },
+    {
+      "file": "w3_q5_p3_k4_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "210df490910aad851192f25b30a25acf647038feb6d00341e3130efccdd41465"
+    },
+    {
+      "file": "w3_q5_p3_k4_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "e3703f5be875fa404fc69db38ed23041610a434f56e9e44bc1a9a322af1ba78a"
+    },
+    {
+      "file": "w3_q5_p3_k5_Q.json",
+      "semantic_match": true,
+      "canonical_sha256": "b67ae6608819d35d511208bb5252a2159a3ff51218de62b3d2b0aa1c4d1c4bb9"
+    },
+    {
+      "file": "w3_q5_p3_k5_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "9c41bbf1ba892da968498dd471ae2a9aac350083bc3e5ea78fef5810400d3306"
+    },
+    {
+      "file": "w3_q5_p3_k5_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "de926874cfdc46138a297c370360c6b3c70f8078ab096d8d1cf02fec73ea7e5f"
+    },
+    {
+      "file": "w3_q5_p3_k6_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "4d08f5f4a77ba01c88d96a1a1f9d2784924fcaa4e99e347298cefc5034002189"
+    },
+    {
+      "file": "w3_q5_p3_k6_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "551ddf7c294238647086755a02b60d7209f766153b9af25ceb212e819caccf51"
+    },
+    {
+      "file": "w3_q5_p4_k6_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "3ff95f813472aed656001be2636174fba586547991960d0472d702cc49d467e1"
+    },
+    {
+      "file": "w3_q5_p4_k6_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "d9a6a75f17dbdb5821b09abc383d7283c1aa187881120c96bfab42e9d2654727"
+    },
+    {
+      "file": "w3_q5_p4_k7_Q.json",
+      "semantic_match": true,
+      "canonical_sha256": "06fcfd989fe4795589a53aab130c217c2b5a8d100673d4314e80aa62785ac6bb"
+    },
+    {
+      "file": "w3_q5_p4_k7_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "58c40d08a170090fe5004be8ef89df2dae1198d6245b93d1df2af8aefb41bb54"
+    },
+    {
+      "file": "w3_q5_p4_k7_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "1aa0b43ba9107f95e995cccaeeafbfacb60087f86aea1fc7554a0059abb8c1ec"
+    },
+    {
+      "file": "w4_q10_p4_k1_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "45dad8aa708337f922c355493c72e38acd78f258ffcf0ff8130223604ec9910a"
+    },
+    {
+      "file": "w4_q10_p4_k1_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "2ac6125a44f42b93a6ea87289776e4e53ea457f0f4e7384d7ff7cb40e68a6382"
+    },
+    {
+      "file": "w4_q11_p4_k10_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "8209e4a9547ce0486e05c16ce16abab69a9cab9d07e4706d20f053a7b17c2f45"
+    },
+    {
+      "file": "w4_q11_p4_k10_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "f6b78121d23c54533c7dd4da0c74d4a57c09cd4b6a119f6be89a7f18a38d091d"
+    },
+    {
+      "file": "w4_q11_p4_k11_Q.json",
+      "semantic_match": true,
+      "canonical_sha256": "7c0e8b359cd2ca8603bb4359b72c43bf68248af8fe612f6f32b9f881b0d25cea"
+    },
+    {
+      "file": "w4_q11_p4_k11_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "afbaeba3c2e063fb913a9542855930d08aca9c8e587ea9b4cae2c6b0b097efc7"
+    },
+    {
+      "file": "w4_q11_p4_k11_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "36735e07f219b69340897f319ed419a45d86803575b32a7877afde6e5834232a"
+    },
+    {
+      "file": "w4_q11_p4_k12_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "531f61d61a7c9e561fe7d3eace84241e629e2adc272d61a5c24333be0a41e40d"
+    },
+    {
+      "file": "w4_q11_p4_k12_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "45e669bbf8e68f4aa75209969783be52fd4fec19983b90ae4f1accb25d883a70"
+    },
+    {
+      "file": "w4_q12_p4_k20_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "cfb317805c14345c52a5d1a8787329f2a55539838414baa03a8bfaa546500e55"
+    },
+    {
+      "file": "w4_q12_p4_k20_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "3f3eaee351ae7d645ba152c19d78ef8f93281abc73e301f16278f82bab1436e8"
+    },
+    {
+      "file": "w5_q17_p5_k17_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "ab95eb6713a00d33c18466b6b86e4d7df79750e95ef22e979ee58bc0a0299528"
+    },
+    {
+      "file": "w5_q17_p5_k17_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "361e217888da11015611f8252b837be17d576517fe0ec152b3fc9f04c3c7992d"
+    },
+    {
+      "file": "w5_q18_p5_k18_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "b66438b5016d010b322367a71a31c37fb616c9add6fc68cef9b7c3f07451dd78"
+    },
+    {
+      "file": "w5_q18_p5_k18_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "09495365c828cba11593f469dcb51bfeda43b737e9a5e29836bc48cff1799a6e"
+    },
+    {
+      "file": "w5_q19_p5_k19_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "f82ccd3eb0ce561d425a63a76140b923cdb7908ab8167240fb7e6b6169d6b858"
+    },
+    {
+      "file": "w5_q19_p5_k19_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "65bec9121c5f24f02d199a36e6548bf78f87c3cb0264455643127f5c8d2a0597"
+    },
+    {
+      "file": "w6_q28_p3_k14_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "1d99823ccd5e1e6218ef60ec4fdac267adb29cef05a051eb3597fbba9ad4efa4"
+    },
+    {
+      "file": "w6_q28_p3_k14_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "e5b46c8028e11ebd3ede2d83f89e76f41148a71e4e8d89118342e8ed15a37ee4"
+    },
+    {
+      "file": "w6_q29_p3_k14_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "c14c31b1e32314960c03520ea7c8b386cdca8bfe04bb59ab052c9efdde7e844f"
+    },
+    {
+      "file": "w6_q29_p3_k14_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "01eef0f91fe028529b44c377efab661209280f3d52c4624597d8599df89ee6e8"
+    },
+    {
+      "file": "w6_q29_p3_k15_mod_1000003.json",
+      "semantic_match": true,
+      "canonical_sha256": "b7479ff70950a030ea48119db7e86cb24229fe10dfee1d96752b1cbd94463c1f"
+    },
+    {
+      "file": "w6_q29_p3_k15_mod_1000033.json",
+      "semantic_match": true,
+      "canonical_sha256": "c25358d800136b2ff25e2eb07c24c236ca6acb10b2b919fcd5e6ed3374a06adc"
+    }
+  ]
+}

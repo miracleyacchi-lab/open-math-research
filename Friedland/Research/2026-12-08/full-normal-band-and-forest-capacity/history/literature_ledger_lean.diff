@@ -1,0 +1,62 @@
+diff --git a/Friedland/LEDGER.md b/Friedland/LEDGER.md
+index 0abbc2f..b9700c9 100644
+--- a/Friedland/LEDGER.md
++++ b/Friedland/LEDGER.md
+@@ -3633,3 +3633,19 @@ odd critical format, remove divisibility/base-width restrictions, connect
+ normal image results to all needed actual maps, prove uniform scalar
+ noncancellation (including the concurrent reduced exchange jet), and
+ formalize the geometric chain. The original parent remains OPEN.
++
++## 2026-12-08 16:21 JST — Friedland: root merged; eight-file branch pushed; PR creation blocked
++
++- The root reduction is formally merged as [PR #169348](https://github.com/lefttosolve2/open-math-agents/pull/169348) at 2026-12-08 16:11:06 JST, merge commit `b9b49a39aca29b69856b326d8e727f00147a13fb`. Its source is the unchanged archived blob `9db47a73a371230a4a82175a6afa8d45ca6c8ddc`.
++- The other eight unchanged candidates, three reductions and five finite proof candidates, were successfully pushed without force to [head `41b24dc4943529ca5e2c8ae64f506d6135659b61`](https://github.com/miracleyacchi-lab/open-math-agents/tree/41b24dc4943529ca5e2c8ae64f506d6135659b61) on `submission/friedland-eight-candidates-20261208`. Its sole parent is inspected main `8c2a11f467625c7267d4ab67026ed790e646b085`. Exactly eight new paths were absent from that base; the three inherited ancestors and six checker/catalog/rule files were unchanged. Native Git and GitHub ref readbacks agreed on the head.
++- New upstream PR creation failed through authenticated REST, GraphQL and standard `gh pr create`; the connector returned a separate integration-permission error, and the browser compare page returned HTTP500. At 16:21:49 JST the exact-head PR query returned an empty list. **The eight-file branch is pushed, but there is no confirmed official eight-file submission or acceptance.** [Publication record](Submissions/2026-12-08/formal-submit/PUBLICATION.json), [manifest](Submissions/2026-12-08/formal-submit/BATCH_MANIFEST.json), and [continuation instructions](Submissions/2026-12-08/formal-submit/RESUBMIT.md) distinguish those states. The earlier 15:30 delivery-blocked entry is historical; its open-root-PR state is superseded by this merge observation.
++- All prepared source bytes and static-lint results are preserved. The complete b85 standalone run remains a 1800.34s timeout. Later numeric-prefix experiments passed: identical-source synchronous elaboration in354.980s, and a separate permitted bundled-prefix proof under default elaboration in350.336s, with only allowed axioms in the three aggregate reports. The latter source is not in the pushed submission, and neither diagnostic verifies the final Border theorem. [Verification](Submissions/2026-12-08/formal-submit/VERIFICATION.json) and [provenance](Submissions/2026-12-08/formal-submit/PROVENANCE.json) record the scopes and hashes.
++- If the eight candidates are ultimately accepted, seven-slice inputs s28, b10 and b28 remain open; all four non-seven geometric children also remain open. No complete Friedland proof, full paper-to-Lean formalization, or certification of later concurrent research commits is asserted. Source attribution, including @kaceymon's existing s9 certificates, is preserved.
++
++
++## 2026-12-08 — Forest collision donors and exact receiver allocation
++M (paper theorem using previous actual donor and tagged receiver results), C (exact integer and literal original-Jacobian controls), P (new arithmetic Lean module, uncompiled until CI), O (assigned parent remains OPEN).
++Start 65439f5582a81d8a5cc5b5ccc22dd642781aad9c, ledger blob 183d065de98c8e466efa4459a3948192135f4cbc. [Proof](Research/2026-12-08/forest-collision-transfer/PROOF.md), [integer verifier](Research/2026-12-08/forest-collision-transfer/verify.py), [log](Research/2026-12-08/forest-collision-transfer/verify.log), [literal control](Research/2026-12-08/forest-collision-transfer/actual.py), [log](Research/2026-12-08/forest-collision-transfer/actual.log).
++For fixed G receiver groups, total V, h=m-1,B=ceil(3H/2)-hm=hq+b, exact minimum demand max(0,GB-hV,b(G(q+1)-V)) attained by balanced receiver counts. Prior donor capacity is a minimum of 3 or 4 affine/floor bounds; hence all allocation variables eliminated except G,V, at most 12 affine inequalities after doubling, fixed G one integer interval. No assertion universal feasibility.
++General actual forest transfer: for each repeated-slope donor cluster of size k use path k-1 edges, each receiver color can take floor(k/2), max-flow gives exact combinatorial gate total demand <=sum(k-1), max demand<=sum floor(k/2). Receiver colors form matchings, shared labels allowed across colors; integrate independent actual edge slopes along paths, normalize original cross differences, pure donor saturation via retained repeated-slope lemma, common actual nonzero-minor product. Cost sum binom(k,2) <= donor surplus and retained cluster balance. Critical cases (35,54,724),(83,126,3958),(93,129,4435) pass extension but fail exact prior double gate for all its G,V. Not claimed new relative to literature or all historical coverage. For perfect slack zero, all clusters <=2, no gain from larger clusters: 2Q+negative-deficit cost+positive odd count<=sigma, Q=sum(k-1)(k-2)/2. All perfect donor counts identical if feasible. Dense exchange jet and unbounded full coverage remain open.
++Executed 1649984 donor formula comparisons, 311 interval, 8316 literal receiver allocations; bounded scan 54 old success, 594 old failures, 3 extension successes. Literal actual (8,12,40) control both GF1009/1013 base1144, normalized1152, original epsilon=1 1152; expected39 so not a sharp proof for that control. New arithmetic module ResearchVerification/Friedland/ForestCollisionBudget.lean (three lemmas); root import atomic; local Lean unavailable. Previous run48009781589 success at ce07937, not certification of new module. Latest root PR#169348 merge recorded above; eight-file PR not confirmed. No official submission. 
+diff --git a/ResearchVerification.lean b/ResearchVerification.lean
+index c1487da..331e1e1 100644
+--- a/ResearchVerification.lean
++++ b/ResearchVerification.lean
+@@ -266,3 +266,5 @@ import ResearchVerification.Friedland.FullRelationJetBudget
+ import ResearchVerification.Erdos1052.NestedSourceGapArithmetic
+ import ResearchVerification.Friedland.ExchangePencil
+ import ResearchVerification.Friedland.ExchangeDeletionBudget
++import ResearchVerification.Erdos1052.TranslationArithmetic
++import ResearchVerification.Friedland.ForestCollisionBudget
+diff --git a/ResearchVerification/Friedland/ForestCollisionBudget.lean b/ResearchVerification/Friedland/ForestCollisionBudget.lean
+new file mode 100644
+index 0000000..aca3b80
+--- /dev/null
++++ b/ResearchVerification/Friedland/ForestCollisionBudget.lean
+@@ -0,0 +1,22 @@
++import Mathlib
++
++namespace ResearchVerification.Friedland
++
++theorem pathCollisionCostIdentity (k : ℤ) :
++    k * (k - 1) = 2 * (k - 1) + (k - 1) * (k - 2) := by
++  ring
++
++theorem forestCollisionSlack (capacity supply loss demand deficit negativeCost parityCost slack : ℤ)
++    (hbudget : 2 * capacity = slack + deficit)
++    (hdemand : 2 * demand = deficit + negativeCost + parityCost)
++    (hcost : supply + loss ≤ capacity) (hsupply : demand ≤ supply) :
++    2 * loss + negativeCost + parityCost ≤ slack := by
++  omega
++
++theorem perfectForestLossZero (loss negativeCost parityCost : ℤ)
++    (hl : 0 ≤ loss) (hn : 0 ≤ negativeCost) (hp : 0 ≤ parityCost)
++    (h : 2 * loss + negativeCost + parityCost ≤ 0) :
++    loss = 0 ∧ negativeCost = 0 ∧ parityCost = 0 := by
++  omega
++
++end ResearchVerification.Friedland

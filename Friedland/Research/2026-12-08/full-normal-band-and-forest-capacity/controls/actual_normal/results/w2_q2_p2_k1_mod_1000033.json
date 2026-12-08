@@ -1,0 +1,101 @@
+{
+  "field": "F_1000033",
+  "prime": 1000033,
+  "literal_product_rank": 6,
+  "expected_product_rank": 6,
+  "normal_evaluation_rank": 2,
+  "normalization_size": 8,
+  "normalization_inverse_exists": true,
+  "normalization_inverse_identity_checked": true,
+  "normalized_kernel_recovered_entrywise": true,
+  "raw_derivative_system_residual_zero": true,
+  "raw_equals_predicted_entrywise": true,
+  "entry_comparisons": 8,
+  "mismatch_count": 0,
+  "differential_rank": 2,
+  "expected_differential_rank": 2,
+  "root_U_ranks": [
+    1,
+    1
+  ],
+  "source_dimension": 2,
+  "target_dimension": 4,
+  "raw_matrix_shape": [
+    4,
+    2
+  ],
+  "raw_derivative_sha256": "03308e182bf9ff4ca1cbf52270b06da63436b6de78de67c7af90379f9aadd824",
+  "predicted_derivative_sha256": "03308e182bf9ff4ca1cbf52270b06da63436b6de78de67c7af90379f9aadd824",
+  "status": "PASS",
+  "elapsed_seconds": 0.000557,
+  "configuration": {
+    "shape_w_q_p_k": [
+      2,
+      2,
+      2,
+      1
+    ],
+    "u": 1,
+    "attempt": 0,
+    "base_seed": 20261208,
+    "seed_derivation": "full-normal-band-v1:20261208:2:2:2:1",
+    "coefficient_seed_integer": "2875050357479439562",
+    "rng": "Python random.Random (MT19937), nested U[j][i][slot] then v[alpha][j][i]",
+    "coefficient_interval_inclusive": [
+      -9,
+      9
+    ],
+    "U": [
+      [
+        [
+          -3
+        ]
+      ],
+      [
+        [
+          3
+        ]
+      ]
+    ],
+    "v_coefficients": [
+      [
+        [
+          4
+        ],
+        [
+          8
+        ]
+      ],
+      [
+        [
+          -9
+        ],
+        [
+          -4
+        ]
+      ]
+    ],
+    "vandermonde_nodes": [
+      1,
+      2
+    ],
+    "ell_integer": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rejected_nodes_for_common_denominators": [],
+    "denominator_primes_checked_together": [
+      1000003,
+      1000033
+    ],
+    "root_lift_rule": "a[j][i]=U[j][i] for i<u; a[j][u]=-sum_i U[j][i]",
+    "normal_rule": "n0=(v_coefficients[alpha][j],0); n=n0-(ell.n0/ell.ones)*ones; m=ell*n"
+  },
+  "configuration_sha256": "00f1c85563e482a37a82f46456dd089c52c7d2e015aa1987538d4c46f6821bae"
+}

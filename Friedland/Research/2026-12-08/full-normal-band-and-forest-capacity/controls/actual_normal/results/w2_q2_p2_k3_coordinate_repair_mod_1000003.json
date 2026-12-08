@@ -1,0 +1,109 @@
+{
+  "field": "F_1000003",
+  "prime": 1000003,
+  "literal_product_rank": 6,
+  "expected_product_rank": 6,
+  "normal_evaluation_rank": 2,
+  "normalization_size": 8,
+  "normalization_inverse_exists": true,
+  "normalization_inverse_identity_checked": true,
+  "normalized_kernel_recovered_entrywise": true,
+  "raw_derivative_system_residual_zero": true,
+  "raw_equals_predicted_entrywise": true,
+  "entry_comparisons": 24,
+  "mismatch_count": 0,
+  "differential_rank": 4,
+  "expected_differential_rank": 4,
+  "root_U_ranks": [
+    1,
+    1
+  ],
+  "source_dimension": 6,
+  "target_dimension": 4,
+  "raw_matrix_shape": [
+    4,
+    6
+  ],
+  "raw_derivative_sha256": "09bac138bfbf4232a185beca79ed11a7a7dbc47772e57b4c7b9fdc5b543d8d96",
+  "predicted_derivative_sha256": "09bac138bfbf4232a185beca79ed11a7a7dbc47772e57b4c7b9fdc5b543d8d96",
+  "status": "PASS",
+  "elapsed_seconds": 0.001335,
+  "configuration": {
+    "shape_w_q_p_k": [
+      2,
+      2,
+      2,
+      3
+    ],
+    "u": 1,
+    "attempt": 1,
+    "base_seed": 20261208,
+    "seed_derivation": null,
+    "coefficient_seed_integer": null,
+    "rng": "None: explicit coordinate construction, no resampling",
+    "coefficient_interval_inclusive": [
+      0,
+      1
+    ],
+    "U": [
+      [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ]
+      ]
+    ],
+    "v_coefficients": [
+      [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "vandermonde_nodes": [
+      1,
+      2
+    ],
+    "ell_integer": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rejected_nodes_for_common_denominators": [],
+    "denominator_primes_checked_together": [
+      1000003,
+      1000033
+    ],
+    "root_lift_rule": "a[j][i]=U[j][i] for i<u; a[j][u]=-sum_i U[j][i]",
+    "normal_rule": "n0=(v_coefficients[alpha][j],0); n=n0-(ell.n0/ell.ones)*ones; m=ell*n",
+    "initial_configuration_sha256": "77fd72b77c895877329d4464a20a03522a6e2c42e9bd4ec0292b0bc4422ef8d3",
+    "initial_fixed_seed_integer": "8307136269599426144",
+    "repair_reason": "Initial v[0][1][0]=0 makes one differential row zero; both reductions have rank 3 instead of 4.",
+    "repair_rank_argument": "ell_0=(1,1), ell_1=(1,2) form a basis; U_0=e_0 and U_1=e_1 are independent, so their four tensor products are independent over Q and both fields."
+  },
+  "configuration_sha256": "c0b8cfb3fe4cc720e881ccf3009cbbfa284e4a278d04ec208216b821027ab22a"
+}

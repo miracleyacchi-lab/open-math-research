@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETE_WITH_RECORDED_NONGENERIC_CONTROL",
+  "mathematical_status": "general paper proofs with separate final-hash internal reviews; original square parent remains open",
+  "normal": {
+    "all_size_range": "p,k>=1, w>=2, w<=q<=w(w-1)",
+    "image_dimension": "min(kw,pq)",
+    "proof_sha256": "84bf156d72afd622eafe57040324d81e8e5ac1eb078d2ff80b09233ae9c3dbd8"
+  },
+  "fixed_first_factor": {
+    "all_size_range": "w>=2,u>=1,1<=q<=wu,c=wu-q",
+    "image_dimension": "q*min(u-1,c)",
+    "proof_sha256": "7b0eee2a46fd26bbbbeff7180930580fda3d9695f81a13430dc4a4d203448466"
+  },
+  "forest": {
+    "all_size_range": "t>=2,integer budget>=0,retained two balance inequalities",
+    "exact_maximum_supply": "t-s with the two stated endpoint corrections",
+    "proof_sha256": "9c0ec8eb9bb2cde95c0c24098e76d8632302b0d0d548d30bdd004cc9e65982f6",
+    "root_replayed_partitions": 28628,
+    "fixed_supply_minimum_comparisons": 465,
+    "budget_maximum_comparisons": 4585,
+    "inverse_comparisons": 4582
+  },
+  "actual_normal_root_replay": {
+    "systems": 41,
+    "finite_field_systems": 38,
+    "rational_systems": 3,
+    "entry_comparisons": 118307,
+    "all_entrywise_equal": true,
+    "initial_rank_drop_records": 2,
+    "explicit_coordinate_repair_records": 2,
+    "random_resampling_attempts": 0,
+    "rational_ranks": [
+      15,
+      20,
+      44
+    ],
+    "same_configuration_both_prime_maxrank_shapes": 18,
+    "result_files_semantically_equal": 43
+  },
+  "source_identity": {
+    "direct_dependencies": 13,
+    "latest_changed_records": 19,
+    "errors": 0,
+    "prior_indexed_history_audit": "inherited at its stated baseline, not repeated as an archive-wide proof review"
+  },
+  "ledger_append": {
+    "previous_bytes": 1350320,
+    "previous_sha256": "5d3a581ded968147a8e4986edef538bc52425d1deb5794d73eb02d99d714ed1e",
+    "entry_sha256": "591b89a5b15b7c264e85964897d703c7918893bf8031e259eb4625d4d8564aad",
+    "preserved_prefix": true
+  },
+  "formal_status": "No new active Lean source, geometric formalization, or official submission in this continuation; prior root reduction PR169348 observed merged."
+}

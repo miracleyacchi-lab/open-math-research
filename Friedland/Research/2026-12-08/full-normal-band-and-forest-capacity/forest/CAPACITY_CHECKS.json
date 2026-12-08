@@ -1,0 +1,244 @@
+{
+  "status": "PASS",
+  "all_integer_partitions_checked": 28628,
+  "domain_t": [
+    1,
+    30
+  ],
+  "prescribed_supply_minimum_checks": 465,
+  "budget_maximum_checks": 4585,
+  "unrestricted_inverse_checks": 4582,
+  "endpoint_controls": [
+    {
+      "t": 2,
+      "budget": 0,
+      "optimum": {
+        "P": 0,
+        "M": 0,
+        "C": 0,
+        "clusters": [
+          1,
+          1
+        ],
+        "s0": 2,
+        "s": 2,
+        "z": 1
+      }
+    },
+    {
+      "t": 4,
+      "budget": 1,
+      "optimum": {
+        "P": 0,
+        "M": 0,
+        "C": 0,
+        "clusters": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s0": 3,
+        "s": 4,
+        "z": 1
+      }
+    },
+    {
+      "t": 4,
+      "budget": 2,
+      "optimum": {
+        "P": 2,
+        "M": 2,
+        "C": 2,
+        "clusters": [
+          2,
+          2
+        ],
+        "s0": 2,
+        "s": 2,
+        "z": 2
+      }
+    },
+    {
+      "t": 7,
+      "budget": 5,
+      "optimum": {
+        "P": 3,
+        "M": 3,
+        "C": 3,
+        "clusters": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "s0": 3,
+        "s": 4,
+        "z": 2
+      }
+    },
+    {
+      "t": 7,
+      "budget": 6,
+      "optimum": {
+        "P": 4,
+        "M": 2,
+        "C": 6,
+        "clusters": [
+          1,
+          3,
+          3
+        ],
+        "s0": 3,
+        "s": 3,
+        "z": 2
+      }
+    },
+    {
+      "t": 8,
+      "budget": 7,
+      "optimum": {
+        "P": 5,
+        "M": 3,
+        "C": 7,
+        "clusters": [
+          2,
+          3,
+          3
+        ],
+        "s0": 3,
+        "s": 3,
+        "z": 2
+      }
+    },
+    {
+      "t": 8,
+      "budget": 12,
+      "optimum": {
+        "P": 6,
+        "M": 4,
+        "C": 12,
+        "clusters": [
+          4,
+          4
+        ],
+        "s0": 2,
+        "s": 2,
+        "z": 4
+      }
+    }
+  ],
+  "formula_examples_no_rank_novelty_claim": [
+    {
+      "t": 42,
+      "budget": 34,
+      "P": 25,
+      "M": 17,
+      "C": 33,
+      "clusters": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "s0": 17,
+      "s": 17,
+      "z": 2
+    },
+    {
+      "t": 97,
+      "budget": 150,
+      "P": 73,
+      "M": 48,
+      "C": 148,
+      "clusters": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "s0": 24,
+      "s": 24,
+      "z": 4
+    },
+    {
+      "t": 96,
+      "budget": 100,
+      "P": 64,
+      "M": 32,
+      "C": 96,
+      "clusters": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "s0": 32,
+      "s": 32,
+      "z": 3
+    }
+  ],
+  "script_sha256": "f66564eba2d4f522fa09d440ae399737f6ae06e6664c921c0b316083cda7f56e",
+  "scope": "finite exact transcription controls; all-size proof in FOREST_CLUSTER_CAPACITY.md"
+}

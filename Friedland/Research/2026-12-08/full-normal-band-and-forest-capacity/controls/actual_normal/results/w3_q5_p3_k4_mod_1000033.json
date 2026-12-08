@@ -1,0 +1,208 @@
+{
+  "field": "F_1000033",
+  "prime": 1000033,
+  "literal_product_rank": 19,
+  "expected_product_rank": 19,
+  "normal_evaluation_rank": 5,
+  "normalization_size": 24,
+  "normalization_inverse_exists": true,
+  "normalization_inverse_identity_checked": true,
+  "normalized_kernel_recovered_entrywise": true,
+  "raw_derivative_system_residual_zero": true,
+  "raw_equals_predicted_entrywise": true,
+  "entry_comparisons": 180,
+  "mismatch_count": 0,
+  "differential_rank": 12,
+  "expected_differential_rank": 12,
+  "root_U_ranks": [
+    2,
+    2,
+    2
+  ],
+  "source_dimension": 12,
+  "target_dimension": 15,
+  "raw_matrix_shape": [
+    15,
+    12
+  ],
+  "raw_derivative_sha256": "57a79ad756b4e9fdcefce26a8a7b91d3be52af5fab495d8f2f0c585a9ce30f93",
+  "predicted_derivative_sha256": "57a79ad756b4e9fdcefce26a8a7b91d3be52af5fab495d8f2f0c585a9ce30f93",
+  "status": "PASS",
+  "elapsed_seconds": 0.001907,
+  "configuration": {
+    "shape_w_q_p_k": [
+      3,
+      5,
+      3,
+      4
+    ],
+    "u": 2,
+    "attempt": 0,
+    "base_seed": 20261208,
+    "seed_derivation": "full-normal-band-v1:20261208:3:5:3:4",
+    "coefficient_seed_integer": "17676560676040505302",
+    "rng": "Python random.Random (MT19937), nested U[j][i][slot] then v[alpha][j][i]",
+    "coefficient_interval_inclusive": [
+      -9,
+      9
+    ],
+    "U": [
+      [
+        [
+          5,
+          -7,
+          1,
+          -1
+        ],
+        [
+          -7,
+          -7,
+          9,
+          2
+        ]
+      ],
+      [
+        [
+          -5,
+          0,
+          1,
+          1
+        ],
+        [
+          -9,
+          3,
+          8,
+          8
+        ]
+      ],
+      [
+        [
+          -8,
+          -8,
+          1,
+          0
+        ],
+        [
+          -4,
+          -6,
+          -2,
+          4
+        ]
+      ]
+    ],
+    "v_coefficients": [
+      [
+        [
+          6,
+          0
+        ],
+        [
+          3,
+          -6
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      [
+        [
+          -4,
+          -9
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        [
+          9,
+          -2
+        ],
+        [
+          -5,
+          5
+        ],
+        [
+          -5,
+          -2
+        ]
+      ],
+      [
+        [
+          -9,
+          -2
+        ],
+        [
+          1,
+          -7
+        ],
+        [
+          6,
+          -4
+        ]
+      ],
+      [
+        [
+          6,
+          3
+        ],
+        [
+          4,
+          -5
+        ],
+        [
+          9,
+          7
+        ]
+      ]
+    ],
+    "vandermonde_nodes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ell_integer": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        3,
+        9
+      ],
+      [
+        1,
+        4,
+        16
+      ],
+      [
+        1,
+        5,
+        25
+      ]
+    ],
+    "rejected_nodes_for_common_denominators": [],
+    "denominator_primes_checked_together": [
+      1000003,
+      1000033
+    ],
+    "root_lift_rule": "a[j][i]=U[j][i] for i<u; a[j][u]=-sum_i U[j][i]",
+    "normal_rule": "n0=(v_coefficients[alpha][j],0); n=n0-(ell.n0/ell.ones)*ones; m=ell*n"
+  },
+  "configuration_sha256": "be7862c4276f3522edaec3b4b5cfb1e67fbcfe1a634f938285eff6662174abdb"
+}
