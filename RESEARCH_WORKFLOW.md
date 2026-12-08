@@ -24,3 +24,9 @@ Use [tools/submissions/submit_packet.py](tools/submissions/README.md) for alread
 Retain the same branch and work directory after an interrupted write. The helper checks for an existing matching PR before writing, refuses unexpected saved/live head changes, serializes one work directory with an exclusive lock, and stops on 429, 5xx or timeout without automatic retries. The [existing Friedland PR #227367](https://github.com/lefttosolve2/open-math-agents/pull/227367), branch `friedland-h1-main-20261208`, must not be resubmitted under a new branch.
 
 Selective authenticated Git/API operations succeeded on December 8 even though earlier Contents API requests returned 429. This is evidence that this submission route worked, not that the rate limit has permanently disappeared. Avoid all-branch fetches and large source uploads through JSON APIs. Preserve the old fork's unique commit history and cited verification runs. See the [cleanup report and reversible ref archive](maintenance/2026-12-08/submit-cleanup/REPORT.md); the small submission workspace is separate from the repository's historical storage size.
+
+
+<!-- legacy-storage-migration-20261208 -->
+## Legacy research source references (2026-12-08)
+
+Resolve old-fork research branch citations through the [migration record](maintenance/2026-12-08/legacy-storage-migration/README.md) and [exact-tip map](maintenance/2026-12-08/legacy-storage-migration/SOURCE_REDIRECTS.json). Check the archive publication and restoration status before using the archived history, then use the original commit and path. Keep historical reports and source bytes intact; append navigation notices to current ledgers. The migration record also identifies retained formal-submission and open-PR refs.

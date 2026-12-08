@@ -14,3 +14,9 @@ Lean formal proofs and mathematical research ledgers
 | 移管記録 | [原本移管一覧](migration/20261203_archive/DIRECT_LEAN_IMPORT.md) · [移管状況と未回収資料](migration/20261203_archive/STATUS.md) |
 
 研究原稿・コード・ログ・証明書を問題別、日付別、テーマ別に保管する。歴史的なLean原本や候補は検証用モジュールと区別する。回収した過去資料の一括移管は完了（[eb72d66](https://github.com/miracleyacchi-lab/open-math-research/commit/eb72d6688de4a98d711068be4af643e7687b3dca)）。完全重複0件を確認済み。旧パスの対応と復元手順は[重複排除移管概要](migration/20261203_archive/DEDUPLICATED_IMPORT.md)を参照する。新規Lean検証合格とは区別する。
+
+
+<!-- legacy-storage-migration-20261208 -->
+## 旧研究ブランチの参照先
+
+旧リポジトリの保管用ブランチへの参照は、[移管状況・復元案内](maintenance/2026-12-08/legacy-storage-migration/README.md)と[ブランチ・固定コミット対応表](maintenance/2026-12-08/legacy-storage-migration/SOURCE_REDIRECTS.json)から確認できます。公開・復元確認の状態は案内先に記録し、過去資料の原文と出典を保持します。
