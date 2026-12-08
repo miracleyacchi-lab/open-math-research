@@ -275,3 +275,4 @@ import ResearchVerification.Friedland.OneThirdGridArithmetic
 import ResearchVerification.Erdos1052.DirectedCRTBarrierArithmetic
 import ResearchVerification.Friedland.ReciprocalGridGrowthArithmetic
 import ResearchVerification.Erdos1052.FrontierRankGapArithmetic
+import ResearchVerification.Friedland.FourierWindowArithmetic

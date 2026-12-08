@@ -1,0 +1,14 @@
+# Verification record, 2026-12-08
+Local commands: OPENBLAS_NUM_THREADS=1 python verify.py; OPENBLAS_NUM_THREADS=1 python base.py 2 5; OPENBLAS_NUM_THREADS=1 python independent.py 2 5.
+All executed locally. 1680 Fourier systems; 1152 nondivisible; 351 direct original arm rank checks at seed0; per-mode constructive slot witnesses. Six seed0 deficiencies [(5,7,5,2,14),(6,9,3,3,13),(6,10,5,4,33),(8,8,3,2,6),(8,10,5,2,12),(8,10,3,4,15)], all pass at seed1. Primary 129 base systems, {1009:122,2:7}, no unresolved. Independent integer C++ GF1009 129/129. Finite controls are not the general proof.
+Local SHA256 (full proof and raw logs retained in local archive; repository proof is a condensed version):
+c25d76aa9347e435b5b35544a520cb40a6f7a3d1dc8c3e669aa909cde542443c PROOF.md
+d32f109665ba8afc1a7d30476f9d655a77e1d736cfc194be232222b855018284 FourierWindowArithmetic.lean
+fee32bbfc12a3a56798ed465e5b88aaa9b41d75e378f69eb08ad9ecdc149b674 verify.py
+a3678aab8ea0b7f8b9c2106420a4cd374617701e2fd1047ddb2d387c9fb0b752 verify.log
+79fc94760f73eeaf49bdfa59a2c74c7b126ce7c812f7f78b6819f01d4db8e1ce base.py
+6abf9e39faf4f742c62078b532f6ff476995f8950502a55ee6f606401c25cc6b base_2_5.log
+93feb33d21bc36b42d66e8a1e5b174976b8c65b7b76efece435914e3e35f5e4c independent.py
+a095575bd07ae7f5032456efc2243bb00ca4969609a342bb6c727cb77da6eed8 independent.cpp
+c3ff4068e61f1a6921706a14c80d8131b05a216de2b65bcffc685095c3570dee independent_2_5.log
+Lean/lake absent locally; candidate only. Prior CI run48045336149 success (arithmetic only). New CI pending/unverified. Required CI: pinned Lean4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, FC 9097e2f90e66d2f6244209cb1c07f7120d17ec53, root build, explicit leanchecker, axiom audit. No official submission.
