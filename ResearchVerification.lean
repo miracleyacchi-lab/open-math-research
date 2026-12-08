@@ -283,3 +283,4 @@ import ResearchVerification.Friedland.OneSidedDescentArithmetic
 import ResearchVerification.Erdos1052.NearCorrelatedArithmetic
 import ResearchVerification.Friedland.MixedThreeArmBudget
 import ResearchVerification.Erdos1052.OddTruncationArithmetic
+import ResearchVerification.Friedland.DenseThreeArmBoundaryArithmetic

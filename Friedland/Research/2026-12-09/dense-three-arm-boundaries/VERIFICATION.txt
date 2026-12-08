@@ -1,0 +1,12 @@
+Executed python verify.py; python fourier.py, NumPy 2.3.5. Compact stdout:
+{"cases": 906, "categories": {"dense": 372, "even_or_thin": 269, "propagation": 265}, "checks": 1812, "independent_checks": 48, "initial_failures": [[[2, 4, 6, 4, 6, 0], 1013, 47, 48], [[2, 5, 6, 5, 6, 0], 1009, 59, 60], [[8, 1, 7, 1, 7, 5], 1013, 42, 49]], "special": {"ambient": 150, "case": [5, 2, 15, 2, 15, 18], "rank": 144}}
+{"independent_literal_checks": 14, "initial_fourier_failures": [], "literal_and_repair_checks": 46, "symbolic_graph_cases": {"above": 80, "below": 78, "cross": 40}}
+Three random modular shortfalls retained; deterministic coordinate repairs at both primes successful. No rank-based retries in the Fourier tests. No claim finite tests imply general theorems. Local sources SHA256:
+PROOF.md c209a9db3f07a3ebd212c0fe0be6ab442658cd24cc8f60413c00b4a15bf2e6a3
+verify.py 0028a86a118ee0804ef8ed11d3c87ebb84a093db99dd8ff5c74e4066ad66b2de
+verify.log 80ea42f631072d35dd371c1ce7cbd47d344be51c2022f151354541fb1a6372fc
+fourier.py 0136d05ee50b6226a3a67028f32efb2a76e28355ff822761b572ed29dc156a35
+fourier.log 758a5ba4c4bf6d6e2f602275ad69546e2d61c2add4860b455b7c8ab88e353fe9
+DenseThreeArmBoundaryArithmetic.lean 829485fc471deda1f4c4f8ab62e65ca74650949b461cdb4774b244c76857117b
+Exploration: near-antipodal chord search at fixed even m up to30 and fixed-pattern tests through100 informed the explicit universal proof; not evidence for unproved corners. Exploration logs retained locally, not needed to reproduce final witnesses.
+Prior CI48088466960/job147555292448 verified pins/build/kernel/axiom step, not paper geometry. New Lean candidate uncompiled locally (lean/lake absent); matching push CI required. No formal submission or old repo mutation.
