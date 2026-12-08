@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "description": "Compact immutable inputs for regenerating the accepted actual residue certificates; all paths are relative to this package root.",
+  "frozen_sources": [
+    {
+      "path": "residue_receiver_continuation/verify_anchor4_bases.py",
+      "sha256": "0ef54b340fdc213cbe16ac46db7fe1d2949442045c85c8e9f34a8f2ad76c5036",
+      "bytes": 5326
+    },
+    {
+      "path": "residue_receiver_continuation/verify_anchor_residue_bases.py",
+      "sha256": "7695b9972d7f83303763b8c67d79b6ecc9b776860ede682f19c2657ec837ba04",
+      "bytes": 4532
+    },
+    {
+      "path": "residue_receiver_continuation/repair_anchor_residue_factors.py",
+      "sha256": "ada69a403cd7f409e74cc5221feb5d40fa45838e62ccff827fa23fed9a4a0072",
+      "bytes": 2284
+    },
+    {
+      "path": "residue_receiver_continuation/ANCHOR_CERTIFICATE_INDEX.json",
+      "sha256": "50f8ba732c9c67a13dd13546ddc5d270b515a2dfe29736851539a1ebc42af214",
+      "bytes": 45254
+    },
+    {
+      "path": "residue_pooling_continuation/verify_pooling_bases.py",
+      "sha256": "cbcb8231952f679de33bf0dbbcbd59990bc67041f7af1d3c281119a32e0d1047",
+      "bytes": 5805
+    },
+    {
+      "path": "residue_pooling_continuation/verify_growth_bases.py",
+      "sha256": "e43e6a5704d2b8d5b605a52b8b721d773877fcf24b02f1c58797fae5694c1e4c",
+      "bytes": 3574
+    },
+    {
+      "path": "residue_pooling_continuation/repair_dummy_frame_collision.py",
+      "sha256": "f6bf1854cc960a5c0c0a9f0aaf622a9eb342089930a20cfe556f653a4467eb6e",
+      "bytes": 2416
+    },
+    {
+      "path": "residue_pooling_continuation/GROWTH_ACCEPTED_INDEX.json",
+      "sha256": "8101d55ac485222892075960609933412936b377e395850fecb68ae89085a009",
+      "bytes": 7491
+    },
+    {
+      "path": "residue_literature_audit/check_pooling_minors.py",
+      "sha256": "818659ab0c0c2721d140a3860a2732ba54ae2f779608a1edbee4ac27bb73dfa2",
+      "bytes": 4335
+    },
+    {
+      "path": "residue_literature_audit/check_growth_and_anchor_certificates.py",
+      "sha256": "ac7a6aa1ee35e84e099c49297acfe95819980a7feb2b3c9cba2cbd3aae03498d",
+      "bytes": 10440
+    }
+  ],
+  "accepted_indices": {
+    "anchor": {
+      "path": "residue_receiver_continuation/ANCHOR_CERTIFICATE_INDEX.json",
+      "sha256": "50f8ba732c9c67a13dd13546ddc5d270b515a2dfe29736851539a1ebc42af214",
+      "bytes": 45254
+    },
+    "growth": {
+      "path": "residue_pooling_continuation/GROWTH_ACCEPTED_INDEX.json",
+      "sha256": "8101d55ac485222892075960609933412936b377e395850fecb68ae89085a009",
+      "bytes": 7491
+    }
+  },
+  "accepted_counts": {
+    "anchor": 108,
+    "growth": 24,
+    "pooling": 4
+  },
+  "pooling_certificates": [
+    {
+      "path": "residue_pooling_continuation/results/residue1_three_packets_mod_1009.json",
+      "sha256": "d93a5df673becba34a43163b5fd4a4c3fe6bfad5a4ba60133c512d1fa420868f",
+      "bytes": 7814
+    },
+    {
+      "path": "residue_pooling_continuation/results/residue1_three_packets_mod_1013.json",
+      "sha256": "58711a6830db94da5c61df2e6860e0e6bbf6f22945fd321e29c0852b1a877946",
+      "bytes": 7813
+    },
+    {
+      "path": "residue_pooling_continuation/results/residue2_three_packets_mod_1009.json",
+      "sha256": "9d44aa282fc2ff8a3519b1c0ec45ecd12c363a87d9e835dba9c3735c76d6b3f9",
+      "bytes": 11040
+    },
+    {
+      "path": "residue_pooling_continuation/results/residue2_three_packets_mod_1013.json",
+      "sha256": "a8e0b9dd48d343cd6ec215584499e6a0d7df96e34912dfa6d27ad110a65deb82",
+      "bytes": 11039
+    }
+  ],
+  "preserved_initial_failures": [
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s1_n3_h0_c3_mod1009.json",
+      "sha256": "1e55f91af7c0b776f55fc245b3264e777e91050d47b4090867117dc720144c85",
+      "bytes": 10465
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s1_n3_h0_c3_mod1013.json",
+      "sha256": "61bb97178e445787af2c594a49d3c9826568419dea9374297a232767a04e8b3d",
+      "bytes": 10466
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s1_n3_h1_c3_mod1009.json",
+      "sha256": "ed380837b7b2bb220c460f3f3b8d981e7d7f0ae445d0e621c75dcb8beec7a700",
+      "bytes": 11720
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s1_n3_h1_c3_mod1013.json",
+      "sha256": "fee6487e79f1ebd623d0cd796bcc102df1cd7421357d50a110208089459c5697",
+      "bytes": 11720
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s1_n4_h0_c3_mod1009.json",
+      "sha256": "f8b42eb20a97735e9691284446b72eb6c178adc883e5ebee8f7a10d9fe857a88",
+      "bytes": 10263
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s1_n4_h0_c3_mod1013.json",
+      "sha256": "4c751640aa0fd3b649bd2856f9bfd41006634d5e4bd7fe1143f2231088c00352",
+      "bytes": 10263
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s1_n4_h1_c3_mod1009.json",
+      "sha256": "25c3d36c8bcff1d6ce9ccb5052a4ae48d32be4973bb4f7d1fc4a5f4574c030cf",
+      "bytes": 14240
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s1_n4_h1_c3_mod1013.json",
+      "sha256": "23fc4f0d2f86d47a04190608ac58a6fba06af30eb7d2a102953a4d6fa6dbe5da",
+      "bytes": 14240
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s2_n3_h0_c4_mod1009.json",
+      "sha256": "275fc67769de05622e0e35fea2b57e3468b3106065458798d2d75c1a69717892",
+      "bytes": 11385
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s2_n3_h0_c4_mod1013.json",
+      "sha256": "e9ec04b919742cc07a379b14bc98a2fc023aa2ff9c0719c4c86c9f2b1a709d32",
+      "bytes": 11386
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s2_n4_h0_c4_mod1009.json",
+      "sha256": "d7823f88b392c6bb3eadf390e8b888ef67ea1dbdc3b5ce837dfad25a55c4f713",
+      "bytes": 17831
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s2_n4_h0_c4_mod1013.json",
+      "sha256": "d98884ee064cbe7004dcdeb9d17ac6471314843e4284f121a1a9e4e0e706f606",
+      "bytes": 17831
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s2_n4_h1_c4_mod1009.json",
+      "sha256": "29297016c636db77fd0a45a0b52bab22f9072f34267d18a8779f72da6df4c028",
+      "bytes": 15488
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/s2_n4_h1_c4_mod1013.json",
+      "sha256": "13e7df185044977b29cd3eb7911eac16a1d9141fb323296517b8cf31bab15c35",
+      "bytes": 15488
+    },
+    {
+      "path": "residue_pooling_continuation/growth_results/s2_c4_dummy_mod_1009.json",
+      "sha256": "9992a06f4459872b73663c98965b030b8ab1c5d56d5fec6961ebcb677ab027f6",
+      "bytes": 2661
+    },
+    {
+      "path": "residue_pooling_continuation/growth_results/s2_c4_dummy_mod_1013.json",
+      "sha256": "b238235d1fa28a0bd86fece05c579ffab89116d94926e57e9ae19d4890bc4c14",
+      "bytes": 2661
+    }
+  ],
+  "generated_summaries": [
+    {
+      "path": "residue_pooling_continuation/results/VERIFICATION.json",
+      "sha256": "7976ff2e84ea3a2ce00a83d6ad09f3857b9c25f72c6cf44cf977073cfd15a0e7",
+      "bytes": 1408
+    },
+    {
+      "path": "residue_pooling_continuation/growth_results/VERIFICATION.json",
+      "sha256": "e79a077ea64aa2793713eea4acad95e5bb1950e2dfa241c6bd2a747a11d189b8",
+      "bytes": 5895
+    },
+    {
+      "path": "residue_pooling_continuation/growth_repairs/VERIFICATION.json",
+      "sha256": "b983b2bd739b54d5afa321a0327af1701fe23203542f3b236877a4b8be807aba",
+      "bytes": 369
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_results/VERIFICATION.json",
+      "sha256": "f832997036466a4fc2c95c27702dae5767123f1ad563e926cd5ef7196a99d5e1",
+      "bytes": 31411
+    },
+    {
+      "path": "residue_receiver_continuation/anchor_residue_repairs/VERIFICATION.json",
+      "sha256": "300e6c26f1735d6ec3ee66dbbc33eaf1d4e402ed8260157d1ecb7e85cd5408e0",
+      "bytes": 4077
+    }
+  ],
+  "replay_report_scope": "Independent replay reports include the new absolute output paths. Their status/counts and all accepted source bytes are checked, but their old absolute-path report bytes are not required to match.",
+  "excluded_historical_runs": [
+    "residue_receiver_continuation/anchor4_results",
+    "superseded residue_pooling_continuation/growth_results/s*_c*_mod_*.json without kind suffix"
+  ],
+  "original_sources_unchanged": true
+}

@@ -1,0 +1,116 @@
+{
+  "status": "PASS_WITH_EXPLICIT_OPEN_GLOBAL_PROBLEM",
+  "field": "complex numbers",
+  "proof_kind": "Written uniform partial-tangent theorem plus exact integer-minor finite bases; not geometric Lean",
+  "main_theorem": {
+    "t": "3n+s",
+    "s": [
+      1,
+      2
+    ],
+    "n_min": 2,
+    "long_width_min": "2n+s+2",
+    "probe_counts": "all E>=0",
+    "conormal": "max(0,3bc-(3n+s)(b+c+1)-3E)"
+  },
+  "critical_application": "all odd a>=9 and m>=a, floor and ceiling local counts for d=2,3",
+  "open_obligation": "Actual simultaneous mixed-map injectivity or an alternative construction for formats failing independent allocation",
+  "frozen_targets": {
+    "residue_pooling_continuation/POOLING_AND_GROWTH.md": "9d0a81d1360dc2787af75d9df7e344176224a5fc011c37264d91cffcf3504854",
+    "residue_receiver_continuation/ANCHOR_UNIFORM_PROOF.md": "4980ecaefc422d41b8d68720ce5dbc44237942cf05720748a7e991fd014c8ce1",
+    "residue_receiver_continuation/RESIDUE_RECEIVER_PROOF.md": "6f09cec363c1556b099e182d557ace32d3ba89ba25745359721b18f9122b66a8",
+    "critical_rounding_continuation/PROOF.md": "3b18ac69c48161356b96678085db508ef83e2e124be42266bd0ec4bb6bc9f883",
+    "residue_pooling_continuation/REMAINING_ACTUAL_MIXED_MAP.md": "0d0a77146584a3dfdffb6c6eae69becc4232292a485136b27e5524d0d764afc1",
+    "residue_receiver_continuation/NEGATIVE_SEED_SCOPE.md": "4b6657126ab2d9e7b4af00bd6f207c6066349e8e0e476ff90c85778d312cef4f"
+  },
+  "source_copies_and_origins_byte_matched": 10,
+  "package_replay": {
+    "status": "PASS",
+    "python_version": "3.12.16",
+    "numpy_version": "2.3.5",
+    "runner_sha256": "a700c25f6beec8d718cfac7ffbb90e52212caef0ddfc4e7df512309ad873b1ee",
+    "manifest_sha256": "f5286d5f93df38b2219087394163459ef5b75633b5d54a4784adeaed92197944",
+    "frozen_sources_copied": 10,
+    "accepted_certificates_byte_identical": 136,
+    "accepted_counts": {
+      "anchor": 108,
+      "growth": 24,
+      "pooling": 4
+    },
+    "retained_failures_byte_identical": 16,
+    "summaries_byte_identical": 5,
+    "independent_replays": [
+      {
+        "path": "residue_literature_audit/INDEPENDENT_POOLING_MINOR_CHECK.json",
+        "status": "PASS",
+        "records": 2,
+        "sha256_this_output_location": "08928247bdcea9d11221b20f0ab1885cf05bf85bf6b31e34b712b140d00f9081",
+        "note": "Replay JSON contains the current absolute output paths; accepted certificate bytes, not old replay-report paths, are compared."
+      },
+      {
+        "path": "residue_literature_audit/INDEPENDENT_GROWTH_CHECK.json",
+        "status": "PASS",
+        "records": 12,
+        "sha256_this_output_location": "928f83fb66bb2a2a60a78cdff92ce5df564bc00b87273742e67883cc0babe3a7",
+        "note": "Replay JSON contains the current absolute output paths; accepted certificate bytes, not old replay-report paths, are compared."
+      },
+      {
+        "path": "residue_literature_audit/INDEPENDENT_ANCHOR_CHECK.json",
+        "status": "PASS",
+        "records": 54,
+        "sha256_this_output_location": "ae8032ac4d76101b82114f7e33fefbb123cd54ee1ec7fc26f7cc884493d7eb57",
+        "note": "Replay JSON contains the current absolute output paths; accepted certificate bytes, not old replay-report paths, are compared."
+      }
+    ],
+    "anchor_threshold_minors": 144,
+    "growth_minors": 12,
+    "pooling_minors": 2,
+    "steps_passed": 7,
+    "source_files_unchanged": true
+  },
+  "arithmetic_root_replay": {
+    "status": "PASS",
+    "saved_result_byte_identical": true,
+    "sha256": "71d51498b96062b9e3fb1152a62b7463f5802955e119d4715069d298ede94a80",
+    "named_critical_profiles": 8,
+    "independent_DP_comparisons": 24,
+    "four_interval_controls": 12
+  },
+  "separate_negative_seed": {
+    "scope": "not main theorem input",
+    "minor_order": 44,
+    "prime": 1009,
+    "determinant": 349
+  },
+  "raw_evidence": {
+    "records": 184,
+    "copies_independently_materialized_and_member_verified": 2,
+    "archive_manifest_sha256": "503acc3e0859694e3728df84b5ea41eb1c99f0a71113f21f1bf12fec459d6ee2",
+    "same_retention_service": true
+  },
+  "integration": {
+    "start_head": "ba667600b04ab2c82409fc10c8ff7d06de29dd59",
+    "compact_policy_head": "b50de60f3b95141beaadf6af71bd980e5df81720",
+    "prepublication_head": "74fc395d001a2b7211181d133571c20a8bfad6ee",
+    "ledger_prefix_sha256": "7c864e94f1beebdad017d293472168deeb16980519fb414c39710c4ccdd02eee",
+    "ledger_prefix_bytes": 1375405,
+    "ledger_append_bytes": 1946,
+    "ledger_append_only": true,
+    "current_grid_proof_sha256": "a09c8f82257dbd3e888624586ee40c6b0dede55c20639ece4811f8c961e41a5d",
+    "repository_reported_size_kib_before_publication": 40261,
+    "repository_review_threshold_kib": 102400,
+    "late_push_race_base": "04cf298c7171c87a65d546936aca08bded4ac220",
+    "late_changes": {
+      "scope": "Two new H1 reconstruction source files; README read, generator identity pinned, no execution or acceptance re-certification",
+      "readme_sha256": "f344d5100ec877741fef86af5494c2ec024926b958f45e7e186c16e681011c33",
+      "generator_sha256": "873a5314592ffa56661e0e377f7a0467b95d950e4dd15b244e59100f000fa322",
+      "mathematical_dependencies_unchanged": true
+    }
+  },
+  "limitations": [
+    "No worldwide exhaustive literature or priority claim",
+    "No actual mixed-map determinant proved",
+    "No official submission or active Lean source changed by this package",
+    "Concurrent grid certificate computations were read but not replayed here"
+  ]
+}

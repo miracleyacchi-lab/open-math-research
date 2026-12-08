@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "residue1_three_packets",
+      "prime": 1009,
+      "status": "PASS",
+      "own_rank": 135,
+      "ranks": [
+        141,
+        144
+      ],
+      "expected": [
+        141,
+        144
+      ],
+      "final_minor_mod_prime": 1003,
+      "result_file": "residue1_three_packets_mod_1009.json"
+    },
+    {
+      "case": "residue1_three_packets",
+      "prime": 1013,
+      "status": "PASS",
+      "own_rank": 135,
+      "ranks": [
+        141,
+        144
+      ],
+      "expected": [
+        141,
+        144
+      ],
+      "final_minor_mod_prime": 542,
+      "result_file": "residue1_three_packets_mod_1013.json"
+    },
+    {
+      "case": "residue2_three_packets",
+      "prime": 1009,
+      "status": "PASS",
+      "own_rank": 144,
+      "ranks": [
+        156,
+        159,
+        162
+      ],
+      "expected": [
+        156,
+        159,
+        162
+      ],
+      "final_minor_mod_prime": 934,
+      "result_file": "residue2_three_packets_mod_1009.json"
+    },
+    {
+      "case": "residue2_three_packets",
+      "prime": 1013,
+      "status": "PASS",
+      "own_rank": 144,
+      "ranks": [
+        156,
+        159,
+        162
+      ],
+      "expected": [
+        156,
+        159,
+        162
+      ],
+      "final_minor_mod_prime": 50,
+      "result_file": "residue2_three_packets_mod_1013.json"
+    }
+  ],
+  "resampling_attempts": 0
+}

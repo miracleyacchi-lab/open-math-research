@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "scope": "One complete external regeneration of the accepted actual residue theorem certificates. No new parameter shapes and no change to frozen author/reviewer code.",
+  "runner": {
+    "path": "regenerate_certificates.py",
+    "sha256": "a700c25f6beec8d718cfac7ffbb90e52212caef0ddfc4e7df512309ad873b1ee",
+    "bytes": 15172
+  },
+  "input_manifest": {
+    "path": "REGENERATION_INPUTS.json",
+    "sha256": "f5286d5f93df38b2219087394163459ef5b75633b5d54a4784adeaed92197944",
+    "bytes": 8399
+  },
+  "command_executed": [
+    "python3",
+    "-B",
+    "regenerate_certificates.py",
+    "--out",
+    "/tmp/friedland-residue-regeneration-20261208"
+  ],
+  "python_version": "3.12.16",
+  "numpy_version": "2.3.5",
+  "frozen_source_files_copied": 10,
+  "frozen_sources_unchanged": true,
+  "accepted_byte_matches": {
+    "anchor": 108,
+    "growth": 24,
+    "pooling": 4
+  },
+  "accepted_byte_matches_total": 136,
+  "preserved_initial_failure_byte_matches": 16,
+  "deterministic_summary_byte_matches": 5,
+  "independent_replay": {
+    "pooling_minor_configurations": 2,
+    "growth_minor_configurations": 12,
+    "anchor_shapes": 54,
+    "anchor_threshold_minors": 144,
+    "prime_recomputed": 1009,
+    "both_prime_source_bytes_matched": true
+  },
+  "steps": [
+    {
+      "step": "pooling_bases",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "step": "growth_bases_with_retained_failure",
+      "returncode": 1,
+      "expected_returncode": 1,
+      "status": "PASS"
+    },
+    {
+      "step": "explicit_growth_correction",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "step": "anchor_bases_with_retained_failures",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "step": "explicit_anchor_corrections",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "step": "independent_pooling_replay",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "step": "independent_growth_and_anchor_replay",
+      "returncode": 0,
+      "expected_returncode": 0,
+      "status": "PASS"
+    }
+  ],
+  "expected_nonzero_exit_note": "The immutable initial growth generator returns 1 for the retained known collision; its full summary and both failed certificate bytes matched before the explicit correction was run.",
+  "output_guards": [
+    {
+      "case": "repository_output",
+      "returncode": 2,
+      "status": "PASS",
+      "reason_fragment": "outside every Git repository"
+    },
+    {
+      "case": "existing_nonempty_external_output",
+      "returncode": 2,
+      "status": "PASS",
+      "reason_fragment": "existing nonempty"
+    },
+    {
+      "case": "external_symlink_parent_into_repository",
+      "returncode": 2,
+      "status": "PASS",
+      "reason_fragment": "outside every Git repository"
+    }
+  ],
+  "external_full_report": {
+    "path": "/tmp/friedland-residue-regeneration-20261208/REGENERATION_REPORT.json",
+    "sha256": "5f008735b0174cdacdfec1c79e3d7e876512002d8118defc3a97b0597a9f73a9",
+    "bytes": 66490
+  },
+  "path_dependent_replay_reports": "Independent report source paths necessarily change with --out. The accepted certificate bytes match exactly; replay report status and coverage are verified separately.",
+  "package_layout": "Runner and manifest at the package root; three sibling directories retain the frozen .py files and the two accepted indices. Raw certificate JSON is not needed in the source package.",
+  "rerun_requirement": "Choose another new or empty directory outside every Git repository. The recorded output directory is now nonempty and is intentionally refused on another run."
+}

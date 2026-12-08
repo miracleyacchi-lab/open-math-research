@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "Independent replay of two fixed saved minors only; no parameter scan or general theorem inferred from samples.",
+  "records": [
+    {
+      "source": "/workspace/scratch/811277683bbe/residue_pooling_continuation/results/residue1_three_packets_mod_1009.json",
+      "source_sha256": "d93a5df673becba34a43163b5fd4a4c3fe6bfad5a4ba60133c512d1fa420868f",
+      "dimensions": [
+        3,
+        8,
+        6
+      ],
+      "minor_order": 144,
+      "prime": 1009,
+      "independently_recomputed_determinant": 1003,
+      "generator_digest_matches": true,
+      "fixed_C2_packet_patterns_match": true
+    },
+    {
+      "source": "/workspace/scratch/811277683bbe/residue_pooling_continuation/results/residue2_three_packets_mod_1009.json",
+      "source_sha256": "9d44aa282fc2ff8a3519b1c0ec45ecd12c363a87d9e835dba9c3735c76d6b3f9",
+      "dimensions": [
+        3,
+        9,
+        6
+      ],
+      "minor_order": 162,
+      "prime": 1009,
+      "independently_recomputed_determinant": 934,
+      "generator_digest_matches": true,
+      "fixed_C2_packet_patterns_match": true
+    }
+  ]
+}

@@ -1,0 +1,2546 @@
+{
+  "status": "PASS",
+  "named_original_formats": 8,
+  "perfect_family_controls": [
+    {
+      "a": 9,
+      "m": 28,
+      "r": 112,
+      "pure_cost_deficit": 1,
+      "minimum_numerical_mixed_count": 1
+    },
+    {
+      "a": 11,
+      "m": 45,
+      "r": 225,
+      "pure_cost_deficit": 1,
+      "minimum_numerical_mixed_count": 2
+    },
+    {
+      "a": 13,
+      "m": 66,
+      "r": 396,
+      "pure_cost_deficit": 1,
+      "minimum_numerical_mixed_count": 3
+    },
+    {
+      "a": 15,
+      "m": 91,
+      "r": 637,
+      "pure_cost_deficit": 1,
+      "minimum_numerical_mixed_count": 2
+    }
+  ],
+  "sharp_deficit_family_controls": [
+    {
+      "j": 0,
+      "a": 47,
+      "m": 565,
+      "r": 12769,
+      "pure_cost_deficit": 15
+    },
+    {
+      "j": 1,
+      "a": 211,
+      "m": 12661,
+      "r": 1324801,
+      "pure_cost_deficit": 68
+    }
+  ],
+  "independent_DP_checks": 24,
+  "four_interval_elimination_checks": 12,
+  "profiles": [
+    {
+      "profile": {
+        "a": 9,
+        "m": 9,
+        "h": 8,
+        "L": 16,
+        "r": 30,
+        "H": 51,
+        "sigma": 21,
+        "p": 3,
+        "d0": 0,
+        "g0": 3,
+        "M": 3,
+        "t2": 7,
+        "t3": 10,
+        "phase": "0<theta<=1/3",
+        "theta_numerator": 3,
+        "theta_denominator": 16,
+        "optimal_D": 0,
+        "optimal_G": 3,
+        "minimum_pure_cost": 30,
+        "signed_cost_deficit": 0,
+        "positive_cost_deficit": 0,
+        "uniform_deficit_bound": 1,
+        "minimum_ceiling_waste": 21,
+        "pure_budget_feasible": true,
+        "critical_residue": 3,
+        "small_slack_rigidity_applies": false
+      },
+      "critical_local_range": {
+        "a": 9,
+        "m": 9,
+        "r": 30,
+        "t3": 10,
+        "n": 3,
+        "s": 1,
+        "parity_upper_bound": 10,
+        "lower_r_bound": 30,
+        "r_lower_bound_holds": true,
+        "r_upper_bound_holds": true,
+        "t3_above_width": true,
+        "n_at_least_three": true,
+        "parity_upper_bound_holds": true,
+        "required_local_width": 9,
+        "local_width_holds": true,
+        "external_count_nonnegative": true,
+        "t2_floor": 6,
+        "t2_ceiling": 7,
+        "pair_floor_and_ceiling_range_holds": true,
+        "t3_floor": 9,
+        "n_floor": 3,
+        "s_floor": 0,
+        "floor_n_at_least_three": true,
+        "floor_required_local_width": 6,
+        "floor_local_width_holds": true
+      }
+    },
+    {
+      "profile": {
+        "a": 9,
+        "m": 10,
+        "h": 9,
+        "L": 18,
+        "r": 34,
+        "H": 66,
+        "sigma": 18,
+        "p": 3,
+        "d0": 0,
+        "g0": 3,
+        "M": 3,
+        "t2": 8,
+        "t3": 11,
+        "phase": "1/2<theta<=2/3",
+        "theta_numerator": 12,
+        "theta_denominator": 18,
+        "optimal_D": 0,
+        "optimal_G": 3,
+        "minimum_pure_cost": 33,
+        "signed_cost_deficit": -1,
+        "positive_cost_deficit": 0,
+        "uniform_deficit_bound": 1,
+        "minimum_ceiling_waste": 0,
+        "pure_budget_feasible": true,
+        "critical_residue": 7,
+        "small_slack_rigidity_applies": false
+      },
+      "critical_local_range": {
+        "a": 9,
+        "m": 10,
+        "r": 34,
+        "t3": 11,
+        "n": 3,
+        "s": 2,
+        "parity_upper_bound": 12,
+        "lower_r_bound": 33,
+        "r_lower_bound_holds": true,
+        "r_upper_bound_holds": true,
+        "t3_above_width": true,
+        "n_at_least_three": true,
+        "parity_upper_bound_holds": true,
+        "required_local_width": 10,
+        "local_width_holds": true,
+        "external_count_nonnegative": true,
+        "t2_floor": 7,
+        "t2_ceiling": 8,
+        "pair_floor_and_ceiling_range_holds": true,
+        "t3_floor": 11,
+        "n_floor": 3,
+        "s_floor": 2,
+        "floor_n_at_least_three": true,
+        "floor_required_local_width": 10,
+        "floor_local_width_holds": true
+      }
+    },
+    {
+      "profile": {
+        "a": 11,
+        "m": 12,
+        "h": 11,
+        "L": 22,
+        "r": 48,
+        "H": 96,
+        "sigma": 0,
+        "p": 4,
+        "d0": 1,
+        "g0": 3,
+        "M": 4,
+        "t2": 9,
+        "t3": 14,
+        "phase": "1/3<theta<=1/2",
+        "theta_numerator": 8,
+        "theta_denominator": 22,
+        "optimal_D": 4,
+        "optimal_G": 1,
+        "minimum_pure_cost": 50,
+        "signed_cost_deficit": 2,
+        "positive_cost_deficit": 2,
+        "uniform_deficit_bound": 3,
+        "minimum_ceiling_waste": 44,
+        "pure_budget_feasible": false,
+        "critical_residue": 4,
+        "small_slack_rigidity_applies": true
+      },
+      "critical_local_range": {
+        "a": 11,
+        "m": 12,
+        "r": 48,
+        "t3": 14,
+        "n": 4,
+        "s": 2,
+        "parity_upper_bound": 15,
+        "lower_r_bound": 40,
+        "r_lower_bound_holds": true,
+        "r_upper_bound_holds": true,
+        "t3_above_width": true,
+        "n_at_least_three": true,
+        "parity_upper_bound_holds": true,
+        "required_local_width": 12,
+        "local_width_holds": true,
+        "external_count_nonnegative": true,
+        "t2_floor": 8,
+        "t2_ceiling": 9,
+        "pair_floor_and_ceiling_range_holds": true,
+        "t3_floor": 13,
+        "n_floor": 4,
+        "s_floor": 1,
+        "floor_n_at_least_three": true,
+        "floor_required_local_width": 11,
+        "floor_local_width_holds": true
+      }
+    },
+    {
+      "profile": {
+        "a": 9,
+        "m": 28,
+        "h": 27,
+        "L": 54,
+        "r": 112,
+        "H": 672,
+        "sigma": 0,
+        "p": 3,
+        "d0": 0,
+        "g0": 3,
+        "M": 3,
+        "t2": 25,
+        "t3": 38,
+        "phase": "1/3<theta<=1/2",
+        "theta_numerator": 24,
+        "theta_denominator": 54,
+        "optimal_D": 3,
+        "optimal_G": 1,
+        "minimum_pure_cost": 113,
+        "signed_cost_deficit": 1,
+        "positive_cost_deficit": 1,
+        "uniform_deficit_bound": 2,
+        "minimum_ceiling_waste": 54,
+        "pure_budget_feasible": false,
+        "critical_residue": 4,
+        "small_slack_rigidity_applies": true
+      },
+      "critical_local_range": {
+        "a": 9,
+        "m": 28,
+        "r": 112,
+        "t3": 38,
+        "n": 12,
+        "s": 2,
+        "parity_upper_bound": 39,
+        "lower_r_bound": 93,
+        "r_lower_bound_holds": true,
+        "r_upper_bound_holds": true,
+        "t3_above_width": true,
+        "n_at_least_three": true,
+        "parity_upper_bound_holds": true,
+        "required_local_width": 28,
+        "local_width_holds": true,
+        "external_count_nonnegative": true,
+        "t2_floor": 24,
+        "t2_ceiling": 25,
+        "pair_floor_and_ceiling_range_holds": true,
+        "t3_floor": 37,
+        "n_floor": 12,
+        "s_floor": 1,
+        "floor_n_at_least_three": true,
+        "floor_required_local_width": 27,
+        "floor_local_width_holds": true
+      }
+    },
+    {
+      "profile": {
+        "a": 11,
+        "m": 45,
+        "h": 44,
+        "L": 88,
+        "r": 225,
+        "H": 1800,
+        "sigma": 0,
+        "p": 4,
+        "d0": 1,
+        "g0": 3,
+        "M": 4,
+        "t2": 41,
+        "t3": 62,
+        "phase": "1/3<theta<=1/2",
+        "theta_numerator": 40,
+        "theta_denominator": 88,
+        "optimal_D": 4,
+        "optimal_G": 1,
+        "minimum_pure_cost": 226,
+        "signed_cost_deficit": 1,
+        "positive_cost_deficit": 1,
+        "uniform_deficit_bound": 3,
+        "minimum_ceiling_waste": 88,
+        "pure_budget_feasible": false,
+        "critical_residue": 5,
+        "small_slack_rigidity_applies": true
+      },
+      "critical_local_range": {
+        "a": 11,
+        "m": 45,
+        "r": 225,
+        "t3": 62,
+        "n": 20,
+        "s": 2,
+        "parity_upper_bound": 64,
+        "lower_r_bound": 150,
+        "r_lower_bound_holds": true,
+        "r_upper_bound_holds": true,
+        "t3_above_width": true,
+        "n_at_least_three": true,
+        "parity_upper_bound_holds": true,
+        "required_local_width": 44,
+        "local_width_holds": true,
+        "external_count_nonnegative": true,
+        "t2_floor": 40,
+        "t2_ceiling": 41,
+        "pair_floor_and_ceiling_range_holds": true,
+        "t3_floor": 61,
+        "n_floor": 20,
+        "s_floor": 1,
+        "floor_n_at_least_three": true,
+        "floor_required_local_width": 43,
+        "floor_local_width_holds": true
+      }
+    },
+    {
+      "profile": {
+        "a": 13,
+        "m": 66,
+        "h": 65,
+        "L": 130,
+        "r": 396,
+        "H": 3960,
+        "sigma": 0,
+        "p": 5,
+        "d0": 2,
+        "g0": 3,
+        "M": 5,
+        "t2": 61,
+        "t3": 92,
+        "phase": "1/3<theta<=1/2",
+        "theta_numerator": 60,
+        "theta_denominator": 130,
+        "optimal_D": 5,
+        "optimal_G": 1,
+        "minimum_pure_cost": 397,
+        "signed_cost_deficit": 1,
+        "positive_cost_deficit": 1,
+        "uniform_deficit_bound": 4,
+        "minimum_ceiling_waste": 130,
+        "pure_budget_feasible": false,
+        "critical_residue": 6,
+        "small_slack_rigidity_applies": true
+      },
+      "critical_local_range": {
+        "a": 13,
+        "m": 66,
+        "r": 396,
+        "t3": 92,
+        "n": 30,
+        "s": 2,
+        "parity_upper_bound": 96,
+        "lower_r_bound": 220,
+        "r_lower_bound_holds": true,
+        "r_upper_bound_holds": true,
+        "t3_above_width": true,
+        "n_at_least_three": true,
+        "parity_upper_bound_holds": true,
+        "required_local_width": 64,
+        "local_width_holds": true,
+        "external_count_nonnegative": true,
+        "t2_floor": 60,
+        "t2_ceiling": 61,
+        "pair_floor_and_ceiling_range_holds": true,
+        "t3_floor": 91,
+        "n_floor": 30,
+        "s_floor": 1,
+        "floor_n_at_least_three": true,
+        "floor_required_local_width": 63,
+        "floor_local_width_holds": true
+      }
+    },
+    {
+      "profile": {
+        "a": 15,
+        "m": 91,
+        "h": 90,
+        "L": 180,
+        "r": 637,
+        "H": 7644,
+        "sigma": 0,
+        "p": 6,
+        "d0": 0,
+        "g0": 5,
+        "M": 5,
+        "t2": 85,
+        "t3": 128,
+        "phase": "1/3<theta<=1/2",
+        "theta_numerator": 84,
+        "theta_denominator": 180,
+        "optimal_D": 6,
+        "optimal_G": 1,
+        "minimum_pure_cost": 638,
+        "signed_cost_deficit": 1,
+        "positive_cost_deficit": 1,
+        "uniform_deficit_bound": 4,
+        "minimum_ceiling_waste": 180,
+        "pure_budget_feasible": false,
+        "critical_residue": 7,
+        "small_slack_rigidity_applies": true
+      },
+      "critical_local_range": {
+        "a": 15,
+        "m": 91,
+        "r": 637,
+        "t3": 128,
+        "n": 42,
+        "s": 2,
+        "parity_upper_bound": 133,
+        "lower_r_bound": 303,
+        "r_lower_bound_holds": true,
+        "r_upper_bound_holds": true,
+        "t3_above_width": true,
+        "n_at_least_three": true,
+        "parity_upper_bound_holds": true,
+        "required_local_width": 88,
+        "local_width_holds": true,
+        "external_count_nonnegative": true,
+        "t2_floor": 84,
+        "t2_ceiling": 85,
+        "pair_floor_and_ceiling_range_holds": true,
+        "t3_floor": 127,
+        "n_floor": 42,
+        "s_floor": 1,
+        "floor_n_at_least_three": true,
+        "floor_required_local_width": 87,
+        "floor_local_width_holds": true
+      }
+    },
+    {
+      "profile": {
+        "a": 47,
+        "m": 565,
+        "h": 564,
+        "L": 1128,
+        "r": 12769,
+        "H": 306456,
+        "sigma": 0,
+        "p": 22,
+        "d0": 1,
+        "g0": 15,
+        "M": 16,
+        "t2": 544,
+        "t3": 816,
+        "phase": "2/3<theta<1",
+        "theta_numerator": 768,
+        "theta_denominator": 1128,
+        "optimal_D": 22,
+        "optimal_G": 1,
+        "minimum_pure_cost": 12784,
+        "signed_cost_deficit": 15,
+        "positive_cost_deficit": 15,
+        "uniform_deficit_bound": 15,
+        "minimum_ceiling_waste": 16920,
+        "pure_budget_feasible": false,
+        "critical_residue": 32,
+        "small_slack_rigidity_applies": true
+      },
+      "critical_local_range": {
+        "a": 47,
+        "m": 565,
+        "r": 12769,
+        "t3": 816,
+        "n": 272,
+        "s": 0,
+        "parity_upper_bound": 844,
+        "lower_r_bound": 1883,
+        "r_lower_bound_holds": true,
+        "r_upper_bound_holds": true,
+        "t3_above_width": true,
+        "n_at_least_three": true,
+        "parity_upper_bound_holds": true,
+        "required_local_width": 544,
+        "local_width_holds": true,
+        "external_count_nonnegative": true,
+        "t2_floor": 543,
+        "t2_ceiling": 544,
+        "pair_floor_and_ceiling_range_holds": true,
+        "t3_floor": 815,
+        "n_floor": 271,
+        "s_floor": 2,
+        "floor_n_at_least_three": true,
+        "floor_required_local_width": 546,
+        "floor_local_width_holds": true
+      }
+    }
+  ],
+  "DP_results": [
+    {
+      "a": 9,
+      "m": 9,
+      "D": 3,
+      "G": 1,
+      "k": 0,
+      "independent_DP_minimum": 27,
+      "closed_minimum": 27,
+      "dimension_budget_feasible": false
+    },
+    {
+      "a": 9,
+      "m": 9,
+      "D": 0,
+      "G": 3,
+      "k": 0,
+      "independent_DP_minimum": 21,
+      "closed_minimum": 21,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 9,
+      "D": 3,
+      "G": 1,
+      "k": 1,
+      "independent_DP_minimum": 17,
+      "closed_minimum": 17,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 9,
+      "D": 0,
+      "G": 3,
+      "k": 1,
+      "independent_DP_minimum": 14,
+      "closed_minimum": 14,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 9,
+      "D": 3,
+      "G": 1,
+      "k": 2,
+      "independent_DP_minimum": 7,
+      "closed_minimum": 7,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 9,
+      "D": 0,
+      "G": 3,
+      "k": 2,
+      "independent_DP_minimum": 7,
+      "closed_minimum": 7,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 9,
+      "D": 3,
+      "G": 1,
+      "k": 3,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 9,
+      "D": 0,
+      "G": 3,
+      "k": 3,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "D": 3,
+      "G": 1,
+      "k": 0,
+      "independent_DP_minimum": 24,
+      "closed_minimum": 24,
+      "dimension_budget_feasible": false
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "D": 0,
+      "G": 3,
+      "k": 0,
+      "independent_DP_minimum": 18,
+      "closed_minimum": 18,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "D": 3,
+      "G": 1,
+      "k": 1,
+      "independent_DP_minimum": 12,
+      "closed_minimum": 12,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "D": 0,
+      "G": 3,
+      "k": 1,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "D": 3,
+      "G": 1,
+      "k": 2,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "D": 0,
+      "G": 3,
+      "k": 2,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "D": 3,
+      "G": 1,
+      "k": 3,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "D": 0,
+      "G": 3,
+      "k": 3,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "D": 4,
+      "G": 1,
+      "k": 0,
+      "independent_DP_minimum": 18,
+      "closed_minimum": 18,
+      "dimension_budget_feasible": false
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "D": 1,
+      "G": 3,
+      "k": 0,
+      "independent_DP_minimum": 6,
+      "closed_minimum": 6,
+      "dimension_budget_feasible": false
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "D": 4,
+      "G": 1,
+      "k": 1,
+      "independent_DP_minimum": 12,
+      "closed_minimum": 12,
+      "dimension_budget_feasible": false
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "D": 1,
+      "G": 3,
+      "k": 1,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "D": 4,
+      "G": 1,
+      "k": 2,
+      "independent_DP_minimum": 6,
+      "closed_minimum": 6,
+      "dimension_budget_feasible": false
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "D": 1,
+      "G": 3,
+      "k": 2,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "D": 4,
+      "G": 1,
+      "k": 3,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "D": 1,
+      "G": 3,
+      "k": 3,
+      "independent_DP_minimum": 0,
+      "closed_minimum": 0,
+      "dimension_budget_feasible": true
+    }
+  ],
+  "interval_results": [
+    {
+      "a": 9,
+      "m": 9,
+      "k": 0,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            3,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -3,
+              0
+            ],
+            [
+              21,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            3,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            21,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              2,
+              0
+            ],
+            [
+              -2,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            3,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            27,
+            -6
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              1,
+              -2
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              -6,
+              6
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            3,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            21,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -2,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 9,
+      "m": 9,
+      "k": 1,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            2,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -2,
+              0
+            ],
+            [
+              21,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            2,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            14,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              2
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            2,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            17,
+            -6
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              0,
+              -2
+            ],
+            [
+              2,
+              -1
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            0,
+            0
+          ]
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            2,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            5,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -3,
+              1
+            ],
+            [
+              16,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 9,
+      "m": 9,
+      "k": 2,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            1,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -1,
+              0
+            ],
+            [
+              21,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            1,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            7,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              14,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            0,
+            1
+          ]
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            1,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            7,
+            -6
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -1,
+              -2
+            ],
+            [
+              3,
+              -1
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            1,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            -11,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -4,
+              1
+            ],
+            [
+              32,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 9,
+      "m": 9,
+      "k": 3,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            0,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              0,
+              0
+            ],
+            [
+              21,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            0,
+            1
+          ]
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            0,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              21,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            0,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            -3,
+            -6
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -2,
+              -2
+            ],
+            [
+              4,
+              -1
+            ],
+            [
+              24,
+              6
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            0,
+            0
+          ],
+          "small_count_affine": [
+            1,
+            2
+          ],
+          "large_count_affine": [
+            3,
+            -3
+          ],
+          "small_dimension": 3,
+          "large_dimension": 2,
+          "minimum_cost_affine": [
+            -27,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -5,
+              1
+            ],
+            [
+              48,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "k": 0,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            2,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -2,
+              1
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            2,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            24,
+            -12
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              -2
+            ],
+            [
+              -6,
+              12
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            2,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            18,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -2,
+              2
+            ],
+            [
+              1,
+              -2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            2,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            18,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -2,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            1,
+            1
+          ]
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "k": 1,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            1,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -1,
+              1
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            1,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            12,
+            -12
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              0,
+              -1
+            ],
+            [
+              2,
+              -2
+            ],
+            [
+              6,
+              12
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            0,
+            0
+          ]
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            1,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -3,
+              2
+            ],
+            [
+              2,
+              -2
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            1,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -3,
+              2
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "k": 2,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            0,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              0,
+              1
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            0,
+            1
+          ]
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            0,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            -12
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -1,
+              -1
+            ],
+            [
+              3,
+              -2
+            ],
+            [
+              18,
+              12
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            0,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -18,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -4,
+              2
+            ],
+            [
+              3,
+              -2
+            ],
+            [
+              36,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            0,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -18,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -4,
+              2
+            ],
+            [
+              36,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 9,
+      "m": 10,
+      "k": 3,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            -1,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              1,
+              1
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            0,
+            1
+          ]
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            -1,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -12,
+            -12
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -2,
+              -1
+            ],
+            [
+              4,
+              -2
+            ],
+            [
+              30,
+              12
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            -1,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -36,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -5,
+              2
+            ],
+            [
+              4,
+              -2
+            ],
+            [
+              54,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            -1,
+            -1
+          ],
+          "small_count_affine": [
+            3,
+            -3
+          ],
+          "large_count_affine": [
+            0,
+            0
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -36,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -5,
+              2
+            ],
+            [
+              54,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "k": 0,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            3,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -3,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            3,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            18,
+            -12
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              2,
+              -2
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              -18,
+              12
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            3,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            4,
+            2
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -2,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              -4,
+              -2
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            3,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -3,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": false,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "k": 1,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            2,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -2,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            2,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            12,
+            -12
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              1,
+              -2
+            ],
+            [
+              2,
+              -1
+            ],
+            [
+              -12,
+              12
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            2,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -16,
+            2
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -3,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              16,
+              -2
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            2,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -22,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -4,
+              -1
+            ],
+            [
+              22,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "k": 2,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            1,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -1,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            1,
+            1
+          ]
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            1,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            6,
+            -12
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              0,
+              -2
+            ],
+            [
+              3,
+              -1
+            ],
+            [
+              -6,
+              12
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            1,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -36,
+            2
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -4,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              36,
+              -2
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            1,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -44,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -5,
+              -1
+            ],
+            [
+              44,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    },
+    {
+      "a": 11,
+      "m": 12,
+      "k": 3,
+      "j_parameterization": "G=1+2j,D=(a-3)/2-3j",
+      "regions": [
+        {
+          "region": "q<=0",
+          "q_affine": [
+            0,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": [
+            0,
+            1
+          ]
+        },
+        {
+          "region": "1<=q<=c1",
+          "q_affine": [
+            0,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            0,
+            -12
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -1,
+              -2
+            ],
+            [
+              4,
+              -1
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "c1<q<=c1+c2",
+          "q_affine": [
+            0,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -56,
+            2
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -5,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              56,
+              -2
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        },
+        {
+          "region": "q>c1+c2",
+          "q_affine": [
+            0,
+            -2
+          ],
+          "small_count_affine": [
+            4,
+            -3
+          ],
+          "large_count_affine": [
+            1,
+            2
+          ],
+          "small_dimension": 2,
+          "large_dimension": 3,
+          "minimum_cost_affine": [
+            -66,
+            0
+          ],
+          "inequalities_A_plus_Bj_nonnegative": [
+            [
+              -6,
+              -1
+            ],
+            [
+              66,
+              0
+            ]
+          ],
+          "feasible_integer_j_interval": null
+        }
+      ],
+      "dimension_budget_feasible": true,
+      "scope": "Exact elimination for the necessary numerical budget; not a geometric sufficiency theorem."
+    }
+  ],
+  "scope": "Exact arithmetic and independent small pure-allocation DP controls. No original tensor matrix or mixed-map independence is inferred."
+}
