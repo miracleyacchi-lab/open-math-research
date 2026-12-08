@@ -1,0 +1,272 @@
+{
+  "checks": [
+    {
+      "command": "python3 Erdos1052/Reports/protected-cyclotomic-cuts-20261208/audit.py",
+      "counts": {
+        "actual_downward_cut_identities": 48,
+        "actual_five_cut_parity": 5,
+        "coprime_pairs": 90,
+        "expanded_grid_identities": 9,
+        "five_value_checks": 28794,
+        "four_factor_identities": 90,
+        "grid_interior_cells": 22,
+        "grid_refinement_checks": 531,
+        "known_exact_E": 3,
+        "nonzero_truncations": 9598,
+        "pairs_with_composite_parameter": 46,
+        "prime_pair_cyclotomic_identities": 10,
+        "prime_power_compositions": 30,
+        "protected_linear_divisions": 4799,
+        "semigroup_coefficient_checks": 23434,
+        "totient_degree_sums": 10,
+        "uncovered_ternary_controls": 3
+      },
+      "executed_runs": 1,
+      "execution_note": "Primary run by parent.",
+      "parent_replay_byte_identical": false,
+      "result": "audit_results.json",
+      "result_sha256": "0ec3fe8241474efd0d86ad2710fac15f7035868a231f8de8b9009e26c1a11878",
+      "status": "PASS"
+    },
+    {
+      "command": "python3 Erdos1052/Reports/protected-cyclotomic-cuts-20261208/independent_cyclotomic.py",
+      "counts": {
+        "R105_companion_nondivisions": 7,
+        "composite_coprime_pairs": 79,
+        "coprime_pair_profiles": 134,
+        "five_value_parity_checks": 28575,
+        "four_factor_identities": 134,
+        "four_packet_refinement_checks": 938,
+        "negative_omission_candidates": 9525,
+        "nonzero_leading_truncations": 19050,
+        "odd_truncations": 9525,
+        "prime_pair_cyclotomic_identities": 55,
+        "prime_power_compositions": 18,
+        "primitive_packet_cdf_checks": 72,
+        "primitive_packet_factorizations": 18,
+        "protected_linear_divisions": 9525,
+        "semigroup_coefficient_checks": 49678
+      },
+      "executed_runs": 3,
+      "execution_note": "Two author runs and one parent replay, all byte-identical.",
+      "parent_replay_byte_identical": true,
+      "result": "independent_cyclotomic_results.json",
+      "result_sha256": "91135810bb4db20e00bbfcda4c01da0354cb74792c64d7c1bf1f0f3d150361ef",
+      "status": "PASS"
+    },
+    {
+      "command": "python3 Erdos1052/Reports/protected-cyclotomic-cuts-20261208/grid_audit.py",
+      "counts": {
+        "axis_order_optimization": 19126,
+        "chain_geometric_ceiling": 19378,
+        "exact_integer_factor_values": 762,
+        "exact_multiplicity_telescopes": 816,
+        "exact_value_telescopes": 238,
+        "four_cell_gain_formula": 429,
+        "grid_vs_two_concatenations": 38252,
+        "positive_factor_degrees": 4274,
+        "protected_cell_gcd_values": 112,
+        "strict_grid_improvements": 14725,
+        "tensor_degree_sums": 816
+      },
+      "executed_runs": 3,
+      "execution_note": "Two author runs and one parent replay, all byte-identical.",
+      "parent_replay_byte_identical": true,
+      "result": "grid_results.json",
+      "result_sha256": "ed637503a9972ff95187b7a9d43cb3aea25134e115fbeaceaab3e2d5596fa1c3",
+      "status": "PASS"
+    },
+    {
+      "command": "python3 Erdos1052/Reports/protected-cyclotomic-cuts-20261208/independent_review_audit.py",
+      "counts": {
+        "coprime_odd_pairs": 91,
+        "four_factor_identities": 91,
+        "integer_evaluations": 19788,
+        "odd_truncations": 4947,
+        "prime_power_compositions": 12,
+        "protected_truncations": 4947,
+        "semigroup_coefficients": 24023,
+        "totient_partitions": 36,
+        "truncations": 9894
+      },
+      "executed_runs": 2,
+      "execution_note": "Two independent author runs, byte-identical; parent inspected output and hash.",
+      "parent_replay_byte_identical": false,
+      "result": "independent_review_results.json",
+      "result_sha256": "e3ed4710436d196b4e84c8a4d38b350b839f1b55f7dee790e884c7488126d14c",
+      "status": "PASS"
+    },
+    {
+      "command": "python3 Erdos1052/Reports/protected-cyclotomic-cuts-20261208/structure_audit.py",
+      "counts": {
+        "child_products": 14,
+        "exact_E_controls": 3,
+        "nonempty_source_forests": 5,
+        "prefixes": 14,
+        "rank_controls": 14,
+        "row_subsets": 139
+      },
+      "executed_runs": 2,
+      "execution_note": "Two independent author runs, byte-identical; parent inspected output and hash.",
+      "parent_replay_byte_identical": false,
+      "result": "structure_results.json",
+      "result_sha256": "36b6e281ecedfc84165f3eb447f522a0fd948ca975287a284a8bb3db2dee64c1",
+      "status": "PASS"
+    }
+  ],
+  "date_jst": "2026-12-08",
+  "files": {
+    "CHAIN_LIMITS.md": {
+      "bytes": 9559,
+      "git_blob": "6b746ad8fa3ddbac7ecd9006eb750dc2a2591ef3",
+      "sha256": "2b2c1f8c924880798aecaff5240a8d21e3704a62c2c43ddd5ed3b0397dfc708f"
+    },
+    "GRID.md": {
+      "bytes": 7430,
+      "git_blob": "f41ef1b78ec1dd1e02aa78ff74f902d59e803d03",
+      "sha256": "c7f31684f102497d7c4e8c81ab4d3809a75df4815f9b518c4203b520bc5bb388"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 6490,
+      "git_blob": "12a6395312bb038ecbe18d4ef2d7e3076703fcab",
+      "sha256": "f97d703a71d13c68f9d23a7f1182d9e60cbd2312a1b533b40a612b6d10b1f0e9"
+    },
+    "POLYNOMIAL_REVIEW.md": {
+      "bytes": 17115,
+      "git_blob": "a8ecf9ef10c7f90c0c86770ca77d27035f61131c",
+      "sha256": "dbadeba4f8be6998200cd9ec8f222b2db6c32766074859a06d0229a99783208d"
+    },
+    "PROOF.md": {
+      "bytes": 28819,
+      "git_blob": "1cd7d3d77654808590e67e6418d7d1968a29332d",
+      "sha256": "e17e95b25f0bc442267b3496de325e43b381de48eddbe279828a2f781329ae23"
+    },
+    "README.md": {
+      "bytes": 4752,
+      "git_blob": "34f89bb719412886193f6dd4a1d3636c8632b0e8",
+      "sha256": "1882f96ece7a518bca8dc12c0c2f72effee9d4626eab73902d8a6631ebd6216b"
+    },
+    "RELEASE_REVIEW.md": {
+      "bytes": 10397,
+      "git_blob": "ee1bcf507e28c8fe6966581f343b6adb46561a0e",
+      "sha256": "8b52de9eb298d3a01df519579b26b85eeb23b422833fd5384d5d6d16c2cf078f"
+    },
+    "REVIEW_SCOPE.md": {
+      "bytes": 9259,
+      "git_blob": "a44c691064de5d42a41faf5d86cee34eca501f6e",
+      "sha256": "95d3327f8606905a12c3460d6701ee4654cde64d75b3ee065d8f557f91352940"
+    },
+    "SOURCES.md": {
+      "bytes": 7189,
+      "git_blob": "790f0ed7aaec8851656543aca182f97897d9ce56",
+      "sha256": "dc39090a5c9b4e05e80d5d5da3a259cfa86bcea4ed8c0f1bdc02b075790fc76e"
+    },
+    "STRUCTURE.md": {
+      "bytes": 6802,
+      "git_blob": "4f85eb6eaa203648a22c7078380a3d126fd37827",
+      "sha256": "aceff754aca55f872336504879884fd8cfc92102ce5ce3282fdfc302411f3c14"
+    },
+    "TARGET_H2.txt": {
+      "bytes": 1386,
+      "git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985",
+      "sha256": "24d71394b6182ab2fc29614713d9ec6a681b0556746590ae44bd7d98c4dba77f"
+    },
+    "audit.py": {
+      "bytes": 8861,
+      "git_blob": "ff39dedc4b9d7bdda4b512d22b6565bd15ba26b8",
+      "sha256": "eea9acf639abaf174a62d70ce3abfa43fac04f6ab8cb4f83addfddb06a3d26df"
+    },
+    "audit_results.json": {
+      "bytes": 894,
+      "git_blob": "b88468347f14f1873876ca3fdc31a40e5823962e",
+      "sha256": "0ec3fe8241474efd0d86ad2710fac15f7035868a231f8de8b9009e26c1a11878"
+    },
+    "grid_audit.py": {
+      "bytes": 6734,
+      "git_blob": "9138e3ea7d2248282ad728ddcd192aaf9d97090b",
+      "sha256": "cbd11d36504bde27e86db97e5d5ba4d2f6492ff241047ea1f094e63cf0dd036a"
+    },
+    "grid_results.json": {
+      "bytes": 760,
+      "git_blob": "ae7be4e69abf6fc342c917233f24f89fc0c1d6fd",
+      "sha256": "ed637503a9972ff95187b7a9d43cb3aea25134e115fbeaceaab3e2d5596fa1c3"
+    },
+    "independent_cyclotomic.py": {
+      "bytes": 7938,
+      "git_blob": "8dc24156935dcbf64fdf97f184a6d551d8ff5238",
+      "sha256": "cae61a5591439bbc98a3fced18d85d4f9d56bfdebec8c6205315c9dc32742c5c"
+    },
+    "independent_cyclotomic_results.json": {
+      "bytes": 1245,
+      "git_blob": "d86dbb3d048dc658e3a48348481300b678cc4a02",
+      "sha256": "91135810bb4db20e00bbfcda4c01da0354cb74792c64d7c1bf1f0f3d150361ef"
+    },
+    "independent_review_audit.py": {
+      "bytes": 3548,
+      "git_blob": "b09f240757c534e9db1c2538ed5f1192555db743",
+      "sha256": "6a9c9f7fb881636bdf3790c4a0c51f9d94d1a92aa6be83353477f13ae6d82b48"
+    },
+    "independent_review_results.json": {
+      "bytes": 425,
+      "git_blob": "14f135d33d09c326a9c08a6ff16d08ddf07627cf",
+      "sha256": "e3ed4710436d196b4e84c8a4d38b350b839f1b55f7dee790e884c7488126d14c"
+    },
+    "structure_audit.py": {
+      "bytes": 3191,
+      "git_blob": "d7f4138ab994ed0f027ac1031d31ed944ed51ff0",
+      "sha256": "0dd2ad26c5ed97eecb20439a598503baf7d1d952207aba74af67e0bd365444ee"
+    },
+    "structure_results.json": {
+      "bytes": 1313,
+      "git_blob": "3d6be47c9b6a5c9c5f676be919b12e03fc8150ba",
+      "sha256": "36b6e281ecedfc84165f3eb447f522a0fd948ca975287a284a8bb3db2dee64c1"
+    }
+  },
+  "h2_witnesses": 0,
+  "independent_dependencies": "Python standard library only",
+  "independent_paper_reviews": [
+    "RELEASE_REVIEW.md",
+    "REVIEW_SCOPE.md"
+  ],
+  "known_exact_E_controls": [
+    [
+      2,
+      1
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      18,
+      4
+    ]
+  ],
+  "limits": [
+    "The fixed-polynomial cut theorem uses the ineffective p-adic Subspace Theorem.",
+    "Coprime odd generators, grid patterns K, and scales are fixed before the asymptotic limit.",
+    "Fixed finite-menu uniformity does not permit B=e.",
+    "Grid bounds from different overlapping decompositions are maximized, not added.",
+    "Charges combine v5(p+1) log5 and v2(p+1) log2.",
+    "The full primitive envelope is proved for at most two distinct prime types; higher-prime grid cells can contain several primitive factors.",
+    "Classical coefficient alternation and prior concentration/primitive size bounds are not claimed new.",
+    "Counts overlap; synthetic polynomial profiles are not actual H2 forests.",
+    "No absolute a,e,X or forest-complexity bound."
+  ],
+  "local_lake_available": false,
+  "local_lean_available": false,
+  "new_lean_run": false,
+  "new_official_checker_run": false,
+  "prepublication_ledger_blob": "e23bc7fdf7b81710d8efd5cbc029f39e41895d2b",
+  "prepublication_main": "9dd90a0c2ec2a24fe8090d6ea46913bbae031509",
+  "primary_dependencies": {
+    "sympy": "1.14.0"
+  },
+  "publication_readback": "To be recorded in the append-only shared ledger after immutable full-content readback.",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "reviewed_proof_sha256": "e17e95b25f0bc442267b3496de325e43b381de48eddbe279828a2f781329ae23",
+  "start_ledger_blob": "e23bc7fdf7b81710d8efd5cbc029f39e41895d2b",
+  "start_main": "b595734ad19fa1f9a2a4811d6fc5111cd3d101fe",
+  "status": "M/C/O; literal H2 open",
+  "target_git_blob": "b9ea54b770ec502f2dc5884bfa3e4178546b9985"
+}

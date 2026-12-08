@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "R105_companion_nondivisions": 7,
+    "composite_coprime_pairs": 79,
+    "coprime_pair_profiles": 134,
+    "five_value_parity_checks": 28575,
+    "four_factor_identities": 134,
+    "four_packet_refinement_checks": 938,
+    "negative_omission_candidates": 9525,
+    "nonzero_leading_truncations": 19050,
+    "odd_truncations": 9525,
+    "prime_pair_cyclotomic_identities": 55,
+    "prime_power_compositions": 18,
+    "primitive_packet_cdf_checks": 72,
+    "primitive_packet_factorizations": 18,
+    "protected_linear_divisions": 9525,
+    "semigroup_coefficient_checks": 49678
+  },
+  "dependencies": "Python standard library only",
+  "examples": {
+    "K187_t16_over187": {
+      "best_old_chain": "3/17",
+      "new": "43/187"
+    },
+    "R105_boundary": {
+      "P_at_one": 2,
+      "cut_degree": 43,
+      "protected_companion_factor": false
+    }
+  },
+  "h2_witnesses": 0,
+  "limits": [
+    "Finite polynomial arithmetic only; not an analytic theorem proof.",
+    "No actual source forest construction or H2 witness is asserted.",
+    "Coprime pair theorem is proved symbolically for all fixed odd coprime pairs.",
+    "R105 is a boundary for the elementary filters, not a counterexample to H2."
+  ],
+  "status": "PASS"
+}
