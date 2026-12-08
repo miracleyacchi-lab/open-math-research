@@ -257,3 +257,4 @@ import ResearchVerification.Friedland.SharedNormalChartArithmetic
 import ResearchVerification.Erdos1052.MonicBoundaryChargeArithmetic
 import ResearchVerification.Friedland.MultigradedMixedBudget
 import ResearchVerification.Erdos1052.TwoRowPolynomialArithmetic
+import ResearchVerification.Friedland.DualMixedQuotaArithmetic
