@@ -1,0 +1,12 @@
+Executed local verify.py (full graph verifier in ZIP), final:
+triangle v3 e0: GF1009 9/15 ->15/15, direct972; GF1013 same.
+star v3 e0: both primes 12/18 ->18/18.
+K4 v6 e0: both primes 12/24 ->24/24.
+triangle v4 e1: both primes 12/17 ->17/17.
+triangle v6 e2: both primes 15/21 ->21/21.
+Earlier v4 e1 baseline assertion failed when last arm was supported in only one anchor (11 instead of12); corrected pooling. Earlier seeds20261212 and20261213 each failed one cross-sector rank modulo1013; final seed20261214 passed.
+Executed local arithmetic.py:
+119 171 7581 H,h 21660 170 w,b 20 100 packets 2/1 168 364 forest tau,b 128 100 PASSED
+377 465 62465 H,h 153760 464 w,b 32 288 packets 2/1 1066 1612 forest tau,b 332 288 PASSED
+The compact replay is a transcription of the direct triangle recipe, not separately executed at time of this commit.
+Previous run48015601918 exact head39dc908de1d23f08c059553cccf172e05e1c4dc0 success: pinned versions, build, kernel recheck and axiom audit step success. Not certification of this candidate.

@@ -269,3 +269,4 @@ import ResearchVerification.Friedland.ExchangeDeletionBudget
 import ResearchVerification.Erdos1052.TranslationArithmetic
 import ResearchVerification.Friedland.ForestCollisionBudget
 import ResearchVerification.Erdos1052.MonotoneFiveArithmetic
+import ResearchVerification.Friedland.GraphPacketBudget
