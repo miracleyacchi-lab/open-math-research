@@ -1,0 +1,688 @@
+{
+  "status": "PASS",
+  "symbolic_minor_identities": [
+    {
+      "name": "first_four",
+      "one_based_rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "determinant": "-84*z*(z - 1)*(7*z**2 - 68*z + 80)"
+    },
+    {
+      "name": "middle_four",
+      "one_based_rows": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "determinant": "-1344*z**3*(z - 1)*(7*z**2 - 68*z + 80)"
+    },
+    {
+      "name": "seven_triple_complement",
+      "one_based_rows": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "determinant": "56*z*(z - 1)*(1425*z**5 - 8898*z**4 + 14336*z**3 + 14336*z**2 + 14336*z + 14336)"
+    },
+    {
+      "name": "nine_odd_support_complement",
+      "one_based_rows": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "determinant": "-292950*z**2*(z - 1)*(z + 1)*(z**2 - 32)*(z**2 - 8)"
+    },
+    {
+      "name": "nine_three_plus_two_complement",
+      "one_based_rows": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "determinant": "224*z**3*(z - 1)*(7*z**5 + 7*z**4 + 7*z**3 + 7*z**2 - 15756*z + 30000)"
+    }
+  ],
+  "column_formula_identity": "checked as a rational polynomial in q=2^e for u=2,3,4",
+  "local_exact_rational_controls": [
+    {
+      "u": 2,
+      "slices": 5,
+      "L": 4,
+      "pattern": [
+        1
+      ],
+      "exponents": [
+        6
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 5,
+      "independent_residual_columns": 1
+    },
+    {
+      "u": 3,
+      "slices": 7,
+      "L": 4,
+      "pattern": [
+        3
+      ],
+      "exponents": [
+        6,
+        7,
+        8
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 7,
+      "independent_residual_columns": 3
+    },
+    {
+      "u": 3,
+      "slices": 7,
+      "L": 4,
+      "pattern": [
+        2,
+        1
+      ],
+      "exponents": [
+        6,
+        7,
+        6
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 7,
+      "independent_residual_columns": 3
+    },
+    {
+      "u": 3,
+      "slices": 7,
+      "L": 4,
+      "pattern": [
+        1,
+        1,
+        1
+      ],
+      "exponents": [
+        6,
+        6,
+        6
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 7,
+      "independent_residual_columns": 3
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 4,
+      "pattern": [
+        5
+      ],
+      "exponents": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 4,
+      "pattern": [
+        4,
+        1
+      ],
+      "exponents": [
+        6,
+        7,
+        8,
+        9,
+        6
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 4,
+      "pattern": [
+        3,
+        2
+      ],
+      "exponents": [
+        6,
+        7,
+        8,
+        6,
+        7
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 4,
+      "pattern": [
+        3,
+        1,
+        1
+      ],
+      "exponents": [
+        6,
+        7,
+        8,
+        6,
+        6
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 4,
+      "pattern": [
+        2,
+        2,
+        1
+      ],
+      "exponents": [
+        6,
+        7,
+        6,
+        7,
+        6
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 4,
+      "pattern": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "exponents": [
+        6,
+        7,
+        6,
+        6,
+        6
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 4,
+      "pattern": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exponents": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 2,
+      "slices": 5,
+      "L": 7,
+      "pattern": [
+        1
+      ],
+      "exponents": [
+        9
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 5,
+      "independent_residual_columns": 1
+    },
+    {
+      "u": 3,
+      "slices": 7,
+      "L": 7,
+      "pattern": [
+        3
+      ],
+      "exponents": [
+        9,
+        10,
+        11
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 7,
+      "independent_residual_columns": 3
+    },
+    {
+      "u": 3,
+      "slices": 7,
+      "L": 7,
+      "pattern": [
+        2,
+        1
+      ],
+      "exponents": [
+        9,
+        10,
+        9
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 7,
+      "independent_residual_columns": 3
+    },
+    {
+      "u": 3,
+      "slices": 7,
+      "L": 7,
+      "pattern": [
+        1,
+        1,
+        1
+      ],
+      "exponents": [
+        9,
+        9,
+        9
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 7,
+      "independent_residual_columns": 3
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 7,
+      "pattern": [
+        5
+      ],
+      "exponents": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 7,
+      "pattern": [
+        4,
+        1
+      ],
+      "exponents": [
+        9,
+        10,
+        11,
+        12,
+        9
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 7,
+      "pattern": [
+        3,
+        2
+      ],
+      "exponents": [
+        9,
+        10,
+        11,
+        9,
+        10
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 7,
+      "pattern": [
+        3,
+        1,
+        1
+      ],
+      "exponents": [
+        9,
+        10,
+        11,
+        9,
+        9
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 7,
+      "pattern": [
+        2,
+        2,
+        1
+      ],
+      "exponents": [
+        9,
+        10,
+        9,
+        10,
+        9
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 7,
+      "pattern": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "exponents": [
+        9,
+        10,
+        9,
+        9,
+        9
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    },
+    {
+      "u": 4,
+      "slices": 9,
+      "L": 7,
+      "pattern": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exponents": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "homogeneous_quotient_generators": 4,
+      "augmented_rank": 9,
+      "independent_residual_columns": 5
+    }
+  ],
+  "literal_controls_prime": 1000003,
+  "literal_actual_controls": [
+    {
+      "case": "actual_a9_geometric_common_first_axis",
+      "a": 9,
+      "homogeneous_rank": 27,
+      "augmented_rank": 32,
+      "zero_tail_homogeneous_rank": 25,
+      "gamma": 5,
+      "radial_ranks": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "relation_checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonzero_core_tail_corrections": 0,
+      "Y_powers": [
+        5,
+        6,
+        7,
+        3,
+        2
+      ],
+      "Z_powers": [
+        3,
+        4,
+        5,
+        1,
+        6
+      ]
+    },
+    {
+      "case": "actual_a13_reserved",
+      "a": 13,
+      "homogeneous_rank": 39,
+      "augmented_rank": 40,
+      "gamma": 1,
+      "radial_ranks": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "relation_checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonzero_core_tail_corrections": 0,
+      "Y_powers": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        3,
+        2
+      ],
+      "Z_powers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        8
+      ]
+    },
+    {
+      "case": "actual_a13_star_source",
+      "a": 13,
+      "homogeneous_rank": 39,
+      "augmented_rank": 40,
+      "gamma": 1,
+      "radial_ranks": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "relation_checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonzero_core_tail_corrections": 2,
+      "Y_powers": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        3,
+        2
+      ],
+      "Z_powers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        8
+      ]
+    },
+    {
+      "case": "actual_a13_E_source",
+      "a": 13,
+      "homogeneous_rank": 39,
+      "augmented_rank": 40,
+      "gamma": 1,
+      "radial_ranks": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "relation_checks": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonzero_core_tail_corrections": 2,
+      "Y_powers": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        3,
+        2
+      ],
+      "Z_powers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        8
+      ]
+    }
+  ],
+  "literal_lifting": "The simple chain alpha basis is computed over the rationals and reduced modulo the prime, with equality checked. The a13 first-pair alpha is the integer vector (1,-1,0,...,0). Every radial pivot is nonzero modulo the prime. Thus each nonzero modular minor witnesses the same rational actual system in characteristic zero.",
+  "scope": "Uniform statements use the symbolic proofs; finite controls verify the actual equations and both core-tail corrections. No full high-projection or universal nu3 theorem is asserted.",
+  "proof_sha256": {
+    "NONZERO_TAIL_PAIRED_REDUCTION.md": "c9036c148a88bd558b2856bc9d6e9ea055bd0f4f06302c228606124b75319252",
+    "GEOMETRIC_PAIRED_SCALAR_RECEIVERS.md": "2b8e3393ef0926b102d82ee8b4267fcf938ab21513e9c765a25ca9eb610f106f"
+  }
+}

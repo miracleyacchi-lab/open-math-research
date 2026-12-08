@@ -1,0 +1,7 @@
+# Linear multigraded detector is strictly stronger than universal detection
+
+Take two binary groups with quotas d1=d2=1, W1=W2=C^2, H=C^2 tensor C^2, and actual parameter spaces X1=X2=C^2. For x1,x2 and v1,v2 define M1(x1)v1=x1 tensor v1, M2(x2)v2=v2 tensor x2. For any two specified nonzero source lines choose x1 nonzero not proportional to v2, and x2 nonzero. Then the two images are independent: apply a covector zero on v2 but nonzero on x1 to the first tensor factor. Single-line cases follow as well. Hence the exact universal property holds. However v1(x)=x2, v2(x)=-x1 is a nonzero multigraded polynomial kernel at the allowed degrees (0,1) and (1,0), with coefficient-span dimension 2 in both groups, exceeding both quotas. Thus the unrestricted coefficient matrix T is not injective. The exact rank-constrained test is genuinely weaker even for two binary groups. This abstract counterexample is NOT an obstruction to generic Friedland rank and not asserted to arise from a critical tensor conormal.
+
+Exact checks at GF1009 and GF1013: T is 16x8, rank7. The universal property follows symbolically, not by testing lines. Run OPENBLAS_NUM_THREADS=1 python strictness.py.
+
+Clarification: the GF101 rank drop in the prior actual random control is a finite-field phenomenon; an integer lift could have a smaller kernel in characteristic zero. It is not proof of a characteristic-zero jumping-kernel example. The literal coordinate example with quotas(1,1) does hold in characteristic zero, but its quotas are chosen, not positive expected critical local dimensions.

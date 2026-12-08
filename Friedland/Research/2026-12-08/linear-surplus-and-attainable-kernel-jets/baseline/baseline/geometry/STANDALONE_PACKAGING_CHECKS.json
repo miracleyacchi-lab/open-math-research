@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "scope": "Standalone packaging verification only; mathematical proof bodies unchanged",
+  "artifact_root": "The directory containing geometry/, root/, bands/, and mixed/",
+  "isolated_geometry_copy_without_prior_continuation": true,
+  "python_version": "3.12.16",
+  "main_checks": [
+    {
+      "script": "geometry/verify_higher_overflow.py",
+      "script_sha256": "2aa035c7daf6dd0a67f68ac6e69a679e29cc2a440606a59e04ca42c2b98412b6",
+      "status": "PASS",
+      "stdout": {
+        "status": "all exact identities verified",
+        "range": {
+          "s_min": 4,
+          "s_max": 40,
+          "a_min": 9,
+          "a_max": 81
+        },
+        "totals": {
+          "below_overflow": 9879,
+          "first_overflow": 777,
+          "higher_overflow": 9879,
+          "star_products": 703
+        }
+      },
+      "certificate": "geometry/HIGHER_OVERFLOW_CHECKS.json",
+      "certificate_sha256": "01344ef809843c6984feac2854e0546c610e1e3bc261ddc39f15fc794a1de362",
+      "certificate_identical_to_prepackaging": true
+    },
+    {
+      "script": "geometry/verify_one_overflow_bases.py",
+      "script_sha256": "caecff3a35a63c810313f5f98d49b60ae20c9a0592d19d4662077bb28bb619a9",
+      "status": "PASS",
+      "stdout": {
+        "status": "PASS",
+        "configurations": 10,
+        "dimensions": [
+          15,
+          23
+        ],
+        "retries": 0
+      },
+      "certificate": "geometry/ONE_OVERFLOW_BASE_CERTIFICATES.json",
+      "certificate_sha256": "4016dafe01ef51b90e67c3fe0739cf93c493fbd3e755b5f0c1a9dda1248b0b42",
+      "certificate_identical_to_prepackaging": true
+    }
+  ],
+  "import_resolution_checks": [
+    {
+      "script": "geometry/verify_higher_overflow.py",
+      "loaded_bundled_dependencies": [
+        "geometry/sources/RADIAL_OVERFLOW_AND_FORK_NORMALIZATION.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "script": "geometry/verify_one_overflow_bases.py",
+      "loaded_bundled_dependencies": [
+        "geometry/sources/verify_all_odd_small_bases.py",
+        "geometry/sources/RADIAL_OVERFLOW_AND_FORK_NORMALIZATION.md"
+      ],
+      "status": "PASS"
+    },
+    {
+      "script": "geometry/explore_star_residual.py",
+      "loaded_bundled_dependencies": [
+        "geometry/sources/PREVIOUS_LITERAL_EQUATIONS.py"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "exploration_rerun": false,
+  "frozen_proof_hashes": [
+    {
+      "local": "FULL_GAMMA_STAR_CORE.md",
+      "sha256": "aaeea0cad1c4871ec6e02a237e071fd2f7d9b9036affba6f099c6036a4ede286"
+    },
+    {
+      "local": "HIGHER_OVERFLOW_FORMULA.md",
+      "sha256": "9998dc413006487d662975a2415601de8f89fab796890e90b27b28eacb03c5c6"
+    },
+    {
+      "local": "ONE_OVERFLOW_AND_LOWER_SURPLUSES.md",
+      "sha256": "89bcac76494fa6e19fc1d32a93c6c58ca35eee5f7447ea9a4ac000bba03b4ce6"
+    }
+  ],
+  "unchanged_review_locks": [
+    {
+      "local": "../root/verify_full_gamma_literal.py",
+      "reviewed_sha256": "c049de75bbe68cf4cb46099ba028a44b9ace2b66e758a50df6b2e938886b0bcf",
+      "current_sha256": "c049de75bbe68cf4cb46099ba028a44b9ace2b66e758a50df6b2e938886b0bcf",
+      "matches_reviewed_snapshot": true
+    },
+    {
+      "local": "../root/FULL_GAMMA_LITERAL_CHECKS.json",
+      "reviewed_sha256": "76549f707cddc0db8fdf8aeb299a21250891e3e47d94cfe5dd277699620bc6cb",
+      "current_sha256": "76549f707cddc0db8fdf8aeb299a21250891e3e47d94cfe5dd277699620bc6cb",
+      "matches_reviewed_snapshot": true
+    },
+    {
+      "local": "../root/OPENNESS_TRANSFER.md",
+      "reviewed_sha256": "3cd5d352547d86fdd30fbabe4875781961968d31e664e491288cb84d0cbbcb24",
+      "current_sha256": "3cd5d352547d86fdd30fbabe4875781961968d31e664e491288cb84d0cbbcb24",
+      "matches_reviewed_snapshot": true
+    }
+  ]
+}

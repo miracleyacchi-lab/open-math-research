@@ -1,0 +1,28 @@
+PASS p=101 m=4 tight=False d=4 special=6
+PASS p=101 m=4 tight=True d=6 special=7
+PASS p=101 m=6 tight=False d=8 special=12
+PASS p=101 m=6 tight=True d=10 special=13
+PASS p=101 m=8 tight=False d=12 special=18
+PASS p=101 m=8 tight=True d=14 special=19
+PASS p=101 m=10 tight=False d=16 special=24
+PASS p=101 m=10 tight=True d=18 special=25
+PASS p=1009 m=4 tight=False d=4 special=6
+PASS p=1009 m=4 tight=True d=6 special=7
+PASS p=1009 m=6 tight=False d=8 special=12
+PASS p=1009 m=6 tight=True d=10 special=13
+PASS p=1009 m=8 tight=False d=12 special=18
+PASS p=1009 m=8 tight=True d=14 special=19
+PASS p=1009 m=10 tight=False d=16 special=24
+PASS p=1009 m=10 tight=True d=18 special=25
+{
+  "status": "all controls passed",
+  "exact_cases": 16,
+  "unperturbed_nonzero_arc_samples": 48,
+  "actual_shared_higher_tail_samples": 16,
+  "new_unresolved_friedland_cases": 0,
+  "scope": "symbolic structural criteria and two infinite actual A4 control families",
+  "sources": {
+    "ATTAINABLE_KERNEL_JETS.md": "caa816d6da70cde5f3c53a95a742c27020e85c334bf1d5845c1880a4fbb69d5e",
+    "verify_attainable_jets.py": "069b4377c0ce2bfcff171b2f547969c758d03bd6aa18a0b0556efa3cf6f72c13"
+  }
+}

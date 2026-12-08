@@ -1,0 +1,254 @@
+{
+  "status": "PASS",
+  "scope": "Finite controls; uniform proof is in the accompanying note",
+  "frozen_sources": {
+    "round3/geometry/SQRT_SURPLUS_UNIVERSAL_DETECTORS.md": "349774b13813980149ed276519bf1f03bdb2f5e625d968ba4baea775b562efd8",
+    "next_round/geometry/HIGHER_OVERFLOW_FORMULA.md": "9998dc413006487d662975a2415601de8f89fab796890e90b27b28eacb03c5c6",
+    "next_round/root/OPENNESS_TRANSFER.md": "3cd5d352547d86fdd30fbabe4875781961968d31e664e491288cb84d0cbbcb24",
+    "next_round/geometry/verify_higher_overflow.py": "2aa035c7daf6dd0a67f68ac6e69a679e29cc2a440606a59e04ca42c2b98412b6",
+    "next_round/root/verify_full_gamma_literal.py": "c049de75bbe68cf4cb46099ba028a44b9ace2b66e758a50df6b2e938886b0bcf"
+  },
+  "actual_response": {
+    "method": "independent remainder recurrence modulo Q_a(X)/(X-t)",
+    "records": [
+      {
+        "rho": 3,
+        "a": 9,
+        "monomial_pairs": 9
+      },
+      {
+        "rho": 4,
+        "a": 11,
+        "monomial_pairs": 16
+      },
+      {
+        "rho": 5,
+        "a": 13,
+        "monomial_pairs": 25
+      },
+      {
+        "rho": 6,
+        "a": 15,
+        "monomial_pairs": 36
+      },
+      {
+        "rho": 7,
+        "a": 17,
+        "monomial_pairs": 49
+      },
+      {
+        "rho": 8,
+        "a": 19,
+        "monomial_pairs": 64
+      },
+      {
+        "rho": 9,
+        "a": 21,
+        "monomial_pairs": 81
+      },
+      {
+        "rho": 10,
+        "a": 23,
+        "monomial_pairs": 100
+      },
+      {
+        "rho": 11,
+        "a": 25,
+        "monomial_pairs": 121
+      },
+      {
+        "rho": 12,
+        "a": 27,
+        "monomial_pairs": 144
+      }
+    ],
+    "total_pairs": 645
+  },
+  "rank_one_base": {
+    "prime": 7,
+    "records": [
+      {
+        "rho": 3,
+        "projective_vectors_per_factor": 57,
+        "pairs_exhausted": 3249,
+        "decomposable_projective_zeros": 1
+      },
+      {
+        "rho": 4,
+        "projective_vectors_per_factor": 400,
+        "pairs_exhausted": 160000,
+        "decomposable_projective_zeros": 8
+      },
+      {
+        "rho": 5,
+        "projective_vectors_per_factor": 2801,
+        "pairs_exhausted": 7845601,
+        "decomposable_projective_zeros": 8
+      }
+    ],
+    "total_pairs": 8008850
+  },
+  "uniform_inequalities": {
+    "rho_min": 47,
+    "rho_max": 200000,
+    "cases": 199954,
+    "scope": "Worst admissible gamma; all smaller values follow by monotonicity",
+    "selected_records": [
+      {
+        "rho": 47,
+        "a": 97,
+        "gamma_max": 55,
+        "rank_stratum_codimension_bound": 70,
+        "maximum_large_projection_first_levels": 10,
+        "rank_two_margin": 5,
+        "rank_one_margin": 15
+      },
+      {
+        "rho": 48,
+        "a": 99,
+        "gamma_max": 57,
+        "rank_stratum_codimension_bound": 71,
+        "maximum_large_projection_first_levels": 11,
+        "rank_two_margin": 4,
+        "rank_one_margin": 14
+      },
+      {
+        "rho": 49,
+        "a": 101,
+        "gamma_max": 59,
+        "rank_stratum_codimension_bound": 73,
+        "maximum_large_projection_first_levels": 12,
+        "rank_two_margin": 3,
+        "rank_one_margin": 13
+      },
+      {
+        "rho": 51,
+        "a": 105,
+        "gamma_max": 63,
+        "rank_stratum_codimension_bound": 76,
+        "maximum_large_projection_first_levels": 14,
+        "rank_two_margin": 1,
+        "rank_one_margin": 11
+      },
+      {
+        "rho": 100,
+        "a": 203,
+        "gamma_max": 121,
+        "rank_stratum_codimension_bound": 149,
+        "maximum_large_projection_first_levels": 23,
+        "rank_two_margin": 12,
+        "rank_one_margin": 32
+      },
+      {
+        "rho": 499,
+        "a": 1001,
+        "gamma_max": 599,
+        "rank_stratum_codimension_bound": 748,
+        "maximum_large_projection_first_levels": 102,
+        "rank_two_margin": 93,
+        "rank_one_margin": 193
+      },
+      {
+        "rho": 1000,
+        "a": 2003,
+        "gamma_max": 1201,
+        "rank_stratum_codimension_bound": 1499,
+        "maximum_large_projection_first_levels": 203,
+        "rank_two_margin": 192,
+        "rank_one_margin": 392
+      },
+      {
+        "rho": 200000,
+        "a": 400003,
+        "gamma_max": 240001,
+        "rank_stratum_codimension_bound": 299999,
+        "maximum_large_projection_first_levels": 40003,
+        "rank_two_margin": 39992,
+        "rank_one_margin": 79992
+      }
+    ]
+  },
+  "literal_prime": 1000003,
+  "literal_actual_systems": [
+    {
+      "a": 97,
+      "rho": 47,
+      "gamma": 55,
+      "k": 38,
+      "kind": "new_balanced_projection",
+      "shape": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7
+      ],
+      "projection_cells": 55,
+      "extra_first_cells": 0,
+      "first_levels": 1,
+      "old_reverse_ferrers_both_orientations_fail": true,
+      "surplus_cap_equality": false,
+      "seed": 202612080401,
+      "radial_rank": 9312,
+      "homogeneous_rank": 97,
+      "augmented_rank": 152,
+      "residual_rank": 55,
+      "nonzero_core_tail_corrections": 0,
+      "factor_sha256": "e3db8ccf0183483789776ee91ca9c858d921abecade366feaff84c97d2eb1113"
+    },
+    {
+      "a": 105,
+      "rho": 51,
+      "gamma": 63,
+      "k": 42,
+      "kind": "cap_equality_balanced_with_first_levels",
+      "shape": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        5
+      ],
+      "projection_cells": 61,
+      "extra_first_cells": 2,
+      "first_levels": 3,
+      "old_reverse_ferrers_both_orientations_fail": true,
+      "surplus_cap_equality": true,
+      "seed": 202612080402,
+      "radial_rank": 10920,
+      "homogeneous_rank": 105,
+      "augmented_rank": 168,
+      "residual_rank": 63,
+      "nonzero_core_tail_corrections": 0,
+      "factor_sha256": "63e21f2f8a564984b1bf520226f9dcd3522f1108d72268bd1e775421a87eb3d5"
+    },
+    {
+      "a": 105,
+      "rho": 51,
+      "gamma": 63,
+      "k": 42,
+      "kind": "cap_equality_maximum_first_levels",
+      "shape": [
+        25,
+        25
+      ],
+      "projection_cells": 50,
+      "extra_first_cells": 13,
+      "first_levels": 14,
+      "old_reverse_ferrers_both_orientations_fail": false,
+      "surplus_cap_equality": true,
+      "seed": 202612080403,
+      "radial_rank": 10920,
+      "homogeneous_rank": 105,
+      "augmented_rank": 168,
+      "residual_rank": 63,
+      "nonzero_core_tail_corrections": 0,
+      "factor_sha256": "264870d88d536402eb66a14571e5b4e316b06d0f8ef558139bf3fb374c358a50"
+    }
+  ]
+}

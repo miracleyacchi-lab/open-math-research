@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact integers and fractions",
+  "counts": {
+    "dimensions": 1456,
+    "admissible_caps": 17967,
+    "threshold_samples": 89835,
+    "band_samples": 137928,
+    "equality_cases": 290
+  },
+  "examples": [
+    {
+      "a": 97,
+      "old_cap": 51,
+      "new_cap": 55,
+      "old_threshold": 8536,
+      "new_threshold": 7912,
+      "parity": 0,
+      "first_band_inclusive_end": 8211
+    },
+    {
+      "a": 99,
+      "old_cap": 53,
+      "new_cap": 57,
+      "old_threshold": 8741,
+      "new_threshold": 8123,
+      "parity": 1,
+      "first_band_inclusive_end": 8419
+    },
+    {
+      "a": 101,
+      "old_cap": 55,
+      "new_cap": 59,
+      "old_threshold": 8950,
+      "new_threshold": 8340,
+      "parity": 0,
+      "first_band_inclusive_end": 8633
+    },
+    {
+      "a": 129,
+      "old_cap": 71,
+      "new_cap": 75,
+      "old_threshold": 14590,
+      "new_threshold": 13808,
+      "parity": 0,
+      "first_band_inclusive_end": 14187
+    },
+    {
+      "a": 201,
+      "old_cap": 107,
+      "new_cap": 119,
+      "old_threshold": 37096,
+      "new_threshold": 33346,
+      "parity": 0,
+      "first_band_inclusive_end": 33916
+    },
+    {
+      "a": 501,
+      "old_cap": 263,
+      "new_cap": 299,
+      "old_threshold": 236918,
+      "new_threshold": 208362,
+      "parity": 0,
+      "first_band_inclusive_end": 209766
+    },
+    {
+      "a": 1001,
+      "old_cap": 519,
+      "new_cap": 599,
+      "old_threshold": 961928,
+      "new_threshold": 833390,
+      "parity": 0,
+      "first_band_inclusive_end": 836183
+    },
+    {
+      "a": 10001,
+      "old_cap": 5067,
+      "new_cap": 5999,
+      "old_threshold": 98662852,
+      "new_threshold": 83333890,
+      "parity": 0,
+      "first_band_inclusive_end": 83361683
+    },
+    {
+      "a": 100001,
+      "old_cap": 50223,
+      "new_cap": 59999,
+      "old_threshold": 9955448478,
+      "new_threshold": 8333338890,
+      "parity": 0,
+      "first_band_inclusive_end": 8333616683
+    },
+    {
+      "a": 1000001,
+      "old_cap": 500703,
+      "new_cap": 599999,
+      "old_threshold": 998594475464,
+      "new_threshold": 833333388890,
+      "parity": 0,
+      "first_band_inclusive_end": 833336166683
+    }
+  ],
+  "scope": "Finite controls of boundary formulas; uniform geometric and arithmetic proofs are in the notes.",
+  "formal_lean_verified": false
+}

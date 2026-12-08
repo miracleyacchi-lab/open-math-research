@@ -1,0 +1,774 @@
+{
+  "status": "all controls passed",
+  "exact_cases": 16,
+  "unperturbed_nonzero_arc_samples": 48,
+  "actual_shared_higher_tail_samples": 16,
+  "new_unresolved_friedland_cases": 0,
+  "scope": "symbolic structural criteria and two infinite actual A4 control families",
+  "sources": {
+    "ATTAINABLE_KERNEL_JETS.md": "caa816d6da70cde5f3c53a95a742c27020e85c334bf1d5845c1880a4fbb69d5e",
+    "verify_attainable_jets.py": "069b4377c0ce2bfcff171b2f547969c758d03bd6aa18a0b0556efa3cf6f72c13"
+  },
+  "cases": [
+    {
+      "m": 4,
+      "tight": false,
+      "prime": 101,
+      "total_marks": 8,
+      "active_generic_dimension": 4,
+      "active_special_dimension": 6,
+      "special_common_invisible_dimension": 2,
+      "first_obstruction_dimension": 4,
+      "first_obstruction_mixed_rank": 4,
+      "original_augmented_minor": {
+        "valuation": 2,
+        "leading_coefficient": 100,
+        "degree_bound": 4,
+        "interpolation_points": 5,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 4,
+          "active_augmented_rank": 32
+        },
+        {
+          "tau": 2,
+          "active_dimension": 4,
+          "active_augmented_rank": 32
+        },
+        {
+          "tau": 7,
+          "active_dimension": 4,
+          "active_augmented_rank": 32
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 5,
+        "active_dimension": 4,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 4,
+        "active_augmented_rank": 32,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 10240,
+        "retries": 0
+      }
+    },
+    {
+      "m": 4,
+      "tight": true,
+      "prime": 101,
+      "total_marks": 7,
+      "active_generic_dimension": 6,
+      "active_special_dimension": 7,
+      "special_common_invisible_dimension": 3,
+      "first_obstruction_dimension": 7,
+      "saturated_limit_ordinary_mixed_rank": 4,
+      "ordinary_limit_injectivity_negative_control": true,
+      "receiver_jet_rank": 6,
+      "second_source_obstruction_dimension": 6,
+      "original_augmented_minor": {
+        "valuation": 4,
+        "leading_coefficient": 2,
+        "degree_bound": 8,
+        "interpolation_points": 9,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 6,
+          "active_augmented_rank": 32
+        },
+        {
+          "tau": 2,
+          "active_dimension": 6,
+          "active_augmented_rank": 32
+        },
+        {
+          "tau": 7,
+          "active_dimension": 6,
+          "active_augmented_rank": 32
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 5,
+        "active_dimension": 6,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 6,
+        "active_augmented_rank": 32,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 10241,
+        "retries": 0
+      }
+    },
+    {
+      "m": 6,
+      "tight": false,
+      "prime": 101,
+      "total_marks": 12,
+      "active_generic_dimension": 8,
+      "active_special_dimension": 12,
+      "special_common_invisible_dimension": 4,
+      "first_obstruction_dimension": 8,
+      "first_obstruction_mixed_rank": 8,
+      "original_augmented_minor": {
+        "valuation": 4,
+        "leading_coefficient": 100,
+        "degree_bound": 8,
+        "interpolation_points": 9,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 8,
+          "active_augmented_rank": 72
+        },
+        {
+          "tau": 2,
+          "active_dimension": 8,
+          "active_augmented_rank": 72
+        },
+        {
+          "tau": 7,
+          "active_dimension": 8,
+          "active_augmented_rank": 72
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 7,
+        "active_dimension": 8,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 16,
+        "active_augmented_rank": 72,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 10434,
+        "retries": 0
+      }
+    },
+    {
+      "m": 6,
+      "tight": true,
+      "prime": 101,
+      "total_marks": 11,
+      "active_generic_dimension": 10,
+      "active_special_dimension": 13,
+      "special_common_invisible_dimension": 5,
+      "first_obstruction_dimension": 11,
+      "saturated_limit_ordinary_mixed_rank": 8,
+      "ordinary_limit_injectivity_negative_control": true,
+      "receiver_jet_rank": 10,
+      "second_source_obstruction_dimension": 10,
+      "original_augmented_minor": {
+        "valuation": 6,
+        "leading_coefficient": 2,
+        "degree_bound": 12,
+        "interpolation_points": 13,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 10,
+          "active_augmented_rank": 72
+        },
+        {
+          "tau": 2,
+          "active_dimension": 10,
+          "active_augmented_rank": 72
+        },
+        {
+          "tau": 7,
+          "active_dimension": 10,
+          "active_augmented_rank": 72
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 7,
+        "active_dimension": 10,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 20,
+        "active_augmented_rank": 72,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 10435,
+        "retries": 0
+      }
+    },
+    {
+      "m": 8,
+      "tight": false,
+      "prime": 101,
+      "total_marks": 16,
+      "active_generic_dimension": 12,
+      "active_special_dimension": 18,
+      "special_common_invisible_dimension": 6,
+      "first_obstruction_dimension": 12,
+      "first_obstruction_mixed_rank": 12,
+      "original_augmented_minor": {
+        "valuation": 6,
+        "leading_coefficient": 100,
+        "degree_bound": 12,
+        "interpolation_points": 13,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 12,
+          "active_augmented_rank": 128
+        },
+        {
+          "tau": 2,
+          "active_dimension": 12,
+          "active_augmented_rank": 128
+        },
+        {
+          "tau": 7,
+          "active_dimension": 12,
+          "active_augmented_rank": 128
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 9,
+        "active_dimension": 12,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 36,
+        "active_augmented_rank": 128,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 10628,
+        "retries": 0
+      }
+    },
+    {
+      "m": 8,
+      "tight": true,
+      "prime": 101,
+      "total_marks": 15,
+      "active_generic_dimension": 14,
+      "active_special_dimension": 19,
+      "special_common_invisible_dimension": 7,
+      "first_obstruction_dimension": 15,
+      "saturated_limit_ordinary_mixed_rank": 12,
+      "ordinary_limit_injectivity_negative_control": true,
+      "receiver_jet_rank": 14,
+      "second_source_obstruction_dimension": 14,
+      "original_augmented_minor": {
+        "valuation": 8,
+        "leading_coefficient": 2,
+        "degree_bound": 16,
+        "interpolation_points": 17,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 14,
+          "active_augmented_rank": 128
+        },
+        {
+          "tau": 2,
+          "active_dimension": 14,
+          "active_augmented_rank": 128
+        },
+        {
+          "tau": 7,
+          "active_dimension": 14,
+          "active_augmented_rank": 128
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 9,
+        "active_dimension": 14,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 42,
+        "active_augmented_rank": 128,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 10629,
+        "retries": 0
+      }
+    },
+    {
+      "m": 10,
+      "tight": false,
+      "prime": 101,
+      "total_marks": 20,
+      "active_generic_dimension": 16,
+      "active_special_dimension": 24,
+      "special_common_invisible_dimension": 8,
+      "first_obstruction_dimension": 16,
+      "first_obstruction_mixed_rank": 16,
+      "original_augmented_minor": {
+        "valuation": 8,
+        "leading_coefficient": 100,
+        "degree_bound": 16,
+        "interpolation_points": 17,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 16,
+          "active_augmented_rank": 200
+        },
+        {
+          "tau": 2,
+          "active_dimension": 16,
+          "active_augmented_rank": 200
+        },
+        {
+          "tau": 7,
+          "active_dimension": 16,
+          "active_augmented_rank": 200
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 11,
+        "active_dimension": 16,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 64,
+        "active_augmented_rank": 200,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 10822,
+        "retries": 0
+      }
+    },
+    {
+      "m": 10,
+      "tight": true,
+      "prime": 101,
+      "total_marks": 19,
+      "active_generic_dimension": 18,
+      "active_special_dimension": 25,
+      "special_common_invisible_dimension": 9,
+      "first_obstruction_dimension": 19,
+      "saturated_limit_ordinary_mixed_rank": 16,
+      "ordinary_limit_injectivity_negative_control": true,
+      "receiver_jet_rank": 18,
+      "second_source_obstruction_dimension": 18,
+      "original_augmented_minor": {
+        "valuation": 10,
+        "leading_coefficient": 2,
+        "degree_bound": 20,
+        "interpolation_points": 21,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 18,
+          "active_augmented_rank": 200
+        },
+        {
+          "tau": 2,
+          "active_dimension": 18,
+          "active_augmented_rank": 200
+        },
+        {
+          "tau": 7,
+          "active_dimension": 18,
+          "active_augmented_rank": 200
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 11,
+        "active_dimension": 18,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 72,
+        "active_augmented_rank": 200,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 10823,
+        "retries": 0
+      }
+    },
+    {
+      "m": 4,
+      "tight": false,
+      "prime": 1009,
+      "total_marks": 8,
+      "active_generic_dimension": 4,
+      "active_special_dimension": 6,
+      "special_common_invisible_dimension": 2,
+      "first_obstruction_dimension": 4,
+      "first_obstruction_mixed_rank": 4,
+      "original_augmented_minor": {
+        "valuation": 2,
+        "leading_coefficient": 1008,
+        "degree_bound": 4,
+        "interpolation_points": 5,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 4,
+          "active_augmented_rank": 32
+        },
+        {
+          "tau": 2,
+          "active_dimension": 4,
+          "active_augmented_rank": 32
+        },
+        {
+          "tau": 7,
+          "active_dimension": 4,
+          "active_augmented_rank": 32
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 5,
+        "active_dimension": 4,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 4,
+        "active_augmented_rank": 32,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 20228,
+        "retries": 0
+      }
+    },
+    {
+      "m": 4,
+      "tight": true,
+      "prime": 1009,
+      "total_marks": 7,
+      "active_generic_dimension": 6,
+      "active_special_dimension": 7,
+      "special_common_invisible_dimension": 3,
+      "first_obstruction_dimension": 7,
+      "saturated_limit_ordinary_mixed_rank": 4,
+      "ordinary_limit_injectivity_negative_control": true,
+      "receiver_jet_rank": 6,
+      "second_source_obstruction_dimension": 6,
+      "original_augmented_minor": {
+        "valuation": 4,
+        "leading_coefficient": 2,
+        "degree_bound": 8,
+        "interpolation_points": 9,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 6,
+          "active_augmented_rank": 32
+        },
+        {
+          "tau": 2,
+          "active_dimension": 6,
+          "active_augmented_rank": 32
+        },
+        {
+          "tau": 7,
+          "active_dimension": 6,
+          "active_augmented_rank": 32
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 5,
+        "active_dimension": 6,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 6,
+        "active_augmented_rank": 32,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 20229,
+        "retries": 0
+      }
+    },
+    {
+      "m": 6,
+      "tight": false,
+      "prime": 1009,
+      "total_marks": 12,
+      "active_generic_dimension": 8,
+      "active_special_dimension": 12,
+      "special_common_invisible_dimension": 4,
+      "first_obstruction_dimension": 8,
+      "first_obstruction_mixed_rank": 8,
+      "original_augmented_minor": {
+        "valuation": 4,
+        "leading_coefficient": 1008,
+        "degree_bound": 8,
+        "interpolation_points": 9,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 8,
+          "active_augmented_rank": 72
+        },
+        {
+          "tau": 2,
+          "active_dimension": 8,
+          "active_augmented_rank": 72
+        },
+        {
+          "tau": 7,
+          "active_dimension": 8,
+          "active_augmented_rank": 72
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 7,
+        "active_dimension": 8,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 16,
+        "active_augmented_rank": 72,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 20422,
+        "retries": 0
+      }
+    },
+    {
+      "m": 6,
+      "tight": true,
+      "prime": 1009,
+      "total_marks": 11,
+      "active_generic_dimension": 10,
+      "active_special_dimension": 13,
+      "special_common_invisible_dimension": 5,
+      "first_obstruction_dimension": 11,
+      "saturated_limit_ordinary_mixed_rank": 8,
+      "ordinary_limit_injectivity_negative_control": true,
+      "receiver_jet_rank": 10,
+      "second_source_obstruction_dimension": 10,
+      "original_augmented_minor": {
+        "valuation": 6,
+        "leading_coefficient": 2,
+        "degree_bound": 12,
+        "interpolation_points": 13,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 10,
+          "active_augmented_rank": 72
+        },
+        {
+          "tau": 2,
+          "active_dimension": 10,
+          "active_augmented_rank": 72
+        },
+        {
+          "tau": 7,
+          "active_dimension": 10,
+          "active_augmented_rank": 72
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 7,
+        "active_dimension": 10,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 20,
+        "active_augmented_rank": 72,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 20423,
+        "retries": 0
+      }
+    },
+    {
+      "m": 8,
+      "tight": false,
+      "prime": 1009,
+      "total_marks": 16,
+      "active_generic_dimension": 12,
+      "active_special_dimension": 18,
+      "special_common_invisible_dimension": 6,
+      "first_obstruction_dimension": 12,
+      "first_obstruction_mixed_rank": 12,
+      "original_augmented_minor": {
+        "valuation": 6,
+        "leading_coefficient": 1008,
+        "degree_bound": 12,
+        "interpolation_points": 13,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 12,
+          "active_augmented_rank": 128
+        },
+        {
+          "tau": 2,
+          "active_dimension": 12,
+          "active_augmented_rank": 128
+        },
+        {
+          "tau": 7,
+          "active_dimension": 12,
+          "active_augmented_rank": 128
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 9,
+        "active_dimension": 12,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 36,
+        "active_augmented_rank": 128,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 20616,
+        "retries": 0
+      }
+    },
+    {
+      "m": 8,
+      "tight": true,
+      "prime": 1009,
+      "total_marks": 15,
+      "active_generic_dimension": 14,
+      "active_special_dimension": 19,
+      "special_common_invisible_dimension": 7,
+      "first_obstruction_dimension": 15,
+      "saturated_limit_ordinary_mixed_rank": 12,
+      "ordinary_limit_injectivity_negative_control": true,
+      "receiver_jet_rank": 14,
+      "second_source_obstruction_dimension": 14,
+      "original_augmented_minor": {
+        "valuation": 8,
+        "leading_coefficient": 2,
+        "degree_bound": 16,
+        "interpolation_points": 17,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 14,
+          "active_augmented_rank": 128
+        },
+        {
+          "tau": 2,
+          "active_dimension": 14,
+          "active_augmented_rank": 128
+        },
+        {
+          "tau": 7,
+          "active_dimension": 14,
+          "active_augmented_rank": 128
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 9,
+        "active_dimension": 14,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 42,
+        "active_augmented_rank": 128,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 20617,
+        "retries": 0
+      }
+    },
+    {
+      "m": 10,
+      "tight": false,
+      "prime": 1009,
+      "total_marks": 20,
+      "active_generic_dimension": 16,
+      "active_special_dimension": 24,
+      "special_common_invisible_dimension": 8,
+      "first_obstruction_dimension": 16,
+      "first_obstruction_mixed_rank": 16,
+      "original_augmented_minor": {
+        "valuation": 8,
+        "leading_coefficient": 1008,
+        "degree_bound": 16,
+        "interpolation_points": 17,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 16,
+          "active_augmented_rank": 200
+        },
+        {
+          "tau": 2,
+          "active_dimension": 16,
+          "active_augmented_rank": 200
+        },
+        {
+          "tau": 7,
+          "active_dimension": 16,
+          "active_augmented_rank": 200
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 11,
+        "active_dimension": 16,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 64,
+        "active_augmented_rank": 200,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 20810,
+        "retries": 0
+      }
+    },
+    {
+      "m": 10,
+      "tight": true,
+      "prime": 1009,
+      "total_marks": 19,
+      "active_generic_dimension": 18,
+      "active_special_dimension": 25,
+      "special_common_invisible_dimension": 9,
+      "first_obstruction_dimension": 19,
+      "saturated_limit_ordinary_mixed_rank": 16,
+      "ordinary_limit_injectivity_negative_control": true,
+      "receiver_jet_rank": 18,
+      "second_source_obstruction_dimension": 18,
+      "original_augmented_minor": {
+        "valuation": 10,
+        "leading_coefficient": 2,
+        "degree_bound": 20,
+        "interpolation_points": 21,
+        "monomial_identity_verified": true
+      },
+      "unperturbed_nonzero_arc": [
+        {
+          "tau": 1,
+          "active_dimension": 18,
+          "active_augmented_rank": 200
+        },
+        {
+          "tau": 2,
+          "active_dimension": 18,
+          "active_augmented_rank": 200
+        },
+        {
+          "tau": 7,
+          "active_dimension": 18,
+          "active_augmented_rank": 200
+        }
+      ],
+      "shared_higher_tail_completion": {
+        "tau": 1,
+        "tail_order": 11,
+        "active_dimension": 18,
+        "inactive_generic_sample_dimension": 0,
+        "inactive_special_dimension": 72,
+        "active_augmented_rank": 200,
+        "total_tensor_conormal_dimension": 0,
+        "fixed_seed": 20811,
+        "retries": 0
+      }
+    }
+  ]
+}

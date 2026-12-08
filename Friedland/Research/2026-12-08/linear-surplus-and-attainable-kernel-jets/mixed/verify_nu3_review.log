@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "radial": {
+    "reserved_annihilations": 126,
+    "new_tail_coefficients": 36,
+    "safe_scalar_columns": 165,
+    "isolated_special_columns": 90
+  },
+  "receiver": {
+    "symbolic_support_minors": 5,
+    "symbolic_vandermonde_column_identities": 8,
+    "directly_checked_support_vectors": 4,
+    "kernels_recovered_by": "exact rational nullspaces, normalized at first coordinate"
+  },
+  "assembly": {
+    "exact_assembly_pairs": 8625,
+    "a_range": "odd 9 through 501"
+  },
+  "scope": "Independent bounded checks accompany a proof audit; no universal high-projection conclusion.",
+  "reviewed_sha256": {
+    "NONZERO_TAIL_PAIRED_REDUCTION.md": "c9036c148a88bd558b2856bc9d6e9ea055bd0f4f06302c228606124b75319252",
+    "GEOMETRIC_PAIRED_SCALAR_RECEIVERS.md": "2b8e3393ef0926b102d82ee8b4267fcf938ab21513e9c765a25ca9eb610f106f",
+    "verify_geometric_receivers.py": "a1c0db0c5b612f65cfef1cd2e03accf4b89c73321964591932516e943349b909",
+    "GEOMETRIC_PAIRED_CHECKS.json": "33bc1e9ba65891cd34c410ac9ff02176256d03e7658c8d640a2420a68c448c03"
+  }
+}
