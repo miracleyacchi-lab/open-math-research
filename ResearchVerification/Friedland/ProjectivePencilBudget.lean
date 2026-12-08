@@ -14,7 +14,8 @@ theorem pencil_projective_budget_iff (p q : ℤ) (hp : 1 ≤ p) :
   constructor
   · intro h
     by_contra hn
-    push_neg at hn
+    have hpne : p ≠ 1 := fun heq => hn (Or.inl heq)
+    have hqgt : ¬ q ≤ 2 := fun hle => hn (Or.inr hle)
     have hpos : 0 < (p - 1) * (q - 2) :=
       mul_pos (by omega) (by omega)
     omega
