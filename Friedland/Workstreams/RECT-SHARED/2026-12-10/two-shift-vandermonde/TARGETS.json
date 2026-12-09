@@ -1,0 +1,35 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "literal_shift_jet_theorem_and_upper_tail_arithmetic_theorem",
+  "mathematical_status": "H2 two-shift sufficient theorem, balanced allocation equivalence, perfect infinite family and fixed-gap tails proved; H3 explicit upper-gap theorem from pinned prior Hankel-Gale geometry; full targets open",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-09/loewner-normal-jet/PROOF.md",
+      "commit": "bef69c5626e4e022aade7173ab8dd211929463e8",
+      "blob": "549b440369c2fdfac16db660aae5c5a980fe7db0"
+    },
+    {
+      "path": "Friedland/Research/2026-12-09/hankel-gale-receiver/PROOF.md",
+      "blob": "4848abd6c942526ed2f673d736f8848b32b5c968"
+    }
+  ],
+  "verification": {
+    "shift_controls": 22,
+    "original_full_tangent_controls": 12,
+    "primes": [
+      1013,
+      1019
+    ],
+    "fixed_gap_arithmetic_controls": 447,
+    "perfect_family_arithmetic_controls": 999,
+    "upper_gap_profiles": 14140,
+    "upper_tail_arithmetic_controls": 56560
+  },
+  "scope_limit": "No direct H3 rank replay; old Hankel-Gale geometry reused. Additional finite coverage compared with only two earlier gates."
+}
