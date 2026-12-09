@@ -299,3 +299,4 @@ import ResearchVerification.Friedland.BoundedGrid
 import ResearchVerification.Friedland.GenericSquareGrowth
 import ResearchVerification.Friedland.EvenSquareGrowth
 import ResearchVerification.Friedland.OddBorderPolynomial
+import ResearchVerification.Friedland.OddBorderFreeCoordinates
