@@ -41,3 +41,10 @@ already supplies the exact integer-grid bridge for official submission.
   H2 split only. Do not duplicate that split or separately submit child
   proofs before the reduction is merged. The paper candidate is not a
   complete Lean proof. Recheck current official eligibility before submission.
+
+## Verified gluing and three-slice integration (2026-12-09)
+
+- The corrected GroupedCollisionGlue at 86dac457175f2b3a0c96fc19ec24e649edbf4bfd passed the full strict research CI, including kernel recheck and axiom audit, run 48265878755.
+- ThreeSliceAllWidths.lean provides a direct all-width a=3 proof candidate using explicit bounded factors and a homogeneous two-cell elimination. Its first run 48272288499 failed at simp normalization of multiplication by zero, one nested finite sum, and a bound proof. Commit 279344dc4a1d3d3999258f7adabb4f8a89c7b303 corrected these. Run 48273025570 had no reported proof elaboration errors in this module, but failed --wfail due to two unnecessary sequence-focus warnings at lines 262 and 266; it did not complete kernel/axiom checks. The next source revision removes these two warnings and adds direct axiom reporting for official_three.
+- The theorem official_three has the exact ceiling count, finite integer coordinate bounds, quantifier order and odd-square exclusion of the a=3 component of the registered H2. It is not the entire H2, and is not a proof of an independently registered child. Do not claim verified before the corrected CI completes.
+- Latest official main observed a328991182052b72a73fa54a7cef2a8661725330. Existing PR #227367 remains open/unmerged at ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f. No official mutation or new PR. Continue formalizing the pair/triple local geometric rank theorems, width growth and exact anchor certificates; the newer even-grouped-closure paper reduces shared dependencies.

@@ -259,11 +259,13 @@ private lemma product_conormal_zero (g : ℕ)
     have hAB : (1+3*(h.val : ℂ))+((j.val : ℂ)-(h.val : ℂ)) ≠ 0 := by
       have hn : (1+2*(h.val : ℂ)+(j.val : ℂ)) ≠ 0 := by
         exact_mod_cast (show (1+2*h.val+j.val : ℕ) ≠ 0 by omega)
-      convert hn using 1 <;> ring
+      convert hn using 1
+      ring
     have hD : 2*(1+3*(h.val : ℂ))+3*((j.val : ℂ)-(h.val : ℂ)) ≠ 0 := by
       have hn : (2+3*(h.val : ℂ)+3*(j.val : ℂ)) ≠ 0 := by
         exact_mod_cast (show (2+3*h.val+3*j.val : ℕ) ≠ 0 by omega)
-      convert hn using 1 <;> ring
+      convert hn using 1
+      ring
     exact cross_zero f (h.val : ℂ) (j.val : ℂ) ht hB hAB hD row col i b c
 
 /-- Exact three-arm witness at 3g points for every width 2g. -/
@@ -355,5 +357,7 @@ theorem official_three (m : ℕ) (hm : 3 ≤ m)
   dsimp only
   rw [rank_even h hh]
   exact bounded_even h hh
+
+#print axioms official_three
 
 end ResearchVerification.Friedland.ThreeSliceAllWidths
