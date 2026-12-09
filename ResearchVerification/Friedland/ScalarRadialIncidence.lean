@@ -201,14 +201,16 @@ theorem covers_bad [Fintype J] [Fintype C] [Fintype R]
   obtain ⟨hh,hv⟩ := chart_recovers M p x v (fun r => (hcase r).1) (fun r => (hcase r).2)
   exact ⟨p,hh,hv⟩
 
-/-- Exclude every nonzero matrix in a polynomial family with strictly
-fewer parameters than independent actual radial pairs. -/
-theorem exists_radial_exclusion [Fintype P] [Fintype J] [Fintype C] [Fintype R]
+/-- A single nonzero polynomial vanishes on every actual bad pair
+tuple of the entire polynomial matrix family. -/
+theorem radial_relation [Fintype P] [Fintype J] [Fintype C] [Fintype R]
     (M : J → C → MvPolynomial P ℂ)
     (hJ : Nonempty J) (hd : Fintype.card P < Fintype.card R) :
-    ∃ Y : R → J → ℂ, ∃ Z : R → C → ℂ,
-      ∀ x : P → ℂ, (∃ i j,eval x (M i j) ≠ 0) →
-        ∃ r, (∑ i,∑ j,eval x (M i j)*Y r i*Z r j) ≠ 0 := by
+    ∃ Q : MvPolynomial (R × W J C) ℂ, Q ≠ 0 ∧
+      ∀ (x : P → ℂ) (v : R × W J C → ℂ),
+        (∃ i j,eval x (M i j) ≠ 0) →
+        (∀ r,(∑ i,∑ j,eval x (M i j)*v (r,.inl i)*v (r,.inr j))=0) →
+        eval v Q=0 := by
   classical
   let K := {p : Pattern J C R // totalDen M p ≠ 0}
   let : Fintype K := Fintype.ofFinite _
@@ -230,16 +232,35 @@ theorem exists_radial_exclusion [Fintype P] [Fintype J] [Fintype C] [Fintype R]
       ring
     rw [HH]
     omega
-  obtain ⟨v,hv⟩ := exists_avoiding_charts I D (fun k => k.property) F hcard
-  refine ⟨fun r i => v (r,.inl i),fun r j => v (r,.inr j),?_⟩
-  intro x hM
-  by_contra! hbad
+  obtain ⟨Q,hQ,hzero⟩ := finite_chart_relation I D (fun k => k.property) F hcard
+  refine ⟨Q,hQ,?_⟩
+  intro x v hM hbad
   obtain ⟨p,hp,he⟩ := covers_bad M x v hM hbad
   have hP : totalDen M p ≠ 0 := by
     intro hz
     rw [hz,map_zero] at hp
     exact hp rfl
-  exact hv ⟨p,hP⟩ (pack p x v) hp he.symm
+  have H := hzero ⟨p,hP⟩ (pack p x v) hp
+  exact (congrArg (fun v => eval v Q) he.symm).trans H
+
+theorem exists_radial_exclusion [Fintype P] [Fintype J] [Fintype C] [Fintype R]
+    (M : J → C → MvPolynomial P ℂ)
+    (hJ : Nonempty J) (hd : Fintype.card P < Fintype.card R) :
+    ∃ Y : R → J → ℂ, ∃ Z : R → C → ℂ,
+      ∀ x : P → ℂ, (∃ i j,eval x (M i j) ≠ 0) →
+        ∃ r, (∑ i,∑ j,eval x (M i j)*Y r i*Z r j) ≠ 0 := by
+  obtain ⟨Q,hQ,hzero⟩ := radial_relation M hJ hd
+  have hex : ∃ v : R × W J C → ℂ,eval v Q ≠ 0 := by
+    by_contra! h
+    apply hQ
+    apply MvPolynomial.funext
+    intro v
+    rw [h v,map_zero]
+  obtain ⟨v,hv⟩ := hex
+  refine ⟨fun r i => v (r,.inl i),fun r j => v (r,.inr j),?_⟩
+  intro x hx
+  by_contra! hbad
+  exact hv (hzero x v hx hbad)
 
 #print axioms chart_recovers
 #print axioms covers_bad
