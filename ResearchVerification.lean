@@ -309,3 +309,4 @@ import ResearchVerification.Friedland.OddBorderWitness
 import ResearchVerification.Friedland.OddSquareGrowth
 import ResearchVerification.Friedland.OddEvenOrdinaryGrowth
 import ResearchVerification.Friedland.OddBorderMixedAssembly
+import ResearchVerification.Friedland.OddBorderSmallMixed
