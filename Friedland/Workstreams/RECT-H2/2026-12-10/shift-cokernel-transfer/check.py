@@ -30,6 +30,7 @@ def params(b,c):
     return r,p,q,u,v,k,l
 
 def bal(n,k):a,b=divmod(n,k);return [a+1]*b+[a]*(k-b)
+
 def gate(b,c):
     r,p,q,u,v,k,l=params(b,c)
     if k<=0 or l<=0:return None

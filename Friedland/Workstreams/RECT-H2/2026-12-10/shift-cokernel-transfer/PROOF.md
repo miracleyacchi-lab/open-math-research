@@ -64,7 +64,7 @@ Let pi be the literal fixed cokernel projection of T0 from the anti-diagonal fun
 ## 4. Explicit unbounded perfect family
 Let d,n>=1 and write L=6d+7, A0=(L-2)n+3d+1. Set
  b=4(d+1)A0, c=L*(4(d+1)n+2d+1), r=L*A0.
-The strict H2 inequalities hold: c-b=8(d+1)n+6d+3>0 and 2b-c>2 by direct expansion (the leading coefficient 4(d+1)(L-4)>0 and constant 8(d+1)(3d+1)-L(2d+1)=12d^2+12d+1>2). Also b>=5. Direct computation gives
+The strict H2 inequalities hold: c-b=8(d+1)n+4d+3>0 and 2b-c>2 by direct expansion (the leading coefficient 4(d+1)(L-4)>0 and constant 8(d+1)(3d+1)-L(2d+1)=12d^2+12d+1>2). Also b>=5. Direct computation gives
  u=(2d+1)A0, k=2A0, q=L*((2d+1)n+d), l=L*(2n+1).
 Hence h=h'=A0, j=Ln, j'=L(n+1). Therefore K=A0 L(n+1), C=A0 L n, K-C=r, implying sigma=0 by the identity uv-pq=K-C. Thus r is exactly the expected rank. Transfer rank R=C, so K-R=r; apply section 3. The unmodified balanced two-shift gate fails because K>r. These statements hold for every d,n>=1, not just tested formats. Examples (b,c,r)=(120,143,195),(208,247,338),(296,351,481),(288,323,456). No assertion of novelty relative to every archived theorem.
  
