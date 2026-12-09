@@ -18,6 +18,7 @@ def pairY (theta : I → ℂ) (r : I × D) : Option (D × Fin 2) → ℂ
   | none => 0
   | some (d,k) => if d=r.2 then if k=0 then 1 else theta r.1 else 0
 
+omit [Fintype I] [DecidableEq I] in
 /-- Evaluating the actual two-coordinate supported vector. -/
 theorem pair_eval (theta : I → ℂ) (r : I × D)
     (p : Option (D × Fin 2) → ℂ) :
@@ -72,6 +73,7 @@ def coupledPad (v : ℂ) : Option (D × Fin 2) → ℂ
   | none => v
   | some _ => 0
 
+omit [DecidableEq D] in
 /-- The distinguished-coordinate old points do not see any ordinary
 coordinate. This statement is an exact finite sum identity. -/
 theorem coupled_eval (p : Option (D × Fin 2) → ℂ) (v : ℂ) :
@@ -90,9 +92,9 @@ theorem assemble (next : I ≃ I) (hne : ∀ i, next i≠i)
       (∀ r, (∑ i,W r i*q i)=0) →
       (∀ r, (∑ i,t i^2*W r i*q i)=0) → p=0 ∧ q=0) :
     FreeDetector (D:=D × Fin 2) t
-      (fun r => r.elim (fun p => pairX next p.1) W)
-      (fun r => r.elim (pairY theta) (fun _ => coupledPad 1))
-      (fun r => r.elim (pairY theta) (fun _ => coupledPad 1)) := by
+      (fun r : (I × D) ⊕ R => r.elim (fun p => pairX next p.1) W)
+      (fun r : (I × D) ⊕ R => r.elim (pairY theta) (fun _ => coupledPad 1))
+      (fun r : (I × D) ⊕ R => r.elim (pairY theta) (fun _ => coupledPad 1)) := by
   intro p q hrel hp0 hp1 hq0 hq1
   have hp := ordinary_pairs_zero next hne t theta ht hθ p
     (fun r => hp0 (.inl r)) (fun r => hp1 (.inl r))

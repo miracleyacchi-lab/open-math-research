@@ -57,9 +57,9 @@ theorem mixed_assemble (next : I ≃ I) (hne : ∀ i,next i≠i)
     (X : R → I → ℂ) (Y Z : R → Fin 2 → ℂ)
     (hdet : MixedDetector t X Y Z) :
     FreeDetector (D:=Ordinary D) t
-      (fun r => r.elim (fun u => pairX next u.1) X)
-      (fun r => r.elim (fun u => liftPair (pairY theta u)) (fun r => liftMixed (Y r)))
-      (fun r => r.elim (fun u => liftPair (pairY theta u)) (fun r => liftMixed (Z r))) := by
+      (fun r : (I × D) ⊕ R => r.elim (fun u => pairX next u.1) X)
+      (fun r : (I × D) ⊕ R => r.elim (fun u => liftPair (pairY theta u)) (fun r => liftMixed (Y r)))
+      (fun r : (I × D) ⊕ R => r.elim (fun u => liftPair (pairY theta u)) (fun r => liftMixed (Z r))) := by
   intro p q hrel hp0 hp1 hq0 hq1
   have hp := ordinary_pairs_zero next hne t theta ht hθ
     (fun i => restrictPair (p i))
