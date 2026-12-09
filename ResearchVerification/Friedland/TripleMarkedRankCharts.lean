@@ -102,10 +102,10 @@ theorem chart_recovers {k : I} {h : ℕ} (s t : I → ℂ)
     rw [hf]
     ring
 
+open scoped Classical in
 /-- The finite family of marked charts covers every tensor with
 a nonzero complementary contraction, in the exact original
 normal form. The scale is a nonzero selected matrix entry. -/
-open scoped Classical in
 theorem covers_nonzero [Fintype I] (s t : I → ℂ)
     (hs : Function.Injective s)
     (hg : ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k →
