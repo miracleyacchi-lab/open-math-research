@@ -1,0 +1,35 @@
+{
+  "date_jst": "2026-12-09",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "result": "PASS",
+  "same_output_on_two_independent_processes": true,
+  "scope": "finite exact Fraction/Integer regression, all-size theorem is paper proof; not a full E/H2 witness",
+  "source_files": {
+    "check_b4_exclusion.py": {
+      "sha256": "36348bb14d42c31bb2affc0d47eb9e6078bccada7abd95bd2767d016e0e0bf6d",
+      "git_blob": "80432e9a56e46453875bfd80acbc5f6ecb0ee395",
+      "bytes": 1771
+    },
+    "b4_exclusion_output.json": {
+      "sha256": "aa01838410e0a2f317e081e0065257670045cda4c1e68825fdeff62ff20c952e",
+      "git_blob": "2c78623017b1c1f1bde5e20d0434a17c3c04fd89",
+      "bytes": 3061
+    },
+    "B4_HEIGHT7_EXCLUSION.md": {
+      "sha256": "a06f98b62c84e370be668515a73341dde96f229f2d5df57fb0eb4be6932b9c02",
+      "git_blob": "c7fd1e8237500230256970804d05cc0015b5750e",
+      "bytes": 5802
+    }
+  },
+  "counts": {
+    "source_height_cases": 24,
+    "congruence_and_exact_fraction_checks": "see checker"
+  },
+  "lean_kernel": "not run",
+  "official_checker": "not run",
+  "H2": "OPEN",
+  "limitations": [
+    "unbounded large-H packets remain",
+    "no absolute upper bound on a/e/X or leaves"
+  ]
+}
