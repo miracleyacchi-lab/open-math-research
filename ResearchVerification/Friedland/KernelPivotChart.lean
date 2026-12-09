@@ -222,6 +222,36 @@ theorem recovers [Fintype J] {k : ℕ}
     _ = v j*(eval w D*specialize D w hD (IsLocalization.Away.invSelf D)) := by ring
     _ = _ := by rw [hi,mul_one]
 
+/-- Polynomial numerator recovery at a genuine kernel solution.
+This retains the actual common determinant for the next elimination
+stage, so that no inverse is introduced as an independent parameter. -/
+theorem numerator_recovers [Fintype J] {k : ℕ}
+    (A : I → J → MvPolynomial P ℂ)
+    (r : Fin k ↪ I) (e : Fin k ↪ J)
+    (x : P → ℂ) (v : J → ℂ)
+    (hv : Matrix.mulVec (fun i j => eval x (A i j)) v=0)
+    (hd : Matrix.det (fun i j : Fin k => eval x (A (r i) (e j))) ≠ 0) :
+    eval (pack e x v) (den A r e) ≠ 0 ∧
+      ∀ j,eval (pack e x v) (numerator A r e j)=
+        eval (pack e x v) (den A r e)*v j := by
+  obtain ⟨h,hrec⟩ := recovers A r e x v hv hd
+  refine ⟨h,?_⟩
+  intro j
+  let w := pack e x v
+  let D := den A r e
+  have hi := congrArg (specialize D w h)
+    (IsLocalization.Away.mul_invSelf (S:=Localization.Away D) D)
+  rw [map_mul,specialize_poly,map_one] at hi
+  have H := hrec j
+  simp only [chart,map_mul,specialize_poly] at H
+  change eval w (numerator A r e j)=eval w D*v j
+  calc
+    _ = eval w (numerator A r e j)*(eval w D*
+        specialize D w h (IsLocalization.Away.invSelf D)) := by rw [hi,mul_one]
+    _ = eval w D*(eval w (numerator A r e j)*
+        specialize D w h (IsLocalization.Away.invSelf D)) := by ring
+    _ = _ := by rw [H]
+
 open scoped Classical in
 theorem card_param [Fintype P] [Fintype J] {k : ℕ} (e : Fin k ↪ J) :
     Fintype.card (Param P e)=Fintype.card P+(Fintype.card J-k) := by
