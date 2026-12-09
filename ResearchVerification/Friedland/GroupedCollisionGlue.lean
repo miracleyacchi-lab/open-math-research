@@ -12,7 +12,7 @@ namespace ResearchVerification.Friedland.GroupedCollisionGlue
 open scoped BigOperators
 
 variable {K I J C R : Type*} [Field K]
-variable [Fintype I] [Fintype J] [Fintype C] [Fintype R]
+variable [Fintype I] [Fintype J] [Fintype C]
 
 def eval3 (F : I × J × C → K) (x : I → K) (y : J → K) (z : C → K) : K :=
   ∑ q : I × J × C, F q * x q.1 * y q.2.1 * z q.2.2
@@ -72,7 +72,7 @@ theorem conormal_zero_of_detectors
     (F : I × J × C → K) (hF : Conormal X Y Z F) :
     F = 0 := by
   rcases hF with ⟨hr, hy, hz⟩
-  have prefix : ∀ b : ℕ, ∀ q : I × J × C, block q.1 < b → F q = 0 := by
+  have hprefix : ∀ b : ℕ, ∀ q : I × J × C, block q.1 < b → F q = 0 := by
     intro b
     induction b with
     | zero =>
@@ -136,7 +136,7 @@ theorem conormal_zero_of_detectors
       · have he : block q.1 = b := by omega
         simpa [cut, he] using congrFun hbzero q
   funext q
-  exact prefix (block q.1 + 1) q (by omega)
+  exact hprefix (block q.1 + 1) q (by omega)
 
 /-- Basis-coordinate equations imply the corresponding entire long arm.
 This elementary sum identity is valid for any finite indexing types. -/
@@ -150,14 +150,14 @@ theorem weighted_eval_zero {Q V : Type*} [Fintype Q] [Fintype V] [DecidableEq V]
         ∑ q : Q, ∑ j : V, (if idx q = j then w q else 0) * x j := by
       apply Finset.sum_congr rfl
       intro q _
-      simp [ite_mul, Finset.sum_ite_eq']
+      simp [ite_mul]
     _ = ∑ j : V, ∑ q : Q, (if idx q = j then w q else 0) * x j :=
       Finset.sum_comm
     _ = ∑ j : V, (∑ q : Q, if idx q = j then w q else 0) * x j := by
       simp only [Finset.sum_mul]
     _ = 0 := by simp [h]
 
-variable [DecidableEq I] [DecidableEq J] [DecidableEq C]
+variable [Fintype R] [DecidableEq I] [DecidableEq J] [DecidableEq C]
 
 /-- The original Jacobian matrix, with a column for each of the three arms
 of every actual point. -/
@@ -180,7 +180,7 @@ theorem matrix_action (X : R → I → K) (Y : R → J → K) (Z : R → C → K
   apply Finset.sum_congr rfl
   intro t _
   simp only [tangent, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  <;> ring
+  ring
 
 /-- Every actual annihilator is zero iff the original tangent map has full
 row rank. This direction uses only finite-dimensional linear algebra. -/
