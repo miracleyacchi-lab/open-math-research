@@ -354,3 +354,4 @@ import ResearchVerification.Friedland.TripleUnmarkedRankCover
 import ResearchVerification.Friedland.SparseRadialExclusion
 import ResearchVerification.Friedland.TripleFirstConcise
 import ResearchVerification.Friedland.KernelPivotChart
+import ResearchVerification.Friedland.RankPivotSelection
