@@ -351,3 +351,5 @@ import ResearchVerification.Friedland.TripleDirectionCharts
 import ResearchVerification.Friedland.TripleSecantGeometry
 import ResearchVerification.Friedland.TripleUnmarkedCharts
 import ResearchVerification.Friedland.TripleUnmarkedRankCover
+import ResearchVerification.Friedland.SparseRadialExclusion
+import ResearchVerification.Friedland.TripleFirstConcise
