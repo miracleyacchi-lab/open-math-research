@@ -75,20 +75,21 @@ def quotientMatrix : Matrix (Fin 15) (Fin 15) ℤ :=
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 2000000 in
-theorem exact_integer_product :
-    leftInverse * gadget = 1 + (fun i j => (101:ℤ)*quotientMatrix i j) := by
+theorem exact_integer_product (i j : Fin 15) :
+    (leftInverse * gadget) i j = (if i=j then 1 else 0)+101*quotientMatrix i j := by
   have h : ∀ i j : Fin 15,
       (leftInverse * gadget) i j = (if i=j then 1 else 0)+101*quotientMatrix i j := by
     decide +kernel
-  ext i j
-  simpa only [Matrix.one_apply, Matrix.add_apply] using h i j
+  exact h i j
 
 theorem exact_left_inverse_mod :
     leftInverse.map (Int.castRingHom (ZMod 101)) *
       gadget.map (Int.castRingHom (ZMod 101)) = 1 := by
-  rw [← Matrix.map_mul, exact_integer_product]
+  rw [← Matrix.map_mul]
   ext i j
-  simp [Matrix.map_apply,Matrix.add_apply,Matrix.one_apply]
+  change (((leftInverse*gadget) i j : ℤ) : ZMod 101) = (1 : Matrix (Fin 15) (Fin 15) (ZMod 101)) i j
+  rw [exact_integer_product]
+  by_cases h : i=j <;> simp [h,Matrix.one_apply]
 
 set_option maxRecDepth 4096 in
 theorem transpose_surjective :
