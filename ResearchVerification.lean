@@ -298,3 +298,4 @@ import ResearchVerification.Friedland.EvenBorderWitness
 import ResearchVerification.Friedland.BoundedGrid
 import ResearchVerification.Friedland.GenericSquareGrowth
 import ResearchVerification.Friedland.EvenSquareGrowth
+import ResearchVerification.Friedland.OddBorderPolynomial
