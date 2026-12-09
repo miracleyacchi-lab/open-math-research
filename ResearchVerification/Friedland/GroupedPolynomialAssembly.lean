@@ -31,10 +31,10 @@ noncomputable def xp (block : I → ℕ) (owner : R → ℕ) (group : R → G)
     MvPolynomial.C (scale t)*X (.inl (.inr (group t,i)))
   else 0
 
-def yp (t : R) (j : J) : MvPolynomial (P I J C R G) ℂ :=
+noncomputable def yp (t : R) (j : J) : MvPolynomial (P I J C R G) ℂ :=
   X (.inr (t,.inl j))
 
-def zp (t : R) (k : C) : MvPolynomial (P I J C R G) ℂ :=
+noncomputable def zp (t : R) (k : C) : MvPolynomial (P I J C R G) ℂ :=
   X (.inr (t,.inr k))
 
 /-- Actual equations, coefficient by coefficient. This definition also
@@ -163,7 +163,7 @@ theorem detector_of_surj (block : I → ℕ) (owner : R → ℕ)
           _ = ∑ q : Cell I J C,F q*(x s q.1-x t q.1)*y t q.2.1*z s q.2.2 := by
             apply Finset.sum_congr rfl
             intro q _
-            simp only [atom,h,if_true]
+            simp [atom,h]
             ring
           _ = 0 := H
       · simp [atom,h]

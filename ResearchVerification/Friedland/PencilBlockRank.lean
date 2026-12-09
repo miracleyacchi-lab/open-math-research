@@ -56,6 +56,7 @@ def splitEquiv (I J : Type) : J ⊕ (I × J) ≃ (Unit ⊕ I) × J where
   left_inv := by rintro (j|⟨i,j⟩) <;> rfl
   right_inv := by rintro ⟨⟨⟩|i,j⟩ <;> rfl
 
+omit [Fintype J] [DecidableEq J] [DecidableEq C] in
 /-- Exact rank increment at an invariant one-dimensional first block. -/
 theorem upper_step (T : Matrix (Unit ⊕ I) (Unit ⊕ I) ℂ)
     (A B : Matrix J C ℂ) (mu : ℂ)

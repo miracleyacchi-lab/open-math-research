@@ -16,45 +16,45 @@ abbrev Poly := MvPolynomial Unit ℂ
 
 noncomputable def quadratic {I U : Type}
     (A B D : Matrix I U ℂ) : Matrix I U Poly :=
-  fun i j => MvPolynomial.C (A i j)+X ()*MvPolynomial.C (B i j)+
-    X ()^2*MvPolynomial.C (D i j)
+  fun i j => MvPolynomial.C (A i j)+(X () : Poly)*MvPolynomial.C (B i j)+
+    (X () : Poly)^2*MvPolynomial.C (D i j)
 
 noncomputable def augmented {I U V : Type} [Fintype U]
     (A B D : Matrix I U ℂ) (W : Matrix U V ℂ) :
     Matrix I (U ⊕ V) Poly :=
   fun i j => match j with
     | .inl u => quadratic A B D i u
-    | .inr v => MvPolynomial.C ((B*W) i v)+X ()*MvPolynomial.C ((D*W) i v)
+    | .inr v => MvPolynomial.C ((B*W) i v)+(X () : Poly)*MvPolynomial.C ((D*W) i v)
 
 noncomputable def coefficients {U V : Type}
     (W : Matrix U V ℂ) : Matrix U (U ⊕ V) Poly := by
   classical
   exact fun i j => match j with
-    | .inl u => if i=u then X () else 0
+    | .inl u => if i=u then (X () : Poly) else 0
     | .inr v => MvPolynomial.C (W i v)
 
 /-- This is an exact polynomial equality, not a limiting estimate.
 The entire old constant term of the dependency is zero. -/
 theorem dependency_identity {I U V : Type} [Fintype U]
     (A B D : Matrix I U ℂ) (W : Matrix U V ℂ) (hW : A*W=0) :
-    quadratic A B D*coefficients W = X () • augmented A B D W := by
+    quadratic A B D*coefficients W = (X () : Poly) • augmented A B D W := by
   classical
   ext i j
   rw [Matrix.mul_apply]
   rcases j with j|j
-  · change (∑ k,quadratic A B D i k*(if k=j then X () else 0))=
-      X ()*quadratic A B D i j
+  · change (∑ k,quadratic A B D i k*(if k=j then (X () : Poly) else 0))=
+      (X () : Poly)*quadratic A B D i j
     simp [mul_ite,mul_comm]
   · change (∑ k,quadratic A B D i k*MvPolynomial.C (W k j))=
-      X ()*(MvPolynomial.C ((B*W) i j)+X ()*MvPolynomial.C ((D*W) i j))
+      (X () : Poly)*(MvPolynomial.C ((B*W) i j)+(X () : Poly)*MvPolynomial.C ((D*W) i j))
     have hsum (M : Matrix I U ℂ) :
         (∑ k,MvPolynomial.C (M i k)*MvPolynomial.C (W k j))=
           MvPolynomial.C ((M*W) i j) := by
       simp only [Matrix.mul_apply,map_sum,map_mul]
     calc
       _ = (∑ k,MvPolynomial.C (A i k)*MvPolynomial.C (W k j))+
-          X ()*(∑ k,MvPolynomial.C (B i k)*MvPolynomial.C (W k j))+
-          X ()^2*(∑ k,MvPolynomial.C (D i k)*MvPolynomial.C (W k j)) := by
+          (X () : Poly)*(∑ k,MvPolynomial.C (B i k)*MvPolynomial.C (W k j))+
+          (X () : Poly)^2*(∑ k,MvPolynomial.C (D i k)*MvPolynomial.C (W k j)) := by
         simp only [quadratic,Finset.mul_sum,← Finset.sum_add_distrib]
         apply Finset.sum_congr rfl
         intro k _
@@ -67,13 +67,13 @@ geometric continuity claim. -/
 theorem lift {I U V : Type} [Fintype I] [DecidableEq I]
     [Fintype U] [Fintype V] (M : Matrix I U Poly)
     (L : Matrix U V Poly) (N : Matrix I V Poly)
-    (hML : M*L = X () • N)
+    (hML : M*L = (X () : Poly) • N)
     (hzero : Function.Surjective (N.map (eval (fun _ => (0:ℂ)))).mulVec) :
     ∃ e : ℂ,e ≠ 0 ∧ Function.Surjective (M.map (eval (fun _ => e))).mulVec := by
   obtain ⟨Q,hQ,hgood⟩ := CommonBorderGlue.surjectivity_polynomial N
     (fun _ => 0) hzero
-  have hn : Q*X () ≠ 0 := mul_ne_zero hQ (X_ne_zero ())
-  have hex : ∃ p : Unit → ℂ,eval p (Q*X ()) ≠ 0 := by
+  have hn : Q*(X () : Poly) ≠ 0 := mul_ne_zero hQ (X_ne_zero ())
+  have hex : ∃ p : Unit → ℂ,eval p (Q*(X () : Poly)) ≠ 0 := by
     by_contra! h
     apply hn
     apply MvPolynomial.funext
@@ -91,7 +91,7 @@ theorem lift {I U V : Type} [Fintype I] [DecidableEq I]
   have H : A*B=p () • D := by
     ext i j
     have h := congrArg (fun M : Matrix I V Poly => eval p (M i j)) hML
-    change eval p ((M*L) i j)=eval p ((X () • N) i j) at h
+    change eval p ((M*L) i j)=eval p (((X () : Poly) • N) i j) at h
     simpa [A,B,D,Matrix.mul_apply,Matrix.map_apply,map_sum,map_mul,eval_X] using h
   refine ⟨p (),he,?_⟩
   rw [← hpconst]
@@ -106,7 +106,7 @@ and the derivative combinations, as used by the finite templates. -/
 theorem augmented_zero {I U V : Type} [Fintype U]
     (A B D : Matrix I U ℂ) (W : Matrix U V ℂ) :
     (augmented A B D W).map (eval (fun _ => (0:ℂ))) =
-      (fun i j => j.elim (A i) ((B*W) i) : Matrix I (U ⊕ V) ℂ) := by
+      Matrix.of (fun i (j : U ⊕ V) => j.elim (A i) ((B*W) i)) := by
   ext i j
   cases j <;> simp [augmented,quadratic,Matrix.map_apply]
 
@@ -115,7 +115,7 @@ theorem actual_quadratic_witness {I U V : Type} [Fintype I] [DecidableEq I]
     (A B D : Matrix I U ℂ) (W : Matrix U V ℂ)
     (hW : A*W=0)
     (hspan : Function.Surjective
-      (fun i j => j.elim (A i) ((B*W) i) : Matrix I (U ⊕ V) ℂ).mulVec) :
+      (Matrix.of (fun i (j : U ⊕ V) => j.elim (A i) ((B*W) i))).mulVec) :
     ∃ e : ℂ,e ≠ 0 ∧
       Function.Surjective ((quadratic A B D).map (eval (fun _ => e))).mulVec := by
   apply lift (quadratic A B D) (coefficients W) (augmented A B D W)
@@ -153,7 +153,7 @@ theorem actual_tangent (x : R → I → ℂ) (y : R → J → ℂ) (z : R → C 
   ext q col
   rcases col with ⟨t,i|j|k⟩ <;>
     simp only [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,
-      map_add,map_mul,map_pow,eval_C,eval_X] <;> split <;> simp <;> ring
+      map_add,map_mul,map_pow,eval_C,eval_X] <;> split <;> simp_all <;> ring
 
 end Tangent
 
