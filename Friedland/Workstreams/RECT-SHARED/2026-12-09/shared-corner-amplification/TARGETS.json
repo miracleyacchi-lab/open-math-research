@@ -1,0 +1,30 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "partial_theorem_with_exact_finite_certificates",
+  "mathematical_status": "general amplification theorem proved; 16 infinite families; not complete target",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Research/2026-12-09/common-column-amplification/PROOF.md",
+      "commit": "c8501590fc9141b0284fc1a4922fe5e88107041e",
+      "relation": "extends the shared-column construction; proof below independently establishes gluing"
+    }
+  ],
+  "verification": {
+    "seed_profiles": 16,
+    "prime_tests": 64,
+    "direct_formats": 3,
+    "direct_prime_tests": 6,
+    "primes": [
+      1009,
+      1013
+    ],
+    "code_git_blob": "22f00005d488cb63b58209b709960a74fccf4d13",
+    "log_git_blob": "7783e3c759c41296fa56a182b69281d566ece70e"
+  }
+}

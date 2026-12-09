@@ -20,3 +20,9 @@ Lean formal proofs and mathematical research ledgers
 ## 旧研究ブランチの参照先
 
 旧リポジトリの保管用ブランチへの参照は、[移管状況・復元案内](maintenance/2026-12-08/legacy-storage-migration/README.md)と[ブランチ・固定コミット対応表](maintenance/2026-12-08/legacy-storage-migration/SOURCE_REDIRECTS.json)から確認できます。公開・復元確認の状態は案内先に記録し、過去資料の原文と出典を保持します。
+
+
+<!-- friedland-workstream-navigation-20261209 -->
+## Friedland: 正方形と長方形の正式命題別索引
+
+[Friedland の入口](Friedland/README.md) · [以前の正方形 H2](Friedland/Workstreams/SQUARE-H2/) · [現在の長方形 H2](Friedland/Workstreams/RECT-H2/) · [現在の長方形 H3](Friedland/Workstreams/RECT-H3/) · [共通補題](Friedland/Workstreams/RECT-SHARED/)。既存の台帳とファイルは保存し、新規資料は命題別の Workstreams に分類する。

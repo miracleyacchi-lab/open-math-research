@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "observed": "2026-12-09 JST",
+  "targets": {
+    "SQUARE-H1": {
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H1",
+      "definition_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+      "scope": "a=7, m>=7, square",
+      "status": "candidate batch PR227367 open/unmerged; reported local Lean H1 theorem; not official acceptance"
+    },
+    "SQUARE-H2": {
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2",
+      "definition_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+      "scope": "3<=a<=m, m<(a-1)(m-1), a!=5,6,7, odd three-slice squares excluded",
+      "status": "paper-proof records and conditional kernel-verified growth; exact unconditional integration not confirmed; official proof not verified"
+    },
+    "RECT-H1": {
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H1",
+      "definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+      "scope": "3x4x5 modular right inverse over ZMod 3",
+      "status": "separate finite child; official acceptance not audited in this classification"
+    },
+    "RECT-H2": {
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+      "definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+      "scope": "a=3, 5<=b<c<2(b-1)",
+      "status": "active; partial mathematical proofs; exact complete target open"
+    },
+    "RECT-H3": {
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+      "definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+      "scope": "4<=a<=b<c<(a-1)(b-1)",
+      "status": "active; partial mathematical proofs; exact complete target open"
+    },
+    "AUX-R2-H1": {
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R2.H1",
+      "definition_blob": "dbcbdf9a1950e5122cda7de103a4ec3f8026c8ea",
+      "scope": "alternate reduction, 5 x m x (m+1)",
+      "status": "separate auxiliary target"
+    },
+    "AUX-R2-H2": {
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R2.H2",
+      "definition_blob": "dbcbdf9a1950e5122cda7de103a4ec3f8026c8ea",
+      "scope": "alternate reduction, bounded seed range",
+      "status": "separate auxiliary target"
+    },
+    "AUX-R2-H3": {
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R2.H3",
+      "definition_blob": "dbcbdf9a1950e5122cda7de103a4ec3f8026c8ea",
+      "scope": "alternate reduction, supported width-two border",
+      "status": "mathematical counterexample recorded; not independently formalized here; not RECT-H3"
+    },
+    "AUX-R2-H4": {
+      "id": "Arxiv.0805.3777.isGenericRank_of_le_critical.R2.H4",
+      "definition_blob": "dbcbdf9a1950e5122cda7de103a4ec3f8026c8ea",
+      "scope": "alternate reduction, border-to-span",
+      "status": "separate auxiliary target"
+    }
+  },
+  "routes": {
+    "SQUARE-H1": {
+      "allowed_targets": [
+        "SQUARE-H1"
+      ]
+    },
+    "SQUARE-H2": {
+      "allowed_targets": [
+        "SQUARE-H2"
+      ]
+    },
+    "RECT-H1": {
+      "allowed_targets": [
+        "RECT-H1"
+      ]
+    },
+    "RECT-H2": {
+      "allowed_targets": [
+        "RECT-H2"
+      ]
+    },
+    "RECT-H3": {
+      "allowed_targets": [
+        "RECT-H3"
+      ]
+    },
+    "RECT-SHARED": {
+      "allowed_targets": [
+        "RECT-H2",
+        "RECT-H3"
+      ]
+    },
+    "AUX-R2": {
+      "allowed_targets": [
+        "AUX-R2-H1",
+        "AUX-R2-H2",
+        "AUX-R2-H3",
+        "AUX-R2-H4"
+      ]
+    },
+    "SHARED-GEOMETRY": {
+      "allowed_targets": [
+        "SQUARE-H1",
+        "SQUARE-H2",
+        "RECT-H1",
+        "RECT-H2",
+        "RECT-H3",
+        "AUX-R2-H1",
+        "AUX-R2-H2",
+        "AUX-R2-H3",
+        "AUX-R2-H4"
+      ]
+    },
+    "LEGACY-REVIEW": {
+      "allowed_targets": []
+    }
+  }
+}
