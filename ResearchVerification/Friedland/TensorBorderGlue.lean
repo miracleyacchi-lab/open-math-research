@@ -160,6 +160,7 @@ theorem grow (hb : BaseWitness (A:=A) (B:=B) (H:=H) (R:=R) (S:=S))
   intro j u
   simp [M,Matrix.map_apply,old_column_zero]
 
+omit [Fintype A] [Fintype B] [Fintype H] [Fintype R] [Fintype S] in
 /-- Entrywise evaluation equals the original tangent matrix used by the
 existing conormal and finite-field verification modules. -/
 theorem evaluate_full (x : Param A B H R S → ℂ) :

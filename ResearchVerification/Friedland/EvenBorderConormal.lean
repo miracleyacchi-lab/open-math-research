@@ -47,6 +47,8 @@ theorem even_conormal
     intro i j hij
     apply (Fintype.equivFin (Slice G)).injective
     apply Fin.ext
+    change ((Fintype.equivFin (Slice G) i).val : ℂ) =
+      ((Fintype.equivFin (Slice G) j).val : ℂ) at hij
     exact_mod_cast hij
   obtain ⟨z,hz⟩ := ReservedBorder.all_reserved_kernels_zero t t ht ht e
   let Y : Slice G → Old C D → ℂ := fun i k =>
@@ -132,11 +134,11 @@ theorem even_conormal
     simp only [Matrix.mulVec,dotProduct,Matrix.map_apply,Fintype.sum_option,
       ReservedBorder.localMatrix,map_one,one_mul,hf,Fintype.sum_sum_type,
       map_mul,MvPolynomial.eval_C,map_sub,MvPolynomial.eval_X,hp,hq]
-    change c i+(∑ b : C, δ⁻¹*(z (j.val,.inl b)-z (i,.inl b))*p i (.inl b))+
-      (∑ b : C, δ⁻¹*(z (j.val,.inr b)-z (i,.inr b))*q i (.inl b))=0
+    change c i+((∑ b : C, δ⁻¹*(z (j.val,.inl b)-z (i,.inl b))*p i (.inl b))+
+      (∑ b : C, δ⁻¹*(z (j.val,.inr b)-z (i,.inr b))*q i (.inl b)))=0
     rw [hpSum,hqSum]
     calc
-      _ = δ⁻¹*(P+Q+c i*δ) := by field_simp [hd]
+      _ = δ⁻¹*(P+Q+c i*δ) := by field_simp [hd] <;> ring
       _ = 0 := by rw [hlin,mul_zero]
   have hall (i : Slice G) : p i=0 ∧ q i=0 ∧ c i=0 := by
     let f : ReservedBorder.Coeff C → ℂ := fun x =>

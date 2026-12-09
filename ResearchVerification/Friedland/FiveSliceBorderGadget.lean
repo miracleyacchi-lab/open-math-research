@@ -76,20 +76,21 @@ def quotientMatrix : Matrix (Fin 15) (Fin 15) ℤ :=
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 2000000 in
 theorem exact_integer_product :
-    leftInverse * gadget = 1 + 101 • quotientMatrix := by
+    leftInverse * gadget = 1 + (fun i j => (101:ℤ)*quotientMatrix i j) := by
   have h : ∀ i j : Fin 15,
       (leftInverse * gadget) i j = (if i=j then 1 else 0)+101*quotientMatrix i j := by
     decide +kernel
   ext i j
-  simpa [Matrix.one_apply, Matrix.add_apply, Matrix.smul_apply] using h i j
+  simpa only [Matrix.one_apply, Matrix.add_apply] using h i j
 
 theorem exact_left_inverse_mod :
     leftInverse.map (Int.castRingHom (ZMod 101)) *
       gadget.map (Int.castRingHom (ZMod 101)) = 1 := by
   rw [← Matrix.map_mul, exact_integer_product]
   ext i j
-  simp [Matrix.map_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply]
+  simp [Matrix.map_apply,Matrix.add_apply,Matrix.one_apply]
 
+set_option maxRecDepth 4096 in
 theorem transpose_surjective :
     Function.Surjective (gadget.map (Int.castRingHom ℂ)).transpose.mulVec := by
   let : Fact (Nat.Prime 101) := ⟨by decide⟩
@@ -97,7 +98,9 @@ theorem transpose_surjective :
       leftInverse.transpose.map (Int.castRingHom (ZMod 101)) = 1 := by
     change (gadget.map (Int.castRingHom (ZMod 101))).transpose *
       (leftInverse.map (Int.castRingHom (ZMod 101))).transpose = 1
-    rw [← Matrix.transpose_mul,exact_left_inverse_mod,Matrix.transpose_one]
+    have H := congrArg Matrix.transpose exact_left_inverse_mod
+    rw [Matrix.transpose_mul,Matrix.transpose_one] at H
+    exact H
   exact GroupedCollisionGlue.modular_right_inverse_lift 101 gadget.transpose leftInverse.transpose h
 
 theorem injective : Function.Injective (gadget.map (Int.castRingHom ℂ)).mulVec := by
