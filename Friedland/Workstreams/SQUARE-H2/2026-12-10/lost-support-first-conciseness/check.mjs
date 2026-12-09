@@ -1,0 +1,10 @@
+function check() {
+ const P=[101,1009]; let cases=0,systems=0,columns=0,blocks=0;const byM={};
+ function* matchings(xs){if(!xs.length){yield [];return}const [a,...rs]=xs;yield* matchings(rs);for(let j=0;j<rs.length;j++)for(const M of matchings(rs.filter((_,i)=>i!==j)))yield [[a,rs[j]],...M]}
+ function rank(A,p){let k=0;const mod=x=>((x%p)+p)%p;const inv=x=>{let b=mod(x),n=p-2,r=1;while(n){if(n%2)r=r*b%p;b=b*b%p;n=Math.floor(n/2)}return r};A=A.map(row=>row.map(mod));for(let j=0;j<(A[0]?.length??0)&&k<A.length;j++){const i=A.findIndex((row,i)=>i>=k&&row[j]!==0);if(i<0)continue;[A[k],A[i]]=[A[i],A[k]];const u=inv(A[k][j]);for(let h=j;h<A[k].length;h++)A[k][h]=A[k][h]*u%p;for(let i=k+1;i<A.length;i++){const v=A[i][j];for(let h=j;h<A[k].length;h++)A[i][h]=mod(A[i][h]-v*A[k][h])}k++}return k}
+ const line=(i,j)=>[i*j*j-j*i*i,i*i-j*j,j-i];
+ function run(m,support,probes){cases++;byM[m]=(byM[m]??0)+1;columns+=support.length;if(probes.length>m-1)throw Error("budget");for(const p of P){const A=probes.flatMap(([Y,Z])=>[0,1,2].map(l=>support.map(([i,j])=>Y.includes(i)&&Z.includes(j)?line(i,j)[l]:0)));if(support.length&&rank(A,p)!==support.length)throw Error(`rank ${m} ${p} ${JSON.stringify(support)}`);systems++;for(let b=0;b<probes.length;b++){const cols=support.map((_,j)=>j).filter(j=>[0,1,2].some(l=>A[3*b+l][j]%p!==0));if(cols.length>2||rank(A.slice(3*b,3*b+3).map(row=>cols.map(j=>row[j])),p)!==cols.length)throw Error("block");blocks++}}}
+ for(let m=3;m<=30;m++){const V=Array.from({length:m},(_,i)=>i);for(const k of V){const U=V.filter(i=>i!==k);run(m,U.flatMap(i=>[[i,k],[k,i]]),U.map((i,j)=>[[k,i],[k,U[(j+1)%U.length]]]))}const matches=m<=9?matchings(V):Array.from({length:Math.floor(m/2)+1},(_,l)=>Array.from({length:l},(_,i)=>[2*i,2*i+1]));for(const M of matches){const l=M.length;const S=M.flatMap(([i,j])=>[[i,j],[j,i]]);let probes=[];if(l===1){const [[i,j]]=M;probes=[[[i],[j]],[[j],[i]]]}else if(l>=2){probes=M.map(([i,j],k)=>{const [u,v]=M[(k+1)%l];return [[i,v],[j,u]]})}run(m,S,probes)}}
+ return {cases,systems,columns,blocks,byM,primes:P};
+}
+console.log(JSON.stringify(check(),null,2));
