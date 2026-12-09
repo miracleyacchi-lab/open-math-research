@@ -330,3 +330,7 @@ import ResearchVerification.Friedland.H2AnchorEquivalence
 import ResearchVerification.Friedland.RationalRadialIncidence
 import ResearchVerification.Friedland.GroupedPolynomialAssembly
 import ResearchVerification.Friedland.SatelliteJetLift
+import ResearchVerification.Friedland.SatelliteCrossData0
+import ResearchVerification.Friedland.SatelliteCrossData1
+import ResearchVerification.Friedland.SatelliteCrossData2
+import ResearchVerification.Friedland.SatelliteCrossData3

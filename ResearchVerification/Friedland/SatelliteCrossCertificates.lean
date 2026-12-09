@@ -1,0 +1,98 @@
+import ResearchVerification.Friedland.GroupedCollisionGlue
+
+/-! Exact ordinary cross templates of the uniform-satellite-overmark
+proof (2026-12-08, certify.py, blob
+2da4a9dbb647daa587ffff2d8624bb25261f9e9e).
+All columns are the actual left, right, or first-only tangent arms.
+Every template is square at saturation, so full column independence
+also certifies each earlier prefix. -/
+
+namespace ResearchVerification.Friedland.SatelliteCrossCertificates
+
+open GroupedCollisionGlue
+open scoped BigOperators
+
+abbrev Row (b c : ℕ) := Fin 3 × Fin b × Fin c
+abbrev Col (b c r s e : ℕ) :=
+  (Fin r × Fin c) ⊕ ((Fin s × Fin b) ⊕ (Fin e × Fin 3))
+
+structure Data (b c r s e : ℕ) where
+  rx : Array ℤ
+  ry : Array ℤ
+  sx : Array ℤ
+  sz : Array ℤ
+  py : Array ℤ
+  pz : Array ℤ
+
+def entry (v : Array ℤ) (w t j : ℕ) : ℤ :=
+  v[t*w+j]?.getD 0
+
+def matrix {b c r s e : ℕ} (d : Data b c r s e) :
+    Matrix (Row b c) (Col b c r s e) ℤ :=
+  fun q v => match v with
+  | .inl (t,l) =>
+    if l=q.2.2 then entry d.rx 3 t.val q.1.val*entry d.ry b t.val q.2.1.val else 0
+  | .inr (.inl (t,l)) =>
+    if l=q.2.1 then entry d.sx 3 t.val q.1.val*entry d.sz c t.val q.2.2.val else 0
+  | .inr (.inr (t,l)) =>
+    if l=q.1 then entry d.py b t.val q.2.1.val*entry d.pz c t.val q.2.2.val else 0
+
+def rowIndex {b c : ℕ} (q : Row b c) : ℕ :=
+  q.1.val*b*c+q.2.1.val*c+q.2.2.val
+
+def colIndex {b c r s e : ℕ} : Col b c r s e → ℕ
+  | .inl (t,l) => t.val*c+l.val
+  | .inr (.inl (t,l)) => r*c+t.val*b+l.val
+  | .inr (.inr (t,l)) => r*c+s*b+3*t.val+l.val
+
+def inverse {b c r s e : ℕ} (v : Array ℤ) :
+    Matrix (Col b c r s e) (Row b c) ℤ :=
+  fun i j => entry v (3*b*c) (colIndex i) (rowIndex j)
+
+def supports (kind t j : ℕ) : Bool :=
+  if kind=0 then j==t else if kind=1 then j/2==t/3 else true
+
+/-- The saved own marks have exactly the original permitted support:
+singleton (0), width-two satellite (1), or general/unmarked (2). -/
+def respects {b c r s e : ℕ} (kr ks : ℕ) (d : Data b c r s e) : Prop :=
+  (∀ (t : Fin r) (j : Fin b), supports kr t.val j.val=false →
+    entry d.ry b t.val j.val=0) ∧
+  (∀ (t : Fin s) (j : Fin c), supports ks t.val j.val=false →
+    entry d.sz c t.val j.val=0)
+
+def FullBasis {b c r s e : ℕ} (d : Data b c r s e) : Prop :=
+  Function.Surjective ((matrix d).map (Int.castRingHom ℂ)).mulVec ∧
+    LinearIndependent ℂ ((matrix d).map (Int.castRingHom ℂ)).col
+
+/-- The actual integer columns have a right inverse modulo 101.
+Since the template is square, they are a basis over C.
+No untrusted computation is an assumption of a closed certificate. -/
+theorem checked {b c r s e : ℕ} (d : Data b c r s e) (v : Array ℤ)
+    (hcard : r*c+s*b+3*e=3*b*c)
+    (h : ∀ i j : Row b c,
+      (((matrix d * inverse (r:=r) (s:=s) (e:=e) v) i j : ℤ) : ZMod 101)=
+        if i=j then 1 else 0) :
+    FullBasis d := by
+  let : Fact (Nat.Prime 101) := ⟨by decide⟩
+  have hmod : (matrix d).map (Int.castRingHom (ZMod 101)) *
+      (inverse (b:=b) (c:=c) (r:=r) (s:=s) (e:=e) v).map
+        (Int.castRingHom (ZMod 101))=1 := by
+    rw [← Matrix.map_mul]
+    ext i j
+    simpa [Matrix.map_apply,Matrix.one_apply] using h i j
+  let M := (matrix d).map (Int.castRingHom ℂ)
+  have hs : Function.Surjective M.mulVec :=
+    modular_right_inverse_lift 101 (matrix d) (inverse v) hmod
+  have hd : Module.finrank ℂ (Col b c r s e → ℂ)=
+      Module.finrank ℂ (Row b c → ℂ) := by
+    simp only [Module.finrank_fintype_fun_eq_card,Fintype.card_sum,
+      Fintype.card_prod,Fintype.card_fin]
+    omega
+  have hi : Function.Injective M.mulVec :=
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd
+      (f:=M.mulVecLin)).mpr hs
+  exact ⟨hs,Matrix.mulVec_injective_iff.mp hi⟩
+
+#print axioms checked
+
+end ResearchVerification.Friedland.SatelliteCrossCertificates
