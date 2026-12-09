@@ -1,0 +1,3 @@
+# Verification scope
+
+Local Bash regression exercised child exit 0, 1, 124 and an actual timeout; tee exit 0 was recorded independently in all four cases. The first/last-byte log bounding check on a 200,000-byte file retained 73,745 bytes. These are tests of the shell plumbing only, not actual Lean compilation. No Lean/lake/elan or authenticated Git checkout is available locally (DNS resolution failed). The workflow is a diagnostic addition, not a substitute for the strict Lean CI. The full repository guards cannot be run locally; API equivalent changed-blob budgets and route metadata are checked. No dense matrices or generated artifacts are stored in Git.
