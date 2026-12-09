@@ -92,7 +92,9 @@ theorem width_step_of_terminal (s m n b d g : ℕ)
     positivity
   have hTinj (k : Fin g) : Function.Injective (T k) := by
     intro i j h
-    have H : b+4*k.val+i.val+1=b+4*k.val+j.val+1 := by exact_mod_cast h
+    have H : b+4*k.val+i.val+1=b+4*k.val+j.val+1 := by
+      dsimp [T] at h
+      exact_mod_cast h
     exact Fin.ext (by omega)
   have hf (k : Fin g) : MixedDetector
       (fun i : Fin 4 => ((b+4*k.val+i.val+1:ℕ):ℂ))
@@ -104,19 +106,22 @@ theorem width_step_of_terminal (s m n b d g : ℕ)
       Sum.elim (fun i : Fin b => ((i.val+1:ℕ):ℂ))
         (prodT (fun k : Fin g => fun i : Fin 4 => ((b+4*k.val+i.val+1:ℕ):ℂ))) := by
     funext i
-    cases i <;> rfl
+    rcases i with i|⟨k,i⟩ <;> rfl
   rw [← htJ] at hsum
   have hmixed := reindex_detector e _ _ _ _ hsum
   have ht : Function.Injective t := by
     intro i j h
     apply e.injective
     apply node_injective b g
+    dsimp [t] at h
     exact_mod_cast h
   have ht2 : Function.Injective (fun i => t i^2) := by
     intro i j h
     apply e.injective
     apply node_injective b g
-    have H : (node b g (e i))^2=(node b g (e j))^2 := by exact_mod_cast h
+    have H : (node b g (e i))^2=(node b g (e j))^2 := by
+      dsimp [t] at h
+      exact_mod_cast h
     exact (Nat.pow_left_inj (by decide : (2:ℕ)≠0)).mp H
   have ha1 : 1<a := by dsimp [a]; omega
   let _ : NeZero a := ⟨by omega⟩
@@ -126,7 +131,9 @@ theorem width_step_of_terminal (s m n b d g : ℕ)
     change i+1=i at h
     have he : (1:I)=0 := add_left_cancel (h.trans (add_zero i).symm)
     have H := congrArg Fin.val he
-    have h1 : (1:I).val=1 := by simp [I,Fin.val_one,ha1]
+    have h1 : (1:I).val=1 := by
+      change 1%a=1
+      exact Nat.mod_eq_of_lt ha1
     rw [h1] at H
     simp at H
   have hdet := mixed_assemble (D:=Fin n) next hnext t t ht ht2 ht _ _ _ hmixed
@@ -157,7 +164,9 @@ theorem odd_ordinary_step (s m n : ℕ) (hs : 3 ≤ s) (hm : 2*s+1≤m)
     have ht (i : Fin 3) : 0<T i := by dsimp [T]; positivity
     have hinj : Function.Injective T := by
       intro i j h
-      have H : i.val+1=j.val+1 := by exact_mod_cast h
+      have H : i.val+1=j.val+1 := by
+        dsimp [T] at h
+        exact_mod_cast h
       exact Fin.ext (by omega)
     have H : MixedDetector (fun i : Fin 3 => ((i.val+1:ℕ):ℂ))
         (OddBorderSmallMixed.mixedX 3) OddBorderSmallMixed.mixedY OddBorderSmallMixed.mixedY := by

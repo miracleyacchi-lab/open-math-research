@@ -40,11 +40,13 @@ def restrictPair (p : Option (Ordinary D) → ℂ) : Option (D × Fin 2) → ℂ
   | none => 0
   | some d => p (some (.inl d))
 
+omit [DecidableEq D] in
 theorem eval_liftPair (p : Option (Ordinary D) → ℂ)
     (v : Option (D × Fin 2) → ℂ) :
     (∑ d,p d*liftPair v d)=∑ d,restrictPair p d*v d := by
   simp [Fintype.sum_option,Fintype.sum_sum_type,liftPair,restrictPair]
 
+omit [DecidableEq D] in
 theorem eval_liftMixed (p : Option (Ordinary D) → ℂ) (v : Fin 2 → ℂ) :
     (∑ d,p d*liftMixed v d)=v 0*p none+v 1*p (some (.inr ())) := by
   simp [Fintype.sum_option,Fintype.sum_sum_type,liftMixed,mul_comm]

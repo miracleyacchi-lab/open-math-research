@@ -90,8 +90,8 @@ theorem three_detector (t : Fin 3 → ℝ) (hpos : ∀ i,0<t i)
     · exact hpos 0
     · exact hpos 1
     · exact hpos 2
-    · dsimp [T]
-      positivity
+    · change 0<t 0+t 1+t 2+1
+      linarith [hpos 0,hpos 1,hpos 2]
   have htinj : Function.Injective T := by
     intro i j h
     fin_cases i <;> fin_cases j <;> simp [T] at h ⊢

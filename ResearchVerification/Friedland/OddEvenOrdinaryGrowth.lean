@@ -32,7 +32,9 @@ theorem width_step (s m n : ℕ) (hs : 3 ≤ s) (hm : 2*s+1 ≤ m)
     change i+1=i at h
     have he : (1:I)=0 := add_left_cancel (h.trans (add_zero i).symm)
     have H := congrArg Fin.val he
-    have h1 : (1:I).val=1 := by simp [I,Fin.val_one,ha]
+    have h1 : (1:I).val=1 := by
+      change 1%a=1
+      exact Nat.mod_eq_of_lt ha
     rw [h1] at H
     simp at H
   let e : I → G × Fin 4 := fun i =>
@@ -50,11 +52,15 @@ theorem width_step (s m n : ℕ) (hs : 3 ≤ s) (hm : 2*s+1 ≤ m)
   have ht : Function.Injective t := by
     intro i j h
     apply Fin.ext
-    have H : i.val+1=j.val+1 := by exact_mod_cast h
+    have H : i.val+1=j.val+1 := by
+      dsimp [t] at h
+      exact_mod_cast h
     omega
   have ht2 : Function.Injective (fun i => t i^2) := by
     intro i j h
-    have H : (i.val+1)^2=(j.val+1)^2 := by exact_mod_cast h
+    have H : (i.val+1)^2=(j.val+1)^2 := by
+      dsimp [t] at h
+      exact_mod_cast h
     apply Fin.ext
     by_contra hh
     rcases lt_or_gt_of_ne hh with hlt|hlt
@@ -68,7 +74,9 @@ theorem width_step (s m n : ℕ) (hs : 3 ≤ s) (hm : 2*s+1 ≤ m)
   have hTinj (k : G) : Function.Injective (T k) := by
     intro i j h
     apply Fin.ext
-    have H : 4*k.val+i.val+1=4*k.val+j.val+1 := by exact_mod_cast h
+    have H : 4*k.val+i.val+1=4*k.val+j.val+1 := by
+      dsimp [T] at h
+      exact_mod_cast h
     omega
   have htT (i : I) : (T (e i).1 (e i).2:ℂ)=t i := by
     dsimp [T,e,t]
@@ -95,7 +103,7 @@ theorem width_step (s m n : ℕ) (hs : 3 ≤ s) (hm : 2*s+1 ≤ m)
     change a*n+g=(a*(2*(2*n)+1)) ⌈/⌉ 4 at H'
     rw [← H'] at H
     simpa [R,I,D,G] using H
-  have hD : Fintype.card (D × Fin 2)=m-s := by simp [D,hn]
+  have hD : Fintype.card (D × Fin 2)=m-s := by simp [D,hn,Nat.mul_comm]
   exact OddSquareGrowth.odd_width_step_of_detector s m hs hm hD hR t ht
     _ _ _ hdet hr hb
 

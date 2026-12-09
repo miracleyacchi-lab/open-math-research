@@ -41,6 +41,7 @@ theorem push_eq (e : I → G × Fin 4) (he : Function.Injective e)
     (f : I → ℂ) (i : I) : push e f (e i).1 (e i).2=f i := by
   simp [push,Prod.mk.eta,he.eq_iff]
 
+omit [Fintype G] in
 /-- The actual old points supported on at most four slices and the
 single distinguished long coordinate eliminate both coupled covectors. -/
 theorem grouped_star_zero (e : I → G × Fin 4) (he : Function.Injective e)
