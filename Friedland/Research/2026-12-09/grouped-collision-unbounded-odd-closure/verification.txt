@@ -1,0 +1,43 @@
+Executed 2026-12-09, exact modular arithmetic, no large matrices retained.
+Commands in this directory:
+python arithmetic.py
+python verify_threshold.py
+OPENBLAS_NUM_THREADS=1 python -u check.py 15,15 17,18 19,21 23,24
+OPENBLAS_NUM_THREADS=1 python -u check.py --full 15,15
+
+Arithmetic threshold output (exact):
+PASS all near-square widths 51 51 101
+PASS all near-square widths 53 53 105
+PASS all near-square widths 55 55 109
+formats 159 block profiles 4138 max_group 5 example (5, (53, 55, 15, 106, 28))
+
+Exploratory arithmetic scan summary: a45,m45; a47,m49; a49,m49 each failed this sufficient greedy criterion in near-square range. 51/53/55/57 no failures. Cap4 large-width controls pass, cap5 arbitrary large-width controls pass. Analytic large-a/large-m arguments in PROOF.md, not inferred from these scans.
+
+Grouped actual factors:
+a,m,r,slack,rank results 1009/1013, SHA256 of identical integer X,Y,Z
+15,15,79,22,7/7 and 7/7,c00efe97a58a89c2af884a5fa177387b6414b382c5efecdc2eafe7981376652a
+17,18,108,0,8/8 and 8/8,25035fc1ee3ae2a998f45b7d3e63a76fa3f85609958f6407528661239fdb78d9
+19,21,143,58,9/9 and 9/9,844e7d81157ce92f0412cce14b12f8ecd7d8664b1f017052c8617d0c70f0033d
+23,24,192,0,11/11 and 10/11,fbb05e59731b7e3569dcdd43430acdae93cf18111c2afad115884e4699e8faae
+LOCAL_SHORTFALL 23 24 1013 8 1151 1152
+Total 69/70 local blocks and 7/8 complete format-prime checks; 4/4 formats with at least one complete check.
+Direct original Jacobian:
+LITERAL_GLOBAL 15 15 1009 (3555, 3375) 3375 sha c00efe97a58a89c2af884a5fa177387b6414b382c5efecdc2eafe7981376652a
+LITERAL_GLOBAL 15 15 1013 (3555, 3375) 3375 sha c00efe97a58a89c2af884a5fa177387b6414b382c5efecdc2eafe7981376652a
+
+Replayed exact prior uniform-satellite-overmark/certify.py:
+git blob 2da4a9dbb647daa587ffff2d8624bb25261f9e9e, SHA256 7b1090ac343f1ea0449b6f14482cb471986a632e280e5ecfadc9abc24f879f72
+SUCCESS 124 of 124 retries 6
+Replay log hash matches archived audit.
+
+Local original SHA256:
+e745af8d21491239247b31f5de873dc380715eb96279a43d32129f072ffa7e72 arithmetic.py
+8ef3ff915a69e1174d90625700edceeaa36c64a54a2591670041ec7098f9159a check.py
+8c23ae48b139ccd9bca1edae93fc2e98eade5c9c56ae720f6427b9f1ef85d395 verify_threshold.py
+c9c42daadb2c814bdffb474f053c915efd5d4b4374fc7af493065cfa76b96c8c CollisionTransfer.lean
+de409a460da925d468dcd2e0d9ab1852ac5148f699982f5c56f4d49a0b8f3854 check.log
+e361b2657ab4ca49055b2b9c5f4f3769fa105ea719c7fe8a93e167c7a607ad6a direct.log
+b67ed1129696a2392324a36968aa9d7db12efa5660149f88edf034caac9792d9 threshold.log
+06546b9e0b987a15b7912cb37706af7a4e0c1e2718df5d10aba4a933d28f9067 arithmetic.log
+07936d57f4912e761c8d322c90aa7099e3b4c4e5f90d958a7ed4022ea4b2c0bf triple_replay.log
+No local lean or lake. Only elementary uncompiled Lean draft, no active imports or official submission.
