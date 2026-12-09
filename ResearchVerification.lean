@@ -294,3 +294,4 @@ import ResearchVerification.Friedland.TensorBorderGlue
 import ResearchVerification.Friedland.FiveSliceBorderGadget
 import ResearchVerification.Friedland.EvenBorderConormal
 import ResearchVerification.Friedland.TensorBorderDuality
+import ResearchVerification.Friedland.EvenBorderWitness
