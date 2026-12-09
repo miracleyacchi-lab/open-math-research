@@ -286,3 +286,4 @@ import ResearchVerification.Erdos1052.OddTruncationArithmetic
 import ResearchVerification.Friedland.DenseThreeArmBoundaryArithmetic
 import ResearchVerification.Friedland.GroupedCollisionGlue
 import ResearchVerification.Friedland.ThreeSliceAllWidths
+import ResearchVerification.Friedland.SquareWidthAnchors
