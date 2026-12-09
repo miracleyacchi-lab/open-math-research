@@ -1,0 +1,30 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "exact_equivalence_analytic_specialization_theorems_finite_certificates",
+  "mathematical_status": "general exact Loewner equivalence; H2 conic defect and normal-jet sufficient criterion; all 702 bounded H2 formats; H3 cubic specialization obstruction, not full targets",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/targets.json",
+      "definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+      "relation": "exact target registry"
+    }
+  ],
+  "verification": {
+    "h2_formats": 702,
+    "h2_prime_checks": 1404,
+    "h2_perfect_formats": 32,
+    "primes": [
+      1009,
+      1013
+    ],
+    "general_reduction_original_identity_checks": 22,
+    "cubic_controls_completed": 11,
+    "cubic_controls_timed_out": 1
+  }
+}

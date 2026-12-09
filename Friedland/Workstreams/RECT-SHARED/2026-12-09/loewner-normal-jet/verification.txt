@@ -1,0 +1,137 @@
+# Executed verification summary
+Reproduce from this directory (Python NumPy 2.3.5, Numba 0.65.1).
+OPENBLAS_NUM_THREADS=1 python -u scan.py 5 22
+OPENBLAS_NUM_THREADS=1 python -u scan.py 23 32
+OPENBLAS_NUM_THREADS=1 python -u scan.py 33 39
+OPENBLAS_NUM_THREADS=1 python -u scan.py 40 40
+OPENBLAS_NUM_THREADS=1 python -u dense.py
+OPENBLAS_NUM_THREADS=1 python -u general.py
+OPENBLAS_NUM_THREADS=1 python -u cubic.py
+Exploratory Fourier failures: python -u explore.py; python -u search.py.
+Original executed code Git blobs:
+explore.py de35fe3752edb0a657da8067b363a3831c1c01c6
+dense.py b2385a0db8405b076d1442ece9ee51af2b364592
+scan.py 16bdc9ed14c70e90a52113cd54626c8dbe8bc920
+general.py 06593c4a121862f8a8be86f174444b980e7f2213
+search.py 27d2108329727bfea2d592ca4d1186582949741d
+cubic.py is the recorded inline command extracted as a script; the original inline run timed out during final GF1013 test. Do not claim the final check completed.
+H2 scan: b, formats, both primes pass, either prime pass, perfect-budget formats. Actual completed per-b lines:
+b 5 counts total/both/either/perfect-pass [2, 2, 2, 0]
+b 6 counts total/both/either/perfect-pass [3, 3, 3, 1]
+b 7 counts total/both/either/perfect-pass [4, 4, 4, 0]
+b 8 counts total/both/either/perfect-pass [5, 5, 5, 1]
+b 9 counts total/both/either/perfect-pass [6, 6, 6, 0]
+b 10 counts total/both/either/perfect-pass [7, 7, 7, 1]
+b 11 counts total/both/either/perfect-pass [8, 8, 8, 0]
+b 12 counts total/both/either/perfect-pass [9, 9, 9, 1]
+b 13 counts total/both/either/perfect-pass [10, 10, 10, 0]
+b 14 counts total/both/either/perfect-pass [11, 11, 11, 2]
+b 15 counts total/both/either/perfect-pass [12, 12, 12, 2]
+b 16 counts total/both/either/perfect-pass [13, 13, 13, 1]
+b 17 counts total/both/either/perfect-pass [14, 14, 14, 0]
+b 18 counts total/both/either/perfect-pass [15, 15, 15, 1]
+b 19 counts total/both/either/perfect-pass [16, 16, 16, 0]
+b 20 counts total/both/either/perfect-pass [17, 17, 17, 2]
+b 21 counts total/both/either/perfect-pass [18, 18, 18, 0]
+b 22 counts total/both/either/perfect-pass [19, 19, 19, 1]
+TOTAL 5 22 [189, 189, 189, 13] fails []
+b 23 counts total/both/either/perfect-pass [20, 20, 20, 0]
+b 24 counts total/both/either/perfect-pass [21, 21, 21, 2]
+b 25 counts total/both/either/perfect-pass [22, 22, 22, 1]
+b 26 counts total/both/either/perfect-pass [23, 23, 23, 1]
+b 27 counts total/both/either/perfect-pass [24, 24, 24, 1]
+b 28 counts total/both/either/perfect-pass [25, 25, 25, 1]
+b 29 counts total/both/either/perfect-pass [26, 26, 26, 0]
+b 30 counts total/both/either/perfect-pass [27, 27, 27, 1]
+b 31 counts total/both/either/perfect-pass [28, 28, 28, 0]
+b 32 counts total/both/either/perfect-pass [29, 29, 29, 3]
+TOTAL 23 32 [245, 245, 245, 10] fails []
+b 33 counts total/both/either/perfect-pass [30, 30, 30, 0]
+b 34 counts total/both/either/perfect-pass [31, 31, 31, 2]
+b 35 counts total/both/either/perfect-pass [32, 32, 32, 2]
+b 36 counts total/both/either/perfect-pass [33, 33, 33, 1]
+b 37 counts total/both/either/perfect-pass [34, 34, 34, 0]
+b 38 counts total/both/either/perfect-pass [35, 35, 35, 1]
+b 39 counts total/both/either/perfect-pass [36, 36, 36, 2]
+Timeout during b40; b40 completed separately on identical fixed seeds:
+b 40 counts total/both/either/perfect-pass [37, 37, 37, 1]
+TOTAL 40 40 [37, 37, 37, 1] fails []
+Combined 702/702 formats at each prime, 32 perfect.
+Selected dense tests (b,c,r,p,shape,diag,rank):
+dense 5 6 8 1009 shape (14, 8) diag 8 rank 8
+direct 5 6 1009 conic 90 deform 90 target 90
+dense 6 7 9 1009 shape (15, 15) diag 9 rank 15
+direct 6 7 1009 conic 120 deform 126 target 126
+dense 6 8 10 1009 shape (18, 12) diag 10 rank 12
+direct 6 8 1009 conic 142 deform 144 target 144
+dense 8 9 12 1009 shape (24, 24) diag 12 rank 24
+direct 8 9 1009 conic 204 deform 216 target 216
+dense 10 14 17 1009 shape (38, 33) diag 17 rank 33
+direct 10 14 1009 conic 404 deform 420 target 420
+dense 14 18 23 1009 shape (68, 65) diag 23 rank 65
+direct 14 18 1009 conic 714 deform 756 target 756
+dense 14 20 24 1009 shape (64, 64) diag 24 rank 64
+direct 14 20 1009 conic 800 deform 840 target 840
+dense 15 20 25 1009 shape (75, 75) diag 25 rank 75
+direct 15 20 1009 conic 850 deform 900 target 900
+dense 15 24 27 1009 shape (63, 63) diag 27 rank 63
+direct 15 24 1009 conic 1044 deform 1080 target 1080
+dense 20 24 32 1009 shape (128, 128) diag 32 rank 128
+dense 21 24 33 1009 shape (141, 135) diag 33 rank 135
+dense 24 35 42 1009 shape (168, 168) diag 42 rank 168
+dense 25 39 45 1009 shape (165, 165) diag 45 rank 165
+dense 27 35 45 1009 shape (225, 225) diag 45 rank 225
+dense 32 39 52 1009 shape (312, 312) diag 52 rank 312
+dense 32 55 60 1009 shape (200, 200) diag 60 rank 200
+dense 35 48 60 1009 shape (360, 360) diag 60 rank 360
+dense 35 54 63 1009 shape (315, 315) diag 63 rank 315
+dense 39 50 65 1009 shape (455, 455) diag 65 rank 455
+dense 49 55 77 1009 shape (693, 693) diag 77 rank 693
+General reduction direct-original comparisons:
+3 8 9 12 1009 curve (84, 60) corank 12
+3 8 9 12 1013 curve (84, 60) corank 12
+3 14 20 24 1009 dense (336, 256) corank 0
+3 14 20 24 1013 dense (336, 256) corank 0
+4 4 5 8 1009 dense (56, 24) corank 0
+4 4 5 8 1013 dense (56, 24) corank 0
+4 8 14 19 1009 curve (304, 186) corank 7
+4 8 14 19 1013 curve (304, 186) corank 7
+4 8 14 19 1009 dense (304, 186) corank 0
+4 8 14 19 1013 dense (304, 186) corank 0
+4 10 14 22 1009 dense (440, 236) corank 0
+4 10 14 22 1013 dense (440, 236) corank 0
+5 5 6 11 1009 dense (121, 57) corank 0
+5 5 6 11 1013 dense (121, 57) corank 0
+5 6 10 16 1009 dense (256, 132) corank 0
+5 6 10 16 1013 dense (256, 132) corank 0
+6 6 7 15 1009 dense (255, 108) corank 0
+6 6 7 15 1013 dense (255, 108) corank 0
+7 8 10 25 1009 dense (800, 275) corank 0
+7 8 10 25 1013 dense (800, 275) corank 0
+8 8 9 26 1009 dense (910, 276) corank 0
+8 8 9 26 1013 dense (910, 276) corank 0
+identity checks 22 full 18
+Cubic obstruction completed prefix:
+lower bound 8 11 17 1
+4 8 11 17 1009 curve (255, 142) corank 1
+4 8 11 17 1013 curve (255, 142) corank 1
+lower bound 10 13 21 3
+4 10 13 21 1009 curve (399, 218) corank 3
+4 10 13 21 1013 curve (399, 218) corank 3
+lower bound 12 16 26 8
+4 12 16 26 1009 curve (624, 332) corank 8
+4 12 16 26 1013 curve (624, 332) corank 8
+lower bound 14 17 29 7
+4 14 17 29 1009 curve (783, 418) corank 7
+4 14 17 29 1013 curve (783, 418) corank 7
+lower bound 16 20 34 16
+4 16 20 34 1009 curve (1088, 572) corank 16
+4 16 20 34 1013 curve (1088, 572) corank 16
+lower bound 20 25 43 33
+4 20 25 43 1009 curve (1763, 914) corank 33
+Timeout before final prime result; 11 completed controls, not 12.
+Exploratory search failures after 100 attempts, not mathematical nonexistence:
+fail 20 24 32 124 128
+fail 39 50 65 442 455
+fail 49 55 77 641 693
+Dense factors subsequently pass all three examples at 1009; 20,24 also at both scan primes. No Lean/lake, official checker or submission. No full conjecture proof.
