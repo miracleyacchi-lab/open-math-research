@@ -1,0 +1,7 @@
+# Verification
+
+Observed 2026-12-10 JST. Pinned data and result in audit.json. Reproduce on the pinned checkout: node <this-directory>/audit.mjs <checkout-root>. The identical audit function was executed against fetched source texts in this run. All 62 literal data instances passed; 35,154 integer kernel entries, 7,026 pivot and 7,026 stage checks, 5,656 jet support coordinate checks, 23,157 cross right-inverse entries, 568 cross support coordinate checks. No new seed or active proof source.
+
+CI 48348522473 attempt 2 at 9a0d50c7d03b68ab3e4c1eee29b264aaf21c2e77 failed in build/recheck/audit step, preflight passed; job 148480515798 log returned 404 BlobNotFound. Earlier failed job 148435834832 also 404. Compare with starting main shows no active Lean/workflow changes. Do not infer a particular Lean error from this. No rerun of identical failed revision or weakening of the strict checker. Local lean/lake/elan/gh absent and git DNS unavailable. No new kernel compilation or axiom audit; only external exact arithmetic. Prior strict success 48307914105 is not a current root success.
+
+PR169348 closed/merged; PR227367 open/unmerged, 98 files, head ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f. H2 not submitted. Official checker not rerun. No PR or fork modification. Storage policy: compact sources only, API changed-blob budget equivalent; complete local guards unavailable. New route package only, not modifying shared ledger or concurrently edited modules.
