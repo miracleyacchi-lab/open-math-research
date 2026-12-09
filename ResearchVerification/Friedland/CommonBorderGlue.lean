@@ -75,6 +75,7 @@ variable {K : Type*} [Field K]
 /-- Correct the border first and the interior afterwards. The interior
 columns must have zero restriction to the border, but the other columns
 need not vanish on the interior. -/
+omit [Fintype I] [Fintype J] in
 theorem surjective_of_base_and_border
     (M : Matrix (I ⊕ J) (U ⊕ V) K)
     (hzero : ∀ j u, M (.inr j) (.inl u) = 0)
