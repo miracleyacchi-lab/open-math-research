@@ -1,0 +1,18 @@
+profiles 4985 blocks 589120
+local 5 7 [0, 0, 1] 22 expected 70 actual [70, 70]
+local 5 7 [0, 0, 1] 25 expected 70 actual [70, 70]
+local 6 8 [0, 0, 1, 2] 22 expected 96 actual [96, 96]
+local 6 8 [0, 0, 1, 2] 25 expected 96 actual [96, 96]
+local 8 9 [0, 0, 0, 1, 2, 3] 27 expected 144 actual [144, 144]
+local 8 9 [0, 0, 0, 1, 2, 3] 30 expected 144 actual [144, 144]
+local 9 12 [0, 0, 1, 1, 2, 3, 4] 26 expected 195 actual [195, 195]
+local 9 12 [0, 0, 1, 1, 2, 3, 4] 29 expected 201 actual [201, 201]
+local 10 14 [0, 0, 0, 1, 1, 2, 3, 4] 42 expected 268 actual [268, 268]
+local 10 14 [0, 0, 0, 1, 1, 2, 3, 4] 45 expected 274 actual [274, 274]
+local 12 16 [0, 0, 0, 0, 1, 2, 3, 4, 5] 73 expected 384 actual [384, 384]
+local 12 16 [0, 0, 0, 0, 1, 2, 3, 4, 5] 76 expected 384 actual [384, 384]
+local 8 13 [0, 1, 2, 3, 4, 5] 23 expected 172 actual [172, 172]
+local 8 13 [0, 1, 2, 3, 4, 5] 26 expected 178 actual [178, 178]
+local 12 18 [0, 0, 1, 1, 2, 3, 4, 5, 6, 7] 38 expected 372 actual [372, 372]
+local 12 18 [0, 0, 1, 1, 2, 3, 4, 5, 6, 7] 41 expected 378 actual [378, 378]
+local controls both primes 16 / 16
