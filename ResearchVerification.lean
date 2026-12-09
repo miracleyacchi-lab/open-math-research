@@ -339,3 +339,4 @@ import ResearchVerification.Friedland.SatelliteIntegerJet
 import ResearchVerification.Friedland.SatellitePivotDependencies
 import ResearchVerification.Friedland.CompactModularElimination
 import ResearchVerification.Friedland.SatelliteJetTemplates
+import ResearchVerification.Friedland.SatelliteJetDataPilot
