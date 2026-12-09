@@ -1,0 +1,45 @@
+{
+  "status": "paper_proof_and_finite_arithmetic_regressions_only",
+  "primary": {
+    "runs": 2,
+    "identical": true,
+    "counts": {
+      "normalization": 303,
+      "ordinary_core": 303,
+      "tail_ratio": 2019,
+      "prefix_separation": 2883,
+      "divisor_class_count": 2569,
+      "near_signature": 2250,
+      "prefix_forcing_nonempty": 0,
+      "markov_count": 5166
+    },
+    "small_cutoff_profiles": 9,
+    "full_audit_sha256": "46d012e5ab8693371ac9c53b7b870d292530a8aa4e1b638e9124596a75025fc1",
+    "audit_output_sha256": "afbf828f20cd52d439e0a0e8dd30b73bb1eb763ea79fc5e799d1e82a3adcae90"
+  },
+  "replay": {
+    "runs": 2,
+    "identical": true,
+    "counts": [
+      183,
+      531,
+      1893,
+      244
+    ],
+    "expected_git_blob": "c1bf2ecbf981aa8e534f7fccf1828b3148cc947f",
+    "sha256": "099cd28495467c03ea155af3804246daa3fde6079b9f69e0b8aaaa1f02c515fa"
+  },
+  "lean": {
+    "candidate_only": true,
+    "local_lean_lake_unavailable": true,
+    "expected_git_blob": "b3d9a2df84b11c31b76f4ed71f9ac07aafb92c1b",
+    "active_import": false
+  },
+  "limitations": [
+    "primary near-signature implication tests had zero hits; finite controls are not a proof of prefix forcing",
+    "B(C) at large parameters not computed",
+    "remote proof condensed; full primary proof and audit local",
+    "no official submission or checker",
+    "H2 remains open"
+  ]
+}
