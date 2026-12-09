@@ -288,3 +288,4 @@ import ResearchVerification.Friedland.GroupedCollisionGlue
 import ResearchVerification.Friedland.ThreeSliceAllWidths
 import ResearchVerification.Friedland.SquareWidthAnchors
 import ResearchVerification.Friedland.CommonBorderGlue
+import ResearchVerification.Friedland.BorderNormalForm
