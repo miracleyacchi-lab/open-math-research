@@ -112,7 +112,7 @@ theorem low_above (s : ℕ) (hs : 3 ≤ s) (t c pstar qstar : ℂ)
     (low s t c pstar qstar p).coeff k=0 := by
   simp only [low,coeff_add,coeff_C_mul,finsetSum_coeff]
   have hk0 : k≠0 := by omega
-  have hk1 : k≠1 := by omega
+  have hk1 : 1≠k := by omega
   simp only [coeff_X,coeff_C,hk0,hk1,if_false,add_zero,mul_zero,zero_add,
     shifted_above t 3 k (by omega : 3<k)]
   apply Finset.sum_eq_zero
@@ -162,7 +162,7 @@ theorem coupled_relation (s : ℕ) (hs : 3 ≤ s) (t c pstar qstar : ℂ)
     q=0 ∧ pstar=t^3*qstar := by
   have hq : q=0 := by
     apply triangular_zero (fun b : Fin (s-1) => s+1+b.val)
-      (fun i j h => Fin.ext (by omega)) q (fun b => shifted t (s+1+b.val))
+      (fun i j h => Fin.ext (by dsimp at h; omega)) q (fun b => shifted t (s+1+b.val))
       (low s t c pstar qstar p)
     · intro b
       exact shifted_top t _ (by omega)
@@ -195,15 +195,14 @@ theorem reserved_zero (s : ℕ) (hs : 3 ≤ s) (t c : ℂ)
     simpa [equation,low,hq] using h
   have hp : p=0 := by
     apply triangular_zero (fun b : Fin (s-1) => b.val+2)
-      (fun i j h => Fin.ext (by omega)) p (fun b => dd t (b.val+3))
+      (fun i j h => Fin.ext (by dsimp at h; omega)) p (fun b => dd t (b.val+3))
       (C c*(X+C t))
     · intro b
       simp [dd_coeff]
     · intro b k hk
       simp [dd_coeff,show ¬k<b.val+3 by omega]
     · intro b
-      simp [coeff_C_mul,coeff_add,coeff_X,coeff_C,
-        show b.val+2≠1 by omega,show b.val+2≠0 by omega]
+      simp [coeff_C_mul,coeff_add,coeff_X]
     · exact hlow
   have H := congrArg (fun P : Polynomial ℂ => P.coeff 1) hlow
   exact ⟨hp,hq,by simpa [hp,coeff_C_mul,coeff_add] using H⟩
