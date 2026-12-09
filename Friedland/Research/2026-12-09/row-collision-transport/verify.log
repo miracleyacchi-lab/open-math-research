@@ -1,0 +1,9 @@
+echelon independent scalar cross-check PASS; arithmetic controls j=2..99 PASS
+direct original 5x6x6 r=12, p=1009, eps0/1/2 ranks=[168, 180, 180], full=180
+direct original 6x5x8 r=15, p=1009, eps0/1/2 ranks=[225, 240, 240], full=240
+direct original 5x6x6 r=12, p=1013, eps0/1/2 ranks=[168, 180, 180], full=180
+direct original 6x5x8 r=15, p=1013, eps0/1/2 ranks=[225, 240, 240], full=240
+j=2, p=1009: format=11x36x36, r=176, local_rows=36, split_pairs=16, checked_dets=16, failures=[], all_full=True
+j=2, p=1013: format=11x36x36, r=176, local_rows=36, split_pairs=16, checked_dets=16, failures=[], all_full=True
+j=3, p=1009: format=15x78x78, r=540, local_rows=78, split_pairs=36, checked_dets=36, failures=[], all_full=True
+j=3, p=1013: format=15x78x78, r=540, local_rows=78, split_pairs=36, checked_dets=36, failures=[], all_full=True
