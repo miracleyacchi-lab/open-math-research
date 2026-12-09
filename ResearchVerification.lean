@@ -342,3 +342,4 @@ import ResearchVerification.Friedland.SatelliteJetTemplates
 import ResearchVerification.Friedland.SatelliteJetDataPilot
 import ResearchVerification.Friedland.SatellitePrefixRank
 import ResearchVerification.Friedland.SatelliteTriangularTiles
+import ResearchVerification.Friedland.SatelliteJetPrefixApplication

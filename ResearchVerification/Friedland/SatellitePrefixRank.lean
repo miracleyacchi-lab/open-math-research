@@ -124,6 +124,34 @@ theorem jet_rank_polynomial {I U V P : Type}
   have hr := rank_of_injective (A*B) hAB
   exact hr.symm.le.trans (Matrix.rank_mul_le_left A B)
 
+/-- The selected jet rank condition is a genuine nonempty
+polynomial open condition, so different external prefixes can use
+one common perturbation parameter. -/
+theorem selected_jet_polynomial {I U V S : Type}
+    [Fintype I] [Fintype U] [Fintype V] [Fintype S]
+    (A B D : Matrix I U ℂ) (W : Matrix U V ℂ)
+    (hW : A*W=0) (sel : S → U ⊕ V)
+    (hi : Function.Injective
+      (((SatelliteJetLift.augmented A B D W).submatrix id sel).map
+        (eval (fun _ => (0:ℂ)))).mulVec) :
+    ∃ Q : SatelliteJetLift.Poly,Q ≠ 0 ∧ ∀ e : ℂ,
+      eval (fun _ => e) Q ≠ 0 →
+      e ≠ 0 ∧ Fintype.card S ≤
+        ((SatelliteJetLift.quadratic A B D).map (eval (fun _ => e))).rank := by
+  let M := SatelliteJetLift.quadratic A B D
+  let L := (SatelliteJetLift.coefficients W).submatrix id sel
+  let N := (SatelliteJetLift.augmented A B D W).submatrix id sel
+  have heq : M*L=(X () : SatelliteJetLift.Poly) • N := by
+    apply Matrix.ext
+    intro i j
+    exact congrFun₂ (SatelliteJetLift.dependency_identity A B D W hW) i (sel j)
+  obtain ⟨Q,hQ,hgood⟩ := jet_rank_polynomial M L N
+    (X () : SatelliteJetLift.Poly) (X_ne_zero ()) heq (fun _ => 0) hi
+  refine ⟨Q*(X () : SatelliteJetLift.Poly),mul_ne_zero hQ (X_ne_zero ()),?_⟩
+  intro e he
+  rw [map_mul,eval_X] at he
+  exact ⟨(mul_ne_zero_iff.mp he).2,hgood (fun _ => e) (mul_ne_zero_iff.mp he).1⟩
+
 /-- In the quadratic case the denominator is the actual perturbation
 parameter. The selected augmented columns can be any subset, so the
 rank lower bound does not require saturation. -/

@@ -12,7 +12,7 @@ open scoped BigOperators
 variable {B : Type} [Fintype B] [LinearOrder B]
     {I U : B → Type} [∀ b,Fintype (I b)] [∀ b,Fintype (U b)]
 
-def local (M : Matrix (Σ b,I b) (Σ b,U b) ℂ) (b : B) :
+def diagonalTile (M : Matrix (Σ b,I b) (Σ b,U b) ℂ) (b : B) :
     Matrix (I b) (U b) ℂ :=
   M.submatrix (fun i => ⟨b,i⟩) (fun j => ⟨b,j⟩)
 
@@ -22,7 +22,7 @@ matrix has the stated triangular zero entries. -/
 theorem columns_independent (M : Matrix (Σ b,I b) (Σ b,U b) ℂ)
     (hz : ∀ (b d : B),b < d → ∀ (i : I b) (j : U d),
       M ⟨b,i⟩ ⟨d,j⟩=0)
-    (hi : ∀ b,LinearIndependent ℂ (local M b).col) :
+    (hi : ∀ b,LinearIndependent ℂ (diagonalTile M b).col) :
     LinearIndependent ℂ M.col := by
   classical
   rw [Fintype.linearIndependent_iff]
@@ -51,9 +51,9 @@ theorem columns_independent (M : Matrix (Σ b,I b) (Σ b,U b) ℂ)
       · rw [hz b d h i j,mul_zero]
     · intro h
       exact (h (Finset.mem_univ b)).elim
-  have hlocal : (∑ j : U b,f ⟨b,j⟩ • (local M b).col j)=0 := by
+  have hlocal : (∑ j : U b,f ⟨b,j⟩ • (diagonalTile M b).col j)=0 := by
     funext i
-    simpa [local,Matrix.col] using hrow i
+    simpa [diagonalTile,Matrix.col] using hrow i
   have hzero := Fintype.linearIndependent_iff.mp (hi b)
     (fun j : U b => f ⟨b,j⟩) hlocal
   obtain ⟨j,hj⟩ := (Finset.mem_filter.mp hb).2
@@ -65,7 +65,7 @@ tiles have been specialized on their common factor space. -/
 theorem rank_eq (M : Matrix (Σ b,I b) (Σ b,U b) ℂ)
     (hz : ∀ (b d : B),b < d → ∀ (i : I b) (j : U d),
       M ⟨b,i⟩ ⟨d,j⟩=0)
-    (hi : ∀ b,LinearIndependent ℂ (local M b).col) :
+    (hi : ∀ b,LinearIndependent ℂ (diagonalTile M b).col) :
     M.rank=∑ b,Fintype.card (U b) := by
   rw [SatellitePrefixRank.rank_of_injective M
     (Matrix.mulVec_injective_iff.mpr (columns_independent M hz hi)),
