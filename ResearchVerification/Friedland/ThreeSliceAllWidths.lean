@@ -105,8 +105,9 @@ private theorem cross_zero (F : Fin 3 → Fin 2 → Fin 2 → ℂ)
   obtain ⟨ha,hb,hc',hd,he,hf⟩ :=
     six_zero A B (G 0 1 0) (G 0 1 1) (G 1 0 0) (G 1 0 1)
       (G 2 0 0) (G 2 0 1) ht hB hAB hD
-      (by linear_combination h00) (by linear_combination h01)
-      (by linear_combination h10) (by linear_combination h11)
+      (mul_eq_zero.mpr h00) (by linear_combination h01)
+      (by linear_combination h10) (by simpa only [sub_eq_add_neg] using
+        (mul_eq_zero.mpr h11 : B * (G 0 1 1 + -G 2 0 1) = 0))
       (by linear_combination h20) (by linear_combination h21)
   have hG : ∀ i b c, G i b c = 0 := by
     intro i b c
@@ -235,10 +236,9 @@ private lemma product_conormal_zero (g : ℕ)
     have hx : X (j,l) = fun i => shear (j.val : ℂ) i l := funext (X_shear (j,l))
     have hz' : Z (j,l) = pad j (Y l) := funext (Z_pad (j,l))
     rw [hx,hz',eval_blocks] at H
-    simp only [unit, mul_ite, ite_mul, mul_one, mul_zero, zero_mul,
-      Finset.sum_ite_irrel, Finset.sum_ite_eq', Finset.mem_univ, if_true] at H
-    rw [Finset.sum_comm] at H
-    simpa only [slice, Finset.sum_mul, f] using H
+    fin_cases d <;>
+      (simp [unit, slice, f, Fin.sum_univ_two, Fin.sum_univ_three] at H ⊢
+       linear_combination H)
   have ht : 1+3*(h.val : ℂ) ≠ 0 := by
     exact_mod_cast (show (1+3*h.val : ℕ) ≠ 0 by omega)
   by_cases he : h=j
@@ -247,7 +247,7 @@ private lemma product_conormal_zero (g : ℕ)
       have hy' : Z (h,k) = pad h (Y k) := funext (Z_pad (h,k))
       rw [hy',eval_blocks] at H
       simp only [unit, mul_ite, ite_mul, mul_one, mul_zero, zero_mul,
-        Finset.sum_ite_irrel, Finset.sum_ite_eq', Finset.mem_univ, if_true] at H
+        Finset.sum_ite_irrel] at H
       simpa [f, he] using H
     exact diagonal_zero f (h.val : ℂ) ht rad row i b c
   · have hB : (j.val : ℂ)-(h.val : ℂ) ≠ 0 := by
@@ -301,7 +301,9 @@ theorem bounded_even (g : ℕ) (hg : 0<g) :
     split <;> omega
   have hy (t : Fin g × Fin 3) (j : Fin g × Fin 2) : Ynat t j < D := by
     unfold Ynat
-    split <;> try split <;> omega
+    split
+    · split <;> omega
+    · exact lt_of_le_of_lt (Nat.zero_le g) hD
   refine ⟨fun t i => ⟨Xnat (f t) i, hx (f t) i⟩,
     fun t j => ⟨Ynat (f t) (e j), hy (f t) (e j)⟩,
     fun t k => ⟨Ynat (f t) (e k), hy (f t) (e k)⟩, ?_⟩
