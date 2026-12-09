@@ -320,3 +320,4 @@ import ResearchVerification.Friedland.PairRankOneExclusion
 import ResearchVerification.Friedland.PairSupportCardinality
 import ResearchVerification.Friedland.PairOwnActual
 import ResearchVerification.Friedland.PairIncidenceArithmetic
+import ResearchVerification.Friedland.ScalarRadialIncidence
