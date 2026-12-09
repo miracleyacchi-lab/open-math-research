@@ -117,7 +117,7 @@ theorem odd_conormal (s : ℕ) (hs : 3 ≤ s)
     simpa [head] using hq r 1
   have hp1 (r : R) : (∑ i, t i*X r i*(∑ d, pf i d*Z r d))=0 := by
     have H := hp r 0
-    simp only [head,if_true,mul_neg,Finset.sum_neg_distrib] at H
+    simp only [head,if_true] at H
     have he : (∑ i, X r i*(t i*(∑ d, pf i d*Z r d)))=0 := by
       simpa using H
     rw [← he]
@@ -126,7 +126,7 @@ theorem odd_conormal (s : ℕ) (hs : 3 ≤ s)
     ring
   have hq1 (r : R) : (∑ i, t i^2*X r i*(∑ d, qf i d*Y r d))=0 := by
     have H := hq r 0
-    simp only [head,if_true,mul_neg,Finset.sum_neg_distrib] at H
+    simp only [head,if_true] at H
     have he : (∑ i, X r i*(t i^2*(∑ d, qf i d*Y r d)))=0 := by
       simpa using H
     rw [← he]

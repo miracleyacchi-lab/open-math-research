@@ -66,7 +66,7 @@ theorem radial_identity (s : ℕ) (t x c : ℂ) (p q : Old s D → ℂ)
   rw [evaluate_normal F t (t^2) (yt t) (zt t) p q c hform,
     zdiff s t x p,ydiff s t x q]
   simp only [equation,low,shifted,Polynomial.eval_add,Polynomial.eval_mul,
-    Polynomial.eval_C,Polynomial.eval_X,Polynomial.eval_finset_sum]
+    Polynomial.eval_C,Polynomial.eval_X,Polynomial.eval_finsetSum]
   have H : (∑ b : Fin (s-1), q (.inl b)*((x+t)*(dd t (s+1+b.val)).eval x)) =
       (x+t)*(∑ b : Fin (s-1), q (.inl b)*(dd t (s+1+b.val)).eval x) := by
     rw [Finset.mul_sum]

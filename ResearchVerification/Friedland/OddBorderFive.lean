@@ -33,20 +33,20 @@ theorem entry_eq (j h : Fin 4) (k : Fin 3) (i : Fin 5) :
   have hk := k.isLt
   have hi := i.isLt
   have hr₁ : (finProdFinEquiv (j,h)).val/4=j.val := by
-    change (j.val*4+h.val)/4=j.val
+    change (h.val+4*j.val)/4=j.val
     omega
   have hr₂ : (finProdFinEquiv (j,h)).val%4=h.val := by
-    change (j.val*4+h.val)%4=h.val
+    change (h.val+4*j.val)%4=h.val
     omega
   have hc₁ : (finProdFinEquiv (k,i)).val/5=k.val := by
-    change (k.val*5+i.val)/5=k.val
+    change (i.val+5*k.val)/5=k.val
     omega
   have hc₂ : (finProdFinEquiv (k,i)).val%5=i.val := by
-    change (k.val*5+i.val)%5=i.val
+    change (i.val+5*k.val)%5=i.val
     omega
   simp only [Matrix.map_apply,gadget,hr₁,hr₂,hc₁,hc₂]
   fin_cases h <;> fin_cases k <;>
-    simp [rowEntry,X,Y,Z,T] 
+    simp [rowEntry,X,Y,Z,T]
 
 /-- The actual four old-point constraints for the five-slice gadget
 eliminate every remaining covector, with the same factors in all rows. -/
@@ -58,7 +58,7 @@ theorem five_mixed_zero (p q v w : Fin 5 → ℂ)
     (h3 : ∀ j : Fin 4, (∑ i, T i^2*X j i*(Y j 0*q i+Y j 1*w i))=0) :
     p=0 ∧ q=0 ∧ v=0 ∧ w=0 := by
   let f : Fin 3 → Fin 5 → ℂ := ![q,v,w]
-  let g : Fin 15 → ℂ := fun c => f (finProdFinEquiv.symm c).1 (finProdFinEquiv.symm c).2
+  let g : Fin 15 → ℂ := fun c => f ((finProdFinEquiv : Fin 3 × Fin 5 ≃ Fin 15).symm c).1 ((finProdFinEquiv : Fin 3 × Fin 5 ≃ Fin 15).symm c).2
   have hg : (gadget.map (Int.castRingHom ℂ)).mulVec g=0 := by
     funext r
     obtain ⟨⟨j,h⟩,rfl⟩ := (finProdFinEquiv : Fin 4 × Fin 4 ≃ Fin 16).surjective r
