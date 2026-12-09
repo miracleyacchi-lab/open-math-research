@@ -290,3 +290,4 @@ import ResearchVerification.Friedland.SquareWidthAnchors
 import ResearchVerification.Friedland.CommonBorderGlue
 import ResearchVerification.Friedland.BorderNormalForm
 import ResearchVerification.Friedland.ReservedBorder
+import ResearchVerification.Friedland.TensorBorderGlue
