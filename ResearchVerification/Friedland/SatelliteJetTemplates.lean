@@ -182,6 +182,21 @@ theorem checked (d : Data h t j e f p)
   ext q u
   exact hdep q u
 
+/-- Use any independently kernel-proved unit certificate for the
+same actual minor. The support, stages and exact integer dependency
+checks remain mandatory. -/
+theorem checked_of_unit (d : Data h t j e f p)
+    (sel : Fin (n h j e) → Aug h t j e f p)
+    (baseRank fillRank : ℕ) (hs : Respects d)
+    (hstage : StagesOK sel baseRank fillRank)
+    (hdep : ∀ q u,shortProd (A d) d q u=0)
+    (hu : IsUnit ((minor d sel).map (Int.castRingHom ℂ))) :
+    Verified d sel baseRank fillRank := by
+  refine ⟨hs,hstage,?_,hu⟩
+  rw [product_eq]
+  ext q u
+  exact hdep q u
+
 /-- Every selected prefix is independent over the complex numbers.
 The rank evidence is about the same selected columns of the full
 actual augmented matrix, not new independent choices of factors. -/

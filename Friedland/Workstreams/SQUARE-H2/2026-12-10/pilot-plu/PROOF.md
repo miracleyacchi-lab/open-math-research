@@ -1,0 +1,9 @@
+# Square H2 finite pilot: compact triangular product certificate
+
+Exact target: Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.
+
+The old strict diagnostic 48424273680 and separated finite-pilot job 148749167001 built SatelliteJetTemplates but were killed by a runner shutdown before the literal pilot finished. No proof failure in the pilot body was observed. This is an alternative certificate for exactly the original 75×75 selected integer minor (Tile3), not new factors or a claim that it already compiles.
+
+The original actual matrix and stored pivot swaps are reused. Gaussian elimination over GF(101) produces A[p,:]=L U with unit lower triangular L and upper triangular U with nonzero diagonal. Each row of the identity is separately checked by decide +kernel in the active pilot; a new generic theorem lifts full rank to the complex minor. All support, stage and integer dependency checks are retained unchanged. No native_decide or trusted external rank. Original trace retained for provenance. The uniquely needed pilot inputs are packed base-101 integer rows, not raw dense dumps or a set of repeated generated matrices. The compact generator reads the original literal factors, selected columns and trace; no raw dense artifacts saved.
+
+Executed same makeCertificate function in connector runtime against pinned pilot blob 9f9d6a5f67df498747342c713ee78df3c473b677. Checks: 5625 exact GF101 product entries; 225 exact integer dependency entries; 11250 packed digit round-trips; 75 nonzero pivots. Reproduce on any checkout with node generate.mjs ResearchVerification/Friedland/SatelliteJetDataPilot.lean. This is external finite arithmetic only; new Lean modules not yet compiled. If row verification is still slow, split into independently compiled blocks, retaining the exact identity and strict checks. Source parent 43ea2cc39e07abb131f83933c47d977f2a03a6e9. No official write.
