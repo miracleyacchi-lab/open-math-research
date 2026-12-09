@@ -1,0 +1,38 @@
+{
+  "workstream": "RECT-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2"
+  ],
+  "result_type": "pair_bound_removal_and_kernel_cokernel_transfer",
+  "mathematical_status": "balanced two-shift pair bound removed; sufficient equal-floor transfer theorem and unbounded two-parameter perfect family proved; full RECT-H2 open",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-10/dense-two-shift-rebase/PROOF.md",
+      "commit": "f49edf0d59ae048c896b0effea35760c5d65f5f1",
+      "blob": "0cbccf170b2441eb1aaa3a907ce0e86c0c65751d"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-09/loewner-normal-jet/PROOF.md",
+      "blob": "549b440369c2fdfac16db660aae5c5a980fe7db0"
+    }
+  ],
+  "verification": {
+    "pair_checks": 24,
+    "transfer_checks": 22,
+    "original_full_tangent_checks": 12,
+    "finite_eta_jet_checks": 12,
+    "primes": [
+      1013,
+      1019
+    ],
+    "family_integer_controls": 10000,
+    "finite_comparison_total": 44252,
+    "finite_comparison_prior": 35163,
+    "finite_comparison_after": 37082,
+    "finite_perfect_prior": 431,
+    "finite_perfect_after": 440
+  },
+  "scope_limit": "No positive H3 theorem this turn; finite comparison limited to stated prior gates; no full archive or Lean audit."
+}
