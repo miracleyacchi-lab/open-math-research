@@ -1,0 +1,46 @@
+# Fibonacci checkpoint jumps and four-row nested histories
+
+2026-12-10 JST. Paper proofs and finite regressions, not a kernel-checked solution. Original H2 and R2 children remain open. Exact predicates compared with merged PRs #169273 and #42923; fixed-count proof #42767 merged. Live complete tree, latest notes and lease not verified. Initial research head 144f73054623aa1a981d2c0bb472af947206bb38, ledger blob 4377d791c9b037663ce9aae94c564e7a77e6fbe9. Both e parities retained.
+
+Dependencies: ../all-length-fibonacci-20261209/PROOF.md; ../exceptional-defect-checkpoints-20261209/PROOF.md; ../hierarchical-checkpoint-bootstrap-20261210/PROOF.md; ../short-checkpoint-082-20261210/PROOF.md; ../pure-forest-gap-20261209/PROOF.md. These are inherited paper-level results, not newly formalized.
+
+## 1. Local jump
+
+For any prime beta, a valid downward-closed prefix has Q=beta^k+d, 0<d<beta^k, gcd(Q,beta)=1. A row inserts a distinct ordinary odd prime p=beta^h M-1, M|Q, Q'=Qp/M, k'=k+h, with h>=0 (>=1 for beta=2). All gaps positive and decreasing. For m new rows, endpoint good d_U<=D beta^(alpha k_U), rho=1-alpha, C=max(2,ceil(log_beta(4 max(1,m)))+1), d0=ceil(log_beta(2D)), the new bound is
+rho*k_U <= d0 + F_(m+2)*(k0+2C)-2C,
+where F0=0,F1=1.
+
+Sort new labels increasingly. Let R=rho*k_U-d0, j first index with k_j>=R. Before j, g_U<g_i/2 where g_i=d_i/beta^k_i; telescoping g_i-g_U<=2m/(p_i+1) implies M_i d_i<=4m beta^(k_i-h_i), h_i<=k_i+C-1. For u<v<=j, product congruence beta^min(k_u,h_min) divides M_uv d_v-(-1)^(v-u)d_u, M_uv=product of M_i. Nonzero case yields h_min<=max(log_beta d_u+C,sum log_beta M_i+log_beta d_v+C). Zero case: odd interval length impossible; odd beta has even M_u and Q_u, odd d_u, impossible. Binary M_uv>1: any prime divisor r divides d_u, not Q_u, hence introduced inside interval and r>=2^hmin-1. Binary M_uv=1: distinct Mersenne primes, even length; valuation in d_u(product p_i-1)=2^k_u(2^H-product p_i) forces k_u=h_min=h. h<=2 trivial. For h>=3 distinct odd prime exponents are spaced by >=2, x=2^-h,U=product(1-2^-h_i), x<=1-U<=4x/3, H>=2h+2; d_u=(1-U)/(x(U-2^-H)) lies strictly between 1 and 2, impossible. Thus interval inequality holds. Apply inherited all-length Fibonacci theorem to v_i=k_i+2C, x_i=log_beta d_i+C,m_i=log_beta M_i. It bounds k_j+2C by F_(j+2)(k0+2C), giving claim. No intermediate envelope or topology restriction. All prime sources, even odd-source zero own heights. Compare minimum with old 2^m estimate.
+
+## 2. Short blocks and leaf criterion
+
+Binary K=10^7(1+ceil(log2 D)), k>=K, b=alpha+10^-6. Endpoint log2 d_end < .447k for alpha=.082,m<=3; <.715k for .082,m<=4; <.649k for .075,m<=4. Every new label p>2^k/d by positivity of residual gap. Surviving pure Mersenne leaf ell=2^h-1 divides Q_end, h>k-log2 d and reduction mod ell gives d_end>=2^(h-1)-1, contradicting bounds.
+
+Nested block: each new row consumes immediately previous new prime, may consume additional old factors. P_i cumulative old product, P_i|Q, P_i|P_(i+1). Inherit nested lemma in hierarchical-checkpoint-bootstrap: with theta=log2 d+2log2 P1, d_end<Q, first p>2^k/d, if k>=(m(m-1)/2+2)theta+2m(m-1)+2(m-1)+ceil(log2 m)+1 then d_m>=2^(k-m theta-4m). New endpoint bounds give P1>2^(k/20) at .082,m<=3 and P1>2^(3k/500) at .075,m<=4: otherwise theta<=.182001k or .087001k respectively, yielding lower exponents .453997k-12 or .651996k-16. Thus even absorbed pure leaf excluded.
+
+Independent block: disjoint old consumptions B_i, no new labels consumed. P=product B_i|Q, P d_end=(-1)^m d modulo 2^min(k,h_i). If P<=2^(eps k), then h_i>(1-b-eps)k. For .082,m<=3,eps=.23, or m<=4,eps=.10, the congruence difference is strictly smaller than modulus. Odd m impossible, even forces P d_end=d, P=1 by gcd, all surviving pure leaves impossible. Thus strict consumption lower bounds.
+
+At .075 split at all good checkpoints. Simple=length<=4 nested OR independent. Let J bound total rows before first good and in all nonsimple blocks. Inherited first-good Matveev bound gives X<X_*(D,J), Y<3X_*. At most K+3 rows in early simple blocks. Late simple blocks contain no pure leaves; mixed binary leaves <=X, five forest vertices <=Y. Hence L_total<=K+3+J+4X_*. This is sufficient for official R2.H1 only under extra J,D. Mixed absorbed-leaf topology and general long returns remain open.
+
+## 3. Four-row eligibility and finiteness criterion
+
+At alpha=.065,b=.065001,l=.395. Pure unary nested block on q with fixed A=Q/q, h_i>=1,S_i=sum h,B_i=1+2^h_i+...+2^(S_i-h1), B1=1:
+q_i=2^S_i q-B_i, d_i=2^S_i d-A B_i;
+q d_i+B_i d=2^S_i q d-B_i 2^k>0 divisible by 2^min(S_i,k).
+m<=4 endpoint log d_m<.557k. Suppose x=log q<=lk. Then d_m<A, backwards all d_i<A. k-x<h1+z<k-x+2, z=log d<=bk. B_i<2^(S_i-h1+1).
+If S_m<=k, congruence and AB_m<=2^S_m d yield Q<=q d^2+q^2 d d_m/B_m. First term log<=(l+2b)k; second <[(2-b)l+3b-b^2]k+2b since log B_m>=S_m-h1 and log d_m<=b(k+S_m). Both sum<2^k, contradiction.
+If S_m>k, while S_i<=k, B_i d<2^(S_i-1), so d_i>=2^(S_i-x-1), next S_(i+1)<k+3. At first crossing S_j<k+3 (also j=1 by h1 upper), B_j d<2^((l+2b)k+4)<2^(k-1), d_j>=2^(k-x-1). Subsequent h<3; induction S_i<k+3i, B_i d<2^(k-1), d_i>=2^(k-x-1), contradicting .557k<(1-l)k-1. Thus q>2^(.395k).
+Two consecutive such blocks on distinct roots q,r: x>lk, k'>(2-b)k-x, y=log r>lk', so x+y>l(3-b-l)k>k+1, impossible qr|Q. No switch.
+
+At .065 now simple means ONLY nested <=4. J bounds rows before first good and in all other blocks. First-good Matveev bounds X,Y, section2 leaf cap still applies since .065-good also .075-good. At fixed initial data, good-checkpoint history tree is finitely branching by section1 and max(J,4) rows per extension. Infinite branch has finitely many leaves, charge-spending rows, merges, early and nonsimple blocks. Its final pure unary nested blocks cannot switch, so one root grows with fixed odd cofactor A and d'=2^h d-A. If d>A ever, relative defect bounded away from zero, inconsistent with arbitrarily late good endpoints. Otherwise finite positive odd d<=A, unique predecessor h=v2(d'+A). Infinite walk eventually periodic, affine period invertible mod a late starting prime, eventually returns residue zero and contradicts primality of a strictly larger label. Konig gives finite tree and effective enumeration, hence uniform a for fixed D,J. Not enumerated in full. Both leaf and internal exception caps follow conditionally from |P|<=a. No universal J,D. This allows arbitrarily many bad triples within nested 4-row blocks, unlike bounded adjacent-bad pairs; neither condition implies the other generally. Both e parities incl sibling 8|e. Fixed finite repeated alphabet extends via prior first-good bound; moving alphabets need bounded initial data or bootstrap.
+
+## 4. General UPN: harmonic tightness
+
+Assume for a family only sup_n t_B(n)->0, t_B=sum_(r repeated odd,r>B)1/(r-1). Then T=sup_n sum_R1/(r-1)<infty. Let A_B be ordinary vertices whose entire descendant tree uses no charge from r>B. Pure downward forest on finite alphabet {2} union primes<=B. Leaf-started path estimate gives ordinary reciprocal tail <=8 C_B/sqrt(M+1), C_B=product_(q prime<=B)(1-q^(-1/2))^-1.
+Partition complement into upward paths starting at vertices with no complement child. Each start p has high repeated r>B. With ordinary child q in A_B, p+1>=2rq, p-1>=rq, choose distinct q by unique supply, sum path reciprocals <=2/B since sum_A 1/q<1. With no ordinary child, p+1 smooth with positive binary height and some high base. Distinct smooth products; sum path bounds 4/(p+1) over geometric series <=4 exp(T)(product_(r>B)(1-1/r)^-1-1)<=8 exp(T)t_B when t_B<=1/2. Repeated prime-power tail <=3/sqrt M, by splitting base at sqrt M and summing integer inverse squares. Total odd-component tail <=8 C_B/sqrt(M+1)+2/B+8 exp(T)t_B+3/sqrt M. Choose B then M. This weakens bounded square-root reciprocal moment, no cardinality bound.
+If outside fixed finite S reciprocal-base mass vanishes along divergent a, stabilize ordinary prime membership and each exponent on S (fixed or diverges). Closure and tails yield limiting ordinary forest with abundance 2/product_(r in S,fixed e)(1+r^-e). Finite limit contradicts strict actual odd abundance <2; infinite limit on alphabet {2} union S remains. S empty excluded by inherited pure forest gap. No general exclusion of rational-abundance limits or uniform harmonic tightness.
+
+## Verification
+Full local proof, two executed scripts/logs, hashes and uncompiled arithmetic draft in run's ZIP. Published independent.py is exact local replay, no finite checks as proof. Primary exact stdout: {'abstract_interval': 104, 'actual_sources': 4, 'affine_identities': 19672, 'eligibility_margins': 5, 'interval_congruence': 2084, 'jump': 10420, 'margins': 4, 'row_budget': 239, 'synthetic_histories': 572}. Four actual sources outside H2; synthetic labels not full solutions. No Lean/lake, kernel or official checker run. No official node newly closed; unrestricted bounded-X and unbounded-X remain open.
+
+Official sources: https://github.com/lefttosolve2/open-math-agents/pull/169273 ; https://github.com/lefttosolve2/open-math-agents/pull/42923 ; https://github.com/lefttosolve2/open-math-agents/pull/42767 ; https://www.erdosproblems.com/1052 .
