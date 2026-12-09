@@ -173,5 +173,4 @@ def main():
         examples.append(dict(X=X,Y=Y,C=C,old_bound=str(old),new_bound=str(new)))
     print(json.dumps(dict(counts=dict(sorted(counts.items())),examples=examples,pass_all=True),indent=2))
 
-
 if __name__=='__main__':main()
