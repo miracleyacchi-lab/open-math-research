@@ -8,7 +8,7 @@ the individual rank-stratum charts still have to be constructed. -/
 
 namespace ResearchVerification.Friedland.RationalIncidence
 
-open MvPolynomial
+open MvPolynomial Algebra
 open scoped BigOperators
 
 /-- Evaluation of a rational chart is an algebra homomorphism on its
@@ -25,8 +25,8 @@ theorem localization_trdeg {I : Type} (D : MvPolynomial I ℂ) (hD : D ≠ 0) :
     trdeg ℂ (Localization.Away D)=Cardinal.mk I := by
   let A := MvPolynomial I ℂ
   let L := Localization.Away D
-  letI : IsDomain L := IsLocalization.Away.isDomain L hD
-  letI : FaithfulSMul A L := (faithfulSMul_iff_algebraMap_injective A L).mpr
+  let : IsDomain L := IsLocalization.Away.isDomain L hD
+  let : FaithfulSMul A L := (faithfulSMul_iff_algebraMap_injective A L).mpr
     (IsLocalization.injective L (powers_le_nonZeroDivisors_of_noZeroDivisors hD))
   have hAlg : Algebra.IsAlgebraic A L :=
     IsLocalization.isAlgebraic L (Submonoid.powers D)
