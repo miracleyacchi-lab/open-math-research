@@ -350,3 +350,4 @@ import ResearchVerification.Friedland.TripleSecantPolynomialChart
 import ResearchVerification.Friedland.TripleDirectionCharts
 import ResearchVerification.Friedland.TripleSecantGeometry
 import ResearchVerification.Friedland.TripleUnmarkedCharts
+import ResearchVerification.Friedland.TripleUnmarkedRankCover
