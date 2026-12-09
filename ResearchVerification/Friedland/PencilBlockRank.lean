@@ -44,7 +44,7 @@ theorem reindex_eq {I' : Type} [DecidableEq I'] (e : I' ≃ I)
     pencil (T.submatrix e e) A B =
       (pencil T A B).submatrix (e.prodCongr (Equiv.refl J)) (e.prodCongr (Equiv.refl C)) := by
   ext ⟨i,j⟩ ⟨k,l⟩
-  simp [pencil,Matrix.kronecker_apply,Matrix.one_apply,Matrix.submatrix_apply,e.injective.eq_iff]
+  simp [pencil,Matrix.one_apply,Matrix.submatrix_apply,e.injective.eq_iff]
 
 def splitEquiv (I J : Type) : J ⊕ (I × J) ≃ (Unit ⊕ I) × J where
   toFun
@@ -69,10 +69,10 @@ theorem upper_step (T : Matrix (Unit ⊕ I) (Unit ⊕ I) ℂ)
       fromBlocks (B-mu • A) U (0 : Matrix (I × J) C ℂ) (pencil D A B) := by
     ext i j
     rcases i with i|⟨k,i⟩ <;> rcases j with j|⟨l,j⟩
-    · simp [pencil,splitEquiv,Matrix.kronecker_apply,Matrix.one_apply,hmu]
-    · simp [pencil,splitEquiv,Matrix.kronecker_apply,Matrix.one_apply,U]
-    · simp [pencil,splitEquiv,Matrix.kronecker_apply,Matrix.one_apply,hzero]
-    · simp [pencil,splitEquiv,Matrix.kronecker_apply,Matrix.one_apply,D]
+    · simp [pencil,splitEquiv,hmu]
+    · simp [pencil,splitEquiv,U,Matrix.fromBlocks_apply₁₂]
+    · simp [pencil,splitEquiv,hzero]
+    · simp [pencil,splitEquiv,Matrix.one_apply,D]
   have hr := SchurRank.upper_rank_ge (B-mu • A) U (pencil D A B)
   rw [← H,Matrix.rank_submatrix] at hr
   exact hr
@@ -108,11 +108,13 @@ theorem lower_bound (q p : ℕ) (A B : Matrix J C ℂ)
       change (∑ k : Unit ⊕ Fin q,T (e j) (e k)*v (e k))=mu*v (e j)
       rw [e.sum_comp (fun k => T (e j) k*v k)]
       exact congrFun hEq (e j)
+    let A₀ : Matrix Unit Unit ℂ := fun _ _ => w (.inl ())
+    let C₀ : Matrix (Fin q) Unit ℂ := fun j _ => w (.inr j)
     let S : Matrix (Unit ⊕ Fin q) (Unit ⊕ Fin q) ℂ :=
-      fromBlocks (fun _ _ => w (.inl ())) 0 (fun j _ => w (.inr j)) 1
+      fromBlocks A₀ 0 C₀ 1
     have hS : IsUnit S.det := by
       apply isUnit_iff_ne_zero.mpr
-      dsimp [S]
+      change (fromBlocks A₀ (0 : Matrix Unit (Fin q) ℂ) C₀ (1 : Matrix (Fin q) (Fin q) ℂ)).det ≠ 0
       rw [det_fromBlocks_zero₁₂,det_one,mul_one,det_unique]
       exact hw
     let V := S⁻¹

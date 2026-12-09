@@ -83,6 +83,7 @@ theorem diagonal_rank (A : Matrix I J K) (D : Matrix U V K) :
   change Module.finrank K S=Module.finrank K P+Module.finrank K Q
   exact (LinearEquiv.ofBijective f ⟨hinj,hsurj⟩).finrank_eq.trans Module.finrank_prod
 
+omit [Fintype I] [Fintype U] in
 /-- A triangular block matrix has rank at least the sum of the
 two diagonal ranks. Off-diagonal entries need not be independent. -/
 theorem upper_rank_ge (A : Matrix I J K) (B : Matrix I V K) (D : Matrix U V K) :
