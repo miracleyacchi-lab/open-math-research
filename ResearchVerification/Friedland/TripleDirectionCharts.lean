@@ -45,7 +45,7 @@ theorem zero_card (i : Fin 3) : Fintype.card (FreeZero i)=2 := by
 
 theorem one_card (i j : Fin 3) (h : i ≠ j) :
     Fintype.card (FreeOne i j)=1 := by
-  fin_cases i <;> fin_cases j <;> decide at h ⊢
+  fin_cases i <;> fin_cases j <;> first | exact (h rfl).elim | decide
 
 theorem zero_covers (x : Vec) (hx : x ≠ 0) :
     ∃ i : Fin 3, ∃ u : FreeZero i → ℂ, x i ≠ 0 ∧
@@ -116,7 +116,8 @@ theorem one_covers (L x : Vec) (hL : L ≠ 0) (hx : x ≠ 0)
     simp only [oneChart,if_true,map_mul,eval_C,map_sum,hbase]
     have H : -(L j)⁻¹*(∑ l,L l*(if l=j then 0 else x l/x i)) =
         ((-∑ l,L l*(if l=j then 0 else x l/x i)))/(L j) := by ring
-    rw [H,← he,mul_div_cancel_right₀ _ hLj]
+    rw [H]
+    exact (div_eq_iff hLj).mpr he.symm
   · simp [oneChart,hk,hbase]
 
 /-- The two-kernel vector identity is Cramer's rule without division. -/
@@ -151,7 +152,8 @@ theorem two_covers (L M x : Vec) (hcross : cross L M ≠ 0)
   intro l
   simp only [twoChart,eval_C]
   apply (div_eq_div_iff hk hxk).mpr
-  exact (cross_proportional L M x hL hM k l).symm
+  simpa only [mul_comm (x l) (cross L M k)] using
+    (cross_proportional L M x hL hM k l).symm
 
 /-- Two distinct projective vectors in a simultaneous kernel of
 two independent line equations cannot occur. -/
@@ -178,7 +180,7 @@ theorem same_direction (L M x y : Vec) (hcross : cross L M ≠ 0)
   apply mul_left_cancel₀ hk
   rw [hx']
   calc
-    _ = (x k/y k)*(cross L M l*y k) := by field_simp
+    _ = (x k/y k)*(cross L M l*y k) := by field_simp [hyk] <;> ring
     _ = _ := by rw [← hy']; ring
 
 #print axioms zero_covers

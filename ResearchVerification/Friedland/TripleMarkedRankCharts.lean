@@ -60,7 +60,7 @@ theorem chart_recovers {k : I} {h : ℕ} (s t : I → ℂ)
       secantEval s t (head s t k) i j ≠ 0)
     (F : Tensor I) (hF : Conditions s t F)
     (e : Fin h ↪ Other k) (q : Fin h × Other k)
-    (scale : ℂ) (hc : scale ≠ 0) (x : RowRankCharts.Param e q → ℂ)
+    (scale : ℂ) (x : RowRankCharts.Param e q → ℂ)
     (hQ : ∀ i j,eval x (RowRankCharts.chart e q i j)=
       markedMatrix s t F k i j/scale) :
     ∀ l i j,eval (pack F scale x) (tensorChart s t e q l i j)=
@@ -105,7 +105,7 @@ theorem chart_recovers {k : I} {h : ℕ} (s t : I → ℂ)
 /-- The finite family of marked charts covers every tensor with
 a nonzero complementary contraction, in the exact original
 normal form. The scale is a nonzero selected matrix entry. -/
-theorem covers_nonzero [Fintype I] [DecidableEq I] (s t : I → ℂ)
+theorem covers_nonzero [Fintype I] (s t : I → ℂ)
     (hs : Function.Injective s)
     (hg : ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k →
       secantEval s t (head s t k) i j ≠ 0)
@@ -118,7 +118,7 @@ theorem covers_nonzero [Fintype I] [DecidableEq I] (s t : I → ℂ)
   classical
   obtain ⟨e,q,c,hc,x,hx⟩ :=
     RowRankCharts.covers_nonzero (markedMatrix s t F k) hQ
-  exact ⟨e,q,c,hc,pack F c x,chart_recovers s t hs hg F hF e q c hc x hx⟩
+  exact ⟨e,q,c,hc,pack F c x,chart_recovers s t hs hg F hF e q c x hx⟩
 
 open scoped Classical in
 /-- Exact projective count h(2(m-1)-h)-1+2(m-1), written

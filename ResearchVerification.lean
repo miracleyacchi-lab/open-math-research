@@ -348,3 +348,4 @@ import ResearchVerification.Friedland.TripleOwnConormal
 import ResearchVerification.Friedland.TripleMarkedRankCharts
 import ResearchVerification.Friedland.TripleSecantPolynomialChart
 import ResearchVerification.Friedland.TripleDirectionCharts
+import ResearchVerification.Friedland.TripleSecantGeometry
