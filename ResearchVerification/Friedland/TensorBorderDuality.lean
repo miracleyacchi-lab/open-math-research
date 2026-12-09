@@ -67,26 +67,18 @@ def extendBorder {K : Type*} [Zero K] (f : BorderRow A B H → K) :
   | (i,.inl j,.inr h) => f (i,.inr (j,h))
   | (_,.inl _,.inl _) => 0
 
+omit [Fintype A] [Fintype B] [Fintype H] [DecidableEq A] [DecidableEq B] [DecidableEq H] in
 theorem extend_on_border {K : Type*} [Zero K]
     (f : BorderRow A B H → K) (q : BorderRow A B H) :
     extendBorder f (newRow q)=f q := by
   rcases q with ⟨i,⟨j,k⟩|⟨j,k⟩⟩ <;> rfl
 
+omit [DecidableEq A] [DecidableEq B] [DecidableEq H] in
 theorem sum_extension {K : Type*} [Semiring K]
     (f : BorderRow A B H → K) (w : FullRow A B H → K) :
     (∑ q : FullRow A B H, extendBorder f q*w q) =
       ∑ q : BorderRow A B H, f q*w (newRow q) := by
-  rw [Fintype.sum_prod_type,Fintype.sum_prod_type]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [Fintype.sum_prod_type,Fintype.sum_sum_type,Fintype.sum_sum_type]
-  simp only [Fintype.sum_prod_type,newRow]
-  rw [add_comm]
-  congr 1
-  · apply Finset.sum_congr rfl
-    intro j _
-    simp [Fintype.sum_sum_type,extendBorder]
-  · rfl
+  simp [Fintype.sum_prod_type,Fintype.sum_sum_type,extendBorder,newRow,add_comm]
 
 /-- Zero of every old-old-zero conormal proves surjectivity of the
 literal projected matrix on the border coordinates. -/

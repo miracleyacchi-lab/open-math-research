@@ -160,7 +160,7 @@ theorem even_conormal
   funext i j k
   obtain ⟨hp,hq,hc⟩ := hall i
   rw [hform,hp,hq,hc]
-  simp [tail]
+  cases j <;> cases k <;> simp [tail]
 
 #print axioms paired_zero
 #print axioms even_conormal
