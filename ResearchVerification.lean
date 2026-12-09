@@ -323,3 +323,4 @@ import ResearchVerification.Friedland.PairIncidenceArithmetic
 import ResearchVerification.Friedland.ScalarRadialIncidence
 import ResearchVerification.Friedland.RowRankCharts
 import ResearchVerification.Friedland.AmbientMinrank
+import ResearchVerification.Friedland.SchurRank
