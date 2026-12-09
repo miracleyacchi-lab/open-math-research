@@ -68,32 +68,24 @@ theorem five_mixed_zero (p q v w : Fin 5 → ℂ)
     fin_cases h
     · have hh := h0 j
       simp_rw [hrel] at hh
-      simp only [rowEntry,f,Matrix.cons_val_zero,Matrix.cons_val_one,
-        Matrix.cons_val_two,zero_mul,Finset.sum_const_zero,add_zero]
-      rw [← Finset.sum_add_distrib]
+      simp [rowEntry,f,← Finset.sum_add_distrib]
       convert hh using 1
       apply Finset.sum_congr rfl
       intro i _
       ring
     · have hh := h1 j
       simp_rw [hrel] at hh
-      simp only [rowEntry,f,Matrix.cons_val_zero,Matrix.cons_val_one,
-        Matrix.cons_val_two,zero_mul,Finset.sum_const_zero,add_zero]
-      rw [← Finset.sum_add_distrib]
+      simp [rowEntry,f,← Finset.sum_add_distrib]
       convert hh using 1
       apply Finset.sum_congr rfl
       intro i _
       ring
-    · simp only [rowEntry,f,Matrix.cons_val_zero,Matrix.cons_val_one,
-        Matrix.cons_val_two,zero_mul,Finset.sum_const_zero,add_zero]
-      rw [← Finset.sum_add_distrib]
+    · simp [rowEntry,f,← Finset.sum_add_distrib]
       convert h2 j using 1
       apply Finset.sum_congr rfl
       intro i _
       ring
-    · simp only [rowEntry,f,Matrix.cons_val_zero,Matrix.cons_val_one,
-        Matrix.cons_val_two,zero_mul,Finset.sum_const_zero,add_zero]
-      rw [← Finset.sum_add_distrib]
+    · simp [rowEntry,f,← Finset.sum_add_distrib]
       convert h3 j using 1
       apply Finset.sum_congr rfl
       intro i _

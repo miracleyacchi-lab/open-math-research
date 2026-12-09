@@ -48,9 +48,9 @@ theorem even_ordinary_budget (s n : ℕ) :
       rw [H] at hr
       dsimp [a] at hr
       omega
-    rw [show a*n+r-1=a*n+(r-1) by omega,Nat.mul_add] at H
+    rw [show a*n+r-1=a*n+(r-1) by omega] at H
     have he : a*(2*(2*n)+1)=4*(a*n)+a := by ring
-    rw [he] at H
+    rw [he,Nat.mul_add] at H
     omega
   · apply (ceilDiv_le_iff_le_mul (by decide : 0<(4:ℕ))).mpr
     calc

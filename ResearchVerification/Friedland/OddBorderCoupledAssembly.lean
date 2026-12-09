@@ -17,6 +17,7 @@ def groupX (e : I → G × Fin 4) (g : G) (i : I) : ℂ :=
 def push (e : I → G × Fin 4) (f : I → ℂ) (g : G) (k : Fin 4) : ℂ :=
   ∑ i, if e i=(g,k) then f i else 0
 
+omit [DecidableEq I] [Fintype G] in
 theorem moment_push (e : I → G × Fin 4) (f : I → ℂ)
     (g : G) (w : Fin 4 → ℂ) :
     (∑ k, w k*push e f g k)=
@@ -35,6 +36,7 @@ theorem moment_push (e : I → G × Fin 4) (f : I → ℂ)
   · have H (k : Fin 4) : e i≠(g,k) := fun h => hg (congrArg Prod.fst h)
     simp [H,groupX,hg]
 
+omit [Fintype G] in
 theorem push_eq (e : I → G × Fin 4) (he : Function.Injective e)
     (f : I → ℂ) (i : I) : push e f (e i).1 (e i).2=f i := by
   simp [push,Prod.mk.eta,he.eq_iff]
@@ -54,13 +56,14 @@ theorem grouped_star_zero (e : I → G × Fin 4) (he : Function.Injective e)
   have hpush (g : G) : push e q g=0 := by
     apply four_moments_zero (T g) (push e q g) (hpos g) (hinj g)
     · have H := moment_push e q g (fun _ => 1)
-      simpa using H.trans (h2 g)
+      simp only [one_mul] at H
+      exact H.trans (h2 g)
     · rw [moment_push]
       calc
         _ = ∑ i,(T (e i).1 (e i).2:ℂ)^2*groupX e g i*q i := by
           apply Finset.sum_congr rfl
           intro i _
-          by_cases hh : (e i).1=g <;> simp [groupX,hh,mul_assoc]
+          by_cases hh : (e i).1=g <;> simp [groupX,hh]
         _ = 0 := h3 g
     · rw [moment_push]
       calc
