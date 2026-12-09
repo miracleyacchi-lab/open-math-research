@@ -66,7 +66,7 @@ This coefficient is 1-3181723/200000000000, strictly below 1. First term <=2^((l
 
 If S>k, q*d'+Bd is a positive multiple of 2^k. For one row its bound 2^((l+.358)k)+2^(bk) is too small. For two rows m=min(h,k)>=k-x-z>z+1; q*d1+d is a positive multiple of 2^m, so d1>=2^(k-2x-z-1). From 2^j d1=A0+d'<2A0 we get j<x+z+3; therefore Bd<2^(x+2z+4). Again q*d'+Bd<2^((l+.358)k)+2^((l+2b)k+4)<2^k. This proves x>l*k in both cases without bounding the intermediate defect.
 
-No switching: take consecutive late pure good-to-good blocks of <=2 rows updating different roots q,r. The first block has x>l*k and end k'>k+h>(2-b)k-x. The unchanged second root has y>l*k'. Hence
+No switching: take consecutive late pure good-to-good blocks of <=2 rows updating different roots q,r. The first block has x>l*k and end k'>=k+h>(2-b)k-x. The unchanged second root has y>l*k'. Hence
  x+y>l*(3-b-l)*k=(1+1659039/100000000000)*k>k+1,
 contradicting qr|Q. This excludes arbitrary switching, not only bounded defect or balanced two-root patterns.
 
