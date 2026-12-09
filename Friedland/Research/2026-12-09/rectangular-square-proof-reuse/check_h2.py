@@ -7,8 +7,7 @@ def rref(A,p):
  for j in range(n):
   ids=np.flatnonzero(A[k:,j])
   if not len(ids):continue
-  i=k+int(ids[0]);A[[k,i]]=A[[i,k]]
-  A[k]=A[k]*pow(int(A[k,j]),-1,p)%p
+  i=k+int(ids[0]);A[[k,i]]=A[[i,k]];A[k]=A[k]*pow(int(A[k,j]),-1,p)%p
   v=A[:,j].copy();v[k]=0;A=(A-v[:,None]*A[k])%p;piv.append(j);k+=1
   if k==m:break
  return A,piv
