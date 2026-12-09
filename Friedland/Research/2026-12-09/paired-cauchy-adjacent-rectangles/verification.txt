@@ -1,0 +1,55 @@
+# Completed exact verification (JST 2026-12-09)
+Local source SHA256:
+check.py 6d7700e9ce8d4533c844408553703ffe0f1e029a439008db0cea537c9c788397
+check_four.py c9b26ae4d8ecf16e0c7295ced99a2e3d1792b1101f054f069b69c1bb61ae47f0
+direct.py 53210ba38da9e21283c531653a8b29ac217f193c9e1dd4f28f55953c4ed7b9f6
+Initial local B rank21 at p1009,1013,1019,1031,10007 (own z plus mixed z determinant 0). TB[2,1] adjusted from17 to18. Initial singleton C receiver identically zero at GF1009; replaced by A receiver (no claim that C works).
+Three slice final:
+D 27720 M [[5544, 3960, 2772], [4620, 3465, 2520], [3960, 3080, 2310]] TA [[10, 3], [8, 10], [1, 4]] TB [[9, 9], [12, 8], [18, 18]] VB [[17, 14, 14], [1, 2, 1], [14, 5, 17]] TS [[15, 17], [8, 7], [5, 6]]
+rational reciprocal rank M 2
+rational reciprocal rank M_inverse 2
+separate exact rational cross rank 11,11
+local 1009 A (29, 24) 23
+local 1009 B (29, 24) 23
+local 1009 S (29, 24) 23
+pole 1009 A<-B 11 der 952 obstruction 750 evaluation [227, 5]
+pole 1009 B<-A 11 der 182 obstruction 87 evaluation [225, 6]
+singleton A-arm receiver 1009 [870, 576, 719]
+independent cross 1009 12,12,12,12
+local 1013 A (29, 24) 23
+local 1013 B (29, 24) 23
+local 1013 S (29, 24) 23
+pole 1013 A<-B 11 der 70 obstruction 611 evaluation [320, 5]
+pole 1013 B<-A 11 der 945 obstruction 532 evaluation [318, 6]
+singleton A-arm receiver 1013 [584, 723, 143]
+independent cross 1013 12,12,12,12
+Four slice final:
+rational cross rank 14,14
+local 1009 A (46, 40) 38
+local 1009 B (46, 40) 38
+local 1009 S (46, 40) 38
+pole 1009 A<-B 14 der [[405, 452], [58, 438]] obstruction [[757, 794], [30, 871]] evaluation [[58, 62], [7, 7]]
+pole 1009 B<-A 14 der [[445, 232], [221, 407]] obstruction [[820, 615], [363, 137]] evaluation [[633, 209], [342, 960]]
+singleton A-arm 1009 2 [[979, 663], [823, 548], [430, 527], [646, 929]]
+independent cross 1009 A 16,16 B 16,16
+local 1013 A (46, 40) 38
+local 1013 B (46, 40) 38
+local 1013 S (46, 40) 38
+pole 1013 A<-B 14 der [[745, 846], [206, 359]] obstruction [[858, 97], [956, 399]] evaluation [[58, 62], [7, 7]]
+pole 1013 B<-A 14 der [[450, 266], [27, 40]] obstruction [[975, 200], [668, 503]] evaluation [[525, 464], [724, 426]]
+singleton A-arm 1013 2 [[994, 93], [970, 822], [106, 903], [527, 568]]
+independent cross 1013 A 16,16 B 16,16
+Direct original full tangent completed prefix:
+3 4 6 (72, 91) [72, 72]
+3 6 8 (144, 170) [144, 144]
+3 8 10 (240, 273) [240, 240]
+3 10 12 (360, 400) [360, 360]
+3 12 14 (504, 551) [504, 504]
+3 14 16 (672, 726) [672, 672]
+3 16 18 (864, 925) [864, 864]
+4 4 7 (112, 135) [112, 112]
+4 6 9 (216, 247) [216, 216]
+4 8 11 (352, 391) [352, 352]
+4 10 13 (520, 567) [520, 520]
+4 12 15 (720, 775) [720, 720]
+Timeout after this prefix; 4,14,17 and 4,16,19 not completed. No failure claimed for them. No Lean executable, no official submission or checker. The old H2 finite gate was also re-run independently (634/702), and projecting from larger strict-critical formats at the same r added zero of its 68 misses; no assertion those misses were globally unsolved.
