@@ -25,7 +25,7 @@ theorem mulVec_column_extension (M : Matrix Q D K) (c : U → D) (v : U → K) (
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro u _
-  simp [mul_ite, Finset.sum_ite_eq']
+  simp [mul_ite]
 
 /-- Row coverage and vanishing of the interior columns on the border
 are enough to combine the two surjections. -/
@@ -48,12 +48,15 @@ theorem glue_covered (M : Matrix Q D K) (rowA : A → Q) (rowB : B → Q)
   rcases hcover q with ⟨i,rfl⟩ | ⟨j,rfl⟩
   · have H := congrFun hu i
     have H' : M.mulVec w (rowA i) = T (rowA i)-M.mulVec v (rowA i) := by
-      rw [w, mulVec_column_extension]
+      change M.mulVec (fun d => ∑ j : U, if colA j=d then u j else 0) (rowA i)=_
+      rw [mulVec_column_extension]
       exact H
     rw [H']
     ring
   · have H : M.mulVec v (rowB j) = T (rowB j) := congrFun hv j
-    rw [H,w,mulVec_column_extension]
+    have hw : M.mulVec w (rowB j) = ∑ k : U, M (rowB j) (colA k)*u k :=
+      mulVec_column_extension M colA u (rowB j)
+    rw [H,hw]
     simp [hzero]
 
 end Matrix
@@ -87,18 +90,18 @@ def oldCol (q : OldCol A B R) : FullCol A B H R S :=
   | .inr (.inl j) => .inr (.inl (.inl j))
   | .inr (.inr k) => .inr (.inr (.inl k)))
 
-def xp (t : Pt R S) (i : A) : MvPolynomial (Param A B H R S) ℂ :=
+noncomputable def xp (t : Pt R S) (i : A) : MvPolynomial (Param A B H R S) ℂ :=
   match t with
   | .inl r => X (.inl (r,.inl i))
   | .inr s => X (.inr (s,.inl i))
 
-def yp (t : Pt R S) (j : Axis B H) : MvPolynomial (Param A B H R S) ℂ :=
+noncomputable def yp (t : Pt R S) (j : Axis B H) : MvPolynomial (Param A B H R S) ℂ :=
   match t,j with
   | .inl r,.inl b => X (.inl (r,.inr (.inl b)))
   | .inl _,.inr _ => 0
   | .inr s,j => X (.inr (s,.inr (.inl j)))
 
-def zp (t : Pt R S) (k : Axis B H) : MvPolynomial (Param A B H R S) ℂ :=
+noncomputable def zp (t : Pt R S) (k : Axis B H) : MvPolynomial (Param A B H R S) ℂ :=
   match t,k with
   | .inl r,.inl b => X (.inl (r,.inr (.inr b)))
   | .inl _,.inr _ => 0
@@ -106,13 +109,14 @@ def zp (t : Pt R S) (k : Axis B H) : MvPolynomial (Param A B H R S) ℂ :=
 
 /-- No free entries: each matrix coefficient is the product of two actual
 factor entries, with the old long factors supported in the old block. -/
-def fullMatrix : Matrix (FullRow A B H) (FullCol A B H R S)
+noncomputable def fullMatrix : Matrix (FullRow A B H) (FullCol A B H R S)
     (MvPolynomial (Param A B H R S) ℂ) :=
   fun q (t,d) => match d with
     | .inl i => if i=q.1 then yp t q.2.1*zp t q.2.2 else 0
     | .inr (.inl j) => if j=q.2.1 then xp t q.1*zp t q.2.2 else 0
     | .inr (.inr k) => if k=q.2.2 then xp t q.1*yp t q.2.1 else 0
 
+omit [Fintype A] [Fintype B] [Fintype H] [DecidableEq A] [DecidableEq B] [DecidableEq H] in
 /-- All the original tensor coordinates are covered by the disjoint old
 block and its actual border. -/
 theorem row_cover (q : FullRow A B H) :
@@ -124,6 +128,7 @@ theorem row_cover (q : FullRow A B H) :
     · exact Or.inr ⟨(i,.inr (j,k)),rfl⟩
   · exact Or.inr ⟨(i,.inl (j,k)),rfl⟩
 
+omit [Fintype A] [Fintype B] [Fintype H] [Fintype R] [Fintype S] in
 theorem old_column_zero (q : BorderRow A B H) (c : OldCol A B R) :
     (fullMatrix (A:=A) (B:=B) (H:=H) (R:=R) (S:=S)) (newRow q) (oldCol c)=0 := by
   rcases q with ⟨i,⟨j,k⟩|⟨j,k⟩⟩ <;>
@@ -163,8 +168,10 @@ theorem evaluate_full (x : Param A B H R S → ℂ) :
         (fun t i => eval x (xp t i)) (fun t j => eval x (yp t j))
         (fun t k => eval x (zp t k)) := by
   ext ⟨i,j,k⟩ ⟨t,d⟩
-  rcases d with i'|j'|k' <;>
-    simp [fullMatrix,GroupedCollisionGlue.tangent,Matrix.map_apply,map_ite]
+  rcases d with i'|j'|k'
+  · by_cases h : i'=i <;> simp [fullMatrix,GroupedCollisionGlue.tangent,Matrix.map_apply,h]
+  · by_cases h : j'=j <;> simp [fullMatrix,GroupedCollisionGlue.tangent,Matrix.map_apply,h]
+  · by_cases h : k'=k <;> simp [fullMatrix,GroupedCollisionGlue.tangent,Matrix.map_apply,h]
 
 #print axioms grow
 #print axioms evaluate_full

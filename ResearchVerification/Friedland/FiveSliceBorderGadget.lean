@@ -52,23 +52,52 @@ def leftInverseData : Array ℤ := #[
 def leftInverse : Matrix (Fin 15) (Fin 16) ℤ :=
   fun i j => leftInverseData[i.val*16+j.val]?.getD 0
 
+def quotientData : Array ℤ := #[
+  24806, 108748, 331392, 1219188, 862471, 2942, 10246, 13905, 7346, 5835, 13074, 36518, 88108, 151908, 30878,
+  24151, 169386, 516255, 1794527, 1256928, 5174, 12872, 15640, 8367, 4220, 7635, 39394, 87225, 102741, 55864,
+  23802, 158577, 513940, 1857388, 1320983, 5073, 14931, 19884, 10163, 6830, 9857, 34801, 74145, 93185, 15436,
+  25344, 142373, 450156, 2440035, 1832054, 3660, 11930, 16820, 10705, 8240, 9371, 25719, 57161, 107759, 29805,
+  19858, 114725, 403227, 951390, 697374, 3809, 14504, 22129, 12381, 7805, 10454, 34775, 73992, 84881, 20513,
+  17259, 136855, 452745, 913348, 629606, 4660, 15100, 20599, 10207, 5995, 8510, 44215, 101140, 110189, 35599,
+  32441, 167730, 486525, 2514742, 1687806, 4615, 8482, 10741, 10271, 3765, 11809, 44298, 96777, 121648, 36732,
+  25073, 120185, 350367, 1343028, 904054, 3331, 8591, 13645, 12149, 4860, 9686, 33247, 66330, 51068, 50899,
+  23495, 100361, 303390, 955203, 650601, 2773, 10454, 15675, 10628, 5545, 9959, 33004, 67965, 91745, 44587,
+  25652, 167798, 553173, 2478428, 1752769, 4828, 14849, 21345, 16689, 7684, 11754, 48448, 107274, 132609, 40933,
+  26614, 162345, 534135, 2537969, 1855937, 5072, 16140, 24638, 19254, 9760, 8755, 33250, 61748, 47718, 38659,
+  26283, 154748, 471177, 2337950, 1511026, 4398, 8333, 11648, 12922, 3610, 10181, 43433, 103431, 137978, 40534,
+  28373, 154196, 509085, 1639984, 1297274, 4513, 16787, 23226, 9515, 9110, 13685, 36484, 71676, 112883, 29158,
+  20230, 106363, 373746, 1157386, 709644, 4025, 13501, 21117, 16537, 5885, 9061, 26739, 47465, 57440, 24141,
+  26925, 140853, 445059, 2073521, 1530384, 3342, 9750, 13833, 8144, 5785, 10056, 31414, 60478, 74274, 23048
+]
+
+def quotientMatrix : Matrix (Fin 15) (Fin 15) ℤ :=
+  fun i j => quotientData[i.val*15+j.val]?.getD 0
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem exact_integer_product :
+    leftInverse * gadget = 1 + 101 • quotientMatrix := by
+  have h : ∀ i j : Fin 15,
+      (leftInverse * gadget) i j = (if i=j then 1 else 0)+101*quotientMatrix i j := by
+    decide +kernel
+  ext i j
+  simpa [Matrix.one_apply, Matrix.add_apply, Matrix.smul_apply] using h i j
+
 theorem exact_left_inverse_mod :
     leftInverse.map (Int.castRingHom (ZMod 101)) *
       gadget.map (Int.castRingHom (ZMod 101)) = 1 := by
-  have h : ∀ i j : Fin 15,
-      (leftInverse.map (Int.castRingHom (ZMod 101)) *
-        gadget.map (Int.castRingHom (ZMod 101))) i j =
-        (1 : Matrix (Fin 15) (Fin 15) (ZMod 101)) i j := by
-    decide +kernel
-  exact Matrix.ext h
+  rw [← Matrix.map_mul, exact_integer_product]
+  ext i j
+  simp [Matrix.map_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply]
 
 theorem transpose_surjective :
     Function.Surjective (gadget.map (Int.castRingHom ℂ)).transpose.mulVec := by
-  letI : Fact (Nat.Prime 101) := ⟨by decide⟩
+  let : Fact (Nat.Prime 101) := ⟨by decide⟩
   have h : gadget.transpose.map (Int.castRingHom (ZMod 101)) *
       leftInverse.transpose.map (Int.castRingHom (ZMod 101)) = 1 := by
-    simpa only [Matrix.transpose_mul, Matrix.transpose_one, Matrix.map_transpose] using
-      congrArg Matrix.transpose exact_left_inverse_mod
+    change (gadget.map (Int.castRingHom (ZMod 101))).transpose *
+      (leftInverse.map (Int.castRingHom (ZMod 101))).transpose = 1
+    rw [← Matrix.transpose_mul,exact_left_inverse_mod,Matrix.transpose_one]
   exact GroupedCollisionGlue.modular_right_inverse_lift 101 gadget.transpose leftInverse.transpose h
 
 theorem injective : Function.Injective (gadget.map (Int.castRingHom ℂ)).mulVec := by

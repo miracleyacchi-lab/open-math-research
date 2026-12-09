@@ -19,7 +19,7 @@ abbrev Other (i : I) := {j : I // j ≠ i}
 
 /-- The actual divided-difference matrix of one slice, with the first
 column corresponding to the corner scalar. -/
-def localMatrix (t s : I → ℂ) (i : I) :
+noncomputable def localMatrix (t s : I → ℂ) (i : I) :
     Matrix (Other i) (Coeff B) (MvPolynomial (Param I B) ℂ) :=
   fun j c => match c with
     | none => 1
@@ -48,7 +48,7 @@ theorem ideal_transpose_surjective (i : I) (e : Other i ≃ Coeff B) :
   | none =>
     simp [Fintype.sum_option, v]
   | some b =>
-    simp [Fintype.sum_option, v, ite_mul, Finset.sum_ite_eq']
+    simp [v, ite_mul, Finset.sum_ite_eq']
 
 /-- For each fixed slice independently, choose actual tails realizing
 the ideal local matrix. All other slices share these same variables. -/
