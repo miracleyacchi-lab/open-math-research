@@ -1,0 +1,41 @@
+# Actual executed checks, 2026-12-09 JST
+
+Run python -u verify_coverage.py:
+ANCHORS 15 31 fixed 13 flexible 15 literal [15, 17, 26]
+ANCHORS 17 39 fixed 18 flexible 19 literal [18, 35]
+ANCHORS 19 49 fixed 32 flexible 16 literal [23]
+ANCHORS 21 59 fixed 49 flexible 8 literal [23, 26]
+ANCHORS 23 69 fixed 65 flexible 1 literal [23, 24, 26]
+ANCHORS 25 80 fixed 79 flexible 1 literal []
+ANCHOR_TOTAL 327 arithmetic 316 literal 11 block_profiles 3180
+NEAR_SQUARE_PASS 27 27 53
+NEAR_SQUARE_PASS 29 29 57
+NEAR_SQUARE_PASS 31 31 61
+NEAR_SQUARE_PASS 33 33 65
+NEAR_SQUARE_PASS 35 35 69
+NEAR_SQUARE_PASS 37 37 73
+NEAR_TOTAL 192 block_profiles 3011 flexible 0
+FINITE_ARITHMETIC_PASS
+
+Reproducing literal checks:
+Use preceding ../grouped-collision-unbounded-odd-closure/check.py and arithmetic.py at d8c4e862f65e1297946f8616717d3d851f018807. Both local Git blob IDs matched exactly: cebf24264a8604fcd3c7e377d615137a701586f4 and ed87b54126065a4940af825d86bec08b5620fb8c. Import run(a,m,p) to run each case; for 17,35, use factors, rows, rank and separate block indices 0..7 (same tuple) if execution time limit. No resampling.
+All following GF1009 checks full rank:
+a,m,r,slack,block ranks (triple; each pair),factor_sha256
+15,15,79,22,675;450x6,c00efe97a58a89c2af884a5fa177387b6414b382c5efecdc2eafe7981376652a
+15,17,93,36,867;578x6,52895683aa21a51ee54afdf11166efebb11ed9f734a89680568b109ba1c4ff01
+15,26,156,0,2028;1352x6,6a7a73fe2dcac33a6e4ade3d283a43c8e0248912074702ad7ed2bd9d8edc3553
+17,18,108,0,972;648x7,25035fc1ee3ae2a998f45b7d3e63a76fa3f85609958f6407528661239fdb78d9
+17,35,245,0,3675;2450x7,c4c969f772b29c17b800fd99f7edf84a16cb733f9d35682adc7b0b48cbb9aa3e
+19,23,160,29,1587;1058x8,51309494b6122194de7f3b51766f6106ff012e7b3f0fa5229cfffe81dec6b007
+21,23,171,6,1587;1058x9,18d5ed58afe4d29a8cbd8ff845685b04a6a24f73133e098d864b9638a5279916
+21,26,200,4,2028;1352x9,b43f2e13832179a1af18f4724b5df447ce855697e6a13dd70eb71ebf0dcc1754
+23,23,182,27,1587;1058x10,91308556ab27d1e77b3033cea1a34bd59d71684853a855f89327cd6f0bac3476
+23,24,192,0,1728;1152x10,fbb05e59731b7e3569dcdd43430acdae93cf18111c2afad115884e4699e8faae
+23,26,213,1,2028;1352x10,8e1de63070ad9f696709ab58459ed8ec1e38f3232161aa81290d60fdaa047e90
+Same integer factors tested at GF1013 and all blocks full for 15,17;15,26;19,23;21,23;21,26. Count: 142 actual block checks total, 16 complete format/prime checks, all 11 formats. 99 blocks at1009, 43 at1013. First long batch timed out after 19,23; split later commands. 17,35 first execution timed out after blocks0,1, resumed 2..4 and 5..7 unchanged, all eight complete. No rank-dependent retries. Prior 23,24 failure at1013 not overwritten or recounted; this turn reran1009. Reproduced prior width-two border gadget determinant=15 mod101 (independent scalar Gaussian elimination). Previous 124-template replay source hash verified; not executed anew.
+Actual local SHA256s:
+2d7516dbc135da576102b98117f222e8a4caa38b659f8fabdd25350ba70761ee scan.py
+ccb2e3b7259a5bc5fc97acd6fd60a982f10eafcb47126eab48bd27b849375be2 verify_coverage.py
+0645070a54858dd70ca61b9d5e916c3089a6cbc318f23fe72b7b5ec864f7457a coverage.log
+42a64a1d4dfaadb0b7735780308c5aee4e40c4d7044d5abbc1901c875654c4f6 exception_grouped.log
+No local lean/lake or official checker. Storage budget equivalent API check, not full local repository preflight.
