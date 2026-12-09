@@ -113,11 +113,12 @@ theorem upper_sound {n : ℕ} (A : Table n) (h : upperOK A=true) :
     List.all_eq_true.mp h i (List.mem_finRange i)
   constructor
   · intro i j hij
-    have H := List.all_eq_true.mp (Bool.and_eq_true.mp (hh i)).2 j
+    change j < i at hij
+    have H := List.all_eq_true.mp (Bool.and_eq_true_iff.mp (hh i)).2 j
       (List.mem_finRange j)
     simpa [asMod,hij] using H
   · intro i
-    exact of_decide_eq_true (Bool.and_eq_true.mp (hh i)).1
+    exact of_decide_eq_true (Bool.and_eq_true_iff.mp (hh i)).1
 
 theorem check_unit {n : ℕ} (A : Table n) (trace : List (Fin n × Fin n))
     (h : check A trace=true) : IsUnit (asMod A) := by

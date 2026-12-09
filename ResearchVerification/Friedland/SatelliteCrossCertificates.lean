@@ -106,8 +106,13 @@ def prefixEmbedding (b c r s e l : ℕ) (hle : l ≤ e) :
     | .inr (.inr (t,i)) => .inr (.inr (Fin.castLE hle t,i))
   inj' := by
     intro x y h
-    rcases x with x|x|⟨t,i⟩ <;> rcases y with y|y|⟨u,j⟩
-    all_goals simp_all [Fin.castLE_inj]
+    have hcast (x y : Fin l) : Fin.castLE hle x=Fin.castLE hle y ↔ x=y := by
+      constructor
+      · intro H
+        exact Fin.ext (congrArg Fin.val H)
+      · intro H
+        rw [H]
+    rcases x with x|x|⟨t,i⟩ <;> rcases y with y|y|⟨u,j⟩ <;> simp_all [hcast]
 
 def prefixData {b c r s e : ℕ} (d : Data b c r s e) (l : ℕ) :
     Data b c r s l :=

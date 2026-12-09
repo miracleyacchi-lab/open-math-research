@@ -47,9 +47,11 @@ def ownCode (h t j e : ℕ) :
 def augCode (h t j e f p : ℕ) :
     Aug h t j e f p ≃
       Fin ((r t j*(3+(b h j+c h j e))+(f+p*3))+3*j) :=
-  (((((ownCode h t j e).sumCongr
-    (((Equiv.refl (Fin f)).sumCongr finProdFinEquiv).trans finSumFinEquiv)).trans
-      finSumFinEquiv).sumCongr (Equiv.refl (Fin (3*j)))).trans finSumFinEquiv)
+  let extCode : Fin f ⊕ (Fin p × Fin 3) ≃ Fin (f+p*3) :=
+    ((Equiv.refl (Fin f)).sumCongr finProdFinEquiv).trans finSumFinEquiv
+  let origCode : Orig h t j e f p ≃ Fin (r t j*(3+(b h j+c h j e))+(f+p*3)) :=
+    ((ownCode h t j e).sumCongr extCode).trans finSumFinEquiv
+  (origCode.sumCongr (Equiv.refl (Fin (3*j)))).trans finSumFinEquiv
 
 variable {h t j e f p : ℕ}
 
@@ -189,7 +191,10 @@ theorem prefix_independent (d : Data h t j e f p)
     LinearIndependent ℂ (fun i : Fin k =>
       ((minor d sel).map (Int.castRingHom ℂ)).col (Fin.castLE hk i)) :=
   (Matrix.mulVec_injective_iff.mp (Matrix.mulVec_injective_iff_isUnit.mpr
-    hc.independent)).comp (Fin.castLE hk) (Fin.castLE_injective hk)
+    hc.independent)).comp (Fin.castLE hk) (by
+      intro i k H
+      apply Fin.ext
+      exact congrArg Fin.val H)
 
 /-- An exact certified template produces a genuine nonzero parameter
 at which the original quadratic matrix spans. -/
