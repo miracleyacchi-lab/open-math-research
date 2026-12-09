@@ -1,0 +1,22 @@
+{
+  "date_jst": "2026-12-09",
+  "status": "M paper proof; C exact finite arithmetic regression; O original H2 open",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2",
+  "all_size_theorem": "For actual E with 4|a and e=2^s*v, s>=1, every nonbase odd d>1 divisor of v has H(C_d)>=7.",
+  "H2_consequence": "e=2v: Y>=7*tau(v)-3 and X>=5; e=4v: Y>=7*tau(v)-1 and X>=6.",
+  "script": "python3 check.py",
+  "result": "PASS",
+  "arithmetic_counts": {
+    "packet_samples": 100,
+    "leaf_candidates_prime_below_79": 4,
+    "true_five_source_leaf_controls": 2
+  },
+  "proof_status": "No uniform a or e or leaf bound proved",
+  "lean_status": "Not compiled; no new kernel/axiom audit",
+  "official_checker": "Not run; no Left to Solve submission",
+  "hashes": {
+    "PROOF.md": "528985e8524d593f9fa8683db37e67e290dc1b3b644bef007e19f20d4aa44cf5",
+    "check.py": "8b48c16482e329ede148920b77e519db5f0cac0e43d2cf7ef19d2bab2edcdda5",
+    "check_output.json": "ab5d4cac563dc9b59467e93a67db367a010abc9bec3f7ee03ed8d1b743a05ea5"
+  }
+}
