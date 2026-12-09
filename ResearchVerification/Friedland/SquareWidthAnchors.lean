@@ -23,7 +23,8 @@ theorem expected_step_le (a m : ℕ) (ha : 2 ≤ a) (hm : 0 < m) :
   have h : (b+2)*m*m ≤ r*(b+2*m) := by
     dsimp [r, expected]
     rw [hden]
-    exact (ceilDiv_le_iff_le_mul hd).mp le_rfl
+    simpa only [Nat.mul_comm] using
+      (ceilDiv_le_iff_le_mul hd).mp (le_refl ((b+2)*m*m ⌈/⌉ (b+2*m)))
   unfold expected at ⊢
   rw [hden']
   change (b+2)*(m+2)*(m+2) ⌈/⌉ (b+2*m+4) ≤ r+(b+2)
@@ -37,7 +38,9 @@ theorem expected_step_le (a m : ℕ) (ha : 2 ≤ a) (hm : 0 < m) :
         Nat.mul_le_mul_right _ (Nat.add_le_add_right h _)
       _ = _ := by ring
   by_contra! hbad
-  exact (not_lt_of_ge hc) (mul_lt_mul_of_pos_right hbad hd)
+  have hbad' : (r+(b+2))*(b+2*m+4) < (b+2)*(m+2)*(m+2) := by
+    simpa only [Nat.mul_comm] using hbad
+  exact (not_lt_of_ge hc) (mul_lt_mul_of_pos_right hbad' hd)
 
 /-- Exact rounding with a positive correction of at most one denominator. -/
 theorem ceil_of_small_correction (N L C D : ℕ) (hD : 0 < D) (hC : 0 < C)
@@ -53,10 +56,12 @@ theorem ceil_of_small_correction (N L C D : ℕ) (hD : 0 < D) (hC : 0 < C)
         _ = (L+1)*D := by ring
         _ ≤ (4*(L/4+1))*D := Nat.mul_le_mul_right D hgap
         _ = _ := by ring
+    rw [Nat.mul_comm D (L/4+1)]
     omega
   · by_contra! hn
     have hr : N ⌈/⌉ D ≤ L/4 := by omega
     have hN := (ceilDiv_le_iff_le_mul hD).mp hr
+    rw [Nat.mul_comm D (L/4)] at hN
     have hgap : 4*(L/4) ≤ L := by omega
     have h1 : 4*N ≤ L*D := by
       calc
@@ -93,6 +98,38 @@ theorem expected_step_eq_of_tail (a m : ℕ) (ha : 3 ≤ a) (hm : a ≤ m)
   rw [hw, expected_tail_formula b (k+2) hb hc', expected_tail_formula b k hb hc]
   rw [show (b+2)*(b+4+2*(k+2)) = (b+2)*(b+4+2*k)+4*(b+2) by ring]
   omega
+
+/-- The actual expected point count meets the arithmetic threshold of the
+width-two border theorem. This does not assert the geometric border theorem. -/
+theorem expected_border_budget (a m : ℕ) (ha : 2 ≤ a) (hm : a ≤ m) :
+    a*(2*m-a+2) ≤ 4*expected a m := by
+  obtain ⟨b, rfl⟩ : ∃ b : ℕ, a = b+2 := ⟨a-2, by omega⟩
+  obtain ⟨k, rfl⟩ : ∃ k : ℕ, m = b+2+k := ⟨m-(b+2), by omega⟩
+  let D := b+2*(b+2+k)
+  let r := expected (b+2) (b+2+k)
+  have hD : 0<D := by
+    dsimp [D]
+    omega
+  have hd : b+2+(b+2+k)+(b+2+k)-2 = D := by
+    dsimp [D]
+    omega
+  have hn : (b+2)*(b+2+k)*(b+2+k) ≤ D*r := by
+    dsimp [r, expected]
+    rw [hd]
+    exact (ceilDiv_le_iff_le_mul hD).mp le_rfl
+  have hmul : ((b+2)*(b+4+2*k))*D ≤ (4*r)*D := by
+    calc
+      _ ≤ ((b+2)*(b+4+2*k))*D + (b+2)*b*b := Nat.le_add_right _ _
+      _ = 4*((b+2)*(b+2+k)*(b+2+k)) := by
+        dsimp [D]
+        ring
+      _ ≤ 4*(D*r) := Nat.mul_le_mul_left 4 hn
+      _ = _ := by ring
+  have h : 2*(b+2+k)-(b+2)+2 = b+4+2*k := by omega
+  rw [h]
+  change (b+2)*(b+4+2*k) ≤ 4*r
+  by_contra! hbad
+  exact (not_lt_of_ge hmul) (mul_lt_mul_of_pos_right hbad hD)
 
 /-- Exact seeds on both parities: either of the first two widths, or a
 strictly smaller increase than a relative to the preceding width. -/
@@ -175,6 +212,7 @@ theorem literal_h2_of_finite_anchors
 
 #print axioms expected_step_le
 #print axioms expected_step_eq_of_tail
+#print axioms expected_border_budget
 #print axioms all_widths_of_anchors
 #print axioms literal_h2_of_finite_anchors
 
