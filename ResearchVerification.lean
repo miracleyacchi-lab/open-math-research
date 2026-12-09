@@ -334,3 +334,4 @@ import ResearchVerification.Friedland.SatelliteCrossData0
 import ResearchVerification.Friedland.SatelliteCrossData1
 import ResearchVerification.Friedland.SatelliteCrossData2
 import ResearchVerification.Friedland.SatelliteCrossData3
+import ResearchVerification.Friedland.SatelliteCrossCertificates

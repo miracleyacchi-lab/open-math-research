@@ -39,7 +39,8 @@ theorem dependency_identity {I U V : Type} [Fintype U]
     (A B D : Matrix I U ℂ) (W : Matrix U V ℂ) (hW : A*W=0) :
     quadratic A B D*coefficients W = (X () : Poly) • augmented A B D W := by
   classical
-  ext i j
+  apply Matrix.ext
+  intro i j
   rw [Matrix.mul_apply]
   rcases j with j|j
   · change (∑ k,quadratic A B D i k*(if k=j then (X () : Poly) else 0))=
@@ -151,9 +152,13 @@ theorem actual_tangent (x : R → I → ℂ) (y : R → J → ℂ) (z : R → C 
         (secondDerivative (I:=I) dy dz)).map (eval (fun _ => e)) =
       tangent x (fun t j => y t j+e*dy t j) (fun t k => z t k+e*dz t k) := by
   ext q col
-  rcases col with ⟨t,i|j|k⟩ <;>
-    simp only [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,
-      map_add,map_mul,map_pow,eval_C,eval_X] <;> split <;> simp_all <;> ring
+  rcases col with ⟨t,i|j|k⟩
+  · by_cases h : i=q.1 <;>
+      simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h] <;> ring
+  · by_cases h : j=q.2.1 <;>
+      simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h] <;> ring
+  · by_cases h : k=q.2.2 <;>
+      simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h] <;> ring
 
 end Tangent
 
