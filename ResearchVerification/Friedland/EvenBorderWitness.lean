@@ -35,6 +35,7 @@ theorem eval_first (F : I × J × C → K) (i : I) (y : J → K) (z : C → K) :
       · simp [unit,hh]
     _ = _ := by simp [Fintype.sum_prod_type]
 
+omit [DecidableEq C] in
 theorem eval_first_second (F : I × J × C → K) (i : I) (j : J) (z : C → K) :
     eval3 F (unit i) (unit j) z = ∑ k, F (i,j,k)*z k := by
   rw [eval_first]
@@ -49,6 +50,7 @@ theorem eval_first_second (F : I × J × C → K) (i : I) (j : J) (z : C → K) 
       · simp [unit,hh]
     _ = _ := by simp
 
+omit [DecidableEq J] in
 theorem eval_first_third (F : I × J × C → K) (i : I) (y : J → K) (k : C) :
     eval3 F (unit i) y (unit k) = ∑ j, F (i,j,k)*y j := by
   rw [eval_first]

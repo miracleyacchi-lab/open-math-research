@@ -69,13 +69,13 @@ theorem base_of_spans {H S : Type} [Fintype H] [DecidableEq H] [Fintype S]
     rcases d with i'|j'|k'
     · by_cases he : i'=i <;>
         simp [Matrix.map_apply,Matrix.submatrix_apply,fullMatrix,oldRow,oldCol,
-          tangent,xp,yp,zp,x,he]
+          tangent,yp,zp,x,he]
     · by_cases he : j'=j <;>
         simp [Matrix.map_apply,Matrix.submatrix_apply,fullMatrix,oldRow,oldCol,
-          tangent,xp,yp,zp,x,he]
+          tangent,xp,zp,x,he]
     · by_cases he : k'=k <;>
         simp [Matrix.map_apply,Matrix.submatrix_apply,fullMatrix,oldRow,oldCol,
-          tangent,xp,yp,zp,x,he]
+          tangent,xp,yp,x,he]
   refine ⟨x,?_⟩
   rw [hm]
   intro T
