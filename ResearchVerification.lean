@@ -327,3 +327,4 @@ import ResearchVerification.Friedland.SchurRank
 import ResearchVerification.Friedland.FourSliceReused
 import ResearchVerification.Friedland.PencilBlockRank
 import ResearchVerification.Friedland.H2AnchorEquivalence
+import ResearchVerification.Friedland.RationalRadialIncidence
