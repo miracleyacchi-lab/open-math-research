@@ -1,0 +1,13 @@
+PASS 8 10 4 4 2 [2, 0] 1009 pole_rank 2 derivative_ranks [2] rhs_ranks [2]
+PASS 8 10 4 4 2 [2, 0] 1013 pole_rank 2 derivative_ranks [2] rhs_ranks [2]
+PASS 9 12 6 6 3 [3, 0] 1009 pole_rank 3 derivative_ranks [3] rhs_ranks [3]
+PASS 9 12 6 6 3 [3, 0] 1013 pole_rank 3 derivative_ranks [3] rhs_ranks [3]
+PASS 9 14 6 8 4 [2, 2, 0] 1009 pole_rank 4 derivative_ranks [2, 2] rhs_ranks [2, 2]
+PASS 9 14 6 8 4 [2, 2, 0] 1013 pole_rank 4 derivative_ranks [2, 2] rhs_ranks [2, 2]
+PASS 11 16 8 12 5 [3, 2, 0] 1009 pole_rank 5 derivative_ranks [3, 2] rhs_ranks [3, 2]
+PASS 11 16 8 12 5 [3, 2, 0] 1013 pole_rank 5 derivative_ranks [3, 2] rhs_ranks [3, 2]
+PASS 15 20 10 18 6 [3, 3, 0] 1009 pole_rank 6 derivative_ranks [3, 3] rhs_ranks [3, 3]
+PASS 15 20 10 18 6 [3, 3, 0] 1013 pole_rank 6 derivative_ranks [3, 3] rhs_ranks [3, 3]
+completed 10 of 10
+GROUP STOP 1009 AssertionError(('old detector rank', 23, 24))
+GROUP 6x14x18 1013 old detector 24/24, pole 12/12, final detector 36 /36, all literal conormal equations pass
