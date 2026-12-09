@@ -340,3 +340,5 @@ import ResearchVerification.Friedland.SatellitePivotDependencies
 import ResearchVerification.Friedland.CompactModularElimination
 import ResearchVerification.Friedland.SatelliteJetTemplates
 import ResearchVerification.Friedland.SatelliteJetDataPilot
+import ResearchVerification.Friedland.SatellitePrefixRank
+import ResearchVerification.Friedland.SatelliteTriangularTiles
