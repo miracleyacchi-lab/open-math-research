@@ -326,3 +326,4 @@ import ResearchVerification.Friedland.AmbientMinrank
 import ResearchVerification.Friedland.SchurRank
 import ResearchVerification.Friedland.FourSliceReused
 import ResearchVerification.Friedland.PencilBlockRank
+import ResearchVerification.Friedland.H2AnchorEquivalence

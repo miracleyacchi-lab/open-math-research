@@ -146,6 +146,7 @@ theorem lower_bound (q p : ℕ) (A B : Matrix J C ℂ)
     have hr' : (pencil T' A B).rank=(pencil T A B).rank :=
       (conjugate_rank T₀ S V A B hVS hSV).trans hr₀
     rw [hr'] at H
+    have Hmu := hp mu
     rw [Nat.succ_mul]
     omega
 
