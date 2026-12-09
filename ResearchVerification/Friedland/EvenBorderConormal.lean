@@ -138,7 +138,7 @@ theorem even_conormal
       (∑ b : C, δ⁻¹*(z (j.val,.inr b)-z (i,.inr b))*q i (.inl b)))=0
     rw [hpSum,hqSum]
     calc
-      _ = δ⁻¹*(P+Q+c i*δ) := by field_simp [hd] <;> ring
+      _ = δ⁻¹*(P+Q+c i*δ) := by field_simp [hd]; ring
       _ = 0 := by rw [hlin,mul_zero]
   have hall (i : Slice G) : p i=0 ∧ q i=0 ∧ c i=0 := by
     let f : ReservedBorder.Coeff C → ℂ := fun x =>

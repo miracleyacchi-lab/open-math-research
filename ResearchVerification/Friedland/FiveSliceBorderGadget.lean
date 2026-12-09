@@ -82,13 +82,16 @@ theorem exact_integer_product (i j : Fin 15) :
     decide +kernel
   exact h i j
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
 theorem exact_left_inverse_mod :
     leftInverse.map (Int.castRingHom (ZMod 101)) *
       gadget.map (Int.castRingHom (ZMod 101)) = 1 := by
   rw [← Matrix.map_mul]
   ext i j
-  change (((leftInverse*gadget) i j : ℤ) : ZMod 101) = (1 : Matrix (Fin 15) (Fin 15) (ZMod 101)) i j
-  rw [exact_integer_product]
+  simp only [Matrix.map_apply,Int.castRingHom_apply,exact_integer_product,Int.cast_add,Int.cast_mul]
+  have hz : (101 : ZMod 101)=0 := by decide
+  rw [hz,zero_mul,add_zero]
   by_cases h : i=j <;> simp [h,Matrix.one_apply]
 
 set_option maxRecDepth 4096 in

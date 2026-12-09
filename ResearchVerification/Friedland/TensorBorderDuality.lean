@@ -78,7 +78,11 @@ theorem sum_extension {K : Type*} [Semiring K]
     (f : BorderRow A B H → K) (w : FullRow A B H → K) :
     (∑ q : FullRow A B H, extendBorder f q*w q) =
       ∑ q : BorderRow A B H, f q*w (newRow q) := by
-  simp [Fintype.sum_prod_type,Fintype.sum_sum_type,extendBorder,newRow,add_comm]
+  simp only [Fintype.sum_prod_type,Fintype.sum_sum_type,extendBorder,newRow,zero_mul,
+    Finset.sum_const_zero,zero_add]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact add_comm _ _
 
 /-- Zero of every old-old-zero conormal proves surjectivity of the
 literal projected matrix on the border coordinates. -/
