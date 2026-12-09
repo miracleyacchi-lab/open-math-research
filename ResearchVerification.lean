@@ -347,3 +347,4 @@ import ResearchVerification.Friedland.SquareGroupedArithmetic
 import ResearchVerification.Friedland.TripleOwnConormal
 import ResearchVerification.Friedland.TripleMarkedRankCharts
 import ResearchVerification.Friedland.TripleSecantPolynomialChart
+import ResearchVerification.Friedland.TripleDirectionCharts
