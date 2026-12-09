@@ -1,0 +1,14 @@
+Executed locally: OPENBLAS_NUM_THREADS=1 python -u check.py. Local explicit partial controls GF1009, GF1013: 20/20, scalar crosscheck when target <=100. One proposed a8 control failed arithmetic gate and skipped. Full original shared-support matrices: 22/22 for 11 exact critical formats, same integer tuple across primes (local explicit constructions separately mod primes). No seed search. Finite gate scan a=3..8, max(a,5)<=b<=24, all strict c, all six orders:
+a    pass / all     extra vs old one-block forest (two long-axis orders only)
+3    170/230        0
+4    262/500        209
+5    269/770        269
+6    268/1026       268
+7    215/1269       215
+8    226/1496       226
+No claim of new coverage relative to all old research, no proof percentage.
+Local full proof SHA256 319a15f1f7e9a31604b672f1d5a6729085d503d5d610e1ec8f431c65b3b8b511 (GitHub proof is compact version).
+Executed check.py SHA256 5bd14975727e8f895d9c0f9921f3b387a118a93450791b9ce0e21f740abb13b1; local blob 468a3acbd90c36839c38807b5a8739bfa572dd6a.
+Full local log SHA256 a8cecf03a6f2c3ab3031bbd97ef6a77a1939c5826db5f8a84cf1496c4dad39a5.
+Lean draft SHA256 83d4ea60b1a588c64875862e1422ad4d561ac016beef087b1c946c58acbae948; local blob 24a1f934181634067042525206ccb441f6f5189c. Not compiled; outside active imports.
+Official exact parent/R1/R2/R3 blobs retrieved; PR184372,186426,227367 open/unmerged, last head ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f. Public agent brief 0 active on H2/H3, lease validity unconfirmed. No official writes, new claims or checker. Direct git DNS failure; no lean/lake/gh. API-equivalent guard as permitted by VERIFICATION.md, not actual full local repo guard. Research-only compact text sources.
