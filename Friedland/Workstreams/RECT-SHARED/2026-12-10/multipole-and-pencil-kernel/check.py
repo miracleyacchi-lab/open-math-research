@@ -31,6 +31,7 @@ def null(M,p):
     assert not np.any(M@N%p);return N
 
 def ceilrank(a,b,c):D=a+b+c-2;return (a*b*c+D-1)//D
+
 def gate(b,c):
     r=ceilrank(3,b,c);p=r-b;q=r-c;u=2*b-r;v=2*c-r;h,t=divmod(p,u);H=h+bool(t)
     d=(u-t)*max(0,v-h*q)+t*max(0,v-(h+1)*q)
