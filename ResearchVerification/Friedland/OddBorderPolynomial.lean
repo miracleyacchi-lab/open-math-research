@@ -31,22 +31,21 @@ theorem dd_coeff (t : ℂ) (n k : ℕ) :
   | zero => simp [dd]
   | succ n ih =>
     cases k with
-    | zero => simp [dd]
+    | zero =>
+      rw [dd,coeff_add,coeff_X_mul_zero,zero_add,coeff_C]
+      simp
     | succ k =>
       rw [dd,coeff_add,coeff_X_mul,ih]
-      simp only [coeff_C,Nat.succ_ne_zero,if_false,add_zero,Nat.succ_lt_succ_iff]
-      congr 1
-      omega
+      have he : n-1-k = n+1-1-(k+1) := by omega
+      simp only [coeff_C,Nat.succ_ne_zero,if_false,add_zero,Nat.succ_lt_succ_iff,he]
 
 noncomputable def shifted (t : ℂ) (n : ℕ) : Polynomial ℂ :=
   (X+C t)*dd t n
 
 theorem shifted_coeff_zero (t : ℂ) (n : ℕ) (hn : 0<n) :
     (shifted t n).coeff 0 = t^n := by
-  simp [shifted,add_mul,dd_coeff,hn]
-  obtain ⟨k,rfl⟩ : ∃ k, n=k+1 := ⟨n-1,by omega⟩
-  rw [pow_succ]
-  ring
+  rw [shifted,add_mul,coeff_add,coeff_X_mul_zero,zero_add,coeff_C_mul,dd_coeff,if_pos hn]
+  rw [Nat.sub_zero,← pow_succ',show n-1+1=n by omega]
 
 theorem shifted_coeff_succ (t : ℂ) (n k : ℕ) :
     (shifted t n).coeff (k+1) =
@@ -108,7 +107,7 @@ noncomputable def equation (s : ℕ) (t c pstar qstar : ℂ)
     (p q : Fin (s-1) → ℂ) : Polynomial ℂ :=
   low s t c pstar qstar p + ∑ b, C (q b)*shifted t (s+1+b.val)
 
-theorem low_above (s : ℕ) (hs : 3≤s) (t c pstar qstar : ℂ)
+theorem low_above (s : ℕ) (hs : 3 ≤ s) (t c pstar qstar : ℂ)
     (p : Fin (s-1) → ℂ) (k : ℕ) (hk : s<k) :
     (low s t c pstar qstar p).coeff k=0 := by
   simp only [low,coeff_add,coeff_C_mul,finsetSum_coeff]
@@ -121,7 +120,7 @@ theorem low_above (s : ℕ) (hs : 3≤s) (t c pstar qstar : ℂ)
   have hlt := b.isLt
   simp [dd_coeff,show ¬k<b.val+3 by omega]
 
-theorem equation_above (s : ℕ) (hs : 3≤s) (t c pstar qstar : ℂ)
+theorem equation_above (s : ℕ) (hs : 3 ≤ s) (t c pstar qstar : ℂ)
     (p q : Fin (s-1) → ℂ) (k : ℕ) (hk : 2*s-1<k) :
     (equation s t c pstar qstar p q).coeff k=0 := by
   simp only [equation,coeff_add,finsetSum_coeff,coeff_C_mul,
@@ -133,7 +132,7 @@ theorem equation_above (s : ℕ) (hs : 3≤s) (t c pstar qstar : ℂ)
 
 /-- Root-count argument for the actual 2s other heads, with no
 assumption of generic independence. -/
-theorem equation_zero_of_roots (s : ℕ) (hs : 3≤s) (t c pstar qstar : ℂ)
+theorem equation_zero_of_roots (s : ℕ) (hs : 3 ≤ s) (t c pstar qstar : ℂ)
     (p q : Fin (s-1) → ℂ) (nodes : Fin (2*s) → ℂ)
     (hinj : Function.Injective nodes)
     (hroots : ∀ i, (equation s t c pstar qstar p q).eval (nodes i)=0) :
@@ -158,7 +157,7 @@ theorem equation_zero_of_roots (s : ℕ) (hs : 3≤s) (t c pstar qstar : ℂ)
 coordinate is examined. The relation pstar=t^3*qstar is necessary,
 and becomes sufficient for eliminating all reserve terms once both
 coupled coordinates are killed. -/
-theorem coupled_relation (s : ℕ) (hs : 3≤s) (t c pstar qstar : ℂ)
+theorem coupled_relation (s : ℕ) (hs : 3 ≤ s) (t c pstar qstar : ℂ)
     (p q : Fin (s-1) → ℂ) (h : equation s t c pstar qstar p q=0) :
     q=0 ∧ pstar=t^3*qstar := by
   have hq : q=0 := by
@@ -188,7 +187,7 @@ theorem coupled_relation (s : ℕ) (hs : 3≤s) (t c pstar qstar : ℂ)
   rw [hsum] at h0
   exact ⟨hq,by linear_combination h0-t*h1⟩
 
-theorem reserved_zero (s : ℕ) (hs : 3≤s) (t c : ℂ)
+theorem reserved_zero (s : ℕ) (hs : 3 ≤ s) (t c : ℂ)
     (p q : Fin (s-1) → ℂ) (h : equation s t c 0 0 p q=0) :
     p=0 ∧ q=0 ∧ c=0 := by
   obtain ⟨hq,_⟩ := coupled_relation s hs t c 0 0 p q h
