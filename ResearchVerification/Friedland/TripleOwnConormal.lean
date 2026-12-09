@@ -39,8 +39,10 @@ theorem eval_left (s t : I → ℂ) (F : Tensor I) (i : I) (v : I → ℂ) :
     eval3 F (head s t i) v (ownY i)=
       ∑ j,v j*(F (0,j,i)+s i*F (1,j,i)+t i*F (2,j,i)) := by
   rw [ownY,OddBorderWitness.eval_third,Fin.sum_univ_three]
-  simp only [head,Matrix.cons_val_zero,Matrix.cons_val_one,
-    Matrix.cons_val_two,one_mul]
+  have h0 : head s t i 0=1 := rfl
+  have h1 : head s t i 1=s i := rfl
+  have h2 : head s t i 2=t i := rfl
+  rw [h0,h1,h2,one_mul]
   simp only [Finset.mul_sum,← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro j _
@@ -50,8 +52,10 @@ theorem eval_right (s t : I → ℂ) (F : Tensor I) (i : I) (w : I → ℂ) :
     eval3 F (head s t i) (ownY i) w=
       ∑ k,w k*(F (0,i,k)+s i*F (1,i,k)+t i*F (2,i,k)) := by
   rw [ownY,OddBorderWitness.eval_second,Fin.sum_univ_three]
-  simp only [head,Matrix.cons_val_zero,Matrix.cons_val_one,
-    Matrix.cons_val_two,one_mul]
+  have h0 : head s t i 0=1 := rfl
+  have h1 : head s t i 1=s i := rfl
+  have h2 : head s t i 2=t i := rfl
+  rw [h0,h1,h2,one_mul]
   simp only [Finset.mul_sum,← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro k _
@@ -192,9 +196,11 @@ theorem marked_lost {I : Type} (s t : I → ℂ)
   · intro hz
     by_contra! hh
     exact hGeneral i j k hij (Ne.symm hh.1) (Ne.symm hh.2) hz
-  · rintro (rfl|rfl)
-    · exact line_at_left s t i j
-    · exact line_at_right s t i j
+  · rintro (h|h)
+    · rw [h]
+      exact line_at_left s t i j
+    · rw [h]
+      exact line_at_right s t i j
 
 /-- A parabola gives the no-three-collinear condition with no
 exception beyond equality of the three parameters. -/
@@ -215,7 +221,7 @@ theorem parabola_general {I : Type} (s : I → ℂ) (hs : Function.Injective s) 
       (sub_ne_zero.mpr (fun h => hik (hs h).symm)))
     (sub_ne_zero.mpr (fun h => hjk (hs h).symm))
 
-def Lost {I : Type} (s t : I → ℂ) (x : Fin 3 → ℂ) :=
+abbrev Lost {I : Type} (s t : I → ℂ) (x : Fin 3 → ℂ) :=
   {q : I × I // q.1 ≠ q.2 ∧ secantEval s t x q.1 q.2=0}
 
 abbrev Other {I : Type} (k : I) := {i : I // i ≠ k}
@@ -241,8 +247,11 @@ noncomputable def markedLostEquiv {I : Type} (s t : I → ℂ)
     have H := (marked_lost s t hGeneral i j k hne).mp hzero
     rcases H with hi|hj
     · subst i
+      apply Subtype.ext
       simp
     · subst j
+      change i ≠ k at hne
+      apply Subtype.ext
       simp [hne]
   · intro u
     rcases u with j|i
@@ -255,9 +264,8 @@ theorem marked_lost_card {I : Type} [Fintype I] (s t : I → ℂ)
       secantEval s t (head s t k) i j ≠ 0) (k : I) :
     Nat.card (Lost s t (head s t k))=2*(Fintype.card I-1) := by
   classical
-  let : Fintype (Lost s t (head s t k)) := Fintype.ofFinite _
-  have H := Fintype.card_congr (markedLostEquiv s t hGeneral k)
-  rw [Nat.card_eq_fintype_card,H,Fintype.card_sum]
+  rw [Nat.card_congr (markedLostEquiv s t hGeneral k),
+    Nat.card_eq_fintype_card,Fintype.card_sum]
   have h : Fintype.card (Other k)=Fintype.card I-1 := by
     rw [Fintype.card_subtype_compl (fun i : I => i=k),Fintype.card_subtype_eq]
   rw [h]

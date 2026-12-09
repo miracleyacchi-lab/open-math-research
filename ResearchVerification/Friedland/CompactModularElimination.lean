@@ -50,19 +50,21 @@ theorem clear_entry {n : ℕ} (A : Table n) (k i j : Fin n) :
       if k < i ∧ entry A i k % 101 ≠ 0 then
         (entry A k k*entry A i j-entry A i k*entry A k j)%101
       else entry A i j := by
-  unfold clearBelow
-  change (Vector.ofFn (fun i : Fin n =>
-    if k < i ∧ entry A i k % 101 ≠ 0 then
-      Vector.ofFn (fun j : Fin n =>
-        (entry A k k*entry A i j-entry A i k*entry A k j)%101)
-    else A[i.val]))[i.val][j.val] = _
-  rw [Vector.getElem_ofFn]
-  split
-  · rename_i h
-    rw [if_pos h,Vector.getElem_ofFn]
-  · rename_i h
+  have hrow : (clearBelow A k)[i.val] =
+      (if k < i ∧ entry A i k % 101 ≠ 0 then
+        Vector.ofFn (fun j : Fin n =>
+          (entry A k k*entry A i j-entry A i k*entry A k j)%101)
+      else A[i.val]) := by
+    unfold clearBelow
+    rw [Vector.getElem_ofFn]
+  by_cases h : k < i ∧ entry A i k % 101 ≠ 0
+  · rw [if_pos h] at hrow
+    rw [if_pos h]
+    have H := congrArg (fun row : Vector ℤ n => row[j.val]) hrow
+    simpa only [entry,Vector.getElem_ofFn] using H
+  · rw [if_neg h] at hrow
     rw [if_neg h]
-    rfl
+    exact congrArg (fun row : Vector ℤ n => row[j.val]) hrow
 
 def step {n : ℕ} (A : Table n) (kp : Fin n × Fin n) : Table n :=
   clearBelow (swapRows A kp.1 kp.2) kp.1
@@ -88,7 +90,10 @@ theorem clear_kernel {n : ℕ} (A : Table n) (k : Fin n)
   · have hi : (∑ j,(entry A i j : ZMod 101)*v j)=0 := congrFun hv i
     have hk : (∑ j,(entry A k j : ZMod 101)*v j)=0 := congrFun hv k
     change (∑ j,(entry (clearBelow A k) i j : ZMod 101)*v j)=0
-    simp only [clear_entry,if_pos h,ZMod.intCast_mod,Int.cast_sub,Int.cast_mul]
+    have hcast (z : ℤ) : ((z % 101 : ℤ) : ZMod 101) = (z : ZMod 101) :=
+      ZMod.intCast_mod z 101
+    simp only [clear_entry,if_pos h]
+    simp_rw [hcast,Int.cast_sub,Int.cast_mul]
     calc
       _ = (entry A k k : ZMod 101)*(∑ j,(entry A i j : ZMod 101)*v j) -
           (entry A i k : ZMod 101)*(∑ j,(entry A k j : ZMod 101)*v j) := by

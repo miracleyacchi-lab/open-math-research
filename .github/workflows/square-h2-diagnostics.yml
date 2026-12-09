@@ -39,14 +39,14 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate four strict module builds
+      - name: Isolate six strict module builds
         shell: bash
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/square-h2-diagnostics"
           printf 'commit\t%s\n' "$GITHUB_SHA" > "$out/status.tsv"
           failed=0
-          for short in CompactModularElimination SatelliteJetDataPilot SquareGroupedArithmetic TripleUnmarkedRankCover; do
+          for short in CompactModularElimination SatelliteJetDataPilot SquareGroupedArithmetic TripleOwnConormal TripleMarkedRankCharts TripleUnmarkedRankCover; do
             module="ResearchVerification.Friedland.$short"
             echo "::group::$module"
             set +e
