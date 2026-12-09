@@ -81,8 +81,7 @@ theorem normal_form (F : Axis B → Axis B → K) (t s : K) (Y Z : B → K)
   have h00 : F (.inl 0) (.inl 0) =
       t*(∑ k, p k*Z k)+s*(∑ j, q j*Y j)+c*t*s := by
     have h := hL (.inl 0)
-    simp only [leftArm, Fintype.sum_sum_type, Fin.sum_univ_two, point,
-      Fin.isValue, ↓reduceIte, mul_one] at h
+    simp [leftArm, Fintype.sum_sum_type, Fin.sum_univ_two, point] at h
     rw [hsum, h01] at h
     linear_combination h
   refine ⟨p,q,c,?_⟩
@@ -91,7 +90,7 @@ theorem normal_form (F : Axis B → Axis B → K) (t s : K) (Y Z : B → K)
   · fin_cases j <;> fin_cases k <;>
       simp [head, tail, h00, h01, h10, c] <;> ring
   · fin_cases j <;> simp [head, tail, hp, p]
-  · fin_cases k <;> simp [head, tail, hq, q]
+  · fin_cases k <;> simp [head, tail, hq, q, mul_comm]
   · simp [head, tail, hOld]
 
 /-- At a second extra point, the normal form gives the exact difference
@@ -136,7 +135,7 @@ theorem evaluate_normal (F : Axis B → Axis B → K) (t s : K)
     intro k _
     rw [h]
     ring
-  rw [H, prodSum, prodSum, prodSum, hh, ht, ht, hh, hh, hh]
+  simp only [H, prodSum, hh, ht]
   ring
 
 #print axioms normal_form
