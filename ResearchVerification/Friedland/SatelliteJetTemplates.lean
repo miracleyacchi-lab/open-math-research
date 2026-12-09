@@ -194,7 +194,7 @@ theorem prefix_independent (d : Data h t j e f p)
     hc.independent)).comp (Fin.castLE hk) (by
       intro i k H
       apply Fin.ext
-      exact congrArg Fin.val H)
+      exact congrArg (fun u : Fin (n h j e) => u.val) H)
 
 /-- An exact certified template produces a genuine nonzero parameter
 at which the original quadratic matrix spans. -/

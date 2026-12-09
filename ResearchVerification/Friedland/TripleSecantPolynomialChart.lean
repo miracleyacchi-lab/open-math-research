@@ -61,7 +61,7 @@ noncomputable def tensorChart [Fintype I] [DecidableEq I] {h : ℕ}
   if i=j then 0 else
     C (line s t i j l/(s j-s i))*lastChart s t e q L chi i j
 
-def pack {h : ℕ} {e : Fin h ↪ I} {q : Fin h × I} {L : Finset (Cell I)}
+noncomputable def pack {h : ℕ} {e : Fin h ↪ I} {q : Fin h × I} {L : Finset (Cell I)}
     (u : P → ℂ) (w : RowRankCharts.Param e q → ℂ)
     (F : Tensor I) (c : ℂ) : Param P e q L → ℂ
   | .inl p => u p

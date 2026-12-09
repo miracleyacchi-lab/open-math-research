@@ -44,7 +44,7 @@ noncomputable def tensorChart {k : I} {h : ℕ} (s t : I → ℂ)
   exact if i=j then 0 else
     C (line s t i j l/(s j-s i))*lastChart s t e q i j
 
-def pack {k : I} {h : ℕ} {e : Fin h ↪ Other k} {q : Fin h × Other k}
+noncomputable def pack {k : I} {h : ℕ} {e : Fin h ↪ Other k} {q : Fin h × Other k}
     (F : Tensor I) (scale : ℂ) (x : RowRankCharts.Param e q → ℂ) :
     Param e q → ℂ
   | .inl a => x a
@@ -80,7 +80,7 @@ theorem chart_recovers {k : I} {h : ℕ} (s t : I → ℂ)
         simp [lastChart,hij,pack]
       · by_cases hj : j=k
         · subst j
-          simp [lastChart,hij,hi,pack]
+          simp [lastChart,hij,pack]
         · have hn := hg i j k hij hi hj
           have hr := recover_last s t F hF (head s t k) i j hn
           calc
@@ -105,6 +105,7 @@ theorem chart_recovers {k : I} {h : ℕ} (s t : I → ℂ)
 /-- The finite family of marked charts covers every tensor with
 a nonzero complementary contraction, in the exact original
 normal form. The scale is a nonzero selected matrix entry. -/
+open scoped Classical in
 theorem covers_nonzero [Fintype I] (s t : I → ℂ)
     (hs : Function.Injective s)
     (hg : ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k →
@@ -129,7 +130,13 @@ theorem card_param [Fintype I] {k : I} {h : ℕ}
       (Fintype.card I-1-h)*h+(h*(Fintype.card I-1)-1)+2*(Fintype.card I-1) := by
   have ho : Fintype.card (Other k)=Fintype.card I-1 := by
     rw [Fintype.card_subtype_compl (fun i : I => i=k),Fintype.card_subtype_eq]
-  rw [Fintype.card_sum,RowRankCharts.card_param,Fintype.card_sum,ho]
+  have hrow := RowRankCharts.card_param e q
+  have hsum : Fintype.card (Other k ⊕ Other k) =
+      Fintype.card (Other k)+Fintype.card (Other k) := by
+    rw [Fintype.card_sum]
+  rw [Fintype.card_sum]
+  simp only [← Nat.card_eq_fintype_card] at hrow hsum ho ⊢
+  rw [ho] at hrow hsum
   omega
 
 open scoped Classical in
