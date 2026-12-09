@@ -311,3 +311,4 @@ import ResearchVerification.Friedland.OddEvenOrdinaryGrowth
 import ResearchVerification.Friedland.OddBorderMixedAssembly
 import ResearchVerification.Friedland.OddBorderSmallMixed
 import ResearchVerification.Friedland.OddMixedBlocks
+import ResearchVerification.Friedland.OddMixedGrowth
