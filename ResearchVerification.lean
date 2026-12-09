@@ -314,3 +314,4 @@ import ResearchVerification.Friedland.OddMixedBlocks
 import ResearchVerification.Friedland.OddMixedGrowth
 import ResearchVerification.Friedland.UniversalSquareGrowth
 import ResearchVerification.Friedland.RationalIncidence
+import ResearchVerification.Friedland.PairOwnConormal
