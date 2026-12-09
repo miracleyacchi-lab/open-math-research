@@ -306,3 +306,4 @@ import ResearchVerification.Friedland.OddBorderConormal
 import ResearchVerification.Friedland.OddBorderPairAssembly
 import ResearchVerification.Friedland.OddBorderCoupledAssembly
 import ResearchVerification.Friedland.OddBorderWitness
+import ResearchVerification.Friedland.OddSquareGrowth
