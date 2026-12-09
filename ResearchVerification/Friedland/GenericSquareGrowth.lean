@@ -12,9 +12,9 @@ open GroupedCollisionGlue TensorBorderGlue
 open scoped BigOperators
 open MvPolynomial
 
-variable {A B R : Type*} [Fintype R]
+variable {A B R : Type} [Fintype R]
 
-def Spans (A B R : Type*) [Fintype R] : Prop :=
+def Spans (A B R : Type) [Fintype R] : Prop :=
   ∃ X : R → A → ℂ, ∃ Y Z : R → B → ℂ,
     ∀ T : A → B → B → ℂ,
       ∃ u : R → A → ℂ, ∃ v w : R → B → ℂ,
@@ -22,7 +22,7 @@ def Spans (A B R : Type*) [Fintype R] : Prop :=
           X t i*(v t j*Z t k)+X t i*(Y t j*w t k))
 
 /-- Exact reindexing of the points and all tensor coordinates. -/
-theorem reindex {A' B' R' : Type*} [Fintype R']
+theorem reindex {A' B' R' : Type} [Fintype R']
     (ea : A' ≃ A) (eb : B' ≃ B) (er : R' ≃ R)
     (hs : Spans A B R) : Spans A' B' R' := by
   obtain ⟨X,Y,Z,h⟩ := hs
@@ -55,7 +55,7 @@ theorem spans_of_matrix (X : R → A → ℂ) (Y Z : R → B → ℂ)
 
 /-- An old span witness gives precisely the interior submatrix witness
 in the shared polynomial parameter space. -/
-theorem base_of_spans {H S : Type*} [Fintype H] [DecidableEq H] [Fintype S]
+theorem base_of_spans {H S : Type} [Fintype H] [DecidableEq H] [Fintype S]
     (hs : Spans A B R) : BaseWitness (A:=A) (B:=B) (H:=H) (R:=R) (S:=S) := by
   obtain ⟨X,Y,Z,h⟩ := hs
   let x : Param A B H R S → ℂ := fun p => match p with
@@ -89,7 +89,7 @@ theorem base_of_spans {H S : Type*} [Fintype H] [DecidableEq H] [Fintype S]
 
 /-- General one-step growth, with no compatibility hypothesis on the
 initial separate base and border specializations. -/
-theorem grow_spans {H S : Type*} [Fintype H] [DecidableEq H] [Fintype S]
+theorem grow_spans {H S : Type} [Fintype H] [DecidableEq H] [Fintype S]
     (hb : Spans A B R)
     (hr : BorderWitness (A:=A) (B:=B) (H:=H) (R:=R) (S:=S)) :
     Spans A (Axis B H) (Pt R S) := by

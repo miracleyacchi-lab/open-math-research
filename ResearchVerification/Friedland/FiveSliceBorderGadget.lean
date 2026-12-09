@@ -89,8 +89,8 @@ theorem exact_left_inverse_mod :
       gadget.map (Int.castRingHom (ZMod 101)) = 1 := by
   rw [← Matrix.map_mul]
   ext i j
-  simp only [Matrix.map_apply,Int.castRingHom_apply,exact_integer_product,Int.cast_add,Int.cast_mul]
-  have hz : (101 : ZMod 101)=0 := by decide
+  rw [Matrix.map_apply,exact_integer_product,map_add,map_mul]
+  have hz : (Int.castRingHom (ZMod 101)) (101 : ℤ)=0 := by decide
   rw [hz,zero_mul,add_zero]
   by_cases h : i=j <;> simp [h,Matrix.one_apply]
 

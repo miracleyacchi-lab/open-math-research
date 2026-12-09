@@ -19,6 +19,7 @@ variable {K I J C : Type*} [Field K] [Fintype I] [Fintype J] [Fintype C]
 def unit {A : Type*} [DecidableEq A] (a : A) (b : A) : K :=
   if b=a then 1 else 0
 
+omit [DecidableEq J] [DecidableEq C] in
 theorem eval_first (F : I × J × C → K) (i : I) (y : J → K) (z : C → K) :
     eval3 F (unit i) y z = ∑ j, ∑ k, F (i,j,k)*y j*z k := by
   unfold eval3
@@ -60,6 +61,7 @@ theorem eval_basis (F : I × J × C → K) (i : I) (j : J) (k : C) :
   rw [eval_first_second]
   simp [unit,mul_ite]
 
+omit [DecidableEq I] [DecidableEq J] [DecidableEq C] in
 theorem eval_add_first (F : I × J × C → K) (u v : I → K) (y : J → K) (z : C → K) :
     eval3 F (u+v) y z=eval3 F u y z+eval3 F v y z := by
   unfold eval3
