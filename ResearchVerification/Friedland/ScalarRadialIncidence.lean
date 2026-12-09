@@ -52,7 +52,7 @@ noncomputable def otherDen [Fintype J] [Fintype R] (M : J → C → MvPolynomial
 theorem specialize_poly {I : Type} (D A : MvPolynomial I ℂ)
     (x : I → ℂ) (h : eval x D ≠ 0) :
     specialize D x h (algebraMap (MvPolynomial I ℂ) (Localization.Away D) A) = eval x A := by
-  simp [specialize, MvPolynomial.aeval_eq_eval]
+  simp [specialize]
 
 /-- The missing coordinate uses the actual product of pivot denominators. -/
 noncomputable def chart [Fintype J] [Fintype C] [Fintype R]
@@ -60,9 +60,10 @@ noncomputable def chart [Fintype J] [Fintype C] [Fintype R]
     (p : Pattern J C R) (v : R × W J C) : Localization.Away (totalDen M p) := by
   classical
   exact if v.2 = p.2 v.1 then
-    algebraMap _ _ (numerator M p v.1) *
-      algebraMap _ _ (otherDen M p v.1) * IsLocalization.Away.invSelf (totalDen M p)
-  else algebraMap _ _ (freeVar p v.1 v.2)
+    algebraMap (MvPolynomial (Param P p) ℂ) (Localization.Away (totalDen M p)) (numerator M p v.1) *
+      algebraMap (MvPolynomial (Param P p) ℂ) (Localization.Away (totalDen M p)) (otherDen M p v.1) *
+        IsLocalization.Away.invSelf (totalDen M p)
+  else algebraMap (MvPolynomial (Param P p) ℂ) (Localization.Away (totalDen M p)) (freeVar p v.1 v.2)
 
 def pack (p : Pattern J C R) (x : P → ℂ) (v : R × W J C → ℂ) : Param P p → ℂ
   | .inl i => x i
@@ -192,10 +193,10 @@ theorem covers_bad [Fintype J] [Fintype C] [Fintype R]
       have he := erase_equation (fun i => eval x (M i j₀))
         (fun i => v (r,.inl i)) i₀ hz
       have hden : eval (pack p x v) (denominator M p r)=eval x (M i₀ j₀) := by
-        simp [denominator,hm,p,eval_lift]
+        simp only [denominator,hm,eval_lift]
       have hnum : eval (pack p x v) (numerator M p r) =
           -∑ i,eval x (M i j₀)*(if i=i₀ then 0 else v (r,.inl i)) := by
-        simp [numerator,hm,p,map_sum,map_mul,eval_lift,eval_free]
+        simp only [numerator,hm,map_neg,map_sum,map_mul,eval_lift,eval_free,Sum.inl.injEq]
       rw [hden,hnum,hm]
       exact ⟨h₀,he⟩
   obtain ⟨hh,hv⟩ := chart_recovers M p x v (fun r => (hcase r).1) (fun r => (hcase r).2)

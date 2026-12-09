@@ -89,9 +89,9 @@ noncomputable def chart {h : ℕ} (e : Fin h ↪ J) (q : Fin h × C)
     (i : J) (j : C) : MvPolynomial (Param e q) ℂ :=
   ∑ l,first e q i l*second e q l j
 
+open scoped Classical in
 /-- Exact number of variables; the normalization removes one entry
 from the otherwise free basis rows. -/
-open scoped Classical in
 theorem card_param [Fintype J] [Fintype C] {h : ℕ}
     (e : Fin h ↪ J) (q : Fin h × C) :
     Fintype.card (Param e q) =
@@ -128,7 +128,7 @@ theorem chart_of_factor {h : ℕ} (M : Matrix J C ℂ)
     by_cases he : (l,j)=q
     · have hl : l=q.1 := congrArg Prod.fst he
       have hj : j=q.2 := congrArg Prod.snd he
-      simp [second,he,hl,hj,hq]
+      simp [second,hl,hj,hq]
     · simp [second,he,x]
   refine ⟨x,?_⟩
   intro i j
@@ -141,8 +141,8 @@ theorem chart_of_factor {h : ℕ} (M : Matrix J C ℂ)
 /-- Every nonzero matrix of exact rank h belongs projectively to one
 of the finite family of these actual polynomial charts. -/
 theorem covers_nonzero [Fintype J] [Fintype C] (M : Matrix J C ℂ) (hM : M ≠ 0) :
-    ∃ (e : Fin M.rank ↪ J) (q : Fin M.rank × C) (λ : ℂ),
-      λ ≠ 0 ∧ ∃ x : Param e q → ℂ, ∀ i j,eval x (chart e q i j)=M i j/λ := by
+    ∃ (e : Fin M.rank ↪ J) (q : Fin M.rank × C) (scale : ℂ),
+      scale ≠ 0 ∧ ∃ x : Param e q → ℂ, ∀ i j,eval x (chart e q i j)=M i j/scale := by
   classical
   obtain ⟨e,A,B,hfac,hA,_⟩ := row_factor M
   have hB : ∃ l j,B l j ≠ 0 := by

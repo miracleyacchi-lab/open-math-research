@@ -79,6 +79,7 @@ theorem residual_bound_monotone (n u t H : ℤ)
   have Hprod := mul_nonneg (sub_nonneg.mpr htH) hcoef
   nlinarith only [Hprod]
 
+set_option maxHeartbeats 1000000 in
 theorem schur_four_bound (k u G h c x y z : ℤ)
     (hc : 0 ≤ c) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
     (hhk : h ≤ k) (hhu : h ≤ 2*u)

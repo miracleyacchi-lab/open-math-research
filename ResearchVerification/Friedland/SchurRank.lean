@@ -12,6 +12,7 @@ open scoped BigOperators Matrix
 variable {K I J U V : Type*} [Field K]
   [Fintype I] [Fintype J] [Fintype U] [Fintype V]
 
+omit [Fintype I] [Fintype U] in
 /-- The two restrictions of a block matrix applied to an actual vector. -/
 theorem block_inl (A : Matrix I J K) (B : Matrix I V K)
     (C : Matrix U J K) (D : Matrix U V K) (x : J ⊕ V → K) (i : I) :
@@ -19,6 +20,7 @@ theorem block_inl (A : Matrix I J K) (B : Matrix I V K)
       A.mulVec (fun j => x (.inl j)) i + B.mulVec (fun j => x (.inr j)) i := by
   simp [Matrix.mulVec,dotProduct,Fintype.sum_sum_type]
 
+omit [Fintype I] [Fintype U] in
 theorem block_inr (A : Matrix I J K) (B : Matrix I V K)
     (C : Matrix U J K) (D : Matrix U V K) (x : J ⊕ V → K) (i : U) :
     (fromBlocks A B C D).mulVec x (.inr i) =
@@ -72,13 +74,13 @@ theorem diagonal_rank (A : Matrix I J K) (D : Matrix U V K) :
     · apply Subtype.ext
       funext i
       change M.mulVec v (.inl i)=a.val i
-      simpa only [M,block_inl,v,Sum.elim_inl,zero_mulVec,Pi.zero_apply,add_zero] using congrFun hx i
+      simpa only [M,block_inl,v,Sum.elim_inl,zero_mulVec,Pi.zero_apply,add_zero,Matrix.mulVecLin_apply] using congrFun hx i
     · apply Subtype.ext
       funext i
       change M.mulVec v (.inr i)=d.val i
-      simpa only [M,block_inr,v,Sum.elim_inr,zero_mulVec,Pi.zero_apply,zero_add] using congrFun hy i
+      simpa only [M,block_inr,v,Sum.elim_inr,zero_mulVec,Pi.zero_apply,zero_add,Matrix.mulVecLin_apply] using congrFun hy i
   change Module.finrank K S=Module.finrank K P+Module.finrank K Q
-  exact (LinearEquiv.ofBijective f ⟨hinj,hsurj⟩).finrank_eq.trans (Module.finrank_prod K P Q)
+  exact (LinearEquiv.ofBijective f ⟨hinj,hsurj⟩).finrank_eq.trans Module.finrank_prod
 
 /-- A triangular block matrix has rank at least the sum of the
 two diagonal ranks. Off-diagonal entries need not be independent. -/
@@ -108,16 +110,21 @@ theorem upper_rank_ge (A : Matrix I J K) (B : Matrix I V K) (D : Matrix U V K) :
     apply Subtype.ext
     funext i
     change M.mulVec v (.inr i)=d.val i
-    simpa only [M,block_inr,v,Sum.elim_inr,zero_mulVec,Pi.zero_apply,zero_add] using congrFun hy i
+    simpa only [M,block_inr,v,Sum.elim_inr,zero_mulVec,Pi.zero_apply,zero_add,Matrix.mulVecLin_apply] using congrFun hy i
   have hin (a : P) : Sum.elim a.val (0 : U → K) ∈ S := by
     obtain ⟨x,hx⟩ := a.property
     refine ⟨Sum.elim x 0,?_⟩
     funext i
     rcases i with i|i
     · change M.mulVec (Sum.elim x 0) (.inl i)=a.val i
-      simpa only [M,block_inl,Sum.elim_inl,Sum.elim_inr,mulVec_zero,Pi.zero_apply,add_zero] using congrFun hx i
+      rw [M,block_inl]
+      change A.mulVec x i+B.mulVec (0 : V → K) i=a.val i
+      rw [mulVec_zero,Pi.zero_apply,add_zero]
+      simpa only [Matrix.mulVecLin_apply] using congrFun hx i
     · change M.mulVec (Sum.elim x 0) (.inr i)=0
-      simp only [M,block_inr,Sum.elim_inr,zero_mulVec,mulVec_zero,Pi.zero_apply,add_zero]
+      rw [M,block_inr]
+      change (0 : Matrix U J K).mulVec x i+D.mulVec (0 : V → K) i=0
+      simp
   let g : P →ₗ[K] S := {
     toFun := fun a => ⟨Sum.elim a.val 0,hin a⟩
     map_add' := by intro a b; apply Subtype.ext; funext i; cases i <;> simp
@@ -132,7 +139,7 @@ theorem upper_rank_ge (A : Matrix I J K) (B : Matrix I V K) (D : Matrix U V K) :
     funext i
     exact congrArg (fun x : LinearMap.ker f => x.val.val (.inl i)) h
   have H := f.finrank_range_add_finrank_ker
-  rw [LinearMap.range_eq_top.mpr hf,Submodule.finrank_top] at H
+  rw [LinearMap.range_eq_top.mpr hf,finrank_top] at H
   have H' := LinearMap.finrank_le_finrank_of_injective hinj
   change Module.finrank K P+Module.finrank K Q ≤ Module.finrank K S
   omega

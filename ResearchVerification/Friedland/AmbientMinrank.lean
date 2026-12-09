@@ -72,10 +72,10 @@ theorem radial_minrank (H : ℕ) (hH : 0 < H)
   refine ⟨fun r i => v (r,.inl i),fun r j => v (r,.inr j),?_⟩
   intro M hMr hrad
   by_contra hM
-  obtain ⟨e,q,λ,hλ,x,hx⟩ := RowRankCharts.covers_nonzero M hM
+  obtain ⟨e,q,scale,hscale,x,hx⟩ := RowRankCharts.covers_nonzero M hM
   let k : K := ⟨⟨M.rank,by omega⟩,e,q⟩
   have hx' (i : J) (j : C) :
-      eval x (RowRankCharts.chart k.2.1 k.2.2 i j)=M i j/λ := hx i j
+      eval x (RowRankCharts.chart k.2.1 k.2.2 i j)=M i j/scale := hx i j
   have hentry : ∃ i j,M i j ≠ 0 := by
     by_contra! he
     apply hM
@@ -83,12 +83,12 @@ theorem radial_minrank (H : ℕ) (hH : 0 < H)
     exact he i j
   obtain ⟨i,j,hij⟩ := hentry
   have hnonzero : ∃ i j,eval x (RowRankCharts.chart k.2.1 k.2.2 i j) ≠ 0 :=
-    ⟨i,j,by rw [hx']; exact div_ne_zero hij hλ⟩
+    ⟨i,j,by rw [hx']; exact div_ne_zero hij hscale⟩
   have hbad (r : R) :
       (∑ i,∑ j,eval x (RowRankCharts.chart k.2.1 k.2.2 i j)*v (r,.inl i)*v (r,.inr j))=0 := by
     simp_rw [hx']
-    have he : (∑ i,∑ j,M i j/λ*v (r,.inl i)*v (r,.inr j))=
-        (∑ i,∑ j,M i j*v (r,.inl i)*v (r,.inr j))/λ := by
+    have he : (∑ i,∑ j,M i j/scale*v (r,.inl i)*v (r,.inr j))=
+        (∑ i,∑ j,M i j*v (r,.inl i)*v (r,.inr j))/scale := by
       rw [Finset.sum_div]
       apply Finset.sum_congr rfl
       intro i _
