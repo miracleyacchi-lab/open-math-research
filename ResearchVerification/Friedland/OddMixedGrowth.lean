@@ -65,14 +65,16 @@ theorem node_injective (b g : ℕ) : Function.Injective (node b g) := by
     have hi := i.isLt
     have hj := j.isLt
     change b+4*k.val+i.val+1=b+4*l.val+j.val+1 at h
-    exact Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))
+    have hk : k.val=l.val := by omega
+    have hij : i.val=j.val := by omega
+    exact Prod.ext (Fin.ext hk) (Fin.ext hij)
 
 /-- Terminal block of size b with d old points, followed by g
 four-slice blocks. The numerical inequality 4d <= 3b+3
 is exactly what is needed for the rounded rank budget. -/
 theorem width_step_of_terminal (s m n b d g : ℕ)
     (hs : 3 ≤ s) (hm : 2*s+1 ≤ m) (hn : m-s=2*n+1)
-    (ha : 2*s+1=b+4*g) (hd : 4*d≤3*b+3)
+    (ha : 2*s+1=b+4*g) (hd : 4*d ≤ 3*b+3)
     (X₀ : Fin d → Fin b → ℂ) (Y₀ Z₀ : Fin d → Fin 2 → ℂ)
     (h₀ : MixedDetector (fun i : Fin b => ((i.val+1:ℕ):ℂ)) X₀ Y₀ Z₀)
     (hr : SquareWidthAnchors.expected (2*s+1) (m+2)=
@@ -84,7 +86,7 @@ theorem width_step_of_terminal (s m n b d g : ℕ)
   let I := Fin a
   let J := Fin b ⊕ (Fin g × Fin 4)
   let S := Fin d ⊕ (Fin g × Fin 3)
-  let e : I ≃ J := Fintype.equivOfCardEq (by simp [I,J,a,ha])
+  let e : I ≃ J := Fintype.equivOfCardEq (by simp [I,J,a,ha,Nat.mul_comm])
   let t : I → ℂ := fun i => (node b g (e i):ℂ)
   let T (k : Fin g) (i : Fin 4) : ℝ := ((b+4*k.val+i.val+1:ℕ):ℝ)
   have hTpos (k : Fin g) (i : Fin 4) : 0<T k i := by
@@ -122,11 +124,11 @@ theorem width_step_of_terminal (s m n b d g : ℕ)
     have H : (node b g (e i))^2=(node b g (e j))^2 := by
       dsimp [t] at h
       exact_mod_cast h
-    exact (Nat.pow_left_inj (by decide : (2:ℕ)≠0)).mp H
+    exact (Nat.pow_left_inj (by decide : (2:ℕ) ≠ 0)).mp H
   have ha1 : 1<a := by dsimp [a]; omega
   let _ : NeZero a := ⟨by omega⟩
   let next : I ≃ I := Equiv.addRight (1:I)
-  have hnext (i : I) : next i≠i := by
+  have hnext (i : I) : next i ≠ i := by
     intro h
     change i+1=i at h
     have he : (1:I)=0 := add_left_cancel (h.trans (add_zero i).symm)
@@ -138,20 +140,20 @@ theorem width_step_of_terminal (s m n b d g : ℕ)
     simp at H
   have hdet := mixed_assemble (D:=Fin n) next hnext t t ht ht2 ht _ _ _ hmixed
   let R := (I × Fin n) ⊕ S
-  have hbudget : Fintype.card R≤SquareWidthAnchors.expected a m := by
+  have hbudget : Fintype.card R ≤ SquareWidthAnchors.expected a m := by
     have H := SquareWidthAnchors.expected_border_budget a m (by dsimp [a]; omega)
       (by exact hm)
     have hwidth : 2*m-a+2=4*n+3 := by dsimp [a]; omega
     rw [hwidth,show a*(4*n+3)=4*(a*n)+3*a by ring] at H
-    have hd' : 4*(d+g*3)≤3*a+3 := by dsimp [a]; omega
-    have h : a*n+(d+g*3)≤SquareWidthAnchors.expected a m := by omega
+    have hd' : 4*(d+g*3) ≤ 3*a+3 := by dsimp [a]; omega
+    have h : a*n+(d+g*3) ≤ SquareWidthAnchors.expected a m := by omega
     simpa [R,I,S] using h
   have hD : Fintype.card (Ordinary (Fin n))=m-s := by
     simp [Ordinary,hn,Nat.mul_comm]
   exact OddSquareGrowth.odd_width_step_of_detector s m hs hm hD hbudget t ht
     _ _ _ hdet hr hb
 
-theorem odd_ordinary_step (s m n : ℕ) (hs : 3 ≤ s) (hm : 2*s+1≤m)
+theorem odd_ordinary_step (s m n : ℕ) (hs : 3 ≤ s) (hm : 2*s+1 ≤ m)
     (hn : m-s=2*n+1)
     (hr : SquareWidthAnchors.expected (2*s+1) (m+2)=
       SquareWidthAnchors.expected (2*s+1) m+(2*s+1))

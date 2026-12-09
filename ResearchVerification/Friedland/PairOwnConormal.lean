@@ -48,7 +48,7 @@ def space {I U : Type} (t : I → ℂ) : Submodule ℂ (Tensor I U) where
       linear_combination a*hFc j i
 
 abbrev Same {I : Type} (t : I → ℂ) :=
-  {p : I × I // p.1≠p.2 ∧ t p.1=t p.2}
+  {p : I × I // p.1 ≠ p.2 ∧ t p.1=t p.2}
 
 abbrev Coord {I : Type} (U : Type) (t : I → ℂ) :=
   (Fin 2 × U × U) ⊕ ((I × U) ⊕ ((U × I) ⊕ Same t))
@@ -120,7 +120,7 @@ noncomputable def raw {I U : Type} (t : I → ℂ) (f : Coord U t → ℂ) :
     | .inr j,.inr k => f (.inl (s,j,k))
     | .inl j,.inr k => coeff (t j) (f (.inr (.inl (j,k)))) s
     | .inr j,.inl k => coeff (t k) (f (.inr (.inr (.inl (j,k))))) s
-    | .inl j,.inl k => if h : j≠k ∧ t j=t k then
+    | .inl j,.inl k => if h : j ≠ k ∧ t j=t k then
         coeff (t j) (f (.inr (.inr (.inr ⟨(j,k),h⟩)))) s
       else 0
 
@@ -132,11 +132,11 @@ theorem raw_conditions {I U : Type} (t : I → ℂ) (f : Coord U t → ℂ) :
     simp [raw]
   · intro i k
     rcases k with k|k
-    · by_cases h : i≠k ∧ t i=t k <;> simp [raw,h,coeff]
+    · by_cases h : i ≠ k ∧ t i=t k <;> simp [raw,h,coeff]
     · simp [raw,coeff]
   · intro j i
     rcases j with j|j
-    · by_cases h : j≠i ∧ t j=t i
+    · by_cases h : j ≠ i ∧ t j=t i
       · simp [raw,h,coeff,h.2]
       · simp [raw,h]
     · simp [raw,coeff]

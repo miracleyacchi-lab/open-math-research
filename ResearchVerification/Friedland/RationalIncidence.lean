@@ -14,14 +14,14 @@ open scoped BigOperators
 /-- Evaluation of a rational chart is an algebra homomorphism on its
 actual denominator-nonzero domain. -/
 noncomputable def specialize {I : Type} (D : MvPolynomial I ℂ)
-    (x : I → ℂ) (hx : eval x D≠0) :
+    (x : I → ℂ) (hx : eval x D ≠ 0) :
     Localization.Away D →ₐ[ℂ] ℂ :=
   IsLocalization.Away.liftAlgHom D (f:=MvPolynomial.aeval x)
     (isUnit_iff_ne_zero.mpr (by simpa [MvPolynomial.aeval_eq_eval] using hx))
 
 /-- A principal localization of a multivariate polynomial ring has
 the same transcendence degree. -/
-theorem localization_trdeg {I : Type} (D : MvPolynomial I ℂ) (hD : D≠0) :
+theorem localization_trdeg {I : Type} (D : MvPolynomial I ℂ) (hD : D ≠ 0) :
     trdeg ℂ (Localization.Away D)=Cardinal.mk I := by
   let A := MvPolynomial I ℂ
   let L := Localization.Away D
@@ -37,18 +37,18 @@ theorem localization_trdeg {I : Type} (D : MvPolynomial I ℂ) (hD : D≠0) :
 /-- Exact algebraic exclusion of one lower-dimensional rational chart.
 No topological approximation or numerical dimension assumption. -/
 theorem chart_relation {I J : Type} [Fintype I] [Fintype J]
-    (D : MvPolynomial I ℂ) (hD : D≠0)
+    (D : MvPolynomial I ℂ) (hD : D ≠ 0)
     (F : J → Localization.Away D)
     (hd : Fintype.card I<Fintype.card J) :
-    ∃ P : MvPolynomial J ℂ, P≠0 ∧
-      ∀ (x : I → ℂ) (hx : eval x D≠0),
+    ∃ P : MvPolynomial J ℂ, P ≠ 0 ∧
+      ∀ (x : I → ℂ) (hx : eval x D ≠ 0),
         eval (fun j => specialize D x hx (F j)) P=0 := by
   classical
   have hn : ¬ AlgebraicIndependent ℂ F := by
     intro h
     have hc := h.cardinalMk_le_trdeg
     rw [localization_trdeg D hD] at hc
-    have H : Fintype.card J≤Fintype.card I := by
+    have H : Fintype.card J ≤ Fintype.card I := by
       simpa [Cardinal.mk_fintype] using hc
     omega
   rw [algebraicIndependent_iff] at hn
@@ -72,11 +72,11 @@ by a single nonzero polynomial, even when the parameter counts vary. -/
 theorem finite_chart_relation {K J : Type} [Fintype K] [Fintype J]
     (I : K → Type) [∀ k, Fintype (I k)]
     (D : ∀ k, MvPolynomial (I k) ℂ)
-    (hD : ∀ k, D k≠0)
+    (hD : ∀ k, D k ≠ 0)
     (F : ∀ k, J → Localization.Away (D k))
     (hd : ∀ k, Fintype.card (I k)<Fintype.card J) :
-    ∃ P : MvPolynomial J ℂ, P≠0 ∧
-      ∀ (k : K) (x : I k → ℂ) (hx : eval x (D k)≠0),
+    ∃ P : MvPolynomial J ℂ, P ≠ 0 ∧
+      ∀ (k : K) (x : I k → ℂ) (hx : eval x (D k) ≠ 0),
         eval (fun j => specialize (D k) x hx (F k j)) P=0 := by
   classical
   choose Q hQ hzero using fun k => chart_relation (D k) (hD k) (F k) (hd k)
@@ -90,14 +90,14 @@ theorem finite_chart_relation {K J : Type} [Fintype K] [Fintype J]
 theorem exists_avoiding_charts {K J : Type} [Fintype K] [Fintype J]
     (I : K → Type) [∀ k, Fintype (I k)]
     (D : ∀ k, MvPolynomial (I k) ℂ)
-    (hD : ∀ k, D k≠0)
+    (hD : ∀ k, D k ≠ 0)
     (F : ∀ k, J → Localization.Away (D k))
     (hd : ∀ k, Fintype.card (I k)<Fintype.card J) :
     ∃ y : J → ℂ,
-      ∀ (k : K) (x : I k → ℂ) (hx : eval x (D k)≠0),
-        y≠(fun j => specialize (D k) x hx (F k j)) := by
+      ∀ (k : K) (x : I k → ℂ) (hx : eval x (D k) ≠ 0),
+        y ≠ (fun j => specialize (D k) x hx (F k j)) := by
   obtain ⟨P,hP,hzero⟩ := finite_chart_relation I D hD F hd
-  have hy : ∃ y : J → ℂ,eval y P≠0 := by
+  have hy : ∃ y : J → ℂ,eval y P ≠ 0 := by
     by_contra! h
     apply hP
     apply MvPolynomial.funext
