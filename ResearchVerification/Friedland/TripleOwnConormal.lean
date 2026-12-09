@@ -196,6 +196,77 @@ theorem marked_lost {I : Type} (s t : I → ℂ)
     · exact line_at_left s t i j
     · exact line_at_right s t i j
 
+/-- A parabola gives the no-three-collinear condition with no
+exception beyond equality of the three parameters. -/
+theorem parabola_secant {I : Type} (s : I → ℂ) (i j k : I) :
+    secantEval s (fun i => (s i)^2) (head s (fun i => (s i)^2) k) i j =
+      (s j-s i)*(s k-s i)*(s k-s j) := by
+  simp [secantEval,head,line,Fin.sum_univ_three]
+  ring
+
+theorem parabola_general {I : Type} (s : I → ℂ) (hs : Function.Injective s) :
+    ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k →
+      secantEval s (fun i => (s i)^2) (head s (fun i => (s i)^2) k) i j ≠ 0 := by
+  intro i j k hij hik hjk
+  rw [parabola_secant]
+  exact mul_ne_zero
+    (mul_ne_zero
+      (sub_ne_zero.mpr (fun h => hij (hs h).symm))
+      (sub_ne_zero.mpr (fun h => hik (hs h).symm)))
+    (sub_ne_zero.mpr (fun h => hjk (hs h).symm))
+
+def Lost {I : Type} (s t : I → ℂ) (x : Fin 3 → ℂ) :=
+  {q : I × I // q.1 ≠ q.2 ∧ secantEval s t x q.1 q.2=0}
+
+abbrev Other {I : Type} (k : I) := {i : I // i ≠ k}
+
+/-- At a marked direction exactly the marked row and column off
+the diagonal are missing. This is a genuine equivalence of finite
+coordinate types, not merely a numerical upper bound. -/
+noncomputable def markedLostEquiv {I : Type} (s t : I → ℂ)
+    (hGeneral : ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k →
+      secantEval s t (head s t k) i j ≠ 0) (k : I) :
+    Lost s t (head s t k) ≃ Other k ⊕ Other k := by
+  classical
+  refine {
+    toFun := fun q => if h : q.val.1=k then
+      .inl ⟨q.val.2,fun he => q.property.1 (h.trans he.symm)⟩
+      else .inr ⟨q.val.1,h⟩
+    invFun := fun u => match u with
+      | .inl j => ⟨(k,j.val),Ne.symm j.property,line_at_left s t k j.val⟩
+      | .inr i => ⟨(i.val,k),i.property,line_at_right s t i.val k⟩
+    left_inv := ?_
+    right_inv := ?_ }
+  · rintro ⟨⟨i,j⟩,hne,hzero⟩
+    have H := (marked_lost s t hGeneral i j k hne).mp hzero
+    rcases H with hi|hj
+    · subst i
+      simp
+    · subst j
+      simp [hne]
+  · intro u
+    rcases u with j|i
+    · simp
+    · simp [i.property]
+
+/-- Exact 2(m-1) missing-coordinate count in the marked stratum. -/
+theorem marked_lost_card {I : Type} [Fintype I] (s t : I → ℂ)
+    (hGeneral : ∀ i j k : I, i ≠ j → i ≠ k → j ≠ k →
+      secantEval s t (head s t k) i j ≠ 0) (k : I) :
+    Nat.card (Lost s t (head s t k))=2*(Fintype.card I-1) := by
+  classical
+  let : Fintype (Lost s t (head s t k)) := Fintype.ofFinite _
+  have H := Fintype.card_congr (markedLostEquiv s t hGeneral k)
+  rw [Nat.card_eq_fintype_card,H,Fintype.card_sum]
+  have h : Fintype.card (Other k)=Fintype.card I-1 := by
+    rw [Fintype.card_subtype_compl (fun i : I => i=k),Fintype.card_subtype_eq]
+  rw [h]
+  omega
+
+#print axioms parabola_general
+#print axioms marked_lost_card
+
+
 #print axioms conditions_iff
 #print axioms scaled_cell
 #print axioms recover_last

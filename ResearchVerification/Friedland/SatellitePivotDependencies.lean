@@ -42,6 +42,7 @@ theorem dependency_zero (A : Matrix I U ℤ) (e : I ↪ U)
         Matrix.mul_assoc]
     _ = 0 := by rw [hAH,Matrix.smul_mul,Matrix.one_mul,sub_self]
 
+omit [DecidableEq I] in
 /-- The kernel generator is a scalar times the identity on every
 actual dependence. This accounts for all local dependency directions. -/
 theorem acts_on_kernel (A : Matrix I U ℤ) (e : I ↪ U)
