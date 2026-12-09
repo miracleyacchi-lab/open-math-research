@@ -37,8 +37,7 @@ theorem injectivity_polynomial {I U P : Type} [Fintype I] [Fintype U]
   have hBA : B*A=1 := by
     calc
       _ = LinearMap.toMatrix' (g.comp (Matrix.toLin' A)) := by
-        rw [LinearMap.toMatrix'_comp,LinearMap.toMatrix'_toLin']
-        rfl
+        simp only [LinearMap.toMatrix'_comp,LinearMap.toMatrix'_toLin',B]
       _ = _ := by rw [hg,LinearMap.toMatrix'_id]
   let D := B.map (MvPolynomial.C : ℂ →+* MvPolynomial P ℂ)*M
   have hEval (x : P → ℂ) : eval x D.det=(B*M.map (eval x)).det := by
