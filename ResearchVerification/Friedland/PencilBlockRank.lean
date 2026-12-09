@@ -70,7 +70,8 @@ theorem upper_step (T : Matrix (Unit ⊕ I) (Unit ⊕ I) ℂ)
     ext i j
     rcases i with i|⟨k,i⟩ <;> rcases j with j|⟨l,j⟩
     · simp [pencil,splitEquiv,hmu]
-    · simp [pencil,splitEquiv,U,Matrix.fromBlocks_apply₁₂]
+    · change (pencil T A B) (.inl (),i) (.inr l,j)=U i (l,j)
+      simp [pencil,U]
     · simp [pencil,splitEquiv,hzero]
     · simp [pencil,splitEquiv,Matrix.one_apply,D]
   have hr := SchurRank.upper_rank_ge (B-mu • A) U (pencil D A B)
