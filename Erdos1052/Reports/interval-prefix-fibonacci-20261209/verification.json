@@ -1,0 +1,79 @@
+{
+  "status": "exact rational certificates passed for lengths 1..9 in in-process runs; separate full replay incomplete at n=9",
+  "method": "universal linear inequality proof using exhaustive disjunct branching and exact nonnegative rational dual multipliers",
+  "bounds": [
+    {
+      "n": 1,
+      "factor": 2,
+      "nodes": 1,
+      "leaves": 1,
+      "dual_nonzero": 1,
+      "max_depth": 0
+    },
+    {
+      "n": 2,
+      "factor": 3,
+      "nodes": 3,
+      "leaves": 2,
+      "dual_nonzero": 6,
+      "max_depth": 1
+    },
+    {
+      "n": 3,
+      "factor": 5,
+      "nodes": 11,
+      "leaves": 7,
+      "dual_nonzero": 34,
+      "max_depth": 3
+    },
+    {
+      "n": 4,
+      "factor": 8,
+      "nodes": 25,
+      "leaves": 17,
+      "dual_nonzero": 110,
+      "max_depth": 3
+    },
+    {
+      "n": 5,
+      "factor": 13,
+      "nodes": 83,
+      "leaves": 54,
+      "dual_nonzero": 458,
+      "max_depth": 6
+    },
+    {
+      "n": 6,
+      "factor": 21,
+      "nodes": 251,
+      "leaves": 158,
+      "dual_nonzero": 1582,
+      "max_depth": 7
+    },
+    {
+      "n": 7,
+      "factor": 34,
+      "nodes": 827,
+      "leaves": 555,
+      "dual_nonzero": 6300,
+      "max_depth": 9
+    },
+    {
+      "n": 8,
+      "factor": 55,
+      "nodes": 2203,
+      "leaves": 1423,
+      "dual_nonzero": 19030,
+      "max_depth": 10
+    },
+    {
+      "n": 9,
+      "factor": 89,
+      "nodes": 11151,
+      "leaves": 7373,
+      "dual_nonzero": 107511,
+      "max_depth": 11
+    }
+  ],
+  "scope": "n=3..9 counts from initial actual Fraction checks; n=1,2 from later actual optimized exact check. Separate container rerun reached n=8, timed out on n=9. Not an independent complete replay; no full tree persisted; checker retains same mathematical branch/dual verification rule, not asserted byte-identical to every in-process source. No Lean or official check."
+}
