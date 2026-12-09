@@ -1,0 +1,25 @@
+# Executed exact arithmetic and modular evidence, 2026-12-09
+python -u verify.py
+22 near-square missing [25, 26]
+24 near-square missing []
+26 near-square missing []
+28 near-square missing []
+30 near-square missing []
+32 near-square missing []
+34 near-square missing []
+36 near-square missing []
+38 near-square missing []
+PASS 268 blocks 4148 missing [(22, 25), (22, 26)]
+ANALYTIC_ENDPOINTS_PASS
+ANCHORS 8 tail 166 count 7 schedules 1 blocks 4 literal [9, 10, 15, 16, 33, 34]
+ANCHORS 10 tail 346 count 12 schedules 3 blocks 15 literal [10, 16, 17, 23, 24, 36, 37, 76, 77]
+ANCHORS 12 tail 630 count 18 schedules 5 blocks 30 literal [12, 14, 17, 25, 26, 33, 34, 45, 46, 70, 71, 145, 146]
+ANCHORS 14 tail 1042 count 25 schedules 15 blocks 105 literal [14, 15, 16, 17, 18, 20, 21, 22, 23, 26]
+ANCHORS 16 tail 240 count 31 schedules 30 blocks 240 literal [20]
+ANCHORS 18 tail 77 count 30 schedules 27 blocks 243 literal [21, 26, 28]
+ANCHORS 20 tail 54 count 26 schedules 23 blocks 230 literal [20, 21, 34]
+All 87 actual local full ranks GF1009 verified at 22,25;22,26;16,20;18,21;18,26;18,28;20,20;20,21;20,34. Reproduce python literal.py a m 1009. Timeout 20,34 after blocks0..3; resumed blocks4..8, then9, same factor SHA256 8934da89c67ae7657424d2422ee092bc07154012fca80356258246d0eef6e5e8. No reseeding. 22,25 and22,26 factor hashes 969a98595b15366fab75aade4b15563d1a651dce32721dff9eb3680fd2993c03 and 6dbd82d4d09c5c551906f8a8757b7c4e0cebbcb24c693ed81e3e49aa621e8a13. Every listed lower a<=14 literal format ran with reduced.py at GF1009; 37/38 all blocks full, 210 successful blocks in those formats. 12,146 timed out after first three blocks; rerun unchanged entire profile passed. 14,14 fails only block5 rank133/134 at BOTH GF1009 and GF1013, same hash1e9ed14879020c77d2f9f9aa50ee0f931faf699f69f50ec216fb2f0135276e70. Retain failure; not evidence of generic defect. Repaired by unrestricted original full.py:
+4 4 7 (84, 64) 64 b034afb0e24744bede33aee902fd6e58e419df7c8aecd543732a063223e04986
+4 5 9 (126, 100) 100 18560a1ae70765487b69cc3aea16ad8dcfbdf7dbc73f00d1587c707f0622c4f6
+14 14 69 (2898, 2744) 2744 734f3ee813057dd83c1d8d3f156c2fd02e55ea13f91cb30e3aecb698452bb691
+No seed changes within a fixed architecture. Raw logs retained in local archive, not bulk committed. Python NumPy2.3.5, Numba0.65.1. Local source git hashes: verify.py da53d7feab76d08fb12a09c28314d6b737637c5d; literal.py 0cfc750d8f0424b69dbc445ed92431c298e3be47; reduced.py e13c31e02f8a5f373fbbc59a58bc3743e18fb6b9; full.py 3f36b4e5e1ec0a86b9b2d97510414b61d5726e68; EvenCarryArithmetic.lean 79466cf40bd71fba0c987a4b7590eda1a8fc2761. No lean/lake or formal checker; not active. Repo storage metadata 47477 KiB, changed blob budget checked via API, local guard not run.
