@@ -1,0 +1,54 @@
+# Universal nonbase five-packet budget and strict odd signed cuts
+2026-12-09 JST. M/C/O. Original H2 OPEN. Start ledger blob 1e7fba0cbeb57368afbb7673b9c5c4d33ecefc4f (5429 lines); official parent source blob bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8 reread, literal H2 unchanged and PR169273 merged (reduction only). Targeted comparison with five-packet-height-20261209, quotient-signed-residue-cuts-20261209, signed-truncation-frontier, all-packet-cut, antichain-projection, pure-quotient-closure and direct-charge-hull. Earlier high-dyadic W>=7 theorem and its 7-leaf three-shape argument explicitly credited. New extension handles all e parities and removes 4|a, including possible internal 3, root dyadic height 2, and the larger normalized positive-leading squarefree odd-e packets. No exhaustive archive-wide reproof or priority claim.
+
+## 1. Definitions
+Exact E: (2^a+1)(5^e+1) prod_P(p+1)=2^(a+1)5^e prod_P p, positive a,e, distinct ordinary primes P excluding 2,5. Ordinary supplier unique by valuation one, strict descent, complete disjoint forests D2,D5. Write e=bv, b=2^v2(e), v odd. For each d|v,d>1 define Q=Phi_(2d)(5^b), D=b phi(d). Q is odd, >1, 1 mod5, and its complete intrinsic ordinary forest S is a subset of D5. All packet forests disjoint by unique supply. Define h_p=v5(p+1), w_p=v2(p+1)>=1, H=sum h, W=sum w, u=D-H, F(S)=prod(1+1/p). Exact cancellation QF=5^H 2^W, F in (1,2). Theorem: **W>=7 and u>=3 for EVERY such packet, regardless of a,e parity.** No bound on total transfer, size, roots, leaves, degree or depth.
+
+## 2. Normalization and phase signatures
+Let R=rad(d), m=bd/R, x=5^-m<=1/5, eps=mu(R). Mobius product
+f=Q/5^D=prod_(j|d)(1+5^(-bj))^mu(d/j)
+=(1+x)^eps prod_(j|R,j>1)(1+x^j)^mu(R/j).
+The latter factors have positive or negative integer exponents +/-1. Sum of x^j over odd j>=3 is s=x^3/(1-x^2). The tail product lies strictly between 1-s and 1/(1-s), using prod(1-y)>=1-sum y. Thus 119/144<f<144/119. If m>=2 then x<=1/25 and 24/25<f<25/24. If eps=-1 then f<1 since (1+x)(1-s)>1 for x<=1/5. If m=1,eps=+1 then f>119/100.
+Since T=fF=2^W/5^u lies in (119/144,288/119), if W<=6 (W>=1), the only integer possibilities (W,u) are (1,0),(3,1),(5,2). This follows from comparing adjacent powers of 5, no exponent cutoff. D even since d>1 odd.
+
+## 3. Root facts
+3 cannot be a root of a nonbase packet: for e odd it occurs already in the base (5+1)/2 and uniqueness forbids repetition; for e even 3 does not divide 5^e+1. Indeed for e odd 3 cannot occur anywhere in the nonbase packet forest. 7 cannot be any true five-source root since ord_7(5)=6 would require e=3 mod6, giving 9|5^e+1. 31 cannot be such a root since ord_31(5)=3.
+If 3 absent from S, every ordinary p in S is 1 mod3, since p=2 mod3 would supply 3. Row p+1=2^w 5^h prod children then gives w+h odd, so |S|=W+H mod2. Every true root of S has odd w: if w even then w>=2 and h odd>=1, p=-1 mod5 and p=-1 mod4. By quadratic reciprocity (5/p)=1; the subgroup of squares mod p has odd order (p-1)/2. But 5^e=-1 mod p forces even order. Contradiction. In particular a true root of w=2 is impossible in a 3-free packet. This uses standard QR, not a bound on prime size.
+
+## 4. Eliminate W=1 and W=3
+W1 implies single root/leaf r=Q=2*5^h-1, contradicting Q=1 mod5 or r>1 when h=0.
+W3 means u1, H odd. If 3 present, it consumes w2,h0, and is not root. Only other vertex is its parent r, w1, Q=r=6*5^h-1. Q=1 mod5 forces h0, giving r5, excluded. Hence 3 absent.
+Parity now forces |S| even, so exactly two vertices of w1,w2. The w2 vertex cannot be a true root by section3. Thus root r, child q; Q=r=2*5^h*q-1=1 mod5 forces root h0 and q=1 mod5. But q=4*5^j-1 is 3 or4 mod5. Contradiction.
+
+## 5. Eliminate W=5 for every parity and every packet
+u2, H even, F=32/(25 f)>238/225. The forest is 3-free: if e odd, 3 belongs to base. If e even then m>=2, f>24/25 and F<4/3, incompatible with 3. Thus |S| odd and w+h odd at every row.
+31 cannot be a leaf, because its w5 would exhaust the whole budget, making it a true root (section3).
+
+Case A: leaf7. It costs w3; since it is not root, there is at least one other vertex, and odd vertex count forces exactly three vertices with other w1,w1. If m=1 and eps=+1, f>119/100 gives F<128/119<8/7, contradiction directly. Otherwise f<25/24 (including eps=-1 at m1). Three shapes:
+- chain r -> q ->7: r=Q=1 mod5 forces h_r=0, q=14*5^j-1 and r=2q-1. For j>0 r=2 mod5; j=0 gives r25 composite.
+- fork r ->7,l: l=2*5^s-1, s>0, so l=-1 mod5; Q=r=1 mod5 forces h_r=0, hence r=2*7*l-1=0 mod5, r>5.
+- two roots r,l, r ->7: Q=r*l=1 mod5 and l=-1 mod5 force r=-1 mod5. Hence r=14*5^j-1, j>0. Both j and s are even by primality mod3, j>=2,s>=4 (s=2 gives49). H=j+s, D=H+2. Thus
+f=Q/5^D=(28/25)(1-1/(14*5^j))(1-1/(2*5^s))
+>=(28/25)(349/350)(1249/1250)>25/24.
+Contradiction. This extends the earlier high-dyadic shape analysis by separating the large positive leading factor.
+
+Case B: leaf19. It consumes w2,h1 and cannot be true root (section3). With budget5 and odd vertex count, exactly three vertices, other w1,w2. Only w1 can be true root, so one root r=Q; h_r=0 by mod5. In chain r->q->19, q w2 implies h_q odd>=1, q=-1 mod5, r=2q-1=2 mod5. In fork r->q,19, q is w2 leaf with odd h_q>=1, distinct from19 so h_q>=3,q>=499. Hence r=38q-1>=18961 and
+F <=(20/19)(500/499)(18962/18961)<238/225.
+Contradiction. This is the additional 19-leaf obstruction needed for the larger odd-e normalized factors.
+
+Case C: neither leaf7 nor19. For a leaf l=2^w5^h-1, w+h odd and w in 1..5, no3,7,19,31, the lower bounds for w=1,2,3,4,5 are respectively 1249,499,199,79,799. For w1 the h=0 label1 and h=2 label49 are excluded; for w2 h=1 gives19; w3 h=0 gives7; w5 h=0 gives31. Thus 2/(l+1)<=w/160. Choose one child per nonleaf, partition into vertex-disjoint ascending paths starting at distinct leaves. For any such path with initial s and multipliers M_i>=2, endpoint q_j/(prod M_i)=s-sum_i 1/(prod_(k<=i) M_k)>s-1, so path abundance <=(s+1)/(s-1). Then F<=1/(1-sum_leaves 2/(l+1))<=32/31<238/225. Contradiction.
+All three W cases eliminated. W>=7. Since fF<288/119 and 2^7/5^2>288/119, u>=3. QED.
+
+## 6. Additive consequences with no packet count bound
+For m0=bv0, n0=bv1 odd-quotient divisors of e with v0|v1 and v0<v1, Q=(5^n0+1)/(5^m0+1) is the product of the nonbase cyclotomic packets indexed by d|v1,d not dividing v0. Intrinsic forests disjoint, their D,H,W,u add. Hence for every such quotient **W>=7(tau(v1)-tau(v0)), u=(n0-m0)-H>=3(tau(v1)-tau(v0))**. Same additive bounds for arbitrary disjoint packet subcollections. On literal H2, b=1,2,4; base ordinary forests of (5^b+1)/2 are {3}, {13,7}, {313,157,79}; (H_base,W_base)=(0,2),(0,4),(1,6). Actual X=e-H(D5),Y=W(D5)=floor(X log2 5) by exact binary/five source cancellation. Consequently X>=b-H_base+3(tau(v)-1), Y>=W_base+7(tau(v)-1) for ALL a parities. Earlier high-dyadic branch already had the latter Y bound; current extension is to the missing parities, not a claim of strongest historical global divisor estimates. In particular e>=41 ensures X>=4; c=v5(2^a+1)<=2 by prior source cap, hence at least one positive ordinary row on binary side. The concurrent direct-charge-hull theorem yields exact a=lcm half-orders of charged ordinary binary roots, with no direct-five correction (paper dependency). At fixed e, X fixed and the set of charged roots has <=X-c members; by this hull and intrinsic factor additivity distinct same-dyadic binary exponents form a divisibility antichain, and their charged-root sets incomparable. This is not an upper bound on root orders. No solution of general fixed-e antichain or unbounded-X branch.
+
+## 7. Strict signed-cut theorem for five odd quotients
+This strengthens the previous quotient-signed-residue-cuts paper, independently of section5. Q=(5^(tm)+1)/(5^m+1), t>=3 odd, D=(t-1)m, S genuine complete quotient forest, F(S)<2. Arbitrary nonempty antichain A, replace its labels by signs eps +/-1, hidden complete descendant union U, visible V. r = number of negative cuts (assume odd), j0=number of negative cuts at true roots, T=min(s_v+v5(|p_v-eps_v|))>=1, s_v strict ancestor five height. Truncated root product R is negative odd and R=Q mod 5^T. Stronger norm **|R|<=2^(r-j0+W_V)5^H_V**: select one negative child per negative visible vertex, partition into disjoint negative chains with terminal negative cuts NOT at true roots. On each absolute-label chain z_i=M_i z_(i-1)+1 with M_i>=2 including sibling factors, z0=1, the correction is <2. Positive visible rows contribute at most their multipliers times child abs products. True-root cuts cost no correction. This gives the norm without a spurious factor 2 per negative root cut.
+Set k=min(t-1,floor((T-1)/m)), C=sum_(i=0)^k(-5^m)^i, B=5^T. Then Q=C mod B, |C|<=B/5; C positive odd for k even and negative even for k odd. R=C-jB for j>=1. If k even j even>=2, if k odd j odd>=1; in either case |R|>B. Exact total smooth product <2*5^D gives
+|R| 2^K 5^H_U <2*5^D, K=W_U-r+j0>=0.
+If K>=1, T+H_U<D. If K=0, necessarily U consists of exactly r negative cut leaves of w=1, no root cuts. Since every cut changes an odd label to an odd label and every strict ancestor multiplier even, every root remains congruent to its original label mod4, R=Q=1 mod4. Now C=1 mod4 for even k, 0 mod4 for odd k, and B=1 mod4. Hence j>=4 in even k, >=3 in odd k, so |R|>3B; again T+H_U<D. Therefore
+**T+H_U<=D-1 for ANY odd negative count, arbitrary mixed signs and arbitrary size/depth.**
+For a single negative cut at p, s_p+2h_p+sum_(strict descendants)h<=D-1 if precision positive; in all cases h_p<=D/2-1 (D even). For arbitrary disjoint odd quotients from a divisor chain, summing their strict bounds yields sum_i(T_i+1)<=sum_i H_visible,i + X, since sum u_i<=X (each quotient consists of distinct packets as section6). No hypothesis of bounded count or total charge; this rules out all exact equality cases of the prior odd-cut inequality, not arbitrary diffuse charge.
+
+## 8. Verification and remaining scope
+Actual container Python/SymPy1.14.0 runs twice, cmp identical; see saved checker and log. 24696 exact negative residue controls,800 synthetic signed norm/mod4 controls,45 cyclotomic normalizations,3 small admissible full five sources (no nonbase packet in this sample),2 small local odd quotients (no positive-precision odd cut in this sample),3 known exact E outside H2. Thus genuine controls are limited, not a verification of every possible prime forest; mathematical arguments above establish the universal statements. Separate local packet test b=2,d=3 gives Q601, five labels, W10,u4, compatible local closure but not full E. Lean/Lake unavailable; no new kernel or axiom audit, official checker or submission. Public #1052 remains open (erdosproblems.com/1052, Open Proof Network); existing Graham1989/Subbarao-Warren1966 scope retained. No absolute a cap; unrestricted fixed-e and unbounded-transfer branches remain open. No percentage or novelty claim.
