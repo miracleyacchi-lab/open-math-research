@@ -344,3 +344,4 @@ import ResearchVerification.Friedland.SatellitePrefixRank
 import ResearchVerification.Friedland.SatelliteTriangularTiles
 import ResearchVerification.Friedland.SatelliteJetPrefixApplication
 import ResearchVerification.Friedland.SquareGroupedArithmetic
+import ResearchVerification.Friedland.TripleOwnConormal
