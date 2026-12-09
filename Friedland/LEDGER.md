@@ -4193,3 +4193,8 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 <!-- manual-h2-odd-border-integration-20261209 -->
 ## 2026-12-09 — Manual odd-border integration (P, partial Lean checks)
 [Detailed status](Research/2026-12-09/h2-formal-integration/SUBMISSION_STATUS.md). Confirmed declaration compilation and permitted axioms for even width growth, odd divided-difference root count and coupled relation, actual radial identity, odd conormal/witness conditional on actual free detector, cyclic coordinates and five-slice modular certificate. New odd actual factor assemblies and full width-step candidates saved, current code 90456f2ecc881f3493ed7dbf945c248afcc34d89. Strict root CI pending/failing on other modules; original H2 remains unproved in Lean. No new official PR; no scheduled research delegation.
+
+
+<!-- manual-h2-universal-growth-pair-20261209 -->
+## 2026-12-09 — Manual universal width integration and exact pair normal form (partial Lean verification)
+[Detailed status and checked commit references](Research/2026-12-09/h2-formal-integration/SUBMISSION_STATUS.md). Verified declaration compilation and allowed axioms for odd even-ordinary-coordinate width growth, actual 3/4/5 mixed detectors, block sums/products, exact normalized two-plane conormal dimension, and finite rational-chart exclusion. Universal width proof and scalar gate integration candidates at e647d6df96dc31b9a9b858ed09a89606b9d33781; full-root CI 48305335080 pending at snapshot. All original anchor and incidence obligations remain explicit. No official H2 submission or scheduled research delegation.
