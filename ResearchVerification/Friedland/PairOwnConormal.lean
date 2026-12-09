@@ -137,7 +137,7 @@ theorem raw_conditions {I U : Type} (t : I → ℂ) (f : Coord U t → ℂ) :
   · intro j i
     rcases j with j|j
     · by_cases h : j ≠ i ∧ t j=t i
-      · simp [raw,h,coeff,h.2]
+      · simp [raw,h,coeff]
       · simp [raw,h]
     · simp [raw,coeff]
 
@@ -162,7 +162,7 @@ theorem finrank_eq {I U : Type} [Fintype I] [Fintype U] (t : I → ℂ) :
       2*Fintype.card U*Fintype.card U+2*Fintype.card I*Fintype.card U+
         Nat.card (Same t) := by
   classical
-  letI : Fintype (Same t) := Fintype.ofFinite _
+  let : Fintype (Same t) := Fintype.ofFinite _
   let e := LinearEquiv.ofBijective (pack (U:=U) t)
     ⟨pack_injective t,pack_surjective t⟩
   have H := e.finrank_eq

@@ -179,7 +179,11 @@ theorem odd_ordinary_step (s m n : ℕ) (hs : 3 ≤ s) (hm : 2*s+1 ≤ m)
     have ha : 2*s+1=5+4*g := by dsimp [g]; omega
     have H : MixedDetector (fun i : Fin 5 => ((i.val+1:ℕ):ℂ))
         OddBorderFive.X OddBorderFive.Y OddBorderFive.Z := by
-      simpa [OddBorderFive.T,FiveSliceBorderGadget.slope] using five_detector
+      have ht : OddBorderFive.T=(fun i : Fin 5 => ((i.val+1:ℕ):ℂ)) := by
+        funext i
+        simp [OddBorderFive.T,FiveSliceBorderGadget.slope]
+      rw [← ht]
+      exact five_detector
     exact width_step_of_terminal s m n 5 4 g hs hm hn ha (by decide)
       _ _ _ H hr hb
 
