@@ -96,6 +96,57 @@ theorem checked {b c r s e : ℕ} (d : Data b c r s e) (v : Array ℤ)
       (f:=M.mulVecLin)).mpr hs
   exact ⟨hs,Matrix.mulVec_injective_iff.mp hi⟩
 
+/-- Retaining a prefix of the external marks retains the actual columns,
+not an independently chosen rank-one family. -/
+def prefixEmbedding (b c r s e l : ℕ) (hle : l ≤ e) :
+    Col b c r s l ↪ Col b c r s e where
+  toFun
+    | .inl x => .inl x
+    | .inr (.inl x) => .inr (.inl x)
+    | .inr (.inr (t,i)) => .inr (.inr (Fin.castLE hle t,i))
+  inj' := by
+    intro x y h
+    rcases x with x|x|⟨t,i⟩ <;> rcases y with y|y|⟨u,j⟩
+    all_goals simp_all [Fin.castLE_inj]
+
+def prefixData {b c r s e : ℕ} (d : Data b c r s e) (l : ℕ) :
+    Data b c r s l :=
+  ⟨d.rx,d.ry,d.sx,d.sz,d.py,d.pz⟩
+
+theorem prefix_eq {b c r s e l : ℕ} (d : Data b c r s e) (hle : l ≤ e) :
+    matrix (prefixData d l) =
+      (matrix d).submatrix id (prefixEmbedding b c r s e l hle) := by
+  ext q j
+  rcases j with ⟨t,j⟩|⟨t,j⟩|⟨t,j⟩ <;> rfl
+
+/-- Every earlier prefix has all of its actual columns independent.
+At saturation the entire row space is spanned. -/
+theorem prefix_independent {b c r s e l : ℕ} (d : Data b c r s e)
+    (h : FullBasis d) (hle : l ≤ e) :
+    LinearIndependent ℂ ((matrix (prefixData d l)).map (Int.castRingHom ℂ)).col := by
+  have H := h.2.comp (prefixEmbedding b c r s e l hle)
+    (prefixEmbedding b c r s e l hle).injective
+  convert H using 1
+  funext j q
+  rw [prefix_eq d hle]
+  rfl
+
+theorem prefix_rank {b c r s e l : ℕ} (d : Data b c r s e)
+    (h : FullBasis d) (hle : l ≤ e) :
+    ((matrix (prefixData d l)).map (Int.castRingHom ℂ)).rank=r*c+s*b+3*l := by
+  have H := prefix_independent d h hle
+  let A := (matrix (prefixData d l)).map (Int.castRingHom ℂ)
+  have H' : LinearIndependent ℂ A.transpose.row := H
+  have hr := H'.rank_matrix
+  rw [Matrix.rank_transpose] at hr
+  change A.rank=_
+  rw [hr]
+  simp only [Col,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin]
+  ring
+
+#print axioms prefix_rank
+
+
 #print axioms checked
 
 end ResearchVerification.Friedland.SatelliteCrossCertificates
