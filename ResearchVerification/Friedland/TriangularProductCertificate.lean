@@ -60,24 +60,26 @@ def digit (rows : Array ℕ) (i j : ℕ) : ZMod 101 :=
   ((rows[i]?.getD 0/101^j)%101 : ℕ)
 
 def lower {n : ℕ} (rows : Array ℕ) : Matrix (Fin n) (Fin n) (ZMod 101) :=
-  fun i j => if i=j then 1 else if j<i then digit rows i.val j.val else 0
+  fun i j => if i = j then 1 else if j < i then digit rows i.val j.val else 0
 
 def upper {n : ℕ} (rows : Array ℕ) : Matrix (Fin n) (Fin n) (ZMod 101) :=
-  fun i j => if i≤j then digit rows i.val j.val else 0
+  fun i j => if i ≤ j then digit rows i.val j.val else 0
 
 theorem lower_tri {n : ℕ} (rows : Array ℕ) : (lower (n:=n) rows).IsLowerTriangular := by
   intro i j hij
-  change i<j at hij
+  change i < j at hij
   simp [lower,ne_of_lt hij,not_lt_of_ge hij.le]
 
 theorem upper_tri {n : ℕ} (rows : Array ℕ) : (upper (n:=n) rows).IsUpperTriangular := by
   intro i j hij
-  change j<i at hij
+  change j < i at hij
   simp [upper,not_le_of_gt hij]
 
 theorem lower_diag {n : ℕ} (rows : Array ℕ) (i : Fin n) :
     lower rows i i ≠ 0 := by
-  simp [lower]
+  change (if i = i then (1 : ZMod 101) else if i < i then digit rows i.val i.val else 0) ≠ 0
+  rw [if_pos rfl]
+  decide
 
 #print axioms complex_unit
 

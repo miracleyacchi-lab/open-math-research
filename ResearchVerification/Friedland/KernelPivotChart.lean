@@ -100,8 +100,7 @@ theorem eval_den {k : ℕ}
     (r : Fin k ↪ I) (e : Fin k ↪ J)
     (x : P → ℂ) (v : J → ℂ) :
     eval (pack e x v) (den A r e)=
-      ((fun i j => eval x (A (r i) (e j))) :
-        Matrix (Fin k) (Fin k) ℂ).det := by
+      Matrix.det (fun i j : Fin k => eval x (A (r i) (e j))) := by
   rw [den,RingHom.map_det,RingHom.mapMatrix_apply,eval_pivot]
 
 /-- The ordinary Cramer identity, written without division. -/
@@ -127,9 +126,9 @@ theorem eval_cramer {k : ℕ} {Q : Type}
     simp [Matrix.map_apply,Matrix.updateCol]
   · simp [Matrix.map_apply,Matrix.updateCol,h]
 
+open scoped Classical in
 /-- Split a genuine vector into its retained coordinates and its
 selected coordinates. This is not a new independent row space. -/
-open scoped Classical in
 theorem free_split {k : ℕ} (e : Fin k ↪ J) (v : J → ℂ) :
     v=freeVec e v+(fun j => ∑ i : Fin k,if e i=j then v (e i) else 0) := by
   classical
@@ -139,14 +138,14 @@ theorem free_split {k : ℕ} (e : Fin k ↪ J) (v : J → ℂ) :
     subst j
     have H : (∑ l : Fin k,if e l=e i then v (e l) else 0)=v (e i) := by
       simp [e.injective.eq_iff]
-    change v (e i)=freeVec e v (e i)+_
+    change v (e i)=freeVec e v (e i)+(∑ l : Fin k,if e l=e i then v (e l) else 0)
     rw [H]
     simp [freeVec,Set.mem_range_self]
   · have H : (∑ l : Fin k,if e l=j then v (e l) else 0)=0 := by
       apply Finset.sum_eq_zero
       intro l _
       exact if_neg (fun h => hj ⟨l,h⟩)
-    change v j=freeVec e v j+_
+    change v j=freeVec e v j+(∑ l : Fin k,if e l=j then v (e l) else 0)
     rw [H]
     simp [freeVec,hj]
 
@@ -185,9 +184,8 @@ theorem recovers [Fintype J] {k : ℕ}
     (A : I → J → MvPolynomial P ℂ)
     (r : Fin k ↪ I) (e : Fin k ↪ J)
     (x : P → ℂ) (v : J → ℂ)
-    (hv : ((fun i j => eval x (A i j)) : Matrix I J ℂ).mulVec v=0)
-    (hd : ((fun i j => eval x (A (r i) (e j))) :
-      Matrix (Fin k) (Fin k) ℂ).det ≠ 0) :
+    (hv : Matrix.mulVec (fun i j => eval x (A i j)) v=0)
+    (hd : Matrix.det (fun i j : Fin k => eval x (A (r i) (e j))) ≠ 0) :
     ∃ h : eval (pack e x v) (den A r e) ≠ 0,
       ∀ j,specialize (den A r e) (pack e x v) h (chart A r e j)=v j := by
   classical

@@ -33,7 +33,8 @@ theorem detPoly_ne_zero (e : Fin 6 ↪ Fin m) : detPoly e ≠ 0 := by
   have hf (i : Fin 6) : f (e i)=(i.val : ℂ) := by
     have hi : e i ∈ Set.range e := ⟨i,rfl⟩
     have h : Classical.choose hi=i := e.injective (Classical.choose_spec hi)
-    simp [f,hi,h]
+    change (if H : e i ∈ Set.range e then ((Classical.choose H : Fin 6).val : ℂ) else 0)=(i.val : ℂ)
+    rw [dif_pos hi,h]
   intro hz
   have H := congrArg (eval f) hz
   simp only [detPoly,map_mul,map_add,map_sub,eval_X,hf,map_zero] at H
@@ -170,9 +171,12 @@ theorem independent_edges (s t : Fin m → ℂ) (hs : Function.Injective s)
   change L 2*M 0-L 0*M 2=0 at h₁
   have hprop (l : Fin 3) : M 2*L l=L 2*M l := by
     fin_cases l
-    · linear_combination -h₁
-    · linear_combination h₀
-    · ring
+    · change M 2*L 0=L 2*M 0
+      linear_combination -h₁
+    · change M 2*L 1=L 2*M 1
+      linear_combination h₀
+    · change M 2*L 2=L 2*M 2
+      ring
   let y := head s t k
   have hMy : dot M y=0 := endpoint_dot s t f k hkf
   have hsum : M 2*dot L y=L 2*dot M y := by
