@@ -297,3 +297,4 @@ import ResearchVerification.Friedland.TensorBorderDuality
 import ResearchVerification.Friedland.EvenBorderWitness
 import ResearchVerification.Friedland.BoundedGrid
 import ResearchVerification.Friedland.GenericSquareGrowth
+import ResearchVerification.Friedland.EvenSquareGrowth
