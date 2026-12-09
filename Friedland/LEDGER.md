@@ -4188,3 +4188,8 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 <!-- manual-h2-width-integration-20261209 -->
 ## 2026-12-09 — Manual H2 width integration and odd-border algebra (P, partial Lean checks)
 [Manual source and CI status](Research/2026-12-09/h2-formal-integration/SUBMISSION_STATUS.md). Added BoundedGrid (upstream exact reused lemma), GenericSquareGrowth, EvenSquareGrowth, OddBorderPolynomial and OddBorderFreeCoordinates, repaired observed cast, sum and lint errors. Latest code d6fa667ae74f1587ff29714911f22d57710d95b5; root CI 48292257491 pending at observation. No new official submission; H2 still unproved in Lean. User clarified scheduled research must not replace manual formalization. Prior ledger retained.
+
+
+<!-- manual-h2-odd-border-integration-20261209 -->
+## 2026-12-09 — Manual odd-border integration (P, partial Lean checks)
+[Detailed status](Research/2026-12-09/h2-formal-integration/SUBMISSION_STATUS.md). Confirmed declaration compilation and permitted axioms for even width growth, odd divided-difference root count and coupled relation, actual radial identity, odd conormal/witness conditional on actual free detector, cyclic coordinates and five-slice modular certificate. New odd actual factor assemblies and full width-step candidates saved, current code 90456f2ecc881f3493ed7dbf945c248afcc34d89. Strict root CI pending/failing on other modules; original H2 remains unproved in Lean. No new official PR; no scheduled research delegation.
