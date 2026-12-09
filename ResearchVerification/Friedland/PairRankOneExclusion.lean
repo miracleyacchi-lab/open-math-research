@@ -107,7 +107,7 @@ theorem exists_no_rank_one [Fintype I] [Fintype U] [Fintype R]
         Q=0 := by
   classical
   let S (g : Option I) := Support (U:=U) t g
-  let : ∀ g : Option I,Fintype (S g) := fun _ => Fintype.ofFinite _
+  let : ∀ g : Option I,Fintype (S g) := fun g => Subtype.fintype (good t g)
   have hsize (g : Option I) : Fintype.card (S g) ≤ Fintype.card R := by
     rw [← Nat.card_eq_fintype_card]
     exact hcard g

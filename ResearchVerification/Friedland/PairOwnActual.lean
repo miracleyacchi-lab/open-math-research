@@ -15,7 +15,7 @@ variable {I U : Type} [Fintype I] [Fintype U] [DecidableEq I] [DecidableEq U]
 def ownX (t : I → ℂ) (i : I) (s : Fin 2) : ℂ :=
   if s=0 then 1 else t i
 
-def ownY (i : I) : Axis I U → ℂ := unit (.inl i)
+noncomputable def ownY (i : I) : Axis I U → ℂ := unit (.inl i)
 
 theorem eval_units (F : Tensor I U) (u : Fin 2 → ℂ)
     (j k : Axis I U) :
