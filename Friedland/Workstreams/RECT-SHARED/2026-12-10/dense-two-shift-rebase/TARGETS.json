@@ -1,0 +1,39 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "dense_actual_shift_sufficient_theorem_and_gate_limitation",
+  "mathematical_status": "H2 global-capacity theorem, all fixed-gap tails b>=200*(c-b)^2, delta>=2, proved; H3 exact eventual feasibility classification of old Hankel-Gale gate, not new H3 positive region; full targets open",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-10/two-shift-vandermonde/PROOF.md",
+      "commit": "d6ee09232fd7422298215bb8e60ff83b90a462f8",
+      "blob": "7bee6aacd3112233a6562e2bda4414cc435f326b"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-09/loewner-normal-jet/PROOF.md",
+      "blob": "549b440369c2fdfac16db660aae5c5a980fe7db0"
+    },
+    {
+      "path": "Friedland/Research/2026-12-09/hankel-gale-receiver/PROOF.md",
+      "blob": "4848abd6c942526ed2f673d736f8848b32b5c968"
+    }
+  ],
+  "verification": {
+    "dense_jet_checks": 26,
+    "subset_checks": 118,
+    "original_checks": 6,
+    "primes": [
+      1013,
+      1019
+    ],
+    "fixed_gap_integer_controls": 1194,
+    "h3_positive_profiles": 2107,
+    "h3_positive_controls": 6321,
+    "h3_negative_profiles": 5561
+  }
+}
