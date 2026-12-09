@@ -86,8 +86,9 @@ theorem one_pivot (L x : Vec) (hL : L ≠ 0) (h : dot L x=0)
   have hz : L i=0 := (mul_eq_zero.mp hprod).resolve_right hi
   apply hL
   funext k
+  change L k=0
   by_cases hk : k=i
-  · simpa only [hk] using hz
+  · rwa [hk]
   · exact H k hk
 
 theorem one_covers (L x : Vec) (hL : L ≠ 0) (hx : x ≠ 0)
@@ -108,7 +109,18 @@ theorem one_covers (L x : Vec) (hL : L ≠ 0) (hx : x ≠ 0)
         simp [oneBase,hji]
       · simp [oneBase,hk,hj,u]
   have hd := normalized_dot L x i h
-  have he := ScalarRadialIncidence.erase_equation L (fun k => x k/x i) j hd
+  have hsplit : (∑ l,L l*(x l/x i))=
+      (x j/x i)*L j+∑ l,L l*(if l=j then 0 else x l/x i) := by
+    have hs : (∑ l : Fin 3,if l=j then (x l/x i)*L l else 0)=(x j/x i)*L j := by
+      simp
+    rw [← hs,← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro l _
+    by_cases hl : l=j <;> simp [hl,mul_comm]
+  change (∑ l,L l*(x l/x i))=0 at hd
+  have he : -(∑ l,L l*(if l=j then 0 else x l/x i))=(x j/x i)*L j := by
+    rw [hd] at hsplit
+    linear_combination hsplit
   refine ⟨i,j,u,hi,Ne.symm hji,hLj,?_⟩
   intro k
   by_cases hk : k=j
@@ -117,7 +129,7 @@ theorem one_covers (L x : Vec) (hL : L ≠ 0) (hx : x ≠ 0)
     have H : -(L j)⁻¹*(∑ l,L l*(if l=j then 0 else x l/x i)) =
         ((-∑ l,L l*(if l=j then 0 else x l/x i)))/(L j) := by ring
     rw [H]
-    exact (div_eq_iff hLj).mpr he.symm
+    exact (div_eq_iff hLj).mpr he
   · simp [oneChart,hk,hbase]
 
 /-- The two-kernel vector identity is Cramer's rule without division. -/
@@ -126,15 +138,21 @@ theorem cross_proportional (L M x : Vec) (hL : dot L x=0)
     cross L M k*x l=cross L M l*x k := by
   simp only [dot,Fin.sum_univ_three] at hL hM
   fin_cases k <;> fin_cases l
-  all_goals simp only [cross,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two]
-  all_goals first
-    | rfl
-    | linear_combination M 2*hL-L 2*hM
-    | linear_combination L 1*hM-M 1*hL
-    | linear_combination L 2*hM-M 2*hL
-    | linear_combination M 0*hL-L 0*hM
-    | linear_combination M 1*hL-L 1*hM
-    | linear_combination L 0*hM-M 0*hL
+  · rfl
+  · change (L 1*M 2-L 2*M 1)*x 1=(L 2*M 0-L 0*M 2)*x 0
+    linear_combination M 2*hL-L 2*hM
+  · change (L 1*M 2-L 2*M 1)*x 2=(L 0*M 1-L 1*M 0)*x 0
+    linear_combination L 1*hM-M 1*hL
+  · change (L 2*M 0-L 0*M 2)*x 0=(L 1*M 2-L 2*M 1)*x 1
+    linear_combination L 2*hM-M 2*hL
+  · rfl
+  · change (L 2*M 0-L 0*M 2)*x 2=(L 0*M 1-L 1*M 0)*x 1
+    linear_combination M 0*hL-L 0*hM
+  · change (L 0*M 1-L 1*M 0)*x 0=(L 1*M 2-L 2*M 1)*x 2
+    linear_combination M 1*hL-L 1*hM
+  · change (L 0*M 1-L 1*M 0)*x 1=(L 2*M 0-L 0*M 2)*x 2
+    linear_combination L 0*hM-M 0*hL
+  · rfl
 
 theorem two_covers (L M x : Vec) (hcross : cross L M ≠ 0)
     (hx : x ≠ 0) (hL : dot L x=0) (hM : dot M x=0) :
@@ -180,7 +198,7 @@ theorem same_direction (L M x y : Vec) (hcross : cross L M ≠ 0)
   apply mul_left_cancel₀ hk
   rw [hx']
   calc
-    _ = (x k/y k)*(cross L M l*y k) := by field_simp [hyk] <;> ring
+    _ = (x k/y k)*(cross L M l*y k) := by field_simp [hyk]
     _ = _ := by rw [← hy']; ring
 
 #print axioms zero_covers

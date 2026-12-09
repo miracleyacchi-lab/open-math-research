@@ -100,7 +100,7 @@ theorem eval_den {k : ℕ}
     (r : Fin k ↪ I) (e : Fin k ↪ J)
     (x : P → ℂ) (v : J → ℂ) :
     eval (pack e x v) (den A r e)=
-      (fun i j => eval x (A (r i) (e j)) :
+      ((fun i j => eval x (A (r i) (e j))) :
         Matrix (Fin k) (Fin k) ℂ).det := by
   rw [den,RingHom.map_det,RingHom.mapMatrix_apply,eval_pivot]
 
@@ -129,6 +129,7 @@ theorem eval_cramer {k : ℕ} {Q : Type}
 
 /-- Split a genuine vector into its retained coordinates and its
 selected coordinates. This is not a new independent row space. -/
+open scoped Classical in
 theorem free_split {k : ℕ} (e : Fin k ↪ J) (v : J → ℂ) :
     v=freeVec e v+(fun j => ∑ i : Fin k,if e i=j then v (e i) else 0) := by
   classical
@@ -184,8 +185,8 @@ theorem recovers [Fintype J] {k : ℕ}
     (A : I → J → MvPolynomial P ℂ)
     (r : Fin k ↪ I) (e : Fin k ↪ J)
     (x : P → ℂ) (v : J → ℂ)
-    (hv : (fun i j => eval x (A i j) : Matrix I J ℂ).mulVec v=0)
-    (hd : (fun i j => eval x (A (r i) (e j)) :
+    (hv : ((fun i j => eval x (A i j)) : Matrix I J ℂ).mulVec v=0)
+    (hd : ((fun i j => eval x (A (r i) (e j))) :
       Matrix (Fin k) (Fin k) ℂ).det ≠ 0) :
     ∃ h : eval (pack e x v) (den A r e) ≠ 0,
       ∀ j,specialize (den A r e) (pack e x v) h (chart A r e j)=v j := by

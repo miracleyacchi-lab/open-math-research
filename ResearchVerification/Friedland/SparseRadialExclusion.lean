@@ -35,13 +35,22 @@ theorem simultaneous_sparse {J C R : Type}
   let k : K := ⟨S,hS⟩
   have hres (r : R) : (∑ q : U k,f q.val*Y r q.val.1*Z r q.val.2)=0 := by
     let g (p : J × C) := f p*Y r p.1*Z r p.2
-    have H := Fintype.sum_subtype_add_sum_subtype (fun p : J × C => p ∈ S) g
-    have hz : (∑ q : {p : J × C // p ∉ S},g q.val)=0 := by
-      apply Finset.sum_eq_zero
-      intro q _
-      simp [g,hsupport q.val q.property]
-    rw [hz,add_zero] at H
-    exact H.trans (hrad r)
+    have he : (∑ q : U k,g q.val)=∑ p ∈ S,g p := by
+      refine Finset.sum_bij (fun q _ => q.val) ?_ ?_ ?_ ?_
+      · intro q _
+        exact q.property
+      · intro q _ q' _ h
+        exact Subtype.ext h
+      · intro p hp
+        exact ⟨⟨p,hp⟩,Finset.mem_univ _,rfl⟩
+      · intro q _
+        rfl
+    have hsum : (∑ p ∈ S,g p)=∑ p,g p := by
+      apply Finset.sum_subset (Finset.subset_univ _)
+      intro p _ hp
+      simp [g,hsupport p hp]
+    change (∑ q : U k,g q.val)=0
+    exact he.trans (hsum.trans (hrad r))
   have H := hdet k (fun q => f q.val) hres
   funext p
   by_cases hp : p ∈ S

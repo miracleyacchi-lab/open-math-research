@@ -111,9 +111,9 @@ every specialization of a polynomial family. This is the exact
 one-stage input used by the sequential two-stage radial charts. -/
 theorem kernel_chart_of_rank {I J P : Type} [Fintype I] [Fintype J]
     (A : I → J → MvPolynomial P ℂ) (x : P → ℂ) (v : J → ℂ)
-    (hv : (fun i j => MvPolynomial.eval x (A i j) :
+    (hv : ((fun i j => MvPolynomial.eval x (A i j)) :
       Matrix I J ℂ).mulVec v=0)
-    (k : ℕ) (hk : k ≤ (fun i j => MvPolynomial.eval x (A i j) :
+    (k : ℕ) (hk : k ≤ ((fun i j => MvPolynomial.eval x (A i j)) :
       Matrix I J ℂ).rank) :
     ∃ (r : Fin k ↪ I) (e : Fin k ↪ J)
       (h : MvPolynomial.eval (KernelPivotChart.pack e x v)

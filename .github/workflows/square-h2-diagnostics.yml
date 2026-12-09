@@ -22,7 +22,7 @@ jobs:
           - group: charts
             modules: TripleOwnConormal TripleMarkedRankCharts TripleUnmarkedRankCover
           - group: incidence
-            modules: TripleFirstConcise KernelPivotChart
+            modules: TripleFirstConcise KernelPivotChart RankPivotSelection MultiRadialSelection
           - group: finite-pilot
             modules: SatelliteJetTemplates SatelliteJetDataPilot
     if: ${{ !github.event.repository.private }}
