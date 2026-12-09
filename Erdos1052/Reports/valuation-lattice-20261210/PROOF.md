@@ -1,0 +1,43 @@
+# Valuation-lattice rigidity and repeated-component forcing (2026-12-10)
+
+Paper-level proof, not a solution of any registered node. Start main da661349f123c6d0728b1e6184052cf452a2fb93. Exact official parent bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8 and R2 read; PR169273,42923,42767 merged confirmed. Target Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2 and its R2.H1/R2.H2; literal e>=41, odd-e implication, all exclusions and not 8|e retained. No official lease/checker claim. All results use broader exact-balance domain.
+
+## 1. Valuation matrix, all UPN
+
+Let S be prime bases of a UPN, e_p>0, f_p=(p^e_p+1)/p^e_p. Then prod f=2 and 2 in S (odd components each contribute a factor of 2, a single component cannot have ratio 2). Set A_{p,q}=v_p(q^e_q+1), d_p=e_p+1_(p=2), L=A-diag(d), M=A-diag(e)=L+E_22. Row sums of A are d; diagonal 0. The graph p->supplier q is strongly connected: in the forward graph, a proper nonempty source SCC would receive no supply from outside, so its product of ratios is an integer strictly between 1 and 2. This reachability was already in sparse-coupling-reachability-20261209.
+
+Let tau_r=det(-L with row and column r removed). Expand each row v!=r as sum of A_{v,u}(unit_v-unit_u), with unit_r=0. Terms correspond to choosing one outgoing edge from each nonroot. A cycle gives dependent rows; without a cycle every path terminates at r, and distance ordering yields unit triangular determinant 1. Thus tau_r is the positive weighted tree count. L has rank |S|-1 and kernel span(1). Its adjugate gives tau^T L=0. Expanding the (2,2) rank-one update gives det M=(-1)^(|S|-1)tau_2 !=0.
+
+Consequently for arbitrary integer z_p,k, prod f_p^z_p=2^k iff every z_p=k, by comparing valuations and M*1=unit_2. This proves full multiplicative independence, and independence modulo powers of 2 except the single full-product relation. For k disjoint nonempty component blocks whose ratios are supported on a prime set T, k<=|T minus {2}| if their union is proper; k-1<=|T minus {2}| if they cover S. Indeed a rational linear dependence off 2 can be cleared to integers and the preceding theorem forces all coefficients zero or constant.
+
+Let l_p=log_2 f_p>0, sum l=1, x_p=log_2 p, y_p=tau_p/tau_2. M^T x=l,L^T y=0, x_2=y_2=1. On odd coordinates Q=L_odd,odd, put D=diag(e) and P=D^-1 A_odd,odd. P is substochastic; from every odd vertex a positive-probability path reaches 2. The minimum path probability over the finite vertex set gives geometric decay of P^m. Thus -Q^-1=(I-P)^-1 D^-1 has nonnegative entries by the geometric series. For z=y-x, Q^T z_odd=-l_odd; z_odd>=0 and e_p z_p=l_p+sum_(q odd) A_{q,p}z_q>=l_p>0. Hence for every odd base
+  tau_p/tau_2 >= log_2 p + log_2(1+p^-e_p)/e_p > log_2 p.
+No uniform tau ratio cap proved.
+
+## 2. Recurring-component limit rigidity, no tail or count premise
+
+For any exact family with a->infty, diagonalize the countable prime exponent coordinates to each eventually fixed or tending to infinity. Let C be fixed positive odd prime-power components. Every finite U in C has product F(U)<2 (eventual inclusion in exact UPN with binary component); every recurring p receives <=e_p supply from any finite subset of C. Suppose finite-support integer coefficients z give zero valuation at all bases of C; negate if needed so max m>0. For every p in maximum set B,
+ e_p*m=sum A_{p,q}z_q <=m*sum_(support) A_{p,q}<=m*e_p.
+Equality forces all e_p units supplied within B, so F(B) is an integer strictly between 1 and 2, contradiction. Thus finite-support ratios remain independent even after deleting ALL valuation coordinates outside recurring bases. k disjoint finite nonempty blocks with ratios supported on T require k<=|T intersect bases(C)|. In H2 with e escaping there is no nonempty finite 2,5-smooth block; with e fixed there is at most one disjoint such block. This does not rule out rational products of infinitely many terms/rays.
+
+## 3. H2: all grounded minors and exact quotient
+
+For actual E, ordinary p has unique supplier; following ordinary suppliers strictly increases until source 2 or 5. X=v5(2^a+1)+sum_(binary ordinary p)v5(p+1), Y=sum_(five ordinary p)v2(p+1). Two ratios are 5^X/2^Y and 2^(Y+1)/5^X, both >1, so X>=1. For any U of odd bases, det(diag(e_U)-A_U)=1 if 5 not in U (unit triangular). If 5 in U, let W_5(U)=sum v5(p+1) over ordinary p whose full supplier path to 5 remains in U. Eliminate ordinary variables: with the coefficient at 5 set to t and outside coefficients zero, each ordinary coefficient equals t exactly on such paths, zero otherwise. The Schur complement at 5 is e-W_5(U)=X+W_5(all)-W_5(U), giving X<=det<=e. In particular full odd minor tau_2=X; equality exactly when all charged five-side paths retained. Disconnected U permitted. Integer elimination leaves the two source valuation columns (-Y,X),(Y+1,-X); sum (1,0), hence Z^S/MZ^S cyclic of order X, no gcd assumption. Summing stationarity over five-side component gives tau_5 X=tau_2(Y+1), so tau_5=Y+1. For ordinary p with subtree total H_p,W_p, stationarity gives tau_p=X H_p+(Y+1) W_p by induction on children.
+
+Negative diagnosis: the determinant and row capacities alone cannot bound leaves. Synthetic graph with e=43, X=1,Y=2: binary root children 19 and any number of distinct integer labels 2^h-1, h>=3; five root child t=4*5^42-1. Ordinary successor rows have exact 2,5 factors, source rows allocate one incoming edge to each specified child and one 2-unit from five source. Set a=sum_binary h+2. All row capacities hold, tau_2=1,tau_5=3, arbitrarily many leaves; labels may be composite and the two source numerators are NOT enforced, not actual E/H2. No claim against proofs using source equations or primality. General rank bound applies to arbitrary disjoint checkpoint blocks with combined boundary support {2,5}+b primes: at most b+1 blocks for proper union. No universal collective boundary bound; individual frontier cap does not imply it.
+
+## 4. General UPN: effective repeated-component forcing
+
+For k>=0,j>=1, N=k+j-1, define d_0=0,d_i=i(d_(i-1)+2), D_i=2^d_i. For any UPN with <=k ordinary odd primes,
+  a>=d_N+2 => at least j DISTINCT repeated odd prime-power components <=2^(2d_N+6).
+No bound on number/size/exponents of repeated bases; both parities.
+
+Proof: any product G<2 of <=N factors (1+1/q), odd integers q>=3, satisfies 2-G>=1/D_N. Equality to 2 impossible (>=2 factors numerator divisible by4 denominator odd; <=1 factor <2). Induct N from 0. For exactly N factors sorted, if largest q>=4D_(N-1), its increment <2/q<=1/(2D_(N-1)), so gap>=1/D_N. Otherwise denominator product <(4D_(N-1))^N=D_N, integer positive cross numerator gives gap. Fewer factors use induction.
+
+For integer M>=2, repeated components p^e>M^2 have reciprocal sum <2/M: p<=M contribute <M/M^2; p>M contribute <=sum_(t>M)t^-2<1/M. Removing these changes full odd abundance by <4/M, from 1-prod(1+x)^-1<=sum x. If fewer than j repeated components <=M^2, retain all ordinary and those repeated: product G with <=N factors has gap>=1/D_N. But 2-G<2^(1-a)+4/M<=1/D_N on M=8D_N,a>=d_N+2. Contradiction.
+
+For bounded ordinary count and a-divergent family, diagonal stabilization therefore forces infinitely many fixed repeated prime-power components with exactly fixed exponents, not merely recurring bases with escaping exponent. For k=4,j=1,2 thresholds (a,log2 component cap)=(130,262),(652,1306); prior v11=2 much sharper for j=1. New quantifier is arbitrary j with moving repeated bases. With only one repeated base and fixed k, j=2 gives an alternative weaker fixed-count bound. No uniform k for H2.
+
+## 5. Verification and limits
+
+Executed local primary Bareiss integer checker and independent tree enumeration/cross multiplication twice each, outputs identical. Primary 2068 actual grounded minors, synthetic leaves 2,3,4,6,11,21,41, 5890 positive-gap controls. Independent 487 tree selections,25 stationarity,2068 grounded choices,4148 subset valuation vectors,5890 gaps. All five known UPN controls outside H2. See independent.py (executed local git blob 6b866e43c3073909f7aea9c39e026bf2012a297a) and short log. No proof by finite tests. Floating exploratory capacity search on four ordinary,4|a with source choices none,17,257,65537 all left branches at depth5; deeper attempt timed out at 200s; not an exact certificate, no new classification. Previous non-4-divisible classification not reproved. No Lean/Lake; no kernel, axiom, official checker, submission, new node closure or worldwide novelty claim. Both actual X regimes and both R2 children unresolved. Official full tree, notes and lease not exhaustively checked; exact parent/child definitions and named merged PRs directly checked. No active module/other task modification.
