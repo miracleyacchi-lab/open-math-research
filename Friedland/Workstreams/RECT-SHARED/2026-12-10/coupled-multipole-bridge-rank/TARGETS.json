@@ -1,0 +1,37 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "analytic_multipole_realization_bridge_rank_sufficient_theorem_perfect_family_and_curve_obstruction",
+  "mathematical_status": "proved H2 sufficient criterion and two-parameter infinite perfect family; H3 even-axis curve obstruction and finite full-rank witnesses; full targets unresolved",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-09/loewner-normal-jet/PROOF.md",
+      "commit": "bef69c5626e4e022aade7173ab8dd211929463e8",
+      "blob": "549b440369c2fdfac16db660aae5c5a980fe7db0"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-10/multipole-and-pencil-kernel/PROOF.md",
+      "commit": "a80d366bb6cfee57cbf0c9944365caab935c40a8",
+      "blob": "60d3d67212f3d00b37f30fe920d2b42d2368120f"
+    }
+  ],
+  "verification": {
+    "h2_actual_checks": 10,
+    "h3_literal_full": 8,
+    "h3_positive_obstruction_completed": 1,
+    "h3_timed_out": 1,
+    "arithmetic_comparison": 44252,
+    "new_gate_vs_old_only": 7824,
+    "perfect_family_arithmetic": 9999,
+    "even_curve_obstruction_arithmetic": 9207,
+    "primes": [
+      1009,
+      1013
+    ]
+  }
+}
