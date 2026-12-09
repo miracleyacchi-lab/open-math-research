@@ -96,9 +96,9 @@ theorem schur_four_bound (k u G h c x y z : ℤ)
       unfold schurCost
       ring
     _ ≤ 4*((2*G-1)*c+2*c*u)+
-        (4*(x+y+z)*((k-c)+2*u)-3*(x+y+z)^2) := add_le_add_left hfirst _
+        (4*(x+y+z)*((k-c)+2*u)-3*(x+y+z)^2) := add_le_add (le_refl _) hfirst
     _ ≤ 4*((2*G-1)*c+2*c*u)+
-        (4*(h-c)*((k-c)+2*u)-3*(h-c)^2) := add_le_add_left hmono _
+        (4*(h-c)*((k-c)+2*u)-3*(h-c)^2) := add_le_add (le_refl _) hmono
     _ ≤ 4*h*(k+2*u)-3*h^2 := by nlinarith only [hcompare]
 
 theorem schur_closed_bound (k u G h c x y z : ℤ)

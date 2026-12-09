@@ -533,9 +533,9 @@ lemma base_loc (b : Fin 5 → Fin 3 → K) (H : G → Fin 2 → LocalAxis → K)
 omit [DecidableEq G] in
 lemma loc_eq (g : G) (j k : LocalAxis) : loc g j=loc g k ↔ j=k := by cases j <;> cases k <;> simp [loc]
 
-private lemma tail_map {L : Type} [CommSemiring L] (φ : K →+* L) (b : Fin 5 → Fin 3 → K)
+private lemma tail_map {L : Type} [CommSemiring L] (fmap : K →+* L) (b : Fin 5 → Fin 3 → K)
     (H : G → Fin 2 → LocalAxis → K) (t : Pt G) (j : Axis G) :
-    φ (tail b H t j) = tail (fun t j => φ (b t j)) (fun g t j => φ (H g t j)) t j := by
+    fmap (tail b H t j) = tail (fun t j => fmap (b t j)) (fun g t j => fmap (H g t j)) t j := by
   rcases t with t|⟨g,t⟩ <;> rcases j with j|h <;> simp only [tail,map_zero]
   by_cases he : h=g <;> simp [he]
 

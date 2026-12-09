@@ -192,11 +192,12 @@ theorem covers_bad [Fintype J] [Fintype C] [Fintype R]
         exact h ⟨j₀,hn⟩
       have he := erase_equation (fun i => eval x (M i j₀))
         (fun i => v (r,.inl i)) i₀ hz
+      have hp1 : p.1=j₀ := rfl
       have hden : eval (pack p x v) (denominator M p r)=eval x (M i₀ j₀) := by
-        simp only [denominator,hm,eval_lift]
+        simp only [denominator,hm,eval_lift,hp1]
       have hnum : eval (pack p x v) (numerator M p r) =
           -∑ i,eval x (M i j₀)*(if i=i₀ then 0 else v (r,.inl i)) := by
-        simp only [numerator,hm,map_neg,map_sum,map_mul,eval_lift,eval_free,Sum.inl.injEq]
+        simp only [numerator,hm,map_neg,map_sum,map_mul,eval_lift,eval_free,Sum.inl.injEq,hp1]
       rw [hden,hnum,hm]
       exact ⟨h₀,he⟩
   obtain ⟨hh,hv⟩ := chart_recovers M p x v (fun r => (hcase r).1) (fun r => (hcase r).2)

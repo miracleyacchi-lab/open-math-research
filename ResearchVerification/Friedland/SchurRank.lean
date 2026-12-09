@@ -27,6 +27,7 @@ theorem block_inr (A : Matrix I J K) (B : Matrix I V K)
       C.mulVec (fun j => x (.inl j)) i + D.mulVec (fun j => x (.inr j)) i := by
   simp [Matrix.mulVec,dotProduct,Fintype.sum_sum_type]
 
+omit [Fintype I] [Fintype U] in
 /-- Block diagonal rank is additive, including rectangular and empty
 blocks. Prove a linear equivalence of the actual range spaces. -/
 theorem diagonal_rank (A : Matrix I J K) (D : Matrix U V K) :
@@ -117,12 +118,14 @@ theorem upper_rank_ge (A : Matrix I J K) (B : Matrix I V K) (D : Matrix U V K) :
     funext i
     rcases i with i|i
     · change M.mulVec (Sum.elim x 0) (.inl i)=a.val i
-      rw [M,block_inl]
+      change (fromBlocks A B (0 : Matrix U J K) D).mulVec (Sum.elim x 0) (.inl i)=a.val i
+      rw [block_inl]
       change A.mulVec x i+B.mulVec (0 : V → K) i=a.val i
       rw [mulVec_zero,Pi.zero_apply,add_zero]
       simpa only [Matrix.mulVecLin_apply] using congrFun hx i
     · change M.mulVec (Sum.elim x 0) (.inr i)=0
-      rw [M,block_inr]
+      change (fromBlocks A B (0 : Matrix U J K) D).mulVec (Sum.elim x 0) (.inr i)=0
+      rw [block_inr]
       change (0 : Matrix U J K).mulVec x i+D.mulVec (0 : V → K) i=0
       simp
   let g : P →ₗ[K] S := {
