@@ -292,3 +292,4 @@ import ResearchVerification.Friedland.BorderNormalForm
 import ResearchVerification.Friedland.ReservedBorder
 import ResearchVerification.Friedland.TensorBorderGlue
 import ResearchVerification.Friedland.FiveSliceBorderGadget
+import ResearchVerification.Friedland.EvenBorderConormal
