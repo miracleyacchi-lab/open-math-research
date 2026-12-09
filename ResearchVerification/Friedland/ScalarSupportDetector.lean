@@ -19,9 +19,9 @@ noncomputable def matrix (e : Q ↪ J × C) :
     Matrix Q R (MvPolynomial (Param J C R) ℂ) :=
   fun q r => X (r,.inl (e q).1)*X (r,.inr (e q).2)
 
+omit [Fintype J] [Fintype C] in
 /-- The rectangular evaluation matrix is surjective at an actual
 coordinate-unit specialization, whenever its row count fits. -/
-omit [Fintype J] [Fintype C] in
 theorem local_specialization (e : Q ↪ J × C)
     (hcard : Fintype.card Q ≤ Fintype.card R) :
     ∃ x : Param J C R → ℂ,
@@ -35,7 +35,8 @@ theorem local_specialization (e : Q ↪ J × C)
     intro q p h
     apply eq.injective
     apply Fin.ext
-    exact congrArg Fin.val (er.symm.injective h)
+    have H := congrArg (fun i : Fin (Fintype.card R) => i.val) (er.symm.injective h)
+    exact H
   let Y : R → J → ℂ := Function.extend iota
     (fun q j => if j=(e q).1 then 1 else 0) (fun _ _ => 0)
   let Z : R → C → ℂ := Function.extend iota
@@ -101,9 +102,9 @@ section Simultaneous
 
 variable {K : Type} [Fintype K]
 
+omit [Fintype J] [Fintype C] in
 /-- All actual coordinate supports can be detected by a single tuple
 of shared radial pairs, even with different support cardinalities. -/
-omit [Fintype J] [Fintype C] in
 theorem simultaneous (U : K → Type) [∀ k,Fintype (U k)]
     (e : ∀ k,U k ↪ J × C)
     (hcard : ∀ k,Fintype.card (U k) ≤ Fintype.card R) :
