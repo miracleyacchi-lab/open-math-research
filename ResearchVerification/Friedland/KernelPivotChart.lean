@@ -164,9 +164,12 @@ theorem pivot_system [Fintype J] {k : ℕ}
   change M.mulVec v (r i)=0 at hzero
   have hh : M.mulVec v (r i)=
       M.mulVec (freeVec e v) (r i)+M.mulVec z (r i) := by
-    rw [hsplit]
-    simp only [Matrix.mulVec,dotProduct,Pi.add_apply,mul_add,
-      Finset.sum_add_distrib]
+    calc
+      _ = M.mulVec (freeVec e v+z) (r i) :=
+        congrArg (fun u : J → ℂ => M.mulVec u (r i)) hsplit
+      _ = _ := by
+        simp only [Matrix.mulVec,dotProduct,Pi.add_apply,mul_add,
+          Finset.sum_add_distrib]
   have hz : M.mulVec z (r i)=
       (M.submatrix r e).mulVec (fun i => v (e i)) i :=
     TensorBorderGlue.mulVec_column_extension M e (fun i => v (e i)) (r i)
