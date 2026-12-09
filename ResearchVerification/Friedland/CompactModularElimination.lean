@@ -50,7 +50,19 @@ theorem clear_entry {n : ℕ} (A : Table n) (k i j : Fin n) :
       if k < i ∧ entry A i k % 101 ≠ 0 then
         (entry A k k*entry A i j-entry A i k*entry A k j)%101
       else entry A i j := by
-  by_cases h : k < i ∧ entry A i k % 101 ≠ 0 <;> simp [clearBelow,entry,h]
+  unfold clearBelow
+  change (Vector.ofFn (fun i : Fin n =>
+    if k < i ∧ entry A i k % 101 ≠ 0 then
+      Vector.ofFn (fun j : Fin n =>
+        (entry A k k*entry A i j-entry A i k*entry A k j)%101)
+    else A[i.val]))[i.val][j.val] = _
+  rw [Vector.getElem_ofFn]
+  split
+  · rename_i h
+    rw [if_pos h,Vector.getElem_ofFn]
+  · rename_i h
+    rw [if_neg h]
+    rfl
 
 def step {n : ℕ} (A : Table n) (kp : Fin n × Fin n) : Table n :=
   clearBelow (swapRows A kp.1 kp.2) kp.1
@@ -76,7 +88,7 @@ theorem clear_kernel {n : ℕ} (A : Table n) (k : Fin n)
   · have hi : (∑ j,(entry A i j : ZMod 101)*v j)=0 := congrFun hv i
     have hk : (∑ j,(entry A k j : ZMod 101)*v j)=0 := congrFun hv k
     change (∑ j,(entry (clearBelow A k) i j : ZMod 101)*v j)=0
-    simp only [clear_entry,h,if_true,ZMod.intCast_mod,Int.cast_sub,Int.cast_mul]
+    simp only [clear_entry,if_pos h,ZMod.intCast_mod,Int.cast_sub,Int.cast_mul]
     calc
       _ = (entry A k k : ZMod 101)*(∑ j,(entry A i j : ZMod 101)*v j) -
           (entry A i k : ZMod 101)*(∑ j,(entry A k j : ZMod 101)*v j) := by
@@ -86,7 +98,7 @@ theorem clear_kernel {n : ℕ} (A : Table n) (k : Fin n)
         ring
       _ = 0 := by rw [hi,hk,mul_zero,mul_zero,sub_zero]
   · have hi := congrFun hv i
-    simpa only [Matrix.mulVec,dotProduct,asMod,clear_entry,h,if_false] using hi
+    simpa only [Matrix.mulVec,dotProduct,asMod,clear_entry,if_neg h] using hi
 
 theorem replay_kernel {n : ℕ} (A : Table n) (trace : List (Fin n × Fin n))
     (v : Fin n → ZMod 101) (hv : (asMod A).mulVec v=0) :
@@ -156,6 +168,7 @@ theorem complex_unit {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
   apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply isUnit_iff_ne_zero.mpr
   rw [← RingHom.mapMatrix_apply,← RingHom.map_det]
+  change (A.det : ℂ) ≠ 0
   exact_mod_cast hA
 
 /-- Apply a compact trace to an actual selected-column minor.

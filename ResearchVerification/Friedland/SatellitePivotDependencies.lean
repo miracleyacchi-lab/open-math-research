@@ -17,6 +17,7 @@ variable {I Q U : Type} [Fintype I] [Fintype U]
 def selection (e : I ↪ U) : Matrix U I ℤ :=
   fun u i => if u=e i then 1 else 0
 
+omit [Fintype I] [DecidableEq I] in
 theorem select_eq (A : Matrix I U ℤ) (e : I ↪ U) :
     A*selection e=A.submatrix id e := by
   ext i j
@@ -47,7 +48,7 @@ theorem acts_on_kernel (A : Matrix I U ℤ) (e : I ↪ U)
     (H : Matrix I I ℤ) (d : ℤ) (v : U → ℤ) (hv : A.mulVec v=0) :
     (dependencies A e H d).mulVec v=d • v := by
   rw [dependencies,Matrix.sub_mulVec,Matrix.smul_mulVec,Matrix.one_mulVec,
-    Matrix.mulVec_mulVec, hv,Matrix.mulVec_zero,sub_zero]
+    ← Matrix.mulVec_mulVec, hv,Matrix.mulVec_zero,sub_zero]
 
 /-- If the local columns have actual support in the diagonal tile,
 the same dependency vanishes in the full ambient matrix.

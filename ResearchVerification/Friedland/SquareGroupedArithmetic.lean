@@ -17,11 +17,11 @@ def carry (groups : List ℕ) : ℕ := (groups.map (fun g => g*(g-1))).sum
 
 theorem carry_append (xs ys : List ℕ) :
     carry (xs++ys)=carry xs+carry ys := by
-  simp [carry,List.sum_append_nat]
+  simp [carry]
 
 theorem carry_replicate (k g : ℕ) :
     carry (List.replicate k g)=k*(g*(g-1)) := by
-  simp [carry,List.sum_replicate_nat]
+  simp [carry]
 
 def remFour : Fin 6 → List ℕ :=
   ![[],[2],[2,2],[3],[3,2],[3,2,2]]
@@ -147,13 +147,13 @@ theorem rounding_bounds (a m : ℕ) (ha : 3 ≤ a) (hm : a ≤ m) :
     by_contra! hz
     have hrz : r=0 := by omega
     rw [hrz,mul_zero] at hlow
-    have hp : 0 < a*m*m := by positivity
+    have hp : 0 < a*m*m := Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
     omega
   have hs : (a+L)*(r-1) < a*m*m := by
     by_contra! hn
     have hh : r ≤ r-1 := by
       rw [hR] at ⊢
-      exact (ceilDiv_le_iff_le_mul hD).mpr hn
+      exact (ceilDiv_le_iff_le_mul hD).mpr (by simpa only [← hR] using hn)
     omega
   have heq : (a+L)*r=(a+L)*(r-1)+(a+L) := by
     calc
