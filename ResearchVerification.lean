@@ -329,3 +329,4 @@ import ResearchVerification.Friedland.PencilBlockRank
 import ResearchVerification.Friedland.H2AnchorEquivalence
 import ResearchVerification.Friedland.RationalRadialIncidence
 import ResearchVerification.Friedland.GroupedPolynomialAssembly
+import ResearchVerification.Friedland.SatelliteJetLift

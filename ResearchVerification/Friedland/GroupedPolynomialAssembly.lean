@@ -69,8 +69,8 @@ theorem eval_atom (block : I → ℕ) (owner : R → ℕ)
       atom owner group b (fun t i => eval v (xp block owner group scale t i))
         (fun t j => eval v (yp t j)) (fun t k => eval v (zp t k)) q c := by
   classical
-  rcases c with ⟨t,i|j|k⟩|⟨s,t⟩ < ;>
-    simp only [atom] < ;> split < ;> simp
+  rcases c with ⟨t,i|j|k⟩|⟨s,t⟩ <;>
+    simp only [atom] <;> split <;> simp
 
 theorem supported (block : I → ℕ) (owner : R → ℕ)
     (group : R → G) (scale : R → ℂ)
@@ -133,7 +133,7 @@ theorem detector_of_surj (block : I → ℕ) (owner : R → ℕ)
         _ = ∑ q : Cell I J C,F q*(if i=q.1 then 1 else 0)*y t q.2.1*z t q.2.2 := by
           apply Finset.sum_congr rfl
           intro q _
-          by_cases he : i=q.1 < ;> simp [atom,he] < ;> ring
+          by_cases he : i=q.1 <;> simp [atom,he] <;> ring
         _ = 0 := H
     · by_cases ho : owner t=b
       · have H := (hown t ho).1 (fun l => if j=l then 1 else 0)
@@ -142,7 +142,7 @@ theorem detector_of_surj (block : I → ℕ) (owner : R → ℕ)
           _ = ∑ q : Cell I J C,F q*x t q.1*(if j=q.2.1 then 1 else 0)*z t q.2.2 := by
             apply Finset.sum_congr rfl
             intro q _
-            by_cases he : j=q.2.1 < ;> simp [atom,ho,he] < ;> ring
+            by_cases he : j=q.2.1 <;> simp [atom,ho,he] <;> ring
           _ = 0 := H
       · simp [atom,ho]
     · by_cases ho : owner t=b
@@ -152,7 +152,7 @@ theorem detector_of_surj (block : I → ℕ) (owner : R → ℕ)
           _ = ∑ q : Cell I J C,F q*x t q.1*y t q.2.1*(if k=q.2.2 then 1 else 0) := by
             apply Finset.sum_congr rfl
             intro q _
-            by_cases he : k=q.2.2 < ;> simp [atom,ho,he] < ;> ring
+            by_cases he : k=q.2.2 <;> simp [atom,ho,he] <;> ring
           _ = 0 := H
       · simp [atom,ho]
     · by_cases h : owner s=b+1 ∧ owner t=b+1 ∧ group s=group t
