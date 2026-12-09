@@ -11,11 +11,26 @@ concurrency:
   cancel-in-progress: false
 jobs:
   diagnose:
+    name: ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: arithmetic
+            modules: CompactModularElimination SquareGroupedArithmetic
+          - group: charts
+            modules: TripleOwnConormal TripleMarkedRankCharts TripleUnmarkedRankCover
+          - group: incidence
+            modules: TripleFirstConcise KernelPivotChart
+          - group: finite-pilot
+            modules: SatelliteJetTemplates SatelliteJetDataPilot
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 75
     env:
       LEAN_NUM_THREADS: '1'
+      DIAGNOSTIC_MODULES: ${{ matrix.modules }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,14 +54,14 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate eight strict module builds
+      - name: Isolate strict module builds in this group
         shell: bash
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/square-h2-diagnostics"
           printf 'commit\t%s\n' "$GITHUB_SHA" > "$out/status.tsv"
           failed=0
-          for short in CompactModularElimination SatelliteJetDataPilot SquareGroupedArithmetic TripleOwnConormal TripleMarkedRankCharts TripleUnmarkedRankCover TripleFirstConcise KernelPivotChart; do
+          for short in $DIAGNOSTIC_MODULES; do
             module="ResearchVerification.Friedland.$short"
             echo "::group::$module"
             set +e
@@ -83,7 +98,7 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
-          name: square-h2-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          name: square-h2-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.group }}
           path: ${{ runner.temp }}/square-h2-diagnostics/
           retention-days: 3
           if-no-files-found: warn
