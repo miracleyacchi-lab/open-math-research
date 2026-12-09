@@ -11,7 +11,7 @@ def radial_basis(X,Z,P):
  M=np.einsum('ia,ib->iab',X,Z).reshape(len(X),-1)%P
  h,w=M.shape; piv=[]
  for j in range(w):
-  k=len(piv); ids=np.flatnonzero(M[k:,j])
+  k=len(piv); ids=np.flatnonzero(M[k:,j]);
   if len(ids)==0:continue
   l=k+int(ids[0]); M[[l,k]]=M[[k,l]];M[k]=M[k]*pow(int(M[k,j]),-1,P)%P
   v=M[:,j].copy();v[k]=0;M=(M-v[:,None]*M[k])%P;piv.append(j)
