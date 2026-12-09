@@ -33,7 +33,7 @@ private def inv1 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check1 : ∀ i j : Row 2 3,
-    (((matrix d1 * inverse (r:=3) (s:=3) (e:=1) inv1) i j : ℤ) : ZMod 101)=
+    (((matrix d1 * inverse (b:=2) (c:=3) (r:=3) (s:=3) (e:=1) inv1 : Matrix (Row 2 3) (Row 2 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 
@@ -94,7 +94,7 @@ private def inv5 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check5 : ∀ i j : Row 4 3,
-    (((matrix d5 * inverse (r:=4) (s:=3) (e:=4) inv5) i j : ℤ) : ZMod 101)=
+    (((matrix d5 * inverse (b:=4) (c:=3) (r:=4) (s:=3) (e:=4) inv5 : Matrix (Row 4 3) (Row 4 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 
@@ -146,7 +146,7 @@ private def inv9 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check9 : ∀ i j : Row 3 3,
-    (((matrix d9 * inverse (r:=3) (s:=0) (e:=6) inv9) i j : ℤ) : ZMod 101)=
+    (((matrix d9 * inverse (b:=3) (c:=3) (r:=3) (s:=0) (e:=6) inv9 : Matrix (Row 3 3) (Row 3 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 
@@ -183,7 +183,7 @@ private def inv13 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check13 : ∀ i j : Row 2 2,
-    (((matrix d13 * inverse (r:=3) (s:=0) (e:=2) inv13) i j : ℤ) : ZMod 101)=
+    (((matrix d13 * inverse (b:=2) (c:=2) (r:=3) (s:=0) (e:=2) inv13 : Matrix (Row 2 2) (Row 2 2) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 
@@ -244,7 +244,7 @@ private def inv17 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check17 : ∀ i j : Row 4 3,
-    (((matrix d17 * inverse (r:=6) (s:=0) (e:=6) inv17) i j : ℤ) : ZMod 101)=
+    (((matrix d17 * inverse (b:=4) (c:=3) (r:=6) (s:=0) (e:=6) inv17 : Matrix (Row 4 3) (Row 4 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 
@@ -323,7 +323,7 @@ private def inv21 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check21 : ∀ i j : Row 6 3,
-    (((matrix d21 * inverse (r:=8) (s:=0) (e:=10) inv21) i j : ℤ) : ZMod 101)=
+    (((matrix d21 * inverse (b:=6) (c:=3) (r:=8) (s:=0) (e:=10) inv21 : Matrix (Row 6 3) (Row 6 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 

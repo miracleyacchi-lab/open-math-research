@@ -51,7 +51,7 @@ private def inv2 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check2 : ∀ i j : Row 4 3,
-    (((matrix d2 * inverse (r:=6) (s:=3) (e:=2) inv2) i j : ℤ) : ZMod 101)=
+    (((matrix d2 * inverse (b:=4) (c:=3) (r:=6) (s:=3) (e:=2) inv2 : Matrix (Row 4 3) (Row 4 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 
@@ -121,7 +121,7 @@ private def inv6 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check6 : ∀ i j : Row 5 3,
-    (((matrix d6 * inverse (r:=5) (s:=3) (e:=5) inv6) i j : ℤ) : ZMod 101)=
+    (((matrix d6 * inverse (b:=5) (c:=3) (r:=5) (s:=3) (e:=5) inv6 : Matrix (Row 5 3) (Row 5 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 
@@ -182,7 +182,7 @@ private def inv10 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check10 : ∀ i j : Row 4 3,
-    (((matrix d10 * inverse (r:=4) (s:=0) (e:=8) inv10) i j : ℤ) : ZMod 101)=
+    (((matrix d10 * inverse (b:=4) (c:=3) (r:=4) (s:=0) (e:=8) inv10 : Matrix (Row 4 3) (Row 4 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 
@@ -225,7 +225,7 @@ private def inv14 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check14 : ∀ i j : Row 2 3,
-    (((matrix d14 * inverse (r:=3) (s:=0) (e:=3) inv14) i j : ℤ) : ZMod 101)=
+    (((matrix d14 * inverse (b:=2) (c:=3) (r:=3) (s:=0) (e:=3) inv14 : Matrix (Row 2 3) (Row 2 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 
@@ -268,7 +268,7 @@ private def inv18 : Array ℤ := #[
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem check18 : ∀ i j : Row 6 1,
-    (((matrix d18 * inverse (r:=9) (s:=0) (e:=3) inv18) i j : ℤ) : ZMod 101)=
+    (((matrix d18 * inverse (b:=6) (c:=1) (r:=9) (s:=0) (e:=3) inv18 : Matrix (Row 6 1) (Row 6 1) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
   decide +kernel
 

@@ -70,7 +70,7 @@ No untrusted computation is an assumption of a closed certificate. -/
 theorem checked {b c r s e : ℕ} (d : Data b c r s e) (v : Array ℤ)
     (hcard : r*c+s*b+3*e=3*b*c)
     (h : ∀ i j : Row b c,
-      (((matrix d * inverse (r:=r) (s:=s) (e:=e) v) i j : ℤ) : ZMod 101)=
+      (((matrix d * inverse (b:=b) (c:=c) (r:=r) (s:=s) (e:=e) v : Matrix (Row b c) (Row b c) ℤ) i j : ℤ) : ZMod 101)=
         if i=j then 1 else 0) :
     FullBasis d := by
   let : Fact (Nat.Prime 101) := ⟨by decide⟩
@@ -87,7 +87,10 @@ theorem checked {b c r s e : ℕ} (d : Data b c r s e) (v : Array ℤ)
       Module.finrank ℂ (Row b c → ℂ) := by
     simp only [Module.finrank_fintype_fun_eq_card,Fintype.card_sum,
       Fintype.card_prod,Fintype.card_fin]
-    omega
+    calc
+      _ = r*c+s*b+3*e := by ring
+      _ = 3*b*c := hcard
+      _ = _ := by ring
   have hi : Function.Injective M.mulVec :=
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd
       (f:=M.mulVecLin)).mpr hs

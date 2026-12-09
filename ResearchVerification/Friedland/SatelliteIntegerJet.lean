@@ -47,9 +47,9 @@ theorem checked_lift (A B D : Matrix I U ℤ) (W : Matrix U V ℤ)
 The first is an integer identity, the second only a modular identity. -/
 theorem checked_entries (A B D : Matrix I U ℤ) (W : Matrix U V ℤ)
     (inv : Matrix (U ⊕ V) I ℤ)
-    (hW : ∀ i j,(A*W) i j=0)
+    (hW : ∀ (i : I) (j : V),(A*W : Matrix I V ℤ) i j=0)
     (hInv : ∀ i j : I,
-      (((augmentedZero A B W*inv) i j : ℤ) : ZMod 101)=
+      (((augmentedZero A B W*inv : Matrix I I ℤ) i j : ℤ) : ZMod 101)=
         if i=j then 1 else 0) :
     ∃ e : ℂ,e ≠ 0 ∧ Function.Surjective
       ((quadratic (A.map (Int.castRingHom ℂ)) (B.map (Int.castRingHom ℂ))

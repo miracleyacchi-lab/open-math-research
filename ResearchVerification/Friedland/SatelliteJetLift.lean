@@ -45,12 +45,12 @@ theorem dependency_identity {I U V : Type} [Fintype U]
   rcases j with j|j
   · change (∑ k,quadratic A B D i k*(if k=j then (X () : Poly) else 0))=
       (X () : Poly)*quadratic A B D i j
-    simp [mul_ite,mul_comm]
+    simp [mul_comm]
   · change (∑ k,quadratic A B D i k*MvPolynomial.C (W k j))=
       (X () : Poly)*(MvPolynomial.C ((B*W) i j)+(X () : Poly)*MvPolynomial.C ((D*W) i j))
     have hsum (M : Matrix I U ℂ) :
-        (∑ k,MvPolynomial.C (M i k)*MvPolynomial.C (W k j))=
-          MvPolynomial.C ((M*W) i j) := by
+        (∑ k,(MvPolynomial.C (M i k) : Poly)*MvPolynomial.C (W k j))=
+          (MvPolynomial.C ((M*W) i j) : Poly) := by
       simp only [Matrix.mul_apply,map_sum,map_mul]
     calc
       _ = (∑ k,MvPolynomial.C (A i k)*MvPolynomial.C (W k j))+
@@ -153,12 +153,15 @@ theorem actual_tangent (x : R → I → ℂ) (y : R → J → ℂ) (z : R → C 
       tangent x (fun t j => y t j+e*dy t j) (fun t k => z t k+e*dz t k) := by
   ext q col
   rcases col with ⟨t,i|j|k⟩
-  · by_cases h : i=q.1 <;>
-      simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h] <;> ring
-  · by_cases h : j=q.2.1 <;>
-      simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h] <;> ring
-  · by_cases h : k=q.2.2 <;>
-      simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h] <;> ring
+  · by_cases h : i=q.1
+    · simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h]; ring
+    · simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h]
+  · by_cases h : j=q.2.1
+    · simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h]; ring
+    · simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h]
+  · by_cases h : k=q.2.2
+    · simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h]; ring
+    · simp [Matrix.map_apply,quadratic,tangent,derivative,secondDerivative,h]
 
 end Tangent
 
