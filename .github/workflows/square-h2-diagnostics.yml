@@ -24,7 +24,7 @@ jobs:
           - group: incidence
             modules: TripleFirstConcise KernelPivotChart RankPivotSelection MultiRadialSelection
           - group: finite-pilot
-            modules: SatelliteJetTemplates SatelliteJetDataPilot
+            modules: SatelliteJetTemplates TriangularProductCertificate SatelliteJetDataPilot
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75

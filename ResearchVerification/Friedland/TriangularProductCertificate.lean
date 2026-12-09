@@ -31,8 +31,9 @@ theorem complex_unit {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     simpa only [Fintype.card_fin] using Matrix.rank_of_det_ne_zero hdet
   have hM : M.rank=n := by
     apply le_antisymm (by simpa only [Fintype.card_fin] using M.rank_le_card_width)
-    rw [← hr]
-    exact Matrix.rank_submatrix_le M p id
+    calc
+      n=(M.submatrix p id).rank := hr.symm
+      _ ≤ M.rank := Matrix.rank_submatrix_le M p id
   have hs : Function.Surjective M.mulVec := by
     change Function.Surjective M.mulVecLin
     apply LinearMap.range_eq_top.mp
