@@ -1,6 +1,7 @@
 import ResearchVerification.Friedland.SquareH2.NormalizedAmbientMinrank
 import ResearchVerification.Friedland.TripleLowRankCover
 import ResearchVerification.Friedland.MultiRadialIncidence
+import ResearchVerification.Friedland.TripleTwoRadialGate
 
 /-! The three-equation branch of the original square H2 triple
 rank gate, counting the m own diagonal equations in the scalar
@@ -27,15 +28,16 @@ theorem contraction_diagonal (s t : Fin m → ℂ) (F : Tensor (Fin m))
 
 /-- The total-pair ambient gate and the finite lost-support detector
 hold on the same tuple. No extra m radial pairs are spent. -/
-theorem three_minrank_open (s t : Fin m → ℂ) (hg : Good s t)
-    (hm : 3≤m) (hE : 4*m-4≤m+E) :
+theorem ambient_rank_open (s t : Fin m → ℂ) (hg : Good s t)
+    (hm : 3≤m) (H : ℕ) (hH : 0<H) (hHm : H≤m)
+    (hbudget : H*(2*m-H)≤m+E) (hE : 2*(m-1)≤E) :
     ∃ Q : MvPolynomial (Points m E) ℂ,Q≠0 ∧
       ∀ v : Points m E → ℂ,eval v Q≠0 →
         ∀ F : Tensor (Fin m),Conditions s t F → Radial v F → F≠0 →
-          ∀ x : Vec,x≠0 → 3≤(contraction F x).rank := by
+          ∀ x : Vec,x≠0 → H<(contraction F x).rank := by
   classical
   obtain ⟨A,hA,hamb⟩ := NormalizedAmbientMinrank.normalized_open
-    (m:=m) (E:=E) 2 (by omega) (by omega) (by omega)
+    (m:=m) (E:=E) H hH hHm hbudget
   obtain ⟨B,hB,hsparse⟩ := SparseRadialExclusion.simultaneous_sparse_open
     (J:=Fin m) (C:=Fin m) (R:=Fin E)
   refine ⟨A*B,mul_ne_zero hA hB,?_⟩
@@ -45,12 +47,11 @@ theorem three_minrank_open (s t : Fin m → ℂ) (hg : Good s t)
   have hb := right_ne_zero_of_mul hv
   by_contra! hr
   have hzero : contraction F x=0 :=
-    hamb v ha (contraction F x) (by omega)
+    hamb v ha (contraction F x) hr
       (contraction_diagonal s t F hF x) (contraction_radial v F hrad x)
   have hcard : (lostCells s t x).card≤Fintype.card (Fin E) := by
     rw [Fintype.card_fin]
-    have he : 2*(m-1)≤E := by omega
-    exact (TripleFirstConcise.lost_bound s t hg hm x hx).trans he
+    exact (TripleFirstConcise.lost_bound s t hg hm x hx).trans hE
   have hz (l : Fin 3) : (fun p : Fin m × Fin m => F (l,p.1,p.2))=0 := by
     apply hsparse v hb (lostCells s t x) _ hcard
     · intro p hp
@@ -62,6 +63,20 @@ theorem three_minrank_open (s t : Fin m → ℂ) (hg : Good s t)
   funext q
   obtain ⟨l,i,j⟩ := q
   exact congrFun (hz l) (i,j)
+
+/-- The exact ambient total-pair rank-two exclusion implies the
+intrinsic three-plane minrank required by multi-equation incidence. -/
+theorem three_minrank_open (s t : Fin m → ℂ) (hg : Good s t)
+    (hm : 3≤m) (hE : 4*m-4≤m+E) :
+    ∃ Q : MvPolynomial (Points m E) ℂ,Q≠0 ∧
+      ∀ v : Points m E → ℂ,eval v Q≠0 →
+        ∀ F : Tensor (Fin m),Conditions s t F → Radial v F → F≠0 →
+          ∀ x : Vec,x≠0 → 3≤(contraction F x).rank := by
+  obtain ⟨Q,hQ,hgood⟩ := ambient_rank_open (E:=E) s t hg hm 2
+    (by omega) (by omega) (by omega) (by omega)
+  refine ⟨Q,hQ,?_⟩
+  intro v hv F hf hr hn x hx
+  exact hgood v hv F hf hr hn x hx
 
 /-- Nonzero projective rescaling preserves the intrinsic minrank
 of all three actual slices, using the transpose convention in
@@ -167,6 +182,25 @@ theorem rank_open (s t : Fin m → ℂ) (hg : Good s t)
     (family_radial s t p u F c hu v hrad)
   exact (Finset.prod_ne_zero_iff.mp hb k (Finset.mem_univ k)) Hzero
 
+/-- Exact disjunction used by the existing grouped schedule verifier.
+The total radial count includes the m normalized own marks. The
+common-open conclusion is the same in all three branches. -/
+theorem rank_open_of_gate (s t : Fin m → ℂ) (hg : Good s t)
+    (hm : 3≤m) (hH : 0<H) (hHm : H≤m-1)
+    (htotal : 3*m+2≤m+E)
+    (hgate : H*(2*m-H)≤m+E ∨ budget m H≤2*E ∨
+      (4*m-4≤m+E ∧ budget m H≤3*E)) :
+    ∃ Q : MvPolynomial (Points m E) ℂ,Q≠0 ∧
+      ∀ v : Points m E → ℂ,eval v Q≠0 →
+        ∀ F : Tensor (Fin m),Conditions s t F → Radial v F → F≠0 →
+          ∀ x : Vec,x≠0 → H<(contraction F x).rank := by
+  rcases hgate with ha|h2|⟨ha,h3⟩
+  · exact ambient_rank_open (E:=E) s t hg hm H hH (by omega) ha (by omega)
+  · exact TripleTwoRadialGate.rank_open s t hg hm hHm (by omega) h2
+  · exact rank_open s t hg hm hHm ha h3
+
+#print axioms ambient_rank_open
+#print axioms rank_open_of_gate
 #print axioms three_minrank_open
 #print axioms three_intrinsic
 #print axioms rank_open

@@ -23,6 +23,8 @@ jobs:
             modules: TripleMinrankOpen TripleLowRankCover TripleTwoRadialGate TripleOddArithmeticGate
           - group: packed-row
             modules: SquareH2.PackedProduct SquareH2.SatelliteJetDataTile004Packed
+          - group: normalized-three-gate
+            modules: SquareH2.NormalizedAmbientMinrank SquareH2.TripleThreeRadialGate
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -52,7 +54,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (round 13; new/changed modules only)
+      - name: Isolate strict module builds in this group (round 14; new/changed modules only)
         shell: bash
         run: |
           set -euo pipefail
