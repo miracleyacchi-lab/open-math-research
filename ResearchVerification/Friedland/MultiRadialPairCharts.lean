@@ -60,7 +60,8 @@ theorem full_recovers [Fintype J] [Fintype C]
     (r : Fin d ↪ Fin d) (e : Fin d ↪ C)
     (hz : (MultiRadialSelection.rows (evalFamily F x) y).mulVec z=0)
     (hp : ((MultiRadialSelection.rows (evalFamily F x) y).submatrix r e).det ≠ 0) :
-    ∃ u : FullParam P J e → ℂ,Recovers (fullChart F r e) u y z := by
+    ∃ u : FullParam P J e → ℂ,
+      (∀ p : P,u (.inl (.inl p))=x p) ∧ Recovers (fullChart F r e) u y z := by
   let v := Sum.elim x y
   have hR : (fun l b => eval v (fullRows F l b))=
       MultiRadialSelection.rows (evalFamily F x) y := fullRows_eval F x y
@@ -72,7 +73,7 @@ theorem full_recovers [Fintype J] [Fintype C]
     rw [hR]
     exact hp
   obtain ⟨hD,hN⟩ := KernelPivotChart.numerator_recovers (fullRows F) r e v z hker hdet
-  refine ⟨KernelPivotChart.pack e v z,hD,?_⟩
+  refine ⟨KernelPivotChart.pack e v z,fun _ => rfl,hD,?_⟩
   rintro (a|b)
   · simp [fullChart,KernelPivotChart.pack,v]
   · exact hN b
@@ -157,7 +158,9 @@ theorem deficient_recovers [Fintype J] [Fintype C] {j : ℕ}
     (hY : ((MultiRadialSelection.missingMatrix (evalFamily F x) e k lambda).submatrix rY eY).det ≠ 0)
     (hz : (MultiRadialSelection.rows (evalFamily F x) y).mulVec z=0)
     (hZ : ((MultiRadialSelection.rows (evalFamily F x) y).submatrix rZ eZ).det ≠ 0) :
-    ∃ u : DefParam P eY eZ → ℂ,Recovers (deficientChart F e k rY eY rZ eZ) u y z := by
+    ∃ u : DefParam P eY eZ → ℂ,
+      (∀ p : P,u (.inl (.inl (.inl p)))=x p) ∧
+        Recovers (deficientChart F e k rY eY rZ eZ) u y z := by
   let v := Sum.elim x lambda
   let w := KernelPivotChart.pack eY v y
   let DY := KernelPivotChart.den (missingPoly F e k) rY eY
@@ -191,7 +194,7 @@ theorem deficient_recovers [Fintype J] [Fintype C] {j : ℕ}
   have hlift : u ∘ Sum.inl=w := rfl
   have hD : eval u (deficientChart F e k rY eY rZ eZ).den=eval w DY*eval u DZ := by
     simp only [deficientChart,map_mul,eval_rename,hlift,DY,DZ]
-  refine ⟨u,?_,?_⟩
+  refine ⟨u,fun _ => rfl,?_,?_⟩
   · rw [hD]
     exact mul_ne_zero hdY hdZ
   · rintro (a|b)
