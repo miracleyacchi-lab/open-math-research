@@ -171,7 +171,11 @@ theorem block_cases (L : Layout) (b : Block L) :
 theorem start_bound (L : Layout) (b : Block L) :
     coordStart L b+bw L b ≤ width L ∧ markStart L b+bm L b ≤ marks L := by
   rcases block_cases L b with rfl|ho|hf|rfl
-  · change h L ≤ width L ∧ t L ≤ marks L
+  · have hc : coordStart L (anchorBlock L)=0 := rfl
+    have hm : markStart L (anchorBlock L)=0 := rfl
+    have hw : bw L (anchorBlock L)=h L := rfl
+    have ht : bm L (anchorBlock L)=t L := rfl
+    simp only [hc,hm,hw,ht,zero_add]
     unfold width marks
     omega
   · have hn : b.val≠0 := Nat.ne_of_gt ho.1
@@ -193,7 +197,7 @@ theorem start_bound (L : Layout) (b : Block L) :
       unfold isOrdinary
       change ¬(0<L.ordinary+L.full+1 ∧ L.ordinary+L.full+1≤ L.ordinary)
       omega
-    simp only [coordStart,markStart,bw,bm,if_neg hn,if_neg ho,if_pos rfl]
+    simp only [coordStart,markStart,bw,bm,if_neg hn,if_neg ho]
     change h L+3*L.ordinary+6*(L.ordinary+L.full+1-L.ordinary-1)+2*L.residual.val≤ width L ∧
       t L+3*L.ordinary+9*(L.ordinary+L.full+1-L.ordinary-1)+3*L.residual.val≤ marks L
     unfold width marks satellites
@@ -222,7 +226,8 @@ theorem coord_owner (L : Layout) (b : Block L) (i : Fin (bw L b)) :
   have hi := i.isLt
   have hv := coordEmbed_val L b i
   rcases block_cases L b with rfl|ho|hf|rfl
-  · have H : i.val<h L := by simpa only [bw,anchorBlock,if_pos rfl] using hi
+  · have hw : bw L (anchorBlock L)=h L := rfl
+    have H : i.val<h L := by simpa only [hw] using hi
     have H' : (coordEmbed L (anchorBlock L) i).val<h L := by
       rw [hv]
       change 0+i.val<h L
@@ -291,7 +296,8 @@ theorem mark_owner (L : Layout) (b : Block L) (i : Fin (bm L b)) :
   have hi := i.isLt
   have hv := markEmbed_val L b i
   rcases block_cases L b with rfl|ho|hf|rfl
-  · have H : i.val<t L := by simpa only [bm,anchorBlock,if_pos rfl] using hi
+  · have hm : bm L (anchorBlock L)=t L := rfl
+    have H : i.val<t L := by simpa only [hm] using hi
     have H' : (markEmbed L (anchorBlock L) i).val<t L := by
       rw [hv]
       change 0+i.val<t L

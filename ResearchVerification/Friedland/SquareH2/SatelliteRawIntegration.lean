@@ -1,4 +1,5 @@
 import ResearchVerification.Friedland.SquareH2.SatelliteSectorDispatch
+import ResearchVerification.Friedland.SquareH2.SatelliteBudgetPlan
 import ResearchVerification.Friedland.SquareH2.TripleOvermarkNormalization
 
 /-! Reindex the assembled actual square satellite matrix back to
@@ -99,6 +100,18 @@ theorem normalized_of_plans (h : ∀ L : Layout,Nonempty (BudgetPlan L)) :
     OddHeadScheduleIntegration.NormalizedOvermark :=
   TripleOvermarkNormalization.normalized_of_raw (raw_of_plans h)
 
+/-- The original square overmark target, with no extra mathematical
+premise. The source depends on the complete symbolic classification
+and the original finite tile proof scripts; compilation is required
+before treating this theorem as Lean checked. -/
+theorem raw_overmark : TripleOvermarkNormalization.RawOvermark :=
+  raw_of_plans SatelliteBudgetPlan.all_plans
+
+theorem normalized_overmark : OddHeadScheduleIntegration.NormalizedOvermark :=
+  normalized_of_plans SatelliteBudgetPlan.all_plans
+
+#print axioms raw_overmark
+#print axioms normalized_overmark
 #print axioms matrix_eq
 #print axioms rank_transport
 #print axioms raw_of_plans

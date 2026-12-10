@@ -630,3 +630,6 @@ import ResearchVerification.Friedland.SquareH2.SatelliteMicroCross
 import ResearchVerification.Friedland.SquareH2.SatelliteSectorAccounting
 import ResearchVerification.Friedland.SquareH2.SatelliteSectorDispatch
 import ResearchVerification.Friedland.SquareH2.SatelliteRawIntegration
+import ResearchVerification.Friedland.SquareH2.SatelliteSectorFibers
+import ResearchVerification.Friedland.SquareH2.SatelliteTileCases
+import ResearchVerification.Friedland.SquareH2.SatelliteBudgetPlan
