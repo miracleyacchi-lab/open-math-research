@@ -118,7 +118,7 @@ theorem global_zero (A : Matrix D (Coord h b c p w) ℤ)
     have he (j : Fin (b+c)) : f (headCol i j)=localVec v (z i) j := by
       unfold headCol localVec
       rcases hcase : (finSumFinEquiv : Fin b ⊕ Fin c ≃ Fin (b+c)).symm j with u|u <;>
-        simp [hcase,v,z]
+        simp [v,z]
     simpa only [he,Matrix.mulVec,dotProduct,Pi.zero_apply,modM,localMatrix,Matrix.map_apply] using H
   obtain ⟨hv,hz⟩ := hlocal v z hc hl
   have hx (i : Fin p) : (fun j : Fin w => f (.inr (.inr (i,j))))=0 := by
@@ -214,15 +214,15 @@ theorem local_zero (C : Matrix (Fin s) (Fin c) ℤ)
       apply Finset.sum_eq_zero
       intro j _
       have hh := hz i u j
-      have hcast := congrArg (Int.castRingHom F) hh
       have hval : RectangularReplay1009.asMod (E i) (rr u)
           (finSumFinEquiv (.inl j))=0 := by
-        change (RectangularReplay1009.entry (E i) (rr u)
-          (finSumFinEquiv (.inl j)) : F)=0
-        change ((RectangularReplay1009.entry (E i) (rr u)
-          (finSumFinEquiv (.inl j)) % 1009 : ℤ) : F)=((0:ℤ):F) at hcast
-        rw [ZMod.intCast_mod,Int.cast_zero] at hcast
-        exact hcast
+        let x : ℤ := RectangularReplay1009.entry (E i) (rr u)
+          (finSumFinEquiv (.inl j))
+        change (x : F)=0
+        have hx : x % 1009=0 := hh
+        have hm : ((x % 1009 : ℤ) : ZMod 1009)=(x : ZMod 1009) :=
+          ZMod.intCast_mod x 1009
+        rw [← hm,hx,Int.cast_zero]
       rw [hval,zero_mul]
     rw [H0,zero_add] at H
     exact H

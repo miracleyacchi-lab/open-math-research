@@ -1,0 +1,3 @@
+# Explicit modular cast repair
+
+Parent 384654cd820857376b14a599caec09fad319f7f4. Actual run 48582505251: DistinguishedGrid repeated strict success; HeadCoreFiniteKernel.global_zero has only propext, Classical.choice, Quot.sound in the compiler report. Module remains unaccepted because local_zero line224 still failed, and line121 lint reported unused hcase. Use the explicit ZMod.intCast_mod x 1009 equality already used in the existing CompactElimination1009 checker, rather than rewrite searching for a cast of a literal modulus. Remove unused simp argument. No new coefficients or mathematical proof. Recheck still required, full H2 unsubmitted.
