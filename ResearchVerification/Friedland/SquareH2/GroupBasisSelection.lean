@@ -155,6 +155,7 @@ noncomputable def labels (T : Finset L) : Fin T.card ↪ L :=
   ⟨fun i => (labelEquiv T i).val,
     fun _ _ H => (labelEquiv T).injective (Subtype.ext H)⟩
 
+omit [Fintype L] in
 theorem labels_range (T : Finset L) :
     Set.range (labels T)= (T : Set L) := by
   ext l
@@ -170,9 +171,10 @@ noncomputable def smallToLarge (v : L → I → ℂ) (S : Finset L)
     (b : Selected v S) : Fin b.small.card ↪ Fin b.large.card :=
   ⟨fun i => (labelEquiv b.large).symm
       ⟨(labels b.small) i,b.nested (labelEquiv b.small i).property⟩,
-    fun i j H => (labels b.small).injective
+    fun _ _ H => (labels b.small).injective
       (congrArg (fun a : b.large => a.val) ((labelEquiv b.large).symm.injective H))⟩
 
+omit [Fintype L] in
 theorem smallToLarge_apply (v : L → I → ℂ) (S : Finset L)
     (b : Selected v S) (i : Fin b.small.card) :
     labels b.large (smallToLarge v S b i)=labels b.small i := by

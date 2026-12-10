@@ -16,8 +16,8 @@ open scoped BigOperators
 variable {P I J R B : Type} {K : R → Type} {N : ℕ}
 
 abbrev OldParam (P : Type) (K : R → Type) := P ⊕ (Σ r : R,K r)
-abbrev RowPivot (R I : Type) (N : ℕ) := ∀ r : R,Fin N ↪ I
-abbrev ColPivot (R J : Type) (N : ℕ) := ∀ r : R,Fin N ↪ J
+abbrev RowPivot (R I : Type) (N : ℕ) := ∀ _r : R,Fin N ↪ I
+abbrev ColPivot (R J : Type) (N : ℕ) := ∀ _r : R,Fin N ↪ J
 
 abbrev Params (P : Type) (K : R → Type) (e : ColPivot R J N) :=
   ParallelAffinePivot.Params (OldParam P K) e
@@ -63,10 +63,9 @@ theorem eval_rhs [Fintype J] [∀ r,Fintype (K r)]
     Matrix.mulVec,dotProduct,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
-  change a r k*(∑ j,eval x (A i j)*(eval x D*v (idx r k) j))=_
-  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
+  change a r k*(eval x (A i j)*(eval x D*v (idx r k) j))=_
   ring
 
 noncomputable def newDen [Fintype R]
@@ -119,12 +118,16 @@ theorem covers [Fintype R] [Fintype I] [Fintype J] [∀ r,Fintype (K r)]
   have hsys (r : R) : Matrix.mulVec
       (fun i j => eval x₁ (matrixPoly A D r i j)) (y r)=
         fun i => eval x₁ (rhsPoly A Y idx r i) := by
-    rw [hM r,Matrix.smul_mulVec,hy r]
+    rw [hM r]
+    change Matrix.mulVec (eval x D • ((fun i j => eval x (A i j)) : Matrix I J ℂ)) (y r)=_
+    rw [Matrix.smul_mulVec,hy r]
     funext i
     exact (eval_rhs A D Y idx x a v hv r i).symm
   have hrank (r : R) : N ≤ Matrix.rank
       (fun i j => eval x₁ (matrixPoly A D r i j)) := by
-    rw [hM r,Matrix.rank_smul_of_mem_nonZeroDivisors _
+    rw [hM r]
+    change N ≤ (eval x D • ((fun i j => eval x (A i j)) : Matrix I J ℂ)).rank
+    rw [Matrix.rank_smul_of_mem_nonZeroDivisors _
       (mem_nonZeroDivisors_of_ne_zero hD)]
     exact hA
   obtain ⟨r,e,hT,hnum⟩ := ParallelAffinePivot.covers
