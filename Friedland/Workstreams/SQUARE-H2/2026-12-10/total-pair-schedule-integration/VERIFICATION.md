@@ -1,0 +1,11 @@
+# Actual strict verification at round 11
+
+Run 48477468987 at 5a8a9f4cba63639c023b0cca83240c47a1232498:
+- Job 148916469700 GroupChartComposition built strictly (3.6s), despite downstream GroupLayoutSelection failure. The three actual dependent Fin.cast/cardinality errors in GroupLayoutSelection repaired in 03ed1e2d81e7ad8ab7dbbc1effcab15bfb13388e.
+- Job 148916469681 SUCCESS, NormalizedChartExclusion (4.1s), exclusion printed permitted axioms propext, Classical.choice, Quot.sound.
+- Job 148916469759 SelectedSchurPivot built strictly (3.0s), rank_eq permitted axioms. AffineRowRankChart.covers printed permitted axioms but its module failed on card_fin simplification. ZeroCornerStripRank failed on matrix-vs-Pi product and dependent simplification.
+- Job 148916469323 SatelliteSectorBudget built strictly (3.2s). SatelliteOrderedPrefixAssembly built (3.2s) with permitted axioms for two_tier_prefix_open, but dependency SatelliteTriangularTiles emitted an unused section instance under --wfail; the overall strict group FAILED, so do not record full strict success for the prefix chain yet.
+- Job 148916469613 TripleGroupRelations remaining dependent rewrite failures repaired at d1afb28adab4d3a87b8a34e65c223ac33a53d147 using upper bounds without rewriting the dependent Fin types. No strict success yet.
+- 8093630ee473dd0254e239e61cb7e2996859e2dc repairs observed affine cardinal, explicit strip matrix typing and triangular dependency linter. All these repairs await confirmation. Round12 checks actual remaining failed modules and new total pair schedule candidates; no weakening of --wfail or permitted axioms, no toolchain changes. Existing full strict root check remains mandatory.
+
+Finite certificate count unchanged at 33/62 individually confirmed, 62/62 active candidates. No new tile verification evidence this turn. H1 official PR227367 read at start open/unmerged, mergeable=true (previously false; this is only GitHub mergeability, not acceptance or a verified official checker). H2 exact official statement re-read and unmodified; not submitted. Local Lean unavailable; API compact changed-blob guard and expected-head nonforce updates used. No scheduled delegation. Parent afa08c122a71dad96c789c2f5232d639b46081eb.
