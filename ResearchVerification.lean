@@ -511,3 +511,4 @@ import ResearchVerification.Friedland.SquareH2.PairStructuredMinrank
 import ResearchVerification.Friedland.SquareH2.PartialNormalizedAmbient
 import ResearchVerification.Friedland.SquareH2.PairPartialAmbient
 import ResearchVerification.Friedland.SquareH2.PairCorankTotalBudget
+import ResearchVerification.Friedland.SquareH2.PairKernelGroupAssembly
