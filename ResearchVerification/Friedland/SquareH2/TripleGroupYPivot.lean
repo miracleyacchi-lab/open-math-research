@@ -92,11 +92,8 @@ theorem diagonal_eq (F : Fin 3 → Matrix I J ℂ) (w : Pattern g p)
   rcases hk : w.ref t k with ⟨s,l⟩
   by_cases hs : s=t.val
   · subst s
-    simp [hk,ite_mul,eq_comm]
-  · have hh (u : Fin 3) : w.ref t k ≠ (t.val,u) := by
-      intro H
-      exact hs (congrArg Prod.fst (hk.symm.trans H))
-    simp [hk,hs,hh]
+    simp [ite_mul]
+  · simp [hs]
 
 /-- The actual row relations give the kernel equation of the
 whole block system on the actual original y tuple. -/
@@ -142,6 +139,20 @@ abbrev Params (P : Type) (w : Pattern g p) (c : Cols J w) :=
 
 def oldLift (w : Pattern g p) (c : Cols J w) (a : P) : Params P w c :=
   .inl (.inl a)
+
+/-- Count chart parameters before introducing a concrete choice-built pattern. -/
+private theorem params_card [Fintype P] [Fintype J]
+    (w : Pattern g p) (c : Cols J w) :
+    Nat.card (Params P w c)=Fintype.card P+
+      (∑ t : w.bad,(w.k t).val)+(g*Fintype.card J-w.bad.card*p) := by
+  classical
+  rw [Nat.card_eq_fintype_card]
+  calc
+    _ = Fintype.card (OldParam P w)+(Fintype.card (Fin g × J)-w.bad.card*p) :=
+      KernelPivotChart.card_param (P:=OldParam P w) c
+    _ = _ := by
+      simp only [OldParam,Coeff,Fintype.card_sum,Fintype.card_sigma,
+        Fintype.card_prod,Fintype.card_fin]
 
 set_option maxHeartbeats 1500000 in
 /-- Recover all y coordinates with their original parameter
@@ -205,14 +216,7 @@ theorem covers [Fintype P] [Fintype I] [Fintype J]
     (blockPoly F w) r c x₁ (fun c => y c.1 c.2) hK hdet'
   let u := KernelPivotChart.pack c x₁ (fun c => y c.1 c.2)
   refine ⟨w,r,c,u,fun _ => rfl,?_,hD,fun j k => hNum (j,k)⟩
-  have hcard : Nat.card (Params P w c)=Fintype.card P+
-      (∑ t : w.bad,(w.k t).val)+(g*Fintype.card J-w.bad.card*p) := by
-    have H := KernelPivotChart.card_param (P:=OldParam P w) c
-    rw [Nat.card_eq_fintype_card]
-    calc
-      _ = Fintype.card (OldParam P w)+(Fintype.card (Fin g × J)-w.bad.card*p) := H
-      _ = _ := by simp only [OldParam,Coeff,Fintype.card_sum,Fintype.card_sigma,
-        Fintype.card_prod,Fintype.card_fin]
+  have hcard := params_card (P:=P) w c
   have hsum : (∑ t : w.bad,((w.k t).val+stepLoss (evalFamily F x) y t.val)) ≤
       w.bad.card*p := by
     have H : (∑ t : w.bad,((w.k t).val+stepLoss (evalFamily F x) y t.val)) ≤

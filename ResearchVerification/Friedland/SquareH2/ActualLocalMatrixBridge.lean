@@ -83,7 +83,7 @@ theorem surj [Fintype I] [Fintype J] [Fintype R]
             apply Finset.sum_congr rfl
             intro p _
             by_cases hp : p.1=i
-            · simp [atom,E,cellEquiv,W,Y,Z,he,hp] <;> ring
+            · simp [atom,E,cellEquiv,W,Y,Z,hp] <;> ring
             · simp [atom,E,cellEquiv,he,hp,Ne.symm hp]
           _ = 0 := hcol' _
       calc
@@ -140,11 +140,11 @@ theorem surj [Fintype I] [Fintype J] [Fintype R]
           unfold eval3
           apply Finset.sum_congr rfl
           intro p _
-          simp [atom,E,cellEquiv,X,Y,Z,hs,ht,hg]
+          simp [atom,E,cellEquiv,X,Y,Z,hs,ht,hg] <;> ring
         _ = 0 := hcol' _
     have hz : F=0 := hdet F hrad hown hcross
     obtain ⟨a,ha⟩ := E.surjective q
-    simpa only [F,Function.comp_apply,ha] using congrFun hz a
+    simpa only [F,Function.comp_apply,ha,Pi.zero_apply] using congrFun hz a
   have hdim : Module.finrank ℂ (LinearMap.range M.mulVecLin)=
       Module.finrank ℂ (LocalCell block b J J → ℂ) := by
     rw [Module.finrank_fintype_fun_eq_card]
