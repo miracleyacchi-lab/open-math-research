@@ -1,0 +1,3 @@
+# Verification
+
+Pinned starting main a4e47095bf17ba9ffea0a7fc4f86000d23f31927. Exact diagnostic https://github.com/miracleyacchi-lab/open-math-research/actions/runs/48484820609/job/148943679479. Source blob 47ed979d2b20d19b0ba75d05383dec5e0b166bc7. Existing root imports are unchanged; no new Lean module. No local Lean/lake/elan and Git DNS fails. Strict build/kernel/axiom audit unconfirmed. API-equivalent changed-blob size and route checks only; full checkout guards not executed. Full earlier-paper audit and small odd anchor integration incomplete. Preserve current workstream routing and existing PR. No weakened checks.
