@@ -145,6 +145,107 @@ theorem eval_smul {R C : Type} (u : P → ℂ)
   ext i j
   simp only [Matrix.map_apply,Matrix.smul_apply,smul_eq_mul,map_mul]
 
+/-- The determinant-cleared block expression at complex values. -/
+noncomputable def clearedBlocks {R C : Type}
+    (a : Matrix (Fin c) (Fin c) ℂ) (b : Matrix (Fin c) C ℂ)
+    (d : Matrix R (Fin c) ℂ) (Z : Matrix R C ℂ) :
+    Matrix (Fin c ⊕ R) (Fin c ⊕ C) ℂ :=
+  a.det • fromBlocks a b d Z+fromBlocks 0 0 0 (d*a.adjugate*b)
+
+theorem eval_numerator (Q : Matrix I I (MvPolynomial P ℂ)) (r e : Fin c ↪ I)
+    (X : Matrix (Fin c) U (MvPolynomial P ℂ))
+    (Y : Matrix U (Fin c) (MvPolynomial P ℂ))
+    (Z : Matrix (Out r ⊕ U) (Out e ⊕ U) (MvPolynomial P ℂ))
+    (v : P → ℂ) :
+    (numerator Q r e X Y Z).map (eval v)=
+      (clearedBlocks (A (Q.map (eval v)) r e)
+        (B (Q.map (eval v)) r e (X.map (eval v)))
+        (C (Q.map (eval v)) r e (Y.map (eval v))) (Z.map (eval v))).submatrix
+          (SelectedSchurPivot.splitMarked (V:=U) r).symm
+          (SelectedSchurPivot.splitMarked (V:=U) e).symm := by
+  classical
+  let a := liftA Q r e
+  let b := liftB Q r e X
+  let d := liftC Q r e Y
+  have hdet : eval v a.det=(a.map (eval v)).det := by
+    rw [RingHom.map_det,RingHom.mapMatrix_apply]
+  have hadj : a.adjugate.map (eval v)=(a.map (eval v)).adjugate := by
+    rw [← RingHom.mapMatrix_apply,RingHom.map_adjugate,RingHom.mapMatrix_apply]
+  have H : (a.det • fromBlocks a b d Z+fromBlocks 0 0 0 (d*a.adjugate*b)).map (eval v)=
+      clearedBlocks (a.map (eval v)) (b.map (eval v)) (d.map (eval v)) (Z.map (eval v)) := by
+    rw [Matrix.map_add,eval_smul,Matrix.fromBlocks_map,Matrix.fromBlocks_map,
+      Matrix.map_mul,Matrix.map_mul,hdet,hadj]
+    simp [clearedBlocks]
+  rw [eval_liftA,eval_liftB,eval_liftC] at H
+  ext i j
+  exact congrFun (congrFun H ((SelectedSchurPivot.splitMarked (V:=U) r).symm i))
+    ((SelectedSchurPivot.splitMarked (V:=U) e).symm j)
+
+theorem block_smul {R C : Type} (s : ℂ)
+    (a : Matrix (Fin c) (Fin c) ℂ) (b : Matrix (Fin c) C ℂ)
+    (d : Matrix R (Fin c) ℂ) (Z : Matrix R C ℂ) :
+    fromBlocks (s • a) (s • b) (s • d) (s • Z)=
+      s • fromBlocks a b d Z := by
+  ext i j
+  cases i <;> cases j <;> rfl
+
+/-- The whole polynomial numerator has weight c+1. The empty
+pivot is handled separately; it has determinant 1 and zero
+Schur correction. -/
+theorem cleared_scale {R C : Type} (s : ℂ)
+    (a : Matrix (Fin c) (Fin c) ℂ) (b : Matrix (Fin c) C ℂ)
+    (d : Matrix R (Fin c) ℂ) (Z : Matrix R C ℂ) :
+    clearedBlocks (s • a) (s • b) (s • d) (s • Z)=
+      s^(c+1) • clearedBlocks a b d Z := by
+  classical
+  have hcorr : (s • d)*(s • a).adjugate*(s • b)=
+      s^(c+1) • (d*a.adjugate*b) := by
+    by_cases hc : c=0
+    · subst c
+      ext i j
+      simp [Matrix.mul_apply]
+    · rw [Matrix.adjugate_smul,Fintype.card_fin,Matrix.smul_mul,Matrix.mul_smul,
+        smul_smul,Matrix.smul_mul,Matrix.mul_smul,smul_smul]
+      have hp : s*(s^(c-1))*s=s^(c+1) := by
+        calc
+          _ = s^(1+(c-1)+1) := by rw [pow_add,pow_add,pow_one,pow_one]
+          _ = _ := by congr 1; omega
+      rw [hp]
+  unfold clearedBlocks
+  rw [Matrix.det_smul,Fintype.card_fin,block_smul,hcorr,smul_add]
+  have hpow : (s^c*a.det)*s=s^(c+1)*a.det := by rw [pow_succ]; ring
+  rw [smul_smul,hpow,← smul_smul]
+  congr 1
+  simpa only [smul_zero] using
+    (block_smul (R:=R) (C:=C) (c:=c) (s^(c+1)) 0 0 0 (d*a.adjugate*b))
+
+/-- Evaluation scaling from the four genuinely homogeneous
+inputs, including c=0. This is what the final normalized chart
+uses; the inverse matrix is never a parameter. -/
+theorem numerator_scale (Q : Matrix I I (MvPolynomial P ℂ)) (r e : Fin c ↪ I)
+    (X : Matrix (Fin c) U (MvPolynomial P ℂ))
+    (Y : Matrix U (Fin c) (MvPolynomial P ℂ))
+    (Z : Matrix (Out r ⊕ U) (Out e ⊕ U) (MvPolynomial P ℂ))
+    (v w : P → ℂ) (s : ℂ)
+    (hQ : Q.map (eval w)=s • Q.map (eval v))
+    (hX : X.map (eval w)=s • X.map (eval v))
+    (hY : Y.map (eval w)=s • Y.map (eval v))
+    (hZ : Z.map (eval w)=s • Z.map (eval v)) :
+    (numerator Q r e X Y Z).map (eval w)=
+      s^(c+1) • (numerator Q r e X Y Z).map (eval v) := by
+  rw [eval_numerator,eval_numerator,hQ,hX,hY,hZ]
+  have ha : A (s • Q.map (eval v)) r e=s • A (Q.map (eval v)) r e := rfl
+  have hb : B (s • Q.map (eval v)) r e (s • X.map (eval v))=
+      s • B (Q.map (eval v)) r e (X.map (eval v)) := by
+    ext i j
+    cases j <;> rfl
+  have hd : C (s • Q.map (eval v)) r e (s • Y.map (eval v))=
+      s • C (Q.map (eval v)) r e (Y.map (eval v)) := by
+    ext i j
+    cases i <;> rfl
+  rw [ha,hb,hd,cleared_scale]
+  rfl
+
 theorem det_inv_eq_adjugate (a : Matrix (Fin c) (Fin c) ℂ)
     (h : a.det ≠ 0) : a.det • a⁻¹=a.adjugate := by
   classical
@@ -219,5 +320,7 @@ end Polynomial
 #print axioms residual_corner
 #print axioms rank_eq
 #print axioms recovers
+#print axioms eval_numerator
+#print axioms numerator_scale
 
 end ResearchVerification.Friedland.SquareH2.MarkedSchurReconstruction
