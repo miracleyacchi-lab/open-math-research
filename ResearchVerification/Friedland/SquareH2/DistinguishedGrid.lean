@@ -97,15 +97,22 @@ theorem local_specialization (o : G) (s : G × G) (hw : Witness (A:=A) (B:=B) o)
       subst t
       simp [p,assign,hcenter]
     · simp [p,assign,h]
+  have hxr (t : G) (i : A) :
+      p ((s.1,Equiv.swap o s.2 t),.inl i)=xr t i := by
+    simp [p,assign]
+  have hy (t : G) (j : B) :
+      p ((s.1,Equiv.swap o s.2 t),.inr (.inl j))=y t j := by
+    simp [p,assign]
+  have hz (t : G) (k : B) :
+      p ((Equiv.swap o s.1 t,s.2),.inr (.inr k))=z t k := by
+    simp [p,assign]
   have hm : (localPoly o s).map (eval p)=cellMatrix o xr xc y z := by
     ext q c
     rcases q with ⟨i,j,k⟩
     rcases c with l|⟨t,l⟩|⟨t,l⟩
-    · simp [localPoly,cellMatrix,Matrix.map_apply,p,assign]
-    · simp only [localPoly,cellMatrix,Matrix.map_apply,map_ite,map_zero,map_mul,eval_X,hx]
-      congr 1
-      simp [p,assign]
-    · simp [localPoly,cellMatrix,Matrix.map_apply,p,assign]
+    · by_cases H : l=i <;> simp [localPoly,cellMatrix,Matrix.map_apply,H,hy,hz]
+    · by_cases H : l=j <;> simp [localPoly,cellMatrix,Matrix.map_apply,H,hx,hz]
+    · by_cases H : l=k <;> simp [localPoly,cellMatrix,Matrix.map_apply,H,hxr,hy]
   exact ⟨p,by rw [hm]; exact hspan⟩
 
 /-- Finite simultaneous specialization via the product of actual
@@ -150,16 +157,16 @@ theorem spans (o : G) (hw : Witness (A:=A) (B:=B) o) :
     rw [show M.submatrix (rowAt s) (colAt o s)=(localPoly o s).map (eval p) from diagonal o s p]
     exact hp s _
   choose w hw' using hcell
-  let ext (s : G × G) (d : GlobalCol G A B) : ℂ :=
+  let extension (s : G × G) (d : GlobalCol G A B) : ℂ :=
     ∑ c : CellCol G A B,if colAt o s c=d then w s c else 0
-  refine ⟨fun d => ∑ s : G × G,ext s d,?_⟩
+  refine ⟨fun d => ∑ s : G × G,extension s d,?_⟩
   funext q
   obtain ⟨i,⟨b,j⟩,⟨c,k⟩⟩ := q
   let s := (b,c)
   let l := (i,j,k)
-  change M.mulVec (fun d => ∑ t : G × G,ext t d) (rowAt s l)=T (rowAt s l)
-  have hsum : M.mulVec (fun d => ∑ t : G × G,ext t d) (rowAt s l)=
-      ∑ t : G × G,M.mulVec (ext t) (rowAt s l) := by
+  change M.mulVec (fun d => ∑ t : G × G,extension t d) (rowAt s l)=T (rowAt s l)
+  have hsum : M.mulVec (fun d => ∑ t : G × G,extension t d) (rowAt s l)=
+      ∑ t : G × G,M.mulVec (extension t) (rowAt s l) := by
     simp only [Matrix.mulVec,dotProduct,Finset.mul_sum]
     rw [Finset.sum_comm]
   rw [hsum,Finset.sum_eq_single s]
