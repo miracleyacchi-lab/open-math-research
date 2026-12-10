@@ -360,3 +360,4 @@ import ResearchVerification.Friedland.TriangularProductCertificate
 import ResearchVerification.Friedland.MultiRadialPairCharts
 import ResearchVerification.Friedland.MultiRadialFiniteCover
 import ResearchVerification.Friedland.MultiRadialIncidence
+import ResearchVerification.Friedland.TripleMinrankOpen
