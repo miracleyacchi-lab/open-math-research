@@ -641,3 +641,5 @@ import ResearchVerification.Friedland.SquareH2.OddLiteral911
 import ResearchVerification.Friedland.SquareH2.OddLiteral11_11
 import ResearchVerification.Friedland.SquareH2.OddLiteral11_12
 import ResearchVerification.Friedland.SquareH2.SmallOddKnownAnchors
+import ResearchVerification.Friedland.SquareH2.HeadCoreSupport
+import ResearchVerification.Friedland.SquareH2.HeadCoreSchur
