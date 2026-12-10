@@ -32,7 +32,8 @@ noncomputable def slopes [Fintype G] (g : G → ℕ) (i : Points g) : ℂ :=
 theorem slope_eq [Fintype G] (g : G → ℕ) (i j : Points g) :
     slopes g i=slopes g j ↔ i.1=j.1 := by
   constructor
-  · exact code_injective G
+  · intro h
+    exact code_injective G (show code G i.1=code G j.1 from h)
   · intro h
     exact congrArg (code G) h
 
@@ -59,7 +60,7 @@ theorem fiber_bound [Fintype G] (g : G → ℕ) (B : ℕ)
   classical
   cases s with
   | none =>
-    letI : IsEmpty (PairSupportCardinality.Group (slopes g) none) :=
+    let : IsEmpty (PairSupportCardinality.Group (slopes g) none) :=
       ⟨fun i => by obtain ⟨j,hj,_⟩ := i.property; cases hj⟩
     simp
   | some i =>
@@ -93,7 +94,8 @@ noncomputable def sameEquiv [Fintype G] (g : G → ℕ) :
         subst t
         refine ⟨⟨s,⟨(i,j),?_⟩⟩,rfl⟩
         intro h
-        exact hn (by rw [h]))
+        change i=j at h
+        exact hn (by subst j; rfl))
 
 theorem off_card (g : G → ℕ) (s : G) :
     Nat.card (Off g s)=g s*(g s-1) := by
@@ -107,7 +109,8 @@ theorem off_card (g : G → ℕ) (s : G) :
   have h (i : Fin (g s)) : Nat.card {j : Fin (g s) // j ≠ i}=g s-1 := by
     rw [Nat.card_eq_fintype_card,Fintype.card_subtype_compl,
       Fintype.card_subtype_eq,Fintype.card_fin]
-  simp only [h,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  simp only [h,Finset.sum_const,Finset.card_univ,Fintype.card_fin]
+  simp
 
 /-- Exact carry identity on the own mark labels. -/
 theorem same_card [Fintype G] (g : G → ℕ) :
@@ -187,10 +190,18 @@ noncomputable def partition (b g : G → ℕ) (i : ℕ) :
     else .inr (.inl ⟨a,h,h'⟩)
   left_inv := by
     rintro (a|a|a)
-    · simp [ownEmbed,a.1.property]
+    · rcases a with ⟨⟨j,hj⟩,t⟩
+      change (if h : b j=i then Sum.inl ⟨⟨j,h⟩,t⟩ else
+        if h' : b j=i+1 ∧ 2≤g j then Sum.inr (Sum.inr ⟨⟨j,h'⟩,t⟩)
+        else Sum.inr (Sum.inl ⟨⟨j,t⟩,h,h'⟩))=_
+      rw [dif_pos hj]
     · simp [a.property.1,a.property.2]
-    · have h : b a.1.val ≠ i := by have H := a.1.property.1; omega
-      simp [outEmbed,h,a.1.property]
+    · rcases a with ⟨⟨j,hj⟩,t⟩
+      have hn : b j≠i := by have H := hj.1; omega
+      change (if h : b j=i then Sum.inl ⟨⟨j,h⟩,t⟩ else
+        if h' : b j=i+1 ∧ 2≤g j then Sum.inr (Sum.inr ⟨⟨j,h'⟩,t⟩)
+        else Sum.inr (Sum.inl ⟨⟨j,t⟩,h,h'⟩))=_
+      rw [dif_neg hn,dif_pos hj]
   right_inv := by
     intro a
     dsimp only

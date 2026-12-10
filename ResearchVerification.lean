@@ -539,3 +539,5 @@ import ResearchVerification.Friedland.SquareH2.EvenFiniteSchedule20
 import ResearchVerification.Friedland.SquareH2.CompactElimination1009
 import ResearchVerification.Friedland.SquareH2.EvenLiteralCertificate
 import ResearchVerification.Friedland.SquareH2.EvenLiteral89
+import ResearchVerification.Friedland.SquareH2.EvenReducedCertificate
+import ResearchVerification.Friedland.SquareH2.EvenReduced810
