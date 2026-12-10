@@ -103,15 +103,17 @@ theorem rank_one_open (t : I → ℂ)
   obtain ⟨b,c,Q,hbc,h0,h1⟩ := zero_contraction F a ha hz
   obtain ⟨g,hg⟩ := rank_one_support t F hF b c Q hbc h0 h1
   let S : Finset (Axis I U × Axis I U) := Finset.univ.filter (good t g)
-  have he : {p : Axis I U × Axis I U // p ∈ S} ≃ Support (U:=U) t g where
-    toFun p := ⟨p.val,(Finset.mem_filter.mp p.property).2⟩
-    invFun p := ⟨p.val,Finset.mem_filter.mpr ⟨Finset.mem_univ _,p.property⟩⟩
-    left_inv _ := rfl
-    right_inv _ := rfl
+  let he : {p : Axis I U × Axis I U // p ∈ S} ≃ Support (U:=U) t g := {
+    toFun := fun p => ⟨p.val,(Finset.mem_filter.mp p.property).2⟩
+    invFun := fun p => ⟨p.val,Finset.mem_filter.mpr ⟨Finset.mem_univ _,p.property⟩⟩
+    left_inv := fun _ => rfl
+    right_inv := fun _ => rfl }
   have hS : S.card ≤ Fintype.card R := by
-    have h := Nat.card_congr he
-    rw [Nat.card_eq_fintype_card,Fintype.card_coe] at h
-    exact h.le.trans (hcard g)
+    calc
+      S.card = Nat.card {p : Axis I U × Axis I U // p ∈ S} := by
+        rw [Nat.card_eq_fintype_card,Fintype.card_coe]
+      _ = Nat.card (Support (U:=U) t g) := Nat.card_congr he
+      _ ≤ _ := hcard g
   have hQ (r : R) : (∑ p : Axis I U × Axis I U,
       Q p*v (r,.inl p.1)*v (r,.inr p.2))=0 := by
     rcases hbc with hb|hc
