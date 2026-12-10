@@ -237,7 +237,7 @@ def localMatrix (D : Data) (b : Fin q) :
   fun u j => entry D (localAt b j) (localEq b (leCode.symm u))
 
 def crossMatrix (D : Data) (b c : Fin q) : Matrix (Fin (nx a)) (Fin (nx a)) ℤ :=
-  fun u j => entry (k:=k) D (crossAt b c j) (crossEq b c (xeCode.symm u))
+  fun u j => entry (h:=h) (k:=k) D (crossAt b c j) (crossEq b c (xeCode.symm u))
 
 def Xc (D : Data) (t : Point q a k) (i : Fin a) : ℂ := X (h:=h) D t i
 def Yc (D : Data) (t : Point q a k) (j : Axis q h) : ℂ := Y D t j
@@ -274,7 +274,8 @@ theorem col_zero (D : Data) (f : Row a q h → ℂ) (t : Point q a k)
       _ = ∑ j : Row a q h,f j*(if i=j.1 then 1 else 0)*Yc D t j.2.1*Zc D t j.2.2 := by
         apply Finset.sum_congr rfl
         intro j _
-        by_cases he : i=j.1 <;> simp [entry,he,Yc,Zc,Int.cast_mul] <;> ring
+        by_cases he : i=j.1 <;> simp [entry,he,Yc,Zc,Int.cast_mul]
+        all_goals ring
       _ = 0 := hh
   · have hh := H.2.1 (fun j => if u=j then 1 else 0)
     unfold eval3 at hh
@@ -282,7 +283,8 @@ theorem col_zero (D : Data) (f : Row a q h → ℂ) (t : Point q a k)
       _ = ∑ j : Row a q h,f j*Xc (h:=h) D t j.1*(if u=j.2.1 then 1 else 0)*Zc D t j.2.2 := by
         apply Finset.sum_congr rfl
         intro j _
-        by_cases he : u=j.2.1 <;> simp [entry,he,Xc,Zc,Int.cast_mul] <;> ring
+        by_cases he : u=j.2.1 <;> simp [entry,he,Xc,Zc,Int.cast_mul]
+        all_goals ring
       _ = 0 := hh
   · have hh := H.2.2 (fun j => if v=j then 1 else 0)
     unfold eval3 at hh
@@ -290,7 +292,8 @@ theorem col_zero (D : Data) (f : Row a q h → ℂ) (t : Point q a k)
       _ = ∑ j : Row a q h,f j*Xc (h:=h) D t j.1*Yc D t j.2.1*(if v=j.2.2 then 1 else 0) := by
         apply Finset.sum_congr rfl
         intro j _
-        by_cases he : v=j.2.2 <;> simp [entry,he,Xc,Yc,Int.cast_mul] <;> ring
+        by_cases he : v=j.2.2 <;> simp [entry,he,Xc,Yc,Int.cast_mul]
+        all_goals ring
       _ = 0 := hh
 
 theorem restrict_column {U : Type} [Fintype U] (D : Data) (e : U → Row a q h)
@@ -302,12 +305,12 @@ theorem restrict_column {U : Type} [Fintype U] (D : Data) (e : U → Row a q h)
   exact HeadCoreFiniteKernel.restricted_row_zero M e he c f H
     (fun j hj => by rw [hs j hj,mul_zero])
 
-open HeadCoreSupport (LocalTest CrossTest cut)
+open HeadCoreSupport (LocalTest CrossTest)
 
 theorem local_from_tests (D : Data) (f : Row a q h → ℂ)
     (H : ∀ b : Option (Fin q),LocalTest axisBlock pointOwner
       (Xc (h:=h) (k:=k) D) (Yc D) (Zc D) b
-      (cut (fun j l => inside axisBlock b j ∧ inside axisBlock b l) f)) :
+      (HeadCoreSupport.cut (fun j l => inside axisBlock b j ∧ inside axisBlock b l) f)) :
     ((coreMatrix (a:=a) (q:=q) (h:=h) (k:=k) D).map (Int.castRingHom ℂ)).mulVec
       (fun j => f (coreAt j))=0 ∧
     ∀ b : Fin q,((localMatrix (a:=a) (h:=h) (k:=k) D b).map (Int.castRingHom ℂ)).mulVec
@@ -315,7 +318,7 @@ theorem local_from_tests (D : Data) (f : Row a q h → ℂ)
   classical
   constructor
   · funext u
-    let g := cut (fun j l => inside axisBlock none j ∧ inside axisBlock none l) f
+    let g := HeadCoreSupport.cut (fun j l => inside axisBlock none j ∧ inside axisBlock none l) f
     let c := coreEq (q:=q) (ceCode.symm u)
     have ht : pointOwner c.1=none := rfl
     have H0 := col_zero D g c.1 c.2 (H none c.1 (Or.inl ht))
@@ -323,13 +326,14 @@ theorem local_from_tests (D : Data) (f : Row a q h → ℂ)
       intro j hj
       have hn : ¬(inside axisBlock none j.2.1 ∧ inside axisBlock none j.2.2) :=
         fun e => hj (core_range j e)
-      simp [g,cut,hn])
+      simp [g,HeadCoreSupport.cut,hn])
     have he (j : Fin (nc a h)) : g (coreAt j)=f (coreAt j) := by
-      simp [g,cut,core_inside j]
-    simpa only [he,coreMatrix,Matrix.map_apply,Matrix.mulVec,dotProduct,Pi.zero_apply,c] using Hr
+      simp [g,HeadCoreSupport.cut,core_inside j]
+    change (∑ j : Fin (nc a h), (entry D (coreAt j) c : ℂ)*f (coreAt j))=0
+    simpa only [he] using Hr
   · intro b
     funext u
-    let g := cut (fun j l => inside axisBlock (some b) j ∧ inside axisBlock (some b) l) f
+    let g := HeadCoreSupport.cut (fun j l => inside axisBlock (some b) j ∧ inside axisBlock (some b) l) f
     let c := localEq b (leCode.symm u)
     have ht : pointOwner c.1=some b ∨ pointOwner c.1=none := by
       rcases hu : leCode.symm u with ⟨t,i|j|l⟩|⟨t,j|l⟩ <;>
@@ -339,15 +343,21 @@ theorem local_from_tests (D : Data) (f : Row a q h → ℂ)
       intro j hj
       have hn : ¬(inside axisBlock (some b) j.2.1 ∧ inside axisBlock (some b) j.2.2) :=
         fun e => hj (local_range b j e)
-      simp [g,cut,hn])
+      simp [g,HeadCoreSupport.cut,hn])
     have he (j : Fin (nb a h+nc a h)) : g (localAt b j)=
         HeadCoreJointLift.localVec (fun j => f (coreAt j)) (fun j => f (borderAt b j)) j := by
       have Hinside := local_inside b j
-      have hg : g (localAt b j)=f (localAt b j) := by simp [g,cut,Hinside]
+      have hg : g (localAt b j)=f (localAt b j) := by simp [g,HeadCoreSupport.cut,Hinside]
       rw [hg]
       obtain ⟨u,rfl⟩ := (finSumFinEquiv : Fin (nb a h) ⊕ Fin (nc a h) ≃ Fin (nb a h+nc a h)).surjective j
-      rcases u with u|u <;> simp [HeadCoreJointLift.localVec,localAt_border,localAt_core]
-    simpa only [he,localMatrix,Matrix.map_apply,Matrix.mulVec,dotProduct,Pi.zero_apply,c] using Hr
+      rcases u with u|u
+      · rw [localAt_border]
+        simp [HeadCoreJointLift.localVec]
+      · rw [localAt_core]
+        simp [HeadCoreJointLift.localVec]
+    change (∑ j : Fin (nb a h+nc a h), (entry D (localAt b j) c : ℂ)*
+      HeadCoreJointLift.localVec (fun j => f (coreAt j)) (fun j => f (borderAt b j)) j)=0
+    simpa only [he] using Hr
 
 theorem cross_from_test (D : Data) (b c : Fin q) (f : Row a q h → ℂ)
     (H : CrossTest pointOwner (Xc (h:=h) (k:=k) D) (Yc D) (Zc D) b c f)
@@ -356,7 +366,7 @@ theorem cross_from_test (D : Data) (b c : Fin q) (f : Row a q h → ℂ)
       (fun j => f (crossAt b c j))=0 := by
   classical
   funext u
-  let d := crossEq b c (xeCode.symm u)
+  let d : Col a q h k := crossEq b c (xeCode.symm u)
   have h0 : ∑ j : Row a q h,(entry D j d:ℂ)*f j=0 := by
     rcases hu : xeCode.symm u with ⟨t,j|j⟩
     · have hh := H.2 (.inl (b,t)) rfl (fun l => if (.inl (c,j):Axis q h)=l then 1 else 0)
@@ -367,7 +377,8 @@ theorem cross_from_test (D : Data) (b c : Fin q) (f : Row a q h → ℂ)
           apply Finset.sum_congr rfl
           intro p _
           by_cases e : (.inl (c,j):Axis q h)=p.2.2 <;>
-            simp [d,hu,crossEq,entry,e,Xc,Yc,Int.cast_mul] <;> ring
+            simp [d,hu,crossEq,entry,e,Xc,Yc,Int.cast_mul]
+          all_goals ring
         _ = 0 := hh
     · have hh := H.1 (.inl (c,t)) rfl (fun l => if (.inl (b,j):Axis q h)=l then 1 else 0)
       unfold eval3 at hh
@@ -377,11 +388,13 @@ theorem cross_from_test (D : Data) (b c : Fin q) (f : Row a q h → ℂ)
           apply Finset.sum_congr rfl
           intro p _
           by_cases e : (.inl (b,j):Axis q h)=p.2.1 <;>
-            simp [d,hu,crossEq,entry,e,Xc,Zc,Int.cast_mul] <;> ring
+            simp [d,hu,crossEq,entry,e,Xc,Zc,Int.cast_mul]
+          all_goals ring
         _ = 0 := hh
   have Hr := restrict_column D (crossAt b c) (crossAt_inj b c) d f h0
     (fun j hj => hs j (fun e => hj (cross_range b c j e)))
-  simpa only [crossMatrix,Matrix.map_apply,Matrix.mulVec,dotProduct,Pi.zero_apply,d] using Hr
+  change (∑ j : Fin (nx a), (entry D (crossAt b c j) d : ℂ)*f (crossAt b c j))=0
+  exact Hr
 
 theorem spans (D : Data) (hb : nb a h≤nl a h k)
     (hstack : 0<ns a h k+q*(nl a h k-nb a h))

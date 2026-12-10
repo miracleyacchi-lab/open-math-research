@@ -1,0 +1,13 @@
+# Existing common-core factor port: diagnostic repair (2026-12-11 JST)
+
+Target `Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2`. Start main `8053e6e59bc2c12e9dbca47571be95c75f64d245`, input source blob `e7e64b7fc324a1ad0ae56ca7d51d98801bbfebf2`. Official H2 definition read from main, blob 9db47a73a371230a4a82175a6afa8d45ca6c8ddc: original a,m assumptions, shared factors preceding arbitrary complex T, expected ceiling and bounded grid unchanged. H1 PR227367 open at ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f; API reports mergeable false, reason not established. No official writes.
+
+## Observed diagnostic
+Run 48608431397, job 149373770218: HeadCoreSupport built successfully and printed the allowed axioms; isolated HeadCorePackedCheck and HeadCoreJointLift jobs succeeded. FactorPort failed: unsynthesized h in crossMatrix, ambiguous cut, cast hom vs coerced integer mismatch in restricted rows, simp rewrites castAdd/natAdd before localAt lemmas, unnecessary sequence focus warnings, downstream invalid argument h / missing declarations. Full run 48608431956 cancelled. No success claimed for the repaired factor port.
+
+## Faithful repair
+Specify the actual core width h (and k) in crossMatrix's entry call; this is necessary because the pure factors still depend on their core width even on cross rows. Qualify HeadCoreSupport.cut to distinguish from GroupedCollisionGlue.cut. Change the matrix-vector goals to the literal sums with integer casts; explicitly rewrite localAt_border/core before simplification of the sum-index equivalence. Separate ring sequencing after case simplification, including corresponding cross-arm code. Fix the cross column type and unfold the literal sum goal. No changes to statement hypotheses, factors, local/cross equations or certificate algorithms. No new coefficient computation. No additional assumptions or weakened checking.
+
+Sources: retained odd-hyperplane-eleven-thirteen-closure README, HeadCoreJointLift and HeadCoreSupport, prior head-core-support-universe-repair package. Existing theorem remains conditional on localOK, stackOK, crossOK at the actual shared tuple; these must be discharged for all required anchors. No proof of all H2 or official checker result.
+
+Verification: actual diagnostic logs read; patch exact source blob checked. Local Lean/lake unavailable, git direct DNS failed. Changed blobs and classification checked against guard rules via API, not full local guards/preflight. No active import additions. All other workstreams unchanged. Remaining source elaboration, kernel replay and axiom audit pending. Full canonical proof manuscripts not reaudited this turn.
