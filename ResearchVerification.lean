@@ -595,3 +595,5 @@ import ResearchVerification.Friedland.SquareH2.EvenMiddleAnchors16
 import ResearchVerification.Friedland.SquareH2.EvenMiddleAnchors18
 import ResearchVerification.Friedland.SquareH2.EvenMiddleAnchors20
 import ResearchVerification.Friedland.SquareH2.EvenAnchorIntegration
+import ResearchVerification.Friedland.SquareH2.EvenFixedAllocation
+import ResearchVerification.Friedland.SquareH2.EvenAnalyticClosure

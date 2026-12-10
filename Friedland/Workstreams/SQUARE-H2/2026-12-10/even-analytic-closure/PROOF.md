@@ -1,0 +1,11 @@
+# Exact analytic even closure (paper A/B)
+
+Let a=2s, q=m-1, r=ceil(s*m^2/(s+q)), v=m^2-r, delta=q*r-s*v. Then 0<=delta<s+q. For i<s put N_i=floor(iv/q), C_i=iv mod q; terminal N_s=r,C_s=0. The exact transition is q*k_i+C_(i+1)=v+C_i+delta*1_(i+1=s). Thus sum k_i=r and f-1<k_i<f+3 with f=v/q (since s<=q and delta<2q). Full carries are 2C_i and 2C_(i+1). Same fixed carry construction as the retained paper A/B in half-carry notation.
+
+Original residue packing with group size <=4 (division of C by 6) or <=5 (division by 10) has collision 2C and weight <=(2C+11)/3 or (2C+18)/4. Pad by singletons. Actual finite sums give own marks and outgoing weights/carries of EvenCountSchedule.
+
+Rational frame D=s+m-1. Exact ceiling lower and upper give fD<=m^2 and f>c*m for c=4/5 (far) or 2/3 (near), using cD<=m-c and D<(m-1)cm. Hence k>cm-1 suffices to pack the carries. From fD<=m^2 and D<=3m/2, unused width u=m-k>2(s-1)/3-3. From k>f-1, uD(m-1)<s*m^2. In far region D(m-1)>=m^2 gives u<=s. In near region m<4s, use m/(m-1)<=2s/(2s-1) and m/D<=4s/(5s-1); the product is bounded by (4s+3)/5 because the cross-multiplied difference is (2s^2-17s+3)/5>=0 for s>=20. Therefore u<=4s/5+3/5. Also r>=c*s*m. With E=r-B-k, B<=2m/3+3 or m/2+4 and k<=m, the existing even_far_pair and even_near_pair yield the carrier and closed structured gates. Lower bounds on k and u give H=6/8 and the required gap. Existing bounded_of_numeric realizes the actual common factors, not a new geometric assumption. The endpoint all_even combines A/B with all small and finite near-square cases.
+
+Independent exact BigInt replay in connector runtime checked 150 sample formats, 11642 blocks, maximum a=1000 and m=1000500, minimum closed rank-budget margin 43. All total point counts, packing, carry, carrier and closed gate conditions passed. This is finite external evidence, not Lean verification or the infinite proof.
+
+EvenFixedAllocation and EvenAnalyticClosure are uncompiled proof scripts, including their dependencies. The earlier staging tree b77acf40c991fd3484c1042009992426686208ef was rebased onto concurrent Erdős-only commit 5f7a5be1269724cfe30b4ca66528f52087adc2ec after checking the unchanged root. No new axiom/sorry or external oracle. No full H2, odd-branch, kernel or official submission claim.
