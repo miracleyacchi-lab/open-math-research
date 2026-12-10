@@ -1,0 +1,306 @@
+import ResearchVerification.Friedland.SquareH2.StructuredChartScaling
+import ResearchVerification.Friedland.PairIncidenceArithmetic
+
+/-! Complete finite-cover candidate for the structured scalar
+minrank gate of the square pair proof. The marked square is block
+diagonal on the actual slope groups. A rank-size marked pivot
+leaves a zero marked corner in its Schur complement, and only
+two genuine adjoining rectangles are additional variables.
+
+All charts represent a nonzero scalar multiple of the original
+matrix after clearing the actual determinant. Weighted scaling
+normalizes one true parameter to one; thus an external count equal
+to the affine stratum bound is sufficient. -/
+
+namespace ResearchVerification.Friedland.SquareH2.StructuredMinrankCover
+
+open Matrix MvPolynomial
+open scoped BigOperators Classical
+
+variable {S U : Type} {T : S → Type} [Fintype S]
+variable {H : ℕ}
+
+abbrev Marked (T : S → Type) := Σ s,T s
+abbrev Axis (T : S → Type) (U : Type) := Marked T ⊕ U
+
+def pivotSize (d : S → Fin (H+1)) : ℕ := ∑ s,(d s).val
+
+abbrev CorePattern (U : Type) (H : ℕ) :=
+  Σ x : Fin (H+1),Σ y : Fin (H+1),Σ z : Fin (H+1),
+    ZeroCornerCharts.Pattern U U x.val y.val z.val
+
+abbrev Pattern (T : S → Type) (U : Type) (H : ℕ) :=
+  Σ d : S → Fin (H+1),
+    Σ a : MarkedBlockCharts.Pattern (T:=T) (fun s => (d s).val),
+      (Fin (pivotSize d) ↪ Marked T) ×
+      ((Fin (pivotSize d) ↪ Marked T) × CorePattern U H)
+
+abbrev c (w : Pattern T U H) := pivotSize w.1
+abbrev mr (w : Pattern T U H) := w.2.2.1
+abbrev mc (w : Pattern T U H) := w.2.2.2.1
+abbrev core (w : Pattern T U H) := w.2.2.2.2
+abbrev xrank (w : Pattern T U H) := (core w).1.val
+abbrev yrank (w : Pattern T U H) := (core w).2.1.val
+abbrev zrank (w : Pattern T U H) := (core w).2.2.1.val
+abbrev localPattern (w : Pattern T U H) := (core w).2.2.2
+abbrev MP (w : Pattern T U H) := MarkedBlockCharts.Param w.2.1
+abbrev ZP (w : Pattern T U H) :=
+  ZeroCornerCharts.Param (KernelPivotChart.Outside (mr w))
+    (KernelPivotChart.Outside (mc w)) (localPattern w)
+
+abbrev Param (w : Pattern T U H) :=
+  MP w ⊕ ((Fin (c w) × U) ⊕ ((U × Fin (c w)) ⊕ ZP w))
+
+instance coreFinite [Finite U] (x y z : ℕ) :
+    Finite (ZeroCornerCharts.Pattern U U x y z) := by
+  classical
+  let f (w : ZeroCornerCharts.Pattern U U x y z) :
+      (Fin x ↪ U) × (Σ b : Fin y ↪ U,Fin z ↪ KernelPivotChart.Outside b) :=
+    (w.e,⟨w.f,w.h⟩)
+  apply Finite.of_injective f
+  intro a b he
+  cases a
+  cases b
+  simp only [f,Prod.mk.injEq,Sigma.mk.injEq] at he
+  aesop
+
+noncomputable instance [∀ s,Fintype (T s)] [Fintype U] :
+    Fintype (Pattern T U H) := Fintype.ofFinite _
+
+noncomputable instance [∀ s,Fintype (T s)] [Fintype U]
+    (w : Pattern T U H) : Fintype (Param w) := Fintype.ofFinite _
+
+def markedLift (w : Pattern T U H) : MP w → Param w := Sum.inl
+def residualLift (w : Pattern T U H) : ZP w → Param w :=
+  fun a => .inr (.inr (.inr a))
+
+noncomputable def Q (w : Pattern T U H) :
+    Matrix (Marked T) (Marked T) (MvPolynomial (Param w) ℂ) :=
+  fun i j => rename (markedLift w) (MarkedBlockCharts.chart w.2.1 i j)
+
+noncomputable def Xrect (w : Pattern T U H) :
+    Matrix (Fin (c w)) U (MvPolynomial (Param w) ℂ) :=
+  fun i j => X (.inr (.inl (i,j)))
+
+noncomputable def Yrect (w : Pattern T U H) :
+    Matrix U (Fin (c w)) (MvPolynomial (Param w) ℂ) :=
+  fun i j => X (.inr (.inr (.inl (i,j))))
+
+noncomputable def Z (w : Pattern T U H) :
+    Matrix (KernelPivotChart.Outside (mr w) ⊕ U)
+      (KernelPivotChart.Outside (mc w) ⊕ U) (MvPolynomial (Param w) ℂ) :=
+  fun i j => rename (residualLift w) (ZeroCornerCharts.chart (localPattern w) i j)
+
+noncomputable def chart (w : Pattern T U H) :
+    Matrix (Axis T U) (Axis T U) (MvPolynomial (Param w) ℂ) :=
+  MarkedSchurReconstruction.numerator (Q w) (mr w) (mc w)
+    (Xrect w) (Yrect w) (Z w)
+
+def weight (w : Pattern T U H) : Param w → Bool :=
+  Sum.elim (StructuredChartScaling.markedWeight w.2.1)
+    (Sum.elim (fun _ => true) (Sum.elim (fun _ => true)
+      (StructuredChartScaling.zeroWeight (localPattern w))))
+
+theorem scale (w : Pattern T U H) (v : Param w → ℂ) (a : ℂ) :
+    (chart w).map (eval (NormalizedChartExclusion.rescale (weight w) a v))=
+      a^(c w+1) • (chart w).map (eval v) := by
+  apply MarkedSchurReconstruction.numerator_scale
+  · ext i j
+    simp only [Q,Matrix.map_apply,Matrix.smul_apply,smul_eq_mul,eval_rename]
+    have H := StructuredChartScaling.marked_scale w.2.1 (v ∘ markedLift w) a
+    exact congrFun (congrFun H i) j
+  · ext i j
+    simp [Xrect,NormalizedChartExclusion.rescale,weight]
+  · ext i j
+    simp [Yrect,NormalizedChartExclusion.rescale,weight]
+  · ext i j
+    simp only [Z,Matrix.map_apply,Matrix.smul_apply,smul_eq_mul,eval_rename]
+    have H := StructuredChartScaling.zero_scale (localPattern w) (v ∘ residualLift w) a
+    exact congrFun (congrFun H i) j
+
+def carrier (M : Matrix (Axis T U) (Axis T U) ℂ) : Prop :=
+  ∀ (i j : Marked T),i.1 ≠ j.1 → M (.inl i) (.inl j)=0
+
+def cost (k u G c x y z : ℕ) : ℕ :=
+  (2*G-1)*c+2*c*u+
+    x*(k-c+u-x)+y*(k-c+u-y)+
+    (y*x+y*(u-x)+(u-y)*x)+z*((u-y)+(u-x)-z)
+
+/-- No original parameter is counted twice. The rank of the
+marked square is represented by the actual sum c. -/
+theorem card_le [∀ s,Fintype (T s)] [Fintype U]
+    (w : Pattern T U H) (G : ℕ)
+    (hG : ∀ s,Fintype.card (T s) ≤ G) :
+    Nat.card (Param w) ≤ cost (Fintype.card (Marked T)) (Fintype.card U)
+      G (c w) (xrank w) (yrank w) (zrank w) := by
+  classical
+  have hM := MarkedBlockCharts.card_bound w.2.1 G hG
+  have hZ := ZeroCornerCharts.card_param
+    (I:=KernelPivotChart.Outside (mr w)) (J:=KernelPivotChart.Outside (mc w))
+    (localPattern w)
+  rw [MultiRadialFiniteCover.outside_card,MultiRadialFiniteCover.outside_card] at hZ
+  change Nat.card (MP w) ≤ (2*G-1)*c w at hM
+  unfold Param
+  rw [Nat.card_sum,Nat.card_sum,Nat.card_sum,hZ]
+  simp only [Nat.card_prod,Nat.card_fin,Nat.card_eq_fintype_card]
+  have hm : Fintype.card (MP w) ≤ (2*G-1)*c w := by
+    simpa only [Nat.card_eq_fintype_card] using hM
+  unfold cost
+  have he : c w*Fintype.card U+Fintype.card U*c w=2*c w*Fintype.card U := by ring
+  have hswap : Fintype.card U*c w=c w*Fintype.card U := Nat.mul_comm _ _
+  omega
+
+set_option maxHeartbeats 2500000 in
+/-- Cover an actual matrix by its actual marked block ranks,
+rank-size pivot and residual strips. No freely chosen
+nonexistent Schur coefficients are used. -/
+theorem covers [∀ s,Fintype (T s)] [Fintype U]
+    (M : Matrix (Axis T U) (Axis T U) ℂ) (hM : carrier M) (hr : M.rank ≤ H) :
+    ∃ (w : Pattern T U H) (v : Param w → ℂ) (a : ℂ),
+      a ≠ 0 ∧
+      c w+xrank w+yrank w+zrank w=M.rank ∧
+      c w ≤ Fintype.card (Marked T) ∧
+      xrank w ≤ Fintype.card (Marked T)-c w ∧ xrank w ≤ Fintype.card U ∧
+      yrank w ≤ Fintype.card (Marked T)-c w ∧ yrank w ≤ Fintype.card U ∧
+      zrank w ≤ Fintype.card U-xrank w ∧ zrank w ≤ Fintype.card U-yrank w ∧
+      (chart w).map (eval v)=a • M := by
+  classical
+  let A := MarkedSchurReconstruction.marked M
+  let As (s : S) : Matrix (T s) (T s) ℂ := A.submatrix (Sigma.mk s) (Sigma.mk s)
+  have hA : A=Matrix.blockDiagonal' As := by
+    ext i j
+    rcases i with ⟨s,i⟩
+    rcases j with ⟨t,j⟩
+    by_cases he : s=t
+    · subst t
+      rw [Matrix.blockDiagonal'_apply_eq]
+      rfl
+    · rw [Matrix.blockDiagonal'_apply_ne _ _ _ he]
+      exact hM ⟨s,i⟩ ⟨t,j⟩ he
+  have hRankA : A.rank ≤ M.rank := Matrix.rank_submatrix_le _ _ _
+  let d (s : S) : Fin (H+1) :=
+    ⟨(As s).rank,Nat.lt_succ_of_le
+      ((Matrix.rank_submatrix_le A (Sigma.mk s) (Sigma.mk s)).trans (hRankA.trans hr))⟩
+  have hc : A.rank=pivotSize d := by
+    rw [hA,MarkedBlockCharts.rank_eq]
+    rfl
+  obtain ⟨em,vm,hm⟩ := MarkedBlockCharts.covers As
+  obtain ⟨r,e,hd⟩ := RankPivotSelection.exists_minor A (pivotSize d) hc.ge
+  let D := MarkedSchurReconstruction.residual M r e
+  have hD₀ := MarkedSchurReconstruction.residual_corner M r e hd hc
+  let B := D.submatrix Sum.inl Sum.inr
+  let C := D.submatrix Sum.inr Sum.inl
+  let E := D.submatrix Sum.inr Sum.inr
+  have hD : D=Matrix.fromBlocks 0 B C E := by
+    ext i j
+    cases i with
+    | inl i =>
+      cases j with
+      | inl j => exact hD₀ i j
+      | inr j => rfl
+    | inr i =>
+      cases j <;> rfl
+  obtain ⟨z,wz,vz,hrz,hzu,hzv,hvz⟩ := ZeroCornerCharts.covers_bounded B C E
+  have htotal := MarkedSchurReconstruction.rank_eq M r e hd
+  rw [hD,hrz] at htotal
+  have hx : B.transpose.rank=B.rank := Matrix.rank_transpose _
+  let ix : Fin (H+1) := ⟨B.transpose.rank,by omega⟩
+  let iy : Fin (H+1) := ⟨C.rank,by omega⟩
+  let iz : Fin (H+1) := ⟨z,by omega⟩
+  let w : Pattern T U H := ⟨d,em,r,e,⟨ix,iy,iz,wz⟩⟩
+  let v : Param w → ℂ := Sum.elim vm
+    (Sum.elim (fun a => MarkedSchurReconstruction.Xof M r a.1 a.2)
+      (Sum.elim (fun a => MarkedSchurReconstruction.Yof M e a.1 a.2) vz))
+  have hQ : (Q w).map (eval v)=A := by
+    ext i j
+    change eval v (rename (markedLift w) (MarkedBlockCharts.chart em i j))=A i j
+    rw [eval_rename,show v ∘ markedLift w=vm from rfl,hm,hA]
+  have hX : (Xrect w).map (eval v)=MarkedSchurReconstruction.Xof M r := by
+    ext i j
+    simp [Xrect,v]
+  have hY : (Yrect w).map (eval v)=MarkedSchurReconstruction.Yof M e := by
+    ext i j
+    simp [Yrect,v]
+  have hZ : (Z w).map (eval v)=D := by
+    ext i j
+    change eval v (rename (residualLift w) (ZeroCornerCharts.chart wz i j))=D i j
+    rw [eval_rename,show v ∘ residualLift w=vz from rfl,hvz,hD]
+  have hrC : pivotSize d ≤ Fintype.card (Marked T) := by
+    rw [← hc]
+    exact A.rank_le_card_width
+  have hBx : B.transpose.rank ≤ Fintype.card (Marked T)-pivotSize d := by
+    have H := B.rank_le_card_height
+    rw [MultiRadialFiniteCover.outside_card] at H
+    omega
+  have hBy : B.transpose.rank ≤ Fintype.card U := by
+    rw [hx]
+    exact B.rank_le_card_width
+  have hCx : C.rank ≤ Fintype.card (Marked T)-pivotSize d := by
+    have H := C.rank_le_card_width
+    rwa [MultiRadialFiniteCover.outside_card] at H
+  have hCy : C.rank ≤ Fintype.card U := C.rank_le_card_height
+  refine ⟨w,v,(A.submatrix r e).det,hd,?_,hrC,hBx,hBy,hCx,hCy,hzv,hzu,?_⟩
+  · change pivotSize d+B.transpose.rank+C.rank+z=M.rank
+    omega
+  · exact MarkedSchurReconstruction.recovers (Q w) r e (Xrect w) (Yrect w) (Z w)
+      v M hQ hX hY hZ hd
+
+/-- Explicit finite affine-stratum budget, exactly the original
+structured proof's maximum, written as a universal inequality.
+The normalized cover allows E equal to this bound. -/
+theorem radial_open [∀ s,Fintype (T s)] [Fintype U]
+    {R : Type} [Fintype R] (G : ℕ) (hG : ∀ s,Fintype.card (T s) ≤ G)
+    (hAxis : Nonempty (Axis T U))
+    (hb : ∀ c x y z : ℕ,c+x+y+z ≤ H →
+      c ≤ Fintype.card (Marked T) →
+      x ≤ Fintype.card (Marked T)-c → x ≤ Fintype.card U →
+      y ≤ Fintype.card (Marked T)-c → y ≤ Fintype.card U →
+      z ≤ Fintype.card U-x → z ≤ Fintype.card U-y →
+      cost (Fintype.card (Marked T)) (Fintype.card U) G c x y z ≤ Fintype.card R) :
+    ∃ P : MvPolynomial (R × (Axis T U ⊕ Axis T U)) ℂ,P ≠ 0 ∧
+      ∀ v : R × (Axis T U ⊕ Axis T U) → ℂ,eval v P ≠ 0 →
+        ∀ M : Matrix (Axis T U) (Axis T U) ℂ,carrier M → M.rank ≤ H →
+          (∀ r,(∑ i,∑ j,M i j*v (r,.inl i)*v (r,.inr j))=0) → M=0 := by
+  classical
+  let K := {w : Pattern T U H // Nat.card (Param w) ≤ Fintype.card R}
+  let : Fintype K := Fintype.ofFinite _
+  let C₀ : Set (Matrix (Axis T U) (Axis T U) ℂ) :=
+    {M | carrier M ∧ M.rank ≤ H}
+  have hdim (w : K) : Fintype.card (Param w.val) ≤ Fintype.card R := by
+    rw [← Nat.card_eq_fintype_card]
+    exact w.property
+  have hcover (M : Matrix (Axis T U) (Axis T U) ℂ) (hM : M ∈ C₀) (hn : M ≠ 0) :
+      ∃ (w : K) (u : Param w.val → ℂ) (q : Param w.val) (a : ℂ),
+        u q=1 ∧ a ≠ 0 ∧ ∀ i j,eval u (chart w.val i j)=a*M i j := by
+    obtain ⟨w,v,a,ha,hr,hc,hx,hxu,hy,hyu,hzx,hzy,he⟩ := covers M hM.1 hM.2
+    have hcard : Nat.card (Param w) ≤ Fintype.card R :=
+      (card_le w G hG).trans (hb _ _ _ _ (hr.trans_le hM.2) hc hx hxu hy hyu hzx hzy)
+    have hentry : ∃ i j,eval v (chart w i j) ≠ 0 := by
+      by_contra! h
+      apply hn
+      ext i j
+      have H := congrFun (congrFun he i) j
+      change eval v (chart w i j)=a*M i j at H
+      rw [h i j] at H
+      exact (mul_eq_zero.mp H.symm).resolve_left ha
+    have hs (b : ℂ) (x : Param w → ℂ) (i j : Axis T U) :
+        eval (NormalizedChartExclusion.rescale (weight w) b x) (chart w i j)=
+          b^(c w+1)*eval x (chart w i j) :=
+      congrFun (congrFun (scale w x b) i) j
+    obtain ⟨q,u,b,hq,hb,hrep⟩ := NormalizedChartExclusion.normalize_weighted
+      (chart w) (weight w) (c w+1) (by omega) hs v hentry
+    refine ⟨⟨w,hcard⟩,u,q,b*a,hq,mul_ne_zero hb ha,?_⟩
+    intro i j
+    rw [hrep i j]
+    have H := congrFun (congrFun he i) j
+    change eval v (chart w i j)=a*M i j at H
+    rw [H,mul_assoc]
+  obtain ⟨P,hP,hgood⟩ := NormalizedChartExclusion.exclusion (R:=R)
+    (fun w : K => Param w.val) (fun w => chart w.val) C₀ hAxis hdim hcover
+  exact ⟨P,hP,fun v hv M hM hr hrad => hgood v hv M ⟨hM,hr⟩ hrad⟩
+
+#print axioms card_le
+#print axioms covers
+#print axioms radial_open
+
+end ResearchVerification.Friedland.SquareH2.StructuredMinrankCover
