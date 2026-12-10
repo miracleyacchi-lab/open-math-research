@@ -57,12 +57,16 @@ theorem diagonal (o : G) (s : G × G) (p : Param G A B → ℂ) :
   ext q c
   rcases q with ⟨i,j,k⟩
   rcases c with l|⟨t,l⟩|⟨t,l⟩
-  · simp [localPoly,cellMatrix,tangent,rowAt,colAt,globalX,globalY,globalZ,Matrix.map_apply,Matrix.submatrix_apply]
-  · simp [localPoly,cellMatrix,tangent,rowAt,colAt,globalX,globalY,globalZ,Matrix.map_apply,Matrix.submatrix_apply]
-  · simp [localPoly,cellMatrix,tangent,rowAt,colAt,globalX,globalY,globalZ,Matrix.map_apply,Matrix.submatrix_apply]
+  · simp [localPoly,cellMatrix,tangent,rowAt,colAt,globalY,globalZ,Matrix.map_apply,Matrix.submatrix_apply]
+    split <;> simp
+  · simp [localPoly,cellMatrix,tangent,rowAt,colAt,globalX,globalZ,Matrix.map_apply,Matrix.submatrix_apply]
+    split <;> simp
+  · simp [localPoly,cellMatrix,tangent,rowAt,colAt,globalX,globalY,Matrix.map_apply,Matrix.submatrix_apply]
+    split <;> simp
 
 /-- Actual columns from one cell have zero restriction to every
 different cell, including the central first-axis variations. -/
+omit [Fintype G] [Fintype A] [Fintype B] in
 theorem off_diagonal (o : G) (s t : G × G) (p : Param G A B → ℂ)
     (h : s≠t) (q : A × B × B) (c : CellCol G A B) :
     tangent (globalX p) (globalY p) (globalZ p) (rowAt s q) (colAt o t c)=0 := by
@@ -110,7 +114,7 @@ theorem local_specialization (o : G) (s : G × G) (hw : Witness (A:=A) (B:=B) o)
     ext q c
     rcases q with ⟨i,j,k⟩
     rcases c with l|⟨t,l⟩|⟨t,l⟩
-    · by_cases H : l=i <;> simp [localPoly,cellMatrix,Matrix.map_apply,H,hy,hz]
+    · by_cases H : l=i <;> simp [localPoly,cellMatrix,Matrix.map_apply,H,p,assign]
     · by_cases H : l=j <;> simp [localPoly,cellMatrix,Matrix.map_apply,H,hx,hz]
     · by_cases H : l=k <;> simp [localPoly,cellMatrix,Matrix.map_apply,H,hxr,hy]
   exact ⟨p,by rw [hm]; exact hspan⟩
@@ -180,7 +184,9 @@ theorem spans (o : G) (hw : Witness (A:=A) (B:=B) o) :
     rw [TensorBorderGlue.mulVec_column_extension]
     apply Finset.sum_eq_zero
     intro u _
-    rw [off_diagonal o s t p (Ne.symm ht) l u,zero_mul]
+    have H : M (rowAt s l) (colAt o t u)=0 :=
+      off_diagonal o s t p (Ne.symm ht) l u
+    rw [H,zero_mul]
   · simp
 
 /-- The exact original integer-grid statement, with the perfect point

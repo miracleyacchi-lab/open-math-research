@@ -10,6 +10,11 @@ namespace ResearchVerification.Friedland.CompactElimination1009
 open Matrix
 open scoped BigOperators
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem prime1009 : Nat.Prime 1009 := by
+  decide +kernel
+
 abbrev Table (n : ℕ) := Vector (Vector ℤ n) n
 
 def entry {n : ℕ} (A : Table n) (i j : Fin n) : ℤ :=
@@ -138,7 +143,7 @@ theorem upper_sound {n : ℕ} (A : Table n) (h : upperOK A=true) :
 
 theorem check_unit {n : ℕ} (A : Table n) (trace : List (Fin n × Fin n))
     (h : check A trace=true) : IsUnit (asMod A) := by
-  let : Fact (Nat.Prime 1009) := ⟨by decide⟩
+  let : Fact (Nat.Prime 1009) := ⟨prime1009⟩
   obtain ⟨htri,hdiag⟩ := upper_sound (replay A trace) h
   have hu : IsUnit (asMod (replay A trace)) := by
     apply (Matrix.isUnit_iff_isUnit_det _).mpr
@@ -160,7 +165,7 @@ complex minor invertible, without an external computation axiom. -/
 theorem complex_unit {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
     (trace : List (Fin n × Fin n)) (h : check (ofMatrix A) trace=true) :
     IsUnit (A.map (Int.castRingHom ℂ)) := by
-  let : Fact (Nat.Prime 1009) := ⟨by decide⟩
+  let : Fact (Nat.Prime 1009) := ⟨prime1009⟩
   have hu := check_unit (ofMatrix A) trace h
   rw [asMod_ofMatrix] at hu
   have hdet : (A.map (Int.castRingHom (ZMod 1009))).det ≠ 0 :=

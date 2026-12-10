@@ -89,7 +89,7 @@ theorem global_zero (A : Matrix D (Coord h b c p w) ℤ)
     (hcross : ∀ i (v : Fin w → F),(modM (crossMatrix A xr i)).mulVec v=0 → v=0)
     (f : Coord h b c p w → F) (hf : (modM A).mulVec f=0) : f=0 := by
   classical
-  let : Fact (Nat.Prime 1009) := ⟨by decide⟩
+  let : Fact (Nat.Prime 1009) := ⟨CompactElimination1009.prime1009⟩
   let v : Fin c → F := fun j => f (.inl j)
   let z : Fin h → Fin b → F := fun i j => f (.inr (.inl (i,j)))
   have hc : (modM (coreMatrix A cr)).mulVec v=0 := by
@@ -199,7 +199,7 @@ theorem local_zero (C : Matrix (Fin s) (Fin c) ℤ)
     (hc : (modM C).mulVec v=0)
     (ha : ∀ i,(modM (A i)).mulVec (localVec v (z i))=0) :
     v=0 ∧ ∀ i,z i=0 := by
-  let : Fact (Nat.Prime 1009) := ⟨by decide⟩
+  let : Fact (Nat.Prime 1009) := ⟨CompactElimination1009.prime1009⟩
   let E := fun i => reduced (A i) (tr i)
   have he (i : Fin h) : (RectangularReplay1009.asMod (E i)).mulVec (localVec v (z i))=0 := by
     apply RectangularReplay1009.replay_kernel

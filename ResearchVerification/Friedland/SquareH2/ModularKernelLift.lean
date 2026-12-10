@@ -14,7 +14,7 @@ theorem surjective {Q D : Type} [Fintype Q] [DecidableEq Q] [Fintype D]
       (A.map (Int.castRingHom (ZMod 1009))).mulVec v=0 → v=0) :
     Function.Surjective (A.transpose.map (Int.castRingHom ℂ)).mulVec := by
   classical
-  let : Fact (Nat.Prime 1009) := ⟨by decide⟩
+  let : Fact (Nat.Prime 1009) := ⟨CompactElimination1009.prime1009⟩
   let M : Matrix Q D (ZMod 1009) := A.transpose.map (Int.castRingHom (ZMod 1009))
   have hind : LinearIndependent (ZMod 1009) M.row := by
     rw [Fintype.linearIndependent_iff]
