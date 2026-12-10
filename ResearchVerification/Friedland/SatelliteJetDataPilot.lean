@@ -31,14 +31,19 @@ private theorem supports : Respects d := by
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-private theorem stages : StagesOK sel 63 0 := by
+private theorem stages : StagesOK (h:=3) (t:=3) (j:=1) (e:=0) (f:=0) (p:=3) sel 63 0 := by
   unfold StagesOK
   decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem depZero : ∀ q u,shortProd (A d) d q u=0 := by
-  decide +kernel
+  have H : ∀ (i : Fin 75) (u : Fin 3),
+      shortProd (A d) d ((rowCode 3 1 0).symm i) u=0 := by
+    intro i
+    fin_cases i <;> decide +kernel
+  intro q u
+  simpa only [Equiv.symm_apply_apply] using H (rowCode 3 1 0 q) u
 
 /-! Compact PLU alternative for exactly the original 75 by 75
 minor. The original trace is retained as provenance. The packed
@@ -228,6 +233,10 @@ private theorem unitCheck : IsUnit ((minor d sel).map (Int.castRingHom ℂ)) := 
   · exact TriangularProductCertificate.upper_tri upperData
   · exact TriangularProductCertificate.lower_diag lowerData
   · exact upperDiag
+
+#print axioms factor_row
+#print axioms upperDiag
+#print axioms unitCheck
 
 theorem verified : ∃ d : Data 3 3 1 0 0 3, ∃ sel : Fin 75 → Aug 3 3 1 0 0 3,
     Verified d sel 63 0 :=
