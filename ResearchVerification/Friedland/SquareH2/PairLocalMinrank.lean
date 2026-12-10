@@ -68,6 +68,7 @@ theorem zero_contraction (F : Tensor I U) (a : Fin 2 → ℂ)
           linear_combination h i j
         _ = (-a 0/a 1)*F (0,i,j) := by ring
 
+omit [Fintype R] in
 theorem contraction_radial (F : Tensor I U) (v : Points I U R → ℂ)
     (h : Radial v F) (a : Fin 2 → ℂ) (r : R) :
     (∑ i,∑ j,contraction F a i j*v (r,.inl i)*v (r,.inr j))=0 := by

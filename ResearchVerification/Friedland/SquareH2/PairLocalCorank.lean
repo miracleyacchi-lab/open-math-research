@@ -24,11 +24,13 @@ def basisTensor (B : Coefficients K I U) (k : K) : Tensor I U :=
 noncomputable def tensor (B : Coefficients K I U) (f : K → ℂ) :
     Tensor I U := ∑ k,f k • basisTensor B k
 
+omit [Fintype I] [Fintype U] in
 theorem tensor_apply (B : Coefficients K I U) (f : K → ℂ)
     (l : Fin 2) (i j : Axis I U) :
     tensor B f (l,i,j)=value B f l i j := by
   simp [tensor,basisTensor,value]
 
+omit [Fintype I] [Fintype U] in
 theorem tensor_conditions (t : I → ℂ) (B : Coefficients K I U)
     (h : ∀ k,Conditions t (basisTensor B k)) (f : K → ℂ) :
     Conditions t (tensor B f) := by
@@ -36,6 +38,7 @@ theorem tensor_conditions (t : I → ℂ) (B : Coefficients K I U)
   unfold tensor
   exact (space t).sum_mem (fun k _ => (space t).smul_mem (f k) (h k))
 
+omit [Fintype I] [Fintype U] in
 theorem tensor_nonzero (B : Coefficients K I U)
     (h : LinearIndependent ℂ (basisTensor B)) (f : K → ℂ) (hf : f ≠ 0) :
     tensor B f ≠ 0 := by
@@ -48,6 +51,7 @@ noncomputable def evaluation (B : Coefficients K I U)
     (v : Points I U R → ℂ) : Matrix (R × Fin 2) K ℂ :=
   fun q k => ∑ i,∑ j,B k q.2 i j*v (q.1,.inl i)*v (q.1,.inr j)
 
+omit [Fintype R] in
 theorem evaluation_apply (B : Coefficients K I U)
     (v : Points I U R → ℂ) (f : K → ℂ) (r : R) (l : Fin 2) :
     (evaluation B v).mulVec f (r,l)=
@@ -76,6 +80,7 @@ theorem radial_of_zero (B : Coefficients K I U)
   rw [← evaluation_apply]
   exact congrFun h (r,l)
 
+omit [Fintype R] in
 theorem actual_radial (B : Coefficients K I U)
     (v : Points I U R → ℂ) (f : K → ℂ) (h : Radial v (tensor B f)) (r : R) :
     (MultiRadialSelection.rows (value B f)
@@ -136,7 +141,8 @@ theorem rank_open (t : I → ℂ) (B : Coefficients K I U)
   let h := min (Fintype.card K) (2*Fintype.card R)
   let e : Fin h ↪ K := ⟨fun i => (Fintype.equivFin K).symm
     (Fin.castLE (Nat.min_le_left _ _) i),
-    fun i j H => Fin.ext (congrArg Fin.val ((Fintype.equivFin K).symm.injective H))⟩
+    fun i j H => Fin.ext (congrArg (fun a : Fin (Fintype.card K) => a.val)
+      ((Fintype.equivFin K).symm.injective H))⟩
   let D : Coefficients (Fin h) I U := fun k => B (e k)
   have hc' (k : Fin h) : Conditions t (basisTensor D k) := hc (e k)
   have hi' : LinearIndependent ℂ (basisTensor D) := hi.comp e e.injective
