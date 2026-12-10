@@ -76,8 +76,16 @@ theorem rank_eq (M : ∀ s,Matrix (T s) (T s) ℂ) :
     by_cases hst : s=t
     · subst t
       rw [Matrix.blockDiagonal'_apply_eq]
-      have hentry := congrFun (congrFun (hDR s) i) j
-      simpa [Matrix.one_apply] using hentry
+      change (D s*R s) i j =
+        (1 : Matrix (Σ b,Fin (M b).rank) (Σ b,Fin (M b).rank) ℂ) ⟨s,i⟩ ⟨s,j⟩
+      rw [hDR s]
+      by_cases hij : i=j
+      · subst j
+        simp [Matrix.one_apply]
+      · have hne : (⟨s,i⟩ : Σ b,Fin (M b).rank) ≠ ⟨s,j⟩ := by
+          intro H
+          exact hij (Sigma.mk.inj_iff.mp H).2.eq
+        simp [Matrix.one_apply,hij,hne]
     · rw [Matrix.blockDiagonal'_apply_ne (fun b => D b*R b) i j hst]
       have hne : (⟨s,i⟩ : Σ b,Fin (M b).rank) ≠ ⟨t,j⟩ :=
         fun h => hst (congrArg Sigma.fst h)

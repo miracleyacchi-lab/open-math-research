@@ -141,6 +141,7 @@ def oldLift (w : Pattern g p) (c : Cols J w) (a : P) : Params P w c :=
   .inl (.inl a)
 
 /-- Count chart parameters before introducing a concrete choice-built pattern. -/
+set_option maxHeartbeats 1500000 in
 private theorem params_card [Fintype P] [Fintype J]
     (w : Pattern g p) (c : Cols J w) :
     Nat.card (Params P w c)=Fintype.card P+
@@ -228,8 +229,10 @@ theorem covers [Fintype P] [Fintype I] [Fintype J]
     simpa using H
   have hLoss : (∑ t : w.bad,stepLoss (evalFamily F x) y t.val)=
       ∑ t : Fin g,stepLoss (evalFamily F x) y t := by
-    have H := (Finset.sum_subtype T (fun t => Iff.rfl)
-      (fun t => stepLoss (evalFamily F x) y t)).symm
+    have H : (∑ t : T,stepLoss (evalFamily F x) y t.val)=
+         ∑ t ∈ T,stepLoss (evalFamily F x) y t :=
+       (Finset.sum_subtype T (fun t => Iff.rfl)
+         (fun t => stepLoss (evalFamily F x) y t)).symm
     rw [H]
     apply Finset.sum_subset (Finset.subset_univ _) 
     intro t _ ht

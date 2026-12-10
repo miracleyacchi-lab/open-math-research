@@ -131,7 +131,9 @@ theorem card_param [Fintype I] [Fintype J] [Fintype U] [Fintype V]
       Nat.card_sum (α:=B) (β:=C ⊕ D),Nat.card_sum (α:=C) (β:=D)]
   have hC : Nat.card C=y*x+y*(Fintype.card V-x)+(Fintype.card U-y)*x := by
     change Nat.card ((Fin y × Fin x) ⊕ ((Fin y × Out w.e) ⊕ (Out w.f × Fin x)))=_
-    simp only [Nat.card_sum,Nat.card_prod,Nat.card_eq_fintype_card,Fintype.card_fin,he,hf]
+    rw [Nat.card_sum,Nat.card_sum,Nat.card_prod,Nat.card_prod,Nat.card_prod]
+    simp only [Nat.card_eq_fintype_card,Fintype.card_fin,he,hf]
+    ring
   have hD : Nat.card D=z*((Fintype.card U-y)+(Fintype.card V-x)-z) := by
     rw [show Nat.card D=Nat.card (AffineRowRankChart.Param (J:=Out w.e) w.h) from rfl,hh,hf,he]
   rw [hsum,show Nat.card A=_ from hb,show Nat.card B=_ from hc,hC,hD]
@@ -254,15 +256,21 @@ theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
     ext i j
     have he : u ∘ liftH w=v := rfl
     simpa only [H,Matrix.map_apply,eval_rename,he,w] using hH i j
+  have hmMul {S T W : Type} [Fintype T]
+      (M₁ : Matrix S T (MvPolynomial (Param I J w) ℂ))
+      (M₂ : Matrix T W (MvPolynomial (Param I J w) ℂ)) :
+      (M₁*M₂).map (eval u)=M₁.map (eval u)*M₂.map (eval u) := by
+    ext i j
+    simp only [Matrix.map_apply,Matrix.mul_apply,map_sum,map_mul]
   have hm22 : (D22 (I:=I) (J:=J) w).map (eval u)=A₂₂ := by
     change (D22 w).map (eval u)=A₂₂
-    simp only [D22,Matrix.map_add,Matrix.map_sub,Matrix.map_mul,
+    simp only [D22,Matrix.map_add,Matrix.map_sub,hmMul,
       hmapL,hmapR,hmH,hm11,hm12,hm21]
     exact reconstruct_core L₀ R₀ A₁₁ A₁₂ A₂₁ A₂₂
   have hBR : (Bp (I:=I) (J:=J) w * R w).map (eval u)=B₀*R₀ := by
-    rw [Matrix.map_mul,hmapB,hmapR]
+    rw [hmMul,hmapB,hmapR]
   have hLC : (L (I:=I) (J:=J) w * Cp w).map (eval u)=L₀*C₀ := by
-    rw [Matrix.map_mul,hmapL,hmapC]
+    rw [hmMul,hmapL,hmapC]
   have hEval : (reordered (I:=I) (J:=J) w).map (eval u)=M.submatrix E F := by
     rw [hM]
     ext i j

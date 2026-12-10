@@ -123,7 +123,10 @@ theorem variance (d n : ℕ) (h : Bounds d n) :
     omega
   have hD : d*d-1+1=d*d := by omega
   have hN : n*(n+d-1)+n=n*(n+d) := by
-    rw [← Nat.mul_add,show n+d-1+1=n+d by omega]
+    calc
+      n*(n+d-1)+n=n*(n+d-1)+n*1 := by rw [mul_one]
+      _ = n*(n+d-1+1) := (Nat.mul_add _ _ _).symm
+      _ = n*(n+d) := by rw [show n+d-1+1=n+d by omega]
   have H : (n+d)*(n+d)=(d+1)*n+1+n*(n+d-1)+(d*d-1) := by
     nlinarith only [hD,hN]
   omega
@@ -145,9 +148,17 @@ theorem carry (d n i : ℕ) (h : Bounds d n) (hi : i ≤ d) :
     subst i
     simp only [marks,if_pos rfl,out,lt_irrefl,if_false,add_zero,pairs]
     have hc := h.correction
-    have hD := Nat.mul_le_mul_left (d+1) (Nat.sub_le (d*d) 1)
-    have ht : (d+1)*(d*d-1) ≤ n+d-1 := by omega
-    nlinarith only [ht]
+    have ht : (d+1)*(d*d-1) ≤ n+d-1 := calc
+      (d+1)*(d*d-1) ≤ (d+1)*(d*d) :=
+        Nat.mul_le_mul_left _ (Nat.sub_le _ _)
+      _ = (d+1)*d*d := by ring
+      _ ≤ n := hc
+      _ ≤ n+d-1 := by omega
+    have H := Nat.mul_le_mul_left 2 ht
+    calc
+      _ = 2*n*(n+d-1)+2*((d+1)*(d*d-1)) := by ring
+      _ ≤ 2*n*(n+d-1)+2*(n+d-1) := Nat.add_le_add_left H _
+      _ = _ := by ring
 
 theorem sum_marks (d n : ℕ) :
     (∑ i : Fin (d+1),marks d n i.val)=(d+1)*n+1 := by
@@ -161,7 +172,11 @@ theorem sum_marks (d n : ℕ) :
         exact Fin.ext H
       · intro H
         exact congrArg Fin.val H
-    rw [h]
+    by_cases hi : i=last
+    · have hval : i.val=d := h.mpr hi
+      simp [hi,hval]
+    · have hval : i.val≠d := fun H => hi (h.mp H)
+      simp [hi,hval]
   simp_rw [hs]
   simp [Finset.sum_add_distrib]
 

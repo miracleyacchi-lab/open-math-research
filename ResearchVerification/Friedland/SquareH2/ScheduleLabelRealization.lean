@@ -193,14 +193,16 @@ noncomputable def partition (b g : G → ℕ) (i : ℕ) :
     · rcases a with ⟨⟨j,hj⟩,t⟩
       change (if h : b j=i then Sum.inl ⟨⟨j,h⟩,t⟩ else
         if h' : b j=i+1 ∧ 2≤g j then Sum.inr (Sum.inr ⟨⟨j,h'⟩,t⟩)
-        else Sum.inr (Sum.inl ⟨⟨j,t⟩,h,h'⟩))=_
+        else Sum.inr (Sum.inl ⟨⟨j,t⟩,h,h'⟩) :
+          Own b g i ⊕ (Rest b g i ⊕ Out b g i))=_
       rw [dif_pos hj]
     · simp [a.property.1,a.property.2]
     · rcases a with ⟨⟨j,hj⟩,t⟩
       have hn : b j≠i := by have H := hj.1; omega
       change (if h : b j=i then Sum.inl ⟨⟨j,h⟩,t⟩ else
         if h' : b j=i+1 ∧ 2≤g j then Sum.inr (Sum.inr ⟨⟨j,h'⟩,t⟩)
-        else Sum.inr (Sum.inl ⟨⟨j,t⟩,h,h'⟩))=_
+        else Sum.inr (Sum.inl ⟨⟨j,t⟩,h,h'⟩) :
+          Own b g i ⊕ (Rest b g i ⊕ Out b g i))=_
       rw [dif_neg hn,dif_pos hj]
   right_inv := by
     intro a

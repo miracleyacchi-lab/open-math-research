@@ -11,10 +11,10 @@ namespace ResearchVerification.Friedland.SquareH2.EvenFixedAllocation
 open SquareWidthAnchors EvenCountSchedule
 open scoped Nat BigOperators
 
-def prefix (s q r v i : ℕ) : ℕ := if i<s then i*v/q else r
+def «prefix» (s q r v i : ℕ) : ℕ := if i<s then i*v/q else r
 def halfCarry (s q v i : ℕ) : ℕ := if i<s then i*v%q else 0
 def marksAt (s q r v i : ℕ) : ℕ :=
-  prefix s q r v (i+1)-prefix s q r v i
+  «prefix» s q r v (i+1)-«prefix» s q r v i
 
 theorem carry_lt (s q v i : ℕ) (hq : 0<q) :
     halfCarry s q v i<q := by
@@ -24,31 +24,31 @@ theorem carry_lt (s q v i : ℕ) (hq : 0<q) :
   · exact hq
 
 theorem prefix_step (s q r v i : ℕ) (hq : 0<q) (ht : s*v≤q*r) :
-    prefix s q r v i≤prefix s q r v (i+1) := by
+    «prefix» s q r v i≤«prefix» s q r v (i+1) := by
   by_cases hi : i+1<s
   · have hj : i<s := by omega
-    simp only [prefix,if_pos hi,if_pos hj]
+    simp only [«prefix»,if_pos hi,if_pos hj]
     exact Nat.div_le_div_right (Nat.mul_le_mul_right v (Nat.le_succ i))
   · by_cases hj : i<s
-    · simp only [prefix,if_neg hi,if_pos hj]
+    · simp only [«prefix»,if_neg hi,if_pos hj]
       have h₁ := Nat.mod_add_div (i*v) q
       have h₂ := Nat.mul_le_mul_right v (show i≤s by omega)
       by_contra! H
       have hh := mul_lt_mul_of_pos_left H hq
       omega
-    · simp [prefix,hi,hj]
+    · simp [«prefix»,hi,hj]
 
 theorem prefix_relation (s q r v j : ℕ) (hj : j≤s)
     (ht : s*v≤q*r) :
-    q*prefix s q r v j+halfCarry s q v j=
+    q*«prefix» s q r v j+halfCarry s q v j=
       j*v+(if j=s then q*r-s*v else 0) := by
   by_cases h : j<s
   · have hne : j≠s := by omega
-    simp only [prefix,halfCarry,if_pos h,if_neg hne,add_zero]
+    simp only [«prefix»,halfCarry,if_pos h,if_neg hne,add_zero]
     simpa only [add_comm] using Nat.mod_add_div (j*v) q
   · have he : j=s := by omega
     subst j
-    simp only [prefix,halfCarry,lt_irrefl,if_false,if_true,add_zero]
+    simp only [«prefix»,halfCarry,lt_irrefl,if_false,if_true,add_zero]
     omega
 
 theorem transition (s q r v i : ℕ) (hq : 0<q) (hi : i<s)
@@ -60,7 +60,7 @@ theorem transition (s q r v i : ℕ) (hq : 0<q) (hi : i<s)
   have hne : i≠s := by omega
   rw [if_neg hne,add_zero] at h₀
   have hN := prefix_step s q r v i hq ht
-  have hK : prefix s q r v i+marksAt s q r v i=prefix s q r v (i+1) := by
+  have hK : «prefix» s q r v i+marksAt s q r v i=«prefix» s q r v (i+1) := by
     unfold marksAt
     omega
   have hmul := congrArg (fun n : ℕ => q*n) hK
@@ -96,8 +96,8 @@ theorem sum_marks (s q r v : ℕ) (hs : 0<s) (hq : 0<q)
     (ht : s*v≤q*r) :
     (∑ i : Fin s,marksAt s q r v i.val)=r := by
   unfold marksAt
-  rw [sum_diffs s (prefix s q r v) (fun i => prefix_step s q r v i hq ht)]
-  simp [prefix,hs]
+  rw [sum_diffs s («prefix» s q r v) (fun i => prefix_step s q r v i hq ht)]
+  simp [«prefix»,hs]
 
 /-- Exact rounding in half-carry coordinates. -/
 theorem rank_data (s m : ℕ) (hs : 2≤s) (hm : 2*s≤m) :

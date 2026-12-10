@@ -83,7 +83,7 @@ theorem surj [Fintype I] [Fintype J] [Fintype R]
             apply Finset.sum_congr rfl
             intro p _
             by_cases hp : p.1=i
-            · simp [atom,E,cellEquiv,W,Y,Z,hp] <;> ring
+            · simp [atom,E,cellEquiv,W,Y,Z,hp]; ring
             · simp [atom,E,cellEquiv,he,hp,Ne.symm hp]
           _ = 0 := hcol' _
       calc
@@ -107,7 +107,7 @@ theorem surj [Fintype I] [Fintype J] [Fintype R]
               apply Finset.sum_congr rfl
               intro p _
               by_cases hp : p.2.1=j
-              · simp [atom,E,cellEquiv,W,X,Z,ht,hp] <;> ring
+              · simp [atom,E,cellEquiv,W,X,Z,ht,hp]; ring
               · simp [atom,E,cellEquiv,ht,f.injective.eq_iff,hp,Ne.symm hp]
             _ = 0 := hcol' _
         calc
@@ -127,7 +127,7 @@ theorem surj [Fintype I] [Fintype J] [Fintype R]
               apply Finset.sum_congr rfl
               intro p _
               by_cases hp : p.2.2=j
-              · simp [atom,E,cellEquiv,W,X,Y,ht,hp] <;> ring
+              · simp [atom,E,cellEquiv,W,X,Y,ht,hp]; ring
               · simp [atom,E,cellEquiv,ht,f.injective.eq_iff,hp,Ne.symm hp]
             _ = 0 := hcol' _
         exact weighted_eval_zero W (fun p => p.2.2) H w
@@ -140,7 +140,7 @@ theorem surj [Fintype I] [Fintype J] [Fintype R]
           unfold eval3
           apply Finset.sum_congr rfl
           intro p _
-          simp [atom,E,cellEquiv,X,Y,Z,hs,ht,hg] <;> ring
+          simp [atom,E,cellEquiv,X,Y,Z,hs,ht,hg]; ring
         _ = 0 := hcol' _
     have hz : F=0 := hdet F hrad hown hcross
     obtain ⟨a,ha⟩ := E.surjective q

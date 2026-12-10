@@ -111,8 +111,7 @@ theorem new_active (i t : Fin g) (a : Ref g) :
       · subst l
         by_cases hi : i=t <;> simp [hi]
       · subst t
-        change l.val < 3
-        exact l.isLt
+        simpa only [if_pos rfl] using l.isLt
     refine ⟨⟨l.val,hb⟩,?_⟩
     apply Prod.ext
     · rfl

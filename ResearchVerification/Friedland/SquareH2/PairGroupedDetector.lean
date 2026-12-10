@@ -153,9 +153,20 @@ theorem grouped_open [Fintype K] [Fintype R] [Fintype I] [Fintype J]
         c • (MultiRadialSelection.combination (value B f) (b r)-
           mu • MultiRadialSelection.combination (value B f) (a r)) := by
       rw [smul_sub,smul_smul,smul_smul,mul_comm mu c]
-    rw [he,Matrix.rank_smul_of_mem_nonZeroDivisors _
-      (mem_nonZeroDivisors_of_ne_zero hc),pencil_eq]
-    exact (hmin r _ (hpencil r mu)).2
+    change p r ≤ Matrix.rank
+      (c • MultiRadialSelection.combination (value B f) (b r) -
+        mu • (c • MultiRadialSelection.combination (value B f) (a r)))
+    calc
+      p r ≤ (MultiRadialSelection.combination (value B f)
+          (fun l => b r l-mu*a r l)).rank := (hmin r _ (hpencil r mu)).2
+      _ = (MultiRadialSelection.combination (value B f) (b r) -
+          mu • MultiRadialSelection.combination (value B f) (a r)).rank :=
+        congrArg Matrix.rank (pencil_eq (value B f) (a r) (b r) mu).symm
+      _ = (c • (MultiRadialSelection.combination (value B f) (b r) -
+          mu • MultiRadialSelection.combination (value B f) (a r))).rank :=
+        (Matrix.rank_smul_of_mem_nonZeroDivisors _
+          (mem_nonZeroDivisors_of_ne_zero hc)).symm
+      _ = _ := congrArg Matrix.rank he.symm
   have hi (r : R) : GroupChartCover.Incident
       (fun i j => eval x (contractPoly (chart B q) (a r) i j))
       (fun i j => eval x (contractPoly (chart B q) (b r) i j)) (y r) (z r) := by
