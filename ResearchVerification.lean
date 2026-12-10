@@ -500,3 +500,4 @@ import ResearchVerification.Friedland.SquareH2.SelectedSchurPivot
 import ResearchVerification.Friedland.SquareH2.ZeroCornerStripRank
 import ResearchVerification.Friedland.SquareH2.AffineRowRankChart
 import ResearchVerification.Friedland.SquareH2.ZeroCornerCharts
+import ResearchVerification.Friedland.SquareH2.SatelliteOrderedPrefixAssembly
