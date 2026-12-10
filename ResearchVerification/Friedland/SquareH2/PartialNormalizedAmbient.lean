@@ -150,7 +150,9 @@ theorem expected_ge_three (a m : ℕ) (ha : 8 ≤ a) (hm : a ≤ m) :
     obtain ⟨d,hd⟩ : ∃ d : ℕ,m=d+9 := ⟨m-9,by omega⟩
     rw [hb,hd]
     rw [show b+8+(2*(d+9)-2)=b+2*d+24 by omega]
-    nlinarith only [Nat.zero_le (b*d)]
+    calc
+      _ ≤ 3*(b+2*d+24)+(b*d+6*b+2*d) := Nat.le_add_right _ _
+      _ = _ := by ring
   have hlow := (SquareGroupedArithmetic.rounding_bounds a m (by omega) hm).2.1
   change a*m*m ≤ (a+(2*m-2))*SquareWidthAnchors.expected a m at hlow
   have H : (a+(2*m-2))*(3*m) ≤ a*m*m := by

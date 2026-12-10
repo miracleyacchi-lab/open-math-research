@@ -1,5 +1,4 @@
 import ResearchVerification.Friedland.SquareH2.PairCorankTotalBudget
-import ResearchVerification.Friedland.SquareH2.PairStructuredMinrank
 import ResearchVerification.Friedland.SquareH2.GroupedScheduleCapacity
 
 /-! The actual local normalized two-plane detector. First choose

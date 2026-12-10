@@ -1,3 +1,4 @@
+import ResearchVerification.Friedland.SquareH2.PairStructuredMinrank
 import ResearchVerification.Friedland.SquareH2.PairKernelGroupAssembly
 
 /-! Exact local two-plane detector for the original variable-slack
@@ -161,6 +162,41 @@ theorem grouped_detector {O : Type} [Fintype O]
     have hh := hmin v hv F hF hr hn d' hd'
     omega
 
+/-- The final or other zero-carry pair block needs neither a
+higher minrank gate nor any outgoing labels. -/
+theorem terminal_of_schedule (a m k Gin S₀ : ℕ)
+    (ha : 8 ≤ a) (hm : a ≤ m) (hk : k ≤ m)
+    (t : Fin k → ℂ)
+    (hin : ∀ g : Option (Fin k),Nat.card (PairSupportCardinality.Group t g) ≤ Gin)
+    (hsame : Nat.card (Same t)=S₀)
+    (hcarrier : (m-k+Gin)^2-Gin ≤ SquareWidthAnchors.expected a m-k)
+    (hcarry : 2*(m*m-SquareWidthAnchors.expected a m)+S₀ ≤ k*(2*m-2)) :
+    ∃ v : Points (Fin k) (Fin (m-k))
+      (Fin (SquareWidthAnchors.expected a m-k)) → ℂ,
+      ∀ F : Tensor (Fin k) (Fin (m-k)),Conditions t F → Radial v F → F=0 := by
+  classical
+  let E := SquareWidthAnchors.expected a m-k
+  have hdim : Fintype.card (Axis (Fin k) (Fin (m-k)))=m := by
+    simp only [Axis,Fintype.card_sum,Fintype.card_fin]
+    omega
+  have htotal := (PartialNormalizedAmbient.total_pair_budget a m 0 k ha hm
+    (by omega) hk).2
+  have htotal' : 2*m-1 ≤ k+E := by
+    simpa only [Nat.sub_zero,E] using htotal
+  have hd₀ := deficit_bound a m 0 k S₀ 0 ha hm (by omega) hk
+    (by simpa only [add_zero] using hcarry)
+  have hd : 2*(m-k)*(m-k)+2*k*(m-k)+S₀ ≤ 2*E := by
+    simp only [Nat.sub_zero,mul_zero,add_zero] at hd₀
+    omega
+  apply PairKernelGroupAssembly.terminal_detector t Gin
+  · rw [hdim]
+    omega
+  · simpa only [hdim,Fintype.card_fin] using htotal'
+  · exact hin
+  · simpa only [Fintype.card_fin] using hcarrier
+  · simpa only [Fintype.card_fin,hsame] using hd
+
+#print axioms terminal_of_schedule
 #print axioms deficit_bound
 #print axioms minrank_of_gate
 #print axioms grouped_detector
