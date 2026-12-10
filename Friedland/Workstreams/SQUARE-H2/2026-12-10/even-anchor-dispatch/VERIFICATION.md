@@ -1,0 +1,3 @@
+# Verification
+
+Exact integer calculation of 40 additional anchors and 384 block schedules succeeded. All row group counts nonnegative; total r, carry, support, ambient dimensions, rank threshold and closed structured gate checked. Fixed axes anchor lists: 8:7, 10:12, 12:18, 14:25, 16:33, 18:42, 20:52; total 189 below the size-two thresholds. 270 near-square format dispatches. Existing 104+45 original small-anchor source cases retained. 40 additional arithmetic scripts and dispatch source are uncompiled. Full strict kernel/axiom check pending; no local Lean executable or full repo guard. Changed blob and expected-head API scope checked. No official submission.

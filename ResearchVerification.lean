@@ -591,3 +591,7 @@ import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded20_21
 import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded20_34
 import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded22_25
 import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded22_26
+import ResearchVerification.Friedland.SquareH2.EvenMiddleAnchors16
+import ResearchVerification.Friedland.SquareH2.EvenMiddleAnchors18
+import ResearchVerification.Friedland.SquareH2.EvenMiddleAnchors20
+import ResearchVerification.Friedland.SquareH2.EvenAnchorIntegration
