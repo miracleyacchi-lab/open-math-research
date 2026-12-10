@@ -1,0 +1,3 @@
+# Executed external verification
+
+NumPy 2.3.5: 35 formats, 202 blocks, 4,349,413 coefficients matched, maximum dimension 1652. Exact modular panel elimination: 35/35 formats, 202/202 blocks, 114 nonidentity row swaps. Input audit JSON SHA256 80edb56a16903a2dcddf5e3c956dbcc56cbb9b121dfcbce68c7a0303b9e121b3. No dense matrices or generated objects stored. The recorded plans were rechecked for total r, local dimensions, coefficient counts, row bounds, and swap counts during source creation. All new Lean source remains uncompiled; neither external replay nor source generation is a kernel certificate or official acceptance. No local Lean installation/full checkout. Current strict normal CI unchanged, no manual cancellation. No official write.
