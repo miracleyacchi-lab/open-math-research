@@ -53,7 +53,8 @@ theorem exists_selected (v : L → I → ℂ) (S : Finset L) :
         (Submodule.span_mono (Set.image_mono hsub))
           (hTspan ⟨i,hiS,rfl⟩)
       exact (hU.notMem_span hi) hmem
-    · exact hTS
+    · intro ht
+      exact hTS ht
   refine ⟨⟨small,large,?_,?_,?_,?_,?_,?_⟩⟩
   · intro i hi
     apply hTS
@@ -76,6 +77,7 @@ theorem exists_selected (v : L → I → ℂ) (S : Finset L) :
     rw [hs]
     exact hex i hi
 
+omit [Fintype L] in
 theorem small_indep (v : L → I → ℂ) (S : Finset L)
     (b : Selected v S) : LinearIndepOn ℂ v (b.small : Set L) :=
   b.large_indep.mono b.nested
@@ -97,6 +99,7 @@ theorem omitted_failed_card (v : L → I → ℂ) (S : Finset L)
     Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ] at hc
   exact hc
 
+omit [Fintype L] in
 /-- Coefficients of every original label in the selected large basis. -/
 theorem large_coefficients (v : L → I → ℂ) (S : Finset L)
     (b : Selected v S) (i : L) :
@@ -120,6 +123,7 @@ theorem large_coefficients (v : L → I → ℂ) (S : Finset L)
   have H := congrFun ha k
   simpa [w] using H.symm
 
+omit [Fintype L] in
 /-- Failed labels use only the smaller selected basis. -/
 theorem small_coefficients (v : L → I → ℂ) (S : Finset L)
     (b : Selected v S) (i : L) (hi : i ∈ S) :
@@ -158,19 +162,23 @@ theorem labels_range (T : Finset L) :
   · rintro ⟨i,rfl⟩
     exact (labelEquiv T i).property
   · intro hl
-    exact ⟨(labelEquiv T).symm ⟨l,hl⟩,by simp [labels]⟩
+    refine ⟨(labelEquiv T).symm ⟨l,hl⟩,?_⟩
+    change ((labelEquiv T) ((labelEquiv T).symm ⟨l,hl⟩)).val=l
+    rw [Equiv.apply_symm_apply]
 
 noncomputable def smallToLarge (v : L → I → ℂ) (S : Finset L)
     (b : Selected v S) : Fin b.small.card ↪ Fin b.large.card :=
   ⟨fun i => (labelEquiv b.large).symm
       ⟨(labels b.small) i,b.nested (labelEquiv b.small i).property⟩,
     fun i j H => (labels b.small).injective
-      (congrArg Subtype.val ((labelEquiv b.large).symm.injective H))⟩
+      (congrArg (fun a : b.large => a.val) ((labelEquiv b.large).symm.injective H))⟩
 
 theorem smallToLarge_apply (v : L → I → ℂ) (S : Finset L)
     (b : Selected v S) (i : Fin b.small.card) :
     labels b.large (smallToLarge v S b i)=labels b.small i := by
-  simp [smallToLarge,labels]
+  change ((labelEquiv b.large) ((labelEquiv b.large).symm
+    ⟨labels b.small i,b.nested (labelEquiv b.small i).property⟩)).val=labels b.small i
+  rw [Equiv.apply_symm_apply]
 
 #print axioms exists_selected
 #print axioms omitted_failed_card
