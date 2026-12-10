@@ -1,0 +1,134 @@
+import ResearchVerification.Friedland.SatelliteJetTemplates
+import ResearchVerification.Friedland.TriangularProductCertificate
+
+namespace ResearchVerification.Friedland.SatelliteJetTemplates
+
+/-! Exact archived Tile0, no new factors or selected columns.
+The unit certificate is the verified Tile3 PLU method; no jets occur
+because j=0. The original swap trace is retained as provenance. -/
+namespace Tile0
+private def d : Data 3 3 0 0 0 2 := {
+  x := #[65,21,86,4,68,86,46,40,15]
+  y := #[1,0,0,0,1,0,0,0,1]
+  z := #[1,0,0,0,1,0,0,0,1]
+  dy := #[0,0,0,0,0,0,0,0,0]
+  dz := #[0,0,0,0,0,0,0,0,0]
+  py := #[78,57,29,76,82,83]
+  pz := #[76,66,67,79,33,73]
+  dep := #[] }
+private def cols : Array (Fin 33) := #[0,1,2,4,5,7,8,9,10,11,12,14,15,17,18,19,20,21,22,24,25,27,28,29,30,31,32]
+private def sel (i : Fin 27) : Aug 3 3 0 0 0 2 :=
+  (augCode 3 3 0 0 0 2).symm (cols[i.val]?.getD 0)
+private def swaps : Array (Fin 27) := #[0,9,18,3,6,9,11,11,13,22,10,11,12,14,14,17,26,18,22,22,25,21,23,24,24,25,26]
+private def trace : List (Fin 27 × Fin 27) :=
+  (List.finRange 27).map (fun i => (i,swaps[i.val]?.getD i))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem supports : Respects d := by
+  unfold Respects markAllowed
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stages : StagesOK (h:=3) (t:=3) (j:=0) (e:=0) (f:=0) (p:=2) sel 21 0 := by
+  unfold StagesOK
+  decide +kernel
+
+private theorem depZero : ∀ q u,shortProd (A d) d q u=0 := by
+  intro _ u
+  exact Fin.elim0 u
+
+private def permData : Array (Fin 27) := #[0,9,18,3,6,1,11,4,13,22,10,7,12,14,8,17,26,2,5,15,25,21,23,24,19,20,16]
+private def perm (i : Fin 27) : Fin 27 := permData[i.val]?.getD i
+private def lowerData : Array ℕ := #[
+  1,
+  101,
+  10201,
+  1030301,
+  104060401,
+  10510100501,
+  1061520150601,
+  107213535210701,
+  10828567056280801,
+  1093685272684360901,
+  110462213508049697093,
+  11156683466653165551101,
+  1126825030131969815448893,
+  113809328043328941786781301,
+  11494742132376223120464911401,
+  1160968955369998535166956051501,
+  117257864492369852051862561201601,
+  11843044313729355057297563809795357,
+  1196147476369520829041023637538219607,
+  120810895044353150938886048678144268793,
+  12201900399479669048108700514553561581273,
+  1232391940347446574985803782101879536187767,
+  191020781853688577412721935803063951261528909,
+  22973023234074341933767094507001706649862781876,
+  1269780247033707324423945808890748257907646809804,
+  134337222365357793971524005322283145887451647400999,
+  17868986860521272018933097181542144164223522305019924]
+private def upperData : Array ℕ := #[
+  57138145451371975421921660552566266760996451455116,
+  5770952690588569517614087715809192942860641596966716,
+  582866221749445521279022859296728487228924801293638316,
+  17776395994721433834836358316100918565428613477073,
+  118085424607556395618144625217936457345947370051187,
+  106657831251090969437668337264397186180439832384151,
+  12054870088530944573400824035971680262788843833280830,
+  101578802692351666198459508628890995577829478755306,
+  10259459071927518286044410371517990553360777354285906,
+  1036205366264679346890485447523317045889438512782876506,
+  10834658045335255307891824554644666875248209247071908,
+  15236934653296665357772619719964697982671592646958,
+  1827159364144946559735957595536845242677220545380934,
+  3462576593216628560151318454523647125166820853068517,
+  126973494430598015229098808253315897667739111601925,
+  12824322937490399538138979633584905664441650271794425,
+  1295256616686530353352036942992075472108606677451236925,
+  11533005132851385932584192148892103716387453145785928,
+  5164012534766062498899071267255101993084727365370170,
+  11963450238911052217304827505933835418223877686933995,
+  155489102802455873625688473407709630168806541240731946,
+  192755751270708150860831754608639913192928240014731962,
+  1031577756662433933950432406843424788603103235397249565,
+  136123813883651780252676945492625987588351857640108957,
+  928579803695062625569726958972712832382711434625574518,
+  596330877683013630320629693623751338991437958961629650,
+  1023252488824250700285656844177185362110254510656955479]
+private def lowerM : Matrix (Fin 27) (Fin 27) (ZMod 101) :=
+  TriangularProductCertificate.lower lowerData
+private def upperM : Matrix (Fin 27) (Fin 27) (ZMod 101) :=
+  TriangularProductCertificate.upper upperData
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem factor_row (i : Fin 27) :
+    ∀ j : Fin 27,
+      ((minor d sel).map (Int.castRingHom (ZMod 101))).submatrix perm id i j =
+        (lowerM*upperM) i j := by
+  fin_cases i <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem upperDiag : ∀ i,upperM i i ≠ 0 := by
+  decide +kernel
+
+private theorem unitCheck : IsUnit ((minor d sel).map (Int.castRingHom ℂ)) := by
+  apply TriangularProductCertificate.complex_unit (minor d sel) perm lowerM upperM
+  · ext i j
+    exact factor_row i j
+  · exact TriangularProductCertificate.lower_tri lowerData
+  · exact TriangularProductCertificate.upper_tri upperData
+  · exact TriangularProductCertificate.lower_diag lowerData
+  · exact upperDiag
+
+theorem verified : ∃ d : Data 3 3 0 0 0 2, ∃ sel : Fin 27 → Aug 3 3 0 0 0 2,
+    Verified d sel 21 0 :=
+  ⟨d,sel,checked_of_unit d sel 21 0 supports stages depZero unitCheck⟩
+
+#print axioms verified
+end Tile0
+
+end ResearchVerification.Friedland.SatelliteJetTemplates
