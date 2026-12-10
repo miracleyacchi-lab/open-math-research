@@ -506,6 +506,7 @@ private theorem cross_checked (i : Fin 20) :
   fin_cases i <;> decide +kernel
 
 private theorem kernel_zero (v : Q → F) (hv : (modM A).mulVec v=0) : v=0 := by
+  let : Fact (Nat.Prime 1009) := ⟨by decide⟩
   apply global_zero A cr lr xr core_support head_border_support head_cross_support cross_support _ _ v hv
   · exact local_zero (coreMatrix A cr) (localMatrix A lr) (fun _ => tr) rb rr stackAt
       residual_zero (fun i => check_unit _ [] (border_checked i))

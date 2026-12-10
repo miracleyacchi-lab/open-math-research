@@ -33,8 +33,7 @@ theorem surjective {Q D : Type} [Fintype Q] [DecidableEq Q] [Fintype D]
   choose v hv using fun q : Q => hs (fun i => if i=q then 1 else 0)
   let B : Matrix D Q ℤ := fun d q => (v q d).val
   have hB (d : D) (q : Q) : (B.map (Int.castRingHom (ZMod 1009))) d q=v q d := by
-    change (((v q d).val : ℕ) : ZMod 1009)=v q d
-    exact ZMod.natCast_zmod_val _
+    simp [B,Matrix.map_apply,Int.cast_natCast,ZMod.natCast_zmod_val]
   apply modular_right_inverse_lift 1009 A.transpose B
   ext i j
   simp only [Matrix.mul_apply,hB]
