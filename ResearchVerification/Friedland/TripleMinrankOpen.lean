@@ -97,7 +97,7 @@ theorem two_minrank_open (s t : Fin m → ℂ) (hg : Good s t)
       ∀ v : Points m E → ℂ,eval v Q ≠ 0 →
         ∀ F : Tensor (Fin m),Conditions s t F → Radial v F → F ≠ 0 →
           ∀ x : Vec,x ≠ 0 → 2 ≤ (contraction F x).rank := by
-  obtain ⟨Q,hQ,hgood⟩ := minrank_open s t hg hm 1 (by omega) (by omega)
+  obtain ⟨Q,hQ,hgood⟩ := minrank_open (E:=E) s t hg hm 1 (by omega) (by omega)
     (by omega) (by simpa using hE)
   refine ⟨Q,hQ,?_⟩
   intro v hv F hF hr hn x hx
