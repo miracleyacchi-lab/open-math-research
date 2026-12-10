@@ -1,0 +1,32 @@
+{
+  "workstream": "SQUARE-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2"
+  ],
+  "result_type": "Faithful analytic far/near proof scripts and exact endpoint integration",
+  "mathematical_status": "Port of existing paper section 7, no new claim of independent proof or novel rank construction",
+  "lean_status": "Active uncompiled proof scripts; both infinite odd hypotheses discharged at source level only",
+  "official_status": "No official write; finite inputs and full strict verification remain",
+  "dependencies": [
+    {
+      "path": "Friedland/Research/2026-12-09/odd-axis-complete-rank-strata/PROOF.md",
+      "blob": "b4599651be74c44b1c81be732c967e5feb382652"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SquareH2/OddFixedAllocation.lean",
+      "commit": "6e3f0e5055e27da1404c8af6caaf3f113582d3ec"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SquareH2/EvenAnalyticClosure.lean",
+      "blob": "2f58717da1f026db1be0ff199e3a97a0b7a36f25"
+    },
+    {
+      "path": "ResearchVerification/Friedland/TripleLowRankCover.lean",
+      "blob": "0c3d4fb541ed089451ced929ecc1084ca99903c2"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SquareH2/SmallOddGridAnchors.lean",
+      "blob": "c9fa7e24bd889de2d8db5985d347a758b16a2849"
+    }
+  ]
+}
