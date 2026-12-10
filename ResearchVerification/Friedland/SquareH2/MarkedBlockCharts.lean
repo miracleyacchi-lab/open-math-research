@@ -58,14 +58,30 @@ theorem rank_eq (M : ∀ s,Matrix (T s) (T s) ℂ) :
     exact hCD s
   have hL : L₀*C₀=1 := by
     rw [← Matrix.blockDiagonal'_mul]
-    have h : (fun s => L s*C s)=fun s => (1 : Matrix (Fin (M s).rank) (Fin (M s).rank) ℂ) :=
-      _root_.funext hLC
-    rw [h,Matrix.blockDiagonal'_one]
+    apply Matrix.ext
+    rintro ⟨s,i⟩ ⟨t,j⟩
+    by_cases hst : s=t
+    · subst t
+      rw [Matrix.blockDiagonal'_apply_eq]
+      have hentry := congrFun (congrFun (hLC s) i) j
+      simpa [Matrix.one_apply] using hentry
+    · rw [Matrix.blockDiagonal'_apply_ne (fun b => L b*C b) i j hst]
+      have hne : (⟨s,i⟩ : Σ b,Fin (M b).rank) ≠ ⟨t,j⟩ :=
+        fun h => hst (congrArg Sigma.fst h)
+      rw [Matrix.one_apply,if_neg hne]
   have hR : D₀*R₀=1 := by
     rw [← Matrix.blockDiagonal'_mul]
-    have h : (fun s => D s*R s)=fun s => (1 : Matrix (Fin (M s).rank) (Fin (M s).rank) ℂ) :=
-      _root_.funext hDR
-    rw [h,Matrix.blockDiagonal'_one]
+    apply Matrix.ext
+    rintro ⟨s,i⟩ ⟨t,j⟩
+    by_cases hst : s=t
+    · subst t
+      rw [Matrix.blockDiagonal'_apply_eq]
+      have hentry := congrFun (congrFun (hDR s) i) j
+      simpa [Matrix.one_apply] using hentry
+    · rw [Matrix.blockDiagonal'_apply_ne (fun b => D b*R b) i j hst]
+      have hne : (⟨s,i⟩ : Σ b,Fin (M b).rank) ≠ ⟨t,j⟩ :=
+        fun h => hst (congrArg Sigma.fst h)
+      rw [Matrix.one_apply,if_neg hne]
   have hI : L₀*(Matrix.blockDiagonal' M)*R₀=1 := by
     rw [hM,← Matrix.mul_assoc L₀ C₀ D₀,hL,Matrix.one_mul,hR]
   apply le_antisymm
