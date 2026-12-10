@@ -672,3 +672,9 @@ import ResearchVerification.Friedland.SquareH2.CompactElimination1013
 import ResearchVerification.Friedland.SquareH2.HeadCoreJointLift
 import ResearchVerification.Friedland.SquareH2.HeadCorePackedCheck
 import ResearchVerification.Friedland.SquareH2.HeadCoreFactorPort
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor9_10
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor9_12
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor9_15
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor9_18
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor9_28
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor9_41
