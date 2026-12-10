@@ -73,7 +73,8 @@ theorem no_carry {n : ℕ} (L U : Matrix (Fin n) (Fin n) (ZMod 101))
       have h := ZMod.val_lt (U k j)
       omega
     exact Nat.mul_le_mul hl hu
-  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at H
+  have hsum : (∑ _ : Fin n,(10000 : ℕ)) = n*10000 := by simp
+  rw [hsum] at H
   unfold base
   omega
 
