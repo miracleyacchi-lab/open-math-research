@@ -39,3 +39,4 @@
 - [Three additional one-satellite templates](2026-12-10/one-satellite-plu/PROOF.md)
 - [Split Tile29](2026-12-10/tile29-block-replay/PROOF.md)
 - [Ordinary cross replay](2026-12-10/cross-rowwise-replay/PROOF.md)
+- [All 62 finite source scripts and exact profile coverage](2026-12-10/all-jet-source-coverage/STATUS.md)

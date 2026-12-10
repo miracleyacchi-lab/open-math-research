@@ -20,7 +20,9 @@ jobs:
           - group: group-pivots
             modules: SquareH2.GroupBasisPivot
           - group: pair-local-corank
-            modules: SquareH2.PairLocalCorank SquareH2.PairExactCorank
+            modules: SquareH2.PairExactCorank
+          - group: finite-profile-arithmetic
+            modules: SquareH2.SatelliteJetProfiles SquareH2.SatelliteCrossProfiles
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -50,7 +52,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (symbolic round 5, remaining observed repairs)
+      - name: Isolate strict module builds in this group (symbolic round 6, observed repairs and all finite profiles)
         shell: bash
         run: |
           set -euo pipefail
