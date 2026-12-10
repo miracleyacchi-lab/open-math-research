@@ -29,7 +29,7 @@ def owner (L : Layout) (t : Fin r) : ℕ := L.owners[t.val]?.getD 0
 def group (L : Layout) (t : Fin r) : ℕ := L.groups[t.val]?.getD 0
 def scale (L : Layout) (t : Fin r) : ℤ := L.scales[t.val]?.getD 0
 
-def at (A : Array ℤ) (n i j : ℕ) : ℤ := A[i*n+j]?.getD 0
+def valueAt (A : Array ℤ) (n i j : ℕ) : ℤ := A[i*n+j]?.getD 0
 
 def block (i : Fin (2*s)) : ℕ := i.val/2
 
@@ -53,12 +53,12 @@ def first (b : Fin s) : Fin 2 ≃ {i : Fin (2*s) // block i=b.val} where
     omega
 
 def xInt (L : Layout) (D : Data) (b : ℕ) (t : Fin r) (i : Fin 2) : ℤ :=
-  if owner L t=b then at D.rx 2 (group L t) i.val
-  else if owner L t=b+1 then scale L t*at D.sx 2 (group L t) i.val
+  if owner L t=b then valueAt D.rx 2 (group L t) i.val
+  else if owner L t=b+1 then scale L t*valueAt D.sx 2 (group L t) i.val
   else 0
 
-def yInt (D : Data) (t : Fin r) (j : Fin m) : ℤ := at D.yy m t.val j.val
-def zInt (D : Data) (t : Fin r) (j : Fin m) : ℤ := at D.zz m t.val j.val
+def yInt (D : Data) (t : Fin r) (j : Fin m) : ℤ := valueAt D.yy m t.val j.val
+def zInt (D : Data) (t : Fin r) (j : Fin m) : ℤ := valueAt D.zz m t.val j.val
 
 abbrev Row (m : ℕ) := Fin 2 × Fin m × Fin m
 abbrev Col (r m : ℕ) := EqCol (Fin 2) (Fin m) (Fin m) (Fin r)
@@ -102,8 +102,8 @@ def verified (L : Layout) (D : Data) (b r m : ℕ) (hr : 0<r) : Bool :=
     (minor (m:=m) L D b hr)) (trace D (2*(m*m)))
 
 def valuation (D : Data) : P (Fin (2*s)) (Fin m) (Fin m) (Fin r) ℕ → ℂ
-  | .inl (.inl (g,i)) => (at D.rx 2 g (i.val%2) : ℂ)
-  | .inl (.inr (g,i)) => (at D.sx 2 g (i.val%2) : ℂ)
+  | .inl (.inl (g,i)) => (valueAt D.rx 2 g (i.val%2) : ℂ)
+  | .inl (.inr (g,i)) => (valueAt D.sx 2 g (i.val%2) : ℂ)
   | .inr (t,.inl j) => yInt D t j
   | .inr (t,.inr j) => zInt D t j
 
