@@ -32,21 +32,17 @@ def oldRef (t i : Fin g) (a : Old t i) : Ref g := by
   · refine (i,⟨a.val+1,?_⟩)
     have h := a.isLt
     change a.val < (if i < t then 2 else 0) at h
-    by_cases hi : i < t
-    · rw [if_pos hi] at h
-      omega
-    · rw [if_neg hi] at h
-      omega
+    have hn : (if i < t then 2 else 0 : ℕ) ≤ 2 := by
+      split_ifs <;> decide
+    omega
 
 def newRef (t i : Fin g) (a : New t i) : Ref g :=
   (t,⟨a.val,by
     have h := a.isLt
     change a.val < (if i=t then 3 else 1) at h
-    by_cases hi : i=t
-    · rw [if_pos hi] at h
-      exact h
-    · rw [if_neg hi] at h
-      omega⟩)
+    have hn : (if i=t then 3 else 1 : ℕ) ≤ 3 := by
+      split_ifs <;> decide
+    omega⟩)
 
 theorem oldRef_lt (t i : Fin g) (a : Old t i) : (oldRef t i a).1 < t := by
   rcases a with a|a
@@ -55,7 +51,7 @@ theorem oldRef_lt (t i : Fin g) (a : Old t i) : (oldRef t i a).1 < t := by
     by_contra h
     have H := a.isLt
     change a.val < (if i < t then 2 else 0) at H
-    rw [if_neg h] at H
+    have hz : (if i < t then 2 else 0 : ℕ)=0 := if_neg h
     omega
 
 theorem newRef_time (t i : Fin g) (a : New t i) : (newRef t i a).1=t := rfl
