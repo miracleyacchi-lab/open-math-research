@@ -31,6 +31,8 @@ jobs:
             modules: SquareH2.TripleGroupYPivot SquareH2.TripleGroupZRank SquareH2.TripleGroupZPivot SquareH2.TripleGroupChartCover
           - group: triple-detector
             modules: SquareH2.TripleGroupedDetector
+          - group: structured-rank
+            modules: SquareH2.SelectedSchurPivot SquareH2.ZeroCornerStripRank SquareH2.AffineRowRankChart SquareH2.ZeroCornerCharts
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -60,7 +62,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (symbolic round 9, pair repairs and triple source integration)
+      - name: Isolate strict module builds in this group (symbolic round 10, repaired groups and structured rank charts)
         shell: bash
         run: |
           set -euo pipefail

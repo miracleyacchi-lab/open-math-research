@@ -58,3 +58,7 @@ Remaining general proof source obligations: sharp group-basis selection and nonb
 ## Triple grouped detector source integration
 
 [Eight new proof scripts](../triple-group-source-integration/PROOF.md) cover actual sequential rank loss, simultaneous y pivot, final z pivot, shared charts and projective 3B+S detector. All await compilation. Actual round8 pair and shared exclusions repaired. Newly verified CrossTile015: 29/62 strict literal checks; 62/62 source coverage. [Verification](../triple-group-source-integration/VERIFICATION.md). H2 remains incomplete and unsubmitted.
+
+## Structured zero-corner chart source integration
+
+[Selected Schur and zero-corner rank charts](../structured-zero-corner-charts/PROOF.md): four active uncompiled candidates covering actual selected Schur residual, strip rank decomposition, affine rank charts and zero-corner recovery/count. Remaining marked block/projectivization and full structured gate. SharedChartExclusion strict individual success; Tile5,12,13,29 newly verified; 33/62 individual strict checked and 62/62 active candidate source coverage. [Verification](../structured-zero-corner-charts/VERIFICATION.md). H1 open/unmerged, H2 incomplete/unsubmitted.

@@ -1,0 +1,7 @@
+# Verification and current completion state
+
+Observed strict CI 48461643634 job 148863200947: SharedChartExclusion built successfully in 3.8s under --wfail. Its recovery, count and exclusion theorems use only the permitted three axioms. Other group jobs failed at earlier sources. Concurrent commit 32fd645585d5623341f8d17c9292741f52d6e562 repaired the actual round9 GroupNonbasisPivot, OrderedBlockPivot and RowSpanIncrement elaboration issues; these repairs are not yet confirmed. This turn preserves them.
+
+Finite CI 48449019910: jobs 148825076654 (Tile5), 148825076269 (Tile12), 148825079126 (Tile13), 148825076498 (Tile29) all completed SUCCESS; literal final modules built and final verified statements printed the allowed axiom dependencies. Thus jet 22/40, ordinary cross 11/22, combined 33/62 (53.2%) strict individual checked. All 62 active proof scripts retained, including 18 compact unverified ones. The aggregate library still not fully checked. H1 PR227367 open/unmerged, mergeability false at latest read, no official mutation.
+
+The new structured modules await individual strict verification. New symbolic round10 includes all repaired group modules and structured rank group. Existing full strict workflow/pins/axiom policy unchanged. No local Lean/lake and no full authenticated checkout, so full local guard unavailable; changed-blob size checks via API. Small source only, no duplicate matrix data. Parent 2ea82b65f82c3e07be544586e3b8b9641ae40d7d.
