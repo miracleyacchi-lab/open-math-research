@@ -379,3 +379,4 @@ import ResearchVerification.Friedland.SatelliteJetDataTile029
 import ResearchVerification.Friedland.SquareH2.PackedProduct
 import ResearchVerification.Friedland.SquareH2.SatelliteJetDataTile004Packed
 import ResearchVerification.Friedland.SquareH2.NormalizedAmbientMinrank
+import ResearchVerification.Friedland.SquareH2.TripleThreeRadialGate
