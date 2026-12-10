@@ -137,11 +137,12 @@ set_option maxHeartbeats 1500000 in
 /-- Actual chart coverage for the zero-corner stratum. The chosen
 strip ranks are B.rank and C.rank, and the residual core has the
 actual remaining rank. -/
-theorem covers [Fintype I] [Fintype J] [Fintype U] [Fintype V]
+theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
     (B : Matrix I V ℂ) (C : Matrix U J ℂ) (D : Matrix U V ℂ) :
     ∃ (z : ℕ) (w : Pattern U V B.transpose.rank C.rank z)
       (u : Param I J w → ℂ),
       (fromBlocks (0 : Matrix I J ℂ) B C D).rank=B.rank+C.rank+z ∧
+      z ≤ Fintype.card U-C.rank ∧ z ≤ Fintype.card V-B.transpose.rank ∧
       ∀ i j,eval u (chart w i j)=(fromBlocks (0 : Matrix I J ℂ) B C D) i j := by
   classical
   obtain ⟨e,BR,Bbasis,hB,hBe,_⟩ := RowRankCharts.row_factor B.transpose
@@ -256,7 +257,15 @@ theorem covers [Fintype I] [Fintype J] [Fintype U] [Fintype V]
           (eval u).mapMatrix (Bp w*R w)=B₀*R₀ by rw [map_mul,hmapB,hmapR])
         have hLC := show (eval u).mapMatrix (L w*Cp w)=L₀*C₀ by rw [map_mul,hmapL,hmapC]
         first | exact congrFun (congrFun hBR _) _ | exact congrFun (congrFun hLC _) _
-  refine ⟨z,w,u,hr,?_⟩
+  have hzU : z ≤ Fintype.card U-C.rank := by
+    have H := H₀.rank_le_card_height
+    rw [MultiRadialFiniteCover.outside_card] at H
+    exact H
+  have hzV : z ≤ Fintype.card V-B.transpose.rank := by
+    have H := H₀.rank_le_card_width
+    rw [MultiRadialFiniteCover.outside_card] at H
+    exact H
+  refine ⟨z,w,u,hr,hzU,hzV,?_⟩
   intro i j
   change eval u (reordered w (E.symm i) (F.symm j))=M i j
   have H := congrFun (congrFun hEval (E.symm i)) (F.symm j)
@@ -266,6 +275,16 @@ theorem covers [Fintype I] [Fintype J] [Fintype U] [Fintype V]
 
 #print axioms card_param
 #print axioms reconstruct_core
+theorem covers [Fintype I] [Fintype J] [Fintype U] [Fintype V]
+    (B : Matrix I V ℂ) (C : Matrix U J ℂ) (D : Matrix U V ℂ) :
+    ∃ (z : ℕ) (w : Pattern U V B.transpose.rank C.rank z)
+      (u : Param I J w → ℂ),
+      (fromBlocks (0 : Matrix I J ℂ) B C D).rank=B.rank+C.rank+z ∧
+      ∀ i j,eval u (chart w i j)=(fromBlocks (0 : Matrix I J ℂ) B C D) i j := by
+  obtain ⟨z,w,u,hr,_,_,hu⟩ := covers_bounded B C D
+  exact ⟨z,w,u,hr,hu⟩
+
+#print axioms covers_bounded
 #print axioms covers
 
 end ResearchVerification.Friedland.SquareH2.ZeroCornerCharts
