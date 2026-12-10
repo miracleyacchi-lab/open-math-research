@@ -144,7 +144,7 @@ theorem exclusion [Fintype P] [Fintype R] [∀ r,Fintype (Q r)]
     rw [hz,map_zero]
   have hc : Fintype.card (Params P Free w) < Fintype.card (Σ r,Q r) := by
     rw [card_params,Fintype.card_sigma]
-    have H : (∑ r,Fintype.card (Free r (w r))+cost r) ≤
+    have H : (∑ r,(Fintype.card (Free r (w r))+cost r)) ≤
         ∑ r,Fintype.card (Q r) := Finset.sum_le_sum (fun r _ => hcard r)
     rw [Finset.sum_add_distrib] at H
     omega
