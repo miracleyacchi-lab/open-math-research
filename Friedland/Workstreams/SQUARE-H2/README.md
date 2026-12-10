@@ -32,3 +32,10 @@
 - [two-cluster-transfer](../../Research/2026-12-09/two-cluster-transfer/)
 - [two-column-gale](../../Research/2026-12-09/two-column-gale/)
 - [two-row-pole-growth](../../Research/2026-12-09/two-row-pole-growth/)
+
+## Current manual Lean completion
+
+- [Latest status and remaining exact obligations](2026-12-10/manual-lean-completion/STATUS.md)
+- [Three additional one-satellite templates](2026-12-10/one-satellite-plu/PROOF.md)
+- [Split Tile29](2026-12-10/tile29-block-replay/PROOF.md)
+- [Ordinary cross replay](2026-12-10/cross-rowwise-replay/PROOF.md)
