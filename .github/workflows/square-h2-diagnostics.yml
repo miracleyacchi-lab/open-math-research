@@ -29,6 +29,12 @@ jobs:
             modules: SatelliteCrossData3
           - group: tile-029
             modules: SquareH2.Tile029Data SquareH2.Tile029Block0 SquareH2.Tile029Block1 SquareH2.Tile029Block2 SquareH2.Tile029Block3 SatelliteJetDataTile029
+          - group: tile-005
+            modules: SquareH2.Tile005Data SquareH2.Tile005Block0 SquareH2.Tile005Block1 SquareH2.Tile005Block2 SatelliteJetDataTile005
+          - group: tile-012
+            modules: SquareH2.Tile012Data SquareH2.Tile012Block0 SquareH2.Tile012Block1 SquareH2.Tile012Block2 SatelliteJetDataTile012
+          - group: tile-013
+            modules: SquareH2.Tile013Data SquareH2.Tile013Block0 SquareH2.Tile013Block1 SquareH2.Tile013Block2 SatelliteJetDataTile013
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -58,7 +64,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (packed, cross, split Tile29)
+      - name: Isolate strict module builds in this group (packed, cross, split Tile29 and three one-satellite tiles)
         shell: bash
         run: |
           set -euo pipefail
