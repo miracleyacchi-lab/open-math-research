@@ -495,3 +495,4 @@ import ResearchVerification.Friedland.SquareH2.TripleGroupYPivot
 import ResearchVerification.Friedland.SquareH2.TripleGroupZRank
 import ResearchVerification.Friedland.SquareH2.TripleGroupZPivot
 import ResearchVerification.Friedland.SquareH2.TripleGroupChartCover
+import ResearchVerification.Friedland.SquareH2.TripleGroupedDetector
