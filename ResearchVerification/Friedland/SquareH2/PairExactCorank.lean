@@ -38,6 +38,7 @@ noncomputable def radialMap (t : I → ℂ) (v : Points I U R → ℂ) :
   (evaluation (coeffs (U:=U) t) v).mulVecLin.comp
     (chosenBasis (U:=U) t).equivFun.toLinearMap
 
+omit [Fintype R] in
 /-- The chosen coordinates do not change the original radial map. -/
 theorem radialMap_apply (t : I → ℂ) (v : Points I U R → ℂ)
     (F : space (U:=U) t) (r : R) (l : Fin 2) :
@@ -57,6 +58,7 @@ theorem radialMap_apply (t : I → ℂ) (v : Points I U R → ℂ)
   change (evaluation (coeffs (U:=U) t) v).mulVec f (r,l)=_
   rw [evaluation_apply,h]
 
+omit [Fintype R] in
 theorem ker_iff (t : I → ℂ) (v : Points I U R → ℂ) (F : space (U:=U) t) :
     F∈LinearMap.ker (radialMap t v) ↔ Radial v F.val := by
   rw [LinearMap.mem_ker]

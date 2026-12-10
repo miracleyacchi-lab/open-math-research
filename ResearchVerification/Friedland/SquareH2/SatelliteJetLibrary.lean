@@ -165,6 +165,79 @@ theorem all_prefixes (i : Fin 40) :
     (profile i).baseRank (profile i).fillRank hc
   exact ⟨d,hc.support,eps,he,hp⟩
 
+/-- The original 36 joint profiles, indexed by the anchor family,
+residual satellite count and residual unmarked column count. -/
+def jointIndex (a : Fin 4) (j e : Fin 3) : Fin 40 :=
+  ⟨9*a.val+3*j.val+e.val,by omega⟩
+
+def crossIndex (a : Fin 4) : Fin 40 := ⟨36+a.val,by omega⟩
+
+def anchorWidth (a : Fin 4) : ℕ := 3+a.val
+
+def anchorMarks (a : Fin 4) : ℕ :=
+  if a.val=3 then 8 else anchorWidth a
+
+def anchorExcess (a : Fin 4) : ℕ := 3*anchorWidth a-2*anchorMarks a
+
+def anchorCorank (a : Fin 4) : ℕ :=
+  3*(anchorWidth a)^2-anchorMarks a*(2*anchorWidth a+1)
+
+def jointDeficit (a : Fin 4) (j e : Fin 3) : ℕ :=
+  anchorCorank a+j.val*(2*anchorExcess a-3)+
+    e.val*(3*anchorWidth a-anchorMarks a+3*j.val)
+
+def crossDeficit (a : Fin 4) : ℕ := 3*(2*anchorExcess a-3)
+
+def jointProfile (a : Fin 4) (j e : Fin 3) : Profile :=
+  let h := anchorWidth a
+  let t := anchorMarks a
+  let D := jointDeficit a j e
+  ⟨h,t,j.val,e.val,0,(D+2)/3,n h j.val e.val-D-3*j.val,0⟩
+
+def crossProfile (a : Fin 4) : Profile :=
+  let h := anchorWidth a
+  let t := anchorMarks a
+  let D := crossDeficit a
+  ⟨h,t,3,0,3*h*h,(D+2)/3,n h 3 0-D-9-anchorCorank a,anchorCorank a⟩
+
+/-- The concrete table and the symbolic profile formulas in the
+existing overmark proof match exactly. -/
+theorem joint_profile_eq (a : Fin 4) (j e : Fin 3) :
+    profile (jointIndex a j e)=jointProfile a j e := by
+  fin_cases a <;> fin_cases j <;> fin_cases e <;> rfl
+
+theorem cross_profile_eq (a : Fin 4) :
+    profile (crossIndex a)=crossProfile a := by
+  fin_cases a <;> rfl
+
+/-- The complete table interface for the 36 residual joint cases. -/
+theorem joint_verified (a : Fin 4) (j e : Fin 3) :
+    ∃ d : Data (jointProfile a j e).h (jointProfile a j e).t
+      (jointProfile a j e).j (jointProfile a j e).e
+      (jointProfile a j e).f (jointProfile a j e).p,
+    ∃ sel : Fin (n (jointProfile a j e).h (jointProfile a j e).j
+      (jointProfile a j e).e) →
+      Aug (jointProfile a j e).h (jointProfile a j e).t
+        (jointProfile a j e).j (jointProfile a j e).e
+        (jointProfile a j e).f (jointProfile a j e).p,
+      Verified d sel (jointProfile a j e).baseRank (jointProfile a j e).fillRank := by
+  have H := verified (jointIndex a j e)
+  rwa [joint_profile_eq] at H
+
+/-- The remaining four whole three-satellite cross profiles. -/
+theorem cross_verified (a : Fin 4) :
+    ∃ d : Data (crossProfile a).h (crossProfile a).t
+      (crossProfile a).j (crossProfile a).e (crossProfile a).f (crossProfile a).p,
+    ∃ sel : Fin (n (crossProfile a).h (crossProfile a).j (crossProfile a).e) →
+      Aug (crossProfile a).h (crossProfile a).t (crossProfile a).j
+        (crossProfile a).e (crossProfile a).f (crossProfile a).p,
+      Verified d sel (crossProfile a).baseRank (crossProfile a).fillRank := by
+  have H := verified (crossIndex a)
+  rwa [cross_profile_eq] at H
+
+#print axioms joint_verified
+#print axioms cross_verified
+
 #print axioms verified
 #print axioms all_prefixes
 

@@ -36,9 +36,10 @@ theorem leading_eq (A B : Matrix I J ℂ) (e : Fin q ↪ Fin h)
   obtain ⟨j,l⟩ := c
   by_cases he : i=j
   · subst j
-    simp [block,basisColumns,PencilBlockRank.pencil,Matrix.kroneckerMap_apply]
-  · simp [block,basisColumns,PencilBlockRank.pencil,Matrix.kroneckerMap_apply,
-      e.injective.eq_iff,he]
+    simp [block,basisColumns,PencilBlockRank.pencil]
+    rfl
+  · simp [block,basisColumns,PencilBlockRank.pencil,e.injective.eq_iff,he]
+    rfl
 
 theorem block_rank [Fintype I] [Fintype J] (A B : Matrix I J ℂ)
     (e : Fin q ↪ Fin h) (a : Fin q × Fin h → ℂ)
@@ -147,8 +148,12 @@ theorem param_card [Fintype P] [Fintype J] {p : ℕ}
     Nat.card (Param (OldParam P q h) c)=
       Fintype.card P+q*h+(h*Fintype.card J-q*p) := by
   have H := KernelPivotChart.card_param (P:=OldParam P q h) c
-  simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_fin] at H
-  rwa [← Nat.card_eq_fintype_card] at H
+  calc
+    Nat.card (Param (OldParam P q h) c) =
+        Fintype.card (Param (OldParam P q h) c) := Nat.card_eq_fintype_card
+    _ = Fintype.card (OldParam P q h)+(Fintype.card (Fin h × J)-q*p) := by
+      exact H
+    _ = _ := by simp [OldParam,Fintype.card_sum,Fintype.card_prod]
 
 #print axioms leading_eq
 #print axioms block_rank
