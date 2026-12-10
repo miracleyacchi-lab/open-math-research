@@ -385,3 +385,8 @@ import ResearchVerification.Friedland.SquareH2.PairLocalMinrank
 import ResearchVerification.Friedland.SquareH2.PairLocalCorank
 import ResearchVerification.Friedland.SquareH2.PairExactCorank
 import ResearchVerification.Friedland.SquareH2.AffinePivotChart
+import ResearchVerification.Friedland.SquareH2.Tile029Data
+import ResearchVerification.Friedland.SquareH2.Tile029Block0
+import ResearchVerification.Friedland.SquareH2.Tile029Block1
+import ResearchVerification.Friedland.SquareH2.Tile029Block2
+import ResearchVerification.Friedland.SquareH2.Tile029Block3
