@@ -541,3 +541,4 @@ import ResearchVerification.Friedland.SquareH2.EvenLiteralCertificate
 import ResearchVerification.Friedland.SquareH2.EvenLiteral89
 import ResearchVerification.Friedland.SquareH2.EvenReducedCertificate
 import ResearchVerification.Friedland.SquareH2.EvenReduced810
+import ResearchVerification.Friedland.SquareH2.EvenLiteral810
