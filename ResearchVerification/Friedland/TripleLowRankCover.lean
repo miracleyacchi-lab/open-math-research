@@ -123,7 +123,7 @@ theorem covers (s t : Fin m → ℂ) (hg : TripleUnmarkedCharts.Good s t)
     · change Nat.card (TripleMarkedRankCharts.Param e q)<budget m H
       have hb := TripleMarkedRankCharts.card_lt_bound e q H hh
         (by simpa only [Fintype.card_fin] using hH)
-      simp only [← Nat.card_eq_fintype_card,Fintype.card_fin,Nat.card_fin,← two_mul] at hb
+      simp only [← Nat.card_eq_fintype_card,Nat.card_fin,← two_mul] at hb
       exact hb.trans_le (le_max_right _ _)
     · intro l i j
       change eval u (TripleMarkedRankCharts.tensorChart s t e q l i j)=_

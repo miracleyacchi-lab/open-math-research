@@ -105,12 +105,14 @@ theorem rank_open (s t : Fin m → ℂ) (hg : TripleUnmarkedCharts.Good s t)
   let K := {p : Pattern m H // Nat.card (Params p)<budget m H}
   let : Fintype K := Fintype.ofFinite _
   have hcard (p : K) : Fintype.card (Params p.val)<Fintype.card (Fin E)*2 := by
-    rw [← Nat.card_eq_fintype_card,Fintype.card_fin,← two_mul]
+    rw [← Nat.card_eq_fintype_card,Fintype.card_fin,mul_comm E 2]
     exact p.property.trans_le hbudget
+  have hm2 : 2 ≤ Fintype.card (Fin m) := by
+    rw [Fintype.card_fin]
+    omega
   choose B hB hbad using fun p : K =>
     MultiRadialIncidence.multi_radial_relation (R:=Fin E)
-      (family s t p.val) (by simpa only [Fintype.card_fin] using (show 2≤m by omega))
-      (by simpa only [Fintype.card_fin] using (show 2≤m by omega)) (hcard p)
+      (family s t p.val) hm2 hm2 (hcard p)
   refine ⟨A*(∏ p,B p),mul_ne_zero hA
     (Finset.prod_ne_zero_iff.mpr (fun p _ => hB p)),?_⟩
   intro v hv F hF hrad hn x hx
