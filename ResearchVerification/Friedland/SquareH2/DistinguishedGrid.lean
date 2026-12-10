@@ -51,6 +51,7 @@ noncomputable def localPoly (o : G) (s : G × G) :
     (fun t j => X ((s.1,Equiv.swap o s.2 t),.inr (.inl j)))
     (fun t k => X ((Equiv.swap o s.1 t,s.2),.inr (.inr k)))
 
+omit [Fintype G] [Fintype A] [Fintype B] in
 theorem diagonal (o : G) (s : G × G) (p : Param G A B → ℂ) :
     (tangent (globalX p) (globalY p) (globalZ p)).submatrix
       (rowAt s) (colAt o s)=(localPoly o s).map (eval p) := by
@@ -64,9 +65,9 @@ theorem diagonal (o : G) (s : G × G) (p : Param G A B → ℂ) :
   · simp [localPoly,cellMatrix,tangent,rowAt,colAt,globalX,globalY,Matrix.map_apply,Matrix.submatrix_apply]
     split <;> simp
 
+omit [Fintype G] [Fintype A] [Fintype B] in
 /-- Actual columns from one cell have zero restriction to every
 different cell, including the central first-axis variations. -/
-omit [Fintype G] [Fintype A] [Fintype B] in
 theorem off_diagonal (o : G) (s t : G × G) (p : Param G A B → ℂ)
     (h : s≠t) (q : A × B × B) (c : CellCol G A B) :
     tangent (globalX p) (globalY p) (globalZ p) (rowAt s q) (colAt o t c)=0 := by

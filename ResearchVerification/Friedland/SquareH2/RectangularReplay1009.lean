@@ -25,24 +25,24 @@ theorem asMod_ofMatrix {r c : ℕ} (A : Matrix (Fin r) (Fin c) ℤ) :
 
 def clearBelow {r c : ℕ} (A : Table r c) (k : Fin r) (p : Fin c) : Table r c :=
   Vector.ofFn fun i =>
-    if k<i ∧ entry A i p % 1009 ≠ 0 then
+    if k < i ∧ entry A i p % 1009 ≠ 0 then
       Vector.ofFn fun j =>
         (entry A k p*entry A i j-entry A i p*entry A k j)%1009
     else A[i.val]
 
 theorem clear_entry {r c : ℕ} (A : Table r c) (k i : Fin r) (p j : Fin c) :
     entry (clearBelow A k p) i j =
-      if k<i ∧ entry A i p % 1009 ≠ 0 then
+      if k < i ∧ entry A i p % 1009 ≠ 0 then
         (entry A k p*entry A i j-entry A i p*entry A k j)%1009
       else entry A i j := by
   have hrow : (clearBelow A k p)[i.val]=
-      (if k<i ∧ entry A i p % 1009 ≠ 0 then
+      (if k < i ∧ entry A i p % 1009 ≠ 0 then
         Vector.ofFn (fun j : Fin c =>
           (entry A k p*entry A i j-entry A i p*entry A k j)%1009)
       else A[i.val]) := by
     unfold clearBelow
     rw [Vector.getElem_ofFn]
-  by_cases h : k<i ∧ entry A i p % 1009 ≠ 0
+  by_cases h : k < i ∧ entry A i p % 1009 ≠ 0
   · rw [if_pos h] at hrow
     rw [if_pos h]
     have H := congrArg (fun row : Vector ℤ c => row[j.val]) hrow
@@ -59,7 +59,7 @@ theorem clear_kernel {r c : ℕ} (A : Table r c) (k : Fin r) (p : Fin c)
     (v : Fin c → ZMod 1009) (hv : (asMod A).mulVec v=0) :
     (asMod (clearBelow A k p)).mulVec v=0 := by
   funext i
-  by_cases h : k<i ∧ entry A i p % 1009 ≠ 0
+  by_cases h : k < i ∧ entry A i p % 1009 ≠ 0
   · have hi : (∑ j,(entry A i j : ZMod 1009)*v j)=0 := congrFun hv i
     have hk : (∑ j,(entry A k j : ZMod 1009)*v j)=0 := congrFun hv k
     change (∑ j,(entry (clearBelow A k p) i j : ZMod 1009)*v j)=0
