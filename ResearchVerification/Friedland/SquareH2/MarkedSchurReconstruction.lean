@@ -137,6 +137,14 @@ theorem eval_liftC (Q : Matrix I I (MvPolynomial P ℂ)) (r e : Fin c ↪ I)
   ext i j
   cases i <;> rfl
 
+/-- Named matrix evaluation lemmas avoid choosing pointwise Pi
+multiplication when evaluating a genuine square matrix expression. -/
+theorem eval_smul {R C : Type} (u : P → ℂ)
+    (a : MvPolynomial P ℂ) (M : Matrix R C (MvPolynomial P ℂ)) :
+    (a • M).map (eval u)=eval u a • M.map (eval u) := by
+  ext i j
+  simp only [Matrix.map_apply,Matrix.smul_apply,smul_eq_mul,map_mul]
+
 theorem det_inv_eq_adjugate (a : Matrix (Fin c) (Fin c) ℂ)
     (h : a.det ≠ 0) : a.det • a⁻¹=a.adjugate := by
   classical
@@ -186,22 +194,14 @@ theorem recovers [Fintype I] [Fintype U]
     · simp
     · exact congrFun (congrFun htail i) j
   have hmap :
-      ( (liftA Q r e).det • fromBlocks (liftA Q r e) (liftB Q r e X)
+      ((liftA Q r e).det • fromBlocks (liftA Q r e) (liftB Q r e X)
           (liftC Q r e Y) Z+
         fromBlocks 0 0 0 (liftC Q r e Y*(liftA Q r e).adjugate*liftB Q r e X)
         ).map (eval v)=a.det • fromBlocks a b d (Dof M r e) := by
     rw [← hblocks]
-    ext i j
-    rcases i with i|i <;> rcases j with j|j
-    all_goals simp only [Matrix.map_apply,Matrix.add_apply,Matrix.smul_apply,
-      Matrix.fromBlocks_apply₁₁,Matrix.fromBlocks_apply₁₂,
-      Matrix.fromBlocks_apply₂₁,Matrix.fromBlocks_apply₂₂,map_add,map_mul,map_zero,
-      smul_eq_mul,Matrix.zero_apply,add_zero,zero_add,hdet]
-    all_goals first
-      | exact congrArg (fun x => a.det*x) (congrFun (congrFun ha _) _)
-      | exact congrArg (fun x => a.det*x) (congrFun (congrFun hb _) _)
-      | exact congrArg (fun x => a.det*x) (congrFun (congrFun hc _) _)
-      | rw [← Matrix.map_apply,← Matrix.map_apply,hZ,hprod]
+    rw [Matrix.map_add,eval_smul,Matrix.fromBlocks_map,Matrix.fromBlocks_map,
+      ha,hb,hc,hZ,hdet,hprod]
+    simp
   have hM : M.submatrix (SelectedSchurPivot.splitMarked (V:=U) r)
       (SelectedSchurPivot.splitMarked (V:=U) e)=fromBlocks a b d (Dof M r e) :=
     reindex_eq M r e
