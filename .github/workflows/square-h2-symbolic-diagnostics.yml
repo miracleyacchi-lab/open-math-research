@@ -18,11 +18,13 @@ jobs:
       matrix:
         include:
           - group: group-pivots
-            modules: SquareH2.GroupBasisPivot SquareH2.GroupBasisSelection SquareH2.GroupNonbasisPivot SquareH2.GroupZPivot SquareH2.GroupParameterBudget
+            modules: SquareH2.GroupBasisSelection SquareH2.GroupNonbasisPivot
           - group: group-chart
             modules: SquareH2.GroupChartComposition SquareH2.GroupLayoutSelection SquareH2.GroupChartCover
-          - group: finite-profile-arithmetic
-            modules: SatelliteJetPrefixApplication SquareH2.SatelliteJetProfiles
+          - group: shared-exclusion
+            modules: SquareH2.SharedChartExclusion
+          - group: grouped-pair
+            modules: SquareH2.SharedPairGroups SquareH2.PairGroupedDetector SquareH2.GroupedScheduleCapacity
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -52,7 +54,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (symbolic round 7, full single-group candidate and prefix repairs)
+      - name: Isolate strict module builds in this group (symbolic round 8, shared pair group integration)
         shell: bash
         run: |
           set -euo pipefail
