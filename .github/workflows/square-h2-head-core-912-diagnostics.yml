@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/square-h2-head-core-912-diagnostics.yml'
       - 'Friedland/Workstreams/SQUARE-H2/2026-12-11/head-core-912-pilot/**'
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-11/head-core-fixed-port/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,8 +22,8 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - module: OddHeadCore912
-            target: ResearchVerification.Friedland.SquareH2.OddHeadCore912.square_12
+          - module: OddHeadCore912Fixed
+            target: ResearchVerification.Friedland.SquareH2.OddHeadCore912Fixed.square_12
     env:
       LEAN_NUM_THREADS: '1'
     steps:
@@ -53,9 +54,17 @@ jobs:
           set -euo pipefail
           python3 scripts/research_storage_guard.py --base HEAD^ --head HEAD
           test "$(git hash-object 'Friedland/Research/2026-12-07/assigned-odd-width-one-and-schur/odd_cont_20261207/nine_closure/certificates/a9_m12_h4_r42_p1009_factors.txt')" = '03e3c9cb1d54c30afa680d4ec6af4533049807d2'
-          node 'Friedland/Workstreams/SQUARE-H2/2026-12-11/head-core-912-pilot/check.js' 'Friedland/Research/2026-12-07/assigned-odd-width-one-and-schur/odd_cont_20261207/nine_closure/certificates/a9_m12_h4_r42_p1009_factors.txt' 'Friedland/Workstreams/SQUARE-H2/2026-12-11/head-core-912-pilot/OddHeadCore912.lean'
-          test ! -e ResearchVerification/Friedland/SquareH2/OddHeadCore912.lean
-          cp 'Friedland/Workstreams/SQUARE-H2/2026-12-11/head-core-912-pilot/OddHeadCore912.lean' ResearchVerification/Friedland/SquareH2/OddHeadCore912.lean
+          node 'Friedland/Workstreams/SQUARE-H2/2026-12-11/head-core-912-pilot/check.js' 'Friedland/Research/2026-12-07/assigned-odd-width-one-and-schur/odd_cont_20261207/nine_closure/certificates/a9_m12_h4_r42_p1009_factors.txt' 'Friedland/Workstreams/SQUARE-H2/2026-12-11/head-core-fixed-port/OddHeadCore912Fixed.lean'
+          test ! -e ResearchVerification/Friedland/SquareH2/OddHeadCore912Fixed.lean
+          cp 'Friedland/Workstreams/SQUARE-H2/2026-12-11/head-core-fixed-port/OddHeadCore912Fixed.lean' ResearchVerification/Friedland/SquareH2/OddHeadCore912Fixed.lean
+          test ! -e ResearchVerification/Friedland/SquareH2/FixedHeadCoreCheck.lean
+          cp 'Friedland/Workstreams/SQUARE-H2/2026-12-11/head-core-fixed-port/FixedHeadCoreCheck.lean' ResearchVerification/Friedland/SquareH2/FixedHeadCoreCheck.lean
+      - name: Strict fixed-row interface build and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          time lake build --wfail +ResearchVerification.Friedland.SquareH2.FixedHeadCoreCheck
+          lake env leanchecker ResearchVerification.Friedland.SquareH2.FixedHeadCoreCheck
       - name: Strict isolated build and kernel replay
         shell: bash
         env:
