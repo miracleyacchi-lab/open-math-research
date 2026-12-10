@@ -503,3 +503,4 @@ import ResearchVerification.Friedland.SquareH2.ZeroCornerCharts
 import ResearchVerification.Friedland.SquareH2.SatelliteOrderedPrefixAssembly
 import ResearchVerification.Friedland.SquareH2.NormalizedChartExclusion
 import ResearchVerification.Friedland.SquareH2.MarkedBlockCharts
+import ResearchVerification.Friedland.SquareH2.MarkedSchurReconstruction
