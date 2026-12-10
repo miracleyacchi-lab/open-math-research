@@ -77,8 +77,9 @@ noncomputable def secondA (A : I → J → MvPolynomial P ℂ)
 noncomputable def secondDen [Fintype L]
     (A B : I → J → MvPolynomial P ℂ) (l : Layout L h q)
     (r : R0 I q p) (c : C0 J h q p) (s : R1 I l N) (e : C1 J l N) :
-    MvPolynomial (P1 P l c e) ℂ :=
-  GroupNonbasisPivot.newDen (K:=Coeff l) (firstA A c) (firstDen A B l r c) s e
+    MvPolynomial (P1 P l c e) ℂ := by
+  classical
+  exact GroupNonbasisPivot.newDen (K:=Coeff l) (firstA A c) (firstDen A B l r c) s e
 
 noncomputable def secondNum [Fintype L] [Fintype J]
     (A B : I → J → MvPolynomial P ℂ) (l : Layout L h q)
