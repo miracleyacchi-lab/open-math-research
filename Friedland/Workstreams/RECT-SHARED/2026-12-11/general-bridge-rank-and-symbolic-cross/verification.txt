@@ -1,0 +1,19 @@
+Actual container runs 2026-12-11 JST. Compact publication code is a refactor, not a fresh post-packaging replay.
+Arithmetic prior selected gates 40128/44252 (reproduces previous published count), improved theorem 34094; +2972 beyond old union, union43100; misses1152 (H2:1103,H4:44,H3:5). Added perfect examples (b,c,r): (160,207,270),(169,220,286),(175,224,294),(220,289,374),(272,351,459),(287,368,483),(299,390,507).
+Actual new jet ranks, GF1009 then GF1013:
+(49,63,82,3) bridge lower627 jet704/704 both
+(58,76,98,3) bridge lower880 jet972/972 both
+(59,76,99,3) bridge lower920 jet1007/1007 both
+(61,78,102,3) bridge lower984 jet1080/1080 both
+(67,87,113,3) bridge lower1196 jet1281/1281 both
+All ten passed, fixed input seed, no rank-based resampling.
+Independent previous residue replay (same seed formulas as previous check.py, new Numba integer pivot elimination), full ranks at both 1009 and 1013:
+cross a3 p10 q15 n18 450/450
+D a3 e,d,h, rank=rows: (1,1,1,528),(2,3,3,648),(3,4,5,741),(4,6,7,882),(5,7,9,990),(6,9,11,1152),(7,10,12,1275),(8,12,14,1458),(9,13,16,1596),(10,15,18,1800)
+cross a4 p3 q6 n8 72/72
+D a4 e,d,h, rank=rows: (1,1,1,112),(2,3,4,180),(3,5,6,264),(2,4,4,200),(3,6,7,288),(7,14,17,800),(1,3,2,144),(2,5,5,220),(3,7,7,312)
+small a3 b=5,6,7,8,9,10 at c=floor(3b/2):105,162,210,288,351,450 full both
+small a4 (b,c)=(4,8),(7,14):128,392 full both
+29 profiles, 58/58 successful exact ranks. One initial streaming invocation did not execute; ordinary invocation succeeded.
+Direct original control (6,8,24;r32) shape1152x1216 rank1152 both. No giant H3 original replay. No Lean/checker.
+Explored but not claimed: extending generic pole realization beyond left-free gate by dual evaluation basis (requires constrained diagonal completion); no additional coverage versus old selected gates in preliminary arithmetic. Three-arrow external cone theorem source and claimed Lean proof fetched; not used as dependency. All published claims independent of this external proof. No exhaustive novelty claim or all-format proof.
