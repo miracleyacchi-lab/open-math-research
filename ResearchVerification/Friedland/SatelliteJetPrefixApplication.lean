@@ -172,7 +172,7 @@ theorem prefix_polynomial (d : Data h t j e f p)
     rw [← H]
     rcases hi : s i with u|u
     · have hkeep' : keep l u=true := by simpa [hi,keepAug] using hkeep
-      simp [hi,Matrix.of_apply,a,mask,Matrix.map_apply,hkeep',aug]
+      simp [Matrix.of_apply,a,mask,Matrix.map_apply,hkeep',aug]
     · rfl
   let C₀ := ((minor d sel).map E).submatrix id (Fin.castLE hk)
   have hLI : LinearIndependent ℂ C₀.col := by
@@ -187,7 +187,7 @@ theorem prefix_polynomial (d : Data h t j e f p)
   refine ⟨Q,hQ,?_⟩
   intro eps he
   have H := hgood eps he
-  simpa [Fintype.card_fin,prefixMatrix,k,a,b₀,D₀] using H
+  simpa only [Fintype.card_fin,prefixMatrix,k,a,b₀,D₀,E] using H
 
 /-- All external prefix ranks of one finite template hold at a
 single nonzero perturbation parameter. This is the exact all-prefix

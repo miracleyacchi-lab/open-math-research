@@ -142,18 +142,15 @@ theorem covers_basis [Fintype I] [Fintype J]
     (blockPoly A B e) r c (Sum.elim x a) y hker hdet
   exact ⟨r,c,hn,hrec⟩
 
+set_option maxHeartbeats 800000 in
 open scoped Classical in
 theorem param_card [Fintype P] [Fintype J] {p : ℕ}
     (c : Fin (q*p) ↪ Fin h × J) :
     Nat.card (Param (OldParam P q h) c)=
       Fintype.card P+q*h+(h*Fintype.card J-q*p) := by
   have H := KernelPivotChart.card_param (P:=OldParam P q h) c
-  calc
-    Nat.card (Param (OldParam P q h) c) =
-        Fintype.card (Param (OldParam P q h) c) := Nat.card_eq_fintype_card
-    _ = Fintype.card (OldParam P q h)+(Fintype.card (Fin h × J)-q*p) := by
-      exact H
-    _ = _ := by simp [OldParam,Fintype.card_sum,Fintype.card_prod]
+  simp only [← Nat.card_eq_fintype_card] at H ⊢
+  simpa only [OldParam,Nat.card_sum,Nat.card_prod,Nat.card_fin] using H
 
 #print axioms leading_eq
 #print axioms block_rank
