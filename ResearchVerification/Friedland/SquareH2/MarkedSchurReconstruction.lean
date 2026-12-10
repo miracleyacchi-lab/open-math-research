@@ -11,7 +11,7 @@ rather than introducing independent inverse entries. -/
 namespace ResearchVerification.Friedland.SquareH2.MarkedSchurReconstruction
 
 open Matrix
-open scoped BigOperators
+open scoped BigOperators Classical
 
 variable {I U : Type} {c : ℕ}
 
@@ -76,7 +76,7 @@ theorem rank_eq [Fintype I] [Fintype U]
     M.rank=c+(residual M r e).rank := by
   classical
   let P := A (marked M) r e
-  let : Invertible P := Matrix.invertibleOfIsUnitDet (isUnit_iff_ne_zero.mpr hdet)
+  let : Invertible P := Matrix.invertibleOfIsUnitDet P (isUnit_iff_ne_zero.mpr hdet)
   have H := SchurRank.schur_rank P (B (marked M) r e (Xof M r))
     (C (marked M) r e (Yof M e)) (Dof M r e)
   have he : fromBlocks P (B (marked M) r e (Xof M r))

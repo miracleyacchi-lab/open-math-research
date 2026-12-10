@@ -9,7 +9,7 @@ their coefficients, not independently assigned quotient entries. -/
 namespace ResearchVerification.Friedland.SquareH2.ZeroCornerStripRank
 
 open Matrix
-open scoped BigOperators Matrix
+open scoped BigOperators Matrix Classical
 
 variable {I J U V X Y : Type}
 

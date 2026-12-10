@@ -10,7 +10,7 @@ a homogeneous coefficient family, not an arbitrary inverse entry. -/
 namespace ResearchVerification.Friedland.SquareH2.AffineRowRankChart
 
 open MvPolynomial
-open scoped BigOperators
+open scoped BigOperators Classical
 
 variable {I J : Type} {h : ℕ}
 
@@ -25,15 +25,15 @@ noncomputable def first (e : Fin h ↪ I) (i : I) (l : Fin h) :
   else X (.inl (⟨i,hi⟩,l))
 
 noncomputable def second (e : Fin h ↪ I) (l : Fin h) (j : J) :
-    MvPolynomial (Param e) ℂ :=
+    MvPolynomial (Param (J:=J) e) ℂ :=
   X (.inr (l,j))
 
 noncomputable def chart (e : Fin h ↪ I) (i : I) (j : J) :
-    MvPolynomial (Param e) ℂ :=
+    MvPolynomial (Param (J:=J) e) ℂ :=
   ∑ l,first e i l*second e l j
 
 def pack (e : Fin h ↪ I) (A : I → Fin h → ℂ) (B : Fin h → J → ℂ) :
-    Param e → ℂ :=
+    Param (J:=J) e → ℂ :=
   Sum.elim (fun q => A q.1.val q.2) (fun q => B q.1 q.2)
 
 theorem first_eval (e : Fin h ↪ I) (A : I → Fin h → ℂ) (B : Fin h → J → ℂ)
@@ -69,9 +69,8 @@ theorem card_param [Fintype I] [Fintype J] (e : Fin h ↪ I) :
     simpa only [Fintype.card_fin] using Fintype.card_le_of_injective e e.injective
   have H : Nat.card (Param (J:=J) e)=
       (Fintype.card I-h)*h+h*Fintype.card J := by
-    rw [Nat.card_sum,Nat.card_prod,Nat.card_prod,Nat.card_fin,
-      Nat.card_fin,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card,
-      MultiRadialFiniteCover.outside_card]
+    rw [Nat.card_sum,Nat.card_prod,Nat.card_prod]
+    simp only [Nat.card_fin,Nat.card_eq_fintype_card,MultiRadialFiniteCover.outside_card]
   rw [H]
   obtain ⟨d,hd⟩ : ∃ d,Fintype.card I=h+d := ⟨Fintype.card I-h,by omega⟩
   rw [hd,show h+d-h=d by omega,

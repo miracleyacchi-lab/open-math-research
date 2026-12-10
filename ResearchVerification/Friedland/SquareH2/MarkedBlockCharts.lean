@@ -11,7 +11,7 @@ inside the carrier is required. -/
 namespace ResearchVerification.Friedland.SquareH2.MarkedBlockCharts
 
 open MvPolynomial Matrix
-open scoped BigOperators
+open scoped BigOperators Classical
 
 variable {S : Type} {T : S → Type}
 

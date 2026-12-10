@@ -9,7 +9,7 @@ matrix, not a symbolic matrix with unrelated entries. -/
 namespace ResearchVerification.Friedland.SquareH2.SelectedSchurPivot
 
 open Matrix
-open scoped BigOperators
+open scoped BigOperators Classical
 
 variable {I J U V : Type} {k : ℕ}
 
@@ -70,7 +70,7 @@ theorem rank_eq [Fintype I] [Fintype J]
     M.rank=k+(residual M r e).rank := by
   classical
   let A := pivot M r e
-  let : Invertible A := Matrix.invertibleOfIsUnitDet (isUnit_iff_ne_zero.mpr hd)
+  let : Invertible A := Matrix.invertibleOfIsUnitDet A (isUnit_iff_ne_zero.mpr hd)
   have H := SchurRank.schur_rank A (north M r e) (west M r e) (tail M r e)
   have Hblock : fromBlocks A (north M r e) (west M r e) (tail M r e)=
       M.submatrix (split r) (split e) := (block_eq M r e).symm
@@ -85,7 +85,7 @@ theorem rank_zero_eq [Fintype I] [Fintype J] (M : Matrix I J ℂ)
   ext i j
   rw [hfac]
   have he : IsEmpty (Fin M.rank) := by rw [h]; infer_instance
-  letI := he
+  let _ : IsEmpty (Fin M.rank) := he
   simp
 
 /-- A rank-size pivot determines every complementary entry. -/

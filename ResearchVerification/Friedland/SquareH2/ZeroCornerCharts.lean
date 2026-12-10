@@ -10,7 +10,7 @@ This is a chart of actual matrices, not a free choice of Schur entries. -/
 namespace ResearchVerification.Friedland.SquareH2.ZeroCornerCharts
 
 open MvPolynomial Matrix
-open scoped BigOperators Matrix
+open scoped BigOperators Matrix Classical
 
 variable {I J U V : Type} {x y z : ℕ}
 
