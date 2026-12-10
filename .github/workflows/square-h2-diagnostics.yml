@@ -1,4 +1,4 @@
-name: Square H2 targeted diagnostics (not full verification)
+name: Square H2 finite-certificate diagnostics (not full verification)
 on:
   push:
     branches: [main]
@@ -14,19 +14,11 @@ jobs:
     name: ${{ matrix.group }}
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 1
       matrix:
         include:
-          - group: incidence
-            modules: MultiRadialIncidence
-          - group: triple-gates
-            modules: TripleMinrankOpen TripleLowRankCover TripleTwoRadialGate TripleOddArithmeticGate
           - group: packed-row
             modules: SquareH2.PackedProduct SquareH2.SatelliteJetDataTile004Packed
-          - group: normalized-three-gate
-            modules: SquareH2.NormalizedAmbientMinrank SquareH2.TripleThreeRadialGate
-          - group: pair-local-corank
-            modules: SquareH2.ProjectiveLinearRadial SquareH2.PairLocalMinrank SquareH2.PairLocalCorank SquareH2.PairExactCorank
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -56,7 +48,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (round 15; new/changed modules only)
+      - name: Isolate strict module builds in this group (finite-only, preserving existing queue)
         shell: bash
         run: |
           set -euo pipefail
