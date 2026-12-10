@@ -54,3 +54,7 @@ Remaining general proof source obligations: sharp group-basis selection and nonb
 ## Shared pair-group proof source and new strict evidence
 
 [Shared-variable pair-group integration](../shared-pair-group-integration/PROOF.md) now contains complete candidates for the same-parameter multi-group exclusion, projective coefficient detector and exact schedule budget interface. Five new strict module successes at 48457199968: GroupBasisPivot, GroupZPivot, GroupParameterBudget, SatelliteJetPrefixApplication, SatelliteJetProfiles. New group selection error repair at bfe34e0. The shared group scripts still await actual compilation; verified finite count unchanged 28/62, source count 62/62. See [verification details](../shared-pair-group-integration/VERIFICATION.md). H2 global proof and official submission remain incomplete.
+
+## Triple grouped detector source integration
+
+[Eight new proof scripts](../triple-group-source-integration/PROOF.md) cover actual sequential rank loss, simultaneous y pivot, final z pivot, shared charts and projective 3B+S detector. All await compilation. Actual round8 pair and shared exclusions repaired. Newly verified CrossTile015: 29/62 strict literal checks; 62/62 source coverage. [Verification](../triple-group-source-integration/VERIFICATION.md). H2 remains incomplete and unsubmitted.

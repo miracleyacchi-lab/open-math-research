@@ -25,6 +25,12 @@ jobs:
             modules: SquareH2.SharedChartExclusion
           - group: grouped-pair
             modules: SquareH2.SharedPairGroups SquareH2.PairGroupedDetector SquareH2.GroupedScheduleCapacity
+          - group: triple-defect
+            modules: SquareH2.OrderedBlockPivot SquareH2.RowSpanIncrement SquareH2.TripleGroupRelations
+          - group: triple-chart
+            modules: SquareH2.TripleGroupYPivot SquareH2.TripleGroupZRank SquareH2.TripleGroupZPivot SquareH2.TripleGroupChartCover
+          - group: triple-detector
+            modules: SquareH2.TripleGroupedDetector
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -54,7 +60,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (symbolic round 8, shared pair group integration)
+      - name: Isolate strict module builds in this group (symbolic round 9, pair repairs and triple source integration)
         shell: bash
         run: |
           set -euo pipefail
