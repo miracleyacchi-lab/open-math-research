@@ -68,7 +68,9 @@ noncomputable def poly (s t : Fin m → ℂ) :
     | .inl i => fun l => C (EvenBorderWitness.unit i l : ℂ)
     | .inr j => fun l => X (.inl (j,.inr (.inr l)))
   exact fun q c => match c with
-  | .inl c => tangent x y z q c
+  | .inl (p,.inl l) => if l=q.1 then y p q.2.1*z p q.2.2 else 0
+  | .inl (p,.inr (.inl j)) => if j=q.2.1 then x p q.1*z p q.2.2 else 0
+  | .inl (p,.inr (.inr k)) => if k=q.2.2 then x p q.1*y p q.2.1 else 0
   | .inr (r,l) => if l=q.1 then X (.inr (r,.inl q.2.1))*X (.inr (r,.inr q.2.2)) else 0
 
 theorem eval_poly (s t : Fin m → ℂ) (u : Param m d E → ℂ) :
@@ -298,8 +300,11 @@ theorem detector (s t : Fin m → ℂ) (hgood : TripleUnmarkedCharts.Good s t)
     | .inr (j,l) => w (e.symm (.inr j),l)
   have hLift (w : Points m (d+E) → ℂ) : lift w ∘ proj=w := by
     funext q
-    rcases q with ⟨j,l|l⟩ <;> cases he : e j <;>
-      simp [lift,proj,Function.comp_apply,he,← he]
+    rcases q with ⟨j,l⟩
+    have h (p : Fin d ⊕ Fin E) (hp : e j=p) : e.symm p=j := by
+      rw [← hp,Equiv.symm_apply_apply]
+    rcases l with l|l <;> cases he : e j <;>
+      simp [lift,proj,Function.comp_apply,he,h _ he]
   obtain ⟨u₀,hu₀⟩ := hRank
   obtain ⟨A,hA,hA'⟩ := SatelliteOrderedPrefixAssembly.local_rank_open
     (poly s t) u₀ (3*m*m-(3*B+S)) (by rwa [eval_poly])
@@ -353,7 +358,7 @@ theorem terminal (s t : Fin m → ℂ) (u : Param m d E → ℂ)
     (hr : Radial (ext u) F) : F=0 := by
   have hc := corank s t u
   have hd : Module.finrank ℂ (Ker s t u)=0 := by omega
-  letI : Subsingleton (Ker s t u) := Module.finrank_zero_iff.mp hd
+  let : Subsingleton (Ker s t u) := Module.finrank_zero_iff.mp hd
   let f : Ker s t u := ⟨F,mem_of_tests s t u F ho hr⟩
   exact congrArg (fun X : Ker s t u => X.val) (Subsingleton.elim f 0)
 
@@ -374,9 +379,11 @@ theorem rank_target (a m k B S : ℕ)
   · subst m
     simp
   have h₂ : k*(2*m-2)+3*k=k*(2*m+1) := by
-    have H : 2*m-2+3=2*m+1 := by omega
-    rw [← Nat.mul_add,H]
+    calc
+      _ = k*(2*m-2+3) := by ring
+      _ = _ := by rw [show 2*m-2+3=2*m+1 by omega]
   have h₃ : m*m-r+r=m*m := Nat.sub_add_cancel hr
+  have h₄ : 3*(m*m-r)+3*r=3*(m*m) := by rw [← Nat.mul_add,h₃]
   apply le_min (Nat.sub_le _ _)
   change 3*m*m-(3*B+S)≤k*(2*m+1)+3*(r-B-k)
   omega
