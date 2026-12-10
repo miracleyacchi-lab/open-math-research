@@ -122,6 +122,26 @@ theorem covers_nonzero [Fintype I] (s t : I → ℂ)
   exact ⟨e,q,c,hc,pack F c x,chart_recovers s t hs hg F hF e q c x hx⟩
 
 open scoped Classical in
+/-- Package the rank index as a natural number rather than exposing
+the Fintype instance used to compute the complementary matrix rank.
+The span dimension is independent of that instance. -/
+theorem covers_rank_bound [Fintype I] (s t : I → ℂ)
+    (hs : Function.Injective s)
+    (hg : ∀ i j k : I,i ≠ j → i ≠ k → j ≠ k →
+      secantEval s t (head s t k) i j ≠ 0)
+    (F : Tensor I) (hF : Conditions s t F) (k : I)
+    (hQ : markedMatrix s t F k ≠ 0) (H : ℕ)
+    (hR : Module.finrank ℂ (Submodule.span ℂ
+      (Set.range (markedMatrix s t F k).col)) ≤ H) :
+    ∃ (h : ℕ) (e : Fin h ↪ Other k) (q : Fin h × Other k) (c : ℂ),
+      h ≤ H ∧ c ≠ 0 ∧ ∃ x : Param e q → ℂ,
+        ∀ l i j,eval x (tensorChart s t e q l i j)=F (l,i,j)/c := by
+  obtain ⟨e,q,c,hc,u,hu⟩ := covers_nonzero s t hs hg F hF k hQ
+  refine ⟨_,e,q,c,?_,hc,u,hu⟩
+  rw [Matrix.rank_eq_finrank_span_cols]
+  exact hR
+
+open scoped Classical in
 /-- Exact projective count h(2(m-1)-h)-1+2(m-1), written
 in non-truncated summands. -/
 theorem card_param [Fintype I] {k : I} {h : ℕ}
@@ -154,6 +174,7 @@ theorem card_lt_bound [Fintype I] {k : I} {h : ℕ}
 
 #print axioms chart_recovers
 #print axioms covers_nonzero
+#print axioms covers_rank_bound
 #print axioms card_param
 #print axioms card_lt_bound
 

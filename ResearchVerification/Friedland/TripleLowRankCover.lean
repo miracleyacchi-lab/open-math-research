@@ -109,16 +109,19 @@ theorem covers (s t : Fin m → ℂ) (hg : TripleUnmarkedCharts.Good s t)
       rw [hscale,Matrix.rank_smul_of_mem_nonZeroDivisors _
         (mem_nonZeroDivisors_of_ne_zero ha)] at hr
       exact hr
-    let M := TripleMarkedRankCharts.markedMatrix s t F k
-    have hMr : M.rank ≤ H :=
-      (Matrix.rank_submatrix_le (contraction F (head s t k))
+    have hMr : Module.finrank ℂ (Submodule.span ℂ
+        (Set.range (TripleMarkedRankCharts.markedMatrix s t F k).col)) ≤ H := by
+      have hh := (Matrix.rank_submatrix_le (contraction F (head s t k))
         (Subtype.val : Other k → Fin m) (Subtype.val : Other k → Fin m)).trans hheadrank
-    obtain ⟨e,q,c,hc,u,hu⟩ := TripleMarkedRankCharts.covers_nonzero s t hg.1 hg.2.1
-      F hF k (marked_nonzero s t F hF k hhead)
-    let p : Pattern m H := .inl ⟨k,⟨M.rank,by omega⟩,e,q⟩
+      rw [Matrix.rank_eq_finrank_span_cols] at hh
+      exact hh
+    obtain ⟨h,e,q,c,hh,hc,u,hu⟩ :=
+      TripleMarkedRankCharts.covers_rank_bound s t hg.1 hg.2.1 F hF k
+        (marked_nonzero s t F hF k hhead) H hMr
+    let p : Pattern m H := .inl ⟨k,⟨h,Nat.lt_succ_of_le hh⟩,e,q⟩
     refine ⟨p,u,c⁻¹,inv_ne_zero hc,?_,?_⟩
     · change Nat.card (TripleMarkedRankCharts.Param e q)<budget m H
-      have hb := TripleMarkedRankCharts.card_lt_bound e q H hMr
+      have hb := TripleMarkedRankCharts.card_lt_bound e q H hh
         (by simpa only [Fintype.card_fin] using hH)
       simp only [← Nat.card_eq_fintype_card,Fintype.card_fin,Nat.card_fin,← two_mul] at hb
       exact hb.trans_le (le_max_right _ _)
