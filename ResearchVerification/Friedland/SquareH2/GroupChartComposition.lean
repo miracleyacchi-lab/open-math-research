@@ -106,6 +106,10 @@ abbrev PivotData (I J : Type) (l : Layout L h q) (p N : ℕ) :=
 abbrev Params (P : Type) (l : Layout L h q) (w : PivotData I J l p N) :=
   P2 P l w.1.2 w.2.1.2 w.2.2.2
 
+def oldLift (l : Layout L h q) (w : PivotData I J l p N) (a : P) :
+    Params P l w :=
+  .inl (GroupNonbasisPivot.liftOld (K:=Coeff l) w.2.1.2 (firstLift w.1.2 a))
+
 noncomputable def finalDen [Fintype L] [Fintype J]
     (A B : I → J → MvPolynomial P ℂ) (l : Layout L h q)
     (w : PivotData I J l p N) : MvPolynomial (Params P l w) ℂ :=
@@ -141,7 +145,7 @@ set_option maxHeartbeats 1500000 in
 /-- The actual complete chart recovers every original y and z of
 one incident group when the chosen basis/failed-basis relations
 are supplied. It uses the same original tensor specialization. -/
-theorem covers [Fintype L] [Fintype I] [Fintype J]
+theorem covers_shared [Fintype L] [Fintype I] [Fintype J]
     (A B : I → J → MvPolynomial P ℂ) (l : Layout L h q)
     (x : P → ℂ) (a : Fin q × Fin h → ℂ) (b : ∀ t : Others l.basis,Coeff l t → ℂ)
     (y : L → J → ℂ) (z : L → I → ℂ)
@@ -162,6 +166,7 @@ theorem covers [Fintype L] [Fintype I] [Fintype J]
       (y (l.basis k))) (z r)=0)
     (hzz : ∀ r,dotProduct (Matrix.mulVec (fun i j => eval x (B i j)) (y r)) (z r)=0) :
     ∃ (w : PivotData I J l p N) (u : Params P l w → ℂ),
+      (∀ t : P,u (oldLift l w t)=x t) ∧
       eval u (finalDen A B l w) ≠ 0 ∧
         ∀ v,eval u (finalNum A B l w v)=eval u (finalDen A B l w)*actual y z v := by
   classical
@@ -222,11 +227,41 @@ theorem covers [Fintype L] [Fintype I] [Fintype J]
     hD1 hY1 hi1 hg1 hyz1 hzz1
   let w : PivotData I J l p N := ((r,c),((s,e),(s2,e2)))
   let u := ParallelAffinePivot.pack e2 x1 z
-  refine ⟨w,u,hD2,?_⟩
+  refine ⟨w,u,?_,hD2,?_⟩
+  · intro t
+    rfl
   rintro ⟨i,j|j⟩
   · exact hY2 i j
   · exact hZ2 i j
 
+theorem covers [Fintype L] [Fintype I] [Fintype J]
+    (A B : I → J → MvPolynomial P ℂ) (l : Layout L h q)
+    (x : P → ℂ) (a : Fin q × Fin h → ℂ) (b : ∀ t : Others l.basis,Coeff l t → ℂ)
+    (y : L → J → ℂ) (z : L → I → ℂ)
+    (hA : N ≤ Matrix.rank (fun i j => eval x (A i j)))
+    (hB : ∀ mu : ℂ,p ≤ Matrix.rank (fun i j => eval x (B i j)-mu*eval x (A i j)))
+    (hrel : ∀ k : Fin q,Matrix.mulVec (fun i j => eval x (B i j))
+      (y (l.basis (l.failedBasis k)))=fun i => ∑ t : Fin h,a (k,t)*
+        Matrix.mulVec (fun i j => eval x (A i j)) (y (l.basis t)) i)
+    (hnon : ∀ r : Others l.basis,Matrix.mulVec (fun i j => eval x (A i j))
+      (y r.val)=fun i => ∑ k,b r k*
+        Matrix.mulVec (fun i j => eval x (A i j)) (y (l.basis (basisAt l r k))) i)
+    (hi : LinearIndependent ℂ (fun k : Fin h =>
+      Matrix.mulVec (fun i j => eval x (A i j)) (y (l.basis k))))
+    (hgood : ∀ r,r ∉ l.failed → Matrix.mulVec (fun i j => eval x (B i j))
+      (y r) ∉ Submodule.span ℂ (Set.range (fun k : Fin h =>
+        Matrix.mulVec (fun i j => eval x (A i j)) (y (l.basis k)))))
+    (hyz : ∀ k r,dotProduct (Matrix.mulVec (fun i j => eval x (A i j))
+      (y (l.basis k))) (z r)=0)
+    (hzz : ∀ r,dotProduct (Matrix.mulVec (fun i j => eval x (B i j)) (y r)) (z r)=0) :
+    ∃ (w : PivotData I J l p N) (u : Params P l w → ℂ),
+      eval u (finalDen A B l w) ≠ 0 ∧
+        ∀ v,eval u (finalNum A B l w v)=eval u (finalDen A B l w)*actual y z v := by
+  obtain ⟨w,u,_,hd,hn⟩ := covers_shared A B l x a b y z
+    hA hB hrel hnon hi hgood hyz hzz
+  exact ⟨w,u,hd,hn⟩
+
+#print axioms covers_shared
 #print axioms covers
 
 end ResearchVerification.Friedland.SquareH2.GroupChartComposition

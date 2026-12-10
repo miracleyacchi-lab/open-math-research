@@ -138,7 +138,7 @@ def Incident [Fintype I] [Fintype J] (A B : Matrix I J ℂ)
 set_option maxHeartbeats 2000000 in
 /-- Actual group coverage, including the finite choice of every
 basis label and minor and the exact parameter bound. -/
-theorem covers [Fintype P] [Fintype L] [Fintype I] [Fintype J]
+theorem covers_shared [Fintype P] [Fintype L] [Fintype I] [Fintype J]
     (A B : I → J → MvPolynomial P ℂ) (x : P → ℂ)
     (y : L → J → ℂ) (z : L → I → ℂ)
     (hg : 2 ≤ Fintype.card L)
@@ -149,19 +149,20 @@ theorem covers [Fintype P] [Fintype L] [Fintype I] [Fintype J]
     ∃ (w : Pattern L I J N p) (u : Param P w → ℂ),
       Nat.card (Param P w)+Fintype.card L*(Fintype.card L+1) ≤
         Fintype.card P+Fintype.card L*(Fintype.card J+Fintype.card I) ∧
+      (∀ t : P,u (GroupChartComposition.oldLift w.2.2.1 w.2.2.2 t)=x t) ∧
       eval u (den A B w) ≠ 0 ∧
         ∀ v,eval u (num A B w v)=eval u (den A B w)*actual y z v := by
   classical
   let A₀ : Matrix I J ℂ := fun i j => eval x (A i j)
   let B₀ : Matrix I J ℂ := fun i j => eval x (B i j)
   obtain ⟨s⟩ := GroupLayoutSelection.exists_witness A₀ B₀ y
-  obtain ⟨w,u,hD,hnum⟩ := GroupChartComposition.covers A B s.layout x s.a s.b y z
+  obtain ⟨w,u,hX,hD,hnum⟩ := GroupChartComposition.covers_shared A B s.layout x s.a s.b y z
     ha hb s.relation s.nonbasis s.indep s.good
     (fun i j => hi.1 (s.layout.basis i) j) hi.2
   let W : Pattern L I J N p :=
     ⟨⟨s.h,Nat.lt_succ_of_le s.hBound⟩,
       ⟨s.q,Nat.lt_succ_of_le (s.qBound.trans s.hBound)⟩,s.layout,w⟩
-  refine ⟨W,u,?_,hD,hnum⟩
+  refine ⟨W,u,?_,hX,hD,hnum⟩
   change Nat.card (Params P s.layout w)+_ ≤ _
   rw [param_card s.layout w s.outsideFailed]
   have hNm : N ≤ Fintype.card J := ha.trans (Matrix.rank_le_card_width A₀)
@@ -175,6 +176,22 @@ theorem covers [Fintype P] [Fintype L] [Fintype I] [Fintype J]
     exact H
   exact GroupParameterBudget.cost_bound _ _ _ _ _ _ _ _ _ hg s.hBound s.qBound
     s.qFailed (Finset.card_le_univ _) hfail hN hNm hNn hp hpm
+
+theorem covers [Fintype P] [Fintype L] [Fintype I] [Fintype J]
+    (A B : I → J → MvPolynomial P ℂ) (x : P → ℂ)
+    (y : L → J → ℂ) (z : L → I → ℂ)
+    (hg : 2 ≤ Fintype.card L)
+    (hN : 2*Fintype.card L-1 ≤ N) (hp : Fintype.card L+1 ≤ p)
+    (ha : N ≤ Matrix.rank (fun i j => eval x (A i j)))
+    (hb : ∀ mu : ℂ,p ≤ Matrix.rank (fun i j => eval x (B i j)-mu*eval x (A i j)))
+    (hi : Incident (fun i j => eval x (A i j)) (fun i j => eval x (B i j)) y z) :
+    ∃ (w : Pattern L I J N p) (u : Param P w → ℂ),
+      Nat.card (Param P w)+Fintype.card L*(Fintype.card L+1) ≤
+        Fintype.card P+Fintype.card L*(Fintype.card J+Fintype.card I) ∧
+      eval u (den A B w) ≠ 0 ∧
+        ∀ v,eval u (num A B w v)=eval u (den A B w)*actual y z v := by
+  obtain ⟨w,u,hc,_,hD,hn⟩ := covers_shared A B x y z hg hN hp ha hb hi
+  exact ⟨w,u,hc,hD,hn⟩
 
 noncomputable def output [Fintype L] [Fintype I] [Fintype J]
     (A B : I → J → MvPolynomial P ℂ) (w : Pattern L I J N p)
@@ -242,6 +259,7 @@ theorem exclusion [Fintype P] [Fintype L] [Fintype I] [Fintype J]
   rwa [output_recovers A B w u hD y z hn] at H
 
 #print axioms param_card
+#print axioms covers_shared
 #print axioms covers
 #print axioms exclusion
 
