@@ -713,3 +713,4 @@ import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_153
 import ResearchVerification.Friedland.SquareH2.SmallOddHeadCoreDispatch
 import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor9_70
 import ResearchVerification.Friedland.SquareH2.SmallOddFinalTwo
+import ResearchVerification.Friedland.SquareH2.SmallOddFinalOne
