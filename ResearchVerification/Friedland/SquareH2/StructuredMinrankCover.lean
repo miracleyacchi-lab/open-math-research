@@ -119,7 +119,23 @@ theorem scale (w : Pattern T U H) (v : Param w → ℂ) (a : ℂ) :
     exact congrFun (congrFun H i) j
 
 def carrier (M : Matrix (Axis T U) (Axis T U) ℂ) : Prop :=
-  ∀ (i j : Marked T),i.1 ≠ j.1 → M (.inl i) (.inl j)=0
+  (∀ (i j : Marked T),i.1 ≠ j.1 → M (.inl i) (.inl j)=0) ∧
+    (∀ i : Marked T,M (.inl i) (.inl i)=0)
+
+theorem marked_zero_of_singleton [∀ s,Fintype (T s)]
+    (M : Matrix (Axis T U) (Axis T U) ℂ) (hM : carrier M)
+    (hG : ∀ s,Fintype.card (T s) ≤ 1) :
+    MarkedSchurReconstruction.marked M=0 := by
+  classical
+  ext i j
+  rcases i with ⟨s,i⟩
+  rcases j with ⟨t,j⟩
+  by_cases he : s=t
+  · subst t
+    have hj : i=j := Fintype.card_le_one_iff.mp (hG s) i j
+    subst j
+    exact hM.2 ⟨s,i⟩
+  · exact hM.1 ⟨s,i⟩ ⟨t,j⟩ he
 
 def cost (k u G c x y z : ℕ) : ℕ :=
   (2*G-1)*c+2*c*u+
@@ -159,6 +175,7 @@ theorem covers [∀ s,Fintype (T s)] [Fintype U]
     ∃ (w : Pattern T U H) (v : Param w → ℂ) (a : ℂ),
       a ≠ 0 ∧
       c w+xrank w+yrank w+zrank w=M.rank ∧
+      (MarkedSchurReconstruction.marked M).rank=c w ∧
       c w ≤ Fintype.card (Marked T) ∧
       xrank w ≤ Fintype.card (Marked T)-c w ∧ xrank w ≤ Fintype.card U ∧
       yrank w ≤ Fintype.card (Marked T)-c w ∧ yrank w ≤ Fintype.card U ∧
@@ -176,7 +193,7 @@ theorem covers [∀ s,Fintype (T s)] [Fintype U]
       rw [Matrix.blockDiagonal'_apply_eq]
       rfl
     · rw [Matrix.blockDiagonal'_apply_ne _ _ _ he]
-      exact hM ⟨s,i⟩ ⟨t,j⟩ he
+      exact hM.1 ⟨s,i⟩ ⟨t,j⟩ he
   have hRankA : A.rank ≤ M.rank := Matrix.rank_submatrix_le _ _ _
   let d (s : S) : Fin (H+1) :=
     ⟨(As s).rank,Nat.lt_succ_of_le
@@ -239,7 +256,7 @@ theorem covers [∀ s,Fintype (T s)] [Fintype U]
     have H := C.rank_le_card_width
     rwa [MultiRadialFiniteCover.outside_card] at H
   have hCy : C.rank ≤ Fintype.card U := C.rank_le_card_height
-  refine ⟨w,v,(A.submatrix r e).det,hd,?_,hrC,hBx,hBy,hCx,hCy,hzv,hzu,?_⟩
+  refine ⟨w,v,(A.submatrix r e).det,hd,?_,hc,hrC,hBx,hBy,hCx,hCy,hzv,hzu,?_⟩
   · change pivotSize d+B.transpose.rank+C.rank+z=M.rank
     omega
   · exact MarkedSchurReconstruction.recovers (Q w) r e (Xrect w) (Yrect w) (Z w)
@@ -252,7 +269,7 @@ theorem radial_open [∀ s,Fintype (T s)] [Fintype U]
     {R : Type} [Fintype R] (G : ℕ) (hG : ∀ s,Fintype.card (T s) ≤ G)
     (hAxis : Nonempty (Axis T U))
     (hb : ∀ c x y z : ℕ,c+x+y+z ≤ H →
-      c ≤ Fintype.card (Marked T) →
+      c ≤ Fintype.card (Marked T) → (G=1 → c=0) →
       x ≤ Fintype.card (Marked T)-c → x ≤ Fintype.card U →
       y ≤ Fintype.card (Marked T)-c → y ≤ Fintype.card U →
       z ≤ Fintype.card U-x → z ≤ Fintype.card U-y →
@@ -272,9 +289,14 @@ theorem radial_open [∀ s,Fintype (T s)] [Fintype U]
   have hcover (M : Matrix (Axis T U) (Axis T U) ℂ) (hM : M ∈ C₀) (hn : M ≠ 0) :
       ∃ (w : K) (u : Param w.val → ℂ) (q : Param w.val) (a : ℂ),
         u q=1 ∧ a ≠ 0 ∧ ∀ i j,eval u (chart w.val i j)=a*M i j := by
-    obtain ⟨w,v,a,ha,hr,hc,hx,hxu,hy,hyu,hzx,hzy,he⟩ := covers M hM.1 hM.2
+    obtain ⟨w,v,a,ha,hr,hrmarked,hc,hx,hxu,hy,hyu,hzx,hzy,he⟩ := covers M hM.1 hM.2
+    have hc0 : G=1 → c w=0 := by
+      intro hg
+      have hz := marked_zero_of_singleton M hM.1 (fun s => hg ▸ hG s)
+      rw [hz,Matrix.rank_zero] at hrmarked
+      exact hrmarked.symm
     have hcard : Nat.card (Param w) ≤ Fintype.card R :=
-      (card_le w G hG).trans (hb _ _ _ _ (hr.trans_le hM.2) hc hx hxu hy hyu hzx hzy)
+      (card_le w G hG).trans (hb _ _ _ _ (hr.trans_le hM.2) hc hc0 hx hxu hy hyu hzx hzy)
     have hentry : ∃ i j,eval v (chart w i j) ≠ 0 := by
       by_contra! h
       apply hn

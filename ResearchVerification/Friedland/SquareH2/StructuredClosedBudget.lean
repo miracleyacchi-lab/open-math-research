@@ -67,7 +67,7 @@ theorem radial_open {S U R : Type} {T : S → Type}
           StructuredMinrankCover.carrier M → M.rank ≤ H →
           (∀ r,(∑ i,∑ j,M i j*v (r,.inl i)*v (r,.inr j))=0) → M=0 := by
   apply StructuredMinrankCover.radial_open (H:=H) G hG hAxis
-  intro c x y z hr hc hx hxu hy hyu hzx hzy
+  intro c x y z hr hc _ hx hxu hy hyu hzx hzy
   have HH := cost_closed (Fintype.card (StructuredMinrankCover.Marked T))
     (Fintype.card U) G H c x y z hGpos hHk hHu hgap hr hc hx hxu hy hyu hzx hzy
   exact_mod_cast HH.trans hbudget
