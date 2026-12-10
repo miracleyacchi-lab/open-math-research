@@ -517,3 +517,5 @@ import ResearchVerification.Friedland.SquareH2.ActualLocalMatrixBridge
 import ResearchVerification.Friedland.SquareH2.PairLocalRealization
 import ResearchVerification.Friedland.SquareH2.ScheduleLabelRealization
 import ResearchVerification.Friedland.SquareH2.EvenScheduleRealization
+import ResearchVerification.Friedland.SquareH2.EvenTailArithmetic
+import ResearchVerification.Friedland.SquareH2.EvenTailSchedule
