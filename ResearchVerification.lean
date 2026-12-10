@@ -653,3 +653,4 @@ import ResearchVerification.Friedland.SquareH2.GridAnchor7
 import ResearchVerification.Friedland.SquareH2.GridAnchor9
 import ResearchVerification.Friedland.SquareH2.GridAnchor11
 import ResearchVerification.Friedland.SquareH2.SmallOddGridAnchors
+import ResearchVerification.Friedland.SquareH2.OddFixedAllocation
