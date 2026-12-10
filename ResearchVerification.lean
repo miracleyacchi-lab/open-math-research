@@ -480,3 +480,4 @@ import ResearchVerification.Friedland.SquareH2.GroupBasisSelection
 import ResearchVerification.Friedland.SquareH2.GroupNonbasisPivot
 import ResearchVerification.Friedland.SquareH2.GroupZPivot
 import ResearchVerification.Friedland.SquareH2.GroupParameterBudget
+import ResearchVerification.Friedland.SquareH2.GroupChartComposition
