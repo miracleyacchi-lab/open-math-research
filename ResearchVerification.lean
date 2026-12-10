@@ -407,3 +407,9 @@ import ResearchVerification.Friedland.SquareH2.Tile013Block2
 import ResearchVerification.Friedland.SatelliteJetDataTile013
 import ResearchVerification.Friedland.SquareH2.GroupBasisPivot
 import ResearchVerification.Friedland.SquareH2.ParallelAffinePivot
+import ResearchVerification.Friedland.SquareH2.CrossTile000
+import ResearchVerification.Friedland.SquareH2.CrossTile004
+import ResearchVerification.Friedland.SquareH2.CrossTile008
+import ResearchVerification.Friedland.SquareH2.CrossTile012
+import ResearchVerification.Friedland.SquareH2.CrossTile016
+import ResearchVerification.Friedland.SquareH2.CrossTile020

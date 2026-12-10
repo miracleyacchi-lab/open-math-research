@@ -54,6 +54,43 @@ def inverse {b c r s e : ℕ} (v : Array ℤ) :
     Matrix (Col b c r s e) (Row b c) ℤ :=
   fun i j => entry v (3*b*c) (colIndex i) (rowIndex j)
 
+/-- Explicit column enumeration, including empty marked families. -/
+def colCode (b c r s e : ℕ) :
+    Col b c r s e ≃ Fin (r*c+(s*b+e*3)) :=
+  let tail : (Fin s × Fin b) ⊕ (Fin e × Fin 3) ≃ Fin (s*b+e*3) :=
+    (finProdFinEquiv.sumCongr finProdFinEquiv).trans finSumFinEquiv
+  (finProdFinEquiv.sumCongr tail).trans finSumFinEquiv
+
+/-- Direct finite recursion for exact integer sums. This avoids
+reducing a large dependent Fintype enumeration in a literal proof. -/
+def sumFin : (n : ℕ) → (Fin n → ℤ) → ℤ
+  | 0,_ => 0
+  | n+1,f => f 0+sumFin n (fun i => f i.succ)
+
+theorem sumFin_eq (n : ℕ) (f : Fin n → ℤ) :
+    sumFin n f=∑ i,f i := by
+  induction n with
+  | zero => simp [sumFin]
+  | succ n ih =>
+    rw [sumFin,Fin.sum_univ_succ,ih]
+
+def productFin {b c r s e : ℕ} (d : Data b c r s e) (v : Array ℤ)
+    (i j : Fin (3*(b*c))) : ℤ :=
+  sumFin (r*c+(s*b+e*3)) (fun k =>
+    matrix d ((rowCode b c).symm i) ((colCode b c r s e).symm k)*
+      inverse (b:=b) (c:=c) (r:=r) (s:=s) (e:=e) v
+        ((colCode b c r s e).symm k) ((rowCode b c).symm j))
+
+/-- The recursive computation is exactly the original matrix product. -/
+theorem productFin_eq {b c r s e : ℕ} (d : Data b c r s e) (v : Array ℤ)
+    (i j : Row b c) :
+    productFin d v (rowCode b c i) (rowCode b c j)=
+      (matrix d*inverse (b:=b) (c:=c) (r:=r) (s:=s) (e:=e) v) i j := by
+  rw [productFin,sumFin_eq,Matrix.mul_apply]
+  simp only [Equiv.symm_apply_apply]
+  exact (colCode b c r s e).symm.sum_comp (fun k =>
+    matrix d i k*inverse (b:=b) (c:=c) (r:=r) (s:=s) (e:=e) v k j)
+
 def supports (kind t j : ℕ) : Bool :=
   if kind=0 then j==t else if kind=1 then j/2==t/3 else true
 
@@ -151,6 +188,7 @@ theorem prefix_rank {b c r s e l : ℕ} (d : Data b c r s e)
 #print axioms prefix_rank
 
 
+#print axioms productFin_eq
 #print axioms checked
 
 end ResearchVerification.Friedland.SatelliteCrossCertificates
