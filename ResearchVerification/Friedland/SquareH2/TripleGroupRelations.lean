@@ -31,27 +31,40 @@ def oldRef (t i : Fin g) (a : Old t i) : Ref g := by
   · exact (⟨a.val,a.isLt.trans t.isLt⟩,0)
   · refine (i,⟨a.val+1,?_⟩)
     have h := a.isLt
-    by_cases hi : i < t <;> simp [hi] at h <;> omega
+    change a.val < (if i < t then 2 else 0) at h
+    by_cases hi : i < t
+    · rw [if_pos hi] at h
+      omega
+    · rw [if_neg hi] at h
+      omega
 
 def newRef (t i : Fin g) (a : New t i) : Ref g :=
   (t,⟨a.val,by
     have h := a.isLt
-    by_cases hi : i=t <;> simp [hi] at h <;> omega⟩)
+    change a.val < (if i=t then 3 else 1) at h
+    by_cases hi : i=t
+    · rw [if_pos hi] at h
+      exact h
+    · rw [if_neg hi] at h
+      omega⟩)
 
 theorem oldRef_lt (t i : Fin g) (a : Old t i) : (oldRef t i a).1 < t := by
   rcases a with a|a
   · exact a.isLt
-  · by_contra! h
+  · change i < t
+    by_contra h
     have H := a.isLt
-    have hi : ¬i < t := by exact h
-    simp [hi] at H
+    change a.val < (if i < t then 2 else 0) at H
+    rw [if_neg h] at H
+    omega
 
 theorem newRef_time (t i : Fin g) (a : New t i) : (newRef t i a).1=t := rfl
 
 theorem newRef_dir_injective (t i : Fin g) :
     Function.Injective (fun a : New t i => (newRef t i a).2) := by
   intro a b H
-  exact Fin.ext (congrArg Fin.val H)
+  apply Fin.ext
+  exact congrArg (fun a : Fin 3 => a.val) H
 
 noncomputable def row [Fintype J] (F : Fin 3 → Matrix I J ℂ)
     (y : Fin g → J → ℂ) (a : Ref g) : I → ℂ :=
@@ -85,9 +98,9 @@ theorem step_loss_bound [Fintype I] [Fintype J]
     intro i hi
     have hn := Finset.ne_of_mem_erase hi
     simpa [hn] using loss_le F y t i
-  simp only [Finset.sum_const,Finset.card_erase_of_mem (Finset.mem_univ t),
-    Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,mul_one] at H
-  omega
+  have hsum : (∑ _i ∈ Finset.univ.erase t,(1 : ℕ))=g-1 := by simp
+  rw [hsum] at H
+  exact Nat.add_le_add_right H _
 
 /-- Finite data plus genuine coefficient parameters of one actual
 failed-row relation. No coefficient for the omitted row is added. -/
@@ -112,7 +125,9 @@ theorem exists_relation [Fintype I] [Fintype J]
   classical
   have hex : ∃ i : Fin g,0 < loss F y t i := by
     by_contra! H
-    have H0 (i : Fin g) : loss F y t i=0 := by omega
+    have H0 (i : Fin g) : loss F y t i=0 := by
+      have hi := H i
+      omega
     unfold stepLoss at hbad
     simp [H0] at hbad
   have hchoose : ∃ i : Fin g,0 < loss F y t i ∧
@@ -169,8 +184,9 @@ theorem exists_relation [Fintype I] [Fintype J]
     omega
   have hstep := step_loss_bound F y t
   have hcost : k+stepLoss F y t ≤ 2*g+1 := by
-    rcases hown with rfl|hown
-    · simp at hk hcount
+    rcases hown with heq|hown
+    · subst i
+      simp at hk hcount
       have ht := t.isLt
       omega
     · by_cases heq : i=t
