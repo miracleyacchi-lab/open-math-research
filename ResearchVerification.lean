@@ -671,3 +671,4 @@ import ResearchVerification.Friedland.SquareH2.OddLiteralExceptions
 import ResearchVerification.Friedland.SquareH2.CompactElimination1013
 import ResearchVerification.Friedland.SquareH2.HeadCoreJointLift
 import ResearchVerification.Friedland.SquareH2.HeadCorePackedCheck
+import ResearchVerification.Friedland.SquareH2.HeadCoreFactorPort
