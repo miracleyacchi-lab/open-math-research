@@ -502,3 +502,4 @@ import ResearchVerification.Friedland.SquareH2.AffineRowRankChart
 import ResearchVerification.Friedland.SquareH2.ZeroCornerCharts
 import ResearchVerification.Friedland.SquareH2.SatelliteOrderedPrefixAssembly
 import ResearchVerification.Friedland.SquareH2.NormalizedChartExclusion
+import ResearchVerification.Friedland.SquareH2.MarkedBlockCharts
