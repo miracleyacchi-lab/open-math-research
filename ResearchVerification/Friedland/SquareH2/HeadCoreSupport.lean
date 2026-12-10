@@ -9,6 +9,8 @@ namespace ResearchVerification.Friedland.SquareH2.HeadCoreSupport
 open GroupedCollisionGlue
 open scoped BigOperators
 
+section General
+
 variable {K I B R H : Type*} [Field K] [Fintype I] [Fintype B]
 
 def inside (block : B → Option H) (b : Option H) (j : B) : Prop :=
@@ -36,7 +38,7 @@ def Supported (block : B → Option H) (owner : R → Option H)
 /-- One actual local test contains all three pure-point arms in its
 head/core support, and the mixed-point arms restricted to that same
 support. At b=none it contains the common core itself. -/
-def LocalTest (block : B → Option H) (owner : R → Option H)
+def LocalTest (_block : B → Option H) (owner : R → Option H)
     (X : R → I → K) (Y Z : R → B → K) (b : Option H)
     (G : I × B × B → K) : Prop :=
   ∀ t, owner t=b ∨ owner t=none →
@@ -50,6 +52,7 @@ def CrossTest (owner : R → Option H)
   (∀ t, owner t=some c → ∀ v : B → K, eval3 G (X t) v (Z t)=0) ∧
   (∀ t, owner t=some b → ∀ w : B → K, eval3 G (X t) (Y t) w=0)
 
+omit [Fintype B] in
 theorem supported_local (block : B → Option H) (owner : R → Option H)
     (V : R → B → K) (hv : Supported block owner V)
     (t : R) (b : Option H) (ht : owner t=b ∨ owner t=none)
@@ -191,6 +194,11 @@ theorem conormal_zero (block : B → Option H) (owner : R → Option H)
           (cross_of_conormal block owner X Y Z hy hz F hF h0 b c)
         simpa [cut,crossRegion,hj,hk] using congrFun hG q
 
+end General
+
+-- GenericSquareGrowth.Spans uses Type (universe zero). Preserve the
+-- universe-polymorphic local/conormal lemmas above.
+variable {I B R : Type} {H : Type*} [Fintype I] [Fintype B]
 variable [Fintype R] [DecidableEq I] [DecidableEq B]
 
 theorem spans (block : B → Option H) (owner : R → Option H)
