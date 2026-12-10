@@ -20,7 +20,7 @@ noncomputable def axisCode : Axis I U ≃ Fin (Fintype.card (Axis I U)) :=
 
 noncomputable def markedCode : Fin (Fintype.card I) ↪ Fin (Fintype.card (Axis I U)) :=
   ⟨fun i => axisCode (U:=U) (.inl ((Fintype.equivFin I).symm i)),
-    fun i j H => (Fintype.equivFin I).symm.injective
+    fun _i _j H => (Fintype.equivFin I).symm.injective
       (Sum.inl.inj ((axisCode (U:=U)).injective H))⟩
 
 noncomputable def varsCode :
@@ -62,7 +62,7 @@ theorem scalar_open (t : I → ℂ) (H : ℕ)
       N (markedCode (I:=I) (U:=U) i) (markedCode (I:=I) (U:=U) i)=0 := by
     change M (e.symm (e (.inl ((Fintype.equivFin I).symm i))))
       (e.symm (e (.inl ((Fintype.equivFin I).symm i))))=0
-    rw [Equiv.symm_apply_apply,Equiv.symm_apply_apply]
+    simp only [Equiv.symm_apply_apply]
     change (∑ l,a l*F (l,.inl ((Fintype.equivFin I).symm i),
       .inl ((Fintype.equivFin I).symm i)))=0
     simp [hF.1]
@@ -79,13 +79,14 @@ theorem scalar_open (t : I → ℂ) (H : ℕ)
           v (r.symm i,.inl (e.symm j))*v (r.symm i,.inr k))
       _ = ∑ j : Axis I U,∑ k : Axis I U,M j k*
           v (r.symm i,.inl j)*v (r.symm i,.inr k) :=
-        e.symm.sum_comp _
+        e.symm.sum_comp (fun j : Axis I U => ∑ k : Axis I U,
+          M j k*v (r.symm i,.inl j)*v (r.symm i,.inr k))
       _ = 0 := contraction_radial F v hr a (r.symm i)
   have hz := hgood (v ∘ V) hv N hN hd hrad
   ext i j
   have h := congrFun (congrFun hz (e i)) (e j)
   change M (e.symm (e i)) (e.symm (e j))=0 at h
-  simpa only [Equiv.symm_apply_apply] using h
+  simpa only [Equiv.symm_apply_apply,Matrix.zero_apply] using h
 
 /-- Exact common-open minrank on the local pair kernel, using the
 total number of radial pairs rather than the number of external
@@ -100,9 +101,9 @@ theorem minrank_open (t : I → ℂ)
       ∀ v : Points I U R → ℂ,eval v Q ≠ 0 →
         ∀ F : Tensor I U,Conditions t F → Radial v F → F ≠ 0 →
           MultiRadialSelection.Minrank (fun l i j => F (l,i,j)) := by
-  obtain ⟨A,hA,ha⟩ := scalar_open (R:=R) t 1 (by omega) (by omega)
+  obtain ⟨A,hA,ha⟩ := scalar_open (U:=U) (R:=R) t 1 (by omega) (by omega)
     (by simpa only [one_mul,two_mul] using hbudget)
-  obtain ⟨B,hB,hb⟩ := PairLocalMinrank.rank_one_open (R:=R) t hs
+  obtain ⟨B,hB,hb⟩ := PairLocalMinrank.rank_one_open (U:=U) (R:=R) t hs
   refine ⟨A*B,mul_ne_zero hA hB,?_⟩
   intro v hv F hF hr hn a hdir
   rw [map_mul] at hv
