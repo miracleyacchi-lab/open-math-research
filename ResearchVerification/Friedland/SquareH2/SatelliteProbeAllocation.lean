@@ -41,7 +41,7 @@ theorem start_succ (cap : ℕ → ℕ) (E i : ℕ) :
   rw [prefix_succ]
   omega
 
-theorem count_le (cap : ℕ → ℕ) (E i : ℕ) : count cap E i≤cap i :=
+theorem count_le (cap : ℕ → ℕ) (E i : ℕ) : count cap E i ≤ cap i :=
   Nat.min_le_right _ _
 
 theorem sum_count (cap : ℕ → ℕ) (E n : ℕ) :
@@ -51,7 +51,7 @@ theorem sum_count (cap : ℕ → ℕ) (E n : ℕ) :
   | succ n ih => rw [Finset.sum_range_succ,ih,start_succ]
 
 theorem sum_count_le (cap : ℕ → ℕ) (E n : ℕ) :
-    (∑ i ∈ Finset.range n,count cap E i)≤E := by
+    (∑ i ∈ Finset.range n,count cap E i) ≤ E := by
   rw [sum_count]
   exact Nat.min_le_left _ _
 
@@ -59,7 +59,7 @@ theorem sum_count_le (cap : ℕ → ℕ) (E n : ℕ) :
 def embed (cap : ℕ → ℕ) (E i : ℕ) : Fin (count cap E i) ↪ Fin E where
   toFun p := ⟨start cap E i+p.val,by
     have H := start_succ cap E i
-    have H' : start cap E (i+1)≤E := Nat.min_le_left _ _
+    have H' : start cap E (i+1) ≤ E := Nat.min_le_left _ _
     have hp := p.isLt
     omega⟩
   inj' := by
@@ -69,13 +69,13 @@ def embed (cap : ℕ → ℕ) (E i : ℕ) : Fin (count cap E i) ↪ Fin E where
     change start cap E i+p.val=start cap E i+q.val at h
     omega
 
-theorem embed_lt (cap : ℕ → ℕ) (E i j : ℕ) (hij : i<j)
+theorem embed_lt (cap : ℕ → ℕ) (E i j : ℕ) (hij : i < j)
     (p : Fin (count cap E i)) (q : Fin (count cap E j)) :
-    (embed cap E i p).val<(embed cap E j q).val := by
+    (embed cap E i p).val <(embed cap E j q).val := by
   have H := start_succ cap E i
-  have H' := start_mono cap E (show i+1≤j by omega)
+  have H' := start_mono cap E (show i+1 ≤ j by omega)
   have hp := p.isLt
-  change start cap E i+p.val<start cap E j+q.val
+  change start cap E i+p.val < start cap E j+q.val
   omega
 
 /-- All selected labels are distinct across sector boundaries too. -/

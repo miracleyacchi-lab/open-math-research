@@ -163,7 +163,7 @@ nonnegativity has been established. -/
 noncomputable def rows (L : Layout) (s : Sector L) : ℕ := (rowZ L s).toNat
 noncomputable def deficits (L : Layout) (s : Sector L) : ℕ := (deficitZ L s).toNat
 
-theorem row_nonneg (L : Layout) (s : Sector L) : 0≤rowZ L s := by
+theorem row_nonneg (L : Layout) (s : Sector L) : 0 ≤ rowZ L s := by
   classical
   unfold rowZ push
   apply Finset.sum_nonneg
@@ -178,7 +178,7 @@ theorem sum_rows (L : Layout) : (∑ s,rows L s)=3*(width L)^2 := by
     exact sum_rowZ L
   exact_mod_cast H
 
-theorem sum_deficits (L : Layout) (hn : ∀ s,0≤deficitZ L s) :
+theorem sum_deficits (L : Layout) (hn : ∀ s,0 ≤ deficitZ L s) :
     (∑ s,deficits L s)+marks L*(2*width L+1)=3*(width L)^2 := by
   have H : (∑ s : Sector L,(deficits L s:ℤ))=
       3*(width L:ℤ)^2-(marks L:ℤ)*(2*(width L:ℤ)+1) := by
@@ -196,7 +196,7 @@ section Prefix
 outside the original index type. The ceiling is needed only on the
 last joint sector. -/
 noncomputable def cap {n : ℕ} (D : Fin (n+1) → ℕ) (i : ℕ) : ℕ :=
-  if hi : i<n+1 then (D ⟨i,hi⟩+2)/3 else 0
+  if hi : i < n+1 then (D ⟨i,hi⟩+2)/3 else 0
 
 theorem cap_at {n : ℕ} (D : Fin (n+1) → ℕ) (i : Fin (n+1)) :
     cap D i.val=(D i+2)/3 := by
@@ -255,10 +255,10 @@ noncomputable def need {n : ℕ} (R D : Fin (n+1) → ℕ)
 /-- Global sum of local rank targets, with no loss from the last
 one or two external directions. -/
 theorem sum_need {n : ℕ} (R D : Fin (n+1) → ℕ) (E : ℕ)
-    (hfit : ∀ i,D i≤R i) (hdiv : ∀ i : Fin n,D i.castSucc%3=0) :
+    (hfit : ∀ i,D i ≤ R i) (hdiv : ∀ i : Fin n,D i.castSucc%3=0) :
     (∑ i,need R D E i)=
       min (∑ i,R i) ((∑ i,R i)-(∑ i,D i)+3*E) := by
-  have hd : (∑ i,D i)≤∑ i,R i := Finset.sum_le_sum (fun i _ => hfit i)
+  have hd : (∑ i,D i) ≤∑ i,R i := Finset.sum_le_sum (fun i _ => hfit i)
   have H (i : Fin (n+1)) : need R D E i+D i=R i+gain D E i := by
     unfold need
     have h := hfit i

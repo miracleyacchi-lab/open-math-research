@@ -41,7 +41,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Strict foundation and rank accounting builds (repair round 3, symbolic fiber classification; no large certificate evaluation)
+      - name: Strict foundation and rank accounting builds (repair round 4, support comparison parsing and arithmetic; no large certificate evaluation)
         shell: bash
         run: |
           set -euo pipefail

@@ -41,14 +41,14 @@ theorem residual_val (L : Layout) :
   omega
 
 theorem residual_isSatellite (L : Layout) : isSatellite L (residualBlock L) := by
-  change L.ordinary<L.ordinary+L.full+1
+  change L.ordinary < L.ordinary+L.full+1
   omega
 
 theorem sat_ne_anchor (L : Layout) (b : Block L) (hb : isSatellite L b) :
     b≠anchorBlock L := by
   intro H
   rw [H] at hb
-  change L.ordinary<0 at hb
+  change L.ordinary < 0 at hb
   omega
 
 /-- Early encodings are injective on the actual bounded pairs. -/
@@ -61,14 +61,14 @@ theorem early_injective (L : Layout) :
     by_contra hn
     rcases lt_or_gt_of_ne hn with hp|hq
     · have hlt : p.1.val+1 ≤ q.1.val := by
-        change p.1.val<q.1.val at hp
+        change p.1.val < q.1.val at hp
         omega
       have hm := Nat.mul_le_mul_right (blocks L) hlt
       unfold early at H
       rw [Nat.add_mul,one_mul] at hm
       omega
     · have hlt : q.1.val+1 ≤ p.1.val := by
-        change q.1.val<p.1.val at hq
+        change q.1.val < p.1.val at hq
         omega
       have hm := Nat.mul_le_mul_right (blocks L) hlt
       unfold early at H
@@ -82,7 +82,7 @@ theorem early_injective (L : Layout) :
   exact Prod.ext hfst hsnd
 
 theorem encode_pure_lt (L : Layout) (p : Pair L) :
-    encode L (.inl p)<jet (blocks L) 0 := by
+    encode L (.inl p) < jet (blocks L) 0 := by
   unfold encode
   split
   · exact late_lt _ _ _ p.1.isLt p.2.isLt
@@ -137,24 +137,24 @@ theorem home_encode (L : Layout) (p : Pair L) :
       rw [residual_val]
     · have hj0 : j.val≠0 := fun H => hj ((anchor_iff L j).mpr H)
       by_cases hs : isSatellite L j
-      · have H : L.ordinary<j.val := hs
+      · have H : L.ordinary < j.val := hs
         simp [home,key,encode,anchorBlock,hj,hj0,hs,H]
-      · have H : ¬L.ordinary<j.val := hs
+      · have H : ¬L.ordinary < j.val := hs
         simp [home,key,encode,anchorBlock,hj,hj0,hs,H]
   · have hi0 : i.val≠0 := fun H => hi ((anchor_iff L i).mpr H)
     by_cases hj : j=anchorBlock L
     · subst j
       by_cases hs : isSatellite L i
-      · have H : L.ordinary<i.val := hs
+      · have H : L.ordinary < i.val := hs
         simp [home,key,encode,anchorBlock,hi,hi0,hs,H]
-      · have H : ¬L.ordinary<i.val := hs
+      · have H : ¬L.ordinary < i.val := hs
         simp [home,key,encode,anchorBlock,hi,hi0,hs,H]
     · have hj0 : j.val≠0 := fun H => hj ((anchor_iff L j).mpr H)
       have he : i.val=j.val ↔ i=j := ⟨Fin.ext,congrArg Fin.val⟩
       by_cases hjet : i=j ∧ isSatellite L i
-      · have H : i.val=j.val ∧ L.ordinary<i.val := ⟨congrArg Fin.val hjet.1,hjet.2⟩
+      · have H : i.val=j.val ∧ L.ordinary < i.val := ⟨congrArg Fin.val hjet.1,hjet.2⟩
         simp [home,key,encode,hi,hj,hi0,hj0,hjet,H]
-      · have H : ¬(i.val=j.val ∧ L.ordinary<i.val) :=
+      · have H : ¬(i.val=j.val ∧ L.ordinary < i.val) :=
           fun H => hjet ⟨he.mp H.1,H.2⟩
         simp [home,key,encode,hi,hj,hi0,hj0,hjet,H]
 
@@ -206,14 +206,14 @@ theorem pure_diag_ordinary (L : Layout) (i : Block L)
   have hs : ¬isSatellite L i := by
     intro hs
     simp [key,hn,hs] at H
-  change ¬L.ordinary<i.val at hs
+  change ¬L.ordinary < i.val at hs
   exact ⟨by omega,by omega⟩
 
 theorem pure_earlier (L : Layout) (p : Pair L) (H : key L p=.inl p) :
-    (homePair L p).val+1<sectorCount L := by
+    (homePair L p).val+1 < sectorCount L := by
   rw [home_encode,H]
   have h := encode_pure_lt L p
-  have hN : 2≤ blocks L := by unfold blocks; omega
+  have hN : 2 ≤ blocks L := by unfold blocks; omega
   unfold sectorCount jet at *
   omega
 
@@ -270,13 +270,13 @@ theorem jet_fiber (L : Layout) (S : Block L) (hs : isSatellite L S)
   rw [home_eq_iff,jet_self L S hs,jet_key_iff L S hs]
 
 theorem full_earlier (L : Layout) (q : Fin L.full) :
-    (sector L (fullBlock L q) (fullBlock L q)).val+1<sectorCount L := by
+    (sector L (fullBlock L q) (fullBlock L q)).val+1 < sectorCount L := by
   have hs : isSatellite L (fullBlock L q) := by
-    change L.ordinary<L.ordinary+1+q.val
+    change L.ordinary < L.ordinary+1+q.val
     omega
-  change (homePair L (fullBlock L q,fullBlock L q)).val+1<_
+  change (homePair L (fullBlock L q,fullBlock L q)).val+1 <_
   rw [home_encode,jet_self L _ hs]
-  change jet (blocks L) (L.ordinary+1+q.val)+1<_
+  change jet (blocks L) (L.ordinary+1+q.val)+1 <_
   unfold sectorCount jet blocks
   have hq := q.isLt
   omega

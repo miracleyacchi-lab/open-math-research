@@ -633,3 +633,5 @@ import ResearchVerification.Friedland.SquareH2.SatelliteRawIntegration
 import ResearchVerification.Friedland.SquareH2.SatelliteSectorFibers
 import ResearchVerification.Friedland.SquareH2.SatelliteTileCases
 import ResearchVerification.Friedland.SquareH2.SatelliteBudgetPlan
+import ResearchVerification.Friedland.SquareH2.OddFiniteIntegration
+import ResearchVerification.Friedland.SquareH2.SquareH2Endpoint

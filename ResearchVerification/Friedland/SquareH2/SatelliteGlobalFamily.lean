@@ -44,7 +44,7 @@ noncomputable def matrix (L : Layout) (E : ℕ) (a b : Fin E → Block L) :
   actual L E (xp L E) (yp L E) (zp L E) (up L E a) (vp L E b)
 
 theorem zero_before (L : Layout) (E : ℕ) (a b : Fin E → Block L)
-    (q : Rows L) (c : Col L E) (H : rowHome L q<colHome L E a b c) :
+    (q : Rows L) (c : Col L E) (H : rowHome L q < colHome L E a b c) :
     matrix L E a b q c=0 := by
   classical
   apply actual_zero_before L E (xp L E) (yp L E) (zp L E)
@@ -187,7 +187,7 @@ theorem tile_rank_of_entries (L : Layout) (E : ℕ)
     (hc : ∀ c,colHome L E a b (cc c)=i)
     (w : Param L E → ℂ) (A : Matrix Q U ℂ)
     (he : ∀ q c,(matrix L E a b).map (eval w) (rr q) (cc c)=A q c) :
-    A.rank≤((tile (matrix L E a b) (rowHome L) (colHome L E a b) i).map (eval w)).rank := by
+    A.rank ≤((tile (matrix L E a b) (rowHome L) (colHome L E a b) i).map (eval w)).rank := by
   classical
   let B := (tile (matrix L E a b) (rowHome L) (colHome L E a b) i).map (eval w)
   let r' (q : Q) : Fiber (rowHome L) i := ⟨rr q,hr q⟩
@@ -203,8 +203,8 @@ placing every tile in the common actual family. -/
 theorem global_rank (L : Layout) (E : ℕ) (a b : Fin E → Block L)
     (k : Fin (sectorCount L) → ℕ)
     (h : ∀ i,∃ w : Param L E → ℂ,
-      k i≤((tile (matrix L E a b) (rowHome L) (colHome L E a b) i).map (eval w)).rank) :
-    ∃ w : Param L E → ℂ,(∑ i,k i)≤((matrix L E a b).map (eval w)).rank :=
+      k i ≤((tile (matrix L E a b) (rowHome L) (colHome L E a b) i).map (eval w)).rank) :
+    ∃ w : Param L E → ℂ,(∑ i,k i) ≤((matrix L E a b).map (eval w)).rank :=
   rank_of_homes (matrix L E a b) (rowHome L) (colHome L E a b) k
     (zero_before L E a b) h
 

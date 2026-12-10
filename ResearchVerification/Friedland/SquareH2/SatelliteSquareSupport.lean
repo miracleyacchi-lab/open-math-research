@@ -22,81 +22,49 @@ def jet (N i : ℕ) := 2*N*N+i
 def home (N k i j : ℕ) : ℕ :=
   if i=0 then
     if j=0 then jet N (N-1)
-    else if k<j then jet N j else late N i j
+    else if k < j then jet N j else late N i j
   else if j=0 then
-    if k<i then jet N i else late N i j
-  else if i=j ∧ k<i then jet N i else early N i j
+    if k < i then jet N i else late N i j
+  else if i=j ∧ k < i then jet N i else early N i j
 
-theorem early_lt (N i j : ℕ) (hi : i<N) (hj : j<N) :
-    early N i j<N*N := by
+theorem early_lt (N i j : ℕ) (hi : i < N) (hj : j < N) :
+    early N i j < N*N := by
   unfold early
   calc
     i*N+j < (i+1)*N := by rw [Nat.add_mul,one_mul]; omega
     _ ≤ N*N := Nat.mul_le_mul_right N (by omega)
 
-theorem late_lt (N i j : ℕ) (hi : i<N) (hj : j<N) :
-    late N i j<jet N 0 := by
+theorem late_lt (N i j : ℕ) (hi : i < N) (hj : j < N) :
+    late N i j < jet N 0 := by
   have H := early_lt N i j hi hj
-  unfold late jet
+  simp only [late,jet,Nat.mul_assoc,add_zero]
   omega
 
-theorem early_le_jet (N i j z : ℕ) (hi : i<N) (hj : j<N) :
-    early N i j≤jet N z := by
+theorem early_le_jet (N i j z : ℕ) (hi : i < N) (hj : j < N) :
+    early N i j ≤ jet N z := by
   have H := early_lt N i j hi hj
-  unfold jet
+  simp only [jet,Nat.mul_assoc]
   omega
 
-theorem home_bound (N k i j : ℕ) (hi : i<N) (hj : j<N) :
-    home N k i j≤jet N (N-1) := by
+theorem home_bound (N k i j : ℕ) (hi : i < N) (hj : j < N) :
+    home N k i j ≤ jet N (N-1) := by
   have h₁ := early_lt N i j hi hj
-  have h₂ := late_lt N i j hi hj
   unfold home
-  split_ifs <;> unfold jet at * <;> omega
+  split_ifs <;> simp only [jet,late,Nat.mul_assoc] at * <;> omega
 
-/-- Replacing a satellite by its anchor on the left cannot move an
-entry into an earlier sector. -/
-theorem move_left (N k i j : ℕ) (hi : i<N) (hj : j<N) (hk : k<i) :
-    home N k i j≤home N k 0 j := by
-  have h0 : i≠0 := by omega
-  by_cases hz : j=0
-  · subst j
-    simp only [home,if_neg h0,if_pos rfl,if_pos hk]
-    unfold jet
-    omega
-  · by_cases hsat : k<j
-    · by_cases he : i=j
-      · subst j
-        simp [home,h0,hk]
-      · have hn : ¬(i=j ∧ k<i) := fun h => he h.1
-        simpa only [home,if_neg h0,if_neg hz,if_neg hn,if_pos rfl,if_pos hsat]
-          using early_le_jet N i j j hi hj
-    · have hn : ¬(i=j ∧ k<i) := by omega
-      simp only [home,if_neg h0,if_neg hz,if_neg hn,if_pos rfl,if_neg hsat]
-      have H := early_lt N i j hi hj
-      unfold late early at *
-      omega
+/-- Moving one satellite factor to the anchor cannot move the
+literal tangent column to an earlier sector. -/
+theorem move_left (N k i j : ℕ) (hi : i < N) (hj : j < N) (hk : k < i) :
+    home N k i j ≤ home N k 0 j := by
+  have h₁ := early_lt N i j hi hj
+  unfold home
+  split_ifs <;> simp only [jet,late,Nat.mul_assoc] at * <;> omega
 
-/-- The corresponding right-coordinate statement. -/
-theorem move_right (N k i j : ℕ) (hi : i<N) (hj : j<N) (hk : k<j) :
-    home N k i j≤home N k i 0 := by
-  have h0 : j≠0 := by omega
-  by_cases hz : i=0
-  · subst i
-    simp only [home,if_pos rfl,if_neg h0,if_pos hk]
-    unfold jet
-    omega
-  · by_cases hsat : k<i
-    · by_cases he : i=j
-      · subst i
-        simp [home,h0,hk]
-      · have hn : ¬(i=j ∧ k<i) := fun h => he h.1
-        simpa only [home,if_neg hz,if_neg h0,if_neg hn,if_pos rfl,if_pos hsat]
-          using early_le_jet N i j i hi hj
-    · have hn : ¬(i=j ∧ k<i) := by omega
-      simp only [home,if_neg hz,if_neg h0,if_neg hn,if_pos rfl,if_neg hsat]
-      have H := early_lt N i j hi hj
-      unfold late early at *
-      omega
+theorem move_right (N k i j : ℕ) (hi : i < N) (hj : j < N) (hk : k < j) :
+    home N k i j ≤ home N k i 0 := by
+  have h₁ := early_lt N i j hi hj
+  unfold home
+  split_ifs <;> simp only [jet,late,Nat.mul_assoc] at * <;> omega
 
 def sectorCount (L : Layout) : ℕ := jet (blocks L) (blocks L-1)+1
 
@@ -113,12 +81,12 @@ def Move (L : Layout) (p q : Block L) : Prop :=
 
 theorem sector_mono (L : Layout) (i j i' j' : Block L)
     (hi : Move L i i') (hj : Move L j j') :
-    sector L i j≤sector L i' j' := by
-  have hleft : sector L i j≤sector L i' j := by
+    sector L i j ≤ sector L i' j' := by
+  have hleft : sector L i j ≤ sector L i' j := by
     rcases hi with rfl|⟨hs,rfl⟩
     · exact le_rfl
     · exact move_left (blocks L) L.ordinary i.val j.val i.isLt j.isLt hs
-  have hright : sector L i' j≤sector L i' j' := by
+  have hright : sector L i' j ≤ sector L i' j' := by
     rcases hj with rfl|⟨hs,rfl⟩
     · exact le_rfl
     · exact move_right (blocks L) L.ordinary i'.val j.val i'.isLt j.isLt hs
@@ -157,7 +125,7 @@ def Supported (L : Layout) (y : Fin (marks L) → Fin (width L) → R) : Prop :=
 theorem own_zero_before (L : Layout) (x : Fin (marks L) → Fin 3 → R)
     (y z : Fin (marks L) → Fin (width L) → R)
     (hy : Supported L y) (hz : Supported L z)
-    (q : Rows L) (c : OwnCol L) (h : rowHome L q<ownHome L c) :
+    (q : Rows L) (c : OwnCol L) (h : rowHome L q < ownHome L c) :
     ownEntry L x y z q c=0 := by
   classical
   rcases c with ⟨p,l|j|k⟩
@@ -188,7 +156,7 @@ theorem probe_zero_before (L : Layout) (i j : Block L)
     (y z : Fin (width L) → R)
     (hy : ProbeAllowed L i y) (hz : ProbeAllowed L j z)
     (p q : Fin (width L))
-    (h : sector L (blockOfCoord L p) (blockOfCoord L q)<sector L i j) :
+    (h : sector L (blockOfCoord L p) (blockOfCoord L q) < sector L i j) :
     y p*z q=0 := by
   classical
   by_cases h₁ : Move L i (blockOfCoord L p)
@@ -222,7 +190,7 @@ theorem actual_zero_before (L : Layout) (E : ℕ)
     (hy : Supported L y) (hz : Supported L z)
     (hu : ∀ p,ProbeAllowed L (a p) (u p))
     (hv : ∀ p,ProbeAllowed L (b p) (v p))
-    (q : Rows L) (c : Col L E) (h : rowHome L q<colHome L E a b c) :
+    (q : Rows L) (c : Col L E) (h : rowHome L q < colHome L E a b c) :
     actual L E x y z u v q c=0 := by
   rcases c with c|⟨p,l⟩
   · exact own_zero_before L x y z hy hz q c h
@@ -248,17 +216,17 @@ tile ranks on the SAME underlying polynomial matrix. -/
 theorem rank_of_homes {n : ℕ}
     (M : Matrix Q D (MvPolynomial P ℂ)) (rh : Q → Fin n) (ch : D → Fin n)
     (k : Fin n → ℕ)
-    (hz : ∀ q c,rh q<ch c → M q c=0)
-    (hlocal : ∀ i,∃ x : P → ℂ,k i≤((tile M rh ch i).map (eval x)).rank) :
-    ∃ x : P → ℂ,(∑ i,k i)≤(M.map (eval x)).rank := by
+    (hz : ∀ q c,rh q < ch c → M q c=0)
+    (hlocal : ∀ i,∃ x : P → ℂ,k i ≤((tile M rh ch i).map (eval x)).rank) :
+    ∃ x : P → ℂ,(∑ i,k i) ≤(M.map (eval x)).rank := by
   classical
   let I (i : Fin n) := Fiber rh i
   let U (i : Fin n) := Fiber ch i
-  letI (i : Fin n) : Fintype (I i) := inferInstanceAs (Fintype (Fiber rh i))
-  letI (i : Fin n) : Fintype (U i) := inferInstanceAs (Fintype (Fiber ch i))
+  let (i : Fin n) : Fintype (I i) := inferInstanceAs (Fintype (Fiber rh i))
+  let (i : Fin n) : Fintype (U i) := inferInstanceAs (Fintype (Fiber ch i))
   let N : Matrix (Σ i,I i) (Σ i,U i) (MvPolynomial P ℂ) :=
     M.submatrix (fun p => p.2.val) (fun p => p.2.val)
-  have hzero (b d : Fin n) (hbd : b<d) (i : I b) (j : U d) :
+  have hzero (b d : Fin n) (hbd : b < d) (i : I b) (j : U d) :
       N ⟨b,i⟩ ⟨d,j⟩=0 := by
     apply hz
     rw [i.property,j.property]

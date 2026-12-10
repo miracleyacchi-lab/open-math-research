@@ -26,9 +26,9 @@ theorem ordinary_index (L : Layout) (i : Block L) (hi : isOrdinary L i) :
 theorem full_index (L : Layout) (i : Block L)
     (hi : isSatellite L i) (hr : i≠residualBlock L) :
     ∃ q : Fin L.full,i=fullBlock L q := by
-  have h₀ : L.ordinary<i.val := hi
+  have h₀ : L.ordinary < i.val := hi
   have h₁ := i.isLt
-  change i.val<L.ordinary+L.full+2 at h₁
+  change i.val < L.ordinary+L.full+2 at h₁
   have hn : i.val≠L.ordinary+L.full+1 := fun H => hr (Fin.ext H)
   refine ⟨⟨i.val-L.ordinary-1,by omega⟩,?_⟩
   apply Fin.ext
@@ -36,7 +36,7 @@ theorem full_index (L : Layout) (i : Block L)
   omega
 
 theorem ordinary_positive (L : Layout) (i : Block L) (hi : isOrdinary L i) :
-    0<L.ordinary := by
+    0 < L.ordinary := by
   have h₀ := hi.1
   have h₁ := hi.2
   omega
@@ -64,7 +64,7 @@ theorem neither_ordinary_nor_anchor (L : Layout) (i : Block L)
 /-- Exact finite profile lookup when the other block is a genuine
 ordinary triple. Width zero is handled separately, and the
 width-six/eight-mark anchor cannot coexist with an ordinary block. -/
-theorem against_ordinary (L : Layout) (i : Block L) (hO : 0<L.ordinary) :
+theorem against_ordinary (L : Layout) (i : Block L) (hO : 0 < L.ordinary) :
     (bw L i=0 ∧ bm L i=0) ∨
     ∃ k : Fin 22,(profile k).b=bw L i ∧ (profile k).c=3 ∧
       (profile k).r=bm L i ∧ (profile k).s=3 := by
@@ -122,8 +122,8 @@ structure Located (L : Layout) (s : Sector L) where
   shape : TileCase L s i j R D
   row_eq : rowZ L s=(R:ℤ)
   deficit_eq : deficitZ L s=(D:ℤ)
-  fit : D≤ R
-  divisible : s.val+1<sectorCount L → D%3=0
+  fit : D ≤ R
+  divisible : s.val+1 < sectorCount L → D%3=0
 
 theorem row_pure (L : Layout) (p : Pair L) (H : key L p=.inl p) :
     rowZ L (homePair L p)=rowCharge L p :=
@@ -163,7 +163,7 @@ theorem forward (L : Layout) (i j : Block L) (H : key L (i,j)=.inl (i,j))
     (hr : (profile k).r=bm L i) (hs : (profile k).s=bm L j) :
     Nonempty (Located L (sector L i j)) := by
   have hc' := profile_card k
-  have hR : 3*(profile k).e≤3*((profile k).b*(profile k).c) := by
+  have hR : 3*(profile k).e ≤ 3*((profile k).b*(profile k).c) := by
     omega
   refine ⟨⟨i,j,_,_,TileCase.forward i j hne k hb hc hr hs,?_,?_,hR,?_⟩⟩
   · change rowZ L (homePair L (i,j))=_
@@ -185,7 +185,7 @@ theorem reverse (L : Layout) (i j : Block L) (H : key L (i,j)=.inl (i,j))
     (hr : (profile k).s=bm L i) (hs : (profile k).r=bm L j) :
     Nonempty (Located L (sector L i j)) := by
   have hc' := profile_card k
-  have hR : 3*(profile k).e≤3*((profile k).b*(profile k).c) := by
+  have hR : 3*(profile k).e ≤ 3*((profile k).b*(profile k).c) := by
     omega
   refine ⟨⟨i,j,_,_,TileCase.reverse i j hne k hb hc hr hs,?_,?_,hR,?_⟩⟩
   · change rowZ L (homePair L (i,j))=_
@@ -272,7 +272,7 @@ theorem full_charge (L : Layout) (q : Fin L.full) :
   let S := fullBlock L q
   let A := anchorBlock L
   have hS : isSatellite L S := by
-    change L.ordinary<L.ordinary+1+q.val
+    change L.ordinary < L.ordinary+1+q.val
     omega
   have hne : S≠A := sat_ne_anchor L S hS
   have hr : S≠residualBlock L := by
@@ -333,11 +333,11 @@ theorem joint_charge (L : Layout) :
       SatelliteJetLibrary.anchorCorank]
 
 theorem full_bounds (a : Fin 4) :
-    crossDeficit a≤ Profiles.crossRows a ∧ crossDeficit a%3=0 := by
+    crossDeficit a ≤ Profiles.crossRows a ∧ crossDeficit a%3=0 := by
   fin_cases a <;> decide +revert
 
 theorem joint_bounds (a : Fin 4) (j : Fin 3) :
-    jointDeficit a j 0≤ Profiles.jointRows a j := by
+    jointDeficit a j 0 ≤ Profiles.jointRows a j := by
   fin_cases a <;> fin_cases j <;> decide +revert
 
 theorem full (L : Layout) (q : Fin L.full) :

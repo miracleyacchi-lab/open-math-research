@@ -1,0 +1,19 @@
+{
+  "workstream": "SQUARE-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2"
+  ],
+  "definition_blob": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+  "result_type": "integrate existing 508 odd schedules into literal H2 endpoint; repair observed support compiler diagnostics",
+  "mathematical_status": "source integration only; exact odd endpoint still assumes eleven literal exceptions, two analytic regimes, small odd axes",
+  "lean_status": "SatelliteSquareLayout and SatelliteCrossOrientation individually strict compiled at 1ca73f2; support repair and new endpoints uncompiled; full kernel verification pending",
+  "official_status": "H1 PR227367 open; H2 unsubmitted",
+  "start_commit": "1ca73f200acfce820c1675886ba073ad6d284d64",
+  "dependencies": {
+    "overmark": "c49edf4a8632bca3a8770a314000135fce08d6a0",
+    "paper": "b4599651be74c44b1c81be732c967e5feb382652",
+    "growth": "3cd1afc0e06c8e4650c1f83699e8575d223314fa",
+    "anchors": "03995deb845102a0839e3693a22c8dc1966e6853",
+    "even": "EvenAnalyticClosure.lean"
+  }
+}

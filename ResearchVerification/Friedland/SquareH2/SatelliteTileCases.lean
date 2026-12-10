@@ -88,9 +88,9 @@ matrix invertibility, genericity, factor existence or geometry. -/
 structure BudgetPlan (L : Layout) where
   left : Sector L → Block L
   right : Sector L → Block L
-  nonnegative : ∀ s,0≤deficitZ L s
-  fit : ∀ s,deficits L s≤rows L s
-  divisible : ∀ s : Sector L,s.val+1<sectorCount L → deficits L s%3=0
+  nonnegative : ∀ s,0 ≤ deficitZ L s
+  fit : ∀ s,deficits L s ≤ rows L s
+  divisible : ∀ s : Sector L,s.val+1 < sectorCount L → deficits L s%3=0
   classify : ∀ s,TileCase L s (left s) (right s) (rows L s) (deficits L s)
 
 

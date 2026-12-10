@@ -24,9 +24,9 @@ The input is only its actual numerical placement and allocated
 probe prefix. No new geometric assumption. -/
 theorem local_rank (L : Layout) (E : ℕ) (a b : Fin E → Block L)
     {s : Sector L} {i j : Block L} {R D : ℕ} (hc : TileCase L s i j R D)
-    (l : ℕ) (hl : l≤(D+2)/3) (ep : Fin l ↪ Fin E)
+    (l : ℕ) (hl : l ≤(D+2)/3) (ep : Fin l ↪ Fin E)
     (hp : ∀ p,a (ep p)=i ∧ b (ep p)=j) :
-    ∃ w : Param L E → ℂ,R-D+min (3*l) D≤
+    ∃ w : Param L E → ℂ,R-D+min (3*l) D ≤
       ((tile (matrix L E a b) (rowHome L) (colHome L E a b) s).map (eval w)).rank := by
   classical
   cases hc with
@@ -35,14 +35,14 @@ theorem local_rank (L : Layout) (E : ℕ) (a b : Fin E → Block L)
     obtain ⟨w,hw⟩ := SatelliteJetBlocks.ordinary_tile L q E l a b ep hp (by omega)
     exact ⟨w,by omega⟩
   | forward i j hne k hb hc hr hs =>
-    have hl' : l≤(profile k).e := by omega
+    have hl' : l ≤(profile k).e := by omega
     obtain ⟨w,hw⟩ := SatelliteCrossBlocks.from_blocks L E a b i j hne k l hl'
       hb hc hr hs ep hp
     have H := SatelliteCrossLibrary.profile_card k
     rw [← hb,← hc,← hr,← hs] at hw
     exact ⟨w,by omega⟩
   | reverse i j hne k hb hc hr hs =>
-    have hl' : l≤(profile k).e := by omega
+    have hl' : l ≤(profile k).e := by omega
     obtain ⟨w,hw⟩ := SatelliteCrossBlocks.reverse_blocks L E a b i j hne k l hl'
       hb hc hr hs ep hp
     have H := SatelliteCrossLibrary.profile_card k
@@ -52,18 +52,18 @@ theorem local_rank (L : Layout) (E : ℕ) (a b : Fin E → Block L)
     obtain ⟨w,hw⟩ := SatelliteMicroCross.macro_cross L E a b i j hne u v hwi hwj hmi hmj
     exact ⟨w,by simpa using hw⟩
   | full q =>
-    have hl' : l≤(crossProfile L.anchor).p := by rwa [Profiles.cross_cap]
+    have hl' : l ≤(crossProfile L.anchor).p := by rwa [Profiles.cross_cap]
     obtain ⟨w,hw⟩ := SatelliteJetBlocks.full_tile L q E l a b ep hp hl'
     change prefixCount (SatelliteJetLibrary.anchorWidth L.anchor) 3 0 l
       (crossProfile L.anchor).baseRank (crossProfile L.anchor).fillRank-
-        3*(SatelliteJetLibrary.anchorWidth L.anchor)*(SatelliteJetLibrary.anchorWidth L.anchor)≤_ at hw
+        3*(SatelliteJetLibrary.anchorWidth L.anchor)*(SatelliteJetLibrary.anchorWidth L.anchor) ≤_ at hw
     rw [Profiles.cross_count] at hw
     exact ⟨w,hw⟩
   | joint =>
-    have hl' : l≤(jointProfile L.anchor L.residual 0).p := by rwa [Profiles.joint_cap]
+    have hl' : l ≤(jointProfile L.anchor L.residual 0).p := by rwa [Profiles.joint_cap]
     obtain ⟨w,hw⟩ := SatelliteJetBlocks.joint_tile L E l a b ep hp hl'
     change prefixCount (SatelliteJetLibrary.anchorWidth L.anchor) L.residual.val 0 l
-      (jointProfile L.anchor L.residual 0).baseRank 0≤_ at hw
+      (jointProfile L.anchor L.residual 0).baseRank 0 ≤_ at hw
     rw [Profiles.joint_count] at hw
     exact ⟨w,hw⟩
 
@@ -73,7 +73,7 @@ width and every external prefix has the original expected mixed rank.
 The local ranks are supplied by the actual finite witnesses above. -/
 theorem rank_of_plan (L : Layout) (P : BudgetPlan L) (E : ℕ) :
     ∃ (a b : Fin E → Block L) (w : Param L E → ℂ),
-      min (3*(width L)^2) (marks L*(2*width L+1)+3*E)≤
+      min (3*(width L)^2) (marks L*(2*width L+1)+3*E) ≤
         ((matrix L E a b).map (eval w)).rank := by
   classical
   let last := jet (blocks L) (blocks L-1)
@@ -85,15 +85,15 @@ theorem rank_of_plan (L : Layout) (P : BudgetPlan L) (E : ℕ) :
   have hdiv (i : Fin last) : D i.castSucc%3=0 := by
     apply P.divisible i.castSucc
     have hi := i.isLt
-    change i.val+1<last+1
+    change i.val+1 < last+1
     omega
   have hlocal (s : Sector L) : ∃ w : Param L E → ℂ,
-      need R D E s≤((tile (matrix L E a b) (rowHome L)
+      need R D E s ≤((tile (matrix L E a b) (rowHome L)
         (colHome L E a b) s).map (eval w)).rank := by
     let l := SatelliteProbeAllocation.count c E s.val
-    have hl : l≤(deficits L s+2)/3 := by
+    have hl : l ≤(deficits L s+2)/3 := by
       have H := SatelliteProbeAllocation.count_le c E s.val
-      change l≤cap D s.val at H
+      change l ≤ cap D s.val at H
       rw [cap_at] at H
       exact H
     obtain ⟨w,hw⟩ := local_rank L E a b (P.classify s) l hl
