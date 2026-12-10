@@ -109,7 +109,7 @@ theorem recover_of_rank [Fintype I] [Fintype J]
     (A : I → J → MvPolynomial P ℂ) (b : I → MvPolynomial P ℂ)
     (x : P → ℂ) (v : J → ℂ)
     (hv : Matrix.mulVec (fun i j => eval x (A i j)) v=fun i => eval x (b i))
-    (k : ℕ) (hk : k≤Matrix.rank (fun i j => eval x (A i j))) :
+    (k : ℕ) (hk : k ≤ Matrix.rank (fun i j => eval x (A i j))) :
     ∃ (r : Fin k ↪ I) (e : Fin k ↪ J),
       eval (pack e x v) (den A r e) ≠ 0 ∧
         ∀ j,eval (pack e x v) (numerator A b r e j)=

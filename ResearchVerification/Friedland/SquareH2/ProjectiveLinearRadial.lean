@@ -27,7 +27,7 @@ noncomputable def value [Fintype K] (B : Coeff K J C d)
 
 noncomputable def chart [Fintype K] (B : Coeff K J C d) (q : K) :
     Family (Param q) J C d :=
-  fun l i j => ∑ k,coord q k*C (B k l i j)
+  fun l i j => ∑ k,coord q k*MvPolynomial.C (B k l i j)
 
 theorem coord_eval (f : K → ℂ) (q : K) (hq : f q ≠ 0) (k : K) :
     eval (fun a : Param q => f a.val/f q) (coord q k)=f k/f q := by

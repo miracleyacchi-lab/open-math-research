@@ -29,12 +29,12 @@ theorem contraction_diagonal (s t : Fin m → ℂ) (F : Tensor (Fin m))
 /-- The total-pair ambient gate and the finite lost-support detector
 hold on the same tuple. No extra m radial pairs are spent. -/
 theorem ambient_rank_open (s t : Fin m → ℂ) (hg : Good s t)
-    (hm : 3≤m) (H : ℕ) (hH : 0<H) (hHm : H≤m)
-    (hbudget : H*(2*m-H)≤m+E) (hE : 2*(m-1)≤E) :
-    ∃ Q : MvPolynomial (Points m E) ℂ,Q≠0 ∧
-      ∀ v : Points m E → ℂ,eval v Q≠0 →
+    (hm : 3 ≤ m) (H : ℕ) (hH : 0 < H) (hHm : H ≤ m)
+    (hbudget : H*(2*m-H) ≤ m+E) (hE : 2*(m-1) ≤ E) :
+    ∃ Q : MvPolynomial (Points m E) ℂ,Q ≠ 0 ∧
+      ∀ v : Points m E → ℂ,eval v Q ≠ 0 →
         ∀ F : Tensor (Fin m),Conditions s t F → Radial v F → F≠0 →
-          ∀ x : Vec,x≠0 → H<(contraction F x).rank := by
+          ∀ x : Vec,x≠0 → H < (contraction F x).rank := by
   classical
   obtain ⟨A,hA,hamb⟩ := NormalizedAmbientMinrank.normalized_open
     (m:=m) (E:=E) H hH hHm hbudget
@@ -67,11 +67,11 @@ theorem ambient_rank_open (s t : Fin m → ℂ) (hg : Good s t)
 /-- The exact ambient total-pair rank-two exclusion implies the
 intrinsic three-plane minrank required by multi-equation incidence. -/
 theorem three_minrank_open (s t : Fin m → ℂ) (hg : Good s t)
-    (hm : 3≤m) (hE : 4*m-4≤m+E) :
-    ∃ Q : MvPolynomial (Points m E) ℂ,Q≠0 ∧
-      ∀ v : Points m E → ℂ,eval v Q≠0 →
+    (hm : 3 ≤ m) (hE : 4*m-4 ≤ m+E) :
+    ∃ Q : MvPolynomial (Points m E) ℂ,Q ≠ 0 ∧
+      ∀ v : Points m E → ℂ,eval v Q ≠ 0 →
         ∀ F : Tensor (Fin m),Conditions s t F → Radial v F → F≠0 →
-          ∀ x : Vec,x≠0 → 3≤(contraction F x).rank := by
+          ∀ x : Vec,x≠0 → 3 ≤ (contraction F x).rank := by
   obtain ⟨Q,hQ,hgood⟩ := ambient_rank_open (E:=E) s t hg hm 2
     (by omega) (by omega) (by omega) (by omega)
   refine ⟨Q,hQ,?_⟩
@@ -82,7 +82,7 @@ theorem three_minrank_open (s t : Fin m → ℂ) (hg : Good s t)
 of all three actual slices, using the transpose convention in
 MultiRadialSelection.combination. -/
 theorem three_intrinsic (F : Tensor (Fin m)) (c : ℂ) (hc : c≠0)
-    (hf : ∀ x : Vec,x≠0 → 3≤(contraction F x).rank) :
+    (hf : ∀ x : Vec,x≠0 → 3 ≤ (contraction F x).rank) :
     MultiRadialSelection.Minrank (fun l : Fin 3 => fun i j => c*F (l,i,j)) := by
   intro a ha
   have he : MultiRadialSelection.combination
@@ -107,7 +107,7 @@ theorem family_minrank (s t : Fin m → ℂ) (p : TripleLowRankCover.Pattern m H
     (u : TripleLowRankCover.Params p → ℂ) (F : Tensor (Fin m))
     (c : ℂ) (hc : c≠0)
     (hu : ∀ l i j,eval u (TripleLowRankCover.chart s t p l i j)=c*F (l,i,j))
-    (hf : ∀ x : Vec,x≠0 → 3≤(contraction F x).rank) :
+    (hf : ∀ x : Vec,x≠0 → 3 ≤ (contraction F x).rank) :
     MultiRadialSelection.Minrank (evalFamily (family s t p) u) := by
   have he : evalFamily (family s t p) u =
       fun l : Fin 3 => fun i j => c*F (l,i,j) := by
@@ -142,12 +142,12 @@ set_option maxHeartbeats 1000000 in
 radial count. It does not assert local overmark corank or global
 grouped detector, which require their own proofs. -/
 theorem rank_open (s t : Fin m → ℂ) (hg : Good s t)
-    (hm : 3≤m) (hH : H≤m-1)
-    (hE : 4*m-4≤m+E) (hbudget : budget m H≤3*E) :
-    ∃ Q : MvPolynomial (Points m E) ℂ,Q≠0 ∧
-      ∀ v : Points m E → ℂ,eval v Q≠0 →
+    (hm : 3 ≤ m) (hH : H ≤ m-1)
+    (hE : 4*m-4 ≤ m+E) (hbudget : budget m H ≤ 3*E) :
+    ∃ Q : MvPolynomial (Points m E) ℂ,Q ≠ 0 ∧
+      ∀ v : Points m E → ℂ,eval v Q ≠ 0 →
         ∀ F : Tensor (Fin m),Conditions s t F → Radial v F → F≠0 →
-          ∀ x : Vec,x≠0 → H<(contraction F x).rank := by
+          ∀ x : Vec,x≠0 → H < (contraction F x).rank := by
   classical
   obtain ⟨A,hA,hmin⟩ := three_minrank_open (E:=E) s t hg hm hE
   let K := {p : TripleLowRankCover.Pattern m H //
@@ -186,14 +186,14 @@ theorem rank_open (s t : Fin m → ℂ) (hg : Good s t)
 The total radial count includes the m normalized own marks. The
 common-open conclusion is the same in all three branches. -/
 theorem rank_open_of_gate (s t : Fin m → ℂ) (hg : Good s t)
-    (hm : 3≤m) (hH : 0<H) (hHm : H≤m-1)
-    (htotal : 3*m+2≤m+E)
-    (hgate : H*(2*m-H)≤m+E ∨ budget m H≤2*E ∨
-      (4*m-4≤m+E ∧ budget m H≤3*E)) :
-    ∃ Q : MvPolynomial (Points m E) ℂ,Q≠0 ∧
-      ∀ v : Points m E → ℂ,eval v Q≠0 →
+    (hm : 3 ≤ m) (hH : 0 < H) (hHm : H ≤ m-1)
+    (htotal : 3*m+2 ≤ m+E)
+    (hgate : H*(2*m-H) ≤ m+E ∨ budget m H ≤ 2*E ∨
+      (4*m-4 ≤ m+E ∧ budget m H ≤ 3*E)) :
+    ∃ Q : MvPolynomial (Points m E) ℂ,Q ≠ 0 ∧
+      ∀ v : Points m E → ℂ,eval v Q ≠ 0 →
         ∀ F : Tensor (Fin m),Conditions s t F → Radial v F → F≠0 →
-          ∀ x : Vec,x≠0 → H<(contraction F x).rank := by
+          ∀ x : Vec,x≠0 → H < (contraction F x).rank := by
   rcases hgate with ha|h2|⟨ha,h3⟩
   · exact ambient_rank_open (E:=E) s t hg hm H hH (by omega) ha (by omega)
   · exact TripleTwoRadialGate.rank_open s t hg hm hHm (by omega) h2

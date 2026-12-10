@@ -17,8 +17,8 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - group: incidence
-            modules: MultiRadialIncidence
+          - group: affine-pivot
+            modules: SquareH2.AffinePivotChart
           - group: triple-gates
             modules: TripleMinrankOpen TripleLowRankCover TripleTwoRadialGate TripleOddArithmeticGate
           - group: normalized-three-gate
@@ -54,7 +54,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (symbolic-only, independent of finite tiles)
+      - name: Isolate strict module builds in this group (symbolic round 2, repaired modules)
         shell: bash
         run: |
           set -euo pipefail

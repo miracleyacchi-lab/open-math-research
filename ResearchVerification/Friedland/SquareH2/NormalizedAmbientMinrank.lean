@@ -117,16 +117,16 @@ theorem basis_image (Y : Mat m) (k : Fin m) :
 theorem bilinear_basis (M : Mat m) (k : Fin m) :
     bilinear M (basis k) (basis k)=M k k := by
   rw [bilinear_eq_sum]
-  simp [basis,Pi.single_apply,mul_ite,ite_mul]
+  simp [basis,Pi.single_apply,mul_ite]
 
 /-- Every scalar matrix satisfying the fixed own diagonal equations
 and the E external radial equations is zero if its rank is <=H,
 on a nonempty polynomial open of the normalized external factors. -/
-theorem normalized_open (H : ℕ) (hH : 0<H) (hm : H≤m)
+theorem normalized_open (H : ℕ) (hH : 0 < H) (hm : H ≤ m)
     (hbudget : H*(2*m-H) ≤ m+E) :
-    ∃ Q : MvPolynomial (External m E) ℂ,Q≠0 ∧
-      ∀ v : External m E → ℂ,eval v Q≠0 →
-        ∀ M : Mat m,M.rank≤H → (∀ i,M i i=0) →
+    ∃ Q : MvPolynomial (External m E) ℂ,Q ≠ 0 ∧
+      ∀ v : External m E → ℂ,eval v Q ≠ 0 →
+        ∀ M : Mat m,M.rank ≤ H → (∀ i,M i i=0) →
           (∀ r,(∑ i,∑ j,M i j*v (r,.inl i)*v (r,.inr j))=0) → M=0 := by
   classical
   obtain ⟨P,hP,hgood⟩ := AmbientMinrank.radial_minrank_open
@@ -136,7 +136,7 @@ theorem normalized_open (H : ℕ) (hH : 0<H) (hm : H≤m)
     (by simpa only [Fintype.card_sum,Fintype.card_fin,two_mul] using hbudget)
   let PY := (ownPoly (m:=m) (E:=E) true).det
   let PZ := (ownPoly (m:=m) (E:=E) false).det
-  have hprod : P*PY*PZ≠0 :=
+  have hprod : P*PY*PZ ≠ 0 :=
     mul_ne_zero (mul_ne_zero hP (own_det_nonzero true)) (own_det_nonzero false)
   have hex : ∃ w : Full m E → ℂ,eval w (P*PY*PZ)≠0 := by
     by_contra! h
@@ -150,11 +150,11 @@ theorem normalized_open (H : ℕ) (hH : 0<H) (hm : H≤m)
   let Y : Mat m := (ownPoly true).map (eval w)
   let Z : Mat m := (ownPoly false).map (eval w)
   have hY : IsUnit Y.det := isUnit_iff_ne_zero.mpr (by
-    change ((ownPoly true).map (eval w)).det≠0
+    change ((ownPoly true).map (eval w)).det ≠ 0
     rw [← own_det_eval]
     exact right_ne_zero_of_mul (left_ne_zero_of_mul hw))
   have hZ : IsUnit Z.det := isUnit_iff_ne_zero.mpr (by
-    change ((ownPoly false).map (eval w)).det≠0
+    change ((ownPoly false).map (eval w)).det ≠ 0
     rw [← own_det_eval]
     exact right_ne_zero_of_mul hw)
   let v₀ : External m E → ℂ := fun q => q.2.elim
@@ -169,7 +169,7 @@ theorem normalized_open (H : ℕ) (hH : 0<H) (hm : H≤m)
       rw [Matrix.mulVec_mulVec,Matrix.mul_nonsing_inv Y hY,Matrix.one_mulVec]
     · change Z.mulVec (Z⁻¹.mulVec (fun k => w (.inr r,.inr k))) j=_
       rw [Matrix.mulVec_mulVec,Matrix.mul_nonsing_inv Z hZ,Matrix.one_mulVec]
-  have hQ : pull Y Z P≠0 := by
+  have hQ : pull Y Z P ≠ 0 := by
     intro hz
     have he := pull_eval Y Z P v₀
     rw [hz,map_zero,hjoin] at he
@@ -178,7 +178,7 @@ theorem normalized_open (H : ℕ) (hH : 0<H) (hm : H≤m)
   intro v hv M hr hd hrad
   rw [pull_eval] at hv
   let A : Mat m := Y.transpose⁻¹*M*Z⁻¹
-  have hA : A.rank≤H :=
+  have hA : A.rank ≤ H :=
     (Matrix.rank_mul_le_left _ _).trans ((Matrix.rank_mul_le_right _ _).trans hr)
   have hYt : IsUnit Y.transpose.det := by simpa only [Matrix.det_transpose] using hY
   have hAZ : A*Z=Y.transpose⁻¹*M := by
