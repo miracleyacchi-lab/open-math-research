@@ -17,26 +17,16 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - group: group-chart
-            modules: SquareH2.GroupLayoutSelection SquareH2.GroupChartCover
-          - group: grouped-pair
-            modules: SquareH2.SharedPairGroups SquareH2.PairGroupedDetector SquareH2.GroupedScheduleCapacity
-          - group: triple-defect
-            modules: SquareH2.TripleGroupRelations
-          - group: triple-chart
-            modules: SquareH2.TripleGroupYPivot SquareH2.TripleGroupZRank SquareH2.TripleGroupZPivot SquareH2.TripleGroupChartCover
-          - group: triple-detector
-            modules: SquareH2.TripleGroupedDetector
-          - group: structured-rank
-            modules: SquareH2.AffineRowRankChart SquareH2.ZeroCornerStripRank SquareH2.ZeroCornerCharts
-          - group: structured-cover
-            modules: SquareH2.MarkedBlockCharts SquareH2.MarkedSchurReconstruction SquareH2.StructuredChartScaling SquareH2.StructuredMinrankCover SquareH2.StructuredClosedBudget SquareH2.PairStructuredMinrank
-          - group: satellite-assembly
-            modules: SatelliteTriangularTiles SquareH2.SatelliteOrderedPrefixAssembly
-          - group: total-pair-corank
-            modules: SquareH2.PartialNormalizedAmbient SquareH2.PairPartialAmbient SquareH2.PairCorankTotalBudget
-          - group: pair-schedule
-            modules: SquareH2.PairKernelGroupAssembly SquareH2.PairScheduleLocal
+          - group: pair-group
+            modules: SquareH2.GroupChartCover SquareH2.SharedPairGroups SquareH2.PairGroupedDetector SquareH2.GroupedScheduleCapacity
+          - group: triple-group
+            modules: SquareH2.TripleGroupYPivot SquareH2.TripleGroupZRank SquareH2.TripleGroupZPivot SquareH2.TripleGroupChartCover SquareH2.TripleGroupedDetector
+          - group: structured-gate
+            modules: SquareH2.ZeroCornerStripRank SquareH2.ZeroCornerCharts SquareH2.MarkedBlockCharts SquareH2.MarkedSchurReconstruction SquareH2.StructuredChartScaling SquareH2.StructuredMinrankCover SquareH2.StructuredClosedBudget SquareH2.PairStructuredMinrank
+          - group: local-realization
+            modules: SquareH2.ActualLocalMatrixBridge SquareH2.PairLocalRealization
+          - group: total-pair-and-schedule
+            modules: SquareH2.PartialNormalizedAmbient SquareH2.PairPartialAmbient SquareH2.PairCorankTotalBudget SquareH2.PairKernelGroupAssembly SquareH2.PairScheduleLocal
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -66,7 +56,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (symbolic round 12, exact total pair corank and local schedule integration)
+      - name: Isolate strict module builds in this group (symbolic round 13, submission-path local realization and logged repairs)
         shell: bash
         run: |
           set -euo pipefail

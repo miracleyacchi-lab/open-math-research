@@ -1,5 +1,6 @@
 import ResearchVerification.Friedland.SquareH2.ActualLocalMatrixBridge
-import ResearchVerification.Friedland.SquareH2.PairScheduleLocal
+import ResearchVerification.Friedland.SquareH2.PairLocalMinrank
+import ResearchVerification.Friedland.SquareH2.GroupChartCover
 import ResearchVerification.Friedland.PairOwnActual
 
 /-! The actual local pair witness in the common global parameter
