@@ -22,7 +22,6 @@ variable [Fintype S] [∀ s,Fintype (T s)]
 /-- Rank of the actual dependent block diagonal equals the sum
 of the ranks. Construct actual left and right inverses for its
 row factorizations, including the rank-zero blocks. -/
-open scoped Classical in
 theorem rank_eq (M : ∀ s,Matrix (T s) (T s) ℂ) :
     (Matrix.blockDiagonal' M).rank=∑ s,(M s).rank := by
   classical
@@ -38,14 +37,15 @@ theorem rank_eq (M : ∀ s,Matrix (T s) (T s) ℂ) :
     ext i j
     change (∑ a : T s,(if a=e s i then (1:ℂ) else 0)*A s a j)=_
     rw [Finset.sum_eq_single (e s i)]
-    · simpa only [if_pos rfl,one_mul,Matrix.one_apply] using hA s i j
+    · simpa only [if_true,one_mul,Matrix.one_apply] using hA s i j
     · intro a _ ha
       simp [ha]
     · simp
   have hD (s : S) : (D s).rank=Fintype.card (Fin (M s).rank) := by
     apply le_antisymm (D s).rank_le_card_height
-    rw [Fintype.card_fin,hCD s]
-    exact Matrix.rank_mul_le_right _ _
+    rw [Fintype.card_fin]
+    have hh : (M s).rank=(C s*D s).rank := congrArg Matrix.rank (hCD s)
+    exact hh.le.trans (Matrix.rank_mul_le_right _ _)
   choose R hDR using fun s => AffineRowRankChart.right_inverse (D s) (hD s)
   let C₀ := Matrix.blockDiagonal' C
   let D₀ := Matrix.blockDiagonal' D
@@ -57,11 +57,15 @@ theorem rank_eq (M : ∀ s,Matrix (T s) (T s) ℂ) :
     funext s
     exact hCD s
   have hL : L₀*C₀=1 := by
-    rw [← Matrix.blockDiagonal'_mul,show (fun s => L s*C s)=1 from funext hLC,
-      Matrix.blockDiagonal'_one]
+    rw [← Matrix.blockDiagonal'_mul]
+    have h : (fun s => L s*C s)=fun s => (1 : Matrix (Fin (M s).rank) (Fin (M s).rank) ℂ) :=
+      _root_.funext hLC
+    rw [h,Matrix.blockDiagonal'_one]
   have hR : D₀*R₀=1 := by
-    rw [← Matrix.blockDiagonal'_mul,show (fun s => D s*R s)=1 from funext hDR,
-      Matrix.blockDiagonal'_one]
+    rw [← Matrix.blockDiagonal'_mul]
+    have h : (fun s => D s*R s)=fun s => (1 : Matrix (Fin (M s).rank) (Fin (M s).rank) ℂ) :=
+      _root_.funext hDR
+    rw [h,Matrix.blockDiagonal'_one]
   have hI : L₀*(Matrix.blockDiagonal' M)*R₀=1 := by
     rw [hM,← Matrix.mul_assoc L₀ C₀ D₀,hL,Matrix.one_mul,hR]
   apply le_antisymm
@@ -80,11 +84,24 @@ abbrev Pattern (h : S → ℕ) := ∀ s,Fin (h s) ↪ T s
 abbrev Param {h : S → ℕ} (e : Pattern (T:=T) h) :=
   Σ s,AffineRowRankChart.Param (J:=T s) (e s)
 
+noncomputable def localChart {h : S → ℕ} (e : Pattern (T:=T) h)
+    (s : S) : Matrix (T s) (T s) (MvPolynomial (Param e) ℂ) :=
+  fun i j => rename (Sigma.mk s) (AffineRowRankChart.chart (e s) i j)
+
 noncomputable def chart {h : S → ℕ} (e : Pattern (T:=T) h) :
-    Matrix (Σ s,T s) (Σ s,T s) (MvPolynomial (Param e) ℂ) := by
+    Matrix (Σ s,T s) (Σ s,T s) (MvPolynomial (Param e) ℂ) :=
+  Matrix.blockDiagonal' (localChart e)
+
+theorem chart_diag {h : S → ℕ} (e : Pattern (T:=T) h) (s : S) (i j : T s) :
+    chart e ⟨s,i⟩ ⟨s,j⟩=rename (Sigma.mk s) (AffineRowRankChart.chart (e s) i j) := by
   classical
-  exact Matrix.blockDiagonal' (fun s i j =>
-    rename (Sigma.mk s) (AffineRowRankChart.chart (e s) i j))
+  exact Matrix.blockDiagonal'_apply_eq (localChart e) s i j
+
+theorem chart_off {h : S → ℕ} (e : Pattern (T:=T) h)
+    (s t : S) (i : T s) (j : T t) (hne : s ≠ t) :
+    chart e ⟨s,i⟩ ⟨t,j⟩=0 := by
+  classical
+  exact Matrix.blockDiagonal'_apply_ne (localChart e) i j hne
 
 /-- Cover the actual marked matrix, with its actual block ranks. -/
 theorem covers [Fintype S] [∀ s,Fintype (T s)]
@@ -98,14 +115,12 @@ theorem covers [Fintype S] [∀ s,Fintype (T s)]
   rintro ⟨s,i⟩ ⟨t,j⟩
   by_cases h : s=t
   · subst t
-    rw [chart,Matrix.blockDiagonal'_apply_eq,Matrix.blockDiagonal'_apply_eq,eval_rename]
+    rw [chart_diag,Matrix.blockDiagonal'_apply_eq,eval_rename]
     exact hx s i j
-  · rw [chart,Matrix.blockDiagonal'_apply_ne _ _ _ h,map_zero,
-      Matrix.blockDiagonal'_apply_ne _ _ _ h]
+  · rw [chart_off e s t i j h,map_zero,Matrix.blockDiagonal'_apply_ne _ _ _ h]
 
 /-- The actual block ranks give the sharp coarse carrier bound,
 with no division by zero when a slope group is empty. -/
-open scoped Classical in
 theorem card_bound [Fintype S] [∀ s,Fintype (T s)]
     {h : S → ℕ} (e : Pattern (T:=T) h) (G : ℕ)
     (hG : ∀ s,Fintype.card (T s) ≤ G) :
