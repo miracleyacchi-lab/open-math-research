@@ -22,7 +22,7 @@ jobs:
           - group: charts
             modules: TripleOwnConormal TripleMarkedRankCharts TripleUnmarkedRankCover
           - group: incidence
-            modules: TripleFirstConcise KernelPivotChart RankPivotSelection MultiRadialSelection
+            modules: TripleFirstConcise KernelPivotChart RankPivotSelection MultiRadialSelection MultiRadialFiniteCover
           - group: finite-pilot
             modules: SatelliteJetTemplates TriangularProductCertificate SatelliteJetDataPilot
     if: ${{ !github.event.repository.private }}
@@ -54,7 +54,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (round 7)
+      - name: Isolate strict module builds in this group (round 8)
         shell: bash
         run: |
           set -euo pipefail

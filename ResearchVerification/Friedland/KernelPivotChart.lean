@@ -140,7 +140,7 @@ theorem free_split {k : ℕ} (e : Fin k ↪ J) (v : J → ℂ) :
       simp [e.injective.eq_iff]
     change v (e i)=freeVec e v (e i)+(∑ l : Fin k,if e l=e i then v (e l) else 0)
     rw [H]
-    simp [freeVec,Set.mem_range_self]
+    simp [freeVec]
   · have H : (∑ l : Fin k,if e l=j then v (e l) else 0)=0 := by
       apply Finset.sum_eq_zero
       intro l _

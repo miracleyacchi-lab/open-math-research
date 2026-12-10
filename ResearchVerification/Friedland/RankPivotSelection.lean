@@ -81,21 +81,24 @@ theorem exists_minor {I J : Type} [Fintype I] [Fintype J]
   let p : Fin k ↪ Fin A.rank :=
     ⟨Fin.castLE hk,fun i j H => Fin.ext
       (congrArg (fun x : Fin A.rank => x.val) H)⟩
-  let r : Fin k ↪ I := r₀.comp p
+  let r : Fin k ↪ I := ⟨fun i => r₀ (p i),r₀.injective.comp p.injective⟩
   let B := A.submatrix r₀ id
   let M : Matrix (Fin k) J ℂ := A.submatrix r id
   have hB : Function.Surjective B.mulVec := surj_of_full_rows B hr₀
-  have hM : Function.Surjective M.mulVec := restrict_rows B hB p
+  have hM : Function.Surjective M.mulVec := by
+    change Function.Surjective (B.submatrix p id).mulVec
+    exact restrict_rows B hB p
   have hMr : M.rank=k := full_rows_of_surj M hM
   have ht : M.transpose.rank=k := (Matrix.rank_transpose M).trans hMr
   obtain ⟨c₀,hc₀⟩ := row_basis M.transpose
   let q : Fin k ≃ Fin M.transpose.rank := finCongr ht.symm
-  let c : Fin k ↪ J := c₀.comp q.toEmbedding
+  let c : Fin k ↪ J := ⟨fun i => c₀ (q i),c₀.injective.comp q.injective⟩
   let D : Matrix (Fin k) (Fin k) ℂ := M.transpose.submatrix c id
   have hD : D.rank=k := by
-    change ((M.transpose.submatrix c₀ id).submatrix q
-      (Equiv.refl (Fin k))).rank=k
-    rw [Matrix.rank_submatrix,hc₀,ht]
+    have hEq : D=(M.transpose.submatrix c₀ id).submatrix q (Equiv.refl (Fin k)) := by
+      ext i j
+      rfl
+    rw [hEq,Matrix.rank_submatrix,hc₀,ht]
   have hu : IsUnit D := Matrix.mulVec_surjective_iff_isUnit.mp
     (surj_of_full_rows D hD)
   have hd : D.det ≠ 0 := isUnit_iff_ne_zero.mp

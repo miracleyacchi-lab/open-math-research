@@ -52,6 +52,7 @@ noncomputable def tensorChart (s t : Fin m → ℂ)
     (l : Fin 3) (i j : Fin m) : MvPolynomial (Params p e q L) ℂ :=
   TripleSecantPolynomialChart.tensorChart s t e q L (chart s t p) l i j
 
+set_option maxHeartbeats 2000000 in
 open scoped Classical in
 /-- Every actual tensor with a nonzero low-rank contraction at
 an unmarked direction lies projectively in one of these finite
