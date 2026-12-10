@@ -16,6 +16,7 @@ def diagonalTile (M : Matrix (Σ b,I b) (Σ b,U b) ℂ) (b : B) :
     Matrix (I b) (U b) ℂ :=
   M.submatrix (fun i => ⟨b,i⟩) (fun j => ⟨b,j⟩)
 
+omit [∀ b,Fintype (I b)] in
 /-- Every actual selected column is independent if the projected
 columns are independent on their own sector and the cross-sector
 matrix has the stated triangular zero entries. -/

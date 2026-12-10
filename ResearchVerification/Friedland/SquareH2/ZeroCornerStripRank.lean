@@ -165,12 +165,13 @@ theorem expanded_rank [Fintype I] [Fintype J] [Fintype U] [Fintype V]
     dsimp [RR]
     rw [Matrix.det_fromBlocks_zero₁₂,Matrix.det_one,one_mul]
     exact hR₀
-  have hrow : (fun (i : I) (j : X ⊕ V) => j.elim (B i) ((B*R) i))*R₀=
-      (fun (i : I) (j : X ⊕ V) => j.elim (B i) (fun _ => 0)) := by
+  let B₀ : Matrix I (X ⊕ V) ℂ := fun i j => j.elim (B i) ((B*R) i)
+  let B₁ : Matrix I (X ⊕ V) ℂ := fun i j => j.elim (B i) (fun _ => 0)
+  have hrow : B₀*R₀=B₁ := by
     ext i j
     rcases j with j|j
-    · simp [R₀,Matrix.mul_apply,Fintype.sum_sum_type,Matrix.one_apply]
-    · simp [R₀,Matrix.mul_apply,Fintype.sum_sum_type,Matrix.one_apply,
+    · simp [B₀,B₁,R₀,Matrix.mul_apply,Fintype.sum_sum_type,Matrix.one_apply]
+    · simp [B₀,B₁,R₀,Matrix.mul_apply,Fintype.sum_sum_type,Matrix.one_apply,
         Matrix.mul_neg,Finset.sum_neg_distrib]
   have hcol : L₀*stack C (L*C)=stack C (0 : Matrix U J ℂ) := by
     rw [show L₀=fromBlocks 1 0 (-L) 1 from rfl,stack_fromBlocks_mul]
@@ -178,7 +179,7 @@ theorem expanded_rank [Fintype I] [Fintype J] [Fintype U] [Fintype V]
   have hD : L₀*fromBlocks D₁₁ D₁₂ D₂₁ D₂₂*R₀=
       fromBlocks D₁₁ (D₁₂-D₁₁*R) (D₂₁-L*D₁₁) (core L R D₁₁ D₁₂ D₂₁ D₂₂) := by
     simp only [L₀,R₀,Matrix.fromBlocks_multiply,Matrix.one_mul,Matrix.mul_one,
-      Matrix.zero_mul,Matrix.mul_zero,zero_add,add_zero,Matrix.neg_mul,Matrix.mul_neg,
+      Matrix.zero_mul,Matrix.mul_zero,add_zero,Matrix.neg_mul,Matrix.mul_neg,
       core,sub_eq_add_neg]
     congr 1 <;> abel
   have htrans : (LL*E*RR).submatrix (Equiv.refl (I ⊕ (Y ⊕ U))) (reorder X J V)=
@@ -189,8 +190,14 @@ theorem expanded_rank [Fintype I] [Fintype J] [Fintype U] [Fintype V]
         (stack C (0 : Matrix U J ℂ))
         (fromBlocks D₁₁ (D₁₂-D₁₁*R) (D₂₁-L*D₁₁)
           (core L R D₁₁ D₁₂ D₂₁ D₂₂)) := by
-      simp only [LL,E,expanded,RR,Matrix.fromBlocks_multiply,Matrix.one_mul,
-        Matrix.mul_one,Matrix.mul_zero,Matrix.zero_mul,zero_add,add_zero,hrow,hcol,hD]
+      change fromBlocks (1 : Matrix I I ℂ) 0 0 L₀ *
+        fromBlocks (0 : Matrix I J ℂ) B₀ (stack C (L*C))
+          (fromBlocks D₁₁ D₁₂ D₂₁ D₂₂) *
+        fromBlocks (1 : Matrix J J ℂ) 0 0 R₀ =
+          fromBlocks (0 : Matrix I J ℂ) B₁ (stack C (0 : Matrix U J ℂ))
+            (fromBlocks D₁₁ (D₁₂-D₁₁*R) (D₂₁-L*D₁₁)
+              (core L R D₁₁ D₁₂ D₂₁ D₂₂))
+      simp [Matrix.fromBlocks_multiply,hrow,hcol,hD]
     rw [H]
     ext a b
     rcases a with a|a|a <;> rcases b with b|b|b <;> rfl

@@ -187,7 +187,8 @@ theorem terminal_detector (t : I → ℂ) (Gin : ℕ)
   refine ⟨v,?_⟩
   intro F hF hrad
   let X : Ker t v := ⟨⟨F,hF⟩,(ker_iff t v ⟨F,hF⟩).mpr hrad⟩
-  exact congrArg (fun X : Ker t v => X.val.val) (hK.allEq X 0)
+  let _ : Subsingleton (Ker t v) := hK
+  exact congrArg (fun X : Ker t v => X.val.val) (Subsingleton.elim X 0)
 
 #print axioms value_basis
 #print axioms outgoing_open

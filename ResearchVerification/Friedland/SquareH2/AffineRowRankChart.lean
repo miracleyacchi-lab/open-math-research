@@ -70,7 +70,7 @@ theorem card_param [Fintype I] [Fintype J] (e : Fin h ↪ I) :
   have H : Nat.card (Param (J:=J) e)=
       (Fintype.card I-h)*h+h*Fintype.card J := by
     rw [Nat.card_sum,Nat.card_prod,Nat.card_prod]
-    simp only [Nat.card_fin,Nat.card_eq_fintype_card,MultiRadialFiniteCover.outside_card]
+    simp only [Nat.card_eq_fintype_card,MultiRadialFiniteCover.outside_card,Fintype.card_fin]
   rw [H]
   obtain ⟨d,hd⟩ : ∃ d,Fintype.card I=h+d := ⟨Fintype.card I-h,by omega⟩
   rw [hd,show h+d-h=d by omega,
