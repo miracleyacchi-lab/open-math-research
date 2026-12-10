@@ -1,0 +1,31 @@
+2026-12-11 JST. Observed ranks from separate runs of original generators and elimination, consolidated reproduction check.py not independently rerun end-to-end. Columns: type, parameters, rows, rank mod 1009, rank mod 1013.
+X 3 10 15 18: 450 450 450
+D 3 10 15 1 1 1: 528 528 528
+D 3 10 15 2 3 3: 648 648 648
+D 3 10 15 3 4 5: 741 741 741
+D 3 10 15 4 6 7: 882 882 882
+D 3 10 15 5 7 9: 990 990 990
+D 3 10 15 6 9 11: 1152 1152 1152
+D 3 10 15 7 10 12: 1275 1275 1275
+D 3 10 15 8 12 14: 1458 1458 1458
+D 3 10 15 9 13 16: 1596 1596 1596
+D 3 10 15 10 15 18: 1800 1800 1800
+X 4 3 6 8: 72 72 72
+D 4 3 6 1 1 1: 112 112 112
+D 4 3 6 2 3 4: 180 180 180
+D 4 3 6 3 5 6: 264 264 264
+D 4 3 6 2 4 4: 200 200 200
+D 4 3 6 3 6 7: 288 288 288
+D 4 3 6 7 14 17: 800 800 800
+D 4 3 6 1 3 2: 144 144 144
+D 4 3 6 2 5 5: 220 220 220
+D 4 3 6 3 7 7: 312 312 312
+SMALL 3 5 7: 105 105 105
+SMALL 3 6 9: 162 162 162
+SMALL 3 7 10: 210 210 210
+SMALL 3 8 12: 288 288 288
+SMALL 3 9 13: 351 351 351
+SMALL 3 10 15: 450 450 450
+SMALL 4 4 8: 128 128 128
+SMALL 4 7 14: 392 392 392
+29 profiles, 58 successful exact rank checks, 19 affine budget checks. Modular arithmetic uses exact int64 operations (no floating-point rank). No Lean or official checker run. Connector publication: immutable new package, checked scope, no binary payload; full local repository guard not run.
