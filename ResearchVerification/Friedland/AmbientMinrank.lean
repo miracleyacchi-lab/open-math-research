@@ -39,12 +39,13 @@ abbrev Param {H : ℕ} (p : Pattern J C H) :=
 
 /-- One tuple excludes all nonzero matrices with rank at most H.
 The polynomial excludes bad tuples before the tested matrix is chosen. -/
-theorem radial_minrank (H : ℕ) (hH : 0 < H)
+theorem radial_minrank_open (H : ℕ) (hH : 0 < H)
     (hm : H ≤ Fintype.card J) (hn : H ≤ Fintype.card C)
     (hR : H*(Fintype.card J+Fintype.card C-H) ≤ Fintype.card R) :
-    ∃ Y : R → J → ℂ, ∃ Z : R → C → ℂ,
-      ∀ M : Matrix J C ℂ, M.rank ≤ H →
-        (∀ r,(∑ i,∑ j,M i j*Y r i*Z r j)=0) → M=0 := by
+    ∃ Q : MvPolynomial (R × (J ⊕ C)) ℂ,Q ≠ 0 ∧
+      ∀ v : R × (J ⊕ C) → ℂ, eval v Q ≠ 0 →
+        ∀ M : Matrix J C ℂ, M.rank ≤ H →
+          (∀ r,(∑ i,∑ j,M i j*v (r,.inl i)*v (r,.inr j))=0) → M=0 := by
   classical
   let K := Pattern J C H
   let : Fintype K := Fintype.ofFinite _
@@ -61,16 +62,9 @@ theorem radial_minrank (H : ℕ) (hH : 0 < H)
     ScalarRadialIncidence.radial_relation
       (R:=R) (RowRankCharts.chart k.2.1 k.2.2) hJ (hbudget k)
   have hprod : (∏ k,Q k) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun k _ => hQ k
-  have hex : ∃ v : R × (J ⊕ C) → ℂ,eval v (∏ k,Q k) ≠ 0 := by
-    by_contra! h
-    apply hprod
-    apply MvPolynomial.funext
-    intro v
-    rw [h v,map_zero]
-  obtain ⟨v,hv⟩ := hex
+  refine ⟨∏ k,Q k,hprod,?_⟩
+  intro v hv M hMr hrad
   have hvprod : (∏ k,eval v (Q k)) ≠ 0 := by simpa only [map_prod] using hv
-  refine ⟨fun r i => v (r,.inl i),fun r j => v (r,.inr j),?_⟩
-  intro M hMr hrad
   by_contra hM
   obtain ⟨e,q,scale,hscale,x,hx⟩ := RowRankCharts.covers_nonzero M hM
   let k : K := ⟨⟨M.rank,by omega⟩,e,q⟩
@@ -100,9 +94,27 @@ theorem radial_minrank (H : ℕ) (hH : 0 < H)
   exact (Finset.prod_ne_zero_iff.mp hvprod k (Finset.mem_univ k))
     (hzero k x v hnonzero hbad)
 
+/-- Existence form of the same nonempty open condition. -/
+theorem radial_minrank (H : ℕ) (hH : 0 < H)
+    (hm : H ≤ Fintype.card J) (hn : H ≤ Fintype.card C)
+    (hR : H*(Fintype.card J+Fintype.card C-H) ≤ Fintype.card R) :
+    ∃ Y : R → J → ℂ, ∃ Z : R → C → ℂ,
+      ∀ M : Matrix J C ℂ, M.rank ≤ H →
+        (∀ r,(∑ i,∑ j,M i j*Y r i*Z r j)=0) → M=0 := by
+  obtain ⟨Q,hQ,hgood⟩ := radial_minrank_open (R:=R) H hH hm hn hR
+  have hex : ∃ v : R × (J ⊕ C) → ℂ,eval v Q ≠ 0 := by
+    by_contra! H
+    apply hQ
+    apply MvPolynomial.funext
+    intro v
+    rw [H v,map_zero]
+  obtain ⟨v,hv⟩ := hex
+  exact ⟨fun r i => v (r,.inl i),fun r j => v (r,.inr j),hgood v hv⟩
+
 end
 
 #print axioms chart_budget
+#print axioms radial_minrank_open
 #print axioms radial_minrank
 
 end ResearchVerification.Friedland.AmbientMinrank
