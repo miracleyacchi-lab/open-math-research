@@ -476,3 +476,4 @@ import ResearchVerification.Friedland.SquareH2.SatelliteJetLibrary
 import ResearchVerification.Friedland.SquareH2.SatelliteCrossLibrary
 import ResearchVerification.Friedland.SquareH2.SatelliteJetProfiles
 import ResearchVerification.Friedland.SquareH2.SatelliteCrossProfiles
+import ResearchVerification.Friedland.SquareH2.GroupBasisSelection
