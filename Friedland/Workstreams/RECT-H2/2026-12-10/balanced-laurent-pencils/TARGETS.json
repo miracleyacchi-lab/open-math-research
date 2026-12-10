@@ -1,0 +1,38 @@
+{
+  "workstream": "RECT-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2"
+  ],
+  "result_type": "balanced_two_arrow_rank_and_empty_block_realization",
+  "mathematical_status": "sufficient equal-floor transfer theorem including d=0 h<=2H; perfect infinite family; full RECT-H2 open",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-H2/2026-12-10/two-ended-laurent-transfer/PROOF.md",
+      "blob": "50cacf9839730ecb2bd407a91793d44d3cd8b686"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-H2/2026-12-10/shift-cokernel-transfer/PROOF.md",
+      "blob": "443099502c06fb3e8dd022c0be5201fbfeedcf0d"
+    }
+  ],
+  "verification": {
+    "literal_completed_pass": 13,
+    "literal_failed_chart": 1,
+    "projected_basis_checks": 259,
+    "full_jet_checks": 2,
+    "original_checks": 2,
+    "primes": [
+      1013,
+      1019
+    ],
+    "family_integer_controls": 10000,
+    "finite_comparison_total": 44252,
+    "prior_union": 38455,
+    "new_union": 40128,
+    "prior_perfect": 452,
+    "new_perfect": 457
+  },
+  "scope_limit": "No H3 positive theorem, full Lean or archive audit; new d=0 proof requires h<=2H. Numerical 105,145 GF1019 chart failure retained."
+}

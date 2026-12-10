@@ -1,0 +1,22 @@
+literal 14 20 24 1013 d 0 K/C 32 8 transfer 8 bound 8 residual 24 diag 24 projected checks 32
+full jet eta=1 64 64
+original eta=epsilon=1 840 840
+literal 14 20 24 1019 d 0 K/C 32 8 transfer 8 bound 8 residual 24 diag 24 projected checks 32
+full jet eta=1 64 64
+original eta=epsilon=1 840 840
+literal 24 35 42 1013 d 0 K/C 84 42 transfer 42 bound 42 residual 42 diag 42 projected checks 84
+literal 24 35 42 1019 d 0 K/C 84 42 transfer 42 bound 42 residual 42 diag 42 projected checks 84
+literal 83 119 146 1013 d 0 K/C 760 621 transfer 621 bound 621 residual 139 diag 139 projected checks 3
+literal 83 119 146 1019 d 0 K/C 760 621 transfer 621 bound 621 residual 139 diag 139 projected checks 3
+literal 105 145 182 1013 d 0 K/C 952 777 transfer 777 bound 777 residual 175 diag 175 projected checks 3
+Traceback (most recent call last):
+  File "/mnt/data/rect_balanced_pencil/check_balanced.py", line 121, in <module>
+    for p in (1013,1019):control(b,c,p,direct=b<=14,full=b<=14)
+                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/rect_balanced_pencil/check_balanced.py", line 50, in control
+    E=np.concatenate([alpha[:,i,None]*ev(x,-1,3*s,p)%p for i,s in enumerate(S)],axis=1);Ei=inv(E,p)
+                                                                                           ~~~^^^^^
+  File "/mnt/data/rect_balanced_pencil/check_balanced.py", line 19, in inv
+    n=len(A);R,I=rr(np.c_[A,np.eye(n,dtype=np.int64)],p);B=R[:,n:];assert I==list(range(n)) and np.array_equal(A@B%p,np.eye(n,dtype=np.int64));return B
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
