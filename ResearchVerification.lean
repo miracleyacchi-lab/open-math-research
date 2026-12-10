@@ -696,3 +696,10 @@ import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_16
 import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_17
 import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_18
 import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_19
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_20
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_23
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_24
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_27
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_30
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_33
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor13_36
