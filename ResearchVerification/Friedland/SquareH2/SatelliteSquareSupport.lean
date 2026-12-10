@@ -234,7 +234,7 @@ section Rank
 
 variable {Q D P : Type} [Fintype Q] [Fintype D]
 
-abbrev Fiber {T : Type} {n : ℕ} (f : T → Fin n) (i : Fin n) := {q : Q // f q=i}
+abbrev Fiber {T : Type} {n : ℕ} (f : T → Fin n) (i : Fin n) := {q : T // f q=i}
 
 noncomputable def tile {n : ℕ}
     (M : Matrix Q D (MvPolynomial P ℂ)) (rh : Q → Fin n) (ch : D → Fin n)
@@ -254,8 +254,8 @@ theorem rank_of_homes {n : ℕ}
   classical
   let I (i : Fin n) := Fiber rh i
   let U (i : Fin n) := Fiber ch i
-  letI (i : Fin n) : Fintype (I i) := Fintype.ofFinite _
-  letI (i : Fin n) : Fintype (U i) := Fintype.ofFinite _
+  letI (i : Fin n) : Fintype (I i) := inferInstanceAs (Fintype (Fiber rh i))
+  letI (i : Fin n) : Fintype (U i) := inferInstanceAs (Fintype (Fiber ch i))
   let N : Matrix (Σ i,I i) (Σ i,U i) (MvPolynomial P ℂ) :=
     M.submatrix (fun p => p.2.val) (fun p => p.2.val)
   have hzero (b d : Fin n) (hbd : b<d) (i : I b) (j : U d) :

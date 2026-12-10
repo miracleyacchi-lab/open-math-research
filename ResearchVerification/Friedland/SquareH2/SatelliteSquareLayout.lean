@@ -214,8 +214,8 @@ theorem coord_owner (L : Layout) (b : Block L) (i : Fin (bw L b)) :
     blockOfCoord L (coordEmbed L b i)=b := by
   have hi := i.isLt
   rcases block_cases L b with rfl|ho|hf|rfl
-  · simp [blockOfCoord,coordEmbed,coordStart,bw,anchorBlock] at hi ⊢
-    simp [hi,anchorBlock]
+  · have H : i.val<h L := by simpa [bw,anchorBlock] using hi
+    simp [blockOfCoord,coordEmbed,coordStart,anchorBlock,H]
   · have hn : b.val≠0 := Nat.ne_of_gt ho.1
     have H : i.val<3 := by simpa [bw,hn,ho] using hi
     have h0 : ¬h L+3*(b.val-1)+i.val<h L := by omega
@@ -251,6 +251,47 @@ theorem coord_owner (L : Layout) (b : Block L) (i : Fin (bw L b)) :
       omega
     simp [blockOfCoord,coordEmbed,coordStart,hn,ho,h0,h1,h2]
 
+theorem mark_owner (L : Layout) (b : Block L) (i : Fin (bm L b)) :
+    blockOfMark L (markEmbed L b i)=b := by
+  have hi := i.isLt
+  rcases block_cases L b with rfl|ho|hf|rfl
+  · have H : i.val<t L := by simpa [bm,anchorBlock] using hi
+    simp [blockOfMark,markEmbed,markStart,anchorBlock,H]
+  · have hn : b.val≠0 := Nat.ne_of_gt ho.1
+    have H : i.val<3 := by simpa [bm,hn,ho] using hi
+    have h0 : ¬t L+3*(b.val-1)+i.val<t L := by omega
+    have h1 : t L+3*(b.val-1)+i.val<t L+3*L.ordinary := by
+      have h := ho.2
+      omega
+    apply Fin.ext
+    simp only [blockOfMark,markEmbed,markStart,if_neg hn,if_pos ho,if_neg h0,if_pos h1]
+    omega
+  · have hn : b.val≠0 := by omega
+    have ho : ¬isOrdinary L b := by
+      intro h
+      have H := h.2
+      omega
+    have hr : b≠residualBlock L := by
+      intro h
+      have H : b.val=L.ordinary+L.full+1 := congrArg Fin.val h
+      omega
+    have H : i.val<9 := by simpa [bm,hn,ho,hr] using hi
+    have h0 : ¬t L+3*L.ordinary+9*(b.val-L.ordinary-1)+i.val<t L := by omega
+    have h1 : ¬t L+3*L.ordinary+9*(b.val-L.ordinary-1)+i.val<t L+3*L.ordinary := by omega
+    have h2 : t L+3*L.ordinary+9*(b.val-L.ordinary-1)+i.val<t L+3*L.ordinary+9*L.full := by omega
+    apply Fin.ext
+    simp only [blockOfMark,markEmbed,markStart,if_neg hn,if_neg ho,
+      if_neg h0,if_neg h1,if_pos h2]
+    omega
+  · have hn : (residualBlock L).val≠0 := by simp [residualBlock]
+    have ho : ¬isOrdinary L (residualBlock L) := by simp [isOrdinary,residualBlock]; omega
+    have h0 : ¬t L+3*L.ordinary+9*((residualBlock L).val-L.ordinary-1)+i.val<t L := by omega
+    have h1 : ¬t L+3*L.ordinary+9*((residualBlock L).val-L.ordinary-1)+i.val<t L+3*L.ordinary := by omega
+    have h2 : ¬t L+3*L.ordinary+9*((residualBlock L).val-L.ordinary-1)+i.val<t L+3*L.ordinary+9*L.full := by
+      simp [residualBlock]
+      omega
+    simp [blockOfMark,markEmbed,markStart,hn,ho,h0,h1,h2]
+
 /-- A common prefix rank target reduces to the signed sector budget
 of the original paper. This is only the arithmetic, not a claim
 that arbitrary tile ranks have been realized. -/
@@ -267,6 +308,7 @@ theorem square_budget (L : Layout) :
 #print axioms exists_layout
 #print axioms start_bound
 #print axioms coord_owner
+#print axioms mark_owner
 #print axioms square_budget
 
 end ResearchVerification.Friedland.SquareH2.SatelliteSquareLayout
