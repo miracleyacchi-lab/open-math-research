@@ -16,7 +16,7 @@ variable {P J C : Type} {d : ℕ}
 abbrev Family (P J C : Type) (d : ℕ) :=
   Fin d → J → C → MvPolynomial P ℂ
 
-def evalFamily (F : Family P J C d) (x : P → ℂ) :=
+noncomputable def evalFamily (F : Family P J C d) (x : P → ℂ) :=
   fun l a b => eval x (F l a b)
 
 /-- The two factors of one pair are encoded on a single domain.

@@ -155,7 +155,7 @@ theorem deficient_branch [Fintype J] [Fintype C]
 
 /-- Parameter count in the two-pivot branch. The new relation
 coefficients exactly compensate for the smaller z pivot. -/
-theorem parameter_budget (N m n d j : ℕ) (hjm : j ≤ d)
+theorem parameter_budget (N m n d j : ℕ) (_hjm : j ≤ d)
     (hdm : d ≤ m) (hjn : j ≤ n) :
     N+j+(m-d)+(n-j)=N+m+n-d := by omega
 

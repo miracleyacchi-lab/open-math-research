@@ -52,8 +52,7 @@ noncomputable def tensorChart (s t : Fin m → ℂ)
     (l : Fin 3) (i j : Fin m) : MvPolynomial (Params p e q L) ℂ :=
   TripleSecantPolynomialChart.tensorChart s t e q L (chart s t p) l i j
 
-set_option maxHeartbeats 2000000 in
-open scoped Classical in
+set_option maxHeartbeats 500000 in
 /-- Every actual tensor with a nonzero low-rank contraction at
 an unmarked direction lies projectively in one of these finite
 patterns. All parameters are counted, including the lost cells.
@@ -66,7 +65,7 @@ theorem covers_nonzero (s t : Fin m → ℂ) (hg : Good s t)
     ∃ (p : Pattern m) (L : Finset (Fin m × Fin m)) (h : ℕ)
       (e : Fin h ↪ Fin m) (q : Fin h × Fin m) (c : ℂ),
       h ≤ H ∧ c ≠ 0 ∧
-      Fintype.card (Params p e q L)<H*(2*m-H)+4 ∧
+      Nat.card (Params p e q L)<H*(2*m-H)+4 ∧
       ∃ v : Params p e q L → ℂ,
         ∀ l i j,eval v (tensorChart s t p e q L l i j)=c*F (l,i,j) := by
   classical
@@ -83,9 +82,9 @@ theorem covers_nonzero (s t : Fin m → ℂ) (hg : Good s t)
     TripleSecantPolynomialChart.covers_nonzero s t hg.1 F hF y hyQ
       L hL (chart s t p) u hu'
   refine ⟨p,L,(contraction F y).rank,e,q,d,hyR,hd,?_,v,hv⟩
-  have hb := TripleSecantPolynomialChart.unmarked_budget e q L H hyR
-    (by simpa using hm) hbudget
-  simpa only [Params,Fintype.card_fin,two_mul] using hb
+  have hb := TripleSecantPolynomialChart.unmarked_budget
+    (P:=Param p) e q L H hyR (by simpa only [Fintype.card_fin] using hm) hbudget
+  simpa only [← Nat.card_eq_fintype_card,Params,Nat.card_fin,two_mul] using hb
 
 #print axioms contraction_div_rank_le
 #print axioms covers_nonzero
