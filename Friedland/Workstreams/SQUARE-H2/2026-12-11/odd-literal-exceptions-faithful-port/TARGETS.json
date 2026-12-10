@@ -1,0 +1,40 @@
+{
+  "workstream": "SQUARE-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2"
+  ],
+  "result_type": "Faithful source-level port of all 11 existing grouped-collision finite certificates",
+  "mathematical_status": "Retained original 99 local full-rank checks at GF(1009); plans extracted with the original integer algorithm and matched recorded point counts; no new coefficient/rank search",
+  "lean_status": "13 active source candidates, not compiled; factor byte hashes not independently replayed in this turn; final exact checker still required",
+  "official_status": "No official write; small odd finite seeds and strict verification remain",
+  "dependencies": [
+    {
+      "path": "Friedland/Research/2026-12-09/grouped-collision-unbounded-odd-closure/check.py",
+      "blob": "cebf24264a8604fcd3c7e377d615137a701586f4"
+    },
+    {
+      "path": "Friedland/Research/2026-12-09/grouped-collision-unbounded-odd-closure/arithmetic.py",
+      "blob": "ed87b54126065a4940af825d86bec08b5620fb8c"
+    },
+    {
+      "path": "Friedland/Research/2026-12-09/odd-axis-complete-rank-strata/verification.txt",
+      "blob": "f2c9977fd2802379760eb695dc67491efd437b07"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SquareH2/EvenSeededLiteral.lean",
+      "blob": "c649753d7e919546a07de79482047814372c17fb"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SquareH2/EvenLiteralCertificate.lean",
+      "blob": "6746f00fa63d72a988a9d9f9a52198c620fa88af"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SquareH2/EvenSeededReduced.lean",
+      "blob": "bc2bcddcdb96714774863a14aee1a0a69693667a"
+    },
+    {
+      "path": "ResearchVerification/Friedland/SquareH2/NumpyPCG64.lean",
+      "blob": "b07f7c371068167cc0d24b00acf3efd48b4f1435"
+    }
+  ]
+}
