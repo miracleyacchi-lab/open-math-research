@@ -19,14 +19,22 @@ jobs:
         include:
           - group: packed-row
             modules: SquareH2.PackedProduct SquareH2.SatelliteJetDataTile004Packed
-          - group: cross-0
-            modules: SatelliteCrossData0
-          - group: cross-1
-            modules: SatelliteCrossData1
-          - group: cross-2
-            modules: SatelliteCrossData2
-          - group: cross-3
-            modules: SatelliteCrossData3
+          - group: cross-0-0
+            modules: SquareH2.CrossTile000 SquareH2.CrossTile004 SquareH2.CrossTile008
+          - group: cross-0-1
+            modules: SquareH2.CrossTile012 SquareH2.CrossTile016 SquareH2.CrossTile020
+          - group: cross-1-0
+            modules: SquareH2.CrossTile001 SquareH2.CrossTile005 SquareH2.CrossTile009
+          - group: cross-1-1
+            modules: SquareH2.CrossTile013 SquareH2.CrossTile017 SquareH2.CrossTile021
+          - group: cross-2-0
+            modules: SquareH2.CrossTile002 SquareH2.CrossTile006 SquareH2.CrossTile010
+          - group: cross-2-1
+            modules: SquareH2.CrossTile014 SquareH2.CrossTile018
+          - group: cross-3-0
+            modules: SquareH2.CrossTile003 SquareH2.CrossTile007 SquareH2.CrossTile011
+          - group: cross-3-1
+            modules: SquareH2.CrossTile015 SquareH2.CrossTile019
           - group: tile-029
             modules: SquareH2.Tile029Data SquareH2.Tile029Block0 SquareH2.Tile029Block1 SquareH2.Tile029Block2 SquareH2.Tile029Block3 SatelliteJetDataTile029
           - group: tile-005
@@ -64,7 +72,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (packed, cross, split Tile29 and three one-satellite tiles)
+      - name: Isolate strict module builds in this group (finite integer sums, split cross and jet checks)
         shell: bash
         run: |
           set -euo pipefail

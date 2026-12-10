@@ -17,12 +17,10 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - group: triple-gates
-            modules: TripleLowRankCover TripleTwoRadialGate TripleOddArithmeticGate
-          - group: normalized-three-gate
-            modules: SquareH2.TripleThreeRadialGate
+          - group: group-pivots
+            modules: SquareH2.GroupBasisPivot SquareH2.ParallelAffinePivot
           - group: pair-local-corank
-            modules: SquareH2.ProjectiveLinearRadial SquareH2.PairLocalMinrank SquareH2.PairLocalCorank SquareH2.PairExactCorank
+            modules: SquareH2.PairLocalMinrank SquareH2.PairLocalCorank SquareH2.PairExactCorank
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -52,7 +50,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (symbolic round 3, remaining gates)
+      - name: Isolate strict module builds in this group (symbolic round 4, pair repairs and grouped pivot stages)
         shell: bash
         run: |
           set -euo pipefail
