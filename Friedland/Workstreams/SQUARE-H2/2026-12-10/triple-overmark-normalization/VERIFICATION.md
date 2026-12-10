@@ -1,0 +1,1 @@
+Exact original source definitions and pinned mathlib nonsingular inverse APIs inspected. Both new modules are uncompiled candidates; no local Lean/lake installation. No additional numerical rank computation or geometric proof claim. Existing strict CI unchanged. No official write. Changed-blob storage and exact-head checks via API; full local guard not run.
