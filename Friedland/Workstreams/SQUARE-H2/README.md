@@ -40,3 +40,8 @@
 - [Split Tile29](2026-12-10/tile29-block-replay/PROOF.md)
 - [Ordinary cross replay](2026-12-10/cross-rowwise-replay/PROOF.md)
 - [All 62 finite source scripts and exact profile coverage](2026-12-10/all-jet-source-coverage/STATUS.md)
+
+<!-- square-h2-proof-first-20261211 -->
+## 最優先の形式化・提出方針
+
+[FORMALIZATION_POLICY.md](FORMALIZATION_POLICY.md) — 既存数学的証明の忠実なLean化。全証明コード作成を先行し、不要な再探索を禁止する最新ユーザー指示。各手動・自動作業開始時に参照する。
