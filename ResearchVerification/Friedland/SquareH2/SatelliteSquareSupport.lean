@@ -56,15 +56,49 @@ theorem home_bound (N k i j : ℕ) (hi : i < N) (hj : j < N) :
 literal tangent column to an earlier sector. -/
 theorem move_left (N k i j : ℕ) (hi : i < N) (hj : j < N) (hk : k < i) :
     home N k i j ≤ home N k 0 j := by
-  have h₁ := early_lt N i j hi hj
-  unfold home
-  split_ifs <;> simp only [jet,late,Nat.mul_assoc] at * <;> omega
+  have hi0 : i ≠ 0 := by omega
+  by_cases hj0 : j=0
+  · subst j
+    rw [show home N k i 0 = jet N i by simp [home,hi0,hk],
+      show home N k 0 0 = jet N (N-1) by simp [home]]
+    unfold jet
+    omega
+  · by_cases hij : i=j
+    · subst j
+      simp [home,hi0,hk]
+    · have hleft : home N k i j = early N i j := by
+        simp [home,hi0,hj0,hij]
+      rw [hleft]
+      by_cases hjk : k < j
+      · rw [show home N k 0 j = jet N j by simp [home,hj0,hjk]]
+        exact early_le_jet N i j j hi hj
+      · rw [show home N k 0 j = late N 0 j by simp [home,hj0,hjk]]
+        have he := early_lt N i j hi hj
+        unfold late
+        omega
 
 theorem move_right (N k i j : ℕ) (hi : i < N) (hj : j < N) (hk : k < j) :
     home N k i j ≤ home N k i 0 := by
-  have h₁ := early_lt N i j hi hj
-  unfold home
-  split_ifs <;> simp only [jet,late,Nat.mul_assoc] at * <;> omega
+  have hj0 : j ≠ 0 := by omega
+  by_cases hi0 : i=0
+  · subst i
+    rw [show home N k 0 j = jet N j by simp [home,hj0,hk],
+      show home N k 0 0 = jet N (N-1) by simp [home]]
+    unfold jet
+    omega
+  · by_cases hij : i=j
+    · subst i
+      simp [home,hj0,hk]
+    · have hleft : home N k i j = early N i j := by
+        simp [home,hi0,hj0,hij]
+      rw [hleft]
+      by_cases hik : k < i
+      · rw [show home N k i 0 = jet N i by simp [home,hi0,hik]]
+        exact early_le_jet N i j i hi hj
+      · rw [show home N k i 0 = late N i 0 by simp [home,hi0,hik]]
+        have he := early_lt N i j hi hj
+        unfold late
+        omega
 
 def sectorCount (L : Layout) : ℕ := jet (blocks L) (blocks L-1)+1
 
