@@ -635,3 +635,4 @@ import ResearchVerification.Friedland.SquareH2.SatelliteTileCases
 import ResearchVerification.Friedland.SquareH2.SatelliteBudgetPlan
 import ResearchVerification.Friedland.SquareH2.OddFiniteIntegration
 import ResearchVerification.Friedland.SquareH2.SquareH2Endpoint
+import ResearchVerification.Friedland.SquareH2.SmallOddAnchorDispatch
