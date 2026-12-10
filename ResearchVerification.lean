@@ -648,3 +648,8 @@ import ResearchVerification.Friedland.SquareH2.ModularKernelLift
 import ResearchVerification.Friedland.SquareH2.HeadCoreFiniteKernel
 import ResearchVerification.Friedland.SquareH2.OddHead11_16
 import ResearchVerification.Friedland.SquareH2.SmallOddHeadAnchors
+import ResearchVerification.Friedland.SquareH2.DistinguishedGrid
+import ResearchVerification.Friedland.SquareH2.GridAnchor7
+import ResearchVerification.Friedland.SquareH2.GridAnchor9
+import ResearchVerification.Friedland.SquareH2.GridAnchor11
+import ResearchVerification.Friedland.SquareH2.SmallOddGridAnchors
