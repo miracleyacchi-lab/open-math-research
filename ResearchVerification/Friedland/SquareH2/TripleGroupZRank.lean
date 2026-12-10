@@ -252,7 +252,7 @@ theorem receiver_loss [Fintype I] [Fintype J]
 Every missing row has already been paid for in the y budget. -/
 theorem total_loss [Fintype I] [Fintype J]
     (F : Fin 3 → Matrix I J ℂ) (y : Fin g → J → ℂ) :
-    (∑ t : Fin g,stepLoss F y t)+∑ i : Fin g,(finalRows F y i).rank=
+    (∑ t : Fin g,stepLoss F y t)+(∑ i : Fin g,(finalRows F y i).rank)=
       g*(g+2) := by
   unfold stepLoss
   rw [Finset.sum_comm,← Finset.sum_add_distrib]
