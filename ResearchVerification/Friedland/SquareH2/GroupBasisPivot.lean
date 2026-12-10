@@ -36,8 +36,8 @@ theorem leading_eq (A B : Matrix I J ℂ) (e : Fin q ↪ Fin h)
   obtain ⟨j,l⟩ := c
   by_cases he : i=j
   · subst j
-    simp [block,basisColumns,PencilBlockRank.pencil,Matrix.one_apply]
-  · simp [block,basisColumns,PencilBlockRank.pencil,Matrix.one_apply,
+    simp [block,basisColumns,PencilBlockRank.pencil,Matrix.kroneckerMap_apply]
+  · simp [block,basisColumns,PencilBlockRank.pencil,Matrix.kroneckerMap_apply,
       e.injective.eq_iff,he]
 
 theorem block_rank [Fintype I] [Fintype J] (A B : Matrix I J ℂ)
@@ -144,10 +144,11 @@ theorem covers_basis [Fintype I] [Fintype J]
 open scoped Classical in
 theorem param_card [Fintype P] [Fintype J] {p : ℕ}
     (c : Fin (q*p) ↪ Fin h × J) :
-    Fintype.card (Param (OldParam P q h) c)=
+    Nat.card (Param (OldParam P q h) c)=
       Fintype.card P+q*h+(h*Fintype.card J-q*p) := by
-  rw [KernelPivotChart.card_param,Fintype.card_sum,Fintype.card_prod,
-    Fintype.card_prod,Fintype.card_fin,Fintype.card_fin]
+  have H := KernelPivotChart.card_param (P:=OldParam P q h) c
+  simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_fin] at H
+  rwa [← Nat.card_eq_fintype_card] at H
 
 #print axioms leading_eq
 #print axioms block_rank
