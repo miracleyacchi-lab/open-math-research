@@ -357,3 +357,4 @@ import ResearchVerification.Friedland.KernelPivotChart
 import ResearchVerification.Friedland.RankPivotSelection
 import ResearchVerification.Friedland.MultiRadialSelection
 import ResearchVerification.Friedland.TriangularProductCertificate
+import ResearchVerification.Friedland.MultiRadialPairCharts
