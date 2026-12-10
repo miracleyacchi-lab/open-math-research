@@ -51,8 +51,18 @@ theorem coeff_card [Fintype L] (l : Layout L h q)
     (∑ r : Others l.basis,Fintype.card (Coeff l r))=
       (l.failed.card-q)*q+(Fintype.card L-h-(l.failed.card-q))*h := by
   classical
-  simp only [Coeff,Fintype.card_fin,coeffCount]
-  rw [sum_ite_card,hf,others_card]
+  have H (r : Others l.basis) : Fintype.card (Coeff l r)=
+      if r.val ∈ l.failed then q else h := by
+    change Fintype.card (Fin (coeffCount l r))=_
+    rw [Fintype.card_fin]
+    by_cases hr : r.val ∈ l.failed <;> simp [coeffCount,hr]
+  calc
+    _ = ∑ r : Others l.basis,if r.val ∈ l.failed then q else h :=
+      Finset.sum_congr rfl (fun r _ => H r)
+    _ = _ := by
+      have hh := sum_ite_card (fun r : Others l.basis => r.val ∈ l.failed) q h
+      rw [hf,others_card] at hh
+      exact hh
 
 open scoped Classical in
 theorem z_card [Fintype L] [Fintype I] (l : Layout L h q) :
@@ -63,11 +73,16 @@ theorem z_card [Fintype L] [Fintype I] (l : Layout L h q) :
   have H (r : L) : Fintype.card I-GroupZPivot.count (h:=h) l.failed r=
       if r ∈ l.failed then Fintype.card I-h else Fintype.card I-(h+1) := by
     by_cases hr : r ∈ l.failed <;> simp [GroupZPivot.count,hr]
-  simp_rw [H]
-  rw [sum_ite_card]
   have hc : Nat.card {r : L // r ∈ l.failed}=l.failed.card := by
-    simp [Nat.card_eq_fintype_card]
-  rw [hc]
+    rw [Nat.card_eq_fintype_card,Fintype.card_coe]
+  calc
+    _ = ∑ r : L,if r ∈ l.failed then Fintype.card I-h else Fintype.card I-(h+1) :=
+      Finset.sum_congr rfl (fun r _ => H r)
+    _ = _ := by
+      have hh := sum_ite_card (fun r : L => r ∈ l.failed)
+        (Fintype.card I-h) (Fintype.card I-(h+1))
+      rw [hc] at hh
+      exact hh
 
 set_option maxHeartbeats 1500000 in
 open scoped Classical in
