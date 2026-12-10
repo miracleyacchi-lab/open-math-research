@@ -1,0 +1,6 @@
+# Square H2 — literal (9,9,9) anchor
+
+Target: Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.
+Start main f545ba6ad3491726e6ba2b978e31879025930773. Source factors: Friedland/Research/2026-12-07/assigned-odd-width-one-and-schur/odd_cont_20261207/full_checks/a9_m9_h3_k3_p1009_trial0.txt (same 30 points; no resampling).
+
+The literal tangent has 729 rows and 810 columns. Select 729 original columns by fraction-free elimination on its transpose. Independent ordinary modular elimination of the selected minor gives determinant 816 modulo 1009. Thus the integer determinant is nonzero. All 729 selected indices are distinct, all 729 pivots are nonzero, and 265356 strictly lower entries vanish. Factors fit the original grid 0..1458 (maximum 1007). The Lean source checks the transposed actual minor via TransposeMinor1009 and then applies GenericSquareGrowth.spans_of_matrix and bounded_of_spans. This is a source candidate, not a kernel-certified theorem. The 729-dimensional kernel check may be expensive; no new dense matrices stored. No local Lean executable; old full CI 48519462195 failed and its job log returned BlobNotFound. Current full CI 48531319700 was in progress. H1 PR227367 remains open at ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f (98 files, zero check runs). No official submission or checker result.
