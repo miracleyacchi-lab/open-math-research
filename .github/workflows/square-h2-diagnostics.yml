@@ -25,6 +25,16 @@ jobs:
             modules: TripleFirstConcise KernelPivotChart RankPivotSelection MultiRadialSelection MultiRadialIncidence
           - group: finite-pilot
             modules: SatelliteJetTemplates TriangularProductCertificate SatelliteJetDataPilot
+          - group: triple-gates
+            modules: TripleMinrankOpen TripleLowRankCover TripleTwoRadialGate TripleOddArithmeticGate
+          - group: zero-satellite-3
+            modules: SatelliteJetDataTile000 SatelliteJetDataTile001 SatelliteJetDataTile002
+          - group: zero-satellite-4
+            modules: SatelliteJetDataTile009 SatelliteJetDataTile010 SatelliteJetDataTile011
+          - group: zero-satellite-5
+            modules: SatelliteJetDataTile018 SatelliteJetDataTile019 SatelliteJetDataTile020
+          - group: zero-satellite-6
+            modules: SatelliteJetDataTile027 SatelliteJetDataTile028 SatelliteJetDataTile029
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -54,7 +64,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (round 11)
+      - name: Isolate strict module builds in this group (round 12)
         shell: bash
         run: |
           set -euo pipefail
