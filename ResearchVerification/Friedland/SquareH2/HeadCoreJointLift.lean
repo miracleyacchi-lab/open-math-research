@@ -88,7 +88,10 @@ theorem complex_kernel {Q D : Type} [Fintype Q] [DecidableEq Q] [Fintype D]
         A.map (Int.castRingHom ℂ) := by
       ext i j
       rfl
-    simpa [Matrix.transpose_mul,ht] using hh
+    rw [Matrix.transpose_mul] at hh
+    change B.transpose * (A.transpose.map (Int.castRingHom ℂ)).transpose = (1 : Matrix Q Q ℂ).transpose at hh
+    rw [ht,Matrix.transpose_one] at hh
+    exact hh
   have hh := congrArg B.transpose.mulVec hv
   rw [Matrix.mulVec_mulVec,hleft,Matrix.one_mulVec,Matrix.mulVec_zero] at hh
   exact hh
