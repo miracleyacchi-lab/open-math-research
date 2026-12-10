@@ -7,7 +7,10 @@ namespace ResearchVerification.Friedland.SquareH2.EvenFiniteSchedule8
 open EvenCountSchedule SquareWidthAnchors
 open scoped BigOperators Nat
 
-def w8 : Array (Array ℕ) := #[#[6,0,0,0,0,0,1,1,1],\n  #[6,0,0,0,0,0,1,1,1],\n  #[6,0,0,0,0,0,1,1,1],\n  #[6,0,0,0,0,0,1,1,1]]
+def w8 : Array (Array ℕ) := #[#[6,0,0,0,0,0,1,1,1],
+  #[6,0,0,0,0,0,1,1,1],
+  #[6,0,0,0,0,0,1,1,1],
+  #[6,0,0,0,0,0,1,1,1]]
 
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 8192 in

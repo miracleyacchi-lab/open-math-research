@@ -7,7 +7,11 @@ namespace ResearchVerification.Friedland.SquareH2.EvenFiniteSchedule10
 open EvenCountSchedule SquareWidthAnchors
 open scoped BigOperators Nat
 
-def w11 : Array (Array ℕ) := #[#[8,0,0,0,0,0,1,1,1],\n  #[8,0,0,0,0,0,1,1,1],\n  #[8,0,0,0,0,0,1,1,1],\n  #[8,0,0,0,0,0,1,1,1],\n  #[9,0,0,0,0,0,1,1,1]]
+def w11 : Array (Array ℕ) := #[#[8,0,0,0,0,0,1,1,1],
+  #[8,0,0,0,0,0,1,1,1],
+  #[8,0,0,0,0,0,1,1,1],
+  #[8,0,0,0,0,0,1,1,1],
+  #[9,0,0,0,0,0,1,1,1]]
 
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 8192 in
@@ -19,7 +23,11 @@ theorem square_11 : BoundedSquare 10 11 := by
   · intro i
     fin_cases i <;> decide
 
-def w12 : Array (Array ℕ) := #[#[9,0,0,0,0,0,1,1,1],\n  #[9,0,0,0,0,0,1,1,1],\n  #[9,0,0,0,0,0,1,1,1],\n  #[9,0,0,0,0,0,1,1,1],\n  #[9,0,0,0,0,0,1,1,1]]
+def w12 : Array (Array ℕ) := #[#[9,0,0,0,0,0,1,1,1],
+  #[9,0,0,0,0,0,1,1,1],
+  #[9,0,0,0,0,0,1,1,1],
+  #[9,0,0,0,0,0,1,1,1],
+  #[9,0,0,0,0,0,1,1,1]]
 
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 8192 in
@@ -31,7 +39,11 @@ theorem square_12 : BoundedSquare 10 12 := by
   · intro i
     fin_cases i <;> decide
 
-def w13 : Array (Array ℕ) := #[#[10,0,0,0,0,0,1,1,1],\n  #[10,0,0,0,0,0,1,1,1],\n  #[10,0,0,0,0,0,1,1,1],\n  #[10,0,0,0,0,0,1,1,1],\n  #[10,0,0,0,0,0,1,1,1]]
+def w13 : Array (Array ℕ) := #[#[10,0,0,0,0,0,1,1,1],
+  #[10,0,0,0,0,0,1,1,1],
+  #[10,0,0,0,0,0,1,1,1],
+  #[10,0,0,0,0,0,1,1,1],
+  #[10,0,0,0,0,0,1,1,1]]
 
 set_option maxHeartbeats 3000000 in
 set_option maxRecDepth 8192 in
