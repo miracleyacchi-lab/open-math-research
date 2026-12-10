@@ -103,6 +103,8 @@ theorem exists_witness (A B : Matrix I J ℂ) (y : L → J → ℂ) :
           refine ⟨k',?_⟩
           have hb : basisAt l r k'=l.failedBasis k := by
             simp [basisAt,coeffCount,l,hr,k']
+            apply Fin.ext
+            rfl
           change v (l.basis (basisAt l r k'))=v t
           rw [hb,show l.basis (l.failedBasis k)=labels s.small k from
             smallToLarge_apply v S s k,hk]
@@ -116,7 +118,10 @@ theorem exists_witness (A B : Matrix I J ℂ) (y : L → J → ℂ) :
           let k' : Coeff l r := Fin.cast
             (by change h=coeffCount l r; simp [coeffCount,l,hr]) k
           refine ⟨k',?_⟩
-          have hb : basisAt l r k'=k := by simp [basisAt,coeffCount,l,hr,k']
+          have hb : basisAt l r k'=k := by
+            simp [basisAt,coeffCount,l,hr,k']
+            apply Fin.ext
+            rfl
           change v (l.basis (basisAt l r k'))=v t
           rw [hb]
           exact congrArg v hk
@@ -143,7 +148,8 @@ theorem exists_witness (A B : Matrix I J ℂ) (y : L → J → ℂ) :
   have hcount : Nat.card F=S.card-q := by
     calc
       Nat.card F=Nat.card (S \ s.small : Finset L) := Nat.card_congr e
-      _ = (S \ s.small).card := by simp [Nat.card_eq_fintype_card]
+      _ = (S \ s.small).card := by
+        rw [Nat.card_eq_fintype_card,Fintype.card_coe]
       _ = _ := Finset.card_sdiff_of_subset s.small_subset
   refine ⟨⟨h,q,l,fun k => a k.1 k.2,b,Finset.card_le_univ _,
     Finset.card_le_card s.nested,Finset.card_le_card s.small_subset,
