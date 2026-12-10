@@ -259,10 +259,11 @@ set_option maxHeartbeats 0 in
 private theorem productRow (i : Fin 90) :
     rowCheck (((minor d sel).map (Int.castRingHom (ZMod 101))).submatrix perm id)
       lowerM uCode i := by
+  unfold rowCheck
   fin_cases i <;> decide +kernel
 
 private theorem unitCheck : IsUnit ((minor d sel).map (Int.castRingHom ℂ)) :=
-  SquareH2.PackedProduct.complex_unit (minor d sel) perm lowerM upperM uCode
+  ResearchVerification.Friedland.SquareH2.PackedProduct.complex_unit (minor d sel) perm lowerM upperM uCode
     codeRow productRow (TriangularProductCertificate.lower_tri lowerData)
     upperTri (TriangularProductCertificate.lower_diag lowerData) upperDiag
 
