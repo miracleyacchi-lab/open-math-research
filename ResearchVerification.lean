@@ -376,3 +376,4 @@ import ResearchVerification.Friedland.SatelliteJetDataTile020
 import ResearchVerification.Friedland.SatelliteJetDataTile027
 import ResearchVerification.Friedland.SatelliteJetDataTile028
 import ResearchVerification.Friedland.SatelliteJetDataTile029
+import ResearchVerification.Friedland.SquareH2.PackedProduct
