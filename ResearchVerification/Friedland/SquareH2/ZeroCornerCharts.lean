@@ -78,9 +78,13 @@ noncomputable def D22 (w : Pattern U V x y z) :
 noncomputable def reordered (w : Pattern U V x y z) :
     Matrix (I ⊕ (Fin y ⊕ Out w.f)) (J ⊕ (Fin x ⊕ Out w.e))
       (MvPolynomial (Param I J w) ℂ) :=
+  let b := Bp (I:=I) (J:=J) w
+  let c := Cp (I:=I) (J:=J) w
+  let rr := R (I:=I) (J:=J) w
+  let ll := L (I:=I) (J:=J) w
   fromBlocks 0
-    (fun i j => j.elim (Bp w i) ((Bp w*R w) i))
-    (fun i j => i.elim (fun a => Cp w a j) (fun a => (L w*Cp w) a j))
+    (fun i j => j.elim (b i) ((b*rr) i))
+    (fun i j => i.elim (fun a => c a j) (fun a => (ll*c) a j))
     (fromBlocks (D11 w) (D12 w) (D21 w) (D22 w))
 
 noncomputable def chart (w : Pattern U V x y z) :
@@ -117,10 +121,20 @@ theorem card_param [Fintype I] [Fintype J] [Fintype U] [Fintype V]
   have hb := AffineRowRankChart.card_param (J:=I) w.e
   have hc := AffineRowRankChart.card_param (J:=J) w.f
   have hh := AffineRowRankChart.card_param (J:=Out w.e) w.h
-  unfold Param FreeCore
-  rw [Nat.card_sum,Nat.card_sum,Nat.card_sum,hb,hc,hh,
-    Nat.card_sum,Nat.card_sum,Nat.card_prod,Nat.card_prod,Nat.card_prod]
-  simp only [Nat.card_fin,Nat.card_eq_fintype_card,he,hf]
+  let A := AffineRowRankChart.Param (J:=I) w.e
+  let B := AffineRowRankChart.Param (J:=J) w.f
+  let C := FreeCore w
+  let D := AffineRowRankChart.Param (J:=Out w.e) w.h
+  have hsum : Nat.card (Param I J w)=Nat.card A+(Nat.card B+(Nat.card C+Nat.card D)) := by
+    change Nat.card (A ⊕ (B ⊕ (C ⊕ D)))=_
+    rw [Nat.card_sum (α:=A) (β:=B ⊕ (C ⊕ D)),
+      Nat.card_sum (α:=B) (β:=C ⊕ D),Nat.card_sum (α:=C) (β:=D)]
+  have hC : Nat.card C=y*x+y*(Fintype.card V-x)+(Fintype.card U-y)*x := by
+    change Nat.card ((Fin y × Fin x) ⊕ ((Fin y × Out w.e) ⊕ (Out w.f × Fin x)))=_
+    simp only [Nat.card_sum,Nat.card_prod,Nat.card_eq_fintype_card,Fintype.card_fin,he,hf]
+  have hD : Nat.card D=z*((Fintype.card U-y)+(Fintype.card V-x)-z) := by
+    rw [show Nat.card D=Nat.card (AffineRowRankChart.Param (J:=Out w.e) w.h) from rfl,hh,hf,he]
+  rw [hsum,show Nat.card A=_ from hb,show Nat.card B=_ from hc,hC,hD]
   ring
 
 /-- The reconstructed fourth core block is exactly the actual one.
@@ -171,21 +185,25 @@ theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
   have hCr (a : Fin C.rank) (j : J) : C (f a) j=C₀ a j := by
     have H := hC (f a) j
     simpa [C₀,hCf] using H
-  have hBf : B=B₀*((fun a j => BR j a) : Matrix (Fin B.transpose.rank) V ℂ) := by
+  let BR₀ : Matrix (Fin B.transpose.rank) V ℂ := fun a j => BR j a
+  let CL₀ : Matrix U (Fin C.rank) ℂ := CL
+  have hBf : B=B₀*BR₀ := by
     ext i j
     rw [Matrix.mul_apply]
-    simpa [B₀,mul_comm] using hB j i
-  have hCf' : C=(CL : Matrix U (Fin C.rank) ℂ)*C₀ := by
+    simpa [B₀,BR₀,mul_comm] using hB j i
+  have hCf' : C=CL₀*C₀ := by
     ext i j
     exact hC i j
   have hB0 : B₀.rank=Fintype.card (Fin B.transpose.rank) := by
     apply le_antisymm B₀.rank_le_card_width
-    rw [Fintype.card_fin,Matrix.rank_transpose,hBf]
-    exact Matrix.rank_mul_le_left _ _
+    have H := congrArg Matrix.rank hBf
+    rw [Fintype.card_fin]
+    exact (Matrix.rank_transpose B).le.trans (H.le.trans (Matrix.rank_mul_le_left B₀ BR₀))
   have hC0 : C₀.rank=Fintype.card (Fin C.rank) := by
     apply le_antisymm C₀.rank_le_card_height
-    rw [Fintype.card_fin,hCf']
-    exact Matrix.rank_mul_le_right _ _
+    have H := congrArg Matrix.rank hCf'
+    rw [Fintype.card_fin]
+    exact H.le.trans (Matrix.rank_mul_le_right CL₀ C₀)
   obtain ⟨LB,hLB⟩ := AffineRowRankChart.left_inverse B₀ hB0
   obtain ⟨RC,hRC⟩ := AffineRowRankChart.right_inverse C₀ hC0
   have hM : M.submatrix E F=
@@ -205,8 +223,12 @@ theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
     · rfl
   have hr := ZeroCornerStripRank.expanded_rank B₀ C₀ L₀ R₀
     A₁₁ A₁₂ A₂₁ A₂₂ LB RC hLB hRC
-  rw [← hM,Matrix.rank_submatrix,Fintype.card_fin,Fintype.card_fin,
-    Matrix.rank_transpose] at hr
+  rw [← hM,Matrix.rank_submatrix] at hr
+  have hRank : M.rank=B.rank+C.rank+z := by
+    simp only [Fintype.card_fin] at hr
+    have H := Matrix.rank_transpose B
+    change M.rank=B.transpose.rank+C.rank+z at hr
+    omega
   have hmapB : (Bp (I:=I) (J:=J) w).map (eval u)=B₀ := by
     ext i j
     simp [Bp,AffineRowRankChart.second,eval_rename,u,pack,b,w,liftB,AffineRowRankChart.pack,B₀]
@@ -234,9 +256,13 @@ theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
     simpa only [H,Matrix.map_apply,eval_rename,he,w] using hH i j
   have hm22 : (D22 (I:=I) (J:=J) w).map (eval u)=A₂₂ := by
     change (D22 w).map (eval u)=A₂₂
-    simp only [D22,← RingHom.mapMatrix_apply,map_add,map_sub,map_mul,
-      RingHom.mapMatrix_apply,hmapL,hmapR,hmH,hm11,hm12,hm21]
+    simp only [D22,Matrix.map_add,Matrix.map_sub,Matrix.map_mul,
+      hmapL,hmapR,hmH,hm11,hm12,hm21]
     exact reconstruct_core L₀ R₀ A₁₁ A₁₂ A₂₁ A₂₂
+  have hBR : (Bp (I:=I) (J:=J) w * R w).map (eval u)=B₀*R₀ := by
+    rw [Matrix.map_mul,hmapB,hmapR]
+  have hLC : (L (I:=I) (J:=J) w * Cp w).map (eval u)=L₀*C₀ := by
+    rw [Matrix.map_mul,hmapL,hmapC]
   have hEval : (reordered (I:=I) (J:=J) w).map (eval u)=M.submatrix E F := by
     rw [hM]
     ext i j
@@ -252,11 +278,8 @@ theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
       | exact congrFun (congrFun hm12 _) _
       | exact congrFun (congrFun hm21 _) _
       | exact congrFun (congrFun hm22 _) _
-      | rw [← RingHom.mapMatrix_apply] at hmapB hmapR hmapL hmapC
-        have hBR := congrArg (fun A => A) (show
-          (eval u).mapMatrix (Bp w*R w)=B₀*R₀ by rw [map_mul,hmapB,hmapR])
-        have hLC := show (eval u).mapMatrix (L w*Cp w)=L₀*C₀ by rw [map_mul,hmapL,hmapC]
-        first | exact congrFun (congrFun hBR _) _ | exact congrFun (congrFun hLC _) _
+      | exact congrFun (congrFun hBR _) _
+      | exact congrFun (congrFun hLC _) _
   have hzU : z ≤ Fintype.card U-C.rank := by
     have H := H₀.rank_le_card_height
     rw [MultiRadialFiniteCover.outside_card] at H
@@ -265,7 +288,7 @@ theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
     have H := H₀.rank_le_card_width
     rw [MultiRadialFiniteCover.outside_card] at H
     exact H
-  refine ⟨z,w,u,hr,hzU,hzV,?_⟩
+  refine ⟨z,w,u,hRank,hzU,hzV,?_⟩
   intro i j
   change eval u (reordered w (E.symm i) (F.symm j))=M i j
   have H := congrFun (congrFun hEval (E.symm i)) (F.symm j)
