@@ -668,3 +668,6 @@ import ResearchVerification.Friedland.SquareH2.OddLiteralSeeded23_23
 import ResearchVerification.Friedland.SquareH2.OddLiteralSeeded23_24
 import ResearchVerification.Friedland.SquareH2.OddLiteralSeeded23_26
 import ResearchVerification.Friedland.SquareH2.OddLiteralExceptions
+import ResearchVerification.Friedland.SquareH2.CompactElimination1013
+import ResearchVerification.Friedland.SquareH2.HeadCoreJointLift
+import ResearchVerification.Friedland.SquareH2.HeadCorePackedCheck
