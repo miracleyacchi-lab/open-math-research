@@ -37,6 +37,11 @@ def matrix {b c r s e : ℕ} (d : Data b c r s e) :
   | .inr (.inr (t,l)) =>
     if l=q.1 then entry d.py b t.val q.2.1.val*entry d.pz c t.val q.2.2.val else 0
 
+/-- Explicit finite row equivalence used to split exact literal
+matrix-inverse checks into independent row propositions. -/
+def rowCode (b c : ℕ) : Row b c ≃ Fin (3*(b*c)) :=
+  ((Equiv.refl (Fin 3)).prodCongr finProdFinEquiv).trans finProdFinEquiv
+
 def rowIndex {b c : ℕ} (q : Row b c) : ℕ :=
   q.1.val*b*c+q.2.1.val*c+q.2.2.val
 

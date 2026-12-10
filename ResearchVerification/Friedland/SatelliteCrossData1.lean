@@ -35,7 +35,13 @@ set_option maxHeartbeats 0 in
 private theorem check1 : ∀ i j : Row 2 3,
     (((matrix d1 * inverse (b:=2) (c:=3) (r:=3) (s:=3) (e:=1) inv1 : Matrix (Row 2 3) (Row 2 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
-  decide +kernel
+  have H : ∀ i j : Fin 18,
+      (((matrix d1 * inverse (b:=2) (c:=3) (r:=3) (s:=3) (e:=1) inv1 : Matrix (Row 2 3) (Row 2 3) ℤ) ((rowCode 2 3).symm i) ((rowCode 2 3).symm j) : ℤ) : ZMod 101)=
+        if (rowCode 2 3).symm i=(rowCode 2 3).symm j then 1 else 0 := by
+    intro i
+    fin_cases i <;> decide +kernel
+  intro i j
+  simpa only [Equiv.symm_apply_apply] using H (rowCode 2 3 i) (rowCode 2 3 j)
 
 theorem tile1 : ∃ d : Data 2 3 3 3 1,
     respects 1 0 d ∧ FullBasis d := by
@@ -96,7 +102,13 @@ set_option maxHeartbeats 0 in
 private theorem check5 : ∀ i j : Row 4 3,
     (((matrix d5 * inverse (b:=4) (c:=3) (r:=4) (s:=3) (e:=4) inv5 : Matrix (Row 4 3) (Row 4 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
-  decide +kernel
+  have H : ∀ i j : Fin 36,
+      (((matrix d5 * inverse (b:=4) (c:=3) (r:=4) (s:=3) (e:=4) inv5 : Matrix (Row 4 3) (Row 4 3) ℤ) ((rowCode 4 3).symm i) ((rowCode 4 3).symm j) : ℤ) : ZMod 101)=
+        if (rowCode 4 3).symm i=(rowCode 4 3).symm j then 1 else 0 := by
+    intro i
+    fin_cases i <;> decide +kernel
+  intro i j
+  simpa only [Equiv.symm_apply_apply] using H (rowCode 4 3 i) (rowCode 4 3 j)
 
 theorem tile5 : ∃ d : Data 4 3 4 3 4,
     respects 0 0 d ∧ FullBasis d := by
@@ -148,7 +160,13 @@ set_option maxHeartbeats 0 in
 private theorem check9 : ∀ i j : Row 3 3,
     (((matrix d9 * inverse (b:=3) (c:=3) (r:=3) (s:=0) (e:=6) inv9 : Matrix (Row 3 3) (Row 3 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
-  decide +kernel
+  have H : ∀ i j : Fin 27,
+      (((matrix d9 * inverse (b:=3) (c:=3) (r:=3) (s:=0) (e:=6) inv9 : Matrix (Row 3 3) (Row 3 3) ℤ) ((rowCode 3 3).symm i) ((rowCode 3 3).symm j) : ℤ) : ZMod 101)=
+        if (rowCode 3 3).symm i=(rowCode 3 3).symm j then 1 else 0 := by
+    intro i
+    fin_cases i <;> decide +kernel
+  intro i j
+  simpa only [Equiv.symm_apply_apply] using H (rowCode 3 3 i) (rowCode 3 3 j)
 
 theorem tile9 : ∃ d : Data 3 3 3 0 6,
     respects 0 2 d ∧ FullBasis d := by
@@ -185,7 +203,13 @@ set_option maxHeartbeats 0 in
 private theorem check13 : ∀ i j : Row 2 2,
     (((matrix d13 * inverse (b:=2) (c:=2) (r:=3) (s:=0) (e:=2) inv13 : Matrix (Row 2 2) (Row 2 2) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
-  decide +kernel
+  have H : ∀ i j : Fin 12,
+      (((matrix d13 * inverse (b:=2) (c:=2) (r:=3) (s:=0) (e:=2) inv13 : Matrix (Row 2 2) (Row 2 2) ℤ) ((rowCode 2 2).symm i) ((rowCode 2 2).symm j) : ℤ) : ZMod 101)=
+        if (rowCode 2 2).symm i=(rowCode 2 2).symm j then 1 else 0 := by
+    intro i
+    fin_cases i <;> decide +kernel
+  intro i j
+  simpa only [Equiv.symm_apply_apply] using H (rowCode 2 2 i) (rowCode 2 2 j)
 
 theorem tile13 : ∃ d : Data 2 2 3 0 2,
     respects 1 2 d ∧ FullBasis d := by
@@ -246,7 +270,13 @@ set_option maxHeartbeats 0 in
 private theorem check17 : ∀ i j : Row 4 3,
     (((matrix d17 * inverse (b:=4) (c:=3) (r:=6) (s:=0) (e:=6) inv17 : Matrix (Row 4 3) (Row 4 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
-  decide +kernel
+  have H : ∀ i j : Fin 36,
+      (((matrix d17 * inverse (b:=4) (c:=3) (r:=6) (s:=0) (e:=6) inv17 : Matrix (Row 4 3) (Row 4 3) ℤ) ((rowCode 4 3).symm i) ((rowCode 4 3).symm j) : ℤ) : ZMod 101)=
+        if (rowCode 4 3).symm i=(rowCode 4 3).symm j then 1 else 0 := by
+    intro i
+    fin_cases i <;> decide +kernel
+  intro i j
+  simpa only [Equiv.symm_apply_apply] using H (rowCode 4 3 i) (rowCode 4 3 j)
 
 theorem tile17 : ∃ d : Data 4 3 6 0 6,
     respects 1 2 d ∧ FullBasis d := by
@@ -325,7 +355,13 @@ set_option maxHeartbeats 0 in
 private theorem check21 : ∀ i j : Row 6 3,
     (((matrix d21 * inverse (b:=6) (c:=3) (r:=8) (s:=0) (e:=10) inv21 : Matrix (Row 6 3) (Row 6 3) ℤ) i j : ℤ) : ZMod 101)=
       if i=j then 1 else 0 := by
-  decide +kernel
+  have H : ∀ i j : Fin 54,
+      (((matrix d21 * inverse (b:=6) (c:=3) (r:=8) (s:=0) (e:=10) inv21 : Matrix (Row 6 3) (Row 6 3) ℤ) ((rowCode 6 3).symm i) ((rowCode 6 3).symm j) : ℤ) : ZMod 101)=
+        if (rowCode 6 3).symm i=(rowCode 6 3).symm j then 1 else 0 := by
+    intro i
+    fin_cases i <;> decide +kernel
+  intro i j
+  simpa only [Equiv.symm_apply_apply] using H (rowCode 6 3 i) (rowCode 6 3 j)
 
 theorem tile21 : ∃ d : Data 6 3 8 0 10,
     respects 2 2 d ∧ FullBasis d := by

@@ -1,0 +1,7 @@
+# Rowwise kernel replay for all ordinary cross templates
+
+Target: Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2. Official definition blob 9db47a73a371230a4a82175a6afa8d45ca6c8ddc.
+
+All 22 existing ordinary cross certificate instances in SatelliteCrossData0..3 retain the exact original integer factor arrays and saved modular inverse. Their final FullBasis and respects statements and generic checked theorem are unchanged. The proof of the inverse identity is split by an explicit equivalence Fin 3 × Fin b × Fin c ≃ Fin (3*(b*c)), and each row proposition is verified with decide +kernel, using exactly the original integer product and modular reduction. The equivalence transports the checked entrywise equalities back to the original row coordinates. No native_decide, change of witness, additional hypothesis, or different minor. The underlying inverse identity still certifies the same literal matrix and all external prefixes.
+
+These 22 existing templates had archived external exact arithmetic evidence but no newly confirmed strict local module run in this continuation. The changes are verification-performance candidates until CI completes. Do not count them as proved from source inspection. Changed source retains the original data, so the input witnesses are not duplicated. Number of row-product entry conditions in total: 23157. Source parent a751adafa0b381f237a6f3fb7eb0163001890044.
