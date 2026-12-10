@@ -77,8 +77,10 @@ theorem diagonal_eq (F : Fin 3 → Matrix I J ℂ) (w : Pattern g p)
         (fun k => a ⟨t,k⟩) l*F l i j) := by
   classical
   ext i j
-  change F (w.omitted t) i j-(∑ k,if (w.ref t k).1=t.val then
-    a ⟨t,k⟩*F (w.ref t k).2 i j else 0)=_
+  change (if t.val=t.val then F (w.omitted t) i j else 0)-
+    (∑ k,if (w.ref t k).1=t.val then
+      a ⟨t,k⟩*F (w.ref t k).2 i j else 0)=_
+  rw [if_pos rfl]
   simp only [diagonalCoeff,sub_mul,Finset.sum_sub_distrib,Finset.sum_mul]
   have h₁ : (∑ l : Fin 3,(if l=w.omitted t then 1 else 0)*F l i j)=
       F (w.omitted t) i j := by simp [ite_mul]
@@ -100,8 +102,8 @@ theorem diagonal_eq (F : Fin 3 → Matrix I J ℂ) (w : Pattern g p)
 whole block system on the actual original y tuple. -/
 theorem kernel [Fintype J] (F : Fin 3 → Matrix I J ℂ)
     (w : Pattern g p) (a : Coeff w → ℂ) (y : Fin g → J → ℂ)
-    (hr : ∀ t : w.bad,row F y (t.val,w.omitted t)=
-      fun i => ∑ k,a ⟨t,k⟩*row F y (w.ref t k) i) :
+    (hr : ∀ t : w.bad,TripleGroupRelations.row F y (t.val,w.omitted t)=
+      fun i => ∑ k,a ⟨t,k⟩*TripleGroupRelations.row F y (w.ref t k) i) :
     (block F w a).mulVec (fun c => y c.1 c.2)=0 := by
   classical
   funext r
@@ -112,9 +114,9 @@ theorem kernel [Fintype J] (F : Fin 3 → Matrix I J ℂ)
         y c.1 c.2)=0
   simp only [sub_mul,Finset.sum_sub_distrib,Finset.sum_mul]
   have h₁ : (∑ c : Fin g × J,(if c.1=t.val then F (w.omitted t) i c.2 else 0)*
-      y c.1 c.2)=row F y (t.val,w.omitted t) i := by
+      y c.1 c.2)=TripleGroupRelations.row F y (t.val,w.omitted t) i := by
     rw [Fintype.sum_prod_type,Finset.sum_eq_single t.val]
-    · simp [row,Matrix.mulVec,dotProduct]
+    · simp [TripleGroupRelations.row,Matrix.mulVec,dotProduct]
     · intro s _ hs
       simp [hs]
     · simp
@@ -122,9 +124,9 @@ theorem kernel [Fintype J] (F : Fin 3 → Matrix I J ℂ)
   have h₂ (k : Fin (w.k t).val) :
       (∑ c : Fin g × J,(if (w.ref t k).1=c.1 then
         a ⟨t,k⟩*F (w.ref t k).2 i c.2 else 0)*y c.1 c.2)=
-        a ⟨t,k⟩*row F y (w.ref t k) i := by
+        a ⟨t,k⟩*TripleGroupRelations.row F y (w.ref t k) i := by
     rw [Fintype.sum_prod_type,Finset.sum_eq_single (w.ref t k).1]
-    · simp [row,Matrix.mulVec,dotProduct,Finset.mul_sum,mul_assoc]
+    · simp [TripleGroupRelations.row,Matrix.mulVec,dotProduct,Finset.mul_sum,mul_assoc]
     · intro s _ hs
       simp [Ne.symm hs]
     · simp
@@ -193,8 +195,11 @@ theorem covers [Fintype P] [Fintype I] [Fintype J]
     exact hker
   have hdet' : Matrix.det (fun i j : Fin (w.bad.card*p) =>
       eval x₁ (blockPoly F w (r i) (c j))) ≠ 0 := by
-    change (((fun i j => eval x₁ (blockPoly F w i j)) : Matrix (w.bad × I) (Fin g × J) ℂ).submatrix r c).det ≠ 0
-    rw [hM]
+    let A : Matrix (w.bad × I) (Fin g × J) ℂ :=
+      fun i j => eval x₁ (blockPoly F w i j)
+    have hA : A=M := hM
+    change (A.submatrix r c).det ≠ 0
+    rw [hA]
     exact hdet
   obtain ⟨hD,hNum⟩ := KernelPivotChart.numerator_recovers
     (blockPoly F w) r c x₁ (fun c => y c.1 c.2) hK hdet'
@@ -203,9 +208,11 @@ theorem covers [Fintype P] [Fintype I] [Fintype J]
   have hcard : Nat.card (Params P w c)=Fintype.card P+
       (∑ t : w.bad,(w.k t).val)+(g*Fintype.card J-w.bad.card*p) := by
     have H := KernelPivotChart.card_param (P:=OldParam P w) c
-    simp only [← Nat.card_eq_fintype_card] at H ⊢
-    simpa only [OldParam,Coeff,Nat.card_sum,Nat.card_sigma,Nat.card_prod,Nat.card_fin,
-      Nat.card_eq_fintype_card] using H
+    rw [Nat.card_eq_fintype_card]
+    calc
+      _ = Fintype.card (OldParam P w)+(Fintype.card (Fin g × J)-w.bad.card*p) := H
+      _ = _ := by simp only [OldParam,Coeff,Fintype.card_sum,Fintype.card_sigma,
+        Fintype.card_prod,Fintype.card_fin]
   have hsum : (∑ t : w.bad,((w.k t).val+stepLoss (evalFamily F x) y t.val)) ≤
       w.bad.card*p := by
     have H : (∑ t : w.bad,((w.k t).val+stepLoss (evalFamily F x) y t.val)) ≤

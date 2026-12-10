@@ -169,10 +169,20 @@ theorem expanded_rank [Fintype I] [Fintype J] [Fintype U] [Fintype V]
   let B₁ : Matrix I (X ⊕ V) ℂ := fun i j => j.elim (B i) (fun _ => 0)
   have hrow : B₀*R₀=B₁ := by
     ext i j
+    rw [Matrix.mul_apply,Fintype.sum_sum_type]
     rcases j with j|j
-    · simp [B₀,B₁,R₀,Matrix.mul_apply,Fintype.sum_sum_type,Matrix.one_apply]
-    · simp [B₀,B₁,R₀,Matrix.mul_apply,Fintype.sum_sum_type,Matrix.one_apply,
-        Matrix.mul_neg,Finset.sum_neg_distrib]
+    · change (∑ k : X,B i k*(1 : Matrix X X ℂ) k j)+
+          (∑ k : V,(B*R) i k*(0 : Matrix V X ℂ) k j)=B i j
+      simp [Matrix.one_apply,mul_ite]
+    · change (∑ k : X,B i k*(-R k j))+
+          (∑ k : V,(B*R) i k*(1 : Matrix V V ℂ) k j)=0
+      have H : (∑ k : X,B i k*(-R k j))=-(B*R) i j := by
+        rw [Matrix.mul_apply,← Finset.sum_neg_distrib]
+        apply Finset.sum_congr rfl
+        intro k _
+        ring
+      rw [H]
+      simp [Matrix.one_apply,mul_ite]
   have hcol : L₀*stack C (L*C)=stack C (0 : Matrix U J ℂ) := by
     rw [show L₀=fromBlocks 1 0 (-L) 1 from rfl,stack_fromBlocks_mul]
     simp

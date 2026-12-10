@@ -154,7 +154,9 @@ theorem realize [Fintype I] [Fintype J] [Fintype R]
   refine ⟨w,ActualLocalMatrixBridge.surj block owner group scale b first axis w ?_⟩
   change ActualLocalMatrixBridge.Test owner group b X
     (fun q i => eval w (yp q (axis i))) (fun q i => eval w (zp q (axis i)))
-  simp_rw [hY,hZ]
+  have hYY : (fun q i => eval w (yp q (axis i)))=Y := funext hY
+  have hZZ : (fun q i => eval w (zp q (axis i)))=Z := funext hZ
+  rw [hYY,hZZ]
   intro F hrad hlocal hcross
   have hF : Conditions t F := by
     apply (PairOwnActual.conditions_iff t F).mpr
