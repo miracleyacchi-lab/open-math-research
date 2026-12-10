@@ -1,0 +1,3 @@
+# Repair the three actual head-core bridge errors
+
+Parent bac09940e1631b8e14dfb4f84ceda7f93aafe7e8. Read run 48581556926. DistinguishedGrid.bounded strict isolated build (4.7s), leanchecker and exact allowlist passed. HeadCoreFiniteKernel failed at localVec/headCol case simplification, explicit cast of integer remainder to GF1009, and unfolding asMod in the border kernel conclusion. Correct those three locations only. No new factor search, no rank recomputation, no new theorem assumptions. Full root and finite anchor acceptance remain pending. Source corrections uncompiled. Preserve existing Erdős and other commits.

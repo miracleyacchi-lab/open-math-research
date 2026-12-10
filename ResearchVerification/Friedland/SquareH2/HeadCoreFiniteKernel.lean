@@ -116,8 +116,9 @@ theorem global_zero (A : Matrix D (Coord h b c p w) ℤ)
             · rw [hlb i u j k e,zero_mul]
           · rw [hlx i u j k,zero_mul])
     have he (j : Fin (b+c)) : f (headCol i j)=localVec v (z i) j := by
-      simp only [headCol,localVec]
-      split <;> rfl
+      unfold headCol localVec
+      rcases hcase : (finSumFinEquiv : Fin b ⊕ Fin c ≃ Fin (b+c)).symm j with u|u <;>
+        simp [hcase,v,z]
     simpa only [he,Matrix.mulVec,dotProduct,Pi.zero_apply,modM,localMatrix,Matrix.map_apply] using H
   obtain ⟨hv,hz⟩ := hlocal v z hc hl
   have hx (i : Fin p) : (fun j : Fin w => f (.inr (.inr (i,j))))=0 := by
@@ -216,7 +217,12 @@ theorem local_zero (C : Matrix (Fin s) (Fin c) ℤ)
       have hcast := congrArg (Int.castRingHom F) hh
       have hval : RectangularReplay1009.asMod (E i) (rr u)
           (finSumFinEquiv (.inl j))=0 := by
-        simpa [RectangularReplay1009.asMod,E,ZMod.intCast_mod] using hcast
+        change (RectangularReplay1009.entry (E i) (rr u)
+          (finSumFinEquiv (.inl j)) : F)=0
+        change ((RectangularReplay1009.entry (E i) (rr u)
+          (finSumFinEquiv (.inl j)) % 1009 : ℤ) : F)=((0:ℤ):F) at hcast
+        rw [ZMod.intCast_mod,Int.cast_zero] at hcast
+        exact hcast
       rw [hval,zero_mul]
     rw [H0,zero_add] at H
     exact H
@@ -238,7 +244,7 @@ theorem local_zero (C : Matrix (Fin s) (Fin c) ℤ)
   funext j
   have H := congrFun (he i) (rb j)
   rw [split_row,hv] at H
-  simpa [modM,borderMinor,Matrix.mulVec,dotProduct] using H
+  simpa [modM,borderMinor,Matrix.mulVec,dotProduct,RectangularReplay1009.asMod,E] using H
 
 #print axioms global_zero
 #print axioms local_zero
