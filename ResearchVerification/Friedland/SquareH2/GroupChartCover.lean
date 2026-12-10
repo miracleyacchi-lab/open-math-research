@@ -16,7 +16,7 @@ open scoped BigOperators
 variable {P I J L : Type} {h q N p : ℕ}
 
 open scoped Classical in
-theorem sum_ite_card {T : Type} [Fintype T] (F : T → Prop) (a b : ℕ) :
+theorem sum_ite_card {T : Type} [Fintype T] (F : T → Prop) [DecidablePred F] (a b : ℕ) :
     (∑ t : T,if F t then a else b)=
       Nat.card {t : T // F t}*a+
         (Fintype.card T-Nat.card {t : T // F t})*b := by
