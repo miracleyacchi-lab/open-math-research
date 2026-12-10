@@ -52,7 +52,7 @@ theorem local_apply {K : Type} [Field K] (C : Matrix (Fin s) (Fin c) K)
   rw [← e.sum_comp (fun j => A i u j*
     localVec (fun j => f (.inl j)) (fun k => f (.inr (i,k))) j)]
   simp [Fintype.sum_sum_type,Fintype.sum_prod_type,joint,localVec,e,
-    ite_mul,eq_comm,add_comm]
+    ite_mul,add_comm]
 
 theorem kernel {K : Type} [Field K] (C : Matrix (Fin s) (Fin c) K)
     (A : Fin h → Matrix (Fin l) (Fin (b+c)) K)
@@ -84,7 +84,11 @@ theorem complex_kernel {Q D : Type} [Fintype Q] [DecidableEq Q] [Fintype D]
   obtain ⟨B,hB⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp hs
   have hleft : B.transpose*(A.map (Int.castRingHom ℂ))=1 := by
     have hh := congrArg Matrix.transpose hB
-    simpa [Matrix.transpose_mul] using hh
+    have ht : (A.transpose.map (Int.castRingHom ℂ)).transpose=
+        A.map (Int.castRingHom ℂ) := by
+      ext i j
+      rfl
+    simpa [Matrix.transpose_mul,ht] using hh
   have hh := congrArg B.transpose.mulVec hv
   rw [Matrix.mulVec_mulVec,hleft,Matrix.one_mulVec,Matrix.mulVec_zero] at hh
   exact hh

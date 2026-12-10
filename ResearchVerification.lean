@@ -714,3 +714,5 @@ import ResearchVerification.Friedland.SquareH2.SmallOddHeadCoreDispatch
 import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor9_70
 import ResearchVerification.Friedland.SquareH2.SmallOddFinalTwo
 import ResearchVerification.Friedland.SquareH2.SmallOddFinalOne
+import ResearchVerification.Friedland.SquareH2.TorusAnchor13_258
+import ResearchVerification.Friedland.SquareH2.CompleteSquareH2
