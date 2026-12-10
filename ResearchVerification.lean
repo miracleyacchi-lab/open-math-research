@@ -509,3 +509,4 @@ import ResearchVerification.Friedland.SquareH2.StructuredMinrankCover
 import ResearchVerification.Friedland.SquareH2.StructuredClosedBudget
 import ResearchVerification.Friedland.SquareH2.PairStructuredMinrank
 import ResearchVerification.Friedland.SquareH2.PartialNormalizedAmbient
+import ResearchVerification.Friedland.SquareH2.PairPartialAmbient
