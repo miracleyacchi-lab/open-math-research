@@ -1,0 +1,41 @@
+# Ancestor-cut charge gaps: arbitrary fixed-rank nonconcentration
+2026-12-11 JST. M/C/O, no official node closed. Target Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2 and .R2.H1/.R2.H2, R3.H1, root #1052. Initial main 0b80e8f1efba44e78dadd3323d1c7bd7f7a3bbc2, ledger e30eeac98b92ea37921ec66565d8e61ed5ac765b. Literal parent/R2 official blobs bccf3981f67c43ba1b5d442c23f4a4fcf362e6b8/f05eac5408bcb5dde11eae3ff49ff5b079b1ffc6; PR169273 merged 2026-12-05. Parent keeps both e parities and all filters (11497,18013,11071 prohibited as divisors of e, not n). Official K is nonleaf full 2,5-smooth multiplier !=2, not every branch. R3.H2.R1 and R3.H1.R1 read (15d8d9ae762ee7d4d472a24b849e3a423ded2bfc/297c88604de6dc3787f57c755056575fca52a4cc). Proof file reads for parent/sibling/R2 children 404; sibling public page two open R1 children. PR search broad, no exhaustive negative claim or lease/notes verification. Targeted comparison with recent cut-incidence report and one-charge-gap-two-supplier, local prior half-charge-frontier. Credit earlier exact cut cancellation and ancestor-path cap; no archive-wide or world-priority assertion.
+
+## 1. Joint cut lemma (arbitrary UPN)
+Write x_p=p^f_p and prod(x_p+1)=2 prod x_p. Hubs include 2 and all odd bases having >1 supplier, optionally others. Nonhub q has its entire component x_q supplied by one parent; along odd-to-odd edges child<= (parent+1)/2, so nonhubs form forests originating at hubs. Let J be nonempty subset of hubs. Let A be the ancestor union of selected nonhub marks in forests originating at J, M the marks with no marked proper descendant (their paths cover A). Put N=prod_(s in J)x_s, P=prod_(s in J)(x_s+1), F(A)=prod_(v in A)(1+1/x_v), S_s=sum_(v in A)v_s(x_v+1), Q=prod_(s in J)s^S_s. Require Q|N (automatic if J odd; in single-five with hubs 2,5 true also for binary since 5^e+1 supplies one 2; in general one may use per-row trimmed 2-charges to ensure Q|N).
+Cancel all retained nonhub parent-child factors: F(A) has integer numerator divisible by Q, denominator the retained root component product dividing P. Thus PF(A) is integer divisible by Q, >N, hence >=N+Q. Therefore Q/(N+Q)<=1-N/(PF(A)).
+A path from x>=3 grows at least y_j=1+2^j(x-1); its abundance product <(x+1)/(x-1) by comparison and the pure path finite product (x+1)(y_t-1)/((x-1)y_t). Union of paths can only reduce product versus duplicated overlaps. Hence 1-1/F(A)<sum_(v in M)2/(x_v+1) if A nonempty. Adding source inverse factors, 1-prod(1-z_i)<=sum z_i gives
+    1/(N/Q+1) <= sum_(s in J)1/(x_s+1)+sum_(v in M)2/(x_v+1).       (1)
+No size, cardinality, branch or exponent cap.
+
+## 2. Odd-source own charge law
+J={b}, odd prime b, x_b=b^e. Take nonempty positive own-charge marks w_v=v_b(x_v+1)>0. Put S=sum_(v in A)w_v<=e, r=e-S. PF(A)>=b^e+b^S. Odd x_v and b imply x_v+1>=2b^w_v, so
+    (b^S-1)/(b^e+b^S) <= 1-1/F(A) < sum_(v in M)b^-w_v.             (2)
+This gives b^min(w_v)<3|M| b^r, since (1-b^-S)/(b^r+1)>=b^-r/3. It bounds residual charge outside the ancestor union, not just outside the marks. |M|<=leaf count, since incomparable marks have disjoint descendant trees. All minimal positive-charge vertices cover every charged vertex. In single-five, W=e-X, hence their sum 5^-w_v > (1-5^-(e-X))/(5^X+1) when W>0. If every minimal positive charge >=h and L5<=L0, then h<X+log_5(3L0). For marks of charge >=h, the residual outside their ancestor union plus X exceeds h-log_5(3|M|). This is not a leaf bound.
+
+## 3. Arbitrary rank (strictly strengthens previous two-charge result)
+Order distinct positive own charges w1>=...>=wk; r_i=e-sum_(j<=i)w_j, r0=e. Ancestor closure of first i includes at least their charge; minimal marks at most i, each >=w_i. Monotonicity of (2) in S gives
+    (1-b^-(e-r_i))/(b^r_i+1) < sum_(j<=i)b^-w_j <= i b^-w_i,
+    b^w_i < 3i b^r_i,
+    2r_i >= r_(i-1)-floor(log_b(3i)).
+Iterate c_i=floor(log_b(3i)):
+    2^k r_k >= e-sum_(i=1)^k 2^(i-1)c_i,
+    r_k >= e/2^k-(1-2^-k)log_b(3k).                               (3)
+Can pad zero marks. Thus any fixed k leaves a positive asymptotic fraction of own-source exponent unsupplied.
+For b=5 and i=1,2, i(b^r_i+1)/(1-b^-S_i)<5^(r_i+1) since S_i>=i, hence w_i<=r_i and r_i>=e/2^i. For i=3,4 with e>=41, if r_i=0, prior bound gives w_i=r_(i-1)>=e/2^(i-1)>5, contradicting 5^w_i<2i/(1-5^-i)<9. If r_i>=1, i(1+1/5)/(1-5^-i)<5, again w_i<=r_i. So r_i>=e/2^i for i<=4,e>=41. In particular top two <=3e/4 without ancestry restriction, improving 10e/11+O(1).
+Exact dyadic envelope eventually for every fixed k, odd b: let C=ceil(log_b(3k)), e>=2^k(2^k+5)C. If first violation at i, r_i<e/2^i, r_(i-1)>=e/2^(i-1), so w_i>=r_i+1. (3) gives r_j>=e/2^j-C; backwards r_j<e/2^j+C(2^(i-j)-1) for j<i. Thus w_j>e/2^j-C 2^(i-j) for j<i, w_i<e/2^i+2C, hence w_j-w_i>C and r_i>=1. Lower in (2) for selected charges >=b^-r_i/2; upper <=b^(-r_i-1)(1+(i-1)b^-C)<=4b^-r_i/9, contradiction. All exact bounds elementary.
+
+## 4. Actual H2 and sibling
+Single-five n=2^a5^e prod P: X total five charge of binary source/forest, Y binary charge of five forest, W=e-X, H_binary=a-Y, Y=floor(X log_2 5), X>=1. C5=#positive own five suppliers. For largest k, X+U_tail=r_k>=e/2^k-log_5(3k), and >=e/2^k for k<=4,e>=41. Thus C5<=1,2,3,4 implies e<=2X,4X,8X,16X respectively. If C5>0, e<=2^C5(X+log_5(3C5)). Each ordinary five-side vertex supplies >=1 binary valuation, so C5<=Y<3X. Since log_5(9X)<=2X for X>=1, C5>=log_2(e/(3X)). Hence e diverging and X=o(e) forces unbounded own supplier count, not necessarily unbounded leaves (many rows can lie on a path). Both parities and high-dyadic sibling included.
+Binary forest S<=a holds by balance. Replace b=5 in (2) by b=2 and upper summands by 2^(1-h_v), obtaining 2^h_i<8i*2^r_i and residual >=a/2^k-log_2(8k). If e=o(a), Y<3e=o(a), so fixed count of h>=2 rows forces linearly many h=1 rows, not a bound on official K or L. No official child or parent closed.
+
+## 5. Joint source groups
+J with >=2 hubs, E*=min_(s in J)ln x_s, T=ln N. For selected marks u_v=ln prod_(s in J)s^v_s(x_v+1)>0, sort u1>=...>=uk. Require full ancestor charge Q|N as above. Prefix residual R_i=T-sum_(j<=i)u_j (R0=T); ancestor residual <=R_i. By (1) and x_v+1>=exp(u_v),
+    (1/2)exp(-R_i) <= (|J|+2i)exp(-min(E*,u_i)),
+    R_i>=min(E*,u_i)-ln(2(|J|+2i)).
+Let c=ln(2(|J|+2k)). Since u_i=R_(i-1)-R_i, split u_i>=E* or <E*: R_i>=min(E*,R_(i-1)/2)-c. T>=2E*, so induction gives
+    R_k >= E*/2^(k-1)-2c.                                         (4)
+Fixed k and fixed |J| (bases may move) with each source component diverging forbids residual o(E*). For J={2,5} actual H2, if a,e both diverge no fixed k ordinary rows can carry both source budgets except o(min(a ln2,e ln5)). Includes direct cross-source charges in residual. Also explicit when |J| grows (ln|J|=o(E*) suffices for fixed k). No conclusion for diffuse supply or small fixed hubs, and no full finiteness.
+
+## 6. Regressions/status
+Local SymPy/Fraction versus independent trial division/downward-mask integer cross-products; connector BigInt replay (check.mjs) independent and repeated twice; identical 5 actual known UPNs, 23 hub profiles, 11696 group cuts, 28 odd-source cuts, 22 top prefixes, 16 locally admissible forests, 6 local multi-mark cases. Synthetic e=41..50 charge profiles in two local enumerations plus BigInt replay counts [225,2173,11948,42490] by k; NOT actual H2 solutions. No numerical cases are premises of proof. No Lean/Lake, kernel, axiom audit, official checker or submission. Pins reconfirmed Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53. A direct arbitrary-rank result, leaf/exception obligations still open; B both parities and sibling; C arbitrary repeated alphabet and joint groups. Full tree/PR/lease/notes and archive-wide duplicate audit incomplete; 50/30/20 not measured. No official node closed. Sources: https://github.com/lefttosolve2/open-math-agents/pull/169273 ; https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.lean ; https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2.R2.lean .
