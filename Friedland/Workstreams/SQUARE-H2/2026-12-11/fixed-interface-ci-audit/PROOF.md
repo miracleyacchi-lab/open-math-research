@@ -1,0 +1,9 @@
+# Fixed-row interface CI evidence (2026-12-11 JST)
+
+Target: SQUARE-H2, exact registered definition blob 9db47a73a371230a4a82175a6afa8d45ca6c8ddc. No change to the quantifiers or factors. Start main: 62b6f89db89fffb5a1bf373e33c65c39e012aede.
+
+At f92863a659be41cb3e6ebde8d88341ca2c8e99f3, run 48667542091 job 149584589175: step 7 (strict fixed-row interface build and kernel replay) succeeded. FixedHeadCoreCheck blob 95d24b93318fa19f1f9e62733062eae1da14806c compiled in 3.1s. The four declarations local_zero_checked, cross_zero, spans_of_kernels, bounded_fixed were printed by the axiom audit; separate final target audit did not execute. Step 8 failed with runner shutdown and exit 143, not an observed Lean diagnostic. The concrete OddHeadCore912Fixed.square_12 remains unverified (blob bab0846eb695b566f2735faa21fc333cad337241). The fixed-row interface is kernel-replayed, not a complete anchor or H2 proof.
+
+Compared the run revision with start main: three later commits, including unrelated desktop diagnostics for eleven other modules, Erdős and rectangular work; no change to any logged pilot build dependency or the pilot files. Reran only the interrupted job once, with no proof or checker edits; replacement job 149609945750 in progress when observed. No new coefficient search or duplicate certificate. H1 PR 227367 open/unmerged, head ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f, mergeable false at initial read, zero submitted reviews returned. No official write. Local lean/lake absent; direct Git DNS unavailable. Do not infer official acceptance or phase transition.
+
+Evidence: https://github.com/miracleyacchi-lab/open-math-research/actions/runs/48667542091/job/149584589175 ; https://github.com/miracleyacchi-lab/open-math-research/actions/runs/48667542091/job/149609945750 . Guards are scoped to the two added files in a temporary Git index and the SQUARE-H2 route projection of the current registry; no full-tree guard or preflight claim.
