@@ -406,3 +406,4 @@ import ResearchVerification.Friedland.SquareH2.Tile013Block1
 import ResearchVerification.Friedland.SquareH2.Tile013Block2
 import ResearchVerification.Friedland.SatelliteJetDataTile013
 import ResearchVerification.Friedland.SquareH2.GroupBasisPivot
+import ResearchVerification.Friedland.SquareH2.ParallelAffinePivot
