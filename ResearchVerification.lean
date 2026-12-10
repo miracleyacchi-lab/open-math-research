@@ -487,3 +487,4 @@ import ResearchVerification.Friedland.SquareH2.SharedChartExclusion
 import ResearchVerification.Friedland.SquareH2.SharedPairGroups
 import ResearchVerification.Friedland.SquareH2.PairGroupedDetector
 import ResearchVerification.Friedland.SquareH2.GroupedScheduleCapacity
+import ResearchVerification.Friedland.SquareH2.OrderedBlockPivot
