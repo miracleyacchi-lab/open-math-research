@@ -616,3 +616,6 @@ import ResearchVerification.Friedland.SquareH2.TripleHeadRealization
 import ResearchVerification.Friedland.SquareH2.OddHeadScheduleIntegration
 import ResearchVerification.Friedland.SquareH2.TripleOvermarkCoordinates
 import ResearchVerification.Friedland.SquareH2.TripleOvermarkNormalization
+import ResearchVerification.Friedland.SquareH2.SatelliteSquareLayout
+import ResearchVerification.Friedland.SquareH2.SatelliteSquareSupport
+import ResearchVerification.Friedland.SquareH2.SatelliteTileProjection
