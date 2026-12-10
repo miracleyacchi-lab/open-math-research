@@ -97,28 +97,21 @@ theorem exists_new_basis [Fintype O] [Fintype N] [Fintype I]
     rcases HH with ⟨o,ho⟩
     cases ho
   let T := b.large \ b.small
-  let e : S ≃ T := {
-    toFun := fun n => ⟨.inr n.val,Finset.mem_sdiff.mpr
-      ⟨(hS n.val).mp n.property,hno n.val⟩⟩
-    invFun := fun t => by
-      rcases ht : t.val with o|n
-      · exfalso
-        have H := Finset.mem_sdiff.mp t.property
-        exact H.2 ((b.exact_failed t.val H.1).mp
-          ((hA t.val).mpr ⟨o,ht⟩))
-      · exact ⟨n,(hS n).mpr (ht ▸ (Finset.mem_sdiff.mp t.property).1)⟩
-    left_inv := by
-      intro n
-      apply Subtype.ext
-      simp
-    right_inv := by
-      intro t
-      apply Subtype.ext
-      rcases ht : t.val with o|n
-      · have H := Finset.mem_sdiff.mp t.property
-        exact False.elim (H.2 ((b.exact_failed t.val H.1).mp
-          ((hA t.val).mpr ⟨o,ht⟩)))
-      · simp [ht] }
+  let e : S ≃ T := Equiv.ofBijective
+    (fun n : S => (⟨Sum.inr n.val,Finset.mem_sdiff.mpr
+      ⟨(hS n.val).mp n.property,hno n.val⟩⟩ : T)) (by
+      constructor
+      · intro x y hxy
+        apply Subtype.ext
+        exact Sum.inr.inj (congrArg Subtype.val hxy)
+      · intro t
+        rcases ht : t.val with o|n
+        · have H := Finset.mem_sdiff.mp t.property
+          exact False.elim (H.2 ((b.exact_failed t.val H.1).mp
+            ((hA t.val).mpr ⟨o,ht⟩)))
+        · refine ⟨⟨n,(hS n).mpr (ht ▸ (Finset.mem_sdiff.mp t.property).1)⟩,?_⟩
+          apply Subtype.ext
+          exact ht.symm)
   have hc : S.card=T.card := by
     simpa only [Fintype.card_coe] using Fintype.card_congr e
   have hT : T.card=b.large.card-b.small.card :=

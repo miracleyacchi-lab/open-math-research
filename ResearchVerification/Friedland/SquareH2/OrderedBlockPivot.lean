@@ -20,20 +20,26 @@ noncomputable def diagonal (M : Matrix (T × I) (Fin g × J) ℂ)
     (label : T ↪ Fin g) (t : T) : Matrix I J ℂ :=
   fun i j => M (t,i) (label t,j)
 
+/-- Name the diagonal square block as a matrix before inferring its
+multiplicative structure. A bare lambda can elaborate to the Pi monoid. -/
+def squareBlock (M : Matrix (T × Fin p) (T × Fin p) ℂ) (t : T) :
+    Matrix (Fin p) (Fin p) ℂ :=
+  fun i j => M (t,i) (t,j)
+
 /-- A block lower triangular square matrix whose actual diagonal
 blocks are units has trivial kernel. The order is given by the
 injective original time labels. -/
 theorem kernel_zero [Fintype T]
     (M : Matrix (T × Fin p) (T × Fin p) ℂ) (label : T ↪ Fin g)
     (hzero : ∀ t s i j,label t < label s → M (t,i) (s,j)=0)
-    (hunit : ∀ t,IsUnit ((fun i j : Fin p => M (t,i) (t,j)) : Matrix (Fin p) (Fin p) ℂ))
+    (hunit : ∀ t,IsUnit (squareBlock M t))
     (v : T × Fin p → ℂ) (hv : M.mulVec v=0) : v=0 := by
   classical
   have H (n : ℕ) : ∀ t : T,(label t).val=n → ∀ i,v (t,i)=0 := by
     induction n using Nat.strong_induction_on with
     | h n ih =>
       intro t ht
-      let D : Matrix (Fin p) (Fin p) ℂ := fun i j => M (t,i) (t,j)
+      let D := squareBlock M t
       have hD : D.mulVec (fun i => v (t,i))=0 := by
         funext i
         have H₀ := congrFun hv (t,i)
@@ -72,7 +78,7 @@ theorem rank_bound [Fintype T] [Fintype I] [Fintype J]
   have hz : ∀ t s i j,label t < label s → B (t,i) (s,j)=0 := by
     intro t s i j h
     exact hzero t (label s) (r t i) (c s j) h
-  have hu (t : T) : IsUnit ((fun i j : Fin p => B (t,i) (t,j)) : Matrix (Fin p) (Fin p) ℂ) := by
+  have hu (t : T) : IsUnit (squareBlock B t) := by
     apply (Matrix.isUnit_iff_isUnit_det _).mpr
     exact isUnit_iff_ne_zero.mpr (hd t)
   have hker (v : T × Fin p → ℂ) (hv : B.mulVec v=0) : v=0 :=

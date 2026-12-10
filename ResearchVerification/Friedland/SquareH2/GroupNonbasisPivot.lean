@@ -111,23 +111,22 @@ theorem covers [Fintype R] [Fintype I] [Fintype J] [∀ r,Fintype (K r)]
         eval u (newDen (K:=K) A D r e)*y l j) := by
   classical
   let x₁ := coeffPack x a
+  let M : Matrix I J ℂ := fun i j => eval x (A i j)
   have hM (r : R) :
       (fun i j => eval x₁ (matrixPoly A D r i j)) =
-        eval x D • ((fun i j => eval x (A i j)) : Matrix I J ℂ) :=
+        eval x D • M :=
     eval_matrix A D x a r
   have hsys (r : R) : Matrix.mulVec
       (fun i j => eval x₁ (matrixPoly A D r i j)) (y r)=
         fun i => eval x₁ (rhsPoly A Y idx r i) := by
-    rw [hM r]
-    change Matrix.mulVec (eval x D • ((fun i j => eval x (A i j)) : Matrix I J ℂ)) (y r)=_
-    rw [Matrix.smul_mulVec,hy r]
+    have hMy : M.mulVec (y r)=
+        fun i => ∑ k,a r k*M.mulVec (v (idx r k)) i := hy r
+    rw [hM r,Matrix.smul_mulVec,hMy]
     funext i
     exact (eval_rhs A D Y idx x a v hv r i).symm
   have hrank (r : R) : N ≤ Matrix.rank
       (fun i j => eval x₁ (matrixPoly A D r i j)) := by
-    rw [hM r]
-    change N ≤ (eval x D • ((fun i j => eval x (A i j)) : Matrix I J ℂ)).rank
-    rw [Matrix.rank_smul_of_mem_nonZeroDivisors _
+    rw [hM r,Matrix.rank_smul_of_mem_nonZeroDivisors _
       (mem_nonZeroDivisors_of_ne_zero hD)]
     exact hA
   obtain ⟨r,e,hT,hnum⟩ := ParallelAffinePivot.covers
