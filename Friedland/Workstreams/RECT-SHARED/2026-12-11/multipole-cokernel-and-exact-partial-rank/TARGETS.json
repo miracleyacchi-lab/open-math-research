@@ -1,0 +1,49 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "unconditional_partial_theorems_with_exact_checks",
+  "mathematical_status": "general H2 multi-pole cokernel sufficient theorem, explicit infinite perfect family, exact H3 partial tangent rank; neither whole target closed",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/general-bridge-rank-and-symbolic-cross/PROOF.md",
+      "blob": "8c7336f1c36d7649b37d4268239ad3bc37c8fda0",
+      "commit": "62b6f89db89fffb5a1bf373e33c65c39e012aede"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-H2/2026-12-10/two-ended-laurent-transfer/PROOF.md",
+      "blob": "50cacf9839730ecb2bd407a91793d44d3cd8b686"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-H2/2026-12-10/balanced-laurent-pencils/PROOF.md",
+      "blob": "cc727b532a7993d3585c0de1f2f40f881e04eb0a"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-09/loewner-normal-jet/PROOF.md",
+      "blob": "549b440369c2fdfac16db660aae5c5a980fe7db0"
+    }
+  ],
+  "verification": {
+    "comparison_total": 44252,
+    "prior_selected_union": 43100,
+    "intermediate_union": 43818,
+    "final_union": 44103,
+    "outside_selected_union": 149,
+    "perfect_total": 466,
+    "perfect_outside_selected_union": 0,
+    "reduced_jet_profiles": 8,
+    "reduced_jet_prime_checks": 16,
+    "partial_rank_profiles": 12,
+    "partial_rank_prime_checks": 24,
+    "full_jet_completed": 1,
+    "full_jet_timeout": 1,
+    "primes": [
+      1013,
+      1019
+    ]
+  }
+}

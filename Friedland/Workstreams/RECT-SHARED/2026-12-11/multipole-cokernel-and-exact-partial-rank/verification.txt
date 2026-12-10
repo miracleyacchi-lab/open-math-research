@@ -1,0 +1,27 @@
+Actual executed container verification, 2026-12-11 JST; compact publication transcriptions not independently rerun.
+Exact arithmetic comparison 5<=b<=300, b<c<2(b-1): 44252 total, prior selected union43100, independent pole union43818 (+718: d1 692,d2 26), stacked-pole union44103 (+285: d1 285), miss149. 466 perfect total, perfect misses0. Perfect additions (279,340;r459) and (260,319;r429). Projection from larger long dims at same r adds0 in remaining scan. All counts compare selected sufficient gates, not entire research/literature.
+Actual dense E_L,E_R, fixed integer weights, same nodes and poles, no rank-based resampling. Verified PA=PDA=QB=QDB=0 and maximal stacked ranks, both literal base shifts, all offblock power factorization identities, full left constraint rank S*h, three fixed actual kernel basis projection identities and diagonal identities per prime/profile. Rank results identical at GF1013 and GF1019:
+b c r d h H j J S | left rank | transfer rank/output | combined rank/input
+93 114 153 1 6 21 3 33 4 |24|63/63|198/198
+103 127 170 1 5 26 2 39 4 |20|40/52|195/195
+118 144 194 1 8 26 6 38 4 |32|156/156|304/304
+208 236 331 2 9 29 3 43 6 |54|87/87|387/387
+255 282 401 2 35 2 31 13 3 |105|62/62|455/455
+279 340 459 1 18 63 17 85 4 |72|1071/1071|1530/1530
+129 159 213 1 6 33 3 48 9 |54|99/99|288/288
+260 319 429 1 13 65 11 88 9 |117|715/715|1144/1144
+Full actual conic-jet matrix at eta=1, (93,114), GF1013 rank2475/2475. GF1019 reduced passed then full rank computation timed out, not counted.
+Actual H3 partial-arm matrices using root-swap rank-one basis, cyclic beta slots, actual Gale nullspace. Each row parameters a,t,c,delta,m,L; matrix shape; exact observed defect matches formula at both GF1013,1019.
+4,5,8,2,0,6 :160x134 defect26
+4,5,8,2,0,11 :160x159 defect1
+4,5,8,2,0,12 :160x164 defect0
+5,4,9,3,2,11 :180x171 defect13
+5,4,9,3,3,10 :180x172 defect14
+5,4,9,3,6,8 :180x179 defect13
+6,4,7,4,0,10 :168x152 defect16
+6,4,7,4,1,12 :168x166 defect4
+7,3,8,5,4,10 :168x162 defect14
+9,2,5,7,1,11 :90x76 defect16
+4,3,5,0,0,5 :60x60 defect0
+8,1,4,6,1,7 :32x19 defect15
+No Lean or official submission. Full local repository guard not run; connector new-package scope and byte-budget checks only.
