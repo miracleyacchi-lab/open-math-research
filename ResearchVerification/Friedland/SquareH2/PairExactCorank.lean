@@ -47,7 +47,13 @@ theorem radialMap_apply (t : I → ℂ) (v : Points I U R → ℂ)
   let f := b.equivFun F
   have h : tensor (coeffs (U:=U) t) f=F.val := by
     have H := congrArg (fun G : space (U:=U) t => G.val) (b.sum_equivFun F)
-    simpa only [tensor,basisTensor,coeffs,b,f,Submodule.coe_sum,Submodule.coe_smul] using H
+    have hb (k : Fin (Module.finrank ℂ (space (U:=U) t))) :
+        basisTensor (coeffs (U:=U) t) k = (b k).val := by
+      funext q
+      obtain ⟨l,i,j⟩ := q
+      rfl
+    simp only [tensor,hb,f] 
+    simpa only [Submodule.coe_sum,Submodule.coe_smul] using H
   change (evaluation (coeffs (U:=U) t) v).mulVec f (r,l)=_
   rw [evaluation_apply,h]
 
@@ -63,6 +69,7 @@ theorem ker_iff (t : I → ℂ) (v : Points I U R → ℂ) (F : space (U:=U) t) 
     obtain ⟨r,l⟩ := q
     exact (radialMap_apply t v F r l).trans (h r l)
 
+omit [Fintype R] in
 theorem range_eq (t : I → ℂ) (v : Points I U R → ℂ) :
     LinearMap.range (radialMap t v) =
       LinearMap.range (evaluation (coeffs (U:=U) t) v).mulVecLin := by

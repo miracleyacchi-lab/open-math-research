@@ -72,6 +72,7 @@ theorem evaluation_apply (B : Coefficients K I U)
       intro k _
       ring
 
+omit [Fintype R] in
 theorem radial_of_zero (B : Coefficients K I U)
     (v : Points I U R → ℂ) (f : K → ℂ)
     (h : (evaluation B v).mulVec f=0) :
