@@ -506,3 +506,4 @@ import ResearchVerification.Friedland.SquareH2.MarkedBlockCharts
 import ResearchVerification.Friedland.SquareH2.MarkedSchurReconstruction
 import ResearchVerification.Friedland.SquareH2.StructuredChartScaling
 import ResearchVerification.Friedland.SquareH2.StructuredMinrankCover
+import ResearchVerification.Friedland.SquareH2.StructuredClosedBudget
