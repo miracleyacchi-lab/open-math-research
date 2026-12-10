@@ -489,3 +489,4 @@ import ResearchVerification.Friedland.SquareH2.PairGroupedDetector
 import ResearchVerification.Friedland.SquareH2.GroupedScheduleCapacity
 import ResearchVerification.Friedland.SquareH2.OrderedBlockPivot
 import ResearchVerification.Friedland.SquareH2.RowSpanIncrement
+import ResearchVerification.Friedland.SquareH2.SatelliteSectorBudget
