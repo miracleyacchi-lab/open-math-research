@@ -1,0 +1,106 @@
+name: Square H2 packed-certificate batch (not full verification)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/square-h2-packed-diagnostics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: square-h2-packed-diagnostics-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    name: ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - group: packed-6
+            modules: SquareH2.Tile006PackedData SquareH2.Tile006PackedBlock0 SquareH2.Tile006PackedBlock1 SquareH2.Tile006PackedBlock2 SquareH2.SatelliteJetDataTile006Packed
+          - group: packed-7
+            modules: SquareH2.Tile007PackedData SquareH2.Tile007PackedBlock0 SquareH2.Tile007PackedBlock1 SquareH2.Tile007PackedBlock2 SquareH2.SatelliteJetDataTile007Packed
+          - group: packed-14
+            modules: SquareH2.Tile014PackedData SquareH2.Tile014PackedBlock0 SquareH2.Tile014PackedBlock1 SquareH2.Tile014PackedBlock2 SquareH2.SatelliteJetDataTile014Packed
+          - group: packed-21
+            modules: SquareH2.Tile021PackedData SquareH2.Tile021PackedBlock0 SquareH2.Tile021PackedBlock1 SquareH2.Tile021PackedBlock2 SquareH2.SatelliteJetDataTile021Packed
+          - group: packed-22
+            modules: SquareH2.Tile022PackedData SquareH2.Tile022PackedBlock0 SquareH2.Tile022PackedBlock1 SquareH2.Tile022PackedBlock2 SquareH2.SatelliteJetDataTile022Packed
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      LEAN_NUM_THREADS: '1'
+      DIAGNOSTIC_MODULES: ${{ matrix.modules }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check version pins and active imports
+        run: |
+          mkdir -p "$RUNNER_TEMP/square-h2-diagnostics"
+          python3 scripts/lean_preflight.py --json > "$RUNNER_TEMP/square-h2-diagnostics/preflight.json"
+      - name: Restore existing dependency cache (read only)
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}
+      - name: Install pinned Lean and Mathlib cache (setup only)
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Isolate strict module builds in this group (five new packed certificates only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/square-h2-diagnostics"
+          printf 'commit\t%s\n' "$GITHUB_SHA" > "$out/status.tsv"
+          failed=0
+          for short in $DIAGNOSTIC_MODULES; do
+            module="ResearchVerification.Friedland.$short"
+            echo "::group::$module"
+            set +e
+            timeout --kill-after=30s 15m lake build --wfail "+$module" 2>&1 | tee "$out/$short.log"
+            codes=("${PIPESTATUS[@]}")
+            set -e
+            printf '%s\t%s\t%s\n' "$module" "${codes[0]}" "${codes[1]}" >> "$out/status.tsv"
+            echo '::endgroup::'
+            if [[ "${codes[0]}" != 0 || "${codes[1]}" != 0 ]]; then failed=1; fi
+          done
+          exit "$failed"
+      - name: Retain bounded diagnostics, even on failure
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/square-h2-diagnostics"
+          mkdir -p "$out"
+          shopt -s nullglob
+          for f in "$out"/*.log; do
+            if (( $(wc -c < "$f") > 73728 )); then
+              { head -c 8192 "$f"; printf '\n-- truncated --\n'; tail -c 65536 "$f"; } > "$f.tmp"
+              mv "$f.tmp" "$f"
+            fi
+          done
+          {
+            echo '## Targeted diagnostic only — not full Lean verification'
+            echo 'Columns: module, build exit, log capture exit; 124 indicates timeout.'
+            echo '```'
+            if [[ -f "$out/status.tsv" ]]; then cat "$out/status.tsv"; else echo 'No module result: inspect setup steps.'; fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload diagnostic text (three-day retention)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: square-h2-packed-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.group }}
+          path: ${{ runner.temp }}/square-h2-diagnostics/
+          retention-days: 3
+          if-no-files-found: warn
