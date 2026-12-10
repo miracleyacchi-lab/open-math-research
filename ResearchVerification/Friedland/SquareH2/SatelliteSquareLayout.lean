@@ -28,7 +28,7 @@ theorem anchor_shape (L : Layout) :
     (h L=3 ∧ t L=3) ∨ (h L=4 ∧ t L=4) ∨
     (h L=5 ∧ t L=5) ∨ (h L=6 ∧ t L=8) := by
   rcases L with ⟨a,k,l,j,hk⟩
-  fin_cases a <;> decide
+  fin_cases a <;> norm_num [h,t,anchorWidth,anchorMarks]
 
 theorem compatibility (L : Layout) :
     (L.ordinary:ℤ)*((t L:ℤ)-(h L:ℤ))=0 := by
@@ -37,14 +37,14 @@ theorem compatibility (L : Layout) :
 
 /-- Every original square overmark format has precisely the paper's
 anchor decomposition, including the six-width/eight-mark boundary. -/
-theorem exists_layout (m d : ℕ) (hm : 5≤m) (hd : 2*(m+d)≤3*m-2) :
+theorem exists_layout (m d : ℕ) (hm : 5≤ m) (hd : 2*(m+d)≤3*m-2) :
     ∃ L : Layout,width L=m ∧ marks L=m+d := by
-  have h2 : 2*d+2≤m := by omega
+  have h2 : 2*d+2≤ m := by omega
   let v := m-2*d
-  have hv : 2≤v := by dsimp [v]; omega
+  have hv : 2≤ v := by dsimp [v]; omega
   have hsum : v+2*d=m := by dsimp [v]; omega
   by_cases hsmall : v=2
-  · have hd2 : 2≤d := by omega
+  · have hd2 : 2≤ d := by omega
     let l := (d-2)/3
     let j : Fin 3 := ⟨(d-2)%3,by omega⟩
     let L : Layout := ⟨3,0,l,j,fun _ => rfl⟩
@@ -56,7 +56,7 @@ theorem exists_layout (m d : ℕ) (hm : 5≤m) (hd : 2*(m+d)≤3*m-2) :
       omega
     · change 8+3*0+3*(3*l+j.val)=m+d
       omega
-  · have hv3 : 3≤v := by omega
+  · have hv3 : 3≤ v := by omega
     let a : Fin 4 := ⟨(v-3)%3,by omega⟩
     let k := (v-3)/3
     let l := d/3
@@ -90,7 +90,7 @@ def fullBlock (L : Layout) (i : Fin L.full) : Block L :=
   ⟨L.ordinary+1+i.val,by unfold blocks; have H := i.isLt; omega⟩
 
 def isOrdinary (L : Layout) (b : Block L) : Prop :=
-  0<b.val ∧ b.val≤L.ordinary
+  0<b.val ∧ b.val≤ L.ordinary
 instance (L : Layout) (b : Block L) : Decidable (isOrdinary L b) := by
   unfold isOrdinary
   infer_instance
@@ -114,13 +114,13 @@ def bm (L : Layout) (b : Block L) : ℕ :=
 /-- Coordinate partition in the original order, without any dummy
 coordinates for an empty residual satellite group. -/
 def blockOfCoord (L : Layout) (i : Fin (width L)) : Block L :=
-  if i.val<h L then anchorBlock L
-  else if i.val<h L+3*L.ordinary then
+  if h0 : i.val<h L then anchorBlock L
+  else if h1 : i.val<h L+3*L.ordinary then
     ⟨1+(i.val-h L)/3,by
       have H : i.val-h L<3*L.ordinary := by omega
       unfold blocks
       omega⟩
-  else if i.val<h L+3*L.ordinary+6*L.full then
+  else if h2 : i.val<h L+3*L.ordinary+6*L.full then
     ⟨L.ordinary+1+(i.val-h L-3*L.ordinary)/6,by
       have H : i.val-h L-3*L.ordinary<6*L.full := by omega
       unfold blocks
@@ -128,13 +128,13 @@ def blockOfCoord (L : Layout) (i : Fin (width L)) : Block L :=
   else residualBlock L
 
 def blockOfMark (L : Layout) (i : Fin (marks L)) : Block L :=
-  if i.val<t L then anchorBlock L
-  else if i.val<t L+3*L.ordinary then
+  if h0 : i.val<t L then anchorBlock L
+  else if h1 : i.val<t L+3*L.ordinary then
     ⟨1+(i.val-t L)/3,by
       have H : i.val-t L<3*L.ordinary := by omega
       unfold blocks
       omega⟩
-  else if i.val<t L+3*L.ordinary+9*L.full then
+  else if h2 : i.val<t L+3*L.ordinary+9*L.full then
     ⟨L.ordinary+1+(i.val-t L-3*L.ordinary)/9,by
       have H : i.val-t L-3*L.ordinary<9*L.full := by omega
       unfold blocks
@@ -161,7 +161,7 @@ theorem block_cases (L : Layout) (b : Block L) :
   by_cases h0 : b.val=0
   · exact Or.inl (Fin.ext h0)
   · right
-    by_cases h1 : b.val≤L.ordinary
+    by_cases h1 : b.val≤ L.ordinary
     · exact Or.inl ⟨by omega,h1⟩
     · right
       by_cases h2 : b.val<L.ordinary+L.full+1
@@ -169,30 +169,34 @@ theorem block_cases (L : Layout) (b : Block L) :
       · exact Or.inr (Fin.ext (by dsimp [residualBlock]; omega))
 
 theorem start_bound (L : Layout) (b : Block L) :
-    coordStart L b+bw L b≤width L ∧ markStart L b+bm L b≤marks L := by
-  have H := b.isLt
-  change b.val<L.ordinary+L.full+2 at H
+    coordStart L b+bw L b ≤ width L ∧ markStart L b+bm L b ≤ marks L := by
   rcases block_cases L b with rfl|ho|hf|rfl
-  · simp [coordStart,markStart,bw,bm,anchorBlock,width,marks]
-  · have hn : b.val≠0 := by exact Nat.ne_of_gt ho.1
-    simp only [coordStart,markStart,bw,bm,if_neg hn,if_pos ho,width,marks,satellites]
-    have h := ho.2
+  · change h L ≤ width L ∧ t L ≤ marks L
+    unfold width marks
     omega
-  · have hn : b.val≠0 := by omega
-    have ho : ¬isOrdinary L b := by
-      intro h
-      have H := h.2
-      omega
+  · have hn : b.val≠0 := Nat.ne_of_gt ho.1
+    have hO := ho.2
+    simp only [coordStart,markStart,bw,bm,if_neg hn,if_pos ho,width,marks,satellites]
+    omega
+  · have hO := hf.1
+    have hF := hf.2
+    have hn : b.val≠0 := by omega
+    have ho : ¬isOrdinary L b := fun h => (not_le_of_gt hO) h.2
     have hr : b≠residualBlock L := by
-      intro h
-      have H' : b.val=L.ordinary+L.full+1 := congrArg Fin.val h
+      intro he
+      have H : b.val=L.ordinary+L.full+1 := congrArg Fin.val he
       omega
     simp only [coordStart,markStart,bw,bm,if_neg hn,if_neg ho,if_neg hr,width,marks,satellites]
     omega
   · have hn : (residualBlock L).val≠0 := by simp [residualBlock]
-    have ho : ¬isOrdinary L (residualBlock L) := by simp [isOrdinary,residualBlock]; omega
-    simp only [coordStart,markStart,bw,bm,if_neg hn,if_neg ho,if_pos rfl,
-      residualBlock,width,marks,satellites]
+    have ho : ¬isOrdinary L (residualBlock L) := by
+      unfold isOrdinary
+      change ¬(0<L.ordinary+L.full+1 ∧ L.ordinary+L.full+1≤ L.ordinary)
+      omega
+    simp only [coordStart,markStart,bw,bm,if_neg hn,if_neg ho,if_pos rfl]
+    change h L+3*L.ordinary+6*(L.ordinary+L.full+1-L.ordinary-1)+2*L.residual.val≤ width L ∧
+      t L+3*L.ordinary+9*(L.ordinary+L.full+1-L.ordinary-1)+3*L.residual.val≤ marks L
+    unfold width marks satellites
     omega
 
 /-- Local coordinate and mark embeddings of every actual block. -/
@@ -210,87 +214,143 @@ def markEmbed (L : Layout) (b : Block L) : Fin (bm L b) ↪ Fin (marks L) where
     omega⟩
   inj' := by intro i j H; apply Fin.ext; have h := congrArg Fin.val H; simpa using h
 
+@[simp] theorem coordEmbed_val (L : Layout) (b : Block L) (i : Fin (bw L b)) :
+    (coordEmbed L b i).val=coordStart L b+i.val := rfl
+
 theorem coord_owner (L : Layout) (b : Block L) (i : Fin (bw L b)) :
     blockOfCoord L (coordEmbed L b i)=b := by
   have hi := i.isLt
+  have hv := coordEmbed_val L b i
   rcases block_cases L b with rfl|ho|hf|rfl
-  · have H : i.val<h L := by simpa [bw,anchorBlock] using hi
-    simp [blockOfCoord,coordEmbed,coordStart,anchorBlock,H]
+  · have H : i.val<h L := by simpa only [bw,anchorBlock,if_pos rfl] using hi
+    have H' : (coordEmbed L (anchorBlock L) i).val<h L := by
+      rw [hv]
+      change 0+i.val<h L
+      omega
+    unfold blockOfCoord
+    split
+    · rfl
+    · contradiction
   · have hn : b.val≠0 := Nat.ne_of_gt ho.1
-    have H : i.val<3 := by simpa [bw,hn,ho] using hi
-    have h0 : ¬h L+3*(b.val-1)+i.val<h L := by omega
-    have h1 : h L+3*(b.val-1)+i.val<h L+3*L.ordinary := by
-      have h := ho.2
-      omega
-    apply Fin.ext
-    simp only [blockOfCoord,coordEmbed,coordStart,if_neg hn,if_pos ho,if_neg h0,if_pos h1]
-    omega
-  · have hn : b.val≠0 := by omega
-    have ho : ¬isOrdinary L b := by
-      intro h
-      have H := h.2
-      omega
+    have hO := ho.2
+    have H : i.val<3 := by simpa only [bw,if_neg hn,if_pos ho] using hi
+    have hv' : (coordEmbed L b i).val=h L+3*(b.val-1)+i.val := by
+      rw [hv,coordStart,if_neg hn,if_pos ho]
+    unfold blockOfCoord
+    split
+    · omega
+    · split
+      · apply Fin.ext
+        change 1+((coordEmbed L b i).val-h L)/3=b.val
+        omega
+      · omega
+  · have hO := hf.1
+    have hF := hf.2
+    have hn : b.val≠0 := by omega
+    have ho : ¬isOrdinary L b := fun h => (not_le_of_gt hO) h.2
     have hr : b≠residualBlock L := by
-      intro h
-      have H : b.val=L.ordinary+L.full+1 := congrArg Fin.val h
+      intro he
+      have H : b.val=L.ordinary+L.full+1 := congrArg Fin.val he
       omega
-    have H : i.val<6 := by simpa [bw,hn,ho,hr] using hi
-    have h0 : ¬h L+3*L.ordinary+6*(b.val-L.ordinary-1)+i.val<h L := by omega
-    have h1 : ¬h L+3*L.ordinary+6*(b.val-L.ordinary-1)+i.val<h L+3*L.ordinary := by omega
-    have h2 : h L+3*L.ordinary+6*(b.val-L.ordinary-1)+i.val<h L+3*L.ordinary+6*L.full := by omega
-    apply Fin.ext
-    simp only [blockOfCoord,coordEmbed,coordStart,if_neg hn,if_neg ho,
-      if_neg h0,if_neg h1,if_pos h2]
-    omega
+    have H : i.val<6 := by simpa only [bw,if_neg hn,if_neg ho,if_neg hr] using hi
+    have hv' : (coordEmbed L b i).val=h L+3*L.ordinary+6*(b.val-L.ordinary-1)+i.val := by
+      rw [hv,coordStart,if_neg hn,if_neg ho]
+    unfold blockOfCoord
+    split
+    · omega
+    · split
+      · omega
+      · split
+        · apply Fin.ext
+          change L.ordinary+1+((coordEmbed L b i).val-h L-3*L.ordinary)/6=b.val
+          omega
+        · omega
   · have hn : (residualBlock L).val≠0 := by simp [residualBlock]
-    have ho : ¬isOrdinary L (residualBlock L) := by simp [isOrdinary,residualBlock]; omega
-    have h0 : ¬h L+3*L.ordinary+6*((residualBlock L).val-L.ordinary-1)+i.val<h L := by omega
-    have h1 : ¬h L+3*L.ordinary+6*((residualBlock L).val-L.ordinary-1)+i.val<h L+3*L.ordinary := by omega
-    have h2 : ¬h L+3*L.ordinary+6*((residualBlock L).val-L.ordinary-1)+i.val<h L+3*L.ordinary+6*L.full := by
-      simp [residualBlock]
+    have ho : ¬isOrdinary L (residualBlock L) := by
+      unfold isOrdinary
+      change ¬(0<L.ordinary+L.full+1 ∧ L.ordinary+L.full+1≤ L.ordinary)
       omega
-    simp [blockOfCoord,coordEmbed,coordStart,hn,ho,h0,h1,h2]
+    have hv' : (coordEmbed L (residualBlock L) i).val=h L+3*L.ordinary+6*L.full+i.val := by
+      rw [hv,coordStart,if_neg hn,if_neg ho]
+      change h L+3*L.ordinary+6*(L.ordinary+L.full+1-L.ordinary-1)+i.val=_
+      omega
+    unfold blockOfCoord
+    split
+    · omega
+    · split
+      · omega
+      · split
+        · omega
+        · rfl
+
+@[simp] theorem markEmbed_val (L : Layout) (b : Block L) (i : Fin (bm L b)) :
+    (markEmbed L b i).val=markStart L b+i.val := rfl
 
 theorem mark_owner (L : Layout) (b : Block L) (i : Fin (bm L b)) :
     blockOfMark L (markEmbed L b i)=b := by
   have hi := i.isLt
+  have hv := markEmbed_val L b i
   rcases block_cases L b with rfl|ho|hf|rfl
-  · have H : i.val<t L := by simpa [bm,anchorBlock] using hi
-    simp [blockOfMark,markEmbed,markStart,anchorBlock,H]
+  · have H : i.val<t L := by simpa only [bm,anchorBlock,if_pos rfl] using hi
+    have H' : (markEmbed L (anchorBlock L) i).val<t L := by
+      rw [hv]
+      change 0+i.val<t L
+      omega
+    unfold blockOfMark
+    split
+    · rfl
+    · contradiction
   · have hn : b.val≠0 := Nat.ne_of_gt ho.1
-    have H : i.val<3 := by simpa [bm,hn,ho] using hi
-    have h0 : ¬t L+3*(b.val-1)+i.val<t L := by omega
-    have h1 : t L+3*(b.val-1)+i.val<t L+3*L.ordinary := by
-      have h := ho.2
-      omega
-    apply Fin.ext
-    simp only [blockOfMark,markEmbed,markStart,if_neg hn,if_pos ho,if_neg h0,if_pos h1]
-    omega
-  · have hn : b.val≠0 := by omega
-    have ho : ¬isOrdinary L b := by
-      intro h
-      have H := h.2
-      omega
+    have hO := ho.2
+    have H : i.val<3 := by simpa only [bm,if_neg hn,if_pos ho] using hi
+    have hv' : (markEmbed L b i).val=t L+3*(b.val-1)+i.val := by
+      rw [hv,markStart,if_neg hn,if_pos ho]
+    unfold blockOfMark
+    split
+    · omega
+    · split
+      · apply Fin.ext
+        change 1+((markEmbed L b i).val-t L)/3=b.val
+        omega
+      · omega
+  · have hO := hf.1
+    have hF := hf.2
+    have hn : b.val≠0 := by omega
+    have ho : ¬isOrdinary L b := fun h => (not_le_of_gt hO) h.2
     have hr : b≠residualBlock L := by
-      intro h
-      have H : b.val=L.ordinary+L.full+1 := congrArg Fin.val h
+      intro he
+      have H : b.val=L.ordinary+L.full+1 := congrArg Fin.val he
       omega
-    have H : i.val<9 := by simpa [bm,hn,ho,hr] using hi
-    have h0 : ¬t L+3*L.ordinary+9*(b.val-L.ordinary-1)+i.val<t L := by omega
-    have h1 : ¬t L+3*L.ordinary+9*(b.val-L.ordinary-1)+i.val<t L+3*L.ordinary := by omega
-    have h2 : t L+3*L.ordinary+9*(b.val-L.ordinary-1)+i.val<t L+3*L.ordinary+9*L.full := by omega
-    apply Fin.ext
-    simp only [blockOfMark,markEmbed,markStart,if_neg hn,if_neg ho,
-      if_neg h0,if_neg h1,if_pos h2]
-    omega
+    have H : i.val<9 := by simpa only [bm,if_neg hn,if_neg ho,if_neg hr] using hi
+    have hv' : (markEmbed L b i).val=t L+3*L.ordinary+9*(b.val-L.ordinary-1)+i.val := by
+      rw [hv,markStart,if_neg hn,if_neg ho]
+    unfold blockOfMark
+    split
+    · omega
+    · split
+      · omega
+      · split
+        · apply Fin.ext
+          change L.ordinary+1+((markEmbed L b i).val-t L-3*L.ordinary)/9=b.val
+          omega
+        · omega
   · have hn : (residualBlock L).val≠0 := by simp [residualBlock]
-    have ho : ¬isOrdinary L (residualBlock L) := by simp [isOrdinary,residualBlock]; omega
-    have h0 : ¬t L+3*L.ordinary+9*((residualBlock L).val-L.ordinary-1)+i.val<t L := by omega
-    have h1 : ¬t L+3*L.ordinary+9*((residualBlock L).val-L.ordinary-1)+i.val<t L+3*L.ordinary := by omega
-    have h2 : ¬t L+3*L.ordinary+9*((residualBlock L).val-L.ordinary-1)+i.val<t L+3*L.ordinary+9*L.full := by
-      simp [residualBlock]
+    have ho : ¬isOrdinary L (residualBlock L) := by
+      unfold isOrdinary
+      change ¬(0<L.ordinary+L.full+1 ∧ L.ordinary+L.full+1≤ L.ordinary)
       omega
-    simp [blockOfMark,markEmbed,markStart,hn,ho,h0,h1,h2]
+    have hv' : (markEmbed L (residualBlock L) i).val=t L+3*L.ordinary+9*L.full+i.val := by
+      rw [hv,markStart,if_neg hn,if_neg ho]
+      change t L+3*L.ordinary+9*(L.ordinary+L.full+1-L.ordinary-1)+i.val=_
+      omega
+    unfold blockOfMark
+    split
+    · omega
+    · split
+      · omega
+      · split
+        · omega
+        · rfl
 
 /-- A common prefix rank target reduces to the signed sector budget
 of the original paper. This is only the arithmetic, not a claim

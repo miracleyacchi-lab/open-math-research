@@ -627,3 +627,6 @@ import ResearchVerification.Friedland.SquareH2.SatelliteCrossBlocks
 import ResearchVerification.Friedland.SquareH2.SatelliteCrossOrientation
 import ResearchVerification.Friedland.SquareH2.SatelliteJetBlocks
 import ResearchVerification.Friedland.SquareH2.SatelliteMicroCross
+import ResearchVerification.Friedland.SquareH2.SatelliteSectorAccounting
+import ResearchVerification.Friedland.SquareH2.SatelliteSectorDispatch
+import ResearchVerification.Friedland.SquareH2.SatelliteRawIntegration

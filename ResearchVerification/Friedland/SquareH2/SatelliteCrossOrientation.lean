@@ -35,8 +35,8 @@ theorem matrix_reverse (D : Data b c r s e) :
   rcases u with ⟨p,l⟩|⟨p,l⟩|⟨p,l⟩
   · rfl
   · rfl
-  · simp only [matrix,reverse,rowSwap,colSwap,Matrix.submatrix_apply,
-      Equiv.prodCongr_apply,Equiv.refl_apply,Equiv.prodComm_apply]
+  · change (if l=i then entry D.pz c p.val j.val*entry D.py b p.val k.val else 0)=
+      (if l=i then entry D.py b p.val k.val*entry D.pz c p.val j.val else 0)
     split_ifs <;> ring
 
 theorem prefix_reverse (D : Data b c r s e) (l : ℕ) :
