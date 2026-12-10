@@ -383,3 +383,4 @@ import ResearchVerification.Friedland.SquareH2.TripleThreeRadialGate
 import ResearchVerification.Friedland.SquareH2.ProjectiveLinearRadial
 import ResearchVerification.Friedland.SquareH2.PairLocalMinrank
 import ResearchVerification.Friedland.SquareH2.PairLocalCorank
+import ResearchVerification.Friedland.SquareH2.PairExactCorank
