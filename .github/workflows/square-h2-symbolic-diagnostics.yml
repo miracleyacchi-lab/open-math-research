@@ -17,22 +17,24 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - group: group-pivots
-            modules: SquareH2.GroupBasisSelection SquareH2.GroupNonbasisPivot
           - group: group-chart
             modules: SquareH2.GroupChartComposition SquareH2.GroupLayoutSelection SquareH2.GroupChartCover
-          - group: shared-exclusion
-            modules: SquareH2.SharedChartExclusion
           - group: grouped-pair
             modules: SquareH2.SharedPairGroups SquareH2.PairGroupedDetector SquareH2.GroupedScheduleCapacity
           - group: triple-defect
-            modules: SquareH2.OrderedBlockPivot SquareH2.RowSpanIncrement SquareH2.TripleGroupRelations
+            modules: SquareH2.TripleGroupRelations
           - group: triple-chart
             modules: SquareH2.TripleGroupYPivot SquareH2.TripleGroupZRank SquareH2.TripleGroupZPivot SquareH2.TripleGroupChartCover
           - group: triple-detector
             modules: SquareH2.TripleGroupedDetector
+          - group: normalized-chart
+            modules: SquareH2.NormalizedChartExclusion
           - group: structured-rank
-            modules: SquareH2.SelectedSchurPivot SquareH2.ZeroCornerStripRank SquareH2.AffineRowRankChart SquareH2.ZeroCornerCharts
+            modules: SquareH2.SelectedSchurPivot SquareH2.AffineRowRankChart SquareH2.ZeroCornerStripRank SquareH2.ZeroCornerCharts
+          - group: structured-cover
+            modules: SquareH2.MarkedBlockCharts SquareH2.MarkedSchurReconstruction SquareH2.StructuredChartScaling SquareH2.StructuredMinrankCover SquareH2.StructuredClosedBudget SquareH2.PairStructuredMinrank
+          - group: satellite-assembly
+            modules: SquareH2.SatelliteSectorBudget SquareH2.SatelliteOrderedPrefixAssembly
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -62,7 +64,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (symbolic round 10, repaired groups and structured rank charts)
+      - name: Isolate strict module builds in this group (symbolic round 11, repaired groups and complete structured gate candidates)
         shell: bash
         run: |
           set -euo pipefail
