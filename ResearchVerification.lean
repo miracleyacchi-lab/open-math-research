@@ -363,3 +363,4 @@ import ResearchVerification.Friedland.MultiRadialIncidence
 import ResearchVerification.Friedland.TripleMinrankOpen
 import ResearchVerification.Friedland.TripleLowRankCover
 import ResearchVerification.Friedland.TripleTwoRadialGate
+import ResearchVerification.Friedland.TripleOddArithmeticGate
