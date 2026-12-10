@@ -638,3 +638,6 @@ import ResearchVerification.Friedland.SquareH2.SquareH2Endpoint
 import ResearchVerification.Friedland.SquareH2.SmallOddAnchorDispatch
 import ResearchVerification.Friedland.SquareH2.OddLiteral99
 import ResearchVerification.Friedland.SquareH2.OddLiteral911
+import ResearchVerification.Friedland.SquareH2.OddLiteral11_11
+import ResearchVerification.Friedland.SquareH2.OddLiteral11_12
+import ResearchVerification.Friedland.SquareH2.SmallOddKnownAnchors
