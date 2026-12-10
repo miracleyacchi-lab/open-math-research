@@ -611,3 +611,4 @@ import ResearchVerification.Friedland.SquareH2.OddFiniteSchedule31
 import ResearchVerification.Friedland.SquareH2.OddFiniteSchedule33
 import ResearchVerification.Friedland.SquareH2.OddFiniteSchedule35
 import ResearchVerification.Friedland.SquareH2.OddFiniteSchedule37
+import ResearchVerification.Friedland.SquareH2.TripleKernelGroupAssembly
