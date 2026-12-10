@@ -484,3 +484,4 @@ import ResearchVerification.Friedland.SquareH2.GroupChartComposition
 import ResearchVerification.Friedland.SquareH2.GroupLayoutSelection
 import ResearchVerification.Friedland.SquareH2.GroupChartCover
 import ResearchVerification.Friedland.SquareH2.SharedChartExclusion
+import ResearchVerification.Friedland.SquareH2.SharedPairGroups
