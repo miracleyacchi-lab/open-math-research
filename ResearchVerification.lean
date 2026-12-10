@@ -643,3 +643,8 @@ import ResearchVerification.Friedland.SquareH2.OddLiteral11_12
 import ResearchVerification.Friedland.SquareH2.SmallOddKnownAnchors
 import ResearchVerification.Friedland.SquareH2.HeadCoreSupport
 import ResearchVerification.Friedland.SquareH2.HeadCoreSchur
+import ResearchVerification.Friedland.SquareH2.RectangularReplay1009
+import ResearchVerification.Friedland.SquareH2.ModularKernelLift
+import ResearchVerification.Friedland.SquareH2.HeadCoreFiniteKernel
+import ResearchVerification.Friedland.SquareH2.OddHead11_16
+import ResearchVerification.Friedland.SquareH2.SmallOddHeadAnchors
