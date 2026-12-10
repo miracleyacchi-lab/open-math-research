@@ -133,7 +133,7 @@ noncomputable def finalNum [Fintype L] [Fintype I] [Fintype J]
 def actual (y : L → J → ℂ) (z : L → I → ℂ)
     (a : L × (J ⊕ I)) : ℂ := a.2.elim (y a.1) (z a.1)
 
-def firstPack (l : Layout L h q) (c : C0 J h q p)
+noncomputable def firstPack (l : Layout L h q) (c : C0 J h q p)
     (x : P → ℂ) (a : Fin q × Fin h → ℂ) (y : L → J → ℂ) : P0 P c → ℂ :=
   KernelPivotChart.pack c (Sum.elim x a) (fun v => y (l.basis v.1) v.2)
 

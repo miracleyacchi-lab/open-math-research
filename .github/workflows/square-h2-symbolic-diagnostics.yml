@@ -18,11 +18,11 @@ jobs:
       matrix:
         include:
           - group: group-pivots
-            modules: SquareH2.GroupBasisPivot
-          - group: pair-local-corank
-            modules: SquareH2.PairExactCorank
+            modules: SquareH2.GroupBasisPivot SquareH2.GroupBasisSelection SquareH2.GroupNonbasisPivot SquareH2.GroupZPivot SquareH2.GroupParameterBudget
+          - group: group-chart
+            modules: SquareH2.GroupChartComposition SquareH2.GroupLayoutSelection SquareH2.GroupChartCover
           - group: finite-profile-arithmetic
-            modules: SquareH2.SatelliteJetProfiles SquareH2.SatelliteCrossProfiles
+            modules: SatelliteJetPrefixApplication SquareH2.SatelliteJetProfiles
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -52,7 +52,7 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
-      - name: Isolate strict module builds in this group (symbolic round 6, observed repairs and all finite profiles)
+      - name: Isolate strict module builds in this group (symbolic round 7, full single-group candidate and prefix repairs)
         shell: bash
         run: |
           set -euo pipefail
