@@ -88,6 +88,7 @@ theorem recover [Fintype R] [Fintype J] [Fintype C]
   refine ⟨hD,?_⟩
   rintro ⟨r,a⟩
   have hp : otherDen F p r*denAt F p r=D := by
+    change otherDen F p r*denAt F p r=den F p
     unfold otherDen den
     exact Finset.prod_erase_mul _ _ (Finset.mem_univ r)
   have he := congrArg (eval u) hp
@@ -95,8 +96,10 @@ theorem recover [Fintype R] [Fintype J] [Fintype C]
   have hi := congrArg (specialize D u hD)
     (IsLocalization.Away.mul_invSelf (S:=Localization.Away D) D)
   rw [map_mul,ScalarRadialIncidence.specialize_poly,map_one] at hi
-  change specialize D u hD (output F p (r,a))=_
-  simp only [output,map_mul,ScalarRadialIncidence.specialize_poly,hnum]
+  change specialize D u hD
+    (algebraMap (MvPolynomial (Params P p) ℂ) (Localization.Away D)
+      (numAt F p r a*otherDen F p r)*IsLocalization.Away.invSelf D)=_
+  rw [map_mul,ScalarRadialIncidence.specialize_poly,map_mul,hnum]
   calc
     _ = Sum.elim (Y r) (Z r) a*
         ((eval u (otherDen F p r)*eval u (denAt F p r))*
