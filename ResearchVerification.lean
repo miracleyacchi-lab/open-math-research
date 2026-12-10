@@ -473,3 +473,4 @@ import ResearchVerification.Friedland.SquareH2.SatelliteJetDataTile034Compact
 import ResearchVerification.Friedland.SquareH2.SatelliteJetDataTile035Compact
 import ResearchVerification.Friedland.SquareH2.SatelliteJetDataTile039Compact
 import ResearchVerification.Friedland.SquareH2.SatelliteJetLibrary
+import ResearchVerification.Friedland.SquareH2.SatelliteCrossLibrary

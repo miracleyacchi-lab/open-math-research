@@ -235,6 +235,25 @@ theorem cross_verified (a : Fin 4) :
   have H := verified (crossIndex a)
   rwa [cross_profile_eq] at H
 
+/-- The exact prefix lower bound for a joint profile is the row
+count minus its residual deficit, plus the first l radial arms. -/
+theorem joint_prefix_count (a : Fin 4) (j e : Fin 3) (l : ℕ) :
+    prefixCount (jointProfile a j e).h (jointProfile a j e).j
+      (jointProfile a j e).e l (jointProfile a j e).baseRank
+        (jointProfile a j e).fillRank =
+    min (n (anchorWidth a) j.val e.val)
+      (n (anchorWidth a) j.val e.val-jointDeficit a j e+3*l) := by
+  fin_cases a <;> fin_cases j <;> fin_cases e <;> rfl
+
+theorem cross_prefix_count (a : Fin 4) (l : ℕ) :
+    prefixCount (crossProfile a).h (crossProfile a).j (crossProfile a).e l
+      (crossProfile a).baseRank (crossProfile a).fillRank =
+    min (n (anchorWidth a) 3 0)
+      (n (anchorWidth a) 3 0-crossDeficit a+3*l) := by
+  fin_cases a <;> rfl
+
+#print axioms joint_prefix_count
+#print axioms cross_prefix_count
 #print axioms joint_verified
 #print axioms cross_verified
 
