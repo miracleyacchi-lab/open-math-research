@@ -28,7 +28,7 @@ theorem bounds_of_paper (d n : ℕ) (hd : 3 ≤ d)
   have hsq : 0 ≤ d^2 := Nat.zero_le _
   have hcub : 0 ≤ d^3 := Nat.zero_le _
   refine ⟨hd,?_,?_,?_⟩
-  · nlinarith only [hm,hp,hsq,hcub]
+  · nlinarith only [hm,hp,hd2,hsq,hcub]
   · nlinarith only [hm,hsq,hcub]
   · nlinarith only [hm,hd2,hsq,hcub]
 
@@ -118,7 +118,9 @@ theorem variance (d n : ℕ) (h : Bounds d n) :
       n*(n+d-1)+(d*d-1) := by
   rw [expected_eq d n h]
   have hd := h.axis
-  have hd2 : 1 ≤ d*d := by positivity
+  have hd2 : 1 ≤ d*d := by
+    have H := Nat.mul_pos (by omega : 0<d) (by omega : 0<d)
+    omega
   have hD : d*d-1+1=d*d := by omega
   have hN : n*(n+d-1)+n=n*(n+d) := by
     rw [← Nat.mul_add,show n+d-1+1=n+d by omega]

@@ -144,8 +144,9 @@ theorem grouped_open [Fintype K] [Fintype R] [Fintype I] [Fintype J]
   have hrB (r : R) (mu : ℂ) : p r ≤ Matrix.rank
       (fun i j => eval x (contractPoly (chart B q) (b r) i j)-
         mu*eval x (contractPoly (chart B q) (a r) i j)) := by
-    change p r ≤ (((fun i j => eval x (contractPoly (chart B q) (b r) i j)) : Matrix I J ℂ)-
-      mu • ((fun i j => eval x (contractPoly (chart B q) (a r) i j)) : Matrix I J ℂ)).rank
+    change p r ≤ Matrix.rank
+      (((fun i j => eval x (contractPoly (chart B q) (b r) i j)) : Matrix I J ℂ)-
+        mu • ((fun i j => eval x (contractPoly (chart B q) (a r) i j)) : Matrix I J ℂ))
     rw [hA r,hB r]
     have he : c • MultiRadialSelection.combination (value B f) (b r)-
         mu • (c • MultiRadialSelection.combination (value B f) (a r))=

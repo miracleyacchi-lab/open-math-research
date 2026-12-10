@@ -40,7 +40,8 @@ noncomputable def ownGroups (i : Fin (d+1)) :
 /-- The local own-mark count and ordered equal-slope off-diagonal
 count, computed on the same literal group IDs. -/
 theorem own_counts (d n : ℕ) (h : Bounds d n) (i : Fin (d+1)) :
-    k b g i.val=marks d n i.val ∧ Sin b g i.val=2*pairs d i.val := by
+    k (b (d:=d) (n:=n)) g i.val=marks d n i.val ∧
+      Sin (b (d:=d) (n:=n)) g i.val=2*pairs d i.val := by
   classical
   let e := ownGroups (n:=n) i
   have hfit := enough_marks d n i.val h (by have H := i.isLt; omega)
@@ -174,7 +175,7 @@ theorem bounded_paper_tail (d m : ℕ) (hd : 3 ≤ d)
     (hm : 4*d^3+4*d^2+4*d+10 ≤ m) :
     BoundedSquare (2*(d+1)) m := by
   have hdm : d ≤ m := by omega
-  obtain ⟨n,rfl⟩ : ∃ n : ℕ,m=n+d := ⟨m-d,Nat.sub_add_cancel hdm |>.symm⟩
+  obtain ⟨n,rfl⟩ : ∃ n : ℕ,m=n+d := ⟨m-d,(Nat.sub_add_cancel hdm).symm⟩
   exact bounded_tail d n (bounds_of_paper d n hd hm)
 
 #print axioms own_counts
