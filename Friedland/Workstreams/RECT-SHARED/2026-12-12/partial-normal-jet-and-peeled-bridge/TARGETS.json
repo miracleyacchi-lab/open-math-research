@@ -1,0 +1,62 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "partial_loewner_normal_jet_actual_moments_peeled_bridge_prescribed_slack_and_H3",
+  "mathematical_status": "Unconditional symbolic partial normal-jet sufficient theorem, explicit peeled-bridge gate, exact dense balanced support criterion; new slack-one infinite H2 progressions and H3 families for every first dimension >=4. Neither complete target solved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-09/loewner-normal-jet/PROOF.md",
+      "blob": "549b440369c2fdfac16db660aae5c5a980fe7db0",
+      "role": "square-label normal jet generalized to shared subset"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/general-bridge-rank-and-symbolic-cross/PROOF.md",
+      "blob": "8c7336f1c36d7649b37d4268239ad3bc37c8fda0",
+      "role": "actual moment realization and diagonal Hall argument adapted and reproved for partial arms"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/four-pole-private-pivot-and-mixed-grid/PROOF.md",
+      "blob": "233e0876510e6609240c1a85af72ddf63030419c",
+      "role": "dense local rank for complementary allocation test"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/prescribed-slack-two-level-dense-gluing/PROOF.md",
+      "blob": "6b539b13cad575181ee3cc39c22cc248b7978f5f",
+      "role": "two-level supported third blocks and shared-factor gluing"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/bounded-owner-farey-twolevel-and-dense-optimization/PROOF.md",
+      "blob": "1dbf80b627bb9ab819cc9e28554d26ce521e5a49",
+      "role": "named comparison gates and auxiliary line construction"
+    }
+  ],
+  "verification": {
+    "primes": [
+      1009,
+      1013
+    ],
+    "normal_map_checks": 60,
+    "original_partial_checks": 16,
+    "original_supported_global_checks": 12,
+    "residue_family_arithmetic": 300,
+    "H3_family_arithmetic": 10000,
+    "H2_comparison": {
+      "scope": "5<=b<=1000",
+      "all": 497502,
+      "prior_named_union": 444836,
+      "new_two_level": 175096,
+      "union": 473415,
+      "added_relative_to_named_union": 28579,
+      "slack1_all": 127,
+      "slack1_union": 64,
+      "slack1_dense_twolevel_only": 16
+    },
+    "archive_sha256": "ed6d42ab6385ebd53459687d98893747c51fb92a71eb98e198935640eaa848ea"
+  }
+}
