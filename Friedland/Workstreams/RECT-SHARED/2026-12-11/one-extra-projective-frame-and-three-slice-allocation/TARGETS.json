@@ -1,0 +1,55 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "uniform_mathematical_partial_theorems_and_fixed_local_certificates",
+  "mathematical_status": "Explicit symbolic one-extra-projective-frame local theorem at every first dimension e>=4, every long width x,y>=e+1, all external prefixes; unbounded denominator-e perfect H3 family. Exact 3x3xb partial rank with four marks for b>=6 by four fixed templates, and optimized pure 2/3 largest-axis H2 corank bound. Neither complete target proved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/scalable-color-allocation-and-complete-two-plane-rank/PROOF.md",
+      "blob": "0defddebe479a88065d2c7b327b4218d686d13f9"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/four-pole-private-pivot-and-mixed-grid/PROOF.md",
+      "commit": "0a139378d5c5197d786680992c72f4b08131a54c",
+      "blob": "233e0876510e6609240c1a85af72ddf63030419c"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/quantitative-corank-and-five-slice-tiles/PROOF.md",
+      "commit": "74120d4c7784fa3c2d71256b2b4e8a8baa724e1a",
+      "blob": "351d6bde0b3a2d9f061bdd5b77ad310db50499d6"
+    },
+    {
+      "path": "Friedland/Research/2026-12-05/primitive-plucker-corank-divisibility/PROOF.md",
+      "commit": "a1386f89391f46be2f089911b67730a2fb7eedca",
+      "blob": "965e0221dfdaf98b1813348844c343cfeddcc734"
+    }
+  ],
+  "verification": {
+    "symbolic_frame_profiles": 22,
+    "symbolic_frame_prime_profiles": 44,
+    "frame_prefix_rank_checks": 162,
+    "three_slice_required_template_prime_checks": 8,
+    "three_slice_obstruction_prime_controls": 4,
+    "original_prime_checks": 16,
+    "family_arithmetic": 9700,
+    "h2_comparison_300": {
+      "total": 44250,
+      "previous_degree_gate_zero": 34706,
+      "new_pure_zero": 880,
+      "combined_zero": 34709,
+      "improved_cap": 4019
+    },
+    "h2_comparison_600": {
+      "total": 178500,
+      "previous_degree_gate_zero": 135809,
+      "new_pure_zero": 1780,
+      "combined_zero": 135812,
+      "improved_cap": 18557
+    }
+  }
+}
