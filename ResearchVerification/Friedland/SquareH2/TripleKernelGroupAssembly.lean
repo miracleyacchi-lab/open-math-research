@@ -44,7 +44,7 @@ theorem outgoing (s t : Fin m → ℂ) (u : Param m d E → ℂ)
   have he : (fun q : Σ o,Fin (g o) × (Fin m ⊕ Fin m) =>
       TripleGroupChartCover.actual (y q.1) (z q.1) q.2)=w := by
     funext q
-    rcases q with ⟨o,j,l|l⟩ < ;> rfl
+    rcases q with ⟨o,j,l|l⟩ <;> rfl
   refine ⟨y,z,?_⟩
   intro F hF hi
   by_contra hn
@@ -105,7 +105,7 @@ theorem detector (s t : Fin m → ℂ) (hgood : TripleUnmarkedCharts.Good s t)
     rcases q with ⟨j,l⟩
     have h (p : Fin d ⊕ Fin E) (hp : e j=p) : e.symm p=j := by
       rw [← hp,Equiv.symm_apply_apply]
-    rcases l with l|l < ;> cases he : e j < ;>
+    rcases l with l|l <;> cases he : e j <;>
       simp [lift,proj,Function.comp_apply,he,h _ he]
   obtain ⟨u₀,hu₀⟩ := hRank
   obtain ⟨A,hA,hA'⟩ := SatelliteOrderedPrefixAssembly.local_rank_open
