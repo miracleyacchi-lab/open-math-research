@@ -143,7 +143,6 @@ theorem covers [Fintype P] [Fintype I] [Fintype J]
       omega⟩
   have hk (i : Fin g) : (ZRank k) i ≤ (finalRows (evalFamily F₁ u) y i).rank := by
     rw [hF₁]
-    exact le_rfl
   have hi₁ : TripleGroupZPivot.Incident (evalFamily F₁ u) y z := by
     rwa [hF₁]
   obtain ⟨rZ,cZ,hD₂,hY₂,hZ₂⟩ :=
@@ -185,11 +184,14 @@ theorem covers [Fintype P] [Fintype I] [Fintype J]
       have H (i : Fin g) : Fintype.card I-(k i).val+(k i).val=Fintype.card I :=
         Nat.sub_add_cancel (finalRows (evalFamily F x) y i).rank_le_card_width
       simp only [H,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+      rfl
     have hl := total_loss (evalFamily F x) y
     change (∑ t : Fin g,TripleGroupRelations.stepLoss (evalFamily F x) y t)+
       (∑ i : Fin g,(k i).val)=g*(g+2) at hl
     have hc := card_rearrange (P:=P) W
-    rw [Fintype.card_prod,Fintype.card_sum,Fintype.card_fin,Nat.mul_add]
+    simp only [Fintype.card_prod,Fintype.card_sum,Fintype.card_fin]
+    change Fintype.card (Free W)+g*(g+2) ≤ g*(Fintype.card J+Fintype.card I)
+    rw [Nat.mul_add g (Fintype.card J) (Fintype.card I)]
     omega
   · constructor
     · simpa only [chart,eval_rename,he,E] using hD'

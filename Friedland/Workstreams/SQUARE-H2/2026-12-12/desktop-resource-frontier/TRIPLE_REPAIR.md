@@ -1,0 +1,1 @@
+Follow-up on b8ee63da: exact observed TripleGroupChartCover diagnostics in job 149957568077 (redundant `exact le_rfl`, definitional cast of g, distribution of the RHS product) repaired with unchanged statement. Prior skip was only patch-anchor indentation. Strict Lean result pending. No new axioms or linter changes.
