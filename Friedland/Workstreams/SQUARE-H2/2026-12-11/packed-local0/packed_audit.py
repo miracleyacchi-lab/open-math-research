@@ -95,10 +95,10 @@ def emit_local0(out,path):
            'private def A : Matrix (Fin 213) (Fin 324) (ZMod 1009) :=',
            '  HeadCoreFiniteKernel.modM (localMatrix (a:=9) (h:=4) (k:=6) D (0 : Fin 4))',
            'private def B : Matrix (Fin 180) (Fin 180) (ZMod 1009) :=',
-           '  fun i j => A (o 0 ⟨i.val,by have hi := i.isLt; change i.val < 213; omega⟩) (finSumFinEquiv (.inl j))',
+           '  fun i j => A (o 0 ⟨i.val,by have hi := i.isLt; change i.val < 213; omega⟩) ((finSumFinEquiv : Fin 180 ⊕ Fin 144 ≃ Fin 324) (.inl j))',
            'private def zeroBorder (R : Matrix (Fin 33) (Fin 144) (ZMod 1009)) :',
            '    Matrix (Fin 33) (Fin 324) (ZMod 1009) :=',
-           '  fun i j => Sum.elim (fun _ : Fin 180 => 0) (R i) (finSumFinEquiv.symm j)', '']
+           '  fun i j => Sum.elim (fun _ : Fin 180 => 0) (R i) ((finSumFinEquiv : Fin 180 ⊕ Fin 144 ≃ Fin 324).symm j)', '']
     for name in ('V','Q','R'):
         rows=a[name];n=len(rows);k=len(rows[0]);lines += [f'private def {name}rows : Array ℕ := '+lean_array([pack(r,P) for r in rows]),
         f'private def {name} : Matrix (Fin {n}) (Fin {k}) (ZMod 1009) := packedMatrix {name}rows','']
