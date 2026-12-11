@@ -164,6 +164,8 @@ theorem forward (L : Layout) (i j : Block L) (H : key L (i,j)=.inl (i,j))
     Nonempty (Located L (sector L i j)) := by
   have hc' := profile_card k
   have hR : 3*(profile k).e ≤ 3*((profile k).b*(profile k).c) := by
+    have hN := hc'
+    simp only [Nat.mul_assoc] at hN
     omega
   refine ⟨⟨i,j,_,_,TileCase.forward i j hne k hb hc hr hs,?_,?_,hR,?_⟩⟩
   · change rowZ L (homePair L (i,j))=_
@@ -173,7 +175,7 @@ theorem forward (L : Layout) (i j : Block L) (H : key L (i,j)=.inl (i,j))
     rw [deficit_pure L (i,j) H]
     have hcI : ((profile k).r:ℤ)*(profile k).c+((profile k).s:ℤ)*(profile k).b+
         3*(profile k).e=3*(profile k).b*(profile k).c := by exact_mod_cast hc'
-    simp only [deficitCharge,rowCharge,baseCharge,Prod.fst,Prod.snd,hne,if_false,add_zero,
+    simp only [deficitCharge,rowCharge,baseCharge,hne,if_false,add_zero,
       ← hb,← hc,← hr,← hs,Nat.cast_mul,Nat.cast_ofNat]
     linarith only [hcI]
   · intro _
@@ -186,17 +188,19 @@ theorem reverse (L : Layout) (i j : Block L) (H : key L (i,j)=.inl (i,j))
     Nonempty (Located L (sector L i j)) := by
   have hc' := profile_card k
   have hR : 3*(profile k).e ≤ 3*((profile k).b*(profile k).c) := by
+    have hN := hc'
+    simp only [Nat.mul_assoc] at hN
     omega
   refine ⟨⟨i,j,_,_,TileCase.reverse i j hne k hb hc hr hs,?_,?_,hR,?_⟩⟩
   · change rowZ L (homePair L (i,j))=_
     rw [row_pure L (i,j) H]
-    simp only [rowCharge,Prod.fst,Prod.snd,← hb,← hc,Nat.cast_mul,Nat.cast_ofNat]
+    simp only [rowCharge,← hb,← hc,Nat.cast_mul,Nat.cast_ofNat]
     ring
   · change deficitZ L (homePair L (i,j))=_
     rw [deficit_pure L (i,j) H]
     have hcI : ((profile k).r:ℤ)*(profile k).c+((profile k).s:ℤ)*(profile k).b+
         3*(profile k).e=3*(profile k).b*(profile k).c := by exact_mod_cast hc'
-    simp only [deficitCharge,rowCharge,baseCharge,Prod.fst,Prod.snd,hne,if_false,add_zero,
+    simp only [deficitCharge,rowCharge,baseCharge,hne,if_false,add_zero,
       ← hb,← hc,← hr,← hs,Nat.cast_mul,Nat.cast_ofNat]
     nlinarith only [hcI]
   · intro _
@@ -211,11 +215,11 @@ theorem micro (L : Layout) (i j : Block L) (H : key L (i,j)=.inl (i,j))
     Nat.zero_le _,fun _ => rfl⟩⟩
   · change rowZ L (homePair L (i,j))=_
     rw [row_pure L (i,j) H]
-    simp only [rowCharge,Prod.fst,Prod.snd,hwi,hwj,Nat.cast_mul,Nat.cast_ofNat]
+    simp only [rowCharge,hwi,hwj,Nat.cast_mul,Nat.cast_ofNat]
     ring
   · change deficitZ L (homePair L (i,j))=_
     rw [deficit_pure L (i,j) H]
-    simp only [deficitCharge,rowCharge,baseCharge,Prod.fst,Prod.snd,hwi,hwj,hmi,hmj,
+    simp only [deficitCharge,rowCharge,baseCharge,hwi,hwj,hmi,hmj,
       hne,if_false,add_zero,Nat.cast_mul,Nat.cast_ofNat,Nat.cast_zero]
     ring
 
@@ -288,14 +292,14 @@ theorem full_charge (L : Layout) (q : Fin L.full) :
   constructor
   · unfold rowZ
     rw [push_jet L S hS]
-    simp only [rowCharge,Prod.fst,Prod.snd,hw,ha,hr,if_false,add_zero,Nat.cast_ofNat]
+    simp only [rowCharge,hw,ha,hr,if_false,add_zero,Nat.cast_ofNat]
     -- Only the four anchor types are finite.
     rcases L with ⟨a,k,f,j,hk⟩
     fin_cases a <;> norm_num [h,Profiles.crossRows,SatelliteJetLibrary.anchorWidth,
       SatelliteJetTemplates.n,SatelliteJetTemplates.b,SatelliteJetTemplates.c]
   · unfold deficitZ
     rw [push_jet L S hS]
-    simp only [deficitCharge,rowCharge,baseCharge,Prod.fst,Prod.snd,hw,hm,ha,ht,
+    simp only [deficitCharge,rowCharge,baseCharge,hw,hm,ha,ht,
       if_pos rfl,hne,Ne.symm hne,hr,if_false,add_zero,Nat.cast_ofNat]
     rcases L with ⟨a,k,f,j,hk⟩
     fin_cases a <;> norm_num [h,t,crossDeficit,SatelliteJetLibrary.anchorWidth,
@@ -318,14 +322,14 @@ theorem joint_charge (L : Layout) :
   constructor
   · unfold rowZ
     rw [push_jet L S hS]
-    simp only [rowCharge,Prod.fst,Prod.snd,hw,ha,if_pos rfl,Nat.cast_mul,Nat.cast_ofNat]
+    simp only [rowCharge,hw,ha,if_pos rfl,Nat.cast_mul,Nat.cast_ofNat]
     rcases L with ⟨a,k,f,j,hk⟩
     fin_cases a <;> fin_cases j <;> norm_num [h,Profiles.jointRows,
       SatelliteJetLibrary.anchorWidth,SatelliteJetTemplates.n,SatelliteJetTemplates.b,
       SatelliteJetTemplates.c]
   · unfold deficitZ
     rw [push_jet L S hS]
-    simp only [deficitCharge,rowCharge,baseCharge,Prod.fst,Prod.snd,hw,hm,ha,ht,
+    simp only [deficitCharge,rowCharge,baseCharge,hw,hm,ha,ht,
       if_pos rfl,hne,Ne.symm hne,if_false,add_zero,Nat.cast_mul,Nat.cast_ofNat]
     rcases L with ⟨a,k,f,j,hk⟩
     fin_cases a <;> fin_cases j <;> norm_num [h,t,jointDeficit,SatelliteJetLibrary.anchorWidth,

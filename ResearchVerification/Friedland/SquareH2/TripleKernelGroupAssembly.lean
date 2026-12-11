@@ -14,12 +14,12 @@ variable {O : Type} [Fintype O]
 The three-component minrank bound is on that kernel itself. -/
 theorem outgoing (s t : Fin m → ℂ) (u : Param m d E → ℂ)
     (g : O → ℕ) (G B S : ℕ)
-    (hg : ∀ o,g o≤G)
+    (hg : ∀ o,g o ≤ G)
     (hB : GroupedScheduleCapacity.outgoingCount g=B)
     (hS : GroupedScheduleCapacity.carry g=S)
-    (hdim : Module.finrank ℂ (Ker s t u)≤3*B+S)
-    (hmin : ∀ F : Tensor (Fin m),F∈Ker s t u → F≠0 →
-      ∀ a : Fin 3 → ℂ,a≠0 → 2*G+1≤(contraction F a).rank) :
+    (hdim : Module.finrank ℂ (Ker s t u) ≤ 3*B+S)
+    (hmin : ∀ F : Tensor (Fin m),F∈Ker s t u → F ≠ 0 →
+      ∀ a : Fin 3 → ℂ,a ≠ 0 → 2*G+1 ≤ (contraction F a).rank) :
     ∃ y z : ∀ o,Fin (g o) → Fin m → ℂ,
       ∀ F : Tensor (Fin m),F∈Ker s t u →
         (∀ o,TripleGroupZPivot.Incident
@@ -27,12 +27,12 @@ theorem outgoing (s t : Fin m → ℂ) (u : Param m d E → ℂ)
           (y o) (z o)) → F=0 := by
   classical
   let K := Fin (Module.finrank ℂ (Ker s t u))
-  have hcard : Fintype.card K≤3*B+S := by
+  have hcard : Fintype.card K ≤ 3*B+S := by
     simpa only [K,Fintype.card_fin] using hdim
   obtain ⟨Q,hQ,hgood⟩ := TripleGroupedDetector.grouped_open
     (coeff s t u) g (fun _ => dirs) (fun _ a ha => dirs_injective a ha)
     G B S hg hB hS hcard
-  have hex : ∃ w : (Σ o,Fin (g o) × (Fin m ⊕ Fin m)) → ℂ,eval w Q≠0 := by
+  have hex : ∃ w : (Σ o,Fin (g o) × (Fin m ⊕ Fin m)) → ℂ,eval w Q ≠ 0 := by
     by_contra! H
     apply hQ
     apply MvPolynomial.funext
@@ -44,7 +44,7 @@ theorem outgoing (s t : Fin m → ℂ) (u : Param m d E → ℂ)
   have he : (fun q : Σ o,Fin (g o) × (Fin m ⊕ Fin m) =>
       TripleGroupChartCover.actual (y q.1) (z q.1) q.2)=w := by
     funext q
-    rcases q with ⟨o,j,l|l⟩ <;> rfl
+    rcases q with ⟨o,j,l|l⟩ < ;> rfl
   refine ⟨y,z,?_⟩
   intro F hF hi
   by_contra hn
@@ -52,8 +52,8 @@ theorem outgoing (s t : Fin m → ℂ) (u : Param m d E → ℂ)
   let f : K → ℂ := (basis s t u).equivFun F₀
   have hvalue : ProjectiveLinearRadial.value (coeff s t u) f=
       fun l i j => F (l,i,j) := value_basis s t u F₀
-  have hrank (a : Fin 3 → ℂ) (ha : a≠0) :
-      2*G+1≤(MultiRadialSelection.combination
+  have hrank (a : Fin 3 → ℂ) (ha : a ≠ 0) :
+      2*G+1 ≤ (MultiRadialSelection.combination
         (ProjectiveLinearRadial.value (coeff s t u) f) a).rank := by
     rw [hvalue,show MultiRadialSelection.combination (fun l i j => F (l,i,j)) a=
       (contraction F a).transpose from rfl,Matrix.rank_transpose]
@@ -69,16 +69,16 @@ witness of the actual overmarked partial matrix coexist on one
 polynomial specialization. The still-needed witness is hRank,
 not an unspecified compatibility between local matrices. -/
 theorem detector (s t : Fin m → ℂ) (hgood : TripleUnmarkedCharts.Good s t)
-    (hm : 3≤m) (g : O → ℕ) (G B S H : ℕ)
-    (hg : ∀ o,g o≤G)
+    (hm : 3 ≤ m) (g : O → ℕ) (G B S H : ℕ)
+    (hg : ∀ o,g o ≤ G)
     (hB : GroupedScheduleCapacity.outgoingCount g=B)
     (hS : GroupedScheduleCapacity.carry g=S)
     (hRank : ∃ u : Param m d E → ℂ,
-      3*m*m-(3*B+S)≤(«partial» s t u).rank)
-    (hH : 0<H) (hHm : H≤m-1) (hneed : 2*G≤H)
-    (htotal : 3*m+2≤m+d+E)
-    (hgate : H*(2*m-H)≤m+d+E ∨ TripleLowRankCover.budget m H≤2*(d+E) ∨
-      (4*m-4≤m+d+E ∧ TripleLowRankCover.budget m H≤3*(d+E))) :
+      3*m*m-(3*B+S) ≤ («partial» s t u).rank)
+    (hH : 0 < H) (hHm : H ≤ m-1) (hneed : 2*G ≤ H)
+    (htotal : 3*m+2 ≤ m+d+E)
+    (hgate : H*(2*m-H) ≤ m+d+E ∨ TripleLowRankCover.budget m H ≤ 2*(d+E) ∨
+      (4*m-4 ≤ m+d+E ∧ TripleLowRankCover.budget m H ≤ 3*(d+E))) :
     ∃ (u : Param m d E → ℂ) (y z : ∀ o,Fin (g o) → Fin m → ℂ),
       ∀ F : Tensor (Fin m),Conormal (ownX s t u) (ownY u) (ownZ u) F →
         Radial (ext u) F →
@@ -105,7 +105,7 @@ theorem detector (s t : Fin m → ℂ) (hgood : TripleUnmarkedCharts.Good s t)
     rcases q with ⟨j,l⟩
     have h (p : Fin d ⊕ Fin E) (hp : e j=p) : e.symm p=j := by
       rw [← hp,Equiv.symm_apply_apply]
-    rcases l with l|l <;> cases he : e j <;>
+    rcases l with l|l < ;> cases he : e j < ;>
       simp [lift,proj,Function.comp_apply,he,h _ he]
   obtain ⟨u₀,hu₀⟩ := hRank
   obtain ⟨A,hA,hA'⟩ := SatelliteOrderedPrefixAssembly.local_rank_open
@@ -113,14 +113,14 @@ theorem detector (s t : Fin m → ℂ) (hgood : TripleUnmarkedCharts.Good s t)
   obtain ⟨P,hP,hP'⟩ := TripleThreeRadialGate.rank_open_of_gate (E:=d+E)
     s t hgood hm hH hHm (by omega) (by simpa only [Nat.add_assoc] using hgate)
   let Q := rename proj P
-  have hQ : Q≠0 := by
+  have hQ : Q ≠ 0 := by
     intro hz
     apply hP
     apply MvPolynomial.funext
     intro w
     have h := congrArg (eval (lift w)) hz
     simpa only [Q,eval_rename,hLift,map_zero] using h
-  have hex : ∃ u : Param m d E → ℂ,eval u (A*Q)≠0 := by
+  have hex : ∃ u : Param m d E → ℂ,eval u (A*Q) ≠ 0 := by
     by_contra! H'
     apply mul_ne_zero hA hQ
     apply MvPolynomial.funext
@@ -131,11 +131,11 @@ theorem detector (s t : Fin m → ℂ) (hgood : TripleUnmarkedCharts.Good s t)
   have hdim := capacity_of_rank s t u B S (by
     have h := hA' u (left_ne_zero_of_mul hu)
     rwa [eval_poly] at h)
-  have hPval : eval (u ∘ proj) P≠0 := by
+  have hPval : eval (u ∘ proj) P ≠ 0 := by
     have h := right_ne_zero_of_mul hu
     simpa only [Q,eval_rename] using h
-  have hmin (F : Tensor (Fin m)) (hF : F∈Ker s t u) (hn : F≠0)
-      (a : Fin 3 → ℂ) (ha : a≠0) : 2*G+1≤(contraction F a).rank := by
+  have hmin (F : Tensor (Fin m)) (hF : F∈Ker s t u) (hn : F ≠ 0)
+      (a : Fin 3 → ℂ) (ha : a ≠ 0) : 2*G+1 ≤ (contraction F a).rank := by
     obtain ⟨hc,_⟩ := normalized_of_mem s t u F hF
     obtain ⟨ho,hr⟩ := tests_of_mem s t u F hF
     have hrad : Radial (u ∘ proj) F := by
@@ -154,7 +154,7 @@ theorem detector (s t : Fin m → ℂ) (hgood : TripleUnmarkedCharts.Good s t)
 /-- If there are no outgoing labels and the actual partial rank is
 full, no minrank premise is needed. -/
 theorem terminal (s t : Fin m → ℂ) (u : Param m d E → ℂ)
-    (hRank : 3*m*m≤(«partial» s t u).rank)
+    (hRank : 3*m*m ≤ («partial» s t u).rank)
     (F : Tensor (Fin m))
     (ho : Conormal (ownX s t u) (ownY u) (ownZ u) F)
     (hr : Radial (ext u) F) : F=0 := by
@@ -167,15 +167,14 @@ theorem terminal (s t : Fin m → ℂ) (u : Param m d E → ℂ)
 /-- Arithmetic consequence of the paper's overmark rank formula.
 Its geometric proof is deliberately not assumed implicitly. -/
 theorem rank_target (a m k B S : ℕ)
-    (hk : k+B≤SquareWidthAnchors.expected a m)
-    (hc : 3*(m*m-SquareWidthAnchors.expected a m)≤k*(2*m-2)+S)
-    (hr : SquareWidthAnchors.expected a m≤m*m) :
-    3*m*m-(3*B+S)≤
-      min (3*m*m) (k*(2*m+1)+3*(SquareWidthAnchors.expected a m-B-k)) := by
+    (hk : k+B ≤ SquareWidthAnchors.expected a m)
+    (hc : 3*(m*m-SquareWidthAnchors.expected a m) ≤ k*(2*m-2)+S)
+    (hr : SquareWidthAnchors.expected a m ≤ m*m) :
+    3*m*m-(3*B+S) ≤ min (3*m*m) (k*(2*m+1)+3*(SquareWidthAnchors.expected a m-B-k)) := by
   let r := SquareWidthAnchors.expected a m
-  change k+B≤r at hk
-  change 3*(m*m-r)≤k*(2*m-2)+S at hc
-  change r≤m*m at hr
+  change k+B ≤ r at hk
+  change 3*(m*m-r) ≤ k*(2*m-2)+S at hc
+  change r ≤ m*m at hr
   have h₁ : r-B-k+B+k=r := by omega
   by_cases hm : m=0
   · subst m
@@ -187,7 +186,8 @@ theorem rank_target (a m k B S : ℕ)
   have h₃ : m*m-r+r=m*m := Nat.sub_add_cancel hr
   have h₄ : 3*(m*m-r)+3*r=3*(m*m) := by rw [← Nat.mul_add,h₃]
   apply le_min (Nat.sub_le _ _)
-  change 3*m*m-(3*B+S)≤k*(2*m+1)+3*(r-B-k)
+  change 3*m*m-(3*B+S) ≤ k*(2*m+1)+3*(r-B-k)
+  rw [Nat.mul_assoc 3 m m]
   omega
 
 #print axioms corank

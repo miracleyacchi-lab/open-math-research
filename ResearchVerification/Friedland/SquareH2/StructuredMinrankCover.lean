@@ -175,13 +175,30 @@ theorem card_le [∀ s,Fintype (T s)] [Fintype U]
     change Nat.card (MP w ⊕ ((Fin (c w) × U) ⊕
       ((U × Fin (c w)) ⊕ ZP w)))=_
     simp only [Nat.card_sum,Nat.card_prod,Nat.card_fin]
-  rw [hP,hUU,hZ]
-  unfold cost
   have hsum : Fintype.card U+(Fintype.card (Marked T)-c w)=
       Fintype.card (Marked T)-c w+Fintype.card U := Nat.add_comm _ _
-  rw [hsum]
-  have he : c w*Fintype.card U+Fintype.card U*c w=2*c w*Fintype.card U := by ring
-  omega
+  have hZ' : Nat.card (ZP w) =
+      xrank w*(Fintype.card (Marked T)-c w+Fintype.card U-xrank w)+
+      yrank w*(Fintype.card (Marked T)-c w+Fintype.card U-yrank w)+
+      (yrank w*xrank w+yrank w*(Fintype.card U-xrank w)+
+        (Fintype.card U-yrank w)*xrank w)+
+      zrank w*((Fintype.card U-yrank w)+(Fintype.card U-xrank w)-zrank w) := by
+    change Nat.card (ZP w)=_ at hZ
+    simpa only [hsum] using hZ
+  have hP' : Nat.card (Param w)=Nat.card (MP w)+
+      (c w*Fintype.card U+(Fintype.card U*c w+Nat.card (ZP w))) := by
+    simpa only [hUU] using hP
+  calc
+    Nat.card (Param w) = Nat.card (MP w)+
+        (c w*Fintype.card U+(Fintype.card U*c w+Nat.card (ZP w))) := hP'
+    _ ≤ (2*G-1)*c w+
+        (c w*Fintype.card U+(Fintype.card U*c w+Nat.card (ZP w))) :=
+      Nat.add_le_add_right hM _
+    _ = cost (Fintype.card (Marked T)) (Fintype.card U)
+        G (c w) (xrank w) (yrank w) (zrank w) := by
+      rw [hZ']
+      unfold cost
+      ring
 
 set_option maxHeartbeats 2500000 in
 /-- Cover an actual matrix by its actual marked block ranks,
@@ -236,6 +253,7 @@ theorem covers [∀ s,Fintype (T s)] [Fintype U]
       cases j <;> rfl
   obtain ⟨z,wz,vz,hrz,hzu,hzv,hvz⟩ := ZeroCornerCharts.covers_bounded B C E
   have htotal := MarkedSchurReconstruction.rank_eq M r e hd
+  change M.rank=pivotSize d+D.rank at htotal
   rw [hD,hrz] at htotal
   have hx : B.transpose.rank=B.rank := Matrix.rank_transpose _
   let ix : Fin (H+1) := ⟨B.transpose.rank,by omega⟩
@@ -263,15 +281,27 @@ theorem covers [∀ s,Fintype (T s)] [Fintype U]
     rw [← hc]
     exact A.rank_le_card_width
   have hBx : B.transpose.rank ≤ Fintype.card (Marked T)-pivotSize d := by
-    have H := B.rank_le_card_height
-    rw [MultiRadialFiniteCover.outside_card] at H
-    omega
+    have hR : Nat.card (KernelPivotChart.Outside r)=
+        Nat.card (Marked T)-pivotSize d := by
+      simpa only [← Nat.card_eq_fintype_card] using
+        (MultiRadialFiniteCover.outside_card r)
+    have hB : B.rank ≤ Nat.card (KernelPivotChart.Outside r) := by
+      simpa only [← Nat.card_eq_fintype_card] using B.rank_le_card_height
+    rw [hR,Nat.card_eq_fintype_card] at hB
+    rw [hx]
+    exact hB
   have hBy : B.transpose.rank ≤ Fintype.card U := by
     rw [hx]
     exact B.rank_le_card_width
   have hCx : C.rank ≤ Fintype.card (Marked T)-pivotSize d := by
-    have H := C.rank_le_card_width
-    rwa [MultiRadialFiniteCover.outside_card] at H
+    have hE : Nat.card (KernelPivotChart.Outside e)=
+        Nat.card (Marked T)-pivotSize d := by
+      simpa only [← Nat.card_eq_fintype_card] using
+        (MultiRadialFiniteCover.outside_card e)
+    have hC : C.rank ≤ Nat.card (KernelPivotChart.Outside e) := by
+      simpa only [← Nat.card_eq_fintype_card] using C.rank_le_card_width
+    rw [hE,Nat.card_eq_fintype_card] at hC
+    exact hC
   have hCy : C.rank ≤ Fintype.card U := C.rank_le_card_height
   refine ⟨w,v,(A.submatrix r e).det,hd,?_,hc,hrC,hBx,hBy,hCx,hCy,hzv,hzu,?_⟩
   · change pivotSize d+B.transpose.rank+C.rank+z=M.rank
