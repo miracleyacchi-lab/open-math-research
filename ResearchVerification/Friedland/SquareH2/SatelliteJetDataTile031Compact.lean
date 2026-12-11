@@ -1,56 +1,55 @@
-import ResearchVerification.Friedland.SatelliteJetTemplates
+import ResearchVerification.Friedland.SquareH2.Tile031CompactShape
+import ResearchVerification.Friedland.SquareH2.Tile031CompactRank
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep0
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep1
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep2
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep3
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep4
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep5
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep6
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep7
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep8
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep9
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep10
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep11
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep12
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep13
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep14
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep15
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep16
+import ResearchVerification.Friedland.SquareH2.Tile031CompactDep17
 
-namespace ResearchVerification.Friedland.SatelliteJetTemplates
-namespace Tile31
+namespace ResearchVerification.Friedland.SatelliteJetTemplates.Tile31
 
-/-! Exact original factors, columns and pivot trace. This complete
-proof candidate uses the already proved compact elimination checker.
-No externally asserted rank. Large kernel computations may require
-the independently checked packed-row alternative. -/
+private theorem depRow (i : Fin 216) :
+    ∀ u : Fin 3,shortProd (A d) d ((rowCode 6 1 1).symm i) u=0 := by
+  let E : Fin 18 × Fin 12 ≃ Fin 216 := finProdFinEquiv
+  obtain ⟨⟨b,k⟩,hk⟩ := E.surjective i
+  have hi : rowInBlock b k=i := hk
+  rw [← hi]
+  fin_cases b
+  · exact dep_block0 k
+  · exact dep_block1 k
+  · exact dep_block2 k
+  · exact dep_block3 k
+  · exact dep_block4 k
+  · exact dep_block5 k
+  · exact dep_block6 k
+  · exact dep_block7 k
+  · exact dep_block8 k
+  · exact dep_block9 k
+  · exact dep_block10 k
+  · exact dep_block11 k
+  · exact dep_block12 k
+  · exact dep_block13 k
+  · exact dep_block14 k
+  · exact dep_block15 k
+  · exact dep_block16 k
+  · exact dep_block17 k
 
-private def d : Data 6 8 1 1 0 6 := {
-  x := #[6,38,11,89,95,2,43,27,92,20,50,71,76,52,74,34,68,44,65,4,97,1,85,17,76,13,11,95,29,84,76,25,23]
-  y := #[85,54,10,82,46,16,0,0,93,14,28,80,100,31,0,0,46,79,87,52,21,18,0,0,15,46,47,74,79,47,0,0,61,83,27,32,61,15,0,0,32,92,12,80,65,100,0,0,79,41,48,92,44,57,0,0,60,42,48,18,61,7,0,0,0,0,0,0,0,0,55,55,0,0,0,0,0,0,39,62,0,0,0,0,0,0,80,11]
-  z := #[52,59,65,66,30,63,0,0,0,25,52,84,48,2,5,0,0,0,69,36,57,12,75,46,0,0,0,99,60,50,46,62,0,0,0,0,100,5,81,51,6,6,0,0,0,18,64,72,22,50,43,0,0,0,28,83,88,79,88,62,0,0,0,83,22,59,10,63,22,0,0,0,0,0,0,0,0,0,50,73,0,0,0,0,0,0,0,10,54,0,0,0,0,0,0,0,37,80,0]
-  dy := #[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,82,46,31,80,85,43,0,0,4,1,59,30,71,90,0,0,29,67,81,93,88,12,0,0]
-  dz := #[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,33,35,56,42,18,88,0,0,0,39,21,35,30,73,79,0,0,0,29,34,13,34,12,9,0,0,0]
-  py := #[85,79,18,40,65,75,90,70,7,7,43,36,16,44,95,51,11,34,8,65,59,96,90,18,81,7,85,52,81,10,43,54,18,52,22,19,74,95,43,90,31,66,80,96,36,9,34,35]
-  pz := #[68,31,31,72,76,78,78,16,66,4,93,30,49,94,28,77,64,34,54,53,8,49,56,58,5,36,93,17,81,43,9,62,38,61,88,81,22,83,54,28,34,23,49,29,39,79,58,95,22,70,88,53,70,45]
-  dep := #[-42606998755452,-5939750317140,1262005257744,-15556251054960,0,23629530269520,0,44901711141485,6226355622575,-1513426257420,2339504890965,0,-3231193546900,0,23563830797100,3411657839700,0,0,0,0,0,6305213234052,-514909071612,-7866903367656,5370610483260,0,-8157814021620,0,-6437254113235,617491016285,8537442688830,-2764869416595,0,3818683282700,0,-4276709504100,0,3411657839700,0,0,0,0,2239929361523203566048,377684927709084501012,352210566823419163356,669550400792881196490,0,-1017029193383978541630,0,-2532693793089460585640,-452928609543600439535,-422379159437284331205,12878163679976474220,0,-17786600720248065200,0,-583929053695623042000,0,0,-609053933864219580000,0,4866793024002084450,0] }
-private def cols : Array (Fin 241) := #[0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,29,30,31,32,33,34,35,37,38,39,40,41,42,43,44,45,46,47,49,50,51,52,53,54,55,57,58,59,60,61,62,63,64,65,66,67,69,70,71,72,73,74,76,77,78,79,80,81,82,83,84,85,86,87,89,90,91,92,93,94,95,97,98,99,100,101,102,103,104,105,106,107,109,110,111,112,113,114,115,117,118,119,120,121,122,123,124,125,126,127,129,130,131,132,133,134,135,137,138,139,140,141,142,143,144,145,146,147,149,150,151,152,153,154,155,157,158,159,160,161,162,163,164,165,166,167,168,169,171,172,173,174,175,176,177,179,180,181,182,183,184,185,186,187,188,189,191,192,193,194,195,196,197,199,200,203,204,205,206,207,208,209,211,212,213,214,215,216,219,238,239,240,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237]
-private def sel (i : Fin 216) : Aug 6 8 1 1 0 6 :=
-  (augCode 6 8 1 1 0 6).symm (cols[i.val]?.getD 0)
-private def swaps : Array (Fin 216) := #[0,72,144,9,18,27,36,45,54,63,10,11,12,13,14,15,16,17,18,73,145,21,28,37,46,81,55,64,28,29,30,32,82,33,34,35,37,74,146,63,40,47,83,90,56,65,47,48,49,91,92,51,52,53,63,75,147,64,72,84,93,99,64,66,73,76,100,101,102,74,76,75,77,82,148,85,86,94,103,108,84,101,92,109,110,111,112,87,88,89,95,104,149,113,117,118,144,145,117,102,119,120,121,122,146,105,106,107,153,154,155,156,157,158,162,163,126,135,164,165,166,167,171,123,124,125,172,173,174,175,176,180,181,182,173,136,183,184,185,189,190,144,145,147,148,145,204,150,153,154,159,162,166,158,174,175,176,180,198,199,167,173,180,181,205,167,168,169,171,177,178,182,184,185,189,190,200,201,198,189,213,181,186,187,195,196,204,214,202,203,207,208,209,210,199,205,211,212,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215]
-private def trace : List (Fin 216 × Fin 216) :=
-  (List.finRange 216).map (fun i => (i,swaps[i.val]?.getD i))
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem supports : Respects d := by
-  unfold Respects markAllowed
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem stages : StagesOK (h:=6) (t:=8) (j:=1) (e:=1) (f:=0) (p:=6) sel 195 0 := by
-  unfold StagesOK
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
 private theorem depZero : ∀ q u,shortProd (A d) d q u=0 := by
-  have H : ∀ (i : Fin 216) (u : Fin 3),
-      shortProd (A d) d ((rowCode 6 1 1).symm i) u=0 := by
-    intro i
-    fin_cases i <;> decide +kernel
   intro q u
-  simpa only [Equiv.symm_apply_apply] using H (rowCode 6 1 1 q) u
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem rankCheck :
-    CompactModularElimination.check (CompactModularElimination.ofMatrix (minor d sel)) trace=true := by
-  decide +kernel
+  simpa only [Equiv.symm_apply_apply] using depRow (rowCode 6 1 1 q) u
 
 theorem verified : ∃ d : Data 6 8 1 1 0 6, ∃ sel : Fin 216 → Aug 6 8 1 1 0 6,
     Verified d sel 195 0 :=
@@ -58,5 +57,4 @@ theorem verified : ∃ d : Data 6 8 1 1 0 6, ∃ sel : Fin 216 → Aug 6 8 1 1 0
 
 #print axioms verified
 
-end Tile31
-end ResearchVerification.Friedland.SatelliteJetTemplates
+end ResearchVerification.Friedland.SatelliteJetTemplates.Tile31
