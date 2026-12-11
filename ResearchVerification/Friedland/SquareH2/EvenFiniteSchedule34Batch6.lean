@@ -1,0 +1,122 @@
+import ResearchVerification.Friedland.SquareH2.EvenCountSchedule
+
+/-! Exact arithmetic schedules from the existing finite-region audit.
+No proof of the omitted literal exceptions is claimed. -/
+namespace ResearchVerification.Friedland.SquareH2.EvenFiniteSchedule34
+
+open EvenCountSchedule SquareWidthAnchors
+open scoped BigOperators Nat
+
+def w58 : Array (Array ℕ) := #[#[45,0,0,0,0,0,1,6,10],
+  #[32,1,0,0,1,1,6,6,10],
+  #[22,1,0,1,0,3,6,6,10],
+  #[35,0,0,1,0,1,6,6,10],
+  #[24,2,0,0,0,3,6,6,10],
+  #[37,1,0,0,0,1,6,6,10],
+  #[26,0,0,2,0,2,6,5,8],
+  #[38,1,0,0,1,0,5,6,10],
+  #[28,1,0,1,0,2,6,4,6],
+  #[41,0,0,1,0,0,4,6,10],
+  #[30,2,0,0,0,2,6,2,2],
+  #[43,1,0,0,0,0,2,6,10],
+  #[31,0,0,2,0,1,6,6,10],
+  #[21,0,1,0,2,2,6,6,10],
+  #[33,1,0,1,0,1,6,6,10],
+  #[25,0,1,0,0,3,6,6,10],
+  #[36,2,0,0,0,1,6,1,1]]
+
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 8192 in
+theorem square_58 : BoundedSquare 34 58 := by
+  apply bounded_of_rows 17 58 w58
+  · decide
+  · decide
+  · decide
+  · intro i
+    fin_cases i <;> decide
+
+def w59 : Array (Array ℕ) := #[#[46,0,0,0,0,0,1,5,8],
+  #[33,0,1,0,2,0,5,6,10],
+  #[27,1,0,0,0,3,6,5,8],
+  #[39,1,0,0,1,0,5,6,10],
+  #[29,1,1,0,0,2,6,6,10],
+  #[21,0,0,2,0,3,6,6,10],
+  #[34,1,0,1,0,1,6,6,10],
+  #[29,0,0,0,0,3,6,5,8],
+  #[41,0,0,0,1,0,5,6,10],
+  #[31,0,1,0,0,2,6,6,10],
+  #[22,1,0,0,1,3,6,6,10],
+  #[36,0,0,1,0,1,6,6,10],
+  #[25,1,1,0,1,2,6,4,6],
+  #[39,0,1,1,0,0,4,6,10],
+  #[30,2,0,0,0,2,6,6,10],
+  #[24,0,0,0,1,3,6,5,8],
+  #[38,0,0,0,2,0,5,1,1]]
+
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 8192 in
+theorem square_59 : BoundedSquare 34 59 := by
+  apply bounded_of_rows 17 59 w59
+  · decide
+  · decide
+  · decide
+  · intro i
+    fin_cases i <;> decide
+
+def w60 : Array (Array ℕ) := #[#[47,0,0,0,0,0,1,6,10],
+  #[37,0,0,1,0,1,6,6,10],
+  #[28,0,0,2,0,2,6,3,4],
+  #[42,1,1,0,0,0,3,6,10],
+  #[36,0,0,0,1,1,6,6,10],
+  #[28,1,0,0,0,3,6,4,6],
+  #[39,2,0,1,0,0,4,6,10],
+  #[31,1,1,0,1,1,6,6,10],
+  #[26,0,0,0,2,2,6,4,6],
+  #[39,0,0,2,0,0,4,6,10],
+  #[32,0,1,0,0,2,6,6,10],
+  #[23,0,1,1,0,3,6,6,10],
+  #[39,1,0,0,0,1,6,6,10],
+  #[29,1,0,1,0,2,6,6,10],
+  #[22,0,1,0,1,3,6,5,8],
+  #[37,0,0,0,2,0,5,6,10],
+  #[30,1,0,0,1,2,6,1,1]]
+
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 8192 in
+theorem square_60 : BoundedSquare 34 60 := by
+  apply bounded_of_rows 17 60 w60
+  · decide
+  · decide
+  · decide
+  · intro i
+    fin_cases i <;> decide
+
+def w61 : Array (Array ℕ) := #[#[48,0,0,0,0,0,1,6,10],
+  #[37,1,1,0,0,1,6,6,10],
+  #[29,0,1,0,2,1,6,6,10],
+  #[23,0,0,2,0,3,6,6,10],
+  #[40,1,0,0,0,1,6,6,10],
+  #[32,0,0,0,2,1,6,6,10],
+  #[24,0,1,1,0,3,6,5,8],
+  #[40,0,1,0,1,0,5,6,10],
+  #[32,2,0,0,0,2,6,6,10],
+  #[27,0,0,1,0,3,6,5,8],
+  #[43,0,0,0,1,0,5,6,10],
+  #[32,1,1,0,1,1,6,6,10],
+  #[28,0,1,0,0,3,6,4,6],
+  #[42,1,0,1,0,0,4,6,10],
+  #[35,1,0,0,1,1,6,6,10],
+  #[31,0,0,0,0,3,6,3,4],
+  #[44,1,1,0,0,0,3,1,1]]
+
+set_option maxHeartbeats 3000000 in
+set_option maxRecDepth 8192 in
+theorem square_61 : BoundedSquare 34 61 := by
+  apply bounded_of_rows 17 61 w61
+  · decide
+  · decide
+  · decide
+  · intro i
+    fin_cases i <;> decide
+
+end ResearchVerification.Friedland.SquareH2.EvenFiniteSchedule34
