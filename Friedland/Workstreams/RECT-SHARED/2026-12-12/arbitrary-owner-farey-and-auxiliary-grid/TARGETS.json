@@ -1,0 +1,54 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "arbitrary_owner_farey_local_rank_and_arbitrary_first_axis_H3_families",
+  "mathematical_status": "Unconditional symbolic interior local rank for all 0<=d<=min(n,l), via exact additive Farey/Bezout splitting; H2 constant slack family, a=4 H3 ray and H3 infinite families for every a>=5. High-owner boundary and both global targets remain open.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/shared-donor-three-owner-classification/PROOF.md",
+      "blob": "6bfec397bf4a01ed3a1fff7eb121d98fd0a50444",
+      "role": "literal elimination, previous d<=3 classification and global grid",
+      "commit": "4d68e6b0e643956e97907953cdd14db27cae9199"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/nonperfect-one-two-owner-and-unequal-grid/PROOF.md",
+      "blob": "f173807b66d404943ba325cab239f8b5b766d7d3",
+      "role": "actual punctured K formula",
+      "commit": "4d68e6b0e643956e97907953cdd14db27cae9199"
+    },
+    {
+      "path": "Friedland/Research/2026-12-03/euclidean-pole-two-arm/PROOF.md",
+      "blob": "e249b4d6b61bbc4c41a98f6369772bf65d2f34ca",
+      "role": "d=0 unpunctured induction",
+      "commit": "4d68e6b0e643956e97907953cdd14db27cae9199"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/four-pole-private-pivot-and-mixed-grid/PROOF.md",
+      "blob": "233e0876510e6609240c1a85af72ddf63030419c",
+      "role": "exact dense mixed-arm auxiliary rank",
+      "commit": "4d68e6b0e643956e97907953cdd14db27cae9199"
+    }
+  ],
+  "verification": {
+    "exhaustive_integer_profiles": 540056,
+    "large_random_integer_profiles": 5000,
+    "exact_top_level_reduced_K_checks": 330,
+    "rank_drops": 0,
+    "literal_original_local_tangent_comparisons": 30,
+    "largest_owner_control": 23,
+    "exact_auxiliary_mixed_arm_checks": 36,
+    "H2_and_a4_family_controls": 20000,
+    "arbitrary_first_axis_family_controls": 20000,
+    "primes": [
+      1009,
+      1013
+    ],
+    "archive_sha256": "c9e347db0f4f071426f7e6c94ec66ea7507a7469be1bef134c2075523c87536a"
+  }
+}
