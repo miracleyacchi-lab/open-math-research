@@ -1,0 +1,44 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "general_mathematical_partial_theorems",
+  "mathematical_status": "unconditional scalable pole/color allocation sufficient theorem for H2, infinite fixed-parameter tails, first-order fixed-pole obstruction; complete generic two-plane partial tangent rank and exact pure-plane support criterion for H3; neither full target solved",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-09/loewner-normal-jet/PROOF.md",
+      "blob": "549b440369c2fdfac16db660aae5c5a980fe7db0"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/multipole-cokernel-and-exact-partial-rank/PROOF.md",
+      "commit": "db64c05e9fe8824d237e0c7f70d5e1b7a5e57757",
+      "blob": "eb1fb8b21f55ca16a3c776828cb0e78533d6f6e5"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/residual-certificates-and-sparse-arm-rank/PROOF.md",
+      "commit": "f81c6cf76a23a467f39c328a69afa5f6fb9b6294"
+    }
+  ],
+  "verification": {
+    "finite_comparison": 44252,
+    "previous_selected_symbolic_union": 44147,
+    "new_gate_additional": 46,
+    "union": 44193,
+    "outside_selected_symbolic_union": 59,
+    "previous_residual_finite_certificates_not_reclassified": 105,
+    "h2_formula_profile_prime_checks": 34,
+    "h2_actual_reduced_profile_prime_checks": 28,
+    "h2_original_prime_checks": 6,
+    "local_two_plane_profiles": 3256,
+    "local_prime_exact": [
+      3250,
+      3253
+    ],
+    "local_at_least_one_exact": 3256,
+    "local_edge_profiles": 926
+  }
+}

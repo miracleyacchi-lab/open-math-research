@@ -1,0 +1,21 @@
+Actual container execution 2026-12-11 JST.
+check.py: profiles 3256 low L<c 1264 new edge profiles 926 per-prime exact [3250,3253] at least one 3256 failures 9.
+Fixed tuple nonmaximal defects (t,c,n,m,u,v), expected, observed at 1009,1013:
+(2,3,2,0,0,3) 0 [0,3]
+(2,4,1,0,4,1) 2 [3,2]
+(2,4,2,0,1,2) 2 [3,2]
+(3,2,1,0,2,1) 2 [2,3]
+(3,4,3,3,0,0) 3 [5,3]
+(4,2,4,0,2,0) 0 [1,0]
+(4,3,2,1,0,6) 2 [3,2]
+(4,3,2,1,3,2) 0 [0,2]
+(4,3,2,2,1,3) 0 [1,0]
+Obstruction arithmetic 10000/10000.
+Family m=3,16,100,1000 minimum poles 3,13,78,778.
+color_gate.py: total 44252, old selected union 44147, new gate 4800, union 44193, additional 46, remaining 59 (54 d1, 5 d0). All 46 additions d1. Previous 105 finite certificates unchanged.
+New family m55..10000 all pass integer gate, exact symbolic proof for every m>=55.
+color_witness.py: 34/34 profile-prime coefficient and color-block checks, no bad diagonal/first-minor/product. Actual reduced combined rank 28/28. Original tangent checks six: (5,7,r9) rank105, (6,9,r11) rank162, (11,13,r18) rank429, at both 1000003 and 1000033. The same deterministic integers were used at both primes, no rank-based retries.
+Actual reduced profiles (b,c): (5,7),(6,9),(11,13),(14,17),(18,21),(23,32),(24,27),(34,37),(45,50),(61,66),(91,97),(156,180),(187,216),(233,269).
+Additional color-only profiles: (1943,2222,r3109) S49, diag3053, nine blocks; (2223,2542,r3557) S56, diag3493, nine blocks; (3518,4022,r5629) S89, diag5528, nine blocks. All pass both primes.
+Large family no full original Jacobian assembled. Exact integer modular elimination in these checks, no floating-point rank.
+Chat archive friedland_color_allocation_and_two_plane_20261211.zip contains original executed scripts/logs and baseline arithmetic dependency, not large generated matrices. Compact reproduction below preserves deterministic formula and local-rank checks; connector publication itself not a second execution.
