@@ -1,0 +1,1904 @@
+{
+  "report_commit": "ad56d615e1323935d02afd551bfc8a9dc7046eac",
+  "report_published_utc": "2026-12-11T18:06:46+00:00",
+  "report_counts": {
+    "kernel_checked": 256,
+    "build_failed": 5,
+    "blocked": 106,
+    "resource_deferred": 64,
+    "running": 1,
+    "pending": 58
+  },
+  "source_snapshot": "54cbc15a75499d6ddf0356661358f453ae25e2fa",
+  "original_unverified_modules": 234,
+  "changed_original_modules": 154,
+  "dispositions": {
+    "diagnostic_repair": 5,
+    "symbolic_inspected": 38,
+    "arithmetic_partition": 31,
+    "seeded_partition": 55,
+    "direct_partition": 10,
+    "packed_exact_replacement": 4,
+    "already_separate_large_rank": 1,
+    "headcore_partition": 39,
+    "jet_dependency_partition": 10,
+    "already_packed_inspected": 41
+  },
+  "root_squareh2_imports": 2143,
+  "root_squareh2_imports_unique": 2143,
+  "scope": "original desktop report, not a new closure count",
+  "rows": [
+    {
+      "module": "SquareH2.EvenSeededReduced",
+      "status_at_report": "build_failed",
+      "source_present_in_root": true,
+      "action": "diagnostic_repair",
+      "residual": "strict build and kernel recheck",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteMicroCross",
+      "status_at_report": "build_failed",
+      "source_present_in_root": true,
+      "action": "diagnostic_repair",
+      "residual": "strict build and kernel recheck",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteSectorFibers",
+      "status_at_report": "build_failed",
+      "source_present_in_root": true,
+      "action": "diagnostic_repair",
+      "residual": "strict build and kernel recheck",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.StructuredChartScaling",
+      "status_at_report": "build_failed",
+      "source_present_in_root": true,
+      "action": "diagnostic_repair",
+      "residual": "strict build and kernel recheck",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.TripleKernelGroupAssembly",
+      "status_at_report": "build_failed",
+      "source_present_in_root": true,
+      "action": "diagnostic_repair",
+      "residual": "strict build and kernel recheck",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenAnalyticClosure",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenAnchorIntegration",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenCountSchedule",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule10",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule12",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule14",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule16",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule18",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule20",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule22",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule24",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule26",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule28",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule30",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule32",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule34",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule36",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule38",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFiniteSchedule8",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenFixedAllocation",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenLiteralSeeded16_20",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenLiteralSeeded18_21",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenLiteralSeeded18_26",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenLiteralSeeded18_28",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenLiteralSeeded20_20",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenLiteralSeeded20_21",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenLiteralSeeded20_34",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenLiteralSeeded22_25",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenLiteralSeeded22_26",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenMiddleAnchors16",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenMiddleAnchors18",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenMiddleAnchors20",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenScheduleRealization",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded10_10",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded10_16",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded10_17",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded10_23",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded10_24",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded10_36",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded10_37",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded10_76",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded10_77",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_12",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_14",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_145",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_146",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_17",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_25",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_26",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_33",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_34",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_45",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_46",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_70",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded12_71",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded14_15",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded14_16",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded14_17",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded14_18",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded14_20",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded14_21",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded14_22",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded14_23",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded14_26",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded8_15",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded8_16",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded8_33",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeeded8_34",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenSeededLiteral",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenTailSchedule",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddCountSchedule",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule15",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule17",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule19",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule21",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule23",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule25",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule27",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule29",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule31",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule33",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule35",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteSchedule37",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "arithmetic_partition",
+      "residual": "upstream dependencies and finite checks pending",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFixedAllocation",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddHeadScheduleIntegration",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded15_15",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded15_17",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded15_26",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded17_18",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded17_35",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded19_23",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded21_23",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded21_26",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded23_23",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded23_24",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralSeeded23_26",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "seeded_partition",
+      "residual": "single local rank may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddPairScheduleRealization",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddSeededLiteral",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.PairScheduleLocal",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.PairStructuredMinrank",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteBudgetPlan",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.StructuredClosedBudget",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.StructuredMinrankCover",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.TripleHeadRealization",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.TripleOvermarkCoordinates",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.TripleOvermarkNormalization",
+      "status_at_report": "blocked",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenLiteral89",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "direct_partition",
+      "residual": "single rank or torus stack remains memory-heavy",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.EvenReduced810",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "packed_exact_replacement",
+      "residual": "new packed proof requires strict kernel acceptance",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.FullSeededSquare",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "already_separate_large_rank",
+      "residual": "2744-dimensional rank obligation still deferred",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.GridAnchor11",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "direct_partition",
+      "residual": "single rank or torus stack remains memory-heavy",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.GridAnchor7",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "direct_partition",
+      "residual": "single rank or torus stack remains memory-heavy",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.GridAnchor9",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "direct_partition",
+      "residual": "single rank or torus stack remains memory-heavy",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_144",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_15",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_17",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_20",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_23",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_26",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_31",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_36",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_45",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_60",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor11_85",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_108",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_13",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_14",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_15",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_153",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_16",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_17",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_18",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_19",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_20",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_23",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_24",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_27",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_30",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_33",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_36",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_41",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_48",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_55",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_66",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor13_83",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor9_10",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor9_12",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor9_15",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor9_18",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor9_28",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor9_41",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.HeadCoreAnchor9_70",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "headcore_partition",
+      "residual": "local elimination / stack / cross row may still be too large",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddHead11_16",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "direct_partition",
+      "residual": "single rank or torus stack remains memory-heavy",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteral11_11",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "direct_partition",
+      "residual": "single rank or torus stack remains memory-heavy",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteral11_12",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "direct_partition",
+      "residual": "single rank or torus stack remains memory-heavy",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteral911",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "direct_partition",
+      "residual": "single rank or torus stack remains memory-heavy",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteral99",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "direct_partition",
+      "residual": "single rank or torus stack remains memory-heavy",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile024Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "packed_exact_replacement",
+      "residual": "new packed proof requires strict kernel acceptance",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile025Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "packed_exact_replacement",
+      "residual": "new packed proof requires strict kernel acceptance",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile026Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "packed_exact_replacement",
+      "residual": "new packed proof requires strict kernel acceptance",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile030Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "jet_dependency_partition",
+      "residual": "monolithic rank remains; packed conversion required",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile031Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "jet_dependency_partition",
+      "residual": "monolithic rank remains; packed conversion required",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile032Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "jet_dependency_partition",
+      "residual": "monolithic rank remains; packed conversion required",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile033Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "jet_dependency_partition",
+      "residual": "monolithic rank remains; packed conversion required",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile034Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "jet_dependency_partition",
+      "residual": "monolithic rank remains; packed conversion required",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile035Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "jet_dependency_partition",
+      "residual": "monolithic rank remains; packed conversion required",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile036Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "jet_dependency_partition",
+      "residual": "monolithic rank remains; packed conversion required",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile037Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "jet_dependency_partition",
+      "residual": "monolithic rank remains; packed conversion required",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile038Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "jet_dependency_partition",
+      "residual": "monolithic rank remains; packed conversion required",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile039Compact",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "jet_dependency_partition",
+      "residual": "monolithic rank remains; packed conversion required",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.TorusAnchor13_258",
+      "status_at_report": "resource_deferred",
+      "source_present_in_root": true,
+      "action": "direct_partition",
+      "residual": "single rank or torus stack remains memory-heavy",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock0",
+      "status_at_report": "running",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.CompleteSquareH2",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddAnalyticClosure",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddFiniteIntegration",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.OddLiteralExceptions",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetBlocks",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile016Compact",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile017Compact",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetDataTile023Compact",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetEmbedding",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteJetLibrary",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteRawIntegration",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteSectorDispatch",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SatelliteTileProjection",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SmallOddAnchorDispatch",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SmallOddFinalOne",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SmallOddFinalTwo",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SmallOddGridAnchors",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SmallOddHeadAnchors",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SmallOddHeadCoreDispatch",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SmallOddKnownAnchors",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.SquareH2Endpoint",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "symbolic_inspected",
+      "residual": "no new compilation diagnostic; preserve source pending dependency verification",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock1",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock10",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock11",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock2",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock3",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock4",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock5",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock6",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock7",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock8",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile016PackedBlock9",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock0",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock1",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock10",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock11",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock12",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock13",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock14",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock2",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock3",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock4",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock5",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock6",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock7",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock8",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedBlock9",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile017PackedData",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile023PackedBlock0",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile023PackedBlock1",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile023PackedBlock2",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile023PackedBlock3",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile023PackedBlock4",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile023PackedBlock5",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile023PackedBlock6",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile023PackedBlock7",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile023PackedBlock8",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    },
+    {
+      "module": "SquareH2.Tile023PackedData",
+      "status_at_report": "pending",
+      "source_present_in_root": true,
+      "action": "already_packed_inspected",
+      "residual": "keep unchanged; no new measured failure for this source",
+      "kernel_status": "not established by this session"
+    }
+  ]
+}
