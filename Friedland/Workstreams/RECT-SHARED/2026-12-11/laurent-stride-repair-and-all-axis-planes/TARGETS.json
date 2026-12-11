@@ -1,0 +1,53 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "general_partial_mathematical_theorems",
+  "mathematical_status": "Laurent stride repair realizes an extra moment beyond the previous rational-pole bound; perfect two-parameter H2 family outside the three-arrow and balanced pure-color architectures; exact plane-supported criterion for any even axis of H3. Neither complete target proved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-09/loewner-normal-jet/PROOF.md",
+      "blob": "549b440369c2fdfac16db660aae5c5a980fe7db0"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/third-arrow-block-pencil-repair/PROOF.md",
+      "commit": "0a165336f0ba419a8421086a20df3f374d885461",
+      "blob": "e4b7e609ad4db326d7a70c0d021f63323a33b0be"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/scalable-color-allocation-and-complete-two-plane-rank/PROOF.md",
+      "commit": "ff40a2eedf2dae4275bebe78dde27467fb47216f",
+      "blob": "0defddebe479a88065d2c7b327b4218d686d13f9"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/adaptive-color-bundles-and-plane-criterion/PROOF.md",
+      "commit": "4b61c05a439088bfa37aa664a309280e5bf6e635",
+      "blob": "9259819901888f00f1ae54f773e4f29dcaf66d0e"
+    }
+  ],
+  "verification": {
+    "arithmetic_comparison": {
+      "total": 44252,
+      "previous_standalone_bridge_gate": 34099,
+      "new_laurent_gate": 19227,
+      "union": 34515,
+      "additional": 416
+    },
+    "perfect_family_arithmetic": 3000,
+    "actual_jet_prime_checks": 18,
+    "actual_projection_identity_checks": 44,
+    "actual_extrapolation_coefficients": 228,
+    "plane_arithmetic_profiles": 29700,
+    "plane_first_axis_pass": 757,
+    "plane_any_axis_pass": 2289,
+    "plane_any_not_first": 1532,
+    "plane_odd_family_arithmetic": 226,
+    "plane_original_prime_checks": 24,
+    "plane_original_predicted_rank": 23,
+    "plane_all_profiles_at_least_one_prime": 12
+  }
+}
