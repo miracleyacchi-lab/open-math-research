@@ -1,0 +1,61 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "exact_bounded_owner_partial_rank_twolevel_farey_and_optimal_dense_allocation",
+  "mathematical_status": "Symbolic exact partial rank for 1<=T<=P<=min(h,3T/2),h<=b, using pinned interior theorem; global Farey sufficient criterion for a>=3, H3 families and optimized dense support criterion. Neither full target solved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/arbitrary-owner-farey-and-auxiliary-grid/PROOF.md",
+      "commit": "09eebc4824c48cab784c74a3ca8babf40957e937",
+      "blob": "7b55efaa97dfc08a1f253100abd42261ea1c07d1",
+      "role": "interior arbitrary-owner local rank"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/four-pole-private-pivot-and-mixed-grid/PROOF.md",
+      "commit": "14a2dadb6c4ce3580c83a6c783a0afd8d578c288",
+      "blob": "233e0876510e6609240c1a85af72ddf63030419c",
+      "role": "exact dense mixed-arm formula"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/prescribed-slack-two-level-dense-gluing/PROOF.md",
+      "commit": "14a2dadb6c4ce3580c83a6c783a0afd8d578c288",
+      "blob": "6b539b13cad575181ee3cc39c22cc248b7978f5f",
+      "role": "two-level supports and small-slack limitations"
+    }
+  ],
+  "verification": {
+    "local_integer_profiles": 129104,
+    "large_integer_profiles": 5000,
+    "cell_profile_prime_checks": 142,
+    "literal_partial_checks": 24,
+    "auxiliary_line_core_checks": 8,
+    "whole_H2_checks": 12,
+    "whole_dense_H3_checks": 18,
+    "H3_family_arithmetic": 9822,
+    "primes": [
+      1009,
+      1013
+    ],
+    "H2_comparison": {
+      "scope": "5<=b<=1000",
+      "all": 497502,
+      "farey": 383534,
+      "dense": 92393,
+      "union": 444836
+    },
+    "H3_comparison": {
+      "scope": "4<=a<=8,a<=b<=50",
+      "all": 23785,
+      "farey": 874,
+      "dense": 5177,
+      "union": 5552
+    },
+    "archive_sha256": "e1861125adad4bbfd158016fe2108a15908d8e32ded712e69d86728e8e6d8f98"
+  }
+}
