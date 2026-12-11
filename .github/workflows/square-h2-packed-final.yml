@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/square-h2-packed-final.yml'
       - 'Friedland/Workstreams/SQUARE-H2/2026-12-11/packed-product-glue/OddHeadCore912PackedFinal.lean'
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-11/packed-cross-inverse-replay/emit.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -59,6 +60,24 @@ jobs:
           cp "$root/packed-local0/PackedRectangular1009.lean" "$dst/PackedRectangular1009.lean"
           cp "$root/packed-product-glue/PackedHeadCoreGlue.lean" "$dst/PackedHeadCoreGlue.lean"
           cp "$root/packed-product-glue/OddHeadCore912PackedFinal.lean" "$dst/OddHeadCore912PackedFinal.lean"
+          node "$root/packed-cross-inverse-replay/emit.mjs" "$original" "$dst"
+          python3 - "$dst/OddHeadCore912PackedFinal.lean" <<'CROSSPY'
+          import sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          s = p.read_text()
+          for old, new in [
+              ("import ResearchVerification.Friedland.SquareH2.OddHeadCore912FixedCrosses",
+               "import ResearchVerification.Friedland.SquareH2.OddHeadCore912PackedCrosses"),
+              ("open OddHeadCore912Fixed (D o choose ox crosses)",
+               "open OddHeadCore912Fixed (D o choose)"),
+              ("exact FixedHeadCoreCheck.cross_zero _ (ox b c) (crosses b c hbc)",
+               "exact OddHeadCore912PackedCrosses.cross_kernel b c hbc"),
+          ]:
+              assert s.count(old) == 1, old
+              s = s.replace(old, new)
+          p.write_text(s)
+          CROSSPY
           PYTHONPATH="$root/packed-local0" python3 - "$original" "$dst" <<'PY'
           import sys
           from pathlib import Path
@@ -109,7 +128,14 @@ jobs:
           }
           # Prioritize the two interrupted dependencies. All imports must be
           # built in this same environment: earlier jobs retained no oleans.
-          check_module OddHeadCore912FixedCrosses OddHeadCore912Fixed crosses
+          for b in 0 1 2 3; do
+            for c in 0 1 2 3; do
+              if [ "$b" = "$c" ]; then continue; fi
+              name="OddHeadCore912PackedCross${b}${c}"
+              check_module "$name" "$name" product kernel
+            done
+          done
+          check_module OddHeadCore912PackedCrosses OddHeadCore912PackedCrosses cross_kernel
           check_module OddHeadCore912PackedLocal3 OddHeadCore912PackedLocal3 borderProduct residualProduct
           check_module PackedHeadCoreGlue PackedHeadCoreGlue local_zero
           for b in 0 1 2; do
