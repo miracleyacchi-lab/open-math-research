@@ -139,6 +139,5 @@ def test_constants():
     assert Fraction(11,12)+Fraction(5,3*4096)<1
     print('exact_constant_checks PASS')
 
-
 if __name__=='__main__':
     test_linear();test_taylor();test_lift();test_constants();print('PASS')
