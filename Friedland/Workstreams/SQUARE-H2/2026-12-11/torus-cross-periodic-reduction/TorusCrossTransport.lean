@@ -25,6 +25,7 @@ theorem scaled_unit {n : ℕ} {K : Type} [Field K]
           unfold Matrix.mulVec dotProduct
           apply Finset.sum_congr rfl
           intro j _
+          change B i j * (d j * v j) = A i j * v j
           rw [he i j, mul_assoc]
         _ = 0 := congrFun hv i
     have hz : (fun j => d j * v j) = 0 := by
