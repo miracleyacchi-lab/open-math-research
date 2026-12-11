@@ -1,0 +1,84 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "shared_donor_parity_removal_three_owner_local_classification_nonperfect_families",
+  "mathematical_status": "Paper proof of arbitrary-owner residual width two both parities; complete three-owner local rank classification in stated range with one rank-26 exception; nonperfect H2/H3 families beyond both divisibility gates. Divisibility r|3bc follows from retained prior proofs, not new coverage. Neither global target solved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/parity-complete-border-and-arbitrary-owner-receiver/PROOF.md",
+      "blob": "1713ffd7e6d62efd47be3714777c51c8fc24ee41",
+      "role": "previous residual and even-k receiver lemma",
+      "commit": "1e8b6210f2b39bc084ecbb5bd004b6b9ea110328"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/nonperfect-one-two-owner-and-unequal-grid/PROOF.md",
+      "blob": "f173807b66d404943ba325cab239f8b5b766d7d3",
+      "role": "literal elimination, adjacent rank, Euclidean induction",
+      "commit": "1e8b6210f2b39bc084ecbb5bd004b6b9ea110328"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/arbitrary-owner-thin-pole-partitions/PROOF.md",
+      "blob": "149bf36974db504fc81cd13ba6cb4b10f92a8ae0",
+      "role": "k=1 thin rank",
+      "commit": "1e8b6210f2b39bc084ecbb5bd004b6b9ea110328"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/four-pole-private-pivot-and-mixed-grid/PROOF.md",
+      "blob": "233e0876510e6609240c1a85af72ddf63030419c",
+      "role": "dense boundary",
+      "commit": "1e8b6210f2b39bc084ecbb5bd004b6b9ea110328"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/residual-certificates-and-sparse-arm-rank/PROOF.md",
+      "blob": "e0776358ab74b051b4827aaa1e2f459cb4f080f2",
+      "role": "sparse boundary",
+      "commit": "1e8b6210f2b39bc084ecbb5bd004b6b9ea110328"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-H2/2026-12-11/perfect-h2-three-owner-pole-closure/PROOF.md",
+      "blob": "1889a3f2d44f480365ecdce06af98dc9e8b6bd59",
+      "role": "previous perfect theorem",
+      "commit": "1e8b6210f2b39bc084ecbb5bd004b6b9ea110328"
+    },
+    {
+      "path": "Friedland/F061_BALANCED_TWO_ARM.md",
+      "blob": "1f56f4ca6e6805eadce00a0e96798e781dbe65a5",
+      "role": "earlier two-arm theorem, divisibility corollary",
+      "commit": "1e8b6210f2b39bc084ecbb5bd004b6b9ea110328"
+    },
+    {
+      "path": "Friedland/Research/2026-12-03/euclidean-pole-two-arm/PROOF.md",
+      "blob": "e249b4d6b61bbc4c41a98f6369772bf65d2f34ca",
+      "role": "original pole induction",
+      "commit": "1e8b6210f2b39bc084ecbb5bd004b6b9ea110328"
+    }
+  ],
+  "verification": {
+    "primes": [
+      100003,
+      100019
+    ],
+    "shared_donor_pair_checks": 16,
+    "paired_residual_rows": 320,
+    "supported_K_checks": 50,
+    "supported_literal_checks": 4,
+    "interior_three_owner_checks": 40,
+    "high_owner_pair_checks": 12,
+    "high_owner_reduced_checks": 370,
+    "high_owner_literal_checks": 101,
+    "exception_prime_controls": 2,
+    "arithmetic_checks": 30000,
+    "div3_comparison_b1000": {
+      "all": 2867,
+      "perfect_not_div2": 876,
+      "nonperfect_not_div2": 342
+    },
+    "archive_sha256": "afccdb078999395ec3da22b7074420f28aa5d8b00e9fde7bf1ff3b89b155d663"
+  }
+}
