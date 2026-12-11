@@ -1,0 +1,10 @@
+# Retained (9,12) packed-product integration, 2026-12-11 JST
+
+Target: Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2. Start main 323f43cd3aeff6b4545f2bc1136e522db4151ce4. Official definition blob 9db47a73a371230a4a82175a6afa8d45ca6c8ddc. This package covers one finite anchor only: r=42, D=2593.
+
+CI 48716519187: Local1 (149752286417), Local2 (149752286055) and Stack (149752286397) passed strict build, leanchecker and exact-target axiom audits; Local3 (149752286265) compiled but was interrupted during leanchecker, with no final audit. Cross (149752286384) still running at observation. Local0 was verified separately in CI 48708846214. PR 227367 remains open/unmerged at ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f; no official mutation.
+
+## Exact connection
+For every head, the actual equations are A_i(z_i,v)=0. The already emitted product Q_i A_i=(0,R_i) implies R_i v=0. Together with C v=0 these imply S v=0 for the selected stack S. W S=I gives v=0. The selected actual boundary rows then give B_i z_i=0, so V_i B_i=I gives z_i=0. No selection injectivity, inverse on the discarded columns, or new factor assumption is required. This is precisely the input to the existing HeadCoreJointLift.complex_local_zero, then FixedHeadCoreFactorPort.spans_of_kernels, and the existing reindexing and bounded-grid bridge.
+
+PackedHeadCoreGlue.lean is a candidate direct product-to-kernel proof; OddHeadCore912PackedFinal.lean is the concrete endpoint candidate. The latter imports the transient modules generated from the original pinned source by fixed-anchor-checkpoint-build/split.mjs and packed-local0/packed_remaining.py --block 0,1,2,3,stack. It must compare each independently emitted R_i against the stack's R i by definitional equality; a numerical agreement alone is not sufficient. The generic proof does not use replay or recompute certificates. No generated dense data is committed. Both new Lean modules are uncompiled at publication. The small CI verifies the generic module only on push; the full endpoint requires the remaining product/cross checks and a separate integrated build. No official checker or H2 closure is claimed.
