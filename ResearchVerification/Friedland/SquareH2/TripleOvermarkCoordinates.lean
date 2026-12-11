@@ -170,11 +170,18 @@ theorem pull_eval (A B : Matrix (Fin m) (Fin m) ℂ)
       intro p _
       apply Finset.sum_congr rfl
       intro q _
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro j _
-      ring
+      -- The expanded RHS enumerates the two long coordinates in reverse.
+      calc
+        (∑ i : Fin m,∑ j : Fin m,
+            F (l,p,q)*x l*(A p i*y i)*(B q j*z j)) =
+            ∑ j : Fin m,∑ i : Fin m,
+              F (l,p,q)*x l*(A p i*y i)*(B q j*z j) := Finset.sum_comm
+        _ = _ := by
+          apply Finset.sum_congr rfl
+          intro j _
+          apply Finset.sum_congr rfl
+          intro i _
+          ring
 
 /-- If both long maps are onto, their dual pullback is injective.
 Test on the actual three coordinate units, not on formal variables. -/
@@ -273,7 +280,9 @@ theorem rank_le_of_transport (A B : Matrix (Fin m) (Fin m) ℂ)
     apply Subtype.ext
     apply pull_injective A B hA hB
     exact congrArg Subtype.val he
-  have hdim := LinearMap.finrank_le_finrank_of_injective L hinj
+  have hdim : Module.finrank ℂ (MixedKer X Y Z v) ≤
+      Module.finrank ℂ (MixedKer X' Y' Z' v') :=
+    LinearMap.finrank_le_finrank_of_injective hinj
   have h₁ := mixed_corank X Y Z v
   have h₂ := mixed_corank X' Y' Z' v'
   omega

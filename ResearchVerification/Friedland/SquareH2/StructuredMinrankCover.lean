@@ -200,10 +200,10 @@ theorem card_le [∀ s,Fintype (T s)] [Fintype U]
       unfold cost
       ring
 
+set_option maxHeartbeats 4000000 in
 /-- Reconstruct from already selected charts. Keeping the pattern abstract
 avoids unfolding concrete rank choices while checking the four evaluated
 matrices. The four premises refer to the actual marked and residual blocks. -/
-set_option maxHeartbeats 4000000 in
 private theorem recover_of_charts [∀ s,Fintype (T s)] [Fintype U]
     (w : Pattern T U H) (M : Matrix (Axis T U) (Axis T U) ℂ)
     (vm : MP w → ℂ) (vz : ZP w → ℂ)
@@ -229,11 +229,11 @@ private theorem recover_of_charts [∀ s,Fintype (T s)] [Fintype U]
   have hX : (Xrect w).map (eval v)=MarkedSchurReconstruction.Xof M (mr w) := by
     ext i j
     change eval v (X (.inr (.inl (i,j))))=v (.inr (.inl (i,j)))
-    exact eval_X _ _
+    exact eval_X _
   have hY : (Yrect w).map (eval v)=MarkedSchurReconstruction.Yof M (mc w) := by
     ext i j
     change eval v (X (.inr (.inr (.inl (i,j)))))=v (.inr (.inr (.inl (i,j))))
-    exact eval_X _ _
+    exact eval_X _
   have hZ : (Z w).map (eval v)=MarkedSchurReconstruction.residual M (mr w) (mc w) := by
     ext i j
     change eval v (rename (residualLift w) (ZeroCornerCharts.chart (localPattern w) i j))=_
@@ -342,10 +342,10 @@ theorem covers [∀ s,Fintype (T s)] [Fintype U]
     omega
   · exact hrep
 
+set_option maxHeartbeats 4000000 in
 /-- Explicit finite affine-stratum budget, exactly the original
 structured proof's maximum, written as a universal inequality.
 The normalized cover allows E equal to this bound. -/
-set_option maxHeartbeats 4000000 in
 theorem radial_open [∀ s,Fintype (T s)] [Fintype U]
     {R : Type} [Fintype R] (G : ℕ) (hG : ∀ s,Fintype.card (T s) ≤ G)
     (hAxis : Nonempty (Axis T U))
