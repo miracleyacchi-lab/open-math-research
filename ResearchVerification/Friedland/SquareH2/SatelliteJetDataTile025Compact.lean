@@ -1,62 +1,144 @@
-import ResearchVerification.Friedland.SatelliteJetTemplates
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock0
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock1
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock2
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock3
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock4
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock5
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock6
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock7
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock8
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock9
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock10
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock11
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock12
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock13
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock14
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock15
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock16
+import ResearchVerification.Friedland.SquareH2.Tile025PackedBlock17
 
-namespace ResearchVerification.Friedland.SatelliteJetTemplates
-namespace Tile25
+namespace ResearchVerification.Friedland.SatelliteJetTemplates.Tile25
+open ResearchVerification.Friedland.SquareH2.PackedProduct
+open Matrix
 
-/-! Exact original factors, columns and pivot trace. This complete
-proof candidate uses the already proved compact elimination checker.
-No externally asserted rank. Large kernel computations may require
-the independently checked packed-row alternative. -/
+private theorem depRow (i : Fin 270) :
+    ∀ u : Fin 6,shortProd (A d) d ((rowCode 5 2 1).symm i) u=0 := by
+  let E : Fin 18 × Fin 15 ≃ Fin 270 := finProdFinEquiv
+  obtain ⟨⟨b,k⟩,hk⟩ := E.surjective i
+  have hi : rowInBlock b k=i := hk
+  rw [← hi]
+  fin_cases b
+  · exact dep_block0 k
+  · exact dep_block1 k
+  · exact dep_block2 k
+  · exact dep_block3 k
+  · exact dep_block4 k
+  · exact dep_block5 k
+  · exact dep_block6 k
+  · exact dep_block7 k
+  · exact dep_block8 k
+  · exact dep_block9 k
+  · exact dep_block10 k
+  · exact dep_block11 k
+  · exact dep_block12 k
+  · exact dep_block13 k
+  · exact dep_block14 k
+  · exact dep_block15 k
+  · exact dep_block16 k
+  · exact dep_block17 k
 
-private def d : Data 5 5 2 1 0 17 := {
-  x := #[91,12,85,92,97,60,90,9,49,73,62,10,99,71,30,82,82,34,19,50,66,73,59,15,81,90,87,5,16,60,43,92,87]
-  y := #[1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,31,85,0,0,0,0,0,0,0,91,66,0,0,0,0,0,0,0,29,91,0,0,0,0,0,0,0,0,0,52,57,0,0,0,0,0,0,0,92,40,0,0,0,0,0,0,0,53,6]
-  z := #[1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,28,13,0,0,0,0,0,0,0,0,97,71,0,0,0,0,0,0,0,0,79,92,0,0,0,0,0,0,0,0,0,0,99,63,0,0,0,0,0,0,0,0,6,45,0,0,0,0,0,0,0,0,16,94,0]
-  dy := #[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,90,56,43,8,0,0,0,0,19,32,0,30,93,0,0,0,0,77,48,90,69,84,0,0,0,0,4,83,18,32,95,0,0,0,0,84,96,39,43,1,0,0,0,0,38,29,88,4,61,0,0,0,0]
-  dz := #[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,67,15,36,18,64,0,0,0,0,0,19,32,74,56,67,0,0,0,0,0,4,86,31,54,43,0,0,0,0,0,78,85,4,27,80,0,0,0,0,0,44,78,96,39,78,0,0,0,0,0,40,12,35,45,49,0,0,0,0,0]
-  py := #[25,90,34,56,48,86,96,32,59,3,42,97,5,89,29,33,91,3,64,12,2,8,93,3,38,49,96,23,4,24,53,18,4,20,69,71,85,30,6,6,68,88,26,74,21,62,91,62,19,94,4,25,3,35,18,87,4,2,89,15,37,40,45,64,48,73,15,9,3,29,43,12,78,81,59,67,69,15,34,21,90,74,89,95,47,63,7,89,59,97,69,54,22,10,66,22,88,9,65,2,31,51,2,75,22,72,49,24,42,75,8,17,17,3,44,44,77,94,96,9,21,77,16,4,45,11,3,13,100,41,13,67,6,85,26,24,57,8,34,88,72,19,68,60,78,43,53,54,14,87,71,86,3]
-  pz := #[49,96,4,38,86,31,2,33,34,15,71,68,0,3,70,39,31,86,74,89,47,48,89,96,35,16,55,80,9,51,75,92,63,92,40,49,92,81,60,67,81,56,91,18,7,38,71,1,23,96,43,53,30,23,11,67,18,34,87,56,63,65,45,92,49,52,89,84,25,74,82,75,98,37,100,49,0,34,55,94,56,75,35,41,99,75,88,72,2,92,54,52,33,29,37,73,48,33,25,85,97,40,28,40,7,75,28,5,100,19,30,18,62,1,92,75,74,3,93,64,21,4,96,73,20,37,94,84,7,1,52,13,79,32,12,60,79,18,99,31,46,29,71,87,61,88,24,17,50,19,57,69,30,90,94,85,86,18,43,7,56,88,0,82,73,31,91,70,18,45]
-  dep := #[-5966276313851370,-6643878243957900,-3744258864550380,-158785234666344,0,1108758347753958,0,334228375165711,731234086065002,882929160334650,-880385383863817,0,12514230523080,0,600399087527382,467620942698624,0,0,0,0,0,5206898261550810,6841114681219500,5222952881123340,120291844444200,0,-839968445268150,0,-655710628335607,-1613194989916250,-2067069028150698,2123282396377441,0,-30181379496840,0,-320229643410534,0,467620942698624,0,0,0,0,-29296876671911685877975770,93833137301709254564027220,143099793760180652990153460,13072229659071685804687128,0,-91280173428648989826490746,0,-3948413694595123064977289,-22126678770462809708333350,-33744189523047294399086550,34726145463341774477875359,0,-493614498231480869975160,0,6076841291846053461257382,0,0,-5907718498169184327195136,0,103591705597370502486854880,0,33784384000,37370622080,35410392000,-1061205600,0,-38091139200,0,-80884820295,-86768577864,-70643732040,67510027536,0,2511505386,0,43037151750,38981447280,0,0,0,0,0,-894757056,-976838400,-870358912,28298816,0,1015763712,0,2042854749,1948792608,514947348,-6983795952,0,-259810902,0,-822811986,0,3898144728,0,0,0,0,1773673878821133760,1974863316868185600,1907758137763872000,-55451800771669120,0,-1990398714522723840,0,-3911476627879637355,-3939852317152030272,-3805977484838924640,102547709323841488,0,3814975844165538,0,1190416722228113310,0,0,1165808710292718240,0,17599057954027680,0] }
-private def cols : Array (Fin 299) := #[0,1,2,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,23,24,25,27,28,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,66,67,68,69,70,71,73,74,75,76,77,78,79,80,82,83,84,85,86,87,88,89,90,91,92,93,94,96,97,98,99,100,101,102,103,105,106,107,108,109,110,111,112,113,114,115,116,117,118,120,121,122,123,124,125,126,127,129,130,131,132,133,134,135,136,137,138,139,140,142,143,144,145,146,147,148,149,151,152,153,154,157,158,159,160,161,162,164,165,166,167,168,169,170,173,174,175,176,177,178,179,180,181,182,183,184,185,186,188,189,190,191,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,210,211,212,213,214,215,216,217,219,220,223,224,225,226,227,228,229,230,232,233,234,235,236,237,238,241,293,294,295,296,297,298,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291]
-private def sel (i : Fin 270) : Aug 5 5 2 1 0 17 :=
-  (augCode 5 5 2 1 0 17).symm (cols[i.val]?.getD 0)
-private def swaps : Array (Fin 270) := #[0,90,180,10,20,30,40,50,60,70,80,90,92,80,20,30,40,50,60,70,90,101,191,91,101,31,41,51,61,71,81,100,92,80,90,81,40,50,60,70,191,112,202,180,102,92,132,52,62,72,82,110,111,91,101,100,112,110,61,71,80,123,213,93,103,113,133,91,93,73,83,120,121,122,90,81,126,82,80,83,102,134,224,94,104,114,124,101,103,90,104,130,131,202,180,131,132,111,138,121,100,145,235,131,105,115,125,135,113,126,114,140,141,142,143,144,133,130,123,120,141,146,236,132,125,133,191,136,155,134,133,150,151,152,153,154,156,143,148,149,245,185,195,205,215,225,246,165,175,230,231,232,233,234,157,158,159,224,167,257,175,195,207,167,205,237,202,177,170,171,172,173,174,176,255,178,176,225,235,258,187,197,208,217,213,237,238,231,235,195,207,225,205,202,256,255,215,267,235,224,232,218,227,247,248,268,250,251,262,253,254,265,266,231,215,216,226,228,233,235,220,221,224,223,224,227,226,227,228,229,230,232,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,257,257,258,259,260,261,262,263,264,265,266,267,268,269]
-private def trace : List (Fin 270 × Fin 270) :=
-  (List.finRange 270).map (fun i => (i,swaps[i.val]?.getD i))
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem supports : Respects d := by
-  unfold Respects markAllowed
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem stages : StagesOK (h:=5) (t:=5) (j:=2) (e:=1) (f:=0) (p:=17) sel 214 0 := by
-  unfold StagesOK
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
 private theorem depZero : ∀ q u,shortProd (A d) d q u=0 := by
-  have H : ∀ (i : Fin 270) (u : Fin 6),
-      shortProd (A d) d ((rowCode 5 2 1).symm i) u=0 := by
-    intro i
-    fin_cases i <;> decide +kernel
   intro q u
-  simpa only [Equiv.symm_apply_apply] using H (rowCode 5 2 1 q) u
+  simpa only [Equiv.symm_apply_apply] using depRow (rowCode 5 2 1 q) u
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem rankCheck :
-    CompactModularElimination.check (CompactModularElimination.ofMatrix (minor d sel)) trace=true := by
-  decide +kernel
+private theorem codeRow (i : Fin 270) :
+    uCode i=packNat (base 270) (fun j => (upperM i j).val) := by
+  let E : Fin 18 × Fin 15 ≃ Fin 270 := finProdFinEquiv
+  obtain ⟨⟨b,k⟩,hk⟩ := E.surjective i
+  have hi : rowInBlock b k=i := hk
+  rw [← hi]
+  fin_cases b
+  · exact code_block0 k
+  · exact code_block1 k
+  · exact code_block2 k
+  · exact code_block3 k
+  · exact code_block4 k
+  · exact code_block5 k
+  · exact code_block6 k
+  · exact code_block7 k
+  · exact code_block8 k
+  · exact code_block9 k
+  · exact code_block10 k
+  · exact code_block11 k
+  · exact code_block12 k
+  · exact code_block13 k
+  · exact code_block14 k
+  · exact code_block15 k
+  · exact code_block16 k
+  · exact code_block17 k
+
+private theorem productRow (i : Fin 270) :
+    rowCheck (((minor d sel).map (Int.castRingHom (ZMod 101))).submatrix perm id)
+      lowerM uCode i := by
+  let E : Fin 18 × Fin 15 ≃ Fin 270 := finProdFinEquiv
+  obtain ⟨⟨b,k⟩,hk⟩ := E.surjective i
+  have hi : rowInBlock b k=i := hk
+  rw [← hi]
+  fin_cases b
+  · exact product_block0 k
+  · exact product_block1 k
+  · exact product_block2 k
+  · exact product_block3 k
+  · exact product_block4 k
+  · exact product_block5 k
+  · exact product_block6 k
+  · exact product_block7 k
+  · exact product_block8 k
+  · exact product_block9 k
+  · exact product_block10 k
+  · exact product_block11 k
+  · exact product_block12 k
+  · exact product_block13 k
+  · exact product_block14 k
+  · exact product_block15 k
+  · exact product_block16 k
+  · exact product_block17 k
+
+private theorem upperDiag (i : Fin 270) :
+    upperM i i ≠ 0 := by
+  let E : Fin 18 × Fin 15 ≃ Fin 270 := finProdFinEquiv
+  obtain ⟨⟨b,k⟩,hk⟩ := E.surjective i
+  have hi : rowInBlock b k=i := hk
+  rw [← hi]
+  fin_cases b
+  · exact diag_block0 k
+  · exact diag_block1 k
+  · exact diag_block2 k
+  · exact diag_block3 k
+  · exact diag_block4 k
+  · exact diag_block5 k
+  · exact diag_block6 k
+  · exact diag_block7 k
+  · exact diag_block8 k
+  · exact diag_block9 k
+  · exact diag_block10 k
+  · exact diag_block11 k
+  · exact diag_block12 k
+  · exact diag_block13 k
+  · exact diag_block14 k
+  · exact diag_block15 k
+  · exact diag_block16 k
+  · exact diag_block17 k
+
+private theorem unitCheck : IsUnit ((minor d sel).map (Int.castRingHom ℂ)) :=
+  ResearchVerification.Friedland.SquareH2.PackedProduct.complex_unit (minor d sel) perm lowerM upperM uCode
+    codeRow productRow (TriangularProductCertificate.lower_tri lowerData)
+    upperTri (TriangularProductCertificate.lower_diag lowerData) upperDiag
 
 theorem verified : ∃ d : Data 5 5 2 1 0 17, ∃ sel : Fin 270 → Aug 5 5 2 1 0 17,
     Verified d sel 214 0 :=
-  ⟨d,sel,checked d sel 214 0 trace supports stages depZero rankCheck⟩
+  ⟨d,sel,checked_of_unit d sel 214 0 supports stages depZero unitCheck⟩
 
 #print axioms verified
 
-end Tile25
-end ResearchVerification.Friedland.SatelliteJetTemplates
+end ResearchVerification.Friedland.SatelliteJetTemplates.Tile25
