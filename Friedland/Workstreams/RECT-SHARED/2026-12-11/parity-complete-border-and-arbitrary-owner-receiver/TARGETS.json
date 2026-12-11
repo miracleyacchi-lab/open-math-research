@@ -1,0 +1,63 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "symbolic_parity_complete_rectangular_growth_and_arbitrary_owner_receiver_rank_with_certified_infinite_strips",
+  "mathematical_status": "Mathematical proof of parity-complete width-two growth for 1<=c-b<=a-2; finite exact anchors close all near-square strips a=4,5,6. Independent recovery of prior c=b+a-2. Arbitrary-owner receiver rank theorem for m=n+1 and for l-k=2,k even; two symbolic nonperfect H2/H3 families. Neither complete target solved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Research/2026-12-07/assigned-square-parent-universal-border/PROOF.md",
+      "commit": "9fa1a88a96ec4dcbd27c85d85880ae89d98f8573",
+      "blob": "8a13ad2749218954d25d2368d71983664490c57e",
+      "role": "actual conormal equation and five-slice fixed gadget; unequal-width coordinate reservation derived here"
+    },
+    {
+      "path": "Friedland/Research/2026-12-09/rectangular-border-obstruction/PROOF.md",
+      "commit": "9fa1a88a96ec4dcbd27c85d85880ae89d98f8573",
+      "blob": "80075c02c378c94110ccfdd869ec5dd94f60de2d",
+      "role": "previous matched-parity positive region and wide-gap obstruction"
+    },
+    {
+      "path": "Friedland/Research/2026-12-09/common-column-amplification/PROOF.md",
+      "commit": "9fa1a88a96ec4dcbd27c85d85880ae89d98f8573",
+      "blob": "036914969fb0474a177677ea0e8eefcc4d179622",
+      "role": "prior c=b+a-2 closure; independent recovery here not new coverage"
+    },
+    {
+      "path": "Friedland/Research/2026-12-09/rectangular-square-proof-reuse/PROOF.md",
+      "commit": "9fa1a88a96ec4dcbd27c85d85880ae89d98f8573",
+      "blob": "e3beb6ac29843aa540522198f496fc6275427186",
+      "role": "square grouped-collision reuse audited; not assumed to cover all rectangles"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/nonperfect-one-two-owner-and-unequal-grid/PROOF.md",
+      "commit": "1bde3d6ec6c5269bcd9b156f61579056fc54afc9",
+      "role": "literal punctured conormal K and prior one/two-owner gate"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/arbitrary-owner-thin-pole-partitions/PROOF.md",
+      "commit": "76bb8a8540c4538b8f59a21a40b436bdde2ec6fe",
+      "blob": "149bf36974db504fc81cd13ba6cb4b10f92a8ae0",
+      "role": "previous k=1,m=1 exact rank; retained, not duplicated"
+    }
+  ],
+  "verification": {
+    "generic_K_checks": 26,
+    "literal_local_tangent_checks": 20,
+    "leading_pole_checks": 26,
+    "leading_pole_rows": 188,
+    "literal_constructed_border_checks": 30,
+    "fixed_gadget_prime": 101,
+    "critical_gap_original_checks": 22,
+    "exact_near_square_anchor_checks": 17,
+    "blocked_elimination_controls": 30,
+    "h2_arithmetic_controls": 2997,
+    "h3_arithmetic_controls": 1250,
+    "archive_sha256": "33dd19b821dcf0df993fe351060cae03f2fbca1f849961695a0c5f46a8af2637"
+  }
+}
