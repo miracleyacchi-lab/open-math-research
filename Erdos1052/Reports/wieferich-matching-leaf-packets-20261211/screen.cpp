@@ -19,7 +19,6 @@ int main(int argc,char**argv){
  for(int k=1;k<=W/2;k++){if(killed[k]){++small;continue;}++candidates;
   mpz_ui_pow_ui(p.get_mpz_t(),25,k);p=2*p-1;pminus=p-1;
   E=pminus;while(mpz_even_p(E.get_mpz_t()))E>>=1;
-  // For odd source exponents, all mixed leaves must have odd order of 2.
   mpz_class a=2;mpz_powm(y.get_mpz_t(),a.get_mpz_t(),E.get_mpz_t(),p.get_mpz_t());
   if(y!=1){++ferm;continue;}
   for(int q:ps)if(q==3||q%6==5||q==7||q==13||q==19||q==31||q==37||q==11497||q==18013||q==11071){while(mpz_divisible_ui_p(E.get_mpz_t(),q))mpz_divexact_ui(E.get_mpz_t(),E.get_mpz_t(),q);}
