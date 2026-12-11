@@ -1,0 +1,76 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "general_partial_mathematical_theorems_and_fixed_local_certificates",
+  "mathematical_status": "Quantitative extension of actual conic and projected-repair rank gates; primitive corank/degree exclusion; exact negative-moment coefficient saturation; fixed five-slice local templates prove all long widths with 5..9 own marks, hence arbitrary unbounded denominator-five perfect H3 families. Neither full target proved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-09/loewner-normal-jet/PROOF.md",
+      "blob": "549b440369c2fdfac16db660aae5c5a980fe7db0"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/general-bridge-rank-and-symbolic-cross/PROOF.md",
+      "blob": "8c7336f1c36d7649b37d4268239ad3bc37c8fda0"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/third-arrow-block-pencil-repair/PROOF.md",
+      "commit": "0a165336f0ba419a8421086a20df3f374d885461",
+      "blob": "e4b7e609ad4db326d7a70c0d021f63323a33b0be"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/laurent-stride-repair-and-all-axis-planes/PROOF.md",
+      "commit": "7928bb65ab28cf24dd73e7d52581f069b1c2bf39",
+      "blob": "59f919c236fa979db87ac6f73e9a396cd4031a39"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/mixed-stride-extra-direction-and-largest-axis-triples/PROOF.md",
+      "commit": "ee05152766d32d7dbd413decdf9d630000c39a3c",
+      "blob": "bbfd56b556e78777ad8bed30c1ebd88b740910a5"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/general-mixed-stride-negative-moments-and-four-blocks/PROOF.md",
+      "commit": "65de872b1265d6de478cb8f207b53ddaf6dba937",
+      "blob": "29f88e9bcbb130a55cb7149f69f50de73c126bb0"
+    },
+    {
+      "path": "Friedland/Research/2026-12-05/primitive-plucker-corank-divisibility/PROOF.md",
+      "commit": "a1386f89391f46be2f089911b67730a2fb7eedca",
+      "blob": "965e0221dfdaf98b1813348844c343cfeddcc734"
+    }
+  ],
+  "verification": {
+    "h2_comparison_300": {
+      "total": 44252,
+      "old_four_named_gates": 34703,
+      "combined": 34708
+    },
+    "h2_comparison_600": {
+      "total": 178502,
+      "old_four_named_gates": 135799,
+      "gcd_combined": 135810,
+      "degree_combined": 135811
+    },
+    "actual_positive_defect_prime_checks": 8,
+    "negative_function_rank_checks": 2992,
+    "negative_saturation_checks": 1920,
+    "five_slice_templates": 104,
+    "five_slice_prime_checks": 208,
+    "original_family_prime_checks": 10,
+    "family_arithmetic_controls": 4000,
+    "h3_wide_comparison": {
+      "total": 23419,
+      "old_234": 5123,
+      "new_2345": 6510,
+      "added": 1387,
+      "perfect_added": 40,
+      "old_combined": 5938,
+      "new_combined": 7367
+    },
+    "archive_sha256": "4b9cb98308606bf2fcf9f7ed3dedae5e660320206a3b22b8d66cc6d015a655f7"
+  }
+}
