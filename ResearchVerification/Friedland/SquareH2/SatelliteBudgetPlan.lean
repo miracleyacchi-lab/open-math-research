@@ -266,19 +266,60 @@ theorem pure (L : Layout) (i j : Block L) (H : key L (i,j)=.inl (i,j)) :
         exact micro L i j H hij (neither_ordinary_nor_anchor L i hi hia)
           (neither_ordinary_nor_anchor L j hj hja)
 
-/-- Exact integer charges for a full satellite jet. Its three
-macro pairs must be summed before removing any deficit. -/
+private theorem diag_charge (L : Layout) (i : Block L) :
+    deficitCharge L (i,i)=
+      3*(bw L i:ℤ)*(bw L i:ℤ)-
+      ((bm L i:ℤ)*(bw L i:ℤ)+(bm L i:ℤ)*(bw L i:ℤ)+(bm L i:ℤ)) := by
+  change 3*(bw L i:ℤ)*(bw L i:ℤ)-
+    ((bm L i:ℤ)*(bw L i:ℤ)+(bm L i:ℤ)*(bw L i:ℤ)+
+      (if i=i then (bm L i:ℤ) else 0))=_
+  rw [if_pos rfl]
+
+private theorem cross_charge (L : Layout) (i j : Block L) (hne : i≠j) :
+    deficitCharge L (i,j)=
+      3*(bw L i:ℤ)*(bw L j:ℤ)-
+      ((bm L i:ℤ)*(bw L j:ℤ)+(bm L j:ℤ)*(bw L i:ℤ)) := by
+  change 3*(bw L i:ℤ)*(bw L j:ℤ)-
+    ((bm L i:ℤ)*(bw L j:ℤ)+(bm L j:ℤ)*(bw L i:ℤ)+
+      (if i=j then (bm L i:ℤ) else 0))=_
+  rw [if_neg hne,add_zero]
+
+private theorem full_arithmetic (a : Fin 4) :
+    let h : ℤ := SatelliteJetLibrary.anchorWidth a
+    let t : ℤ := SatelliteJetLibrary.anchorMarks a
+    3*6*6+3*h*6+3*6*h=(Profiles.crossRows a:ℤ) ∧
+      (3*6*6-(9*6+9*6+9))+
+      (3*h*6-(t*6+9*h))+(3*6*h-(9*h+t*6))=(crossDeficit a:ℤ) := by
+  fin_cases a <;> norm_num [Profiles.crossRows,crossDeficit,
+    SatelliteJetLibrary.anchorWidth,SatelliteJetLibrary.anchorMarks,
+    SatelliteJetLibrary.anchorExcess,SatelliteJetTemplates.n,
+    SatelliteJetTemplates.b,SatelliteJetTemplates.c]
+
+private theorem joint_arithmetic (a : Fin 4) (j : Fin 3) :
+    let h : ℤ := SatelliteJetLibrary.anchorWidth a
+    let t : ℤ := SatelliteJetLibrary.anchorMarks a
+    let u : ℤ := (2*j.val : ℕ)
+    let v : ℤ := (3*j.val : ℕ)
+    3*u*u+3*h*u+3*u*h+3*h*h=(Profiles.jointRows a j:ℤ) ∧
+      (3*u*u-(v*u+v*u+v))+
+      (3*h*u-(t*u+v*h))+(3*u*h-(v*h+t*u))+
+      (3*h*h-(t*h+t*h+t))=(jointDeficit a j 0:ℤ) := by
+  fin_cases a <;> fin_cases j <;> norm_num [Profiles.jointRows,jointDeficit,
+    SatelliteJetLibrary.anchorWidth,SatelliteJetLibrary.anchorMarks,
+    SatelliteJetLibrary.anchorExcess,SatelliteJetLibrary.anchorCorank,
+    SatelliteJetTemplates.n,SatelliteJetTemplates.b,SatelliteJetTemplates.c]
+
+/-- Sum the three actual macro pairs before truncating the signed deficit. -/
 theorem full_charge (L : Layout) (q : Fin L.full) :
     let S := fullBlock L q
     rowZ L (sector L S S)=(Profiles.crossRows L.anchor:ℤ) ∧
       deficitZ L (sector L S S)=(crossDeficit L.anchor:ℤ) := by
-  dsimp only
   let S := fullBlock L q
-  let A := anchorBlock L
+  change rowZ L (sector L S S)=_ ∧ deficitZ L (sector L S S)=_
   have hS : isSatellite L S := by
     change L.ordinary < L.ordinary+1+q.val
     omega
-  have hne : S≠A := sat_ne_anchor L S hS
+  have hne : S≠anchorBlock L := sat_ne_anchor L S hS
   have hr : S≠residualBlock L := by
     intro H
     have HH : L.ordinary+1+q.val=L.ordinary+L.full+1 := congrArg Fin.val H
@@ -287,54 +328,52 @@ theorem full_charge (L : Layout) (q : Fin L.full) :
   obtain ⟨hw,hm⟩ := full_shape L q
   change bw L S=6 at hw
   change bm L S=9 at hm
-  have ha : bw L A=h L := rfl
-  have ht : bm L A=t L := rfl
+  have ha : bw L (anchorBlock L)=h L := rfl
+  have ht : bm L (anchorBlock L)=t L := rfl
   constructor
   · unfold rowZ
-    rw [push_jet L S hS]
-    simp only [rowCharge,hw,ha,hr,if_false,add_zero,Nat.cast_ofNat]
-    -- Only the four anchor types are finite.
-    rcases L with ⟨a,k,f,j,hk⟩
-    fin_cases a <;> norm_num [h,Profiles.crossRows,SatelliteJetLibrary.anchorWidth,
-      SatelliteJetTemplates.n,SatelliteJetTemplates.b,SatelliteJetTemplates.c]
+    rw [push_jet L S hS,if_neg hr,add_zero]
+    change 3*(bw L S:ℤ)*(bw L S:ℤ)+
+      3*(bw L (anchorBlock L):ℤ)*(bw L S:ℤ)+
+      3*(bw L S:ℤ)*(bw L (anchorBlock L):ℤ)=_
+    rw [hw,ha]
+    exact (full_arithmetic L.anchor).1
   · unfold deficitZ
-    rw [push_jet L S hS]
-    simp only [deficitCharge,rowCharge,baseCharge,hw,hm,ha,ht,
-      if_pos rfl,hne,Ne.symm hne,hr,if_false,add_zero,Nat.cast_ofNat]
-    rcases L with ⟨a,k,f,j,hk⟩
-    fin_cases a <;> norm_num [h,t,crossDeficit,SatelliteJetLibrary.anchorWidth,
-      SatelliteJetLibrary.anchorMarks,SatelliteJetLibrary.anchorExcess]
+    rw [push_jet L S hS,if_neg hr,add_zero,
+      diag_charge L S,cross_charge L (anchorBlock L) S (Ne.symm hne),
+      cross_charge L S (anchorBlock L) hne]
+    rw [hw,hm,ha,ht]
+    exact (full_arithmetic L.anchor).2
 
 theorem joint_charge (L : Layout) :
     let S := residualBlock L
     rowZ L (sector L S S)=(Profiles.jointRows L.anchor L.residual:ℤ) ∧
       deficitZ L (sector L S S)=(jointDeficit L.anchor L.residual 0:ℤ) := by
-  dsimp only
   let S := residualBlock L
-  let A := anchorBlock L
+  change rowZ L (sector L S S)=_ ∧ deficitZ L (sector L S S)=_
   have hS : isSatellite L S := residual_isSatellite L
-  have hne : S≠A := sat_ne_anchor L S hS
+  have hne : S≠anchorBlock L := sat_ne_anchor L S hS
   obtain ⟨hw,hm⟩ := residual_shape L
   change bw L S=2*L.residual.val at hw
   change bm L S=3*L.residual.val at hm
-  have ha : bw L A=h L := rfl
-  have ht : bm L A=t L := rfl
+  have ha : bw L (anchorBlock L)=h L := rfl
+  have ht : bm L (anchorBlock L)=t L := rfl
+  have hr : S=residualBlock L := rfl
   constructor
   · unfold rowZ
-    rw [push_jet L S hS]
-    simp only [rowCharge,hw,ha,if_pos rfl,Nat.cast_mul,Nat.cast_ofNat]
-    rcases L with ⟨a,k,f,j,hk⟩
-    fin_cases a <;> fin_cases j <;> norm_num [h,Profiles.jointRows,
-      SatelliteJetLibrary.anchorWidth,SatelliteJetTemplates.n,SatelliteJetTemplates.b,
-      SatelliteJetTemplates.c]
+    rw [push_jet L S hS,if_pos hr]
+    change 3*(bw L S:ℤ)*(bw L S:ℤ)+
+      3*(bw L (anchorBlock L):ℤ)*(bw L S:ℤ)+
+      3*(bw L S:ℤ)*(bw L (anchorBlock L):ℤ)+
+      3*(bw L (anchorBlock L):ℤ)*(bw L (anchorBlock L):ℤ)=_
+    rw [hw,ha]
+    exact (joint_arithmetic L.anchor L.residual).1
   · unfold deficitZ
-    rw [push_jet L S hS]
-    simp only [deficitCharge,rowCharge,baseCharge,hw,hm,ha,ht,
-      if_pos rfl,hne,Ne.symm hne,if_false,add_zero,Nat.cast_mul,Nat.cast_ofNat]
-    rcases L with ⟨a,k,f,j,hk⟩
-    fin_cases a <;> fin_cases j <;> norm_num [h,t,jointDeficit,SatelliteJetLibrary.anchorWidth,
-      SatelliteJetLibrary.anchorMarks,SatelliteJetLibrary.anchorExcess,
-      SatelliteJetLibrary.anchorCorank]
+    rw [push_jet L S hS,if_pos hr,
+      diag_charge L S,cross_charge L (anchorBlock L) S (Ne.symm hne),
+      cross_charge L S (anchorBlock L) hne,diag_charge L (anchorBlock L)]
+    rw [hw,hm,ha,ht]
+    exact (joint_arithmetic L.anchor L.residual).2
 
 theorem full_bounds (a : Fin 4) :
     crossDeficit a ≤ Profiles.crossRows a ∧ crossDeficit a%3=0 := by

@@ -200,7 +200,52 @@ theorem card_le [∀ s,Fintype (T s)] [Fintype U]
       unfold cost
       ring
 
-set_option maxHeartbeats 2500000 in
+/-- Reconstruct from already selected charts. Keeping the pattern abstract
+avoids unfolding concrete rank choices while checking the four evaluated
+matrices. The four premises refer to the actual marked and residual blocks. -/
+set_option maxHeartbeats 4000000 in
+private theorem recover_of_charts [∀ s,Fintype (T s)] [Fintype U]
+    (w : Pattern T U H) (M : Matrix (Axis T U) (Axis T U) ℂ)
+    (vm : MP w → ℂ) (vz : ZP w → ℂ)
+    (hm : ∀ i j,eval vm (MarkedBlockCharts.chart w.2.1 i j)=
+      MarkedSchurReconstruction.marked M i j)
+    (hz : ∀ i j,eval vz (ZeroCornerCharts.chart (localPattern w) i j)=
+      MarkedSchurReconstruction.residual M (mr w) (mc w) i j)
+    (hd : ((MarkedSchurReconstruction.marked M).submatrix (mr w) (mc w)).det ≠ 0) :
+    ∃ v : Param w → ℂ,
+      (chart w).map (eval v)=
+        ((MarkedSchurReconstruction.marked M).submatrix (mr w) (mc w)).det • M := by
+  classical
+  let v : Param w → ℂ := Sum.elim vm
+    (Sum.elim (fun a => MarkedSchurReconstruction.Xof M (mr w) a.1 a.2)
+      (Sum.elim (fun a => MarkedSchurReconstruction.Yof M (mc w) a.1 a.2) vz))
+  have hvM : v ∘ markedLift w=vm := rfl
+  have hvZ : v ∘ residualLift w=vz := rfl
+  have hQ : (Q w).map (eval v)=MarkedSchurReconstruction.marked M := by
+    ext i j
+    change eval v (rename (markedLift w) (MarkedBlockCharts.chart w.2.1 i j))=_
+    rw [eval_rename,hvM]
+    exact hm i j
+  have hX : (Xrect w).map (eval v)=MarkedSchurReconstruction.Xof M (mr w) := by
+    ext i j
+    change eval v (X (.inr (.inl (i,j))))=_
+    rw [eval_X]
+    rfl
+  have hY : (Yrect w).map (eval v)=MarkedSchurReconstruction.Yof M (mc w) := by
+    ext i j
+    change eval v (X (.inr (.inr (.inl (i,j)))))=_
+    rw [eval_X]
+    rfl
+  have hZ : (Z w).map (eval v)=MarkedSchurReconstruction.residual M (mr w) (mc w) := by
+    ext i j
+    change eval v (rename (residualLift w) (ZeroCornerCharts.chart (localPattern w) i j))=_
+    rw [eval_rename,hvZ]
+    exact hz i j
+  exact ⟨v,MarkedSchurReconstruction.recovers (Q w) (mr w) (mc w)
+    (Xrect w) (Yrect w) (Z w) v M hQ hX hY hZ hd⟩
+
+set_option maxHeartbeats 12000000 in
+set_option maxRecDepth 8192 in
 /-- Cover an actual matrix by its actual marked block ranks,
 rank-size pivot and residual strips. No freely chosen
 nonexistent Schur coefficients are used. -/
@@ -260,23 +305,14 @@ theorem covers [∀ s,Fintype (T s)] [Fintype U]
   let iy : Fin (H+1) := ⟨C.rank,by omega⟩
   let iz : Fin (H+1) := ⟨z,by omega⟩
   let w : Pattern T U H := ⟨d,em,r,e,⟨ix,iy,iz,wz⟩⟩
-  let v : Param w → ℂ := Sum.elim vm
-    (Sum.elim (fun a => MarkedSchurReconstruction.Xof M r a.1 a.2)
-      (Sum.elim (fun a => MarkedSchurReconstruction.Yof M e a.1 a.2) vz))
-  have hQ : (Q w).map (eval v)=A := by
-    ext i j
-    change eval v (rename (markedLift w) (MarkedBlockCharts.chart em i j))=A i j
-    rw [eval_rename,show v ∘ markedLift w=vm from rfl,hm,hA]
-  have hX : (Xrect w).map (eval v)=MarkedSchurReconstruction.Xof M r := by
-    ext i j
-    simp [Xrect,v]
-  have hY : (Yrect w).map (eval v)=MarkedSchurReconstruction.Yof M e := by
-    ext i j
-    simp [Yrect,v]
-  have hZ : (Z w).map (eval v)=D := by
-    ext i j
-    change eval v (rename (residualLift w) (ZeroCornerCharts.chart wz i j))=D i j
-    rw [eval_rename,show v ∘ residualLift w=vz from rfl,hvz,hD]
+  have hMarked (i j : Marked T) :
+      eval vm (MarkedBlockCharts.chart em i j)=A i j :=
+    (hm i j).trans (congrFun (congrFun hA i) j).symm
+  have hResidual (i : KernelPivotChart.Outside r ⊕ U)
+      (j : KernelPivotChart.Outside e ⊕ U) :
+      eval vz (ZeroCornerCharts.chart wz i j)=D i j :=
+    (hvz i j).trans (congrFun (congrFun hD i) j).symm
+  obtain ⟨v,hrep⟩ := recover_of_charts w M vm vz hMarked hResidual hd
   have hrC : pivotSize d ≤ Fintype.card (Marked T) := by
     rw [← hc]
     exact A.rank_le_card_width
@@ -306,12 +342,12 @@ theorem covers [∀ s,Fintype (T s)] [Fintype U]
   refine ⟨w,v,(A.submatrix r e).det,hd,?_,hc,hrC,hBx,hBy,hCx,hCy,hzv,hzu,?_⟩
   · change pivotSize d+B.transpose.rank+C.rank+z=M.rank
     omega
-  · exact MarkedSchurReconstruction.recovers (Q w) r e (Xrect w) (Yrect w) (Z w)
-      v M hQ hX hY hZ hd
+  · exact hrep
 
 /-- Explicit finite affine-stratum budget, exactly the original
 structured proof's maximum, written as a universal inequality.
 The normalized cover allows E equal to this bound. -/
+set_option maxHeartbeats 4000000 in
 theorem radial_open [∀ s,Fintype (T s)] [Fintype U]
     {R : Type} [Fintype R] (G : ℕ) (hG : ∀ s,Fintype.card (T s) ≤ G)
     (hAxis : Nonempty (Axis T U))

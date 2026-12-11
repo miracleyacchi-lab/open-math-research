@@ -26,7 +26,7 @@ noncomputable def mixed (X : Marks m d → Fin 3 → ℂ)
 theorem partial_eq (s t : Fin m → ℂ) (u : Param m d E → ℂ) :
     «partial» s t u=mixed (ownX s t u) (ownY u) (ownZ u) (ext u) := rfl
 
-abbrev MixedKer (X : Marks m d → Fin 3 → ℂ)
+noncomputable abbrev MixedKer (X : Marks m d → Fin 3 → ℂ)
     (Y Z : Marks m d → Fin m → ℂ) (v : Points m E → ℂ) :=
   LinearMap.ker (mixed X Y Z v).transpose.mulVecLin
 
@@ -46,22 +46,22 @@ theorem column_eval (X : Marks m d → Fin 3 → ℂ)
     apply Finset.sum_congr rfl
     intro q _
     by_cases h : l=q.1 <;>
-      simp [mixed,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
+      simp [mixed,tangent,EvenBorderWitness.unit,h,eq_comm]; ring
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
     by_cases h : j=q.2.1 <;>
-      simp [mixed,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
+      simp [mixed,tangent,EvenBorderWitness.unit,h,eq_comm]; ring
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
     by_cases h : k=q.2.2 <;>
-      simp [mixed,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
+      simp [mixed,tangent,EvenBorderWitness.unit,h,eq_comm]; ring
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
     by_cases h : l=q.1 <;>
-      simp [mixed,EvenBorderWitness.unit,h,eq_comm] <;> ring
+      simp [mixed,EvenBorderWitness.unit,h,eq_comm]; ring
 
 theorem mem_iff (X : Marks m d → Fin 3 → ℂ)
     (Y Z : Marks m d → Fin m → ℂ) (v : Points m E → ℂ)
@@ -81,7 +81,10 @@ theorem mem_iff (X : Marks m d → Fin 3 → ℂ)
       exact H (.inl c)
     · intro p l
       have hc := H (.inr (p,l))
-      rw [column_eval,EvenBorderWitness.eval_first] at hc
+      rw [column_eval] at hc
+      change eval3 F (EvenBorderWitness.unit l)
+        (fun i => v (p,.inl i)) (fun j => v (p,.inr j))=0 at hc
+      rw [EvenBorderWitness.eval_first] at hc
       exact hc
   · rintro ⟨ho,hr⟩
     rw [LinearMap.mem_ker]
@@ -95,7 +98,9 @@ theorem mem_iff (X : Marks m d → Fin 3 → ℂ)
     · exact ho.1 p _
     · exact ho.2.1 p _
     · exact ho.2.2 p _
-    · rw [EvenBorderWitness.eval_first]
+    · change eval3 F (EvenBorderWitness.unit l)
+        (fun i => v (p,.inl i)) (fun j => v (p,.inr j))=0
+      rw [EvenBorderWitness.eval_first]
       exact hr p l
 
 /-- The actual dual change of the two long bases. -/
@@ -241,7 +246,7 @@ theorem mixed_corank (X : Marks m d → Fin 3 → ℂ)
     Module.finrank ℂ (Cell m → ℂ) at h
   rw [Matrix.rank_transpose,Module.finrank_fintype_fun_eq_card,
     Fintype.card_prod,Fintype.card_prod,Fintype.card_fin,Fintype.card_fin] at h
-  omega
+  simpa only [Nat.add_comm,Nat.mul_assoc] using h
 
 /-- Invertible changes of long axes do not decrease the rank of the
 literal mixed tangent. This uses finite-dimensional rank-nullity. -/
