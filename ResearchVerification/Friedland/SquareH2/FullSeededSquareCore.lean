@@ -21,7 +21,8 @@ def factors (a m r : ℕ) : FullData :=
   let (x,g) := NumpyPCG64.draw g (r*a)
   let (y,g) := NumpyPCG64.draw g (r*m)
   let (z,_) := NumpyPCG64.draw g (r*m)
-  ⟨x.map (fun n => (n:ℤ)),y.map (fun n => (n:ℤ)),z.map (fun n => (n:ℤ))⟩
+  ⟨x.map (fun n : ℕ => (n:ℤ)),y.map (fun n : ℕ => (n:ℤ)),
+    z.map (fun n : ℕ => (n:ℤ))⟩
 
 abbrev Row (a m : ℕ) := Fin a × Fin m × Fin m
 abbrev Col (a m r : ℕ) := Fin r × (Fin a ⊕ (Fin m ⊕ Fin m))
@@ -42,7 +43,7 @@ def entry {a m r : ℕ} (d : FullData) (q : Row a m) (c : Col a m r) : ℤ :=
   | .inr (.inl j) => if j=q.2.1 then x*z else 0
   | .inr (.inr k) => if k=q.2.2 then x*y else 0
 
-def fromCode (a m r : ℕ) (ha : 0<a) (hr : 0<r) (j : ℕ) : Col a m r :=
+def fromCode (a m r : ℕ) (ha : 0 < a) (hr : 0 < r) (j : ℕ) : Col a m r :=
   (colCode a m r).symm ⟨j%(r*(a+(m+m))),Nat.mod_lt _ (by positivity)⟩
 
 def equationCodes (a m r : ℕ) : Array ℕ := Id.run do
@@ -56,7 +57,7 @@ def equationCodes (a m r : ℕ) : Array ℕ := Id.run do
       eqs := (eqs.push (t*c+a+j)).push (t*c+a+m+j)
   return eqs
 
-def selected (a m r : ℕ) (ha : 0<a) (hm : 0<m) (hr : 0<r)
+def selected (a m r : ℕ) (ha : 0 < a) (hm : 0 < m) (hr : 0 < r)
     (d : FullData) : Array ℕ :=
   let eqs := equationCodes a m r
   let n := a*(m*m)
@@ -65,15 +66,15 @@ def selected (a m r : ℕ) (ha : 0<a) (hm : 0<m) (hr : 0<r)
       (fromCode a m r ha hr c)))
   TransposeMinor1009.select M eqs n
 
-def column (a m r : ℕ) (ha : 0<a) (hr : 0<r)
+def column (a m r : ℕ) (ha : 0 < a) (hr : 0 < r)
     (cols : Array ℕ) (j : Fin (a*(m*m))) : Col a m r :=
   fromCode a m r ha hr (cols[j.val]?.getD 0)
 
-def minor (a m r : ℕ) (ha : 0<a) (hr : 0<r) (d : FullData)
+def minor (a m r : ℕ) (ha : 0 < a) (hr : 0 < r) (d : FullData)
     (cols : Array ℕ) : Matrix (Fin (a*(m*m))) (Fin (a*(m*m))) ℤ :=
   fun i j => entry d ((rowCode a m).symm i) (column a m r ha hr cols j)
 
-def verified (a m r : ℕ) (ha : 0<a) (hm : 0<m) (hr : 0<r) : Bool :=
+def verified (a m r : ℕ) (ha : 0 < a) (hm : 0 < m) (hr : 0 < r) : Bool :=
   let d := factors a m r
   let cols := selected a m r ha hm hr d
   TransposeMinor1009.check (minor a m r ha hr d cols)
@@ -89,7 +90,7 @@ theorem entry_eq {a m r : ℕ} (d : FullData) (q : Row a m) (c : Col a m r) :
   · by_cases h : j=q.2.1 <;> simp [entry,tangent,h,Int.cast_mul]
   · by_cases h : k=q.2.2 <;> simp [entry,tangent,h,Int.cast_mul]
 
-theorem bounded (a m r : ℕ) (ha : 0<a) (hm : 0<m) (hr : 0<r)
+theorem bounded (a m r : ℕ) (ha : 0 < a) (hm : 0 < m) (hr : 0 < r)
     (he : r=SquareWidthAnchors.expected a m)
     (h : verified a m r ha hm hr=true) :
     SquareWidthAnchors.BoundedSquare a m := by

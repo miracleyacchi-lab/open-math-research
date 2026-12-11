@@ -56,8 +56,7 @@ theorem cell_sum (k : ℕ) (t : Fin m → ℤ) (F A : Row m → ℂ)
       · subst l
         simp [active,eligible,hj,h.diagonal j hj]
       · by_cases ht : t j=t l
-        · simp [active,eligible,reducedValue,cellSlope,hj,hl,he,ht,h01,h0]
-          <;> ring
+        · simp [active,eligible,reducedValue,cellSlope,hj,hl,he,ht,h01,h0]; ring
         · have H : ((t j:ℂ)-(t l:ℂ))*F (1,j,l)=0 := by
             linear_combination h.row j hj l-h.column l hl j
           have hn : (t j:ℂ)-(t l:ℂ)≠0 := by
@@ -65,13 +64,11 @@ theorem cell_sum (k : ℕ) (t : Fin m → ℤ) (F A : Row m → ℂ)
             exact_mod_cast ht
           have hz := (mul_eq_zero.mp H).resolve_left hn
           simp [active,eligible,hj,hl,ht,h0,hz]
-    · simp [active,eligible,reducedValue,cellSlope,hj,hl,h01,h0]
-      <;> ring
+    · simp [active,eligible,reducedValue,cellSlope,hj,hl,h01,h0]; ring
   · by_cases hl : l.val<k
     · have h0 : F (0,j,l)=-(t l:ℂ)*F (1,j,l) := by
         linear_combination h.column l hl j
-      simp [active,eligible,reducedValue,cellSlope,hj,hl,h01,h0]
-      <;> ring
+      simp [active,eligible,reducedValue,cellSlope,hj,hl,h01,h0]; ring
     · simp [active,eligible,reducedValue,hj,hl]
 
 /-- Eliminate only coordinates constrained by actual own marks. -/
@@ -92,21 +89,21 @@ structure ReducedData where
   own : Array ℕ
   coords : Array ℕ
 
-def ownAt (D : ReducedData) (hr : 0<r) (j : Fin m) : Fin r :=
+def ownAt (D : ReducedData) (hr : 0 < r) (j : Fin m) : Fin r :=
   ⟨(D.own[j.val]?.getD 0)%r,Nat.mod_lt _ hr⟩
 
-def slope (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0<r) (j : Fin m) : ℤ :=
+def slope (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0 < r) (j : Fin m) : ℤ :=
   xInt L D.factors b (ownAt D hr j) 1
 
 /-- Every claimed marked index must be an original own point with
 the stated literal normalized factors. No rank oracle is used. -/
-def normalized (L : Layout) (D : ReducedData) (b r m : ℕ) (hr : 0<r) : Prop :=
+def normalized (L : Layout) (D : ReducedData) (b r m : ℕ) (hr : 0 < r) : Prop :=
   ∀ j : Fin m,j.val<D.own.size →
     owner L (ownAt D hr j)=b ∧ xInt L D.factors b (ownAt D hr j) 0=1 ∧
     ∀ l : Fin m,yInt D.factors (ownAt D hr j) l=(if l=j then 1 else 0) ∧
       zInt D.factors (ownAt D hr j) l=(if l=j then 1 else 0)
 
-instance (L : Layout) (D : ReducedData) (b r m : ℕ) (hr : 0<r) :
+instance (L : Layout) (D : ReducedData) (b r m : ℕ) (hr : 0 < r) :
     Decidable (normalized L D b r m hr) := by unfold normalized; infer_instance
 
 /-- A weighted sum of one coordinate unit in each long axis. -/
@@ -123,7 +120,7 @@ private theorem sum_units (F : Row m → ℂ) (a : Fin 2) (j l : Fin m) (x : ℂ
 /-- Derive the normal form from the literal integer columns. These
 are precisely the two long arms and the first-axis radial arms. -/
 theorem conditions_of_annihilator (L : Layout) (D : ReducedData) (b : ℕ)
-    (hr : 0<r) (hN : normalized L D b r m hr) (F : Row m → ℂ)
+    (hr : 0 < r) (hN : normalized L D b r m hr) (F : Row m → ℂ)
     (hcol : ∀ c : Col r m,∑ q,F q*(entry L D.factors b q c:ℂ)=0) :
     Conditions D.own.size (slope L D b hr) F := by
   classical
@@ -139,14 +136,20 @@ theorem conditions_of_annihilator (L : Layout) (D : ReducedData) (b : ℕ)
       have hz := (h w).2
       change yInt D.factors p v=_ at hy
       change zInt D.factors p w=_ at hz
-      by_cases ha : u=a <;> by_cases hv : v=j <;> by_cases hw : w=j <;>
-        simp [c,entry,hy,hz,ha,Ne.symm ha,hv,hw]
+      change ((if a = u then yInt D.factors p v * zInt D.factors p w else 0 : ℤ) : ℂ) =
+        if u = a then (if v = j ∧ w = j then 1 else 0) else 0
+      rw [hy,hz]
+      by_cases ha : a = u
+      · subst u
+        by_cases hv : v = j <;> by_cases hw : w = j <;> simp [hv,hw]
+      · simp only [if_neg ha,if_neg (Ne.symm ha),Int.cast_zero]
     have H := hcol c
     simp_rw [he] at H
     simp only [Fintype.sum_prod_type] at H
     rw [Finset.sum_eq_single a] at H
-    · simp only [if_pos rfl] at H
-      rw [sum_units, mul_one] at H
+    · change (∑ u : Fin m,∑ v : Fin m,F (a,u,v)*
+        (if u=j ∧ v=j then (1:ℂ) else 0))=0 at H
+      rw [sum_units,mul_one] at H
       exact H
     · intro a' _ ha'
       simp [ha']
@@ -161,8 +164,15 @@ theorem conditions_of_annihilator (L : Layout) (D : ReducedData) (b : ℕ)
       rcases q with ⟨a,u,v⟩
       have hy := (h u).1
       change yInt D.factors p u=_ at hy
-      by_cases hu : u=j <;> by_cases hv : v=l <;>
-        simp [c,entry,show owner L p=b from ho,hy,hu,hv,Ne.symm hv]
+      change ((if owner L p=b ∧ l=v then xInt L D.factors b p a*yInt D.factors p u
+        else 0 : ℤ) : ℂ)=if u=j ∧ v=l then (xInt L D.factors b p a:ℂ) else 0
+      rw [hy]
+      by_cases hv : v=l
+      · subst v
+        rw [if_pos (show owner L p=b ∧ l=l from ⟨ho,rfl⟩)]
+        by_cases hu : u=j <;> simp [hu]
+      · rw [if_neg (fun H : owner L p=b ∧ l=v => hv H.2.symm)]
+        simp [hv]
     have H := hcol c
     simp_rw [he] at H
     simp only [Fintype.sum_prod_type] at H
@@ -180,8 +190,15 @@ theorem conditions_of_annihilator (L : Layout) (D : ReducedData) (b : ℕ)
       rcases q with ⟨a,u,v⟩
       have hz := (h v).2
       change zInt D.factors p v=_ at hz
-      by_cases hu : u=j <;> by_cases hv : v=l <;>
-        simp [c,entry,show owner L p=b from ho,hz,hu,Ne.symm hu,hv]
+      change ((if owner L p=b ∧ j=u then xInt L D.factors b p a*zInt D.factors p v
+        else 0 : ℤ) : ℂ)=if u=j ∧ v=l then (xInt L D.factors b p a:ℂ) else 0
+      rw [hz]
+      by_cases hu : u=j
+      · subst u
+        rw [if_pos (show owner L p=b ∧ j=j from ⟨ho,rfl⟩)]
+        by_cases hv : v=l <;> simp [hv]
+      · rw [if_neg (fun H : owner L p=b ∧ j=u => hu H.2.symm)]
+        simp [hu]
     have H := hcol c
     simp_rw [he] at H
     simp only [Fintype.sum_prod_type] at H
@@ -191,33 +208,33 @@ theorem conditions_of_annihilator (L : Layout) (D : ReducedData) (b : ℕ)
     simpa [hx,slope,p,mul_comm] using H
   exact ⟨hrad,hlong,hother⟩
 
-def coordAt (D : ReducedData) (hm : 0<m) (j : Fin D.coords.size) : Row m :=
+def coordAt (D : ReducedData) (hm : 0 < m) (j : Fin D.coords.size) : Row m :=
   (rowCode m).symm ⟨(D.coords[j.val]?.getD 0)%(2*(m*m)),Nat.mod_lt _ (by positivity)⟩
 
-def eqAt (D : ReducedData) (hr : 0<r) (j : Fin D.coords.size) : Col r m :=
+def eqAt (D : ReducedData) (hr : 0 < r) (j : Fin D.coords.size) : Col r m :=
   (colCode r m).symm ⟨(D.factors.columns[j.val]?.getD 0)%(r*(2+(m+m))+r*r),
     Nat.mod_lt _ (by positivity)⟩
 
 /-- An explicit finite enumeration of exactly the active coordinates,
 with no missing or duplicated coordinate. -/
-def covers (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0<r) (hm : 0<m) : Prop :=
+def covers (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0 < r) (hm : 0 < m) : Prop :=
   (∀ j,active D.own.size (slope L D b hr) (coordAt D hm j)) ∧
   (∀ i j : Fin D.coords.size,coordAt D hm i=coordAt D hm j → i=j) ∧
   (∀ q : Row m,active D.own.size (slope L D b hr) q →
     ∃ j : Fin D.coords.size,coordAt D hm j=q)
 
-instance (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0<r) (hm : 0<m) :
+instance (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0 < r) (hm : 0 < m) :
     Decidable (covers L D b hr hm) := by unfold covers; infer_instance
 
 noncomputable def coordEquiv (L : Layout) (D : ReducedData) (b : ℕ)
-    (hr : 0<r) (hm : 0<m) (h : covers L D b hr hm) :
+    (hr : 0 < r) (hm : 0 < m) (h : covers L D b hr hm) :
     Fin D.coords.size ≃ {q : Row m // active D.own.size (slope L D b hr) q} :=
   Equiv.ofBijective (fun j => ⟨coordAt D hm j,h.1 j⟩)
     ⟨fun i j he => h.2.1 i j (congrArg Subtype.val he),fun q => by
       obtain ⟨j,hj⟩ := h.2.2 q.val q.property
       exact ⟨j,Subtype.ext hj⟩⟩
 
-def reducedEntry (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0<r)
+def reducedEntry (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0 < r)
     (q : Row m) (c : Col r m) : ℤ :=
   if q.2.1.val<D.own.size ∨ q.2.2.val<D.own.size then
     entry L D.factors b q c-
@@ -225,7 +242,7 @@ def reducedEntry (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0<r)
         entry L D.factors b (0,q.2.1,q.2.2) c
   else entry L D.factors b q c
 
-theorem cast_reduced (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0<r)
+theorem cast_reduced (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0 < r)
     (q : Row m) (c : Col r m) :
     (reducedEntry L D b hr q c:ℂ)=
       reducedValue D.own.size (slope L D b hr)
@@ -233,19 +250,19 @@ theorem cast_reduced (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0<r)
   unfold reducedEntry reducedValue
   split_ifs <;> simp [Int.cast_sub,Int.cast_mul]
 
-def minor (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0<r) (hm : 0<m) :
+def minor (L : Layout) (D : ReducedData) (b : ℕ) (hr : 0 < r) (hm : 0 < m) :
     Matrix (Fin D.coords.size) (Fin D.coords.size) ℤ :=
   fun i j => reducedEntry L D b hr (coordAt D hm j) (eqAt D hr i)
 
 def verified (L : Layout) (D : ReducedData) (b r m : ℕ)
-    (hr : 0<r) (hm : 0<m) : Bool :=
+    (hr : 0 < r) (hm : 0 < m) : Bool :=
   CompactElimination1009.check (CompactElimination1009.ofMatrix (minor L D b hr hm))
     (trace D.factors D.coords.size)
 
 /-- Exact finite coordinate transport for every linear test, not just
 the selected minor. -/
 theorem transport_sum (L : Layout) (D : ReducedData) (b : ℕ)
-    (hr : 0<r) (hm : 0<m) (hC : covers L D b hr hm)
+    (hr : 0 < r) (hm : 0 < m) (hC : covers L D b hr hm)
     (F A : Row m → ℂ) (h : Conditions D.own.size (slope L D b hr) F) :
     (∑ q,F q*A q)=∑ j : Fin D.coords.size,F (coordAt D hm j)*
       reducedValue D.own.size (slope L D b hr) A (coordAt D hm j) := by
@@ -272,7 +289,7 @@ theorem transport_sum (L : Layout) (D : ReducedData) (b : ℕ)
 
 /-- A checked reduced minor annihilates every actual row relation. -/
 theorem annihilator_zero (L : Layout) (D : ReducedData) (b : ℕ)
-    (hr : 0<r) (hm : 0<m)
+    (hr : 0 < r) (hm : 0 < m)
     (hN : normalized L D b r m hr) (hC : covers L D b hr hm)
     (hV : verified L D b r m hr hm=true)
     (F : Row m → ℂ)
@@ -300,7 +317,7 @@ theorem annihilator_zero (L : Layout) (D : ReducedData) (b : ℕ)
 
 /-- The same complex-valued local matrix in the common polynomial
 space is surjective; the finite check was on its smaller conormal. -/
-theorem local_surj (L : Layout) (D : ReducedData) (b : Fin s) (hr : 0<r) (hm : 0<m)
+theorem local_surj (L : Layout) (D : ReducedData) (b : Fin s) (hr : 0 < r) (hm : 0 < m)
     (hN : normalized L D b.val r m hr) (hC : covers L D b.val hr hm)
     (hV : verified L D b.val r m hr hm=true) :
     ∃ v : P (Fin (2*s)) (Fin m) (Fin m) (Fin r) ℕ → ℂ,
@@ -308,7 +325,8 @@ theorem local_surj (L : Layout) (D : ReducedData) (b : Fin s) (hr : 0<r) (hm : 0
         (owner L) (group L) (fun t : Fin r => (scale L t:ℂ)) b.val).map (eval v)).mulVec := by
   classical
   let M := (localMatrix (J:=Fin m) (C:=Fin m) (block (s:=s))
-    (owner L) (group L) (fun t : Fin r => (scale L t:ℂ)) b.val).map (eval (valuation D.factors))
+    (owner L) (group L) (fun t : Fin r => (scale L t:ℂ)) b.val).map
+      (eval (valuation (s:=s) D.factors))
   let e := rowCell (m:=m) b
   have hind : LinearIndependent ℂ M.row := by
     rw [Fintype.linearIndependent_iff]
@@ -333,7 +351,7 @@ theorem local_surj (L : Layout) (D : ReducedData) (b : Fin s) (hr : 0<r) (hm : 0
     exact hind.rank_matrix
   exact ⟨valuation D.factors,LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq hdim)⟩
 
-theorem bounded_of_certificates (s m r : ℕ) (hr : 0<r) (hm : 0<m)
+theorem bounded_of_certificates (s m r : ℕ) (hr : 0 < r) (hm : 0 < m)
     (he : r=SquareWidthAnchors.expected (2*s) m)
     (L : Layout) (D : Fin s → ReducedData)
     (hN : ∀ b,normalized L (D b) b.val r m hr)
