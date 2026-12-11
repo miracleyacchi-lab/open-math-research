@@ -1,0 +1,54 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "uniform_mathematical_partial_theorems_and_fixed_local_certificates",
+  "mathematical_status": "Exact f_e(x,y,e+2,E) for every e>=6,x>=3,y>=e+2; conditional finite-core reduction for arbitrary fixed excess s; symbolic row-completion lemma for arbitrary excess. New perfect families and enlarged pure H2 support gate. Neither complete target proved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/small-long-width-frame-and-mixed-wing-completion/PROOF.md",
+      "commit": "49d225c75ea70ac0e196024e8b49282754855d49",
+      "blob": "a04380da30dd9c17a9100ef1196c41aa259563cf",
+      "role": "prior pure allocation gate and comparison only"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/residue-one-frame-growth-and-seven-blocks/PROOF.md",
+      "blob": "f7288cde6206668b144d0e9173acfea468205a0a",
+      "role": "admitted small block ranks"
+    }
+  ],
+  "verification": {
+    "required_types": 277,
+    "required_prime_checks": 554,
+    "assembled_prime_checks": 196,
+    "mixture_endpoint_checks": 2736,
+    "local_literal_profile_prime_checks": 64,
+    "local_literal_matches": 60,
+    "excluded_e5_nonmaximal": 4,
+    "enlarged_prime_checks": 16,
+    "original_prime_checks": 6,
+    "h2_family_arithmetic": 1940,
+    "h3_family_arithmetic": 1000,
+    "comparison_300": {
+      "total": 44198,
+      "old": 15456,
+      "new": 19046,
+      "additional": 3590,
+      "perfect_added": 20
+    },
+    "comparison_600": {
+      "total": 178448,
+      "old": 45044,
+      "new": 57489,
+      "additional": 12445,
+      "perfect_added": 42
+    },
+    "archive_sha256": "c3017795e46002af4a93807c04efbe4d9e4ac6f18ccedfcfe810adcb5710139b",
+    "full_local_proof_sha256": "183f588f38ff456bbb96ecf4ceb5208c66af2f74b8d3d0debeb9eeaca20fa4fa"
+  }
+}
