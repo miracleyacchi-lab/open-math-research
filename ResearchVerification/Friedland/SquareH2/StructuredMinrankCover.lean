@@ -228,14 +228,12 @@ private theorem recover_of_charts [∀ s,Fintype (T s)] [Fintype U]
     exact hm i j
   have hX : (Xrect w).map (eval v)=MarkedSchurReconstruction.Xof M (mr w) := by
     ext i j
-    change eval v (X (.inr (.inl (i,j))))=_
-    rw [eval_X]
-    rfl
+    change eval v (X (.inr (.inl (i,j))))=v (.inr (.inl (i,j)))
+    exact eval_X _ _
   have hY : (Yrect w).map (eval v)=MarkedSchurReconstruction.Yof M (mc w) := by
     ext i j
-    change eval v (X (.inr (.inr (.inl (i,j)))))=_
-    rw [eval_X]
-    rfl
+    change eval v (X (.inr (.inr (.inl (i,j)))))=v (.inr (.inr (.inl (i,j))))
+    exact eval_X _ _
   have hZ : (Z w).map (eval v)=MarkedSchurReconstruction.residual M (mr w) (mc w) := by
     ext i j
     change eval v (rename (residualLift w) (ZeroCornerCharts.chart (localPattern w) i j))=_
