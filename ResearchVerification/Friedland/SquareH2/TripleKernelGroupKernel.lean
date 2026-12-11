@@ -97,7 +97,7 @@ theorem corank (s t : Fin m → ℂ) (u : Param m d E → ℂ) :
     Module.finrank ℂ (Fin 3 × Fin m × Fin m → ℂ) at h
   rw [Matrix.rank_transpose,Module.finrank_fintype_fun_eq_card,
     Fintype.card_prod,Fintype.card_prod,Fintype.card_fin,Fintype.card_fin] at h
-  omega
+  simpa only [Nat.add_comm,Nat.mul_assoc] using h
 
 theorem capacity_of_rank (s t : Fin m → ℂ) (u : Param m d E → ℂ) (B S : ℕ)
     (h : 3*m*m-(3*B+S)≤(«partial» s t u).rank) :

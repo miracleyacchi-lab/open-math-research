@@ -350,21 +350,41 @@ theorem push_jet (L : Layout) (S : Block L) (hs : isSatellite L S)
         (if p=(S,A) then g p else 0)+
         (if S=residualBlock L ∧ p=(A,A) then g p else 0) := by
     simp only [jet_fiber L S hs]
+    change (if p=(S,S) ∨ p=(A,S) ∨ p=(S,A) ∨
+      (S=residualBlock L ∧ p=(A,A)) then g p else 0)=_
     by_cases h₁ : p=(S,S)
-    · subst p
-      simp [A,hn,Prod.mk.injEq]
+    · have h₂ : p≠(A,S) := fun h => hn (congrArg Prod.fst (h₁.symm.trans h))
+      have h₃ : p≠(S,A) := fun h => hn (congrArg Prod.snd (h₁.symm.trans h))
+      have h₄ : ¬(S=residualBlock L ∧ p=(A,A)) :=
+        fun h => hn (congrArg Prod.fst (h₁.symm.trans h.2))
+      have hp : p=(S,S) ∨ p=(A,S) ∨ p=(S,A) ∨
+          (S=residualBlock L ∧ p=(A,A)) := Or.inl h₁
+      simp only [if_pos hp,if_pos h₁,if_neg h₂,if_neg h₃,if_neg h₄,add_zero]
     · by_cases h₂ : p=(A,S)
-      · subst p
-        simp [A,hn,Ne.symm hn,Prod.mk.injEq]
+      · have h₃ : p≠(S,A) := fun h => hn (congrArg Prod.snd (h₂.symm.trans h))
+        have h₄ : ¬(S=residualBlock L ∧ p=(A,A)) :=
+          fun h => hn (congrArg Prod.snd (h₂.symm.trans h.2))
+        have hp : p=(S,S) ∨ p=(A,S) ∨ p=(S,A) ∨
+            (S=residualBlock L ∧ p=(A,A)) := Or.inr (Or.inl h₂)
+        simp only [if_pos hp,if_neg h₁,if_pos h₂,if_neg h₃,if_neg h₄,zero_add,add_zero]
       · by_cases h₃ : p=(S,A)
-        · subst p
-          simp [A,hn,Ne.symm hn,Prod.mk.injEq]
-        · by_cases h₄ : S=residualBlock L
-          · by_cases hp : p=(A,A)
-            · subst p
-              simp [A,hn,Ne.symm hn,h₄,Prod.mk.injEq]
-            · simp [A,h₁,h₂,h₃,h₄,hp]
-          · simp [A,h₁,h₂,h₃,h₄]
+        · have h₄ : ¬(S=residualBlock L ∧ p=(A,A)) :=
+            fun h => hn (congrArg Prod.fst (h₃.symm.trans h.2))
+          have hp : p=(S,S) ∨ p=(A,S) ∨ p=(S,A) ∨
+              (S=residualBlock L ∧ p=(A,A)) := Or.inr (Or.inr (Or.inl h₃))
+          simp only [if_pos hp,if_neg h₁,if_neg h₂,if_pos h₃,if_neg h₄,zero_add,add_zero]
+        · by_cases h₄ : S=residualBlock L ∧ p=(A,A)
+          · have hp : p=(S,S) ∨ p=(A,S) ∨ p=(S,A) ∨
+                (S=residualBlock L ∧ p=(A,A)) := Or.inr (Or.inr (Or.inr h₄))
+            simp only [if_pos hp,if_neg h₁,if_neg h₂,if_neg h₃,if_pos h₄,zero_add]
+          · have hp : ¬(p=(S,S) ∨ p=(A,S) ∨ p=(S,A) ∨
+                (S=residualBlock L ∧ p=(A,A))) := by
+              rintro (h|h|h|h)
+              · exact h₁ h
+              · exact h₂ h
+              · exact h₃ h
+              · exact h₄ h
+            simp only [if_neg hp,if_neg h₁,if_neg h₂,if_neg h₃,if_neg h₄,zero_add]
   unfold push
   simp_rw [H]
   simp only [Finset.sum_add_distrib]
@@ -375,7 +395,7 @@ theorem push_jet (L : Layout) (S : Block L) (hs : isSatellite L S)
     · simp [H']
     · simp [H']
   rw [Hlast]
-  simp
+  simp [A]
 
 #print axioms encode_injective
 #print axioms home_eq_iff

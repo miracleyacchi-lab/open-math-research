@@ -31,7 +31,7 @@ abbrev CorePattern (U : Type) (H : ℕ) :=
 
 abbrev Pattern (T : S → Type) (U : Type) (H : ℕ) :=
   Σ d : S → Fin (H+1),
-    Σ a : MarkedBlockCharts.Pattern (T:=T) (fun s => (d s).val),
+    Σ _a : MarkedBlockCharts.Pattern (T:=T) (fun s => (d s).val),
       (Fin (pivotSize d) ↪ Marked T) ×
       ((Fin (pivotSize d) ↪ Marked T) × CorePattern U H)
 
@@ -122,6 +122,7 @@ def carrier (M : Matrix (Axis T U) (Axis T U) ℂ) : Prop :=
   (∀ (i j : Marked T),i.1 ≠ j.1 → M (.inl i) (.inl j)=0) ∧
     (∀ i : Marked T,M (.inl i) (.inl i)=0)
 
+omit [Fintype S] in
 theorem marked_zero_of_singleton [∀ s,Fintype (T s)]
     (M : Matrix (Axis T U) (Axis T U) ℂ) (hM : carrier M)
     (hG : ∀ s,Fintype.card (T s) ≤ 1) :
@@ -154,16 +155,32 @@ theorem card_le [∀ s,Fintype (T s)] [Fintype U]
   have hZ := ZeroCornerCharts.card_param
     (I:=KernelPivotChart.Outside (mr w)) (J:=KernelPivotChart.Outside (mc w))
     (localPattern w)
-  rw [MultiRadialFiniteCover.outside_card,MultiRadialFiniteCover.outside_card] at hZ
+  -- Normalize the instance-sensitive Fintype counts through Nat.card.
+  have hR : Nat.card (KernelPivotChart.Outside (mr w)) =
+      Nat.card (Marked T)-c w := by
+    simpa only [← Nat.card_eq_fintype_card] using
+      (MultiRadialFiniteCover.outside_card (mr w))
+  have hC : Nat.card (KernelPivotChart.Outside (mc w)) =
+      Nat.card (Marked T)-c w := by
+    simpa only [← Nat.card_eq_fintype_card] using
+      (MultiRadialFiniteCover.outside_card (mc w))
+  have hMU : Nat.card (Marked T)=Fintype.card (Marked T) := Nat.card_eq_fintype_card
+  have hUU : Nat.card U=Fintype.card U := Nat.card_eq_fintype_card
+  simp only [← Nat.card_eq_fintype_card] at hZ
+  rw [hR,hC,hMU,hUU] at hZ
   change Nat.card (MP w) ≤ (2*G-1)*c w at hM
-  unfold Param
-  rw [Nat.card_sum,Nat.card_sum,Nat.card_sum,hZ]
-  simp only [Nat.card_prod,Nat.card_fin,Nat.card_eq_fintype_card]
-  have hm : Fintype.card (MP w) ≤ (2*G-1)*c w := by
-    simpa only [Nat.card_eq_fintype_card] using hM
+  change Nat.card (ZP w)=_ at hZ
+  have hP : Nat.card (Param w)=Nat.card (MP w)+
+      (c w*Nat.card U+(Nat.card U*c w+Nat.card (ZP w))) := by
+    change Nat.card (MP w ⊕ ((Fin (c w) × U) ⊕
+      ((U × Fin (c w)) ⊕ ZP w)))=_
+    simp only [Nat.card_sum,Nat.card_prod,Nat.card_fin]
+  rw [hP,hUU,hZ]
   unfold cost
+  have hsum : Fintype.card U+(Fintype.card (Marked T)-c w)=
+      Fintype.card (Marked T)-c w+Fintype.card U := Nat.add_comm _ _
+  rw [hsum]
   have he : c w*Fintype.card U+Fintype.card U*c w=2*c w*Fintype.card U := by ring
-  have hswap : Fintype.card U*c w=c w*Fintype.card U := Nat.mul_comm _ _
   omega
 
 set_option maxHeartbeats 2500000 in
