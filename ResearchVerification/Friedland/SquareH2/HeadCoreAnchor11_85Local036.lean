@@ -1,0 +1,30 @@
+import ResearchVerification.Friedland.SquareH2.HeadCoreAnchor11_85Input
+
+namespace ResearchVerification.Friedland.SquareH2.HeadCoreAnchor11_85
+open HeadCoreFactorPort
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem local36 :
+    HeadCorePackedCheck.localOK (localMatrix (a:=11) (h:=5) (k:=4) data (36 : Fin 40)) (by decide)=true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem local37 :
+    HeadCorePackedCheck.localOK (localMatrix (a:=11) (h:=5) (k:=4) data (37 : Fin 40)) (by decide)=true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem local38 :
+    HeadCorePackedCheck.localOK (localMatrix (a:=11) (h:=5) (k:=4) data (38 : Fin 40)) (by decide)=true := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem local39 :
+    HeadCorePackedCheck.localOK (localMatrix (a:=11) (h:=5) (k:=4) data (39 : Fin 40)) (by decide)=true := by
+  decide +kernel
+
+end ResearchVerification.Friedland.SquareH2.HeadCoreAnchor11_85
