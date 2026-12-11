@@ -314,6 +314,45 @@ private theorem core_data {I J : Type} [Fintype I] [Fintype J] [Fintype U]
     B.transpose.rank_le_card_height,C.rank_le_card_width,C.rank_le_card_height,
     hzv,hzu,hvz⟩
 
+/-! Keep the residual matrix itself abstract, not only its pivot size.
+No Schur expression occurs in the block decomposition or the dependent
+chart witness below. -/
+
+set_option maxHeartbeats 12000000 in
+set_option maxRecDepth 8192 in
+private theorem core_data_of_zero_corner {I J : Type}
+    [Fintype I] [Fintype J] [Fintype U]
+    (p : ℕ) (D : Matrix (I ⊕ U) (J ⊕ U) ℂ)
+    (hzero : ∀ i j, D (.inl i) (.inl j)=0)
+    (hcap : p+D.rank ≤ H) :
+    ∃ (q : CorePattern U H)
+      (vz : ZeroCornerCharts.Param I J q.2.2.2 → ℂ),
+      p+q.1.val+q.2.1.val+q.2.2.1.val=p+D.rank ∧
+      q.1.val ≤ Fintype.card I ∧ q.1.val ≤ Fintype.card U ∧
+      q.2.1.val ≤ Fintype.card J ∧ q.2.1.val ≤ Fintype.card U ∧
+      q.2.2.1.val ≤ Fintype.card U-q.1.val ∧
+      q.2.2.1.val ≤ Fintype.card U-q.2.1.val ∧
+      ∀ i j,eval vz (ZeroCornerCharts.chart q.2.2.2 i j)=D i j := by
+  classical
+  let B : Matrix I U ℂ := D.submatrix Sum.inl Sum.inr
+  let C : Matrix U J ℂ := D.submatrix Sum.inr Sum.inl
+  let E : Matrix U U ℂ := D.submatrix Sum.inr Sum.inr
+  have hD : D=Matrix.fromBlocks (0 : Matrix I J ℂ) B C E := by
+    ext i j
+    cases i with
+    | inl i =>
+      cases j with
+      | inl j => exact hzero i j
+      | inr j => rfl
+    | inr i =>
+      cases j <;> rfl
+  have hRank := congrArg (fun A : Matrix (I ⊕ U) (J ⊕ U) ℂ => p+A.rank) hD.symm
+  obtain ⟨q,vz,hsum,hBx,hBy,hCx,hCy,hzx,hzy,hvz⟩ :=
+    core_data (H:=H) p B C E (hRank.trans_le hcap)
+  refine ⟨q,vz,hsum.trans hRank,hBx,hBy,hCx,hCy,hzx,hzy,?_⟩
+  intro i j
+  exact (hvz i j).trans (congrFun (congrFun hD i) j).symm
+
 /-! Separate Schur data at an abstract pivot size from the dependent
 marked chart. Keep the final reconstruction at an abstract pattern. -/
 
@@ -335,33 +374,16 @@ private theorem schur_core_data [∀ s,Fintype (T s)] [Fintype U]
       ∀ i j,eval vz (ZeroCornerCharts.chart q.2.2.2 i j)=
         MarkedSchurReconstruction.residual M r e i j := by
   classical
-  let D := MarkedSchurReconstruction.residual M r e
-  have hD₀ := MarkedSchurReconstruction.residual_corner M r e hd hc
-  let B := D.submatrix Sum.inl Sum.inr
-  let C := D.submatrix Sum.inr Sum.inl
-  let E := D.submatrix Sum.inr Sum.inr
-  have hD : D=Matrix.fromBlocks 0 B C E := by
-    ext i j
-    cases i with
-    | inl i =>
-      cases j with
-      | inl j => exact hD₀ i j
-      | inr j => rfl
-    | inr i =>
-      cases j <;> rfl
-  have htotal := MarkedSchurReconstruction.rank_eq M r e hd
-  change M.rank=p+D.rank at htotal
-  have hcap : p+(Matrix.fromBlocks
-      (0 : Matrix (KernelPivotChart.Outside r) (KernelPivotChart.Outside e) ℂ) B C E).rank ≤ H := by
-    rw [← hD,← htotal]
-    exact hr
+  let D : Matrix (KernelPivotChart.Outside r ⊕ U)
+      (KernelPivotChart.Outside e ⊕ U) ℂ :=
+    MarkedSchurReconstruction.residual M r e
+  have hD₀ : ∀ i j,D (.inl i) (.inl j)=0 :=
+    MarkedSchurReconstruction.residual_corner M r e hd hc
+  have htotal : M.rank=p+D.rank :=
+    MarkedSchurReconstruction.rank_eq M r e hd
+  have hcap : p+D.rank ≤ H := htotal.symm.le.trans hr
   obtain ⟨q,vz,hsum,hBx,hBy,hCx,hCy,hzx,hzy,hvz⟩ :=
-    core_data (H:=H) p B C E hcap
-  rw [← hD,← htotal] at hsum
-  have hResidual (i : KernelPivotChart.Outside r ⊕ U)
-      (j : KernelPivotChart.Outside e ⊕ U) :
-      eval vz (ZeroCornerCharts.chart q.2.2.2 i j)=D i j :=
-    (hvz i j).trans (congrFun (congrFun hD i) j).symm
+    core_data_of_zero_corner (H:=H) p D hD₀ hcap
   have hR : Nat.card (KernelPivotChart.Outside r)=
       Nat.card (Marked T)-p := by
     simpa only [← Nat.card_eq_fintype_card] using
@@ -370,9 +392,13 @@ private theorem schur_core_data [∀ s,Fintype (T s)] [Fintype U]
       Nat.card (Marked T)-p := by
     simpa only [← Nat.card_eq_fintype_card] using
       (MultiRadialFiniteCover.outside_card e)
-  rw [← Nat.card_eq_fintype_card,hR,Nat.card_eq_fintype_card] at hBx
-  rw [← Nat.card_eq_fintype_card,hE,Nat.card_eq_fintype_card] at hCx
-  exact ⟨q,vz,hsum,hBx,hBy,hCx,hCy,hzx,hzy,hResidual⟩
+  have hBx' : q.1.val ≤ Fintype.card (Marked T)-p := by
+    rw [← Nat.card_eq_fintype_card,hR,Nat.card_eq_fintype_card] at hBx
+    exact hBx
+  have hCx' : q.2.1.val ≤ Fintype.card (Marked T)-p := by
+    rw [← Nat.card_eq_fintype_card,hE,Nat.card_eq_fintype_card] at hCx
+    exact hCx
+  exact ⟨q,vz,hsum.trans htotal.symm,hBx',hBy,hCx',hCy,hzx,hzy,hvz⟩
 
 set_option maxHeartbeats 12000000 in
 set_option maxRecDepth 8192 in
