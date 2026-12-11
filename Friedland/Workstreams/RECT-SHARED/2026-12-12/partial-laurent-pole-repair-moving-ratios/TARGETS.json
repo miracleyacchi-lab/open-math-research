@@ -1,0 +1,58 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "partial_laurent_independent_pole_repairs_and_moving_ratio_families",
+  "mathematical_status": "Symbolic sufficient theorems for actual partial tangents with equal Laurent floors, independent multi-pole repair and structured two-pole d=0 repair; moving-ratio infinite H2 and four-slice H3 families. Neither whole target solved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-H2/2026-12-10/shift-cokernel-transfer/PROOF.md",
+      "blob": "443099502c06fb3e8dd022c0be5201fbfeedcf0d",
+      "role": "prior full-label Laurent bases and alternating pencil, generalized to partial labels"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-H2/2026-12-10/two-ended-laurent-transfer/PROOF.md",
+      "blob": "50cacf9839730ecb2bd407a91793d44d3cd8b686",
+      "role": "prior full-label two-ended gate for comparison"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/partial-normal-jet-and-peeled-bridge/PROOF.md",
+      "blob": "55af2c5e4bbd2cc43b35d400b417f3aaa744590a",
+      "role": "actual partial normal-jet implication and shared-factor gluing"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/rank-stratified-incidence-bridge-and-residue-tails/PROOF.md",
+      "blob": "3774249a5e8aed962bd0178c4639e5d7d8026f06",
+      "role": "complementary incidence bound for abstract repair and perfect first blocks"
+    }
+  ],
+  "verification": {
+    "family_arithmetic": 20000,
+    "profile_prime_executions": 58,
+    "distinct_profile_prime_tuples": 54,
+    "full_reduced_normal_checks": 50,
+    "literal_partial_tangent_checks": 24,
+    "projected_only_checks": 8,
+    "primes": [
+      1009,
+      1013
+    ],
+    "comparison": {
+      "scope": "5<=b<=1000; named gates only",
+      "all": 497502,
+      "previous_named": 488951,
+      "baseline_with_older_full_Laurent": 490735,
+      "new_added": 1939,
+      "new_union": 492674,
+      "slack1_all": 127,
+      "slack1_baseline": 100,
+      "slack1_new": 112
+    },
+    "archive_sha256": "1118d1030ac95f080bd027cf3066d44e36ae23ede912ddf3bb3ad6ceaea62901"
+  }
+}
