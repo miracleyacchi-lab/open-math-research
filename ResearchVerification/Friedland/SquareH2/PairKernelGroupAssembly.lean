@@ -20,11 +20,14 @@ open scoped BigOperators Classical
 variable {I U E O : Type}
 variable [Fintype I] [Fintype U] [Fintype E] [Fintype O]
 
-abbrev Ker (t : I → ℂ) (v : Points I U E → ℂ) :=
+noncomputable abbrev Ker (t : I → ℂ) (v : Points I U E → ℂ) :=
   LinearMap.ker (radialMap t v)
 
-noncomputable def kerBasis (t : I → ℂ) (v : Points I U E → ℂ) :=
-  Module.finBasis ℂ (Ker t v)
+noncomputable def kerBasis (t : I → ℂ) (v : Points I U E → ℂ) :
+    Basis (Fin (Module.finrank ℂ (Ker t v))) ℂ (Ker t v) := by
+  classical
+  letI : Module.Free ℂ (Ker t v) := Module.Free.of_divisionRing
+  exact Module.finBasis ℂ (Ker t v)
 
 noncomputable def kerCoeff (t : I → ℂ) (v : Points I U E → ℂ) :
     ProjectiveLinearRadial.Coeff (Fin (Module.finrank ℂ (Ker t v)))
@@ -91,9 +94,10 @@ theorem outgoing_open (t : I → ℂ) (v : Points I U E → ℂ)
       (y r) (z r) := by
     simpa only [he] using hinc
   have hz := hgood y z hv f hrank hi
-  have h₀ : F₀=0 := (kerBasis t v).equivFun.injective (by
-    change f=(kerBasis t v).equivFun 0
-    simpa only [map_zero] using hz)
+  have hzero : (kerBasis t v).equivFun (0 : Ker t v)=0 :=
+    (kerBasis t v).equivFun.map_zero
+  have h₀ : F₀=0 := (kerBasis t v).equivFun.injective
+    (hz.trans hzero.symm)
   exact hnon (congrArg (fun X : Ker t v => X.val.val) h₀)
 
 /-- The exact corank and minrank opens coexist on the same

@@ -146,7 +146,7 @@ theorem carry (d n i : ℕ) (h : Bounds d n) (hi : i ≤ d) :
     omega
   · have he : i=d := by omega
     subst i
-    simp only [marks,if_pos rfl,out,lt_irrefl,if_false,add_zero,pairs]
+    simp only [marks,eq_self,if_true,out,lt_irrefl,if_false,add_zero,pairs]
     have hc := h.correction
     have ht : (d+1)*(d*d-1) ≤ n+d-1 := calc
       (d+1)*(d*d-1) ≤ (d+1)*(d*d) :=
@@ -173,8 +173,8 @@ theorem sum_marks (d n : ℕ) :
       · intro H
         exact congrArg Fin.val H
     by_cases hi : i=last
-    · have hval : i.val=d := h.mpr hi
-      simp [hi,hval]
+    · subst i
+      simp [last]
     · have hval : i.val≠d := fun H => hi (h.mp H)
       simp [hi,hval]
   simp_rw [hs]

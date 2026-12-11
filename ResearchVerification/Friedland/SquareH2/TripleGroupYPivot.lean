@@ -140,20 +140,23 @@ abbrev Params (P : Type) (w : Pattern g p) (c : Cols J w) :=
 def oldLift (w : Pattern g p) (c : Cols J w) (a : P) : Params P w c :=
   .inl (.inl a)
 
+set_option maxHeartbeats 3000000 in
 /-- Count chart parameters before introducing a concrete choice-built pattern. -/
-set_option maxHeartbeats 1500000 in
 private theorem params_card [Fintype P] [Fintype J]
     (w : Pattern g p) (c : Cols J w) :
     Nat.card (Params P w c)=Fintype.card P+
       (∑ t : w.bad,(w.k t).val)+(g*Fintype.card J-w.bad.card*p) := by
   classical
-  rw [Nat.card_eq_fintype_card]
-  calc
-    _ = Fintype.card (OldParam P w)+(Fintype.card (Fin g × J)-w.bad.card*p) :=
-      KernelPivotChart.card_param (P:=OldParam P w) c
-    _ = _ := by
-      simp only [OldParam,Coeff,Fintype.card_sum,Fintype.card_sigma,
-        Fintype.card_prod,Fintype.card_fin]
+  change Nat.card (OldParam P w ⊕ KernelPivotChart.Outside c)=_
+  rw [Nat.card_sum]
+  have hOld : Nat.card (OldParam P w)=Fintype.card P+∑ t : w.bad,(w.k t).val := by
+    change Nat.card (P ⊕ Coeff w)=_
+    rw [Nat.card_sum]
+    simp only [Nat.card_eq_fintype_card,Coeff,Fintype.card_sigma,Fintype.card_fin]
+  have hOut : Nat.card (KernelPivotChart.Outside c)=g*Fintype.card J-w.bad.card*p := by
+    rw [Nat.card_eq_fintype_card,MultiRadialFiniteCover.outside_card]
+    simp only [Fintype.card_prod,Fintype.card_fin]
+  rw [hOld,hOut]
 
 set_option maxHeartbeats 1500000 in
 /-- Recover all y coordinates with their original parameter

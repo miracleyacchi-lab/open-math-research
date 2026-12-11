@@ -12,6 +12,8 @@ namespace ResearchVerification.Friedland.SquareH2.EvenLiteralCertificate
 open Matrix MvPolynomial GroupedPolynomialAssembly
 open scoped BigOperators Nat
 
+variable {s r m : ℕ}
+
 structure Layout where
   owners : Array ℕ
   groups : Array ℕ
@@ -101,7 +103,7 @@ def verified (L : Layout) (D : Data) (b r m : ℕ) (hr : 0<r) : Bool :=
   CompactElimination1009.check (CompactElimination1009.ofMatrix
     (minor (m:=m) L D b hr)) (trace D (2*(m*m)))
 
-def valuation (D : Data) : P (Fin (2*s)) (Fin m) (Fin m) (Fin r) ℕ → ℂ
+noncomputable def valuation (D : Data) : P (Fin (2*s)) (Fin m) (Fin m) (Fin r) ℕ → ℂ
   | .inl (.inl (g,i)) => (valueAt D.rx 2 g (i.val%2) : ℂ)
   | .inl (.inr (g,i)) => (valueAt D.sx 2 g (i.val%2) : ℂ)
   | .inr (t,.inl j) => yInt D t j
@@ -118,6 +120,8 @@ theorem x_eval (L : Layout) (D : Data) (b : Fin s) (t : Fin r) (l : Fin 2) :
     omega
   unfold xInt xp
   rw [hb]
+  rw [show b.val=owner L t ↔ owner L t=b.val from eq_comm,
+    show b.val+1=owner L t ↔ owner L t=b.val+1 from eq_comm]
   split_ifs <;> simp [valuation,hmod,Int.cast_mul]
 
 def rowCell (b : Fin s) : Row m ≃ LocalCell block b.val (Fin m) (Fin m) :=

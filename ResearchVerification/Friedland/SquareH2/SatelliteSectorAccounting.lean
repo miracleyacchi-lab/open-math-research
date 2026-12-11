@@ -19,7 +19,6 @@ theorem ordinary_shape (L : Layout) (q : Fin L.ordinary) :
   have h0 : (ordinaryBlock L q).val≠0 := by simp [ordinaryBlock]
   have ho : isOrdinary L (ordinaryBlock L q) := by
     simp [isOrdinary,ordinaryBlock]
-    omega
   simp [bw,bm,h0,ho]
 
 theorem full_shape (L : Layout) (q : Fin L.full) :
@@ -51,7 +50,8 @@ theorem sum_blocks {A : Type} [AddCommMonoid A] (L : Layout)
     (∑ b,f b)=f (anchorBlock L)+
       (∑ q : Fin L.ordinary,f (ordinaryBlock L q))+
       (∑ q : Fin L.full,f (fullBlock L q))+f (residualBlock L) := by
-  change (∑ b : Fin (L.ordinary+L.full+1+1),f b)=_
+  let f' : Fin (L.ordinary+L.full+1+1) → A := fun b => f ⟨b.val,b.isLt⟩
+  change (∑ b : Fin (L.ordinary+L.full+1+1),f' b)=_
   rw [Fin.sum_univ_castSucc,Fin.sum_univ_succ,Fin.sum_univ_add]
   change f (anchorBlock L)+
     ((∑ q : Fin L.ordinary,f (ordinaryBlock L q))+
@@ -64,6 +64,7 @@ theorem sum_width (L : Layout) : (∑ b,bw L b)=width L := by
   simp only [show bw L (anchorBlock L)=h L from rfl,
     fun q => (ordinary_shape L q).1,fun q => (full_shape L q).1,
     (residual_shape L).1,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  change h L+L.ordinary*3+L.full*6+2*L.residual.val=width L
   unfold width satellites
   omega
 
@@ -72,6 +73,7 @@ theorem sum_marks (L : Layout) : (∑ b,bm L b)=marks L := by
   simp only [show bm L (anchorBlock L)=t L from rfl,
     fun q => (ordinary_shape L q).2,fun q => (full_shape L q).2,
     (residual_shape L).2,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  change t L+L.ordinary*3+L.full*9+3*L.residual.val=marks L
   unfold marks satellites
   omega
 
@@ -129,22 +131,41 @@ theorem sum_rowZ (L : Layout) : (∑ z,rowZ L z)=3*(width L:ℤ)^2 := by
   rw [sum_push]
   have hw : (∑ i : Block L,(bw L i:ℤ))=width L := by
     exact_mod_cast sum_width L
-  simp only [rowCharge,mul_assoc,← Finset.mul_sum,sum_outer,hw]
-  ring
+  have H : (∑ p : Pair L,(bw L p.1:ℤ)*(bw L p.2:ℤ)) =
+      (∑ i : Block L,(bw L i:ℤ))*(∑ i : Block L,(bw L i:ℤ)) :=
+    sum_outer (A:=Block L) (fun i => (bw L i:ℤ)) (fun i => (bw L i:ℤ))
+  calc
+    (∑ p : Pair L,rowCharge L p) =
+        3*(∑ p : Pair L,(bw L p.1:ℤ)*(bw L p.2:ℤ)) := by
+      simp only [rowCharge,mul_assoc,Finset.mul_sum]
+    _ = 3*(width L:ℤ)^2 := by rw [H,hw,pow_two]
 
 theorem sum_baseCharge (L : Layout) :
     (∑ p : Pair L,baseCharge L p)=(marks L:ℤ)*(2*(width L:ℤ)+1) := by
   classical
   have hw : (∑ i : Block L,(bw L i:ℤ))=width L := by exact_mod_cast sum_width L
   have hm : (∑ i : Block L,(bm L i:ℤ))=marks L := by exact_mod_cast sum_marks L
-  unfold baseCharge
-  simp only [Finset.sum_add_distrib,sum_diagonal]
-  have H : (∑ p : Pair L,(bm L p.2:ℤ)*(bw L p.1:ℤ))=
-      (width L:ℤ)*(marks L:ℤ) := by
-    simp_rw [mul_comm (bm L _:ℤ)]
-    rw [sum_outer,hw,hm]
-  rw [H,sum_outer,hm,hw]
-  ring
+  have h1 : (∑ p : Pair L,(bm L p.1:ℤ)*(bw L p.2:ℤ))=
+      (∑ i : Block L,(bm L i:ℤ))*(∑ i : Block L,(bw L i:ℤ)) :=
+    sum_outer (A:=Block L) (fun i => (bm L i:ℤ)) (fun i => (bw L i:ℤ))
+  have h2 : (∑ p : Pair L,(bw L p.1:ℤ)*(bm L p.2:ℤ))=
+      (∑ i : Block L,(bw L i:ℤ))*(∑ i : Block L,(bm L i:ℤ)) :=
+    sum_outer (A:=Block L) (fun i => (bw L i:ℤ)) (fun i => (bm L i:ℤ))
+  have h3 : (∑ p : Pair L,if p.1=p.2 then (bm L p.1:ℤ) else 0)=
+      ∑ i : Block L,(bm L i:ℤ) :=
+    sum_diagonal (A:=Block L) (fun i => (bm L i:ℤ))
+  calc
+    _ = (∑ p : Pair L,(bm L p.1:ℤ)*(bw L p.2:ℤ))+
+        (∑ p : Pair L,(bw L p.1:ℤ)*(bm L p.2:ℤ))+
+        (∑ p : Pair L,if p.1=p.2 then (bm L p.1:ℤ) else 0) := by
+      unfold baseCharge
+      simp only [Finset.sum_add_distrib]
+      congr 1
+      congr 1
+      apply Finset.sum_congr rfl
+      intro p _
+      exact mul_comm _ _
+    _ = _ := by rw [h1,h2,h3,hw,hm]; ring
 
 theorem sum_deficitZ (L : Layout) :
     (∑ z,deficitZ L z)=
@@ -168,7 +189,10 @@ theorem row_nonneg (L : Layout) (s : Sector L) : 0 ≤ rowZ L s := by
   unfold rowZ push
   apply Finset.sum_nonneg
   intro p _
-  split_ifs <;> unfold rowCharge <;> positivity
+  split_ifs
+  · unfold rowCharge
+    positivity
+  · exact le_rfl
 
 theorem sum_rows (L : Layout) : (∑ s,rows L s)=3*(width L)^2 := by
   have H : (∑ s : Sector L,(rows L s:ℤ))=3*(width L:ℤ)^2 := by
@@ -223,7 +247,7 @@ theorem sum_deficit_cap {n : ℕ} (D : Fin (n+1) → ℕ)
     rw [← Finset.mul_sum]
     congr 1
     unfold SatelliteProbeAllocation.«prefix»
-    exact Fin.sum_univ_eq_sum_range _
+    exact Fin.sum_univ_eq_sum_range (cap D) n
   rw [H]
 
 theorem sum_gain {n : ℕ} (D : Fin (n+1) → ℕ)
@@ -241,7 +265,7 @@ theorem sum_gain {n : ℕ} (D : Fin (n+1) → ℕ)
   rw [← Finset.mul_sum]
   have he : (∑ i : Fin n,SatelliteProbeAllocation.count (cap D) E i.val)=
       ∑ i ∈ Finset.range n,SatelliteProbeAllocation.count (cap D) E i :=
-    Fin.sum_univ_eq_sum_range _
+    Fin.sum_univ_eq_sum_range (SatelliteProbeAllocation.count (cap D) E) n
   rw [he]
   change 3*(∑ i ∈ Finset.range n,SatelliteProbeAllocation.count (cap D) E i)+
     min (3*SatelliteProbeAllocation.count (cap D) E n) (D (Fin.last n))=_

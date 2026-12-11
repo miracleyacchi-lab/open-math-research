@@ -149,7 +149,7 @@ theorem reconstruct_core {X Y U' V' : Type} [Fintype X] [Fintype Y]
   unfold ZeroCornerStripRank.core
   abel
 
-set_option maxHeartbeats 1500000 in
+set_option maxHeartbeats 5000000 in
 /-- Actual chart coverage for the zero-corner stratum. The chosen
 strip ranks are B.rank and C.rank, and the residual core has the
 actual remaining rank. -/
@@ -233,10 +233,10 @@ theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
     omega
   have hmapB : (Bp (I:=I) (J:=J) w).map (eval u)=B₀ := by
     ext i j
-    simp [Bp,AffineRowRankChart.second,eval_rename,u,pack,b,w,liftB,AffineRowRankChart.pack,B₀]
+    simp [Bp,AffineRowRankChart.second,u,pack,b,w,liftB,AffineRowRankChart.pack,B₀]
   have hmapC : (Cp (I:=I) (J:=J) w).map (eval u)=C₀ := by
     ext i j
-    simp [Cp,AffineRowRankChart.second,eval_rename,u,pack,c,w,liftC,AffineRowRankChart.pack,C₀]
+    simp [Cp,AffineRowRankChart.second,u,pack,c,w,liftC,AffineRowRankChart.pack,C₀]
   have hmapL : (L (I:=I) (J:=J) w).map (eval u)=L₀ := by
     ext i j
     simp [L,u,pack,c,w,liftC,AffineRowRankChart.pack,L₀]
@@ -256,49 +256,49 @@ theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
     ext i j
     have he : u ∘ liftH w=v := rfl
     simpa only [H,Matrix.map_apply,eval_rename,he,w] using hH i j
-  have hmMul {S T W : Type} [Fintype T]
-      (M₁ : Matrix S T (MvPolynomial (Param I J w) ℂ))
-      (M₂ : Matrix T W (MvPolynomial (Param I J w) ℂ)) :
-      (M₁*M₂).map (eval u)=M₁.map (eval u)*M₂.map (eval u) := by
-    ext i j
-    simp only [Matrix.map_apply,Matrix.mul_apply,map_sum,map_mul]
-  have hmAdd {S T : Type}
-      (M₁ M₂ : Matrix S T (MvPolynomial (Param I J w) ℂ)) :
-      (M₁+M₂).map (eval u)=M₁.map (eval u)+M₂.map (eval u) := by
-    ext i j
-    simp only [Matrix.map_apply,Matrix.add_apply,map_add]
-  have hmSub {S T : Type}
-      (M₁ M₂ : Matrix S T (MvPolynomial (Param I J w) ℂ)) :
-      (M₁-M₂).map (eval u)=M₁.map (eval u)-M₂.map (eval u) := by
-    ext i j
-    simp only [Matrix.map_apply,Matrix.sub_apply,map_sub]
-  have hm22 : (D22 (I:=I) (J:=J) w).map (eval u)=A₂₂ := by
-    change (D22 w).map (eval u)=A₂₂
-    calc
-      _ = H₀+L₀*A₁₂+(A₂₁-L₀*A₁₁)*R₀ := by
-        simp only [D22,hmAdd,hmSub,hmMul,hmapL,hmapR,hmH,hm11,hm12,hm21]
-      _ = _ := reconstruct_core L₀ R₀ A₁₁ A₁₂ A₂₁ A₂₂
-  have hBR : (Bp (I:=I) (J:=J) w * R w).map (eval u)=B₀*R₀ := by
-    rw [hmMul,hmapB,hmapR]
-  have hLC : (L (I:=I) (J:=J) w * Cp w).map (eval u)=L₀*C₀ := by
-    rw [hmMul,hmapL,hmapC]
+  have hBentry (i : I) (j : Fin B.transpose.rank) : eval u (Bp w i j)=B₀ i j :=
+    congrFun (congrFun hmapB i) j
+  have hCentry (i : Fin C.rank) (j : J) : eval u (Cp w i j)=C₀ i j :=
+    congrFun (congrFun hmapC i) j
+  have hLentry (i : Out f) (j : Fin C.rank) : eval u (L w i j)=L₀ i j :=
+    congrFun (congrFun hmapL i) j
+  have hRentry (i : Fin B.transpose.rank) (j : Out e) : eval u (R w i j)=R₀ i j :=
+    congrFun (congrFun hmapR i) j
+  have h11 (i : Fin C.rank) (j : Fin B.transpose.rank) : eval u (D11 w i j)=A₁₁ i j :=
+    congrFun (congrFun hm11 i) j
+  have h12 (i : Fin C.rank) (j : Out e) : eval u (D12 w i j)=A₁₂ i j :=
+    congrFun (congrFun hm12 i) j
+  have h21 (i : Out f) (j : Fin B.transpose.rank) : eval u (D21 w i j)=A₂₁ i j :=
+    congrFun (congrFun hm21 i) j
+  have hHe (i : Out f) (j : Out e) : eval u (H w i j)=H₀ i j :=
+    congrFun (congrFun hmH i) j
+  have hBR (i : I) (j : Out e) : eval u ((Bp w * R w) i j)=(B₀*R₀) i j := by
+    change eval u (∑ k : Fin B.transpose.rank,Bp w i k*R w k j)=
+      ∑ k : Fin B.transpose.rank,B₀ i k*R₀ k j
+    simp only [map_sum,map_mul,hBentry,hRentry]
+  have hLC (i : Out f) (j : J) : eval u ((L w * Cp w) i j)=(L₀*C₀) i j := by
+    change eval u (∑ k : Fin C.rank,L w i k*Cp w k j)=
+      ∑ k : Fin C.rank,L₀ i k*C₀ k j
+    simp only [map_sum,map_mul,hLentry,hCentry]
+  have hm22 (i : Out f) (j : Out e) : eval u (D22 w i j)=A₂₂ i j := by
+    change eval u (H w i j+(∑ k : Fin C.rank,L w i k*D12 w k j)+
+      ∑ k : Fin B.transpose.rank,(D21 w i k-(∑ l : Fin C.rank,L w i l*D11 w l k))*R w k j)=_
+    simp only [map_add,map_sub,map_sum,map_mul,hHe,hLentry,h12,h21,h11,hRentry]
+    exact congrFun (congrFun (reconstruct_core L₀ R₀ A₁₁ A₁₂ A₂₁ A₂₂) i) j
   have hEval : (reordered (I:=I) (J:=J) w).map (eval u)=M.submatrix E F := by
     rw [hM]
     ext i j
     rcases i with i|i|i <;> rcases j with j|j|j
-    all_goals simp only [reordered,ZeroCornerStripRank.expanded,ZeroCornerStripRank.stack,
-      Matrix.map_apply,Matrix.fromBlocks_apply₁₁,Matrix.fromBlocks_apply₁₂,
-      Matrix.fromBlocks_apply₂₁,Matrix.fromBlocks_apply₂₂,Sum.elim_inl,Sum.elim_inr,map_zero]
-    all_goals first
-      | rfl
-      | exact congrFun (congrFun hmapB _) _
-      | exact congrFun (congrFun hmapC _) _
-      | exact congrFun (congrFun hm11 _) _
-      | exact congrFun (congrFun hm12 _) _
-      | exact congrFun (congrFun hm21 _) _
-      | exact congrFun (congrFun hm22 _) _
-      | exact congrFun (congrFun hBR _) _
-      | exact congrFun (congrFun hLC _) _
+    · change eval u 0=0
+      exact map_zero _
+    · exact hBentry i j
+    · exact hBR i j
+    · exact hCentry i j
+    · exact h11 i j
+    · exact h12 i j
+    · exact hLC i j
+    · exact h21 i j
+    · exact hm22 i j
   have hzU : z ≤ Fintype.card U-C.rank := by
     have H := H₀.rank_le_card_height
     rw [MultiRadialFiniteCover.outside_card] at H

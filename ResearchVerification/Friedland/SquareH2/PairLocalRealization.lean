@@ -132,8 +132,7 @@ theorem realize [Fintype I] [Fintype J] [Fintype R]
       X (outgoing label o i) l=scale (outgoing label o i)*dir 0 l := by
     have hb := (first l).property
     have H : first.symm ⟨(first l).val,hb⟩=l := first.symm_apply_apply l
-    have hn : b ≠ b+1 := by omega
-    simp [X,xp,hout o i,hb,hn,w,H]
+    simp [X,xp,hout o i,hb,w,H]
   have hYown (i : K) : Y (own label i)=ownY (U:=U) i := by
     funext j
     simp [Y,own]
