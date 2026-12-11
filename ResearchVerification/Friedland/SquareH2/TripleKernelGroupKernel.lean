@@ -8,7 +8,7 @@ open scoped BigOperators Classical
 
 variable {m d E : ℕ}
 
-abbrev Ker (s t : Fin m → ℂ) (u : Param m d E → ℂ) :=
+noncomputable abbrev Ker (s t : Fin m → ℂ) (u : Param m d E → ℂ) :=
   LinearMap.ker («partial» s t u).transpose.mulVecLin
 
 /-- Each column is literally one evaluation of the corresponding
@@ -27,19 +27,19 @@ theorem column_eval (s t : Fin m → ℂ) (u : Param m d E → ℂ)
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
-    by_cases h : l=q.1 <;> simp [«partial»,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
+    by_cases h : l=q.1 <;> simp [«partial»,tangent,EvenBorderWitness.unit,h,eq_comm]; ring
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
-    by_cases h : j=q.2.1 <;> simp [«partial»,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
+    by_cases h : j=q.2.1 <;> simp [«partial»,tangent,EvenBorderWitness.unit,h,eq_comm]; ring
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
-    by_cases h : k=q.2.2 <;> simp [«partial»,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
+    by_cases h : k=q.2.2 <;> simp [«partial»,tangent,EvenBorderWitness.unit,h,eq_comm]; ring
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
-    by_cases h : l=q.1 <;> simp [«partial»,EvenBorderWitness.unit,h,eq_comm] <;> ring
+    by_cases h : l=q.1 <;> simp [«partial»,EvenBorderWitness.unit,h,eq_comm]; ring
 
 theorem mem_of_tests (s t : Fin m → ℂ) (u : Param m d E → ℂ)
     (F : Tensor (Fin m))
@@ -56,7 +56,9 @@ theorem mem_of_tests (s t : Fin m → ℂ) (u : Param m d E → ℂ)
   · exact hown.1 p _
   · exact hown.2.1 p _
   · exact hown.2.2 p _
-  · rw [EvenBorderWitness.eval_first]
+  · change eval3 F (EvenBorderWitness.unit l)
+        (fun i => ext u (r,.inl i)) (fun i => ext u (r,.inr i))=0
+    rw [EvenBorderWitness.eval_first]
     exact hrad r l
 
 theorem tests_of_mem (s t : Fin m → ℂ) (u : Param m d E → ℂ)
@@ -73,7 +75,10 @@ theorem tests_of_mem (s t : Fin m → ℂ) (u : Param m d E → ℂ)
     exact H (.inl c)
   · intro r l
     have hc := H (.inr (r,l))
-    rw [column_eval,EvenBorderWitness.eval_first] at hc
+    rw [column_eval] at hc
+    change eval3 F (EvenBorderWitness.unit l)
+      (fun i => ext u (r,.inl i)) (fun i => ext u (r,.inr i))=0 at hc
+    rw [EvenBorderWitness.eval_first] at hc
     exact hc
 
 theorem normalized_of_mem (s t : Fin m → ℂ) (u : Param m d E → ℂ)

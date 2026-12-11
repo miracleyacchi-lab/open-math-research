@@ -11,7 +11,7 @@ namespace ResearchVerification.Friedland.SquareH2.StructuredChartScaling
 
 open Matrix MvPolynomial
 open NormalizedChartExclusion
-open scoped BigOperators Classical
+open scoped BigOperators Matrix Classical
 
 variable {I J U V S : Type} {T : S → Type} {h x y z : ℕ}
 
@@ -169,8 +169,8 @@ theorem zero_scale (w : Pattern U V x y z) (u : Param I J w → ℂ) (a : ℂ) :
     simp only [map_add,map_sub,map_sum,map_mul,hHe,h12sum,hRsum]
     ring
   have hBR (i : I) (j : Out w.e) :
-      eval v (((Bp (I:=I) (J:=J) w)*ZeroCornerCharts.R w) i j)=
-        a*eval u (((Bp (I:=I) (J:=J) w)*ZeroCornerCharts.R w) i j) := by
+      eval v (((Bp (I:=I) (J:=J) w)*ZeroCornerCharts.R (I:=I) (J:=J) w : Matrix I (Out w.e) (MvPolynomial (Param I J w) ℂ)) i j)=
+        a*eval u (((Bp (I:=I) (J:=J) w)*ZeroCornerCharts.R (I:=I) (J:=J) w : Matrix I (Out w.e) (MvPolynomial (Param I J w) ℂ)) i j) := by
     change eval v (∑ k : Fin x,Bp w i k*ZeroCornerCharts.R w k j)=
       a*eval u (∑ k : Fin x,Bp w i k*ZeroCornerCharts.R w k j)
     simp only [map_sum,map_mul]
@@ -180,8 +180,8 @@ theorem zero_scale (w : Pattern U V x y z) (u : Param I J w → ℂ) (a : ℂ) :
     rw [hBe,hRe]
     ring
   have hLC (i : Out w.f) (j : J) :
-      eval v (((L (I:=I) (J:=J) w)*Cp w) i j)=
-        a*eval u (((L (I:=I) (J:=J) w)*Cp w) i j) := by
+      eval v (((L (I:=I) (J:=J) w)*Cp (I:=I) (J:=J) w : Matrix (Out w.f) J (MvPolynomial (Param I J w) ℂ)) i j)=
+        a*eval u (((L (I:=I) (J:=J) w)*Cp (I:=I) (J:=J) w : Matrix (Out w.f) J (MvPolynomial (Param I J w) ℂ)) i j) := by
     change eval v (∑ k : Fin y,L w i k*Cp w k j)=
       a*eval u (∑ k : Fin y,L w i k*Cp w k j)
     simp only [map_sum,map_mul]

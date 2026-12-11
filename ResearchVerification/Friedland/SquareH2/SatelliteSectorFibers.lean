@@ -266,26 +266,25 @@ theorem jet_key_iff (L : Layout) (S : Block L) (hs : isSatellite L S)
   · subst i
     by_cases hj : j=anchorBlock L
     · subst j
-      simp_all [key]
-      <;> aesop
+      simp_all [key]; aesop
     · by_cases hjs : isSatellite L j
-      · simp_all [key] <;> aesop
+      · simp_all [key]
       · have hjS : j≠S := fun H => hjs (H.symm ▸ hs)
-        simp_all [key] <;> aesop
+        simp_all [key]
   · by_cases hj : j=anchorBlock L
     · subst j
       by_cases his : isSatellite L i
-      · simp_all [key] <;> aesop
+      · simp_all [key]
       · have hiS : i≠S := fun H => his (H.symm ▸ hs)
-        simp_all [key] <;> aesop
+        simp_all [key]
     · by_cases hij : i=j
       · subst j
         by_cases his : isSatellite L i
-        · simp_all [key] <;> aesop
+        · simp_all [key]
         · have hiS : i≠S := fun H => his (H.symm ▸ hs)
-          simp_all [key] <;> aesop
+          simp_all [key]
       · have h : ¬(i=j ∧ isSatellite L i) := fun H => hij H.1
-        simp_all [key] <;> aesop
+        simp_all [key]; aesop
 
 theorem jet_self (L : Layout) (S : Block L) (hs : isSatellite L S) :
     key L (S,S)=.inr S :=
@@ -350,7 +349,7 @@ theorem push_jet (L : Layout) (S : Block L) (hs : isSatellite L S)
         (if p=(A,S) then g p else 0)+
         (if p=(S,A) then g p else 0)+
         (if S=residualBlock L ∧ p=(A,A) then g p else 0) := by
-    rw [jet_fiber L S hs]
+    simp only [jet_fiber L S hs]
     by_cases h₁ : p=(S,S)
     · subst p
       simp [A,hn,Prod.mk.injEq]

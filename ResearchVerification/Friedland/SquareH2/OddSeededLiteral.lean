@@ -25,8 +25,8 @@ def factors (p : Plan) : Array Data := Id.run do
   let g := NumpyPCG64.init (2026120907+p.a*100003+p.m)
   let (y,g) := NumpyPCG64.draw g (p.r*p.m)
   let (z,g) := NumpyPCG64.draw g (p.r*p.m)
-  let yy := y.map (fun j => (j:ℤ))
-  let zz := z.map (fun j => (j:ℤ))
+  let yy := y.map (fun (j : ℕ) => (j : ℤ))
+  let zz := z.map (fun (j : ℕ) => (j : ℤ))
   let mut rng := g
   let mut data : Array Data := #[]
   for i in [:p.ks.size] do
