@@ -1,4 +1,4 @@
-name: Square H2 packed Local0 product pilot (not full verification)
+name: Square H2 packed remaining products (not full verification)
 on:
   push:
     branches: [main]
@@ -16,8 +16,31 @@ jobs:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - block: '1'
+            module: OddHeadCore912PackedLocal1
+            suffixes: borderProduct residualProduct
+          - block: '2'
+            module: OddHeadCore912PackedLocal2
+            suffixes: borderProduct residualProduct
+          - block: '3'
+            module: OddHeadCore912PackedLocal3
+            suffixes: borderProduct residualProduct
+          - block: stack
+            module: OddHeadCore912PackedStack
+            suffixes: stackProduct
+          - block: cross
+            module: OddHeadCore912FixedCrosses
+            suffixes: crosses
     env:
       LEAN_NUM_THREADS: '1'
+      BLOCK: ${{ matrix.block }}
+      MODULE: ResearchVerification.Friedland.SquareH2.${{ matrix.module }}
+      SUFFIXES: ${{ matrix.suffixes }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,33 +72,36 @@ jobs:
           dst=ResearchVerification/Friedland/SquareH2
           original="$root/head-core-fixed-port/OddHeadCore912Fixed.lean"
           node "$root/fixed-anchor-checkpoint-build/split.mjs" "$original" "$dst"
-          for name in FixedHeadCoreCheck PackedRectangular1009 OddHeadCore912PackedLocal0; do
+          for name in FixedHeadCoreCheck PackedRectangular1009; do
             test ! -e "$dst/$name.lean"
           done
           cp "$root/head-core-fixed-port/FixedHeadCoreCheck.lean" "$dst/FixedHeadCoreCheck.lean"
           cp "$root/packed-local0/PackedRectangular1009.lean" "$dst/PackedRectangular1009.lean"
-          python3 "$root/packed-local0/packed_audit.py" --source "$original" --emit "$dst/OddHeadCore912PackedLocal0.lean"
-      - name: Strict generic product checker
+          if [ "$BLOCK" != cross ]; then
+            target="$dst/${MODULE##*.}.lean"
+            test ! -e "$target"
+            python3 "$root/packed-local0/packed_remaining.py" --source "$original" --block "$BLOCK" --emit "$target"
+          fi
+      - name: Strict concrete product and target axiom audit
         shell: bash
         run: |
           set -euo pipefail
-          module=ResearchVerification.Friedland.SquareH2.PackedRectangular1009
+          module="$MODULE"
+          theorem_ns="$module"
+          if [ "$BLOCK" = cross ]; then
+            theorem_ns=ResearchVerification.Friedland.SquareH2.OddHeadCore912Fixed
+          fi
           time lake build --wfail "+$module"
           lake env leanchecker "$module"
-          echo CHECKPOINT_GENERIC_KERNEL_OK
-      - name: Strict concrete Local0 products and axiom audit
-        shell: bash
-        run: |
-          set -euo pipefail
-          module=ResearchVerification.Friedland.SquareH2.OddHeadCore912PackedLocal0
-          time lake build --wfail "+$module"
-          lake env leanchecker "$module"
-          printf 'import %s\n#print axioms %s.borderProduct\n#print axioms %s.residualProduct\n' "$module" "$module" "$module" > "$RUNNER_TEMP/ExactTargetAxioms.lean"
+          printf 'import %s\n' "$module" > "$RUNNER_TEMP/ExactTargetAxioms.lean"
+          for suffix in $SUFFIXES; do
+            printf '#print axioms %s.%s\n' "$theorem_ns" "$suffix" >> "$RUNNER_TEMP/ExactTargetAxioms.lean"
+          done
           lake env lean "$RUNNER_TEMP/ExactTargetAxioms.lean" | tee "$RUNNER_TEMP/target-axioms.txt"
-          python3 - "$RUNNER_TEMP/target-axioms.txt" "$module" <<'PY'
+          python3 - "$RUNNER_TEMP/target-axioms.txt" "$theorem_ns" $SUFFIXES <<'PY'
           import re, sys
           s=open(sys.argv[1]).read()
-          for suffix in ('borderProduct','residualProduct'):
+          for suffix in sys.argv[3:]:
               name=sys.argv[2]+'.'+suffix
               m=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",s,re.S)
               if not m:
