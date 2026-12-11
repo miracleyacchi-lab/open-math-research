@@ -13,6 +13,8 @@ open EvenLiteralCertificate (Layout Data owner group scale valueAt)
 open EvenSeededReduced (Plan beginAt ownGroups ownLabels layout)
 open scoped Nat BigOperators
 
+variable {d m r : ℕ}
+
 def dim (i : ℕ) : ℕ := if i=0 then 3 else 2
 
 /-- Exact original factor generation. Unlike the even generator the
@@ -161,7 +163,14 @@ theorem x_eval {I : Type} (block : I→ℕ) (b : ℕ)
   have hb := (e l).property
   unfold xInt xp
   rw [hb]
-  split_ifs <;> simp [valuation,hb,Int.cast_mul]
+  by_cases h₀ : owner L t=b
+  · rw [if_pos h₀.symm,if_pos h₀]
+    simp [valuation,hb]
+  · rw [if_neg (Ne.symm h₀),if_neg h₀]
+    by_cases h₁ : owner L t=b+1
+    · rw [if_pos h₁.symm,if_pos h₁]
+      simp [valuation,hb,Int.cast_mul]
+    · rw [if_neg (Ne.symm h₁),if_neg h₁,map_zero,Int.cast_zero]
 
 def rowCell {I : Type} (block : I→ℕ) (b : ℕ)
     (e : Fin d ≃ {i : I // block i=b}) :
@@ -194,9 +203,9 @@ theorem entry_eq {I : Type} [Fintype I] [DecidableEq I]
   · simp [entry,embedCol,rowCell,ActualLocalMatrixBridge.cellEquiv,atom,he,
       yp,zp,valuation,Int.cast_mul]
   · simp [entry,embedCol,rowCell,ActualLocalMatrixBridge.cellEquiv,atom,
-      x_eval,yp,zp,valuation,Int.cast_mul]
+      x_eval,zp,valuation,Int.cast_mul]
   · simp [entry,embedCol,rowCell,ActualLocalMatrixBridge.cellEquiv,atom,
-      x_eval,yp,zp,valuation,Int.cast_mul]
+      x_eval,yp,valuation,Int.cast_mul]
   · simp [entry,embedCol,rowCell,ActualLocalMatrixBridge.cellEquiv,atom,
       x_eval,yp,zp,valuation,Int.cast_mul,Int.cast_sub]
 

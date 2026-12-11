@@ -83,10 +83,10 @@ theorem local_surj {s m r : ℕ} (L : Layout) (d : Data) (b : Fin s)
     (hr : 0<r)
     (h : TransposeMinor1009.check (minor (m:=m) L d b.val hr)=true) :
     ∃ v : P (Fin (2*s)) (Fin m) (Fin m) (Fin r) ℕ → ℂ,
-      Function.Surjective ((localMatrix (J:=Fin m) (C:=Fin m) block
+      Function.Surjective ((localMatrix (J:=Fin m) (C:=Fin m) (block (s:=s))
         (owner L) (group L) (fun t : Fin r => (scale L t:ℂ)) b.val).map (eval v)).mulVec := by
   classical
-  let M := (localMatrix (J:=Fin m) (C:=Fin m) block
+  let M := (localMatrix (J:=Fin m) (C:=Fin m) (block (s:=s))
     (owner L) (group L) (fun t : Fin r => (scale L t:ℂ)) b.val).map (eval (valuation d))
   let e := (rowCode m).symm.trans (rowCell b)
   let c (j : Fin (2*(m*m))) := embedCol b (colAt d hr j)
@@ -100,7 +100,7 @@ theorem bounded_of_plan (s : ℕ) (p : Plan) (hr : 0<p.r) (hm : 0<p.m)
     (h : ∀ b : Fin s,verified p b.val hr hm=true) :
     SquareWidthAnchors.BoundedSquare (2*s) p.m := by
   have H : ∀ b : Fin s, ∃ v : P (Fin (2*s)) (Fin p.m) (Fin p.m) (Fin p.r) ℕ → ℂ,
-      Function.Surjective ((localMatrix (J:=Fin p.m) (C:=Fin p.m) block
+      Function.Surjective ((localMatrix (J:=Fin p.m) (C:=Fin p.m) (block (s:=s))
         (owner (layout p)) (group (layout p))
         (fun t : Fin p.r => (scale (layout p) t:ℂ)) b.val).map (eval v)).mulVec := by
     intro b
@@ -110,7 +110,7 @@ theorem bounded_of_plan (s : ℕ) (p : Plan) (hr : 0<p.r) (hm : 0<p.m)
     unfold block
     have hi := i.isLt
     omega
-  have hs := GroupedPolynomialAssembly.assemble s block (owner (layout p))
+  have hs := GroupedPolynomialAssembly.assemble s (block (s:=s)) (owner (layout p))
     (group (layout p)) (fun t : Fin p.r => (scale (layout p) t:ℂ)) Hb H
   rw [he] at hs
   exact GenericSquareGrowth.bounded_of_spans _ _ hs

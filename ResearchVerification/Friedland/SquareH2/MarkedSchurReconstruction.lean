@@ -175,7 +175,9 @@ theorem eval_numerator (Q : Matrix I I (MvPolynomial P ℂ)) (r e : Fin c ↪ I)
       clearedBlocks (a.map (eval v)) (b.map (eval v)) (d.map (eval v)) (Z.map (eval v)) := by
     rw [Matrix.map_add,eval_smul,Matrix.fromBlocks_map,Matrix.fromBlocks_map,
       Matrix.map_mul,Matrix.map_mul,hdet,hadj]
-    simp [clearedBlocks]
+    · simp [clearedBlocks]
+    · intro x y
+      exact map_add (eval v) x y
   rw [eval_liftA,eval_liftB,eval_liftC] at H
   ext i j
   exact congrFun (congrFun H ((SelectedSchurPivot.splitMarked (V:=U) r).symm i))
@@ -204,13 +206,19 @@ theorem cleared_scale {R C : Type} (s : ℂ)
     · subst c
       ext i j
       simp [Matrix.mul_apply]
-    · rw [Matrix.adjugate_smul,Fintype.card_fin,Matrix.smul_mul,Matrix.mul_smul,
-        smul_smul,Matrix.smul_mul,Matrix.mul_smul,smul_smul]
+    · rw [Matrix.adjugate_smul,Fintype.card_fin]
       have hp : s*(s^(c-1))*s=s^(c+1) := by
         calc
           _ = s^(1+(c-1)+1) := by rw [pow_add,pow_add,pow_one,pow_one]
           _ = _ := by congr 1; omega
-      rw [hp]
+      have hleft : (s • d)*(s^(c-1) • a.adjugate) =
+          (s*s^(c-1)) • (d*a.adjugate) := by
+        simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul]
+      calc
+        _ = ((s*s^(c-1)) • (d*a.adjugate))*(s • b) := by rw [hleft]
+        _ = (s*s^(c-1)*s) • (d*a.adjugate*b) := by
+          simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul]
+        _ = _ := by rw [hp]
   unfold clearedBlocks
   rw [Matrix.det_smul,Fintype.card_fin,block_smul,hcorr,smul_add]
   have hpow : (s^c*a.det)*s=s^(c+1)*a.det := by rw [pow_succ]; ring
@@ -271,16 +279,6 @@ theorem recovers [Fintype I] [Fintype U]
   let a := A (marked M) r e
   let b := B (marked M) r e (Xof M r)
   let d := C (marked M) r e (Yof M e)
-  have ha : (liftA Q r e).map (eval v)=a := by rw [eval_liftA,hQ]; rfl
-  have hb : (liftB Q r e X).map (eval v)=b := by rw [eval_liftB,hQ,hX]; rfl
-  have hc : (liftC Q r e Y).map (eval v)=d := by rw [eval_liftC,hQ,hY]; rfl
-  have hdet : eval v (liftA Q r e).det=a.det := by
-    rw [RingHom.map_det,RingHom.mapMatrix_apply,ha]
-  have hadj : (liftA Q r e).adjugate.map (eval v)=a.adjugate := by
-    rw [← RingHom.mapMatrix_apply,RingHom.map_adjugate,RingHom.mapMatrix_apply,ha]
-  have hprod : ((liftC Q r e Y)*(liftA Q r e).adjugate*(liftB Q r e X)).map
-      (eval v)=d*a.adjugate*b := by
-    rw [Matrix.map_mul,Matrix.map_mul,hc,hadj,hb]
   have htail : a.det • residual M r e+d*a.adjugate*b=a.det • Dof M r e := by
     change a.det • (Dof M r e-d*a⁻¹*b)+d*a.adjugate*b=_
     rw [smul_sub,← det_inv_eq_adjugate a hd,Matrix.mul_smul,Matrix.smul_mul]
@@ -294,26 +292,23 @@ theorem recovers [Fintype I] [Fintype U]
     · simp
     · simp
     · exact congrFun (congrFun htail i) j
-  have hmap :
-      ((liftA Q r e).det • fromBlocks (liftA Q r e) (liftB Q r e X)
-          (liftC Q r e Y) Z+
-        fromBlocks 0 0 0 (liftC Q r e Y*(liftA Q r e).adjugate*liftB Q r e X)
-        ).map (eval v)=a.det • fromBlocks a b d (Dof M r e) := by
-    rw [← hblocks]
-    rw [Matrix.map_add,eval_smul,Matrix.fromBlocks_map,Matrix.fromBlocks_map,
-      ha,hb,hc,hZ,hdet,hprod]
-    simp
   have hM : M.submatrix (SelectedSchurPivot.splitMarked (V:=U) r)
       (SelectedSchurPivot.splitMarked (V:=U) e)=fromBlocks a b d (Dof M r e) :=
     reindex_eq M r e
+  rw [eval_numerator,hQ,hX,hY,hZ]
+  change (clearedBlocks a b d (residual M r e)).submatrix
+    (SelectedSchurPivot.splitMarked (V:=U) r).symm
+    (SelectedSchurPivot.splitMarked (V:=U) e).symm = _
+  unfold clearedBlocks
+  rw [hblocks,← hM]
   ext i j
-  let R := SelectedSchurPivot.splitMarked (V:=U) r
-  let E := SelectedSchurPivot.splitMarked (V:=U) e
-  have H := congrFun (congrFun hmap (R.symm i)) (E.symm j)
-  rw [← hM] at H
-  change eval v (numerator Q r e X Y Z i j)=a.det*M i j
-  simpa only [Matrix.map_apply,Matrix.smul_apply,Matrix.submatrix_apply,
-    Equiv.apply_symm_apply] using H
+  change a.det * M
+    ((SelectedSchurPivot.splitMarked (V:=U) r)
+      ((SelectedSchurPivot.splitMarked (V:=U) r).symm i))
+    ((SelectedSchurPivot.splitMarked (V:=U) e)
+      ((SelectedSchurPivot.splitMarked (V:=U) e).symm j)) =
+    a.det*M i j
+  rw [Equiv.apply_symm_apply,Equiv.apply_symm_apply]
 
 end Polynomial
 

@@ -304,10 +304,10 @@ theorem local_surj (L : Layout) (D : ReducedData) (b : Fin s) (hr : 0<r) (hm : 0
     (hN : normalized L D b.val r m hr) (hC : covers L D b.val hr hm)
     (hV : verified L D b.val r m hr hm=true) :
     ∃ v : P (Fin (2*s)) (Fin m) (Fin m) (Fin r) ℕ → ℂ,
-      Function.Surjective ((localMatrix (J:=Fin m) (C:=Fin m) block
+      Function.Surjective ((localMatrix (J:=Fin m) (C:=Fin m) (block (s:=s))
         (owner L) (group L) (fun t : Fin r => (scale L t:ℂ)) b.val).map (eval v)).mulVec := by
   classical
-  let M := (localMatrix (J:=Fin m) (C:=Fin m) block
+  let M := (localMatrix (J:=Fin m) (C:=Fin m) (block (s:=s))
     (owner L) (group L) (fun t : Fin r => (scale L t:ℂ)) b.val).map (eval (valuation D.factors))
   let e := rowCell (m:=m) b
   have hind : LinearIndependent ℂ M.row := by
@@ -315,7 +315,7 @@ theorem local_surj (L : Layout) (D : ReducedData) (b : Fin s) (hr : 0<r) (hm : 0
     intro c hc q
     let F : Row m → ℂ := c ∘ e
     have hcol (d : Col r m) : ∑ p,F p*(entry L D.factors b.val p d:ℂ)=0 := by
-      have H : (∑ p : LocalCell block b.val (Fin m) (Fin m),c p*M p (embedCol b d))=0 := by
+      have H : (∑ p : LocalCell (block (s:=s)) b.val (Fin m) (Fin m),c p*M p (embedCol b d))=0 := by
         simpa [Matrix.row] using congrFun hc (embedCol b d)
       calc
         _ = ∑ p : Row m,c (e p)*M (e p) (embedCol b d) := by
@@ -328,7 +328,7 @@ theorem local_surj (L : Layout) (D : ReducedData) (b : Fin s) (hr : 0<r) (hm : 0
     obtain ⟨p,hp⟩ := e.surjective q
     simpa only [F,Function.comp_apply,hp,Pi.zero_apply] using congrFun hz p
   have hdim : Module.finrank ℂ (LinearMap.range M.mulVecLin)=
-      Module.finrank ℂ (LocalCell block b.val (Fin m) (Fin m) → ℂ) := by
+      Module.finrank ℂ (LocalCell (block (s:=s)) b.val (Fin m) (Fin m) → ℂ) := by
     rw [Module.finrank_fintype_fun_eq_card]
     exact hind.rank_matrix
   exact ⟨valuation D.factors,LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq hdim)⟩
@@ -342,7 +342,7 @@ theorem bounded_of_certificates (s m r : ℕ) (hr : 0<r) (hm : 0<m)
     SquareWidthAnchors.BoundedSquare (2*s) m := by
   subst r
   apply GenericSquareGrowth.bounded_of_spans
-  apply GroupedPolynomialAssembly.assemble s block (owner L) (group L)
+  apply GroupedPolynomialAssembly.assemble s (block (s:=s)) (owner L) (group L)
     (fun t : Fin (SquareWidthAnchors.expected (2*s) m) => (scale L t:ℂ))
   · intro i
     unfold block

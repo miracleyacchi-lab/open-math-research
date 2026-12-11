@@ -34,6 +34,7 @@ noncomputable def kerCoeff (t : I → ℂ) (v : Points I U E → ℂ) :
       (Axis I U) (Axis I U) 2 :=
   fun k l i j => ((kerBasis t v k).val).val (l,i,j)
 
+omit [Fintype E] in
 theorem value_basis (t : I → ℂ) (v : Points I U E → ℂ) (F : Ker t v) :
     ProjectiveLinearRadial.value (kerCoeff t v) ((kerBasis t v).equivFun F)=
       fun l i j => F.val.val (l,i,j) := by

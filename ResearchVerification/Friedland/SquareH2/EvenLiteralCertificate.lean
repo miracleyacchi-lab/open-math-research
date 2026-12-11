@@ -37,7 +37,7 @@ def block (i : Fin (2*s)) : ℕ := i.val/2
 
 def first (b : Fin s) : Fin 2 ≃ {i : Fin (2*s) // block i=b.val} where
   toFun l := ⟨⟨2*b.val+l.val,by have hb := b.isLt; have hl := l.isLt; omega⟩,
-    by unfold block; have hl := l.isLt; omega⟩
+    by change (2*b.val+l.val)/2=b.val; have hl := l.isLt; omega⟩
   invFun i := ⟨i.val.val%2,Nat.mod_lt _ (by decide)⟩
   left_inv := by
     intro i
@@ -111,7 +111,7 @@ noncomputable def valuation (D : Data) : P (Fin (2*s)) (Fin m) (Fin m) (Fin r) �
 
 theorem x_eval (L : Layout) (D : Data) (b : Fin s) (t : Fin r) (l : Fin 2) :
     eval (valuation (s:=s) (m:=m) D)
-      (xp block (owner L) (group L) (fun t => (scale L t : ℂ)) t (first b l).val)=
+      (xp (block (s:=s)) (owner L) (group L) (fun t => (scale L t : ℂ)) t (first b l).val)=
         (xInt L D b.val t l : ℂ) := by
   have hb := (first b l).property
   have hmod : (first b l).val.val%2=l.val := by
@@ -120,12 +120,17 @@ theorem x_eval (L : Layout) (D : Data) (b : Fin s) (t : Fin r) (l : Fin 2) :
     omega
   unfold xInt xp
   rw [hb]
-  rw [show b.val=owner L t ↔ owner L t=b.val from eq_comm,
-    show b.val+1=owner L t ↔ owner L t=b.val+1 from eq_comm]
-  split_ifs <;> simp [valuation,hmod,Int.cast_mul]
+  by_cases h₀ : owner L t=b.val
+  · rw [if_pos h₀.symm,if_pos h₀]
+    simp only [eval_X,valuation,hmod]
+  · rw [if_neg (Ne.symm h₀),if_neg h₀]
+    by_cases h₁ : owner L t=b.val+1
+    · rw [if_pos h₁.symm,if_pos h₁]
+      simp only [map_mul,eval_C,eval_X,valuation,hmod,Int.cast_mul]
+    · rw [if_neg (Ne.symm h₁),if_neg h₁,map_zero,Int.cast_zero]
 
-def rowCell (b : Fin s) : Row m ≃ LocalCell block b.val (Fin m) (Fin m) :=
-  ActualLocalMatrixBridge.cellEquiv block b.val (first b) (Equiv.refl (Fin m))
+def rowCell (b : Fin s) : Row m ≃ LocalCell (block (s:=s)) b.val (Fin m) (Fin m) :=
+  ActualLocalMatrixBridge.cellEquiv (block (s:=s)) b.val (first b) (Equiv.refl (Fin m))
 
 def embedCol (b : Fin s) : Col r m → EqCol (Fin (2*s)) (Fin m) (Fin m) (Fin r)
   | .inl (t,.inl i) => .inl (t,.inl (first b i).val)
@@ -136,7 +141,7 @@ def embedCol (b : Fin s) : Col r m → EqCol (Fin (2*s)) (Fin m) (Fin m) (Fin r)
 column at the common polynomial specialization. -/
 theorem entry_eq (L : Layout) (D : Data) (b : Fin s) (q : Row m) (c : Col r m) :
     (entry L D b.val q c : ℂ)=
-      ((localMatrix (J:=Fin m) (C:=Fin m) block (owner L) (group L)
+      ((localMatrix (J:=Fin m) (C:=Fin m) (block (s:=s)) (owner L) (group L)
         (fun t : Fin r => (scale L t : ℂ)) b.val).map (eval (valuation D)))
           (rowCell b q) (embedCol b c) := by
   classical
@@ -151,9 +156,9 @@ theorem entry_eq (L : Layout) (D : Data) (b : Fin s) (q : Row m) (c : Col r m) :
   · simp [entry,embedCol,rowCell,ActualLocalMatrixBridge.cellEquiv,atom,he,
       yp,zp,valuation,Int.cast_mul]
   · simp [entry,embedCol,rowCell,ActualLocalMatrixBridge.cellEquiv,atom,
-      x_eval,yp,zp,valuation,Int.cast_mul]
+      x_eval,zp,valuation,Int.cast_mul]
   · simp [entry,embedCol,rowCell,ActualLocalMatrixBridge.cellEquiv,atom,
-      x_eval,yp,zp,valuation,Int.cast_mul]
+      x_eval,yp,valuation,Int.cast_mul]
   · simp [entry,embedCol,rowCell,ActualLocalMatrixBridge.cellEquiv,atom,
       x_eval,yp,zp,valuation,Int.cast_mul,Int.cast_sub]
 
@@ -161,13 +166,14 @@ theorem entry_eq (L : Layout) (D : Data) (b : Fin s) (q : Row m) (c : Col r m) :
 theorem local_surj (L : Layout) (D : Data) (b : Fin s) (hr : 0<r)
     (h : verified L D b.val r m hr=true) :
     ∃ v : P (Fin (2*s)) (Fin m) (Fin m) (Fin r) ℕ → ℂ,
-      Function.Surjective ((localMatrix (J:=Fin m) (C:=Fin m) block
+      Function.Surjective ((localMatrix (J:=Fin m) (C:=Fin m) (block (s:=s))
         (owner L) (group L) (fun t : Fin r => (scale L t : ℂ)) b.val).map (eval v)).mulVec := by
   classical
-  let M := (localMatrix (J:=Fin m) (C:=Fin m) block
+  let M := (localMatrix (J:=Fin m) (C:=Fin m) (block (s:=s))
     (owner L) (group L) (fun t : Fin r => (scale L t : ℂ)) b.val).map (eval (valuation D))
-  let e := (rowCode m).symm.trans (rowCell b)
-  let c (j : Fin (2*(m*m))) := embedCol b (colAt D hr j)
+  let e := (rowCode m).symm.trans (rowCell (m:=m) b)
+  let c (j : Fin (2*(m*m))) : EqCol (Fin (2*s)) (Fin m) (Fin m) (Fin r) :=
+    embedCol b (colAt D hr j)
   have hs := Matrix.mulVec_surjective_iff_isUnit.mpr
     (CompactElimination1009.complex_unit (minor (m:=m) L D b.val hr)
       (trace D (2*(m*m))) h)
@@ -195,7 +201,7 @@ theorem bounded_of_certificates (s m r : ℕ) (hr : 0<r)
     SquareWidthAnchors.BoundedSquare (2*s) m := by
   subst r
   apply GenericSquareGrowth.bounded_of_spans
-  apply GroupedPolynomialAssembly.assemble s block (owner L) (group L)
+  apply GroupedPolynomialAssembly.assemble s (block (s:=s)) (owner L) (group L)
     (fun t : Fin (SquareWidthAnchors.expected (2*s) m) => (scale L t : ℂ))
   · intro i
     unfold block
