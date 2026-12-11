@@ -1,0 +1,56 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "rank_stratified_incidence_defect_bound_complementary_bridge_and_all_fixed_residue_tails",
+  "mathematical_status": "Symbolic sufficient theorems using pinned actual partial-normal-jet lemma: generic bridge cokernel upper bound, reflection and positive-defect gate, all qualifying fixed-j prescribed-slack H2 tails, all-axis H3 extensions. Neither complete target solved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/partial-normal-jet-and-peeled-bridge/PROOF.md",
+      "commit": "65f284abd76fcba91df587e9092842132df31bc4",
+      "blob": "55af2c5e4bbd2cc43b35d400b417f3aaa744590a",
+      "role": "actual moment realization, diagonal completion and finite normal deformation; used as mathematical dependency"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/general-bridge-rank-and-symbolic-cross/PROOF.md",
+      "commit": "62b6f89db89fffb5a1bf373e33c65c39e012aede",
+      "blob": "8c7336f1c36d7649b37d4268239ad3bc37c8fda0",
+      "role": "prior bridge reflection, re-derived here"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/bounded-owner-farey-twolevel-and-dense-optimization/PROOF.md",
+      "blob": "1dbf80b627bb9ab819cc9e28554d26ce521e5a49",
+      "role": "named comparison gates"
+    }
+  ],
+  "verification": {
+    "family_arithmetic": 8366,
+    "H2_profiles": 566,
+    "H3_profiles": 7800,
+    "outside_previous_peeled_profiles": 468,
+    "abstract_bridge_ranks": 80,
+    "reflected_original_bridge_ranks": 80,
+    "actual_partial_normal_maps": 28,
+    "literal_partial_tangent_checks": 14,
+    "primes": [
+      1009,
+      1013
+    ],
+    "comparison": {
+      "scope": "5<=b<=1000",
+      "all": 497502,
+      "prior_named_union": 473415,
+      "new_union": 488951,
+      "added": 15536,
+      "slack_one_all": 127,
+      "slack_one_prior": 64,
+      "slack_one_new": 77
+    },
+    "archive_sha256": "a80460d4b3a4c917371665852d2e88f04a2210f11b9676921d208304acf6c2bb"
+  }
+}
