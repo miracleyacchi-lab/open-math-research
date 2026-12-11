@@ -52,7 +52,7 @@ theorem normalize_rank (X : Marks m d → Fin 3 → ℂ)
     (hY : IsUnit (basisMatrix Y).det) (hZ : IsUnit (basisMatrix Z).det)
     (hX : ∀ i : Fin m,X (.inl i) 0≠0) :
     (mixed X Y Z v).rank≤
-      (partial (slope X) (height X) (normalize X Y Z v)).rank := by
+      («partial» (slope X) (height X) (normalize X Y Z v)).rank := by
   classical
   let u := normalize X Y Z v
   let A := basisMatrix Y
@@ -199,7 +199,7 @@ The raw witness may be singular at the first m long factors;
 we perturb through one common nonzero polynomial, not by assuming
 that the supplied witness is already a basis. -/
 theorem normalized_rank (N : ℕ) (h : ∃ u : RawParam m d E → ℂ,N≤(rawMatrix u).rank) :
-    ∃ s t : Fin m → ℂ,∃ v : Param m d E → ℂ,N≤(partial s t v).rank := by
+    ∃ s t : Fin m → ℂ,∃ v : Param m d E → ℂ,N≤(«partial» s t v).rank := by
   classical
   obtain ⟨u,hu⟩ := h
   obtain ⟨P,hP,hgood⟩ := SatelliteOrderedPrefixAssembly.local_rank_open
@@ -246,7 +246,7 @@ noncomputable def normPoly (m d E : ℕ) :
     (fun q => X (.inr (.inr q)))
 
 theorem eval_normPoly (u : NormalParam m d E → ℂ) :
-    (normPoly m d E).map (eval u)=partial (normS u) (normT u) (normU u) := by
+    (normPoly m d E).map (eval u)=«partial» (normS u) (normT u) (normU u) := by
   unfold normPoly
   rw [eval_mixedPoly,partial_eq]
   congr 1
@@ -371,7 +371,7 @@ normalized bound AND all good secant conditions simultaneously. -/
 theorem good_normalized_rank (N : ℕ)
     (h : ∃ u : RawParam m d E → ℂ,N≤(rawMatrix u).rank) :
     ∃ s t : Fin m → ℂ,TripleUnmarkedCharts.Good s t ∧
-      ∃ v : Param m d E → ℂ,N≤(partial s t v).rank := by
+      ∃ v : Param m d E → ℂ,N≤(«partial» s t v).rank := by
   classical
   obtain ⟨s,t,v,hv⟩ := normalized_rank N h
   let w := pack s t v

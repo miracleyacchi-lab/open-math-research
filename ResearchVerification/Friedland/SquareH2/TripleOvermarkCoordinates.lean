@@ -24,7 +24,7 @@ noncomputable def mixed (X : Marks m d → Fin 3 → ℂ)
   | .inr (p,l) => if l=q.1 then v (p,.inl q.2.1)*v (p,.inr q.2.2) else 0
 
 theorem partial_eq (s t : Fin m → ℂ) (u : Param m d E → ℂ) :
-    partial s t u=mixed (ownX s t u) (ownY u) (ownZ u) (ext u) := rfl
+    «partial» s t u=mixed (ownX s t u) (ownY u) (ownZ u) (ext u) := rfl
 
 abbrev MixedKer (X : Marks m d → Fin 3 → ℂ)
     (Y Z : Marks m d → Fin m → ℂ) (v : Points m E → ℂ) :=

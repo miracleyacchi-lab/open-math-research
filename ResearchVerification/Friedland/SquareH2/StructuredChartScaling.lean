@@ -60,12 +60,16 @@ theorem marked_scale {d : S → ℕ} (e : MarkedBlockCharts.Pattern (T:=T) d)
   · subst t
     simp only [Matrix.map_apply,Matrix.smul_apply,smul_eq_mul,
       MarkedBlockCharts.chart_diag,eval_rename]
-    have H : rescale (markedWeight e) a u ∘ (Sigma.mk s)=
-        rescale (rowWeight (J:=T s) (e s)) a (u ∘ (Sigma.mk s)) := by
+    let emb : AffineRowRankChart.Param (J:=T s) (e s) → MarkedBlockCharts.Param e :=
+      fun q => ⟨s,q⟩
+    change eval (rescale (markedWeight e) a u ∘ emb) (AffineRowRankChart.chart (e s) i j)=
+      a*eval (u ∘ emb) (AffineRowRankChart.chart (e s) i j)
+    have H : rescale (markedWeight e) a u ∘ emb=
+        rescale (rowWeight (J:=T s) (e s)) a (u ∘ emb) := by
       funext q
       rfl
     rw [H]
-    exact row_scale (e s) (u ∘ Sigma.mk s) a i j
+    exact row_scale (e s) (u ∘ emb) a i j
   · simp [MarkedBlockCharts.chart_off e s t i j he]
 
 open ZeroCornerCharts in
@@ -113,40 +117,93 @@ theorem zero_scale (w : Pattern U V x y z) (u : Param I J w → ℂ) (a : ℂ) :
     change eval (rescale (rowWeight w.h) a (u ∘ liftH w))
       (AffineRowRankChart.chart w.h i j)=_
     exact row_scale w.h (u ∘ liftH w) a i j
-  have h22 : (D22 (I:=I) (J:=J) w).map (eval v)=a • (D22 w).map (eval u) := by
-    unfold D22
-    rw [Matrix.map_add,Matrix.map_add,Matrix.map_mul,Matrix.map_mul,
-      Matrix.map_sub,Matrix.map_mul,hH,hL,hR,h11,h12,h21]
-    rw [Matrix.map_add,Matrix.map_add,Matrix.map_mul,Matrix.map_mul,
-      Matrix.map_sub,Matrix.map_mul]
-    simp only [Matrix.mul_smul,Matrix.smul_mul,smul_sub,smul_add]
-  have hBR : ((Bp (I:=I) (J:=J) w)*ZeroCornerCharts.R w).map (eval v)=
-      a • ((Bp w)*ZeroCornerCharts.R w).map (eval u) := by
-    rw [Matrix.map_mul,hB,hR,Matrix.smul_mul,Matrix.map_mul]
-  have hLC : ((L (I:=I) (J:=J) w)*Cp w).map (eval v)=
-      a • ((L w)*Cp w).map (eval u) := by
-    rw [Matrix.map_mul,hL,hC,Matrix.mul_smul,Matrix.map_mul]
-  have hfull : (reordered (I:=I) (J:=J) w).map (eval v)=
-      a • (reordered w).map (eval u) := by
-    ext i j
+  have hBe (i : I) (j : Fin x) : eval v (Bp w i j)=a*eval u (Bp w i j) :=
+    congrFun (congrFun hB i) j
+  have hCe (i : Fin y) (j : J) : eval v (Cp w i j)=a*eval u (Cp w i j) :=
+    congrFun (congrFun hC i) j
+  have hRe (i : Fin x) (j : Out w.e) :
+      eval v (ZeroCornerCharts.R w i j)=eval u (ZeroCornerCharts.R w i j) :=
+    congrFun (congrFun hR i) j
+  have hLe (i : Out w.f) (j : Fin y) : eval v (L w i j)=eval u (L w i j) :=
+    congrFun (congrFun hL i) j
+  have h11e (i : Fin y) (j : Fin x) : eval v (D11 w i j)=a*eval u (D11 w i j) :=
+    congrFun (congrFun h11 i) j
+  have h12e (i : Fin y) (j : Out w.e) : eval v (D12 w i j)=a*eval u (D12 w i j) :=
+    congrFun (congrFun h12 i) j
+  have h21e (i : Out w.f) (j : Fin x) : eval v (D21 w i j)=a*eval u (D21 w i j) :=
+    congrFun (congrFun h21 i) j
+  have hHe (i : Out w.f) (j : Out w.e) : eval v (H w i j)=a*eval u (H w i j) :=
+    congrFun (congrFun hH i) j
+  have h12sum (i : Out w.f) (j : Out w.e) :
+      (∑ k : Fin y,eval v (L w i k)*eval v (D12 w k j))=
+        a*(∑ k : Fin y,eval u (L w i k)*eval u (D12 w k j)) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [hLe,h12e]
+    ring
+  have h11sum (i : Out w.f) (j : Fin x) :
+      (∑ k : Fin y,eval v (L w i k)*eval v (D11 w k j))=
+        a*(∑ k : Fin y,eval u (L w i k)*eval u (D11 w k j)) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [hLe,h11e]
+    ring
+  have hRsum (i : Out w.f) (j : Out w.e) :
+      (∑ k : Fin x,(eval v (D21 w i k)-(∑ l : Fin y,eval v (L w i l)*eval v (D11 w l k)))*
+        eval v (ZeroCornerCharts.R w k j))=
+        a*(∑ k : Fin x,(eval u (D21 w i k)-(∑ l : Fin y,eval u (L w i l)*eval u (D11 w l k)))*
+          eval u (ZeroCornerCharts.R w k j)) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [h21e,h11sum,hRe]
+    ring
+  have h22 (i : Out w.f) (j : Out w.e) : eval v (D22 w i j)=a*eval u (D22 w i j) := by
+    change eval v (H w i j+(∑ k : Fin y,L w i k*D12 w k j)+
+      ∑ k : Fin x,(D21 w i k-(∑ l : Fin y,L w i l*D11 w l k))*ZeroCornerCharts.R w k j)=
+      a*eval u (H w i j+(∑ k : Fin y,L w i k*D12 w k j)+
+      ∑ k : Fin x,(D21 w i k-(∑ l : Fin y,L w i l*D11 w l k))*ZeroCornerCharts.R w k j)
+    simp only [map_add,map_sub,map_sum,map_mul,hHe,h12sum,hRsum]
+    ring
+  have hBR (i : I) (j : Out w.e) :
+      eval v (((Bp (I:=I) (J:=J) w)*ZeroCornerCharts.R w) i j)=
+        a*eval u (((Bp (I:=I) (J:=J) w)*ZeroCornerCharts.R w) i j) := by
+    change eval v (∑ k : Fin x,Bp w i k*ZeroCornerCharts.R w k j)=
+      a*eval u (∑ k : Fin x,Bp w i k*ZeroCornerCharts.R w k j)
+    simp only [map_sum,map_mul]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [hBe,hRe]
+    ring
+  have hLC (i : Out w.f) (j : J) :
+      eval v (((L (I:=I) (J:=J) w)*Cp w) i j)=
+        a*eval u (((L (I:=I) (J:=J) w)*Cp w) i j) := by
+    change eval v (∑ k : Fin y,L w i k*Cp w k j)=
+      a*eval u (∑ k : Fin y,L w i k*Cp w k j)
+    simp only [map_sum,map_mul]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [hLe,hCe]
+    ring
+  have hfull (i : I ⊕ (Fin y ⊕ Out w.f)) (j : J ⊕ (Fin x ⊕ Out w.e)) :
+      eval v (reordered w i j)=a*eval u (reordered w i j) := by
     rcases i with i|i|i <;> rcases j with j|j|j
-    all_goals simp only [reordered,Matrix.map_apply,Matrix.smul_apply,smul_eq_mul,
-      Matrix.fromBlocks_apply₁₁,Matrix.fromBlocks_apply₁₂,
-      Matrix.fromBlocks_apply₂₁,Matrix.fromBlocks_apply₂₂,Sum.elim_inl,Sum.elim_inr,
-      Matrix.zero_apply,map_zero,mul_zero]
-    all_goals first
-      | rfl
-      | exact congrFun (congrFun hB _) _
-      | exact congrFun (congrFun hC _) _
-      | exact congrFun (congrFun hBR _) _
-      | exact congrFun (congrFun hLC _) _
-      | exact congrFun (congrFun h11 _) _
-      | exact congrFun (congrFun h12 _) _
-      | exact congrFun (congrFun h21 _) _
-      | exact congrFun (congrFun h22 _) _
+    · change eval v 0=a*eval u 0
+      simp
+    · exact hBe i j
+    · exact hBR i j
+    · exact hCe i j
+    · exact h11e i j
+    · exact h12e i j
+    · exact hLC i j
+    · exact h21e i j
+    · exact h22 i j
   ext i j
-  exact congrFun (congrFun hfull
-    (((Equiv.refl I).sumCongr (SelectedSchurPivot.split w.f).symm) i))
+  exact hfull (((Equiv.refl I).sumCongr (SelectedSchurPivot.split w.f).symm) i)
     (((Equiv.refl J).sumCongr (SelectedSchurPivot.split w.e).symm) j)
 
 #print axioms row_scale

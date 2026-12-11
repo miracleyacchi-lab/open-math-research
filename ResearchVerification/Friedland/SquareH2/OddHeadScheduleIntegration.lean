@@ -18,7 +18,7 @@ def NormalizedOvermark : Prop :=
   ∀ m d E : ℕ,5≤m → 2*(m+d)≤3*m-2 →
     ∃ s t : Fin m → ℂ,TripleUnmarkedCharts.Good s t ∧
       ∃ u : Param m d E → ℂ,
-        min (3*m*m) ((m+d)*(2*m+1)+3*E)≤(partial s t u).rank
+        min (3*m*m) ((m+d)*(2*m+1)+3*E)≤(«partial» s t u).rank
 
 variable {G : Type} [Fintype G] {n : ℕ}
 
@@ -106,7 +106,7 @@ theorem local_head (hT : NormalizedOvermark) (b g : G → ℕ) (m : ℕ)
     simp only [Nat.card_fin]
   have hS : GroupedScheduleCapacity.carry L=S := rfl
   obtain ⟨s,t,hgood,u,hu⟩ := hT m d E (by omega) (by rw [hkd]; exact hg.own_le)
-  have hRank : 3*m*m-(3*B+S)≤(partial s t u).rank := by
+  have hRank : 3*m*m-(3*B+S)≤(«partial» s t u).rank := by
     apply (rank_target a m k B S htotal hg.carry
       (SquareGroupedArithmetic.rounding_bounds a m (by omega) hm).1).trans
     simpa only [hkd,E,r] using hu
@@ -129,7 +129,7 @@ theorem local_head (hT : NormalizedOvermark) (b g : G → ℕ) (m : ℕ)
       have hSzero : S=0 := by
         rw [← hS]
         simp [GroupedScheduleCapacity.carry,hzero]
-      have hfull : 3*m*m≤(partial s t u).rank := by
+      have hfull : 3*m*m≤(«partial» s t u).rank := by
         simpa [hz,hSzero] using hRank
       exact ⟨u,fun _ _ _ => 0,fun _ _ _ => 0,
         fun F ho hp _ => terminal s t u hfull F ho hp⟩

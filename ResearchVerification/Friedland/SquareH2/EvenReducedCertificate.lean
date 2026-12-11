@@ -147,7 +147,7 @@ theorem conditions_of_annihilator (L : Layout) (D : ReducedData) (b : ℕ)
     simp_rw [he] at H
     simp only [Fintype.sum_prod_type] at H
     rw [Finset.sum_eq_single a] at H
-    · simp only [if_pos rfl] at H
+    · simp only at H
       change (∑ u : Fin m,∑ v : Fin m,F (a,u,v)*
         (if u=j ∧ v=j then (1:ℂ) else 0))=0 at H
       rw [sum_units,mul_one] at H

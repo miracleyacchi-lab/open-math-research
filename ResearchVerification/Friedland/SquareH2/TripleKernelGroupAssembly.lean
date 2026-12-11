@@ -42,7 +42,7 @@ def ext (u : Param m d E → ℂ) : Points m E → ℂ := u ∘ Sum.inr
 
 /-- The complete literal partial tangent, with no outgoing points
 included in this matrix. -/
-noncomputable def partial (s t : Fin m → ℂ) (u : Param m d E → ℂ) :
+noncomputable def «partial» (s t : Fin m → ℂ) (u : Param m d E → ℂ) :
     Matrix ((Fin 3 × Fin m × Fin m)) (Col m d E) ℂ := by
   classical
   exact fun q c => match c with
@@ -74,26 +74,26 @@ noncomputable def poly (s t : Fin m → ℂ) :
   | .inr (r,l) => if l=q.1 then X (.inr (r,.inl q.2.1))*X (.inr (r,.inr q.2.2)) else 0
 
 theorem eval_poly (s t : Fin m → ℂ) (u : Param m d E → ℂ) :
-    (poly s t).map (eval u)=partial s t u := by
+    (poly s t).map (eval u)=«partial» s t u := by
   classical
   ext q c
   rcases c with ⟨p,l|j|k⟩|⟨r,l⟩
   · cases p <;> by_cases h : l=q.1 <;>
-      simp [poly,partial,tangent,ownY,ownZ,Matrix.map_apply,h]
+      simp [poly,«partial»,tangent,ownY,ownZ,Matrix.map_apply,h]
   · cases p <;> by_cases h : j=q.2.1 <;>
-      simp [poly,partial,tangent,ownX,ownZ,Matrix.map_apply,h]
+      simp [poly,«partial»,tangent,ownX,ownZ,Matrix.map_apply,h]
   · cases p <;> by_cases h : k=q.2.2 <;>
-      simp [poly,partial,tangent,ownX,ownY,Matrix.map_apply,h]
-  · by_cases h : l=q.1 <;> simp [poly,partial,ext,Matrix.map_apply,h]
+      simp [poly,«partial»,tangent,ownX,ownY,Matrix.map_apply,h]
+  · by_cases h : l=q.1 <;> simp [poly,«partial»,ext,Matrix.map_apply,h]
 
 abbrev Ker (s t : Fin m → ℂ) (u : Param m d E → ℂ) :=
-  LinearMap.ker (partial s t u).transpose.mulVecLin
+  LinearMap.ker («partial» s t u).transpose.mulVecLin
 
 /-- Each column is literally one evaluation of the corresponding
 original arm. This identity also fixes the transpose convention. -/
 theorem column_eval (s t : Fin m → ℂ) (u : Param m d E → ℂ)
     (F : Tensor (Fin m)) (c : Col m d E) :
-    (∑ q,F q*partial s t u q c)=
+    (∑ q,F q*«partial» s t u q c)=
       match c with
       | .inl (p,.inl l) => eval3 F (EvenBorderWitness.unit l) (ownY u p) (ownZ u p)
       | .inl (p,.inr (.inl j)) => eval3 F (ownX s t u p) (EvenBorderWitness.unit j) (ownZ u p)
@@ -105,19 +105,19 @@ theorem column_eval (s t : Fin m → ℂ) (u : Param m d E → ℂ)
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
-    by_cases h : l=q.1 <;> simp [partial,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
+    by_cases h : l=q.1 <;> simp [«partial»,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
-    by_cases h : j=q.2.1 <;> simp [partial,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
+    by_cases h : j=q.2.1 <;> simp [«partial»,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
-    by_cases h : k=q.2.2 <;> simp [partial,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
+    by_cases h : k=q.2.2 <;> simp [«partial»,tangent,EvenBorderWitness.unit,h,eq_comm] <;> ring
   · unfold eval3
     apply Finset.sum_congr rfl
     intro q _
-    by_cases h : l=q.1 <;> simp [partial,EvenBorderWitness.unit,h,eq_comm] <;> ring
+    by_cases h : l=q.1 <;> simp [«partial»,EvenBorderWitness.unit,h,eq_comm] <;> ring
 
 theorem mem_of_tests (s t : Fin m → ℂ) (u : Param m d E → ℂ)
     (F : Tensor (Fin m))
@@ -125,8 +125,8 @@ theorem mem_of_tests (s t : Fin m → ℂ) (u : Param m d E → ℂ)
     (hrad : Radial (ext u) F) : F ∈ Ker s t u := by
   rw [LinearMap.mem_ker]
   funext c
-  change (∑ q,partial s t u q c*F q)=0
-  rw [show (∑ q,partial s t u q c*F q)=(∑ q,F q*partial s t u q c) by
+  change (∑ q,«partial» s t u q c*F q)=0
+  rw [show (∑ q,«partial» s t u q c*F q)=(∑ q,F q*«partial» s t u q c) by
     apply Finset.sum_congr rfl
     intro q _
     exact mul_comm _ _,column_eval]
@@ -141,7 +141,7 @@ theorem tests_of_mem (s t : Fin m → ℂ) (u : Param m d E → ℂ)
     (F : Tensor (Fin m)) (h : F ∈ Ker s t u) :
     Conormal (ownX s t u) (ownY u) (ownZ u) F ∧ Radial (ext u) F := by
   have hz := LinearMap.mem_ker.mp h
-  have H (c : Col m d E) : (∑ q,F q*partial s t u q c)=0 := by
+  have H (c : Col m d E) : (∑ q,F q*«partial» s t u q c)=0 := by
     have hc := congrFun hz c
     simpa only [Matrix.mulVecLin_apply,Matrix.mulVec,dotProduct,Matrix.transpose_apply,
       Pi.zero_apply,mul_comm] using hc
@@ -164,16 +164,16 @@ theorem normalized_of_mem (s t : Fin m → ℂ) (u : Param m d E → ℂ)
 
 /-- The exact rank-nullity identity on the actual overmarked matrix. -/
 theorem corank (s t : Fin m → ℂ) (u : Param m d E → ℂ) :
-    Module.finrank ℂ (Ker s t u)+(partial s t u).rank=3*m*m := by
-  have h := ((partial s t u).transpose.mulVecLin).finrank_range_add_finrank_ker
-  change (partial s t u).transpose.rank+Module.finrank ℂ (Ker s t u)=
+    Module.finrank ℂ (Ker s t u)+(«partial» s t u).rank=3*m*m := by
+  have h := ((«partial» s t u).transpose.mulVecLin).finrank_range_add_finrank_ker
+  change («partial» s t u).transpose.rank+Module.finrank ℂ (Ker s t u)=
     Module.finrank ℂ (Fin 3 × Fin m × Fin m → ℂ) at h
   rw [Matrix.rank_transpose,Module.finrank_fintype_fun_eq_card,
     Fintype.card_prod,Fintype.card_prod,Fintype.card_fin,Fintype.card_fin] at h
   omega
 
 theorem capacity_of_rank (s t : Fin m → ℂ) (u : Param m d E → ℂ) (B S : ℕ)
-    (h : 3*m*m-(3*B+S)≤(partial s t u).rank) :
+    (h : 3*m*m-(3*B+S)≤(«partial» s t u).rank) :
     Module.finrank ℂ (Ker s t u)≤3*B+S := by
   have H := corank s t u
   omega
@@ -272,7 +272,7 @@ theorem detector (s t : Fin m → ℂ) (hgood : TripleUnmarkedCharts.Good s t)
     (hB : GroupedScheduleCapacity.outgoingCount g=B)
     (hS : GroupedScheduleCapacity.carry g=S)
     (hRank : ∃ u : Param m d E → ℂ,
-      3*m*m-(3*B+S)≤(partial s t u).rank)
+      3*m*m-(3*B+S)≤(«partial» s t u).rank)
     (hH : 0<H) (hHm : H≤m-1) (hneed : 2*G≤H)
     (htotal : 3*m+2≤m+d+E)
     (hgate : H*(2*m-H)≤m+d+E ∨ TripleLowRankCover.budget m H≤2*(d+E) ∨
@@ -352,7 +352,7 @@ theorem detector (s t : Fin m → ℂ) (hgood : TripleUnmarkedCharts.Good s t)
 /-- If there are no outgoing labels and the actual partial rank is
 full, no minrank premise is needed. -/
 theorem terminal (s t : Fin m → ℂ) (u : Param m d E → ℂ)
-    (hRank : 3*m*m≤(partial s t u).rank)
+    (hRank : 3*m*m≤(«partial» s t u).rank)
     (F : Tensor (Fin m))
     (ho : Conormal (ownX s t u) (ownY u) (ownZ u) F)
     (hr : Radial (ext u) F) : F=0 := by

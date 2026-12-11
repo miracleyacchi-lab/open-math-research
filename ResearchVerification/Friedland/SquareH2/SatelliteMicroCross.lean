@@ -40,20 +40,27 @@ noncomputable def microMatrix (D : Data 2 2 3 3 0) (u v : ℕ) :
 theorem micro_rank (D : Data 2 2 3 3 0) (hD : FullBasis D) (u v : ℕ) :
     (microMatrix D u v).rank=12*u*v := by
   classical
-  let _ : LinearOrder (Pair u v) := LinearOrder.lift' (fun p : Pair u v => (finProdFinEquiv p : Fin (u*v))) finProdFinEquiv.injective
-  have hi (i : Pair u v) :
-      LinearIndependent ℂ (SatelliteTriangularTiles.diagonalTile (microMatrix D u v) i).col := by
-    have H : SatelliteTriangularTiles.diagonalTile (microMatrix D u v) i=
-        (SatelliteCrossCertificates.matrix D).map (Int.castRingHom ℂ) := by
-      ext a b
-      simp [SatelliteTriangularTiles.diagonalTile,microMatrix,Matrix.map_apply]
-    rw [H]
-    exact hD.2
-  have H := SatelliteTriangularTiles.rank_eq (microMatrix D u v)
-    (fun i j h a b => by simp [microMatrix,ne_of_lt h]) hi
-  simp only [SatelliteCrossCertificates.Col,Fintype.card_sum,Fintype.card_prod,
-    Fintype.card_fin,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at H
-  simpa [Pair,Fintype.card_prod,mul_comm,mul_left_comm,mul_assoc] using H
+  have hcols : LinearIndependent ℂ (microMatrix D u v).col := by
+    rw [Fintype.linearIndependent_iff]
+    intro f hf c
+    have hlocal : (∑ k : SatelliteCrossCertificates.Col 2 2 3 3 0,
+        f ⟨c.1,k⟩ • ((SatelliteCrossCertificates.matrix D).map (Int.castRingHom ℂ)).col k)=0 := by
+      funext i
+      have H : (∑ q : cols u v, f q * microMatrix D u v ⟨c.1,i⟩ q)=0 := by
+        simpa [Matrix.col] using congrFun hf (⟨c.1,i⟩ : rows u v)
+      rw [Fintype.sum_sigma,Finset.sum_eq_single c.1] at H
+      · simpa [microMatrix,Matrix.col,Matrix.map_apply] using H
+      · intro d _ hd
+        apply Finset.sum_eq_zero
+        intro k _
+        simp [microMatrix,Ne.symm hd]
+      · intro h
+        exact (h (Finset.mem_univ c.1)).elim
+    exact Fintype.linearIndependent_iff.mp hD.2 (fun k => f ⟨c.1,k⟩) hlocal c.2
+  rw [SatellitePrefixRank.rank_of_injective _ (Matrix.mulVec_injective_iff.mpr hcols),
+    Fintype.card_sigma]
+  simp [cols,Pair,SatelliteCrossCertificates.Col,Fintype.card_prod,
+    Finset.sum_const,mul_comm,mul_left_comm,mul_assoc]
 
 set_option maxHeartbeats 2000000 in
 /-- Place each repeated copy on the same actual mark and long-axis
@@ -136,28 +143,58 @@ theorem macro_cross (L : Layout) (E : ℕ) (a b : Fin E → Block L)
     eval_pack L E a b x y z rad rad hy hz (fun _ _ _ => rfl) (fun _ _ _ => rfl)]
   rcases q with ⟨⟨p,q⟩,l,k,n⟩
   rcases c with ⟨⟨p',q'⟩,⟨s,j'⟩|⟨s,j'⟩|⟨s,j'⟩⟩
-  · by_cases hp : p'=p <;> by_cases hq : q'=q <;> by_cases hj : j'=n
-    all_goals
-      have he : ez (q',j')=ez (q,n) ↔ q'=q ∧ j'=n := by
-        constructor
-        · intro H
-          exact Prod.mk.inj (ez.injective H)
-        · rintro ⟨rfl,rfl⟩
-          rfl
-      simp [row,col,actual,ownEntry,microMatrix,SatelliteCrossCertificates.matrix,
-        hxR,y,ry,rx,extend2_apply,he,hp,hq,hj,Prod.mk.injEq,eq_comm,Int.cast_mul] <;>
-        simp_all
-  · by_cases hp : p'=p <;> by_cases hq : q'=q <;> by_cases hj : j'=k
-    all_goals
-      have he : ey (p',j')=ey (p,k) ↔ p'=p ∧ j'=k := by
-        constructor
-        · intro H
-          exact Prod.mk.inj (ey.injective H)
-        · rintro ⟨rfl,rfl⟩
-          rfl
-      simp [row,col,actual,ownEntry,microMatrix,SatelliteCrossCertificates.matrix,
-        hxS,z,sz,sx,extend2_apply,he,hp,hq,hj,Prod.mk.injEq,eq_comm,Int.cast_mul] <;>
-        simp_all
+  · change (if ez (q',j')=ez (q,n) then x (er (p',s)) l*y (er (p',s)) (ey (p,k)) else 0)=
+      if (p,q)=(p',q') then (SatelliteCrossCertificates.matrix D (l,k,n) (.inl (s,j')):ℂ) else 0
+    have hE : ez (q',j')=ez (q,n) ↔ q'=q ∧ j'=n := by
+      constructor
+      · intro H
+        exact Prod.mk.inj (ez.injective H)
+      · rintro ⟨rfl,rfl⟩
+        rfl
+    have hx : x (er (p',s)) l=rx (p',s) l := congrFun (hxR (p',s)) l
+    have hY' : y (er (p',s)) (ey (p,k))=ry (p',s) (p,k) :=
+      extend2_apply er ey ry (p',s) (p,k)
+    rw [hx,hY']
+    by_cases hp : p'=p
+    · subst p'
+      by_cases hq : q'=q
+      · subst q'
+        by_cases hj : j'=n
+        · subst j'
+          simp [ry,rx,SatelliteCrossCertificates.matrix,Int.cast_mul]
+        · have hn : ez (q,j')≠ez (q,n) := fun H => hj (hE.mp H).2
+          simp [hn,hj,SatelliteCrossCertificates.matrix]
+      · have hn : ez (q',j')≠ez (q,n) := fun H => hq (hE.mp H).1
+        have hpair : (p,q)≠(p,q') := fun H => hq (congrArg Prod.snd H).symm
+        simp [hn,hpair]
+    · have hpair : (p,q)≠(p',q') := fun H => hp (congrArg Prod.fst H).symm
+      simp [ry,hp,hpair]
+  · change (if ey (p',j')=ey (p,k) then x (es (q',s)) l*z (es (q',s)) (ez (q,n)) else 0)=
+      if (p,q)=(p',q') then (SatelliteCrossCertificates.matrix D (l,k,n) (.inr (.inl (s,j'))):ℂ) else 0
+    have hE : ey (p',j')=ey (p,k) ↔ p'=p ∧ j'=k := by
+      constructor
+      · intro H
+        exact Prod.mk.inj (ey.injective H)
+      · rintro ⟨rfl,rfl⟩
+        rfl
+    have hx : x (es (q',s)) l=sx (q',s) l := congrFun (hxS (q',s)) l
+    have hZ' : z (es (q',s)) (ez (q,n))=sz (q',s) (q,n) :=
+      extend2_apply es ez sz (q',s) (q,n)
+    rw [hx,hZ']
+    by_cases hq : q'=q
+    · subst q'
+      by_cases hp : p'=p
+      · subst p'
+        by_cases hj : j'=k
+        · subst j'
+          simp [sz,sx,SatelliteCrossCertificates.matrix,Int.cast_mul]
+        · have hn : ey (p,j')≠ey (p,k) := fun H => hj (hE.mp H).2
+          simp [hn,hj,SatelliteCrossCertificates.matrix]
+      · have hn : ey (p',j')≠ey (p,k) := fun H => hp (hE.mp H).1
+        have hpair : (p,q)≠(p',q) := fun H => hp (congrArg Prod.fst H).symm
+        simp [hn,hpair]
+    · have hpair : (p,q)≠(p',q') := fun H => hq (congrArg Prod.snd H).symm
+      simp [sz,hq,hpair]
   · exact Fin.elim0 s
 
 #print axioms micro_rank

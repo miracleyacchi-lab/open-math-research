@@ -102,6 +102,8 @@ theorem encode_injective (L : Layout) : Function.Injective (encode L) := by
       else early (blocks L) q.1.val q.2.val) at H
     split_ifs at H
     · apply early_injective L
+      change early (blocks L) p.1.val p.2.val =
+        early (blocks L) q.1.val q.2.val
       unfold late at H
       omega
     · have h := early_lt (blocks L) q.1.val q.2.val q.1.isLt q.2.isLt
@@ -131,6 +133,7 @@ theorem home_encode (L : Layout) (p : Pair L) :
     (homePair L p).val=encode L (key L p) := by
   rcases p with ⟨i,j⟩
   change home (blocks L) L.ordinary i.val j.val=_
+  have hA : (anchorBlock L).val=0 := rfl
   by_cases hi : i=anchorBlock L
   · subst i
     by_cases hj : j=anchorBlock L
@@ -140,25 +143,45 @@ theorem home_encode (L : Layout) (p : Pair L) :
     · have hj0 : j.val≠0 := fun H => hj ((anchor_iff L j).mpr H)
       by_cases hs : isSatellite L j
       · have H : L.ordinary < j.val := hs
-        simp [home,key,encode,anchorBlock,hj,hj0,hs,H]
+        rw [show key L (anchorBlock L,j)=.inr j from by simp [key,hj,hs]]
+        change home (blocks L) L.ordinary (anchorBlock L).val j.val=jet (blocks L) j.val
+        simp [home,hA,hj0,H]
       · have H : ¬L.ordinary < j.val := hs
-        simp [home,key,encode,anchorBlock,hj,hj0,hs,H]
+        rw [show key L (anchorBlock L,j)=.inl (anchorBlock L,j) from by simp [key,hj,hs]]
+        change home (blocks L) L.ordinary (anchorBlock L).val j.val=
+          (if anchorBlock L=anchorBlock L ∨ j=anchorBlock L then
+            late (blocks L) (anchorBlock L).val j.val
+          else early (blocks L) (anchorBlock L).val j.val)
+        simp [home,hA,hj0,H]
   · have hi0 : i.val≠0 := fun H => hi ((anchor_iff L i).mpr H)
     by_cases hj : j=anchorBlock L
     · subst j
       by_cases hs : isSatellite L i
       · have H : L.ordinary < i.val := hs
-        simp [home,key,encode,anchorBlock,hi,hi0,hs,H]
+        rw [show key L (i,anchorBlock L)=.inr i from by simp [key,hi,hs]]
+        change home (blocks L) L.ordinary i.val (anchorBlock L).val=jet (blocks L) i.val
+        simp [home,hA,hi0,H]
       · have H : ¬L.ordinary < i.val := hs
-        simp [home,key,encode,anchorBlock,hi,hi0,hs,H]
+        rw [show key L (i,anchorBlock L)=.inl (i,anchorBlock L) from by simp [key,hi,hs]]
+        change home (blocks L) L.ordinary i.val (anchorBlock L).val=
+          (if i=anchorBlock L ∨ anchorBlock L=anchorBlock L then
+            late (blocks L) i.val (anchorBlock L).val
+          else early (blocks L) i.val (anchorBlock L).val)
+        simp [home,hA,hi0,H]
     · have hj0 : j.val≠0 := fun H => hj ((anchor_iff L j).mpr H)
       have he : i.val=j.val ↔ i=j := ⟨Fin.ext,congrArg Fin.val⟩
       by_cases hjet : i=j ∧ isSatellite L i
       · have H : i.val=j.val ∧ L.ordinary < i.val := ⟨congrArg Fin.val hjet.1,hjet.2⟩
-        simp [home,key,encode,hi,hj,hi0,hj0,hjet,H]
+        rw [show key L (i,j)=.inr i from by simp [key,hi,hj,hjet]]
+        change home (blocks L) L.ordinary i.val j.val=jet (blocks L) i.val
+        simp [home,hi0,hj0,H]
       · have H : ¬(i.val=j.val ∧ L.ordinary < i.val) :=
           fun H => hjet ⟨he.mp H.1,H.2⟩
-        simp [home,key,encode,hi,hj,hi0,hj0,hjet,H]
+        rw [show key L (i,j)=.inl (i,j) from by simp [key,hi,hj,hjet]]
+        change home (blocks L) L.ordinary i.val j.val=
+          (if i=anchorBlock L ∨ j=anchorBlock L then
+            late (blocks L) i.val j.val else early (blocks L) i.val j.val)
+        simp [home,hi0,hj0,H,hi,hj]
 
 theorem home_eq_iff (L : Layout) (p q : Pair L) :
     homePair L p=homePair L q ↔ key L p=key L q := by
