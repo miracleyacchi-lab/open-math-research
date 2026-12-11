@@ -130,11 +130,14 @@ theorem eval_mixedPoly {P : Type}
         (fun p j => eval u (Z p j)) (fun q => eval u (v q)) := by
   classical
   ext q c
+  change eval u (mixedPoly X Y Z v q c)=
+    mixed (fun p l => eval u (X p l)) (fun p j => eval u (Y p j))
+      (fun p j => eval u (Z p j)) (fun q => eval u (v q)) q c
   rcases c with ⟨p,l|j|k⟩|⟨p,l⟩
-  · by_cases h : l=q.1 <;> simp [mixedPoly,mixed,tangent,Matrix.map_apply,h]
-  · by_cases h : j=q.2.1 <;> simp [mixedPoly,mixed,tangent,Matrix.map_apply,h]
-  · by_cases h : k=q.2.2 <;> simp [mixedPoly,mixed,tangent,Matrix.map_apply,h]
-  · by_cases h : l=q.1 <;> simp [mixedPoly,mixed,Matrix.map_apply,h]
+  · by_cases h : l=q.1 <;> simp [mixedPoly,mixed,tangent,h]
+  · by_cases h : j=q.2.1 <;> simp [mixedPoly,mixed,tangent,h]
+  · by_cases h : k=q.2.2 <;> simp [mixedPoly,mixed,tangent,h]
+  · by_cases h : l=q.1 <;> simp [mixedPoly,mixed,h]
 
 noncomputable def rawPoly (m d E : ℕ) :
     Matrix (Cell m) (Col m d E) (MvPolynomial (RawParam m d E) ℂ) :=

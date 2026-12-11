@@ -59,11 +59,11 @@ theorem matrix_eq (L : Layout) (hm : width L=m) (hk : marks L=m+d)
   · change (if i=j then x (pointEquiv L hk p) l*z (pointEquiv L hk p) (coordEquiv L hm k) else 0)=
       (if coordEquiv L hm i=coordEquiv L hm j then
         x (pointEquiv L hk p) l*z (pointEquiv L hk p) (coordEquiv L hm k) else 0)
-    rw [Equiv.apply_eq_iff_eq]
+    simp only [Equiv.apply_eq_iff_eq]
   · change (if i=k then x (pointEquiv L hk p) l*y (pointEquiv L hk p) (coordEquiv L hm j) else 0)=
       (if coordEquiv L hm i=coordEquiv L hm k then
         x (pointEquiv L hk p) l*y (pointEquiv L hk p) (coordEquiv L hm j) else 0)
-    rw [Equiv.apply_eq_iff_eq]
+    simp only [Equiv.apply_eq_iff_eq]
   · rfl
 
 /-- All genuine factors of any assembled common specialization give
