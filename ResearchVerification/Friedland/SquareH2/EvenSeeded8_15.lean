@@ -1,3 +1,4 @@
+import ResearchVerification.Friedland.SquareH2.EvenReducedUnits
 import ResearchVerification.Friedland.SquareH2.EvenSeeded8_15Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded8_15Rank0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded8_15Shape1
@@ -12,7 +13,7 @@ namespace ResearchVerification.Friedland.SquareH2.EvenSeeded8_15
 open EvenSeededReduced SquareWidthAnchors
 
 theorem square_15 : BoundedSquare 8 15 := by
-  apply bounded_of_plan 4 15 50 (by decide) (by decide) (by decide) plan
+  apply EvenReducedUnits.bounded_of_units 4 15 50 (by decide) (by decide) (by decide) (layout plan) data
   · intro i
     fin_cases i
     · exact normalized0
@@ -27,10 +28,10 @@ theorem square_15 : BoundedSquare 8 15 := by
     · exact covers3
   · intro i
     fin_cases i
-    · exact checked0
-    · exact checked1
-    · exact checked2
-    · exact checked3
+    · exact Part0.unit
+    · exact Part1.unit
+    · exact Part2.unit
+    · exact Part3.unit
 
 #print axioms square_15
 
