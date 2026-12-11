@@ -1,0 +1,49 @@
+{
+  "workstream": "RECT-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2"
+  ],
+  "result_type": "mathematical_proof_of_perfect_subcase_only",
+  "mathematical_status": "All perfect-budget admissible rectangular H2 formats (r=3bc/(b+c+1) integer) proved at paper level, using previously established one-owner/Euclidean/ordinary-two-arm theorems and newly completed three-owner seed for every h>=2 via symbolic two-step pole induction preserving three holes. Nonperfect H2 remains unproved in general. Not the complete official H2 target. H3 not addressed in this package.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/one-owned-punctured-fourier-and-three-owned-seed-reduction/PROOF.md",
+      "commit": "79d87eb201530e3bf50cb2520e107e8eb54655a3",
+      "blob": "e70710313605bf5723018095145b2ada3a5a52c8",
+      "role": "adjacent case, one-owner theorem, exact perfect arithmetic and three-owner Euclidean reduction; its previously OPEN seed is now proved"
+    },
+    {
+      "path": "Friedland/Research/2026-12-03/euclidean-pole-two-arm/PROOF.md",
+      "blob": "e249b4d6b61bbc4c41a98f6369772bf65d2f34ca",
+      "role": "ordinary two-arm theorem; punctured construction rederived explicitly, not assuming tied owner independence"
+    },
+    {
+      "path": "Friedland/F061_BALANCED_TWO_ARM.md",
+      "commit": "1c6fbf14cacebff50bb53bd102924d61f8bb012b",
+      "blob": "1f56f4ca6e6805eadce00a0e96798e781dbe65a5"
+    }
+  ],
+  "verification": {
+    "fixed_base_types": 4,
+    "exact_rational_base_determinants": 3,
+    "literal_105_square_minor_primes": [
+      1009,
+      1013
+    ],
+    "literal_105_square_determinants": [
+      353,
+      988
+    ],
+    "larger_reduced_prime_checks": 28,
+    "larger_literal_prime_checks": 12,
+    "intermediate_literal_prime_checks": 6,
+    "maximum_reduced_size": 621,
+    "maximum_literal_rows": 969,
+    "independent_stdlib_base_replay": true,
+    "proof_sha256": "a058a7c665894fc31d284d54f74b5193eaba16fe2c0b39633ab302ad0277f946",
+    "archive_sha256": "661df8a7fd0dcd72eab5169413bf5559dba6a2bb1f95c5974ae83e11f119be70"
+  }
+}

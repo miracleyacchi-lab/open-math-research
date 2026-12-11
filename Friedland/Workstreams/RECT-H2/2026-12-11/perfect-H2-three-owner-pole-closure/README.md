@@ -1,0 +1,2 @@
+# Perfect-budget RECT-H2 only
+See PROOF.md. This package proves every admissible perfect-budget format at the paper-proof level; it is NOT the entire official H2 theorem. The previous three-owner seed obligation is closed with four explicit fixed bases and two symbolic pole induction steps. Run `python fixed_bases.py` (standard library only) to check the new finite premises. The larger replay and the complete source/log manifest are in the accompanying chat archive. No Lean or official checker/submission.
