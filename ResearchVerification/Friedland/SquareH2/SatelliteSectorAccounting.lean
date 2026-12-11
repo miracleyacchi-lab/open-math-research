@@ -59,14 +59,13 @@ theorem sum_blocks {A : Type} [AddCommMonoid A] (L : Layout)
       f' ((Fin.castAdd L.full i).succ.castSucc)=f (ordinaryBlock L i) := by
     apply congrArg f
     apply Fin.ext
-    simp [f',ordinaryBlock]
+    simp [ordinaryBlock]
   have hfull (i : Fin L.full) :
       f' ((Fin.natAdd L.ordinary i).succ.castSucc)=f (fullBlock L i) := by
     change f (⟨L.ordinary+i.val+1, _⟩ : Block L)=_
     apply congrArg f
     apply Fin.ext
-    simp [fullBlock]
-    <;> omega
+    simp [fullBlock]; omega
   have hres : f' (Fin.last (L.ordinary+L.full+1))=f (residualBlock L) := by
     rfl
   simp only [hanchor,hord,hfull,hres]

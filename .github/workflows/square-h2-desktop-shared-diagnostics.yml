@@ -16,6 +16,11 @@ on:
       - 'ResearchVerification/Friedland/SquareH2/EvenLiteralCertificate.lean'
       - 'ResearchVerification/Friedland/SquareH2/EvenFixedAllocation.lean'
       - 'ResearchVerification/Friedland/SquareH2/OddFixedAllocation.lean'
+      - 'ResearchVerification/Friedland/SquareH2/FullSeededSquareCore.lean'
+      - 'ResearchVerification/Friedland/SquareH2/SatelliteMicroCross.lean'
+      - 'ResearchVerification/Friedland/SquareH2/EvenReducedCertificate.lean'
+      - 'ResearchVerification/Friedland/SquareH2/TripleGroupChartCover.lean'
+      - 'ResearchVerification/Friedland/SquareH2/MarkedSchurReconstruction.lean'
 permissions:
   contents: read
 concurrency:
@@ -31,9 +36,9 @@ jobs:
       max-parallel: 2
       matrix:
         modules:
-          - 'MarkedBlockCharts PairLocalRealization PairKernelGroupAssembly'
-          - 'ZeroCornerCharts EvenTailArithmetic EvenLiteralCertificate EvenFixedAllocation'
-          - 'TripleGroupYPivot TripleGroupZRank SatelliteSectorAccounting OddFixedAllocation'
+          - 'PairKernelGroupAssembly MarkedSchurReconstruction'
+          - 'EvenReducedCertificate FullSeededSquareCore EvenFixedAllocation'
+          - 'TripleGroupChartCover SatelliteSectorAccounting SatelliteMicroCross OddFixedAllocation'
     env:
       LEAN_NUM_THREADS: '1'
     steps:

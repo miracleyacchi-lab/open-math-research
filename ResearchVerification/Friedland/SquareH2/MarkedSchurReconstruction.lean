@@ -209,15 +209,18 @@ theorem cleared_scale {R C : Type} (s : ℂ)
     · rw [Matrix.adjugate_smul,Fintype.card_fin]
       have hp : s*(s^(c-1))*s=s^(c+1) := by
         calc
-          _ = s^(1+(c-1)+1) := by rw [pow_add,pow_add,pow_one,pow_one]
+          _ = s^(1+(c-1)+1) := by simp only [pow_add,pow_one]
           _ = _ := by congr 1; omega
       have hleft : (s • d)*(s^(c-1) • a.adjugate) =
           (s*s^(c-1)) • (d*a.adjugate) := by
         simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul]
+        rw [mul_comm (s^(c-1)) s]
       calc
         _ = ((s*s^(c-1)) • (d*a.adjugate))*(s • b) := by rw [hleft]
         _ = (s*s^(c-1)*s) • (d*a.adjugate*b) := by
           simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul]
+          congr 1
+          ring
         _ = _ := by rw [hp]
   unfold clearedBlocks
   rw [Matrix.det_smul,Fintype.card_fin,block_smul,hcorr,smul_add]

@@ -46,6 +46,7 @@ theorem value_basis (t : I → ℂ) (v : Points I U E → ℂ) (F : Ker t v) :
   simpa only [ProjectiveLinearRadial.value,kerCoeff,b,Submodule.coe_sum,
     Submodule.coe_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul] using h
 
+omit [Fintype E] in
 /-- Turn a given actual kernel dimension and intrinsic minrank
 into one common nonzero outgoing-group polynomial. -/
 theorem outgoing_open (t : I → ℂ) (v : Points I U E → ℂ)

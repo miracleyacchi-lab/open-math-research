@@ -59,10 +59,10 @@ theorem micro_rank (D : Data 2 2 3 3 0) (hD : FullBasis D) (u v : ℕ) :
     Fintype.card_fin,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at H
   simpa [Pair,Fintype.card_prod,mul_comm,mul_left_comm,mul_assoc] using H
 
+set_option maxHeartbeats 2000000 in
 /-- Place each repeated copy on the same actual mark and long-axis
 coordinates of the corresponding macro block. The two different
 macro blocks have disjoint labels. -/
-set_option maxHeartbeats 2000000 in
 theorem macro_cross (L : Layout) (E : ℕ) (a b : Fin E → Block L)
     (i j : Block L) (hij : i≠j) (u v : ℕ)
     (hwi : bw L i=2*u) (hwj : bw L j=2*v)
