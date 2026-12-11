@@ -1,0 +1,65 @@
+# Nonperfect H2: exact one/two-owner punctured rank and unequal grids
+2026-12-11 JST. Mathematical partial results, RECT-H2/H3. Exact official definition blob e14cfa345c4ce68b585750a8d302e50e45d18b4e reread. Prior perfect-budget H2 paper proof unchanged. Neither whole target proved. No Lean, official submission, literature priority or archive-wide coverage claim. Sources Friedland arXiv:0805.3777; Abo--Ottaviani--Peterson arXiv:math/0607191. Compact equivalent of detailed local PROOF.md (hash in TARGETS.json).
+
+## 1. Exact local rank
+In A tensor B tensor C of dimensions e,3,t over C, let q total radial C-arms, p total A-arms, d shared labels also receiving B-arms (full affine Segre tangents). All other pairs independently generic. Assume d=1 or2, d<=min(p,q), e<=q<=2e,t<=p<=2t. Then generic rank is min(3et,qt+pe+d). Upper bound by counting d effective full tangents e+t+1 and the pure arms.
+
+First assume n=2e-q>=d,l=2t-p>=d. Write e=n+m,t=l+k,q=n+2m,p=l+2k. Choose low vectors R_alpha=(x_alpha,y_alpha,1), S_beta_vec=(S_beta,T_beta,1) with x_a=S_a,y_a=T_a at d owned diagonal cells a=0..d-1. All x,y,S,T nonzero, both x_alpha!=S_beta,y_alpha!=T_beta off the holes; v_j!=x_alpha,u_i!=T_beta. Actual radial pairs are (a_alpha,R_alpha) and on each high A coordinate i the two pairs (a_i,e1),(a_i+sum_alpha B_i,alpha a_alpha,(0,u_i,1)). Actual A-arm pairs are (S_beta_vec,c_beta) and on each high C coordinate j the pairs (e2,c_j),((v_j,0,1),c_j+sum_beta C_j,beta c_beta). Add B-arm at each of the d matched low pairs. The matrices B,C here are amplitudes of actual factors.
+
+A dual cell at unowned low-low indices is z_alpha,beta*N_alpha,beta with N=(y_alpha-T_beta,S_beta-x_alpha,x_alpha T_beta-y_alpha S_beta); each owned cell is zero. High-low cells are uniquely
+ H_i,beta=-sum_alpha B_i,alpha z_alpha,beta*((0,u_i,1).N_alpha,beta)*(0,1,-T_beta)/(u_i-T_beta).
+Low-high similarly
+ H_alpha,j=-sum_beta C_j,beta z_alpha,beta*((v_j,0,1).N_alpha,beta)*(1,0,-x_alpha)/(v_j-x_alpha).
+At a high-high cell its first two B coordinates vanish and equality of the remaining two expressions for the third gives K z=0 with
+ K_(i,j),(alpha,beta)=B_i,alpha C_j,beta W_(i,j,alpha,beta),
+ W=-x_alpha*y_alpha*(v_j-S_beta)/(v_j-x_alpha)
+       +T_beta*S_beta*(u_i-y_alpha)/(u_i-T_beta).
+Holes contribute zero. All other dual coordinates reconstruct uniquely, so the literal conormal is linearly isomorphic to ker K. K has mk rows and nl-d columns. This is the prior actual perfect-three-owner reduction extended to arbitrary d and rectangular K; no independent quotient entries assumed.
+
+## 2. New adjacent-low-column lemma for arbitrary d
+For ANY 1<=d<=min(n,l), m>=n, l=k+1, rank K=min(mk,nl-d) is attainable. k=0 trivial. Set first n B rows I_n and C=[I_k | ones]. Write L=k for last low column. In row i=alpha, the k equations solve, for an unowned row,
+ z_alpha,j=-W_(alpha,j,alpha,L)/W_(alpha,j,alpha,j)*z_alpha,L.
+If a hole lies among the first k positions its equation forces z_alpha,L=0 and other entries then zero; if the hole is last all k entries vanish directly. Generic unowned W values nonzero: x!=S,y!=T give nonconstant rational coefficients. Thus first nk pivots are independent, leaving exactly n-d scalar variables.
+
+Select L0=min(n-d,(m-n)k) unowned rows and partition into m-n groups of size<=k. Give each additional receiver row i of B coefficient one on its own group, zero otherwise. Assign distinct j to the selected rows alpha within a group. Remaining entry on z_alpha,L in receiver equation (i,j) is
+ B_i,alpha*(W_(i,j,alpha,L)-W_(i,j,alpha,j)*W_(alpha,j,alpha,L)/W_(alpha,j,alpha,j)).
+For an assigned unowned row alpha put A_j=-x_alpha*y_alpha*(v_j-S_j)/(v_j-x_alpha), D_j=T_j*S_j, and choose
+ u_alpha^*=(A_j*T_j+D_j*y_alpha)/(A_j+D_j).
+This is a finite simple zero of W_(alpha,j,alpha,j) for generic shared parameters, a nonconstant function of v_j. Its difference from T_j is D_j*(y_alpha-T_j)/(A_j+D_j) nonzero; other T_beta avoided by variation of v_j. Other j' denominators at this root do not vanish identically by varying v_j'. The numerator W_(alpha,j,alpha,L) is generically nonzero: varying S_L with T_L fixed gives nonzero constant term -x_alpha*y_alpha*v_j/(v_j-x_alpha), since alpha is unowned and j!=L. If L tied to an owned row, that row's parameters are still independent of the unowned alpha and the j parameters. The receiver coefficient W_(i,j,alpha,j) is nonzero generically by varying its independent u_i. All conditions are nonempty rational opens in the SAME parameter chart respecting owner ties. Unused and owned row pivots also generically nonzero.
+
+Set u_alpha=u_alpha^*+epsilon for all assigned rows. Derivative of its vanishing denominator equals T_j*S_j*(y_alpha-T_j)/(u_alpha^*-T_j)^2 nonzero. After multiplying each selected residual column by epsilon, its limit has exactly one nonzero entry, at its assigned receiver and j. Other j denominators regular; outside receiver B zero. Selected row positions distinct, so the L0-square minor nonzero at the normalized limit. Hence for some finite nonzero epsilon the original reduced map has rank >=L0, and the first nk pivots give nk+L0=min(mk,nl-d). This is a symbolic proof, valid for any d and rectangular budget in this adjacent-low-column setting.
+
+## 3. Uniform d=1,2 punctured pole rank
+Induct on n+m+l+k with n,l>=d. m=0 or k=0 immediate. If m>=n,k>=l, rectangular identity embeddings give a pivot for every unowned column. If m<=n,k<=l with k<l, B selects m low rows; each has >=l-1>=k unowned variables. For each selected row a specialization of C selecting k such variables proves its nonzero minor (weights W nonzero). These minors coexist in common actual parameters. Disjoint rows give rank mk. k=l,m<n by transposition; m=n,k=l identity. These prove all aligned/equality cases.
+
+In crossing m>n,l>k with l-k>=d, apply induction to (n,m-n,l-k,k), retaining all d holes. Append n new high rows and k new low columns; append I_n as B rows and I_k as C columns. Choose H nonzero away from old u,T,y, new S distinct from x, and set new u_i=H+eta U_i,new T_beta=H+eta T'_beta with distinct slopes across lists. Only new-row/new-column block has poles. Its leading block of size nk is diagonal by the identity amplitudes, with entries H*S_beta*(H-y_alpha)/(U_i-T'_beta) nonzero. Scale new rows by eta; combine this block with a maximal old minor. Limit block triangular nonzero, rank increases by nk at some finite eta, exactly the change in min(mk,nl-d). Sum of dimensions strictly decreases. If l-k<d, only d=2,l-k=1 possible, proved in Section2. The other strict crossing is symmetric: exchange A,C, first two B coordinates, x/y and S/T, u/v, B/C. Both off-hole unequal-coordinate conditions hold generically. Thus rank K=min(mk,nl-d) for d=1,2 in all interior counts. Literal rank =3et-[nl-d-mk]_+, the claimed formula.
+
+## 4. Dense boundary
+Outside n,l>=d one of p,q is 2 times its long dimension or one less. If p=2t-1 or2t, use exact dense mixed-arm theorem in pinned four-pole-private-pivot-and-mixed-grid/PROOF.md section5 on p radial A pairs in 3 x t. Quotient dimension D=3t-p<=t+1; d own marks and q-d independent C arms. Its exact defect [eD-dD-(q-d)min(D,t)]_+ equals [3et-pe-qt-d]_+ at p=2t-1, and zero at p=2t since q>=e. Symmetric for q. This includes dependent owner directions when an axis is 1. Section1 is established for all middle counts, without perfect equality.
+
+## 5. Global H2 and divisibility
+Split the two long axes into widths e_i,t_j, nonnegative label table d_ij<=2 with row sums q_i,column sums p_j,total r. If e_i<=q_i<=2e_i,t_j<=p_j<=2t_j and q_i*t_j+p_j*e_i+d_ij>=3e_i*t_j in each cell, full original span follows: put d_ij labels supported in that cell on the two long axes. Cell sees q_i actual radial C pairs,p_j actual A pairs,d_ij full marks. For d_ij=0 use ordinary two-arm theorem, for1/2 use Section1. Each local relevant factor space is an onto coordinate projection of the same global supported space, so pullback and multiply nonzero local minors. Original arms split as their free factors vary through the direct sums, B-arm in own cell. Thus zero global annihilator. This is sufficient, not necessary on unrestricted factors.
+
+For H2, 5<=b<c<2(b-1), r=ceil(3bc/(b+c+1)), sigma=r(b+c+1)-3bc. We have r>c from raw quotient and r<=2b-1 from (2b-1)(b+c+1)-3bc=(b+1)(2b-1-c)>0.
+NEW theorem: r divides 2bc implies full rank. Choose d=1 if r|bc else d=2 (then r even). R=r/d divides bc. Set g=gcd(R,c),N=R/g,e=c/g,t=b/N integral. Use g outer e-blocks,N inner t-blocks, each d marks. q=dN,p=dg in middle range. In d=2 case both even so q<=2e-2,p<=2t-2; d1 strict bounds suffice. Local excess qt+pe+d-3et=sigma/(gN)>=0. Global grid theorem gives original full span.
+
+For all m>=0, (b,c,r)=(35m+10,40m+12,56m+16), e=10m+3,N=7m+2,g=4,t=5,d=2; sigma=r/2>0 and <b+c+1, strict H2 inequalities. r|2bc but r not dividing bc. Here local excess label count s=2N-e=4m+1, least t0 with st0=-1 mod e is5 since 2e-5s=1. Width b=N*5 is half the previous one-owner sufficient width (2N)*t0. Independent of whether other older gates also cover it.
+
+## 6. Unequal width theorem beyond divisibility
+Choose ANY g dividing gcd(r,c), or exchange the two long axes. Put e=c/g,n=r/g,A0=3e-n,alpha=(c+1)/A0. Outer g blocks of equal width e with n labels; inner sectors have d=1 or2 owners per outer block, hence p=gd,q=n. Allowable widths t in middle-range full-span gate are ceil(dg/2)<=t<=floor(d alpha). Lower gives p<=2t, upper gives local budget. Also t<=p since alpha<=g follows from g(2e-n)>=1. q in middle range. Use floor(n/2) two-owner sectors and one single if n odd. Their minimum total width ceil(r/2)<=b. If each interval is nonempty and
+ floor(n/2)*floor(2alpha)+(n mod2)*floor(alpha)>=b,
+integer increments choose all widths summing to b, hence full rank. This criterion is exact for the stated equal-outer-width constant-column ownership middle-range architecture, since pairing two singles cannot increase minimum width or decrease maximum. If n odd an admissible single is necessary. It is not unrestricted necessity. Only maximal gcd in each orientation scanned below.
+
+For every m>=0, (b,c,r)=(12m+9,15m+12,20m+15) has sigma=2(4m+3)>0 less than b+c+1. Split b into g=4m+3 blocks e=3, n=5 labels per block. Split c into sectors of widths6m+5,6m+5,3m+2 and d=2,2,1. All local middle inequalities hold (alpha=3m+5/2). r does not divide 2bc since 5 does not divide c. Also sigma<min(3b-r,3c-r), so increasing either long width by one at fixed r makes dimension-count slack negative; any further increase worsens it. Not a projection from a larger perfect format. No novelty claim relative to all previous methods.
+
+## 7. Four-dimensional common axis (partial H3)
+For local e x 4 x t with d=1 or2 owners and q,p total pairs, assume e<=q-e<=2e,t<=p<=2t,d<=min(q-e,p) and (q-e)t+pe+d>=3et. Put all d owners, the other q-e-d C pairs and all extra A pairs in a 3D common-axis subspace. Section1 fills it. Put remaining e pure C pairs on fourth common-axis line, with independent A vectors, filling that line times A tensor C. Actual arms, owner B arms to line unused. Nonzero original minor. More generally additional common-axis lines can be filled with e pure C or t pure A pairs per line if core gate holds.
+
+For H3 a=4,r=ceil(4bc/(b+c+2)), if r|2bc choose d=1 or2, R=r/d,g=gcd(R,b),N=R/g,e=b/g,t=c/N; q=dN,p=dg. If the above local conditions hold, same homogeneous-grid gluing fills original tensor. Padding budget multiplied by gN is r(b+c+1)-4bc=sigma-r. Thus in particular the condition holds when 2b<=r<=3b,c<=r<=2c,q-e>=d and sigma>=r (with r|2bc and stated factorization). For every m>=0,
+ grank_C(4,15m+9,21m+14)=35m+21.
+Take e=3,g=5m+3,N=7,t=3m+2,d=1;q=7,p=g; q-e=4 and (q-e)t+pe+1=3et. Strict H3 range, sigma=r>0 and <b+c+2. No all-a4 claim.
+
+Every full original tangent map gives a nonzero abc-row minor of degree<=2abc in actual factors. Iterated univariate root bounds give a nonzero point on {0,...,2abc} for all coordinates fixed before forall T. Exact official witness and generic rank equality by dimension count and dominance. No Lean implied.
+
+## 8. Evidence and scope
+See VERIFICATION.md and full local archive. New proofs are symbolic, not finite extrapolation. 10880/10880 generic punctured checks,1919/1919 finite adjacent-pole checks (4622 leading entries), one chart inadmissible before rank,30/30 local original checks,640/640 dense boundary. Unequal grid checks 308/308 shared-factor cells and8/8 whole H2; H3 336/336 shared-factor cells and2/2 whole. Arithmetic b<=1000 nonperfect495516, divisibility912, unequal6328 (+5416 relative ONLY to divisibility), three family control sets10000 each. No coverage count against all past gates. Prior dense/ordinary two-arm lemmas used as pinned paper dependencies; not independently replayed in full. No giant original matrices, independent external review, Lean, official submission or full repo guards. Neither whole target solved; e.g. sigma=1 implies gcd(r,bc)=1, hence simple r|2bc gate fails. General mixed support remains needed.

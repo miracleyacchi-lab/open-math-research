@@ -1,0 +1,62 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "uniform_symbolic_partial_theorems_for_nonperfect_budgets",
+  "mathematical_status": "Exact generic one/two-owner local rank min(3et,qt+pe+d) for d=1,2 and middle-range counts; arbitrary-d adjacent punctured pole lemma. Unconditional H2 sufficient theorem r|2bc; heterogeneous-grid and closed-form unequal-width sufficient conditions also handle r not dividing 2bc. Partial a=4 H3 grid/padding consequence. Previous perfect-budget H2 paper proof unchanged. Neither entire official target proved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-H2/2026-12-11/perfect-H2-three-owner-pole-closure/PROOF.md",
+      "commit": "b52e665913902231eee9acbeea38f806fe2126b0",
+      "blob": "1889a3f2d44f480365ecdce06af98dc9e8b6bd59",
+      "role": "actual punctured K formula and ordinary two-step pole growth; rederived here for one/two holes, no perfect-budget assumption"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/one-owned-punctured-fourier-and-three-owned-seed-reduction/PROOF.md",
+      "commit": "79d87eb201530e3bf50cb2520e107e8eb54655a3",
+      "blob": "e70710313605bf5723018095145b2ada3a5a52c8",
+      "role": "prior exact one-owner and width-bound comparison; not required for new local rank proof"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/four-pole-private-pivot-and-mixed-grid/PROOF.md",
+      "commit": "0a139378d5c5197d786680992c72f4b08131a54c",
+      "blob": "233e0876510e6609240c1a85af72ddf63030419c",
+      "role": "exact dense mixed-arm rank theorem for low-dimension boundary cases"
+    },
+    {
+      "path": "Friedland/F061_BALANCED_TWO_ARM.md",
+      "commit": "1c6fbf14cacebff50bb53bd102924d61f8bb012b",
+      "blob": "1f56f4ca6e6805eadce00a0e96798e781dbe65a5",
+      "role": "ordinary independent two-arm rank in middle range"
+    }
+  ],
+  "verification": {
+    "punctured_generic_prime_checks": 10880,
+    "adjacent_finite_prime_checks": 1919,
+    "adjacent_nonzero_leading_coefficients": 4622,
+    "adjacent_admissibility_stops": 1,
+    "literal_local_prime_checks": 30,
+    "dense_boundary_prime_checks": 640,
+    "H2_shared_grid_cell_checks": 308,
+    "H2_original_prime_checks": 8,
+    "H3_shared_grid_cell_checks": 336,
+    "H3_original_prime_checks": 2,
+    "H2_family_arithmetic": 20000,
+    "H3_family_arithmetic": 10000,
+    "comparison_b1000": {
+      "total": 497502,
+      "perfect": 1986,
+      "nonperfect": 495516,
+      "divisibility_gate_nonperfect": 912,
+      "unequal_gate_nonperfect": 6328,
+      "additional_relative_to_divisibility_only": 5416
+    },
+    "full_local_proof_sha256": "255344dbdfa941ef22836afc2d8c6d5754d04377c1c53041106cf850226f3108",
+    "archive_sha256": "49737555292bfbddcf14341dd1b110d558d1ec77c9a9897bbdeb3415a82dbd07"
+  }
+}
