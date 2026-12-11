@@ -1,0 +1,31 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "result_type": "uniform_symbolic_partial_mathematical_theorem",
+  "mathematical_status": "Exact local expected-rank formula for arbitrary s>=3, e>=(C_s+3)s^2+(2C_s+3)s, C_s=ceil((5s+5)/(s-2)), x>=3,b>=e+s. In particular e>=9s^2+15s for s>=17. Reference clusters and mixed far probes. Neither complete target proved. Recovered previous unpublished proof following HTTP429.",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/arbitrary-excess-reciprocal-cluster-theorem/PROOF.md",
+      "commit": "00e246ad1301dab6c743a7c10eaf820d02059164",
+      "blob": "db8d10d531b11221f59c4f85264c854d8ada9db9",
+      "role": "exact actual-factor reduction, symbolic unmarked strips and arbitrary-excess row completion; no finite template assumption"
+    }
+  ],
+  "verification": {
+    "integer_layouts": 3700,
+    "projected_initial_successes": 53,
+    "projected_initial_admissibility_stop": true,
+    "projected_followup_successes": 138,
+    "projected_followup_timed_out": true,
+    "full_coefficient_checks": 12,
+    "full_coefficient_maximum_square": 3115,
+    "proof_sha256": "0a488b9333eb08f08e9f847a4d1dac160caa52c9b65abfb878f71349ec86965d",
+    "archive_sha256": "8de603fa072c3ab4e3186f08360151a5060d3644cced1370fde8bc18afe753be"
+  }
+}

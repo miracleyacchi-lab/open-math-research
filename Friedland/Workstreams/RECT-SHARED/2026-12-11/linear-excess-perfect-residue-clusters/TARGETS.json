@@ -1,0 +1,35 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "result_type": "uniform_symbolic_partial_mathematical_theorem",
+  "mathematical_status": "Exact partial rank f_e(x,b,e+s,E)=[exb-(e+s)(e+x+b-2)-eE]_+ for s>=3*l>=3, j>=0, e=(2*l+4+2*j)s+l, 0<=h<=j+2, b>=2e-1-h and b=-1-h mod e, x>=3,E>=0. Arbitrary multi-direction reference cluster lemma, path allocation, common-l far-probe deletion, unbounded perfect H2/H3 families at linear e/s for fixed l,j. Neither complete target proved.",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/arbitrary-excess-reciprocal-cluster-theorem/PROOF.md",
+      "commit": "00e246ad1301dab6c743a7c10eaf820d02059164",
+      "blob": "db8d10d531b11221f59c4f85264c854d8ada9db9",
+      "role": "exact actual-factor reduction, symbolic unmarked strips and arbitrary-excess row completion; no finite template assumption"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/quadratic-excess-reference-clusters/PROOF.md",
+      "sha256": "0a488b9333eb08f08e9f847a4d1dac160caa52c9b65abfb878f71349ec86965d",
+      "role": "reference-cluster motivation; generalized reference elimination independently proved"
+    }
+  ],
+  "verification": {
+    "integer_layouts": 3159,
+    "H2_perfect_arithmetic": 12225,
+    "H3_perfect_arithmetic": 141,
+    "projected_rank_checks": 36,
+    "coefficient_rank_checks": 24,
+    "literal_original_local_profile_prime_checks": 6,
+    "proof_sha256": "21a3d0b0865ed169c9f36662926891f25a6498cb2a9ed7627bca83fbb9771b1c",
+    "archive_sha256": "08f781e93a92eb9cdae7f7c7e2491650f572f79dea2ff8a81fcb5367bb689bf8"
+  }
+}
