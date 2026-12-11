@@ -1,144 +1,21 @@
-import ResearchVerification.Friedland.SquareH2.EvenSeededReduced
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Shape0
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Rank0
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Shape1
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Rank1
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Shape2
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Rank2
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Shape3
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Rank3
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Shape4
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Rank4
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Shape5
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Rank5
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Shape6
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_22Rank6
 
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded14_22
 
 open EvenSeededReduced SquareWidthAnchors
-
-def plan : Plan := {
-  a := 14
-  m := 22
-  r := 121
-  ks := #[17,17,17,18,17,17,18]
-  outgoing := #[#[2,2,2,2,2,2],#[3,3,3,3],#[3,3,3,3,3,3],#[2,2,2],#[3,3,3],#[3,3,3,3,3],#[]]
-  swaps := #[#[(103,104)],#[],#[],#[],#[],#[(176,177)],#[(175,176)]] }
-
-def data (i : Fin 7) := makeData plan i.val
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized0 : EvenReducedCertificate.normalized
-    (layout plan) (data 0) 0 121 22 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers0 : EvenReducedCertificate.covers (r:=121) (m:=22)
-    (layout plan) (data 0) 0 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked0 : EvenReducedCertificate.verified
-    (layout plan) (data 0) 0 121 22 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized1 : EvenReducedCertificate.normalized
-    (layout plan) (data 1) 1 121 22 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers1 : EvenReducedCertificate.covers (r:=121) (m:=22)
-    (layout plan) (data 1) 1 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked1 : EvenReducedCertificate.verified
-    (layout plan) (data 1) 1 121 22 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized2 : EvenReducedCertificate.normalized
-    (layout plan) (data 2) 2 121 22 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers2 : EvenReducedCertificate.covers (r:=121) (m:=22)
-    (layout plan) (data 2) 2 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked2 : EvenReducedCertificate.verified
-    (layout plan) (data 2) 2 121 22 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized3 : EvenReducedCertificate.normalized
-    (layout plan) (data 3) 3 121 22 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers3 : EvenReducedCertificate.covers (r:=121) (m:=22)
-    (layout plan) (data 3) 3 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked3 : EvenReducedCertificate.verified
-    (layout plan) (data 3) 3 121 22 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized4 : EvenReducedCertificate.normalized
-    (layout plan) (data 4) 4 121 22 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers4 : EvenReducedCertificate.covers (r:=121) (m:=22)
-    (layout plan) (data 4) 4 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked4 : EvenReducedCertificate.verified
-    (layout plan) (data 4) 4 121 22 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized5 : EvenReducedCertificate.normalized
-    (layout plan) (data 5) 5 121 22 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers5 : EvenReducedCertificate.covers (r:=121) (m:=22)
-    (layout plan) (data 5) 5 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked5 : EvenReducedCertificate.verified
-    (layout plan) (data 5) 5 121 22 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized6 : EvenReducedCertificate.normalized
-    (layout plan) (data 6) 6 121 22 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers6 : EvenReducedCertificate.covers (r:=121) (m:=22)
-    (layout plan) (data 6) 6 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked6 : EvenReducedCertificate.verified
-    (layout plan) (data 6) 6 121 22 (by decide) (by decide)=true := by
-  decide +kernel
 
 theorem square_22 : BoundedSquare 14 22 := by
   apply bounded_of_plan 7 22 121 (by decide) (by decide) (by decide) plan

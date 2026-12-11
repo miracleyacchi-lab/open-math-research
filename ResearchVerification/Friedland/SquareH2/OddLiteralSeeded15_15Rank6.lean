@@ -1,0 +1,13 @@
+import ResearchVerification.Friedland.SquareH2.OddLiteralSeeded15_15Input
+
+namespace ResearchVerification.Friedland.SquareH2.OddLiteralSeeded15_15
+
+open EvenSeededReduced SquareWidthAnchors
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem checked6 : OddSeededLiteral.verified plan 6 2 (by decide) (by decide) (by decide)=true := by
+  decide +kernel
+
+#print axioms checked6
+end ResearchVerification.Friedland.SquareH2.OddLiteralSeeded15_15
