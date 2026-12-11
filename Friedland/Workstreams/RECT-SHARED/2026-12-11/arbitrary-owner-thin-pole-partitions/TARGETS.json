@@ -1,0 +1,32 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "arbitrary_owner_partition_rank_and_two_symbolic_infinite_families",
+  "mathematical_status": "Proof of partition lower bound and exact thin-pole rank for arbitrary owner count within stated domain; unconditional H2 and a=4 H3 families. Neither target fully proved. No archive-wide priority claim.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/nonperfect-one-two-owner-and-unequal-grid/PROOF.md",
+      "commit": "1bde3d6ec6c5269bcd9b156f61579056fc54afc9",
+      "role": "actual-factor elimination for arbitrary d and original supported-grid gluing; compare previous one/two-owner gate"
+    }
+  ],
+  "verification": {
+    "partition_modular_checks": 24,
+    "literal_three_axis_checks": 16,
+    "h2_family_arithmetic_checks": 10000,
+    "h3_family_arithmetic_checks": 10000,
+    "h3_core_literal_checks": 2,
+    "primes": [
+      1009,
+      1013
+    ],
+    "full_global_large_matrices": "not executed",
+    "whole_repo_guards": "not executed locally"
+  }
+}
