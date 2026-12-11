@@ -1,0 +1,66 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "symbolic_uniform_partial_mathematical_theorem_and_exact_regressions",
+  "mathematical_status": "Uniform f_e(x,b,e+s,E) expected defect formula for every s>=2 and every e>=s(s+1)(2s+5), x>=3,b>=e+s,E>=0, no congruence or finite-template assumption. Stronger residue-only sufficient bound when e+s=(s+1)g and g>=s(s+2). Reciprocal-offset two-size groups, exact mixed Cauchy channel rank, symbolic two-arm strip and row completion. New arbitrary-excess perfect H2/H3 families. Neither complete target proved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/two-extra-frame-and-uniform-row-completion/PROOF.md",
+      "commit": "2772ddcd0c02c0295f631397bdaff9e8b47f0575",
+      "blob": "762327f5001038b14ad6b1f4b0c3f73e0ba077a7",
+      "role": "actual coefficient reduction and symbolic row-completion lemma reproduced in new proof; no finite template assumptions"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/excess-three-four-and-alternating-obstruction/PROOF.md",
+      "commit": "7f1343d7f0db8b5d7837578bd0e708dfc0bfe98b",
+      "blob": "06e4a5cd61827a854a7cb4a36bfe5d777b32f0c9",
+      "role": "previous partial obstruction and ordinary cluster construction; not an assumption of unrestricted rank"
+    },
+    {
+      "path": "Friedland/F061_BALANCED_TWO_ARM.md",
+      "commit": "1c6fbf14cacebff50bb53bd102924d61f8bb012b",
+      "blob": "1f56f4ca6e6805eadce00a0e96798e781dbe65a5",
+      "role": "re-read earlier exact two-arm theorem, square strip special case proved explicitly again"
+    },
+    {
+      "path": "Friedland/Research/2026-12-03/euclidean-pole-two-arm/PROOF.md",
+      "blob": "e249b4d6b61bbc4c41a98f6369772bf65d2f34ca",
+      "role": "independent prior two-arm proof, audited as relevant precedent"
+    }
+  ],
+  "verification": {
+    "residue_integer_layouts": 714,
+    "mixed_integer_layouts": 1160,
+    "residue_scalar_prime_checks": 298,
+    "mixed_scalar_prime_checks": 382,
+    "marked_line_basis_checks": 1188,
+    "residue_full_charts": {
+      "total": 88,
+      "maximal": 86,
+      "profiles": 44,
+      "profiles_with_at_least_one_maximal": 44
+    },
+    "mixed_full_charts": {
+      "total": 100,
+      "maximal": 100
+    },
+    "two_arm_strip": {
+      "arithmetic_profiles": 4950,
+      "orbits": 333300,
+      "literal_prime_checks": 56
+    },
+    "family_arithmetic": {
+      "residue_H2": 300,
+      "uniform_H2": 5940,
+      "uniform_H3": 1980
+    },
+    "proof_sha256": "81942579c47b4650a9474253ddac58e240498230877072b78a7973d39a6c70b7",
+    "archive_sha256": "ab8f6678296138370179e9148dbe9e47f64ad6c86a430e41c08246479b7bcfe4"
+  }
+}
