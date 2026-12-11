@@ -53,7 +53,7 @@ private theorem depZero : ∀ q u,shortProd (A d) d q u=0 := by
 
 theorem verified : ∃ d : Data 6 8 1 1 0 6, ∃ sel : Fin 216 → Aug 6 8 1 1 0 6,
     Verified d sel 195 0 :=
-  ⟨d,sel,checked d sel 195 0 trace supports stages depZero rankCheck⟩
+  ⟨d,sel,checked_of_unit d sel 195 0 supports stages depZero unitCheck⟩
 
 #print axioms verified
 
