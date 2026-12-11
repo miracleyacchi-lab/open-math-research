@@ -1,0 +1,99 @@
+name: Square H2 torus glue (not anchor proof)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/square-h2-torus-glue.yml'
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-12/torus-quotient-glue/TorusQuotientGlue.lean'
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-11/torus-local-diagonal-transport/TorusLocalTransport.lean'
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-11/torus-cross-periodic-reduction/TorusCrossTransport.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: square-h2-torus-glue-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  final:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Check pinned versions and active imports
+        run: |
+          set -euo pipefail
+          python3 scripts/lean_preflight.py --json
+          python3 scripts/research_storage_guard.py --base HEAD^ --head HEAD
+          python3 scripts/friedland_workstream_guard.py
+      - name: Restore existing dependency cache (read only)
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Install pinned Lean and Mathlib cache
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Stage existing transport helpers and quotient glue
+        shell: bash
+        run: |
+          set -euo pipefail
+          dst=ResearchVerification/Friedland/SquareH2
+          stage() {
+            test ! -e "$dst/$2.lean"
+            cp "$1/$2.lean" "$dst/$2.lean"
+          }
+          stage Friedland/Workstreams/SQUARE-H2/2026-12-11/head-core-fixed-port FixedHeadCoreCheck
+          stage Friedland/Workstreams/SQUARE-H2/2026-12-11/packed-product-glue PackedHeadCoreGlue
+          stage Friedland/Workstreams/SQUARE-H2/2026-12-11/torus-local-diagonal-transport TorusLocalTransport
+          stage Friedland/Workstreams/SQUARE-H2/2026-12-11/torus-cross-periodic-reduction TorusCrossTransport
+          stage Friedland/Workstreams/SQUARE-H2/2026-12-12/torus-quotient-glue TorusQuotientGlue
+      - name: Strict build, kernel replay and exact target audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix=ResearchVerification.Friedland.SquareH2
+          check_module() {
+            local module="$prefix.$1"
+            local ns="$prefix.$2"
+            shift 2
+            echo "CHECKPOINT_BEGIN $module"
+            time lake build --wfail "+$module"
+            echo "CHECKPOINT_BUILD_OK $module"
+            time lake env leanchecker "$module"
+            echo "CHECKPOINT_KERNEL_OK $module"
+            printf 'import %s\n' "$module" > "$RUNNER_TEMP/ExactTargetAxioms.lean"
+            for suffix in "$@"; do
+              printf '#print axioms %s.%s\n' "$ns" "$suffix" >> "$RUNNER_TEMP/ExactTargetAxioms.lean"
+            done
+            lake env lean "$RUNNER_TEMP/ExactTargetAxioms.lean" | tee "$RUNNER_TEMP/target-axioms.txt"
+            python3 - "$RUNNER_TEMP/target-axioms.txt" "$ns" "$@" <<'PY'
+          import re, sys
+          s=open(sys.argv[1]).read()
+          for suffix in sys.argv[3:]:
+              name=sys.argv[2]+'.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",s,re.S)
+              if not m:
+                  if name+"' does not depend on any axioms" not in s:
+                      raise SystemExit('missing target axiom report: '+name)
+              elif not {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}:
+                  raise SystemExit('unexpected axioms: '+name)
+              print('TARGET_AXIOM_ALLOWLIST_OK',name)
+          PY
+            echo "CHECKPOINT_COMPLETE $module"
+          }
+          check_module TorusLocalTransport TorusLocalTransport scaled_kernel residual_transport
+          check_module TorusQuotientGlue TorusQuotientGlue local_zero
+          check_module TorusCrossTransport TorusCrossTransport scaled_unit complex_unit_of_mod
