@@ -110,8 +110,8 @@ theorem new_active (i t : Fin g) (a : Ref g) :
       rcases hl with hl|ht
       · subst l
         by_cases hi : i=t <;> simp [hi]
-      · subst t
-        simpa only [if_pos rfl] using l.isLt
+      · rw [if_pos ht.symm]
+        exact l.isLt
     refine ⟨⟨l.val,hb⟩,?_⟩
     apply Prod.ext
     · rfl

@@ -1,0 +1,83 @@
+name: Square H2 shared symbolic failure diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/square-h2-desktop-shared-diagnostics.yml'
+      - 'ResearchVerification/Friedland/SquareH2/MarkedBlockCharts.lean'
+      - 'ResearchVerification/Friedland/SquareH2/PairLocalRealization.lean'
+      - 'ResearchVerification/Friedland/SquareH2/PairKernelGroupAssembly.lean'
+      - 'ResearchVerification/Friedland/SquareH2/ZeroCornerCharts.lean'
+      - 'ResearchVerification/Friedland/SquareH2/TripleGroupYPivot.lean'
+      - 'ResearchVerification/Friedland/SquareH2/TripleGroupZRank.lean'
+      - 'ResearchVerification/Friedland/SquareH2/EvenTailArithmetic.lean'
+      - 'ResearchVerification/Friedland/SquareH2/SatelliteSectorAccounting.lean'
+      - 'ResearchVerification/Friedland/SquareH2/EvenLiteralCertificate.lean'
+      - 'ResearchVerification/Friedland/SquareH2/EvenFixedAllocation.lean'
+      - 'ResearchVerification/Friedland/SquareH2/OddFixedAllocation.lean'
+permissions:
+  contents: read
+concurrency:
+  group: square-h2-desktop-symbolic-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        modules:
+          - 'MarkedBlockCharts PairLocalRealization PairKernelGroupAssembly'
+          - 'ZeroCornerCharts EvenTailArithmetic EvenLiteralCertificate EvenFixedAllocation'
+          - 'TripleGroupYPivot TripleGroupZRank SatelliteSectorAccounting OddFixedAllocation'
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check pinned inputs
+        run: python3 scripts/lean_preflight.py --json
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Isolated strict builds and kernel checks; retain full diagnostics
+        shell: bash
+        env:
+          MODULES: ${{ matrix.modules }}
+        run: |
+          set -uo pipefail
+          failed=0
+          for module in $MODULES; do
+            full="ResearchVerification.Friedland.SquareH2.$module"
+            echo "::group::BUILD $full"
+            if timeout --kill-after=30s 15m lake build --wfail "+$full"; then
+              echo "::endgroup::"
+              echo "::group::KERNEL $full"
+              if timeout --kill-after=30s 10m lake env leanchecker "$full"; then
+                echo "STRICT_KERNEL_SUCCESS $full"
+              else
+                echo "KERNEL_FAILED $full"
+                failed=1
+              fi
+            else
+              echo "BUILD_FAILED $full"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failed"

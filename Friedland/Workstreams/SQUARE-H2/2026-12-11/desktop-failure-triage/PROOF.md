@@ -1,0 +1,5 @@
+# Desktop failure triage
+
+User's latest local run on 8bef4102: 141/427 kernel checked, 9 build failed, 47 blocked, 230 pending. CrossTile003 began at 23:31:52 UTC, stopped at 23:37:50 UTC. The old Python handler printed Stopped (KeyboardInterrupt raised by SIGTERM/SIGINT or interrupt), not module timeout. Host cause unestablished. Retain reports and do not treat restart as a fix.
+
+Direct source repairs: MarkedBlockCharts.lean, TripleGroupYPivot.lean, TripleGroupZRank.lean, SatelliteSectorAccounting.lean, ZeroCornerCharts.lean. Mathlib pinned source confirms Matrix.blockDiagonal'_one and Finset.sum_coe_sort. No changes to mathematical statements or proof certificates. Full local failure contexts have not been transmitted; other failures require full diagnostic rather than guessed edits. Dedicated finite diagnostic workflow checks all nine reported failed symbolic modules plus fixed allocation modules (strict --wfail and kernel replay, no long numeric anchors, no repeated autonomous retries). This is diagnostic, not final axiom audit or official acceptance. Parent 9690c03bb64cda302501253354cda82cc8bd2a34; skips [].

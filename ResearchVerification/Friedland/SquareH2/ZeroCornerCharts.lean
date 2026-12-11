@@ -131,9 +131,9 @@ theorem card_param [Fintype I] [Fintype J] [Fintype U] [Fintype V]
       Nat.card_sum (α:=B) (β:=C ⊕ D),Nat.card_sum (α:=C) (β:=D)]
   have hC : Nat.card C=y*x+y*(Fintype.card V-x)+(Fintype.card U-y)*x := by
     change Nat.card ((Fin y × Fin x) ⊕ ((Fin y × Out w.e) ⊕ (Out w.f × Fin x)))=_
-    rw [Nat.card_sum,Nat.card_sum,Nat.card_prod,Nat.card_prod,Nat.card_prod]
-    simp only [Nat.card_eq_fintype_card,Fintype.card_fin,he,hf]
-    ring
+    rw [Nat.card_eq_fintype_card]
+    simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_fin,
+      MultiRadialFiniteCover.outside_card,Nat.add_assoc]
   have hD : Nat.card D=z*((Fintype.card U-y)+(Fintype.card V-x)-z) := by
     rw [show Nat.card D=Nat.card (AffineRowRankChart.Param (J:=Out w.e) w.h) from rfl,hh,hf,he]
   rw [hsum,show Nat.card A=_ from hb,show Nat.card B=_ from hc,hC,hD]
@@ -262,11 +262,22 @@ theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
       (M₁*M₂).map (eval u)=M₁.map (eval u)*M₂.map (eval u) := by
     ext i j
     simp only [Matrix.map_apply,Matrix.mul_apply,map_sum,map_mul]
+  have hmAdd {S T : Type}
+      (M₁ M₂ : Matrix S T (MvPolynomial (Param I J w) ℂ)) :
+      (M₁+M₂).map (eval u)=M₁.map (eval u)+M₂.map (eval u) := by
+    ext i j
+    simp only [Matrix.map_apply,Matrix.add_apply,map_add]
+  have hmSub {S T : Type}
+      (M₁ M₂ : Matrix S T (MvPolynomial (Param I J w) ℂ)) :
+      (M₁-M₂).map (eval u)=M₁.map (eval u)-M₂.map (eval u) := by
+    ext i j
+    simp only [Matrix.map_apply,Matrix.sub_apply,map_sub]
   have hm22 : (D22 (I:=I) (J:=J) w).map (eval u)=A₂₂ := by
     change (D22 w).map (eval u)=A₂₂
-    simp only [D22,Matrix.map_add,Matrix.map_sub,hmMul,
-      hmapL,hmapR,hmH,hm11,hm12,hm21]
-    exact reconstruct_core L₀ R₀ A₁₁ A₁₂ A₂₁ A₂₂
+    calc
+      _ = H₀+L₀*A₁₂+(A₂₁-L₀*A₁₁)*R₀ := by
+        simp only [D22,hmAdd,hmSub,hmMul,hmapL,hmapR,hmH,hm11,hm12,hm21]
+      _ = _ := reconstruct_core L₀ R₀ A₁₁ A₁₂ A₂₁ A₂₂
   have hBR : (Bp (I:=I) (J:=J) w * R w).map (eval u)=B₀*R₀ := by
     rw [hmMul,hmapB,hmapR]
   have hLC : (L (I:=I) (J:=J) w * Cp w).map (eval u)=L₀*C₀ := by

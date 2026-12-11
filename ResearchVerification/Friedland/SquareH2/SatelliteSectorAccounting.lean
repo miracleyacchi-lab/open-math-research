@@ -215,14 +215,14 @@ noncomputable def gain {n : ℕ} (D : Fin (n+1) → ℕ) (E : ℕ)
 
 theorem sum_deficit_cap {n : ℕ} (D : Fin (n+1) → ℕ)
     (hdiv : ∀ i : Fin n,D i.castSucc%3=0) :
-    (∑ i,D i)=3*SatelliteProbeAllocation.prefix (cap D) n+D (Fin.last n) := by
+    (∑ i,D i)=3*SatelliteProbeAllocation.«prefix» (cap D) n+D (Fin.last n) := by
   rw [Fin.sum_univ_castSucc]
   have H : (∑ i : Fin n,D i.castSucc)=
-      3*SatelliteProbeAllocation.prefix (cap D) n := by
+      3*SatelliteProbeAllocation.«prefix» (cap D) n := by
     simp_rw [← cap_earlier D hdiv]
     rw [← Finset.mul_sum]
     congr 1
-    unfold SatelliteProbeAllocation.prefix
+    unfold SatelliteProbeAllocation.«prefix»
     exact Fin.sum_univ_eq_sum_range _
   rw [H]
 

@@ -229,11 +229,8 @@ theorem covers [Fintype P] [Fintype I] [Fintype J]
     simpa using H
   have hLoss : (∑ t : w.bad,stepLoss (evalFamily F x) y t.val)=
       ∑ t : Fin g,stepLoss (evalFamily F x) y t := by
-    have H : (∑ t : T,stepLoss (evalFamily F x) y t.val)=
-         ∑ t ∈ T,stepLoss (evalFamily F x) y t :=
-       (Finset.sum_subtype T (fun t => Iff.rfl)
-         (fun t => stepLoss (evalFamily F x) y t)).symm
-    rw [H]
+    change (∑ t : T,stepLoss (evalFamily F x) y t.val)=_
+    rw [Finset.sum_coe_sort (fun t => stepLoss (evalFamily F x) y t) T]
     apply Finset.sum_subset (Finset.subset_univ _) 
     intro t _ ht
     have H : ¬0 < stepLoss (evalFamily F x) y t := by
