@@ -1,0 +1,42 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "prescribed_slack_two_level_dense_gluing_and_high_owner_reduction",
+  "mathematical_status": "Unconditional paper proof of infinite families for every a>=3,S>=0; partial high-owner reduction. Neither full target solved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/four-pole-private-pivot-and-mixed-grid/PROOF.md",
+      "blob": "233e0876510e6609240c1a85af72ddf63030419c",
+      "role": "dense mixed-arm rank; special case independently derived"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/arbitrary-owner-farey-and-auxiliary-grid/PROOF.md",
+      "blob": "7b55efaa97dfc08a1f253100abd42261ea1c07d1",
+      "role": "interior rank and Farey method"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/shared-donor-three-owner-classification/PROOF.md",
+      "blob": "6bfec397bf4a01ed3a1fff7eb121d98fd0a50444",
+      "role": "three-owner base for arithmetic reduction"
+    }
+  ],
+  "verification": {
+    "arithmetic_profiles": 20000,
+    "cell_prime_full_rank": 28,
+    "global_prime_full_rank": 6,
+    "high_owner_profiles": 71786,
+    "high_owner_reducible_by_prior_lemmas": 71567,
+    "not_reduced": 219,
+    "primes": [
+      1009,
+      1013
+    ],
+    "archive_sha256": "302b0b3c27b17430079b71a816e4db6fb31079d80923e670ae660951307f157b"
+  }
+}
