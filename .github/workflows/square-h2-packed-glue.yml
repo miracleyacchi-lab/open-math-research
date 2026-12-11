@@ -25,7 +25,11 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - name: Check pinned versions and active imports
-        run: python3 scripts/lean_preflight.py --json
+        run: |
+          set -euo pipefail
+          python3 scripts/lean_preflight.py --json
+          python3 scripts/research_storage_guard.py --base HEAD^ --head HEAD
+          python3 scripts/friedland_workstream_guard.py
       - name: Restore existing dependency cache (read only)
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
@@ -45,8 +49,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/research_storage_guard.py --base HEAD^ --head HEAD
-          python3 scripts/friedland_workstream_guard.py
           root=Friedland/Workstreams/SQUARE-H2/2026-12-11
           dst=ResearchVerification/Friedland/SquareH2
           for name in FixedHeadCoreCheck PackedHeadCoreGlue; do test ! -e "$dst/$name.lean"; done
