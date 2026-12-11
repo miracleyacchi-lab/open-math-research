@@ -1,6 +1,7 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
+import {pruneUnusedResidualRows} from './prune.mjs';
 
 // Generate transient Lean modules only. Never copy or change factors.
 function split(src){
@@ -39,7 +40,7 @@ if(!source || !output) throw Error('usage: node split.mjs <pinned Lean source> <
 const src=readFileSync(source,'utf8');
 const oid=createHash('sha1').update('blob '+Buffer.byteLength(src)+'\0').update(src).digest('hex');
 if(oid!=='bab0846eb695b566f2735faa21fc333cad337241') throw Error('unexpected source blob '+oid);
-const modules=split(src);
+const modules=split(pruneUnusedResidualRows(src));
 for(const [name,contents] of Object.entries(modules)) {
   writeFileSync(join(output,name+'.lean'),contents,{flag:'wx'});
   console.log('STAGED',name,Buffer.byteLength(contents));
