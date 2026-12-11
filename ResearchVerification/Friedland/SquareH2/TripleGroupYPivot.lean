@@ -154,8 +154,13 @@ private theorem params_card [Fintype P] [Fintype J]
     rw [Nat.card_sum]
     simp only [Nat.card_eq_fintype_card,Coeff,Fintype.card_sigma,Fintype.card_fin]
   have hOut : Nat.card (KernelPivotChart.Outside c)=g*Fintype.card J-w.bad.card*p := by
-    rw [Nat.card_eq_fintype_card,MultiRadialFiniteCover.outside_card]
-    simp only [Fintype.card_prod,Fintype.card_fin]
+    rw [Nat.card_eq_fintype_card]
+    have H : Fintype.card (KernelPivotChart.Outside c)=Fintype.card (Fin g × J)-w.bad.card*p := by
+      rw [Fintype.card_subtype_compl (fun j : Fin g × J => j ∈ Set.range c)]
+      have H' := Fintype.card_congr (Equiv.ofInjective c c.injective)
+      rw [Fintype.card_fin] at H'
+      rw [← H']
+    rw [H,Fintype.card_prod,Fintype.card_fin]
   rw [hOld,hOut]
 
 set_option maxHeartbeats 1500000 in
@@ -233,7 +238,7 @@ theorem covers [Fintype P] [Fintype I] [Fintype J]
   have hLoss : (∑ t : w.bad,stepLoss (evalFamily F x) y t.val)=
       ∑ t : Fin g,stepLoss (evalFamily F x) y t := by
     change (∑ t : T,stepLoss (evalFamily F x) y t.val)=_
-    rw [Finset.sum_coe_sort (fun t => stepLoss (evalFamily F x) y t) T]
+    rw [Finset.sum_coe_sort T (fun t => stepLoss (evalFamily F x) y t)]
     apply Finset.sum_subset (Finset.subset_univ _) 
     intro t _ ht
     have H : ¬0 < stepLoss (evalFamily F x) y t := by

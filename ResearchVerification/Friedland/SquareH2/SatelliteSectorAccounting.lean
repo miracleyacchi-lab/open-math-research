@@ -53,10 +53,23 @@ theorem sum_blocks {A : Type} [AddCommMonoid A] (L : Layout)
   let f' : Fin (L.ordinary+L.full+1+1) → A := fun b => f ⟨b.val,b.isLt⟩
   change (∑ b : Fin (L.ordinary+L.full+1+1),f' b)=_
   rw [Fin.sum_univ_castSucc,Fin.sum_univ_succ,Fin.sum_univ_add]
-  change f (anchorBlock L)+
-    ((∑ q : Fin L.ordinary,f (ordinaryBlock L q))+
-      (∑ q : Fin L.full,f (fullBlock L q)))+
-      f (residualBlock L)=_
+  have hanchor : f' (Fin.castSucc 0)=f (anchorBlock L) := by
+    rfl
+  have hord (i : Fin L.ordinary) :
+      f' ((Fin.castAdd L.full i).succ.castSucc)=f (ordinaryBlock L i) := by
+    apply congrArg f
+    apply Fin.ext
+    simp [f',ordinaryBlock]
+  have hfull (i : Fin L.full) :
+      f' ((Fin.natAdd L.ordinary i).succ.castSucc)=f (fullBlock L i) := by
+    change f (⟨L.ordinary+i.val+1, _⟩ : Block L)=_
+    apply congrArg f
+    apply Fin.ext
+    simp [fullBlock]
+    <;> omega
+  have hres : f' (Fin.last (L.ordinary+L.full+1))=f (residualBlock L) := by
+    rfl
+  simp only [hanchor,hord,hfull,hres]
   abel
 
 theorem sum_width (L : Layout) : (∑ b,bw L b)=width L := by

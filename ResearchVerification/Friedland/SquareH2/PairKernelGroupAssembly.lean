@@ -24,9 +24,9 @@ noncomputable abbrev Ker (t : I → ℂ) (v : Points I U E → ℂ) :=
   LinearMap.ker (radialMap t v)
 
 noncomputable def kerBasis (t : I → ℂ) (v : Points I U E → ℂ) :
-    Basis (Fin (Module.finrank ℂ (Ker t v))) ℂ (Ker t v) := by
+    Module.Basis (Fin (Module.finrank ℂ (Ker t v))) ℂ (Ker t v) := by
   classical
-  letI : Module.Free ℂ (Ker t v) := Module.Free.of_divisionRing
+  letI : Module.Free ℂ (Ker t v) := Module.Free.of_divisionRing ℂ (Ker t v)
   exact Module.finBasis ℂ (Ker t v)
 
 noncomputable def kerCoeff (t : I → ℂ) (v : Points I U E → ℂ) :

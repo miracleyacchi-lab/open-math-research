@@ -272,11 +272,11 @@ theorem covers_bounded [Fintype I] [Fintype J] [Fintype U] [Fintype V]
     congrFun (congrFun hm21 i) j
   have hHe (i : Out f) (j : Out e) : eval u (H w i j)=H₀ i j :=
     congrFun (congrFun hmH i) j
-  have hBR (i : I) (j : Out e) : eval u ((Bp w * R w) i j)=(B₀*R₀) i j := by
+  have hBR (i : I) (j : Out e) : eval u (((Bp (I:=I) (J:=J) w) * (R (I:=I) (J:=J) w) : Matrix I (Out w.e) (MvPolynomial (Param I J w) ℂ)) i j)=(B₀*R₀) i j := by
     change eval u (∑ k : Fin B.transpose.rank,Bp w i k*R w k j)=
       ∑ k : Fin B.transpose.rank,B₀ i k*R₀ k j
     simp only [map_sum,map_mul,hBentry,hRentry]
-  have hLC (i : Out f) (j : J) : eval u ((L w * Cp w) i j)=(L₀*C₀) i j := by
+  have hLC (i : Out f) (j : J) : eval u (((L (I:=I) (J:=J) w) * (Cp (I:=I) (J:=J) w) : Matrix (Out w.f) J (MvPolynomial (Param I J w) ℂ)) i j)=(L₀*C₀) i j := by
     change eval u (∑ k : Fin C.rank,L w i k*Cp w k j)=
       ∑ k : Fin C.rank,L₀ i k*C₀ k j
     simp only [map_sum,map_mul,hLentry,hCentry]
