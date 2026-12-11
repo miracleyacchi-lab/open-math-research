@@ -1,108 +1,17 @@
-import ResearchVerification.Friedland.SquareH2.EvenSeededReduced
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Shape0
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Rank0
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Shape1
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Rank1
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Shape2
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Rank2
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Shape3
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Rank3
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Shape4
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Rank4
 
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded10_16
 
 open EvenSeededReduced SquareWidthAnchors
-
-def plan : Plan := {
-  a := 10
-  m := 16
-  r := 64
-  ks := #[12,13,13,13,13]
-  outgoing := #[#[3,3,3,3],#[3,3,3],#[2,2,2,2,2,2],#[2,2,2],#[]]
-  swaps := #[#[],#[],#[],#[],#[]] }
-
-def data (i : Fin 5) := makeData plan i.val
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized0 : EvenReducedCertificate.normalized
-    (layout plan) (data 0) 0 64 16 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers0 : EvenReducedCertificate.covers (r:=64) (m:=16)
-    (layout plan) (data 0) 0 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked0 : EvenReducedCertificate.verified
-    (layout plan) (data 0) 0 64 16 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized1 : EvenReducedCertificate.normalized
-    (layout plan) (data 1) 1 64 16 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers1 : EvenReducedCertificate.covers (r:=64) (m:=16)
-    (layout plan) (data 1) 1 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked1 : EvenReducedCertificate.verified
-    (layout plan) (data 1) 1 64 16 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized2 : EvenReducedCertificate.normalized
-    (layout plan) (data 2) 2 64 16 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers2 : EvenReducedCertificate.covers (r:=64) (m:=16)
-    (layout plan) (data 2) 2 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked2 : EvenReducedCertificate.verified
-    (layout plan) (data 2) 2 64 16 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized3 : EvenReducedCertificate.normalized
-    (layout plan) (data 3) 3 64 16 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers3 : EvenReducedCertificate.covers (r:=64) (m:=16)
-    (layout plan) (data 3) 3 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked3 : EvenReducedCertificate.verified
-    (layout plan) (data 3) 3 64 16 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem normalized4 : EvenReducedCertificate.normalized
-    (layout plan) (data 4) 4 64 16 (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem covers4 : EvenReducedCertificate.covers (r:=64) (m:=16)
-    (layout plan) (data 4) 4 (by decide) (by decide) := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked4 : EvenReducedCertificate.verified
-    (layout plan) (data 4) 4 64 16 (by decide) (by decide)=true := by
-  decide +kernel
 
 theorem square_16 : BoundedSquare 10 16 := by
   apply bounded_of_plan 5 16 64 (by decide) (by decide) (by decide) plan

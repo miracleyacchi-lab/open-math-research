@@ -1,61 +1,16 @@
-import ResearchVerification.Friedland.SquareH2.EvenSeededLiteral
+import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_21Rank0
+import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_21Rank1
+import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_21Rank2
+import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_21Rank3
+import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_21Rank4
+import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_21Rank5
+import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_21Rank6
+import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_21Rank7
+import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_21Rank8
 
 namespace ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_21
 
 open EvenSeededReduced SquareWidthAnchors
-
-def plan : Plan := {
-  a := 18
-  m := 21
-  r := 137
-  ks := #[15,15,15,15,16,15,15,15,16]
-  outgoing := #[#[2,2,2,2],#[3,3,2,2],#[3,3,3,3],#[4,4,3,2],#[],#[2,2,2,2],#[3,3,2,2],#[3,3,3,3],#[]]
-  swaps := #[] }
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked0 : EvenSeededLiteral.verified plan 0 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked1 : EvenSeededLiteral.verified plan 1 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked2 : EvenSeededLiteral.verified plan 2 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked3 : EvenSeededLiteral.verified plan 3 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked4 : EvenSeededLiteral.verified plan 4 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked5 : EvenSeededLiteral.verified plan 5 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked6 : EvenSeededLiteral.verified plan 6 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked7 : EvenSeededLiteral.verified plan 7 (by decide) (by decide)=true := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem checked8 : EvenSeededLiteral.verified plan 8 (by decide) (by decide)=true := by
-  decide +kernel
 
 theorem square_21 : BoundedSquare 18 21 := by
   apply EvenSeededLiteral.bounded_of_plan 9 plan (by decide) (by decide) (by decide)

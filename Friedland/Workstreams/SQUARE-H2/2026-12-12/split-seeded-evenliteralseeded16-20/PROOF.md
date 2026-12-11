@@ -1,0 +1,3 @@
+# Independent seeded local certificates
+
+13 original blocked/unverified modules partitioned at exact original declaration boundaries. Original plans, seed, data definitions, normalized/coverage/rank proof bodies and final theorem types unchanged. Input module, local shape and rank checks, final import-only assembly. No monolithic sequence of unrelated checks in one Lean process. This isolation does NOT reduce the memory required by an individual large elimination or RNG evaluation; those still need checked packed replacement where necessary. All new root imports in one commit. No local Lean execution; pending strict verification. Parent 099ef830ac39f3dbd4f5eddd7cb87799f9acec64.
