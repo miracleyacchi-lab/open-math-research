@@ -1,0 +1,54 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "result_type": "uniform_symbolic_partial_theorems_and_single_parameter_perfect_case_reduction",
+  "mathematical_status": "Unconditional one-owned local full rank under ek+st=et-1 by explicit punctured Fourier masks and path proof; perfect RECT-H2 all n|b and b>=n*t0, and all three-owned reductions terminating at independent-three seeds. Every remaining perfect H2 reduces to ONE one-parameter seed family (2h+3,3,2h+1), three full tangents, 3h+3 extra C arms, 3h-3 extra A arms. Seed family not universally proved. Nonperfect H2 and general H3 remain open.",
+  "dependencies": [
+    {
+      "path": "Friedland/F061_BALANCED_TWO_ARM.md",
+      "commit": "1c6fbf14cacebff50bb53bd102924d61f8bb012b",
+      "blob": "1f56f4ca6e6805eadce00a0e96798e781dbe65a5",
+      "role": "ordinary two-arm theorem for reverse growth, not owner collisions"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/arbitrary-excess-reciprocal-cluster-theorem/PROOF.md",
+      "commit": "00e246ad1301dab6c743a7c10eaf820d02059164",
+      "blob": "db8d10d531b11221f59c4f85264c854d8ada9db9",
+      "role": "symbolic row completion for local H3 consequences"
+    },
+    {
+      "path": "Friedland/Research/2026-12-03/euclidean-pole-two-arm/PROOF.md",
+      "blob": "e249b4d6b61bbc4c41a98f6369772bf65d2f34ca"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/two-cluster-boundary-and-perfect-H2-reduction/PROOF.md",
+      "sha256": "a2ff7ecc8218e2c5af5587044707b296fbda43f1939df7da5fa7674a09ef4972",
+      "role": "earlier adjacent and arbitrary-width growth; new owner-collision proof independent"
+    }
+  ],
+  "verification": {
+    "graph_profiles": 3244,
+    "graph_components": 1501447,
+    "literal_one_owned_prime_checks": 22,
+    "three_owned_arithmetic_profiles": 13268,
+    "three_owned_seed_prime_checks": 36,
+    "relevant_difference_two_prime_checks": 10,
+    "perfect_comparison_b1000": {
+      "total": 1986,
+      "adjacent": 332,
+      "one_owned_exact": 1110,
+      "one_owned_width_growth": 242,
+      "three_owned_independent_seed": 190,
+      "remaining_one_parameter_seed": 112,
+      "of_remaining_reduced_to_five_verified_seeds": 95
+    },
+    "full_local_proof_sha256": "efbe2650f1a686ae717761060a988dbf8e261c57e56a5859b5a0d10ef9bfe648",
+    "archive_sha256": "451ef401e866fb9fc3ecfba0e6d817387e83735c49a12f61bca29f392c3a76ee"
+  }
+}

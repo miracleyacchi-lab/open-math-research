@@ -1,0 +1,3 @@
+# Recovery of preceding boundary theorem
+Previously stopped on HTTP429. Exact old proof restored: 24896 bytes SHA256 a2ff7ecc8218e2c5af5587044707b296fbda43f1939df7da5fa7674a09ef4972. Previous archive friedland_two_cluster_boundary_20261211.zip SHA256 23e00b36538ae1f6ea3fe9c0c931f542dcb9719befc463cdad57515006ddd99e. Full prior executed source/logs in that chat artifact; not claimed re-executed now.
+Previous64 coefficient checks,16 local checks,40 pair checks,10 whole local checks,36 arbitrary-width checks,8 row checks,1986 perfect arithmetic controls,4990+2500 family arithmetic checks all passed as stated in original PROOF.md. No Lean or official submission. This package is distinct from the new one-owned punctured Fourier theorem.

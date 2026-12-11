@@ -1,0 +1,44 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "result_type": "uniform_symbolic_partial_mathematical_theorem_and_perfect_case_reduction",
+  "mathematical_status": "Recovered preceding-turn proof: local exact expected defect at e=2s+1,b>=3e-1 and e=2s+2,b>=2e-2 with arbitrary x>=3,E; arbitrary width growth also removes earlier linear-excess residue restriction. Previous all-perfect H2 sufficient reduction to core (e,s), not complete. Publication previously stopped on HTTP429.",
+  "dependencies": [
+    {
+      "path": "Friedland/F061_BALANCED_TWO_ARM.md",
+      "commit": "1c6fbf14cacebff50bb53bd102924d61f8bb012b",
+      "blob": "1f56f4ca6e6805eadce00a0e96798e781dbe65a5",
+      "role": "ordinary two-arm theorem for reverse growth, not owner collisions"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/arbitrary-excess-reciprocal-cluster-theorem/PROOF.md",
+      "commit": "00e246ad1301dab6c743a7c10eaf820d02059164",
+      "blob": "db8d10d531b11221f59c4f85264c854d8ada9db9",
+      "role": "symbolic row completion for local H3 consequences"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/linear-excess-perfect-residue-clusters/PROOF.md",
+      "commit": "32596e8511346afe5141607f3ab6889c8bc4c996",
+      "blob": "defc9286d6582d0530b4898b85824f7e1cfd3537"
+    }
+  ],
+  "verification": {
+    "two_cluster_coefficient_checks": 64,
+    "two_cluster_literal_local_checks": 16,
+    "odd_boundary_pair_checks": 40,
+    "odd_boundary_whole_local_checks": 10,
+    "arbitrary_width_shared_factor_checks": 36,
+    "enlarged_row_checks": 8,
+    "perfect_H2_arithmetic": 1986,
+    "H2_family_arithmetic": 4990,
+    "H3_family_arithmetic": 2500,
+    "proof_sha256": "a2ff7ecc8218e2c5af5587044707b296fbda43f1939df7da5fa7674a09ef4972",
+    "archive_sha256": "23e00b36538ae1f6ea3fe9c0c931f542dcb9719befc463cdad57515006ddd99e"
+  }
+}
