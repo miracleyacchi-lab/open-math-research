@@ -77,6 +77,7 @@ def zeroWeight (w : Pattern U V x y z) : Param I J w → Bool :=
   Sum.elim (rowWeight w.e) (Sum.elim (rowWeight w.f)
     (Sum.elim (fun _ => true) (rowWeight w.h)))
 
+set_option maxHeartbeats 2500000 in
 open ZeroCornerCharts in
 theorem zero_scale (w : Pattern U V x y z) (u : Param I J w → ℂ) (a : ℂ) :
     (chart w).map (eval (rescale (zeroWeight w) a u))=

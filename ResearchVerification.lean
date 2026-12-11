@@ -821,3 +821,6 @@ import ResearchVerification.Friedland.SquareH2.EvenReduced810Part3Check2
 import ResearchVerification.Friedland.SquareH2.EvenReduced810Part3Check3
 import ResearchVerification.Friedland.SquareH2.EvenReduced810Part3Check4
 import ResearchVerification.Friedland.SquareH2.EvenReduced810Part3Unit
+import ResearchVerification.Friedland.SquareH2.TripleKernelGroupMatrix
+import ResearchVerification.Friedland.SquareH2.TripleKernelGroupKernel
+import ResearchVerification.Friedland.SquareH2.TripleKernelGroupBasis

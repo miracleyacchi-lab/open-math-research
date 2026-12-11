@@ -171,10 +171,11 @@ theorem home_encode (L : Layout) (p : Pair L) :
     · have hj0 : j.val≠0 := fun H => hj ((anchor_iff L j).mpr H)
       have he : i.val=j.val ↔ i=j := ⟨Fin.ext,congrArg Fin.val⟩
       by_cases hjet : i=j ∧ isSatellite L i
-      · have H : i.val=j.val ∧ L.ordinary < i.val := ⟨congrArg Fin.val hjet.1,hjet.2⟩
-        rw [show key L (i,j)=.inr i from by simp [key,hi,hj,hjet]]
-        change home (blocks L) L.ordinary i.val j.val=jet (blocks L) i.val
-        simp [home,hi0,hj0,H]
+      · obtain ⟨rfl,hs⟩ := hjet
+        have H : L.ordinary < i.val := hs
+        rw [show key L (i,i)=.inr i from by simp [key,hi,hs]]
+        change home (blocks L) L.ordinary i.val i.val=jet (blocks L) i.val
+        simp [home,hi0,H]
       · have H : ¬(i.val=j.val ∧ L.ordinary < i.val) :=
           fun H => hjet ⟨he.mp H.1,H.2⟩
         rw [show key L (i,j)=.inl (i,j) from by simp [key,hi,hj,hjet]]
@@ -245,7 +246,11 @@ theorem pure_earlier (L : Layout) (p : Pair L) (H : key L p=.inl p) :
 theorem jet_key_satellite (L : Layout) (p : Pair L) (S : Block L)
     (H : key L p=.inr S) : isSatellite L S := by
   unfold key at H
-  split_ifs at H <;> simp_all [residual_isSatellite]
+  split_ifs at H <;> simp_all
+  all_goals first
+    | exact residual_isSatellite L
+    | rw [← H]; exact residual_isSatellite L
+    | aesop
 
 /-- The exact fiber of a jet sector. Only the residual jet also
 contains the anchor diagonal. -/
@@ -256,31 +261,31 @@ theorem jet_key_iff (L : Layout) (S : Block L) (hs : isSatellite L S)
         (S=residualBlock L ∧ p=(anchorBlock L,anchorBlock L)) := by
   rcases p with ⟨i,j⟩
   have hSa := sat_ne_anchor L S hs
+  have hAS : anchorBlock L ≠ S := Ne.symm hSa
   by_cases hi : i=anchorBlock L
   · subst i
     by_cases hj : j=anchorBlock L
     · subst j
-      simp [key,hSa,eq_comm]
+      simp_all [key]
+      <;> aesop
     · by_cases hjs : isSatellite L j
-      · simp [key,hj,hjs,hSa,Prod.mk.injEq,eq_comm]
+      · simp_all [key] <;> aesop
       · have hjS : j≠S := fun H => hjs (H.symm ▸ hs)
-        simp [key,hj,hjs,hSa,hjS,Prod.mk.injEq]
+        simp_all [key] <;> aesop
   · by_cases hj : j=anchorBlock L
     · subst j
       by_cases his : isSatellite L i
-      · simp [key,hi,his,hSa,Prod.mk.injEq]
+      · simp_all [key] <;> aesop
       · have hiS : i≠S := fun H => his (H.symm ▸ hs)
-        simp [key,hi,his,hSa,hiS,Prod.mk.injEq]
+        simp_all [key] <;> aesop
     · by_cases hij : i=j
       · subst j
         by_cases his : isSatellite L i
-        · simp [key,hi,his,Prod.mk.injEq]
+        · simp_all [key] <;> aesop
         · have hiS : i≠S := fun H => his (H.symm ▸ hs)
-          simp [key,hi,his,hiS,Prod.mk.injEq]
+          simp_all [key] <;> aesop
       · have h : ¬(i=j ∧ isSatellite L i) := fun H => hij H.1
-        simp [key,hi,hj,h,Prod.mk.injEq]
-        intro h₁ h₂
-        exact hij (h₁.trans h₂.symm)
+        simp_all [key] <;> aesop
 
 theorem jet_self (L : Layout) (S : Block L) (hs : isSatellite L S) :
     key L (S,S)=.inr S :=

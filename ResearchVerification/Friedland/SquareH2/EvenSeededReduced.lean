@@ -131,7 +131,7 @@ def makeData (p : Plan) (i : ℕ) : EvenReducedCertificate.ReducedData := Id.run
 
 /-- No assumption on the random generator is required: each premise
 is the original exact certificate checker on the generated factors. -/
-theorem bounded_of_plan (s m r : ℕ) (hr : 0<r) (hm : 0<m)
+theorem bounded_of_plan (s m r : ℕ) (hr : 0 < r) (hm : 0 < m)
     (he : r=expected (2*s) m) (p : Plan)
     (hN : ∀ i : Fin s,EvenReducedCertificate.normalized
       (layout p) (makeData p i.val) i.val r m hr)

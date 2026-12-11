@@ -59,7 +59,7 @@ theorem micro_rank (D : Data 2 2 3 3 0) (hD : FullBasis D) (u v : ℕ) :
     exact Fintype.linearIndependent_iff.mp hD.2 (fun k => f ⟨c.1,k⟩) hlocal c.2
   rw [SatellitePrefixRank.rank_of_injective _ (Matrix.mulVec_injective_iff.mpr hcols),
     Fintype.card_sigma]
-  simp [cols,Pair,SatelliteCrossCertificates.Col,Fintype.card_prod,
+  simp [Pair,SatelliteCrossCertificates.Col,Fintype.card_prod,
     Finset.sum_const,mul_comm,mul_left_comm,mul_assoc]
 
 set_option maxHeartbeats 2000000 in
