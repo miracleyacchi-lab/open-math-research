@@ -1,3 +1,8 @@
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_10Part0Literal
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_10Part1Literal
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_10Part2Literal
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_10Part3Literal
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_10Part4Literal
 import ResearchVerification.Friedland.SquareH2.EvenSeededReduced
 
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded10_10
@@ -12,6 +17,7 @@ def plan : Plan := {
   outgoing := #[#[2],#[2,2],#[2,2,2],#[2,2,2,2],#[]]
   swaps := #[#[],#[],#[],#[(45,46)],#[]] }
 
-def data (i : Fin 5) := makeData plan i.val
+def data (i : Fin 5) : EvenReducedCertificate.ReducedData :=
+  (![d0,d1,d2,d3,d4] : Fin 5 → EvenReducedCertificate.ReducedData) i
 
 end ResearchVerification.Friedland.SquareH2.EvenSeeded10_10
