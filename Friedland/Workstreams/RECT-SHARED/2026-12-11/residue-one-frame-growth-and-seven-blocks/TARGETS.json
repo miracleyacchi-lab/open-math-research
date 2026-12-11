@@ -1,0 +1,34 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "result_type": "mathematical_partial_theorems_and_fixed_local_certificates",
+  "mathematical_status": "Previous turn's residue-one local theorem for T=qe+1 and both long widths >=T; exact largest-axis 2..7 H2 pure allocation for b>=14. Neither complete target proved. Previously withheld due to HTTP429; original proof retained byte-for-byte.",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/one-extra-projective-frame-and-three-slice-allocation/PROOF.md",
+      "commit": "80920a60b67d0f7dee396b831ffecbd619d0054e",
+      "blob": "d3f2dedc57876bd08761d45ed5bbf11fa425f407"
+    },
+    {
+      "path": "Friedland/Research/2026-12-05/rectangular-strip-growth/PROOF.md",
+      "commit": "bd6f5e081dddf8e6f78b2dac0912cd59caf66312",
+      "blob": "a47bda7a24e04f2417415badc6ca806505e40fd6"
+    }
+  ],
+  "verification": {
+    "fixed_templates": 81,
+    "template_prime_checks": 162,
+    "cross_checks": 28,
+    "local_growth_checks": 12,
+    "original_prime_checks": 12,
+    "family_arithmetic": 1940,
+    "archive_sha256": "eb06762b0ffe1bf9493de61a2e3b0f1ce662258c549989e8e624f7806bf4689f",
+    "proof_sha256": "129a02eae9c282df7c929c7c8b335a71231c2c56c45f33fb1983b9e5f801a423"
+  }
+}

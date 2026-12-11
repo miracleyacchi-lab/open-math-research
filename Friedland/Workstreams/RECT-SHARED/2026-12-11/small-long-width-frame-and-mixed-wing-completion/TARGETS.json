@@ -1,0 +1,43 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "result_type": "uniform_mathematical_partial_theorem_and_exact_controls",
+  "mathematical_status": "Exact local f_e(x,y,e+1,E) for every e>=4,x>=3,y>=e+1 using symbolic pair/triple collision interpolation and mixed residual-wing completion. H2 arbitrary denominator one-extra ratio, H3 fixed first axis 4 and arbitrary denominator. Neither complete target proved.",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/residue-one-frame-growth-and-seven-blocks/PROOF.md",
+      "sha256": "129a02eae9c282df7c929c7c8b335a71231c2c56c45f33fb1983b9e5f801a423",
+      "role": "previous 2..7 local gate and residue-one consequence only; main new local theorem independent"
+    }
+  ],
+  "verification": {
+    "core_endpoint_prime_checks": 164,
+    "coefficient_rank_checks": 328,
+    "enlarged_profile_prime_checks": 30,
+    "original_prime_checks": 12,
+    "h2_family_arithmetic": 3940,
+    "h3_family_arithmetic": 1980,
+    "comparison_300": {
+      "total": 44198,
+      "prior_pure_2_to_7": 4610,
+      "new_pure": 15456,
+      "additional": 10846,
+      "perfect_added": 41
+    },
+    "comparison_600": {
+      "total": 178448,
+      "prior_pure_2_to_7": 9560,
+      "new_pure": 45044,
+      "additional": 35484,
+      "perfect_added": 93
+    },
+    "archive_sha256": "d6713d8318c7cc344de661ba53fc8b8516b4e8bab7006da068851123489dcc08",
+    "proof_sha256": "ce08421846a9fa5c569c13e9e02fa51bbdd23d3b3a3f341b0c341c5a4f2d76c5"
+  }
+}
