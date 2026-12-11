@@ -1,0 +1,64 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "uniform_mathematical_partial_theorems_and_fixed_local_certificates",
+  "mathematical_status": "Proved uniform alternating conormal lower bound and infinite counterfamily to naive partial-arm expected formula (NOT Friedland counterexamples); symbolic ordinary collision tile for every excess, symbolic local theorem at T=2e-1; exact local excess 3/4 ranks with explicit finite excluded pairs, repaired excess 2 seeds; enlarged critical H2 pure support gate and H3 families. Neither complete target proved.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/two-extra-frame-and-uniform-row-completion/PROOF.md",
+      "commit": "2772ddcd0c02c0295f631397bdaff9e8b47f0575",
+      "blob": "762327f5001038b14ad6b1f4b0c3f73e0ba077a7",
+      "role": "actual coefficient reduction, conditional collision tiling, unmarked strips, symbolic arbitrary-excess row completion"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/small-long-width-frame-and-mixed-wing-completion/PROOF.md",
+      "commit": "49d225c75ea70ac0e196024e8b49282754855d49",
+      "blob": "a04380da30dd9c17a9100ef1196c41aa259563cf"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/residue-one-frame-growth-and-seven-blocks/PROOF.md",
+      "blob": "f7288cde6206668b144d0e9173acfea468205a0a",
+      "role": "admitted small block ranks"
+    }
+  ],
+  "verification": {
+    "required_endpoint_types": 277,
+    "required_prime_checks": 554,
+    "small_coefficient_prime_checks": 848,
+    "small_nonexception_prime_checks": 788,
+    "small_nonmaximal_prime_checks": 10,
+    "exception_literal_matching_prime_checks": 14,
+    "repaired_seed_prime_checks": 14,
+    "s2_e4_literal_prime_checks": 8,
+    "boundary_line_checks": 58,
+    "boundary_literal_prime_checks": 20,
+    "original_supported_format_prime_checks": 16,
+    "family_arithmetic": {
+      "H2": 4480,
+      "H3": 2280,
+      "extreme_density": 3980
+    },
+    "comparison_300": {
+      "total": 44198,
+      "prior_pure": 19046,
+      "new_pure": 26764,
+      "added": 7718,
+      "perfect_added": 40
+    },
+    "comparison_600": {
+      "total": 178448,
+      "prior_pure": 57489,
+      "new_pure": 84638,
+      "added": 27149,
+      "perfect_added": 80
+    },
+    "archive_sha256": "d391a02571b68a98bd8a86c0b6f74cf0739a1c0f91a427f0030ac4f6c4f5990d",
+    "full_local_proof_sha256": "cf671549b5ce108cdab1bb87505068321455a4e19f0207fdd44ef28a5d8735b8"
+  }
+}
