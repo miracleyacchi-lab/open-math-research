@@ -189,9 +189,10 @@ theorem covers [Fintype P] [Fintype I] [Fintype J]
     change (∑ t : Fin g,TripleGroupRelations.stepLoss (evalFamily F x) y t)+
       (∑ i : Fin g,(k i).val)=g*(g+2) at hl
     have hc := card_rearrange (P:=P) W
-    simp only [Fintype.card_prod,Fintype.card_sum,Fintype.card_fin]
-    change Fintype.card (Free W)+g*(g+2) ≤ g*(Fintype.card J+Fintype.card I)
-    rw [Nat.mul_add g (Fintype.card J) (Fintype.card I)]
+    have hcard : Fintype.card (Fin g × (J ⊕ I)) =
+        g*(Fintype.card J+Fintype.card I) := by
+      simp only [Fintype.card_prod,Fintype.card_sum,Fintype.card_fin]
+    rw [hcard,Nat.mul_add g (Fintype.card J) (Fintype.card I)]
     omega
   · constructor
     · simpa only [chart,eval_rename,he,E] using hD'

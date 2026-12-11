@@ -33,11 +33,13 @@ theorem anchor_iff (L : Layout) (b : Block L) :
   · intro H
     rw [H]
     rfl
-  · exact Fin.ext
+  · intro H
+    apply Fin.ext
+    exact H
 
 theorem residual_val (L : Layout) :
     (residualBlock L).val=blocks L-1 := by
-  unfold residualBlock blocks
+  change L.ordinary+L.full+1 = L.ordinary+L.full+2-1
   omega
 
 theorem residual_isSatellite (L : Layout) : isSatellite L (residualBlock L) := by
@@ -55,6 +57,7 @@ theorem sat_ne_anchor (L : Layout) (b : Block L) (hb : isSatellite L b) :
 theorem early_injective (L : Layout) :
     Function.Injective (fun p : Pair L => early (blocks L) p.1.val p.2.val) := by
   intro p q H
+  change p.1.val*blocks L+p.2.val=q.1.val*blocks L+q.2.val at H
   have h₁ := p.2.isLt
   have h₂ := q.2.isLt
   have hfst : p.1=q.1 := by
@@ -64,30 +67,29 @@ theorem early_injective (L : Layout) :
         change p.1.val < q.1.val at hp
         omega
       have hm := Nat.mul_le_mul_right (blocks L) hlt
-      unfold early at H
       rw [Nat.add_mul,one_mul] at hm
       omega
     · have hlt : q.1.val+1 ≤ p.1.val := by
         change q.1.val < p.1.val at hq
         omega
       have hm := Nat.mul_le_mul_right (blocks L) hlt
-      unfold early at H
       rw [Nat.add_mul,one_mul] at hm
       omega
   have hsnd : p.2=q.2 := by
     apply Fin.ext
-    unfold early at H
     rw [hfst] at H
     omega
   exact Prod.ext hfst hsnd
 
 theorem encode_pure_lt (L : Layout) (p : Pair L) :
     encode L (.inl p) < jet (blocks L) 0 := by
-  unfold encode
-  split
+  change (if p.1=anchorBlock L ∨ p.2=anchorBlock L then
+    late (blocks L) p.1.val p.2.val
+    else early (blocks L) p.1.val p.2.val) < jet (blocks L) 0
+  split_ifs
   · exact late_lt _ _ _ p.1.isLt p.2.isLt
-  · have H := early_lt (blocks L) p.1.val p.2.val p.1.isLt p.2.isLt
-    unfold jet
+  · have H := late_lt (blocks L) p.1.val p.2.val p.1.isLt p.2.isLt
+    unfold late at H
     omega
 
 theorem encode_injective (L : Layout) : Function.Injective (encode L) := by

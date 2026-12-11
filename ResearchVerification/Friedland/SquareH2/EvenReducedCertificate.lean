@@ -147,7 +147,8 @@ theorem conditions_of_annihilator (L : Layout) (D : ReducedData) (b : ℕ)
     simp_rw [he] at H
     simp only [Fintype.sum_prod_type] at H
     rw [Finset.sum_eq_single a] at H
-    · change (∑ u : Fin m,∑ v : Fin m,F (a,u,v)*
+    · simp only [if_pos rfl] at H
+      change (∑ u : Fin m,∑ v : Fin m,F (a,u,v)*
         (if u=j ∧ v=j then (1:ℂ) else 0))=0 at H
       rw [sum_units,mul_one] at H
       exact H
@@ -267,7 +268,7 @@ theorem transport_sum (L : Layout) (D : ReducedData) (b : ℕ)
     (∑ q,F q*A q)=∑ j : Fin D.coords.size,F (coordAt D hm j)*
       reducedValue D.own.size (slope L D b hr) A (coordAt D hm j) := by
   classical
-  let p := active D.own.size (slope L D b hr)
+  let p : Row m → Prop := active D.own.size (slope L D b hr)
   let W (q : Row m) := if p q then F q*reducedValue D.own.size (slope L D b hr) A q else 0
   let e := coordEquiv L D b hr hm hC
   have H := Fintype.sum_subtype_add_sum_subtype p W
@@ -306,8 +307,11 @@ theorem annihilator_zero (L : Layout) (D : ReducedData) (b : ℕ)
     have H := transport_sum L D b hr hm hC F
       (fun q => (entry L D.factors b q (eqAt D hr i):ℂ)) hcond
     rw [hcol] at H
-    simpa only [M,minor,Matrix.mulVec,dotProduct,Matrix.map_apply,
-      Int.castRingHom_apply,cast_reduced,f,mul_comm,Pi.zero_apply] using H.symm
+    change (∑ j : Fin D.coords.size,
+      (reducedEntry L D b hr (coordAt D hm j) (eqAt D hr i):ℂ) *
+        F (coordAt D hm j))=0
+    simp_rw [cast_reduced]
+    simpa only [mul_comm] using H.symm
   have hz : f=0 := (Matrix.mulVec_injective_iff_isUnit.mpr hu) (hf.trans (Matrix.mulVec_zero _).symm)
   funext q
   have H := transport_sum L D b hr hm hC F (fun p => if p=q then 1 else 0) hcond

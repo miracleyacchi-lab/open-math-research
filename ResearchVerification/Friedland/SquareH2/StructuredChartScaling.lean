@@ -59,12 +59,14 @@ theorem marked_scale {d : S → ℕ} (e : MarkedBlockCharts.Pattern (T:=T) d)
   by_cases he : s=t
   · subst t
     simp only [Matrix.map_apply,Matrix.smul_apply,smul_eq_mul,
-      MarkedBlockCharts.chart,Matrix.blockDiagonal'_apply_eq,eval_rename]
-    have H : rescale (markedWeight e) a u ∘ Sigma.mk s=
-        rescale (rowWeight (e s)) a (u ∘ Sigma.mk s) := rfl
+      MarkedBlockCharts.chart_diag,eval_rename]
+    have H : rescale (markedWeight e) a u ∘ (Sigma.mk s)=
+        rescale (rowWeight (J:=T s) (e s)) a (u ∘ (Sigma.mk s)) := by
+      funext q
+      rfl
     rw [H]
     exact row_scale (e s) (u ∘ Sigma.mk s) a i j
-  · simp [MarkedBlockCharts.chart,Matrix.blockDiagonal'_apply_ne,he]
+  · simp [MarkedBlockCharts.chart_off e s t i j he]
 
 open ZeroCornerCharts in
 def zeroWeight (w : Pattern U V x y z) : Param I J w → Bool :=
@@ -89,9 +91,10 @@ theorem zero_scale (w : Pattern U V x y z) (u : Param I J w → ℂ) (a : ℂ) :
     change eval (rescale (rowWeight w.f) a (u ∘ liftC w))
       (AffineRowRankChart.second w.f i j)=_
     exact second_scale w.f (u ∘ liftC w) a i j
-  have hR : (R (I:=I) (J:=J) w).map (eval v)=(R w).map (eval u) := by
+  have hR : (ZeroCornerCharts.R (I:=I) (J:=J) w).map (eval v)=
+      (ZeroCornerCharts.R w).map (eval u) := by
     ext i j
-    simp [R,v,rescale,zeroWeight,liftB,rowWeight]
+    simp [ZeroCornerCharts.R,v,rescale,zeroWeight,liftB,rowWeight]
   have hL : (L (I:=I) (J:=J) w).map (eval v)=(L w).map (eval u) := by
     ext i j
     simp [L,v,rescale,zeroWeight,liftC,rowWeight]
@@ -111,10 +114,14 @@ theorem zero_scale (w : Pattern U V x y z) (u : Param I J w → ℂ) (a : ℂ) :
       (AffineRowRankChart.chart w.h i j)=_
     exact row_scale w.h (u ∘ liftH w) a i j
   have h22 : (D22 (I:=I) (J:=J) w).map (eval v)=a • (D22 w).map (eval u) := by
-    simp only [D22,Matrix.map_add,Matrix.map_sub,Matrix.map_mul,
-      hH,hL,hR,h11,h12,h21,Matrix.mul_smul,Matrix.smul_mul,smul_sub,smul_add]
-  have hBR : ((Bp (I:=I) (J:=J) w)*R w).map (eval v)=
-      a • ((Bp w)*R w).map (eval u) := by
+    unfold D22
+    rw [Matrix.map_add,Matrix.map_add,Matrix.map_mul,Matrix.map_mul,
+      Matrix.map_sub,Matrix.map_mul,hH,hL,hR,h11,h12,h21]
+    rw [Matrix.map_add,Matrix.map_add,Matrix.map_mul,Matrix.map_mul,
+      Matrix.map_sub,Matrix.map_mul]
+    simp only [Matrix.mul_smul,Matrix.smul_mul,smul_sub,smul_add]
+  have hBR : ((Bp (I:=I) (J:=J) w)*ZeroCornerCharts.R w).map (eval v)=
+      a • ((Bp w)*ZeroCornerCharts.R w).map (eval u) := by
     rw [Matrix.map_mul,hB,hR,Matrix.smul_mul,Matrix.map_mul]
   have hLC : ((L (I:=I) (J:=J) w)*Cp w).map (eval v)=
       a • ((L w)*Cp w).map (eval u) := by

@@ -1,0 +1,6 @@
+# Desktop feedback repair 2026-12-12 JST
+
+Target: Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.
+Public feedback issue #2 updated 2026-12-11T17:46:45Z; pinned report 2a36feb0e2c97270352ebcae83c9cc9696ebeafb. 241 kernel checked / 464 total; 5 failed, 110 blocked, 65 resource deferred, 1 built, 42 pending. All five edited blobs matched the report before editing. Parent 68afa61da32386fd3a9e207f3a9cd1809d3ab17d.
+
+Changes: isolate TripleGroupChartCover RHS cardinality rather than unfold the selected Fintype instance; eliminate EvenReducedCertificate nested reflexive if, fix the explicit Row m predicate and cast boundary; expose bounded arithmetic in SatelliteSectorFibers; infer the same linear order at the SatelliteMicroCross triangular call, simplify entry goals; use checked chart_diag/chart_off and qualify the ZeroCornerCharts.R name and explicit matrix maps in StructuredChartScaling. These are candidate repairs, not claimed kernel successes. No statement or numerical witness weakened; no new axioms, sorry, or linter suppression. Further diagnostics may remain, especially matrix-map and micro-cross elaboration. Desktop should recheck changed transitive fingerprints, not discard unchanged checks. Endpoint and official submission remain unverified.

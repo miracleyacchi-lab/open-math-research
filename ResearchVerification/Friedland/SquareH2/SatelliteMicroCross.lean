@@ -40,12 +40,7 @@ noncomputable def microMatrix (D : Data 2 2 3 3 0) (u v : ℕ) :
 theorem micro_rank (D : Data 2 2 3 3 0) (hD : FullBasis D) (u v : ℕ) :
     (microMatrix D u v).rank=12*u*v := by
   classical
-  let I : Pair u v → Type := fun _ => Row 2 2
-  let U : Pair u v → Type := fun _ => SatelliteCrossCertificates.Col 2 2 3 3 0
-  letI : LinearOrder (Pair u v) := LinearOrder.lift' (fun p : Pair u v => (finProdFinEquiv p : Fin (u*v))) finProdFinEquiv.injective
-  have hz (i j : Pair u v) (h : i<j) (a : I i) (b : U j) :
-      microMatrix D u v ⟨i,a⟩ ⟨j,b⟩=0 := by
-    simp [microMatrix,ne_of_lt h]
+  let _ : LinearOrder (Pair u v) := LinearOrder.lift' (fun p : Pair u v => (finProdFinEquiv p : Fin (u*v))) finProdFinEquiv.injective
   have hi (i : Pair u v) :
       LinearIndependent ℂ (SatelliteTriangularTiles.diagonalTile (microMatrix D u v) i).col := by
     have H : SatelliteTriangularTiles.diagonalTile (microMatrix D u v) i=
@@ -54,8 +49,9 @@ theorem micro_rank (D : Data 2 2 3 3 0) (hD : FullBasis D) (u v : ℕ) :
       simp [SatelliteTriangularTiles.diagonalTile,microMatrix,Matrix.map_apply]
     rw [H]
     exact hD.2
-  have H := SatelliteTriangularTiles.rank_eq (microMatrix D u v) hz hi
-  simp only [U,SatelliteCrossCertificates.Col,Fintype.card_sum,Fintype.card_prod,
+  have H := SatelliteTriangularTiles.rank_eq (microMatrix D u v)
+    (fun i j h a b => by simp [microMatrix,ne_of_lt h]) hi
+  simp only [SatelliteCrossCertificates.Col,Fintype.card_sum,Fintype.card_prod,
     Fintype.card_fin,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at H
   simpa [Pair,Fintype.card_prod,mul_comm,mul_left_comm,mul_assoc] using H
 
@@ -149,7 +145,8 @@ theorem macro_cross (L : Layout) (E : ℕ) (a b : Fin E → Block L)
         · rintro ⟨rfl,rfl⟩
           rfl
       simp [row,col,actual,ownEntry,microMatrix,SatelliteCrossCertificates.matrix,
-        hxR,y,ry,rx,extend2_apply,he,hp,hq,hj,Prod.mk.injEq,eq_comm,Int.cast_mul]
+        hxR,y,ry,rx,extend2_apply,he,hp,hq,hj,Prod.mk.injEq,eq_comm,Int.cast_mul] <;>
+        simp_all
   · by_cases hp : p'=p <;> by_cases hq : q'=q <;> by_cases hj : j'=k
     all_goals
       have he : ey (p',j')=ey (p,k) ↔ p'=p ∧ j'=k := by
@@ -159,7 +156,8 @@ theorem macro_cross (L : Layout) (E : ℕ) (a b : Fin E → Block L)
         · rintro ⟨rfl,rfl⟩
           rfl
       simp [row,col,actual,ownEntry,microMatrix,SatelliteCrossCertificates.matrix,
-        hxS,z,sz,sx,extend2_apply,he,hp,hq,hj,Prod.mk.injEq,eq_comm,Int.cast_mul]
+        hxS,z,sz,sx,extend2_apply,he,hp,hq,hj,Prod.mk.injEq,eq_comm,Int.cast_mul] <;>
+        simp_all
   · exact Fin.elim0 s
 
 #print axioms micro_rank
