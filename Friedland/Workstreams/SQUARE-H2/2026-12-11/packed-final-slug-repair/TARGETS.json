@@ -1,0 +1,33 @@
+{
+  "workstream": "SQUARE-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2"
+  ],
+  "result_type": "verification_infrastructure_repair",
+  "mathematical_status": "No new mathematical claim; existing square H2 proof candidate unchanged.",
+  "lean_status": "Previous strict CI stopped at workstream guard, before final proof compilation; retry required.",
+  "official_status": "not_submitted; existing H1 PR227367 untouched",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/SQUARE-H2/2026-12-11/packed-product-glue/FINAL_GLUE_REPAIR.md",
+      "commit": "3cdbac19d6264eda5f2ca2dea6735d3d78be4764"
+    },
+    {
+      "path": ".github/workflows/square-h2-packed-final.yml",
+      "commit": "3cdbac19d6264eda5f2ca2dea6735d3d78be4764",
+      "blob": "fcca25c49814857e031ba73218f466fdd08eacb4"
+    }
+  ],
+  "old_path_redirects": [
+    {
+      "old_path": "Friedland/Workstreams/RECT-H2/2026-12-11/perfect-H2-three-owner-pole-closure",
+      "new_path": "Friedland/Workstreams/RECT-H2/2026-12-11/perfect-h2-three-owner-pole-closure",
+      "commit": "3cdbac19d6264eda5f2ca2dea6735d3d78be4764"
+    },
+    {
+      "old_path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/two-cluster-boundary-and-perfect-H2-reduction",
+      "new_path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/two-cluster-boundary-and-perfect-h2-reduction",
+      "commit": "3cdbac19d6264eda5f2ca2dea6735d3d78be4764"
+    }
+  ]
+}
