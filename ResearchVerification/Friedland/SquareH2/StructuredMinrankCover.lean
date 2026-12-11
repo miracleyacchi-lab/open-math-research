@@ -314,6 +314,101 @@ private theorem core_data {I J : Type} [Fintype I] [Fintype J] [Fintype U]
     B.transpose.rank_le_card_height,C.rank_le_card_width,C.rank_le_card_height,
     hzv,hzu,hvz⟩
 
+/-! Separate Schur data at an abstract pivot size from the dependent
+marked chart. Keep the final reconstruction at an abstract pattern. -/
+
+set_option maxHeartbeats 12000000 in
+set_option maxRecDepth 8192 in
+private theorem schur_core_data [∀ s,Fintype (T s)] [Fintype U]
+    (M : Matrix (Axis T U) (Axis T U) ℂ) (hr : M.rank ≤ H)
+    (p : ℕ) (r e : Fin p ↪ Marked T)
+    (hc : (MarkedSchurReconstruction.marked M).rank=p)
+    (hd : ((MarkedSchurReconstruction.marked M).submatrix r e).det ≠ 0) :
+    ∃ (q : CorePattern U H)
+      (vz : ZeroCornerCharts.Param (KernelPivotChart.Outside r)
+        (KernelPivotChart.Outside e) q.2.2.2 → ℂ),
+      p+q.1.val+q.2.1.val+q.2.2.1.val=M.rank ∧
+      q.1.val ≤ Fintype.card (Marked T)-p ∧ q.1.val ≤ Fintype.card U ∧
+      q.2.1.val ≤ Fintype.card (Marked T)-p ∧ q.2.1.val ≤ Fintype.card U ∧
+      q.2.2.1.val ≤ Fintype.card U-q.1.val ∧
+      q.2.2.1.val ≤ Fintype.card U-q.2.1.val ∧
+      ∀ i j,eval vz (ZeroCornerCharts.chart q.2.2.2 i j)=
+        MarkedSchurReconstruction.residual M r e i j := by
+  classical
+  let D := MarkedSchurReconstruction.residual M r e
+  have hD₀ := MarkedSchurReconstruction.residual_corner M r e hd hc
+  let B := D.submatrix Sum.inl Sum.inr
+  let C := D.submatrix Sum.inr Sum.inl
+  let E := D.submatrix Sum.inr Sum.inr
+  have hD : D=Matrix.fromBlocks 0 B C E := by
+    ext i j
+    cases i with
+    | inl i =>
+      cases j with
+      | inl j => exact hD₀ i j
+      | inr j => rfl
+    | inr i =>
+      cases j <;> rfl
+  have htotal := MarkedSchurReconstruction.rank_eq M r e hd
+  change M.rank=p+D.rank at htotal
+  have hcap : p+(Matrix.fromBlocks
+      (0 : Matrix (KernelPivotChart.Outside r) (KernelPivotChart.Outside e) ℂ) B C E).rank ≤ H := by
+    rw [← hD,← htotal]
+    exact hr
+  obtain ⟨q,vz,hsum,hBx,hBy,hCx,hCy,hzx,hzy,hvz⟩ :=
+    core_data (H:=H) p B C E hcap
+  rw [← hD,← htotal] at hsum
+  have hResidual (i : KernelPivotChart.Outside r ⊕ U)
+      (j : KernelPivotChart.Outside e ⊕ U) :
+      eval vz (ZeroCornerCharts.chart q.2.2.2 i j)=D i j :=
+    (hvz i j).trans (congrFun (congrFun hD i) j).symm
+  have hR : Nat.card (KernelPivotChart.Outside r)=
+      Nat.card (Marked T)-p := by
+    simpa only [← Nat.card_eq_fintype_card] using
+      (MultiRadialFiniteCover.outside_card r)
+  have hE : Nat.card (KernelPivotChart.Outside e)=
+      Nat.card (Marked T)-p := by
+    simpa only [← Nat.card_eq_fintype_card] using
+      (MultiRadialFiniteCover.outside_card e)
+  rw [← Nat.card_eq_fintype_card,hR,Nat.card_eq_fintype_card] at hBx
+  rw [← Nat.card_eq_fintype_card,hE,Nat.card_eq_fintype_card] at hCx
+  exact ⟨q,vz,hsum,hBx,hBy,hCx,hCy,hzx,hzy,hResidual⟩
+
+set_option maxHeartbeats 12000000 in
+set_option maxRecDepth 8192 in
+private theorem assemble_cover [∀ s,Fintype (T s)] [Fintype U]
+    (w : Pattern T U H) (M : Matrix (Axis T U) (Axis T U) ℂ)
+    (vm : MP w → ℂ) (vz : ZP w → ℂ)
+    (hm : ∀ i j,eval vm (MarkedBlockCharts.chart w.2.1 i j)=
+      MarkedSchurReconstruction.marked M i j)
+    (hz : ∀ i j,eval vz (ZeroCornerCharts.chart (localPattern w) i j)=
+      MarkedSchurReconstruction.residual M (mr w) (mc w) i j)
+    (hd : ((MarkedSchurReconstruction.marked M).submatrix (mr w) (mc w)).det ≠ 0)
+    (hc : (MarkedSchurReconstruction.marked M).rank=c w)
+    (hsum : c w+xrank w+yrank w+zrank w=M.rank)
+    (hBx : xrank w ≤ Fintype.card (Marked T)-c w)
+    (hBy : xrank w ≤ Fintype.card U)
+    (hCx : yrank w ≤ Fintype.card (Marked T)-c w)
+    (hCy : yrank w ≤ Fintype.card U)
+    (hzx : zrank w ≤ Fintype.card U-xrank w)
+    (hzy : zrank w ≤ Fintype.card U-yrank w) :
+    ∃ (w : Pattern T U H) (v : Param w → ℂ) (a : ℂ),
+      a ≠ 0 ∧
+      c w+xrank w+yrank w+zrank w=M.rank ∧
+      (MarkedSchurReconstruction.marked M).rank=c w ∧
+      c w ≤ Fintype.card (Marked T) ∧
+      xrank w ≤ Fintype.card (Marked T)-c w ∧ xrank w ≤ Fintype.card U ∧
+      yrank w ≤ Fintype.card (Marked T)-c w ∧ yrank w ≤ Fintype.card U ∧
+      zrank w ≤ Fintype.card U-xrank w ∧ zrank w ≤ Fintype.card U-yrank w ∧
+      (chart w).map (eval v)=a • M := by
+  classical
+  obtain ⟨v,hrep⟩ := recover_of_charts w M vm vz hm hz hd
+  have hrC : c w ≤ Fintype.card (Marked T) := by
+    rw [← hc]
+    exact (MarkedSchurReconstruction.marked M).rank_le_card_width
+  exact ⟨w,v,((MarkedSchurReconstruction.marked M).submatrix (mr w) (mc w)).det,
+    hd,hsum,hc,hrC,hBx,hBy,hCx,hCy,hzx,hzy,hrep⟩
+
 set_option maxHeartbeats 12000000 in
 set_option maxRecDepth 8192 in
 private theorem residual_cover [∀ s,Fintype (T s)] [Fintype U]
@@ -336,50 +431,10 @@ private theorem residual_cover [∀ s,Fintype (T s)] [Fintype U]
       zrank w ≤ Fintype.card U-xrank w ∧ zrank w ≤ Fintype.card U-yrank w ∧
       (chart w).map (eval v)=a • M := by
   classical
-  let A := MarkedSchurReconstruction.marked M
-  let D := MarkedSchurReconstruction.residual M r e
-  have hD₀ := MarkedSchurReconstruction.residual_corner M r e hd hc
-  let B := D.submatrix Sum.inl Sum.inr
-  let C := D.submatrix Sum.inr Sum.inl
-  let E := D.submatrix Sum.inr Sum.inr
-  have hD : D=Matrix.fromBlocks 0 B C E := by
-    ext i j
-    cases i with
-    | inl i =>
-      cases j with
-      | inl j => exact hD₀ i j
-      | inr j => rfl
-    | inr i =>
-      cases j <;> rfl
-  have htotal := MarkedSchurReconstruction.rank_eq M r e hd
-  change M.rank=pivotSize d+D.rank at htotal
-  have hcap : pivotSize d+(Matrix.fromBlocks
-      (0 : Matrix (KernelPivotChart.Outside r) (KernelPivotChart.Outside e) ℂ) B C E).rank ≤ H := by
-    rw [← hD,← htotal]
-    exact hr
-  obtain ⟨q,vz,hsum,hBx,hBy,hCx,hCy,hzx,hzy,hvz⟩ :=
-    core_data (pivotSize d) B C E hcap
-  rw [← hD,← htotal] at hsum
+  obtain ⟨q,vz,hsum,hBx,hBy,hCx,hCy,hzx,hzy,hResidual⟩ :=
+    schur_core_data (H:=H) M hr (pivotSize d) r e hc hd
   let w : Pattern T U H := ⟨d,em,r,e,q⟩
-  have hResidual (i : KernelPivotChart.Outside r ⊕ U)
-      (j : KernelPivotChart.Outside e ⊕ U) :
-      eval vz (ZeroCornerCharts.chart q.2.2.2 i j)=D i j :=
-    (hvz i j).trans (congrFun (congrFun hD i) j).symm
-  obtain ⟨v,hrep⟩ := recover_of_charts w M vm vz hm hResidual hd
-  have hrC : pivotSize d ≤ Fintype.card (Marked T) := by
-    rw [← hc]
-    exact A.rank_le_card_width
-  have hR : Nat.card (KernelPivotChart.Outside r)=
-      Nat.card (Marked T)-pivotSize d := by
-    simpa only [← Nat.card_eq_fintype_card] using
-      (MultiRadialFiniteCover.outside_card r)
-  have hE : Nat.card (KernelPivotChart.Outside e)=
-      Nat.card (Marked T)-pivotSize d := by
-    simpa only [← Nat.card_eq_fintype_card] using
-      (MultiRadialFiniteCover.outside_card e)
-  rw [← Nat.card_eq_fintype_card,hR,Nat.card_eq_fintype_card] at hBx
-  rw [← Nat.card_eq_fintype_card,hE,Nat.card_eq_fintype_card] at hCx
-  exact ⟨w,v,(A.submatrix r e).det,hd,hsum,hc,hrC,hBx,hBy,hCx,hCy,hzx,hzy,hrep⟩
+  exact assemble_cover w M vm vz hm hResidual hd hc hsum hBx hBy hCx hCy hzx hzy
 
 set_option maxHeartbeats 12000000 in
 set_option maxRecDepth 8192 in

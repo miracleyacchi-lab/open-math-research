@@ -1,0 +1,9 @@
+# Square H2 desktop handoff — 2026-12-12 06:40 JST
+
+Exact target: Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.
+Desktop report updated 2026-12-11T21:39:13Z, published 21:39:26Z; pin and starting main 157174fafdc1c52dc2fc9fcec03e3403623bed58.
+Target not verified. Counts: 533 kernel_checked, 1 build_failed, 431 blocked, 87 resource_deferred, 1 running, 1474 pending. Lock held as of report. Source blob 2bae8e4f37411369d196b0dc6c3b4d89a32cd573, source fingerprint 4f5c3e7025072da1044c5229d46c80bdc0c2e1c20d71c6ee47ebd5663afac035. Pin equals starting main, no stale repair. Previous repair moved timeout to residual_cover (line 319, whnf, 12M heartbeats, exit 1, 489.34s); unknown constant at covers is consequential.
+
+Split residual_cover into schur_core_data at abstract pivot size p, assemble_cover at abstract pattern w, and short witness composition. Actual residual, rank equality, zero corner, evaluation witness and all inequalities retained. Public covers and radial_open unchanged byte-for-byte; no change to heartbeat ceilings, imports, axioms or workflow. Uncompiled repair candidate. Containing commit identifies repair; readback external to this note. No new modules. Next PC test: StructuredMinrankCover and its dependents. No redundant manual cloud job.
+
+Resource guard 18.28 GiB / available floor 1.25 GiB unchanged. 87 deferred reports are not logical failures; even literal seeded rank checks are the shared bottleneck, not modified here. No claim of endpoint success. Official H2 source blob 9db47a73a371230a4a82175a6afa8d45ca6c8ddc; H1 PR 227367 open/unmerged at ef1abcded67a8b11f5586d5a1f2ceaf41b4bac8f. CI 48873101216 pending at observation. Local Lean and direct git DNS unavailable; API equivalent size/path audit only, not Python guard execution. Full official checker and all-paper audit outstanding. Issue 2 untouched. Phase 1 retained.
