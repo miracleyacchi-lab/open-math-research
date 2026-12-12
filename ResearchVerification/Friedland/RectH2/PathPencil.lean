@@ -46,7 +46,7 @@ theorem alternating {l s : ℕ} {X : ℕ → ℕ → ℂ}
     rw [show i+(j+1)=i+1+j by omega]
     ring
 
-/-- Kernel coordinates occur precisely on anti-diagonals l≤d<s. -/
+/-- Kernel coordinates occur precisely on anti-diagonals l ≤ d < s. -/
 theorem kernel_iff {l s : ℕ} {X : ℕ → ℕ → ℂ}
     (hs : Supported l s X) :
     PairKernel l s X ↔
@@ -73,7 +73,7 @@ theorem kernel_iff {l s : ℕ} {X : ℕ → ℕ → ℂ}
         show i+1+(j-1)=i+j by omega,pow_succ]
       ring
 
-/-- The actual free anti-diagonal coordinates. When s≤l the domain is
+/-- The actual free anti-diagonal coordinates. When s ≤ l the domain is
 Fin 0, so no nonzero kernel variable can remain. -/
 def paddedParameter (l s : ℕ) (z : Fin (s-l) → ℂ) (d : ℕ) : ℂ :=
   if h : l ≤ d ∧ d < s then z ⟨d-l,by omega⟩ else 0

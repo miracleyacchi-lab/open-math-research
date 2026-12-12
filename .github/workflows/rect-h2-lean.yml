@@ -1,0 +1,51 @@
+name: RECT-H2 faithful Lean checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ResearchVerification/Friedland/RectH2/**'
+      - 'scripts/verify_rect_h2.py'
+      - '.github/workflows/rect-h2-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rect-h2-lean-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact snapshot
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile scripts/verify_rect_h2.py
+      - name: Restore pinned Lake dependencies
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Install exact Lean and Mathlib
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Strict route build and independent kernel and axiom checks
+        run: python3 scripts/verify_rect_h2.py --output "$RUNNER_TEMP/rect-h2-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rect-h2-lean-evidence
+          path: ${{ runner.temp }}/rect-h2-evidence
+          if-no-files-found: warn
+          retention-days: 7

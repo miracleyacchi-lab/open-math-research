@@ -26,7 +26,7 @@ theorem signed_identities (b T q p : ℕ) :
     (p:ℤ)=4*B T p+D T p ∧
     (T:ℤ)=3*B T p+D T p ∧
     A b q*D T p-G b q*B T p=(p:ℤ)-slack b T q p := by
-  unfold A G B D leftK leftL leftU rightJ rightR rightV slack
+  simp only [A, G, B, D, leftK, leftL, leftU, rightJ, rightR, rightV, slack]
   constructor
   · ring
   constructor

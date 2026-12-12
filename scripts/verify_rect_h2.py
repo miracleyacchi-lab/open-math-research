@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Strict, route-specific RECT-H2 source checks, NOT an official H2 solution."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+PREFIX = "ResearchVerification.Friedland.RectH2."
+MODULES = [
+  [
+    "ExactTarget",
+    "ResearchVerification.Friedland.RectH2",
+    [
+      "expected_eq",
+      "bounded_of_complex",
+      "exact_of_complex"
+    ],
+    []
+  ],
+  [
+    "LocalParameters",
+    "ResearchVerification.Friedland.RectH2.LocalParameters",
+    [
+      "signed_identities",
+      "classify",
+      "joint_capacity"
+    ],
+    [
+      "ExactTarget"
+    ]
+  ],
+  [
+    "NarrowStrip",
+    "ResearchVerification.Friedland.RectH2.NarrowStrip",
+    [
+      "rank_budget",
+      "adjacent_rank_upper",
+      "width_gap_le",
+      "not_adjacent",
+      "split"
+    ],
+    [
+      "LocalParameters"
+    ]
+  ],
+  [
+    "SecondaryArithmetic",
+    "ResearchVerification.Friedland.RectH2.SecondaryArithmetic",
+    [
+      "quotient_at_least_three",
+      "template_bounds",
+      "high_counts",
+      "low_counts",
+      "secondary_defect",
+      "primary_rank_identity",
+      "contraction_dimension"
+    ],
+    [
+      "LocalParameters"
+    ]
+  ],
+  [
+    "PartialTangent",
+    "ResearchVerification.Friedland.RectH2.PartialTangent",
+    [
+      "reindex_labels",
+      "action",
+      "at_iff_surjective",
+      "eval_matrix"
+    ],
+    [
+      "ExactTarget"
+    ]
+  ],
+  [
+    "SupportedGluing",
+    "ResearchVerification.Friedland.RectH2.SupportedGluing",
+    [
+      "common_factors",
+      "glue_at",
+      "two_blocks"
+    ],
+    [
+      "PartialTangent"
+    ]
+  ],
+  [
+    "PathPencil",
+    "ResearchVerification.Friedland.RectH2.PathPencil",
+    [
+      "next_row",
+      "alternating",
+      "kernel_iff",
+      "lift_supported",
+      "lift_kernel",
+      "lift_injective",
+      "exists_lift",
+      "kernelEquiv",
+      "cokernelEquiv"
+    ],
+    [
+      "SecondaryArithmetic"
+    ]
+  ],
+  [
+    "CanonicalMatrix",
+    "ResearchVerification.Friedland.RectH2.CanonicalMatrix",
+    [
+      "pad_supported",
+      "pad_at",
+      "select_sum",
+      "action",
+      "kernel_iff",
+      "transpose_entry",
+      "actual_kernel_parameters"
+    ],
+    [
+      "PathPencil"
+    ]
+  ],
+  [
+    "PaperAssembly",
+    "ResearchVerification.Friedland.RectH2.PaperAssembly",
+    [
+      "local_of_paper_gates",
+      "complex_of_paper_gates",
+      "exact_of_paper_gates"
+    ],
+    [
+      "NarrowStrip",
+      "SecondaryArithmetic",
+      "SupportedGluing"
+    ]
+  ]
+]
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def execute(cmd, log, env):
+    print("RUN", " ".join(map(str, cmd)), flush=True)
+    with log.open("w", encoding="utf-8") as out:
+        process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                   env=env, text=True, encoding="utf-8", errors="replace")
+        assert process.stdout is not None
+        for line in process.stdout:
+            print(line, end="", flush=True)
+            out.write(line)
+        return process.wait()
+
+
+def audit(log, decls):
+    source = log.read_text(encoding="utf-8")
+    results = {}
+    for name in decls:
+        match = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]",
+                          source, re.S)
+        if match:
+            axioms = {a.strip() for a in match.group(1).split(",") if a.strip()}
+        elif "'" + name + "' does not depend on any axioms" in source:
+            axioms = set()
+        else:
+            raise ValueError("missing axiom evidence: " + name)
+        if not axioms <= ALLOWED:
+            raise ValueError("forbidden axiom: " + name + ": " + str(axioms))
+        results[name] = sorted(axioms)
+        print("RECT_H2_AXIOMS_OK", name, flush=True)
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--module", choices=[m[0] for m in MODULES], action="append")
+    args = parser.parse_args()
+    root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"],
+                                      text=True).strip())
+    os.chdir(root)
+    if subprocess.call(["git", "diff", "--quiet"]) or subprocess.call(
+            ["git", "diff", "--cached", "--quiet"]):
+        raise SystemExit("refuse dirty tracked source; use a separate clean checkout")
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    env = os.environ.copy()
+    env["LEAN_NUM_THREADS"] = "1"
+    out = args.output.resolve() if args.output else Path(tempfile.mkdtemp(prefix="rect-h2-"))
+    if args.output:
+        out.mkdir(parents=True, exist_ok=False)
+    # Evidence is not committed to the research source tree.
+    print("EVIDENCE", out, "COMMIT", head, flush=True)
+    if execute([sys.executable, "scripts/lean_preflight.py", "--json"],
+               out / "preflight.log", env):
+        raise SystemExit("active source inventory preflight failed")
+    selected = set(args.module or [m[0] for m in MODULES])
+    if args.module:
+        changed = True
+        while changed:
+            old = set(selected)
+            for name, _, _, deps in MODULES:
+                if name in selected:
+                    selected.update(deps)
+            changed = old != selected
+    report = {"commit": head, "route": "RECT-H2", "modules": {},
+              "unconditional_endpoint": "not implemented",
+              "official_status": "not submitted"}
+    def save():
+        (out / "report.json").write_text(json.dumps(report, indent=2) + "\n",
+                                         encoding="utf-8")
+    for name, namespace, decls, deps in MODULES:
+        if name not in selected:
+            continue
+        module = PREFIX + name
+        record = {"module": module}
+        report["modules"][name] = record
+        blocked = [d for d in deps if report["modules"].get(d, {}).get("status") != "kernel_checked"]
+        if blocked:
+            record.update(status="blocked", dependencies=blocked)
+            save()
+            continue
+        blob = subprocess.check_output(["git", "rev-parse",
+              "HEAD:" + module.replace(".", "/") + ".lean"], text=True).strip()
+        record["source_blob"] = blob
+        cmd = ["lake", "build", "--wfail", "+" + module]
+        rc = execute(cmd, out / (name + ".build.log"), env)
+        if rc:
+            record.update(status="build_failed", exit_code=rc)
+            save()
+            continue
+        rc = execute(["lake", "env", "leanchecker", module],
+                     out / (name + ".kernel.log"), env)
+        if rc:
+            record.update(status="kernel_failed", exit_code=rc)
+            save()
+            continue
+        qualified = [namespace + "." + d for d in decls]
+        auditfile = out / (name + "AxiomAudit.lean")
+        auditfile.write_text("import " + module + "\n" + "".join(
+            "#print axioms " + q + "\n" for q in qualified), encoding="utf-8")
+        log = out / (name + ".axioms.log")
+        rc = execute(["lake", "env", "lean", str(auditfile)], log, env)
+        if rc:
+            record.update(status="axiom_audit_failed", exit_code=rc)
+        else:
+            try:
+                record.update(status="kernel_checked", axioms=audit(log, qualified))
+            except ValueError as err:
+                record.update(status="axiom_audit_failed", error=str(err))
+        save()
+    success = all(r.get("status") == "kernel_checked" for r in report["modules"].values())
+    print("RECT_H2_CHECKED_SOURCE_MODULES" if success else "RECT_H2_INCOMPLETE",
+          len(report["modules"]), "conditional endpoint only", flush=True)
+    return 0 if success else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

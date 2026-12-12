@@ -55,7 +55,7 @@ theorem select_sum (l s i j : ℕ) (x : In l s → ℂ) :
     · rw [show pad l s x i j=0 by simp [pad,hi,hj]]
       apply Finset.sum_eq_zero
       intro q _
-      have hne : q.2.val≠j := by
+      have hne : q.2.val ≠ j := by
         intro h
         apply hj
         rw [← h]
@@ -64,7 +64,7 @@ theorem select_sum (l s i j : ℕ) (x : In l s → ℂ) :
   · rw [show pad l s x i j=0 by simp [pad,hi]]
     apply Finset.sum_eq_zero
     intro q _
-    have hne : q.1.val≠i := by
+    have hne : q.1.val ≠ i := by
       intro h
       apply hi
       rw [← h]
@@ -84,7 +84,7 @@ theorem action (l s : ℕ) (x : In l s → ℂ) (u : Out l s) :
     congr 1
     apply Finset.sum_eq_zero
     intro q _
-    have hn : u.2.val≠q.2.val+1 := by omega
+    have hn : u.2.val ≠ q.2.val+1 := by omega
     simp [hn]
   · rw [if_neg hj]
     congr 1

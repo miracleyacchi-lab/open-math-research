@@ -1,7 +1,7 @@
 import ResearchVerification.Friedland.RectH2.LocalParameters
 
 /-! Exact arithmetic of the two-block split in paper §6.
-The strict strip is 26b<15r and 4r<7b. -/
+The strict strip is 26b < 15r and 4r < 7b. -/
 namespace ResearchVerification.Friedland.RectH2.NarrowStrip
 
 open scoped Nat
@@ -117,12 +117,25 @@ theorem split (b c : ℕ) (hb : 5 ≤ b) (hbc : b < c)
       (hS : 0 ≤ slack b T r p)
       (hfree : 7*b-4*r ≤ r-p) : NarrowChart b T r p := by
     refine ⟨ht,hpgt,hple,hS,?_,?_,?_,?_,?_,?_,?_⟩
-    all_goals simp only [leftK, leftL, leftU, G, A, a0]
-    all_goals omega
+    · change 0 < 2*(b:ℤ)-(r:ℤ)
+      omega
+    · change 2*(b:ℤ)-(r:ℤ) < (r:ℤ)-b
+      omega
+    · change 2*(b:ℤ)-(r:ℤ) < ((r:ℤ)-b)-(2*(b:ℤ)-r)
+      omega
+    · change 0 < (((r:ℤ)-b)-(2*(b:ℤ)-r))-(2*(b:ℤ)-r)
+      omega
+    · change 0 < (2*(b:ℤ)-r)-((((r:ℤ)-b)-(2*(b:ℤ)-r))-(2*(b:ℤ)-r))
+      omega
+    · change 3*((2*(b:ℤ)-r)-((((r:ℤ)-b)-(2*(b:ℤ)-r))-(2*(b:ℤ)-r))) ≤
+        (((r:ℤ)-b)-(2*(b:ℤ)-r))-(2*(b:ℤ)-r)
+      omega
+    · change (2*(b:ℤ)-r)-((((r:ℤ)-b)-(2*(b:ℤ)-r))-(2*(b:ℤ)-r)) ≤ (r:ℤ)-p
+      omega
   have hf1 : 7*b-4*r ≤ r-p₁ := by dsimp [p₁]; omega
   have hf2 : 7*b-4*r ≤ r-p₂ := by dsimp [p₂]; omega
   refine ⟨T₁,T₂,p₁,p₂,hT,hp,rfl,rfl,rfl,rfl,hslack1,hslack2,?_,?_⟩
-  · exact hchart T₁ p₁ hT1 hp1 (by omega) (by rw [hslack1]) hf1
+  · exact hchart T₁ p₁ hT1 hp1 (by omega) (by simp only [hslack1, le_refl]) hf1
   · exact hchart T₂ p₂ hT2 hp2 (by omega) hS2 hf2
 
 #print axioms rank_budget

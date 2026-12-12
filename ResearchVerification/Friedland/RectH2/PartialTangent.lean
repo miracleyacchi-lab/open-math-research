@@ -122,7 +122,7 @@ theorem eval_matrix {V : Type} (own : R → Bool)
 end Evaluation
 
 /-- The paper uses p owned and q-p unowned labels. The sum index type
-makes the distinction explicit; p≤q is supplied by each budget theorem. -/
+makes the distinction explicit; p ≤ q is supplied by each budget theorem. -/
 def Witness (b T q p : ℕ) : Prop :=
   Spans (I:=Fin 3) (J:=Fin b) (K:=Fin T)
     (leftOwner (R:=Fin p) (S:=Fin (q-p)))
