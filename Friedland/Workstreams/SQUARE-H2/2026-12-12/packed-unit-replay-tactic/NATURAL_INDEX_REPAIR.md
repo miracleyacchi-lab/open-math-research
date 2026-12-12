@@ -1,0 +1,3 @@
+# Exact natural index normalization after the rowSum rewrite
+
+Run 48950175690 job 150555275217 on e474253 advances past the explicit finite dimension and rowSum rewrite, then both numeric and dependent smoke tests fail to match `packedInverse[0]?` against the Fin-coercion term `packedInverse[↑0]?`. Change the target's digit append expression to the definitionally equal exact natural index before invoking closeDot. This is the same explicit closed-index expression used in the 73 updated active packed check files. No certificate arithmetic or proof conditions are removed. A fresh targeted run is required; the previous smoke success belongs to 2f67422, not e474253 or this revision.

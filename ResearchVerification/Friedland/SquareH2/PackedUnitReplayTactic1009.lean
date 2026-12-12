@@ -216,6 +216,12 @@ elab_rules : tactic
         evalTactic (← `(tactic| unfold PackedRectangular1009.rowCheck))
         evalTactic (← `(tactic| rw [PackedChunkedRows1009.rowSum_eq $rs $cf ($ii : Fin $nn)
           ($cs).toList (PackedChunkedRows1009.ofFn_getD $nn $cs (by decide +kernel))]))
+        -- The rowSum rewrite retains the Fin coercion on the array index.
+        -- Expose its exact natural-number value before the scalar rewrites.
+        evalTactic (← `(tactic| change
+          (Nat.digitsAppend (PackedRectangular1009.base $nn) $nn
+            (PackedChunkedRows1009.dotList 1009 ($cs).toList
+              (($rs)[$ii]?.getD 0))).map (fun x => x%1009)=_))
         closeDot rs cs rows codes j
       unless (← getGoals).isEmpty do
         throwError "unfinished packed certificate obligations"
