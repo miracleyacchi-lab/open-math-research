@@ -112,7 +112,7 @@ def describe(repo,name):
     if len(ds)>128: raise ValueError('too many declarations '+name)
     return {'module':name,'namespace':ns[0][len(PREFIX):],
             'declarations':' '.join(ds),
-            'resource':bool(re.search(r'(?:Rank\d*|Shape\d*|PackedCheck\d+|FastChecks)$',name))}
+            'resource':bool(re.search(r'(?:Rank\d*|Shape\d*|PackedCheck\d+|FastChecks|CompactLayout)$',name))}
 
 def changed_push_checks(repo):
     """Prefer exact changed public check modules over the fallback pilot."""
@@ -131,7 +131,7 @@ def changed_push_checks(repo):
         changed=run('git','diff','--name-only','--diff-filter=AM',before,'HEAD',cwd=repo)
         result=[]
         for path in changed.splitlines():
-            m=re.fullmatch(r'ResearchVerification/Friedland/SquareH2/(EvenSeeded(?:10_(?:16Part[0-4]FastChecks|7[67](?:Shape|Rank)[0-4])|12_12Rank[0-5]|12_145(?:Shape|Rank)[0-5]))\.lean',path)
+            m=re.fullmatch(r'ResearchVerification/Friedland/SquareH2/(EvenSeeded(?:10_(?:16Part[0-4]FastChecks|7[67](?:Shape|Rank)[0-4])|12_12Rank[0-5]|12_145(?:(?:Shape|Rank)[0-5]|CompactLayout)))\.lean',path)
             if m:
                 name=m.group(1)
                 describe(repo,name)  # fail closed if the target inventory changed
