@@ -2940,3 +2940,4 @@ import ResearchVerification.Friedland.RectH2.PartialTangent
 import ResearchVerification.Friedland.RectH2.SupportedGluing
 import ResearchVerification.Friedland.RectH2.PaperAssembly
 import ResearchVerification.Friedland.RectH2.PathPencil
+import ResearchVerification.Friedland.RectH2.CanonicalMatrix
