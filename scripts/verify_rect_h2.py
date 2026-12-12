@@ -299,6 +299,23 @@ MODULES = [
       "symmetric_diagonal_completion"
     ],
     ["LinearRado", "SupportDimension"]
+  ],
+  [
+    "RightStackedRank",
+    "ResearchVerification.Friedland.RectH2.RightStackedRank",
+    [
+      "pair_injective",
+      "row_ne_pair",
+      "stack_first",
+      "stack_second",
+      "selected_inverse",
+      "stacked_full_rank",
+      "annihilates_basis",
+      "basis_injective",
+      "chart_cardinality",
+      "exact_right_kernel"
+    ],
+    ["WeightedMoments", "FiniteDeformation"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
