@@ -363,6 +363,18 @@ MODULES = [
       "actual_projected_paired"
     ],
     ["WeightedMoments", "LaurentProjection", "PathDimensions"]
+  ],
+  [
+    "GroupedPathKernel",
+    "ResearchVerification.Friedland.RectH2.GroupedPathKernel",
+    [
+      "pairedLin",
+      "blockKernelEquiv",
+      "grouped_kernel_dimension",
+      "injective_of_ordered_lengths",
+      "grouped_kernel_dimension_of_reverse"
+    ],
+    ["ActualPathBlocks", "PathDimensions"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
