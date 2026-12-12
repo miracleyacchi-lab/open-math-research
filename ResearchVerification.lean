@@ -1115,6 +1115,7 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded12_26Rank4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_26Shape5
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_26Rank5
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_33Input
+import ResearchVerification.Friedland.SquareH2.EvenSeeded12_33CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_33Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_33Rank0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_33Shape1
