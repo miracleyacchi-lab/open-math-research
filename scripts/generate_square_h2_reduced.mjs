@@ -7,7 +7,7 @@ function parsePlan(s){
  const val=k=>{let m=s.match(new RegExp("\\b"+k+" := (\\d+)"));if(!m)throw Error("missing "+k);return Number(m[1])};
  const arr=k=>{let m=s.match(new RegExp("\\b"+k+" := ([^\\n}]+)"));if(!m)throw Error("missing "+k);return JSON.parse(m[1].trim().replaceAll("#","").replaceAll("(","[").replaceAll(")","]"))};
  const p={a:val("a"),m:val("m"),r:val("r"),ks:arr("ks"),out:arr("outgoing"),swaps:arr("swaps")};
- if(p.a%2||p.ks.length!==p.a/2||p.out.length!==p.ks.length||p.swaps.length!==p.ks.length||p.ks.reduce((s,n)=>s+n,0)!==p.r||p.r!==Math.ceil(p.a*p.m*p.m/(p.a+2*p.m-2))||p.ks.some(k=>k<0||k>p.m)||p.out[p.out.length-1].length)throw Error("invalid plan dimensions");
+ if(p.a%2||p.ks.length!==p.a/2||p.out.length!==p.ks.length||(p.swaps.length!==0&&p.swaps.length!==p.ks.length)||p.ks.reduce((s,n)=>s+n,0)!==p.r||p.r!==Math.ceil(p.a*p.m*p.m/(p.a+2*p.m-2))||p.ks.some(k=>k<0||k>p.m)||p.out[p.out.length-1].length)throw Error("invalid plan dimensions");
  return p
 }
 
@@ -82,8 +82,57 @@ function leanArray(a){return "#["+Array.from(a).join(",")+"]"}
 
 function balanced(xs){if(xs.length===1)return xs[0];let k=xs.length>>1;return "("+balanced(xs.slice(0,k))+" ++ "+balanced(xs.slice(k))+")"}
 
+function extendLiteralRows(flat,own,m){
+ const basis=[],echelon=[],pivots=[],iv=Array(1009).fill(0);iv[1]=1;for(let k=2;k<1009;k++)iv[k]=mod(-Math.floor(1009/k)*iv[1009%k]);
+ const candidates=[...own.map(t=>flat.slice(t*m,(t+1)*m)),...range(m).map(i=>range(m).map(j=>+(i===j)))];
+ for(let k=0;k<candidates.length&&basis.length<m;k++){
+  const v=candidates[k],u=Array.from(v);
+  for(let i=0;i<echelon.length;i++){const z=u[pivots[i]],row=echelon[i];if(z)for(let j=0;j<m;j++)u[j]=mod(u[j]-z*row[j])}
+  const q=u.findIndex(x=>x!==0);
+  if(q<0){if(k<own.length)throw Error("dependent original own rows");continue}
+  basis.push(Uint16Array.from(v));pivots.push(q);echelon.push(u.map(x=>x*iv[u[q]]%1009));
+ }
+ if(basis.length!==m)throw Error("basis completion");
+ const V=inverse(basis),r=flat.length/m,out=Array(flat.length).fill(0);
+ for(let t=0;t<r;t++)for(let j=0;j<m;j++){let sum=0;for(let k=0;k<m;k++)sum+=flat[t*m+k]*V[k][j];out[t*m+j]=sum%1009}
+ return out
+}
+
+function selectReducedRows(A,codes,n){
+ if(A.length<n||A.some(row=>row.length!==n))throw Error("invalid rectangular chart");
+ const B=A.map(row=>Uint16Array.from(row)),order=codes.slice(),iv=new Uint16Array(1009),lut=Array.from({length:1009},(_,i)=>Uint16Array.from(range(1009),j=>i*j%1009));iv[1]=1;for(let k=2;k<1009;k++)iv[k]=mod(-Math.floor(1009/k)*iv[1009%k]);
+ for(let i=0;i<n;i++){
+  let p=i;while(p<B.length&&!B[p][i])p++;if(p===B.length)throw Error("literal residual rank failure "+i+"/"+n);
+  [B[i],B[p]]=[B[p],B[i]];[order[i],order[p]]=[order[p],order[i]];
+  const row=B[i],mul=lut[iv[row[i]]];for(let j=i;j<n;j++)row[j]=mul[row[j]];
+  for(let k=i+1;k<B.length;k++){let a=B[k];if(!a[i])continue;const mult=lut[a[i]];for(let j=i;j<n;j++){let z=a[j]-mult[row[j]];a[j]=z<0?z+1009:z}}
+ }
+ return order.slice(0,n)
+}
+
+function deriveLiteralBlock(p,b){
+ const {a,m,r,ks,out}=p,{L,starts,gs}=layout(p),g=rng(2026120911+a*100003+m),rawY=g.draw(r*m),rawZ=g.draw(r*m);
+ let rx,sx,slopes;
+ for(let i=0;i<=b;i++){
+  let og=gs(i),ts=g.choice(og.length),w=g.draw(2*out[i].length);
+  rx=Array(2*r).fill(0);sx=Array(2*r).fill(0);slopes=[];let j=starts[i];
+  for(let k=0;k<og.length;k++){rx[2*j]=1;rx[2*j+1]=ts[k];slopes.push(...Array(og[k]).fill(ts[k]));j+=og[k]}
+  j=starts[i+1];for(let k=0;k<out[i].length;k++){sx[2*j]=w[2*k];sx[2*j+1]=w[2*k+1];j+=out[i][k]}
+ }
+ const k=ks[b],own=range(k).map(j=>starts[b]+j),yy=extendLiteralRows(rawY,own,m),zz=extendLiteralRows(rawZ,own,m),coords=[];
+ for(let j=0;j<m;j++)for(let l=0;l<m;l++){let q=j*m+l;if(j<k&&l<k&&(j===l||slopes[j]!==slopes[l]))continue;if(j<k||l<k)coords.push(m*m+q);else coords.push(q,m*m+q)}
+ // Every candidate is an actual original radial or outgoing difference column.
+ // Own radial and all own long arms vanish on this normalized conormal.
+ const w=2+2*m,columns=[];for(let t=0;t<r;t++)if(L.owners[t]!==b)columns.push(t*w,t*w+1);
+ let start=starts[b+1];for(let s of out[b]){for(let i=0;i<s;i++)for(let j=0;j<s;j++)if(i!==j)columns.push(r*w+(start+i)*r+start+j);start+=s}
+ const D={rx,sx,yy,zz,own,coords,columns,pivots:range(coords.length),slopes};
+ auditShape(p,L,D,b);
+ D.columns=selectReducedRows(matrix(p,L,D,b),columns,coords.length);
+ return {L,D}
+}
+
 function emit(p,b,L,d,A,V){
- const prefix="ResearchVerification.Friedland.SquareH2.",root=prefix+`GeneratedReduced${p.a}_${p.m}B${b}`,n=d.coords.length,m=p.m,r=p.r;
+ const prefix="ResearchVerification.Friedland.SquareH2.",root=prefix+`GeneratedReduced${p.swaps.length===0?"Literal":""}${p.a}_${p.m}B${b}`,n=d.coords.length,m=p.m,r=p.r;
  let data=`import ${prefix}EvenReducedUnits\nimport ${prefix}ReducedCoverInverse\nimport ${prefix}PackedSquareUnit1009\nimport ${prefix}PackedRowDigits1009\n\nnamespace ${root}\nopen Matrix EvenLiteralCertificate EvenReducedCertificate PackedRectangular1009\n\n`;
  data+=`def L : Layout := ⟨${leanArray(L.owners)},${leanArray(L.groups)},${leanArray(L.scales)}⟩\n`;
  let fields={};
@@ -210,9 +259,11 @@ function sha(s){return crypto.createHash("sha256").update(s).digest("hex")}
 function main(){
  const args=process.argv.slice(2),at=k=>{let i=args.indexOf(k);return i<0?null:args[i+1]};
  const name=at("--case"),blockArg=at("--block"),auditOnly=args.includes("--audit-only");
- if(!/^EvenSeeded\d+_\d+$/.test(name??""))throw Error("select an existing reduced plan, e.g. --case EvenSeeded10_23");
+ if(!/^Even(?:Literal)?Seeded\d+_\d+$/.test(name??""))throw Error("select an existing retained even plan");
+ const literal=name.startsWith("EvenLiteralSeeded");
  const repo=path.resolve(at("--repo")??"."),base=path.join(repo,prefix);
  const input=fs.readFileSync(path.join(base,name+"Input.lean"),"utf8"),p=parsePlan(input);
+ if(literal?p.swaps.length!==0:p.swaps.length!==p.ks.length)throw Error("unexpected retained swap schema");
  regression(fs.readFileSync(path.join(base,"EvenSeeded10_16Part0Literal.lean"),"utf8"));
  const chosen=blockArg===null?range(p.ks.length):[Number(blockArg)];
  if(chosen.some(b=>!Number.isInteger(b)||b<0||b>=p.ks.length))throw Error("invalid block");
@@ -222,7 +273,7 @@ function main(){
  const result={schema:"square-h2-generated-reduced-v1",commit:execFileSync("git",["rev-parse","HEAD"],{cwd:repo,encoding:"utf8"}).trim(),input:name,input_sha256:sha(input),blocks:[],files:{},status:"external_arithmetic_only"};
  let plans=[];
  for(let b of chosen){
-  let {L,D}=deriveBlock(p,b);auditShape(p,L,D,b);
+  let {L,D}=literal?deriveLiteralBlock(p,b):deriveBlock(p,b);auditShape(p,L,D,b);
   let A=matrix(p,L,D,b),V=inverse(A);
   let rec={block:b,dimension:A.length,entries:A.length*A.length,normalization:true,coverage:true,product:true};
   if(stage){let generated=emit(p,b,L,D,A,V);rec.target=generated.root+"Unit";plans.push(generated)}
