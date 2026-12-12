@@ -133,13 +133,25 @@ function deriveLiteralBlock(p,b){
 
 function emit(p,b,L,d,A,V){
  const prefix="ResearchVerification.Friedland.SquareH2.",root=prefix+`GeneratedReduced${p.swaps.length===0?"Literal":""}${p.a}_${p.m}B${b}`,n=d.coords.length,m=p.m,r=p.r;
- let data=`import ${prefix}EvenReducedUnits\nimport ${prefix}ReducedCoverInverse\nimport ${prefix}PackedSquareUnit1009\nimport ${prefix}PackedRowDigits1009\n\nnamespace ${root}\nopen Matrix EvenLiteralCertificate EvenReducedCertificate PackedRectangular1009\n\n`;
+ let data=`import ${prefix}EvenReducedUnits\nimport ${prefix}ReducedCoverInverse\nimport ${prefix}PackedSquareUnit1009\nimport ${prefix}ReducedCompactFactors\nimport ${prefix}PackedChunkedRows1009\n\nnamespace ${root}\nopen Matrix EvenLiteralCertificate EvenReducedCertificate PackedRectangular1009 ReducedCompactFactors\n\n`;
  data+=`def L : Layout := ⟨${leanArray(L.owners)},${leanArray(L.groups)},${leanArray(L.scales)}⟩\n`;
- let fields={};
- for(let k of ["yy","zz"]){let xs=[];for(let i=0;i<d[k].length;i+=128){let nm=k+"_"+i;data+=`private def ${nm} : Array ℤ := ${leanArray(d[k].slice(i,i+128))}\n`;xs.push(nm)}fields[k]=balanced(xs)}
- data+=`set_option maxRecDepth 100000 in\ndef D : ReducedData := ⟨⟨${leanArray(d.rx)},${leanArray(d.sx)},${fields.yy},${fields.zz},${leanArray(d.columns)},${leanArray(d.pivots)}⟩,${leanArray(d.own)},${leanArray(d.coords)}⟩\n`;
- data+=`def A : Matrix (Fin ${n}) (Fin ${n}) ℤ := EvenReducedCertificate.minor L D ${b} (by decide : 0 < ${r}) (by decide : 0 < ${m})\n`;
- data+=`set_option maxRecDepth 100000 in\ndef inverseRows : Array ℕ := #[\n${V.map(row=>pack(row,1009)).join(",\n")}\n]\nset_option maxRecDepth 100000 in\ndef codes : Array ℕ := #[\n${A.map(row=>pack(row,1016064*n+2)).join(",\n")}\n]\ndef V : Matrix (Fin ${n}) (Fin ${n}) (ZMod 1009) := packedMatrix inverseRows\ndef code (i : Fin ${n}) : ℕ := codes[i.val]?.getD 0\nend ${root}\n`;
+ const fieldRows=k=>range(r).map(t=>pack(d[k].slice(t*m,(t+1)*m),1009));
+ const inverseCodes=V.map(row=>pack(row,1009)),packedCodes=A.map(row=>pack(row,1016064*n+2));
+ // Verify the packed factor representation independently of the emitter.
+ for(let k of ["yy","zz"]){
+   const rows=fieldRows(k);
+   for(let t=0;t<r;t++){let x=BigInt(rows[t]);for(let j=0;j<m;j++){if(x%1009n!==BigInt(d[k][t*m+j]))throw Error("factor encoding");x/=1009n}if(x!==0n)throw Error("factor overflow")}
+ }
+ data+=`def yRows : Array ℕ := #[\n${fieldRows("yy").join(",\n")}\n]\ndef zRows : Array ℕ := #[\n${fieldRows("zz").join(",\n")}\n]\ndef Y : Fin ${r} → Fin ${m} → ℤ := packedFactor yRows\ndef Z : Fin ${r} → Fin ${m} → ℤ := packedFactor zRows\n`;
+ data+=`def SD : ReducedData := ⟨⟨${leanArray(d.rx)},${leanArray(d.sx)},#[],#[],${leanArray(d.columns)},${leanArray(d.pivots)}⟩,${leanArray(d.own)},${leanArray(d.coords)}⟩\ndef D : ReducedData := withFactors SD Y Z\n`;
+ data+=`def A : Matrix (Fin ${n}) (Fin ${n}) ℤ := EvenReducedCertificate.minor L D ${b} (by decide : 0 < ${r}) (by decide : 0 < ${m})\ndef fastA : Matrix (Fin ${n}) (Fin ${n}) ℤ := fastMinor L SD ${b} (by decide : 0 < ${r}) (by decide : 0 < ${m}) Y Z\ntheorem A_eq : A=fastA := minor_eq L SD ${b} (by decide : 0 < ${r}) (by decide : 0 < ${m}) Y Z\n`;
+ // Bound the length of each arithmetic leaf. Large certificates use larger
+ // segments only to keep transient source size reasonable; no proof omitted.
+ const tile=n<=400?16:32,count=Math.ceil(n/tile),chunkNames=range(count).map(i=>"codesPart"+i);
+ data+=`set_option maxRecDepth 100000 in\ndef inverseRows : Array ℕ := #[\n${inverseCodes.join(",\n")}\n]\n`;
+ for(let i=0;i<count;i++)data+=`def ${chunkNames[i]} : List ℕ := [\n${packedCodes.slice(i*tile,(i+1)*tile).join(",\n")}\n]\n`;
+ const listExpr=chunkNames.reduceRight((tail,h)=>tail===null?h:"("+h+" ++ "+tail+")",null);
+ data+=`def codeValues : List ℕ := ${listExpr}\ndef codes : Array ℕ := codeValues.toArray\ndef V : Matrix (Fin ${n}) (Fin ${n}) (ZMod 1009) := packedMatrix inverseRows\ndef code (i : Fin ${n}) : ℕ := codes[i.val]?.getD 0\nend ${root}\n`;
  let rev=Array(2*m*m).fill(0);d.coords.forEach((q,j)=>rev[q]=j);
  // Cover depends only on original x factors, own labels and coordinates,
  // not on the very large y/z factors or the packed inverse data.
@@ -151,12 +163,12 @@ function emit(p,b,L,d,A,V){
  let norm=`import ${root}Data
 
 namespace ${root}
-open EvenLiteralCertificate EvenReducedCertificate
+open EvenLiteralCertificate EvenReducedCertificate ReducedCompactFactors
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem norm : normalized L D ${b} ${r} ${m} (by decide) := by
-  unfold normalized
+  apply (normalized_iff L SD ${b} (by decide : 0 < ${r}) Y Z).mpr
   intro j
   fin_cases j <;> decide +kernel
 
@@ -166,22 +178,7 @@ end ${root}
  let cover=`import ${root}Data
 
 namespace ${root}
-open EvenLiteralCertificate EvenReducedCertificate
-
-/-- Dropping unused long-axis and rank-certificate fields preserves
-the exact coverage proposition definitionally. -/
-private def shapeOnly (X : ReducedData) : ReducedData :=
-  ⟨⟨X.factors.rx,X.factors.sx,#[],#[],#[],#[]⟩,X.own,X.coords⟩
-
-private theorem cover_shapeOnly {r m : ℕ} (L' : Layout) (X : ReducedData)
-    (b' : ℕ) (hr : 0 < r) (hm : 0 < m) :
-    covers L' X b' hr hm ↔ covers L' (shapeOnly X) b' hr hm := Iff.rfl
-
-private def SD : ReducedData :=
-  ⟨⟨${leanArray(d.rx)},${leanArray(d.sx)},#[],#[],#[],#[]⟩,${leanArray(d.own)},${leanArray(d.coords)}⟩
-
-set_option maxRecDepth 100000 in
-private theorem shape_eq : shapeOnly D = SD := rfl
+open EvenLiteralCertificate EvenReducedCertificate ReducedCompactFactors
 
 private def slopes : Fin ${m} → ℤ :=
   fun j => (${leanArray(exactSlopes)} : Array ℤ)[j.val]?.getD 0
@@ -199,8 +196,7 @@ private def inv (q : Row ${m}) : Fin ${n} :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem cover : covers (r:=${r}) (m:=${m}) L D ${b} (by decide) (by decide) := by
-  apply (cover_shapeOnly L D ${b} (by decide : 0 < ${r}) (by decide : 0 < ${m})).mpr
-  rw [shape_eq]
+  apply (covers_iff L SD ${b} (by decide : 0 < ${r}) (by decide : 0 < ${m}) Y Z).mpr
   apply ReducedCoverInverse.covers_of_inverse L SD ${b} (by decide) (by decide) inv
   · rw [slope_eq]
     change ∀ j : Fin ${n}, active ${d.own.length} slopes (coordAt SD (by decide : 0 < ${m}) j)
@@ -225,13 +221,32 @@ import ${root}Cover
 // Verify each original row in bounded chunks before packing its digits.
 // Modulo n only handles padding in the final chunk; all genuine indices
 // are covered by quotient/remainder. No external equality is trusted.
- let common=`import ${root}Data\n\nnamespace ${root}\nopen Matrix PackedRectangular1009\n\ndef chunkIndex (b : Fin ${Math.ceil(n/16)}) (k : Fin 16) : Fin ${n} :=\n  ⟨(16*b.val+k.val)%${n},Nat.mod_lt _ (by decide)⟩\n\ntheorem chunked_eq (f g : Fin ${n} → ℕ)\n    (h : ∀ b : Fin ${Math.ceil(n/16)},∀ k : Fin 16,f (chunkIndex b k)=g (chunkIndex b k)) : f=g := by\n  funext j\n  let b : Fin ${Math.ceil(n/16)} := ⟨j.val/16,by have hj := j.isLt; omega⟩\n  let k : Fin 16 := ⟨j.val%16,Nat.mod_lt _ (by decide)⟩\n  have he : chunkIndex b k=j := by\n    apply Fin.ext\n    change (16*(j.val/16)+j.val%16)%${n}=j.val\n    have hj := j.isLt\n    omega\n  simpa only [he] using h b k\n\ntheorem code_of_chunks (c : ℕ) (f g : Fin ${n} → ℕ)\n    (hc : c=PackedProduct.packNat (base ${n}) g)\n    (h : ∀ b : Fin ${Math.ceil(n/16)},∀ k : Fin 16,f (chunkIndex b k)=g (chunkIndex b k)) :\n    c=PackedProduct.packNat (base ${n}) f := by\n  rw [chunked_eq f g h]\n  exact hc\n\n/-- Sequential digits: the equality is proved, not assumed. -/\ndef dotList (b : ℕ) : List ℕ → ℕ → ℕ\n  | [],_ => 0\n  | u::us,v => (v%b)*u+dotList b us (v/b)\n\ntheorem dotList_eq (b n v : ℕ) (u : Fin n → ℕ) :\n    dotList b (List.ofFn u) v=PackedRowDigits1009.dotDigits b n v u := by\n  induction n generalizing v with\n  | zero => simp [dotList,PackedRowDigits1009.dotDigits]\n  | succ n ih =>\n    rw [List.ofFn_succ,dotList,PackedRowDigits1009.dotDigits,ih]\n\ntheorem ofFn_getD (n : ℕ) (a : Array ℕ) (hs : a.size=n) :\n    List.ofFn (fun i : Fin n => a[i.val]?.getD 0)=a.toList := by\n  apply List.ext_getElem\n  · simpa using hs.symm\n  · intro i hi _\n    have hi' : i<n := by simpa only [List.length_ofFn] using hi\n    have hsize : i<a.size := by simpa only [hs] using hi'\n    rw [List.getElem_ofFn,Array.getElem_toList]\n    simp [hsize]\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem code_list : List.ofFn code=codes.toList :=\n  ofFn_getD ${n} codes (by decide +kernel)\n\nend ${root}\n`;
+ let common=`import ${root}Data\n\nnamespace ${root}\nopen Matrix PackedRectangular1009\n\ndef chunkIndex (b : Fin ${Math.ceil(n/16)}) (k : Fin 16) : Fin ${n} :=\n  ⟨(16*b.val+k.val)%${n},Nat.mod_lt _ (by decide)⟩\n\ntheorem chunked_eq (f g : Fin ${n} → ℕ)\n    (h : ∀ b : Fin ${Math.ceil(n/16)},∀ k : Fin 16,f (chunkIndex b k)=g (chunkIndex b k)) : f=g := by\n  funext j\n  let b : Fin ${Math.ceil(n/16)} := ⟨j.val/16,by have hj := j.isLt; omega⟩\n  let k : Fin 16 := ⟨j.val%16,Nat.mod_lt _ (by decide)⟩\n  have he : chunkIndex b k=j := by\n    apply Fin.ext\n    change (16*(j.val/16)+j.val%16)%${n}=j.val\n    have hj := j.isLt\n    omega\n  simpa only [he] using h b k\n\ntheorem code_of_chunks (c : ℕ) (f g : Fin ${n} → ℕ)\n    (hc : c=PackedProduct.packNat (base ${n}) g)\n    (h : ∀ b : Fin ${Math.ceil(n/16)},∀ k : Fin 16,f (chunkIndex b k)=g (chunkIndex b k)) :\n    c=PackedProduct.packNat (base ${n}) f := by\n  rw [chunked_eq f g h]\n  exact hc\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem code_list : List.ofFn code=codeValues := by\n  have h : List.ofFn code=codes.toList := PackedChunkedRows1009.ofFn_getD ${n} codes (by decide +kernel)\n  simpa only [codes,List.toList_toArray] using h\n\nend ${root}\n`;
  let files={[root+"Data"]:data,[root+"Norm"]:norm,[root+"Cover"]:cover,[root+"Shape"]:shape,[root+"Common"]:common};
  const chunk=8,chunks=Math.ceil(n/chunk);
  for(let k=0;k<chunks;k++){
  let src=`import ${root}Common\n\nnamespace ${root}\nopen Matrix PackedRectangular1009\n\n`;
  for(let i=k*chunk;i<Math.min(n,(k+1)*chunk);i++){
-  src+=`private def digits${i} : Array ℕ := ${leanArray(A[i])}\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem code${i} : code (${i} : Fin ${n})=PackedProduct.packNat (base ${n}) (fun j => ((A.map (Int.castRingHom (ZMod 1009))) ${i} j).val) := by\n  apply code_of_chunks (g := fun j => digits${i}[j.val]?.getD 0)\n  · decide +kernel\n  · intro b\n    fin_cases b <;> decide +kernel\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem prod${i} : rowCheck (1 : Matrix (Fin ${n}) (Fin ${n}) (ZMod 1009)) V code ${i} := by\n  unfold rowCheck V\n  rw [PackedRowDigits1009.rowSum_eq,← dotList_eq,code_list]\n  decide +kernel\n\n`
+  const v=BigInt(inverseCodes[i]),pv=packedCodes.map(BigInt),parts=[];
+  let suffix=v;
+  for(let t=0;t<count;t++){
+    let w=suffix,h=0n;
+    for(let j=t*tile;j<Math.min(n,(t+1)*tile);j++){h+=(w%1009n)*pv[j];w/=1009n}
+    parts.push({v:suffix,w,h});suffix=w;
+  }
+  let sum=parts.reduce((s,x)=>s+x.h,0n),x=sum,base=BigInt(1016064*n+2);
+  for(let j=0;j<n;j++){if((x%base)%1009n!==BigInt(+(i===j)))throw Error("bad packed row "+i);x/=base}
+  if(x!==0n)throw Error("packed overflow");
+  src+=`private def digits${i} : Array ℕ := ${leanArray(A[i])}\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem code${i} : code (${i} : Fin ${n})=PackedProduct.packNat (base ${n}) (fun j => ((A.map (Int.castRingHom (ZMod 1009))) ${i} j).val) := by\n  rw [A_eq]\n  apply code_of_chunks (g := fun j => digits${i}[j.val]?.getD 0)\n  · decide +kernel\n  · intro b\n    fin_cases b <;> decide +kernel\n\n`;
+  for(let t=0;t<count;t++){
+    src+=`set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\nprivate theorem dot${i}_${t} : PackedChunkedRows1009.dotList 1009 ${chunkNames[t]} ${parts[t].v} = ${parts[t].h} := by\n  decide +kernel\n\n`;
+  }
+  src+=`set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\nprivate theorem sum${i} : PackedChunkedRows1009.dotList 1009 codeValues ${v} = ${sum} := by\n`;
+  src+=`  have tail${count-1} := dot${i}_${count-1}\n`;
+  for(let t=count-2;t>=0;t--){
+    src+=`  have tail${t} := PackedChunkedRows1009.append_value 1009 ${chunkNames[t]} _ ${parts[t].v} ${parts[t].w} ${parts[t].h} _ (by decide +kernel) dot${i}_${t} tail${t+1}\n`;
+  }
+  src+=`  exact tail0\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem prod${i} : rowCheck (1 : Matrix (Fin ${n}) (Fin ${n}) (ZMod 1009)) V code ${i} := by\n  unfold rowCheck V\n  rw [PackedChunkedRows1009.rowSum_eq inverseRows code _ codeValues code_list]\n  have hv : inverseRows[${i}]?.getD 0 = ${v} := by decide +kernel\n  change (Nat.digitsAppend (base ${n}) ${n} (PackedChunkedRows1009.dotList 1009 codeValues (inverseRows[${i}]?.getD 0))).map (fun x => x%1009)=_\n  rw [hv,sum${i}]\n  decide +kernel\n\n`;
  }
  src+=`end ${root}\n`;files[root+"Check"+k]=src
  }

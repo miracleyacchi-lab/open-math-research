@@ -1,3 +1,7 @@
 # General finite evaluation repair
 
 Historical 511 and latest 47 memory-deferred module lists have 512 unique entries (263 rank, 176 shape, 73 packed checks) spanning 37 retained plan cases. Two generic exact data-transport helpers: row-major flattening is proved equal to the original factor lookup, so a matrix can use packed long-axis rows without expanding flat arrays; packed row dot sums compose independently verified short segments. No existing proved theorem or certificate is changed. These are uncompiled Lean candidates; generator integration and strict validation are required, and no memory reduction or kernel success is claimed yet.
+
+## Generator integration
+
+Both retained normalized and literal even-plan generation now use packed per-point long factors and the exact compact minor equality. The emitted row certificates check each actual matrix digit, then evaluate a finite list of short dot-product segments, each with its own exact scalar equality; the final product follows by composition. Every generated packed factor is round-trip decoded and every packed row sum is independently checked before emission. The original final unit theorem is preserved. Generation remains transient; no mass replacement of verified modules. Large sources have an explicit staging-size limit and may need smaller checkpoint output. Strict Lean validation and peak-RSS measurement have not yet passed.
