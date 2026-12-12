@@ -11,12 +11,20 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded12_145Rank4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_145Shape5
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_145Rank5
 
+import ResearchVerification.Friedland.SquareH2.EvenReducedUnits
+
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded12_145
 
-open EvenSeededReduced SquareWidthAnchors
+open EvenSeededReduced SquareWidthAnchors EvenLiteralCertificate EvenReducedCertificate
+
+/-- Keep the five original sibling witnesses unchanged while piloting
+the compact first block. -/
+def mixedData (i : Fin 6) : ReducedData :=
+  (![reduced0,data 1,data 2,data 3,data 4,data 5] : Fin 6 → ReducedData) i
 
 theorem square_145 : BoundedSquare 12 145 := by
-  apply bounded_of_plan 6 145 841 (by decide) (by decide) (by decide) plan
+  apply EvenReducedUnits.bounded_of_units 6 145 841
+    (by decide) (by decide) (by decide) (layout plan) mixedData
   · intro i
     fin_cases i
     · exact normalized0
@@ -35,12 +43,12 @@ theorem square_145 : BoundedSquare 12 145 := by
     · exact covers5
   · intro i
     fin_cases i
-    · exact checked0
-    · exact checked1
-    · exact checked2
-    · exact checked3
-    · exact checked4
-    · exact checked5
+    · exact unit0
+    · exact CompactElimination1009.complex_unit _ _ checked1
+    · exact CompactElimination1009.complex_unit _ _ checked2
+    · exact CompactElimination1009.complex_unit _ _ checked3
+    · exact CompactElimination1009.complex_unit _ _ checked4
+    · exact CompactElimination1009.complex_unit _ _ checked5
 
 #print axioms square_145
 
