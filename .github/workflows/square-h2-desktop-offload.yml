@@ -21,6 +21,7 @@ on:
         required: false
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: square-h2-desktop-offload-${{ github.sha }}
   cancel-in-progress: false
@@ -54,6 +55,7 @@ jobs:
         env:
           CUSTOM_CHECKS: ${{ inputs.checks }}
         run: |
+          python3 -m unittest discover -s scripts -p test_square_h2_offload_reuse.py
           python3 scripts/square_h2_offload.py select
   module:
     needs: selection
@@ -95,6 +97,13 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
+      - name: Reuse exact verified dependency artifacts (optional)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/square_h2_offload.py reuse --target "$MODULE_SUFFIX" --limit 6 --out "$RUNNER_TEMP/square-h2-imported"
       - name: Record runner resources; optional bounded swap for deferred pilot
         if: ${{ matrix.resource }}
         shell: bash

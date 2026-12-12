@@ -24,7 +24,7 @@ ENV = ('lean-toolchain','lakefile.toml','lake-manifest.json',
        'lakefile.lean','leanpkg.toml','scripts/lean_preflight.py')
 MAX_BATCH = 24
 MAX_BYTES = 1024**3
-DEFAULT = ["EvenSeeded10_16Part1FastChecks","EvenSeeded10_16Part2FastChecks","EvenSeeded10_16Part3FastChecks","EvenSeeded10_16Part4FastChecks","EvenSeeded10_16Part0PackedCheck0"]
+DEFAULT = ["EvenSeeded10_76Rank0","EvenSeeded10_76Rank1"]
 
 def run(*cmd, cwd=None):
     return subprocess.check_output(cmd,cwd=cwd,text=True,timeout=180).strip()
@@ -163,7 +163,7 @@ def deferred_names(report):
         out=[clean_module(m) for m,v in report['modules'].items()
              if v.get('status')=='resource_deferred']
     else:
-        out=[clean_module(m) for m in report['status_groups']['resource_deferred']]
+        out=[clean_module(m) for m in report.get('status_groups',{}).get('resource_deferred',[])]
     expected=report.get('counts',{}).get('resource_deferred',len(out))
     if len(out)!=expected or len(set(out))!=len(out):
         raise ValueError('incomplete resource inventory')
@@ -311,6 +311,103 @@ def import_remote(repo,run_id,module,attempt,out):
         dst.write_text(json.dumps(record,indent=2)+'\n')
         print('REMOTE_RECEIPT',dst)
 
+
+def receipt_candidates(repo,index,target=None):
+    """A hint index is never proof evidence. Only exact current sources qualify."""
+    obj=json.loads(index.read_text(encoding='utf-8'))
+    if obj.get('schema')!='square-h2-reuse-index-v1':
+        raise ValueError('invalid reuse index')
+    entries=obj['entries']
+    if not isinstance(entries,list) or len(entries)>5000:
+        raise ValueError('invalid index inventory')
+    target=PREFIX+clean_module(target) if target else None
+    closure=source_closure(repo,target)['modules'] if target else None
+    seen=set()
+    candidates=[]
+    for item in entries:
+        name=clean_module(item['module'])
+        module=PREFIX+name
+        blob=item['source_blob']
+        if not isinstance(blob,str) or not re.fullmatch(r'[0-9a-f]{40}',blob):
+            raise ValueError('invalid source blob')
+        if any(type(item[k]) is not int or item[k]<=0
+               for k in ('run_id','attempt','job_id','artifact_id')):
+            raise ValueError('invalid run identity')
+        key=(name,blob)
+        if key in seen:
+            raise ValueError('duplicate source entry')
+        seen.add(key)
+        if closure is not None:
+            if module==target or closure.get(module)!=blob:
+                continue
+        else:
+            if not (repo/source_path(module)).is_file():
+                continue
+            if run('git','rev-parse','HEAD:'+source_path(module),cwd=repo)!=blob:
+                continue
+        candidates.append(item)
+    return candidates
+
+def already_imported(repo,out,item):
+    name=clean_module(item['module'])
+    path=out/(name+'-'+str(item['run_id'])+'-'+str(item['attempt'])+'.json')
+    if not path.is_file():
+        return False
+    try:
+        record=json.loads(path.read_text(encoding='utf-8'))
+        receipt=record['receipt']
+        manifest=record['manifest']
+        module=PREFIX+name
+        if (receipt.get('status')!='remote_kernel_checked' or
+            receipt.get('module')!=module or
+            receipt.get('source_blob')!=item['source_blob'] or
+            record.get('run_id')!=item['run_id'] or
+            record.get('attempt')!=item['attempt'] or
+            record.get('job_id')!=item['job_id'] or
+            manifest['closure']!=source_closure(repo,module)):
+            return False
+        if (manifest['lean_version'],manifest['lake_version'],manifest['arch'],manifest['system'])!=(
+            run('lake','env','lean','--version',cwd=repo),run('lake','--version',cwd=repo),
+            platform.machine(),platform.system()):
+            return False
+        # Check the complete artifact closure, not merely the target timestamp.
+        for rel,info in manifest['files'].items():
+            p=repo/rel
+            if not allowed_artifact(rel,manifest['closure']['modules']) or not p.is_file() or p.is_symlink() or sha(p)!=info['sha256']:
+                return False
+        return True
+    except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):
+        return False
+
+def reuse_verified(repo,index,out,target,limit,dry_run):
+    check_repo(repo)
+    if not 1<=limit<=MAX_BATCH:
+        raise ValueError('invalid reuse limit')
+    items=receipt_candidates(repo,index,target)
+    if dry_run:
+        print(json.dumps({'eligible':items[:limit],'dry_run':True},indent=2))
+        return
+    if not shutil.which('gh'):
+        print('REMOTE_REUSE_SKIPPED: gh is not available; no receipt imported')
+        return
+    attempts=0
+    for item in items:
+        if attempts>=limit:
+            break
+        if already_imported(repo,out,item):
+            print('REMOTE_CACHE_PRESENT',item['module'])
+            continue
+        attempts+=1
+        try:
+            # import_remote checks the approved workflow, successful exact job,
+            # immutable run/attempt, closure, pins, logs and every archived hash.
+            # Existing differing local files are never overwritten.
+            import_remote(repo,item['run_id'],item['module'],item['attempt'],out)
+            print('REMOTE_REUSE_IMPORTED',item['module'])
+        except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError,zipfile.BadZipFile) as exc:
+            print('REMOTE_REUSE_MISS',item['module'],str(exc)[:500])
+    print('REMOTE_REUSE_COMPLETE',attempts,'attempts; not a local kernel result')
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--repo',type=Path,default=Path.cwd())
@@ -320,10 +417,16 @@ def main():
     p=sub.add_parser('pack');p.add_argument('--module',required=True);p.add_argument('--evidence',type=Path,required=True)
     p=sub.add_parser('import');p.add_argument('--run-id',type=int,required=True);p.add_argument('--module',required=True)
     p.add_argument('--attempt',type=int,default=1);p.add_argument('--out',type=Path,required=True)
+    p=sub.add_parser('reuse');p.add_argument('--index',type=Path)
+    p.add_argument('--out',type=Path);p.add_argument('--target')
+    p.add_argument('--limit',type=int,default=6);p.add_argument('--dry-run',action='store_true')
     a=ap.parse_args();repo=a.repo.resolve()
     if a.command=='select': select(repo)
     elif a.command=='plan': plan(repo,a.report)
     elif a.command=='pack': pack(repo,a.module,a.evidence)
+    elif a.command=='reuse':
+        reuse_verified(repo,a.index or repo/'scripts/square_h2_verified_receipts.json',
+                       a.out or repo/'.lake/square-h2-remote-receipts',a.target,a.limit,a.dry_run)
     else: import_remote(repo,a.run_id,a.module,a.attempt,a.out)
 
 if __name__=='__main__': main()
