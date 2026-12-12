@@ -43,12 +43,12 @@ theorem covers_of_codes {r m : ℕ}
     simpa only [Array.length_toList,List.length_map] using H
   · intro i hi hj
     rw [List.getElem_ofFn]
-    have he : D.coords[i]? = some (rowCode m l[i]'hj).val := by
+    have he : D.coords[i]? = some (rowCode m (getElem l i hj)).val := by
       rw [ha,List.getElem?_toArray,List.getElem?_map,List.getElem?_eq_getElem hj]
       rfl
     unfold coordAt
     change (rowCode m).symm ⟨(D.coords[i]?.getD 0)%(2*(m*m)),_⟩=_
-    rw [he,Option.getD_some,Nat.mod_eq_of_lt (rowCode m l[i]'hj).isLt]
+    rw [he,Option.getD_some,Nat.mod_eq_of_lt (rowCode m (getElem l i hj)).isLt]
     exact (rowCode m).symm_apply_apply _
 
 #print axioms active_codes_stripes
