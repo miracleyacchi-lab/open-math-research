@@ -136,6 +136,7 @@ theorem actual_final_column (s : G → ℕ) (e : N ≃ Index s 1)
         rw [if_pos rfl]
       simp_rw [Hcol,Hcoeff,mul_assoc]
       rw [← Finset.mul_sum,H]
+      rw [show lastIndex s g = ⟨g,⟨3*s g+1,by omega⟩⟩ from rfl,Hcol]
       change (x n)⁻¹*(x n)^(3*s g+1+1) =
         x n*((x n)⁻¹*(x n)^(3*s g+1))
       rw [pow_succ (x n) (3*s g+1)]

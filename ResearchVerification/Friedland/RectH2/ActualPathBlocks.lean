@@ -119,7 +119,7 @@ theorem high_product (s : G → ℕ) (t : H → ℕ)
     let i : Input s := ⟨g,⟨a.val-1,haj⟩⟩
     have hi : high s i=⟨g,a⟩ := by
       have he : (⟨a.val-1+1,by have H := a.isLt; omega⟩ : Fin (s g+1))=a :=
-        Fin.ext (by omega)
+        Fin.ext (by change a.val-1+1=a.val; omega)
       change (⟨g,⟨a.val-1+1,by have H := a.isLt; omega⟩⟩ : Output s)=⟨g,a⟩
       rw [he]
     rw [← hi,left_select X (high s) (high_injective s),if_neg ha]

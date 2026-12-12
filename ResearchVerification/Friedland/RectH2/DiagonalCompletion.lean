@@ -30,17 +30,17 @@ theorem coannihilator_join [Fintype I] [DecidableEq I]
       by_contra hn
       exact hi (Finset.mem_sdiff.mpr ⟨Finset.mem_univ i,hn⟩)
     apply (Module.forall_dual_apply_eq_zero_iff ℂ (C i v)).mp
-    intro λ
-    have hm : (C i).dualMap λ ∈ tests C i := ⟨λ,rfl⟩
+    intro ell
+    have hm : (C i).dualMap ell ∈ tests C i := ⟨ell,rfl⟩
     exact h _ (le_join (tests C) his hm)
   · intro h
     let P := LinearMap.ker (Module.Dual.eval ℂ E v)
     have hle : join (tests C) s ≤ P := by
       apply join_le
       intro i hi φ hφ
-      obtain ⟨λ,rfl⟩ := hφ
+      obtain ⟨ell,rfl⟩ := hφ
       apply LinearMap.mem_ker.mpr
-      change λ (C i v)=0
+      change ell (C i v)=0
       rw [h i (by simp [hi]),map_zero]
     intro φ hφ
     exact LinearMap.mem_ker.mp (hle hφ)
@@ -112,9 +112,9 @@ theorem separate_of_support_bound [Fintype I] [DecidableEq I]
     [FiniteDimensional ℂ E]
     (C : I → E →ₗ[ℂ] W)
     (hdim : finrank ℂ E≤Fintype.card I)
-    (hcap : ∀ s : Finset I, finrank ℂ (supported C s)≤s.card) :
-    ∃ λ : I → Module.Dual ℂ W,
-      ∀ v : E, (∀ i, λ i (C i v)=0) → v=0 := by
+    (hcap : ∀ s : Finset I, finrank ℂ (supported C s) ≤ s.card) :
+    ∃ ell : I → Module.Dual ℂ W,
+      ∀ v : E, (∀ i, ell i (C i v)=0) → v=0 := by
   classical
   let d := Fintype.card I-finrank ℂ E
   let D₀ := Fin d → ℂ
@@ -141,12 +141,12 @@ theorem separate_of_support_bound [Fintype I] [DecidableEq I]
     dsimp [d]
     omega
   have hb := hgi.span_eq_top_of_card_eq_finrank' hfull
-  have hrow (i : I) : ∃ λ : Module.Dual ℂ W, (C i).dualMap λ=(g i).1 := by
+  have hrow (i : I) : ∃ ell : Module.Dual ℂ W, (C i).dualMap ell=(g i).1 := by
     have H := hg i
     change (g i).1 ∈ LinearMap.range (C i).dualMap at H
     exact H
-  choose λ hλ using hrow
-  refine ⟨λ,?_⟩
+  choose ell hell using hrow
+  refine ⟨ell,?_⟩
   intro v hv
   let ev : (Module.Dual ℂ E × D₀) →ₗ[ℂ] ℂ := {
     toFun := fun a => a.1 v
@@ -157,7 +157,7 @@ theorem separate_of_support_bound [Fintype I] [DecidableEq I]
     rintro _ ⟨i,rfl⟩
     apply LinearMap.mem_ker.mpr
     change (g i).1 v=0
-    rw [← hλ i]
+    rw [← hell i]
     exact hv i
   rw [hb] at hz
   apply (Module.forall_dual_apply_eq_zero_iff ℂ v).mp
@@ -173,8 +173,8 @@ theorem symmetric_diagonal_completion [Fintype I] [DecidableEq I]
     (hinj : ∀ v : E, (∀ i, C i v=0) → v=0)
     (hdim : finrank ℂ E≤Fintype.card I)
     (hsym : ∀ s : Finset I, finrank ℂ (supported C s)=f s.card) :
-    ∃ λ : I → Module.Dual ℂ W,
-      ∀ v : E, (∀ i, λ i (C i v)=0) → v=0 :=
+    ∃ ell : I → Module.Dual ℂ W,
+      ∀ v : E, (∀ i, ell i (C i v)=0) → v=0 :=
   separate_of_support_bound C hdim (support_card_bound C f hinj hdim hsym)
 
 #print axioms coannihilator_join
