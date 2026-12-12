@@ -437,6 +437,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.RegularRightChart",
     ["node_permute","weight_permute","eval_nodeGood","nodeGood_nonzero","regularPoly_nonzero","regular_iff","canonical_left_inverse","canonical_unique","regular_permute","canonical_inverse_permute"],
     ["PolynomialRightChart","RightChartPermutation"]
+  ],
+  [
+    "ActualGenericCompletion",
+    "ResearchVerification.Friedland.RectH2.ActualGenericCompletion",
+    ["exists_support_perm","canonical_support_rank","exists_common_minimum","canonical_columns_permute","canonical_support_permute","minimum_symmetry","regular_injective_witness","minimum_injective","exists_actual_scalar_tests"],
+    ["ActualSupportRank","RegularRightChart"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
