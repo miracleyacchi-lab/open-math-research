@@ -36,7 +36,7 @@ structure HeadGate (b g : G → ℕ) (a m : ℕ) : Prop where
     ∃ G₀ H : ℕ,(∀ j : OutGroup b g 0,g j.val ≤ G₀) ∧
       2*G₀ ≤ H ∧ OddCountSchedule.tripleRank m (expected a m-EvenScheduleRealization.B b g 0) H
 
-/-- No two distinct own head labels can have the same receiver group,
+/- No two distinct own head labels can have the same receiver group,
 since every own group contains at most one point. -/
 omit [Fintype G] in
 theorem own_group_injective (b g : G → ℕ)
