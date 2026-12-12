@@ -12,24 +12,27 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Rank4
 
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded10_16
 
-open EvenSeededReduced SquareWidthAnchors
+open EvenSeededReduced SquareWidthAnchors EvenReducedCertificate
+
+def compactData (i : Fin 5) : ReducedData :=
+  (![Part0.compactData,Part1.compactData,Part2.compactData,Part3.compactData,Part4.compactData] : Fin 5 → ReducedData) i
 
 theorem square_16 : BoundedSquare 10 16 := by
-  apply EvenReducedUnits.bounded_of_units 5 16 64 (by decide) (by decide) (by decide) (layout plan) data
+  apply EvenReducedUnits.bounded_of_units 5 16 64 (by decide) (by decide) (by decide) (layout plan) compactData
   · intro i
     fin_cases i
-    · exact normalized0
-    · exact normalized1
-    · exact normalized2
-    · exact normalized3
-    · exact normalized4
+    · exact Part0.compactNormalized
+    · exact Part1.compactNormalized
+    · exact Part2.compactNormalized
+    · exact Part3.compactNormalized
+    · exact Part4.compactNormalized
   · intro i
     fin_cases i
-    · exact covers0
-    · exact covers1
-    · exact covers2
-    · exact covers3
-    · exact covers4
+    · exact Part0.compactCovers
+    · exact Part1.compactCovers
+    · exact Part2.compactCovers
+    · exact Part3.compactCovers
+    · exact Part4.compactCovers
   · intro i
     fin_cases i
     · exact Part0.unit

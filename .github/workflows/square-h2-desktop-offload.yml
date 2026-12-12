@@ -6,6 +6,8 @@ on:
       - '.github/workflows/square-h2-desktop-offload.yml'
       - 'scripts/square_h2_offload.py'
       - 'ResearchVerification/Friedland/SquareH2/PackedUnitReplayTactic1009.lean'
+      - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_16Part*FastChecks.lean'
+      - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_16Part*PackedData.lean'
   workflow_dispatch:
     inputs:
       checks:
