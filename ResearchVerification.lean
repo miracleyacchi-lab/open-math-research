@@ -2972,3 +2972,4 @@ import ResearchVerification.Friedland.RectH2.GenericRankOpen
 import ResearchVerification.Friedland.RectH2.PolynomialRightChart
 import ResearchVerification.Friedland.RectH2.RightChartPermutation
 import ResearchVerification.Friedland.RectH2.SupportRankBridge
+import ResearchVerification.Friedland.RectH2.ActualSupportRank
