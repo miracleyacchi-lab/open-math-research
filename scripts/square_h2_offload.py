@@ -24,7 +24,7 @@ ENV = ('lean-toolchain','lakefile.toml','lake-manifest.json',
        'lakefile.lean','leanpkg.toml','scripts/lean_preflight.py')
 MAX_BATCH = 24
 MAX_BYTES = 1024**3
-DEFAULT = ["EvenSeeded10_16Part0FastChecks","EvenSeeded10_16Part1FastChecks","EvenSeeded10_16Part2FastChecks","EvenSeeded10_16Part3FastChecks","EvenSeeded10_16Part4FastChecks"]
+DEFAULT = ["EvenSeeded10_76Shape0","EvenSeeded10_76Rank0","EvenSeeded10_77Shape0","EvenSeeded10_77Rank0"]
 
 def run(*cmd, cwd=None):
     return subprocess.check_output(cmd,cwd=cwd,text=True,timeout=180).strip()

@@ -1011,6 +1011,7 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded10_76Rank3
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_76Shape4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_76Rank4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_77Input
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_77CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_77Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_77Rank0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_77Shape1
