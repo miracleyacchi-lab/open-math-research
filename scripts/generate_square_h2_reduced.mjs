@@ -160,17 +160,51 @@ function emit(p,b,L,d,A,V){
    return L.owners[t]===b?d.rx[2*g+1]:
      L.owners[t]===b+1?L.scales[t]*d.sx[2*g+1]:0;
  });
+ // Unit rows are validated as scalar base-1009 codes before emission.
+ const yCodes=fieldRows("yy"),zCodes=fieldRows("zz");
+ for(let j=0;j<d.own.length;j++){
+   const t=d.own[j],want=(1009n**BigInt(j)).toString();
+   if(!Number.isInteger(t)||t<0||t>=r||yCodes[t]!==want||zCodes[t]!==want)throw Error("packed own row "+j);
+ }
  let norm=`import ${root}Data
 
 namespace ${root}
 open EvenLiteralCertificate EvenReducedCertificate ReducedCompactFactors
 
+-- Check the packed row once, rather than unfold the factor array for each digit.
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem packedOwnRows (j : Fin ${m}) :
+    j.val < SD.own.size →
+      owner L (ownAt SD (by decide : 0 < ${r}) j) = ${b} ∧
+      xInt L SD.factors ${b} (ownAt SD (by decide : 0 < ${r}) j) 0 = 1 ∧
+      yRows[(ownAt SD (by decide : 0 < ${r}) j).val]?.getD 0 = 1009^j.val ∧
+      zRows[(ownAt SD (by decide : 0 < ${r}) j).val]?.getD 0 = 1009^j.val := by
+  fin_cases j <;> decide +kernel
+
+-- This finite scalar identity contains no certificate arrays.
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem unitDigits (j : Fin ${m}) :
+    ∀ l : Fin ${m}, (((1009^j.val / 1009^l.val) % 1009 : ℕ) : ℤ) =
+      (if l=j then 1 else 0) := by
+  fin_cases j <;> decide +kernel
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem norm : normalized L D ${b} ${r} ${m} (by decide) := by
   apply (normalized_iff L SD ${b} (by decide : 0 < ${r}) Y Z).mpr
-  intro j
-  fin_cases j <;> decide +kernel
+  intro j hj
+  obtain ⟨ho,hx,hy,hz⟩ := packedOwnRows j hj
+  refine ⟨ho,hx,?_⟩
+  intro l
+  constructor
+  · unfold Y packedFactor
+    rw [hy]
+    exact unitDigits j l
+  · unfold Z packedFactor
+    rw [hz]
+    exact unitDigits j l
 
 #print axioms norm
 end ${root}
