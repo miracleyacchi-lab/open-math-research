@@ -1,7 +1,6 @@
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_145Input
 
-/-! Only the external point rows are literal. The 140 owned rows are
-coordinate units by definition, not 20,300 repeated concrete checks. -/
+/-! Exact retained external factors; owned rows are coordinate units by definition. -/
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded12_145
 
 private def zExternal0Chunk0 : Array ℕ := #[2482479235379220081301046433983135443172011108962652785305112990663736751885873018108965188169170227275305560124534736984373190750586274742703143231141755432077988975569008778541735974709869815748784970128321632550334026834797094829969651209118481824697879625093781182061342871560068902993876165809507805984152804246530751585174735261709979115741985798299335034863138106608443315412599451312062084271286783133180131844725992779833412614,
@@ -750,12 +749,12 @@ private def zExternal0Chunk43 : Array ℕ := #[293018814478558038232852986830867
 2710556524649130502818557485526584139257211680421418873312405484806331963748534999696884656283315510720437890072949576125180939253731030900175934311681108061062984812859130642903868735513214154229460118118221487016127353324687507418048464359707046382502561922924454962610230115544513964650616321117368207619521132473524486209141199079051341500630088990964902653079560858306776964872478176628361411489520303251654021534993520903953817185]
 
 set_option maxRecDepth 100000 in
-def zExternal0 : Array ℕ :=
+private def zExternal0 : Array ℕ :=
   (((((zExternal0Chunk0 ++ zExternal0Chunk1) ++ (zExternal0Chunk2 ++ (zExternal0Chunk3 ++ zExternal0Chunk4))) ++ ((zExternal0Chunk5 ++ (zExternal0Chunk6 ++ zExternal0Chunk7)) ++ (zExternal0Chunk8 ++ (zExternal0Chunk9 ++ zExternal0Chunk10)))) ++ (((zExternal0Chunk11 ++ zExternal0Chunk12) ++ (zExternal0Chunk13 ++ (zExternal0Chunk14 ++ zExternal0Chunk15))) ++ ((zExternal0Chunk16 ++ (zExternal0Chunk17 ++ zExternal0Chunk18)) ++ (zExternal0Chunk19 ++ (zExternal0Chunk20 ++ zExternal0Chunk21))))) ++ ((((zExternal0Chunk22 ++ zExternal0Chunk23) ++ (zExternal0Chunk24 ++ (zExternal0Chunk25 ++ zExternal0Chunk26))) ++ ((zExternal0Chunk27 ++ (zExternal0Chunk28 ++ zExternal0Chunk29)) ++ (zExternal0Chunk30 ++ (zExternal0Chunk31 ++ zExternal0Chunk32)))) ++ (((zExternal0Chunk33 ++ zExternal0Chunk34) ++ (zExternal0Chunk35 ++ (zExternal0Chunk36 ++ zExternal0Chunk37))) ++ ((zExternal0Chunk38 ++ (zExternal0Chunk39 ++ zExternal0Chunk40)) ++ (zExternal0Chunk41 ++ (zExternal0Chunk42 ++ zExternal0Chunk43))))))
 
 def Z0 (t : Fin 841) (j : Fin 145) : ℤ :=
-  if t.val < 140 then
-    if j.val=t.val then 1 else 0
-  else (((zExternal0[t.val-140]?.getD 0 / 1009^j.val) % 1009 : ℕ) : ℤ)
+  if 0 ≤ t.val ∧ t.val < 140 then
+    if j.val=t.val-0 then 1 else 0
+  else ((((zExternal0[(if t.val<0 then t.val else t.val-140)]?.getD 0) / 1009^j.val) % 1009 : ℕ) : ℤ)
 
 end ResearchVerification.Friedland.SquareH2.EvenSeeded12_145

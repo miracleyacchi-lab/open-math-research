@@ -1,10 +1,12 @@
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_145Input
 import ResearchVerification.Friedland.SquareH2.ReducedCompactFactors
 
+/-! Exact retained layout used directly. All six actual certificates
+below use the same literal owner, group and scale arrays. -/
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded12_145
-open EvenSeededReduced EvenLiteralCertificate
+open EvenLiteralCertificate
 
-private def layoutOwnersChunk0 : Array ℕ := #[0,
+private def compactOwnersChunk0 : Array ℕ := #[0,
 0,
 0,
 0,
@@ -69,7 +71,7 @@ private def layoutOwnersChunk0 : Array ℕ := #[0,
 0,
 0]
 
-private def layoutOwnersChunk1 : Array ℕ := #[0,
+private def compactOwnersChunk1 : Array ℕ := #[0,
 0,
 0,
 0,
@@ -134,7 +136,7 @@ private def layoutOwnersChunk1 : Array ℕ := #[0,
 0,
 0]
 
-private def layoutOwnersChunk2 : Array ℕ := #[0,
+private def compactOwnersChunk2 : Array ℕ := #[0,
 0,
 0,
 0,
@@ -199,7 +201,7 @@ private def layoutOwnersChunk2 : Array ℕ := #[0,
 1,
 1]
 
-private def layoutOwnersChunk3 : Array ℕ := #[1,
+private def compactOwnersChunk3 : Array ℕ := #[1,
 1,
 1,
 1,
@@ -264,7 +266,7 @@ private def layoutOwnersChunk3 : Array ℕ := #[1,
 1,
 1]
 
-private def layoutOwnersChunk4 : Array ℕ := #[1,
+private def compactOwnersChunk4 : Array ℕ := #[1,
 1,
 1,
 1,
@@ -329,7 +331,7 @@ private def layoutOwnersChunk4 : Array ℕ := #[1,
 2,
 2]
 
-private def layoutOwnersChunk5 : Array ℕ := #[2,
+private def compactOwnersChunk5 : Array ℕ := #[2,
 2,
 2,
 2,
@@ -394,7 +396,7 @@ private def layoutOwnersChunk5 : Array ℕ := #[2,
 2,
 2]
 
-private def layoutOwnersChunk6 : Array ℕ := #[2,
+private def compactOwnersChunk6 : Array ℕ := #[2,
 2,
 2,
 2,
@@ -459,7 +461,7 @@ private def layoutOwnersChunk6 : Array ℕ := #[2,
 3,
 3]
 
-private def layoutOwnersChunk7 : Array ℕ := #[3,
+private def compactOwnersChunk7 : Array ℕ := #[3,
 3,
 3,
 3,
@@ -524,7 +526,7 @@ private def layoutOwnersChunk7 : Array ℕ := #[3,
 3,
 3]
 
-private def layoutOwnersChunk8 : Array ℕ := #[3,
+private def compactOwnersChunk8 : Array ℕ := #[3,
 3,
 3,
 3,
@@ -589,7 +591,7 @@ private def layoutOwnersChunk8 : Array ℕ := #[3,
 4,
 4]
 
-private def layoutOwnersChunk9 : Array ℕ := #[4,
+private def compactOwnersChunk9 : Array ℕ := #[4,
 4,
 4,
 4,
@@ -654,7 +656,7 @@ private def layoutOwnersChunk9 : Array ℕ := #[4,
 4,
 4]
 
-private def layoutOwnersChunk10 : Array ℕ := #[4,
+private def compactOwnersChunk10 : Array ℕ := #[4,
 4,
 4,
 4,
@@ -719,7 +721,7 @@ private def layoutOwnersChunk10 : Array ℕ := #[4,
 5,
 5]
 
-private def layoutOwnersChunk11 : Array ℕ := #[5,
+private def compactOwnersChunk11 : Array ℕ := #[5,
 5,
 5,
 5,
@@ -784,7 +786,7 @@ private def layoutOwnersChunk11 : Array ℕ := #[5,
 5,
 5]
 
-private def layoutOwnersChunk12 : Array ℕ := #[5,
+private def compactOwnersChunk12 : Array ℕ := #[5,
 5,
 5,
 5,
@@ -849,7 +851,7 @@ private def layoutOwnersChunk12 : Array ℕ := #[5,
 5,
 5]
 
-private def layoutOwnersChunk13 : Array ℕ := #[5,
+private def compactOwnersChunk13 : Array ℕ := #[5,
 5,
 5,
 5,
@@ -860,10 +862,10 @@ private def layoutOwnersChunk13 : Array ℕ := #[5,
 5]
 
 set_option maxRecDepth 100000 in
-private def layoutOwners : Array ℕ :=
-  (((layoutOwnersChunk0 ++ (layoutOwnersChunk1 ++ layoutOwnersChunk2)) ++ ((layoutOwnersChunk3 ++ layoutOwnersChunk4) ++ (layoutOwnersChunk5 ++ layoutOwnersChunk6))) ++ ((layoutOwnersChunk7 ++ (layoutOwnersChunk8 ++ layoutOwnersChunk9)) ++ ((layoutOwnersChunk10 ++ layoutOwnersChunk11) ++ (layoutOwnersChunk12 ++ layoutOwnersChunk13))))
+private def compactOwners : Array ℕ :=
+  (((compactOwnersChunk0 ++ (compactOwnersChunk1 ++ compactOwnersChunk2)) ++ ((compactOwnersChunk3 ++ compactOwnersChunk4) ++ (compactOwnersChunk5 ++ compactOwnersChunk6))) ++ ((compactOwnersChunk7 ++ (compactOwnersChunk8 ++ compactOwnersChunk9)) ++ ((compactOwnersChunk10 ++ compactOwnersChunk11) ++ (compactOwnersChunk12 ++ compactOwnersChunk13))))
 
-private def layoutGroupsChunk0 : Array ℕ := #[0,
+private def compactGroupsChunk0 : Array ℕ := #[0,
 1,
 2,
 3,
@@ -928,7 +930,7 @@ private def layoutGroupsChunk0 : Array ℕ := #[0,
 62,
 63]
 
-private def layoutGroupsChunk1 : Array ℕ := #[64,
+private def compactGroupsChunk1 : Array ℕ := #[64,
 65,
 66,
 67,
@@ -993,7 +995,7 @@ private def layoutGroupsChunk1 : Array ℕ := #[64,
 126,
 127]
 
-private def layoutGroupsChunk2 : Array ℕ := #[128,
+private def compactGroupsChunk2 : Array ℕ := #[128,
 129,
 130,
 131,
@@ -1058,7 +1060,7 @@ private def layoutGroupsChunk2 : Array ℕ := #[128,
 190,
 191]
 
-private def layoutGroupsChunk3 : Array ℕ := #[192,
+private def compactGroupsChunk3 : Array ℕ := #[192,
 193,
 194,
 195,
@@ -1123,7 +1125,7 @@ private def layoutGroupsChunk3 : Array ℕ := #[192,
 254,
 255]
 
-private def layoutGroupsChunk4 : Array ℕ := #[256,
+private def compactGroupsChunk4 : Array ℕ := #[256,
 257,
 258,
 259,
@@ -1188,7 +1190,7 @@ private def layoutGroupsChunk4 : Array ℕ := #[256,
 318,
 318]
 
-private def layoutGroupsChunk5 : Array ℕ := #[320,
+private def compactGroupsChunk5 : Array ℕ := #[320,
 320,
 322,
 322,
@@ -1253,7 +1255,7 @@ private def layoutGroupsChunk5 : Array ℕ := #[320,
 382,
 383]
 
-private def layoutGroupsChunk6 : Array ℕ := #[384,
+private def compactGroupsChunk6 : Array ℕ := #[384,
 385,
 386,
 387,
@@ -1318,7 +1320,7 @@ private def layoutGroupsChunk6 : Array ℕ := #[384,
 444,
 447]
 
-private def layoutGroupsChunk7 : Array ℕ := #[447,
+private def compactGroupsChunk7 : Array ℕ := #[447,
 447,
 450,
 450,
@@ -1383,7 +1385,7 @@ private def layoutGroupsChunk7 : Array ℕ := #[447,
 510,
 511]
 
-private def layoutGroupsChunk8 : Array ℕ := #[512,
+private def compactGroupsChunk8 : Array ℕ := #[512,
 513,
 514,
 515,
@@ -1448,7 +1450,7 @@ private def layoutGroupsChunk8 : Array ℕ := #[512,
 572,
 575]
 
-private def layoutGroupsChunk9 : Array ℕ := #[575,
+private def compactGroupsChunk9 : Array ℕ := #[575,
 575,
 578,
 578,
@@ -1513,7 +1515,7 @@ private def layoutGroupsChunk9 : Array ℕ := #[575,
 638,
 638]
 
-private def layoutGroupsChunk10 : Array ℕ := #[638,
+private def compactGroupsChunk10 : Array ℕ := #[638,
 641,
 641,
 641,
@@ -1578,7 +1580,7 @@ private def layoutGroupsChunk10 : Array ℕ := #[638,
 700,
 703]
 
-private def layoutGroupsChunk11 : Array ℕ := #[703,
+private def compactGroupsChunk11 : Array ℕ := #[703,
 703,
 706,
 706,
@@ -1643,7 +1645,7 @@ private def layoutGroupsChunk11 : Array ℕ := #[703,
 766,
 766]
 
-private def layoutGroupsChunk12 : Array ℕ := #[766,
+private def compactGroupsChunk12 : Array ℕ := #[766,
 769,
 769,
 769,
@@ -1708,7 +1710,7 @@ private def layoutGroupsChunk12 : Array ℕ := #[766,
 830,
 831]
 
-private def layoutGroupsChunk13 : Array ℕ := #[832,
+private def compactGroupsChunk13 : Array ℕ := #[832,
 833,
 834,
 835,
@@ -1719,10 +1721,10 @@ private def layoutGroupsChunk13 : Array ℕ := #[832,
 840]
 
 set_option maxRecDepth 100000 in
-private def layoutGroups : Array ℕ :=
-  (((layoutGroupsChunk0 ++ (layoutGroupsChunk1 ++ layoutGroupsChunk2)) ++ ((layoutGroupsChunk3 ++ layoutGroupsChunk4) ++ (layoutGroupsChunk5 ++ layoutGroupsChunk6))) ++ ((layoutGroupsChunk7 ++ (layoutGroupsChunk8 ++ layoutGroupsChunk9)) ++ ((layoutGroupsChunk10 ++ layoutGroupsChunk11) ++ (layoutGroupsChunk12 ++ layoutGroupsChunk13))))
+private def compactGroups : Array ℕ :=
+  (((compactGroupsChunk0 ++ (compactGroupsChunk1 ++ compactGroupsChunk2)) ++ ((compactGroupsChunk3 ++ compactGroupsChunk4) ++ (compactGroupsChunk5 ++ compactGroupsChunk6))) ++ ((compactGroupsChunk7 ++ (compactGroupsChunk8 ++ compactGroupsChunk9)) ++ ((compactGroupsChunk10 ++ compactGroupsChunk11) ++ (compactGroupsChunk12 ++ compactGroupsChunk13))))
 
-private def layoutScalesChunk0 : Array ℤ := #[0,
+private def compactScalesChunk0 : Array ℤ := #[0,
 0,
 0,
 0,
@@ -1787,7 +1789,7 @@ private def layoutScalesChunk0 : Array ℤ := #[0,
 0,
 0]
 
-private def layoutScalesChunk1 : Array ℤ := #[0,
+private def compactScalesChunk1 : Array ℤ := #[0,
 0,
 0,
 0,
@@ -1852,7 +1854,7 @@ private def layoutScalesChunk1 : Array ℤ := #[0,
 0,
 0]
 
-private def layoutScalesChunk2 : Array ℤ := #[0,
+private def compactScalesChunk2 : Array ℤ := #[0,
 0,
 0,
 0,
@@ -1917,7 +1919,7 @@ private def layoutScalesChunk2 : Array ℤ := #[0,
 0,
 0]
 
-private def layoutScalesChunk3 : Array ℤ := #[0,
+private def compactScalesChunk3 : Array ℤ := #[0,
 0,
 0,
 0,
@@ -1982,7 +1984,7 @@ private def layoutScalesChunk3 : Array ℤ := #[0,
 0,
 0]
 
-private def layoutScalesChunk4 : Array ℤ := #[0,
+private def compactScalesChunk4 : Array ℤ := #[0,
 0,
 0,
 0,
@@ -2047,7 +2049,7 @@ private def layoutScalesChunk4 : Array ℤ := #[0,
 0,
 1]
 
-private def layoutScalesChunk5 : Array ℤ := #[0,
+private def compactScalesChunk5 : Array ℤ := #[0,
 1,
 0,
 1,
@@ -2112,7 +2114,7 @@ private def layoutScalesChunk5 : Array ℤ := #[0,
 0,
 0]
 
-private def layoutScalesChunk6 : Array ℤ := #[0,
+private def compactScalesChunk6 : Array ℤ := #[0,
 0,
 0,
 0,
@@ -2177,7 +2179,7 @@ private def layoutScalesChunk6 : Array ℤ := #[0,
 2,
 0]
 
-private def layoutScalesChunk7 : Array ℤ := #[1,
+private def compactScalesChunk7 : Array ℤ := #[1,
 2,
 0,
 1,
@@ -2242,7 +2244,7 @@ private def layoutScalesChunk7 : Array ℤ := #[1,
 0,
 0]
 
-private def layoutScalesChunk8 : Array ℤ := #[0,
+private def compactScalesChunk8 : Array ℤ := #[0,
 0,
 0,
 0,
@@ -2307,7 +2309,7 @@ private def layoutScalesChunk8 : Array ℤ := #[0,
 2,
 0]
 
-private def layoutScalesChunk9 : Array ℤ := #[1,
+private def compactScalesChunk9 : Array ℤ := #[1,
 2,
 0,
 1,
@@ -2372,7 +2374,7 @@ private def layoutScalesChunk9 : Array ℤ := #[1,
 0,
 1]
 
-private def layoutScalesChunk10 : Array ℤ := #[2,
+private def compactScalesChunk10 : Array ℤ := #[2,
 0,
 1,
 2,
@@ -2437,7 +2439,7 @@ private def layoutScalesChunk10 : Array ℤ := #[2,
 2,
 0]
 
-private def layoutScalesChunk11 : Array ℤ := #[1,
+private def compactScalesChunk11 : Array ℤ := #[1,
 2,
 0,
 1,
@@ -2502,7 +2504,7 @@ private def layoutScalesChunk11 : Array ℤ := #[1,
 0,
 1]
 
-private def layoutScalesChunk12 : Array ℤ := #[2,
+private def compactScalesChunk12 : Array ℤ := #[2,
 0,
 1,
 2,
@@ -2567,7 +2569,7 @@ private def layoutScalesChunk12 : Array ℤ := #[2,
 0,
 0]
 
-private def layoutScalesChunk13 : Array ℤ := #[0,
+private def compactScalesChunk13 : Array ℤ := #[0,
 0,
 0,
 0,
@@ -2578,41 +2580,8 @@ private def layoutScalesChunk13 : Array ℤ := #[0,
 0]
 
 set_option maxRecDepth 100000 in
-private def layoutScales : Array ℤ :=
-  (((layoutScalesChunk0 ++ (layoutScalesChunk1 ++ layoutScalesChunk2)) ++ ((layoutScalesChunk3 ++ layoutScalesChunk4) ++ (layoutScalesChunk5 ++ layoutScalesChunk6))) ++ ((layoutScalesChunk7 ++ (layoutScalesChunk8 ++ layoutScalesChunk9)) ++ ((layoutScalesChunk10 ++ layoutScalesChunk11) ++ (layoutScalesChunk12 ++ layoutScalesChunk13))))
+private def compactScales : Array ℤ :=
+  (((compactScalesChunk0 ++ (compactScalesChunk1 ++ compactScalesChunk2)) ++ ((compactScalesChunk3 ++ compactScalesChunk4) ++ (compactScalesChunk5 ++ compactScalesChunk6))) ++ ((compactScalesChunk7 ++ (compactScalesChunk8 ++ compactScalesChunk9)) ++ ((compactScalesChunk10 ++ compactScalesChunk11) ++ (compactScalesChunk12 ++ compactScalesChunk13))))
 
-def compactLayout : Layout := ⟨layoutOwners,layoutGroups,layoutScales⟩
-
--- Separate the three exact comparisons into independent kernel
--- declarations, preserving all layout arrays and the public endpoint.
--- This avoids retaining all three elaboration states in a single proof.
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem layout_owners_eq : (layout plan).owners=compactLayout.owners := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem layout_groups_eq : (layout plan).groups=compactLayout.groups := by
-  decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem layout_scales_eq : (layout plan).scales=compactLayout.scales := by
-  decide +kernel
-
-theorem layout_eq : layout plan=compactLayout := by
-  have h₁ := layout_owners_eq
-  have h₂ := layout_groups_eq
-  have h₃ := layout_scales_eq
-  generalize ha : layout plan=L at h₁ h₂ h₃ ⊢
-  generalize hb : compactLayout=R at h₁ h₂ h₃ ⊢
-  cases L
-  cases R
-  simp_all
-
-#print axioms layout_owners_eq
-#print axioms layout_groups_eq
-#print axioms layout_scales_eq
-#print axioms layout_eq
+def compactLayout : Layout := ⟨compactOwners,compactGroups,compactScales⟩
 end ResearchVerification.Friedland.SquareH2.EvenSeeded12_145

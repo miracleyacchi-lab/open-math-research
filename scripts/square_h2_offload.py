@@ -129,9 +129,24 @@ def changed_push_checks(repo):
             subprocess.run(['git','fetch','--no-tags','--depth=1','origin',before],
                            cwd=repo,check=True,timeout=120)
         changed=run('git','diff','--name-only','--diff-filter=AM',before,'HEAD',cwd=repo)
+        # A committed finite frontier explicitly queues exact targets from
+        # a multi-module repair. The normal strict build and source
+        # verification still apply to every target.
+        queue_path='scripts/square_h2_resource_frontier.json'
+        if queue_path in changed.splitlines():
+            queued=json.loads((repo/queue_path).read_text())
+            if queued.get('schema')!='square-h2-resource-frontier-v1':
+                raise ValueError('invalid frontier schema')
+            names=queued['checks']
+            if not isinstance(names,list) or not 1<=len(names)<=MAX_BATCH:
+                raise ValueError('invalid frontier size')
+            if len(set(names))!=len(names):
+                raise ValueError('duplicate frontier targets')
+            for name in names: describe(repo,name)
+            return names
         result=[]
         for path in changed.splitlines():
-            m=re.fullmatch(r'ResearchVerification/Friedland/SquareH2/(EvenSeeded(?:10_(?:16Part[0-4]FastChecks|7[67](?:Shape|Rank)[0-4])|12_12Rank[0-5]|12_14[56](?:(?:Shape|Rank)[0-5]|CompactLayout))|GridAnchor11Input)\.lean',path)
+            m=re.fullmatch(r'ResearchVerification/Friedland/SquareH2/(EvenSeeded(?:10_(?:16Part[0-4]FastChecks|7[67](?:Shape|Rank)[0-4])|12_12Rank[0-5]|12_14[56](?:Shape|Rank)[0-5])|GridAnchor11Input)\.lean',path)
             if m:
                 name=m.group(1)
                 describe(repo,name)  # fail closed if the target inventory changed
