@@ -2948,3 +2948,4 @@ import ResearchVerification.Friedland.RectH2.LoewnerNormal
 import ResearchVerification.Friedland.RectH2.LaurentProjection
 import ResearchVerification.Friedland.RectH2.WeightedMoments
 import ResearchVerification.Friedland.RectH2.EvaluationChart
+import ResearchVerification.Friedland.RectH2.ActualNormalProjection

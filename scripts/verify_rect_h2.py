@@ -240,6 +240,17 @@ MODULES = [
       "exists_chart"
     ],
     ["WeightedMoments", "FiniteDeformation"]
+  ],
+  [
+    "ActualNormalProjection",
+    "ResearchVerification.Friedland.RectH2.ActualNormalProjection",
+    [
+      "slice_factorization",
+      "actual_identity",
+      "projected_equation",
+      "base_moments"
+    ],
+    ["LoewnerNormal"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
