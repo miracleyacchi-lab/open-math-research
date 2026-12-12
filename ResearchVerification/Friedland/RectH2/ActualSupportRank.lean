@@ -13,7 +13,7 @@ open scoped BigOperators
 variable {G H : Type} [Fintype G] [DecidableEq G]
   [Fintype H] [DecidableEq H]
 
-abbrev Residual (s : G → ℕ) (t : H → ℕ) :=
+noncomputable abbrev Residual (s : G → ℕ) (t : H → ℕ) :=
   LinearMap.ker (GroupedPathKernel.pairedLin s t)
 
 abbrev BasisIndex (s : G → ℕ) (t : H → ℕ) :=
