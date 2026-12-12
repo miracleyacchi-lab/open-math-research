@@ -20,9 +20,9 @@ theorem slice_factorization (owner : O → R)
     (y : R → J → ℂ) (z : R → K → ℂ)
     (F : Fin 3 × J × K → ℂ) (i : Fin 3) :
     slices owner y z F i =
-      (fun a j => y a j : Matrix R J ℂ) *
-        (fun j k => F (i,j,k) : Matrix J K ℂ) *
-        (fun k b => z (owner b) k : Matrix K O ℂ) := by
+      Matrix.of (fun a : R => fun j : J => y a j) *
+        Matrix.of (fun j : J => fun k : K => F (i,j,k)) *
+        Matrix.of (fun k : K => fun b : O => z (owner b) k) := by
   ext a b
   change (∑ j : J, ∑ k : K, (y a j*z (owner b) k)*F (i,j,k))=_
   rw [Matrix.mul_assoc,Matrix.mul_apply]
