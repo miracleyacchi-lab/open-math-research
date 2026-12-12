@@ -14,6 +14,8 @@ open SquareWidthAnchors EvenCountSchedule
 open ScheduleLabelRealization GroupedPolynomialAssembly
 open scoped BigOperators Nat
 
+variable {s : ℕ}
+
 def pairNumeric (C : Counts s) (m : ℕ) (i : Fin s) (Gin Gout H : ℕ) : Prop :=
   let k := marks C i
   let B := nextSize C i

@@ -14,18 +14,20 @@ variable {G : Type} [Fintype G] {s : ℕ}
 def block (i : Fin (2*s+1)) : ℕ := (i.val-1)/2
 
 /-- The first three coordinates are the actual head block. -/
-def head (hs : 1≤s) : Fin 3 ≃ {j : Fin (2*s+1) // block j=0} where
+def head (hs : 1 ≤ s) : Fin 3 ≃ {j : Fin (2*s+1) // block j=0} where
   toFun j := ⟨⟨j.val,by have h := j.isLt; omega⟩,by
     change (j.val-1)/2=0
     have h := j.isLt
     omega⟩
-  invFun j := ⟨j.val.val,by have h := j.property; unfold block at h; omega⟩
+  invFun j := ⟨j.val.val,by
+    have h : (j.val.val-1)/2=0 := j.property
+    omega⟩
   left_inv := by intro j; apply Fin.ext; rfl
   right_inv := by intro j; apply Subtype.ext; apply Fin.ext; rfl
 
 /-- Every positive block index has exactly two first-axis coordinates.
 No additional point or dummy coordinate is introduced. -/
-def pair (i : Fin s) (hi : 0<i.val) :
+def pair (i : Fin s) (hi : 0 < i.val) :
     Fin 2 ≃ {j : Fin (2*s+1) // block j=i.val} where
   toFun l := ⟨⟨2*i.val+1+l.val,by
     have h := i.isLt
@@ -45,21 +47,20 @@ def pair (i : Fin s) (hi : 0<i.val) :
     intro j
     apply Subtype.ext
     apply Fin.ext
-    have h := j.property
-    unfold block at h
+    have h : (j.val.val-1)/2=i.val := j.property
     change 2*i.val+1+(j.val.val-1)%2=j.val.val
     omega
 
-theorem block_lt (hs : 1≤s) (i : Fin (2*s+1)) : block i<s := by
-  unfold block
-  have h := i.isLt
+theorem block_lt (hs : 1 ≤ s) (i : Fin (2*s+1)) : block i < s := by
+  change (i.val-1)/2 < s
+  have h : i.val < 2*s+1 := i.isLt
   omega
 
 /-- The same actual group labels and sender scales are used in all
 pair blocks, even when a triple precedes them. -/
-theorem local_pair (b g : G → ℕ) (m : ℕ) (ha : 8≤2*s+1) (hm : 2*s+1≤m)
+theorem local_pair (b g : G → ℕ) (m : ℕ) (ha : 8 ≤ 2*s+1) (hm : 2*s+1 ≤ m)
     (hr : Nat.card (Points g)=SquareWidthAnchors.expected (2*s+1) m)
-    (i : Fin s) (hi : 0<i.val)
+    (i : Fin s) (hi : 0 < i.val)
     (hg : EvenScheduleRealization.Gate b g (2*s+1) m i.val) :
     ∃ v : P (Fin (2*s+1)) (Fin m) (Fin m) (Points g) G → ℂ,
       Function.Surjective ((localMatrix (J:=Fin m) (C:=Fin m)
@@ -72,12 +73,12 @@ not discharged by the pair proof is the single actual triple local
 matrix. In particular no independent compatibility assumption or
 additional witness is imposed on later pairs. -/
 theorem bounded_of_head (b g : G → ℕ) (m : ℕ)
-    (ha : 8≤2*s+1) (hm : 2*s+1≤m)
+    (ha : 8 ≤ 2*s+1) (hm : 2*s+1 ≤ m)
     (hr : Nat.card (Points g)=SquareWidthAnchors.expected (2*s+1) m)
     (hhead : ∃ v : P (Fin (2*s+1)) (Fin m) (Fin m) (Points g) G → ℂ,
       Function.Surjective ((localMatrix (J:=Fin m) (C:=Fin m)
         block (owner b g) Sigma.fst (code (Points g)) 0).map (eval v)).mulVec)
-    (hpair : ∀ i : Fin s,0<i.val →
+    (hpair : ∀ i : Fin s,0 < i.val →
       EvenScheduleRealization.Gate b g (2*s+1) m i.val) :
     SquareWidthAnchors.BoundedSquare (2*s+1) m := by
   classical
@@ -85,7 +86,7 @@ theorem bounded_of_head (b g : G → ℕ) (m : ℕ)
       ∃ v : P (Fin (2*s+1)) (Fin m) (Fin m) (Points g) G → ℂ,
         Function.Surjective ((localMatrix (J:=Fin m) (C:=Fin m)
           block (owner b g) Sigma.fst (code (Points g)) i.val).map (eval v)).mulVec := by
-    by_cases hi : 0<i.val
+    by_cases hi : 0 < i.val
     · exact local_pair b g m ha hm hr i hi (hpair i hi)
     · have hzero : i.val=0 := by omega
       rw [hzero]

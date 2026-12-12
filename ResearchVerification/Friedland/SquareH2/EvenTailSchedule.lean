@@ -13,6 +13,8 @@ open ScheduleLabelRealization EvenScheduleRealization SquareWidthAnchors
 open scoped BigOperators Classical
 open EvenTailArithmetic
 
+variable {d n : ℕ}
+
 abbrev BlockGroups (d n i : ℕ) :=
   Fin (pairs d i) ⊕ Fin (marks d n i-2*pairs d i)
 

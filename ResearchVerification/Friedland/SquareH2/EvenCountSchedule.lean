@@ -13,6 +13,8 @@ namespace ResearchVerification.Friedland.SquareH2.EvenCountSchedule
 open ScheduleLabelRealization EvenScheduleRealization SquareWidthAnchors
 open scoped BigOperators Nat
 
+variable {s : ℕ}
+
 abbrev Counts (s : ℕ) := Fin s → Fin 6 → ℕ
 abbrev Large := {j : Fin 6 // 2 ≤ j.val+1}
 abbrev Block (C : Counts s) (i : Fin s) := Σ j : Fin 6,Fin (C i j)
