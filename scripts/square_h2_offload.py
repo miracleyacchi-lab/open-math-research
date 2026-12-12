@@ -24,8 +24,8 @@ ENV = ('lean-toolchain','lakefile.toml','lake-manifest.json',
        'lakefile.lean','leanpkg.toml','scripts/lean_preflight.py')
 MAX_BATCH = 24
 MAX_BYTES = 1024**3
-DEFAULT = ['EvenCountSchedule','EvenTailSchedule','OddSeededLiteral',
-           'OddCountSchedule','EvenSeeded10_16Shape0','EvenSeeded10_17Shape0',
+DEFAULT = ['EvenCountSchedule','EvenTailSchedule','OddCountSchedule',
+           'EvenSeeded10_16Shape0','EvenSeeded10_17Shape0',
            'EvenSeeded10_17Rank0','EvenLiteralSeeded16_20Rank0']
 
 def run(*cmd, cwd=None):

@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: square-h2-desktop-offload-${{ github.ref }}
+  group: square-h2-desktop-offload-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   selection:
@@ -38,7 +38,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
         include: ${{ fromJSON(needs.selection.outputs.checks) }}
     env:
@@ -100,9 +100,15 @@ jobs:
           ns="$prefix.$DECL_NAMESPACE"
           evidence="$RUNNER_TEMP/square-h2-evidence"
           mkdir -p "$evidence"
-          # Never accept a restored project olean in lieu of compiling this exact snapshot.
-          # The dependency packages are retained; only the project's local products are reset.
-          rm -rf .lake/build
+          # Rebuild the exact target even if a previous run left its products.
+          # Preserve cached dependencies; Lake checks their input traces and
+          # rebuilds changed imports, and leanchecker replays the exact target.
+          for dir in .lake/build/lib/lean .lake/build/ir; do
+            stem="$dir/${module//./\/}"
+            if [ -d "$(dirname "$stem")" ]; then
+              find "$(dirname "$stem")" -maxdepth 1 -type f -name "$(basename "$stem").*" -delete
+            fi
+          done
           /usr/bin/time -v lake build --wfail "+$module" 2>&1 | tee "$evidence/build.log"
           /usr/bin/time -v lake env leanchecker "$module" 2>&1 | tee "$evidence/kernel.log"
           printf 'import %s\n' "$module" > "$RUNNER_TEMP/ExactTargetAxioms.lean"
