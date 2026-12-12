@@ -332,6 +332,19 @@ MODULES = [
       "left_stack_full_rank"
     ],
     ["EvaluationChart", "RightStackedRank", "FiniteDeformation"]
+  ],
+  [
+    "LeftKernel",
+    "ResearchVerification.Friedland.RectH2.LeftKernel",
+    [
+      "col_injective",
+      "columns_left_inverse",
+      "columns_injective",
+      "annihilates_columns",
+      "left_cardinality",
+      "exact_left_kernel"
+    ],
+    ["LeftStackedRank", "WeightedMoments"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
