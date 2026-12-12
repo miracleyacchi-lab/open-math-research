@@ -91,7 +91,7 @@ theorem full_rank_iff (b : Basis K ℂ E)
       apply h (u-v)
       intro i
       change F (u-v) i=0
-      rw [map_sub,he,sub_self] <;> rfl
+      rw [map_sub,he,sub_self]; rfl
     exact le_of_eq (LinearMap.finrank_range_of_inj hi).symm
 
 end Rank
