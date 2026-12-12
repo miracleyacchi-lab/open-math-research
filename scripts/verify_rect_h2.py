@@ -455,6 +455,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.LeftRankOpen",
     ["eval_leftEvalPoly","eval_leftDet","eval_leftStackPoly","exists_left_rank_open","exact_generic_left_kernel"],
     ["LeftKernel","SharedWeightOpen"]
+  ],
+  [
+    "JointEvaluationChart",
+    "ResearchVerification.Friedland.RectH2.JointEvaluationChart",
+    ["extend_nodes","shared_diagonal","exists_joint_chart"],
+    ["LeftRankOpen"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
