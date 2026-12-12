@@ -131,7 +131,7 @@ theorem detect_block (s t m : ℕ)
     intro i j hij
     have H : Fin.castLE hm i=Fin.castLE hm j := hx hij
     apply Fin.ext
-    exact congrArg Fin.val H
+    exact congrArg (fun k : Fin m => k.val) H
   apply Matrix.eq_zero_of_forall_index_sum_pow_mul_eq_zero hv
   intro i
   have H := hE (Fin.castLE hm i)

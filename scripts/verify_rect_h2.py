@@ -389,6 +389,12 @@ MODULES = [
       "actual_diagonal_injective"
     ],
     ["ActualPathBlocks"]
+  ],
+  [
+    "DiagonalDetector",
+    "ResearchVerification.Friedland.RectH2.DiagonalDetector",
+    ["map_symbolicNodal","evaluate_numerator","spike_nodal","spike_numerator","numerator_nonzero","lagrange_detector","goodNodes_nonzero","exists_good_nodes"],
+    ["DiagonalEvaluation", "LeftStackedRank"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

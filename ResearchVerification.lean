@@ -2961,3 +2961,4 @@ import ResearchVerification.Friedland.RectH2.LeftKernel
 import ResearchVerification.Friedland.RectH2.ActualPathBlocks
 import ResearchVerification.Friedland.RectH2.GroupedPathKernel
 import ResearchVerification.Friedland.RectH2.DiagonalEvaluation
+import ResearchVerification.Friedland.RectH2.DiagonalDetector
