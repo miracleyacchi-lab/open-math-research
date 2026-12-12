@@ -465,7 +465,7 @@ MODULES = [
   [
     "ResidualFactorization",
     "ResearchVerification.Friedland.RectH2.ResidualFactorization",
-    ["reconstruct_columns","factor_two_sided","factor_of_stacked","actual_factorization"],
+    ["reconstruct_columns","factor_two_sided","factor_of_stacked","actual_factorization","residual_zero_of_projection_and_diagonal"],
     ["JointEvaluationChart"]
   ]
 ]

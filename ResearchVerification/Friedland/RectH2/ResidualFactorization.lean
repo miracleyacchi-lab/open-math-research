@@ -114,10 +114,53 @@ theorem actual_factorization (s : G → ℕ) (t : H → ℕ)
     M hI hJ hL hR hPM hQM
   exact ⟨X,by simpa only [Matrix.transpose_transpose] using hX⟩
 
+/-- Original 206ad431 §3.1–3.2: eliminate the residual slice using the
+same left/right charts, the actual Laurent projection, and the shared
+diagonal test. The scalar test is required only on the paired path
+kernel; it is not assumed injective on arbitrary matrices. -/
+theorem residual_zero_of_projection_and_diagonal
+    (s : G → ℕ) (t : H → ℕ)
+    (x : N → ℂ) (y : O → ℂ) (alpha : N → G → ℂ) (beta : O → H → ℂ)
+    (V : Matrix (Index s 1) N ℂ) (W : Matrix (Index t 0) O ℂ)
+    (hV : V*evaluation s 1 x alpha=1)
+    (hW : W*evaluation t 0 y beta=1)
+    (hx : ∀ n,x n≠0) (hy : ∀ j,y j≠0)
+    (hL : LinearMap.ker (LeftStackedRank.leftStack s x V).mulVecLin =
+      LinearMap.range (columns s 1 x alpha).mulVecLin)
+    (hR : LinearMap.ker (RightStackedRank.rightStack t y beta).mulVecLin =
+      LinearMap.range (projection t 0 W).transpose.mulVecLin)
+    (d : O → N)
+    (hsep : ∀ X : ActualSupportRank.Residual s t,
+      (∀ j : O, (columns s 1 x alpha*X.val*projection t 0 W) (d j) j=0) →
+      X=0)
+    (M : Matrix N O ℂ)
+    (hPM : LeftStackedRank.leftStack s x V*M=0)
+    (hQM : RightStackedRank.rightStack t y beta*M.transpose=0)
+    (hproj : projection s 1 V*LaurentProjection.laurentWeight x y M*
+      columns t 0 y beta=0)
+    (hdiag : ∀ j : O,M (d j) j=0) : M=0 := by
+  obtain ⟨X,hX⟩ := actual_factorization s t x y alpha beta V W hV hW
+    hL hR M hPM hQM
+  have hp : ActualPathBlocks.paired s t X=0 := by
+    rw [hX, ActualPathBlocks.actual_projected_paired s t x y alpha beta V W
+      hV hW hx hy X] at hproj
+    exact hproj
+  let Z : ActualSupportRank.Residual s t :=
+    ⟨X, LinearMap.mem_ker.mpr hp⟩
+  have hz : Z=0 := by
+    apply hsep
+    intro j
+    change (columns s 1 x alpha*X*projection t 0 W) (d j) j=0
+    rw [← hX]
+    exact hdiag j
+  have hz' : X=0 := congrArg Subtype.val hz
+  rw [hX,hz',Matrix.mul_zero,Matrix.zero_mul]
+
 end Actual
 
 #print axioms reconstruct_columns
 #print axioms factor_two_sided
 #print axioms factor_of_stacked
 #print axioms actual_factorization
+#print axioms residual_zero_of_projection_and_diagonal
 end ResearchVerification.Friedland.RectH2.ResidualFactorization
