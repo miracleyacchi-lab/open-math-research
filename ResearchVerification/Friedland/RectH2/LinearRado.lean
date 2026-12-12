@@ -21,7 +21,7 @@ theorem le_join (L : I → Submodule ℂ E) {s : Finset I} {i : I}
 
 theorem join_le (L : I → Submodule ℂ E) (s : Finset I)
     (P : Submodule ℂ E) (h : ∀ i ∈ s, L i ≤ P) : join L s ≤ P := by
-  exact iSup_le (fun i => iSup_le (fun hi => h i hi))
+  exact iSup_le (fun _i => iSup_le (fun hi => h _i hi))
 
 theorem join_mono (L : I → Submodule ℂ E) {s t : Finset I}
     (hst : s ⊆ t) : join L s ≤ join L t :=
@@ -35,7 +35,7 @@ theorem join_singleton [DecidableEq I] (L : I → Submodule ℂ E) (i : I) :
   apply le_antisymm
   · apply join_le
     intro j hj
-    simpa only [Finset.mem_singleton.mp hj]
+    rw [Finset.mem_singleton.mp hj]
   · exact le_join L (Finset.mem_singleton_self i)
 
 theorem join_union [DecidableEq I] (L : I → Submodule ℂ E) (s t : Finset I) :
@@ -231,7 +231,14 @@ theorem rado_aux (I : Type) [DecidableEq I] (n : ℕ) :
         intro hz
         rw [hz,finrank_bot] at hiL
         omega
-      obtain ⟨x,hx,hx0⟩ := Submodule.ne_bot_iff.mp hne
+      have hex : ∃ x : E, x ∈ L i ∧ x ≠ 0 := by
+        by_contra! h
+        apply hne
+        apply le_antisymm _ bot_le
+        intro x hx
+        rw [h x hx]
+        exact Submodule.zero_mem _
+      obtain ⟨x,hx,hx0⟩ := hex
       let P := Submodule.span ℂ ({x} : Set E)
       have hPdim : finrank ℂ P=1 := finrank_span_singleton hx0
       let f : I → E := fun _ => x
