@@ -82,7 +82,6 @@ theorem eval_inverse (s : G → ℕ) (extra : ℕ)
     alpha n i.1 * (x n)⁻¹ * (x n)^(3*i.2.val)
   rw [pow_succ (x n) (3*i.2.val)]
   field_simp [hx]
-  ring
 
 theorem eval_two (s : G → ℕ) (extra : ℕ)
     (x : N → ℂ) (alpha : N → G → ℂ) (n : N) (i : Input s) :
