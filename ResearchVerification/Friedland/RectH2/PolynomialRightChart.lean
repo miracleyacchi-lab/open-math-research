@@ -29,20 +29,25 @@ noncomputable def polyChart (t : H → ℕ) : Matrix (Nodes t) (Nodes t) (R t) :
 noncomputable def chartDet (t : H → ℕ) : R t :=
   (polyChart t).det
 
-set_option maxHeartbeats 4000000 in
+-- Keep reduction of the scalar identity independent of the large
+-- dependent matrix indices and multivariate polynomial instances.
+private theorem scale_entry (a x : ℂ) (e : ℕ) (hx : x≠0) :
+    a*x^e = x*(a*x⁻¹*x^e) := by
+  calc
+    _ = (x*x⁻¹)*(a*x^e) := by rw [mul_inv_cancel₀ hx,one_mul]
+    _ = _ := by ring
+
+set_option maxHeartbeats 1000000 in
 theorem eval_polyChart (t : H → ℕ) (p : Param t → ℂ)
     (hn : ∀ n, node t p n ≠ 0) :
     (polyChart t).map (eval p) =
       diagonal (node t p) * evaluation t 0 (node t p) (weight t p) := by
   classical
-  ext n j
-  rw [Matrix.diagonal_mul]
-  change eval p (MvPolynomial.X (.inr (n,j.1)) *
-    MvPolynomial.X (.inl n)^j.2.val) =
-    node t p n * (weight t p n j.1 * (node t p n)⁻¹ * (node t p n)^j.2.val)
-  rw [map_mul,map_pow,eval_X,eval_X]
-  change weight t p n j.1 * (node t p n)^j.2.val = _
-  field_simp [hn n]
+  apply Matrix.ext
+  intro n j
+  rw [Matrix.map_apply,Matrix.diagonal_mul]
+  simp only [polyChart,map_mul,map_pow,eval_X,evaluation]
+  exact scale_entry (weight t p n j.1) (node t p n) j.2.val (hn n)
 
 theorem eval_chartDet (t : H → ℕ) (p : Param t → ℂ) :
     eval p (chartDet t) = ((polyChart t).map (eval p)).det := by
@@ -114,7 +119,21 @@ noncomputable def diagonalNumerator (s : G → ℕ) (t : H → ℕ)
     (∑ j : Output t, C (A ⟨g,a⟩ j) *
       inverseNumerator t (rowIndex t 0 j) n)
 
-set_option maxHeartbeats 4000000 in
+-- Abstract the scalar finite-sum calculation away from the actual
+-- dependent column types, so elaboration does not unfold adjugates.
+private theorem scalar_sum_clear {A B : Type} [Fintype A] [Fintype B]
+    (d : ℂ) (f : A → ℂ) (g : A → B → ℂ) (v : B → ℂ) :
+    (∑ i : A, f i * (∑ j : B, g i j * (d*v j))) =
+      d * (∑ i : A, f i * (∑ j : B, g i j*v j)) := by
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+set_option maxHeartbeats 1000000 in
 theorem eval_diagonalNumerator (s : G → ℕ) (t : H → ℕ)
     (p : Param t → ℂ) (hn : ∀ n, node t p n ≠ 0)
     (V : Matrix (Nodes t) (Nodes t) ℂ)
@@ -123,26 +142,18 @@ theorem eval_diagonalNumerator (s : G → ℕ) (t : H → ℕ)
     (diagonalNumerator s t A).map (eval p) =
       eval p (chartDet t) •
         DiagonalEvaluation.diagonalArray s t (node t p) (projection t 0 V) A := by
-  ext g n
+  apply Matrix.ext
+  intro g n
   have hi := eval_inverseNumerator t p hn V hV
   have hentry (j : Output t) :
       eval p (inverseNumerator t (rowIndex t 0 j) n) =
-        eval p (chartDet t) * V (rowIndex t 0 j) n :=
-    congrFun (congrFun hi (rowIndex t 0 j)) n
-  change eval p (∑ a : Fin (s g), MvPolynomial.X (.inl n)^(3*a.val) *
-      (∑ j : Output t, C (A ⟨g,a⟩ j) * inverseNumerator t (rowIndex t 0 j) n)) =
-    eval p (chartDet t) * (∑ a : Fin (s g), (node t p n)^(3*a.val) *
-      (∑ j : Output t, A ⟨g,a⟩ j * V (rowIndex t 0 j) n))
-  simp only [map_sum,map_mul,map_pow,eval_X,eval_C,hentry]
-  change (∑ a : Fin (s g), (node t p n)^(3*a.val) *
-      (∑ j : Output t, A ⟨g,a⟩ j * (eval p (chartDet t) * V (rowIndex t 0 j) n))) = _
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro a _
-  simp only [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro j _
-  ring
+        eval p (chartDet t) * V (rowIndex t 0 j) n := by
+    exact congrArg (fun M : Matrix (Nodes t) (Nodes t) ℂ => M (rowIndex t 0 j) n) hi
+  simp only [Matrix.map_apply,diagonalNumerator,map_sum,map_mul,map_pow,
+    eval_X,eval_C,hentry,Matrix.smul_apply,smul_eq_mul,
+    DiagonalEvaluation.diagonalArray,Matrix.mul_apply,projection,Matrix.submatrix_apply,id_eq]
+  exact scalar_sum_clear (eval p (chartDet t)) (fun a : Fin (s g) => (node t p n)^(3*a.val))
+    (fun a j => A ⟨g,a⟩ j) (fun j : Output t => V (rowIndex t 0 j) n)
 
 #print axioms eval_polyChart
 #print axioms eval_chartDet
