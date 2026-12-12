@@ -358,17 +358,17 @@ marked chart. Keep the final reconstruction at an abstract pattern. -/
 
 set_option maxHeartbeats 12000000 in
 set_option maxRecDepth 8192 in
-private theorem schur_core_data [∀ s,Fintype (T s)] [Fintype U]
-    (M : Matrix (Axis T U) (Axis T U) ℂ) (hr : M.rank ≤ H)
-    (p : ℕ) (r e : Fin p ↪ Marked T)
+private theorem schur_core_data {I : Type} [Fintype I] [Fintype U]
+    (M : Matrix (I ⊕ U) (I ⊕ U) ℂ) (hr : M.rank ≤ H)
+    (p : ℕ) (r e : Fin p ↪ I)
     (hc : (MarkedSchurReconstruction.marked M).rank=p)
     (hd : ((MarkedSchurReconstruction.marked M).submatrix r e).det ≠ 0) :
     ∃ (q : CorePattern U H)
       (vz : ZeroCornerCharts.Param (KernelPivotChart.Outside r)
         (KernelPivotChart.Outside e) q.2.2.2 → ℂ),
       p+q.1.val+q.2.1.val+q.2.2.1.val=M.rank ∧
-      q.1.val ≤ Fintype.card (Marked T)-p ∧ q.1.val ≤ Fintype.card U ∧
-      q.2.1.val ≤ Fintype.card (Marked T)-p ∧ q.2.1.val ≤ Fintype.card U ∧
+      q.1.val ≤ Fintype.card I-p ∧ q.1.val ≤ Fintype.card U ∧
+      q.2.1.val ≤ Fintype.card I-p ∧ q.2.1.val ≤ Fintype.card U ∧
       q.2.2.1.val ≤ Fintype.card U-q.1.val ∧
       q.2.2.1.val ≤ Fintype.card U-q.2.1.val ∧
       ∀ i j,eval vz (ZeroCornerCharts.chart q.2.2.2 i j)=
@@ -384,20 +384,14 @@ private theorem schur_core_data [∀ s,Fintype (T s)] [Fintype U]
   have hcap : p+D.rank ≤ H := htotal.symm.le.trans hr
   obtain ⟨q,vz,hsum,hBx,hBy,hCx,hCy,hzx,hzy,hvz⟩ :=
     core_data_of_zero_corner (H:=H) p D hD₀ hcap
-  have hR : Nat.card (KernelPivotChart.Outside r)=
-      Nat.card (Marked T)-p := by
-    simpa only [← Nat.card_eq_fintype_card] using
-      (MultiRadialFiniteCover.outside_card r)
-  have hE : Nat.card (KernelPivotChart.Outside e)=
-      Nat.card (Marked T)-p := by
-    simpa only [← Nat.card_eq_fintype_card] using
-      (MultiRadialFiniteCover.outside_card e)
-  have hBx' : q.1.val ≤ Fintype.card (Marked T)-p := by
-    rw [← Nat.card_eq_fintype_card,hR,Nat.card_eq_fintype_card] at hBx
-    exact hBx
-  have hCx' : q.2.1.val ≤ Fintype.card (Marked T)-p := by
-    rw [← Nat.card_eq_fintype_card,hE,Nat.card_eq_fintype_card] at hCx
-    exact hCx
+  have hBx' : q.1.val ≤ Fintype.card I-p := by
+    calc
+      q.1.val ≤ Fintype.card (KernelPivotChart.Outside r) := hBx
+      _ = Fintype.card I-p := MultiRadialFiniteCover.outside_card r
+  have hCx' : q.2.1.val ≤ Fintype.card I-p := by
+    calc
+      q.2.1.val ≤ Fintype.card (KernelPivotChart.Outside e) := hCx
+      _ = Fintype.card I-p := MultiRadialFiniteCover.outside_card e
   exact ⟨q,vz,hsum.trans htotal.symm,hBx',hBy,hCx',hCy,hzx,hzy,hvz⟩
 
 set_option maxHeartbeats 12000000 in
