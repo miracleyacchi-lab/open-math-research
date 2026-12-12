@@ -1,0 +1,291 @@
+import ResearchVerification.Friedland.RectH2.EvaluationChart
+import ResearchVerification.Friedland.RectH2.RightStackedRank
+
+/-! RECT-H2, pinned 206ad431 §3.1: the extra left exponent and the
+nodal polynomial. The left exponent range is -1,...,3s. At a
+disjoint-support chart, the highest shifted exponent reduces via the
+actual monic nodal polynomial in the same group. -/
+namespace ResearchVerification.Friedland.RectH2.LeftStackedRank
+
+open Matrix Module WeightedMoments
+open scoped BigOperators
+variable {G N : Type}
+
+def lastIndex (s : G → ℕ) (g : G) : Index s 1 :=
+  ⟨g,⟨3*s g+1,by omega⟩⟩
+
+def firstRow (s : G → ℕ) (g : G) : Output s :=
+  ⟨g,⟨0,by omega⟩⟩
+
+def predecessor (s : G → ℕ) (o : Output s) (h : 0<o.2.val) : Index s 1 :=
+  ⟨o.1,⟨3*o.2.val-1,by have H := o.2.isLt; omega⟩⟩
+
+/-- The constant coefficient of the original nodal polynomial is
+nonzero, since every one of the nodes is nonzero. -/
+theorem nodal_constant {m : ℕ} (x : Fin m → ℂ) (hx : ∀ i,x i≠0) :
+    (Lagrange.nodal Finset.univ x).coeff 0≠0 := by
+  rw [Polynomial.coeff_zero_eq_eval_zero]
+  apply Lagrange.eval_nodal_not_at_node
+  intro i _
+  exact Ne.symm (hx i)
+
+/-- Exact reduction of the highest power modulo the node polynomial.
+No extra free evaluation coordinates are assumed. -/
+theorem nodal_reduce {m : ℕ} (x : Fin m → ℂ) (i : Fin m) :
+    (∑ k : Fin m, (x i)^k.val * (-(Lagrange.nodal Finset.univ x).coeff k.val)) =
+      (x i)^m := by
+  let p := Lagrange.nodal Finset.univ x
+  have hd : p.natDegree=m := by simp [p]
+  have hm : p.Monic := Lagrange.nodal_monic
+  have htop : p.coeff m=1 := by
+    rw [← hd]
+    exact hm
+  have H : p.eval (x i)=0 := Lagrange.eval_nodal_at_node (Finset.mem_univ i)
+  rw [Polynomial.eval_eq_sum_range,hd,Finset.sum_range_succ,htop,one_mul] at H
+  change (∑ k : Fin m, (x i)^k.val * (-p.coeff k.val))=(x i)^m
+  simp_rw [mul_neg,mul_comm ((x i)^_)]
+  rw [Finset.sum_neg_distrib,Finset.sum_fin_eq_sum_range]
+  linear_combination -H
+
+section Chart
+variable [Fintype G] [Fintype N] [DecidableEq G] [DecidableEq N]
+
+/-- The first half of the stacked projection is the literal inverse
+row selector in the common evaluation coordinates. -/
+theorem first_entry (s : G → ℕ) (x : N → ℂ) (alpha : N → G → ℂ)
+    (V : Matrix (Index s 1) N ℂ) (hV : V*evaluation s 1 x alpha=1)
+    (o : Output s) (j : Index s 1) :
+    (projection s 1 V * evaluation s 1 x alpha) o j =
+      if rowIndex s 1 o=j then 1 else 0 := by
+  change (V*evaluation s 1 x alpha) (rowIndex s 1 o) j=_
+  rw [hV,Matrix.one_apply]
+
+/-- Every nonfinal evaluation column shifts to the next actual column. -/
+theorem second_entry (s : G → ℕ) (x : N → ℂ) (alpha : N → G → ℂ)
+    (V : Matrix (Index s 1) N ℂ) (hV : V*evaluation s 1 x alpha=1)
+    (o : Output s) (g : G) (j : Fin (3*s g+1+1))
+    (hj : j.val+1<3*s g+1+1) :
+    (projection s 1 V*diagonal x*evaluation s 1 x alpha) o ⟨g,j⟩ =
+      if rowIndex s 1 o=⟨g,⟨j.val+1,hj⟩⟩ then 1 else 0 := by
+  rw [Matrix.mul_apply]
+  simp only [Matrix.mul_diagonal,projection,Matrix.submatrix_apply,id_eq]
+  calc
+    _ = ∑ n, V (rowIndex s 1 o) n *
+        evaluation s 1 x alpha n ⟨g,⟨j.val+1,hj⟩⟩ := by
+      apply Finset.sum_congr rfl
+      intro n _
+      change V (rowIndex s 1 o) n*x n*
+          (alpha n g*(x n)⁻¹*(x n)^j.val) =
+        V (rowIndex s 1 o) n*
+          (alpha n g*(x n)⁻¹*(x n)^(j.val+1))
+      rw [pow_succ]
+      ring
+    _ = _ := by
+      change (V*evaluation s 1 x alpha) (rowIndex s 1 o) ⟨g,⟨j.val+1,hj⟩⟩=_
+      rw [hV,Matrix.one_apply]
+
+noncomputable def nodePoly (s : G → ℕ) (e : N ≃ Index s 1)
+    (x : N → ℂ) (g : G) : Polynomial ℂ :=
+  Lagrange.nodal Finset.univ (fun j : Fin (3*s g+1+1) => x (e.symm ⟨g,j⟩))
+
+noncomputable def finalCoeff (s : G → ℕ) (e : N ≃ Index s 1)
+    (x : N → ℂ) (g : G) : Index s 1 → ℂ :=
+  fun j => if j.1=g then -(nodePoly s e x g).coeff j.2.val else 0
+
+/-- Actual reduction of the last column in the disjoint-support
+weighted chart. The coefficient vector has support in that SAME group. -/
+theorem actual_final_column (s : G → ℕ) (e : N ≃ Index s 1)
+    (x : N → ℂ) (g : G) (hnz : ∀ n,x n≠0) :
+    (evaluation s 1 x (EvaluationChart.supportWeights s 1 e)).mulVec
+      (finalCoeff s e x g) =
+      fun n => x n*evaluation s 1 x (EvaluationChart.supportWeights s 1 e) n (lastIndex s g) := by
+  classical
+  funext n
+  change (∑ j : Index s 1,
+    evaluation s 1 x (EvaluationChart.supportWeights s 1 e) n j*finalCoeff s e x g j)=_
+  rw [Fintype.sum_sigma]
+  rw [Finset.sum_eq_single g]
+  · rcases he : e n with ⟨h,a⟩
+    by_cases hh : h=g
+    · subst h
+      have hn : e.symm ⟨g,a⟩=n := by
+        rw [← he,Equiv.symm_apply_apply]
+      have H := nodal_reduce (fun j : Fin (3*s g+1+1) => x (e.symm ⟨g,j⟩)) a
+      change (∑ k : Fin (3*s g+1+1),
+        (x (e.symm ⟨g,a⟩))^k.val * (-(nodePoly s e x g).coeff k.val)) =
+          (x (e.symm ⟨g,a⟩))^(3*s g+1+1) at H
+      rw [hn] at H
+      have Hcol (j : Fin (3*s g+1+1)) :
+          evaluation s 1 x (EvaluationChart.supportWeights s 1 e) n ⟨g,j⟩ =
+            (x n)⁻¹*(x n)^j.val := by
+        change (if (e n).1=g then (1:ℂ) else 0)*(x n)⁻¹*(x n)^j.val=_
+        rw [he]
+        simp
+      simp only [Hcol,finalCoeff,if_pos rfl]
+      simp_rw [mul_assoc]
+      rw [← Finset.mul_sum,H]
+      change (x n)⁻¹*(x n)^(3*s g+1+1) =
+        x n*((x n)⁻¹*(x n)^(3*s g+1))
+      rw [pow_succ (x n) (3*s g+1)]
+      ring
+    · have Hcol (j : Fin (3*s g+1+1)) :
+          evaluation s 1 x (EvaluationChart.supportWeights s 1 e) n ⟨g,j⟩=0 := by
+        change (if (e n).1=g then (1:ℂ) else 0)*(x n)⁻¹*(x n)^j.val=0
+        rw [he]
+        simp [hh]
+      simp [Hcol,lastIndex]
+  · intro h _ hh
+    simp [finalCoeff,hh]
+  · simp
+
+/-- The actual coefficient at the first inverse row is nonzero; all
+other groups' first rows are zero. This is the missing left pivot. -/
+theorem final_column_entry (s : G → ℕ) (e : N ≃ Index s 1)
+    (x : N → ℂ) (g : G) (hnz : ∀ n,x n≠0)
+    (V : Matrix (Index s 1) N ℂ)
+    (hV : V*evaluation s 1 x (EvaluationChart.supportWeights s 1 e)=1)
+    (o : Output s) :
+    (projection s 1 V*diagonal x*
+      evaluation s 1 x (EvaluationChart.supportWeights s 1 e)) o (lastIndex s g) =
+        finalCoeff s e x g (rowIndex s 1 o) := by
+  let E := evaluation s 1 x (EvaluationChart.supportWeights s 1 e)
+  let c := finalCoeff s e x g
+  have H := congrArg (fun v : N → ℂ => V.mulVec v) (actual_final_column s e x g hnz)
+  change V.mulVec (E.mulVec c)=V.mulVec (fun n => x n*E n (lastIndex s g)) at H
+  rw [Matrix.mulVec_mulVec,hV,Matrix.one_mulVec] at H
+  have h := congrFun H (rowIndex s 1 o)
+  rw [Matrix.mul_apply]
+  simp only [Matrix.mul_diagonal,projection,Matrix.submatrix_apply,id_eq]
+  change (∑ n, V (rowIndex s 1 o) n*x n*E n (lastIndex s g))=c (rowIndex s 1 o)
+  simp_rw [mul_assoc]
+  exact h.symm
+
+theorem first_final_nonzero (s : G → ℕ) (e : N ≃ Index s 1)
+    (x : N → ℂ) (g : G) (hnz : ∀ n,x n≠0) :
+    finalCoeff s e x g (rowIndex s 1 (firstRow s g))≠0 := by
+  change (if g=g then -(nodePoly s e x g).coeff 0 else 0)≠0
+  rw [if_pos rfl,neg_ne_zero]
+  exact nodal_constant _ (fun j => hnz (e.symm ⟨g,j⟩))
+
+/-- A literal row dependence in the original left stack vanishes:
+evaluate it on the selected actual columns, then on the highest
+column in each group. Thus no independent-entry assumption is used. -/
+noncomputable def leftStack (s : G → ℕ) (x : N → ℂ)
+    (V : Matrix (Index s 1) N ℂ) : Matrix (Output s ⊕ Output s) N ℂ :=
+  FiniteDeformation.stack (projection s 1 V) (projection s 1 V*diagonal x)
+
+theorem left_stack_independent (s : G → ℕ) (e : N ≃ Index s 1)
+    (x : N → ℂ) (hnz : ∀ n,x n≠0) (V : Matrix (Index s 1) N ℂ)
+    (hV : V*evaluation s 1 x (EvaluationChart.supportWeights s 1 e)=1) :
+    Function.Injective (leftStack s x V).transpose.mulVec := by
+  classical
+  apply FiniteDeformation.injective_of_zero
+  intro v hv
+  let alpha := EvaluationChart.supportWeights s 1 e
+  let E := evaluation s 1 x alpha
+  let P := projection s 1 V
+  have H : ((leftStack s x V)*E).transpose.mulVec v=0 := by
+    rw [Matrix.transpose_mul,← Matrix.mulVec_mulVec,hv,Matrix.mulVec_zero]
+  have hrow (j : Index s 1) :
+      (∑ o : Output s, (P*E) o j*v (.inl o))+
+      (∑ o : Output s, (P*diagonal x*E) o j*v (.inr o))=0 := by
+    have Hj := congrFun H j
+    change (∑ i : Output s ⊕ Output s,
+      (leftStack s x V*E) i j*v i)=0 at Hj
+    rw [Fintype.sum_sum_type] at Hj
+    exact Hj
+  have hfirst (o : Output s) : v (.inl o)=0 := by
+    obtain ⟨g,a⟩ := o
+    let o₀ : Output s := ⟨g,a⟩
+    have hb : 3*a.val+1<3*s g+1+1 := by have H := a.isLt; omega
+    have H0 := hrow (rowIndex s 1 o₀)
+    change (∑ o : Output s, (P*E) o (rowIndex s 1 o₀)*v (.inl o))+
+      (∑ o : Output s, (P*diagonal x*E) o ⟨g,⟨3*a.val,by omega⟩⟩*v (.inr o))=0 at H0
+    have Hzero : (∑ o : Output s,
+        (P*diagonal x*E) o ⟨g,⟨3*a.val,by omega⟩⟩*v (.inr o))=0 := by
+      apply Finset.sum_eq_zero
+      intro o _
+      rw [second_entry s x alpha V hV o g ⟨3*a.val,by omega⟩ hb]
+      have hne : rowIndex s 1 o ≠ ⟨g,⟨3*a.val+1,hb⟩⟩ := by
+        intro h
+        have hh := congrArg (fun q : Index s 1 => q.2.val) h
+        change 3*o.2.val=3*a.val+1 at hh
+        omega
+      rw [if_neg hne,zero_mul]
+    rw [Hzero,add_zero] at H0
+    simp_rw [first_entry s x alpha V hV, (row_injective s 1).eq_iff] at H0
+    simpa using H0
+  have hsecond (o : Output s) (ho : 0<o.2.val) : v (.inr o)=0 := by
+    obtain ⟨g,a⟩ := o
+    let o₀ : Output s := ⟨g,a⟩
+    let j : Fin (3*s g+1+1) := ⟨3*a.val-1,by have H := a.isLt; omega⟩
+    have hj : j.val+1<3*s g+1+1 := by dsimp [j]; have H := a.isLt; omega
+    have hEq : (⟨g,⟨j.val+1,hj⟩⟩ : Index s 1)=rowIndex s 1 o₀ := by
+      congr 1
+      apply Fin.ext
+      change 3*a.val-1+1=3*a.val
+      omega
+    have H0 := hrow ⟨g,j⟩
+    simp only [hfirst,mul_zero,Finset.sum_const_zero,zero_add] at H0
+    simp_rw [second_entry s x alpha V hV _ g j hj,hEq,
+      (row_injective s 1).eq_iff] at H0
+    simpa using H0
+  have hlast (g : G) : v (.inr (firstRow s g))=0 := by
+    have H0 := hrow (lastIndex s g)
+    simp only [hfirst,mul_zero,Finset.sum_const_zero,zero_add] at H0
+    have hterm (o : Output s) :
+        (P*diagonal x*E) o (lastIndex s g)*v (.inr o) =
+          if o=firstRow s g then
+            finalCoeff s e x g (rowIndex s 1 o)*v (.inr o) else 0 := by
+      rw [final_column_entry s e x g hnz V hV]
+      by_cases he : o=firstRow s g
+      · rw [if_pos he]
+      · rw [if_neg he]
+        by_cases ho : 0<o.2.val
+        · rw [hsecond o ho,mul_zero]
+        · have hne : o.1≠g := by
+            intro hg
+            apply he
+            rcases o with ⟨h,a⟩
+            change h=g at hg
+            subst h
+            have ha : a=0 := Fin.ext (by omega)
+            subst a
+            rfl
+          change (if o.1=g then -(nodePoly s e x g).coeff (3*o.2.val) else 0)*v (.inr o)=0
+          rw [if_neg hne,zero_mul]
+    simp_rw [hterm] at H0
+    have hzero : finalCoeff s e x g (rowIndex s 1 (firstRow s g))*
+        v (.inr (firstRow s g))=0 := by simpa using H0
+    exact (mul_eq_zero.mp hzero).resolve_left (first_final_nonzero s e x g hnz)
+  funext i
+  cases i with
+  | inl o => exact hfirst o
+  | inr o =>
+    by_cases ho : 0<o.2.val
+    · exact hsecond o ho
+    · rcases o with ⟨g,a⟩
+      have ha : a=0 := Fin.ext (by omega)
+      subst a
+      exact hlast g
+
+/-- Exact maximum rank at the original disjoint-support left chart. -/
+theorem left_stack_full_rank (s : G → ℕ) (e : N ≃ Index s 1)
+    (x : N → ℂ) (hnz : ∀ n,x n≠0) (V : Matrix (Index s 1) N ℂ)
+    (hV : V*evaluation s 1 x (EvaluationChart.supportWeights s 1 e)=1) :
+    (leftStack s x V).rank=2*Fintype.card (Output s) := by
+  rw [← Matrix.rank_transpose]
+  change finrank ℂ (LinearMap.range (leftStack s x V).transpose.mulVecLin)=_
+  rw [LinearMap.finrank_range_of_inj (left_stack_independent s e x hnz V hV),
+    Module.finrank_fintype_fun_eq_card,Fintype.card_sum]
+  omega
+
+end Chart
+
+#print axioms nodal_constant
+#print axioms nodal_reduce
+#print axioms actual_final_column
+#print axioms final_column_entry
+#print axioms left_stack_independent
+#print axioms left_stack_full_rank
+end ResearchVerification.Friedland.RectH2.LeftStackedRank

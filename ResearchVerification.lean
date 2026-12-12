@@ -2953,3 +2953,4 @@ import ResearchVerification.Friedland.RectH2.LinearRado
 import ResearchVerification.Friedland.RectH2.SupportDimension
 import ResearchVerification.Friedland.RectH2.DiagonalCompletion
 import ResearchVerification.Friedland.RectH2.RightStackedRank
+import ResearchVerification.Friedland.RectH2.LeftStackedRank

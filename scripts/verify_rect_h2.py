@@ -316,6 +316,22 @@ MODULES = [
       "exact_right_kernel"
     ],
     ["WeightedMoments", "FiniteDeformation"]
+  ],
+  [
+    "LeftStackedRank",
+    "ResearchVerification.Friedland.RectH2.LeftStackedRank",
+    [
+      "nodal_constant",
+      "nodal_reduce",
+      "first_entry",
+      "second_entry",
+      "actual_final_column",
+      "final_column_entry",
+      "first_final_nonzero",
+      "left_stack_independent",
+      "left_stack_full_rank"
+    ],
+    ["EvaluationChart", "RightStackedRank", "FiniteDeformation"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
