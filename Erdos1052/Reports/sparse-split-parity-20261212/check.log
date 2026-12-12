@@ -1,0 +1,3 @@
+PASS: 7 sparse caps, 2 single-five thresholds, 32 mixed labels, order checks, 3 balances; exact sieve and integer cross-products
+PASS: 7 sparse caps, 2 single-five thresholds, 32 mixed labels, order checks, 3 balances; exact sieve and integer cross-products
+Local Python Fraction/trial-factor implementation and separate Node BigInt/sieve implementation each rerun twice, matching. Python initial small-a closure wrongly expected no duplicate for a=3,4; corrected to reject duplicates or f3>=2. No Lean.
