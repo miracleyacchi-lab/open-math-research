@@ -96,7 +96,8 @@ theorem low_product (s : G → ℕ) (t : H → ℕ)
       have hg : g=g' := congrArg Sigma.fst he
       subst g'
       have hv : a.val=a'.val := congrArg (fun q : Output s => q.2.val) he
-      exact ha (hv ▸ a'.isLt)
+      have H := a'.isLt
+      omega
     rw [left_outside X (low s) ⟨g,a⟩ hn]
     simp [CanonicalMatrix.pad,hb,ha]
 
@@ -191,8 +192,7 @@ theorem actual_projected_paired
     moment_inverse s 1 x alpha V hV hx,moment_inverse t 0 y beta W hW hy]
   change selector (high s)*X*selector (high t)+
     selector (low s)*X*selector (low t)=_
-  rw [add_comm]
-  rfl
+  exact add_comm _ _
 
 end Actual
 

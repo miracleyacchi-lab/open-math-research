@@ -136,7 +136,6 @@ theorem convex_diagonal_bound (p : ℕ) (f : ℕ → ℕ)
       intro _ hj
       omega
     | succ j ih =>
-      simp only [Nat.succ_eq_add_one]
       intro hj hj'
       have H := hc j (by omega)
       change 2*f (j+1) ≤ f (j+1+1)+f j at H
@@ -151,7 +150,6 @@ theorem convex_diagonal_bound (p : ℕ) (f : ℕ → ℕ)
       intro _ hj
       omega
     | succ j =>
-      simp only [Nat.succ_eq_add_one]
       intro hj hj'
       have H := jump j (by omega) hj'
       have H' := hc j (by omega)
@@ -165,7 +163,7 @@ theorem convex_diagonal_bound (p : ℕ) (f : ℕ → ℕ)
       intro _
       simpa only [Nat.add_zero] using h
     | succ d ih =>
-      simp only [Nat.succ_eq_add_one,← Nat.add_assoc]
+      simp only [← Nat.add_assoc]
       intro hd
       exact next (k+d) hd (ih (by omega))
   have H := prop (p-k) (by omega)

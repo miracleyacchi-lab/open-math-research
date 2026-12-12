@@ -45,11 +45,18 @@ theorem nodal_reduce {m : ℕ} (x : Fin m → ℂ) (i : Fin m) :
   change (∑ k : Fin m, (x i)^k.val * (-p.coeff k.val))=(x i)^m
   simp_rw [mul_neg,mul_comm ((x i)^_)]
   rw [Finset.sum_neg_distrib,Finset.sum_fin_eq_sum_range]
+  have hs : (∑ k ∈ Finset.range m, if hk : k < m then p.coeff k * x i ^ k else 0) =
+      ∑ k ∈ Finset.range m, p.coeff k * x i ^ k := by
+    apply Finset.sum_congr rfl
+    intro k hk
+    simp [Finset.mem_range.mp hk]
+  rw [hs]
   linear_combination -H
 
 section Chart
 variable [Fintype G] [Fintype N] [DecidableEq G] [DecidableEq N]
 
+omit [Fintype G] [DecidableEq N] in
 /-- The first half of the stacked projection is the literal inverse
 row selector in the common evaluation coordinates. -/
 theorem first_entry (s : G → ℕ) (x : N → ℂ) (alpha : N → G → ℂ)
@@ -60,6 +67,7 @@ theorem first_entry (s : G → ℕ) (x : N → ℂ) (alpha : N → G → ℂ)
   change (V*evaluation s 1 x alpha) (rowIndex s 1 o) j=_
   rw [hV,Matrix.one_apply]
 
+omit [Fintype G] in
 /-- Every nonfinal evaluation column shifts to the next actual column. -/
 theorem second_entry (s : G → ℕ) (x : N → ℂ) (alpha : N → G → ℂ)
     (V : Matrix (Index s 1) N ℂ) (hV : V*evaluation s 1 x alpha=1)
@@ -92,10 +100,11 @@ noncomputable def finalCoeff (s : G → ℕ) (e : N ≃ Index s 1)
     (x : N → ℂ) (g : G) : Index s 1 → ℂ :=
   fun j => if j.1=g then -(nodePoly s e x g).coeff j.2.val else 0
 
+omit [Fintype N] [DecidableEq N] in
 /-- Actual reduction of the last column in the disjoint-support
 weighted chart. The coefficient vector has support in that SAME group. -/
 theorem actual_final_column (s : G → ℕ) (e : N ≃ Index s 1)
-    (x : N → ℂ) (g : G) (hnz : ∀ n,x n≠0) :
+    (x : N → ℂ) (g : G) (_hnz : ∀ n,x n≠0) :
     (evaluation s 1 x (EvaluationChart.supportWeights s 1 e)).mulVec
       (finalCoeff s e x g) =
       fun n => x n*evaluation s 1 x (EvaluationChart.supportWeights s 1 e) n (lastIndex s g) := by
@@ -121,8 +130,11 @@ theorem actual_final_column (s : G → ℕ) (e : N ≃ Index s 1)
         change (if (e n).1=g then (1:ℂ) else 0)*(x n)⁻¹*(x n)^j.val=_
         rw [he]
         simp
-      simp only [Hcol,finalCoeff,if_pos rfl]
-      simp_rw [mul_assoc]
+      have Hcoeff (j : Fin (3*s g+1+1)) :
+          finalCoeff s e x g ⟨g,j⟩ = -(nodePoly s e x g).coeff j.val := by
+        change (if g=g then -(nodePoly s e x g).coeff j.val else 0)=_
+        rw [if_pos rfl]
+      simp_rw [Hcol,Hcoeff,mul_assoc]
       rw [← Finset.mul_sum,H]
       change (x n)⁻¹*(x n)^(3*s g+1+1) =
         x n*((x n)⁻¹*(x n)^(3*s g+1))
@@ -160,6 +172,7 @@ theorem final_column_entry (s : G → ℕ) (e : N ≃ Index s 1)
   simp_rw [mul_assoc]
   exact h.symm
 
+omit [Fintype G] [Fintype N] [DecidableEq N] in
 theorem first_final_nonzero (s : G → ℕ) (e : N ≃ Index s 1)
     (x : N → ℂ) (g : G) (hnz : ∀ n,x n≠0) :
     finalCoeff s e x g (rowIndex s 1 (firstRow s g))≠0 := by
@@ -213,10 +226,24 @@ theorem left_stack_independent (s : G → ℕ) (e : N ≃ Index s 1)
         omega
       rw [if_neg hne,zero_mul]
     rw [Hzero,add_zero] at H0
-    simp_rw [first_entry s x alpha V hV, (row_injective s 1).eq_iff] at H0
-    simpa using H0
+    have hsum : (∑ o : Output s, (P*E) o (rowIndex s 1 o₀)*v (.inl o)) =
+        v (.inl o₀) := by
+      rw [Finset.sum_eq_single o₀]
+      · change (projection s 1 V * evaluation s 1 x alpha) o₀ (rowIndex s 1 o₀) *
+          v (.inl o₀) = _
+        rw [first_entry s x alpha V hV]
+        simp
+      · intro o _ hne
+        change (projection s 1 V * evaluation s 1 x alpha) o (rowIndex s 1 o₀) *
+          v (.inl o) = 0
+        rw [first_entry s x alpha V hV]
+        simp [(row_injective s 1).eq_iff,hne]
+      · simp
+    rw [hsum] at H0
+    exact H0
   have hsecond (o : Output s) (ho : 0<o.2.val) : v (.inr o)=0 := by
     obtain ⟨g,a⟩ := o
+    change 0<a.val at ho
     let o₀ : Output s := ⟨g,a⟩
     let j : Fin (3*s g+1+1) := ⟨3*a.val-1,by have H := a.isLt; omega⟩
     have hj : j.val+1<3*s g+1+1 := by dsimp [j]; have H := a.isLt; omega
@@ -227,9 +254,21 @@ theorem left_stack_independent (s : G → ℕ) (e : N ≃ Index s 1)
       omega
     have H0 := hrow ⟨g,j⟩
     simp only [hfirst,mul_zero,Finset.sum_const_zero,zero_add] at H0
-    simp_rw [second_entry s x alpha V hV _ g j hj,hEq,
-      (row_injective s 1).eq_iff] at H0
-    simpa using H0
+    have hsum : (∑ o : Output s, (P*diagonal x*E) o ⟨g,j⟩*v (.inr o)) =
+        v (.inr o₀) := by
+      rw [Finset.sum_eq_single o₀]
+      · change (projection s 1 V * diagonal x * evaluation s 1 x alpha) o₀ ⟨g,j⟩ *
+          v (.inr o₀) = _
+        rw [second_entry s x alpha V hV o₀ g j hj,hEq]
+        simp
+      · intro o _ hne
+        change (projection s 1 V * diagonal x * evaluation s 1 x alpha) o ⟨g,j⟩ *
+          v (.inr o) = 0
+        rw [second_entry s x alpha V hV o g j hj,hEq]
+        simp [(row_injective s 1).eq_iff,hne]
+      · simp
+    rw [hsum] at H0
+    exact H0
   have hlast (g : G) : v (.inr (firstRow s g))=0 := by
     have H0 := hrow (lastIndex s g)
     simp only [hfirst,mul_zero,Finset.sum_const_zero,zero_add] at H0
@@ -249,7 +288,8 @@ theorem left_stack_independent (s : G → ℕ) (e : N ≃ Index s 1)
             rcases o with ⟨h,a⟩
             change h=g at hg
             subst h
-            have ha : a=0 := Fin.ext (by omega)
+            change ¬ 0<a.val at ho
+            have ha : a=0 := Fin.ext (by change a.val=0; omega)
             subst a
             rfl
           change (if o.1=g then -(nodePoly s e x g).coeff (3*o.2.val) else 0)*v (.inr o)=0
@@ -265,7 +305,8 @@ theorem left_stack_independent (s : G → ℕ) (e : N ≃ Index s 1)
     by_cases ho : 0<o.2.val
     · exact hsecond o ho
     · rcases o with ⟨g,a⟩
-      have ha : a=0 := Fin.ext (by omega)
+      change ¬ 0<a.val at ho
+      have ha : a=0 := Fin.ext (by change a.val=0; omega)
       subst a
       exact hlast g
 
