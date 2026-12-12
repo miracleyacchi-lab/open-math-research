@@ -443,6 +443,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.ActualGenericCompletion",
     ["exists_support_perm","canonical_support_rank","exists_common_minimum","canonical_columns_permute","canonical_support_permute","minimum_symmetry","regular_injective_witness","minimum_injective","exists_actual_scalar_tests"],
     ["ActualSupportRank","RegularRightChart"]
+  ],
+  [
+    "SharedWeightOpen",
+    "ResearchVerification.Friedland.RectH2.SharedWeightOpen",
+    ["dual_as_sum","eval_testMatrix","full_rank_iff","exists_weight_witness","exists_weights_with_open","exists_actual_weights_with_open"],
+    ["ActualGenericCompletion"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
