@@ -425,6 +425,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.SupportRankBridge",
     ["outside_ker","support_rank_identity","cleared_support_rank","simultaneous_support_minima","equal_support_at_common_minimum"],
     ["GenericRankOpen","DiagonalCompletion","RightChartPermutation"]
+  ],
+  [
+    "ActualSupportRank",
+    "ResearchVerification.Friedland.RectH2.ActualSupportRank",
+    ["eval_supportMatrix","actual_support_rank","exists_injective_columns"],
+    ["PolynomialRightChart","SupportRankBridge","GroupedPathKernel"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
