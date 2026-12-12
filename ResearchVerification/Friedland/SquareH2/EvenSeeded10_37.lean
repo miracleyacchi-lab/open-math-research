@@ -1,20 +1,18 @@
-import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Rank0
-import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Shape1
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Rank1
-import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Shape2
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Rank2
-import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Shape3
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Rank3
-import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Shape4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Rank4
+import ResearchVerification.Friedland.SquareH2.EvenReducedUnits
 
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded10_37
-
-open EvenSeededReduced SquareWidthAnchors
+open EvenSeededReduced SquareWidthAnchors EvenLiteralCertificate EvenReducedCertificate
+def compactData (i : Fin 5) : ReducedData :=
+  (![reduced0,reduced1,reduced2,reduced3,reduced4] : Fin 5 → ReducedData) i
 
 theorem square_37 : BoundedSquare 10 37 := by
-  apply bounded_of_plan 5 37 167 (by decide) (by decide) (by decide) plan
+  apply EvenReducedUnits.bounded_of_units 5 37 167
+    (by decide) (by decide) (by decide) (layout plan) compactData
   · intro i
     fin_cases i
     · exact normalized0
@@ -31,12 +29,11 @@ theorem square_37 : BoundedSquare 10 37 := by
     · exact covers4
   · intro i
     fin_cases i
-    · exact checked0
-    · exact checked1
-    · exact checked2
-    · exact checked3
-    · exact checked4
+    · exact unit0
+    · exact unit1
+    · exact unit2
+    · exact unit3
+    · exact unit4
 
 #print axioms square_37
-
 end ResearchVerification.Friedland.SquareH2.EvenSeeded10_37
