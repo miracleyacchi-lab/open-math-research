@@ -165,6 +165,23 @@ MODULES = [
     [
       "CanonicalMatrix"
     ]
+  ],
+  [
+    "FiniteDeformation",
+    "ResearchVerification.Friedland.RectH2.FiniteDeformation",
+    [
+      "transpose_surjective",
+      "injective_of_transpose_surjective",
+      "nonzero_specialization",
+      "stack_zero",
+      "eval_stack",
+      "injective_of_zero",
+      "finite_lift",
+      "projected_kernel",
+      "eval_pencil",
+      "projected_pencil_lift"
+    ],
+    []
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
