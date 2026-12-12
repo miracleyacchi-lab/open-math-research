@@ -23,8 +23,18 @@ theorem flat_eq_of_valueAt (f : Fin r → Fin m → ℤ) (a : Array ℤ)
         _ = i := hh
     have H := (valueAt_flat f t j).trans (h t j).symm
     unfold valueAt at H
-    rw [he,getElem?_pos _ _ hi,getElem?_pos _ _ ha] at H
+    rw [he] at H
+  rw [getElem?_pos (flat f) i hi,getElem?_pos a i ha] at H
     exact H
 
+/-- Explicit arrays and natural indices avoid elaboration of an
+unconstrained GetElem? instance inside a rewrite argument. -/
+theorem append_right_at (xs ys : Array ℤ) (i k off : ℕ)
+    (hs : xs.size=k) (hi : k≤i) (hsub : i-k=off) :
+    (xs++ys)[i]?=ys[off]? := by
+  have H : xs.size≤i := hs.symm ▸ hi
+  rw [Array.getElem?_append_right (xs:=xs) (ys:=ys) (i:=i) H,hs,hsub]
+
+#print axioms append_right_at
 #print axioms flat_eq_of_valueAt
 end ResearchVerification.Friedland.SquareH2.ReducedFactorLookupTransport

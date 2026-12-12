@@ -221,8 +221,7 @@ private theorem yLookup1 (i : ℕ) (hi : i < 128) :
     _ = ((yy_0 ++ yy_128))[128+i]? := by
       exact Array.getElem?_append_left (by rw [ySize0_2]; omega)
     _ = (yy_128)[i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize0_1]; omega),ySize0_1,
-        show (128+i)-128=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize0_1 (by omega) (by omega)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -238,8 +237,7 @@ private theorem yLookup2 (i : ℕ) (hi : i < 128) :
     ((((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)) ++ ((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896))))[256+i]? = (((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)))[256+i]? := by
       exact Array.getElem?_append_left (by rw [ySize0_4]; omega)
     _ = ((yy_256 ++ yy_384))[i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize0_2]; omega),ySize0_2,
-        show (256+i)-256=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize0_2 (by omega) (by omega)
     _ = (yy_256)[i]? := by
       exact Array.getElem?_append_left (by rw [ySize2_1]; omega)
 
@@ -257,11 +255,9 @@ private theorem yLookup3 (i : ℕ) (hi : i < 128) :
     ((((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)) ++ ((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896))))[384+i]? = (((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)))[384+i]? := by
       exact Array.getElem?_append_left (by rw [ySize0_4]; omega)
     _ = ((yy_256 ++ yy_384))[128+i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize0_2]; omega),ySize0_2,
-        show (384+i)-256=128+i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize0_2 (by omega) (by omega)
     _ = (yy_384)[i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize2_1]; omega),ySize2_1,
-        show (128+i)-128=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize2_1 (by omega) (by omega)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -275,8 +271,7 @@ private theorem yLookup4 (i : ℕ) (hi : i < 128) :
   change ((((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)) ++ ((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896))))[512+i]? = _
   calc
     ((((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)) ++ ((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896))))[512+i]? = (((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896)))[i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize0_4]; omega),ySize0_4,
-        show (512+i)-512=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize0_4 (by omega) (by omega)
     _ = ((yy_512 ++ yy_640))[i]? := by
       exact Array.getElem?_append_left (by rw [ySize4_2]; omega)
     _ = (yy_512)[i]? := by
@@ -294,13 +289,11 @@ private theorem yLookup5 (i : ℕ) (hi : i < 128) :
   change ((((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)) ++ ((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896))))[640+i]? = _
   calc
     ((((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)) ++ ((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896))))[640+i]? = (((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896)))[128+i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize0_4]; omega),ySize0_4,
-        show (640+i)-512=128+i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize0_4 (by omega) (by omega)
     _ = ((yy_512 ++ yy_640))[128+i]? := by
       exact Array.getElem?_append_left (by rw [ySize4_2]; omega)
     _ = (yy_640)[i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize4_1]; omega),ySize4_1,
-        show (128+i)-128=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize4_1 (by omega) (by omega)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -314,11 +307,9 @@ private theorem yLookup6 (i : ℕ) (hi : i < 128) :
   change ((((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)) ++ ((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896))))[768+i]? = _
   calc
     ((((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)) ++ ((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896))))[768+i]? = (((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896)))[256+i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize0_4]; omega),ySize0_4,
-        show (768+i)-512=256+i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize0_4 (by omega) (by omega)
     _ = ((yy_768 ++ yy_896))[i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize4_2]; omega),ySize4_2,
-        show (256+i)-256=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize4_2 (by omega) (by omega)
     _ = (yy_768)[i]? := by
       exact Array.getElem?_append_left (by rw [ySize6_1]; omega)
 
@@ -334,14 +325,11 @@ private theorem yLookup7 (i : ℕ) (hi : i < 128) :
   change ((((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)) ++ ((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896))))[896+i]? = _
   calc
     ((((yy_0 ++ yy_128) ++ (yy_256 ++ yy_384)) ++ ((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896))))[896+i]? = (((yy_512 ++ yy_640) ++ (yy_768 ++ yy_896)))[384+i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize0_4]; omega),ySize0_4,
-        show (896+i)-512=384+i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize0_4 (by omega) (by omega)
     _ = ((yy_768 ++ yy_896))[128+i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize4_2]; omega),ySize4_2,
-        show (384+i)-256=128+i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize4_2 (by omega) (by omega)
     _ = (yy_896)[i]? := by
-      rw [Array.getElem?_append_right (by rw [ySize6_1]; omega),ySize6_1,
-        show (128+i)-128=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ ySize6_1 (by omega) (by omega)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -932,8 +920,7 @@ private theorem zLookup1 (i : ℕ) (hi : i < 128) :
     _ = ((zz_0 ++ zz_128))[128+i]? := by
       exact Array.getElem?_append_left (by rw [zSize0_2]; omega)
     _ = (zz_128)[i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize0_1]; omega),zSize0_1,
-        show (128+i)-128=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize0_1 (by omega) (by omega)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -949,8 +936,7 @@ private theorem zLookup2 (i : ℕ) (hi : i < 128) :
     ((((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)) ++ ((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896))))[256+i]? = (((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)))[256+i]? := by
       exact Array.getElem?_append_left (by rw [zSize0_4]; omega)
     _ = ((zz_256 ++ zz_384))[i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize0_2]; omega),zSize0_2,
-        show (256+i)-256=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize0_2 (by omega) (by omega)
     _ = (zz_256)[i]? := by
       exact Array.getElem?_append_left (by rw [zSize2_1]; omega)
 
@@ -968,11 +954,9 @@ private theorem zLookup3 (i : ℕ) (hi : i < 128) :
     ((((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)) ++ ((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896))))[384+i]? = (((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)))[384+i]? := by
       exact Array.getElem?_append_left (by rw [zSize0_4]; omega)
     _ = ((zz_256 ++ zz_384))[128+i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize0_2]; omega),zSize0_2,
-        show (384+i)-256=128+i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize0_2 (by omega) (by omega)
     _ = (zz_384)[i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize2_1]; omega),zSize2_1,
-        show (128+i)-128=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize2_1 (by omega) (by omega)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -986,8 +970,7 @@ private theorem zLookup4 (i : ℕ) (hi : i < 128) :
   change ((((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)) ++ ((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896))))[512+i]? = _
   calc
     ((((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)) ++ ((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896))))[512+i]? = (((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896)))[i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize0_4]; omega),zSize0_4,
-        show (512+i)-512=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize0_4 (by omega) (by omega)
     _ = ((zz_512 ++ zz_640))[i]? := by
       exact Array.getElem?_append_left (by rw [zSize4_2]; omega)
     _ = (zz_512)[i]? := by
@@ -1005,13 +988,11 @@ private theorem zLookup5 (i : ℕ) (hi : i < 128) :
   change ((((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)) ++ ((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896))))[640+i]? = _
   calc
     ((((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)) ++ ((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896))))[640+i]? = (((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896)))[128+i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize0_4]; omega),zSize0_4,
-        show (640+i)-512=128+i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize0_4 (by omega) (by omega)
     _ = ((zz_512 ++ zz_640))[128+i]? := by
       exact Array.getElem?_append_left (by rw [zSize4_2]; omega)
     _ = (zz_640)[i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize4_1]; omega),zSize4_1,
-        show (128+i)-128=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize4_1 (by omega) (by omega)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -1025,11 +1006,9 @@ private theorem zLookup6 (i : ℕ) (hi : i < 128) :
   change ((((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)) ++ ((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896))))[768+i]? = _
   calc
     ((((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)) ++ ((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896))))[768+i]? = (((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896)))[256+i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize0_4]; omega),zSize0_4,
-        show (768+i)-512=256+i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize0_4 (by omega) (by omega)
     _ = ((zz_768 ++ zz_896))[i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize4_2]; omega),zSize4_2,
-        show (256+i)-256=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize4_2 (by omega) (by omega)
     _ = (zz_768)[i]? := by
       exact Array.getElem?_append_left (by rw [zSize6_1]; omega)
 
@@ -1045,14 +1024,11 @@ private theorem zLookup7 (i : ℕ) (hi : i < 128) :
   change ((((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)) ++ ((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896))))[896+i]? = _
   calc
     ((((zz_0 ++ zz_128) ++ (zz_256 ++ zz_384)) ++ ((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896))))[896+i]? = (((zz_512 ++ zz_640) ++ (zz_768 ++ zz_896)))[384+i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize0_4]; omega),zSize0_4,
-        show (896+i)-512=384+i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize0_4 (by omega) (by omega)
     _ = ((zz_768 ++ zz_896))[128+i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize4_2]; omega),zSize4_2,
-        show (384+i)-256=128+i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize4_2 (by omega) (by omega)
     _ = (zz_896)[i]? := by
-      rw [Array.getElem?_append_right (by rw [zSize6_1]; omega),zSize6_1,
-        show (128+i)-128=i by omega]
+      exact ReducedFactorLookupTransport.append_right_at _ _ _ _ _ zSize6_1 (by omega) (by omega)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in

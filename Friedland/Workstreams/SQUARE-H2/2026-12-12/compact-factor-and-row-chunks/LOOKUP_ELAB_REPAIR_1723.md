@@ -1,0 +1,3 @@
+# 17:23 PC lookup diagnostic
+
+Report 08:23:01 UTC pinned 3907e9b: 766 local checks, one direct failure ReducedFactorLookupTransport (blob 1a5dbd9), 79 memory deferrals. All eight 16x20 shape modules appear as local kernel-checked. The generic lookup theorem fails to infer the collection type for getElem?_pos with anonymous arguments; supply the original arrays and exact index explicitly. Add one explicit append-right transport theorem and replace all 120 analogous ambiguous right-append rewrites in the five not-yet-verified FastChecks sources, preserving every statement. This is a preventative elaboration correction, not observed 120 separate failures. Strict recheck pending. No memory cap changed.
