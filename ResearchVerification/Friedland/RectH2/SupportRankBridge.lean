@@ -50,6 +50,7 @@ section Rank
 variable [FiniteDimensional ℂ E] [Fintype I] [Fintype W]
   [DecidableEq I] [DecidableEq W] [Fintype J] [DecidableEq J]
 
+omit [DecidableEq I] [DecidableEq W] in
 /-- Rank-nullity on the original residual space, not on an
 unconstrained array. The chosen basis is held fixed. -/
 theorem support_rank_identity (b : Basis J ℂ E)
