@@ -461,6 +461,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.JointEvaluationChart",
     ["extend_nodes","shared_diagonal","exists_joint_chart"],
     ["LeftRankOpen"]
+  ],
+  [
+    "ResidualFactorization",
+    "ResearchVerification.Friedland.RectH2.ResidualFactorization",
+    ["reconstruct_columns","factor_two_sided","factor_of_stacked","actual_factorization"],
+    ["JointEvaluationChart"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
