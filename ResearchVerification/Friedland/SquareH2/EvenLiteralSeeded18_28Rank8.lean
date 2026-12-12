@@ -1,13 +1,21 @@
-import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_28Input
+import ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_28Shape8
+import ResearchVerification.Friedland.SquareH2.PackedUnitReplayTactic1009
 
 namespace ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_28
-
-open EvenSeededReduced SquareWidthAnchors
+open Matrix EvenSeededReduced EvenLiteralCertificate EvenReducedCertificate
+open PackedUnitReplayTactic1009
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem checked8 : EvenSeededLiteral.verified plan 8 (by decide) (by decide)=true := by
-  decide +kernel
+theorem unit8 : IsUnit ((EvenReducedCertificate.minor
+    (layout plan) reduced8 8 (by decide : 0 < 196) (by decide : 0 < 28)).map
+      (Int.castRingHom ℂ)) := by
+  rw [layout_eq]
+  unfold reduced8
+  rw [ReducedCompactFactors.minor_eq compactLayout shapeData8 8
+    (by decide : 0 < 196) (by decide : 0 < 28) Y8 Z8]
+  packed_unit1009 (ReducedCompactFactors.fastMinor compactLayout shapeData8 8
+    (by decide : 0 < 196) (by decide : 0 < 28) Y8 Z8) dim 348
 
-#print axioms checked8
+#print axioms unit8
 end ResearchVerification.Friedland.SquareH2.EvenLiteralSeeded18_28
