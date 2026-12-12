@@ -25,7 +25,7 @@ theorem join_le (L : I → Submodule ℂ E) (s : Finset I)
 
 theorem join_mono (L : I → Submodule ℂ E) {s t : Finset I}
     (hst : s ⊆ t) : join L s ≤ join L t :=
-  join_le L s _ (fun i hi => le_join L (hst hi))
+  join_le L s _ (fun _i hi => le_join L (hst hi))
 
 theorem join_empty (L : I → Submodule ℂ E) :
     join L ∅ = ⊥ := by simp [join]
