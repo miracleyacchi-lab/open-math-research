@@ -73,7 +73,7 @@ def colCode (d m r : ℕ) : Col d m r ≃ Fin (r*(d+(m+m))+r*r) :=
   ((((Equiv.refl (Fin r)).prodCongr (armCode d m)).trans finProdFinEquiv).sumCongr
     finProdFinEquiv).trans finSumFinEquiv
 
-def colFromCode (d m r : ℕ) (hr : 0<r) (c : ℕ) : Col d m r :=
+def colFromCode (d m r : ℕ) (hr : 0 < r) (c : ℕ) : Col d m r :=
   (colCode d m r).symm ⟨c%(r*(d+(m+m))+r*r),Nat.mod_lt _ (by positivity)⟩
 
 def xInt {d r : ℕ} (L : Layout) (D : Data) (b : ℕ) (t : Fin r) (i : Fin d) : ℤ :=
@@ -116,7 +116,7 @@ def literalCodes (p : Plan) (i d : ℕ) : Array ℕ := Id.run do
     start := start+g
   return eqs
 
-def selected (p : Plan) (i d : ℕ) (hd : 0<d) (hm : 0<p.m) (hr : 0<p.r) :
+def selected (p : Plan) (i d : ℕ) (hd : 0 < d) (hm : 0 < p.m) (hr : 0 < p.r) :
     Array ℕ :=
   let D := dataAt p i
   let eqs := literalCodes p i d
@@ -127,16 +127,16 @@ def selected (p : Plan) (i d : ℕ) (hd : 0<d) (hm : 0<p.m) (hr : 0<p.r) :
       (colFromCode d p.m p.r hr c)))
   TransposeMinor1009.select A eqs n
 
-def column (p : Plan) (i d : ℕ) (hd : 0<d) (hm : 0<p.m) (hr : 0<p.r)
+def column (p : Plan) (i d : ℕ) (hd : 0 < d) (hm : 0 < p.m) (hr : 0 < p.r)
     (j : Fin (d*(p.m*p.m))) : Col d p.m p.r :=
   colFromCode d p.m p.r hr ((selected p i d hd hm hr)[j.val]?.getD 0)
 
-def minor (p : Plan) (i d : ℕ) (hd : 0<d) (hm : 0<p.m) (hr : 0<p.r) :
+def minor (p : Plan) (i d : ℕ) (hd : 0 < d) (hm : 0 < p.m) (hr : 0 < p.r) :
     Matrix (Fin (d*(p.m*p.m))) (Fin (d*(p.m*p.m))) ℤ :=
   fun u j => entry (layout p) (dataAt p i) i ((rowCode d p.m).symm u)
     (column p i d hd hm hr j)
 
-def verified (p : Plan) (i d : ℕ) (hd : 0<d) (hm : 0<p.m) (hr : 0<p.r) : Bool :=
+def verified (p : Plan) (i d : ℕ) (hd : 0 < d) (hm : 0 < p.m) (hr : 0 < p.r) : Bool :=
   TransposeMinor1009.check (minor p i d hd hm hr)
 
 /-- Interpret the saved local receiver/sender arrays in the actual
@@ -212,7 +212,7 @@ theorem entry_eq {I : Type} [Fintype I] [DecidableEq I]
 /-- Reuse the exact transpose-minor soundness theorem at any actual
 fiber, including the triple. No unverified rank statement is used. -/
 theorem local_surj {I : Type} [Fintype I] [DecidableEq I]
-    (p : Plan) (i d : ℕ) (hd : 0<d) (hm : 0<p.m) (hr : 0<p.r)
+    (p : Plan) (i d : ℕ) (hd : 0 < d) (hm : 0 < p.m) (hr : 0 < p.r)
     (block : I→ℕ) (e : Fin d ≃ {j : I // block j=i})
     (h : verified p i d hd hm hr=true) :
     ∃ v : P I (Fin p.m) (Fin p.m) (Fin p.r) ℕ → ℂ,
@@ -233,10 +233,10 @@ theorem local_surj {I : Type} [Fintype I] [DecidableEq I]
         ((rowCode d p.m).symm u) (column p i d hd hm hr j)).symm) h
   exact ⟨valuation block i e D,hs⟩
 
-theorem bounded_of_plan (s : ℕ) (p : Plan) (hs : 1≤s) (hm : 0<p.m) (hr : 0<p.r)
+theorem bounded_of_plan (s : ℕ) (p : Plan) (hs : 1 ≤ s) (hm : 0 < p.m) (hr : 0 < p.r)
     (he : p.r=SquareWidthAnchors.expected (2*s+1) p.m)
     (h0 : verified p 0 3 (by decide) hm hr=true)
-    (hp : ∀ i : Fin s,0<i.val → verified p i.val 2 (by decide) hm hr=true) :
+    (hp : ∀ i : Fin s,0 < i.val → verified p i.val 2 (by decide) hm hr=true) :
     SquareWidthAnchors.BoundedSquare (2*s+1) p.m := by
   classical
   let b := OddPairScheduleRealization.block (s:=s)
@@ -245,7 +245,7 @@ theorem bounded_of_plan (s : ℕ) (p : Plan) (hs : 1≤s) (hm : 0<p.m) (hr : 0<p
         Function.Surjective ((localMatrix (J:=Fin p.m) (C:=Fin p.m) b
           (owner (layout p)) (group (layout p))
           (fun t : Fin p.r => (scale (layout p) t:ℂ)) i.val).map (eval v)).mulVec := by
-    by_cases hi : 0<i.val
+    by_cases hi : 0 < i.val
     · exact local_surj p i.val 2 (by decide) hm hr b
         (OddPairScheduleRealization.pair i hi) (hp i hi)
     · have hz : i.val=0 := by omega

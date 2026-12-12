@@ -22,11 +22,11 @@ def pairNumeric (C : Counts s) (m : ℕ) (i : Fin s) (Gin Gout H : ℕ) : Prop :
   let r := expected (2*s+1) m
   let u := m-k
   let E := r-B-k
-  k≤m ∧ B≤m ∧ inBound C i Gin ∧ outBound C i Gout ∧
-    (u+Gin)^2-Gin≤E ∧
-    2*(m*m-r)+incoming C i≤k*(2*m-2)+nextCarry C i ∧
-    0<H ∧ H≤m ∧ 2*Gout-1≤H+1 ∧
-    (H*(2*m-H)≤r-B ∨ closedCost k u Gin H E ∨ exactCost k u Gin H E)
+  k ≤ m ∧ B ≤ m ∧ inBound C i Gin ∧ outBound C i Gout ∧
+    (u+Gin)^2-Gin ≤ E ∧
+    2*(m*m-r)+incoming C i ≤ k*(2*m-2)+nextCarry C i ∧
+    0 < H ∧ H ≤ m ∧ 2*Gout-1 ≤ H+1 ∧
+    (H*(2*m-H) ≤ r-B ∨ closedCost k u Gin H E ∨ exactCost k u Gin H E)
 
 instance (C : Counts s) (m : ℕ) (i : Fin s) (Gin Gout H : ℕ) :
     Decidable (pairNumeric C m i Gin Gout H) := by
@@ -34,9 +34,9 @@ instance (C : Counts s) (m : ℕ) (i : Fin s) (Gin Gout H : ℕ) :
   infer_instance
 
 def tripleRank (m r0 H : ℕ) : Prop :=
-  0<H ∧ H<m ∧ 3*m+2≤r0 ∧
-    (H*(2*m-H)≤r0 ∨ TripleLowRankCover.budget m H≤2*(r0-m) ∨
-      (4*m-4≤r0 ∧ TripleLowRankCover.budget m H≤3*(r0-m)))
+  0 < H ∧ H < m ∧ 3*m+2 ≤ r0 ∧
+    (H*(2*m-H) ≤ r0 ∨ TripleLowRankCover.budget m H ≤ 2*(r0-m) ∨
+      (4*m-4 ≤ r0 ∧ TripleLowRankCover.budget m H ≤ 3*(r0-m)))
 
 instance (m r0 H : ℕ) : Decidable (tripleRank m r0 H) := by
   unfold tripleRank
@@ -48,24 +48,24 @@ def headNumeric (C : Counts s) (m : ℕ) (i : Fin s) (G H : ℕ) : Prop :=
   let k := marks C i
   let B := nextSize C i
   let r := expected (2*s+1) m
-  m≤k ∧ 2*k≤3*m-2 ∧ k+B≤r ∧ B≤m ∧
+  m ≤ k ∧ 2*k ≤ 3*m-2 ∧ k+B ≤ r ∧ B ≤ m ∧
     inBound C i 1 ∧ outBound C i G ∧
-    3*(m*m-r)≤k*(2*m-2)+nextCarry C i ∧
-    (B=0 ∨ (2*G≤H ∧ tripleRank m (r-B) H))
+    3*(m*m-r) ≤ k*(2*m-2)+nextCarry C i ∧
+    (B=0 ∨ (2*G ≤ H ∧ tripleRank m (r-B) H))
 
 instance (C : Counts s) (m : ℕ) (i : Fin s) (G H : ℕ) :
     Decidable (headNumeric C m i G H) := by
   unfold headNumeric
   infer_instance
 
-def Valid (s m : ℕ) (hs : 0<s) (rows : Array (Array ℕ)) : Prop :=
+def Valid (s m : ℕ) (hs : 0 < s) (rows : Array (Array ℕ)) : Prop :=
   let C := counts s rows
   let Gin := parameter s 6 rows
   let Gout := parameter s 7 rows
   let H := parameter s 8 rows
   (∑ i,marks C i)=expected (2*s+1) m ∧
     headNumeric C m ⟨0,hs⟩ (Gout ⟨0,hs⟩) (H ⟨0,hs⟩) ∧
-    ∀ i : Fin s,0<i.val → pairNumeric C m i (Gin i) (Gout i) (H i)
+    ∀ i : Fin s,0 < i.val → pairNumeric C m i (Gin i) (Gout i) (H i)
 
 theorem actual_pair_gate (C : Counts s) (m : ℕ) (i : Fin s) (Gin Gout H : ℕ)
     (h : pairNumeric C m i Gin Gout H) :
@@ -97,8 +97,8 @@ theorem actual_pair_gate (C : Counts s) (m : ℕ) (i : Fin s) (Gin Gout H : ℕ)
 /-- Every positive block of a valid odd certificate has an actual
 local witness; the common triple witness is still a stated premise.
 No rank or compatibility condition on other blocks remains. -/
-theorem bounded_of_valid_head (s m : ℕ) (hs : 0<s)
-    (ha : 8≤2*s+1) (hm : 2*s+1≤m)
+theorem bounded_of_valid_head (s m : ℕ) (hs : 0 < s)
+    (ha : 8 ≤ 2*s+1) (hm : 2*s+1 ≤ m)
     (rows : Array (Array ℕ)) (h : Valid s m hs rows)
     (hhead : let C := counts s rows
       ∃ v : P (Fin (2*s+1)) (Fin m) (Fin m)

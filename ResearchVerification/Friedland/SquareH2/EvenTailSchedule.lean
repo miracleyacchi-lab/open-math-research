@@ -25,7 +25,9 @@ def b (t : Groups d n) : ℕ := t.1.val
 def g (t : Groups d n) : ℕ := t.2.elim (fun _ => 2) (fun _ => 1)
 
 theorem size_bound (t : Groups d n) : g t ≤ 2 := by
-  obtain ⟨i,j|j⟩ := t <;> decide
+  rcases t with ⟨i,j|j⟩
+  · exact le_rfl
+  · exact Nat.le_succ 1
 
 noncomputable def ownGroups (i : Fin (d+1)) :
     BlockGroups d n i.val ≃ OwnGroup (b (d:=d) (n:=n)) i.val :=
@@ -54,25 +56,46 @@ theorem own_counts (d n : ℕ) (h : Bounds d n) (i : Fin (d+1)) :
     calc
       _ = ∑ t : BlockGroups d n i.val,g (e t).val :=
         (e.sum_comp (fun t => g t.val)).symm
+      _ = ∑ t : BlockGroups d n i.val, g (⟨i,t⟩ : Groups d n) := by
+        apply Finset.sum_congr rfl
+        intro t _
+        rfl
       _ = 2*pairs d i.val+(marks d n i.val-2*pairs d i.val) := by
-        simp [e,ownGroups,g,Fintype.sum_sum_type,mul_comm]
+        change (∑ t : Fin (pairs d i.val) ⊕ Fin (marks d n i.val-2*pairs d i.val),
+          t.elim (fun _ => 2) (fun _ => 1)) = _
+        rw [Fintype.sum_sum_type]
+        simp only [Sum.elim_inl, Sum.elim_inr, Finset.sum_const, Finset.card_univ,
+          Fintype.card_fin, nsmul_eq_mul, mul_one]
+        omega
       _ = _ := by omega
   · unfold Sin
     calc
       _ = ∑ t : BlockGroups d n i.val,g (e t).val*(g (e t).val-1) :=
         (e.sum_comp (fun t => g t.val*(g t.val-1))).symm
-      _ = _ := by simp [e,ownGroups,g,Fintype.sum_sum_type,mul_comm]
+      _ = ∑ t : BlockGroups d n i.val,
+          g (⟨i,t⟩ : Groups d n) * (g (⟨i,t⟩ : Groups d n)-1) := by
+        apply Finset.sum_congr rfl
+        intro t _
+        rfl
+      _ = _ := by
+        change (∑ t : Fin (pairs d i.val) ⊕ Fin (marks d n i.val-2*pairs d i.val),
+          t.elim (fun _ => 2) (fun _ => 1) *
+            (t.elim (fun _ => 2) (fun _ => 1)-1)) = _
+        rw [Fintype.sum_sum_type]
+        simp only [Sum.elim_inl, Sum.elim_inr, Finset.sum_const, Finset.card_univ,
+          Fintype.card_fin, nsmul_eq_mul]
+        omega
 
-noncomputable def nextGroups (i : Fin (d+1)) (hi : i.val<d) :
+noncomputable def nextGroups (i : Fin (d+1)) (hi : i.val < d) :
     Fin (pairs d (i.val+1)) ≃ OutGroup (b (d:=d) (n:=n)) g i.val :=
   Equiv.ofBijective
-    (fun j => ⟨⟨⟨i.val+1,by omega⟩,.inl j⟩,rfl,by decide⟩) (by
+    (fun j => ⟨⟨⟨i.val+1,Nat.succ_lt_succ hi⟩,.inl j⟩,rfl,le_rfl⟩) (by
       constructor
       · intro x y H
         have H' := (Sigma.mk.inj_iff.mp (congrArg Subtype.val H)).2.eq
         exact Sum.inl.inj H'
       · rintro ⟨⟨j,t⟩,hj,hg⟩
-        have he : j=(⟨i.val+1,by omega⟩ : Fin (d+1)) := Fin.ext hj
+        have he : j=(⟨i.val+1,Nat.succ_lt_succ hi⟩ : Fin (d+1)) := Fin.ext hj
         subst j
         rcases t with t|t
         · exact ⟨t,rfl⟩
@@ -83,7 +106,7 @@ theorem out_counts (d n : ℕ) (i : Fin (d+1)) :
     B (b (d:=d) (n:=n)) g i.val=out d i.val ∧
       Sout (b (d:=d) (n:=n)) g i.val=out d i.val := by
   classical
-  by_cases hi : i.val<d
+  by_cases hi : i.val < d
   · let e := nextGroups (n:=n) i hi
     have hg (t : Fin (pairs d (i.val+1))) : g (e t).val=2 := rfl
     constructor
@@ -99,7 +122,7 @@ theorem out_counts (d n : ℕ) (i : Fin (d+1)) :
         _ = ∑ t : Fin (pairs d (i.val+1)),g (e t).val*(g (e t).val-1) :=
           (e.sum_comp (fun t => g t.val*(g t.val-1))).symm
         _ = _ := by simp [hg,out,hi,mul_comm]
-  · letI : IsEmpty (OutGroup (b (d:=d) (n:=n)) g i.val) :=
+  · let : IsEmpty (OutGroup (b (d:=d) (n:=n)) g i.val) :=
       ⟨fun j => by
         have hj := j.val.1.isLt
         have H : j.val.1.val=i.val+1 := j.property.1

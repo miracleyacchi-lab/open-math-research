@@ -30,12 +30,12 @@ def incoming (C : Counts s) (i : Fin s) : ℕ :=
   ∑ j : Fin 6,(j.val+1)*j.val*C i j
 
 def nextSize (C : Counts s) (i : Fin s) : ℕ :=
-  if h : i.val+1<s then
+  if h : i.val+1 < s then
     ∑ j : Large,(j.val.val+1)*C ⟨i.val+1,h⟩ j.val
   else 0
 
 def nextCarry (C : Counts s) (i : Fin s) : ℕ :=
-  if h : i.val+1<s then
+  if h : i.val+1 < s then
     ∑ j : Large,(j.val.val+1)*j.val.val*C ⟨i.val+1,h⟩ j.val
   else 0
 
@@ -50,7 +50,7 @@ noncomputable def ownEquiv (C : Counts s) (i : Fin s) :
       subst j
       exact ⟨t,rfl⟩)
 
-noncomputable def outEquiv (C : Counts s) (i : Fin s) (h : i.val+1<s) :
+noncomputable def outEquiv (C : Counts s) (i : Fin s) (h : i.val+1 < s) :
     (Σ j : Large,Fin (C ⟨i.val+1,h⟩ j.val)) ≃
       OutGroup (owner C) (size C) i.val :=
   Equiv.ofBijective
@@ -79,9 +79,14 @@ theorem own_counts (C : Counts s) (i : Fin s) :
     rw [Nat.card_sigma]
     simp only [Nat.card_fin]
     rw [← e.sum_comp (fun t => size C t.val)]
-    change (∑ t : Block C i,t.1.val+1)=_
-    rw [Fintype.sum_sigma]
-    simp [marks,mul_comm]
+    calc
+      _ = ∑ t : Block C i, (t.1.val + 1) := by
+        apply Finset.sum_congr rfl
+        intro t _
+        rfl
+      _ = _ := by
+        rw [Fintype.sum_sigma]
+        simp [marks, Nat.mul_comm]
   · unfold Sin
     rw [← e.sum_comp (fun t => size C t.val*(size C t.val-1))]
     change (∑ t : Block C i,(t.1.val+1)*(t.1.val+1-1))=_
@@ -92,23 +97,32 @@ theorem out_counts (C : Counts s) (i : Fin s) :
     B (owner C) (size C) i.val=nextSize C i ∧
       Sout (owner C) (size C) i.val=nextCarry C i := by
   classical
-  by_cases hi : i.val+1<s
+  by_cases hi : i.val+1 < s
   · let e := outEquiv C i hi
     constructor
     · unfold B
       rw [Nat.card_sigma]
       simp only [Nat.card_fin]
       rw [← e.sum_comp (fun t => size C t.val)]
-      change (∑ t : (Σ j : Large,Fin (C ⟨i.val+1,hi⟩ j.val)),t.1.val.val+1)=_
-      rw [Fintype.sum_sigma]
-      simp [nextSize,hi,mul_comm]
+      calc
+        _ = ∑ t : (Σ j : Large, Fin (C ⟨i.val+1,hi⟩ j.val)), (t.1.val.val + 1) := by
+          apply Finset.sum_congr rfl
+          intro t _
+          rfl
+        _ = _ := by
+          rw [Fintype.sum_sigma]
+          simp [nextSize, hi, Nat.mul_comm]
     · unfold Sout
       rw [← e.sum_comp (fun t => size C t.val*(size C t.val-1))]
       change (∑ t : (Σ j : Large,Fin (C ⟨i.val+1,hi⟩ j.val)),
         (t.1.val.val+1)*(t.1.val.val+1-1))=_
       rw [Fintype.sum_sigma]
-      simp [nextCarry,hi,mul_comm]
-  · letI : IsEmpty (OutGroup (owner C) (size C) i.val) :=
+      simp only [nextCarry, dif_pos hi, Nat.add_sub_cancel, Finset.sum_const,
+        Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+  · let : IsEmpty (OutGroup (owner C) (size C) i.val) :=
       ⟨fun j => by
         have hj := j.val.1.isLt
         have H : j.val.1.val=i.val+1 := j.property.1
@@ -127,28 +141,33 @@ theorem total_count (C : Counts s) :
   rw [Fintype.sum_sigma]
   apply Finset.sum_congr rfl
   intro i _
-  change (∑ t : Block C i,t.1.val+1)=_
-  rw [Fintype.sum_sigma]
-  simp [marks,mul_comm]
+  calc
+    _ = ∑ t : Block C i, (t.1.val + 1) := by
+      apply Finset.sum_congr rfl
+      intro t _
+      rfl
+    _ = _ := by
+      rw [Fintype.sum_sigma]
+      simp [marks, Nat.mul_comm]
 
 def inBound (C : Counts s) (i : Fin s) (G : ℕ) : Prop :=
-  ∀ j : Fin 6,0<C i j → j.val+1≤G
+  ∀ j : Fin 6,0 < C i j → j.val+1 ≤ G
 
 def outBound (C : Counts s) (i : Fin s) (G : ℕ) : Prop :=
-  if h : i.val+1<s then ∀ j : Large,0<C ⟨i.val+1,h⟩ j.val → j.val.val+1≤G
+  if h : i.val+1 < s then ∀ j : Large,0 < C ⟨i.val+1,h⟩ j.val → j.val.val+1 ≤ G
   else True
 
 theorem own_bound (C : Counts s) (i : Fin s) (G : ℕ) (h : inBound C i G)
-    (j : OwnGroup (owner C) i.val) : size C j.val≤G := by
+    (j : OwnGroup (owner C) i.val) : size C j.val ≤ G := by
   rcases j with ⟨⟨b,⟨l,t⟩⟩,hb⟩
   have he : b=i := Fin.ext hb
   subst b
   exact h l (Nat.zero_lt_of_lt t.isLt)
 
 theorem out_bound (C : Counts s) (i : Fin s) (G : ℕ) (h : outBound C i G)
-    (j : OutGroup (owner C) (size C) i.val) : size C j.val≤G := by
+    (j : OutGroup (owner C) (size C) i.val) : size C j.val ≤ G := by
   rcases j with ⟨⟨b,⟨l,t⟩⟩,hb,hl⟩
-  have hi : i.val+1<s := by have H := b.isLt; change b.val=i.val+1 at hb; omega
+  have hi : i.val+1 < s := by have H := b.isLt; change b.val=i.val+1 at hb; omega
   have he : b=(⟨i.val+1,hi⟩ : Fin s) := Fin.ext hb
   subst b
   unfold outBound at h
@@ -158,15 +177,15 @@ theorem out_bound (C : Counts s) (i : Fin s) (G : ℕ) (h : outBound C i G)
 /-- Finite structured-rank chart test. Fin (H+1) ranges exactly over
 all possible ranks; proof soundness below removes the finite indices. -/
 def exactCost (k u G H E : ℕ) : Prop :=
-  ∀ c x y z : Fin (H+1),c.val+x.val+y.val+z.val≤H → c.val≤k →
+  ∀ c x y z : Fin (H+1),c.val+x.val+y.val+z.val ≤ H → c.val ≤ k →
     (G=1 → c.val=0) →
-    x.val≤k-c.val → x.val≤u → y.val≤k-c.val → y.val≤u →
-    z.val≤u-x.val → z.val≤u-y.val →
-    StructuredMinrankCover.cost k u G c.val x.val y.val z.val≤E
+    x.val ≤ k-c.val → x.val ≤ u → y.val ≤ k-c.val → y.val ≤ u →
+    z.val ≤ u-x.val → z.val ≤ u-y.val →
+    StructuredMinrankCover.cost k u G c.val x.val y.val z.val ≤ E
 
 def closedCost (k u G H E : ℕ) : Prop :=
-  1≤G ∧ H≤k ∧ H≤2*u ∧ 2*G-1≤k-H ∧
-    (H:ℤ)*((k:ℤ)+2*u)-(3*(H:ℤ)^2+3)/4≤E
+  1 ≤ G ∧ H ≤ k ∧ H ≤ 2*u ∧ 2*G-1 ≤ k-H ∧
+    (H:ℤ)*((k:ℤ)+2*u)-(3*(H:ℤ)^2+3)/4 ≤ E
 
 def numeric (C : Counts s) (m : ℕ) (i : Fin s) (Gin Gout H : ℕ) : Prop :=
   let n := marks C i
@@ -174,11 +193,11 @@ def numeric (C : Counts s) (m : ℕ) (i : Fin s) (Gin Gout H : ℕ) : Prop :=
   let r := expected (2*s) m
   let u := m-n
   let E := r-q-n
-  n≤m ∧ q≤m ∧ inBound C i Gin ∧ outBound C i Gout ∧
-    (u+Gin)^2-Gin≤E ∧
-    2*(m*m-r)+incoming C i≤n*(2*m-2)+nextCarry C i ∧
-    0<H ∧ H≤m ∧ 2*Gout-1≤H+1 ∧
-    (H*(2*m-H)≤r-q ∨ closedCost n u Gin H E ∨ exactCost n u Gin H E)
+  n ≤ m ∧ q ≤ m ∧ inBound C i Gin ∧ outBound C i Gout ∧
+    (u+Gin)^2-Gin ≤ E ∧
+    2*(m*m-r)+incoming C i ≤ n*(2*m-2)+nextCarry C i ∧
+    0 < H ∧ H ≤ m ∧ 2*Gout-1 ≤ H+1 ∧
+    (H*(2*m-H) ≤ r-q ∨ closedCost n u Gin H E ∨ exactCost n u Gin H E)
 
 instance (k u G H E : ℕ) : Decidable (exactCost k u G H E) := by
   unfold exactCost
@@ -230,7 +249,7 @@ theorem actual_gate (C : Counts s) (m : ℕ) (i : Fin s) (Gin Gout H : ℕ)
 /-- A compact arithmetic certificate proves the exact original
 bounded-square statement by the actual group-label construction. -/
 theorem bounded_of_numeric (C : Counts s) (m : ℕ)
-    (Gin Gout H : Fin s → ℕ) (ha : 8≤2*s) (hm : 2*s≤m)
+    (Gin Gout H : Fin s → ℕ) (ha : 8 ≤ 2*s) (hm : 2*s ≤ m)
     (hr : (∑ i,marks C i)=expected (2*s) m)
     (hg : ∀ i,numeric C m i (Gin i) (Gout i) (H i)) :
     BoundedSquare (2*s) m := by
@@ -251,7 +270,7 @@ def parameter (s j : ℕ) (rows : Array (Array ℕ)) : Fin s → ℕ :=
 
 /-- Columns 0..5 are group multiplicities; 6,7,8 are Gin,Gout,H. -/
 theorem bounded_of_rows (s m : ℕ) (rows : Array (Array ℕ))
-    (ha : 8≤2*s) (hm : 2*s≤m)
+    (ha : 8 ≤ 2*s) (hm : 2*s ≤ m)
     (hr : (∑ i,marks (counts s rows) i)=expected (2*s) m)
     (hg : ∀ i,numeric (counts s rows) m i
       (parameter s 6 rows i) (parameter s 7 rows i) (parameter s 8 rows i)) :

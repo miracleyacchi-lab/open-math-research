@@ -1,0 +1,3 @@
+# Desktop diagnostic repair, 13:10 JST
+
+Issue #2 report 04:10:10 UTC at 4531cf3ba667e213c40e8190a450f2a18cdbef22: 599 checked, 3 build failures, 458 blocked, 511 resource-deferred. Replace dependent-cardinality sum `change` by explicit pointwise transport; normalize multiplication order; use a direct finite sum decomposition in even tail instead of unfolding an equivalence under simp; avoid decide on open variables, and use an independent successor-bound proof for dependent substitution. Repair comparison spacing in OddSeededLiteral and OddCountSchedule. Exact public statements unchanged; all proof edits are candidates pending strict verification. No verified source deliberately split, no axioms or weakening. Resource-deferred proofs still require separate repairs.
