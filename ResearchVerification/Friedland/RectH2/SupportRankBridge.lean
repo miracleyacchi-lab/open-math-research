@@ -63,6 +63,7 @@ theorem support_rank_identity (b : Basis J ℂ E)
       (Pi.basisFun ℂ (I × W)) b,Matrix.toLin_toMatrix,← outside_ker]
   exact (outsideMap C₀ S).finrank_range_add_finrank_ker
 
+omit [DecidableEq I] [DecidableEq W] in
 /-- Clearing a common NONZERO denominator does not change the
 support dimension. This makes the polynomial rank calculation
 apply to the actual rational chart on its domain of definition. -/
