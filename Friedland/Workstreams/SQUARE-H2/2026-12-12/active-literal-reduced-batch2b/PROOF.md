@@ -1,0 +1,3 @@
+# Active 22x26 memory repair
+
+Correct the persisted generator's numeric parser escaping and use its exact pure calculation to reconstruct the original literal plan factors. Normalize own long axes by invertible basis completion, select original residual equation rows and independently rebuild and check every pivot of each selected square minor. All 11 prior rank modules in the desktop report are resource-deferred. The active sources replace full dense elimination with exact packed unit certificates on reduced coordinates; the unconditional BoundedSquare endpoint is preserved. No original checked input changed. External rank audit only; strict Lean validation and measured memory remain pending.
