@@ -1,0 +1,182 @@
+import ResearchVerification.Friedland.RectH2.LeftKernel
+import ResearchVerification.Friedland.RectH2.SharedWeightOpen
+
+/-! Original 206ad431 §3.1–3.2. The already proved disjoint-support
+left-stack witness works at EVERY fixed distinct nonzero node tuple.
+Clear the inverse determinant using the same actual alpha weights;
+then obtain a nonzero polynomial enforcing both invertibility and
+full left stacked rank. The label equivalence only orders the
+left chart; the polynomial variables remain the original weights. -/
+namespace ResearchVerification.Friedland.RectH2.LeftRankOpen
+
+open Matrix Module MvPolynomial WeightedMoments
+open scoped BigOperators
+variable {G I J : Type} [Fintype G] [DecidableEq G]
+
+abbrev AParam (I J G : Type) := SharedWeightOpen.Alpha I J G
+
+noncomputable def leftEvalPoly (s : G → ℕ) (e : I ⊕ J ≃ Index s 1)
+    (x : I ⊕ J → ℂ) :
+    Matrix (Index s 1) (Index s 1) (MvPolynomial (AParam I J G) ℂ) :=
+  fun i j => MvPolynomial.X (e.symm i,j.1) *
+    MvPolynomial.C ((x (e.symm i))⁻¹*(x (e.symm i))^j.2.val)
+
+noncomputable def leftAlpha (s : G → ℕ) (e : I ⊕ J ≃ Index s 1)
+    (a : AParam I J G → ℂ) : Index s 1 → G → ℂ :=
+  fun i g => a (e.symm i,g)
+
+theorem eval_leftEvalPoly (s : G → ℕ) (e : I ⊕ J ≃ Index s 1)
+    (x : I ⊕ J → ℂ) (a : AParam I J G → ℂ) :
+    (leftEvalPoly s e x).map (eval a) =
+      evaluation s 1 (x ∘ e.symm) (leftAlpha s e a) := by
+  apply Matrix.ext
+  intro i j
+  simp only [Matrix.map_apply,leftEvalPoly,map_mul,eval_X,eval_C,
+    evaluation,Function.comp_apply,leftAlpha]
+  ring
+
+noncomputable def leftDet (s : G → ℕ) (e : I ⊕ J ≃ Index s 1)
+    (x : I ⊕ J → ℂ) : MvPolynomial (AParam I J G) ℂ :=
+  (leftEvalPoly s e x).det
+
+theorem eval_leftDet (s : G → ℕ) (e : I ⊕ J ≃ Index s 1)
+    (x : I ⊕ J → ℂ) (a : AParam I J G → ℂ) :
+    eval a (leftDet s e x) =
+      (evaluation s 1 (x ∘ e.symm) (leftAlpha s e a)).det := by
+  unfold leftDet
+  rw [RingHom.map_det,RingHom.mapMatrix_apply,eval_leftEvalPoly]
+
+/-- Clear the common determinant in the actual stacked projection. -/
+noncomputable def leftStackPoly (s : G → ℕ)
+    (e : I ⊕ J ≃ Index s 1) (x : I ⊕ J → ℂ) :
+    Matrix (Output s ⊕ Output s) (Index s 1)
+      (MvPolynomial (AParam I J G) ℂ) :=
+  let P := (leftEvalPoly s e x).adjugate.submatrix (rowIndex s 1) id
+  FiniteDeformation.stack P
+    (P * diagonal (fun i => MvPolynomial.C (x (e.symm i))))
+
+private theorem adj_of_left_inverse {N : Type} [Fintype N] [DecidableEq N]
+    (E V : Matrix N N ℂ) (hV : V*E=1) : E.adjugate=E.det • V := by
+  have hEV : E*V=1 := mul_eq_one_comm.mp hV
+  calc
+    E.adjugate = E.adjugate*(E*V) := by rw [hEV,Matrix.mul_one]
+    _ = (E.adjugate*E)*V := by rw [Matrix.mul_assoc]
+    _ = E.det • V := by rw [Matrix.adjugate_mul,Matrix.smul_mul,Matrix.one_mul]
+
+theorem eval_leftStackPoly (s : G → ℕ)
+    (e : I ⊕ J ≃ Index s 1) (x : I ⊕ J → ℂ)
+    (a : AParam I J G → ℂ) (V : Matrix (Index s 1) (Index s 1) ℂ)
+    (hV : V*evaluation s 1 (x ∘ e.symm) (leftAlpha s e a)=1) :
+    (leftStackPoly s e x).map (eval a) =
+      eval a (leftDet s e x) • LeftStackedRank.leftStack s (x ∘ e.symm) V := by
+  classical
+  let P := (leftEvalPoly s e x).adjugate.submatrix (rowIndex s 1) id
+  have hadj : (leftEvalPoly s e x).adjugate.map (eval a) =
+      eval a (leftDet s e x) • V := by
+    rw [(eval a).map_adjugate,eval_leftEvalPoly,eval_leftDet]
+    exact adj_of_left_inverse _ V hV
+  have hP : P.map (eval a) = eval a (leftDet s e x) • projection s 1 V := by
+    apply Matrix.ext
+    intro i j
+    exact congrArg (fun M : Matrix (Index s 1) (Index s 1) ℂ =>
+      M (rowIndex s 1 i) j) hadj
+  have hD : (diagonal (fun i : Index s 1 =>
+      (MvPolynomial.C (x (e.symm i)) : MvPolynomial (AParam I J G) ℂ))).map (eval a) =
+      diagonal (x ∘ e.symm) := by
+    ext i j
+    by_cases hij : i=j <;> simp [hij]
+  have hPD : (P*diagonal (fun i : Index s 1 =>
+      MvPolynomial.C (x (e.symm i)))).map (eval a) =
+      eval a (leftDet s e x) • (projection s 1 V * diagonal (x ∘ e.symm)) := by
+    rw [Matrix.map_mul,hP,hD,Matrix.smul_mul]
+  apply Matrix.ext
+  intro i j
+  cases i with
+  | inl i => exact congrArg (fun M : Matrix (Output s) (Index s 1) ℂ => M i j) hP
+  | inr i => exact congrArg (fun M : Matrix (Output s) (Index s 1) ℂ => M i j) hPD
+
+/-- The actual witness is available at ANY fixed distinct nonzero nodes.
+The resulting polynomial uses only the original alpha variables. -/
+theorem exists_left_rank_open (s : G → ℕ) (e : I ⊕ J ≃ Index s 1)
+    (x : I ⊕ J → ℂ) (hx : Function.Injective x) (hn : ∀ i,x i≠0) :
+    ∃ Q : MvPolynomial (AParam I J G) ℂ, Q≠0 ∧
+      ∀ a : AParam I J G → ℂ, eval a Q≠0 →
+        ∃ V : Matrix (Index s 1) (Index s 1) ℂ,
+          V*evaluation s 1 (x ∘ e.symm) (leftAlpha s e a)=1 ∧
+          (LeftStackedRank.leftStack s (x ∘ e.symm) V).rank =
+            2*Fintype.card (Output s) := by
+  classical
+  let z := x ∘ e.symm
+  let a₀ : AParam I J G → ℂ := fun q =>
+    EvaluationChart.supportWeights s 1 (Equiv.refl (Index s 1)) (e q.1) q.2
+  have ha₀ : leftAlpha s e a₀ =
+      EvaluationChart.supportWeights s 1 (Equiv.refl (Index s 1)) := by
+    funext i g
+    simp [leftAlpha,a₀]
+  obtain ⟨V₀,hV₀⟩ := EvaluationChart.support_left_inverse s 1
+    (Equiv.refl (Index s 1)) z (hx.comp e.symm.injective) (fun i => hn (e.symm i))
+  have hV₀' : V₀*evaluation s 1 z (leftAlpha s e a₀)=1 := by
+    rw [ha₀]
+    exact hV₀
+  have hdet₀ : eval a₀ (leftDet s e x)≠0 := by
+    rw [eval_leftDet]
+    exact Matrix.det_ne_zero_of_left_inverse hV₀'
+  have hdet : leftDet s e x≠0 := by
+    intro hz
+    exact hdet₀ (by rw [hz,map_zero])
+  have hr₀ : ((leftStackPoly s e x).map (eval a₀)).rank =
+      2*Fintype.card (Output s) := by
+    rw [eval_leftStackPoly s e x a₀ V₀ hV₀',
+      Matrix.rank_smul_of_mem_nonZeroDivisors _ (mem_nonZeroDivisors_of_ne_zero hdet₀)]
+    exact LeftStackedRank.left_stack_full_rank s (Equiv.refl (Index s 1))
+      z (fun i => hn (e.symm i)) V₀ hV₀
+  obtain ⟨D,hD,hbound⟩ := GenericRankOpen.rank_bound_polynomial
+    (leftStackPoly s e x) a₀
+  refine ⟨leftDet s e x*D,mul_ne_zero hdet hD,?_⟩
+  intro a ha
+  rw [map_mul] at ha
+  have hdet' := (mul_ne_zero_iff.mp ha).1
+  let E := evaluation s 1 z (leftAlpha s e a)
+  have hE : E.det≠0 := by
+    rw [← eval_leftDet s e x a]
+    exact hdet'
+  let V := E⁻¹
+  have hV : V*E=1 := Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hE)
+  refine ⟨V,hV,?_⟩
+  have hr := hbound a (mul_ne_zero_iff.mp ha).2
+  rw [hr₀,eval_leftStackPoly s e x a V hV,
+    Matrix.rank_smul_of_mem_nonZeroDivisors _ (mem_nonZeroDivisors_of_ne_zero hdet')] at hr
+  apply le_antisymm _ hr
+  simpa only [Fintype.card_sum,two_mul] using
+    (Matrix.rank_le_height (LeftStackedRank.leftStack s z V))
+
+/-- Once the generic left stack has full rank, the same selected
+columns give its exact kernel, not only at the disjoint witness. -/
+theorem exact_generic_left_kernel (s : G → ℕ) (x : Index s 1 → ℂ)
+    (alpha : Index s 1 → G → ℂ) (V : Matrix (Index s 1) (Index s 1) ℂ)
+    (hV : V*evaluation s 1 x alpha=1)
+    (hr : (LeftStackedRank.leftStack s x V).rank=2*Fintype.card (Output s)) :
+    LinearMap.ker (LeftStackedRank.leftStack s x V).mulVecLin =
+      LinearMap.range (columns s 1 x alpha).mulVecLin := by
+  classical
+  let A := (LeftStackedRank.leftStack s x V).mulVecLin
+  let B := (columns s 1 x alpha).mulVecLin
+  have hsub : LinearMap.range B ≤ LinearMap.ker A := by
+    rintro _ ⟨v,rfl⟩
+    apply LinearMap.mem_ker.mpr
+    change (LeftStackedRank.leftStack s x V).mulVec ((columns s 1 x alpha).mulVec v)=0
+    rw [Matrix.mulVec_mulVec,LeftKernel.annihilates_columns s x alpha V hV,Matrix.zero_mulVec]
+  have hA : finrank ℂ (LinearMap.range A)=2*Fintype.card (Output s) := hr
+  have hB : finrank ℂ (LinearMap.range B)=Fintype.card (Input s) := by
+    have hi : Function.Injective B := LeftKernel.columns_injective s 1 x alpha V hV
+    rw [LinearMap.finrank_range_of_inj hi,Module.finrank_fintype_fun_eq_card]
+  have H := A.finrank_range_add_finrank_ker
+  rw [hA,Module.finrank_fintype_fun_eq_card,LeftKernel.left_cardinality] at H
+  exact (Submodule.eq_of_le_of_finrank_eq hsub (by omega)).symm
+
+#print axioms eval_leftEvalPoly
+#print axioms eval_leftDet
+#print axioms eval_leftStackPoly
+#print axioms exists_left_rank_open
+#print axioms exact_generic_left_kernel
+end ResearchVerification.Friedland.RectH2.LeftRankOpen
