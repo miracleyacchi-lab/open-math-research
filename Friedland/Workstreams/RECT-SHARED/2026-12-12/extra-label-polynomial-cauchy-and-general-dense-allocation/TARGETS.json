@@ -1,0 +1,60 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "result_type": "general_extra_label_polynomial_cauchy_and_dense_twolevel_allocation",
+  "mathematical_status": "Symbolic sufficient local repair theorems for arbitrary dimensions within equal-floor Laurent range; exact polynomial-Cauchy maximal rank when degree>=receiver count; arbitrary dense-deficit two-level allocation criterion exact within support architecture. No new special affine families. Both global targets open.",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "dependencies": [
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/partial-laurent-pole-repair-moving-ratios/PROOF.md",
+      "commit": "b2e8c89068627f75458d57a1ae0e8d33caf1e936",
+      "blob": "b4d26c5f59b65df80741019509af4357040b8c32",
+      "role": "actual weighted Laurent bases and anti-diagonal kernel/cokernel; right detector and interpolation"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/partial-normal-jet-and-peeled-bridge/PROOF.md",
+      "commit": "65f284abd76fcba91df587e9092842132df31bc4",
+      "blob": "55af2c5e4bbd2cc43b35d400b417f3aaa744590a",
+      "role": "actual Loewner deformation and shared diagonal completion"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-11/four-pole-private-pivot-and-mixed-grid/PROOF.md",
+      "blob": "233e0876510e6609240c1a85af72ddf63030419c",
+      "role": "exact dense mixed-arm rank"
+    },
+    {
+      "path": "Friedland/Workstreams/RECT-SHARED/2026-12-12/prescribed-slack-two-level-dense-gluing/PROOF.md",
+      "blob": "6b539b13cad575181ee3cc39c22cc248b7978f5f",
+      "role": "two-level common factor support; generalized integer allocation"
+    }
+  ],
+  "verification": {
+    "cauchy_constructed_ranks": 4050,
+    "root_selection_profiles": 1450,
+    "partial_profiles": 27,
+    "partial_prime_checks": 54,
+    "literal_partial_checks": 24,
+    "dense_global_checks": 24,
+    "dense_local_full": 50,
+    "dense_local_total": 52,
+    "primes": [
+      1009,
+      1013
+    ],
+    "named_H2_comparison": {
+      "all": 497502,
+      "prior": 492674,
+      "added_linear": 524,
+      "added_union": 999,
+      "slack1_prior": 112,
+      "slack1_added": 8,
+      "slack1_total": 127
+    },
+    "archive_sha256": "01cf330a6f846ed4cc6a42842e3a29ad53168969b50cab8ddbbbb21802f843a5"
+  }
+}
