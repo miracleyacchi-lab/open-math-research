@@ -24,7 +24,7 @@ def block (i : Fin (2*s)) : ℕ := i.val/2
 
 def first (b : Fin s) : Fin 2 ≃ {i : Fin (2*s) // block i=b.val} where
   toFun l := ⟨⟨2*b.val+l.val,by have hb := b.isLt; have hl := l.isLt; omega⟩,
-    by unfold block; have hl := l.isLt; omega⟩
+    by change (2*b.val+l.val)/2=b.val; have hl := l.isLt; omega⟩
   invFun i := ⟨i.val.val%2,Nat.mod_lt _ (by decide)⟩
   left_inv := by
     intro i
@@ -93,7 +93,6 @@ theorem pair_local_witness (b g : G → ℕ) (a m i : ℕ)
   have hq : Fintype.card (Σ j : O,L j)=q := Nat.card_eq_fintype_card.symm
   have he : Fintype.card ExtT=e := by
     rw [← Nat.card_eq_fintype_card]
-    change Nat.card ExtT=_
     have h := Nat.card_congr (partition b g i)
     rw [Nat.card_sum,Nat.card_sum,hr] at h
     change n+(Nat.card ExtT+q)=SquareWidthAnchors.expected a m at h

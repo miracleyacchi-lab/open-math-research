@@ -16,7 +16,7 @@ def block (i : Fin (2*s+1)) : ℕ := (i.val-1)/2
 /-- The first three coordinates are the actual head block. -/
 def head (hs : 1≤s) : Fin 3 ≃ {j : Fin (2*s+1) // block j=0} where
   toFun j := ⟨⟨j.val,by have h := j.isLt; omega⟩,by
-    unfold block
+    change (j.val-1)/2=0
     have h := j.isLt
     omega⟩
   invFun j := ⟨j.val.val,by have h := j.property; unfold block at h; omega⟩
@@ -31,7 +31,7 @@ def pair (i : Fin s) (hi : 0<i.val) :
     have h := i.isLt
     have hl := l.isLt
     omega⟩,by
-    unfold block
+    change (2*i.val+1+l.val-1)/2=i.val
     have hl := l.isLt
     omega⟩
   invFun j := ⟨(j.val.val-1)%2,Nat.mod_lt _ (by decide)⟩
