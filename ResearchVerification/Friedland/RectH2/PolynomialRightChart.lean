@@ -29,6 +29,7 @@ noncomputable def polyChart (t : H → ℕ) : Matrix (Nodes t) (Nodes t) (R t) :
 noncomputable def chartDet (t : H → ℕ) : R t :=
   (polyChart t).det
 
+set_option maxHeartbeats 4000000 in
 theorem eval_polyChart (t : H → ℕ) (p : Param t → ℂ)
     (hn : ∀ n, node t p n ≠ 0) :
     (polyChart t).map (eval p) =
@@ -94,7 +95,7 @@ theorem eval_inverseNumerator (t : H → ℕ) (p : Param t → ℂ)
       (diagonal (fun n : Nodes t => (MvPolynomial.X (.inl n) : R t))).map (eval p) =
         diagonal (node t p) := by
     ext i j
-    by_cases h : i=j <;> simp [Matrix.diagonal_apply,h,node]
+    by_cases h : i=j <;> simp [h,node]
   have hEV : E * V = 1 := mul_eq_one_comm.mp hV
   have hD : eval p (chartDet t) = W.det := eval_chartDet t p
   unfold inverseNumerator
@@ -113,6 +114,7 @@ noncomputable def diagonalNumerator (s : G → ℕ) (t : H → ℕ)
     (∑ j : Output t, C (A ⟨g,a⟩ j) *
       inverseNumerator t (rowIndex t 0 j) n)
 
+set_option maxHeartbeats 4000000 in
 theorem eval_diagonalNumerator (s : G → ℕ) (t : H → ℕ)
     (p : Param t → ℂ) (hn : ∀ n, node t p n ≠ 0)
     (V : Matrix (Nodes t) (Nodes t) ℂ)
