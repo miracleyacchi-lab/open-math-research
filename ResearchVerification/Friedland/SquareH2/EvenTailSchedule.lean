@@ -61,12 +61,7 @@ theorem own_counts (d n : ℕ) (h : Bounds d n) (i : Fin (d+1)) :
         intro t _
         rfl
       _ = 2*pairs d i.val+(marks d n i.val-2*pairs d i.val) := by
-        change (∑ t : Fin (pairs d i.val) ⊕ Fin (marks d n i.val-2*pairs d i.val),
-          t.elim (fun _ => 2) (fun _ => 1)) = _
-        rw [Fintype.sum_sum_type]
-        simp only [Sum.elim_inl, Sum.elim_inr, Finset.sum_const, Finset.card_univ,
-          Fintype.card_fin, nsmul_eq_mul, mul_one]
-        omega
+        simp [g,Fintype.sum_sum_type,mul_comm]
       _ = _ := by omega
   · unfold Sin
     calc
@@ -78,13 +73,7 @@ theorem own_counts (d n : ℕ) (h : Bounds d n) (i : Fin (d+1)) :
         intro t _
         rfl
       _ = _ := by
-        change (∑ t : Fin (pairs d i.val) ⊕ Fin (marks d n i.val-2*pairs d i.val),
-          t.elim (fun _ => 2) (fun _ => 1) *
-            (t.elim (fun _ => 2) (fun _ => 1)-1)) = _
-        rw [Fintype.sum_sum_type]
-        simp only [Sum.elim_inl, Sum.elim_inr, Finset.sum_const, Finset.card_univ,
-          Fintype.card_fin, nsmul_eq_mul]
-        omega
+        simp [g,Fintype.sum_sum_type,mul_comm]
 
 noncomputable def nextGroups (i : Fin (d+1)) (hi : i.val < d) :
     Fin (pairs d (i.val+1)) ≃ OutGroup (b (d:=d) (n:=n)) g i.val :=

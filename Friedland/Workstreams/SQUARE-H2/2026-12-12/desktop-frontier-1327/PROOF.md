@@ -1,0 +1,3 @@
+# 13:27 desktop diagnostics
+
+Issue #2 at 04:27:26 UTC on 0145b85: 613 checked, 2 build failures, 337 blocked, 511 resource-deferred. Previous OddSeededLiteral failure no longer listed. EvenCountSchedule two positive outgoing sums need only multiplication commutativity, not ring normalization through dependent Fin proof terms. Use explicit pointwise Nat.mul_comm. EvenTailSchedule two explicit finite sums still cause omega cast atom duplication; reuse the same direct simp pattern already used for point_count, without expanding the equivalence. Both exact statements unchanged. No new kernel success claimed. Strict recheck pending; avoid retrying older inputs.

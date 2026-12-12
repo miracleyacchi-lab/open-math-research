@@ -111,7 +111,11 @@ theorem out_counts (C : Counts s) (i : Fin s) :
           rfl
         _ = _ := by
           rw [Fintype.sum_sigma]
-          simp [nextSize, hi, Nat.mul_comm]
+          simp only [nextSize, dif_pos hi, Finset.sum_const,
+            Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+          apply Finset.sum_congr rfl
+          intro j _
+          exact Nat.mul_comm _ _
     · unfold Sout
       rw [← e.sum_comp (fun t => size C t.val*(size C t.val-1))]
       change (∑ t : (Σ j : Large,Fin (C ⟨i.val+1,hi⟩ j.val)),
@@ -121,7 +125,7 @@ theorem out_counts (C : Counts s) (i : Fin s) :
         Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       apply Finset.sum_congr rfl
       intro j _
-      ring
+      exact Nat.mul_comm _ _
   · let : IsEmpty (OutGroup (owner C) (size C) i.val) :=
       ⟨fun j => by
         have hj := j.val.1.isLt
