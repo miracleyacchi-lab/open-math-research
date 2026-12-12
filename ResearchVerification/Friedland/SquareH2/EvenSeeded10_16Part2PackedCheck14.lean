@@ -1,4 +1,5 @@
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16Part2FastChecks
+import ResearchVerification.Friedland.SquareH2.PackedUnitReplayTactic1009
 
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded10_16.Part2
 open Matrix PackedRectangular1009
@@ -20,7 +21,9 @@ set_option maxHeartbeats 0 in
 theorem prod112 : rowCheck (1 : Matrix (Fin 114) (Fin 114) (ZMod 1009)) V code 112 := by
   unfold rowCheck V
   rw [PackedChunkedRows1009.rowSum_eq vrows code _ codes.toList fastCode_list]
-  decide +kernel
+  change (Nat.digitsAppend (base 114) 114
+    (PackedChunkedRows1009.dotList 1009 codes.toList (vrows[112]?.getD 0))).map (fun x => x%1009)=_
+  packed_row_close1009 vrows, codes, 112
 
 private def fastDigits113 : ℕ := 291119480241609234939744229056713387326829264324955329610401246246395316809586490648713754134742676599205302506959186222200199724956599959303255379557213227698297696204699211481364683077010498508435302883147131253660949035885626927839195785666857277228529059860540119106048727075382252976192982341916872453173005946121160925226438549741770820
 
@@ -39,6 +42,8 @@ set_option maxHeartbeats 0 in
 theorem prod113 : rowCheck (1 : Matrix (Fin 114) (Fin 114) (ZMod 1009)) V code 113 := by
   unfold rowCheck V
   rw [PackedChunkedRows1009.rowSum_eq vrows code _ codes.toList fastCode_list]
-  decide +kernel
+  change (Nat.digitsAppend (base 114) 114
+    (PackedChunkedRows1009.dotList 1009 codes.toList (vrows[113]?.getD 0))).map (fun x => x%1009)=_
+  packed_row_close1009 vrows, codes, 113
 
 end ResearchVerification.Friedland.SquareH2.EvenSeeded10_16.Part2
