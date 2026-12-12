@@ -153,11 +153,11 @@ theorem simultaneous_maximal_ranks [Fintype L]
     (fun i => ⟨z i,le_rfl⟩)
   exact ⟨x,hx,fun i y => (hz i y).trans (h i)⟩
 
+omit [Fintype I] in
 /-- The precise final symmetry inference: equal-cardinality supports
 are related by permutations of the actual parameter tuple. If each
 specialization for one index can be transported to the other and
 vice versa, their ranks agree at the common maximum. -/
-omit [Fintype I] in
 theorem equal_rank_at_common_maximum
     (M : L → Matrix I J (MvPolynomial P ℂ)) (x : P → ℂ)
     (hmax : ∀ (i : L) (y : P → ℂ),
