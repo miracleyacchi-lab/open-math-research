@@ -32,6 +32,15 @@ def packedFactor (rows : Array ℕ) (t : Fin r) (j : Fin m) : ℤ :=
 def withFactors (D : ReducedData) (Y Z : Fin r → Fin m → ℤ) : ReducedData :=
   { D with factors := { D.factors with yy := flat Y, zz := flat Z } }
 
+/-- Re-encoding the same long factors leaves the original certificate unchanged. -/
+theorem withFactors_eq (D : ReducedData) (Y Z : Fin r → Fin m → ℤ)
+    (hy : flat Y=D.factors.yy) (hz : flat Z=D.factors.zz) :
+    withFactors D Y Z=D := by
+  cases D with
+  | mk F own coords =>
+    cases F
+    simp_all [withFactors]
+
 theorem y_withFactors (D : ReducedData) (Y Z : Fin r → Fin m → ℤ) :
     yInt (withFactors D Y Z).factors = Y := by
   funext t j

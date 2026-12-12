@@ -1,0 +1,3 @@
+# Active validation and exact re-encoding transport
+
+The previous main commit 7c27eff2 changes actual unverified 16x20 shape/rank sources. Add the reusable withFactors_eq theorem: equality of the two flat long-factor arrays suffices for equality of the original reduced certificate. It allows the 10x16 stored literal coefficients to be re-encoded while retaining the same public rank statements. Trigger one bounded strict offload run for the new generic helpers, triple diagnostic, active 16x20 shape and first old 10x16 packed check. No verification success asserted; later old packed-check source replacements may supersede this initial checkpoint. No change to any verified data module or memory limit.

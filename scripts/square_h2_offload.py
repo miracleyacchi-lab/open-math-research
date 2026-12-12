@@ -24,7 +24,7 @@ ENV = ('lean-toolchain','lakefile.toml','lake-manifest.json',
        'lakefile.lean','leanpkg.toml','scripts/lean_preflight.py')
 MAX_BATCH = 24
 MAX_BYTES = 1024**3
-DEFAULT = ['EvenFixedAllocation','OddHeadScheduleIntegration','OddFixedAllocation']
+DEFAULT = ['ReducedCompactFactors','PackedChunkedRows1009','TripleOvermarkNormalization','EvenLiteralSeeded16_20Shape0','EvenSeeded10_16Part0PackedCheck0']
 
 def run(*cmd, cwd=None):
     return subprocess.check_output(cmd,cwd=cwd,text=True,timeout=180).strip()
