@@ -131,6 +131,7 @@ theorem scalar_open [Fintype I] [Fintype U] [Fintype R]
   ext i j
   have HH := congrFun (congrFun hz (E.symm i)) (E.symm j)
   change M (E (E.symm i)) (E (E.symm j))=0 at HH
+  change M i j = (0 : ℂ)
   simpa only [Equiv.apply_symm_apply] using HH
 
 /-- The structured and sparse gates together imply the full
