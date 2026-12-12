@@ -66,6 +66,29 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p test_square_h2_offload_reuse.py
           python3 scripts/square_h2_offload.py select
+      # The common coverage lemma was a measured single-point failure for
+      # all compact shape jobs. Check it once before starting that matrix.
+      - name: Install Lean for shared coverage prerequisite
+        if: ${{ contains(steps.select.outputs.checks, '"module":"ReducedCoverStripes"') }}
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Strict shared coverage prerequisite
+        if: ${{ contains(steps.select.outputs.checks, '"module":"ReducedCoverStripes"') }}
+        env:
+          LEAN_NUM_THREADS: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          module=ResearchVerification.Friedland.SquareH2.ReducedCoverStripes
+          lake build --wfail "+$module"
+          lake env leanchecker "$module"
   module:
     needs: selection
     if: ${{ !github.event.repository.private }}
