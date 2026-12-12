@@ -999,6 +999,7 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Rank3
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Shape4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_37Rank4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_76Input
+import ResearchVerification.Friedland.SquareH2.EvenSeeded10_76CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_76Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_76Rank0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_76Shape1
