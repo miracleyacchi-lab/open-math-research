@@ -145,6 +145,13 @@ def changed_push_checks(repo):
             for name in names: describe(repo,name)
             return names
         result=[]
+        # A shared coverage repair must replay the previously failed consumer
+        # and the two compact families, not merely the unrelated default pilot.
+        if source_path(PREFIX+'ReducedCoverStripes') in changed.splitlines():
+            shared=['ReducedCoverStripes','EvenSeeded10_76Shape3']
+            shared += [f'EvenSeeded12_{m}Shape{i}' for m in (145,146) for i in range(6)]
+            for name in shared: describe(repo,name)
+            result.extend(shared)
         for path in changed.splitlines():
             m=re.fullmatch(r'ResearchVerification/Friedland/SquareH2/(EvenSeeded(?:10_(?:16Part[0-4]FastChecks|7[67](?:Shape|Rank)[0-4])|12_12Rank[0-5]|12_14[56](?:Shape|Rank)[0-5])|GridAnchor11Input)\.lean',path)
             if m:

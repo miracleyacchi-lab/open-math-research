@@ -43,6 +43,8 @@ theorem covers_of_codes {r m : ℕ}
     simpa only [Array.length_toList,List.length_map] using H
   · intro i hi hj
     rw [List.getElem_ofFn]
+    -- Use explicit getElem: the unparenthesized indexed notation here
+    -- was parsed as Array.toSubarray by the pinned Lean elaborator.
     have he : D.coords[i]? = some (rowCode m (getElem l i hj)).val := by
       rw [ha,List.getElem?_toArray,List.getElem?_map,List.getElem?_eq_getElem hj]
       rfl
