@@ -1,0 +1,107 @@
+name: Square H2 generated reduced block (strict pilot)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/square-h2-generated-reduced.yml'
+      - 'scripts/generate_square_h2_reduced.mjs'
+  workflow_dispatch:
+    inputs:
+      case:
+        description: 'Retained normalized even-square plan'
+        type: string
+        default: 'EvenSeeded10_23'
+      block:
+        description: 'Zero-based local block'
+        type: string
+        default: '0'
+permissions:
+  contents: read
+concurrency:
+  group: square-h2-generated-reduced-${{ github.sha }}-${{ inputs.case || 'EvenSeeded10_23' }}-${{ inputs.block || '0' }}
+  cancel-in-progress: false
+jobs:
+  generated:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: '1'
+      PLAN: ${{ inputs.case || 'EvenSeeded10_23' }}
+      BLOCK: ${{ inputs.block || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify original source inventory and generator syntax
+        run: |
+          set -euo pipefail
+          python3 scripts/lean_preflight.py --json
+          node --check scripts/generate_square_h2_reduced.mjs
+      - name: Restore existing dependencies
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Install pinned Lean and Mathlib
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Generate exact retained coefficients and modular product evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/reduced-evidence"
+          mkdir -p "$evidence"
+          node scripts/generate_square_h2_reduced.mjs --case "$PLAN" --block "$BLOCK" --stage --manifest "$evidence/manifest.json" | tee "$evidence/generator.log"
+      - name: Strict build and kernel replay by bounded checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/reduced-evidence"
+          ns=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["blocks"][0]["target"][:-4])' "$evidence/manifest.json")
+          check() {
+            local module="$1"
+            local key="${module##*.}"
+            /usr/bin/time -v lake build --wfail "+$module" 2>&1 | tee "$evidence/$key.build.log" || return $?
+            /usr/bin/time -v lake env leanchecker "$module" 2>&1 | tee "$evidence/$key.kernel.log" || return $?
+            echo "CHECKPOINT_KERNEL_OK $module"
+          }
+          # Shape and the first product are independent checks. No old active
+          # module is replaced; the generated inputs are transient.
+          status=0
+          (set -e; check "${ns}Shape") || status=1
+          (check "${ns}Common" && check "${ns}Check0") || status=1
+          if (( status != 0 )); then exit 1; fi
+          count=$(python3 -c 'import json,sys; print((json.load(open(sys.argv[1]))["blocks"][0]["dimension"]+7)//8)' "$evidence/manifest.json")
+          for ((i=1;i<count;i++)); do check "${ns}Check$i"; done
+          check "${ns}Unit"
+          printf 'import %sUnit\n#print axioms %s.norm\n#print axioms %s.cover\n#print axioms %s.unit\n' "$ns" "$ns" "$ns" "$ns" > "$RUNNER_TEMP/GeneratedReducedAxioms.lean"
+          lake env lean "$RUNNER_TEMP/GeneratedReducedAxioms.lean" | tee "$evidence/axioms.log"
+          python3 - "$evidence/axioms.log" "$ns" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          for d in ("norm","cover","unit"):
+              name=sys.argv[2]+"."+d
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",s,re.S)
+              if m:
+                  assert {x.strip() for x in m.group(1).split(",") if x.strip()} <= {"propext","Classical.choice","Quot.sound"},name
+              else:
+                  assert name+"' does not depend on any axioms" in s,name
+              print("TARGET_AXIOM_ALLOWLIST_OK",name)
+          PY
+          echo "GENERATED_LOCAL_BLOCK_KERNEL_OK $ns" | tee "$evidence/success.txt"
+      - name: Upload compact evidence and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-reduced-evidence-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reduced-evidence/
+          if-no-files-found: warn
+          retention-days: 7
