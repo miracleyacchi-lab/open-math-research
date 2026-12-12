@@ -71,7 +71,7 @@ theorem spike_numerator (t : ℕ) (i : Node t) :
   classical
   unfold numericNumerator
   rw [spike_nodal]
-  simp only [spike,if_pos rfl,one_pow,mul_one,Polynomial.coeff_X_pow]
+  simp only [spike,Polynomial.coeff_X_pow]
   rw [Finset.sum_eq_single (Fin.last t)]
   · simp
   · intro j _ hj
