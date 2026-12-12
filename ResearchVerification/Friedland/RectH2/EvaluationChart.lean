@@ -52,7 +52,12 @@ theorem support_injective (s : G → ℕ) (extra : ℕ)
         simp [evaluation,supportWeights,hn,Ne.symm hh]
       · simp
     rw [hsum] at H
-    simp only [evaluation,supportWeights,hn,if_pos rfl,one_mul,mul_assoc] at H
+    have heval (b : Fin (3*s g+1+extra)) :
+        evaluation s extra x (supportWeights s extra e) n ⟨g,b⟩ =
+          (x n)⁻¹ * (x n)^b.val := by
+      change (if (e n).1=g then (1:ℂ) else 0) * (x n)⁻¹ * (x n)^b.val = _
+      rw [if_pos hn,one_mul]
+    simp_rw [heval,mul_assoc] at H
     rw [← Finset.mul_sum] at H
     exact (mul_eq_zero.mp H).resolve_left (inv_ne_zero (hnz n))
   have hz : coeff=0 := Matrix.eq_zero_of_forall_index_sum_pow_mul_eq_zero hi he
