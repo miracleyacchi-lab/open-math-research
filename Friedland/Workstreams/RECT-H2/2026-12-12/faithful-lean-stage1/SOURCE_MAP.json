@@ -1,0 +1,69 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "canonical_paper_blob": "4bbee2c4a964851f27cf6274c9483f07b2e75883",
+  "canonical_paper_commit": "2c864453cf1c21eb6a62743121b5834ac26ce89e",
+  "status": "Lean source candidates; no strict compilation or kernel replay yet",
+  "modules": [
+    {
+      "module": "ResearchVerification.Friedland.RectH2.ExactTarget",
+      "paper": "§0, §6 last paragraph",
+      "declarations": [
+        "expected",
+        "expected_eq",
+        "ActualSpan",
+        "BoundedWitness",
+        "H2Exact",
+        "bounded_of_complex",
+        "exact_of_complex"
+      ],
+      "reuses": "BoundedGrid.bounded_of_witness"
+    },
+    {
+      "module": "ResearchVerification.Friedland.RectH2.LocalParameters",
+      "paper": "§1, §5, §6",
+      "declarations": [
+        "signed_identities",
+        "NarrowChart",
+        "classify",
+        "joint_capacity"
+      ]
+    },
+    {
+      "module": "ResearchVerification.Friedland.RectH2.NarrowStrip",
+      "paper": "§6 and pinned narrow-strip paper §5",
+      "declarations": [
+        "rank_budget",
+        "adjacent_rank_upper",
+        "width_gap_le",
+        "not_adjacent",
+        "split"
+      ]
+    },
+    {
+      "module": "ResearchVerification.Friedland.RectH2.SecondaryArithmetic",
+      "paper": "§3, §4.1–4.3",
+      "declarations": [
+        "quotient_at_least_three",
+        "template_bounds",
+        "high_counts",
+        "low_counts",
+        "secondary_defect",
+        "primary_rank_identity",
+        "contraction_dimension"
+      ]
+    }
+  ],
+  "remaining": [
+    "Fourier matching and rank threshold",
+    "castling rank identity",
+    "polynomial evaluation realization",
+    "actual partial Loewner normal",
+    "secondary repair and actual joint pole prescription",
+    "Hall–Rado and finite lifting",
+    "outside-strip full geometric chain",
+    "supported common-factor gluing",
+    "unconditional H2Exact",
+    "official checker/submission"
+  ]
+}

@@ -2932,3 +2932,7 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded12_14CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_17CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_25CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_26CompactLayout
+import ResearchVerification.Friedland.RectH2.ExactTarget
+import ResearchVerification.Friedland.RectH2.LocalParameters
+import ResearchVerification.Friedland.RectH2.NarrowStrip
+import ResearchVerification.Friedland.RectH2.SecondaryArithmetic
