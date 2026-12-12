@@ -70,8 +70,11 @@ theorem entry_withFactors (L : Layout) (D : ReducedData) (b : ℕ)
   rcases c with ⟨t,i|j|k⟩|⟨t,u⟩
   · simp only [entry,entryWith,y_withFactors,z_withFactors]
   · simp only [entry,entryWith,z_withFactors]
+    rfl
   · simp only [entry,entryWith,y_withFactors]
+    rfl
   · simp only [entry,entryWith,y_withFactors,z_withFactors]
+    rfl
 
 theorem normalized_iff (L : Layout) (D : ReducedData) (b : ℕ)
     (hr : 0 < r) (Y Z : Fin r → Fin m → ℤ) :
@@ -82,6 +85,7 @@ theorem normalized_iff (L : Layout) (D : ReducedData) (b : ℕ)
           Z (ownAt D hr j) l=(if l=j then 1 else 0) := by
   unfold normalized
   rw [y_withFactors,z_withFactors]
+  rfl
 
 theorem covers_iff (L : Layout) (D : ReducedData) (b : ℕ)
     (hr : 0 < r) (hm : 0 < m) (Y Z : Fin r → Fin m → ℤ) :
@@ -106,6 +110,7 @@ theorem minor_eq (L : Layout) (D : ReducedData) (b : ℕ)
   funext i j
   unfold EvenReducedCertificate.minor fastMinor reducedEntry
   simp only [entry_withFactors]
+  rfl
 
 #print axioms valueAt_flat
 #print axioms normalized_iff
