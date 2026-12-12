@@ -201,6 +201,17 @@ MODULES = [
       "laurent_divided_diff"
     ],
     ["PartialTangent"]
+  ],
+  [
+    "LaurentProjection",
+    "ResearchVerification.Friedland.RectH2.LaurentProjection",
+    [
+      "actual_weight",
+      "weight_eq",
+      "project_weight",
+      "two_surviving_terms"
+    ],
+    ["LoewnerNormal"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
