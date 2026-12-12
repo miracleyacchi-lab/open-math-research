@@ -1,0 +1,167 @@
+name: Square H2 desktop offload (strict targeted checks)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/square-h2-desktop-offload.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: square-h2-desktop-offload-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  module:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - module: EvenCountSchedule
+            namespace: EvenCountSchedule
+            declarations: 'own_counts out_counts total_count own_bound out_bound actual_gate bounded_of_numeric bounded_of_rows'
+            resource: false
+          - module: EvenTailSchedule
+            namespace: EvenTailSchedule
+            declarations: 'size_bound own_counts out_counts point_count gate bounded_tail bounded_paper_tail'
+            resource: false
+          - module: OddPairScheduleRealization
+            namespace: OddPairScheduleRealization
+            declarations: 'head pair block_lt local_pair bounded_of_head'
+            resource: false
+          - module: OddCountSchedule
+            namespace: OddCountSchedule
+            declarations: 'actual_pair_gate bounded_of_valid_head'
+            resource: false
+          - module: EvenSeeded10_16Shape0
+            namespace: EvenSeeded10_16
+            declarations: 'normalized0 covers0'
+            resource: true
+          - module: EvenSeeded10_16Part0PackedCheck0
+            namespace: EvenSeeded10_16.Part0
+            declarations: 'code0 prod0 code1 prod1 code2 prod2 code3 prod3 code4 prod4 code5 prod5 code6 prod6 code7 prod7'
+            resource: true
+    env:
+      LEAN_NUM_THREADS: '1'
+      MODULE_SUFFIX: ${{ matrix.module }}
+      DECL_NAMESPACE: ${{ matrix.namespace }}
+      DECLARATIONS: ${{ matrix.declarations }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check exact source and dependency pins
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 scripts/lean_preflight.py --json
+          git rev-parse "HEAD:ResearchVerification/Friedland/SquareH2/$MODULE_SUFFIX.lean"
+      - name: Restore existing Lake dependency cache (read only)
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - name: Install pinned Lean and Mathlib cache
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Record runner resources; optional bounded swap for deferred pilot
+        if: ${{ matrix.resource }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          free -h
+          df -h "$RUNNER_TEMP"
+          # Do not assume the hosted runner has more RAM than the desktop.
+          # Use an additional 8 GiB swap only if space allows and the runner permits it.
+          avail=$(df -Pk "$RUNNER_TEMP" | awk 'NR==2{print $4}')
+          if (( avail >= 20*1024*1024 )); then
+            swap="$RUNNER_TEMP/square-h2.swap"
+            if sudo fallocate -l 8G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" && sudo swapon "$swap"; then
+              echo "Additional bounded swap active"
+            else
+              sudo rm -f "$swap"
+              echo "::notice::Extra swap unavailable; continuing with runner limits"
+            fi
+          fi
+          free -h
+      - name: Strict targeted build, kernel replay, explicit declaration axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix=ResearchVerification.Friedland.SquareH2
+          module="$prefix.$MODULE_SUFFIX"
+          ns="$prefix.$DECL_NAMESPACE"
+          evidence="$RUNNER_TEMP/square-h2-evidence"
+          mkdir -p "$evidence"
+          # Never accept a restored project olean in lieu of compiling this exact snapshot.
+          # The dependency packages are retained; only the project's local products are reset.
+          rm -rf .lake/build
+          /usr/bin/time -v lake build --wfail "+$module" 2>&1 | tee "$evidence/build.log"
+          /usr/bin/time -v lake env leanchecker "$module" 2>&1 | tee "$evidence/kernel.log"
+          printf 'import %s\n' "$module" > "$RUNNER_TEMP/ExactTargetAxioms.lean"
+          for d in $DECLARATIONS; do
+            printf '#print axioms %s.%s\n' "$ns" "$d" >> "$RUNNER_TEMP/ExactTargetAxioms.lean"
+          done
+          lake env lean "$RUNNER_TEMP/ExactTargetAxioms.lean" 2>&1 | tee "$evidence/axioms.log"
+          python3 - "$evidence/axioms.log" "$ns" $DECLARATIONS <<'PY'
+          import re, sys
+          s=open(sys.argv[1]).read()
+          for suffix in sys.argv[3:]:
+              name=sys.argv[2]+'.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",s,re.S)
+              if not m:
+                  if name+"' does not depend on any axioms" not in s:
+                      raise SystemExit('missing target axiom report: '+name)
+              elif not {x.strip() for x in m.group(1).split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}:
+                  raise SystemExit('unexpected axioms: '+name)
+              print('TARGET_AXIOM_ALLOWLIST_OK',name)
+          PY
+          lake env lean --version > "$evidence/lean-version.txt"
+          git ls-tree -r HEAD -- ResearchVerification ResearchVerification.lean lean-toolchain lakefile.toml lake-manifest.json scripts/lean_preflight.py > "$evidence/source-tree.txt"
+          # Evidence only, not a PC cache receipt or official proof acceptance.
+          python3 - "$evidence" "$module" "$ns" <<'PY'
+          import hashlib, json, os, pathlib, subprocess, sys
+          root=pathlib.Path(sys.argv[1])
+          module,ns=sys.argv[2:]
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          def git(*args):
+              return subprocess.check_output(['git',*args],text=True).strip()
+          src=module.replace('.','/')+'.lean'
+          result={
+              'schema':'square-h2-ci-evidence-v1',
+              'status':'remote_kernel_checked',
+              'commit':git('rev-parse','HEAD'),
+              'module':module,
+              'source_blob':git('rev-parse','HEAD:'+src),
+              'source_tree_sha256':sha(root/'source-tree.txt'),
+              'pin_blobs':{p:git('rev-parse','HEAD:'+p) for p in ('lean-toolchain','lakefile.toml','lake-manifest.json','scripts/lean_preflight.py')},
+              'declarations':[ns+'.'+d for d in os.environ['DECLARATIONS'].split()],
+              'commands':['lake build --wfail +'+module,'lake env leanchecker '+module],
+              'run_url':os.environ['GITHUB_SERVER_URL']+'/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['GITHUB_RUN_ID'],
+              'run_attempt':os.environ['GITHUB_RUN_ATTEMPT'],
+              'log_sha256':{p.name:sha(p) for p in root.glob('*.log')},
+              'official_status':'not_submitted_by_this_workflow'
+          }
+          (root/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result))
+          PY
+          echo "STRICT_REMOTE_KERNEL_OK $module"
+      - name: Upload diagnostics and evidence (receipt only on strict success)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: square-h2-offload-${{ matrix.module }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/square-h2-evidence/
+          if-no-files-found: warn
+          retention-days: 7
