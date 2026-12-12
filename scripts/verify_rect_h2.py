@@ -401,6 +401,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.LagrangeRightChart",
     ["eval_fin","local_basis_eval","chart_right_inverse","chart_left_inverse","selected_lagrange","selected_off_group","globalGood_nonzero","exists_global_nodes","exists_actual_right_detector"],
     ["DiagonalDetector", "RightStackedRank", "EvaluationChart"]
+  ],
+  [
+    "GenericRankOpen",
+    "ResearchVerification.Friedland.RectH2.GenericRankOpen",
+    ["rank_compression","rank_bound_polynomial","exists_rank_maximum","simultaneous_rank_bounds","simultaneous_maximal_ranks","equal_rank_at_common_maximum"],
+    ["FiniteDeformation"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
