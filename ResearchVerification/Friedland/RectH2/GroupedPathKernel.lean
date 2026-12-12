@@ -17,7 +17,7 @@ noncomputable def pairedLin (s : G → ℕ) (t : H → ℕ) :
     simp only [paired,Matrix.mul_add,Matrix.add_mul]
     abel
   map_smul' c X := by
-    simp only [paired,Matrix.mul_smul,Matrix.smul_mul,smul_add]
+    simp only [paired,Matrix.mul_smul,Matrix.smul_mul,smul_add,RingHom.id_apply]
 
 /-- Every actual kernel element splits into its genuine pair blocks,
 and every family of block kernel elements reassembles uniquely.
@@ -65,7 +65,7 @@ theorem grouped_kernel_dimension (s : G → ℕ) (t : H → ℕ) :
 /-- In the unequal-floor case all left paths are at most as long as
 all right paths, so the actual projected map has trivial kernel. -/
 theorem injective_of_ordered_lengths (s : G → ℕ) (t : H → ℕ)
-    (h : ∀ g j, s g≤t j) : Function.Injective (pairedLin s t) := by
+    (h : ∀ (g : G) (j : H), s g ≤ t j) : Function.Injective (pairedLin s t) := by
   apply LinearMap.ker_eq_bot.mp
   apply Submodule.finrank_eq_zero.mp
   rw [grouped_kernel_dimension]
@@ -74,21 +74,23 @@ theorem injective_of_ordered_lengths (s : G → ℕ) (t : H → ℕ)
 /-- In the opposite ordered case the dimension is the exact sum of
 the nonnegative differences, including zero-length paths. -/
 theorem grouped_kernel_dimension_of_reverse (s : G → ℕ) (t : H → ℕ)
-    (h : ∀ g j, t j≤s g) :
+    (h : ∀ (g : G) (j : H), t j ≤ s g) :
     finrank ℂ (LinearMap.ker (pairedLin s t)) +
         Fintype.card G * (∑ j : H,t j) =
       Fintype.card H * (∑ g : G,s g) := by
   rw [grouped_kernel_dimension]
-  have hp : (∑ g : G, ∑ j : H, (s g-t j)+t j) =
-      ∑ g : G, ∑ j : H,s g := by
-    apply Finset.sum_congr rfl
-    intro g _
-    apply Finset.sum_congr rfl
-    intro j _
-    exact Nat.sub_add_cancel (h g j)
-  simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at hp
-  rw [Finset.sum_mul]
-  simpa [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_comm] using hp
+  calc
+    (∑ g : G, ∑ j : H, (s g-t j)) + Fintype.card G * (∑ j : H,t j) =
+        ∑ g : G, ((∑ j : H, (s g-t j)) + (∑ j : H,t j)) := by
+      rw [Finset.sum_add_distrib]
+      simp [Finset.sum_const,nsmul_eq_mul]
+    _ = ∑ g : G, ∑ j : H, s g := by
+      apply Finset.sum_congr rfl
+      intro g _
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl (fun j _ => Nat.sub_add_cancel (h g j))
+    _ = Fintype.card H * (∑ g : G,s g) := by
+      simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Finset.mul_sum]
 
 #print axioms blockKernelEquiv
 #print axioms grouped_kernel_dimension
