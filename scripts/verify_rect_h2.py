@@ -135,6 +135,36 @@ MODULES = [
       "SecondaryArithmetic",
       "SupportedGluing"
     ]
+  ],
+  [
+    "CastlingIdentity",
+    "ResearchVerification.Friedland.RectH2.CastlingIdentity",
+    [
+      "intersectionEquiv",
+      "fixed_rank_identity",
+      "fixed_castling",
+      "reflected_outer_cut"
+    ],
+    [
+      "SecondaryArithmetic"
+    ]
+  ],
+  [
+    "PathDimensions",
+    "ResearchVerification.Friedland.RectH2.PathDimensions",
+    [
+      "pad_finiteLift",
+      "finiteLift_kernel",
+      "toKernel",
+      "toKernel_bijective",
+      "finiteKernelEquiv",
+      "kernel_dimension",
+      "rank_dimension",
+      "cokernel_dimension"
+    ],
+    [
+      "CanonicalMatrix"
+    ]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
