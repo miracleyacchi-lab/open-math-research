@@ -43,6 +43,7 @@ noncomputable def testLin (C₀ : I → E →ₗ[ℂ] (G → ℂ))
     simp only [map_smul,Pi.smul_apply,smul_eq_mul,Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro g _
+    simp only [RingHom.id_apply]
     ring
 
 noncomputable def testMatrix (b : Basis K ℂ E)
@@ -51,7 +52,7 @@ noncomputable def testMatrix (b : Basis K ℂ E)
   fun i j => ∑ g : G, MvPolynomial.X (Sum.inl i,g) *
     MvPolynomial.C (C₀ i (b j) g)
 
-theorem eval_testMatrix (b : Basis K ℂ E)
+theorem eval_testMatrix [DecidableEq K] (b : Basis K ℂ E)
     (C₀ : I → E →ₗ[ℂ] (G → ℂ)) (a : Alpha I J G → ℂ) :
     (testMatrix (J:=J) b C₀).map (eval a) =
       LinearMap.toMatrix b (Pi.basisFun ℂ I) (testLin C₀ a) := by
