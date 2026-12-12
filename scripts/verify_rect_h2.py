@@ -431,6 +431,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.ActualSupportRank",
     ["eval_supportMatrix","actual_support_rank","exists_injective_columns"],
     ["PolynomialRightChart","SupportRankBridge","GroupedPathKernel"]
+  ],
+  [
+    "RegularRightChart",
+    "ResearchVerification.Friedland.RectH2.RegularRightChart",
+    ["node_permute","weight_permute","eval_nodeGood","nodeGood_nonzero","regularPoly_nonzero","regular_iff","canonical_left_inverse","canonical_unique","regular_permute","canonical_inverse_permute"],
+    ["PolynomialRightChart","RightChartPermutation"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
