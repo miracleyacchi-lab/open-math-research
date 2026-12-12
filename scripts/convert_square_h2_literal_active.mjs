@@ -170,8 +170,13 @@ ${range(nb).map(b=>`    · exact unit${b}`).join("\n")}
 #print axioms square_${m}
 end ${ns}
 `});return {files,adds}}
+export {render,eliminate};
+import {pathToFileURL} from "node:url";
+function main(){
 const [name,dest]=process.argv.slice(2);if(!/^EvenLiteralSeeded\d+_\d+$/.test(name??"")||!dest)throw Error("usage: node scripts/convert_square_h2_literal_active.mjs CASE NEW_OUTPUT_DIR");
 if(fs.existsSync(dest))throw Error("output exists");const p=parsePlan(fs.readFileSync(P+name+"Input.lean","utf8")),{L,blocks}=derive(p),o=render(p,name,L,blocks);
 for(const f of o.files){const target=path.join(dest,f.path);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,f.content,{flag:"wx"})}
 fs.writeFileSync(path.join(dest,"imports.txt"),o.adds.join("\n")+"\n");
 console.log(JSON.stringify({case:name,blocks:blocks.map(b=>({b:b.b,n:b.n,pivotProduct:b.pivotProduct})),status:"external_exact_rank_only"},null,2));
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main();

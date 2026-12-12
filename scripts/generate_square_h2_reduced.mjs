@@ -338,4 +338,6 @@ function main(){
  if(out)fs.writeFileSync(out,JSON.stringify(result,null,2)+"\n",{flag:"wx"});
  console.log("EXTERNAL_ONLY",JSON.stringify({blocks:result.blocks.length,entries:result.blocks.reduce((s,x)=>s+x.entries,0)}));
 }
-main();
+export {range,parsePlan,deriveBlock,auditShape,matrix,pack};
+import {pathToFileURL} from "node:url";
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main();
