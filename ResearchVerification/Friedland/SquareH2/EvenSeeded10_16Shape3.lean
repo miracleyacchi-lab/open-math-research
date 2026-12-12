@@ -14,7 +14,17 @@ theorem normalized3 : EvenReducedCertificate.normalized
     (layout plan) (data 3) 3 64 16 (by decide) := by
   rw [layout_eq]
   change EvenReducedCertificate.normalized literalLayout d3 3 64 16 (by decide)
-  decide +kernel
+  intro j
+  fin_cases j <;> decide +kernel
+
+private def slopes3 : Fin 16 → ℤ := fun j =>
+  (#[750,750,662,662,983,983,307,307,457,457,288,288,387,0,0,0] : Array ℤ)[j.val]?.getD 0
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem slopes_eq3 : slope literalLayout d3 3 (by decide : 0 < 64) = slopes3 := by
+  funext j
+  fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -25,13 +35,15 @@ theorem covers3 : EvenReducedCertificate.covers (r:=64) (m:=16)
     literalLayout d3 3 (by decide) (by decide)
   apply ReducedCoverInverse.covers_of_inverse literalLayout d3 3
     (by decide) (by decide) inv3
-  · change ∀ j : Fin 108, active d3.own.size (slope literalLayout d3 3 (by decide : 0 < 64)) (coordAt d3 (by decide : 0 < 16) j)
+  · rw [slopes_eq3]
+    change ∀ j : Fin 108, active 13 slopes3 (coordAt d3 (by decide : 0 < 16) j)
     intro j
     fin_cases j <;> decide +kernel
   · change ∀ j : Fin 108, inv3 (coordAt d3 (by decide : 0 < 16) j) = j
     intro j
     fin_cases j <;> decide +kernel
-  · intro q
+  · rw [slopes_eq3]
+    intro q
     rcases q with ⟨a,j,l⟩
     revert l
     fin_cases a <;> fin_cases j <;> decide +kernel
