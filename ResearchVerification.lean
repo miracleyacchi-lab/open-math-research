@@ -2963,3 +2963,4 @@ import ResearchVerification.Friedland.RectH2.GroupedPathKernel
 import ResearchVerification.Friedland.RectH2.DiagonalEvaluation
 import ResearchVerification.Friedland.RectH2.DiagonalDetector
 import ResearchVerification.Friedland.RectH2.LagrangeRightChart
+import ResearchVerification.Friedland.SquareH2.ReducedCoverEnumeration
