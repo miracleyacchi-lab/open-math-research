@@ -2977,3 +2977,4 @@ import ResearchVerification.Friedland.RectH2.RegularRightChart
 import ResearchVerification.Friedland.RectH2.ActualGenericCompletion
 import ResearchVerification.Friedland.RectH2.SharedWeightOpen
 import ResearchVerification.Friedland.RectH2.LeftRankOpen
+import ResearchVerification.Friedland.RectH2.JointEvaluationChart
