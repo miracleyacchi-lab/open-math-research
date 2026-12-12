@@ -129,6 +129,7 @@ def slice (y : R → J → ℂ) (z : R → K → ℂ)
     (F : I × J × K → ℂ) (a b : R) (i : I) : ℂ :=
   ∑ j, ∑ k, (y a j*z b k)*F (i,j,k)
 
+omit [Fintype I] in
 theorem slice_diagonal (y : R → J → ℂ) (z : R → K → ℂ)
     (F : I × J × K → ℂ) (a : R) (i : I) :
     slice y z F a a i = first y z F a i := rfl
