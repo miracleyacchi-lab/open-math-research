@@ -212,6 +212,24 @@ MODULES = [
       "two_surviving_terms"
     ],
     ["LoewnerNormal"]
+  ],
+  [
+    "WeightedMoments",
+    "ResearchVerification.Friedland.RectH2.WeightedMoments",
+    [
+      "row_injective",
+      "row_ne_col",
+      "row_ne_one",
+      "eval_one",
+      "eval_inverse",
+      "eval_two",
+      "selected_moment",
+      "moment_zero",
+      "moment_one",
+      "moment_inverse",
+      "moment_two"
+    ],
+    ["ExactTarget"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
