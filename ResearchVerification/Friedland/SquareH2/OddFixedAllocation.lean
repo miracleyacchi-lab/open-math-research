@@ -21,7 +21,12 @@ def marksAt (s L r v i : ℕ) : ℕ :=
   «prefix» s L r v (i+1)-«prefix» s L r v i
 
 theorem dim_step (i : ℕ) : dim (i+1)=dim i+(if i=0 then 3 else 2) := by
-  by_cases h : i=0 <;> simp [dim,h] <;> omega
+  by_cases h : i=0
+  · subst i
+    decide
+  · have hi : i+1≠0 := by omega
+    simp only [dim,if_neg hi,if_neg h]
+    omega
 
 theorem prefix_step (s L r v i : ℕ) (hL : 0 < L)
     (ht : (2*s+1)*v ≤ L*r) :
@@ -64,7 +69,7 @@ theorem raw_relation (s L r v j : ℕ) (hs : 0 < s) (hj : j ≤ s)
 theorem raw_parity (s L v j : ℕ) (hj : 0 < j) (hj' : j < s) (hL : L%2=0) :
     raw s L v j%2=v%2 := by
   have H := Nat.mod_add_div (dim j*v) L
-  have hd : dim j%2=1 := by simp [dim, Nat.ne_of_gt hj]; omega
+  have hd : dim j%2=1 := by simp [dim, Nat.ne_of_gt hj]
   have hmod : (dim j*v)%2=v%2 := by
     rw [Nat.mul_mod,hd,one_mul,Nat.mod_mod]
   have hprod : (L*((dim j*v)/L))%2=0 := by
@@ -117,13 +122,23 @@ theorem transition (s L r v i : ℕ) (hs : 1 < s) (hL : 0 < L)
     rw [dim_step,Nat.add_mul]
   rw [hd] at h1
   have hσ : v%2 ≤ L*r-(2*s+1)*v := by omega
-  by_cases hz : i=0
-  · have hn : i+1≠s := by omega
-    simp only [hz,if_true,if_neg (show i+1≠0 by omega),if_neg hn] at h0 h1 ⊢
-    omega
-  · have hn : i≠s := by omega
-    simp only [if_neg hz,if_neg hn,if_neg (show i+1≠0 by omega)] at h0 h1 ⊢
-    split at h1 <;> omega
+  let δ (j : ℕ) : ℕ :=
+    if j=0 then 0 else if j=s then L*r-(2*s+1)*v else v%2
+  change L*«prefix» s L r v i+2*half s L v i=dim i*v+δ i at h0
+  change L*«prefix» s L r v (i+1)+2*half s L v (i+1)=
+    dim i*v+(if i=0 then 3 else 2)*v+δ (i+1) at h1
+  change L*«prefix» s L r v i+L*marksAt s L r v i=
+    L*«prefix» s L r v (i+1) at H
+  have hδ : δ i ≤ δ (i+1) := by
+    by_cases hz : i=0
+    · simp [δ,hz]
+    · have hi' : i≠s := by omega
+      have hj : i+1≠0 := by omega
+      simp only [δ,if_neg hz,if_neg hi',if_neg hj]
+      split
+      · exact hσ
+      · exact le_rfl
+  omega
 
 private theorem sum_diffs (s : ℕ) (N : ℕ → ℕ) (h : ∀ i,N i ≤ N (i+1)) :
     (∑ i : Fin s, (N (i.val+1)-N i.val))=N s-N 0 := by
@@ -294,7 +309,7 @@ theorem head_singleton (s L r v : ℕ) (hs : 0 < s) (P : ℕ → Pack)
 
 /-- Same head and pair witness construction as the finite schedule
 dispatch, now accepting the actual symbolic counts directly. -/
-theorem bounded_of_counts (hT : OddHeadScheduleIntegration.NormalizedOvermark)
+theorem bounded_of_counts {s : ℕ} (hT : OddHeadScheduleIntegration.NormalizedOvermark)
     (C : Counts s) (m : ℕ) (hs : 0 < s) (ha : 8 ≤ 2*s+1) (hm : 2*s+1 ≤ m)
     (hr : (∑ i,marks C i)=expected (2*s+1) m)
     (G H₀ H : ℕ) (hh : OddCountSchedule.headNumeric C m ⟨0,hs⟩ G H₀)

@@ -29,7 +29,7 @@ theorem inv_surjective (A : Matrix (Fin m) (Fin m) ℂ) (h : IsUnit A.det) :
     Function.Surjective A⁻¹.mulVec := by
   intro y
   refine ⟨A.mulVec y,?_⟩
-  rw [← Matrix.mulVec_mulVec,Matrix.nonsing_inv_mul A h,Matrix.one_mulVec]
+  rw [Matrix.mulVec_mulVec,Matrix.nonsing_inv_mul A h,Matrix.one_mulVec]
 
 /-- Literal normalizing valuation: no constraints are imposed on the
 extra own points. Only the first m long pairs are normalized. -/
@@ -74,17 +74,15 @@ theorem normalize_rank (X : Marks m d → Fin 3 → ℂ)
     cases p with
     | inl i =>
       rw [← basis_unit Y i]
-      change A⁻¹.mulVec (A.mulVec (EvenBorderWitness.unit i))=_
-      rw [← Matrix.mulVec_mulVec,Matrix.nonsing_inv_mul A hY,Matrix.one_mulVec]
-      rfl
+      change A⁻¹.mulVec (A.mulVec (EvenBorderWitness.unit i))=EvenBorderWitness.unit i
+      rw [Matrix.mulVec_mulVec,Matrix.nonsing_inv_mul A hY,Matrix.one_mulVec]
     | inr j => rfl
   have hz (p : Marks m d) : B⁻¹.mulVec (Z p)=ownZ u p := by
     cases p with
     | inl i =>
       rw [← basis_unit Z i]
-      change B⁻¹.mulVec (B.mulVec (EvenBorderWitness.unit i))=_
-      rw [← Matrix.mulVec_mulVec,Matrix.nonsing_inv_mul B hZ,Matrix.one_mulVec]
-      rfl
+      change B⁻¹.mulVec (B.mulVec (EvenBorderWitness.unit i))=EvenBorderWitness.unit i
+      rw [Matrix.mulVec_mulVec,Matrix.nonsing_inv_mul B hZ,Matrix.one_mulVec]
     | inr j => rfl
   rw [partial_eq]
   exact rank_le_of_transport A⁻¹ B⁻¹ (inv_surjective A hY) (inv_surjective B hZ)
@@ -149,7 +147,7 @@ theorem eval_rawPoly (u : RawParam m d E → ℂ) :
     (rawPoly m d E).map (eval u)=rawMatrix u := by
   unfold rawPoly
   rw [eval_mixedPoly]
-  simp only [eval_X,rawMatrix,rawX,rawY,rawZ,rawV,Function.comp_apply]
+  simp only [eval_X,rawMatrix,rawX,rawY,rawZ,rawV,Function.comp_def]
 
 noncomputable def basisY (m d E : ℕ) :
     Matrix (Fin m) (Fin m) (MvPolynomial (RawParam m d E) ℂ) :=
