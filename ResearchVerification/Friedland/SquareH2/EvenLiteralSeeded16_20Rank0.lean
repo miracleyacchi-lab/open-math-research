@@ -14,6 +14,7 @@ theorem unit0 : IsUnit ((EvenReducedCertificate.minor
     (layout plan) reduced0 0 (by decide : 0 < 119) (by decide : 0 < 20)).map
       (Int.castRingHom ℂ)) := by
   rw [layout_eq0]
+  unfold reduced0
   rw [ReducedCompactFactors.minor_eq literalLayout0 shapeData0 0
     (by decide : 0 < 119) (by decide : 0 < 20) Y0 Z0]
   packed_unit1009 (ReducedCompactFactors.fastMinor literalLayout0 shapeData0 0

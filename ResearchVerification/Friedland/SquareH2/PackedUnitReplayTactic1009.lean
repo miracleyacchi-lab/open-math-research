@@ -37,8 +37,7 @@ theorem code_of_chunks {n k : ℕ} (hn : 0<n) (hk : n≤16*k)
     have hi : chunkIndex hn b j=i := by
       apply Fin.ext
       change (16*(i.val/16)+i.val%16)%n=i.val
-      have H := i.isLt
-      omega
+      rw [Nat.div_add_mod, Nat.mod_eq_of_lt i.isLt]
     simpa only [hi] using h b j
   rw [he]
   exact hc
@@ -146,20 +145,19 @@ private def closeDot (rs cs : TSyntax `term) (rows codes : Array ℕ)
       simpa only [List.drop_zero] using $tailTerm))
   let hvTerm : TSyntax `term := ⟨hv.raw⟩
   let hsTerm : TSyntax `term := ⟨hs.raw⟩
-  evalTactic (← `(tactic| rw [$hvTerm,$hsTerm]))
+  evalTactic (← `(tactic| rw [$hvTerm:term, $hsTerm:term]))
   unless (← getGoals).isEmpty do
     evalTactic (← `(tactic| decide +kernel))
 
 syntax (name := packedRowClose) "packed_row_close1009 " term:max ", " term:max ", " num : tactic
 
-@[tactic packedRowClose] unsafe def evalPackedRowClose : Tactic := fun stx =>
-  match stx with
-  | `(tactic| packed_row_close1009 $rs:term, $cs:term, $i:num) => withMainContext do
-    let ty := toTypeExpr (Array ℕ)
-    let rows ← Term.evalTerm (Array ℕ) ty rs
-    let codes ← Term.evalTerm (Array ℕ) ty cs
-    closeDot rs cs rows codes i.getNat
-  | _ => throwUnsupportedSyntax
+elab_rules : tactic
+  | `(tactic| packed_row_close1009 $rs:term, $cs:term, $i:num) => unsafe do
+    withMainContext do
+      let ty := toTypeExpr (Array ℕ)
+      let rows ← Term.evalTerm (Array ℕ) ty rs
+      let codes ← Term.evalTerm (Array ℕ) ty cs
+      closeDot rs cs rows codes i.getNat
 
 private def declareRows (label : Name) (rows : Array ℕ) : TacticM (TSyntax `term) := do
   let name ← mkAuxDeclName (kind := label)
@@ -168,55 +166,55 @@ private def declareRows (label : Name) (rows : Array ℕ) : TacticM (TSyntax `te
 
 syntax (name := packedUnitReplay) "packed_unit1009 " term:max " dim " num : tactic
 
-@[tactic packedUnitReplay] unsafe def evalPackedUnit : Tactic := fun stx =>
-  match stx with
-  | `(tactic| packed_unit1009 $a:term dim $n:num) => withMainContext do
-    let size := n.getNat
-    if size=0 ∨ size>4096 then
-      throwError "packed certificate dimension outside 1..4096"
-    let nn := numTerm size
-    let matrixTerm ← `(term| Array.ofFn (fun i : Fin $nn =>
-      Array.ofFn (fun j : Fin $nn => ($a) i j)))
-    let input ← Term.evalTerm (Array (Array ℤ)) (toTypeExpr (Array (Array ℤ))) matrixTerm
-    let some inverse := inverseMod input | throwError "singular modular witness"
-    let matrix := input.map (fun row => row.map (fun x => (x%1009).toNat))
-    let rows := inverse.map (fun row => Nat.ofDigits 1009 row.toList)
-    let codes := matrix.map (fun row => Nat.ofDigits (1016064*size+2) row.toList)
-    let digits := matrix.map (fun row => Nat.ofDigits 1009 row.toList)
-    let rs ← declareRows `packedInverse rows
-    let cs ← declareRows `packedCodes codes
-    let cf ← `(term| fun i : Fin $nn => ($cs)[i.val]?.getD 0)
-    evalTactic (← `(tactic| apply PackedSquareUnit1009.unit_of_rows
-      ($a) (PackedRectangular1009.packedMatrix $rs) $cf))
-    let [gc,gp] := ← getGoals | throwError "expected two exact certificate obligations"
-    setGoals [gc]
-    evalTactic (← `(tactic| intro i; fin_cases i))
-    let checks ← getGoals
-    if checks.length ≠ size then throwError "unexpected code-check inventory"
-    let kk := numTerm ((size+15)/16)
-    for j in [:size] do
-      setGoals [checks[j]!]
-      let dd := numTerm digits[j]!
-      evalTactic (← `(tactic|
-        apply code_of_chunks (k := $kk) (hn := by decide) (hk := by decide)
-          (g := fun l => ($dd / 1009^l.val)%1009)))
-      let [gcode,gchunk] := ← getGoals | throwError "expected code and chunk checks"
-      setGoals [gcode]
-      evalTactic (← `(tactic| decide +kernel))
-      setGoals [gchunk]
-      evalTactic (← `(tactic| intro b; fin_cases b <;> decide +kernel))
-    setGoals [gp]
-    evalTactic (← `(tactic| intro i; fin_cases i))
-    let products ← getGoals
-    if products.length ≠ size then throwError "unexpected product-check inventory"
-    for j in [:size] do
-      setGoals [products[j]!]
-      evalTactic (← `(tactic| unfold PackedRectangular1009.rowCheck))
-      evalTactic (← `(tactic| rw [PackedChunkedRows1009.rowSum_eq $rs $cf _
-        ($cs).toList (PackedChunkedRows1009.ofFn_getD $nn $cs (by decide +kernel))]))
-      closeDot rs cs rows codes j
-    setGoals []
-  | _ => throwUnsupportedSyntax
+elab_rules : tactic
+  | `(tactic| packed_unit1009 $a:term dim $n:num) => unsafe do
+    withMainContext do
+      let size := n.getNat
+      if size=0 ∨ size>4096 then
+        throwError "packed certificate dimension outside 1..4096"
+      let nn := numTerm size
+      let matrixTerm ← `(term| Array.ofFn (fun i : Fin $nn =>
+        Array.ofFn (fun j : Fin $nn => ($a) i j)))
+      let input ← Term.evalTerm (Array (Array ℤ)) (toTypeExpr (Array (Array ℤ))) matrixTerm
+      let some inverse := inverseMod input | throwError "singular modular witness"
+      let matrix := input.map (fun row => row.map (fun x => (x%1009).toNat))
+      let rows := inverse.map (fun row => Nat.ofDigits 1009 row.toList)
+      let codes := matrix.map (fun row => Nat.ofDigits (1016064*size+2) row.toList)
+      let digits := matrix.map (fun row => Nat.ofDigits 1009 row.toList)
+      let rs ← declareRows `packedInverse rows
+      let cs ← declareRows `packedCodes codes
+      let cf ← `(term| fun i : Fin $nn => ($cs)[i.val]?.getD 0)
+      evalTactic (← `(tactic| apply PackedSquareUnit1009.unit_of_rows
+        ($a) (PackedRectangular1009.packedMatrix $rs) $cf))
+      let [gc,gp] := ← getGoals | throwError "expected two exact certificate obligations"
+      setGoals [gc]
+      evalTactic (← `(tactic| intro i; fin_cases i))
+      let checks ← getGoals
+      if checks.length ≠ size then throwError "unexpected code-check inventory"
+      let kk := numTerm ((size+15)/16)
+      for j in [:size] do
+        setGoals [checks[j]!]
+        let dd := numTerm digits[j]!
+        evalTactic (← `(tactic|
+          apply code_of_chunks (k := $kk) (hn := by decide) (hk := by decide)
+            (g := fun l => ($dd / 1009^l.val)%1009)))
+        let [gcode,gchunk] := ← getGoals | throwError "expected code and chunk checks"
+        setGoals [gcode]
+        evalTactic (← `(tactic| decide +kernel))
+        setGoals [gchunk]
+        evalTactic (← `(tactic| intro b; fin_cases b <;> decide +kernel))
+      setGoals [gp]
+      evalTactic (← `(tactic| intro i; fin_cases i))
+      let products ← getGoals
+      if products.length ≠ size then throwError "unexpected product-check inventory"
+      for j in [:size] do
+        setGoals [products[j]!]
+        evalTactic (← `(tactic| unfold PackedRectangular1009.rowCheck))
+        evalTactic (← `(tactic| rw [PackedChunkedRows1009.rowSum_eq $rs $cf _
+          ($cs).toList (PackedChunkedRows1009.ofFn_getD $nn $cs (by decide +kernel))]))
+        closeDot rs cs rows codes j
+      unless (← getGoals).isEmpty do
+        throwError "unfinished packed certificate obligations"
 
 private def smokeRows : Array ℕ :=
   #[Nat.ofDigits 1009 (List.replicate 17 1)]
