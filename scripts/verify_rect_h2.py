@@ -285,6 +285,20 @@ MODULES = [
       "support_card_bound"
     ],
     ["LinearRado"]
+  ],
+  [
+    "DiagonalCompletion",
+    "ResearchVerification.Friedland.RectH2.DiagonalCompletion",
+    [
+      "coannihilator_join",
+      "test_rank_identity",
+      "augment_join",
+      "augmentEquiv",
+      "augment_finrank",
+      "separate_of_support_bound",
+      "symmetric_diagonal_completion"
+    ],
+    ["LinearRado", "SupportDimension"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
