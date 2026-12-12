@@ -45,12 +45,12 @@ private theorem dotList_eq (b n v : ℕ) (u : Fin n → ℕ) :
 private theorem ofFn_getD (n : ℕ) (a : Array ℕ) (hs : a.size=n) :
     List.ofFn (fun i : Fin n => a[i.val]?.getD 0)=a.toList := by
   apply List.ext_getElem
-  · simpa only [List.length_ofFn] using hs.symm
+  · simpa using hs.symm
   · intro i hi _
     have hi' : i<n := by simpa only [List.length_ofFn] using hi
     have hsize : i<a.size := by simpa only [hs] using hi'
     rw [List.getElem_ofFn,Array.getElem_toList]
-    simp [getElem?_def,hsize]
+    simp [hsize]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in

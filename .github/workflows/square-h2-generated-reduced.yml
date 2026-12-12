@@ -75,10 +75,12 @@ jobs:
           }
           # Normalization, compact coverage and the first product are separate checks. No old active
           # module is replaced; the generated inputs are transient.
+          # Check the generic list transport and the first packed row before
+          # spending another full resource window on normalization.
           status=0
+          (check "${ns}Common" && check "${ns}Check0") || status=1
           check "${ns}Norm" || status=1
           check "${ns}Cover" || status=1
-          (check "${ns}Common" && check "${ns}Check0") || status=1
           if (( status != 0 )); then exit 1; fi
           count=$(python3 -c 'import json,sys; print((json.load(open(sys.argv[1]))["blocks"][0]["dimension"]+7)//8)' "$evidence/manifest.json")
           for ((i=1;i<count;i++)); do check "${ns}Check$i"; done
