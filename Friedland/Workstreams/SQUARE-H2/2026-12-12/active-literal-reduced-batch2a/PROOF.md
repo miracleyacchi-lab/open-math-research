@@ -1,0 +1,3 @@
+# Actual deferred 20x21 and 22x25 ranks
+
+All 21 original ranks are deferred in the PC report; exact input plans unchanged. Reconstruct original PCG factors, complete invertible bases and independently check the small basis inverses. Normalize original own factors and check every active coordinate. Select actual residual equation rows and independently reconstruct the selected square minor and check every nonzero modular pivot. Exact external rank evidence, not a kernel result or large inverse-product audit. Active rank modules use packed_unit1009 instead of full dense elimination; the two BoundedSquare endpoints are unchanged. Store only per-point factors and indices. Previously verified files unchanged. Strict recheck and RSS measurements pending.
