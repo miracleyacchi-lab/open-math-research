@@ -1,5 +1,5 @@
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_77CompactLayout
-import ResearchVerification.Friedland.SquareH2.ReducedCoverEnumeration
+import ResearchVerification.Friedland.SquareH2.ReducedCoverStripes
 
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded10_77
 open EvenSeededReduced EvenLiteralCertificate EvenReducedCertificate ReducedCompactFactors
@@ -829,30 +829,90 @@ set_option maxRecDepth 100000 in
 private def shapeOwn2 : Array ℕ :=
   shapeOwn2Chunk0
 
-private def shapeCoords2Chunk0 : Array ℕ := #[5930,6002,6003,6004,6005,6006,6079,6080,6081,6082,6086,6156,6157,6158,6159,6162,6233,6234,6235,6236,6242,6310,6311,6312,6313,6318,6387,6388,6389,6390,6398,6464,6465,6466,6467,6474,6541,6542,6543,6544,6554,6618,6619,6620,6621,6630,6695,6696,6697,6698,6710,6772,6773,6774,6775,6786,6849,6850,6851,6852,6866,6926,6927,6928,6929,6942,7003,7004,7005,7006,7022,7080,7081,7082,7083,7098,7157,7158,7159,7160,7178,7234,7235,7236,7237,7254,7311,7312,7313,7314,7334,7388,7389,7390,7391,7410]
-
-private def shapeCoords2Chunk1 : Array ℕ := #[7465,7466,7467,7468,7490,7542,7543,7544,7545,7566,7619,7620,7621,7622,7646,7696,7697,7698,7699,7722,7773,7774,7775,7776,7802,7850,7851,7852,7853,7878,7927,7928,7929,7930,7958,8004,8005,8006,8007,8034,8081,8082,8083,8084,8114,8158,8159,8160,8161,8190,8235,8236,8237,8238,8270,8312,8313,8314,8315,8346,8389,8390,8391,8392,8426,8466,8467,8468,8469,8502,8543,8544,8545,8546,8582,8620,8621,8622,8623,8658,8697,8698,8699,8700,8738,8774,8775,8776,8777,8814,8851,8852,8853,8854,8894,8928]
-
-private def shapeCoords2Chunk2 : Array ℕ := #[8929,8930,8931,8970,9005,9006,9007,9008,9050,9082,9083,9084,9085,9126,9159,9160,9161,9162,9206,9236,9237,9238,9239,9282,9313,9314,9315,9316,9362,9390,9391,9392,9393,9438,9467,9468,9469,9470,9518,9544,9545,9546,9547,9594,9621,9622,9623,9624,9674,9698,9699,9700,9701,9750,9775,9776,9777,9778,9830,9852,9853,9854,9855,9906,9929,9930,9931,9932,9986,10006,10007,10008,10009,10062,10083,10084,10085,10086,10142,10160,10161,10162,10163,10218,10237,10238,10239,10240,10298,10314,10315,10316,10317,10374,10391,10392]
-
-private def shapeCoords2Chunk3 : Array ℕ := #[10393,10394,10454,10468,10469,10470,10471,10530,10545,10546,10547,10548,10622,10623,10624,10625,10699,10700,10701,10702,10776,10777,10778,10779,10853,10854,10855,10856,10930,10931,10932,10933,11007,11008,11009,11010,11084,11085,11086,11087,11161,11162,11163,11164,11238,11239,11240,11241,11315,11316,11317,11318,11392,11393,11394,11395,11469,11470,11471,11472,11546,11547,11548,11549,11550,11551,11552,11553,11554,11555,11556,11557,11558,11559,11560,11561,11562,11563,11564,11565,11566,11567,11568,11569,11570,11571,11572,11573,11574,11575,11576,11577,11578,11579,11580,11581]
-
-private def shapeCoords2Chunk4 : Array ℕ := #[11582,11583,11584,11585,11586,11587,11588,11589,11590,11591,11592,11593,11594,11595,11596,11597,11598,11599,11600,11601,11602,11603,11604,11605,11606,11607,11608,11609,11610,11611,11612,11613,11614,11615,11616,11617,11618,11619,11620,11621,11622,5694,11623,5695,11624,5696,11625,5697,11626,11627,11628,11629,11630,11631,11632,11633,11634,11635,11636,11637,11638,11639,11640,11641,11642,11643,11644,11645,11646,11647,11648,11649,11650,11651,11652,11653,11654,11655,11656,11657,11658,11659,11660,11661,11662,11663,11664,11665,11666,11667,11668,11669,11670,11671,11672,11673]
-
-private def shapeCoords2Chunk5 : Array ℕ := #[11674,11675,11676,11677,11678,11679,11680,11681,11682,11683,11684,11685,11686,11687,11688,11689,11690,11691,11692,11693,11694,11695,11696,11697,11698,11699,5771,11700,5772,11701,5773,11702,5774,11703,11704,11705,11706,11707,11708,11709,11710,11711,11712,11713,11714,11715,11716,11717,11718,11719,11720,11721,11722,11723,11724,11725,11726,11727,11728,11729,11730,11731,11732,11733,11734,11735,11736,11737,11738,11739,11740,11741,11742,11743,11744,11745,11746,11747,11748,11749,11750,11751,11752,11753,11754,11755,11756,11757,11758,11759,11760,11761,11762,11763,11764,11765]
-
-private def shapeCoords2Chunk6 : Array ℕ := #[11766,11767,11768,11769,11770,11771,11772,11773,11774,11775,11776,5848,11777,5849,11778,5850,11779,5851,11780,11781,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11795,11796,11797,11798,11799,11800,11801,11802,11803,11804,11805,11806,11807,11808,11809,11810,11811,11812,11813,11814,11815,11816,11817,11818,11819,11820,11821,11822,11823,11824,11825,11826,11827,11828,11829,11830,11831,11832,11833,11834,11835,11836,11837,11838,11839,11840,11841,11842,11843,11844,11845,11846,11847,11848,11849,11850,11851,11852,11853,5925,11854,5926,11855]
-
-private def shapeCoords2Chunk7 : Array ℕ := #[5927,11856,5928,11857]
-
-set_option maxRecDepth 100000 in
-private def shapeCoords2 : Array ℕ :=
-  (((shapeCoords2Chunk0 ++ shapeCoords2Chunk1) ++ (shapeCoords2Chunk2 ++ shapeCoords2Chunk3)) ++ ((shapeCoords2Chunk4 ++ shapeCoords2Chunk5) ++ (shapeCoords2Chunk6 ++ shapeCoords2Chunk7)))
+private def stripeTable2 : Array (List ℕ) := #[
+[5930,6002,6003,6004,6005],
+[6006,6079,6080,6081,6082],
+[6086,6156,6157,6158,6159],
+[6162,6233,6234,6235,6236],
+[6242,6310,6311,6312,6313],
+[6318,6387,6388,6389,6390],
+[6398,6464,6465,6466,6467],
+[6474,6541,6542,6543,6544],
+[6554,6618,6619,6620,6621],
+[6630,6695,6696,6697,6698],
+[6710,6772,6773,6774,6775],
+[6786,6849,6850,6851,6852],
+[6866,6926,6927,6928,6929],
+[6942,7003,7004,7005,7006],
+[7022,7080,7081,7082,7083],
+[7098,7157,7158,7159,7160],
+[7178,7234,7235,7236,7237],
+[7254,7311,7312,7313,7314],
+[7334,7388,7389,7390,7391],
+[7410,7465,7466,7467,7468],
+[7490,7542,7543,7544,7545],
+[7566,7619,7620,7621,7622],
+[7646,7696,7697,7698,7699],
+[7722,7773,7774,7775,7776],
+[7802,7850,7851,7852,7853],
+[7878,7927,7928,7929,7930],
+[7958,8004,8005,8006,8007],
+[8034,8081,8082,8083,8084],
+[8114,8158,8159,8160,8161],
+[8190,8235,8236,8237,8238],
+[8270,8312,8313,8314,8315],
+[8346,8389,8390,8391,8392],
+[8426,8466,8467,8468,8469],
+[8502,8543,8544,8545,8546],
+[8582,8620,8621,8622,8623],
+[8658,8697,8698,8699,8700],
+[8738,8774,8775,8776,8777],
+[8814,8851,8852,8853,8854],
+[8894,8928,8929,8930,8931],
+[8970,9005,9006,9007,9008],
+[9050,9082,9083,9084,9085],
+[9126,9159,9160,9161,9162],
+[9206,9236,9237,9238,9239],
+[9282,9313,9314,9315,9316],
+[9362,9390,9391,9392,9393],
+[9438,9467,9468,9469,9470],
+[9518,9544,9545,9546,9547],
+[9594,9621,9622,9623,9624],
+[9674,9698,9699,9700,9701],
+[9750,9775,9776,9777,9778],
+[9830,9852,9853,9854,9855],
+[9906,9929,9930,9931,9932],
+[9986,10006,10007,10008,10009],
+[10062,10083,10084,10085,10086],
+[10142,10160,10161,10162,10163],
+[10218,10237,10238,10239,10240],
+[10298,10314,10315,10316,10317],
+[10374,10391,10392,10393,10394],
+[10454,10468,10469,10470,10471],
+[10530,10545,10546,10547,10548],
+[10622,10623,10624,10625],
+[10699,10700,10701,10702],
+[10776,10777,10778,10779],
+[10853,10854,10855,10856],
+[10930,10931,10932,10933],
+[11007,11008,11009,11010],
+[11084,11085,11086,11087],
+[11161,11162,11163,11164],
+[11238,11239,11240,11241],
+[11315,11316,11317,11318],
+[11392,11393,11394,11395],
+[11469,11470,11471,11472],
+[11546,11547,11548,11549],
+[11550,11551,11552,11553,11554,11555,11556,11557,11558,11559,11560,11561,11562,11563,11564,11565,11566,11567,11568,11569,11570,11571,11572,11573,11574,11575,11576,11577,11578,11579,11580,11581,11582,11583,11584,11585,11586,11587,11588,11589,11590,11591,11592,11593,11594,11595,11596,11597,11598,11599,11600,11601,11602,11603,11604,11605,11606,11607,11608,11609,11610,11611,11612,11613,11614,11615,11616,11617,11618,11619,11620,11621,11622,5694,11623,5695,11624,5696,11625,5697,11626],
+[11627,11628,11629,11630,11631,11632,11633,11634,11635,11636,11637,11638,11639,11640,11641,11642,11643,11644,11645,11646,11647,11648,11649,11650,11651,11652,11653,11654,11655,11656,11657,11658,11659,11660,11661,11662,11663,11664,11665,11666,11667,11668,11669,11670,11671,11672,11673,11674,11675,11676,11677,11678,11679,11680,11681,11682,11683,11684,11685,11686,11687,11688,11689,11690,11691,11692,11693,11694,11695,11696,11697,11698,11699,5771,11700,5772,11701,5773,11702,5774,11703],
+[11704,11705,11706,11707,11708,11709,11710,11711,11712,11713,11714,11715,11716,11717,11718,11719,11720,11721,11722,11723,11724,11725,11726,11727,11728,11729,11730,11731,11732,11733,11734,11735,11736,11737,11738,11739,11740,11741,11742,11743,11744,11745,11746,11747,11748,11749,11750,11751,11752,11753,11754,11755,11756,11757,11758,11759,11760,11761,11762,11763,11764,11765,11766,11767,11768,11769,11770,11771,11772,11773,11774,11775,11776,5848,11777,5849,11778,5850,11779,5851,11780],
+[11781,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11795,11796,11797,11798,11799,11800,11801,11802,11803,11804,11805,11806,11807,11808,11809,11810,11811,11812,11813,11814,11815,11816,11817,11818,11819,11820,11821,11822,11823,11824,11825,11826,11827,11828,11829,11830,11831,11832,11833,11834,11835,11836,11837,11838,11839,11840,11841,11842,11843,11844,11845,11846,11847,11848,11849,11850,11851,11852,11853,5925,11854,5926,11855,5927,11856,5928,11857]]
+private def stripeLiteral2 (j : Fin 77) : List ℕ := stripeTable2[j.val]?.getD []
 
 set_option maxRecDepth 100000 in
 def shapeData2 : ReducedData :=
   ⟨⟨shapeRx2,shapeSx2,#[],#[],shapeColumns2,shapePivots2⟩,
-    shapeOwn2,shapeCoords2⟩
+    shapeOwn2,(List.ofFn stripeLiteral2).flatten.toArray⟩
 def reduced2 : ReducedData := withFactors shapeData2 Y2 Z2
 
 set_option maxRecDepth 100000 in
@@ -896,20 +956,483 @@ private theorem slopes_eq2 : slope compactLayout shapeData2 2 (by decide : 0 < 3
   funext j
   fin_cases j <;> decide +kernel
 
-/-! The exact retained order is compared once with the full active
-enumeration. The generic lemma supplies injectivity and coverage. -/
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_0 : stripeLiteral2 0 = ReducedCoverStripes.stripe 77 73 slopes2 0 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_1 : stripeLiteral2 1 = ReducedCoverStripes.stripe 77 73 slopes2 1 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_2 : stripeLiteral2 2 = ReducedCoverStripes.stripe 77 73 slopes2 2 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_3 : stripeLiteral2 3 = ReducedCoverStripes.stripe 77 73 slopes2 3 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_4 : stripeLiteral2 4 = ReducedCoverStripes.stripe 77 73 slopes2 4 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_5 : stripeLiteral2 5 = ReducedCoverStripes.stripe 77 73 slopes2 5 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_6 : stripeLiteral2 6 = ReducedCoverStripes.stripe 77 73 slopes2 6 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_7 : stripeLiteral2 7 = ReducedCoverStripes.stripe 77 73 slopes2 7 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_8 : stripeLiteral2 8 = ReducedCoverStripes.stripe 77 73 slopes2 8 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_9 : stripeLiteral2 9 = ReducedCoverStripes.stripe 77 73 slopes2 9 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_10 : stripeLiteral2 10 = ReducedCoverStripes.stripe 77 73 slopes2 10 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_11 : stripeLiteral2 11 = ReducedCoverStripes.stripe 77 73 slopes2 11 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_12 : stripeLiteral2 12 = ReducedCoverStripes.stripe 77 73 slopes2 12 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_13 : stripeLiteral2 13 = ReducedCoverStripes.stripe 77 73 slopes2 13 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_14 : stripeLiteral2 14 = ReducedCoverStripes.stripe 77 73 slopes2 14 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_15 : stripeLiteral2 15 = ReducedCoverStripes.stripe 77 73 slopes2 15 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_16 : stripeLiteral2 16 = ReducedCoverStripes.stripe 77 73 slopes2 16 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_17 : stripeLiteral2 17 = ReducedCoverStripes.stripe 77 73 slopes2 17 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_18 : stripeLiteral2 18 = ReducedCoverStripes.stripe 77 73 slopes2 18 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_19 : stripeLiteral2 19 = ReducedCoverStripes.stripe 77 73 slopes2 19 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_20 : stripeLiteral2 20 = ReducedCoverStripes.stripe 77 73 slopes2 20 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_21 : stripeLiteral2 21 = ReducedCoverStripes.stripe 77 73 slopes2 21 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_22 : stripeLiteral2 22 = ReducedCoverStripes.stripe 77 73 slopes2 22 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_23 : stripeLiteral2 23 = ReducedCoverStripes.stripe 77 73 slopes2 23 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_24 : stripeLiteral2 24 = ReducedCoverStripes.stripe 77 73 slopes2 24 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_25 : stripeLiteral2 25 = ReducedCoverStripes.stripe 77 73 slopes2 25 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_26 : stripeLiteral2 26 = ReducedCoverStripes.stripe 77 73 slopes2 26 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_27 : stripeLiteral2 27 = ReducedCoverStripes.stripe 77 73 slopes2 27 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_28 : stripeLiteral2 28 = ReducedCoverStripes.stripe 77 73 slopes2 28 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_29 : stripeLiteral2 29 = ReducedCoverStripes.stripe 77 73 slopes2 29 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_30 : stripeLiteral2 30 = ReducedCoverStripes.stripe 77 73 slopes2 30 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_31 : stripeLiteral2 31 = ReducedCoverStripes.stripe 77 73 slopes2 31 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_32 : stripeLiteral2 32 = ReducedCoverStripes.stripe 77 73 slopes2 32 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_33 : stripeLiteral2 33 = ReducedCoverStripes.stripe 77 73 slopes2 33 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_34 : stripeLiteral2 34 = ReducedCoverStripes.stripe 77 73 slopes2 34 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_35 : stripeLiteral2 35 = ReducedCoverStripes.stripe 77 73 slopes2 35 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_36 : stripeLiteral2 36 = ReducedCoverStripes.stripe 77 73 slopes2 36 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_37 : stripeLiteral2 37 = ReducedCoverStripes.stripe 77 73 slopes2 37 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_38 : stripeLiteral2 38 = ReducedCoverStripes.stripe 77 73 slopes2 38 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_39 : stripeLiteral2 39 = ReducedCoverStripes.stripe 77 73 slopes2 39 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_40 : stripeLiteral2 40 = ReducedCoverStripes.stripe 77 73 slopes2 40 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_41 : stripeLiteral2 41 = ReducedCoverStripes.stripe 77 73 slopes2 41 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_42 : stripeLiteral2 42 = ReducedCoverStripes.stripe 77 73 slopes2 42 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_43 : stripeLiteral2 43 = ReducedCoverStripes.stripe 77 73 slopes2 43 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_44 : stripeLiteral2 44 = ReducedCoverStripes.stripe 77 73 slopes2 44 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_45 : stripeLiteral2 45 = ReducedCoverStripes.stripe 77 73 slopes2 45 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_46 : stripeLiteral2 46 = ReducedCoverStripes.stripe 77 73 slopes2 46 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_47 : stripeLiteral2 47 = ReducedCoverStripes.stripe 77 73 slopes2 47 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_48 : stripeLiteral2 48 = ReducedCoverStripes.stripe 77 73 slopes2 48 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_49 : stripeLiteral2 49 = ReducedCoverStripes.stripe 77 73 slopes2 49 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_50 : stripeLiteral2 50 = ReducedCoverStripes.stripe 77 73 slopes2 50 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_51 : stripeLiteral2 51 = ReducedCoverStripes.stripe 77 73 slopes2 51 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_52 : stripeLiteral2 52 = ReducedCoverStripes.stripe 77 73 slopes2 52 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_53 : stripeLiteral2 53 = ReducedCoverStripes.stripe 77 73 slopes2 53 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_54 : stripeLiteral2 54 = ReducedCoverStripes.stripe 77 73 slopes2 54 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_55 : stripeLiteral2 55 = ReducedCoverStripes.stripe 77 73 slopes2 55 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_56 : stripeLiteral2 56 = ReducedCoverStripes.stripe 77 73 slopes2 56 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_57 : stripeLiteral2 57 = ReducedCoverStripes.stripe 77 73 slopes2 57 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_58 : stripeLiteral2 58 = ReducedCoverStripes.stripe 77 73 slopes2 58 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_59 : stripeLiteral2 59 = ReducedCoverStripes.stripe 77 73 slopes2 59 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_60 : stripeLiteral2 60 = ReducedCoverStripes.stripe 77 73 slopes2 60 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_61 : stripeLiteral2 61 = ReducedCoverStripes.stripe 77 73 slopes2 61 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_62 : stripeLiteral2 62 = ReducedCoverStripes.stripe 77 73 slopes2 62 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_63 : stripeLiteral2 63 = ReducedCoverStripes.stripe 77 73 slopes2 63 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_64 : stripeLiteral2 64 = ReducedCoverStripes.stripe 77 73 slopes2 64 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_65 : stripeLiteral2 65 = ReducedCoverStripes.stripe 77 73 slopes2 65 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_66 : stripeLiteral2 66 = ReducedCoverStripes.stripe 77 73 slopes2 66 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_67 : stripeLiteral2 67 = ReducedCoverStripes.stripe 77 73 slopes2 67 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_68 : stripeLiteral2 68 = ReducedCoverStripes.stripe 77 73 slopes2 68 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_69 : stripeLiteral2 69 = ReducedCoverStripes.stripe 77 73 slopes2 69 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_70 : stripeLiteral2 70 = ReducedCoverStripes.stripe 77 73 slopes2 70 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_71 : stripeLiteral2 71 = ReducedCoverStripes.stripe 77 73 slopes2 71 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_72 : stripeLiteral2 72 = ReducedCoverStripes.stripe 77 73 slopes2 72 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_73 : stripeLiteral2 73 = ReducedCoverStripes.stripe 77 73 slopes2 73 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_74 : stripeLiteral2 74 = ReducedCoverStripes.stripe 77 73 slopes2 74 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_75 : stripeLiteral2 75 = ReducedCoverStripes.stripe 77 73 slopes2 75 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripe2_76 : stripeLiteral2 76 = ReducedCoverStripes.stripe 77 73 slopes2 76 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem stripes_eq2 : stripeLiteral2 = ReducedCoverStripes.stripe 77 73 slopes2 := by
+  funext j
+  fin_cases j
+  · exact stripe2_0
+  · exact stripe2_1
+  · exact stripe2_2
+  · exact stripe2_3
+  · exact stripe2_4
+  · exact stripe2_5
+  · exact stripe2_6
+  · exact stripe2_7
+  · exact stripe2_8
+  · exact stripe2_9
+  · exact stripe2_10
+  · exact stripe2_11
+  · exact stripe2_12
+  · exact stripe2_13
+  · exact stripe2_14
+  · exact stripe2_15
+  · exact stripe2_16
+  · exact stripe2_17
+  · exact stripe2_18
+  · exact stripe2_19
+  · exact stripe2_20
+  · exact stripe2_21
+  · exact stripe2_22
+  · exact stripe2_23
+  · exact stripe2_24
+  · exact stripe2_25
+  · exact stripe2_26
+  · exact stripe2_27
+  · exact stripe2_28
+  · exact stripe2_29
+  · exact stripe2_30
+  · exact stripe2_31
+  · exact stripe2_32
+  · exact stripe2_33
+  · exact stripe2_34
+  · exact stripe2_35
+  · exact stripe2_36
+  · exact stripe2_37
+  · exact stripe2_38
+  · exact stripe2_39
+  · exact stripe2_40
+  · exact stripe2_41
+  · exact stripe2_42
+  · exact stripe2_43
+  · exact stripe2_44
+  · exact stripe2_45
+  · exact stripe2_46
+  · exact stripe2_47
+  · exact stripe2_48
+  · exact stripe2_49
+  · exact stripe2_50
+  · exact stripe2_51
+  · exact stripe2_52
+  · exact stripe2_53
+  · exact stripe2_54
+  · exact stripe2_55
+  · exact stripe2_56
+  · exact stripe2_57
+  · exact stripe2_58
+  · exact stripe2_59
+  · exact stripe2_60
+  · exact stripe2_61
+  · exact stripe2_62
+  · exact stripe2_63
+  · exact stripe2_64
+  · exact stripe2_65
+  · exact stripe2_66
+  · exact stripe2_67
+  · exact stripe2_68
+  · exact stripe2_69
+  · exact stripe2_70
+  · exact stripe2_71
+  · exact stripe2_72
+  · exact stripe2_73
+  · exact stripe2_74
+  · exact stripe2_75
+  · exact stripe2_76
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem covers2 : covers (r:=366) (m:=77) (layout plan) reduced2 2 (by decide) (by decide) := by
   rw [layout_eq]
-  apply (covers_iff compactLayout shapeData2 2
-    (by decide : 0 < 366) (by decide : 0 < 77) Y2 Z2).mpr
-  apply ReducedCoverEnumeration.covers_of_enumeration compactLayout shapeData2 2
-    (by decide) (by decide)
-  rw [slopes_eq2]
-  change List.ofFn (coordAt shapeData2 (by decide : 0 < 77)) =
-    ReducedCoverEnumeration.activeRows 77 73 slopes2
-  decide +kernel
+  apply (covers_iff compactLayout shapeData2 2 (by decide : 0 < 366) (by decide : 0 < 77) Y2 Z2).mpr
+  apply ReducedCoverStripes.covers_of_codes compactLayout shapeData2 2 (by decide) (by decide)
+  rw [slopes_eq2,ReducedCoverStripes.active_codes_stripes]
+  change (List.ofFn stripeLiteral2).flatten = (List.ofFn (ReducedCoverStripes.stripe 77 73 slopes2)).flatten
+  rw [stripes_eq2]
 
 #print axioms normalized2
 #print axioms covers2
