@@ -261,7 +261,7 @@ theorem eval_normPoly (u : NormalParam m d E → ℂ) :
   · funext p l
     cases p <;> simp [TripleKernelGroupAssembly.ownZ,normU,Function.comp_apply]
   · funext q
-    simp [ext,normU,Function.comp_apply]
+    rfl
 
 def pack (s t : Fin m → ℂ) (u : Param m d E → ℂ) : NormalParam m d E → ℂ
   | .inl (i,l) => if l=0 then s i else t i
@@ -340,9 +340,9 @@ noncomputable def goodPoly (m d E : ℕ) : MvPolynomial (NormalParam m d E) ℂ 
 theorem good_iff (u : NormalParam m d E → ℂ) :
     eval u (goodPoly m d E)≠0 ↔ TripleUnmarkedCharts.Good (normS u) (normT u) := by
   classical
-  letI : Fintype (PairIndex m) := Fintype.ofFinite _
-  letI : Fintype (TripleIndex m) := Fintype.ofFinite _
-  letI : Fintype (Fin 6 ↪ Fin m) := Fintype.ofFinite _
+  let : Fintype (PairIndex m) := Fintype.ofFinite _
+  let : Fintype (TripleIndex m) := Fintype.ofFinite _
+  let : Fintype (Fin 6 ↪ Fin m) := Fintype.ofFinite _
   simp only [goodPoly,map_mul,map_prod,mul_ne_zero_iff,Finset.prod_ne_zero_iff,
     Finset.mem_univ,true_implies,diff_eval,triple_eval,six_eval]
   constructor
@@ -396,9 +396,9 @@ theorem good_normalized_rank (N : ℕ)
 existing uniform satellite construction. This is a proposition, not
 a new axiom or a claim that the remaining theorem has compiled. -/
 def RawOvermark : Prop :=
-  ∀ m d E : ℕ,5≤m → 2*(m+d)≤3*m-2 →
+  ∀ m d E : ℕ, 5 ≤ m → 2*(m+d) ≤ 3*m-2 →
     ∃ u : RawParam m d E → ℂ,
-      min (3*m*m) ((m+d)*(2*m+1)+3*E)≤(rawMatrix u).rank
+      min (3*m*m) ((m+d)*(2*m+1)+3*E) ≤ (rawMatrix u).rank
 
 theorem normalized_of_raw (h : RawOvermark) :
     OddHeadScheduleIntegration.NormalizedOvermark := by

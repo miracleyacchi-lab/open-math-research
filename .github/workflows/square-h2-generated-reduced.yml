@@ -4,21 +4,20 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/square-h2-generated-reduced.yml'
-      - 'scripts/generate_square_h2_reduced.mjs'
   workflow_dispatch:
     inputs:
       case:
         description: 'Retained normalized even-square plan'
         type: string
-        default: 'EvenSeeded10_23'
+        default: 'EvenLiteralSeeded16_20'
       block:
         description: 'Zero-based local block'
         type: string
-        default: '0'
+        default: '1'
 permissions:
   contents: read
 concurrency:
-  group: square-h2-generated-reduced-${{ github.sha }}-${{ inputs.case || 'EvenSeeded10_23' }}-${{ inputs.block || '0' }}
+  group: square-h2-generated-reduced-${{ github.sha }}-${{ inputs.case || 'EvenLiteralSeeded16_20' }}-${{ inputs.block || '1' }}
   cancel-in-progress: false
 jobs:
   generated:
@@ -27,8 +26,8 @@ jobs:
     timeout-minutes: 180
     env:
       LEAN_NUM_THREADS: '1'
-      PLAN: ${{ inputs.case || 'EvenSeeded10_23' }}
-      BLOCK: ${{ inputs.block || '0' }}
+      PLAN: ${{ inputs.case || 'EvenLiteralSeeded16_20' }}
+      BLOCK: ${{ inputs.block || '1' }}
     steps:
       - uses: actions/checkout@v4
         with:
