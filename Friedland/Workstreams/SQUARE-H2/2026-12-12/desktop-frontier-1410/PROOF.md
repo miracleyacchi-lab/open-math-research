@@ -1,0 +1,3 @@
+# PC frontier 14:10 JST
+
+The latest desktop report (05:10:52 UTC) reaches 750 strict local kernel checks, with two direct failures. OddHeadScheduleIntegration's exact reported blob was already repaired in ea70c13; do not repeat the same patch. EvenFixedAllocation now has six diagnostics: expose identical natural arguments in the telescoping difference; replace two decide calls on open variables by simp; specify the exact summands for outgoing size and carry when applying sum_large. Apply the same telescoping/summand fixes to blocked OddFixedAllocation preventively. No theorem weakened, no new assumptions. Existing checked sources are unchanged. Strict Lean recheck pending.

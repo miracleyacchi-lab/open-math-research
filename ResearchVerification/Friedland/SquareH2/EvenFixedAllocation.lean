@@ -89,7 +89,8 @@ private theorem sum_diffs (s : ℕ) (N : ℕ → ℕ)
     rw [H]
     have hm : Monotone N := monotone_nat_of_le_succ h
     have hh : N 1 ≤ N (s+1) := hm (by omega)
-    have h0 := h 0
+    have h0 : N 0 ≤ N 1 := h 0
+    change N 1-N 0+(N (s+1)-N 1)=N (s+1)-N 0
     omega
 
 theorem sum_marks (s q r v : ℕ) (hs : 0 < s) (hq : 0 < q)
@@ -222,7 +223,7 @@ theorem pack4_ok (c : ℕ) : Packed (pack4 c) c 4 ∧ 3*weight (pack4 c) ≤ 2*c
   · refine ⟨?_,?_,?_⟩
     · change rem4 i 0+(if (0:Fin 6)=3 then c/6 else 0)=0
       rw [h.zero]
-      decide
+      simp
     · intro j hj
       change 0 < rem4 i j+(if j=3 then c/6 else 0) at hj
       by_cases he : j=3
@@ -246,7 +247,7 @@ theorem pack5_ok (c : ℕ) : Packed (pack5 c) c 5 ∧ 4*weight (pack5 c) ≤ 2*c
   · refine ⟨?_,?_,?_⟩
     · change rem5 i 0+(if (0:Fin 6)=4 then c/10 else 0)=0
       rw [h.zero]
-      decide
+      simp
     · intro j hj
       change 0 < rem5 i j+(if j=4 then c/10 else 0) at hj
       by_cases he : j=4
@@ -320,16 +321,19 @@ theorem outgoing_eq (s q r v : ℕ) (P : ℕ → Pack) (G : ℕ)
       have hz (j : Large) : j.val≠0 := by
         intro h; have H := j.property; rw [h] at H; omega
       simp only [hz,if_false,add_zero]
-      apply sum_large
-      simp [(hP _).zero]
+      exact sum_large (fun j : Fin 6 => (j.val+1)*P (halfCarry s q v (i.val+1)) j)
+        (by simp [(hP _).zero])
     · unfold nextCarry
       rw [dif_pos hi]
       unfold countsOf
       have hz (j : Large) : j.val≠0 := by
         intro h; have H := j.property; rw [h] at H; omega
       simp only [hz,if_false,add_zero]
-      rw [sum_large _ (by simp),show (∑ j : Fin 6,(j.val+1)*j.val*P (halfCarry s q v (i.val+1)) j)=
-        collision (P (halfCarry s q v (i.val+1))) from rfl,(hP _).carry]
+      calc
+        _ = collision (P (halfCarry s q v (i.val+1))) :=
+          sum_large (fun j : Fin 6 => (j.val+1)*j.val*P (halfCarry s q v (i.val+1)) j)
+            (by simp)
+        _ = _ := (hP _).carry
   · have hc : halfCarry s q v (i.val+1)=0 := by simp [halfCarry,hi]
     simp [nextSize,nextCarry,hi,hc,h0,weight]
 
