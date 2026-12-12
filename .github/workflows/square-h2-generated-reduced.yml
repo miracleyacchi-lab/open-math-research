@@ -73,10 +73,11 @@ jobs:
             /usr/bin/time -v lake env leanchecker "$module" 2>&1 | tee "$evidence/$key.kernel.log" || return $?
             echo "CHECKPOINT_KERNEL_OK $module"
           }
-          # Shape and the first product are independent checks. No old active
+          # Normalization, compact coverage and the first product are separate checks. No old active
           # module is replaced; the generated inputs are transient.
           status=0
-          (set -e; check "${ns}Shape") || status=1
+          check "${ns}Norm" || status=1
+          check "${ns}Cover" || status=1
           (check "${ns}Common" && check "${ns}Check0") || status=1
           if (( status != 0 )); then exit 1; fi
           count=$(python3 -c 'import json,sys; print((json.load(open(sys.argv[1]))["blocks"][0]["dimension"]+7)//8)' "$evidence/manifest.json")

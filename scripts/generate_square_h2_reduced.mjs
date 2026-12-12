@@ -92,9 +92,88 @@ function emit(p,b,L,d,A,V){
  data+=`def A : Matrix (Fin ${n}) (Fin ${n}) ℤ := EvenReducedCertificate.minor L D ${b} (by decide : 0 < ${r}) (by decide : 0 < ${m})\n`;
  data+=`set_option maxRecDepth 100000 in\ndef inverseRows : Array ℕ := #[\n${V.map(row=>pack(row,1009)).join(",\n")}\n]\nset_option maxRecDepth 100000 in\ndef codes : Array ℕ := #[\n${A.map(row=>pack(row,1016064*n+2)).join(",\n")}\n]\ndef V : Matrix (Fin ${n}) (Fin ${n}) (ZMod 1009) := packedMatrix inverseRows\ndef code (i : Fin ${n}) : ℕ := codes[i.val]?.getD 0\nend ${root}\n`;
  let rev=Array(2*m*m).fill(0);d.coords.forEach((q,j)=>rev[q]=j);
- let shape=`import ${root}Data\n\nnamespace ${root}\nopen EvenLiteralCertificate EvenReducedCertificate\nprivate def reverseIndex : Array ℕ := ${leanArray(rev)}\nprivate def inv (q : Row ${m}) : Fin ${n} := ⟨(reverseIndex[(rowCode ${m} q).val]?.getD 0) % ${n},Nat.mod_lt _ (by decide)⟩\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem norm : normalized L D ${b} ${r} ${m} (by decide) := by\n  decide +kernel\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem cover : covers (r:=${r}) (m:=${m}) L D ${b} (by decide) (by decide) := by\n  apply ReducedCoverInverse.covers_of_inverse L D ${b} (by decide) (by decide) inv\n  · change ∀ j : Fin ${n}, active D.own.size (slope L D ${b} (by decide : 0 < ${r})) (coordAt D (by decide : 0 < ${m}) j)\n    intro j\n    fin_cases j <;> decide +kernel\n  · change ∀ j : Fin ${n}, inv (coordAt D (by decide : 0 < ${m}) j) = j\n    intro j\n    fin_cases j <;> decide +kernel\n  · intro q\n    rcases q with ⟨a,j,l⟩\n    revert l\n    fin_cases a <;> fin_cases j <;> decide +kernel\n\n#print axioms norm\n#print axioms cover\nend ${root}\n`;
+ // Cover depends only on original x factors, own labels and coordinates,
+ // not on the very large y/z factors or the packed inverse data.
+ const exactSlopes=range(m).map(j=>{
+   let t=(d.own[j]??0)%r,g=L.groups[t];
+   return L.owners[t]===b?d.rx[2*g+1]:
+     L.owners[t]===b+1?L.scales[t]*d.sx[2*g+1]:0;
+ });
+ let norm=`import ${root}Data
+
+namespace ${root}
+open EvenLiteralCertificate EvenReducedCertificate
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem norm : normalized L D ${b} ${r} ${m} (by decide) := by
+  unfold normalized
+  intro j
+  fin_cases j <;> decide +kernel
+
+#print axioms norm
+end ${root}
+`;
+ let cover=`import ${root}Data
+
+namespace ${root}
+open EvenLiteralCertificate EvenReducedCertificate
+
+/-- Dropping unused long-axis and rank-certificate fields preserves
+the exact coverage proposition definitionally. -/
+private def shapeOnly (X : ReducedData) : ReducedData :=
+  ⟨⟨X.factors.rx,X.factors.sx,#[],#[],#[],#[]⟩,X.own,X.coords⟩
+
+private theorem cover_shapeOnly {r m : ℕ} (L' : Layout) (X : ReducedData)
+    (b' : ℕ) (hr : 0 < r) (hm : 0 < m) :
+    covers L' X b' hr hm ↔ covers L' (shapeOnly X) b' hr hm := Iff.rfl
+
+private def SD : ReducedData :=
+  ⟨⟨${leanArray(d.rx)},${leanArray(d.sx)},#[],#[],#[],#[]⟩,${leanArray(d.own)},${leanArray(d.coords)}⟩
+
+set_option maxRecDepth 100000 in
+private theorem shape_eq : shapeOnly D = SD := rfl
+
+private def slopes : Fin ${m} → ℤ :=
+  fun j => (${leanArray(exactSlopes)} : Array ℤ)[j.val]?.getD 0
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem slope_eq : slope L SD ${b} (by decide : 0 < ${r}) = slopes := by
+  funext j
+  fin_cases j <;> decide +kernel
+
+private def reverseIndex : Array ℕ := ${leanArray(rev)}
+private def inv (q : Row ${m}) : Fin ${n} :=
+  ⟨(reverseIndex[(rowCode ${m} q).val]?.getD 0) % ${n},Nat.mod_lt _ (by decide)⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem cover : covers (r:=${r}) (m:=${m}) L D ${b} (by decide) (by decide) := by
+  apply (cover_shapeOnly L D ${b} (by decide : 0 < ${r}) (by decide : 0 < ${m})).mpr
+  rw [shape_eq]
+  apply ReducedCoverInverse.covers_of_inverse L SD ${b} (by decide) (by decide) inv
+  · rw [slope_eq]
+    change ∀ j : Fin ${n}, active ${d.own.length} slopes (coordAt SD (by decide : 0 < ${m}) j)
+    intro j
+    fin_cases j <;> decide +kernel
+  · change ∀ j : Fin ${n}, inv (coordAt SD (by decide : 0 < ${m}) j) = j
+    intro j
+    fin_cases j <;> decide +kernel
+  · rw [slope_eq]
+    intro q
+    rcases q with ⟨a,j,l⟩
+    revert l
+    fin_cases a <;> fin_cases j <;> decide +kernel
+
+#print axioms cover
+end ${root}
+`;
+ let shape=`import ${root}Norm
+import ${root}Cover
+`;
  let common=`import ${root}Data\n\nnamespace ${root}\nopen Matrix PackedRectangular1009\n\n/-- Sequential digits: the equality is proved, not assumed. -/\ndef dotList (b : ℕ) : List ℕ → ℕ → ℕ\n  | [],_ => 0\n  | u::us,v => (v%b)*u+dotList b us (v/b)\n\ntheorem dotList_eq (b n v : ℕ) (u : Fin n → ℕ) :\n    dotList b (List.ofFn u) v=PackedRowDigits1009.dotDigits b n v u := by\n  induction n generalizing v with\n  | zero => simp [dotList,PackedRowDigits1009.dotDigits]\n  | succ n ih =>\n    rw [List.ofFn_succ,dotList,PackedRowDigits1009.dotDigits,ih]\n\ntheorem ofFn_getD (n : ℕ) (a : Array ℕ) (hs : a.size=n) :\n    List.ofFn (fun i : Fin n => a[i.val]?.getD 0)=a.toList := by\n  apply List.ext_getElem\n  · simpa only [List.length_ofFn] using hs.symm\n  · intro i hi _\n    have hi' : i<n := by simpa only [List.length_ofFn] using hi\n    have hsize : i<a.size := by simpa only [hs] using hi'\n    rw [List.getElem_ofFn,Array.getElem_toList]\n    simp [getElem?_def,hsize]\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem code_list : List.ofFn code=codes.toList :=\n  ofFn_getD ${n} codes (by decide +kernel)\n\nend ${root}\n`;
- let files={[root+"Data"]:data,[root+"Shape"]:shape,[root+"Common"]:common};
+ let files={[root+"Data"]:data,[root+"Norm"]:norm,[root+"Cover"]:cover,[root+"Shape"]:shape,[root+"Common"]:common};
  const chunk=8,chunks=Math.ceil(n/chunk);
  for(let k=0;k<chunks;k++){
  let src=`import ${root}Common\n\nnamespace ${root}\nopen Matrix PackedRectangular1009\n\n`;
