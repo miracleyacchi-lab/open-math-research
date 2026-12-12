@@ -375,6 +375,20 @@ MODULES = [
       "grouped_kernel_dimension_of_reverse"
     ],
     ["ActualPathBlocks", "PathDimensions"]
+  ],
+  [
+    "DiagonalEvaluation",
+    "ResearchVerification.Friedland.RectH2.DiagonalEvaluation",
+    [
+      "parameter_sum",
+      "single_antidiagonal",
+      "sum_over_left",
+      "actual_factorization",
+      "detect_block",
+      "group_entry",
+      "actual_diagonal_injective"
+    ],
+    ["ActualPathBlocks"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

@@ -1,0 +1,5 @@
+# Literal diagonal evaluation injectivity — RECT-H2 stage 19
+
+Pinned source: 206ad431a75f4703acdeecdc1884b18822918bd3 §3.2. Base 0d0b5831983ae360f26e7d3eb920d34b129574a7.
+
+DiagonalEvaluation.lean formalizes the exact original factorization E(X)_(g,i) = H_(h,i) sum_d z_d (x_i^3)^d using the already checked canonical anti-diagonal kernels. It proves Vandermonde detection whenever the group has enough nodes, distinct cubes and nonzero detectors. The grouped theorem uses actual X*B, disjoint-support B and the genuine paired kernel, and proves E(X)=0 implies X=0. No independent projected entries are assumed. The remaining geometric obligations include the actual inverse-chart disjoint support and simultaneous nonvanishing of its detector H, rational generic specialization and symmetry, and joining the other paper gates. Source candidate pending strict CI. The independent polynomial evaluation regularity draft at 22746c2 is preserved, not promoted or modified. No square changes or official submission.
