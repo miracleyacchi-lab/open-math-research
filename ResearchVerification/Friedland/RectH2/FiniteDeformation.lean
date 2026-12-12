@@ -182,7 +182,7 @@ theorem projected_pencil_lift [Fintype I] [Fintype J] [Fintype K] [Fintype L]
   have hQ (t : ℂ) : Q.map (eval (fun _ : Unit => t)) = C₀*B := by
     ext i j
     change eval (fun _ : Unit => t) (C ((C₀*B) i j)) = _
-    exact eval_C _ _
+    exact eval_C _
   have h₀ : ∀ v : J → ℂ,
       (P.map (eval (fun _ : Unit => 0))).mulVec v = 0 →
       (Q.map (eval (fun _ : Unit => 0))).mulVec v = 0 → v = 0 := by
