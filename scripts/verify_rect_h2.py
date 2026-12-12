@@ -182,6 +182,25 @@ MODULES = [
       "projected_pencil_lift"
     ],
     []
+  ],
+  [
+    "LoewnerNormal",
+    "ResearchVerification.Friedland.RectH2.LoewnerNormal",
+    [
+      "first_action",
+      "second_action",
+      "third_action",
+      "conormal_iff",
+      "slice_diagonal",
+      "left_label",
+      "right_label",
+      "conic_left",
+      "conic_right",
+      "loewner_offdiag",
+      "conic_divided_diff",
+      "laurent_divided_diff"
+    ],
+    ["PartialTangent"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

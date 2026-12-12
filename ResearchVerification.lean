@@ -2944,3 +2944,4 @@ import ResearchVerification.Friedland.RectH2.CanonicalMatrix
 import ResearchVerification.Friedland.RectH2.CastlingIdentity
 import ResearchVerification.Friedland.RectH2.PathDimensions
 import ResearchVerification.Friedland.RectH2.FiniteDeformation
+import ResearchVerification.Friedland.RectH2.LoewnerNormal
