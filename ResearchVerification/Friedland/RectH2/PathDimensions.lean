@@ -49,7 +49,7 @@ noncomputable def toKernel (l s : ℕ) :
     unfold lift paddedParameter
     by_cases hi : q.1.val ≤ l
     · by_cases hj : l ≤ q.1.val+q.2.val ∧ q.1.val+q.2.val < s
-      · simp [hi,hj] <;> ring
+      · simp [hi,hj]; ring
       · simp [hi,hj]
     · simp [hi]
 
