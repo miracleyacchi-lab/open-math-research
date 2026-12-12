@@ -1047,6 +1047,1009 @@ private def inv3 (q : Row 76) : Fin 698 :=
   ⟨((reverseRows3[k / 76]?.getD 0 / 1009^(k % 76)) % 1009) % 698,
     Nat.mod_lt _ (by decide)⟩
 
+/-! Seal bounded batches of the exact same inverse certificate. The
+previous 698-way and 152-way tactic branches retained all their proof
+terms simultaneously. Keep the data and the three cover obligations
+unchanged, but release intermediate elaboration state between tiles. -/
+private def coverIndex3 {n w k : ℕ} (hn : 0 < n)
+    (b : Fin k) (j : Fin w) : Fin n :=
+  ⟨(w*b.val+j.val)%n,Nat.mod_lt _ hn⟩
+
+private theorem coverAllTiles3 {n w k : ℕ} (hn : 0 < n)
+    (hw : 0 < w) (hk : n≤w*k) (P : Fin n → Prop)
+    (h : ∀ b : Fin k, ∀ j : Fin w, P (coverIndex3 hn b j)) :
+    ∀ i,P i := by
+  intro i
+  have hlt : i.val<k*w := by
+    rw [Nat.mul_comm k w]
+    exact lt_of_lt_of_le i.isLt hk
+  let b : Fin k := ⟨i.val/w,(Nat.div_lt_iff_lt_mul hw).mpr hlt⟩
+  let j : Fin w := ⟨i.val%w,Nat.mod_lt _ hw⟩
+  have he : coverIndex3 hn b j=i := by
+    apply Fin.ext
+    change (w*(i.val/w)+i.val%w)%n=i.val
+    rw [Nat.div_add_mod,Nat.mod_eq_of_lt i.isLt]
+  simpa only [he] using h b j
+
+private abbrev forwardCheck3 (i : Fin 698) : Prop :=
+  active 72 slopes3 (coordAt shapeData3 (by decide : 0 < 76) i) ∧
+    inv3 (coordAt shapeData3 (by decide : 0 < 76) i)=i
+
+private abbrev rightCheck3 (i : Fin 152) : Prop :=
+  let q := (finProdFinEquiv : Fin 2 × Fin 76 ≃ Fin 152).symm i
+  ∀ l : Fin 76, active 72 slopes3 (q.1,q.2,l) →
+    coordAt shapeData3 (by decide : 0 < 76) (inv3 (q.1,q.2,l))=(q.1,q.2,l)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile0 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (0 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile1 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (1 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile2 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (2 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile3 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (3 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile4 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (4 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile5 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (5 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile6 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (6 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile7 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (7 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile8 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (8 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile9 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (9 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile10 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (10 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile11 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (11 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile12 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (12 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile13 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (13 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile14 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (14 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile15 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (15 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile16 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (16 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile17 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (17 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile18 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (18 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile19 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (19 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile20 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (20 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile21 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (21 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile22 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (22 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile23 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (23 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile24 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (24 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile25 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (25 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile26 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (26 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile27 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (27 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile28 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (28 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile29 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (29 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile30 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (30 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile31 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (31 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile32 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (32 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile33 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (33 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile34 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (34 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile35 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (35 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile36 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (36 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile37 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (37 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile38 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (38 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile39 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (39 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile40 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (40 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile41 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (41 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile42 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (42 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem forward3Tile43 : ∀ j : Fin 16,
+    forwardCheck3 (coverIndex3 (by decide : 0 < 698) (43 : Fin 44) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+private theorem forward3All : ∀ i : Fin 698, forwardCheck3 i := by
+  apply coverAllTiles3 (w:=16) (k:=44) (by decide) (by decide) (by decide)
+  intro b
+  fin_cases b
+  · exact forward3Tile0
+  · exact forward3Tile1
+  · exact forward3Tile2
+  · exact forward3Tile3
+  · exact forward3Tile4
+  · exact forward3Tile5
+  · exact forward3Tile6
+  · exact forward3Tile7
+  · exact forward3Tile8
+  · exact forward3Tile9
+  · exact forward3Tile10
+  · exact forward3Tile11
+  · exact forward3Tile12
+  · exact forward3Tile13
+  · exact forward3Tile14
+  · exact forward3Tile15
+  · exact forward3Tile16
+  · exact forward3Tile17
+  · exact forward3Tile18
+  · exact forward3Tile19
+  · exact forward3Tile20
+  · exact forward3Tile21
+  · exact forward3Tile22
+  · exact forward3Tile23
+  · exact forward3Tile24
+  · exact forward3Tile25
+  · exact forward3Tile26
+  · exact forward3Tile27
+  · exact forward3Tile28
+  · exact forward3Tile29
+  · exact forward3Tile30
+  · exact forward3Tile31
+  · exact forward3Tile32
+  · exact forward3Tile33
+  · exact forward3Tile34
+  · exact forward3Tile35
+  · exact forward3Tile36
+  · exact forward3Tile37
+  · exact forward3Tile38
+  · exact forward3Tile39
+  · exact forward3Tile40
+  · exact forward3Tile41
+  · exact forward3Tile42
+  · exact forward3Tile43
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile0 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (0 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile1 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (1 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile2 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (2 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile3 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (3 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile4 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (4 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile5 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (5 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile6 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (6 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile7 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (7 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile8 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (8 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile9 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (9 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile10 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (10 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile11 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (11 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile12 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (12 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile13 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (13 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile14 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (14 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile15 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (15 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile16 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (16 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile17 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (17 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile18 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (18 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile19 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (19 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile20 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (20 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile21 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (21 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile22 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (22 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile23 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (23 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile24 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (24 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile25 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (25 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile26 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (26 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile27 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (27 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile28 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (28 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile29 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (29 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile30 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (30 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile31 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (31 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile32 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (32 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile33 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (33 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile34 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (34 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile35 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (35 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile36 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (36 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile37 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (37 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile38 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (38 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile39 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (39 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile40 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (40 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile41 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (41 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile42 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (42 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile43 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (43 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile44 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (44 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile45 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (45 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile46 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (46 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile47 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (47 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile48 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (48 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile49 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (49 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile50 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (50 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile51 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (51 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile52 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (52 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile53 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (53 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile54 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (54 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile55 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (55 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile56 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (56 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile57 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (57 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile58 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (58 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile59 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (59 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile60 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (60 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile61 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (61 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile62 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (62 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile63 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (63 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile64 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (64 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile65 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (65 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile66 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (66 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile67 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (67 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile68 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (68 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile69 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (69 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile70 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (70 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile71 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (71 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile72 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (72 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile73 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (73 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile74 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (74 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem right3Tile75 : ∀ j : Fin 2,
+    rightCheck3 (coverIndex3 (by decide : 0 < 152) (75 : Fin 76) j) := by
+  intro j
+  fin_cases j <;> decide +kernel
+
+private theorem right3All : ∀ i : Fin 152, rightCheck3 i := by
+  apply coverAllTiles3 (w:=2) (k:=76) (by decide) (by decide) (by decide)
+  intro b
+  fin_cases b
+  · exact right3Tile0
+  · exact right3Tile1
+  · exact right3Tile2
+  · exact right3Tile3
+  · exact right3Tile4
+  · exact right3Tile5
+  · exact right3Tile6
+  · exact right3Tile7
+  · exact right3Tile8
+  · exact right3Tile9
+  · exact right3Tile10
+  · exact right3Tile11
+  · exact right3Tile12
+  · exact right3Tile13
+  · exact right3Tile14
+  · exact right3Tile15
+  · exact right3Tile16
+  · exact right3Tile17
+  · exact right3Tile18
+  · exact right3Tile19
+  · exact right3Tile20
+  · exact right3Tile21
+  · exact right3Tile22
+  · exact right3Tile23
+  · exact right3Tile24
+  · exact right3Tile25
+  · exact right3Tile26
+  · exact right3Tile27
+  · exact right3Tile28
+  · exact right3Tile29
+  · exact right3Tile30
+  · exact right3Tile31
+  · exact right3Tile32
+  · exact right3Tile33
+  · exact right3Tile34
+  · exact right3Tile35
+  · exact right3Tile36
+  · exact right3Tile37
+  · exact right3Tile38
+  · exact right3Tile39
+  · exact right3Tile40
+  · exact right3Tile41
+  · exact right3Tile42
+  · exact right3Tile43
+  · exact right3Tile44
+  · exact right3Tile45
+  · exact right3Tile46
+  · exact right3Tile47
+  · exact right3Tile48
+  · exact right3Tile49
+  · exact right3Tile50
+  · exact right3Tile51
+  · exact right3Tile52
+  · exact right3Tile53
+  · exact right3Tile54
+  · exact right3Tile55
+  · exact right3Tile56
+  · exact right3Tile57
+  · exact right3Tile58
+  · exact right3Tile59
+  · exact right3Tile60
+  · exact right3Tile61
+  · exact right3Tile62
+  · exact right3Tile63
+  · exact right3Tile64
+  · exact right3Tile65
+  · exact right3Tile66
+  · exact right3Tile67
+  · exact right3Tile68
+  · exact right3Tile69
+  · exact right3Tile70
+  · exact right3Tile71
+  · exact right3Tile72
+  · exact right3Tile73
+  · exact right3Tile74
+  · exact right3Tile75
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem covers3 : covers (r:=361) (m:=76) (layout plan) reduced3 3 (by decide) (by decide) := by
@@ -1055,17 +2058,15 @@ theorem covers3 : covers (r:=361) (m:=76) (layout plan) reduced3 3 (by decide) (
     (by decide : 0 < 361) (by decide : 0 < 76) Y3 Z3).mpr
   apply ReducedCoverInverse.covers_of_inverse compactLayout shapeData3 3 (by decide) (by decide) inv3
   · rw [slopes_eq3]
-    change ∀ j : Fin 698, active 72 slopes3 (coordAt shapeData3 (by decide : 0 < 76) j)
     intro j
-    fin_cases j <;> decide +kernel
-  · change ∀ j : Fin 698, inv3 (coordAt shapeData3 (by decide : 0 < 76) j) = j
-    intro j
-    fin_cases j <;> decide +kernel
+    exact (forward3All j).1
+  · intro j
+    exact (forward3All j).2
   · rw [slopes_eq3]
     intro q
     rcases q with ⟨u,j,l⟩
-    revert l
-    fin_cases u <;> fin_cases j <;> decide +kernel
+    have h := right3All ((finProdFinEquiv : Fin 2 × Fin 76 ≃ Fin 152) (u,j))
+    simpa only [rightCheck3,Equiv.symm_apply_apply] using h l
 
 #print axioms normalized3
 #print axioms covers3
