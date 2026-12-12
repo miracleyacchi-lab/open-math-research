@@ -31,6 +31,7 @@ theorem slice_factorization (owner : O → R)
   rw [Matrix.mul_apply,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
+  simp only [Matrix.of_apply]
   ring
 
 noncomputable def dividedWeight (owner : O → R)

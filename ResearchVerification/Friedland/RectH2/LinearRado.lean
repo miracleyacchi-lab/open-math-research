@@ -245,8 +245,9 @@ theorem rado_aux (I : Type) [DecidableEq I] (n : ℕ) :
       have hf (j : I) (hj : j ∈ a) : f j ∈ L j := by
         have hji : j=i := Finset.mem_singleton.mp hj
         simpa only [f,hji] using hx
-      have hfP (j : I) (_hj : j ∈ a) : f j ∈ P :=
-        Submodule.subset_span (by simp)
+      have hfP (j : I) (_hj : j ∈ a) : f j ∈ P := by
+        change x ∈ Submodule.span ℂ ({x} : Set E)
+        exact Submodule.subset_span (by simp)
       have hfi : IndependentOn a f := by
         intro c hc j hj
         have hji : j=i := Finset.mem_singleton.mp hj

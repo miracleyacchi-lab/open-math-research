@@ -17,6 +17,7 @@ noncomputable def supportWeights (s : G → ℕ) (extra : ℕ)
 
 /-- The original weighted matrix with disjoint group supports has
 zero kernel by the ordinary Vandermonde theorem in each group. -/
+omit [Fintype N] in
 theorem support_injective (s : G → ℕ) (extra : ℕ)
     (e : N ≃ Index s extra) (x : N → ℂ)
     (hx : Function.Injective x) (hnz : ∀ n, x n ≠ 0) :
