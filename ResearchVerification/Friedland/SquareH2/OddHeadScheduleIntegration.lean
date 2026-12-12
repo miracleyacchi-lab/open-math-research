@@ -38,6 +38,7 @@ structure HeadGate (b g : G → ℕ) (a m : ℕ) : Prop where
 
 /-- No two distinct own head labels can have the same receiver group,
 since every own group contains at most one point. -/
+omit [Fintype G] in
 theorem own_group_injective (b g : G → ℕ)
     (h : ∀ j : OwnGroup b 0,g j.val ≤ 1) :
     Function.Injective (fun p : Own b g 0 => p.1.val) := by
@@ -99,11 +100,11 @@ theorem local_head (hT : NormalizedOvermark) (b g : G → ℕ) (m : ℕ)
     apply ek.injective
     apply own_group_injective b g hg.singleton
     exact h
+  have hcardOut : Fintype.card (Σ j : O, Fin (L j))=B :=
+    Nat.card_eq_fintype_card.symm
   have hB : GroupedScheduleCapacity.outgoingCount L=B := by
-    unfold GroupedScheduleCapacity.outgoingCount
-    change (∑ j : O,g j.val)=Nat.card (Out b g 0)
-    rw [Nat.card_sigma]
-    simp only [Nat.card_fin]
+    rw [← hcardOut,Fintype.card_sigma]
+    simp only [GroupedScheduleCapacity.outgoingCount,Fintype.card_fin]
   have hS : GroupedScheduleCapacity.carry L=S := rfl
   obtain ⟨s,t,hgood,u,hu⟩ := hT m d E (by omega) (by rw [hkd]; exact hg.own_le)
   have hRank : 3*m*m-(3*B+S) ≤ («partial» s t u).rank := by
