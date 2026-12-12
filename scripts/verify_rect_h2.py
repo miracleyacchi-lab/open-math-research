@@ -395,6 +395,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.DiagonalDetector",
     ["map_symbolicNodal","evaluate_numerator","spike_nodal","spike_numerator","numerator_nonzero","lagrange_detector","goodNodes_nonzero","exists_good_nodes"],
     ["DiagonalEvaluation", "LeftStackedRank"]
+  ],
+  [
+    "LagrangeRightChart",
+    "ResearchVerification.Friedland.RectH2.LagrangeRightChart",
+    ["eval_fin","local_basis_eval","chart_right_inverse","chart_left_inverse","selected_lagrange","selected_off_group","globalGood_nonzero","exists_global_nodes","exists_actual_right_detector"],
+    ["DiagonalDetector", "RightStackedRank", "EvaluationChart"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
