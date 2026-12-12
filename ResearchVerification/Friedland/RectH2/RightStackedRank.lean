@@ -73,6 +73,7 @@ theorem stack_second (s : G → ℕ) (x : N → ℂ)
 section Rank
 variable [Fintype N] [Fintype G] [DecidableEq G]
 
+omit [Fintype G] in
 /-- Selected rows of the SAME inverse recover selected columns. -/
 theorem selected_inverse {A : Type} [DecidableEq A]
     (s : G → ℕ) (x : N → ℂ) (alpha : N → G → ℂ)
@@ -102,6 +103,7 @@ theorem stacked_full_rank (s : G → ℕ) (x : N → ℂ)
   rw [LinearMap.finrank_range_of_inj hinj,Module.finrank_fintype_fun_eq_card,Fintype.card_sum]
   omega
 
+omit [Fintype G] in
 /-- The proposed right kernel basis consists of actual inverse rows,
 and is annihilated by both original stacks. -/
 theorem annihilates_basis (s : G → ℕ) (x : N → ℂ)
@@ -130,6 +132,7 @@ theorem basis_injective (s : G → ℕ) (x : N → ℂ)
   have he := congrArg (fun y : N → ℂ => E.transpose.mulVec y) hv
   simpa only [Matrix.mulVec_mulVec,H',Matrix.one_mulVec] using he
 
+omit [DecidableEq G] in
 theorem chart_cardinality (s : G → ℕ) :
     Fintype.card (Index s 0)=2*Fintype.card (Input s)+Fintype.card (Output s) := by
   simp only [Index,Input,Output,Fintype.card_sigma,Fintype.card_fin,add_zero]

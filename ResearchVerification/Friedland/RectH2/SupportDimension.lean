@@ -129,31 +129,45 @@ theorem convex_diagonal_bound (p : ℕ) (f : ℕ → ℕ)
     (h0 : f 0=0) (hp : f p≤p)
     (hc : ∀ k, k+2≤p → 2*f (k+1)≤f (k+2)+f k)
     (k : ℕ) (hk : k≤p) : f k≤k := by
-  have hstep : ∀ j, j<p → j<f j → f j<f (j+1) := by
+  have jump : ∀ j, j+1 ≤ p → j+1 < f (j+1) → f j+2 ≤ f (j+1) := by
     intro j
     induction j with
     | zero =>
-      intro _ h
+      intro _ hj
       omega
     | succ j ih =>
-      intro hj h
+      simp only [Nat.succ_eq_add_one]
+      intro hj hj'
       have H := hc j (by omega)
-      have H' : f j<f (j+1) := by
-        by_cases hj' : j<f j
-        · exact ih (by omega) hj'
-        · omega
+      change 2*f (j+1) ≤ f (j+1+1)+f j at H
+      by_cases ht : j+1 < f (j+1)
+      · have H' := ih (by omega) ht
+        omega
+      · omega
+  have next : ∀ j, j+1 ≤ p → j < f j → j+1 < f (j+1) := by
+    intro j
+    cases j with
+    | zero =>
+      intro _ hj
+      omega
+    | succ j =>
+      simp only [Nat.succ_eq_add_one]
+      intro hj hj'
+      have H := jump j (by omega) hj'
+      have H' := hc j (by omega)
+      change 2*f (j+1) ≤ f (j+1+1)+f j at H'
       omega
   by_contra! h
-  have prop : ∀ d, k+d≤p → k+d<f (k+d) := by
+  have prop : ∀ d, k+d ≤ p → k+d < f (k+d) := by
     intro d
     induction d with
-    | zero => simpa using h
+    | zero =>
+      intro _
+      simpa only [Nat.add_zero] using h
     | succ d ih =>
+      simp only [Nat.succ_eq_add_one,← Nat.add_assoc]
       intro hd
-      have H := ih (by omega)
-      have H' := hstep (k+d) (by omega) H
-      rw [show k+(d+1)=k+d+1 by omega]
-      omega
+      exact next (k+d) hd (ih (by omega))
   have H := prop (p-k) (by omega)
   rw [show k+(p-k)=p by omega] at H
   omega
@@ -167,15 +181,18 @@ theorem support_card_bound [DecidableEq I] [Fintype I]
     (hinj : ∀ v : E, (∀ i, C i v=0) → v=0)
     (hdim : finrank ℂ E≤Fintype.card I)
     (hsym : ∀ s : Finset I, finrank ℂ (supported C s)=f s.card)
-    (s : Finset I) : finrank ℂ (supported C s)≤s.card := by
+    (s : Finset I) : finrank ℂ (supported C s) ≤ s.card := by
   have h0 := hsym ∅
   rw [supported_empty C hinj,finrank_bot,Finset.card_empty] at h0
   have hp := hsym Finset.univ
   rw [supported_univ,finrank_top,Finset.card_univ] at hp
   have hc := convex_of_symmetry C f hsym
-  rw [hsym]
+  have hp' : f (Fintype.card I) ≤ Fintype.card I := by
+    rw [← hp]
+    exact hdim
+  rw [hsym s]
   exact convex_diagonal_bound (Fintype.card I) f h0.symm
-    (hp ▸ hdim) hc s.card (Finset.card_le_univ s)
+    hp' hc s.card (Finset.card_le_univ s)
 
 #print axioms supermodular
 #print axioms convex_of_symmetry
