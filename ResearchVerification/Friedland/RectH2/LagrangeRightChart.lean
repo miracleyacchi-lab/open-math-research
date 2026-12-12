@@ -76,7 +76,7 @@ theorem chart_right_inverse (t : H → ℕ) (x : Nodes t → ℂ)
         change (if g=g then (1:ℂ) else 0)*(x ⟨g,i⟩)⁻¹*(x ⟨g,i⟩)^k.val *
           (if g=g then x ⟨g,j⟩ *
             (Lagrange.basis Finset.univ (groupNodes t x g) j).coeff k.val else 0)=_
-        simp only [if_pos rfl,one_mul]
+        simp
         ring
       simp_rw [hterm]
       rw [← Finset.mul_sum]
@@ -86,12 +86,12 @@ theorem chart_right_inverse (t : H → ℕ) (x : Nodes t → ℂ)
       rw [local_basis_eval (t g) (groupNodes t x g) (hinj g)]
       by_cases hij : i=j
       · subst j
-        simp [Matrix.one_apply,hnz]
+        simp [hnz]
       · have hne : (⟨g,i⟩ : Nodes t) ≠ ⟨g,j⟩ := by
           intro H
           apply hij
           exact Fin.ext (congrArg (fun a : Nodes t => a.2.val) H)
-        simp [Matrix.one_apply,hij,hne]
+        simp [hij,hne]
     · have hterm (k : Node (t g)) :
           inverseChart t x ⟨g,k⟩ ⟨h,j⟩=0 := by
         change (if g=h then x ⟨h,j⟩ *
@@ -99,7 +99,7 @@ theorem chart_right_inverse (t : H → ℕ) (x : Nodes t → ℂ)
         rw [if_neg he]
       have hne : (⟨g,i⟩ : Nodes t) ≠ ⟨h,j⟩ :=
         fun H => he (congrArg Sigma.fst H)
-      simp [hterm,Matrix.one_apply,hne]
+      simp [hterm,hne]
   · intro k _ hk
     apply Finset.sum_eq_zero
     intro a _
@@ -113,8 +113,9 @@ theorem chart_left_inverse (t : H → ℕ) (x : Nodes t → ℂ)
     (hnz : ∀ n,x n≠0)
     (hinj : ∀ h,Function.Injective (groupNodes t x h)) :
     inverseChart t x * chart t x=1 :=
-  Matrix.mul_eq_one_comm.mp (chart_right_inverse t x hnz hinj)
+  mul_eq_one_comm.mp (chart_right_inverse t x hnz hinj)
 
+omit [Fintype H] in
 /-- The inverse row of exponent 3j-1 is exactly the coefficient
 of shifted exponent 3j in the Lagrange polynomial. -/
 theorem selected_lagrange (t : H → ℕ) (x : Nodes t → ℂ)
@@ -126,6 +127,7 @@ theorem selected_lagrange (t : H → ℕ) (x : Nodes t → ℂ)
   rw [if_pos rfl]
   rfl
 
+omit [Fintype H] in
 theorem selected_off_group (t : H → ℕ) (x : Nodes t → ℂ)
     (h h' : H) (hne : h≠h') (j : Fin (t h'+1)) (i : Node (t h)) :
     projection t 0 (inverseChart t x) ⟨h',j⟩ ⟨h,i⟩=0 := by
