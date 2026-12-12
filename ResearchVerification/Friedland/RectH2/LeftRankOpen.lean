@@ -25,6 +25,7 @@ noncomputable def leftAlpha (s : G → ℕ) (e : I ⊕ J ≃ Index s 1)
     (a : AParam I J G → ℂ) : Index s 1 → G → ℂ :=
   fun i g => a (e.symm i,g)
 
+omit [Fintype G] [DecidableEq G] in
 theorem eval_leftEvalPoly (s : G → ℕ) (e : I ⊕ J ≃ Index s 1)
     (x : I ⊕ J → ℂ) (a : AParam I J G → ℂ) :
     (leftEvalPoly s e x).map (eval a) =
@@ -70,25 +71,28 @@ theorem eval_leftStackPoly (s : G → ℕ)
     (leftStackPoly s e x).map (eval a) =
       eval a (leftDet s e x) • LeftStackedRank.leftStack s (x ∘ e.symm) V := by
   classical
-  let P := (leftEvalPoly s e x).adjugate.submatrix (rowIndex s 1) id
+  let P : Matrix (Output s) (Index s 1) (MvPolynomial (AParam I J G) ℂ) :=
+    (leftEvalPoly s e x).adjugate.submatrix (rowIndex s 1) id
+  let D : Matrix (Index s 1) (Index s 1) (MvPolynomial (AParam I J G) ℂ) :=
+    diagonal (fun i => MvPolynomial.C (x (e.symm i)))
   have hadj : (leftEvalPoly s e x).adjugate.map (eval a) =
       eval a (leftDet s e x) • V := by
-    rw [(eval a).map_adjugate,eval_leftEvalPoly,eval_leftDet]
+    have hm := (eval a).map_adjugate (leftEvalPoly s e x)
+    simp only [RingHom.mapMatrix_apply] at hm
+    rw [hm,eval_leftEvalPoly,eval_leftDet]
     exact adj_of_left_inverse _ V hV
   have hP : P.map (eval a) = eval a (leftDet s e x) • projection s 1 V := by
     apply Matrix.ext
     intro i j
     exact congrArg (fun M : Matrix (Index s 1) (Index s 1) ℂ =>
       M (rowIndex s 1 i) j) hadj
-  have hD : (diagonal (fun i : Index s 1 =>
-      (MvPolynomial.C (x (e.symm i)) : MvPolynomial (AParam I J G) ℂ))).map (eval a) =
-      diagonal (x ∘ e.symm) := by
+  have hD : D.map (eval a) = diagonal (x ∘ e.symm) := by
     ext i j
-    by_cases hij : i=j <;> simp [hij]
-  have hPD : (P*diagonal (fun i : Index s 1 =>
-      MvPolynomial.C (x (e.symm i)))).map (eval a) =
+    by_cases hij : i=j <;> simp [D,hij]
+  have hPD : (P*D).map (eval a) =
       eval a (leftDet s e x) • (projection s 1 V * diagonal (x ∘ e.symm)) := by
-    rw [Matrix.map_mul,hP,hD,Matrix.smul_mul]
+    have hm := Matrix.map_mul (L:=P) (M:=D) (f:=eval a)
+    rw [hm,hP,hD,Matrix.smul_mul]
   apply Matrix.ext
   intro i j
   cases i with
@@ -148,7 +152,7 @@ theorem exists_left_rank_open (s : G → ℕ) (e : I ⊕ J ≃ Index s 1)
     Matrix.rank_smul_of_mem_nonZeroDivisors _ (mem_nonZeroDivisors_of_ne_zero hdet')] at hr
   apply le_antisymm _ hr
   simpa only [Fintype.card_sum,two_mul] using
-    (Matrix.rank_le_height (LeftStackedRank.leftStack s z V))
+    (Matrix.rank_le_card_height (LeftStackedRank.leftStack s z V))
 
 /-- Once the generic left stack has full rank, the same selected
 columns give its exact kernel, not only at the disjoint witness. -/
