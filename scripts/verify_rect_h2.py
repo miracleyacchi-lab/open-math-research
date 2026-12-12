@@ -230,6 +230,16 @@ MODULES = [
       "moment_two"
     ],
     ["ExactTarget"]
+  ],
+  [
+    "EvaluationChart",
+    "ResearchVerification.Friedland.RectH2.EvaluationChart",
+    [
+      "support_injective",
+      "support_left_inverse",
+      "exists_chart"
+    ],
+    ["WeightedMoments", "FiniteDeformation"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
