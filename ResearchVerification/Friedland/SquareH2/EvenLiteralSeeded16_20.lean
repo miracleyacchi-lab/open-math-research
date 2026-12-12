@@ -19,8 +19,8 @@ theorem square_20 : BoundedSquare 16 20 := by
         (fun t : Fin plan.r => (scale (layout plan) t:ℂ)) b.val).map (eval v)).mulVec := by
     intro b
     fin_cases b
-    · exact EvenReducedCertificate.local_surj (layout plan) reduced0 (0 : Fin 8)
-        (by decide) (by decide) normalized0 covers0 checked0
+    · exact EvenReducedUnits.local_surj_unit (layout plan) reduced0 (0 : Fin 8)
+        (by decide) (by decide) normalized0 covers0 unit0
     · exact EvenSeededLiteral.local_surj (layout plan) (EvenSeededLiteral.makeData plan 1 (by decide) (by decide))
         (1 : Fin 8) (by decide) checked1
     · exact EvenSeededLiteral.local_surj (layout plan) (EvenSeededLiteral.makeData plan 2 (by decide) (by decide))
