@@ -868,8 +868,7 @@ private theorem packedUnitDigit3 (a b : ℕ) :
     exact Nat.mul_mod_left _ _
   · subst b
     rw [Nat.pow_div (Nat.le_refl a) (by decide : 0 < 1009),
-      Nat.sub_self,Nat.pow_zero,if_pos rfl]
-    decide
+      Nat.sub_self,Nat.pow_zero,if_pos rfl] <;> decide
   · rw [Nat.div_eq_of_lt (Nat.pow_lt_pow_right (by decide : 1 < 1009) h),
       if_neg (Nat.ne_of_gt h),Nat.zero_mod]
 
