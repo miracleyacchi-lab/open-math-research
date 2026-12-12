@@ -1092,10 +1092,14 @@ private theorem coverAllTiles3 {n w k : ℕ} (hn : 0 < n)
     rw [Nat.div_add_mod,Nat.mod_eq_of_lt i.isLt]
   simpa only [he] using h b j
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 private abbrev forwardCheck3 (i : Fin 698) : Prop :=
   active 72 slopes3 (coordAt shapeData3 (by decide : 0 < 76) i) ∧
     inv3 (coordAt shapeData3 (by decide : 0 < 76) i)=i
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 private abbrev rightCheck3 (i : Fin 152) : Prop :=
   let q := (finProdFinEquiv : Fin 2 × Fin 76 ≃ Fin 152).symm i
   ∀ l : Fin 76, active 72 slopes3 (q.1,q.2,l) →
@@ -1409,6 +1413,8 @@ private theorem forward3Tile43 : ∀ j : Fin 16,
   intro j
   fin_cases j <;> decide +kernel
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 private theorem forward3All : ∀ i : Fin 698, forwardCheck3 i := by
   apply coverAllTiles3 (w:=16) (k:=44) (by decide) (by decide) (by decide)
   intro b
@@ -1990,6 +1996,8 @@ private theorem right3Tile75 : ∀ j : Fin 2,
   intro j
   fin_cases j <;> decide +kernel
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 private theorem right3All : ∀ i : Fin 152, rightCheck3 i := by
   apply coverAllTiles3 (w:=2) (k:=76) (by decide) (by decide) (by decide)
   intro b
