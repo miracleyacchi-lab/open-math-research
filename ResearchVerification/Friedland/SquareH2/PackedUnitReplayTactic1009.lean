@@ -184,7 +184,7 @@ elab_rules : tactic
       let rs ← declareRows `packedInverse rows
       let cs ← declareRows `packedCodes codes
       let cf ← `(term| fun i : Fin $nn => ($cs)[i.val]?.getD 0)
-      evalTactic (← `(tactic| apply PackedSquareUnit1009.unit_of_rows
+      evalTactic (← `(tactic| apply PackedSquareUnit1009.unit_of_rows (n := $nn)
         ($a) (PackedRectangular1009.packedMatrix $rs) $cf))
       let [gc,gp] := ← getGoals | throwError "expected two exact certificate obligations"
       setGoals [gc]
@@ -209,8 +209,12 @@ elab_rules : tactic
       if products.length ≠ size then throwError "unexpected product-check inventory"
       for j in [:size] do
         setGoals [products[j]!]
+        let ii := numTerm j
+        evalTactic (← `(tactic| change PackedRectangular1009.rowCheck
+          (1 : Matrix (Fin $nn) (Fin $nn) (ZMod 1009))
+          (PackedRectangular1009.packedMatrix $rs) $cf ($ii : Fin $nn)))
         evalTactic (← `(tactic| unfold PackedRectangular1009.rowCheck))
-        evalTactic (← `(tactic| rw [PackedChunkedRows1009.rowSum_eq $rs $cf _
+        evalTactic (← `(tactic| rw [PackedChunkedRows1009.rowSum_eq $rs $cf ($ii : Fin $nn)
           ($cs).toList (PackedChunkedRows1009.ofFn_getD $nn $cs (by decide +kernel))]))
         closeDot rs cs rows codes j
       unless (← getGoals).isEmpty do
@@ -233,6 +237,16 @@ set_option maxHeartbeats 0 in
 theorem smoke_unit : IsUnit (smokeMatrix.map (Int.castRingHom ℂ)) := by
   packed_unit1009 smokeMatrix dim 2
 
+private def smokeSize : ℕ := (#[0,1,2] : Array ℕ).size
+private def smokeDependentMatrix : Matrix (Fin smokeSize) (Fin smokeSize) ℤ :=
+  fun i j => if i=j then 2 else 1
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem smoke_dependent_unit : IsUnit (smokeDependentMatrix.map (Int.castRingHom ℂ)) := by
+  packed_unit1009 smokeDependentMatrix dim 3
+
+#print axioms smoke_dependent_unit
 #print axioms drop_value
 #print axioms code_of_chunks
 #print axioms smoke_chunks
