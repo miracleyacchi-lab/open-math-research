@@ -83,14 +83,17 @@ theorem grouped_kernel_dimension_of_reverse (s : G → ℕ) (t : H → ℕ)
     (∑ g : G, ∑ j : H, (s g-t j)) + Fintype.card G * (∑ j : H,t j) =
         ∑ g : G, ((∑ j : H, (s g-t j)) + (∑ j : H,t j)) := by
       rw [Finset.sum_add_distrib]
-      simp [Finset.sum_const,nsmul_eq_mul]
+      simp [Finset.sum_const]
     _ = ∑ g : G, ∑ j : H, s g := by
       apply Finset.sum_congr rfl
       intro g _
       rw [← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl (fun j _ => Nat.sub_add_cancel (h g j))
     _ = Fintype.card H * (∑ g : G,s g) := by
-      simp only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Finset.mul_sum]
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro g _
+      simp [Finset.sum_const]
 
 #print axioms blockKernelEquiv
 #print axioms grouped_kernel_dimension

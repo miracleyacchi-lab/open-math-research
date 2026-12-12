@@ -61,7 +61,6 @@ theorem single_antidiagonal (s t : ℕ) (x : ℂ)
       intro H
       apply ha
       apply Fin.ext
-      change a.val=a₀.val
       omega
     rw [if_neg hn,mul_zero,mul_zero]
   · simp
@@ -121,7 +120,7 @@ on a genuine right group. No genericity of the projected entries is
 assumed. The detector's nonzero values are explicit hypotheses. -/
 theorem detect_block (s t m : ℕ)
     (x : Fin m → ℂ) (B : Fin m → Fin (t+1) → ℂ)
-    (z : Fin (s-t) → ℂ) (hm : s-t≤m)
+    (z : Fin (s-t) → ℂ) (hm : s - t ≤ m)
     (hx : Function.Injective (fun i => (x i)^3))
     (hH : ∀ i, detector t (x i) (B i)≠0)
     (hE : ∀ i, (∑ a : Fin s, (x i)^(3*a.val) *
@@ -141,7 +140,7 @@ theorem detect_block (s t m : ℕ)
 
 section Actual
 open WeightedMoments ActualPathBlocks
-variable {G H : Type} [Fintype H] [DecidableEq H]
+variable {G H : Type} [Fintype H]
 abbrev Nodes (t : H → ℕ) := Σ h : H, Fin (3*t h+1)
 
 /-- Actual column evaluation before selecting the left alpha rows. -/
@@ -161,6 +160,7 @@ theorem group_entry (s : G → ℕ) (t : H → ℕ)
     diagonalArray s t x B X g ⟨h,i⟩ =
       ∑ a : Fin (s g), (x ⟨h,i⟩)^(3*a.val) *
         (∑ j : Fin (t h+1), X ⟨g,a⟩ ⟨h,j⟩ * B ⟨h,j⟩ ⟨h,i⟩) := by
+  classical
   unfold diagonalArray
   apply Finset.sum_congr rfl
   intro a _
@@ -176,13 +176,13 @@ theorem group_entry (s : G → ℕ) (t : H → ℕ)
 /-- The actual E(X) is injective on the paired kernel at a right chart
 with nonzero group detectors and distinct node cubes. This is exactly
 the original dimension-cap hypothesis s_g-t_h ≤ 3t_h+1. -/
-theorem actual_diagonal_injective [Fintype G] [DecidableEq G]
+theorem actual_diagonal_injective [Fintype G] [DecidableEq G] [DecidableEq H]
     (s : G → ℕ) (t : H → ℕ)
     (x : Nodes t → ℂ) (B : Matrix (Output t) (Nodes t) ℂ)
     (X : Matrix (Input s) (Output t) ℂ)
     (hsupp : ∀ (h h' : H), h≠h' → ∀ (j : Fin (t h'+1)) (i : Fin (3*t h+1)),
       B ⟨h',j⟩ ⟨h,i⟩=0)
-    (hcap : ∀ (g : G) (h : H), s g-t h≤3*t h+1)
+    (hcap : ∀ (g : G) (h : H), s g - t h ≤ 3*t h+1)
     (hx : ∀ h : H, Function.Injective (fun i : Fin (3*t h+1) => (x ⟨h,i⟩)^3))
     (hH : ∀ (h : H) (i : Fin (3*t h+1)),
       detector (t h) (x ⟨h,i⟩) (fun j => B ⟨h,j⟩ ⟨h,i⟩)≠0)
@@ -204,13 +204,13 @@ theorem actual_diagonal_injective [Fintype G] [DecidableEq G]
       (hcap g h) (hx h) (hH h)
     intro i
     have HE := congrFun (congrFun hE g) ⟨h,i⟩
+    change diagonalArray s t x B X g ⟨h,i⟩ = 0 at HE
     rw [group_entry s t x B X hsupp g h i] at HE
     simp_rw [hentry] at HE
     exact HE
+  change X ⟨g,a⟩ ⟨h,b⟩ = 0
   rw [hentry,hd]
-  by_cases H : t h≤b.val+a.val ∧ b.val+a.val<s g
-  · simp [PathPencil.lift,PathPencil.paddedParameter,H]
-  · simp [PathPencil.lift,PathPencil.paddedParameter,H]
+  simp [PathPencil.lift,PathPencil.paddedParameter]
 
 end Actual
 
