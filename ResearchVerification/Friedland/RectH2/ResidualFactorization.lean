@@ -156,6 +156,77 @@ theorem residual_zero_of_projection_and_diagonal
   have hz' : X=0 := congrArg Subtype.val hz
   rw [hX,hz',Matrix.mul_zero,Matrix.zero_mul]
 
+/-- The literal shared-label tests are unchanged when the left evaluation
+matrix is indexed by its prescribed finite chart coordinates. -/
+theorem diagonal_reindex {J : Type}
+    (s : G → ℕ) (t : H → ℕ)
+    (e : PolynomialRightChart.Nodes t ⊕ J ≃ Index s 1)
+    (z : PolynomialRightChart.Nodes t ⊕ J → ℂ)
+    (a : SharedWeightOpen.Alpha (PolynomialRightChart.Nodes t) J G → ℂ)
+    (W : Matrix (Index t 0) (PolynomialRightChart.Nodes t) ℂ)
+    (X : Matrix (Input s) (Output t) ℂ)
+    (j : PolynomialRightChart.Nodes t) :
+    (columns s 1 (z ∘ e.symm) (LeftRankOpen.leftAlpha s e a)*X*
+      projection t 0 W) (e (.inl j)) j =
+    (columns s 1 z (fun n g => a (n,g))*X*
+      projection t 0 W) (.inl j) j := by
+  classical
+  have h (k : Input s) :
+      columns s 1 (z ∘ e.symm) (LeftRankOpen.leftAlpha s e a) (e (.inl j)) k =
+      columns s 1 z (fun n g => a (n,g)) (.inl j) k := by
+    simp only [columns,Matrix.submatrix_apply,id_eq,evaluation,
+      Function.comp_apply,LeftRankOpen.leftAlpha,Equiv.symm_apply_apply]
+  rw [Matrix.mul_assoc,Matrix.mul_assoc,Matrix.mul_apply,Matrix.mul_apply]
+  simp only [h]
+
+/-- Original 206ad431 §3: choose the actual common node and weight tuple
+before the arbitrary slice. On this tuple the two stacked equations,
+Laurent projection and literal shared diagonal force the slice to vanish.
+The path and dimension bounds are the original hypotheses. -/
+theorem exists_residual_elimination_chart {J : Type} [Fintype J]
+    (s : G → ℕ) (t : H → ℕ)
+    (e : PolynomialRightChart.Nodes t ⊕ J ≃ Index s 1)
+    (hcap : ∀ g h, s g-t h≤3*t h+1)
+    (hdim : finrank ℂ (ActualSupportRank.Residual s t)≤
+      Fintype.card (PolynomialRightChart.Nodes t)) :
+    ∃ p : PolynomialRightChart.Param t → ℂ,
+      MvPolynomial.eval p (RegularRightChart.regularPoly t)≠0 ∧
+      ∃ z : PolynomialRightChart.Nodes t ⊕ J → ℂ, Function.Injective z ∧
+        (∀ i,z i≠0) ∧ (∀ i,z (.inl i)=PolynomialRightChart.node t p i) ∧
+      ∃ a : SharedWeightOpen.Alpha (PolynomialRightChart.Nodes t) J G → ℂ,
+      ∃ V : Matrix (Index s 1) (Index s 1) ℂ,
+        V*evaluation s 1 (z ∘ e.symm) (LeftRankOpen.leftAlpha s e a)=1 ∧
+        (LeftStackedRank.leftStack s (z ∘ e.symm) V).rank =
+          2*Fintype.card (Output s) ∧
+        ∀ M : Matrix (Index s 1) (PolynomialRightChart.Nodes t) ℂ,
+          LeftStackedRank.leftStack s (z ∘ e.symm) V*M=0 →
+          RightStackedRank.rightStack t (PolynomialRightChart.node t p)
+            (PolynomialRightChart.weight t p)*M.transpose=0 →
+          projection s 1 V*
+            LaurentProjection.laurentWeight (z ∘ e.symm)
+              (PolynomialRightChart.node t p) M*
+            columns t 0 (PolynomialRightChart.node t p)
+              (PolynomialRightChart.weight t p)=0 →
+          (∀ j : PolynomialRightChart.Nodes t,M (e (.inl j)) j=0) →
+          M=0 := by
+  classical
+  obtain ⟨p,hp,z,hzi,hzn,hze,a,V,hV,hr,hL,hR,hsep⟩ :=
+    JointEvaluationChart.exists_joint_chart s t e hcap hdim
+  have hW := RegularRightChart.canonical_left_inverse t p hp
+  have hn := ((RegularRightChart.regular_iff t p).mp hp).1
+  refine ⟨p,hp,z,hzi,hzn,hze,a,V,hV,hr,?_⟩
+  intro M hPM hQM hproj hdiag
+  apply residual_zero_of_projection_and_diagonal s t (z ∘ e.symm)
+    (PolynomialRightChart.node t p) (LeftRankOpen.leftAlpha s e a)
+    (PolynomialRightChart.weight t p) V (RegularRightChart.canonicalInverse t p)
+    hV hW (fun i => hzn (e.symm i)) hn hL hR (fun j => e (.inl j))
+    _ M hPM hQM hproj hdiag
+  intro X hX
+  apply hsep X
+  intro j
+  rw [← diagonal_reindex s t e z a (RegularRightChart.canonicalInverse t p) X.val j]
+  exact hX j
+
 end Actual
 
 #print axioms reconstruct_columns
@@ -163,4 +234,6 @@ end Actual
 #print axioms factor_of_stacked
 #print axioms actual_factorization
 #print axioms residual_zero_of_projection_and_diagonal
+#print axioms diagonal_reindex
+#print axioms exists_residual_elimination_chart
 end ResearchVerification.Friedland.RectH2.ResidualFactorization
