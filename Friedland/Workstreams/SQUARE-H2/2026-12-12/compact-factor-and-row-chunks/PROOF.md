@@ -1,0 +1,3 @@
+# General finite evaluation repair
+
+Historical 511 and latest 47 memory-deferred module lists have 512 unique entries (263 rank, 176 shape, 73 packed checks) spanning 37 retained plan cases. Two generic exact data-transport helpers: row-major flattening is proved equal to the original factor lookup, so a matrix can use packed long-axis rows without expanding flat arrays; packed row dot sums compose independently verified short segments. No existing proved theorem or certificate is changed. These are uncompiled Lean candidates; generator integration and strict validation are required, and no memory reduction or kernel success is claimed yet.

@@ -2821,3 +2821,5 @@ import ResearchVerification.Friedland.SquareH2.ReducedCoverInverse
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_16FastLayout
 import ResearchVerification.Friedland.SquareH2.PackedRowDigits1009
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_17Literal
+import ResearchVerification.Friedland.SquareH2.ReducedCompactFactors
+import ResearchVerification.Friedland.SquareH2.PackedChunkedRows1009
