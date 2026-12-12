@@ -9,12 +9,14 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded10_17Rank3
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_17Shape4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_17Rank4
 
+import ResearchVerification.Friedland.SquareH2.EvenReducedUnits
+
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded10_17
 
 open EvenSeededReduced SquareWidthAnchors
 
 theorem square_17 : BoundedSquare 10 17 := by
-  apply bounded_of_plan 5 17 69 (by decide) (by decide) (by decide) plan
+  apply EvenReducedUnits.bounded_of_units 5 17 69 (by decide) (by decide) (by decide) literalLayout literalData
   · intro i
     fin_cases i
     · exact normalized0
@@ -31,11 +33,11 @@ theorem square_17 : BoundedSquare 10 17 := by
     · exact covers4
   · intro i
     fin_cases i
-    · exact checked0
-    · exact checked1
-    · exact checked2
-    · exact checked3
-    · exact checked4
+    · exact Part0.unit
+    · exact Part1.unit
+    · exact Part2.unit
+    · exact Part3.unit
+    · exact Part4.unit
 
 #print axioms square_17
 
