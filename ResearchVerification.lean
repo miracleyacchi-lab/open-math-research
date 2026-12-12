@@ -2939,3 +2939,4 @@ import ResearchVerification.Friedland.RectH2.SecondaryArithmetic
 import ResearchVerification.Friedland.RectH2.PartialTangent
 import ResearchVerification.Friedland.RectH2.SupportedGluing
 import ResearchVerification.Friedland.RectH2.PaperAssembly
+import ResearchVerification.Friedland.RectH2.PathPencil
