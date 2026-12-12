@@ -5,45 +5,41 @@ on:
     paths:
       - '.github/workflows/square-h2-desktop-offload.yml'
   workflow_dispatch:
+    inputs:
+      checks:
+        description: 'Optional JSON array of module names (maximum 24)'
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
   group: square-h2-desktop-offload-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  module:
+  selection:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      checks: ${{ steps.select.outputs.checks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: select
+        env:
+          CUSTOM_CHECKS: ${{ inputs.checks }}
+        run: |
+          python3 scripts/square_h2_offload.py select
+  module:
+    needs: selection
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       max-parallel: 3
       matrix:
-        include:
-          - module: EvenCountSchedule
-            namespace: EvenCountSchedule
-            declarations: 'own_counts out_counts total_count own_bound out_bound actual_gate bounded_of_numeric bounded_of_rows'
-            resource: false
-          - module: EvenTailSchedule
-            namespace: EvenTailSchedule
-            declarations: 'size_bound own_counts out_counts point_count gate bounded_tail bounded_paper_tail'
-            resource: false
-          - module: OddPairScheduleRealization
-            namespace: OddPairScheduleRealization
-            declarations: 'head pair block_lt local_pair bounded_of_head'
-            resource: false
-          - module: OddCountSchedule
-            namespace: OddCountSchedule
-            declarations: 'actual_pair_gate bounded_of_valid_head'
-            resource: false
-          - module: EvenSeeded10_16Shape0
-            namespace: EvenSeeded10_16
-            declarations: 'normalized0 covers0'
-            resource: true
-          - module: EvenSeeded10_16Part0PackedCheck0
-            namespace: EvenSeeded10_16.Part0
-            declarations: 'code0 prod0 code1 prod1 code2 prod2 code3 prod3 code4 prod4 code5 prod5 code6 prod6 code7 prod7'
-            resource: true
+        include: ${{ fromJSON(needs.selection.outputs.checks) }}
     env:
       LEAN_NUM_THREADS: '1'
       MODULE_SUFFIX: ${{ matrix.module }}
@@ -128,7 +124,7 @@ jobs:
           PY
           lake env lean --version > "$evidence/lean-version.txt"
           git ls-tree -r HEAD -- ResearchVerification ResearchVerification.lean lean-toolchain lakefile.toml lake-manifest.json scripts/lean_preflight.py > "$evidence/source-tree.txt"
-          # Evidence only, not a PC cache receipt or official proof acceptance.
+          # Exact target evidence; the pack step binds compiled products.
           python3 - "$evidence" "$module" "$ns" <<'PY'
           import hashlib, json, os, pathlib, subprocess, sys
           root=pathlib.Path(sys.argv[1])
@@ -156,6 +152,7 @@ jobs:
           (root/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
           print(json.dumps(result))
           PY
+          python3 scripts/square_h2_offload.py pack --module "$module" --evidence "$evidence"
           echo "STRICT_REMOTE_KERNEL_OK $module"
       - name: Upload diagnostics and evidence (receipt only on strict success)
         if: always()
@@ -165,3 +162,4 @@ jobs:
           path: ${{ runner.temp }}/square-h2-evidence/
           if-no-files-found: warn
           retention-days: 7
+          compression-level: 0
