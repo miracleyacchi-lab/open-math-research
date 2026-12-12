@@ -24,7 +24,7 @@ theorem active_codes_stripes (m k : ℕ) (t : Fin m → ℤ) :
   unfold activeRows
   rw [List.ofFn_congr (Nat.mul_assoc m m 2) (fun i => cellOrder m i)]
   rw [List.ofFn_mul,List.filter_flatten,List.map_flatten]
-  simp only [List.map_ofFn,Function.comp_apply,stripe] <;> rfl
+  simp only [List.map_ofFn]; rfl
 
 theorem covers_of_codes {r m : ℕ}
     (L : Layout) (D : ReducedData) (b : ℕ)
@@ -50,8 +50,14 @@ theorem covers_of_codes {r m : ℕ}
       rfl
     unfold coordAt
     change (rowCode m).symm ⟨(D.coords[i]?.getD 0)%(2*(m*m)),_⟩=_
+    -- Compare finite codes by their natural values first, so rewriting
+    -- never changes the dependent bound proof inside a Fin constructor.
+    apply (rowCode m).injective
+    rw [(rowCode m).apply_symm_apply]
+    apply Fin.ext
+    change (D.coords[i]?.getD 0)%(2*(m*m)) =
+      (rowCode m (getElem l i hj)).val
     rw [he,Option.getD_some,Nat.mod_eq_of_lt (rowCode m (getElem l i hj)).isLt]
-    exact (rowCode m).symm_apply_apply _
 
 #print axioms active_codes_stripes
 #print axioms covers_of_codes
