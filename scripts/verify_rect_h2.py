@@ -251,6 +251,24 @@ MODULES = [
       "base_moments"
     ],
     ["LoewnerNormal"]
+  ],
+  [
+    "LinearRado",
+    "ResearchVerification.Friedland.RectH2.LinearRado",
+    [
+      "le_join",
+      "join_le",
+      "join_mono",
+      "join_empty",
+      "join_singleton",
+      "join_union",
+      "join_quotient",
+      "quotient_budget",
+      "merge_selection",
+      "rado_aux",
+      "independent_representatives"
+    ],
+    ["CastlingIdentity"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
