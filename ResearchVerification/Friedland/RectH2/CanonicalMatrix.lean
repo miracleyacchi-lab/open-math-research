@@ -113,11 +113,16 @@ path lengths and the tensor indices. This is why the cokernel has
 the opposite free anti-diagonal interval. -/
 theorem transpose_entry (l s : ℕ) (u : Out l s) (v : In l s) :
     pair l s u v = pair s l (v.2,v.1) (u.2,u.1) := by
-  unfold pair
-  rw [show (v.1.val=u.1.val ∧ v.2.val=u.2.val) ↔
-      (u.2.val=v.2.val ∧ u.1.val=v.1.val) by
-        constructor <;> rintro ⟨h₁,h₂⟩ <;> exact ⟨h₂.symm,h₁.symm⟩,
-    and_comm (v.1.val=u.1.val+1) (u.2.val=v.2.val+1)]
+  have h₁ : (v.1.val=u.1.val ∧ v.2.val=u.2.val) ↔
+      (u.2.val=v.2.val ∧ u.1.val=v.1.val) := by
+    constructor <;> rintro ⟨h₁,h₂⟩ <;> exact ⟨h₂.symm,h₁.symm⟩
+  have h₂ : (v.1.val=u.1.val+1 ∧ u.2.val=v.2.val+1) ↔
+      (u.2.val=v.2.val+1 ∧ v.1.val=u.1.val+1) := and_comm
+  change ((if v.1.val=u.1.val ∧ v.2.val=u.2.val then (1:ℂ) else 0) +
+      (if v.1.val=u.1.val+1 ∧ u.2.val=v.2.val+1 then 1 else 0)) =
+    ((if u.2.val=v.2.val ∧ u.1.val=v.1.val then 1 else 0) +
+      (if u.2.val=v.2.val+1 ∧ v.1.val=u.1.val+1 then 1 else 0))
+  simp only [h₁,h₂]
 
 /-- Every actual finite kernel vector has the original anti-diagonal
 parameterization, without postulating its rank. -/
