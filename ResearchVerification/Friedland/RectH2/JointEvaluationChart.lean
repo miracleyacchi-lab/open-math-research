@@ -23,7 +23,7 @@ theorem extend_nodes {I J : Type} [Fintype I] [Fintype J]
   let S : Set ℂ := {0} ∪ Set.range x
   have hS : S.Finite := (Set.finite_singleton 0).union (Set.finite_range x)
   let emb := hS.infinite_compl.natEmbedding Sᶜ
-  let k : J → Sᶜ := fun j => emb (Fintype.equivFin J j).val
+  let k : J → ↥(Sᶜ : Set ℂ) := fun j => emb (Fintype.equivFin J j).val
   have hk : Function.Injective k := by
     intro i j he
     apply (Fintype.equivFin J).injective
@@ -57,7 +57,7 @@ theorem extend_nodes {I J : Type} [Fintype I] [Fintype J]
 
 section Chart
 variable {G H J : Type} [Fintype G] [DecidableEq G]
-  [Fintype H] [DecidableEq H] [Fintype J]
+  [Fintype H] [DecidableEq H]
 
 /-- The actual shared diagonal agrees with the chosen alpha-row
 test. In particular the diagonal is not a free extra equation. -/
@@ -94,7 +94,7 @@ theorem shared_diagonal (s : G → ℕ) (t : H → ℕ)
 /-- Choose the common actual chart with the literal diagonal detector
 and the exact left and right kernel bases. The only size hypotheses
 are the original path cap, dimension cap and left label equivalence. -/
-theorem exists_joint_chart (s : G → ℕ) (t : H → ℕ)
+theorem exists_joint_chart [Fintype J] (s : G → ℕ) (t : H → ℕ)
     (e : Nodes t ⊕ J ≃ Index s 1)
     (hcap : ∀ g h, s g-t h≤3*t h+1)
     (hdim : finrank ℂ (Residual s t)≤Fintype.card (Nodes t)) :
