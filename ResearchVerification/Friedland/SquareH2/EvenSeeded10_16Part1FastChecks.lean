@@ -49,13 +49,27 @@ theorem compactNormalized : normalized (layout plan) compactData 1 64 16 (by dec
     rw [hz]
     exact unitDigits j l
 
+/-- The coverage proposition does not read either long factor array.
+Erase those fields generically before comparing the concrete shapes. -/
+private theorem covers_without_long_factors (L : Layout) (D : ReducedData)
+    (b : ℕ) (hr : 0 < 64) (hm : 0 < 16) :
+    covers (r:=64) (m:=16) L
+      { D with factors := { D.factors with yy := #[], zz := #[] } } b hr hm ↔
+      covers (r:=64) (m:=16) L D b hr hm := Iff.rfl
+
+set_option maxRecDepth 10000 in
 theorem compactCovers : covers (r:=64) (m:=16) (layout plan) compactData 1
     (by decide) (by decide) := by
   rw [layout_eq]
   apply (covers_iff literalLayout fastData 1
     (by decide : 0 < 64) (by decide : 0 < 16) fastY fastZ).mpr
+  have hshape : fastData =
+      { d1 with factors := { d1.factors with yy := #[], zz := #[] } } := rfl
+  rw [hshape,covers_without_long_factors]
   have h := ResearchVerification.Friedland.SquareH2.EvenSeeded10_16.covers1
   rw [layout_eq] at h
+  change covers (r:=64) (m:=16) literalLayout d1 1
+    (by decide) (by decide) at h
   exact h
 
 #print axioms compactNormalized
