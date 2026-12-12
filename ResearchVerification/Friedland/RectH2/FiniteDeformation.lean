@@ -56,7 +56,7 @@ theorem nonzero_specialization [Fintype I] [Fintype J]
   have hX : (X () : MvPolynomial Unit ℂ) ≠ 0 := by
     intro hz
     have H := congrArg (eval (fun _ : Unit => (1 : ℂ))) hz
-    simpa using H
+    simp at H
   have hn : ∃ x : Unit → ℂ, eval x (Q * X ()) ≠ 0 := by
     by_contra! h
     apply mul_ne_zero hQ hX
@@ -111,7 +111,8 @@ theorem injective_of_zero [Fintype J] (A : Matrix I J ℂ)
   apply LinearMap.ker_eq_bot.mp
   apply le_antisymm _ bot_le
   intro v hv
-  exact Submodule.mem_bot.mpr (h v (LinearMap.mem_ker.mp hv))
+  rw [h v (LinearMap.mem_ker.mp hv)]
+  exact Submodule.zero_mem _
 
 /-- The added equations must be consequences of the primary equations
 at every nonzero parameter. No new independent constraints are allowed. -/
@@ -154,7 +155,7 @@ theorem projected_kernel [Fintype I] [Fintype J]
   have Hk : t * (C₀*B).mulVec v k = 0 := congrFun H k
   exact (mul_eq_zero.mp Hk).resolve_left ht
 
-def pencil (A B : Matrix I J ℂ) : Matrix I J (MvPolynomial Unit ℂ) :=
+noncomputable def pencil (A B : Matrix I J ℂ) : Matrix I J (MvPolynomial Unit ℂ) :=
   fun i j => C (A i j) + X () * C (B i j)
 
 theorem eval_pencil (A B : Matrix I J ℂ) (t : ℂ) :
@@ -180,7 +181,8 @@ theorem projected_pencil_lift [Fintype I] [Fintype J] [Fintype K] [Fintype L]
     simp [Matrix.map_apply]
   have hQ (t : ℂ) : Q.map (eval (fun _ : Unit => t)) = C₀*B := by
     ext i j
-    simp [Q,Matrix.map_apply]
+    change eval (fun _ : Unit => t) (C ((C₀*B) i j)) = _
+    exact eval_C _ _
   have h₀ : ∀ v : J → ℂ,
       (P.map (eval (fun _ : Unit => 0))).mulVec v = 0 →
       (Q.map (eval (fun _ : Unit => 0))).mulVec v = 0 → v = 0 := by
