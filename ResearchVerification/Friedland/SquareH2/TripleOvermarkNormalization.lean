@@ -147,7 +147,8 @@ theorem eval_rawPoly (u : RawParam m d E → ℂ) :
     (rawPoly m d E).map (eval u)=rawMatrix u := by
   unfold rawPoly
   rw [eval_mixedPoly]
-  simp only [eval_X,rawMatrix,rawX,rawY,rawZ,rawV,Function.comp_def]
+  simp only [eval_X,rawMatrix,rawV,Function.comp_def]
+  rfl
 
 noncomputable def basisY (m d E : ℕ) :
     Matrix (Fin m) (Fin m) (MvPolynomial (RawParam m d E) ℂ) :=
@@ -192,7 +193,7 @@ theorem normalizePoly_ne (m d E : ℕ) : normalizePoly m d E≠0 := by
     simp [basisMatrix,rawZ,u,EvenBorderWitness.unit,Matrix.one_apply]
   intro h
   have he := congrArg (eval u) h
-  rw [eval_normalizePoly,hy,hz,Matrix.det_one,Matrix.det_one,map_zero] at he
+  rw [eval_normalizePoly,hy,hz] at he
   simp [rawX,u] at he
 
 /-- First obtain a normalized witness of the same target rank.
@@ -256,9 +257,9 @@ theorem eval_normPoly (u : NormalParam m d E → ℂ) :
     | inl i => fin_cases l <;> simp [ownX,head,normS,normT]
     | inr j => simp [ownX,normU,Function.comp_apply]
   · funext p l
-    cases p <;> simp [ownY,normU,Function.comp_apply]
+    cases p <;> simp [TripleKernelGroupAssembly.ownY,normU,Function.comp_apply]
   · funext p l
-    cases p <;> simp [ownZ,normU,Function.comp_apply]
+    cases p <;> simp [TripleKernelGroupAssembly.ownZ,normU,Function.comp_apply]
   · funext q
     simp [ext,normU,Function.comp_apply]
 

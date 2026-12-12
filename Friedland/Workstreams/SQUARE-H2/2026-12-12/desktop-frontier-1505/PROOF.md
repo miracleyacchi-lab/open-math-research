@@ -1,0 +1,3 @@
+# Desktop 15:05 frontier
+
+Report 06:05:31 UTC on d4820d4: 755 local kernel checks, one build failure, 38 resource deferred, 21 blocked. OddFixedAllocation no longer a direct failure. TripleOvermarkNormalization exact source blob 25a756a: polynomial evaluation leaves definitional equalities of raw factor functions, repeated determinant rewrite tries to rewrite an already rewritten term, and ownY/ownZ are ambiguous. Explicit final reflexivity, simplify determinant-one only once, and qualify the actual normalized valuation functions. No statement or hypotheses changed; exact strict checks still required.
