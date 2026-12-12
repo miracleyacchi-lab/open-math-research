@@ -1,0 +1,30 @@
+{
+  "workstream": "RECT-SHARED",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3"
+  ],
+  "official_definition_blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+  "result_type": "second-stage Kronecker repair from unowned actual labels",
+  "mathematical_status": "Partial paper theorem relative to pinned actual charts and free rank; both full targets open",
+  "lean_status": "not_run",
+  "official_status": "not_submitted",
+  "dependencies": [
+    {
+      "commit": "f12284686f07989da9e57bb7c3d0bb9f8e0d3c00",
+      "role": "shared-pole chart and outside-strip proof"
+    },
+    {
+      "commit": "b2e8c89068627f75458d57a1ae0e8d33caf1e936",
+      "role": "literal Laurent pole moments"
+    },
+    {
+      "commit": "df3d743234ea802e2f6196d9eca20a55d73ee14b",
+      "role": "extra-label actual normal repair"
+    },
+    {
+      "commit": "206ad431a75f4703acdeecdc1884b18822918bd3",
+      "role": "free Kronecker rank recursion"
+    }
+  ]
+}
