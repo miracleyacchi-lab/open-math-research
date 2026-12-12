@@ -855,12 +855,34 @@ private theorem ownRows3 (j : Fin 76) :
       zRows3[(ownAt shapeData3 (by decide : 0 < 361) j).val]?.getD 0 = 1009^j.val := by
   fin_cases j <;> decide +kernel
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+-- A packed one-hot row has exactly one nonzero digit. The former
+-- 76 × 76 exhaustive kernel evaluation is replaced by this exact
+-- arithmetic identity, valid at every index, without any certificate data.
+private theorem packedUnitDigit3 (a b : ℕ) :
+    (1009^a / 1009^b) % 1009 = if b=a then 1 else 0 := by
+  rcases lt_trichotomy b a with h|h|h
+  · rw [Nat.pow_div (Nat.le_of_lt h) (by decide : 0 < 1009),
+      if_neg (Nat.ne_of_lt h)]
+    have he : a-b=(a-b-1)+1 := by omega
+    rw [he,Nat.pow_succ]
+    exact Nat.mul_mod_left _ _
+  · subst b
+    rw [Nat.pow_div (Nat.le_refl a) (by decide : 0 < 1009),
+      Nat.sub_self,Nat.pow_zero,if_pos rfl]
+    decide
+  · rw [Nat.div_eq_of_lt (Nat.pow_lt_pow_right (by decide : 1 < 1009) h),
+      if_neg (Nat.ne_of_gt h),Nat.zero_mod]
+
 private theorem unitDigits3 (j : Fin 76) :
     ∀ l : Fin 76, (((1009^j.val / 1009^l.val) % 1009 : ℕ) : ℤ) =
       (if l=j then 1 else 0) := by
-  fin_cases j <;> decide +kernel
+  intro l
+  have h := congrArg (fun n : ℕ => (n : ℤ)) (packedUnitDigit3 j.val l.val)
+  by_cases he : l=j
+  · subst l
+    simpa using h
+  · have hv : l.val≠j.val := fun he' => he (Fin.ext he')
+    simpa only [if_neg hv,if_neg he,Int.natCast_zero] using h
 
 theorem normalized3 : normalized (layout plan) reduced3 3 361 76 (by decide) := by
   rw [layout_eq]
