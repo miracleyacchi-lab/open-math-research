@@ -157,6 +157,7 @@ theorem simultaneous_maximal_ranks [Fintype L]
 are related by permutations of the actual parameter tuple. If each
 specialization for one index can be transported to the other and
 vice versa, their ranks agree at the common maximum. -/
+omit [Fintype I] in
 theorem equal_rank_at_common_maximum
     (M : L → Matrix I J (MvPolynomial P ℂ)) (x : P → ℂ)
     (hmax : ∀ (i : L) (y : P → ℂ),
