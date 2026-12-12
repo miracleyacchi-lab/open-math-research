@@ -345,6 +345,24 @@ MODULES = [
       "exact_left_kernel"
     ],
     ["LeftStackedRank", "WeightedMoments"]
+  ],
+  [
+    "ActualPathBlocks",
+    "ResearchVerification.Friedland.RectH2.ActualPathBlocks",
+    [
+      "right_select",
+      "left_select",
+      "left_outside",
+      "low_injective",
+      "high_injective",
+      "low_product",
+      "high_product",
+      "block_action",
+      "paired_zero_iff",
+      "actual_kernel_parameters",
+      "actual_projected_paired"
+    ],
+    ["WeightedMoments", "LaurentProjection", "PathDimensions"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
