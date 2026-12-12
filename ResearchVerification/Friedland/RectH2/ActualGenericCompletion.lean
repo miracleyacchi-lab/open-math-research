@@ -158,7 +158,7 @@ theorem minimum_injective (s : G → ℕ) (t : H → ℕ)
   have hmem : A ∈ SupportDimension.supported (canonicalColumns s t p) ∅ :=
     fun n _ => hA n
   rw [he] at hmem
-  exact Submodule.mem_bot.mp hmem
+  simpa only [Submodule.mem_bot] using hmem
 
 /-- The actual generic right-chart part of the original scalar-test
 lemma: one free scalar functional per label separates the residual

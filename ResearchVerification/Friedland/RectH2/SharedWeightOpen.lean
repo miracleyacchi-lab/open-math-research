@@ -82,7 +82,7 @@ theorem full_rank_iff (b : Basis K ℂ E)
     have he := Submodule.finrank_eq_zero.mp hz
     have hv' : v ∈ LinearMap.ker F := LinearMap.mem_ker.mpr (funext hv)
     rw [he] at hv'
-    exact Submodule.mem_bot.mp hv'
+    simpa only [Submodule.mem_bot] using hv'
   · intro h
     have hi : Function.Injective F := by
       intro u v he
