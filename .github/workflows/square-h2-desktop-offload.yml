@@ -8,6 +8,10 @@ on:
       - 'ResearchVerification/Friedland/SquareH2/PackedUnitReplayTactic1009.lean'
       - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_16Part*FastChecks.lean'
       - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_16Part*PackedData.lean'
+      - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_76Shape*.lean'
+      - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_76Rank*.lean'
+      - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_77Shape*.lean'
+      - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_77Rank*.lean'
   workflow_dispatch:
     inputs:
       checks:
@@ -29,6 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Reproduce retained normalized conversion without editing checkout
         shell: bash
         run: |

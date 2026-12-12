@@ -24,7 +24,7 @@ ENV = ('lean-toolchain','lakefile.toml','lake-manifest.json',
        'lakefile.lean','leanpkg.toml','scripts/lean_preflight.py')
 MAX_BATCH = 24
 MAX_BYTES = 1024**3
-DEFAULT = ["EvenSeeded10_76Shape0","EvenSeeded10_76Rank0","EvenSeeded10_77Shape0","EvenSeeded10_77Rank0"]
+DEFAULT = ["EvenSeeded10_16Part0FastChecks"]
 
 def run(*cmd, cwd=None):
     return subprocess.check_output(cmd,cwd=cwd,text=True,timeout=180).strip()
@@ -114,8 +114,35 @@ def describe(repo,name):
             'declarations':' '.join(ds),
             'resource':bool(re.search(r'(?:Rank\d*|Shape\d*|PackedCheck\d+|FastChecks)$',name))}
 
+def changed_push_checks(repo):
+    """Prefer exact changed public check modules over the fallback pilot."""
+    if os.environ.get('GITHUB_EVENT_NAME') != 'push':
+        return []
+    try:
+        before=json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())['before']
+        if not re.fullmatch(r'[0-9a-f]{40}',before) or before=='0'*40:
+            return []
+        # Checkout uses depth 2. For a multi-commit push explicitly fetch its
+        # base rather than expanding the entire large repository history.
+        if subprocess.run(['git','cat-file','-e',before+'^{commit}'],cwd=repo,
+                          stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:
+            subprocess.run(['git','fetch','--no-tags','--depth=1','origin',before],
+                           cwd=repo,check=True,timeout=120)
+        changed=run('git','diff','--name-only','--diff-filter=AM',before,'HEAD',cwd=repo)
+        result=[]
+        for path in changed.splitlines():
+            m=re.fullmatch(r'ResearchVerification/Friedland/SquareH2/(EvenSeeded10_(?:16Part[0-4]FastChecks|7[67](?:Shape|Rank)[0-4]))\.lean',path)
+            if m:
+                name=m.group(1)
+                describe(repo,name)  # fail closed if the target inventory changed
+                result.append(name)
+        return sorted(set(result))
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+        raise ValueError('cannot determine exact push targets') from exc
+
 def select(repo):
-    names=json.loads(os.environ.get('CUSTOM_CHECKS') or json.dumps(DEFAULT))
+    custom=os.environ.get('CUSTOM_CHECKS')
+    names=json.loads(custom) if custom else (changed_push_checks(repo) or DEFAULT)
     if not isinstance(names,list) or not 1<=len(names)<=MAX_BATCH:
         raise ValueError('choose 1..24 modules')
     if len(set(names))!=len(names): raise ValueError('duplicate modules')
