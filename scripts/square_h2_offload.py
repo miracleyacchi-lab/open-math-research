@@ -131,7 +131,7 @@ def changed_push_checks(repo):
         changed=run('git','diff','--name-only','--diff-filter=AM',before,'HEAD',cwd=repo)
         result=[]
         for path in changed.splitlines():
-            m=re.fullmatch(r'ResearchVerification/Friedland/SquareH2/(EvenSeeded10_(?:16Part[0-4]FastChecks|7[67](?:Shape|Rank)[0-4]))\.lean',path)
+            m=re.fullmatch(r'ResearchVerification/Friedland/SquareH2/(EvenSeeded(?:10_(?:16Part[0-4]FastChecks|7[67](?:Shape|Rank)[0-4])|12_12Rank[0-5]))\.lean',path)
             if m:
                 name=m.group(1)
                 describe(repo,name)  # fail closed if the target inventory changed

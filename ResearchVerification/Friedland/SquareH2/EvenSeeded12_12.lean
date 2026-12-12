@@ -1,47 +1,43 @@
-import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Rank0
-import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Shape1
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Rank1
-import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Shape2
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Rank2
-import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Shape3
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Rank3
-import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Shape4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Rank4
-import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Shape5
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Rank5
+import ResearchVerification.Friedland.SquareH2.EvenReducedUnits
 
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded12_12
-
-open EvenSeededReduced SquareWidthAnchors
+open EvenSeededReduced SquareWidthAnchors EvenLiteralCertificate EvenReducedCertificate
+def compactData (i : Fin 6) : ReducedData :=
+  (![reduced0,reduced1,reduced2,reduced3,reduced4,reduced5] : Fin 6 → ReducedData) i
 
 theorem square_12 : BoundedSquare 12 12 := by
-  apply bounded_of_plan 6 12 51 (by decide) (by decide) (by decide) plan
+  apply EvenReducedUnits.bounded_of_units 6 12 51
+    (by decide) (by decide) (by decide) (layout plan) compactData
   · intro i
     fin_cases i
-    · exact normalized0
-    · exact normalized1
-    · exact normalized2
-    · exact normalized3
-    · exact normalized4
-    · exact normalized5
+    · exact compactNormalized0
+    · exact compactNormalized1
+    · exact compactNormalized2
+    · exact compactNormalized3
+    · exact compactNormalized4
+    · exact compactNormalized5
   · intro i
     fin_cases i
-    · exact covers0
-    · exact covers1
-    · exact covers2
-    · exact covers3
-    · exact covers4
-    · exact covers5
+    · exact compactCovers0
+    · exact compactCovers1
+    · exact compactCovers2
+    · exact compactCovers3
+    · exact compactCovers4
+    · exact compactCovers5
   · intro i
     fin_cases i
-    · exact checked0
-    · exact checked1
-    · exact checked2
-    · exact checked3
-    · exact checked4
-    · exact checked5
+    · exact unit0
+    · exact unit1
+    · exact unit2
+    · exact unit3
+    · exact unit4
+    · exact unit5
 
 #print axioms square_12
-
 end ResearchVerification.Friedland.SquareH2.EvenSeeded12_12

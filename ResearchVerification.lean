@@ -1023,6 +1023,7 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded10_77Rank3
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_77Shape4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded10_77Rank4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Input
+import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Rank0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_12Shape1
