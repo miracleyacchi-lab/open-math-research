@@ -407,6 +407,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.GenericRankOpen",
     ["rank_compression","rank_bound_polynomial","exists_rank_maximum","simultaneous_rank_bounds","simultaneous_maximal_ranks","equal_rank_at_common_maximum"],
     ["FiniteDeformation"]
+  ],
+  [
+    "PolynomialRightChart",
+    "ResearchVerification.Friedland.RectH2.PolynomialRightChart",
+    ["eval_polyChart","eval_chartDet","chartDet_nonzero","eval_inverseNumerator","eval_diagonalNumerator"],
+    ["LagrangeRightChart","GenericRankOpen"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
