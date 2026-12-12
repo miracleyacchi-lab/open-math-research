@@ -93,7 +93,6 @@ theorem split (b c : ℕ) (hb : 5 ≤ b) (hbc : b < c)
   have hslack1 : slack b T₁ r p₁=0 := by
     unfold slack
     dsimp [T₁,p₁]
-    push_cast
     rw [hzu]
     ring
   have hTz : (T₁:ℤ)+T₂=c := by exact_mod_cast hT

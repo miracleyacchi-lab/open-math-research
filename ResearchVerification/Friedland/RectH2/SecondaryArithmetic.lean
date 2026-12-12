@@ -14,7 +14,7 @@ theorem quotient_at_least_three (G a t x : ℕ)
 /-- The failed balanced high/low ratio, with x=2h+e, yields all
 ratio and parity bounds needed by the paper's §3 template. -/
 theorem template_bounds (h k n w e : ℕ)
-    (hk : 1 ≤ k) (hw : 1 ≤ w) (he : e ≤ 1)
+    (hk : 1 ≤ k) (_hw : 1 ≤ w) (he : e ≤ 1)
     (hlarge : 11*k < 3*(2*h+e)) (hn : 11*w < 3*n) :
     h > k ∧ 5*k ≤ 3*h ∧ 2*h ≤ 5*(h-k) ∧
     n > 2*w ∧ 2*n ≤ 5*(n-2*w) ∧ w ≤ n-2*w := by
