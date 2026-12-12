@@ -2936,3 +2936,6 @@ import ResearchVerification.Friedland.RectH2.ExactTarget
 import ResearchVerification.Friedland.RectH2.LocalParameters
 import ResearchVerification.Friedland.RectH2.NarrowStrip
 import ResearchVerification.Friedland.RectH2.SecondaryArithmetic
+import ResearchVerification.Friedland.RectH2.PartialTangent
+import ResearchVerification.Friedland.RectH2.SupportedGluing
+import ResearchVerification.Friedland.RectH2.PaperAssembly

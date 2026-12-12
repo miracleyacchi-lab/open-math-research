@@ -1,0 +1,69 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2",
+  "original": "2c864453cf1c21eb6a62743121b5834ac26ce89e",
+  "paper_blob": "4bbee2c4a964851f27cf6274c9483f07b2e75883",
+  "status": "candidate; strict build pending",
+  "modules": [
+    {
+      "name": "PartialTangent",
+      "paper": "§1, §5 and prior actual partial tangent definitions",
+      "declarations": [
+        "matrix",
+        "At",
+        "Spans",
+        "Witness",
+        "at_iff_surjective",
+        "eval_matrix",
+        "reindex_labels"
+      ]
+    },
+    {
+      "name": "SupportedGluing",
+      "paper": "§6 common-factor pullback and original full span",
+      "declarations": [
+        "common_factors",
+        "glue_at",
+        "two_blocks"
+      ],
+      "reuses": "CommonBorderGlue.common_specialization"
+    },
+    {
+      "name": "PaperAssembly",
+      "paper": "§6 full strip split and finite grid",
+      "declarations": [
+        "PaperGates",
+        "local_of_paper_gates",
+        "complex_of_paper_gates",
+        "exact_of_paper_gates"
+      ],
+      "conditional": true
+    }
+  ],
+  "remaining_gates": [
+    {
+      "field": "outside",
+      "source": "f1228468 §5 plus its dependencies",
+      "status": "not formalized"
+    },
+    {
+      "field": "dense",
+      "source": "f1228468 §4",
+      "status": "not formalized"
+    },
+    {
+      "field": "unequal",
+      "source": "206ad431 §3, f1228468 §4",
+      "status": "not formalized"
+    },
+    {
+      "field": "aligned",
+      "source": "f1228468 §3–4",
+      "status": "not formalized"
+    },
+    {
+      "field": "unbalanced",
+      "source": "2c864453 §§2–5, b96e7b6",
+      "status": "arithmetic only, geometry pending"
+    }
+  ]
+}
