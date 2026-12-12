@@ -26,7 +26,7 @@ set_option maxHeartbeats 0 in
 theorem valid_51 : Valid 13 51 (by decide) w51 := by
   refine ⟨by decide +kernel,by decide +kernel,?_⟩
   intro i hi
-  fin_cases i <;> first | omega | decide +kernel
+  fin_cases i <;> first | (exact ((Nat.lt_irrefl 0) hi).elim) | decide +kernel
 
 def w52 : Array (Array ℕ) := #[#[62,0,0,0,0,0,1,6,12],
   #[24,0,0,0,0,3,6,5,8],
@@ -47,7 +47,7 @@ set_option maxHeartbeats 0 in
 theorem valid_52 : Valid 13 52 (by decide) w52 := by
   refine ⟨by decide +kernel,by decide +kernel,?_⟩
   intro i hi
-  fin_cases i <;> first | omega | decide +kernel
+  fin_cases i <;> first | (exact ((Nat.lt_irrefl 0) hi).elim) | decide +kernel
 
 def w53 : Array (Array ℕ) := #[#[64,0,0,0,0,0,1,6,12],
   #[33,2,0,0,0,1,6,5,8],
@@ -68,6 +68,6 @@ set_option maxHeartbeats 0 in
 theorem valid_53 : Valid 13 53 (by decide) w53 := by
   refine ⟨by decide +kernel,by decide +kernel,?_⟩
   intro i hi
-  fin_cases i <;> first | omega | decide +kernel
+  fin_cases i <;> first | (exact ((Nat.lt_irrefl 0) hi).elim) | decide +kernel
 
 end ResearchVerification.Friedland.SquareH2.OddFiniteSchedule27
