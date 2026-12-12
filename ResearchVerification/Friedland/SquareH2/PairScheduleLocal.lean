@@ -44,7 +44,8 @@ theorem deficit_bound (a m B k S₀ S₁ : ℕ)
     calc
       _ = 2*(u+k)*(u+k) := by rw [← hu]; ring
       _ = _ := by rw [hu]
-  have hV : 2*(m*m-r)+2*r=2*m*m := by rw [← Nat.mul_add,hv]
+  have hV : 2*(m*m-r)+2*r=2*m*m := by
+    rw [← Nat.mul_add,hv,Nat.mul_assoc]
   change 2*(m*m-r)+S₀ ≤ k*(2*m-2)+S₁ at hcarry
   change 2*u*u+2*k*u+S₀-2*E ≤ 2*B+S₁
   omega
