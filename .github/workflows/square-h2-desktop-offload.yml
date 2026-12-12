@@ -27,6 +27,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Reproduce retained normalized conversion without editing checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check scripts/generate_square_h2_reduced.mjs
+          node --check scripts/convert_square_h2_literal_active.mjs
+          node --check scripts/convert_square_h2_normalized_active.mjs
+          scratch="$(mktemp -d)"
+          trap 'rm -rf "$scratch"' EXIT
+          node scripts/convert_square_h2_normalized_active.mjs EvenSeeded12_14 "$scratch/out"
+          while IFS= read -r -d '' generated; do
+            rel="${generated#"$scratch/out/"}"
+            cmp "$generated" "$rel"
+          done < <(find "$scratch/out/ResearchVerification" -type f -name '*.lean' -print0)
+          echo RETAINED_NORMALIZED_SOURCE_REPRODUCED
       - id: select
         env:
           CUSTOM_CHECKS: ${{ inputs.checks }}
