@@ -419,6 +419,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.RightChartPermutation",
     ["evaluation_permute","inverse_permute","diagonal_permute","projection_permute","actual_diagonal_permute","supported_permute","support_finrank_permute"],
     ["LagrangeRightChart","SupportDimension"]
+  ],
+  [
+    "SupportRankBridge",
+    "ResearchVerification.Friedland.RectH2.SupportRankBridge",
+    ["outside_ker","support_rank_identity","cleared_support_rank","simultaneous_support_minima","equal_support_at_common_minimum"],
+    ["GenericRankOpen","DiagonalCompletion","RightChartPermutation"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
