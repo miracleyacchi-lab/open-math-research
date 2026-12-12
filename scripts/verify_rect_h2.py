@@ -413,6 +413,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.PolynomialRightChart",
     ["eval_polyChart","eval_chartDet","chartDet_nonzero","eval_inverseNumerator","eval_diagonalNumerator"],
     ["LagrangeRightChart","GenericRankOpen"]
+  ],
+  [
+    "RightChartPermutation",
+    "ResearchVerification.Friedland.RectH2.RightChartPermutation",
+    ["evaluation_permute","inverse_permute","diagonal_permute","projection_permute","actual_diagonal_permute","supported_permute","support_finrank_permute"],
+    ["LagrangeRightChart","SupportDimension"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
