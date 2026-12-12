@@ -269,6 +269,22 @@ MODULES = [
       "independent_representatives"
     ],
     ["CastlingIdentity"]
+  ],
+  [
+    "SupportDimension",
+    "ResearchVerification.Friedland.RectH2.SupportDimension",
+    [
+      "supported_mono",
+      "supported_inter",
+      "supported_sup_le",
+      "supported_empty",
+      "supported_univ",
+      "supermodular",
+      "convex_of_symmetry",
+      "convex_diagonal_bound",
+      "support_card_bound"
+    ],
+    ["LinearRado"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
