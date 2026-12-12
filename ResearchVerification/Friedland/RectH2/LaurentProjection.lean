@@ -34,7 +34,6 @@ theorem actual_weight (x : J → ℂ) (y : K → ℂ) (M : Matrix J K ℂ)
   · rw [LoewnerNormal.laurent_divided_diff (x j) (y k) (hx j) (hy k) h]
     simp only [laurentWeight,Matrix.add_apply,weight,one_mul,mul_one]
     field_simp [hx j,hy k]
-    ring
 
 theorem weight_eq [Fintype J] [Fintype K] [DecidableEq J] [DecidableEq K]
     (a : J → ℂ) (b : K → ℂ) (M : Matrix J K ℂ) :
