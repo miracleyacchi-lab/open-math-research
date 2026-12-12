@@ -261,6 +261,7 @@ theorem eval_normPoly (u : NormalParam m d E → ℂ) :
   · funext p l
     cases p <;> simp [TripleKernelGroupAssembly.ownZ,normU,Function.comp_apply]
   · funext q
+    rw [eval_X]
     rfl
 
 def pack (s t : Fin m → ℂ) (u : Param m d E → ℂ) : NormalParam m d E → ℂ

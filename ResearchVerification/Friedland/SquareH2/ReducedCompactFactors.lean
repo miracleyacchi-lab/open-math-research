@@ -9,24 +9,20 @@ variable {r m : ℕ}
 
 /-- Row-major order, exactly as valueAt. -/
 def flat (f : Fin r → Fin m → ℤ) : Array ℤ :=
-  (List.ofFn (fun i : Fin (r*m) =>
-    f (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)).toArray
+  Array.ofFn (fun i : Fin (r*m) =>
+    f (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2)
 
 theorem valueAt_flat (f : Fin r → Fin m → ℤ) (t : Fin r) (j : Fin m) :
     valueAt (flat f) m t.val j.val = f t j := by
   let i : Fin (r*m) := finProdFinEquiv (t,j)
   have hi : i.val=t.val*m+j.val := by
-    simp only [i,finProdFinEquiv_apply_val]
-    ring
-  have hsize : i.val < (flat f).size := by
-    simpa only [flat,List.size_toArray,List.length_ofFn] using i.isLt
+    change j.val+m*t.val=t.val*m+j.val
+    ac_rfl
   unfold valueAt
   rw [← hi]
-  rw [getElem?_pos _ _ hsize]
-  change ((List.ofFn (fun k : Fin (r*m) =>
-    f (finProdFinEquiv.symm k).1 (finProdFinEquiv.symm k).2)).toArray)[i.val]'hsize=_
-  rw [List.getElem_toArray,List.getElem_ofFn]
-  change f (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2=_
+  unfold flat
+  rw [Array.getElem?_ofFn,dif_pos i.isLt]
+  change f (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2=f t j
   simp only [i,Equiv.symm_apply_apply]
 
 /-- A packed row per original point, rather than a flat long-factor array. -/
