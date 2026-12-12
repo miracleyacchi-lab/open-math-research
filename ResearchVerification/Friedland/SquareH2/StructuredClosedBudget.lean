@@ -18,9 +18,9 @@ theorem cast_cost (k u G c x y z : ℕ)
     (StructuredMinrankCover.cost k u G c x y z : ℤ)=
       PairIncidenceArithmetic.schurCost k u G c x y z := by
   have h1 : 1 ≤ 2*G := by omega
-  have h2 : x ≤ k-c+u := by omega
+  have h2 : x ≤ k-c+u := le_trans hx (by omega)
   have h3 : y ≤ k-c+u := by omega
-  have h4 : z ≤ (u-y)+(u-x) := by omega
+  have h4 : z ≤ (u-y)+(u-x) := le_trans hzy (by omega)
   unfold StructuredMinrankCover.cost PairIncidenceArithmetic.schurCost
     PairIncidenceArithmetic.residualCost
   push_cast [Nat.cast_sub h1,Nat.cast_sub hc,Nat.cast_sub h2,Nat.cast_sub h3,
