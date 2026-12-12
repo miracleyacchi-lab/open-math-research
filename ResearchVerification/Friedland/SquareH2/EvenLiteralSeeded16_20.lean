@@ -21,20 +21,20 @@ theorem square_20 : BoundedSquare 16 20 := by
     fin_cases b
     · exact EvenReducedUnits.local_surj_unit (layout plan) reduced0 (0 : Fin 8)
         (by decide) (by decide) normalized0 covers0 unit0
-    · exact EvenSeededLiteral.local_surj (layout plan) (EvenSeededLiteral.makeData plan 1 (by decide) (by decide))
-        (1 : Fin 8) (by decide) checked1
-    · exact EvenSeededLiteral.local_surj (layout plan) (EvenSeededLiteral.makeData plan 2 (by decide) (by decide))
-        (2 : Fin 8) (by decide) checked2
-    · exact EvenSeededLiteral.local_surj (layout plan) (EvenSeededLiteral.makeData plan 3 (by decide) (by decide))
-        (3 : Fin 8) (by decide) checked3
-    · exact EvenSeededLiteral.local_surj (layout plan) (EvenSeededLiteral.makeData plan 4 (by decide) (by decide))
-        (4 : Fin 8) (by decide) checked4
-    · exact EvenSeededLiteral.local_surj (layout plan) (EvenSeededLiteral.makeData plan 5 (by decide) (by decide))
-        (5 : Fin 8) (by decide) checked5
-    · exact EvenSeededLiteral.local_surj (layout plan) (EvenSeededLiteral.makeData plan 6 (by decide) (by decide))
-        (6 : Fin 8) (by decide) checked6
-    · exact EvenSeededLiteral.local_surj (layout plan) (EvenSeededLiteral.makeData plan 7 (by decide) (by decide))
-        (7 : Fin 8) (by decide) checked7
+    · exact EvenReducedUnits.local_surj_unit (layout plan) reduced1 (1 : Fin 8)
+        (by decide) (by decide) normalized1 covers1 unit1
+    · exact EvenReducedUnits.local_surj_unit (layout plan) reduced2 (2 : Fin 8)
+        (by decide) (by decide) normalized2 covers2 unit2
+    · exact EvenReducedUnits.local_surj_unit (layout plan) reduced3 (3 : Fin 8)
+        (by decide) (by decide) normalized3 covers3 unit3
+    · exact EvenReducedUnits.local_surj_unit (layout plan) reduced4 (4 : Fin 8)
+        (by decide) (by decide) normalized4 covers4 unit4
+    · exact EvenReducedUnits.local_surj_unit (layout plan) reduced5 (5 : Fin 8)
+        (by decide) (by decide) normalized5 covers5 unit5
+    · exact EvenReducedUnits.local_surj_unit (layout plan) reduced6 (6 : Fin 8)
+        (by decide) (by decide) normalized6 covers6 unit6
+    · exact EvenReducedUnits.local_surj_unit (layout plan) reduced7 (7 : Fin 8)
+        (by decide) (by decide) normalized7 covers7 unit7
   have Hb : ∀ i : Fin (2*8),block i<8 := by
     intro i
     unfold block
