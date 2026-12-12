@@ -25,8 +25,8 @@ ENV = ('lean-toolchain','lakefile.toml','lake-manifest.json',
 MAX_BATCH = 24
 MAX_BYTES = 1024**3
 DEFAULT = ['EvenCountSchedule','EvenTailSchedule','OddSeededLiteral',
-           'OddCountSchedule','EvenSeeded10_17Shape0','EvenSeeded10_17Rank0',
-           'EvenLiteralSeeded16_20Rank0']
+           'OddCountSchedule','EvenSeeded10_16Shape0','EvenSeeded10_17Shape0',
+           'EvenSeeded10_17Rank0','EvenLiteralSeeded16_20Rank0']
 
 def run(*cmd, cwd=None):
     return subprocess.check_output(cmd,cwd=cwd,text=True,timeout=180).strip()

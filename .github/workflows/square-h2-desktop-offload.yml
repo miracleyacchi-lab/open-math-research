@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/square-h2-desktop-offload.yml'
+      - 'scripts/square_h2_offload.py'
   workflow_dispatch:
     inputs:
       checks:

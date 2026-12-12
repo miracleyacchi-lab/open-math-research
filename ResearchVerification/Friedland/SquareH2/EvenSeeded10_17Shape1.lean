@@ -19,9 +19,16 @@ set_option maxHeartbeats 0 in
 theorem covers1 : covers (r:=69) (m:=17) literalLayout (literalData 1) 1 (by decide) (by decide) := by
   change covers (r:=69) (m:=17) literalLayout d1 1 (by decide) (by decide)
   apply ReducedCoverInverse.covers_of_inverse literalLayout d1 1 (by decide) (by decide) inv1
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
+  · change ∀ j : Fin 126, active d1.own.size (slope literalLayout d1 1 (by decide : 0 < 69)) (coordAt d1 (by decide : 0 < 17) j)
+    intro j
+    fin_cases j <;> decide +kernel
+  · change ∀ j : Fin 126, inv1 (coordAt d1 (by decide : 0 < 17) j) = j
+    intro j
+    fin_cases j <;> decide +kernel
+  · intro q
+    rcases q with ⟨a,j,l⟩
+    revert l
+    fin_cases a <;> fin_cases j <;> decide +kernel
 
 #print axioms normalized1
 #print axioms covers1
