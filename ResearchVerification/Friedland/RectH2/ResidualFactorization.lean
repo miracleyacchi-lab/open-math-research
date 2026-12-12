@@ -24,7 +24,9 @@ theorem reconstruct_columns (A₀ : Matrix L A ℂ) (I₀ : Matrix A L ℂ)
   intro i j
   obtain ⟨v,hv⟩ := hM j
   have H : A₀.mulVec (I₀.mulVec (A₀.mulVec v)) = A₀.mulVec v := by
-    rw [Matrix.mulVec_mulVec,hI,Matrix.one_mulVec]
+    have hinner : I₀.mulVec (A₀.mulVec v) = v := by
+      rw [Matrix.mulVec_mulVec,hI,Matrix.one_mulVec]
+    rw [hinner]
   rw [hv] at H
   have H' := congrFun H i
   change (∑ k : A,A₀ i k*(∑ l : L,I₀ k l*M l j))=M i j at H'
@@ -85,6 +87,7 @@ variable {G H N O : Type} [Fintype G] [DecidableEq G]
 
 /-- Specialization to the original weighted-moment charts, allowing
 the already chosen common node labels. -/
+omit [DecidableEq O] in
 theorem actual_factorization (s : G → ℕ) (t : H → ℕ)
     (x : N → ℂ) (y : O → ℂ) (alpha : N → G → ℂ) (beta : O → H → ℂ)
     (V : Matrix (Index s 1) N ℂ) (W : Matrix (Index t 0) O ℂ)
@@ -158,6 +161,7 @@ theorem residual_zero_of_projection_and_diagonal
 
 /-- The literal shared-label tests are unchanged when the left evaluation
 matrix is indexed by its prescribed finite chart coordinates. -/
+omit [DecidableEq G] [DecidableEq H] in
 theorem diagonal_reindex {J : Type}
     (s : G → ℕ) (t : H → ℕ)
     (e : PolynomialRightChart.Nodes t ⊕ J ≃ Index s 1)

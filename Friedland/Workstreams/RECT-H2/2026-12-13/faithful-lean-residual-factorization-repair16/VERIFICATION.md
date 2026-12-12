@@ -1,0 +1,5 @@
+# Verification
+
+Base 2f1d61c4d5dde5269489055d07d932ffde0be86b; original source blob dac17b256d4f0fcb89b8fcc7593d501eb90fcbca. Measured failing run https://github.com/miracleyacchi-lab/open-math-research/actions/runs/49037319281 job 150835175109 (2026-12-12 23:09 UTC). Build error line 27: rewrite targeted (A₀ * I₀) rather than (I₀ * A₀); unused-section-variable warnings at lines 88 and 161. Failure is elaboration/lint, not OOM or timeout. All seven declarations in the module must be checked afresh; diagnostic output containing sorryAx is not a valid proof. No new verified declaration count claimed.
+
+Only the existing route-specific active file is edited; root import and toolchain unchanged. Existing strict route workflow triggers on main push. No local Lean or whole-repository guard execution in this turn. API equivalent storage check: all changed files individually <512 KiB, total <2 MiB, no generated binaries. Official target still unproved/unsubmitted; no checker run claimed. No other route or workflow modified.
