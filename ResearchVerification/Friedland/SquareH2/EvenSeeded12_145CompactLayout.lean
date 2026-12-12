@@ -2583,17 +2583,36 @@ private def layoutScales : Array ℤ :=
 
 def compactLayout : Layout := ⟨layoutOwners,layoutGroups,layoutScales⟩
 
+-- Separate the three exact comparisons into independent kernel
+-- declarations, preserving all layout arrays and the public endpoint.
+-- This avoids retaining all three elaboration states in a single proof.
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
+theorem layout_owners_eq : (layout plan).owners=compactLayout.owners := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem layout_groups_eq : (layout plan).groups=compactLayout.groups := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem layout_scales_eq : (layout plan).scales=compactLayout.scales := by
+  decide +kernel
+
 theorem layout_eq : layout plan=compactLayout := by
-  have h₁ : (layout plan).owners=compactLayout.owners := by decide +kernel
-  have h₂ : (layout plan).groups=compactLayout.groups := by decide +kernel
-  have h₃ : (layout plan).scales=compactLayout.scales := by decide +kernel
+  have h₁ := layout_owners_eq
+  have h₂ := layout_groups_eq
+  have h₃ := layout_scales_eq
   generalize ha : layout plan=L at h₁ h₂ h₃ ⊢
   generalize hb : compactLayout=R at h₁ h₂ h₃ ⊢
   cases L
   cases R
   simp_all
 
+#print axioms layout_owners_eq
+#print axioms layout_groups_eq
+#print axioms layout_scales_eq
 #print axioms layout_eq
 end ResearchVerification.Friedland.SquareH2.EvenSeeded12_145
