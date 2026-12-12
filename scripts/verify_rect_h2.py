@@ -449,6 +449,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.SharedWeightOpen",
     ["dual_as_sum","eval_testMatrix","full_rank_iff","exists_weight_witness","exists_weights_with_open","exists_actual_weights_with_open"],
     ["ActualGenericCompletion"]
+  ],
+  [
+    "LeftRankOpen",
+    "ResearchVerification.Friedland.RectH2.LeftRankOpen",
+    ["eval_leftEvalPoly","eval_leftDet","eval_leftStackPoly","exists_left_rank_open","exact_generic_left_kernel"],
+    ["LeftKernel","SharedWeightOpen"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
