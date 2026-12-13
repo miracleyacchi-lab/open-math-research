@@ -1340,6 +1340,101 @@ theorem freeKronecker_rank_reflection {T N F H I D E : Type}
 
 end FreeKroneckerReflection
 
+section FreeReflectionRanks
+open Matrix
+open scoped BigOperators
+
+/-- The full-width right factor supplies exactly N*H independent
+columns of the actual stacked input matrix. -/
+theorem inputStack_rank_of_full_width {T N F H : Type}
+    [Fintype T] [Fintype N] [Fintype F] [Fintype H] [DecidableEq N]
+    (P : Matrix (T × F) H ℂ) (hP : P.rank=Fintype.card H) :
+    (inputStack (N:=N) P).rank=Fintype.card N*Fintype.card H := by
+  classical
+  have hd := P.mulVecLin.finrank_range_add_finrank_ker
+  change P.rank+finrank ℂ (LinearMap.ker P.mulVecLin)=
+    finrank ℂ (H → ℂ) at hd
+  rw [hP,Module.finrank_fintype_fun_eq_card] at hd
+  have hk : (⊥ : Submodule ℂ (H → ℂ)) = LinearMap.ker P.mulVecLin := by
+    apply Submodule.eq_of_le_of_finrank_eq bot_le
+    rw [finrank_bot]
+    omega
+  rw [← Fintype.card_prod]
+  apply rank_eq_width_of_column_independent
+  intro v hv
+  have hv₀ : (inputStack (N:=N) P).mulVec v=0 := funext hv
+  funext a
+  rcases a with ⟨n,h⟩
+  have hm : (fun h => v (n,h)) ∈ LinearMap.ker P.mulVecLin := by
+    apply LinearMap.mem_ker.mpr
+    funext a
+    change P.mulVec (fun h => v (n,h)) a=0
+    have hh := congrFun hv₀ ((a.1,n),a.2)
+    rwa [inputStack_mulVec_apply] at hh
+  rw [← hk] at hm
+  exact congrFun (Submodule.mem_bot.mp hm) h
+
+/-- Exact numerical form of the fixed castling identity in §2(b).
+K and P are full-column-rank bases of the respective kernels. -/
+theorem freeKronecker_rank_reflection_full {T N F H I D E : Type}
+    [Fintype T] [Fintype N] [Fintype F] [Fintype H] [Fintype D]
+    [DecidableEq N] [DecidableEq F]
+    (W : Matrix I (T × N) ℂ) (P : Matrix (T × F) H ℂ)
+    (K : Matrix (T × N) D ℂ) (Q : Matrix E (T × F) ℂ)
+    (hK : LinearMap.range K.mulVecLin = LinearMap.ker W.mulVecLin)
+    (hP : LinearMap.range P.mulVecLin = LinearMap.ker Q.mulVecLin)
+    (hKd : K.rank=Fintype.card D) (hPh : P.rank=Fintype.card H) :
+    (freeKronecker W P).rank + Fintype.card D*Fintype.card F =
+      Fintype.card N*Fintype.card H + (reflectedKronecker K Q).rank := by
+  have h := freeKronecker_rank_reflection W P K Q hK hP
+  rw [columnLift_rank_of_full_width K hKd,
+    inputStack_rank_of_full_width P hPh] at h
+  exact h
+
+/-- If the reflected matrix attains its smaller outer cut, then
+the actual original free matrix attains its smaller outer cut.
+This is a rank transfer, not an assumption that the reflected
+rank bound is already proved for every shape. -/
+theorem freeKronecker_full_of_reflected_full {T N F H I D E : Type}
+    [Fintype T] [Fintype N] [Fintype F] [Fintype H] [Fintype I]
+    [Fintype D] [Fintype E] [DecidableEq N] [DecidableEq F]
+    (W : Matrix I (T × N) ℂ) (P : Matrix (T × F) H ℂ)
+    (K : Matrix (T × N) D ℂ) (Q : Matrix E (T × F) ℂ)
+    (hK : LinearMap.range K.mulVecLin = LinearMap.ker W.mulVecLin)
+    (hP : LinearMap.range P.mulVecLin = LinearMap.ker Q.mulVecLin)
+    (hKd : K.rank=Fintype.card D) (hPh : P.rank=Fintype.card H)
+    (hn : Fintype.card I+Fintype.card D=Fintype.card T*Fintype.card N)
+    (hH : Fintype.card H+Fintype.card E=Fintype.card T*Fintype.card F)
+    (hr : (reflectedKronecker K Q).rank =
+      min (Fintype.card D*Fintype.card F) (Fintype.card N*Fintype.card E)) :
+    (freeKronecker W P).rank =
+      min (Fintype.card N*Fintype.card H) (Fintype.card I*Fintype.card F) := by
+  have he := freeKronecker_rank_reflection_full W P K Q hK hP hKd hPh
+  rw [hr] at he
+  have hbalance :
+      Fintype.card I*Fintype.card F+Fintype.card D*Fintype.card F =
+        Fintype.card N*Fintype.card H+Fintype.card N*Fintype.card E := by
+    calc
+      _ = (Fintype.card I+Fintype.card D)*Fintype.card F := by ring
+      _ = Fintype.card N*(Fintype.card H+Fintype.card E) := by
+        rw [hn,hH]
+        ring
+      _ = _ := by ring
+  by_cases h : Fintype.card D*Fintype.card F≤Fintype.card N*Fintype.card E
+  · rw [min_eq_left h] at he
+    rw [min_eq_left (by omega)]
+    omega
+  · have h' : Fintype.card N*Fintype.card E≤Fintype.card D*Fintype.card F := by omega
+    rw [min_eq_right h'] at he
+    rw [min_eq_right (by omega)]
+    omega
+
+end FreeReflectionRanks
+
+#print axioms inputStack_rank_of_full_width
+#print axioms freeKronecker_rank_reflection_full
+#print axioms freeKronecker_full_of_reflected_full
+
 #print axioms matrix_rank_reflection
 #print axioms freeKronecker_factor
 #print axioms reflectedKronecker_factor
