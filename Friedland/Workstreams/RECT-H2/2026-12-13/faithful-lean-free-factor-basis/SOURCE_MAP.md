@@ -1,0 +1,3 @@
+# Free projection: actual left factor basis
+
+Original f12284686f07989da9e57bb7c3d0bb9f8e0d3c00 §§1–2 and 206ad43175f4703acdeecdc1884b18822918bd3 §3.1. With E the original weighted evaluation, V E=1 and F the modified row map equal to the original selector on selected row-index columns, set U=E[:,leftFree], T=E[:,rowIndex], C=F[:,leftFree]. Then Y=U-T C has F V Y=0, and V[leftFree,:] Y=1 by complementary selections. This constructs actual factor matrices despite the free F correction. These two source declarations are candidates until strict Lean build/kernel/axiom checks succeed. No target or checker changes, no square/H3 modifications, no official submission.

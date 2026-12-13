@@ -153,6 +153,69 @@ theorem right_factors (s : G → ℕ)
 
 end Factors
 
+section FreeFactors
+variable {G N : Type} [Fintype G] [Fintype N] [DecidableEq G]
+
+/-- A free row map is applied to the actual evaluation inverse.
+Selecting columns of the original evaluation chart therefore
+reads the exact corresponding entries of F. -/
+theorem free_select_columns {K : Type} (s : G → ℕ)
+    (x : N → ℂ) (alpha : N → G → ℂ)
+    (V : Matrix (Index s 1) N ℂ)
+    (hV : V*evaluation s 1 x alpha=1)
+    (F : Matrix (Output s) (Index s 1) ℂ) (f : K → Index s 1) :
+    (F*V)*(evaluation s 1 x alpha).submatrix id f=F.submatrix id f := by
+  classical
+  have h : V*(evaluation s 1 x alpha).submatrix id f=
+      ActualPathBlocks.selector f := by
+    ext i j
+    change (V*evaluation s 1 x alpha) i (f j)=
+      if i=f j then 1 else 0
+    rw [hV,Matrix.one_apply]
+  rw [Matrix.mul_assoc,h]
+  ext i j
+  exact ActualPathBlocks.right_select F f i j
+
+/-- Construct the genuine left factor basis after modifying the
+free rows F. In evaluation coordinates subtract from each complementary
+column its actual F-value times the original selected columns.
+Since F is the identity on rowIndex, the corrected factors are
+annihilated by F V. The selected complementary inverse rows remain
+a literal left inverse. No rank-only existential factors are used. -/
+theorem free_left_factors (s : G → ℕ)
+    (x : N → ℂ) (alpha : N → G → ℂ)
+    (V : Matrix (Index s 1) N ℂ)
+    (hV : V*evaluation s 1 x alpha=1)
+    (F : Matrix (Output s) (Index s 1) ℂ)
+    (hF : ∀ o k,F o (rowIndex s 1 k)=if o=k then 1 else 0) :
+    ∃ Y : Matrix N (Output s ⊕ Input s) ℂ,
+      ∃ L : Matrix (Output s ⊕ Input s) N ℂ,
+        (F*V)*Y=0 ∧ L*Y=1 := by
+  classical
+  let E := evaluation s 1 x alpha
+  let U := E.submatrix id (leftFree s)
+  let T := E.submatrix id (rowIndex s 1)
+  let C := F.submatrix id (leftFree s)
+  let L := V.submatrix (leftFree s) id
+  have hT : (F*V)*T=1 := by
+    change (F*V)*E.submatrix id (rowIndex s 1)=1
+    rw [free_select_columns s x alpha V hV F]
+    ext o k
+    rw [Matrix.one_apply]
+    exact hF o k
+  have hU : (F*V)*U=C :=
+    free_select_columns s x alpha V hV F (leftFree s)
+  have hLU : L*U=1 :=
+    select_same E V hV (leftFree s) (leftFree_injective s)
+  have hLT : L*T=0 :=
+    select_disjoint E V hV (leftFree s) (rowIndex s 1)
+      (fun a b => (leftFree_disjoint s b a).symm)
+  refine ⟨U-T*C,L,?_,?_⟩
+  · rw [Matrix.mul_sub,← Matrix.mul_assoc (F*V),hT,hU,Matrix.one_mul,sub_self]
+  · rw [Matrix.mul_sub,← Matrix.mul_assoc L,hLT,hLU,Matrix.zero_mul,sub_zero]
+
+end FreeFactors
+
 section Moments
 variable {N O U V : Type} [Fintype N] [Fintype O]
   [DecidableEq N] [DecidableEq O]
@@ -214,6 +277,8 @@ theorem moment_to_stacks (s : G → ℕ) (t : H → ℕ)
 
 end Moments
 
+#print axioms free_select_columns
+#print axioms free_left_factors
 #print axioms select_product
 #print axioms select_same
 #print axioms select_disjoint
