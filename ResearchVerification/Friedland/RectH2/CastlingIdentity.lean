@@ -371,6 +371,99 @@ theorem initialFirstBlock_row_independent (d : ℕ)
 
 end InitialVandermondeBlock
 
+section FullInitialWitness
+open Matrix
+open scoped BigOperators
+
+/-- Original fixed-node witness, including all the disjoint three-row
+Vandermonde blocks. The extra coordinates may have any finite index
+type, including the empty type. -/
+def initialFullU (d : ℕ) {G : Type} [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) :
+    Matrix (Fin (2*d+3) ⊕ (G × Fin 3)) (Fin (d+1) ⊕ G) ℂ :=
+  fun i k => match i,k with
+    | .inl i,.inl k => initialFirstBlock d (fun t => z (.inl t)) i k
+    | .inr (g,_),.inr h => if g=h then 1 else 0
+    | _,_ => 0
+
+/-- The actual global stack has independent rows: each first-group
+column sees only the first group, and each extra coordinate sees
+exactly its three-row Vandermonde block. -/
+theorem initialFullStack_row_independent (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z)
+    (v : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ)
+    (h : ∀ a : Fin 3 × (Fin (d+1) ⊕ G),
+      (∑ i, v i * structuredStack z (initialFullU d z) i a) = 0) :
+    v = 0 := by
+  classical
+  have hl : (fun i : Fin (2*d+3) => v (.inl i)) = 0 := by
+    apply initialFirstBlock_row_independent d (fun i => z (.inl i))
+      (fun i j hij => Sum.inl.inj (hz hij))
+    intro a
+    have hh := h (a.1,.inl a.2)
+    simpa [Fintype.sum_sum_type, structuredStack, initialFullU] using hh
+  have hr (g : G) : (fun i : Fin 3 => v (.inr (g,i))) = 0 := by
+    apply Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero
+      (f := fun i : Fin 3 => z (.inr (g,i)))
+      (fun i j hij => congrArg Prod.snd (Sum.inr.inj (hz hij)))
+    intro t
+    have hh := h (t,.inr g)
+    rw [Fintype.sum_sum_type,Fintype.sum_prod_type] at hh
+    have hzero : (∑ i : Fin (2*d+3), v (.inl i) *
+        structuredStack z (initialFullU d z) (.inl i) (t,.inr g)) = 0 := by
+      simp [structuredStack,initialFullU]
+    rw [hzero,zero_add,Finset.sum_eq_single g] at hh
+    · simpa [structuredStack,initialFullU] using hh
+    · intro g' _ hne
+      simp [structuredStack,initialFullU,hne]
+    · simp
+  funext i
+  cases i with
+  | inl i => exact congrFun hl i
+  | inr i => exact congrFun (hr i.1) i.2
+
+/-- Convert the above row-independence statement into an exact matrix
+rank by rank-nullity on the transpose. -/
+theorem rank_eq_height_of_row_independent {I J : Type} [Fintype I] [Fintype J]
+    (A : Matrix I J ℂ)
+    (h : ∀ v : I → ℂ, (∀ j, (∑ i, v i * A i j) = 0) → v = 0) :
+    A.rank = Fintype.card I := by
+  classical
+  have hk : LinearMap.ker A.transpose.mulVecLin = ⊥ := by
+    apply le_antisymm
+    · intro v hv
+      have hv' : A.transpose.mulVec v = 0 := LinearMap.mem_ker.mp hv
+      have hh : ∀ j, (∑ i, v i * A i j) = 0 := by
+        intro j
+        have hj := congrFun hv' j
+        simpa [Matrix.mulVec, dotProduct, mul_comm] using hj
+      rw [h v hh]
+      exact Submodule.zero_mem _
+    · exact bot_le
+  have hd := A.transpose.mulVecLin.finrank_range_add_finrank_ker
+  change A.transpose.rank + finrank ℂ (LinearMap.ker A.transpose.mulVecLin) =
+    finrank ℂ (I → ℂ) at hd
+  rw [hk,finrank_bot,add_zero,Module.finrank_fintype_fun_eq_card,
+    Matrix.rank_transpose] at hd
+  exact hd
+
+/-- The full row rank of the original fixed-node concatenation, for
+all d and every number of extra coordinates. -/
+theorem initialFullStack_rank (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z) :
+    (structuredStack z (initialFullU d z)).rank = 2*d+3+3*Fintype.card G := by
+  rw [rank_eq_height_of_row_independent _ (fun v => initialFullStack_row_independent d z hz v)]
+  simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_fin]
+  omega
+
+end FullInitialWitness
+
+#print axioms initialFullStack_row_independent
+#print axioms rank_eq_height_of_row_independent
+#print axioms initialFullStack_rank
+
 #print axioms initialSelectedColumn_degree
 #print axioms initialFirstBlock_selected_entry
 #print axioms initialFirstBlock_relation
