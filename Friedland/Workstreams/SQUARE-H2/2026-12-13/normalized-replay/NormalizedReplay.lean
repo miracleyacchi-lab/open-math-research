@@ -82,14 +82,16 @@ theorem step_eval {r c : ℕ} (A : Table r c) (p : Pivot r c)
       else if selected p i then rowEval A v (index p i) -
         (entry A (index p i) p.col : F)*(p.inv : F)*rowEval A v (index p p.row)
       else rowEval A v (index p i) := by
+  have hcast (z : ℤ) : ((z % 1009 : ℤ) : F) = (z : F) :=
+    ZMod.intCast_mod z 1009
   by_cases hi : i=p.row
-  · simp only [rowEval,step_entry,if_pos hi,ZMod.intCast_mod,Int.cast_mul,
+  · simp only [rowEval,step_entry,if_pos hi,hcast,Int.cast_mul,
       Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j _
     ring
   · by_cases hs : selected p i
-    · simp only [rowEval,step_entry,if_neg hi,if_pos hs,ZMod.intCast_mod,
+    · simp only [rowEval,step_entry,if_neg hi,if_pos hs,hcast,
         Int.cast_sub,Int.cast_mul,Finset.mul_sum,← Finset.sum_sub_distrib]
       apply Finset.sum_congr rfl
       intro j _
@@ -103,8 +105,12 @@ theorem step_sound {r c : ℕ} (A : Table r c) (p : Pivot r c)
   intro i
   rw [step_eval]
   by_cases hi : i=p.row
-  · simp [hi,h]
-  · by_cases hs : selected p i <;> simp [hi,hs,h]
+  · rw [if_pos hi,h (index p i),mul_zero]
+  · rw [if_neg hi]
+    by_cases hs : selected p i
+    · rw [if_pos hs,h (index p i),h (index p p.row),mul_zero,sub_zero]
+    · rw [if_neg hs]
+      exact h (index p i)
 
 /-- If the scaling coefficient is nonzero, the row transformation
 also preserves the converse. This is enough for reconstructing
@@ -141,7 +147,8 @@ theorem inverse_nonzero {r c : ℕ} (A : Table r c) (p : Pivot r c)
   have H : (entry A (index p p.row) p.col*p.inv)%1009=1 :=
     of_decide_eq_true h
   have H' := congrArg (fun x : ℤ => (x : F)) H
-  simp only [ZMod.intCast_mod,Int.cast_mul,Int.cast_one] at H'
+  change (( (entry A (index p p.row) p.col*p.inv) % 1009 : ℤ) : F)=((1:ℤ):F) at H'
+  rw [ZMod.intCast_mod,Int.cast_mul,Int.cast_one] at H'
   intro hz
   rw [hz,mul_zero] at H'
   exact zero_ne_one H'
@@ -186,7 +193,7 @@ theorem solve_pivot_rows {r c : ℕ} {P U : Type} [Fintype P] [Fintype U]
   simp_rw [hunit] at H
   have H' : (∑ j : P,(if i=j then (1:F) else 0)*v (e (.inl j))) =
       v (e (.inl i)) := by
-    simp [ite_mul,Finset.sum_ite_eq']
+    simp [ite_mul]
   rw [H'] at H
   exact eq_neg_of_add_eq_zero_left H
 
@@ -241,7 +248,7 @@ theorem sample_units : ∀ i j : Fin 15,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem sample_tail : ∀ i : Fin 17,∀ j : Fin 25,
-    15≤i.val → (entry sampleReduced i j : F)=0 := by
+    15 ≤ i.val → (entry sampleReduced i j : F)=0 := by
   decide +kernel
 
 theorem sample_equiv (v : Fin 25 → F) :
