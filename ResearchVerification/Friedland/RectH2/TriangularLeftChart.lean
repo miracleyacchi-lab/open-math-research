@@ -412,12 +412,14 @@ theorem prescribe_single_pole
       columns lengths 1 (nodes x z) (weights beta)
   have hW (c b : B) : W (highNode c 4) ⟨.inl b,0⟩=
       if c=b then a b else 0 := by
-    have he := inverse_pole_high_final x z beta V hV hx hx0 hz0 lam hxl c b
-    change (V.mulVec (fun n => (nodes x z n-lam)⁻¹*
-      chart x z beta n (highNode b 1))) (highNode c 4)=_ at he
-    simpa only [W,Matrix.mul_apply,Matrix.mul_diagonal,Matrix.mulVec,
-      dotProduct,columns,Matrix.submatrix_apply,id_eq,chart,colIndex,
-      highNode,a,mul_assoc] using he
+    change (V*diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹)*
+      columns lengths 1 (nodes x z) (weights beta)) (highNode c 4) ⟨.inl b,0⟩=_
+    rw [Matrix.mul_apply]
+    simp only [Matrix.mul_diagonal,columns,Matrix.submatrix_apply,id_eq]
+    change (∑ n : Nodes B L,V (highNode c 4) n*(nodes x z n-lam)⁻¹*
+      chart x z beta n (highNode b 1))=_
+    simp_rw [mul_assoc]
+    exact inverse_pole_high_final x z beta V hV hx hx0 hz0 lam hxl c b
   let E : Matrix (Output (lengths (B:=B) (L:=L))) (Nodes B L) ℂ :=
     fun o n => if rowIndex lengths 1 o=n then 1 else 0
   let H : Matrix B (Nodes B L) ℂ :=

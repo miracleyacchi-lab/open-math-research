@@ -131,6 +131,113 @@ theorem aligned_budget (b T q p : ℕ)
     exact_mod_cast hc
   exact ⟨hga,hbd,by omega⟩
 
+section ActualFloorZero
+variable {A G B D : Type}
+
+/-- The original floor-zero high/low path partition. This agrees
+definitionally with the two triangular evaluation charts. -/
+def binaryLength : A ⊕ G → ℕ := Sum.elim (fun _ => 1) (fun _ => 0)
+
+def highInput (a : A) : WeightedMoments.Input (binaryLength (A:=A) (G:=G)) :=
+  ⟨.inl a,0⟩
+
+def lowOutput (g : G) : WeightedMoments.Output (binaryLength (A:=A) (G:=G)) :=
+  ⟨.inr g,0⟩
+
+variable [Fintype A] [Fintype G] [Fintype B] [Fintype D]
+  [DecidableEq A] [DecidableEq G] [DecidableEq B] [DecidableEq D]
+
+local notation "s" => (binaryLength (A:=A) (G:=G))
+local notation "t" => (binaryLength (A:=B) (G:=D))
+
+/-- The only surviving first-stage kernel blocks are high-left,
+low-right. A high/high block has the two independent equations
+of the length-one canonical pair. -/
+theorem floor_zero_high_block
+    (X : Matrix (WeightedMoments.Input s) (WeightedMoments.Output t) ℂ)
+    (hX : paired s t X=0) (a : A) (b : B) (j : Fin 2) :
+    X (highInput (G:=G) a) ⟨.inl b,j⟩=0 := by
+  have hk := (paired_zero_iff s t X).mp hX (.inl a) (.inl b)
+  change (CanonicalMatrix.pair 1 1).mulVec (block s t X (.inl a) (.inl b))=0 at hk
+  have h := (CanonicalMatrix.kernel_iff 1 1 _).mp hk
+  have h0 := h 0 (by omega) 0 (by omega)
+  have h1 := h 0 (by omega) 1 (by omega)
+  have hz0 : X (highInput (G:=G) a) ⟨.inl b,0⟩=0 := by
+    simpa [CanonicalMatrix.pad,block,highInput] using h0
+  have hz1 : X (highInput (G:=G) a) ⟨.inl b,1⟩=0 := by
+    simpa [CanonicalMatrix.pad,block,highInput] using h1
+  fin_cases j
+  · exact hz0
+  · exact hz1
+
+/-- The low-left/high-right projected output is the actual
+first-stage cokernel block: both insertion maps vanish there. -/
+theorem floor_zero_cokernel_entry
+    (X : Matrix (WeightedMoments.Input s) (WeightedMoments.Output t) ℂ)
+    (g : G) (b : B) :
+    paired s t X (lowOutput (A:=A) g) (highInput (G:=D) b)=0 := by
+  have hl : ∀ i : WeightedMoments.Input s,
+      lowOutput (A:=A) g ≠ WeightedMoments.low s i := by
+    rintro ⟨a,i⟩ he
+    rcases a with a|a
+    · exact Sum.noConfusion (congrArg Sigma.fst he)
+    · exact Fin.elim0 i
+  have hh : ∀ i : WeightedMoments.Input s,
+      lowOutput (A:=A) g ≠ WeightedMoments.high s i := by
+    rintro ⟨a,i⟩ he
+    rcases a with a|a
+    · exact Sum.noConfusion (congrArg Sigma.fst he)
+    · exact Fin.elim0 i
+  rw [paired,Matrix.add_apply,right_select,right_select,
+    left_outside X _ _ hl,left_outside X _ _ hh,add_zero]
+
+/-- Pinned f1228468 §1, common floor zero: the genuine two-sided
+pole product on the old kernel, projected to its cokernel, is
+exactly the smaller repair product. Neither a generic rank
+assumption nor an independent normal-entry hypothesis occurs. -/
+theorem floor_zero_repair_entry
+    (P : Matrix (WeightedMoments.Output s) (WeightedMoments.Input s) ℂ)
+    (Q : Matrix (WeightedMoments.Output t) (WeightedMoments.Input t) ℂ)
+    (X : Matrix (WeightedMoments.Input s) (WeightedMoments.Output t) ℂ)
+    (hX : paired s t X=0) (g : G) (b : B) :
+    (P*X*Q) (lowOutput (A:=A) g) (highInput (G:=D) b)=
+      ∑ a : A,∑ d : D,
+        P (lowOutput (A:=A) g) (highInput (G:=G) a) *
+        X (highInput (G:=G) a) (lowOutput (A:=B) d) *
+        Q (lowOutput (A:=B) d) (highInput (G:=D) b) := by
+  classical
+  rw [Matrix.mul_assoc P X Q,Matrix.mul_apply]
+  rw [Fintype.sum_sigma,Fintype.sum_sum_type]
+  change ((∑ a : A,∑ i : Fin 1,
+    P (lowOutput (A:=A) g) ⟨.inl a,i⟩*
+      (X*Q) ⟨.inl a,i⟩ (highInput (G:=D) b))+
+    (∑ k : G,∑ i : Fin 0,
+      P (lowOutput (A:=A) g) ⟨.inr k,i⟩*
+        (X*Q) ⟨.inr k,i⟩ (highInput (G:=D) b)))=_
+  simp only [Fin.sum_univ_one,Fin.sum_univ_zero,Finset.sum_const_zero,add_zero]
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [Matrix.mul_apply,Fintype.sum_sigma,Fintype.sum_sum_type]
+  change P (lowOutput (A:=A) g) (highInput (G:=G) a)*
+    ((∑ h : B,∑ i : Fin 2,
+      X (highInput (G:=G) a) ⟨.inl h,i⟩*
+        Q ⟨.inl h,i⟩ (highInput (G:=D) b))+
+    (∑ d : D,∑ i : Fin 1,
+      X (highInput (G:=G) a) ⟨.inr d,i⟩*
+        Q ⟨.inr d,i⟩ (highInput (G:=D) b)))=_
+  simp only [floor_zero_high_block X hX,zero_mul,Finset.sum_const_zero,
+    zero_add,Fin.sum_univ_one]
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro d _
+  change _=_
+  ring
+
+end ActualFloorZero
+
+#print axioms floor_zero_high_block
+#print axioms floor_zero_cokernel_entry
+#print axioms floor_zero_repair_entry
 #print axioms selector_leftInverse
 #print axioms surjective_of_right_inverses
 #print axioms exists_surjective_bridge
