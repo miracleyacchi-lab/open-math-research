@@ -521,6 +521,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.AlignedSingleProduct",
     ["selector_leftInverse","surjective_of_right_inverses","exists_surjective_bridge","matrix_dimension","exists_kernel_dimension","aligned_budget"],
     ["LocalParameters","ActualPathBlocks"]
+  ],
+  [
+    "RationalPoleProjection",
+    "ResearchVerification.Friedland.RectH2.RationalPoleProjection",
+    ["pole_divided","divided_pole_weight","divided_repair_weight","project_pole","project_repair","free_selected_moment","free_preserves_moments"],
+    ["ActualPathBlocks","ConormalElimination"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
