@@ -1,0 +1,81 @@
+name: Square H2 minimal arithmetic and fast geometric bridge
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/minimal-arithmetic-integration/**'
+      - '.github/workflows/square-h2-minimal-arithmetic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: square-h2-minimal-arithmetic
+  cancel-in-progress: true
+jobs:
+  minimal-fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LEAN_NUM_THREADS: '1'
+      SOURCE: Friedland/Workstreams/SQUARE-H2/2026-12-13/submission-kernel
+      INTEGRATION: Friedland/Workstreams/SQUARE-H2/2026-12-13/minimal-arithmetic-integration
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Assemble pinned sources and measure arithmetic separately
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix=ResearchVerification.Friedland.SquareH2
+          evidence="$RUNNER_TEMP/minimal-arithmetic"
+          mkdir -p "$evidence"
+          python3 "$INTEGRATION/stage.py" | tee "$evidence/stage.log"
+          module="$prefix.SimplifiedSubmissionArithmeticBundle"
+          /usr/bin/time -v timeout 30m lake build --wfail "+$module" 2>&1 | tee "$evidence/arithmetic-build.log"
+          /usr/bin/time -v timeout 30m lake env leanchecker "$module" 2>&1 | tee "$evidence/arithmetic-kernel.log"
+          printf 'import %s\n#print axioms %s.CompactCarryFast.all_codes\n' "$module" "$prefix" > "$RUNNER_TEMP/ArithmeticAxioms.lean"
+          lake env lean "$RUNNER_TEMP/ArithmeticAxioms.lean" 2>&1 | tee "$evidence/arithmetic-axioms.log"
+          python3 "$SOURCE/audit_axioms.py" "$evidence/arithmetic-axioms.log" "$prefix.CompactCarryFast.all_codes"
+          echo MINIMAL_ARITHMETIC_STRICT_OK
+      - name: Reuse the checked arithmetic bundle in the exact old geometric endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix=ResearchVerification.Friedland.SquareH2
+          evidence="$RUNNER_TEMP/minimal-arithmetic"
+          module="$prefix.SimplifiedSubmissionCompactScheduleBridge"
+          /usr/bin/time -v timeout 30m lake build --wfail "+$module" 2>&1 | tee "$evidence/bridge-build.log"
+          /usr/bin/time -v timeout 30m lake env leanchecker "$module" 2>&1 | tee "$evidence/bridge-kernel.log"
+          printf 'import %s\n' "$module" > "$RUNNER_TEMP/BridgeAxioms.lean"
+          names=()
+          for decl in pair_sound even_of_check odd_valid_of_check even_saved saved_of_overmark; do
+            name="$prefix.CompactScheduleBridge.$decl"
+            names+=("$name")
+            printf '#print axioms %s\n' "$name" >> "$RUNNER_TEMP/BridgeAxioms.lean"
+          done
+          lake env lean "$RUNNER_TEMP/BridgeAxioms.lean" 2>&1 | tee "$evidence/bridge-axioms.log"
+          python3 "$SOURCE/audit_axioms.py" "$evidence/bridge-axioms.log" "${names[@]}"
+          sha256sum ResearchVerification/Friedland/SquareH2/SimplifiedSubmission*.lean > "$evidence/source-hashes.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$evidence/commit.txt"
+          echo FAST_COMPACT_GEOMETRIC_BRIDGE_STRICT_OK
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimal-arithmetic-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/minimal-arithmetic/
+          if-no-files-found: warn
+          retention-days: 7
