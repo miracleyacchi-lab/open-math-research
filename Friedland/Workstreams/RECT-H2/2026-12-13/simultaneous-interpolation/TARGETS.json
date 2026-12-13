@@ -1,0 +1,36 @@
+{
+  "workstream": "RECT-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2"
+  ],
+  "result_type": "Unconditional simultaneous interpolation with k selected input-pole pairs",
+  "mathematical_status": "All allowed rectangles through b=29 and all c=2b-4, plus a uniform integer criterion. SlotWidth.iff_remaining records the remaining cases.",
+  "lean_status": "Strict Lean compilation, 21 standard-axiom audits, and independent declaration replay after the checked prefix.",
+  "official_status": "partial result, no submission",
+  "dependencies": {
+    "research_main": "11787fbd6e3ec1485dd59c0b621a9dfa6aab57dc",
+    "official_definition": "e14cfa345c4ce68b585750a8d302e50e45d18b4e"
+  },
+  "module_order": [
+    "LeftRead",
+    "AtPoint",
+    "FitChart",
+    "FittedGeneric",
+    "CrossOpen",
+    "SampleOpen",
+    "FitNodes",
+    "JointChord",
+    "AvoidPoles",
+    "SlotLift",
+    "FreeSlots",
+    "PartialRows",
+    "SelectRows",
+    "RoutedWidth",
+    "LeftAudit"
+  ],
+  "prefix_modules": [
+    "Compression",
+    "Channels",
+    "CapacityWidth"
+  ]
+}
