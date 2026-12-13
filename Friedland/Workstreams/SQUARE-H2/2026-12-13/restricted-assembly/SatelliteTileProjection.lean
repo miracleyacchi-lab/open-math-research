@@ -28,7 +28,7 @@ Use rank-nullity on the actual image and inject its projection
 kernel into the omitted coordinate space. -/
 theorem rank_delete_rows (M : Matrix I U ℂ) (p : I → Prop)
     [DecidablePred p] :
-    M.rank≤(M.submatrix (fun i : {i : I // p i} => i.val) id).rank+
+    M.rank ≤ (M.submatrix (fun i : {i : I // p i} => i.val) id).rank+
       Fintype.card {i : I // ¬p i} := by
   classical
   let W := LinearMap.range M.mulVecLin
@@ -64,7 +64,7 @@ theorem rank_delete_rows (M : Matrix I U ℂ) (p : I → Prop)
       change y.val.val i=0 at hy
       exact hx.trans hy.symm
     · exact congrFun h ⟨i,hi⟩
-  have hd := LinearMap.finrank_le_finrank_of_injective g hg
+  have hd := LinearMap.finrank_le_finrank_of_injective hg
   rw [Module.finrank_fintype_fun_eq_card] at hd
   have H := f.finrank_range_add_finrank_ker
   rw [hf] at H
@@ -95,7 +95,7 @@ end Projection
 variable {h t j e f p : ℕ}
 
 def AnchorRow (q : Row h j e) : Prop :=
-  q.2.1.val<h ∧ q.2.2.val<h
+  q.2.1.val < h ∧ q.2.2.val < h
 
 instance : DecidablePred (AnchorRow (h:=h) (j:=j) (e:=e)) := by
   intro q
@@ -104,8 +104,8 @@ instance : DecidablePred (AnchorRow (h:=h) (j:=j) (e:=e)) := by
 
 def anchorEquiv (h j e : ℕ) :
     (Fin 3 × Fin h × Fin h) ≃ {q : Row h j e // AnchorRow q} where
-  toFun q := ⟨(q.1,Fin.castLE (by dsimp [b]; omega : h≤b h j) q.2.1,
-    Fin.castLE (by dsimp [b,c]; omega : h≤c h j e) q.2.2),q.2.1.isLt,q.2.2.isLt⟩
+  toFun q := ⟨(q.1,Fin.castLE (by dsimp [b]; omega : h ≤ b h j) q.2.1,
+    Fin.castLE (by dsimp [b,c]; omega : h ≤ c h j e) q.2.2),q.2.1.isLt,q.2.2.isLt⟩
   invFun q := (q.val.1,⟨q.val.2.1.val,q.property.1⟩,
     ⟨q.val.2.2.val,q.property.2⟩)
   left_inv := by rintro ⟨l,i,k⟩; rfl
@@ -121,13 +121,13 @@ theorem anchor_card (h j e : ℕ) :
 actual first-only prefix are retained. In particular ALL filler
 columns and ALL anchor-internal own columns are omitted. -/
 def CrossCol (l : ℕ) : Orig h t j e f p → Prop
-  | .inl (s,.inl _) => t≤s.val
-  | .inl (s,.inr (.inl k)) => t≤s.val ∨ h≤k.val
-  | .inl (s,.inr (.inr k)) => t≤s.val ∨ h≤k.val
+  | .inl (s,.inl _) => t ≤ s.val
+  | .inl (s,.inr (.inl k)) => t ≤ s.val ∨ h ≤ k.val
+  | .inl (s,.inr (.inr k)) => t ≤ s.val ∨ h ≤ k.val
   | .inr (.inl _) => False
-  | .inr (.inr (s,_)) => s.val<l
+  | .inr (.inr (s,_)) => s.val < l
 
-instance (l : ℕ) : DecidablePred (CrossCol (h:=h) (t:=t) (j:=j) (e:=e) (f:=f) (p:=p) l) := by
+noncomputable instance (l : ℕ) : DecidablePred (CrossCol (h:=h) (t:=t) (j:=j) (e:=e) (f:=f) (p:=p) l) := by
   intro q
   rcases q with ⟨s,i|k|k⟩|k|⟨s,i⟩ <;> unfold CrossCol <;> infer_instance
 
@@ -137,8 +137,8 @@ noncomputable def crossProjection (d : Data h t j e f p) (l : ℕ) (eps : ℂ) :
   (prefixMatrix d l eps).submatrix Subtype.val Subtype.val
 
 theorem anchor_y_zero (d : Data h t j e f p) (hs : Respects d)
-    (ht : h≠6 → t≤h) (s : Fin (r t j)) (i : Fin (b h j))
-    (hmark : s.val<t) (hi : h≤i.val) (eps : ℂ) :
+    (ht : h ≠ 6 → t ≤ h) (s : Fin (r t j)) (i : Fin (b h j))
+    (hmark : s.val < t) (hi : h ≤ i.val) (eps : ℂ) :
     (Y d s i:ℂ)+eps*(dY d s i:ℂ)=0 := by
   have hbad : ¬markAllowed h t s.val i.val := by
     unfold markAllowed
@@ -151,8 +151,8 @@ theorem anchor_y_zero (d : Data h t j e f p) (hs : Respects d)
   simp
 
 theorem anchor_z_zero (d : Data h t j e f p) (hs : Respects d)
-    (ht : h≠6 → t≤h) (s : Fin (r t j)) (i : Fin (c h j e))
-    (hmark : s.val<t) (hi : h≤i.val) (eps : ℂ) :
+    (ht : h ≠ 6 → t ≤ h) (s : Fin (r t j)) (i : Fin (c h j e))
+    (hmark : s.val < t) (hi : h ≤ i.val) (eps : ℂ) :
     (Z d s i:ℂ)+eps*(dZ d s i:ℂ)=0 := by
   have hbad : ¬markAllowed h t s.val i.val := by
     unfold markAllowed
@@ -168,37 +168,37 @@ theorem anchor_z_zero (d : Data h t j e f p) (hs : Respects d)
 For an anchor own mark the perturbation is zero and its support
 lies in the anchor. Filler columns have no off-anchor entries. -/
 theorem omitted_zero (d : Data h t j e f p) (hs : Respects d)
-    (ht : h≠6 → t≤h) (l : ℕ) (eps : ℂ)
+    (ht : h ≠ 6 → t ≤ h) (l : ℕ) (eps : ℂ)
     (q : Row h j e) (hq : ¬AnchorRow q) (u : Orig h t j e f p)
     (hu : ¬CrossCol l u) : prefixMatrix d l eps q u=0 := by
   classical
-  have houtside : h≤q.2.1.val ∨ h≤q.2.2.val := by
+  have houtside : h ≤ q.2.1.val ∨ h ≤ q.2.2.val := by
     unfold AnchorRow at hq
     omega
   rcases u with ⟨s,i|k|k⟩|k|⟨s,i⟩
-  · have hmark : s.val<t := by simpa [CrossCol] using hu
+  · have hmark : s.val < t := by simpa [CrossCol] using hu
     rw [own_column]
     rcases houtside with hy|hz
     · simp [GroupedCollisionGlue.tangent,anchor_y_zero d hs ht s q.2.1 hmark hy eps]
     · simp [GroupedCollisionGlue.tangent,anchor_z_zero d hs ht s q.2.2 hmark hz eps]
-  · have hh : s.val<t ∧ k.val<h := by
+  · have hh : s.val < t ∧ k.val < h := by
       simp only [CrossCol,not_or,not_le] at hu
       exact hu
     rw [own_column]
     by_cases hk : k=q.2.1
-    · have hz : h≤q.2.2.val := by
+    · have hz : h ≤ q.2.2.val := by
         have H := hh.2
         rw [hk] at H
         omega
       simp [GroupedCollisionGlue.tangent,hk,
         anchor_z_zero d hs ht s q.2.2 hh.1 hz eps]
     · simp [GroupedCollisionGlue.tangent,hk]
-  · have hh : s.val<t ∧ k.val<h := by
+  · have hh : s.val < t ∧ k.val < h := by
       simp only [CrossCol,not_or,not_le] at hu
       exact hu
     rw [own_column]
     by_cases hk : k=q.2.2
-    · have hy : h≤q.2.1.val := by
+    · have hy : h ≤ q.2.1.val := by
         have H := hh.2
         rw [hk] at H
         omega
@@ -206,11 +206,11 @@ theorem omitted_zero (d : Data h t j e f p) (hs : Respects d)
         anchor_y_zero d hs ht s q.2.1 hh.1 hy eps]
     · simp [GroupedCollisionGlue.tangent,hk]
   · rw [filler_column]
-    have H : ¬(q.2.1.val<h ∧ q.2.2.val<h ∧
+    have H : ¬(q.2.1.val < h ∧ q.2.2.val < h ∧
         k.val=q.1.val*h*h+q.2.1.val*h+q.2.2.val) :=
       fun h => hq ⟨h.1,h.2.1⟩
     rw [if_neg H]
-  · have hnot : ¬s.val<l := hu
+  · have hnot : ¬s.val < l := hu
     rw [radial_column]
     simp [hnot]
 
@@ -218,8 +218,8 @@ theorem omitted_zero (d : Data h t j e f p) (hs : Respects d)
 matrix. Deleting the anchor rows and artificial filler can cost
 at most 3h²; all further omitted columns are already zero. -/
 theorem cross_projection_rank (d : Data h t j e f p) (hs : Respects d)
-    (ht : h≠6 → t≤h) (l : ℕ) (eps : ℂ) :
-    (prefixMatrix d l eps).rank-3*h*h≤(crossProjection d l eps).rank := by
+    (ht : h ≠ 6 → t ≤ h) (l : ℕ) (eps : ℂ) :
+    (prefixMatrix d l eps).rank-3*h*h ≤ (crossProjection d l eps).rank := by
   classical
   let N := (prefixMatrix d l eps).submatrix
     (fun q : {q : Row h j e // ¬AnchorRow q} => q.val) id
@@ -235,7 +235,7 @@ theorem cross_projection_rank (d : Data h t j e f p) (hs : Respects d)
     intro c hc q
     exact omitted_zero d hs ht l eps q.val q.property c hc)
   change (crossProjection d l eps).rank=N.rank at he
-  change (prefixMatrix d l eps).rank≤N.rank+3*h*h at H
+  change (prefixMatrix d l eps).rank ≤ N.rank+3*h*h at H
   omega
 
 open SatelliteJetLibrary in
@@ -245,13 +245,12 @@ anchor filler directions. Every prefix uses the original witness. -/
 theorem cross_library (hJet : JetCrossProvider) (a : Fin 4) (ha : a.val < 3) :
     let P := crossProfile a
     ∃ d : Data P.h P.t P.j P.e P.f P.p,
-      Respects d ∧ ∃ eps : ℂ,eps≠0 ∧ ∀ l≤P.p,
-        prefixCount P.h P.j P.e l P.baseRank P.fillRank-3*P.h*P.h
-          ≤(crossProjection d l eps).rank := by
+      Respects d ∧ ∃ eps : ℂ,eps ≠ 0 ∧ ∀ l ≤ P.p,
+        prefixCount P.h P.j P.e l P.baseRank P.fillRank-3*P.h*P.h ≤ (crossProjection d l eps).rank := by
   dsimp only
   let P := crossProfile a
   obtain ⟨d,hs,eps,he,hprefix⟩ := hJet a ha
-  have ht : P.h≠6 → P.t≤P.h := by
+  have ht : P.h ≠ 6 → P.t ≤ P.h := by
     fin_cases a <;> decide
   refine ⟨d,hs,eps,he,?_⟩
   intro l hl
