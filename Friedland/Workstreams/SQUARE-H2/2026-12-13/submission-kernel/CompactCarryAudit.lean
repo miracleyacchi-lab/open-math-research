@@ -129,7 +129,9 @@ instance (w : Code) : Decidable (Check w) := by
 def checkAt (i : ℕ) : Prop := Check (codes[i]?.getD ⟨0,0,0,0,0,0⟩)
 instance (i : ℕ) : Decidable (checkAt i) := by unfold checkAt; infer_instance
 
-theorem codes_size : codes.size=495 := by decide
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem codes_size : codes.size=495 := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in

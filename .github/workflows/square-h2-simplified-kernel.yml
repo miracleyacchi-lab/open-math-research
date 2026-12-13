@@ -37,6 +37,9 @@ jobs:
           - file: CompactCarryAudit
             ns: CompactCarryAudit
             declarations: all_codes codes_size
+          - file: WindowKernel
+            ns: WindowKernel
+            declarations: sound_mul sound_stack sound_select injective_of_sound_triangular exists_window_parameter
           - file: FirstAxisPacket
             ns: SubmissionPacket
             declarations: exists_masked_injective common_injective
@@ -72,6 +75,9 @@ jobs:
           dest="${module//./\/}.lean"
           test ! -e "$dest"
           cp "$SOURCE/$FILE.lean" "$dest"
+          if [ "$FILE" = WindowKernel ]; then
+            cp "$SOURCE/FirstAxisPacket.lean" ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionFirstAxisPacket.lean
+          fi
           if [ "$FILE" = CompactCarryAudit ]; then
             cp "$SOURCE/../compact-carry-generation/CompactCarry.lean" ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionCompactCarry.lean
             cp "$SOURCE/ClosedSchurCore.lean" ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionClosedSchurCore.lean

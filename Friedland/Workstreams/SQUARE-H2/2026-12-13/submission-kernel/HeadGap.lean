@@ -38,7 +38,7 @@ theorem head_gap (a m r k : ℤ)
   have hb : 3*r-3*m-((a+2*m-2)*r-a*m*m) ≤
       (3*m-2*k)*(m-1) := by
     nlinarith only [hbudget]
-  have hm4 : 0<m-4 := by omega
+  have hm4 : 0 < m - 4 := by omega
   have hg : (a-6)*(m-1)<(3*m-2*k)*(m-1) := by
     nlinarith only [h3,hb,hrhigh,hm4]
   by_contra! hh

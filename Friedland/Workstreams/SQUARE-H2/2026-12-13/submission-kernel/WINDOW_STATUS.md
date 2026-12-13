@@ -1,0 +1,5 @@
+# 2026-12-13 window interface and measured repair
+
+Exact numerical window proof package: 2ee9d7f23450a1af3569925f5a32e37161ac6500 (58 formats, 253->97 base templates, 972->232 window columns). The new generic WindowKernel is a candidate for actual streaming certificate soundness: SoundRows, closure under row combinations, selecting and stacking, triangular back-substitution, arbitrary mask polynomial specialization. It does not yet prove the concrete modular row transformations or full tensor rank. The previous disjoint packet theorem remains as backup.
+
+Measured workflow run 49075036608: ClosedSchurCore, CrossKernel, OrdinaryCrossKernel and FirstAxisPacket succeeded, with strict kernel and axiom audits. CompactCarryAudit run 49075256773 reported allowed axioms for all_codes but failed the separate codes_size recursion limit; set maxRecDepth and maxHeartbeats for this lemma and use the same kernel proof mode. HeadGap run 49075584053 had a remaining parser error at '0<m-4'; repair spacing. No official checker result or H2 submission. Every new source remains staged outside the active old verification root.
