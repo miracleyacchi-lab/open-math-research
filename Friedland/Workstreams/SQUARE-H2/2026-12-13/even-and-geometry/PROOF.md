@@ -53,4 +53,12 @@ The ten proof modules SquareNew, SC, Pairs, Ranks, Triples, Sched, Diagonal, Sta
 
 For the smaller Lean import closure use [low_imports.py](low_imports.py) in the generated directory. It extracts the same definitions from Triples, Cards, SReplay and Sparse. Compile arithmetic/FastData.lean and then the separate Fast files in that directory, with the latter on LEAN_PATH. These are isolated Boolean certificates with their own namespace environment. They do not automatically become unit proofs in the geometry build. [residual_units.py](residual_units.py) takes the indices of actually compiled Unit files in the latter build and writes the explicit partially discharged theorem. An incorrect index cannot supply the unit proof because the generated source imports the named file and references its theorem.
 
-Strict extension modules completed here: Sat, SReplay, TBase, Tile0. Standalone arithmetic modules completed: FastData, Fast0, Fast4. No full H2 conclusion is asserted.
+Strict extension modules completed here: Sat, SReplay, TBase, Tile0, Tile1, Tile2, Tile3, Tile4, Tile5, Tile6, Cards, Close, Verified, Sparse, Unit0, Unit4, Unit1, Unit8, Rest, RestCheck. Standalone arithmetic modules completed: FastData, Fast0, Fast4, Fast1, Fast8. No full H2 conclusion is asserted.
+
+## Final checked implication
+
+[Rest.lean](Rest.lean) imports SeedData and the geometry-level Unit modules for indices 0, 1, 4, 8. [RestCheck.lean](RestCheck.lean) checks its type and axioms. The theorem `DiagonalStack.exact_of_certificates` now asks for `Frozen.Remaining` and the minors with indices 2, 3, 5, 6, 7, 9, 10, 11. To reproduce this implication, include SeedData and SeedCheck after Unified, then the satellite extension, then the imported Unit modules, Rest and RestCheck. The proof of each support constraint now unfolds both Respects and markAllowed, as in the original satellite proofs. The last branch of each finite dispatch contradicts the strict bound 3 < 3 by irreflexivity.
+
+The next 108 by 108 unit did not complete within the local memory budget. The external computations are kept separate from the checked Lean statements.
+
+After individual leanchecker runs of the first ten modules and Sat, a separate application of Lean.Environment.replay loaded Unified and Sat once and replayed the following modules in order. SeedData, SReplay, TBase, Tile0, Tile1, Tile2, Tile3, Tile4, Tile5, Tile6, Cards, Close, Sparse, Unit0, Unit4, Unit1, Unit8, Rest. This additional check used the kernel replay API. It is separate from the upstream submission checker.

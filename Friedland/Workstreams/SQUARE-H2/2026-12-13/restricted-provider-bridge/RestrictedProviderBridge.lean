@@ -60,7 +60,7 @@ theorem stage_0 : ∀ i : Fin 27,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_0 : Respects data0 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_0
@@ -80,7 +80,7 @@ theorem stage_1 : ∀ i : Fin 75,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_1 : Respects data1 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_1
@@ -100,7 +100,7 @@ theorem stage_2 : ∀ i : Fin 147,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_2 : Respects data2 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_2
@@ -120,7 +120,7 @@ theorem stage_3 : ∀ i : Fin 243,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_3 : Respects data3 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_3
@@ -140,7 +140,7 @@ theorem stage_4 : ∀ i : Fin 48,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_4 : Respects data4 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_4
@@ -160,7 +160,7 @@ theorem stage_5 : ∀ i : Fin 108,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_5 : Respects data5 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_5
@@ -180,7 +180,7 @@ theorem stage_6 : ∀ i : Fin 192,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_6 : Respects data6 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_6
@@ -200,7 +200,7 @@ theorem stage_7 : ∀ i : Fin 300,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_7 : Respects data7 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_7
@@ -220,7 +220,7 @@ theorem stage_8 : ∀ i : Fin 75,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_8 : Respects data8 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_8
@@ -240,7 +240,7 @@ theorem stage_9 : ∀ i : Fin 147,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_9 : Respects data9 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_9
@@ -260,7 +260,7 @@ theorem stage_10 : ∀ i : Fin 243,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_10 : Respects data10 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_10
@@ -280,7 +280,7 @@ theorem stage_11 : ∀ i : Fin 363,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem support_11 : Respects data11 := by
-  unfold Respects
+  unfold Respects markAllowed
   decide +kernel
 
 theorem provider_11
@@ -334,13 +334,13 @@ theorem jet_providers_of_units (hu : UnitObligations) :
       · exact provider_8 h8
       · exact provider_9 h9
       · exact provider_10 h10
-    · omega
+    · exact (Nat.lt_irrefl 3 ha).elim
   · intro a ha
     fin_cases a
     · exact provider_3 h3
     · exact provider_7 h7
     · exact provider_11 h11
-    · omega
+    · exact (Nat.lt_irrefl 3 ha).elim
 
 /-- From the checked seven ordinary certificates and the twelve
 remaining exact unit propositions to the entire restricted raw theorem. -/
