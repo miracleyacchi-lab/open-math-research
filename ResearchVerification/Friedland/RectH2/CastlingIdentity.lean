@@ -829,6 +829,84 @@ theorem augmented_column_rank {I N D F X : Type}
 
 end ColumnwiseTransfer
 
+section PolynomialSpecialization
+open Matrix
+open scoped BigOperators
+variable {R S : Type} [CommRing R] [CommRing S]
+
+/-- Cofactor construction commutes with specialization, including
+singular parameter values. The adjugate is essential here. -/
+theorem cofactorRows_map {N D M : Type}
+    [Fintype N] [Fintype D] [DecidableEq D]
+    (f : R →+* S) (K : Matrix N D R) (J : Matrix D N R)
+    (A : Matrix M N R) :
+    (cofactorRows K J A).map f =
+      cofactorRows (K.map f) (J.map f) (A.map f) := by
+  have hd : f (J*K).det=(J.map f*K.map f).det := by
+    rw [RingHom.map_det]
+    change ((J*K).map f).det=_
+    rw [Matrix.map_mul]
+  have ha : (J*K).adjugate.map f=(J.map f*K.map f).adjugate := by
+    change f.mapMatrix (J*K).adjugate=_
+    rw [RingHom.map_adjugate]
+    change ((J*K).map f).adjugate=_
+    rw [Matrix.map_mul]
+  have hm : (A*K*(J*K).adjugate*J).map f =
+      A.map f*K.map f*(J.map f*K.map f).adjugate*J.map f := by
+    simp only [Matrix.map_mul,ha]
+  ext i j
+  have hh := congrArg (fun B : Matrix M N S => B i j) hm
+  change f ((A*K*(J*K).adjugate*J) i j)=_ at hh
+  simp only [Matrix.map_apply,cofactorRows,Matrix.sub_apply,Matrix.smul_apply,
+    smul_eq_mul,map_sub,map_mul,hd,hh]
+
+theorem evaluateThree_map {N D : Type} (f : R →+* S) (z : R)
+    (K : Matrix (Fin 3 × N) D R) :
+    (evaluateThree z K).map f=evaluateThree (f z) (K.map f) := by
+  ext i j
+  simp [evaluateThree,Matrix.map_apply,map_sum,map_mul,map_pow]
+
+theorem structuredCofactorU_map {I N D : Type}
+    [Fintype N] [Fintype D] [DecidableEq D]
+    (f : R →+* S) (z : I → R)
+    (K : Matrix (Fin 3 × N) D R) (J : Matrix D N R)
+    (A : Matrix I N R) :
+    (structuredCofactorU z K J A).map f =
+      structuredCofactorU (fun i => f (z i)) (K.map f) (J.map f) (A.map f) := by
+  ext i j
+  have h := cofactorRows_map f (evaluateThree (z i) K) J
+    (fun (_ : Unit) k => A i k)
+  rw [evaluateThree_map] at h
+  exact congrArg (fun B : Matrix Unit N S => B () j) h
+
+theorem structuredStack_map {I N : Type}
+    (f : R →+* S) (z : I → R) (U : Matrix I N R) :
+    (structuredStack z U).map f =
+      structuredStack (fun i => f (z i)) (U.map f) := by
+  ext i j
+  simp [structuredStack,Matrix.map_apply,map_pow,map_mul]
+
+theorem columnLift_map {I J F : Type} [DecidableEq F]
+    (f : R →+* S) (A : Matrix I J R) :
+    (columnLift (F:=F) A).map f=columnLift (F:=F) (A.map f) := by
+  ext i j
+  by_cases h : i.2=j.2 <;> simp [columnLift,Matrix.map_apply,h]
+
+theorem augmentedColumns_map {I X Y : Type}
+    (f : R →+* S) (B : Matrix I X R) (K : Matrix I Y R) :
+    (augmentedColumns B K).map f=augmentedColumns (B.map f) (K.map f) := by
+  ext i j
+  cases j <;> rfl
+
+end PolynomialSpecialization
+
+#print axioms cofactorRows_map
+#print axioms evaluateThree_map
+#print axioms structuredCofactorU_map
+#print axioms structuredStack_map
+#print axioms columnLift_map
+#print axioms augmentedColumns_map
+
 #print axioms columnLift_mulVec_apply
 #print axioms columnLift_range_eq_ker
 #print axioms columnLift_rank_of_full_width
