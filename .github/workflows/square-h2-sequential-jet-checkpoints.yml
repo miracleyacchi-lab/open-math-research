@@ -1,0 +1,73 @@
+name: Square H2 sequential large checkpoint proofs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/chunked-sparse-replay/split_generate.py'
+      - '.github/workflows/square-h2-sequential-jet-checkpoints.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: square-h2-sequential-jet-checkpoints
+  cancel-in-progress: true
+jobs:
+  chunked-sparse-replay:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        pilot: [11]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '1'
+      SOURCE: Friedland/Workstreams/SQUARE-H2/2026-12-13/submission-kernel
+      INTEGRATION: Friedland/Workstreams/SQUARE-H2/2026-12-13/chunked-sparse-replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Verify isolated arithmetic and then exact complex unit
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix=ResearchVerification.Friedland.SquareH2
+          evidence="$RUNNER_TEMP/chunked-sparse-replay-evidence"
+          mkdir -p "$evidence"
+          python3 "$INTEGRATION/split_generate.py" "${{ matrix.pilot }}" 8 | tee "$evidence/stage.log"
+          while IFS= read -r module; do
+            [ -n "$module" ] || continue
+            name="${module##*.}"
+            /usr/bin/time -v timeout 10m lake build --wfail "+$module" 2>&1 | tee "$evidence/$name-build.log"
+          done < "$INTEGRATION/staged-steps.txt"
+          for target in ChunkedJetCheck ChunkedJetUnit; do
+            module="$prefix.SimplifiedSubmission$target"
+            /usr/bin/time -v timeout 30m lake build --wfail "+$module" 2>&1 | tee "$evidence/$target-build.log"
+            /usr/bin/time -v timeout 30m lake env leanchecker "$module" 2>&1 | tee "$evidence/$target-kernel.log"
+            if [ "$target" = ChunkedJetCheck ]; then decl="$prefix.ChunkedJetCheck.checked"; else decl="$prefix.ChunkedJetCheck.unit"; fi
+            printf 'import %s\n#print axioms %s\n' "$module" "$decl" > "$RUNNER_TEMP/JetAxioms.lean"
+            lake env lean "$RUNNER_TEMP/JetAxioms.lean" 2>&1 | tee "$evidence/$target-axioms.log"
+            python3 "$SOURCE/audit_axioms.py" "$evidence/$target-axioms.log" "$decl"
+          done
+          echo CHUNKED_JET_STRICT_OK
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chunked-sparse-replay-${{ matrix.pilot }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/chunked-sparse-replay-evidence/
+          if-no-files-found: warn
+          retention-days: 7
