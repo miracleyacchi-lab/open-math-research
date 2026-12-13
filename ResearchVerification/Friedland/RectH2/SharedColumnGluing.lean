@@ -148,9 +148,10 @@ theorem glue_at
             (x g t i*fiber g (y g t) j)*F (i,j,K₀))=0 at H
           simp only [mul_assoc,← Finset.mul_sum,sum_fiber_mul] at H
           simpa only [LoewnerNormal.third,Fd,K₀,mul_assoc,← Finset.mul_sum] using H
-      have hi := FiniteDeformation.injective_of_transpose_surjective D hsur
-      apply hi
-      rw [hzero,Matrix.mulVec_zero]
+      have hi : Function.Injective D.transpose.mulVec :=
+        FiniteDeformation.injective_of_transpose_surjective D.transpose
+          (by simpa only [Matrix.transpose_transpose] using hsur)
+      exact hi (hzero.trans (Matrix.mulVec_zero _).symm)
     let Fc (g h : G) : I × B g × C h → ℂ :=
       fun q => F (q.1,⟨g,q.2.1⟩,.inl ⟨h,q.2.2⟩)
     have hC (g h : G) (hne : g≠h) : Fc g h=0 := by
@@ -176,9 +177,10 @@ theorem glue_at
           simp only [Fintype.sum_sum_type,Sum.elim_inl,Sum.elim_inr,hz,
             mul_zero,Finset.sum_const_zero,add_zero] at H
           simpa only [LoewnerNormal.second,Fc,mul_assoc,← Finset.mul_sum] using H
-      have hi := FiniteDeformation.injective_of_transpose_surjective N (hc g h hne)
-      apply hi
-      rw [hzero,Matrix.mulVec_zero]
+      have hi : Function.Injective N.transpose.mulVec :=
+        FiniteDeformation.injective_of_transpose_surjective N.transpose
+          (by simpa only [Matrix.transpose_transpose] using hc g h hne)
+      exact hi (hzero.trans (Matrix.mulVec_zero _).symm)
     funext q
     rcases q with ⟨i,⟨g,j⟩,k⟩
     rcases k with ⟨h,k⟩|s

@@ -139,7 +139,7 @@ to vary with the actual right tuple without choosing varying bases. -/
 noncomputable def restrictedSupportEquiv
     (K : Submodule ℂ E) (C₀ : I → E →ₗ[ℂ] (W → ℂ)) (S : Finset I) :
     SupportDimension.supported (fun i => (C₀ i).comp K.subtype) S ≃ₗ[ℂ]
-      (K ⊓ SupportDimension.supported C₀ S) where
+      ↥(K ⊓ SupportDimension.supported C₀ S) where
   toFun v := ⟨v.val.val,⟨v.val.property,v.property⟩⟩
   invFun v := ⟨⟨v.val,v.property.1⟩,v.property.2⟩
   left_inv v := by
@@ -197,7 +197,7 @@ theorem combined_ker {F : Type}
 old kernel basis. In contrast to the old support-rank lemma, this
 identity counts the support intersection of the repaired kernel. -/
 theorem cleared_combined_rank {F : Type}
-    [Fintype F] [Fintype I] [Fintype W] [Fintype J]
+    [Fintype F] [Fintype I] [Fintype W] [Fintype J] [DecidableEq J]
     [FiniteDimensional ℂ E]
     (b : Basis J ℂ E) (A : E →ₗ[ℂ] (F → ℂ))
     (C₀ : I → E →ₗ[ℂ] (W → ℂ)) (S : Finset I)
@@ -207,7 +207,7 @@ theorem cleared_combined_rank {F : Type}
     (hV : V=d₂ • LinearMap.toMatrix b (Pi.basisFun ℂ (I × W))
       (outsideMap C₀ S)) :
     (FiniteDeformation.stack U V).rank +
-      finrank ℂ (LinearMap.ker A ⊓ SupportDimension.supported C₀ S)=
+      finrank ℂ ↥(LinearMap.ker A ⊓ SupportDimension.supported C₀ S)=
         finrank ℂ E := by
   classical
   let T := combinedMap A C₀ S d₁ d₂

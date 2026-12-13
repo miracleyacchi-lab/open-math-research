@@ -162,6 +162,7 @@ the selected exponent is exactly 3a. -/
 noncomputable def poleInputPoly (t : H → ℕ) : Matrix (Nodes t) (Input t) (R t) :=
   fun n i => MvPolynomial.X (.inr (n,i.1)) * MvPolynomial.X (.inl n)^(3*i.2.val)
 
+omit [Fintype H] [DecidableEq H] in
 theorem eval_poleInputPoly (t : H → ℕ) (p : Param t → ℂ)
     (hn : ∀ n,node t p n≠0) :
     (poleInputPoly t).map (eval p)=columns t 0 (node t p) (weight t p) := by
@@ -187,6 +188,7 @@ theorem eval_poleDen_ne_zero (t : H → ℕ) (p : Param t → ℂ)
     (lam : ℂ) (hl : ∀ n,node t p n≠lam) : eval p (poleDen t lam)≠0 := by
   classical
   simp only [poleDen,map_prod,map_sub,eval_X,eval_C]
+  change (∏ n : Nodes t,node t p n-lam)≠0
   exact Finset.prod_ne_zero_iff.mpr (fun n _ => sub_ne_zero.mpr (hl n))
 
 theorem eval_poleFactor (t : H → ℕ) (p : Param t → ℂ)
@@ -195,9 +197,10 @@ theorem eval_poleFactor (t : H → ℕ) (p : Param t → ℂ)
   classical
   have h := Finset.prod_erase_mul
     (s:=(Finset.univ : Finset (Nodes t)))
-    (f:=fun k => MvPolynomial.X (.inl k)-C lam) (Finset.mem_univ n)
+    (f:=fun k : Nodes t => (MvPolynomial.X (Sum.inl k) : R t)-C lam)
+    (Finset.mem_univ n)
   have H := congrArg (eval p) h
-  change eval p (poleFactor t lam n*(MvPolynomial.X (.inl n)-C lam))=
+  change eval p (poleFactor t lam n*((MvPolynomial.X (Sum.inl n) : R t)-C lam))=
     eval p (poleDen t lam) at H
   rw [map_mul,map_sub,eval_X,eval_C] at H
   change eval p (poleFactor t lam n)*(node t p n-lam)=_ at H
@@ -237,7 +240,7 @@ theorem eval_poleNumerator (t : H → ℕ) (p : Param t → ℂ)
     · subst j
       simpa only [Matrix.map_apply,Matrix.diagonal_apply_eq,
         Matrix.smul_apply,smul_eq_mul] using eval_poleFactor t p lam hl i
-    · simp [Matrix.map_apply,Matrix.diagonal_apply,he]
+    · simp [Matrix.map_apply,he]
   rw [poleNumerator,Matrix.map_mul,Matrix.map_mul,hA,hD,
     eval_poleInputPoly t p hn,Matrix.smul_mul,Matrix.mul_smul,smul_smul,
     Matrix.smul_mul]
@@ -249,7 +252,7 @@ theorem poleDen_nonzero (t : H → ℕ) (lam : ℂ) : poleDen t lam≠0 := by
   have hp : ∀ n,node t p n≠lam := by
     intro n h
     change lam+1=lam at h
-    linear_combination h
+    exact one_ne_zero (add_left_cancel (h.trans (add_zero lam).symm))
   intro hz
   apply eval_poleDen_ne_zero t p lam hp
   rw [hz,map_zero]

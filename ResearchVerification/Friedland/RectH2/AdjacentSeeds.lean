@@ -140,7 +140,8 @@ theorem triple_diagonal : ActualSpan (Fin 3) (Fin 3) (Fin 4) (Fin 5) := by
   have h := (PartialTangent.at_iff_surjective (fun _ : Fin 5 => true)
     (fun t i => (dX t i:ℂ)) (fun t j => (dY t j:ℂ))
     (fun t k => (dZ t k:ℂ))).mpr hfull
-  refine ⟨_,_,_,?_⟩
+  refine ⟨(fun t i => (dX t i:ℂ)),(fun t j => (dY t j:ℂ)),
+    (fun t k => (dZ t k:ℂ)),?_⟩
   intro T
   obtain ⟨u,v,w,ht⟩ := h T
   refine ⟨u,v,w,?_⟩

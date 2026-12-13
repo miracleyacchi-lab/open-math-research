@@ -261,7 +261,6 @@ theorem floor_zero_repair_entry
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro d _
-  change _=_
   ring
 
 end ActualFloorZero
