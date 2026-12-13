@@ -281,16 +281,15 @@ theorem structuredCofactor_at_witness (z : I → R)
     structuredCofactorU z K J S = S := by
   classical
   ext i j
-  have hz : ((fun (_ : Unit) k => S i k) : Matrix Unit N R) *
-      evaluateThree (z i) K = 0 := by
+  let A : Matrix Unit N R := Matrix.of (fun (_ : Unit) (k : N) => S i k)
+  have hz : A * evaluateThree (z i) K = 0 := by
     ext u v
-    have h := congrArg (fun A : Matrix I D R => A i v) hS
+    have h := congrArg (fun B : Matrix I D R => B i v) hS
     change (structuredStack z S * K) i v = 0 at h
     rw [structuredStack_mul_apply] at h
-    simpa only [Matrix.mul_apply, Matrix.zero_apply] using h
-  exact congrArg (fun A : Matrix Unit N R => A () j)
-    (cofactorRows_at_witness (evaluateThree (z i) K) J
-      (fun (_ : Unit) k => S i k) hz (hJ i))
+    simpa only [A, Matrix.mul_apply, Matrix.of_apply, Matrix.zero_apply] using h
+  exact congrArg (fun B : Matrix Unit N R => B () j)
+    (cofactorRows_at_witness (evaluateThree (z i) K) J A hz (hJ i))
 
 end StructuredCofactors
 
