@@ -1,4 +1,5 @@
 import ResearchVerification.Friedland.RectH2.TriangularPoleInterpolation
+import ResearchVerification.Friedland.RectH2.LeftRankOpen
 
 /-! Original b96e7b69a4cd3aff6fc34dae67c5b17dea5b2ab0,
 second-stage-kronecker-extra-label-repair/PROOF.md, actual left chart
@@ -16,7 +17,7 @@ open scoped BigOperators
 
 variable {B L : Type}
 
-def lengths : B ⊕ L → ℕ := Sum.elim (fun _ => 1) (fun _ => 0)
+abbrev lengths : B ⊕ L → ℕ := Sum.elim (fun _ => 1) (fun _ => 0)
 abbrev Nodes (B L : Type) := Index (lengths (B:=B) (L:=L)) 1
 
 def highNode (b : B) (i : Fin 5) : Nodes B L := ⟨.inl b,i⟩
@@ -501,6 +502,314 @@ theorem prescribe_single_pole
 
 end Chart
 
+section FixedRepairOpen
+variable [Fintype B] [Fintype L] [DecidableEq B] [DecidableEq L]
+
+abbrev Params (B L : Type) := Nodes B L × (B ⊕ L)
+local notation "N" => Nodes B L
+local notation "O" => Output (lengths (B:=B) (L:=L))
+local notation "R" => MvPolynomial (Params B L) ℂ
+
+/-- The row and terminal selectors used by the original single-pole
+prescription. All are constant matrices on the original weight space. -/
+def lowRow (l : L) : O := ⟨.inr l,⟨0,by change 0<1; decide⟩⟩
+
+noncomputable def selectorPoly : Matrix O N R :=
+  fun o n => if rowIndex lengths 1 o=n then 1 else 0
+
+noncomputable def insertLow : Matrix O L R :=
+  fun o l => if o=lowRow (B:=B) l then 1 else 0
+
+noncomputable def highTerminal : Matrix B N R :=
+  fun b n => if n=highNode b 4 then 1 else 0
+
+noncomputable def evalPoly (x : N → ℂ) : Matrix N N R :=
+  fun i j => MvPolynomial.X (i,j.1) *
+    MvPolynomial.C ((x i)⁻¹*(x i)^j.2.val)
+
+theorem eval_evalPoly (x : N → ℂ) (a : Params B L → ℂ) :
+    (evalPoly x).map (MvPolynomial.eval a)=
+      evaluation lengths 1 x (fun i g => a (i,g)) := by
+  ext i j
+  simp only [Matrix.map_apply,evalPoly,map_mul,MvPolynomial.eval_X,
+    MvPolynomial.eval_C,evaluation]
+  ring
+
+theorem low_insert_inverse :
+    (insertLow (B:=B) (L:=L)).transpose*insertLow=1 := by
+  classical
+  ext l k
+  rw [Matrix.mul_apply,Matrix.one_apply]
+  change (∑ o : O,(if o=lowRow (B:=B) l then (1:R) else 0)*
+      (if o=lowRow (B:=B) k then 1 else 0))=_
+  rw [Finset.sum_eq_single (lowRow (B:=B) l)]
+  · have h : lowRow (B:=B) l=lowRow (B:=B) k ↔ l=k := by
+      constructor
+      · intro he
+        exact Sum.inr.inj (congrArg (fun q : O => q.1) he)
+      · rintro rfl
+        rfl
+    simp [h]
+  · intro o _ ho
+    simp [ho]
+  · simp
+
+/-- At disjoint weights the selected high-terminal pole block
+is diagonal, with nonzero diagonal entries. The actual inverse
+formula is used here, rather than assigning these entries freely. -/
+theorem support_pole_block
+    (x : N → ℂ) (hx : Function.Injective x) (hn : ∀ n,x n≠0)
+    (lam : ℂ) (hlam : lam≠0) (hl : ∀ n,x n≠lam)
+    (V : Matrix N N ℂ)
+    (hV : V*evaluation lengths 1 x
+      (EvaluationChart.supportWeights lengths 1 (Equiv.refl N))=1) :
+    ∃ a : B → ℂ, (∀ b,a b≠0) ∧
+      ∀ c b, (V*diagonal (fun n => (x n-lam)⁻¹)*
+        (evaluation lengths 1 x
+          (EvaluationChart.supportWeights lengths 1 (Equiv.refl N))).submatrix
+          id (fun b : B => highNode b 1)) (highNode c 4) b=
+        if c=b then a b else 0 := by
+  classical
+  let X (b : B) (i : Fin 5) := x (highNode b i)
+  let Z (l : L) (i : Fin 2) := x (lowNode l i)
+  let beta : B → L → Fin 2 → ℂ := fun _ _ _ => 0
+  have hnodes : nodes X Z=x := by
+    funext n
+    rcases n with ⟨g,i⟩
+    rcases g with g|g <;> rfl
+  have hweights : weights beta=
+      EvaluationChart.supportWeights lengths 1 (Equiv.refl N) := by
+    funext n g
+    rcases n with ⟨h,i⟩
+    rcases h with h|h <;> rcases g with g|g <;>
+      simp [weights,beta,EvaluationChart.supportWeights]
+  have hV' : V*chart X Z beta=1 := by
+    rw [chart,hnodes,hweights]
+    exact hV
+  have hX (b : B) : Function.Injective (X b) := by
+    intro i j he
+    exact Fin.ext (congrArg (fun q : N => q.2.val) (hx he))
+  let a (b : B) := -(lam/(Lagrange.nodal Finset.univ (X b)).eval lam)
+  have ha (b : B) : a b≠0 := by
+    apply neg_ne_zero.mpr
+    apply div_ne_zero hlam
+    apply Lagrange.eval_nodal_not_at_node
+    intro i _
+    exact Ne.symm (hl (highNode b i))
+  refine ⟨a,ha,?_⟩
+  intro c b
+  have h := inverse_pole_high_final X Z beta V hV' hX
+    (fun b i => hn (highNode b i)) (fun l i => hn (lowNode l i))
+    lam (fun b i => hl (highNode b i)) c b
+  change (V.mulVec (fun n => (nodes X Z n-lam)⁻¹*
+    chart X Z beta n (highNode b 1))) (highNode c 4)=_ at h
+  rw [hnodes,chart,hnodes,hweights] at h
+  rw [Matrix.mul_apply]
+  simp only [Matrix.mul_diagonal,Matrix.submatrix_apply,id_eq]
+  simp_rw [mul_assoc]
+  exact h
+
+/-- Actual left single-pole prescription on a nonempty open of ALL
+the original independent weights, with the desired repair matrix
+fixed before choosing those weights. This is the open needed for
+the Hall--Rado scalar tests; the same nodes are used throughout. -/
+theorem exists_fixed_single_pole_open
+    (x : N → ℂ) (hx : Function.Injective x) (hn : ∀ n,x n≠0)
+    (lam : ℂ) (hlam : lam≠0) (hl : ∀ n,x n≠lam)
+    (M : Matrix L B ℂ) :
+    ∃ Q : R,Q≠0 ∧ ∀ a : Params B L → ℂ,MvPolynomial.eval a Q≠0 →
+      ∃ V : Matrix N N ℂ, ∃ F : Matrix O N ℂ,
+        V*evaluation lengths 1 x (fun i g => a (i,g))=1 ∧
+        (∀ o n, (∀ l,o≠lowRow (B:=B) l) ∨
+          (∀ b,n≠highNode b 4) →
+          F o n=if rowIndex lengths 1 o=n then 1 else 0) ∧
+        (FiniteDeformation.stack (F*V) (F*V*diagonal x)).rank=
+          2*Fintype.card O ∧
+        ∀ l b, (F*V*diagonal (fun n => (x n-lam)⁻¹)*
+          (evaluation lengths 1 x (fun i g => a (i,g))).submatrix
+          id (fun b : B => highNode b 1)) (lowRow (B:=B) l) b=M l b := by
+  classical
+  let E := evalPoly x
+  let S : Matrix O N R := selectorPoly
+  let J : Matrix O L R := insertLow
+  let T := J.transpose
+  let H : Matrix B N R := highTerminal
+  let D : Matrix N N R :=
+    diagonal (fun n => MvPolynomial.C ((x n-lam)⁻¹))
+  let C := E.submatrix id (fun b : B => highNode b 1)
+  let W := E.adjugate*D*C
+  let Mp : Matrix L B R := M.map MvPolynomial.C
+  let K := H*W
+  let Fnum := LeftRankOpen.repairNumerator S J T H W Mp E.det
+  let a₀ : Params B L → ℂ := fun q =>
+    EvaluationChart.supportWeights lengths 1 (Equiv.refl N) q.1 q.2
+  obtain ⟨V₀,hV₀⟩ := EvaluationChart.support_left_inverse lengths 1
+    (Equiv.refl N) x hx hn
+  have hE₀ : V₀*E.map (MvPolynomial.eval a₀)=1 := by
+    rw [show E=evalPoly x from rfl,eval_evalPoly]
+    exact hV₀
+  have hd₀ : MvPolynomial.eval a₀ E.det≠0 := by
+    rw [RingHom.map_det,RingHom.mapMatrix_apply]
+    exact Matrix.det_ne_zero_of_left_inverse hE₀
+  have hW (a : Params B L → ℂ) (V : Matrix N N ℂ)
+      (hV : V*E.map (MvPolynomial.eval a)=1) :
+      W.map (MvPolynomial.eval a)=MvPolynomial.eval a E.det •
+        (V*diagonal (fun n => (x n-lam)⁻¹)*
+          (evaluation lengths 1 x (fun i g => a (i,g))).submatrix
+          id (fun b : B => highNode b 1)) := by
+    have hadj : E.adjugate.map (MvPolynomial.eval a)=
+        MvPolynomial.eval a E.det • V := by
+      have hEV : E.map (MvPolynomial.eval a)*V=1 := mul_eq_one_comm.mp hV
+      have hm := (MvPolynomial.eval a).map_adjugate E
+      simp only [RingHom.mapMatrix_apply] at hm
+      rw [hm]
+      have hd : MvPolynomial.eval a E.det=(E.map (MvPolynomial.eval a)).det := by
+        rw [RingHom.map_det,RingHom.mapMatrix_apply]
+      rw [hd]
+      calc
+        _ = (E.map (MvPolynomial.eval a)).adjugate*
+            (E.map (MvPolynomial.eval a)*V) := by rw [hEV,Matrix.mul_one]
+        _ = _ := by rw [← Matrix.mul_assoc,Matrix.adjugate_mul,
+            Matrix.smul_mul,Matrix.one_mul]
+    have hD : D.map (MvPolynomial.eval a)=diagonal (fun n => (x n-lam)⁻¹) := by
+      ext i j
+      by_cases he : i=j <;> simp [D,he]
+    have hC : C.map (MvPolynomial.eval a)=
+        (evaluation lengths 1 x (fun i g => a (i,g))).submatrix
+          id (fun b : B => highNode b 1) := by
+      ext i b
+      exact congrArg (fun A : Matrix N N ℂ => A i (highNode b 1)) (eval_evalPoly x a)
+    rw [show W=E.adjugate*D*C from rfl,Matrix.map_mul,Matrix.map_mul,
+      hadj,hD,hC,Matrix.smul_mul,Matrix.smul_mul]
+  obtain ⟨v,hv,hblock⟩ := support_pole_block x hx hn lam hlam hl V₀ hV₀
+  have hkmap : K.map (MvPolynomial.eval a₀)=
+      diagonal (fun b => MvPolynomial.eval a₀ E.det*v b) := by
+    rw [show K=H*W from rfl,Matrix.map_mul,hW a₀ V₀ hE₀,Matrix.mul_smul]
+    ext c b
+    simp only [Matrix.smul_apply,smul_eq_mul,Matrix.mul_apply,Matrix.map_apply]
+    have hsel : (∑ n : N, MvPolynomial.eval a₀ (H c n)*
+        (V₀*diagonal (fun n => (x n-lam)⁻¹)*
+          (evaluation lengths 1 x (fun i g => a₀ (i,g))).submatrix
+          id (fun b : B => highNode b 1)) n b)=
+        (V₀*diagonal (fun n => (x n-lam)⁻¹)*
+          (evaluation lengths 1 x (fun i g => a₀ (i,g))).submatrix
+          id (fun b : B => highNode b 1)) (highNode c 4) b := by
+      rw [Finset.sum_eq_single (highNode c 4)]
+      · simp [H,highTerminal]
+      · intro n _ hne
+        simp [H,highTerminal,hne]
+      · simp
+    rw [hsel,hblock]
+    by_cases h : c=b <;> simp [Matrix.diagonal_apply,h]
+  have hk₀ : MvPolynomial.eval a₀ K.det≠0 := by
+    rw [RingHom.map_det,RingHom.mapMatrix_apply,hkmap,Matrix.det_diagonal]
+    exact Finset.prod_ne_zero_iff.mpr (fun b _ => mul_ne_zero hd₀ (hv b))
+  have hTJ : T*J=1 := low_insert_inverse
+  let F₀ : Matrix O N ℂ := (MvPolynomial.eval a₀ K.det)⁻¹ •
+    Fnum.map (MvPolynomial.eval a₀)
+  have hFnum : Fnum.map (MvPolynomial.eval a₀)=MvPolynomial.eval a₀ K.det • F₀ := by
+    unfold F₀
+    rw [smul_smul,mul_inv_cancel₀ hk₀,one_smul]
+  have hfixed (o : O) (n : N) (h : (∀ l,o≠lowRow (B:=B) l) ∨
+      (∀ b,n≠highNode b 4)) :
+      F₀ o n=if rowIndex lengths 1 o=n then 1 else 0 := by
+    have hz : (∀ l,J o l=0) ∨ (∀ b,H b n=0) := by
+      rcases h with h|h
+      · exact Or.inl (fun l => if_neg (h l))
+      · exact Or.inr (fun b => if_neg (h b))
+    have he := congrArg (MvPolynomial.eval a₀)
+      (LeftRankOpen.repairNumerator_entry S J T H W Mp E.det o n hz)
+    change MvPolynomial.eval a₀ (Fnum o n)=_ at he
+    rw [map_mul] at he
+    have hnum := congrArg (fun A : Matrix O N ℂ => A o n) hFnum
+    change MvPolynomial.eval a₀ (Fnum o n)=
+      MvPolynomial.eval a₀ K.det*F₀ o n at hnum
+    rw [hnum] at he
+    have h' := mul_left_cancel₀ hk₀ he
+    by_cases hrow : rowIndex lengths 1 o=n <;> simpa [S,selectorPoly,hrow] using h'
+  let color : B ⊕ L → Bool := Sum.elim (fun _ => false) (fun _ => true)
+  have htri (o : O) (n : N) (h : color o.1=false ∨ color n.1=true) :
+      F₀ o n=if rowIndex lengths 1 o=n then 1 else 0 := by
+    apply hfixed
+    rcases h with h|h
+    · left
+      intro l he
+      rw [he] at h
+      exact Bool.noConfusion h
+    · right
+      intro b he
+      rw [he] at h
+      exact Bool.noConfusion h
+  have hr := LeftStackedRank.free_left_stack_full_rank lengths x hn V₀ hV₀ color F₀ htri
+  have hstack : ((LeftRankOpen.prescribedStackPoly E Fnum x).map
+      (MvPolynomial.eval a₀))=
+      (MvPolynomial.eval a₀ E.det*MvPolynomial.eval a₀ K.det) •
+        FiniteDeformation.stack (F₀*V₀) (F₀*V₀*diagonal x) := by
+    rw [LeftRankOpen.eval_prescribedStackPoly E Fnum x a₀ V₀ hE₀,
+      hFnum,Matrix.smul_mul,Matrix.smul_mul]
+    have hS : FiniteDeformation.stack
+        (MvPolynomial.eval a₀ K.det • (F₀*V₀))
+        (MvPolynomial.eval a₀ K.det • (F₀*V₀*diagonal x))=
+        MvPolynomial.eval a₀ K.det •
+          FiniteDeformation.stack (F₀*V₀) (F₀*V₀*diagonal x) := by
+      ext i n
+      cases i <;> rfl
+    rw [hS,smul_smul]
+  have hr₀ : ((LeftRankOpen.prescribedStackPoly E Fnum x).map
+      (MvPolynomial.eval a₀)).rank=2*Fintype.card O := by
+    rw [hstack,Matrix.rank_smul_of_mem_nonZeroDivisors _
+      (mem_nonZeroDivisors_of_ne_zero (mul_ne_zero hd₀ hk₀)),hr]
+  obtain ⟨Q,hQ,hopen⟩ := LeftRankOpen.exists_prescribed_rank_open
+    E S J T H W Mp hTJ x a₀ hd₀ hk₀ hr₀
+  refine ⟨Q,hQ,?_⟩
+  intro a ha
+  obtain ⟨V,F,hV,hm,hfix,hrank⟩ := hopen a ha
+  have hvactual : V*evaluation lengths 1 x (fun i g => a (i,g))=1 := by
+    rw [← eval_evalPoly x a]
+    exact hV
+  refine ⟨V,F,hvactual,?_,hrank,?_⟩
+  · intro o n h
+    have hz : (∀ l,J o l=0) ∨ (∀ b,H b n=0) := by
+      rcases h with h|h
+      · exact Or.inl (fun l => if_neg (h l))
+      · exact Or.inr (fun b => if_neg (h b))
+    have h' := hfix o n hz
+    by_cases hrow : rowIndex lengths 1 o=n <;> simpa [S,selectorPoly,hrow] using h'
+  · have hd : MvPolynomial.eval a E.det≠0 := by
+      rw [RingHom.map_det,RingHom.mapMatrix_apply]
+      exact Matrix.det_ne_zero_of_left_inverse hV
+    rw [hW a V hV,Matrix.mul_smul] at hm
+    have hMp : Mp.map (MvPolynomial.eval a)=M := by
+      ext l b
+      simp [Mp,Matrix.map_apply]
+    rw [hMp] at hm
+    intro l b
+    have he := congrArg (fun A : Matrix L B ℂ => A l b) hm
+    simp only [Matrix.smul_apply,smul_eq_mul] at he
+    have he' := mul_left_cancel₀ hd he
+    rw [Matrix.mul_assoc,Matrix.mul_apply] at he'
+    have hselect : (∑ o : O,MvPolynomial.eval a (T l o)*
+        (F*(V*diagonal (fun n => (x n-lam)⁻¹)*
+          (evaluation lengths 1 x (fun i g => a (i,g))).submatrix
+          id (fun b : B => highNode b 1))) o b)=
+        (F*(V*diagonal (fun n => (x n-lam)⁻¹)*
+          (evaluation lengths 1 x (fun i g => a (i,g))).submatrix
+          id (fun b : B => highNode b 1))) (lowRow (B:=B) l) b := by
+      rw [Finset.sum_eq_single (lowRow (B:=B) l)]
+      · simp [T,J,insertLow]
+      · intro o _ hne
+        simp [T,J,insertLow,hne]
+      · simp
+    change _=M l b at he'
+    rw [hselect] at he'
+    simpa only [Matrix.mul_assoc] using he'
+
+end FixedRepairOpen
+
+#print axioms eval_evalPoly
+#print axioms low_insert_inverse
+#print axioms support_pole_block
+#print axioms exists_fixed_single_pole_open
 #print axioms high_action
 #print axioms low_action
 #print axioms chart_injective
