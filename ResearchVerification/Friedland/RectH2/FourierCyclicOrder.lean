@@ -8,14 +8,15 @@ open FourierCyclicSwap
 
 private theorem gap_of_same_residue (L x y : ℤ) (hL : 0 < L)
     (hmod : x % L = y % L) (hxy : y < x) : L ≤ x - y := by
-  have hx := Int.emod_add_ediv x L
-  have hy := Int.emod_add_ediv y L
-  have hq : y / L < x / L := by
-    by_contra! h
-    have hm := mul_le_mul_of_nonneg_left h hL.le
-    linarith only [hx, hy, hmod, hm, hxy]
-  have hm := mul_nonneg hL.le (show 0 ≤ x / L - y / L - 1 by omega)
-  nlinarith only [hx, hy, hmod, hm]
+  by_contra! hlt
+  have h : x ≡ y [ZMOD L] := hmod
+  have hz := h.sub_right y
+  rw [sub_self] at hz
+  have he := hz.eq
+  rw [Int.emod_eq_of_lt (show 0 ≤ x - y by omega) hlt] at he
+  have hzero : (0 : ℤ) % L = 0 := Int.emod_eq_of_lt (le_refl 0) hL
+  rw [hzero] at he
+  omega
 
 /-- Two increasing periodic matchings use the same lifted output window
 if their total displacement is the same. This is the finite form of
@@ -100,7 +101,11 @@ private theorem output_injective (L : ℤ) (a b : Fin k → ℤ)
   intro i j h
   apply s.injective
   apply hb
-  rw [← output_mod L a b s i, ← output_mod L a b s j, h]
+  change b (s i) % L = b (s j) % L
+  calc
+    _ = liftedOutput L a b s i % L := (output_mod L a b s i).symm
+    _ = liftedOutput L a b s j % L := congrArg (fun z : ℤ => z % L) h
+    _ = _ := output_mod L a b s j
 
 private theorem output_spread (L : ℤ) (hL : 0 < L) (a b : Fin k → ℤ)
     (ha : ∀ i, 0 ≤ a i ∧ a i < L)
@@ -160,7 +165,11 @@ theorem equal_total_noDescent (L : ℤ) (hL : 0 < L) (a b : Fin k → ℤ)
   apply Equiv.ext
   intro i
   apply hb
-  rw [← output_mod L a b s i, ← output_mod L a b t i, hsort]
+  change b (s i) % L = b (t i) % L
+  calc
+    _ = liftedOutput L a b s i % L := (output_mod L a b s i).symm
+    _ = liftedOutput L a b t i % L := congrArg (fun z : ℤ => z % L) (congrFun hsort i)
+    _ = _ := output_mod L a b t i
 
 private theorem squares_bounds (L m : ℤ) (hL : 0 < L) (hm : 0 ≤ m)
     (a b : Fin k → ℤ) (s : Equiv.Perm (Fin k)) (hs : admissible L m a b s) :
@@ -175,7 +184,7 @@ private theorem squares_bounds (L m : ℤ) (hL : 0 < L) (hm : 0 ≤ m)
         have h0 : 0 ≤ displacement L a b s i := Int.emod_nonneg _ (ne_of_gt hL)
         have hp := mul_nonneg (sub_nonneg.mpr (hs i)) (add_nonneg hm h0)
         nlinarith only [hp]
-      _ = _ := by simp [nsmul_eq_mul]
+      _ = _ := by simp
 
 private theorem equal_weighted_total (L m : ℤ) (hL : 0 < L) (hm : 0 ≤ m)
     (a b : Fin k → ℤ) (W : ℕ) (hW : (k : ℤ) * m^2 < (W : ℤ))
