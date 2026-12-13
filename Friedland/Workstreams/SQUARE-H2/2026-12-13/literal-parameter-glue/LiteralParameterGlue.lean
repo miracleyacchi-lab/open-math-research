@@ -280,10 +280,16 @@ theorem mapEntry {S : Type} [CommRing S] (f : R →+* S)
     · simp only [entry,if_pos H,map_mul,mapY,mapZ]
     · simp [entry,H]
   · by_cases H : i=j.2.1
-    · simp only [entry,if_pos H,map_mul,mapZ,X,mapData]
+    · rw [show entry (mapData f D) j (t,.inr (.inl i)) =
+          X (mapData f D) t j.1 * Z (mapData f D) t j.2.2 by simp only [entry,if_pos H],
+        mapZ]
+      simp only [entry,if_pos H,map_mul,X,mapData]
     · simp [entry,H]
   · by_cases H : i=j.2.2
-    · simp only [entry,if_pos H,map_mul,mapY,X,mapData]
+    · rw [show entry (mapData f D) j (t,.inr (.inr i)) =
+          X (mapData f D) t j.1 * Y (mapData f D) t j.2.1 by simp only [entry,if_pos H],
+        mapY]
+      simp only [entry,if_pos H,map_mul,X,mapData]
     · simp [entry,H]
 
 theorem mapCore {S : Type} [CommRing S] (f : R →+* S)
