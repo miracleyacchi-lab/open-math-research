@@ -72,6 +72,7 @@ noncomputable def direction (x : N → ℂ) : N → ℂ :=
 
 /-- The divided difference is exactly the Laurent weight on actual
 conormal slices, because the genuine full-owner arms kill the diagonal. -/
+omit [Fintype N] [Fintype O] [DecidableEq N] [DecidableEq O] in
 theorem conormal_weight (own : N → Bool) (owner : O → N)
     (hown : ∀ o,own (owner o)=true)
     (x : N → ℂ) (hx : Function.Injective x) (hn : ∀ n,x n≠0)
