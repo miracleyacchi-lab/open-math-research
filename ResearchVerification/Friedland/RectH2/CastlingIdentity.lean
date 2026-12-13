@@ -1,5 +1,6 @@
 import ResearchVerification.Friedland.RectH2.SecondaryArithmetic
 import Mathlib.LinearAlgebra.Vandermonde
+import ResearchVerification.Friedland.RectH2.GenericRankOpen
 
 /-! Paper §2(b), the exact fixed-map rank-nullity identity behind
 Kronecker castling. This does not yet prove the generic realization
@@ -899,6 +900,167 @@ theorem augmentedColumns_map {I X Y : Type}
   cases j <;> rfl
 
 end PolynomialSpecialization
+
+section StructuredTransfer
+open Matrix MvPolynomial
+open scoped BigOperators
+
+/-- All four rank conditions of the original finite-cofactor proof
+on one polynomial parameter space. The fixed matrix B is the stacked
+input map; the hypothesis is the rank of the original free augmented
+witness. The output uses the SAME fixed nodes and a single U.
+No independent entries of W or K are assumed. -/
+theorem structured_transfer_of_augmented_witness
+    (d : ℕ) {G F X : Type} [Fintype G] [DecidableEq G]
+    [Fintype F] [DecidableEq F] [Fintype X]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z)
+    (B : Matrix ((Fin 3 × (Fin (d+1) ⊕ G)) × F) X ℂ)
+    (Kstar : Matrix (Fin 3 × (Fin (d+1) ⊕ G)) (Fin d) ℂ)
+    (r : ℕ)
+    (hstar : r+d*Fintype.card F ≤
+      (augmentedColumns B (columnLift (F:=F) Kstar)).rank) :
+    ∃ U : Matrix (Fin (2*d+3) ⊕ (G × Fin 3)) (Fin (d+1) ⊕ G) ℂ,
+      U.rank=d+1+Fintype.card G ∧
+      (structuredStack z U).rank=2*d+3+3*Fintype.card G ∧
+      r≤(columnLift (F:=F) (structuredStack z U)*B).rank := by
+  classical
+  let N := Fin (d+1) ⊕ G
+  let P := (Fin 3 × N) × Fin d
+  let Kp : Matrix (Fin 3 × N) (Fin d) (MvPolynomial P ℂ) :=
+    fun a j => MvPolynomial.X (a,j)
+  let J := initialSelector d G
+  let S := initialFullU d z
+  let c : ℂ →+* MvPolynomial P ℂ := MvPolynomial.C
+  let Up := structuredCofactorU (fun i => c (z i)) Kp (J.map c) (S.map c)
+  let Wp := structuredStack (fun i => c (z i)) Up
+  let Cp := augmentedColumns (B.map c) (columnLift (F:=F) Kp)
+  let K (x : P → ℂ) : Matrix (Fin 3 × N) (Fin d) ℂ := fun a j => x (a,j)
+  let U (x : P → ℂ) := structuredCofactorU z (K x) J S
+  let W (x : P → ℂ) := structuredStack z (U x)
+  let A (x : P → ℂ) := augmentedColumns B (columnLift (F:=F) (K x))
+  have const_eval {M L : Type} (M₀ : Matrix M L ℂ) (x : P → ℂ) :
+      (M₀.map c).map (eval x)=M₀ := by
+    ext i j
+    simp [c,Matrix.map_apply]
+  have sk (x : P → ℂ) : Kp.map (eval x)=K x := by
+    ext i j
+    simp [Kp,K,Matrix.map_apply]
+  have su (x : P → ℂ) : Up.map (eval x)=U x := by
+    dsimp only [Up,U]
+    rw [structuredCofactorU_map,sk,const_eval,const_eval]
+    simp [c]
+  have sw (x : P → ℂ) : Wp.map (eval x)=W x := by
+    dsimp only [Wp,W]
+    rw [structuredStack_map,su]
+    simp [c]
+  have sa (x : P → ℂ) : Cp.map (eval x)=A x := by
+    dsimp only [Cp,A]
+    rw [augmentedColumns_map,columnLift_map,sk,const_eval]
+  let x₀ : P → ℂ := fun p => initialRelation d G p.1 p.2
+  let xstar : P → ℂ := fun p => Kstar p.1 p.2
+  have hk₀ : K x₀=initialRelation d G := rfl
+  have hu₀ : U x₀=S := by
+    dsimp only [U]
+    rw [hk₀]
+    exact initialFullCofactor_at_witness d z
+  have hw₀ : W x₀=structuredStack z S := by
+    dsimp only [W]
+    rw [hu₀]
+  have ha₀ : A xstar=augmentedColumns B (columnLift (F:=F) Kstar) := rfl
+  obtain ⟨qK,hqK,hK⟩ := GenericRankOpen.rank_bound_polynomial Kp x₀
+  obtain ⟨qU,hqU,hU⟩ := GenericRankOpen.rank_bound_polynomial Up x₀
+  obtain ⟨qW,hqW,hW⟩ := GenericRankOpen.rank_bound_polynomial Wp x₀
+  obtain ⟨qA,hqA,hA⟩ := GenericRankOpen.rank_bound_polynomial Cp xstar
+  let Q := qK*qU*qW*qA
+  have hQ : Q≠0 := mul_ne_zero (mul_ne_zero (mul_ne_zero hqK hqU) hqW) hqA
+  have hex : ∃ x : P → ℂ, eval x Q≠0 := by
+    by_contra! h
+    apply hQ
+    apply MvPolynomial.funext
+    intro x
+    rw [h x,map_zero]
+  obtain ⟨x,hx⟩ := hex
+  change eval x (qK*qU*qW*qA)≠0 at hx
+  rw [map_mul,map_mul,map_mul] at hx
+  have hq₁ := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp
+    (mul_ne_zero_iff.mp hx).1).1).1
+  have hq₂ := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp
+    (mul_ne_zero_iff.mp hx).1).1).2
+  have hq₃ := (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hx).1).2
+  have hq₄ := (mul_ne_zero_iff.mp hx).2
+  have hk := hK x hq₁
+  rw [sk,sk,hk₀,initialRelation_rank] at hk
+  have hu := hU x hq₂
+  rw [su,su,hu₀] at hu
+  change (initialFullU d z).rank≤(U x).rank at hu
+  rw [initialFullU_rank d z hz] at hu
+  have hw := hW x hq₃
+  rw [sw,sw,hw₀] at hw
+  change (structuredStack z (initialFullU d z)).rank≤(W x).rank at hw
+  rw [initialFullStack_rank d z hz] at hw
+  have ha := hA x hq₄
+  rw [sa,sa,ha₀] at ha
+  have hkfull : (K x).rank=d := by
+    have h := Matrix.rank_le_card_width (K x)
+    simp only [Fintype.card_fin] at h
+    omega
+  have hufull : (U x).rank=d+1+Fintype.card G := by
+    have h := Matrix.rank_le_card_width (U x)
+    change (U x).rank≤Fintype.card (Fin (d+1) ⊕ G) at h
+    simp only [Fintype.card_sum,Fintype.card_fin] at h
+    omega
+  have hwfull : (W x).rank=2*d+3+3*Fintype.card G := by
+    have h := Matrix.rank_le_card_height (W x)
+    change (W x).rank≤Fintype.card (Fin (2*d+3) ⊕ (G × Fin 3)) at h
+    simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_fin] at h
+    omega
+  have hzero : W x*K x=0 := structuredCofactor_annihilates z (K x) J S
+  have hker : LinearMap.range (K x).mulVecLin=LinearMap.ker (W x).mulVecLin := by
+    apply range_eq_ker_of_rank_sum _ _ hzero
+    rw [hkfull,hwfull]
+    change 2*d+3+3*Fintype.card G+d=Fintype.card (Fin 3 × (Fin (d+1) ⊕ G))
+    simp only [Fintype.card_prod,Fintype.card_sum,Fintype.card_fin]
+    omega
+  have haug := augmented_column_rank (W x) (K x) B hker
+  have hcol := columnLift_rank_of_full_width (F:=F) (K x)
+    (by simpa only [Fintype.card_fin] using hkfull)
+  rw [Fintype.card_fin] at hcol
+  rw [hcol] at haug
+  -- The original free-witness lower bound is transported by ha.
+  have hb : r+d*Fintype.card F≤(A x).rank := hstar.trans ha
+  change (A x).rank=(columnLift (F:=F) (W x)*B).rank+d*Fintype.card F at haug
+  refine ⟨U x,hufull,hwfull,?_⟩
+  change r≤(columnLift (F:=F) (W x)*B).rank
+  omega
+
+/-- Apply the preceding theorem to the actual free witness and its
+kernel basis, as in the original augmented-image argument. -/
+theorem structured_transfer_of_free_witness
+    (d : ℕ) {G F X : Type} [Fintype G] [DecidableEq G]
+    [Fintype F] [DecidableEq F] [Fintype X]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z)
+    (B : Matrix ((Fin 3 × (Fin (d+1) ⊕ G)) × F) X ℂ)
+    (Wstar : Matrix (Fin (2*d+3) ⊕ (G × Fin 3)) (Fin 3 × (Fin (d+1) ⊕ G)) ℂ)
+    (Kstar : Matrix (Fin 3 × (Fin (d+1) ⊕ G)) (Fin d) ℂ)
+    (hker : LinearMap.range Kstar.mulVecLin=LinearMap.ker Wstar.mulVecLin)
+    (hk : Kstar.rank=d) (r : ℕ)
+    (hr : r≤(columnLift (F:=F) Wstar*B).rank) :
+    ∃ U : Matrix (Fin (2*d+3) ⊕ (G × Fin 3)) (Fin (d+1) ⊕ G) ℂ,
+      U.rank=d+1+Fintype.card G ∧
+      (structuredStack z U).rank=2*d+3+3*Fintype.card G ∧
+      r≤(columnLift (F:=F) (structuredStack z U)*B).rank := by
+  apply structured_transfer_of_augmented_witness d z hz B Kstar r
+  have ha := augmented_column_rank Wstar Kstar B hker
+  have hcol := columnLift_rank_of_full_width (F:=F) Kstar
+    (by simpa only [Fintype.card_fin] using hk)
+  rw [Fintype.card_fin] at hcol
+  rw [ha,hcol]
+  omega
+
+end StructuredTransfer
+
+#print axioms structured_transfer_of_augmented_witness
+#print axioms structured_transfer_of_free_witness
 
 #print axioms cofactorRows_map
 #print axioms evaluateThree_map
