@@ -154,11 +154,14 @@ theorem sumLarge_eq (f : Fin 6 → ℕ) :
           apply Subtype.ext
           apply Fin.ext
           have hp := j.property
+          change (0 : ℕ)=j.val.val
+          change ¬ 2 ≤ j.val.val+1 at hp
           omega
         right_inv := by intro j; cases j; rfl }
     rw [← e.symm.sum_comp]
     simp [e]
   rw [hz,sum6_eq] at H
+  change (∑ j : Large,f j.val)+f 0 = f 0+f 1+f 2+f 3+f 4+f 5 at H
   omega
 
 def ownN (rs : Array (Array ℕ)) (i : ℕ) : ℕ :=
@@ -193,17 +196,17 @@ theorem out_eq (s : ℕ) (rs : Array (Array ℕ)) (i : Fin s) :
     nextSize (counts s rs) i = outN rs s i.val := by
   unfold nextSize outN
   split <;> rename_i h
-  · rw [if_pos h,sumLarge_eq]
+  · rw [sumLarge_eq]
     rfl
-  · rw [if_neg h]
+  · rfl
 
 theorem outCarry_eq (s : ℕ) (rs : Array (Array ℕ)) (i : Fin s) :
     nextCarry (counts s rs) i = outCarryN rs s i.val := by
   unfold nextCarry outCarryN
   split <;> rename_i h
-  · rw [if_pos h,sumLarge_eq]
+  · rw [sumLarge_eq]
     rfl
-  · rw [if_neg h]
+  · rfl
 
 /-- A Boolean implication on each group size. Its truth is
 transferred to the original universally quantified group bound. -/
@@ -253,30 +256,39 @@ def pairB (rs : Array (Array ℕ)) (a m s i Gin Gout H : ℕ) : Bool :=
   let r := expectedCount a m
   let u := m-k
   let E := r-B-k
-  decide (k≤m) && decide (B≤m) &&
-  inB rs i Gin && outB rs s i Gout &&
-  decide ((u+Gin)^2-Gin≤E) &&
-  decide (2*(m*m-r)+inN rs i≤k*(2*m-2)+outCarryN rs s i) &&
-  decide (0 < H) && decide (H≤m) && decide (2*Gout-1≤H+1) &&
-  (decide (H*(2*m-H)≤r-B) ||
-    (decide (1≤Gin) && decide (endpointTest k u Gin H E)))
+  inB rs i Gin && (outB rs s i Gout &&
+    decide (k ≤ m ∧ B ≤ m ∧
+      (u+Gin)^2-Gin ≤ E ∧
+      2*(m*m-r)+inN rs i ≤ k*(2*m-2)+outCarryN rs s i ∧
+      0 < H ∧ H ≤ m ∧ 2*Gout-1 ≤ H+1 ∧
+      (H*(2*m-H) ≤ r-B ∨ (1 ≤ Gin ∧ endpointTest k u Gin H E))))
 
 def headB (rs : Array (Array ℕ)) (a m s i G H : ℕ) : Bool :=
   let k := ownN rs i
   let B := outN rs s i
   let r := expectedCount a m
-  decide (m≤k) && decide (2*k≤3*m-2) &&
-  decide (k+B≤r) && decide (B≤m) &&
-  inB rs i 1 && outB rs s i G &&
-  decide (3*(m*m-r)≤k*(2*m-2)+outCarryN rs s i) &&
-  (decide (B=0) || (decide (2*G≤H) && decide (tripleRank m (r-B) H)))
+  inB rs i 1 && (outB rs s i G &&
+    decide (m ≤ k ∧ 2*k ≤ 3*m-2 ∧ k+B ≤ r ∧ B ≤ m ∧
+      3*(m*m-r) ≤ k*(2*m-2)+outCarryN rs s i ∧
+      (B = 0 ∨ (2*G ≤ H ∧ tripleRank m (r-B) H))))
 
 theorem pairB_sound (s a m : ℕ) (rs : Array (Array ℕ)) (i : Fin s)
     (Gin Gout H : ℕ) (h : pairB rs a m s i.val Gin Gout H=true) :
     pairGate (counts s rs) a m i Gin Gout H := by
-  unfold pairB at h
-  simp only [Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at h
-  rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨hk,hB⟩,hi⟩,ho⟩,hc⟩,ht⟩,hpos⟩,hHm⟩,hneed⟩,hg⟩
+  let k := ownN rs i.val
+  let B := outN rs s i.val
+  let r := expectedCount a m
+  let u := m-k
+  let E := r-B-k
+  change (inB rs i.val Gin && (outB rs s i.val Gout &&
+    decide (k ≤ m ∧ B ≤ m ∧
+      (u+Gin)^2-Gin ≤ E ∧
+      2*(m*m-r)+inN rs i.val ≤ k*(2*m-2)+outCarryN rs s i.val ∧
+      0 < H ∧ H ≤ m ∧ 2*Gout-1 ≤ H+1 ∧
+      (H*(2*m-H) ≤ r-B ∨ (1 ≤ Gin ∧ endpointTest k u Gin H E)))))=true at h
+  obtain ⟨hi,hrest⟩ := Bool.and_eq_true_iff.mp h
+  obtain ⟨ho,hnum⟩ := Bool.and_eq_true_iff.mp hrest
+  obtain ⟨hk,hB,hc,ht,hpos,hHm,hneed,hg⟩ := of_decide_eq_true hnum
   unfold pairGate
   rw [own_eq,out_eq,incoming_eq,outCarry_eq]
   exact ⟨hk,hB,inB_sound s rs i Gin hi,outB_sound s rs i Gout ho,
@@ -285,9 +297,16 @@ theorem pairB_sound (s a m : ℕ) (rs : Array (Array ℕ)) (i : Fin s)
 theorem headB_sound (s a m : ℕ) (rs : Array (Array ℕ)) (i : Fin s)
     (G H : ℕ) (h : headB rs a m s i.val G H=true) :
     headGate (counts s rs) a m i G H := by
-  unfold headB at h
-  simp only [Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at h
-  rcases h with ⟨⟨⟨⟨⟨⟨⟨hk,hmax⟩,hfit⟩,hB⟩,hi⟩,ho⟩,hc⟩,hg⟩
+  let k := ownN rs i.val
+  let B := outN rs s i.val
+  let r := expectedCount a m
+  change (inB rs i.val 1 && (outB rs s i.val G &&
+    decide (m ≤ k ∧ 2*k ≤ 3*m-2 ∧ k+B ≤ r ∧ B ≤ m ∧
+      3*(m*m-r) ≤ k*(2*m-2)+outCarryN rs s i.val ∧
+      (B = 0 ∨ (2*G ≤ H ∧ tripleRank m (r-B) H)))))=true at h
+  obtain ⟨hi,hrest⟩ := Bool.and_eq_true_iff.mp h
+  obtain ⟨ho,hnum⟩ := Bool.and_eq_true_iff.mp hrest
+  obtain ⟨hk,hmax,hfit,hB,hc,hg⟩ := of_decide_eq_true hnum
   unfold headGate
   rw [own_eq,out_eq,outCarry_eq]
   exact ⟨hk,hmax,hfit,hB,inB_sound s rs i 1 hi,outB_sound s rs i G ho,hc,hg⟩
@@ -317,30 +336,34 @@ def rowB (w : Code) (rs : Array (Array ℕ)) (i : ℕ) : Bool :=
 def fastCheck (w : Code) : Bool :=
   let rs := rows w
   let s := w.a/2
-  decide (8≤w.a) && decide (w.a≤w.m) &&
-    decide (totalN rs s=expectedCount w.a w.m) &&
+  decide (8 ≤ w.a ∧ w.a ≤ w.m ∧ totalN rs s = expectedCount w.a w.m) &&
     (List.range s).all (rowB w rs)
 
 theorem fast_sound (w : Code) (h : fastCheck w=true) : Check w := by
-  unfold fastCheck at h
-  simp only [Bool.and_eq_true,decide_eq_true_eq] at h
-  rcases h with ⟨⟨⟨ha,hm⟩,hr⟩,hs⟩
+  let rs := rows w
+  let s := w.a/2
+  change (decide (8 ≤ w.a ∧ w.a ≤ w.m ∧ totalN rs s = expectedCount w.a w.m) &&
+    (List.range s).all (rowB w rs))=true at h
+  obtain ⟨hn,hs⟩ := Bool.and_eq_true_iff.mp h
+  obtain ⟨ha,hm,hr⟩ := of_decide_eq_true hn
   refine ⟨ha,hm,?_,?_⟩
   · rw [total_eq]
     exact hr
   · intro i
     have H := List.all_eq_true.mp hs i.val (List.mem_range.mpr i.isLt)
-    unfold rowB at H
-    dsimp only
-    split <;> rename_i hi
-    · rw [if_pos hi] at H
+    by_cases hi : w.a%2=1 ∧ i.val=0
+    · simp only [rowB,if_pos hi] at H
+      dsimp only
+      rw [if_pos hi]
       exact headB_sound _ _ _ _ i _ _ H
-    · rw [if_neg hi] at H
+    · simp only [rowB,if_neg hi] at H
+      dsimp only
+      rw [if_neg hi]
       exact pairB_sound _ _ _ _ i _ _ _ H
 
 def fastAt (i : ℕ) : Bool := fastCheck (codes[i]?.getD ⟨0,0,0,0,0,0⟩)
 
-/-- Boolean computation produces only one equality proof per batch. -/
+/- Boolean computation produces only one equality proof per batch. -/
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem fast_batch_0 :
