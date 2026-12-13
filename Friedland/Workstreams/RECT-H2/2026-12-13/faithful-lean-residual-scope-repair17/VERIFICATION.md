@@ -1,0 +1,5 @@
+# Verification
+
+Base e3db65179cc776b4856308335c0fc786a0f709f8, edited original blob 88e3aa2900404674294986baa7726b8fc201f02a. Actual run https://github.com/miracleyacchi-lab/open-math-research/actions/runs/49043104028 job 150853968439, 2026-12-13 00:11:34 UTC. Strict build failed at ResidualFactorization.lean:89:41 and :163:64 (unexpected token omit; expected lemma); :19:0 unused [Fintype R]. No OOM/timeout. 251 RECT_H2_AXIOMS_OK log records before the failed build. All seven declarations in the affected module require strict build/kernel/axiom validation; inline print axioms during a failed build is not acceptance.
+
+No root or dependency changes. Only existing route module plus this compact package. No local Lean/lake available; direct git DNS failed. Full preflight/workstream/storage scripts not executed locally; changed path/size checked, no new active module, no root change. Official H2 source blob reread exactly e14cfa345c4ce68b585750a8d302e50e45d18b4e; checker not executed; no submission. No other workstreams or automations changed.

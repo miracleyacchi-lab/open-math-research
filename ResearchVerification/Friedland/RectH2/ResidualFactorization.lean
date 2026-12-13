@@ -14,6 +14,7 @@ variable {L R A B U V : Type}
 variable [Fintype L] [Fintype R] [Fintype A] [Fintype B]
   [DecidableEq A] [DecidableEq B]
 
+omit [Fintype R] in
 /-- If each column is in the actual range of A₀, its left inverse
 recovers the column with no arbitrary choice of coordinates. -/
 theorem reconstruct_columns (A₀ : Matrix L A ℂ) (I₀ : Matrix A L ℂ)
@@ -85,9 +86,9 @@ variable {G H N O : Type} [Fintype G] [DecidableEq G]
   [Fintype H] [DecidableEq H] [Fintype N] [DecidableEq N]
   [Fintype O] [DecidableEq O]
 
+omit [DecidableEq O] in
 /-- Specialization to the original weighted-moment charts, allowing
 the already chosen common node labels. -/
-omit [DecidableEq O] in
 theorem actual_factorization (s : G → ℕ) (t : H → ℕ)
     (x : N → ℂ) (y : O → ℂ) (alpha : N → G → ℂ) (beta : O → H → ℂ)
     (V : Matrix (Index s 1) N ℂ) (W : Matrix (Index t 0) O ℂ)
@@ -159,9 +160,9 @@ theorem residual_zero_of_projection_and_diagonal
   have hz' : X=0 := congrArg Subtype.val hz
   rw [hX,hz',Matrix.mul_zero,Matrix.zero_mul]
 
+omit [DecidableEq G] [DecidableEq H] in
 /-- The literal shared-label tests are unchanged when the left evaluation
 matrix is indexed by its prescribed finite chart coordinates. -/
-omit [DecidableEq G] [DecidableEq H] in
 theorem diagonal_reindex {J : Type}
     (s : G → ℕ) (t : H → ℕ)
     (e : PolynomialRightChart.Nodes t ⊕ J ≃ Index s 1)
