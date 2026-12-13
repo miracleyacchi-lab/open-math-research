@@ -324,6 +324,179 @@ theorem left_stack_full_rank (s : G → ℕ) (e : N ≃ Index s 1)
 
 end Chart
 
+section BlockPreservation
+variable {I J : Type} [Fintype I] [Fintype J]
+
+/-- If a block-diagonal matrix has independent rows, adding entries
+only from low rows to high columns preserves independence. This is
+the original triangular specialization of the free F rank open. -/
+theorem lower_block_preserves_injective_transpose
+    (A B : Matrix I J ℂ) (r : I → Bool) (c : J → Bool)
+    (hA : Function.Injective A.transpose.mulVec)
+    (hzero : ∀ i j,r i ≠ c j → A i j=0)
+    (hagree : ∀ i j,r i=false ∨ c j=true → B i j=A i j) :
+    Function.Injective B.transpose.mulVec := by
+  classical
+  apply FiniteDeformation.injective_of_zero
+  intro v hv
+  let w : I → ℂ := fun i => if r i then v i else 0
+  have hw : A.transpose.mulVec w=0 := by
+    funext j
+    change (∑ i : I,A i j*w i)=0
+    have H := congrFun hv j
+    change (∑ i : I,B i j*v i)=0 at H
+    cases hj : c j
+    · apply Finset.sum_eq_zero
+      intro i _
+      cases hi : r i
+      · simp [w,hi]
+      · rw [hzero i j (by rw [hi,hj]; decide),zero_mul]
+    · rw [← H]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [hagree i j (Or.inr hj)]
+      cases hi : r i
+      · rw [hzero i j (by rw [hi,hj]; decide)]
+        simp
+      · simp [w,hi]
+  have hw0 : w=0 := hA (hw.trans (Matrix.mulVec_zero _).symm)
+  have hlow (i : I) (hi : r i=true) : v i=0 := by
+    simpa only [w,hi,if_true,Pi.zero_apply] using congrFun hw0 i
+  have ha : A.transpose.mulVec v=0 := by
+    funext j
+    change (∑ i : I,A i j*v i)=0
+    have H := congrFun hv j
+    change (∑ i : I,B i j*v i)=0 at H
+    rw [← H]
+    apply Finset.sum_congr rfl
+    intro i _
+    cases hi : r i
+    · rw [hagree i j (Or.inl hi)]
+    · rw [hlow i hi,mul_zero,mul_zero]
+  exact hA (ha.trans (Matrix.mulVec_zero _).symm)
+
+/-- The inverse of the actual disjoint-support evaluation matrix
+has the same block support. Commute with the block projector. -/
+theorem inverse_preserves_blocks [DecidableEq I]
+    (E V : Matrix I I ℂ) (hV : V*E=1) (c : I → Bool)
+    (hE : ∀ i j,c i≠c j → E i j=0) :
+    ∀ i j,c i≠c j → V i j=0 := by
+  classical
+  let D : Matrix I I ℂ := diagonal (fun i => if c i then 1 else 0)
+  have hD : D*E=E*D := by
+    ext i j
+    simp only [D,Matrix.diagonal_mul,Matrix.mul_diagonal]
+    by_cases h : c i=c j
+    · rw [h]
+      exact mul_comm _ _
+    · rw [hE i j h,mul_zero,zero_mul]
+  have hEV : E*V=1 := mul_eq_one_comm.mp hV
+  have hcomm : V*D=D*V := by
+    calc
+      _ = (V*D)*(E*V) := by rw [hEV,Matrix.mul_one]
+      _ = V*(D*E)*V := by simp only [Matrix.mul_assoc]
+      _ = V*(E*D)*V := by rw [hD]
+      _ = D*V := by rw [← Matrix.mul_assoc V E D,hV,Matrix.one_mul]
+  intro i j hij
+  have H := congrArg (fun M : Matrix I I ℂ => M i j) hcomm
+  simp only [D,Matrix.diagonal_mul,Matrix.mul_diagonal] at H
+  cases hi : c i <;> cases hj : c j <;> simp [hi,hj] at hij H
+  all_goals first | exact H | exact H.symm
+
+end BlockPreservation
+
+section FreeProjection
+variable [Fintype G] [DecidableEq G]
+
+/-- At the original disjoint-support left chart every lower-block
+free modification F retains the full stacked row rank. In particular,
+in the common floor-zero case the high terminal coefficients added
+to low rows for a fixed one-pole prescription cannot destroy the
+nonempty admissibility open. The nodes stay fixed. -/
+theorem free_left_stack_independent (s : G → ℕ)
+    (x : Index s 1 → ℂ) (hnz : ∀ n,x n≠0)
+    (V : Matrix (Index s 1) (Index s 1) ℂ)
+    (hV : V*evaluation s 1 x
+      (EvaluationChart.supportWeights s 1 (Equiv.refl (Index s 1)))=1)
+    (c : G → Bool) (F : Matrix (Output s) (Index s 1) ℂ)
+    (hF : ∀ o n,c o.1=false ∨ c n.1=true →
+      F o n=if rowIndex s 1 o=n then 1 else 0) :
+    Function.Injective
+      (FiniteDeformation.stack (F*V) (F*V*diagonal x)).transpose.mulVec := by
+  classical
+  let E := evaluation s 1 x
+    (EvaluationChart.supportWeights s 1 (Equiv.refl (Index s 1)))
+  have hE (i j : Index s 1) (h : c i.1≠c j.1) : E i j=0 := by
+    have hne : i.1≠j.1 := fun he => h (congrArg c he)
+    simp [E,evaluation,EvaluationChart.supportWeights,hne]
+  have hVzero (i j : Index s 1) (h : c i.1≠c j.1) : V i j=0 :=
+    inverse_preserves_blocks E V hV (fun n => c n.1) hE i j h
+  let P := projection s 1 V
+  have hPzero (o : Output s) (n : Index s 1) (h : c o.1≠c n.1) :
+      P o n=0 := hVzero (rowIndex s 1 o) n h
+  have hPagree (o : Output s) (n : Index s 1)
+      (h : c o.1=false ∨ c n.1=true) : (F*V) o n=P o n := by
+    change (∑ k : Index s 1,F o k*V k n)=V (rowIndex s 1 o) n
+    calc
+      _ = ∑ k : Index s 1,(if rowIndex s 1 o=k then 1 else 0)*V k n := by
+        apply Finset.sum_congr rfl
+        intro k _
+        by_cases hk : c o.1=false ∨ c k.1=true
+        · rw [hF o k hk]
+        · have ho : c o.1≠false := fun he => hk (Or.inl he)
+          have hkt : c k.1≠true := fun he => hk (Or.inr he)
+          have hnt : c n.1=true := h.resolve_left ho
+          rw [hVzero k n (by rw [hnt]; exact hkt),mul_zero,mul_zero]
+      _ = _ := by
+        rw [Finset.sum_eq_single (rowIndex s 1 o)]
+        · simp
+        · intro k _ hk
+          simp [Ne.symm hk]
+        · simp
+  let r : Output s ⊕ Output s → Bool :=
+    Sum.elim (fun o => c o.1) (fun o => c o.1)
+  apply lower_block_preserves_injective_transpose
+    (leftStack s x V) _ r (fun n => c n.1)
+    (left_stack_independent s (Equiv.refl (Index s 1)) x hnz V hV)
+  · intro i n hi
+    cases i with
+    | inl o =>
+      exact hPzero o n hi
+    | inr o =>
+      change (P*diagonal x) o n=0
+      rw [Matrix.mul_diagonal,hPzero o n hi,zero_mul]
+  · intro i n hi
+    cases i with
+    | inl o =>
+      exact hPagree o n hi
+    | inr o =>
+      change (F*V*diagonal x) o n=(P*diagonal x) o n
+      rw [Matrix.mul_diagonal,Matrix.mul_diagonal,hPagree o n hi]
+
+theorem free_left_stack_full_rank (s : G → ℕ)
+    (x : Index s 1 → ℂ) (hnz : ∀ n,x n≠0)
+    (V : Matrix (Index s 1) (Index s 1) ℂ)
+    (hV : V*evaluation s 1 x
+      (EvaluationChart.supportWeights s 1 (Equiv.refl (Index s 1)))=1)
+    (c : G → Bool) (F : Matrix (Output s) (Index s 1) ℂ)
+    (hF : ∀ o n,c o.1=false ∨ c n.1=true →
+      F o n=if rowIndex s 1 o=n then 1 else 0) :
+    (FiniteDeformation.stack (F*V) (F*V*diagonal x)).rank=
+      2*Fintype.card (Output s) := by
+  rw [← Matrix.rank_transpose]
+  change finrank ℂ (LinearMap.range
+    (FiniteDeformation.stack (F*V) (F*V*diagonal x)).transpose.mulVecLin)=_
+  rw [LinearMap.finrank_range_of_inj
+    (free_left_stack_independent s x hnz V hV c F hF),
+    Module.finrank_fintype_fun_eq_card,Fintype.card_sum]
+  omega
+
+end FreeProjection
+
+#print axioms lower_block_preserves_injective_transpose
+#print axioms inverse_preserves_blocks
+#print axioms free_left_stack_independent
+#print axioms free_left_stack_full_rank
 #print axioms nodal_constant
 #print axioms nodal_reduce
 #print axioms actual_final_column
