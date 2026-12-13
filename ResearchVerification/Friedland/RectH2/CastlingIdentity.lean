@@ -213,7 +213,7 @@ end KernelRank
 section StructuredCofactors
 open Matrix
 open scoped BigOperators
-variable {I N D : Type} [Fintype N] [Fintype D] [DecidableEq D]
+variable {I N D : Type} [Fintype N]
 variable {R : Type} [CommRing R]
 
 /-- Evaluation of the three coefficient blocks of the original
@@ -243,6 +243,8 @@ theorem structuredStack_mul_apply (z : I → R) (U : Matrix I N R)
   apply Finset.sum_congr rfl
   intro t _
   ring
+
+variable [Fintype D] [DecidableEq D]
 
 /-- Original finite cofactor construction, applied separately at
 each of the fixed nodes but to the very same coefficient matrix K. -/
@@ -279,7 +281,7 @@ theorem structuredCofactor_at_witness (z : I → R)
     structuredCofactorU z K J S = S := by
   classical
   ext i j
-  have hz : (fun (_ : Unit) k => S i k : Matrix Unit N R) *
+  have hz : ((fun (_ : Unit) k => S i k) : Matrix Unit N R) *
       evaluateThree (z i) K = 0 := by
     ext u v
     have h := congrArg (fun A : Matrix I D R => A i v) hS
@@ -336,8 +338,8 @@ theorem initialFirstBlock_selected_entry (d : ℕ)
 is annihilated on every first-group row, without genericity. -/
 theorem initialFirstBlock_relation (d : ℕ) (z : Fin (2*d+3) → ℂ)
     (i : Fin (2*d+3)) (j : Fin d) :
-    initialFirstBlock d z i ⟨j.val, by omega⟩ * z i^2 +
-      initialFirstBlock d z i ⟨j.val+1, by omega⟩ = 0 := by
+    initialFirstBlock d z i j.castSucc * z i^2 +
+      initialFirstBlock d z i j.succ = 0 := by
   change (-1 : ℂ)^j.val * z i^(2*j.val) * z i^2 +
     (-1 : ℂ)^(j.val+1) * z i^(2*(j.val+1)) = 0
   rw [pow_succ (-1 : ℂ) j.val,
@@ -561,7 +563,7 @@ theorem initialFullStack_annihilates (d : ℕ) {G : Type}
     calc
       _ = initialFirstBlock d (fun t => z (.inl t)) i j.succ +
           initialFirstBlock d (fun t => z (.inl t)) i j.castSucc * z (.inl i)^2 := by
-        simp [mul_add,mul_ite,← mul_assoc,Finset.sum_add_distrib]
+        simp [mul_add,mul_ite,Finset.sum_add_distrib]
       _ = 0 := by
         simpa only [add_comm] using
           initialFirstBlock_relation d (fun t => z (.inl t)) i j
@@ -611,7 +613,7 @@ theorem initialRelation_degreeTwo (d : ℕ) (G : Type) (i j : Fin d) :
   · have hne : i.castSucc ≠ j.castSucc := by
       intro he
       apply h
-      exact Fin.ext (congrArg Fin.val he)
+      exact Fin.ext (congrArg (fun k : Fin (d+1) => k.val) he)
     simp [initialRelation,h,hne]
 
 theorem initialRelation_degreeTwo_mulVec (d : ℕ) (G : Type)
