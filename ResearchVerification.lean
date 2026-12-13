@@ -3022,6 +3022,7 @@ import ResearchVerification.Friedland.RectH2.DenseSupportWitness
 import ResearchVerification.Friedland.RectH2.AlignedSingleProduct
 import ResearchVerification.Friedland.RectH2.RationalPoleProjection
 import ResearchVerification.Friedland.RectH2.MatrixPencilLift
+import ResearchVerification.Friedland.RectH2.GeneralDirectionLift
 import ResearchVerification.Friedland.SquareH2.ReducedCoverStripes
 import ResearchVerification.Friedland.SquareH2.ReducedIndexChunks
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_146CompactLayout

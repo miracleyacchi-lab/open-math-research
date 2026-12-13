@@ -533,6 +533,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.MatrixPencilLift",
     ["projected_linear_pencil","projected_matrix_pencil"],
     ["FiniteDeformation"]
+  ],
+  [
+    "GeneralDirectionLift",
+    "ResearchVerification.Friedland.RectH2.GeneralDirectionLift",
+    ["divided_add","divided_smul","auxiliary_zero_iff","eval_polyFirst","eval_primary","conormal_base_zero","exists_actual_tangent"],
+    ["ConormalFiniteLift"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
