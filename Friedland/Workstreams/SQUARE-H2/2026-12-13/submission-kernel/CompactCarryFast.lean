@@ -196,16 +196,16 @@ theorem out_eq (s : ℕ) (rs : Array (Array ℕ)) (i : Fin s) :
     nextSize (counts s rs) i = outN rs s i.val := by
   unfold nextSize outN
   split <;> rename_i h
-  · rw [sumLarge_eq]
-    rfl
+  · exact sumLarge_eq (fun j : Fin 6 =>
+      (j.val+1)*counts s rs ⟨i.val+1,h⟩ j)
   · rfl
 
 theorem outCarry_eq (s : ℕ) (rs : Array (Array ℕ)) (i : Fin s) :
     nextCarry (counts s rs) i = outCarryN rs s i.val := by
   unfold nextCarry outCarryN
   split <;> rename_i h
-  · rw [sumLarge_eq]
-    rfl
+  · exact sumLarge_eq (fun j : Fin 6 =>
+      (j.val+1)*j.val*counts s rs ⟨i.val+1,h⟩ j)
   · rfl
 
 /-- A Boolean implication on each group size. Its truth is
