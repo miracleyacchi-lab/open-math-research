@@ -539,6 +539,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.GeneralDirectionLift",
     ["divided_add","divided_smul","auxiliary_zero_iff","eval_polyFirst","eval_primary","conormal_base_zero","exists_actual_tangent"],
     ["ConormalFiniteLift"]
+  ],
+  [
+    "OrderedPathWitness",
+    "ResearchVerification.Friedland.RectH2.OrderedPathWitness",
+    ["ordered_witness","reverse_budget","reverse_witness","balanced_sum","balanced_bounds","balanced_floor_witness","full_owner_witness"],
+    ["UnequalFloorWitness"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
