@@ -497,6 +497,90 @@ theorem freeCoordinateRead_normalized
     simp [hk]
   · simp
 
+section JointNormalized
+variable {S T : B → Type}
+  [∀ b,Fintype (S b)] [∀ b,Fintype (T b)]
+
+/-- The original assignment of one or two marked nodes per high
+group. Each normalized residue is one on its allocated slot and
+zero off that group's slots. All beta entries are chosen on the
+same triangular evaluation chart. -/
+omit [DecidableEq B] [DecidableEq L] [Fintype B] [Fintype L] in
+theorem exists_allocated_beta
+    (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
+    (e : (Sigma S) ↪ (L × Fin 2))
+    (hxz : ∀ b k l i,x b k≠z l i) :
+    ∃ beta : B → L → Fin 2 → ℂ,
+      (∀ b (i : S b),
+        let u := e ⟨b,i⟩
+        -(beta b u.1 u.2*(Lagrange.nodal Finset.univ (x b)).eval
+          (z u.1 u.2))=1) ∧
+      (∀ b l i,(∀ k : S b,e ⟨b,k⟩≠(l,i)) →
+        -(beta b l i*(Lagrange.nodal Finset.univ (x b)).eval (z l i))=0) := by
+  classical
+  let f (b : B) := Lagrange.nodal Finset.univ (x b)
+  have hf (b : B) (l : L) (i : Fin 2) : (f b).eval (z l i)≠0 := by
+    apply Lagrange.eval_nodal_not_at_node
+    intro k _
+    exact Ne.symm (hxz b k l i)
+  let beta (b : B) (l : L) (i : Fin 2) : ℂ :=
+    if ∃ k : S b,e ⟨b,k⟩=(l,i) then -((f b).eval (z l i))⁻¹ else 0
+  refine ⟨beta,?_,?_⟩
+  · intro b i
+    let u := e ⟨b,i⟩
+    change -(beta b u.1 u.2*(f b).eval (z u.1 u.2))=1
+    have he : ∃ k : S b,e ⟨b,k⟩=(u.1,u.2) := ⟨i,by cases u; rfl⟩
+    rw [show beta b u.1 u.2=-((f b).eval (z u.1 u.2))⁻¹ from if_pos he,
+      neg_mul,neg_neg,inv_mul_cancel₀ (hf b u.1 u.2)]
+  · intro b l i h
+    have he : ¬ ∃ k : S b,e ⟨b,k⟩=(l,i) := fun ⟨k,hk⟩ => h k hk
+    rw [show beta b l i=0 from if_neg he,zero_mul,neg_zero]
+
+/-- Prescribe all normalized actual inverse columns simultaneously,
+with one common free-coordinate row. The family of columns may
+contain the two pole vectors or the actual donor vectors; their
+normalization identities were proved in the preceding lemmas. -/
+theorem joint_normalized_read
+    (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
+    (beta : B → L → Fin 2 → ℂ)
+    (e : (Sigma S) ↪ (L × Fin 2))
+    (hz : Function.Injective (fun u : L × Fin 2 => z u.1 u.2))
+    (lam : ∀ b,T b → ℂ) (hl : ∀ b,Function.Injective (lam b))
+    (hne : ∀ b i j,z (e ⟨b,i⟩).1 (e ⟨b,i⟩).2≠lam b j)
+    (hc : ∀ b,Fintype.card (T b)=1+Fintype.card (S b))
+    (hq : ∀ b (i : S b),
+      let u := e ⟨b,i⟩
+      -(beta b u.1 u.2*(Lagrange.nodal Finset.univ (x b)).eval
+        (z u.1 u.2))=1)
+    (hzq : ∀ b l i,(∀ k : S b,e ⟨b,k⟩≠(l,i)) →
+      -(beta b l i*(Lagrange.nodal Finset.univ (x b)).eval (z l i))=0)
+    (v : ∀ b,T b → Nodes B L → ℂ)
+    (scale : ∀ b,T b → ℂ) (hscale : ∀ b j,scale b j≠0)
+    (hH : ∀ b j k,v b j (highNode k 4)=if k=b then scale b j else 0)
+    (hL : ∀ b j l i,lowValue (v b j) l (z l i)=
+      scale b j*(-(beta b l i*(Lagrange.nodal Finset.univ (x b)).eval
+        (z l i)))*(z l i-lam b j)⁻¹)
+    (target : ∀ b,T b → ℂ) :
+    ∃ a : B → ℂ,∃ c : L → Fin 2 → ℂ,
+      ∀ b j,freeCoordinateRead z a c (v b j)=target b j := by
+  classical
+  let q (b : B) (u : L × Fin 2) :=
+    -(beta b u.1 u.2*(Lagrange.nodal Finset.univ (x b)).eval (z u.1 u.2))
+  obtain ⟨a,c,h⟩ := PoleInterpolation.allocated_interpolation e
+    (fun u : L × Fin 2 => z u.1 u.2) hz lam hl hne hc q hq
+    (fun b u hu => hzq b u.1 u.2 hu)
+    (fun b j => target b j/scale b j)
+  refine ⟨a,fun l i => c (l,i),?_⟩
+  intro b j
+  rw [freeCoordinateRead_normalized z a (fun l i => c (l,i))
+    (v b j) b (scale b j) (lam b j)
+    (fun l i => q b (l,i)) (hH b j) (hL b j)]
+  have he := h b j
+  rw [Fintype.sum_prod_type] at he
+  rw [he,mul_div_cancel₀ _ (hscale b j)]
+
+end JointNormalized
+
 /-- The high terminal exponent 3s=3 (stored index 4) is not
 one of the prescribed moment columns. -/
 theorem high_final_ne_col (b : B) (i : Input (lengths (B:=B) (L:=L))) :
@@ -954,6 +1038,8 @@ end FixedRepairOpen
 #print axioms normalized_donor_data
 #print axioms normalized_pole_data
 #print axioms freeCoordinateRead_normalized
+#print axioms exists_allocated_beta
+#print axioms joint_normalized_read
 #print axioms inverse_pole_high_final
 #print axioms high_final_ne_col
 #print axioms prescribe_single_pole

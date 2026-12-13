@@ -142,6 +142,97 @@ theorem interpolation_surjective
   simp only [Module.finrank_fintype_fun_eq_card,Fintype.card_sum,
     Fintype.card_unit,hc]
 
+section Allocated
+variable {B U : Type} {S T : B → Type} [Fintype U]
+  [∀ b,Fintype (S b)] [∀ b,Fintype (T b)]
+
+/-- Finite capacity assigns distinct low slots to all marked
+high-group/slot pairs, not independently to each high group. -/
+theorem allocate_slots [Fintype B]
+    (h : (∑ b : B,Fintype.card (S b))≤Fintype.card U) :
+    Nonempty ((Sigma S) ↪ U) := by
+  classical
+  have hc : Fintype.card (Sigma S)≤Fintype.card U := by
+    rw [Fintype.card_sigma]
+    exact h
+  let e := Fintype.equivFin (Sigma S)
+  let f := Fintype.equivFin U
+  refine ⟨⟨fun i => f.symm ⟨(e i).val,(e i).isLt.trans_le hc⟩,?_⟩⟩
+  intro a b hab
+  apply e.injective
+  apply Fin.ext
+  exact congrArg Fin.val (f.symm.injective hab)
+
+/-- Original floor-zero interpolation with shared low slots. Every
+group gets its own marked slots, while the coefficients c on the
+entire low slot space are chosen only once. This allows different
+numbers of prescriptions (two poles, or two poles plus a donor)
+for different high groups. -/
+theorem allocated_interpolation
+    (e : (Sigma S) ↪ U)
+    (z : U → ℂ) (hz : Function.Injective z)
+    (lam : ∀ b,T b → ℂ) (hl : ∀ b,Function.Injective (lam b))
+    (hne : ∀ b i j,z (e ⟨b,i⟩)≠lam b j)
+    (hc : ∀ b,Fintype.card (T b)=1+Fintype.card (S b))
+    (q : B → U → ℂ)
+    (hq : ∀ b i,q b (e ⟨b,i⟩)=1)
+    (hzero : ∀ b u,(∀ i : S b,e ⟨b,i⟩≠u) → q b u=0)
+    (target : ∀ b,T b → ℂ) :
+    ∃ a : B → ℂ,∃ c : U → ℂ,
+      ∀ b j,a b+∑ u : U,c u*q b u*(z u-lam b j)⁻¹=target b j := by
+  classical
+  have hloc (b : B) : ∃ v : Unit ⊕ S b → ℂ,
+      interpolation (fun i : S b => z (e ⟨b,i⟩)) (lam b) v=target b := by
+    apply interpolation_surjective _ _ _ (hl b) (hne b) (hc b)
+    intro i j he
+    have h : (⟨b,i⟩ : Sigma S)=⟨b,j⟩ := e.injective (hz he)
+    cases h
+    rfl
+  choose v hv using hloc
+  let a : B → ℂ := fun b => v b (.inl ())
+  let c : U → ℂ := fun u =>
+    if h : ∃ i : Sigma S,e i=u then
+      v (Classical.choose h).1 (.inr (Classical.choose h).2)
+    else 0
+  have hcoeff (b : B) (i : S b) : c (e ⟨b,i⟩)=v b (.inr i) := by
+    have h : ∃ k : Sigma S,e k=e ⟨b,i⟩ := ⟨⟨b,i⟩,rfl⟩
+    dsimp only [c]
+    rw [dif_pos h]
+    have he : Classical.choose h=⟨b,i⟩ := e.injective (Classical.choose_spec h)
+    rw [he]
+  refine ⟨a,c,?_⟩
+  intro b j
+  let f : S b → U := fun i => e ⟨b,i⟩
+  have hf : Function.Injective f := by
+    intro i k h
+    have he : (⟨b,i⟩ : Sigma S)=⟨b,k⟩ := e.injective h
+    cases he
+    rfl
+  have hsum :
+      (∑ u : U,c u*q b u*(z u-lam b j)⁻¹)=
+        ∑ i : S b,v b (.inr i)*(z (e ⟨b,i⟩)-lam b j)⁻¹ := by
+    calc
+      _ = ∑ u ∈ Finset.univ.image f,c u*q b u*(z u-lam b j)⁻¹ := by
+        symm
+        apply Finset.sum_subset (Finset.subset_univ _)
+        intro u _ hu
+        have hnone (i : S b) : e ⟨b,i⟩≠u := by
+          intro he
+          exact hu (Finset.mem_image.mpr ⟨i,Finset.mem_univ i,he⟩)
+        rw [hzero b u hnone,mul_zero,zero_mul]
+      _ = ∑ i : S b,v b (.inr i)*(z (e ⟨b,i⟩)-lam b j)⁻¹ := by
+        rw [Finset.sum_image hf.injOn]
+        apply Finset.sum_congr rfl
+        intro i _
+        change c (e ⟨b,i⟩)*q b (e ⟨b,i⟩)*(z (e ⟨b,i⟩)-lam b j)⁻¹=_
+        rw [hcoeff,hq,mul_one]
+  rw [hsum]
+  exact congrFun (hv b) j
+
+end Allocated
+
+#print axioms allocate_slots
+#print axioms allocated_interpolation
 #print axioms constant_residues_zero
 #print axioms interpolation_surjective
 end ResearchVerification.Friedland.RectH2.PoleInterpolation
