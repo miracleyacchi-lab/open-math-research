@@ -146,9 +146,10 @@ theorem inverse_nonzero {r c : ℕ} (A : Table r c) (p : Pivot r c)
     (h : pivotOK A p=true) : (p.inv : F)≠0 := by
   have H : (entry A (index p p.row) p.col*p.inv)%1009=1 :=
     of_decide_eq_true h
-  have H' := congrArg (fun x : ℤ => (x : F)) H
-  change (( (entry A (index p p.row) p.col*p.inv) % 1009 : ℤ) : F)=((1:ℤ):F) at H'
-  rw [ZMod.intCast_mod,Int.cast_mul,Int.cast_one] at H'
+  have hcast (z : ℤ) : ((z % 1009 : ℤ) : F) = (z : F) :=
+    ZMod.intCast_mod z 1009
+  have H' : (entry A (index p p.row) p.col : F)*(p.inv : F)=1 := by
+    rw [← Int.cast_mul,← hcast (entry A (index p p.row) p.col*p.inv),H,Int.cast_one]
   intro hz
   rw [hz,mul_zero] at H'
   exact zero_ne_one H'

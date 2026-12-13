@@ -104,16 +104,16 @@ noncomputable def weighted {I U : Type} (A : Matrix I U F)
 theorem weighted_eval {I U : Type} (A : Matrix I U F)
     (e : I → U → ℕ) (t : F) :
     (weighted A e).map (eval (fun _ : Unit => t)) =
-      ((fun i j => A i j * t ^ e i j) : Matrix I U F) := by
+      (Matrix.of (fun i j => A i j * t ^ e i j)) := by
   ext i j
   simp [weighted,Matrix.map_apply]
 
 theorem nonzero_parameter {I U : Type} [Fintype I] [Fintype U] [Infinite F]
     (A : Matrix I U F) (e : I → U → ℕ)
     (h : Function.Injective
-      ((fun i j => A i j * (0:F)^e i j) : Matrix I U F).mulVec) :
+      (Matrix.of (fun i j => A i j * (0:F)^e i j)).mulVec) :
     ∃ t : F, t≠0 ∧ Function.Injective
-      ((fun i j => A i j * t^e i j) : Matrix I U F).mulVec := by
+      (Matrix.of (fun i j => A i j * t^e i j)).mulVec := by
   have h0 : Function.Injective
       ((weighted A e).map (eval (fun _ : Unit => (0:F)))).mulVec := by
     rw [weighted_eval]
@@ -159,7 +159,7 @@ theorem eval_universalDet {K : Type} [Field K]
     (v : P ⊕ (J × I) → K) :
     eval₂Hom (Int.castRingHom K) v (universalDet M) =
       (M.map (eval₂Hom (Int.castRingHom K) (v ∘ Sum.inl)) *
-        ((fun j i => v (.inr (j,i))) : Matrix J I K)).det := by
+        (Matrix.of (fun j i => v (.inr (j,i))))).det := by
   classical
   let E := eval₂Hom (Int.castRingHom K) v
   have hL : (liftParams M).map E =
@@ -169,7 +169,7 @@ theorem eval_universalDet {K : Type} [Field K]
       eval₂Hom (Int.castRingHom K) (v ∘ Sum.inl) (M i j)
     rw [eval₂Hom_rename]
   have hR : (rightParams (I:=I) (J:=J) (P:=P)).map E =
-      ((fun j i => v (.inr (j,i))) : Matrix J I K) := by
+      (Matrix.of (fun j i => v (.inr (j,i)))) := by
     ext j i
     simp [rightParams,E,Matrix.map_apply]
   change E ((liftParams M * rightParams).det)=_
@@ -189,7 +189,7 @@ theorem transfer_surjective {K : Type} [Field K]
   obtain ⟨B,hB⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp h
   let v : P ⊕ (J × I) → K := Sum.elim x (fun q => B q.1 q.2)
   have hvL : v ∘ Sum.inl=x := rfl
-  have hvR : ((fun j i => v (.inr (j,i))) : Matrix J I K)=B := rfl
+  have hvR : (Matrix.of (fun j i => v (.inr (j,i))))=B := rfl
   have hvalue : eval₂Hom (Int.castRingHom K) v (universalDet M)=1 := by
     rw [eval_universalDet,hvL,hvR,hB,Matrix.det_one]
   have hZ : universalDet M≠0 := by
