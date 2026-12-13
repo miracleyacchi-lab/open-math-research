@@ -1,0 +1,2439 @@
+{
+  "source_pins": [
+    {
+      "kind": "window",
+      "path": "Friedland/Workstreams/SQUARE-H2/2026-12-13/literal-anchor-window-unification/audit.json",
+      "ref": "2ee9d7f23450a1af3569925f5a32e37161ac6500",
+      "blob": "8304df069d7810b6706c7955317465f1a0760e54"
+    },
+    {
+      "kind": "packet",
+      "path": "Friedland/Workstreams/SQUARE-H2/2026-12-13/first-axis-core-packet-unification/audit.json",
+      "ref": "1ea317ccd94692325a57efd60cc707b22ab1b34d",
+      "blob": "977c5a011d0b616791e8111e83b9aef834512851"
+    },
+    {
+      "kind": "torus",
+      "path": "Friedland/Workstreams/SQUARE-H2/2026-12-13/coordinate-core-torus-unification/audit.json",
+      "ref": "94f7e38a8d4d7e1acdc6557cfcc3e45c34fedfb5",
+      "blob": "0f4e05ca808cab0a26840831ba07f45af23315e8"
+    }
+  ],
+  "stats": {
+    "window": {
+      "profiles": 58,
+      "templates": 97,
+      "slice_checks": 1245,
+      "max_old_border": 920,
+      "max_new_border": 19,
+      "max_free_coupling": 24,
+      "zero_free_coupling": 46,
+      "checks": 728
+    },
+    "packet": {
+      "profiles": 24,
+      "templates": 176,
+      "slice_checks": 2096,
+      "max_old_border": 416,
+      "max_new_border": 15,
+      "max_free_coupling": 39,
+      "zero_free_coupling": 3,
+      "checks": 115
+    },
+    "torus": {
+      "profiles": 25,
+      "templates": 25,
+      "slice_checks": 285,
+      "max_old_border": 364,
+      "max_new_border": 13,
+      "max_free_coupling": 13,
+      "zero_free_coupling": 17,
+      "checks": 691
+    }
+  },
+  "totals": {
+    "profiles": 107,
+    "base_templates": 298,
+    "slice_checks": 3626,
+    "stacking_checks": 1534,
+    "old_max_border": 920,
+    "new_max_border": 19,
+    "max_free_coupling": 39,
+    "zero_free_coupling_profiles": 66,
+    "new_small_odd_packet_templates": 109,
+    "new_all_base_templates": 231
+  },
+  "profiles": [
+    {
+      "kind": "window",
+      "a": 23,
+      "m": 26,
+      "h": 8,
+      "q": 9,
+      "k": 6,
+      "d": 139,
+      "N": 1250,
+      "seed": 20492175,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 21,
+      "m": 23,
+      "h": 7,
+      "q": 8,
+      "k": 3,
+      "d": 117,
+      "N": 930,
+      "seed": 20472064,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 23,
+      "m": 24,
+      "h": 8,
+      "q": 8,
+      "k": 8,
+      "d": 147,
+      "N": 1176,
+      "seed": 20492101,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 21,
+      "m": 26,
+      "h": 8,
+      "q": 9,
+      "k": 11,
+      "d": 107,
+      "N": 959,
+      "seed": 20472175,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 22,
+      "m": 25,
+      "h": 9,
+      "q": 8,
+      "k": 21,
+      "d": 128,
+      "N": 984,
+      "seed": 20482138,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 18,
+      "m": 26,
+      "h": 8,
+      "q": 9,
+      "k": 17,
+      "d": 68,
+      "N": 608,
+      "seed": 20442175,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 23,
+      "m": 23,
+      "h": 9,
+      "q": 7,
+      "k": 21,
+      "d": 153,
+      "N": 1044,
+      "seed": 20492064,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 15,
+      "m": 26,
+      "h": 6,
+      "q": 10,
+      "k": 6,
+      "d": 39,
+      "N": 390,
+      "seed": 20412175,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 20,
+      "m": 21,
+      "h": 7,
+      "q": 7,
+      "k": 7,
+      "d": 108,
+      "N": 756,
+      "seed": 20461990,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 18,
+      "m": 21,
+      "h": 7,
+      "q": 7,
+      "k": 11,
+      "d": 80,
+      "N": 552,
+      "seed": 20441990,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 18,
+      "m": 28,
+      "h": 8,
+      "q": 10,
+      "k": 16,
+      "d": 64,
+      "N": 640,
+      "seed": 20442249,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 17,
+      "m": 35,
+      "h": 7,
+      "q": 14,
+      "k": 7,
+      "d": 45,
+      "N": 630,
+      "seed": 20432508,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 19,
+      "m": 23,
+      "h": 7,
+      "q": 8,
+      "k": 8,
+      "d": 89,
+      "N": 683,
+      "seed": 20452064,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 22,
+      "m": 26,
+      "h": 8,
+      "q": 9,
+      "k": 9,
+      "d": 124,
+      "N": 1084,
+      "seed": 20482175,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 20,
+      "m": 20,
+      "h": 8,
+      "q": 6,
+      "k": 18,
+      "d": 112,
+      "N": 668,
+      "seed": 20461953,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 20,
+      "m": 34,
+      "h": 8,
+      "q": 13,
+      "k": 9,
+      "d": 76,
+      "N": 974,
+      "seed": 20462471,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 14,
+      "m": 22,
+      "h": 6,
+      "q": 8,
+      "k": 9,
+      "d": 36,
+      "N": 288,
+      "seed": 20402027,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 71,
+      "h": 5,
+      "q": 33,
+      "k": 2,
+      "d": 8,
+      "N": 260,
+      "seed": 20383840,
+      "templates": 3
+    },
+    {
+      "kind": "window",
+      "a": 17,
+      "m": 18,
+      "h": 6,
+      "q": 6,
+      "k": 6,
+      "d": 75,
+      "N": 450,
+      "seed": 20431879,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 14,
+      "m": 15,
+      "h": 5,
+      "q": 5,
+      "k": 5,
+      "d": 48,
+      "N": 240,
+      "seed": 20401768,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 45,
+      "h": 5,
+      "q": 20,
+      "k": 3,
+      "d": 12,
+      "N": 240,
+      "seed": 20382878,
+      "templates": 2
+    },
+    {
+      "kind": "window",
+      "a": 14,
+      "m": 17,
+      "h": 5,
+      "q": 6,
+      "k": 4,
+      "d": 44,
+      "N": 262,
+      "seed": 20401842,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 15,
+      "m": 15,
+      "h": 5,
+      "q": 5,
+      "k": 4,
+      "d": 61,
+      "N": 283,
+      "seed": 20411768,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 15,
+      "m": 17,
+      "h": 5,
+      "q": 6,
+      "k": 3,
+      "d": 57,
+      "N": 306,
+      "seed": 20411842,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 46,
+      "h": 6,
+      "q": 20,
+      "k": 9,
+      "d": 12,
+      "N": 234,
+      "seed": 20382915,
+      "templates": 3
+    },
+    {
+      "kind": "window",
+      "a": 14,
+      "m": 18,
+      "h": 6,
+      "q": 6,
+      "k": 11,
+      "d": 44,
+      "N": 240,
+      "seed": 20401879,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 14,
+      "m": 20,
+      "h": 6,
+      "q": 7,
+      "k": 10,
+      "d": 40,
+      "N": 264,
+      "seed": 20401953,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 14,
+      "m": 21,
+      "h": 5,
+      "q": 8,
+      "k": 3,
+      "d": 40,
+      "N": 284,
+      "seed": 20401990,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 12,
+      "h": 4,
+      "q": 4,
+      "k": 3,
+      "d": 36,
+      "N": 138,
+      "seed": 20381657,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 14,
+      "m": 23,
+      "h": 5,
+      "q": 9,
+      "k": 2,
+      "d": 36,
+      "N": 306,
+      "seed": 20402064,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 14,
+      "h": 4,
+      "q": 5,
+      "k": 2,
+      "d": 32,
+      "N": 156,
+      "seed": 20381731,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 70,
+      "h": 6,
+      "q": 32,
+      "k": 8,
+      "d": 8,
+      "N": 256,
+      "seed": 20383803,
+      "templates": 4
+    },
+    {
+      "kind": "window",
+      "a": 14,
+      "m": 26,
+      "h": 6,
+      "q": 10,
+      "k": 8,
+      "d": 32,
+      "N": 312,
+      "seed": 20402175,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 33,
+      "h": 5,
+      "q": 14,
+      "k": 4,
+      "d": 16,
+      "N": 220,
+      "seed": 20382434,
+      "templates": 2
+    },
+    {
+      "kind": "window",
+      "a": 10,
+      "m": 76,
+      "h": 4,
+      "q": 36,
+      "k": 1,
+      "d": 4,
+      "N": 144,
+      "seed": 20364025,
+      "templates": 4
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 25,
+      "h": 5,
+      "q": 10,
+      "k": 5,
+      "d": 20,
+      "N": 200,
+      "seed": 20382138,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 26,
+      "h": 6,
+      "q": 10,
+      "k": 11,
+      "d": 20,
+      "N": 190,
+      "seed": 20382175,
+      "templates": 2
+    },
+    {
+      "kind": "window",
+      "a": 16,
+      "m": 20,
+      "h": 6,
+      "q": 7,
+      "k": 7,
+      "d": 60,
+      "N": 394,
+      "seed": 20421953,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 10,
+      "m": 36,
+      "h": 4,
+      "q": 16,
+      "k": 2,
+      "d": 8,
+      "N": 128,
+      "seed": 20362545,
+      "templates": 2
+    },
+    {
+      "kind": "window",
+      "a": 10,
+      "m": 77,
+      "h": 5,
+      "q": 36,
+      "k": 6,
+      "d": 4,
+      "N": 142,
+      "seed": 20364062,
+      "templates": 5
+    },
+    {
+      "kind": "window",
+      "a": 14,
+      "m": 14,
+      "h": 6,
+      "q": 4,
+      "k": 13,
+      "d": 52,
+      "N": 192,
+      "seed": 20401731,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 10,
+      "m": 16,
+      "h": 4,
+      "q": 6,
+      "k": 4,
+      "d": 16,
+      "N": 96,
+      "seed": 20361805,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 10,
+      "m": 37,
+      "h": 5,
+      "q": 16,
+      "k": 7,
+      "d": 8,
+      "N": 124,
+      "seed": 20362582,
+      "templates": 3
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 146,
+      "h": 6,
+      "q": 70,
+      "k": 7,
+      "d": 4,
+      "N": 278,
+      "seed": 20386615,
+      "templates": 8
+    },
+    {
+      "kind": "window",
+      "a": 14,
+      "m": 16,
+      "h": 6,
+      "q": 5,
+      "k": 12,
+      "d": 48,
+      "N": 216,
+      "seed": 20401805,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 10,
+      "m": 24,
+      "h": 4,
+      "q": 10,
+      "k": 3,
+      "d": 12,
+      "N": 112,
+      "seed": 20362101,
+      "templates": 2
+    },
+    {
+      "kind": "window",
+      "a": 10,
+      "m": 23,
+      "h": 5,
+      "q": 9,
+      "k": 8,
+      "d": 12,
+      "N": 106,
+      "seed": 20362064,
+      "templates": 2
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 17,
+      "h": 5,
+      "q": 6,
+      "k": 7,
+      "d": 28,
+      "N": 160,
+      "seed": 20381842,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 34,
+      "h": 6,
+      "q": 14,
+      "k": 10,
+      "d": 16,
+      "N": 212,
+      "seed": 20382471,
+      "templates": 2
+    },
+    {
+      "kind": "window",
+      "a": 8,
+      "m": 15,
+      "h": 3,
+      "q": 6,
+      "k": 2,
+      "d": 8,
+      "N": 48,
+      "seed": 20341768,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 10,
+      "m": 10,
+      "h": 4,
+      "q": 3,
+      "k": 6,
+      "d": 24,
+      "N": 64,
+      "seed": 20361583,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 12,
+      "m": 145,
+      "h": 5,
+      "q": 70,
+      "k": 1,
+      "d": 4,
+      "N": 280,
+      "seed": 20386578,
+      "templates": 6
+    },
+    {
+      "kind": "window",
+      "a": 8,
+      "m": 34,
+      "h": 4,
+      "q": 15,
+      "k": 5,
+      "d": 4,
+      "N": 58,
+      "seed": 20342471,
+      "templates": 3
+    },
+    {
+      "kind": "window",
+      "a": 10,
+      "m": 17,
+      "h": 5,
+      "q": 6,
+      "k": 9,
+      "d": 16,
+      "N": 88,
+      "seed": 20361842,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 8,
+      "m": 16,
+      "h": 4,
+      "q": 6,
+      "k": 6,
+      "d": 8,
+      "N": 44,
+      "seed": 20341805,
+      "templates": 2
+    },
+    {
+      "kind": "window",
+      "a": 8,
+      "m": 9,
+      "h": 3,
+      "q": 3,
+      "k": 3,
+      "d": 12,
+      "N": 36,
+      "seed": 20341546,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 8,
+      "m": 10,
+      "h": 4,
+      "q": 3,
+      "k": 7,
+      "d": 12,
+      "N": 30,
+      "seed": 20341583,
+      "templates": 1
+    },
+    {
+      "kind": "window",
+      "a": 8,
+      "m": 33,
+      "h": 3,
+      "q": 15,
+      "k": 1,
+      "d": 4,
+      "N": 60,
+      "seed": 20342434,
+      "templates": 2
+    },
+    {
+      "kind": "packet",
+      "a": 9,
+      "m": 10,
+      "h": 4,
+      "q": 3,
+      "k": 7,
+      "d": 19,
+      "N": 39,
+      "seed": 813517,
+      "templates": 1,
+      "groups": [
+        {
+          "slices": [
+            7
+          ],
+          "templates": 1,
+          "columns": 9
+        },
+        {
+          "slices": [
+            0,
+            8
+          ],
+          "templates": 1,
+          "columns": 12
+        },
+        {
+          "slices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "templates": 1,
+          "columns": 18
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 9,
+      "m": 12,
+      "h": 4,
+      "q": 4,
+      "k": 6,
+      "d": 15,
+      "N": 54,
+      "seed": 1059643948,
+      "templates": 1,
+      "groups": [
+        {
+          "slices": [
+            0,
+            6
+          ],
+          "templates": 1,
+          "columns": 14
+        },
+        {
+          "slices": [
+            1,
+            7
+          ],
+          "templates": 1,
+          "columns": 14
+        },
+        {
+          "slices": [
+            2,
+            8
+          ],
+          "templates": 1,
+          "columns": 14
+        },
+        {
+          "slices": [
+            3,
+            4,
+            5
+          ],
+          "templates": 1,
+          "columns": 12
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 9,
+      "m": 18,
+      "h": 4,
+      "q": 7,
+      "k": 5,
+      "d": 11,
+      "N": 69,
+      "seed": 2656999271,
+      "templates": 1,
+      "groups": [
+        {
+          "slices": [
+            5
+          ],
+          "templates": 1,
+          "columns": 11
+        },
+        {
+          "slices": [
+            6
+          ],
+          "templates": 1,
+          "columns": 11
+        },
+        {
+          "slices": [
+            7
+          ],
+          "templates": 1,
+          "columns": 11
+        },
+        {
+          "slices": [
+            8
+          ],
+          "templates": 1,
+          "columns": 11
+        },
+        {
+          "slices": [
+            0
+          ],
+          "templates": 1,
+          "columns": 5
+        },
+        {
+          "slices": [
+            1,
+            2
+          ],
+          "templates": 1,
+          "columns": 10
+        },
+        {
+          "slices": [
+            3,
+            4
+          ],
+          "templates": 1,
+          "columns": 10
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 9,
+      "m": 41,
+      "h": 5,
+      "q": 18,
+      "k": 8,
+      "d": 5,
+      "N": 89,
+      "seed": 2952791758,
+      "templates": 9,
+      "groups": [
+        {
+          "slices": [
+            0
+          ],
+          "templates": 2,
+          "columns": 9
+        },
+        {
+          "slices": [
+            1,
+            2,
+            8
+          ],
+          "templates": 7,
+          "columns": 35
+        },
+        {
+          "slices": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "templates": 9,
+          "columns": 45
+        }
+      ],
+      "window_templates": 4
+    },
+    {
+      "kind": "packet",
+      "a": 9,
+      "m": 217,
+      "h": 5,
+      "q": 106,
+      "k": 7,
+      "d": 1,
+      "N": 106,
+      "seed": 278787587,
+      "templates": 18,
+      "groups": [
+        {
+          "slices": [
+            7
+          ],
+          "templates": 18,
+          "columns": 18
+        },
+        {
+          "slices": [
+            8
+          ],
+          "templates": 18,
+          "columns": 18
+        },
+        {
+          "slices": [
+            0
+          ],
+          "templates": 10,
+          "columns": 10
+        },
+        {
+          "slices": [
+            1
+          ],
+          "templates": 10,
+          "columns": 10
+        },
+        {
+          "slices": [
+            2
+          ],
+          "templates": 10,
+          "columns": 10
+        },
+        {
+          "slices": [
+            3
+          ],
+          "templates": 10,
+          "columns": 10
+        },
+        {
+          "slices": [
+            4
+          ],
+          "templates": 10,
+          "columns": 10
+        },
+        {
+          "slices": [
+            5
+          ],
+          "templates": 10,
+          "columns": 10
+        },
+        {
+          "slices": [
+            6
+          ],
+          "templates": 10,
+          "columns": 10
+        }
+      ],
+      "window_templates": 18
+    },
+    {
+      "kind": "packet",
+      "a": 11,
+      "m": 11,
+      "h": 5,
+      "q": 3,
+      "k": 10,
+      "d": 29,
+      "N": 85,
+      "seed": 3901188279,
+      "templates": 1,
+      "groups": [
+        {
+          "slices": [
+            0,
+            1,
+            10
+          ],
+          "templates": 1,
+          "columns": 29
+        },
+        {
+          "slices": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "templates": 1,
+          "columns": 28
+        },
+        {
+          "slices": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "templates": 1,
+          "columns": 28
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 11,
+      "m": 15,
+      "h": 5,
+      "q": 5,
+      "k": 9,
+      "d": 25,
+      "N": 104,
+      "seed": 2510135952,
+      "templates": 1,
+      "groups": [
+        {
+          "slices": [
+            9
+          ],
+          "templates": 1,
+          "columns": 16
+        },
+        {
+          "slices": [
+            10
+          ],
+          "templates": 1,
+          "columns": 16
+        },
+        {
+          "slices": [
+            0,
+            1,
+            2
+          ],
+          "templates": 1,
+          "columns": 24
+        },
+        {
+          "slices": [
+            3,
+            4,
+            5
+          ],
+          "templates": 1,
+          "columns": 24
+        },
+        {
+          "slices": [
+            6,
+            7,
+            8
+          ],
+          "templates": 1,
+          "columns": 24
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 11,
+      "m": 17,
+      "h": 5,
+      "q": 6,
+      "k": 8,
+      "d": 21,
+      "N": 123,
+      "seed": 234099899,
+      "templates": 3,
+      "groups": [
+        {
+          "slices": [
+            0,
+            8,
+            9,
+            10
+          ],
+          "templates": 3,
+          "columns": 60
+        },
+        {
+          "slices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "templates": 3,
+          "columns": 63
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 11,
+      "m": 23,
+      "h": 5,
+      "q": 9,
+      "k": 7,
+      "d": 17,
+      "N": 142,
+      "seed": 3066598342,
+      "templates": 3,
+      "groups": [
+        {
+          "slices": [
+            0,
+            7,
+            8
+          ],
+          "templates": 3,
+          "columns": 46
+        },
+        {
+          "slices": [
+            1,
+            9,
+            10
+          ],
+          "templates": 3,
+          "columns": 46
+        },
+        {
+          "slices": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "templates": 3,
+          "columns": 50
+        }
+      ],
+      "window_templates": 2
+    },
+    {
+      "kind": "packet",
+      "a": 11,
+      "m": 31,
+      "h": 5,
+      "q": 13,
+      "k": 6,
+      "d": 13,
+      "N": 161,
+      "seed": 304456387,
+      "templates": 4,
+      "groups": [
+        {
+          "slices": [
+            6,
+            7
+          ],
+          "templates": 3,
+          "columns": 38
+        },
+        {
+          "slices": [
+            8,
+            9
+          ],
+          "templates": 3,
+          "columns": 38
+        },
+        {
+          "slices": [
+            0
+          ],
+          "templates": 1,
+          "columns": 11
+        },
+        {
+          "slices": [
+            1
+          ],
+          "templates": 1,
+          "columns": 11
+        },
+        {
+          "slices": [
+            2
+          ],
+          "templates": 1,
+          "columns": 11
+        },
+        {
+          "slices": [
+            3,
+            4,
+            5,
+            10
+          ],
+          "templates": 4,
+          "columns": 52
+        }
+      ],
+      "window_templates": 2
+    },
+    {
+      "kind": "packet",
+      "a": 11,
+      "m": 60,
+      "h": 6,
+      "q": 27,
+      "k": 10,
+      "d": 7,
+      "N": 186,
+      "seed": 1459857227,
+      "templates": 7,
+      "groups": [
+        {
+          "slices": [
+            0,
+            10
+          ],
+          "templates": 6,
+          "columns": 42
+        },
+        {
+          "slices": [
+            1,
+            2,
+            3
+          ],
+          "templates": 7,
+          "columns": 48
+        },
+        {
+          "slices": [
+            4,
+            5,
+            6
+          ],
+          "templates": 7,
+          "columns": 48
+        },
+        {
+          "slices": [
+            7,
+            8,
+            9
+          ],
+          "templates": 7,
+          "columns": 48
+        }
+      ],
+      "window_templates": 4
+    },
+    {
+      "kind": "packet",
+      "a": 11,
+      "m": 144,
+      "h": 6,
+      "q": 69,
+      "k": 9,
+      "d": 3,
+      "N": 207,
+      "seed": 2406309780,
+      "templates": 17,
+      "groups": [
+        {
+          "slices": [
+            9
+          ],
+          "templates": 9,
+          "columns": 27
+        },
+        {
+          "slices": [
+            10
+          ],
+          "templates": 9,
+          "columns": 27
+        },
+        {
+          "slices": [
+            0,
+            1,
+            2
+          ],
+          "templates": 17,
+          "columns": 51
+        },
+        {
+          "slices": [
+            3,
+            4,
+            5
+          ],
+          "templates": 17,
+          "columns": 51
+        },
+        {
+          "slices": [
+            6,
+            7,
+            8
+          ],
+          "templates": 17,
+          "columns": 51
+        }
+      ],
+      "window_templates": 9
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 13,
+      "h": 5,
+      "q": 4,
+      "k": 8,
+      "d": 45,
+      "N": 157,
+      "seed": 92969447,
+      "templates": 1,
+      "groups": [
+        {
+          "slices": [
+            8,
+            9
+          ],
+          "templates": 1,
+          "columns": 34
+        },
+        {
+          "slices": [
+            10,
+            11
+          ],
+          "templates": 1,
+          "columns": 34
+        },
+        {
+          "slices": [
+            0,
+            1,
+            2,
+            12
+          ],
+          "templates": 1,
+          "columns": 44
+        },
+        {
+          "slices": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "templates": 1,
+          "columns": 45
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 15,
+      "h": 5,
+      "q": 5,
+      "k": 7,
+      "d": 41,
+      "N": 178,
+      "seed": 310011160,
+      "templates": 1,
+      "groups": [
+        {
+          "slices": [
+            7,
+            8
+          ],
+          "templates": 1,
+          "columns": 36
+        },
+        {
+          "slices": [
+            9,
+            10
+          ],
+          "templates": 1,
+          "columns": 36
+        },
+        {
+          "slices": [
+            11,
+            12
+          ],
+          "templates": 1,
+          "columns": 36
+        },
+        {
+          "slices": [
+            0,
+            1,
+            2
+          ],
+          "templates": 1,
+          "columns": 30
+        },
+        {
+          "slices": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "templates": 1,
+          "columns": 40
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 17,
+      "h": 5,
+      "q": 6,
+      "k": 6,
+      "d": 37,
+      "N": 199,
+      "seed": 3938548315,
+      "templates": 2,
+      "groups": [
+        {
+          "slices": [
+            0,
+            6
+          ],
+          "templates": 1,
+          "columns": 30
+        },
+        {
+          "slices": [
+            1,
+            7
+          ],
+          "templates": 1,
+          "columns": 30
+        },
+        {
+          "slices": [
+            2,
+            8,
+            9,
+            10
+          ],
+          "templates": 2,
+          "columns": 68
+        },
+        {
+          "slices": [
+            3,
+            4,
+            5,
+            11,
+            12
+          ],
+          "templates": 2,
+          "columns": 71
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 18,
+      "h": 6,
+      "q": 6,
+      "k": 12,
+      "d": 35,
+      "N": 192,
+      "seed": 963759869,
+      "templates": 2,
+      "groups": [
+        {
+          "slices": [
+            12
+          ],
+          "templates": 1,
+          "columns": 24
+        },
+        {
+          "slices": [
+            0,
+            1
+          ],
+          "templates": 1,
+          "columns": 28
+        },
+        {
+          "slices": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "templates": 2,
+          "columns": 70
+        },
+        {
+          "slices": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "templates": 2,
+          "columns": 70
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 20,
+      "h": 6,
+      "q": 7,
+      "k": 11,
+      "d": 31,
+      "N": 215,
+      "seed": 4080164279,
+      "templates": 5,
+      "groups": [
+        {
+          "slices": [
+            0,
+            1
+          ],
+          "templates": 1,
+          "columns": 30
+        },
+        {
+          "slices": [
+            2,
+            3
+          ],
+          "templates": 1,
+          "columns": 30
+        },
+        {
+          "slices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "templates": 5,
+          "columns": 155
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 24,
+      "h": 6,
+      "q": 9,
+      "k": 10,
+      "d": 27,
+      "N": 238,
+      "seed": 4019607050,
+      "templates": 3,
+      "groups": [
+        {
+          "slices": [
+            10
+          ],
+          "templates": 1,
+          "columns": 26
+        },
+        {
+          "slices": [
+            11
+          ],
+          "templates": 1,
+          "columns": 26
+        },
+        {
+          "slices": [
+            12
+          ],
+          "templates": 1,
+          "columns": 26
+        },
+        {
+          "slices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "templates": 3,
+          "columns": 80
+        },
+        {
+          "slices": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "templates": 3,
+          "columns": 80
+        }
+      ],
+      "window_templates": 1
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 30,
+      "h": 6,
+      "q": 12,
+      "k": 9,
+      "d": 23,
+      "N": 261,
+      "seed": 3111154075,
+      "templates": 3,
+      "groups": [
+        {
+          "slices": [
+            0
+          ],
+          "templates": 1,
+          "columns": 17
+        },
+        {
+          "slices": [
+            1,
+            9
+          ],
+          "templates": 2,
+          "columns": 44
+        },
+        {
+          "slices": [
+            2,
+            10
+          ],
+          "templates": 2,
+          "columns": 44
+        },
+        {
+          "slices": [
+            3,
+            11
+          ],
+          "templates": 2,
+          "columns": 44
+        },
+        {
+          "slices": [
+            4,
+            12
+          ],
+          "templates": 2,
+          "columns": 44
+        },
+        {
+          "slices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "templates": 3,
+          "columns": 68
+        }
+      ],
+      "window_templates": 2
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 36,
+      "h": 6,
+      "q": 15,
+      "k": 8,
+      "d": 19,
+      "N": 284,
+      "seed": 269819492,
+      "templates": 12,
+      "groups": [
+        {
+          "slices": [
+            8,
+            9
+          ],
+          "templates": 3,
+          "columns": 56
+        },
+        {
+          "slices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11,
+            12
+          ],
+          "templates": 12,
+          "columns": 228
+        }
+      ],
+      "window_templates": 2
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 48,
+      "h": 6,
+      "q": 21,
+      "k": 7,
+      "d": 15,
+      "N": 307,
+      "seed": 1165064832,
+      "templates": 7,
+      "groups": [
+        {
+          "slices": [
+            7
+          ],
+          "templates": 2,
+          "columns": 29
+        },
+        {
+          "slices": [
+            8
+          ],
+          "templates": 2,
+          "columns": 29
+        },
+        {
+          "slices": [
+            9
+          ],
+          "templates": 2,
+          "columns": 29
+        },
+        {
+          "slices": [
+            10
+          ],
+          "templates": 2,
+          "columns": 29
+        },
+        {
+          "slices": [
+            11
+          ],
+          "templates": 2,
+          "columns": 29
+        },
+        {
+          "slices": [
+            0,
+            1,
+            2
+          ],
+          "templates": 4,
+          "columns": 57
+        },
+        {
+          "slices": [
+            3,
+            4,
+            5,
+            6,
+            12
+          ],
+          "templates": 7,
+          "columns": 105
+        }
+      ],
+      "window_templates": 2
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 83,
+      "h": 7,
+      "q": 38,
+      "k": 12,
+      "d": 9,
+      "N": 337,
+      "seed": 655993609,
+      "templates": 14,
+      "groups": [
+        {
+          "slices": [
+            0
+          ],
+          "templates": 3,
+          "columns": 25
+        },
+        {
+          "slices": [
+            1,
+            12
+          ],
+          "templates": 7,
+          "columns": 62
+        },
+        {
+          "slices": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "templates": 14,
+          "columns": 125
+        },
+        {
+          "slices": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "templates": 14,
+          "columns": 125
+        }
+      ],
+      "window_templates": 5
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 153,
+      "h": 7,
+      "q": 73,
+      "k": 11,
+      "d": 5,
+      "N": 362,
+      "seed": 901481427,
+      "templates": 21,
+      "groups": [
+        {
+          "slices": [
+            0,
+            11
+          ],
+          "templates": 13,
+          "columns": 64
+        },
+        {
+          "slices": [
+            1,
+            2,
+            12
+          ],
+          "templates": 18,
+          "columns": 90
+        },
+        {
+          "slices": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "templates": 21,
+          "columns": 104
+        },
+        {
+          "slices": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "templates": 21,
+          "columns": 104
+        }
+      ],
+      "window_templates": 8
+    },
+    {
+      "kind": "packet",
+      "a": 13,
+      "m": 781,
+      "h": 7,
+      "q": 387,
+      "k": 10,
+      "d": 1,
+      "N": 387,
+      "seed": 3376074910,
+      "templates": 39,
+      "groups": [
+        {
+          "slices": [
+            10
+          ],
+          "templates": 39,
+          "columns": 39
+        },
+        {
+          "slices": [
+            11
+          ],
+          "templates": 39,
+          "columns": 39
+        },
+        {
+          "slices": [
+            12
+          ],
+          "templates": 39,
+          "columns": 39
+        },
+        {
+          "slices": [
+            0
+          ],
+          "templates": 27,
+          "columns": 27
+        },
+        {
+          "slices": [
+            1
+          ],
+          "templates": 27,
+          "columns": 27
+        },
+        {
+          "slices": [
+            2
+          ],
+          "templates": 27,
+          "columns": 27
+        },
+        {
+          "slices": [
+            3
+          ],
+          "templates": 27,
+          "columns": 27
+        },
+        {
+          "slices": [
+            4
+          ],
+          "templates": 27,
+          "columns": 27
+        },
+        {
+          "slices": [
+            5
+          ],
+          "templates": 27,
+          "columns": 27
+        },
+        {
+          "slices": [
+            6
+          ],
+          "templates": 27,
+          "columns": 27
+        },
+        {
+          "slices": [
+            7
+          ],
+          "templates": 27,
+          "columns": 27
+        },
+        {
+          "slices": [
+            8
+          ],
+          "templates": 27,
+          "columns": 27
+        },
+        {
+          "slices": [
+            9
+          ],
+          "templates": 27,
+          "columns": 27
+        }
+      ],
+      "window_templates": 39
+    },
+    {
+      "kind": "torus",
+      "a": 9,
+      "m": 9,
+      "h": 3,
+      "q": 3,
+      "k": 3,
+      "d": 21,
+      "N": 42,
+      "seed": 718293,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 9,
+      "m": 11,
+      "h": 3,
+      "q": 4,
+      "k": 2,
+      "d": 17,
+      "N": 55,
+      "seed": 2442686954,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 9,
+      "m": 15,
+      "h": 3,
+      "q": 6,
+      "k": 1,
+      "d": 13,
+      "N": 68,
+      "seed": 881023427,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 9,
+      "m": 21,
+      "h": 3,
+      "q": 9,
+      "k": 0,
+      "d": 9,
+      "N": 81,
+      "seed": 50861872,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 9,
+      "m": 28,
+      "h": 4,
+      "q": 12,
+      "k": 4,
+      "d": 7,
+      "N": 84,
+      "seed": 725928513,
+      "templates": 1,
+      "weights": [
+        9060315,
+        2627333,
+        6741881,
+        8895486,
+        4738918,
+        3466094,
+        9106499,
+        3937250,
+        5309362,
+        3853082,
+        2425080,
+        188715,
+        5943073,
+        5597341,
+        4926620,
+        4704654,
+        985689
+      ]
+    },
+    {
+      "kind": "torus",
+      "a": 9,
+      "m": 70,
+      "h": 4,
+      "q": 33,
+      "k": 3,
+      "d": 3,
+      "N": 99,
+      "seed": 252336583,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 11,
+      "m": 12,
+      "h": 4,
+      "q": 4,
+      "k": 4,
+      "d": 27,
+      "N": 108,
+      "seed": 4278111142,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 11,
+      "m": 16,
+      "h": 4,
+      "q": 6,
+      "k": 3,
+      "d": 23,
+      "N": 125,
+      "seed": 4205136009,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 11,
+      "m": 20,
+      "h": 4,
+      "q": 8,
+      "k": 2,
+      "d": 19,
+      "N": 142,
+      "seed": 3716245536,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 11,
+      "m": 26,
+      "h": 4,
+      "q": 11,
+      "k": 1,
+      "d": 15,
+      "N": 159,
+      "seed": 2446325403,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 11,
+      "m": 36,
+      "h": 4,
+      "q": 16,
+      "k": 0,
+      "d": 11,
+      "N": 176,
+      "seed": 491418474,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 11,
+      "m": 45,
+      "h": 5,
+      "q": 20,
+      "k": 5,
+      "d": 9,
+      "N": 180,
+      "seed": 1232057405,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 11,
+      "m": 85,
+      "h": 5,
+      "q": 40,
+      "k": 4,
+      "d": 5,
+      "N": 199,
+      "seed": 3516777530,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 11,
+      "m": 441,
+      "h": 5,
+      "q": 218,
+      "k": 3,
+      "d": 1,
+      "N": 218,
+      "seed": 2333789371,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 14,
+      "h": 4,
+      "q": 5,
+      "k": 1,
+      "d": 43,
+      "N": 189,
+      "seed": 2141746960,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 16,
+      "h": 4,
+      "q": 6,
+      "k": 0,
+      "d": 39,
+      "N": 208,
+      "seed": 1238876947,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 19,
+      "h": 5,
+      "q": 7,
+      "k": 5,
+      "d": 33,
+      "N": 220,
+      "seed": 2593962794,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 23,
+      "h": 5,
+      "q": 9,
+      "k": 4,
+      "d": 29,
+      "N": 241,
+      "seed": 137394327,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 27,
+      "h": 5,
+      "q": 11,
+      "k": 3,
+      "d": 25,
+      "N": 262,
+      "seed": 2158318328,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 33,
+      "h": 5,
+      "q": 14,
+      "k": 2,
+      "d": 21,
+      "N": 283,
+      "seed": 3788843805,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 41,
+      "h": 5,
+      "q": 18,
+      "k": 1,
+      "d": 17,
+      "N": 304,
+      "seed": 578705686,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 55,
+      "h": 5,
+      "q": 25,
+      "k": 0,
+      "d": 13,
+      "N": 325,
+      "seed": 691427635,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 66,
+      "h": 6,
+      "q": 30,
+      "k": 6,
+      "d": 11,
+      "N": 330,
+      "seed": 2845732100,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 108,
+      "h": 6,
+      "q": 51,
+      "k": 5,
+      "d": 7,
+      "N": 353,
+      "seed": 2519981323,
+      "templates": 1,
+      "weights": null
+    },
+    {
+      "kind": "torus",
+      "a": 13,
+      "m": 258,
+      "h": 6,
+      "q": 126,
+      "k": 4,
+      "d": 3,
+      "N": 376,
+      "seed": 2602023430,
+      "templates": 1,
+      "weights": null
+    }
+  ],
+  "prime": 1009,
+  "execution": "local Python/NumPy adapted basis exact modular checks passed 107/107; consolidated replay not separately run",
+  "lean_status": "basis identity candidate; actual local reduction and numerical integration pending",
+  "official_status": "not submitted"
+}

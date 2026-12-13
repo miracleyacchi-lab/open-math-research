@@ -40,6 +40,9 @@ jobs:
           - file: WindowKernel
             ns: WindowKernel
             declarations: sound_mul sound_stack sound_select injective_of_sound_triangular exists_window_parameter
+          - file: AdaptedFactorKernel
+            ns: AdaptedFactorKernel
+            declarations: drop_in_kernel drop_of_kernel reconstruct bilinear_drop bilinear_on_core
           - file: FirstAxisPacket
             ns: SubmissionPacket
             declarations: exists_masked_injective common_injective
