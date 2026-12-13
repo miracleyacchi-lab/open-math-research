@@ -2,6 +2,8 @@ import ResearchVerification.Friedland.RectH2.LocalParameters
 import ResearchVerification.Friedland.RectH2.ActualPathBlocks
 import ResearchVerification.Friedland.RectH2.TriangularRightChart
 import ResearchVerification.Friedland.RectH2.JointEvaluationChart
+import ResearchVerification.Friedland.RectH2.TriangularLeftChart
+import ResearchVerification.Friedland.RectH2.PoleRepairLift
 
 /-! Pinned f1228468 §3, aligned floor-zero branch B≤D.
 The abstract one-product repair is surjective when G≤A and B≤D.
@@ -457,6 +459,195 @@ theorem aligned_actual_scalar_tests
 
 end AlignedActual
 
+section CommonAlignedChart
+open WeightedMoments ActualSupportRank ActualGenericCompletion
+  PolynomialRightChart RegularRightChart SharedWeightOpen
+
+variable {A G B D J : Type} [Fintype A] [Fintype G] [Fintype B] [Fintype D]
+  [DecidableEq A] [DecidableEq G] [DecidableEq B] [DecidableEq D] [Fintype J]
+local notation "s" => (binaryLength (A:=A) (G:=G))
+local notation "t" => (binaryLength (A:=B) (G:=D))
+
+/-- Extend the regular right nodes to the original shared/extra
+left labels while retaining the same fixed pole outside all nodes. -/
+theorem extend_aligned_nodes (p : Param t → ℂ) (lam : ℂ) (hlam : lam≠0)
+    (hp : MvPolynomial.eval p (regularPolePoly t lam)≠0) :
+    ∃ z : Nodes t ⊕ J → ℂ, Function.Injective z ∧
+      (∀ i,z i≠0) ∧ (∀ i,z i≠lam) ∧ (∀ i,z (.inl i)=node t p i) := by
+  classical
+  obtain ⟨hr,hl⟩ := (regularPole_iff t p lam).mp hp
+  obtain ⟨hn,hi,_⟩ := (regular_iff t p).mp hr
+  let u : Nodes t ⊕ Unit → ℂ := Sum.elim (node t p) (fun _ => lam)
+  have hu : Function.Injective u := by
+    intro a b hab
+    rcases a with a|a <;> rcases b with b|b
+    · exact congrArg Sum.inl (hi hab)
+    · exact (hl a hab).elim
+    · exact (hl b hab.symm).elim
+    · exact congrArg Sum.inr (Subsingleton.elim a b)
+  have hun (i : Nodes t ⊕ Unit) : u i≠0 := by
+    cases i with
+    | inl i => exact hn i
+    | inr i => exact hlam
+  obtain ⟨v,hv,hvn,hve⟩ := JointEvaluationChart.extend_nodes (J:=J) u hu hun
+  let emb : Nodes t ⊕ J → (Nodes t ⊕ Unit) ⊕ J :=
+    Sum.elim (fun i => .inl (.inl i)) Sum.inr
+  have he : Function.Injective emb := by
+    intro a b hab
+    rcases a with a|a <;> rcases b with b|b
+    · exact congrArg Sum.inl (Sum.inl.inj (Sum.inl.inj hab))
+    · cases hab
+    · cases hab
+    · exact congrArg Sum.inr (Sum.inr.inj hab)
+  refine ⟨v ∘ emb,hv.comp he,fun i => hvn (emb i),?_,?_⟩
+  · intro i hi'
+    have hEq : v (emb i)=v (.inl (.inr ())) := hi'.trans (hve (.inr ())).symm
+    have hh := hv hEq
+    rcases i with i|i <;> cases hh
+  · intro i
+    exact hve (.inl i)
+
+/-- Original floor-zero aligned case with all geometric choices
+assembled on the SAME actual chart. The only premises are the
+original dimensions, injections of the smaller group sets,
+and the original owner-label equivalence. -/
+theorem spans_of_aligned_chart
+    (f : G → A) (h : B → D) (hf : Function.Injective f) (hh : Function.Injective h)
+    (e : Nodes t ⊕ J ≃ Index s 1)
+    (own : Index s 1 → Bool) (hown : ∀ o : Nodes t,own (e (.inl o))=true)
+    (hbudget : Fintype.card A*Fintype.card D-Fintype.card G*Fintype.card B≤
+      Fintype.card (Nodes t)) :
+    PartialTangent.Spans (I:=Fin 3) (J:=Output s ⊕ Input s)
+      (K:=Output t ⊕ Input t) own := by
+  classical
+  let lam : ℂ := 1
+  have hlam : lam≠0 := one_ne_zero
+  obtain ⟨p,hp,ell,hell⟩ := aligned_actual_scalar_tests f h hf hh lam hlam hbudget
+  obtain ⟨z,hzi,hzn,hzl,hze⟩ := extend_aligned_nodes (J:=J) p lam hlam hp
+  let x : Index s 1 → ℂ := z ∘ e.symm
+  let d : Nodes t → Index s 1 := fun o => e (.inl o)
+  have hx : Function.Injective x := hzi.comp e.symm.injective
+  have hn : ∀ n,x n≠0 := fun n => hzn (e.symm n)
+  have hl : ∀ n,x n≠lam := fun n => hzl (e.symm n)
+  have hxy : x ∘ d=node t p := by
+    funext o
+    simpa only [x,d,Function.comp_apply,Equiv.symm_apply_apply] using hze o
+  let M : Matrix G A ℂ := fun g a => if a=f g then 1 else 0
+  obtain ⟨Q,hQ,hopen⟩ := TriangularLeftChart.exists_fixed_single_pole_open
+    x hx hn lam hlam hl M
+  let K := LinearMap.ker (actualPoleRepair s t (alignedLeft f) lam p)
+  let C : Nodes t → K →ₗ[ℂ] (A ⊕ G → ℂ) :=
+    fun i => (canonicalColumns s t p i).comp K.subtype
+  have hC : ∀ X : K,(∀ i,ell i (C i X)=0) → X=0 := by
+    intro X hX
+    apply Subtype.ext
+    exact hell X.val (LinearMap.mem_ker.mp X.property) hX
+  obtain ⟨a,ha,hsep⟩ := exists_indexed_weights_with_open e
+    (Module.finBasis ℂ K) C ell hC Q hQ
+  obtain ⟨V,F,hV,hfix,hr,hM⟩ := hopen _ ha
+  let alpha := LeftRankOpen.leftAlpha s e a
+  have hV' : V*evaluation s 1 x alpha=1 := hV
+  have hrow (o k : Output s) : F o (rowIndex s 1 k)=if o=k then 1 else 0 := by
+    have hf' : ∀ b : A,rowIndex s 1 k≠TriangularLeftChart.highNode (L:=G) b 4 := by
+      intro b he
+      have hh' := congrArg (fun q : Index s 1 => q.2.val) he
+      change 3*k.2.val=4 at hh'
+      omega
+    rw [hfix o _ (Or.inr hf')]
+    simp only [(row_injective s 1).eq_iff]
+  have h0 (o : Output s) (i : Input s) : F o (colIndex s 1 i)=0 := by
+    rw [hfix o _ (Or.inr (fun b => Ne.symm
+      (TriangularLeftChart.high_final_ne_col (L:=G) b i)))]
+    exact if_neg (row_ne_col s 1 o i)
+  have h1 (o : Output s) (i : Input s) : F o (oneIndex s 1 i)=0 := by
+    have hf' : ∀ b : A,oneIndex s 1 i≠TriangularLeftChart.highNode (L:=G) b 4 := by
+      intro b he
+      have hh' := congrArg (fun q : Index s 1 => q.2.val) he
+      change 3*i.2.val+2=4 at hh'
+      omega
+    rw [hfix o _ (Or.inr hf')]
+    exact if_neg (row_ne_one s 1 o i)
+  let P := (F*V)*diagonal (fun n => (x n-lam)⁻¹)*columns s 1 x alpha
+  have hP (g : G) (i : Input s) :
+      P (lowOutput (A:=A) g) i=alignedLeft f g i := by
+    rcases i with ⟨k,j⟩
+    rcases k with k|k
+    · have hj : j=(0:Fin 1) := Subsingleton.elim _ _
+      subst j
+      have he := hM g k
+      change P (lowOutput (A:=A) g) (highInput (G:=G) k)=M g k at he
+      rw [he]
+      change (if k=f g then 1 else 0)=
+        if highInput (G:=G) k=highInput (G:=G) (f g) then 1 else 0
+      have hk : highInput (G:=G) k=highInput (G:=G) (f g) ↔ k=f g := by
+        constructor
+        · intro hk'
+          exact Sum.inl.inj (congrArg (fun i : Input s => i.1) hk')
+        · rintro rfl
+          rfl
+      rw [hk]
+    · exact Fin.elim0 j
+  let C0 : Matrix (Output s) (Input t) ℂ →ₗ[ℂ] (G × B → ℂ) := {
+    toFun := fun Y q => Y (lowOutput (A:=A) q.1) (highInput (G:=D) q.2)
+    map_add' := by intros; rfl
+    map_smul' := by intros; rfl }
+  have hCA (X : Matrix (Input s) (Output t) ℂ) : C0 (paired s t X)=0 := by
+    funext q
+    exact floor_zero_cokernel_entry X q.1 q.2
+  have hregular := ((regularPole_iff t p lam).mp hp).1
+  let W := canonicalInverse t p
+  let beta := weight t p
+  have hW : W*evaluation t 0 (x ∘ d) beta=1 := by
+    rw [hxy]
+    exact canonical_left_inverse t p hregular
+  have hkill (X : Matrix (Input s) (Output t) ℂ) (hX : paired s t X=0)
+      (hRepair : C0 (P*X*(projection t 0 W*diagonal (fun o => (x (d o)-lam)⁻¹)*
+        columns t 0 (x ∘ d) beta))=0)
+      (hdiag : ∀ o,(columns s 1 x alpha*X*projection t 0 W) (d o) o=0) : X=0 := by
+    let Y : Residual s t := ⟨X,LinearMap.mem_ker.mpr hX⟩
+    have heq : (fun o : Nodes t => (x (d o)-lam)⁻¹)=
+        (fun o : Nodes t => (node t p o-lam)⁻¹) := by
+      funext o
+      rw [show x (d o)=node t p o from congrFun hxy o]
+    rw [hxy,heq] at hRepair
+    change C0 (P*X*actualPoleMoment t p lam)=0 at hRepair
+    have hR : actualPoleRepair s t (alignedLeft f) lam p Y=0 := by
+      funext q
+      rcases q with ⟨g,⟨k,j⟩⟩
+      rcases k with k|k
+      · have hj : j=(0:Fin 1) := Subsingleton.elim _ _
+        subst j
+        have H := congrFun hRepair (g,k)
+        change (P*X*actualPoleMoment t p lam) (lowOutput (A:=A) g)
+          (highInput (G:=D) k)=0 at H
+        change (alignedLeft f*X*actualPoleMoment t p lam) g
+          (highInput (G:=D) k)=0
+        have hprod : (P*X*actualPoleMoment t p lam) (lowOutput (A:=A) g)
+            (highInput (G:=D) k)=
+            (alignedLeft f*X*actualPoleMoment t p lam) g (highInput (G:=D) k) := by
+          rw [Matrix.mul_assoc,Matrix.mul_assoc,Matrix.mul_apply,Matrix.mul_apply]
+          simp only [hP]
+        rwa [← hprod]
+      · exact Fin.elim0 j
+    let YK : K := ⟨Y,LinearMap.mem_ker.mpr hR⟩
+    have hY : YK=0 := by
+      apply hsep YK
+      intro o
+      change testLin (canonicalColumns s t p) a Y o=0
+      rw [← JointEvaluationChart.shared_diagonal s t p z hze
+        ((regular_iff t p).mp hregular).1 a Y o]
+      rw [← ResidualFactorization.diagonal_reindex s t e z a W X o]
+      exact hdiag o
+    have hY0 : Y=0 := congrArg Subtype.val hY
+    exact congrArg Subtype.val hY0
+  exact PoleRepairLift.spans_of_free_pole_chart s t own d hown x hx hn
+    alpha beta V W hV' hW F hrow h0 h1 hr lam hl C0 hCA hkill
+    (fun a b he => Sum.inl.inj (e.injective he))
+
+end CommonAlignedChart
+
+#print axioms extend_aligned_nodes
+#print axioms spans_of_aligned_chart
 #print axioms floorZeroFill_paired
 #print axioms floor_zero_residual_dimension
 #print axioms exists_regular_right_pole
