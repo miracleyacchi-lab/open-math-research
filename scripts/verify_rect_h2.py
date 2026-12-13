@@ -515,6 +515,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.DenseSupportWitness",
     ["spans_of_supports","witness_of_supports","small_le_two","small_input_card","small_output_card","dense_gate","exact_of_three_gates"],
     ["DenseSupportMoments","UnequalFloorWitness"]
+  ],
+  [
+    "AlignedSingleProduct",
+    "ResearchVerification.Friedland.RectH2.AlignedSingleProduct",
+    ["selector_leftInverse","surjective_of_right_inverses","exists_surjective_bridge","matrix_dimension","exists_kernel_dimension","aligned_budget"],
+    ["LocalParameters","ActualPathBlocks"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
