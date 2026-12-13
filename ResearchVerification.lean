@@ -3206,3 +3206,4 @@ import ResearchVerification.Friedland.RectH2.PoleRepairLift
 import ResearchVerification.Friedland.SquareH2.SubmissionCuts
 import ResearchVerification.Friedland.RectH2.AdjacentPlane
 import ResearchVerification.Friedland.RectH2.AdjacentCross
+import ResearchVerification.Friedland.RectH2.AdjacentSeeds
