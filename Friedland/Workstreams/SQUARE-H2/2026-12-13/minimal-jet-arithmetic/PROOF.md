@@ -1,0 +1,3 @@
+# Isolate finite jet arithmetic, without changing a single matrix entry
+
+Sparse pilots 0 and 1 succeeded, but measured build peaks 7,551,572 and 11,192,292 KiB were too large. The new scratch-only split moves exact definitions and proof bodies into a minimal arithmetic import closure. The later geometry module uses the SAME checked Boolean proposition and transports it to IsUnit over C. There are no duplicate declarations, new rank premises, changed factors, or changed selected columns. The input source blobs are checked in stage.py. The three pilots 0,1,11 are resource experiments; the full official proof is still unverified. No old persistent proof changed and no submission.
