@@ -172,6 +172,7 @@ theorem low_kernel_support (t h k e n w : ℕ)
       | _,_ => 0 := by
   rcases g with g|g <;> rcases j with j|j|j <;>
     simp [lowLeftLength,lowRightLength]
+  omega
 
 end SecondaryShapes
 

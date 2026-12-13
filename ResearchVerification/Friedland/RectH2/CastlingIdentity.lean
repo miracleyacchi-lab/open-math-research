@@ -155,6 +155,62 @@ theorem cofactorRows_at_witness {R : Type} [CommRing R]
 
 end FiniteCofactors
 
+section AugmentedComposition
+variable {X Y : Type} [AddCommGroup X] [Module ℂ X]
+  [AddCommGroup Y] [Module ℂ Y]
+
+/-- Apply the augmented-image identity directly to two linear maps.
+The relation map K may be any parametrization of the actual kernel.
+In particular, the augmented domain need not be a direct sum of
+independent images. -/
+theorem augmented_composition_rank [FiniteDimensional ℂ E]
+    (A : E →ₗ[ℂ] F) (B : X →ₗ[ℂ] E) (K : Y →ₗ[ℂ] E)
+    (hK : LinearMap.range K = LinearMap.ker A) :
+    finrank ℂ (LinearMap.range (B.coprod K)) =
+      finrank ℂ (LinearMap.range (A.comp B)) +
+        finrank ℂ (LinearMap.range K) := by
+  have hr : LinearMap.range (A.domRestrict (LinearMap.range B)) =
+      LinearMap.range (A.comp B) := by
+    ext z
+    constructor
+    · rintro ⟨x,rfl⟩
+      obtain ⟨y,hy⟩ := x.property
+      refine ⟨y,?_⟩
+      change A (B y) = A x.val
+      rw [hy]
+    · rintro ⟨x,rfl⟩
+      exact ⟨⟨B x,⟨x,rfl⟩⟩,rfl⟩
+  rw [LinearMap.range_coprod,hK,augmented_range_rank,hr]
+
+end AugmentedComposition
+
+section KernelRank
+open Matrix
+variable {I N D : Type} [Fintype I] [Fintype N] [Fintype D]
+
+/-- Equality of the actual image and kernel follows from annihilation
+and complementary ranks. This is the exact finite-dimensional
+step in the polynomial cofactor construction. -/
+theorem range_eq_ker_of_rank_sum (W : Matrix I N ℂ) (K : Matrix N D ℂ)
+    (hzero : W*K=0) (hr : W.rank+K.rank=Fintype.card N) :
+    LinearMap.range K.mulVecLin=LinearMap.ker W.mulVecLin := by
+  have hle : LinearMap.range K.mulVecLin ≤ LinearMap.ker W.mulVecLin := by
+    rintro v ⟨u,rfl⟩
+    apply LinearMap.mem_ker.mpr
+    change W.mulVec (K.mulVec u)=0
+    rw [Matrix.mulVec_mulVec,hzero,Matrix.zero_mulVec]
+  apply Submodule.eq_of_le_of_finrank_eq hle
+  have h := W.mulVecLin.finrank_range_add_finrank_ker
+  change W.rank+finrank ℂ (LinearMap.ker W.mulVecLin)=
+    finrank ℂ (N → ℂ) at h
+  rw [Module.finrank_fintype_fun_eq_card] at h
+  change K.rank=finrank ℂ (LinearMap.ker W.mulVecLin)
+  omega
+
+end KernelRank
+
+#print axioms augmented_composition_rank
+#print axioms range_eq_ker_of_rank_sum
 #print axioms augmented_range_rank
 #print axioms cofactorRows_mul
 #print axioms cofactorRows_at_witness
