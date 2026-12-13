@@ -292,6 +292,117 @@ theorem prescribe_single_pole
 
 end Pole
 
+section ActualMultiPole
+variable {A G P : Type} [Fintype B] [Fintype L] [Fintype A]
+  [Fintype G] [Fintype P] [DecidableEq B] [DecidableEq L]
+
+/-- Use a single actual right chart to realize the sum of all
+prescribed pole products. The rank of the coalesced repair is
+preserved at finite distinct low nodes, with the same high
+polynomials, pole values and weights. -/
+theorem actual_rank_of_coalesced (M : P → G → A → ℂ)
+    (f : B → Polynomial ℂ) (lam : P → ℂ) (beta : B → L → ℂ)
+    (z0 : ℂ) (hz0 : z0≠0) (hzlam : ∀ i,z0≠lam i)
+    (hm : ∀ b,(f b).Monic) (hd : ∀ b,(f b).natDegree=4)
+    (hs : ∀ b x,(f b).eval x=0 → (f b).derivative.eval x≠0)
+    (hfzero : ∀ b,(f b).eval 0≠0)
+    (hflam : ∀ b i,(f b).eval (lam i)≠0)
+    (hf0 : ∀ b,(f b).eval z0≠0)
+    (hdisj : ∀ b c,b≠c → ∀ x : ℂ,(f b).eval x=0 → (f c).eval x≠0) :
+    ∃ x : B → Fin 4 → ℂ, ∃ z : L → ℂ,
+      ∃ V : Matrix (Nodes B L) (Nodes B L) ℂ,
+        Function.Injective (nodes x z) ∧ (∀ n,nodes x z n≠0) ∧
+        (∀ n i,nodes x z n≠lam i) ∧ V*chart x z beta=1 ∧
+        (PoleFinitePerturbation.repairMatrix M f lam beta (fun _ => z0)).rank≤
+          (Matrix.of (fun (q : G × B) (p : A × L) =>
+            ∑ i : P,M i q.1 p.1*
+              (projection lengths 0 V*
+                diagonal (fun n : Nodes B L => (nodes x z n-lam i)⁻¹)*
+                columns lengths 0 (nodes x z) (weights beta))
+                ⟨.inr p.2,0⟩ ⟨.inl q.2,0⟩) :
+            Matrix (G × B) (A × L) ℂ).rank := by
+  classical
+  choose x hx hroot hf using fun b => PoleQuartic.quartic_as_nodal
+    (f b) (hm b) (hd b) (hs b)
+  have hx0 (b : B) (i : Fin 4) : x b i≠0 := by
+    intro he
+    have h := hroot b i
+    rw [he] at h
+    exact hfzero b h
+  have hxl (b : B) (i : Fin 4) (p : P) : x b i≠lam p := by
+    intro he
+    have h := hroot b i
+    rw [he] at h
+    exact hflam b p h
+  let slope : L → ℂ := fun l => ((Fintype.equivFin L l).val:ℂ)
+  have hsl : Function.Injective slope := by
+    intro a b he
+    apply (Fintype.equivFin L).injective
+    apply Fin.ext
+    exact_mod_cast he
+  obtain ⟨z,hz,hznon,hzl,hfz,hr⟩ :=
+    PoleFinitePerturbation.separated_right_rank M f lam beta z0 hz0 hzlam
+      hflam hf0 slope hsl
+  obtain ⟨V,hV⟩ := exists_inverse x z beta hx hx0 hznon
+  have hxz (b : B) (i : Fin 4) (l : L) : x b i≠z l := by
+    intro he
+    have h := hroot b i
+    rw [he] at h
+    exact hfz b l h
+  have hnodes : Function.Injective (nodes x z) := by
+    rintro ⟨g,i⟩ ⟨h,j⟩ he
+    rcases g with g|g <;> rcases h with h|h
+    · change x g i=x h j at he
+      have hgh : g=h := by
+        by_contra hne
+        have hz' : (f h).eval (x g i)=0 := by rw [he]; exact hroot h j
+        exact hdisj g h hne (x g i) (hroot g i) hz'
+      subst h
+      have hij : i=j := hx g he
+      subst j
+      rfl
+    · exact (hxz g i h he).elim
+    · exact (hxz h j g he.symm).elim
+    · have hgh : g=h := hz he
+      subst h
+      have hij : i=j := Subsingleton.elim _ _
+      subst j
+      rfl
+  refine ⟨x,z,V,hnodes,?_,?_,hV,?_⟩
+  · rintro ⟨g,i⟩
+    rcases g with g|g
+    · exact hx0 g i
+    · exact hznon g
+  · rintro ⟨g,i⟩ p
+    rcases g with g|g
+    · exact hxl g i p
+    · exact hzl g p
+  have heq : (Matrix.of (fun (q : G × B) (p : A × L) =>
+          ∑ i : P,M i q.1 p.1*
+            (projection lengths 0 V*
+              diagonal (fun n : Nodes B L => (nodes x z n-lam i)⁻¹)*
+              columns lengths 0 (nodes x z) (weights beta))
+              ⟨.inr p.2,0⟩ ⟨.inl q.2,0⟩) :
+          Matrix (G × B) (A × L) ℂ)=
+        PoleFinitePerturbation.repairMatrix M f lam beta z := by
+    ext q p
+    change (∑ i : P,M i q.1 p.1*
+      (projection lengths 0 V*
+        diagonal (fun n : Nodes B L => (nodes x z n-lam i)⁻¹)*
+        columns lengths 0 (nodes x z) (weights beta))
+        ⟨.inr p.2,0⟩ ⟨.inl q.2,0⟩)=_
+    unfold PoleFinitePerturbation.repairMatrix
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [selected_pole_entry x z beta V hV hx hx0 hznon (lam i)
+      (fun b j => hxl b j i) (fun l => hzl l i),hf q.2]
+    rfl
+  rw [heq]
+  exact hr
+
+end ActualMultiPole
+
+#print axioms actual_rank_of_coalesced
 #print axioms high_action
 #print axioms low_action
 #print axioms chart_injective

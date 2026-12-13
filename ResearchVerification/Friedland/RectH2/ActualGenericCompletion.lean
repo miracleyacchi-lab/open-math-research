@@ -204,7 +204,7 @@ theorem exists_repaired_scalar_tests
     (Q : MvPolynomial P ℂ) (hQ : Q≠0)
     (hidentity : ∀ x : P → ℂ,eval x Q≠0 → ∀ S : Finset I,
       ((M S).map (eval x)).rank+
-        finrank ℂ (K x ⊓ SupportDimension.supported (C₀ x) S)=finrank ℂ E)
+        finrank ℂ ↥(K x ⊓ SupportDimension.supported (C₀ x) S)=finrank ℂ E)
     (hperm : ∀ x : P → ℂ,eval x Q≠0 → ∀ σ : Equiv.Perm I,
       ∃ y : P → ℂ,eval y Q≠0 ∧ K y=K x ∧ C₀ y=C₀ x ∘ σ)
     (hcap : ∃ x : P → ℂ,eval x Q≠0 ∧ finrank ℂ (K x)≤Fintype.card I)
@@ -216,8 +216,8 @@ theorem exists_repaired_scalar_tests
   classical
   obtain ⟨x,hx,hmax⟩ := GenericRankOpen.simultaneous_maximal_ranks M Q hQ
   have hmin (y : P → ℂ) (hy : eval y Q≠0) (S : Finset I) :
-      finrank ℂ (K x ⊓ SupportDimension.supported (C₀ x) S)≤
-        finrank ℂ (K y ⊓ SupportDimension.supported (C₀ y) S) := by
+      finrank ℂ ↥(K x ⊓ SupportDimension.supported (C₀ x) S)≤
+        finrank ℂ ↥(K y ⊓ SupportDimension.supported (C₀ y) S) := by
     have h₁ := hidentity x hx S
     have h₂ := hidentity y hy S
     have h₃ := hmax S y
@@ -225,7 +225,7 @@ theorem exists_repaired_scalar_tests
   let D : I → K x →ₗ[ℂ] (W → ℂ) := fun i => (C₀ x i).comp (K x).subtype
   have hD (S : Finset I) :
       finrank ℂ (SupportDimension.supported D S)=
-        finrank ℂ (K x ⊓ SupportDimension.supported (C₀ x) S) :=
+        finrank ℂ ↥(K x ⊓ SupportDimension.supported (C₀ x) S) :=
     (SupportRankBridge.restrictedSupportEquiv (K x) (C₀ x) S).finrank_eq
   obtain ⟨y,hy,hdim⟩ := hcap
   have hdim' := hmin y hy (Finset.univ : Finset I)
@@ -359,7 +359,7 @@ theorem actual_repaired_support_rank (s : G → ℕ) (t : H → ℕ)
     (L : Matrix W (Input s) ℂ) (lam : ℂ) (p : Param t → ℂ)
     (hp : eval p (regularPolePoly t lam)≠0) (S : Finset (Nodes t)) :
     ((repairedSupportMatrix s t L lam S).map (eval p)).rank+
-      finrank ℂ (LinearMap.ker (actualPoleRepair s t L lam p) ⊓
+      finrank ℂ ↥(LinearMap.ker (actualPoleRepair s t L lam p) ⊓
         SupportDimension.supported (canonicalColumns s t p) S)=
       finrank ℂ (Residual s t) := by
   classical

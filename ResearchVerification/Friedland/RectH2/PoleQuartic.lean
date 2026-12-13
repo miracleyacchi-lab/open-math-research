@@ -260,6 +260,53 @@ theorem coalesced_right_prescription {B L : Type} [Fintype B]
   rw [he]
   field_simp [hnode b,hlam0 i,sub_ne_zero.mpr (hz i),ha b i]
 
+/-- The prescribed simple monic quartic really is the nodal
+polynomial of four distinct complex evaluation nodes. This is
+the fundamental-theorem-of-algebra step in the original §5. -/
+theorem quartic_as_nodal (f : Polynomial ℂ)
+    (hm : f.Monic) (hd : f.natDegree=4)
+    (hs : ∀ x : ℂ,f.eval x=0 → f.derivative.eval x≠0) :
+    ∃ x : Fin 4 → ℂ, Function.Injective x ∧
+      (∀ i,f.eval (x i)=0) ∧ Lagrange.nodal Finset.univ x=f := by
+  classical
+  have hnodup : f.roots.Nodup := by
+    apply Multiset.nodup_iff_count_le_one.mpr
+    intro a
+    rw [Polynomial.count_roots]
+    by_contra! h
+    have hr : f.IsRoot a := by
+      apply (Polynomial.mem_roots hm.ne_zero).mp
+      rw [← Polynomial.count_roots] at h
+      exact Multiset.count_pos.mp (show 0<f.roots.count a by omega)
+    have hder := Polynomial.isRoot_iterate_derivative_of_lt_rootMultiplicity
+      (p:=f) (t:=a) (n:=1) h
+    have hz : f.derivative.eval a=0 := by
+      simpa only [Function.iterate_one,Polynomial.IsRoot.def] using hder
+    exact hs a hr hz
+  have hc : Fintype.card ↥(f.roots.toFinset)=4 := by
+    rw [Fintype.card_coe,Multiset.toFinset_card_of_nodup hnodup,
+      IsAlgClosed.card_roots_eq_natDegree,hd]
+  let e : Fin 4 ≃ ↥(f.roots.toFinset) :=
+    Fintype.equivOfCardEq (by rw [Fintype.card_fin,hc])
+  let x : Fin 4 → ℂ := fun i => (e i).val
+  have hi : Function.Injective x := Subtype.val_injective.comp e.injective
+  have hr (i : Fin 4) : f.eval (x i)=0 :=
+    (Polynomial.mem_roots hm.ne_zero).mp
+      (Multiset.mem_toFinset.mp (e i).property)
+  refine ⟨x,hi,hr,?_⟩
+  have he : f.degree=(4:WithBot ℕ) := by
+    rw [Polynomial.degree_eq_natDegree hm.ne_zero,hd]
+  apply Polynomial.eq_of_degree_le_of_eval_index_eq
+    (s:=Finset.univ) (v:=x) hi.injOn
+  · simp [Lagrange.degree_nodal]
+  · rw [Lagrange.degree_nodal,he]
+    simp
+  · rw [(Lagrange.nodal_monic (s:=Finset.univ) (v:=x)).leadingCoeff,
+      hm.leadingCoeff]
+  · intro i _
+    rw [Lagrange.eval_nodal_at_node (Finset.mem_univ i),hr i]
+
+#print axioms quartic_as_nodal
 #print axioms avoid_bad_parameters
 #print axioms prescribed_quartic
 #print axioms disjoint_quartics
