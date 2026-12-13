@@ -142,7 +142,8 @@ theorem dense_gate (b T q p : ℕ) (h : NarrowChart b T q p)
     (hd : DenseRight T p) : Witness b T q p := by
   have hl0 := h.left_pos
   have hl1 := h.left_small
-  unfold leftU leftL at hl0 hl1
+  unfold leftU at hl0
+  unfold leftU leftL at hl1
   have hr0 : (3:ℤ)*T≤2*(p:ℤ) := by
     unfold DenseRight rightV rightR at hd
     omega
