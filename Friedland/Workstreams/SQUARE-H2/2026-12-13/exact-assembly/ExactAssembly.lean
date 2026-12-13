@@ -21,8 +21,9 @@ theorem near1Region (a m : ℕ) (ha : 32 ≤ a) (hm : a ≤ m)
     (hh : (m:ℚ) ≤ (5/4:ℚ)*a) :
     Region near1Band a m 5 := by
   have hA : (32:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨near1Valid,by omega,hm,hA,hl,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨near1Valid,by omega,hm,hA,hl,by norm_num [near1Band],by norm_num [near1Band],?_,?_,
+    by norm_num [near1Band],by decide,by norm_num [near1Band],by norm_num [near1Band],
+    by norm_num [near1Band],by norm_num [near1Band],by norm_num [near1Band]⟩
   · norm_num [near1Band]
     linarith only [hl]
   · norm_num [near1Band]
@@ -38,8 +39,9 @@ theorem near2Region (a m : ℕ) (ha : 32 ≤ a) (hm : a ≤ m)
     (hh : (m:ℚ) ≤ (2:ℚ)*a) :
     Region near2Band a m 5 := by
   have hA : (32:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨near2Valid,by omega,hm,hA,hl,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨near2Valid,by omega,hm,hA,hl,by norm_num [near2Band],by norm_num [near2Band],?_,?_,
+    by norm_num [near2Band],by decide,by norm_num [near2Band],by norm_num [near2Band],
+    by norm_num [near2Band],by norm_num [near2Band],by norm_num [near2Band]⟩
   · norm_num [near2Band]
     linarith only [hl]
   · norm_num [near2Band]
@@ -54,8 +56,9 @@ theorem farRegion (a m : ℕ) (ha : 21 ≤ a) (hm : a ≤ m)
     (hl : (2:ℚ)*a ≤ m) :
     Region farBand a m 4 := by
   have hA : (21:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨farValid,by omega,hm,hA,hl,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨farValid,by omega,hm,hA,hl,by norm_num [farBand],by norm_num [farBand],?_,?_,
+    by norm_num [farBand],by decide,by norm_num [farBand],by norm_num [farBand],
+    by norm_num [farBand],by norm_num [farBand],by norm_num [farBand]⟩
   · norm_num [farBand]
     linarith only [hl]
   · norm_num [farBand]

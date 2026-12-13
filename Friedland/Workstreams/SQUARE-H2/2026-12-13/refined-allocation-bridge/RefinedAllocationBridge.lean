@@ -74,12 +74,12 @@ theorem ratio_estimates (a m r f al be : ℚ)
   have h2 := mul_le_mul_of_nonneg_right hAD'
     (mul_nonneg (show 0 ≤ 2*al by linarith) ha0)
   have hrank : al*a*m+2*al^2*a ≤ r := by
-    apply (mul_le_mul_right hD).mp
+    apply (mul_le_mul_right₀ hD).mp
     nlinarith only [hrlo,h1,h2]
   have havg := congrArg (fun x : ℚ => D*x) F.avg
   have hid : D*m*m=a*m*m+2*m*m*(m-1) := by dsimp [D]; ring
   have hfupper : f*D ≤ 2*m*m := by
-    apply (mul_le_mul_right hq).mp
+    apply (mul_le_mul_right₀ hq).mp
     nlinarith only [havg,hid,hrlo]
   have hflower : 2*m*m*(m-1)-D < f*D*(m-1) := by
     nlinarith only [havg,hid,hrhi]
@@ -90,12 +90,12 @@ theorem ratio_estimates (a m r f al be : ℚ)
   have h3 := mul_le_mul_of_nonneg_right hAD
     (mul_nonneg (show 0 ≤ 2*m by linarith) hq.le)
   have hflo : 2*al*m < f := by
-    apply (mul_lt_mul_right hD).mp
-    apply (mul_lt_mul_right hq).mp
+    apply (mul_lt_mul_right₀ hD).mp
+    apply (mul_lt_mul_right₀ hq).mp
     nlinarith only [h3,hmargin,hD3,hflower]
   have h4 := mul_le_mul_of_nonneg_right hAD' (show 0 ≤ a-2 by linarith)
   have hgap : f+al*(a-2) ≤ m := by
-    apply (mul_le_mul_right hD).mp
+    apply (mul_le_mul_right₀ hD).mp
     have H : m*D=2*m*m+(a-2)*m := by dsimp [D]; ring
     nlinarith only [H,hfupper,h4]
   have hbD : m ≤ be*(D+2) := by dsimp [D]; linarith only [hB]
@@ -108,8 +108,8 @@ theorem ratio_estimates (a m r f al be : ℚ)
   have h8 := mul_le_mul_of_nonneg_left (show (1:ℚ) ≤ (m-1)/14 by linarith) hD.le
   have h9 : m*D*(m-1)=2*m*m*(m-1)+(a-2)*m*(m-1) := by dsimp [D]; ring
   have hup : m-f < be*a-4*al*be+1/14 := by
-    apply (mul_lt_mul_right hD).mp
-    apply (mul_lt_mul_right hq).mp
+    apply (mul_lt_mul_right₀ hD).mp
+    apply (mul_lt_mul_right₀ hq).mp
     nlinarith only [hflower,h7,h8,h9]
   exact ⟨hrank,hflo,hgap,hup⟩
 
@@ -247,12 +247,12 @@ theorem pair_facts {w : Band} {a m G k B : ℕ}
   have hH2 : H ≤ 2*u := by
     have Hu : (H:ℚ)/2-1 < (u:ℚ) := by simpa [H] using humin
     rcases R.group with he|he
-    · have J : (3:ℚ)-1 < u := by simpa [H,he] using Hu
-      have Jn : 2 < u := by exact_mod_cast (show (2:ℚ)<u by linarith)
+    · have J : (3:ℚ)-1 < u := by norm_num [H,he] at Hu ⊢; exact Hu
+      have Jn : 2 < u := by exact_mod_cast (show (2:ℚ) < u by linarith)
       dsimp [H]
       omega
-    · have J : (4:ℚ)-1 < u := by simpa [H,he] using Hu
-      have Jn : 3 < u := by exact_mod_cast (show (3:ℚ)<u by linarith)
+    · have J : (4:ℚ)-1 < u := by norm_num [H,he] at Hu ⊢; exact Hu
+      have Jn : 3 < u := by exact_mod_cast (show (3:ℚ) < u by linarith)
       dsimp [H]
       omega
   let E := expected a m-B-k
@@ -366,38 +366,38 @@ theorem head_facts {w : Band} {a m G k B : ℕ}
   exact ⟨by omega,hkhiN,by omega,hBn,hJpos,by omega,by omega,
     Or.inr (Or.inr ⟨hR0,hBudget⟩)⟩
 
-theorem slack (s m : ℕ) (hs : 1<s) (hm : 2*s+1≤m) :
+theorem slack (s m : ℕ) (hs : 1 < s) (hm : 2*s+1 ≤ m) :
     let a := 2*s+1
     let L := 2*m-2
     let r := expected a m
     let v := m*m-r
-    a*v≤L*r ∧ L*r-a*v<2*L ∧ (L*r-a*v)%2=v%2 := by
+    a*v ≤ L*r ∧ L*r-a*v < 2*L ∧ (L*r-a*v)%2=v%2 := by
   dsimp only
   obtain ⟨h0,h1,h2⟩ := SquareGroupedArithmetic.slack_bounds (2*s+1) m (by omega) hm
   let a := 2*s+1
   let L := 2*m-2
   let r := expected a m
   let v := m*m-r
-  change a*v≤r*L at h0
-  change r*L-a*v<a+L at h1
+  change a*v ≤ r*L at h0
+  change r*L-a*v < a+L at h1
   change (r*L-a*v)%2=(a*v)%2 at h2
   have ha : a%2=1 := by dsimp [a]; omega
   have H : (a*v)%2=v%2 := by rw [Nat.mul_mod,ha,one_mul,Nat.mod_mod]
   rw [H] at h2
-  have hL : a≤L := by dsimp [a,L]; omega
-  change a*v≤L*r ∧ L*r-a*v<2*L ∧ (L*r-a*v)%2=v%2
+  have hL : a ≤ L := by dsimp [a,L]; omega
+  change a*v ≤ L*r ∧ L*r-a*v < 2*L ∧ (L*r-a*v)%2=v%2
   rw [Nat.mul_comm L r]
   exact ⟨h0,by omega,h2⟩
 
-theorem avg_eq (a m : ℕ) (hm : 2≤m) :
+theorem avg_eq (a m : ℕ) (hm : 2 ≤ m) :
     2*((m*m-expected a m:ℕ):ℚ)/((2*m-2:ℕ):ℚ)=avg a m := by
   have hL : ((2*m-2:ℕ):ℚ)=2*((m:ℚ)-1) := by
-    rw [Nat.cast_sub (by omega : 2≤2*m)]
+    rw [Nat.cast_sub (by omega : 2 ≤ 2*m)]
     push_cast
     ring
   unfold avg
   rw [hL]
-  have hm' : (2:ℚ)≤m := by exact_mod_cast hm
+  have hm' : (2:ℚ) ≤ m := by exact_mod_cast hm
   field_simp
   <;> ring
 
@@ -416,6 +416,8 @@ theorem even (w : Band) (s m G : ℕ) (R : Region w (2*s) m G) :
   have hq : 0 < q := by dsimp [q]; omega
   obtain ⟨_,_,_,ht,hδ⟩ := EvenFixedAllocation.rank_data s m (by omega) hm
   have hG : 1 ≤ G := by rcases R.group with h|h <;> omega
+  have hH : 0 < H := by dsimp [H]; have hg := R.group; omega
+  have hneed : 2*G-1 ≤ H+1 := by dsimp [H]; have hg := R.group; omega
   have hP : ∀ c,Packed (P c) c G := packing_ok R.group
   have h0 : P 0=fun _ => 0 := packing_zero R.group
   have hfacts (i : Fin s) (j : ℕ) :
@@ -428,7 +430,7 @@ theorem even (w : Band) (s m G : ℕ) (R : Region w (2*s) m G) :
       rw [Nat.cast_sub (by omega : 1 ≤ m),Nat.cast_one]
     rw [hQc] at hl hh
     have hB := EvenFixedAllocation.carry_lt s q v j hq
-    exact pair_facts R hl hh (pack_bound R (by dsimp [q] at hB; omega))
+    exact pair_facts R hl hh (pack_bound R (show EvenFixedAllocation.halfCarry s q v j ≤ m-1 from hB.le))
   have hmarks (i : Fin s) : marks C i=EvenFixedAllocation.marksAt s q r v i.val :=
     EvenFixedAllocation.marks_eq s q r v P i (hfacts i i.val).fit
   apply EvenCountSchedule.bounded_of_numeric C m (fun _ => G) (fun _ => G)
@@ -440,12 +442,14 @@ theorem even (w : Band) (s m G : ℕ) (R : Region w (2*s) m G) :
     obtain ⟨hB,hS⟩ := EvenFixedAllocation.outgoing_eq s q r v P G hP h0 i
     obtain ⟨hin,hout⟩ := EvenFixedAllocation.boundsOf s q r v P G hG hP i
     have hcarry := EvenFixedAllocation.carry_budget s q r v i.val hq i.isLt ht
-    unfold EvenCountSchedule.numeric
-    simp only [hmarks i,hB,EvenFixedAllocation.incoming_eq s q r v P G hP,hS]
+    change numeric (EvenFixedAllocation.countsOf s q r v P) m i G G H
+    unfold numeric
+    simp only [EvenFixedAllocation.marks_eq s q r v P i (hfacts i i.val).fit,hB,
+      EvenFixedAllocation.incoming_eq s q r v P G hP,hS]
     have hL : 2*m-2=2*q := by dsimp [q]; omega
     rw [hL]
-    exact ⟨F.own,F.out,hin,hout,F.carrier,hcarry,by dsimp [H]; omega,
-      F.rank,by dsimp [H]; omega,Or.inr (Or.inl F.closed)⟩
+    exact ⟨F.own,F.out,hin,hout,F.carrier,hcarry,hH,
+      F.rank,hneed,Or.inr (Or.inl F.closed)⟩
 
 theorem odd (hT : OddHeadScheduleIntegration.NormalizedOvermark)
     (w : Band) (s m G : ℕ) (R : Region w (2*s+1) m G) :
@@ -470,7 +474,7 @@ theorem odd (hT : OddHeadScheduleIntegration.NormalizedOvermark)
   have hweight (j : ℕ) :
       (weight (P (OddFixedAllocation.half s L v j)):ℚ) ≤ w.b*m+w.C := by
     have hh := OddFixedAllocation.half_le s L v j hL hLe
-    exact pack_bound R (by dsimp [L] at hh; omega)
+    exact pack_bound R (by change OddFixedAllocation.half s L v j ≤ m-1; dsimp [L] at hh ⊢; omega)
   have havg := avg_eq a m (by omega)
   change 2*(v:ℚ)/L=avg a m at havg
   have hfacts (i : Fin s) (hi : 0 < i.val) (j : ℕ) :
@@ -519,8 +523,8 @@ theorem odd (hT : OddHeadScheduleIntegration.NormalizedOvermark)
     change OddCountSchedule.pairNumeric C m i G G H
     unfold OddCountSchedule.pairNumeric
     simp only [hmarks i,hB,hS,OddFixedAllocation.incoming_eq s L r v P G hP]
-    exact ⟨F.own,F.out,hin,hout,F.carrier,hcarry,by dsimp [H]; omega,
-      F.rank,by dsimp [H]; omega,Or.inr (Or.inl F.closed)⟩
+    exact ⟨F.own,F.out,hin,hout,F.carrier,hcarry,hH,
+      F.rank,hneed,Or.inr (Or.inl F.closed)⟩
 
 theorem bounded (hT : OddHeadScheduleIntegration.NormalizedOvermark)
     (w : Band) (a m G : ℕ) (R : Region w a m G) : BoundedSquare a m := by
@@ -535,8 +539,9 @@ theorem region0 (a m : ℕ) (ha : 23 ≤ a) (hm : a ≤ m)
     (hup : (m:ℚ) ≤ (2/1)*a) :
     Region band0 a m 4 := by
   have haQ : (23:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid0,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid0,by omega,hm,haQ,hlo,by norm_num [band0],by norm_num [band0],?_,?_,
+    by norm_num [band0],by decide,by norm_num [band0],by norm_num [band0],
+    by norm_num [band0],by norm_num [band0],by norm_num [band0]⟩
   · norm_num [band0]
     linarith only [hlo]
   · norm_num [band0]
@@ -547,8 +552,9 @@ theorem region1 (a m : ℕ) (ha : 29 ≤ a) (hm : a ≤ m)
     (hup : (m:ℚ) ≤ (17/10)*a) :
     Region band1 a m 5 := by
   have haQ : (29:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid1,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid1,by omega,hm,haQ,hlo,by norm_num [band1],by norm_num [band1],?_,?_,
+    by norm_num [band1],by decide,by norm_num [band1],by norm_num [band1],
+    by norm_num [band1],by norm_num [band1],by norm_num [band1]⟩
   · norm_num [band1]
     linarith only [hlo]
   · norm_num [band1]
@@ -558,8 +564,9 @@ theorem region2 (a m : ℕ) (ha : 19 ≤ a) (hm : a ≤ m)
     (hlo : (27/10:ℚ)*a ≤ m) :
     Region band2 a m 4 := by
   have haQ : (19:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid2,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid2,by omega,hm,haQ,hlo,by norm_num [band2],by norm_num [band2],?_,?_,
+    by norm_num [band2],by decide,by norm_num [band2],by norm_num [band2],
+    by norm_num [band2],by norm_num [band2],by norm_num [band2]⟩
   · norm_num [band2]
     linarith only [hlo]
   · norm_num [band2]
@@ -571,8 +578,9 @@ theorem region3 (a m : ℕ) (ha : 21 ≤ a) (hm : a ≤ m)
     (hup : (m:ℚ) ≤ (2/1)*a) :
     Region band3 a m 4 := by
   have haQ : (21:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid3,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid3,by omega,hm,haQ,hlo,by norm_num [band3],by norm_num [band3],?_,?_,
+    by norm_num [band3],by decide,by norm_num [band3],by norm_num [band3],
+    by norm_num [band3],by norm_num [band3],by norm_num [band3]⟩
   · norm_num [band3]
     linarith only [hlo]
   · norm_num [band3]
@@ -582,8 +590,9 @@ theorem region4 (a m : ℕ) (ha : 17 ≤ a) (hm : a ≤ m)
     (hlo : (11/2:ℚ)*a ≤ m) :
     Region band4 a m 4 := by
   have haQ : (17:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid4,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid4,by omega,hm,haQ,hlo,by norm_num [band4],by norm_num [band4],?_,?_,
+    by norm_num [band4],by decide,by norm_num [band4],by norm_num [band4],
+    by norm_num [band4],by norm_num [band4],by norm_num [band4]⟩
   · norm_num [band4]
     linarith only [hlo]
   · norm_num [band4]
@@ -595,8 +604,9 @@ theorem region5 (a m : ℕ) (ha : 30 ≤ a) (hm : a ≤ m)
     (hup : (m:ℚ) ≤ (13/10)*a) :
     Region band5 a m 5 := by
   have haQ : (30:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid5,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid5,by omega,hm,haQ,hlo,by norm_num [band5],by norm_num [band5],?_,?_,
+    by norm_num [band5],by decide,by norm_num [band5],by norm_num [band5],
+    by norm_num [band5],by norm_num [band5],by norm_num [band5]⟩
   · norm_num [band5]
     linarith only [hlo]
   · norm_num [band5]
@@ -607,8 +617,9 @@ theorem region6 (a m : ℕ) (ha : 28 ≤ a) (hm : a ≤ m)
     (hup : (m:ℚ) ≤ (17/10)*a) :
     Region band6 a m 5 := by
   have haQ : (28:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid6,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid6,by omega,hm,haQ,hlo,by norm_num [band6],by norm_num [band6],?_,?_,
+    by norm_num [band6],by decide,by norm_num [band6],by norm_num [band6],
+    by norm_num [band6],by norm_num [band6],by norm_num [band6]⟩
   · norm_num [band6]
     linarith only [hlo]
   · norm_num [band6]
@@ -619,8 +630,9 @@ theorem region7 (a m : ℕ) (ha : 27 ≤ a) (hm : a ≤ m)
     (hup : (m:ℚ) ≤ (17/10)*a) :
     Region band7 a m 5 := by
   have haQ : (27:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid7,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid7,by omega,hm,haQ,hlo,by norm_num [band7],by norm_num [band7],?_,?_,
+    by norm_num [band7],by decide,by norm_num [band7],by norm_num [band7],
+    by norm_num [band7],by norm_num [band7],by norm_num [band7]⟩
   · norm_num [band7]
     linarith only [hlo]
   · norm_num [band7]
@@ -630,8 +642,9 @@ theorem region8 (a m : ℕ) (ha : 20 ≤ a) (hm : a ≤ m)
     (hlo : (11/5:ℚ)*a ≤ m) :
     Region band8 a m 4 := by
   have haQ : (20:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid8,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid8,by omega,hm,haQ,hlo,by norm_num [band8],by norm_num [band8],?_,?_,
+    by norm_num [band8],by decide,by norm_num [band8],by norm_num [band8],
+    by norm_num [band8],by norm_num [band8],by norm_num [band8]⟩
   · norm_num [band8]
     linarith only [hlo]
   · norm_num [band8]
@@ -642,8 +655,9 @@ theorem region9 (a m : ℕ) (ha : 18 ≤ a) (hm : a ≤ m)
     (hlo : (71/20:ℚ)*a ≤ m) :
     Region band9 a m 4 := by
   have haQ : (18:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid9,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid9,by omega,hm,haQ,hlo,by norm_num [band9],by norm_num [band9],?_,?_,
+    by norm_num [band9],by decide,by norm_num [band9],by norm_num [band9],
+    by norm_num [band9],by norm_num [band9],by norm_num [band9]⟩
   · norm_num [band9]
     linarith only [hlo]
   · norm_num [band9]
@@ -655,8 +669,9 @@ theorem region10 (a m : ℕ) (ha : 31 ≤ a) (hm : a ≤ m)
     (hup : (m:ℚ) ≤ (23/20)*a) :
     Region band10 a m 5 := by
   have haQ : (31:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid10,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid10,by omega,hm,haQ,hlo,by norm_num [band10],by norm_num [band10],?_,?_,
+    by norm_num [band10],by decide,by norm_num [band10],by norm_num [band10],
+    by norm_num [band10],by norm_num [band10],by norm_num [band10]⟩
   · norm_num [band10]
     linarith only [hlo]
   · norm_num [band10]
@@ -667,8 +682,9 @@ theorem region11 (a m : ℕ) (ha : 25 ≤ a) (hm : a ≤ m)
     (hup : (m:ℚ) ≤ (17/10)*a) :
     Region band11 a m 4 := by
   have haQ : (25:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid11,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid11,by omega,hm,haQ,hlo,by norm_num [band11],by norm_num [band11],?_,?_,
+    by norm_num [band11],by decide,by norm_num [band11],by norm_num [band11],
+    by norm_num [band11],by norm_num [band11],by norm_num [band11]⟩
   · norm_num [band11]
     linarith only [hlo]
   · norm_num [band11]
@@ -679,8 +695,9 @@ theorem region12 (a m : ℕ) (ha : 29 ≤ a) (hm : a ≤ m)
     (hup : (m:ℚ) ≤ (13/10)*a) :
     Region band12 a m 5 := by
   have haQ : (29:ℚ) ≤ a := by exact_mod_cast ha
-  refine ⟨valid12,by omega,hm,haQ,hlo,by decide,by decide,?_,?_,
-    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  refine ⟨valid12,by omega,hm,haQ,hlo,by norm_num [band12],by norm_num [band12],?_,?_,
+    by norm_num [band12],by decide,by norm_num [band12],by norm_num [band12],
+    by norm_num [band12],by norm_num [band12],by norm_num [band12]⟩
   · norm_num [band12]
     linarith only [hlo]
   · norm_num [band12]

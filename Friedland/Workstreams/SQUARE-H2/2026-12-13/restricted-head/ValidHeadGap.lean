@@ -88,12 +88,12 @@ theorem valid_head_gap (s m : ℕ) (hs : 0 < s)
   have hlo : (a:ℤ)*m*m ≤ ((a:ℤ)+L)*r := by exact_mod_cast hrlow
   have hhi : ((a:ℤ)+L)*r<(a:ℤ)*m*m+((a:ℤ)+L) := by exact_mod_cast hrhigh
   rw [hL, ← add_sub_assoc] at hlo hhi
-  have haeq : (a:ℤ)-3=2*(n:ℤ) := by dsimp [a]; push_cast; ring
+  have haeq : (a:ℤ)-3=2*(n:ℤ) := by dsimp [a]; ring
   have hbudget : (k:ℤ)*(2*m-2) ≤ (r:ℤ)*(2*m-2)-((a:ℤ)-3)*((m:ℤ)*m-r) := by
     rw [haeq]
     nlinarith only [hbc]
   have hg := HeadGap.head_gap (a:ℤ) (m:ℤ) (r:ℤ) (k:ℤ)
-    (by dsimp [a]; push_cast; omega) (by exact_mod_cast hm)
+    (by dsimp [a]; omega) (by exact_mod_cast hm)
     (by positivity) hlo hhi hbudget
   have hcast : ((a-5:ℕ):ℤ)=(a:ℤ)-5 := by
     rw [Nat.cast_sub (by dsimp [a]; omega),Nat.cast_ofNat]
