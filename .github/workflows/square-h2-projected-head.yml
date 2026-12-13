@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/projected-head/**'
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/projected-border/**'
       - '.github/workflows/square-h2-projected-head.yml'
   workflow_dispatch:
 permissions:
@@ -54,9 +55,15 @@ jobs:
           cp "$INTEGRATION/ProjectedHead.lean" "$dest"
           /usr/bin/time -v timeout 30m lake build --wfail "+$module" 2>&1 | tee "$evidence/build.log"
           /usr/bin/time -v timeout 30m lake env leanchecker "$module" 2>&1 | tee "$evidence/kernel.log"
-          printf 'import %s\n' "$module" > "$RUNNER_TEMP/TransferAxioms.lean"
+          border="$prefix.SimplifiedSubmissionProjectedBorder"
+          borderFile="$dir/SimplifiedSubmissionProjectedBorder.lean"
+          test ! -e "$borderFile"
+          cp "$INTEGRATION/../projected-border/ProjectedBorder.lean" "$borderFile"
+          /usr/bin/time -v timeout 30m lake build --wfail "+$border" 2>&1 | tee "$evidence/border-build.log"
+          /usr/bin/time -v timeout 30m lake env leanchecker "$border" 2>&1 | tee "$evidence/border-kernel.log"
+          printf 'import %s\n' "$border" > "$RUNNER_TEMP/TransferAxioms.lean"
           names=()
-          for decl in ProjectedHead.eval_project ProjectedHead.projected_injective ProjectedHead.test_actual ProjectedHead.actual_zero ProjectedHead.mixed_actual ProjectedHead.rows_actual ProjectedHead.joint_of_rows ProjectedHead.bounded_of_rows; do
+          for decl in ProjectedHead.eval_project ProjectedHead.projected_injective ProjectedHead.test_actual ProjectedHead.actual_zero ProjectedHead.mixed_actual ProjectedHead.rows_actual ProjectedHead.joint_of_rows ProjectedHead.bounded_of_rows ProjectedBorder.expand ProjectedBorder.linear_radial ProjectedBorder.linear_mixed ProjectedBorder.two_stage ProjectedBorder.forced ProjectedBorder.recover_zero ProjectedBorder.rows_zero ProjectedBorder.bounded_of_core; do
             name="$prefix.$decl"
             names+=("$name")
             printf '#print axioms %s\n' "$name" >> "$RUNNER_TEMP/TransferAxioms.lean"
@@ -65,6 +72,7 @@ jobs:
           python3 "$SOURCE/audit_axioms.py" "$evidence/axioms.log" "${names[@]}"
           printf '%s\n' "$GITHUB_SHA" > "$evidence/commit.txt"
           git rev-parse "HEAD:$INTEGRATION/ProjectedHead.lean" > "$evidence/source-blob.txt"
+          git rev-parse "HEAD:Friedland/Workstreams/SQUARE-H2/2026-12-13/projected-border/ProjectedBorder.lean" > "$evidence/border-blob.txt"
           echo PROJECTED_HEAD_STRICT_OK
       - uses: actions/upload-artifact@v4
         if: always()

@@ -20,7 +20,8 @@ OVERLAYS = dict(CrossKernel="submission-kernel",
                 FieldPolynomialTransfer="modular-polynomial-transfer",
                 LiteralParameterGlue="literal-parameter-glue",
                 LiteralAdaptedEquations="literal-adapted-equations",
-                ProjectedHead="projected-head")
+                ProjectedHead="projected-head",
+                ProjectedBorder="projected-border")
 CAP = 512 * 1024
 
 
@@ -61,7 +62,7 @@ def rectangular():
     return "\n".join(lines)+"\n"
 
 
-def square(head):
+def square(head, border=False):
     bodies = {}
     visiting = set()
 
@@ -87,7 +88,7 @@ def square(head):
         bodies[name] = "\n".join(block+["", "end"])+"\n"
         visiting.remove(name)
 
-    visit(PREFIX + ("ProjectedHead" if head else "SubmissionEndpoint"))
+    visit(PREFIX + ("ProjectedBorder" if border else "ProjectedHead" if head else "SubmissionEndpoint"))
     body = "import Mathlib\n" + "".join(bodies.values())
     if not head:
         for old, new in [("«prefix»", "cumulativeCount"),
@@ -101,10 +102,11 @@ def square(head):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["rect", "square-head", "square-endpoint"])
+    parser.add_argument("mode", choices=["rect", "square-head", "square-border", "square-endpoint"])
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    body = rectangular() if args.mode == "rect" else square(args.mode == "square-head")
+    body = rectangular() if args.mode == "rect" else square(
+        args.mode != "square-endpoint", args.mode == "square-border")
     if "theorem OMA.solution" in body:
         raise ValueError("unexpected official claim")
     if "proofs" in args.output.resolve().parts or args.output.suffix != ".lean":
