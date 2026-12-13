@@ -11,6 +11,8 @@ on:
       - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_16Part*PackedData.lean'
       - 'ResearchVerification/Friedland/SquareH2/ReducedCoverStripes.lean'
       - 'ResearchVerification/Friedland/SquareH2/ReducedIndexChunks.lean'
+      - 'ResearchVerification/Friedland/SquareH2/TorusAnchor13_258DirectCross.lean'
+      - 'ResearchVerification/Friedland/SquareH2/TorusAnchor13_258Input.lean'
       - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_76Shape*.lean'
       - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_76Rank*.lean'
       - 'ResearchVerification/Friedland/SquareH2/EvenSeeded10_77Shape*.lean'
@@ -70,7 +72,7 @@ jobs:
       # The common coverage lemma was a measured single-point failure for
       # all compact shape jobs. Check it once before starting that matrix.
       - name: Install Lean for shared coverage prerequisite
-        if: ${{ contains(steps.select.outputs.checks, '"module":"ReducedCoverStripes"') || contains(steps.select.outputs.checks, '"module":"ReducedIndexChunks"') }}
+        if: ${{ contains(steps.select.outputs.checks, '"module":"ReducedCoverStripes"') || contains(steps.select.outputs.checks, '"module":"ReducedIndexChunks"') || contains(steps.select.outputs.checks, '"module":"TorusAnchor13_258DirectCross"') }}
         uses: leanprover/lean-action@v1.7.1
         with:
           auto-config: 'false'
@@ -80,7 +82,7 @@ jobs:
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
       - name: Strict shared coverage prerequisite
-        if: ${{ contains(steps.select.outputs.checks, '"module":"ReducedCoverStripes"') || contains(steps.select.outputs.checks, '"module":"ReducedIndexChunks"') }}
+        if: ${{ contains(steps.select.outputs.checks, '"module":"ReducedCoverStripes"') || contains(steps.select.outputs.checks, '"module":"ReducedIndexChunks"') || contains(steps.select.outputs.checks, '"module":"TorusAnchor13_258DirectCross"') }}
         env:
           LEAN_NUM_THREADS: '1'
           SELECTED_CHECKS: ${{ steps.select.outputs.checks }}
@@ -88,13 +90,15 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          for helper in ReducedCoverStripes ReducedIndexChunks; do
+          for helper in ReducedCoverStripes ReducedIndexChunks TorusAnchor13_258DirectCross; do
             module="ResearchVerification.Friedland.SquareH2.$helper"
             case "$helper" in
               ReducedCoverStripes)
                 if [[ "$SELECTED_CHECKS" != *'"module":"ReducedCoverStripes"'* ]]; then continue; fi ;;
               ReducedIndexChunks)
                 if [[ "$SELECTED_CHECKS" != *'"module":"ReducedIndexChunks"'* ]]; then continue; fi ;;
+              TorusAnchor13_258DirectCross)
+                if [[ "$SELECTED_CHECKS" != *'"module":"TorusAnchor13_258DirectCross"'* ]]; then continue; fi ;;
             esac
             lake build --wfail "+$module"
             lake env leanchecker "$module"

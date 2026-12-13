@@ -112,7 +112,7 @@ def describe(repo,name):
     if len(ds)>128: raise ValueError('too many declarations '+name)
     return {'module':name,'namespace':ns[0][len(PREFIX):],
             'declarations':' '.join(ds),
-            'resource':bool(re.search(r'(?:Rank\d*|Shape\d*|PackedCheck\d+|FastChecks|CompactLayout|Input)$',name))}
+            'resource':bool(re.search(r'(?:Rank\d*|Shape\d*|PackedCheck\d+|FastChecks|CompactLayout|Input|CrossTile\d+)$',name))}
 
 def changed_push_checks(repo):
     """Prefer exact changed public check modules over the fallback pilot."""
@@ -145,6 +145,12 @@ def changed_push_checks(repo):
             for name in names: describe(repo,name)
             return names
         result=[]
+        if any(source_path(PREFIX+x) in changed.splitlines()
+               for x in ('TorusAnchor13_258DirectCross','TorusAnchor13_258Input')):
+            targets=['TorusAnchor13_258DirectCross','TorusAnchor13_258CrossTile00',
+                     'TorusAnchor13_258CrossTile01','TorusAnchor13_258CrossTile02']
+            for name in targets: describe(repo,name)
+            return targets
         # Replay the changed finite-index helper alone before expensive
         # dependent certificate repairs. No stale receipt may count.
         if source_path(PREFIX+'ReducedIndexChunks') in changed.splitlines():
