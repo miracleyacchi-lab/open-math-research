@@ -325,7 +325,7 @@ theorem left_stack_full_rank (s : G → ℕ) (e : N ≃ Index s 1)
 end Chart
 
 section BlockPreservation
-variable {I J : Type} [Fintype I] [Fintype J]
+variable {I J : Type} [Fintype I]
 
 /-- If a block-diagonal matrix has independent rows, adding entries
 only from low rows to high columns preserves independence. This is

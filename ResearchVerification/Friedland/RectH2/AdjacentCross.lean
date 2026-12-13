@@ -76,6 +76,14 @@ theorem plane_cross_three :
     have h11 := hr 2 1
     norm_num [Matrix.mulVec,dotProduct,Matrix.transpose_apply,crossMatrix,
       Fintype.sum_prod_type,Fin.sum_univ_succ,x,y,x'] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
+    have hn12 : (1 : Fin 3)≠2 := by decide
+    have hn20 : (2 : Fin 3)≠0 := by decide
+    have hn21 : (2 : Fin 3)≠1 := by decide
+    simp only [hn12,hn20,hn21,if_false,zero_add,add_zero] at h2 h3 h4 h5
+    have v101 : vecCons (1:ℂ) (vecCons 0 (fun _ : Fin 1 => 1)) (2:Fin 3)=1 := by rfl
+    have v110 : vecCons (1:ℂ) (vecCons 1 (fun _ : Fin 1 => 0)) (2:Fin 3)=0 := by rfl
+    have v011 : vecCons (0:ℂ) (vecCons 1 (fun _ : Fin 1 => 1)) (2:Fin 3)=1 := by rfl
+    simp only [v101,v110,v011,one_mul,zero_mul,zero_add,add_zero] at h10 h11
     have z000 : F (0,0,0)=0 := by linear_combination h0
     have z001 : F (0,0,1)=0 := by linear_combination h1
     have z010 : F (0,1,0)=0 := by linear_combination -h0-h2+h6+h7

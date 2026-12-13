@@ -139,10 +139,10 @@ definitionally with the two triangular evaluation charts. -/
 abbrev binaryLength : A ⊕ G → ℕ := Sum.elim (fun _ => 1) (fun _ => 0)
 
 abbrev highInput (a : A) : WeightedMoments.Input (binaryLength (A:=A) (G:=G)) :=
-  ⟨.inl a,⟨0,by change 0 < 1; decide⟩⟩
+  ⟨.inl a,(0 : Fin 1)⟩
 
 abbrev lowOutput (g : G) : WeightedMoments.Output (binaryLength (A:=A) (G:=G)) :=
-  ⟨.inr g,⟨0,by change 0 < 1; decide⟩⟩
+  ⟨.inr g,(0 : Fin 1)⟩
 
 variable [Fintype A] [Fintype G] [Fintype B] [Fintype D]
   [DecidableEq A] [DecidableEq G] [DecidableEq B] [DecidableEq D]
@@ -157,18 +157,41 @@ theorem floor_zero_high_block
     (X : Matrix (WeightedMoments.Input s) (WeightedMoments.Output t) ℂ)
     (hX : paired s t X=0) (a : A) (b : B) (j : Fin 2) :
     X (highInput (G:=G) a) ⟨.inl b,j⟩=0 := by
-  have hk := (paired_zero_iff s t X).mp hX (.inl a) (.inl b)
-  change (CanonicalMatrix.pair 1 1).mulVec (block s t X (.inl a) (.inl b))=0 at hk
-  have h := (CanonicalMatrix.kernel_iff 1 1 _).mp hk
-  have h0 := h 0 (by omega) 0 (by omega)
-  have h1 := h 0 (by omega) 1 (by omega)
-  have hz0 : X (highInput (G:=G) a) ⟨.inl b,0⟩=0 := by
-    simpa [CanonicalMatrix.pad,block,highInput] using h0
-  have hz1 : X (highInput (G:=G) a) ⟨.inl b,1⟩=0 := by
-    simpa [CanonicalMatrix.pad,block,highInput] using h1
-  fin_cases j
-  · exact hz0
-  · exact hz1
+  let u := highInput (G:=G) a
+  let v := highInput (G:=D) b
+  have hlow : ∀ i : WeightedMoments.Input s,
+      WeightedMoments.low s u ≠ WeightedMoments.high s i := by
+    intro i he
+    have hh := congrArg (fun q : WeightedMoments.Output s => q.2.val) he
+    change 0=i.2.val+1 at hh
+    omega
+  have hhigh : ∀ i : WeightedMoments.Input s,
+      WeightedMoments.high s u ≠ WeightedMoments.low s i := by
+    rintro ⟨g,i⟩ he
+    have hg : (Sum.inl a : A ⊕ G)=g :=
+      congrArg (fun q : WeightedMoments.Output s => q.1) he
+    subst g
+    have hh := congrArg (fun q : WeightedMoments.Output s => q.2.val) he
+    change 1=i.val at hh
+    have hi : i.val<1 := i.isLt
+    omega
+  have h0 := congrArg (fun M : Matrix (WeightedMoments.Output s) (WeightedMoments.Input t) ℂ =>
+    M (WeightedMoments.low s u) v) hX
+  change paired s t X (WeightedMoments.low s u) v=0 at h0
+  rw [paired,Matrix.add_apply,right_select,right_select,
+    left_select _ _ (low_injective s),left_outside _ _ _ hlow,add_zero] at h0
+  have h1 := congrArg (fun M : Matrix (WeightedMoments.Output s) (WeightedMoments.Input t) ℂ =>
+    M (WeightedMoments.high s u) v) hX
+  change paired s t X (WeightedMoments.high s u) v=0 at h1
+  rw [paired,Matrix.add_apply,right_select,right_select,
+    left_outside _ _ _ hhigh,left_select _ _ (high_injective s),zero_add] at h1
+  by_cases hj : j.val=0
+  · have he : j=(0:Fin 2) := Fin.ext hj
+    subst j
+    exact h0
+  · have he : j=(1:Fin 2) := Fin.ext (by have hi := j.isLt; omega)
+    subst j
+    exact h1
 
 /-- The low-left/high-right projected output is the actual
 first-stage cokernel block: both insertion maps vanish there. -/
@@ -180,13 +203,17 @@ theorem floor_zero_cokernel_entry
       lowOutput (A:=A) g ≠ WeightedMoments.low s i := by
     rintro ⟨a,i⟩ he
     rcases a with a|a
-    · exact Sum.noConfusion (congrArg (fun q : WeightedMoments.Output s => q.1) he)
+    · have hg : (Sum.inr g : A ⊕ G)=Sum.inl a :=
+        congrArg (fun q : WeightedMoments.Output s => q.1) he
+      cases hg
     · exact Fin.elim0 i
   have hh : ∀ i : WeightedMoments.Input s,
       lowOutput (A:=A) g ≠ WeightedMoments.high s i := by
     rintro ⟨a,i⟩ he
     rcases a with a|a
-    · exact Sum.noConfusion (congrArg (fun q : WeightedMoments.Output s => q.1) he)
+    · have hg : (Sum.inr g : A ⊕ G)=Sum.inl a :=
+        congrArg (fun q : WeightedMoments.Output s => q.1) he
+      cases hg
     · exact Fin.elim0 i
   rw [paired,Matrix.add_apply,right_select,right_select,
     left_outside X _ _ hl,left_outside X _ _ hh,add_zero]
