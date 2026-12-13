@@ -629,10 +629,67 @@ def audit(log, decls):
     return results
 
 
+def build_plan(root, registry):
+    """Derive the current DAG and audit inventory from active Lean sources."""
+    directory = root / PREFIX.rstrip(".").replace(".", "/")
+    sources = {p.stem: p for p in sorted(directory.glob("*.lean"))}
+    baseline = {m[0]: m for m in registry}
+    missing = sorted(set(baseline) - set(sources))
+    if missing:
+        raise ValueError("missing registered modules: " + ", ".join(missing))
+    records = {}
+    for name, path in sources.items():
+        if path.is_symlink():
+            raise ValueError("refuse symlinked Lean source: " + str(path))
+        src = path.read_text(encoding="utf-8")
+        namespaces = re.findall(r"(?m)^namespace\s+([A-Za-z0-9_'.]+)\s*$", src)
+        ns = baseline[name][1] if name in baseline else PREFIX + name
+        if ns not in namespaces:
+            raise ValueError("missing expected namespace: " + name + " / " + ns)
+        decls = list(baseline[name][2]) if name in baseline else []
+        for item in re.findall(r"(?m)^[ \t]*#print[ \t]+axioms[ \t]+([^\n]+)", src):
+            item = item.strip()
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", item):
+                raise ValueError("unrecognized axiom declaration: " + name + " / " + item)
+            if item.startswith(ns + "."):
+                item = item[len(ns) + 1:]
+            elif item.startswith("ResearchVerification."):
+                raise ValueError("unexpected audit namespace: " + name + " / " + item)
+            if item not in decls:
+                decls.append(item)
+        if not decls:
+            raise ValueError("module has no axiom audit targets: " + name)
+        deps = []
+        for imports in re.findall(r"(?m)^import[ \t]+([^\n]+)", src):
+            for imp in imports.split("--", 1)[0].split():
+                if imp.startswith(PREFIX):
+                    dep = imp[len(PREFIX):]
+                    if dep not in sources:
+                        raise ValueError("missing active import: " + name + " -> " + dep)
+                    if dep not in deps:
+                        deps.append(dep)
+        records[name] = (name, ns, decls, deps)
+    ordered, active, done = [], set(), set()
+    def visit(name):
+        if name in done:
+            return
+        if name in active:
+            raise ValueError("cyclic RECT-H2 imports at " + name)
+        active.add(name)
+        for dep in records[name][3]:
+            visit(dep)
+        active.remove(name)
+        done.add(name)
+        ordered.append(records[name])
+    for name in list(baseline) + sorted(set(sources) - set(baseline)):
+        visit(name)
+    return ordered
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--module", choices=[m[0] for m in MODULES], action="append")
+    parser.add_argument("--module", action="append", help="active module (with actual dependency closure)")
     args = parser.parse_args()
     root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"],
                                       text=True).strip())
@@ -651,26 +708,35 @@ def main():
     if execute([sys.executable, "scripts/lean_preflight.py", "--json"],
                out / "preflight.log", env):
         raise SystemExit("active source inventory preflight failed")
-    selected = set(args.module or [m[0] for m in MODULES])
+    try:
+        plan = build_plan(root, MODULES)
+    except ValueError as err:
+        raise SystemExit(str(err)) from err
+    selected = set(args.module or [m[0] for m in plan])
+    unknown = selected - {m[0] for m in plan}
+    if unknown:
+        raise SystemExit("unknown module(s): " + ", ".join(sorted(unknown)))
     if args.module:
         changed = True
         while changed:
             old = set(selected)
-            for name, _, _, deps in MODULES:
+            for name, _, _, deps in plan:
                 if name in selected:
                     selected.update(deps)
             changed = old != selected
     report = {"commit": head, "route": "RECT-H2", "modules": {},
+              "planned_modules": [m[0] for m in plan if m[0] in selected],
               "unconditional_endpoint": "not implemented",
               "official_status": "not submitted"}
     def save():
         (out / "report.json").write_text(json.dumps(report, indent=2) + "\n",
                                          encoding="utf-8")
-    for name, namespace, decls, deps in MODULES:
+    for name, namespace, decls, deps in plan:
         if name not in selected:
             continue
         module = PREFIX + name
-        record = {"module": module}
+        record = {"module": module, "direct_imports": deps,
+                  "audit_target_count": len(decls)}
         report["modules"][name] = record
         blocked = [d for d in deps if report["modules"].get(d, {}).get("status") != "kernel_checked"]
         if blocked:
