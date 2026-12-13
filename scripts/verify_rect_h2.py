@@ -587,7 +587,8 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.AdjacentWidth",
     ["reindex_span","cross_swap","width_card","points_card","diagonal","cross","block_span","adjacent_complex","adjacent_exact"],
     ["SharedColumnOpen","AdjacentSeeds"]
-  ]
+  ],
+  ["PoleInterpolation","ResearchVerification.Friedland.RectH2.PoleInterpolation",["constant_residues_zero","interpolation_surjective"],["RationalPoleProjection"]]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
