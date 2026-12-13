@@ -79,7 +79,6 @@ theorem rank_transport (L : Layout) (hm : width L=m) (hk : marks L=m+d)
   let v := fun p i => eval w (vp L E b p i)
   refine ⟨rawPack L hm hk x y z u v,?_⟩
   rw [matrix_eq,Matrix.rank_submatrix,eval_matrix]
-  rfl
 
 open SatelliteRestrictedProviders
 

@@ -42,6 +42,7 @@ theorem local_rank (hCross : CrossProvider) (hJet : JetCrossProvider)
     obtain ⟨w,hw⟩ := SatelliteCrossBlocks.from_blocks hCross L E a b i j hne k l hl'
       hb hc hr hs ep hp
     have H := SatelliteCrossLibrary.profile_card k
+    rw [Nat.mul_assoc 3 (profile k).b (profile k).c] at H
     rw [← hb,← hc,← hr,← hs] at hw
     exact ⟨w,by omega⟩
   | reverse i j hne k hb hc hr hs =>
@@ -49,6 +50,7 @@ theorem local_rank (hCross : CrossProvider) (hJet : JetCrossProvider)
     obtain ⟨w,hw⟩ := SatelliteCrossBlocks.reverse_blocks hCross L E a b i j hne k l hl'
       hb hc hr hs ep hp
     have H := SatelliteCrossLibrary.profile_card k
+    rw [Nat.mul_assoc 3 (profile k).b (profile k).c] at H
     rw [← hb,← hc,← hr,← hs] at hw
     exact ⟨w,by omega⟩
   | micro i j hne u v hwi hwj hmi hmj =>
@@ -98,14 +100,14 @@ theorem rank_of_plan (hCross : CrossProvider) (hJet : JetCrossProvider)
     have hl : l ≤(deficits L s+2)/3 := by
       have H := SatelliteProbeAllocation.count_le c E s.val
       change l ≤ cap D s.val at H
-      rw [cap_at] at H
-      exact H
+      exact H.trans_eq (cap_at D s)
     obtain ⟨w,hw⟩ := local_rank hCross hJet hJoint L ha E a b (P.classify s) l hl
       (SatelliteProbeAllocation.embed c E s.val)
       (fun p => ⟨SatelliteProbeAllocation.source_embed L c E (sectorCount L) P.left s p,
         SatelliteProbeAllocation.source_embed L c E (sectorCount L) P.right s p⟩)
     exact ⟨w,hw⟩
   obtain ⟨w,hw⟩ := global_rank L E a b (need R D E) hlocal
+  change (∑ i : Fin (last+1), need R D E i) ≤ ((matrix L E a b).map (eval w)).rank at hw
   rw [sum_need R D E P.fit hdiv] at hw
   have hr : (∑ i,R i)=3*(width L)^2 := sum_rows L
   have hd : (∑ i,D i)+marks L*(2*width L+1)=3*(width L)^2 :=
