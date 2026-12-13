@@ -64,8 +64,8 @@ theorem valid_head_gap (s m : ℕ) (hs : 0 < s)
       2*v+incoming C i.succ ≤ marks C i.succ*L+nextCarry C i.succ := by
     have H := h.2.2 i.succ (by simp)
     exact H.2.2.2.2.2.1
-  have hsum : (∑ i : Fin n,2*v+incoming C i.succ) ≤
-      ∑ i : Fin n,marks C i.succ*L+nextCarry C i.succ :=
+  have hsum : (∑ i : Fin n, (2*v+incoming C i.succ)) ≤
+      (∑ i : Fin n, (marks C i.succ*L+nextCarry C i.succ)) :=
     Finset.sum_le_sum (fun i _ => hp i)
   simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,
     Fintype.card_fin,nsmul_eq_mul,← Finset.sum_mul] at hsum
@@ -87,7 +87,7 @@ theorem valid_head_gap (s m : ℕ) (hs : 0 < s)
   rw [hL,hv,pow_two] at hbc
   have hlo : (a:ℤ)*m*m ≤ ((a:ℤ)+L)*r := by exact_mod_cast hrlow
   have hhi : ((a:ℤ)+L)*r<(a:ℤ)*m*m+((a:ℤ)+L) := by exact_mod_cast hrhigh
-  rw [hL] at hlo hhi
+  rw [hL, ← add_sub_assoc] at hlo hhi
   have haeq : (a:ℤ)-3=2*(n:ℤ) := by dsimp [a]; push_cast; ring
   have hbudget : (k:ℤ)*(2*m-2) ≤ (r:ℤ)*(2*m-2)-((a:ℤ)-3)*((m:ℤ)*m-r) := by
     rw [haeq]
