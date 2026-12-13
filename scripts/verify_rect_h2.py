@@ -497,6 +497,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.UnequalFloorWitness",
     ["index_card","factor_card","binary_sum","positive_sum","binary_le_one","one_le_positive","binary_positive_witness","unequal_gate","exact_of_four_gates"],
     ["LocalPathWitness","PaperAssembly"]
+  ],
+  [
+    "DenseInverseLift",
+    "ResearchVerification.Friedland.RectH2.DenseInverseLift",
+    ["inverse_divided","inverse_weight","base_recover","projectedSlice_zero","eval_inverseFirst","eval_inversePrimary","exists_inverse_tangent"],
+    ["ConormalFiniteLift"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
