@@ -65,6 +65,115 @@ theorem contraction_dimension (h f N n κ : ℤ)
     rw [max_eq_right (sub_nonneg.mpr H'),min_eq_right H']
     ring
 
+section BalancedIntervals
+
+/-- Counting by floor differences: the actual balanced periodic
+word used in the Fourier/Hall argument, with arbitrary integer start. -/
+def balancedPrefix (p m a : ℤ) : ℤ := (a*p)/m
+
+def balancedCount (p m a l : ℤ) : ℤ :=
+  balancedPrefix p m (a+l)-balancedPrefix p m a
+
+/-- The count of an interval differs from its length times density
+by strictly less than one. The integer inequalities keep the
+denominator explicit, including intervals crossing the cyclic seam. -/
+theorem balanced_count_error (p m a l : ℤ) (hm : 0<m) :
+    l*p-m < balancedCount p m a l*m ∧
+      balancedCount p m a l*m < l*p+m := by
+  have h₁ := Int.ediv_add_emod ((a+l)*p) m
+  have h₂ := Int.ediv_add_emod (a*p) m
+  have h₃ := Int.emod_nonneg ((a+l)*p) (ne_of_gt hm)
+  have h₄ := Int.emod_lt_of_pos ((a+l)*p) hm
+  have h₅ := Int.emod_nonneg (a*p) (ne_of_gt hm)
+  have h₆ := Int.emod_lt_of_pos (a*p) hm
+  unfold balancedCount balancedPrefix
+  constructor <;> nlinarith only [h₁,h₂,h₃,h₄,h₅,h₆]
+
+/-- Each unit interval contains zero or one mark when 0≤p≤m.
+Thus the prefix differences really define a binary balanced word. -/
+theorem balanced_bit (p m a : ℤ) (hm : 0<m) (hp : 0≤p) (hpm : p≤m) :
+    balancedCount p m a 1=0 ∨ balancedCount p m a 1=1 := by
+  have he := balanced_count_error p m a 1 hm
+  simp only [one_mul] at he
+  have hl : 0≤balancedCount p m a 1 := by
+    by_contra! h
+    have h' := mul_le_mul_of_nonneg_right (show balancedCount p m a 1≤ -1 by omega) (le_of_lt hm)
+    nlinarith only [he.1,h',hp]
+  have hu : balancedCount p m a 1≤1 := by
+    by_contra! h
+    have h' := mul_le_mul_of_nonneg_right (show 2≤balancedCount p m a 1 by omega) (le_of_lt hm)
+    nlinarith only [he.2,h',hpm]
+  omega
+
+/-- Telescoping the actual counts along consecutive intervals. -/
+theorem balanced_count_add (p m a l k : ℤ) :
+    balancedCount p m a (l+k)=balancedCount p m a l+balancedCount p m (a+l) k := by
+  unfold balancedCount balancedPrefix
+  rw [← add_assoc]
+  ring
+
+/-- Exactly p marks occur in any complete period. This also proves
+that the count is independent of the starting residue. -/
+theorem balanced_period_count (p m a : ℤ) (hm : 0<m) :
+    balancedCount p m a m=p := by
+  have he := balanced_count_error p m a m hm
+  have hl : p≤balancedCount p m a m := by
+    by_contra! h
+    have h' := mul_le_mul_of_nonneg_right (show balancedCount p m a m≤p-1 by omega) (le_of_lt hm)
+    nlinarith only [he.1,h']
+  have hu : balancedCount p m a m≤p := by
+    by_contra! h
+    have h' := mul_le_mul_of_nonneg_right (show p+1≤balancedCount p m a m by omega) (le_of_lt hm)
+    nlinarith only [he.2,h']
+  omega
+
+/-- The literal binary word is periodic, not merely of the right
+average density. Apply telescoping in both orders. -/
+theorem balanced_count_periodic (p m a l : ℤ) (hm : 0<m) :
+    balancedCount p m (a+m) l=balancedCount p m a l := by
+  have h₁ := balanced_count_add p m a m l
+  have h₂ := balanced_count_add p m a l m
+  rw [balanced_period_count p m a hm] at h₁
+  rw [balanced_period_count p m (a+l) hm] at h₂
+  rw [add_comm l m] at h₂
+  omega
+
+/-- The Hall interval inequality from canonical paper §2(a).
+The smaller density is p/m, the larger is q/n, and s=w-1.
+The width bonus s*q≥n pays for the two strict rounding errors.
+The intervals can start at different residues; no alignment or
+coprimality assumption is necessary. -/
+theorem balanced_hall_interval (p m q n a b l s : ℤ)
+    (hm : 0<m) (hn : 0<n) (hl : 0≤l)
+    (hd : p*n≤q*m) (hs : n≤s*q) :
+    balancedCount p m a l≤balancedCount q n b (l+s) := by
+  have hleft := (balanced_count_error p m a l hm).2
+  have hright := (balanced_count_error q n b (l+s) hn).1
+  have hd' := mul_le_mul_of_nonneg_left hd hl
+  have hs' := mul_le_mul_of_nonneg_right hs (le_of_lt hm)
+  by_contra! h
+  have hgap : balancedCount q n b (l+s)+1≤balancedCount p m a l := by omega
+  -- First compare the integer count of the longer interval against
+  -- l*p/m. The bonus gives the weak inequality without rounding.
+  have hr' := mul_lt_mul_of_pos_right hright hm
+  have hq : l*p*n < balancedCount q n b (l+s)*n*m := by
+    nlinarith only [hr',hd',hs']
+  have hq' : l*p < balancedCount q n b (l+s)*m := by
+    by_contra! hh
+    have hh' := mul_le_mul_of_nonneg_right hh (le_of_lt hn)
+    nlinarith only [hh',hq]
+  have hg := mul_le_mul_of_nonneg_right hgap (le_of_lt hm)
+  nlinarith only [hg,hleft,hq']
+
+end BalancedIntervals
+
+#print axioms balanced_count_error
+#print axioms balanced_bit
+#print axioms balanced_count_add
+#print axioms balanced_period_count
+#print axioms balanced_count_periodic
+#print axioms balanced_hall_interval
+
 #print axioms quotient_at_least_three
 #print axioms template_bounds
 #print axioms high_counts
