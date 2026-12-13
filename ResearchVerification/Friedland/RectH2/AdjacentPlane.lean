@@ -87,7 +87,7 @@ theorem plane_diagonal (a : ℕ) :
     · change T i 1 k=u k i*(k.val:ℂ)+(i.val:ℂ)*(T i 0 k-u k i)
       calc
         T i 1 k=(T i 1 k-(i.val:ℂ)*T i 0 k)+(i.val:ℂ)*T i 0 k := by ring
-        _ = _ := by rw [← hc]; ring
+        _ = _ := by rw [← hc]
 
 #print axioms adjacent_rank
 #print axioms plane_diagonal
