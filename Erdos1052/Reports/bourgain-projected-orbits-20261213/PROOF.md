@@ -1,0 +1,62 @@
+# Subpower complete periods and projected quotient-source bounds (2026-12-13 JST)
+
+M/C/O, paper-level partial results. H2 and both R2 children remain open. Start shared ledger b77b5f74462978e2a3b00345b66448a3aaf61350; compared prior weighted-path-forest-entropy, sublinear-mersenne-cofactor, uniform-binary-quotient, signclass-pair-sieve, canonical-ancestor-low-state and frontier-event-density. Public root and literal H2 (four open children) retrieved this turn. Both e parities, 8|e sibling. Targeted archive review, not worldwide priority or exhaustive audit.
+
+## 1. External theorem and full-cycle obstruction
+
+Use J. Bourgain, Exponential sum estimates over subgroups of Z_q^*, q arbitrary, J. Analyse Math. 97 (2005), 317–355, DOI 10.1007/BF02807410. Exact required result is restated by Bourgain himself in Remarks (2), equation (1), p.351 of Sum–product theorems and exponential sum bounds in residue classes for general modulus, C. R. Acad. Sci. Paris 344 (2007), 349–352, DOI 10.1016/j.crma.2007.01.019, https://comptes-rendus.academie-sciences.fr/mathematique/item/10.1016/j.crma.2007.01.019.pdf . Text and page image checked. For arbitrary q and a multiplicative subgroup H of size >q^eta, every primitive additive character sum is O_eta(|H| q^-delta(eta)), delta>0. Do NOT use the weaker bounded-prime-factor result or assert this for arbitrary incomplete progressions. Original 2005 full text inaccessible through DOI this turn; use author's explicit 2007 restatement.
+
+Consequence: along odd A->infinity with P=ord_A(2)>=A^eta, the coset {-2^i mod A:0<=i<P}, normalized by A, is equidistributed on R/Z. For each fixed nonzero integer t, let g=gcd(t,A), q=A/g. Projection of <2> has size >=P/g, since fibers have size <=g. For sufficiently large A this exceeds q^(eta/2). The additive character t/g is primitive mod q; coset multiplier -1 is a unit. Normalized sums tend to zero by the quoted theorem. Weyl criterion applies. In particular a full orbit missing any fixed nonempty open interval (or meeting it only O(1) times) must have P=O_eta(A^eta) for EVERY eta>0, with constants depending on the interval and eta.
+
+A valid ceiling interval I consists of consecutive positive exponents v with y_v=ceil(2^v/A) even or ordinary prime, and consecutive odd endpoints actual pure binary path vertices. d_v=Ay_v-2^v satisfies 0<d_v<A, d_v=-2^v mod A. Put z_v=d_v/A. Iteration z_(v+1)=2z_v-floor(2z_v), y_(v+1)=2y_v-floor(2z_v). If 5/8<z_v<3/4 and v+1,v+2,v+3 are in I, the next three crossing bits are 101. Hence odd prime labels at v+1,v+3 are consecutive, with h=2. On increasing pure prime path p'=2^h p-1 there are at most two even h: prime 3 can occur only initially; a prime 2 mod3 must use even h and becomes 1 mod3; from 1 mod3 every later h is odd. Thus among the first P phases of any I of length>=P at most 5 hit (5/8,3/4) (two actual h=2 and at most three terminal losses). Contradicts equidistribution if P>=A^eta along an unbounded sequence. Consequently
+ P=O_eta(A^eta) for any complete valid binary ceiling period.
+This part holds for ordinary prime pure low paths of all UPN regardless of the repeated hub alphabet. No bound on A or absolute P.
+
+## 2. Uniform finite-prefix cover
+
+Inherit prior exact weighted pure-word certificate sum_W 2^(-sum h/3)<=C=2^410 (replayed byte-identically this turn). This uses the local distinct-prime 2,5-smooth forest, in particular unique suppliers of 3,7,11,13. Thus applies to both sources in single-five E whenever the path is pure binary. For any ell>=1, the first ell bits of z_v in a valid ceiling interval with ell further positions are all zero or have first 1 at j in 1..ell. Subsequent gaps form a genuine pure multiplier word with total height <=ell-j; trailing zeros are determined. Therefore the universal set of such bit words has size <=1+C sum_(j=1)^ell 2^((ell-j)/3)<=5C 2^(ell/3). Its union U_ell of closed dyadic arcs of length 2^-ell contains all such z_v. It is independent of the modulus, actual labels, and length. Can overcover by the finite modular screened language from prior matrix certificate; no need to compute this huge set.
+
+For incomplete interval |I|<P, ell=ceil(log2 A), first |I|-ell (if positive) phases distinct; each arc contains <=2 points on 1/A grid. Hence |I|=O(A^(1/3)). The sum or difference of two U_ell on the circle has a cover by <=25 C^2 2^(2ell/3) arcs of length 2^(1-ell), hence total length <=50 C^2 2^(-ell/3). Fix ell0=2500, this is <1/2. Its complement contains a fixed open interval. This is why the previous exponent 1/3, below 1/2, is useful rather than merely a density estimate.
+
+## 3. Full source and base quotient exponent
+
+Inherit virtual trap lemma from sublinear-mersenne-cofactor: for odd A>=3 choose k=ceil(log2 A), Delta=A-2^(k-1), r>=2 least with 2^r Delta>A, s=k+r-1, R=2^r-1=ceil(2^s/A). Have r<=k, s<=2k-1, R<2A. If a prime q|R does not divide A, P*r is a period mod A*q; if shared, P*q suffices. A representative v>s congruent s to that period forces y_v odd composite. Choose q outside A if possible; otherwise smallest prime divisor of R. If composite, q<=sqrt(2A); if prime and shared, R^2<=3A. Thus every valid interval length <=s+P*O(sqrt A). In the complete case use section 1, incomplete case section 2, giving length=O_eta(A^(1/2+eta)). Inherit refined composite-shared trap bound O(A^(1/3)) on the extension (squarefree R|A gives q^4<=3A; nonsquarefree R is not a proper prime power, hence q^3<=R). Except for a shared Mersenne prime, length=O_eta(A^(1/3+eta)).
+
+For full source Q=2^a+1 or odd quotient Q=(2^N+1)/(2^m+1), N=mt,t>=3 odd, choose any ordinary root-to-leaf path, terminal p_l=1, p_i+1=2^h_i u_i p_(i+1), u_i odd. A_i=(Q/p0)*prod_(j<i)u_j, D=(Q/p0)*prod_all u_j, H=sum h_i. Exact inherited telescoping Q F(path)=2^H D. A_i changes by factor>=3; at high consumed v the integer y is ceil(2^v/A_i) (full case for A_i=1 uses floor+1; quotient rounding only for 1<=v<=m-1). See earlier path-cofactor and sublinear report for derivation. All v>ceil(log2 D)+1 in the full or base quotient interval are consumed. A_i=1 in full case gives y=2^v+1, at most one high position in a valid plateau; quotient with D>1 excludes A_i=1 in base interval. Summing geometric powers of the distinct A_i yields a=O_eta(D^(1/2+eta)), m=O_eta(D^(1/2+eta)) (D>1 for quotient). D=1 quotient classification inherited, not reproved here.
+
+## 4. Project the numerator orbit WITHOUT assuming its period complete
+
+Write B=2^m+1 and A'=B*A, A=A_i>1. On a high numerator plateau of H_I consecutive positions, each z_v(A') has same valid ceiling definition. Crucial identity, no coprimality assumption:
+ frac(z_v(A')+z_(v+m)(A'))=(-2^v mod A)/A.
+Let ell=max(ell0,ceil(log2 A)). For J=max(0,H_I-m-ell) consecutive starting positions both phases have ell further valid positions, so the projected phases lie in U_ell+U_ell. First min(J,P_A) are distinct (P_A=ord_A2); each arc contains <=4 grid points of denominator A. Hence min(J,P_A)=O(A^(2/3)), uniform absolute constant (ell0 fixed). If J<P_A we obtain H_I=O(m+log A+A^(2/3)). If J>=P_A the full projected coset lies in U_ell0+U_ell0, avoiding its fixed open gap. Section 1 yields P_A=O_eta(A^eta). This dichotomy holds even if the original A' orbit does not finish a full period. Prior half-turn signclass projection credited; this uses exactly the shift m and sum, directly removing the entire factor 2^m+1, even when factors share primes, and arbitrary-modulus equidistribution rather than a bounded-size sign sieve.
+
+## 5. Improved full numerator exponent N
+
+The numerator telescoping bound ensures all v> T0=max(3m,m+2 ceil(log2 D)+2) up to N consumed with ceiling modulus B*A_i. At A_i=1, v=3m mod6m above3m forces composite (2^v+1)/(2^m+1) so at most6m high positions. For other A, use dichotomy section 4. In short case sum O(m+log A+A^(2/3)). In long case put g=gcd(B,A). A valid period for 2 mod BA is L=2m P_A g (ord_B2 divides2m, first take lcm then lift by g with binomial expansion). 
+
+If m>=s (virtual trap for A), ceil(2^(m+s)/(BA))=R since subtracting 2^s/(BA)<1/A from 2^s/A does not cross integer. Choose smallest prime q|R. If composite R, q<=sqrt(2A); if prime shared with A, q^2<=3A; if prime shared with B, then q=3 because a Mersenne prime with odd prime exponent r has odd order and cannot divide B. If q outside BA take extension r, otherwise q. Therefore H_I=O(m+log A+m*g*P_A*sqrt A), yielding O_eta(m*g*A^(1/2+eta)) in long case.
+
+If m<s then BA<2A^3. Use virtual trap R' at modulus BA. If some prime factor outside BA take extension r'=O(log A); else if R' composite and squarefree, R'|BA and R'^2<=3BA, smallest prime <=(3BA)^(1/4)=O(A^(3/4)); if nonsquarefree, min prime <=R'^(1/3)=O(A) (not proper prime power). If R' itself a shared Mersenne prime, divides A or equals 3 as above, so <=A. Thus extension O(A), period L times extension; H_I=O_eta(m*g*A^(1+eta))=O_eta(g*A^(1+2eta)) since m<s=O(log A).
+
+Ordinary local quotient g<=A. In ACTUAL single-five E with N|a,a/N odd, B*Q divides 2^a+1. Ordinary prime factors of B cannot divide A (which comes from Q and path sibling products) by unique supply in the full exact equation. Thus g is a 5-power and g<=25 by inherited direct 5-adic cap: v5(2^a+1)>=3 forces a=50 mod100 via LTE, 41 and101 both divide 2^a+1 and supply ordinary 3 twice, contradiction. All literal H2 filters remain intact; no e-parity condition used.
+
+Use m=O_eta(D^(1/2+eta)), geometric sum over distinct A_i and at most O(1+log D) plateaus. The short-case contribution and initial cutoff are O_eta(m log(2D)+D^(2/3)+(log(2D))^2). Long large-m contribution O_eta(m D^(1/2+eta)) actual, O_eta(m D^(3/2+eta)) local. Long small-m contribution O_eta(D^(1+2eta)) actual, O_eta(D^(2+2eta)) local. Take eta sufficiently small relative to arbitrary eps>0. This proves
+ N=O_eps(D^(1+eps)) for actual single-five subsource,
+ N=O_eps(D^(2+eps)) for general local quotient,
+ D>1. These improve previous 7/3 and 10/3 exponents; constants may be enormous, no explicit Bourgain constant computed.
+
+## 6. Joint actual-source budgets and limitations
+
+For full binary forest D2, let X be its total five-charge including direct source charge, O complement of any full root-to-leaf path. D=2^H(O)5^X/F(O)<=2^H(O)5^X; hence for every delta>0,
+ H(O)+X log2 5 >= (2-delta)log2 a-O_delta(1).
+At fixed e, X<=e, so complementary own charge must grow at least (2-delta)log2 a-O_(delta,e)(1). This strengthens coefficient 6/5, but does not exclude diffuse escape.
+
+For ANY collection of disjoint actual odd-quotient factors Q_i with product dividing 2^a+1, N_i|a,a/N_i odd, define R_i=total binary height of its ordinary forest minus maximum height of a root-to-leaf path, W_i its total five charge incl direct. For empty forest use R_i=0 and Q_i=5^W_i, and Q_i>2^(N_i-m_i-1) gives N_i=O(W_i+1); for D=1 use inherited uniform-binary-quotient classification N_i<=50. Otherwise choose maximizing path, D_i<=2^R_i 5^W_i. Then
+ sum_i log2 N_i <= (1+eps)(sum_i R_i+X log2 5)+O_eps(#packets)
+by disjointness and sum W_i<=X. In particular take b=2^v2(a), u=a/b odd and Q_(q,j)=(2^(b q^j)+1)/(2^(b q^(j-1))+1) for odd prime q^k||u, 1<=j<=k. These are distinct cyclotomic factors in 2^a+1. Therefore
+ Omega(u) log2 b + sum_(q^k||u) k(k+1)/2 log2 q <= (1+eps)(sum R_(q,j)+X log2 5)+O_eps(Omega(u)).
+Improves earlier coefficient 6 and more recent 7/3 in aggregate residual cost, does not bound R or X. Both e parities and 8|e sibling. No absolute a/e/L/K cap, no official closure, Lean/kernel/checker or submission. No unsolved conjecture invoked. General UPN applicability restricted to section 1 unless ordinary screen-prime uniqueness is available.
+
+## 7. Verification
+
+Executed exact independent Python/SymPy check.py twice, byte-identical. 12800 bit prefix and 101 equivalences, 35000 projection identities including 8624 with noncoprime factors, 2999 composite trap congruences (1500 large-m,1499 small-m including780 shared Mersenne), 209 local prime-path prefixes. These are finite arithmetic regressions, not a verification of Bourgain's analytic theorem or proof by sampling. Prior weighted path check.py rerun and identical to saved check.log. Local code SHA256 367b67e4a1414ca6904cb5c2a3cf4c16066321dd40d15eaa7adb7d13eeb4f1b3; output 32cf7ea52eb953839e171cb8d786869168ee7d34939761a8ef37381afdfddf97. Public official H2 and open children checked. No exhaustive proof archive, private notes, full lease/priority audit or exact effort split.
