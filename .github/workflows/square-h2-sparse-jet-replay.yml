@@ -1,0 +1,93 @@
+name: Square H2 sparse jet pilots
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/sparse-jet-replay/**'
+      - '.github/workflows/square-h2-sparse-jet-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: square-h2-sparse-jet-replay
+  cancel-in-progress: true
+jobs:
+  sparse-jet-replay:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        pilot: [0, 1, 11]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LEAN_NUM_THREADS: '1'
+      SOURCE: Friedland/Workstreams/SQUARE-H2/2026-12-13/submission-kernel
+      INTEGRATION: Friedland/Workstreams/SQUARE-H2/2026-12-13/sparse-jet-replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Verify generic sparse replay and selected actual pilot
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix=ResearchVerification.Friedland.SquareH2
+          dir=ResearchVerification/Friedland/SquareH2
+          module="$prefix.SimplifiedSubmissionSparseJetUnits"
+          dest="$dir/SimplifiedSubmissionSparseJetUnits.lean"
+          evidence="$RUNNER_TEMP/sparse-jet-evidence"
+          mkdir -p "$evidence"
+          cp "$INTEGRATION/SparseReplay1009.lean" "$dir/SimplifiedSubmissionSparseReplay1009.lean"
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path("Friedland/Workstreams/SQUARE-H2/2026-12-13")
+          src=(root/"restricted-direct-jet/RestrictedDirectJet.lean").read_text()
+          src=src.split("/- Pilot proofs only.")[0]
+          Path("ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionRestrictedDirectJet.lean").write_text(src+"\nend ResearchVerification.Friedland.SquareH2.RestrictedDirectJet\n")
+          PY
+          cp "$INTEGRATION/SparseJetUnits.lean" "$dest"
+          cat >> "$dest" <<'LEAN'
+          namespace ResearchVerification.Friedland.SquareH2.SparseJetUnits
+          open SparseReplay1009 RestrictedDirectJet
+          set_option maxRecDepth 100000 in
+          set_option maxHeartbeats 0 in
+          theorem checked_pilot : IsUnit ((directMinor data${{ matrix.pilot }} sel${{ matrix.pilot }}).map (Int.castRingHom ℂ)) := by
+            apply SparseReplay1009.complex_unit _ sparseTrace${{ matrix.pilot }}
+            decide +kernel
+          end ResearchVerification.Friedland.SquareH2.SparseJetUnits
+          LEAN
+          /usr/bin/time -v timeout 30m lake build --wfail "+$module" 2>&1 | tee "$evidence/build.log"
+          /usr/bin/time -v timeout 30m lake env leanchecker "$module" 2>&1 | tee "$evidence/kernel.log"
+          printf 'import %s\n' "$module" > "$RUNNER_TEMP/TransferAxioms.lean"
+          names=()
+          for decl in SparseReplay1009.replay_sound SparseReplay1009.check_zero SparseReplay1009.complex_unit SparseJetUnits.checked_pilot; do
+            name="$prefix.$decl"
+            names+=("$name")
+            printf '#print axioms %s\n' "$name" >> "$RUNNER_TEMP/TransferAxioms.lean"
+          done
+          lake env lean "$RUNNER_TEMP/TransferAxioms.lean" 2>&1 | tee "$evidence/axioms.log"
+          python3 "$SOURCE/audit_axioms.py" "$evidence/axioms.log" "${names[@]}"
+          printf '%s\n' "$GITHUB_SHA" > "$evidence/commit.txt"
+          git rev-parse "HEAD:$INTEGRATION/SparseReplay1009.lean" > "$evidence/source-blob.txt"
+          echo SPARSE_JET_STRICT_OK
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sparse-jet-replay-${{ matrix.pilot }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sparse-jet-replay-evidence/
+          if-no-files-found: warn
+          retention-days: 7
