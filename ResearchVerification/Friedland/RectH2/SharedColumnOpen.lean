@@ -79,7 +79,12 @@ theorem diagonal_certificate (g : G)
   change Function.Surjective ((matrix (fun _ : R g => true) xp yp zp).map
     (eval p')).mulVec at H
   rw [eval_matrix] at H
-  simpa only [xp,yp,zp,eval_X,px,py,pz] using H
+  change Function.Surjective
+    (matrix (fun _ : R g => true)
+      (fun t i => p' ⟨g,(t,.inl i)⟩)
+      (fun t j => p' ⟨g,(t,.inr (.inl j))⟩)
+      (fun t k => p' ⟨g,(t,.inr (.inr k))⟩)).mulVec
+  simpa only [xp,yp,zp,eval_X] using H
 
 /-- Distinct groups have disjoint parameter coordinates, so each
 original cross witness also extends to the same parameter space.
@@ -127,7 +132,12 @@ theorem cross_certificate (g h : G) (hne : g≠h)
   have H := hcert p' hp'
   change Function.Surjective ((crossMatrix xp yp xp' zp).map (eval p')).mulVec at H
   rw [eval_cross] at H
-  simpa only [xp,yp,xp',zp,eval_X,px,py,pz] using H
+  change Function.Surjective
+    (crossMatrix (fun t i => p' ⟨g,(t,.inl i)⟩)
+      (fun t j => p' ⟨g,(t,.inr (.inl j))⟩)
+      (fun t i => p' ⟨h,(t,.inl i)⟩)
+      (fun t k => p' ⟨h,(t,.inr (.inr (.inl k)))⟩)).mulVec
+  simpa only [xp,yp,xp',zp,eval_X] using H
 
 end Witnesses
 

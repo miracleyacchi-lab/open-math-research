@@ -472,7 +472,7 @@ noncomputable def freeCoordinateRead (z : L → Fin 2 → ℂ)
   (∑ b : B,a b*v (highNode b 4))+
     ∑ l : L,∑ i : Fin 2,c l i*lowValue v l (z l i)
 
-omit [DecidableEq B] [DecidableEq L] in
+omit [DecidableEq L] in
 theorem freeCoordinateRead_normalized
     (z : L → Fin 2 → ℂ) (a : B → ℂ) (c : L → Fin 2 → ℂ)
     (v : Nodes B L → ℂ) (b : B) (scale lam : ℂ)

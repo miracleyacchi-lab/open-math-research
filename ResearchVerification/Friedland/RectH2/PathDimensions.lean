@@ -128,10 +128,8 @@ theorem gap_one_terminal (l : ℕ) (X : In l (l+1) → ℂ)
     _ = lift l (l+1) Z l j.val := hZ l j.val
     _ = _ := by
       by_cases hj : j.val=0
-      · have hi : l≤l+j.val ∧ l+j.val<l+1 := by omega
-        simp [lift,paddedParameter,hj,j0,hi]
-      · have hi : ¬(l≤l+j.val ∧ l+j.val<l+1) := by omega
-        simp [lift,paddedParameter,hi,hj]
+      · simp [lift,paddedParameter,hj,j0]
+      · simp [lift,paddedParameter,hj]
 
 /-- The literal dual anti-diagonal coordinates for the cokernel of
 the original secondary path pair. Swapping the two axes converts
@@ -156,7 +154,7 @@ theorem cokernelCovector_transpose_zero (l s : ℕ) (z : Fin (l-s) → ℂ) :
         pair s l (q.2,q.1) (u.2,u.1)*finiteLift s l z (u.2,u.1)
       rw [transpose_entry]
     _ = ∑ u : In s l,pair s l (q.2,q.1) u*finiteLift s l z u :=
-      e.sum_comp _
+      e.sum_comp (fun u : In s l => pair s l (q.2,q.1) u*finiteLift s l z u)
     _ = 0 := congrFun (finiteLift_kernel s l z) (q.2,q.1)
 
 /-- Evaluate a genuine secondary cokernel covector on an image

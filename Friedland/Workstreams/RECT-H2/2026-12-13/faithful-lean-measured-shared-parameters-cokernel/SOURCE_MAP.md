@@ -1,0 +1,3 @@
+# Measured strict-CI repair of shared parameter and cokernel proofs
+
+Run 49081354623 / job 150976870355 (head 06af3ae47a3af3b5d3887f2e847c7d9ef3ec66b2) failed with 160 RECT_H2_AXIOMS_OK records. The remaining listed errors were SharedColumnOpen diagonal and cross parameter expressions, and PathDimensions two unused simp arguments plus an underdetermined reindexing function in Equiv.sum_comp. Explicitly expose the common supported coordinate functions, supply the actual finite summand, remove only the reported unnecessary simp arguments. Also keep DecidableEq B in the new normalized-reader lemma where the group equality is actually used. No weakened mathematical statement or checker. These edits require new strict CI; no local Lean or official submission.
