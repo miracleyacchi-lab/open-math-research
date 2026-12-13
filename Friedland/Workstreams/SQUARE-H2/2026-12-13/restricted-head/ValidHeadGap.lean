@@ -64,7 +64,9 @@ theorem valid_head_gap (s m : ℕ) (hs : 0 < s)
       2*v+incoming C i.succ ≤ marks C i.succ*L+nextCarry C i.succ := by
     have H := h.2.2 i.succ (by simp)
     exact H.2.2.2.2.2.1
-  have hsum := Finset.sum_le_sum (fun (i : Fin n) _ => hp i)
+  have hsum : (∑ i : Fin n,2*v+incoming C i.succ) ≤
+      ∑ i : Fin n,marks C i.succ*L+nextCarry C i.succ :=
+    Finset.sum_le_sum (fun i _ => hp i)
   simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,
     Fintype.card_fin,nsmul_eq_mul,← Finset.sum_mul] at hsum
   have ht := tail_sum C
