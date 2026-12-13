@@ -1530,6 +1530,136 @@ theorem secondary_ratio_gt (t x y : ℤ) (ht : 3≤t) (hy : 0<y)
 
 end ReflectionExistence
 
+section ReflectionGenericWitness
+open Matrix MvPolynomial
+open scoped BigOperators
+
+/-- A full-column-rank coordinate inclusion, for arbitrary finite
+index types with the indicated cardinality bound. -/
+theorem exists_full_width_matrix {I J : Type} [Fintype I] [Fintype J]
+    (h : Fintype.card J≤Fintype.card I) :
+    ∃ A : Matrix I J ℂ, A.rank=Fintype.card J := by
+  classical
+  let e : J → I := fun j => (Fintype.equivFin I).symm
+    ⟨(Fintype.equivFin J j).val,(Fintype.equivFin J j).isLt.trans_le h⟩
+  have he : Function.Injective e := by
+    intro j k hj
+    apply (Fintype.equivFin J).injective
+    apply Fin.ext
+    have hh := (Fintype.equivFin I).symm.injective hj
+    exact congrArg (fun i : Fin (Fintype.card I) => i.val) hh
+  let A : Matrix I J ℂ := fun i j => if e j=i then 1 else 0
+  refine ⟨A,rank_eq_width_of_column_independent A ?_⟩
+  intro u hu
+  funext j
+  have hj := hu (e j)
+  simpa [A,he.eq_iff,ite_mul] using hj
+
+theorem exists_full_height_matrix {I J : Type} [Fintype I] [Fintype J]
+    (h : Fintype.card I≤Fintype.card J) :
+    ∃ A : Matrix I J ℂ, A.rank=Fintype.card I := by
+  obtain ⟨A,hA⟩ := exists_full_width_matrix (I:=J) (J:=I) h
+  exact ⟨A.transpose,by rw [Matrix.rank_transpose,hA]⟩
+
+/-- Specialization commutes with the literal reflected Kronecker sum. -/
+theorem reflectedKronecker_map {R S T N F D E : Type}
+    [CommSemiring R] [CommSemiring S] [Fintype T]
+    (f : R →+* S) (K : Matrix (T × N) D R) (Q : Matrix E (T × F) R) :
+    (reflectedKronecker K Q).map f=reflectedKronecker (K.map f) (Q.map f) := by
+  ext i j
+  simp [reflectedKronecker,Matrix.map_apply,map_sum,map_mul]
+
+/-- Both reflected factors can be made full rank on the same open
+where the reflected Kronecker rank bound holds. The supplied rank
+witness can be arbitrary, even singular in either factor. -/
+theorem full_reflected_factors {T N F D E : Type}
+    [Fintype T] [Fintype N] [Fintype F] [Fintype D] [Fintype E]
+    (hd : Fintype.card D≤Fintype.card T*Fintype.card N)
+    (he : Fintype.card E≤Fintype.card T*Fintype.card F)
+    (Kstar : Matrix (T × N) D ℂ) (Qstar : Matrix E (T × F) ℂ)
+    (r : ℕ) (hr : r≤(reflectedKronecker Kstar Qstar).rank) :
+    ∃ K : Matrix (T × N) D ℂ, ∃ Q : Matrix E (T × F) ℂ,
+      K.rank=Fintype.card D ∧ Q.rank=Fintype.card E ∧
+      r≤(reflectedKronecker K Q).rank := by
+  classical
+  obtain ⟨K₀,hK₀⟩ := exists_full_width_matrix (I:=T × N) (J:=D)
+    (by simpa only [Fintype.card_prod] using hd)
+  obtain ⟨Q₀,hQ₀⟩ := exists_full_height_matrix (I:=E) (J:=T × F)
+    (by simpa only [Fintype.card_prod] using he)
+  let P := ((T × N) × D) ⊕ (E × (T × F))
+  let Kp : Matrix (T × N) D (MvPolynomial P ℂ) :=
+    fun i j => MvPolynomial.X (.inl (i,j))
+  let Qp : Matrix E (T × F) (MvPolynomial P ℂ) :=
+    fun i j => MvPolynomial.X (.inr (i,j))
+  let Rp := reflectedKronecker Kp Qp
+  let K (x : P → ℂ) : Matrix (T × N) D ℂ := fun i j => x (.inl (i,j))
+  let Q (x : P → ℂ) : Matrix E (T × F) ℂ := fun i j => x (.inr (i,j))
+  let point (A : Matrix (T × N) D ℂ) (B : Matrix E (T × F) ℂ) : P → ℂ :=
+    Sum.elim (fun a => A a.1 a.2) (fun a => B a.1 a.2)
+  have sk (x : P → ℂ) : Kp.map (eval x)=K x := by
+    ext i j
+    simp [Kp,K,Matrix.map_apply]
+  have sq (x : P → ℂ) : Qp.map (eval x)=Q x := by
+    ext i j
+    simp [Qp,Q,Matrix.map_apply]
+  have sr (x : P → ℂ) : Rp.map (eval x)=reflectedKronecker (K x) (Q x) := by
+    dsimp only [Rp]
+    rw [reflectedKronecker_map,sk,sq]
+  have kpoint (A : Matrix (T × N) D ℂ) (B : Matrix E (T × F) ℂ) :
+      K (point A B)=A := rfl
+  have qpoint (A : Matrix (T × N) D ℂ) (B : Matrix E (T × F) ℂ) :
+      Q (point A B)=B := rfl
+  obtain ⟨a,ha,hA⟩ := GenericRankOpen.rank_bound_polynomial Kp (point K₀ Q₀)
+  obtain ⟨b,hb,hB⟩ := GenericRankOpen.rank_bound_polynomial Qp (point K₀ Q₀)
+  obtain ⟨c,hc,hC⟩ := GenericRankOpen.rank_bound_polynomial Rp (point Kstar Qstar)
+  have hprod : a*b*c≠0 := mul_ne_zero (mul_ne_zero ha hb) hc
+  have hex : ∃ x : P → ℂ, eval x (a*b*c)≠0 := by
+    by_contra! h
+    apply hprod
+    apply MvPolynomial.funext
+    intro x
+    rw [h x,map_zero]
+  obtain ⟨x,hx⟩ := hex
+  rw [map_mul,map_mul] at hx
+  have hk := hA x (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hx).1).1
+  have hq := hB x (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hx).1).2
+  have hrc := hC x (mul_ne_zero_iff.mp hx).2
+  rw [sk,sk,kpoint,hK₀] at hk
+  rw [sq,sq,qpoint,hQ₀] at hq
+  rw [sr,sr,kpoint,qpoint] at hrc
+  exact ⟨K x,Q x,le_antisymm (Matrix.rank_le_card_width _) hk,
+    le_antisymm (Matrix.rank_le_card_height _) hq,hr.trans hrc⟩
+
+/-- Existence direction of original free castling, with all generic
+full-rank conditions discharged, even for an arbitrary reflected
+witness at the smaller outer cut. -/
+theorem exists_free_of_reflected {T N F D E : Type}
+    [Fintype T] [Fintype N] [Fintype F] [Fintype D] [Fintype E]
+    [DecidableEq N] [DecidableEq F]
+    (n H : ℕ)
+    (hn : n+Fintype.card D=Fintype.card T*Fintype.card N)
+    (hH : H+Fintype.card E=Fintype.card T*Fintype.card F)
+    (Kstar : Matrix (T × N) D ℂ) (Qstar : Matrix E (T × F) ℂ)
+    (hr : min (Fintype.card D*Fintype.card F) (Fintype.card N*Fintype.card E)
+      ≤ (reflectedKronecker Kstar Qstar).rank) :
+    ∃ W : Matrix (Fin n) (T × N) ℂ, ∃ P : Matrix (T × F) (Fin H) ℂ,
+      (freeKronecker W P).rank=min (Fintype.card N*H) (n*Fintype.card F) := by
+  obtain ⟨K,Q,hk,hq,hr'⟩ := full_reflected_factors (by omega) (by omega) Kstar Qstar _ hr
+  have hcut : (reflectedKronecker K Q).rank≤
+      min (Fintype.card D*Fintype.card F) (Fintype.card N*Fintype.card E) := by
+    apply le_min
+    · simpa only [Fintype.card_prod] using Matrix.rank_le_card_width (reflectedKronecker K Q)
+    · simpa only [Fintype.card_prod] using Matrix.rank_le_card_height (reflectedKronecker K Q)
+  exact exists_free_of_full_reflected n H K Q hk hq hn hH (le_antisymm hcut hr')
+
+end ReflectionGenericWitness
+
+#print axioms exists_full_width_matrix
+#print axioms exists_full_height_matrix
+#print axioms reflectedKronecker_map
+#print axioms full_reflected_factors
+#print axioms exists_free_of_reflected
+
 #print axioms quotient_matrix_of_range
 #print axioms exists_free_of_full_reflected
 #print axioms reflected_ratio_bound
