@@ -44,6 +44,90 @@ theorem width_gap_le (b c r : ℕ)
   rw [hcz] at hrz
   nlinarith [hu,hgap]
 
+/-- Original f1228468 §5: an upper bound for the exact ceiling
+throughout the admissible rectangular range. -/
+theorem rank_le_two_b_sub_one (b c : ℕ) (hb : 5 ≤ b)
+    (hc : c < 2*(b-1)) : expected b c ≤ 2*b-1 := by
+  rw [expected_eq]
+  apply (ceilDiv_le_iff_le_mul (by omega : 0 < b+c+1)).mpr
+  have hgap : 0 ≤ ((b:ℤ)+1)*(2*(b:ℤ)-3-(c:ℤ)) :=
+    mul_nonneg (by positivity) (by omega)
+  have hpos : 0 ≤ 2*(b:ℤ)+2 := by positivity
+  have H : 3*(b:ℤ)*c ≤ ((b:ℤ)+c+1)*(2*(b:ℤ)-1) := by
+    nlinarith only [hgap,hpos]
+  have hcast : ((2*b-1:ℕ):ℤ)=2*(b:ℤ)-1 := by omega
+  rw [← hcast] at H
+  exact_mod_cast H
+
+/-- The owner count is strictly larger than the third width. -/
+theorem rank_gt_width (b c : ℕ) (hb : 5 ≤ b) (hbc : b < c)
+    (hc : c < 2*(b-1)) : c < expected b c := by
+  by_contra! h
+  have hr : 3*b*c ≤ (b+c+1)*expected b c := rank_budget b c
+  have H : 3*b*c ≤ (b+c+1)*c :=
+    hr.trans (Nat.mul_le_mul_left _ h)
+  have Hz : 3*(b:ℤ)*c ≤ ((b:ℤ)+c+1)*c := by exact_mod_cast H
+  have hgap : 0 < (c:ℤ)*(2*(b:ℤ)-(c:ℤ)-1) :=
+    mul_pos (by omega) (by omega)
+  nlinarith only [Hz,hgap]
+
+/-- Strict right defect J=3c-2r>0 away from adjacent width. The
+integer ceiling is handled without an approximation to r. -/
+theorem rank_lt_three_halves_width (b c : ℕ) (hb : 5 ≤ b)
+    (hbc : b+1 < c) : 2*expected b c < 3*c := by
+  let k := (3*c-1)/2
+  have hk : 3*c ≤ 2*k+2 := by dsimp [k]; omega
+  have hmul : ((b:ℤ)+c+1)*(3*(c:ℤ)-2) ≤
+      ((b:ℤ)+c+1)*(2*(k:ℤ)) :=
+    mul_le_mul_of_nonneg_left (by omega) (by positivity)
+  have hgap : 0 ≤ 3*(c:ℤ)*((c:ℤ)-(b:ℤ)-2) :=
+    mul_nonneg (by positivity) (by omega)
+  have hpos : 0 ≤ 7*(c:ℤ)-2*(b:ℤ)-2 := by omega
+  have H : 3*(b:ℤ)*c ≤ ((b:ℤ)+c+1)*(k:ℤ) := by
+    nlinarith only [hmul,hgap,hpos]
+  have Hn : 3*b*c ≤ (b+c+1)*k := by exact_mod_cast H
+  have hr : expected b c ≤ k := by
+    rw [expected_eq]
+    exact (ceilDiv_le_iff_le_mul (by omega : 0 < b+c+1)).mpr Hn
+  dsimp [k] at hr
+  omega
+
+/-- The exact direct-chart budgets used in the original outside-strip
+proof, including the cross-multiplied ratio u/K ≤ 2R/J. -/
+theorem direct_nonadjacent_budget (b c : ℕ) (hb : 5 ≤ b)
+    (hbc : b+1 < c) (hc : c < 2*(b-1)) :
+    let r := expected b c
+    0 < leftU b r ∧ leftU b r < leftL b r ∧
+      0 < rightR c r ∧ rightR c r < rightV c r ∧
+      leftU b r*rightJ c r ≤ 2*rightR c r*leftK b r ∧
+      0 ≤ slack b c r r := by
+  let r := expected b c
+  have hu := rank_le_two_b_sub_one b c hb hc
+  have hR := rank_gt_width b c hb (by omega) hc
+  have hJ := rank_lt_three_halves_width b c hb hbc
+  have hbudget := rank_budget b c
+  have hk := width_gap_le b c r (by omega) hc hbudget
+  change r ≤ 2*b-1 at hu
+  change c < r at hR
+  change 2*r < 3*c at hJ
+  have hkz : (c:ℤ)-b ≤ 2*(r:ℤ)-3*b := by omega
+  have huz : 0 < 2*(b:ℤ)-r := by omega
+  have hKz : 0 < 2*(r:ℤ)-3*b := by omega
+  have hRz : 2*(b:ℤ)-r ≤ (r:ℤ)-c := by omega
+  have hJz : 3*(c:ℤ)-2*r ≤ 2*(2*(r:ℤ)-3*b) := by omega
+  have H1 := mul_le_mul_of_nonneg_left hJz (le_of_lt huz)
+  have H2 := mul_le_mul_of_nonneg_right hRz
+    (show 0 ≤ 2*(2*(r:ℤ)-3*b) by omega)
+  have hs : 3*(b:ℤ)*c ≤ ((b:ℤ)+c+1)*r := by exact_mod_cast hbudget
+  change 0 < leftU b r ∧ leftU b r < leftL b r ∧
+    0 < rightR c r ∧ rightR c r < rightV c r ∧
+    leftU b r*rightJ c r ≤ 2*rightR c r*leftK b r ∧
+    0 ≤ slack b c r r
+  unfold leftU leftL leftK rightR rightV rightJ slack
+  refine ⟨huz,by omega,by omega,by omega,?_,?_⟩
+  · nlinarith only [H1,H2]
+  · nlinarith only [hs]
+
 /-- No admissible adjacent width lies in the narrow strip. -/
 theorem not_adjacent {b c : ℕ} (hb : 5 ≤ b) (hbc : b < c)
     (hl : 26*b < 15*expected b c) : 2 ≤ c-b := by
@@ -140,6 +224,10 @@ theorem split (b c : ℕ) (hb : 5 ≤ b) (hbc : b < c)
 #print axioms rank_budget
 #print axioms adjacent_rank_upper
 #print axioms width_gap_le
+#print axioms rank_le_two_b_sub_one
+#print axioms rank_gt_width
+#print axioms rank_lt_three_halves_width
+#print axioms direct_nonadjacent_budget
 #print axioms not_adjacent
 #print axioms split
 end ResearchVerification.Friedland.RectH2.NarrowStrip

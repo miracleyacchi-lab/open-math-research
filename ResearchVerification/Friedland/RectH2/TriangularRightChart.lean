@@ -242,6 +242,54 @@ theorem selected_pole_entry (x : B → Fin 4 → ℂ) (z : L → ℂ)
   simp_rw [mul_assoc]
   exact inverse_pole_entry x z beta V hV hx hx0 hz0 lam hxl hzl b l
 
+/-- Original f1228468 §3, floor zero and one pole: the actual extra
+high weights in the low singleton rows prescribe every right repair
+coefficient independently. All high and low nodes can stay fixed.
+No coalescence or free normal-matrix assumption is used in this case. -/
+theorem prescribe_single_pole
+    (x : B → Fin 4 → ℂ) (z : L → ℂ)
+    (hx : ∀ b,Function.Injective (x b))
+    (hx0 : ∀ b i,x b i ≠ 0) (hz0 : ∀ l,z l ≠ 0)
+    (lam : ℂ) (hlam : lam ≠ 0)
+    (hxl : ∀ b i,x b i ≠ lam) (hzl : ∀ l,z l ≠ lam)
+    (hxz : ∀ b i l,x b i ≠ z l)
+    (M : Matrix B L ℂ) :
+    ∃ beta : B → L → ℂ,
+      ∃ V : Matrix (Nodes B L) (Nodes B L) ℂ,
+        V*chart x z beta=1 ∧
+        ∀ b l,
+          (projection lengths 0 V *
+            diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹) *
+            columns lengths 0 (nodes x z) (weights beta))
+              ⟨.inr l,0⟩ ⟨.inl b,0⟩=M b l := by
+  classical
+  let f (b : B) := Lagrange.nodal Finset.univ (x b)
+  have hf (b : B) : (f b).eval lam ≠ 0 := by
+    apply Lagrange.eval_nodal_not_at_node
+    intro i _
+    exact Ne.symm (hxl b i)
+  have hfz (b : B) (l : L) : (f b).eval (z l) ≠ 0 := by
+    apply Lagrange.eval_nodal_not_at_node
+    intro i _
+    exact Ne.symm (hxz b i l)
+  let a (b : B) (l : L) :=
+    lam*(f b).eval (z l)/((z l-lam)*(f b).eval lam)
+  have ha (b : B) (l : L) : a b l ≠ 0 :=
+    div_ne_zero (mul_ne_zero hlam (hfz b l))
+      (mul_ne_zero (sub_ne_zero.mpr (hzl l)) (hf b))
+  let beta (b : B) (l : L) := M b l/a b l
+  obtain ⟨V,hV⟩ := exists_inverse x z beta hx hx0 hz0
+  refine ⟨beta,V,hV,?_⟩
+  intro b l
+  rw [selected_pole_entry x z beta V hV hx hx0 hz0 lam hxl hzl b l]
+  change beta b l*lam*(f b).eval (z l)/
+    ((z l-lam)*(f b).eval lam)=M b l
+  calc
+    _ = beta b l*a b l := by
+      simp only [a,div_eq_mul_inv]
+      ring
+    _ = M b l := div_mul_cancel₀ _ (ha b l)
+
 end Pole
 
 #print axioms high_action
@@ -250,4 +298,5 @@ end Pole
 #print axioms exists_inverse
 #print axioms inverse_pole_entry
 #print axioms selected_pole_entry
+#print axioms prescribe_single_pole
 end ResearchVerification.Friedland.RectH2.TriangularRightChart
