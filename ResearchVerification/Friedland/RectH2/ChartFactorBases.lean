@@ -24,7 +24,11 @@ theorem select_same [DecidableEq A] (E : Matrix N I ℂ) (W : Matrix I N ℂ)
     (h : W*E=1) (f : A → I) (hf : Function.Injective f) :
     W.submatrix f id * E.submatrix id f=1 := by
   ext a b
-  rw [select_product E W h,Matrix.one_apply,hf.eq_iff]
+  rw [select_product E W h,Matrix.one_apply]
+  by_cases hab : a=b
+  · subst b
+    simp only [ite_true]
+  · rw [if_neg (fun he => hab (hf he)),if_neg hab]
 
 theorem select_disjoint (E : Matrix N I ℂ) (W : Matrix I N ℂ)
     (h : W*E=1) (f : A → I) (g : B → I)
@@ -171,6 +175,7 @@ variable {G H : Type} [Fintype G] [Fintype H]
 
 /-- Combine the two actual right moment equations as the original
 right stack, preserving the shared node tuple. -/
+omit [Fintype H] [DecidableEq H] in
 theorem right_stack_eq (t : H → ℕ) (y : O → ℂ) (beta : O → H → ℂ) :
     RightStackedRank.rightStack t y beta =
       FiniteDeformation.stack (columns t 0 y beta).transpose
@@ -202,7 +207,7 @@ theorem moment_to_stacks (s : G → ℕ) (t : H → ℕ)
     apply stack_mul_zero
     · simpa only [Matrix.transpose_mul,Matrix.transpose_zero] using
         congrArg (fun A : Matrix N (Input t) ℂ => A.transpose) hR0
-    · simpa only [Matrix.transpose_mul,Matrix.transpose_diagonal,
+    · simpa only [Matrix.transpose_mul,Matrix.diagonal_transpose,
         Matrix.transpose_zero,← Matrix.mul_assoc] using
         congrArg (fun A : Matrix N (Input t) ℂ => A.transpose) hR1
 
