@@ -2997,6 +2997,7 @@ import ResearchVerification.Friedland.RectH2.ResidualFactorization
 import ResearchVerification.Friedland.RectH2.ConormalElimination
 import ResearchVerification.Friedland.RectH2.ChartFactorBases
 import ResearchVerification.Friedland.SquareH2.ReducedCoverStripes
+import ResearchVerification.Friedland.SquareH2.ReducedIndexChunks
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_146CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_146FactorY0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_146FactorZ0
