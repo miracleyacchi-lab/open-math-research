@@ -19,14 +19,6 @@ def liftedOutput (L : ℤ) (a b : I → ℤ) (s : Equiv.Perm I) (i : I) : ℤ :=
 def admissible (L m : ℤ) (a b : I → ℤ) (s : Equiv.Perm I) : Prop :=
   ∀ i, displacement L a b s i ≤ m
 
-variable [Fintype I]
-
-def total (L : ℤ) (a b : I → ℤ) (s : Equiv.Perm I) : ℤ :=
-  ∑ i, displacement L a b s i
-
-def squares (L : ℤ) (a b : I → ℤ) (s : Equiv.Perm I) : ℤ :=
-  ∑ i, displacement L a b s i ^ 2
-
 private theorem lift_mod (L : ℤ) (a b : I → ℤ) (s : Equiv.Perm I) (i : I) :
     liftedOutput L a b s i ≡ b (s i) [ZMOD L] := by
   unfold liftedOutput displacement
@@ -34,6 +26,7 @@ private theorem lift_mod (L : ℤ) (a b : I → ℤ) (s : Equiv.Perm I) (i : I) 
   rw [show a i + (b (s i) - a i) = b (s i) by ring] at h
   exact h
 
+section
 variable [DecidableEq I]
 
 /-- Uniqueness of the canonical displacement after exchanging two lifted
@@ -52,6 +45,36 @@ private theorem exchanged_displacement (L : ℤ) (a b : I → ℤ)
   change (b (s (Equiv.swap i j i)) - a i) % L = _
   rw [Equiv.swap_apply_left]
   exact he.symm
+
+end
+
+variable [Fintype I]
+
+def total (L : ℤ) (a b : I → ℤ) (s : Equiv.Perm I) : ℤ :=
+  ∑ i, displacement L a b s i
+
+def squares (L : ℤ) (a b : I → ℤ) (s : Equiv.Perm I) : ℤ :=
+  ∑ i, displacement L a b s i ^ 2
+
+/-- The nonnegative edge exponent used by the determinant draft. -/
+def edgeDisplacement (L : ℤ) (a b : I → ℤ) (i j : I) : ℕ :=
+  ((b i - a j) % L).toNat
+
+/-- The natural-number polynomial exponent is exactly the weighted
+integer cost of the periodic matching. -/
+theorem nat_cost_cast (L : ℤ) (hL : 0 < L) (a b : I → ℤ)
+    (W : ℕ) (s : Equiv.Perm I) :
+    (FourierMinor.cost (edgeDisplacement L a b) W s : ℤ) =
+      (W : ℤ) * total L a b s + squares L a b s := by
+  unfold FourierMinor.cost total squares
+  simp only [Nat.cast_sum, Nat.cast_add, Nat.cast_mul, Nat.cast_pow]
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  unfold edgeDisplacement displacement
+  rw [Int.toNat_of_nonneg (Int.emod_nonneg _ (ne_of_gt hL))]
+
+variable [DecidableEq I]
 
 /-- The two-term change in a finite sum. This is needed because the
 periodic exchange changes two residue classes, not infinitely many terms. -/
@@ -118,7 +141,7 @@ theorem swap_descent (L m : ℤ) (a b : I → ℤ) (s : Equiv.Perm I)
     exact h
   have hrest (k : I) (ki : k ≠ i) (kj : k ≠ j) :
       displacement L a b s' k = displacement L a b s k := by
-    change (b (s (Equiv.swap i j k)) - a k) % L = _
+    change (b (s (Equiv.swap i j k)) - a k) % L = (b (s k) - a k) % L
     rw [Equiv.swap_apply_of_ne_of_ne ki kj]
   change admissible L m a b s' ∧ total L a b s' = total L a b s ∧
     squares L a b s' < squares L a b s
@@ -158,24 +181,6 @@ theorem minimum_no_descent (L m : ℤ) (a b : I → ℤ) (s : Equiv.Perm I)
   obtain ⟨had,ht,hq⟩ := swap_descent L m a b s i j hij hL hm ha δ hδ hx hy
   exact (not_lt_of_ge (hmin _ had ht)) hq
 
-/-- The nonnegative edge exponent used by the determinant draft. -/
-def edgeDisplacement (L : ℤ) (a b : I → ℤ) (i j : I) : ℕ :=
-  ((b i - a j) % L).toNat
-
-/-- The natural-number polynomial exponent is exactly the weighted
-integer cost of the periodic matching. -/
-theorem nat_cost_cast (L : ℤ) (hL : 0 < L) (a b : I → ℤ)
-    (W : ℕ) (s : Equiv.Perm I) :
-    (FourierMinor.cost (edgeDisplacement L a b) W s : ℤ) =
-      (W : ℤ) * total L a b s + squares L a b s := by
-  unfold FourierMinor.cost total squares
-  simp only [Nat.cast_sum, Nat.cast_add, Nat.cast_mul, Nat.cast_pow]
-  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro i _
-  unfold edgeDisplacement displacement
-  rw [Int.toNat_of_nonneg (Int.emod_nonneg _ (ne_of_gt hL))]
-
 /-- A cyclic descent strictly decreases the actual determinant exponent,
 including a crossing at the period boundary. The large-weight bound is
 only needed later to compare different first costs. -/
@@ -190,7 +195,7 @@ theorem nat_cost_lt_of_descent (L m : ℤ) (a b : I → ℤ)
   have h : (FourierMinor.cost (edgeDisplacement L a b) W ((Equiv.swap i j).trans s) : ℤ) <
       (FourierMinor.cost (edgeDisplacement L a b) W s : ℤ) := by
     rw [nat_cost_cast L hL a b W, nat_cost_cast L hL a b W, ht]
-    exact add_lt_add_left hq _
+    linarith only [hq]
   exact_mod_cast h
 
 /-- Existence of a minimum of the actual polynomial exponent, and absence
