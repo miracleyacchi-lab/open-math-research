@@ -584,6 +584,115 @@ theorem initialFullCofactor_at_witness (d : ℕ) {G : Type}
 
 end InitialRelationWitness
 
+section InitialColumnRanks
+open Matrix
+open scoped BigOperators
+
+/-- The column-rank version of the already implemented row criterion. -/
+theorem rank_eq_width_of_column_independent {I J : Type} [Fintype I] [Fintype J]
+    (A : Matrix I J ℂ)
+    (h : ∀ v : J → ℂ, (∀ i, (∑ j, A i j * v j) = 0) → v = 0) :
+    A.rank = Fintype.card J := by
+  calc
+    A.rank = A.transpose.rank := (Matrix.rank_transpose A).symm
+    _ = Fintype.card J := by
+      apply rank_eq_height_of_row_independent
+      intro v hv
+      apply h v
+      intro i
+      simpa only [Matrix.transpose_apply,mul_comm] using hv i
+
+/-- The leading coefficient block contains an actual identity minor. -/
+theorem initialRelation_degreeTwo (d : ℕ) (G : Type) (i j : Fin d) :
+    initialRelation d G (2,.inl i.castSucc) j = if i=j then 1 else 0 := by
+  by_cases h : i=j
+  · subst j
+    simp [initialRelation]
+  · have hne : i.castSucc ≠ j.castSucc := by
+      intro he
+      apply h
+      exact Fin.ext (congrArg Fin.val he)
+    simp [initialRelation,h,hne]
+
+theorem initialRelation_degreeTwo_mulVec (d : ℕ) (G : Type)
+    (v : Fin d → ℂ) (i : Fin d) :
+    (initialRelation d G).mulVec v (2,.inl i.castSucc) = v i := by
+  classical
+  rw [Matrix.mulVec,dotProduct]
+  simp [initialRelation_degreeTwo,ite_mul]
+
+/-- Full column rank of the relation matrix, including d=0. -/
+theorem initialRelation_rank (d : ℕ) {G : Type} [Fintype G] :
+    (initialRelation d G).rank=d := by
+  classical
+  rw [rank_eq_width_of_column_independent]
+  · exact Fintype.card_fin d
+  · intro v hv
+    funext i
+    have hi := hv (2,.inl i.castSucc)
+    change (initialRelation d G).mulVec v (2,.inl i.castSucc)=0 at hi
+    rwa [initialRelation_degreeTwo_mulVec] at hi
+
+/-- The actual kernel of the full original stack is exactly the
+image of its d polynomial relation columns. -/
+theorem initialFullStack_kernel (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z) :
+    LinearMap.range (initialRelation d G).mulVecLin =
+      LinearMap.ker (structuredStack z (initialFullU d z)).mulVecLin := by
+  apply range_eq_ker_of_rank_sum
+  · exact initialFullStack_annihilates d z
+  · rw [initialFullStack_rank d z hz,initialRelation_rank]
+    simp only [Fintype.card_prod,Fintype.card_sum,Fintype.card_fin]
+    omega
+
+/-- A constant polynomial in the relation space is zero, since its
+leading block is an identity minor. Consequently U itself has full
+column rank. This uses the original relation witness and rank-nullity
+instead of separately selecting nodes with distinct squares; it
+works for every injective complex node tuple of the original size. -/
+theorem initialFullU_rank (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z) :
+    (initialFullU d z).rank=d+1+Fintype.card G := by
+  classical
+  rw [rank_eq_width_of_column_independent]
+  · simp [Fintype.card_sum]
+  · intro v hv
+    let v0 : Fin 3 × (Fin (d+1) ⊕ G) → ℂ :=
+      fun a => if a.1=0 then v a.2 else 0
+    have hzero : (structuredStack z (initialFullU d z)).mulVec v0=0 := by
+      funext i
+      change (∑ a : Fin 3 × (Fin (d+1) ⊕ G),
+        structuredStack z (initialFullU d z) i a * v0 a)=0
+      rw [Fintype.sum_prod_type,Fin.sum_univ_three]
+      simpa [structuredStack,v0] using hv i
+    have hm : v0 ∈ LinearMap.range (initialRelation d G).mulVecLin := by
+      rw [initialFullStack_kernel d z hz]
+      exact LinearMap.mem_ker.mpr hzero
+    obtain ⟨w,hw⟩ := hm
+    change (initialRelation d G).mulVec w=v0 at hw
+    have hw0 : w=0 := by
+      funext i
+      have hi := congrFun hw (2,.inl i.castSucc)
+      rw [initialRelation_degreeTwo_mulVec] at hi
+      simpa [v0] using hi
+    have hv0 : v0=0 := by
+      rw [hw0,Matrix.mulVec_zero] at hw
+      exact hw.symm
+    funext i
+    have hi := congrFun hv0 (0,i)
+    simpa [v0] using hi
+
+end InitialColumnRanks
+
+#print axioms rank_eq_width_of_column_independent
+#print axioms initialRelation_degreeTwo
+#print axioms initialRelation_degreeTwo_mulVec
+#print axioms initialRelation_rank
+#print axioms initialFullStack_kernel
+#print axioms initialFullU_rank
+
 #print axioms initialRelation_eval_left
 #print axioms initialRelation_eval_right
 #print axioms initialSelector_mul_apply
