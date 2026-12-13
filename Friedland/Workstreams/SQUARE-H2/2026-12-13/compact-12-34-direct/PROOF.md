@@ -6,31 +6,31 @@ Base b511ee8b3f752e8991a409a765059efbba58d745, original Input blob 04f2d7df8c212
   {
     "block": 0,
     "dimension": 340,
-    "determinant_mod_1009": 701
+    "nonzero_pivot_product_mod_1009": 701
   },
   {
     "block": 1,
     "dimension": 314,
-    "determinant_mod_1009": 250
+    "nonzero_pivot_product_mod_1009": 250
   },
   {
     "block": 2,
     "dimension": 358,
-    "determinant_mod_1009": 458
+    "nonzero_pivot_product_mod_1009": 458
   },
   {
     "block": 3,
     "dimension": 332,
-    "determinant_mod_1009": 958
+    "nonzero_pivot_product_mod_1009": 958
   },
   {
     "block": 4,
     "dimension": 308,
-    "determinant_mod_1009": 983
+    "nonzero_pivot_product_mod_1009": 983
   },
   {
     "block": 5,
     "dimension": 284,
-    "determinant_mod_1009": 676
+    "nonzero_pivot_product_mod_1009": 676
   }
 ]

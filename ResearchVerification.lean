@@ -1231,6 +1231,7 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded12_71Rank4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_71Shape5
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_71Rank5
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Input
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Rank0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Shape1
@@ -1246,6 +1247,7 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Rank5
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Shape6
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Rank6
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_16Input
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_16CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_16Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_16Rank0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_16Shape1
@@ -1261,6 +1263,7 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded14_16Rank5
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_16Shape6
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_16Rank6
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_17Input
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_17CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_17Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_17Rank0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_17Shape1
@@ -1276,6 +1279,7 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded14_17Rank5
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_17Shape6
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_17Rank6
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_18Input
+import ResearchVerification.Friedland.SquareH2.EvenSeeded14_18CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_18Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_18Rank0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_18Shape1

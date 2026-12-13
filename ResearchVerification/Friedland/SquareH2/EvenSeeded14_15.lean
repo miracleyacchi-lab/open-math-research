@@ -1,24 +1,20 @@
-import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Shape0
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Rank0
-import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Shape1
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Rank1
-import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Shape2
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Rank2
-import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Shape3
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Rank3
-import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Shape4
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Rank4
-import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Shape5
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Rank5
-import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Shape6
 import ResearchVerification.Friedland.SquareH2.EvenSeeded14_15Rank6
+import ResearchVerification.Friedland.SquareH2.EvenReducedUnits
 
 namespace ResearchVerification.Friedland.SquareH2.EvenSeeded14_15
-
-open EvenSeededReduced SquareWidthAnchors
+open EvenSeededReduced SquareWidthAnchors EvenLiteralCertificate EvenReducedCertificate
+def compactData (i : Fin 7) : ReducedData :=
+  (![reduced0,reduced1,reduced2,reduced3,reduced4,reduced5,reduced6] : Fin 7 → ReducedData) i
 
 theorem square_15 : BoundedSquare 14 15 := by
-  apply bounded_of_plan 7 15 75 (by decide) (by decide) (by decide) plan
+  apply EvenReducedUnits.bounded_of_units 7 15 75
+    (by decide) (by decide) (by decide) compactLayout compactData
   · intro i
     fin_cases i
     · exact normalized0
@@ -39,14 +35,13 @@ theorem square_15 : BoundedSquare 14 15 := by
     · exact covers6
   · intro i
     fin_cases i
-    · exact checked0
-    · exact checked1
-    · exact checked2
-    · exact checked3
-    · exact checked4
-    · exact checked5
-    · exact checked6
+    · exact unit0
+    · exact unit1
+    · exact unit2
+    · exact unit3
+    · exact unit4
+    · exact unit5
+    · exact unit6
 
 #print axioms square_15
-
 end ResearchVerification.Friedland.SquareH2.EvenSeeded14_15
