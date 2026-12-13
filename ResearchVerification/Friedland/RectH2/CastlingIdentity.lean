@@ -1,4 +1,5 @@
 import ResearchVerification.Friedland.RectH2.SecondaryArithmetic
+import Mathlib.LinearAlgebra.Vandermonde
 
 /-! Paper §2(b), the exact fixed-map rank-nullity identity behind
 Kronecker castling. This does not yet prove the generic realization
@@ -208,6 +209,509 @@ theorem range_eq_ker_of_rank_sum (W : Matrix I N ℂ) (K : Matrix N D ℂ)
   omega
 
 end KernelRank
+
+section StructuredCofactors
+open Matrix
+open scoped BigOperators
+variable {I N D : Type} [Fintype N] [Fintype D] [DecidableEq D]
+variable {R : Type} [CommRing R]
+
+/-- Evaluation of the three coefficient blocks of the original
+polynomial relation matrix, at one fixed node. -/
+def evaluateThree (z : R) (K : Matrix (Fin 3 × N) D R) :
+    Matrix N D R :=
+  fun k j => ∑ t : Fin 3, z ^ (t : ℕ) * K (t,k) j
+
+/-- The actual concatenated stack [U, LU, L²U], with degree as
+the first column index. The same row of U is used in all blocks. -/
+def structuredStack (z : I → R) (U : Matrix I N R) :
+    Matrix I (Fin 3 × N) R :=
+  fun i a => z i ^ (a.1 : ℕ) * U i a.2
+
+/-- Row evaluation is exactly the product by the concatenated
+structured stack, with no independent block entries. -/
+theorem structuredStack_mul_apply (z : I → R) (U : Matrix I N R)
+    (K : Matrix (Fin 3 × N) D R) (i : I) (j : D) :
+    (structuredStack z U * K) i j =
+      ∑ k : N, U i k * evaluateThree (z i) K k j := by
+  classical
+  simp only [Matrix.mul_apply, structuredStack, evaluateThree,
+    Fintype.sum_prod_type, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k _
+  apply Finset.sum_congr rfl
+  intro t _
+  ring
+
+/-- Original finite cofactor construction, applied separately at
+each of the fixed nodes but to the very same coefficient matrix K. -/
+noncomputable def structuredCofactorU (z : I → R)
+    (K : Matrix (Fin 3 × N) D R) (J : Matrix D N R)
+    (S : Matrix I N R) : Matrix I N R :=
+  fun i j =>
+    cofactorRows (evaluateThree (z i) K) J
+      (fun (_ : Unit) k => S i k) () j
+
+/-- The row-wise adjugate identities imply the global identity
+W(K) K = 0 over any commutative ring, in particular over the
+polynomial parameter ring. No invertibility is assumed. -/
+theorem structuredCofactor_annihilates (z : I → R)
+    (K : Matrix (Fin 3 × N) D R) (J : Matrix D N R)
+    (S : Matrix I N R) :
+    structuredStack z (structuredCofactorU z K J S) * K = 0 := by
+  classical
+  ext i j
+  rw [structuredStack_mul_apply]
+  have h := cofactorRows_mul (evaluateThree (z i) K) J
+    (fun (_ : Unit) k => S i k)
+  have h' := congrArg (fun A : Matrix Unit D R => A () j) h
+  simpa only [Matrix.mul_apply, Matrix.zero_apply, structuredCofactorU] using h'
+
+/-- At the original fixed-node witness, the cofactor construction
+specializes to the original rows, including the empty relation
+space case. The determinant condition is the original selector. -/
+theorem structuredCofactor_at_witness (z : I → R)
+    (K : Matrix (Fin 3 × N) D R) (J : Matrix D N R)
+    (S : Matrix I N R)
+    (hS : structuredStack z S * K = 0)
+    (hJ : ∀ i, (J * evaluateThree (z i) K).det = 1) :
+    structuredCofactorU z K J S = S := by
+  classical
+  ext i j
+  have hz : (fun (_ : Unit) k => S i k : Matrix Unit N R) *
+      evaluateThree (z i) K = 0 := by
+    ext u v
+    have h := congrArg (fun A : Matrix I D R => A i v) hS
+    change (structuredStack z S * K) i v = 0 at h
+    rw [structuredStack_mul_apply] at h
+    simpa only [Matrix.mul_apply, Matrix.zero_apply] using h
+  exact congrArg (fun A : Matrix Unit N R => A () j)
+    (cofactorRows_at_witness (evaluateThree (z i) K) J
+      (fun (_ : Unit) k => S i k) hz (hJ i))
+
+end StructuredCofactors
+
+section InitialVandermondeBlock
+open Matrix
+open scoped BigOperators
+
+/-- The selected 2d+3 columns of the original first Vandermonde block:
+(0,j),(1,j) for 0 ≤ j ≤ d, followed by (2,d). -/
+def initialSelectedColumn (d : ℕ) (j : Fin (2*d+3)) :
+    Fin 3 × Fin (d+1) :=
+  if h : j.val < 2*(d+1) then
+    (⟨j.val % 2, by omega⟩, ⟨j.val / 2, by omega⟩)
+  else
+    (⟨2, by decide⟩, ⟨d, by omega⟩)
+
+theorem initialSelectedColumn_degree (d : ℕ) (j : Fin (2*d+3)) :
+    (initialSelectedColumn d j).1.val +
+      2*(initialSelectedColumn d j).2.val = j.val := by
+  unfold initialSelectedColumn
+  split <;> dsimp <;> omega
+
+/-- First group of the original fixed-node witness:
+rho(s)=(1,-s²,...,(-s²)^d). -/
+noncomputable def initialFirstBlock (d : ℕ) (z : Fin (2*d+3) → ℂ) :
+    Matrix (Fin (2*d+3)) (Fin (d+1)) ℂ :=
+  fun i k => (-1 : ℂ)^k.val * z i^(2*k.val)
+
+/-- The exact selected-column entry is a Vandermonde entry
+times the nonzero column sign. -/
+theorem initialFirstBlock_selected_entry (d : ℕ)
+    (z : Fin (2*d+3) → ℂ) (i j : Fin (2*d+3)) :
+    structuredStack z (initialFirstBlock d z) i
+        (initialSelectedColumn d j) =
+      (-1 : ℂ)^(initialSelectedColumn d j).2.val * z i^j.val := by
+  let a := initialSelectedColumn d j
+  change z i^a.1.val * ((-1 : ℂ)^a.2.val * z i^(2*a.2.val)) =
+    (-1 : ℂ)^a.2.val * z i^j.val
+  calc
+    _ = (-1 : ℂ)^a.2.val * (z i^a.1.val * z i^(2*a.2.val)) := by ring
+    _ = _ := by rw [← pow_add, show a.1.val + 2*a.2.val = j.val from
+      initialSelectedColumn_degree d j]
+
+/-- The original polynomial relation s² e_j + e_(j+1)
+is annihilated on every first-group row, without genericity. -/
+theorem initialFirstBlock_relation (d : ℕ) (z : Fin (2*d+3) → ℂ)
+    (i : Fin (2*d+3)) (j : Fin d) :
+    initialFirstBlock d z i ⟨j.val, by omega⟩ * z i^2 +
+      initialFirstBlock d z i ⟨j.val+1, by omega⟩ = 0 := by
+  change (-1 : ℂ)^j.val * z i^(2*j.val) * z i^2 +
+    (-1 : ℂ)^(j.val+1) * z i^(2*(j.val+1)) = 0
+  rw [pow_succ (-1 : ℂ) j.val,
+    show 2*(j.val+1) = 2*j.val+2 by omega, pow_add]
+  ring
+
+/-- Independence of all 2d+3 rows of the first block for arbitrary
+distinct fixed nodes. This is the actual selected Vandermonde
+minor argument, not a numerical check or a generic rank hypothesis. -/
+theorem initialFirstBlock_row_independent (d : ℕ)
+    (z : Fin (2*d+3) → ℂ) (hz : Function.Injective z)
+    (v : Fin (2*d+3) → ℂ)
+    (h : ∀ a : Fin 3 × Fin (d+1),
+      (∑ i, v i * structuredStack z (initialFirstBlock d z) i a) = 0) :
+    v = 0 := by
+  apply Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero hz
+  intro j
+  have hj := h (initialSelectedColumn d j)
+  simp only [initialFirstBlock_selected_entry] at hj
+  have hh : (-1 : ℂ)^(initialSelectedColumn d j).2.val *
+      (∑ i, v i * z i^j.val) = 0 := by
+    calc
+      _ = ∑ i, v i *
+          ((-1 : ℂ)^(initialSelectedColumn d j).2.val * z i^j.val) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        ring
+      _ = 0 := hj
+  exact (mul_eq_zero.mp hh).resolve_left (pow_ne_zero _ (by norm_num))
+
+end InitialVandermondeBlock
+
+section FullInitialWitness
+open Matrix
+open scoped BigOperators
+
+/-- Original fixed-node witness, including all the disjoint three-row
+Vandermonde blocks. The extra coordinates may have any finite index
+type, including the empty type. -/
+noncomputable def initialFullU (d : ℕ) {G : Type} [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) :
+    Matrix (Fin (2*d+3) ⊕ (G × Fin 3)) (Fin (d+1) ⊕ G) ℂ :=
+  fun i k => match i,k with
+    | .inl i,.inl k => initialFirstBlock d (fun t => z (.inl t)) i k
+    | .inr (g,_),.inr h => if g=h then 1 else 0
+    | _,_ => 0
+
+/-- The actual global stack has independent rows: each first-group
+column sees only the first group, and each extra coordinate sees
+exactly its three-row Vandermonde block. -/
+theorem initialFullStack_row_independent (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z)
+    (v : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ)
+    (h : ∀ a : Fin 3 × (Fin (d+1) ⊕ G),
+      (∑ i, v i * structuredStack z (initialFullU d z) i a) = 0) :
+    v = 0 := by
+  classical
+  have hl : (fun i : Fin (2*d+3) => v (.inl i)) = 0 := by
+    apply initialFirstBlock_row_independent d (fun i => z (.inl i))
+      (fun i j hij => Sum.inl.inj (hz hij))
+    intro a
+    have hh := h (a.1,.inl a.2)
+    simpa [Fintype.sum_sum_type, structuredStack, initialFullU] using hh
+  have hr (g : G) : (fun i : Fin 3 => v (.inr (g,i))) = 0 := by
+    apply Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero
+      (f := fun i : Fin 3 => z (.inr (g,i)))
+      (fun i j hij => congrArg Prod.snd (Sum.inr.inj (hz hij)))
+    intro t
+    have hh := h (t,.inr g)
+    rw [Fintype.sum_sum_type,Fintype.sum_prod_type] at hh
+    have hzero : (∑ i : Fin (2*d+3), v (.inl i) *
+        structuredStack z (initialFullU d z) (.inl i) (t,.inr g)) = 0 := by
+      simp [structuredStack,initialFullU]
+    rw [hzero,zero_add,Finset.sum_eq_single g] at hh
+    · simpa [structuredStack,initialFullU] using hh
+    · intro g' _ hne
+      simp [structuredStack,initialFullU,hne]
+    · simp
+  funext i
+  cases i with
+  | inl i => exact congrFun hl i
+  | inr i => exact congrFun (hr i.1) i.2
+
+/-- Convert the above row-independence statement into an exact matrix
+rank by rank-nullity on the transpose. -/
+theorem rank_eq_height_of_row_independent {I J : Type} [Fintype I] [Fintype J]
+    (A : Matrix I J ℂ)
+    (h : ∀ v : I → ℂ, (∀ j, (∑ i, v i * A i j) = 0) → v = 0) :
+    A.rank = Fintype.card I := by
+  classical
+  have hk : LinearMap.ker A.transpose.mulVecLin = ⊥ := by
+    apply le_antisymm
+    · intro v hv
+      have hv' : A.transpose.mulVec v = 0 := LinearMap.mem_ker.mp hv
+      have hh : ∀ j, (∑ i, v i * A i j) = 0 := by
+        intro j
+        have hj := congrFun hv' j
+        simpa [Matrix.mulVec, dotProduct, mul_comm] using hj
+      rw [h v hh]
+      exact Submodule.zero_mem _
+    · exact bot_le
+  have hd := A.transpose.mulVecLin.finrank_range_add_finrank_ker
+  change A.transpose.rank + finrank ℂ (LinearMap.ker A.transpose.mulVecLin) =
+    finrank ℂ (I → ℂ) at hd
+  rw [hk,finrank_bot,add_zero,Module.finrank_fintype_fun_eq_card,
+    Matrix.rank_transpose] at hd
+  exact hd
+
+/-- The full row rank of the original fixed-node concatenation, for
+all d and every number of extra coordinates. -/
+theorem initialFullStack_rank (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z) :
+    (structuredStack z (initialFullU d z)).rank = 2*d+3+3*Fintype.card G := by
+  rw [rank_eq_height_of_row_independent _ (fun v => initialFullStack_row_independent d z hz v)]
+  simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_fin]
+  omega
+
+end FullInitialWitness
+
+section InitialRelationWitness
+open Matrix
+open scoped BigOperators
+
+/-- The coefficient matrix of the paper's d relation columns
+s² e_j + e_(j+1). Extra coordinates are identically zero. -/
+noncomputable def initialRelation (d : ℕ) (G : Type) :
+    Matrix (Fin 3 × (Fin (d+1) ⊕ G)) (Fin d) ℂ :=
+  fun a j => match a.2 with
+    | .inl k => (if a.1=0 ∧ k=j.succ then 1 else 0) +
+        (if a.1=2 ∧ k=j.castSucc then 1 else 0)
+    | .inr _ => 0
+
+theorem initialRelation_eval_left (d : ℕ) (G : Type) (z : ℂ)
+    (k : Fin (d+1)) (j : Fin d) :
+    evaluateThree z (initialRelation d G) (.inl k) j =
+      (if k=j.succ then 1 else 0) +
+        z^2*(if k=j.castSucc then 1 else 0) := by
+  simp [evaluateThree,initialRelation,Fin.sum_univ_three]
+
+theorem initialRelation_eval_right (d : ℕ) (G : Type) (z : ℂ)
+    (g : G) (j : Fin d) :
+    evaluateThree z (initialRelation d G) (.inr g) j = 0 := by
+  simp [evaluateThree,initialRelation]
+
+/-- The exact fixed selector of rows 1,...,d, as in the paper. -/
+noncomputable def initialSelector (d : ℕ) (G : Type) :
+    Matrix (Fin d) (Fin (d+1) ⊕ G) ℂ :=
+  fun i k => match k with
+    | .inl k => if k=i.succ then 1 else 0
+    | .inr _ => 0
+
+theorem initialSelector_mul_apply (d : ℕ) {G : Type} [Fintype G]
+    (z : ℂ) (i j : Fin d) :
+    (initialSelector d G * evaluateThree z (initialRelation d G)) i j =
+      (if i.succ=j.succ then 1 else 0) +
+        z^2*(if i.succ=j.castSucc then 1 else 0) := by
+  classical
+  calc
+    _ = evaluateThree z (initialRelation d G) (.inl i.succ) j := by
+      simp [Matrix.mul_apply,Fintype.sum_sum_type,initialSelector,ite_mul]
+    _ = _ := initialRelation_eval_left d G z i.succ j
+
+/-- The chosen d-square minor is unit upper triangular, even
+when d=0. This is precisely the fixed cofactor specialization
+condition, not an abstract invertibility assumption. -/
+theorem initialSelector_det (d : ℕ) {G : Type} [Fintype G]
+    (z : ℂ) :
+    (initialSelector d G * evaluateThree z (initialRelation d G)).det = 1 := by
+  classical
+  let M := initialSelector d G * evaluateThree z (initialRelation d G)
+  have htri : M.IsUpperTriangular := by
+    intro i j hij
+    change j < i at hij
+    have hval : j.val < i.val := hij
+    have h₁ : i.succ ≠ j.succ := by
+      intro he
+      have H := congrArg Fin.val he
+      simp only [Fin.val_succ] at H
+      omega
+    have h₂ : i.succ ≠ j.castSucc := by
+      intro he
+      have H := congrArg Fin.val he
+      simp only [Fin.val_succ,Fin.val_castSucc] at H
+      omega
+    change (initialSelector d G * evaluateThree z (initialRelation d G)) i j = 0
+    rw [initialSelector_mul_apply]
+    simp [h₁,h₂]
+  have hdiag (i : Fin d) : M i i = 1 := by
+    have h₂ : i.succ ≠ i.castSucc := by
+      intro he
+      have H := congrArg Fin.val he
+      simp only [Fin.val_succ,Fin.val_castSucc] at H
+      omega
+    change (initialSelector d G * evaluateThree z (initialRelation d G)) i i = 1
+    rw [initialSelector_mul_apply]
+    simp [h₂]
+  change M.det=1
+  rw [Matrix.det_of_isUpperTriangular htri]
+  simp [hdiag]
+
+/-- The original fixed-node U annihilates all d relation columns
+after concatenation. The extra blocks contribute zero because
+the relation columns have no extra coordinates. -/
+theorem initialFullStack_annihilates (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) :
+    structuredStack z (initialFullU d z) * initialRelation d G = 0 := by
+  classical
+  ext i j
+  rw [structuredStack_mul_apply]
+  change (∑ k : Fin (d+1) ⊕ G, initialFullU d z i k *
+    evaluateThree (z i) (initialRelation d G) k j) = 0
+  cases i with
+  | inl i =>
+    rw [Fintype.sum_sum_type]
+    simp only [initialRelation_eval_left,initialRelation_eval_right,initialFullU,
+      mul_zero,Finset.sum_const_zero,add_zero]
+    calc
+      _ = initialFirstBlock d (fun t => z (.inl t)) i j.succ +
+          initialFirstBlock d (fun t => z (.inl t)) i j.castSucc * z (.inl i)^2 := by
+        simp [mul_add,mul_ite,← mul_assoc,Finset.sum_add_distrib]
+      _ = 0 := by
+        simpa only [add_comm] using
+          initialFirstBlock_relation d (fun t => z (.inl t)) i j
+  | inr i =>
+    rw [Fintype.sum_sum_type]
+    simp [initialFullU,initialRelation_eval_left,initialRelation_eval_right]
+
+/-- Consequently the cofactor family at the actual paper witness
+is exactly the original matrix, with no remaining selector or
+annihilator hypothesis. -/
+theorem initialFullCofactor_at_witness (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) :
+    structuredCofactorU z (initialRelation d G) (initialSelector d G)
+      (initialFullU d z) = initialFullU d z := by
+  apply structuredCofactor_at_witness
+  · exact initialFullStack_annihilates d z
+  · intro i
+    exact initialSelector_det d (z i)
+
+end InitialRelationWitness
+
+section InitialColumnRanks
+open Matrix
+open scoped BigOperators
+
+/-- The column-rank version of the already implemented row criterion. -/
+theorem rank_eq_width_of_column_independent {I J : Type} [Fintype I] [Fintype J]
+    (A : Matrix I J ℂ)
+    (h : ∀ v : J → ℂ, (∀ i, (∑ j, A i j * v j) = 0) → v = 0) :
+    A.rank = Fintype.card J := by
+  calc
+    A.rank = A.transpose.rank := (Matrix.rank_transpose A).symm
+    _ = Fintype.card J := by
+      apply rank_eq_height_of_row_independent
+      intro v hv
+      apply h v
+      intro i
+      simpa only [Matrix.transpose_apply,mul_comm] using hv i
+
+/-- The leading coefficient block contains an actual identity minor. -/
+theorem initialRelation_degreeTwo (d : ℕ) (G : Type) (i j : Fin d) :
+    initialRelation d G (2,.inl i.castSucc) j = if i=j then 1 else 0 := by
+  by_cases h : i=j
+  · subst j
+    simp [initialRelation]
+  · have hne : i.castSucc ≠ j.castSucc := by
+      intro he
+      apply h
+      exact Fin.ext (congrArg Fin.val he)
+    simp [initialRelation,h,hne]
+
+theorem initialRelation_degreeTwo_mulVec (d : ℕ) (G : Type)
+    (v : Fin d → ℂ) (i : Fin d) :
+    (initialRelation d G).mulVec v (2,.inl i.castSucc) = v i := by
+  classical
+  rw [Matrix.mulVec,dotProduct]
+  simp [initialRelation_degreeTwo,ite_mul]
+
+/-- Full column rank of the relation matrix, including d=0. -/
+theorem initialRelation_rank (d : ℕ) {G : Type} [Fintype G] :
+    (initialRelation d G).rank=d := by
+  classical
+  rw [rank_eq_width_of_column_independent]
+  · exact Fintype.card_fin d
+  · intro v hv
+    funext i
+    have hi := hv (2,.inl i.castSucc)
+    change (initialRelation d G).mulVec v (2,.inl i.castSucc)=0 at hi
+    rwa [initialRelation_degreeTwo_mulVec] at hi
+
+/-- The actual kernel of the full original stack is exactly the
+image of its d polynomial relation columns. -/
+theorem initialFullStack_kernel (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z) :
+    LinearMap.range (initialRelation d G).mulVecLin =
+      LinearMap.ker (structuredStack z (initialFullU d z)).mulVecLin := by
+  apply range_eq_ker_of_rank_sum
+  · exact initialFullStack_annihilates d z
+  · rw [initialFullStack_rank d z hz,initialRelation_rank]
+    simp only [Fintype.card_prod,Fintype.card_sum,Fintype.card_fin]
+    omega
+
+/-- A constant polynomial in the relation space is zero, since its
+leading block is an identity minor. Consequently U itself has full
+column rank. This uses the original relation witness and rank-nullity
+instead of separately selecting nodes with distinct squares; it
+works for every injective complex node tuple of the original size. -/
+theorem initialFullU_rank (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z) :
+    (initialFullU d z).rank=d+1+Fintype.card G := by
+  classical
+  rw [rank_eq_width_of_column_independent]
+  · simp [Fintype.card_sum]
+  · intro v hv
+    let v0 : Fin 3 × (Fin (d+1) ⊕ G) → ℂ :=
+      fun a => if a.1=0 then v a.2 else 0
+    have hzero : (structuredStack z (initialFullU d z)).mulVec v0=0 := by
+      funext i
+      change (∑ a : Fin 3 × (Fin (d+1) ⊕ G),
+        structuredStack z (initialFullU d z) i a * v0 a)=0
+      rw [Fintype.sum_prod_type,Fin.sum_univ_three]
+      simpa [structuredStack,v0] using hv i
+    have hm : v0 ∈ LinearMap.range (initialRelation d G).mulVecLin := by
+      rw [initialFullStack_kernel d z hz]
+      exact LinearMap.mem_ker.mpr hzero
+    obtain ⟨w,hw⟩ := hm
+    change (initialRelation d G).mulVec w=v0 at hw
+    have hw0 : w=0 := by
+      funext i
+      have hi := congrFun hw (2,.inl i.castSucc)
+      rw [initialRelation_degreeTwo_mulVec] at hi
+      simpa [v0] using hi
+    have hv0 : v0=0 := by
+      rw [hw0,Matrix.mulVec_zero] at hw
+      exact hw.symm
+    funext i
+    have hi := congrFun hv0 (0,i)
+    simpa [v0] using hi
+
+end InitialColumnRanks
+
+#print axioms rank_eq_width_of_column_independent
+#print axioms initialRelation_degreeTwo
+#print axioms initialRelation_degreeTwo_mulVec
+#print axioms initialRelation_rank
+#print axioms initialFullStack_kernel
+#print axioms initialFullU_rank
+
+#print axioms initialRelation_eval_left
+#print axioms initialRelation_eval_right
+#print axioms initialSelector_mul_apply
+#print axioms initialSelector_det
+#print axioms initialFullStack_annihilates
+#print axioms initialFullCofactor_at_witness
+
+#print axioms initialFullStack_row_independent
+#print axioms rank_eq_height_of_row_independent
+#print axioms initialFullStack_rank
+
+#print axioms initialSelectedColumn_degree
+#print axioms initialFirstBlock_selected_entry
+#print axioms initialFirstBlock_relation
+#print axioms initialFirstBlock_row_independent
+
+#print axioms structuredStack_mul_apply
+#print axioms structuredCofactor_annihilates
+#print axioms structuredCofactor_at_witness
 
 #print axioms augmented_composition_rank
 #print axioms range_eq_ker_of_rank_sum
