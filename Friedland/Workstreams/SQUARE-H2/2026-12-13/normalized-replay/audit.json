@@ -1,0 +1,49 @@
+{
+  "source": "adapted-factor-border at 41de6156e7b6aa93d02a36780cada9db8b53616a; residual-trace-unification at 3a71f86aab4a8705db80d28916acbd6f8a28a9a1",
+  "cases": [
+    {
+      "a": 23,
+      "m": 26,
+      "templates": 1,
+      "coupled": 0,
+      "stages": 9,
+      "traces": 66,
+      "pivots": 2068
+    },
+    {
+      "a": 9,
+      "m": 217,
+      "templates": 18,
+      "coupled": 27,
+      "stages": 106,
+      "traces": 419,
+      "pivots": 2790
+    },
+    {
+      "a": 9,
+      "m": 28,
+      "templates": 1,
+      "coupled": 9,
+      "stages": 12,
+      "traces": 32,
+      "pivots": 234
+    }
+  ],
+  "totals": {
+    "traces": 517,
+    "pivots": 5092
+  },
+  "sample": {
+    "a": 9,
+    "m": 217,
+    "h": 5,
+    "k": 7,
+    "seed": 278787587,
+    "rows": 17,
+    "cols": 25,
+    "rank": 15,
+    "zero_tail": true
+  },
+  "execution": "independent local Python NumPy full-row vs suffix equality after each pivot; all passed",
+  "lean": "candidate pending strict check"
+}
