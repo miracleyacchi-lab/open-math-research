@@ -1059,6 +1059,126 @@ theorem structured_transfer_of_free_witness
 
 end StructuredTransfer
 
+section FreeWitnessPreparation
+open Matrix MvPolynomial
+open scoped BigOperators
+
+/-- The given free witness need not have full row rank. The original
+common-open argument supplies a free witness that does, preserving
+the lower bound after the fixed input map. -/
+theorem full_row_free_witness {I J F X : Type}
+    [Fintype I] [Fintype J] [Fintype F] [DecidableEq F] [Fintype X]
+    (B : Matrix (J × F) X ℂ) (W₀ Wstar : Matrix I J ℂ)
+    (h₀ : W₀.rank=Fintype.card I)
+    (r : ℕ) (hr : r≤(columnLift (F:=F) Wstar*B).rank) :
+    ∃ W : Matrix I J ℂ, W.rank=Fintype.card I ∧
+      r≤(columnLift (F:=F) W*B).rank := by
+  classical
+  let P := I × J
+  let V : Matrix I J (MvPolynomial P ℂ) := fun i j => MvPolynomial.X (i,j)
+  let Cmat := columnLift (F:=F) V * B.map (C : ℂ →+* MvPolynomial P ℂ)
+  let x₀ : P → ℂ := fun a => W₀ a.1 a.2
+  let xstar : P → ℂ := fun a => Wstar a.1 a.2
+  let W (x : P → ℂ) : Matrix I J ℂ := fun i j => x (i,j)
+  have sv (x : P → ℂ) : V.map (eval x)=W x := by
+    ext i j
+    simp [V,W,Matrix.map_apply]
+  have sc (x : P → ℂ) : Cmat.map (eval x)=columnLift (F:=F) (W x)*B := by
+    dsimp only [Cmat]
+    rw [Matrix.map_mul,columnLift_map,sv]
+    have hb : (B.map (C : ℂ →+* MvPolynomial P ℂ)).map (eval x)=B := by
+      ext i j
+      simp [Matrix.map_apply]
+    rw [hb]
+  have hw₀ : W x₀=W₀ := rfl
+  have hwstar : W xstar=Wstar := rfl
+  obtain ⟨q₁,hq₁,h₁⟩ := GenericRankOpen.rank_bound_polynomial V x₀
+  obtain ⟨q₂,hq₂,h₂⟩ := GenericRankOpen.rank_bound_polynomial Cmat xstar
+  have hq : q₁*q₂≠0 := mul_ne_zero hq₁ hq₂
+  have hex : ∃ x : P → ℂ, eval x (q₁*q₂)≠0 := by
+    by_contra! h
+    apply hq
+    apply MvPolynomial.funext
+    intro x
+    rw [h x,map_zero]
+  obtain ⟨x,hx⟩ := hex
+  rw [map_mul] at hx
+  have hW := h₁ x (mul_ne_zero_iff.mp hx).1
+  rw [sv,sv,hw₀,h₀] at hW
+  have hc := h₂ x (mul_ne_zero_iff.mp hx).2
+  rw [sc,sc,hwstar] at hc
+  exact ⟨W x,le_antisymm (Matrix.rank_le_card_height _) hW,hr.trans hc⟩
+
+/-- The relation matrix is obtained from an actual basis of ker W;
+it is not an assumed auxiliary witness. -/
+theorem relation_matrix_of_kernel {I J : Type} [Fintype J]
+    (W : Matrix I J ℂ) (d : ℕ)
+    (hd : finrank ℂ (LinearMap.ker W.mulVecLin)=d) :
+    ∃ K : Matrix J (Fin d) ℂ, K.rank=d ∧
+      LinearMap.range K.mulVecLin=LinearMap.ker W.mulVecLin := by
+  classical
+  let R := LinearMap.ker W.mulVecLin
+  let e : (Fin d → ℂ) ≃ₗ[ℂ] R :=
+    ((Module.finBasis ℂ R).reindex (finCongr hd)).equivFun.symm
+  let L : (Fin d → ℂ) →ₗ[ℂ] (J → ℂ) := R.subtype.comp e.toLinearMap
+  let K := LinearMap.toMatrix' L
+  have hL : K.mulVecLin=L := by
+    apply LinearMap.ext
+    intro v
+    change (LinearMap.toMatrix' L).mulVec v=L v
+    rw [LinearMap.toMatrix'_mulVec]
+  have hk : LinearMap.range K.mulVecLin=R := by
+    rw [hL]
+    ext v
+    constructor
+    · rintro ⟨u,rfl⟩
+      exact (e u).property
+    · intro hv
+      refine ⟨e.symm ⟨v,hv⟩,?_⟩
+      change (e (e.symm ⟨v,hv⟩)).val=v
+      rw [e.apply_symm_apply]
+  refine ⟨K,?_,hk⟩
+  change finrank ℂ (LinearMap.range K.mulVecLin)=d
+  rw [hk]
+  exact hd
+
+/-- Original one-sided finite cofactor transfer, with no assumption
+that the free witness is full row rank and no supplied relation basis.
+All rank conditions use the same fixed node tuple. This proves the
+transfer part of canonical §2.1, not the independent free rank bound. -/
+theorem structured_transfer_from_any_free_witness
+    (d : ℕ) {G F X : Type} [Fintype G] [DecidableEq G]
+    [Fintype F] [DecidableEq F] [Fintype X]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) (hz : Function.Injective z)
+    (B : Matrix ((Fin 3 × (Fin (d+1) ⊕ G)) × F) X ℂ)
+    (Wstar : Matrix (Fin (2*d+3) ⊕ (G × Fin 3)) (Fin 3 × (Fin (d+1) ⊕ G)) ℂ)
+    (r : ℕ) (hr : r≤(columnLift (F:=F) Wstar*B).rank) :
+    ∃ U : Matrix (Fin (2*d+3) ⊕ (G × Fin 3)) (Fin (d+1) ⊕ G) ℂ,
+      U.rank=d+1+Fintype.card G ∧
+      (structuredStack z U).rank=2*d+3+3*Fintype.card G ∧
+      r≤(columnLift (F:=F) (structuredStack z U)*B).rank := by
+  classical
+  have h₀ : (structuredStack z (initialFullU d z)).rank=
+      Fintype.card (Fin (2*d+3) ⊕ (G × Fin 3)) := by
+    rw [initialFullStack_rank d z hz]
+    simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_fin]
+    omega
+  obtain ⟨W,hW,hR⟩ := full_row_free_witness B _ Wstar h₀ r hr
+  have hdim := W.mulVecLin.finrank_range_add_finrank_ker
+  change W.rank+finrank ℂ (LinearMap.ker W.mulVecLin)=
+    finrank ℂ (Fin 3 × (Fin (d+1) ⊕ G) → ℂ) at hdim
+  rw [hW,Module.finrank_fintype_fun_eq_card] at hdim
+  simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_fin] at hdim
+  have hd : finrank ℂ (LinearMap.ker W.mulVecLin)=d := by omega
+  obtain ⟨K,hK,hker⟩ := relation_matrix_of_kernel W d hd
+  exact structured_transfer_of_free_witness d z hz B W K hker hK r hR
+
+end FreeWitnessPreparation
+
+#print axioms full_row_free_witness
+#print axioms relation_matrix_of_kernel
+#print axioms structured_transfer_from_any_free_witness
+
 #print axioms structured_transfer_of_augmented_witness
 #print axioms structured_transfer_of_free_witness
 
