@@ -460,6 +460,137 @@ theorem initialFullStack_rank (d : ℕ) {G : Type}
 
 end FullInitialWitness
 
+section InitialRelationWitness
+open Matrix
+open scoped BigOperators
+
+/-- The coefficient matrix of the paper's d relation columns
+s² e_j + e_(j+1). Extra coordinates are identically zero. -/
+def initialRelation (d : ℕ) (G : Type) :
+    Matrix (Fin 3 × (Fin (d+1) ⊕ G)) (Fin d) ℂ :=
+  fun a j => match a.2 with
+    | .inl k => (if a.1=0 ∧ k=j.succ then 1 else 0) +
+        (if a.1=2 ∧ k=j.castSucc then 1 else 0)
+    | .inr _ => 0
+
+theorem initialRelation_eval_left (d : ℕ) (G : Type) (z : ℂ)
+    (k : Fin (d+1)) (j : Fin d) :
+    evaluateThree z (initialRelation d G) (.inl k) j =
+      (if k=j.succ then 1 else 0) +
+        z^2*(if k=j.castSucc then 1 else 0) := by
+  simp [evaluateThree,initialRelation,Fin.sum_univ_three]
+
+theorem initialRelation_eval_right (d : ℕ) (G : Type) (z : ℂ)
+    (g : G) (j : Fin d) :
+    evaluateThree z (initialRelation d G) (.inr g) j = 0 := by
+  simp [evaluateThree,initialRelation]
+
+/-- The exact fixed selector of rows 1,...,d, as in the paper. -/
+def initialSelector (d : ℕ) (G : Type) :
+    Matrix (Fin d) (Fin (d+1) ⊕ G) ℂ :=
+  fun i k => match k with
+    | .inl k => if k=i.succ then 1 else 0
+    | .inr _ => 0
+
+theorem initialSelector_mul_apply (d : ℕ) {G : Type} [Fintype G]
+    (z : ℂ) (i j : Fin d) :
+    (initialSelector d G * evaluateThree z (initialRelation d G)) i j =
+      (if i.succ=j.succ then 1 else 0) +
+        z^2*(if i.succ=j.castSucc then 1 else 0) := by
+  classical
+  calc
+    _ = evaluateThree z (initialRelation d G) (.inl i.succ) j := by
+      simp [Matrix.mul_apply,Fintype.sum_sum_type,initialSelector,ite_mul]
+    _ = _ := initialRelation_eval_left d G z i.succ j
+
+/-- The chosen d-square minor is unit upper triangular, even
+when d=0. This is precisely the fixed cofactor specialization
+condition, not an abstract invertibility assumption. -/
+theorem initialSelector_det (d : ℕ) {G : Type} [Fintype G]
+    (z : ℂ) :
+    (initialSelector d G * evaluateThree z (initialRelation d G)).det = 1 := by
+  classical
+  let M := initialSelector d G * evaluateThree z (initialRelation d G)
+  have htri : M.IsUpperTriangular := by
+    intro i j hij
+    change j < i at hij
+    have hval : j.val < i.val := hij
+    have h₁ : i.succ ≠ j.succ := by
+      intro he
+      have H := congrArg Fin.val he
+      simp only [Fin.val_succ] at H
+      omega
+    have h₂ : i.succ ≠ j.castSucc := by
+      intro he
+      have H := congrArg Fin.val he
+      simp only [Fin.val_succ,Fin.val_castSucc] at H
+      omega
+    change (initialSelector d G * evaluateThree z (initialRelation d G)) i j = 0
+    rw [initialSelector_mul_apply]
+    simp [h₁,h₂]
+  have hdiag (i : Fin d) : M i i = 1 := by
+    have h₂ : i.succ ≠ i.castSucc := by
+      intro he
+      have H := congrArg Fin.val he
+      simp only [Fin.val_succ,Fin.val_castSucc] at H
+      omega
+    change (initialSelector d G * evaluateThree z (initialRelation d G)) i i = 1
+    rw [initialSelector_mul_apply]
+    simp [h₂]
+  change M.det=1
+  rw [Matrix.det_of_isUpperTriangular htri]
+  simp [hdiag]
+
+/-- The original fixed-node U annihilates all d relation columns
+after concatenation. The extra blocks contribute zero because
+the relation columns have no extra coordinates. -/
+theorem initialFullStack_annihilates (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) :
+    structuredStack z (initialFullU d z) * initialRelation d G = 0 := by
+  classical
+  ext i j
+  rw [structuredStack_mul_apply]
+  change (∑ k : Fin (d+1) ⊕ G, initialFullU d z i k *
+    evaluateThree (z i) (initialRelation d G) k j) = 0
+  cases i with
+  | inl i =>
+    rw [Fintype.sum_sum_type]
+    simp only [initialRelation_eval_left,initialRelation_eval_right,initialFullU,
+      mul_zero,Finset.sum_const_zero,add_zero]
+    calc
+      _ = initialFirstBlock d (fun t => z (.inl t)) i j.succ +
+          initialFirstBlock d (fun t => z (.inl t)) i j.castSucc * z (.inl i)^2 := by
+        simp [mul_add,mul_ite,← mul_assoc,Finset.sum_add_distrib]
+      _ = 0 := by
+        simpa only [add_comm] using
+          initialFirstBlock_relation d (fun t => z (.inl t)) i j
+  | inr i =>
+    rw [Fintype.sum_sum_type]
+    simp [initialFullU,initialRelation_eval_left,initialRelation_eval_right]
+
+/-- Consequently the cofactor family at the actual paper witness
+is exactly the original matrix, with no remaining selector or
+annihilator hypothesis. -/
+theorem initialFullCofactor_at_witness (d : ℕ) {G : Type}
+    [Fintype G] [DecidableEq G]
+    (z : Fin (2*d+3) ⊕ (G × Fin 3) → ℂ) :
+    structuredCofactorU z (initialRelation d G) (initialSelector d G)
+      (initialFullU d z) = initialFullU d z := by
+  apply structuredCofactor_at_witness
+  · exact initialFullStack_annihilates d z
+  · intro i
+    exact initialSelector_det d (z i)
+
+end InitialRelationWitness
+
+#print axioms initialRelation_eval_left
+#print axioms initialRelation_eval_right
+#print axioms initialSelector_mul_apply
+#print axioms initialSelector_det
+#print axioms initialFullStack_annihilates
+#print axioms initialFullCofactor_at_witness
+
 #print axioms initialFullStack_row_independent
 #print axioms rank_eq_height_of_row_independent
 #print axioms initialFullStack_rank
