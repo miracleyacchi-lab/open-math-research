@@ -14,6 +14,9 @@ open SatelliteGlobalFamily SatelliteJetTemplates SatelliteJetPrefixApplication
 open SatelliteJetLibrary
 open scoped BigOperators Classical
 
+attribute [local reducible] SatelliteJetLibrary.jointProfile SatelliteJetLibrary.crossProfile
+attribute [local reducible] SatelliteSquareLayout.h SatelliteSquareLayout.t
+
 def joinEmbed {A B C : Type} (e : A ↪ C) (f : B ↪ C)
     (hd : ∀ a b,e a≠f b) : (A ⊕ B) ↪ C where
   toFun := Sum.elim e f
@@ -43,12 +46,12 @@ theorem coord_union_owner (L : Layout) (i j : Block L) (hne : i≠j)
     blockOfCoord L (coordUnion L i j hne q)=if q.val<bw L i then i else j := by
   obtain ⟨p,rfl⟩ := finSumFinEquiv.surjective q
   rcases p with p|p
-  · have hp : (finSumFinEquiv (Sum.inl p)).val<bw L i := by
+  · have hp : ((finSumFinEquiv : Fin (bw L i) ⊕ Fin (bw L j) ≃ Fin (bw L i+bw L j)) (Sum.inl p)).val < bw L i := by
       simpa using p.isLt
     simp only [coordUnion,Function.Embedding.trans_apply,Equiv.toEmbedding_apply,
       Equiv.symm_apply_apply,joinEmbed,Function.Embedding.coeFn_mk,Sum.elim_inl,
       coord_owner,if_pos hp]
-  · have hp : ¬(finSumFinEquiv (Sum.inr p)).val<bw L i := by
+  · have hp : ¬((finSumFinEquiv : Fin (bw L i) ⊕ Fin (bw L j) ≃ Fin (bw L i+bw L j)) (Sum.inr p)).val < bw L i := by
       simp
     simp only [coordUnion,Function.Embedding.trans_apply,Equiv.toEmbedding_apply,
       Equiv.symm_apply_apply,joinEmbed,Function.Embedding.coeFn_mk,Sum.elim_inr,
@@ -59,12 +62,12 @@ theorem mark_union_owner (L : Layout) (i j : Block L) (hne : i≠j)
     blockOfMark L (markUnion L i j hne q)=if q.val<bm L i then i else j := by
   obtain ⟨p,rfl⟩ := finSumFinEquiv.surjective q
   rcases p with p|p
-  · have hp : (finSumFinEquiv (Sum.inl p)).val<bm L i := by
+  · have hp : ((finSumFinEquiv : Fin (bm L i) ⊕ Fin (bm L j) ≃ Fin (bm L i+bm L j)) (Sum.inl p)).val < bm L i := by
       simpa using p.isLt
     simp only [markUnion,Function.Embedding.trans_apply,Equiv.toEmbedding_apply,
       Equiv.symm_apply_apply,joinEmbed,Function.Embedding.coeFn_mk,Sum.elim_inl,
       mark_owner,if_pos hp]
-  · have hp : ¬(finSumFinEquiv (Sum.inr p)).val<bm L i := by
+  · have hp : ¬((finSumFinEquiv : Fin (bm L i) ⊕ Fin (bm L j) ≃ Fin (bm L i+bm L j)) (Sum.inr p)).val < bm L i := by
       simp
     simp only [markUnion,Function.Embedding.trans_apply,Equiv.toEmbedding_apply,
       Equiv.symm_apply_apply,joinEmbed,Function.Embedding.coeFn_mk,Sum.elim_inr,
@@ -99,18 +102,22 @@ def marks (L : Layout) (S : Block L) (hs : isSatellite L S) (j : ℕ)
 theorem coords_owner (L : Layout) (S : Block L) (hs : isSatellite L S) (j : ℕ)
     (hw : bw L S=2*j) (q : Fin (b (h L) j)) :
     blockOfCoord L (coords L S hs j hw q)=
-      if q.val<h L then anchorBlock L else S := by
+      if q.val < h L then anchorBlock L else S := by
   unfold coords
-  rw [Function.Embedding.trans_apply,coord_union_owner,anchor_bw]
-  rfl
+  rw [Function.Embedding.trans_apply,coord_union_owner]
+  have hv : ((SatelliteCrossBlocks.castEmbed (b (h L) j) _
+      (by simp [SatelliteJetTemplates.b,anchor_bw,hw])) q).val = q.val := rfl
+  rw [hv,anchor_bw]
 
 theorem marks_owner (L : Layout) (S : Block L) (hs : isSatellite L S) (j : ℕ)
     (hm : bm L S=3*j) (q : Fin (r (t L) j)) :
     blockOfMark L (marks L S hs j hm q)=
-      if q.val<t L then anchorBlock L else S := by
+      if q.val < t L then anchorBlock L else S := by
   unfold marks
-  rw [Function.Embedding.trans_apply,mark_union_owner,anchor_bm]
-  rfl
+  rw [Function.Embedding.trans_apply,mark_union_owner]
+  have hv : ((SatelliteCrossBlocks.castEmbed (r (t L) j) _
+      (by simp [SatelliteJetTemplates.r,anchor_bm,hm])) q).val = q.val := rfl
+  rw [hv,anchor_bm]
 
 theorem own_support (L : Layout) (S : Block L) (hs : isSatellite L S) (j : ℕ)
     (hw : bw L S=2*j) (hm : bm L S=3*j)
@@ -121,7 +128,7 @@ theorem own_support (L : Layout) (S : Block L) (hs : isSatellite L S) (j : ℕ)
       (p.val<t L ∨ h L≤q.val) := by
   rw [coords_owner,marks_owner] at hn
   by_cases hp : p.val<t L
-  · by_cases hq : q.val<h L
+  · by_cases hq : q.val < h L
     · simp only [if_pos hp,if_pos hq] at hn
       exact (hn (Or.inl rfl)).elim
     · refine ⟨?_,Or.inl hp⟩
@@ -131,7 +138,7 @@ theorem own_support (L : Layout) (S : Block L) (hs : isSatellite L S) (j : ℕ)
       · exact hq
       · have ht := anchor_count L h6
         omega
-  · by_cases hq : q.val<h L
+  · by_cases hq : q.val < h L
     · simp only [if_neg hp,if_pos hq] at hn
       exact (hn (Or.inr ⟨hs,rfl⟩)).elim
     · simp only [if_neg hp,if_neg hq] at hn
@@ -168,7 +175,7 @@ theorem anchor_final (L : Layout) :
   have H : L.ordinary<(residualBlock L).val := residual_sat L
   have hn : (residualBlock L).val≠0 := by omega
   apply Fin.ext
-  simp [sector,home,anchorBlock,residualBlock,blocks,hn,H,jet]
+  simp [sector,home,anchorBlock,residualBlock,blocks,jet]
 
 /-- Any two blocks from the union have the same cross home unless
 both are the anchor. This is precisely the off-anchor projection. -/
@@ -235,20 +242,20 @@ theorem full_cols (L : Layout) (S : Block L) (hs : isSatellite L S)
       (SatelliteJetEmbedding.cross_kept l q.val q.property))=sector L S S := by
   obtain ⟨q,hq⟩ := q
   rcases q with ⟨s,k|k|k⟩|k|⟨s,k⟩
-  · have h : ¬s.val<t L := by
-      change t L≤s.val at hq
+  · have h : ¬s.val < t L := by
+      change t L ≤ s.val at hq
       omega
     simp [SatelliteJetEmbedding.colMap,colHome,ownHome,marks_owner,h]
-  · change t L≤s.val ∨ h L≤k.val at hq
-    by_cases H : s.val<t L <;> by_cases K : k.val<h L
+  · change t L ≤ s.val ∨ h L ≤ k.val at hq
+    by_cases H : s.val < t L <;> by_cases K : k.val < h L
     · omega
     · simp [SatelliteJetEmbedding.colMap,colHome,ownHome,marks_owner,coords_owner,
         H,K,cross_right L S hs]
     · simp [SatelliteJetEmbedding.colMap,colHome,ownHome,marks_owner,coords_owner,
         H,K,cross_left L S hs]
     · simp [SatelliteJetEmbedding.colMap,colHome,ownHome,marks_owner,coords_owner,H,K]
-  · change t L≤s.val ∨ h L≤k.val at hq
-    by_cases H : s.val<t L <;> by_cases K : k.val<h L
+  · change t L ≤ s.val ∨ h L ≤ k.val at hq
+    by_cases H : s.val < t L <;> by_cases K : k.val < h L
     · omega
     · simp [SatelliteJetEmbedding.colMap,colHome,ownHome,marks_owner,coords_owner,
         H,K,cross_left L S hs]
@@ -256,7 +263,7 @@ theorem full_cols (L : Layout) (S : Block L) (hs : isSatellite L S)
         H,K,cross_right L S hs]
     · simp [SatelliteJetEmbedding.colMap,colHome,ownHome,marks_owner,coords_owner,H,K]
   · exact False.elim hq
-  · change s.val<l at hq
+  · change s.val < l at hq
     simp [SatelliteJetEmbedding.colMap,colHome,(hp ⟨s.val,hq⟩).1,
       (hp ⟨s.val,hq⟩).2]
 
@@ -274,6 +281,7 @@ theorem full_tile (hJet : JetCrossProvider) (L : Layout) (ha : L.anchor.val < 3)
   let S := fullBlock L q
   have hs : isSatellite L S := by
     simp [S,isSatellite,fullBlock]
+    omega
   obtain ⟨hw,hm⟩ := full_width L q
   exact SatelliteJetEmbedding.full_cross hJet L a b' L.anchor ha (sector L S S) l hl
     (coords L S hs 3 hw) (marks L S hs 3 hm) ep
@@ -314,13 +322,13 @@ theorem joint_tile (hJoint : JointProvider) (L : Layout) (ha : L.anchor.val < 3)
     · simp only [SatelliteJetEmbedding.colMap,colHome,ownHome,marks_owner]
       split <;> simp [S,anchor_final]
     · simp only [SatelliteJetEmbedding.colMap,colHome,ownHome,marks_owner,coords_owner]
-      by_cases H : s.val<t L <;> by_cases K : k.val<h L <;>
+      by_cases H : s.val < t L <;> by_cases K : k.val < h L <;>
         simp [H,K,S,cross_left L _ hs,cross_right L _ hs,anchor_final]
     · simp only [SatelliteJetEmbedding.colMap,colHome,ownHome,marks_owner,coords_owner]
-      by_cases H : s.val<t L <;> by_cases K : k.val<h L <;>
+      by_cases H : s.val < t L <;> by_cases K : k.val < h L <;>
         simp [H,K,S,cross_left L _ hs,cross_right L _ hs,anchor_final]
     · exact Fin.elim0 k
-    · change s.val<l at hq
+    · change s.val < l at hq
       simp [SatelliteJetEmbedding.colMap,colHome,(hp ⟨s.val,hq⟩).1,
         (hp ⟨s.val,hq⟩).2,S]
 
@@ -339,7 +347,6 @@ theorem ordinary_tile (hJoint : JointProvider) (L : Layout) (q : Fin L.ordinary)
   have ho : isOrdinary L S := by
     have H := q.isLt
     simp [S,isOrdinary,ordinaryBlock]
-    omega
   have hn : S.val≠0 := Nat.ne_of_gt ho.1
   have hw : 3=bw L S := by simp [bw,hn,ho]
   have hm : 3=bm L S := by simp [bm,hn,ho]
@@ -362,7 +369,7 @@ theorem ordinary_tile (hJoint : JointProvider) (L : Layout) (q : Fin L.ordinary)
     · simp [SatelliteJetEmbedding.colMap,colHome,ownHome,hM,hc]
     · simp [SatelliteJetEmbedding.colMap,colHome,ownHome,hM,hc]
     · exact Fin.elim0 k
-    · change s.val<l at hq
+    · change s.val < l at hq
       simp [SatelliteJetEmbedding.colMap,colHome,(hp ⟨s.val,hq⟩).1,
         (hp ⟨s.val,hq⟩).2,S]
 

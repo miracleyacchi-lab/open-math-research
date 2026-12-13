@@ -42,7 +42,8 @@ theorem replay_join {n : ℕ} (rs B : List (Row n))
           simpa only [runPrefix,hr,if_pos hg] using h
         have H := ih (rs.map (clear p r)) hs
         simp only [List.cons_append,replay,hr,hn,ha,H,Bool.true_and]
-      · simp [runPrefix,hr,hg] at h
+      · simp only [runPrefix,hr,if_neg hg] at h
+        cases h
 
 theorem replay_drop {n : ℕ} (rs B : List (Row n))
     (tr : List (Pivot n)) (start len : ℕ)
