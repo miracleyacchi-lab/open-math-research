@@ -308,6 +308,113 @@ theorem full_owner_witness (b T p : ℕ) (h : Witness b T p p) :
   intro i j k
   simpa only [Function.comp_apply,hown,if_true] using ht i j k
 
+/-- The Euclidean balanced path counts in the original paper.
+No finite width range is used. -/
+theorem euclidean_balanced_counts (u k : ℕ) (hk : 0<k) :
+    let d := u/k
+    let a := u%k
+    let g := k-a
+    a+g=k ∧ (d+1)*a+d*g=u := by
+  dsimp only
+  let d := u/k
+  let a := u%k
+  let g := k-a
+  have ha : a<k := Nat.mod_lt u hk
+  have hcount : a+g=k := by dsimp [g]; omega
+  have hdiv : k*d+a=u := Nat.div_add_mod u k
+  change a+g=k ∧ (d+1)*a+d*g=u
+  refine ⟨hcount,?_⟩
+  calc
+    (d+1)*a+d*g=d*(a+g)+a := by ring
+    _=d*k+a := by rw [hcount]
+    _=u := by rw [Nat.mul_comm d k,hdiv]
+
+/-- Paper f1228468 §5: the original ratio bound implies that the
+longer-left floor satisfies the local detector cap when e>=1. -/
+theorem floor_cap_of_ratio (u k R J : ℕ) (hk : 0<k) (hJ : 0<J)
+    (hRatio : u*J≤2*R*k) (he : 0<R/J) : u/k≤4*(R/J) := by
+  let d := u/k
+  let e := R/J
+  have he' : 0<e := he
+  have h1 : d*k≤u := Nat.div_mul_le_self u k
+  have h2 : R<(e+1)*J := by
+    have hm := Nat.mod_lt R hJ
+    have hd : J*e+R%J=R := Nat.div_add_mod R J
+    nlinarith only [hm,hd]
+  have h3 := Nat.mul_le_mul_right J h1
+  have h4 := mul_lt_mul_of_pos_right h2 hk
+  have hd : d<2*(e+1) := by
+    by_contra! hbad
+    have h5 := Nat.mul_le_mul_right (k*J) hbad
+    nlinarith only [h3,h4,hRatio,h5]
+  change d≤4*e
+  omega
+
+/-- The already proved ordered-path geometric theorem applied to
+the original global Euclidean parameters. This closes the simpler
+unequal-floor and zero-remainder branches at the literal bounded
+integer-grid target. The other geometric branches are NOT assumed. -/
+theorem global_simple_floor_exact (b c : ℕ) (hb : 5≤b)
+    (hs : b+2≤c) (hc : c<2*(b-1)) :
+    let r := expected b c
+    let u := 2*b-r
+    let k := 2*r-3*b
+    let R := r-c
+    let J := 3*c-2*r
+    (u/k<R/J ∨ (R/J<u/k ∧ 0<R/J) ∨
+      (u/k=R/J ∧ (u%k=0 ∨ R%J=0))) →
+      BoundedWitness b c r := by
+  dsimp only
+  let r := expected b c
+  let u := 2*b-r
+  let k := 2*r-3*b
+  let R := r-c
+  let J := 3*c-2*r
+  let d := u/k
+  let e := R/J
+  let a := u%k
+  let g := k-a
+  let B := R%J
+  let D := J-B
+  intro hcase
+  change d<e ∨ (e<d ∧ 0<e) ∨
+    (d=e ∧ (a=0 ∨ B=0)) at hcase
+  have hparams := global_path_parameters b c hb hs hc
+  change 0<u ∧ 0<k ∧ 0<R ∧ 0<J ∧
+    r=3*u+2*k ∧ b=2*u+k ∧ r=3*R+J ∧ c=2*R+J ∧
+    u*J≤2*R*k ∧ 0≤slack b c r r at hparams
+  obtain ⟨_,hk,_,hJ,hq0,hb0,hp0,hT0,hRatio,hSlack⟩ := hparams
+  have hl := euclidean_balanced_counts u k hk
+  change a+g=k ∧ (d+1)*a+d*g=u at hl
+  have hr := euclidean_balanced_counts R J hJ
+  change B+D=J ∧ (e+1)*B+e*D=R at hr
+  have hq : r=3*((d+1)*a+d*g)+2*(a+g) := by
+    rw [hl.1,hl.2]
+    exact hq0
+  have hb' : b=2*((d+1)*a+d*g)+(a+g) := by
+    rw [hl.1,hl.2]
+    exact hb0
+  have hp : r=3*((e+1)*B+e*D)+(B+D) := by
+    rw [hr.1,hr.2]
+    exact hp0
+  have hT : c=2*((e+1)*B+e*D)+(B+D) := by
+    rw [hr.1,hr.2]
+    exact hT0
+  have hw : Witness b c r r := by
+    rcases hcase with hlt|⟨hgt,hpos⟩|⟨heq,hzero⟩
+    · exact balanced_floor_witness d e a g B D b c r r le_rfl
+        hq hb' hp hT (Or.inl hlt) hSlack
+    · have hcap : d≤4*e := floor_cap_of_ratio u k R J hk hJ hRatio hpos
+      exact balanced_floor_witness d e a g B D b c r r le_rfl
+        hq hb' hp hT (Or.inr ⟨hgt,hcap⟩) hSlack
+    · have hp' : r=3*((d+1)*B+d*D)+(B+D) := by
+        simpa only [heq] using hp
+      have hT' : c=2*((d+1)*B+d*D)+(B+D) := by
+        simpa only [heq] using hT
+      exact equal_floor_zero_witness d a g B D b c r r le_rfl
+        hq hb' hp' hT' hzero hSlack
+  exact bounded_of_complex (full_owner_witness b c r hw)
+
 #print axioms ordered_witness
 #print axioms reverse_budget
 #print axioms reverse_witness
@@ -317,4 +424,7 @@ theorem full_owner_witness (b T p : ℕ) (h : Witness b T p p) :
 #print axioms equal_floor_zero_witness
 #print axioms global_path_parameters
 #print axioms full_owner_witness
+#print axioms euclidean_balanced_counts
+#print axioms floor_cap_of_ratio
+#print axioms global_simple_floor_exact
 end ResearchVerification.Friedland.RectH2.OrderedPathWitness

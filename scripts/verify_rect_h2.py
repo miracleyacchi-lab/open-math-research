@@ -543,7 +543,7 @@ MODULES = [
   [
     "OrderedPathWitness",
     "ResearchVerification.Friedland.RectH2.OrderedPathWitness",
-    ["ordered_witness","reverse_budget","reverse_witness","balanced_sum","balanced_bounds","balanced_floor_witness","equal_floor_zero_witness","global_path_parameters","full_owner_witness"],
+    ["ordered_witness","reverse_budget","reverse_witness","balanced_sum","balanced_bounds","balanced_floor_witness","equal_floor_zero_witness","global_path_parameters","full_owner_witness","euclidean_balanced_counts","floor_cap_of_ratio","global_simple_floor_exact"],
     ["UnequalFloorWitness"]
   ],
   [
