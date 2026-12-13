@@ -1,0 +1,3 @@
+# Large stripe coverage resource repair
+
+PC Issue #2 (2026-12-13T03:29:08Z) identified all twelve 12×145/146 Shape modules as deferred after earlier compact conversion. Retain the same arrays, factor functions, stripe certificates, and public normalized/covers theorem statements. Replace the two whole-width fin_cases/decide proofs for owned rows and slopes with independently checked eight-index lemmas, and aggregate using ReducedIndexChunks.all_of_chunks. The proof uses modular indexing only for final padding, and every genuine index is represented. No native decision oracle or altered threshold. Actual kernel and RSS results pending; this is a source-level mitigation, not a successful check.
