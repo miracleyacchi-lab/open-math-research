@@ -112,7 +112,7 @@ def describe(repo,name):
     if len(ds)>128: raise ValueError('too many declarations '+name)
     return {'module':name,'namespace':ns[0][len(PREFIX):],
             'declarations':' '.join(ds),
-            'resource':bool(re.search(r'(?:Rank\d*|Shape\d*|PackedCheck\d+|FastChecks|CompactLayout|Input|CrossTile\d+)$',name))}
+            'resource':bool(re.search(r'(?:Rank\d*|Shape\d*|PackedCheck\d+|FastChecks|CompactLayout|Input|CrossTile\d+|TorusAnchor13_258(?:Local|Stack))$',name))}
 
 def changed_push_checks(repo):
     """Prefer exact changed public check modules over the fallback pilot."""
