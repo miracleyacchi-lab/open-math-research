@@ -147,7 +147,7 @@ theorem low_secondary_dimensions (t h k e n w : ℕ) (ht : 1≤t) :
   constructor
   · rw [grouped_kernel_dimension]
     simp [lowLeftLength,lowRightLength,Fintype.sum_sum_type,
-      h1,h2,Finset.sum_const,Nat.mul_comm,Nat.mul_add,Nat.add_mul] <;> ring
+      h1,h2,Finset.sum_const,Nat.mul_comm,Nat.mul_add,Nat.add_mul]; ring
   · rw [grouped_kernel_dimension]
     simp [lowLeftLength,lowRightLength,Fintype.sum_sum_type,
       hz,Finset.sum_const,Nat.mul_comm,Nat.mul_add]
@@ -171,7 +171,7 @@ theorem low_kernel_support (t h k e n w : ℕ)
       | .inl _,.inl _ => 1
       | _,_ => 0 := by
   rcases g with g|g <;> rcases j with j|j|j <;>
-    (simp [lowLeftLength,lowRightLength]; omega)
+    simp [lowLeftLength,lowRightLength]
 
 end SecondaryShapes
 
