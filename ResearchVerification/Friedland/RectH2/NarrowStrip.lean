@@ -123,7 +123,7 @@ theorem direct_nonadjacent_budget (b c : ℕ) (hb : 5 ≤ b)
     0 < rightR c r ∧ rightR c r < rightV c r ∧
     leftU b r*rightJ c r ≤ 2*rightR c r*leftK b r ∧
     0 ≤ slack b c r r
-  unfold leftU leftL leftK rightR rightV rightJ slack
+  simp only [leftK,rightJ,leftU,leftL,rightR,rightV,slack]
   refine ⟨huz,by omega,by omega,by omega,?_,?_⟩
   · nlinarith only [H1,H2]
   · nlinarith only [hs]
