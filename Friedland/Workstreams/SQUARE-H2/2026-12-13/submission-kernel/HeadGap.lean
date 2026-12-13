@@ -30,9 +30,11 @@ theorem head_gap (a m r k : ℤ)
     a-5 ≤ 3*m-2*k := by
   have h3 : a*m ≤ 3*r := by
     by_contra! hh
-    have hp := mul_pos (sub_pos.mpr hh) (show 0<m by omega)
-    have hd := mul_nonneg (show 0≤3*m-(a+2*m-2) by omega) hr
-    nlinarith only [hrlow,hp,hd]
+    have hm : 0 < m := by omega
+    have hD : a+2*m-2 ≤ 3*m := by omega
+    have hmul := mul_le_mul_of_nonneg_right hD hr
+    have hstrict := mul_lt_mul_of_pos_right hh hm
+    nlinarith only [hrlow,hmul,hstrict]
   have hb : 3*r-3*m-((a+2*m-2)*r-a*m*m) ≤
       (3*m-2*k)*(m-1) := by
     nlinarith only [hbudget]
