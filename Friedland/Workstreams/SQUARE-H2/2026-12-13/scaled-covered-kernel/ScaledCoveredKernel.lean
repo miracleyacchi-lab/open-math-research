@@ -7,7 +7,7 @@ The original local matrix, not a surrogate tensor, is used throughout.
 -/
 namespace ResearchVerification.Friedland.SquareH2.ScaledCoveredKernel
 
-open Matrix MvPolynomial LiteralParameterGlue
+open Matrix LiteralParameterGlue
 open scoped BigOperators
 
 variable {K : Type} [Field K] {a q h k : ℕ}
@@ -106,6 +106,7 @@ theorem entry_covariance (D : Data K a q h k) (W : Weights K a q h k)
       simp only [localEq,entry,if_true,rowWeight,columnWeight,pure_z]
       change W.y b u*(W.x b i*D.x (.inl (b,t)) i*
         (W.z b v*Z D (.inl (b,t)) (axisAt b v)))=_
+      unfold LiteralParameterGlue.X
       ring
     · have hn : axisAt b j ≠ axisAt b u := fun e => he (axisAt_injective b e)
       simp [localEq,entry,hn]
@@ -114,6 +115,7 @@ theorem entry_covariance (D : Data K a q h k) (W : Weights K a q h k)
       simp only [localEq,entry,if_true,rowWeight,columnWeight,pure_y]
       change W.z b v*(W.x b i*D.x (.inl (b,t)) i*
         (W.y b u*Y D (.inl (b,t)) (axisAt b u)))=_
+      unfold LiteralParameterGlue.X
       ring
     · have hn : axisAt b j ≠ axisAt b v := fun e => he (axisAt_injective b e)
       simp [localEq,entry,hn]
@@ -169,15 +171,19 @@ theorem scaled_local_zero (D : Data K a q h k) (W : Weights K a q h k)
       rw [← mul_assoc,← local_covariance D W H b i j]
       ring
     _ = rowWeight W b (leCode.symm i)*((localMatrix (scaled D W) b).mulVec v i) := by
-      rw [Finset.mul_sum]
-      rfl
+      change (∑ j, rowWeight W b (leCode.symm i) *
+          (localMatrix (scaled D W) b i j*v j)) =
+        rowWeight W b (leCode.symm i) *
+          (∑ j,localMatrix (scaled D W) b i j*v j)
+      exact (Finset.mul_sum _ _ _).symm
     _ = 0 := by rw [hv,Pi.zero_apply,mul_zero]
 
 theorem core_fixed (D : Data K a q h k) (W : Weights K a q h k) :
     coreMatrix (scaled D W)=coreMatrix D := by
   ext i j
+  rcases hj : crCode.symm j with ⟨x,y,z⟩
   rcases hi : ceCode.symm i with ⟨t,s|s|s⟩ <;>
-    simp [coreMatrix,hi,coreEq,entry,X,Y,Z,scaled]
+    simp [coreMatrix,hi,coreAt,hj,coreEq,entry,LiteralParameterGlue.X,Y,Z,scaled]
 
 def coreScale (W : Weights K a q h k) (b : Fin q) (j : Fin (nc a h)) : K :=
   columnWeight W b (localPartition (.inr (crCode.symm j)))
@@ -211,7 +217,7 @@ theorem joint_of_residual {N d : ℕ} (D : Data K a q h k)
     (hlocal : ∀ b w z,(localMatrix D b).mulVec
       (HeadCoreJointLift.localVec (B.mulVec w) z)=0 → (S b).mulVec w=0)
     (hborder : ∀ b z,(localMatrix D b).mulVec (HeadCoreJointLift.localVec 0 z)=0 → z=0)
-    (hstack : ∀ w,(∀ b,(S b).mulVec (fun j => weight b j*w j)=0) → w=0)
+    (hstack : ∀ w : Fin N → K,(∀ b,(S b).mulVec (fun j => weight b j*w j)=0) → w=0)
     (hnonzero : ∀ b j,borderScale W b j≠0) :
     Function.Injective (jointMatrix (scaled D W)).mulVec := by
   intro f g hfg

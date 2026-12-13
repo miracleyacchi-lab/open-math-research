@@ -47,6 +47,18 @@ theorem frame (a m : ℕ) (ha : 15 ≤ a) (hm : a ≤ m) :
     linarith)]
   rw [Nat.cast_sub hr,Nat.cast_mul]
 
+-- Avoid order-cancellation API differences between the pinned Mathlib
+-- and earlier versions. These lemmas use only positive multiplication.
+private theorem cancel_le_right (x y z : ℚ) (hz : 0 < z)
+    (h : x*z ≤ y*z) : x ≤ y := by
+  by_contra! hxy
+  exact (not_lt_of_ge h) (mul_lt_mul_of_pos_right hxy hz)
+
+private theorem cancel_lt_right (x y z : ℚ) (hz : 0 < z)
+    (h : x*z < y*z) : x < y := by
+  by_contra! hxy
+  exact (not_le_of_gt h) (mul_le_mul_of_nonneg_right hxy hz.le)
+
 /-- Uniform exact rounding estimates. The auxiliary beta inequality
 is also valid for an unbounded ratio band (beta=1/2).
 The last inequality has a fixed 1/14 error, sufficient since m>=15. -/
@@ -75,12 +87,12 @@ theorem ratio_estimates (a m r f al be : ℚ)
   have h2 := mul_le_mul_of_nonneg_right hAD'
     (mul_nonneg (show 0 ≤ 2*al by linarith) ha0)
   have hrank : al*a*m+2*al^2*a ≤ r := by
-    apply (mul_le_mul_right₀ hD).mp
+    apply cancel_le_right _ _ D hD
     nlinarith only [hrlo,h1,h2]
   have havg := congrArg (fun x : ℚ => D*x) F.avg
   have hid : D*m*m=a*m*m+2*m*m*(m-1) := by dsimp [D]; ring
   have hfupper : f*D ≤ 2*m*m := by
-    apply (mul_le_mul_right₀ hq).mp
+    apply cancel_le_right _ _ (m-1) hq
     nlinarith only [havg,hid,hrlo]
   have hflower : 2*m*m*(m-1)-D < f*D*(m-1) := by
     nlinarith only [havg,hid,hrhi]
@@ -91,12 +103,12 @@ theorem ratio_estimates (a m r f al be : ℚ)
   have h3 := mul_le_mul_of_nonneg_right hAD
     (mul_nonneg (show 0 ≤ 2*m by linarith) hq.le)
   have hflo : 2*al*m < f := by
-    apply (mul_lt_mul_right₀ hD).mp
-    apply (mul_lt_mul_right₀ hq).mp
+    apply cancel_lt_right _ _ D hD
+    apply cancel_lt_right _ _ (m-1) hq
     nlinarith only [h3,hmargin,hD3,hflower]
   have h4 := mul_le_mul_of_nonneg_right hAD' (show 0 ≤ a-2 by linarith)
   have hgap : f+al*(a-2) ≤ m := by
-    apply (mul_le_mul_right₀ hD).mp
+    apply cancel_le_right _ _ D hD
     have H : m*D=2*m*m+(a-2)*m := by dsimp [D]; ring
     nlinarith only [H,hfupper,h4]
   have hbD : m ≤ be*(D+2) := by dsimp [D]; linarith only [hB]
@@ -109,8 +121,8 @@ theorem ratio_estimates (a m r f al be : ℚ)
   have h8 := mul_le_mul_of_nonneg_left (show (1:ℚ) ≤ (m-1)/14 by linarith) hD.le
   have h9 : m*D*(m-1)=2*m*m*(m-1)+(a-2)*m*(m-1) := by dsimp [D]; ring
   have hup : m-f < be*a-4*al*be+1/14 := by
-    apply (mul_lt_mul_right₀ hD).mp
-    apply (mul_lt_mul_right₀ hq).mp
+    apply cancel_lt_right _ _ D hD
+    apply cancel_lt_right _ _ (m-1) hq
     nlinarith only [hflower,h7,h8,h9]
   exact ⟨hrank,hflo,hgap,hup⟩
 
@@ -400,7 +412,6 @@ theorem avg_eq (a m : ℕ) (hm : 2 ≤ m) :
   rw [hL]
   have hm' : (2:ℚ) ≤ m := by exact_mod_cast hm
   field_simp
-  <;> ring
 
 
 
@@ -494,6 +505,8 @@ theorem odd (hT : RestrictedHead.RestrictedOvermark)
   have hLe : L%2=0 := by dsimp [L]; omega
   obtain ⟨ht,hσ,hpar⟩ := slack s m hs hm
   have hG : 1 ≤ G := by rcases R.group with h|h <;> omega
+  have hH : 0 < H := by dsimp [H]; have hg := R.group; omega
+  have hneed : 2*G-1 ≤ H+1 := by dsimp [H]; have hg := R.group; omega
   have hP : ∀ c,Packed (P c) c G := packing_ok R.group
   have h0 : P 0=fun _ => 0 := packing_zero R.group
   have hweight (j : ℕ) :
@@ -534,11 +547,18 @@ theorem odd (hT : RestrictedHead.RestrictedOvermark)
     have hcarry := OddFixedAllocation.transition s L r v 0 hs hL (by omega) ht hLe hpar
     have hcarry' : 3*v ≤ OddFixedAllocation.marksAt s L r v 0*L+
         2*OddFixedAllocation.half s L v 1 := by
-      simp only [if_true,OddFixedAllocation.half,lt_irrefl,false_and,if_false,mul_zero,add_zero] at hcarry
-      simpa only [Nat.mul_comm L] using hcarry
-    change OddCountSchedule.headNumeric C m i G J
+      have hzero : OddFixedAllocation.half s L v 0=0 := by simp [OddFixedAllocation.half]
+      rw [if_pos rfl,hzero,mul_zero,add_zero,Nat.mul_comm L] at hcarry
+      exact hcarry
+    change OddCountSchedule.headNumeric (OddFixedAllocation.countsOf s L r v P) m i G J
+    have hmark : marks (OddFixedAllocation.countsOf s L r v P) i =
+        OddFixedAllocation.marksAt s L r v 0 := hmarks i
+    have hb : nextSize (OddFixedAllocation.countsOf s L r v P) i =
+        weight (P (OddFixedAllocation.half s L v 1)) := hB
+    have hsc : nextCarry (OddFixedAllocation.countsOf s L r v P) i =
+        2*OddFixedAllocation.half s L v 1 := hS
     unfold OddCountSchedule.headNumeric
-    simp only [hmarks i,hB,hS]
+    rw [hmark,hb,hsc]
     exact ⟨hhead.own_ge,by have h := hhead.own_le; omega,hhead.total,hhead.out,
       OddFixedAllocation.head_singleton s L r v (by omega) P h0,hout,
       hcarry',Or.inr ⟨le_rfl,hhead.gate⟩⟩
@@ -548,9 +568,11 @@ theorem odd (hT : RestrictedHead.RestrictedOvermark)
     obtain ⟨hin,hout⟩ := OddFixedAllocation.boundsOf s L r v P G hG hP i
     have hcarry := OddFixedAllocation.transition s L r v i.val hs hL i.isLt ht hLe hpar
     rw [if_neg (Nat.ne_of_gt hi),Nat.mul_comm L] at hcarry
-    change OddCountSchedule.pairNumeric C m i G G H
+    change OddCountSchedule.pairNumeric (OddFixedAllocation.countsOf s L r v P) m i G G H
+    have hmark : marks (OddFixedAllocation.countsOf s L r v P) i =
+        OddFixedAllocation.marksAt s L r v i.val := hmarks i
     unfold OddCountSchedule.pairNumeric
-    simp only [hmarks i,hB,hS,OddFixedAllocation.incoming_eq s L r v P G hP]
+    rw [hmark,hB,hS,OddFixedAllocation.incoming_eq s L r v P G hP i]
     exact ⟨F.own,F.out,hin,hout,F.carrier,hcarry,hH,
       F.rank,hneed,Or.inr (Or.inl F.closed)⟩
 
