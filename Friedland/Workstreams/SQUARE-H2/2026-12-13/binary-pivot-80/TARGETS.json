@@ -1,0 +1,31 @@
+{
+  "workstream": "SQUARE-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2"
+  ],
+  "result_type": "Segmented binary pivot certificates and exact reduction to 80 seeds",
+  "mathematical_status": "Grid witnesses for 7 additional cases from the list of 87. The full target still has 80 open seed obligations in this reduction.",
+  "lean_status": "Strict Lean build and independent kernel replay. Each numeral tuple is checked by a separate proof. Only the three standard axioms are permitted in the audit.",
+  "official_status": "partial result, no submission",
+  "dependencies": {
+    "research_main": "5f79d4bdd00debcc641e8b4aa0b6567ac73914f7",
+    "official_definition": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc"
+  },
+  "module_order": [
+    "PivotSteps",
+    "Cut2890",
+    "Cut2916",
+    "Cut2925",
+    "Cut3150",
+    "Cut3179",
+    "Cut3328",
+    "Cut3375",
+    "Fixed80",
+    "Fixed80Audit"
+  ],
+  "prefix_modules": [
+    "Counts87",
+    "Pointwise",
+    "Selected"
+  ]
+}
