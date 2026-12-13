@@ -575,6 +575,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.SharedColumnGluing",
     ["sum_fiber_mul","sum_shared_mul","cross_left_action","cross_right_action","glue_at"],
     ["AdjacentCross","LoewnerNormal"]
+  ],
+  [
+    "SharedColumnOpen",
+    "ResearchVerification.Friedland.RectH2.SharedColumnOpen",
+    ["diagonal_certificate","cross_certificate","common_tuple","amplify"],
+    ["SharedColumnGluing"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
