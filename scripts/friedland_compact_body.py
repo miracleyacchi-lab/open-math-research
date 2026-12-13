@@ -21,7 +21,8 @@ OVERLAYS = dict(CrossKernel="submission-kernel",
                 LiteralParameterGlue="literal-parameter-glue",
                 LiteralAdaptedEquations="literal-adapted-equations",
                 ProjectedHead="projected-head",
-                ProjectedBorder="projected-border")
+                ProjectedBorder="projected-border",
+                ProjectedCases="projected-cases")
 CAP = 512 * 1024
 
 
@@ -62,7 +63,20 @@ def rectangular():
     return "\n".join(lines)+"\n"
 
 
-def square(head, border=False):
+def square(entry):
+    if entry == "ProjectedCases":
+        # The small file isolates two declarations of the heavy assembly.
+        # Require both to agree with their actual definitions.
+        lean = (SDIR / "projected-cases/ProjectedCases.lean").read_text()
+        for src, pattern in [("complete-coverage/CompleteCoverage.lean",
+                              r"(?m)^def literal : [^\n]+"),
+                             ("exact-assembly/ExactAssembly.lean",
+                              r"(?ms)^def LiteralInputs : Prop :=.*?(?=\n\n)")]:
+            expected = re.search(pattern, (SDIR / src).read_text())
+            actual = re.search(pattern, lean)
+            if expected is None or actual is None or expected[0].strip() != actual[0].strip():
+                raise ValueError("stale case definition: " + src)
+    head = entry != "SubmissionEndpoint"
     bodies = {}
     visiting = set()
 
@@ -88,7 +102,7 @@ def square(head, border=False):
         bodies[name] = "\n".join(block+["", "end"])+"\n"
         visiting.remove(name)
 
-    visit(PREFIX + ("ProjectedBorder" if border else "ProjectedHead" if head else "SubmissionEndpoint"))
+    visit(PREFIX + entry)
     body = "import Mathlib\n" + "".join(bodies.values())
     if not head:
         for old, new in [("«prefix»", "cumulativeCount"),
@@ -102,11 +116,12 @@ def square(head, border=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["rect", "square-head", "square-border", "square-endpoint"])
+    routes = {"square-head": "ProjectedHead", "square-border": "ProjectedBorder",
+              "square-cases": "ProjectedCases", "square-endpoint": "SubmissionEndpoint"}
+    parser.add_argument("mode", choices=["rect", *routes])
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    body = rectangular() if args.mode == "rect" else square(
-        args.mode != "square-endpoint", args.mode == "square-border")
+    body = rectangular() if args.mode == "rect" else square(routes[args.mode])
     if "theorem OMA.solution" in body:
         raise ValueError("unexpected official claim")
     if "proofs" in args.output.resolve().parts or args.output.suffix != ".lean":
