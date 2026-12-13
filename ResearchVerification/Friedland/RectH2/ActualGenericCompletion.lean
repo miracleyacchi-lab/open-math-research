@@ -187,6 +187,99 @@ theorem exists_actual_scalar_tests (s : G → ℕ) (t : H → ℕ)
 
 end Actual
 
+section RepairedKernel
+variable {I W E P J F : Type} [Fintype I] [Fintype J] [Fintype F]
+  [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
+
+/-- Original paper §5: the repair kernel varies with the right
+parameters. Use polynomial rank maxima of the stacked repair and
+masked detector on the fixed old space. The univ and empty masks
+enforce respectively the repaired dimension cap and injectivity.
+Permutation symmetry then gives genuine one-scalar-per-label tests
+on the repaired kernel, not on the larger old kernel. -/
+theorem exists_repaired_scalar_tests
+    (K : (P → ℂ) → Submodule ℂ E)
+    (C₀ : (P → ℂ) → I → E →ₗ[ℂ] (W → ℂ))
+    (M : Finset I → Matrix F J (MvPolynomial P ℂ))
+    (Q : MvPolynomial P ℂ) (hQ : Q≠0)
+    (hidentity : ∀ x : P → ℂ,eval x Q≠0 → ∀ S : Finset I,
+      ((M S).map (eval x)).rank+
+        finrank ℂ (K x ⊓ SupportDimension.supported (C₀ x) S)=finrank ℂ E)
+    (hperm : ∀ x : P → ℂ,eval x Q≠0 → ∀ σ : Equiv.Perm I,
+      ∃ y : P → ℂ,eval y Q≠0 ∧ K y=K x ∧ C₀ y=C₀ x ∘ σ)
+    (hcap : ∃ x : P → ℂ,eval x Q≠0 ∧ finrank ℂ (K x)≤Fintype.card I)
+    (hinj : ∃ x : P → ℂ,eval x Q≠0 ∧
+      ∀ v : E,v ∈ K x → (∀ i,C₀ x i v=0) → v=0) :
+    ∃ x : P → ℂ,eval x Q≠0 ∧
+      ∃ ell : I → Module.Dual ℂ (W → ℂ),
+        ∀ v : E,v ∈ K x → (∀ i,ell i (C₀ x i v)=0) → v=0 := by
+  classical
+  obtain ⟨x,hx,hmax⟩ := GenericRankOpen.simultaneous_maximal_ranks M Q hQ
+  have hmin (y : P → ℂ) (hy : eval y Q≠0) (S : Finset I) :
+      finrank ℂ (K x ⊓ SupportDimension.supported (C₀ x) S)≤
+        finrank ℂ (K y ⊓ SupportDimension.supported (C₀ y) S) := by
+    have h₁ := hidentity x hx S
+    have h₂ := hidentity y hy S
+    have h₃ := hmax S y
+    omega
+  let D : I → K x →ₗ[ℂ] (W → ℂ) := fun i => (C₀ x i).comp (K x).subtype
+  have hD (S : Finset I) :
+      finrank ℂ (SupportDimension.supported D S)=
+        finrank ℂ (K x ⊓ SupportDimension.supported (C₀ x) S) :=
+    (SupportRankBridge.restrictedSupportEquiv (K x) (C₀ x) S).finrank_eq
+  obtain ⟨y,hy,hdim⟩ := hcap
+  have hdim' := hmin y hy (Finset.univ : Finset I)
+  rw [SupportDimension.supported_univ,SupportDimension.supported_univ,
+    inf_top_eq,inf_top_eq] at hdim'
+  have hdimx : finrank ℂ (K x)≤Fintype.card I := hdim'.trans hdim
+  obtain ⟨z,hz,hsep⟩ := hinj
+  have hbot : K z ⊓ SupportDimension.supported (C₀ z) (∅ : Finset I)=⊥ := by
+    apply le_antisymm _ bot_le
+    intro v hv
+    have hzero : v=0 := hsep v hv.1 (fun i => hv.2 i (by simp))
+    rw [hzero]
+    exact Submodule.zero_mem _
+  have h0 := hmin z hz (∅ : Finset I)
+  rw [hbot,finrank_bot] at h0
+  have hD0 : SupportDimension.supported D ∅=⊥ := by
+    apply Submodule.finrank_eq_zero.mp
+    rw [hD]
+    exact Nat.eq_zero_of_le_zero h0
+  have hDin : ∀ v : K x,(∀ i,D i v=0) → v=0 := by
+    intro v hv
+    have hm : v ∈ SupportDimension.supported D ∅ := fun i _ => hv i
+    rw [hD0] at hm
+    simpa only [Submodule.mem_bot] using hm
+  have hsym' (S T : Finset I) (hST : S.card=T.card) :
+      finrank ℂ (SupportDimension.supported D S)=
+        finrank ℂ (SupportDimension.supported D T) := by
+    obtain ⟨σ,hσ⟩ := exists_support_perm S T hST
+    obtain ⟨τ,hτ⟩ := exists_support_perm T S hST.symm
+    obtain ⟨a,ha,hKa,hCa⟩ := hperm x hx σ
+    obtain ⟨b,hb,hKb,hCb⟩ := hperm x hx τ
+    have h₁ := hmin a ha S
+    have h₂ := hmin b hb T
+    rw [hKa,hCa,RightChartPermutation.supported_permute,hσ] at h₁
+    rw [hKb,hCb,RightChartPermutation.supported_permute,hτ] at h₂
+    rw [hD,hD]
+    exact le_antisymm h₁ h₂
+  let f (k : ℕ) : ℕ := if h : ∃ S : Finset I,S.card=k then
+    finrank ℂ (SupportDimension.supported D (Classical.choose h)) else 0
+  have hsym (S : Finset I) : finrank ℂ (SupportDimension.supported D S)=f S.card := by
+    have he : ∃ T : Finset I,T.card=S.card := ⟨S,rfl⟩
+    dsimp only [f]
+    rw [dif_pos he]
+    exact hsym' S (Classical.choose he) (Classical.choose_spec he).symm
+  obtain ⟨ell,hell⟩ := DiagonalCompletion.symmetric_diagonal_completion
+    D f hDin hdimx hsym
+  refine ⟨x,hx,ell,?_⟩
+  intro v hv h
+  have hv' : (⟨v,hv⟩ : K x)=0 := hell ⟨v,hv⟩ h
+  exact congrArg Subtype.val hv'
+
+end RepairedKernel
+
+#print axioms exists_repaired_scalar_tests
 #print axioms exists_support_perm
 #print axioms canonical_support_rank
 #print axioms exists_common_minimum
