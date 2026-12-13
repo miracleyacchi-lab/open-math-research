@@ -1,5 +1,6 @@
 import ResearchVerification.Friedland.RectH2.DenseSupportMoments
 import ResearchVerification.Friedland.RectH2.UnequalFloorWitness
+import ResearchVerification.Friedland.RectH2.AlignedSingleProduct
 
 /-! Original f1228468 §4, dense-right gate. Choose triple/pair
 supports on the left and triple/pair or pair/singleton supports on
@@ -181,6 +182,127 @@ theorem exact_of_three_gates
       Unbalanced T p → Witness b T q p) : H2Exact :=
   UnequalFloorWitness.exact_of_four_gates outside dense_gate aligned unbalanced
 
+/-- Realize the exact aligned floor-zero dimensions using the
+original shared/extra owner labeling and the actual common pole
+chart. The assumptions are only the arithmetic budgets. -/
+theorem binary_aligned_witness (a g u d b T q p : ℕ)
+    (hga : g≤a) (hud : u≤d) (hpq : p≤q)
+    (hq : q=5*a+2*g) (hb : b=3*a+g)
+    (hp : p=4*u+d) (hT : T=3*u+d)
+    (hbudget : a*d-g*u≤p) : Witness b T q p := by
+  classical
+  let s : Fin a ⊕ Fin g → ℕ := AlignedSingleProduct.binaryLength
+  let t : Fin u ⊕ Fin d → ℕ := AlignedSingleProduct.binaryLength
+  have hs : (∑ i : Fin a ⊕ Fin g,s i)=a := by
+    simp [s,AlignedSingleProduct.binaryLength,Fintype.sum_sum_type]
+  have ht : (∑ i : Fin u ⊕ Fin d,t i)=u := by
+    simp [t,AlignedSingleProduct.binaryLength,Fintype.sum_sum_type]
+  have hq' : Fintype.card (Index s 1)=q := by
+    rw [UnequalFloorWitness.index_card,hs]
+    simp only [Fintype.card_sum,Fintype.card_fin]
+    omega
+  have hp' : Fintype.card (Index t 0)=p := by
+    rw [UnequalFloorWitness.index_card,ht]
+    simp only [Fintype.card_sum,Fintype.card_fin]
+    omega
+  have hb' : Fintype.card (Output s ⊕ Input s)=b := by
+    rw [UnequalFloorWitness.factor_card,hs]
+    simp only [Fintype.card_sum,Fintype.card_fin]
+    omega
+  have hT' : Fintype.card (Output t ⊕ Input t)=T := by
+    rw [UnequalFloorWitness.factor_card,ht]
+    simp only [Fintype.card_sum,Fintype.card_fin]
+    omega
+  let f : Fin g → Fin a := fun i => ⟨i.val,i.isLt.trans_le hga⟩
+  let h : Fin u → Fin d := fun i => ⟨i.val,i.isLt.trans_le hud⟩
+  have hf : Function.Injective f := fun i j he => Fin.ext
+    (congrArg (fun k : Fin a => k.val) he)
+  have hh : Function.Injective h := fun i j he => Fin.ext
+    (congrArg (fun k : Fin d => k.val) he)
+  have hc : Fintype.card (PolynomialRightChart.Nodes t ⊕ Fin (q-p))=
+      Fintype.card (Index s 1) := by
+    change Fintype.card (Index t 0 ⊕ Fin (q-p))=Fintype.card (Index s 1)
+    rw [Fintype.card_sum,Fintype.card_fin,hp',hq']
+    omega
+  let e : PolynomialRightChart.Nodes t ⊕ Fin (q-p) ≃ Index s 1 :=
+    Fintype.equivOfCardEq hc
+  let own : Index s 1 → Bool :=
+    (leftOwner (R:=PolynomialRightChart.Nodes t) (S:=Fin (q-p))) ∘ e.symm
+  have hown (o : PolynomialRightChart.Nodes t) : own (e (.inl o))=true := by
+    simp [own,leftOwner]
+  have hcap : Fintype.card (Fin a)*Fintype.card (Fin d)-
+      Fintype.card (Fin g)*Fintype.card (Fin u)≤
+        Fintype.card (PolynomialRightChart.Nodes t) := by
+    change Fintype.card (Fin a)*Fintype.card (Fin d)-
+      Fintype.card (Fin g)*Fintype.card (Fin u)≤Fintype.card (Index t 0)
+    rw [hp']
+    simpa only [Fintype.card_fin] using hbudget
+  have hspan := AlignedSingleProduct.spans_of_aligned_chart f h hf hh e own hown hcap
+  let ep : Fin p ≃ PolynomialRightChart.Nodes t :=
+    Fintype.equivOfCardEq (by
+      change Fintype.card (Fin p)=Fintype.card (Index t 0)
+      rw [Fintype.card_fin,hp'])
+  let eR : Fin p ⊕ Fin (q-p) ≃ Index s 1 :=
+    (ep.sumCongr (Equiv.refl (Fin (q-p)))).trans e
+  have hlabels : own ∘ eR=leftOwner (R:=Fin p) (S:=Fin (q-p)) := by
+    funext n
+    cases n <;> simp [own,eR,leftOwner]
+  have hspan' := reindex_labels eR own hspan
+  rw [hlabels] at hspan'
+  let eJ : Fin b ≃ Output s ⊕ Input s :=
+    Fintype.equivOfCardEq (by rw [Fintype.card_fin,hb'])
+  let eK : Fin T ≃ Output t ⊕ Input t :=
+    Fintype.equivOfCardEq (by rw [Fintype.card_fin,hT'])
+  exact LocalPathWitness.reindex_axes eJ eK _ hspan'
+
+/-- Exact original aligned gate for every narrow-strip chart.
+No geometric hypothesis remains in this declaration. -/
+theorem aligned_gate (b T q p : ℕ) (h : NarrowChart b T q p)
+    (ha : Aligned T p) : Witness b T q p := by
+  let a := (A b q).toNat
+  let g := (G b q).toNat
+  let u := (B T p).toNat
+  let d := (D T p).toNat
+  have ha0 : 0≤A b q := le_of_lt h.left_pos
+  have hg0 : 0≤G b q := le_of_lt h.positive_G
+  have hu0 : 0≤B T p := le_of_lt ha.1
+  have hd0 : 0≤D T p := hu0.trans ha.2.2
+  have ha' : (a:ℤ)=A b q := Int.toNat_of_nonneg ha0
+  have hg' : (g:ℤ)=G b q := Int.toNat_of_nonneg hg0
+  have hu' : (u:ℤ)=B T p := Int.toNat_of_nonneg hu0
+  have hd' : (d:ℤ)=D T p := Int.toNat_of_nonneg hd0
+  have hbudget := AlignedSingleProduct.aligned_budget b T q p h ha
+  change g≤a ∧ u≤d ∧ a*d-g*u≤p at hbudget
+  obtain ⟨hga,hud,hcap⟩ := hbudget
+  have hqz : (q:ℤ)=5*(a:ℤ)+2*(g:ℤ) := by
+    rw [ha',hg']
+    exact (signed_identities b T q p).1
+  have hbz : (b:ℤ)=3*(a:ℤ)+(g:ℤ) := by
+    rw [ha',hg']
+    exact (signed_identities b T q p).2.1
+  have hpz : (p:ℤ)=4*(u:ℤ)+(d:ℤ) := by
+    rw [hu',hd']
+    exact (signed_identities b T q p).2.2.1
+  have hTz : (T:ℤ)=3*(u:ℤ)+(d:ℤ) := by
+    rw [hu',hd']
+    exact (signed_identities b T q p).2.2.2.1
+  exact binary_aligned_witness a g u d b T q p hga hud h.owners_le
+    (by exact_mod_cast hqz) (by exact_mod_cast hbz)
+    (by exact_mod_cast hpz) (by exact_mod_cast hTz) hcap
+
+/-- Source assembly with the aligned, dense, unequal and adjacent
+branches supplied. The outside-strip and unbalanced gates remain. -/
+theorem exact_of_two_gates
+    (outside : ∀ b c : ℕ,5≤b → b+1<c → c<2*(b-1) →
+      ¬ (26*b<15*expected b c ∧ 4*expected b c<7*b) →
+        ComplexWitness b c (expected b c))
+    (unbalanced : ∀ b T q p : ℕ,NarrowChart b T q p →
+      Unbalanced T p → Witness b T q p) : H2Exact :=
+  exact_of_three_gates outside aligned_gate unbalanced
+
+#print axioms binary_aligned_witness
+#print axioms aligned_gate
+#print axioms exact_of_two_gates
 #print axioms spans_of_supports
 #print axioms witness_of_supports
 #print axioms small_le_two
