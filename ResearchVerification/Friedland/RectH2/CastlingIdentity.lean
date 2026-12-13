@@ -186,7 +186,7 @@ end AugmentedComposition
 
 section KernelRank
 open Matrix
-variable {I N D : Type} [Fintype I] [Fintype N] [Fintype D]
+variable {I N D : Type} [Fintype N] [Fintype D]
 
 /-- Equality of the actual image and kernel follows from annihilation
 and complementary ranks. This is the exact finite-dimensional
