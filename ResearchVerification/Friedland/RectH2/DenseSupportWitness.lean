@@ -172,7 +172,7 @@ theorem dense_gate (b T q p : ℕ) (h : NarrowChart b T q p)
 /-- Supply the dense and unequal gates in the already implemented
 paper assembly. The other three geometric gates remain explicit. -/
 theorem exact_of_three_gates
-    (outside : ∀ b c : ℕ,5≤b → b<c → c<2*(b-1) →
+    (outside : ∀ b c : ℕ,5≤b → b+1<c → c<2*(b-1) →
       ¬ (26*b<15*expected b c ∧ 4*expected b c<7*b) →
         ComplexWitness b c (expected b c))
     (aligned : ∀ b T q p : ℕ,NarrowChart b T q p →

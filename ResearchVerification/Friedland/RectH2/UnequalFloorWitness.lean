@@ -135,7 +135,7 @@ theorem unequal_gate (b T q p : ℕ) (h : NarrowChart b T q p)
 /-- The existing exact assembly with the unequal branch supplied by
 the actual local theorem; only the other four paper gates remain. -/
 theorem exact_of_four_gates
-    (outside : ∀ b c : ℕ,5≤b → b<c → c<2*(b-1) →
+    (outside : ∀ b c : ℕ,5≤b → b+1<c → c<2*(b-1) →
       ¬ (26*b<15*expected b c ∧ 4*expected b c<7*b) →
         ComplexWitness b c (expected b c))
     (dense : ∀ b T q p : ℕ,NarrowChart b T q p →

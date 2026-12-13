@@ -13,7 +13,7 @@ with 5≤b<c<2(b-1), a=3. The official definition at blob e14cfa345c4ce68b585750
 - [Stage 2 actual partial tangent and common factors map](2026-12-12/faithful-lean-stage2/SOURCE_MAP.json)
 - [Stage 3 canonical pair map](2026-12-12/faithful-lean-stage3/SOURCE_MAP.json)
 
-Active Lean files: `ResearchVerification/Friedland/RectH2/`. The final current declaration `PaperAssembly.exact_of_paper_gates` explicitly depends on the five still-unproved original geometric gates. It is NOT the unconditional theorem.
+Active Lean files: `ResearchVerification/Friedland/RectH2/`. The most advanced current source endpoint is `DenseSupportWitness.exact_of_three_gates`: the original adjacent-width theorem is called directly by `PaperAssembly.complex_of_paper_gates`, and `dense_gate` and `unequal_gate` supply two local branches. Three explicit geometric obligations remain: nonadjacent formats outside the narrow strip, aligned, and unbalanced. These are source-level statements only until strict build/kernel/axiom checks of the exact revision succeed. The endpoint is NOT the unconditional theorem.
 
 Strict verification command from a clean separate research checkout:
 
