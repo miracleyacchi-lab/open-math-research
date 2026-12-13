@@ -1,7 +1,8 @@
-# Earliest measured blockers; advance after strict success.
-# PathDimensions passed build/kernel/11 audits in run 49083632491.
-# SharedColumnOpen passed build/kernel/4 audits in run 49084345711.
-# AdjacentWidth passed build/kernel/9 audits in run 49085285578.
-GroupedPathKernel
-PaperAssembly
+# Strict source checks: do not repeat unchanged, already passed modules.
+# PathDimensions passed run 49083632491; SharedColumnOpen passed 49084345711.
+# AdjacentWidth passed 49085285578.
+# PaperAssembly, GroupedPathKernel and the previous CastlingIdentity snapshot
+# (blob dcc28af759278f8a8af66354a212f563666e8aa5) passed run 49089099390.
+# New transfer and reflection source must be checked, not marked accepted.
+GenericRankOpen
 CastlingIdentity
