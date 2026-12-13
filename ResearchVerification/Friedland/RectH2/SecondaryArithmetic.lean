@@ -448,6 +448,207 @@ theorem balanced_line_matching (p m q n a b : ℤ) (L s : ℕ)
 
 end BalancedLineMatching
 
+section CyclicHall
+open Finset
+
+/-- Forward cyclic band of width s+1. Displacements may pass the
+seam or wind more than once; there is no coprimality requirement. -/
+def cyclicBand (P s a b : ℕ) : Prop :=
+  ∃ d : ℕ, d≤s ∧ (a+d)%P=b
+
+/-- Unroll sufficiently many copies of a cyclic instance. An
+injective matching on every finite unrolling implies the cyclic
+Hall condition: the boundary costs at most (s+1)*|B|, independent
+of the number of copies. This is an alternative finite proof of
+the same cyclic matching step in the original paper, using the
+already implemented line version rather than cutting at a gap. -/
+theorem cyclic_matching_of_unrolled (P s : ℕ) (A B : Finset ℕ)
+    (hP : 0<P) (hA : ∀ a∈A, a<P)
+    (hmatch : ∀ k : ℕ, ∃ f : Fin k × A → ℕ,
+      Function.Injective f ∧
+        ∀ x, f x%P∈B ∧
+          x.1.val*P+x.2.val≤f x ∧
+          f x≤x.1.val*P+x.2.val+s) :
+    ∃ f : A → ℕ, Function.Injective f ∧
+      ∀ a : A, f a∈B ∧ cyclicBand P s a.val (f a) := by
+  classical
+  let t (a : A) := B.filter (cyclicBand P s a.val)
+  have hH : ∀ S : Finset A, S.card≤(S.biUnion t).card := by
+    intro S
+    let V := S.biUnion t
+    have hVB : V⊆B := by
+      intro x hx
+      obtain ⟨a,_,ha⟩ := Finset.mem_biUnion.mp hx
+      exact (Finset.mem_filter.mp ha).1
+    let k := (s+1)*B.card+1
+    obtain ⟨f,hf,hm⟩ := hmatch k
+    let j : Fin k × S → Fin k × A := fun x => (x.1,x.2.val)
+    have hj : Function.Injective j := by
+      intro x y he
+      apply Prod.ext
+      · exact congrArg Prod.fst he
+      · apply Subtype.ext
+        exact congrArg Prod.snd he
+    have hmem (x : Fin k × S) : f (j x)%P∈V := by
+      obtain ⟨hb,hl,hu⟩ := hm (j x)
+      have hd : f (j x)-(j x).1.val*P-(j x).2.val≤s := by omega
+      let d := f (j x)-(j x).1.val*P-(j x).2.val
+      have he : f (j x)=(j x).1.val*P+((j x).2.val+d) := by
+        dsimp [d]
+        omega
+      have hmod : f (j x)%P=((j x).2.val+d)%P := by
+        rw [he,Nat.add_mod]
+        simp
+      apply Finset.mem_biUnion.mpr
+      refine ⟨x.2.val,x.2.property,Finset.mem_filter.mpr ⟨hb,?_⟩⟩
+      exact ⟨d,hd,hmod.symm⟩
+    have hbound (x : Fin k × S) : f (j x)<(k+s+1)*P := by
+      obtain ⟨_,_,hu⟩ := hm (j x)
+      have ha := hA (j x).2.val (j x).2.property
+      have hi := (j x).1.isLt
+      have hlt : (j x).1.val*P+(j x).2.val<k*P := by
+        calc
+          _ < ((j x).1.val+1)*P := by rw [Nat.add_mul,one_mul]; omega
+          _ ≤ k*P := Nat.mul_le_mul_right P (by omega)
+      have hsP : s≤(s+1)*P := by
+        have h := Nat.mul_le_mul_left (s+1) (show 1≤P by omega)
+        rw [mul_one] at h
+        omega
+      rw [show (k+s+1)*P=k*P+(s+1)*P by ring]
+      omega
+    let g : Fin k × S → Fin (k+s+1) × V := fun x =>
+      (⟨f (j x)/P,(Nat.div_lt_iff_lt_mul hP).2 (hbound x)⟩,
+        ⟨f (j x)%P,hmem x⟩)
+    have hg : Function.Injective g := by
+      intro x y he
+      have hdiv : f (j x)/P=f (j y)/P :=
+        congrArg (fun a : Fin (k+s+1) × V => a.1.val) he
+      have hmod : f (j x)%P=f (j y)%P :=
+        congrArg (fun a : Fin (k+s+1) × V => a.2.val) he
+      apply hj
+      apply hf
+      calc
+        f (j x) = f (j x)%P+P*(f (j x)/P) := (Nat.mod_add_div _ _).symm
+        _ = f (j y)%P+P*(f (j y)/P) := by rw [hdiv,hmod]
+        _ = f (j y) := Nat.mod_add_div _ _
+    have hcard : k*S.card≤(k+s+1)*V.card := by
+      simpa using Fintype.card_le_of_injective g hg
+    have hV := Finset.card_le_card hVB
+    have hk : (s+1)*V.card<k := by
+      have h := Nat.mul_le_mul_left (s+1) hV
+      dsimp [k]
+      omega
+    change S.card≤V.card
+    by_contra! hn
+    have hc := Nat.mul_le_mul_left k (show V.card+1≤S.card by omega)
+    nlinarith only [hc,hcard,hk]
+  obtain ⟨f,hf,hm⟩ :=
+    (Finset.all_card_le_biUnion_card_iff_existsInjective' t).mp hH
+  exact ⟨f,hf,fun a => Finset.mem_filter.mp (hm a)⟩
+
+/-- Integer periodicity iterated an arbitrary number of periods. -/
+theorem balanced_count_shift_multiple (p m a l : ℤ) (hm : 0<m) (k : ℕ) :
+    balancedCount p m (a+(k:ℤ)*m) l=balancedCount p m a l := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Nat.cast_succ,show a+((k:ℤ)+1)*m=(a+(k:ℤ)*m)+m by ring,
+      balanced_count_periodic p m (a+(k:ℤ)*m) l hm,ih]
+
+/-- At a common period, the lifted occupied positions depend only
+on the residue. This holds without assuming the two periods coprime. -/
+theorem balanced_bit_mod (p a : ℤ) (m P x : ℕ)
+    (hm : 0<m) (hP : m∣P) :
+    balancedCount p (m:ℤ) (a+(x:ℤ)) 1 =
+      balancedCount p (m:ℤ) (a+((x%P:ℕ):ℤ)) 1 := by
+  obtain ⟨k,hk⟩ := hP
+  have he : a+(x:ℤ) =
+      a+((x%P:ℕ):ℤ)+((k*(x/P):ℕ):ℤ)*(m:ℤ) := by
+    calc
+      _ = a+((x%P+P*(x/P):ℕ):ℤ) := by rw [Nat.mod_add_div]
+      _ = _ := by
+        rw [hk]
+        push_cast
+        ring
+  rw [he,balanced_count_shift_multiple p (m:ℤ) _ 1 (by exact_mod_cast hm)]
+
+/-- The original balanced cyclic Hall matching on a common orbit
+length P. The proof uses the same balanced words as the line
+construction and derives the cyclic condition by finite unrolling. -/
+theorem balanced_cyclic_matching
+    (p q a b : ℤ) (m n P s : ℕ)
+    (hm : 0<m) (hn : 0<n) (hP : 0<P)
+    (hmP : m∣P) (hnP : n∣P)
+    (hp : 0≤p) (hpm : p≤(m:ℤ)) (hq : 0≤q) (hqn : q≤(n:ℤ))
+    (hd : p*(n:ℤ)≤q*(m:ℤ)) (hs : (n:ℤ)≤(s:ℤ)*q) :
+    ∃ f : balancedPositions p (m:ℤ) a P → ℕ,
+      Function.Injective f ∧ ∀ x : balancedPositions p (m:ℤ) a P,
+        f x∈balancedPositions q (n:ℤ) b P ∧ cyclicBand P s x.val (f x) := by
+  classical
+  let A := balancedPositions p (m:ℤ) a P
+  let B := balancedPositions q (n:ℤ) b P
+  have hA (x : A) : x.val<P :=
+    Finset.mem_range.mp (Finset.mem_filter.mp x.property).1
+  apply cyclic_matching_of_unrolled P s A B hP (fun x hx => hA ⟨x,hx⟩)
+  intro k
+  obtain ⟨f,hf,hfmem⟩ := balanced_line_matching p (m:ℤ) q (n:ℤ) a b
+    (k*P) s (by exact_mod_cast hm) (by exact_mod_cast hn) hp hpm hq hqn hd hs
+  let g (x : Fin k × A) : ℕ := x.1.val*P+x.2.val
+  have gmod (x : Fin k × A) : g x%P=x.2.val := by
+    dsimp [g]
+    rw [Nat.add_mod]
+    simp [Nat.mod_eq_of_lt (hA x.2)]
+  have gdiv (x : Fin k × A) : g x/P=x.1.val := by
+    have h := Nat.mod_add_div (g x) P
+    rw [gmod] at h
+    change x.2.val+P*(g x/P)=x.1.val*P+x.2.val at h
+    have he : P*(g x/P)=P*x.1.val := by omega
+    exact Nat.eq_of_mul_eq_mul_left hP he
+  have hg : Function.Injective g := by
+    intro x y he
+    apply Prod.ext
+    · apply Fin.ext
+      have h := congrArg (fun n : ℕ => n/P) he
+      rwa [gdiv,gdiv] at h
+    · apply Subtype.ext
+      have h := congrArg (fun n : ℕ => n%P) he
+      rwa [gmod,gmod] at h
+  have hgin (x : Fin k × A) : g x∈balancedPositions p (m:ℤ) a (k*P) := by
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_range.mpr ?_,?_⟩
+    · calc
+        g x < (x.1.val+1)*P := by
+          change x.1.val*P+x.2.val<_
+          rw [Nat.add_mul,one_mul]
+          have h := hA x.2
+          omega
+        _ ≤ k*P := Nat.mul_le_mul_right P (by have h := x.1.isLt; omega)
+    · change balancedCount p (m:ℤ) (a+((g x):ℤ)) 1=1
+      rw [balanced_bit_mod p a m P (g x) hm hmP,gmod]
+      exact (Finset.mem_filter.mp x.2.property).2
+  let u (x : Fin k × A) : balancedPositions p (m:ℤ) a (k*P) :=
+    ⟨g x,hgin x⟩
+  have hu : Function.Injective u := by
+    intro x y he
+    exact hg (congrArg Subtype.val he)
+  refine ⟨fun x => f (u x),hf.comp hu,?_⟩
+  intro x
+  obtain ⟨hb,hlo,hhi⟩ := hfmem (u x)
+  refine ⟨?_,hlo,hhi⟩
+  apply Finset.mem_filter.mpr
+  refine ⟨Finset.mem_range.mpr (Nat.mod_lt _ hP),?_⟩
+  have hb' := (Finset.mem_filter.mp hb).2
+  change balancedCount q (n:ℤ) (b+((f (u x)):ℤ)) 1=1 at hb'
+  rw [balanced_bit_mod q b n P (f (u x)) hn hnP] at hb'
+  exact hb'
+
+end CyclicHall
+
+#print axioms cyclic_matching_of_unrolled
+#print axioms balanced_count_shift_multiple
+#print axioms balanced_bit_mod
+#print axioms balanced_cyclic_matching
+
 #print axioms balanced_filter_interval
 #print axioms balanced_line_intervals
 #print axioms balanced_line_matching
