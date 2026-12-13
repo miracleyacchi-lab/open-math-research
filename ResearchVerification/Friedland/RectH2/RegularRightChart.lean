@@ -144,6 +144,60 @@ theorem canonical_inverse_permute (t : H → ℕ) (p : Param t → ℂ)
   exact RightChartPermutation.inverse_permute t (node t p) (weight t p)
     (canonicalInverse t p) (canonical_left_inverse t p hp) σ
 
+/-- Permuting the original right labels leaves the pole moment
+unchanged, even though both the node tuple and the inverse columns
+are permuted. This is the permutation symmetry needed on the
+repaired kernel, not only on the original path kernel. -/
+theorem pole_moment_permute (t : H → ℕ) (p : Param t → ℂ)
+    (hp : eval p (regularPoly t)≠0) (σ : Equiv.Perm (Nodes t)) (lam : ℂ) :
+    projection t 0 (canonicalInverse t (permuteParams t p σ))*
+      diagonal (fun n => (node t (permuteParams t p σ) n-lam)⁻¹)*
+      columns t 0 (node t (permuteParams t p σ)) (weight t (permuteParams t p σ))=
+    projection t 0 (canonicalInverse t p)*
+      diagonal (fun n => (node t p n-lam)⁻¹)*
+      columns t 0 (node t p) (weight t p) := by
+  classical
+  rw [canonical_inverse_permute t p hp σ,node_permute,weight_permute]
+  ext o i
+  rw [Matrix.mul_apply,Matrix.mul_apply]
+  simp only [Matrix.mul_diagonal,projection,columns,Matrix.submatrix_apply,
+    id_eq,Function.comp_apply,evaluation]
+  exact σ.sum_comp (fun n =>
+    canonicalInverse t p (rowIndex t 0 o) n*(node t p n-lam)⁻¹*
+      (weight t p n i.1*(node t p n)⁻¹*(node t p n)^(colIndex t 0 i).2.val))
+
+/-- A pole-free regular open is nonempty and invariant under the
+same actual right-label permutations. -/
+noncomputable def regularPolePoly (t : H → ℕ) (lam : ℂ) : R t :=
+  regularPoly t*poleDen t lam
+
+theorem regularPolePoly_nonzero (t : H → ℕ) (lam : ℂ) :
+    regularPolePoly t lam≠0 :=
+  mul_ne_zero (regularPoly_nonzero t) (poleDen_nonzero t lam)
+
+theorem regularPole_iff (t : H → ℕ) (p : Param t → ℂ) (lam : ℂ) :
+    eval p (regularPolePoly t lam)≠0 ↔
+      eval p (regularPoly t)≠0 ∧ ∀ n,node t p n≠lam := by
+  classical
+  rw [regularPolePoly,map_mul,mul_ne_zero_iff]
+  constructor
+  · rintro ⟨hp,hd⟩
+    refine ⟨hp,?_⟩
+    intro n hn
+    simp only [poleDen,map_prod,map_sub,eval_X,eval_C] at hd
+    exact (Finset.prod_ne_zero_iff.mp hd n (Finset.mem_univ n))
+      (sub_eq_zero.mpr hn)
+  · rintro ⟨hp,hl⟩
+    exact ⟨hp,eval_poleDen_ne_zero t p lam hl⟩
+
+theorem regularPole_permute (t : H → ℕ) (p : Param t → ℂ)
+    (lam : ℂ) (hp : eval p (regularPolePoly t lam)≠0)
+    (σ : Equiv.Perm (Nodes t)) :
+    eval (permuteParams t p σ) (regularPolePoly t lam)≠0 := by
+  obtain ⟨hr,hl⟩ := (regularPole_iff t p lam).mp hp
+  exact (regularPole_iff t (permuteParams t p σ) lam).mpr
+    ⟨regular_permute t p hr σ,fun n => hl (σ n)⟩
+
 end Regularity
 
 #print axioms node_permute
@@ -156,4 +210,8 @@ end Regularity
 #print axioms canonical_unique
 #print axioms regular_permute
 #print axioms canonical_inverse_permute
+#print axioms pole_moment_permute
+#print axioms regularPolePoly_nonzero
+#print axioms regularPole_iff
+#print axioms regularPole_permute
 end ResearchVerification.Friedland.RectH2.RegularRightChart

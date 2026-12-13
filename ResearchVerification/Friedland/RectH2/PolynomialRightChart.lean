@@ -155,6 +155,112 @@ theorem eval_diagonalNumerator (s : G → ℕ) (t : H → ℕ)
   exact scalar_sum_clear (eval p (chartDet t)) (fun a : Fin (s g) => (node t p n)^(3*a.val))
     (fun a j => A ⟨g,a⟩ j) (fun j : Output t => V (rowIndex t 0 j) n)
 
+section Pole
+
+/-- Genuine selected input columns, with no inverse node powers:
+the selected exponent is exactly 3a. -/
+noncomputable def poleInputPoly (t : H → ℕ) : Matrix (Nodes t) (Input t) (R t) :=
+  fun n i => MvPolynomial.X (.inr (n,i.1)) * MvPolynomial.X (.inl n)^(3*i.2.val)
+
+theorem eval_poleInputPoly (t : H → ℕ) (p : Param t → ℂ)
+    (hn : ∀ n,node t p n≠0) :
+    (poleInputPoly t).map (eval p)=columns t 0 (node t p) (weight t p) := by
+  ext n i
+  simp only [Matrix.map_apply,poleInputPoly,map_mul,map_pow,eval_X,
+    columns,Matrix.submatrix_apply,id_eq,evaluation]
+  change weight t p n i.1*(node t p n)^(3*i.2.val)=
+    weight t p n i.1*(node t p n)⁻¹*(node t p n)^(3*i.2.val+1)
+  rw [pow_succ]
+  calc
+    _ = weight t p n i.1*((node t p n)⁻¹*node t p n)*
+        (node t p n)^(3*i.2.val) := by rw [inv_mul_cancel₀ (hn n),mul_one]
+    _ = _ := by ring
+
+/-- One symmetric common denominator for the genuine rational pole. -/
+noncomputable def poleDen (t : H → ℕ) (lam : ℂ) : R t :=
+  ∏ n : Nodes t, MvPolynomial.X (.inl n)-C lam
+
+noncomputable def poleFactor (t : H → ℕ) (lam : ℂ) (n : Nodes t) : R t :=
+  ∏ k ∈ Finset.univ.erase n, MvPolynomial.X (.inl k)-C lam
+
+theorem eval_poleDen_ne_zero (t : H → ℕ) (p : Param t → ℂ)
+    (lam : ℂ) (hl : ∀ n,node t p n≠lam) : eval p (poleDen t lam)≠0 := by
+  classical
+  simp only [poleDen,map_prod,map_sub,eval_X,eval_C]
+  exact Finset.prod_ne_zero_iff.mpr (fun n _ => sub_ne_zero.mpr (hl n))
+
+theorem eval_poleFactor (t : H → ℕ) (p : Param t → ℂ)
+    (lam : ℂ) (hl : ∀ n,node t p n≠lam) (n : Nodes t) :
+    eval p (poleFactor t lam n)=eval p (poleDen t lam)*(node t p n-lam)⁻¹ := by
+  classical
+  have h := Finset.prod_erase_mul
+    (s:=(Finset.univ : Finset (Nodes t)))
+    (f:=fun k => MvPolynomial.X (.inl k)-C lam) (Finset.mem_univ n)
+  have H := congrArg (eval p) h
+  change eval p (poleFactor t lam n*(MvPolynomial.X (.inl n)-C lam))=
+    eval p (poleDen t lam) at H
+  rw [map_mul,map_sub,eval_X,eval_C] at H
+  change eval p (poleFactor t lam n)*(node t p n-lam)=_ at H
+  calc
+    _ = eval p (poleFactor t lam n)*
+          ((node t p n-lam)*(node t p n-lam)⁻¹) := by
+      rw [mul_inv_cancel₀ (sub_ne_zero.mpr (hl n)),mul_one]
+    _ = _ := by rw [← mul_assoc,H]
+
+/-- Cleared right pole moments on the actual weighted chart. Both
+denominators are common scalars, not independent matrix entries. -/
+noncomputable def poleNumerator (t : H → ℕ) (lam : ℂ) :
+    Matrix (Output t) (Input t) (R t) :=
+  (inverseNumerator t).submatrix (rowIndex t 0) id *
+    diagonal (poleFactor t lam) * poleInputPoly t
+
+theorem eval_poleNumerator (t : H → ℕ) (p : Param t → ℂ)
+    (hn : ∀ n,node t p n≠0)
+    (V : Matrix (Nodes t) (Nodes t) ℂ)
+    (hV : V*evaluation t 0 (node t p) (weight t p)=1)
+    (lam : ℂ) (hl : ∀ n,node t p n≠lam) :
+    (poleNumerator t lam).map (eval p)=
+      (eval p (chartDet t)*eval p (poleDen t lam)) •
+        (projection t 0 V*
+          diagonal (fun n => (node t p n-lam)⁻¹)*
+          columns t 0 (node t p) (weight t p)) := by
+  classical
+  have hA : ((inverseNumerator t).submatrix (rowIndex t 0) id).map (eval p)=
+      eval p (chartDet t) • projection t 0 V := by
+    ext o n
+    exact congrArg (fun M : Matrix (Nodes t) (Nodes t) ℂ =>
+      M (rowIndex t 0 o) n) (eval_inverseNumerator t p hn V hV)
+  have hD : (diagonal (poleFactor t lam)).map (eval p)=
+      eval p (poleDen t lam) • diagonal (fun n => (node t p n-lam)⁻¹) := by
+    ext i j
+    by_cases he : i=j
+    · subst j
+      simpa only [Matrix.map_apply,Matrix.diagonal_apply_eq,
+        Matrix.smul_apply,smul_eq_mul] using eval_poleFactor t p lam hl i
+    · simp [Matrix.map_apply,Matrix.diagonal_apply,he]
+  rw [poleNumerator,Matrix.map_mul,Matrix.map_mul,hA,hD,
+    eval_poleInputPoly t p hn,Matrix.smul_mul,Matrix.mul_smul,smul_smul,
+    Matrix.smul_mul]
+
+/-- One-pole regularity is a nonzero polynomial condition, because
+each node coordinate can be chosen different from the fixed pole. -/
+theorem poleDen_nonzero (t : H → ℕ) (lam : ℂ) : poleDen t lam≠0 := by
+  let p : Param t → ℂ := Sum.elim (fun _ => lam+1) (fun _ => 0)
+  have hp : ∀ n,node t p n≠lam := by
+    intro n h
+    change lam+1=lam at h
+    linear_combination h
+  intro hz
+  apply eval_poleDen_ne_zero t p lam hp
+  rw [hz,map_zero]
+
+end Pole
+
+#print axioms eval_poleInputPoly
+#print axioms eval_poleDen_ne_zero
+#print axioms eval_poleFactor
+#print axioms eval_poleNumerator
+#print axioms poleDen_nonzero
 #print axioms eval_polyChart
 #print axioms eval_chartDet
 #print axioms chartDet_nonzero
