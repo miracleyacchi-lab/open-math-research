@@ -23,12 +23,14 @@ def basis (R : Table r c) (e : P ⊕ U ≃ Fin c) (row : P → Fin r) :
     | .inl p => -(entry R (row p) (e (.inr j)) : F)
     | .inr u => if u=j then 1 else 0
 
+omit [Fintype P] [Fintype U] [DecidableEq P] in
 theorem basis_pivot (R : Table r c) (e : P ⊕ U ≃ Fin c)
     (row : P → Fin r) (p : P) (j : U) :
     basis R e row (e (.inl p)) j =
       -(entry R (row p) (e (.inr j)) : F) := by
   simp [basis]
 
+omit [Fintype P] [Fintype U] [DecidableEq P] in
 theorem basis_free (R : Table r c) (e : P ⊕ U ≃ Fin c)
     (row : P → Fin r) (i j : U) :
     basis R e row (e (.inr i)) j=if i=j then 1 else 0 := by
@@ -67,6 +69,7 @@ theorem reconstruct_replay (A R : Table r c) (tr : List (Pivot r c))
 
 /-- The mixed constraints are transported by actual matrix
 multiplication, not by an independently claimed residual rank. -/
+omit [Fintype P] [DecidableEq P] in
 theorem substituted_zero {I : Type} (M : Matrix I (Fin c) F)
     (R : Table r c) (e : P ⊕ U ≃ Fin c) (row : P → Fin r)
     (v : Fin c → F)
@@ -76,6 +79,7 @@ theorem substituted_zero {I : Type} (M : Matrix I (Fin c) F)
   rw [← Matrix.mulVec_mulVec,← hparam]
   exact hM
 
+omit [Fintype P] [DecidableEq P] in
 theorem zero_of_free (R : Table r c) (e : P ⊕ U ≃ Fin c)
     (row : P → Fin r) (v : Fin c → F)
     (hparam : v=(basis R e row).mulVec (freeVec e v))
@@ -108,6 +112,7 @@ theorem sum_substitution (A : I → Matrix M C K)
 /-- A verified second-stage free-coordinate kernel test suffices:
 all first-stage pivot coordinates follow from reconstruction.
 This lemma is independent of how the residual test is obtained. -/
+omit [Fintype I] [Fintype C] in
 theorem two_stage_zero (B : I → Matrix C U K)
     (v : I → C → K) (w : I → U → K)
     (hv : ∀ i,v i=(B i).mulVec (w i))

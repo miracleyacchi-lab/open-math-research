@@ -397,6 +397,8 @@ theorem alignment (i : Fin 495) : alignmentOK i.val := by
   change alignmentOK (480+(n-480)) at H
   rwa [show 480+(n-480)=n by omega] at H
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 theorem scheduled (hT : RestrictedHead.RestrictedOvermark) (i : Fin 495) :
     BoundedSquare (CompleteCoverage.scheduled[i.val]?.getD (0,0)).1
       (CompleteCoverage.scheduled[i.val]?.getD (0,0)).2 := by

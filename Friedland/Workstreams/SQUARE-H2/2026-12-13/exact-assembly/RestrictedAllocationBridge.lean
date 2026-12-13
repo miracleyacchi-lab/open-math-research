@@ -512,7 +512,7 @@ theorem odd (hT : RestrictedHead.RestrictedOvermark)
   have hweight (j : ℕ) :
       (weight (P (OddFixedAllocation.half s L v j)):ℚ) ≤ w.b*m+w.C := by
     have hh := OddFixedAllocation.half_le s L v j hL hLe
-    exact pack_bound R (by change OddFixedAllocation.half s L v j ≤ m-1; dsimp [L] at hh ⊢; omega)
+    exact pack_bound R (by dsimp [L] at hh ⊢; omega)
   have havg := avg_eq a m (by omega)
   change 2*(v:ℚ)/L=avg a m at havg
   have hfacts (i : Fin s) (hi : 0 < i.val) (j : ℕ) :
