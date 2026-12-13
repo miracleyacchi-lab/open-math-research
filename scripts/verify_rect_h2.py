@@ -557,6 +557,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.AdjacentPlane",
     ["adjacent_rank","plane_diagonal"],
     ["NarrowStrip"]
+  ],
+  [
+    "AdjacentCross",
+    "ResearchVerification.Friedland.RectH2.AdjacentCross",
+    ["eval_cross","plane_cross_three"],
+    ["AdjacentPlane","FiniteDeformation"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
