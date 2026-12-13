@@ -34,6 +34,9 @@ jobs:
           - file: HeadGap
             ns: HeadGap
             declarations: head_gap_of_chain head_gap tail_budget
+          - file: CompactCarryFast
+            ns: CompactCarryFast
+            declarations: fast_sound all_codes
           - file: CompactCarryAudit
             ns: CompactCarryAudit
             declarations: all_codes codes_size
@@ -81,7 +84,7 @@ jobs:
           if [ "$FILE" = WindowKernel ]; then
             cp "$SOURCE/FirstAxisPacket.lean" ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionFirstAxisPacket.lean
           fi
-          if [ "$FILE" = CompactCarryAudit ]; then
+          if [ "$FILE" = CompactCarryAudit ] || [ "$FILE" = CompactCarryFast ]; then
             cp "$SOURCE/../compact-carry-generation/CompactCarry.lean" ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionCompactCarry.lean
             cp "$SOURCE/ClosedSchurCore.lean" ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionClosedSchurCore.lean
             git rev-parse "HEAD:$SOURCE/../compact-carry-generation/CompactCarry.lean" || git rev-parse "HEAD:Friedland/Workstreams/SQUARE-H2/2026-12-13/compact-carry-generation/CompactCarry.lean"

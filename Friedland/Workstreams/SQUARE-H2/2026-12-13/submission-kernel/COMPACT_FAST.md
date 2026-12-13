@@ -1,0 +1,5 @@
+# Boolean arithmetic audit candidate
+
+The previous compact arithmetic audit has now passed strict build, kernel replay and allowed-axiom audit at run 49076609355 (job 150961978022). Measured peak RSS: 12,996,756 KiB during the build, 8,631,776 KiB during kernel replay; wall times 4:11.75 and 3:51.52. These are not acceptable evidence of the official memory bound.
+
+CompactCarryFast retains precisely the same definitions and 495-code table (source blob 7eb2ed9a62a4de6fe10a63ed82270198a869190e). It separates simple Boolean arithmetic from proposition-level proof transport. All six-entry group sums are explicit, bound tests use List.all over natural indices, and one equality per batch is kernel-reduced. The soundness theorem must convert the Boolean result to the same Check predicate; the old checked proof remains the backup. No native_decide, no external truth axiom, no weakening of a numeric condition. This new route is a candidate until strict CI validates both its proof and measured resources. No submission claim.
