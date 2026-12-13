@@ -5380,114 +5380,133 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk0 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (0 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk1 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (1 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk2 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (2 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk3 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (3 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk4 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (4 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk5 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (5 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk6 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (6 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk7 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (7 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk8 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (8 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk9 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (9 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk10 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (10 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk11 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (11 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk12 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (12 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk13 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (13 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk14 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (14 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk15 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (15 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk16 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (16 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk17 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (17 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem ownRows2_chunk18 (j : Fin 8) :
     ownRowsCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (18 : Fin 19) j) := by
+  unfold ownRowsCondition2
   fin_cases j <;> decide +kernel
 
 private theorem ownRows2_all : ∀ j,ownRowsCondition2 j := by
@@ -5551,114 +5570,133 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk0 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (0 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk1 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (1 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk2 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (2 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk3 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (3 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk4 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (4 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk5 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (5 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk6 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (6 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk7 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (7 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk8 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (8 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk9 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (9 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk10 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (10 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk11 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (11 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk12 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (12 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk13 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (13 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk14 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (14 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk15 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (15 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk16 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (16 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk17 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (17 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem slope2_chunk18 (j : Fin 8) :
     slopeCondition2 (ReducedIndexChunks.index (by decide : 0 < 146) (18 : Fin 19) j) := by
+  unfold slopeCondition2
   fin_cases j <;> decide +kernel
 
 private theorem slope2_all : ∀ j,slopeCondition2 j := by
