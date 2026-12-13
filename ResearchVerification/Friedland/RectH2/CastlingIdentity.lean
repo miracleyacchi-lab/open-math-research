@@ -1431,6 +1431,110 @@ theorem freeKronecker_full_of_reflected_full {T N F H I D E : Type}
 
 end FreeReflectionRanks
 
+section ReflectionExistence
+open Matrix
+open scoped BigOperators
+
+/-- A full-column-rank relation matrix has an actual quotient map.
+Construct it using a basis of the kernel of the transpose, not
+by assuming that the desired complementary matrices exist. -/
+theorem quotient_matrix_of_range {J D : Type}
+    [Fintype J] [Fintype D]
+    (K : Matrix J D ℂ) (n : ℕ)
+    (hk : K.rank=Fintype.card D)
+    (hn : n+Fintype.card D=Fintype.card J) :
+    ∃ W : Matrix (Fin n) J ℂ, W.rank=n ∧
+      LinearMap.range K.mulVecLin=LinearMap.ker W.mulVecLin := by
+  classical
+  have hd := K.transpose.mulVecLin.finrank_range_add_finrank_ker
+  change K.transpose.rank+finrank ℂ (LinearMap.ker K.transpose.mulVecLin)=
+    finrank ℂ (J → ℂ) at hd
+  rw [Matrix.rank_transpose,hk,Module.finrank_fintype_fun_eq_card] at hd
+  have hd' : finrank ℂ (LinearMap.ker K.transpose.mulVecLin)=n := by omega
+  obtain ⟨L,hL,hker⟩ := relation_matrix_of_kernel K.transpose n hd'
+  let W := L.transpose
+  have hw : W.rank=n := by
+    change L.transpose.rank=n
+    rw [Matrix.rank_transpose,hL]
+  have hzero : K.transpose*L=0 := by
+    ext i j
+    have hm : L.mulVec (Pi.single j (1:ℂ)) ∈ LinearMap.ker K.transpose.mulVecLin := by
+      rw [← hker]
+      exact ⟨_,rfl⟩
+    have hh := congrFun (LinearMap.mem_ker.mp hm) i
+    change K.transpose.mulVec (L.mulVec (Pi.single j (1:ℂ))) i=0 at hh
+    rw [Matrix.mulVec_mulVec] at hh
+    simpa [Matrix.mulVec,dotProduct,Pi.single_apply,mul_ite] using hh
+  have hwk : W*K=0 := by
+    have h := congrArg (fun A : Matrix D (Fin n) ℂ => A.transpose) hzero
+    simpa [W,Matrix.transpose_mul] using h
+  refine ⟨W,hw,range_eq_ker_of_rank_sum W K hwk ?_⟩
+  rw [hw,hk]
+  exact hn
+
+/-- Converse direction of free castling for actual full-rank
+reflected factors. Both the original quotient and the original
+input factor are constructed from their kernel spaces. -/
+theorem exists_free_of_full_reflected {T N F D E : Type}
+    [Fintype T] [Fintype N] [Fintype F] [Fintype D] [Fintype E]
+    [DecidableEq N] [DecidableEq F]
+    (n H : ℕ)
+    (K : Matrix (T × N) D ℂ) (Q : Matrix E (T × F) ℂ)
+    (hk : K.rank=Fintype.card D) (hq : Q.rank=Fintype.card E)
+    (hn : n+Fintype.card D=Fintype.card T*Fintype.card N)
+    (hH : H+Fintype.card E=Fintype.card T*Fintype.card F)
+    (hr : (reflectedKronecker K Q).rank =
+      min (Fintype.card D*Fintype.card F) (Fintype.card N*Fintype.card E)) :
+    ∃ W : Matrix (Fin n) (T × N) ℂ,
+      ∃ P : Matrix (T × F) (Fin H) ℂ,
+        (freeKronecker W P).rank =
+          min (Fintype.card N*H) (n*Fintype.card F) := by
+  classical
+  obtain ⟨W,_,hw⟩ := quotient_matrix_of_range K n hk
+    (by simpa only [Fintype.card_prod] using hn)
+  have hd := Q.mulVecLin.finrank_range_add_finrank_ker
+  change Q.rank+finrank ℂ (LinearMap.ker Q.mulVecLin)=
+    finrank ℂ (T × F → ℂ) at hd
+  rw [hq,Module.finrank_fintype_fun_eq_card,Fintype.card_prod] at hd
+  have hd' : finrank ℂ (LinearMap.ker Q.mulVecLin)=H := by omega
+  obtain ⟨P,hp,hker⟩ := relation_matrix_of_kernel Q H hd'
+  refine ⟨W,P,?_⟩
+  have h := freeKronecker_full_of_reflected_full W P K Q hw hker hk
+    (by simpa only [Fintype.card_fin] using hp)
+    (by simpa only [Fintype.card_fin] using hn)
+    (by simpa only [Fintype.card_fin] using hH) hr
+  simpa only [Fintype.card_fin] using h
+
+/-- The numerical ratio threshold from §2(b). Once the original
+ratio is at most w-1/(w-1), the reflected ratio is at most w-1.
+Use signed integer arithmetic, so no division or rounding is hidden. -/
+theorem reflected_ratio_bound (w N n d : ℤ)
+    (hd : d=w*N-n)
+    (h : (w-1)*n ≤ (w*(w-1)-1)*N) :
+    N ≤ (w-1)*d := by
+  rw [hd]
+  nlinarith only [h]
+
+/-- The HIGH/LOW fallback inequality in the original proof, derived
+uniformly from the strict reflected ratio threshold and w=t+1. -/
+theorem secondary_ratio_gt (t x y : ℤ) (ht : 3≤t) (hy : 0<y)
+    (h : (t*(t+1)-1)*y < t*x) : 11*y<3*x := by
+  have hp : 0 ≤ (t-3)*(3*t+1) := mul_nonneg (by omega) (by omega)
+  have hpoly : 0 ≤ 3*(t*(t+1)-1)-11*t := by nlinarith only [hp]
+  have hmul := mul_nonneg hpoly (le_of_lt hy)
+  have htpos : 0<t := by omega
+  by_contra! hbad
+  have hmul' := mul_le_mul_of_nonneg_left hbad (le_of_lt htpos)
+  have hstrict := mul_lt_mul_of_pos_left h (show (0:ℤ)<3 by norm_num)
+  nlinarith only [hmul,hmul',hstrict]
+
+end ReflectionExistence
+
+#print axioms quotient_matrix_of_range
+#print axioms exists_free_of_full_reflected
+#print axioms reflected_ratio_bound
+#print axioms secondary_ratio_gt
+
 #print axioms inputStack_rank_of_full_width
 #print axioms freeKronecker_rank_reflection_full
 #print axioms freeKronecker_full_of_reflected_full
