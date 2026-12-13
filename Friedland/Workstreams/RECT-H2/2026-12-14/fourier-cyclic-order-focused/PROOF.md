@@ -1,0 +1,13 @@
+# Original cyclic matching: ordered-window focused verification
+2026-12-14 JST, RECT-H2 only. Original source cdf0c916 §2 and canonical 2c864453 §2(a). The source is the exact prior 239-line draft (blob 33dcc1acd7cf719f2df3a1f1bf91463e33f9fe7c), not a new geometric construction. Focused predecessor run 49130807522 job 151133192567: strict build, leanchecker, and five axiom checks succeeded. Compare ba5cf2c..0f424b8900dc05506d583a4ad3b7189715157999 shows only archival changes; no active source, root, or toolchain change; full dependency digest not independently recomputed.
+
+## Source map and DAG
+- FourierUncrossing.uncross, weighted_cost_lt -> FourierCyclicSwap.swap_descent, nat_cost_cast, nat_cost_lt_of_descent, exists_minimum_no_descent.
+- FourierCyclicOrder.same_window: ordered lifted representatives with equal residue and sum, finite form of integer-shift uniqueness.
+- FourierCyclicOrder.equal_total_noDescent: match output representatives by residue, then increasing order, proving equality of permutations.
+- FourierCyclicOrder.unique_minimum: original lexicographic cost with W > k*m^2; no descent and equal displacement sum imply uniqueness.
+- FourierMinor.det_ne_zero_of_unique_min + unique_minimum -> band_det_ne_zero: matched square cyclic minor nonzero polynomial.
+- Hall density inequalities (FourierDensity draft) -> component decomposition -> matching -> minor -> Fourier coordinate change -> full rank -> castling/structured rank -> HIGH/LOW repair -> actual Laurent/diagonal Hall-Rado/finite deformation -> common-factor gluing and finite grid -> exact H2. Remaining stages are not certified by this module. Outside-strip residual branch remains.
+
+## Verification
+Official definition reread at e14cfa345c4ce68b585750a8d302e50e45d18b4e, official checker at 864d75360e4a66aa0722620cab84810742953221; related reduction PR 184372 open, unmerged. Official toolchain path returned 404; research pins recorded in VERIFICATION.md, not independently confirmed against current official pins. Canonical paper and cdf0c916 retrieved; other direct/transitive dependencies not freshly audited in full. No local Lean/Lake, direct Git DNS failure. Exact local source blob verified via create_blob. Root import appended atomically; 3224 distinct import lines. Proposed changed blobs below storage budget; package fields and route checked. Whole-repository storage/workstream guards and preflight not run locally; focused CI must execute its normal preflight/build/kernel/axiom gates. No new assumption or suppressed warning. No change to other workstreams or task schedules. Only the prior focused dependency is verified, not this new module. No official submission.
