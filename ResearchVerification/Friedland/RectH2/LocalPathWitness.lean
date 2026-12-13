@@ -99,7 +99,7 @@ theorem witness_of_paths (s : G → ℕ) (t : H → ℕ)
     (hb : Fintype.card (Output s ⊕ Input s)=b)
     (hT : Fintype.card (Output t ⊕ Input t)=T)
     (hcap : ∀ g h,s g-t h≤3*t h+1)
-    (hbudget : (∑ g : G,∑ h : H,s g-t h)≤p) :
+    (hbudget : (∑ g : G, ∑ h : H, (s g - t h)) ≤ p) :
     Witness b T q p := by
   classical
   have hd : finrank ℂ (ActualSupportRank.Residual s t)≤
@@ -121,8 +121,9 @@ theorem witness_of_paths (s : G → ℕ) (t : H → ℕ)
     simp [own,leftOwner]
   have hs := spans_of_joint_path_chart s t e own hown hcap hd
   let ep : Fin p ≃ PolynomialRightChart.Nodes t :=
-    Fintype.equivOfCardEq (by change Fintype.card (Fin p)=Fintype.card (Index t 0)
-                            rw [Fintype.card_fin,hp])
+    Fintype.equivOfCardEq (by
+      change Fintype.card (Fin p) = Fintype.card (Index t 0)
+      rw [Fintype.card_fin,hp])
   let eR : Fin p ⊕ Fin (q-p) ≃ Index s 1 :=
     (ep.sumCongr (Equiv.refl (Fin (q-p)))).trans e
   have hlabels : own ∘ eR=leftOwner (R:=Fin p) (S:=Fin (q-p)) := by
