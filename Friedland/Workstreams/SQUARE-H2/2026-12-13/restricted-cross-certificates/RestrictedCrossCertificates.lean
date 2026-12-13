@@ -72,7 +72,7 @@ def trace0 : List (Fin 12 × Fin 12) :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem tile0 : respects 1 1 data0 ∧ FullBasis data0 := by
-  refine ⟨by decide +kernel,full_of_trace data0 (by decide) trace0 ?_⟩
+  refine ⟨by unfold respects; decide +kernel,full_of_trace data0 (by decide) trace0 ?_⟩
   decide +kernel
 
 def data1 : Data 2 3 3 3 1 :=
@@ -89,7 +89,7 @@ def trace1 : List (Fin 18 × Fin 18) :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem tile1 : respects 1 0 data1 ∧ FullBasis data1 := by
-  refine ⟨by decide +kernel,full_of_trace data1 (by decide) trace1 ?_⟩
+  refine ⟨by unfold respects; decide +kernel,full_of_trace data1 (by decide) trace1 ?_⟩
   decide +kernel
 
 def data2 : Data 4 3 6 3 2 :=
@@ -106,7 +106,7 @@ def trace2 : List (Fin 36 × Fin 36) :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem tile2 : respects 1 0 data2 ∧ FullBasis data2 := by
-  refine ⟨by decide +kernel,full_of_trace data2 (by decide) trace2 ?_⟩
+  refine ⟨by unfold respects; decide +kernel,full_of_trace data2 (by decide) trace2 ?_⟩
   decide +kernel
 
 def data3 : Data 6 3 9 3 3 :=
@@ -123,7 +123,7 @@ def trace3 : List (Fin 54 × Fin 54) :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem tile3 : respects 1 0 data3 ∧ FullBasis data3 := by
-  refine ⟨by decide +kernel,full_of_trace data3 (by decide) trace3 ?_⟩
+  refine ⟨by unfold respects; decide +kernel,full_of_trace data3 (by decide) trace3 ?_⟩
   decide +kernel
 
 def data4 : Data 3 3 3 3 3 :=
@@ -140,7 +140,7 @@ def trace4 : List (Fin 27 × Fin 27) :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem tile4 : respects 0 0 data4 ∧ FullBasis data4 := by
-  refine ⟨by decide +kernel,full_of_trace data4 (by decide) trace4 ?_⟩
+  refine ⟨by unfold respects; decide +kernel,full_of_trace data4 (by decide) trace4 ?_⟩
   decide +kernel
 
 def data5 : Data 4 3 4 3 4 :=
@@ -157,7 +157,7 @@ def trace5 : List (Fin 36 × Fin 36) :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem tile5 : respects 0 0 data5 ∧ FullBasis data5 := by
-  refine ⟨by decide +kernel,full_of_trace data5 (by decide) trace5 ?_⟩
+  refine ⟨by unfold respects; decide +kernel,full_of_trace data5 (by decide) trace5 ?_⟩
   decide +kernel
 
 def data6 : Data 5 3 5 3 5 :=
@@ -174,7 +174,7 @@ def trace6 : List (Fin 45 × Fin 45) :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem tile6 : respects 0 0 data6 ∧ FullBasis data6 := by
-  refine ⟨by decide +kernel,full_of_trace data6 (by decide) trace6 ?_⟩
+  refine ⟨by unfold respects; decide +kernel,full_of_trace data6 (by decide) trace6 ?_⟩
   decide +kernel
 
 open SatelliteCrossLibrary (profile)

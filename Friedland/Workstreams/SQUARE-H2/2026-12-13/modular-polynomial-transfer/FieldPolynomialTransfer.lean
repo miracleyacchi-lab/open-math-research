@@ -148,9 +148,13 @@ noncomputable def rightParams :
     Matrix J I (MvPolynomial (P ⊕ (J × I)) ℤ) :=
   fun j i => X (.inr (j,i))
 
+noncomputable def universalProduct (M : Matrix I J (MvPolynomial P ℤ)) :
+    Matrix I I (MvPolynomial (P ⊕ (J × I)) ℤ) :=
+  liftParams M * rightParams
+
 noncomputable def universalDet (M : Matrix I J (MvPolynomial P ℤ)) :
     MvPolynomial (P ⊕ (J × I)) ℤ :=
-  (liftParams M * rightParams).det
+  Matrix.det (universalProduct M)
 
 /-- Evaluate the determinant with the extra variables interpreted as
 the entries of a candidate right inverse. -/
@@ -172,8 +176,13 @@ theorem eval_universalDet {K : Type} [Field K]
       (Matrix.of (fun j i => v (.inr (j,i)))) := by
     ext j i
     simp [rightParams,E,Matrix.map_apply]
-  change E ((liftParams M * rightParams).det)=_
-  rw [RingHom.map_det,RingHom.mapMatrix_apply,Matrix.map_mul,hL,hR]
+  change E (Matrix.det (universalProduct M))=_
+  rw [RingHom.map_det,RingHom.mapMatrix_apply]
+  have hprod : (universalProduct M).map E = (liftParams M).map E *
+      (rightParams (I:=I) (J:=J) (P:=P)).map E := by
+    unfold universalProduct
+    exact Matrix.map_mul
+  rw [hprod,hL,hR]
 
 /-- A surjective specialization of an integer-polynomial matrix over
 ANY field, including an infinite extension of ZMod 1009, yields a
