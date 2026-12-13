@@ -1,0 +1,5 @@
+# Seven ordinary singleton-square cross witnesses
+
+Exact scope: ordinary profile indices 0..6 of SatelliteCrossProfiles.lean. No width-six general anchor, unmarked columns or rectangular profiles. Reuse the explicit integer witnesses from satellite-ordinary-cross-unification, including the h=3,4,5 singleton perturbation with delta=1. The actual literal matrix in SatelliteCrossCertificates is used, not an abstract rank with the same dimension.
+
+This turn regenerated all seven matrices and verified the full fraction-free traces modulo 1009 with exact JS arithmetic. All succeeded. Dimensions 12, 18, 36, 54, 27, 36, 45. In place of 8730 dense inverse entries use 228 pivot row choices and 494 explicit factor entries. The Lean candidate applies CompactElimination1009.complex_unit to the actual reindexed matrix; FullBasis gives all external prefix ranks via the existing theorem. The finite lookup is restricted to Fin 7. No additional axiom or assumption. No claim of Lean success until targeted CI passes. The 12 singleton jet profiles remain separate. No prior source deleted or official submission.
