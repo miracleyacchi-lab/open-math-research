@@ -139,8 +139,9 @@ theorem eval_inversePrimary (own : N → Bool) (x : N → ℂ)
         (conic x (fun n => x n^2+e*(-(x n)⁻¹))) y z).transpose := by
   have h := PartialTangent.eval_matrix own (inverseFirst x)
     (fun n j => C (y n j)) (fun n k => C (z n k)) (fun _ : Unit => e)
-  have h' := congrArg Matrix.transpose h
-  simpa only [inversePrimary,Matrix.transpose_map,eval_inverseFirst,eval_C] using h'
+  ext i j
+  have h' := congrArg (fun M : Matrix (Fin 3 × J × K) (PartialTangent.Col (Fin 3) J K N) ℂ => M j i) h
+  simpa only [inversePrimary,Matrix.map_apply,Matrix.transpose_apply,eval_inverseFirst,eval_C] using h'
 
 end Polynomial
 

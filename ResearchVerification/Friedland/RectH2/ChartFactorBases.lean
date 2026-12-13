@@ -27,7 +27,7 @@ theorem select_same [DecidableEq A] (E : Matrix N I ℂ) (W : Matrix I N ℂ)
   rw [select_product E W h,Matrix.one_apply]
   by_cases hab : a=b
   · subst b
-    simp only [ite_true]
+    simp
   · rw [if_neg (fun he => hab (hf he)),if_neg hab]
 
 theorem select_disjoint (E : Matrix N I ℂ) (W : Matrix I N ℂ)

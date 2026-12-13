@@ -76,14 +76,15 @@ theorem binary_positive_witness (u v e w b T q p : ℕ)
     (hp : p=3*e+4*w+4) (hT : T=2*e+3*w+3) :
     Witness b T q p := by
   classical
+  have hunit : Fintype.card Unit=1 := by decide
   apply LocalPathWitness.witness_of_paths (binary u v) (positive e w) b T q p hpq
   · simp only [index_card,binary_sum,Fintype.card_sum,Fintype.card_fin]
     omega
-  · simp only [index_card,positive_sum,Fintype.card_sum,Fintype.card_unit,Fintype.card_fin]
+  · simp only [index_card,positive_sum,Fintype.card_sum,hunit,Fintype.card_fin]
     omega
   · simp only [factor_card,binary_sum,Fintype.card_sum,Fintype.card_fin]
     omega
-  · simp only [factor_card,positive_sum,Fintype.card_sum,Fintype.card_unit,Fintype.card_fin]
+  · simp only [factor_card,positive_sum,Fintype.card_sum,hunit,Fintype.card_fin]
     omega
   · intro i j
     have hz : binary u v i-positive e w j=0 :=

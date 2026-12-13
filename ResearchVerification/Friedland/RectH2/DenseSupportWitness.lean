@@ -31,12 +31,14 @@ theorem spans_of_supports (a : G → ℕ) (b : H → ℕ) {J : Type} [Fintype J]
     apply Fin.ext
     have hh : (Fintype.equivFin (Output a) i).val+1 =
         (Fintype.equivFin (Output a) j).val+1 := by
+      change (((Fintype.equivFin (Output a) i).val+1 : ℕ):ℂ) =
+        (((Fintype.equivFin (Output a) j).val+1 : ℕ):ℂ) at he
       exact_mod_cast he
     omega
   have hn : ∀ n,x n≠0 := by
     intro n
     change (((Fintype.equivFin (Output a) n).val+1 : ℕ):ℂ)≠0
-    exact_mod_cast Nat.succ_ne_zero (Fintype.equivFin (Output a) n).val
+    exact_mod_cast (Nat.succ_ne_zero (Fintype.equivFin (Output a) n).val)
   have hy : Function.Injective y := by
     intro i j he
     exact Sum.inl.inj (e.injective (hx he))
