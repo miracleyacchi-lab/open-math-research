@@ -383,6 +383,7 @@ theorem actual_repaired_support_rank (s : G → ℕ) (t : H → ℕ)
     (eval_supportMatrix s t p hn (canonicalInverse t p)
       (canonical_left_inverse t p ((regularPole_iff t p lam).mp hp).1) S)
 
+omit [Fintype W] in
 theorem actualPoleRepair_permute (s : G → ℕ) (t : H → ℕ)
     (L : Matrix W (Input s) ℂ) (lam : ℂ) (p : Param t → ℂ)
     (hp : eval p (regularPoly t)≠0) (σ : Equiv.Perm (Nodes t)) :

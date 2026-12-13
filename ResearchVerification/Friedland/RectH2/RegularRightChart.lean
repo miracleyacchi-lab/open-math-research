@@ -162,7 +162,7 @@ theorem pole_moment_permute (t : H → ℕ) (p : Param t → ℂ)
   rw [Matrix.mul_apply,Matrix.mul_apply]
   simp only [Matrix.mul_diagonal,projection,columns,Matrix.submatrix_apply,
     id_eq,Function.comp_apply,evaluation]
-  exact σ.sum_comp (fun n =>
+  exact Equiv.sum_comp σ (fun n =>
     canonicalInverse t p (rowIndex t 0 o) n*(node t p n-lam)⁻¹*
       (weight t p n i.1*(node t p n)⁻¹*(node t p n)^(colIndex t 0 i).2.val))
 

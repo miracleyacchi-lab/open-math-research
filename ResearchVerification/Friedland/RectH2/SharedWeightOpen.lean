@@ -166,7 +166,7 @@ theorem exists_indexed_weights_with_open
     intro x y h
     apply Prod.ext
     · exact e.symm.injective (congrArg Prod.fst h)
-    · exact congrArg Prod.snd h
+    · exact congrArg (fun a : Alpha I J G => a.2) h
   have hR : MvPolynomial.rename k Q≠0 := by
     intro h
     apply hQ

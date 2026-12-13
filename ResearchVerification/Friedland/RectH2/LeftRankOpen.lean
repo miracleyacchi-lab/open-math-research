@@ -196,6 +196,7 @@ noncomputable def repairNumerator {R : Type} [CommRing R]
     Matrix O N R :=
   (H*W).det • S + J*((d • M-T*S*W)*(H*W).adjugate)*H
 
+omit [DecidableEq N] in
 /-- Literal adjugate identity, before any specialization. No
 assumption of independent entries of the normal matrix is needed. -/
 theorem repairNumerator_target {R : Type} [CommRing R]
@@ -216,6 +217,7 @@ theorem repairNumerator_target {R : Type} [CommRing R]
     _ = K.det • (T*S*W)+K.det • X := by rw [hTJ,Matrix.one_mul,hX]
     _ = _ := by rw [← smul_add]; simp only [X]; abel
 
+omit [DecidableEq N] [DecidableEq L] in
 /-- No selected or forbidden coefficient is altered by the cleared
 correction if its insertion row or selector column vanishes. -/
 theorem repairNumerator_entry {R : Type} [CommRing R]
@@ -285,7 +287,9 @@ theorem eval_prescribedStackPoly
     by_cases h : i=j <;> simp [h]
   have hUD : (U*diagonal (fun n => MvPolynomial.C (z n))).map (eval x)=
       eval x E.det • (F.map (eval x)*V*diagonal z) := by
-    rw [Matrix.map_mul,hU,hD,Matrix.smul_mul]
+    have hprod := Matrix.map_mul (L:=U)
+      (M:=diagonal (fun n => (MvPolynomial.C (z n) : MvPolynomial P ℂ))) (f:=eval x)
+    exact hprod.trans (by rw [hU,hD,Matrix.smul_mul])
   apply Matrix.ext
   intro i j
   cases i with
@@ -374,7 +378,8 @@ theorem exists_prescribed_rank_open
           FiniteDeformation.stack (F*V) (F*V*diagonal z) := by
       change (prescribedStackPoly E Fnum z).map (eval x)=_
       rw [eval_prescribedStackPoly E Fnum z x V hV,hnum,
-        Matrix.smul_mul,Matrix.smul_mul]
+        Matrix.smul_mul (eval x K.det) F V,
+        Matrix.smul_mul (eval x K.det) (F*V) (diagonal z)]
       have hS : FiniteDeformation.stack (eval x K.det • (F*V))
           (eval x K.det • (F*V*diagonal z)) =
           eval x K.det • FiniteDeformation.stack (F*V) (F*V*diagonal z) := by

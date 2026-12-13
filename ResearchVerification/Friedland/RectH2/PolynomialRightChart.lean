@@ -179,16 +179,16 @@ theorem eval_poleInputPoly (t : H → ℕ) (p : Param t → ℂ)
 
 /-- One symmetric common denominator for the genuine rational pole. -/
 noncomputable def poleDen (t : H → ℕ) (lam : ℂ) : R t :=
-  ∏ n : Nodes t, MvPolynomial.X (.inl n)-C lam
+  ∏ n : Nodes t, (MvPolynomial.X (.inl n)-C lam)
 
 noncomputable def poleFactor (t : H → ℕ) (lam : ℂ) (n : Nodes t) : R t :=
-  ∏ k ∈ Finset.univ.erase n, MvPolynomial.X (.inl k)-C lam
+  ∏ k ∈ Finset.univ.erase n, (MvPolynomial.X (.inl k)-C lam)
 
 theorem eval_poleDen_ne_zero (t : H → ℕ) (p : Param t → ℂ)
     (lam : ℂ) (hl : ∀ n,node t p n≠lam) : eval p (poleDen t lam)≠0 := by
   classical
   simp only [poleDen,map_prod,map_sub,eval_X,eval_C]
-  change (∏ n : Nodes t,node t p n-lam)≠0
+  change (∏ n : Nodes t, (node t p n-lam))≠0
   exact Finset.prod_ne_zero_iff.mpr (fun n _ => sub_ne_zero.mpr (hl n))
 
 theorem eval_poleFactor (t : H → ℕ) (p : Param t → ℂ)
