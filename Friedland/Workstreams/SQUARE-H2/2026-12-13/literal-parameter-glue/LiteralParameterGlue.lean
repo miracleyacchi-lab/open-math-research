@@ -257,20 +257,34 @@ def mapData {S : Type} [CommRing S] (f : R →+* S)
 theorem mapY {S : Type} [CommRing S] (f : R →+* S)
     (D : Data R a q h k) (t : Point q a k) (j : Axis q h) :
     Y (mapData f D) t j=f (Y D t j) := by
-  rcases t with ⟨b,t⟩|t <;> rcases j with ⟨c,j⟩|j <;>
-    simp [Y,mapData,apply_ite]
+  rcases t with ⟨b,t⟩|t <;> rcases j with ⟨c,j⟩|j
+  · by_cases H : b=c <;> simp [Y,mapData,H]
+  · rfl
+  · simp [Y]
+  · rfl
 
 theorem mapZ {S : Type} [CommRing S] (f : R →+* S)
     (D : Data R a q h k) (t : Point q a k) (j : Axis q h) :
     Z (mapData f D) t j=f (Z D t j) := by
-  rcases t with ⟨b,t⟩|t <;> rcases j with ⟨c,j⟩|j <;>
-    simp [Z,mapData,apply_ite]
+  rcases t with ⟨b,t⟩|t <;> rcases j with ⟨c,j⟩|j
+  · by_cases H : b=c <;> simp [Z,mapData,H]
+  · rfl
+  · simp [Z]
+  · rfl
 
 theorem mapEntry {S : Type} [CommRing S] (f : R →+* S)
     (D : Data R a q h k) (j : Row a q h) (u : Col a q h k) :
     entry (mapData f D) j u=f (entry D j u) := by
-  rcases u with ⟨t,i|i|i⟩ <;>
-    simp [entry,X,mapData,mapY,mapZ,apply_ite]
+  rcases u with ⟨t,i|i|i⟩
+  · by_cases H : i=j.1
+    · simp only [entry,if_pos H,map_mul,mapY,mapZ]
+    · simp [entry,H]
+  · by_cases H : i=j.2.1
+    · simp only [entry,if_pos H,map_mul,mapZ,X,mapData]
+    · simp [entry,H]
+  · by_cases H : i=j.2.2
+    · simp only [entry,if_pos H,map_mul,mapY,X,mapData]
+    · simp [entry,H]
 
 theorem mapCore {S : Type} [CommRing S] (f : R →+* S)
     (D : Data R a q h k) : (coreMatrix D).map f=coreMatrix (mapData f D) := by
@@ -461,7 +475,9 @@ theorem joint_zero (D : Data K a q h k)
   have hf : (jointMatrix D).mulVec f=0 := by
     funext i
     rcases i with i|⟨b,u⟩
-    · exact congrFun hc i
+    · change (HeadCoreJointLift.joint (coreMatrix D) (localMatrix D)).mulVec f (.inl i)=0
+      rw [HeadCoreJointLift.core_apply]
+      exact congrFun hc i
     · change (HeadCoreJointLift.joint (coreMatrix D) (localMatrix D)).mulVec f (.inr (b,u))=0
       rw [HeadCoreJointLift.local_apply]
       exact congrFun (hl b) u
@@ -568,16 +584,22 @@ theorem cross_witness (b c : Fin q) (hbc : b≠c)
     let F : Fin a → Fin 2 → Fin 2 → ℂ := fun i j l => v (xrCode (i,j,l))
     have hY (i : Fin a) (j : Fin 2) : F i 0 j+s i*F i 1 j=0 := by
       have H := cross_row D b c v (i,.inl j) hv
-      simpa [D,crossData,entry,crossEq,X,Y,F,Fintype.sum_prod_type,
-        Fin.sum_univ_two,ite_mul,mul_ite,Finset.sum_ite_eq',eq_comm] using H
+      simp [D,crossData,entry,crossEq,X,Y,Fintype.sum_prod_type,
+        Fin.sum_univ_two,ite_mul,mul_ite] at H
+      rw [Finset.sum_add_distrib] at H
+      simpa [F,Finset.sum_ite_eq,Finset.sum_ite_eq'] using H
     have hZ (i : Fin a) (j : Fin 2) : F i j 0+s i*F i j 1+
         (F (σ i) j 0+s i*F (σ i) j 1)=0 := by
       have H := cross_row D b c v (i,.inr j) hv
       have H' : (∑ x : Fin a, ((if x=i then (1:ℂ) else 0)+
           (if x=σ i then 1 else 0))*(F x j 0+s i*F x j 1))=0 := by
-        simp [D,crossData,entry,crossEq,X,Z,F,hbc,Ne.symm hbc,
+        simp [D,crossData,entry,crossEq,X,Z,Ne.symm hbc,
           Fintype.sum_prod_type,Fin.sum_univ_two,ite_mul,mul_ite] at H
-        convert H using 1 <;> ring
+        convert H using 1
+        apply Finset.sum_congr rfl
+        intro x _
+        dsimp [F]
+        ring
       simp only [add_mul,Finset.sum_add_distrib,ite_mul,one_mul,zero_mul,
         Finset.sum_ite_eq',Finset.mem_univ,if_true] at H'
       exact H'
