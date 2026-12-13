@@ -114,6 +114,32 @@ def describe(repo,name):
             'declarations':' '.join(ds),
             'resource':bool(re.search(r'(?:Rank\d*|Shape\d*|PackedCheck\d+|FastChecks|CompactLayout|Input|CrossTile\d+|TorusAnchor13_258(?:Local|Stack))$',name))}
 
+def compact_changed_targets(repo, changed):
+    """Route changed compact data/chunks to their actual public shape check.
+
+    Shared layouts affect all shapes that use that layout. Chunk updates
+    affect only their own shape. This prevents silent fallback to the old
+    unrelated pilot checks when a data-only repair is committed.
+    """
+    targets=set()
+    for path in changed:
+        m=re.fullmatch(
+            r'ResearchVerification/Friedland/SquareH2/(EvenSeeded12_14[56])'
+            r'(CompactLayout|Input|Shape(\d+)(?:Data|Own\d+|Slope\d+|Stripe\d+)?|Factor[YZ](\d+))\.lean',
+            path)
+        if not m:
+            continue
+        family, kind, shape, factor=m.groups()
+        if kind in ('CompactLayout','Input'):
+            folder=repo/source_path(PREFIX+family)
+            for p in folder.parent.glob(family+'Shape*.lean'):
+                if re.fullmatch(re.escape(family)+r'Shape\d+',p.stem):
+                    targets.add(p.stem)
+        else:
+            targets.add(family+'Shape'+(shape if shape is not None else factor))
+    return sorted(targets)
+
+
 def changed_push_checks(repo):
     """Prefer exact changed public check modules over the fallback pilot."""
     if os.environ.get('GITHUB_EVENT_NAME') != 'push':
@@ -169,6 +195,16 @@ def changed_push_checks(repo):
                 name=m.group(1)
                 describe(repo,name)  # fail closed if the target inventory changed
                 result.append(name)
+        result.extend(compact_changed_targets(repo,changed.splitlines()))
+        if not result and (WORKFLOW in changed.splitlines() or
+                           'scripts/square_h2_offload.py' in changed.splitlines()):
+            # A verification-only change must follow the committed frontier,
+            # rather than re-running an unrelated already verified pilot.
+            queued=json.loads((repo/queue_path).read_text())
+            if queued.get('schema')!='square-h2-resource-frontier-v1':
+                raise ValueError('invalid frontier schema')
+            result.extend(queued['checks'])
+        for name in result: describe(repo,name)
         return sorted(set(result))
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         raise ValueError('cannot determine exact push targets') from exc

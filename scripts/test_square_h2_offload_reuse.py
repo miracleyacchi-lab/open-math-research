@@ -39,5 +39,24 @@ class ReuseIndexTests(unittest.TestCase):
     def test_zero_deferred(self):
         self.assertEqual(m.deferred_names({'counts':{'kernel_checked':888},'status_groups':{}}),[])
 
+    def test_compact_chunk_selects_its_shape(self):
+        path=m.source_path(m.PREFIX+'EvenSeeded12_145Shape0Own005')
+        self.assertEqual(m.compact_changed_targets(self.root,[path]),
+                         ['EvenSeeded12_145Shape0'])
+
+    def test_compact_factor_selects_its_shape(self):
+        path=m.source_path(m.PREFIX+'EvenSeeded12_146FactorZ3')
+        self.assertEqual(m.compact_changed_targets(self.root,[path]),
+                         ['EvenSeeded12_146Shape3'])
+
+    def test_shared_layout_selects_aggregate_shapes_not_chunks(self):
+        for suffix in ('Shape0','Shape1','Shape0Own000'):
+            p=self.root/m.source_path(m.PREFIX+'EvenSeeded12_145'+suffix)
+            p.parent.mkdir(parents=True,exist_ok=True)
+            p.write_text('')
+        path=m.source_path(m.PREFIX+'EvenSeeded12_145CompactLayout')
+        self.assertEqual(m.compact_changed_targets(self.root,[path]),
+                         ['EvenSeeded12_145Shape0','EvenSeeded12_145Shape1'])
+
 if __name__=='__main__':
     unittest.main()
