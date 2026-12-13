@@ -57,7 +57,7 @@ theorem value_addTerm {n : ℕ} (v : Fin n → F) (j : Fin n) (a : ℤ)
     obtain ⟨k,b⟩ := x
     by_cases h : j=k
     · subst k
-      simp only [addTerm,if_pos rfl,value,Int.cast_add]
+      simp only [addTerm,if_true,value,Int.cast_add]
       ring
     · simp only [addTerm,if_neg h,value,ih]
       ring
@@ -96,7 +96,7 @@ theorem value_only {n : ℕ} (v : Fin n → F) (r : Row n) (j : Fin n)
       fun t ht hn => h t (List.mem_cons_of_mem _ ht) hn
     by_cases he : k=j
     · subst k
-      simp only [value,coeff,if_pos rfl,Int.cast_add,ih htail]
+      simp only [value,coeff,if_true,Int.cast_add,ih htail]
       ring
     · have hz := h (k,a) (List.mem_cons_self) he
       simp [value,coeff,he,hz,ih htail]
@@ -113,10 +113,10 @@ def clear {n : ℕ} (p : Pivot n) (pivot r : Row n) : Row n :=
 theorem clear_sound {n : ℕ} (p : Pivot n) (pivot r : Row n)
     (v : Fin n → F) (hp : value v pivot=0) (hr : value v r=0) :
     value v (clear p pivot r)=0 := by
-  unfold clear
-  split
-  · exact hr
-  · rw [value_addScaled,hp,hr,mul_zero,add_zero]
+  by_cases hq : coeff p.col r % 1009 = 0
+  · simpa only [clear,if_pos hq] using hr
+  · simp only [clear,if_neg hq]
+    rw [value_addScaled,hp,hr,mul_zero,add_zero]
 
 def kills {n : ℕ} (rs : List (Row n)) (v : Fin n → F) : Prop :=
   ∀ r ∈ rs,value v r=0
@@ -203,8 +203,6 @@ theorem value_ofFn {n : ℕ} (v : Fin n → F) (k : ℕ)
   | zero => simp [value]
   | succ k ih =>
     rw [List.ofFn_succ]
-    obtain ⟨j,a⟩ := g 0
-    change value v (g 0 :: List.ofFn (fun i : Fin k => g i.succ))=_
     rw [Fin.sum_univ_succ]
     change ((g 0).2:F)*v (g 0).1+value v (List.ofFn (fun i : Fin k => g i.succ))=_
     rw [ih]
