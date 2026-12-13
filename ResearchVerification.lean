@@ -3213,3 +3213,4 @@ import ResearchVerification.Friedland.RectH2.AdjacentWidth
 import ResearchVerification.Friedland.RectH2.PoleInterpolation
 import ResearchVerification.Friedland.RectH2.PoleQuartic
 import ResearchVerification.Friedland.RectH2.PoleFinitePerturbation
+import ResearchVerification.Friedland.RectH2.TriangularPoleInterpolation

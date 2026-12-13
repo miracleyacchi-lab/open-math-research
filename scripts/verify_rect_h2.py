@@ -590,7 +590,8 @@ MODULES = [
   ],
   ["PoleInterpolation","ResearchVerification.Friedland.RectH2.PoleInterpolation",["constant_residues_zero","interpolation_surjective"],["RationalPoleProjection"]],
   ["PoleQuartic","ResearchVerification.Friedland.RectH2.PoleQuartic",["avoid_bad_parameters","prescribed_quartic","disjoint_quartics","coalesced_right_prescription"],["PoleInterpolation"]],
-  ["PoleFinitePerturbation","ResearchVerification.Friedland.RectH2.PoleFinitePerturbation",["rank_persists","exists_nonzero_rank","separated_right_rank","rank_with_separation","moving_right_rank"],["PoleQuartic","GenericRankOpen"]]
+  ["PoleFinitePerturbation","ResearchVerification.Friedland.RectH2.PoleFinitePerturbation",["rank_persists","exists_nonzero_rank","separated_right_rank","rank_with_separation","moving_right_rank"],["PoleQuartic","GenericRankOpen"]],
+  ["TriangularPoleInterpolation","ResearchVerification.Friedland.RectH2.TriangularPoleInterpolation",["eval_fin_le","high_degree","high_at_node","high_identity","high_residual"],["PoleFinitePerturbation","LagrangeRightChart"]]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
