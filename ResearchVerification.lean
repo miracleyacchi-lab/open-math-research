@@ -3222,3 +3222,4 @@ import ResearchVerification.Friedland.RectH2.FourierUncrossing
 import ResearchVerification.Friedland.RectH2.FourierMinor
 import ResearchVerification.Friedland.RectH2.FourierCyclicSwap
 import ResearchVerification.Friedland.RectH2.FourierCyclicOrder
+import ResearchVerification.Friedland.RectH2.FourierDensity
