@@ -1,0 +1,3 @@
+# RECT-H2 — actual factor bases
+
+206ad431 §3.1: choose Y,Z from the kernel bases of P,Q. Complementary exponent selectors give explicit left factors as evaluation columns and right transpose factors as inverse rows. The finite-product selection identity proves both annihilation and one-sided inverse identities. The four single moments become exactly the two verified stacked systems. This is a faithful source draft, not yet checked. Remaining: owner-label extension, dimension reindexing, polynomial finite-lift matrix, and the actual local span conclusion. Later gates including the unbalanced secondary repair remain independent obligations.
