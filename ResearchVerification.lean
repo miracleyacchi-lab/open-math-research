@@ -3207,3 +3207,4 @@ import ResearchVerification.Friedland.SquareH2.SubmissionCuts
 import ResearchVerification.Friedland.RectH2.AdjacentPlane
 import ResearchVerification.Friedland.RectH2.AdjacentCross
 import ResearchVerification.Friedland.RectH2.AdjacentSeeds
+import ResearchVerification.Friedland.RectH2.SharedColumnGluing

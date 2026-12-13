@@ -569,6 +569,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.AdjacentSeeds",
     ["triple_diagonal","triple_plane_cross"],
     ["AdjacentCross","PartialTangent"]
+  ],
+  [
+    "SharedColumnGluing",
+    "ResearchVerification.Friedland.RectH2.SharedColumnGluing",
+    ["sum_fiber_mul","sum_shared_mul","cross_left_action","cross_right_action","glue_at"],
+    ["AdjacentCross","LoewnerNormal"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
