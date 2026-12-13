@@ -1,0 +1,5 @@
+# Actual local equations for adapted-factor border elimination
+
+This stage derives the actual row equations from the checked LiteralParameterGlue.localMatrix definition, by reindexing the same finite sum along localCode. The pure first-arm equations hold in each original slice for every pure mark. The pure long arms give the two own-factor contractions of F'_p=Σ_i X_pi F_i. Linearity gives the transformed radial equations. Mixed first factors are the literal coordinate marks; the two private long directions give the mixed sums for exactly those original slices. Given the checked actual left inverse U of X, restore proves F_i=Σ_p U_ip F'_p. The core coordinate partition is checked by form_core.
+
+No additional geometry or assumed rank is introduced. This is the exact source of the radial and mixed equations used in adapted-factor-border/verify.py (blob 3846cb6c6dd1154efc5ac654d367f5072c4ca838). The next projection/substitution must use these equations and the actual chosen private pivots. The new Lean file is a candidate pending strict CI, not a certificate for all 107 anchors. The earlier checked common geometry remains unchanged. No official submission.
