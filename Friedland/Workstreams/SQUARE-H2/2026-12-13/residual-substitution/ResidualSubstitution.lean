@@ -67,9 +67,9 @@ theorem reconstruct_replay (A R : Table r c) (tr : List (Pivot r c))
   reconstruct R e row hunit v
     ((run_equiv A R tr h v).mpr ((kills_iff A v).mpr hv))
 
+omit [Fintype P] [DecidableEq P] in
 /-- The mixed constraints are transported by actual matrix
 multiplication, not by an independently claimed residual rank. -/
-omit [Fintype P] [DecidableEq P] in
 theorem substituted_zero {I : Type} (M : Matrix I (Fin c) F)
     (R : Table r c) (e : P ⊕ U ≃ Fin c) (row : P → Fin r)
     (v : Fin c → F)
@@ -109,10 +109,10 @@ theorem sum_substitution (A : I → Matrix M C K)
       rw [← Matrix.mulVec_mulVec,← hv i]
     _ = 0 := h m
 
+omit [Fintype I] [Fintype C] in
 /-- A verified second-stage free-coordinate kernel test suffices:
 all first-stage pivot coordinates follow from reconstruction.
 This lemma is independent of how the residual test is obtained. -/
-omit [Fintype I] [Fintype C] in
 theorem two_stage_zero (B : I → Matrix C U K)
     (v : I → C → K) (w : I → U → K)
     (hv : ∀ i,v i=(B i).mulVec (w i))

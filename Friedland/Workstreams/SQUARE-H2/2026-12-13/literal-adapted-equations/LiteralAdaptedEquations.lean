@@ -148,15 +148,23 @@ theorem radial_transformed (D : Data K a q h k) (b : Fin q)
     _ = ∑ i : Fin a,firstMatrix D b p i*
         pairEval (formOf v i) (pureY D b t) (pureZ D b t) := by
       simp only [pairEval,transformed,Finset.sum_mul,Finset.mul_sum]
-      rw [Finset.sum_comm]
-      apply Finset.sum_congr rfl
-      intro l _
-      rw [Finset.sum_comm]
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro j _
-      ring
+      calc
+        _ = ∑ j : LA h,∑ i : Fin a,∑ l : LA h,
+            pureY D b t j*(firstMatrix D b p i*formOf v i j l*pureZ D b t l) := by
+          apply Finset.sum_congr rfl
+          intro j _
+          rw [Finset.sum_comm]
+        _ = ∑ i : Fin a,∑ j : LA h,∑ l : LA h,
+            pureY D b t j*(firstMatrix D b p i*formOf v i j l*pureZ D b t l) := by
+          rw [Finset.sum_comm]
+        _ = _ := by
+          apply Finset.sum_congr rfl
+          intro i _
+          apply Finset.sum_congr rfl
+          intro j _
+          apply Finset.sum_congr rfl
+          intro l _
+          ring
     _ = 0 := by simp [radial_original D b v hv]
 
 /-- Fixed marks have coordinate first factors in every retained profile. -/
@@ -172,9 +180,11 @@ theorem mixed_y_original (D : Data K a q h k) (b : Fin q)
   change (∑ i : Fin a,∑ u : LA h,∑ l : LA h,
     (if axisAt b (.inl j)=axisAt b u then
       D.x (.inr t) i*Z D (.inr t) (axisAt b l) else 0)*formOf v i u l)=0 at H
-  simp only [(axisAt_injective b).eq_iff,z_mark,he,ite_mul,one_mul,zero_mul] at H
+  have hc (i : Fin a) : D.x (.inr t) i=if i=e t then 1 else 0 := he t i
+  simp only [(axisAt_injective b).eq_iff,z_mark,ite_mul,zero_mul] at H
+  simp_rw [hc] at H
   have H' : (∑ l : LA h,markZ D t l*formOf v (e t) (.inl j) l)=0 := by
-    simpa [Finset.sum_ite_irrel,Finset.sum_ite_eq',Finset.sum_ite_eq,Finset.mem_univ] using H
+    simpa [Finset.sum_ite_irrel,Finset.sum_ite_eq',Finset.sum_ite_eq,Finset.mem_univ,ite_mul] using H
   simpa only [mul_comm] using H'
 
 theorem mixed_z_original (D : Data K a q h k) (b : Fin q)
@@ -186,9 +196,11 @@ theorem mixed_z_original (D : Data K a q h k) (b : Fin q)
   change (∑ i : Fin a,∑ j : LA h,∑ u : LA h,
     (if axisAt b (.inl l)=axisAt b u then
       D.x (.inr t) i*Y D (.inr t) (axisAt b j) else 0)*formOf v i j u)=0 at H
-  simp only [(axisAt_injective b).eq_iff,y_mark,he,ite_mul,one_mul,zero_mul] at H
+  have hc (i : Fin a) : D.x (.inr t) i=if i=e t then 1 else 0 := he t i
+  simp only [(axisAt_injective b).eq_iff,y_mark,ite_mul,zero_mul] at H
+  simp_rw [hc] at H
   have H' : (∑ j : LA h,markY D t j*formOf v (e t) j (.inl l))=0 := by
-    simpa [Finset.sum_ite_irrel,Finset.sum_ite_eq',Finset.sum_ite_eq,Finset.mem_univ] using H
+    simpa [Finset.sum_ite_irrel,Finset.sum_ite_eq',Finset.sum_ite_eq,Finset.mem_univ,ite_mul] using H
   simpa only [mul_comm] using H'
 
 /-- The retained checked inverse is a left inverse of the actual
@@ -202,6 +214,7 @@ theorem restore (D : Data K a q h k) (b : Fin q) (G : Form K a h)
     rw [Matrix.mulVec_mulVec,hU,Matrix.one_mulVec]
   exact (congrFun H i).symm
 
+omit [Field K] in
 /-- The actual shared core is unchanged by the coordinate partition. -/
 theorem form_core (v : Fin (nc a h) → K) (z : Fin (nb a h) → K)
     (i : Fin a) (j l : Fin h) :
