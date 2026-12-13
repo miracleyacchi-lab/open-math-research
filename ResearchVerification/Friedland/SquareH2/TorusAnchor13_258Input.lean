@@ -50,12 +50,29 @@ def exponent (b u : ℕ) : ℕ :=
   else if 23≤u then b*(u-23)
   else 0
 
-def data : Data := Id.run do
-  let mut pure : Array ℤ := #[]
-  for b in [:126] do
-    for t in [:13] do
-      for u in [:29] do
-        let v := base.pure[t*29+u]?.getD 0
-        pure := pure.push ((v*(power (exponent b u):ℤ))%(modulus:ℤ))
-  return ⟨base.marks,pure⟩
+/-- One original coefficient, indexed without materializing the global array. -/
+def pureValue (b t u : ℕ) : ℤ :=
+  ((base.pure[t*29+u]?.getD 0)*(power (exponent b u):ℤ))%(modulus:ℤ)
+
+/-- The same block/point/coordinate order as the original nested loops.
+The ofFn representation permits a symbolic lookup lemma. -/
+def data : Data :=
+  ⟨base.marks,Array.ofFn (fun i : Fin (126*13*29) =>
+    pureValue (i.val/(13*29)) ((i.val/29)%13) (i.val%29))⟩
+
+theorem pure_read (b : Fin 126) (t : Fin 13) (u : Fin 29) :
+    read data.pure 29 (b.val*13+t.val) u.val=pureValue b.val t.val u.val := by
+  have hb := b.isLt
+  have ht := t.isLt
+  have hu := u.isLt
+  let idx := (b.val*13+t.val)*29+u.val
+  have hidx : idx<126*13*29 := by dsimp [idx]; omega
+  have hblock : idx/(13*29)=b.val := by dsimp [idx]; omega
+  have hpoint : (idx/29)%13=t.val := by dsimp [idx]; omega
+  have hcoord : idx%29=u.val := by dsimp [idx]; omega
+  change data.pure[idx]?.getD 0=pureValue b.val t.val u.val
+  simp only [data,Array.getElem?_ofFn,dif_pos hidx,Option.getD_some]
+  change pureValue (idx/(13*29)) ((idx/29)%13) (idx%29)=pureValue b.val t.val u.val
+  rw [hblock,hpoint,hcoord]
+
 end ResearchVerification.Friedland.SquareH2.TorusAnchor13_258
