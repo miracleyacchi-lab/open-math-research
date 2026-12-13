@@ -95,6 +95,89 @@ theorem grouped_kernel_dimension_of_reverse (s : G → ℕ) (t : H → ℕ)
       intro g _
       simp [Finset.sum_const]
 
+section SecondaryShapes
+open scoped BigOperators
+
+/-- The HIGH case of the original paper. Left paths are short,
+middle and long, while right paths are long and short. -/
+abbrev HighLeft (h k e : ℕ) := Fin (h+k) ⊕ (Fin e ⊕ Fin h)
+abbrev HighRight (n w : ℕ) := Fin n ⊕ Fin w
+
+def highLeftLength (t h k e : ℕ) : HighLeft h k e → ℕ :=
+  Sum.elim (fun _ => t) (Sum.elim (fun _ => t+1) (fun _ => t+2))
+
+def highRightLength (t n w : ℕ) : HighRight n w → ℕ :=
+  Sum.elim (fun _ => t+1) (fun _ => t)
+
+/-- The LOW case: keep the left balanced and unbalance the right. -/
+abbrev LowLeft (n w : ℕ) := Fin n ⊕ Fin w
+abbrev LowRight (h k e : ℕ) := Fin (h+k) ⊕ (Fin e ⊕ Fin h)
+
+def lowLeftLength (t n w : ℕ) : LowLeft n w → ℕ :=
+  Sum.elim (fun _ => t) (fun _ => t+1)
+
+def lowRightLength (t h k e : ℕ) : LowRight h k e → ℕ :=
+  Sum.elim (fun _ => t+1) (Sum.elim (fun _ => t) (fun _ => t-1))
+
+/-- HIGH secondary kernel and transpose-kernel counts. The only
+nonzero kernel blocks are right-long/left-short, with gap one.
+The transpose gives exactly the original cokernel counts. -/
+theorem high_secondary_dimensions (t h k e n w : ℕ) :
+    finrank ℂ (LinearMap.ker (pairedLin (highLeftLength t h k e)
+      (highRightLength t n w)))=h*n+2*h*w+e*w ∧
+    finrank ℂ (LinearMap.ker (pairedLin (highRightLength t n w)
+      (highLeftLength t h k e)))=(h+k)*n := by
+  constructor
+  · rw [grouped_kernel_dimension]
+    simp [highLeftLength,highRightLength,Fintype.sum_sum_type,
+      Finset.sum_const,Nat.mul_comm,Nat.mul_add,Nat.add_mul] <;> ring
+  · rw [grouped_kernel_dimension]
+    simp [highLeftLength,highRightLength,Fintype.sum_sum_type,
+      Finset.sum_const,Nat.mul_comm,Nat.mul_add,Nat.add_mul]
+
+/-- LOW secondary counts, with the same orientation convention. -/
+theorem low_secondary_dimensions (t h k e n w : ℕ) (ht : 1≤t) :
+    finrank ℂ (LinearMap.ker (pairedLin (lowLeftLength t n w)
+      (lowRightLength t h k e)))=h*n+2*h*w+e*w ∧
+    finrank ℂ (LinearMap.ker (pairedLin (lowRightLength t h k e)
+      (lowLeftLength t n w)))=(h+k)*n := by
+  have h1 : t-(t-1)=1 := by omega
+  have h2 : t+1-(t-1)=2 := by omega
+  constructor
+  · rw [grouped_kernel_dimension]
+    simp [lowLeftLength,lowRightLength,Fintype.sum_sum_type,
+      h1,h2,Finset.sum_const,Nat.mul_comm,Nat.mul_add,Nat.add_mul] <;> ring
+  · rw [grouped_kernel_dimension]
+    simp [lowLeftLength,lowRightLength,Fintype.sum_sum_type,
+      Finset.sum_const,Nat.mul_comm,Nat.mul_add,Nat.add_mul]
+
+/-- The actual source of the paper's HIGH secondary map has precisely
+one coordinate on every selected short/long pair; every other
+pair has zero kernel. This is an exact finite-dimensional statement. -/
+theorem high_kernel_support (t h k e n w : ℕ)
+    (g : HighLeft h k e) (j : HighRight n w) :
+    highRightLength t n w j-highLeftLength t h k e g =
+      match g,j with
+      | .inl _,.inl _ => 1
+      | _,_ => 0 := by
+  rcases g with g|g|g <;> rcases j with j|j <;>
+    simp [highRightLength,highLeftLength]
+
+theorem low_kernel_support (t h k e n w : ℕ)
+    (g : LowLeft n w) (j : LowRight h k e) :
+    lowRightLength t h k e j-lowLeftLength t n w g =
+      match g,j with
+      | .inl _,.inl _ => 1
+      | _,_ => 0 := by
+  rcases g with g|g <;> rcases j with j|j|j <;>
+    simp [lowLeftLength,lowRightLength] <;> omega
+
+end SecondaryShapes
+
+#print axioms high_secondary_dimensions
+#print axioms low_secondary_dimensions
+#print axioms high_kernel_support
+#print axioms low_kernel_support
 #print axioms blockKernelEquiv
 #print axioms grouped_kernel_dimension
 #print axioms injective_of_ordered_lengths
