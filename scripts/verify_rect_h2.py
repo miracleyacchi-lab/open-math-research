@@ -527,6 +527,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.RationalPoleProjection",
     ["pole_divided","divided_pole_weight","divided_repair_weight","project_pole","project_repair","free_selected_moment","free_preserves_moments"],
     ["ActualPathBlocks","ConormalElimination"]
+  ],
+  [
+    "MatrixPencilLift",
+    "ResearchVerification.Friedland.RectH2.MatrixPencilLift",
+    ["projected_linear_pencil","projected_matrix_pencil"],
+    ["FiniteDeformation"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
