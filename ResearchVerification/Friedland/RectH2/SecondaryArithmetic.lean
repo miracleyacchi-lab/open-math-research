@@ -1,4 +1,5 @@
 import ResearchVerification.Friedland.RectH2.LocalParameters
+import Mathlib.Combinatorics.Hall.Finite
 
 /-! Paper §§3,4.1–4.3: exact scalar budgets of the combined elimination
 and the two nonbalanced path choices. These are the arithmetic parts,
@@ -214,6 +215,168 @@ theorem balanced_positions_hall (p m q n a b : ℤ) (l s : ℕ)
   exact_mod_cast H
 
 end BalancedIntervals
+
+section HallIntervalUnion
+open Finset
+
+/-- Actual finite neighbourhood of a set of starting positions,
+with forward edges of displacement 0,...,s. -/
+noncomputable def bandNeighbours (B S : Finset ℕ) (s : ℕ) : Finset ℕ := by
+  classical
+  exact B.filter (fun x => ∃ a ∈ S, a≤x ∧ x≤a+s)
+
+theorem mem_bandNeighbours (B S : Finset ℕ) (s x : ℕ) :
+    x∈bandNeighbours B S s ↔ x∈B ∧ ∃ a∈S, a≤x ∧ x≤a+s := by
+  classical
+  simp [bandNeighbours]
+
+theorem bandNeighbours_mono (B : Finset ℕ) (s : ℕ)
+    {S T : Finset ℕ} (h : S⊆T) :
+    bandNeighbours B S s ⊆ bandNeighbours B T s := by
+  intro x hx
+  obtain ⟨hb,a,ha,h₁,h₂⟩ := (mem_bandNeighbours B S s x).mp hx
+  exact (mem_bandNeighbours B T s x).mpr ⟨hb,a,h ha,h₁,h₂⟩
+
+/-- Hall's condition for ALL subsets on the lifted integer line.
+If the union of forward windows has a gap, separate at the gap
+and use disjoint neighbourhoods. Otherwise its whole span is
+covered and the single interval inequality is enough. This is
+the interval-component argument in the canonical paper. -/
+theorem band_hall_of_intervals (A B : Finset ℕ) (s : ℕ)
+    (hint : ∀ lo hi : ℕ, lo∈A → hi∈A → lo≤hi →
+      (A.filter (fun x => lo≤x ∧ x≤hi)).card ≤
+        (B.filter (fun x => lo≤x ∧ x≤hi+s)).card) :
+    ∀ S : Finset ℕ, S⊆A → S.card≤(bandNeighbours B S s).card := by
+  classical
+  intro S
+  induction S using Finset.strongInductionOn with
+  | h S ih =>
+    intro hS
+    by_cases hne : S.Nonempty
+    · let lo := S.min' hne
+      let hi := S.max' hne
+      have hlo : lo∈S := S.min'_mem hne
+      have hhi : hi∈S := S.max'_mem hne
+      have hbounds (a : ℕ) (ha : a∈S) : lo≤a ∧ a≤hi :=
+        ⟨S.min'_le a ha,S.le_max' a ha⟩
+      have hle : lo≤hi := (hbounds hi hhi).1
+      by_cases hgap : ∃ c : ℕ, lo≤c ∧ c≤hi+s ∧
+          ¬ (∃ a∈S, a≤c ∧ c≤a+s)
+      · obtain ⟨c,hcl,hch,hc⟩ := hgap
+        let L := S.filter (fun a => a≤c)
+        let R := S.filter (fun a => c<a)
+        have hL : L⊆S := Finset.filter_subset _ _
+        have hR : R⊆S := Finset.filter_subset _ _
+        have hleft (a : ℕ) (ha : a∈L) : a+s<c := by
+          have ha' := Finset.mem_filter.mp ha
+          by_contra! hn
+          exact hc ⟨a,ha'.1,ha'.2,hn⟩
+        have hright (a : ℕ) (ha : a∈R) : c<a :=
+          (Finset.mem_filter.mp ha).2
+        have hLlt : L⊂S := by
+          apply lt_of_le_of_ne hL
+          intro he
+          have hm : hi∈L := he ▸ hhi
+          have h := hleft hi hm
+          omega
+        have hRlt : R⊂S := by
+          apply lt_of_le_of_ne hR
+          intro he
+          have hm : lo∈R := he ▸ hlo
+          have h := hright lo hm
+          omega
+        have hU : L∪R=S := by
+          ext a
+          simp only [L,R,Finset.mem_union,Finset.mem_filter]
+          constructor
+          · rintro (⟨ha,_⟩|⟨ha,_⟩) <;> exact ha
+          · intro ha
+            by_cases hh : a≤c
+            · exact Or.inl ⟨ha,hh⟩
+            · exact Or.inr ⟨ha,by omega⟩
+        have hdis : Disjoint L R := by
+          apply Finset.disjoint_left.mpr
+          intro a ha hb
+          have h₁ := (Finset.mem_filter.mp ha).2
+          have h₂ := hright a hb
+          omega
+        have hNdis : Disjoint (bandNeighbours B L s) (bandNeighbours B R s) := by
+          apply Finset.disjoint_left.mpr
+          intro x hx hy
+          obtain ⟨_,a,ha,_,hax⟩ := (mem_bandNeighbours B L s x).mp hx
+          obtain ⟨_,b,hb,hbx,_⟩ := (mem_bandNeighbours B R s x).mp hy
+          have h₁ := hleft a ha
+          have h₂ := hright b hb
+          omega
+        have hNsub : bandNeighbours B L s ∪ bandNeighbours B R s ⊆
+            bandNeighbours B S s :=
+          Finset.union_subset (bandNeighbours_mono B s hL) (bandNeighbours_mono B s hR)
+        have h₁ := ih L hLlt (hL.trans hS)
+        have h₂ := ih R hRlt (hR.trans hS)
+        have h₃ := Finset.card_le_card hNsub
+        rw [Finset.card_union_of_disjoint hNdis] at h₃
+        have h₄ := Finset.card_union_of_disjoint hdis
+        rw [hU] at h₄
+        omega
+      · have hcover (x : ℕ) (hx₁ : lo≤x) (hx₂ : x≤hi+s) :
+            ∃ a∈S, a≤x ∧ x≤a+s := by
+          by_contra hh
+          exact hgap ⟨x,hx₁,hx₂,hh⟩
+        have hAsub : S⊆A.filter (fun x => lo≤x ∧ x≤hi) := by
+          intro a ha
+          exact Finset.mem_filter.mpr ⟨hS ha,hbounds a ha⟩
+        have hBsub : B.filter (fun x => lo≤x ∧ x≤hi+s) ⊆
+            bandNeighbours B S s := by
+          intro x hx
+          obtain ⟨hb,h₁,h₂⟩ := Finset.mem_filter.mp hx
+          exact (mem_bandNeighbours B S s x).mpr ⟨hb,hcover x h₁ h₂⟩
+        exact (Finset.card_le_card hAsub).trans
+          ((hint lo hi (hS hlo) (hS hhi) hle).trans (Finset.card_le_card hBsub))
+    · have he : S=∅ := Finset.not_nonempty_iff_eq_empty.mp hne
+      simp [he]
+
+/-- Use Mathlib's finite Hall theorem. The interval hypothesis is
+enough to produce an injective assignment on the whole finite
+lifted source set. No matching is assumed as an extra premise. -/
+theorem band_matching_of_intervals (A B : Finset ℕ) (s : ℕ)
+    (hint : ∀ lo hi : ℕ, lo∈A → hi∈A → lo≤hi →
+      (A.filter (fun x => lo≤x ∧ x≤hi)).card ≤
+        (B.filter (fun x => lo≤x ∧ x≤hi+s)).card) :
+    ∃ f : A → ℕ, Function.Injective f ∧
+      ∀ a : A, f a∈B ∧ a.val≤f a ∧ f a≤a.val+s := by
+  classical
+  let t (a : A) := B.filter (fun x => a.val≤x ∧ x≤a.val+s)
+  have hH : ∀ S : Finset A, S.card≤(S.biUnion t).card := by
+    intro S
+    let V := S.image (fun a : A => a.val)
+    have hV : V⊆A := by
+      intro x hx
+      obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp hx
+      exact a.property
+    have h := band_hall_of_intervals A B s hint V hV
+    have hc : V.card=S.card :=
+      Finset.card_image_of_injective S Subtype.val_injective
+    have hN : bandNeighbours B V s=S.biUnion t := by
+      ext x
+      rw [mem_bandNeighbours,Finset.mem_biUnion]
+      constructor
+      · rintro ⟨hb,a,ha,h₁,h₂⟩
+        obtain ⟨a',ha',he⟩ := Finset.mem_image.mp ha
+        exact ⟨a',ha',Finset.mem_filter.mpr ⟨hb,by simpa [he] using h₁,by simpa [he] using h₂⟩⟩
+      · rintro ⟨a,ha,hx⟩
+        obtain ⟨hb,h₁,h₂⟩ := Finset.mem_filter.mp hx
+        exact ⟨hb,a.val,Finset.mem_image.mpr ⟨a,ha,rfl⟩,h₁,h₂⟩
+    rwa [hc,hN] at h
+  obtain ⟨f,hf,hm⟩ :=
+    (Finset.all_card_le_biUnion_card_iff_existsInjective' t).mp hH
+  exact ⟨f,hf,fun a => Finset.mem_filter.mp (hm a)⟩
+
+end HallIntervalUnion
+
+#print axioms mem_bandNeighbours
+#print axioms bandNeighbours_mono
+#print axioms band_hall_of_intervals
+#print axioms band_matching_of_intervals
 
 #print axioms balanced_count_sum
 #print axioms balanced_positions_card
