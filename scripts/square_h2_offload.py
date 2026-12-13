@@ -145,6 +145,11 @@ def changed_push_checks(repo):
             for name in names: describe(repo,name)
             return names
         result=[]
+        # Replay the changed finite-index helper alone before expensive
+        # dependent certificate repairs. No stale receipt may count.
+        if source_path(PREFIX+'ReducedIndexChunks') in changed.splitlines():
+            describe(repo,'ReducedIndexChunks')
+            return ['ReducedIndexChunks']
         # A shared coverage repair must replay the previously failed consumer
         # and the two compact families, not merely the unrelated default pilot.
         if source_path(PREFIX+'ReducedCoverStripes') in changed.splitlines():
