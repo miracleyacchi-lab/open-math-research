@@ -369,6 +369,7 @@ theorem square_budget (L : Layout) :
     0 0 (compatibility L)
   dsimp only at H
   push_cast [width,marks,satellites]
+  push_cast [h,t,anchorWidth,anchorMarks] at H
   nlinarith only [H]
 
 #print axioms exists_layout
