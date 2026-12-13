@@ -110,6 +110,7 @@ noncomputable def family (M : Matrix (Σ b,I b) (Σ b,U b) ℂ) :
     Matrix (Σ b,I b) (Σ b,U b) (MvPolynomial Unit ℂ) :=
   fun i j => if i.1=j.1 then C (M i j) else X ()*C (M i j)
 
+omit [Fintype B] [∀ b,Fintype (U b)] [∀ b,Fintype (I b)] in
 theorem eval_family (M : Matrix (Σ b,I b) (Σ b,U b) ℂ) (t : ℂ) :
     (family M).map (eval (fun _ : Unit => t)) = masked M t := by
   ext i j

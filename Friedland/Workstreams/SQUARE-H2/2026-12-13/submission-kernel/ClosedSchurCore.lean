@@ -10,7 +10,7 @@ def fourResidual (n u t : ℤ) : ℤ :=
   else 4*(2*(n+u)*t-t^2-n^2)
 
 theorem residual_general (n u x y z : ℤ)
-    (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
+    (_hx : 0 ≤ x) (_hy : 0 ≤ y) (hz : 0 ≤ z)
     (hxn : x ≤ n) (hyn : y ≤ n) :
     4*residualCost n u x y z ≤ fourResidual n u (x+y+z) := by
   let t := x+y+z
@@ -93,7 +93,7 @@ def fourAt (k u G H c : ℤ) : ℤ :=
 The endpoint comparison and exact integer rounding are described
 in PROOF.md; they are not assumed by this lemma. -/
 theorem schur_at (k u G H c x y z : ℤ)
-    (hc : 0 ≤ c) (hck : c ≤ k) (hH : H ≤ k+u)
+    (_hc : 0 ≤ c) (_hck : c ≤ k) (hH : H ≤ k+u)
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
     (hxn : x ≤ k-c) (hyn : y ≤ k-c)
     (hxu : x+z ≤ u) (hyu : y+z ≤ u)
@@ -192,7 +192,7 @@ theorem fourAt_endpoints (k u G H c : ℤ)
           fourAt_middle k u G H d (hl2.trans hld) hdb]
         have hh := quadratic_endpoints l c d
           (4*(2*G-1)-4*k+2*H) (4*H*(k+2*u)-3*H^2) hlc hcd
-        convert hh using 1 <;> ring
+        exact hh
       have hright : fourAt k u G H d ≤ fourAt k u G H r := by
         by_cases hrb : r ≤ b
         · have hd : d=r := min_eq_left hrb
@@ -221,7 +221,8 @@ theorem schur_of_endpoints (k u G H E c x y z : ℤ)
   have h := schur_at k u G H c x y z hc hck hH hx hy hz hxn hyn hxu hyu hr
   by_cases he : G=1
   · rw [if_pos he] at hbudget
-    rw [hzero he] at h
+    have hcZ := hzero he
+    subst c
     omega
   · rw [if_neg he] at hbudget
     have hh := fourAt_endpoints k u G H c hk hu hG hH0 hH hc hck (by omega)

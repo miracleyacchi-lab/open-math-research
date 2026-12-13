@@ -46,8 +46,10 @@ theorem cross_kernel_zero {I K : Type*} [Field K]
     simpa only [hz1 i, mul_zero, add_zero] using H
   funext i u v
   fin_cases u <;> fin_cases v
-  · simp only [h0 i 0, hz0 i, mul_zero, neg_zero, Pi.zero_apply]
-  · simp only [h0 i 1, hz1 i, mul_zero, neg_zero, Pi.zero_apply]
+  · change F i 0 0 = 0
+    rw [h0 i 0, hz0 i, mul_zero, neg_zero]
+  · change F i 0 1 = 0
+    rw [h0 i 1, hz1 i, mul_zero, neg_zero]
   · exact hz0 i
   · exact hz1 i
 
@@ -69,7 +71,7 @@ def cycle (n : ℕ) : Fin (n+2) ≃ Fin (n+2) where
     apply Fin.ext
     unfold nextIndex prevIndex
     split <;> rename_i hi
-    · simp only [Fin.val_mk]
+    · change (if i.val+1=0 then n+1 else i.val+1-1)=i.val
       rw [if_neg (by omega : i.val+1≠0)]
       simp
     · simp only [Fin.val_zero,if_true,Fin.val_mk]
@@ -79,12 +81,12 @@ def cycle (n : ℕ) : Fin (n+2) ≃ Fin (n+2) where
     apply Fin.ext
     unfold prevIndex nextIndex
     split <;> rename_i hi
-    · simp only [Fin.val_mk]
+    · change (if h : n+1+1<n+2 then (⟨n+1+1,h⟩ : Fin (n+2)) else 0).val = i.val
       rw [dif_neg (by omega : ¬n+1+1<n+2)]
       simp [hi]
-    · simp only [Fin.val_mk]
+    · change (if h : i.val-1+1<n+2 then (⟨i.val-1+1,h⟩ : Fin (n+2)) else 0).val = i.val
       rw [dif_pos (by omega : i.val-1+1<n+2)]
-      simp only [Fin.val_mk]
+      change i.val-1+1=i.val
       omega
 
 theorem cycle_ne (n : ℕ) (i : Fin (n+2)) : i≠cycle n i := by
@@ -92,7 +94,11 @@ theorem cycle_ne (n : ℕ) (i : Fin (n+2)) : i≠cycle n i := by
   have H := congrArg Fin.val h
   change i.val=(nextIndex n i).val at H
   unfold nextIndex at H
-  split at H <;> simp only [Fin.val_mk,Fin.val_zero] at H <;> omega
+  split at H
+  · change i.val=i.val+1 at H
+    omega
+  · change i.val=0 at H
+    omega
 
 /-- The scalar coloring needed for all complex two-head blocks,
 with no finite check or size-dependent certificate. -/
