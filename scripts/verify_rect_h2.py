@@ -589,7 +589,7 @@ MODULES = [
     ["SharedColumnOpen","AdjacentSeeds"]
   ],
   ["PoleInterpolation","ResearchVerification.Friedland.RectH2.PoleInterpolation",["constant_residues_zero","interpolation_surjective"],["RationalPoleProjection"]],
-  ["PoleQuartic","ResearchVerification.Friedland.RectH2.PoleQuartic",["avoid_bad_parameters","prescribed_quartic"],["PoleInterpolation"]]
+  ["PoleQuartic","ResearchVerification.Friedland.RectH2.PoleQuartic",["avoid_bad_parameters","prescribed_quartic","disjoint_quartics","coalesced_right_prescription"],["PoleInterpolation"]]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 

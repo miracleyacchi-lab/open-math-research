@@ -147,6 +147,122 @@ theorem prescribed_quartic (n : ℕ) (hn : 0 < n) (hn3 : n ≤ 3)
     simp only [Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_C,
       hFeval,hNeval,mul_zero,add_zero]
 
+/-- The same regularity conditions for one high group in the
+original right evaluation chart. -/
+def QuarticSpec {n : ℕ} (lam : Fin n → ℂ) (v : Fin n → ℂ)
+    (S : Set ℂ) (f : Polynomial ℂ) : Prop :=
+  f.Monic ∧ f.natDegree=4 ∧
+    (∀ i, f.eval (lam i)=v i) ∧
+    (∀ x ∈ S, f.eval x ≠ 0) ∧
+    (∀ x : ℂ, f.eval x=0 → f.derivative.eval x ≠ 0)
+
+/-- Choose all high-group quartics in succession, adjoining the
+roots of previously chosen polynomials to the finite forbidden
+set. This is the disjoint-root choice in the original paper. -/
+theorem disjoint_quartics {B : Type} [Fintype B]
+    (n : ℕ) (hn : 0 < n) (hn3 : n ≤ 3)
+    (lam : Fin n → ℂ) (hlam : Function.Injective lam)
+    (v : B → Fin n → ℂ) (hv : ∀ b i, v b i ≠ 0)
+    (S : Set ℂ) (hS : S.Finite) :
+    ∃ f : B → Polynomial ℂ,
+      (∀ b, QuarticSpec lam (v b) S (f b)) ∧
+      (∀ b c, b ≠ c → ∀ x : ℂ, (f b).eval x=0 → (f c).eval x ≠ 0) := by
+  classical
+  have hfamily (s : Finset B) : ∃ f : B → Polynomial ℂ,
+      (∀ b ∈ s, QuarticSpec lam (v b) S (f b)) ∧
+      (∀ b ∈ s, ∀ c ∈ s, b ≠ c → ∀ x : ℂ,
+        (f b).eval x=0 → (f c).eval x ≠ 0) := by
+    induction s using Finset.induction_on with
+    | empty =>
+      exact ⟨fun _ => 0,by simp,by simp⟩
+    | @insert b s hb ih =>
+      obtain ⟨f,hf,hdisj⟩ := ih
+      let oldRoots : Finset ℂ := s.biUnion (fun j => (f j).roots.toFinset)
+      let S' : Set ℂ := S ∪ (↑oldRoots : Set ℂ)
+      have hS' : S'.Finite := hS.union oldRoots.finite_toSet
+      obtain ⟨F,hmon,hdeg,hval,havoid,hsimple⟩ :=
+        prescribed_quartic n hn hn3 lam hlam (v b) (hv b) S' hS'
+      have hF : QuarticSpec lam (v b) S F :=
+        ⟨hmon,hdeg,hval,fun x hx => havoid x (Or.inl hx),hsimple⟩
+      have hold (j : B) (hj : j ∈ s) (x : ℂ) (hx : (f j).eval x=0) :
+          F.eval x ≠ 0 := by
+        apply havoid x
+        right
+        change x ∈ oldRoots
+        exact Finset.mem_biUnion.mpr ⟨j,hj,Multiset.mem_toFinset.mpr
+          ((Polynomial.mem_roots (hf j hj).1.ne_zero).mpr hx)⟩
+      let g (j : B) := if j=b then F else f j
+      refine ⟨g,?_,?_⟩
+      · intro j hj
+        rcases Finset.mem_insert.mp hj with he|hj
+        · subst j
+          simpa only [g,if_pos rfl] using hF
+        · have hne : j ≠ b := fun he => hb (he ▸ hj)
+          simpa only [g,if_neg hne] using hf j hj
+      · intro i hi j hj hij x hx
+        rcases Finset.mem_insert.mp hi with he|hi
+        · subst i
+          have hj' : j ∈ s := by
+            rcases Finset.mem_insert.mp hj with he|h
+            · exact (hij he.symm).elim
+            · exact h
+          have hjb : j ≠ b := Ne.symm hij
+          have hx' : F.eval x=0 := by simpa only [g,if_pos rfl] using hx
+          intro hz
+          have hz' : (f j).eval x=0 := by simpa only [g,if_neg hjb] using hz
+          exact hold j hj' x hz' hx'
+        · have hib : i ≠ b := fun he => hb (he ▸ hi)
+          have hx' : (f i).eval x=0 := by simpa only [g,if_neg hib] using hx
+          rcases Finset.mem_insert.mp hj with he|hj
+          · subst j
+            simpa only [g,if_pos rfl] using hold i hi x hx'
+          · have hjb : j ≠ b := fun he => hb (he ▸ hj)
+            simpa only [g,if_neg hjb] using hdisj i hi j hj hij x hx'
+  obtain ⟨f,hf,hd⟩ := hfamily Finset.univ
+  exact ⟨f,fun b => hf b (Finset.mem_univ b),
+    fun b c hne => hd b (Finset.mem_univ b) c (Finset.mem_univ c) hne⟩
+
+/-- Canonical paper §5, at the coalesced low node z0. The actual
+right moment formula is beta * lambda * f(z0) /
+((z0-lambda)*f(lambda)). Its row multipliers are freely prescribed
+at two or three poles by the regular disjoint quartics above.
+This is a limiting formula only: the subsequent passage to a
+finite distinct-node evaluation chart and the rank-open argument
+remain separate obligations. -/
+theorem coalesced_right_prescription {B L : Type} [Fintype B]
+    (n : ℕ) (hn : 0 < n) (hn3 : n ≤ 3)
+    (lam : Fin n → ℂ) (hlam : Function.Injective lam)
+    (hlam0 : ∀ i, lam i ≠ 0)
+    (z0 : ℂ) (hz : ∀ i, z0 ≠ lam i)
+    (a : B → Fin n → ℂ) (ha : ∀ b i, a b i ≠ 0)
+    (M : B → L → ℂ) (S : Set ℂ) (hS : S.Finite) :
+    ∃ f : B → Polynomial ℂ, ∃ beta : B → L → ℂ,
+      (∀ b, QuarticSpec lam
+        (fun i => lam i/((z0-lam i)*a b i)) (insert z0 (insert 0 S)) (f b)) ∧
+      (∀ b c, b ≠ c → ∀ x : ℂ, (f b).eval x=0 → (f c).eval x ≠ 0) ∧
+      (∀ b l i,
+        beta b l*lam i*(f b).eval z0/
+          ((z0-lam i)*(f b).eval (lam i))=a b i*M b l) := by
+  let v (b : B) (i : Fin n) := lam i/((z0-lam i)*a b i)
+  have hv (b : B) (i : Fin n) : v b i ≠ 0 :=
+    div_ne_zero (hlam0 i) (mul_ne_zero (sub_ne_zero.mpr (hz i)) (ha b i))
+  obtain ⟨f,hf,hdisj⟩ := disjoint_quartics n hn hn3 lam hlam v hv
+    (insert z0 (insert 0 S)) ((hS.insert 0).insert z0)
+  have hnode (b : B) : (f b).eval z0 ≠ 0 :=
+    (hf b).2.2.2.1 z0 (Set.mem_insert z0 _)
+  let beta (b : B) (l : L) := M b l/(f b).eval z0
+  refine ⟨f,beta,hf,hdisj,?_⟩
+  intro b l i
+  have he := (hf b).2.2.1 i
+  change (f b).eval (lam i)=lam i/((z0-lam i)*a b i) at he
+  change M b l/(f b).eval z0*lam i*(f b).eval z0/
+    ((z0-lam i)*(f b).eval (lam i))=a b i*M b l
+  rw [he]
+  field_simp [hnode b,hlam0 i,sub_ne_zero.mpr (hz i),ha b i]
+  all_goals ring
+
 #print axioms avoid_bad_parameters
 #print axioms prescribed_quartic
+#print axioms disjoint_quartics
+#print axioms coalesced_right_prescription
 end ResearchVerification.Friedland.RectH2.PoleQuartic
