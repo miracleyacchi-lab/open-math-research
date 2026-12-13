@@ -1,0 +1,3 @@
+# Same-weight intersection after chart reindexing
+
+Original f12284686f07989da9e57bb7c3d0bb9f8e0d3c00 §2 last paragraph and canonical paper §5. The left fixed-repair chart uses evaluation-index weights, while Hall–Rado uses shared/extra-label weights. The actual label equivalence gives an injective variable rename; the nonzero polynomial stays nonzero and eval_rename identifies the same weights. exists_indexed_weights_with_open applies the already implemented scalar-test rank open on this renamed polynomial. It is valid on a fixed repaired kernel as well as the old one. This is a source-level bridge, not a claim that the final actual chart or tangent has been constructed. No local Lean execution or official submission. Strict CI pending. No root/checker/unrelated edits.

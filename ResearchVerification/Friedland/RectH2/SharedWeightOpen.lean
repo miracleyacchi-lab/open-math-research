@@ -144,6 +144,42 @@ theorem exists_weights_with_open (b : Basis K ℂ E)
 end Open
 end Weights
 
+section IndexedWeights
+
+variable {I J N G K E : Type} [Fintype I] [Fintype G] [Fintype K]
+  [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
+
+/-- Transport the actual free left weights between the shared/extra
+labeling and the evaluation-chart labeling. The scalar tests remain
+on the very same weights; no independent copy of alpha is introduced. -/
+theorem exists_indexed_weights_with_open
+    (e : I ⊕ J ≃ N) (b : Basis K ℂ E)
+    (C₀ : I → E →ₗ[ℂ] (G → ℂ)) (ell : I → Module.Dual ℂ (G → ℂ))
+    (hell : ∀ v : E, (∀ i,ell i (C₀ i v)=0) → v=0)
+    (Q : MvPolynomial (N × G) ℂ) (hQ : Q≠0) :
+    ∃ a : Alpha I J G → ℂ,
+      eval (fun q : N × G => a (e.symm q.1,q.2)) Q≠0 ∧
+      ∀ v : E,(∀ i,testLin C₀ a v i=0) → v=0 := by
+  classical
+  let k : N × G → Alpha I J G := fun q => (e.symm q.1,q.2)
+  have hk : Function.Injective k := by
+    intro x y h
+    apply Prod.ext
+    · exact e.symm.injective (congrArg Prod.fst h)
+    · exact congrArg Prod.snd h
+  have hR : MvPolynomial.rename k Q≠0 := by
+    intro h
+    apply hQ
+    apply MvPolynomial.rename_injective _ hk
+    rwa [map_zero]
+  obtain ⟨a,ha,hsep⟩ := exists_weights_with_open b C₀ ell hell
+    (MvPolynomial.rename k Q) hR
+  refine ⟨a,?_,hsep⟩
+  rw [MvPolynomial.eval_rename] at ha
+  exact ha
+
+end IndexedWeights
+
 section Actual
 open WeightedMoments PolynomialRightChart ActualSupportRank RegularRightChart
   ActualGenericCompletion
@@ -169,5 +205,6 @@ end Actual
 #print axioms full_rank_iff
 #print axioms exists_weight_witness
 #print axioms exists_weights_with_open
+#print axioms exists_indexed_weights_with_open
 #print axioms exists_actual_weights_with_open
 end ResearchVerification.Friedland.RectH2.SharedWeightOpen
