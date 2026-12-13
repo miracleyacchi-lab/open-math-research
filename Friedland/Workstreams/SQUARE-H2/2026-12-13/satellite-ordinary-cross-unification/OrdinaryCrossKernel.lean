@@ -12,7 +12,7 @@ theorem four_singleton_residual {K : Type*} [Field K] [CharZero K]
     (h4 : -2*b+d-2*f=0) (h5 : 2*b+c-2*e=0) (h6 : -d+2*e=0) :
     a=0 ∧ b=0 ∧ c=0 ∧ d=0 ∧ e=0 ∧ f=0 := by
   have hd : d=0 := by
-    linear_combination (-(3/4:K))*h1 + (-(1/4:K))*h2 +
+    linear_combination (-(3/4:K))*h1 + (1/4:K)*h2 +
       (1/2:K)*h5 + (1/2:K)*h6
   have hb : b=0 := by linear_combination h1+2*hd
   have hc : c=0 := by linear_combination (-(1/2:K))*(h2+hb)
@@ -31,7 +31,7 @@ theorem cauchy_three_residual {K : Type*} [Field K] [CharZero K]
     a=0 ∧ b=0 ∧ c=0 := by
   have hb : b+c=0 := by linear_combination h1-h2
   have hc : c=0 := by
-    linear_combination (-(3:K))*h0+10*h1+5*hb
+    linear_combination 3*h0-10*h1-5*hb
   have hB : b=0 := by linear_combination hb-hc
   have ha : a=0 := by
     linear_combination (1/6:K)*(h2-3*hB-2*hc)
