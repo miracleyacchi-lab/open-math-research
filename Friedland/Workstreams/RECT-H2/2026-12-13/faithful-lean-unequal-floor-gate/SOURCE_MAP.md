@@ -1,0 +1,3 @@
+# RECT-H2 — unequal-floor gate
+
+Original 206ad431 §3 and f1228468 §5: in the narrow strip the left floor is zero and the right floor is positive. Choose lengths 0/1 on the left and positive lengths of the exact required sum on the right; every pair has s≤t. The residual sum is zero. The explicit cardinalities and signed dimension identities feed the existing actual local path witness, with no geometric premise. The new exact_of_four_gates supplies this branch in the canonical paper assembly. This is a source candidate pending independent strict Lean checks; the outside, dense, aligned and unbalanced gates remain. No official solution claimed.
