@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/submission-kernel/**'
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/compact-carry-generation/CompactCarry.lean'
       - '.github/workflows/square-h2-simplified-kernel.yml'
   workflow_dispatch:
 permissions:
@@ -33,6 +34,9 @@ jobs:
           - file: HeadGap
             ns: HeadGap
             declarations: head_gap_of_chain head_gap tail_budget
+          - file: CompactCarryAudit
+            ns: CompactCarryAudit
+            declarations: all_codes codes_size
           - file: FirstAxisPacket
             ns: SubmissionPacket
             declarations: exists_masked_injective common_injective
@@ -68,6 +72,11 @@ jobs:
           dest="${module//./\/}.lean"
           test ! -e "$dest"
           cp "$SOURCE/$FILE.lean" "$dest"
+          if [ "$FILE" = CompactCarryAudit ]; then
+            cp "$SOURCE/../compact-carry-generation/CompactCarry.lean" ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionCompactCarry.lean
+            cp "$SOURCE/ClosedSchurCore.lean" ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionClosedSchurCore.lean
+            git rev-parse "HEAD:$SOURCE/../compact-carry-generation/CompactCarry.lean" || git rev-parse "HEAD:Friedland/Workstreams/SQUARE-H2/2026-12-13/compact-carry-generation/CompactCarry.lean"
+          fi
           git rev-parse "HEAD:$SOURCE/$FILE.lean"
           sha256sum "$dest"
           evidence="$RUNNER_TEMP/simplified-evidence"
