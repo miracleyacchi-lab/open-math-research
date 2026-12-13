@@ -1,0 +1,73 @@
+name: Square H2 literal parameter glue
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/literal-parameter-glue/LiteralParameterGlue.lean'
+      - '.github/workflows/square-h2-literal-parameter-glue.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: square-h2-literal-parameter-glue
+  cancel-in-progress: true
+jobs:
+  literal-parameter-glue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LEAN_NUM_THREADS: '1'
+      SOURCE: Friedland/Workstreams/SQUARE-H2/2026-12-13/submission-kernel
+      INTEGRATION: Friedland/Workstreams/SQUARE-H2/2026-12-13/literal-parameter-glue
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Verify literal supported factor matrices and common specialization
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix=ResearchVerification.Friedland.SquareH2
+          dir=ResearchVerification/Friedland/SquareH2
+          module="$prefix.SimplifiedSubmissionLiteralParameterGlue"
+          dest="$dir/SimplifiedSubmissionLiteralParameterGlue.lean"
+          evidence="$RUNNER_TEMP/literal-parameter-glue-evidence"
+          mkdir -p "$evidence"
+          test ! -e "$dest"
+          cp "$SOURCE/CrossKernel.lean" "$dir/SimplifiedSubmissionCrossKernel.lean"
+          cp "$INTEGRATION/../modular-polynomial-transfer/FieldPolynomialTransfer.lean" "$dir/SimplifiedSubmissionFieldPolynomialTransfer.lean"
+          cp "$INTEGRATION/LiteralParameterGlue.lean" "$dest"
+          /usr/bin/time -v timeout 30m lake build --wfail "+$module" 2>&1 | tee "$evidence/build.log"
+          /usr/bin/time -v timeout 30m lake env leanchecker "$module" 2>&1 | tee "$evidence/kernel.log"
+          printf 'import %s\n' "$module" > "$RUNNER_TEMP/TransferAxioms.lean"
+          names=()
+          for decl in mapJoint joint_zero cross_witness common bounded_of_modular; do
+            name="$prefix.LiteralParameterGlue.$decl"
+            names+=("$name")
+            printf '#print axioms %s\n' "$name" >> "$RUNNER_TEMP/TransferAxioms.lean"
+          done
+          lake env lean "$RUNNER_TEMP/TransferAxioms.lean" 2>&1 | tee "$evidence/axioms.log"
+          python3 "$SOURCE/audit_axioms.py" "$evidence/axioms.log" "${names[@]}"
+          printf '%s\n' "$GITHUB_SHA" > "$evidence/commit.txt"
+          git rev-parse "HEAD:$INTEGRATION/LiteralParameterGlue.lean" > "$evidence/source-blob.txt"
+          echo LITERAL_PARAMETER_GLUE_STRICT_OK
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: literal-parameter-glue-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/literal-parameter-glue-evidence/
+          if-no-files-found: warn
+          retention-days: 7
