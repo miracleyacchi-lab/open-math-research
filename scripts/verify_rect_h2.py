@@ -686,10 +686,28 @@ def build_plan(root, registry):
     return ordered
 
 
+def select_modules(plan, requested, focus=False):
+    """Full/closure audit, or strictly labelled focused diagnostics."""
+    known = {m[0] for m in plan}
+    if focus and not requested:
+        raise ValueError("--focus requires at least one module")
+    selected = set(requested) if requested else known.copy()
+    unknown = selected - known
+    if unknown:
+        raise ValueError("unknown module(s): " + ", ".join(sorted(unknown)))
+    if not focus:
+        for name, _, _, deps in reversed(plan):
+            if name in selected:
+                selected.update(deps)
+    return [m for m in plan if m[0] in selected]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path)
     parser.add_argument("--module", action="append", help="active module (with actual dependency closure)")
+    parser.add_argument("--focus", action="store_true",
+        help="strict build/kernel/axiom check of named modules; imports built by Lake, not separately audited")
     args = parser.parse_args()
     root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"],
                                       text=True).strip())
@@ -712,33 +730,27 @@ def main():
         plan = build_plan(root, MODULES)
     except ValueError as err:
         raise SystemExit(str(err)) from err
-    selected = set(args.module or [m[0] for m in plan])
-    unknown = selected - {m[0] for m in plan}
-    if unknown:
-        raise SystemExit("unknown module(s): " + ", ".join(sorted(unknown)))
-    if args.module:
-        changed = True
-        while changed:
-            old = set(selected)
-            for name, _, _, deps in plan:
-                if name in selected:
-                    selected.update(deps)
-            changed = old != selected
+    try:
+        selected_plan = select_modules(plan, args.module, args.focus)
+    except ValueError as err:
+        raise SystemExit(str(err)) from err
+    selected = {m[0] for m in selected_plan}
+    scope = "focused" if args.focus else ("dependency_closure" if args.module else "full_route")
     report = {"commit": head, "route": "RECT-H2", "modules": {},
-              "planned_modules": [m[0] for m in plan if m[0] in selected],
+              "scope": scope, "independent_dependency_audit": not args.focus,
+              "planned_modules": [m[0] for m in selected_plan],
               "unconditional_endpoint": "not implemented",
               "official_status": "not submitted"}
     def save():
         (out / "report.json").write_text(json.dumps(report, indent=2) + "\n",
                                          encoding="utf-8")
-    for name, namespace, decls, deps in plan:
-        if name not in selected:
-            continue
+    for name, namespace, decls, deps in selected_plan:
         module = PREFIX + name
         record = {"module": module, "direct_imports": deps,
                   "audit_target_count": len(decls)}
         report["modules"][name] = record
-        blocked = [d for d in deps if report["modules"].get(d, {}).get("status") != "kernel_checked"]
+        blocked = [d for d in deps if d in selected and
+                   report["modules"].get(d, {}).get("status") != "kernel_checked"]
         if blocked:
             record.update(status="blocked", dependencies=blocked)
             save()
@@ -772,9 +784,17 @@ def main():
             except ValueError as err:
                 record.update(status="axiom_audit_failed", error=str(err))
         save()
-    success = all(r.get("status") == "kernel_checked" for r in report["modules"].values())
-    print("RECT_H2_CHECKED_SOURCE_MODULES" if success else "RECT_H2_INCOMPLETE",
-          len(report["modules"]), "conditional endpoint only", flush=True)
+    success = (set(report["modules"]) == selected and bool(selected) and
+               all(r.get("status") == "kernel_checked" for r in report["modules"].values()))
+    if args.focus:
+        label = "RECT_H2_FOCUSED_CHECKS_OK" if success else "RECT_H2_FOCUSED_INCOMPLETE"
+    else:
+        label = "RECT_H2_CHECKED_SOURCE_MODULES" if success else "RECT_H2_INCOMPLETE"
+    report["scope_passed"] = success
+    report["full_route_passed"] = success and scope == "full_route"
+    save()
+    print(label, len(report["modules"]), "scope=" + scope,
+          "conditional endpoint only; NOT official verification", flush=True)
     return 0 if success else 1
 
 
