@@ -48,7 +48,8 @@ theorem constant_residues_zero
         Polynomial.eval_X,Polynomial.eval_C] using heq
     rw [H,← mul_assoc]
     have hh : (z i-lam j)⁻¹*(lam j-z i) = -1 := by
-      field_simp [sub_ne_zero.mpr (hne i j)] <;> ring
+      field_simp [sub_ne_zero.mpr (hne i j)]
+      ring
     rw [hh,neg_one_mul]
   have hval (j : P) : Q.eval (lam j) = 0 := by
     calc
@@ -92,8 +93,8 @@ theorem constant_residues_zero
         hN0,mul_zero,hsum,zero_sub] using H
     exact (mul_eq_zero.mp (neg_eq_zero.mp H')).resolve_right hEi
   have hp : 0 < Fintype.card P := by omega
-  letI : Nonempty P := Fintype.card_pos_iff.mp hp
-  obtain ⟨j⟩ := ‹Nonempty P›
+  let hP : Nonempty P := Fintype.card_pos_iff.mp hp
+  obtain ⟨j⟩ := hP
   have H := h j
   simp only [ha,zero_mul,Finset.sum_const_zero,add_zero] at H
   exact ⟨H,ha⟩
@@ -132,7 +133,8 @@ theorem interpolation_surjective
       rcases q with ⟨⟩|i
       · exact h0
       · exact h1 i
-    exact Submodule.mem_bot.mpr hv0
+    rw [hv0]
+    exact Submodule.zero_mem _
   change Function.Surjective f
   apply LinearMap.range_eq_top.mp
   apply Submodule.eq_top_of_finrank_eq
