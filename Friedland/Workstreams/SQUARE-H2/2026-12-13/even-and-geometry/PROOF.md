@@ -44,3 +44,13 @@ For the satellite extension the order is Sat, SReplay, TBase, Tile0 through Tile
 ## Checked status
 
 The first chain through Unified and SqAudit passed strict Lean. The axiom audit of `from24`, `joint`, `bounded` and `exact_of_geometry` lists only propext, Classical.choice and Quot.sound. This establishes the displayed types with precisely their stated hypotheses. A successful audit of a conditional theorem does not supply its hypotheses. The combined square sources exceed the ordinary single-file allowance. No submission or acceptance is claimed.
+
+## Additional checks on the staged factors
+
+The ten proof modules SquareNew, SC, Pairs, Ranks, Triples, Sched, Diagonal, StackEnd, Even and Unified each passed leanchecker in addition to strict elaboration. The independent replay uses the previously compiled imported modules for each check.
+
+[independent.py](independent.py) constructs the seven ordinary matrices and twelve selected jet matrices directly from the factor arrays using Kronecker products. It uses the selected original columns in their recorded order and eliminates with the last available pivot row, without using any of the old pivot traces. Modulo 65537 the determinants were respectively 65533, 65513, 64961, 13824, 35410, 42312, 29025 and 6623, 38335, 1497, 15599, 60315, 27051, 46608, 4605, 25116, 55846, 61361, 46918. Thus these particular integer determinants are nonzero. This second computation is external to Lean.
+
+For the smaller Lean import closure use [low_imports.py](low_imports.py) in the generated directory. It extracts the same definitions from Triples, Cards, SReplay and Sparse. Compile arithmetic/FastData.lean and then the separate Fast files in that directory, with the latter on LEAN_PATH. These are isolated Boolean certificates with their own namespace environment. They do not automatically become unit proofs in the geometry build. [residual_units.py](residual_units.py) takes the indices of actually compiled Unit files in the latter build and writes the explicit partially discharged theorem. An incorrect index cannot supply the unit proof because the generated source imports the named file and references its theorem.
+
+Strict extension modules completed here: Sat, SReplay, TBase, Tile0. Standalone arithmetic modules completed: FastData, Fast0, Fast4. No full H2 conclusion is asserted.
