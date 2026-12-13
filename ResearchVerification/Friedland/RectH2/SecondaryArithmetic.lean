@@ -644,6 +644,68 @@ theorem balanced_cyclic_matching
 
 end CyclicHall
 
+section MatchingWeights
+open Finset
+open scoped BigOperators
+
+/-- Lexicographic encoding of displacement sum, then squared
+displacement sum, used in the paper's shared-coefficient minor. -/
+def displacementCost {I : Type} [Fintype I] (M : ℕ) (d : I → ℕ) : ℕ :=
+  ∑ i, M*d i+(d i)^2
+
+theorem displacementCost_eq {I : Type} [Fintype I] (M : ℕ) (d : I → ℕ) :
+    displacementCost M d=M*(∑ i,d i)+(∑ i,(d i)^2) := by
+  unfold displacementCost
+  rw [Finset.sum_add_distrib,Finset.mul_sum]
+
+theorem displacement_square_bound {I : Type} [Fintype I] (s : ℕ)
+    (d : I → ℕ) (hd : ∀ i,d i≤s) :
+    (∑ i,(d i)^2)≤Fintype.card I*s^2 := by
+  calc
+    _ ≤ ∑ _i : I,s^2 := by
+      apply Finset.sum_le_sum
+      intro i _
+      exact Nat.pow_le_pow_left (hd i) 2
+    _ = _ := by simp
+
+/-- A large coefficient on the first sum encodes exactly the
+lexicographic objective for all bounded displacements. -/
+theorem displacementCost_lt_of_lex {I : Type} [Fintype I] (s M : ℕ)
+    (d e : I → ℕ) (hd : ∀ i,d i≤s)
+    (hM : Fintype.card I*s^2<M)
+    (h : (∑ i,d i)<(∑ i,e i) ∨
+      ((∑ i,d i)=(∑ i,e i) ∧ (∑ i,(d i)^2)<(∑ i,(e i)^2))) :
+    displacementCost M d<displacementCost M e := by
+  rw [displacementCost_eq,displacementCost_eq]
+  rcases h with h|⟨hs,hq⟩
+  · have hmul := Nat.mul_le_mul_left M (show (∑ i,d i)+1≤(∑ i,e i) by omega)
+    have hb := displacement_square_bound s d hd
+    nlinarith only [hmul,hb,hM]
+  · rw [hs]
+    omega
+
+/-- A crossing can be uncrossed without leaving the forward band.
+The displacement sum is unchanged and the squared cost strictly
+decreases. Integer lifts allow the cyclic seam to be treated by
+the very same inequality. -/
+theorem uncross_displacements (x y u v s : ℤ)
+    (hxy : x<y) (hvu : v<u)
+    (hxu : x≤u ∧ u≤x+s) (hyv : y≤v ∧ v≤y+s) :
+    (0≤v-x ∧ v-x≤s) ∧ (0≤u-y ∧ u-y≤s) ∧
+    (v-x)+(u-y)=(u-x)+(v-y) ∧
+    (v-x)^2+(u-y)^2<(u-x)^2+(v-y)^2 := by
+  have hp : 0<(y-x)*(u-v) :=
+    mul_pos (sub_pos.mpr hxy) (sub_pos.mpr hvu)
+  refine ⟨⟨by omega,by omega⟩,⟨by omega,by omega⟩,by ring,?_⟩
+  nlinarith only [hp]
+
+end MatchingWeights
+
+#print axioms displacementCost_eq
+#print axioms displacement_square_bound
+#print axioms displacementCost_lt_of_lex
+#print axioms uncross_displacements
+
 #print axioms cyclic_matching_of_unrolled
 #print axioms balanced_count_shift_multiple
 #print axioms balanced_bit_mod
