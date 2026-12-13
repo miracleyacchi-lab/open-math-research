@@ -178,6 +178,222 @@ theorem exact_generic_left_kernel (s : G → ℕ) (x : Index s 1 → ℂ)
   rw [hA,Module.finrank_fintype_fun_eq_card,LeftKernel.left_cardinality] at H
   exact (Submodule.eq_of_le_of_finrank_eq hsub (by omega)).symm
 
+section PrescribedRepair
+
+variable {N O B L : Type}
+  [Fintype N] [Fintype O] [Fintype B] [Fintype L]
+  [DecidableEq N] [DecidableEq B] [DecidableEq L]
+
+/-- Original f1228468 §2: solve the chosen free coefficients while
+holding the prescribed repair matrix fixed. Multiplying by the
+determinant of the selected pole block clears the denominator.
+S is the original selector, J inserts the low rows, T extracts
+them, H selects the high terminal columns, W is the pole chart
+with its inverse determinant cleared, and d is that determinant. -/
+noncomputable def repairNumerator {R : Type} [CommRing R]
+    (S : Matrix O N R) (J : Matrix O L R) (T : Matrix L O R)
+    (H : Matrix B N R) (W : Matrix N B R) (M : Matrix L B R) (d : R) :
+    Matrix O N R :=
+  (H*W).det • S + J*((d • M-T*S*W)*(H*W).adjugate)*H
+
+/-- Literal adjugate identity, before any specialization. No
+assumption of independent entries of the normal matrix is needed. -/
+theorem repairNumerator_target {R : Type} [CommRing R]
+    (S : Matrix O N R) (J : Matrix O L R) (T : Matrix L O R)
+    (H : Matrix B N R) (W : Matrix N B R) (M : Matrix L B R) (d : R)
+    (hTJ : T*J=1) :
+    T*repairNumerator S J T H W M d*W=(H*W).det • (d • M) := by
+  classical
+  let K := H*W
+  let X := d • M-T*S*W
+  have hX : (X*K.adjugate)*K=K.det • X := by
+    rw [Matrix.mul_assoc,Matrix.adjugate_mul,Matrix.mul_smul,Matrix.mul_one]
+  change T*(K.det • S+J*(X*K.adjugate)*H)*W=K.det • (d • M)
+  calc
+    _ = K.det • (T*S*W)+(T*J)*((X*K.adjugate)*K) := by
+      simp only [Matrix.mul_add,Matrix.add_mul,Matrix.mul_smul,
+        Matrix.smul_mul,Matrix.mul_assoc,K]
+    _ = K.det • (T*S*W)+K.det • X := by rw [hTJ,Matrix.one_mul,hX]
+    _ = _ := by rw [← smul_add]; simp only [X]; abel
+
+/-- No selected or forbidden coefficient is altered by the cleared
+correction if its insertion row or selector column vanishes. -/
+theorem repairNumerator_entry {R : Type} [CommRing R]
+    (S : Matrix O N R) (J : Matrix O L R) (T : Matrix L O R)
+    (H : Matrix B N R) (W : Matrix N B R) (M : Matrix L B R) (d : R)
+    (o : O) (n : N) (h : (∀ l,J o l=0) ∨ (∀ b,H b n=0)) :
+    repairNumerator S J T H W M d o n=(H*W).det*S o n := by
+  classical
+  unfold repairNumerator
+  rw [Matrix.add_apply,Matrix.smul_apply,smul_eq_mul]
+  have hz : (J*((d • M-T*S*W)*(H*W).adjugate)*H) o n=0 := by
+    rcases h with hJ|hH
+    · rw [Matrix.mul_assoc,Matrix.mul_apply]
+      simp only [hJ,zero_mul,Finset.sum_const_zero]
+    · rw [Matrix.mul_apply]
+      simp only [hH,mul_zero,Finset.sum_const_zero]
+  rw [hz,add_zero]
+
+end PrescribedRepair
+
+section PolynomialPrescription
+
+variable {N O B L P : Type}
+  [Fintype N] [Fintype O] [Fintype B] [Fintype L]
+  [DecidableEq N] [DecidableEq B] [DecidableEq L]
+
+private theorem eval_scalar_matrix {U V : Type}
+    (x : P → ℂ) (a : MvPolynomial P ℂ)
+    (M : Matrix U V (MvPolynomial P ℂ)) :
+    (a • M).map (eval x)=eval x a • M.map (eval x) := by
+  ext i j
+  simp [Matrix.map_apply,Matrix.smul_apply,smul_eq_mul,map_mul]
+
+/-- Clear both inverse determinants in the two actual stacked
+maps. The same polynomial parameters determine the repair and
+the admissibility condition. -/
+noncomputable def prescribedStackPoly
+    (E : Matrix N N (MvPolynomial P ℂ))
+    (F : Matrix O N (MvPolynomial P ℂ)) (z : N → ℂ) :
+    Matrix (O ⊕ O) N (MvPolynomial P ℂ) :=
+  let U := F*E.adjugate
+  FiniteDeformation.stack U
+    (U*diagonal (fun n => MvPolynomial.C (z n)))
+
+/-- Evaluate the cleared stack using the actual evaluation inverse. -/
+theorem eval_prescribedStackPoly
+    (E : Matrix N N (MvPolynomial P ℂ))
+    (F : Matrix O N (MvPolynomial P ℂ)) (z : N → ℂ)
+    (x : P → ℂ) (V : Matrix N N ℂ)
+    (hV : V*E.map (eval x)=1) :
+    (prescribedStackPoly E F z).map (eval x)=
+      eval x E.det • FiniteDeformation.stack
+        (F.map (eval x)*V) (F.map (eval x)*V*diagonal z) := by
+  classical
+  have hadj : E.adjugate.map (eval x)=eval x E.det • V := by
+    have hd : eval x E.det=(E.map (eval x)).det := by
+      rw [RingHom.map_det,RingHom.mapMatrix_apply]
+    have hm := (eval x).map_adjugate E
+    simp only [RingHom.mapMatrix_apply] at hm
+    rw [hm,hd]
+    exact adj_of_left_inverse _ V hV
+  let U := F*E.adjugate
+  have hU : U.map (eval x)=eval x E.det • (F.map (eval x)*V) := by
+    rw [show U=F*E.adjugate from rfl,Matrix.map_mul,hadj,Matrix.mul_smul]
+  have hD : (diagonal (fun n => MvPolynomial.C (z n))).map (eval x)=diagonal z := by
+    ext i j
+    by_cases h : i=j <;> simp [h]
+  have hUD : (U*diagonal (fun n => MvPolynomial.C (z n))).map (eval x)=
+      eval x E.det • (F.map (eval x)*V*diagonal z) := by
+    rw [Matrix.map_mul,hU,hD,Matrix.smul_mul]
+  apply Matrix.ext
+  intro i j
+  cases i with
+  | inl i => exact congrArg (fun M : Matrix O N ℂ => M i j) hU
+  | inr i => exact congrArg (fun M : Matrix O N ℂ => M i j) hUD
+
+/-- The exact fixed-matrix rank-open step of the paper. A witness
+where the two determinants and the cleared stack are regular
+gives a nonzero polynomial on the SAME left parameter space.
+For every point in that open we obtain the actual inverse,
+the prescribed pole equation, the original fixed coefficients
+and full rank. The concrete disjoint-support witness is supplied
+by free_left_stack_full_rank, not assumed to hold generically. -/
+theorem exists_prescribed_rank_open
+    (E : Matrix N N (MvPolynomial P ℂ))
+    (S : Matrix O N (MvPolynomial P ℂ))
+    (J : Matrix O L (MvPolynomial P ℂ))
+    (T : Matrix L O (MvPolynomial P ℂ))
+    (H : Matrix B N (MvPolynomial P ℂ))
+    (W : Matrix N B (MvPolynomial P ℂ))
+    (M : Matrix L B (MvPolynomial P ℂ))
+    (hTJ : T*J=1) (z : N → ℂ) (x₀ : P → ℂ)
+    (he₀ : eval x₀ E.det≠0) (hk₀ : eval x₀ (H*W).det≠0)
+    (hr₀ : ((prescribedStackPoly E
+      (repairNumerator S J T H W M E.det) z).map (eval x₀)).rank=
+        2*Fintype.card O) :
+    ∃ Q : MvPolynomial P ℂ,Q≠0 ∧ ∀ x : P → ℂ,eval x Q≠0 →
+      ∃ V : Matrix N N ℂ, ∃ F : Matrix O N ℂ,
+        V*E.map (eval x)=1 ∧
+        T.map (eval x)*F*W.map (eval x)=eval x E.det • M.map (eval x) ∧
+        (∀ o n, (∀ l,J o l=0) ∨ (∀ b,H b n=0) →
+          F o n=eval x (S o n)) ∧
+        (FiniteDeformation.stack (F*V) (F*V*diagonal z)).rank=
+          2*Fintype.card O := by
+  classical
+  let K := H*W
+  let Fnum := repairNumerator S J T H W M E.det
+  let A := prescribedStackPoly E Fnum z
+  have he : E.det≠0 := by
+    intro h
+    exact he₀ (by rw [h,map_zero])
+  have hk : K.det≠0 := by
+    intro h
+    exact hk₀ (by change eval x₀ K.det=0; rw [h,map_zero])
+  obtain ⟨Q,hQ,hbound⟩ := GenericRankOpen.rank_bound_polynomial A x₀
+  refine ⟨E.det*K.det*Q,mul_ne_zero (mul_ne_zero he hk) hQ,?_⟩
+  intro x hx
+  rw [map_mul,map_mul] at hx
+  obtain ⟨hdet,hkdet⟩ := mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hx).1
+  have hq := (mul_ne_zero_iff.mp hx).2
+  have hE : (E.map (eval x)).det≠0 := by
+    rw [← RingHom.mapMatrix_apply,← RingHom.map_det]
+    exact hdet
+  let V := (E.map (eval x))⁻¹
+  have hV : V*E.map (eval x)=1 :=
+    Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hE)
+  let F : Matrix O N ℂ := (eval x K.det)⁻¹ • Fnum.map (eval x)
+  have hnum : Fnum.map (eval x)=eval x K.det • F := by
+    unfold F
+    rw [smul_smul,mul_inv_cancel₀ hkdet,one_smul]
+  refine ⟨V,F,hV,?_,?_,?_⟩
+  · have htarget := congrArg (fun Z : Matrix L B (MvPolynomial P ℂ) =>
+      Z.map (eval x)) (repairNumerator_target S J T H W M E.det hTJ)
+    simp only [Matrix.map_mul,eval_scalar_matrix] at htarget
+    change T.map (eval x)*Fnum.map (eval x)*W.map (eval x)=
+      eval x K.det • (eval x E.det • M.map (eval x)) at htarget
+    rw [hnum,Matrix.mul_smul,Matrix.smul_mul] at htarget
+    ext i j
+    have H' := congrArg (fun Z : Matrix L B ℂ => Z i j) htarget
+    simp only [Matrix.smul_apply,smul_eq_mul] at H'
+    exact mul_left_cancel₀ hkdet H'
+  · intro o n hz
+    have H' := congrArg (eval x)
+      (repairNumerator_entry S J T H W M E.det o n hz)
+    change eval x (Fnum o n)=eval x (K.det*S o n) at H'
+    rw [map_mul] at H'
+    have heq := congrArg (fun Z : Matrix O N ℂ => Z o n) hnum
+    change eval x (Fnum o n)=eval x K.det*F o n at heq
+    rw [heq] at H'
+    exact mul_left_cancel₀ hkdet H'
+  · have hr := hbound x hq
+    change (A.map (eval x₀)).rank=2*Fintype.card O at hr₀
+    rw [hr₀] at hr
+    have hstack : A.map (eval x)=
+        (eval x E.det*eval x K.det) •
+          FiniteDeformation.stack (F*V) (F*V*diagonal z) := by
+      change (prescribedStackPoly E Fnum z).map (eval x)=_
+      rw [eval_prescribedStackPoly E Fnum z x V hV,hnum,
+        Matrix.smul_mul,Matrix.smul_mul]
+      have hS : FiniteDeformation.stack (eval x K.det • (F*V))
+          (eval x K.det • (F*V*diagonal z)) =
+          eval x K.det • FiniteDeformation.stack (F*V) (F*V*diagonal z) := by
+        ext i j
+        cases i <;> rfl
+      rw [hS,smul_smul]
+    rw [hstack,Matrix.rank_smul_of_mem_nonZeroDivisors _
+      (mem_nonZeroDivisors_of_ne_zero (mul_ne_zero hdet hkdet))] at hr
+    apply le_antisymm _ hr
+    simpa only [Fintype.card_sum,two_mul] using
+      (Matrix.rank_le_card_height
+        (FiniteDeformation.stack (F*V) (F*V*diagonal z)))
+
+end PolynomialPrescription
+
+#print axioms repairNumerator_target
+#print axioms repairNumerator_entry
+#print axioms eval_prescribedStackPoly
+#print axioms exists_prescribed_rank_open
 #print axioms eval_leftEvalPoly
 #print axioms eval_leftDet
 #print axioms eval_leftStackPoly
