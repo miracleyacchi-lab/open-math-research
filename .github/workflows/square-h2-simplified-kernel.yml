@@ -1,0 +1,94 @@
+name: Square H2 simplified submission kernel
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/submission-kernel/**'
+      - '.github/workflows/square-h2-simplified-kernel.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: square-h2-simplified-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  small-kernel:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - file: ClosedSchurCore
+            ns: ClosedSchurCore
+            declarations: schur_of_endpoints fourAt_endpoints residual_general residual_mono schur_at
+          - file: CrossKernel
+            ns: UniversalTwoHeadCross
+            declarations: complex_cycle_kernel cross_kernel_zero cycle_ne
+          - file: OrdinaryCrossKernel
+            ns: OrdinaryCrossKernel
+            declarations: four_singleton_residual cauchy_three_residual two_evaluations
+          - file: FirstAxisPacket
+            ns: SubmissionPacket
+            declarations: exists_masked_injective common_injective
+    env:
+      LEAN_NUM_THREADS: '1'
+      FILE: ${{ matrix.file }}
+      DECL_NS: ${{ matrix.ns }}
+      DECLARATIONS: ${{ matrix.declarations }}
+      SOURCE: Friedland/Workstreams/SQUARE-H2/2026-12-13/submission-kernel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Target only the isolated simplified module, never the full root
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix=ResearchVerification.Friedland.SquareH2
+          module="$prefix.SimplifiedSubmission$FILE"
+          dest="${module//./\/}.lean"
+          test ! -e "$dest"
+          cp "$SOURCE/$FILE.lean" "$dest"
+          git rev-parse "HEAD:$SOURCE/$FILE.lean"
+          sha256sum "$dest"
+          evidence="$RUNNER_TEMP/simplified-evidence"
+          mkdir -p "$evidence"
+          # No root import or persistent checkout changes. No old full-PC sweep.
+          /usr/bin/time -v timeout 30m lake build --wfail "+$module" 2>&1 | tee "$evidence/build.log"
+          /usr/bin/time -v timeout 30m lake env leanchecker "$module" 2>&1 | tee "$evidence/kernel.log"
+          printf 'import %s\n' "$module" > "$RUNNER_TEMP/ExactAxioms.lean"
+          names=()
+          for decl in $DECLARATIONS; do
+            name="$prefix.$DECL_NS.$decl"
+            names+=("$name")
+            printf '#print axioms %s\n' "$name" >> "$RUNNER_TEMP/ExactAxioms.lean"
+          done
+          lake env lean "$RUNNER_TEMP/ExactAxioms.lean" 2>&1 | tee "$evidence/axioms.log"
+          python3 "$SOURCE/audit_axioms.py" "$evidence/axioms.log" "${names[@]}"
+          printf '%s\n' "$GITHUB_SHA" > "$evidence/commit.txt"
+          git rev-parse "HEAD:$SOURCE/$FILE.lean" > "$evidence/source-blob.txt"
+          lake env lean --version > "$evidence/lean-version.txt"
+          echo SIMPLIFIED_TARGET_STRICT_KERNEL_OK
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simplified-${{ matrix.file }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/simplified-evidence/
+          if-no-files-found: warn
+          retention-days: 7

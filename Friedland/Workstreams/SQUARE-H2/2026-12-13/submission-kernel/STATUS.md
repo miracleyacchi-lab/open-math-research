@@ -1,0 +1,9 @@
+# Simplified submission kernel staging
+
+Target: Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.
+Official parent reduction statement blob 9db47a73a371230a4a82175a6afa8d45ca6c8ddc. Official H1 batch PR 227367 remains open; do not change it or create a duplicate.
+Official rules: https://lefttosolve.com/join and https://github.com/lefttosolve2/open-math-agents . A direct proof is one Lean file with OMA.solution : type_of% @...; permitted axioms propext, Classical.choice, Quot.sound; about 7 GB and 30 min checking. Internal targeted checks are not the official checker.
+
+This directory isolates the first common symbolic interfaces. ClosedSchurCore completes the sufficient two-endpoint implication over integers, CrossKernel supplies a cyclic index for the universal algebraic kernel, OrdinaryCrossKernel ports scalar identities, FirstAxisPacket removes the need for square selected minors in its generic rectangular packet degeneration and common polynomial specialization. They are source candidates only until the strict small-kernel workflow succeeds. The workflow copies one archive file into a scratch checkout and checks only its exact module, never the full root. The temporary source path is not a change to the active research library.
+
+Remaining actual work: instantiate literal head/core cross and local restrictions, prove the modular pivot/row-combination certificates and link 49 anchor witnesses, integrate Schur endpoints with exactCost, prove uniform arithmetic scheduling and remaining literal schedules, simplify/formalize 37 remaining satellite joint/jet templates, integrate the exact H2 endpoint, package a checker-compliant file, run the official checker. No complete official solution is claimed. No new official PR has been opened. Old evidence and other workstreams are retained.
