@@ -17,7 +17,7 @@ theorem drop_in_kernel (f : V →ₗ[K] K) (y w : V) (hy : f y≠0) :
     f (drop f y w)=0 := by
   unfold drop
   simp only [map_sub,map_smul,smul_eq_mul]
-  field_simp
+  field_simp <;> ring
 
 theorem drop_of_kernel (f : V →ₗ[K] K) (y w : V) (hw : f w=0) :
     drop f y w=w := by

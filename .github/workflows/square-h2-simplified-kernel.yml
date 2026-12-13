@@ -5,6 +5,7 @@ on:
     paths:
       - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/submission-kernel/**'
       - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/compact-carry-generation/CompactCarry.lean'
+      - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/next-submission-integration/FractionFreeRank.lean'
       - '.github/workflows/square-h2-simplified-kernel.yml'
   workflow_dispatch:
 permissions:
@@ -43,6 +44,9 @@ jobs:
           - file: WindowKernel
             ns: WindowKernel
             declarations: sound_mul sound_stack sound_select injective_of_sound_triangular exists_window_parameter
+          - file: FractionFreeRank
+            ns: FractionFreeRank
+            declarations: check_zero matrix_kernel sample_private sample_rank
           - file: AdaptedFactorKernel
             ns: AdaptedFactorKernel
             declarations: drop_in_kernel drop_of_kernel reconstruct bilinear_drop bilinear_on_core
@@ -80,7 +84,12 @@ jobs:
           module="$prefix.SimplifiedSubmission$FILE"
           dest="${module//./\/}.lean"
           test ! -e "$dest"
-          cp "$SOURCE/$FILE.lean" "$dest"
+          if [ "$FILE" = FractionFreeRank ]; then
+            src="$SOURCE/../next-submission-integration/FractionFreeRank.lean"
+          else
+            src="$SOURCE/$FILE.lean"
+          fi
+          cp "$src" "$dest"
           if [ "$FILE" = WindowKernel ]; then
             cp "$SOURCE/FirstAxisPacket.lean" ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionFirstAxisPacket.lean
           fi
@@ -89,7 +98,8 @@ jobs:
             cp "$SOURCE/ClosedSchurCore.lean" ResearchVerification/Friedland/SquareH2/SimplifiedSubmissionClosedSchurCore.lean
             git rev-parse "HEAD:$SOURCE/../compact-carry-generation/CompactCarry.lean" || git rev-parse "HEAD:Friedland/Workstreams/SQUARE-H2/2026-12-13/compact-carry-generation/CompactCarry.lean"
           fi
-          git rev-parse "HEAD:$SOURCE/$FILE.lean"
+          src_rel="$(realpath --relative-to="$PWD" "$src")"
+          git rev-parse "HEAD:$src_rel"
           sha256sum "$dest"
           evidence="$RUNNER_TEMP/simplified-evidence"
           mkdir -p "$evidence"
@@ -106,7 +116,7 @@ jobs:
           lake env lean "$RUNNER_TEMP/ExactAxioms.lean" 2>&1 | tee "$evidence/axioms.log"
           python3 "$SOURCE/audit_axioms.py" "$evidence/axioms.log" "${names[@]}"
           printf '%s\n' "$GITHUB_SHA" > "$evidence/commit.txt"
-          git rev-parse "HEAD:$SOURCE/$FILE.lean" > "$evidence/source-blob.txt"
+          git rev-parse "HEAD:$src_rel" > "$evidence/source-blob.txt"
           lake env lean --version > "$evidence/lean-version.txt"
           echo SIMPLIFIED_TARGET_STRICT_KERNEL_OK
       - uses: actions/upload-artifact@v4
