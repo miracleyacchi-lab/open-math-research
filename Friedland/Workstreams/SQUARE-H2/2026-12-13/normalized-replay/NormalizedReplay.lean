@@ -152,7 +152,7 @@ theorem inverse_nonzero {r c : ℕ} (A : Table r c) (p : Pivot r c)
     rw [← Int.cast_mul,← hcast (entry A (index p p.row) p.col*p.inv),H,Int.cast_one]
   intro hz
   rw [hz,mul_zero] at H'
-  exact zero_ne_one H'
+  exact (show (0 : F) ≠ 1 by decide) H'
 
 /-- An untrusted row trace is accepted only when every proposed
 inverse is correct. A malformed trace cannot produce a theorem. -/
