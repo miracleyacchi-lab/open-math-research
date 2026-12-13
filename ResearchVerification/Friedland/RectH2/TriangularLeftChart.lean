@@ -85,7 +85,7 @@ theorem low_action (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
   have hlow : (∑ k : L,∑ j : Fin 2,(if k=l then (1:ℂ) else 0)*(z l i)⁻¹*
       (z l i)^j.val*v (lowNode k j))=(z l i)⁻¹*lowValue v l (z l i) := by
     rw [Finset.sum_eq_single l]
-    · simp only [if_pos rfl,one_mul,lowValue,Finset.mul_sum,mul_assoc]
+    · simp only [ite_true,one_mul,lowValue,Finset.mul_sum,mul_assoc]
     · intro k _ hne
       simp [hne]
     · simp
@@ -240,9 +240,9 @@ theorem inverse_pole (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
     by_cases hc : c=b
     · subst c
       rw [if_pos rfl,pole_at_node (x b) (hx b) lam i]
-      change (x b i-lam)⁻¹*((1:ℂ)*(x b i)⁻¹*(x b i)^1)=
+      change (x b i-lam)⁻¹*((if b=b then (1:ℂ) else 0)*(x b i)⁻¹*(x b i)^1)=
         (x b i)⁻¹*(x b i/(x b i-lam))
-      simp only [pow_one,one_mul,div_eq_mul_inv]
+      simp only [ite_true,pow_one,one_mul,div_eq_mul_inv]
       ring
     · rw [if_neg hc,mul_zero]
       change (x c i-lam)⁻¹*
@@ -253,7 +253,7 @@ theorem inverse_pole (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
   change (V.mulVec rhs) (highNode b 4)=_ ∧ _
   refine ⟨?_,?_⟩
   · have H := hH b 4
-    simp only [if_pos rfl] at H
+    simp only [ite_true] at H
     exact H.trans (pole_top_five (x b) (hx b) lam (hxl b))
   · intro l i
     change lowValue (V.mulVec rhs) l (z l i)=_
@@ -303,11 +303,11 @@ theorem inverse_donor_all (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
       · subst i
         simp [rhs,P,Lagrange.eval_basis_self (hx b).injOn (Finset.mem_univ k),
           hx0 b k]
-      · have hne : highNode b i ≠ highNode b k := by
+      · have hne : highNode (L:=L) b i ≠ highNode b k := by
           intro H
           exact hi (Fin.ext (congrArg (fun q : Nodes B L => q.2.val) H))
         simp [rhs,P,hne,Lagrange.eval_basis_of_ne (Ne.symm hi) (Finset.mem_univ i)]
-    · have hne : highNode c i ≠ highNode b k := by
+    · have hne : highNode (L:=L) c i ≠ highNode b k := by
         intro H
         exact hc (Sum.inl.inj (congrArg (fun n : Nodes B L => n.1) H))
       simp [rhs,hne,hc]
@@ -337,7 +337,7 @@ theorem inverse_donor (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
 
   dsimp only
   obtain ⟨hH,hL⟩ := inverse_donor_all x z beta V hV hx hx0 hz0 b k
-  exact ⟨by simpa only [if_pos rfl] using hH b,hL⟩
+  exact ⟨by simpa only [ite_true] using hH b,hL⟩
 
 /-- Original f1228468 §2, W=1, d=0. The final coefficients of
 all high polynomials are diagonal in the pole-weighted columns.
@@ -364,9 +364,9 @@ theorem inverse_pole_high_final
     by_cases hk : k=b
     · subst k
       rw [if_pos rfl,pole_at_node (x b) (hx b) lam i]
-      change (x b i-lam)⁻¹*((1:ℂ)*(x b i)⁻¹*(x b i)^1)=
+      change (x b i-lam)⁻¹*((if b=b then (1:ℂ) else 0)*(x b i)⁻¹*(x b i)^1)=
         (x b i)⁻¹*(x b i/(x b i-lam))
-      simp only [pow_one,one_mul,div_eq_mul_inv]
+      simp only [ite_true,pow_one,one_mul,div_eq_mul_inv]
       ring
     · rw [if_neg hk,mul_zero]
       change (x k i-lam)⁻¹*
@@ -423,7 +423,7 @@ theorem normalized_donor_data
     have he := hL l i
     change lowValue v l (z l i)= -(beta b l i*P.eval (z l i)) at he
     rw [he]
-    unfold P a f
+    unfold P
     rw [Polynomial.eval_mul,Polynomial.eval_C,
       Lagrange.eval_basis_not_at_node (Finset.mem_univ k) (hd l i)]
     ring
@@ -460,7 +460,7 @@ theorem normalized_pole_data
     rw [(inverse_pole x z beta V hV hx hx0 hz0 lam hxl hzl b).2 l i]
     change beta b l i*(lam*f.eval (z l i)/((z l i-lam)*f.eval lam))=
       a*(-(beta b l i*f.eval (z l i)))*(z l i-lam)⁻¹
-    simp only [a,div_eq_mul_inv,mul_inv_rev]
+    simp only [a,div_eq_mul_inv,_root_.mul_inv_rev]
     ring
 
 /-- A row of the freely prescribable left map, expressed using the
@@ -485,7 +485,7 @@ theorem freeCoordinateRead_normalized
   unfold freeCoordinateRead
   simp only [hH,hL,mul_ite,mul_zero]
   rw [Finset.sum_eq_single b]
-  · simp only [if_pos rfl, mul_add, Finset.mul_sum]
+  · simp only [ite_true, mul_add, Finset.mul_sum]
     congr 1
     · ring
     · apply Finset.sum_congr rfl
@@ -501,18 +501,18 @@ section JointNormalized
 variable {S T : B → Type}
   [∀ b,Fintype (S b)] [∀ b,Fintype (T b)]
 
+omit [DecidableEq B] [DecidableEq L] [Fintype B] [Fintype L] in
 /-- The original assignment of one or two marked nodes per high
 group. Each normalized residue is one on its allocated slot and
 zero off that group's slots. All beta entries are chosen on the
 same triangular evaluation chart. -/
-omit [DecidableEq B] [DecidableEq L] [Fintype B] [Fintype L] in
 theorem exists_allocated_beta
     (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
     (e : (Sigma S) ↪ (L × Fin 2))
     (hxz : ∀ b k l i,x b k≠z l i) :
     ∃ beta : B → L → Fin 2 → ℂ,
       (∀ b (i : S b),
-        let u := e ⟨b,i⟩
+        let u := e ⟨b,i⟩;
         -(beta b u.1 u.2*(Lagrange.nodal Finset.univ (x b)).eval
           (z u.1 u.2))=1) ∧
       (∀ b l i,(∀ k : S b,e ⟨b,k⟩≠(l,i)) →
@@ -527,15 +527,16 @@ theorem exists_allocated_beta
     if ∃ k : S b,e ⟨b,k⟩=(l,i) then -((f b).eval (z l i))⁻¹ else 0
   refine ⟨beta,?_,?_⟩
   · intro b i
-    let u := e ⟨b,i⟩
+    let u := e ⟨b,i⟩;
     change -(beta b u.1 u.2*(f b).eval (z u.1 u.2))=1
-    have he : ∃ k : S b,e ⟨b,k⟩=(u.1,u.2) := ⟨i,by cases u; rfl⟩
+    have he : ∃ k : S b,e ⟨b,k⟩=(u.1,u.2) := ⟨i,rfl⟩
     rw [show beta b u.1 u.2=-((f b).eval (z u.1 u.2))⁻¹ from if_pos he,
       neg_mul,neg_neg,inv_mul_cancel₀ (hf b u.1 u.2)]
   · intro b l i h
     have he : ¬ ∃ k : S b,e ⟨b,k⟩=(l,i) := fun ⟨k,hk⟩ => h k hk
     rw [show beta b l i=0 from if_neg he,zero_mul,neg_zero]
 
+omit [DecidableEq L] in
 /-- Prescribe all normalized actual inverse columns simultaneously,
 with one common free-coordinate row. The family of columns may
 contain the two pole vectors or the actual donor vectors; their
@@ -549,7 +550,7 @@ theorem joint_normalized_read
     (hne : ∀ b i j,z (e ⟨b,i⟩).1 (e ⟨b,i⟩).2≠lam b j)
     (hc : ∀ b,Fintype.card (T b)=1+Fintype.card (S b))
     (hq : ∀ b (i : S b),
-      let u := e ⟨b,i⟩
+      let u := e ⟨b,i⟩;
       -(beta b u.1 u.2*(Lagrange.nodal Finset.univ (x b)).eval
         (z u.1 u.2))=1)
     (hzq : ∀ b l i,(∀ k : S b,e ⟨b,k⟩≠(l,i)) →
@@ -586,6 +587,7 @@ noncomputable def freeRow (z : L → Fin 2 → ℂ)
   | ⟨.inl b,j⟩ => if j.val=4 then a b else 0
   | ⟨.inr l,j⟩ => ∑ i : Fin 2,c l i*(z l i)^j.val
 
+omit [DecidableEq B] [DecidableEq L] in
 theorem freeRow_reads (z : L → Fin 2 → ℂ)
     (a : B → ℂ) (c : L → Fin 2 → ℂ) (v : Nodes B L → ℂ) :
     (∑ n : Nodes B L,freeRow z a c n*v n)=freeCoordinateRead z a c v := by
@@ -615,6 +617,7 @@ theorem freeRow_reads (z : L → Fin 2 → ℂ)
     intro j _
     ring
 
+omit [DecidableEq B] [DecidableEq L] [∀ b,Fintype (T b)] in
 /-- Assemble all selected free rows into the original projection
 matrix. The high rows and the prescribed high coefficient columns
 are unchanged; both low coefficient columns remain free. -/
@@ -640,10 +643,13 @@ theorem projection_of_readers
   refine ⟨F,?_,?_,?_⟩
   · rintro ⟨g,i⟩ b k hk
     rcases g with g|g
-    · simp [F,C,Matrix.add_apply]
-    · simp [F,C,Matrix.add_apply,freeRow,highNode,hk]
+    · change E _ _ + (0:ℂ) = _
+      exact add_zero _
+    · change E _ _ + (if k.val = 4 then a g b else 0) = _
+      rw [if_neg hk,add_zero]
   · intro b k n
-    simp [F,C,Matrix.add_apply]
+    change E _ _ + (0:ℂ) = _
+    exact add_zero _
   · intro l b j
     change ((E+C).mulVec (v b j)) ⟨.inr l,0⟩=_
     rw [Matrix.add_mulVec]
@@ -665,7 +671,7 @@ theorem joint_prescribed_projection
     (hne : ∀ b i j,z (e ⟨b,i⟩).1 (e ⟨b,i⟩).2≠lam b j)
     (hc : ∀ b,Fintype.card (T b)=1+Fintype.card (S b))
     (hq : ∀ b (i : S b),
-      let u := e ⟨b,i⟩
+      let u := e ⟨b,i⟩;
       -(beta b u.1 u.2*(Lagrange.nodal Finset.univ (x b)).eval
         (z u.1 u.2))=1)
     (hzq : ∀ b l i,(∀ k : S b,e ⟨b,k⟩≠(l,i)) →
@@ -698,7 +704,7 @@ theorem joint_prescribed_projection
       F o (rowIndex lengths 1 ⟨.inl b,k⟩)=
         (if o=⟨.inl b,k⟩ then 1 else 0) := by
     let j : Fin 5 := ⟨3*k.val,by have hk := k.isLt; omega⟩
-    have hn : rowIndex lengths 1 ⟨.inl b,k⟩=highNode b j := rfl
+    have hn : rowIndex lengths 1 ⟨.inl b,k⟩=highNode (L:=L) b j := rfl
     have hj : j.val≠4 := by
       change 3*k.val≠4
       omega
@@ -713,7 +719,7 @@ theorem joint_prescribed_projection
         change 3*i.val+1≠4
         have hi : i.val<1 := i.isLt
         omega
-      have he : colIndex lengths 1 ⟨.inl b,i⟩=highNode b k := rfl
+      have he : colIndex lengths 1 ⟨.inl b,i⟩=highNode (L:=L) b k := rfl
       rw [he,hfix o b k hk,← he]
       exact if_neg (row_ne_col lengths 1 o ⟨.inl b,i⟩)
     · exact Fin.elim0 i
@@ -723,7 +729,7 @@ theorem joint_prescribed_projection
       have hk : k.val≠4 := by
         change 3*i.val+2≠4
         omega
-      have he : oneIndex lengths 1 ⟨.inl b,i⟩=highNode b k := rfl
+      have he : oneIndex lengths 1 ⟨.inl b,i⟩=highNode (L:=L) b k := rfl
       rw [he,hfix o b k hk,← he]
       exact if_neg (row_ne_one lengths 1 o ⟨.inl b,i⟩)
     · exact Fin.elim0 i
@@ -738,6 +744,7 @@ theorem joint_prescribed_projection
 
 end JointNormalized
 
+omit [Fintype B] [Fintype L] [DecidableEq B] [DecidableEq L] in
 /-- The high terminal exponent 3s=3 (stored index 4) is not
 one of the prescribed moment columns. -/
 theorem high_final_ne_col (b : B) (i : Input (lengths (B:=B) (L:=L))) :
@@ -749,7 +756,7 @@ theorem high_final_ne_col (b : B) (i : Input (lengths (B:=B) (L:=L))) :
     have hn : 4=3*i.val+1 :=
       congrArg (fun q : Nodes B L => q.2.val) he
     omega
-  · exact Sum.noConfusion (congrArg Sigma.fst he)
+  · exact Fin.elim0 (show Fin 0 from i)
 
 /-- Actual left one-pole prescription at arbitrary fixed regular
 nodes and weights. Only the high final F columns are changed in
@@ -773,7 +780,7 @@ theorem prescribe_single_pole
         (if o=high lengths i then 1 else 0)) ∧
       ∀ l b, (F*V*diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹)*
         columns lengths 1 (nodes x z) (weights beta))
-        ⟨.inr l,0⟩ ⟨.inl b,0⟩=M l b := by
+        ⟨.inr l,0⟩ ⟨.inl b,(0 : Fin 1)⟩=M l b := by
   classical
   let a (b : B) := -(lam/(Lagrange.nodal Finset.univ (x b)).eval lam)
   have ha (b : B) : a b ≠ 0 := by
@@ -785,10 +792,10 @@ theorem prescribe_single_pole
   let W : Matrix (Nodes B L) (Input (lengths (B:=B) (L:=L))) ℂ :=
     V*diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹)*
       columns lengths 1 (nodes x z) (weights beta)
-  have hW (c b : B) : W (highNode c 4) ⟨.inl b,0⟩=
+  have hW (c b : B) : W (highNode c 4) ⟨.inl b,(0 : Fin 1)⟩=
       if c=b then a b else 0 := by
     change (V*diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹)*
-      columns lengths 1 (nodes x z) (weights beta)) (highNode c 4) ⟨.inl b,0⟩=_
+      columns lengths 1 (nodes x z) (weights beta)) (highNode c 4) ⟨.inl b,(0 : Fin 1)⟩=_
     rw [Matrix.mul_apply]
     simp only [Matrix.mul_diagonal,columns,Matrix.submatrix_apply,id_eq]
     change (∑ n : Nodes B L,V (highNode c 4) n*(nodes x z n-lam)⁻¹*
@@ -802,7 +809,7 @@ theorem prescribe_single_pole
   let C : Matrix (Output (lengths (B:=B) (L:=L))) B ℂ :=
     fun o b => match o.1 with
       | .inl _ => 0
-      | .inr l => (M l b-(E*W) ⟨.inr l,0⟩ ⟨.inl b,0⟩)/a b
+      | .inr l => (M l b-(E*W) ⟨.inr l,0⟩ ⟨.inl b,(0 : Fin 1)⟩)/a b
   let F := E+C*H
   have hHcol (b : B) (i : Input (lengths (B:=B) (L:=L))) :
       H b (colIndex lengths 1 i)=0 := if_neg (Ne.symm (high_final_ne_col b i))
@@ -840,18 +847,18 @@ theorem prescribe_single_pole
     exact hrow o (low lengths i)
   · intro o i
     exact hrow o (high lengths i)
-  · have hHW (c b : B) : (H*W) c ⟨.inl b,0⟩=
+  · have hHW (c b : B) : (H*W) c ⟨.inl b,(0 : Fin 1)⟩=
         if c=b then a b else 0 := by
       rw [Matrix.mul_apply]
       change (∑ n : Nodes B L,(if n=highNode c 4 then 1 else 0)*
-        W n ⟨.inl b,0⟩)=_
+        W n ⟨.inl b,(0 : Fin 1)⟩)=_
       rw [Finset.sum_eq_single (highNode c 4)]
-      · simp only [if_pos rfl,one_mul,hW]
+      · simp only [ite_true,one_mul,hW]
       · intro n _ hn
         simp [hn]
       · simp
     intro l b
-    have hprod : (C*(H*W)) ⟨.inr l,0⟩ ⟨.inl b,0⟩=
+    have hprod : (C*(H*W)) ⟨.inr l,0⟩ ⟨.inl b,(0 : Fin 1)⟩=
         C ⟨.inr l,0⟩ b*a b := by
       rw [Matrix.mul_apply]
       simp only [hHW,mul_ite,mul_zero]
@@ -862,15 +869,15 @@ theorem prescribe_single_pole
       · simp
     change (F*V*diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹)*
       columns lengths 1 (nodes x z) (weights beta))
-        ⟨.inr l,0⟩ ⟨.inl b,0⟩=_
+        ⟨.inr l,0⟩ ⟨.inl b,(0 : Fin 1)⟩=_
     have hF : F*V*diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹)*
         columns lengths 1 (nodes x z) (weights beta)=F*W := by
       simp only [W,Matrix.mul_assoc]
     rw [hF]
-    change ((E+C*H)*W) ⟨.inr l,0⟩ ⟨.inl b,0⟩=_
+    change ((E+C*H)*W) ⟨.inr l,0⟩ ⟨.inl b,(0 : Fin 1)⟩=_
     rw [Matrix.add_mul,Matrix.mul_assoc C H W,Matrix.add_apply,hprod]
-    change (E*W) ⟨.inr l,0⟩ ⟨.inl b,0⟩+
-      ((M l b-(E*W) ⟨.inr l,0⟩ ⟨.inl b,0⟩)/a b)*a b=_
+    change (E*W) ⟨.inr l,0⟩ ⟨.inl b,(0 : Fin 1)⟩+
+      ((M l b-(E*W) ⟨.inr l,0⟩ ⟨.inl b,(0 : Fin 1)⟩)/a b)*a b=_
     rw [div_mul_cancel₀ _ (ha b)]
     ring
 
@@ -901,6 +908,7 @@ noncomputable def evalPoly (x : N → ℂ) : Matrix N N R :=
   fun i j => MvPolynomial.X (i,j.1) *
     MvPolynomial.C ((x i)⁻¹*(x i)^j.2.val)
 
+omit [Fintype B] [Fintype L] [DecidableEq B] [DecidableEq L] in
 theorem eval_evalPoly (x : N → ℂ) (a : Params B L → ℂ) :
     (evalPoly x).map (MvPolynomial.eval a)=
       evaluation lengths 1 x (fun i g => a (i,g)) := by
@@ -910,9 +918,9 @@ theorem eval_evalPoly (x : N → ℂ) (a : Params B L → ℂ) :
   ring
 
 theorem low_insert_inverse :
-    (insertLow (B:=B) (L:=L)).transpose*insertLow=1 := by
+    (insertLow (B:=B) (L:=L)).transpose*insertLow (B:=B) (L:=L)=1 := by
   classical
-  ext l k
+  ext l k : 1
   rw [Matrix.mul_apply,Matrix.one_apply]
   change (∑ o : O,(if o=lowRow (B:=B) l then (1:R) else 0)*
       (if o=lowRow (B:=B) k then 1 else 0))=_
@@ -956,7 +964,7 @@ theorem support_pole_block
     funext n g
     rcases n with ⟨h,i⟩
     rcases h with h|h <;> rcases g with g|g <;>
-      simp [weights,beta,EvaluationChart.supportWeights]
+      simp [weights,beta,EvaluationChart.supportWeights,eq_comm]
   have hV' : V*chart X Z beta=1 := by
     rw [chart,hnodes,hweights]
     exact hV
@@ -1060,7 +1068,8 @@ theorem exists_fixed_single_pole_open
       diagonal (fun b => MvPolynomial.eval a₀ E.det*v b) := by
     rw [show K=H*W from rfl,Matrix.map_mul,hW a₀ V₀ hE₀,Matrix.mul_smul]
     ext c b
-    simp only [Matrix.smul_apply,smul_eq_mul,Matrix.mul_apply,Matrix.map_apply]
+    rw [Matrix.smul_apply,smul_eq_mul,Matrix.mul_apply]
+    simp only [Matrix.map_apply]
     have hsel : (∑ n : N, MvPolynomial.eval a₀ (H c n)*
         (V₀*diagonal (fun n => (x n-lam)⁻¹)*
           (evaluation lengths 1 x (fun i g => a₀ (i,g))).submatrix
@@ -1074,7 +1083,7 @@ theorem exists_fixed_single_pole_open
         simp [H,highTerminal,hne]
       · simp
     rw [hsel,hblock]
-    by_cases h : c=b <;> simp [Matrix.diagonal_apply,h]
+    by_cases h : c=b <;> simp [h]
   have hk₀ : MvPolynomial.eval a₀ K.det≠0 := by
     rw [RingHom.map_det,RingHom.mapMatrix_apply,hkmap,Matrix.det_diagonal]
     exact Finset.prod_ne_zero_iff.mpr (fun b _ => mul_ne_zero hd₀ (hv b))
@@ -1120,7 +1129,12 @@ theorem exists_fixed_single_pole_open
       (MvPolynomial.eval a₀ E.det*MvPolynomial.eval a₀ K.det) •
         FiniteDeformation.stack (F₀*V₀) (F₀*V₀*diagonal x) := by
     rw [LeftRankOpen.eval_prescribedStackPoly E Fnum x a₀ V₀ hE₀,
-      hFnum,Matrix.smul_mul,Matrix.smul_mul]
+      hFnum]
+    have hmul (A B : Matrix N N ℂ) :
+        ((MvPolynomial.eval a₀ K.det • F₀)*A)*B =
+          MvPolynomial.eval a₀ K.det • (F₀*A*B) := by
+      rw [Matrix.smul_mul, Matrix.smul_mul]
+    rw [hmul V₀ (diagonal x), Matrix.smul_mul]
     have hS : FiniteDeformation.stack
         (MvPolynomial.eval a₀ K.det • (F₀*V₀))
         (MvPolynomial.eval a₀ K.det • (F₀*V₀*diagonal x))=
@@ -1175,6 +1189,7 @@ theorem exists_fixed_single_pole_open
         simp [T,J,insertLow,hne]
       · simp
     change _=M l b at he'
+    simp only [Matrix.map_apply] at he'
     rw [hselect] at he'
     simpa only [Matrix.mul_assoc] using he'
 

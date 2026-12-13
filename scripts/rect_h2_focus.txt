@@ -1,14 +1,11 @@
-# Strict source checks: do not repeat unchanged, already passed modules.
-# PathDimensions passed run 49083632491; SharedColumnOpen passed 49084345711.
-# AdjacentWidth passed 49085285578.
-# PaperAssembly, GroupedPathKernel and the previous CastlingIdentity snapshot
-# (blob dcc28af759278f8a8af66354a212f563666e8aa5) passed run 49089099390.
-# GenericRankOpen and CastlingIdentity passed run 49092336775.
-# Check the corrected common pole, both rank opens and downstream assembly.
-PolynomialRightChart
-RegularRightChart
-ActualGenericCompletion
-SharedWeightOpen
-LeftRankOpen
-PoleInterpolation
+# Run 49095574329 passed PolynomialRightChart, RegularRightChart,
+# ActualGenericCompletion, SharedWeightOpen, LeftRankOpen and PoleInterpolation.
+# Its first remaining build failure was PoleQuartic, imported by the endpoint.
+AdjacentSeeds
+PoleQuartic
+PoleFinitePerturbation
+TriangularPoleInterpolation
+TriangularRightChart
+TriangularLeftChart
+AlignedSingleProduct
 DenseSupportWitness

@@ -27,10 +27,10 @@ theorem rank_persists (A : ℂ → Matrix I J ℂ)
   classical
   obtain ⟨B,hB⟩ := GenericRankOpen.rank_compression (A 0)
   obtain ⟨C,hC⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp hB
-  have hm : ContinuousAt (fun t : ℂ => B*A t*C) 0 :=
-    (continuousAt_const.mul hc).mul continuousAt_const
-  have hd : ContinuousAt (fun t : ℂ => (B*A t*C).det) 0 :=
-    (continuous_id.matrix_det.continuousAt).comp 0 hm
+  have hd : ContinuousAt (fun t : ℂ => (B*A t*C).det) 0 := by
+    have h : Continuous (fun M : Matrix I J ℂ => (B * M * C).det) :=
+      ((continuous_const.matrix_mul continuous_id).matrix_mul continuous_const).matrix_det
+    exact h.continuousAt.comp hc
   have hd0 : (B*A 0*C).det ≠ 0 := by
     rw [hC,Matrix.det_one]
     exact one_ne_zero
@@ -120,7 +120,7 @@ theorem separated_right_rank (M : P → G → A → ℂ)
     intro p
     change ContinuousAt (fun t : ℂ => ∑ i : P,
       M i q.1 p.1*rightValue f lam beta (z t) i q.2 p.2) 0
-    apply continuousAt_finsetSum
+    apply tendsto_finsetSum
     intro i _
     exact continuousAt_const.mul (hright i q.2 p.2)
   have hreg1 : ∀ᶠ t in 𝓝 (0 : ℂ), ∀ l,z t l ≠ 0 := by
@@ -139,7 +139,7 @@ theorem separated_right_rank (M : P → G → A → ℂ)
     apply Filter.eventually_all.mpr
     intro l
     exact ((f b).continuous.comp (hz l)).continuousAt.eventually_ne
-      (by rw [hzbase]; exact hf0 b)
+      (by simp only [Function.comp_apply, hzbase]; exact hf0 b)
   have hreg : ∀ᶠ t in 𝓝 (0 : ℂ),
       (∀ l,z t l ≠ 0) ∧ (∀ l i,z t l ≠ lam i) ∧
         (∀ b l,(f b).eval (z t l) ≠ 0) :=
@@ -195,6 +195,7 @@ theorem rank_with_separation (N : ℂ → Matrix I J ℂ)
   by_cases hx : x i=x j
   · apply hsep i j hx
     have hm : t*slope i=t*slope j := by
+      change x i + t * slope i = x j + t * slope j at he
       rw [hx] at he
       exact add_left_cancel he
     exact mul_left_cancel₀ ht hm
@@ -259,7 +260,7 @@ theorem moving_right_rank (M : P → G → A → ℂ)
     intro p
     change ContinuousAt (fun t : ℂ => ∑ i : P,
       M i q.1 p.1*rightValue f (lam t) beta (z t) i q.2 p.2) 0
-    apply continuousAt_finsetSum
+    apply tendsto_finsetSum
     intro i _
     exact continuousAt_const.mul (hright i q.2 p.2)
   have hreg1 : ∀ᶠ t in 𝓝 (0 : ℂ),∀ l,z t l ≠ 0 := by
@@ -276,14 +277,14 @@ theorem moving_right_rank (M : P → G → A → ℂ)
     apply Filter.eventually_all.mpr
     intro l
     exact ((f b).continuous.comp (hz l)).continuousAt.eventually_ne
-      (by rw [hzbase]; exact hf0 b)
+      (by simp only [Function.comp_apply, hzbase]; exact hf0 b)
   have hreg4 : ∀ᶠ t in 𝓝 (0 : ℂ),∀ b i,(f b).eval (lam t i) ≠ 0 := by
     apply Filter.eventually_all.mpr
     intro b
     apply Filter.eventually_all.mpr
     intro i
     exact ((f b).continuous.comp (hl i)).continuousAt.eventually_ne
-      (by rw [hlbase]; exact hflam b i)
+      (by simp only [Function.comp_apply, hlbase]; exact hflam b i)
   let x : L ⊕ P → ℂ := Sum.elim (fun _ => z0) lam0
   let s : L ⊕ P → ℂ := Sum.elim sl sp
   have hsep : ∀ i j,x i=x j → s i=s j → i=j := by

@@ -13,7 +13,7 @@ open scoped BigOperators
 
 variable {B L : Type}
 
-def lengths : B ⊕ L → ℕ := Sum.elim (fun _ => 1) (fun _ => 0)
+abbrev lengths : B ⊕ L → ℕ := Sum.elim (fun _ => 1) (fun _ => 0)
 
 abbrev Nodes (B L : Type) := Index (lengths (B:=B) (L:=L)) 0
 
@@ -77,7 +77,8 @@ theorem low_action (x : B → Fin 4 → ℂ) (z : L → ℂ)
   have h : (∑ k : L,∑ j : Fin 1,(if k=l then (1:ℂ) else 0)*(z l)⁻¹*
       (z l)^j.val*v ⟨.inr k,j⟩)=(z l)⁻¹*v (lowNode l) := by
     rw [Finset.sum_eq_single l]
-    · simp [Fin.sum_univ_one,lowNode]
+    · simp [lowNode]
+      exact Or.inl rfl
     · intro k _ hne
       simp [hne]
     · simp
@@ -117,7 +118,7 @@ theorem chart_injective (x : B → Fin 4 → ℂ) (z : L → ℂ)
   rcases n with ⟨b,i⟩
   rcases b with b|l
   · exact hhigh b i
-  · have he : i=0 := Subsingleton.elim _ _
+  · have he : i=0 := Subsingleton.elim (α := Fin 1) _ _
     subst i
     exact hlow l
 
@@ -175,7 +176,7 @@ theorem inverse_pole_entry (x : B → Fin 4 → ℂ) (z : L → ℂ)
     rcases n with ⟨c,i⟩
     rcases c with c|k
     · change (chart x z beta).mulVec v (highNode c i)=rhs (highNode c i)
-      rw [high_action,hrow]
+      rw [high_action x z beta v c i,hrow]
       by_cases he : c=b
       · subst c
         rw [if_pos rfl]
@@ -183,14 +184,14 @@ theorem inverse_pole_entry (x : B → Fin 4 → ℂ) (z : L → ℂ)
           high_at_node (x b) (hx b) lam i
         rw [H]
         change (x b i)⁻¹*(x b i/(x b i-lam))=
-          (x b i-lam)⁻¹*((1:ℂ)*(x b i)⁻¹*(x b i)^1)
+          (x b i-lam)⁻¹*((if b=b then (1:ℂ) else 0)*(x b i)⁻¹*(x b i)^1)
+        rw [if_pos rfl]
         field_simp [hx0 b i,sub_ne_zero.mpr (hxl b i)]
-        all_goals ring
       · rw [if_neg he,mul_zero]
         change 0=(x c i-lam)⁻¹*
           ((if b=c then (1:ℂ) else 0)*(x c i)⁻¹*(x c i)^1)
         simp [Ne.symm he]
-    · have hi : i=0 := Subsingleton.elim _ _
+    · have hi : i=0 := Subsingleton.elim (α := Fin 1) _ _
       subst i
       change (chart x z beta).mulVec v (lowNode k)=rhs (lowNode k)
       rw [low_action]
@@ -232,14 +233,16 @@ theorem selected_pole_entry (x : B → Fin 4 → ℂ) (z : L → ℂ)
     (b : B) (l : L) :
     let f := Lagrange.nodal Finset.univ (x b)
     (projection lengths 0 V * diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹) *
-      columns lengths 0 (nodes x z) (weights beta)) ⟨.inr l,0⟩ ⟨.inl b,0⟩ =
+      columns lengths 0 (nodes x z) (weights beta)) ⟨.inr l,0⟩ ⟨.inl b,(0 : Fin 1)⟩ =
       beta b l*lam*f.eval (z l)/((z l-lam)*f.eval lam) := by
   dsimp only
   rw [Matrix.mul_apply]
   simp only [Matrix.mul_diagonal,projection,columns,Matrix.submatrix_apply,id_eq]
   change (∑ n : Nodes B L,V (lowNode l) n*(nodes x z n-lam)⁻¹*
       chart x z beta n (highNode b 1))=_
-  simp_rw [mul_assoc]
+  simp_rw [show ∀ n, V (lowNode l) n*(nodes x z n-lam)⁻¹*
+      chart x z beta n (highNode b 1) = V (lowNode l) n*((nodes x z n-lam)⁻¹*
+      chart x z beta n (highNode b 1)) from fun n => mul_assoc _ _ _]
   exact inverse_pole_entry x z beta V hV hx hx0 hz0 lam hxl hzl b l
 
 /-- Original f1228468 §3, floor zero and one pole: the actual extra
@@ -261,7 +264,7 @@ theorem prescribe_single_pole
           (projection lengths 0 V *
             diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹) *
             columns lengths 0 (nodes x z) (weights beta))
-              ⟨.inr l,0⟩ ⟨.inl b,0⟩=M b l := by
+              ⟨.inr l,0⟩ ⟨.inl b,(0 : Fin 1)⟩=M b l := by
   classical
   let f (b : B) := Lagrange.nodal Finset.univ (x b)
   have hf (b : B) : (f b).eval lam ≠ 0 := by
@@ -319,7 +322,7 @@ theorem actual_rank_of_coalesced (M : P → G → A → ℂ)
               (projection lengths 0 V*
                 diagonal (fun n : Nodes B L => (nodes x z n-lam i)⁻¹)*
                 columns lengths 0 (nodes x z) (weights beta))
-                ⟨.inr p.2,0⟩ ⟨.inl q.2,0⟩) :
+                ⟨.inr p.2,0⟩ ⟨.inl q.2,(0 : Fin 1)⟩) :
             Matrix (G × B) (A × L) ℂ).rank := by
   classical
   choose x hx hroot hf using fun b => PoleQuartic.quartic_as_nodal
@@ -339,6 +342,7 @@ theorem actual_rank_of_coalesced (M : P → G → A → ℂ)
     intro a b he
     apply (Fintype.equivFin L).injective
     apply Fin.ext
+    dsimp [slope] at he
     exact_mod_cast he
   obtain ⟨z,hz,hznon,hzl,hfz,hr⟩ :=
     PoleFinitePerturbation.separated_right_rank M f lam beta z0 hz0 hzlam
@@ -365,7 +369,7 @@ theorem actual_rank_of_coalesced (M : P → G → A → ℂ)
     · exact (hxz h j g he.symm).elim
     · have hgh : g=h := hz he
       subst h
-      have hij : i=j := Subsingleton.elim _ _
+      have hij : i=j := Subsingleton.elim (α := Fin 1) _ _
       subst j
       rfl
   refine ⟨x,z,V,hnodes,?_,?_,hV,?_⟩
@@ -382,7 +386,7 @@ theorem actual_rank_of_coalesced (M : P → G → A → ℂ)
             (projection lengths 0 V*
               diagonal (fun n : Nodes B L => (nodes x z n-lam i)⁻¹)*
               columns lengths 0 (nodes x z) (weights beta))
-              ⟨.inr p.2,0⟩ ⟨.inl q.2,0⟩) :
+              ⟨.inr p.2,0⟩ ⟨.inl q.2,(0 : Fin 1)⟩) :
           Matrix (G × B) (A × L) ℂ)=
         PoleFinitePerturbation.repairMatrix M f lam beta z := by
     ext q p
@@ -390,7 +394,7 @@ theorem actual_rank_of_coalesced (M : P → G → A → ℂ)
       (projection lengths 0 V*
         diagonal (fun n : Nodes B L => (nodes x z n-lam i)⁻¹)*
         columns lengths 0 (nodes x z) (weights beta))
-        ⟨.inr p.2,0⟩ ⟨.inl q.2,0⟩)=_
+        ⟨.inr p.2,0⟩ ⟨.inl q.2,(0 : Fin 1)⟩)=_
     unfold PoleFinitePerturbation.repairMatrix
     apply Finset.sum_congr rfl
     intro i _

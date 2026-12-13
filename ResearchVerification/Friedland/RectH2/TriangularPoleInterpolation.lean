@@ -18,15 +18,8 @@ assumption that the interpolant has degree exactly three. -/
 theorem eval_fin_le (m : ℕ) (P : Polynomial ℂ)
     (hd : P.natDegree+1 ≤ m) (z : ℂ) :
     (∑ j : Fin m, P.coeff j.val*z^j.val) = P.eval z := by
-  rw [Finset.sum_fin_eq_sum_range,Polynomial.eval_eq_sum_range]
-  symm
-  apply Finset.sum_subset
-  · exact Finset.range_mono hd
-  · intro j hj hnot
-    have hlt : P.natDegree < j := by
-      simp only [Finset.mem_range,not_lt] at hnot
-      omega
-    rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt,zero_mul]
+  rw [Polynomial.eval_eq_sum_range' (show P.natDegree < m from hd)]
+  exact Fin.sum_univ_eq_sum_range (fun i => P.coeff i*z^i) m
 
 /-- Row-scaled interpolation of x/(x-lambda) on the actual
 high group, for either exponent range (four right or five left nodes). -/
@@ -48,7 +41,7 @@ theorem pole_degree {m : ℕ} (x : Fin m → ℂ) (hx : Function.Injective x)
 theorem pole_at_node {m : ℕ} (x : Fin m → ℂ) (hx : Function.Injective x)
     (lam : ℂ) (i : Fin m) :
     (poleInterpolant x lam).eval (x i) = x i/(x i-lam) :=
-  Lagrange.eval_interpolate_at_node hx.injOn (Finset.mem_univ i)
+  Lagrange.eval_interpolate_at_node (fun j => x j/(x j-lam)) hx.injOn (Finset.mem_univ i)
 
 /-- Original row-scaled identity. It holds for any positive number
 of high nodes. The original n+1 distinct evaluations of a polynomial
@@ -73,7 +66,7 @@ theorem pole_identity {m : ℕ} (hm : 0 < m)
   have hPd : P.natDegree ≤ m-1 := pole_degree x hx lam
   have hmul : ((Polynomial.X-Polynomial.C lam)*P).natDegree ≤ m :=
     Polynomial.natDegree_mul_le.trans (by rw [Polynomial.natDegree_X_sub_C]; omega)
-  have hX : (Polynomial.X : Polynomial ℂ).natDegree ≤ m := by simpa using hm
+  have hX : (Polynomial.X : Polynomial ℂ).natDegree ≤ m := by rw [Polynomial.natDegree_X]; omega
   have hsub : ((Polynomial.X-Polynomial.C lam)*P-Polynomial.X).natDegree ≤ m :=
     (Polynomial.natDegree_sub_le _ _).trans (max_le hmul hX)
   have hconst : (Polynomial.C (lam/f.eval lam)*f).natDegree ≤ m :=
@@ -166,7 +159,8 @@ theorem pole_top_five (x : Fin 5 → ℂ) (hx : Function.Injective x)
   rw [sub_mul,Polynomial.coeff_sub,Polynomial.coeff_X_mul P 4,
     Polynomial.coeff_C_mul,hp5,mul_zero,sub_zero,
     Polynomial.coeff_sub,Polynomial.coeff_C_mul,hf5,mul_one] at H
-  have hx5 : (Polynomial.X : Polynomial ℂ).coeff 5=0 := by simp
+  have hx5 : (Polynomial.X : Polynomial ℂ).coeff 5=0 :=
+    Polynomial.coeff_eq_zero_of_natDegree_lt (by simp)
   rw [hx5,zero_sub] at H
   exact H
 

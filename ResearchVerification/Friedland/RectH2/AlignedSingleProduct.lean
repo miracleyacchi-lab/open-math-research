@@ -343,7 +343,7 @@ theorem exists_regular_right_pole (lam : ℂ) (hlam : lam≠0)
     rcases q with ⟨g,i⟩
     rcases g with b|d
     · rfl
-    · have h : i=0 := Subsingleton.elim _ _
+    · have h : i=0 := Subsingleton.elim (α := Fin 1) _ _
       subst i
       rfl
   let p : Param t → ℂ := Sum.elim (TriangularRightChart.nodes x z)
@@ -400,7 +400,7 @@ theorem aligned_repair_rank_witness
     funext q
     rcases q with ⟨g,⟨b,i⟩⟩
     rcases b with b|d
-    · have hi : i=(0:Fin 1) := Subsingleton.elim _ _
+    · have hi : i=(0:Fin 1) := Subsingleton.elim (α := Fin 1) _ _
       subst i
       change (alignedLeft f*X.val*actualPoleMoment t p lam) g
         (highInput (G:=D) b)=Y (g,highInput (G:=D) b)
@@ -420,7 +420,7 @@ theorem aligned_repair_rank_witness
               (highInput (G:=D) b)=if d=h b then 1 else 0 := hM b d
         simp_rw [he]
         rw [Finset.sum_eq_single (h b)]
-        · simpa only [if_pos rfl,mul_one] using hZ g b
+        · simpa only [ite_true,mul_one] using hZ g b
         · intro d _ hd
           simp [hd]
         · simp
@@ -430,11 +430,11 @@ theorem aligned_repair_rank_witness
     · exact Fin.elim0 i
   have hR := R.finrank_range_add_finrank_ker
   have hI : Fintype.card (Input t)=Fintype.card B := by
-    simp [Input,binaryLength,Fintype.card_sigma,Fintype.card_sum]
+    simp [Input,binaryLength,Fintype.card_sigma]
   rw [LinearMap.range_eq_top.mpr hsurj,finrank_top,
     Module.finrank_fintype_fun_eq_card,Fintype.card_prod,hI,
     floor_zero_residual_dimension] at hR
-  exact ⟨p,hp,by omega⟩
+  exact ⟨p,hp,by rw [← hR, Nat.add_sub_cancel_left]⟩
 
 /-- Close the right-hand scalar-test obligation for all aligned
 floor-zero sizes satisfying the original residual dimension budget.
@@ -450,7 +450,7 @@ theorem aligned_actual_scalar_tests
           (∀ n,ell n (canonicalColumns s t p n X)=0) → X=0 := by
   apply exists_actual_pole_scalar_tests s t (alignedLeft f) lam
   · intro g k
-    rcases g with a|g <;> rcases k with b|d <;> decide
+    rcases g with a|g <;> rcases k with b|d <;> simp [binaryLength]
   · obtain ⟨p,hp,hdim⟩ := aligned_repair_rank_witness f h hf hh lam hlam
     refine ⟨p,hp,?_⟩
     rw [hdim]
@@ -541,7 +541,8 @@ theorem spans_of_aligned_chart
     intro X hX
     apply Subtype.ext
     exact hell X.val (LinearMap.mem_ker.mp X.property) hX
-  obtain ⟨a,ha,hsep⟩ := exists_indexed_weights_with_open e
+  let : Module.Free ℂ K := Module.Free.of_divisionRing ℂ K
+  obtain ⟨a,ha,hsep⟩ := exists_indexed_weights_with_open (E:=↥K) (G:=A ⊕ G) e
     (Module.finBasis ℂ K) C ell hC Q hQ
   obtain ⟨V,F,hV,hfix,hr,hM⟩ := hopen _ ha
   let alpha := LeftRankOpen.leftAlpha s e a
@@ -571,7 +572,7 @@ theorem spans_of_aligned_chart
       P (lowOutput (A:=A) g) i=alignedLeft f g i := by
     rcases i with ⟨k,j⟩
     rcases k with k|k
-    · have hj : j=(0:Fin 1) := Subsingleton.elim _ _
+    · have hj : j=(0:Fin 1) := Subsingleton.elim (α:=Fin 1) _ _
       subst j
       have he := hM g k
       change P (lowOutput (A:=A) g) (highInput (G:=G) k)=M g k at he
@@ -584,7 +585,7 @@ theorem spans_of_aligned_chart
           exact Sum.inl.inj (congrArg (fun i : Input s => i.1) hk')
         · rintro rfl
           rfl
-      rw [hk]
+      simp only [hk]
     · exact Fin.elim0 j
   let C0 : Matrix (Output s) (Input t) ℂ →ₗ[ℂ] (G × B → ℂ) := {
     toFun := fun Y q => Y (lowOutput (A:=A) q.1) (highInput (G:=D) q.2)
@@ -614,7 +615,7 @@ theorem spans_of_aligned_chart
       funext q
       rcases q with ⟨g,⟨k,j⟩⟩
       rcases k with k|k
-      · have hj : j=(0:Fin 1) := Subsingleton.elim _ _
+      · have hj : j=(0:Fin 1) := Subsingleton.elim (α:=Fin 1) _ _
         subst j
         have H := congrFun hRepair (g,k)
         change (P*X*actualPoleMoment t p lam) (lowOutput (A:=A) g)
@@ -624,8 +625,10 @@ theorem spans_of_aligned_chart
         have hprod : (P*X*actualPoleMoment t p lam) (lowOutput (A:=A) g)
             (highInput (G:=D) k)=
             (alignedLeft f*X*actualPoleMoment t p lam) g (highInput (G:=D) k) := by
-          rw [Matrix.mul_assoc,Matrix.mul_assoc,Matrix.mul_apply,Matrix.mul_apply]
-          simp only [hP]
+          rw [Matrix.mul_assoc P X,Matrix.mul_assoc (alignedLeft f) X]
+          apply Finset.sum_congr rfl
+          intro i _
+          exact congrArg (fun y : ℂ => y*(X*actualPoleMoment t p lam) i (highInput (G:=D) k)) (hP g i)
         rwa [← hprod]
       · exact Fin.elim0 j
     let YK : K := ⟨Y,LinearMap.mem_ker.mpr hR⟩

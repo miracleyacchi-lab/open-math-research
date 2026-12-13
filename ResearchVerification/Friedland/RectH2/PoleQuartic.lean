@@ -296,6 +296,7 @@ theorem quartic_as_nodal (f : Polynomial ℂ)
   refine ⟨x,hi,hr,?_⟩
   have he : f.degree=(4:WithBot ℕ) := by
     rw [Polynomial.degree_eq_natDegree hm.ne_zero,hd]
+    rfl
   apply Polynomial.eq_of_degree_le_of_eval_index_eq
     (s:=Finset.univ) (v:=x) hi.injOn
   · simp [Lagrange.degree_nodal]
