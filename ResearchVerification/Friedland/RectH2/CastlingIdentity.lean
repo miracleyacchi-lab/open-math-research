@@ -88,6 +88,76 @@ theorem reflected_outer_cut (W N n F H d e : ℤ)
     rw [min_eq_right h',min_eq_right h₂]
     exact h₁
 
+/-- The augmented map used in the finite cofactor transfer has
+image I + ker A. Apply the already proved fixed castling identity
+to this subspace, rather than constructing a quotient basis again. -/
+theorem augmented_range_rank [FiniteDimensional ℂ E]
+    (A : E →ₗ[ℂ] F) (I : Submodule ℂ E) :
+    finrank ℂ ↥(I ⊔ LinearMap.ker A) =
+      finrank ℂ (LinearMap.range (A.domRestrict I)) +
+        finrank ℂ (LinearMap.ker A) := by
+  let J : Submodule ℂ E := I ⊔ LinearMap.ker A
+  have hzero : J.mkQ.domRestrict (LinearMap.ker A) = 0 := by
+    ext x
+    change J.mkQ x.val = 0
+    apply LinearMap.mem_ker.mp
+    rw [Submodule.ker_mkQ]
+    exact (le_sup_right : LinearMap.ker A ≤ J) x.property
+  have hRange : LinearMap.range (A.domRestrict J) =
+      LinearMap.range (A.domRestrict I) := by
+    ext y
+    constructor
+    · rintro ⟨v,rfl⟩
+      obtain ⟨a,ha,b,hb,he⟩ := Submodule.mem_sup.mp v.property
+      refine ⟨⟨a,ha⟩,?_⟩
+      change A a = A v.val
+      rw [← he,map_add,LinearMap.mem_ker.mp hb,add_zero]
+    · rintro ⟨v,rfl⟩
+      exact ⟨⟨v.val,(le_sup_left : I ≤ J) v.property⟩,rfl⟩
+  have h := fixed_rank_identity A J
+  rw [hRange,hzero,LinearMap.range_zero,finrank_bot,add_zero] at h
+  exact h.symm
+
+section FiniteCofactors
+open Matrix
+variable {N D M : Type} [Fintype N] [Fintype D] [DecidableEq D]
+
+/-- The original structured relation-space construction, with the
+denominator cleared by the adjugate. This expression works over
+the polynomial ring as well as at any complex specialization. -/
+noncomputable def cofactorRows {R : Type} [CommRing R]
+    (K : Matrix N D R) (J : Matrix D N R) (S : Matrix M N R) :
+    Matrix M N R :=
+  (J*K).det • S - S*K*(J*K).adjugate*J
+
+/-- Each cofactor row annihilates the given relation matrix, including
+at singular parameter values. No rational inverse or genericity is
+required for the identity. -/
+theorem cofactorRows_mul {R : Type} [CommRing R]
+    (K : Matrix N D R) (J : Matrix D N R) (S : Matrix M N R) :
+    cofactorRows K J S * K = 0 := by
+  have h : (S*K*(J*K).adjugate*J)*K =
+      (J*K).det • (S*K) := by
+    calc
+      _ = (S*K)*((J*K).adjugate*(J*K)) := by
+        simp only [Matrix.mul_assoc]
+      _ = _ := by rw [Matrix.adjugate_mul,Matrix.mul_smul,Matrix.mul_one]
+  rw [cofactorRows,Matrix.sub_mul,Matrix.smul_mul,h,sub_self]
+
+/-- At the explicit Vandermonde witness the chosen minor is one
+and the original rows are already annihilating. The cofactor
+family therefore specializes to that very same witness. -/
+theorem cofactorRows_at_witness {R : Type} [CommRing R]
+    (K : Matrix N D R) (J : Matrix D N R) (S : Matrix M N R)
+    (hS : S*K=0) (hJ : (J*K).det=1) :
+    cofactorRows K J S = S := by
+  rw [cofactorRows,hS,hJ,one_smul,Matrix.zero_mul,Matrix.zero_mul,sub_zero]
+
+end FiniteCofactors
+
+#print axioms augmented_range_rank
+#print axioms cofactorRows_mul
+#print axioms cofactorRows_at_witness
 #print axioms intersectionEquiv
 #print axioms fixed_rank_identity
 #print axioms fixed_castling
