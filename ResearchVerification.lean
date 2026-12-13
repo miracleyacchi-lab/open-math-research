@@ -3218,3 +3218,5 @@ import ResearchVerification.Friedland.RectH2.TriangularRightChart
 import ResearchVerification.Friedland.RectH2.TriangularLeftChart
 import ResearchVerification.Friedland.RectH2.BinaryDetector
 import ResearchVerification.Friedland.RectH2.DirectCapacity
+import ResearchVerification.Friedland.RectH2.FourierUncrossing
+import ResearchVerification.Friedland.RectH2.FourierMinor
