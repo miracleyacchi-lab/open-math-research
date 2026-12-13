@@ -192,7 +192,7 @@ theorem fourAt_endpoints (k u G H c : ℤ)
           fourAt_middle k u G H d (hl2.trans hld) hdb]
         have hh := quadratic_endpoints l c d
           (4*(2*G-1)-4*k+2*H) (4*H*(k+2*u)-3*H^2) hlc hcd
-        exact hh
+        simpa only [sub_eq_add_neg, add_assoc] using hh
       have hright : fourAt k u G H d ≤ fourAt k u G H r := by
         by_cases hrb : r ≤ b
         · have hd : d=r := min_eq_left hrb
