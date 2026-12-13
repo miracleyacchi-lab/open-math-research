@@ -125,7 +125,7 @@ theorem mixed_actual (C : Chart D b) (v : Fin (nb a h+nc a h) → K)
   simp_rw [test_actual C v hv]
   unfold pairEval
   have e (s l : LA h) := restore D b (formOf v) C.U C.left r s l
-  conv_rhs => simp_rw [e]
+  simp_rw [e]
   simp only [Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
