@@ -85,11 +85,11 @@ theorem exists_kernel_dimension (a d g b : ℕ)
   have hf : Function.Injective f := by
     intro i j hij
     apply Fin.ext
-    exact congrArg Fin.val hij
+    exact congrArg (fun k : Fin a => k.val) hij
   have hh : Function.Injective h := by
     intro i j hij
     apply Fin.ext
-    exact congrArg Fin.val hij
+    exact congrArg (fun k : Fin d => k.val) hij
   obtain ⟨L,R,hs⟩ := exists_surjective_bridge f h hf hh
   refine ⟨L,R,hs,?_⟩
   have H := (bridge L R).finrank_range_add_finrank_ker
@@ -115,6 +115,7 @@ theorem aligned_budget (b T q p : ℕ)
   have hAG := h.positive_a0
   unfold a0 at hAG
   have hga : (G b q).toNat≤(A b q).toNat := by omega
+  have hBD : B T p ≤ D T p := ha.2.2
   have hbd : (B T p).toNat≤(D T p).toNat := by omega
   have hmul : (G b q).toNat*(B T p).toNat≤
       (A b q).toNat*(D T p).toNat := Nat.mul_le_mul hga hbd
