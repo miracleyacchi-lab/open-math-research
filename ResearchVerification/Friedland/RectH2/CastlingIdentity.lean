@@ -686,6 +686,156 @@ theorem initialFullU_rank (d : ℕ) {G : Type}
 
 end InitialColumnRanks
 
+section ColumnwiseTransfer
+open Matrix
+open scoped BigOperators
+
+/-- Left multiplication by one actual matrix on every column. -/
+def columnLift {R I J F : Type} [Zero R] [DecidableEq F]
+    (A : Matrix I J R) : Matrix (I × F) (J × F) R :=
+  fun i j => if i.2=j.2 then A i.1 j.1 else 0
+
+theorem columnLift_mulVec_apply {R I J F : Type} [Semiring R]
+    [Fintype J] [Fintype F] [DecidableEq F]
+    (A : Matrix I J R) (v : J × F → R) (i : I) (f : F) :
+    (columnLift (F:=F) A).mulVec v (i,f) =
+      A.mulVec (fun j => v (j,f)) i := by
+  simp [columnLift,Matrix.mulVec,dotProduct,Fintype.sum_prod_type,ite_mul]
+
+/-- Actual columnwise kernel/image equality in the original transfer. -/
+theorem columnLift_range_eq_ker {I N D F : Type}
+    [Fintype N] [Fintype D] [Fintype F] [DecidableEq F]
+    (W : Matrix I N ℂ) (K : Matrix N D ℂ)
+    (hK : LinearMap.range K.mulVecLin = LinearMap.ker W.mulVecLin) :
+    LinearMap.range (columnLift (F:=F) K).mulVecLin =
+      LinearMap.ker (columnLift (F:=F) W).mulVecLin := by
+  classical
+  ext v
+  constructor
+  · rintro ⟨u,rfl⟩
+    apply LinearMap.mem_ker.mpr
+    funext a
+    rcases a with ⟨i,f⟩
+    change (columnLift (F:=F) W).mulVec
+      ((columnLift (F:=F) K).mulVec u) (i,f)=0
+    rw [columnLift_mulVec_apply]
+    have hv : (fun n => (columnLift (F:=F) K).mulVec u (n,f)) =
+        K.mulVec (fun d => u (d,f)) := by
+      funext n
+      exact columnLift_mulVec_apply K u n f
+    rw [hv]
+    have hm : K.mulVec (fun d => u (d,f)) ∈ LinearMap.ker W.mulVecLin := by
+      rw [← hK]
+      exact ⟨fun d => u (d,f),rfl⟩
+    exact congrFun (LinearMap.mem_ker.mp hm) i
+  · intro hv
+    have hv0 : (columnLift (F:=F) W).mulVec v=0 :=
+      LinearMap.mem_ker.mp hv
+    have hex (f : F) : ∃ u : D → ℂ, K.mulVec u = fun n => v (n,f) := by
+      have hm : (fun n => v (n,f)) ∈ LinearMap.ker W.mulVecLin := by
+        apply LinearMap.mem_ker.mpr
+        funext i
+        change W.mulVec (fun n => v (n,f)) i=0
+        have hh := congrFun hv0 (i,f)
+        rwa [columnLift_mulVec_apply] at hh
+      rw [← hK] at hm
+      exact hm
+    choose u hu using hex
+    refine ⟨fun a => u a.2 a.1,?_⟩
+    funext a
+    rcases a with ⟨n,f⟩
+    change (columnLift (F:=F) K).mulVec
+      (fun a => u a.2 a.1) (n,f)=v (n,f)
+    rw [columnLift_mulVec_apply]
+    exact congrFun (hu f) n
+
+/-- The relation variables in all columns are independent when the
+original relation matrix has full column rank. -/
+theorem columnLift_rank_of_full_width {I J F : Type}
+    [Fintype I] [Fintype J] [Fintype F] [DecidableEq F]
+    (A : Matrix I J ℂ) (hA : A.rank=Fintype.card J) :
+    (columnLift (F:=F) A).rank=Fintype.card J*Fintype.card F := by
+  classical
+  have hd := A.mulVecLin.finrank_range_add_finrank_ker
+  change A.rank+finrank ℂ (LinearMap.ker A.mulVecLin)=
+    finrank ℂ (J → ℂ) at hd
+  rw [hA,Module.finrank_fintype_fun_eq_card] at hd
+  have hk : (⊥ : Submodule ℂ (J → ℂ)) = LinearMap.ker A.mulVecLin := by
+    apply Submodule.eq_of_le_of_finrank_eq bot_le
+    rw [finrank_bot]
+    omega
+  rw [← Fintype.card_prod]
+  apply rank_eq_width_of_column_independent
+  intro v hv
+  have hzero : (columnLift (F:=F) A).mulVec v=0 := funext hv
+  funext a
+  rcases a with ⟨j,f⟩
+  have hm : (fun j => v (j,f)) ∈ LinearMap.ker A.mulVecLin := by
+    apply LinearMap.mem_ker.mpr
+    funext i
+    change A.mulVec (fun j => v (j,f)) i=0
+    have hh := congrFun hzero (i,f)
+    rwa [columnLift_mulVec_apply] at hh
+  rw [← hk] at hm
+  exact congrFun (Submodule.mem_bot.mp hm) j
+
+/-- The actual augmented coefficient matrix of the original proof. -/
+def augmentedColumns {R I X Y : Type}
+    (B : Matrix I X R) (K : Matrix I Y R) : Matrix I (X ⊕ Y) R :=
+  fun i => Sum.elim (B i) (K i)
+
+theorem augmentedColumns_mulVec {R I X Y : Type} [Semiring R]
+    [Fintype X] [Fintype Y] (B : Matrix I X R) (K : Matrix I Y R)
+    (v : X ⊕ Y → R) :
+    (augmentedColumns B K).mulVec v =
+      B.mulVec (fun x => v (.inl x)) + K.mulVec (fun y => v (.inr y)) := by
+  funext i
+  simp [augmentedColumns,Matrix.mulVec,dotProduct,Fintype.sum_sum_type]
+
+theorem augmentedColumns_range {I X Y : Type}
+    [Fintype X] [Fintype Y] (B : Matrix I X ℂ) (K : Matrix I Y ℂ) :
+    LinearMap.range (augmentedColumns B K).mulVecLin =
+      LinearMap.range B.mulVecLin ⊔ LinearMap.range K.mulVecLin := by
+  ext v
+  constructor
+  · rintro ⟨u,rfl⟩
+    exact Submodule.mem_sup.mpr
+      ⟨B.mulVec (fun x => u (.inl x)),⟨_,rfl⟩,
+        K.mulVec (fun y => u (.inr y)),⟨_,rfl⟩,
+        (augmentedColumns_mulVec B K u).symm⟩
+  · intro hv
+    obtain ⟨a,⟨u,hu⟩,b,⟨w,hw⟩,he⟩ := Submodule.mem_sup.mp hv
+    refine ⟨Sum.elim u w,?_⟩
+    change (augmentedColumns B K).mulVec (Sum.elim u w)=v
+    rw [augmentedColumns_mulVec]
+    change B.mulVec u + K.mulVec w=v
+    change B.mulVec u=a at hu
+    change K.mulVec w=b at hw
+    rw [hu,hw,he]
+
+theorem augmented_column_rank {I N D F X : Type}
+    [Fintype N] [Fintype D] [Fintype F] [Fintype X]
+    [DecidableEq F]
+    (W : Matrix I N ℂ) (K : Matrix N D ℂ)
+    (B : Matrix (N × F) X ℂ)
+    (hK : LinearMap.range K.mulVecLin = LinearMap.ker W.mulVecLin) :
+    (augmentedColumns B (columnLift (F:=F) K)).rank =
+      (columnLift (F:=F) W * B).rank + (columnLift (F:=F) K).rank := by
+  have h := augmented_composition_rank
+    (columnLift (F:=F) W).mulVecLin B.mulVecLin
+    (columnLift (F:=F) K).mulVecLin (columnLift_range_eq_ker W K hK)
+  rw [LinearMap.range_coprod,← augmentedColumns_range,← Matrix.mulVecLin_mul] at h
+  exact h
+
+end ColumnwiseTransfer
+
+#print axioms columnLift_mulVec_apply
+#print axioms columnLift_range_eq_ker
+#print axioms columnLift_rank_of_full_width
+#print axioms augmentedColumns_mulVec
+#print axioms augmentedColumns_range
+#print axioms augmented_column_rank
+
 #print axioms rank_eq_width_of_column_independent
 #print axioms initialRelation_degreeTwo
 #print axioms initialRelation_degreeTwo_mulVec
