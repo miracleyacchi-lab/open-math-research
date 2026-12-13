@@ -14,8 +14,6 @@ open SatelliteGlobalFamily SatelliteJetTemplates SatelliteJetPrefixApplication
 open SatelliteJetLibrary
 open scoped BigOperators Classical
 
-attribute [local reducible] SatelliteJetLibrary.jointProfile SatelliteJetLibrary.crossProfile
-attribute [local reducible] SatelliteSquareLayout.h SatelliteSquareLayout.t
 
 def joinEmbed {A B C : Type} (e : A ↪ C) (f : B ↪ C)
     (hd : ∀ a b,e a≠f b) : (A ⊕ B) ↪ C where
@@ -46,32 +44,40 @@ theorem coord_union_owner (L : Layout) (i j : Block L) (hne : i≠j)
     blockOfCoord L (coordUnion L i j hne q)=if q.val<bw L i then i else j := by
   obtain ⟨p,rfl⟩ := finSumFinEquiv.surjective q
   rcases p with p|p
-  · have hp : ((finSumFinEquiv : Fin (bw L i) ⊕ Fin (bw L j) ≃ Fin (bw L i+bw L j)) (Sum.inl p)).val < bw L i := by
-      simpa using p.isLt
-    simp only [coordUnion,Function.Embedding.trans_apply,Equiv.toEmbedding_apply,
-      Equiv.symm_apply_apply,joinEmbed,Function.Embedding.coeFn_mk,Sum.elim_inl,
-      coord_owner,if_pos hp]
-  · have hp : ¬((finSumFinEquiv : Fin (bw L i) ⊕ Fin (bw L j) ≃ Fin (bw L i+bw L j)) (Sum.inr p)).val < bw L i := by
-      simp
-    simp only [coordUnion,Function.Embedding.trans_apply,Equiv.toEmbedding_apply,
-      Equiv.symm_apply_apply,joinEmbed,Function.Embedding.coeFn_mk,Sum.elim_inr,
-      coord_owner,if_neg hp]
+  · have hp : ((finSumFinEquiv : Fin (bw L i) ⊕ Fin (bw L j) ≃
+        Fin (bw L i+bw L j)) (Sum.inl p)).val < bw L i := by simp
+    rw [if_pos hp]
+    unfold coordUnion
+    rw [Function.Embedding.trans_apply,Equiv.toEmbedding_apply,Equiv.symm_apply_apply]
+    change blockOfCoord L (coordEmbed L i p)=i
+    exact coord_owner L i p
+  · have hp : ¬((finSumFinEquiv : Fin (bw L i) ⊕ Fin (bw L j) ≃
+        Fin (bw L i+bw L j)) (Sum.inr p)).val < bw L i := by simp
+    rw [if_neg hp]
+    unfold coordUnion
+    rw [Function.Embedding.trans_apply,Equiv.toEmbedding_apply,Equiv.symm_apply_apply]
+    change blockOfCoord L (coordEmbed L j p)=j
+    exact coord_owner L j p
 
 theorem mark_union_owner (L : Layout) (i j : Block L) (hne : i≠j)
     (q : Fin (bm L i+bm L j)) :
     blockOfMark L (markUnion L i j hne q)=if q.val<bm L i then i else j := by
   obtain ⟨p,rfl⟩ := finSumFinEquiv.surjective q
   rcases p with p|p
-  · have hp : ((finSumFinEquiv : Fin (bm L i) ⊕ Fin (bm L j) ≃ Fin (bm L i+bm L j)) (Sum.inl p)).val < bm L i := by
-      simpa using p.isLt
-    simp only [markUnion,Function.Embedding.trans_apply,Equiv.toEmbedding_apply,
-      Equiv.symm_apply_apply,joinEmbed,Function.Embedding.coeFn_mk,Sum.elim_inl,
-      mark_owner,if_pos hp]
-  · have hp : ¬((finSumFinEquiv : Fin (bm L i) ⊕ Fin (bm L j) ≃ Fin (bm L i+bm L j)) (Sum.inr p)).val < bm L i := by
-      simp
-    simp only [markUnion,Function.Embedding.trans_apply,Equiv.toEmbedding_apply,
-      Equiv.symm_apply_apply,joinEmbed,Function.Embedding.coeFn_mk,Sum.elim_inr,
-      mark_owner,if_neg hp]
+  · have hp : ((finSumFinEquiv : Fin (bm L i) ⊕ Fin (bm L j) ≃
+        Fin (bm L i+bm L j)) (Sum.inl p)).val < bm L i := by simp
+    rw [if_pos hp]
+    unfold markUnion
+    rw [Function.Embedding.trans_apply,Equiv.toEmbedding_apply,Equiv.symm_apply_apply]
+    change blockOfMark L (markEmbed L i p)=i
+    exact mark_owner L i p
+  · have hp : ¬((finSumFinEquiv : Fin (bm L i) ⊕ Fin (bm L j) ≃
+        Fin (bm L i+bm L j)) (Sum.inr p)).val < bm L i := by simp
+    rw [if_neg hp]
+    unfold markUnion
+    rw [Function.Embedding.trans_apply,Equiv.toEmbedding_apply,Equiv.symm_apply_apply]
+    change blockOfMark L (markEmbed L j p)=j
+    exact mark_owner L j p
 
 theorem anchor_bw (L : Layout) : bw L (anchorBlock L)=h L := by
   rfl
@@ -105,7 +111,7 @@ theorem coords_owner (L : Layout) (S : Block L) (hs : isSatellite L S) (j : ℕ)
       if q.val < h L then anchorBlock L else S := by
   unfold coords
   rw [Function.Embedding.trans_apply,coord_union_owner]
-  have hv : ((SatelliteCrossBlocks.castEmbed (b (h L) j) _
+  have hv : ((SatelliteCrossBlocks.castEmbed (b (h L) j) (bw L (anchorBlock L)+bw L S)
       (by simp [SatelliteJetTemplates.b,anchor_bw,hw])) q).val = q.val := rfl
   rw [hv,anchor_bw]
 
@@ -115,7 +121,7 @@ theorem marks_owner (L : Layout) (S : Block L) (hs : isSatellite L S) (j : ℕ)
       if q.val < t L then anchorBlock L else S := by
   unfold marks
   rw [Function.Embedding.trans_apply,mark_union_owner]
-  have hv : ((SatelliteCrossBlocks.castEmbed (r (t L) j) _
+  have hv : ((SatelliteCrossBlocks.castEmbed (r (t L) j) (bm L (anchorBlock L)+bm L S)
       (by simp [SatelliteJetTemplates.r,anchor_bm,hm])) q).val = q.val := rfl
   rw [hv,anchor_bm]
 
