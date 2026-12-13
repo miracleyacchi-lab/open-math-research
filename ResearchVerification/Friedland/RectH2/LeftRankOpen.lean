@@ -262,6 +262,7 @@ noncomputable def prescribedStackPoly
   FiniteDeformation.stack U
     (U*diagonal (fun n => MvPolynomial.C (z n)))
 
+omit [Fintype O] in
 /-- Evaluate the cleared stack using the actual evaluation inverse. -/
 theorem eval_prescribedStackPoly
     (E : Matrix N N (MvPolynomial P ℂ))

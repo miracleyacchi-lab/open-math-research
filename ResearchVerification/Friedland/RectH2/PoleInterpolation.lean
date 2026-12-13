@@ -161,7 +161,7 @@ theorem allocate_slots [Fintype B]
   intro a b hab
   apply e.injective
   apply Fin.ext
-  exact congrArg Fin.val (f.symm.injective hab)
+  exact congrArg (fun x : Fin (Fintype.card U) => x.val) (f.symm.injective hab)
 
 /-- Original floor-zero interpolation with shared low slots. Every
 group gets its own marked slots, while the coefficients c on the

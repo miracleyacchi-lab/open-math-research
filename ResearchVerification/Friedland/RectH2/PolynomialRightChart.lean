@@ -184,6 +184,7 @@ noncomputable def poleDen (t : H → ℕ) (lam : ℂ) : R t :=
 noncomputable def poleFactor (t : H → ℕ) (lam : ℂ) (n : Nodes t) : R t :=
   ∏ k ∈ Finset.univ.erase n, (MvPolynomial.X (.inl k)-C lam)
 
+omit [DecidableEq H] in
 theorem eval_poleDen_ne_zero (t : H → ℕ) (p : Param t → ℂ)
     (lam : ℂ) (hl : ∀ n,node t p n≠lam) : eval p (poleDen t lam)≠0 := by
   classical
@@ -245,6 +246,7 @@ theorem eval_poleNumerator (t : H → ℕ) (p : Param t → ℂ)
     eval_poleInputPoly t p hn,Matrix.smul_mul,Matrix.mul_smul,smul_smul,
     Matrix.smul_mul]
 
+omit [DecidableEq H] in
 /-- One-pole regularity is a nonzero polynomial condition, because
 each node coordinate can be chosen different from the fixed pole. -/
 theorem poleDen_nonzero (t : H → ℕ) (lam : ℂ) : poleDen t lam≠0 := by
