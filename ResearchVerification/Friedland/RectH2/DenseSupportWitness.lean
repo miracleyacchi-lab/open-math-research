@@ -328,7 +328,7 @@ theorem direct_floor_zero_aligned (b c : ℕ) (hb : 5≤b)
   have hpar := OrderedPathWitness.global_path_parameters b c hb hs hc
   change 0<u ∧ 0<k ∧ 0<R ∧ 0<J ∧
     r=3*u+2*k ∧ b=2*u+k ∧ r=3*R+J ∧ c=2*R+J ∧
-    u*J≤2*R*k ∧ 0≤slack b c r r at hpar
+    u*J≤2*R*k ∧ 0 ≤ LocalParameters.slack b c r r at hpar
   obtain ⟨hu,hk,hR,hJ,hq0,hb0,hp0,hT0,_,hS⟩ := hpar
   have hg : u+g=k := by dsimp [g]; omega
   have hd : R+d=J := by dsimp [d]; omega
