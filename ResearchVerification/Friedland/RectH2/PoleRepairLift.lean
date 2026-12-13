@@ -2,6 +2,7 @@ import ResearchVerification.Friedland.RectH2.RationalPoleProjection
 import ResearchVerification.Friedland.RectH2.MatrixPencilLift
 import ResearchVerification.Friedland.RectH2.GeneralDirectionLift
 import ResearchVerification.Friedland.RectH2.GroupedPathKernel
+import ResearchVerification.Friedland.RectH2.ChartFactorBases
 
 /-! Canonical rectangular paper, §5: compose the two finite deformation
 steps with the actual normal directions. This is a transfer lemma,
@@ -180,6 +181,175 @@ theorem exists_tangent_of_projected_repair
 
 end Lift
 
+section ActualChartLift
+
+open Module ChartFactorBases
+variable {G H : Type} [Fintype G] [Fintype H] [DecidableEq G] [DecidableEq H]
+
+/-- The original selected evaluation columns are the exact kernel of
+the corrected left stacked projection. The four moment equations
+still give the same containment; the full 2L rank gives equality. -/
+theorem free_exact_left_kernel (s : G → ℕ)
+    (x : Index s 1 → ℂ) (alpha : Index s 1 → G → ℂ)
+    (V : Matrix (Index s 1) (Index s 1) ℂ)
+    (hV : V*evaluation s 1 x alpha=1)
+    (F : Matrix (Output s) (Index s 1) ℂ)
+    (h0 : ∀ o i,F o (colIndex s 1 i)=0)
+    (h1 : ∀ o i,F o (oneIndex s 1 i)=0)
+    (hr : (FiniteDeformation.stack (F*V) (F*V*diagonal x)).rank=
+      2*Fintype.card (Output s)) :
+    LinearMap.ker (FiniteDeformation.stack (F*V) (F*V*diagonal x)).mulVecLin =
+      LinearMap.range (columns s 1 x alpha).mulVecLin := by
+  classical
+  let A := (FiniteDeformation.stack (F*V) (F*V*diagonal x)).mulVecLin
+  let B := (columns s 1 x alpha).mulVecLin
+  have h0' : (F*V)*columns s 1 x alpha=0 := by
+    change (F*V)*(evaluation s 1 x alpha).submatrix id (colIndex s 1)=0
+    rw [free_select_columns s x alpha V hV F]
+    ext o i
+    exact h0 o i
+  have h1' : (F*V)*diagonal x*columns s 1 x alpha=0 := by
+    rw [RationalPoleProjection.free_selected_moment s x alpha V hV F x
+      (oneIndex s 1) (fun n i => eval_one s 1 x alpha n i)]
+    ext o i
+    exact h1 o i
+  have hAB : FiniteDeformation.stack (F*V) (F*V*diagonal x)*columns s 1 x alpha=0 :=
+    stack_mul_zero _ _ _ h0' h1'
+  have hsub : LinearMap.range B≤LinearMap.ker A := by
+    rintro _ ⟨v,rfl⟩
+    apply LinearMap.mem_ker.mpr
+    change (FiniteDeformation.stack (F*V) (F*V*diagonal x)).mulVec
+      ((columns s 1 x alpha).mulVec v)=0
+    rw [Matrix.mulVec_mulVec,hAB,Matrix.zero_mulVec]
+  have hA : finrank ℂ (LinearMap.range A)=2*Fintype.card (Output s) := hr
+  have hB : finrank ℂ (LinearMap.range B)=Fintype.card (Input s) := by
+    rw [LinearMap.finrank_range_of_inj (LeftKernel.columns_injective s 1 x alpha V hV),
+      Module.finrank_fintype_fun_eq_card]
+  have H := A.finrank_range_add_finrank_ker
+  rw [hA,Module.finrank_fintype_fun_eq_card,LeftKernel.left_cardinality] at H
+  exact (Submodule.eq_of_le_of_finrank_eq hsub (by omega)).symm
+
+/-- Form the actual free-left and standard-right factor bases and
+apply both finite deformations. The projected pole equation and
+the shared diagonal must separate the old paired-path kernel at
+the SAME chart. This theorem consumes that geometric condition
+and produces an actual partial tangent span, not a rank surrogate. -/
+theorem spans_of_free_pole_chart (s : G → ℕ) (t : H → ℕ)
+    (own : Index s 1 → Bool) (d : Index t 0 → Index s 1)
+    (hown : ∀ o,own (d o)=true)
+    (x : Index s 1 → ℂ) (hx : Function.Injective x) (hn : ∀ n,x n≠0)
+    (alpha : Index s 1 → G → ℂ) (beta : Index t 0 → H → ℂ)
+    (V : Matrix (Index s 1) (Index s 1) ℂ)
+    (W : Matrix (Index t 0) (Index t 0) ℂ)
+    (hV : V*evaluation s 1 x alpha=1)
+    (hW : W*evaluation t 0 (x ∘ d) beta=1)
+    (F : Matrix (Output s) (Index s 1) ℂ)
+    (hrow : ∀ o k,F o (rowIndex s 1 k)=if o=k then 1 else 0)
+    (h0 : ∀ o i,F o (colIndex s 1 i)=0)
+    (h1 : ∀ o i,F o (oneIndex s 1 i)=0)
+    (hr : (FiniteDeformation.stack (F*V) (F*V*diagonal x)).rank=
+      2*Fintype.card (Output s))
+    (lam : ℂ) (hl : ∀ n,x n≠lam)
+    {K : Type} [Fintype K]
+    (C0 : Matrix (Output s) (Input t) ℂ →ₗ[ℂ] (K → ℂ))
+    (hCA : ∀ X,C0 (paired s t X)=0)
+    (hsep : ∀ X : Matrix (Input s) (Output t) ℂ,paired s t X=0 →
+      C0 (((F*V)*diagonal (fun n => (x n-lam)⁻¹)*columns s 1 x alpha)*X*
+        (projection t 0 W*diagonal (fun o => (x (d o)-lam)⁻¹)*
+          columns t 0 (x ∘ d) beta))=0 →
+      (∀ o,(columns s 1 x alpha*X*projection t 0 W) (d o) o=0) → X=0)
+    (hd : Function.Injective d) :
+    PartialTangent.Spans (I:=Fin 3) (J:=Output s ⊕ Input s)
+      (K:=Output t ⊕ Input t) own := by
+  classical
+  let y := x ∘ d
+  let P := F*V
+  let Q := columns t 0 y beta
+  let A := columns s 1 x alpha
+  let B := projection t 0 W
+  let w : Index s 1 → ℂ := fun n => (x n-lam)⁻¹
+  obtain ⟨Y,L,hPY,hLY⟩ := free_left_factors s x alpha V hV F hrow
+  obtain ⟨Z,R,hZQ,hZR⟩ := right_factors t y beta W hW
+  let zfull : Index s 1 → (Output t ⊕ Input t) → ℂ :=
+    fun n k => if h : ∃ o,d o=n then Z k (Classical.choose h) else 0
+  have hZ : ConormalElimination.rightFactors d zfull=Z := by
+    ext k o
+    change zfull (d o) k=Z k o
+    have hex : ∃ o',d o'=d o := ⟨o,rfl⟩
+    dsimp only [zfull]
+    rw [dif_pos hex]
+    exact congrArg (fun j => Z k j) (hd (Classical.choose_spec hex))
+  have hP : P*ConormalElimination.leftFactors Y=0 := hPY
+  have hQ : ConormalElimination.rightFactors d zfull*Q=0 := by
+    rw [hZ]
+    exact hZQ
+  have hL : L*ConormalElimination.leftFactors Y=1 := hLY
+  have hR : ConormalElimination.rightFactors d zfull*R=1 := by
+    rw [hZ]
+    exact hZR
+  have hkerL := free_exact_left_kernel s x alpha V hV F h0 h1 hr
+  have hkerR := RightStackedRank.exact_right_kernel t y beta W
+    (Equiv.refl (Index t 0)) hW
+  have hI := LeftKernel.columns_left_inverse s 1 x alpha V hV
+  have H := RightStackedRank.selected_inverse t y beta W hW
+    (rowIndex t 0) (row_injective t 0)
+  have hJ : ((evaluation t 0 y beta).submatrix id (rowIndex t 0)).transpose *
+      B.transpose=1 := by
+    simpa only [Matrix.transpose_mul,Matrix.transpose_one,projection,B] using
+      congrArg (fun M : Matrix (Output t) (Output t) ℂ => M.transpose) H
+  have hfactor : ∀ M : Matrix (Index s 1) (Index t 0) ℂ,
+      P*M=0 → M*Q=0 → P*diagonal x*M=0 → M*diagonal y*Q=0 →
+      ∃ X : Matrix (Input s) (Output t) ℂ,M=A*X*B := by
+    intro M hM0 hM1 hM2 hM3
+    have hPM : FiniteDeformation.stack P (P*diagonal x)*M=0 :=
+      stack_mul_zero _ _ M hM0 hM2
+    have hQM : RightStackedRank.rightStack t y beta*M.transpose=0 := by
+      rw [right_stack_eq]
+      apply stack_mul_zero
+      · simpa only [Matrix.transpose_mul,Matrix.transpose_zero] using
+          congrArg (fun M' : Matrix (Index s 1) (Input t) ℂ => M'.transpose) hM1
+      · simpa only [Matrix.transpose_mul,Matrix.diagonal_transpose,
+          Matrix.transpose_zero,← Matrix.mul_assoc] using
+          congrArg (fun M' : Matrix (Index s 1) (Input t) ℂ => M'.transpose) hM3
+    obtain ⟨X,hX⟩ := ResidualFactorization.factor_of_stacked
+      (FiniteDeformation.stack P (P*diagonal x))
+      (RightStackedRank.rightStack t y beta) A B.transpose
+      (V.submatrix (colIndex s 1) id)
+      ((evaluation t 0 y beta).submatrix id (rowIndex t 0)).transpose
+      M hI hJ hkerL hkerR hPM hQM
+    exact ⟨X,by simpa only [Matrix.transpose_transpose] using hX⟩
+  let T0 := GroupedPathKernel.pairedLin s t
+  have hT0 : ∀ X,T0 X=P*LaurentProjection.laurentWeight x y (A*X*B)*Q := by
+    intro X
+    exact (free_projected_paired s t x y alpha beta V W hV hW hn
+      (fun o => hn (d o)) F h0 h1
+      (fun o i => hrow o (low s i)) (fun o i => hrow o (high s i)) X).symm
+  have hbase : ∀ X : Matrix (Input s) (Output t) ℂ,T0 X=0 →
+      C0 (repairLin P Q A B d x w X)=0 → diagonalLin A B d X=0 → X=0 := by
+    intro X hX hp hD
+    have hdiag (o : Index t 0) : (A*X*B) (d o) o=0 := congrFun hD o
+    have hcoinc (n : Index s 1) (o : Index t 0) (he : x n=y o) :
+        (A*X*B) n o=0 := by
+      have hno : n=d o := hx he
+      rw [hno]
+      exact hdiag o
+    have hpole : dividedWeight d x w (A*X*B)=
+        -RationalPoleProjection.poleWeight x y lam (A*X*B) :=
+      RationalPoleProjection.divided_pole_weight x y lam (A*X*B) hl
+        (fun o => hl (d o)) hcoinc
+    change C0 (P*dividedWeight d x w (A*X*B)*Q)=0 at hp
+    rw [hpole,Matrix.mul_neg,Matrix.neg_mul,map_neg,neg_eq_zero] at hp
+    rw [RationalPoleProjection.project_pole P A X B Q x y lam] at hp
+    exact hsep X hX hp hdiag
+  obtain ⟨eta,eps,_,_,hspan⟩ := exists_tangent_of_projected_repair
+    P Q A B own d hown x w hx hn Y zfull hP hQ L R hL hR hfactor
+      T0 hT0 C0 hCA hbase
+  exact ⟨_,_,_,hspan⟩
+
+end ActualChartLift
+
+#print axioms free_exact_left_kernel
+#print axioms spans_of_free_pole_chart
 #print axioms free_projected_paired
 #print axioms divided_direction_add
 #print axioms base_direction_weight
