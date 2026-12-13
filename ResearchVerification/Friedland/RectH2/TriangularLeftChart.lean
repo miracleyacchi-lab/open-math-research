@@ -323,6 +323,180 @@ theorem inverse_donor (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
     simp [rhs,hne]
   rw [hzero,mul_zero,zero_sub]
 
+/-- Original f1228468 §2, W=1, d=0. The final coefficients of
+all high polynomials are diagonal in the pole-weighted columns.
+This is the exact inverse-chart calculation, including the
+off-diagonal zeros needed for simultaneous prescription. -/
+theorem inverse_pole_high_final
+    (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
+    (beta : B → L → Fin 2 → ℂ) (V : Matrix (Nodes B L) (Nodes B L) ℂ)
+    (hV : V*chart x z beta=1)
+    (hx : ∀ b,Function.Injective (x b)) (hx0 : ∀ b i,x b i ≠ 0)
+    (hz0 : ∀ l i,z l i ≠ 0) (lam : ℂ)
+    (hxl : ∀ b i,x b i ≠ lam) (c b : B) :
+    let f := Lagrange.nodal Finset.univ (x b)
+    (V.mulVec (fun n => (nodes x z n-lam)⁻¹*
+      chart x z beta n (highNode b 1))) (highNode c 4) =
+      if c=b then -(lam/f.eval lam) else 0 := by
+  classical
+  dsimp only
+  let P := poleInterpolant (x b) lam
+  let rhs : Nodes B L → ℂ := fun n => (nodes x z n-lam)⁻¹*
+    chart x z beta n (highNode b 1)
+  have hR (k : B) (i : Fin 5) : rhs (highNode k i)=
+      (x k i)⁻¹*(if k=b then P.eval (x k i) else 0) := by
+    by_cases hk : k=b
+    · subst k
+      rw [if_pos rfl,pole_at_node (x b) (hx b) lam i]
+      change (x b i-lam)⁻¹*((1:ℂ)*(x b i)⁻¹*(x b i)^1)=
+        (x b i)⁻¹*(x b i/(x b i-lam))
+      simp only [pow_one,one_mul,div_eq_mul_inv]
+      ring
+    · rw [if_neg hk,mul_zero]
+      change (x k i-lam)⁻¹*
+        ((if b=k then (1:ℂ) else 0)*(x k i)⁻¹*(x k i)^1)=0
+      simp [Ne.symm hk]
+  obtain ⟨hH,_⟩ := inverse_coordinates x z beta V hV hx hx0 hz0 b P
+    (pole_degree (x b) (hx b) lam) rhs hR
+  change (V.mulVec rhs) (highNode c 4)=_
+  rw [hH c 4]
+  exact congrArg (fun a : ℂ => if c=b then a else 0)
+    (pole_top_five (x b) (hx b) lam (hxl b))
+
+/-- The high terminal exponent 3s=3 (stored index 4) is not
+one of the prescribed moment columns. -/
+theorem high_final_ne_col (b : B) (i : Input (lengths (B:=B) (L:=L))) :
+    highNode b 4 ≠ colIndex lengths 1 i := by
+  intro he
+  rcases i with ⟨g,i⟩
+  rcases g with c|l
+  · have hi : i.val < 1 := i.isLt
+    have hn : 4=3*i.val+1 :=
+      congrArg (fun q : Nodes B L => q.2.val) he
+    omega
+  · exact Sum.noConfusion (congrArg Sigma.fst he)
+
+/-- Actual left one-pole prescription at arbitrary fixed regular
+nodes and weights. Only the high final F columns are changed in
+low output rows. The four original moment prescriptions survive.
+Stacked-rank admissibility for the chosen F is a separate open
+condition, not claimed by this lemma. -/
+theorem prescribe_single_pole
+    (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
+    (beta : B → L → Fin 2 → ℂ) (V : Matrix (Nodes B L) (Nodes B L) ℂ)
+    (hV : V*chart x z beta=1)
+    (hx : ∀ b,Function.Injective (x b)) (hx0 : ∀ b i,x b i ≠ 0)
+    (hz0 : ∀ l i,z l i ≠ 0) (lam : ℂ) (hlam : lam ≠ 0)
+    (hxl : ∀ b i,x b i ≠ lam)
+    (M : Matrix L B ℂ) :
+    ∃ F : Matrix (Output (lengths (B:=B) (L:=L))) (Nodes B L) ℂ,
+      (∀ o i,F o (colIndex lengths 1 i)=0) ∧
+      (∀ o i,F o (oneIndex lengths 1 i)=0) ∧
+      (∀ o i,F o (rowIndex lengths 1 (low lengths i))=
+        (if o=low lengths i then 1 else 0)) ∧
+      (∀ o i,F o (rowIndex lengths 1 (high lengths i))=
+        (if o=high lengths i then 1 else 0)) ∧
+      ∀ l b, (F*V*diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹)*
+        columns lengths 1 (nodes x z) (weights beta))
+        ⟨.inr l,0⟩ ⟨.inl b,0⟩=M l b := by
+  classical
+  let a (b : B) := -(lam/(Lagrange.nodal Finset.univ (x b)).eval lam)
+  have ha (b : B) : a b ≠ 0 := by
+    have hf : (Lagrange.nodal Finset.univ (x b)).eval lam ≠ 0 := by
+      apply Lagrange.eval_nodal_not_at_node
+      intro i _
+      exact Ne.symm (hxl b i)
+    exact neg_ne_zero.mpr (div_ne_zero hlam hf)
+  let W : Matrix (Nodes B L) (Input (lengths (B:=B) (L:=L))) ℂ :=
+    V*diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹)*
+      columns lengths 1 (nodes x z) (weights beta)
+  have hW (c b : B) : W (highNode c 4) ⟨.inl b,0⟩=
+      if c=b then a b else 0 := by
+    have he := inverse_pole_high_final x z beta V hV hx hx0 hz0 lam hxl c b
+    change (V.mulVec (fun n => (nodes x z n-lam)⁻¹*
+      chart x z beta n (highNode b 1))) (highNode c 4)=_ at he
+    simpa only [W,Matrix.mul_apply,Matrix.mul_diagonal,Matrix.mulVec,
+      dotProduct,columns,Matrix.submatrix_apply,id_eq,chart,colIndex,
+      highNode,a,mul_assoc] using he
+  let E : Matrix (Output (lengths (B:=B) (L:=L))) (Nodes B L) ℂ :=
+    fun o n => if rowIndex lengths 1 o=n then 1 else 0
+  let H : Matrix B (Nodes B L) ℂ :=
+    fun b n => if n=highNode b 4 then 1 else 0
+  let C : Matrix (Output (lengths (B:=B) (L:=L))) B ℂ :=
+    fun o b => match o.1 with
+      | .inl _ => 0
+      | .inr l => (M l b-(E*W) ⟨.inr l,0⟩ ⟨.inl b,0⟩)/a b
+  let F := E+C*H
+  have hHcol (b : B) (i : Input (lengths (B:=B) (L:=L))) :
+      H b (colIndex lengths 1 i)=0 := if_neg (Ne.symm (high_final_ne_col b i))
+  have hHone (b : B) (i : Input (lengths (B:=B) (L:=L))) :
+      H b (oneIndex lengths 1 i)=0 := by
+    apply if_neg
+    intro he
+    have hn : 3*i.2.val+2=4 :=
+      congrArg (fun q : Nodes B L => q.2.val) he
+    omega
+  have hHrow (b : B) (o : Output (lengths (B:=B) (L:=L))) :
+      H b (rowIndex lengths 1 o)=0 := by
+    apply if_neg
+    intro he
+    have hn : 3*o.2.val=4 :=
+      congrArg (fun q : Nodes B L => q.2.val) he
+    omega
+  have hfree (n : Nodes B L) (hn : ∀ b,H b n=0)
+      (o : Output (lengths (B:=B) (L:=L))) : F o n=E o n := by
+    simp only [F,Matrix.add_apply,Matrix.mul_apply,hn,mul_zero,
+      Finset.sum_const_zero,add_zero]
+  have hrow (o k : Output (lengths (B:=B) (L:=L))) :
+      F o (rowIndex lengths 1 k)=(if o=k then 1 else 0) := by
+    rw [hfree _ (fun b => hHrow b k) o]
+    change (if rowIndex lengths 1 o=rowIndex lengths 1 k then 1 else 0)=_
+    simp only [(row_injective lengths 1).eq_iff]
+  refine ⟨F,?_,?_,?_,?_,?_⟩
+  · intro o i
+    rw [hfree _ (fun b => hHcol b i) o]
+    exact if_neg (row_ne_col lengths 1 o i)
+  · intro o i
+    rw [hfree _ (fun b => hHone b i) o]
+    exact if_neg (row_ne_one lengths 1 o i)
+  · intro o i
+    exact hrow o (low lengths i)
+  · intro o i
+    exact hrow o (high lengths i)
+  · have hHW (c b : B) : (H*W) c ⟨.inl b,0⟩=
+        if c=b then a b else 0 := by
+      rw [Matrix.mul_apply]
+      change (∑ n : Nodes B L,(if n=highNode c 4 then 1 else 0)*
+        W n ⟨.inl b,0⟩)=_
+      rw [Finset.sum_eq_single (highNode c 4)]
+      · simp only [if_pos rfl,one_mul,hW]
+      · intro n _ hn
+        simp [hn]
+      · simp
+    intro l b
+    have hprod : (C*(H*W)) ⟨.inr l,0⟩ ⟨.inl b,0⟩=
+        C ⟨.inr l,0⟩ b*a b := by
+      rw [Matrix.mul_apply]
+      simp only [hHW,mul_ite,mul_zero]
+      rw [Finset.sum_eq_single b]
+      · simp
+      · intro k _ hk
+        simp [hk]
+      · simp
+    change (F*V*diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹)*
+      columns lengths 1 (nodes x z) (weights beta))
+        ⟨.inr l,0⟩ ⟨.inl b,0⟩=_
+    have hF : F*V*diagonal (fun n : Nodes B L => (nodes x z n-lam)⁻¹)*
+        columns lengths 1 (nodes x z) (weights beta)=F*W := by
+      simp only [W,Matrix.mul_assoc]
+    rw [hF]
+    change ((E+C*H)*W) ⟨.inr l,0⟩ ⟨.inl b,0⟩=_
+    rw [Matrix.add_mul,Matrix.mul_assoc C H W,Matrix.add_apply,hprod]
+    change (E*W) ⟨.inr l,0⟩ ⟨.inl b,0⟩+
+      ((M l b-(E*W) ⟨.inr l,0⟩ ⟨.inl b,0⟩)/a b)*a b=_
+    rw [div_mul_cancel₀ _ (ha b)]
+    ring
+
 end Chart
 
 #print axioms high_action
@@ -332,4 +506,7 @@ end Chart
 #print axioms inverse_coordinates
 #print axioms inverse_pole
 #print axioms inverse_donor
+#print axioms inverse_pole_high_final
+#print axioms high_final_ne_col
+#print axioms prescribe_single_pole
 end ResearchVerification.Friedland.RectH2.TriangularLeftChart
