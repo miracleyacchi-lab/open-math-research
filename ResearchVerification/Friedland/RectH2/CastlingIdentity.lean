@@ -209,6 +209,92 @@ theorem range_eq_ker_of_rank_sum (W : Matrix I N ℂ) (K : Matrix N D ℂ)
 
 end KernelRank
 
+section StructuredCofactors
+open Matrix
+open scoped BigOperators
+variable {I N D : Type} [Fintype N] [Fintype D] [DecidableEq D]
+variable {R : Type} [CommRing R]
+
+/-- Evaluation of the three coefficient blocks of the original
+polynomial relation matrix, at one fixed node. -/
+def evaluateThree (z : R) (K : Matrix (Fin 3 × N) D R) :
+    Matrix N D R :=
+  fun k j => ∑ t : Fin 3, z ^ (t : ℕ) * K (t,k) j
+
+/-- The actual concatenated stack [U, LU, L²U], with degree as
+the first column index. The same row of U is used in all blocks. -/
+def structuredStack (z : I → R) (U : Matrix I N R) :
+    Matrix I (Fin 3 × N) R :=
+  fun i a => z i ^ (a.1 : ℕ) * U i a.2
+
+/-- Row evaluation is exactly the product by the concatenated
+structured stack, with no independent block entries. -/
+theorem structuredStack_mul_apply (z : I → R) (U : Matrix I N R)
+    (K : Matrix (Fin 3 × N) D R) (i : I) (j : D) :
+    (structuredStack z U * K) i j =
+      ∑ k : N, U i k * evaluateThree (z i) K k j := by
+  classical
+  simp only [Matrix.mul_apply, structuredStack, evaluateThree,
+    Fintype.sum_prod_type, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k _
+  apply Finset.sum_congr rfl
+  intro t _
+  ring
+
+/-- Original finite cofactor construction, applied separately at
+each of the fixed nodes but to the very same coefficient matrix K. -/
+noncomputable def structuredCofactorU (z : I → R)
+    (K : Matrix (Fin 3 × N) D R) (J : Matrix D N R)
+    (S : Matrix I N R) : Matrix I N R :=
+  fun i j =>
+    cofactorRows (evaluateThree (z i) K) J
+      (fun (_ : Unit) k => S i k) () j
+
+/-- The row-wise adjugate identities imply the global identity
+W(K) K = 0 over any commutative ring, in particular over the
+polynomial parameter ring. No invertibility is assumed. -/
+theorem structuredCofactor_annihilates (z : I → R)
+    (K : Matrix (Fin 3 × N) D R) (J : Matrix D N R)
+    (S : Matrix I N R) :
+    structuredStack z (structuredCofactorU z K J S) * K = 0 := by
+  classical
+  ext i j
+  rw [structuredStack_mul_apply]
+  have h := cofactorRows_mul (evaluateThree (z i) K) J
+    (fun (_ : Unit) k => S i k)
+  have h' := congrArg (fun A : Matrix Unit D R => A () j) h
+  simpa only [Matrix.mul_apply, Matrix.zero_apply, structuredCofactorU] using h'
+
+/-- At the original fixed-node witness, the cofactor construction
+specializes to the original rows, including the empty relation
+space case. The determinant condition is the original selector. -/
+theorem structuredCofactor_at_witness (z : I → R)
+    (K : Matrix (Fin 3 × N) D R) (J : Matrix D N R)
+    (S : Matrix I N R)
+    (hS : structuredStack z S * K = 0)
+    (hJ : ∀ i, (J * evaluateThree (z i) K).det = 1) :
+    structuredCofactorU z K J S = S := by
+  classical
+  ext i j
+  have hz : (fun (_ : Unit) k => S i k : Matrix Unit N R) *
+      evaluateThree (z i) K = 0 := by
+    ext u v
+    have h := congrArg (fun A : Matrix I D R => A i v) hS
+    change (structuredStack z S * K) i v = 0 at h
+    rw [structuredStack_mul_apply] at h
+    simpa only [Matrix.mul_apply, Matrix.zero_apply] using h
+  exact congrArg (fun A : Matrix Unit N R => A () j)
+    (cofactorRows_at_witness (evaluateThree (z i) K) J
+      (fun (_ : Unit) k => S i k) hz (hJ i))
+
+end StructuredCofactors
+
+#print axioms structuredStack_mul_apply
+#print axioms structuredCofactor_annihilates
+#print axioms structuredCofactor_at_witness
+
 #print axioms augmented_composition_rank
 #print axioms range_eq_ker_of_rank_sum
 #print axioms augmented_range_rank
