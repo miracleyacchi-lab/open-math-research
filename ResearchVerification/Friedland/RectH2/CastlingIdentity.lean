@@ -779,7 +779,8 @@ theorem columnLift_rank_of_full_width {I J F : Type}
     have hh := congrFun hzero (i,f)
     rwa [columnLift_mulVec_apply] at hh
   rw [← hk] at hm
-  exact congrFun (Submodule.mem_bot.mp hm) j
+  have hzero' : (fun j : J => v (j,f)) = 0 := by simpa using hm
+  exact congrFun hzero' j
 
 /-- The actual augmented coefficient matrix of the original proof. -/
 def augmentedColumns {R I X Y : Type}
@@ -945,7 +946,8 @@ theorem structured_transfer_of_augmented_witness
     simp [c,Matrix.map_apply]
   have sk (x : P → ℂ) : Kp.map (eval x)=K x := by
     ext i j
-    simp [Kp,K,Matrix.map_apply]
+    change eval x (MvPolynomial.X (i,j)) = x (i,j)
+    simp
   have su (x : P → ℂ) : Up.map (eval x)=U x := by
     dsimp only [Up,U]
     rw [structuredCofactorU_map,sk,const_eval,const_eval]
@@ -1083,7 +1085,8 @@ theorem full_row_free_witness {I J F X : Type}
   let W (x : P → ℂ) : Matrix I J ℂ := fun i j => x (i,j)
   have sv (x : P → ℂ) : V.map (eval x)=W x := by
     ext i j
-    simp [V,W,Matrix.map_apply]
+    change eval x (MvPolynomial.X (i,j)) = x (i,j)
+    simp
   have sc (x : P → ℂ) : Cmat.map (eval x)=columnLift (F:=F) (W x)*B := by
     dsimp only [Cmat]
     rw [Matrix.map_mul,columnLift_map,sv]
@@ -1371,7 +1374,8 @@ theorem inputStack_rank_of_full_width {T N F H : Type}
     have hh := congrFun hv₀ ((a.1,n),a.2)
     rwa [inputStack_mulVec_apply] at hh
   rw [← hk] at hm
-  exact congrFun (Submodule.mem_bot.mp hm) h
+  have hzero' : (fun h : H => v (n,h)) = 0 := by simpa using hm
+  exact congrFun hzero' h
 
 /-- Exact numerical form of the fixed castling identity in §2(b).
 K and P are full-column-rank bases of the respective kernels. -/
@@ -1597,10 +1601,12 @@ theorem full_reflected_factors {T N F D E : Type}
     Sum.elim (fun a => A a.1 a.2) (fun a => B a.1 a.2)
   have sk (x : P → ℂ) : Kp.map (eval x)=K x := by
     ext i j
-    simp [Kp,K,Matrix.map_apply]
+    change eval x (MvPolynomial.X (Sum.inl (i,j))) = x (Sum.inl (i,j))
+    simp
   have sq (x : P → ℂ) : Qp.map (eval x)=Q x := by
     ext i j
-    simp [Qp,Q,Matrix.map_apply]
+    change eval x (MvPolynomial.X (Sum.inr (i,j))) = x (Sum.inr (i,j))
+    simp
   have sr (x : P → ℂ) : Rp.map (eval x)=reflectedKronecker (K x) (Q x) := by
     dsimp only [Rp]
     rw [reflectedKronecker_map,sk,sq]
