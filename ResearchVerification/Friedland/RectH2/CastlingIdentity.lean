@@ -1177,6 +1177,177 @@ theorem structured_transfer_from_any_free_witness
 
 end FreeWitnessPreparation
 
+section FreeKroneckerReflection
+open Matrix
+open scoped BigOperators
+
+/-- Fixed-map reflection identity for actual coefficient matrices.
+The two complementary kernel/image identities are the only
+hypotheses; there is no generic rank assumption here. -/
+theorem matrix_rank_reflection {E I J H D : Type}
+    [Fintype E] [Fintype H] [Fintype D]
+    (A : Matrix I E ℂ) (B : Matrix E H ℂ)
+    (C : Matrix J E ℂ) (K : Matrix E D ℂ)
+    (hB : LinearMap.range B.mulVecLin = LinearMap.ker C.mulVecLin)
+    (hK : LinearMap.range K.mulVecLin = LinearMap.ker A.mulVecLin) :
+    (A*B).rank+K.rank = B.rank+(C*K).rank := by
+  have h₁ := augmented_composition_rank A.mulVecLin B.mulVecLin K.mulVecLin hK
+  have h₂ := augmented_composition_rank C.mulVecLin K.mulVecLin B.mulVecLin hB
+  rw [LinearMap.range_coprod,← Matrix.mulVecLin_mul] at h₁ h₂
+  rw [sup_comm] at h₂
+  change finrank ℂ ↥(LinearMap.range B.mulVecLin ⊔
+    LinearMap.range K.mulVecLin)=(A*B).rank+K.rank at h₁
+  change finrank ℂ ↥(LinearMap.range B.mulVecLin ⊔
+    LinearMap.range K.mulVecLin)=(C*K).rank+B.rank at h₂
+  omega
+
+/-- Stack the same right factor along the untouched left index.
+The middle indices are (summand, left, right). -/
+def inputStack {R T N F H : Type} [Zero R] [DecidableEq N]
+    (P : Matrix (T × F) H R) :
+    Matrix ((T × N) × F) (N × H) R :=
+  fun i j => if i.1.2=j.1 then P (i.1.1,i.2) j.2 else 0
+
+/-- Stack the quotient on the untouched left index, in the same
+middle coordinates as inputStack. -/
+def quotientStack {R T N F E : Type} [Zero R] [DecidableEq N]
+    (Q : Matrix E (T × F) R) :
+    Matrix (N × E) ((T × N) × F) R :=
+  fun i j => if i.1=j.1.2 then Q i.2 (j.1.1,j.2) else 0
+
+/-- Literal sum of products of the original two families. -/
+def freeKronecker {R T N F H I : Type} [Semiring R] [Fintype T]
+    (W : Matrix I (T × N) R) (P : Matrix (T × F) H R) :
+    Matrix (I × F) (N × H) R :=
+  fun i j => ∑ t : T, W i.1 (t,j.1)*P (t,i.2) j.2
+
+/-- The original free Kronecker sum factors through precisely
+the stacked input and concatenated output maps. -/
+theorem freeKronecker_factor {R T N F H I : Type}
+    [CommSemiring R] [Fintype T] [Fintype N] [Fintype F]
+    [DecidableEq N] [DecidableEq F]
+    (W : Matrix I (T × N) R) (P : Matrix (T × F) H R) :
+    columnLift (F:=F) W * inputStack (N:=N) P = freeKronecker W P := by
+  ext i j
+  rcases i with ⟨i,f⟩
+  rcases j with ⟨n,h⟩
+  simp [Matrix.mul_apply,columnLift,inputStack,freeKronecker,
+    Fintype.sum_prod_type,ite_mul,mul_ite]
+
+/-- The reflected Kronecker sum uses the actual kernel coefficients
+K and quotient coefficients Q, not a matrix with independent
+entries substituted after the reflection. -/
+def reflectedKronecker {R T N F D E : Type} [Semiring R] [Fintype T]
+    (K : Matrix (T × N) D R) (Q : Matrix E (T × F) R) :
+    Matrix (N × E) (D × F) R :=
+  fun i j => ∑ t : T, K (t,i.1) j.1*Q i.2 (t,j.2)
+
+theorem reflectedKronecker_factor {R T N F D E : Type}
+    [CommSemiring R] [Fintype T] [Fintype N] [Fintype F]
+    [DecidableEq N] [DecidableEq F]
+    (K : Matrix (T × N) D R) (Q : Matrix E (T × F) R) :
+    quotientStack (N:=N) Q * columnLift (F:=F) K =
+      reflectedKronecker K Q := by
+  ext i j
+  rcases i with ⟨n,e⟩
+  rcases j with ⟨d,f⟩
+  simp [Matrix.mul_apply,quotientStack,columnLift,reflectedKronecker,
+    Fintype.sum_prod_type,ite_mul,mul_ite,mul_comm]
+
+/-- The input stack acts on each left coordinate independently. -/
+theorem inputStack_mulVec_apply {R T N F H : Type}
+    [Semiring R] [Fintype N] [Fintype H] [DecidableEq N]
+    (P : Matrix (T × F) H R) (v : N × H → R)
+    (t : T) (n : N) (f : F) :
+    (inputStack (N:=N) P).mulVec v ((t,n),f) =
+      P.mulVec (fun h => v (n,h)) (t,f) := by
+  simp [Matrix.mulVec,dotProduct,inputStack,Fintype.sum_prod_type,ite_mul]
+
+/-- The quotient stack acts on each left coordinate independently. -/
+theorem quotientStack_mulVec_apply {R T N F E : Type}
+    [Semiring R] [Fintype T] [Fintype N] [Fintype F] [DecidableEq N]
+    (Q : Matrix E (T × F) R) (v : (T × N) × F → R)
+    (n : N) (e : E) :
+    (quotientStack (N:=N) Q).mulVec v (n,e) =
+      Q.mulVec (fun a => v ((a.1,n),a.2)) e := by
+  simp [Matrix.mulVec,dotProduct,quotientStack,Fintype.sum_prod_type,ite_mul]
+
+/-- The actual quotient kernel is precisely the image of the input
+stack whenever the original right factor is a basis of ker Q. -/
+theorem inputStack_range_eq_ker {T N F H E : Type}
+    [Fintype T] [Fintype N] [Fintype F] [Fintype H] [DecidableEq N]
+    (P : Matrix (T × F) H ℂ) (Q : Matrix E (T × F) ℂ)
+    (hP : LinearMap.range P.mulVecLin = LinearMap.ker Q.mulVecLin) :
+    LinearMap.range (inputStack (N:=N) P).mulVecLin =
+      LinearMap.ker (quotientStack (N:=N) Q).mulVecLin := by
+  classical
+  ext v
+  constructor
+  · rintro ⟨u,rfl⟩
+    apply LinearMap.mem_ker.mpr
+    funext a
+    rcases a with ⟨n,e⟩
+    change (quotientStack (N:=N) Q).mulVec
+      ((inputStack (N:=N) P).mulVec u) (n,e)=0
+    rw [quotientStack_mulVec_apply]
+    have he : (fun a : T × F => (inputStack (N:=N) P).mulVec u ((a.1,n),a.2)) =
+        P.mulVec (fun h => u (n,h)) := by
+      funext a
+      exact inputStack_mulVec_apply P u a.1 n a.2
+    rw [he]
+    have hm : P.mulVec (fun h => u (n,h)) ∈ LinearMap.ker Q.mulVecLin := by
+      rw [← hP]
+      exact ⟨_,rfl⟩
+    exact congrFun (LinearMap.mem_ker.mp hm) e
+  · intro hv
+    have hv₀ : (quotientStack (N:=N) Q).mulVec v=0 := LinearMap.mem_ker.mp hv
+    have hex (n : N) : ∃ u : H → ℂ,
+        P.mulVec u=fun a => v ((a.1,n),a.2) := by
+      have hm : (fun a : T × F => v ((a.1,n),a.2)) ∈ LinearMap.ker Q.mulVecLin := by
+        apply LinearMap.mem_ker.mpr
+        funext e
+        change Q.mulVec (fun a => v ((a.1,n),a.2)) e=0
+        have hh := congrFun hv₀ (n,e)
+        rwa [quotientStack_mulVec_apply] at hh
+      rw [← hP] at hm
+      exact hm
+    choose u hu using hex
+    refine ⟨fun a => u a.1 a.2,?_⟩
+    funext a
+    rcases a with ⟨⟨t,n⟩,f⟩
+    change (inputStack (N:=N) P).mulVec (fun a => u a.1 a.2) ((t,n),f) =
+      v ((t,n),f)
+    rw [inputStack_mulVec_apply]
+    exact congrFun (hu n) (t,f)
+
+/-- The fixed-matrix form of the paper's free castling identity.
+No genericity has been invoked at this stage. -/
+theorem freeKronecker_rank_reflection {T N F H I D E : Type}
+    [Fintype T] [Fintype N] [Fintype F] [Fintype H] [Fintype D]
+    [DecidableEq N] [DecidableEq F]
+    (W : Matrix I (T × N) ℂ) (P : Matrix (T × F) H ℂ)
+    (K : Matrix (T × N) D ℂ) (Q : Matrix E (T × F) ℂ)
+    (hK : LinearMap.range K.mulVecLin = LinearMap.ker W.mulVecLin)
+    (hP : LinearMap.range P.mulVecLin = LinearMap.ker Q.mulVecLin) :
+    (freeKronecker W P).rank + (columnLift (F:=F) K).rank =
+      (inputStack (N:=N) P).rank + (reflectedKronecker K Q).rank := by
+  have h := matrix_rank_reflection
+    (columnLift (F:=F) W) (inputStack (N:=N) P)
+    (quotientStack (N:=N) Q) (columnLift (F:=F) K)
+    (inputStack_range_eq_ker P Q hP) (columnLift_range_eq_ker W K hK)
+  rw [freeKronecker_factor,reflectedKronecker_factor] at h
+  exact h
+
+end FreeKroneckerReflection
+
+#print axioms matrix_rank_reflection
+#print axioms freeKronecker_factor
+#print axioms reflectedKronecker_factor
+#print axioms inputStack_mulVec_apply
+#print axioms quotientStack_mulVec_apply
+#print axioms inputStack_range_eq_ker
+#print axioms freeKronecker_rank_reflection
+
 #print axioms full_row_free_witness
 #print axioms relation_matrix_of_kernel
 #print axioms structured_transfer_from_any_free_witness
