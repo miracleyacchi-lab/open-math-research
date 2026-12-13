@@ -1,0 +1,33 @@
+name: Friedland H2 submission inventory
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/friedland_submission_inventory.py'
+      - 'scripts/test_friedland_submission_inventory.py'
+      - '.github/workflows/friedland-h2-submission-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test snapshot and dependency inventory
+        run: python3 -m unittest discover -s scripts -p test_friedland_submission_inventory.py
+      - name: Inventory exact pinned source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 scripts/friedland_submission_inventory.py --repo . --ref "$GITHUB_SHA" --output "$RUNNER_TEMP/h2-submission-inventory.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h2-submission-inventory
+          path: ${{ runner.temp }}/h2-submission-inventory.json
+          retention-days: 14
