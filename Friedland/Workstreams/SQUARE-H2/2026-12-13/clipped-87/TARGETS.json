@@ -1,0 +1,25 @@
+{
+  "workstream": "SQUARE-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2"
+  ],
+  "result_type": "Compression of certified zero coordinates, (11,16,16) grid witness and reduction to 87 pairs",
+  "mathematical_status": "The grid witness is unconditional. Exact reduction to 87 remaining cases. Fixed87.all = true is a sufficient condition, not yet certified.",
+  "lean_status": "Strict builds of five modules, individual kernel replay of three arithmetic modules, replay after the checked prefix, and eight axiom audits passed.",
+  "official_status": "partial result, no submission",
+  "dependencies": {
+    "research_main": "7f53456fbd34441a9c898e7f74726715cb66b897",
+    "official_definition": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc"
+  },
+  "module_order": [
+    "Clip16",
+    "Sweep16",
+    "Short2816",
+    "Fixed87",
+    "ShortAudit"
+  ],
+  "prefix_modules": [
+    "Selected",
+    "Fixed88"
+  ]
+}
