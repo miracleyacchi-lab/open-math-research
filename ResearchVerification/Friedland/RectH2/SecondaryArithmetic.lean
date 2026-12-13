@@ -701,6 +701,84 @@ theorem uncross_displacements (x y u v s : ℤ)
 
 end MatchingWeights
 
+section SharedWeightMinor
+open Finset Polynomial
+open scoped BigOperators
+
+/-- A matched square minor of the actual cyclic band after assigning
+the shared displacement weight gamma_d = X^(M*d+d^2). Edges with
+the same displacement have precisely the same coefficient. -/
+noncomputable def weightedBandMinor {I : Type} (allowed : I → I → Prop)
+    (weight : I → I → ℕ) : Matrix I I (Polynomial ℂ) := by
+  classical
+  exact Matrix.of (fun i j => if allowed i j then Polynomial.X^(weight i j) else 0)
+
+/-- For an admissible permutation the product of the actual entries
+is exactly its monomial; no free entry-by-entry indeterminates are
+inserted into the matched minor. -/
+theorem weightedBandMinor_prod {I : Type} [Fintype I]
+    (allowed : I → I → Prop) (weight : I → I → ℕ)
+    (σ : Equiv.Perm I) (h : ∀ i, allowed (σ i) i) :
+    (∏ i, weightedBandMinor allowed weight (σ i) i) =
+      (Polynomial.X : Polynomial ℂ)^(∑ i,weight (σ i) i) := by
+  classical
+  calc
+    _ = ∏ i, (Polynomial.X : Polynomial ℂ)^(weight (σ i) i) := by
+      apply Finset.prod_congr rfl
+      intro i _
+      simp [weightedBandMinor,h i]
+    _ = _ := Finset.prod_pow_eq_pow_sum _ _ _
+
+/-- If one admissible permutation has a degree shared by no other
+admissible permutation, its coefficient is its sign, hence nonzero.
+This is the precise cancellation argument for the one-parameter
+specialization, separate from the combinatorial uniqueness proof. -/
+theorem weightedBandMinor_det_ne_zero {I : Type} [Fintype I] [DecidableEq I]
+    (allowed : I → I → Prop) (weight : I → I → ℕ)
+    (σ₀ : Equiv.Perm I) (h₀ : ∀ i, allowed (σ₀ i) i)
+    (hunique : ∀ σ : Equiv.Perm I, σ≠σ₀ →
+      (∀ i, allowed (σ i) i) →
+        (∑ i,weight (σ i) i)≠(∑ i,weight (σ₀ i) i)) :
+    (weightedBandMinor allowed weight).det≠0 := by
+  classical
+  let d := ∑ i,weight (σ₀ i) i
+  have hterm (σ : Equiv.Perm I) (hne : σ≠σ₀) :
+      (Equiv.Perm.sign σ •
+        (∏ i,weightedBandMinor allowed weight (σ i) i)).coeff d=0 := by
+    by_cases ha : ∀ i, allowed (σ i) i
+    · rw [weightedBandMinor_prod allowed weight σ ha,Polynomial.coeff_smul,
+        Polynomial.coeff_X_pow,if_neg (Ne.symm (hunique σ hne ha))]
+      simp
+    · push_neg at ha
+      obtain ⟨i,hi⟩ := ha
+      have hprod : (∏ j,weightedBandMinor allowed weight (σ j) j)=0 := by
+        apply Finset.prod_eq_zero (i:=i) (Finset.mem_univ i)
+        simp [weightedBandMinor,hi]
+      rw [hprod]
+      simp
+  have hc : (weightedBandMinor allowed weight).det.coeff d =
+      Equiv.Perm.sign σ₀ • (1:ℂ) := by
+    rw [Matrix.det_apply,Polynomial.finsetSum_coeff,
+      Finset.sum_eq_single σ₀]
+    · rw [weightedBandMinor_prod allowed weight σ₀ h₀,Polynomial.coeff_smul]
+      change Equiv.Perm.sign σ₀ • ((Polynomial.X : Polynomial ℂ)^d).coeff d = _
+      rw [Polynomial.coeff_X_pow_self]
+    · intro σ _ hne
+      exact hterm σ hne
+    · simp
+  have hs : (Equiv.Perm.sign σ₀ : ℤ)≠0 := Units.ne_zero _
+  have hs' : ((Equiv.Perm.sign σ₀ : ℤ):ℂ)≠0 := by exact_mod_cast hs
+  have hcoef : Equiv.Perm.sign σ₀ • (1:ℂ)≠0 := by
+    simpa [Units.smul_def,zsmul_eq_mul] using hs'
+  intro he
+  rw [he,Polynomial.coeff_zero] at hc
+  exact hcoef hc.symm
+
+end SharedWeightMinor
+
+#print axioms weightedBandMinor_prod
+#print axioms weightedBandMinor_det_ne_zero
+
 #print axioms displacementCost_eq
 #print axioms displacement_square_bound
 #print axioms displacementCost_lt_of_lex
