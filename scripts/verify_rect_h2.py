@@ -545,6 +545,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.OrderedPathWitness",
     ["ordered_witness","reverse_budget","reverse_witness","balanced_sum","balanced_bounds","balanced_floor_witness","equal_floor_zero_witness","global_path_parameters","full_owner_witness"],
     ["UnequalFloorWitness"]
+  ],
+  [
+    "PoleRepairLift",
+    "ResearchVerification.Friedland.RectH2.PoleRepairLift",
+    ["free_projected_paired","divided_direction_add","base_direction_weight","exists_tangent_of_projected_repair"],
+    ["RationalPoleProjection","MatrixPencilLift","GeneralDirectionLift","GroupedPathKernel"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
