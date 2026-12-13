@@ -130,7 +130,7 @@ theorem high_secondary_dimensions (t h k e n w : ℕ) :
   constructor
   · rw [grouped_kernel_dimension]
     simp [highLeftLength,highRightLength,Fintype.sum_sum_type,
-      Finset.sum_const,Nat.mul_comm,Nat.mul_add,Nat.add_mul] <;> ring
+      Finset.sum_const,Nat.mul_comm,Nat.mul_add]; ring
   · rw [grouped_kernel_dimension]
     simp [highLeftLength,highRightLength,Fintype.sum_sum_type,
       Finset.sum_const,Nat.mul_comm,Nat.mul_add,Nat.add_mul]
@@ -143,13 +143,14 @@ theorem low_secondary_dimensions (t h k e n w : ℕ) (ht : 1≤t) :
       (lowLeftLength t n w)))=(h+k)*n := by
   have h1 : t-(t-1)=1 := by omega
   have h2 : t+1-(t-1)=2 := by omega
+  have hz : t-1-(t+1)=0 := by omega
   constructor
   · rw [grouped_kernel_dimension]
     simp [lowLeftLength,lowRightLength,Fintype.sum_sum_type,
       h1,h2,Finset.sum_const,Nat.mul_comm,Nat.mul_add,Nat.add_mul] <;> ring
   · rw [grouped_kernel_dimension]
     simp [lowLeftLength,lowRightLength,Fintype.sum_sum_type,
-      Finset.sum_const,Nat.mul_comm,Nat.mul_add,Nat.add_mul]
+      hz,Finset.sum_const,Nat.mul_comm,Nat.mul_add]
 
 /-- The actual source of the paper's HIGH secondary map has precisely
 one coordinate on every selected short/long pair; every other
@@ -170,7 +171,7 @@ theorem low_kernel_support (t h k e n w : ℕ)
       | .inl _,.inl _ => 1
       | _,_ => 0 := by
   rcases g with g|g <;> rcases j with j|j|j <;>
-    simp [lowLeftLength,lowRightLength] <;> omega
+    (simp [lowLeftLength,lowRightLength]; omega)
 
 end SecondaryShapes
 

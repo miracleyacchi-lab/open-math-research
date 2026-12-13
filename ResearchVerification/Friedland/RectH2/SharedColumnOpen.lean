@@ -86,11 +86,11 @@ theorem diagonal_certificate (g : G)
       (fun t k => p' ⟨g,(t,.inr (.inr k))⟩)).mulVec
   simpa only [xp,yp,zp,eval_X] using H
 
+omit [Fintype S] in
 /-- Distinct groups have disjoint parameter coordinates, so each
 original cross witness also extends to the same parameter space.
 Shared columns in the other group's third factor are set to zero
 only for this individual witness, not in the common specialization. -/
-omit [Fintype S] in
 theorem cross_certificate (g h : G) (hne : g≠h)
     (hc : CrossSpan I (B g) (C h) (R g) (R h)) :
     ∃ Q : MvPolynomial (Param G I S B C R) ℂ,Q≠0 ∧
