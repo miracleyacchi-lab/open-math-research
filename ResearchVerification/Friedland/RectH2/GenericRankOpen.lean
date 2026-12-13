@@ -176,6 +176,45 @@ theorem equal_rank_at_common_maximum
   · rw [hz]
     exact hmax i z
 
+/-- The compact cofactor transfer needs rank opens on one parameter
+space for matrices of different sizes. This is the original common
+nonvanishing argument, with dependent matrix dimensions. -/
+theorem simultaneous_heterogeneous_rank_bounds [Fintype L]
+    {Rows Cols : L → Type}
+    [∀ i, Fintype (Rows i)] [∀ i, Fintype (Cols i)]
+    (M : (i : L) → Matrix (Rows i) (Cols i) (MvPolynomial P ℂ))
+    (b : L → ℕ) (Q₀ : MvPolynomial P ℂ) (hQ₀ : Q₀ ≠ 0)
+    (hw : ∀ i : L, ∃ x : P → ℂ,
+      b i ≤ ((M i).map (eval x)).rank) :
+    ∃ x : P → ℂ, eval x Q₀ ≠ 0 ∧
+      ∀ i : L, b i ≤ ((M i).map (eval x)).rank := by
+  classical
+  choose z hz using hw
+  have hcert (i : L) : ∃ Q : MvPolynomial P ℂ, Q ≠ 0 ∧
+      ∀ x : P → ℂ, eval x Q ≠ 0 → b i ≤ ((M i).map (eval x)).rank := by
+    obtain ⟨Q,hQ,h⟩ := rank_bound_polynomial (M i) (z i)
+    exact ⟨Q,hQ,fun x hx => (hz i).trans (h x hx)⟩
+  choose Q hQ hbound using hcert
+  let R := Q₀ * ∏ i : L, Q i
+  have hR : R ≠ 0 := by
+    apply mul_ne_zero hQ₀
+    exact Finset.prod_ne_zero_iff.mpr (fun i _ => hQ i)
+  have hex : ∃ x : P → ℂ, eval x R ≠ 0 := by
+    by_contra! h
+    apply hR
+    apply MvPolynomial.funext
+    intro x
+    rw [h x,map_zero]
+  obtain ⟨x,hx⟩ := hex
+  change eval x (Q₀ * ∏ i : L,Q i) ≠ 0 at hx
+  rw [map_mul,map_prod] at hx
+  refine ⟨x,(mul_ne_zero_iff.mp hx).1,?_⟩
+  intro i
+  exact hbound i x
+    ((Finset.prod_ne_zero_iff.mp (mul_ne_zero_iff.mp hx).2) i (Finset.mem_univ i))
+
+#print axioms simultaneous_heterogeneous_rank_bounds
+
 #print axioms rank_compression
 #print axioms rank_bound_polynomial
 #print axioms exists_rank_maximum
