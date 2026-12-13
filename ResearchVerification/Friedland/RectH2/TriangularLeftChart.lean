@@ -579,6 +579,163 @@ theorem joint_normalized_read
   rw [Fintype.sum_prod_type] at he
   rw [he,mul_div_cancel₀ _ (hscale b j)]
 
+/-- Convert low evaluations back to the actual coefficient columns
+of the free row. No additional independent inverse entries appear. -/
+noncomputable def freeRow (z : L → Fin 2 → ℂ)
+    (a : B → ℂ) (c : L → Fin 2 → ℂ) : Nodes B L → ℂ
+  | ⟨.inl b,j⟩ => if j.val=4 then a b else 0
+  | ⟨.inr l,j⟩ => ∑ i : Fin 2,c l i*(z l i)^j.val
+
+theorem freeRow_reads (z : L → Fin 2 → ℂ)
+    (a : B → ℂ) (c : L → Fin 2 → ℂ) (v : Nodes B L → ℂ) :
+    (∑ n : Nodes B L,freeRow z a c n*v n)=freeCoordinateRead z a c v := by
+  classical
+  rw [Fintype.sum_sigma,Fintype.sum_sum_type]
+  change ((∑ b : B,∑ j : Fin 5,(if j.val=4 then a b else 0)*v (highNode b j))+
+    (∑ l : L,∑ j : Fin 2,(∑ i : Fin 2,c l i*(z l i)^j.val)*v (lowNode l j)))=_
+  unfold freeCoordinateRead
+  congr 1
+  · apply Finset.sum_congr rfl
+    intro b _
+    rw [Finset.sum_eq_single (4:Fin 5)]
+    · rfl
+    · intro i _ hi
+      have hval : i.val≠4 := fun he => hi (Fin.ext he)
+      simp [hval]
+    · simp
+  · apply Finset.sum_congr rfl
+    intro l _
+    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    unfold lowValue
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+
+/-- Assemble all selected free rows into the original projection
+matrix. The high rows and the prescribed high coefficient columns
+are unchanged; both low coefficient columns remain free. -/
+theorem projection_of_readers
+    (z : L → Fin 2 → ℂ)
+    (v : ∀ b,T b → Nodes B L → ℂ)
+    (target : L → ∀ b,T b → ℂ)
+    (E : Matrix (Output (lengths (B:=B) (L:=L))) (Nodes B L) ℂ)
+    (hread : ∀ l : L,∃ a : B → ℂ,∃ c : L → Fin 2 → ℂ,
+      ∀ b j,freeCoordinateRead z a c (v b j)=
+        target l b j-(E.mulVec (v b j)) ⟨.inr l,0⟩) :
+    ∃ F : Matrix (Output (lengths (B:=B) (L:=L))) (Nodes B L) ℂ,
+      (∀ o b (k : Fin 5),k.val≠4 → F o (highNode b k)=E o (highNode b k)) ∧
+      (∀ b (k : Fin 2) n,F ⟨.inl b,k⟩ n=E ⟨.inl b,k⟩ n) ∧
+      (∀ l b j,(F.mulVec (v b j)) ⟨.inr l,0⟩=target l b j) := by
+  classical
+  choose a c hr using hread
+  let C : Matrix (Output (lengths (B:=B) (L:=L))) (Nodes B L) ℂ :=
+    fun o n => match o.1 with
+      | .inl _ => 0
+      | .inr l => freeRow z (a l) (c l) n
+  let F := E+C
+  refine ⟨F,?_,?_,?_⟩
+  · rintro ⟨g,i⟩ b k hk
+    rcases g with g|g
+    · simp [F,C,Matrix.add_apply]
+    · simp [F,C,Matrix.add_apply,freeRow,highNode,hk]
+  · intro b k n
+    simp [F,C,Matrix.add_apply]
+  · intro l b j
+    change ((E+C).mulVec (v b j)) ⟨.inr l,0⟩=_
+    rw [Matrix.add_mulVec]
+    change (E.mulVec (v b j)) ⟨.inr l,0⟩+
+      (∑ n : Nodes B L,freeRow z (a l) (c l) n*v b j n)=_
+    rw [freeRow_reads,hr l b j]
+    ring
+
+/-- The original four moment conditions and arbitrary prescribed
+values hold simultaneously on one actual free projection.
+This removes the affine offset of the fixed row selector; the
+joint rank-open condition is a separate next step. -/
+theorem joint_prescribed_projection
+    (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
+    (beta : B → L → Fin 2 → ℂ)
+    (e : (Sigma S) ↪ (L × Fin 2))
+    (hz : Function.Injective (fun u : L × Fin 2 => z u.1 u.2))
+    (lam : ∀ b,T b → ℂ) (hl : ∀ b,Function.Injective (lam b))
+    (hne : ∀ b i j,z (e ⟨b,i⟩).1 (e ⟨b,i⟩).2≠lam b j)
+    (hc : ∀ b,Fintype.card (T b)=1+Fintype.card (S b))
+    (hq : ∀ b (i : S b),
+      let u := e ⟨b,i⟩
+      -(beta b u.1 u.2*(Lagrange.nodal Finset.univ (x b)).eval
+        (z u.1 u.2))=1)
+    (hzq : ∀ b l i,(∀ k : S b,e ⟨b,k⟩≠(l,i)) →
+      -(beta b l i*(Lagrange.nodal Finset.univ (x b)).eval (z l i))=0)
+    (v : ∀ b,T b → Nodes B L → ℂ)
+    (scale : ∀ b,T b → ℂ) (hscale : ∀ b j,scale b j≠0)
+    (hH : ∀ b j k,v b j (highNode k 4)=if k=b then scale b j else 0)
+    (hL : ∀ b j l i,lowValue (v b j) l (z l i)=
+      scale b j*(-(beta b l i*(Lagrange.nodal Finset.univ (x b)).eval
+        (z l i)))*(z l i-lam b j)⁻¹)
+    (target : L → ∀ b,T b → ℂ) :
+    ∃ F : Matrix (Output (lengths (B:=B) (L:=L))) (Nodes B L) ℂ,
+      (∀ o i,F o (colIndex lengths 1 i)=0) ∧
+      (∀ o i,F o (oneIndex lengths 1 i)=0) ∧
+      (∀ o i,F o (rowIndex lengths 1 (low lengths i))=
+        (if o=low lengths i then 1 else 0)) ∧
+      (∀ o i,F o (rowIndex lengths 1 (high lengths i))=
+        (if o=high lengths i then 1 else 0)) ∧
+      (∀ l b j,(F.mulVec (v b j)) ⟨.inr l,0⟩=target l b j) := by
+  classical
+  let E : Matrix (Output (lengths (B:=B) (L:=L))) (Nodes B L) ℂ :=
+    fun o n => if rowIndex lengths 1 o=n then 1 else 0
+  have hread (l : L) : ∃ a : B → ℂ,∃ c : L → Fin 2 → ℂ,
+      ∀ b j,freeCoordinateRead z a c (v b j)=
+        target l b j-(E.mulVec (v b j)) ⟨.inr l,0⟩ :=
+    joint_normalized_read x z beta e hz lam hl hne hc hq hzq
+      v scale hscale hH hL (fun b j => target l b j-(E.mulVec (v b j)) ⟨.inr l,0⟩)
+  obtain ⟨F,hfix,_,hvals⟩ := projection_of_readers z v target E hread
+  have hrow (o : Output (lengths (B:=B) (L:=L))) (b : B) (k : Fin 2) :
+      F o (rowIndex lengths 1 ⟨.inl b,k⟩)=
+        (if o=⟨.inl b,k⟩ then 1 else 0) := by
+    let j : Fin 5 := ⟨3*k.val,by have hk := k.isLt; omega⟩
+    have hn : rowIndex lengths 1 ⟨.inl b,k⟩=highNode b j := rfl
+    have hj : j.val≠4 := by
+      change 3*k.val≠4
+      omega
+    rw [hn,hfix o b j hj,← hn]
+    change (if rowIndex lengths 1 o=rowIndex lengths 1 ⟨.inl b,k⟩ then 1 else 0)=_
+    simp only [(row_injective lengths 1).eq_iff]
+  refine ⟨F,?_,?_,?_,?_,hvals⟩
+  · rintro o ⟨b,i⟩
+    rcases b with b|l
+    · let k : Fin 5 := ⟨3*i.val+1,by have hi : i.val<1 := i.isLt; omega⟩
+      have hk : k.val≠4 := by
+        change 3*i.val+1≠4
+        have hi : i.val<1 := i.isLt
+        omega
+      have he : colIndex lengths 1 ⟨.inl b,i⟩=highNode b k := rfl
+      rw [he,hfix o b k hk,← he]
+      exact if_neg (row_ne_col lengths 1 o ⟨.inl b,i⟩)
+    · exact Fin.elim0 i
+  · rintro o ⟨b,i⟩
+    rcases b with b|l
+    · let k : Fin 5 := ⟨3*i.val+2,by have hi : i.val<1 := i.isLt; omega⟩
+      have hk : k.val≠4 := by
+        change 3*i.val+2≠4
+        omega
+      have he : oneIndex lengths 1 ⟨.inl b,i⟩=highNode b k := rfl
+      rw [he,hfix o b k hk,← he]
+      exact if_neg (row_ne_one lengths 1 o ⟨.inl b,i⟩)
+    · exact Fin.elim0 i
+  · rintro o ⟨b,i⟩
+    rcases b with b|l
+    · exact hrow o b ⟨i.val,by have hi : i.val<1 := i.isLt; omega⟩
+    · exact Fin.elim0 i
+  · rintro o ⟨b,i⟩
+    rcases b with b|l
+    · exact hrow o b ⟨i.val+1,by have hi : i.val<1 := i.isLt; omega⟩
+    · exact Fin.elim0 i
+
 end JointNormalized
 
 /-- The high terminal exponent 3s=3 (stored index 4) is not
@@ -1040,6 +1197,9 @@ end FixedRepairOpen
 #print axioms freeCoordinateRead_normalized
 #print axioms exists_allocated_beta
 #print axioms joint_normalized_read
+#print axioms freeRow_reads
+#print axioms projection_of_readers
+#print axioms joint_prescribed_projection
 #print axioms inverse_pole_high_final
 #print axioms high_final_ne_col
 #print axioms prescribe_single_pole
