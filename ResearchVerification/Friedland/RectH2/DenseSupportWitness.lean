@@ -1,6 +1,7 @@
 import ResearchVerification.Friedland.RectH2.DenseSupportMoments
 import ResearchVerification.Friedland.RectH2.UnequalFloorWitness
 import ResearchVerification.Friedland.RectH2.AlignedSingleProduct
+import ResearchVerification.Friedland.RectH2.OrderedPathWitness
 
 /-! Original f1228468 §4, dense-right gate. Choose triple/pair
 supports on the left and triple/pair or pair/singleton supports on
@@ -300,6 +301,112 @@ theorem exact_of_two_gates
       Unbalanced T p → Witness b T q p) : H2Exact :=
   exact_of_three_gates outside aligned_gate unbalanced
 
+/-- Original f1228468 §5, direct Euclidean floor-zero aligned case.
+This uses the already assembled one-pole witness with the original
+full-owner dimensions; no additional geometric hypothesis. -/
+theorem direct_floor_zero_aligned (b c : ℕ) (hb : 5≤b)
+    (hs : b+2≤c) (hc : c<2*(b-1)) :
+    let r := expected b c
+    let u := 2*b-r
+    let k := 2*r-3*b
+    let R := r-c
+    let J := 3*c-2*r
+    u<k → R<J → k-u≤u → R≤J-R → ComplexWitness b c r := by
+  dsimp only
+  let r := expected b c
+  let u := 2*b-r
+  let k := 2*r-3*b
+  let R := r-c
+  let J := 3*c-2*r
+  let g := k-u
+  let d := J-R
+  intro hleft hright hga hRd
+  change u<k at hleft
+  change R<J at hright
+  change g≤u at hga
+  change R≤d at hRd
+  have hpar := OrderedPathWitness.global_path_parameters b c hb hs hc
+  change 0<u ∧ 0<k ∧ 0<R ∧ 0<J ∧
+    r=3*u+2*k ∧ b=2*u+k ∧ r=3*R+J ∧ c=2*R+J ∧
+    u*J≤2*R*k ∧ 0≤slack b c r r at hpar
+  obtain ⟨hu,hk,hR,hJ,hq0,hb0,hp0,hT0,_,hS⟩ := hpar
+  have hg : u+g=k := by dsimp [g]; omega
+  have hd : R+d=J := by dsimp [d]; omega
+  have hA : (u:ℤ)=LocalParameters.A b r := by
+    unfold LocalParameters.A leftU
+    dsimp [u]
+    omega
+  have hK : (k:ℤ)=leftK b r := by
+    unfold leftK leftL leftU
+    dsimp [k]
+    omega
+  have hG : (g:ℤ)=LocalParameters.G b r := by
+    have he : (g:ℤ)=(k:ℤ)-(u:ℤ) := by dsimp [g]; omega
+    rw [he,hK,hA]
+    rfl
+  have hB : (R:ℤ)=LocalParameters.B c r := by
+    unfold LocalParameters.B rightR
+    dsimp [R]
+    omega
+  have hJz : (J:ℤ)=rightJ c r := by
+    unfold rightJ rightV rightR
+    dsimp [J]
+    omega
+  have hD : (d:ℤ)=LocalParameters.D c r := by
+    have he : (d:ℤ)=(J:ℤ)-(R:ℤ) := by dsimp [d]; omega
+    rw [he,hJz,hB]
+    rfl
+  have he := (signed_identities b c r r).2.2.2.2
+  rw [← hA,← hG,← hB,← hD] at he
+  have hcapz : (u:ℤ)*d≤(g:ℤ)*R+r := by
+    linarith only [he,hS]
+  have hcap : u*d≤g*R+r := by exact_mod_cast hcapz
+  have hW : Witness b c r r :=
+    binary_aligned_witness u g R d b c r r hga hRd le_rfl
+      (by omega) (by omega) (by omega) (by omega) (by omega)
+  exact OrderedPathWitness.full_owner_witness b c r hW
+
+/-- The direct cases already supplied by the faithful implementation
+of f1228468 §5. The residual outside-strip obligation excludes these
+actual solved-by-source branches; it is not a new external split. -/
+def DirectSimpleCase (b c : ℕ) : Prop :=
+  let r := expected b c
+  let u := 2*b-r
+  let k := 2*r-3*b
+  let R := r-c
+  let J := 3*c-2*r
+  (u/k<R/J ∨ (R/J<u/k ∧ 0<R/J) ∨
+    (u/k=R/J ∧ (u%k=0 ∨ R%J=0))) ∨
+  (u<k ∧ R<J ∧ k-u≤u ∧ R≤J-R)
+
+theorem direct_simple_complex (b c : ℕ) (hb : 5≤b)
+    (hs : b+2≤c) (hc : c<2*(b-1))
+    (hcase : DirectSimpleCase b c) : ComplexWitness b c (expected b c) := by
+  unfold DirectSimpleCase at hcase
+  dsimp only at hcase
+  rcases hcase with hfloor|⟨hl,hr,hga,hBd⟩
+  · exact complex_of_bounded
+      (OrderedPathWitness.global_simple_floor_exact b c hb hs hc hfloor)
+  · exact direct_floor_zero_aligned b c hb hs hc hl hr hga hBd
+
+/-- More precise final endpoint: the outside-strip obligation is
+only the original residual cases after the direct ordered and
+floor-zero aligned branches. The other obligation is unchanged. -/
+theorem exact_of_remaining_gates
+    (outside : ∀ b c : ℕ,5≤b → b+1<c → c<2*(b-1) →
+      ¬ (26*b<15*expected b c ∧ 4*expected b c<7*b) →
+      ¬ DirectSimpleCase b c → ComplexWitness b c (expected b c))
+    (unbalanced : ∀ b T q p : ℕ,NarrowChart b T q p →
+      Unbalanced T p → Witness b T q p) : H2Exact := by
+  apply exact_of_two_gates ?_ unbalanced
+  intro b c hb hbc hc hstrip
+  by_cases hcase : DirectSimpleCase b c
+  · exact direct_simple_complex b c hb (by omega) hc hcase
+  · exact outside b c hb hbc hc hstrip hcase
+
+#print axioms direct_floor_zero_aligned
+#print axioms direct_simple_complex
+#print axioms exact_of_remaining_gates
 #print axioms binary_aligned_witness
 #print axioms aligned_gate
 #print axioms exact_of_two_gates

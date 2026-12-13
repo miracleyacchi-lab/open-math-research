@@ -56,6 +56,17 @@ theorem exact_of_complex
   intro b c hb hbc hc
   exact bounded_of_complex (h b c hb hbc hc)
 
+/-- Forget the coordinate bound without changing the common
+factor tuple or the quantifier order. This lets the already
+bounded ordered-floor theorem enter the original complex assembly. -/
+theorem complex_of_bounded {b c r : ℕ} (h : BoundedWitness b c r) :
+    ComplexWitness b c r := by
+  obtain ⟨x,y,z,hspan⟩ := h
+  exact ⟨fun t i => ((x t i).val:ℂ),
+    fun t j => ((y t j).val:ℂ),
+    fun t k => ((z t k).val:ℂ),hspan⟩
+
+#print axioms complex_of_bounded
 #print axioms expected_eq
 #print axioms bounded_of_complex
 #print axioms exact_of_complex
