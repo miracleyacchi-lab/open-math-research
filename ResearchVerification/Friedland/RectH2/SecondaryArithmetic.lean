@@ -276,13 +276,13 @@ theorem band_hall_of_intervals (A B : Finset ℕ) (s : ℕ)
         have hLlt : L⊂S := by
           apply lt_of_le_of_ne hL
           intro he
-          have hm : hi∈L := he ▸ hhi
+          have hm : hi∈L := by rw [he]; exact hhi
           have h := hleft hi hm
           omega
         have hRlt : R⊂S := by
           apply lt_of_le_of_ne hR
           intro he
-          have hm : lo∈R := he ▸ hlo
+          have hm : lo∈R := by rw [he]; exact hlo
           have h := hright lo hm
           omega
         have hU : L∪R=S := by
@@ -372,6 +372,85 @@ theorem band_matching_of_intervals (A B : Finset ℕ) (s : ℕ)
   exact ⟨f,hf,fun a => Finset.mem_filter.mp (hm a)⟩
 
 end HallIntervalUnion
+
+section BalancedLineMatching
+open Finset
+
+/-- A subinterval of the actual occupied-position set is a translate
+of the same balanced word with its shifted origin. No endpoint
+rounding or missing residue is introduced. -/
+theorem balanced_filter_interval (p m a : ℤ) (L lo hi : ℕ)
+    (hle : lo≤hi) (hhi : hi<L) :
+    (balancedPositions p m a L).filter (fun x => lo≤x ∧ x≤hi) =
+      (balancedPositions p m (a+(lo:ℤ)) (hi-lo+1)).image (fun j => lo+j) := by
+  classical
+  ext x
+  constructor
+  · intro hx
+    obtain ⟨hx,hlo,hxhi⟩ := Finset.mem_filter.mp hx
+    obtain ⟨_,hbit⟩ := Finset.mem_filter.mp hx
+    refine Finset.mem_image.mpr ⟨x-lo,Finset.mem_filter.mpr ⟨?_,?_⟩,by omega⟩
+    · exact Finset.mem_range.mpr (by omega)
+    · change balancedCount p m (a+(lo:ℤ)+((x-lo:ℕ):ℤ)) 1=1
+      have he : a+(lo:ℤ)+((x-lo:ℕ):ℤ)=a+(x:ℤ) := by
+        rw [Nat.cast_sub hlo]
+        ring
+      rw [he]
+      exact hbit
+  · intro hx
+    obtain ⟨j,hj,he⟩ := Finset.mem_image.mp hx
+    obtain ⟨hj,hbit⟩ := Finset.mem_filter.mp hj
+    have hjlt := Finset.mem_range.mp hj
+    have hxe : lo≤x ∧ x≤hi := by omega
+    refine Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨?_,?_⟩,hxe⟩
+    · exact Finset.mem_range.mpr (by omega)
+    · change balancedCount p m (a+(x:ℤ)) 1=1
+      rw [← he,Nat.cast_add,← add_assoc]
+      exact hbit
+
+/-- The comparison for each actual subinterval follows from the
+previous balancedPositions cardinality theorem by translation. -/
+theorem balanced_line_intervals (p m q n a b : ℤ) (L s : ℕ)
+    (hm : 0<m) (hn : 0<n) (hp : 0≤p) (hpm : p≤m)
+    (hq : 0≤q) (hqn : q≤n)
+    (hd : p*n≤q*m) (hs : n≤(s:ℤ)*q) :
+    ∀ lo hi : ℕ, lo∈balancedPositions p m a L →
+      hi∈balancedPositions p m a L → lo≤hi →
+      ((balancedPositions p m a L).filter (fun x => lo≤x ∧ x≤hi)).card ≤
+        ((balancedPositions q n b (L+s)).filter (fun x => lo≤x ∧ x≤hi+s)).card := by
+  classical
+  intro lo hi _ hh hle
+  have hhi : hi<L := Finset.mem_range.mp (Finset.mem_filter.mp hh).1
+  rw [balanced_filter_interval p m a L lo hi hle hhi,
+    balanced_filter_interval q n b (L+s) lo (hi+s) (by omega) (by omega)]
+  have hinj : Function.Injective (fun j : ℕ => lo+j) := by
+    intro i j hij
+    omega
+  rw [Finset.card_image_of_injective _ hinj,Finset.card_image_of_injective _ hinj]
+  have he : hi+s-lo+1=hi-lo+1+s := by omega
+  rw [he]
+  exact balanced_positions_hall p m q n (a+(lo:ℤ)) (b+(lo:ℤ))
+    (hi-lo+1) s hm hn hp hpm hq hqn hd hs
+
+/-- Actual matching of the original balanced periodic words on a
+finite lifted interval with the forward boundary buffer s. The
+closed cyclic orbit still requires cutting at an uncovered point
+or using the total orbit count; this is not yet the cyclic theorem. -/
+theorem balanced_line_matching (p m q n a b : ℤ) (L s : ℕ)
+    (hm : 0<m) (hn : 0<n) (hp : 0≤p) (hpm : p≤m)
+    (hq : 0≤q) (hqn : q≤n)
+    (hd : p*n≤q*m) (hs : n≤(s:ℤ)*q) :
+    ∃ f : balancedPositions p m a L → ℕ, Function.Injective f ∧
+      ∀ x : balancedPositions p m a L,
+        f x∈balancedPositions q n b (L+s) ∧ x.val≤f x ∧ f x≤x.val+s := by
+  exact band_matching_of_intervals _ _ s
+    (balanced_line_intervals p m q n a b L s hm hn hp hpm hq hqn hd hs)
+
+end BalancedLineMatching
+
+#print axioms balanced_filter_interval
+#print axioms balanced_line_intervals
+#print axioms balanced_line_matching
 
 #print axioms mem_bandNeighbours
 #print axioms bandNeighbours_mono
