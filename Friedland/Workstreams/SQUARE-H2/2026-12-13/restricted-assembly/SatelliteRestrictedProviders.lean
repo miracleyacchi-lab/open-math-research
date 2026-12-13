@@ -54,7 +54,7 @@ square layout. This works even without restricting the anchor. -/
 theorem excluded_profile (k : Fin 22) (hk : 7 ≤ k.val) :
     (SatelliteCrossLibrary.profile k).s=0 ∧
       0 < (SatelliteCrossLibrary.profile k).c := by
-  fin_cases k <;> decide +revert
+  fin_cases k <;> norm_num at hk <;> decide +kernel
 
 theorem profile_lt_seven (L : Layout) (i : Block L) (k : Fin 22)
     (hc : (SatelliteCrossLibrary.profile k).c=bw L i)
