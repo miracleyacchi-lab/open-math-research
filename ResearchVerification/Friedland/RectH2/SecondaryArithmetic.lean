@@ -165,8 +165,59 @@ theorem balanced_hall_interval (p m q n a b l s : ℤ)
   have hg := mul_le_mul_of_nonneg_right hgap (le_of_lt hm)
   nlinarith only [hg,hleft,hq']
 
+/-- The prefix-difference count equals the sum of the literal bits
+over an arbitrary finite interval, including an interval crossing
+one or several period boundaries. -/
+theorem balanced_count_sum (p m a : ℤ) (l : ℕ) :
+    balancedCount p m a (l:ℤ) =
+      ∑ j ∈ Finset.range l, balancedCount p m (a+(j:ℤ)) 1 := by
+  induction l with
+  | zero => simp [balancedCount]
+  | succ l ih =>
+    rw [Nat.cast_succ,balanced_count_add,ih,Finset.sum_range_succ]
+
+/-- The actual occupied positions in the lifted interval. -/
+def balancedPositions (p m a : ℤ) (l : ℕ) : Finset ℕ :=
+  (Finset.range l).filter (fun j => balancedCount p m (a+(j:ℤ)) 1=1)
+
+/-- The floor-difference formula counts these positions exactly,
+not merely an abstract estimate for an unknown set. -/
+theorem balanced_positions_card (p m a : ℤ) (l : ℕ)
+    (hm : 0<m) (hp : 0≤p) (hpm : p≤m) :
+    ((balancedPositions p m a l).card:ℤ)=balancedCount p m a (l:ℤ) := by
+  rw [balanced_count_sum]
+  symm
+  calc
+    _ = ∑ j ∈ Finset.range l,
+        if balancedCount p m (a+(j:ℤ)) 1=1 then (1:ℤ) else 0 := by
+      apply Finset.sum_congr rfl
+      intro j _
+      rcases balanced_bit p m (a+(j:ℤ)) hm hp hpm with hh|hh <;> simp [hh]
+    _ = _ := by
+      rw [← Finset.sum_filter]
+      simp [balancedPositions]
+
+/-- Actual finite-set cardinality inequality for the original Hall
+interval comparison. Both sets are literal occupied positions
+in their respective balanced periodic words. -/
+theorem balanced_positions_hall (p m q n a b : ℤ) (l s : ℕ)
+    (hm : 0<m) (hn : 0<n) (hp : 0≤p) (hpm : p≤m)
+    (hq : 0≤q) (hqn : q≤n)
+    (hd : p*n≤q*m) (hs : n≤(s:ℤ)*q) :
+    (balancedPositions p m a l).card≤
+      (balancedPositions q n b (l+s)).card := by
+  have H := balanced_hall_interval p m q n a b (l:ℤ) (s:ℤ)
+    hm hn (by positivity) hd hs
+  rw [← Nat.cast_add,
+    ← balanced_positions_card p m a l hm hp hpm,
+    ← balanced_positions_card q n b (l+s) hn hq hqn] at H
+  exact_mod_cast H
+
 end BalancedIntervals
 
+#print axioms balanced_count_sum
+#print axioms balanced_positions_card
+#print axioms balanced_positions_hall
 #print axioms balanced_count_error
 #print axioms balanced_bit
 #print axioms balanced_count_add
