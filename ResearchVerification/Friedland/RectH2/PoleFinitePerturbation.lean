@@ -157,7 +157,162 @@ theorem separated_right_rank (M : P → G → A → ℂ)
 
 end Pole
 
+section AllNodes
+variable {I J U : Type} [Fintype I] [Fintype J] [Fintype U]
+
+/-- Simultaneous separation of several clusters of colliding nodes.
+Nodes with the same initial value must have different slopes.
+Distinct initial values may have equal slopes, so the two genuine
+fixed poles can both have slope zero. -/
+theorem rank_with_separation (N : ℂ → Matrix I J ℂ)
+    (hc : ContinuousAt N 0) (x slope : U → ℂ)
+    (hsep : ∀ i j,x i=x j → slope i=slope j → i=j)
+    {P : ℂ → Prop} (hP : ∀ᶠ t in 𝓝 (0 : ℂ), P t) :
+    ∃ t : ℂ,t ≠ 0 ∧ P t ∧
+      Function.Injective (fun i => x i+t*slope i) ∧
+      (N 0).rank ≤ (N t).rank := by
+  have hd (i j : U) :
+      ∀ᶠ t in 𝓝 (0 : ℂ),x i ≠ x j →
+        x i+t*slope i ≠ x j+t*slope j := by
+    by_cases he : x i=x j
+    · exact Filter.Eventually.of_forall (fun _ hne => (hne he).elim)
+    · have hcont : Continuous (fun t : ℂ =>
+          (x i+t*slope i)-(x j+t*slope j)) :=
+        (continuous_const.add (continuous_id.mul continuous_const)).sub
+          (continuous_const.add (continuous_id.mul continuous_const))
+      have hn : (x i+0*slope i)-(x j+0*slope j) ≠ 0 := by
+        simpa only [zero_mul,add_zero,sub_ne_zero] using he
+      filter_upwards [hcont.continuousAt.eventually_ne hn] with t ht _
+      exact sub_ne_zero.mp ht
+  have hdiff : ∀ᶠ t in 𝓝 (0 : ℂ),∀ i j,x i ≠ x j →
+        x i+t*slope i ≠ x j+t*slope j := by
+    apply Filter.eventually_all.mpr
+    intro i
+    exact Filter.eventually_all.mpr (hd i)
+  obtain ⟨t,ht,⟨hp,hdiff'⟩,hr⟩ := exists_nonzero_rank N hc (hP.and hdiff)
+  refine ⟨t,ht,hp,?_,hr⟩
+  intro i j he
+  by_cases hx : x i=x j
+  · apply hsep i j hx
+    have hm : t*slope i=t*slope j := by
+      rw [hx] at he
+      exact add_left_cancel he
+    exact mul_left_cancel₀ ht hm
+  · exact (hdiff' i j hx he).elim
+
+end AllNodes
+
+section MovingPole
+variable {B L A G P : Type} [Fintype B] [Fintype L] [Fintype A]
+  [Fintype G] [Fintype P]
+
+/-- Original b96e7b6 and the complete paper §5: separate the right
+low nodes AND the selected unowned nodes tending to the third pole
+at the same finite parameter. The fixed genuine poles can have
+zero slope. Every denominator in the literal right coefficient
+formula stays nonzero, the nodes are jointly distinct, and the
+same full repair minor remains nonzero. -/
+theorem moving_right_rank (M : P → G → A → ℂ)
+    (f : B → Polynomial ℂ) (lam0 : P → ℂ) (beta : B → L → ℂ)
+    (z0 : ℂ) (hz0 : z0 ≠ 0)
+    (hlam0 : ∀ i,lam0 i ≠ 0)
+    (hzlam : ∀ i,z0 ≠ lam0 i)
+    (hflam : ∀ b i,(f b).eval (lam0 i) ≠ 0)
+    (hf0 : ∀ b,(f b).eval z0 ≠ 0)
+    (sl : L → ℂ) (sp : P → ℂ) (hsl : Function.Injective sl)
+    (hsp : ∀ i j,lam0 i=lam0 j → sp i=sp j → i=j) :
+    ∃ t : ℂ,t ≠ 0 ∧
+      Function.Injective
+        (Sum.elim (fun l => z0+t*sl l) (fun i => lam0 i+t*sp i)) ∧
+      (∀ l,z0+t*sl l ≠ 0) ∧
+      (∀ i,lam0 i+t*sp i ≠ 0) ∧
+      (∀ b l,(f b).eval (z0+t*sl l) ≠ 0) ∧
+      (∀ b i,(f b).eval (lam0 i+t*sp i) ≠ 0) ∧
+      (repairMatrix M f lam0 beta (fun _ => z0)).rank ≤
+        (repairMatrix M f (fun i => lam0 i+t*sp i) beta
+          (fun l => z0+t*sl l)).rank := by
+  classical
+  let z (t : ℂ) (l : L) := z0+t*sl l
+  let lam (t : ℂ) (i : P) := lam0 i+t*sp i
+  have hz (l : L) : Continuous (fun t => z t l) :=
+    continuous_const.add (continuous_id.mul continuous_const)
+  have hl (i : P) : Continuous (fun t => lam t i) :=
+    continuous_const.add (continuous_id.mul continuous_const)
+  have hzbase (l : L) : z 0 l=z0 := by simp [z]
+  have hlbase (i : P) : lam 0 i=lam0 i := by simp [lam]
+  have hright (i : P) (b : B) (l : L) :
+      ContinuousAt (fun t => rightValue f (lam t) beta (z t) i b l) 0 := by
+    unfold rightValue
+    have hnum : Continuous (fun t : ℂ =>
+        beta b l*lam t i*(f b).eval (z t l)) :=
+      (continuous_const.mul (hl i)).mul ((f b).continuous.comp (hz l))
+    have hden : Continuous (fun t : ℂ =>
+        (z t l-lam t i)*(f b).eval (lam t i)) :=
+      ((hz l).sub (hl i)).mul ((f b).continuous.comp (hl i))
+    exact hnum.continuousAt.div hden.continuousAt
+      (by rw [hzbase,hlbase]; exact mul_ne_zero (sub_ne_zero.mpr (hzlam i)) (hflam b i))
+  let N (t : ℂ) := repairMatrix M f (lam t) beta (z t)
+  have hN : ContinuousAt N 0 := by
+    apply continuousAt_pi.mpr
+    intro q
+    apply continuousAt_pi.mpr
+    intro p
+    change ContinuousAt (fun t : ℂ => ∑ i : P,
+      M i q.1 p.1*rightValue f (lam t) beta (z t) i q.2 p.2) 0
+    apply continuousAt_finsetSum
+    intro i _
+    exact continuousAt_const.mul (hright i q.2 p.2)
+  have hreg1 : ∀ᶠ t in 𝓝 (0 : ℂ),∀ l,z t l ≠ 0 := by
+    apply Filter.eventually_all.mpr
+    intro l
+    exact (hz l).continuousAt.eventually_ne (by rw [hzbase]; exact hz0)
+  have hreg2 : ∀ᶠ t in 𝓝 (0 : ℂ),∀ i,lam t i ≠ 0 := by
+    apply Filter.eventually_all.mpr
+    intro i
+    exact (hl i).continuousAt.eventually_ne (by rw [hlbase]; exact hlam0 i)
+  have hreg3 : ∀ᶠ t in 𝓝 (0 : ℂ),∀ b l,(f b).eval (z t l) ≠ 0 := by
+    apply Filter.eventually_all.mpr
+    intro b
+    apply Filter.eventually_all.mpr
+    intro l
+    exact ((f b).continuous.comp (hz l)).continuousAt.eventually_ne
+      (by rw [hzbase]; exact hf0 b)
+  have hreg4 : ∀ᶠ t in 𝓝 (0 : ℂ),∀ b i,(f b).eval (lam t i) ≠ 0 := by
+    apply Filter.eventually_all.mpr
+    intro b
+    apply Filter.eventually_all.mpr
+    intro i
+    exact ((f b).continuous.comp (hl i)).continuousAt.eventually_ne
+      (by rw [hlbase]; exact hflam b i)
+  let x : L ⊕ P → ℂ := Sum.elim (fun _ => z0) lam0
+  let s : L ⊕ P → ℂ := Sum.elim sl sp
+  have hsep : ∀ i j,x i=x j → s i=s j → i=j := by
+    intro i j hx hs
+    rcases i with i|i <;> rcases j with j|j
+    · exact congrArg Sum.inl (hsl hs)
+    · exact (hzlam j hx).elim
+    · exact (hzlam i hx.symm).elim
+    · exact congrArg Sum.inr (hsp i j hx hs)
+  obtain ⟨t,ht,⟨h1,h2,h3,h4⟩,hsep',hr⟩ :=
+    rank_with_separation N hN x s hsep
+      (hreg1.and (hreg2.and (hreg3.and hreg4)))
+  have h0 : N 0=repairMatrix M f lam0 beta (fun _ => z0) := by
+    have he : z 0=(fun _ => z0) := funext hzbase
+    have hf : lam 0=lam0 := funext hlbase
+    simp only [N,he,hf]
+  rw [h0] at hr
+  have hjs : (fun i : L ⊕ P => x i+t*s i)=
+      Sum.elim (z t) (lam t) := by
+    funext i
+    rcases i with i|i <;> rfl
+  rw [hjs] at hsep'
+  exact ⟨t,ht,hsep',h1,h2,h3,h4,hr⟩
+
+end MovingPole
+
 #print axioms rank_persists
 #print axioms exists_nonzero_rank
 #print axioms separated_right_rank
+#print axioms rank_with_separation
+#print axioms moving_right_rank
 end ResearchVerification.Friedland.RectH2.PoleFinitePerturbation
