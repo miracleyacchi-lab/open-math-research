@@ -52,13 +52,42 @@ def widths (a : ℕ) : List ℕ := (references a).map Prod.fst
 def referencesOK (a : ℕ) : Bool :=
   (references a).all (fun p => decide (p.2 < 642 ∧ caseAt p.2=(a,p.1)))
 
+def coversAt (a m : ℕ) : Bool :=
+  decide (m < a) || (decide (a+2 ≤ m) &&
+    decide (expected a (m-2) + a ≤ expected a m)) || decide (m ∈ widths a)
+
+def scan (a : ℕ) : ℕ → Bool
+  | 0 => true
+  | m+1 => coversAt a m && scan a m
+
+theorem sound_scan (a n : ℕ) (ok : scan a n = true) :
+    ∀ w : Fin n, a ≤ w.val →
+      (w.val < a+2 ∨ expected a w.val < expected a (w.val-2)+a) →
+      w.val ∈ widths a := by
+  intro w
+  obtain ⟨m,hm⟩ := w
+  change a ≤ m → (m < a+2 ∨ expected a m < expected a (m-2)+a) → m ∈ widths a
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    rw [scan, Bool.and_eq_true] at ok
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hm with h|rfl
+    · exact ih ok.2 h
+    · have hh := ok.1
+      simp only [coversAt,Bool.or_eq_true,Bool.and_eq_true,decide_eq_true_eq] at hh
+      intro h1 h2
+      rcases hh with (hlt|hle)|hmem
+      · omega
+      · omega
+      · exact hmem
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem cover8 : ∀ w : Fin 298,
     8 ≤ w.val →
       (w.val < 8+2 ∨ expected 8 w.val < expected 8 (w.val-2)+8) →
     w.val ∈ widths 8 := by
-  decide +kernel
+  exact sound_scan 8 298 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs8 : referencesOK 8=true := by
@@ -70,7 +99,7 @@ theorem cover9 : ∀ w : Fin 452,
     9 ≤ w.val →
       (w.val < 9+2 ∨ expected 9 w.val < expected 9 (w.val-2)+9) →
     w.val ∈ widths 9 := by
-  decide +kernel
+  exact sound_scan 9 452 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs9 : referencesOK 9=true := by
@@ -82,7 +111,7 @@ theorem cover10 : ∀ w : Fin 652,
     10 ≤ w.val →
       (w.val < 10+2 ∨ expected 10 w.val < expected 10 (w.val-2)+10) →
     w.val ∈ widths 10 := by
-  decide +kernel
+  exact sound_scan 10 652 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs10 : referencesOK 10=true := by
@@ -94,7 +123,7 @@ theorem cover11 : ∀ w : Fin 904,
     11 ≤ w.val →
       (w.val < 11+2 ∨ expected 11 w.val < expected 11 (w.val-2)+11) →
     w.val ∈ widths 11 := by
-  decide +kernel
+  exact sound_scan 11 904 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs11 : referencesOK 11=true := by
@@ -106,7 +135,7 @@ theorem cover12 : ∀ w : Fin 1214,
     12 ≤ w.val →
       (w.val < 12+2 ∨ expected 12 w.val < expected 12 (w.val-2)+12) →
     w.val ∈ widths 12 := by
-  decide +kernel
+  exact sound_scan 12 1214 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs12 : referencesOK 12=true := by
@@ -118,7 +147,7 @@ theorem cover13 : ∀ w : Fin 1588,
     13 ≤ w.val →
       (w.val < 13+2 ∨ expected 13 w.val < expected 13 (w.val-2)+13) →
     w.val ∈ widths 13 := by
-  decide +kernel
+  exact sound_scan 13 1588 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs13 : referencesOK 13=true := by
@@ -130,7 +159,7 @@ theorem cover14 : ∀ w : Fin 2032,
     14 ≤ w.val →
       (w.val < 14+2 ∨ expected 14 w.val < expected 14 (w.val-2)+14) →
     w.val ∈ widths 14 := by
-  decide +kernel
+  exact sound_scan 14 2032 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs14 : referencesOK 14=true := by
@@ -142,7 +171,7 @@ theorem cover15 : ∀ w : Fin 2552,
     15 ≤ w.val →
       (w.val < 15+2 ∨ expected 15 w.val < expected 15 (w.val-2)+15) →
     w.val ∈ widths 15 := by
-  decide +kernel
+  exact sound_scan 15 2552 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs15 : referencesOK 15=true := by
@@ -154,7 +183,7 @@ theorem cover16 : ∀ w : Fin 3154,
     16 ≤ w.val →
       (w.val < 16+2 ∨ expected 16 w.val < expected 16 (w.val-2)+16) →
     w.val ∈ widths 16 := by
-  decide +kernel
+  exact sound_scan 16 3154 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs16 : referencesOK 16=true := by
@@ -166,7 +195,7 @@ theorem cover17 : ∀ w : Fin 3844,
     17 ≤ w.val →
       (w.val < 17+2 ∨ expected 17 w.val < expected 17 (w.val-2)+17) →
     w.val ∈ widths 17 := by
-  decide +kernel
+  exact sound_scan 17 3844 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs17 : referencesOK 17=true := by
@@ -178,7 +207,7 @@ theorem cover18 : ∀ w : Fin 4628,
     18 ≤ w.val →
       (w.val < 18+2 ∨ expected 18 w.val < expected 18 (w.val-2)+18) →
     w.val ∈ widths 18 := by
-  decide +kernel
+  exact sound_scan 18 4628 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs18 : referencesOK 18=true := by
@@ -190,7 +219,7 @@ theorem cover19 : ∀ w : Fin 5512,
     19 ≤ w.val →
       (w.val < 19+2 ∨ expected 19 w.val < expected 19 (w.val-2)+19) →
     w.val ∈ widths 19 := by
-  decide +kernel
+  exact sound_scan 19 5512 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs19 : referencesOK 19=true := by
@@ -202,7 +231,7 @@ theorem cover20 : ∀ w : Fin 6502,
     20 ≤ w.val →
       (w.val < 20+2 ∨ expected 20 w.val < expected 20 (w.val-2)+20) →
     w.val ∈ widths 20 := by
-  decide +kernel
+  exact sound_scan 20 6502 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs20 : referencesOK 20=true := by
@@ -214,7 +243,7 @@ theorem cover21 : ∀ w : Fin 42,
     21 ≤ w.val →
       (w.val < 21+2 ∨ expected 21 w.val < expected 21 (w.val-2)+21) →
     w.val ∈ widths 21 := by
-  decide +kernel
+  exact sound_scan 21 42 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs21 : referencesOK 21=true := by
@@ -226,7 +255,7 @@ theorem cover22 : ∀ w : Fin 44,
     22 ≤ w.val →
       (w.val < 22+2 ∨ expected 22 w.val < expected 22 (w.val-2)+22) →
     w.val ∈ widths 22 := by
-  decide +kernel
+  exact sound_scan 22 44 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs22 : referencesOK 22=true := by
@@ -238,7 +267,7 @@ theorem cover23 : ∀ w : Fin 46,
     23 ≤ w.val →
       (w.val < 23+2 ∨ expected 23 w.val < expected 23 (w.val-2)+23) →
     w.val ∈ widths 23 := by
-  decide +kernel
+  exact sound_scan 23 46 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs23 : referencesOK 23=true := by
@@ -250,7 +279,7 @@ theorem cover24 : ∀ w : Fin 48,
     24 ≤ w.val →
       (w.val < 24+2 ∨ expected 24 w.val < expected 24 (w.val-2)+24) →
     w.val ∈ widths 24 := by
-  decide +kernel
+  exact sound_scan 24 48 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs24 : referencesOK 24=true := by
@@ -262,7 +291,7 @@ theorem cover25 : ∀ w : Fin 50,
     25 ≤ w.val →
       (w.val < 25+2 ∨ expected 25 w.val < expected 25 (w.val-2)+25) →
     w.val ∈ widths 25 := by
-  decide +kernel
+  exact sound_scan 25 50 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs25 : referencesOK 25=true := by
@@ -274,7 +303,7 @@ theorem cover26 : ∀ w : Fin 52,
     26 ≤ w.val →
       (w.val < 26+2 ∨ expected 26 w.val < expected 26 (w.val-2)+26) →
     w.val ∈ widths 26 := by
-  decide +kernel
+  exact sound_scan 26 52 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs26 : referencesOK 26=true := by
@@ -286,7 +315,7 @@ theorem cover27 : ∀ w : Fin 54,
     27 ≤ w.val →
       (w.val < 27+2 ∨ expected 27 w.val < expected 27 (w.val-2)+27) →
     w.val ∈ widths 27 := by
-  decide +kernel
+  exact sound_scan 27 54 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs27 : referencesOK 27=true := by
@@ -298,7 +327,7 @@ theorem cover28 : ∀ w : Fin 56,
     28 ≤ w.val →
       (w.val < 28+2 ∨ expected 28 w.val < expected 28 (w.val-2)+28) →
     w.val ∈ widths 28 := by
-  decide +kernel
+  exact sound_scan 28 56 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs28 : referencesOK 28=true := by
@@ -310,7 +339,7 @@ theorem cover29 : ∀ w : Fin 58,
     29 ≤ w.val →
       (w.val < 29+2 ∨ expected 29 w.val < expected 29 (w.val-2)+29) →
     w.val ∈ widths 29 := by
-  decide +kernel
+  exact sound_scan 29 58 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs29 : referencesOK 29=true := by
@@ -322,7 +351,7 @@ theorem cover30 : ∀ w : Fin 60,
     30 ≤ w.val →
       (w.val < 30+2 ∨ expected 30 w.val < expected 30 (w.val-2)+30) →
     w.val ∈ widths 30 := by
-  decide +kernel
+  exact sound_scan 30 60 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs30 : referencesOK 30=true := by
@@ -334,7 +363,7 @@ theorem cover31 : ∀ w : Fin 62,
     31 ≤ w.val →
       (w.val < 31+2 ∨ expected 31 w.val < expected 31 (w.val-2)+31) →
     w.val ∈ widths 31 := by
-  decide +kernel
+  exact sound_scan 31 62 (by decide +kernel)
 
 set_option maxRecDepth 100000 in
 theorem refs31 : referencesOK 31=true := by

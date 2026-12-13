@@ -3216,3 +3216,5 @@ import ResearchVerification.Friedland.RectH2.PoleFinitePerturbation
 import ResearchVerification.Friedland.RectH2.TriangularPoleInterpolation
 import ResearchVerification.Friedland.RectH2.TriangularRightChart
 import ResearchVerification.Friedland.RectH2.TriangularLeftChart
+import ResearchVerification.Friedland.RectH2.BinaryDetector
+import ResearchVerification.Friedland.RectH2.DirectCapacity

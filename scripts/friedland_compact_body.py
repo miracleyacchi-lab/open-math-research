@@ -22,12 +22,20 @@ OVERLAYS = dict(CrossKernel="submission-kernel",
                 LiteralAdaptedEquations="literal-adapted-equations",
                 ProjectedHead="projected-head",
                 ProjectedBorder="projected-border",
-                ProjectedCases="projected-cases")
+                ProjectedCases="projected-cases",
+                CompleteCoverage="complete-coverage",
+                ProjectedCoverage="projected-coverage")
 CAP = 512 * 1024
 
 
-def rectangular():
+def rectangular(repair=False):
     manifest = json.loads((RDIR / "slices.json").read_text())
+    if repair:
+        # Both appended modules are retained in full, without line slicing.
+        extra = json.loads((RDIR.parent / "unequal-and-capacity/extension.json").read_text())
+        if manifest.keys() & extra.keys() or any(ranges for _, ranges in extra.values()):
+            raise ValueError("overlapping or sliced extensions")
+        manifest.update(extra)
     lines = ["import Mathlib"]
     for path, (digest, ranges) in manifest.items():
         data = Path(path).read_bytes()
@@ -64,7 +72,7 @@ def rectangular():
 
 
 def square(entry):
-    if entry == "ProjectedCases":
+    if entry in ("ProjectedCases", "ProjectedCoverage"):
         # The small file isolates two declarations of the heavy assembly.
         # Require both to agree with their actual definitions.
         lean = (SDIR / "projected-cases/ProjectedCases.lean").read_text()
@@ -76,6 +84,13 @@ def square(entry):
             actual = re.search(pattern, lean)
             if expected is None or actual is None or expected[0].strip() != actual[0].strip():
                 raise ValueError("stale case definition: " + src)
+        if entry == "ProjectedCoverage":
+            joined = (SDIR / "projected-coverage/ProjectedCoverage.lean").read_text()
+            core = lean[lean.index("open SquareWidthAnchors LiteralParameterGlue"):
+                        lean.index("theorem to_literal")].strip()
+            if core != joined[joined.index("open SquareWidthAnchors LiteralParameterGlue"):
+                              joined.index("theorem exact_of_projected")].strip():
+                raise ValueError("projected certificate declarations diverged")
     head = entry != "SubmissionEndpoint"
     bodies = {}
     visiting = set()
@@ -117,11 +132,13 @@ def square(entry):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     routes = {"square-head": "ProjectedHead", "square-border": "ProjectedBorder",
-              "square-cases": "ProjectedCases", "square-endpoint": "SubmissionEndpoint"}
-    parser.add_argument("mode", choices=["rect", *routes])
+              "square-cases": "ProjectedCases", "square-coverage": "ProjectedCoverage",
+              "square-endpoint": "SubmissionEndpoint"}
+    parser.add_argument("mode", choices=["rect", "rect-repair", *routes])
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    body = rectangular() if args.mode == "rect" else square(routes[args.mode])
+    body = (square(routes[args.mode]) if args.mode in routes
+            else rectangular(repair=args.mode == "rect-repair"))
     if "theorem OMA.solution" in body:
         raise ValueError("unexpected official claim")
     if "proofs" in args.output.resolve().parts or args.output.suffix != ".lean":
