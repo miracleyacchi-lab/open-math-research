@@ -277,6 +277,83 @@ theorem moment_to_stacks (s : G → ℕ) (t : H → ℕ)
 
 end Moments
 
+section FullStackFactors
+open Module
+variable {G : Type} [Fintype G] [DecidableEq G]
+
+/-- The actual factor basis for a free projection with full stacked
+rank. Unlike the one-pole complementary-column construction, this
+does not constrain the two free coefficients of a zero-length path.
+The factors form a basis of the kernel of the genuine projection. -/
+theorem full_stack_left_factors (s : G → ℕ)
+    (x : Index s 1 → ℂ)
+    (P : Matrix (Output s) (Index s 1) ℂ)
+    (hr : (FiniteDeformation.stack P (P*diagonal x)).rank=
+      2*Fintype.card (Output s)) :
+    ∃ Y : Matrix (Index s 1) (Output s ⊕ Input s) ℂ,
+      ∃ L : Matrix (Output s ⊕ Input s) (Index s 1) ℂ,
+        P*Y=0 ∧ L*Y=1 := by
+  classical
+  let S := FiniteDeformation.stack P (P*diagonal x)
+  have hS : Function.Surjective S.mulVec := by
+    change Function.Surjective S.mulVecLin
+    apply LinearMap.range_eq_top.mp
+    apply Submodule.eq_top_of_finrank_eq
+    change S.rank=finrank ℂ (Output s ⊕ Output s → ℂ)
+    rw [Module.finrank_fintype_fun_eq_card,Fintype.card_sum]
+    exact hr.trans (two_mul _)
+  have hP : Function.Surjective P.mulVec := by
+    intro v
+    obtain ⟨w,hw⟩ := hS (Sum.elim v (fun _ : Output s => 0))
+    refine ⟨w,?_⟩
+    funext i
+    exact congrFun hw (.inl i)
+  let K := LinearMap.ker P.mulVecLin
+  have hdim := P.mulVecLin.finrank_range_add_finrank_ker
+  have htop : LinearMap.range P.mulVecLin=⊤ := LinearMap.range_eq_top.mpr hP
+  rw [htop,finrank_top,Module.finrank_fintype_fun_eq_card,
+    Module.finrank_fintype_fun_eq_card,LeftKernel.left_cardinality] at hdim
+  have hk : finrank ℂ K=Fintype.card (Output s ⊕ Input s) := by
+    change finrank ℂ (LinearMap.ker P.mulVecLin)=_
+    rw [Fintype.card_sum]
+    omega
+  let e : Fin (finrank ℂ K) ≃ (Output s ⊕ Input s) :=
+    Fintype.equivOfCardEq (by rw [Fintype.card_fin,hk])
+  let b : Basis (Output s ⊕ Input s) ℂ K := (Module.finBasis ℂ K).reindex e
+  let f : (Output s ⊕ Input s → ℂ) →ₗ[ℂ] (Index s 1 → ℂ) :=
+    K.subtype.comp b.equivFun.symm.toLinearMap
+  let Y := LinearMap.toMatrix' f
+  have hY : Function.Injective Y.mulVec := by
+    intro v w hw
+    rw [show Y=LinearMap.toMatrix' f from rfl,LinearMap.toMatrix'_mulVec,
+      LinearMap.toMatrix'_mulVec] at hw
+    apply b.equivFun.symm.injective
+    apply Subtype.ext
+    exact hw
+  have hzero : P.mulVecLin.comp f=0 := by
+    apply LinearMap.ext
+    intro v
+    change P.mulVecLin (b.equivFun.symm v).val=0
+    exact LinearMap.mem_ker.mp (b.equivFun.symm v).property
+  have hPY : P*Y=0 := by
+    have hPmat : LinearMap.toMatrix' P.mulVecLin=P := by
+      rw [← Matrix.toLin'_apply',LinearMap.toMatrix'_toLin']
+    calc
+      P*Y = LinearMap.toMatrix' P.mulVecLin*LinearMap.toMatrix' f := by
+        rw [hPmat]
+      _ = LinearMap.toMatrix' (P.mulVecLin.comp f) :=
+        (LinearMap.toMatrix'_comp _ _).symm
+      _ = 0 := by rw [hzero,map_zero]
+  obtain ⟨R,hR⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp
+    (FiniteDeformation.transpose_surjective Y hY)
+  refine ⟨Y,R.transpose,hPY,?_⟩
+  simpa only [Matrix.transpose_mul,Matrix.transpose_transpose,Matrix.transpose_one] using
+    congrArg (fun M : Matrix (Output s ⊕ Input s) (Output s ⊕ Input s) ℂ =>
+      M.transpose) hR
+
+end FullStackFactors
+
+#print axioms full_stack_left_factors
 #print axioms free_select_columns
 #print axioms free_left_factors
 #print axioms select_product

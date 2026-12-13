@@ -229,12 +229,12 @@ theorem free_exact_left_kernel (s : G → ℕ)
   rw [hA,Module.finrank_fintype_fun_eq_card,LeftKernel.left_cardinality] at H
   exact (Submodule.eq_of_le_of_finrank_eq hsub (by omega)).symm
 
-/-- Form the actual free-left and standard-right factor bases and
-apply both finite deformations. The projected pole equation and
-the shared diagonal must separate the old paired-path kernel at
-the SAME chart. This theorem consumes that geometric condition
-and produces an actual partial tangent span, not a rank surrogate. -/
-theorem spans_of_free_pole_chart (s : G → ℕ) (t : H → ℕ)
+/-- The original free-moment chart and both finite deformations
+for an arbitrary actual direction on the left labels. Only the
+four required moment prescriptions and full stacked rank enter;
+in particular the zero-length low groups retain both free
+coefficients. This supports simultaneous poles and donor values. -/
+theorem spans_of_free_direction_chart (s : G → ℕ) (t : H → ℕ)
     (own : Index s 1 → Bool) (d : Index t 0 → Index s 1)
     (hown : ∀ o,own (d o)=true)
     (x : Index s 1 → ℂ) (hx : Function.Injective x) (hn : ∀ n,x n≠0)
@@ -244,19 +244,19 @@ theorem spans_of_free_pole_chart (s : G → ℕ) (t : H → ℕ)
     (hV : V*evaluation s 1 x alpha=1)
     (hW : W*evaluation t 0 (x ∘ d) beta=1)
     (F : Matrix (Output s) (Index s 1) ℂ)
-    (hrow : ∀ o k,F o (rowIndex s 1 k)=if o=k then 1 else 0)
     (h0 : ∀ o i,F o (colIndex s 1 i)=0)
     (h1 : ∀ o i,F o (oneIndex s 1 i)=0)
+    (hm : ∀ o i,F o (rowIndex s 1 (low s i))=if o=low s i then 1 else 0)
+    (h2 : ∀ o i,F o (rowIndex s 1 (high s i))=if o=high s i then 1 else 0)
     (hr : (FiniteDeformation.stack (F*V) (F*V*diagonal x)).rank=
       2*Fintype.card (Output s))
-    (lam : ℂ) (hl : ∀ n,x n≠lam)
+    (w : Index s 1 → ℂ)
     {K : Type} [Fintype K]
     (C0 : Matrix (Output s) (Input t) ℂ →ₗ[ℂ] (K → ℂ))
     (hCA : ∀ X,C0 (paired s t X)=0)
     (hsep : ∀ X : Matrix (Input s) (Output t) ℂ,paired s t X=0 →
-      C0 (((F*V)*diagonal (fun n => (x n-lam)⁻¹)*columns s 1 x alpha)*X*
-        (projection t 0 W*diagonal (fun o => (x (d o)-lam)⁻¹)*
-          columns t 0 (x ∘ d) beta))=0 →
+      C0 (repairLin (F*V) (columns t 0 (x ∘ d) beta)
+        (columns s 1 x alpha) (projection t 0 W) d x w X)=0 →
       (∀ o,(columns s 1 x alpha*X*projection t 0 W) (d o) o=0) → X=0)
     (hd : Function.Injective d) :
     PartialTangent.Spans (I:=Fin 3) (J:=Output s ⊕ Input s)
@@ -267,8 +267,7 @@ theorem spans_of_free_pole_chart (s : G → ℕ) (t : H → ℕ)
   let Q := columns t 0 y beta
   let A := columns s 1 x alpha
   let B := projection t 0 W
-  let w : Index s 1 → ℂ := fun n => (x n-lam)⁻¹
-  obtain ⟨Y,L,hPY,hLY⟩ := free_left_factors s x alpha V hV F hrow
+  obtain ⟨Y,L,hPY,hLY⟩ := full_stack_left_factors s x P hr
   obtain ⟨Z,R,hZQ,hZR⟩ := right_factors t y beta W hW
   let zfull : Index s 1 → (Output t ⊕ Input t) → ℂ :=
     fun n k => if h : ∃ o,d o=n then Z k (Classical.choose h) else 0
@@ -323,32 +322,78 @@ theorem spans_of_free_pole_chart (s : G → ℕ) (t : H → ℕ)
     intro X
     exact (free_projected_paired s t x y alpha beta V W hV hW hn
       (fun o => hn (d o)) F h0 h1
-      (fun o i => hrow o (low s i)) (fun o i => hrow o (high s i)) X).symm
+      hm h2 X).symm
   have hbase : ∀ X : Matrix (Input s) (Output t) ℂ,T0 X=0 →
       C0 (repairLin P Q A B d x w X)=0 → diagonalLin A B d X=0 → X=0 := by
     intro X hX hp hD
     have hdiag (o : Index t 0) : (A*X*B) (d o) o=0 := congrFun hD o
-    have hcoinc (n : Index s 1) (o : Index t 0) (he : x n=y o) :
-        (A*X*B) n o=0 := by
-      have hno : n=d o := hx he
-      rw [hno]
-      exact hdiag o
-    have hpole : dividedWeight d x w (A*X*B)=
-        -RationalPoleProjection.poleWeight x y lam (A*X*B) :=
-      RationalPoleProjection.divided_pole_weight x y lam (A*X*B) hl
-        (fun o => hl (d o)) hcoinc
-    change C0 (P*dividedWeight d x w (A*X*B)*Q)=0 at hp
-    rw [hpole,Matrix.mul_neg,Matrix.neg_mul,map_neg,neg_eq_zero] at hp
-    rw [RationalPoleProjection.project_pole P A X B Q x y lam] at hp
     exact hsep X hX hp hdiag
   obtain ⟨eta,eps,_,_,hspan⟩ := exists_tangent_of_projected_repair
     P Q A B own d hown x w hx hn Y zfull hP hQ L R hL hR hfactor
       T0 hT0 C0 hCA hbase
   exact ⟨_,_,_,hspan⟩
 
+/-- Form the actual free-left and standard-right factor bases and
+apply both finite deformations. The projected pole equation and
+the shared diagonal must separate the old paired-path kernel at
+the SAME chart. This theorem consumes that geometric condition
+and produces an actual partial tangent span, not a rank surrogate. -/
+theorem spans_of_free_pole_chart (s : G → ℕ) (t : H → ℕ)
+    (own : Index s 1 → Bool) (d : Index t 0 → Index s 1)
+    (hown : ∀ o,own (d o)=true)
+    (x : Index s 1 → ℂ) (hx : Function.Injective x) (hn : ∀ n,x n≠0)
+    (alpha : Index s 1 → G → ℂ) (beta : Index t 0 → H → ℂ)
+    (V : Matrix (Index s 1) (Index s 1) ℂ)
+    (W : Matrix (Index t 0) (Index t 0) ℂ)
+    (hV : V*evaluation s 1 x alpha=1)
+    (hW : W*evaluation t 0 (x ∘ d) beta=1)
+    (F : Matrix (Output s) (Index s 1) ℂ)
+    (hrow : ∀ o k,F o (rowIndex s 1 k)=if o=k then 1 else 0)
+    (h0 : ∀ o i,F o (colIndex s 1 i)=0)
+    (h1 : ∀ o i,F o (oneIndex s 1 i)=0)
+    (hr : (FiniteDeformation.stack (F*V) (F*V*diagonal x)).rank=
+      2*Fintype.card (Output s))
+    (lam : ℂ) (hl : ∀ n,x n≠lam)
+    {K : Type} [Fintype K]
+    (C0 : Matrix (Output s) (Input t) ℂ →ₗ[ℂ] (K → ℂ))
+    (hCA : ∀ X,C0 (paired s t X)=0)
+    (hsep : ∀ X : Matrix (Input s) (Output t) ℂ,paired s t X=0 →
+      C0 (((F*V)*diagonal (fun n => (x n-lam)⁻¹)*columns s 1 x alpha)*X*
+        (projection t 0 W*diagonal (fun o => (x (d o)-lam)⁻¹)*
+          columns t 0 (x ∘ d) beta))=0 →
+      (∀ o,(columns s 1 x alpha*X*projection t 0 W) (d o) o=0) → X=0)
+    (hd : Function.Injective d) :
+    PartialTangent.Spans (I:=Fin 3) (J:=Output s ⊕ Input s)
+      (K:=Output t ⊕ Input t) own := by
+
+  classical
+  apply spans_of_free_direction_chart s t own d hown x hx hn alpha beta V W
+    hV hW F h0 h1 (fun o i => hrow o (low s i)) (fun o i => hrow o (high s i))
+    hr (fun n => (x n-lam)⁻¹) C0 hCA ?_ hd
+  intro X hX hp hdiag
+  let A := columns s 1 x alpha
+  let B := projection t 0 W
+  let y := x ∘ d
+  have hcoinc (n : Index s 1) (o : Index t 0) (he : x n=y o) :
+      (A*X*B) n o=0 := by
+    have hno : n=d o := hx he
+    rw [hno]
+    exact hdiag o
+  have hpole : dividedWeight d x (fun n => (x n-lam)⁻¹) (A*X*B)=
+      -RationalPoleProjection.poleWeight x y lam (A*X*B) :=
+    RationalPoleProjection.divided_pole_weight x y lam (A*X*B) hl
+      (fun o => hl (d o)) hcoinc
+  change C0 ((F*V)*dividedWeight d x (fun n => (x n-lam)⁻¹)
+    (A*X*B)*columns t 0 y beta)=0 at hp
+  rw [hpole,Matrix.mul_neg,Matrix.neg_mul,map_neg,neg_eq_zero] at hp
+  rw [RationalPoleProjection.project_pole (F*V) A X B
+    (columns t 0 y beta) x y lam] at hp
+  exact hsep X hX hp hdiag
+
 end ActualChartLift
 
 #print axioms free_exact_left_kernel
+#print axioms spans_of_free_direction_chart
 #print axioms spans_of_free_pole_chart
 #print axioms free_projected_paired
 #print axioms divided_direction_add
