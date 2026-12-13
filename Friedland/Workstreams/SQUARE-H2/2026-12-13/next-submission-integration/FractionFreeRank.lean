@@ -44,6 +44,12 @@ def clearTail {n : ℕ} (p r : Row (n+1)) : Row n :=
     if r[0]%1009=0 then r[j.val+1]
     else (p[0]*r[j.val+1]-r[0]*p[j.val+1])%1009
 
+theorem clearTail_entry {n : ℕ} (p r : Row (n+1)) (j : Fin n) :
+    (clearTail p r)[j.val] =
+      if r[0]%1009=0 then r[j.val+1]
+      else (p[0]*r[j.val+1]-r[0]*p[j.val+1])%1009 := by
+  simp [clearTail]
+
 theorem eval_split {n : ℕ} (r : Row (n+1)) (v : Fin (n+1) → F) :
     evalRow r v = (r[0] : F)*v 0+
       ∑ j : Fin n,(r[j.val+1] : F)*v j.succ := by
@@ -55,14 +61,19 @@ theorem clearTail_sound {n : ℕ} (p r : Row (n+1)) (v : Fin (n+1) → F)
     (hp : evalRow p v=0) (hr : evalRow r v=0) :
     evalRow (clearTail p r) (fun j => v j.succ)=0 := by
   rw [eval_split] at hp hr
+  have hcast (z : ℤ) : ((z % 1009 : ℤ) : F) = (z : F) :=
+    ZMod.intCast_mod z 1009
   by_cases h : r[0]%1009=0
   · have hc : ((r[0] : ℤ) : F)=0 := by
-      rw [← ZMod.intCast_mod (r[0] : ℤ) 1009,h,Int.cast_zero]
+      calc
+        _ = ((r[0] % 1009 : ℤ) : F) := (hcast _).symm
+        _ = 0 := by exact_mod_cast h
     rw [hc,zero_mul,zero_add] at hr
-    simpa only [evalRow,clearTail,Vector.getElem_ofFn,if_pos h] using hr
+    unfold evalRow
+    simp only [clearTail_entry,if_pos h]
+    exact hr
   · unfold evalRow
-    simp only [clearTail,Vector.getElem_ofFn,if_neg h]
-    simp_rw [ZMod.intCast_mod,Int.cast_sub,Int.cast_mul]
+    simp only [clearTail_entry,if_neg h,hcast,Int.cast_sub,Int.cast_mul]
     calc
       _ = (p[0] : F)*(∑ j : Fin n,(r[j.val+1] : F)*v j.succ) -
         (r[0] : F)*(∑ j : Fin n,(p[j.val+1] : F)*v j.succ) := by
@@ -71,10 +82,10 @@ theorem clearTail_sound {n : ℕ} (p r : Row (n+1)) (v : Fin (n+1) → F)
           intro j _
           ring
       _ = 0 := by
-        have h1 : (∑ j : Fin n,(p[j.val+1] : F)*v j.succ)=-(p[0] : F)*v 0 := by
-          linear_combination hp
-        have h2 : (∑ j : Fin n,(r[j.val+1] : F)*v j.succ)=-(r[0] : F)*v 0 := by
-          linear_combination hr
+        have h1 : (∑ j : Fin n,(p[j.val+1] : F)*v j.succ)= -((p[0] : F)*v 0) :=
+          eq_neg_of_add_eq_zero_right hp
+        have h2 : (∑ j : Fin n,(r[j.val+1] : F)*v j.succ)= -((r[0] : F)*v 0) :=
+          eq_neg_of_add_eq_zero_right hr
         rw [h1,h2]
         ring
 
@@ -93,7 +104,7 @@ theorem check_zero (n : ℕ) (rs : List (Row n)) (tr : List ℕ)
     (h : check n rs tr=true) (v : Fin n → F) (hv : annihilates rs v) :
     v=0 := by
   let : Fact (Nat.Prime 1009) := ⟨prime1009⟩
-  induction n with
+  induction n generalizing tr with
   | zero =>
     funext i
     exact Fin.elim0 i
@@ -104,8 +115,8 @@ theorem check_zero (n : ℕ) (rs : List (Row n)) (tr : List ℕ)
       cases hp : pick rs i with
       | none => simp [check,hp] at h
       | some p =>
-        have h' : decide ((p[0] : F)≠0) &&
-            check n (rs.map (clearTail p)) is=true := by
+        have h' : (decide ((p[0] : F)≠0) &&
+            check n (rs.map (clearTail p)) is)=true := by
           simpa only [check,hp] using h
         obtain ⟨hp0,ht⟩ := Bool.and_eq_true_iff.mp h'
         have hpv := hv p (pick_mem rs i p hp)
