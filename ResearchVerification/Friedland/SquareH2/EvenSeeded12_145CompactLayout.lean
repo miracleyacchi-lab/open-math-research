@@ -2584,4 +2584,69 @@ private def compactScales : Array ℤ :=
   (((compactScalesChunk0 ++ (compactScalesChunk1 ++ compactScalesChunk2)) ++ ((compactScalesChunk3 ++ compactScalesChunk4) ++ (compactScalesChunk5 ++ compactScalesChunk6))) ++ ((compactScalesChunk7 ++ (compactScalesChunk8 ++ compactScalesChunk9)) ++ ((compactScalesChunk10 ++ compactScalesChunk11) ++ (compactScalesChunk12 ++ compactScalesChunk13))))
 
 def compactLayout : Layout := ⟨compactOwners,compactGroups,compactScales⟩
+
+private theorem owner0_prefix (j : ℕ) (hj : j < 140) :
+    compactOwners[j]? = some 0 := by
+  unfold compactOwners
+  have hleft : j < ((compactOwnersChunk0 ++ (compactOwnersChunk1 ++ compactOwnersChunk2)) ++ ((compactOwnersChunk3 ++ compactOwnersChunk4) ++ (compactOwnersChunk5 ++ compactOwnersChunk6))).size := by
+    simp only [Array.size_append, show compactOwnersChunk0.size = 64 from rfl, show compactOwnersChunk1.size = 64 from rfl, show compactOwnersChunk2.size = 64 from rfl, show compactOwnersChunk3.size = 64 from rfl, show compactOwnersChunk4.size = 64 from rfl, show compactOwnersChunk5.size = 64 from rfl, show compactOwnersChunk6.size = 64 from rfl]
+    omega
+  rw [Array.getElem?_append_left hleft]
+  have hfirst : j < (compactOwnersChunk0 ++ (compactOwnersChunk1 ++ compactOwnersChunk2)).size := by
+    simp only [Array.size_append, show compactOwnersChunk0.size = 64 from rfl, show compactOwnersChunk1.size = 64 from rfl, show compactOwnersChunk2.size = 64 from rfl]
+    omega
+  rw [Array.getElem?_append_left hfirst]
+  have e0 : compactOwnersChunk0 = Array.replicate 64 0 := by decide +kernel
+  have e1 : compactOwnersChunk1 = Array.replicate 64 0 := by decide +kernel
+  have e2 : compactOwnersChunk2 = Array.replicate 12 0 ++ #[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] := by decide +kernel
+  rw [e0, e1, e2, Array.getElem?_append, Array.size_replicate]
+  by_cases h0 : j < 64
+  · simp only [if_pos h0, Array.getElem?_replicate]
+  · rw [if_neg h0, Array.getElem?_append, Array.size_replicate]
+    by_cases h1 : j - 64 < 64
+    · simp only [if_pos h1, Array.getElem?_replicate]
+    · rw [if_neg h1, Array.getElem?_append, Array.size_replicate]
+      have h2 : j - 64 - 64 < 12 := by omega
+      simp only [if_pos h2, Array.getElem?_replicate]
+
+theorem compact_owner0 (t : Fin 841) (ht : t.val < 140) :
+    owner compactLayout t = 0 := by
+  change compactOwners[t.val]?.getD 0 = _
+  simp only [owner0_prefix _ ht, Option.getD_some]
+
+#print axioms compact_owner0
+
+private theorem group0_prefix (j : ℕ) (hj : j < 140) :
+    compactGroups[j]? = some j := by
+  unfold compactGroups
+  have hleft : j < ((compactGroupsChunk0 ++ (compactGroupsChunk1 ++ compactGroupsChunk2)) ++ ((compactGroupsChunk3 ++ compactGroupsChunk4) ++ (compactGroupsChunk5 ++ compactGroupsChunk6))).size := by
+    simp only [Array.size_append, show compactGroupsChunk0.size = 64 from rfl, show compactGroupsChunk1.size = 64 from rfl, show compactGroupsChunk2.size = 64 from rfl, show compactGroupsChunk3.size = 64 from rfl, show compactGroupsChunk4.size = 64 from rfl, show compactGroupsChunk5.size = 64 from rfl, show compactGroupsChunk6.size = 64 from rfl]
+    omega
+  rw [Array.getElem?_append_left hleft]
+  have hfirst : j < (compactGroupsChunk0 ++ (compactGroupsChunk1 ++ compactGroupsChunk2)).size := by
+    simp only [Array.size_append, show compactGroupsChunk0.size = 64 from rfl, show compactGroupsChunk1.size = 64 from rfl, show compactGroupsChunk2.size = 64 from rfl]
+    omega
+  rw [Array.getElem?_append_left hfirst]
+  have e0 : compactGroupsChunk0 = Array.range' 0 64 1 := by decide +kernel
+  have e1 : compactGroupsChunk1 = Array.range' 64 64 1 := by decide +kernel
+  have e2 : compactGroupsChunk2 = Array.range' 128 12 1 ++ #[140,140,142,142,144,144,146,146,148,148,150,150,152,152,154,154,156,156,158,158,160,160,162,162,164,164,166,166,168,168,170,170,172,172,174,174,176,176,178,178,180,180,182,182,184,184,186,186,188,189,190,191] := by decide +kernel
+  rw [e0, e1, e2, Array.getElem?_append, Array.size_range']
+  by_cases h0 : j < 64
+  · simp only [if_pos h0, Array.getElem?_range', Nat.one_mul, Nat.zero_add]
+  · rw [if_neg h0, Array.getElem?_append, Array.size_range']
+    by_cases h1 : j - 64 < 64
+    · simp only [if_pos h1, Array.getElem?_range', Nat.one_mul]
+      congr 1 <;> omega
+    · rw [if_neg h1, Array.getElem?_append, Array.size_range']
+      have h2 : j - 64 - 64 < 12 := by omega
+      simp only [if_pos h2, Array.getElem?_range', Nat.one_mul]
+      congr 1 <;> omega
+
+theorem compact_group0 (t : Fin 841) (ht : t.val < 140) :
+    group compactLayout t = t.val := by
+  change compactGroups[t.val]?.getD 0 = _
+  simp only [group0_prefix _ ht, Option.getD_some]
+
+#print axioms compact_group0
+
 end ResearchVerification.Friedland.SquareH2.EvenSeeded12_145

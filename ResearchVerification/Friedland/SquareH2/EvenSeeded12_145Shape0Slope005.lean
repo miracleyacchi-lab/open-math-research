@@ -7,36 +7,31 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem slope0_chunk5 (j : Fin 8) :
     slopeCondition0 (ReducedIndexChunks.index (by decide : 0 < 145) (5 : Fin 19) j) := by
-  unfold slopeCondition0
-  fin_cases j <;> decide +kernel
+  exact slope0_fast _
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem slope0_chunk6 (j : Fin 8) :
     slopeCondition0 (ReducedIndexChunks.index (by decide : 0 < 145) (6 : Fin 19) j) := by
-  unfold slopeCondition0
-  fin_cases j <;> decide +kernel
+  exact slope0_fast _
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem slope0_chunk7 (j : Fin 8) :
     slopeCondition0 (ReducedIndexChunks.index (by decide : 0 < 145) (7 : Fin 19) j) := by
-  unfold slopeCondition0
-  fin_cases j <;> decide +kernel
+  exact slope0_fast _
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem slope0_chunk8 (j : Fin 8) :
     slopeCondition0 (ReducedIndexChunks.index (by decide : 0 < 145) (8 : Fin 19) j) := by
-  unfold slopeCondition0
-  fin_cases j <;> decide +kernel
+  exact slope0_fast _
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem slope0_chunk9 (j : Fin 8) :
     slopeCondition0 (ReducedIndexChunks.index (by decide : 0 < 145) (9 : Fin 19) j) := by
-  unfold slopeCondition0
-  fin_cases j <;> decide +kernel
+  exact slope0_fast _
 #print axioms slope0_chunk5
 #print axioms slope0_chunk6
 #print axioms slope0_chunk7

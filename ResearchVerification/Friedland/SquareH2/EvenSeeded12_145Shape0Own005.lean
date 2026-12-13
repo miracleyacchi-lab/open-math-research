@@ -7,36 +7,31 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem ownRows0_chunk5 (j : Fin 8) :
     ownRowsCondition0 (ReducedIndexChunks.index (by decide : 0 < 145) (5 : Fin 19) j) := by
-  unfold ownRowsCondition0
-  fin_cases j <;> decide +kernel
+  exact ownRows0_fast _
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem ownRows0_chunk6 (j : Fin 8) :
     ownRowsCondition0 (ReducedIndexChunks.index (by decide : 0 < 145) (6 : Fin 19) j) := by
-  unfold ownRowsCondition0
-  fin_cases j <;> decide +kernel
+  exact ownRows0_fast _
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem ownRows0_chunk7 (j : Fin 8) :
     ownRowsCondition0 (ReducedIndexChunks.index (by decide : 0 < 145) (7 : Fin 19) j) := by
-  unfold ownRowsCondition0
-  fin_cases j <;> decide +kernel
+  exact ownRows0_fast _
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem ownRows0_chunk8 (j : Fin 8) :
     ownRowsCondition0 (ReducedIndexChunks.index (by decide : 0 < 145) (8 : Fin 19) j) := by
-  unfold ownRowsCondition0
-  fin_cases j <;> decide +kernel
+  exact ownRows0_fast _
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem ownRows0_chunk9 (j : Fin 8) :
     ownRowsCondition0 (ReducedIndexChunks.index (by decide : 0 < 145) (9 : Fin 19) j) := by
-  unfold ownRowsCondition0
-  fin_cases j <;> decide +kernel
+  exact ownRows0_fast _
 #print axioms ownRows0_chunk5
 #print axioms ownRows0_chunk6
 #print axioms ownRows0_chunk7
