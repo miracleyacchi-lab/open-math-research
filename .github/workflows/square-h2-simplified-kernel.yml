@@ -30,6 +30,9 @@ jobs:
           - file: OrdinaryCrossKernel
             ns: OrdinaryCrossKernel
             declarations: four_singleton_residual cauchy_three_residual two_evaluations
+          - file: HeadGap
+            ns: HeadGap
+            declarations: head_gap_of_chain head_gap tail_budget
           - file: FirstAxisPacket
             ns: SubmissionPacket
             declarations: exists_masked_injective common_injective

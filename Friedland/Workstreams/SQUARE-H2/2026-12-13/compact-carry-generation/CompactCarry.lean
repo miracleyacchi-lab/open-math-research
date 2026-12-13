@@ -52,17 +52,17 @@ def slack (w : Code) (i : ℕ) : ℕ :=
     if w.mode=0 then eps w else if w.mode=1 then w.shift else
     if w.mode=2 then eps w+2*((sigma w-eps w)*b w i/(2*w.a))
     else (w.slackCode/(sigma w+1)^i)%(sigma w+1)
-def prefix (w : Code) (i : ℕ) : ℕ :=
+def «prefix» (w : Code) (i : ℕ) : ℕ :=
   if i=0 then 0 else if i=w.a/2 then r w else
   (b w i*v w+(if w.mode=0 then 0 else slack w i))/L w
 def carry (w : Code) (i : ℕ) : ℕ :=
-  if i=0 ∨ i=w.a/2 then 0 else b w i*v w+slack w i-prefix w i*L w
+  if i=0 ∨ i=w.a/2 then 0 else b w i*v w+slack w i-«prefix» w i*L w
 def groups (w : Code) (i : ℕ) : Array ℕ :=
   packing (carry w i) (2+(w.capCode/5^i)%5)
 def row (w : Code) (i : ℕ) : Array ℕ :=
   let p := groups w i
   let q := groups w (i+1)
-  let k := prefix w (i+1)-prefix w i
+  let k := «prefix» w (i+1)-«prefix» w i
   let Gin := largest p
   let Gout := largest q
   (Array.ofFn (fun j : Fin 6 => get p j.val+
