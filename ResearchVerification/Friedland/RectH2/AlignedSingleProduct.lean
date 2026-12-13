@@ -136,13 +136,13 @@ variable {A G B D : Type}
 
 /-- The original floor-zero high/low path partition. This agrees
 definitionally with the two triangular evaluation charts. -/
-def binaryLength : A ⊕ G → ℕ := Sum.elim (fun _ => 1) (fun _ => 0)
+abbrev binaryLength : A ⊕ G → ℕ := Sum.elim (fun _ => 1) (fun _ => 0)
 
-def highInput (a : A) : WeightedMoments.Input (binaryLength (A:=A) (G:=G)) :=
-  ⟨.inl a,0⟩
+abbrev highInput (a : A) : WeightedMoments.Input (binaryLength (A:=A) (G:=G)) :=
+  ⟨.inl a,⟨0,by change 0 < 1; decide⟩⟩
 
-def lowOutput (g : G) : WeightedMoments.Output (binaryLength (A:=A) (G:=G)) :=
-  ⟨.inr g,0⟩
+abbrev lowOutput (g : G) : WeightedMoments.Output (binaryLength (A:=A) (G:=G)) :=
+  ⟨.inr g,⟨0,by change 0 < 1; decide⟩⟩
 
 variable [Fintype A] [Fintype G] [Fintype B] [Fintype D]
   [DecidableEq A] [DecidableEq G] [DecidableEq B] [DecidableEq D]
@@ -180,13 +180,13 @@ theorem floor_zero_cokernel_entry
       lowOutput (A:=A) g ≠ WeightedMoments.low s i := by
     rintro ⟨a,i⟩ he
     rcases a with a|a
-    · exact Sum.noConfusion (congrArg Sigma.fst he)
+    · exact Sum.noConfusion (congrArg (fun q : WeightedMoments.Output s => q.1) he)
     · exact Fin.elim0 i
   have hh : ∀ i : WeightedMoments.Input s,
       lowOutput (A:=A) g ≠ WeightedMoments.high s i := by
     rintro ⟨a,i⟩ he
     rcases a with a|a
-    · exact Sum.noConfusion (congrArg Sigma.fst he)
+    · exact Sum.noConfusion (congrArg (fun q : WeightedMoments.Output s => q.1) he)
     · exact Fin.elim0 i
   rw [paired,Matrix.add_apply,right_select,right_select,
     left_outside X _ _ hl,left_outside X _ _ hh,add_zero]

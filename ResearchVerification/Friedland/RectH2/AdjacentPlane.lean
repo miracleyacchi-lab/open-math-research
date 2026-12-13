@@ -77,7 +77,7 @@ theorem plane_diagonal (a : ℕ) :
         T i 1 k-(i.val:ℂ)*T i 0 k := by
       dsimp only [u]
       rw [if_neg hki]
-      field_simp [sub_ne_zero.mpr hst] <;> ring
+      field_simp [sub_ne_zero.mpr hst]
     have hX : X i k=0 := if_neg hik
     have hw : w i k=T i 0 k-u k i := if_neg hik
     rw [hX,mul_zero,add_zero,hw]

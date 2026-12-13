@@ -259,7 +259,6 @@ theorem coalesced_right_prescription {B L : Type} [Fintype B]
     ((z0-lam i)*(f b).eval (lam i))=a b i*M b l
   rw [he]
   field_simp [hnode b,hlam0 i,sub_ne_zero.mpr (hz i),ha b i]
-  all_goals ring
 
 #print axioms avoid_bad_parameters
 #print axioms prescribed_quartic

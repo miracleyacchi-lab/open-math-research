@@ -75,8 +75,7 @@ theorem plane_cross_three :
     have h10 := hr 2 0
     have h11 := hr 2 1
     norm_num [Matrix.mulVec,dotProduct,Matrix.transpose_apply,crossMatrix,
-      Fintype.sum_prod_type,Fin.sum_univ_succ,x,y,x'] at
-      h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
+      Fintype.sum_prod_type,Fin.sum_univ_succ,x,y,x'] at h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
     have z000 : F (0,0,0)=0 := by linear_combination h0
     have z001 : F (0,0,1)=0 := by linear_combination h1
     have z010 : F (0,1,0)=0 := by linear_combination -h0-h2+h6+h7
