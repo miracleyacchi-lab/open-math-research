@@ -6,7 +6,7 @@ criterion and the exact dimension/slack identities. -/
 namespace ResearchVerification.Friedland.RectH2.OrderedPathWitness
 
 open WeightedMoments LocalParameters PartialTangent UnequalFloorWitness
-open scoped BigOperators
+open scoped Nat BigOperators
 
 section Paths
 variable {G H : Type} [Fintype G] [Fintype H]
@@ -126,10 +126,12 @@ theorem balanced_floor_witness (d e a g B D b T q p : ℕ)
       Nat.add_zero,one_mul]
     exact hp.symm
   have hb' : Fintype.card (Output s ⊕ Input s)=b := by
-    simp only [s,factor_card,balanced_sum,Fintype.card_sum,Fintype.card_fin]
+    rw [factor_card]
+    simp only [s,balanced_sum,Fintype.card_sum,Fintype.card_fin]
     exact hb.symm
   have hT' : Fintype.card (Output t ⊕ Input t)=T := by
-    simp only [t,factor_card,balanced_sum,Fintype.card_sum,Fintype.card_fin]
+    rw [factor_card]
+    simp only [t,balanced_sum,Fintype.card_sum,Fintype.card_fin]
     exact hT.symm
   rcases hfloor with hlt|⟨hlt,hcap⟩
   · apply ordered_witness s t b T q p hpq hq' hp' hb' hT'
@@ -172,10 +174,12 @@ theorem equal_floor_zero_witness (d a g B D b T q p : ℕ)
       Nat.add_zero,one_mul]
     exact hp.symm
   have hb' : Fintype.card (Output s ⊕ Input s)=b := by
-    simp only [s,factor_card,balanced_sum,Fintype.card_sum,Fintype.card_fin]
+    rw [factor_card]
+    simp only [s,balanced_sum,Fintype.card_sum,Fintype.card_fin]
     exact hb.symm
   have hT' : Fintype.card (Output t ⊕ Input t)=T := by
-    simp only [t,factor_card,balanced_sum,Fintype.card_sum,Fintype.card_fin]
+    rw [factor_card]
+    simp only [t,balanced_sum,Fintype.card_sum,Fintype.card_fin]
     exact hT.symm
   rcases hzero with ha|hB
   · apply ordered_witness s t b T q p hpq hq' hp' hb' hT'

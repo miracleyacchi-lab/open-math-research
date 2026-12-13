@@ -82,9 +82,11 @@ theorem binary_positive_witness (u v e w b T q p : ℕ)
     omega
   · simp only [index_card,positive_sum,Fintype.card_sum,hunit,Fintype.card_fin]
     omega
-  · simp only [factor_card,binary_sum,Fintype.card_sum,Fintype.card_fin]
+  · rw [factor_card]
+    simp only [binary_sum,Fintype.card_sum,Fintype.card_fin]
     omega
-  · simp only [factor_card,positive_sum,Fintype.card_sum,hunit,Fintype.card_fin]
+  · rw [factor_card]
+    simp only [positive_sum,Fintype.card_sum,hunit,Fintype.card_fin]
     omega
   · intro i j
     have hz : binary u v i-positive e w j=0 :=
