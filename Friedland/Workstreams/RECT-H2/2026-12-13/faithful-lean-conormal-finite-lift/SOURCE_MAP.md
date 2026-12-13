@@ -1,0 +1,3 @@
+# RECT-H2 — actual finite lift
+
+Original 206ad431 §3.1: actual projected Laurent equation follows from the conormal at any nonzero deformation. Represent this constant map as a genuine linear map on all three tensor slices; use the original polynomial first factor and previously verified finite specialization theorem to obtain an actual full partial tangent from the augmented conic-base kernel criterion. All source statements preserve the actual factor tuple and all owner arms. Source draft pending strict CI; the residual-kill hypothesis must be discharged by the joint chart and moment bridge, and global arithmetic/geometric branches remain to be formalized. No official submission.

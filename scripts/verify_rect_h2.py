@@ -479,6 +479,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.ChartFactorBases",
     ["select_product","select_same","select_disjoint","leftFree_injective","rightFree_injective","leftFree_disjoint","rightFree_disjoint","left_factors","right_factors","stack_mul_zero","right_stack_eq","moment_to_stacks"],
     ["ActualNormalProjection","ResidualFactorization"]
+  ],
+  [
+    "ConormalFiniteLift",
+    "ResearchVerification.Friedland.RectH2.ConormalFiniteLift",
+    ["slice_add","slice_smul","laurent_add","laurent_smul","auxiliary_zero_iff","eval_polyFirst","eval_primary","exists_actual_tangent"],
+    ["ConormalElimination","ChartFactorBases"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
