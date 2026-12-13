@@ -1,5 +1,7 @@
 import ResearchVerification.Friedland.RectH2.LocalParameters
 import ResearchVerification.Friedland.RectH2.ActualPathBlocks
+import ResearchVerification.Friedland.RectH2.TriangularRightChart
+import ResearchVerification.Friedland.RectH2.JointEvaluationChart
 
 /-! Pinned f1228468 §3, aligned floor-zero branch B≤D.
 The abstract one-product repair is surjective when G≤A and B≤D.
@@ -262,6 +264,204 @@ theorem floor_zero_repair_entry
 
 end ActualFloorZero
 
+section AlignedActual
+open WeightedMoments ActualSupportRank ActualGenericCompletion
+  PolynomialRightChart RegularRightChart
+
+variable {A G B D : Type} [Fintype A] [Fintype G] [Fintype B] [Fintype D]
+  [DecidableEq A] [DecidableEq G] [DecidableEq B] [DecidableEq D]
+local notation "s" => (binaryLength (A:=A) (G:=G))
+local notation "t" => (binaryLength (A:=B) (G:=D))
+
+/-- Insert an arbitrary A-by-D array into the genuine old path
+kernel. The other blocks vanish; low right paths have no output
+equations. -/
+def floorZeroFill (Z : Matrix A D ℂ) : Matrix (Input s) (Output t) ℂ :=
+  fun i j => match i.1,j.1 with
+    | .inl a,.inr d => Z a d
+    | _,_ => 0
+
+theorem floorZeroFill_paired (Z : Matrix A D ℂ) :
+    paired s t (floorZeroFill (G:=G) (B:=B) Z)=0 := by
+  apply (paired_zero_iff s t _).mpr
+  intro g h
+  rcases h with b|d
+  · have hz : block s t (floorZeroFill (G:=G) (B:=B) Z) g (.inl b)=0 := by
+      funext q
+      rcases g with a|g <;> rfl
+    rw [hz,Matrix.mulVec_zero]
+  · funext q
+    exact Fin.elim0 q.1
+
+noncomputable def floorZeroResidual (Z : Matrix A D ℂ) : Residual s t :=
+  ⟨floorZeroFill (G:=G) (B:=B) Z,
+    LinearMap.mem_ker.mpr (floorZeroFill_paired (G:=G) (B:=B) Z)⟩
+
+theorem floor_zero_residual_dimension :
+    finrank ℂ (Residual s t)=Fintype.card A*Fintype.card D := by
+  rw [GroupedPathKernel.grouped_kernel_dimension]
+  simp [binaryLength,Fintype.sum_sum_type,Finset.sum_const]
+
+/-- Realize the original floor-zero right pole block at regular
+pairwise distinct nodes avoiding the given nonzero pole. -/
+theorem exists_regular_right_pole (lam : ℂ) (hlam : lam≠0)
+    (M : Matrix B D ℂ) :
+    ∃ p : Param t → ℂ,MvPolynomial.eval p (regularPolePoly t lam)≠0 ∧
+      ∀ b d,actualPoleMoment t p lam (lowOutput (A:=B) d)
+        (highInput (G:=D) b)=M b d := by
+  classical
+  let T := TriangularRightChart.lengths (B:=B) (L:=D)
+  let N := TriangularRightChart.Nodes B D
+  obtain ⟨u,hu,hun,he⟩ := JointEvaluationChart.extend_nodes (J:=N)
+    (fun _ : Unit => lam) (fun _ _ _ => Subsingleton.elim _ _) (fun _ => hlam)
+  let n : N → ℂ := fun i => u (.inr i)
+  have hi : Function.Injective n := fun i j h => Sum.inr.inj (hu h)
+  have hn (i : N) : n i≠0 := hun (.inr i)
+  have hl (i : N) : n i≠lam := by
+    intro h
+    have h' : u (Sum.inr i)=u (Sum.inl ()) := h.trans (he ()).symm
+    have hh : (Sum.inr i : Unit ⊕ N)=Sum.inl () := hu h'
+    cases hh
+  let x (b : B) (i : Fin 4) := n (TriangularRightChart.highNode b i)
+  let z (d : D) := n (TriangularRightChart.lowNode d)
+  have hx (b : B) : Function.Injective (x b) := by
+    intro i k h
+    exact Fin.ext (congrArg (fun q : N => q.2.val) (hi h))
+  have hxz (b : B) (i : Fin 4) (d : D) : x b i≠z d := by
+    intro h
+    have hh : (Sum.inl b : B ⊕ D)=Sum.inr d :=
+      congrArg (fun q : N => q.1) (hi h)
+    cases hh
+  obtain ⟨beta,V,hV,hM⟩ := TriangularRightChart.prescribe_single_pole x z hx
+    (fun b i => hn (TriangularRightChart.highNode b i))
+    (fun d => hn (TriangularRightChart.lowNode d)) lam hlam
+    (fun b i => hl (TriangularRightChart.highNode b i))
+    (fun d => hl (TriangularRightChart.lowNode d)) hxz M
+  have hnodes : TriangularRightChart.nodes x z=n := by
+    funext q
+    rcases q with ⟨g,i⟩
+    rcases g with b|d
+    · rfl
+    · have h : i=0 := Subsingleton.elim _ _
+      subst i
+      rfl
+  let p : Param t → ℂ := Sum.elim (TriangularRightChart.nodes x z)
+    (fun q => TriangularRightChart.weights beta q.1 q.2)
+  have hV' : V*evaluation t 0 (node t p) (weight t p)=1 := hV
+  have hnode : node t p=n := hnodes
+  have hreg : MvPolynomial.eval p (regularPoly t)≠0 :=
+    (regular_iff t p).mpr ⟨by rw [hnode]; exact hn,
+      by rw [hnode]; exact hi,Matrix.det_ne_zero_of_left_inverse hV'⟩
+  have hp : MvPolynomial.eval p (regularPolePoly t lam)≠0 :=
+    (regularPole_iff t p lam).mpr ⟨hreg,by rw [hnode]; exact hl⟩
+  have hI : V=canonicalInverse t p := canonical_unique t p hreg V hV'
+  refine ⟨p,hp,?_⟩
+  intro b d
+  have he := hM b d
+  rw [hI] at he
+  exact he
+
+/-- A fixed selector of G high-left coordinates. It is a valid
+arbitrary left single-pole prescription of the original proof. -/
+noncomputable def alignedLeft (f : G → A) : Matrix G (Input s) ℂ :=
+  fun g i => if i=highInput (G:=G) (f g) then 1 else 0
+
+/-- For aligned sizes, the actual right regular chart has the full
+outer repair rank G*B. The old kernel has dimension A*D, so the
+remaining kernel has exactly A*D-G*B dimensions. -/
+theorem aligned_repair_rank_witness
+    (f : G → A) (h : B → D) (hf : Function.Injective f)
+    (hh : Function.Injective h) (lam : ℂ) (hlam : lam≠0) :
+    ∃ p : Param t → ℂ,MvPolynomial.eval p (regularPolePoly t lam)≠0 ∧
+      finrank ℂ (LinearMap.ker
+        (actualPoleRepair s t (alignedLeft f) lam p))=
+      Fintype.card A*Fintype.card D-Fintype.card G*Fintype.card B := by
+  classical
+  let M : Matrix B D ℂ := fun b d => if d=h b then 1 else 0
+  obtain ⟨p,hp,hM⟩ := exists_regular_right_pole lam hlam M
+  let R := actualPoleRepair s t (alignedLeft f) lam p
+  have hsurj : Function.Surjective R := by
+    intro Y
+    let Z (a : A) (d : D) : ℂ :=
+      if hq : ∃ q : G × B,(f q.1,h q.2)=(a,d) then
+        Y ((Classical.choose hq).1,highInput (G:=D) (Classical.choose hq).2)
+      else 0
+    have hZ (g : G) (b : B) : Z (f g) (h b)=Y (g,highInput (G:=D) b) := by
+      have hex : ∃ q : G × B,(f q.1,h q.2)=(f g,h b) := ⟨(g,b),rfl⟩
+      dsimp only [Z]
+      rw [dif_pos hex]
+      have he := Classical.choose_spec hex
+      have hq : Classical.choose hex=(g,b) :=
+        Prod.ext (hf (congrArg Prod.fst he)) (hh (congrArg Prod.snd he))
+      rw [hq]
+    let X := floorZeroResidual (G:=G) (B:=B) Z
+    refine ⟨X,?_⟩
+    funext q
+    rcases q with ⟨g,⟨b,i⟩⟩
+    rcases b with b|d
+    · have hi : i=(0:Fin 1) := Subsingleton.elim _ _
+      subst i
+      change (alignedLeft f*X.val*actualPoleMoment t p lam) g
+        (highInput (G:=D) b)=Y (g,highInput (G:=D) b)
+      rw [Matrix.mul_assoc,Matrix.mul_apply]
+      rw [Finset.sum_eq_single (highInput (G:=G) (f g))]
+      · rw [show alignedLeft f g (highInput (G:=G) (f g))=1 from if_pos rfl]
+        change (1:ℂ)*(X.val*actualPoleMoment t p lam)
+          (highInput (G:=G) (f g)) (highInput (G:=D) b)=_
+        rw [one_mul,Matrix.mul_apply,Fintype.sum_sigma,Fintype.sum_sum_type]
+        change ((∑ c : B,∑ i : Fin 2,(0:ℂ)*
+          actualPoleMoment t p lam ⟨.inl c,i⟩ (highInput (G:=D) b))+
+          (∑ d : D,∑ i : Fin 1,Z (f g) d*
+            actualPoleMoment t p lam ⟨.inr d,i⟩ (highInput (G:=D) b)))=_
+        simp only [zero_mul,Finset.sum_const_zero,zero_add,Fin.sum_univ_one]
+        have he (d : D) :
+            actualPoleMoment t p lam (lowOutput (A:=B) d)
+              (highInput (G:=D) b)=if d=h b then 1 else 0 := hM b d
+        simp_rw [he]
+        rw [Finset.sum_eq_single (h b)]
+        · simpa only [if_pos rfl,mul_one] using hZ g b
+        · intro d _ hd
+          simp [hd]
+        · simp
+      · intro i _ hi
+        simp [alignedLeft,hi]
+      · simp
+    · exact Fin.elim0 i
+  have hR := R.finrank_range_add_finrank_ker
+  have hI : Fintype.card (Input t)=Fintype.card B := by
+    simp [Input,binaryLength,Fintype.card_sigma,Fintype.card_sum]
+  rw [LinearMap.range_eq_top.mpr hsurj,finrank_top,
+    Module.finrank_fintype_fun_eq_card,Fintype.card_prod,hI,
+    floor_zero_residual_dimension] at hR
+  exact ⟨p,hp,by omega⟩
+
+/-- Close the right-hand scalar-test obligation for all aligned
+floor-zero sizes satisfying the original residual dimension budget.
+This no longer takes a repaired-kernel dimension witness as input. -/
+theorem aligned_actual_scalar_tests
+    (f : G → A) (h : B → D) (hf : Function.Injective f)
+    (hh : Function.Injective h) (lam : ℂ) (hlam : lam≠0)
+    (hbudget : Fintype.card A*Fintype.card D-Fintype.card G*Fintype.card B≤
+      Fintype.card (Nodes t)) :
+    ∃ p : Param t → ℂ,MvPolynomial.eval p (regularPolePoly t lam)≠0 ∧
+      ∃ ell : Nodes t → Module.Dual ℂ (A ⊕ G → ℂ),
+        ∀ X : Residual s t,actualPoleRepair s t (alignedLeft f) lam p X=0 →
+          (∀ n,ell n (canonicalColumns s t p n X)=0) → X=0 := by
+  apply exists_actual_pole_scalar_tests s t (alignedLeft f) lam
+  · intro g k
+    rcases g with a|g <;> rcases k with b|d <;> decide
+  · obtain ⟨p,hp,hdim⟩ := aligned_repair_rank_witness f h hf hh lam hlam
+    refine ⟨p,hp,?_⟩
+    rw [hdim]
+    exact hbudget
+
+end AlignedActual
+
+#print axioms floorZeroFill_paired
+#print axioms floor_zero_residual_dimension
+#print axioms exists_regular_right_pole
+#print axioms aligned_repair_rank_witness
+#print axioms aligned_actual_scalar_tests
 #print axioms floor_zero_high_block
 #print axioms floor_zero_cokernel_entry
 #print axioms floor_zero_repair_entry
