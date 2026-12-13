@@ -1,4 +1,5 @@
 import ResearchVerification.Friedland.RectH2.SecondaryArithmetic
+import Mathlib.LinearAlgebra.Vandermonde
 
 /-! Paper §2(b), the exact fixed-map rank-nullity identity behind
 Kronecker castling. This does not yet prove the generic realization
@@ -186,7 +187,7 @@ end AugmentedComposition
 
 section KernelRank
 open Matrix
-variable {I N D : Type} [Fintype I] [Fintype N] [Fintype D]
+variable {I N D : Type} [Fintype N] [Fintype D]
 
 /-- Equality of the actual image and kernel follows from annihilation
 and complementary ranks. This is the exact finite-dimensional
@@ -290,6 +291,90 @@ theorem structuredCofactor_at_witness (z : I → R)
       (fun (_ : Unit) k => S i k) hz (hJ i))
 
 end StructuredCofactors
+
+section InitialVandermondeBlock
+open Matrix
+open scoped BigOperators
+
+/-- The selected 2d+3 columns of the original first Vandermonde block:
+(0,j),(1,j) for 0 ≤ j ≤ d, followed by (2,d). -/
+def initialSelectedColumn (d : ℕ) (j : Fin (2*d+3)) :
+    Fin 3 × Fin (d+1) :=
+  if h : j.val < 2*(d+1) then
+    (⟨j.val % 2, by omega⟩, ⟨j.val / 2, by omega⟩)
+  else
+    (⟨2, by decide⟩, ⟨d, by omega⟩)
+
+theorem initialSelectedColumn_degree (d : ℕ) (j : Fin (2*d+3)) :
+    (initialSelectedColumn d j).1.val +
+      2*(initialSelectedColumn d j).2.val = j.val := by
+  unfold initialSelectedColumn
+  split <;> dsimp <;> omega
+
+/-- First group of the original fixed-node witness:
+rho(s)=(1,-s²,...,(-s²)^d). -/
+def initialFirstBlock (d : ℕ) (z : Fin (2*d+3) → ℂ) :
+    Matrix (Fin (2*d+3)) (Fin (d+1)) ℂ :=
+  fun i k => (-1 : ℂ)^k.val * z i^(2*k.val)
+
+/-- The exact selected-column entry is a Vandermonde entry
+times the nonzero column sign. -/
+theorem initialFirstBlock_selected_entry (d : ℕ)
+    (z : Fin (2*d+3) → ℂ) (i j : Fin (2*d+3)) :
+    structuredStack z (initialFirstBlock d z) i
+        (initialSelectedColumn d j) =
+      (-1 : ℂ)^(initialSelectedColumn d j).2.val * z i^j.val := by
+  let a := initialSelectedColumn d j
+  change z i^a.1.val * ((-1 : ℂ)^a.2.val * z i^(2*a.2.val)) =
+    (-1 : ℂ)^a.2.val * z i^j.val
+  calc
+    _ = (-1 : ℂ)^a.2.val * (z i^a.1.val * z i^(2*a.2.val)) := by ring
+    _ = _ := by rw [← pow_add, show a.1.val + 2*a.2.val = j.val from
+      initialSelectedColumn_degree d j]
+
+/-- The original polynomial relation s² e_j + e_(j+1)
+is annihilated on every first-group row, without genericity. -/
+theorem initialFirstBlock_relation (d : ℕ) (z : Fin (2*d+3) → ℂ)
+    (i : Fin (2*d+3)) (j : Fin d) :
+    initialFirstBlock d z i ⟨j.val, by omega⟩ * z i^2 +
+      initialFirstBlock d z i ⟨j.val+1, by omega⟩ = 0 := by
+  change (-1 : ℂ)^j.val * z i^(2*j.val) * z i^2 +
+    (-1 : ℂ)^(j.val+1) * z i^(2*(j.val+1)) = 0
+  rw [pow_succ (-1 : ℂ) j.val,
+    show 2*(j.val+1) = 2*j.val+2 by omega, pow_add]
+  ring
+
+/-- Independence of all 2d+3 rows of the first block for arbitrary
+distinct fixed nodes. This is the actual selected Vandermonde
+minor argument, not a numerical check or a generic rank hypothesis. -/
+theorem initialFirstBlock_row_independent (d : ℕ)
+    (z : Fin (2*d+3) → ℂ) (hz : Function.Injective z)
+    (v : Fin (2*d+3) → ℂ)
+    (h : ∀ a : Fin 3 × Fin (d+1),
+      (∑ i, v i * structuredStack z (initialFirstBlock d z) i a) = 0) :
+    v = 0 := by
+  apply Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero hz
+  intro j
+  have hj := h (initialSelectedColumn d j)
+  simp only [initialFirstBlock_selected_entry] at hj
+  have hh : (-1 : ℂ)^(initialSelectedColumn d j).2.val *
+      (∑ i, v i * z i^j.val) = 0 := by
+    calc
+      _ = ∑ i, v i *
+          ((-1 : ℂ)^(initialSelectedColumn d j).2.val * z i^j.val) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        ring
+      _ = 0 := hj
+  exact (mul_eq_zero.mp hh).resolve_left (pow_ne_zero _ (by norm_num))
+
+end InitialVandermondeBlock
+
+#print axioms initialSelectedColumn_degree
+#print axioms initialFirstBlock_selected_entry
+#print axioms initialFirstBlock_relation
+#print axioms initialFirstBlock_row_independent
 
 #print axioms structuredStack_mul_apply
 #print axioms structuredCofactor_annihilates
