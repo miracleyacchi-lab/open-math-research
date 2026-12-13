@@ -1,0 +1,3 @@
+# RECT-H2 — dense support moments
+
+Pinned f1228468 §4: construct difference columns on supports of size one, two or three; the group sum annihilates them and the tail selector is their exact left inverse. The three moments 1, x, 1/x become a Vandermonde system by multiplying coefficients by 1/x, including zero-length and length-one supports. The reciprocal double projection kills columns and then rows. This realizes the linear algebra in the original dense-right argument. Source draft pending strict checks. The final label cardinalities and application to the actual tangent remain in the next module.

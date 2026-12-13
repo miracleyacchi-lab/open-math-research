@@ -503,6 +503,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.DenseInverseLift",
     ["inverse_divided","inverse_weight","base_recover","projectedSlice_zero","eval_inverseFirst","eval_inversePrimary","exists_inverse_tangent"],
     ["ConormalFiniteLift"]
+  ],
+  [
+    "DenseSupportMoments",
+    "ResearchVerification.Friedland.RectH2.DenseSupportMoments",
+    ["first_ne_high","factor_annihilator","factor_left_inverse","weighted_action","plain_action","three_moments_zero","three_moments_columns","reciprocal_cross_kill"],
+    ["DenseInverseLift"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
