@@ -15,7 +15,8 @@ open scoped BigOperators
 theorem pole_divided (x y lam : ℂ)
     (hx : x≠lam) (hy : y≠lam) (hxy : x≠y) :
     ((x-lam)⁻¹-(y-lam)⁻¹)/(x-y)= -((x-lam)⁻¹*(y-lam)⁻¹) := by
-  field_simp [sub_ne_zero.mpr hx,sub_ne_zero.mpr hy,sub_ne_zero.mpr hxy] <;> ring
+  field_simp [sub_ne_zero.mpr hx,sub_ne_zero.mpr hy,sub_ne_zero.mpr hxy]
+  ring
 
 section Pole
 

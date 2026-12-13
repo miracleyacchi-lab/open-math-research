@@ -3211,3 +3211,4 @@ import ResearchVerification.Friedland.RectH2.SharedColumnGluing
 import ResearchVerification.Friedland.RectH2.SharedColumnOpen
 import ResearchVerification.Friedland.RectH2.AdjacentWidth
 import ResearchVerification.Friedland.RectH2.PoleInterpolation
+import ResearchVerification.Friedland.RectH2.PoleQuartic
