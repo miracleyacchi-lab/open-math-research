@@ -1,10 +1,5 @@
 name: Square H2 direct singleton jet pilots
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'Friedland/Workstreams/SQUARE-H2/2026-12-13/restricted-direct-jet/RestrictedDirectJet.lean'
-      - '.github/workflows/square-h2-restricted-direct-jet.yml'
   workflow_dispatch:
 permissions:
   contents: read
