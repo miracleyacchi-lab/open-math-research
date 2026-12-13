@@ -1,0 +1,23 @@
+{
+  "workstream": "RECT-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2"
+  ],
+  "result_type": "Upper-region bound, right input restriction and full rectangular coverage up to 32",
+  "mathematical_status": "Unconditional witnesses when (2b-c)^2 <= 4r, and for all valid b through 32. Exact equivalence with an explicitly restricted remaining family.",
+  "lean_status": "Strict builds, independent replay after RoutedWidth, and a seven-declaration axiom audit passed.",
+  "official_status": "partial result, no submission",
+  "dependencies": {
+    "research_main": "a933fb00b8eae03e3388820d9e952bb36e206d27",
+    "official_definition": "e14cfa345c4ce68b585750a8d302e50e45d18b4e"
+  },
+  "module_order": [
+    "UpperWidths",
+    "RestrictedCols",
+    "OuterRange",
+    "OuterAudit"
+  ],
+  "prefix_modules": [
+    "RoutedWidth"
+  ]
+}
