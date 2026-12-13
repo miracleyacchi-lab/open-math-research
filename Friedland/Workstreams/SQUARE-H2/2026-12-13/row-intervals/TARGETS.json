@@ -1,0 +1,25 @@
+{
+  "workstream": "SQUARE-H2",
+  "target_ids": [
+    "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2"
+  ],
+  "result_type": "Combine separately certified intervals with direct witnesses on 87 remaining cases",
+  "mathematical_status": "Equivalence of complete and interval matrix checks. The numerical identity for the whole family is still required.",
+  "lean_status": "Strict builds, independent kernel replay for the assembly theorem, and ten declarations audited for dependencies on axioms.",
+  "official_status": "partial result, no submission",
+  "dependencies": {
+    "research_main": "c9524f0767f100469480fbe0a83f06a7d25d6a66",
+    "official_definition": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc"
+  },
+  "module_order": [
+    "RowBands",
+    "BandsAudit",
+    "Counts87",
+    "CountsAudit",
+    "Pointwise",
+    "PointAudit"
+  ],
+  "prefix_modules": [
+    "SquareScope"
+  ]
+}
