@@ -17,14 +17,16 @@ theorem directX (b : Fin 126) (t i : Fin 13) :
 theorem directY (b : Fin 126) (t : Fin 13) (u : Fin 2) :
     Y (a:=13) (q:=126) (h:=6) (k:=4) data (.inl (b,t)) (.inl (b,u)) =
       pureValue b.val t.val (13+u.val) := by
-  unfold Y
+  change (if b=b then read data.pure 29 (b.val*13+t.val) (13+u.val)
+    else 0)=pureValue b.val t.val (13+u.val)
   rw [if_pos rfl]
   exact pure_read b t ⟨13+u.val,by have h := u.isLt; omega⟩
 
 theorem directZ (b : Fin 126) (t : Fin 13) (v : Fin 2) :
     Z (a:=13) (q:=126) (h:=6) (k:=4) data (.inl (b,t)) (.inl (b,v)) =
       pureValue b.val t.val (21+v.val) := by
-  unfold Z
+  change (if b=b then read data.pure 29 (b.val*13+t.val) (21+v.val)
+    else 0)=pureValue b.val t.val (21+v.val)
   rw [if_pos rfl]
   exact pure_read b t ⟨21+v.val,by have h := v.isLt; omega⟩
 
