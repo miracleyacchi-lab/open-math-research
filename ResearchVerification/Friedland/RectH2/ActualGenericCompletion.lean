@@ -279,6 +279,200 @@ theorem exists_repaired_scalar_tests
 
 end RepairedKernel
 
+section ActualPoleRepair
+variable {G H W : Type} [Fintype G] [DecidableEq G]
+  [Fintype H] [DecidableEq H] [Fintype W]
+
+/-- The right moment on the actual canonical inverse, before clearing
+denominators. The left multiplier stays fixed throughout the right
+parameter selection. -/
+noncomputable def actualPoleMoment (t : H → ℕ) (p : Param t → ℂ)
+    (lam : ℂ) : Matrix (Output t) (Input t) ℂ :=
+  projection t 0 (canonicalInverse t p) *
+    diagonal (fun n => (node t p n-lam)⁻¹) *
+      columns t 0 (node t p) (weight t p)
+
+/-- Restrict the genuine pole repair to the old paired-path kernel.
+The rows of L select precisely the desired left cokernel coordinates. -/
+noncomputable def actualPoleRepair (s : G → ℕ) (t : H → ℕ)
+    (L : Matrix W (Input s) ℂ) (lam : ℂ) (p : Param t → ℂ) :
+    Residual s t →ₗ[ℂ] (W × Input t → ℂ) where
+  toFun A q := (L*A.val*actualPoleMoment t p lam) q.1 q.2
+  map_add' A B := by
+    funext q
+    change (L*(A.val+B.val)*actualPoleMoment t p lam) q.1 q.2 =
+      (L*A.val*actualPoleMoment t p lam) q.1 q.2+
+      (L*B.val*actualPoleMoment t p lam) q.1 q.2
+    simp only [Matrix.mul_add,Matrix.add_mul,Matrix.add_apply]
+  map_smul' c A := by
+    funext q
+    change (L*(c • A.val)*actualPoleMoment t p lam) q.1 q.2 =
+      c*(L*A.val*actualPoleMoment t p lam) q.1 q.2
+    simp only [Matrix.mul_smul,Matrix.smul_mul,Matrix.smul_apply,smul_eq_mul]
+
+noncomputable def actualPoleRepairMatrix (s : G → ℕ) (t : H → ℕ)
+    (L : Matrix W (Input s) ℂ) (lam : ℂ) :
+    Matrix (W × Input t) (BasisIndex s t) (R t) :=
+  fun q j => (L.map (C : ℂ →+* R t) *
+    ((residualBasis s t j).val.map (C : ℂ →+* R t)) *
+    poleNumerator t lam) q.1 q.2
+
+/-- The polynomial repair matrix is exactly the actual repair on
+the fixed old residual basis, multiplied by a common nonzero factor
+on the regular pole-free domain. -/
+theorem eval_actualPoleRepairMatrix (s : G → ℕ) (t : H → ℕ)
+    (L : Matrix W (Input s) ℂ) (lam : ℂ) (p : Param t → ℂ)
+    (hp : eval p (regularPolePoly t lam)≠0) :
+    (actualPoleRepairMatrix s t L lam).map (eval p)=
+      (eval p (chartDet t)*eval p (poleDen t lam)) •
+        LinearMap.toMatrix (residualBasis s t) (Pi.basisFun ℂ (W × Input t))
+          (actualPoleRepair s t L lam p) := by
+  classical
+  obtain ⟨hr,hl⟩ := (regularPole_iff t p lam).mp hp
+  have hn := ((regular_iff t p).mp hr).1
+  have hPole := eval_poleNumerator t p hn (canonicalInverse t p)
+    (canonical_left_inverse t p hr) lam hl
+  have hL : (L.map (C : ℂ →+* R t)).map (eval p)=L := by
+    ext i j
+    simp [Matrix.map_apply]
+  ext q j
+  rw [Matrix.smul_apply,smul_eq_mul,LinearMap.toMatrix_apply]
+  simp only [Pi.basisFun_repr]
+  let A := (residualBasis s t j).val
+  have hA : (A.map (C : ℂ →+* R t)).map (eval p)=A := by
+    ext i k
+    simp [Matrix.map_apply]
+  have he : (L.map (C : ℂ →+* R t) *
+      A.map (C : ℂ →+* R t) * poleNumerator t lam).map (eval p)=
+        (eval p (chartDet t)*eval p (poleDen t lam)) •
+          (L*A*actualPoleMoment t p lam) := by
+    rw [Matrix.map_mul,Matrix.map_mul,hL,hA,hPole,Matrix.mul_smul]
+    rfl
+  exact congrArg (fun M : Matrix W (Input t) ℂ => M q.1 q.2) he
+
+noncomputable def repairedSupportMatrix (s : G → ℕ) (t : H → ℕ)
+    (L : Matrix W (Input s) ℂ) (lam : ℂ) (S : Finset (Nodes t)) :
+    Matrix ((W × Input t) ⊕ (Nodes t × G)) (BasisIndex s t) (R t) :=
+  FiniteDeformation.stack (actualPoleRepairMatrix s t L lam) (supportMatrix s t S)
+
+theorem actual_repaired_support_rank (s : G → ℕ) (t : H → ℕ)
+    (L : Matrix W (Input s) ℂ) (lam : ℂ) (p : Param t → ℂ)
+    (hp : eval p (regularPolePoly t lam)≠0) (S : Finset (Nodes t)) :
+    ((repairedSupportMatrix s t L lam S).map (eval p)).rank+
+      finrank ℂ (LinearMap.ker (actualPoleRepair s t L lam p) ⊓
+        SupportDimension.supported (canonicalColumns s t p) S)=
+      finrank ℂ (Residual s t) := by
+  classical
+  obtain ⟨hr,hl⟩ := (regularPole_iff t p lam).mp hp
+  have hn := ((regular_iff t p).mp hr).1
+  have hd : eval p (chartDet t)≠0 := by
+    change eval p (chartDet t*nodeGood t)≠0 at hr
+    rw [map_mul] at hr
+    exact (mul_ne_zero_iff.mp hr).1
+  have hdp := eval_poleDen_ne_zero t p lam hl
+  have hs : (repairedSupportMatrix s t L lam S).map (eval p)=
+      FiniteDeformation.stack ((actualPoleRepairMatrix s t L lam).map (eval p))
+        ((supportMatrix s t S).map (eval p)) := by
+    ext q j
+    cases q <;> rfl
+  rw [hs]
+  exact SupportRankBridge.cleared_combined_rank
+    (residualBasis s t) (actualPoleRepair s t L lam p) (canonicalColumns s t p) S
+    _ _ _ _ (mul_ne_zero hd hdp) hd
+    (eval_actualPoleRepairMatrix s t L lam p hp)
+    (eval_supportMatrix s t p hn (canonicalInverse t p)
+      (canonical_left_inverse t p ((regularPole_iff t p lam).mp hp).1) S)
+
+theorem actualPoleRepair_permute (s : G → ℕ) (t : H → ℕ)
+    (L : Matrix W (Input s) ℂ) (lam : ℂ) (p : Param t → ℂ)
+    (hp : eval p (regularPoly t)≠0) (σ : Equiv.Perm (Nodes t)) :
+    actualPoleRepair s t L lam (permuteParams t p σ)=
+      actualPoleRepair s t L lam p := by
+  apply LinearMap.ext
+  intro A
+  funext q
+  change (L*A.val*actualPoleMoment t (permuteParams t p σ) lam) q.1 q.2 =
+    (L*A.val*actualPoleMoment t p lam) q.1 q.2
+  have he : actualPoleMoment t (permuteParams t p σ) lam=
+      actualPoleMoment t p lam := pole_moment_permute t p hp σ lam
+  rw [he]
+
+end ActualPoleRepair
+
+section PoleFreeDetector
+variable {G H : Type} [Fintype G] [DecidableEq G]
+  [Fintype H] [DecidableEq H]
+
+/-- The original old-kernel detector has an injective witness even
+after excluding an arbitrary fixed pole. This follows from the same
+nonzero polynomial rank argument; no perturbation of chosen inverse
+entries or extra diagonal tests is required. -/
+theorem pole_free_injective_witness (s : G → ℕ) (t : H → ℕ)
+    (lam : ℂ) (hcap : ∀ g h,s g-t h≤3*t h+1) :
+    ∃ p : Param t → ℂ,eval p (regularPolePoly t lam)≠0 ∧
+      ∀ A : Residual s t,(∀ n,canonicalColumns s t p n A=0) → A=0 := by
+  classical
+  obtain ⟨q,hq,hdet⟩ := regular_injective_witness s t hcap
+  have hqrank := canonical_support_rank s t q hq ∅
+  rw [SupportDimension.supported_empty _ hdet,finrank_bot,add_zero] at hqrank
+  obtain ⟨p,hp,hmax⟩ := GenericRankOpen.simultaneous_maximal_ranks
+    (supportMatrix s t) (regularPolePoly t lam) (regularPolePoly_nonzero t lam)
+  have hprank := canonical_support_rank s t p ((regularPole_iff t p lam).mp hp).1 ∅
+  have hbound := hmax (∅ : Finset (Nodes t)) q
+  rw [hqrank] at hbound
+  have hz : finrank ℂ (SupportDimension.supported (canonicalColumns s t p) ∅)=0 :=
+    by omega
+  have he := Submodule.finrank_eq_zero.mp hz
+  refine ⟨p,hp,?_⟩
+  intro A hA
+  have hm : A ∈ SupportDimension.supported (canonicalColumns s t p) ∅ :=
+    fun n _ => hA n
+  rw [he] at hm
+  simpa only [Submodule.mem_bot] using hm
+
+end PoleFreeDetector
+
+section PoleScalarTests
+variable {G H W : Type} [Fintype G] [DecidableEq G]
+  [Fintype H] [DecidableEq H] [Fintype W]
+
+/-- The right-hand Hall--Rado step for the genuine fixed-left
+one-pole repair. Only the actual rank/dimension witness remains
+as a premise; polynomial rank identities, label symmetry and the
+detector witness have all been instantiated with the original chart. -/
+theorem exists_actual_pole_scalar_tests (s : G → ℕ) (t : H → ℕ)
+    (L : Matrix W (Input s) ℂ) (lam : ℂ)
+    (hpath : ∀ g h,s g-t h≤3*t h+1)
+    (hdim : ∃ p : Param t → ℂ,eval p (regularPolePoly t lam)≠0 ∧
+      finrank ℂ (LinearMap.ker (actualPoleRepair s t L lam p))≤
+        Fintype.card (Nodes t)) :
+    ∃ p : Param t → ℂ,eval p (regularPolePoly t lam)≠0 ∧
+      ∃ ell : Nodes t → Module.Dual ℂ (G → ℂ),
+        ∀ A : Residual s t,actualPoleRepair s t L lam p A=0 →
+          (∀ n,ell n (canonicalColumns s t p n A)=0) → A=0 := by
+  classical
+  obtain ⟨q,hq,hdet⟩ := pole_free_injective_witness s t lam hpath
+  obtain ⟨p,hp,ell,hell⟩ := exists_repaired_scalar_tests
+    (fun p => LinearMap.ker (actualPoleRepair s t L lam p))
+    (canonicalColumns s t) (repairedSupportMatrix s t L lam)
+    (regularPolePoly t lam) (regularPolePoly_nonzero t lam)
+    (fun p hp S => actual_repaired_support_rank s t L lam p hp S)
+    (by
+      intro p hp σ
+      have hr := ((regularPole_iff t p lam).mp hp).1
+      refine ⟨permuteParams t p σ,regularPole_permute t p lam hp σ,?_,?_⟩
+      · rw [actualPoleRepair_permute s t L lam p hr σ]
+      · exact canonical_columns_permute s t p hr σ)
+    hdim ⟨q,hq,fun A _ => hdet A⟩
+  exact ⟨p,hp,ell,fun A hA => hell A (LinearMap.mem_ker.mpr hA)⟩
+
+end PoleScalarTests
+
+#print axioms eval_actualPoleRepairMatrix
+#print axioms actual_repaired_support_rank
+#print axioms actualPoleRepair_permute
+#print axioms pole_free_injective_witness
+#print axioms exists_actual_pole_scalar_tests
 #print axioms exists_repaired_scalar_tests
 #print axioms exists_support_perm
 #print axioms canonical_support_rank
