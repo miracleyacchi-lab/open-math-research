@@ -275,14 +275,14 @@ theorem inverse_pole (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
 /-- A selected unowned high node is a literal column of the same
 inverse, not an independently prescribed direction. Its high and
 low coordinates are the corresponding Lagrange coefficients. -/
-theorem inverse_donor (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
+theorem inverse_donor_all (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
     (beta : B → L → Fin 2 → ℂ) (V : Matrix (Nodes B L) (Nodes B L) ℂ)
     (hV : V*chart x z beta=1)
     (hx : ∀ b,Function.Injective (x b)) (hx0 : ∀ b i,x b i ≠ 0)
     (hz0 : ∀ l i,z l i ≠ 0) (b : B) (k : Fin 5) :
     let P := Polynomial.C (x b k)*Lagrange.basis Finset.univ (x b) k
     let v := V.mulVec (fun n => if n=highNode b k then 1 else 0)
-    v (highNode b 4)=P.coeff 4 ∧
+    (∀ c,v (highNode c 4)=if c=b then P.coeff 4 else 0) ∧
       (∀ l i,lowValue v l (z l i)= -(beta b l i*P.eval (z l i))) := by
   classical
   dsimp only
@@ -309,20 +309,35 @@ theorem inverse_donor (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
         simp [rhs,P,hne,Lagrange.eval_basis_of_ne (Ne.symm hi) (Finset.mem_univ i)]
     · have hne : highNode c i ≠ highNode b k := by
         intro H
-        exact hc (Sum.inl.inj (congrArg Sigma.fst H))
+        exact hc (Sum.inl.inj (congrArg (fun n : Nodes B L => n.1) H))
       simp [rhs,hne,hc]
   obtain ⟨hH,hL⟩ := inverse_coordinates x z beta V hV hx hx0 hz0 b P hdeg rhs hR
-  change (V.mulVec rhs) (highNode b 4)=P.coeff 4 ∧ _
-  refine ⟨by simpa only [if_pos rfl] using hH b 4,?_⟩
+  refine ⟨fun c => hH c 4,?_⟩
   intro l i
   change lowValue (V.mulVec rhs) l (z l i)=_
   rw [hL]
   have hzero : rhs (lowNode l i)=0 := by
     have hne : lowNode l i ≠ highNode b k := by
       intro H
-      exact Sum.noConfusion (congrArg Sigma.fst H)
+      have he : (Sum.inr l : B ⊕ L)=Sum.inl b :=
+        congrArg (fun n : Nodes B L => n.1) H
+      cases he
     simp [rhs,hne]
   rw [hzero,mul_zero,zero_sub]
+
+theorem inverse_donor (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
+    (beta : B → L → Fin 2 → ℂ) (V : Matrix (Nodes B L) (Nodes B L) ℂ)
+    (hV : V*chart x z beta=1)
+    (hx : ∀ b,Function.Injective (x b)) (hx0 : ∀ b i,x b i ≠ 0)
+    (hz0 : ∀ l i,z l i ≠ 0) (b : B) (k : Fin 5) :
+    let P := Polynomial.C (x b k)*Lagrange.basis Finset.univ (x b) k
+    let v := V.mulVec (fun n => if n=highNode b k then 1 else 0)
+    v (highNode b 4)=P.coeff 4 ∧
+      (∀ l i,lowValue v l (z l i)= -(beta b l i*P.eval (z l i))) := by
+
+  dsimp only
+  obtain ⟨hH,hL⟩ := inverse_donor_all x z beta V hV hx hx0 hz0 b k
+  exact ⟨by simpa only [if_pos rfl] using hH b,hL⟩
 
 /-- Original f1228468 §2, W=1, d=0. The final coefficients of
 all high polynomials are diagonal in the pole-weighted columns.
@@ -363,6 +378,124 @@ theorem inverse_pole_high_final
   rw [hH c 4]
   exact congrArg (fun a : ℂ => if c=b then a else 0)
     (pole_top_five (x b) (hx b) lam (hxl b))
+
+/-- Both pole and donor columns use the same normalized free-coordinate
+response. The donor is an actual column of V at one unowned high
+node, and not a freely assigned inverse entry. -/
+theorem normalized_donor_data
+    (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
+    (beta : B → L → Fin 2 → ℂ) (V : Matrix (Nodes B L) (Nodes B L) ℂ)
+    (hV : V*chart x z beta=1)
+    (hx : ∀ b,Function.Injective (x b)) (hx0 : ∀ b i,x b i≠0)
+    (hz0 : ∀ l i,z l i≠0) (b : B) (k : Fin 5)
+    (hd : ∀ l i,z l i≠x b k) :
+    let f := Lagrange.nodal Finset.univ (x b)
+    let a := x b k*Lagrange.nodalWeight Finset.univ (x b) k
+    let v := V.mulVec (fun n => if n=highNode b k then 1 else 0)
+    a≠0 ∧ (∀ c,v (highNode c 4)=if c=b then a else 0) ∧
+      (∀ l i,lowValue v l (z l i)=
+        a*(-(beta b l i*f.eval (z l i)))*(z l i-x b k)⁻¹) := by
+  classical
+  dsimp only
+  let P := Polynomial.C (x b k)*Lagrange.basis Finset.univ (x b) k
+  let f := Lagrange.nodal Finset.univ (x b)
+  let a := x b k*Lagrange.nodalWeight Finset.univ (x b) k
+  let v := V.mulVec (fun n => if n=highNode b k then 1 else 0)
+  have ha : a≠0 := mul_ne_zero (hx0 b k)
+    (Lagrange.nodalWeight_ne_zero (hx b).injOn (Finset.mem_univ k))
+  have hdeg : (Lagrange.basis Finset.univ (x b) k).natDegree=4 := by
+    rw [Lagrange.natDegree_basis (hx b).injOn (Finset.mem_univ k)]
+    decide
+  have hcoeff : P.coeff 4=a := by
+    unfold P a
+    rw [Polynomial.coeff_C_mul,← hdeg]
+    change x b k*(Lagrange.basis Finset.univ (x b) k).leadingCoeff=_
+    rw [Lagrange.leadingCoeff_basis (hx b).injOn (Finset.mem_univ k),
+      Lagrange.nodalWeight,Finset.prod_inv_distrib]
+  obtain ⟨hH,hL⟩ := inverse_donor_all x z beta V hV hx hx0 hz0 b k
+  change a≠0 ∧ (∀ c,v (highNode c 4)=if c=b then a else 0) ∧ _
+  refine ⟨ha,?_,?_⟩
+  · intro c
+    have he := hH c
+    change v (highNode c 4)=if c=b then P.coeff 4 else 0 at he
+    rwa [hcoeff] at he
+  · intro l i
+    have he := hL l i
+    change lowValue v l (z l i)= -(beta b l i*P.eval (z l i)) at he
+    rw [he]
+    unfold P a f
+    rw [Polynomial.eval_mul,Polynomial.eval_C,
+      Lagrange.eval_basis_not_at_node (Finset.mem_univ k) (hd l i)]
+    ring
+
+/-- The actual two-pole columns have exactly the same normalized
+low-node residues as the donor column, with the pole in place of
+the donor node. The common scaling factor is nonzero. -/
+theorem normalized_pole_data
+    (x : B → Fin 5 → ℂ) (z : L → Fin 2 → ℂ)
+    (beta : B → L → Fin 2 → ℂ) (V : Matrix (Nodes B L) (Nodes B L) ℂ)
+    (hV : V*chart x z beta=1)
+    (hx : ∀ b,Function.Injective (x b)) (hx0 : ∀ b i,x b i≠0)
+    (hz0 : ∀ l i,z l i≠0) (lam : ℂ) (hlam : lam≠0)
+    (hxl : ∀ b i,x b i≠lam) (hzl : ∀ l i,z l i≠lam) (b : B) :
+    let f := Lagrange.nodal Finset.univ (x b)
+    let a := -(lam/f.eval lam)
+    let v := V.mulVec (fun n => (nodes x z n-lam)⁻¹*
+      chart x z beta n (highNode b 1))
+    a≠0 ∧ (∀ c,v (highNode c 4)=if c=b then a else 0) ∧
+      (∀ l i,lowValue v l (z l i)=
+        a*(-(beta b l i*f.eval (z l i)))*(z l i-lam)⁻¹) := by
+  classical
+  dsimp only
+  let f := Lagrange.nodal Finset.univ (x b)
+  let a := -(lam/f.eval lam)
+  have hf : f.eval lam≠0 := by
+    apply Lagrange.eval_nodal_not_at_node
+    intro i _
+    exact Ne.symm (hxl b i)
+  refine ⟨neg_ne_zero.mpr (div_ne_zero hlam hf),?_,?_⟩
+  · intro c
+    exact inverse_pole_high_final x z beta V hV hx hx0 hz0 lam hxl c b
+  · intro l i
+    rw [(inverse_pole x z beta V hV hx hx0 hz0 lam hxl hzl b).2 l i]
+    change beta b l i*(lam*f.eval (z l i)/((z l i-lam)*f.eval lam))=
+      a*(-(beta b l i*f.eval (z l i)))*(z l i-lam)⁻¹
+    simp only [a,div_eq_mul_inv,mul_inv_rev]
+    ring
+
+/-- A row of the freely prescribable left map, expressed using the
+two evaluations of each low polynomial. This reads actual inverse
+coordinates. The residue formula follows for every normalized
+pole or donor column with the common high group b. -/
+noncomputable def freeCoordinateRead (z : L → Fin 2 → ℂ)
+    (a : B → ℂ) (c : L → Fin 2 → ℂ) (v : Nodes B L → ℂ) : ℂ :=
+  (∑ b : B,a b*v (highNode b 4))+
+    ∑ l : L,∑ i : Fin 2,c l i*lowValue v l (z l i)
+
+omit [DecidableEq B] [DecidableEq L] in
+theorem freeCoordinateRead_normalized
+    (z : L → Fin 2 → ℂ) (a : B → ℂ) (c : L → Fin 2 → ℂ)
+    (v : Nodes B L → ℂ) (b : B) (scale lam : ℂ)
+    (q : L → Fin 2 → ℂ)
+    (hH : ∀ k,v (highNode k 4)=if k=b then scale else 0)
+    (hL : ∀ l i,lowValue v l (z l i)=scale*q l i*(z l i-lam)⁻¹) :
+    freeCoordinateRead z a c v =
+      scale*(a b+∑ l : L,∑ i : Fin 2,c l i*q l i*(z l i-lam)⁻¹) := by
+  classical
+  unfold freeCoordinateRead
+  simp only [hH,hL,mul_ite,mul_zero]
+  rw [Finset.sum_eq_single b]
+  · simp only [if_pos rfl, mul_add, Finset.mul_sum]
+    congr 1
+    · ring
+    · apply Finset.sum_congr rfl
+      intro l _
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+  · intro k _ hk
+    simp [hk]
+  · simp
 
 /-- The high terminal exponent 3s=3 (stored index 4) is not
 one of the prescribed moment columns. -/
@@ -816,7 +949,11 @@ end FixedRepairOpen
 #print axioms exists_inverse
 #print axioms inverse_coordinates
 #print axioms inverse_pole
+#print axioms inverse_donor_all
 #print axioms inverse_donor
+#print axioms normalized_donor_data
+#print axioms normalized_pole_data
+#print axioms freeCoordinateRead_normalized
 #print axioms inverse_pole_high_final
 #print axioms high_final_ne_col
 #print axioms prescribe_single_pole
