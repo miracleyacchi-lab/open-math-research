@@ -173,9 +173,9 @@ theorem stack_mul_zero (A : Matrix U N ℂ) (B : Matrix V N ℂ)
 variable {G H : Type} [Fintype G] [Fintype H]
   [DecidableEq G] [DecidableEq H]
 
+omit [Fintype H] [DecidableEq H] in
 /-- Combine the two actual right moment equations as the original
 right stack, preserving the shared node tuple. -/
-omit [Fintype H] [DecidableEq H] in
 theorem right_stack_eq (t : H → ℕ) (y : O → ℂ) (beta : O → H → ℂ) :
     RightStackedRank.rightStack t y beta =
       FiniteDeformation.stack (columns t 0 y beta).transpose
@@ -190,6 +190,7 @@ theorem right_stack_eq (t : H → ℕ) (y : O → ℂ) (beta : O → H → ℂ) 
     rw [Matrix.mul_diagonal]
     rfl
 
+omit [Fintype G] [Fintype H] [DecidableEq G] [DecidableEq H] in
 /-- The four literal single-moment equations imply exactly the two
 stacked equations used in the previously verified residual chart. -/
 theorem moment_to_stacks (s : G → ℕ) (t : H → ℕ)
