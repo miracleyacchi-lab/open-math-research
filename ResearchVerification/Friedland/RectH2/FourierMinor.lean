@@ -66,7 +66,7 @@ theorem coeff_det_of_unique_min (allowed : I → I → Prop) [DecidableRel allow
     rw [hc, matching_product]
     by_cases hs : ∀ j, allowed (s j) j
     · rw [if_pos hs, Polynomial.coeff_C_mul_X_pow]
-      simp only [hs, true_and]
+      simp [hs]
     · simp [hs]
   simp_rw [hterm]
   rw [Finset.sum_eq_single s₀]

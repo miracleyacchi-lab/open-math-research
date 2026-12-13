@@ -34,7 +34,7 @@ theorem weighted_cost_lt (s s' q q' M V : ℤ)
     have hp : 0 ≤ V * (s' - s - 1) := mul_nonneg hnon hdiff
     nlinarith only [hp, hV, hqM, hq']
   · rw [hs]
-    exact add_lt_add_left hqq _
+    linarith only [hqq]
 
 #print axioms uncross
 #print axioms weighted_cost_lt
