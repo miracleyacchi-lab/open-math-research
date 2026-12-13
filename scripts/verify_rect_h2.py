@@ -551,6 +551,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.PoleRepairLift",
     ["free_projected_paired","divided_direction_add","base_direction_weight","exists_tangent_of_projected_repair"],
     ["RationalPoleProjection","MatrixPencilLift","GeneralDirectionLift","GroupedPathKernel"]
+  ],
+  [
+    "AdjacentPlane",
+    "ResearchVerification.Friedland.RectH2.AdjacentPlane",
+    ["adjacent_rank","plane_diagonal"],
+    ["NarrowStrip"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

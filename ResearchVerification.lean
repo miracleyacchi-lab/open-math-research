@@ -3204,3 +3204,4 @@ import ResearchVerification.Friedland.SquareH2.TorusAnchor13_258DirectLocal
 import ResearchVerification.Friedland.RectH2.OrderedPathWitness
 import ResearchVerification.Friedland.RectH2.PoleRepairLift
 import ResearchVerification.Friedland.SquareH2.SubmissionCuts
+import ResearchVerification.Friedland.RectH2.AdjacentPlane
