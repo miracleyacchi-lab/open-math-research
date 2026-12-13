@@ -113,8 +113,12 @@ theorem embed (L : Layout) (a b' : Fin E → Block L)
   change actual L E x y z u v (rowMap L ec (qr q)) (colMap L ec em ep (qc col) (hc col))=
     prefixMatrix D l eps (qr q) (qc col)
   generalize hQ : qr q=Q₀
-  generalize hC : qc col=C₀ at *
-  have Hkeep : Kept l C₀ := hc col
+  let col₀ : {u : Orig h t j 0 f p // Kept l u} := ⟨qc col,hc col⟩
+  change actual L E x y z u v (rowMap L ec Q₀)
+      (colMap L ec em ep col₀.val col₀.property)=
+    prefixMatrix D l eps Q₀ col₀.val
+  generalize hC : col₀=C₀
+  rcases C₀ with ⟨C₀,Hkeep⟩
   rcases C₀ with ⟨s,k|k|k⟩|k|⟨s,k⟩
   · rw [own_column]
     by_cases H : k=Q₀.1 <;>
@@ -223,8 +227,7 @@ theorem joint (hJoint : JointProvider) (L : Layout) (a b' : Fin E → Block L) (
   obtain ⟨D,hD,eps,_,hprefix⟩ := hJoint A ha j₀
   obtain ⟨w,hw⟩ := embed L a b' i ec em ep D hD eps hLong hProbe
     id Subtype.val (fun q => q.property) hRows hCols
-  rw [joint_project D l eps] at hw
-  exact ⟨w,(hprefix l hl).trans hw⟩
+  exact ⟨w,(hprefix l hl).trans ((joint_project D l eps).symm.le.trans hw)⟩
 
 #print axioms embed
 #print axioms full_cross
