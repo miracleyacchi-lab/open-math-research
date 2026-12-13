@@ -235,7 +235,7 @@ theorem pair_facts {w : Band} {a m G k B : ℕ}
   obtain ⟨hfit,hkmin,humin,hwidth,hscalar,hcost,_,_⟩ :=
     gate_bounds w R.valid a m (expected a m) k u B R.start R.lower
       hr (by linarith only [hf,hkl]) hual hu0 hub hB (by linarith only [huc])
-  rw [R.groupQ,R.pairQ,R.headQ] at hscalar hcost hkmin humin hwidth
+  simp only [R.groupQ,R.pairQ,R.headQ] at hscalar hcost hkmin humin hwidth
   have hfitN : B ≤ k := by exact_mod_cast hfit
   have hmin : H+2*G-1 ≤ k := by
     have Hq : (H:ℚ)+2*G-1 ≤ k := by simpa [H] using hkmin
@@ -283,7 +283,7 @@ theorem pair_facts {w : Band} {a m G k B : ℕ}
       have J' : (8:ℤ)*((m:ℤ)+u) ≤ (E:ℤ)+48 := by exact_mod_cast J
       norm_num [H,he]
       omega
-  exact ⟨hfitN,hk,hfitN.trans hk,by dsimp [u,E] at *; omega,
+  exact ⟨hfitN,hk,hfitN.trans hk,by change (u+G)^2-G ≤ E; omega,
     by omega,by omega,by omega,hH2,by omega,hclosed⟩
 
 structure HeadFacts (a m k B J : ℕ) : Prop where

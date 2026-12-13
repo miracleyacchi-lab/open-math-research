@@ -30,7 +30,12 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 """
-write("ArithmeticBundle",imports+"\n"+"\n".join(body(s) for s in text[:4]))
+# The incidence arithmetic is also imported by the original geometry.
+# Keep it at its original module identity, replacing ONLY its import header
+# in this isolated checkout. Concatenating it into the bundle would introduce
+# duplicate declarations when the original geometric dependency is loaded.
+Path(sources[0]["path"]).write_text(imports+"\n"+body(text[0]))
+write("ArithmeticBundle","import ResearchVerification.Friedland.PairIncidenceArithmetic\n"+"\n".join(body(s) for s in text[1:4]))
 exact=text[4].replace("import ResearchVerification.Friedland.SquareH2.SimplifiedSubmissionClosedSchurCore","import ResearchVerification.Friedland.SquareH2.SimplifiedSubmissionArithmeticBundle")
 write("ExactCostBridge",exact)
 bridge=text[5].replace("import ResearchVerification.Friedland.SquareH2.SimplifiedSubmissionCompactCarryAudit","import ResearchVerification.Friedland.SquareH2.SimplifiedSubmissionArithmeticBundle").replace("CompactCarryAudit.","CompactCarryFast.")

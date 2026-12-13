@@ -52,9 +52,9 @@ theorem prefix_of_unit (d : Data h t j e f p)
       ((directMinor d sel).map (Int.castRingHom ℂ)).col (Fin.castLE hk i))
     exact (Matrix.mulVec_injective_iff.mp (Matrix.mulVec_injective_iff_isUnit.mpr hu)).comp
       (Fin.castLE hk) (by
-        intro i j H
+        intro i₁ i₂ heq
         apply Fin.ext
-        exact congrArg (fun z : Fin (n h j e) => z.val) H)
+        exact congrArg (fun z : Fin (n h j e) => z.val) heq)
   have hLI' : LinearIndependent ℂ M.transpose.row := by
     rw [he]
     exact hLI
