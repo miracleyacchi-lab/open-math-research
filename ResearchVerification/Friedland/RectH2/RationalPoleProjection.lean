@@ -59,7 +59,7 @@ theorem divided_repair_weight (x : N → ℂ) (y : O → ℂ)
   simp only [Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,← e0]
   have hp : (poleWeight x y lam M) n o =
       -(((x n-lam)⁻¹-(y o-lam)⁻¹)/(x n-y o)*M n o) := by
-    linear_combination -e1
+    simpa only [neg_neg] using (congrArg (fun z : ℂ => -z) e1).symm
   rw [hp]
   simp only [div_eq_mul_inv]
   ring
@@ -113,9 +113,8 @@ theorem free_selected_moment (s : G → ℕ)
     exact hc n i
   have hI : V*(evaluation s 1 x alpha).submatrix id c=selector c := by
     ext j i
-    change (V*evaluation s 1 x alpha) j (c i)=_
+    change (V*evaluation s 1 x alpha) j (c i)=(if j=c i then 1 else 0)
     rw [hV,Matrix.one_apply]
-    rfl
   rw [Matrix.mul_assoc (F*V),hE,Matrix.mul_assoc F,hI]
   ext o i
   exact right_select F c o i
