@@ -2980,6 +2980,7 @@ import ResearchVerification.Friedland.RectH2.SharedWeightOpen
 import ResearchVerification.Friedland.RectH2.LeftRankOpen
 import ResearchVerification.Friedland.RectH2.JointEvaluationChart
 import ResearchVerification.Friedland.RectH2.ResidualFactorization
+import ResearchVerification.Friedland.RectH2.ConormalElimination
 import ResearchVerification.Friedland.SquareH2.ReducedCoverStripes
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_146CompactLayout
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_146FactorY0

@@ -467,6 +467,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.ResidualFactorization",
     ["reconstruct_columns","factor_two_sided","factor_of_stacked","actual_factorization","residual_zero_of_projection_and_diagonal","diagonal_reindex","exists_residual_elimination_chart"],
     ["JointEvaluationChart"]
+  ],
+  [
+    "ConormalElimination",
+    "ResearchVerification.Friedland.RectH2.ConormalElimination",
+    ["slice_left_zero","slice_right_zero","slice_recover","conormal_weight","conormal_auxiliary","conormal_base_zero"],
+    ["ActualNormalProjection","ResidualFactorization"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
