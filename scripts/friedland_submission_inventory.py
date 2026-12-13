@@ -192,12 +192,33 @@ def main():
             "historical_advisory_file_bytes": LIMIT,
             "official_eligibility": "not established; no Lean or official checker run",
             "targets": {key: inv.report(roots) for key, roots in targets.items()},
+            # These existing mathematical endpoints overlap. Their source
+            # closures are NOT a partition and do not count official files.
+            "square_candidate_boundaries": {
+                m: {
+                    "reachable_modules": len(inv.closure([SQUARE+m])[0]),
+                    "source_bytes": sum(inv.files[d][1] for d in inv.closure([SQUARE+m])[0]),
+                }
+                for m in (
+                    "SubmissionCuts", "EvenAnalyticClosure", "EvenAnchorIntegration",
+                    "SmallOddAnchorDispatch", "OddFiniteIntegration",
+                    "TorusAnchor13_258",
+                )
+                if SQUARE+m in inv.files
+            },
         }
         a.output.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n")
         for key, item in report["targets"].items():
             print(key, json.dumps({k: item[k] for k in (
                 "reachable_modules", "raw_source_bytes", "above_historical_byte_budget",
                 "review_flag_counts", "shared_direct_dependency_modules")}))
+        print("SQUARE_CANDIDATE_BOUNDARIES", json.dumps(report["square_candidate_boundaries"]))
+        for key, item in report["targets"].items():
+            print(key, "REVIEW_CANDIDATES", json.dumps([
+                {"module": e["module"], "blob": e["blob"], "flags": e["review_flags"]}
+                for e in item["dependency_first"]
+                if {"custom_elaboration", "possible_forbidden_tokens"} & set(e["review_flags"])
+            ]))
         print("INVENTORY_ONLY", inv.sha)
     finally:
         inv.close()

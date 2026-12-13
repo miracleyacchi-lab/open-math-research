@@ -3203,3 +3203,4 @@ import ResearchVerification.Friedland.SquareH2.EvenSeeded12_146Shape1Stripe144
 import ResearchVerification.Friedland.SquareH2.TorusAnchor13_258DirectLocal
 import ResearchVerification.Friedland.RectH2.OrderedPathWitness
 import ResearchVerification.Friedland.RectH2.PoleRepairLift
+import ResearchVerification.Friedland.SquareH2.SubmissionCuts

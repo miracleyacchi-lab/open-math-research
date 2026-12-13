@@ -195,6 +195,8 @@ def changed_push_checks(repo):
                 name=m.group(1)
                 describe(repo,name)  # fail closed if the target inventory changed
                 result.append(name)
+        if source_path(PREFIX+'SubmissionCuts') in changed.splitlines():
+            result.append('SubmissionCuts')
         result.extend(compact_changed_targets(repo,changed.splitlines()))
         if not result and (WORKFLOW in changed.splitlines() or
                            'scripts/square_h2_offload.py' in changed.splitlines()):
