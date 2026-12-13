@@ -3017,6 +3017,7 @@ import ResearchVerification.Friedland.RectH2.LocalPathWitness
 import ResearchVerification.Friedland.RectH2.UnequalFloorWitness
 import ResearchVerification.Friedland.RectH2.DenseInverseLift
 import ResearchVerification.Friedland.RectH2.DenseSupportMoments
+import ResearchVerification.Friedland.RectH2.DenseSupportWitness
 import ResearchVerification.Friedland.SquareH2.ReducedCoverStripes
 import ResearchVerification.Friedland.SquareH2.ReducedIndexChunks
 import ResearchVerification.Friedland.SquareH2.EvenSeeded12_146CompactLayout

@@ -509,6 +509,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.DenseSupportMoments",
     ["first_ne_high","factor_annihilator","factor_left_inverse","weighted_action","plain_action","three_moments_zero","three_moments_columns","reciprocal_cross_kill"],
     ["DenseInverseLift"]
+  ],
+  [
+    "DenseSupportWitness",
+    "ResearchVerification.Friedland.RectH2.DenseSupportWitness",
+    ["spans_of_supports","witness_of_supports","small_le_two","small_input_card","small_output_card","dense_gate","exact_of_three_gates"],
+    ["DenseSupportMoments","UnequalFloorWitness"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

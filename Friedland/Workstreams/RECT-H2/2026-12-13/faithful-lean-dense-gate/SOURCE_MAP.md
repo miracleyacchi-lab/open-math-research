@@ -1,0 +1,3 @@
+# RECT-H2 — original dense-right gate
+
+Pinned f1228468 §4. Explicit supports of sizes 1,2,3 give actual factor bases; shared owner labels are injected into a single distinct nonzero node tuple. Triple/pair counts on the left and triple/pair/singleton counts on the right are the exact original dimension identities. The reciprocal cross criterion is discharged by the three-moment lemma, and the finite lift is applied to actual tangent columns. The exact_of_three_gates declaration supplies the dense and unequal branches. Source candidate pending strict Lean checks; outside, aligned and unbalanced remain explicit. No official acceptance or final theorem claim.
