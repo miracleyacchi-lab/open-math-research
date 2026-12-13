@@ -72,7 +72,6 @@ theorem pure_read (b : Fin 126) (t : Fin 13) (u : Fin 29) :
   have hcoord : idx%29=u.val := by dsimp [idx]; omega
   change data.pure[idx]?.getD 0=pureValue b.val t.val u.val
   simp only [data,Array.getElem?_ofFn,dif_pos hidx,Option.getD_some]
-  change pureValue (idx/(13*29)) ((idx/29)%13) (idx%29)=pureValue b.val t.val u.val
   rw [hblock,hpoint,hcoord]
 
 end ResearchVerification.Friedland.SquareH2.TorusAnchor13_258
