@@ -3209,3 +3209,4 @@ import ResearchVerification.Friedland.RectH2.AdjacentCross
 import ResearchVerification.Friedland.RectH2.AdjacentSeeds
 import ResearchVerification.Friedland.RectH2.SharedColumnGluing
 import ResearchVerification.Friedland.RectH2.SharedColumnOpen
+import ResearchVerification.Friedland.RectH2.AdjacentWidth

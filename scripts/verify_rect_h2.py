@@ -581,6 +581,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.SharedColumnOpen",
     ["diagonal_certificate","cross_certificate","common_tuple","amplify"],
     ["SharedColumnGluing"]
+  ],
+  [
+    "AdjacentWidth",
+    "ResearchVerification.Friedland.RectH2.AdjacentWidth",
+    ["reindex_span","cross_swap","width_card","points_card","diagonal","cross","block_span","adjacent_complex","adjacent_exact"],
+    ["SharedColumnOpen","AdjacentSeeds"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
