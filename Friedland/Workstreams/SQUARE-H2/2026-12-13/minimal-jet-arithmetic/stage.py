@@ -19,7 +19,7 @@ def write(name,s):
 sparse,jet,direct,traces=[read(p) for p in pins]
 prefix="ResearchVerification.Friedland.SquareH2."
 imp=lambda name:"import "+prefix+"SimplifiedSubmission"+name+"\n"
-imports="""import Mathlib.Data.ZMod.Basic
+imports="""import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.BigOperators
