@@ -485,6 +485,12 @@ MODULES = [
     "ResearchVerification.Friedland.RectH2.ConormalFiniteLift",
     ["slice_add","slice_smul","laurent_add","laurent_smul","auxiliary_zero_iff","eval_polyFirst","eval_primary","exists_actual_tangent"],
     ["ConormalElimination","ChartFactorBases"]
+  ],
+  [
+    "LocalPathWitness",
+    "ResearchVerification.Friedland.RectH2.LocalPathWitness",
+    ["spans_of_joint_path_chart","reindex_axes","witness_of_paths"],
+    ["ConormalFiniteLift"]
   ]
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}

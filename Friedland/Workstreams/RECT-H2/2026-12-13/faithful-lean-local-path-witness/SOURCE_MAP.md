@@ -1,0 +1,3 @@
+# RECT-H2 — original general local path witness
+
+206ad431 §3.1–3.2: integrate the actual joint chart, explicit complementary factor bases, the residual moment criterion and the genuine nonzero finite deformation. Reindex the original factor tuples and owners to Fin 3 × Fin b × Fin T and q,p radial/owner labels. The hypotheses are the exact path cardinalities, path cap and residual sum cap from the paper. The local theorem is not yet kernel-checked. Remaining: choose paths and discharge the dimensions for the unequal-floor gate; formalize dense and aligned gates, structured repair including unbalanced case, outside-strip and adjacent-width parts. No final official theorem or submission claimed.
