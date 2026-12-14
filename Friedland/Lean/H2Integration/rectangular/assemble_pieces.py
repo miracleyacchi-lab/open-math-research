@@ -1,4 +1,4 @@
-"""Generate the seven positive-quotient proof drafts and check their sizes
+"""Generate the rectangular proof drafts and check their sizes
 and static syntax. The slices require independent elaboration under their
 actual parent imports before they can be considered submission candidates.
 """
@@ -17,7 +17,7 @@ def reduce_names(text):
 def build(row,work):
     text=row['start']
     for m,ranges in row['pieces']:
-        f=(HERE/(m[1:]+'.lean')) if m.startswith('@') else (work/(m+'.lean'))
+        f=(HERE/(m[1:]+'.lean')) if m.startswith(('@','!')) else (work/(m+'.lean'))
         body=f.read_text()
         if m.startswith('@'):body=body[body.index('namespace ResearchVerification'):]
         ls=[s for s in re.sub(r'/-.*?-/|--[^\n]*','',body,flags=re.S).splitlines()
@@ -29,9 +29,10 @@ def build(row,work):
     if sha(text.encode())!=row['sha256']:raise ValueError('Dependency slice changed '+row['sha256'])
     return text
 
-def generate(work,dest,up):
+def generate(work,dest,up,zero=False):
     info=json.loads((BASE/'partial/evidence/manifest.json').read_bytes())
-    recipes=json.loads((HERE/'pieces.json').read_bytes())
+    prefix='zero_' if zero else ''
+    recipes=json.loads((HERE/(prefix+'pieces.json')).read_bytes())
     report={'upstream':info['upstream'],'mode':'--batch-lint-only','files':{}}
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)
@@ -44,7 +45,7 @@ def generate(work,dest,up):
             shutil.copyfile(up/'tools/large_proofs.txt',p/'tools/large_proofs.txt')
         (p/'proofs').mkdir(exist_ok=True)
         (p/'reductions').mkdir(exist_ok=True)
-        for f in [BASE/'partial/reductions'/(TARGET+'.R2.lean'),*sorted((HERE/'reductions').glob(TARGET+'.R2.H3.*.lean'))]:
+        for f in [BASE/'partial/reductions'/(TARGET+'.R2.lean'),*sorted((HERE/'reductions').glob(TARGET+'.R2.H?.*.lean'))]:
             shutil.copyfile(f,p/'reductions'/f.name)
         for name,row in recipes.items():
             raw=build(row,work).encode()
@@ -57,12 +58,13 @@ def generate(work,dest,up):
             (dest/name).parent.mkdir(exist_ok=True,parents=True)
             (dest/name).write_bytes(raw)
             print(name,len(raw))
-    (dest/'slice_lint.json').write_text(json.dumps(report,indent=2)+'\n')
+    (dest/(prefix+'slice_lint.json')).write_text(json.dumps(report,indent=2)+'\n')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('work',type=Path)
     p.add_argument('dest',type=Path)
     p.add_argument('--upstream',type=Path,required=True)
+    p.add_argument('--zero',action='store_true')
     a=p.parse_args()
-    generate(a.work,a.dest,a.upstream)
+    generate(a.work,a.dest,a.upstream,a.zero)

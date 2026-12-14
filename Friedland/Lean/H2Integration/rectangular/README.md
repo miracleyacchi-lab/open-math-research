@@ -53,3 +53,24 @@ python3 -B rectangular/assemble_pieces.py /tmp/friedland-build /tmp/rect-parts -
 ### 商が 0 の場合
 
 [FloorBranches](FloorBranches.lean) では、紙面証明の3領域に対応させて `15*r≤26*b`、`26*b<15*r ∧ 4*r<7*b`、`7*b≤4*r` の順に、余分なラベル、狭い帯の持ち上げ、商が 0 の直接構成を適用する。[分割の静的検査](floor_split.json) と各証明の検証は区別する。
+
+## 長方形の分割案を一括で再現する
+
+[分割原稿の検査表](route.json) の対象は長方形のみ。親からたどって8件の分割と18件の証明原稿がある。各段階のファイル名、直接の親、バイト数、SHA-256 と祖先も含むハッシュを記録した。商が 0 の場合は [10本の出力](zero_slice_lint.json) がある。共有ラベルを使うブロックでは [補正行列と持ち上げ](zero_deep.lean) に分離した。これらの提出用の切り出しは実験中である。
+
+```bash
+python3 -B rectangular/route.py /tmp/friedland-build /tmp/friedland-rect --upstream /path/to/open-math-agents --reuse rectangular/route.json
+```
+
+`--reuse` を省くと全件で上流の静的検査を実行する。上流の入力は記録した Git blob と一致することを要求する。静的検査で組み合わせがそろっていても、個々の Lean ファイルの型検査、カーネル検査と正式な提出可否は別に確認する必要がある。上流で未登録の分割は順に処理する必要があるため、26件がこのまま一括で受理されるという意味でもない。
+
+## 研究版の最終定理
+
+[RectangularH2.lean](../integration/RectangularH2.lean) の `rectangular_h2` は `rect_from_motion opposite_done` で、型は `OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1.H2`。追加の構成仮定はない。Lean 4.33.1 での [最終公理出力](../records/integration/RectangularH2.txt) は propext、Classical.choice、Quot.sound だけを示す。
+
+[検証結果](../records/integration/rectangular_dependencies.json) ではプロジェクト固有の全67モジュールで Lean と leanchecker が完了している。保存したソースおよび生成物の SHA-256 と、64件の公理ログを [照合した](../records/integration/rectangular_closure.txt)。公理ログの件数はファイル単位で数える。この検査には上流依存全体の再構築を含めない。実際に検証した生成物を保持している環境では次で再照合できる。
+
+```bash
+python3 -B records/integration/closure.py /tmp/friedland-build RectangularH2 --objects
+python3 -B rectangular/check_guard.py --checkout /path/to/open-math-agents
+```
