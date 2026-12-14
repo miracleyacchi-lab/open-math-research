@@ -15,6 +15,13 @@ class Groups(unittest.TestCase):
         self.assertEqual(unit_name('13_27','b0'),'CheckUnit13_27_b0')
         self.assertEqual(unit_name('13_27','last'),'CheckUnit13_27_last')
         self.assertEqual(unit_name('13_23','last'),'Unit13_23_last')
+    def test_template_split(self):
+        import json
+        data=json.loads((g.HERE.parent/'records/integration/square_groups/seed_sources.json').read_bytes())
+        keys,table=g.formats()
+        self.assertEqual(sum(s[5]==1 for s in table),26)
+        for k,r in zip(keys,table,strict=True):
+            self.assertEqual(data['cases'][k]['parameters'],list(r))
     def test_shared(self):
         def emit(d,k,w):
             return 'import PanelSound\nimport CommonRows\nimport Input'+k+'\n\nSAME\n\nProof'+k+'\n'

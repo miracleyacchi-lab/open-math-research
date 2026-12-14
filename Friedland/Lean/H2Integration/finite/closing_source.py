@@ -80,7 +80,8 @@ theorem complete : Nonempty (SeedRecord {a} {q} {h} {k} {n} {N} {r} {seed} (by d
     for suffix in ('col','matches','','free','zero'):
         s+='  · intro i\n    '+cases('i',[v+suffix for v in units],4)+'\n'
     s+='  · intro t\n    '+cases('t',[v+'.panel_ok' for v in panels],4)+'\n'
-    s+='  · decide +kernel\n  · decide +kernel\n  · intro t i\n    fin_cases t <;> fin_cases i\n'
+    s+='  · decide +kernel\n  · decide +kernel\n  · intro t i\n'
+    s+=('    fin_cases t\n    fin_cases i\n' if n==1 else '    fin_cases t <;> fin_cases i\n')
     s+=''.join('    · have he : '+z+'.x=dZ '+str(i)+' := by decide +kernel\n      have hp:='+z+'.proof\n      rw [he] at hp\n      exact hp\n' for line in grid for i,z in enumerate(line))
     s+=f'''  · rw [labels]
     exact {weights}.layout
