@@ -1,0 +1,28 @@
+=== erdos1052-ultra-r2-audit.py ===
+PASS initial=12 packets=1020 pairs=680 UPN=5 groups=[(3, 2, 4, 1, 1), (5, 4, 128, 3, 3)]
+=== erdos1052-ultra-r2-even.py ===
+prime and exact order checks passed
+40 simultaneous fifth-character identities passed
+b= 2 surviving counts [456, 228, 114, 38, 20] r mod 228 [3, 15, 21, 27, 33, 39, 63, 75, 81, 93, 117, 129, 135, 141, 147, 153, 177, 189, 195, 207]
+direct Mobius comparisons 1120
+b= 4 surviving counts [456, 228, 114, 38, 12] r mod 228 [15, 33, 51, 57, 105, 111, 129, 147, 165, 171, 219, 225]
+direct Mobius comparisons 1120
+=== erdos1052-ultra-r2-global.py ===
+{'collision': 608, 'endpoint': 1336, 'known': 5, 'later_max': 8248, 'order_statistics': 24903, 'suffix_average': 2345, 'synthetic_columns': 61440, 'synthetic_profiles': 145, 'unmatched': 266, 'windows': 83}
+=== erdos1052-ultra-r2-h2.py ===
+{'windows': 9980, 'runs': 99, 'rows': 1289}
+=== erdos1052-ultra-r2-leaves.py ===
+mass 9500 [69, 3, 8, 1]
+mass 2900 [76, 3, 7, 1]
+9500 1 1 2741 162
+9500 1 0 1381 87
+9500 0 1 659 45
+9500 0 0 521 38
+2900 1 1 241 19
+2900 1 0 211 18
+2900 0 1 191 16
+2900 0 0 181 15
+small list [11, 19, 29, 41, 59, 61, 71, 79, 89, 101, 131, 139, 149, 179, 181, 191, 199, 211, 241, 31]
+=== inherited 12-row exact certificate ===
+PASS: lambda=159/100; window=12; nodes=1119 leaves=901 weights=9524 depth=12
+Max error coefficient S/(H-d) = 27/7
