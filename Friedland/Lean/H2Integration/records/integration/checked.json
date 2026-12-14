@@ -10,6 +10,12 @@
   ],
   "note": "Only successful module builds. False means no successful separate leanchecker replay recorded here. This is not upstream acceptance.",
   "modules": {
+    "Binary": {
+      "source_sha256": "297dbb0e701a0fc4eff3c582626f34c5681cfd21ec980d61754d87c7bc2a86ac",
+      "olean_sha256": "f6f179496957b5c563bf3a42ce8a5ea54a8e84307be8a75d6f9377ed1f5bd20a",
+      "lean": true,
+      "leanchecker": true
+    },
     "UpBoth": {
       "source_sha256": "c76bf2daa3859c4e6792b3e11b430630525db41cf458c2a754b621c4e4eab3ab",
       "olean_sha256": "6d71dd476befe0185ff7eeafc817906cac4b6c2999c4bb109d8489c77754c377",
@@ -168,7 +174,7 @@
       "source_sha256": "0c72f6c976405be74fe5d2b29d17ce578b36d8b3f0464e0ac3f0629a6eac8908",
       "olean_sha256": "4bff585982a01aafc4c412e110882b11ee9b8fe228bd339ee5453c4593b4d71d",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "GridBase.txt"
     },
     "LegacyTable": {
@@ -252,7 +258,7 @@
       "source_sha256": "185905199522c0fc7db2dc215682f3090e18c40f6f18e7d971fd8d63a29c5f03",
       "olean_sha256": "d6d8ba913313e3820e9eade2cb6c971e82457f78b4d7633652ff33d757994e99",
       "lean": true,
-      "leanchecker": false
+      "leanchecker": true
     },
     "MiniData7": {
       "source_sha256": "f04ce106925d00a50455386a43a4d921ebb2c2ab6d2cf0851e22d26809d165ca",
@@ -306,13 +312,13 @@
       "source_sha256": "b3aa59bb468a37215a6b5ab43ac1298fc091e9e069a0c26ae5c5e1b5e7d6dc34",
       "olean_sha256": "661e15a12a6b7b2100ab84101fadb105152cf6f864d51fa27e9d9d90f2697f40",
       "lean": true,
-      "leanchecker": false
+      "leanchecker": true
     },
     "Product1009": {
       "source_sha256": "7be8ad4bf2d417078fedda7bb060b5c309fc72f548cd77adfcea5358e76c68f6",
       "olean_sha256": "d0cb5313f69177c6d37e790f9b53ba1bc99ab6f35b1a1df877cc0d09b78c8322",
       "lean": true,
-      "leanchecker": false
+      "leanchecker": true
     },
     "Solver1009": {
       "source_sha256": "01fbffad8077f868582418f534edfcb6e3dbf643ffe8085a30d84f4303175d21",
@@ -389,6 +395,20 @@
       "lean": true,
       "leanchecker": true,
       "axiom_log": "StripComplete.txt"
+    },
+    "HeadSchur": {
+      "source_sha256": "7da8efd6f59b3defcbdf394e65a4784fec30159e83d8ff69a5d19c04ea1ed36e",
+      "olean_sha256": "14bd31a7d80a3608b2bab07ce310603931c4467e756aab0930129add312f131b",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "HeadSchur.txt"
+    },
+    "HeadSchurUniform": {
+      "source_sha256": "848ed6ceef604341de599dd7f968cbd0e6d26e40912a6ed6b089479405548cba",
+      "olean_sha256": "5c466629f212965a4d2fddfcfbd7d2bc26e78fd2be76d50cef62f4581e52a196",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "HeadSchurUniform.txt"
     },
     "Head13Data": {
       "source_sha256": "78d661ceb6bf2d6e5eeb99b1377374024e344697240c2acb5cba7a78089fbeee",
@@ -774,28 +794,28 @@
       "source_sha256": "216f4ca8767a5f27b849ff47f44a3c60f43af23c13061683c794d874272a6cc5",
       "olean_sha256": "af38be6fa86bc2aa12feea15b7e2ddba34db18c7d3edb97f8650e84b7c00ee0d",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "ReuseCompactElimination1013.txt"
     },
     "ReuseHeadCorePackedCheck": {
       "source_sha256": "f649333ca8b9c04ad7ccd595835e69b99548e1aa86682b1f3f599ff68580ec74",
       "olean_sha256": "71e1cd9fa45b3f038052754afb317b135bf91cb077eb43259d2894943fb1f16e",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "ReuseHeadCorePackedCheck.txt"
     },
     "ReuseHeadCoreFactorPort": {
       "source_sha256": "8fff87b868c377a672a406f9b63d1836eceb62fa974fe9984f3c577ded36b6f4",
       "olean_sha256": "05da233b6f785de76b2406dff472f88bda3cc372277c679f380e9203e76de24d",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "ReuseHeadCoreFactorPort.txt"
     },
     "ReuseHeadCoreAnchor13_23Input": {
       "source_sha256": "e7a23b0f929bd79bb2d1a6d19440a1ea31058f6bea9e3fd112cc43b341f809f2",
       "olean_sha256": "f4074442063a5e8f233a5f0d63f108b5030bb24982e2136acf01f31323128efa",
       "lean": true,
-      "leanchecker": false
+      "leanchecker": true
     },
     "Unbalanced": {
       "source_sha256": "b2d8a2a633c08ddfe6d5aa406b87fe0b74f5efb9417252345eb1ee9989955f54",

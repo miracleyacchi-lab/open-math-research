@@ -2,6 +2,15 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
+## 正方形H2の行選択とブロック消去
+
+[未完了の61組](finite/pending61.csv) と [既存の対角型証明のシード](finite/inputs.json) を照合し、[61組分の行番号](finite/templates61.json) を保存した。GF(1009) で1,300ブロックを157個のテンプレートに分け、境界小行列157個と共通部分の小行列61個で必要なピボットを確認した。元の証明書の係数と選択行は SHA-256 で照合できる。この計算は外部の有限体計算であり、個別の正則性はまだ Lean の結論に含まれない。
+
+- シードから再計算するには `OPENBLAS_NUM_THREADS=1 python3 -B finite/template_pivots.py build DIR`。記録から復元するには `python3 -B finite/template_pivots.py restore DIR`。両方で同じ JSON 61件を得た。
+- [旧版の専用因子を使う22組](finite/head_schur.json) では、元の専用因子から548個の局所ブロックと22個の共通小行列の行を選んだ。22組は上の61組に含まれる。再計算には `OPENBLAS_NUM_THREADS=1 python3 -B finite/head_schur.py BUILD DIR`、復元には `python3 -B finite/schur_archive.py BUILD DIR` を使う。BUILD は verify.py plan で生成したソースの場所。
+- [HeadSchur](integration/HeadSchur.lean) と [HeadSchurUniform](integration/HeadSchurUniform.lean) は任意の行選択に対して、境界ブロックと Schur 補行列を使う十分条件を証明する。(13,23) の元の h=7 の証明では重複する接空間方程式を取り除き、残余行数を各ブロック55から29へ減らした。正則性の判定に必要な行列は416次が8個と637次が1個。交差部分は既存の Lean 定理を使用。別の対角型 h=5 では312次が1個と325次が1個になる。
+- ファイル中の p は境界用の行、j は残余用の行、e は共通部分の行で、添字は0始まり。e は最初に全共通行、次に各ブロックの残余行を番号順に並べた行列に対するもの。行選択に使った C++ の結果を Lean に公理として与えることはしない。
+
 ## 長方形H2の独立した入口
 
 [StripComplete.lean](integration/StripComplete.lean) の `liftRemaining` は [原稿](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) 第5節の持ち上げを証明した。第6節の `strip_all` は 5≤b<c<2(b−1)、r=⌈3bc/(b+c+1)⌉、26b<15r、4r<7b の全域で、複素テンソルに先立って固定した有限格子上の因子を与える。個別の数値検査は使わない。
