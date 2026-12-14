@@ -39,6 +39,9 @@ def emit(d,w,out):
     finish=closing[closing.index('namespace '):closing.index('theorem verified_')]
     finish+=closing[closing.index('theorem all_cases'):]
     if re.findall(r'· exact verified_(\d+_\d+)',finish)!=keys:raise ValueError('Coverage')
+    names=[BASE if k==ANCHOR else 'SeedGroup'+str(i) for i,k in enumerate(keys)]
+    close=''.join('import '+n+'\n' for n in names)+finish
+    write(out,'SquareAssembly.lean',close)
     final=''.join('import '+n+'\n' for n in dep)+''.join(bodies)+finish
     if re.search(r'\b(sorry|axiom|native_decide|admit|unsafe)\b',final):
         raise ValueError('Incomplete or untrusted declaration')

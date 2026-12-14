@@ -143,5 +143,11 @@ def run():
     raw+=common[common.index('namespace '):common.index('theorem verified_')]
     raw+=common[common.index('theorem all_cases'):]
     receipt(d,w,'SquareEndpoint',raw,keys,env,version)
+    guard=(HERE.parent/'records/integration/square_groups/ReviewSquare.lean').read_text()
+    if not guard.startswith('import SquareAssembly\n'):raise ValueError('Wrong review module')
+    guard=guard.replace('import SquareAssembly\n','import SquareEndpoint\n',1)
+    receipt(d,w,'ReviewSquare',guard,keys,env,version)
+    if (d/'ReviewSquare.log').read_text().count('OMA guard: ok')!=1:
+        raise ValueError('Missing exact square statement guard')
 
 if __name__=='__main__':run()
