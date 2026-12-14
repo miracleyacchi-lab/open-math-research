@@ -1,0 +1,93 @@
+{
+  "scope": "Archived numerical replay progress, not proof of the complete square H2",
+  "run": 49297976543,
+  "source_revision": "4c0b1cafce1bcd08e70842e156055441a8ae5f2f",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6, x86_64-unknown-linux-gnu)",
+  "baseline": {
+    "verified": 566,
+    "pending": 75,
+    "joined_cases": 3,
+    "ready_cases": 40,
+    "number_sources": "73b64580bfd90232e36b4d92438b07444427d63c",
+    "number_receipts": "96250eba86d399729b5772a42fe2bd942d57ce76",
+    "combined": "ac8a420038bd634e832b2f9f2f66d9941b815c70",
+    "seed_sources": "35c8688f96fd8bd2342b544700f6d56d19ed1cd0",
+    "case_receipts": "4d62e679cab61c349ccd90d91018a211346c8e02"
+  },
+  "shards": [
+    {
+      "shard": 0,
+      "job": 151682357703,
+      "artifact": 16767846200,
+      "sha256": "2935b3eeaa450d2dd3685ebfc4cf4cfed728a642d4aae86793f43b1477ee0377",
+      "modules": [
+        "Product23_26_0_border",
+        "Product23_26_0_center",
+        "Unit23_26_b0",
+        "Unit23_26_last",
+        "Unit13_153_b1",
+        "Unit13_153_b5",
+        "Unit13_153_b3",
+        "Unit13_153_b7",
+        "Unit13_153_b4",
+        "Unit13_153_b2",
+        "Unit13_153_b6",
+        "Unit13_153_b0",
+        "Product18_26_0_border",
+        "Product18_26_0_center",
+        "Unit18_26_b0"
+      ]
+    },
+    {
+      "shard": 1,
+      "job": 151682358369,
+      "artifact": 16772120781,
+      "sha256": "c0726ffc6543580cf8134fc7d8c35742229cfcdf1bbd645c6da23e920be555af",
+      "modules": [
+        "Product23_23_0_border",
+        "Unit23_23_b0",
+        "Product23_23_0_center",
+        "Unit23_23_last",
+        "Unit13_258_b0",
+        "Unit13_258_b8",
+        "Unit13_258_b4",
+        "Unit13_258_b1",
+        "Unit13_258_b3",
+        "Unit13_258_b2",
+        "Unit13_258_b7",
+        "Unit13_258_b9",
+        "Unit13_258_b6",
+        "Unit13_258_b5",
+        "Unit13_258_b10",
+        "Unit13_108_b2"
+      ]
+    }
+  ],
+  "shared_helper_olean_sha256": {
+    "NumericRows": "762746c61b7984b0d37604fb5f870adb4cebcb9d5ba0bc519fb7ed701b4a671c",
+    "RectRows": "9addd9234e144fc784141679cd4130492ad3dd0a917d17e6674694a54a411a2e",
+    "ProductWindow": "dbf878801d98f6b32dda1e8f15b6cf0a35d7ccfe895ca9cac3261fae51f7e1d4",
+    "Window": "c718bc9a60df323770d3496418f2cc73bb0c45d90f8d990f0376a67d0784b8a2",
+    "LinearDot": "d718b740d8db0b88d5cd709a63a3cdaacb727acd17d27b8165d2350a64d536ca",
+    "SparseDot": "56676ed60c59f61be1cf714889ef2dcc7cd266bb35b269735eaca5903e33084d",
+    "TreeDot": "1a4a41ea210aafd47d94be9f092c8a78d5f270405e8c7c3a4e4cd657054f3e3b"
+  },
+  "archive_audit": "Both archive digests, exact reconstructed source/compiled object/log/kernel replay hashes, numeric .ok receipts, permitted axiom reports, and shared helper objects checked. The seven helper object hashes match checked.json at source_revision.",
+  "new_ready_cases": [
+    "23_26",
+    "18_26",
+    "23_23",
+    "13_153",
+    "13_108",
+    "13_258"
+  ],
+  "progress": {
+    "numeric_verified": 597,
+    "numeric_pending": 44,
+    "joined_cases": 3,
+    "ready_unjoined_cases": 46,
+    "waiting_unjoined_cases": 12
+  },
+  "limits": "New archive receipts do not replace the 566 pre-existing object files. Before integration verify compatible baseline objects and complete per-case dependency and kernel audits; then independently pass upstream checker. No claim of new joined cases or official acceptance."
+}
