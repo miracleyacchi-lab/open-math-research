@@ -19,9 +19,20 @@ def group(key, i, blocks):
     tag = key if i is None else f'{key}{i}'
     f = f'test{key} concreteWords' + ('' if i is None else f' {i}')
     text = 'import Head13Data\nimport Head13Slices\n' + HEADER
+    if tag=='U0':
+        text = 'import Trial13\n' + text
+    # Evaluate one column per declaration so kernel reduction never has to
+    # normalize 13 products inside a single decision procedure.
     for b in range(blocks):
+        for col in range(13):
+            index = b * 13 + col
+            proof = 'trialU' if tag=='U0' and index==0 else 'by decide +kernel'
+            text += (f'theorem unit{tag}_{index} : '
+                     f'{f} {index}=true := {proof}\n')
         text += (f'theorem col{tag}_{b} : ∀ j : Fin 13, '
-                 f'{f} (finProdFinEquiv (({b} : Fin {blocks}),j))=true := by decide +kernel\n')
+                 f'{f} (finProdFinEquiv (({b} : Fin {blocks}),j))=true := by\n'
+                 '  intro j\n  fin_cases j\n')
+        text += ''.join(f'  · exact unit{tag}_{b*13+j}\n' for j in range(13))
     text += f'theorem done{tag} : Pass (n:={blocks}) ({f}) := by\n  intro b\n  fin_cases b\n'
     text += ''.join(f'  · exact col{tag}_{b}\n' for b in range(blocks))
     text += f'#print axioms done{tag}\nend {NS}\n'
