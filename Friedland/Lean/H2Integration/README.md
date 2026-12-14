@@ -155,3 +155,12 @@ python3 -B records/integration/recheck.py .h2-build
 - [統合用の入口](integration/Joint85.lean) は両親命題の残条件を1つの同値式にまとめる。生成時は正方形と長方形で重複する4区間を SquareNew から1回だけ読み込む。検証状況は checked.json の記載を参照。分割した消去計算を再現するには `python3 -B verify.py segmented --kernel`。これは19組の再検証を含む。
 - [Prefix7](integration/Prefix7.lean) は元の441次の小行列と候補逆行列との積について、先頭24行の全441列を証明する。残り417行と、別の891次・1573次の小行列については、ここでは全行の Lean 検証を主張しない。検査用の入力を作り直すには `OPENBLAS_NUM_THREADS=1 python3 -B verify.py prefix7 --kernel` を使う。
 - [検査時の記録](records/integration/grid_attempts.txt) における Quick7B2 の初回失敗は、空の添字集合 Fin 0 で従属関数を構成する箇所にあった。要素を導入してから空集合の消去を適用し、残りの行の生成にも反映した。
+
+## 第5節で左右の評価行列に移る手順
+
+1. [PathAgreement](integration/PathAgreement.lean) の lift_on_basis により、追加方向については核の基底上で余核に射影した値を照合すればよい。基礎行列を左右いずれかの因子に持つ項は消える。
+2. [PoleBridge](integration/PoleBridge.lean) の normalized_donor_data は、次数4のモニックな節点多項式から、追加の高い節点に対応する列の係数を計算する。two_plus_donors は各群の補助添字集合を変数とし、2極と追加の節点に対応するデータを同じ左の射影で指定する。仮定は節点の非零性・衝突の回避と、群数と追加点数の和が低い群数の2倍以下であることを含む。
+3. [SpectralLine](integration/SpectralLine.lean) は相異なる非零の対角成分から出発する直線上で、任意の非零多項式の零点を避け、対角化できる行列を選ぶ。
+4. [PowerTransfer](integration/PowerTransfer.lean) の perturb_shift は、3項全体の階数の下界を保つ多項式をこの直線上に作る。actual_for_any_shift は、任意のシフト H と固定した左行列3個について、右側の E, HE, H^(t+2)E を用いた和の階数以上を持つ実際の四次式の評価からの行列を得る。H 自体の対角化可能性は仮定しない。検査は `python3 -B verify.py power --kernel` と `python3 -B verify.py agreement --kernel`。
+
+この段階で、追加の各節点を同じ第3極から分離すること、左側と右側を同一の節点で実現すること、対角条件と元の有限格子への接続は区別する必要がある。
