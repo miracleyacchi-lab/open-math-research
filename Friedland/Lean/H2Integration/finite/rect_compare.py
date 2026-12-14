@@ -61,9 +61,18 @@ def reverse(b,c,r):
     return (5*b<3*r and 4*r<7*b and 3*r<4*c and 5*c<4*r and 12*b<=7*r and
             ((d*a<=u*g and a<=g+gcd(a,g)) or (u*g<=d*a and u<=d+gcd(u,d))))
 
+def by_block(b,c,r):
+    if not (26*b<15*r and 4*r<7*b):return False
+    a,g=2*b-r,3*r-5*b
+    def passes(T,p):
+        u,d=p-T,4*T-3*p
+        return (d<=0 or u<=d or (a-g)*d<=p or
+                (d*a<=u*g and a<=g+gcd(a,g)) or (u*g<=d*a and u<=d+gcd(u,d)))
+    return passes(b+1,b+a) and passes(c-b-1,2*r-3*b)
+
 def run(M):
-    total=before=new=extra=left0=leftp=0
-    example=reverse_example=None
+    total=before=new=extra=glued=left0=leftp=0
+    example=reverse_example=glued_example=None
     for b in range(5,M+1):
         for c in range(b+1,2*(b-1)):
             total+=1
@@ -79,14 +88,18 @@ def run(M):
                 assert data['submission_child']==2
                 extra+=1
                 if reverse_example is None:reverse_example=(b,c,r)
+            elif by_block(b,c,r):
+                assert data['submission_child']==2
+                glued+=1
+                if glued_example is None:glued_example=(b,c,r)
             elif data['submission_child']==2:
                 assert 5*b<3*r and 3*r<4*c and 5*c<4*r and r<(7*b-4*r)*(4*c-3*r)
                 left0+=1
             else:
                 assert data['submission_child']==3
                 leftp+=1
-    assert total==before+new+extra+left0+leftp
+    assert total==before+new+extra+glued+left0+leftp
     print('b<=',M,'formats',total,'old tests',before,'additional by upper',new,
-          'additional by reverse',extra,'other zero',left0,'other positive',leftp,'first upper (b,c,r)',example,'first reverse',reverse_example)
+          'additional by reverse',extra,'additional by split',glued,'other zero',left0,'other positive',leftp,'first upper (b,c,r)',example,'first reverse',reverse_example,'first split',glued_example)
 if __name__=='__main__':
     for M in (100,400,1000):run(M)

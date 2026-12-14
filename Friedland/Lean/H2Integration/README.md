@@ -6,7 +6,7 @@
 
 [両方の入口](integration/FriedlandH2.lean) は統合途中の原稿である。[長方形の単一ファイル](combined/RectAll.lean) は同じ定理を読むための連結版。検査したモジュールは [検査結果](records/integration/checked.json) の source_sha256 で識別する。leanchecker は個別の再検査を指す。両方の親定理を無条件に検証した状態には達していない。
 
-- 長方形は [2極の構成](integration/TwoPole.lean) と [適用範囲](integration/ReverseRegion.lean) までモジュール単位で通った。新しい端点は reduced_iff。ResidualZero と正の商の容量超過の場合が残る。
+- 長方形は [2極の構成](integration/TwoPole.lean) と [適用範囲](integration/ReverseRegion.lean) をモジュール単位で検査した。[原稿第6節の分割](integration/PaperSplit.lean) の after_split も Lean を通った。OutsideSplit と正の商の容量超過の場合が残る。
 - 正方形は [66組の添字の一致](records/integration/LegacyTable.txt) が Lean を通った。個々の定理の証明と、それに依存する SquareAll 全体の検査は別に必要となる。
 - [分割候補の原本4件](partial) は固定した公式ツールの静的検査を通った。各第1子に対応する。上流の check-proof で受理された記録ではない。
 
@@ -75,7 +75,7 @@ $A>G>0, B>D>0, A\le 2G$ のとき、[従来の4次式の補間](base/QuarticReal
 
 - $DA\le BG$ かつ $A\le G+\gcd(A,G)$、または $BG\le DA$ かつ $B\le D+\gcd(B,D)$ で成立する。
 - 例として $(b,c)=(21t,28t)$ なら $r=36t$ で $(A,G,B,D)=(6t,3t,8t,4t)$ となる。任意の正整数 $t$ に対する定理 family を参照。
-- [比較](records/integration/rect_compare.txt) の $b\le1000$ では旧十分条件が198,819組、upper が追加148,193組、reverse_bound がさらに1,056組に当たる。
+- [比較](records/integration/rect_compare.txt) の $b\le1000$ では旧十分条件が198,819組、upper が追加148,193組、reverse_bound がさらに1,056組、by_split が追加259組に当たる。
 
 再現用に `python3 -B verify.py reverse --kernel` でこの経路を、`python3 -B verify.py pair --kernel` で統合版を検査できる。pair では SquareNew と RectOpen で重なる有限格子や共通の因子の補題を1回だけ使い、RectBundle を生成する。単一の研究用入口と公式のファイル分割は別に管理している。
 
@@ -98,10 +98,21 @@ test7 は先頭の8行、packet は3つのグリッド全体、combined --row-gr
 
 ### 右逆行列の検査を軽くする変更
 
-[MiniBase](integration/MiniBase.lean) は元のグリッドの行列要素と検査式だけを、係数体と行列のライブラリに依存する形で用意する。最終段階では元の DirectTransfer.surjective が要求する型と一致する必要がある。生成した MiniData7 は元の行列を変更せず、行番号の順列が互いに逆であることと、検査が全行を覆うことを含む。441次の先頭8行について [packet0 の公理](records/integration/MiniRow7B0.txt) を確認した。これだけで441行すべての結論は得られない。
+[MiniBase](integration/MiniBase.lean) は元のグリッドの行列要素と検査式だけを、係数体と行列のライブラリに依存する形で用意する。最終段階では元の DirectTransfer.surjective が要求する型と一致する必要がある。生成した MiniData7 は元の行列を変更せず、行番号の順列が互いに逆であることと、検査が全行を覆うことを含む。441次の先頭8行について [packet0 の公理](records/integration/MiniRow7B0.txt) を確認し、leanchecker でも再検査した。これだけで441行すべての結論は得られない。
 
 [実行の記録](records/integration/grid_attempts.txt) にはメモリ使用量（RssAnon の標本最大値、KiB）と失敗も残す。より大きい2組では見積もり上のメモリを下げるため、候補逆行列の定義を16行ずつに分ける。この2組への適用の成功はまだ確認していない。
 
 ### 長方形の第2段階
 
 [原稿の第3、4節](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) に対応する [SecondaryArithmetic](integration/SecondaryArithmetic.lean) は、同じリポジトリの既存の7補題をそのまま再利用した。未使用の LocalParameters の import だけを必要な Mathlib の import に置き換えた。係数の選択後に必要となる次元、余り、偶奇の計算に限った検証である。再現には `python3 -B verify.py secondary --kernel` を使う。
+
+[HighLow](integration/HighLow.lean) では第4.1、4.2節の反対角線上の和を行列積として計算した。HIGH では添字 $3,4,1$ に、LOW では入れ替えた添字 $2,1,0$ に $P_0,P_1,P_2$ を置く。短い経路で現れる LOW の余分な項を、$P_1=L P_2$ のとき第1の方程式を使って消せることも示した。middle は奇数の場合に加える係数の恒等式である。これは有限の摂動パラメータで最大階数を得る証明、および元の因子に戻す証明とは区別する。
+
+
+### 第6節の分割と検査の再開
+
+[PaperSplit](integration/PaperSplit.lean) では、長方形を幅 $b+1$ と $c-b-1$ に分ける。各ブロックの全射性を別々に立証し、元の SupportedGluing.two_blocks で共通の因子を選ぶ。$(b,c,r)=(94,130,163)$ では、幅95のブロックに119個、幅35のブロックに44個を割り当てる。第3因子を動かす接ベクトルについて、両ブロックは同じ163組の第1・第2因子を使う。
+
+$b\le 1000$ までの比較は定理を使える範囲の例示である。全称命題の証明や達成率の推定には使えない。残りの OutsideSplit と正の商の枝については、紙面上の解析を Lean で証明する必要がある。
+
+`python3 -B verify.py split --kernel` で分割を検査する。大規模な検査には --keep-going を付けると、失敗したファイルに依存しない検査を続行し、失敗と依存先未完了を別に集計する。いずれかが残れば終了コードは非ゼロになる。

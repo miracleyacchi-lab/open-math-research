@@ -142,6 +142,6 @@ theorem high_outside (a m : ℕ) (ha : 14 ≤ a) (hm : a ≤ m)
         'Compression','ActualCauchy','QuarticReal','LeftRead','AtPoint','FitChart',
         'FittedGeneric','CrossOpen','SampleOpen','FitNodes','JointChord','AvoidPoles',
         'SlotLift','FreeSlots','FourierRepair','CauchyInterpolation','Separate',
-        'FullPole','RectFrontier','RectExact','TwoPole','ReverseRegion']
+        'FullPole','RectFrontier','RectExact','TwoPole','ReverseRegion','PaperSplit']
     grouped('RectAll','Mathlib',' '.join(rc))
     grouped('RectBundle','SquareNew BothReductions',' '.join(rc[2:]))
