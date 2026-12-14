@@ -1,0 +1,18 @@
+'RectOfficial.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectOfficial.from_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectOfficial.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+RectOfficial.exact_iff : RectOfficial.H2 ↔ ResearchVerification.Friedland.RectH2.VariableWidth.Remaining
+RectOfficial.from_counts (b c a g u d n : ℕ) (cnt : Fin u → ℕ) (ha : 0 < a) (hg : 0 < g) (hn : 1 ≤ n)
+  (h : ∀ (i : Fin u), cnt i ≤ n) (hb : b = 3 * a + g) (hc : c = 3 * u + d)
+  (hq : ResearchVerification.Friedland.RectH2.expected b c = 5 * a + 2 * g)
+  (hp : ResearchVerification.Friedland.RectH2.expected b c = 4 * u + d) (hleft : a * (n - 1) ≤ g * 2)
+  (hd : ∑ i, cnt i ≤ d) (hr : a * d ≤ ∑ i, min g (a * cnt i) + ResearchVerification.Friedland.RectH2.expected b c) :
+  ResearchVerification.Friedland.RectH2.BoundedWitness b c (ResearchVerification.Friedland.RectH2.expected b c)
+RectOfficial.covered (b c : ℕ) (hb : 5 ≤ b) (hs : b < c) (hc : c < 2 * (b - 1))
+  (h :
+    b ≤ 33 ∨
+      b ≤ 41 ∧ ¬ResearchVerification.Friedland.RectH2.VariableWidth.Hard b c ∨
+        (2 * b - c) ^ 2 ≤ 4 * ResearchVerification.Friedland.RectH2.expected b c ∨
+          (3 * (c - b) + 1) * (c - b - 1) < 4 * b + 12 ∨
+            ResearchVerification.Friedland.RectH2.VariableWidth.Covered b c) :
+  ResearchVerification.Friedland.RectH2.BoundedWitness b c (ResearchVerification.Friedland.RectH2.expected b c)

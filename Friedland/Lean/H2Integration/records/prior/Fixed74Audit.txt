@@ -1,0 +1,71 @@
+'ResearchVerification.Friedland.SquareH2.Fixed74.rank4212' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.SquareH2.Fixed74.rank4212 :
+  ResearchVerification.Friedland.SquareWidthAnchors.BoundedSquare 13 18
+'ResearchVerification.Friedland.SquareH2.Fixed74.wide_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.SquareH2.Fixed74.wide_range (j : Fin 74) :
+  (ResearchVerification.Friedland.SquareH2.Fixed74.pair j).1 *
+        ((ResearchVerification.Friedland.SquareH2.Fixed74.pair j).2 *
+          (ResearchVerification.Friedland.SquareH2.Fixed74.pair j).2) <
+      16777216 ∧
+    ResearchVerification.Friedland.SquareWidthAnchors.expected
+          (ResearchVerification.Friedland.SquareH2.Fixed74.pair j).1
+          (ResearchVerification.Friedland.SquareH2.Fixed74.pair j).2 *
+        ((ResearchVerification.Friedland.SquareH2.Fixed74.pair j).1 +
+          ((ResearchVerification.Friedland.SquareH2.Fixed74.pair j).2 +
+            (ResearchVerification.Friedland.SquareH2.Fixed74.pair j).2)) <
+      16777216
+'ResearchVerification.Friedland.SquareH2.Fixed74.exact_of_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchVerification.Friedland.SquareH2.Fixed74.exact_of_mixed
+  (H :
+    ∀ (j : Fin 74),
+      ResearchVerification.Friedland.SquareWidthAnchors.BoundedSquare
+          (ResearchVerification.Friedland.SquareH2.Fixed74.pair j).1
+          (ResearchVerification.Friedland.SquareH2.Fixed74.pair j).2 ∨
+        ∃ len,
+          0 < len ∧
+            ResearchVerification.Friedland.SquareH2.RowBands.PointChecks
+              (ResearchVerification.Friedland.SquareH2.DiagonalStack.Frozen.atIndex
+                (ResearchVerification.Friedland.SquareH2.RowBands.index
+                  (ResearchVerification.Friedland.SquareH2.Fixed74.pick j)))
+              len) :
+  SquareOfficial.H2
+'ResearchVerification.Friedland.SquareH2.Fixed74.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.SquareH2.Fixed74.exact_iff :
+  SquareOfficial.H2 ↔ ResearchVerification.Friedland.SquareH2.Fixed74.Left
+'ResearchVerification.Friedland.SquareH2.Fixed74.for_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.SquareH2.Fixed74.for_width (a m : ℕ) (ha : 8 ≤ a) (hm : a ≤ m)
+  (h :
+    ∀ (j : Fin 74),
+      SquareOfficial.Used a m (ResearchVerification.Friedland.SquareH2.Fixed74.pick j) →
+        ResearchVerification.Friedland.SquareWidthAnchors.BoundedSquare a
+          (ResearchVerification.Friedland.SquareH2.Fixed74.pair j).2) :
+  ResearchVerification.Friedland.SquareWidthAnchors.BoundedSquare a m
+'ResearchVerification.Friedland.SquareH2.Fixed74.size' depends on axioms: [propext, Quot.sound]
+ResearchVerification.Friedland.SquareH2.Fixed74.size (j : Fin 74) :
+  4335 ≤
+    (ResearchVerification.Friedland.SquareH2.Fixed74.pair j).1 *
+      ((ResearchVerification.Friedland.SquareH2.Fixed74.pair j).2 *
+        (ResearchVerification.Friedland.SquareH2.Fixed74.pair j).2)
+'ResearchVerification.Friedland.SquareH2.Fixed74.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.SquareH2.Fixed74.initial (a m : ℕ) (ha : 8 ≤ a) (hm : a ≤ m)
+  (hs : m < ResearchVerification.Friedland.SquareH2.Fixed74.lower a) :
+  ResearchVerification.Friedland.SquareWidthAnchors.BoundedSquare a m
+'ResearchVerification.Friedland.SquareH2.Fixed74.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.SquareH2.Fixed74.totals :
+  ∑ j,
+        ResearchVerification.Friedland.SquareH2.RowBands.localCount
+          (ResearchVerification.Friedland.SquareH2.Fixed74.pick j) =
+      249 ∧
+    ∑ j,
+        ResearchVerification.Friedland.SquareH2.RowBands.rowCount
+          (ResearchVerification.Friedland.SquareH2.Fixed74.pick j) =
+      123823
+'ResearchVerification.Friedland.SquareH2.Fixed74.exact_of_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchVerification.Friedland.SquareH2.Fixed74.exact_of_all
+  (h : ResearchVerification.Friedland.SquareH2.Fixed74.all = true) : SquareOfficial.H2
+'Friedland.Binary.PivotSteps.append' depends on axioms: [propext]
+'Friedland.Binary.PivotSteps.select' depends on axioms: [propext]

@@ -1,0 +1,43 @@
+'ResearchVerification.Friedland.RectH2.PoleCompression.scale_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.PoleCompression.Twin.independence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.PoleCompression.Twin.weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.PoleCompression.Twin.rank_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchVerification.Friedland.RectH2.PoleCompression.Twin.rank_bound {a g u d k x : ℕ} (hg : a + x ≤ g)
+  (hx : 2 * x ≤ a) (hu : 2 * k ≤ u) (hd : u + k ≤ d) (lam : Fin 3 → ℂ) (hi : Function.Injective lam)
+  (hn : ∀ (i : Fin 3), lam i ≠ 0) :
+  ∃ z,
+    (MvPolynomial.eval z) (ActualGenericCompletion.jointRegular (PoleCompression.paths (Fin u) (Fin d)) lam) ≠ 0 ∧
+      a * u + 2 * (x * k) ≤ (PoleCompression.actualMatrix (PoleCompression.Twin.L a g x) lam z).rank
+'ResearchVerification.Friedland.RectH2.TwinWidth.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.RectH2.TwinWidth.slots {a g u d x k : ℕ} (ha : 0 < a) (hg : a + x ≤ g) (hx : 2 * x ≤ a)
+  (hu : 2 * k ≤ u) (hd : u + k ≤ d) (hr : a * d ≤ a * u + 2 * (x * k) + (4 * u + d)) : JointWitness.SlotData a g u d
+'ResearchVerification.Friedland.RectH2.TwinWidth.by_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.RectH2.TwinWidth.by_test (b c : ℕ) (h : TwinWidth.Test b c) :
+  BoundedWitness b c (expected b c)
+'ResearchVerification.Friedland.RectH2.TwinWidth.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.RectH2.TwinWidth.first : BoundedWitness 43 63 (expected 43 63)
+'ResearchVerification.Friedland.RectH2.TwinWidth.next_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.RectH2.TwinWidth.next_three :
+  BoundedWitness 52 76 (expected 52 76) ∧ BoundedWitness 53 76 (expected 53 76) ∧ BoundedWitness 53 78 (expected 53 78)
+'ResearchVerification.Friedland.RectH2.TwinWidth.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.RectH2.TwinWidth.exact_iff : RectOfficial.H2 ↔ TwinWidth.Remaining
+'ResearchVerification.Friedland.RectH2.TwinWidth.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.RectH2.TwinWidth.balanced (b c : ℕ) (hb : 5 ≤ b) (hs : b < c) (hc : c < 2 * (b - 1))
+  (h₁ : 16 * b ≤ 9 * expected b c) (h₂ : 11 * c ≤ 9 * expected b c) (h₃ : 4 * expected b c ≤ 5 * c) :
+  BoundedWitness b c (expected b c)
+'ResearchVerification.Friedland.RectH2.TwinWidth.multiple_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchVerification.Friedland.RectH2.TwinWidth.multiple_rank (t : ℕ) (ht : 0 < t) :
+  expected (99 * t) (144 * t) = 176 * t
+'ResearchVerification.Friedland.RectH2.TwinWidth.multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchVerification.Friedland.RectH2.TwinWidth.multiples (t : ℕ) (ht : 0 < t) :
+  BoundedWitness (99 * t) (144 * t) (expected (99 * t) (144 * t))
