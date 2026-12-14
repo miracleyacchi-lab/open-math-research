@@ -7,6 +7,7 @@ from pathlib import Path
 from emit_rows import HERE,decode,units,sha
 from compact_units import render as unit
 from sparse_dot import render as sparse_unit
+from linear_dot import render as linear
 from schur_rows import inputs,render as product
 from product_windows import split as split_product
 from windows import split as split_unit
@@ -16,9 +17,23 @@ import json,argparse,re
 def expand(plan,folder,out,expected=None):
     reference=json.loads(expected.read_bytes()) if expected else None
     if reference and reference['plan']!=hashed(plan):raise ValueError('Unrelated plan')
+    lin=expected.with_name('linear_upgrade.json') if expected else None
+    changes={}
+    if lin and lin.is_file():
+        amendments=json.loads(lin.read_bytes())
+        if amendments['new_manifest']==hashed(expected):changes=amendments['changed']
     def variant(n,s,default,split,limits):
         if not reference:return split(s,default) if default else s
         target=reference['modules'][n]['source']
+        if n in changes:
+            change=changes[n]
+            for limit in [0,*limits]:
+                old=split(s,limit) if limit else s
+                if sha(old.encode())!=change['original']:continue
+                out=linear(old,change['mode'])
+                if sha(out.encode())!=target:raise ValueError('Linear product mismatch '+n)
+                return out
+            raise ValueError('Original certificate not reconstructed '+n)
         if sha(s.encode())==target:return s
         for length in limits:
             alt=split(s,length)

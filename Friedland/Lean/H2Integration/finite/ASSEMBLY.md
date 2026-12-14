@@ -83,3 +83,5 @@ python3 -B finite/audit_sparse_upgrade.py "$R" "$ROWS" "$OUT/extra"
 ```
 
 `verify_numbers.py --modules` で個別モジュールを指定できる。同時に複数の検証を行う場合は、各プロセスに別の検証記録の出力先を指定し、同一モジュールを重ねて処理しない。全体の検証記録は処理後に `number_audit.py` で集計する。
+
+さらに `LinearDot.lean` は `ProductWindow` と `Window` を読み込む。疎行列の補題と同様に、検証済みのオブジェクトを ROWS から参照できるようにする。`audit_sparse_upgrade.py` は最新の目録から `linear_upgrade.json` の264個を元に戻し、次に `sparse_upgrade.json` の116個を元に戻す。どちらもハッシュの一致と順方向の再生成を確認する。`expand_numbers.py` の `--expected` には、同じフォルダに両変更記録がある `number_sources.json` を渡す。

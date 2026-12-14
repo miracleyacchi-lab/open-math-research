@@ -70,17 +70,22 @@ def main():
             if not f.exists():
                 data=src.read_bytes()
                 if hashed(src)!=spec['source']:raise ValueError('Source mismatch '+n)
-                with f.open('xb') as dest:dest.write(data)
+                with exclusive(d/(n+'.verify.lock')):
+                    if not f.exists():
+                        with f.open('xb') as dest:dest.write(data)
             if hashed(f)!=spec['source']:raise ValueError('Source mismatch '+n)
             obj,log,replay,ok,built=(f.with_suffix(s) for s in ('.olean','.log','.kernel','.ok','.built'))
             inputs=dict(base)
-            if f.read_bytes().startswith(b'import SparseDot\n'):
-                dot=checked['modules']['SparseDot']
-                ph=hashed(d/'SparseDot.olean')
-                if not dot['leanchecker'] or dot['olean_sha256']!=ph:raise ValueError('SparseDot')
-                inputs['SparseDot']=ph
+            with f.open('rb') as src_file:
+                entry=src_file.readline().strip()
+            for module in ('SparseDot','LinearDot'):
+                if entry!=('import '+module).encode():continue
+                dot=checked['modules'][module]
+                ph=hashed(d/(module+'.olean'))
+                if not dot['leanchecker'] or dot['olean_sha256']!=ph:raise ValueError(module)
+                inputs[module]=ph
             sig=dict(source=spec['source'],version=version,flags=FLAGS,base=inputs)
-            with exclusive(a.lock):
+            with exclusive(a.lock), exclusive(d/(n+'.verify.lock')):
                 if ok.exists():continue
                 print(time.strftime('%T'),k,n,flush=True)
                 old=json.loads(built.read_bytes()) if built.is_file() else None

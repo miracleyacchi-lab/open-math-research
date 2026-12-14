@@ -8,6 +8,12 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def run(catalog,dirs):
     meta=json.loads((catalog/'sparse_upgrade.json').read_bytes())
     src=(catalog/'number_sources.json').read_bytes()
+    path=catalog/"linear_upgrade.json"
+    if path.exists():
+        from linear_dot import restore
+        lin=json.loads(path.read_bytes())
+        src=restore(lin,src,dirs)
+        print("Restored preceding packed proof sources for",lin["module_count"],"modules")
     if sha(src)!=meta['new_manifest']:raise ValueError('Manifest changed')
     old=json.loads(src)
     entries=meta['changed']

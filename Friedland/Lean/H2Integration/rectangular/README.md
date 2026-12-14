@@ -91,3 +91,13 @@ python3 -B rectangular/full_route.py "$UPSTREAM" "$RECT_DRAFTS" "$RESULTS"
 [公式スクリプトの実行記録](root_fault.json) は最初の分割 `R2` の検査。上流の共通祖先 `R1.H2.R2` を構築中に Lean が終了コード137で停止した。スクリプトの終了コードは2、判定は `fault` で、提出原稿の本検査には到達しなかった。
 
 [上流モジュールの再試行](ancestor_retry.json) では、対象の Git blob を照合し、同じ Lean ソースを単一スレッドでビルドした。692秒後に Lake は1、Lean は137で終了した。このモジュールは両 H2 が共有する。研究用の分割検査や、定義だけを転記した環境での合格でこの工程を置き換えない。
+
+### 研究版での分割後の検査
+
+[test_steps.py](test_steps.py) は、本番での上流ビルドが停止しても、分割後の原稿を単独に近い環境で試験できるようにする。最上位では検証済みの `UpBoth` と `BothReductions` を使う。次の段階では親の import を研究用のモジュールに差し替えて、原稿本体、`#oma_guard`、公理と leanchecker の検査を行う。元の上流を読む公式スクリプトの合格とは区別する。
+
+```bash
+python3 -B rectangular/test_steps.py "$WORK" "$RECT_DRAFTS" "$ISOLATED"
+```
+
+標準では分割だけを検査し、`--proofs` を付けた場合に個別の証明原稿も試験する。個別の結果を公式検証の記録に転用しない。
