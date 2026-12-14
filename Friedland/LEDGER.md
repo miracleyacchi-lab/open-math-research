@@ -4252,3 +4252,16 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M・整数格子と監査。** [小格子証明・公式分割DAG](Workstreams/SHARED-GEOMETRY/2026-12-14/astra-ultra-integrated/AUDIT_AND_SMALL_GRID.md)。接空間の所定ランクが既に達成可能なら、各座標最大 ceil((b+c)/2) 個の非負整数候補で達成可能（a≤b≤c）。必要な同次補間と固定商上での1因子ずつの置換を証明。これは全射性そのものの存在を示さない。現地の37還元は代替経路を含み、件数を達成率と見なさない。
 
 **既存Lean記録との区別。** [別統合 35a1f60d](https://github.com/miracleyacchi-lab/open-math-research/blob/35a1f60d4703b052ee71912fd96b897ed020ad5f/Friedland/Lean/H2Integration/README.md) では、長方H2を転記した公式定義と照合でき、無条件 rectangular_h2 と67モジュール・64公理ログの記録がある。今回再実行なし。公式チェッカーは祖先の構築で停止（Lean exit 137）し、公式受理なし。同統合の正方 square_from_compact は61組の仮定が残る。別ルート・別分母の結果を合算しない。[#169348](https://github.com/lefttosolve2/open-math-agents/pull/169348) と [#186426](https://github.com/lefttosolve2/open-math-agents/pull/186426) は還元マージ、[#227367](https://github.com/lefttosolve2/open-math-agents/pull/227367) は未マージ。**O：元予想全体、正方H2の公式検証、長方H2の公式受理と長方H3の任意幅は未完了。今回新規Lean／公式提出なし。**
+
+
+<!-- friedland-rect-h3-arbitrary-target-20261214 -->
+## 2026-12-14 JST — 長方形H3集中：有界な寸法比の全大形式と追加の無限範囲（M/C/O）
+
+[証明原稿一覧](Workstreams/RECT-H3/2026-12-14/astra-ultra-arbitrary-target/README.md)・[検証ログ](Workstreams/RECT-H3/2026-12-14/astra-ultra-arbitrary-target/VERIFICATION.txt)・[ハッシュ](Workstreams/RECT-H3/2026-12-14/astra-ultra-arbitrary-target/SHA256SUMS)。原稿コミット [573d02810b](https://github.com/miracleyacchi-lab/open-math-research/commit/573d02810b68989f8d8e63f48cd7e2c121254819)、研究開始 8c90f442e01f04626716a235d2b2e1dad5826a9b、追記時親 75b3f4d36c0148ac07a3ed1b7393e04a6cdced1b、既存台帳 blob 682c1f72631139be8ffd54ba3d4e6a30a43d9ea5。Astra Ultra 5系統を [RECT-H3](https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3) に限定。前回の全パス監査を継承し、増分・近接論証・Friedland、Abo–Ottaviani–Peterson、BFZ の範囲を確認。正方H2・長方H2の数学的証明は再証明対象外とした。数学的証明と公式受理は区別。全アーカイブの全証明を独立再実行したという意味ではない。
+
+- **M・比率を固定したすべての十分大きい形式。** [低残差の全幅](Workstreams/RECT-H3/2026-12-14/astra-ultra-arbitrary-target/ALL_L_LOW_RESIDUAL.md) と [高残差の同時出力](Workstreams/RECT-H3/2026-12-14/astra-ultra-arbitrary-target/BOUNDED_ASPECT.md) を結合。L=a+b−2、r=ceil(abc/(L+c))、k=floor(r/c)、Δ=ab−r−kL として、k≥294912 かつ k³≥8192L² なら、Δの符号・偶奇・剰余によらず所定点数と整数格子で元の3本の接線腕が全体を張る。ゆえに任意の固定 M≥1 に対し、a が十分大きく c≤Ma の全許容形式を証明。上限は形式の有限リストではない。低残差側は Δ≥3,k≥3Δ で前回の追加条件 2L≤kΔ を除去。k≥72 で Δ≤2 も処理。高残差側は C≥6、L≤Ck、k≥8192C²、k/3<Δ<L。有限検査602,932組は低残差証明の定数照合で、一般の幾何の代替ではない。
+- **M/C・全軸非自明分割の既知障害族。** [適応グラフ条件](Workstreams/RECT-H3/2026-12-14/astra-ultra-arbitrary-target/ADAPTIVE_GRAPH_INCIDENCE.md)：(30j+2,30j+4,40j+6) の全 j≥1。j≥2 は最短軸での一般証明、j=1 は mod 65521 の実際の出力544次小行列の非零証明書。これは所定の独立分割手法への障害であり予想への反例でない。適応条件には Δ/k が非有界の追加族もある。
+- **M・Gale の最初のゼロ切断層。** [混合固有基底](Workstreams/RECT-H3/2026-12-14/astra-ultra-arbitrary-target/HIGH_DEFECT_GALE.md)。別記号 d=ab−r−(a+b−2)=b−1 の層を、a≥5,b≥a+12(a−1) で剰余制限なしに証明。より広い十分条件も記録。a=4 は厳密なH3領域ではこの層が空。整数8040点および2素数の縮約Gale対照は一般証明の代替ではない。
+- **M・奇ブロックの二つの欠位。** [混合丸め込み](Workstreams/RECT-H3/2026-12-14/astra-ultra-arbitrary-target/ODD_BLOCK_PLUS_TWO.md)：奇数 d≥5、n=kd+2≤min(A,B)、t 本の外部第三腕で全体を張るための条件 dt≥dAB−n(A+B+d−2) を必要十分とした。d 奇数≥5、T≥2、(a,b,c)=(d+2,Td,d[T(d−1)−1]) の perfect 無限族に適用。有限体の12対照は補助検査、証明は全パラメータ。
+
+**O.** 上記の合併は任意の許容形式を尽くしていない。特に寸法比 c/a が無制限の領域、k が小さい領域はこれらの追加条件で覆い切れない。条件外は反例ではない。新規Leanカーネル検証・公式提出・公式受理なし。
