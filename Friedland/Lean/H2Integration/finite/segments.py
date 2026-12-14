@@ -13,12 +13,22 @@ def segment(src,step=410):
         setup='''open Clip16
 def mask := geometric 2640 2170
 def q := mark (row 11 16 16 P) 688 2279 tail
-def startRow (i : ℕ) := clip (row 11 16 16 P (((sel >>> (12*i))%4096)%2967))
-def z0 : State :=
-  (groupRows 2640 35 startRow 62 0 &&& (mask * keep 2640 (clip q)), ops, clip q)
+def initial (p : Array Point) (v c u : ℕ) : State :=
+  let f := row 11 16 16 p
+  let m := mark f 688 2279 v
+  let g := fun i => clip (f (((c >>> (12*i))%4096)%2967))
+  (groupRows 2640 35 g 62 0 &&& (mask * keep 2640 (clip m)),u,clip m)
+def z0 := initial P tail sel ops
 theorem covered : marked q=true := by decide +kernel
 '''
-        first='  apply Bool.and_eq_true_iff.mpr\n  refine ⟨covered,?_⟩\n'
+        setup+='''theorem doneClip (p : Array Point) (v c u : ℕ)
+    (hm : marked (mark (row 11 16 16 p) 688 2279 v)=true)
+    (h : pass 2640 mask 2170 (initial p v c u)=true) :
+    Clip16.test p v c u=true := by
+  unfold Clip16.test
+  exact Bool.and_eq_true_iff.mpr ⟨hm,h⟩
+'''
+        first='  apply doneClip P tail sel ops covered\n'
     elif proposition.startswith('trimmed'):
         a,b,c,r,s,count=map(int,re.findall(r'\d+',proposition))
         w=a*b*c
@@ -28,7 +38,16 @@ def pivotRow := row {a} {b} {c} P
 def q := mark pivotRow {r*d-s*d} {s*d} tail
 def z0 : State := (groupRows {w} {d} pivotRow {s} 0 &&& (mask * keep {w} q),ops,q)
 '''
-        first='  apply Bool.and_eq_true_iff.mpr\n  refine ⟨by decide,?_⟩\n'
+        setup+=f'''theorem doneTrim (p : Array Point) (v u : ℕ)
+    (h : pass {w} mask {count}
+      (groupRows {w} {d} (row {a} {b} {c} p) {s} 0 &&&
+        (mask * keep {w} (mark (row {a} {b} {c} p) {r*d-s*d} {s*d} v)),u,
+          mark (row {a} {b} {c} p) {r*d-s*d} {s*d} v)=true) :
+    trimmed {a} {b} {c} {r} p {s} v {count} u=true := by
+  unfold trimmed
+  exact Bool.and_eq_true_iff.mpr ⟨by decide,h⟩
+'''
+        first='  apply doneTrim P tail ops\n'
     elif proposition.startswith('selected'):
         a,b,c,r,s,k,l=map(int,re.findall(r'\d+',proposition))
         w=a*b*c

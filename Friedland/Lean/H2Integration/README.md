@@ -7,10 +7,10 @@
 [両方の入口](integration/FriedlandH2.lean) は統合途中の原稿である。[長方形の単一ファイル](combined/RectAll.lean) は同じ定理を読むための連結版。検査したモジュールは [検査結果](records/integration/checked.json) の source_sha256 で識別する。leanchecker は個別の再検査を指す。両方の親定理を無条件に検証した状態には達していない。
 
 - 長方形は [2極の構成](integration/TwoPole.lean) と [適用範囲](integration/ReverseRegion.lean) をモジュール単位で検査した。[原稿第6節の分割](integration/PaperSplit.lean) の after_split と [第3～4節の補題の連結版](combined/Secondary.lean) は Lean と leanchecker を通った。OutsideSplit と正の商の容量超過の場合が残る。
-- 正方形は [66組の添字の一致](records/integration/LegacyTable.txt) と [先頭24行の積](integration/Prefix7.lean) が Lean と leanchecker を通った。個々の定理の証明と、それに依存する SquareAll 全体の検査は別に必要となる。
+- 正方形は [Finite85](integration/Finite85.lean) の finite85 が公式の親命題を19組、45組、21組の検証に帰着する。逆向きも証明した。再検査は `python3 -B verify.py finite85 --kernel`。さらに [66組の添字の一致](records/integration/LegacyTable.txt) と [先頭24行の積](integration/Prefix7.lean) が Lean と leanchecker を通った。個々の定理の証明と、それに依存する SquareAll 全体の検査は別に必要となる。
 - [分割候補の原本4件](partial) は固定した公式ツールの静的検査を通った。各第1子に対応する。上流の check-proof で受理された記録ではない。祖先モジュールを含む検査では、親より前の OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2 で終了コード137が記録されている。
 
-[固定した検査コード](https://github.com/lefttosolve2/open-math-agents/blob/4a1e3de93ad59298bf613d82bd2a2cd660dd66c1/tools/lint.py#L857-L872) の標準上限は512 KiB。問題ごとに例外指定があり得る。閲覧用の RectAll は868,650バイトで標準上限を超える。研究版では入口をまとめ、提出候補は個別に検査する。
+[固定した検査コード](https://github.com/lefttosolve2/open-math-agents/blob/4a1e3de93ad59298bf613d82bd2a2cd660dd66c1/tools/lint.py#L857-L872) の標準上限は512 KiB。問題ごとに例外指定があり得る。閲覧用の RectAll は879,698バイトで標準上限を超える。研究版では入口をまとめ、提出候補は個別に検査する。
 
 ## 長方形
 
@@ -144,5 +144,7 @@ python3 -B records/integration/recheck.py .h2-build
 - [第3～4節の連結版](combined/Secondary.lean) には次元の算術、核の制限、係数の選択、反対角線上の和をまとめた。[Contraction](integration/Contraction.lean) は主方程式 $A$ に $C$ を加えたときの階数増分を、$C$ を $\ker A$ に制限した写像の階数として示す。[MiddleChoice](integration/MiddleChoice.lean) は $\dim\ker A=\kappa$、$\dim\ker(A|_{\ker C})=\max(0,\kappa-N)$ のとき、任意の $w\le N$ について係数を選び $\min(\kappa,w)$ だけ階数を増やす。構造付き階数と摂動については次項のとおり。
 - [FourierRepair](current/FourierRepair.lean) の joint_rank と specialize_template は既存の証明である。[ChainCore](combined/ChainCore.lean) の both_orientations はこれを用い、同じパラメータで HIGH・LOW について任意の $t\ge3$ と有限個の禁止値に対し、反対角線和の階数 $\min((h+k)n,hn+2hw+ew)$ を実現する。$e\le1$, $k,w>0$, $11k<3(2h+e)$, $11w<3n$ が必要。$t=3,4$ の補正も含む。projected_transfer は一次変分の射影への因数分解と次元の等式から元の摂動の最大階数を導く。これらの仮定を実際の経路と因子について示して第5節と接続する必要がある。再検査は `python3 -B verify.py chain --kernel`。
 - [Axes](base/Axes.lean) の from24 は $24\le a\le m$、far は $21\le a,2a\le m$ を扱う。旧証明の消去計算が大きい4組では [segments.py](finite/segments.py) が元のピボット列を複数の区間に分割する。中間状態の候補は各区間で Lean が照合する。生成と照合の成否は区別し、成功したモジュールのみを記録する。
+- [反対角線射影](integration/AntiProject.lean) と [経路行列](integration/PathProjection.lean) では既存の [RectOpen](base/RectOpen.lean) から PathPencil、CanonicalMatrix、PathDimensions の節をそのまま抽出して CorePath を検証する。[余核](integration/PathCoker.lean) の diag_exact は全交代和を並べた写像の核が元の経路行列の像に一致することを示し、diag_right_inverse がその全射性を保証する。[射影の係数](integration/PathEntries.lean) は HIGH・LOW の物理的な左右の順を保ち、長・短・中間の各ブロックごとに核の端点からの寄与を計算する。再検査は `python3 -B verify.py paths --kernel`。
+- [統合用の入口](integration/Joint85.lean) は両親命題の残条件を1つの同値式にまとめる。生成時は正方形と長方形で重複する4区間を SquareNew から1回だけ読み込む。検証状況は checked.json の記載を参照。分割した消去計算を再現するには `python3 -B verify.py segmented --kernel`。これは19組の再検証を含む。
 - [Prefix7](integration/Prefix7.lean) は元の441次の小行列と候補逆行列との積について、先頭24行の全441列を証明する。残り417行と、別の891次・1573次の小行列については、ここでは全行の Lean 検証を主張しない。検査用の入力を作り直すには `OPENBLAS_NUM_THREADS=1 python3 -B verify.py prefix7 --kernel` を使う。
 - [検査時の記録](records/integration/grid_attempts.txt) における Quick7B2 の初回失敗は、空の添字集合 Fin 0 で従属関数を構成する箇所にあった。要素を導入してから空集合の消去を適用し、残りの行の生成にも反映した。

@@ -20250,3 +20250,293 @@ end
 end ResearchVerification.Friedland.RectH2.Chain
 
 end
+
+section
+/- AntiProject.lean -/
+/-! The projection on a path block before any change of basis. -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open FourierMatching Finset
+noncomputable section
+def pathImage (X : ℕ → ℕ → ℂ) (i j : ℕ) :=
+  X i j + if j=0 then 0 else X (i+1) (j-1)
+def projectAt (d : ℕ) (Y : ℕ → ℕ → ℂ) :=
+  ∑ i ∈ range (d+1), (-1:ℂ)^i * Y i (d-i)
+
+theorem project_at_congr {d : ℕ} {Y Z : ℕ → ℕ → ℂ}
+    (h : ∀ i j, i+j=d → Y i j=Z i j) :
+    projectAt d Y=projectAt d Z := by
+  apply sum_congr rfl
+  intro i hi
+  rw [h i (d-i) (by have := mem_range.mp hi; omega)]
+
+theorem project_at_path (d : ℕ) (X : ℕ → ℕ → ℂ) :
+    projectAt d (pathImage X)=X 0 d := by
+  let f (i : ℕ) := if i≤d then (-1:ℂ)^i * X i (d-i) else 0
+  calc
+    projectAt d (pathImage X) = ∑ i ∈ range (d+1), (f i - f (i+1)) := by
+      apply sum_congr rfl
+      intro i hi
+      have hi' : i≤d := by have := mem_range.mp hi; omega
+      simp only [pathImage, f, if_pos hi']
+      by_cases he : i=d
+      · subst i; simp
+      rw [if_neg (show d-i≠0 by omega), if_pos (show i+1≤d by omega),
+          show d-i-1=d-(i+1) by omega, pow_succ]
+      ring
+    _ = X 0 d := by
+      rw [sum_range_sub']
+      simp [f]
+
+def endpointRepair (t : ℕ) (C V : ℕ → ℂ) (v : ℂ) (i j : ℕ) :=
+  ((-1:ℂ)^(i+t)*C i) * v * V j
+
+theorem project_endpoint (t d : ℕ) (C V : ℕ → ℂ) (x : ℂ) :
+    projectAt d (endpointRepair t C V ((-1:ℂ)^t*x))=anti d C V * x := by
+  unfold projectAt anti
+  rw [sum_mul]
+  apply sum_congr rfl
+  intro i _
+  have h (j : ℕ) : (-1:ℂ)^j * (-1:ℂ)^j=1 := by
+    rw [← mul_pow]; simp
+  unfold endpointRepair
+  rw [pow_add]
+  calc
+    _ = ((-1:ℂ)^i*(-1:ℂ)^i)*((-1:ℂ)^t*(-1:ℂ)^t)*(C i * V (d-i) * x) := by ring
+    _ = _ := by rw [h,h];ring
+
+theorem anti_swap (d : ℕ) (C V : ℕ → ℂ) : anti d C V=anti d V C := by
+  unfold anti
+  rw [← sum_range_reflect (fun i => C i * V (d-i)) (d+1)]
+  apply sum_congr rfl
+  intro i hi
+  have := mem_range.mp hi
+  rw [show d+1-1-i=d-i by omega,show d-(d-i)=i by omega,mul_comm]
+#print axioms project_at_path
+#print axioms project_endpoint
+#print axioms anti_swap
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end
+
+section
+/- PathProjection.lean -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open FourierMatching CanonicalMatrix PathPencil PathDimensions LinearMap Finset
+noncomputable section
+set_option maxHeartbeats 1200000
+variable {l s d t : ℕ}
+def zeroOut (Y : Out l s → ℂ) (i j : ℕ) :=
+  if hi : i< l then if hj : j≤ s then Y (⟨i,hi⟩,⟨j,by omega⟩) else 0 else 0
+
+def readDiag (l s d : ℕ) : (Out l s → ℂ) →ₗ[ℂ] ℂ where
+  toFun Y := projectAt d (zeroOut Y)
+  map_add' Y Z := by
+    have h i j : zeroOut (Y+Z) i j=zeroOut Y i j+zeroOut Z i j := by
+      simp only [zeroOut];split_ifs <;> simp
+    simp only [projectAt,h,mul_add,sum_add_distrib]
+  map_smul' a Y := by
+    have h i j : zeroOut (a • Y) i j=a*zeroOut Y i j := by
+      simp only [zeroOut];split_ifs <;> simp
+    simp only [projectAt,h,RingHom.id_apply,smul_eq_mul,mul_sum]
+    apply sum_congr rfl
+    intros
+    ring
+
+theorem read_kills (hs : s≤ d) (hl : d< l) :
+    (readDiag l s d).comp (pair l s).mulVecLin=0 := by
+  apply LinearMap.ext
+  intro X
+  change projectAt d (zeroOut ((pair l s).mulVec X))=0
+  calc
+    _ = projectAt d (pathImage (pad l s X)) := by
+      apply project_at_congr
+      intro i j hij
+      have hi : i< l := by omega
+      unfold zeroOut
+      rw [dif_pos hi]
+      by_cases hj : j≤ s
+      · rw [dif_pos hj,action];rfl
+      rw [dif_neg hj,pathImage,if_neg (show j≠0 by omega)]
+      rw [pad_supported l s X i j (Or.inr (by omega)),
+          pad_supported l s X (i+1) (j-1) (Or.inr (by omega)),zero_add]
+    _ = 0 := (project_at_path d (pad l s X)).trans
+      (pad_supported l s X 0 d (Or.inr hs))
+
+def gapOne (t : ℕ) : ℂ →ₗ[ℂ] ker (pair t (t+1)).mulVecLin :=
+  (toKernel t (t+1)).comp (LinearMap.pi fun _ => LinearMap.id)
+theorem endpoint_values (x : ℂ) (j : Fin (t+1)) :
+    (gapOne t x).val (Fin.last t,j)=if j.val=0 then (-1:ℂ)^t*x else 0 := by
+  change lift t (t+1) (fun _ => x) t j.val = _
+  unfold lift paddedParameter
+  by_cases h : j.val=0
+  · simp [h]
+  simp [h]
+
+def deltaBlock (l s t : ℕ) (C V : ℕ → ℂ) :
+    (In t (t+1) → ℂ) →ₗ[ℂ] (Out l s → ℂ) where
+  toFun X u := endpointRepair t C V (X (Fin.last t,0)) u.1.val u.2.val
+  map_add' X Y := by
+    funext u
+    simp only [Pi.add_apply, endpointRepair]; ring
+  map_smul' a X := by
+    funext u
+    simp only [Pi.smul_apply,RingHom.id_apply,smul_eq_mul,endpointRepair];ring
+
+theorem projected_delta (hl : d< l) (t : ℕ) (C V : ℕ → ℂ)
+    (hV : ∀ j, s< j → V j=0) (x : ℂ) :
+    readDiag l s d (deltaBlock l s t C V (gapOne t x).val)=anti d C V*x := by
+  change projectAt d (zeroOut _) = _
+  refine Eq.trans (project_at_congr ?_) (project_endpoint t d C V x)
+  intro i j hij
+  unfold zeroOut
+  rw [dif_pos (show i< l by omega)]
+  by_cases hj : j≤ s
+  · rw [dif_pos hj]
+    change endpointRepair t C V ((gapOne t x).val (Fin.last t,0)) i j = _
+    simp [endpoint_values]
+  rw [dif_neg hj,endpointRepair,hV j (by omega),mul_zero]
+
+#print axioms read_kills
+#print axioms endpoint_values
+#print axioms projected_delta
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end
+
+section
+/- PathEntries.lean -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open FourierMatching CanonicalMatrix PathPencil LinearMap Finset
+noncomputable section
+set_option maxHeartbeats 1500000
+
+/-- Physical order is always left endpoint, right terminal column. -/
+def sample (l s t d : ℕ) (C V : ℕ → ℂ) (x : ℂ) :=
+  readDiag l s d (deltaBlock l s t C V (gapOne t x).val)
+
+theorem sample_sum {ι : Type} [Fintype ι] {l s d : ℕ}
+    (hl : d< l) (t : ℕ) (C V : ι → ℕ → ℂ) (hV : ∀ a j, s< j → V a j=0)
+    (x : ι → ℂ) :
+    readDiag l s d (∑ a, deltaBlock l s t (C a) (V a) (gapOne t (x a)).val)=
+      ∑ a, anti d (C a) (V a)*x a := by
+  rw [map_sum]
+  exact sum_congr rfl fun a _ => projected_delta hl t _ _ (hV a) _
+
+def longSample (low : Bool) (t : ℕ) (a b c z x : ℂ) :=
+  if low then sample t (t-1) t (t-1) (lowC t z) (lowV a b c) x
+  else sample (t+2) (t+1) t (t+1) (highC a b c) (highV t z) x
+
+def shortSample (low second : Bool) (t : ℕ) (a b c ε x y z u : ℂ) :=
+  if low then sample (t+1) (t-1) t (if second then t else t-1)
+    (tailV t a b c ε) (lowV x y z) u
+  else sample (t+2) t t (if second then t+1 else t) (highC x y z) (tailV t a b c ε) u
+
+def middleSample (low : Bool) (t : ℕ) (a b c ε z u : ℂ) :=
+  if low then sample (t+1) t t t (tailV t a b c ε) (pulse t z) u
+  else sample (t+1) t t t (pulse t z) (tailV t a b c ε) u
+
+theorem low_support (t : ℕ) (ht : 3≤ t) (x y z : ℂ) (j : ℕ) (hj : t-1< j) :
+    lowV x y z j=0 := by
+  simp [lowV,pulse,show j≠2 by omega,show j≠1 by omega,show j≠0 by omega]
+theorem tail_support (t : ℕ) (a b c ε : ℂ) (j : ℕ) (hj : t< j) :
+    tailV t a b c ε j=0 := by
+  simp [tailV,pulse,show j≠t-1 by omega,show j≠t by omega,show j≠0 by omega]
+
+theorem long_sample (low : Bool) (t : ℕ) (ht : 3≤ t) (a b c z x : ℂ) :
+    longSample low t a b c z x=longEntry low t a b c z*x := by
+  cases low <;> simp only [longSample, Bool.false_eq_true,if_false,if_true,sample,longEntry]
+  · apply projected_delta (by omega)
+    intro j hj
+    simp [highV,pulse,show j≠t-2 by omega,show j≠t-3 by omega,show j≠t by omega]
+  · rw [anti_swap]
+    exact projected_delta (by omega) t _ _ (low_support t ht a b c) x
+
+theorem short_sample (low second : Bool) (t : ℕ) (ht : 3≤ t) (a b c ε x y z u : ℂ) :
+    shortSample low second t a b c ε x y z u=shortEntry low second t a b c ε x y z*u := by
+  cases low <;> simp only [shortSample, Bool.false_eq_true,if_false,if_true,sample,shortEntry]
+  · exact projected_delta (by split <;> omega) t _ _ (tail_support t a b c ε) u
+  · rw [anti_swap]
+    exact projected_delta (by split <;> omega) t _ _ (low_support t ht x y z) u
+
+theorem middle_sample (low : Bool) (t : ℕ) (a b c ε z u : ℂ) :
+    middleSample low t a b c ε z u=anti t (pulse t z) (tailV t a b c ε)*u := by
+  cases low <;> simp only [middleSample, Bool.false_eq_true,if_false,if_true,sample]
+  · exact projected_delta (by omega) t _ _ (tail_support t a b c ε) u
+  · rw [anti_swap]
+    apply projected_delta (by omega)
+    intro j hj
+    simp [pulse,show j≠t by omega]
+
+#print axioms sample_sum
+#print axioms long_sample
+#print axioms short_sample
+#print axioms middle_sample
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end
+
+section
+/- PathCoker.lean -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open FourierMatching CanonicalMatrix PathDimensions Module LinearMap Finset
+noncomputable section
+set_option maxHeartbeats 1500000
+
+def allDiag (l s : ℕ) : (Out l s → ℂ) →ₗ[ℂ] (Fin (l-s) → ℂ) :=
+  LinearMap.pi fun j => readDiag l s (s+j.val)
+
+def firstColumn (l s : ℕ) (z : Fin (l-s) → ℂ) (q : Out l s) :=
+  if h : s ≤ q.1.val ∧ q.2.val=0 then
+    (-1:ℂ)^q.1.val * z ⟨q.1.val-s,by omega⟩ else 0
+
+theorem diag_right_inverse (l s : ℕ) (z : Fin (l-s) → ℂ) :
+    allDiag l s (firstColumn l s z)=z := by
+  funext j
+  let d := s+j.val
+  have hd : d < l := by unfold d; omega
+  have hs : s≤d := by unfold d; omega
+  change projectAt d (zeroOut (firstColumn l s z))=z j
+  unfold projectAt
+  rw [sum_eq_single d]
+  · rw [Nat.sub_self,zeroOut,dif_pos hd,dif_pos (Nat.zero_le _)]
+    have hh : (⟨d-s,by omega⟩ : Fin (l-s))=j := Fin.ext (show d-s=j.val by unfold d;omega)
+    simp only [firstColumn,hs, and_self,dif_pos trivial,hh]
+    rw [← mul_assoc,← mul_pow];simp
+  · intro i hi hn
+    have hi' := mem_range.mp hi
+    rw [zeroOut,dif_pos (show i < l by omega)]
+    by_cases h : d-i ≤ s
+    · rw [dif_pos h]
+      simp [firstColumn,show d-i≠0 by omega]
+    rw [dif_neg h,mul_zero]
+  · simp
+
+theorem diag_exact (l s : ℕ) :
+    LinearMap.range (pair l s).mulVecLin=ker (allDiag l s) := by
+  have ha : Function.Surjective (allDiag l s) := fun z => ⟨_,diag_right_inverse l s z⟩
+  have sub : LinearMap.range (pair l s).mulVecLin ≤ ker (allDiag l s) := by
+    rintro _ ⟨x,rfl⟩
+    rw [mem_ker]
+    funext j
+    have h := read_kills (l:=l) (s:=s) (d:=s+j.val) (by omega) (by omega)
+    exact DFunLike.congr_fun h x
+  apply Submodule.eq_of_le_of_finrank_eq sub
+  have h := finrank_range_add_finrank_ker (pair l s).mulVecLin
+  have h' := finrank_range_add_finrank_ker (allDiag l s)
+  rw [kernel_dimension] at h
+  rw [range_eq_top.mpr ha,finrank_top] at h'
+  simp only [In,Out,finrank_fintype_fun_eq_card,Fintype.card_prod,Fintype.card_fin] at h h'
+  rw [Nat.add_mul,one_mul] at h
+  rw [Nat.mul_add,mul_one] at h'
+  have arithmetic (R K : ℕ) (u : R+(s-l)=l*s+s) (v : l-s+K=l*s+l) : R=K := by omega
+  exact arithmetic _ _ h h'
+
+#print axioms diag_right_inverse
+#print axioms diag_exact
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end

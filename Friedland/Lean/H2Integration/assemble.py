@@ -83,6 +83,10 @@ if __name__=='__main__':
     assert len(found)==33,len(found)
     old+='end '+ns+'\n'
     (out/'ArchivedProofs.lean').write_text(old)
+    segmented=old
+    for name in ('CheckClip','ArchivedDiag2548','ArchivedDiag2560','ArchivedMinor2744'):
+        segmented=segmented.replace('import '+name+'\n','import Part'+name+'\n')
+    (out/'SegmentedProofs.lean').write_text(segmented)
     # Each reference also has a kernel proof of equality with the original pair.
     dispatch=header('JoinedCoverage')
     dispatch+='namespace '+ns+'\nopen SquareWidthAnchors Additional\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\n'
@@ -138,6 +142,9 @@ theorem high_outside (a m : ℕ) (ha : 14 ≤ a) (hm : a ≤ m)
 """
     (out/'SquareFrontier.lean').write_text(final+'end '+ns+'\n')
 
+    (out/'SegmentedFrontier.lean').write_text(
+        (out/'SquareFrontier.lean').read_text().replace('import ArchivedProofs','import SegmentedProofs'))
+
     # A standalone reading and compilation unit for the rectangular proof.
     # The official export is subject to its own per-file checks.
     rc=['UpBoth','BothReductions','RectOpen','OpenCheck',
@@ -153,6 +160,20 @@ theorem high_outside (a m : ℕ) (ha : 14 ≤ a) (hm : a ≤ m)
     # hypotheses can be proved. No use of them as an axiom in after_split.
     chain=['AntiPrimary','AntiShort','AntiCorrect','AntiSpecialize','AntiRank']
     grouped('ChainCore','FourierRepair',' '.join(chain))
-    rc.extend(secondary+chain)
+    # Use the original finite pair and theorems, with only their required imports.
+    path=read('RectOpen')
+    first='section\nnamespace ResearchVerification.Friedland.RectH2.PathPencil\n'
+    last='end ResearchVerification.Friedland.RectH2.PathDimensions\nend\n'
+    assert path.count(first)==path.count(last)==1
+    core=path[path.index(first):path.index(last)+len(last)]
+    (out/'CorePath.lean').write_text('import AntiProject\n'+core+body('PathProjection'))
+    rc.extend(secondary+chain+['AntiProject','PathProjection','PathEntries','PathCoker'])
     grouped('RectAll','Mathlib',' '.join(rc))
     grouped('RectBundle','SquareNew BothReductions',' '.join(rc[2:]))
+
+    # The joined module imports SquareNew's shared sections once.
+    bundle=(out/'RectBundle.lean').read_text()
+    def boundary(name):
+        return bundle.index('section\n/- '+name+'.lean -/')
+    shared=bundle[:boundary('FourierRepair')]+bundle[boundary('Separate'):boundary('SecondaryArithmetic')]
+    (out/'SharedRect.lean').write_text('import CauchyInterpolation\n'+shared)
