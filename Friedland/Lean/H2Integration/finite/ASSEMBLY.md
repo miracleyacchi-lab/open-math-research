@@ -85,3 +85,11 @@ python3 -B finite/audit_sparse_upgrade.py "$R" "$ROWS" "$OUT/extra"
 `verify_numbers.py --modules` で個別モジュールを指定できる。同時に複数の検証を行う場合は、各プロセスに別の検証記録の出力先を指定し、同一モジュールを重ねて処理しない。全体の検証記録は処理後に `number_audit.py` で集計する。
 
 さらに `LinearDot.lean` は `ProductWindow` と `Window` を読み込む。疎行列の補題と同様に、検証済みのオブジェクトを ROWS から参照できるようにする。`audit_sparse_upgrade.py` は最新の目録から `linear_upgrade.json` の264個を元に戻し、次に `sparse_upgrade.json` の116個を元に戻す。どちらもハッシュの一致と順方向の再生成を確認する。`expand_numbers.py` の `--expected` には、同じフォルダに両変更記録がある `number_sources.json` を渡す。
+
+`TreeDot.lean` は `SparseDot` と `LinearDot` が必要である。最新の目録では、`tree_upgrade.json` の115個を元に戻した後に、残りの変更記録を逆順で適用して原稿を照合する。数値検査の再開時には、この3つの共通オブジェクトの SHA-256 も確認する。
+
+### パネル行の照合
+
+[PanelWalk.lean](../integration/PanelWalk.lean) はラベルと対応する二つの行を同時に読み取り、任意の有限添字に同じ述語が成り立つことを導く。既定値も `Array` の元の式に合わせる。`PanelWalk` をビルドし、`group_cases.py` に `--walk` を付けて新規の組に適用する。検査済みの組は保存したソースに応じて元の生成方法を用いる。途中で leanchecker が終了した場合、`*.elaborated.json` の各ハッシュが一致したときだけ、公理監査をやり直した上でカーネル検査を再開する。`*.group.json` はカーネルの検査まで成功した場合に限り作る。
+
+共通依存のうち Lean 環境での再検査しか記録されていないものは、[replay_panel.py](../records/integration/replay_panel.py) を使って標準の leanchecker で再検査できる。`--plan` は対象を列挙する。実行時はソース、オブジェクト、Lean の版、呼び出した対象名と出力を照合する。バッチで一件でも失敗した場合はそのバッチを合格として記録しない。

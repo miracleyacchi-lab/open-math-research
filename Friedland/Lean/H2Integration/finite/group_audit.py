@@ -58,7 +58,8 @@ def audit(d,w,catalog,need):
         if not ks or set(ks)&seen or len(set(ks))!=len(ks):raise ValueError(receipt)
         name=BASE if ks==[ANCHOR] else 'SeedGroup'+'_'.join(str(keys.index(k)) for k in ks)
         if receipt.name!=name+'.group.json':raise ValueError(receipt)
-        src=bundle(d,ANCHOR,w) if name==BASE else grouped(d,w,ks)
+        walk='import PanelWalk\n' in (d/(name+'.lean')).read_text()
+        src=bundle(d,ANCHOR,w) if name==BASE else grouped(d,w,ks,walk)
         log=validate(name,ks,src)
         for k in ks:
             i=keys.index(k)

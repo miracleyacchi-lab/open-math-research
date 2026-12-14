@@ -10,7 +10,7 @@ from weight_source import render
 from closing_source import build
 from finish_square import formats,check_table
 
-def bundle(d,k,numeric):
+def bundle(d,k,numeric,walk=False):
     keys,tab=formats()
     check_table(d,tab)
     i=keys.index(k)
@@ -23,7 +23,11 @@ def bundle(d,k,numeric):
         s=d/(m+'.lean')
         return s.read_text()
     pieces=[(m,proj(m)) for m in projs]
-    pieces+=list(source(k,rec,prior))
+    panels=list(source(k,rec,prior))
+    if walk:
+        from panel_walk import transform
+        panels=[(name,transform(text,rec['case'],i)) for i,(name,text) in enumerate(panels)]
+    pieces+=panels
     pieces+=[('Weight'+k,render(k,rec,core,prior)),('Close'+k,build(k,rec,core,numeric))]
     inside={m for m,_ in pieces}
     out='';deps=[]

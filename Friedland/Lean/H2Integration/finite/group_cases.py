@@ -23,13 +23,13 @@ def shared(d):
                   if not l.startswith('import ')).strip()+'\nend\n'
                   for m in ['WeightProof','SeedRecord','SeedClosing'])
 
-def grouped(d,w,keys):
+def grouped(d,w,keys,walk=False):
     if not keys or len(set(keys))!=len(keys) or ANCHOR in keys:raise ValueError(keys)
     deps=[BASE]
     body=[]
     common=shared(d)
     for k in keys:
-        imports,s=separate(bundle(d,k,w))
+        imports,s=separate(bundle(d,k,w,walk=True) if walk else bundle(d,k,w))
         if not s.startswith(common):raise ValueError('Changed common declarations '+k)
         for n in imports:
             if n!='PanelSound' and n not in deps:deps.append(n)
@@ -75,11 +75,17 @@ def receipt(d,w,name,raw,keys,env,version,bootstrap=False):
             return
         raise ValueError('Stale receipt '+name)
     if not f.exists():f.write_text(raw)
+    partial=d/(name+'.elaborated.json')
+    def stage():
+        return dict(inputs=sig,outputs={k:hashed(paths[k]) for k in ['source','olean','axioms']})
     if bootstrap:
         if name!=BASE:raise ValueError(name)
         ok=d/(name+'.passed')
         if ok.read_text()!=''.join(hashed(paths[k])+'  '+paths[k].name+'\n' for k in ['source','olean','axioms']):
             raise ValueError('Missing or stale initial check')
+    elif partial.is_file():
+        if json.loads(partial.read_bytes())!=stage():raise ValueError('Stale elaboration '+name)
+        print('Reused strict Lean',name,flush=True)
     else:
         print('Strict Lean',name,keys,flush=True)
         with paths['axioms'].open('w') as log:
@@ -87,9 +93,16 @@ def receipt(d,w,name,raw,keys,env,version,bootstrap=False):
                            stderr=subprocess.STDOUT,cwd=d,env=env,check=True)
     subprocess.run([sys.executable,'-B',str(HERE.parent/'audit.py'),str(f),str(paths['axioms'])],check=True)
     if not bootstrap:
+        if f.read_text()!=raw or closure(d,w,raw)!=deps:raise ValueError('Input changed during elaboration')
+        marker=stage()
+        if not partial.exists():
+            tmp=partial.with_suffix('.tmp')
+            tmp.write_text(json.dumps(marker,indent=2)+'\n')
+            tmp.replace(partial)
         print('Kernel replay',name,flush=True)
         with paths['replay'].open('w') as log:
             subprocess.run(['leanchecker',name],stdout=log,stderr=subprocess.STDOUT,cwd=d,env=env,check=True)
+        if marker!=stage():raise ValueError('Changed object during kernel replay '+name)
     if f.read_text()!=raw or closure(d,w,raw)!=deps:raise ValueError('Input changed during build')
     rec=dict(inputs=sig,outputs={k:hashed(p) for k,p in paths.items()},leanchecker=True)
     tmp=ref.with_suffix('.tmp')
@@ -105,6 +118,7 @@ def run():
     ap.add_argument('keys',nargs='*')
     ap.add_argument('--emit',type=Path,help='Write a draft only, without running checks.')
     ap.add_argument('--finish',action='store_true',help='Require every verified group and check the endpoint.')
+    ap.add_argument('--walk',action='store_true',help='Use the ordered panel traversal for new groups')
     a=ap.parse_args()
     d=a.project.resolve()
     w=a.numbers.resolve()
@@ -113,7 +127,7 @@ def run():
     if a.finish and (a.keys or a.emit):raise ValueError('Endpoint takes no keys or draft option')
     if any(k not in keys for k in a.keys):raise ValueError(a.keys)
     if a.emit:
-        raw=grouped(d,w,a.keys)
+        raw=grouped(d,w,a.keys,a.walk)
         with a.emit.open('x') as f:f.write(raw)
         print('Draft only',a.emit,len(raw.encode()))
         return
@@ -124,7 +138,9 @@ def run():
     receipt(d,w,BASE,bundle(d,ANCHOR,w),[ANCHOR],env,version,(d/(BASE+'.passed')).is_file())
     def check_group(ks):
         name='SeedGroup'+'_'.join(str(keys.index(k)) for k in ks)
-        receipt(d,w,name,grouped(d,w,ks),ks,env,version)
+        src=d/(name+'.lean')
+        walk='import PanelWalk\n' in src.read_text() if src.exists() else a.walk
+        receipt(d,w,name,grouped(d,w,ks,walk),ks,env,version)
         return name
     if a.keys:check_group(a.keys)
     if not a.finish:return

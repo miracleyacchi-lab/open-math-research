@@ -78,8 +78,8 @@ def main():
             inputs=dict(base)
             with f.open('rb') as src_file:
                 entry=src_file.readline().strip()
-            for module in ('SparseDot','LinearDot'):
-                if entry!=('import '+module).encode():continue
+            for module in ('SparseDot','LinearDot','TreeDot'):
+                if entry!=b'import TreeDot' and entry!=('import '+module).encode():continue
                 dot=checked['modules'][module]
                 ph=hashed(d/(module+'.olean'))
                 if not dot['leanchecker'] or dot['olean_sha256']!=ph:raise ValueError(module)

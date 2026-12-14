@@ -8,6 +8,14 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def run(catalog,dirs):
     meta=json.loads((catalog/'sparse_upgrade.json').read_bytes())
     src=(catalog/'number_sources.json').read_bytes()
+    path=catalog/"tree_upgrade.json"
+    trees={}
+    if path.exists():
+        from tree_dot import restore as restore_tree,revert
+        tree_meta=json.loads(path.read_bytes())
+        src=restore_tree(tree_meta,src,dirs)
+        trees=tree_meta['changed']
+        print("Restored separate interval statements for",len(trees),"modules")
     path=catalog/"linear_upgrade.json"
     if path.exists():
         from linear_dot import restore
@@ -24,6 +32,7 @@ def run(catalog,dirs):
         paths=[d/(n+'.lean') for d in dirs if (d/(n+'.lean')).exists()]
         new=paths[0].read_bytes()
         if any(p.read_bytes()!=new for p in paths):raise ValueError('Conflicting sources '+n)
+        if n in trees:new=revert(new.decode(),trees[n]['depth']).encode()
         if old['modules'][n]!={'source':sha(new),'bytes':len(new)}:raise ValueError(n)
         head=new.decode().split('theorem ',1)[0].replace('import SparseDot\n','import NumericRows\n',1)
         m=record['size']

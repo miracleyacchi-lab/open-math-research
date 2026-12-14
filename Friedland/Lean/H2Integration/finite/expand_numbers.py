@@ -18,10 +18,18 @@ def expand(plan,folder,out,expected=None):
     reference=json.loads(expected.read_bytes()) if expected else None
     if reference and reference['plan']!=hashed(plan):raise ValueError('Unrelated plan')
     lin=expected.with_name('linear_upgrade.json') if expected else None
+    trees={}
+    pre_tree=hashed(expected) if expected else None
+    tree_file=expected.with_name('tree_upgrade.json') if expected else None
+    if tree_file and tree_file.exists():
+        tree=json.loads(tree_file.read_bytes())
+        if pre_tree==tree['new_manifest']:
+            trees=tree['changed']
+            pre_tree=tree['old_manifest']
     changes={}
     if lin and lin.is_file():
         amendments=json.loads(lin.read_bytes())
-        if amendments['new_manifest']==hashed(expected):changes=amendments['changed']
+        if amendments['new_manifest']==pre_tree:changes=amendments['changed']
     def variant(n,s,default,split,limits):
         if not reference:return split(s,default) if default else s
         target=reference['modules'][n]['source']
@@ -41,6 +49,10 @@ def expand(plan,folder,out,expected=None):
         if split is split_unit and re.fullmatch(r'(?:Check)?Unit\d+_\d+_b\d+',n):
             for length in [0,64,32]:
                 alt=sparse_unit(s,length)
+                if n in trees:
+                    if sha(alt.encode())!=trees[n]['original']:continue
+                    from tree_dot import render as tree_render
+                    alt=tree_render(alt,trees[n]['depth'])
                 if sha(alt.encode())==target:return alt
         raise ValueError('No source matches the stored digest for '+n)
     out.mkdir(exist_ok=True,parents=True)
