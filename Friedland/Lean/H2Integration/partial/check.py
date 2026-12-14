@@ -38,7 +38,11 @@ def check():
    parent=(opts.checkout/entry['prerequisite']).read_text()
    ns=entry['target'].removesuffix('.H2')
    frag=(d/'UpBoth.lean').read_text().split('namespace '+ns+'\n',1)[1].split('\nend '+ns,1)[0].strip()
-   require(frag.startswith('def H2 : Prop :=') and parent.split('def H2 : Prop :=',1)[1].lstrip().startswith(frag.removeprefix('def H2 : Prop :=').strip()),'Different parent: '+p)
+   head='def H2 : Prop :='
+   require(frag.startswith(head) and parent.count(head)==1,'Ambiguous parent: '+p)
+   body,sep,_=parent.split(head,1)[1].partition('\n\n')
+   require(bool(sep) and body.strip()==frag[len(head):].strip(),'Different complete H2 body: '+p)
+   print('TARGET_MATCH',ns+'.H2',hashlib.sha256(body.strip().encode()).hexdigest())
    guard=(opts.checkout/'tools/oma_guard.lean').read_text().removeprefix('import Lean\n').strip()
    require(guard in (d/'BothReductions.lean').read_text(),'Different guard')
  if opts.isolated:
