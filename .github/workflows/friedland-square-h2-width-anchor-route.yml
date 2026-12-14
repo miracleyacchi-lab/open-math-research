@@ -1,0 +1,59 @@
+name: Friedland square H2 width-anchor submission candidate
+on:
+  push:
+    branches: [friedland-h2-official-first-steps-20261214]
+    paths:
+      - '.github/workflows/friedland-square-h2-width-anchor-route.yml'
+      - 'Friedland/Lean/H2Integration/partial/width_anchor_route.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: friedland-square-h2-width-anchor-route
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            Friedland/Lean/H2Integration/partial
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49297011137
+          name: h2-first-steps-square-1
+          path: ${{ runner.temp }}/pinned-inputs
+      - name: Check alternative reduction and existing small-axis and width-growth proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
+          SCRIPT="$PWD/candidate/Friedland/Lean/H2Integration/partial/width_anchor_route.py"
+          python3 -B -m py_compile "$SCRIPT"
+          python3 -B "$SCRIPT" . "$RUNNER_TEMP/square-width-anchor" --upstream "$RUNNER_TEMP/pinned-inputs/stage"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-width-anchor-route-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/square-width-anchor/
+          if-no-files-found: warn
+          retention-days: 30
