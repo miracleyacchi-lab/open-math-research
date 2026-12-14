@@ -10,11 +10,20 @@
 
 ## 正方形の数値検査の続き
 
+[schur_rows.py](finite/schur_rows.py) は既存の157組のテンプレートについて、各境界のピボット行列 A、残りの境界 B、中央のピボット行 X と残り Y を使う。H = B A⁻¹、S = Y − H X とし、既存の逆行列と S のハッシュを照合する。各テンプレートに H A = B と H X = Y − S の二つが必要になる。
+
+- [314積の再構成](records/integration/schur314.json) は `OPENBLAS_NUM_THREADS=1 python3 -B finite/schur_rows.py WORK all --audit-only` で再現する。これは Python での検査である。
+- [RectRows.lean](integration/RectRows.lean) の `productCheck` は非正方行列の積に対して、目標の符号を反転した配列を入力し、1行分の全列を整数の等式で検査する。Lean 入力は `python3 -B finite/schur_rows.py WORK 8_33` のように生成する。[個別検証記録](records/integration/schur_lean.json) には独立再検査まで成功した積だけを計上した。元の添字に関する等式は別に証明する必要がある。
+
+
 [compact_units.py](finite/compact_units.py) は既存の逆行列を10ビットで格納し、Lean 内で39ビット間隔に展開する。展開後の値そのものを `check` で検査するため、Python の展開規則を信頼する必要はない。[13,23の検査](records/integration/numeric13_23.json) で312次境界と241次の制限行列を各1個確認した。全体の12,389列に対する逐次消去は行わない。ファイルはそれぞれ455,908バイトと310,581バイト。両方を連結した場合に標準上限を満たすとの主張はしていない。
 
 [Window.lean](integration/Window.lean) の `join` は隣接区間を合成し、`cover` が0行目から末尾までの全区間を元の検査に戻す。区間ごとの証明は [windows.py](finite/windows.py) で生成する。
 
 ## 正の共通商での共有極
+
+[PoleLimit.lean](integration/PoleLimit.lean) は、左の長い群の数 A が短い群の数 G 以下で右の長い群が少ない場合に、極も極の三乗も互いに異なる配置で Cauchy 型の極限行列の階数が min(AD,GB) 以上であることを示す。さらに極数 w について wA ≤ (d+1)(A+G) を満たす。この極限行列を固定された共有ラベルで実現する段階は別に必要である。
+
 
 [SharedComplete.lean](integration/SharedComplete.lean) は紙面証明 [共有極の第2〜3節](../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md) の一極の場合と二つの Fourier 階数計算を含む。`rect_from_opposite` は公式親命題を結論とし、`Opposite` が**未証明の仮定**として残る。
 
