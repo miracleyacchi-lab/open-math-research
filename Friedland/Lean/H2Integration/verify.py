@@ -7,7 +7,7 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 def run(args,**kw): return sub.run(args,check=True,**kw)
 def main():
     pa=argparse.ArgumentParser(description=__doc__)
-    pa.add_argument('target', choices=['rect','square','frontier','flat','all','emit','one','accounts'])
+    pa.add_argument('target', choices=['rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','plan','table'])
     pa.add_argument('--build', type=Path, default=ROOT/'.h2-build')
     pa.add_argument('--kernel',action='store_true',help='recheck every module with leanchecker')
     args=pa.parse_args()
@@ -17,7 +17,22 @@ def main():
         for f in (ROOT/folder).glob('*.lean'):
             (work/f.name).write_bytes(f.read_bytes())
     run([sys.executable,'-B',str(ROOT/'assemble.py'),str(work)])
+    if args.target in ('emit','grid','reuse','combined','plan','all','table'):
+        from legacy import prepare
+        prepare(work)
     if args.target=='emit': return
+    if args.target=='plan':
+        seen=set()
+        def scan(m):
+            if m in seen or m.startswith(('Mathlib','Lean.','Std.')):return
+            seen.add(m)
+            text=(work/(m+'.lean')).read_text()
+            for c in re.findall(r'^import ([\w.]+)',text,re.M):scan(c)
+        for m in ('RectExact','SquareAll'):
+            seen.clear()
+            scan(m)
+            print(m, len(seen), 'source modules',sum((work/(i+'.lean')).stat().st_size for i in seen),'bytes')
+        return
     version=sub.check_output(['lean','--version'],text=True)
     print(version.strip(),flush=True)
     if 'version 4.33.1,' not in version: raise SystemExit('Expected Lean 4.33.1')
@@ -33,7 +48,7 @@ def main():
         f=work/(name+'.lean')
         text=f.read_text()
         deps=re.findall(r'^import (\w[\w.]*)',text,re.M)
-        child=[build(i) for i in deps if not i.startswith('Mathlib')]
+        child=[build(i) for i in deps if not i.startswith(('Mathlib','Lean.','Std.'))]
         key=sha((envkey+text+repr(child)).encode())
         tag=work/(name+'.digest')
         log=work/(name+'.output')
@@ -55,9 +70,10 @@ def main():
                 ck.write_text(tag.read_text())
         visited[name]=key
         return key
-    groups={'one':['RectAll'],'accounts':['Accounting','JoinedReceivers'],'rect':['RectExact'],'square':['SquareFrontier','JoinedReceivers'],
+    groups={'combined':['SquareAll'],'table':['LegacyTable'],'reuse':['Legacy66'],
+            'grid':['Grid7','Grid9','Grid11'],'one':['RectAll'],'accounts':['Accounting','JoinedReceivers'],'rect':['RectExact'],'square':['SquareFrontier','JoinedReceivers'],
             'frontier':['RectFrontier'],'flat':['Exactsq','Exactrc','Coverage','Receivers','FourierRepair']}
-    ends=groups[args.target] if args.target!='all' else groups['rect']+groups['square']
+    ends=groups[args.target] if args.target!='all' else groups['rect']+groups['combined']
     for name in ends:build(name)
     print('Verified',ends,'via',len(visited),'modules. Read theorem types for remaining hypotheses.')
 if __name__=='__main__':main()

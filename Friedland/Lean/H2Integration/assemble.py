@@ -37,8 +37,11 @@ if __name__=='__main__':
     imports='SquareNew BothReductions'
     def body(mod):
         return re.sub(r'^import .*\n','',read(mod),flags=re.M)
+    def spaced(txt):
+        # Mathlib declares multi-character notation such as ≤m and ≤s.
+        return re.sub(r'([≤≥<>])(?=[A-Za-z])',r'\1 ',txt)
     def sections(*xs):
-        return ''.join('\nsection\n'+x+'\nend\n' for x in xs)
+        return ''.join('\nsection\n'+spaced(x)+'\nend\n' for x in xs)
     def header(names):
         return ''.join('import '+x+'\n' for x in names.split())
     (out/'AxisTables.lean').write_text(header(imports)+sections(table,body('Intervals'),body('Widths')))

@@ -44,3 +44,18 @@ emit は原稿を .h2-build に生成する。one で長方形の単一ファイ
 ### 長方形で残る命題
 
 [RectExact.original_iff](integration/RectExact.lean) と [公理の出力](records/integration/RectExact.txt) を参照。商 $(2b-r)/(2r-3b)$ と $(r-c)/(3c-2r)$ は自然数の除算である。商がともに 0 の場合は $5b<3r, 4r<7b, 3r<4c, 5c<4r, r<(7b-4r)(4c-3r)$ を満たす非隣接の組に限ってよい。この場合の証明と、商が一致して正かつ容量超過となる場合の証明を合わせることは、元の長方形 H2 と同値である。後者の記号 H3 は [局所的な三分割案](current/BothReductions.lean) での番号であり、a ≥ 4 の別問題を指さない。
+
+## 正方形の旧証明を再利用する経路
+
+66組のすべてに対応する BoundedSquare 定理の原稿が、同じリポジトリの [既存の証明](../../../ResearchVerification/Friedland/SquareH2) にある。[対応表](finite/legacy66.csv) は組、定理、ファイルの SHA-256 を記録している。[legacy.py](legacy.py) は元の1,301モジュール全体のハッシュを照合し、短縮版に既に入っている共通部分への import を付け替える。各証明の本文は元のままである。
+
+[LegacyTable](combined/LegacyTable.lean) で66組の順番を確認し、[Legacy66](combined/Legacy66.lean) で個別定理を参照する。[SquareFrontier](combined/SquareFrontier.lean) は旧33組と追加8組を幅の拡張に接続し、[SquareAll](combined/SquareAll.lean) は残りの66組を代入する統合原稿である。combined 内は閲覧用の抜粋であり、検査には生成された依存先が必要となる。
+
+```bash
+python3 -B verify.py plan
+python3 -B verify.py table --kernel
+python3 -B verify.py grid --kernel
+python3 -B verify.py combined --kernel
+```
+
+plan は依存先の存在とサイズを検査する。table は66組の対応、grid は3組の旧グリッド構成、combined は正方形の最終命題を対象にする。[ソース集計](records/integration/sources.json) はこの版での依存関係の集計。正方形の終端までカーネルが通ったという意味ではない。Lean の対象名には元の構成で使った証明済みの名前もあるため、前の版のビルド結果を混ぜずに検査する。
