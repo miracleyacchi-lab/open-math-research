@@ -2,6 +2,12 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
+## 各 H2 を独立に判定するための記録
+
+- 長方形の [SharedComplete の依存検査](records/integration/shared_dependencies.json) は 62 ファイルすべてで Lean と leanchecker が成功。公理ログ 59 件とオブジェクトのハッシュも照合した。この数は条件付きの帰着までを表す。[BasisLimit.lean](integration/BasisLimit.lean) は低群の標識節点以外を 0 に近づける際の基底係数の連続性と極限値を証明する。
+- 正方形の [SeedConnection.lean](integration/SeedConnection.lean) の `bound61` と `exact_draw` は元の乱数列の使用範囲について 20 段の計算で足りることを保証する。[marked61.json](records/integration/marked61.json) には各対角ブロックの各値をラベルと添字から計算し、逆行列検査の入力と一致した記録を収める。再集計は `python3 -B finite/align_record.py WORK --partial --report records/integration/marked61.json` で、ソースだけでなく親のオブジェクトと成功記録を照合する。境界部分、最終行列、組ごとの検査への接続が別に必要である。
+- 両親定理は別の提出単位で、いずれも現時点では公式 checker の成功記録を持たない。
+
 ## 正方形の数値検査の続き
 
 [compact_units.py](finite/compact_units.py) は既存の逆行列を10ビットで格納し、Lean 内で39ビット間隔に展開する。展開後の値そのものを `check` で検査するため、Python の展開規則を信頼する必要はない。[13,23の検査](records/integration/numeric13_23.json) で312次境界と241次の制限行列を各1個確認した。全体の12,389列に対する逐次消去は行わない。ファイルはそれぞれ455,908バイトと310,581バイト。両方を連結した場合に標準上限を満たすとの主張はしていない。
