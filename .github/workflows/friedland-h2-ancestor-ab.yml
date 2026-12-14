@@ -1,0 +1,60 @@
+name: H2 shared ancestor pinned A-B probe
+on:
+  push:
+    branches: [friedland-h2-ancestor-compact-20261214-35a1f60]
+    paths:
+      - '.github/workflows/friedland-h2-ancestor-ab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: friedland-h2-ancestor-ab
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.repository == 'miracleyacchi-lab/open-math-research' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        variant: [original, compact]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            Friedland/Lean/H2Integration
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Measure actual strict checker on pinned shared ancestor
+        env:
+          VARIANT: ${{ matrix.variant }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          free -h
+          df -h .
+          nproc
+          test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B "candidate/Friedland/Lean/H2Integration/rectangular/experiments/2026-12-14-compact/ancestor_probe.py" candidate . "$RUNNER_TEMP/ancestor-probe" --variant "$VARIANT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h2-ancestor-${{ matrix.variant }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ancestor-probe/
+          if-no-files-found: warn
+          retention-days: 7
