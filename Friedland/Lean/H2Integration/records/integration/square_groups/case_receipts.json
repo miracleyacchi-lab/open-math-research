@@ -1,6 +1,6 @@
 {
   "mode": "project only",
-  "direct_case_replays": 1,
+  "direct_case_replays": 3,
   "missing_cases": [
     "23_26",
     "21_23",
@@ -55,8 +55,6 @@
     "11_26",
     "11_45",
     "11_85",
-    "13_23",
-    "13_27",
     "13_33",
     "13_41",
     "13_66",
@@ -113,6 +111,32 @@
   ],
   "endpoints_checked": false,
   "upstream_checked": false,
+  "numeric_ancestors": {
+    "AlignUnits80": {
+      "source": "88bb03dea8e861cba4c19000ac44dc58577a921bc5a78f382cec057e61a3865c",
+      "olean": "ffead9b449f1cbe92c066d56db36010f76f61ca37af555a2a12b5c0e4960d00e",
+      "axioms": "450273f413a256f17731787584b6d3283b7eb1bd02eb93bab24de3cc50813c40",
+      "leanchecker": true
+    },
+    "Units80": {
+      "source": "2dceaabaa29febf923a075d9fc0a8eab55d87f91686bf8647057fd13fe65ffb7",
+      "olean": "424cd862a324981ca10536f86d587843467ece61e155867c2e003062f8ceaaf5",
+      "axioms": "efa85e85bd67524d91ded70dbe17482a1b1e4faf838520cfc20a77b40b3464e8",
+      "leanchecker": true
+    },
+    "AlignOtherBlocks13": {
+      "source": "07fcb17a67ce883992b91f9ea6ca7f12f010e3da50d057922e863846a1762681",
+      "olean": "a71418ca3f6b6b7f60d19e683d89fa47f7106b76361eae9ddc3fdf73326b6ab6",
+      "axioms": "ea3e54151d5e94435151d06f713c90a8fc0d0139b09c3dfad562f8a1baa3fd63",
+      "leanchecker": true
+    },
+    "OtherBlocks13": {
+      "source": "f8edf5865bd85ebbf05c328df1ef5b3f2aa403bbe5f4d07bacbdf2cf8e7fa84e",
+      "olean": "7cdcb993aad5f2fcd8d0aa92e378208ebd49f02f977069b853662731ecf10212",
+      "axioms": "5d96fcb806a175f0566e1ea2f7b636590ce9c3017e714a9b9d574be8605d8632",
+      "leanchecker": true
+    }
+  },
   "modules": {
     "Bundle8_33": {
       "cases": [
@@ -125,6 +149,19 @@
         "replay": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       "imports": 130
+    },
+    "SeedGroup54_55": {
+      "cases": [
+        "13_23",
+        "13_27"
+      ],
+      "digests": {
+        "source": "de0874b40991b65fa6894927f16ea9d0dbb49aa46596ff8cd8522f355d50399b",
+        "olean": "12c3f3c5608507d084d6379fc55e08e0443ab310c1f218a12d7aabc6d2b8de75",
+        "axioms": "7093b7d02a07e5a5b1aa7986e4b494fed60d3edc65338c08f650df4d85e524d7",
+        "replay": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "imports": 145
     }
   }
 }

@@ -42,6 +42,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ('work','numbers','out'):p.add_argument(arg,type=Path)
     p.add_argument('--run',action='store_true',help='Check ready cases in the project')
+    p.add_argument('--segmented',action='store_true',help='Use blocks for panels and weights of new groups')
     p.add_argument('--lock',type=Path)
     p.add_argument('--reserve',nargs='+',default=[],help='Cases assigned to a separate build')
     p.add_argument('--max-cases',type=int,default=61)
@@ -83,7 +84,7 @@ def main():
             if not todo:break
             k=todo[0]
             if k!=ANCHOR and ANCHOR not in reserved(d):raise ValueError('Anchor not ready')
-            subprocess.run(command+([] if k==ANCHOR else ['--walk',k]),check=True)
+            subprocess.run(command+([] if k==ANCHOR else ['--segmented' if a.segmented else '--walk',k]),check=True)
             if k not in reserved(d):raise ValueError('No completed group '+k)
             finished+=1
             todo=report(prior)

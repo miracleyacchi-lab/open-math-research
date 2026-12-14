@@ -104,3 +104,15 @@ python3 -B finite/ready_cases.py "$WORK" "$ROWS" "$OUT/ready.json" --run --lock 
 ```
 
 1つ目は検証可能な組を列挙するだけである。2つ目は検証可能な組を調べて、パネル、重み、結合を検査する。並行実行で既に他の組に割り当てているものは `--reserve` で指定する。実行する組数は `--max-cases` で指定できる。未処理の組が残るときは終了コード1になる。61組の記録があれば最終接続を検査する。ここで作る進行表は提出証拠には使わず、`group_audit.py --require-all` と公式チェッカーを別途実行する。
+
+### 走査を32行ずつ検査する場合
+
+既存の組に記録があれば対応する原稿を復元する。新しい組は次のコマンドで、隣接する区間を結合する証明を生成できる。検査用ディレクトリには PanelWalk、PanelSplit、FinIntervals のソースと検証済みのオブジェクトを置く。
+
+```bash
+python3 -B finite/segmented_catalog.py "$WORK" "$NUMBERS" "$SEGMENTED"
+cmp "$SEGMENTED/segmented_sources.json" records/integration/square_groups/segmented_sources.json
+python3 -B finite/ready_cases.py "$WORK" "$NUMBERS" "$RESULTS/queue.json" --run --segmented --lock "$RESULTS/lean.lock"
+```
+
+最初の2行は原稿の比較だけを行う。3行目が計算の済んだ組を検証する。1組でも足りなければ親定理の完成を記録しない。従来の原稿を使って検証した組については、区間分割版の検証に成功したという意味を持たない。

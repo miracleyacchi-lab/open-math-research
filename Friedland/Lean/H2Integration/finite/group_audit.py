@@ -25,6 +25,12 @@ def audit(d,w,catalog,need):
     groupnames=[]
     missing=set()
     entries={}
+    numeric_ancestors={}
+    for file in ('numeric61.json','marked61.json'):
+        pages=json.loads((ledger/file).read_bytes())['pages']
+        if set(pages)&set(numeric_ancestors):raise ValueError('Ambiguous numeric parent')
+        numeric_ancestors.update(pages)
+    used={}
     def validate(name,ks,source):
         f=d/(name+'.lean')
         rec=json.loads(f.with_suffix('.group.json').read_bytes())
@@ -47,9 +53,12 @@ def audit(d,w,catalog,need):
                 if any(row[x]!=hashes[x] for x in ('source','olean')):raise ValueError(dep)
             elif dep in entries:
                 if any(entries[dep]['digests'][x]!=hashes[x] for x in ('source','olean')):raise ValueError(dep)
-            elif dep.startswith('Align') or re.fullmatch(r'Units\d+',dep):
-                # Transitive arithmetic inputs are validated by closure() via their .ok files.
-                if not (w/(dep+'.ok')).exists():raise ValueError(dep)
+            elif dep in numeric_ancestors:
+                row=numeric_ancestors[dep]
+                if row.get('leanchecker') is not True or any(row[x]!=hashes[x] for x in ('source','olean')):
+                    raise ValueError('Numeric ancestor '+dep)
+                if hashed(w/(dep+'.log'))!=row['axioms']:raise ValueError('Numeric audit '+dep)
+                used[dep]={k:row[k] for k in ('source','olean','axioms','leanchecker')}
             else:raise ValueError('Unaccounted dependency '+dep)
         entries[name]={'cases':ks,'digests':rec['outputs'],'imports':len(deps)}
         return f.with_suffix('.log').read_text()
@@ -59,7 +68,8 @@ def audit(d,w,catalog,need):
         name=BASE if ks==[ANCHOR] else 'SeedGroup'+'_'.join(str(keys.index(k)) for k in ks)
         if receipt.name!=name+'.group.json':raise ValueError(receipt)
         walk='import PanelWalk\n' in (d/(name+'.lean')).read_text()
-        src=bundle(d,ANCHOR,w) if name==BASE else grouped(d,w,ks,walk)
+        segmented='import PanelSplit\n' in (d/(name+'.lean')).read_text()
+        src=bundle(d,ANCHOR,w) if name==BASE else grouped(d,w,ks,walk,segmented)
         log=validate(name,ks,src)
         for k in ks:
             i=keys.index(k)
@@ -81,7 +91,7 @@ def audit(d,w,catalog,need):
         if validate('ReviewSquare',keys,guard).count('OMA guard: ok')!=1:raise ValueError('Guard')
     return dict(mode='project only',direct_case_replays=len(seen),missing_cases=remaining,
                 project_imports_without_leanchecker=sorted(missing),endpoints_checked=need,
-                upstream_checked=False,modules=entries)
+                upstream_checked=False,numeric_ancestors=used,modules=entries)
 
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Assertions required')
