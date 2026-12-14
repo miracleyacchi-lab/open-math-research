@@ -7,7 +7,9 @@
 [両方の入口](integration/FriedlandH2.lean) は統合途中の原稿である。[長方形の単一ファイル](combined/RectAll.lean) は同じ定理を読むための連結版。検査したモジュールは [検査結果](records/integration/checked.json) の source_sha256 で識別する。leanchecker は個別の再検査を指す。両方の親定理を無条件に検証した状態には達していない。
 
 - 長方形は [2極の構成](integration/TwoPole.lean) と [適用範囲](integration/ReverseRegion.lean) をモジュール単位で検査した。[原稿第6節の分割](integration/PaperSplit.lean) の after_split と [第3～4節の補題の連結版](combined/Secondary.lean) は Lean と leanchecker を通った。OutsideSplit と正の商の容量超過の場合が残る。
-- 正方形は [Finite85](integration/Finite85.lean) の finite85 が公式の親命題を19組、45組、21組の検証に帰着する。逆向きも証明した。再検査は `python3 -B verify.py finite85 --kernel`。さらに [66組の添字の一致](records/integration/LegacyTable.txt) と [先頭24行の積](integration/Prefix7.lean) が Lean と leanchecker を通った。個々の定理の証明と、それに依存する SquareAll 全体の検査は別に必要となる。
+- 正方形は [Finite85](integration/Finite85.lean) で残った19組、45組、21組のうち、19組の消去計算と `BoundedSquare` への移行を終えた。[SegmentedFrontier](records/integration/SegmentedFrontier.txt) が残り45組と21組の連言と正方形の公式命題との同値を与える。分割した5つの大きな消去計算も元と同じ係数・順序で検査した。再現には `python3 -B verify.py segmented --kernel` を使う。
+- [Joint66](integration/Joint66.lean) は上記の同値と長方形の after_split を合わせた。ここでの H3 は長方形H2をさらに分割した子である。検査結果は [checked.json](records/integration/checked.json) に記録する。再現には `python3 -B verify.py joint66 --kernel` を使う。
+- 長方形の原稿第5節について [境界写像の開性](integration/OpenSpectrum.lean) を、行列の微分から得られる成分ごとの一次方程式を解いて示した。[NearSpectrum](integration/NearSpectrum.lean) は対角成分が相異なる非零の対角行列の近傍で、右の補間に必要な対角化と逆変換を得る。両方とも Lean と leanchecker を通った。再現には `python3 -B verify.py near --kernel` を使う。
 - [分割候補の原本4件](partial) は固定した公式ツールの静的検査を通った。各第1子に対応する。上流の check-proof で受理された記録ではない。祖先モジュールを含む検査では、親より前の OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2 で終了コード137が記録されている。
 
 [固定した検査コード](https://github.com/lefttosolve2/open-math-agents/blob/4a1e3de93ad59298bf613d82bd2a2cd660dd66c1/tools/lint.py#L857-L872) の標準上限は512 KiB。問題ごとに例外指定があり得る。閲覧用の RectAll は904,019バイトで標準上限を超える。研究版では入口をまとめ、提出候補は個別に検査する。
