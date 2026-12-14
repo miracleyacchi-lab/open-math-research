@@ -2,6 +2,21 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
+## 正方形の数値検査の続き
+
+[compact_units.py](finite/compact_units.py) は既存の逆行列を10ビットで格納し、Lean 内で39ビット間隔に展開する。展開後の値そのものを `check` で検査するため、Python の展開規則を信頼する必要はない。[13,23の検査](records/integration/numeric13_23.json) で312次境界と241次の制限行列を各1個確認した。全体の12,389列に対する逐次消去は行わない。ファイルはそれぞれ455,908バイトと310,581バイト。両方を連結した場合に標準上限を満たすとの主張はしていない。
+
+[Window.lean](integration/Window.lean) の `join` は隣接区間を合成し、`cover` が0行目から末尾までの全区間を元の検査に戻す。区間ごとの証明は [windows.py](finite/windows.py) で生成する。
+
+## 正の共通商での共有極
+
+[SharedComplete.lean](integration/SharedComplete.lean) は紙面証明 [共有極の第2〜3節](../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md) の一極の場合と二つの Fourier 階数計算を含む。`rect_from_opposite` は公式親命題を結論とし、`Opposite` が**未証明の仮定**として残る。
+
+- `prescribed_pole` と `shared_left` は共有ラベルでの重みの自由度を保ったまま、一つの極で左行列を指定できることを示す。
+- `singleton_rank` が与える階数の下限は min(A,G) min(D,B)。これに共有ラベル数 p を足して AD 以上なら `singleton_chart` で完結する。
+- 残る領域は A < G かつ B < D かつ AB+p < AD と、G < A かつ D < B かつ GD+p < AD。いずれも共通商 d は正、3A < 4G、AD ≤ GB+p である。
+- `low_series_rank` と `high_series_rank` は両方向で抽象行列の階数 min(AD,GB) を与える。[SharedCauchy.lean](integration/SharedCauchy.lean) は前者の多項式を共通分母の有理式に戻す。これらを実際の評価行列に、複数の極を共有したまま同時に実現するのが残る課題である。
+
 ## 長方形の追加ラベルと正の共通商
 
 [FactorProjection](integration/FactorProjection.lean) は実際の射影を行列積 LZR に分解する。[ExtraInterpolation](integration/ExtraInterpolation.lean) は [追加ラベルの原稿第2節](../../Workstreams/RECT-SHARED/2026-12-12/extra-label-polynomial-cauchy-and-general-dense-allocation/PROOF.md) の左側の構成を任意の共通商 d に対して与える。
