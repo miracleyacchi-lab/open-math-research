@@ -1,0 +1,65 @@
+name: Friedland rectangular H2 complete official route
+on:
+  push:
+    branches: [friedland-h2-official-first-steps-20261214]
+    paths:
+      - '.github/workflows/friedland-rect-h2-complete-route.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: friedland-rect-h2-complete-route
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'miracleyacchi-lab/open-math-research' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            Friedland/Lean/H2Integration
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49283551427
+          name: h2-ancestor-original-1
+          path: ${{ runner.temp }}/accepted-root
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49290586464
+          name: h2-first-steps-rectangular-1
+          path: ${{ runner.temp }}/accepted-child
+      - name: Reproduce exact 26-file route and verify remaining 24
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
+          SCRIPT="candidate/Friedland/Lean/H2Integration/rectangular/complete_official_route.py"
+          python3 -B -m py_compile "$SCRIPT"
+          python3 -B "$SCRIPT" . "$RUNNER_TEMP/accepted-root" "$RUNNER_TEMP/accepted-child" "$RUNNER_TEMP/rect-h2-complete"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rect-h2-complete-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rect-h2-complete/
+          if-no-files-found: warn
+          retention-days: 30
