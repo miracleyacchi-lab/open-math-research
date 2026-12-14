@@ -7,26 +7,38 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 def run(args,**kw): return sub.run(args,check=True,**kw)
 def main():
     pa=argparse.ArgumentParser(description=__doc__)
-    pa.add_argument('target', choices=['power','pole','agreement','near','third','unbalanced','joint66','segmented','paths','joint85','finite85','chain','axes','secondary','rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','head13','plan','table','pair','reverse','light','transfer','packet','prefix7','test7','rowproof','split'])
+    pa.add_argument('target', choices=['sparse7','sparse9','sparse11','sparse','donors','power','pole','agreement','near','third','unbalanced','joint66','segmented','paths','joint85','finite85','chain','axes','secondary','rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','head13','plan','table','pair','reverse','light','transfer','packet','prefix7','test7','rowproof','split'])
     pa.add_argument('--build', type=Path, default=ROOT/'.h2-build')
     pa.add_argument('--kernel',action='store_true',help='recheck every module with leanchecker')
     pa.add_argument('--packed-grid', action='store_true',
                     help='Use the alternative product check on the same three selected minors')
+    pa.add_argument('--sparse-grid',action='store_true',
+                    help='Check the three full grid cells by summing only the supported terms')
     pa.add_argument('--row-grid',action='store_true',
                     help='Check the candidate inverses in independent packets of 8 rows')
     pa.add_argument('--keep-going',action='store_true',
                     help='After a check fails, verify independent modules and report every blocked import')
     args=pa.parse_args()
-    if args.packed_grid and args.row_grid:pa.error('Choose one grid route')
+    if sum([args.packed_grid,args.row_grid,args.sparse_grid])>1:pa.error('Choose one grid route')
     work=args.build.resolve()
     work.mkdir(parents=True,exist_ok=True)
     for folder in ('base','current','integration'):
         for f in (ROOT/folder).glob('*.lean'):
             (work/f.name).write_bytes(f.read_bytes())
     run([sys.executable,'-B',str(ROOT/'assemble.py'),str(work)])
-    if args.target in ('emit','grid','reuse','combined','head13','plan','all','table','pair','light','transfer','packet','prefix7','test7','rowproof'):
+    sparse=args.target in ('sparse7','sparse9','sparse11','sparse','joint63')
+    if sparse or args.sparse_grid:
+        sizes=[args.target[6:]] if args.target in ('sparse7','sparse9','sparse11') else []
+        run([sys.executable,'-B',str(ROOT/'finite/sparse_grid.py'),str(work),*sizes])
+    if args.target in ('emit','sparse7','sparse9','sparse11','sparse','joint63','grid','reuse','combined','head13','plan','all','table','pair','light','transfer','packet','prefix7','test7','rowproof'):
         from legacy import prepare
         prepare(work)
+        if args.sparse_grid:
+            f=work/'Legacy66.lean'
+            text,n=re.subn(r'(?m)^import Grid(7|9|11)$', r'import SparseGrid\1',f.read_text())
+            text,k=re.subn(r'\.GridAnchor(7|9|11)\.square',r'.SparseCell\1.square',text)
+            if n!=3 or k!=3:raise RuntimeError('Grid dependencies have changed')
+            f.write_text(text)
         if args.packed_grid:
             f=work/'Legacy66.lean'
             text,n=re.subn(r'(?m)^import Grid(7|9|11)$', r'import Light\1', f.read_text())
@@ -106,7 +118,7 @@ def main():
                 ck.write_text(tag.read_text())
         visited[name]=key
         return key
-    groups={'power':['PowerTransfer'],'pole':['PoleBridge'],'agreement':['PathAgreement'],'near':['NearSpectrum'],'third':['ThirdPole'],'head13':['ReuseHeadCoreAnchor13_23'],'unbalanced':['Unbalanced'],'joint66':['Joint66'],'segmented':['SegmentedFrontier'],'paths':['Terminal'],'joint85':['Joint85'],'finite85':['Finite85'],'chain':['AntiRank','ChainCore'],'axes':['Axes'],'split':['PaperSplit'],'secondary':['SecondaryArithmetic','HighLow','MiddleChoice','Secondary'],
+    groups={'sparse7':['SparseGrid7'],'sparse9':['SparseGrid9'],'sparse11':['SparseGrid11'],'sparse':['SparseGrid7','SparseGrid9','SparseGrid11'],'donors':['SeparateDonors'],'power':['PowerTransfer'],'pole':['PoleBridge'],'agreement':['PathAgreement'],'near':['NearSpectrum'],'third':['ThirdPole'],'head13':['ReuseHeadCoreAnchor13_23'],'unbalanced':['Unbalanced'],'joint66':['Joint66'],'segmented':['SegmentedFrontier'],'paths':['Terminal'],'joint85':['Joint85'],'finite85':['Finite85'],'chain':['AntiRank','ChainCore'],'axes':['Axes'],'split':['PaperSplit'],'secondary':['SecondaryArithmetic','HighLow','MiddleChoice','Secondary'],
             'packet':['MiniWitness7','MiniWitness9','MiniWitness11'],'test7':['MiniRow7B0'],
             'prefix7':['Prefix7'],
             'rowproof':['Rows1009','DirectTransfer','FastRows'],'light':['Light7','Light9','Light11'],'transfer':['PackedTransfer'],'pair':['FriedlandH2'],'reverse':['ReverseRegion'],'combined':['SquareAll'],'table':['LegacyTable'],'reuse':['Legacy66'],

@@ -137,6 +137,7 @@ $b\le 1000$ までの比較は定理を使える範囲の例示である。全�
 次の2行はソースを生成し、成功を記録したモジュールのハッシュと公理の出力を照合する。Lean 自体の再実行には各節の検証コマンドを使う。
 
 ```bash
+OPENBLAS_NUM_THREADS=1 python3 -B verify.py emit --sparse-grid
 OPENBLAS_NUM_THREADS=1 python3 -B verify.py plan --row-grid
 python3 -B records/integration/recheck.py .h2-build
 ```
@@ -163,4 +164,14 @@ python3 -B records/integration/recheck.py .h2-build
 3. [SpectralLine](integration/SpectralLine.lean) は相異なる非零の対角成分から出発する直線上で、任意の非零多項式の零点を避け、対角化できる行列を選ぶ。
 4. [PowerTransfer](integration/PowerTransfer.lean) の perturb_shift は、3項全体の階数の下界を保つ多項式をこの直線上に作る。actual_for_any_shift は、任意のシフト H と固定した左行列3個について、右側の E, HE, H^(t+2)E を用いた和の階数以上を持つ実際の四次式の評価からの行列を得る。H 自体の対角化可能性は仮定しない。検査は `python3 -B verify.py power --kernel` と `python3 -B verify.py agreement --kernel`。
 
-この段階で、追加の各節点を同じ第3極から分離すること、左側と右側を同一の節点で実現すること、対角条件と元の有限格子への接続は区別する必要がある。
+5. [SeparateDonors](integration/SeparateDonors.lean) の split_labels は任意個の追加列の左行列を第3極でまとめ、右の節点、最初の2極、左行列を固定したまま追加節点を相異なる非零値へ分離する。三つの極を持つ基準行列の階数を下界として保つ。Lean と leanchecker の両方で検証した。再現には `python3 -B verify.py donors --kernel` を使う。
+
+これらは右の実現と左の補間を別々に与える。実際の左右の節点を同時に選ぶこと、所定の左行列と経路表示の照合、共有ラベルの対角条件と元の有限格子への接続がさらに必要である。
+
+## 正方形の3つの格子の検算
+
+[元の証人を読み出す処理](finite/sparse_grid.py) は格子ごとに、元の主張に使われた小行列の行順を戻し、選ばなかった2列に対応する逆行列の行をゼロで埋める。[CellSparse](integration/CellSparse.lean) の sum_eq は元の格子の行和を、中心1項と各群2項に書き直す。各桁の積和と整数の積和の対応は桁あふれの条件を含めて証明した。Python の出力は候補データで、全行に対する等式を Lean が検証する。[CellLift](integration/CellLift.lean) は得られた有限体上の右逆から整数の正方積の行列式が非零であることを示し、同じ因子の複素数上の全射性を導く。
+
+- `OPENBLAS_NUM_THREADS=1 python3 -B verify.py sparse7 --kernel` は441行の積と (9,217) の証人を検査する。891行と (11,441) には `sparse9`、1573行と (13,781) には `sparse11` を指定する。各回の検査で生成元と同じバイト列になることを [記録](records/integration/checked.json) と照合できる。
+- `OPENBLAS_NUM_THREADS=1 python3 -B verify.py plan --sparse-grid` は3組を差し替えた版の規模だけを集計する。全体を実行するには `combined --sparse-grid --kernel` を使う。未検査の依存先があるため、このコマンドの成功は主張しない。
+- この経路では旧版の MiniRow と Quick の残り全行の検算を要求しない。入力と出力の数学的な対応は sum_eq と cell_witness が担う。
