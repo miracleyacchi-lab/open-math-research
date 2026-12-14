@@ -1,0 +1,125 @@
+Try this:
+  [apply] abel_nf
+'RectOfficial.exact_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.BinaryDetector.regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.BinaryDetector.global_one_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.BinaryDetector.all_unequal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.DirectCapacity.balanced_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.DirectCapacity.equal_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.DirectCapacity.narrow_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.DirectCapacity.exact_of_repair_gates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.AlignedSingleProduct.restricted_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.DenseSupportWitness.binary_selected_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.SelectedPole.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.SelectedPole.local_fit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.SelectedPole.exact_of_product_gates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.ActualGenericCompletion.joint_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.ActualGenericCompletion.joint_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.PoleRepairLift.spans_of_free_poles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.AlignedSingleProduct.spans_of_joint_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.JointWitness.of_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.JointWitness.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.JointWitness.exact_of_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchVerification.Friedland.RectH2.JointWitness.exact_of_joint
+  (higher :
+    ∀ (b c : ℕ),
+      5 ≤ b →
+        b + 1 < c →
+          c < 2 * (b - 1) →
+            ¬(26 * b < 15 * expected b c ∧ 4 * expected b c < 7 * b) →
+              ¬DenseSupportWitness.DirectSimpleCase b c →
+                BinaryDetector.EqualResidual b c →
+                  DirectCapacity.OverCapacity b c → ¬SelectedPole.Short b c → ComplexWitness b c (expected b c))
+  (binary :
+    ∀ (b c : ℕ),
+      5 ≤ b →
+        b + 1 < c →
+          c < 2 * (b - 1) →
+            ¬(26 * b < 15 * expected b c ∧ 4 * expected b c < 7 * b) →
+              ¬DenseSupportWitness.DirectSimpleCase b c →
+                BinaryDetector.EqualResidual b c →
+                  DirectCapacity.OverCapacity b c →
+                    SelectedPole.Short b c →
+                      expected b c < SelectedPole.cost b c (expected b c) (expected b c) →
+                        JointWitness.Available b c (expected b c) (expected b c))
+  (narrow :
+    ∀ (b T q p : ℕ),
+      LocalParameters.NarrowChart b T q p →
+        LocalParameters.Unbalanced T p →
+          ↑p < LocalParameters.a0 b q * LocalParameters.D T p → JointWitness.Available b T q p) :
+  H2Exact
+'ResearchVerification.Friedland.RectH2.FourierPoles.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.local_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.floor_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.upper_by_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.original_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.scaled_slots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.reverse_slots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.two_poles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.reverse_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.reduced_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.partial_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.by_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.first_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.RectH2.FourierPoles.after_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

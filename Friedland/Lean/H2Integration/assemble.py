@@ -34,7 +34,7 @@ if __name__=='__main__':
             'Diag2352','Diag2475','Diag2548','Diag2560','Minor2744']
     for mod in checks: grouped('Archived'+mod,'Binary',mod)
     grouped('CheckClip','Binary','Clip16 Sweep16 Short2816')
-    from finite.segments import generate
+    from finite.segments import generate, respace_wide
     generate(out,['CheckClip','ArchivedDiag2548','ArchivedDiag2560','ArchivedMinor2744'])
     grouped('LiftOriginal','SquareNew Binary','LiftTwo MaskedLift')
     for n in (2890,2916,2925,3150,3179,3328,3375,3468,3584,3757,3969,4046,4212):
@@ -83,7 +83,8 @@ if __name__=='__main__':
     assert len(found)==33,len(found)
     old+='end '+ns+'\n'
     (out/'ArchivedProofs.lean').write_text(old)
-    segmented=old
+    (out/"Wide4212.lean").write_text(respace_wide((out/"Old4212.lean").read_text()))
+    segmented=old.replace("import Old4212\n","import Wide4212\n")
     for name in ('CheckClip','ArchivedDiag2548','ArchivedDiag2560','ArchivedMinor2744'):
         segmented=segmented.replace('import '+name+'\n','import Part'+name+'\n')
     (out/'SegmentedProofs.lean').write_text(segmented)

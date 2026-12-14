@@ -1,5 +1,5 @@
 import Legacy66
-import SquareFrontier
+import SegmentedFrontier
 namespace ResearchVerification.Friedland.SquareH2.Reuse
 open SquareWidthAnchors Additional
 set_option maxRecDepth 100000

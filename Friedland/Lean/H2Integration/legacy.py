@@ -111,7 +111,7 @@ def prepare(work,write_index=False):
     for a,m,u,t in rows:out+=f'  · exact {u}.{t}\n'
     out+='#print axioms verifiedCases\n'+footer
     (work/'Legacy66.lean').write_text(out)
-    out='import Legacy66\nimport SquareFrontier\n'+header
+    out='import Legacy66\nimport SegmentedFrontier\n'+header
     out+='theorem square : '+TARGET+' := by\n  apply Collected.remaining.mpr\n  exact ⟨fun j => dispatch verifiedCases (smallIndex j), fun j => dispatch verifiedCases (highIndex j)⟩\n'
     out+=footer+'#oma_guard proof '+SCOPE+'.Reuse.square '+TARGET+'\n#print axioms '+SCOPE+'.Reuse.square\n'
     (work/'SquareAll.lean').write_text(out)

@@ -80,3 +80,26 @@ def generate(work,names):
         (work/('Part'+name+'.lean')).write_text(new)
 if __name__=='__main__':
     generate(Path(sys.argv[1]),sys.argv[2:])
+
+def respace_wide(src, base=58):
+    """Repeat the original 32-bit pivot sweep, with shorter intervals at the start."""
+    first=src.index('def z1 : State')
+    m=re.search(r'^def mask := geometric (\d+) (\d+)$',src,re.M)
+    w,n=map(int,m.groups())
+    if (w,n)!=(4212,3604):raise ValueError('Unexpected wide certificate')
+    prefix=src[:first]
+    state=0
+    remaining=n
+    steps=[]
+    while remaining>420:
+        size=min(base*3,base*n//remaining)
+        remaining-=size
+        nxt=state+1
+        prefix+=f'''def z{nxt} : State := eval% ((advance {w} mask {size} z{state}).getD (0,0,0))
+theorem step{state} : advance {w} mask {size} z{state}=some z{nxt} := by decide +kernel
+'''
+        steps.append(f'(Wide.append {w} mask {size} {remaining} z{state} z{nxt} step{state} ')
+        state=nxt
+    prefix+=f'theorem lastStep : pass {w} mask {remaining} z{state}=true := by decide +kernel\n'
+    prefix+=src[src.index('theorem check : Wide.selected'):src.index('  exact (Wide.append')]
+    return prefix+'  exact '+''.join(steps)+'lastStep'+')'*state+'\n#print axioms check\n'+src[src.index('end Friedland.Binary.Cut4212'):]

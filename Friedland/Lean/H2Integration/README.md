@@ -35,7 +35,7 @@
 
 [検査した公理](records/integration/RectFrontier.txt) と [旧版の十分条件との有限比較](records/integration/rect_compare.txt) を分けて保存した。比較対象は [比較コード](finite/rect_compare.py) の old 関数で、格子上の全探索を行った件数ではない。
 
-正方形の [107組の計算記録](records/integration/verify107.txt) は有限体での再計算結果。統合用に [assemble.py](assemble.py) が、107組の配列、旧33組の証明、新8組の証明と幅の拡張を同じ名前空間の定義で扱うファイルを生成する。Accounting.width の引数 OriginalWidth と Known は、それぞれ ClosedAxes.by_width と個別33組の証明が必要。SquareFrontier の生成だけではこの接続の検査は完了しない。
+正方形の [107組の計算記録](records/integration/verify107.txt) は有限体での再計算結果。統合用に [assemble.py](assemble.py) が、107組の配列、旧33組の証明、新8組の証明と幅の拡張を同じ名前空間の定義で扱うファイルを生成する。Accounting.width の引数 OriginalWidth と Known は、それぞれ ClosedAxes.by_width と個別33組の証明が必要。SegmentedFrontier の検証記録でこの接続の成否を確認できる。
 
 ## 再現手順
 
@@ -59,7 +59,7 @@ emit は原稿を .h2-build に生成する。one で長方形の単一ファイ
 
 66組のすべてに対応する BoundedSquare 定理の原稿が、同じリポジトリの [既存の証明](../../../ResearchVerification/Friedland/SquareH2) にある。[対応表](finite/legacy66.csv) は組、定理、ファイルの SHA-256 を記録している。[legacy.py](legacy.py) は元の1,301モジュール全体のハッシュを照合し、短縮版に既に入っている共通部分への import を付け替える。各証明の本文は元のままである。
 
-[LegacyTable](combined/LegacyTable.lean) で66組の順番を確認し、[Legacy66](combined/Legacy66.lean) で個別定理を参照する。[SquareFrontier](combined/SquareFrontier.lean) は旧33組と追加8組を幅の拡張に接続し、[SquareAll](combined/SquareAll.lean) は残りの66組を代入する統合原稿である。combined 内は閲覧用の抜粋であり、検査には生成された依存先が必要となる。
+[LegacyTable](combined/LegacyTable.lean) で66組の順番を確認し、[Legacy66](combined/Legacy66.lean) で個別定理を参照する。[SegmentedFrontier](combined/SegmentedFrontier.lean) は旧33組と追加8組を幅の拡張に接続し、[SquareAll](combined/SquareAll.lean) は残りの66組を代入する統合原稿である。combined 内は閲覧用の抜粋であり、検査には生成された依存先が必要となる。
 
 ```bash
 python3 -B verify.py plan
@@ -143,11 +143,13 @@ python3 -B records/integration/recheck.py .h2-build
 
 - [第3～4節の連結版](combined/Secondary.lean) には次元の算術、核の制限、係数の選択、反対角線上の和をまとめた。[Contraction](integration/Contraction.lean) は主方程式 $A$ に $C$ を加えたときの階数増分を、$C$ を $\ker A$ に制限した写像の階数として示す。[MiddleChoice](integration/MiddleChoice.lean) は $\dim\ker A=\kappa$、$\dim\ker(A|_{\ker C})=\max(0,\kappa-N)$ のとき、任意の $w\le N$ について係数を選び $\min(\kappa,w)$ だけ階数を増やす。構造付き階数と摂動については次項のとおり。
 - [FourierRepair](current/FourierRepair.lean) の joint_rank と specialize_template は既存の証明である。[ChainCore](combined/ChainCore.lean) の both_orientations はこれを用い、同じパラメータで HIGH・LOW について任意の $t\ge3$ と有限個の禁止値に対し、反対角線和の階数 $\min((h+k)n,hn+2hw+ew)$ を実現する。$e\le1$, $k,w>0$, $11k<3(2h+e)$, $11w<3n$ が必要。$t=3,4$ の補正も含む。projected_transfer は一次変分の射影への因数分解と次元の等式から元の摂動の最大階数を導く。経路行列については下記の unbalanced まで証明し、第5節で必要な実際の因子への接続を残している。再検査は `python3 -B verify.py chain --kernel`。
-- [Axes](base/Axes.lean) の from24 は $24\le a\le m$、far は $21\le a,2a\le m$ を扱う。旧証明の消去計算が大きい4組では [segments.py](finite/segments.py) が元のピボット列を複数の区間に分割する。中間状態の候補は各区間で Lean が照合する。生成と照合の成否は区別し、成功したモジュールのみを記録する。
+- [Axes](base/Axes.lean) の from24 は $24\le a\le m$、far は $21\le a,2a\le m$ を扱う。旧証明の消去計算が大きい5組では [segments.py](finite/segments.py) が元のピボット列を複数の区間に分割する。中間状態の候補は各区間で Lean が照合する。生成と照合の成否は区別し、成功したモジュールのみを記録する。
 - [反対角線射影](integration/AntiProject.lean) と [経路行列](integration/PathProjection.lean) では既存の [RectOpen](base/RectOpen.lean) から PathPencil、CanonicalMatrix、PathDimensions の節をそのまま抽出して CorePath を検証する。[余核](integration/PathCoker.lean) の diag_exact は全交代和を並べた写像の核が元の経路行列の像に一致することを示し、diag_right_inverse がその全射性を保証する。[射影の係数](integration/PathEntries.lean) は HIGH・LOW の物理的な左右の順を保ち、長・短・中間の各ブロックごとに核の端点からの寄与を計算する。再検査は `python3 -B verify.py paths --kernel`。
 - [非平衡鎖の連結版](combined/Unbalanced.lean) にはフーリエ構成から第4節の終わりと第5節のシフトまでを収めた。分割版は `python3 -B verify.py paths --kernel`、連結版は `python3 -B verify.py unbalanced --kernel` で検査する。成功を記録した版は [checked.json](records/integration/checked.json) を参照。
 - [PathFamily](integration/PathFamily.lean) で左右の長さを指定し、平衡な2種類を含む全6種類のブロックについて核・余核の次元を計算する。[PathOutputs](integration/PathOutputs.lean) は射影前の各出力を構成する。[PathConstruction](integration/PathConstruction.lean) の unbalanced では入力空間の基底ごとにこの出力を与える線形写像を作り、例外値を避けて摂動後の経路行列が最大階数になることを証明した。[PathLift](integration/PathLift.lean) の full_pencil は、実際の補正が核から余核への同じ写像を与えれば適用できる。
 - [Terminal](integration/Terminal.lean) は右の全経路に対して単一のシフトを構成し、長さ $t+1$ の経路の先頭に $t+2$ 乗を作用させると指定した終端列になることを示す。残るのは、この構成と実際の評価行列の関係である。具体的には単純スペクトルへの移行、左右で共通の節点を使う補間、未所有ラベルでの補正の実現と共有ラベルの対角条件が必要。ここまでの経路行列の定理だけで親命題を主張しない。
+- [3極の同時補間](integration/ThirdPole.lean) では、スペクトルに対応する基底での係数を $1,\eta_b,\eta_b^{t+2}$ とする。既存の四次式の補間と分離を使って、任意の固定した左の3行列に対し、スペクトル表示の和の階数以上の実際の右側の係数行列を与える。シフトの対角化と左側の節点を同時に合わせる部分は別途必要。
+- [単一ファイルの検査結果](records/integration/Unbalanced.txt) に全56件の公理検査の出力を収録した。[分割計算のテスト](test_segments.py) は元の行列データ、消去順、判定式、段数の一致を確認する。各区間を Lean が再検算することは別途必要である。
 - [統合用の入口](integration/Joint85.lean) は両親命題の残条件を1つの同値式にまとめる。生成時は正方形と長方形で重複する4区間を SquareNew から1回だけ読み込む。検証状況は checked.json の記載を参照。分割した消去計算を再現するには `python3 -B verify.py segmented --kernel`。これは19組の再検証を含む。
 - [Prefix7](integration/Prefix7.lean) は元の441次の小行列と候補逆行列との積について、先頭24行の全441列を証明する。残り417行と、別の891次・1573次の小行列については、ここでは全行の Lean 検証を主張しない。検査用の入力を作り直すには `OPENBLAS_NUM_THREADS=1 python3 -B verify.py prefix7 --kernel` を使う。
 - [検査時の記録](records/integration/grid_attempts.txt) における Quick7B2 の初回失敗は、空の添字集合 Fin 0 で従属関数を構成する箇所にあった。要素を導入してから空集合の消去を適用し、残りの行の生成にも反映した。

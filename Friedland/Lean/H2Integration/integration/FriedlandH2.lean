@@ -1,5 +1,5 @@
 import SquareAll
-import RectBundle
+import SharedRect
 
 /-! Combined research entry point. The two explicit inputs are the unresolved
 rectangular cases. The square theorem comes from the original 66 references. -/
