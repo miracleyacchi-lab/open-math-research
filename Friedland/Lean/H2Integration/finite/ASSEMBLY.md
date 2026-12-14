@@ -42,3 +42,19 @@ python3 -B finite/group_cases.py "$WORK" "$ROWS" --finish
 ## 大きな積の検査
 
 [ProductWindow.lean](../integration/ProductWindow.lean) の `glue` は隣接する行区間を結合し、`product` は先頭から全行を覆ったときに元の `productCheck` を導く。[product_windows.py](product_windows.py) は行の区間だけを分け、入力配列と結論を保つ。`schur_record.py --partial` を使うと、組全体が中断していても、証明済みの積だけを回収できる。区間を使った場合は結合の証明と入力配列を再生成し、共通補題のソース、オブジェクト、生成器の SHA-256 も照合する。
+
+## 全61組の原稿の展開と数値検証の再開
+
+[ハッシュ一覧](../records/integration/square_groups/README.md) と照合する。WORK はプロジェクトの各原稿を含むビルド先、ROWS は既存の行ブロックの原稿と記録を含む作業先、OUT は追加原稿の出力先とする。ROWS には `Units80–83`、`Align`、`Scatter`、`Restrict` 系と索引が必要である。`NumericRows`、`RectRows`、`Window`、`ProductWindow` の検証済みオブジェクトも ROWS に置く。実行時は固定の Lean ツールチェーンを PATH に置く。
+
+```bash
+R=records/integration/square_groups
+export OPENBLAS_NUM_THREADS=1
+python3 -B finite/seed_sources.py "$WORK" "$ROWS" "$OUT/program"
+cmp "$OUT/program/seed_sources.json" "$R/seed_sources.json"
+python3 -B finite/expand_numbers.py "$OUT/program/seed_sources.json" "$ROWS" "$OUT/extra" --expected "$R/number_sources.json"
+python3 -B finite/number_audit.py "$ROWS" "$R/number_sources.json" "$OUT/progress.json" --resume
+python3 -B finite/verify_numbers.py "$ROWS" "$OUT/extra" "$R/number_sources.json" "$OUT/progress.json" --lock "$WORK/arithmetic.lock"
+```
+
+最初の2つの生成器は Lean を実行しない。検証器は記録と実ファイルのハッシュを照合し、中断された場合にはソースと入力が一致する型検査済みのオブジェクトから再開する。`--keys` で組を指定できる。残りのある段階では終了コードが0にならない。各組の数値検査が通った後に `group_cases.py` で、その積と元の接行列の対応を証明する。
