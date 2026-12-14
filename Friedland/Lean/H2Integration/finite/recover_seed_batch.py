@@ -60,7 +60,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("fc", type=Path)
     ap.add_argument("out", type=Path)
-    ap.add_argument("--case", nargs="+", required=True)
+    ap.add_argument("--case", nargs="+", default=[])
+    ap.add_argument("--finish", action="store_true",
+                    help="Recover all 61 archived cases and check the original SquareAssembly and ReviewSquare endpoints")
     ap.add_argument("--reuse-shard", type=Path, action="append", default=[])
     ap.add_argument("--reuse-closure", type=Path, action="append", default=[],
                     help="Previous completed or partial recovery artifact")
@@ -76,9 +78,14 @@ def main():
     modules, _, _ = inventory()
     seeds = load(CAT/"seed_sources.json")
     part = load(CAT/"partition_sources.json")
-    need(len(a.case)==len(set(a.case)) and all(k!=ANCHOR and k in seeds["cases"] for k in a.case),
-         "invalid case list")
     keys, _ = formats()
+    need(len(keys)==61 and len(set(keys))==61 and set(keys)==set(seeds["cases"]),
+         "incorrect original 61-case index")
+    if a.finish:
+        need(not a.case, "--finish selects the exact entire table; omit --case")
+        a.case=[k for k in keys if k!=ANCHOR]
+    need(a.case and len(a.case)==len(set(a.case)) and all(k!=ANCHOR and k in seeds["cases"] for k in a.case),
+         "invalid case list")
     names = {k:"SeedGroup"+str(keys.index(k)) for k in a.case}
     needed = set().union(*(set(seeds["cases"][k]["imports"]) for k in [ANCHOR,*a.case]))
     needed -= {"PanelSound", BASE}
@@ -88,6 +95,7 @@ def main():
         p.mkdir(parents=True)
     report = dict(scope="selected research seed; not official H2 acceptance",
                   targets=a.case, anchor=ANCHOR, fc=FC, flags=FLAGS, source_ready=False,
+                  finish_requested=a.finish, endpoint_kernel_accepted=False, upstream_checked=False,
                   direct_imports=sorted(needed), checked={}, reused={}, failures={}, blocked={}, cases={})
     receipt = out/"receipt.json"
     save(receipt, report)
@@ -206,6 +214,23 @@ def main():
             expected[n] = v["source"]
     expected[BASE] = sha(f)
     expected.update(generated)
+    roots=list(names.values())
+    if a.finish:
+        # Use the pre-existing endpoint verbatim, not a new conditional theorem.
+        # Git blob checks bind the two files to the original audited project.
+        pins={"SquareAssembly":"b368ee0783312ae8004a3e822b62a552b561c57a",
+              "ReviewSquare":"442e7ec455c769be0e5c46434deb250ba52b5e81"}
+        for module, blob in pins.items():
+            data=(CAT/(module+".lean")).read_bytes()
+            actual=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+            need(actual==blob, "archived endpoint source mismatch "+module)
+            p=work/(module+".lean")
+            p.write_bytes(data)
+            expected[module]=sha(p)
+        imports=[BASE if k==ANCHOR else names[k] for k in keys]
+        need(imp(work/"SquareAssembly.lean")==imports, "incorrect endpoint import order")
+        need(imp(work/"ReviewSquare.lean")==["SquareAssembly"], "incorrect official comparison import")
+        roots=["ReviewSquare"]
     # Discover the precise dependency closure without loading unrelated cases.
     order = []
     seen, active = set(), set()
@@ -223,7 +248,7 @@ def main():
         active.remove(n)
         seen.add(n)
         order.append(n)
-    for name in names.values(): visit(name)
+    for name in roots: visit(name)
     report["source_ready"] = True
     report["closure"] = {n: expected[n] for n in order}
     report["closure_count"] = len(order)
@@ -322,16 +347,28 @@ def main():
             report["checked"][n] = result
         if n in needed:
             p.with_suffix(".ok").write_text("".join(sha(q)+"  "+q.name+"\n" for q in (p,obj,log)))
+        # Persist exact per-case state even if a later check times out.
+        accepted=set(report["checked"])|set(report["reused"])
+        report["cases"]={k:{"module":m,"kernel_accepted":m in accepted}
+                         for k,m in {ANCHOR:BASE,**names}.items()}
         save(receipt, report)
     accepted=set(report["checked"])|set(report["reused"])
     need(accepted.isdisjoint(report["failures"]) and accepted.isdisjoint(report["blocked"]),
          "inconsistent verification accounting")
     report["cases"]={k:{"module":n,"kernel_accepted":n in accepted}
-                     for k,n in names.items()}
+                     for k,n in {ANCHOR:BASE,**names}.items()}
     report["case_kernel_accepted"]=all(v["kernel_accepted"] for v in report["cases"].values())
+    if a.finish and {"SquareAssembly","ReviewSquare"}<=accepted:
+        need(len(report["cases"])==61 and report["case_kernel_accepted"]
+             and len(accepted)==len(order), "incomplete final closure")
+        need((work/"ReviewSquare.log").read_text().count("OMA guard: ok")==1,
+             "missing exact official H2 statement guard")
+        report["endpoint_kernel_accepted"]=True
     save(receipt,report)
     print("Independent integration results:",report["cases"],flush=True)
-    return 0 if report["case_kernel_accepted"] and len(accepted)==len(order) else 1
+    print("Original square H2 endpoint kernel checked:",report["endpoint_kernel_accepted"],flush=True)
+    return 0 if (report["case_kernel_accepted"] and len(accepted)==len(order)
+                 and (not a.finish or report["endpoint_kernel_accepted"])) else 1
 
 if __name__ == "__main__":
     if not __debug__: raise RuntimeError("Assertions required")
