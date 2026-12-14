@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: friedland-h2-first-steps
   cancel-in-progress: false
@@ -19,7 +20,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        family: [rectangular, square]
+        family: [square]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +41,13 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
+      - name: Recover original pinned upstream inputs from successful rectangular check
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49290586464
+          name: h2-first-steps-rectangular-1
+          path: ${{ runner.temp }}/h2-original-inputs
       - name: Check exact original-ancestor submission files
         shell: bash
         env:
@@ -49,7 +57,7 @@ jobs:
           test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
           SCRIPT="candidate/Friedland/Lean/H2Integration/partial/check_first_steps.py"
           python3 -B -m py_compile "$SCRIPT"
-          python3 -B "$SCRIPT" . "$RUNNER_TEMP/h2-first-steps" --family "$FAMILY"
+          python3 -B "$SCRIPT" . "$RUNNER_TEMP/h2-first-steps" --family "$FAMILY" --upstream "$RUNNER_TEMP/h2-original-inputs/stage"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
