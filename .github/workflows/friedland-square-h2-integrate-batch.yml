@@ -1,0 +1,125 @@
+name: Friedland square H2 independent integration batch
+on:
+  push:
+    branches: [friedland-h2-official-first-steps-20261214]
+    paths:
+      - '.github/workflows/friedland-square-h2-integrate-batch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+# The same group as the initial selected-seed recovery. Queue behind it,
+# rather than competing with it or rebuilding its common dependencies.
+concurrency:
+  group: friedland-square-h2-recover-one-seed
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.repository == 'miracleyacchi-lab/open-math-research' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49328788585
+          name: square-h2-selected-seed-13-108-1
+          path: ${{ runner.temp }}/previous-closure
+      - name: Require a recoverable selected-seed checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'previous-closure/receipt.json'
+          r=json.loads(p.read_text())
+          if not r.get('source_ready') or not r.get('lean'):
+              raise SystemExit('Initial source recovery incomplete; inspect its evidence before retrying.')
+          if set(r['failures'])-{'SeedGroup59'}:
+              raise SystemExit('A shared dependency failed; repair its actual error before another batch.')
+          if not r['checked'] and not r['reused']:
+              raise SystemExit('No reusable compiled checkpoint; inspect the initial run.')
+          print('Prior checkpoints:',len(r['checked']),len(r['reused']),flush=True)
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49297976543
+          name: square-h2-pending-shard-0-1
+          path: ${{ runner.temp }}/shard0
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49297976543
+          name: square-h2-pending-shard-1-1
+          path: ${{ runner.temp }}/shard1
+      - name: Prepare generator
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/h2-python"
+          "$RUNNER_TEMP/h2-python/bin/python" -m pip install numpy
+      - name: Integrate independent cases using the existing partitioned proof and checked dependencies
+        shell: bash
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          LEAN_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
+          SCRIPT="$PWD/candidate/Friedland/Lean/H2Integration/finite/recover_seed_batch.py"
+          "$RUNNER_TEMP/h2-python/bin/python" -B -m py_compile "$SCRIPT"
+          timeout --kill-after=30s 18000 lake env "$RUNNER_TEMP/h2-python/bin/python" -B "$SCRIPT" . "$RUNNER_TEMP/batch-recovery" --case 13_108 9_28 8_34 11_26 10_36 10_24 --reuse-shard "$RUNNER_TEMP/shard0" --reuse-shard "$RUNNER_TEMP/shard1" --reuse-closure "$RUNNER_TEMP/previous-closure" --check 2>&1 | tee "$RUNNER_TEMP/batch-recovery.log"
+      - name: Preserve exact sources, completed checkpoints, and failure diagnostics
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, shutil
+          t=pathlib.Path(os.environ['RUNNER_TEMP'])
+          source=t/'batch-recovery'
+          out=t/'batch-evidence'; out.mkdir(exist_ok=True)
+          if (t/'batch-recovery.log').exists():
+              shutil.copyfile(t/'batch-recovery.log',out/'run.log')
+          if not (source/'receipt.json').is_file(): raise SystemExit(0)
+          r=json.loads((source/'receipt.json').read_bytes())
+          shutil.copyfile(source/'receipt.json',out/'receipt.json')
+          for n in r.get('closure',{}):
+              for folder in ('project','numbers'):
+                  for ext in ('.lean','.olean','.log','.kernel','.audit','.ok'):
+                      f=source/folder/(n+ext)
+                      if f.is_file():
+                          d=out/folder/f.name; d.parent.mkdir(exist_ok=True,parents=True)
+                          shutil.copyfile(f,d)
+          for n in ('Scatter.json','Restrict.json'):
+              f=source/'numbers'/n
+              if f.is_file():
+                  (out/'numbers').mkdir(exist_ok=True)
+                  shutil.copyfile(f,out/'numbers'/n)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-integration-batch-01-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/batch-evidence/
+          retention-days: 30
+          if-no-files-found: warn
