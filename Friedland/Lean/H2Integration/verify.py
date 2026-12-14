@@ -7,7 +7,7 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 def run(args,**kw): return sub.run(args,check=True,**kw)
 def main():
     pa=argparse.ArgumentParser(description=__doc__)
-    pa.add_argument('target', choices=['secondary','rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','plan','table','pair','reverse','light','transfer','packet','prefix7','test7','rowproof','split'])
+    pa.add_argument('target', choices=['finite85','chain','axes','secondary','rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','plan','table','pair','reverse','light','transfer','packet','prefix7','test7','rowproof','split'])
     pa.add_argument('--build', type=Path, default=ROOT/'.h2-build')
     pa.add_argument('--kernel',action='store_true',help='recheck every module with leanchecker')
     pa.add_argument('--packed-grid', action='store_true',
@@ -106,7 +106,7 @@ def main():
                 ck.write_text(tag.read_text())
         visited[name]=key
         return key
-    groups={'split':['PaperSplit'],'secondary':['SecondaryArithmetic','HighLow','MiddleChoice','Secondary'],
+    groups={'finite85':['Finite85'],'chain':['AntiRank','ChainCore'],'axes':['Axes'],'split':['PaperSplit'],'secondary':['SecondaryArithmetic','HighLow','MiddleChoice','Secondary'],
             'packet':['MiniWitness7','MiniWitness9','MiniWitness11'],'test7':['MiniRow7B0'],
             'prefix7':['Prefix7'],
             'rowproof':['Rows1009','DirectTransfer','FastRows'],'light':['Light7','Light9','Light11'],'transfer':['PackedTransfer'],'pair':['FriedlandH2'],'reverse':['ReverseRegion'],'combined':['SquareAll'],'table':['LegacyTable'],'reuse':['Legacy66'],

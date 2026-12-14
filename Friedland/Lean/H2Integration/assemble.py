@@ -34,6 +34,8 @@ if __name__=='__main__':
             'Diag2352','Diag2475','Diag2548','Diag2560','Minor2744']
     for mod in checks: grouped('Archived'+mod,'Binary',mod)
     grouped('CheckClip','Binary','Clip16 Sweep16 Short2816')
+    from finite.segments import generate
+    generate(out,['CheckClip','ArchivedDiag2548','ArchivedDiag2560','ArchivedMinor2744'])
     grouped('LiftOriginal','SquareNew Binary','LiftTwo MaskedLift')
     for n in (2890,2916,2925,3150,3179,3328,3375,3468,3584,3757,3969,4046,4212):
         grouped('Old'+str(n),'Binary','Cut'+str(n))
@@ -149,6 +151,8 @@ theorem high_outside (a m : ℕ) (ha : 14 ≤ a) (hm : a ≤ m)
     grouped('Secondary',' '.join(imports),' '.join(secondary))
     # Keep §§3–4 as a separate section until their remaining geometric
     # hypotheses can be proved. No use of them as an axiom in after_split.
-    rc.extend(secondary)
+    chain=['AntiPrimary','AntiShort','AntiCorrect','AntiSpecialize','AntiRank']
+    grouped('ChainCore','FourierRepair',' '.join(chain))
+    rc.extend(secondary+chain)
     grouped('RectAll','Mathlib',' '.join(rc))
     grouped('RectBundle','SquareNew BothReductions',' '.join(rc[2:]))
