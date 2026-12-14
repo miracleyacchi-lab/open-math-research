@@ -1,0 +1,63 @@
+name: Friedland H2 pinned upstream checks
+on:
+  push:
+    branches: [friedland-h2-integration-20261214]
+    paths: ['.github/workflows/friedland-h2-paired-check.yml']
+permissions:
+  contents: read
+jobs:
+  upstream:
+    if: github.repository == 'miracleyacchi-lab/open-math-research' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+    env:
+      LEAN_NUM_THREADS: '1'
+      OMA_LINT_MERGED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - name: Check out the exact formal-conjectures revision
+        uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Check out the candidate branch at the triggering commit
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            Friedland/Lean/H2Integration
+      - name: Verify the checker files and statement digests
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
+          export D="$GITHUB_WORKSPACE/candidate/Friedland/Lean/H2Integration"
+          echo "D=$D" >> "$GITHUB_ENV"
+          echo "OMA_FC=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          python3 -B "$D/partial/fetch_pinned.py" "$RUNNER_TEMP/oma"
+          python3 -B "$D/partial/check.py" "$RUNNER_TEMP/oma" > "$RUNNER_TEMP/pinned.txt"
+          grep '^TARGET_MATCH ' "$RUNNER_TEMP/pinned.txt" | cmp - "$D/partial/evidence/target_sha256.txt"
+      - name: Install pinned Lean and Mathlib cache
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Run full checker on the two initial reductions and first children
+        run: |
+          set -euo pipefail
+          python3 -B "$D/partial/check.py" "$RUNNER_TEMP/oma" --lean 2>&1 | tee "$RUNNER_TEMP/root-verdicts.log"
+      - name: Preserve the separate upstream verdicts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: friedland-h2-first-children
+          path: |
+            ${{ runner.temp }}/pinned.txt
+            ${{ runner.temp }}/root-verdicts.log
+          if-no-files-found: warn
+          retention-days: 14
