@@ -11,7 +11,7 @@ def cases(i,proof,indent=2):
     return ('\n'+pad).join([f'fin_cases {i}']+['· exact '+s for s in proof])
 
 def choice(i,data):
-    return 'revert '+i+'\n  '+''.join('refine Fin.cases '+x+' ?_\n  ' for x in data)+'exact Fin.elim0'
+    return 'revert '+i+'\n  '+''.join('refine Fin.cases '+x+' ?_\n  ' for x in data)+'exact fun t=>Fin.elim0 t'
 
 def build(key,rec,core,d):
     c=rec['case']
@@ -75,7 +75,8 @@ theorem complete : Nonempty (SeedRecord {a} {q} {h} {k} {n} {N} {r} {seed} (by d
   · simp only [Fin.sum_univ_succ,Fin.sum_univ_zero]
     decide +kernel
 '''
-    for suffix in ('row','col','matches','','free','zero'):
+    s+='  · decide +kernel\n'
+    for suffix in ('col','matches','','free','zero'):
         s+='  · intro i\n    '+cases('i',[v+suffix for v in units],4)+'\n'
     s+='  · intro t\n    '+cases('t',[v+'.panel_ok' for v in panels],4)+'\n'
     s+='  · decide +kernel\n  · decide +kernel\n  · intro t i\n    fin_cases t <;> fin_cases i\n'

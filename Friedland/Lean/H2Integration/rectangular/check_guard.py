@@ -15,7 +15,7 @@ def clean(p):
     return ''.join(l for l in p.read_text().splitlines(keepends=True)
                    if not l.startswith(('import ','#print')))+'\n'
 def compose():
-    pos=next((d/'reductions').glob('*H3.R1.lean'))
+    pos=next((d/'reductions').glob('*H2.R2.H3.R1.lean'))
     n='OMA.R_'+pos.stem.replace('.','_')
     return (clean(source('StructuredResponse'))+clean(source('RectangularH2'))+
         ''.join((d/'ReviewEndpoint.lean').read_text().splitlines(keepends=True)[1:])+

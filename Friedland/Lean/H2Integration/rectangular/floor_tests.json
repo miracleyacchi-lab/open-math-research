@@ -1,0 +1,33 @@
+{
+  "method": "Lean.Elab.process",
+  "imports": [
+    "PoleLimit",
+    "BasisLimit",
+    "NumericSound"
+  ],
+  "full_official_check": false,
+  "tests": {
+    "main": {
+      "input_sha256": "0b558603b28798444934dcc4d4c1f1dd98e34101c3cf22822855d9d465e066af",
+      "output_sha256": "23e0f896357ac279c42ba85c9e63220fa47cbb1034aebe8cc67d943879cdd61c",
+      "axioms": "'ResearchVerification.Friedland.RectH2.CommonFloor.floor_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.floor_extra' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.floor_middle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.floor_upper' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n"
+    },
+    "blocks_strip": {
+      "input_sha256": "ee7ab847d6600b2fcdd56c2e74e75e259ce3da382b353bfc6b13dc1da0cf7b5c",
+      "output_sha256": "c3c913b4ce38231eff84f70a05d69f90c0bfef1cf66f25ba7cdeee7e98097e25",
+      "axioms": "'ResearchVerification.Friedland.RectH2.CommonFloor.blocks_unequal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.blocks_aligned' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.blocks_repair' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.blocks_glue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.strip_first' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.strip_aligned' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.strip_unbalanced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.strip_glue' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n"
+    },
+    "correction": {
+      "input_sha256": "23fb712654cf6ca38d09871c89d4283e106fd183c7087fd8e230f279b1d41b85",
+      "output_sha256": "270a1be5931e81b2aea617e66e0dfdebc2c19b07851f9c9871afb923663af60e",
+      "axioms": "'ResearchVerification.Friedland.RectH2.Chain.correction_exists' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n'ResearchVerification.Friedland.RectH2.CommonFloor.correction_lift' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\n"
+    },
+    "positive_glue": {
+      "input_sha256": "cb9817f66991ced7fa235cbb3673295ff75942b9dd73fd8765bfd53290cda218",
+      "output_sha256": "8c377c7f5f73beec90a11a9e803c9f2296800c16ad3da74ec84f1ab90f5f656c",
+      "axioms": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n",
+      "route_source_sha256": "9bd6afb317b3759901e710be4abcca1407423d824c2783b8413199a8b0d00cbb",
+      "context": "Includes parent reductions and renames ResearchVerification to TestIsolation. Two open commands have different line wrapping in the static file."
+    }
+  }
+}

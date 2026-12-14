@@ -15,7 +15,7 @@ def H1 : Prop :=
     let V:=2*(T:ℤ)-p
     let R:=(p:ℤ)-T
     let J:=V-R
-    let D:=J-R
+    let _D:=J-R
     (V≤R ∨ (0<J ∧ J≤R)) →
     let I:=Fin p ⊕ Fin (q-p)
     let own:I→Bool:=Sum.elim (fun _ => true) (fun _ => false)
@@ -78,7 +78,7 @@ def H4 : Prop :=
     let V:=2*(T:ℤ)-p
     let R:=(p:ℤ)-T
     let J:=V-R
-    let D:=J-R
+    let _D:=J-R
     let I:=Fin p ⊕ Fin (q-p)
     let own:I→Bool:=Sum.elim (fun _ => true) (fun _ => false)
     ∃ x:I→Fin 3→ℂ, ∃ y:I→Fin b→ℂ, ∃ z:I→Fin T→ℂ,
@@ -165,6 +165,7 @@ theorem strip_glue : OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2
     NarrowStrip.split b c hb hs hc h.1 h.2
   have l:=applyBlock h₁
   have z:=applyBlock h₂
+  change p₁+p₂=r at hp
   rw [← hp] at l z
   have hw:=SupportedGluing.two_blocks l z
   rw [hT,hp] at hw

@@ -7,6 +7,18 @@ from pathlib import Path
 import re,argparse,json,shutil,subprocess,tempfile
 
 names={'ResearchVerification':'Rct','Friedland':'Frl','RectH2':'R2g','OrderedPathWitness':'OPW','CommonFloor':'CFa','WeightedMoments':'WMt','PartialTangent':'PTg','RegularRightChart':'RRc','UnequalFloorWitness':'UFw','DenseSupportWitness':'DSw','LocalParameters':'LPr','ActualGenericCompletion':'AGc','TriangularPoleInterpolation':'TPi','BinaryDetector':'BDt','ActualSupportRank':'ASr','FourierMatching':'FMc','TriangularLeftChart':'TLc','TriangularRightChart':'TRc','PolynomialRightChart':'PRc','ProjectedOwners':'POw','LagrangeRightChart':'LRc','LeftStackedRank':'LSr','JointEvaluationChart':'JEc','FiniteDeformation':'FDe','EvaluationChart':'EVc','ResidualFactorization':'RFa','FourierPoles':'FPo','DirectCapacity':'DCp','LocalPathWitness':'LPw','FourierParameters':'FPa','TerminalValues':'TVa','WitnessConstruction':'WCt'}
+
+local_names={'ActualGenericCompletion','ActualNormalProjection','ActualPathBlocks','ActualSupportRank','AdjacentCross','AdjacentPlane','AdjacentSeeds','AdjacentWidth','AlignedSingleProduct','AllocatedInterpolation','BinaryDetector','BinaryExtension','CanonicalMatrix','CastlingIdentity','Chain','ChartFactorBases','CommonFloor','ConormalElimination','ConormalFiniteLift','CrossOpen','DenseInverseLift','DenseSupportMoments','DenseSupportWitness','DiagonalCompletion','DiagonalDetector','DiagonalEvaluation','DirectCapacity','EvaluationChart','FiniteDeformation','FourierCyclicOrder','FourierCyclicSwap','FourierMatching','FourierMinor','FourierPoles','FourierUncrossing','GapBound','GeneralDirectionLift','GenericRankOpen','GroupedPathKernel','JointEvaluationChart','JointWitness','LagrangeRightChart','LaurentProjection','LeftKernel','LeftRankOpen','LeftStackedRank','LinearRado','LocalParameters','LocalPathWitness','LoewnerNormal','MatrixPencilLift','NarrowStrip','OrderedPathWitness','OuterRange','PaperAssembly','PartialTangent','PathDimensions','PathPencil','PoleCompression','PoleFinitePerturbation','PoleInterpolation','PoleQuartic','PoleRepairLift','PolynomialRightChart','ProjectedOwners','RationalPoleProjection','RegularRightChart','ResidualFactorization','RightChartPermutation','RightStackedRank','SecondaryArithmetic','SecondaryPencil','SelectedPole','SharedColumnGluing','SharedColumnOpen','SharedWeightOpen','SlotWidth','Spectral','SupportDimension','SupportRankBridge','SupportedGluing','TriangularLeftChart','TriangularPoleInterpolation','TriangularRightChart','TwinWidth','UnequalFloorWitness','VariableWidth','WeightedMoments'}
+def strip_empty_opens(text):
+    present=set(re.findall(r'^namespace (?:\w+\.)*(\w+)$',text,re.M))
+    missing=local_names-present
+    def trim(m):
+        words=m[0].split()
+        if not missing.intersection(words):return m[0]
+        kept=[s for s in words[1:] if s not in missing]
+        return 'open '+' '.join(kept) if kept else ''
+    return re.sub(r"^open (?!scoped )\w+(?:[ \t]+\w+|\n  [A-Z]\w*)*(?=$)",trim,text,flags=re.M)
+
 def reduce_names(text):
  for n,r in names.items():
   if not re.search(r'^namespace (?:\w+\.)*'+n+r'(?:\.|$)',text,re.M):continue
@@ -24,6 +36,7 @@ def build(row,work):
             if s.strip() and not s.startswith('#')]
         slab='\n'.join(s for a,b in ranges for s in ls[a:b])+'\n'
         text+='section\n'+clean(slab)+'end\n'
+    text=strip_empty_opens(text)
     if row['shorten']:text=reduce_names(text)
     text+=row['end']
     if sha(text.encode())!=row['sha256']:raise ValueError('Dependency slice changed '+row['sha256'])

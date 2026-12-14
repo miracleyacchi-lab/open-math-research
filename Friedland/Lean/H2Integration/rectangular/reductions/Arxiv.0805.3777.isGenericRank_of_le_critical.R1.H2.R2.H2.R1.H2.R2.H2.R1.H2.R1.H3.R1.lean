@@ -17,7 +17,7 @@ def H1 : Prop :=
       let M:Matrix (Σ b:K,Σ j:I,Fin (l b-s j)) {p:K × I // l p.1=t ∧ s p.2=t+1} ℂ :=
         fun r p => let d:=s r.2.1 + r.2.2.val
                    ∑ i ∈ Finset.range (d+1), C p.val.1 r.1 i * V p.val.2 r.2.1 (d-i)
-      M.rank=min (∑ a:K,∑ i:I,s i-l a) (∑ a:K,∑ i:I,l a-s i)
+      M.rank=min (∑ a:K,∑ i:I,(s i-l a)) (∑ a:K,∑ i:I,(l a-s i))
 
 def H2 : Prop :=
   (∀ A G B D:ℕ, G<A → D<B → 3*(A-G)≤G → 5*A+2*G-(4*B+D)≥A-G →
@@ -30,7 +30,7 @@ def H2 : Prop :=
       let M:Matrix (Σ b:K,Σ j:I,Fin (l b-s j)) {p:K × I // l p.1=t ∧ s p.2=t+1} ℂ :=
         fun r p => let d:=s r.2.1 + r.2.2.val
                    ∑ i ∈ Finset.range (d+1), C p.val.1 r.1 i * V p.val.2 r.2.1 (d-i)
-      M.rank=min (∑ a:K,∑ i:I,s i-l a) (∑ a:K,∑ i:I,l a-s i)) →
+      M.rank=min (∑ a:K,∑ i:I,(s i-l a)) (∑ a:K,∑ i:I,(l a-s i))) →
   ∀ b T q p:ℕ, 0<T → T<p → p≤q →
     0≤(q:ℤ)*T+(p:ℤ)*((b:ℤ)+1)-3*(b:ℤ)*T →
     let U:=2*(b:ℤ)-q

@@ -74,3 +74,5 @@ python3 -B rectangular/route.py /tmp/friedland-build /tmp/friedland-rect --upstr
 python3 -B records/integration/closure.py /tmp/friedland-build RectangularH2 --objects
 python3 -B rectangular/check_guard.py --checkout /path/to/open-math-agents
 ```
+
+[分割時の補題の検査出力](floor_tests.json) では共通床の3領域への分岐、ブロックの結合、補正表の存在と持ち上げを含む14宣言について、既存の研究用モジュールを読み込んだ Lean の環境で公理を調べた。正の商の結合の枝については別の名前空間に移して宣言の不足を調べ、`OMA.solution` の公理を調べた。公式の依存関係だけを用いたファイル単位の再検証はこの記録には含めない。
