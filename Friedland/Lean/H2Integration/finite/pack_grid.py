@@ -3,6 +3,7 @@ Each chunk proves statements about the actual minor from the Lean input.
 """
 from pathlib import Path
 from grid_replay import verify
+from row_proof import quick_row
 import math
 def emit(work,d,g,packet=8):
     n=(d+2)*d*d
@@ -76,9 +77,14 @@ theorem checked : ∀ i, DirectTransfer.check minor candidate i=true := by
         row=(work/f'Row{d}B{k}.lean').read_text()
         (work/f'MiniRow{d}B{k}.lean').write_text(row.replace('import Data','import MiniData')
             .replace('DirectTransfer.check','MiniCell.check'))
-    (work/f'MiniWitness{d}.lean').write_text('import DirectTransfer\n'+proof.replace(
+    mini=('import DirectTransfer\n'+proof.replace(
         'import Data','import MiniData').replace('import Row','import MiniRow')
         .replace('DirectTransfer.check','MiniCell.check'))
+    for k in range(chunks):
+        if d==7 and k==0:continue
+        (work/f'Quick{d}B{k}.lean').write_text(quick_row(d,k,packet))
+        mini=mini.replace(f'import MiniRow{d}B{k}\n',f'import Quick{d}B{k}\n')
+    (work/f'MiniWitness{d}.lean').write_text(mini)
     print('Packets',chunks,'for',d,flush=True)
 if __name__=='__main__':
     import sys

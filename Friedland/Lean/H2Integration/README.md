@@ -6,9 +6,11 @@
 
 [両方の入口](integration/FriedlandH2.lean) は統合途中の原稿である。[長方形の単一ファイル](combined/RectAll.lean) は同じ定理を読むための連結版。検査したモジュールは [検査結果](records/integration/checked.json) の source_sha256 で識別する。leanchecker は個別の再検査を指す。両方の親定理を無条件に検証した状態には達していない。
 
-- 長方形は [2極の構成](integration/TwoPole.lean) と [適用範囲](integration/ReverseRegion.lean) をモジュール単位で検査した。[原稿第6節の分割](integration/PaperSplit.lean) の after_split も Lean を通った。OutsideSplit と正の商の容量超過の場合が残る。
-- 正方形は [66組の添字の一致](records/integration/LegacyTable.txt) が Lean を通った。個々の定理の証明と、それに依存する SquareAll 全体の検査は別に必要となる。
-- [分割候補の原本4件](partial) は固定した公式ツールの静的検査を通った。各第1子に対応する。上流の check-proof で受理された記録ではない。
+- 長方形は [2極の構成](integration/TwoPole.lean) と [適用範囲](integration/ReverseRegion.lean) をモジュール単位で検査した。[原稿第6節の分割](integration/PaperSplit.lean) の after_split と [第3～4節の補題の連結版](combined/Secondary.lean) は Lean と leanchecker を通った。OutsideSplit と正の商の容量超過の場合が残る。
+- 正方形は [66組の添字の一致](records/integration/LegacyTable.txt) と [先頭24行の積](integration/Prefix7.lean) が Lean と leanchecker を通った。個々の定理の証明と、それに依存する SquareAll 全体の検査は別に必要となる。
+- [分割候補の原本4件](partial) は固定した公式ツールの静的検査を通った。各第1子に対応する。上流の check-proof で受理された記録ではない。祖先モジュールを含む検査では、親より前の OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2 で終了コード137が記録されている。
+
+[固定した検査コード](https://github.com/lefttosolve2/open-math-agents/blob/4a1e3de93ad59298bf613d82bd2a2cd660dd66c1/tools/lint.py#L857-L872) の標準上限は512 KiB。問題ごとに例外指定があり得る。閲覧用の RectAll は847,400バイトで標準上限を超える。研究版では入口をまとめ、提出候補は個別に検査する。
 
 ## 長方形
 
@@ -116,3 +118,29 @@ test7 は先頭の8行、packet は3つのグリッド全体、combined --row-gr
 $b\le 1000$ までの比較は定理を使える範囲の例示である。全称命題の証明や達成率の推定には使えない。残りの OutsideSplit と正の商の枝については、紙面上の解析を Lean で証明する必要がある。
 
 `python3 -B verify.py split --kernel` で分割を検査する。大規模な検査には --keep-going を付けると、失敗したファイルに依存しない検査を続行し、失敗と依存先未完了を別に集計する。いずれかが残れば終了コードは非ゼロになる。
+
+### 残件と原稿の対応
+
+[after_split の型と証明](integration/PaperSplit.lean) で長方形の公式命題と次の2条件の論理積が同値であることを検査した。下記の数値は各条件に入ることを調べる例であり、テンソルに対する反例ではない。
+
+| 条件 | 計算例 | 原稿で対応する箇所 |
+| --- | --- | --- |
+| OutsideSplit | $b=34,c=46,r=58$。両方の商は0で、$(7b-4r)(4c-3r)=60>58$。$12b=408>406=7r$、$26b=884>870=15r$ のため、逆向きの構成も狭い帯の分割も直接使えない。 | [狭い帯への帰着の第5節](../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md)。帯内で localTest が成立しない場合には [非平衡鎖の第2～5節](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) の階数と実際の因子による実現が要る。 |
+| 正の商の枝 | $b=45,c=54,r=73$。$17=11+6$ と $19=16+3$ から商はともに1。$6(16-3)=78>73$。 | [狭い帯への帰着の第3、5節](../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md)。正の商での構造付き行列の階数、追加ラベルによる補正と元の接空間への移行が必要。 |
+
+正方形の [既存の107組](../../Workstreams/SQUARE-H2/2026-12-13/complete-coverage/PROOF.md) の計算、[再利用する66組の対応表](finite/legacy66.csv)、個々の Lean 定理の検査を区別している。先頭8行の確認後、[FastRows](integration/FastRows.lean) では零成分の項を飛ばした計算と元の検査式の等しさを証明した。9～16行目はこの等式を使って検査した。17行目以降は個別の行を独立した宣言にしてから8行の定理にまとめる。
+
+### 保存した記録の照合
+
+次の2行はソースを生成し、成功を記録したモジュールのハッシュと公理の出力を照合する。Lean 自体の再実行には各節の検証コマンドを使う。
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 -B verify.py plan --row-grid
+python3 -B records/integration/recheck.py .h2-build
+```
+
+### 追加で検査した範囲
+
+- [第3～4節の連結版](combined/Secondary.lean) には次元の算術、核の制限、係数の選択、反対角線上の和をまとめた。[Contraction](integration/Contraction.lean) は主方程式 $A$ に $C$ を加えたときの階数増分を、$C$ を $\ker A$ に制限した写像の階数として示す。[MiddleChoice](integration/MiddleChoice.lean) は $\dim\ker A=\kappa$、$\dim\ker(A|_{\ker C})=\max(0,\kappa-N)$ のとき、任意の $w\le N$ について係数を選び $\min(\kappa,w)$ だけ階数を増やす。これら2つの次元条件を同じ係数で実現する構造付き階数の議論、摂動からの復元、元の因子への接続は残る。
+- [Prefix7](integration/Prefix7.lean) は元の441次の小行列と候補逆行列との積について、先頭24行の全441列を証明する。残り417行と、別の891次・1573次の小行列については、ここでは全行の Lean 検証を主張しない。検査用の入力を作り直すには `OPENBLAS_NUM_THREADS=1 python3 -B verify.py prefix7 --kernel` を使う。
+- [検査時の記録](records/integration/grid_attempts.txt) における Quick7B2 の初回失敗は、空の添字集合 Fin 0 で従属関数を構成する箇所にあった。要素を導入してから空集合の消去を適用し、残りの行の生成にも反映した。

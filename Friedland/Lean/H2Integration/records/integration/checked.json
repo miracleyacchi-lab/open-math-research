@@ -114,6 +114,36 @@
       "lean": true,
       "leanchecker": false
     },
+    "Triples": {
+      "source_sha256": "31455cbe646135e4132342372f8cb25acde5e7c12bcb8d68ba579c554f02bf7f",
+      "olean_sha256": "d5a56ea19d01394714edcb519e6c7ce2ce250c0f130258dcd73040dbd872b79c",
+      "lean": true,
+      "leanchecker": false
+    },
+    "Sched": {
+      "source_sha256": "d9b2723eb243d961241c824042d539e37bed6b12207b7f8ebb499479dfb8cf3c",
+      "olean_sha256": "3b4782fe95fde08ef292caae687a2e0b3316f1989452e0e4f9dac82f3e0e9b83",
+      "lean": true,
+      "leanchecker": false
+    },
+    "Diagonal": {
+      "source_sha256": "13825aea5db7ce67086399e2310fff4c98b7f10e9d707462106b76bda4d09ea8",
+      "olean_sha256": "8b401d116ee666014f920f39540ca0c9d1ad95db37361bf282b33c1041a08ba8",
+      "lean": true,
+      "leanchecker": false
+    },
+    "StackEnd": {
+      "source_sha256": "424867cf383a636ad7335a096de4d0d2b34baf9c0d42f12acfb7aeded1d899a2",
+      "olean_sha256": "b27b1e383c648eb37f538a392406c60bfcbb4ecc7269ced383bbf4c185f0cfb1",
+      "lean": true,
+      "leanchecker": false
+    },
+    "Even": {
+      "source_sha256": "26ba749a35655048683b2d3ce9c0f883ab17ef28e0f4785f2e5ef7473fb8798a",
+      "olean_sha256": "71f9a5cd7967ae34d655ef7bc57ae00f37abcea3c7fd29b1300f40396fb8fcd5",
+      "lean": true,
+      "leanchecker": false
+    },
     "AxisTables": {
       "source_sha256": "d4e2a638cfca14809c9ed405d48a1d484dbd4c668d881250013baf11d279059e",
       "olean_sha256": "c803c78f11b40ea7809807682fdb3f7da93750389073cc6189c1749f904980df",
@@ -132,7 +162,7 @@
       "source_sha256": "d34ff05742bedff0ce394fe412a62b74d9845718cdbc1a537b37f533a36c9f95",
       "olean_sha256": "574e4bef1bf2a93a062f4fe53e029d912481acfb0b4207ca9300d573ead21b1d",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "LegacyTable.txt"
     },
     "JoinedCoverage": {
@@ -146,7 +176,7 @@
       "source_sha256": "3d2605802e619cb43d7f0aa96a899f409750d37482ed27d5425e656a01eeb4b7",
       "olean_sha256": "486aa85e3c7e0f725520a532148ad394f6d081b11c2f2e899324bfb0f8ae9d05",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "Accounting.txt"
     },
     "JoinedReceivers": {
@@ -184,6 +214,27 @@
       "leanchecker": true,
       "axiom_log": "HighLow.txt"
     },
+    "Contraction": {
+      "source_sha256": "dc513e5975f9743ac2d1b0c50c6f61f6f53341ea054333e5c61a1f7f31b9a2dd",
+      "olean_sha256": "c6a7e1ea504bf177568568748db44e4c8923445730190a610a154c94cb9e4966",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "Contraction.txt"
+    },
+    "MiddleChoice": {
+      "source_sha256": "618024db7c59476f55febbcba561e999d695d6976788b0fd715c8472d5b4cb7f",
+      "olean_sha256": "76c537e37f1e968cb2de5a9293b6041dbfcaaa10c9ed73898397b9e7ef6f2214",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "MiddleChoice.txt"
+    },
+    "Secondary": {
+      "source_sha256": "13185bda53a30e52d37665dcf999499a350da6dc4b0e8ac09c696e3803df6312",
+      "olean_sha256": "66e58d3d86026d11e4982a21a04c33cb65c3b7aad69bde7fa04c59dffff7b99a",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "Secondary.txt"
+    },
     "MiniBase": {
       "source_sha256": "185905199522c0fc7db2dc215682f3090e18c40f6f18e7d971fd8d63a29c5f03",
       "olean_sha256": "d6d8ba913313e3820e9eade2cb6c971e82457f78b4d7633652ff33d757994e99",
@@ -203,11 +254,39 @@
       "leanchecker": true,
       "axiom_log": "MiniRow7B0.txt"
     },
+    "FastRows": {
+      "source_sha256": "edd6a0dd468fb364dd42881595af43447fd0046b7c2162b6301f2d91501ceed2",
+      "olean_sha256": "6201f5c470e143451e3590ed3a95efd8f3f2fff4f239ffd6c415de73d9e30220",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "FastRows.txt"
+    },
+    "Quick7B1": {
+      "source_sha256": "224e3f47786f289b5918cb794ab188829b84a4826e9e78324129291cabe2c062",
+      "olean_sha256": "e7c06db1741624572af56b6f072451a82b2108162c27dcf0545ac8af82706bd7",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "Quick7B1.txt"
+    },
+    "Quick7B2": {
+      "source_sha256": "113ac0811f3d9bb6be67d5ead7283dbfc622333f3a838c56d76f3f9895595e88",
+      "olean_sha256": "0e37047d7a9b904950181f7867def3bb0ad25eb05ec3f4ba693f9c5a96e3e485",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "Quick7B2.txt"
+    },
+    "Prefix7": {
+      "source_sha256": "df6af8ec5ff4f903246bced09f5c9e0ee95e178ba288528f5a47a3cb0e376a91",
+      "olean_sha256": "11659adaa4f7b254a85116daa4aa671b7b7e9b8536059eea7677df49805b6e19",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "Prefix7.txt"
+    },
     "PaperSplit": {
       "source_sha256": "feeb82521a5f34aed41026f05eb9c58343a4483109c67106b2af531fa7dbe484",
       "olean_sha256": "4eb836c337cc418e88314ec62208eb24500ca13ec6e2764df182f16b6525729c",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "PaperSplit.txt"
     },
     "Digits": {

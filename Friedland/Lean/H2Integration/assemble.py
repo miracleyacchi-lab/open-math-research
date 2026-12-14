@@ -143,5 +143,12 @@ theorem high_outside (a m : ℕ) (ha : 14 ≤ a) (hm : a ≤ m)
         'FittedGeneric','CrossOpen','SampleOpen','FitNodes','JointChord','AvoidPoles',
         'SlotLift','FreeSlots','FourierRepair','CauchyInterpolation','Separate',
         'FullPole','RectFrontier','RectExact','TwoPole','ReverseRegion','PaperSplit']
+    secondary=['SecondaryArithmetic','Contraction','MiddleChoice','HighLow']
+    imports=sorted({m for mod in secondary for m in
+        re.findall(r'^import (Mathlib[.][\w.]+)',read(mod),re.M)})
+    grouped('Secondary',' '.join(imports),' '.join(secondary))
+    # Keep §§3–4 as a separate section until their remaining geometric
+    # hypotheses can be proved. No use of them as an axiom in after_split.
+    rc.extend(secondary)
     grouped('RectAll','Mathlib',' '.join(rc))
     grouped('RectBundle','SquareNew BothReductions',' '.join(rc[2:]))
