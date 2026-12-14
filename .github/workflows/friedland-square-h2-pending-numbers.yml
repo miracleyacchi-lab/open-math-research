@@ -1,0 +1,67 @@
+name: Friedland square H2 remaining numerical kernel checks
+on:
+  push:
+    branches: [friedland-h2-official-first-steps-20261214]
+    paths:
+      - '.github/workflows/friedland-square-h2-pending-numbers.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: friedland-square-h2-pending-numbers
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.repository == 'miracleyacchi-lab/open-math-research' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            Friedland/Lean/H2Integration
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Prepare NumPy source generator environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/h2-python"
+          "$RUNNER_TEMP/h2-python/bin/python" -m pip install numpy
+      - name: Reconstruct and independently kernel-check selected numeric imports
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
+          SCRIPT="$PWD/candidate/Friedland/Lean/H2Integration/finite/offload_pending_numbers.py"
+          "$RUNNER_TEMP/h2-python/bin/python" -B -m py_compile "$SCRIPT"
+          lake env "$RUNNER_TEMP/h2-python/bin/python" -B "$SCRIPT" . "$RUNNER_TEMP/square-h2-pending" --shard "$SHARD" --shards 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-pending-shard-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/square-h2-pending/
+          if-no-files-found: warn
+          retention-days: 30
