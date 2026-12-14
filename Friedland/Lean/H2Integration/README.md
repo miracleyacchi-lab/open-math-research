@@ -12,6 +12,20 @@
 - `extra_rank` は 4G ≤ 3A かつ D < B のとき、次数 3d+4 で既存の二重 Fourier 構成が使えることを示す。`right_remainder` は実際の右行列から補間多項式を引いた式を導く。
 - `column_chart` は非零の入力係数を吸収して元の射影の階数に戻す。`extra_of_right` には右側の実現 `OnRight` が必要。これと共有極側の `Shared` をともに無条件で示すまで、長方形の親 H2 は未証明。
 
+## 正方形の積から親命題への接続
+
+[SparseCore.lean](integration/SparseCore.lean) は `square_from_packed` で正方形だけを結論にしている。残る仮定は `∀ i : Fin 61, packedCheck i`。この仮定は圧縮した証明書の行列等式・台・分割を含み、外部の検算結果から自動的に真になるものではない。
+
+1. 各境界ブロックに対する右逆行列の検査と、2個の積 H Bₚ = Bⱼ、H Wₚ = Wⱼ − S により Schur 行 S を同定する。検査時に逆行列の定義を展開する必要はない。
+2. 共通行の対角ブロックに対する右逆、選択した共通行と核基底との零積、制限後の正方行列に対する右逆を検査する。
+3. `blocks_valid` と `packed_seed` で既存の `CoreTest` と `Smaller` に戻し、既存の有限幅被覆に接続する。
+
+[restrict61.py](finite/restrict61.py) は保存済みの各核基底の各列が一つの群にだけ台を持つことを確認し、同じ型の制限を一度だけ計算する。61組の [照合結果](records/integration/restrict61.json) で制限の積は1,300個から157個になる。ここで確認したのは有限体での外部計算であり、Lean における各組の証明は残る。
+
+## 依存29件の追加検査
+
+[実行記録](records/integration/closure-partial.txt) の末尾にある29件は Lean.Environment.replay の一括実行で、終了コード0。4,823宣言のうち [13件](records/integration/replay_exceptions.txt) は Lean が再帰関数用に生成した partial 宣言で、再検査の対象外。型の一致を確認した最終証明や公式チェッカーの合格とは別に扱う。[再現用スクリプト](records/integration/batch.py) は既存のソースとオブジェクトのハッシュを確認し、[一括検査](records/integration/ReplayBatch.lean) と [除外宣言の列挙](records/integration/Skipped.lean) を実行する。
+
 ## 正方形の疎行列検査
 
 [SparseProduct.lean](integration/SparseProduct.lean) の `sound_rows` は、長方行列の積を1行ごとの整数等式で検査する。各行の台の外がゼロであることを要求し、出力の各成分を39ビットずつに分ける。1行の台が262,144個以下なら、各桁の上界は 1008 + 262144 × 1008 × 1023 < 2^39。桁上がりを防いだうえで、1009の倍数判定が各成分に及ぶことを示す。Lean と leanchecker の両方で検査済み。
