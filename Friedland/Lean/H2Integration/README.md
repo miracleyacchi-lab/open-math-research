@@ -183,3 +183,9 @@ python3 -B records/integration/recheck.py .h2-build
 - `OPENBLAS_NUM_THREADS=1 python3 -B verify.py sparse7 --kernel` は441行の積と (9,217) の証人を検査する。891行と (11,441) には `sparse9`、1573行と (13,781) には `sparse11` を指定する。各回の検査で生成元と同じバイト列になることを [記録](records/integration/checked.json) と照合できる。
 - `OPENBLAS_NUM_THREADS=1 python3 -B verify.py plan --sparse-grid` は3組を差し替えた版の規模だけを集計する。全体を実行するには `combined --sparse-grid --kernel` を使う。未検査の依存先があるため、このコマンドの成功は主張しない。
 - この経路では旧版の MiniRow と Quick の残り全行の検算を要求しない。入力と出力の数学的な対応は sum_eq と cell_witness が担う。
+
+## (13,23) の個別検算
+
+[元の係数を使う生成手順](finite/cross_words.py) は以前の HeadCoreAnchor13_23Input から交差部分の係数を取り出す。添字対の順序を区別するため8群から56個の52次正方行列が得られる。[CrossWords](integration/CrossWords.lean) の fastTest_sound は、成分が指定した整数式に一致する行列に対し、行ごとの整数計算から有限体上の正しい積を得る。56組の整数計算は `OPENBLAS_NUM_THREADS=1 python3 -B verify.py wordchecks --kernel` で再現できる。元の行列の添字との対応づけは別に検査する。
+
+[局所部分の検算](finite/local_products.py) は8つの471行1053列の行列をそれぞれ境界416列と共通637列に分ける。境界に対する左逆 U と、境界を消す55行の V を取り、共通部分に V を作用させて R を作る。共通の459行と R を重ねた899行637列に対する左逆が Z である。外部で行った積の検査の出力は [local_products.json](records/integration/local_products.json) に記録した。再現するには、同じ作業ディレクトリで verify.py の emit を実行後、`OPENBLAS_NUM_THREADS=1 python3 -B finite/local_products.py .h2-build` を使う。[RectProduct](integration/RectProduct.lean) で長方行列の積を検査する規則は Lean で検証した。個々の U, V, R, Z を使った積についてはこの外部検査だけでは証明としない。
