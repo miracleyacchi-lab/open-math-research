@@ -6039,3 +6039,17 @@ C: [executed checker](Reports/universal-five-packet-budget-20261209/check.py) co
 - **M・全成分の高さ。** [指数階段](Reports/astra-ultra-integrated-20261214/EXPONENT_STAIRCASE.md)：k=ω(n)、D は異なる基底で指数下限 2^d,2^(d−1),…,2 を満たす最大 d、b=D+2。log₂(2n)+8≤9·2^k·(1−2^(−b−1))^floor(k/b)。高速窓に相異なる後続素数への単射が必要。[補遺](Reports/astra-ultra-integrated-20261214/EXPONENT_STAIRCASE_ADDENDUM.md) は一定数の例外を除いた指数の相乗平均が有界なら底 <2 とする。個々の指数が有界である必要はない。k や D の絶対上界は与えない。既知5例と合成回帰は定理の根拠ではない。
 
 **O.** 完全証明なし。担当 H2 の a=v₂(n) の絶対上界、無制限の X・二進森、二葉分類の例外指数、および多葉の一般問題が残る。Lean の新規カーネル検証・公式提出は行っていない。
+
+
+<!-- astra-ultra-second-pass-20261214 -->
+### 2026-12-14 JST — Astra Ultra 続編：厳密平方、境界面積、局所移送（M/C/O）
+
+[証明原稿と再現手順](Reports/astra-ultra-second-pass-20261214/README.md)・[検証ログ](Reports/astra-ultra-second-pass-20261214/VERIFICATION.txt)・[SHA-256](Reports/astra-ultra-second-pass-20261214/SHA256SUMS)。原稿コミット [4c369400c4](https://github.com/miracleyacchi-lab/open-math-research/commit/4c369400c468cbf185c1679cecbca79e5b0687d4)。研究開始 fe988e85f5e755ea36e0d668e242700bc3f5fa75、統合時親 e9b3664da26cdafccb252aea13dbb8509e5841c1、追記前台帳 blob 2a452c3ea75c2b6c073d03fa8b83ed5a50e84cc4。前回3,888件から始めた文書横断照合を継承、fe988e85 時点の全3,910件を blob 突合、更新親で1件追加された [mod59 報告](Reports/mixed-order-mod59-20261214/PROOF.md) を確認。個々の全論証や外部全資料を再証明したものではない。
+
+- **M/C・二葉の厳密平方因子** [証明](Reports/astra-ultra-second-pass-20261214/TWO_LEAF_EXACT_SQUARES.md)：L≤2 の未知解で、q≤2741、q≡±1 (mod 5)、q≢±5 (mod 13) を満たす奇素数の厳密な平方因子 q²∥n が必須（候補162）。その平方基底は前回31素数の例外指数基底と異なる。該当全基底の逆二乗和が 1/58100 を超える。20素数（≤241）の厳密平方か、所定の二つの通常素数接頭列と 17/23 の正の4倍指数のいずれか。n や指数に上限を置かず、上向き丸め有理数と解析的尾部で証明木を閉じた。節点 69/3/8/1 および 76/3/7/1、尾部比較8件。
+- **M・単一5型の境界面積** [証明](Reports/astra-ultra-second-pass-20261214/FIVE_FOREST_FRONTIER_AREA.md)：親先行の任意順序で A=Σ log₂(選択頂点以外の処理待ちラベル積) とすると、(e−X) log₂5≤A+o(Y²+A)。X→∞ で一様・閾値非有効。Schlickewei の p 進部分空間定理を有限長窓に用い、有理部分空間の退化と大きい余因子を明示的に処理。A=o(Y²) なら e=o(X²)。奇数 e の基底3を除いた森、特に奇数 e で五進側の葉2個にも適用。絶対上界ではない。繰越し式のコードは回帰用。
+- **M/C・円分群の五次指標** [証明](Reports/astra-ultra-second-pass-20261214/FIVE_PACKET_CHARACTER_OBSTRUCTION.md)：任意の b=2^c、d>1 の全素因子が 2,3,4 mod5 で s=v₂(Φ₂d(5^b)−1)≥50,150,933,100 なら一葉を除外、残余3の控除なし。u もその合同類だけなら ω(u)→∞ で L₅≥(2−o(1))τ(u)。b=2,4 に対する小閾値35/260/4580も与えた。全40指標恒等式・位数・全周期検査。mod59 密度の引用とは別の同時消去であり、1 mod5 の素因子は主定理の範囲外。
+- **M/C・全奇ハブの移送** [証明](Reports/astra-ultra-second-pass-20261214/ODD_HUB_PAIRED_TRANSFER.md)：ペア後 G 群、スケール対数和 L、普通頂点数 R、外部供給 Z について L≤κR+G log₂(31Z/G)、κ=log₂1.59。外向き移送だけでも S≥(1/κ−o(1))TV、T=τ(u)、V=log₂N/(3 max(1,ω(u)))。少頂点と正規化低移送の同時条件では指数集合が有限、n 全体の有限性ではない。前回の12行証明書を再実行し 1,119 節点、追加の初期12・円分1,020・ペア680・既知5解の検査も合格。
+- **M・全成分の滑動窓評価** [証明](Reports/astra-ultra-second-pass-20261214/ALL_COMPONENT_SLIDING_WINDOWS.md)：累計供給を上回る新規供給の実際の付値と、重なり窓の集積を使った全解への高さ上界。例外 s 基底以外の後続平均が新規供給の g 倍以下なら、k=ω(n) に対し log₂n=O_{s,g}(2^k/k^η)、η>0。平均条件の普遍性も k の絶対上界も未証明。既知例と合成の再生は定理の根拠ではない。
+
+**O.** 担当H2の a=v₂(n) の一様上界、両葉分岐に残る平方・例外指数、L≥3 の一般問題は未解決。新規 Lean カーネル検証、Left to Solve への提出なし。
