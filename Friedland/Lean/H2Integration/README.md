@@ -23,6 +23,20 @@
 
 再現用の入口は `python3 -B verify.py extraComplete --kernel`。[検証区分](records/integration/extra_dependencies.json) はソースと生成物のハッシュを照合した時点の記録。未再検査のファイルは build_only に残す。
 
+## 正方形61組の数値証明と適用範囲
+
+[NumericRows.lean](integration/NumericRows.lean) の `check` は左辺を10ビット、右辺を39ビットで格納し、出力行ごとに一度だけ合同式を検査する。[NumericSound.lean](integration/NumericSound.lean) の `certified` により、検査成功なら入力から復号した行列に右逆がある。任意の入力配列に対する証明であり、配列の正しさを公理にしていない。
+
+- [ハッシュ記録](records/integration/numeric61.json) の対象は61組の対角ブロック851個、(8,33) の境界2個と最後の核への制限1個。19ファイルに分け、854個の `check = true` を `decide +kernel` で証明し、各宣言の公理と各ファイルの `leanchecker` 終了を確認した。
+- 数値配列の復元には元のテンプレート、保存されたピボットと逆行列のハッシュを使う。生成した配列と `coreMatrix` などの定義との一致、残りの境界・最終行列、Schur 等式、核基底等式の個別証明が必要。854件は親定理を閉じた件数ではない。
+- [TemplateRestriction.lean](integration/TemplateRestriction.lean) の `via_templates` は各核基底の列が一つの群にだけ台を持つとき、同一テンプレートの制限が共有できることを示す。[JumpKernel.lean](integration/JumpKernel.lean) は合同法の任意の初期値に対して20段の二進合成が元の漸化式の指定位置に一致することを示す。これらの証明に有限体の外部検算を用いていない。
+
+Lean 4.33.1 を選択し、このディレクトリから以下で数値部分を再生成できる。初回は空の作業先を使い、再開時は同じ作業先を指定する。入力、環境、ソースと生成物のハッシュを比較して成功分を再利用する。
+
+```sh
+python3 -B finite/replay_rows.py /tmp/friedland-sq-products --report /tmp/friedland-sq-products.json
+```
+
 ## 正方形の積から親命題への接続
 
 [SparseCore.lean](integration/SparseCore.lean) は `square_from_packed` で正方形だけを結論にしている。残る仮定は `∀ i : Fin 61, packedCheck i`。この仮定は圧縮した証明書の行列等式・台・分割を含み、外部の検算結果から自動的に真になるものではない。
