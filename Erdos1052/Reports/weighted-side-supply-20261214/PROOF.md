@@ -20,7 +20,7 @@ Let y=2^r>=8, R=y-1, A=tR, K=bitlength(A), delta=A-2^(K-1). Suppose A<y delta<=2
   Delta=(delta+t)/y=t-2^(K-1-r), 0<Delta<3t/y.
 Since y>=8, Delta<t/2, so this is exactly the Delta in section 1. Also 4t/y>=1 and max(Delta,T0)<=4T0 t/y. Substitute into (2) and take the d-th root:
   y <= 16 T0^2 t^(1-2^(1-m)) product_(i=1..m) g_i^(2^(1-i)).   (3)
-The factor 16 is uniform in m. For m=1 this says y<=16 T0^2 g_1. The sharper first inequality Delta+T0>=2^h_1 also gives g_1 >= (p_1+1)/(Delta+T0) >= y/(7T0) using Delta<3t/y, T0<=4 T0 t/y, T0>=1. We retain (3) in all applications. This is an elementary local result, not an existence statement for actual plateaus.
+The factor 16 is uniform in m. For m=1 this says y<=16 T0^2 g_1. The sharper first inequality Delta+T0>=2^h_1 also gives g_1 >= (p_1+1)/(Delta+T0)  >= y/(7T0^2) using Delta<3t/y, T0<=4 T0 t/y, T0>=1. We retain (3) in all applications. This is an elementary local result, not an existence statement for actual plateaus.
 
 ## 3. Actual binary path: inherited prerequisites and pure-side separation
 
@@ -39,7 +39,7 @@ Let m be the number of actual ordinary off-path child labels in A other than R a
 Equation (3) with T0 above proves
   sum_(i=1..m) 2^(1-i) log2(g_i)
   >= log2 y -(1-2^(1-m))log2 t -2log2 T0 -4.               (4)
-This is new even with m variable. In particular if at most M>=1 nonpure side child labels occur along the path, it gives, uniformly in the escape sequence,
+This is new even with m variable. In particular if at most M>=1 nonpure side child labels occur along the path, it gives, uniformly in the escape sequence (which necessarily has B>=2 by R^2<=3A),
   sum_i 2^(1-i) log2(5^w_i J_i)
     >= [1-(1-2^(1-M))(B-1)-o(1)] log2 a.                  (5)
 No bound on total e or on their labels, and no Wieferich premise. Formula (4) is also useful when m varies; for fixed B>2 its lower bound need not be positive at large m.
