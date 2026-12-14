@@ -1,0 +1,438 @@
+{
+ "dependencies": {
+  "templates61.json": "26e63bb7da2a8199c032e29ba50c4c8584a4af859d383f220f3e7b4b4f85f2f9",
+  "core61.json": "a61370533681b6dcf342b6b97ddd0366c65effe8b9848fb02f4e2f195faa8e76",
+  "inverses61.json": "1878d9b0c006cfa6da486936e9d9377865e821c9c63104d272a1c5fdd0b7e171",
+  "SparseProduct.lean": "e7e6b607fff2aa0a499f873ec1640c70913f2f5e2719194447a96ba898404918"
+ },
+ "format": "external only, SHA256 of ordered [rows, inner, columns, support size, SHA256(packed RHS rows in fixed little-endian bytes)] lists",
+ "results": {
+  "23_26": {
+   "products": 28,
+   "rows": 2800,
+   "sparse_terms": 1835229,
+   "dense_terms": 2808064,
+   "digest": "f70e59aa5f107a6d06ed045caf89021b6c734d365f39ac0b74c5d4a639ac54eb"
+  },
+  "21_23": {
+   "products": 26,
+   "rows": 2034,
+   "sparse_terms": 1048472,
+   "dense_terms": 1576440,
+   "digest": "57a6f7d03fb1f083979a4ebcbc49f910517cc606864878d235b3233bf02cc3af"
+  },
+  "23_24": {
+   "products": 28,
+   "rows": 2890,
+   "sparse_terms": 1673174,
+   "dense_terms": 2752536,
+   "digest": "17ad0657da71769b0244d1bd2280bf7346b8e640dd20bc79a5de51c7010e8c72"
+  },
+  "21_26": {
+   "products": 26,
+   "rows": 2699,
+   "sparse_terms": 1133867,
+   "dense_terms": 2178526,
+   "digest": "2ee2c469251b804bdb8d823d895acd34326781c74d4912e84ecae5e543403bd2"
+  },
+  "22_25": {
+   "products": 27,
+   "rows": 3716,
+   "sparse_terms": 1293945,
+   "dense_terms": 3419162,
+   "digest": "8bea04484299aed4a087c9eaf2ba8443cf03dad645e99950d94f494c351b1c14"
+  },
+  "18_26": {
+   "products": 23,
+   "rows": 2480,
+   "sparse_terms": 517500,
+   "dense_terms": 1521010,
+   "digest": "b474822741a6e3c9cf5f2bbae41b26954f8543fab76e941f708e0768d0d35ebf"
+  },
+  "23_23": {
+   "products": 28,
+   "rows": 3908,
+   "sparse_terms": 1475259,
+   "dense_terms": 3773284,
+   "digest": "7cad58ac05dd063aa929dfbe8433e2508a0497eef4a131443992da709389c997"
+  },
+  "15_26": {
+   "products": 20,
+   "rows": 1188,
+   "sparse_terms": 203848,
+   "dense_terms": 444120,
+   "digest": "4b73d6516dae8ceee8afb2c3b3416357296adcd126c07fce3fe5be09a7704270"
+  },
+  "20_21": {
+   "products": 25,
+   "rows": 2060,
+   "sparse_terms": 742052,
+   "dense_terms": 1342060,
+   "digest": "b9aec544194b8a3f19ade5919f4340fc91620dc12888728354c7c58de3d92ab7"
+  },
+  "18_21": {
+   "products": 23,
+   "rows": 1948,
+   "sparse_terms": 433719,
+   "dense_terms": 1026366,
+   "digest": "28a8d05df5c5050594ccd730704dd346e0ba56263c42f709c88384ff8f418806"
+  },
+  "18_28": {
+   "products": 23,
+   "rows": 2440,
+   "sparse_terms": 549844,
+   "dense_terms": 1517184,
+   "digest": "45cd08cf7563e73dcaf53864e5345d09b9d3174345c9e539ff46b965908b85f5"
+  },
+  "17_35": {
+   "products": 22,
+   "rows": 1670,
+   "sparse_terms": 474783,
+   "dense_terms": 913912,
+   "digest": "79e502ed241bb10d5b48ca6b59818ae938ed389dfe59d6ee656a3a70af35f4e9"
+  },
+  "19_23": {
+   "products": 24,
+   "rows": 1965,
+   "sparse_terms": 607759,
+   "dense_terms": 1179169,
+   "digest": "338268f2dda0b76a8b8de34908c7e42e9a6b3601544cc706d264d194f499fb59"
+  },
+  "22_26": {
+   "products": 27,
+   "rows": 2772,
+   "sparse_terms": 1420645,
+   "dense_terms": 2460742,
+   "digest": "478ac23fac0bf3a0f625b438a1a5e72041fc49395ad85a4e8a0903cc3f33e304"
+  },
+  "20_20": {
+   "products": 25,
+   "rows": 2836,
+   "sparse_terms": 675609,
+   "dense_terms": 1928344,
+   "digest": "d01743852386e9434776d503e7a25dbf1e968ed7e260645b69ad7fd866b4ea36"
+  },
+  "20_34": {
+   "products": 25,
+   "rows": 2458,
+   "sparse_terms": 1104327,
+   "dense_terms": 1973848,
+   "digest": "606b2e317abf3959d30eecc1bc35cb8e17ed450281991c87f00942173e560e68"
+  },
+  "14_22": {
+   "products": 19,
+   "rows": 1184,
+   "sparse_terms": 131705,
+   "dense_terms": 377350,
+   "digest": "8bc0ed056a20a08aae15d73c09ad70cdcfc0d7c8d442f45ad862f90d5890a129"
+  },
+  "12_71": {
+   "products": 23,
+   "rows": 1252,
+   "sparse_terms": 107138,
+   "dense_terms": 342496,
+   "digest": "c2ad82404b1fe078836dc504b8f6ab871ce06f8970a19e8edd5a7bea3e809ddb"
+  },
+  "12_45": {
+   "products": 20,
+   "rows": 984,
+   "sparse_terms": 89286,
+   "dense_terms": 255756,
+   "digest": "1976a6bc3bb4af0d67700825aff0fc65a483e62ef438a9c4b4cfad58a9070984"
+  },
+  "12_46": {
+   "products": 23,
+   "rows": 1710,
+   "sparse_terms": 115167,
+   "dense_terms": 506664,
+   "digest": "c3f78ee05b9d676c794089da8223a1551bcdf45da0bdc7daa55a138218bce6c7"
+  },
+  "14_21": {
+   "products": 19,
+   "rows": 832,
+   "sparse_terms": 118692,
+   "dense_terms": 243994,
+   "digest": "ae8fc2681e380acad07d23ef3b74f2ae1fdf13f831bde7b62c8dffe64ae0c60e"
+  },
+  "14_23": {
+   "products": 19,
+   "rows": 802,
+   "sparse_terms": 128461,
+   "dense_terms": 246372,
+   "digest": "8b063f1b75cabfd34e36ef53a4e3b08fefbea4b0d277d2278e46613f5bb413bf"
+  },
+  "12_70": {
+   "products": 26,
+   "rows": 2016,
+   "sparse_terms": 132006,
+   "dense_terms": 617504,
+   "digest": "aa4f8869d40ba89c9c53c4b7e7e9ba6272d5765e6aca3693ee8b679af0bd8edf"
+  },
+  "14_26": {
+   "products": 19,
+   "rows": 1152,
+   "sparse_terms": 141946,
+   "dense_terms": 375840,
+   "digest": "2f9b4ad3d70a5f759d49e7ad7dc9d06070026b76c00f60a327591f7c890d6cfb"
+  },
+  "12_33": {
+   "products": 20,
+   "rows": 1020,
+   "sparse_terms": 85221,
+   "dense_terms": 257424,
+   "digest": "edc6328d88ab7a11a3de19ee56366a19ed358c3ed54b6ab7854ad1183b14465e"
+  },
+  "10_76": {
+   "products": 24,
+   "rows": 1008,
+   "sparse_terms": 46512,
+   "dense_terms": 189754,
+   "digest": "5b15659d2225c41b0e6e4404a3b38cc17585d6d67becef0753f88c46d7d1a6f9"
+  },
+  "12_25": {
+   "products": 17,
+   "rows": 728,
+   "sparse_terms": 62087,
+   "dense_terms": 165484,
+   "digest": "a007240b03d739fcac129335d30c40e805777affe2de12fc7244608ec09de072"
+  },
+  "12_26": {
+   "products": 20,
+   "rows": 1426,
+   "sparse_terms": 91183,
+   "dense_terms": 398288,
+   "digest": "80baa6f69c72ce53d5f8b8cc34bd3a7302c7717f0e1675f5961ff4cba687dd17"
+  },
+  "16_20": {
+   "products": 21,
+   "rows": 1326,
+   "sparse_terms": 229978,
+   "dense_terms": 516996,
+   "digest": "0a611a2eba9a64c283fea41efe2aad5308e74c55a5070d015df81caae11b85d2"
+  },
+  "10_36": {
+   "products": 18,
+   "rows": 624,
+   "sparse_terms": 32836,
+   "dense_terms": 108064,
+   "digest": "d2e795297c0fbbbde01409e43b4b4fbbca37197803cc3c8abe98b84000daefe5"
+  },
+  "10_77": {
+   "products": 27,
+   "rows": 1598,
+   "sparse_terms": 61741,
+   "dense_terms": 346084,
+   "digest": "7335fe8293a04ca309c619b8205e1b97b62337c8674f9df72f956fef401846eb"
+  },
+  "10_37": {
+   "products": 21,
+   "rows": 1144,
+   "sparse_terms": 47646,
+   "dense_terms": 232918,
+   "digest": "e388312683ad127cdaf8c408f7393ecc4d1f321022193a515bfa7ad51235b56c"
+  },
+  "12_146": {
+   "products": 38,
+   "rows": 3338,
+   "sparse_terms": 182753,
+   "dense_terms": 1070752,
+   "digest": "a0109cc14ad066fab8bd33d570781a76af3b4e0fc6dc78192731b82cf6eda5f5"
+  },
+  "10_24": {
+   "products": 18,
+   "rows": 656,
+   "sparse_terms": 32458,
+   "dense_terms": 110130,
+   "digest": "5503ba94b305199e63976ab8f2c1d0f0feba2e4621bd9c48d915351aa21cb46a"
+  },
+  "12_34": {
+   "products": 20,
+   "rows": 1388,
+   "sparse_terms": 93703,
+   "dense_terms": 391480,
+   "digest": "2cb5bedede1cb5cd2883337577712af534ccede7932b63f3ac6e7b343579825a"
+  },
+  "12_145": {
+   "products": 32,
+   "rows": 2096,
+   "sparse_terms": 142521,
+   "dense_terms": 595980,
+   "digest": "f0563c8fe15f2dfabb3eec4fcd000255b39f4b0a10633aa4e3c3a6cc7c7a6dba"
+  },
+  "8_34": {
+   "products": 19,
+   "rows": 702,
+   "sparse_terms": 17806,
+   "dense_terms": 93644,
+   "digest": "f1510c352b259f607c8c59b7c931168f7036bd8bc3ed203502d6688ec4356275"
+  },
+  "8_33": {
+   "products": 16,
+   "rows": 356,
+   "sparse_terms": 10614,
+   "dense_terms": 39312,
+   "digest": "a657a81f68939159e4be7c657b6b3fad5d0493d5bdb1b5f6d8be2ae7d6d36ee1"
+  },
+  "9_41": {
+   "products": 23,
+   "rows": 1265,
+   "sparse_terms": 39295,
+   "dense_terms": 235897,
+   "digest": "43b6242bcf6b630a7b1e26c867626451b5a5bba0e8e836b19de45e0f6a74c4ce"
+  },
+  "11_23": {
+   "products": 19,
+   "rows": 1004,
+   "sparse_terms": 55556,
+   "dense_terms": 215854,
+   "digest": "2a86dab5049c81af6e9fa12ba42417ff86850c4aef41194d1c5f70ad5e917e79"
+  },
+  "11_31": {
+   "products": 19,
+   "rows": 969,
+   "sparse_terms": 56490,
+   "dense_terms": 211747,
+   "digest": "90c183408ca7d7489ec97ee2a930458da9ff2f3121f5af2ace0f0e901e7a15bb"
+  },
+  "11_60": {
+   "products": 25,
+   "rows": 1894,
+   "sparse_terms": 92207,
+   "dense_terms": 518560,
+   "digest": "e9a4bbda9dfccc6a1fcb214c1d24c1c99b3bdc14ea169ee3432702012e57f645"
+  },
+  "11_144": {
+   "products": 40,
+   "rows": 3411,
+   "sparse_terms": 141250,
+   "dense_terms": 991512,
+   "digest": "2e98b8ec59ff0eb16d580da3526abad032b3c1047c8208a205b7219198be5e56"
+  },
+  "13_24": {
+   "products": 18,
+   "rows": 1116,
+   "sparse_terms": 95678,
+   "dense_terms": 320736,
+   "digest": "f372c63c14674611fe745829aca3c276b4564b238810617f38e478c213795704"
+  },
+  "13_30": {
+   "products": 21,
+   "rows": 1495,
+   "sparse_terms": 131563,
+   "dense_terms": 467050,
+   "digest": "3d3bec104486ac2e3527da851021dd8fc54d04cde7c0d2ad86742d21b1cbacf5"
+  },
+  "13_36": {
+   "products": 21,
+   "rows": 1456,
+   "sparse_terms": 137244,
+   "dense_terms": 462336,
+   "digest": "d39e1aa12303f84d559559fe086fe1c946bc22494f4795e6f80d2149c038584a"
+  },
+  "13_48": {
+   "products": 21,
+   "rows": 1417,
+   "sparse_terms": 144152,
+   "dense_terms": 458746,
+   "digest": "4788eb8a97c3736716d0bd178f3f408e50a3dee72685b20d8e7a8523cca7e9d1"
+  },
+  "13_83": {
+   "products": 30,
+   "rows": 3107,
+   "sparse_terms": 230857,
+   "dense_terms": 1214445,
+   "digest": "6d5eb54cf1aac9e4ec223943a99bcd3335a77c1578bca1015b0a05e83c71cce7"
+  },
+  "13_153": {
+   "products": 39,
+   "rows": 4320,
+   "sparse_terms": 282826,
+   "dense_terms": 1730008,
+   "digest": "b7b074349483b29253cbadb4a6c9782c7990eee315a3720ecb84eb4b3ed9b429"
+  },
+  "9_28": {
+   "products": 17,
+   "rows": 592,
+   "sparse_terms": 20912,
+   "dense_terms": 86016,
+   "digest": "69d5cb86ad020bc32763946a7e80b2cb10f6db610c418e8313798d28d8b74c36"
+  },
+  "9_70": {
+   "products": 26,
+   "rows": 1119,
+   "sparse_terms": 35395,
+   "dense_terms": 183978,
+   "digest": "2063fc60eb7ad90d339487dbee74d7eb00564de7d0ec1f72c410af89de83c72c"
+  },
+  "11_26": {
+   "products": 16,
+   "rows": 443,
+   "sparse_terms": 37499,
+   "dense_terms": 83332,
+   "digest": "693be7a100b1a8efe0a76ca99dc018597e54375a0a0aece3d437d3b02e6eb6c0"
+  },
+  "11_45": {
+   "products": 22,
+   "rows": 1216,
+   "sparse_terms": 69868,
+   "dense_terms": 282864,
+   "digest": "9af7bdae011f98df681417c7c6593f9e57608900488c73c4362d2696a16165a9"
+  },
+  "11_85": {
+   "products": 28,
+   "rows": 1721,
+   "sparse_terms": 89723,
+   "dense_terms": 422869,
+   "digest": "cdf91f3c5e86ba800db34792d1917d1cca4043515a055d4ec68afb52e61d40d2"
+  },
+  "13_23": {
+   "products": 18,
+   "rows": 779,
+   "sparse_terms": 87175,
+   "dense_terms": 201541,
+   "digest": "a8446ad7795375d152061a7e74e859ce2368c50d55c3cc15813df95dd9c15702"
+  },
+  "13_27": {
+   "products": 18,
+   "rows": 750,
+   "sparse_terms": 94694,
+   "dense_terms": 202516,
+   "digest": "6d6c97e6f6003a7068ed87a9a33079cb4eef3173d76c407693983ad322367e9f"
+  },
+  "13_33": {
+   "products": 21,
+   "rows": 1075,
+   "sparse_terms": 125494,
+   "dense_terms": 314879,
+   "digest": "ce28e0b55fc10cfc7a756c6cdf1d1f6fb03e7059c3e0980879340aa4b7f1f76e"
+  },
+  "13_41": {
+   "products": 21,
+   "rows": 1038,
+   "sparse_terms": 132357,
+   "dense_terms": 315238,
+   "digest": "de51f1c4a65353b5366411ee559549427768410fd75f9e0da8f27e101bbf77ab"
+  },
+  "13_66": {
+   "products": 24,
+   "rows": 1764,
+   "sparse_terms": 171653,
+   "dense_terms": 596784,
+   "digest": "009b2ea3d6ae4642c4e3bc3028916e129a8d03b79c03bacac6c76a25c9b32f26"
+  },
+  "13_108": {
+   "products": 30,
+   "rows": 2473,
+   "sparse_terms": 211118,
+   "dense_terms": 867714,
+   "digest": "f9ef0e91effcaa76ef79552aa1d777e073db65979195216c10d072de05eb9231"
+  },
+  "13_258": {
+   "products": 48,
+   "rows": 4630,
+   "sparse_terms": 294658,
+   "dense_terms": 1666840,
+   "digest": "891ee4b7df01adf48e16d82bcaab3cc1d4bb55e9e8b99478e3807b5ce402d4f7"
+  }
+ }
+}

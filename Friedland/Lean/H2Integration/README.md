@@ -2,6 +2,18 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
+## 正方形の疎行列検査
+
+[SparseProduct.lean](integration/SparseProduct.lean) の `sound_rows` は、長方行列の積を1行ごとの整数等式で検査する。各行の台の外がゼロであることを要求し、出力の各成分を39ビットずつに分ける。1行の台が262,144個以下なら、各桁の上界は 1008 + 262144 × 1008 × 1023 < 2^39。桁上がりを防いだうえで、1009の倍数判定が各成分に及ぶことを示す。Lean と leanchecker の両方で検査済み。
+
+[再現コード](finite/sparse61.py) では保存した選択行、核の基底、局所逆行列、Schur 行、最終小行列と逆行列をハッシュで照合し、同じ整数等式を外部で検算した。[61組の記録](records/integration/packed61.json) には1,444個の積、106,260行がある。左辺係数の総数50,348,515のうち、実際に右の行と掛ける非零係数は20,069,156個。(13,23) は18個の積と779行。これは列ごとの Lean 定理の数を表すものではない。61組の個別の Lean 証明は未完了。
+
+新しい出力先で `OPENBLAS_NUM_THREADS=1 python3 -B finite/sparse61.py OUTPUT.json` を実行し、上記の記録と比較できる。既存の出力先を指定すると入力ハッシュ一致時に既存行を再利用するため、独立再計算には新しい名前を使う。
+
+## 長方形の両側の極
+
+[MomentShift.lean](integration/MomentShift.lean) と [PoleRows.lean](integration/PoleRows.lean) は、実際の正規化評価行列で長い入力路から短い出力路への成分に限り、位置が1つ進むたびに極の3乗が掛かることを示す。条件は各ノードで k(x)(x−λ) が同じ定数であること。定数1は通常の極、0は追加ラベルにだけ台を持つ留数を含む。[AntiForm.lean](integration/AntiForm.lean) は反対角への埋込みと符号つき射影を成分の和に展開する。
+
 ## 依存検査の読み方
 
 [長方形の記録](records/integration/rect_dependencies.json) と [正方形の記録](records/integration/square_dependencies.json) は別々に作成した。対象はそれぞれ `FullRoute`、`CoreSplit` の研究用モジュールで、いずれも条件付きの帰着である。前者はプロジェクト内の依存55件すべてが Lean と leanchecker に成功し、公理を出力する52件のログを監査した。後者の記録は未完了で、`build_only` に独立検査のないモジュールを列挙した。`environment_replay_only` は Lean.Environment.replay の成功記録とソース、オブジェクトの双方のハッシュが合う項目。これを leanchecker の成功件数に加えていない。Mathlib、Lean、上流チェッカーはこの依存件数には含めない。
