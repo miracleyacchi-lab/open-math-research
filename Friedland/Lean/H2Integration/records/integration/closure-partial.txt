@@ -13,3 +13,20 @@ Cut4335 132 9fd5101ee86ec740916f3c96d6b10584da37681f41ff1f27ef796c1c88c09530 e26
 Cut4400 162 e044e1e1893da5a7adb6f8db1052621303a9ca86cdc2f4c288b11060b3b22ca1 f09d513ce537e1c3dcc678b694979c57b0f8d7e661155a1b1389627a82a9e4cb
 Cut4536 165 d5d55a252d4fbf289bd2d0076d0fc0790fc8b4747dfa56a7e6ceaf9ed94ff8ef bf07f83daac516f1ecf09679a766e390472d8b48a01834ef8efe5307fc751de0
 SIGKILL 9 before Cut4693 completed. Remaining entries of the 112-module traversal are unconfirmed by this run.
+
+
+Separate run, after the failed batch.
+Lean 4.33.1, LEAN_NUM_THREADS=1
+leanchecker Cut4693
+Exit 0
+d942e4df438730119925708e61685472927c87896a0ddb4f37cc8895b942b65a  Cut4693.lean
+2228ee3758c600f06fe9d168a54efacaf1b4ac12797d9643c36206c050c6b2fd  Cut4693.olean
+297dbb0e701a0fc4eff3c582626f34c5681cfd21ec980d61754d87c7bc2a86ac  Binary.lean
+f6f179496957b5c563bf3a42ce8a5ea54a8e84307be8a75d6f9377ed1f5bd20a  Binary.olean
+Mon Dec 14 13:07:19 JST 2026
+Cut4693.lean: OK
+Cut4693.olean: OK
+Binary.lean: OK
+Binary.olean: OK
+Mon Dec 14 13:09:59 JST 2026
+'Friedland.Binary.Cut4693.check' depends on axioms: [propext, Quot.sound]

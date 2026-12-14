@@ -257,7 +257,7 @@ CrossVerified は元の pure 配列の3,224成分を digits の値と全件照�
 
 ## 追加のカーネル検査と正方形の列検査
 
-[依存の追加検査の記録](records/integration/closure-partial.txt) は、Mathlib を一度だけ読み込み、JointPaths のローカル依存を順に Lean.Environment.replay に渡したもの。12モジュールの再生が終わり、Cut4693 の途中で SIGKILL を受けた。これは標準の leanchecker による各最終モジュールの確認とは別の試験である。この記録だけで依存全体の再検査を主張することはできない。
+[依存の追加検査の記録](records/integration/closure-partial.txt) は、Mathlib を一度だけ読み込み、JointPaths のローカル依存を順に Lean.Environment.replay に渡したもの。12モジュールの再生が終わり、Cut4693 の途中で SIGKILL を受けた。その後、同じソースと olean のハッシュを確認し、Cut4693 だけを標準の leanchecker で再検査して終了コード0を確認した。これは標準の leanchecker による各最終モジュールの確認とは別の試験である。この記録だけで依存全体の再検査を主張することはできない。
 
 [列検査の接続](integration/Head13Slices.lean) は (13,23) について by_columns を示す。416=32×13 と 637=49×13 を使い、finProdFinEquiv で全ての添字を取る。[生成スクリプト](finite/head_columns.py) は 8×(416+416+637)+637=12,389 列を953組に分けて判定する原稿を作る。組の内部でも1列ずつ別々の定理にし、各列の計算をカーネルが独立に評価できるようにした。積の最初の1列には検査済みの trialU を再利用する。25個の積の添字に重複も漏れもないことを `python3 -B test_columns.py` で確認できる。
 
