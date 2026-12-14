@@ -14,7 +14,7 @@ from windows import split as split_unit
 from verify_panels import hashed
 import json,argparse,re
 
-def expand(plan,folder,out,expected=None):
+def expand(plan,folder,out,expected=None,only=None):
     reference=json.loads(expected.read_bytes()) if expected else None
     if reference and reference['plan']!=hashed(plan):raise ValueError('Unrelated plan')
     lin=expected.with_name('linear_upgrade.json') if expected else None
@@ -72,6 +72,11 @@ def expand(plan,folder,out,expected=None):
     obj=json.loads(plan.read_bytes())
     allmods=set(obj['imports'])-{'PanelSound'}
     if len(allmods)!=len(obj['imports'])-1:raise ValueError('Unexpected duplicate')
+    if only is not None:
+        selected=set(only)
+        if not selected or not selected<=allmods:
+            raise ValueError('Unknown or empty subset of numerical imports')
+        allmods=selected
     for n in sorted(allmods):lookup(n)
     missing=allmods-set(report)
     data,core,prior=[json.loads(f.read_bytes()) for f in (HERE/'templates61.json',HERE/'core61.json',
@@ -112,7 +117,11 @@ def expand(plan,folder,out,expected=None):
         if re.search(rb'\b(sorry|axiom|admit|native_decide|unsafe)\b',f.read_bytes()):raise ValueError(n)
     proof={'mode':'source reconstruction only','plan':hashed(plan),'verified_by_this_step':False,
            'count':len(report),'bytes':sum(v['bytes'] for v in report.values()),'modules':report}
-    if reference and proof!=reference:raise ValueError('Source manifest mismatch')
+    if reference:
+        if only is None and proof!=reference:raise ValueError('Source manifest mismatch')
+        if only is not None:
+            for n in allmods:
+                if report[n]!=reference['modules'][n]:raise ValueError('Source manifest mismatch '+n)
     (out/'number_sources.json').write_text(json.dumps(proof,sort_keys=True,indent=2)+'\n')
     print('Direct imports:',len(report),proof['bytes'],flush=True)
 
@@ -121,5 +130,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('plan','existing','out'):p.add_argument(k,type=Path)
     p.add_argument("--expected",type=Path)
+    p.add_argument('--only',nargs='+',help='Regenerate selected imports with identical archived source hashes')
     a=p.parse_args()
-    expand(a.plan,a.existing,a.out,a.expected)
+    expand(a.plan,a.existing,a.out,a.expected,a.only)
