@@ -25,3 +25,15 @@ python3 -B rectangular/assemble_parent.py /tmp/friedland-build /tmp/rectangular-
 [記録](rectangular_parent.json) のとおり現行の単一ファイルは 512 KiB を超える。ツールの終了値 1 はサイズ段階での却下を表す。変換後の原稿には未検証の部分があり、公式チェッカーによる Lean 合格を意味しない。
 
 [親の分割候補](../partial/reductions/) の長方形 R2 のうち、正の商の子 R2.H3 に対する [追加分割](reductions/) では、左の長い群の数を a、短い群の数を g として 4g ≤ 3a と 3a < 4g に分ける。[静的検査](positive_split.json) には同じ R2 を配置した。子の証明の合格、上流へのマージ、親の受理は含まれない。
+
+## 親の型と公理
+
+[分離検査の出力](isolated_guard.log) は [ReviewEndpoint](ReviewEndpoint.lean) の `OMA.solution` と、正の商に対する分割定理の両方について `OMA guard: ok` を記録している。依存する公理はどちらも `propext`、`Classical.choice`、`Quot.sound`。検査時には PoleLimit、BasisLimit、NumericSound を読み込んだ Lean 環境に StructuredResponse と RectangularH2 の本文を入れた。検査用の親定義は UpBoth、ガードは BothReductions から読み込んでいる。
+
+```bash
+python3 -B rectangular/check_guard.py --checkout /path/to/open-math-agents
+```
+
+このコマンドは既存の検査入力と記録のハッシュ、親の転記、ガードの実装を照合する。対象モジュールをコンパイル済みで Mathlib への LEAN_PATH を設定した環境では、さらに `--lean /tmp/friedland-build` を追加すると検査用原稿を再構成して Lean を起動する。
+
+[PositiveEndpoints](PositiveEndpoints.lean) は分割後の二つの主張について、余分なラベルを用いる証明と共有極からの証明を個別に書き下した研究版である。上記の親と分割定理に対するガード検査には、この二つの証明は含まれない。
