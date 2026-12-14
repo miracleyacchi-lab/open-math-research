@@ -51,7 +51,7 @@ def main():
         for ext in ['.lean','.olean','.log','.ok','.kernel']:link(a.bands/(name+ext),work)
         newref['bytes']+=row['bytes']-ref['modules'][name]['bytes']
         newref['modules'][name]={'source':row['source'],'bytes':row['bytes']}
-    for n in ('ColumnBands','InverseBands','ChunkDot'):
+    for n in ('ColumnBands','InverseBands','ChunkDot','TargetChunks'):
         if n not in alts['helpers']:continue
         for ext in ('.olean','.lean'):
             link(next(p/(n+ext) for p in a.helpers if (p/(n+ext)).exists()),work)

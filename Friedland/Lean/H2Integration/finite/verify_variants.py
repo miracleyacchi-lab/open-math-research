@@ -16,7 +16,8 @@ def verify_one(n,method,ref,src,out,helpers,env,lean,db,emit_only):
     source=src/(n+'.lean')
     file=out/(n+'.lean')
     if hashed(source)!=ref['modules'][n]['source']:raise ValueError('Changed reference '+n)
-    raw=(chunk if method=='ChunkDot' else split)(source.read_text())
+    if method not in {'ColumnBands','ChunkDot','TargetChunks'}:raise ValueError(method)
+    raw=split(source.read_text()) if method=='ColumnBands' else chunk(source.read_text(),targets=method=='TargetChunks')
     if file.exists():
         if file.read_text()!=raw:raise ValueError('Conflicting source '+n)
     else:
@@ -25,7 +26,8 @@ def verify_one(n,method,ref,src,out,helpers,env,lean,db,emit_only):
     logs=[file.with_suffix(s) for s in ('.olean','.log','.kernel','.ok','.stage.json')]
     obj,report,kernel,ok,stage=logs
     deps=['LinearDot','NumericRows','RectRows','Window','ProductWindow']
-    deps+=['ChunkDot'] if method=='ChunkDot' else ['ColumnBands','InverseBands']
+    deps+=['ColumnBands','InverseBands'] if method=='ColumnBands' else ['ChunkDot']
+    if method=='TargetChunks':deps.append('TargetChunks')
     def inputs():
         res=dict(version=lean,flags=FLAGS,source=hashed(file),dependencies={})
         for dep in deps:
@@ -72,6 +74,7 @@ def run():
     p.add_argument('--helpers',type=Path,nargs='+',required=True)
     p.add_argument('--chunks',nargs='+',default=[])
     p.add_argument('--bands',nargs='+',default=[])
+    p.add_argument('--targets',nargs='+',default=[])
     p.add_argument('--emit-only',action='store_true')
     p.add_argument('--results',type=Path)
     a=p.parse_args()
@@ -79,10 +82,11 @@ def run():
     published=catalog/'square_groups'
     ref=json.loads((published/'number_sources.json').read_bytes())
     db=json.loads((catalog/'checked.json').read_bytes())
-    if a.chunks or a.bands:
+    if a.chunks or a.bands or a.targets:
         selection={k:'ChunkDot' for k in a.chunks}
         selection.update({k:'ColumnBands' for k in a.bands})
-        if len(selection)!=len(a.chunks+a.bands):raise ValueError('Duplicate target')
+        selection.update({k:'TargetChunks' for k in a.targets})
+        if len(selection)!=len(a.chunks+a.bands+a.targets):raise ValueError('Duplicate target')
     else:
         meta=json.loads((published/'band_receipts.json').read_bytes())
         selection={k:v.get('method','ColumnBands') for k,v in meta['modules'].items()}

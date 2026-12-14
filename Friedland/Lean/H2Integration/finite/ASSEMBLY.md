@@ -146,3 +146,7 @@ python3 -B finite/ready_cases.py "$WORK" "$NUMBERS" "$RESULTS/queue.json" --run 
 ```
 
 [区間の記録](../records/integration/square_groups/partition_sources.json) は、60組の計2,585,407回の比較を1,809個の区間に分ける。1区間で最大3,396回である。区間の数と長さから計算した比較回数は Lean のハートビートを表さない。[テンプレート単位の試験](../records/integration/square_groups/Template8_33_trial.json) は抽出した定義を使って結合方法を小さい入力で試したもので、全体の検証済み組数に加算しない。
+
+### 積の右辺も4桁ずつ評価する場合
+
+[TargetChunks](../integration/TargetChunks.lean) は、積の右辺の読み取りを4桁ずつにまとめる。右辺は各桁を1009で剰余化して39ビットずつ配置する。末尾の桁数を w % 4 とし、任意の幅 w で元の targetBits と一致する。行列積を扱う場合は verify_variants.py の `--targets` に対象の名前を指定する。[展開した12件](../records/integration/square_groups/target_chunks.json) は生成確認用であり、検査に通ったものだけを [数値検証の記録](../records/integration/square_groups/band_receipts.json) に採録する。
