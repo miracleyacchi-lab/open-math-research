@@ -4,6 +4,14 @@
 
 ## 12月14日の検証状況
 
+[全ての経路寸法に対する構成](integration/AllPathSizes.lean) の all_dimensions は次の仮定で AtSize A G B D を証明する。
+
+- G<A、D<B、3(A−G)≤G、5A+2G≥4B+D+(A−G)。
+- 商や余りの比率の条件は不要。第2節の4個のクロネッカー積について、座標の埋め込み、フーリエ構成、次元変換の三つを使った。castling は大きい側の核の次元が小さい側の核の次元以下であることを示す。原稿の等式のうち、最大階数に必要な向きを使っている。
+- free_table は4項を二次修正の反対角和に埋め込む。t=3 も含む。第4節の HIGH と LOW の外側を balanced_four で覆い、残りに skew_at を使う。
+- unbalanced_local は原稿第6節の局所条件からこの定理を適用する。examples_second は (b,c)=(19,27),(121,167),(91,126),(214,294),(243,335) の第2ブロックで検査した。順に商の不一致、余りゼロ、平衡、LOW、HIGH である。
+- strip_of_lift は **LiftRemaining を仮定する**。共有ラベルの対角条件を満たし、実際の接空間への持ち上げを示すと、26b<15r かつ 4r<7b の範囲で BoundedWitness が従う。AtSize はこの持ち上げを含まない。再検査は `python3 -B verify.py allsizes --kernel`。
+
 [寸法からの適用](integration/ChartDimensions.lean) の chart_dimensions は、a=A−G>0、c₀=B−D>0、3a≤G、5A+2G≥4B+D+a が前提。G を a で、D を c₀ で割り、余りを x,z、補数を y=a−x,w=c₀−z とする。商が異なるか一方の余りが 0 なら、全ての経路の長さが一方向に比較できる。商が同じで両方の余りが正なら、11y<3x かつ 11w<3z、または 11x<3y かつ 11z<3w の場合を扱った。結論 AtSize は四つの次元の一致と全ラベルでの ChartWitness の存在である。再検査は `python3 -B verify.py dimensions --kernel`。
 
 [長方形の非平衡な経路の構成](integration/FullPathChart.lean) では[原稿](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) 第4節の HIGH と LOW から、第5節の全ての共有ラベルを含む実現までを1つのファイルにまとめた。Lean と leanchecker で検査し、[22宣言の公理](records/integration/FullPathChart.txt) を記録した。入力は h,k,n,w,e,t で、e≤1、k,w>0、11k<3(2h+e)、11w<3n、t≥3 を仮定する。場所を指定する数値条件は原稿の q−p≥A−G に対応する。再現には `python3 -B verify.py fullchart --kernel` を使う。
