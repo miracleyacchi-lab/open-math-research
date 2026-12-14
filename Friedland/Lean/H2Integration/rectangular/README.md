@@ -37,3 +37,7 @@ python3 -B rectangular/check_guard.py --checkout /path/to/open-math-agents
 このコマンドは既存の検査入力と記録のハッシュ、親の転記、ガードの実装を照合する。対象モジュールをコンパイル済みで Mathlib への LEAN_PATH を設定した環境では、さらに `--lean /tmp/friedland-build` を追加すると検査用原稿を再構成して Lean を起動する。
 
 [PositiveEndpoints](PositiveEndpoints.lean) は分割後の二つの主張について、余分なラベルを用いる証明と共有極からの証明を個別に書き下した研究版である。上記の親と分割定理に対するガード検査には、この二つの証明は含まれない。
+
+### 正の商をさらに分割する場合
+
+[PositiveSplit](PositiveSplit.lean) の H1 を [ExtraBranches](ExtraBranches.lean) で4つ、H2 を [PoleBranches](PoleBranches.lean) で3つに分けた。これらは親命題を別モジュールから参照する作業原稿である。2つの分割そのものに対する静的検査は [H1 側](extra_split.json) と [H2 側](pole_split.json) に保存している。[個別の出力](branch_tests.json) は読み込み済み環境で検査した定理の公理一覧である。分割元を同じファイルに定義した試行では親のガードが失敗しており、個別の出力には分割後の全ファイルのガードや公式の受理判定を含めない。
