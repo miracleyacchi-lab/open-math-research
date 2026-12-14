@@ -2,6 +2,14 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
+## 12月14日の検証状況
+
+[両方の入口](integration/FriedlandH2.lean) は統合途中の原稿である。[長方形の単一ファイル](combined/RectAll.lean) は同じ定理を読むための連結版。検査したモジュールは [検査結果](records/integration/checked.json) の source_sha256 で識別する。leanchecker は個別の再検査を指す。両方の親定理を無条件に検証した状態には達していない。
+
+- 長方形は [2極の構成](integration/TwoPole.lean) と [適用範囲](integration/ReverseRegion.lean) までモジュール単位で通った。新しい端点は reduced_iff。ResidualZero と正の商の容量超過の場合が残る。
+- 正方形は [66組の添字の一致](records/integration/LegacyTable.txt) が Lean を通った。個々の定理の証明と、それに依存する SquareAll 全体の検査は別に必要となる。
+- [分割候補の原本4件](partial) は固定した公式ツールの静的検査を通った。各第1子に対応する。上流の check-proof で受理された記録ではない。
+
 ## 長方形
 
 [非平衡鎖の原証明](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) 第6節は、[狭い帯への帰着](../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md) と以前の補題を使って全範囲を扱う。原稿の依存関係をたどるには、[RectOpen](base/RectOpen.lean)、[実際の極の行列](base/ActualCauchy.lean)、[左側の補間](base/FreeSlots.lean)、[フーリエによる階数](current/FourierRepair.lean) の順に参照する。旧版での残件との同値は [TwinWidth.exact_iff](base/TwinResult.lean) にある。
@@ -59,3 +67,14 @@ python3 -B verify.py combined --kernel
 ```
 
 plan は依存先の存在とサイズを検査する。table は66組の対応、grid は3組の旧グリッド構成、combined は正方形の最終命題を対象にする。[ソース集計](records/integration/sources.json) はこの版での依存関係の集計。正方形の終端までカーネルが通ったという意味ではない。Lean の対象名には元の構成で使った証明済みの名前もあるため、前の版のビルド結果を混ぜずに検査する。
+
+
+### 2極による逆向きの構成
+
+$A>G>0, B>D>0, A\le 2G$ のとき、[従来の4次式の補間](base/QuarticReal.lean) で右側の各行を2つの極で別々にスケールし、[フーリエによる階数](current/FourierRepair.lean) の次数1の場合に帰着させた。ここでは $A=2b-r, G=3r-5b, B=r-c, D=4c-3r$。
+
+- $DA\le BG$ かつ $A\le G+\gcd(A,G)$、または $BG\le DA$ かつ $B\le D+\gcd(B,D)$ で成立する。
+- 例として $(b,c)=(21t,28t)$ なら $r=36t$ で $(A,G,B,D)=(6t,3t,8t,4t)$ となる。任意の正整数 $t$ に対する定理 family を参照。
+- [比較](records/integration/rect_compare.txt) の $b\le1000$ では旧十分条件が198,819組、upper が追加148,193組、reverse_bound がさらに1,056組に当たる。
+
+再現用に `python3 -B verify.py reverse --kernel` でこの経路を、`python3 -B verify.py pair --kernel` で統合版を検査できる。pair では SquareNew と RectOpen で重なる有限格子や共通の因子の補題を1回だけ使い、RectBundle を生成する。単一の研究用入口と公式のファイル分割は別に管理している。

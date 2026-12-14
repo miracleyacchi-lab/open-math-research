@@ -12,6 +12,17 @@ def grouped(name, imports, mods):
     for mod in mods.split():
         txt=read(mod)
         txt=re.sub(r'^import .*\n','',txt,flags=re.M)
+        if name in ('RectAll','RectBundle') and mod=='FourierRepair':
+            txt=re.sub(r'([≤≥<>])(?=[A-Za-z])',r'\1 ',txt)
+        if name=='RectBundle' and mod=='RectOpen':
+            # SquareNew already provides these four sections. Keep the actual
+            # proof uses intact, so the kernel checks the imported interfaces.
+            for start,end in [('BoundedGrid.Grid','BoundedGrid'),('GroupedCollisionGlue',)*2,
+                              ('CommonBorderGlue',)*2,('TensorBorderGlue',)*2]:
+                left='section\nnamespace ResearchVerification.Friedland.'+start+'\n'
+                right='end ResearchVerification.Friedland.'+end+'\nend\n'
+                assert txt.count(left)==txt.count(right)==1
+                txt=txt[:txt.index(left)]+txt[txt.index(right)+len(right):]
         chunks.append('\nsection\n/- '+mod+'.lean -/\n'+txt+'\nend\n')
     (out/(name+'.lean')).write_text(''.join(chunks))
 if __name__=='__main__':
@@ -131,5 +142,6 @@ theorem high_outside (a m : ℕ) (ha : 14 ≤ a) (hm : a ≤ m)
         'Compression','ActualCauchy','QuarticReal','LeftRead','AtPoint','FitChart',
         'FittedGeneric','CrossOpen','SampleOpen','FitNodes','JointChord','AvoidPoles',
         'SlotLift','FreeSlots','FourierRepair','CauchyInterpolation','Separate',
-        'FullPole','RectFrontier','RectExact']
+        'FullPole','RectFrontier','RectExact','TwoPole','ReverseRegion']
     grouped('RectAll','Mathlib',' '.join(rc))
+    grouped('RectBundle','SquareNew BothReductions',' '.join(rc[2:]))

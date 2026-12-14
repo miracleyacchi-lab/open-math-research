@@ -1,0 +1,22 @@
+'SquareOfficial.exact_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResearchVerification.Friedland.SquareH2.CompleteCoverage.finite_anchor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.SquareH2.CompleteCoverage.exact_of_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.SquareH2.ProjectedCases.literal_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchVerification.Friedland.SquareH2.ProjectedCases.exact_of_projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchVerification.Friedland.SquareH2.ProjectedCases.exact_of_projected
+  (old :
+    ∀ (i : Fin 535),
+      ResearchVerification.Friedland.SquareWidthAnchors.BoundedSquare
+        (ResearchVerification.Friedland.SquareH2.CompleteCoverage.caseAt ↑i).1
+        (ResearchVerification.Friedland.SquareH2.CompleteCoverage.caseAt ↑i).2)
+  (L : ResearchVerification.Friedland.SquareH2.ProjectedCases.LiteralCertificates)
+  (U : ResearchVerification.Friedland.SquareH2.CompleteCoverage.UniformInput) :
+  ResearchVerification.Friedland.H2AnchorEquivalence.H2Exact

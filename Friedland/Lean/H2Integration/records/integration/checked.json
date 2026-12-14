@@ -1,0 +1,133 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_flags": [
+    "-j1",
+    "-DElab.async=false",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "note": "Only successful module builds. False means no successful separate leanchecker replay recorded here. This is not upstream acceptance.",
+  "modules": {
+    "RectOpen": {
+      "source_sha256": "014967e2c9020053c8b9051406d42776e88120a1f85d77ad86e15f33a45ca4b4",
+      "olean_sha256": "4186d10b573ad10491ec4c2986b5c2459523846822aac06aed28ead2cd69c745",
+      "lean": true,
+      "leanchecker": true
+    },
+    "OpenCheck": {
+      "source_sha256": "37141f739bff4b2516a36a5398bb0c027b5c5f133639623300bca74e28cc7b60",
+      "olean_sha256": "8773e4341389d8a1de0fd9bba63ca1d73a01cbcaa0c4cd9ad92fa8eea82ac312",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "OpenCheck.txt"
+    },
+    "RectCoordinates": {
+      "source_sha256": "73dae0c750803791f7f8bc2143389d176db4231010f79c4ba08d09778b26ac51",
+      "olean_sha256": "0e66723116f3e343968049e3ea225850f8c8347580ae970d935ce44545cfafd8",
+      "lean": true,
+      "leanchecker": true
+    },
+    "Separate": {
+      "source_sha256": "c5892d95e7555886e52579b87732bb822cd45cd076df5e0aac05a759a2f74823",
+      "olean_sha256": "0f1bc882597a2526f928bd9b3caf06f57865bf6b517b3f1cc8f4f76838f7799e",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "Separate.txt"
+    },
+    "FullPole": {
+      "source_sha256": "5f34dc45e52692969690a4d1f31fe626c3aead8869ad0c1f10bd9cf2ae971eb3",
+      "olean_sha256": "b8d8285d979a14bfc3cec9ca5c4c8669cd169a99c1dda120cbb3efb1667f85bd",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "FullPole.txt"
+    },
+    "RectFrontier": {
+      "source_sha256": "46692952db4bfc7ffa406d767d7d28c59a0435549e9b81bf1b08186b78d50fa6",
+      "olean_sha256": "8e8271ee003443f5f2772b71bd126dbb3fe66615cd74ea15c83b964578314199",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "RectFrontier.txt"
+    },
+    "RectExact": {
+      "source_sha256": "e19b16e0c86ff183032d56fbe40fac2b693fcb06a83114f3f64365eb09296741",
+      "olean_sha256": "a39fe580e725441fe5294eef738bd42ceb9093d353b03ba65eec79a5e3dbb0c0",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "RectExact.txt"
+    },
+    "TwoPole": {
+      "source_sha256": "23fc0fb5fa30826f367a040be1ff0559b8fcc7ea44ba3823812189632bc3f9b5",
+      "olean_sha256": "6d78d9877dbad90be9cfbe859d1f730caf2bf5988001bd5d22f0324f7e81f26e",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "TwoPole.txt"
+    },
+    "ReverseRegion": {
+      "source_sha256": "286317db50dd363293c9bc0014792eac3db62022bbedb291a2b87393ecc290fd",
+      "olean_sha256": "d1a7e57e583f4c47392cb967472e1a4dac88fc2a33288698c501c64112559b03",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "ReverseRegion.txt"
+    },
+    "SquareNew": {
+      "source_sha256": "b79f78a85f642566cab9d5ed02d9b3821f89e661ea9005a0f5e94af088647e8d",
+      "olean_sha256": "8edc7e851a7ddc5386472d7f6428329b75594368dacecdfc4c3f5bb7c0d2ea18",
+      "lean": true,
+      "leanchecker": true
+    },
+    "SquareCheck": {
+      "source_sha256": "4b42492609b28bf4fc054f3e74e080f9fc6b6bdca918d3e996b273ddef4ba1f6",
+      "olean_sha256": "56ce4b2ed8c9bd6a249aba0353e33981b0a0cdc8e873319e5d909d331f94f79c",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "SquareCheck.txt"
+    },
+    "CheckSmallA": {
+      "source_sha256": "5eb3fbcb479aa29170a81c6645cd9bfce79180995aa2c354b65c01f149fbef85",
+      "olean_sha256": "f1e53b594217c9effee06ccbafe8f871adc58c830021c2592928d5ab12f9edea",
+      "lean": true,
+      "leanchecker": true
+    },
+    "LiftOriginal": {
+      "source_sha256": "e52c4c0f55acb092bea87a1a96232d13ea603f323cdc34585e095ba27573034e",
+      "olean_sha256": "6b543c66a0ac3e1ab694583101564e5529c8bb0a4ceb95a16cee4615ee4069ac",
+      "lean": true,
+      "leanchecker": false
+    },
+    "SC": {
+      "source_sha256": "5d0733866a9af282ac7a3ed88ac32cf8039c8794562763fa627f054ae992eb76",
+      "olean_sha256": "ad688250ba2a9e341fb1bd8092c93c2d2c9360b7b987a9904a04d0423d749ab9",
+      "lean": true,
+      "leanchecker": false
+    },
+    "Pairs": {
+      "source_sha256": "56492893ea92868cea2e9ebaf1af3edfd2ef0d2573518cc3b54ed63e16cff549",
+      "olean_sha256": "efd6a77061435b41b05576bfcf8dc1746933e3d3d36b07990cdf089e709430b6",
+      "lean": true,
+      "leanchecker": false
+    },
+    "AxisTables": {
+      "source_sha256": "d4e2a638cfca14809c9ed405d48a1d484dbd4c668d881250013baf11d279059e",
+      "olean_sha256": "c803c78f11b40ea7809807682fdb3f7da93750389073cc6189c1749f904980df",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "AxisTables.txt"
+    },
+    "GridBase": {
+      "source_sha256": "0c72f6c976405be74fe5d2b29d17ce578b36d8b3f0464e0ac3f0629a6eac8908",
+      "olean_sha256": "4bff585982a01aafc4c412e110882b11ee9b8fe228bd339ee5453c4593b4d71d",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "GridBase.txt"
+    },
+    "LegacyTable": {
+      "source_sha256": "d34ff05742bedff0ce394fe412a62b74d9845718cdbc1a537b37f533a36c9f95",
+      "olean_sha256": "574e4bef1bf2a93a062f4fe53e029d912481acfb0b4207ca9300d573ead21b1d",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "LegacyTable.txt"
+    }
+  }
+}
