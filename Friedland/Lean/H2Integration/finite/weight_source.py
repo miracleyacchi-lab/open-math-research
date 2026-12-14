@@ -1,6 +1,7 @@
 """Generate the last rescaling check. Each selector is checked in Lean.
 Columns of the free coordinates have the existing archived order.
 """
+from unit_names import unit_name
 from restrict_blocks import local_chart,decode,inv,digest,mul,matrices,np,HERE,sha
 from emit_rows import vector
 import argparse,json
@@ -23,7 +24,7 @@ def render(key,rec,core,prior):
     bot=[divmod(i,r) for i in core['bot']]
     assert digest(np.stack([result[t%n][l]*w[t,labels]%1009 for t,l in bot]))==core['last'][1]
     assert len(bot)==len(labels)==N and len(result)==n
-    unit=f'Unit{key}_last'
+    unit=unit_name(key,'last')
     last=unit+'.a'
     if key=='8_33':unit='Units83';last='c8_33_lastA'
     labs=arr(labels)

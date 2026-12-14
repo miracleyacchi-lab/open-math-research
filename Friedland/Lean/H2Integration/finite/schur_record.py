@@ -11,6 +11,7 @@ def main():
     ap.add_argument('data',type=Path)
     ap.add_argument('output',type=Path)
     ap.add_argument('keys',nargs='+')
+    ap.add_argument('--partial',action='store_true',help='Keep only completed products, including interrupted cases.')
     args=ap.parse_args()
     src=project/'integration'/'RectRows.lean'
     obj=args.work/'RectRows.olean'
@@ -31,11 +32,21 @@ def main():
             name=f'Product{k}_{i}_{t}'
             assert table[name]==dict(u=len(H),v=len(X),w=X.shape[1],H=digest(H),X=digest(X),Y=digest(Y),S=digest(S))
             source,olean,log,ok,ker=(args.work/(name+'.'+ext) for ext in ('lean','olean','log','ok','kernel'))
-            assert source.read_text()==render(name,H,X,Y)
+            if args.partial and not ok.is_file():continue
+            from product_windows import identify
+            length=identify(source.read_text(),render(name,H,X,Y))
+            details={}
+            if length is not None:
+                entry=json.loads((records/'checked.json').read_text())['modules']['ProductWindow']
+                assert entry['leanchecker']
+                assert entry['source_sha256']==sha(project/'integration'/'ProductWindow.lean')
+                assert entry['olean_sha256']==sha(args.work/'ProductWindow.olean')
+                details=dict(interval_limit=length,interval_source=entry['source_sha256'],
+                             interval_object=entry['olean_sha256'],generator=sha(here/'product_windows.py'))
             assert ok.read_text()==''.join(sha(f)+'  '+f.name+'\n' for f in (source,olean,log))
             assert ker.is_file()
             sp.run([sys.executable,'-B',project/'audit.py',source,log],check=True,stdout=sp.DEVNULL)
-            report['checks'][name]=dict(source=sha(source),olean=sha(olean),axioms=sha(log),leanchecker=True)
+            report['checks'][name]=dict(source=sha(source),olean=sha(olean),axioms=sha(log),leanchecker=True,**details)
     report['pending']=[k for k in table if k not in report['checks']]
     write(args.output,json.dumps(report,indent=2)+'\n')
     print(len(report['checks']),'of',len(table),'products matched including build receipts')

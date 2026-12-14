@@ -23,3 +23,22 @@ python3 -B finite/finish_square.py "$WORK"
 最初のコマンドは寸法と種を含めた61組の順序の照合のみ。個別のビルドには `PanelSound`、`WeightProof`、`SeedRecord`、`SeedClosing` のプロジェクト版と数値の証明済みモジュールが必要になる。`verify_panels.py` はソースとプロジェクト内の依存関係、生成物、ログのハッシュ、一致するカーネル検査記録を調べて再利用する。計算の途中で一致しない記録は成功として数えない。最後のコマンドは61組の記録がそろうまで停止する。親定理の生成だけで公式チェッカー通過とはみなさない。
 
 大きな import を繰り返す負担がある場合、[assemble_case.py](assemble_case.py) で `PanelSound` の後の同一の証明を1組分の原稿にまとめられる。複数の組をまとめるときは同じ補題の重複に注意する。
+
+## まとめて検証する場合
+
+[8, 33 のプロジェクト版](../records/integration/square_groups/Bundle8_33.lean) は、実際の `PanelSound` と数値モジュールを使い、共通補題 `record_closes` と `verified_8_33 : compactCheck 37` を含む。[公理出力](../records/integration/square_groups/Bundle8_33.txt) と [依存ハッシュ](../records/integration/square_groups/Bundle8_33.json) を保存する。全体の依存関係のカーネル検査の状況は [PanelSound の記録](../records/integration/panel_dependencies.json) も確認する。
+
+[group_cases.py](group_cases.py) はこれを先頭のモジュールにし、次の組からは共通補題の定義を繰り返さない。`13_27` では16行以下の区間を結合して右逆を検証した既存の `CheckUnit` を再利用する。プロジェクト版の Lean 原稿と検証したオブジェクトを WORK に、数値原稿、生成物、ハッシュの検査記録、`Scatter.json` と `Restrict.json` を ROWS に置く。`LEAN_PATH` にはプロジェクトの外部依存が必要である。共通部分の3原稿は単独で読み込まず、WORK の `WeightProof.lean`、`SeedRecord.lean`、`SeedClosing.lean` から組み立てる。
+
+```bash
+python3 -B finite/test_group_cases.py
+python3 -B finite/group_cases.py "$WORK" "$ROWS"
+python3 -B finite/group_cases.py "$WORK" "$ROWS" 13_23 13_27 8_34 9_28
+python3 -B finite/group_cases.py "$WORK" "$ROWS" --finish
+```
+
+3番目のコマンドと同じ方法で残りの組を重複なく検証する。`--finish` は61組の充足を確認し、各組の定理を参照して `all_cases` と `square_h2` を検証する。`--emit` で出力した原稿は未検証であり、合格の記録として利用しない。いずれも正方形の研究版だけを対象にする。
+
+## 大きな積の検査
+
+[ProductWindow.lean](../integration/ProductWindow.lean) の `glue` は隣接する行区間を結合し、`product` は先頭から全行を覆ったときに元の `productCheck` を導く。[product_windows.py](product_windows.py) は行の区間だけを分け、入力配列と結論を保つ。`schur_record.py --partial` を使うと、組全体が中断していても、証明済みの積だけを回収できる。区間を使った場合は結合の証明と入力配列を再生成し、共通補題のソース、オブジェクト、生成器の SHA-256 も照合する。

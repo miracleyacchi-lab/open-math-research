@@ -1,4 +1,5 @@
 """Generate a case from the certified scatter, restriction, panel and scale data."""
+from unit_names import unit_name
 from emit_rows import HERE,decode,sha
 from pathlib import Path
 import argparse,json,re
@@ -59,7 +60,7 @@ def f (i:Fin {a}) := ({enumerated(map(str,free))} : Array ℕ)[i.val]?.getD 0
     for suffix in ('a','y'):
         s+=f'def block{suffix} (t:Fin {n}) (i:Fin {a}) : Array ℕ :=\n  let g:Array (Array (Array ℕ)) := '+enumerated(enumerated(z+'.'+suffix for z in line) for line in grid)+'\n  ((g[t.val]?.getD #[])[i.val]?).getD #[]\n'
     if key=='8_33':L,V,H=('c8_33_lastA','c8_33_lastX','c8_33_last')
-    else:L,V,H=(f'Unit{key}_last.'+name for name in ['a','x','proof'])
+    else:L,V,H=(unit_name(key,'last')+'.'+name for name in ['a','x','proof'])
     s+=f'''
 theorem labels : (fun z=>(idx z).1)={weights}.label := by
   have h:∀ z,(idx z).1={weights}.label z:=by decide +kernel

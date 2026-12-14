@@ -76,3 +76,14 @@ python3 -B rectangular/check_guard.py --checkout /path/to/open-math-agents
 ```
 
 [分割時の補題の検査出力](floor_tests.json) では共通床の3領域への分岐、ブロックの結合、補正表の存在と持ち上げを含む14宣言について、既存の研究用モジュールを読み込んだ Lean の環境で公理を調べた。正の商の結合の枝については別の名前空間に移して宣言の不足を調べ、`OMA.solution` の公理を調べた。公式の依存関係だけを用いたファイル単位の再検証はこの記録には含めない。
+
+## 分割案の全検査を再開する手順
+
+[full_route.py](full_route.py) は承認済みの上流入力と原稿のハッシュを確認する。各親が通った後で子ごとに `tools/check.sh` を呼ぶ。`OMA_FC` は固定版の formal-conjectures の検証用チェックアウトとする。引数の2番目には `route.py` で作った原稿のディレクトリ、3番目には実行記録の保存先を指定する。
+
+```bash
+python3 -B rectangular/full_route.py "$UPSTREAM" "$RECT_DRAFTS" "$RESULTS" --prepare-only
+python3 -B rectangular/full_route.py "$UPSTREAM" "$RECT_DRAFTS" "$RESULTS"
+```
+
+最初のコマンドは入力の照合だけを行う。2番目は終了コード0かつ対象ファイルの判定が `accepted` の場合にのみ、そのファイルを合格とする。上流、親までの連鎖、Lean 版、依存ファイルの照合に失敗した記録は再利用しない。このローカル検査は PR を作成しない。

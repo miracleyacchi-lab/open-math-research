@@ -1,6 +1,7 @@
 """Bind tagged pivots to local tangent tables using two short factor tables.
 One source per template. Imports already checked Schur rows and unit products.
 """
+from unit_names import unit_name
 from emit_rows import HERE,decode,vector,digest,sha,templates,matrices,inv,mul
 import numpy as np
 import argparse,json
@@ -39,7 +40,7 @@ def source(key,rec,prior):
         codevar=key+'_'+str(i)
         name='Panel'+codevar
         prod='Product'+codevar
-        unit=f'Unit{key}_b{i}'
+        unit=unit_name(key,f'b{i}')
         ma,mv,cert=unit+'.a',unit+'.x',unit+'.proof'
         if key=='8_33':
             unit='Units'+str(81+i)
