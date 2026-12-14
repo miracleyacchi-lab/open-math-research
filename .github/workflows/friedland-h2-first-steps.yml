@@ -1,0 +1,59 @@
+name: Friedland H2 pinned next official checks
+on:
+  push:
+    branches: [friedland-h2-official-first-steps-20261214]
+    paths:
+      - '.github/workflows/friedland-h2-first-steps.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: friedland-h2-first-steps
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'miracleyacchi-lab/open-math-research' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        family: [rectangular, square]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            Friedland/Lean/H2Integration/partial
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Check exact original-ancestor submission files
+        shell: bash
+        env:
+          FAMILY: ${{ matrix.family }}
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "$GITHUB_SHA"
+          SCRIPT="candidate/Friedland/Lean/H2Integration/partial/check_first_steps.py"
+          python3 -B -m py_compile "$SCRIPT"
+          python3 -B "$SCRIPT" . "$RUNNER_TEMP/h2-first-steps" --family "$FAMILY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h2-first-steps-${{ matrix.family }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/h2-first-steps/
+          if-no-files-found: warn
+          retention-days: 14
