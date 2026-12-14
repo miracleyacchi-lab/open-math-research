@@ -10,7 +10,18 @@
 - `prescribed_terminal` は短い出力路の係数を指定しても、既存の積み重ね行列の階数が保たれる開集合を作る。長い側の終端だけを動かすため、基本のモーメント条件は保存される。
 - `extra_left` は共有ラベルの位置に右のノードを置き、非共有の A 個の位置に極を割り当てる。共有ラベルの重みを固定しないため、共有対角条件に接続できる。必要な個数条件は A ≤ q−p。
 - `extra_rank` は 4G ≤ 3A かつ D < B のとき、次数 3d+4 で既存の二重 Fourier 構成が使えることを示す。`right_remainder` は実際の右行列から補間多項式を引いた式を導く。
-- `column_chart` は非零の入力係数を吸収して元の射影の階数に戻す。`extra_of_right` には右側の実現 `OnRight` が必要。これと共有極側の `Shared` をともに無条件で示すまで、長方形の親 H2 は未証明。
+- `column_chart` は非零の入力係数を吸収して元の射影の階数に戻す。`extra_of_right` には右側の実現 `OnRight` が必要。以下でこの実現を証明した。
+
+### 追加ラベル側の完結
+
+[ExtraComplete.lean](integration/ExtraComplete.lean) の `extra_done : Extra` に追加仮定はない。長方形の公式親命題は `rect_from_shared_only` で `Shared` 一つに帰着する。正の商で 3A < 4G の共有極を要する部分はこの定理だけでは解決しない。
+
+1. 三角形の重みを実際の評価行列に入れ、逆行列の短い行が変わらないことから `realize_right` を得る。
+2. モニック多項式を複素数上で一次因子に分解し、先に得た Fourier 階数のための分母を長い側の節点から与える。ここでは重根を許す。
+3. 短い側を固定して、極と長い側の節点を同じ変数で動かす。階数の下限は非零小行列式で保たれ、有限個の例外を避けることで元の節点条件を満たす。
+4. `extra_of_right` に戻して非共有ラベルの構成を閉じ、`lower_by_extra extra_done` と `positive_by_charts extra_done` に接続する。
+
+再現用の入口は `python3 -B verify.py extraComplete --kernel`。[検証区分](records/integration/extra_dependencies.json) はソースと生成物のハッシュを照合した時点の記録。未再検査のファイルは build_only に残す。
 
 ## 正方形の積から親命題への接続
 
