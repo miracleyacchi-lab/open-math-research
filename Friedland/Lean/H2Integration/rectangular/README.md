@@ -41,3 +41,15 @@ python3 -B rectangular/check_guard.py --checkout /path/to/open-math-agents
 ### 正の商をさらに分割する場合
 
 [PositiveSplit](PositiveSplit.lean) の H1 を [ExtraBranches](ExtraBranches.lean) で4つ、H2 を [PoleBranches](PoleBranches.lean) で3つに分けた。これらは親命題を別モジュールから参照する作業原稿である。2つの分割そのものに対する静的検査は [H1 側](extra_split.json) と [H2 側](pole_split.json) に保存している。[個別の出力](branch_tests.json) は読み込み済み環境で検査した定理の公理一覧である。分割元を同じファイルに定義した試行では親のガードが失敗しており、個別の出力には分割後の全ファイルのガードや公式の受理判定を含めない。
+
+### 再生成と静的検査
+
+```bash
+python3 -B rectangular/assemble_pieces.py /tmp/friedland-build /tmp/rect-parts --upstream /path/to/open-math-agents
+```
+
+[生成規則](pieces.json) で元の証明から宣言を選択し、[静的検査結果](slice_lint.json) の7本を再現できる。最後の2本はローカルの名前空間も短縮した。個別の原稿では親の検査時と異なる名前空間の解決、属性、暗黙の引数、使用しない宣言の除去等について Lean での再検査が必要である。公式チェック済みの成果としては数えない。
+
+### 商が 0 の場合
+
+[FloorBranches](FloorBranches.lean) では、紙面証明の3領域に対応させて `15*r≤26*b`、`26*b<15*r ∧ 4*r<7*b`、`7*b≤4*r` の順に、余分なラベル、狭い帯の持ち上げ、商が 0 の直接構成を適用する。[分割の静的検査](floor_split.json) と各証明の検証は区別する。
