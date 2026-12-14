@@ -134,3 +134,15 @@ python3 -B finite/group_audit.py "$WORK" "$MIXED/numbers" "$RESULTS/cases.json" 
 ```
 
 対象のファイルを再生成してバイト単位で比較し、Lean のフラグ、補題のソースとオブジェクト、型検査の生成物、公理のログ、leanchecker の対象を確認する。中断した場合は、入力が一致する型検査記録だけを再利用する。別の生成物を検証した場合にはローカルで新しい記録を作り、異なるハッシュの成功記録を流用しない。提出の判定には親定理と上流の環境での検査が別途必要である。
+
+### 最後の二つの成分比較を小分けにする場合
+
+`--partition` はパネルと重みの区間分割に加えて、選んだピボットと残余の成分を照合する。既にプロジェクトで確認した基準の 8×33×33 はそのまま読み込む。残る60組では、テンプレート数を n、検査行数を r、残余列数を u とすれば、ピボットと残余の比較はそれぞれ nr(ah²−u) 回と nru 回になる。13×258×258 の残余に限って1行の比較が 11×376 = 4,136 回となる。外側の添字をテンプレートにすると1枚当たり 3×376 = 1,128 回で、3枚をまとめても3,384回に収まる。
+
+```bash
+python3 -B finite/partition_catalog.py "$SEGMENTED" "$PARTITIONS" --project "$WORK" --numbers "$NUMBERS"
+cmp "$PARTITIONS/partition_sources.json" records/integration/square_groups/partition_sources.json
+python3 -B finite/ready_cases.py "$WORK" "$NUMBERS" "$RESULTS/queue.json" --run --partition --lock "$RESULTS/lean.lock"
+```
+
+[区間の記録](../records/integration/square_groups/partition_sources.json) は、60組の計2,585,407回の比較を1,809個の区間に分ける。1区間で最大3,396回である。区間の数と長さから計算した比較回数は Lean のハートビートを表さない。[テンプレート単位の試験](../records/integration/square_groups/Template8_33_trial.json) は抽出した定義を使って結合方法を小さい入力で試したもので、全体の検証済み組数に加算しない。
