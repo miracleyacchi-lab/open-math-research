@@ -1,0 +1,214 @@
+name: Friedland square H2 remaining integration and exact endpoint
+on:
+  push:
+    branches: [friedland-h2-official-first-steps-20261214]
+    paths:
+      - '.github/workflows/friedland-square-h2-finish-integrations.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: friedland-square-h2-recover-one-seed
+  cancel-in-progress: false
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - batch: 0
+            cases: '23_23 13_83 11_144 13_66 13_30 15_26 13_41 13_24 11_31'
+          - batch: 1
+            cases: '23_26 20_20 19_23 17_35 13_48 14_26 11_45 12_33 12_25'
+          - batch: 2
+            cases: '23_24 21_23 18_28 12_70 13_36 10_77 12_45 14_21 9_70'
+          - batch: 3
+            cases: '22_25 20_34 18_26 12_145 11_85 12_71 12_34 9_41 13_23'
+          - batch: 4
+            cases: '22_26 21_26 12_146 12_46 11_60 12_26 13_33 10_37 13_27'
+          - batch: 5
+            cases: '13_258 13_153 20_21 18_21 16_20 14_22 14_23 10_76 11_23'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 36e2529aae28b0a910cfa067e2ac2e1a19dd199a
+          path: candidate
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49330787834
+          name: square-h2-integration-batch-01-1
+          path: ${{ runner.temp }}/common
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49297976543
+          pattern: square-h2-pending-shard-*-1
+          path: ${{ runner.temp }}/shards
+      - name: Reuse exact common closure and all six arithmetic archives
+        shell: bash
+        env:
+          CASES: ${{ matrix.cases }}
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          LEAN_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "36e2529aae28b0a910cfa067e2ac2e1a19dd199a"
+          python3 -m venv "$RUNNER_TEMP/h2-python"
+          PY="$RUNNER_TEMP/h2-python/bin/python"
+          "$PY" -m pip install numpy
+          FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
+          "$PY" -B -m py_compile "$FIN/recover_seed_batch.py" "$FIN/archive_seed_delta.py"
+          read -r -a cases <<< "$CASES"
+          args=(--reuse-closure "$RUNNER_TEMP/common")
+          for i in 0 1 2 3 4 5; do
+            d="$RUNNER_TEMP/shards/square-h2-pending-shard-$i-1"
+            test -f "$d/receipt.json"
+            args+=(--reuse-shard "$d")
+          done
+          # Leave time to upload every checked checkpoint even if a batch
+          # exceeds its allotted computation time.
+          timeout --kill-after=30s 18000 lake env "$PY" -B "$FIN/recover_seed_batch.py" . "$RUNNER_TEMP/recovery" --case "${cases[@]}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+      - name: Archive new checked objects only
+        if: always()
+        shell: bash
+        run: |
+          python3 -B candidate/Friedland/Lean/H2Integration/finite/archive_seed_delta.py "$RUNNER_TEMP/recovery" "$RUNNER_TEMP/delta" --log "$RUNNER_TEMP/recovery.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-integration-delta-${{ matrix.batch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/delta/
+          retention-days: 30
+          if-no-files-found: error
+  endpoint:
+    needs: integrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 36e2529aae28b0a910cfa067e2ac2e1a19dd199a
+          path: candidate
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49330787834
+          name: square-h2-integration-batch-01-1
+          path: ${{ runner.temp }}/common
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49297976543
+          pattern: square-h2-pending-shard-*-1
+          path: ${{ runner.temp }}/shards
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: square-h2-integration-delta-*
+          path: ${{ runner.temp }}/deltas
+      - name: Audit complete case coverage and select verified delta checkpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib,re
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          catalog=pathlib.Path("candidate/Friedland/Lean/H2Integration/records/integration/square_groups/seed_sources.json")
+          keys=set(json.loads(catalog.read_bytes())["cases"])
+          expected={"8_33","13_108","9_28","8_34","11_26","10_36","10_24"}
+          common=json.loads((t/"common/receipt.json").read_bytes())
+          if set(common["cases"]) != expected-{"8_33"} or not all(x["kernel_accepted"] for x in common["cases"].values()):
+              raise SystemExit("Missing initial six integrated cases")
+          if "Bundle8_33" not in set(common["checked"])|set(common["reused"]):
+              raise SystemExit("Missing anchor checkpoint")
+          selected={}
+          for p in (t/"deltas").iterdir():
+              m=re.fullmatch(r"square-h2-integration-delta-([0-5])-(\d+)",p.name)
+              if not m or not (p/"receipt.json").is_file(): continue
+              r=json.loads((p/"receipt.json").read_bytes())
+              if not r.get("source_ready") or not r.get("case_kernel_accepted") or r.get("failures") or r.get("blocked"):
+                  continue
+              i,attempt=map(int,m.groups())
+              if i not in selected or attempt>selected[i][0]:
+                  selected[i]=(attempt,p,r)
+          if set(selected)!=set(range(6)): raise SystemExit("Missing successful integration batch")
+          paths=[]
+          for i in range(6):
+              _,p,r=selected[i]
+              cases=set(r["cases"])-{"8_33"}
+              if len(cases)!=9 or cases&expected or not all(x["kernel_accepted"] for x in r["cases"].values()):
+                  raise SystemExit("Duplicate or incomplete case coverage")
+              expected.update(cases);paths.append(str(p))
+          if expected!=keys or len(keys)!=61: raise SystemExit("Not the complete original 61-case inventory")
+          (t/"delta-paths.txt").write_text("\n".join(paths)+"\n")
+          print("Exact 61-case coverage; all six batches independently kernel checked.")
+          PY
+      - name: Verify exact archived unconditional SquareAssembly and ReviewSquare
+        shell: bash
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          LEAN_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "36e2529aae28b0a910cfa067e2ac2e1a19dd199a"
+          python3 -m venv "$RUNNER_TEMP/h2-python"
+          PY="$RUNNER_TEMP/h2-python/bin/python"
+          "$PY" -m pip install numpy
+          FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
+          "$PY" -B -m py_compile "$FIN/recover_seed_batch.py" "$FIN/archive_seed_delta.py"
+          args=(--reuse-closure "$RUNNER_TEMP/common")
+          for i in 0 1 2 3 4 5; do
+            d="$RUNNER_TEMP/shards/square-h2-pending-shard-$i-1"
+            test -f "$d/receipt.json"
+            args+=(--reuse-shard "$d")
+          done
+          while IFS= read -r d; do args+=(--reuse-closure "$d"); done < "$RUNNER_TEMP/delta-paths.txt"
+          timeout --kill-after=30s 18000 lake env "$PY" -B "$FIN/recover_seed_batch.py" . "$RUNNER_TEMP/recovery" --finish "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+      - name: Preserve final proof evidence and any newly checked objects
+        if: always()
+        shell: bash
+        run: |
+          python3 -B candidate/Friedland/Lean/H2Integration/finite/archive_seed_delta.py "$RUNNER_TEMP/recovery" "$RUNNER_TEMP/delta" --log "$RUNNER_TEMP/recovery.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-exact-endpoint-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/delta/
+          retention-days: 30
+          if-no-files-found: error
