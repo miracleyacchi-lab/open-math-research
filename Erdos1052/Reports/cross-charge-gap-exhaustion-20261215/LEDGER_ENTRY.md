@@ -1,0 +1,3 @@
+# Ledger entry — 2026-12-15 JST
+
+Target original H2; both R2 children open. New result: e=2 mod4 implies X>=16, proven with complete finite five-source enumeration for X<=15 without any prior e/a bound; two independent recurrences executed, 15 eligible cases all excluded. All-X forbidden charge intervals and arbitrary odd-source relative f bound in PROOF.md. Other repeated sources allowed in relative bound; sparse-additional-bases hypothesis retained for group separation. Dependency: even-five-forced-supplier-20261215. X=16 incomplete, not excluded. No official closure, Lean proof or priority claim. Reproduce: python rational_dfs.py 15; node defect_dfs.js 15.

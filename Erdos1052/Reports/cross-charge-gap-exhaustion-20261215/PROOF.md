@@ -1,0 +1,39 @@
+# Cross-charge separation and exact five-source exhaustion
+
+2026-12-15 JST; paper-level result and executed exact computational certificate. Target Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2. Start main c93360540f3ebd4cd76d4ec7202068fd70b88d86. No official closure, Lean kernel check, axiom audit or submission.
+
+## Theorem
+Assume the original H2 and e=v5(n)=2 mod 4. Write a=v2(n), D2,D5 for the disjoint complete ordinary source forests, X=v5(2^a+1)+sum_{p in D2}v5(p+1), Y=sum_{p in D5}v2(p+1). Then X>=16. Moreover, without an upper bound on X,
+  Y=floor(X log_2 5),
+  T=5^X/2^Y in (1,2301/1920) union (80/59,13/8).
+No bounds on a,e, leaves, internal exceptions or depths are assumed. The permitted charge integers have upper density at most log_2(2301/1920)+log_2(767/640)=0.5223093452... . Density is in X, not in UPN solutions; infinitely many integers remain.
+
+Dependency: preceding even-five-forced-supplier-20261215 (commit 8f2d3d39e0b0da5db4c084934fd7764970418fbf) proves a=2 mod4, v5(2^a+1)=1, and unique ordinary supplier r of 3 in {11,23,29,47,59}, with r not a source root. The two preceding local core certificates were rerun and matched, PASS. This is a paper/exact-computational dependency, not a Lean proof. All original H2 assumptions retained.
+
+## Charge separation
+Put Fi=prod_{p in Di}(1+1/p). Ordinary primes have multiplicity one and a unique supplier, so cancellation gives (1+2^-a)F2=T and (1+5^-e)F5=2/T. Both are strictly between 1 and 2; hence the floor formula. The true root 13 of 5^e+1 supplies exactly the ordinary child 7. Their factor product is 16/13, so T<13/8. If 3,r lie in D5, T<39r/[32(r+1)]; if in D2, T>4(r+1)/(3r). Both relaxed endpoints attained at r=59. Irrationality of log_2 5 and standard irrational-rotation equidistribution prove the density bound.
+
+For arbitrary repeated odd sources and 2, choose a group G containing 2 but not 5. Its abundance T_G is the product of source abundance factors and ordinary descendant factors. Exact cancellation writes T_G as prod_r r^(c_(G,r)-f_r*1_(r in G)), where c_(G,r) is the r-valuation of all numerators in the group. T_G T_complement=2. Under the preceding sparse-additional-bases theorem (a>=10,e>=6,e=2 mod4,sum of reciprocals of other repeated bases <=1/100000), the pair 13,7 stays outside G, and 3,r stays together in one group. The same open-interval restriction on T_G follows with arbitrary cardinality, values and exponents of the additional bases. This does not remove the sparse reciprocal-sum hypothesis, nor imply the same one-dimensional density statement for arbitrary groups.
+
+## Moving-base finite-source theorem
+For any actual UPN, take any odd repeated source beta^f with ordinary forest D. Let C_r be the r-adic supply from its numerator and forest; incoming supply I=f-C_beta>=0, outgoing two-adic budget Z=C_2. With m=|D|<=Z-1 and M=Z-1, T_beta=u/v in (1,2) has reduced denominator v=beta^I. List ordinary labels p_1<...<p_m, P_j=prod_{i<=j}p_i, F_j=prod_{i<=j}(1+1/p_i). Positive gap T_beta-F_j>=1/(vP_j). Each ordinary label is <=beta^f because its root divides the even beta^f+1. For j<m, T_beta=F_j(1+beta^-f)prod_{i>j}(1+1/p_i), hence
+  T_beta-F_j <= T_beta(beta^-f+sum_{i>j}1/p_i) < 2(m-j+1)/p_(j+1).
+Thus p_(j+1)<2(m-j+1)vP_j, P_m<=(2(M+1)v)^(2^M-1). Terminal gap T_beta-F_m=T_beta/(beta^f+1) gives
+  beta^f < 2v(2(M+1)v)^(2^M-1),
+  beta^(f-I*2^M) < 2(2(M+1))^(2^M-1).
+For fixed I,Z, f is bounded independently of other bases and even if beta moves. If f>I*2^M then beta itself is bounded. No bound on I,Z is assumed/proved. Covers both exponent parities, including the sibling 8|e, as a relative estimate only. For the five-only branch remove {13,7} and use residual target 13*2^(Y-3)/5^X, M=Y-4, v=5^X. This gives an explicit bound on e for fixed X, not an a-bound.
+
+## Exact five-source exhaustion
+For given X set Y=bitlength(5^X)-1, V=2^(Y+1)/5^X. If 3 is in D2 require T<13/8 and T>4(r+1)/(3r) for some r; the five-side search is identical for all such r because its labels are 1 mod3. If 3 is in D5 require V>(16/13)(4/3)((r+1)/r), separately for each r. Initial labels <=13 are precisely 7,13 plus 3 when on five side and 11 when r=11. 7 is supplied by the immutable root 13. Open labels have no processed ordinary supplier; exclude 13 from open labels. If r>13 and 3 is in D5, r is pending.
+
+At a prefix F=prod(1+1/p), H=sum v2(p+1), W=sum v5(p+1), R=13*prod(open labels), exact cancellation gives F=2^H5^W/R. Reject F>=V or H>Y. With left=Y-H>0, the next ordinary prime p satisfies p<=floor(V*(left+1)/(V-F)): use the positive rational gap argument above with at most left remaining labels and p<=5^e. If r pending additionally p<=r and F*(1+1/r)<V. Select every subset of open labels as the ordinary children (product d), every h in [1,left], every w>=0 such that p=2^h5^w d-1 lies in the allowed increasing range. This is finite, since p is bounded. All ordinary children of an actual next label must already be open. Never consume 13. Exactly r consumes 3 if pending; all other new labels are 1 mod3 and cannot consume 3. Reject 5 and composites via divisibility/strong probable-prime compositeness witnesses; any composite accepted by the relaxation only enlarges it. Remove the child subset, append p, and increment H,W. At H=Y require no pending r, every open label 1 mod4 and not r (even e and r is not a source root), e=X+W>=41, e=2 mod4, and 2R=5^e+1. This contains every actual five-source forest. It uses no prior bound on e or a, and terminates by decreasing nonnegative left and finite branching.
+
+Independent integer recurrence: A=2^(Y+1-H)R, E=5^(X+W), D=A-E>0. The next-prime upper bound is floor((left+1)A/D). After a new label D'=5^w D-2^(Y+1-H-h)R/d. At the terminal H=Y require D=1. If h=left solve 5^w D=1+2R/d exactly for w. Independent BigInt implementation uses integer frontier and subset recursion, rather than rational abundance.
+
+## Executed verification and limits
+python rational_dfs.py 15: 15 eligible distinct five-side cases, 26201 visited nodes, 97863 candidate tests, all excluded without truncation.
+node defect_dfs.js 15: same 15 cases, 26149 nodes, 81025 candidate tests, all excluded without truncation. Both repeated with identical own logs and identical case statuses. All X=1..15 excluded, including analytically impossible split cases. Python SHA256 30519e3eb0ab61aeaa6d2b0caad02084d1bcd9ba83a7dd4db5d29d3e8d48f727; JS SHA256 adc06b7cfecd08713a310645b7183e6c2dd2ddbc5e0e01619ab71753204ce3f3. Log SHA256 respectively 865efc411790b0fd02ae73cfcbbc349aead511b8f59f68e9b2a7edd2f843e49e and 295ee2e17b247bd43d03047586c8aa1a74cd26034066977f5fd1a1e673076b2f.
+X=16 exploration excluded two supplier cases in Python alone; another exceeded the 120-second limit. No exclusion of X=16 as a whole. Auxiliary local DP on source log-charge intervals, not needed in proof, independently grouped by path and by component using a shared admissibility routine: union 4284/8192 bins, finer r=59 enclosure 3944 bins. No independent full core implementation in those new DPs.
+
+The original leaf upper bound, conditional exception upper bound, and absolute a upper bound remain unproved. No official node closed. The exact lower bound implies Y>=37 and a>=38 (a=2 mod4); with the established binary leaf lower bound 3 it implies a>=42. Neither is an upper bound. Unbounded X in allowed intervals remains possible. Archive-wide priority not claimed. No Lean/kernel/axiom/checker verification. Ledger entry is immutable, not a rewrite of the oversized shared ledger.
+Sources: https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2 ; https://github.com/lefttosolve2/open-math-agents/pull/169273 ; preceding even-five-forced-supplier report at 8f2d3d39e0b0da5db4c084934fd7764970418fbf ; Graham 1989 https://www.mathstat.dal.ca/FQ/Scanned/27-4/graham.pdf .
