@@ -10,7 +10,7 @@ set_option maxHeartbeats 3400000
 set_option maxRecDepth 7100
 variable {m n:ℕ}
 
-theorem arbitrary_top (hm:0<m) (x:Fin (m+1)→ℂ) (hx:Function.Injective x)
+theorem arbitrary_top (hm:0 < m) (x:Fin (m+1)→ℂ) (hx:Function.Injective x)
     (lam:ℂ) (hl:∀ i,x i≠lam) :
     (poleInterpolant x lam).coeff m= -(lam/(Lagrange.nodal Finset.univ x).eval lam) := by
   let f:=Lagrange.nodal Finset.univ x
@@ -20,7 +20,7 @@ theorem arbitrary_top (hm:0<m) (x:Fin (m+1)→ℂ) (hx:Function.Injective x)
     rw [← hfd]
     change f.leadingCoeff=1
     exact Lagrange.nodal_monic
-  have hPd:P.natDegree≤m:=pole_degree x hx lam
+  have hPd:P.natDegree ≤ m:=pole_degree x hx lam
   have hp:P.coeff (m+1)=0:=coeff_eq_zero_of_natDegree_lt (by omega)
   have H:=congrArg (fun q:ℂ[X] => q.coeff (m+1))
     (pole_identity (Nat.succ_pos m) x hx lam hl)
@@ -53,7 +53,7 @@ def lowResidual (x:Fin (m+1)→ℂ) (z:Fin (n+1)→ℂ) (β:Fin (n+1)→ℂ) (la
   Lagrange.interpolate Finset.univ z (fun i => β i*
     (z i/(z i-lam)-(poleInterpolant x lam).eval (z i)))
 
-theorem low_terminal (hm:0<m) (x:Fin (m+1)→ℂ) (hx:Function.Injective x)
+theorem low_terminal (hm:0 < m) (x:Fin (m+1)→ℂ) (hx:Function.Injective x)
     (z:Fin (n+1)→ℂ) (hz:Function.Injective z) (hd:∀ i j,x i≠z j)
     (c:Fin (n+1)→ℂ) (lam:ℂ) (hl:∀ i,x i≠lam) (hn:∀ j,z j≠lam) :
     (lowResidual x z (betaWeight x z c) lam).coeff n =
@@ -90,7 +90,7 @@ variable {a g:ℕ}
 local notation "G" => Fin a ⊕ Fin g
 variable (s:G→ℕ)
 local notation "N" => Index s 1
-local notation "L" => (l:Fin g) → Fin (3*s (.inr l)+1+1) → Fin a → ℂ
+local notation "L" => (∀ l:Fin g, Fin (3*s (.inr l)+1+1) → Fin a → ℂ)
 
 def triangularAlpha (β:L) (r:N) (h:G) : ℂ :=
   match r,h with
@@ -188,7 +188,7 @@ set_option maxRecDepth 7500
 variable {d a g:ℕ}
 local notation "S" => OrderedPathWitness.balanced d a g
 local notation "N" => Index S 1
-local notation "L" => (l:Fin g) → Fin (3*S (.inr l)+1+1) → Fin a → ℂ
+local notation "L" => (∀ l:Fin g, Fin (3*S (.inr l)+1+1) → Fin a → ℂ)
 
 theorem residual_degree {m n:ℕ} (x:Fin (m+1)→ℂ)
     (z:Fin (n+1)→ℂ) (hz:Function.Injective z) (β:Fin (n+1)→ℂ) (lam:ℂ) :
@@ -265,5 +265,186 @@ theorem column_coefficients (x:N→ℂ) (hx:Function.Injective x) (hn:∀ n,x n�
 
 #print axioms residual_degree
 #print axioms column_coefficients
+end
+end ResearchVerification.Friedland.RectH2.CommonFloor
+
+namespace ResearchVerification.Friedland.RectH2.CommonFloor
+open Matrix WeightedMoments TriangularPoleInterpolation LeftStackedRank OrderedPathWitness
+noncomputable section
+set_option maxHeartbeats 3600000
+set_option maxRecDepth 7800
+variable {d a g:ℕ}
+local notation "S" => OrderedPathWitness.balanced d a g
+local notation "N" => Index S 1
+local notation "L" => (∀ l:Fin g, Fin (3*S (.inr l)+1+1) → Fin a → ℂ)
+
+def mixAlpha (x:N→ℂ) (c:L) : L :=
+  fun l t i => betaWeight (ownerNodes S x (.inl i)) (ownerNodes S x (.inr l))
+    (fun j => c l j i) t
+
+def highScale (x:N→ℂ) (w:ℂ) (i:Fin a) :=
+  -(w/(Lagrange.nodal Finset.univ (ownerNodes S x (.inl i))).eval w)
+
+theorem terminal_table (x:N→ℂ) (hx:Function.Injective x) (hn:∀ n,x n≠0)
+    (c:L) :
+    let α:=triangularAlpha S (mixAlpha x c)
+    ∃ V:Matrix N N ℂ,V*evaluation S 1 x α=1 ∧
+      ∀ w:ℂ,w≠0 → (∀ n,x n≠w) → ∀ i:Fin a,
+        highScale x w i≠0 ∧
+        (∀ j:Fin a,(V*poleCols x w α) (lastIndex S (.inl j)) i =
+          if j=i then highScale x w i else 0) ∧
+        ∀ l:Fin g,(V*poleCols x w α) (lastIndex S (.inr l)) i =
+          highScale x w i * ∑ t,c l t i*(x ⟨.inr l,t⟩-w)⁻¹ := by
+  let β:=mixAlpha x c
+  obtain ⟨V,hv⟩:=triangular_left S x hx hn β
+  refine ⟨V,hv,?_⟩
+  intro w hw he i
+  let X:=ownerNodes S x (.inl i)
+  have hi:Function.Injective X:=owner_inj S x hx (.inl i)
+  have hh:∀ j,X j≠w:=fun j => he _
+  have hp:0<3*S (.inl i)+1:=Nat.succ_pos _
+  have ht:(poleInterpolant X w).coeff (3*S (.inl i)+1)=highScale x w i:=
+    arbitrary_top hp X hi w hh
+  refine ⟨neg_ne_zero.mpr (div_ne_zero hw (Lagrange.eval_nodal_not_at_node
+    (fun j _ => (hh j).symm))),?_,?_⟩
+  · intro j
+    rw [column_coefficients x hx hn β V hv w i]
+    by_cases hj:j=i
+    · subst j
+      rw [if_pos rfl]
+      change (columnPoly x β w i (.inl i)).coeff (3*S (.inl i)+1)=_
+      rw [columnPoly,if_pos rfl]
+      exact ht
+    · rw [if_neg hj]
+      change (columnPoly x β w i (.inl j)).coeff (3*S (.inl j)+1)=_
+      rw [columnPoly,if_neg hj,Polynomial.coeff_zero]
+  · intro l
+    rw [column_coefficients x hx hn β V hv w i]
+    let Z:=ownerNodes S x (.inr l)
+    have hz:Function.Injective Z:=owner_inj S x hx (.inr l)
+    have hd:∀ j k,X j≠Z k:=by
+      intro j k h
+      have e:(⟨.inl i,j⟩:N)=⟨.inr l,k⟩:=hx h
+      exact Sum.noConfusion (congrArg Sigma.fst e)
+    have h:=low_terminal hp X hi Z hz hd (fun t => c l t i) w hh (fun _ => he _)
+    rw [ht] at h
+    exact h
+
+#print axioms terminal_table
+end
+end ResearchVerification.Friedland.RectH2.CommonFloor
+
+/-! All terminal columns are free. The output reader is simultaneously
+chosen for the whole family of poles. Its prescribed columns are fixed
+by construction. -/
+namespace ResearchVerification.Friedland.RectH2.CommonFloor
+open Matrix WeightedMoments EvaluationChart LeftStackedRank ProjectedOwners
+  LocalParameters PartialTangent UnequalFloorWitness DenseSupportWitness BinaryDetector LocalPathWitness
+  OrderedPathWitness PolynomialRightChart RegularRightChart ActualGenericCompletion ActualSupportRank
+noncomputable section
+set_option maxHeartbeats 4500000
+set_option maxRecDepth 8200
+variable {d a g w:ℕ}
+local notation "S" => OrderedPathWitness.balanced d a g
+local notation "G" => Fin a ⊕ Fin g
+local notation "N" => Index S 1
+local notation "T" => Fin g × Fin (d+1)
+local notation "U" => Fin (d+1) × (Fin a ⊕ Fin g)
+
+def extended (B:Matrix T G ℂ) : Reader S :=
+  pick (rowIndex S 1)+(pick (shortRow d a g)).transpose*B*pick (lastIndex S)
+
+theorem extended_fixed (B:Matrix T G ℂ) : Fixed S (extended B) := by
+  have he (o:Output S) (n:N) (h:∀ i,lastIndex S i≠n) :
+      extended B o n=pick (rowIndex S 1) o n:=by
+    simp [extended,Matrix.mul_apply,pick,h]
+  have hr (o t:Output S):extended B o (rowIndex S 1 t)=if o=t then 1 else 0:=by
+    rw [he,pick]
+    · simp only [(row_injective S 1).eq_iff]
+    · intro i h
+      have h':3*S i+1=3*t.2.val:=congrArg (fun n:N => n.2.val) h
+      omega
+  refine ⟨?_,?_,fun o i => hr o (low S i),fun o i => hr o (high S i)⟩
+  · intro o t
+    rw [he,pick,if_neg (row_ne_col S 1 o t)]
+    intro i h
+    have h':3*S i+1=3*t.2.val+1:=congrArg (fun n:N => n.2.val) h
+    have hg:i=t.1:=congrArg Sigma.fst h
+    rw [hg] at h'
+    have := t.2.isLt
+    omega
+  · intro o t
+    rw [he,pick,if_neg (row_ne_one S 1 o t)]
+    intro i h
+    have h':3*S i+1=3*t.2.val+2:=congrArg (fun n:N => n.2.val) h
+    omega
+
+theorem extended_action (B:Matrix T G ℂ) (D:Matrix N (Fin a) ℂ) (o:Fin g)
+    (t:Fin (d+1)) (j:Fin a) :
+    (extended B*D) (shortOut d o t) j =
+      D (rowIndex S 1 (shortOut d o t)) j+
+        ∑ h,B (o,t) h*D (lastIndex S h) j := by
+  let R:Matrix T (Output S) ℂ:=pick (shortRow d a g)
+  have he:R*(extended B*D)=R*(pick (rowIndex S 1)*D)+B*(pick (lastIndex S)*D):=by
+    unfold extended
+    rw [Matrix.add_mul,Matrix.mul_add,← Matrix.mul_assoc R,
+      ← Matrix.mul_assoc R,← Matrix.mul_assoc R,
+      show R*(pick (shortRow d a g)).transpose=1 from pick_cancel _ (short_inj d a g),
+      Matrix.one_mul,Matrix.mul_assoc]
+  unfold R at he
+  rw [pick_mul,pick_mul (shortRow d a g),pick_mul,pick_mul] at he
+  have hv:=congrArg (fun C:Matrix T (Fin a) ℂ => C (o,t) j) he
+  rw [Matrix.add_apply,Matrix.mul_apply] at hv
+  exact hv
+
+def samples (lam:Fin w→ℂ) (D:Fin w→Matrix N (Fin a) ℂ) :
+    Matrix U (Fin w × Fin a) ℂ := fun r p =>
+  ((-1:ℂ)^r.1.val*lam p.1^(3*r.1.val))*D p.1 (lastIndex S r.2) p.2
+
+def readBase (lam:Fin w→ℂ) (D:Fin w→Matrix N (Fin a) ℂ) :
+    Matrix (Fin g) (Fin w × Fin a) ℂ := fun o p =>
+  ∑ t:Fin (d+1),((-1:ℂ)^t.val*lam p.1^(3*t.val))*
+    D p.1 (rowIndex S 1 (shortOut d o t.rev)) p.2
+
+theorem simultaneous_reader (x:N→ℂ) (hn:∀ n,x n≠0)
+    (α:N→G→ℂ) (V:Matrix N N ℂ) (lam:Fin w→ℂ)
+    (M:Fin w→Matrix (Fin g) (Fin a) ℂ)
+    (J:Matrix (Fin w × Fin a) U ℂ)
+    (hj:J*samples lam (fun i => V*poleCols x (lam i) α)=1) :
+    ∃ F:Reader S,Fixed S F ∧
+      ∀ i,leftFactor (lam i) ((F*V)*diagonal (fun n => (x n-lam i)⁻¹)*
+        columns S 1 x α)=M i := by
+  let D:=fun i => V*poleCols x (lam i) α
+  let Z:Matrix (Fin g) (Fin w × Fin a) ℂ:=fun o p => M p.1 o p.2
+  let A:=(Z-readBase lam D)*J
+  let B:Matrix T G ℂ:=fun r h => A r.1 (r.2.rev,h)
+  have he:readBase lam D+A*samples lam D=Z:=by
+    unfold A
+    rw [Matrix.mul_assoc,show J*samples lam D=1 from hj,Matrix.mul_one,add_comm,sub_add_cancel]
+  refine ⟨extended B,extended_fixed B,?_⟩
+  intro i
+  ext o j
+  have hm:=congrArg (fun C:Matrix (Fin g) (Fin w × Fin a) ℂ => C o (i,j)) he
+  rw [Matrix.add_apply,Matrix.mul_apply,Fintype.sum_prod_type] at hm
+  change (∑ t:Fin (d+1),(-1:ℂ)^t.val*lam i^(3*t.val)*
+    (extended B*V*diagonal (fun n => (x n-lam i)⁻¹)*columns S 1 x α)
+      (shortOut d o t.rev) (longIn d j 0))=_
+  simp_rw [pole_entry x hn,Matrix.mul_assoc (extended B) V]
+  change (∑ t:Fin (d+1),(-1:ℂ)^t.val*lam i^(3*t.val)*
+    (extended B*D i) (shortOut d o t.rev) j)=_
+  simp_rw [extended_action,mul_add,Finset.mul_sum]
+  rw [Finset.sum_add_distrib]
+  refine Eq.trans ?_ hm
+  congr 1
+  apply Finset.sum_congr rfl
+  intro t _
+  apply Finset.sum_congr rfl
+  intro h _
+  simp only [B,Fin.rev_rev,samples]
+  ring
+
+#print axioms extended_fixed
+#print axioms extended_action
+#print axioms simultaneous_reader
 end
 end ResearchVerification.Friedland.RectH2.CommonFloor

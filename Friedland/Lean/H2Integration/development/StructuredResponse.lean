@@ -10,12 +10,12 @@ noncomputable section
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 6200
 
-theorem prescribed_nodal {w m:ℕ} (hm:w≤m) (z:Fin w→ℂ) (hz:Function.Injective z)
+theorem prescribed_nodal {w m:ℕ} (hm:w ≤ m) (z:Fin w→ℂ) (hz:Function.Injective z)
     (v:Fin w→ℂ) : ∃ y:Fin m→ℂ,∀ i,(nodal Finset.univ y).eval (z i)=v i := by
   classical
   let r:=fun i => v i-(z i)^m
   let q:=interpolate Finset.univ z r
-  have hq:q.degree<m:=by
+  have hq:q.degree < m:=by
     have h:=degree_interpolate_lt (s:=Finset.univ) r hz.injOn
     rw [Finset.card_univ,Fintype.card_fin] at h
     exact h.trans_le (by exact_mod_cast hm)
@@ -75,7 +75,7 @@ theorem lowValue_eq (x:Nodes T→ℂ) (l:Fin e) (z:ℂ) :
       (Lagrange.basis Finset.univ (LagrangeRightChart.groupNodes T x (.inr l)) 0).coeff (3*k.val):=
     LagrangeRightChart.selected_lagrange T x (.inr l) 0 k
   rw [he]
-  ring
+  exact mul_left_comm _ _ _
 
 theorem value_cont (X:ℂ→Nodes T→ℂ) (l:Fin e) (z:ℂ)
     (hc:∀ n,ContinuousAt (fun t => X t n) 0)
@@ -128,7 +128,7 @@ factors stay fixed.  No nonvanishing of the low polynomial is needed. -/
 namespace ResearchVerification.Friedland.RectH2.CommonFloor
 open Matrix WeightedMoments OrderedPathWitness ActualSupportRank
   PolynomialRightChart RegularRightChart ActualGenericCompletion
-  DiagonalDetector Filter PoleFinitePerturbation
+  DiagonalDetector Filter PoleFinitePerturbation FourierMatching
 open scoped Topology
 noncomputable section
 set_option maxHeartbeats 4800000
@@ -246,6 +246,48 @@ theorem series_motion (x:Nodes T→ℂ) (lam:Fin w→ℂ)
 end
 end ResearchVerification.Friedland.RectH2.CommonFloor
 
+/-! The Fourier length can be chosen so the prescription uses at most one
+ordinary marker per assigned low group in the low direction. -/
+namespace ResearchVerification.Friedland.RectH2.CommonFloor
+open Matrix OrderedPathWitness
+noncomputable section
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 7100
+variable {d a g b e:ℕ}
+
+theorem assign_low (ha:0<a) (hg:0<g) :
+    ∃ m:ℕ,g≤(m+1)*a ∧ Nonempty ((Fin a × Fin m) ↪ Fin g) := by
+  let m:=(g-1)/a
+  have he:m*a+(g-1)%a=g-1:=Nat.div_add_mod' _ _
+  have hm:=Nat.mod_lt (g-1) ha
+  refine ⟨m,by rw [Nat.add_mul,one_mul];omega,?_⟩
+  apply Function.Embedding.nonempty_of_card_le
+  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_fin,Fintype.card_fin,mul_comm]
+  omega
+
+theorem assign_high (h:3*a<4*g) : Nonempty (Fin a ↪ Fin g × Bool) := by
+  apply Function.Embedding.nonempty_of_card_le
+  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_fin,Fintype.card_bool]
+  omega
+
+theorem allocated_limit (ha:0<a) (hb:0<b) (hag:a≤g) (hbe:b≤e) :
+    ∃ (m:ℕ) (_:Fin a × Fin m ↪ Fin g)
+      (M:Fin (m+1+1)→Matrix (Fin g) (Fin a) ℂ) (R:Matrix (Fin b) (Fin e) ℂ)
+      (lam:Fin (m+1+1)→ℂ) (x:Fin e→ℂ),
+      Function.Injective lam ∧ Function.Injective (fun i => lam i^3) ∧ (∀ i,lam i≠0) ∧
+      (∀ i,x i≠0) ∧ (∀ i j,x i≠lam j) ∧ min (a*e) (g*b) ≤ (limitMatrix M R lam x).rank := by
+  obtain ⟨m,hgate,⟨assign⟩⟩:=assign_low ha (ha.trans_le hag)
+  obtain ⟨C,R,x,_,hn,hr⟩:=low_series_rank ha hb hag hbe hgate
+  obtain ⟨lam,hl,hl',hz,h⟩:=separated_cubes (I:=Fin (m+1+1)) _ (Set.finite_range x)
+  have he:∀ i j,x i≠lam j:=fun i j hij => h j ⟨i,hij⟩
+  obtain ⟨M,hM⟩:=realize_low_series C R lam x hl he
+  exact ⟨m,assign,M,R,lam,x,hl,hl',hz,hn,he,hr.symm.le.trans hM⟩
+#print axioms assign_low
+#print axioms assign_high
+#print axioms allocated_limit
+end
+end ResearchVerification.Friedland.RectH2.CommonFloor
+
 /-! The two opposite inequalities in the positive quotient region.
 Both conclusions concern the original response at one set of regular
 nodes. A single low weight matrix is used for every pole. -/
@@ -312,7 +354,7 @@ theorem obtain_response (z:Fin e→ℂ) (y:Fin b→Fin (3*d+4)→ℂ)
   unfold seriesMatrix
   apply Finset.sum_congr rfl
   intro i _
-  rw [Matrix.smul_apply,smul_eq_mul,hh]
+  simp only [Matrix.smul_apply,smul_eq_mul,hh]
   have hv:lowValue x v.2 (lam i)=c v.2:=limit_low z y v.2 (lam i)
   have h0:x (lowSite d v.2)=z v.2:=rfl
   rw [hv,h0]

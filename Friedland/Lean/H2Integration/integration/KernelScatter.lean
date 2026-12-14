@@ -36,7 +36,7 @@ theorem scatter_zero (seed:ℕ) (idx:Fin a) (r:Fin m→Eqn a h k)
   have hv (l:Fin m):(idx,(v l).2)=v l:=by rw [← hi l]
   simp only [Matrix.mul_apply,Matrix.neg_apply,rectangle] at he
   simp only [hv,ha i,hy i]
-  exact add_eq_zero_of_eq_neg he
+  exact eq_neg_iff_add_eq_zero.mp he
 
 #print axioms scatter_eval
 #print axioms scatter_zero

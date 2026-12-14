@@ -14,6 +14,10 @@
 - 正方形の [SeedConnection.lean](integration/SeedConnection.lean) の `bound61` と `exact_draw` は元の乱数列の使用範囲について 20 段の計算で足りることを保証する。[marked61.json](records/integration/marked61.json) には各対角ブロックの各値をラベルと添字から計算し、逆行列検査の入力と一致した記録を収める。再集計は `python3 -B finite/align_record.py WORK --partial --report records/integration/marked61.json` で、ソースだけでなく親のオブジェクトと成功記録を照合する。境界部分、最終行列、組ごとの検査への接続が別に必要である。
 - 両親定理は別の提出単位で、いずれも現時点では公式 checker の成功記録を持たない。
 
+## 正方形の核とシュール補行列
+
+[RectSound.lean](integration/RectSound.lean) の `rectangular_product` は、任意の行数と列数について、内側の次元が 262144 以下であれば `productCheck` の成功から 1009 を法とする行列積を導く。[KernelScatter.lean](integration/KernelScatter.lean) の `scatter_zero` はこれを使い、自由座標に置いた 1 とピボットの補正成分との和が選択した方程式を満たすことを示す。これらの [依存検査](records/integration/scatter_dependencies.json) は 11 本が独立再検査を通過。ブロック全体の階数および最終行列への結合は別に必要である。
+
 ## 正方形の数値検査の続き
 
 [schur_rows.py](finite/schur_rows.py) は既存の157組のテンプレートについて、各境界のピボット行列 A、残りの境界 B、中央のピボット行 X と残り Y を使う。H = B A⁻¹、S = Y − H X とし、既存の逆行列と S のハッシュを照合する。各テンプレートに H A = B と H X = Y − S の二つが必要になる。
