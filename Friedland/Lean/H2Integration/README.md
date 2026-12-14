@@ -4,6 +4,12 @@
 
 ## 12月14日の検証状況
 
+Lean と leanchecker の両方で検査した [Joint61](integration/Joint61.lean) の snapshot61 は正方形の残る40組と21組、長方形の2条件と、両方の親命題の連言が同値であることを示す。[61組の表](finite/pending61.csv) では古い添字も保存した。再現には `OPENBLAS_NUM_THREADS=1 python3 -B verify.py joint61 --kernel` を使う。ここでの61はこの帰着方法の有限リストの長さである。
+
+[共有点がない場合の原稿](https://github.com/miracleyacchi-lab/open-math-research/blob/a58ad75bb113d208c73928825e8cfd351f48c817/Friedland/Workstreams/SQUARE-H2/2026-12-14/negative-defect-heads/PROOF.md) の k=0 の構成を用いた。[PureSlices](integration/PureSlices.lean) は第1軸の係数を標準基底に固定した局所行列をスライスに分ける。各スライスの単射性を同時に満たす係数の存在は、既存の common_injective で得る。交差部分を同時に満たす段階では既存の bounded_of_local を使い、第1軸の係数を再び自由にする。
+
+[PureCoordinates](integration/PureCoordinates.lean) では m=2q+h、必要な点数が qa、2h+2+p≤a、h²≤qp、h>0 の場合を一括して扱った。自分の点の2方向の腕で読む座標以外は、各ブロックで 2h+1 個の評価と、共通部分のための p 個の評価で覆う。これにより (a,m,q,h,p)=(11,36,16,4,1) と (13,55,25,5,1) が従う。各スライスの係数の選択は異なってよいが、全てに共通な係数の存在を上の補題で保証する。
+
 [分割候補の個別検査](partial/evidence/isolated-checks.txt) では、公式の定義を使った2件の分割とそれぞれの第1子が、原文のガード4件を通過した。6モジュールの leanchecker による再検査も成功した。[対象のハッシュ](partial/evidence/isolated-checks.json) と [再現方法](partial/README.md) を参照。祖先の証明を含めた上流の一括検査は未完了である。
 
 [Joint63](integration/Joint63.lean) の snapshot63 は両親命題の連言を、正方形42組と21組、長方形の OutsideSplit と正の商の容量超過の場合に帰着する同値式である。Lean と leanchecker の検査が成功した。[63組の表](finite/pending63.csv) には元の107組および66組での位置も残した。3つの格子で解消したのは (9,217)、(11,441)、(13,781) の3組である。これらは元の添字を0から数えた場合の62、81、95にあたる。再現には `OPENBLAS_NUM_THREADS=1 python3 -B verify.py joint63 --kernel` を使う。検査対象の入口は1つだが、依存する検算データは標準のファイル上限を超える。
@@ -26,7 +32,9 @@
 
 [ChosenEndpoints](integration/ChosenEndpoints.lean) は補正を指定した端点の集合 U に制限する。端点ごとに使う補助ラベルは1個であり、残りでは0個である。one_count と end_assignment によって容量と補正行列を同じ U から計算できる。再現には `python3 -B verify.py chosen --kernel` を使う。
 
-[EndpointAction](integration/EndpointAction.lean) の donor_action で、長さ t と t+1 の組から来る核ベクトルにこの補正を作用させると第4節の deltaBlock と符号まで一致することを示した。再現には `python3 -B verify.py endpoints --kernel` を使う。pathBase + pathExtra の階数を求めるには、全ての経路対にわたって核と余核の座標をそろえ、最大階数の定理と結ぶ必要がある。さらに共有ラベルの対角条件を含む元の因子の構成と有限格子上への移行が残る。
+[EndpointAction](integration/EndpointAction.lean) の donor_action で、長さ t と t+1 の組から来る核ベクトルにこの補正を作用させると第4節の deltaBlock と符号まで一致することを示した。再現には `python3 -B verify.py endpoints --kernel` を使う。
+
+[BlockKernel](integration/BlockKernel.lean) の to_paired は行列のベクトル化と元の2項作用を結ぶ。既存の grouped_kernel_dimension を使い、全経路で base_nullity が核の次元を、projection_kills が各対角成分で像を消すことを示した。再現には `python3 -B verify.py blocks --kernel` を使う。pathBase + pathExtra の階数を求めるには、全経路での補正の射影と最大階数の定理を結ぶ必要がある。さらに共有ラベルの対角条件を含む元の因子の構成と有限格子上への移行が残る。
 
 [非平衡鎖の原証明](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) 第6節は、[狭い帯への帰着](../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md) と以前の補題を使って全範囲を扱う。原稿の依存関係をたどるには、[RectOpen](base/RectOpen.lean)、[実際の極の行列](base/ActualCauchy.lean)、[左側の補間](base/FreeSlots.lean)、[フーリエによる階数](current/FourierRepair.lean) の順に参照する。旧版での残件との同値は [TwinWidth.exact_iff](base/TwinResult.lean) にある。
 
@@ -198,3 +206,15 @@ python3 -B records/integration/recheck.py .h2-build
 [データ生成の試験](test_products.py) は `OPENBLAS_NUM_THREADS=1 python3 -B test_products.py .h2-build` で実行する。8個の局所行列と共通行列について、生成順とは別に添字を列挙して各係数を比較し、保存した積の証人のダイジェストも照合する。
 
 CrossVerified は元の pure 配列の3,224成分を digits の値と全件照合した上で、交差部分の全56行列について複素数上の可逆性を示す。原稿は [cross_words.py](finite/cross_words.py) で生成する。all_cross の [公理検査](records/integration/CrossVerified.txt) は許可された3公理のみである。再現には `OPENBLAS_NUM_THREADS=1 python3 -B verify.py crossverified --kernel` を使う。
+
+[Head13Reduction](integration/Head13Reduction.lean) は、上の3,224成分を用いる元のデータについて、母行列を展開せず、8つの局所系に関する4種類の行列等式から BoundedSquare 13 23 を導く。reduce13 には Certificate が仮定として残る。照合済みの交差行列は仮定に含めていない。再現には `OPENBLAS_NUM_THREADS=1 python3 -B verify.py head13products --kernel` を使う。
+
+[Head13Words](integration/Head13Words.lean) では U、V、R、Z の係数を整数にまとめたデータを使える。width_of_words は列ごとに整数判定が真なら上の Certificate が従い、さらに元の有界格子での結論が成立することを示す。この定理は `OPENBLAS_NUM_THREADS=1 python3 -B verify.py head13words --kernel` で再現できる。
+
+[整数データの生成](finite/head_pack.py) は、上の作業ディレクトリに対して `OPENBLAS_NUM_THREADS=1 python3 -B finite/head_pack.py .h2-build` を実行する。大きな定数はこのときだけ生成される。生成時に逆変換して全成分を比較する。これで wordConditions の個別の等式が Lean で確認されたわけではなく、(13,23) は引き続き61組の表に含める。
+
+[DonorProjection](integration/DonorProjection.lean) は、各経路の局所的な核ベクトルを全空間のベクトルとして明示的に埋め込む。emit_ker は元の全行列に掛けてゼロになることを、actual_anti は補正してから各受け手の対角成分を読むと原稿第4節の畳み込み係数と一致することを示す。再現には `python3 -B verify.py projection --kernel` を使う。
+
+[AllProjections](integration/AllProjections.lean) では対角射影を全経路でまとめた。左の長さが t、右の長さが t+1 の組が入力のラベルである。出力のラベルは左の長さを l、右の長さを s として s≤d<l となる d を備えた経路対である。table_eq は全ての組について各係数が anti d C V であることを証明する。base_deficit で余核の次元を計算し、paths_of_table ではこの表の階数が核と余核の次元の小さい方に一致すると仮定して、補正後の全体行列が最大階数になることを示した。補正係数は指定された任意の有限集合を避けられる。再現には `python3 -B verify.py tablepaths --kernel` を使う。
+
+[PathsToChart](integration/PathsToChart.lean) の chart_of_table は上の階数の仮定と2つの容量不等式から、節点が重複せず共有ラベルの割当てに適合し、selectedSum が最大階数を持つ実現を同時に与える。再現には `python3 -B verify.py chart --kernel` を使う。次に必要なのは実際の各経路長に対するこの表の階数の仮定を満たす C と V の指定、その共有ラベルでの対角条件、元の接空間および有限格子への移行である。
