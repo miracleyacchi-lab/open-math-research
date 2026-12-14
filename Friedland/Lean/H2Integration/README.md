@@ -2,6 +2,16 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
+## 長方形の追加ラベルと正の共通商
+
+[FactorProjection](integration/FactorProjection.lean) は実際の射影を行列積 LZR に分解する。[ExtraInterpolation](integration/ExtraInterpolation.lean) は [追加ラベルの原稿第2節](../../Workstreams/RECT-SHARED/2026-12-12/extra-label-polynomial-cauchy-and-general-dense-allocation/PROOF.md) の左側の構成を任意の共通商 d に対して与える。
+
+- `donor_nonzero` は最後のノードを除いた Vandermonde 行列を使い、逆行列の指定成分が非零であることを証明する。
+- `prescribed_terminal` は短い出力路の係数を指定しても、既存の積み重ね行列の階数が保たれる開集合を作る。長い側の終端だけを動かすため、基本のモーメント条件は保存される。
+- `extra_left` は共有ラベルの位置に右のノードを置き、非共有の A 個の位置に極を割り当てる。共有ラベルの重みを固定しないため、共有対角条件に接続できる。必要な個数条件は A ≤ q−p。
+- `extra_rank` は 4G ≤ 3A かつ D < B のとき、次数 3d+4 で既存の二重 Fourier 構成が使えることを示す。`right_remainder` は実際の右行列から補間多項式を引いた式を導く。
+- `column_chart` は非零の入力係数を吸収して元の射影の階数に戻す。`extra_of_right` には右側の実現 `OnRight` が必要。これと共有極側の `Shared` をともに無条件で示すまで、長方形の親 H2 は未証明。
+
 ## 正方形の疎行列検査
 
 [SparseProduct.lean](integration/SparseProduct.lean) の `sound_rows` は、長方行列の積を1行ごとの整数等式で検査する。各行の台の外がゼロであることを要求し、出力の各成分を39ビットずつに分ける。1行の台が262,144個以下なら、各桁の上界は 1008 + 262144 × 1008 × 1023 < 2^39。桁上がりを防いだうえで、1009の倍数判定が各成分に及ぶことを示す。Lean と leanchecker の両方で検査済み。
