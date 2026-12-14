@@ -4,6 +4,17 @@
 
 ## 12月14日の検証状況
 
+[長方形の核の次元を使う証明](integration/JointBudget.lean) が、両親命題の現在の入口。再検査は `OPENBLAS_NUM_THREADS=1 python3 -B verify.py jointbudget --kernel`。
+
+第一段階の商がともにゼロで 5b<3r、4r<7b、3r<4c、5c<4r、12b≤7r とする。A=2b−r、G=3r−5b、B=r−c、D=4c−3r と置く。k=A−G、j=B−D、x=G mod k、z=D mod j である。
+
+- G/k と D/j の整数商が異なる場合、一方の経路の長さは全て他方以下になる。核がゼロか、余核がゼロで核の次元が AD−GB≤r となる。
+- 整数商が等しい場合、核の次元は (k−x)z に等しい。これが r 以下なら、どちらの整数商も扱える。
+- 2極だけを残した経路の行列に対して perturb_shift と spectral_rank を使い、階数を下げずに scaled_slots の形に移す。12b≤7r は A≤2G を保証する。ここから既存の JointWitness.of_slot_data と有限格子への補題で元の BoundedWitness に達する。この枝で LiftRemaining は使わない。
+- [独立の整数テスト](test_budget.py) は 5≤b≤1200、b+1<c<2(b−1) の全範囲で OutsideSplit の対象を数える。101,211組のうち28,280組が新しい十分条件に入る。内訳は商が異なる10,914組、等しい17,366組。残りは72,931組。この個数は Lean の実行回数や、元の問題全体の進捗率を表さない。
+
+snapshotBudget は正方形の small40 と highTarget、長方形の BeyondBudget と H2 の下位の正の商の枝に帰着する**無条件の同値定理**。overflow は 12b≤7r の範囲で BeyondBudget に残るためには二次の商が等しく、二つの余りがともに正で、積が r を超える必要があることを示す。example53、example64、example113 はそれぞれ (b,c,r)=(53,72,91),(64,86,110),(113,155,196) について BoundedWitness を無条件に示した。
+
 [両方の親命題を一緒に読む入口](integration/JointPaths.lean) を `OPENBLAS_NUM_THREADS=1 python3 -B verify.py jointpaths --kernel` で検査できる。正方形と長方形で共通の定義を一度だけ読み込む。Lean の厳格なコンパイル、最終モジュールの leanchecker と [88件の公理出力](records/integration/JointPaths.txt) を確認した。ファイル自体は153,404バイト。依存を含めると112モジュール、33,051,732バイトで、公開提出用の独立ファイルにはなっていない。
 
 - snapshot61 は無条件の同値定理である。両親命題を証明するには右辺の各項の証明が要る。
@@ -243,3 +254,13 @@ CrossVerified は元の pure 配列の3,224成分を digits の値と全件照�
 [AllProjections](integration/AllProjections.lean) では対角射影を全経路でまとめた。左の長さが t、右の長さが t+1 の組が入力のラベルである。出力のラベルは左の長さを l、右の長さを s として s≤d<l となる d を備えた経路対である。table_eq は全ての組について各係数が anti d C V であることを証明する。base_deficit で余核の次元を計算し、paths_of_table ではこの表の階数が核と余核の次元の小さい方に一致すると仮定して、補正後の全体行列が最大階数になることを示した。補正係数は指定された任意の有限集合を避けられる。再現には `python3 -B verify.py tablepaths --kernel` を使う。
 
 [PathsToChart](integration/PathsToChart.lean) の chart_of_table は上の階数の仮定と2つの容量不等式から、節点が重複せず共有ラベルの割当てに適合し、selectedSum が最大階数を持つ実現を同時に与える。再現には `python3 -B verify.py chart --kernel` を使う。次に必要なのは実際の各経路長に対するこの表の階数の仮定を満たす C と V の指定、その共有ラベルでの対角条件、元の接空間および有限格子への移行である。
+
+## 追加のカーネル検査と正方形の列検査
+
+[依存の追加検査の記録](records/integration/closure-partial.txt) は、Mathlib を一度だけ読み込み、JointPaths のローカル依存を順に Lean.Environment.replay に渡したもの。12モジュールの再生が終わり、Cut4693 の途中で SIGKILL を受けた。これは標準の leanchecker による各最終モジュールの確認とは別の試験である。この記録だけで依存全体の再検査を主張することはできない。
+
+[列検査の接続](integration/Head13Slices.lean) は (13,23) について by_columns を示す。416=32×13 と 637=49×13 を使い、finProdFinEquiv で全ての添字を取る。[生成スクリプト](finite/head_columns.py) は 8×(416+416+637)+637=12,389 列を953組に分けて判定する原稿を作る。25個の積に重複も漏れもないことを `python3 -B test_columns.py` で確認できる。
+
+- `OPENBLAS_NUM_THREADS=1 python3 -B verify.py head13slices --kernel` は検査結果から元の正方命題を導く一般補題を検査する。
+- `OPENBLAS_NUM_THREADS=1 python3 -B verify.py head13first --kernel` は整数データを生成し、第1ブロックの U の積を試す。
+- `OPENBLAS_NUM_THREADS=1 python3 -B verify.py head13complete --kernel --keep-going` は全25個の積と結論を試す。これは未完了の候補である。再生できるまで (13,23) を残り61組から除かない。
