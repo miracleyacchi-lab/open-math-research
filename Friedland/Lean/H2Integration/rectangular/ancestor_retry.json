@@ -1,0 +1,30 @@
+{
+  "upstream": "4a1e3de93ad59298bf613d82bd2a2cd660dd66c1",
+  "source": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean",
+  "source_git_blob": "673c04b5d83642f872bcde896424ac50edd7ae1e",
+  "source_sha256": "ef72d7e85dce4249f6ad14a3729af3f35a841638a2e0a9c7488afbaa8b2e0ce6",
+  "invocation": [
+    "lake",
+    "build",
+    "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2"
+  ],
+  "resource_settings": {
+    "LEAN_NUM_THREADS": "1",
+    "moreLeanArgs": [
+      "-DElab.async=false",
+      "-j1"
+    ]
+  },
+  "seconds": 692,
+  "anon_peak_sampled_kib": 6055692,
+  "lake_exit": 1,
+  "lean_exit": 137,
+  "log_sha256": "0d9db97b776b3a99ca585a7437996264ddef760b4228a81f0afdae23f4917d0a",
+  "last_lines": [
+    "error: Lean exited with code 137",
+    "Some required targets logged failures:",
+    "- OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2",
+    "error: build failed"
+  ],
+  "note": "Second attempt to build the exact shared ancestor with Lake. No candidate was checked. The anonymous memory sample is for Lean and Lake in the job and is not a total memory limit."
+}

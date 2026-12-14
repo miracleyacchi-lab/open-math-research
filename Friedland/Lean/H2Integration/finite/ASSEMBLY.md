@@ -71,3 +71,15 @@ python3 -B finite/group_audit.py "$WORK" "$ROWS" "$OUT/full.json" --require-all
 公式リポジトリの `tools/check.sh` はこの監査と独立に実行する。
 
 [FinIntervals.lean](../integration/FinIntervals.lean) の `join` と `close` は有限添字上の命題を、隣り合う行区間の検証へ分ける。範囲外の行を使わず元の添字を維持する。共通補題の [公理出力](../records/integration/FinIntervals.txt) は propext と Quot.sound のみ。[補助生成器](fin_intervals.py) はメモリ消費が大きい場合に `RowsAgree` と `weightedRows` の部分を区間証明に替えた原稿を別に出力する。標準原稿の検査結果をこの版へ流用しない。
+
+## 数値証明の再構成と疎行列の検証
+
+再開時は [SparseDot.lean](../integration/SparseDot.lean) も共通の `Window` に対してビルドし、Lean と leanchecker の両方の完了後にそのオブジェクトを ROWS から参照できるようにする。検査済みの証明書があるときは、そのハッシュが対応する原稿のものか確認する。新方式の原稿を作る際に未検証の旧境界原稿が残っている場合は、別の出力先を使い、元データを保持しておく。
+
+`expand_numbers.py --expected` は新旧の生成方法をハッシュで区別する。次の検査で全116個の変更前後の証明本体を同一の入力から再構成し、641件を含む両版の目録が一致することを確認する。これは Lean の検査を代替しない。
+
+```bash
+python3 -B finite/audit_sparse_upgrade.py "$R" "$ROWS" "$OUT/extra"
+```
+
+`verify_numbers.py --modules` で個別モジュールを指定できる。同時に複数の検証を行う場合は、各プロセスに別の検証記録の出力先を指定し、同一モジュールを重ねて処理しない。全体の検証記録は処理後に `number_audit.py` で集計する。

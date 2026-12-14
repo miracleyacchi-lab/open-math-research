@@ -6,6 +6,7 @@ inverses for their whole case. Only missing source files are written to out.
 from pathlib import Path
 from emit_rows import HERE,decode,units,sha
 from compact_units import render as unit
+from sparse_dot import render as sparse_unit
 from schur_rows import inputs,render as product
 from product_windows import split as split_product
 from windows import split as split_unit
@@ -22,6 +23,10 @@ def expand(plan,folder,out,expected=None):
         for length in limits:
             alt=split(s,length)
             if sha(alt.encode())==target:return alt
+        if split is split_unit and re.fullmatch(r'(?:Check)?Unit\d+_\d+_b\d+',n):
+            for length in [0,64,32]:
+                alt=sparse_unit(s,length)
+                if sha(alt.encode())==target:return alt
         raise ValueError('No source matches the stored digest for '+n)
     out.mkdir(exist_ok=True,parents=True)
     report={}

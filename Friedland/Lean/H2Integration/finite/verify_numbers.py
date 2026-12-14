@@ -35,12 +35,17 @@ def main():
     p.add_argument('--lock',type=Path)
     p.add_argument('--plan-only',action='store_true')
     p.add_argument('--keys',nargs='+')
+    p.add_argument('--modules',nargs='+',help='Check a selected set of direct numeric imports')
     a=p.parse_args()
     d=a.work.resolve()
     ref=json.loads(a.reference.read_bytes())
     prior=json.loads(a.receipt.read_bytes()) if a.receipt.exists() else None
     record=verify(a.reference,d,prior)
     cases=select(record['pending'])
+    if a.modules:
+        requested=set(a.modules)
+        if requested-set(ref['modules']):raise ValueError('Unknown module')
+        cases={k:[n for n in ns if n in requested] for k,ns in cases.items() if requested.intersection(ns)}
     def size(n):return ref['modules'][n]['bytes']
     order=sorted(cases,key=lambda k:sum(map(size,cases[k])))
     if a.keys:order=[k for k in a.keys if k in cases]
@@ -68,7 +73,13 @@ def main():
                 with f.open('xb') as dest:dest.write(data)
             if hashed(f)!=spec['source']:raise ValueError('Source mismatch '+n)
             obj,log,replay,ok,built=(f.with_suffix(s) for s in ('.olean','.log','.kernel','.ok','.built'))
-            sig=dict(source=spec['source'],version=version,flags=FLAGS,base=base)
+            inputs=dict(base)
+            if f.read_bytes().startswith(b'import SparseDot\n'):
+                dot=checked['modules']['SparseDot']
+                ph=hashed(d/'SparseDot.olean')
+                if not dot['leanchecker'] or dot['olean_sha256']!=ph:raise ValueError('SparseDot')
+                inputs['SparseDot']=ph
+            sig=dict(source=spec['source'],version=version,flags=FLAGS,base=inputs)
             with exclusive(a.lock):
                 if ok.exists():continue
                 print(time.strftime('%T'),k,n,flush=True)
