@@ -2,7 +2,20 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
-## 12月14日の検証状況
+## 長方形H2の独立した入口
+
+[StripComplete.lean](integration/StripComplete.lean) の `liftRemaining` は [原稿](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) 第5節の持ち上げを証明した。第6節の `strip_all` は 5≤b<c<2(b−1)、r=⌈3bc/(b+c+1)⌉、26b<15r、4r<7b の全域で、複素テンソルに先立って固定した有限格子上の因子を与える。個別の数値検査は使わない。
+
+1. [DonorLift](integration/DonorLift.lean) は通常の極と追加ラベルの留数を同じ差商公式で扱う。一致点では共有対角条件を使う。
+2. [PinnedOpen](integration/PinnedOpen.lean)、[DonorSample](integration/DonorSample.lean)、[ReadDonors](integration/ReadDonors.lean) は追加ラベルの行を固定したまま、全高群の指定列を読み出す。他の列への寄与がゼロであることも示す。
+3. [RealizeDonors](integration/RealizeDonors.lean) は対角条件を満たす右側ノードに合わせて左を再構成する。[MixedChord](integration/MixedChord.lean) と [SharedLabels](integration/SharedLabels.lean) で階数と対角条件を同時に保ち、[MixedWitness](integration/MixedWitness.lean) で核の次元上界を導いて元の局所接空間に戻す。
+4. [公理出力](records/integration/StripComplete.txt) の4定理の依存公理は propext、Classical.choice、Quot.sound のみ。検証対象のプロジェクト内47モジュールはすべて Lean と leanchecker を通過した。ソースと olean の SHA-256、44個の公理ログを照合した。外部 Mathlib 全体と上流公式チェッカーはこの件数に含めない。
+
+再構成の入口は `python3 -B verify.py stripComplete --kernel`。保存した検査記録とファイルを照合するには `python3 -B records/integration/closure.py BUILD StripComplete --objects` を使用する。BUILD は生成した Lean ソースと同じ版の olean を含むディレクトリ。ソースだけなら末尾のオプションを外す。
+
+`rect_after_strip` は公式長方形H2と未証明の二領域の同値を示す。残りは商ゼロで 15r≤26b の LowerStrip と、同じ長方形H2の下位にある正の共通商の枝。以下の過去の条件付き帰着は経過記録である。正方形H2は別に提出する。
+
+## 12月14日の検証状況（以前の帰着）
 
 [長方形の核の次元を使う証明](integration/JointBudget.lean) が、両親命題の現在の入口。再検査は `OPENBLAS_NUM_THREADS=1 python3 -B verify.py jointbudget --kernel`。
 

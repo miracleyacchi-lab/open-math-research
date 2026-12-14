@@ -10,6 +10,19 @@
   ],
   "note": "Only successful module builds. False means no successful separate leanchecker replay recorded here. This is not upstream acceptance.",
   "modules": {
+    "UpBoth": {
+      "source_sha256": "c76bf2daa3859c4e6792b3e11b430630525db41cf458c2a754b621c4e4eab3ab",
+      "olean_sha256": "6d71dd476befe0185ff7eeafc817906cac4b6c2999c4bb109d8489c77754c377",
+      "lean": true,
+      "leanchecker": true
+    },
+    "BothReductions": {
+      "source_sha256": "141b60bc03a86b4bea17104cf308751939a56cee3f52205d899d417f38b3e7a0",
+      "olean_sha256": "565b4c64a6c5ff3d8dcae762ac2b6fcd381df79fd853698cb554aea04c7b7c76",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "BothReductions.txt"
+    },
     "RectOpen": {
       "source_sha256": "014967e2c9020053c8b9051406d42776e88120a1f85d77ad86e15f33a45ca4b4",
       "olean_sha256": "4186d10b573ad10491ec4c2986b5c2459523846822aac06aed28ead2cd69c745",
@@ -20,7 +33,7 @@
       "source_sha256": "37141f739bff4b2516a36a5398bb0c027b5c5f133639623300bca74e28cc7b60",
       "olean_sha256": "8773e4341389d8a1de0fd9bba63ca1d73a01cbcaa0c4cd9ad92fa8eea82ac312",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "OpenCheck.txt"
     },
     "RectCoordinates": {
@@ -313,6 +326,69 @@
       "lean": true,
       "leanchecker": false,
       "axiom_log": "PackedTransfer.txt"
+    },
+    "DonorLift": {
+      "source_sha256": "f0db30f61d153f01c4ce0de2e097a4c4e3cd68620d2ff70af68657444c24e7b3",
+      "olean_sha256": "b41752c22fa8c5be78ed9a81f1d5c27e85c3f4b047ecfd29bc0361856b8577c3",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "DonorLift.txt"
+    },
+    "MixedChord": {
+      "source_sha256": "edb4a55e9937b2045800be5a4218aad3e11c72f389f04c141b3ddef80112b1c9",
+      "olean_sha256": "a6716012cad85ed137d99a90c03f9e9b9b0ed9299648ea845beabdf36b04a6ca",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "MixedChord.txt"
+    },
+    "SharedLabels": {
+      "source_sha256": "f4584480f1c785f19072c83df5457ff6a5ea2760d14f1cdc98539e5a3da11b2b",
+      "olean_sha256": "88320048e93fdc2b2b9df4fa140c5b4775c4e7a13858ff7d96ddd0399ef93f13",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "SharedLabels.txt"
+    },
+    "PinnedOpen": {
+      "source_sha256": "58b5bd5c77f93b91a57d76977e35912e0f1fdc9a4b96b39a05e87d814f72a56f",
+      "olean_sha256": "36216960d901da53979b948727f022672270445098b80077529b844ff1b4f647",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "PinnedOpen.txt"
+    },
+    "DonorSample": {
+      "source_sha256": "504f1b737c75a71ced411ad6ac9bc4ea4f559a7af0ee67dca2b5bf7d120a321a",
+      "olean_sha256": "fac3199274318a2da8fb6aea8d6a1d622dbfb5c35c9708b74f0b3b2f93caf164",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "DonorSample.txt"
+    },
+    "ReadDonors": {
+      "source_sha256": "692de23e2ebf8011e34890b5d0073c4b2905eb1c0bed2a3bf3e46d99d63762cb",
+      "olean_sha256": "a4ab7b03bdd6781b86cde88b824e33791de6d5ce939abeb5b33d41c27813196c",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "ReadDonors.txt"
+    },
+    "RealizeDonors": {
+      "source_sha256": "11b4ee1cada2f11df8f860050a33b5898156724fa3aedd4dd940854107bde79e",
+      "olean_sha256": "bb12e342298705ed347349b496c2389d15401824e86576e6c307e62c3d51cb40",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "RealizeDonors.txt"
+    },
+    "MixedWitness": {
+      "source_sha256": "718779c78a2ead23004025e71ed3e21ac8438d0c4bd5c0d7c1cd4e962203a879",
+      "olean_sha256": "cf9a725f92f2566f2b38c8b09ba5cb62b7a31e01f4c5f6188b0869732c820aff",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "MixedWitness.txt"
+    },
+    "StripComplete": {
+      "source_sha256": "7dd83d4625213a2189439823f69932aa3557eecd105c090b185faba8c0a6f1fa",
+      "olean_sha256": "3356cc10cc8896549e1d34c015faa93670e93376f7ea4b97141647ae20a756a7",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "StripComplete.txt"
     },
     "Head13Data": {
       "source_sha256": "78d661ceb6bf2d6e5eeb99b1377374024e344697240c2acb5cba7a78089fbeee",
