@@ -1,19 +1,21 @@
 """Run from a Lean 4.33.1 environment with the pinned Mathlib on LEAN_PATH."""
 from pathlib import Path
-import argparse, hashlib, os, re, subprocess as sub, sys
+import argparse, hashlib, json, os, re, subprocess as sub, sys
 from assemble import ROOT
 
 def sha(data): return hashlib.sha256(data).hexdigest()
 def run(args,**kw): return sub.run(args,check=True,**kw)
 def main():
     pa=argparse.ArgumentParser(description=__doc__)
-    pa.add_argument('target', choices=['rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','plan','table','pair','reverse','light','transfer','packet','test7','rowproof'])
+    pa.add_argument('target', choices=['secondary','rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','plan','table','pair','reverse','light','transfer','packet','test7','rowproof'])
     pa.add_argument('--build', type=Path, default=ROOT/'.h2-build')
     pa.add_argument('--kernel',action='store_true',help='recheck every module with leanchecker')
     pa.add_argument('--packed-grid', action='store_true',
                     help='Use the alternative product check on the same three selected minors')
     pa.add_argument('--row-grid',action='store_true',
                     help='Check the candidate inverses in independent packets of 8 rows')
+    pa.add_argument('--keep-going',action='store_true',
+                    help='After a check fails, verify independent modules and report every blocked import')
     args=pa.parse_args()
     if args.packed_grid and args.row_grid:pa.error('Choose one grid route')
     work=args.build.resolve()
@@ -35,7 +37,7 @@ def main():
             run(exe+(['7'] if args.target=='test7' else []))
             if args.row_grid:
                 f=work/'Legacy66.lean'
-                text,n=re.subn(r'(?m)^import Grid(7|9|11)$', r'import Witness\1', f.read_text())
+                text,n=re.subn(r'(?m)^import Grid(7|9|11)$', r'import MiniWitness\1', f.read_text())
                 if n!=3:raise RuntimeError('The three grid sources changed')
                 f.write_text(text)
     if args.target=='emit': return
@@ -61,12 +63,28 @@ def main():
     flags=['-j1','-DElab.async=false','-DautoImplicit=false','-DrelaxedAutoImplicit=false','-DwarningAsError=true']
     envkey=version+repr(flags)+repr(paths)
     visited={}
+    failed,blocked={},{}
     def build(name):
+        if name in visited:return visited[name]
+        try:
+            return check_module(name)
+        except sub.CalledProcessError as e:
+            if not args.keep_going:raise
+            failed[name]=dict(tool=e.cmd[0],code=e.returncode)
+            visited[name]=None
+            print('FAILED',name,e.returncode,flush=True)
+            return None
+    def check_module(name):
         if name in visited:return visited[name]
         f=work/(name+'.lean')
         text=f.read_text()
         deps=re.findall(r'^import (\w[\w.]*)',text,re.M)
-        child=[build(i) for i in deps if not i.startswith(('Mathlib','Lean.','Std.'))]
+        own=[i for i in deps if not i.startswith(('Mathlib','Lean.','Std.'))]
+        child=[build(i) for i in own]
+        if None in child:
+            blocked[name]=[i for i in own if visited[i] is None]
+            visited[name]=None
+            return None
         key=sha((envkey+text+repr(child)).encode())
         tag=work/(name+'.digest')
         log=work/(name+'.output')
@@ -88,11 +106,17 @@ def main():
                 ck.write_text(tag.read_text())
         visited[name]=key
         return key
-    groups={'packet':['Witness7','Witness9','Witness11'],'test7':['Row7B0'],
+    groups={'secondary':['SecondaryArithmetic'],
+            'packet':['MiniWitness7','MiniWitness9','MiniWitness11'],'test7':['MiniRow7B0'],
             'rowproof':['Rows1009','DirectTransfer'],'light':['Light7','Light9','Light11'],'transfer':['PackedTransfer'],'pair':['FriedlandH2'],'reverse':['ReverseRegion'],'combined':['SquareAll'],'table':['LegacyTable'],'reuse':['Legacy66'],
             'grid':['Grid7','Grid9','Grid11'],'one':['RectAll'],'accounts':['Accounting','JoinedReceivers'],'rect':['RectExact'],'square':['SquareFrontier','JoinedReceivers'],
             'frontier':['RectFrontier'],'flat':['Exactsq','Exactrc','Coverage','Receivers','FourierRepair']}
     ends=groups[args.target] if args.target!='all' else groups['reverse']+groups['combined']
     for name in ends:build(name)
+    report=dict(targets=ends,passed=[m for m,v in visited.items() if v is not None],
+                failed=failed,blocked=blocked)
+    (work/(args.target+'.report.json')).write_text(json.dumps(report,indent=2)+'\n')
+    if failed or blocked:
+        raise SystemExit(f'{len(failed)} failed and {len(blocked)} blocked. See {args.target}.report.json')
     print('Verified',ends,'via',len(visited),'modules. Read theorem types for remaining hypotheses.')
 if __name__=='__main__':main()

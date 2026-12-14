@@ -95,3 +95,13 @@ OPENBLAS_NUM_THREADS=1 python3 -B verify.py combined --row-grid --kernel
 ```
 
 test7 は先頭の8行、packet は3つのグリッド全体、combined --row-grid は正方形の統合原稿に適用する。行検証の定理、個々の数値証明、最終命題はそれぞれ別に確認する。
+
+### 右逆行列の検査を軽くする変更
+
+[MiniBase](integration/MiniBase.lean) は元のグリッドの行列要素と検査式だけを、係数体と行列のライブラリに依存する形で用意する。最終段階では元の DirectTransfer.surjective が要求する型と一致する必要がある。生成した MiniData7 は元の行列を変更せず、行番号の順列が互いに逆であることと、検査が全行を覆うことを含む。441次の先頭8行について [packet0 の公理](records/integration/MiniRow7B0.txt) を確認した。これだけで441行すべての結論は得られない。
+
+[実行の記録](records/integration/grid_attempts.txt) にはメモリ使用量（RssAnon の標本最大値、KiB）と失敗も残す。より大きい2組では見積もり上のメモリを下げるため、候補逆行列の定義を16行ずつに分ける。この2組への適用の成功はまだ確認していない。
+
+### 長方形の第2段階
+
+[原稿の第3、4節](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) に対応する [SecondaryArithmetic](integration/SecondaryArithmetic.lean) は、同じリポジトリの既存の7補題をそのまま再利用した。未使用の LocalParameters の import だけを必要な Mathlib の import に置き換えた。係数の選択後に必要となる次元、余り、偶奇の計算に限った検証である。再現には `python3 -B verify.py secondary --kernel` を使う。

@@ -17,7 +17,17 @@ def emit(work,d,g,packet=8):
     code=src[:pos].replace('import GridBase','import DirectTransfer')
     chunks=math.ceil(n/packet)
     code+='set_option maxRecDepth 100000\nset_option maxHeartbeats 0\n'
-    code+='def packed : Array ℕ := #[\n'+',\n'.join(lines)+']\n'
+    # Large literals in one Array can exceed the memory of a Lean worker.
+    # Separate declarations leave each chunk's elaboration state collectible.
+    if n <= 441:
+        code+='def packed : Array ℕ := #[\n'+',\n'.join(lines)+']\n'
+    else:
+        names=[]
+        for k in range(0,n,16):
+            name='part'+str(k)
+            names.append(name)
+            code+=f'def {name} : Array ℕ := #[\n'+',\n'.join(lines[k:k+16])+']\n'
+        code+='def packed : Array ℕ := '+ ' ++ '.join(names)+'\n'
     code+=f'''def candidate (i : Fin {n}) := packed[i.val]?.getD 0
 def address (b : Fin {chunks}) (j : Fin {packet}) : Fin {n} :=
   ⟨(b.val*{packet}+j.val)%{n},Nat.mod_lt _ (by decide)⟩
@@ -57,6 +67,18 @@ theorem checked : ∀ i, DirectTransfer.check minor candidate i=true := by
     proof+=src[rest:].replace('TransposeMinor1009.surjective','DirectTransfer.surjective').replace(')) checked', ')) (by decide) candidate checked')
     proof=proof.replace('end '+ns+'\n\nend\n\nsection','end '+ns+'\n\nsection',1)
     (work/f'Witness{d}.lean').write_text(proof)
+    # Reuse the identical formulas with minimal imports. The final
+    # DirectTransfer.surjective requires them to agree definitionally.
+    data=(work/f'Data{d}.lean').read_text()
+    (work/f'MiniData{d}.lean').write_text(data.replace('import DirectTransfer','import MiniBase')
+        .replace('open Matrix DistinguishedGrid','open Matrix MiniCell'))
+    for k in range(chunks):
+        row=(work/f'Row{d}B{k}.lean').read_text()
+        (work/f'MiniRow{d}B{k}.lean').write_text(row.replace('import Data','import MiniData')
+            .replace('DirectTransfer.check','MiniCell.check'))
+    (work/f'MiniWitness{d}.lean').write_text('import DirectTransfer\n'+proof.replace(
+        'import Data','import MiniData').replace('import Row','import MiniRow')
+        .replace('DirectTransfer.check','MiniCell.check'))
     print('Packets',chunks,'for',d,flush=True)
 if __name__=='__main__':
     import sys
