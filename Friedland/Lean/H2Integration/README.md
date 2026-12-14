@@ -4,6 +4,12 @@
 
 ## 各 H2 を独立に判定するための記録
 
+- [共有極の極限行列までの検査](records/integration/limit_dependencies.json) は 64 本の Lean ビルドと独立再検査、61 件の公理ログを照合済み。
+- [MarkBridge.lean](integration/MarkBridge.lean) は、もとの接空間の部分行列とラベルごとのブロック対角行列が一致することを、成分とラベルの一致から導く。ランダム列には `Jump.draw_eq` を使用した。
+- 正方形の [(13,27) の数値検証](records/integration/numeric13_27.json) には 16 行ずつの検査を合成した境界・最終行列の結果を収録した。[核の検査記録](records/integration/scatter61.json) では、[scatter_rows.py](finite/scatter_rows.py) により 61 組の既存の核の基底を復元しハッシュを照合した上で、自由列の成分と消去の積が Lean の独立再検査を通った分を記録する。
+- [作業中の原稿](development/) は検証済み件数から除外する。
+
+
 - 長方形の [SharedComplete の依存検査](records/integration/shared_dependencies.json) は 62 ファイルすべてで Lean と leanchecker が成功。公理ログ 59 件とオブジェクトのハッシュも照合した。この数は条件付きの帰着までを表す。[BasisLimit.lean](integration/BasisLimit.lean) は低群の標識節点以外を 0 に近づける際の基底係数の連続性と極限値を証明する。
 - 正方形の [SeedConnection.lean](integration/SeedConnection.lean) の `bound61` と `exact_draw` は元の乱数列の使用範囲について 20 段の計算で足りることを保証する。[marked61.json](records/integration/marked61.json) には各対角ブロックの各値をラベルと添字から計算し、逆行列検査の入力と一致した記録を収める。再集計は `python3 -B finite/align_record.py WORK --partial --report records/integration/marked61.json` で、ソースだけでなく親のオブジェクトと成功記録を照合する。境界部分、最終行列、組ごとの検査への接続が別に必要である。
 - 両親定理は別の提出単位で、いずれも現時点では公式 checker の成功記録を持たない。
