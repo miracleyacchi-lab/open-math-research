@@ -4,6 +4,8 @@
 
 ## 12月14日の検証状況
 
+[寸法からの適用](integration/ChartDimensions.lean) の chart_dimensions は、a=A−G>0、c₀=B−D>0、3a≤G、5A+2G≥4B+D+a が前提。G を a で、D を c₀ で割り、余りを x,z、補数を y=a−x,w=c₀−z とする。商が異なるか一方の余りが 0 なら、全ての経路の長さが一方向に比較できる。商が同じで両方の余りが正なら、11y<3x かつ 11w<3z、または 11x<3y かつ 11z<3w の場合を扱った。結論 AtSize は四つの次元の一致と全ラベルでの ChartWitness の存在である。再検査は `python3 -B verify.py dimensions --kernel`。
+
 [長方形の非平衡な経路の構成](integration/FullPathChart.lean) では[原稿](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) 第4節の HIGH と LOW から、第5節の全ての共有ラベルを含む実現までを1つのファイルにまとめた。Lean と leanchecker で検査し、[22宣言の公理](records/integration/FullPathChart.txt) を記録した。入力は h,k,n,w,e,t で、e≤1、k,w>0、11k<3(2h+e)、11w<3n、t≥3 を仮定する。場所を指定する数値条件は原稿の q−p≥A−G に対応する。再現には `python3 -B verify.py fullchart --kernel` を使う。
 
 - columns_le は物理的な写像の各基底ベクトルの像を読むことで階数の下界を与える。table_upper は全経路に対する逆向きの上界である。high_of_physical と low_of_physical で既存の physical_rank に接続し、unbalanced_tables は経路の表の最大階数を導く。端の次数が関わる t=3,4 を含む。
