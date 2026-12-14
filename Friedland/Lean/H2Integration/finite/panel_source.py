@@ -75,7 +75,9 @@ theorem panel_ok :
     S {ma} {mv} {prod}_border.a {prod}_border.x {prod}_center.x
       {prod}_border.y {prod}_center.y ?_ ?_ ?_ ?_ ?_ {cert}
       {prod}_border.proof {prod}_center.proof
-  all_goals decide +kernel
+  all_goals
+    unfold RowsAgree
+    decide +kernel
 #print axioms factors_ok
 #print axioms panel_ok
 end ResearchVerification.Friedland.SquareH2.PivotWitness.LocalData.{name}
