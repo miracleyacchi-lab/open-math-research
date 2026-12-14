@@ -5,6 +5,19 @@ from unittest.mock import patch
 import verify
 
 class DependencyTest(unittest.TestCase):
+    def test_pure_reference_replacement(self):
+        before,after='import LegacyTable\n','import PureCoordinates\nimport LegacyTable\n'
+        for a,m in ((11,36),(13,55)):
+            before+=f'import ReuseHeadCoreAnchor{a}_{m}\n'
+        for a,m in ((11,36),(13,23),(13,55)):
+            name=f'HeadCoreAnchor{a}_{m}.square'
+            head='  · exact ResearchVerification.Friedland.SquareH2.'
+            before+=head+name+'\n'
+            after+=head+(name if m==23 else f'PureSlices.pure{a}')+'\n'
+        self.assertEqual(verify.substitute_pure_heads(before),after)
+        for invalid in (after,before+before,before.replace('13_55','13_56')):
+            with self.assertRaises(ValueError):verify.substitute_pure_heads(invalid)
+
     def test_keep_independent(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)

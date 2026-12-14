@@ -4,11 +4,21 @@
 
 ## 12月14日の検証状況
 
+[長方形の非平衡な経路の構成](integration/FullPathChart.lean) では[原稿](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) 第4節の HIGH と LOW から、第5節の全ての共有ラベルを含む実現までを1つのファイルにまとめた。Lean と leanchecker で検査し、[22宣言の公理](records/integration/FullPathChart.txt) を記録した。入力は h,k,n,w,e,t で、e≤1、k,w>0、11k<3(2h+e)、11w<3n、t≥3 を仮定する。場所を指定する数値条件は原稿の q−p≥A−G に対応する。再現には `python3 -B verify.py fullchart --kernel` を使う。
+
+- columns_le は物理的な写像の各基底ベクトルの像を読むことで階数の下界を与える。table_upper は全経路に対する逆向きの上界である。high_of_physical と low_of_physical で既存の physical_rank に接続し、unbalanced_tables は経路の表の最大階数を導く。端の次数が関わる t=3,4 を含む。
+- high_all と low_all は節点が重複しないこと、左右の共有ラベルの一致、補間可能性、selectedSum の最大階数を同時に満たす。ChartWitness.reader はその左側の補間を実際の行列 F として選び、Fixed F と最大階数を保つ。
+- [添字の独立テスト](test_path_shapes.py) は両方の向きで核と余核の基底の添字を列挙し、集合の一致と重複の有無を検査する。実行は `python3 -B test_path_shapes.py`。検査した576組は一般定理の回帰テストである。
+
+この段階での行列は原稿の修正項の行列である。共有ラベルに対する対角条件を合わせて、全体の接空間が張られることと、公式の有限格子上の結論を示す部分が残る。下記の各段階の仮定のうち、非平衡な2分岐での表の階数と補間は上のファイルで解決した。
+
 Lean と leanchecker の両方で検査した [Joint61](integration/Joint61.lean) の snapshot61 は正方形の残る40組と21組、長方形の2条件と、両方の親命題の連言が同値であることを示す。[61組の表](finite/pending61.csv) では古い添字も保存した。再現には `OPENBLAS_NUM_THREADS=1 python3 -B verify.py joint61 --kernel` を使う。ここでの61はこの帰着方法の有限リストの長さである。
 
 [共有点がない場合の原稿](https://github.com/miracleyacchi-lab/open-math-research/blob/a58ad75bb113d208c73928825e8cfd351f48c817/Friedland/Workstreams/SQUARE-H2/2026-12-14/negative-defect-heads/PROOF.md) の k=0 の構成を用いた。[PureSlices](integration/PureSlices.lean) は第1軸の係数を標準基底に固定した局所行列をスライスに分ける。各スライスの単射性を同時に満たす係数の存在は、既存の common_injective で得る。交差部分を同時に満たす段階では既存の bounded_of_local を使い、第1軸の係数を再び自由にする。
 
 [PureCoordinates](integration/PureCoordinates.lean) では m=2q+h、必要な点数が qa、2h+2+p≤a、h²≤qp、h>0 の場合を一括して扱った。自分の点の2方向の腕で読む座標以外は、各ブロックで 2h+1 個の評価と、共通部分のための p 個の評価で覆う。これにより (a,m,q,h,p)=(11,36,16,4,1) と (13,55,25,5,1) が従う。各スライスの係数の選択は異なってよいが、全てに共通な係数の存在を上の補題で保証する。
+
+`OPENBLAS_NUM_THREADS=1 python3 -B verify.py plan --sparse-grid --pure-heads` で、以前の66組のうち5組を新しい証明に置き換えた[全体の依存関係](records/integration/pure_plan.txt)を再計算できる。3組だけ差し替えたときの1,307件から、正方形は1,283件になった。引数 plan を combined に変えて --kernel を付けると全体の検査を開始する。この件数は依存するソースを数えたもので、61組の検査は完了していない。
 
 [分割候補の個別検査](partial/evidence/isolated-checks.txt) では、公式の定義を使った2件の分割とそれぞれの第1子が、原文のガード4件を通過した。6モジュールの leanchecker による再検査も成功した。[対象のハッシュ](partial/evidence/isolated-checks.json) と [再現方法](partial/README.md) を参照。祖先の証明を含めた上流の一括検査は未完了である。
 
