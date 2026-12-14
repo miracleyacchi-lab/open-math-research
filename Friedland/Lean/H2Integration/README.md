@@ -2,6 +2,23 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
+## 長方形H2の二分と正の共通商
+
+[FullRoute.lean](integration/FullRoute.lean) の `rect_from_charts` は長方形H2の公式命題を結論とする**条件付き**定理。参照した [共有極の原稿](../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md) の第5節に従い、未解決の領域を二つの局所構成に絞った。
+
+- `Extra` では 4G ≤ 3A のとき第三軸を二分する。[SplitGates.lean](integration/SplitGates.lean) で二つの商の比較を個別に証明し、各ブロックで q−p ≥ A が成り立つようにした。商ゼロで残っていた領域は `lower_by_extra` で全てこちらに帰着する。
+- `Shared` では共通商 d が正、3A < 4G で p=q のときの実現と階数が残る。`positive_by_charts` は正の商の公式子命題を二つの構成から導く。
+- [PartialChart.lean](integration/PartialChart.lean) は共有ラベルが一部の場合も元の接空間に戻す。[BlockGate.lean](integration/BlockGate.lean) はゼロ剰余、AD ≤ p、商の不一致、既存の整列済み単一積の各場合を処理する。`Need` が要求する `Chart` は左側実現と右側階数条件を含む。目標は AD−p 以上の階数で、必要な不等式 AD ≤ GB+p を証明済み。
+- 検査の入口は `python3 -B verify.py fullRoute --kernel`。この定理だけでは `Extra` と `Shared` の証明は得られない。
+
+## 正方形H2の独立した入口
+
+[Square61.lean](integration/Square61.lean) の `square_from_minors` は正方形H2の公式命題を結論とする**条件付き**定理。61組のシード・寸法の一覧、旧リストの40組と21組への対応、テンプレート数157、総ブロック数1,300をLeanで検査した。`∀ i, required i` は正則性を要求する。入口は `python3 -B verify.py square61 --kernel`。入口単体のカーネル再検査は成功、全依存の再検査は別に追跡する。
+
+[CoreSplit.lean](integration/CoreSplit.lean) はブロック対角行列の正則性、零積、核への制限の正則性から、元の `SeedMinors` に接続する。強い方の入口 `square_from_blocks` には `∀ i, checkCore i` の証明が必要である。検査の入口は `python3 -B verify.py coreSplit --kernel`。
+
+[CoreCompression.lean](integration/CoreCompression.lean) の `eliminate_core` は、共通方程式で先に消去し、核に制限した行列の全射性から元の小行列の全射性を導く。[再現用スクリプト](finite/compress_core.py) は `OPENBLAS_NUM_THREADS=1 python3 -B finite/compress_core.py OUT.json` で [保存した証明書](finite/core61.json) を生成する。局所の境界と消去結果は既存の検査値と照合し、共通方程式については小ブロック851個（最大37次）と核上の行列61個（最大1,250次）を外部検査した。共通部分の正則性を調べる正方行列の要素数は計31,546,791から14,903,473となる。この数には基底の計算や積の検査は含めない。例えば (13,23) では共通部分が325次から241次になる。外部検査はこの入力がLeanでの証明に適するかを確かめる目的である。
+
 ## 共通商の残余核と共有ラベル
 
 [QuotientBlocks.lean](integration/QuotientBlocks.lean) は任意の共通商 d に対し、残余核と A 行 D 列の行列空間の線形同型 `coords` を構成した。短い左経路と長い右経路の組から G 行 B 列の交代対角和を取り、元の作用素との合成がゼロになることと全射性を証明した。

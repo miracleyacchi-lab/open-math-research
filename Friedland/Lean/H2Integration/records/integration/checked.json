@@ -428,36 +428,85 @@
       "source_sha256": "10c34b7719cc78d9a911a1be2a608ccbdfa2315ed3667c33a88d3421aa3d12ae",
       "olean_sha256": "fffa4ee1f7c6f35c1db5736dde4867e23c4d3801723ce27c67a43e05f415684a",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "QuotientBlocks.txt"
     },
     "SeedFamily": {
       "source_sha256": "be4d86c7adfa570d421ba7e1efa033ae89f88b2c659671544023647b5dc2f784",
       "olean_sha256": "2bbb97153ddbc55418af4e5c443229a1d6d2439c31d57649d219ddf84e59a610",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "SeedFamily.txt"
     },
     "ScreenTests": {
       "source_sha256": "483098f2b62604aada9e753551ff62d282c1235c211a3f9df025c8fddc46440a",
       "olean_sha256": "b30de82364215757dc3eb7df190335565c4fdf0ef477fc5d76e581ee14da873c",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "ScreenTests.txt"
     },
     "ProjectedOwners": {
       "source_sha256": "c417562af63240ed2066d5dd82a558cf5e23add66fe7828fa5bb4f91736ae6ab",
       "olean_sha256": "435925867df7825461651cca793dee0320bba0b0efe025ddf5878edb74220aab",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "ProjectedOwners.txt"
     },
     "CommonLift": {
       "source_sha256": "11d611dc8b0cdd992d4b23ab575edac4b72aee9b4252d844f467e05974105e1f",
       "olean_sha256": "ac4d706ac246498f465551a5a3e50d526c0519a4fefd3fb049d950e52d960e6d",
       "lean": true,
-      "leanchecker": false,
+      "leanchecker": true,
       "axiom_log": "CommonLift.txt"
+    },
+    "Square61": {
+      "source_sha256": "978b9f73676c178409225be2e65e4e3cd1f509a383c8949505314ac22890d9b0",
+      "olean_sha256": "16acb8290751a6372a3504979693b494d760dd3a35577e63f88455fb30c7efd7",
+      "lean": true,
+      "leanchecker": true,
+      "axiom_log": "Square61.txt"
+    },
+    "PartialChart": {
+      "source_sha256": "2e6568c028a1829b52944fad375f6154edd35ff9c678e9246b3aa2b16ed7d05c",
+      "olean_sha256": "aca49a261d44673dccf3a97e2689882feabdb0b66712a8f188f70c9a01189899",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "PartialChart.txt"
+    },
+    "BlockGate": {
+      "source_sha256": "23a7431b4daf84b2ab1d836b11297217597e0ceed9cc4e03d3fe598c8743b605",
+      "olean_sha256": "4bc2bdfbe182fef12cb6e9eea7bfd34cf374edf69e08ffdfc2b7cb97894d02dd",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "BlockGate.txt"
+    },
+    "CoreCompression": {
+      "source_sha256": "316606e6c4ae78e0b4c1abdd1635e2b3a2331c07d05cf046f8be6295ae9bf8a8",
+      "olean_sha256": "3dabb1beea40d9477ba1646f1742aeea0aba4ee880e81654cc00da6bfba9c517",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "CoreCompression.txt"
+    },
+    "SplitGates": {
+      "source_sha256": "41cba193c9d7c82f8f002a7617c2d8ec620e40b272bd4abeb6da91353114a5e8",
+      "olean_sha256": "4b5152c4b6966b3b06a57d1d2c351efe0f741c70a70a3a980bc8f8662ab2bd53",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "SplitGates.txt"
+    },
+    "FullRoute": {
+      "source_sha256": "7778d11744f633a489de1f25cf03ba699f16a79cf111a0fa351178f8c0c9971f",
+      "olean_sha256": "06e63d87df157d8568333c47fdbc94bfb415169aa452dea907ae300f72f3e4d3",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "FullRoute.txt"
+    },
+    "CoreSplit": {
+      "source_sha256": "4e09d905b5249728761c8367de35b2b2ff49b41149e8c8e4e13c31952f5a4326",
+      "olean_sha256": "9553c08eb4822eca0b2b4c9fc57348695b5025e44a5c8333776bb7adda5f5831",
+      "lean": true,
+      "leanchecker": false,
+      "axiom_log": "CoreSplit.txt"
     },
     "Head13Data": {
       "source_sha256": "78d661ceb6bf2d6e5eeb99b1377374024e344697240c2acb5cba7a78089fbeee",
@@ -1097,25 +1146,25 @@
       "source_sha256": "8681ca945e7fab4a7a7d5efe9ffae2d8b8e8eda75eadd7072f00457d468b6ec9",
       "olean_sha256": "4d2302dce20b03865f0494c3dfe494b20871789a494c494b2a91364332ea3eb1",
       "lean": true,
-      "leanchecker": false
+      "leanchecker": true
     },
     "ArchivedCheckBin2197": {
       "source_sha256": "6c4122c607742233b6a5c69930cefbd02f987c8ab09fd78fd50bcd8f900f3d48",
       "olean_sha256": "aa409264d4ef6a201342de392af010091f4422ce29f534393812add19fe73870",
       "lean": true,
-      "leanchecker": false
+      "leanchecker": true
     },
     "ArchivedDiag2352": {
       "source_sha256": "9f9c1fe58a31f46cd82bc755ca6afbb33d28a52c58e52cf640b10be488bc9259",
       "olean_sha256": "cd84b7cd685fca57071f043d95b93d65d1073bab67fbaf73938acb553d765867",
       "lean": true,
-      "leanchecker": false
+      "leanchecker": true
     },
     "ArchivedDiag2475": {
       "source_sha256": "bc5eddbb5ccad03dc5d58a43795d8bd475cc54023aaeee3bada7065aa3ab9d05",
       "olean_sha256": "cf502c8e4c1493f24e3b78186b75ee6dc44fa72247389b4d026f1c068f8efca5",
       "lean": true,
-      "leanchecker": false
+      "leanchecker": true
     },
     "Old2890": {
       "source_sha256": "18a913cb10b8a7835e1a9fa8065e6e4f88878b61761d8fc11919ece14d212f42",
