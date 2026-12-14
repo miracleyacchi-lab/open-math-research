@@ -20540,3 +20540,572 @@ end
 end ResearchVerification.Friedland.RectH2.Chain
 
 end
+
+section
+/- ProjectedArray.lean -/
+/-! Use the physical path lengths, signed endpoint, and projected outputs in
+the combined rank statement. Coefficients are contracted with a row of the
+input before applying the corresponding scalar path operation. -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open FourierMatching Matrix Module LinearMap
+noncomputable section
+set_option maxHeartbeats 2000000
+variable {n N F H k w d : ℕ}
+abbrev Rows (n H w d : ℕ) := (Table (2*w) H × Table n H) × Row d
+
+def physical (low : Bool) (t : ℕ) (p : Params n N F (H+1)) (E : BasisMap F k (H+1))
+    (M : Matrix (Fin (2*w)) (Fin n) ℂ) (D : Matrix (Fin d) (Fin n) ℂ)
+    (ε : ℂ) (x : Source n (H+1) k) : Rows n (H+1) w d :=
+  ((fun rj => ∑ i, shortSample low (isSecond rj.1) t (M (firstId rj.1) i)
+      (M (secondId rj.1) i) (fill D rj.1 i) ε (coeff₀ p E x i rj.2)
+      (coeff₁ p E (atRow x.1 i) rj.2) (x.1 (i,rj.2)) 1,
+    fun ij => longSample low t (coeff₀ p E x ij.1 ij.2)
+      (coeff₁ p E (atRow x.1 ij.1) ij.2) (x.1 ij) (p.l ij.1) 1),
+    fun r => ∑ i, middleSample low t
+      (if h : r.val < w then M ⟨r.val,by omega⟩ i else 0)
+      (if h : r.val < w then M ⟨r.val+w,by omega⟩ i else 0)
+      (D r i) ε (x.1 (i,Fin.last H)) 1)
+
+theorem physical_eq (low : Bool) (t : ℕ) (ht : 3≤t)
+    (p : Params n N F (H+1)) (E : BasisMap F k (H+1))
+    (he : ∀ z, leading p *ᵥ E z=z.1)
+    (M : Matrix (Fin (2*w)) (Fin n) ℂ) (D : Matrix (Fin d) (Fin n) ℂ)
+    (ε : ℂ) (x : Source n (H+1) k) :
+    physical low t p E M D ε x = arrayMap low t p E M D ε x := by
+  refine Prod.ext (Prod.ext ?_ ?_) ?_
+  · funext rj
+    rcases rj with ⟨r,j⟩
+    rw [actual_short low t ht,short_path low t ht]
+    simp only [physical,short_sample low _ t ht,mul_one]
+  · funext ij
+    rcases ij with ⟨i,j⟩
+    have h := congrFun (actual_long low t ht p E M D he ε x i) j
+    simp only [physical,long_sample low t ht,mul_one]
+    exact h.symm
+  · funext r
+    rw [actual_middle low t ht p E M D ε x r
+      (fun i => if h : r.val < w then M ⟨r.val,by omega⟩ i else 0)
+      (fun i => if h : r.val < w then M ⟨r.val+w,by omega⟩ i else 0)]
+    simp only [physical,middle_sample,mul_one]
+
+theorem physical_rank (h k n w e : ℕ) (he : e≤1) (hk : 0<k) (hw : 0<w)
+    (hk' : 11*k < 3*(2*h+e)) (hn' : 11*w < 3*n) :
+    let N := n-2*w
+    let f := h-k
+    ∃ (p : Params n N f ((h-1)+1)) (E : BasisMap f k ((h-1)+1))
+      (M : Matrix (Fin (2*w)) (Fin n) ℂ) (D : Matrix (Fin (e*w)) (Fin n) ℂ),
+      Function.Injective p.l ∧ p.U.rank=N ∧ M.rank=2*w ∧
+      ker M.mulVecLin=range p.U.mulVecLin ∧ (∀ z, leading p *ᵥ E z=z.1) ∧
+      ∀ (low : Bool) (t : ℕ), 3≤t → ∀ bad : Set ℂ, bad.Finite →
+        ∃ (ε : ℂ) (R : Source n ((h-1)+1) k →ₗ[ℂ] Rows n ((h-1)+1) w (e*w)),
+          ε≠0 ∧ ε∉bad ∧ (∀ x, R x = physical low t p E M D ε x) ∧
+          finrank ℂ (range R) = min ((h+k)*n) (h*n+2*h*w+e*w) := by
+  obtain ⟨p,E,M,D,hi,hu,hm,hker,hE,hall⟩ := both_orientations h k n w e he hk hw hk' hn'
+  refine ⟨p,E,M,D,hi,hu,hm,hker,hE,?_⟩
+  intro low t ht bad hb
+  obtain ⟨ε,hε,ha,hr⟩ := hall low t ht bad hb
+  exact ⟨ε,arrayMap low t p E M D ε,hε,ha,
+    fun x => (physical_eq low t ht p E hE M D ε x).symm,hr⟩
+#print axioms physical_eq
+#print axioms physical_rank
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end
+
+section
+/- PathSizes.lean -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open CanonicalMatrix PathDimensions Module LinearMap
+noncomputable section
+set_option maxHeartbeats 2000000
+variable {V W V' W' : Type}
+  [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+  [AddCommGroup V'] [Module ℂ V'] [AddCommGroup W'] [Module ℂ W']
+
+def replicateMap (ι : Type) (A : V →ₗ[ℂ] W) : (ι → V) →ₗ[ℂ] (ι → W) :=
+  LinearMap.pi fun i => A.comp (LinearMap.proj i)
+
+def kerRep (ι : Type) (A : V →ₗ[ℂ] W) : ker (replicateMap ι A) ≃ₗ[ℂ] (ι → ker A) where
+  toFun x i := ⟨x.val i,mem_ker.mpr (congrFun (mem_ker.mp x.property) i)⟩
+  invFun z := ⟨fun i => (z i).val,mem_ker.mpr (funext fun i => mem_ker.mp (z i).property)⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+def kerPair (A : V →ₗ[ℂ] W) (B : V' →ₗ[ℂ] W') :
+    ker (A.prodMap B) ≃ₗ[ℂ] (ker A × ker B) where
+  toFun x := (⟨x.val.1,mem_ker.mpr (congrArg Prod.fst (mem_ker.mp x.property))⟩,
+    ⟨x.val.2,mem_ker.mpr (congrArg Prod.snd (mem_ker.mp x.property))⟩)
+  invFun z := ⟨(z.1.val,z.2.val),mem_ker.mpr
+    (Prod.ext (mem_ker.mp z.1.property) (mem_ker.mp z.2.property))⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+def Counts (A : V →ₗ[ℂ] W) (k c : ℕ) :=
+  finrank ℂ (ker A)=k ∧ finrank ℂ W+k=finrank ℂ V+c
+
+theorem pair_counts (l s : ℕ) : Counts (pair l s).mulVecLin (s-l) (l-s) := by
+  refine ⟨kernel_dimension l s,?_⟩
+  simp only [In,Out,finrank_fintype_fun_eq_card,Fintype.card_prod,Fintype.card_fin]
+  rw [Nat.mul_add,Nat.add_mul,mul_one,one_mul]
+  omega
+
+variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
+    [FiniteDimensional ℂ V'] [FiniteDimensional ℂ W']
+variable {A : V →ₗ[ℂ] W} {B : V' →ₗ[ℂ] W'} {k c k' c' : ℕ}
+
+theorem Counts.join (ha : Counts A k c) (hb : Counts B k' c') :
+    Counts (A.prodMap B) (k+k') (c+c') := by
+  rcases ha with ⟨h,h'⟩
+  rcases hb with ⟨g,g'⟩
+  constructor
+  · rw [(kerPair A B).finrank_eq,finrank_prod,h,g]
+  · rw [finrank_prod,finrank_prod];omega
+
+theorem Counts.many (ha : Counts A k c) (ι : Type) [Fintype ι] :
+    Counts (replicateMap ι A) (Fintype.card ι*k) (Fintype.card ι*c) := by
+  constructor
+  · rw [(kerRep ι A).finrank_eq,finrank_pi_fintype,ha.1];simp
+  · simp only [finrank_pi_fintype,Finset.sum_const,Finset.card_univ,smul_eq_mul]
+    rw [← Nat.mul_add,← Nat.mul_add,ha.2]
+
+omit [FiniteDimensional ℂ W] in
+theorem Counts.ranks (ha : Counts A k c) :
+    finrank ℂ (ker A)=k ∧ finrank ℂ W-finrank ℂ (LinearMap.range A)=c := by
+  have h := finrank_range_add_finrank_ker A
+  rcases ha with ⟨h1,h2⟩
+  exact ⟨h1,by omega⟩
+
+#print axioms pair_counts
+#print axioms Counts.join
+#print axioms Counts.many
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end
+
+section
+/- PathFamily.lean -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open CanonicalMatrix PathDimensions Module LinearMap
+noncomputable section
+set_option maxHeartbeats 2400000
+
+def longS (low : Bool) (t : ℕ) := if low then t-1 else t+1
+def shortS (low : Bool) (t : ℕ) := if low then t-1 else t
+def donor (n h k t : ℕ) :=
+  (replicateMap (Fin n × Fin h) (pair t (t+1)).mulVecLin).prodMap
+    (replicateMap (Fin n × Fin k) (pair t (t+1)).mulVecLin)
+def receivers (n h w d a b t : ℕ) :=
+  ((replicateMap (Fin w × Fin h) (pair (a+2) a).mulVecLin).prodMap
+    (replicateMap (Fin n × Fin h) (pair (b+1) b).mulVecLin)).prodMap
+    (replicateMap (Fin d) (pair (t+1) t).mulVecLin)
+/-- The two balanced subfamilies have different lengths in LOW. -/
+def balanced (low : Bool) (n h k w e t : ℕ) :=
+  let u := if low then t else t+1
+  let v := if low then t+1 else t
+  (replicateMap (Fin n × Fin e) (pair u u).mulVecLin).prodMap
+    (replicateMap (Fin w × Fin (h+k)) (pair v v).mulVecLin)
+
+def family (low : Bool) (n h k w e t : ℕ) :=
+  ((donor n h k t).prodMap
+    (receivers n h w (e*w) (shortS low t) (longS low t) t)).prodMap
+    (balanced low n h k w e t)
+
+theorem donor_counts (n h k t : ℕ) :
+    Counts (donor n h k t) ((h+k)*n) 0 := by
+  have x : Counts (pair t (t+1)).mulVecLin 1 0 := by
+    simpa using pair_counts t (t+1)
+  have z := (x.many (Fin n × Fin h)).join (x.many (Fin n × Fin k))
+  simp only [Fintype.card_prod,Fintype.card_fin,mul_one,mul_zero,add_zero] at z
+  rw [show (h+k)*n=n*h+n*k by ring]
+  exact z
+
+theorem receiver_counts (n h w d a b t : ℕ) :
+    Counts (receivers n h w d a b t) 0 (h*n+2*h*w+d) := by
+  have one (s : ℕ) : Counts (pair (s+1) s).mulVecLin 0 1 := by
+    simpa using pair_counts (s+1) s
+  have two : Counts (pair (a+2) a).mulVecLin 0 2 := by
+    simpa using pair_counts (a+2) a
+  have z := ((two.many (Fin w × Fin h)).join ((one b).many (Fin n × Fin h))).join
+    ((one t).many (Fin d))
+  simp only [Fintype.card_prod,Fintype.card_fin,mul_one,mul_zero,add_zero] at z
+  rw [show h*n+2*h*w+d=w*h*2+n*h+d by ring]
+  exact z
+
+theorem balanced_counts (low : Bool) (n h k w e t : ℕ) :
+    Counts (balanced low n h k w e t) 0 0 := by
+  have sq (s : ℕ) : Counts (pair s s).mulVecLin 0 0 := by simpa using pair_counts s s
+  have z := ((sq (if low then t else t+1)).many (Fin n × Fin e)).join
+    ((sq (if low then t+1 else t)).many (Fin w × Fin (h+k)))
+  simp only [mul_zero,add_zero] at z
+  exact z
+
+theorem family_counts (low : Bool) (n h k w e t : ℕ) :
+    Counts (family low n h k w e t) ((h+k)*n) (h*n+2*h*w+e*w) := by
+  have z := ((donor_counts n h k t).join
+    (receiver_counts n h w (e*w) (shortS low t) (longS low t) t)).join
+      (balanced_counts low n h k w e t)
+  simp only [zero_add,add_zero] at z
+  exact z
+#print axioms family_counts
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end
+
+section
+/- PathMaps.lean -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open CanonicalMatrix PathDimensions Module LinearMap
+noncomputable section
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 5000
+
+abbrev domOf {V W : Type} [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup W] [Module ℂ W] (_ : V →ₗ[ℂ] W) := V
+abbrev codOf {V W : Type} [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup W] [Module ℂ W] (_ : V →ₗ[ℂ] W) := W
+def spread (t : ℕ) := (ker (pair t (t+1)).mulVecLin).subtype.comp (gapOne t)
+def put (low : Bool) (n h k w e t : ℕ) :
+    Source n h k →ₗ[ℂ] domOf (family low n h k w e t) :=
+  (((replicateMap (Fin n × Fin h) (spread t)).prodMap
+    (replicateMap (Fin n × Fin k) (spread t))).prod 0).prod 0
+theorem put_ker (low : Bool) (n h k w e t : ℕ) (x : Source n h k) :
+    put low n h k w e t x ∈ ker (family low n h k w e t) := by
+  rw [mem_ker]
+  refine Prod.ext (Prod.ext (Prod.ext ?_ ?_) ?_) ?_
+  · exact funext fun i => mem_ker.mp (gapOne t (x.1 i)).property
+  · exact funext fun i => mem_ker.mp (gapOne t (x.2 i)).property
+  · exact map_zero (receivers n h w (e*w) (shortS low t) (longS low t) t)
+  · exact map_zero (balanced low n h k w e t)
+
+def shortId {w : ℕ} (r : Fin (2*w)) : Fin w := ⟨(firstId r).val,first_small r⟩
+def shortD (a : ℕ) (second : Bool) := if second then a+1 else a
+
+def collect (n h w d a b t : ℕ) :
+    codOf (receivers n h w d a b t) →ₗ[ℂ] Rows n h w d :=
+  let sh : ((Fin w × Fin h) → Out (a+2) a → ℂ) →ₗ[ℂ] Table (2*w) h :=
+    LinearMap.pi fun rj => (readDiag (a+2) a (shortD a (isSecond rj.1))).comp
+      (LinearMap.proj (shortId rj.1,rj.2))
+  (sh.prodMap (replicateMap (Fin n × Fin h) (readDiag (b+1) b b))).prodMap
+    (replicateMap (Fin d) (readDiag (t+1) t t))
+
+theorem collect_zero (n h w d a b t : ℕ) (X : domOf (receivers n h w d a b t)) :
+    collect n h w d a b t (receivers n h w d a b t X) = 0 := by
+  refine Prod.ext (Prod.ext ?_ ?_) ?_
+  · funext rj
+    have h' := read_kills (l:=a+2) (s:=a) (d:=shortD a (isSecond rj.1))
+      (by unfold shortD; split <;> omega) (by unfold shortD;split <;> omega)
+    exact DFunLike.congr_fun h' (X.1.1 (shortId rj.1,rj.2))
+  · funext ij
+    exact DFunLike.congr_fun (read_kills (l:=b+1) (s:=b) (d:=b) le_rfl (by omega)) (X.1.2 ij)
+  · funext r
+    exact DFunLike.congr_fun (read_kills (l:=t+1) (s:=t) (d:=t) le_rfl (by omega)) (X.2 r)
+
+def project (low : Bool) (n h k w e t : ℕ) :
+    codOf (family low n h k w e t) →ₗ[ℂ] Rows n h w (e*w) :=
+  (collect n h w (e*w) (shortS low t) (longS low t) t).comp
+    ((LinearMap.snd ℂ _ _).comp (LinearMap.fst ℂ _ _))
+
+theorem project_zero (low : Bool) (n h k w e t : ℕ) :
+    (project low n h k w e t).comp (family low n h k w e t) = 0 := by
+  apply LinearMap.ext
+  intro X
+  exact collect_zero n h w (e*w) (shortS low t) (longS low t) t X.1.2
+
+#print axioms put_ker
+#print axioms project_zero
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end
+
+section
+/- PathOutputs.lean -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open CanonicalMatrix FourierMatching Matrix Module LinearMap
+noncomputable section
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 5000
+variable {n N F H k w d : ℕ}
+
+def rawLong (low : Bool) (t : ℕ) (a b c z : ℂ) :=
+  deltaBlock (longS low t + 1) (longS low t) t
+    (if low then lowC t z else highC a b c) (if low then lowV a b c else highV t z)
+    (gapOne t 1).val
+
+def rawShort (low : Bool) (t : ℕ) (a b c ε x y z : ℂ) :=
+  deltaBlock (shortS low t + 2) (shortS low t) t
+    (if low then tailV t a b c ε else highC x y z)
+    (if low then lowV x y z else tailV t a b c ε) (gapOne t 1).val
+
+def rawMiddle (low : Bool) (t : ℕ) (a b c ε z : ℂ) :=
+  deltaBlock (t+1) t t (if low then tailV t a b c ε else pulse t z)
+    (if low then pulse t z else tailV t a b c ε) (gapOne t 1).val
+
+theorem long_read (low : Bool) (t : ℕ) (ht : 3≤t) (a b c z : ℂ) :
+    readDiag _ _ (longS low t) (rawLong low t a b c z) = longSample low t a b c z 1 := by
+  cases low
+  · rfl
+  · cases t with
+    | zero => omega
+    | succ m => rfl
+
+theorem short_read (low second : Bool) (t : ℕ) (ht : 3≤t) (a b c ε x y z : ℂ) :
+    readDiag _ _ (shortD (shortS low t) second) (rawShort low t a b c ε x y z) =
+      shortSample low second t a b c ε x y z 1 := by
+  cases low
+  · rfl
+  · cases t with
+    | zero => omega
+    | succ m => rfl
+
+theorem middle_read (low : Bool) (t : ℕ) (a b c ε z : ℂ) :
+    readDiag _ _ t (rawMiddle low t a b c ε z) = middleSample low t a b c ε z 1 := by
+  cases low <;> rfl
+
+def leftId {w : ℕ} (r : Fin w) : Fin (2*w) := ⟨r.val,by omega⟩
+def rightId {w : ℕ} (r : Fin w) : Fin (2*w) := ⟨r.val+w,by omega⟩
+theorem left_short (r : Fin (2*w)) : leftId (shortId r)=firstId r := rfl
+theorem right_short (r : Fin (2*w)) : rightId (shortId r)=secondId r := rfl
+
+def rawOutputs (low : Bool) (t : ℕ) (p : Params n N F (H+1)) (E : BasisMap F k (H+1))
+    (M : Matrix (Fin (2*w)) (Fin n) ℂ) (D : Matrix (Fin d) (Fin n) ℂ)
+    (ε : ℂ) (x : Source n (H+1) k) :
+    codOf (receivers n (H+1) w d (shortS low t) (longS low t) t) :=
+  ((fun rj => ∑ i, rawShort low t (M (leftId rj.1) i) (M (rightId rj.1) i)
+      (if h : rj.1.val < d then D ⟨rj.1.val,h⟩ i else 0) ε
+      (coeff₀ p E x i rj.2) (coeff₁ p E (atRow x.1 i) rj.2) (x.1 (i,rj.2)),
+    fun ij => rawLong low t (coeff₀ p E x ij.1 ij.2)
+      (coeff₁ p E (atRow x.1 ij.1) ij.2) (x.1 ij) (p.l ij.1)),
+    fun r => ∑ i, rawMiddle low t
+      (if h : r.val < w then M ⟨r.val,by omega⟩ i else 0)
+      (if h : r.val < w then M ⟨r.val+w,by omega⟩ i else 0)
+      (D r i) ε (x.1 (i,Fin.last H)))
+
+theorem raw_read (low : Bool) (t : ℕ) (ht : 3≤t)
+    (p : Params n N F (H+1)) (E : BasisMap F k (H+1))
+    (M : Matrix (Fin (2*w)) (Fin n) ℂ) (D : Matrix (Fin d) (Fin n) ℂ)
+    (ε : ℂ) (x : Source n (H+1) k) :
+    collect n (H+1) w d (shortS low t) (longS low t) t (rawOutputs low t p E M D ε x)=
+      physical low t p E M D ε x := by
+  refine Prod.ext (Prod.ext ?_ ?_) ?_
+  · funext rj
+    change readDiag _ _ (shortD (shortS low t) (isSecond rj.1))
+      ((rawOutputs low t p E M D ε x).1.1 (shortId rj.1,rj.2)) = _
+    simp only [rawOutputs,map_sum,short_read low _ t ht,physical,left_short,right_short]
+    rfl
+  · funext ij
+    exact long_read low t ht _ _ _ _
+  · funext r
+    change readDiag _ _ t ((rawOutputs low t p E M D ε x).2 r) = _
+    simp only [rawOutputs,map_sum,middle_read,physical]
+#print axioms raw_read
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end
+
+section
+/- PathLift.lean -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open Module LinearMap
+noncomputable section
+set_option maxHeartbeats 4500000
+set_option maxRecDepth 6000
+variable {n h k w e t : ℕ} {low : Bool}
+
+abbrev Domain (low : Bool) (n h k w e t : ℕ) := domOf (family low n h k w e t)
+abbrev Target (low : Bool) (n h k w e t : ℕ) := codOf (family low n h k w e t)
+
+def endpoint (t : ℕ) : (CanonicalMatrix.In t (t+1) → ℂ) →ₗ[ℂ] ℂ :=
+  ((-1:ℂ)^t) • LinearMap.proj (Fin.last t,0)
+theorem endpoint_spread (t : ℕ) (x : ℂ) : endpoint t (spread t x)=x := by
+  change (-1:ℂ)^t*(gapOne t x).val (Fin.last t,0)=x
+  rw [endpoint_values]
+  simp only [Fin.val_zero,if_true,← mul_assoc,← mul_pow]
+  simp
+
+def extract (low : Bool) (n h k w e t : ℕ) : Domain low n h k w e t →ₗ[ℂ] Source n h k :=
+  ((replicateMap (Fin n × Fin h) (endpoint t)).prodMap
+    (replicateMap (Fin n × Fin k) (endpoint t))).comp
+    ((LinearMap.fst ℂ _ _).comp (LinearMap.fst ℂ _ _))
+theorem extract_put (x : Source n h k) :
+    extract low n h k w e t (put low n h k w e t x)=x := by
+  exact Prod.ext (funext fun i => endpoint_spread t (x.1 i))
+    (funext fun i => endpoint_spread t (x.2 i))
+
+theorem full_pencil
+    (B : Domain low n h k w e t →ₗ[ℂ] Target low n h k w e t)
+    (R : Source n h k →ₗ[ℂ] Rows n h w (e*w))
+    (hB : ∀ x, project low n h k w e t (B (put low n h k w e t x))=R x)
+    (hr : finrank ℂ (range R)=min ((h+k)*n) (h*n+2*h*w+e*w))
+    (bad : Set ℂ) (hb : bad.Finite) :
+    ∃ θ : ℂ, θ≠0 ∧ θ∉bad ∧
+      finrank ℂ (range (family low n h k w e t + θ • B)) =
+        min (finrank ℂ (Domain low n h k w e t)) (finrank ℂ (Target low n h k w e t)) := by
+  let u := (put low n h k w e t).codRestrict _ (put_ker low n h k w e t)
+  have hc := (family_counts low n h k w e t).ranks
+  apply projected_transfer _ B _ (project_zero low n h k w e t) R u LinearMap.id _ _ bad hb
+  · exact LinearMap.ext fun x => (hB x).symm
+  · rw [hc.1,hc.2]
+    exact hr
+
+#print axioms extract_put
+#print axioms full_pencil
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end
+
+section
+/- PathConstruction.lean -/
+/-! In both orientations, prescribe the unprojected entries of the
+additional direction on each basis column of the donor space. -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open FourierMatching Matrix Module LinearMap
+noncomputable section
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 5500
+variable {ι : Type} {n N F H k w e : ℕ}
+
+def outputs (low : Bool) (t e : ℕ) (p : Params n N F (H+1)) (E : BasisMap F k (H+1))
+    (M : Matrix (Fin (2*w)) (Fin n) ℂ) (D : Matrix (Fin (e*w)) (Fin n) ℂ)
+    (ε : ℂ) (x : Source n (H+1) k) : Target low n (H+1) k w e t :=
+  ((0,rawOutputs low t p E M D ε x),0)
+
+def direction (low : Bool) (t e : ℕ) (p : Params n N F (H+1)) (E : BasisMap F k (H+1))
+    (M : Matrix (Fin (2*w)) (Fin n) ℂ) (D : Matrix (Fin (e*w)) (Fin n) ℂ)
+    (ε : ℂ) (b : Basis ι ℂ (Source n (H+1) k)) :
+    Domain low n (H+1) k w e t →ₗ[ℂ] Target low n (H+1) k w e t :=
+  (b.constr ℂ (fun i => outputs low t e p E M D ε (b i))).comp (extract low n (H+1) k w e t)
+
+theorem column (low : Bool) (t : ℕ) (p : Params n N F (H+1)) (E : BasisMap F k (H+1))
+    (M : Matrix (Fin (2*w)) (Fin n) ℂ) (D : Matrix (Fin (e*w)) (Fin n) ℂ)
+    (ε : ℂ) (b : Basis ι ℂ (Source n (H+1) k)) (i : ι) :
+    direction low t e p E M D ε b (put low n (H+1) k w e t (b i))=outputs low t e p E M D ε (b i) := by
+  rw [direction,LinearMap.comp_apply,extract_put,Basis.constr_basis]
+
+theorem compressed (low : Bool) (t : ℕ) (ht : 3≤t)
+    (p : Params n N F (H+1)) (E : BasisMap F k (H+1)) (he : ∀ z, leading p *ᵥ E z=z.1)
+    (M : Matrix (Fin (2*w)) (Fin n) ℂ) (D : Matrix (Fin (e*w)) (Fin n) ℂ)
+    (ε : ℂ) (b : Basis ι ℂ (Source n (H+1) k)) :
+    (project low n (H+1) k w e t).comp
+      ((direction low t e p E M D ε b).comp (put low n (H+1) k w e t)) =
+      arrayMap low t p E M D ε := by
+  apply b.ext
+  intro i
+  rw [LinearMap.comp_apply,LinearMap.comp_apply,column]
+  exact (raw_read low t ht p E M D ε (b i)).trans (physical_eq low t ht p E he M D ε (b i))
+
+theorem unbalanced (h k n w e : ℕ) (he : e≤1) (hk : 0<k) (hw : 0<w)
+    (hk' : 11*k < 3*(2*h+e)) (hn' : 11*w < 3*n) :
+    let N := n-2*w
+    let f := h-k
+    ∃ (p : Params n N f ((h-1)+1)) (E : BasisMap f k ((h-1)+1))
+      (M : Matrix (Fin (2*w)) (Fin n) ℂ) (D : Matrix (Fin (e*w)) (Fin n) ℂ),
+      Function.Injective p.l ∧ p.U.rank=N ∧ M.rank=2*w ∧
+      ker M.mulVecLin=range p.U.mulVecLin ∧ (∀ z, leading p *ᵥ E z=z.1) ∧
+      ∀ (low : Bool) (t : ℕ), 3≤t → ∀ bad : Set ℂ, bad.Finite →
+        ∃ ε : ℂ, ε≠0 ∧ ε∉bad ∧
+          ∀ (ι : Type) (b : Basis ι ℂ (Source n ((h-1)+1) k)),
+          ∃ θ : ℂ, θ≠0 ∧ θ∉bad ∧
+            finrank ℂ (range (family low n ((h-1)+1) k w e t +
+              θ • direction low t e p E M D ε b)) =
+            min (finrank ℂ (Domain low n ((h-1)+1) k w e t))
+                (finrank ℂ (Target low n ((h-1)+1) k w e t)) := by
+  obtain ⟨p,E,M,D,hi,hu,hm,hker,hE,hall⟩ := both_orientations h k n w e he hk hw hk' hn'
+  refine ⟨p,E,M,D,hi,hu,hm,hker,hE,?_⟩
+  intro low t ht bad hb
+  obtain ⟨ε,hε,ha,hr⟩ := hall low t ht bad hb
+  refine ⟨ε,hε,ha,?_⟩
+  intro ι b
+  apply full_pencil _ (arrayMap low t p E M D ε) _ _ bad hb
+  · exact fun x => DFunLike.congr_fun (compressed low t ht p E hE M D ε b) x
+  · have hp : h-1+1=h := by omega
+    rw [hr,hp]
+#print axioms column
+#print axioms compressed
+#print axioms unbalanced
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end
+
+section
+/- Terminal.lean -/
+/-! §5. A single endomorphism implements all prescribed terminal
+columns, regardless of the unequal lengths of the paths. -/
+namespace ResearchVerification.Friedland.RectH2.Chain
+open Module LinearMap Finset
+noncomputable section
+set_option maxHeartbeats 1500000
+variable {I : Type} [Fintype I] [DecidableEq I] {s : I → ℕ}
+abbrev Positions (s : I → ℕ) := (i : I) → Fin (s i+1) → ℂ
+
+def along (s : I → ℕ) (i : I) (k : ℕ) : Positions s :=
+  fun j v => if i=j ∧ k=v.val then 1 else 0
+
+def terminalShift (v : I → Positions s) : Module.End ℂ (Positions s) where
+  toFun x j u :=
+    (if u.val=0 then 0 else x j ⟨u.val-1,by omega⟩) +
+      ∑ i, x i (Fin.last (s i)) * v i j u
+  map_add' x y := by
+    funext j u
+    simp only [Pi.add_apply,add_mul,sum_add_distrib]
+    split <;> ring
+  map_smul' a x := by
+    funext j u
+    simp only [Pi.smul_apply,smul_eq_mul,RingHom.id_apply,mul_add,mul_sum, mul_assoc]
+    split <;> ring
+
+theorem step_along (v : I → Positions s) (i : I) (k : ℕ) (hk : k < s i) :
+    terminalShift v (along s i k)=along s i (k+1) := by
+  funext j u
+  have h (a : I) : along s i k a (Fin.last (s a))=0 := by
+    unfold along
+    exact if_neg (by rintro ⟨rfl,h⟩;simp at h;omega)
+  simp only [terminalShift,coe_mk,AddHom.coe_mk,h,zero_mul,sum_const_zero,add_zero]
+  unfold along
+  split_ifs <;> first | rfl | (exfalso; grind)
+
+theorem terminal_along (v : I → Positions s) (i : I) :
+    terminalShift v (along s i (s i))=v i := by
+  funext j u
+  have h (a : I) : along s i (s i) a (Fin.last (s a))=if i=a then 1 else 0 := by
+    by_cases ha : i=a
+    · subst a;simp [along]
+    simp [along,ha]
+  have h' : along s i (s i) j ⟨u.val-1,by omega⟩=0 ∨ u.val=0 := by
+    by_cases hu : u.val=0
+    · exact Or.inr hu
+    left
+    unfold along
+    exact if_neg (by rintro ⟨rfl,hj⟩;simp at hj;omega)
+  simp only [terminalShift,coe_mk,AddHom.coe_mk,h,ite_mul,one_mul,zero_mul,sum_ite_eq,mem_univ,if_true]
+  rcases h' with h'|h' <;> simp [h']
+
+theorem prescribe (v : I → Positions s) (i : I) :
+    (terminalShift v ^ (s i+1)) (along s i 0) = v i := by
+  have hp (k : ℕ) (hk : k≤ s i) :
+      (terminalShift v ^ k) (along s i 0)=along s i k := by
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      rw [pow_succ',Module.End.mul_apply,ih (by omega),step_along v i k (by omega)]
+  rw [pow_succ',Module.End.mul_apply,hp _ le_rfl,terminal_along]
+
+theorem donor_terminal (v : I → Positions s) (t : ℕ) (i : I) (hs : s i=t+1) :
+    (terminalShift v ^ (t+2)) (along s i 0)=v i := by
+  rw [show t+2=s i+1 by omega,prescribe]
+#print axioms step_along
+#print axioms donor_terminal
+end
+end ResearchVerification.Friedland.RectH2.Chain
+
+end

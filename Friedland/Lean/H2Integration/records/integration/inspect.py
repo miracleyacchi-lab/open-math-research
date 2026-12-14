@@ -15,5 +15,5 @@ def closure(m):
 def size(m):
     files=closure(m)
     return dict(modules=len(files),source_bytes=sum(v[0] for v in files.values()),fingerprint=hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest())
-data={m:size(m) for m in ['FriedlandH2','ChainCore','Axes','Finite85','Joint85','PathCoker','PathEntries','SegmentedFrontier','PaperSplit','ReverseRegion','SquareAll','SquareFrontier','Legacy66','RectExact','RectAll']}
+data={m:size(m) for m in ['FriedlandH2','ChainCore','Axes','Finite85','Joint85','PathCoker','PathEntries','Terminal','Unbalanced','Joint66','SegmentedFrontier','PaperSplit','ReverseRegion','SquareAll','SquareFrontier','Legacy66','RectExact','RectAll']}
 print(json.dumps(data,indent=2))

@@ -167,7 +167,16 @@ theorem high_outside (a m : ℕ) (ha : 14 ≤ a) (hm : a ≤ m)
     assert path.count(first)==path.count(last)==1
     core=path[path.index(first):path.index(last)+len(last)]
     (out/'CorePath.lean').write_text('import AntiProject\n'+core+body('PathProjection'))
-    rc.extend(secondary+chain+['AntiProject','PathProjection','PathEntries','PathCoker'])
+    extension=['PathEntries','PathCoker','ProjectedArray','PathSizes','PathFamily','PathMaps',
+               'PathOutputs','PathLift','PathConstruction','Terminal']
+    # One independent reading and verification unit with the original imports.
+    extra=out/'Unbalanced.lean'
+    chunks=[read('FourierRepair')]
+    for mod in chain+['AntiProject','PathProjection']+extension:
+        if mod=='PathProjection':chunks.append(core)
+        chunks.append('section\n/- '+mod+'.lean -/\n'+body(mod)+'\nend\n')
+    extra.write_text('\n'.join(chunks))
+    rc.extend(secondary+chain+['AntiProject','PathProjection']+extension)
     grouped('RectAll','Mathlib',' '.join(rc))
     grouped('RectBundle','SquareNew BothReductions',' '.join(rc[2:]))
 
