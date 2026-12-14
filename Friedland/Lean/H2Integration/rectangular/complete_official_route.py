@@ -38,8 +38,10 @@ def read_json(path):
 def materialize(work):
     # Match verify.py and the rectangular groups of assemble.py exactly.
     sys.path.insert(0, str(BASE))
+    import assemble
     from assemble import grouped
     work.mkdir(parents=True)
+    assemble.out = work
     for folder in ("base", "current", "integration"):
         for path in (BASE / folder).glob("*.lean"):
             (work / path.name).write_bytes(path.read_bytes())
