@@ -1,0 +1,29 @@
+=== erdos1052-global-astra.py ===
+nodes {0: 1, 1: 10, 2: 50, 3: 34, 4: 19, 5: 20, 6: 56, 7: 66, 8: 27, 9: 11, 10: 2, 11: 1} total 297 maxcap 189741
+solutions [(1, (3,)), (1, (5, 9)), (2, (3, 5)), (6, (3, 5, 7, 13))]
+unrestricted 3176 {(3, 5, 7, 19): 21, (3, 5, 7, 13): 34}
+fifth leaves [3, 7, 19, 79]
+=== erdos1052-h2-check.py ===
+PASS: lambda=159/100; window=12; nodes=1119 leaves=901 weights=9524 depth=12
+Max error coefficient S/(H-d) = 27/7
+=== erdos1052-ultra-even.py ===
+orders and primality verified
+plus 2 100 [(1, 0, 0), (99, 99, 0)]
+plus 4 32500 [(1, 0, 0), (32499, 32499, 0)]
+minus -2 []
+minus -1 []
+minus 1 [(3, 3, 27, 50), (6, 97, 24, 100)]
+minus 2 []
+PASS
+=== erdos1052-ultra-global.py ===
+{'aggregation': 20691, 'bounds': 30, 'groups': 25, 'known': 5, 'prefix': 25, 'synthetic_fast': 5, 'synthetic_label': 15, 'unmatched': 206, 'windows': 83}
+=== erdos1052-ultra-h2-check.py ===
+{'axes': 5357, 'groups': 15010, 'cyclotomic': 636, 'actual_groups': 5}
+=== erdos1052-ultra-leaves.py ===
+19 branch: excluding 37 ordinary / excluding exact 11^2: {37: 3, 11: 28}
+19 branch: arithmetic checks passed
+=== erdos1052-ultra-leaves13_31.py ===
+W: [11, 17, 19, 23, 29, 31, 37, 41, 43, 53, 59, 61, 67, 73, 113, 137, 181, 197, 211, 401, 421, 523, 773, 1229, 1409, 1741, 1861, 2633, 16381, 585889, 1515541]
+forbidden 28 103
+13 branch: prefix, post-closure nodes: (48, 10)
+odd-hub refinement: 12 rational initial inequalities PASS
