@@ -18,7 +18,7 @@ def substitute_pure_heads(text):
 
 def main():
     pa=argparse.ArgumentParser(description=__doc__)
-    pa.add_argument('target', choices=['allsizes','dimensions','fullchart','chart','tablepaths','projection','head13words','joint61','pure','blocks','pureslices','head13products','crossverified','endpoints','chosen','products','rectproduct','wordchecks','actualpaths','paired','pairedpaths','joint63','label','sparse7','sparse9','sparse11','sparse','donors','power','pole','agreement','near','third','unbalanced','joint66','segmented','paths','joint85','finite85','chain','axes','secondary','rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','head13','plan','table','pair','reverse','light','transfer','packet','prefix7','test7','rowproof','split'])
+    pa.add_argument('target', choices=['jointpaths','allsizes','dimensions','fullchart','chart','tablepaths','projection','head13words','joint61','pure','blocks','pureslices','head13products','crossverified','endpoints','chosen','products','rectproduct','wordchecks','actualpaths','paired','pairedpaths','joint63','label','sparse7','sparse9','sparse11','sparse','donors','power','pole','agreement','near','third','unbalanced','joint66','segmented','paths','joint85','finite85','chain','axes','secondary','rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','head13','plan','table','pair','reverse','light','transfer','packet','prefix7','test7','rowproof','split'])
     pa.add_argument('--build', type=Path, default=ROOT/'.h2-build')
     pa.add_argument('--kernel',action='store_true',help='recheck every module with leanchecker')
     pa.add_argument('--pure-heads',action='store_true',
@@ -39,11 +39,11 @@ def main():
         for f in (ROOT/folder).glob('*.lean'):
             (work/f.name).write_bytes(f.read_bytes())
     run([sys.executable,'-B',str(ROOT/'assemble.py'),str(work)])
-    sparse=args.target in ('sparse7','sparse9','sparse11','sparse','joint61','joint63')
+    sparse=args.target in ('sparse7','sparse9','sparse11','sparse','jointpaths','joint61','joint63')
     if sparse or args.sparse_grid:
         sizes=[args.target[6:]] if args.target in ('sparse7','sparse9','sparse11') else []
         run([sys.executable,'-B',str(ROOT/'finite/sparse_grid.py'),str(work),*sizes])
-    if args.target in ('crossverified','head13products','head13words','emit','products','wordchecks','sparse7','sparse9','sparse11','sparse','joint61','joint63','grid','reuse','combined','head13','plan','all','table','pair','light','transfer','packet','prefix7','test7','rowproof'):
+    if args.target in ('crossverified','head13products','head13words','emit','products','wordchecks','sparse7','sparse9','sparse11','sparse','jointpaths','joint61','joint63','grid','reuse','combined','head13','plan','all','table','pair','light','transfer','packet','prefix7','test7','rowproof'):
         from legacy import prepare
         prepare(work)
         if args.pure_heads:
@@ -136,7 +136,7 @@ def main():
                 ck.write_text(tag.read_text())
         visited[name]=key
         return key
-    groups={'allsizes':['AllPathSizes'],'dimensions':['ChartDimensions'],'fullchart':['FullPathChart'],'chart':['PathsToChart'],'tablepaths':['AllProjections'],'projection':['DonorProjection'],'head13words':['Head13Words'],'joint61':['Joint61'],'pure':['PureCoordinates'],'blocks':['BlockKernel'],'pureslices':['PureSlices'],'head13products':['Head13Reduction'],'crossverified':['CrossVerified'],'endpoints':['EndpointAction'],'chosen':['ChosenEndpoints'],'products':['ProductBridge'],'rectproduct':['RectProduct'],'wordchecks':['CrossComputations'],'actualpaths':['ActualPaths'],'paired':['PairedRepair'],'pairedpaths':['PairedPaths'],'joint63':['Joint63'],'label':['FillLabels'],'sparse7':['SparseGrid7'],'sparse9':['SparseGrid9'],'sparse11':['SparseGrid11'],'sparse':['SparseGrid7','SparseGrid9','SparseGrid11'],'donors':['SeparateDonors'],'power':['PowerTransfer'],'pole':['PoleBridge'],'agreement':['PathAgreement'],'near':['NearSpectrum'],'third':['ThirdPole'],'head13':['ReuseHeadCoreAnchor13_23'],'unbalanced':['Unbalanced'],'joint66':['Joint66'],'segmented':['SegmentedFrontier'],'paths':['Terminal'],'joint85':['Joint85'],'finite85':['Finite85'],'chain':['AntiRank','ChainCore'],'axes':['Axes'],'split':['PaperSplit'],'secondary':['SecondaryArithmetic','HighLow','MiddleChoice','Secondary'],
+    groups={'jointpaths':['JointPaths'],'allsizes':['AllPathSizes'],'dimensions':['ChartDimensions'],'fullchart':['FullPathChart'],'chart':['PathsToChart'],'tablepaths':['AllProjections'],'projection':['DonorProjection'],'head13words':['Head13Words'],'joint61':['Joint61'],'pure':['PureCoordinates'],'blocks':['BlockKernel'],'pureslices':['PureSlices'],'head13products':['Head13Reduction'],'crossverified':['CrossVerified'],'endpoints':['EndpointAction'],'chosen':['ChosenEndpoints'],'products':['ProductBridge'],'rectproduct':['RectProduct'],'wordchecks':['CrossComputations'],'actualpaths':['ActualPaths'],'paired':['PairedRepair'],'pairedpaths':['PairedPaths'],'joint63':['Joint63'],'label':['FillLabels'],'sparse7':['SparseGrid7'],'sparse9':['SparseGrid9'],'sparse11':['SparseGrid11'],'sparse':['SparseGrid7','SparseGrid9','SparseGrid11'],'donors':['SeparateDonors'],'power':['PowerTransfer'],'pole':['PoleBridge'],'agreement':['PathAgreement'],'near':['NearSpectrum'],'third':['ThirdPole'],'head13':['ReuseHeadCoreAnchor13_23'],'unbalanced':['Unbalanced'],'joint66':['Joint66'],'segmented':['SegmentedFrontier'],'paths':['Terminal'],'joint85':['Joint85'],'finite85':['Finite85'],'chain':['AntiRank','ChainCore'],'axes':['Axes'],'split':['PaperSplit'],'secondary':['SecondaryArithmetic','HighLow','MiddleChoice','Secondary'],
             'packet':['MiniWitness7','MiniWitness9','MiniWitness11'],'test7':['MiniRow7B0'],
             'prefix7':['Prefix7'],
             'rowproof':['Rows1009','DirectTransfer','FastRows'],'light':['Light7','Light9','Light11'],'transfer':['PackedTransfer'],'pair':['FriedlandH2'],'reverse':['ReverseRegion'],'combined':['SquareAll'],'table':['LegacyTable'],'reuse':['Legacy66'],

@@ -4,6 +4,11 @@
 
 ## 12月14日の検証状況
 
+[両方の親命題を一緒に読む入口](integration/JointPaths.lean) を `OPENBLAS_NUM_THREADS=1 python3 -B verify.py jointpaths --kernel` で検査できる。正方形と長方形で共通の定義を一度だけ読み込む。Lean の厳格なコンパイル、最終モジュールの leanchecker と [88件の公理出力](records/integration/JointPaths.txt) を確認した。ファイル自体は153,404バイト。依存を含めると112モジュール、33,051,732バイトで、公開提出用の独立ファイルにはなっていない。
+
+- snapshot61 は無条件の同値定理である。両親命題を証明するには右辺の各項の証明が要る。
+- after_lift は第6節に対応する追加の同値定理で、LiftRemaining が前提。これを満たせば長方形の商ゼロの残りを 15r≤26b まで絞れる。長方形H2の下位分割にある正の商の H3 は引き続き必要である。
+
 [全ての経路寸法に対する構成](integration/AllPathSizes.lean) の all_dimensions は次の仮定で AtSize A G B D を証明する。
 
 - G<A、D<B、3(A−G)≤G、5A+2G≥4B+D+(A−G)。
