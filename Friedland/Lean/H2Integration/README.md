@@ -13,3 +13,34 @@
 ## 検査の範囲
 
 [旧版の測定記録](records/prior/results.json) と [独立環境での検査](records/isolated/status.txt) はそれぞれの原稿に対する過去の記録。base と current は同名の定義を含むため、別々に検査する。これらの部分証明の成功だけで両 H2 の無条件の証明や公式検査の成功は主張しない。finite のスクリプトは NumPy を用いた計算の再現に使う。
+
+## 今回の統合
+
+長方形では $r=\lceil 3bc/(b+c+1)\rceil$ と置く。[RectFrontier.upper](integration/RectFrontier.lean) で $5\le b<c<2(b-1)$ かつ $7b\le 4r$ の全域を証明した。$7(b+1)\le 5c$ は十分条件。結論は $6bc+1$ を大きさとする有限格子での BoundedWitness。
+
+1. [CauchyInterpolation](integration/CauchyInterpolation.lean) で Lagrange 補間を展開し、共通の極の分母を消す。狭い帯への帰着の第3節で、左右の商がともに 0 の場合に当たる。
+2. [Separate](integration/Separate.lean) で重なった節点をずらし、ランクを保つ実際の節点を取る。
+3. [FullPole](integration/FullPole.lean) でフーリエ行列のランクを SlotData に変換する。$A=2b-r, G=3r-5b, B=r-c, D=4c-3r$ として $A\le G$ かつ $B\le D$ の場合に使う。
+4. 既存の JointWitness.of_slot_data と full_owner_witness で元の接空間に戻し、bounded_of_complex を適用する。他の大小関係は従来の1極または商の不一致の証明を使う。
+
+[検査した公理](records/integration/RectFrontier.txt) と [旧版の十分条件との有限比較](records/integration/rect_compare.txt) を分けて保存した。比較対象は [比較コード](finite/rect_compare.py) の old 関数で、格子上の全探索を行った件数ではない。
+
+正方形の [107組の計算記録](records/integration/verify107.txt) は有限体での再計算結果。統合用に [assemble.py](assemble.py) が、107組の配列、旧33組の証明、新8組の証明と幅の拡張を同じ名前空間の定義で扱うファイルを生成する。Accounting.width の引数 OriginalWidth と Known は、それぞれ ClosedAxes.by_width と個別33組の証明が必要。SquareFrontier の生成だけではこの接続の検査は完了しない。
+
+## 再現手順
+
+上記の Mathlib をビルド済みの環境で、その依存先を含む LEAN_PATH を設定してこのディレクトリから実行する。固定版を変えたときは別の空ディレクトリを --build で指定する。
+
+```bash
+python3 -B verify.py emit
+python3 -B verify.py frontier --kernel
+python3 -B verify.py rect --kernel
+python3 -B verify.py accounts --kernel
+python3 -B verify.py square --kernel
+```
+
+emit は原稿を .h2-build に生成する。one で長方形の単一ファイル RectAll.lean を試験できる。frontier は上記の無条件の範囲、rect は残る条件との同値、accounts は正方形の添字対応、square は旧版の依存定理を含む統合検査を対象にする。--kernel では末尾に加え内部モジュールも leanchecker で再検査する。単独検査済みの部分も環境変更で再検査が必要になる。ここに記載するのは再現コマンドであり、実行結果は records を参照。
+
+### 長方形で残る命題
+
+[RectExact.original_iff](integration/RectExact.lean) と [公理の出力](records/integration/RectExact.txt) を参照。商 $(2b-r)/(2r-3b)$ と $(r-c)/(3c-2r)$ は自然数の除算である。商がともに 0 の場合は $5b<3r, 4r<7b, 3r<4c, 5c<4r, r<(7b-4r)(4c-3r)$ を満たす非隣接の組に限ってよい。この場合の証明と、商が一致して正かつ容量超過となる場合の証明を合わせることは、元の長方形 H2 と同値である。後者の記号 H3 は [局所的な三分割案](current/BothReductions.lean) での番号であり、a ≥ 4 の別問題を指さない。
