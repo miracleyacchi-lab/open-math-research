@@ -103,6 +103,17 @@ def main():
     need(n == k == 3, "legacy grid anchors changed")
     f.write_text(text)
 
+    # These three declarations were archived under development, not integration.
+    # Admit exactly the archived source bytes; never copy other trial modules.
+    for module in ("WeightProof", "SeedRecord", "SeedClosing"):
+        p = ROOT/"development"/(module+".lean")
+        need(p.is_file() and sha(p) == seeds["inputs"][module],
+             "archived shared source mismatch "+module)
+        shutil.copyfile(p, work/p.name)
+    for module in ("Square61", "PanelSound"):
+        need(sha(work/(module+".lean")) == seeds["inputs"][module],
+             "archived project source mismatch "+module)
+
     # Preserve the archived page packing. Generate source pages, not Lean objects.
     with (HERE/"pending61.csv").open() as fd:
         order = [r["a"]+"_"+r["m"] for r in csv.DictReader(fd)]
