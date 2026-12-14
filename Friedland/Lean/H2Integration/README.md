@@ -2,6 +2,12 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
+## 依存検査の読み方
+
+[長方形の記録](records/integration/rect_dependencies.json) と [正方形の記録](records/integration/square_dependencies.json) は別々に作成した。対象はそれぞれ `FullRoute`、`CoreSplit` の研究用モジュールで、いずれも条件付きの帰着である。前者はプロジェクト内の依存55件すべてが Lean と leanchecker に成功し、公理を出力する52件のログを監査した。後者の記録は未完了で、`build_only` に独立検査のないモジュールを列挙した。`environment_replay_only` は Lean.Environment.replay の成功記録とソース、オブジェクトの双方のハッシュが合う項目。これを leanchecker の成功件数に加えていない。Mathlib、Lean、上流チェッカーはこの依存件数には含めない。
+
+`python3 -B records/integration/coverage.py BUILD FullRoute --objects` でソースとオブジェクトを照合できる。正方形では対象を `CoreSplit` にする。未完了の場合は終了コード1を返す。`--objects` を外すとソースだけを照合する。新規生成時に `--sparse-grid` と `--sparse-grid --pure-heads` の両設定を試し、両入口の依存ソースのハッシュが一致することを確認した。旧集成版の依存数は設定によって異なる。
+
 ## 長方形H2の二分と正の共通商
 
 [FullRoute.lean](integration/FullRoute.lean) の `rect_from_charts` は長方形H2の公式命題を結論とする**条件付き**定理。参照した [共有極の原稿](../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md) の第5節に従い、未解決の領域を二つの局所構成に絞った。
