@@ -1,0 +1,27 @@
+{
+  "target": "LeftSamples",
+  "source_and_olean": true,
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "manifest_sha256": "971cfe4760897f728f499405653628a07c0e4f411350da3ba757d5dde0131e1b",
+  "leanchecker": [
+    "LeftSamples",
+    "CauchyInterpolation",
+    "FourierRepair",
+    "SquareNew",
+    "BothReductions",
+    "UpBoth"
+  ],
+  "environment_replay_only": [
+    "SharedRect"
+  ],
+  "build_only": [],
+  "axiom_reports": [
+    "LeftSamples",
+    "SharedRect",
+    "CauchyInterpolation",
+    "FourierRepair",
+    "BothReductions"
+  ],
+  "total": 7
+}

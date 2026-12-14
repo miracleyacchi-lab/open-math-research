@@ -361,25 +361,29 @@ theorem obtain_response (z:Fin e→ℂ) (y:Fin b→Fin (3*d+4)→ℂ)
   unfold N
   field_simp [hl i,hc v.2,sub_ne_zero.mpr (hd v.2 i),hw i u.2]
 
+def Alloc (w a g:ℕ) : Prop :=
+  (∃ m:ℕ,w=m+1+1 ∧ Nonempty ((Fin a × Fin m) ↪ Fin g)) ∨
+  (w=3 ∧ Nonempty (Fin a ↪ Fin g × Bool))
+
 def ResponseRank (d a g b e:ℕ) : Prop :=
   ∃ (w:ℕ) (lam:Fin w→ℂ) (M:Fin w→Matrix (Fin g) (Fin a) ℂ),
-    w*a≤(d+1)*(a+g) ∧ Function.Injective lam ∧
+    Alloc w a g ∧ Function.Injective lam ∧
     Function.Injective (fun i => lam i^3) ∧ (∀ i,lam i≠0) ∧
     ∃ p:Param (OrderedPathWitness.balanced d b e)→ℂ,
       MvPolynomial.eval p (jointRegular (OrderedPathWitness.balanced d b e) lam)≠0 ∧
       min (a*e) (g*b)≤Module.finrank ℂ (LinearMap.range (response lam M p))
 
-theorem low_response (hd:0<d) (ha:0<a) (hb:0<b) (hag:a≤g) (hbe:b≤e) :
+theorem low_response (ha:0<a) (hb:0<b) (hag:a≤g) (hbe:b≤e) :
     ResponseRank d a g b e := by
-  obtain ⟨m,M,R,lam,z,hbgt,hi,hc,hl,_,hz,hsep,hr⟩:=low_limit_rank d hd ha hb hag hbe
+  obtain ⟨m,E,M,R,lam,z,hi,hc,hl,hz,hsep,hr⟩:=allocated_limit ha hb hag hbe
   let W:=fun i (_:Fin b) => (lam i)^(3*d+4)
   let y:Fin b→Fin (3*d+4)→ℂ:=fun _ _ => 0
-  have hy (i:Fin (m+1)) (j:Fin b):(Lagrange.nodal Finset.univ (y j)).eval (lam i)=W i j:=by
+  have hy (i:Fin (m+1+1)) (j:Fin b):(Lagrange.nodal Finset.univ (y j)).eval (lam i)=W i j:=by
     simp [Lagrange.eval_nodal,y,W]
   let N:=fun i => (lam i)^(3*d+4) • M i
   obtain ⟨p,hp,ht⟩:=obtain_response z y lam N R hz hsep hl W
     (fun i _ => pow_ne_zero _ (hl i)) hy
-  refine ⟨m+1,lam,_,hbgt,hi,hc,hl,p,hp,hr.trans (le_trans (le_of_eq (congrArg Matrix.rank ?_)) ht)⟩
+  refine ⟨m+1+1,lam,_,.inl ⟨m,rfl,⟨E⟩⟩,hi,hc,hl,p,hp,hr.trans (le_trans (le_of_eq (congrArg Matrix.rank ?_)) ht)⟩
   ext u v
   rw [Matrix.of_apply]
   unfold limitMatrix
@@ -388,7 +392,7 @@ theorem low_response (hd:0<d) (ha:0<a) (hb:0<b) (hag:a≤g) (hbe:b≤e) :
   simp only [N,W,Matrix.smul_apply,smul_eq_mul]
   field_simp [hl i,sub_ne_zero.mpr (hsep v.2 i)]
 
-theorem high_response (hd:0<d) (hg:0<g) (he:0<e) (hga:g≤a) (heb:e≤b) (h:3*a<4*g) :
+theorem high_response (hg:0<g) (he:0<e) (hga:g≤a) (heb:e≤b) (h:3*a<4*g) :
     ResponseRank d a g b e := by
   obtain ⟨C,R,x,_,hx,hr⟩:=high_series_rank hg he hga heb h
   obtain ⟨lam,hi,hc,hl,hs⟩:=separated_cubes (I:=Fin (2+1)) {1} (Set.finite_singleton _)
@@ -398,10 +402,7 @@ theorem high_response (hd:0<d) (hg:0<g) (he:0<e) (hga:g≤a) (heb:e≤b) (h:3*a<
   let N:=fun i => (1-lam i) • C i
   obtain ⟨p,hp,ht⟩:=obtain_response (fun _ => 1) y lam N R (fun _ => one_ne_zero)
     (fun _ => hn) hl W (fun i j => inv_ne_zero (pow_ne_zero _ (hx j))) (fun i j => hy j i)
-  have hbgt:(2+1)*a≤(d+1)*(a+g):=by
-    have hu:=Nat.mul_le_mul_right (a+g) (by omega:2≤d+1)
-    omega
-  refine ⟨2+1,lam,_,hbgt,hi,hc,hl,p,hp,hr.symm.le.trans (le_trans (le_of_eq (congrArg Matrix.rank ?_)) ht)⟩
+  refine ⟨2+1,lam,_,.inr ⟨rfl,assign_high h⟩,hi,hc,hl,p,hp,hr.symm.le.trans (le_trans (le_of_eq (congrArg Matrix.rank ?_)) ht)⟩
   ext u v
   rw [Matrix.of_apply]
   unfold highSeries
