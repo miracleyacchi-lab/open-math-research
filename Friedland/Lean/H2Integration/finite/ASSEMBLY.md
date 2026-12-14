@@ -58,3 +58,14 @@ python3 -B finite/verify_numbers.py "$ROWS" "$OUT/extra" "$R/number_sources.json
 ```
 
 最初の2つの生成器は Lean を実行しない。検証器は記録と実ファイルのハッシュを照合し、中断された場合にはソースと入力が一致する型検査済みのオブジェクトから再開する。`--keys` で組を指定できる。残りのある段階では終了コードが0にならない。各組の数値検査が通った後に `group_cases.py` で、その積と元の接行列の対応を証明する。
+
+## 最終監査
+
+[組ごとの監査](group_audit.py) は、プロジェクトの組の原稿を再生成し、定理名、添字、検証時の依存ハッシュ、Lean と leanchecker の記録、公理出力を照合する。`case_receipts.json` の `direct_case_replays` は各組の結合モジュールの検査数であり、共通の全依存が再検査済みという意味ではない。`--require-all` では61組、全数値記録、共通モジュールのカーネル検査、末尾の2モジュール、公式定義との比較がそろうまでエラーにする。
+
+```bash
+python3 -B finite/group_audit.py "$WORK" "$ROWS" "$OUT/cases.json"
+python3 -B finite/group_audit.py "$WORK" "$ROWS" "$OUT/full.json" --require-all
+```
+
+公式リポジトリの `tools/check.sh` はこの監査と独立に実行する。
