@@ -4,6 +4,7 @@ on:
     branches: [friedland-h2-official-first-steps-20261214]
     paths:
       - '.github/workflows/friedland-square-h2-recover-one-seed.yml'
+      - 'Friedland/Lean/H2Integration/finite/recover_one_seed.py'
   workflow_dispatch:
 permissions:
   contents: read
