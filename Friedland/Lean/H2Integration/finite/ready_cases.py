@@ -46,12 +46,14 @@ def main():
     p.add_argument('--lock',type=Path)
     p.add_argument('--reserve',nargs='+',default=[],help='Cases assigned to a separate build')
     p.add_argument('--max-cases',type=int,default=61)
+    p.add_argument('--mixed',type=Path,help='Use the alternate catalog bound by combined.json')
     a=p.parse_args()
+    from band_union import checked_catalog
     d,w=a.work.resolve(),a.numbers.resolve()
     keys,table=formats()
     check_table(d,table)
     if not set(a.reserve)<=set(keys) or a.max_cases<1:raise ValueError('Invalid reservation or batch size')
-    cat=HERE.parent/'records/integration/square_groups'
+    cat=checked_catalog(a.mixed)
     ref=cat/'number_sources.json'
     ix=cat/'seed_sources.json'
     index=json.loads(ix.read_bytes())

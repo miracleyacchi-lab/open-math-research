@@ -116,3 +116,23 @@ python3 -B finite/ready_cases.py "$WORK" "$NUMBERS" "$RESULTS/queue.json" --run 
 ```
 
 最初の2行は原稿の比較だけを行う。3行目が計算の済んだ組を検証する。1組でも足りなければ親定理の完成を記録しない。従来の原稿を使って検証した組については、区間分割版の検証に成功したという意味を持たない。
+
+### 列分割で証明した表の再利用
+
+標準の数値作業ディレクトリを上書きせず、列分割で検証済みの数値命題だけを差し替えた参照用ディレクトリを作れる。ORIGINALS は number_sources.json に一致する元の数値原稿、BANDS は列分割版を検証した場所、WORK は検査済み一般補題のある場所。列分割版は元のファイル名と同じ名前で出力する。以下の最初の処理は、空の BANDS へ初めて原稿を展開するときだけ使う。
+
+```bash
+for name in Product15_26_0_center Unit14_26_last; do
+  python3 -B finite/column_bands.py "$ORIGINALS/$name.lean" "$BANDS"
+done
+```
+
+各モジュールは指定の Lean 版と厳格な設定で検証し、audit.py で公理を監査し、leanchecker --verbose の対象名と終了値を確認する。成功した場合に限り、通常の数値検証と同じ順で .lean、.olean、.log の SHA-256 を .ok に記録する。以下のコマンドは各記録を照合した後でだけ利用する。
+
+```bash
+python3 -B finite/band_union.py "$ORIGINALS" "$NUMBERS" "$BANDS" "$MIXED" --helpers "$BANDS" "$NUMBERS" "$WORK"
+cmp "$MIXED/catalog/combined.json" records/integration/square_groups/combined.json
+python3 -B finite/group_audit.py "$WORK" "$MIXED/numbers" "$RESULTS/cases.json" --mixed "$MIXED/catalog"
+```
+
+既存の組に含まれる検証済みモジュールは維持し、元の原稿、列分割後の原稿、検査済みの依存と対象、個々の公理出力および再検査のハッシュを確認する。別の Lean 生成物を新たに検証した場合はローカルで新しい記録を作り、異なるハッシュの成功記録を流用しない。

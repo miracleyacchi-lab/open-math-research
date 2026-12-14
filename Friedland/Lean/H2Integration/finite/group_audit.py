@@ -100,8 +100,10 @@ if __name__=='__main__':
     p.add_argument('numbers',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('--require-all',action='store_true')
+    p.add_argument('--mixed',type=Path,help='Use the alternate catalog bound by combined.json')
     args=p.parse_args()
-    report=audit(args.work.resolve(),args.numbers.resolve(),HERE.parent/'records/integration/square_groups',args.require_all)
+    from band_union import checked_catalog
+    report=audit(args.work.resolve(),args.numbers.resolve(),checked_catalog(args.mixed),args.require_all)
     args.out.write_text(json.dumps(report,indent=2)+'\n')
     print('Case replays',report['direct_case_replays'],'of 61. Project dependencies still awaiting leanchecker:',
           len(report['project_imports_without_leanchecker']))

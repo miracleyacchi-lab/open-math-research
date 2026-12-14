@@ -1,0 +1,72 @@
+{
+  "mode": "column band variant",
+  "base": "e9f7d6ff074b78ac3147c85513468faf855e236e595ecef72e7caf29832183a9",
+  "plan": "bd919a4ecc898e699cea3e3e87c6a1a97a551a835df08aeb14c51ed486311969",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "flags": [
+    "-j1",
+    "-DElab.async=false",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "generator": "e30ba3910528cb7f465cbe708051517db57b8d26f369ef44c7d1e96528080056",
+  "helpers": {
+    "ColumnBands": {
+      "source": "080c9b2ed580cc965b7d6bf8104f965f6fa566a9cef3edd11185b5d56ec9506e",
+      "olean": "9890d63974478a9d7d67fbf3396d7439c5522fb9c39243263ab316efde9dfcf1"
+    },
+    "InverseBands": {
+      "source": "c1d6946cee2a7bade827690406dfd6d51278d58516a1a5d0cbc9f6590807e3f0",
+      "olean": "06ee7056a064d3934ba4e12602d369293394f0a855594ed56b9bcbd72bfd5eef"
+    },
+    "LinearDot": {
+      "source": "d8409ad2cfb36efd4fe1f36906b7f813aa66230fe9416451fb11b7d89e0ecc20",
+      "olean": "d718b740d8db0b88d5cd709a63a3cdaacb727acd17d27b8165d2350a64d536ca"
+    },
+    "ProductWindow": {
+      "source": "5ff31aee18ffb3faa4ff18b157a210913960843de2419a677cafc673735d8a31",
+      "olean": "dbf878801d98f6b32dda1e8f15b6cf0a35d7ccfe895ca9cac3261fae51f7e1d4"
+    },
+    "Window": {
+      "source": "2c84238fef4d6e79a00944fae7bd63faa81949ab3f37c67dac6fe409491e78cb",
+      "olean": "c718bc9a60df323770d3496418f2cc73bb0c45d90f8d990f0376a67d0784b8a2"
+    },
+    "RectRows": {
+      "source": "7bc3a74ba6659ecf931bcbbd7ca9823d0352416ae5d054c090320f6fe6b84672",
+      "olean": "9addd9234e144fc784141679cd4130492ad3dd0a917d17e6674694a54a411a2e"
+    },
+    "NumericRows": {
+      "source": "d7463360489710d922049ee3eda70a013158e7414ac1e857d49895f8448dd7af",
+      "olean": "762746c61b7984b0d37604fb5f870adb4cebcb9d5ba0bc519fb7ed701b4a671c"
+    }
+  },
+  "modules": {
+    "Product15_26_0_center": {
+      "original": {
+        "bytes": 539386,
+        "source": "c757fcdb318446037d23b6669106574ed390ee3931829b4c6af1b4ed76e6b3a5"
+      },
+      "bytes": 489369,
+      "source": "c9963c2c41349618b177988d658bf63d3a185f403f160179d7f1337be42f1980",
+      "olean": "cde90fed9a1cc3f18b8ddcabef986ac3f86f0e03a64a79d03cfbfa430b3ef287",
+      "axioms": "0f22c8bde0811aa0286b523046741338df304d2b7dba6acd8c29f331c2bf70fe",
+      "replay": "b36f8d69be3e034b66f2b91ee85430769cf4628c0f99ea15388153529ef0dc42",
+      "leanchecker": true,
+      "output": "'Friedland.Word.Numeric.Product15_26_0_center.firstBand' depends on axioms: [propext, Quot.sound]\n'Friedland.Word.Numeric.Product15_26_0_center.lastBand' depends on axioms: [propext, Quot.sound]\n'Friedland.Word.Numeric.Product15_26_0_center.proof' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "Unit14_26_last": {
+      "original": {
+        "bytes": 517885,
+        "source": "b4e9d25c5c5865b285d95015f802bcdfac91f656265111bef80ac757666d9e3e"
+      },
+      "bytes": 501928,
+      "source": "c4b34690f6599eb30b9eb19ac6f71a9fae7ad5ac25e6e37a8a5f8023e840658c",
+      "olean": "cf68d442b4a18bcca8a2f268738b8bac167c84f8e4918f7c2271e7f581292987",
+      "axioms": "55aecedeeda5e3c0809d0fe25b8beade6640aa1265420bd717b6c37c4a2d3040",
+      "replay": "820909c313d914023639b3991d997fa7071dae248770c6bce3250e0509b22d9a",
+      "leanchecker": true,
+      "output": "'Friedland.Word.Numeric.Unit14_26_last.firstBand' depends on axioms: [propext, Quot.sound]\n'Friedland.Word.Numeric.Unit14_26_last.lastBand' depends on axioms: [propext, Quot.sound]\n'Friedland.Word.Numeric.Unit14_26_last.proof' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  }
+}
