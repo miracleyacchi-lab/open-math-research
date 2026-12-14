@@ -45,7 +45,8 @@ def main():
     p.add_argument('--segmented',action='store_true',help='Use blocks for panels and weights of new groups')
     p.add_argument('--lock',type=Path)
     p.add_argument('--reserve',nargs='+',default=[],help='Cases assigned to a separate build')
-    p.add_argument('--max-cases',type=int,default=61)
+    p.add_argument('--max-cases',type=int,default=61,help='Maximum cases attempted in this invocation')
+    p.add_argument('--keep-going',action='store_true',help='After a failed non-anchor case, record the failure and check other independent ready cases')
     p.add_argument('--mixed',type=Path,help='Use the alternate catalog bound by combined.json')
     p.add_argument('--partition',action='store_true',help='Bound row comparisons in the final witness checks')
     a=p.parse_args()
@@ -61,25 +62,28 @@ def main():
     if list(index['cases'])!=keys:raise ValueError('Incorrect table ordering')
     original=json.loads((cat/'number_receipts.json').read_bytes())
     command=[sys.executable,'-B',str(HERE/'group_cases.py'),str(d),str(w)]
+    attempted=[]
+    failures={}
     def report(arithmetic):
         jobs=reserved(d)
         bykey=classify(index,arithmetic,jobs)
         available=[k for k in keys if bykey[k]['status']=='ready' and k not in a.reserve]
         available.sort(key=lambda k:(k!=ANCHOR,table[keys.index(k)][5],index['cases'][k]['bytes']))
+        runnable=[k for k in available if k not in failures]
         doc={'mode':'scheduling only','source_catalog':hashed(ref),'seed_catalog':hashed(ix),
-             'groups':jobs,'reserved':a.reserve,'eligible':available,'cases':bykey}
+             'groups':jobs,'reserved':a.reserve,'eligible':available,'runnable':runnable,
+             'attempted_this_run':attempted,'failed_this_run':failures,'cases':bykey}
         tmp=a.out.with_suffix('.tmp')
         tmp.write_text(json.dumps(doc,indent=2)+'\n')
         tmp.replace(a.out)
         print('Group receipts',len(jobs),'eligible',len(available),'missing numbers',len(arithmetic['pending']),flush=True)
-        return available
+        return runnable
     def lock():
         return (a.lock or d/'group-check.lock').open('a+')
     prior=verify(ref,w,original)
     todo=report(prior)
     if not a.run:return
-    finished=0
-    while todo and finished<a.max_cases:
+    while todo and len(attempted)<a.max_cases:
         with lock() as gate:
             fcntl.flock(gate,fcntl.LOCK_EX)
             prior=verify(ref,w,prior)
@@ -87,9 +91,17 @@ def main():
             if not todo:break
             k=todo[0]
             if k!=ANCHOR and ANCHOR not in reserved(d):raise ValueError('Anchor not ready')
-            subprocess.run(command+([] if k==ANCHOR else ['--partition' if a.partition else '--segmented' if a.segmented else '--walk',k]),check=True)
+            attempted.append(k)
+            try:
+                subprocess.run(command+([] if k==ANCHOR else ['--partition' if a.partition else '--segmented' if a.segmented else '--walk',k]),check=True)
+            except subprocess.CalledProcessError as exc:
+                failures[k]={'returncode':exc.returncode,'reason':'group checker failed; not counted as accepted'}
+                todo=report(prior)
+                if not a.keep_going or k==ANCHOR or k in reserved(d):
+                    raise
+                print('Deferred failed independent case',k,exc.returncode,flush=True)
+                continue
             if k not in reserved(d):raise ValueError('No completed group '+k)
-            finished+=1
             todo=report(prior)
     if len(reserved(d))==len(keys):
         with lock() as gate:
