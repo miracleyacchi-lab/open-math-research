@@ -21,6 +21,13 @@ def grid(work):
         if name!='GridBase':
             res+='#print axioms ResearchVerification.Friedland.SquareH2.'+mods[-1]+'.square\n'
         (work/(name+'.lean')).write_text(res)
+        if name!='GridBase':
+            short=res.replace('import GridBase','import PackedTransfer').replace('TransposeMinor1009.','PackedTransfer.')
+            short=short.replace(')) checked', ')) (by decide) checked')
+            assert short.count('PackedTransfer.check minor')==1
+            assert short.count('PackedTransfer.surjective')==1
+            assert short.count(')) (by decide) checked')==1
+            (work/('Light'+name[4:]+'.lean')).write_text(short)
 
 TARGET='OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1.H2'
 SCOPE='ResearchVerification.Friedland.SquareH2'

@@ -78,3 +78,20 @@ $A>G>0, B>D>0, A\le 2G$ のとき、[従来の4次式の補間](base/QuarticReal
 - [比較](records/integration/rect_compare.txt) の $b\le1000$ では旧十分条件が198,819組、upper が追加148,193組、reverse_bound がさらに1,056組に当たる。
 
 再現用に `python3 -B verify.py reverse --kernel` でこの経路を、`python3 -B verify.py pair --kernel` で統合版を検査できる。pair では SquareNew と RectOpen で重なる有限格子や共通の因子の補題を1回だけ使い、RectBundle を生成する。単一の研究用入口と公式のファイル分割は別に管理している。
+
+### 正方形の大きい3つのグリッド
+
+元の [9×217×217](combined/Grid7.lean)、[11×441×441](combined/Grid9.lean)、[13×781×781](combined/Grid11.lean) の係数と行列の選び方を保持する。[再計算コード](finite/grid_replay.py) は元の配列を読み、441次、891次、1,573次の各小行列を復元し、法1009で逆行列の左右両方の積を検査する。[再計算結果](records/integration/grid_replay.txt) は外部検査のため、これだけでは Lean の結論には使えない。
+
+初回の Grid7 は匿名メモリが5,898,024 KiBで保護停止した。Lean 内部で一括して逆行列を求める代替版 Light7 も6,520,452 KiBを観測した後、終了コード -9 で停止した。両方とも合格には数えない。
+
+[行単位の検証定理](integration/Rows1009.lean) は、候補を与える側への正しさの仮定を置かない。各成分は10ビットで取り出し、39ビットごとの桁で行の積を表す。全行の検査が真であることから、法1009で右逆行列の存在を導く。[生成コード](finite/pack_grid.py) では8行ごとに独立な証明を生成する。検査済みのファイルは内容のハッシュで再利用される。
+
+```bash
+python3 -B verify.py rowproof --kernel
+OPENBLAS_NUM_THREADS=1 python3 -B verify.py test7 --kernel
+OPENBLAS_NUM_THREADS=1 python3 -B verify.py packet --kernel
+OPENBLAS_NUM_THREADS=1 python3 -B verify.py combined --row-grid --kernel
+```
+
+test7 は先頭の8行、packet は3つのグリッド全体、combined --row-grid は正方形の統合原稿に適用する。行検証の定理、個々の数値証明、最終命題はそれぞれ別に確認する。

@@ -7,19 +7,37 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 def run(args,**kw): return sub.run(args,check=True,**kw)
 def main():
     pa=argparse.ArgumentParser(description=__doc__)
-    pa.add_argument('target', choices=['rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','plan','table','pair','reverse'])
+    pa.add_argument('target', choices=['rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','plan','table','pair','reverse','light','transfer','packet','test7','rowproof'])
     pa.add_argument('--build', type=Path, default=ROOT/'.h2-build')
     pa.add_argument('--kernel',action='store_true',help='recheck every module with leanchecker')
+    pa.add_argument('--packed-grid', action='store_true',
+                    help='Use the alternative product check on the same three selected minors')
+    pa.add_argument('--row-grid',action='store_true',
+                    help='Check the candidate inverses in independent packets of 8 rows')
     args=pa.parse_args()
+    if args.packed_grid and args.row_grid:pa.error('Choose one grid route')
     work=args.build.resolve()
     work.mkdir(parents=True,exist_ok=True)
     for folder in ('base','current','integration'):
         for f in (ROOT/folder).glob('*.lean'):
             (work/f.name).write_bytes(f.read_bytes())
     run([sys.executable,'-B',str(ROOT/'assemble.py'),str(work)])
-    if args.target in ('emit','grid','reuse','combined','plan','all','table','pair'):
+    if args.target in ('emit','grid','reuse','combined','plan','all','table','pair','light','transfer','packet','test7','rowproof'):
         from legacy import prepare
         prepare(work)
+        if args.packed_grid:
+            f=work/'Legacy66.lean'
+            text,n=re.subn(r'(?m)^import Grid(7|9|11)$', r'import Light\1', f.read_text())
+            if n!=3:raise RuntimeError('The three grid sources changed')
+            f.write_text(text)
+        if args.row_grid or args.target in ('packet','test7'):
+            exe=[sys.executable,'-B',str(ROOT/'finite/pack_grid.py'),str(work)]
+            run(exe+(['7'] if args.target=='test7' else []))
+            if args.row_grid:
+                f=work/'Legacy66.lean'
+                text,n=re.subn(r'(?m)^import Grid(7|9|11)$', r'import Witness\1', f.read_text())
+                if n!=3:raise RuntimeError('The three grid sources changed')
+                f.write_text(text)
     if args.target=='emit': return
     if args.target=='plan':
         seen=set()
@@ -70,7 +88,8 @@ def main():
                 ck.write_text(tag.read_text())
         visited[name]=key
         return key
-    groups={'pair':['FriedlandH2'],'reverse':['ReverseRegion'],'combined':['SquareAll'],'table':['LegacyTable'],'reuse':['Legacy66'],
+    groups={'packet':['Witness7','Witness9','Witness11'],'test7':['Row7B0'],
+            'rowproof':['Rows1009','DirectTransfer'],'light':['Light7','Light9','Light11'],'transfer':['PackedTransfer'],'pair':['FriedlandH2'],'reverse':['ReverseRegion'],'combined':['SquareAll'],'table':['LegacyTable'],'reuse':['Legacy66'],
             'grid':['Grid7','Grid9','Grid11'],'one':['RectAll'],'accounts':['Accounting','JoinedReceivers'],'rect':['RectExact'],'square':['SquareFrontier','JoinedReceivers'],
             'frontier':['RectFrontier'],'flat':['Exactsq','Exactrc','Coverage','Receivers','FourierRepair']}
     ends=groups[args.target] if args.target!='all' else groups['reverse']+groups['combined']
