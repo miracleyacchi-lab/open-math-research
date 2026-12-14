@@ -48,6 +48,8 @@ def main():
     ap.add_argument("fc", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--family", choices=ROOTS, required=True)
+    ap.add_argument("--upstream", type=Path, required=True,
+                    help="Directory of original upstream inputs from a pinned checkout or verified run artifact")
     a = ap.parse_args()
     fc, out = a.fc.resolve(), a.out.resolve()
     manifest, fetcher = PARTIAL / "evidence/manifest.json", PARTIAL / "fetch_pinned.py"
@@ -62,7 +64,7 @@ def main():
     out.mkdir(parents=True)
     stage = out / "stage"
     stage.mkdir()
-    subprocess.run(["python3", "-B", str(fetcher), str(stage)], check=True)
+    subprocess.run(["python3", "-B", str(fetcher), str(stage), "--checkout", str(a.upstream.resolve())], check=True)
     for p, sha in m["official_inputs"].items():
         require(blob(stage / p) == sha, "official input changed: " + p)
     root = "reductions/" + ROOTS[a.family] + ".lean"
