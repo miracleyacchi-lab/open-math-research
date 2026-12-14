@@ -4,6 +4,8 @@
 
 ## 12月14日の検証状況
 
+[分割候補の個別検査](partial/evidence/isolated-checks.txt) では、公式の定義を使った2件の分割とそれぞれの第1子が、原文のガード4件を通過した。6モジュールの leanchecker による再検査も成功した。[対象のハッシュ](partial/evidence/isolated-checks.json) と [再現方法](partial/README.md) を参照。祖先の証明を含めた上流の一括検査は未完了である。
+
 [Joint63](integration/Joint63.lean) の snapshot63 は両親命題の連言を、正方形42組と21組、長方形の OutsideSplit と正の商の容量超過の場合に帰着する同値式である。Lean と leanchecker の検査が成功した。[63組の表](finite/pending63.csv) には元の107組および66組での位置も残した。3つの格子で解消したのは (9,217)、(11,441)、(13,781) の3組である。これらは元の添字を0から数えた場合の62、81、95にあたる。再現には `OPENBLAS_NUM_THREADS=1 python3 -B verify.py joint63 --kernel` を使う。検査対象の入口は1つだが、依存する検算データは標準のファイル上限を超える。
 
 [FillLabels](integration/FillLabels.lean) は右の点と左の点が一致することと、両者が指定された同一の共有ラベルに対応することとの同値を示す。[PairLabels](integration/PairLabels.lean) はこれと補間を合わせ、[PairedRepair](integration/PairedRepair.lean) は右の実現と左の補間の節点をそろえた。いずれも Lean と leanchecker で検査した。各追加行列は自分の列だけを使う。まだ左側の射影を実際の因子として実現し、共有ラベルのテストと両立させて、元の接空間の主張に移す必要がある。再現には `python3 -B verify.py paired --kernel` を使う。
@@ -22,7 +24,9 @@
 
 [ActualPaths](integration/ActualPaths.lean) の path_realization は、原稿第5節の経路長を可変のまま、同一の節点の組に対して左側の補間と右側の実現を同時に与える。block_entry は第3節で使った各 pair の成分を照合する。[MatrixShift](integration/MatrixShift.lean) の shift_selector と matrix_terminal から、右の初期列と1回目のシフトが2つのセレクタに一致し、長さ t+1 の列の先頭に t+2 回のシフトを作用させると自由に指定した終端列を得ることが従う。これらを three_term で合わせた。再現は `python3 -B verify.py actualpaths --kernel` で行う。
 
-ここでの階数の下界は pathBase + pathExtra の階数である。既に示した抽象的な最大階数の定理と結ぶには、選んだ終端と追加列が基底上で第4節の補正を与えることを確認する必要がある。さらに共有ラベルの対角条件を含む元の因子の構成と有限格子上への移行が残る。
+[ChosenEndpoints](integration/ChosenEndpoints.lean) は補正を指定した端点の集合 U に制限する。端点ごとに使う補助ラベルは1個であり、残りでは0個である。one_count と end_assignment によって容量と補正行列を同じ U から計算できる。再現には `python3 -B verify.py chosen --kernel` を使う。
+
+[EndpointAction](integration/EndpointAction.lean) の donor_action で、長さ t と t+1 の組から来る核ベクトルにこの補正を作用させると第4節の deltaBlock と符号まで一致することを示した。再現には `python3 -B verify.py endpoints --kernel` を使う。pathBase + pathExtra の階数を求めるには、全ての経路対にわたって核と余核の座標をそろえ、最大階数の定理と結ぶ必要がある。さらに共有ラベルの対角条件を含む元の因子の構成と有限格子上への移行が残る。
 
 [非平衡鎖の原証明](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) 第6節は、[狭い帯への帰着](../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md) と以前の補題を使って全範囲を扱う。原稿の依存関係をたどるには、[RectOpen](base/RectOpen.lean)、[実際の極の行列](base/ActualCauchy.lean)、[左側の補間](base/FreeSlots.lean)、[フーリエによる階数](current/FourierRepair.lean) の順に参照する。旧版での残件との同値は [TwinWidth.exact_iff](base/TwinResult.lean) にある。
 
@@ -189,3 +193,8 @@ python3 -B records/integration/recheck.py .h2-build
 [元の係数を使う生成手順](finite/cross_words.py) は以前の HeadCoreAnchor13_23Input から交差部分の係数を取り出す。添字対の順序を区別するため8群から56個の52次正方行列が得られる。[CrossWords](integration/CrossWords.lean) の fastTest_sound は、成分が指定した整数式に一致する行列に対し、行ごとの整数計算から有限体上の正しい積を得る。56組の整数計算は `OPENBLAS_NUM_THREADS=1 python3 -B verify.py wordchecks --kernel` で再現できる。元の行列の添字との対応づけは別に検査する。
 
 [局所部分の検算](finite/local_products.py) は8つの471行1053列の行列をそれぞれ境界416列と共通637列に分ける。境界に対する左逆 U と、境界を消す55行の V を取り、共通部分に V を作用させて R を作る。共通の459行と R を重ねた899行637列に対する左逆が Z である。外部で行った積の検査の出力は [local_products.json](records/integration/local_products.json) に記録した。再現するには、同じ作業ディレクトリで verify.py の emit を実行後、`OPENBLAS_NUM_THREADS=1 python3 -B finite/local_products.py .h2-build` を使う。[RectProduct](integration/RectProduct.lean) で長方行列の積を検査する規則は Lean で検証した。個々の U, V, R, Z を使った積についてはこの外部検査だけでは証明としない。
+
+[ProductBridge](integration/ProductBridge.lean) の packed_cross は元の crossMatrix の成分を計算用の整数式と照合する。packed_unit はその一致と全行の積の等式を使って、複素数上の可逆性を導く。local_by_products は境界と共通部分を含む局所系の核がゼロになるための4種類の積を明示する。これらの定理の再検査には `python3 -B verify.py products --kernel` を使う。
+[データ生成の試験](test_products.py) は `OPENBLAS_NUM_THREADS=1 python3 -B test_products.py .h2-build` で実行する。8個の局所行列と共通行列について、生成順とは別に添字を列挙して各係数を比較し、保存した積の証人のダイジェストも照合する。
+
+CrossVerified は元の pure 配列の3,224成分を digits の値と全件照合した上で、交差部分の全56行列について複素数上の可逆性を示す。原稿は [cross_words.py](finite/cross_words.py) で生成する。all_cross の [公理検査](records/integration/CrossVerified.txt) は許可された3公理のみである。再現には `OPENBLAS_NUM_THREADS=1 python3 -B verify.py crossverified --kernel` を使う。

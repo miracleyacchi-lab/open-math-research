@@ -1,0 +1,49 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "flags": [
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "scope": "Definition-only imports and official guards. Static upstream checks on four candidate files. No full ancestor build or upstream acceptance claimed.",
+  "guards": 4,
+  "modules": {
+    "UpBoth": {
+      "source_sha256": "c76bf2daa3859c4e6792b3e11b430630525db41cf458c2a754b621c4e4eab3ab",
+      "olean_sha256": "6d71dd476befe0185ff7eeafc817906cac4b6c2999c4bb109d8489c77754c377",
+      "lean": true,
+      "leanchecker": true
+    },
+    "BothReductions": {
+      "source_sha256": "141b60bc03a86b4bea17104cf308751939a56cee3f52205d899d417f38b3e7a0",
+      "olean_sha256": "565b4c64a6c5ff3d8dcae762ac2b6fcd381df79fd853698cb554aea04c7b7c76",
+      "lean": true,
+      "leanchecker": true
+    },
+    "Flatsq": {
+      "source_sha256": "4800d8ffd3cf5bc8e37fbeacb3ff6ea732d84f0ca8a7cf020525498f2bc38b12",
+      "olean_sha256": "97d0f5f524fd1c5d62dafd04f66170759548911cc0f690a3fd5bf1a774800891",
+      "lean": true,
+      "leanchecker": true
+    },
+    "Flatrc": {
+      "source_sha256": "ffd838e9a1916116bd3bb20e949360ee7b2871dbfbd1dab48af65b45922f0e7f",
+      "olean_sha256": "9d3fe2e2226cad0be6af84e2f738421b835ca187d821c303a9117593f54a0ebb",
+      "lean": true,
+      "leanchecker": true
+    },
+    "Exactsq": {
+      "source_sha256": "0b1bfd0e4fe9ace119f4c9a60e981ab4ae8a0c0a6d40bb6c57011c147c3b2129",
+      "olean_sha256": "115c40ffd644de14447f66dcb535c358273e85a53ca3134917796b3eef1631d3",
+      "lean": true,
+      "leanchecker": true
+    },
+    "Exactrc": {
+      "source_sha256": "8387ceffb49e7bdc1e6eb5ac6b1e320b933e4e320e5e3682e021036a9cdf6ffd",
+      "olean_sha256": "07bad00f27bf4e6b469ca32f48d7646dba80e9393a0767cdd72f4b1aa8aa7ada",
+      "lean": true,
+      "leanchecker": true
+    }
+  }
+}

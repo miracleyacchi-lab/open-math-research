@@ -17,7 +17,9 @@ def check():
  args.add_argument('checkout',nargs='?',type=Path)
  args.add_argument('--lean',action='store_true')
  args.add_argument('--isolated',action='store_true',help='Replay literal H2 definitions, proof bodies and statement guards using Lean in LEAN_PATH')
+ args.add_argument('--kernel',action='store_true',help='Also run leanchecker on all six definition-only modules in the isolated run')
  opts=args.parse_args()
+ if opts.kernel: opts.isolated=True
  doc=json.loads((base/'evidence'/'manifest.json').read_text())
  for p,sha in doc['submission'].items():
   require(blob(base/p)==sha,'Source hash mismatch: '+p)
@@ -56,7 +58,11 @@ def check():
     if module!='UpBoth':
      (stage/'report').write_text(proc.stdout)
      subprocess.run([sys.executable,str(base.parent/'audit.py'),fn,'report'],cwd=stage,check=True)
-   print('ISOLATED_OK (definition-only parent imports)')
+   print('ISOLATED_OK (definition-only parent imports)',flush=True)
+   if opts.kernel:
+    for module in ['UpBoth','BothReductions','Flatsq','Flatrc','Exactsq','Exactrc']:
+     subprocess.run(['leanchecker',module],cwd=stage,env=env,check=True)
+     print('REPLAY_OK',module,flush=True)
  if not opts.checkout:
   require(not opts.lean,'Provide an upstream checkout to run the upstream checker')
   return

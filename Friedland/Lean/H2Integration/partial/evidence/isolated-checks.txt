@@ -1,0 +1,47 @@
+SOURCE_OK reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R2.lean
+RECORDED_LINT_OK rc-reductions 3
+SOURCE_OK proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R2.H1.lean
+RECORDED_LINT_OK rc-proofs 4
+SOURCE_OK reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R2.lean
+RECORDED_LINT_OK sq-reductions 4
+SOURCE_OK proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R2.H1.lean
+RECORDED_LINT_OK sq-proofs 5
+
+OMA guard: ok
+'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R2.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OMA guard: ok
+'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1_H2_R2.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Audited 2 declarations in BothReductions.lean
+OMA guard: ok
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Audited 1 declarations in Flatsq.lean
+Try this:
+  [apply] abel_nf
+OMA guard: ok
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Audited 1 declarations in Flatrc.lean
+'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R2.remaining_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Audited 1 declarations in Exactsq.lean
+'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1_H2_R2.remaining_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Audited 1 declarations in Exactrc.lean
+check times: lint=0.13 total=0.13
+ISOLATED_OK (definition-only parent imports)
+leanchecker UpBoth OK
+leanchecker BothReductions OK
+leanchecker Flatsq OK
+leanchecker Flatrc OK
+leanchecker Exactsq OK
+leanchecker Exactrc OK
