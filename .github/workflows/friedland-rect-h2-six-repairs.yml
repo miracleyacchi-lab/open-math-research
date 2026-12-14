@@ -1,0 +1,145 @@
+name: Rectangular H2 six targeted repairs
+on:
+  push:
+    branches: [friedland-h2-official-first-steps-20261214]
+    paths:
+      - '.github/workflows/friedland-rect-h2-six-repairs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: friedland-rect-h2-six-repairs
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            Friedland/Lean/H2Integration/partial
+            Friedland/Lean/H2Integration/rectangular
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49298080618
+          name: rect-h2-complete-1
+          path: ${{ runner.temp }}/rect-original
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49290586464
+          name: h2-first-steps-rectangular-1
+          path: ${{ runner.temp }}/rect-upstream
+      - name: Patch only rejected proof slices, independently check each
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib, json, os, pathlib, shutil, subprocess
+          P=pathlib.Path
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def blob(b): return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
+          def need(x,msg):
+              if not x: raise RuntimeError(msg)
+          prefix='proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R2.'
+          patches={
+              'H2.R1.H2.R1.H3.R1.H2.lean':('16eac01f8b4b64c803c9bc2545e3e5f89854682b149115904b6cef0ac76632e8',[(10527,10532),(10411,10419),(10395,10404),(9457,9468),(9438,9448)],8483,'a57e0bb568d9f1ca1010de9fe93edfa39f1596779ad683217562668155c80735'),
+              'H3.R1.H2.R1.H2.lean':('0dc5eaf8a9ef17de2f3c30e5397a6cd6d039af7423749048cf919d0f254dca16',[(6628,6629)],None,'787c2dc3d011960957409661961841e941b86041a5f8010e8872cc952fc8cb36'),
+              'H2.R1.H1.R1.H3.lean':('bd10fb007de183ddbe57229f079644cd4d0b21df8ec59513e4ee73ec5d841d6b',[(6400,6401)],None,'a6cbc31fb77b0dd34809cf17afcbd4f367cdf186a110c1a5972d64ae15f42ab9'),
+              'H3.R1.H2.R1.H3.lean':('9056ba0bccffd80368240f23ae026206f2b35dc58694824308b7dd098751d527',[(6628,6629)],None,'f4a08a937d1a80340d69ae95777772d100e1b182897985d78deb21b61ae4dabb'),
+              'H2.R1.H2.R1.H3.R1.H1.lean':('378310fc741238a503af0ecfc7d0590232e9d2307496396fe0a851d632f14900',[(6202,6207),(6166,6167)],None,'4e395527be3f828b1d446e2cd511ee7d64cded4a67f9ef51f6af39274b719228'),
+              'H3.R1.H1.R1.H3.lean':('1ef61d7440d1f774f3bb5d6e1a084c1981dd7df0fa0ea118d66e8a5543cc759f',[(6400,6401)],None,'e47f325355e05b1ccb3b0e302b3f75f465548cbf43b0df4104408419a8c2196d'),
+          }
+          fc=P.cwd()
+          need(subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()=='9097e2f90e66d2f6244209cb1c07f7120d17ec53','wrong FC pin')
+          for n in ('lean-toolchain','lake-manifest.json'):
+              need((fc/n).read_bytes()==subprocess.check_output(['git','show','HEAD:'+n]),'modified '+n)
+          base=fc/'candidate/Friedland/Lean/H2Integration'
+          manifest=base/'partial/evidence/manifest.json'
+          need(blob(manifest.read_bytes())=='4a370d104ed7be5acc199dc300e1f9c2bb4a265a','changed manifest')
+          m=json.loads(manifest.read_bytes())
+          t=P(os.environ['RUNNER_TEMP'])
+          original=t/'rect-original'
+          upstream=t/'rect-upstream/stage'
+          out=t/'rect-six-repairs';out.mkdir()
+          stage=out/'stage';stage.mkdir()
+          route=json.loads((original/'drafts/route.json').read_bytes())
+          need(route==json.loads((base/'rectangular/route.json').read_bytes()),'route differs')
+          files=route['files']
+          need(len(files)==26,'wrong route count')
+          old={}
+          for p in (original/'receipts').glob('*.json'):
+              d=json.loads(p.read_bytes());v=d['result'];name=d['file']
+              need(name in files and name not in old,'duplicate or unknown receipt')
+              need(v.get('file')==name,'wrong receipt target')
+              need(d['hash']==sha(json.dumps(v,sort_keys=True,separators=(',',':')).encode()),'receipt hash')
+              old[name]=d
+          need(set(old)==set(files),'missing receipts')
+          passed={n for n,d in old.items() if d['status']==0 and d['result'].get('verdict')=='accepted'}
+          failed={prefix+k for k in patches}
+          need(len(passed)==20 and set(files)-passed==failed,'unexpected failed set')
+          for n,h in m['official_inputs'].items():
+              b=(upstream/n).read_bytes();need(blob(b)==h,'changed upstream '+n)
+              p=stage/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+          for n,r in files.items():
+              b=(original/'drafts'/n).read_bytes()
+              need(sha(b)==r['sha256'] and len(b)==r['bytes'],'changed original '+n)
+              p=stage/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+          env=dict(os.environ,OMA_FC=str(fc),OMA_LINT_MERGED='1',LEAN_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+          for k in ('OMA_FC_TEMPLATE','OMA_FC_SHARED_SOURCES','LEAN_PATH'):env.pop(k,None)
+          version=subprocess.check_output(['lean','--version'],text=True,env=env).strip()
+          need('version 4.33.1,' in version,'wrong Lean')
+          result={'original_run':49298080618,'unchanged_accepted':sorted(passed),'lean':version,'checks':{}}
+          shutil.copytree(original/'receipts',out/'original_receipts')
+          for suffix,(h,cuts,insert,newhash) in patches.items():
+              n=prefix+suffix;p=stage/n;b=p.read_bytes()
+              need(sha(b)==h,'patch source mismatch '+n)
+              s=b.decode().splitlines(keepends=True)
+              for a,z in sorted(cuts,reverse=True):del s[a-1:z]
+              if insert:
+                  need(s[insert-1].strip()=='apply hd.map_nhds_eq_of_surj','complete-space patch anchor')
+                  s.insert(insert-1,'  letI : CompleteSpace (Space B) := FiniteDimensional.complete ℂ (Space B)\n')
+              q=''.join(s).encode()
+              need(sha(q)==newhash and len(q)<=512*1024,'patch hash or size mismatch')
+              need([l for l in q.decode().splitlines() if 'theorem OMA.solution' in l]==[l for l in b.decode().splitlines() if 'theorem OMA.solution' in l],'target header changed')
+              p.write_bytes(q)
+              vpath=out/('verdict-'+suffix+'.json')
+              log=out/('checker-'+suffix+'.log')
+              with log.open('w') as f:
+                  r=subprocess.run(['bash','tools/check.sh',n,str(vpath)],cwd=stage,env=env,stdout=f,stderr=subprocess.STDOUT)
+              try:v=json.loads(vpath.read_bytes())
+              except (OSError,ValueError):v={}
+              ok=r.returncode==0 and v.get('file')==n and v.get('ok') is True and not v.get('errors') and v.get('verdict')=='accepted'
+              result['checks'][n]={'old_sha256':h,'new_sha256':newhash,'accepted':ok,'returncode':r.returncode,'verdict':v,'log_sha256':sha(log.read_bytes())}
+              (out/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
+              print(n,'PASS' if ok else 'FAIL',flush=True)
+              if not ok:print(v.get('log',log.read_text(errors='replace'))[-12000:],flush=True)
+          count=sum(r['accepted'] for r in result['checks'].values())
+          print('Previously accepted 20; new repairs accepted',count,'of 6',flush=True)
+          raise SystemExit(0 if count==6 else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rectangular-h2-six-repairs-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rect-six-repairs/
+          if-no-files-found: warn
+          retention-days: 30
