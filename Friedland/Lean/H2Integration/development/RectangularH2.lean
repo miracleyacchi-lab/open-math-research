@@ -1372,7 +1372,9 @@ theorem sample_open (x:N→ℂ) (lam:Fin w→ℂ)
     rw [Matrix.map_mul,hJ,← Matrix.mul_smul]
     congr 1
     ext r p
-    simp only [W,Matrix.map_apply,map_mul,eval_C]
+    change eval y (C ((-1:ℂ)^r.1.val*lam p.1^(3*r.1.val))*
+      (E.adjugate*B p.1) (lastIndex S r.2) p.2)=_
+    rw [map_mul,eval_C]
     have hh:=congrArg (fun Q:Matrix N (Fin a) ℂ => Q (lastIndex S r.2) p.2) (hB p.1)
     simp only [Matrix.map_apply] at hh
     rw [hh]

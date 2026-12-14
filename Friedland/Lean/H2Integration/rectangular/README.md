@@ -1,0 +1,27 @@
+# 長方形 H2 の検査範囲
+
+対象は `Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2`。正方形 H2 には別の提出ファイルが必要である。
+
+## 研究版と提出版
+
+分割済みの研究版では元のラベルの一致を対角検査に変換し、残余空間上で読み取り行列を動かす。右側で使う共有極は左側でも同じ値を使い、左の係数は極によらず一組に固定する。
+
+- [長方形の既存原稿](../../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md) の第2節に対応するのが `terminal_table`、`model_inverse`、`sample_open`、`prescribe_all` である。左の階数条件と補間を同じ重みで成立させる。
+- [StructuredResponse](../integration/StructuredResponse.lean) は第3節の二つの向きについて補間に使える極の本数と応答の階数を同時に扱う。
+- `motion_lift` で対角検査の核に制限した単射性と積み重ねた行列の階数を両立させる。`opposite_done` から `rectangular_h2` までが親への接続である。
+- [StripComplete](../integration/StripComplete.lean) の `liftRemaining` と [ExtraComplete](../integration/ExtraComplete.lean) の `extra_done` はここでも再使用する。
+
+固有の各モジュールについて [記録](../records/integration/checked.json) の Lean と leanchecker を区別する。上流から転記した親定義で検証した研究版の記録は、本来の import に対する公式判定とは独立である。
+
+## 提出用のサイズ検査
+
+[生成スクリプト](assemble_parent.py) は研究版の依存順でまとめ、ローカル記法を展開し、親に必要な import と `OMA.solution` を付ける。対象の版を用意した環境では H2Integration をカレントディレクトリとして次のように使う。
+
+```bash
+python3 -B verify.py plan --sparse-grid --build /tmp/friedland-build
+python3 -B rectangular/assemble_parent.py /tmp/friedland-build /tmp/rectangular-only --upstream /path/to/open-math-agents
+```
+
+[記録](rectangular_parent.json) のとおり現行の単一ファイルは 512 KiB を超える。ツールの終了値 1 はサイズ段階での却下を表す。変換後の原稿には未検証の部分があり、公式チェッカーによる Lean 合格を意味しない。
+
+[親の分割候補](../partial/reductions/) の長方形 R2 のうち、正の商の子 R2.H3 に対する [追加分割](reductions/) では、左の長い群の数を a、短い群の数を g として 4g ≤ 3a と 3a < 4g に分ける。[静的検査](positive_split.json) には同じ R2 を配置した。子の証明の合格、上流へのマージ、親の受理は含まれない。
