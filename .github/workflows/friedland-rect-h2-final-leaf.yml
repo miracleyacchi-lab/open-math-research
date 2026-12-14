@@ -1,0 +1,91 @@
+name: Rectangular H2 final leaf repair
+on:
+  push:
+    branches: [friedland-h2-official-first-steps-20261214]
+    paths: ['.github/workflows/friedland-rect-h2-final-leaf.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: friedland-rect-h2-final-leaf
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49306223069
+          name: rectangular-h2-six-repairs-1
+          path: ${{ runner.temp }}/prior
+      - name: Verify only remaining leaf using explicit complete-space instances
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD" OMA_LINT_MERGED=1 LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+          unset OMA_FC_TEMPLATE OMA_FC_SHARED_SOURCES LEAN_PATH
+          python3 -B - <<'PY'
+          import hashlib,json,os,pathlib,shutil,subprocess
+          P=pathlib.Path
+          t=P(os.environ['RUNNER_TEMP'])
+          prior=t/'prior'
+          out=t/'final-leaf'
+          out.mkdir()
+          stage=out/'stage'
+          shutil.copytree(prior/'stage',stage)
+          receipt=json.loads((prior/'receipt.json').read_bytes())
+          checks=receipt['checks']
+          assert len(receipt['unchanged_accepted'])==20 and len(checks)==6
+          failed=[n for n,v in checks.items() if not v['accepted']]
+          assert len(failed)==1 and failed[0].endswith('H2.R1.H2.R1.H3.R1.H2.lean')
+          n=failed[0]
+          p=stage/n
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          raw=p.read_bytes()
+          assert sha(raw)==checks[n]['new_sha256']=='a57e0bb568d9f1ca1010de9fe93edfa39f1596779ad683217562668155c80735'
+          for k,v in checks.items():
+              assert sha((stage/k).read_bytes())==v['new_sha256']
+          for rp in (prior/'original_receipts').glob('*.json'):
+              r=json.loads(rp.read_bytes())
+              if r['file'] in receipt['unchanged_accepted']:
+                  assert r['status']==0 and r['result']['verdict']=='accepted'
+          old='  letI : CompleteSpace (Space B) := FiniteDimensional.complete ℂ (Space B)\n  apply hd.map_nhds_eq_of_surj\n  apply LinearMap.range_eq_top.mpr'
+          new='  have hcE : CompleteSpace (Space B) := FiniteDimensional.complete ℂ (Space B)\n  have hcF : CompleteSpace (Mat B × Mat B) := FiniteDimensional.complete ℂ (Mat B × Mat B)\n  apply (@HasStrictFDerivAt.map_nhds_eq_of_surj ℂ _ (Space B) _ _ (Mat B × Mat B) _ _ hcE hcF _ _ p hd)\n  apply LinearMap.range_eq_top.mpr'
+          s=raw.decode()
+          assert s.count(old)==1
+          q=s.replace(old,new)
+          assert len(q.encode())<=512*1024
+          p.write_text(q)
+          assert [l for l in q.splitlines() if 'theorem OMA.solution' in l]==[l for l in s.splitlines() if 'theorem OMA.solution' in l]
+          subprocess.run(['lean','--version'],check=True)
+          v=out/'verdict.json'
+          proc=subprocess.run(['bash','tools/check.sh',n,str(v)],cwd=stage)
+          d=json.loads(v.read_bytes()) if v.exists() else {}
+          ok=proc.returncode==0 and d.get('file')==n and d.get('ok') is True and not d.get('errors') and d.get('verdict')=='accepted'
+          record={'file':n,'old_sha256':sha(raw),'new_sha256':sha(p.read_bytes()),'accepted':ok,'returncode':proc.returncode,'verdict':d,'prior_run':49306223069}
+          (out/'receipt.json').write_text(json.dumps(record,indent=2)+'\n')
+          print(json.dumps(record,ensure_ascii=False),flush=True)
+          raise SystemExit(0 if ok else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rectangular-h2-final-leaf-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/final-leaf/
+          retention-days: 30
