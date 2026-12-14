@@ -4,7 +4,7 @@ This uses the research import BothReductions and cannot confer official
 acceptance. A failed parent never authorizes a dependent test.
 """
 from pathlib import Path
-import argparse,json,hashlib,re,subprocess,os,sys
+import argparse,json,hashlib,re,subprocess,os,sys,fcntl
 HERE=Path(__file__).resolve().parent
 FLAGS=['-j1','-DElab.async=false','-DautoImplicit=false','-DrelaxedAutoImplicit=false','-DwarningAsError=true']
 
@@ -22,6 +22,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('work','drafts','out'):p.add_argument(k,type=Path)
     p.add_argument('--proofs',action='store_true')
+    p.add_argument('--lock',type=Path,help='Serialize each Lean job with other memory-intensive checks')
     p.add_argument('--only',help='Select one proof path or unambiguous suffix, and its reductions')
     a=p.parse_args()
     d=a.out.resolve()
@@ -91,22 +92,24 @@ def main():
             records[path]=saved
             print('Reused',path,flush=True)
             return
-        f.write_text(raw)
-        print('Lean',path,flush=True)
-        with log.open('w') as out:
-            subprocess.run(['lean',*FLAGS,'-o',o.name,f.name],cwd=d,env=env,check=True,stdout=out,stderr=subprocess.STDOUT)
-        text=log.read_text()
-        if text.count('OMA guard: ok')!=1 or "'"+theorem+"' depends on axioms:" not in text:raise ValueError(text[-500:])
-        subprocess.run([sys.executable,'-B',str(HERE.parent/'audit.py'),str(f),str(log)],check=True)
-        print('Kernel',path,flush=True)
-        with replay.open('w') as out:
-            subprocess.run(['leanchecker',key],cwd=d,env=env,check=True,stdout=out,stderr=subprocess.STDOUT)
-        rec=dict(**sig,object=digest(o),log=digest(log),replay=digest(replay),axioms=text.strip())
-        if digest(f)!=sig['test'] or digest(a.drafts/path)!=sig['source']:raise ValueError('Input changed')
-        save(ok,rec)
-        records[path]=rec
-        save(output,dict(**settings,tests=records))
-        print('Verified',path,flush=True)
+        with (a.lock or d/'step.lock').open('a+') as mutex:
+            fcntl.flock(mutex,fcntl.LOCK_EX)
+            f.write_text(raw)
+            print('Lean',path,flush=True)
+            with log.open('w') as out:
+                subprocess.run(['lean',*FLAGS,'-o',o.name,f.name],cwd=d,env=env,check=True,stdout=out,stderr=subprocess.STDOUT)
+            text=log.read_text()
+            if text.count('OMA guard: ok')!=1 or "'"+theorem+"' depends on axioms:" not in text:raise ValueError(text[-500:])
+            subprocess.run([sys.executable,'-B',str(HERE.parent/'audit.py'),str(f),str(log)],check=True)
+            print('Kernel',path,flush=True)
+            with replay.open('w') as out:
+                subprocess.run(['leanchecker',key],cwd=d,env=env,check=True,stdout=out,stderr=subprocess.STDOUT)
+            rec=dict(**sig,object=digest(o),log=digest(log),replay=digest(replay),axioms=text.strip())
+            if digest(f)!=sig['test'] or digest(a.drafts/path)!=sig['source']:raise ValueError('Input changed')
+            save(ok,rec)
+            records[path]=rec
+            save(output,dict(**settings,tests=records))
+            print('Verified',path,flush=True)
     if a.only:
         path,=[f for f in files if f.endswith(a.only)]
         visit(path)

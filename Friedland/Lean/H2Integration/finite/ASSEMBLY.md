@@ -93,3 +93,14 @@ python3 -B finite/audit_sparse_upgrade.py "$R" "$ROWS" "$OUT/extra"
 [PanelWalk.lean](../integration/PanelWalk.lean) はラベルと対応する二つの行を同時に読み取り、任意の有限添字に同じ述語が成り立つことを導く。既定値も `Array` の元の式に合わせる。`PanelWalk` をビルドし、`group_cases.py` に `--walk` を付けて新規の組に適用する。検査済みの組は保存したソースに応じて元の生成方法を用いる。途中で leanchecker が終了した場合、`*.elaborated.json` の各ハッシュが一致したときだけ、公理監査をやり直した上でカーネル検査を再開する。`*.group.json` はカーネルの検査まで成功した場合に限り作る。
 
 共通依存のうち Lean 環境での再検査しか記録されていないものは、[replay_panel.py](../records/integration/replay_panel.py) を使って標準の leanchecker で再検査できる。`--plan` は対象を列挙する。実行時はソース、オブジェクト、Lean の版、呼び出した対象名と出力を照合する。バッチで一件でも失敗した場合はそのバッチを合格として記録しない。
+
+### 数値検査の完了に合わせて組を検査する
+
+[ready_cases.py](ready_cases.py) は各組に必要な直接の数値入力を、実ファイルとハッシュの照合を通った検査記録に結び付ける。パネルを含む組の検査が完了したもの、数値検査だけが完了したもの、数値の未完了分があるものを区別する。
+
+```bash
+python3 -B finite/ready_cases.py "$WORK" "$ROWS" "$OUT/ready.json"
+python3 -B finite/ready_cases.py "$WORK" "$ROWS" "$OUT/ready.json" --run --lock "$WORK/arithmetic.lock"
+```
+
+1つ目は検証可能な組を列挙するだけである。2つ目は検証可能な組を調べて、パネル、重み、結合を検査する。並行実行で既に他の組に割り当てているものは `--reserve` で指定する。実行する組数は `--max-cases` で指定できる。未処理の組が残るときは終了コード1になる。61組の記録があれば最終接続を検査する。ここで作る進行表は提出証拠には使わず、`group_audit.py --require-all` と公式チェッカーを別途実行する。

@@ -1,0 +1,53 @@
+{
+  "mode": "isolated research imports",
+  "official_acceptance": false,
+  "base": {
+    "UpBoth": "6d71dd476befe0185ff7eeafc817906cac4b6c2999c4bb109d8489c77754c377",
+    "BothReductions": "565b4c64a6c5ff3d8dcae762ac2b6fcd381df79fd853698cb554aea04c7b7c76"
+  },
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "flags": [
+    "-j1",
+    "-DElab.async=false",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-DwarningAsError=true"
+  ],
+  "tests": {
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R2.lean": {
+      "module": "BothReductions",
+      "source": "4f57bf33fad1b0ea81200723356f1613fc58911872cb0ea7d82bc0ef1278a08b",
+      "object": "565b4c64a6c5ff3d8dcae762ac2b6fcd381df79fd853698cb554aea04c7b7c76",
+      "log": "00a6faba56ed4a43641e1d903d581eb640a51a8185738be6824a8264bcda3c14",
+      "reused_root": true
+    },
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R2.H2.R1.lean": {
+      "mode": "isolated research imports",
+      "official_acceptance": false,
+      "base": {
+        "UpBoth": "6d71dd476befe0185ff7eeafc817906cac4b6c2999c4bb109d8489c77754c377",
+        "BothReductions": "565b4c64a6c5ff3d8dcae762ac2b6fcd381df79fd853698cb554aea04c7b7c76"
+      },
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "flags": [
+        "-j1",
+        "-DElab.async=false",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DwarningAsError=true"
+      ],
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R2.H2.R1.lean",
+      "chain": "831e78ed106f93e80c59cfa741d23246b82ee21df52b30a797f76ea919a7da5a",
+      "module": "DevRect1b8a45e5a20c38",
+      "source": "215f170910e89b89c915f65b7ae50ed71f5fdb2924db1fd06fbb6741e8c994bf",
+      "test": "6dc88cd9e54129de9f13d65878c6b372959f6e75e2ec262457afa11b68bd26fe",
+      "parent": "565b4c64a6c5ff3d8dcae762ac2b6fcd381df79fd853698cb554aea04c7b7c76",
+      "theorem": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1_H2_R2_H2_R1.main",
+      "target": "OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1_H2_R2.H2",
+      "object": "4387ab6156cd3afe145121d7fc63c80a1272787ab51d746e75652952c5531e55",
+      "log": "4293e90493ede50dce2bd42c9bb5cee5c7b70e4f140be3052e0cfa9152f07bb0",
+      "replay": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "axioms": "OMA guard: ok\n'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1_H2_R2_H2_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "blobs": {
+    "data/catalog.json": "10e6e697b302cac7a54d10e514cf5295230a034a",
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.lean": "9db47a73a371230a4a82175a6afa8d45ca6c8ddc",
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.lean": "bc73a94c5ea4f7cc354ad490763be63b21276e26",
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.lean": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean": "673c04b5d83642f872bcde896424ac50edd7ae1e",
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean": "34ef7941b6dc9418c877acd25fef135c4b446715",
+    "tools/check.sh": "864d75360e4a66aa0722620cab84810742953221",
+    "tools/lint.py": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5",
+    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b"
+  },
+  "cap_kib": 512,
+  "matching_inputs": 11,
+  "official_acceptance": false,
+  "partial_static": [
+    {
+      "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R2.lean",
+      "ok": true
+    },
+    {
+      "file": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R2.lean",
+      "ok": true
+    },
+    {
+      "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R2.H1.lean",
+      "ok": true
+    },
+    {
+      "file": "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R2.H1.lean",
+      "ok": true
+    }
+  ],
+  "proof_size_exceptions": {
+    "blob": "6b81caa744f8df65222a8262aace22bb90e7dd09",
+    "path": "tools/large_proofs.txt"
+  },
+  "rectangular_static": {
+    "proofs": 18,
+    "reductions": 8,
+    "route_sha256": "85cb2ee729f7a04735c21ddeae70a50e15eba0dd5eaf24e181ec2457879f2262",
+    "verified": true
+  },
+  "reference": "4a1e3de93ad59298bf613d82bd2a2cd660dd66c1",
+  "research_check_only": true,
+  "targets": [
+    "TARGET_MATCH OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1.H2 b5a80098660567c51be352aa45f505d835cdc7f9996a7c869fd2a68fc65389a4",
+    "TARGET_MATCH OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1.H2 0f7625db6b35a9a094dd82e530642665ddeb04b3152aa72fb785004e5f7bfd9f"
+  ],
+  "upstream": "e6d6bdd5e03b1dc794d283491699979cb7b8e8f6"
+}
