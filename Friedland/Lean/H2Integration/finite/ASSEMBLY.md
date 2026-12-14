@@ -117,22 +117,20 @@ python3 -B finite/ready_cases.py "$WORK" "$NUMBERS" "$RESULTS/queue.json" --run 
 
 最初の2行は原稿の比較だけを行う。3行目が計算の済んだ組を検証する。1組でも足りなければ親定理の完成を記録しない。従来の原稿を使って検証した組については、区間分割版の検証に成功したという意味を持たない。
 
-### 列分割で証明した表の再利用
+### 列分割と4項のまとめ読み
 
-標準の数値作業ディレクトリを上書きせず、列分割で検証済みの数値命題だけを差し替えた参照用ディレクトリを作れる。ORIGINALS は number_sources.json に一致する元の数値原稿、BANDS は列分割版を検証した場所、WORK は検査済み一般補題のある場所。列分割版は元のファイル名と同じ名前で出力する。以下の最初の処理は、空の BANDS へ初めて原稿を展開するときだけ使う。
+標準の数値作業ディレクトリを保存したまま、列分割または4項のまとめ読みで検証済みの数値命題だけを差し替えた参照用ディレクトリを作れる。ORIGINALS は number_sources.json に一致する元の数値原稿、BANDS は別方式を検証する場所、WORK は検査済み一般補題のある場所とする。別方式でも元のファイル名と同じ名前を使う。
 
-```bash
-for name in Product15_26_0_center Unit14_26_last; do
-  python3 -B finite/column_bands.py "$ORIGINALS/$name.lean" "$BANDS"
-done
-```
+[ChunkDot](../integration/ChunkDot.lean) の run_eq では、右辺のリストを4要素ずつ取り出し、左辺の10ビットの桁を4個読み、残りを40ビットずらして再帰する。任意の開始位置と末尾の長さ0、1、2、3を含めて LinearDot.run と一致する。各表の x.size と積の内側の次元の一致は証明書内で検証する。各行区間の検査を Interval.glue で結合し、従来と同じ check または productCheck に戻す。
 
-各モジュールは指定の Lean 版と厳格な設定で検証し、audit.py で公理を監査し、leanchecker --verbose の対象名と終了値を確認する。成功した場合に限り、通常の数値検証と同じ順で .lean、.olean、.log の SHA-256 を .ok に記録する。以下のコマンドは各記録を照合した後でだけ利用する。
+以下は [採用する別証明の記録](../records/integration/square_groups/band_receipts.json) を使う。引数なしの選択は、記録済みの全対象を記録された方式で検査する。新規の対象だけを処理するときは --chunks または --bands に続けてモジュール名を指定できる。--emit-only は検証しない。
 
 ```bash
+python3 -B finite/verify_variants.py "$ORIGINALS" "$BANDS" --helpers "$NUMBERS" "$WORK" --results "$RESULTS/variants.json"
+cmp "$RESULTS/variants.json" records/integration/square_groups/band_receipts.json
 python3 -B finite/band_union.py "$ORIGINALS" "$NUMBERS" "$BANDS" "$MIXED" --helpers "$BANDS" "$NUMBERS" "$WORK"
 cmp "$MIXED/catalog/combined.json" records/integration/square_groups/combined.json
 python3 -B finite/group_audit.py "$WORK" "$MIXED/numbers" "$RESULTS/cases.json" --mixed "$MIXED/catalog"
 ```
 
-既存の組に含まれる検証済みモジュールは維持し、元の原稿、列分割後の原稿、検査済みの依存と対象、個々の公理出力および再検査のハッシュを確認する。別の Lean 生成物を新たに検証した場合はローカルで新しい記録を作り、異なるハッシュの成功記録を流用しない。
+対象のファイルを再生成してバイト単位で比較し、Lean のフラグ、補題のソースとオブジェクト、型検査の生成物、公理のログ、leanchecker の対象を確認する。中断した場合は、入力が一致する型検査記録だけを再利用する。別の生成物を検証した場合にはローカルで新しい記録を作り、異なるハッシュの成功記録を流用しない。提出の判定には親定理と上流の環境での検査が別途必要である。

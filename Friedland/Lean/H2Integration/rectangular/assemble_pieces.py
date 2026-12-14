@@ -26,6 +26,21 @@ def reduce_names(text):
    text=re.sub(r'\b'+n+r'\b',r,text)
  return text
 
+def prune_orphans(text):
+    """Keep all mathematical declarations. A scoped 'in' command must have
+    a body. A selective open can be dropped if none of its names occur
+    anywhere else, even when the enclosing namespace itself was retained.
+    """
+    text=re.sub(r'^variable \[NeZero A\] in\n(?=end )','',text,flags=re.M)
+    for line in re.findall(r'^open (?:ConormalElimination|ConormalFiniteLift) \([\w ]+\)$',text,re.M):
+        keys=line.split('(')[1][:-1].split()
+        if all(len(re.findall(r'\b'+key+r'\b',text))==1 for key in keys):
+            text=text.replace(line+'\n','')
+    label='variable (L:I→Matrix W (Input s) ℂ) (lam:I→ℂ)\n'
+    if len(re.findall(r'\bInput\b',text))==1 and label+'end\n' in text:
+        text=text.replace(label+'end\n','end\n')
+    return text
+
 def build(row,work):
     text=row['start']
     for m,ranges in row['pieces']:
@@ -36,7 +51,7 @@ def build(row,work):
             if s.strip() and not s.startswith('#')]
         slab='\n'.join(s for a,b in ranges for s in ls[a:b])+'\n'
         text+='section\n'+clean(slab)+'end\n'
-    text=strip_empty_opens(text)
+    text=prune_orphans(strip_empty_opens(text))
     if row['shorten']:text=reduce_names(text)
     text+=row['end']
     if sha(text.encode())!=row['sha256']:raise ValueError('Dependency slice changed '+row['sha256'])

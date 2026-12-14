@@ -1,5 +1,5 @@
 {
-  "mode": "column band variant",
+  "mode": "column band and four-digit variants",
   "base": "e9f7d6ff074b78ac3147c85513468faf855e236e595ecef72e7caf29832183a9",
   "plan": "bd919a4ecc898e699cea3e3e87c6a1a97a551a835df08aeb14c51ed486311969",
   "toolchain": "leanprover/lean4:v4.33.1",
@@ -39,6 +39,10 @@
     "NumericRows": {
       "source": "d7463360489710d922049ee3eda70a013158e7414ac1e857d49895f8448dd7af",
       "olean": "762746c61b7984b0d37604fb5f870adb4cebcb9d5ba0bc519fb7ed701b4a671c"
+    },
+    "ChunkDot": {
+      "source": "942322e9c99ae082d96d5429e9f9de99029d13b6c707e9a02aab27c0c0280688",
+      "olean": "dca3192a9f6afadeebfbf312c826c94b3b93d8826a17d071254618504792e0eb"
     }
   },
   "modules": {
@@ -55,6 +59,48 @@
       "leanchecker": true,
       "output": "'Friedland.Word.Numeric.Product15_26_0_center.firstBand' depends on axioms: [propext, Quot.sound]\n'Friedland.Word.Numeric.Product15_26_0_center.lastBand' depends on axioms: [propext, Quot.sound]\n'Friedland.Word.Numeric.Product15_26_0_center.proof' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     },
+    "Unit13_108_last": {
+      "original": {
+        "bytes": 658517,
+        "source": "162babd1bd532bddc115b6f2556b7fab2aa578600f55fd896061c7eb88518d6b"
+      },
+      "bytes": 662369,
+      "source": "55be8589d5f134cfc4cef024ecd401a6da674d0bbdf23d03f2da0a86da20a10a",
+      "olean": "cf48632c8d505aaf7fc4caa790666daca2917268593145fdade05b7defbec516",
+      "axioms": "871de78a530f9c9b841315e8f2f31576b8a3008a2d7383d98432579f13e67f62",
+      "replay": "3c3e590447ad293c9d50a0e1fc6da288c2ffacea8082f401226ee0b816910402",
+      "leanchecker": true,
+      "output": "'Friedland.Word.Numeric.Unit13_108_last.size_x' depends on axioms: [propext]\n'Friedland.Word.Numeric.Unit13_108_last.proof' depends on axioms: [propext, Quot.sound]\n",
+      "method": "ChunkDot"
+    },
+    "Unit13_66_last": {
+      "original": {
+        "bytes": 577748,
+        "source": "87746d0cfc5c788badc8e544bfdb18d9034da0484016f274160f15a688dac6a6"
+      },
+      "bytes": 581600,
+      "source": "9b47b8b1193b03a9761e2016457a22f8ff732a5a06d43f85088d00bd2e782ddc",
+      "olean": "a783a5fc28e889a7929df65a296eb75cea7813d6a2c171bff0974b0112b6e659",
+      "axioms": "192e3d3be9d16120e4734161e30a72996593aac4f15cf52efdcfe28232d9c678",
+      "replay": "e9a67b7a68a309b252124fc20dba03a9c43350f17d510ad497b3555d0a2a2f33",
+      "leanchecker": true,
+      "output": "'Friedland.Word.Numeric.Unit13_66_last.size_x' depends on axioms: [propext]\n'Friedland.Word.Numeric.Unit13_66_last.proof' depends on axioms: [propext, Quot.sound]\n",
+      "method": "ChunkDot"
+    },
+    "Unit13_83_last": {
+      "original": {
+        "bytes": 601892,
+        "source": "3e38656f882f447cf14bd85d01f0b5d8013db90ea9041dc9928d5ac26fa70f84"
+      },
+      "bytes": 605744,
+      "source": "a3b97248d7dc942c6ac973e2e40d1bc59b2eb79d2f834ddfb825c06d3fec688c",
+      "olean": "105f4d53e543b9fd45b6ad44487c8a24232cf55b474a195cb1becbb9166adc35",
+      "axioms": "ee2c4e00407ee0c2ee6d8c077436de3c68fac2429f576e27ea0a8365084f8764",
+      "replay": "efb4f8c46604a4d48dae93222ab05f83b6cd5893dd3b945776afe048c92fc462",
+      "leanchecker": true,
+      "output": "'Friedland.Word.Numeric.Unit13_83_last.size_x' depends on axioms: [propext]\n'Friedland.Word.Numeric.Unit13_83_last.proof' depends on axioms: [propext, Quot.sound]\n",
+      "method": "ChunkDot"
+    },
     "Unit14_26_last": {
       "original": {
         "bytes": 517885,
@@ -68,5 +114,6 @@
       "leanchecker": true,
       "output": "'Friedland.Word.Numeric.Unit14_26_last.firstBand' depends on axioms: [propext, Quot.sound]\n'Friedland.Word.Numeric.Unit14_26_last.lastBand' depends on axioms: [propext, Quot.sound]\n'Friedland.Word.Numeric.Unit14_26_last.proof' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     }
-  }
+  },
+  "chunk_generator": "d4a39c321f31d3e01b3ffc08db16b1a8c732d243bea2fc92770ea59df0f2428c"
 }
