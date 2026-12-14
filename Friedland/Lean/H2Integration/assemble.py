@@ -171,6 +171,9 @@ theorem high_outside (a m : ℕ) (ha : 14 ≤ a) (hm : a ≤ m)
     extension=['PathEntries','PathCoker','ProjectedArray','PathSizes','PathFamily','PathMaps',
                'PathOutputs','PathLift','PathConstruction','Terminal']
     # One independent reading and verification unit with the original imports.
+    grouped('PairedPaths','PairedRepair AntiProject',' '.join(['PathProjection']+extension+['PathAgreement']))
+    paired=out/'PairedPaths.lean'
+    paired.write_text(paired.read_text().replace('import AntiProject\n','import AntiProject\nset_option synthInstance.maxHeartbeats 260000\n'))
     extra=out/'Unbalanced.lean'
     chunks=[read('FourierRepair')]
     for mod in chain+['AntiProject','PathProjection']+extension:

@@ -4,6 +4,10 @@
 
 ## 12月14日の検証状況
 
+[Joint63](integration/Joint63.lean) の snapshot63 は両親命題の連言を、正方形42組と21組、長方形の OutsideSplit と正の商の容量超過の場合に帰着する同値式である。Lean と leanchecker の検査が成功した。[63組の表](finite/pending63.csv) には元の107組および66組での位置も残した。3つの格子で解消したのは (9,217)、(11,441)、(13,781) の3組である。これらは元の添字を0から数えた場合の62、81、95にあたる。再現には `OPENBLAS_NUM_THREADS=1 python3 -B verify.py joint63 --kernel` を使う。検査対象の入口は1つだが、依存する検算データは標準のファイル上限を超える。
+
+[FillLabels](integration/FillLabels.lean) は右の点と左の点が一致することと、両者が指定された同一の共有ラベルに対応することとの同値を示す。[PairLabels](integration/PairLabels.lean) はこれと補間を合わせ、[PairedRepair](integration/PairedRepair.lean) は右の実現と左の補間の節点をそろえた。いずれも Lean と leanchecker で検査した。各追加行列は自分の列だけを使う。まだ左側の射影を実際の因子として実現し、共有ラベルのテストと両立させて、元の接空間の主張に移す必要がある。再現には `python3 -B verify.py paired --kernel` を使う。
+
 [両方の入口](integration/FriedlandH2.lean) は統合途中の原稿である。[長方形の単一ファイル](combined/RectAll.lean) は同じ定理を読むための連結版。検査したモジュールは [検査結果](records/integration/checked.json) の source_sha256 で識別する。leanchecker は個別の再検査を指す。両方の親定理を無条件に検証した状態には達していない。
 
 - 長方形は [2極の構成](integration/TwoPole.lean) と [適用範囲](integration/ReverseRegion.lean) をモジュール単位で検査した。[原稿第6節の分割](integration/PaperSplit.lean) の after_split と [第3～4節の補題の連結版](combined/Secondary.lean) は Lean と leanchecker を通った。OutsideSplit と正の商の容量超過の場合が残る。

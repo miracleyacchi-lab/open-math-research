@@ -7,7 +7,7 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 def run(args,**kw): return sub.run(args,check=True,**kw)
 def main():
     pa=argparse.ArgumentParser(description=__doc__)
-    pa.add_argument('target', choices=['sparse7','sparse9','sparse11','sparse','donors','power','pole','agreement','near','third','unbalanced','joint66','segmented','paths','joint85','finite85','chain','axes','secondary','rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','head13','plan','table','pair','reverse','light','transfer','packet','prefix7','test7','rowproof','split'])
+    pa.add_argument('target', choices=['paired','pairedpaths','joint63','label','sparse7','sparse9','sparse11','sparse','donors','power','pole','agreement','near','third','unbalanced','joint66','segmented','paths','joint85','finite85','chain','axes','secondary','rect','square','frontier','flat','all','emit','one','accounts','reuse','combined','grid','head13','plan','table','pair','reverse','light','transfer','packet','prefix7','test7','rowproof','split'])
     pa.add_argument('--build', type=Path, default=ROOT/'.h2-build')
     pa.add_argument('--kernel',action='store_true',help='recheck every module with leanchecker')
     pa.add_argument('--packed-grid', action='store_true',
@@ -118,7 +118,7 @@ def main():
                 ck.write_text(tag.read_text())
         visited[name]=key
         return key
-    groups={'sparse7':['SparseGrid7'],'sparse9':['SparseGrid9'],'sparse11':['SparseGrid11'],'sparse':['SparseGrid7','SparseGrid9','SparseGrid11'],'donors':['SeparateDonors'],'power':['PowerTransfer'],'pole':['PoleBridge'],'agreement':['PathAgreement'],'near':['NearSpectrum'],'third':['ThirdPole'],'head13':['ReuseHeadCoreAnchor13_23'],'unbalanced':['Unbalanced'],'joint66':['Joint66'],'segmented':['SegmentedFrontier'],'paths':['Terminal'],'joint85':['Joint85'],'finite85':['Finite85'],'chain':['AntiRank','ChainCore'],'axes':['Axes'],'split':['PaperSplit'],'secondary':['SecondaryArithmetic','HighLow','MiddleChoice','Secondary'],
+    groups={'paired':['PairedRepair'],'pairedpaths':['PairedPaths'],'joint63':['Joint63'],'label':['FillLabels'],'sparse7':['SparseGrid7'],'sparse9':['SparseGrid9'],'sparse11':['SparseGrid11'],'sparse':['SparseGrid7','SparseGrid9','SparseGrid11'],'donors':['SeparateDonors'],'power':['PowerTransfer'],'pole':['PoleBridge'],'agreement':['PathAgreement'],'near':['NearSpectrum'],'third':['ThirdPole'],'head13':['ReuseHeadCoreAnchor13_23'],'unbalanced':['Unbalanced'],'joint66':['Joint66'],'segmented':['SegmentedFrontier'],'paths':['Terminal'],'joint85':['Joint85'],'finite85':['Finite85'],'chain':['AntiRank','ChainCore'],'axes':['Axes'],'split':['PaperSplit'],'secondary':['SecondaryArithmetic','HighLow','MiddleChoice','Secondary'],
             'packet':['MiniWitness7','MiniWitness9','MiniWitness11'],'test7':['MiniRow7B0'],
             'prefix7':['Prefix7'],
             'rowproof':['Rows1009','DirectTransfer','FastRows'],'light':['Light7','Light9','Light11'],'transfer':['PackedTransfer'],'pair':['FriedlandH2'],'reverse':['ReverseRegion'],'combined':['SquareAll'],'table':['LegacyTable'],'reuse':['Legacy66'],
