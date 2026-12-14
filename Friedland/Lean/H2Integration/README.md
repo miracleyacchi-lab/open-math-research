@@ -2,6 +2,16 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
+## 共通商の残余核と共有ラベル
+
+[QuotientBlocks.lean](integration/QuotientBlocks.lean) は任意の共通商 d に対し、残余核と A 行 D 列の行列空間の線形同型 `coords` を構成した。短い左経路と長い右経路の組から G 行 B 列の交代対角和を取り、元の作用素との合成がゼロになることと全射性を証明した。
+
+[ScreenTests.lean](integration/ScreenTests.lean) は固定した線形射影の後で、右側の正則性と共有対角条件を同時に満たすスカラー検査を選ぶ。[ProjectedOwners.lean](integration/ProjectedOwners.lean) の `owner_lift` が、この検査を元の接空間に持ち上げる。[CommonLift.lean](integration/CommonLift.lean) の `balanced_lift` では、全ラベルを共有する場合の最終結論は公式の `BoundedWitness` となる。仮定 `Repair` は、左側の実現可能性と、右側の一つの正則な特殊化で射影後の階数が AD−p 以上になることを要求する。これらの仮定の充足は別途証明を要する。
+
+## 正方形の有限体検査
+
+[SquarePivot.lean](integration/SquarePivot.lean)、[SquareTemplates.lean](integration/SquareTemplates.lean)、[SeedFamily.lean](integration/SeedFamily.lean) は、シードから因子を作り、対角成分の非零性と同一テンプレートの局所行列の一致を証明する。`bounded_seed` に残る `SeedMinors` は有限体上の二種類の正則性である。行選択を固定した後、[独立の逆行列検査](finite/verify_templates.py) により、局所157個と共通61個で左右両方の積が単位行列になること、および行消去後の行列ハッシュの一致を確認した。実行は `OPENBLAS_NUM_THREADS=1 python3 -B finite/verify_templates.py OUT.json`。結果は [検査値](records/integration/inverses61.json) と照合できる。この外部計算は Lean の正則性証明には数えない。
+
 ## 正方形H2の行選択とブロック消去
 
 [未完了の61組](finite/pending61.csv) と [既存の対角型証明のシード](finite/inputs.json) を照合し、[61組分の行番号](finite/templates61.json) を保存した。GF(1009) で1,300ブロックを157個のテンプレートに分け、境界小行列157個と共通部分の小行列61個で必要なピボットを確認した。元の証明書の係数と選択行は SHA-256 で照合できる。この計算は外部の有限体計算であり、個別の正則性はまだ Lean の結論に含まれない。
