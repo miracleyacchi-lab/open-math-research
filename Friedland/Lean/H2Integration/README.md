@@ -20,6 +20,10 @@
 
 ## 長方形
 
+[ActualPaths](integration/ActualPaths.lean) の path_realization は、原稿第5節の経路長を可変のまま、同一の節点の組に対して左側の補間と右側の実現を同時に与える。block_entry は第3節で使った各 pair の成分を照合する。[MatrixShift](integration/MatrixShift.lean) の shift_selector と matrix_terminal から、右の初期列と1回目のシフトが2つのセレクタに一致し、長さ t+1 の列の先頭に t+2 回のシフトを作用させると自由に指定した終端列を得ることが従う。これらを three_term で合わせた。再現は `python3 -B verify.py actualpaths --kernel` で行う。
+
+ここでの階数の下界は pathBase + pathExtra の階数である。既に示した抽象的な最大階数の定理と結ぶには、選んだ終端と追加列が基底上で第4節の補正を与えることを確認する必要がある。さらに共有ラベルの対角条件を含む元の因子の構成と有限格子上への移行が残る。
+
 [非平衡鎖の原証明](../../Workstreams/RECT-SHARED/2026-12-12/unbalanced-chain-complete-h2-paper/PROOF.md) 第6節は、[狭い帯への帰着](../../Workstreams/RECT-SHARED/2026-12-12/shared-pole-structured-repair-narrow-strip/PROOF.md) と以前の補題を使って全範囲を扱う。原稿の依存関係をたどるには、[RectOpen](base/RectOpen.lean)、[実際の極の行列](base/ActualCauchy.lean)、[左側の補間](base/FreeSlots.lean)、[フーリエによる階数](current/FourierRepair.lean) の順に参照する。旧版での残件との同値は [TwinWidth.exact_iff](base/TwinResult.lean) にある。
 
 ## 正方形
@@ -170,7 +174,7 @@ python3 -B records/integration/recheck.py .h2-build
 
 5. [SeparateDonors](integration/SeparateDonors.lean) の split_labels は任意個の追加列の左行列を第3極でまとめ、右の節点、最初の2極、左行列を固定したまま追加節点を相異なる非零値へ分離する。三つの極を持つ基準行列の階数を下界として保つ。Lean と leanchecker の両方で検証した。再現には `python3 -B verify.py donors --kernel` を使う。
 
-これらは右の実現と左の補間を別々に与える。実際の左右の節点を同時に選ぶこと、所定の左行列と経路表示の照合、共有ラベルの対角条件と元の有限格子への接続がさらに必要である。
+これらの後で、PairedRepair と ActualPaths により同時に節点を選ぶ。対角条件と元の有限格子への接続は別に必要である。
 
 ## 正方形の3つの格子の検算
 
