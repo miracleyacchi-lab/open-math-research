@@ -69,3 +69,5 @@ python3 -B finite/group_audit.py "$WORK" "$ROWS" "$OUT/full.json" --require-all
 ```
 
 公式リポジトリの `tools/check.sh` はこの監査と独立に実行する。
+
+[FinIntervals.lean](../integration/FinIntervals.lean) の `join` と `close` は有限添字上の命題を、隣り合う行区間の検証へ分ける。範囲外の行を使わず元の添字を維持する。共通補題の [公理出力](../records/integration/FinIntervals.txt) は propext と Quot.sound のみ。[補助生成器](fin_intervals.py) はメモリ消費が大きい場合に `RowsAgree` と `weightedRows` の部分を区間証明に替えた原稿を別に出力する。標準原稿の検査結果をこの版へ流用しない。
