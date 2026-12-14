@@ -47,6 +47,7 @@ def main():
     p.add_argument('--reserve',nargs='+',default=[],help='Cases assigned to a separate build')
     p.add_argument('--max-cases',type=int,default=61)
     p.add_argument('--mixed',type=Path,help='Use the alternate catalog bound by combined.json')
+    p.add_argument('--partition',action='store_true',help='Bound row comparisons in the final witness checks')
     a=p.parse_args()
     from band_union import checked_catalog
     d,w=a.work.resolve(),a.numbers.resolve()
@@ -86,7 +87,7 @@ def main():
             if not todo:break
             k=todo[0]
             if k!=ANCHOR and ANCHOR not in reserved(d):raise ValueError('Anchor not ready')
-            subprocess.run(command+([] if k==ANCHOR else ['--segmented' if a.segmented else '--walk',k]),check=True)
+            subprocess.run(command+([] if k==ANCHOR else ['--partition' if a.partition else '--segmented' if a.segmented else '--walk',k]),check=True)
             if k not in reserved(d):raise ValueError('No completed group '+k)
             finished+=1
             todo=report(prior)

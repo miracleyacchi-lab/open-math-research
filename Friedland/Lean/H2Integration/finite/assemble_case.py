@@ -10,7 +10,7 @@ from weight_source import render
 from closing_source import build
 from finish_square import formats,check_table
 
-def bundle(d,k,numeric,walk=False,segmented=False):
+def bundle(d,k,numeric,walk=False,segmented=False,partition=False):
     keys,tab=formats()
     check_table(d,tab)
     i=keys.index(k)
@@ -25,7 +25,7 @@ def bundle(d,k,numeric,walk=False,segmented=False):
     pieces=[(m,proj(m)) for m in projs]
     panels=list(source(k,rec,prior))
     weights=render(k,rec,core,prior)
-    if segmented:
+    if segmented or partition:
         from panel_segments import segments
         from fin_intervals import split_weights
         panels=[(name,segments(text,rec['case'],j)) for j,(name,text) in enumerate(panels)]
@@ -34,7 +34,11 @@ def bundle(d,k,numeric,walk=False,segmented=False):
         from panel_walk import transform
         panels=[(name,transform(text,rec['case'],i)) for i,(name,text) in enumerate(panels)]
     pieces+=panels
-    pieces+=[('Weight'+k,weights),('Close'+k,build(k,rec,core,numeric))]
+    closing=build(k,rec,core,numeric)
+    if partition:
+        from split_closing import split_closing
+        closing=split_closing(closing,rec['case'])
+    pieces+=[('Weight'+k,weights),('Close'+k,closing)]
     inside={m for m,_ in pieces}
     out='';deps=[]
     for m,s in pieces:

@@ -2,6 +2,17 @@
 
 2026年12月14日の作業ブランチ。検証に使う版は Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。公式の親命題を [UpBoth.lean](current/UpBoth.lean) に転記した。どちらも有限格子上で因子を固定してから任意の複素テンソルを量化する。
 
+## 現在の検証状況を確認する場所
+
+長方形と正方形の親命題は別々の提出対象。以下の記録では研究用の型検査、独立したカーネル検査、公式の受理判定を区別する。下部の各段階に書かれた未解決事項や件数は、それぞれの中間定理を作成した時点の記録である。
+
+| 対象 | 研究用の結論と検証記録 | 公式検査 |
+|---|---|---|
+| 長方形 H2 | [追加仮定なしの rectangular_h2](integration/RectangularH2.lean) を[転記した公式定義](current/UpBoth.lean)について証明した。[全67モジュールと64件の公理ログ](records/integration/rectangular_closure.txt)を照合済み。 | [分割案](rectangular/README.md) は8分割と18証明。静的検査は通過。[公式実行](rectangular/root_fault.json)では共通祖先の構築で停止。 |
+| 正方形 H2 | [square_from_compact](integration/SeedAssembly.lean) は全61組の証明が必要。[直接検証した組](records/integration/square_groups/case_receipts.json)、[数値検査](records/integration/square_groups/combined.json)、[共通の依存](records/integration/panel_dependencies.json)を別に集計する。 | [一次分割](partial/README.md) と第1子だけ静的検査済み。親全体は未完成。 |
+
+[正方形の手順](finite/ASSEMBLY.md) と [証明書の内訳](records/integration/square_groups/README.md) に、原稿の再生成方法、証明済みの範囲、別の検証用環境を使った試験の区別を記載した。
+
 ## 各 H2 を独立に判定するための記録
 
 - [共有極の極限行列までの検査](records/integration/limit_dependencies.json) は 64 本の Lean ビルドと独立再検査、61 件の公理ログを照合済み。

@@ -23,14 +23,14 @@ def shared(d):
                   if not l.startswith('import ')).strip()+'\nend\n'
                   for m in ['WeightProof','SeedRecord','SeedClosing'])
 
-def grouped(d,w,keys,walk=False,segmented=False):
+def grouped(d,w,keys,walk=False,segmented=False,partition=False):
     if not keys or len(set(keys))!=len(keys) or ANCHOR in keys:raise ValueError(keys)
     deps=[BASE]
     body=[]
     common=shared(d)
     for k in keys:
-        if segmented:
-            imports,s=separate(bundle(d,k,w,segmented=True))
+        if segmented or partition:
+            imports,s=separate(bundle(d,k,w,segmented=True,partition=partition))
         else:
             imports,s=separate(bundle(d,k,w,walk=True) if walk else bundle(d,k,w))
         if not s.startswith(common):raise ValueError('Changed common declarations '+k)
@@ -123,6 +123,7 @@ def run():
     ap.add_argument('--finish',action='store_true',help='Require every verified group and check the endpoint.')
     ap.add_argument('--walk',action='store_true',help='Use the ordered panel traversal for new groups')
     ap.add_argument('--segmented',action='store_true',help='Use ordered panel and weight segments of at most 32 rows')
+    ap.add_argument('--partition',action='store_true',help='Also bound the last two comparisons per row interval')
     a=ap.parse_args()
     d=a.project.resolve()
     w=a.numbers.resolve()
@@ -131,7 +132,7 @@ def run():
     if a.finish and (a.keys or a.emit):raise ValueError('Endpoint takes no keys or draft option')
     if any(k not in keys for k in a.keys):raise ValueError(a.keys)
     if a.emit:
-        raw=grouped(d,w,a.keys,a.walk,a.segmented)
+        raw=grouped(d,w,a.keys,a.walk,a.segmented,a.partition)
         with a.emit.open('x') as f:f.write(raw)
         print('Draft only',a.emit,len(raw.encode()))
         return
@@ -145,7 +146,8 @@ def run():
         src=d/(name+'.lean')
         walk='import PanelWalk\n' in src.read_text() if src.exists() else a.walk
         segmented='import PanelSplit\n' in src.read_text() if src.exists() else a.segmented
-        receipt(d,w,name,grouped(d,w,ks,walk,segmented),ks,env,version)
+        partition='def matchPivotRow ' in src.read_text() if src.exists() else a.partition
+        receipt(d,w,name,grouped(d,w,ks,walk,segmented,partition),ks,env,version)
         return name
     if a.keys:check_group(a.keys)
     if not a.finish:return

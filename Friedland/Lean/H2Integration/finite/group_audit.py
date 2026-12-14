@@ -69,7 +69,8 @@ def audit(d,w,catalog,need):
         if receipt.name!=name+'.group.json':raise ValueError(receipt)
         walk='import PanelWalk\n' in (d/(name+'.lean')).read_text()
         segmented='import PanelSplit\n' in (d/(name+'.lean')).read_text()
-        src=bundle(d,ANCHOR,w) if name==BASE else grouped(d,w,ks,walk,segmented)
+        partition='def matchPivotRow ' in (d/(name+'.lean')).read_text()
+        src=bundle(d,ANCHOR,w) if name==BASE else grouped(d,w,ks,walk,segmented,partition)
         log=validate(name,ks,src)
         for k in ks:
             i=keys.index(k)

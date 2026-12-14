@@ -22,6 +22,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('work','drafts','out'):p.add_argument(k,type=Path)
     p.add_argument('--proofs',action='store_true')
+    p.add_argument('--only-checked',action='store_true',help='Audit and summarize saved step receipts without starting Lean jobs')
+    p.add_argument('--reuse',type=Path,action='append',default=[],help='Look for checked steps in another directory')
+
     p.add_argument('--lock',type=Path,help='Serialize each Lean job with other memory-intensive checks')
     p.add_argument('--only',help='Select one proof path or unambiguous suffix, and its reductions')
     a=p.parse_args()
@@ -84,26 +87,60 @@ def main():
         ok=f.with_suffix('.json')
         sig=dict(**settings,path=path,chain=r['chain'],module=key,source=r['sha256'],test=sha(raw.encode()),
                  parent=parent_ref['object'],theorem=theorem,target=target)
-        if ok.is_file():
-            saved=json.loads(ok.read_bytes())
-            if any(saved.get(k)!=v for k,v in sig.items()) or f.read_text()!=raw or any(
-                    digest(file)!=saved[k] for k,file in [('object',o),('log',log),('replay',replay)]):
-                raise ValueError('Stale test '+path)
-            records[path]=saved
-            print('Reused',path,flush=True)
-            return
+        def checked_log(file,report):
+            text=report.read_text()
+            if text.count('OMA guard: ok')!=1 or "'"+theorem+"' depends on axioms:" not in text:
+                raise ValueError(text[-500:])
+            if file.read_text()!=raw or digest(a.drafts/path)!=sig['source']:raise ValueError('Input changed')
+            subprocess.run([sys.executable,'-B',str(HERE.parent/'audit.py'),str(file),str(report)],check=True)
+            return text
+        def resume():
+            for folder in [d,*a.reuse]:
+                marker=folder/ok.name
+                if not marker.is_file():continue
+                saved=json.loads(marker.read_bytes())
+                if any(saved.get(k)!=v for k,v in sig.items()) or any(
+                        digest(folder/file.name)!=saved[k] for k,file in [('object',o),('log',log),('replay',replay)]):
+                    raise ValueError('Stale test '+path)
+                if checked_log(folder/f.name,folder/log.name).strip()!=saved['axioms']:
+                    raise ValueError('Axiom log differs '+path)
+                if folder.resolve()!=d:
+                    for file in [f,o,log,replay,ok]:
+                        other=folder/file.name
+                        if file.exists():
+                            if digest(file)!=digest(other):raise ValueError('Conflicting record '+str(file))
+                            continue
+                        tmp=file.with_suffix(file.suffix+'.copy')
+                        tmp.write_bytes(other.read_bytes())
+                        if digest(tmp)!=digest(other):raise ValueError('File changed '+str(file))
+                        tmp.replace(file)
+                records[path]=saved
+                print('Reused',path,flush=True)
+                return True
+            return False
+        if resume():return
+        if a.only_checked:raise ValueError('Missing ancestor or selected receipt '+path)
         with (a.lock or d/'step.lock').open('a+') as mutex:
             fcntl.flock(mutex,fcntl.LOCK_EX)
-            f.write_text(raw)
-            print('Lean',path,flush=True)
-            with log.open('w') as out:
-                subprocess.run(['lean',*FLAGS,'-o',o.name,f.name],cwd=d,env=env,check=True,stdout=out,stderr=subprocess.STDOUT)
-            text=log.read_text()
-            if text.count('OMA guard: ok')!=1 or "'"+theorem+"' depends on axioms:" not in text:raise ValueError(text[-500:])
-            subprocess.run([sys.executable,'-B',str(HERE.parent/'audit.py'),str(f),str(log)],check=True)
+            if resume():return
+            stage=f.with_suffix('.elaborated.json')
+            def state():
+                return dict(inputs=sig,object=digest(o),log=digest(log))
+            if stage.is_file():
+                if json.loads(stage.read_bytes())!=state():raise ValueError('Stale elaboration '+path)
+                text=checked_log(f,log)
+                print('Reused strict Lean',path,flush=True)
+            else:
+                f.write_text(raw)
+                print('Lean',path,flush=True)
+                with log.open('w') as out:
+                    subprocess.run(['lean',*FLAGS,'-o',o.name,f.name],cwd=d,env=env,check=True,stdout=out,stderr=subprocess.STDOUT)
+                text=checked_log(f,log)
+                save(stage,state())
             print('Kernel',path,flush=True)
             with replay.open('w') as out:
                 subprocess.run(['leanchecker',key],cwd=d,env=env,check=True,stdout=out,stderr=subprocess.STDOUT)
+            if state()!=json.loads(stage.read_bytes()):raise ValueError('Changed strict output '+path)
             rec=dict(**sig,object=digest(o),log=digest(log),replay=digest(replay),axioms=text.strip())
             if digest(f)!=sig['test'] or digest(a.drafts/path)!=sig['source']:raise ValueError('Input changed')
             save(ok,rec)
@@ -115,6 +152,8 @@ def main():
         visit(path)
     else:
         for path in sorted(files,key=lambda z:(not bool(files[z]['children']),len(z))):
+            if a.only_checked and not any((folder/(name(path)+'.json')).exists() for folder in (d,*a.reuse)):
+                continue
             if a.proofs or files[path]['children']:visit(path)
     save(output,dict(**settings,tests=records))
     print('Checked in isolation',len(records),'steps including the root')
