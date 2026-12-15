@@ -5080,3 +5080,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** This complements the concurrent non-effective finite-exception reduction; numerical global thresholds, elimination of its finite remainder, Lean and official acceptance are still open.
 
 [Proof](Workstreams/RECT-H3/2026-12-16/fixed-first-axis-unit-transport-near-diagonal/PROOF.md).
+
+
+### RECT-H3: explicit finite box (2026-12-16 JST)
+
+- **M:** All strict formats with a≥10^8 have actual full critical tangent rank, using explicit ratio, width, contact, lex, and sector inequalities. An independent first-axis proof with more conservative threshold 10^26 is archived separately.
+- **M:** For a≥5 and c>L, b≥(100a)^12 gives full actual critical tangent rank by the effective five-row, old-code, and nodal inequalities.
+- **M:** Combining the two bounds with the archived a=4, short-third and diagonal theorems, possible remaining exceptions lie in 5≤a<10^8, a≤b<(100a)^12, L<c<(a−1)(b−1). In particular b<10^120. This is an explicit bound, not enumeration or proof of the residual region.
+- **O:** Remove the remaining finite cases by uniform theorems and exact certificates as needed; no Lean or official acceptance asserted.
+
+[Proof, effective papers, review and checksums](Workstreams/RECT-H3/2026-12-16/effective-finite-box/PROOF.md).

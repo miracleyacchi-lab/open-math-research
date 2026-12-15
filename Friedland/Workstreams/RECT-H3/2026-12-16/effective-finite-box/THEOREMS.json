@@ -1,0 +1,27 @@
+{
+  "status": "effective finite reduction; unrestricted H3 is open in this work",
+  "strict": "4<=a<=b<c<(a-1)(b-1); L=a+b-2",
+  "results": [
+    {
+      "id": "first",
+      "assumptions": "strict; a>=10^8",
+      "conclusion": "actual critical tangent rank abc; official integer witness",
+      "proof": "EFFECTIVE_FIRST.md"
+    },
+    {
+      "id": "width",
+      "assumptions": "strict; a>=5; c>L; b>=(100*a)^12",
+      "conclusion": "actual critical tangent rank abc; official integer witness",
+      "proof": "EFFECTIVE_OUTER.md"
+    },
+    {
+      "id": "candidate-box",
+      "conclusion": "any possible exception satisfies 5<=a<10^8, a<=b<(100*a)^12, L<c<(a-1)(b-1); in particular b<10^120",
+      "proof": "PROOF.md"
+    }
+  ],
+  "unresolved": [
+    "exclude all residual formats",
+    "formal acceptance"
+  ]
+}
