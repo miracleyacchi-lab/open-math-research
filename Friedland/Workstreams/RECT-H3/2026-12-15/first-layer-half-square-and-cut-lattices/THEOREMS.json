@@ -1,0 +1,66 @@
+{
+  "base": "b69b60a379a09050afc4cd992f1230214b95b4d3",
+  "context": "strict rectangular H3: 4<=a<=b<c<(a-1)(b-1); L=a+b-2, r=ceil(abc/(L+c)), E=ab-r, d=E-L",
+  "theorems": [
+    {
+      "id": "effective-strip",
+      "status": "M",
+      "assumptions": [
+        "a>=500",
+        "300a<=b<=21a^2/50",
+        "L/2<=d<=L-3"
+      ],
+      "conclusion": "Full actual critical tangent rank and grid witness",
+      "proof": "FIRST_LAYER_STRIP.md"
+    },
+    {
+      "id": "vanishing-ratio",
+      "status": "M",
+      "assumptions": [
+        "a>=10^6",
+        "a^2/120<=b<=9a^2/20",
+        "20/sqrt(a)<=d/L",
+        "d<=L-3"
+      ],
+      "conclusion": "Full actual critical tangent rank and grid witness",
+      "proof": "VANISHING_RATIO_STRIP.md"
+    },
+    {
+      "id": "half-square",
+      "status": "M",
+      "assumptions": [
+        "0<epsilon<=2/5",
+        "0<eta<=1/2",
+        "J=ceil(4/(epsilon eta)), T=ceil(4J/eta)",
+        "a>=10^5 T^2",
+        "4a<=b<=(1/2-epsilon)a^2",
+        "eta L<=d<=L-3"
+      ],
+      "conclusion": "Full actual critical tangent rank and grid witness",
+      "proof": "ASYMPTOTIC_STRIP.md"
+    },
+    {
+      "id": "cut-lattice",
+      "status": "M",
+      "assumptions": [
+        "p<c",
+        "positive actual-label cut increment"
+      ],
+      "conclusion": "Two-axis condition (10) in POLYNOMIAL_LATTICE; excludes the increment where violated.",
+      "proof": "POLYNOMIAL_LATTICE.md"
+    },
+    {
+      "id": "lossless",
+      "status": "M",
+      "assumptions": [
+        "p<c",
+        "a>=500",
+        "300a<=b<=1.9a^2",
+        "3L/2<=E<2L-2"
+      ],
+      "conclusion": "Every actual-label cut is lossless",
+      "proof": "CONTACT_SIZE.md"
+    }
+  ],
+  "open": "Unrestricted noncontained Gale exclusion and official H3."
+}
