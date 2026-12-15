@@ -1,0 +1,6 @@
+# Pinned inputs
+- Start main fc4491bbedbd05bc0d8fc3bcf819d26e5ab588f9, PROOF_TRACE.md read. G66-C/F/U at 0cc98555a4857abae69329685564222541d442d0, 2026-12-16/color-flow-and-short-surplus-bridge/PROOF.md (full read): rational Cauchy full spark, independent color opens, exact coincident-slope ordinary flow and prior uniform thresholds.
+- G50 fixed quotients, subset gate and fractional intersection at 7b7aa29e41d22e8f76096055b4b4c3ec44ad2403, 2026-12-15/fixed-quotient-singleton-overlap-and-alternating-obstruction/PROOF.md (G50A/B/C/F read); fixed-map matching and cyclic pool apply only under their actual gates.
+- G51 augmented bins at b1e827c0f66e764b7a54ecc857757d858039a91c and G52 token flags at a52095fc957caf167cc3f1208a099807e7cdf0a3 retained (trace reviewed, not fully reproved).
+- Current shared G66-Gale complete short-third and growing-Q branch at 1143b1e84bb5064a036af022f064d35b68c583e2; no priority or independent full-atlas replay claimed.
+- Friedland https://arxiv.org/abs/0805.3777 ; official formal statement https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Arxiv/%C2%AB0805.3777%C2%BB/TensorRank/ ; official H3 https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3 . Public sources reconfirm target, not proof of this new local theorem.
