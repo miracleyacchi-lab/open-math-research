@@ -1,0 +1,3 @@
+# Replay
+Run python3 check.py for the five finite formats bounded in proof §4b: 35 actual cyclic blocks and every one of 8 subsets, 280 exact integer cuts. This is the only finite premise in the new theorem.
+Run python3 rankcheck.py for 39 supplemental exact GF(1009) ranks of raw normalized ordinary/difference matrices with routed finite velocities (all 35 exception blocks and four perfect integer-ratio width-three blocks). NumPy required; field.py uses unchanged exact-integer modular functions from G59/G58. The proof itself needs neither matrix samples nor NumPy. Run python3 regression.py for additional seeded arithmetic checks of |H|<=2 (larger cuts closed symbolically). No external network or Lean required.
