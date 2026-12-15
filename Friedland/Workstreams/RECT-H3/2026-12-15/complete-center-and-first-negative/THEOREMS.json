@@ -1,0 +1,31 @@
+{
+  "M": [
+    {
+      "file": "CENTER_ALL.md",
+      "gate": "strict H3, d=b-1",
+      "result": "all permitted a,b,c; actual full tangent rank; general proof and exhaustive finite complement"
+    },
+    {
+      "file": "REVERSE_INCIDENCE.md",
+      "gate": "strict H3, E=2L+1, a>=16 (or displayed smaller-axis gate)",
+      "result": "all corresponding b,c; actual full tangent rank, no slack gate"
+    },
+    {
+      "file": "CAUCHY_FIRST_NEGATIVE.md",
+      "gate": "strict H3, E=2L+1,a>=8,b>=a+2,J=r-2c, floor(c/J)>=6,2 ceil(c/J)+2<=b",
+      "result": "actual full tangent rank"
+    }
+  ],
+  "C": [
+    "center_summary.log",
+    "center_primal_gale.log",
+    "center_small_gale.log",
+    "reverse_check.log",
+    "cauchy_check.log"
+  ],
+  "O": [
+    "general other E",
+    "first negative small axes outside displayed gate",
+    "formal/official acceptance"
+  ]
+}

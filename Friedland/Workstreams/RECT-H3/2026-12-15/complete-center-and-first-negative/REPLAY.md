@@ -1,0 +1,5 @@
+# Reproduction
+
+Check `sha256sum -c SHA256SUMS`. To rerun the center arithmetic, run `node all_center_gate.js > center_gate_replay.json`. This output lists periodic classes and proof-gate complements; the large transient JSON is not checked in. Rerun `python3 center_primal_gale.py > center_primal_gale.log` and `python3 center_small_gale.py > center_small_gale.log` (the first uses the same actual reduced Gale map despite the historical filename) and then `python3 verify_center.py` to check exact complement coverage. These are fixed GF(4) witnesses in all 73 finite formats. The hashes describe reproducible factors and Gale arrays; no rank calculation assumes an abstract expected matrix.
+
+Run `python3 reverse_check.py` and `python3 cauchy_check.py` for supplementary finite GF(1009) reduced systems in the first negative layer. The former is the actual global derivative, the latter a local actual chart and its Cauchy tests. They are not literal original whole tensor rank matrices nor inputs to the mathematical theorem. The proof of the integral Segre section is independent of all finite checks.

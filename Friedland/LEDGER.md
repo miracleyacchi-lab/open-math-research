@@ -4672,3 +4672,9 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M+C:** [証明・台帳](Workstreams/RECT-H3/2026-12-15/whole-uppermost-and-two-arm-directness/LEDGER.md)。E=2L−3 は全許容寸法。a≥8 は共有受信の一般証明、a≤7 は既存門と残り5形式の元接空間行列の厳密全階数。
 - **M:** E=2L+1 で、第一因子固定・第二因子固定の各実二腕が全幅で直和。仮想障害には両軸の変位が必要。表示した可換高欠損帯もランク全階数。
 - **C/O:** 上側の別区間は22の有限厳密証明で271から249候補。一般の混合分岐、任意寸法・公式H3は未達。
+
+<!-- h3-complete-center-and-first-negative-20261215 -->
+### 2026-12-15 JST — d=b−1 の完全層と E=2L+1 の全幅
+- **M+C:** [証明・台帳](Workstreams/RECT-H3/2026-12-15/complete-center-and-first-negative/LEDGER.md)。d=b−1 の全許容寸法を閉鎖。893の周期幅、870個の有限割当、73の残余実ペア/Gale証明書。有限検査の外挿なし。a≥26なら既証明の上側と合わせ b−1≤d≤L。
+- **M:** E=2L+1 は a≥16、任意の許容 b,c、合同・余剰条件なしで閉鎖。残余直線の逆接続と整なSegre切断で一つの共有供給元の真の依存を排除。小軸にも明示的な十分条件。別の実Cauchy構成を同梱。
+- **O:** 最初の負予算層の小さい第一軸の余り、続く負予算層、一般の非包含型・公式H3は未達。
