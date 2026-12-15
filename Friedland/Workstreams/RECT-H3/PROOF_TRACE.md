@@ -526,3 +526,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **M+C:** Original normalized q=1 cubic-root rank formula; no new augmented diagnostic. The exact modular replay checks 429 cases only. It does not replace the general proof or imply unrestricted H3.
 
 [Proofs, exact conditions and replay](2026-12-16/interior-switches-and-wide-diagonal/PROOF.md).
+
+
+### RECT-H3: G73/G74 boundary repair and million-first-axis cutoff (2026-12-16 JST)
+
+- **M (G73):** For strict long-third a>=200000, t=c-(a+b-2)>=100 and b>=1000(a+t), actual full tangent rank. New exact circular 2x2 boundary exchanges make all positive packets >=floor(m/160); weighted class counts improved to m/40. Keeps SECTOR's genuine rank proof and provisional placement, replacing its degree-dependent lower-bound transport. Small gap t<100 uses prior sector under prior conditions.
+- **M (G74, relative to pinned genuine geometric inequalities):** Every strict a>=10^6, arbitrary b,c has full critical rank and integer witness. Reworks effective first-axis proof with finer low/intermediate graph-test and old-coefficient regimes, high ratio Q>a/50, and G73 in near-diagonal gap branches. Together with G72, remaining possible finite exceptions have a<10^6 and b<10^48 (small a<=8 retain old outer bound). Neither full proof nor independent complete geometry audit claimed.
+- **C:** 2000 deterministic small integer circular-partition checks for boundary repair, no tangent rank computation or finite extrapolation.
+- **O:** Unrestricted H3, residual finite box, independent geometry audit, Lean and official acceptance.
+
+[Proof and finite gates](2026-12-16/boundary-repair-and-million-first-axis/PROOF.md).
