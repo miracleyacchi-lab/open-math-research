@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: miracleyacchi-lab/open-math-research
-          ref: 34e545de118fe0181659acd2ab9d52558d177fba
+          ref: 46b4162a248a4814ed24cfdcfcbbad9c5575ccc0
           path: candidate
           persist-credentials: false
       - uses: leanprover/lean-action@v1.7.1
@@ -47,7 +47,19 @@ jobs:
           run-id: 49438594166
           name: square-h2-split-pilot-1
           path: ${{ runner.temp }}/pilot
-      - name: Reuse checked dependencies and refine only the 23_23 weight intervals
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49414993222
+          name: square-h2-integration-delta-5-1
+          path: ${{ runner.temp }}/group5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49465963618
+          name: square-h2-weight-micro-1
+          path: ${{ runner.temp }}/micro_previous
+      - name: Resume 23_23 with exact layout and weight interval proofs
         shell: bash
         run: |
           set -euo pipefail
@@ -58,12 +70,12 @@ jobs:
           "$PY" -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.5.5
           lake env "$PY" -c 'import numpy, sys; assert numpy.__version__ == "2.5.5"; print(sys.version, "NumPy", numpy.__version__)'
           sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
-          args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot")
+          args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot" --reuse-closure "$RUNNER_TEMP/group5" --reuse-closure "$RUNNER_TEMP/micro_previous")
           for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
           done
-          test "${#args[@]}" -eq 16
+          test "${#args[@]}" -eq 20
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
           timeout --kill-after=15s 720 lake env "$PY" -B "$FIN/micro_weight_recovery.py" . "$RUNNER_TEMP/recovery" --case 23_23 "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
@@ -83,7 +95,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: square-h2-weight-micro-${{ github.run_attempt }}
+          name: square-h2-layout-resume-${{ github.run_attempt }}
           path: ${{ runner.temp }}/delta/
           if-no-files-found: error
           retention-days: 30
