@@ -4612,3 +4612,8 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 ### 2026-12-15 JST — 準二次幅・全下隣層・偶数オフセット
 - **M:** [原稿・局所台帳](Workstreams/RECT-H3/2026-12-15/multichannel-and-even-offsets/LEDGER.md)。d=b−1 の合同条件なし全cの十分な幅を a^{3/2} オーダーへ。E=2b−1 は a≥5,b≥a² で全許容c（最大cを含む）。偶数sの E=2b+s と符号付き高欠損帯も、明記した寸法領域で実接空間が全階数。
 - **C/O:** 局所行列・整数割当を分離。一般の非包含型と完全H3・公式受理は未達。
+
+<!-- h3-additive-width-endpoint-20261215 -->
+### 2026-12-15 JST — d=b−1 を加法幅まで拡張
+- **M:** [証明・台帳](Workstreams/RECT-H3/2026-12-15/additive-width-endpoint/LEDGER.md)。a≥65、b≥a+136、d=b−1 では最大を含む全許容c、合同・余剰条件は不要。長い実Fourierブロックの核と双対余核の同時次元論。
+- **C/O:** 整数・次元条件の再現と数学的証明を分離。一般寸法と公式完全H3は未達。
