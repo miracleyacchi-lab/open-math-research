@@ -1,0 +1,54 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "items": [
+    {
+      "id": "G60-ATLAS",
+      "grade": "M+C",
+      "conclusion": "all short-third formats c<L at 4<=a<=13 by G59 plus the a=11,12,13 atlas; 68 exact finite bases, 50 previously proven canonical-positive bases, then genuine +2,+2 induction"
+    },
+    {
+      "id": "G60-BREAK",
+      "grade": "M",
+      "conclusion": "a>=10, actual +a-1 jump: new generic corank <=max(0,actual old r-1 corank -1). For old corank <=1 this proves full rank."
+    },
+    {
+      "id": "G60-BREAK-C",
+      "grade": "C",
+      "case": [
+        10,
+        13,
+        14,
+        52
+      ],
+      "actual_rank": 1820,
+      "old_corank": 18
+    },
+    {
+      "id": "G60-ROUNDED",
+      "grade": "M",
+      "conclusion": "first layer, a>=20, 1<=k=floor(L/d)-1<=a-2, 2c-r<=k(r-c): full genuine tangent rank; reciprocal theorem further allows a>=5,b>=42"
+    },
+    {
+      "id": "G60-HALF",
+      "grade": "M",
+      "conclusion": "all strict half-integral nonintegral critical r/c, no restriction c>L"
+    },
+    {
+      "id": "G60-SUPER",
+      "grade": "M",
+      "conclusion": "fixed eps,eta in (0,1), sufficiently large a, a^2/2<=b<=a^(3-eps), d in (0,L), b>=a+d, tau(2-1/(1+tau/beta))<=1-eta, tau=d/a^2,beta=b/a^2: full actual tangent rank"
+    },
+    {
+      "id": "G60-A14-GAPS",
+      "grade": "M+C",
+      "hypotheses": "strict short-third, a=14, c-b in {10,11}",
+      "conclusion": "all widths; two exact certificates and two previously proven canonical-positive checkpoints plus G59"
+    }
+  ],
+  "open": [
+    "unrestricted H3",
+    "all critical jump seeds",
+    "general noncontained Gale",
+    "Lean and official acceptance"
+  ]
+}

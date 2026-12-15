@@ -1,0 +1,6 @@
+# 2026-12-15 JST — short-third atlas, true shared breakpoint, and first-layer extensions
+
+- **M+C:** full short-third H3 for a=11, 12 and 13, every width and gap. At critical breakpoints 50 applications of the pinned canonical-positive theorem and 68 exact normalized genuine tangent ranks. Combine with G59 for all 4≤a≤13. Also all widths of short-third a=14 at gaps c−b=10 or 11, using two new exact seeds.
+- **M (conditional):** at a≥10 and a critical +a−1 breakpoint, shared-owner induction bounds new corank by max(0,ν−1), ν the *actual* old r−1 corank. It eliminates the remaining branch if ν≤1; small expected deficit alone is not enough. **C:** one exact shared-owner perfect breakpoint with old corank 18, verified by both the exact reduced and original raw matrices.
+- **M:** first-layer reciprocal and rounded counts, no perfect-budget assumption. Genuine matched inactive-axis derivative exports. Half-integral critical ratios also treated at c≤L. **M:** long pure-arm interpolation and an all-rank superquadratic strip at small deficit with no bound on the Gale ranks.
+- **O:** unrestricted +a−1 transition when a nonzero old restriction survives, every general nonreciprocal ratio and all parameters. No Lean result or official acceptance.
