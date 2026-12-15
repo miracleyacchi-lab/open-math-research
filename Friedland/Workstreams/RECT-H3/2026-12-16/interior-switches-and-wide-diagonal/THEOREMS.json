@@ -1,0 +1,28 @@
+{
+  "status": "supplementary partial H3",
+  "results": [
+    {
+      "id": "middle-primal",
+      "assumptions": "strict c>L; q=2..a-3; actual explicit finite conditions (1) of PRIMAL_SWITCHES.md",
+      "conclusion": "critical literal tangent rank abc, integer witness",
+      "proof": "PRIMAL_SWITCHES.md"
+    },
+    {
+      "id": "diagonal-G70plus",
+      "assumptions": "strict; a>=5; b>=256a(a+128); 1<=c-(a+b-2)<=b/20",
+      "conclusion": "critical literal tangent rank abc, integer witness",
+      "proof": "G70_PLUS.md"
+    },
+    {
+      "id": "original-q1",
+      "assumptions": "G49 normalized model; M>=K+3",
+      "conclusion": "original normalized rank min(p min(d+1,K),K ell), no general augmented claim",
+      "proof": "CUBEROOT.md"
+    }
+  ],
+  "open": [
+    "arbitrary middle widths and seam ratios",
+    "remove remaining diagonal width bounds",
+    "unrestricted H3"
+  ]
+}

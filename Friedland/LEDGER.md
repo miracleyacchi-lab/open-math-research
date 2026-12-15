@@ -5111,3 +5111,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** In the inclusive statement the only remaining possible exceptions are strict, 5≤a<10,000 and a≤b<(100a)^12<10^72, after excluding the stated union and other prior results. Middle-ratio and small-axis closure not claimed; no Lean or official acceptance.
 
 [Integrated proof, exact gates, dependencies and replay](Workstreams/RECT-H3/2026-12-16/inclusive-boundary-and-narrower-box/PROOF.md).
+
+
+### RECT-H3: finite-gate interior switches and wider G70 band (2026-12-16 JST)
+
+- **M (sufficient):** Primal packet switching for q=2 through a−3 under explicit finite gates. Exact mixed-label incidence and rank at generic fixed quotient maps; the corrected half-power satellite scale is required to preserve leading full-target pivots. The middle ratios are not wholly closed.
+- **M:** G70+ proves the long-third interval 1≤c−L≤b/20 if b≥256a(a+128), a≥5. Exact three-/four-block residue transport and five-owner path exchanges feed the actual simultaneous tangent construction. The remaining width gate is not removed.
+- **M+C:** Original normalized q=1 cubic-root rank formula; no new augmented diagnostic. The exact modular replay checks 429 cases only. It does not replace the general proof or imply unrestricted H3.
+
+[Proofs, exact conditions and replay](Workstreams/RECT-H3/2026-12-16/interior-switches-and-wide-diagonal/PROOF.md).

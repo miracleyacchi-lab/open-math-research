@@ -1,0 +1,6 @@
+# Dependencies and review
+
+- [Boundary, high-ratio proof and first-axis cutoff](https://github.com/miracleyacchi-lab/open-math-research/blob/c4d230998d81df0fa3472ba8ca5e3970793d72d1/Friedland/Workstreams/RECT-H3/2026-12-16/inclusive-boundary-and-narrower-box/PROOF.md) at the independently verified companion commit.
+- The source manuscripts pin G67’s literal radial and ordinary row limits, SECTOR §§1–3 for genuine cluster assembly, sheared G62-R, G49A/G52B, and G70's exact five-owner path records. The archive did not use test examples in place of mathematical rank bounds.
+- Primal review covered the rank-p incidence, ordered eigenline cover, projected test including the last ordinary diagnostic, and final allocation. It rechecked the corrected satellite scale against the corrected universal switch source. The dual/universal manuscript is supplied for the particular imported statement, not a claim of arbitrary quotient independence.
+- G70+ review covered three-/four-owner and five-owner paths, integer congruence corrections, the explicit lower bounds on every positive cluster, and the relation between those lower bounds and the original normalized cubic-root rank theorem. The local finite replay is separate.
