@@ -1,0 +1,20 @@
+# G75 — merge the four-class transport with exact boundary repair; integrate concurrent cutoff
+
+**M (relative to pinned genuine SECTOR §§1–3).** Strict long-third a>=3000, t=c-L>=100, b>=500(a+t) implies full actual critical tangent rank and integer-grid witness. This combines the four-class offset construction of inclusive-boundary-and-narrower-box/EFFECTIVE_FIRST_10000.md §6 (concurrent head bbd826f7f8b46cb128a22e9692fc59664c54ceff, retained in 7d27918326d5313ad1f81d745f2687fa33963f5a) with G73's exact interval boundary-repair lemma. No new geometric assertion.
+
+Let m,D,h,M_i,K_i,d_i,ell_g,X_g be the packet notation of G73, where D=2m-b, t=c-L. We have m>=b/2-1>=249(a+t), 32<=D<=t/2. Use the concurrent four-class pattern at h<=a/2: n=floor(a/5-h/4), v=floor(a/14), with n isolated -1's, n+h ones in v positive runs, and positive zero strings between all nonzero runs. Feasible because n+h>=v, and a-3n-h-v>0. The adjacent sums j=-1,0,1,2 have respective counts 2n, a-3n-h-v, 2v, n+h-v. For a>=3000 these are >=a/9: the four lower bounds are .15a-2, (1-.6-.125-1/14)a, 2a/14-2, (1/5-1/14)a-1. For h>a/2 reflect the offsets at a-h via u->1-u, giving classes j=0,1,2,3 with the same lower counts and total sum h. All offsets lie in [-1,2], |M_i-r/a|<=2.
+
+As in G73, the exact cycle demand identity and mean expansion give (D-6)m<=X_g<=(D+12)m. Explicitly, |Delta_i|<=2, 0<tau<=a+t+2, |kappa-1-Delta_g|<=m+4, sigma<=5m, and 2m+D+2<2.01m. Even at the new width lower bound 2(a+t+2)<.01m and 4m+16<4.01m; the same demand estimates hold. Moreover M_i>=K_g, 1<=d_i<=K_g-2, ell_g>=d_i+2, ell_g<=a+t: D>=32, max |u_i|<=2, max adjacent sum<=3, min adjacent sum>=-1, a>=3000, and 2D<=t.
+
+Each class total N_j>=a(m-1)/9, and the total T is between a(m-1)(D-1) and a(m+2)(D+3). Therefore q*_jg=N_j X_g/T lies in [.07m,1.45m], since (m-1)/(m+2)*(D-6)/(9(D+3))>.07 and (m+2)/(m-1)*(D+12)/(D-1)<1.45. Round the two non-0,1 classes preserving row sums and correct the two consecutive classes modulo D exactly as in the cited §6 (the change is <=D+4<=t/2+4<.003m). Thus .06m<=q_jg<=1.5m, retaining exact weighted budgets.
+
+Use the concurrent shorter-radius provisional matching: each donor start is forbidden within 2m of its own two forbidden target intervals. Each donor forbids <20 equally-spaced starts, each start <140 donors because a length 4m arc meets at most 4/.06+2 target intervals and each excludes two owners. Both bounds are less than n'/2 where n'>=a/9 (a>=3000). Perfect matching by Hall. Replace starts by consecutive actual intervals, drifting <=3a; their lengths are <=m+2. Therefore all edges at interval distance <=m/2 avoid forbidden receivers since 3a+m+2+m/2<2m.
+
+Set p=floor(3m/200). Each target and donor interval is >=4p, and circumference N_j>=a(m-1)/9 is far more than the sum of any two intervals. G73's exact boundary repair yields integral class allocation supported at distance <=p<=m/2 with all positive entries >=p>=3(a+t)>=3ell_g. The genuine packet theorem gives the full rank. No rank samples needed.
+
+## Integrated finite remainder (conditional on archived paper proofs)
+The concurrent inclusive-boundary-and-narrower-box/PROOF.md reports all strict formats with a>=10000 and the inclusive upper boundary as proved (also 250(E-b)<=19b for all a>=5,c>L with no width gate). This is stronger than our alternate G74 cutoff, not a claim that G74 itself gives 10000. Combine the stronger reported cutoff with G72 b>=(100a)^6 for a>=9 and the prior b>=(100a)^12 for 5<=a<=8. Then possible exceptions are strict:
+  5<=a<10000, a<=b,
+  b<(100a)^12 for a<=8, b<(100a)^6 for a>=9,
+  L<c<(a-1)(b-1), 250(E-b)>19b.
+In particular b<10^36. Exclude additionally the predicates in the concurrent COVERAGE.md, G71, G73 and G75, and the concurrent interior-switches-and-wide-diagonal package (G70+). This is a necessary outer bound only, not a complete catalogue of all proofs or an enumeration of exceptions. No claim that any exception exists. The concurrent geometric proofs have not been independently re-audited end to end in this pass. Neither unrestricted H3, Lean nor official acceptance claimed.

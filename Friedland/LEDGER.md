@@ -5130,3 +5130,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Unrestricted H3, residual finite box, independent geometry audit, Lean and official acceptance.
 
 [Proof and first-axis refinement](Workstreams/RECT-H3/2026-12-16/boundary-repair-and-million-first-axis/PROOF.md).
+
+
+### RECT-H3: G75 four-class boundary repair and integrated smaller box (2026-12-16 JST)
+
+- **M:** Combining the concurrent four-class construction with G73 exact repairs gives strict long-third H3 for a>=3000, t>=100, b>=500(a+t), via the same genuine packet theorem. No new geometric assumption.
+- **Integrated bound, relative to archived papers:** The concurrent a>=10000 theorem is stronger than G74 and retained. Together with G72 (b>=(100a)^6 at a>=9), the original outer theorem at a<=8 and the concurrent upper-ratio and inclusive boundary closures, possible exceptions are strict with 5<=a<10000, b<10^36, c>L, 250(E-b)>19b. Other existing sufficient predicates further remove cases. This is an outer bound, not a full residual audit or proof.
+- **O:** Complete middle-ratio and small-axis remainder, full independent geometric audit, Lean and acceptance.
+
+[Integration](Workstreams/RECT-H3/2026-12-16/boundary-repair-and-million-first-axis/FOUR_CLASS_INTEGRATION.md).
