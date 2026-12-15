@@ -5248,3 +5248,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Remaining strict candidates have c≥L+3, E≥3b+1, 9≤a≤999 and b<99,900, before the other proved gates. Unrestricted H3 and formal acceptance are not asserted.
 
 [Proof, scope and exact replays](Workstreams/RECT-H3/2026-12-16/second-gap-and-donor-packing-limits/PROOF.md).
+
+
+### RECT-H3: all nine and ten rows, and core fans through 24 (2026-12-16 JST)
+
+- **M+C:** All admissible b,c at a=9 and a=10. At larger b the last upper flanks are excluded by genuine moving records; the ten-row fresh-radial projection is injective on the relevant sum and reconstructs S from all original marks. The finite narrow branch uses 1,127 exact maximal-c witnesses after separate arithmetic and genuine geometry gates.
+- **M+C:** All c throughout 9≤a≤24 and b≥600. The upper flank uses determinant-one core fans with 76 fixed auxiliary derivative ranks; the actual quotient lift and moving incidence give the unbounded mathematical conclusion. Exact lower intervals meet with no integer gap.
+- **O:** Remaining strict formats require 11≤a≤999, E>3b, c≥L+3, b<99,900 and, at 11≤a≤24, b<600. These are enclosing restrictions, not an exhaustive list of open cases. Full H3 and formal acceptance are not claimed.
+
+[Proof, exact certificates and scope](Workstreams/RECT-H3/2026-12-16/nine-ten-and-core-fans/PROOF.md).

@@ -1,0 +1,5 @@
+# Upper half of the finite nine- and ten-row interior replay
+
+**M+C, integer inequalities only.** For $a=9,10,\ 65\le b<600,\ 3b/4<t=c-L,\ c\le2L-6$, use $L=a+b-2$ and $E=ab-\lceil abc/(L+c)\rceil$. For $E>3b$ the same gates as the companion **Nine- and ten-row interior replay**, §1, succeed throughout. The separate JavaScript checks every integer $t$ from $\lfloor3b/4\rfloor+1$ to $L-6$ and stops if $E\le3b$, because the critical deficit is nonincreasing in $t$. It uses the same nonzero rank conditions, charged fallback and verified deficient-core branch; no new rank assumption occurs.
+
+Out of 45,141 nine-row cases 5,104 are divisible, 40,034 use the repeated test and 3 use its charged fallback. Out of 45,676 at $a=10$, 4,364 are divisible and 41,312 pass the repeated gate. There is no residual and no matrix-rank evidence is needed in this slice. Combined with the earlier lower-interval proof and its three separate certificates, the nine-through-twenty-four width theorem and second-seam extension, and the archived $E\le3b$ result, this accounts for all long-third formats with $a=9,10,\ b\ge65,\ c\le2L-6$. It makes no assertion for $c\ge2L-5$.
