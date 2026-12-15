@@ -1,0 +1,8 @@
+# Fixed dependency DAG
+- [G2/G3](https://github.com/miracleyacchi-lab/open-math-research/blob/5da9867da2d853222c20f3de843879d1c4f4e7ac/Friedland/Workstreams/RECT-H3/2026-12-15/star-boundary-routing/PROOF.md) blob ed2afe34ad703e974acc605a278fad5f65e5e014: unit bridge and polynomial P.
+- [G8/G9](https://github.com/miracleyacchi-lab/open-math-research/blob/c3e83c9c460b26b17a661e6ad15a8ae9e251a6df/Friedland/Workstreams/RECT-H3/2026-12-15/all-equality-layers/PROOF.md) blob 735f2994b30befdde4c5e77380739835a9cada57.
+- [G10/G11/G12](https://github.com/miracleyacchi-lab/open-math-research/blob/68b3dc4ab9d5dc345d743c5a0b300e937b3f2e8a/Friedland/Workstreams/RECT-H3/2026-12-15/positive-even-residual-band/PROOF.md) blob 276ea57144810b66fec865282b7b4a9fed7e817e.
+- [G13/G14](https://github.com/miracleyacchi-lab/open-math-research/blob/31b8f65bc94677654f7935f3dcda31db91472f10/Friedland/Workstreams/RECT-H3/2026-12-15/positive-odd-residual-band/PROOF.md) blob 0c41c08096401231d567bf94a6e2db974fa57580.
+- [G16/G17](https://github.com/miracleyacchi-lab/open-math-research/blob/f0c0a77baf5e5943e369d3eea4e787d7fd9039a7/Friedland/Workstreams/RECT-H3/2026-12-15/all-small-positive-offsets/PROOF.md) blob 3705dee3c1521fbc6f5561b1a339b5919b975264.
+- [G18](https://github.com/miracleyacchi-lab/open-math-research/blob/3d5d8335f7c0abd6c47c82631e1b706fa9621bb8/Friedland/Workstreams/RECT-H3/2026-12-15/aggregate-small-offset-packing/PROOF.md) blob 4fe51127073f1ced87aa46f81e8182856a938c0f.
+- Starting common ledger blob c42527f42757af3d169da1e8076e44cb295da414, trace b50e6d8713118d9e1e9ef575e4b3e803a0feedb1. Independent Gale and negative transfers not dependencies. No archive-wide independent reproof/novelty claim.
