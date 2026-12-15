@@ -436,3 +436,13 @@ C: 210 exact graded+nongraded profile tests (60 nonzero flows, 161 expected boun
 [Proofs, dependencies, replay and checksums](2026-12-16/affine-fiber-and-split-global-ranks/PROOF.md).
 
 Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at sufficiently large a, with no aspect restriction, via independent actual graph/Kronecker quotient realizations; **M**, exact all-support contact inequality, not a complete growing-Q exclusion. [Proof update](2026-12-16/affine-fiber-and-split-global-ranks/PROOF.md).
+
+
+### RECT-H3: G69 minimal tensor-contact cut and growing-ratio band without aspect gate (2026-12-16 JST)
+
+- **M (G69-C):** First actual tensor deficiency cut $tgm>zD_t$ in the genuine contact spaces yields a nonzero old coefficient tuple with rank $e\le tm-D_t\le m+(t-1)m w_Z/z$. Whole selected contact planes are independent modulo selected radials under explicit Schubert incidence on disjoint groups of generic second marks, not on independently generic contact planes. Reuses MOVING_RADIAL at both supports and credits LINEAR_Q scalar-nullity compression.
+- **M (G69-S):** Along any sequence with $a\to\infty$, $Q\to\infty$, $Q=o(a)$, $b/a\to\infty$, bounded $m/a$ is impossible at both supports; selected count $t\le(1+o(1))Q+1$, old coefficient rank $e\le(2+o(1))m$. The genuine sequential incidence is contradictory because its RHS is $O_C(Qab+a^3)=o(a^2b)$, no upper aspect restriction.
+- **M (G69-G):** For every fixed $0<\epsilon<1$, sufficiently large $a$, strict long-third and $Q^2\le(1-\epsilon)a$ imply actual full tangent rank and official integer-grid witness. Large contacts use the pinned actual graph quotient realizations with $q(1+k)\le a$; small contacts use G69-S. Bounded Q and low coefficient cases use pinned existing proofs. All aspect ratios, growing Q, no parity or denominator gates. No explicit finite first-axis threshold.
+- **O:** $Q^2/a$ approaching 1 without fixed margin or exceeding 1 outside other coverage, remaining small first axes, unrestricted H3, Lean/official acceptance. Analytic proof, no new finite rank tests. No archive-wide priority claim.
+
+[Proof, dependencies, theorem register, review](2026-12-16/minimal-contact-cut-growing-ratio/PROOF.md).
