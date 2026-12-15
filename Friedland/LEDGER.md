@@ -5100,3 +5100,14 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Independent audit of all inherited geometry, complete residual elimination, Lean and official acceptance.
 
 [Proof and width refinement](Workstreams/RECT-H3/2026-12-16/distributed-integer-transport-and-smaller-finite-box/PROOF.md).
+
+
+### RECT-H3: inclusive upper boundary and smaller finite box (2026-12-16 JST)
+
+- **M:** For c=(a−1)(b−1) the generic rank is c+1, by simultaneous actual pair-tangent spans modulo the radials. Official H3 stays strict; this addresses the inclusive user statement.
+- **M:** For every a≥10,000, all strict admissible b,c are covered. The explicit proof retains old-incidence overlap, uses variable paired tests and two-node saturation, and gives four-class near-diagonal transport in its stated range. Independently audited; no asymptotic threshold substituted.
+- **M:** The full actual multibatch quotient and upper-edge transfer cover 250(E−b)≤19b with no width gate. Other high-strip proofs cover c≥(a−2)b+1 at b≥4a² and two return-offset plateaus as recorded in the bundle.
+- **C:** Exact-integer catalogue membership replay, not a tangent rank test. The sieve computes the complement of its explicitly stated proof union, not of every archival paragraph.
+- **O:** In the inclusive statement the only remaining possible exceptions are strict, 5≤a<10,000 and a≤b<(100a)^12<10^72, after excluding the stated union and other prior results. Middle-ratio and small-axis closure not claimed; no Lean or official acceptance.
+
+[Integrated proof, exact gates, dependencies and replay](Workstreams/RECT-H3/2026-12-16/inclusive-boundary-and-narrower-box/PROOF.md).

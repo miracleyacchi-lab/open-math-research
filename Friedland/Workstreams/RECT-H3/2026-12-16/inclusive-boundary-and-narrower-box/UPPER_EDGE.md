@@ -1,0 +1,23 @@
+# Addendum: the upper strip up to the final two integer offsets
+
+In the Gale-valued scalar transfer theorem replace $n_0=k-h\ge a+1$ by
+$$
+ n_0\ge1,\qquad\text{equivalently}\qquad b-(a-1)h\ge2.
+$$
+The other hypotheses $a\ge5,\ h\ge a-2,\ k\ge4a$ are unchanged. Here are the modifications, including the endpoint local tests.
+
+1. The common-pencil chart and its basis-extension argument still apply, including $n=1$: its private $C$-block and $W$ then have dimension zero. When $M\le H$, use an injective $H$ by $M$ Gale block. The nominal map is automatically injective and the target cannot be deficient. For a single incoming direction the entire $H$-space survives in the cokernel: independently at each label its nominal local space excludes that tail line since the corresponding ordinary entry is generically nonzero. Injective Gale columns imply the same assertion after tensoring and summing over labels. In the only case requiring more than a single-line test, the high sink of Case I with $\Delta>0$, its source has $M=m>H$ by $kH<mh$ and $k>h$. Thus $M\le H$ never requires a larger incoming test. The independent blocks still form a rank-$H$ Gale matrix on a nonempty open (generic relative orientations, as $R\ge H$); all minor conditions can be imposed together.
+
+2. For $M>H$, the outgoing assertion 3 uses the same budget $(n+1)U\le3(n+1)+h$. For assertion 1 and assertion 2 with $0\le t<n$, keep the ordinary and other $N=n-t$ bins on the $K'=K-t$ columns, but now use the economical G49A allocation: first the ordinary bin of its actual width, then nonempty derivative bins in decreasing order of their actual widths, with one coefficient block per bin. Use $v(x)=x^U$ with $U$ the maximum derivative width or 2, whichever is larger. If the first nonempty derivative has width one, pad it on the left by one zero coefficient so the window cannot reach ordinary. After all nonempty derivative bins put any remaining empty derivative bins as all-zero blocks of two coefficients each, followed by the $t$ disposable markers for the designated coordinates. (The empty bins need no rank contribution.) For each disposable marker at $a$ put its unit vector at exponent $a-1$ and zero at $a$. Every chosen free coordinate annihilates every marker because the marker positions are disjoint from these penultimate positions. As in G49A, earlier derivative blocks have strictly smaller coefficient scale than all later ones, with all scales tending to zero. After dividing by its scale, each disposable bin has polynomial $x^{U-2}$ times the designated direction, nonzero at every selected slope. There is no ordinary term in these windows, as the first nonempty derivative received width $U$, or $U=2$ if there was none. Any earlier ordinary/derivative prescription is thus preserved. With $b'$ nonempty bins on the $K'$ columns the incidence cost is at most the number of touched columns plus $b'-1$. Counting possible padding, empty bins, and disposable markers gives a total of at most $K'+(b'-1)+1+2(N-b')+2t\le K+2n$. This estimate does not need a lower bound on $n-t$ beyond 1. With $N=1$ the ordinary bin alone works and $U=2$ for the additional marker blocks.
+
+3. If $t\ge n$ it suffices to test $n$ of the prescribed free-coordinate directions since $\delta_j=nH-h\ell<nH$. There are $n$ available among them by hypothesis, hence $n\le h$. Use one such coordinate as a second constant 1 in the ordinary column (alongside the fixed pencil coordinate), and give the other $n-1$ free directions the preceding disposable width-two markers with $U=2$. All these rows kill $W$; after scaling, each label has $n$ independent equations on the $n$ free coordinates. Cost $2n-1$. Perturb the duplicated constant in $\operatorname{Ann}W$ to obtain the independent physical rows, as in the main proof. This gives the desired surjection onto the cokernel. No extra transfer directions beyond those in the main proof are needed.
+
+4. The cost $K+2n=3n+h$ and the earlier augmented cost fit because
+$$
+ M\ge (a-1)n_0+(a-2)h-(a-2)\ge3(n_0+a)+2h
+$$
+still follows from $(a-4)k\ge4a-2$. For routing one needs only $H\ge(a-2)h/2$ (in particular $H>h$), not $H\ge(a-2)h$. Indeed
+$$ R/E=(a-2)+\big(b-(a-1)h-(a-1)(a-2)\big)/E\ge(a-2)/2 $$
+since $E\ge2(a-1)$ and $b-(a-1)h\ge2$. Case I uses only $2H\ge(a-2)h$. In Case II this same inequality excludes $e\le a-2$ and gives $y=\Delta-H\le h/2$, sufficient for $y\le D=h-y$. All remaining estimates are unchanged or handled by item 1.
+
+Thus the whole stated extended range follows. This argument alone does not include the two offsets $b-(a-1)h=0,1$ where a singleton nominal group with $K=h$ would have negative derivative count.

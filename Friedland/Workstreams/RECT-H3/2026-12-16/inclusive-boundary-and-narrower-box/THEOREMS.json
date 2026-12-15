@@ -1,0 +1,48 @@
+{
+  "strict_official": "4<=a<=b<c<(a-1)(b-1)",
+  "inclusive_user_extension": true,
+  "status": "effective partial proof",
+  "results": [
+    {
+      "id": "boundary",
+      "conditions": "c=(a-1)(b-1), 4<=a<=b<c",
+      "conclusion": "grank=c+1=ceil(abc/(L+c)), official grid witness",
+      "proof": "INCLUSIVE_BOUNDARY.md"
+    },
+    {
+      "id": "first-axis",
+      "conditions": "strict; a>=10000",
+      "conclusion": "actual full tangent rank",
+      "proof": "EFFECTIVE_FIRST_10000.md"
+    },
+    {
+      "id": "very-high-third",
+      "conditions": "strict; c>L; 250(E-b)<=19b",
+      "conclusion": "actual full tangent rank, no width cutoff",
+      "proof": "UPPER_ARITHMETIC.md"
+    },
+    {
+      "id": "upper-sector",
+      "conditions": "strict; a>=5; b>=4a^2; c>=(a-2)b+1",
+      "conclusion": "actual full tangent rank",
+      "proof": "UPPER_ARITHMETIC.md"
+    },
+    {
+      "id": "possible-residual",
+      "conditions": "5<=a<10000; a<=b<(100a)^12<10^72; L<c<(a-1)(b-1); not covered by listed gates",
+      "conclusion": "outer enclosure only, not a proof of individual failures",
+      "proof": "PROOF.md"
+    },
+    {
+      "id": "return-offsets",
+      "conditions": "strict; a>=5; b=(a-1)h+t; h=E-L >=(a-1)^2; t in {0,1}",
+      "conclusion": "full tangent rank on the plateau",
+      "proof": "UPPER_LAST_OFFSETS.md"
+    }
+  ],
+  "open": [
+    "remaining strict cases, notably middle and small first axes",
+    "complete G70 generalization for small a",
+    "Lean or official acceptance"
+  ]
+}
