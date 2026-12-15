@@ -1,0 +1,5 @@
+# Frozen dependencies
+
+- [FIRST_GAP](https://github.com/miracleyacchi-lab/open-math-research/blob/86a6ee8426471beec4089b22aa4eda229bd8e4aa/Friedland/Workstreams/RECT-H3/2026-12-16/first-gap-and-widthfree-third/FIRST_GAP.md), §§1,5, supplies actual tangent extraction and the joint chart used in SECOND_GAP. That manuscript lists its remaining pinned inputs individually.
+- [Internal-donor row-plane theorem](https://github.com/miracleyacchi-lab/open-math-research/blob/e4a9da0519249347ba7059daf27d2121e06b2634/Friedland/Workstreams/RECT-H3/2026-12-16/internal-donor-row-plane-packing/PROOF.md) supplies the actual local tangent bound, common open-family integration, and the comparison cyclic packing.
+- [Earlier enclosure](https://github.com/miracleyacchi-lab/open-math-research/blob/86a6ee8426471beec4089b22aa4eda229bd8e4aa/Friedland/Workstreams/RECT-H3/2026-12-16/first-gap-and-widthfree-third/PROOF.md) supplies E≤3b and the earlier axis and width exclusions, and pins the independent inclusive boundary proof.

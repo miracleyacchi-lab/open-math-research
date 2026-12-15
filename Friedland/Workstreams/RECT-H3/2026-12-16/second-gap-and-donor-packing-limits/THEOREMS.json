@@ -1,0 +1,23 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "theorems": [
+    {
+      "hypotheses": "strict H3 and c=a+b",
+      "conclusion": "grank(a,b,c)=ceil(abc/(a+b+c-2)); full genuine tangent rank with bounded integer witness",
+      "classification": "M+C",
+      "proof": "SECOND_GAP.md"
+    },
+    {
+      "hypotheses": "fixed external-label capacity B, fixed row weights and quotas",
+      "conclusion": "combinatorial packing equivalent to integral profile inequalities; exact least-load algorithm at divisibility-chain weights",
+      "classification": "M",
+      "proof": "PACKING.md"
+    },
+    {
+      "hypotheses": "pinned internal-donor architecture, strict H3, sigma=0, gcd(E,b)=1, R>c",
+      "conclusion": "any feasible plan forces a | R",
+      "classification": "M",
+      "proof": "DONOR_LOSS.md"
+    }
+  ]
+}

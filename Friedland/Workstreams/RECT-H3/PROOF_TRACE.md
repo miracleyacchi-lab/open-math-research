@@ -644,3 +644,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** A remaining strict case has 9≤a≤999, b<99,900, c≥L+2 and E≥3b+1, and must miss the other established regions. General H3 and official acceptance are not claimed.
 
 [Proof, exact rank certificates and independently checked coverage](2026-12-16/first-gap-and-widthfree-third/PROOF.md).
+
+
+### RECT-H3: second gap and exact internal-donor packing limits (2026-12-16 JST)
+
+- **M+C:** c=L+2 holds for every admissible a,b. The large-axis proof uses genuine ladder limits and transport; exact scalar replay covers 1,000,450 pairs and the final actual joint matrix has rank 61/61.
+- **M:** Exact fixed-weight label packing via integer profiles, with closed-form and divisibility-chain gates. Two exact internal-donor plans demonstrate failure of the older cyclic completion on the same inputs, without claiming novelty relative to other H3 proofs.
+- **M:** The block loss identity imposes primitive perfect-budget restrictions. An admissible infinite family cannot be covered by this internal-donor sufficient architecture even with optimal packing. This is not a tensor-rank counterexample.
+- **O:** Remaining strict candidates have c≥L+3, E≥3b+1, 9≤a≤999 and b<99,900, before the other proved gates. Unrestricted H3 and formal acceptance are not asserted.
+
+[Proof, scope and exact replays](2026-12-16/second-gap-and-donor-packing-limits/PROOF.md).
