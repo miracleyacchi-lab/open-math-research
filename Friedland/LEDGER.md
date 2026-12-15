@@ -4492,3 +4492,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 ### 2026-12-15 JST — 第一負予算層の全階数排除と多項式格子
 - **M:** [証明・共同台帳](Workstreams/RECT-H3/2026-12-15/first-layer-half-square-and-cut-lattices/LEDGER.md)。300a≤b≤21a²/50 の有効帯、20/√a まで余剰比を下げた別の帯、固定 ε,η>0 に対する b≤(1/2−ε)a² の漸近帯で、臨界実接空間の全階数を証明。すべて正確な条件は原稿。正予算と既証明帯は再計上しない。
 - **M/C/O:** 多項式格子とPlücker次数で実ラベル切断を強化。有限リプレイは抽象旗と算術のみ。未被覆の負予算、非包含型の一般不存在、完全H3・公式受理は未達。
+
+
+<!-- friedland-rect-h3-full-first-layer-and-aggregate-frame-shadow-20261215 -->
+### 2026-12-15 JST — RECT-H3: 第一負予算層の全欠損排除
+- **M:** [今回の共同台帳](Workstreams/RECT-H3/2026-12-15/full-first-layer-and-aggregate-frame-shadow/LEDGER.md)。a≥10⁶, a²/120≤b≤9a²/20 で E<2L の全許容 c。固定 ε>0 の漸近帯は 4a≤b≤(1/2−ε)a² で、a の閾値は明記し d の比率下限を撤廃。集約フレーム影、余り1の離反交線、既証明層の接続から実接空間全階数と整数格子証人。
+- **M:** b≥4a, 1≤E−L≤a−2, (E−L)³≤4b は b の上限なし。正のラベル切断増分を別の広い領域で排除したが、増分ゼロの障害は別問題。
+- **C/O:** 保存した検算は算術と抽象グラフのみ。未被覆の高い負予算、全縦横比、無条件H3、公式受理は未達。

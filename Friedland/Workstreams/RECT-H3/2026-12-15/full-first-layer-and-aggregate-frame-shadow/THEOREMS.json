@@ -1,0 +1,48 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "format": "4<=a<=b<c<(a-1)(b-1); L=a+b-2; r=ceil(abc/(L+c)); E=ab-r; d=E-L",
+  "theorems": [
+    {
+      "status": "M",
+      "assumptions": [
+        "a>=10^6",
+        "a^2/120<=b<=9a^2/20",
+        "E<2L"
+      ],
+      "conclusion": "Full true tangent rank and integer-grid witness."
+    },
+    {
+      "status": "M",
+      "assumptions": [
+        "0<epsilon<=2/5",
+        "eta=1/50",
+        "J=ceil(4/(epsilon*eta))",
+        "T=ceil(4J/eta)",
+        "a>=10^5 T^2",
+        "4a<=b<=(1/2-epsilon)a^2",
+        "E<2L"
+      ],
+      "conclusion": "Full true tangent rank and integer-grid witness."
+    },
+    {
+      "status": "M",
+      "assumptions": [
+        "b>=4a",
+        "1<=d<=a-2",
+        "d^3<=4b"
+      ],
+      "conclusion": "Full true tangent rank and integer-grid witness."
+    },
+    {
+      "status": "M",
+      "assumptions": [
+        "a>=6",
+        "b(1-2/a)>3a-1/4",
+        "c>=2L",
+        "noncontained Gale conventions for actual-label cuts"
+      ],
+      "conclusion": "No positive cut increments, not generic tangent surjectivity."
+    }
+  ],
+  "open": "Unrestricted H3."
+}
