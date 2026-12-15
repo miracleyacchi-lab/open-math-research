@@ -4286,3 +4286,13 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M G4:** 同§4、公式厳密領域の E=2L−1 と E=2L の全(a,b,c)（追加条件なし）の元接空間全射性。RR-1と合わせ E=2L−2,2L−1,2L の三層。既存資料全体に対する新規性・独立監査の主張なし。
 - **C:** [依存関係](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/DEPENDENCIES.md)、[定理一覧](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/THEOREMS.json)、[個別台帳](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/LEDGER.md)、[再現手順](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/REPLAY.md)、[ハッシュ](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/SHA256SUMS)。算術88,756例、構成ルーティング標本703例、行列検査11例及び元形式4例。初回長時間総当たりは中断、完了検査のみ計上。保存済み資料・追跡索引15ファイル全て固定コミット5da9867da2d853222c20f3de843879d1c4f4e7acから再取得し内容一致確認。原稿blob ed2afe34ad703e974acc605a278fad5f65e5e014。
 - **O:** 任意E、G3Rを満たさない所有予算、K<0の一般受信適合性と大域配分。完全H3未証明、Lean未実行・公式提出なし。
+
+
+<!-- friedland-rect-h3-parity-free-star-routing-20261215 -->
+### 2026-12-15 JST — RECT-H3: G5–G7 完全三点等号層・任意tの丸め偶奇撤廃・厳密星グラフ余次元
+- 作業開始時の共同台帳blob 1e92cfb855c369ed35e0cc037ac162230c41808a、索引blob 8f15d2de39a4386e4198dd658df8d94817a55c4b、main 1761405efac001dc7818bc64ce7bf366b4f12cd6を取得。前回G1–G4原稿固定コミット5da9867da2d853222c20f3de843879d1c4f4e7ac・SHA256検証、RR-1、直接関連台帳・最新コミット・公式命題と原著等参照。過去全原稿の独立再証明は未実施。
+- **M G5** [証明§2](Workstreams/RECT-H3/2026-12-15/parity-free-star-routing/PROOF.md)：厳密H3の E=3L−6 全パラメータ。非整除 3c−R=2u+1 を単一点u群、二点1群、三点c−u−1群で正確配分し、階数別の星損失を抑えて元接空間を全射化。追加条件なし。既存3層 E=2L−2,2L−1,2L と合わせ4層。
+- **M G6** 同§3：任意の整数tの等号層 E=t(L−t+1), R≥tc または u=ceil((tc−R)/(t−1)), uL≤tc の全パラメータ。丸め所有群数uと残自由度Dの偶奇条件をすべて撤廃。奇数uで最後の群をD+1条件で消去、u=3の一橋を交換して独立性を維持。所有予算自体は依然必要。
+- **M G7** 同§1：任意の選択済み順序付き双方向星グラフに対し、固定階数rの正確な余次元を中心ベクトル2側の部分空間階数(p,q)の遷移で与える。任意 t,r,星集合、全体の大域配分の存在証明とは別。
+- **C** 算術38,337例 (29,830+8,507)、配分標本1,858、DP比較3,841 (旧評価より厳密に改善2,724)、GF(2)独立点数列挙21。GF(1009)制限実交差5件、元形式2件全射確認。初回標本seed1902で純所有核の一般性条件不成立の1件を記録しseed1903で再検査成功。全検証を一括再実行したとの主張なし。[再現手順](Workstreams/RECT-H3/2026-12-15/parity-free-star-routing/REPLAY.md) [ハッシュ](Workstreams/RECT-H3/2026-12-15/parity-free-star-routing/SHA256SUMS) [依存DAG](Workstreams/RECT-H3/2026-12-15/parity-free-star-routing/DEPENDENCIES.md) [個別台帳](Workstreams/RECT-H3/2026-12-15/parity-free-star-routing/LEDGER.md)。固定コミット 7487cd23cd5cc3c6a92f77f9b2be95b98531665f の15ファイル全て再取得内容一致、原稿blob c7644cbbcd24a9bc89962bc98e1cf6315a5cb465。
+- **O** t>=4の丸め予算不足 uL>tc（例 (9,12,13,t=4) は構成への障害のみでH3反例ではない）、一般非等号層、負の受信核と大域割当。Lean未実施・公式受理なし。新規性に関する全アーカイブ横断の主張なし。
