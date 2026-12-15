@@ -1,0 +1,13 @@
+{
+ "target":"strict rectangular H3: sorted 4<=a<=b<c<(a-1)(b-1)",
+ "notation":{"A":"even axis 2s>=6, not necessarily smallest","B":"other non-largest axis >=4","C":"largest, L<C<(A-1)(B-1)","L":"A+B-2","r":"ceil(ABC/(L+C))","m,q":"r=sm+q","delta":"2BC-m(L+C)","D":"m-B","k":"2B-m","ell":"C-m"},
+ "results":[
+  {"id":"G38A","status":"paper proof with fixed dependencies","hypotheses":"1<=q<s,2q>=s,D>=0,ell>=2,D+4<=k,r-C>=floor((k-1)/2),delta<=2q+B+2D+1,delta<=2q+k+ell-3","result":"H3"},
+  {"id":"G38A-family","hypotheses":"s>=3,p>=0,b>=s(2p+1)(4s+2p-3)+1; a=2s,c=b+2s+2p-1","result":"H3, canonical negative t=s-1, q=ceil(s/2), unbounded delta"},
+  {"id":"G38B","hypotheses":"sorted a,b,c; b=2s>=6,c>L; s divides r OR 2ac-m(L+c) in {1,2} for an integer m","result":"H3, including odd a"},
+  {"id":"G38B-family","hypotheses":"h>=2,n>=h+1; (a,b,c)=(2h+1,2hn,(2h+2)n+2h+1)","result":"H3, odd short axis, canonical negative t=h-1, r=hn(2h+2)+1"},
+  {"id":"G38C","hypotheses":"1<=q<s, circular count order with q high m+1 and s-q low m; r-C>=floor((k-1)/2); each consecutive h->g: M_h min(M_h-B+2,2B-M_g)+2(r-M_g-M_h)>=(2B-M_g)(C-M_g)","result":"H3"},
+  {"id":"G38C-family","hypotheses":"s=3 or 4,n>=100; a=2s,b=2n+1,c=3b+6s-15","result":"H3, canonical negative t=1, q=2, outside G38A and G37"}
+ ],
+ "open":["all remainders outside these gates","odd/odd non-largest axes","general negative budget and noncontainment Gale","full H3","Lean and independent/external validation"]
+}
