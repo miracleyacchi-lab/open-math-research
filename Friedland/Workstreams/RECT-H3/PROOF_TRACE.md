@@ -1,0 +1,14 @@
+# RECT-H3 reproducible proof trace
+
+This is the persistent proof index and recording protocol for the rectangular H3 workstream. Read the [shared research ledger](../../LEDGER.md) (repository path Friedland/LEDGER.md; link below) and this index before each continuation. See [central ledger](../../LEDGER.md) and [official exact statement](https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3).
+
+## Recording protocol
+1. At start, inspect the latest central ledger, this index, and directly relevant recent commits (including concurrent researchers). Preserve their commit/blob identifiers. Do not infer proof content from filenames.
+2. Write an immutable dated research directory with exact theorem statement, assumptions, numbered lemmas and full derivations, status M (paper-level argument), C (finite check), O (open obstacle), dependency DAG with pinned proof versions, source links, runnable checks, logs and hashes. Distinguish paper proof from Lean/kernel verification and upstream acceptance. Record contrary examples and interrupted checks transparently.
+3. Append a concise indexed entry to the central ledger and this index (or link a new dated entry), preserving all older material. Verify remote content by reread/hash; record the commit. If no access, disclose this and keep the pending entry, never claim saved without verification.
+4. For the eventual complete theorem, assemble a topologically ordered dependency list with exact lemma names, assumptions and immutable source commits. Audit every implication against the official quantified statement and finite-grid bounds; remove all auxiliary unproved hypotheses; then verify Lean separately. Do not treat finite tests or counts as universal proof.
+
+## Entries
+- Existing archive: consult the shared ledger and dated RECT-H3 directories for prior work; no wholesale independent mathematical audit is asserted here.
+- RR-1: [receiver rectangle scalar elimination](https://github.com/miracleyacchi-lab/open-math-research/blob/36da8205b115e573f4f531345785ef602cdefafa/Friedland/Workstreams/RECT-H3/2026-12-15/receiver-rectangle-scalar-elimination/PROOF.md) (fixed commit), including all strict E=2L-2.
+- 2026-12-15, [G1–G4: arbitrary directed graph codimension, shared-star bridge, general t receiver equality layer under stated ownership conditions, and full E=2L−1 and E=2L](2026-12-15/star-boundary-routing/PROOF.md). [Dependencies](2026-12-15/star-boundary-routing/DEPENDENCIES.md), [theorem status](2026-12-15/star-boundary-routing/THEOREMS.json), [local ledger](2026-12-15/star-boundary-routing/LEDGER.md), [replay](2026-12-15/star-boundary-routing/REPLAY.md), [hashes](2026-12-15/star-boundary-routing/SHA256SUMS). Unrestricted H3 and unhandled ownership budgets remain open. No Lean claim.
