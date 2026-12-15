@@ -1,0 +1,5 @@
+# RECT-H3 positive odd band, 2026-12-15 JST
+- M G13: direct normalized bridge incidence using disjoint coordinate cells, for a residual-one source with ordinary graph on one t-label rectangle in quotient A,B>=t+1. Handles the large t-owner source even when the prior scalar fixed-rank gate is too pessimistic. Unmatched ordinary last star variant.
+- M G14: exact H3 at E=f(t)+d, 128<=t<=a, d odd, 7<=d<=2floor(t^2/16). Cyclic reservation, clean mixed bridges and t-t bridges, Hall matching, parity-correct budget, complete complement and descending packing, genuine actual tangent perturbation and integer grid. G12+G14 remove the parity gate throughout the stated band for t>=128; no congruence or ownership-rounding gates. Cutoff 128 is sufficient, not optimal.
+- C: arithmetic 391, 24 literal star assignments spanning 4 parity types, 72 actual normalized GF1009 product block ranks. No entire tensor matrix rank or Lean verification; see REPLAY.md.
+- O: unrestricted H3, d=1..5, higher positive residuals and general negative-transfer allocation where not covered by other work. No official submission or acceptance.
