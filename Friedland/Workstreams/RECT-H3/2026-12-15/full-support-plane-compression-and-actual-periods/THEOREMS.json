@@ -1,0 +1,82 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "format": "strict H3; L=a+b-2, r=ceil(abc/(L+c)), E=ab-r, Q=E/L, d=E-L",
+  "theorems": [
+    {
+      "id": "linear-q",
+      "status": "M",
+      "conditions": [
+        "a>=10^10",
+        "2<=Q<=a/300000",
+        "a^2/(120Q)<=b<=4a^2/(5Q)"
+      ],
+      "file": "LINEAR_Q.md"
+    },
+    {
+      "id": "margin",
+      "status": "M",
+      "conditions": [
+        "0<epsilon<=1/2",
+        "a>=10^8/epsilon^4",
+        "2<=Q<=epsilon^2 a/50000",
+        "a^2/(120Q)<=b<=(1-epsilon)a^2/Q"
+      ],
+      "file": "MARGIN.md"
+    },
+    {
+      "id": "shrinking-margin",
+      "status": "M",
+      "conditions": [
+        "a>=10^30",
+        "2<=Q<=a/300000",
+        "b>=a^2/(120Q)",
+        "1-Qb/a^2>=200 sqrt(Q/a)"
+      ],
+      "file": "SHRINKING.md"
+    },
+    {
+      "id": "no-extra-gate",
+      "status": "M",
+      "conditions": [
+        "a>=10^30",
+        "Q>=2",
+        "1-Qb/a^2>=200 sqrt(Q/a)"
+      ],
+      "file": "NO_EXTRA_GATE.md"
+    },
+    {
+      "id": "cross-one",
+      "status": "M",
+      "conditions": [
+        "a>=10^10",
+        "2<=Q<=59/20",
+        "a^2/(120Q)<=b<=23 a^2/(20Q)"
+      ],
+      "file": "CROSS_ONE.md"
+    },
+    {
+      "id": "remainder-one",
+      "status": "M",
+      "conditions": [
+        "a>=5",
+        "2<=d<=b-2",
+        "E=md+1",
+        "m+d<=b"
+      ],
+      "file": "REMAINDER_ONE.md"
+    },
+    {
+      "id": "arbitrary-remainder",
+      "status": "M",
+      "conditions": [
+        "E=md+s,0<s<d,g=gcd(d,s),v=d/g,q=s/g",
+        "2<=d<=b-2",
+        "a>=s+4",
+        "m-1+v+q<=b",
+        "r-q>=vm+binomial(vs,s)-1"
+      ],
+      "file": "ARBITRARY_REMAINDER.md"
+    }
+  ],
+  "conclusion": "Actual critical tangent rank and original integer grid in each stated range. Unrestricted H3 remains OPEN."
+}

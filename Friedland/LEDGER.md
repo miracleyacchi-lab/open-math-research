@@ -4515,3 +4515,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M:** [今回の共同台帳](Workstreams/RECT-H3/2026-12-15/high-aspect-coefficient-one-and-zero-cut/LEDGER.md)。明示された高アスペクト条件で E≥2L、(E/L)b≤(1−ε)a² の全階数を排除。任意の固定 δ>0 に対し X=b/a が十分大きく a≥(1+δ)X² なら、すべての許容 c を証明。
 - **M:** 別の実フレーム論証で高欠損の有効帯、改良丸めで第一層 b≤0.9a²、d/L≤0.4 の有効帯を証明。切断損失ゼロに対し全真依存を使う残余移動上界を強化（必要条件）。
 - **C/O:** 有理数・整数算術のみ別途検算。寸法条件外の一般非包含型、無条件全H3・Lean・公式受理は未達。
+
+
+<!-- friedland-rect-h3-full-support-plane-compression-and-actual-periods-20261215 -->
+### 2026-12-15 JST — 最大支持の高欠損・係数1越え・実ラベル余り構成
+- **M:** [共同台帳](Workstreams/RECT-H3/2026-12-15/full-support-plane-compression-and-actual-periods/LEDGER.md)。実接空間の平面圧縮と動径補正で、線形 Q の高欠損帯を p=c も含め全排除。a≥10³⁰、Q≥2、1−Qb/a²≥200√(Q/a) の縮小余裕条件は補助の比率門なし。別証明で a≥10¹⁰、2≤Q≤2.95 の帯に Qb/a²>1 の明示無限族を含めた。
+- **M:** 余り1および一般余りに、局所重なりから互いに素な実ラベル群へ移すGale構成。定理に記した寸法・整数条件で全階数。整数格子証人は実ヤコビアンの最大小行列式から得る。
+- **C/O:** 実行ログは厳密な算術とGF1009の局所割当行列。元の実接空間の検査や一般証明と区別。これらの寸法門の外の非包含型負予算、全H3、Lean、公式受理は未達。
