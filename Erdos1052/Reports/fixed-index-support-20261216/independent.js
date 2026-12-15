@@ -1,0 +1,13 @@
+// Independent BigInt factorization, fraction cross products, and Fermat correction.
+const known=[6n,60n,90n,87360n,146361946186458562560000n];
+function ok(x){if(!x)throw Error('check failed')}
+function fac(n){const f=new Map();for(let p=2n;p*p<=n;p++)while(n%p===0n){f.set(p,(f.get(p)||0)+1);n/=p}if(n>1n)f.set(n,(f.get(n)||0)+1);return f}
+function pow(b,k){return b**BigInt(k)}
+function forest(b,g,S){const z=pow(b,g)+1n, P=new Set(), stack=[...fac(z).keys()].filter(p=>!S.has(p));while(stack.length){const p=stack.pop();ok(!P.has(p));P.add(p);for(const r of fac(p+1n).keys())if(!S.has(r))stack.push(r)}
+const C=new Map([...S].map(r=>[r,0]));let u=z,v=z-1n;for(const t of [z,...[...P].map(p=>p+1n)])for(const [r,k] of fac(t))if(S.has(r))C.set(r,C.get(r)+k);for(const p of P){u*=p+1n;v*=p}let x=1n,y=1n;for(const [r,c] of C){let k=c-(r===b?g:0);if(k>=0)x*=pow(r,k);else y*=pow(r,-k)}ok(u*y===v*x);return {P,C,u,v}}
+let count=0;for(const n of known){const f=fac(n),S=new Set([2n,...[...f].filter(([p,e])=>e>1).map(([p])=>p)]);let u=1n,v=1n,covered=new Set();for(const b of S){const e=f.get(b),F=forest(b,e,S);for(const p of F.P){ok(!covered.has(p));covered.add(p)}u*=F.u;v*=F.v;for(let g=1;g<=e;g++)if(e%g===0&&(e/g)%2===1)for(let h=g;h<=e;h+=g)if(e%h===0&&(e/h)%2===1){const G=forest(b,g,S),H=forest(b,h,S);for(const p of G.P)ok(H.P.has(p));for(const p of H.P)if(!G.P.has(p))for(const r of fac(p+1n).keys())ok(!G.P.has(r));let x=1n,y=1n;let rn=H.u*G.v,rd=H.v*G.u;for(const r of S){let d=H.C.get(r)-G.C.get(r);ok(d>=0);let z=d-(r===b?h-g:0);if(z>=0)x*=pow(r,z);else y*=pow(r,-z);ok(pow(2n,Math.abs(z))*rd<=pow(b,h-g)*(rn>rd?rn:rd))}ok(rn*y===rd*x);if(b!==2n&&h>g)ok(rn!==rd);count++}}ok(u===2n*v&&covered.size===f.size-S.size)}
+console.log('known UPN source/divisor interval checks:',count);
+const G=forest(2n,2,new Set([2n])),H=forest(2n,6,new Set([2n]));ok(G.u===2n*G.v&&H.u===2n*H.v);console.log('known equal pure extension 60 -> 87360 (g=2 boundary): OK');
+for(let g=3;g<100;g++){const d=pow(2n,g);ok(4n*d*45n<=32n*3n*(2n*d-1n));ok(59n*(2n*d*d)<=64n*(2n*d*d-d-2n));ok(32n*64n<59n*45n)}console.log('pure-tail exact rational checks: 97');
+count=0;for(const R of [[3n],[3n,5n],[5n,7n],[3n,7n,11n]]){const a0=2n*R.reduce((x,y)=>x*y,1n),p=[...fac(a0+1n).keys()][0],d=Number(p-1n);function rec(i,a,t){if(i===R.length){let g=a*t;ok((g+1n)%p===0n);ok(t<=R.reduce((x,r)=>x*pow(r,d-1),1n));count++;return}let r=R[i];for(let k=0;k<7;k++)rec(i+1,a*pow(r,k),t*pow(r,(d-k%d)%d))}rec(0,a0,1n)}console.log('modular correction checks:',count);
+ok(3n*30n**5n*23n*7n*161n<2n*10n*100n*1000000000n);console.log('Matveev coefficient for 2,5 rational upper check: OK');
