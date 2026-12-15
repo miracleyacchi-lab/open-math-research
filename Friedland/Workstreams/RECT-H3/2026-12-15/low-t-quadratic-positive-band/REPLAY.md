@@ -1,0 +1,3 @@
+# Replay
+Run python3 check.py and python3 check_even_extension.py with Python standard library. Both sample genuine integer format intervals via floor E=abL/(L+c), not artificial unrelated budgets. check.py verifies rank-gate inequalities at every rank 2..2l on sampled small target types, exact budget, Hall star assignments, disjointness and aggregate lower bound. The extra arithmetic case (33,34,35,t=14,d=1) is explicitly replayed. check_even_extension.py calls the prior G12 integer replay at t=14,15. No actual full tensor-rank computation is made. General proof is PROOF.md. 
+Run sha256sum -c SHA256SUMS.
