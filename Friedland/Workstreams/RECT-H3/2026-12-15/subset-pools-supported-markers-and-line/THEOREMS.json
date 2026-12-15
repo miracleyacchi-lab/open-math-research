@@ -1,0 +1,12 @@
+{
+ "target":"strict rectangular H3; A=2s>=6, B>=5, L=A+B-2<C<(A-1)(B-1), R=ceil(ABC/(L+C))=sm+q,0<q<s, mixed M=m or m+1",
+ "results":[
+  {"id":"G41S","hypotheses":"G39 genuine source h full budget, one partial target g; arbitrary n<=M_h selected labels and projected third length l","result":"exact generic partial rank min(n*min(d_h+2,K_g),K_g*l)"},
+  {"id":"G41A","hypotheses":"G40 graph, private chunk of length lambda_h uses n_h=ceil(K_g*lambda_h/d_eff) labels; count all other labels as ordinary in complement (except main), scalar capacity gate","result":"H3; ordinary count N'=R-M_g-sum_{S_g union T_g}M_h+sum_{non-main}(M_h-n_h)"},
+  {"id":"G41B","hypotheses":"selected donor pool H; c_h=n_h*d_eff, fractional H* where c_h%K>0; if at least 2 fractional, F_h intersect H*=empty and B>=2*(K+sum_{shared F_h} K_f) for each h in H*","result":"exact joint partial rank min(sum c_h,K*l); full-count main pool may replace sole main in G41A with summed capacity"},
+  {"id":"G41C","hypotheses":"full source budgets, distinct supported labels J_h <=d_h assigned to arbitrary non-full non-self receivers; u_g<=K_g, l_g<=M_h-|J_h| for any marker incoming h; K'=K_g-u_g, n_g=R-M_g-sum_{S_g}M_h; if K'>0, K'*l_g<=2*n_g-u_g and n_g-l_g>=z+floor((K'-1-z)/2), z=min(u_g,K'-1)","result":"H3, actual split partial destinations"},
+  {"id":"G41D","hypotheses":"G39/G40/G41A/B complementary test, full counts M_h>=B>=K of each main donor, exact main pool rank min(sum M_h*(a_h+2),K*l), a_h=min(d_h,K-2), N actual ordinary labels; scalar budget sum M_h*(a_h+2)+2N>=K*l","result":"rank-one exclusion and total target rank, no separate line gate"}
+ ],
+ "applications":["sorted (11,18,79) negative t=1 with positive derivative subset recycling","(14,27,172) negative t=1 with source 4 split to targets 2 and 3","all K>=9 local three-donor rotation pool with B=2K and full rank 26K (not an original H3 family)"],
+ "open":["unrestricted graph arithmetic feasibility","arbitrary pool without rotation gate","unrestricted multiple partial destinations","both non-largest dimensions odd","unrestricted negative and noncontainment Gale","Lean and official acceptance"]
+}

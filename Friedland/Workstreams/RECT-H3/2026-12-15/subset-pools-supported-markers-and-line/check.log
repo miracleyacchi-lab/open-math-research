@@ -1,0 +1,12 @@
+genuine selected-label rank tests {'subset': 1521, 'overfull': 496, 'full-normalized': 693} retries 2
+actual rotated-pool full-normalized rank (5, 10, 1, 0, 8, 3, 2, 4, 4, 70, 70) retry 0
+actual rotated-pool full-normalized rank (7, 14, 1, 0, 12, 4, 3, 5, 1, 144, 144) retry 0
+actual rotated-pool full-normalized rank (9, 18, 1, 0, 26, 3, 2, 8, 6, 234, 234) retry 0
+actual rotated-pool full-normalized rank (10, 40, 3, 1, 13, 3, 2, 9, 1, 273, 273) retry 0
+actual rotated-pool full-normalized rank (12, 48, 3, 1, 15, 3, 2, 8, 9, 312, 312) retry 0
+supported multi-target exact rows 6 7 15 [(0, 42, 42), (1, 42, 42), (2, 30, 30)] coordinate isolation tests 42 retry 0
+supported multi-target exact rows 8 9 53 [(0, 40, 40), (1, 40, 40), (2, 0, 0), (3, 0, 0)] coordinate isolation tests 80 retry 0
+supported multi-target exact rows 14 27 172 [(0, 390, 390), (1, 390, 390), (2, 400, 400), (3, 400, 400), (4, 400, 400), (5, 400, 400), (6, 351, 351)] coordinate isolation tests 510 retry 0
+(6, 7, 15) R 25 radial 25 quotient 255 expected 255 total 630 required 630
+(8, 9, 53) R 57 radial 57 quotient 795 expected 795 total 3816 required 3816
+PASS
