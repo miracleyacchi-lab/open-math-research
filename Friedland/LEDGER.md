@@ -4394,3 +4394,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M:** [成果と依存関係](Workstreams/RECT-H3/2026-12-15/all-c-coverage-and-mixed-hessian/LEDGER.md)。所定の増大する縦横比の範囲で、任意の許容 c を証明。混合Hessianにより別途の縦横比の仮定を置かず c≥200b²/a, E≥2L を全階数で排除。
 - **M+C:** c<L の全 2b≤5a、加えて a≥27 では b≤3a。一般構成、既存の証明書と、追加413形式の厳密な有限体全階数を区別。負予算の条件を緩和し、指定の既存手法を外れる完全予算の無限残余族を明示（H3の反例ではない）。
 - **O:** 任意寸法の完全証明、Lean、公式提出・受理なし。[再現ログとハッシュ](Workstreams/RECT-H3/2026-12-15/all-c-coverage-and-mixed-hessian/REPLAY.md)。
+
+
+<!-- friedland-rect-h3-linear-50-and-global-negative-packets-20261215 -->
+### 2026-12-15 JST — RECT-H3: 長軸の閾値50、任意cの合流、負予算の3分割
+- **M:** [原稿と共同台帳](Workstreams/RECT-H3/2026-12-15/linear-50-and-global-negative-packets/LEDGER.md)。小欠損も含め、a≥1000 かつ ac≥50b² だけで全Gale階数を排除。a≥6000(b/a)³ なら任意の許容 c。別経路として ac≥300b² なら最小寸法に追加条件なし。
+- **M+C:** a≥27、c<L、b≤max(4a, floor(a²/4−6a)) を全域化。s≥100 の負予算は L≤(s−21)s(s−1) で全残余を処理。有限パケット基底、特殊割当、整数検査と一般証明を区別。
+- **O:** 完全予算での分離クラスタ法に必要な剰余条件を証明。重なりを許した経路では条件付き階数が未解決。任意寸法H3、Lean、および公式提出・受理なし。[再現](Workstreams/RECT-H3/2026-12-15/linear-50-and-global-negative-packets/REPLAY.md)。
