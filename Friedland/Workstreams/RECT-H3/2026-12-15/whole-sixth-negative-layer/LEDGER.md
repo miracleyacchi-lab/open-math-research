@@ -1,0 +1,3 @@
+- **M+C:** Every strict rectangular H3 format at E=2L+6. The exact bounded complement has 119 maximal-third formats, including eight cases whose integer ordinary budget fails although the projected section count might fit the first-side dimension. All genuine GF(1009) derivative ranks pass.
+- **M:** Uniform analytic tail for arbitrary Y>=5 and a>=6 with L>=Y max(5,ceil(Y/2)+2), all remainders and slacks.
+- **O:** Smaller-width complements at higher offsets, a=5 in the uniform tail, general non-contained Gale exclusion and official acceptance.

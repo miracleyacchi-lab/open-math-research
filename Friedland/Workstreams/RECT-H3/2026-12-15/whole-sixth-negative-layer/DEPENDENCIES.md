@@ -1,0 +1,3 @@
+- [Fifth-layer projected weighted proof and rectangular exact span](../whole-fifth-negative-layer/PROOF.md) from this same research packet.
+- [Whole ordered two-cross packet rerouting and universal high pencil](https://github.com/miracleyacchi-lab/open-math-research/tree/6c3c0026c6b2121f2f69ac9dc6d5e25470224a95/Friedland/Workstreams/RECT-H3/2026-12-15/simultaneous-multi-direction-overflow).
+- [Boundary, literal tangent factorization and finite projection bridge](https://github.com/miracleyacchi-lab/open-math-research/blob/40d0e95b013e69f8d3bfd87190c6ccb8425340c1/Friedland/Workstreams/RECT-H3/2026-12-15/whole-fourth-negative-layer/PROOF.md).

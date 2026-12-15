@@ -174,3 +174,7 @@ This is the persistent proof index and recording protocol for the rectangular H3
 
 
 - [Projected wide leading bands](2026-12-15/projected-wide-leading-bands/PROOF.md): M, lowering the short-axis gate to a≥2n+2 in the stated wide domain with 2≤Y≤a+n−1. Literal n-owner / (n+1)-source extensions with an integral projected component of exact bilinear span. All corresponding c, and no extra parity or slack condition. C arithmetic only; O unrestricted H3.
+
+
+- [Whole fifth negative layer](2026-12-15/whole-fifth-negative-layer/PROOF.md): M+C all strict E=2L+5, exact rectangular projected-moving span and 60 exhaustive maximal-c literal GF(1009) checks.
+- [Whole sixth negative layer](2026-12-15/whole-sixth-negative-layer/PROOF.md): M+C all strict E=2L+6 and 119 exhaustive maximal-c GF(1009) checks. [Uniform packet width tail](2026-12-15/whole-sixth-negative-layer/UNIFORM_PACKET.md): M for all Y≥5 with a≥6 and L≥Y max(5,ceil(Y/2)+2), no extra slack/remainder restriction. Unrestricted H3, general non-contained Gale exclusion and official acceptance are O.

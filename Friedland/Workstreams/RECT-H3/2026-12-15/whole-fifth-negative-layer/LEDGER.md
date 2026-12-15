@@ -1,0 +1,4 @@
+- **M+C:** Whole strict E=2L+5. Genuine projection at fixed a,b,r reduces to maximal c. Unbounded a>=6,L>=25 is analytic without remainder or slack exceptions; the a=5 width tail uses ordinary Fiber–Hartogs.
+- **M:** An integral projected component has exact bilinear span also in the rectangular maximal-minor regime, with explicit weighted owner/predecessor incidence, Eagon–Northcott and Buchsbaum–Rim.
+- **C:** All 60 exhausted maximal-third shapes, sum of literal ambient dimensions 1,277,765, pass exact GF(1009) first-derivative replay. The 44 nonempty coupled batch fingerprints are saved. No finite test is extrapolated.
+- **O:** Unrestricted H3 and general non-contained Gale elimination remain open; no formal checker acceptance.

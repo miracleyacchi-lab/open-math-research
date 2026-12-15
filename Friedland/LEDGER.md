@@ -4758,3 +4758,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 
 <!-- h3-projected-wide-leading-20261215 -->
 - **M — 高い主指数の幅尾部:** [射影主成分による広幅の一般定理](Workstreams/RECT-H3/2026-12-15/projected-wide-leading-bands/PROOF.md)。E=nL+Y、a≥2n+2、2≤Y≤a+n−1、b≥100a²(n+Y)²では全許容 c。短辺に nY に比例する下限を課さず、広幅の全形式で予算を満たし、実 n 点交差と n+1 点の共通延長の階数まで示す。C は算術再現のみ。O は寸法制限撤廃・全 H3。
+
+
+<!-- h3-fifth-sixth-and-uniform-packet-20261215 -->
+### 2026-12-15 JST — 第五・第六負予算層の全域と A≥6 の共通幅定理
+- **M+C:** [第五負予算層](Workstreams/RECT-H3/2026-12-15/whole-fifth-negative-layer/PROOF.md) E=2L+5 を全許容寸法で閉鎖。長方形最大小行列式と Buchsbaum–Rim の無捩れ加群で、移動成分の双線形スパンを厳密化。最大 c の残り60形式を実共通延長の GF(1009) 階数で検証。
+- **M+C:** [第六負予算層](Workstreams/RECT-H3/2026-12-15/whole-sixth-negative-layer/PROOF.md) E=2L+6 も全許容寸法で閉鎖。最大 c の残り119形式を厳密検証（行列の収容条件ではなく真の予算条件で除外）。両者とも r 固定の第三方向射影と公式格子に帰着。
+- **M:** [任意 Y≥5 の共通幅定理](Workstreams/RECT-H3/2026-12-15/whole-sixth-negative-layer/UNIFORM_PACKET.md): a≥6、L≥Y max(5,ceil(Y/2)+2) で全許容 c、全余り・余剰を処理。無条件の全 H3・一般非包含型・公式受理は未達。
