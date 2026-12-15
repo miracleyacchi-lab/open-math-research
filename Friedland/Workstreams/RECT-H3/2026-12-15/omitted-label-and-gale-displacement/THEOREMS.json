@@ -1,0 +1,62 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "scope": "strict 4<=a<=b<c<(a-1)(b-1)",
+  "results": [
+    {
+      "id": "omitted_identity",
+      "type": "M",
+      "assumptions": "generic smooth equivariant family, regular Z=S^perp⊂W, locally constant intersection ranks",
+      "conclusion": "coefficients of omitted radials in selected S-lift relations lie in Z∩K_j; compressed rank at most scalar relation-plane dimension"
+    },
+    {
+      "id": "grassmann_normal",
+      "type": "M",
+      "assumptions": "e-dimensional plane meets all K_i at generic marks and independent witnesses at e distinct marks",
+      "conclusion": "e(N-e)>=e(L+1)+(r-e)(2K0-e+2); no generic defect (12,52n,117n), n>=10, with m<=3; a>=40,c>=2L forces m>a/25"
+    },
+    {
+      "id": "displacement",
+      "type": "M",
+      "assumptions": "generic complementary Gale spaces, full-spark codes, d=r-p-q=0 or 0<d<min(c,h)",
+      "conclusion": "multipliers dimension one at d=0, otherwise at most max(1,min(d+1,r-(c-d)(h-d)-1)); m=1,p<c excluded if maximal"
+    },
+    {
+      "id": "zero_label",
+      "type": "M",
+      "assumptions": "generic actual defect with true left dependence evaluation u<nu+sigma",
+      "conclusion": "rank q0 of a generic dependency vanishing at one mark obeys inequalities (1),(2) in ZERO_LABEL"
+    },
+    {
+      "id": "four_rows",
+      "type": "M+C",
+      "assumptions": "strict H3, a=4",
+      "conclusion": "tangent map surjective and required grid factors"
+    },
+    {
+      "id": "even_divisible",
+      "type": "M+C",
+      "assumptions": "strict H3, a=2s>=6 and s divides R",
+      "conclusion": "tangent map surjective and required grid factors for all c"
+    },
+    {
+      "id": "mixed_radical",
+      "type": "M",
+      "assumptions": "generic actual defect, enlarged Z as in MIXED_RADICAL",
+      "conclusion": "H_G(J_i,B_i)=0 and rank G<=k for G in Z_i; five necessary axis cut inequalities"
+    },
+    {
+      "id": "fixed_first",
+      "type": "M",
+      "assumptions": "generic actual defect; domain restrictions stated for Grassmann tests",
+      "conclusion": "fixed-first radial intersection, two Grassmann incidence inequalities, and slice-rank multiplicity test"
+    },
+    {
+      "id": "general_negative_remainder",
+      "type": "O",
+      "assumptions": "no further hypotheses",
+      "conclusion": "noncontained all-parameter exclusion remains open"
+    }
+  ],
+  "lean_status": "not run",
+  "official_status": "not submitted or accepted"
+}
