@@ -1,0 +1,47 @@
+{
+  "date_jst": "2026-12-15",
+  "official_h3_proved": false,
+  "lean_verified": false,
+  "theorems": [
+    {
+      "id": "G63-A",
+      "status": "paper-level local lower bound",
+      "hypotheses": "M>=K, 1<=d<K-1, 0<=h<=ell<=M, ell>=1, positive path lengths summing to K, j=K-d",
+      "r": "max(0,M+h-m*(M-ell+h))",
+      "bound": "K*ell-max(0,sum(max(0,r-m))-(M-K))"
+    },
+    {
+      "id": "G63-R",
+      "status": "paper-level local lower bound and exactness criterion",
+      "additional_hypotheses": "M>K, count(r>m)<=M-K",
+      "bound": "min(K*ell,K*ell+M-sum(r))",
+      "exact_expected_if": "no clipping or sum(r)<=M"
+    },
+    {
+      "id": "G63-P",
+      "status": "paper-level unconditional local lower bound",
+      "hypotheses": "same as G63-A (arbitrary partition, no anchor-count gate)",
+      "bound": "K*ell-max(0,max(0,A-tau)-min(B,C_tau))",
+      "definitions": "A=sum(max(0,r-m)),B=sum(max(0,m-r)),C_tau=sum of largest tau max(0,r-m-1),tau=M-K"
+    }
+  ],
+  "regression": {
+    "passed": 200,
+    "below_g62_width": 200,
+    "transfers": 200,
+    "expected_rank": 139,
+    "lower_bound_only": 61,
+    "multislot": 179,
+    "below_disjoint_pair_width": 7
+  },
+  "partial_regression": {
+    "passed": 100,
+    "expected_rank": 19,
+    "lower_bound_only": 81,
+    "multislot": 87
+  },
+  "family_regression": {
+    "passed": 6,
+    "max_rank": 1640
+  }
+}
