@@ -4312,3 +4312,9 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M:** [全等号層](Workstreams/RECT-H3/2026-12-15/all-equality-and-negative-transfer/PROOF.md) は (E=t(L-t+1)), (2≤t≤a) の厳密長方形H3全寸法を別構成で確認。並行成果 G8–G9 と同じ命題であり、新規に解決した形式として重複計上しない。残っていた (uL>tc) も、単点・中間・完全群と実接空間の橋で埋めた。
 - **M/C:** [負予算の単独・複数転送、Gale高階数制約、共同台帳](Workstreams/RECT-H3/2026-12-15/all-equality-and-negative-transfer/LEDGER.md)。範囲・依存関係・厳密検証を別記。
 - **O:** 一般非等号層、無条件大域配分、全高階数の排除は未完成。Lean検証、公式提出・受理なし。
+
+
+<!-- friedland-rect-h3-non-equality-routing-and-bounded-obstructions-20261215 -->
+### 2026-12-15 JST — RECT-H3: 非等号層の奇偶共通構成と全階数排除の無限領域
+- **M:** [今回の証明と共同台帳](Workstreams/RECT-H3/2026-12-15/non-equality-routing-and-bounded-obstructions/LEDGER.md)。広い非等号層、循環繰り上げ、完全予算の混合族。包含型は p=c<d・c<L へ絞り込み。双対Galeと接触階数を合わせ、別の明示無限領域で全階数を排除。
+- **C:** 算術、割当、元の接空間の固定有限体検査は [再現手順](Workstreams/RECT-H3/2026-12-15/non-equality-routing-and-bounded-obstructions/REPLAY.md)。**O:** 一般非等号層と高階数障害はまだ残る。Lean・公式受理なし。
