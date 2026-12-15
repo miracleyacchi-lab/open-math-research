@@ -1,0 +1,12 @@
+{
+ "target":"strict rectangular H3: 4<=a<=b<c<(a-1)*(b-1)",
+ "definitions":{"L":"a+b-2","R":"ceil(abc/(L+c))","E":"ab-R","negative":"sL<E<f(s+1)","f":"f(i)=i(L-i+1)","t":"s+1","J":"tL-E","W":"s(s-1)","sigma":"RL-cE","u":"tc-R","v":"c-u","division":"L=qJ+rho"},
+ "results":[
+  {"id":"G36A","status":"paper proof with fixed geometric dependencies","hypotheses":"s>=6, a>=4s+12 OR s>=12, a>=3s+2; 0<rho<J; G35 gate A or B","result":"H3"},
+  {"id":"G36B","status":"paper proof with fixed geometric dependencies","hypotheses":"s>=2, 0<rho<J, 0<u<c, chosen feasible private-high count k, exact short-template placement and active-bin test in PROOF.md section 3; labelled Hall and numerical rectangle/lift gate section 1","result":"H3"},
+  {"id":"G36C","status":"paper proof with fixed geometric dependencies","hypotheses":"s=1; u>0; ell=ceil((L-J)/J), v>=ell*u; numerical rectangle/lift gate section 1 with P=0","result":"H3"},
+  {"id":"G36C-family","status":"paper proof","hypotheses":"all integers d>=3,n>=2; (a,b,c)=(d+2,d(2n-1),d^2 n)","result":"perfect budget H3"},
+  {"id":"G36A-family","status":"paper proof","hypotheses":"all integers s>=12; (a,b,c)=(3s+2,9s^2+7s+1,(2s+1)(9s+1))","result":"perfect negative H3"}
+ ],
+ "open":["unrestricted negative budget and arbitrary primitive block","full rectangular H3","Lean and independent audit / official acceptance"]
+}
