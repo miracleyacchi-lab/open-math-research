@@ -1,0 +1,6 @@
+# RECT-H3 2026-12-15 — forced receiver rectangles and exact scalar elimination
+Status: M (conditional local theorems and entire E=2L-2 layer paper proof, no independent formal audit), C (exact finite-field diagnostic logs), O (unrestricted H3).
+- Section 2 of PROOF.md: strengthen sender rank gate by all forced receiver rectangles, C_t(r)-t per receiver. The old pure-packet size and radial gates remain where using prior theorem in other sectors.
+- Section 3: for receiver t with K=E-tL+t(t-1)>=0, exact scalar elimination including K>0 and Q<=K literal graph tests of full quotient rank. No width bound, no mark bound. Exact residual equals sender scalar kernel plus sum(K-Q). K<0 or Q>K not handled by affine surjectivity; global routing not guaranteed.
+- Section 4: every original strict H3 parameter with E=2L-2, no further size, parity, perfect-budget or rank assumption; includes entire previous (6,b,2b-2) band, plus both dimensions arbitrary. One two-owner receiver shared across two distinct sender axes kills their residual lines by a normalized actual-factor specialization. No novelty claim against all prior work.
+- Verification: 9 original format tests, including 3 shared bridges; 5 positive-kernel local profiles; 48,403 arithmetic checks. Exact logs and scripts included. No Lean or official verification.
