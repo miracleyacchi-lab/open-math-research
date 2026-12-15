@@ -1,0 +1,5 @@
+- **M:** Color-separated cohort forest transport removes the bound on q/Y in single-color transport, under the explicit mark/axis gates. Every receiver recovers its own color system via a genuine pivot Hall test. Perfect fractional examples include q>nY.
+- **M:** At leading n>=3 and u=2, the maximal-remainder single-deficit region is settled under the stated size gate; at a=2n+1 the Y gate is automatic. An infinite symbolic ray reaches that minimal axis.
+- **C:** Exact modulo-1009 colored slot replay has full rank 170/170 and nonzero unowned anchor effects; this is reduced slot output, not a raw ambient tangent replay.
+- **O:** Other u=2 remainders and medium-band regimes outside these gates; unrestricted Gale/H3 and official acceptance.
+- **C:** Five independent GF(1009) actual normalized tangent replays certify the stated ambient ranks for two-receiver delta-one examples, including an exact-budget one-singleton three-cycle. Kept separate from the colored reduced-slot replay.

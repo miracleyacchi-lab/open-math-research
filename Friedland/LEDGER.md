@@ -4799,3 +4799,7 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M:** [狭い幅の二つの余り](Workstreams/RECT-H3/2026-12-15/near-square-owner-lift-and-bounded-torsion/LEDGER.md)。E=2L+Y,L=Yu+2,Y≥12,u≥2 は全軸を処理（owner-lift）。L=2Y+1,Y≥14 も全軸を処理（真のペンシルの有限捩れ）。
 - **M+C:** [G51局所階数の鎖証明](Workstreams/RECT-H3/2026-12-15/g51-chain-rank-completion/PROOF.md)。M≥K+d−1 の真の端数に対する原階数・私有階数・拡大階数を別ルートで証明。並行G52を重複新規扱いしない。実ラベル共有Cauchy鎖により、M<K+d−1 の追加族（例 K−d|K）を閉鎖。C は七つの真の正規化行列のみ。
 - **O:** 無制限のグラフ・共通関数条件、さらに狭い局所域、残り全H3と一般非包含型・Lean・公式受理は未達。
+
+
+<!-- h3-colored-cohort-and-two-receiver-20261215 -->
+- **M+C:** [色別コホートと最小軸二受信](Workstreams/RECT-H3/2026-12-15/colored-cohort-and-minimal-two-receiver/LEDGER.md)。色別の実法空間と森に分けた実交差で単色の q≤nY 制約を外した（明示の幾何条件は残る）。別に u=2,v=Y−1 の最小軸 a=2n+1 を n≥3 の全許容範囲で処理。C は色別の縮約行列と二受信の実正規化導関数5例。全域H3は未解決。

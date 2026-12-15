@@ -1,0 +1,3 @@
+Run sha256sum -c SHA256SUMS and node replay.js. The replay convention is the real source edge-difference and sum-zero anchor system with common color coordinates, not a full ambient rank test. The expected rank is 170/170 over GF(1009) across 68 blocks with nonzero unowned anchor effects. The geometric proof controlling actual marked factors is separate in COLORED.md.
+
+Also run OPENBLAS_NUM_THREADS=1 python3 two_replay.py to reproduce the five actual normalized derivative rank certificates for RESIDUE_MAXIMAL.md. The code uses exact bounded modular blocked elimination (NumPy); the label ranks and both graph topologies are recorded in two_replay.log.
