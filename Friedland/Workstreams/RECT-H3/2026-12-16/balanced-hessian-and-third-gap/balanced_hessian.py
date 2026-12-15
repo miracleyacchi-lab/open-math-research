@@ -1,0 +1,127 @@
+"""Rational interval replay: compressed Hessian planes and balanced blocks.
+No tensor rank sampling. All inequalities use rational arithmetic.
+"""
+from fractions import Fraction as F
+from math import ceil, floor, comb, prod, isqrt
+from collections import Counter
+
+def blocks(lo,hi,rows,base):
+    """lo <= E/B <= hi; base <= B; rows <= number of available rows."""
+    low,high=ceil(lo/2),ceil(hi/2)
+    tau=lo/low
+    if high>low: tau=min(tau,F(2*low,low+1))
+    tau-=1/base
+    k=floor(rows/high)
+    return (F(k,2),tau) if k>=2 and tau>1 else (F(0),F(1))
+
+def projected(C,Y,gamma,block,a):
+    # n/m >= 1 - M/m; gamma <= L/B. Each successful upper test
+    # bounds M/m independently; bisection need not be optimal.
+    beta,tau=block
+    lo,hi=F(0),min(F(1),C/((1-2/a)*gamma))
+    T=min(Y,1/C)
+    for _ in range(10):
+        x=(lo+hi)/2
+        u=x*gamma
+        if (beta*u>=1 and beta*u*(1-1/tau)>C and
+             beta*u*(1-1/tau+(u/tau-C)*T)>C*(1-C*T)): hi=x
+        else: lo=x
+    return 1-hi
+
+def box(a,A,x,z,s):
+    """a<=first axis<=A, x<=b/first<=z, s=floor(E/L)."""
+    a,A,x,z,s=map(F,(a,A,x,z,s))
+    L,Z=1+x-2/a,1+z-2/A
+    Q=max(3/(1+(1-2/A)/x),s)
+    q=s+1-s*(s+1)/(A*Z)
+    if Q>=q: return "empty"
+    if s>=30 and A*Z<=(s-22)*s*(s-1): return "wide"
+    gamma,gammal=1+1/x,1+(1-1/a)/z
+    QB=q*gamma
+    K=ceil(QB)
+    xi=QB/a+1/(a*a*x)
+    if xi>=F(1,2): return
+    eta=xi/(1-2*xi)
+    C=min(1+eta,1+eta*(1/Q+(1-1/q)*(K-2)/(a*x-1)))
+    p=(1-eta/Q)/(1+eta*(K-2)/(a*L))
+    r=1-QB/a-1/(a*x)
+    if r<=1/(a*x): return
+    disc=(1+x)**2-4*x*r
+    t=(1+x-F(isqrt(floor(disc*10**12))+1,10**6))/2
+    assert 0<t<1 and t*(1+(1-t)/x)<r
+    D=2*t*(r-1/(a*x))/(1+r)
+    B1=blocks(max(F(3),Q*gammal),QB,a,a*x-1)
+    B2=blocks(Q*(1+x),q*(1+z+(z-1)/(a-1)),a*x,a-1)
+    beta,tau=B1
+    M,Y=Z,F(1)
+    jobs=[]
+    for turn in range(5):
+        if M<x-(K-1)/a: C,p=1+eta/Q,1-eta*Y/Q
+        G,h=p*Q-1,C*q
+        if G<=0: return
+        if beta*(p-gamma/tau)>p:
+            cap=p/(beta*(p-gamma/tau))
+            M=min(M,1+z*cap)
+            Y=min(Y,1-(1-cap)/gamma)
+        l1=projected(C,Y,gammal,B1,a)
+        l2=projected(C,Y,1+x,B2,a)
+        if l1>0: M=min(M,1/l1)
+        if l2>0: M=min(M,z/l2)
+        Y=min(Y,M/L)
+        lam=min(F(1,2),l1,l2)
+        T=lam*(1-lam) if l1+l2<1 else l1*l2-(l1+l2-1)**2/2
+        v=(h-1+1/G)/a
+        hmax=(D-1/a)*G-1/a
+        if T>0 and (M/G+1/a<=D or
+             (hmax>0 and hmax*min(lam/2,hmax/(2*M))>v)):
+            M=min(M,v/T)
+            Y=min(Y,M/L)
+        rho0=h/G
+        if M*rho0+1/a<D and M+(h+rho0+2)/a<x and h+rho0+2<a:
+            return "submersion"
+        if M<=x-1 and h<a: jobs.append((M,h))
+    if not jobs: return
+    M,h=jobs[-1]
+    n0=r*x
+    q0=floor(max(F(3),Q*(1+(1-2/a)/z)))
+    H=h*M/x
+    rho=(1-h/A)*M+1/(a*a)
+    if n0<2*rho: return
+    right=gamma/(1-h/a)
+    for n in range(2,13):
+        pi=1-n*(n-1)/(2*a*x)
+        if pi<=0: break
+        g=min(n,floor(a/q0))
+        t=min(floor(a/g),q0)
+        B=prod(comb(t+j-1,j) for j in
+               ((n+g-1-i)//g for i in range(g)))
+        T=(1-n*H/t)*min(B/(A*A),n0)
+        cost=n*(1+K*H/a)/a
+        for ep in (F(1,10),F(1,5),F(3,10),F(1,20),F(2,5)):
+            if ep*T>cost and (right/(1-cost/(ep*T)))**n*rho<(1-ep)*pi*T:
+                return "mixed"
+
+def split(a,A,x,z,s,depth=0):
+    result=box(a,A,x,z,s)
+    if result:
+        counts[result]+=1
+        return
+    assert depth<25,(a,A,x,z,s)
+    if A>a and (A+1)*x>a*z:
+        m=(a+A)//2
+        split(a,m,x,z,s,depth+1)
+        split(m+1,A,x,z,s,depth+1)
+    else:
+        y=(x+z)/2
+        split(a,A,x,y,s,depth+1)
+        split(a,A,y,z,s,depth+1)
+
+if __name__=="__main__":
+    counts=Counter()
+    # s>=60 cannot occur when s>=60 and L<=100899<38*60*59.
+    assert 999*101-2<38*60*59
+    for s in range(1,60):
+        for x,z in [(1,2),(2,4),(4,8),(8,16),(16,32),(32,64),(64,100)]:
+            split(142,999,F(x),F(z),s)
+    print("PASS: 142..999, 1 <= b/a <= 100, s=1..59")
+    print(sum(counts.values()),sorted(counts.items()))

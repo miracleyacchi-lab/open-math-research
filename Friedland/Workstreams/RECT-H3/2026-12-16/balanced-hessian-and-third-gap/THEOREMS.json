@@ -1,0 +1,19 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "field": "C",
+  "classification": "M+C",
+  "common": "4<=a<=b<c<(a-1)(b-1)",
+  "conclusion": "full genuine critical tangent span; bounded integer-grid witness and generic rank equal to ceil(abc/(a+b+c-2))",
+  "theorems": [
+    {
+      "region": "a>=142",
+      "proof": "BALANCED_HESSIAN.md",
+      "computational_basis": "646 exact rational covering boxes, no ambient rank samples"
+    },
+    {
+      "region": "c=L+3",
+      "proof": "THIRD_GAP.md",
+      "computational_basis": "exact finite packet checks and eight joint rank witnesses; analytic large range"
+    }
+  ]
+}

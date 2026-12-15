@@ -5257,3 +5257,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Remaining strict formats require 11≤a≤999, E>3b, c≥L+3, b<99,900 and, at 11≤a≤24, b<600. These are enclosing restrictions, not an exhaustive list of open cases. Full H3 and formal acceptance are not claimed.
 
 [Proof, exact certificates and scope](Workstreams/RECT-H3/2026-12-16/nine-ten-and-core-fans/PROOF.md).
+
+
+### RECT-H3: a≥142, universal third gap, and a narrower residual enclosure (2026-12-16 JST)
+
+- **M+C:** Every strict format at a≥142 without aspect, width, obstruction-rank or slack gates. Balanced genuine quotient graph blocks, compressed Hessian incidences and the tightened cubic fallback give the proof. The exact replay covers 646 rational boxes; it is not ambient rank sampling.
+- **M+C:** Every c=L+3. Genuine overflowing packet rules and residue-tree transport prove the analytic widths; the finite branch has 70,150 inputs and eight final actual joint rank certificates. Independent checks reproduce both logs.
+- **O:** Remaining candidates have 11≤a≤141 and b<39,600, with b<600 at 11≤a≤24, b<400a at 25≤a≤99 and b<100a at 100≤a≤141. In all cases E≥3b+1, c≥L+4 and previously certified gates must be excluded. General H3 and formal acceptance are not asserted.
+
+[Proofs, rational replay and exact certificates](Workstreams/RECT-H3/2026-12-16/balanced-hessian-and-third-gap/PROOF.md).
