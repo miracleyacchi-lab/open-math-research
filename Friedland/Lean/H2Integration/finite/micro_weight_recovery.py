@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply an exact, narrow adapter to the pinned existing seed recovery driver.
 The generated driver lives beside its imports in a disposable checkout.
-No changes to the proof declarations or to the original driver are made.
+The original theorem statements and driver are kept; heavy proof bodies are refined.
 """
 import hashlib
 from pathlib import Path
@@ -111,6 +111,67 @@ def refine_weight(files,chunks,case,limit=4):
     return out,{"original_chunks":chunks,"weight_refinements":metadata}
 
 
+
+# The split pilot isolated layout as the actual memory bottleneck. Refine
+# that single declaration without changing any previously checked module.
+def refine_layout(files, chunks, case, limit=32):
+    if case!="23_23": return files,chunks
+    name="SeedGroup6Part1_2Micro1"
+    raw=files[name]
+    old="theorem layout : masksAgree label mask := by decide +kernel"
+    assert raw.count(old)==1
+    head,tail=raw.split(old)
+    footer="\nend ResearchVerification.Friedland.SquareH2.PivotWitness.Mark.W23_23\nend\n"
+    assert tail==footer
+    imports,section=head.split("\nsection\n",1)
+    assert all(x.startswith("import ") for x in imports.splitlines() if x)
+    assert all(not x.strip() or x.startswith(("namespace ","open ","set_option "))
+               for x in section.splitlines())
+    n=1044
+    assert 0<limit<n
+    leaves=[]
+    joins=[]
+    def rec(s,k):
+        label=f"layoutRangeFrom{s}Len{k}"
+        lhs=f"theorem {label} : {_NS}.holds layoutRangeRow {s} {k} (by decide) := "
+        if k<=limit:
+            leaves.append((s,k,lhs+f"by\n  unfold {_NS}.holds layoutRangeRow\n  decide +kernel\n"))
+        else:
+            l=k//2
+            a,b=rec(s,l),rec(s+l,k-l)
+            joins.append(lhs+f"{_NS}.join layoutRangeRow {s} {l} {k-l} (by decide) {a} {b}\n")
+        return label
+    root=rec(0,n)
+    assert [i for s,k,_ in leaves for i in range(s,s+k)]==list(range(n))
+    # The exact predicate is the unfolded original masksAgree, not a new
+    # test or an approximation to the original mask requirement.
+    pieces=["def layoutRangeRow (j : Fin 1044) : Prop :=\n  digit (mask (label j)) j.val = B - 1\n"]
+    pieces.extend(p for _,_,p in leaves)
+    pieces.append("".join(joins)+
+        "theorem layout : masksAgree label mask := by\n"+
+        f"  exact {_NS}.close layoutRangeRow (by decide) {root}\n")
+    out={}
+    names=[]
+    for module,src in files.items():
+        if module!=name:
+            out[module]=src
+            continue
+        previous=None
+        for i,p in enumerate(pieces):
+            m=name if i==len(pieces)-1 else f"{name}Layout{i}"
+            assert m not in out and (m not in files or m==name)
+            h=imports.rstrip("\n")+"\n"
+            if previous: h+="import "+previous+"\n"
+            out[m]=h+"\nsection\n"+section+"open _root_.Friedland.Word _root_.Friedland.Word.Plane\n"+p.rstrip("\n")+footer
+            previous=m
+            names.append(m)
+    assert names[-1]==name
+    assert all(out[m]==src for m,src in files.items() if m!=name)
+    chunks=dict(chunks,layout_refinement={"original_module":name,
+        "refined_modules":names,"n":n,"leaf_count":len(leaves),"max_columns":limit})
+    return out,chunks
+
+
 def main():
     here=Path(__file__).resolve().parent
     source=(here/"recover_seed_batch.py").read_bytes()
@@ -120,7 +181,7 @@ def main():
         nonlocal s
         if s.count(old)!=1: raise RuntimeError("changed adapter anchor: "+old[:80])
         s=s.replace(old,new)
-    replace("from assemble_case import bundle","from assemble_case import bundle\nfrom split_seed_modules import split_group\nfrom micro_weight_recovery import refine_weight")
+    replace("from assemble_case import bundle","from assemble_case import bundle\nfrom split_seed_modules import split_group\nfrom micro_weight_recovery import refine_weight, refine_layout")
     replace('        generated[name] = sha(g)', '''        original_hash=sha(g)
         # Keep the six already verified original grouped modules unchanged.
         if k in {"13_108","9_28","8_34","11_26","10_36","10_24"}:
@@ -128,6 +189,7 @@ def main():
         else:
             files,chunks=split_group(name,g.read_text(),k)
             files,chunks=refine_weight(files,chunks,k)
+            files,chunks=refine_layout(files,chunks,k)
             report.setdefault("split_cases",{})[k]={"original":original_hash,"chunks":chunks,"modules":{}}
             for m,src in files.items():
                 p=work/(m+".lean")
