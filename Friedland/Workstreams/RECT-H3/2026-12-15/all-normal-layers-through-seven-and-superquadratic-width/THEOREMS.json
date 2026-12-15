@@ -1,0 +1,48 @@
+{
+  "format": "strict H3: 4<=a<=b<c<(a-1)(b-1), L=a+b-2, r=ceil(abc/(L+c)), E=ab-r, d=E-L",
+  "theorems": [
+    {
+      "id": "all-small-layers",
+      "status": "M+C",
+      "assumptions": [
+        "0<=d<=7"
+      ],
+      "conclusion": "Full true tangent rank and original grid for all admissible dimensions",
+      "proof": "PROOF.md"
+    },
+    {
+      "id": "freed-graph",
+      "status": "M",
+      "assumptions": [
+        "3<=d<=b-2",
+        "s=E mod d",
+        "other arbitrary-remainder gates"
+      ],
+      "conclusion": "Graph threshold weakens to a>=s+3",
+      "proof": "FREE_COORDINATE.md"
+    },
+    {
+      "id": "sqrt-band",
+      "status": "M",
+      "assumptions": [
+        "1<=d",
+        "d^2<=b",
+        "b>=4000 or b>=4a"
+      ],
+      "conclusion": "Full true tangent rank and original grid",
+      "proof": "SQRT_BAND.md"
+    },
+    {
+      "id": "superquadratic-band",
+      "status": "M",
+      "assumptions": [
+        "a>=10^15",
+        "a^2<=b<=a^3/10^6",
+        "4/a<=d/L<=a^2/(8b)"
+      ],
+      "conclusion": "Full true tangent rank and original grid",
+      "proof": "SUPERQUADRATIC.md"
+    }
+  ],
+  "open": "The rest of the normal layers and unrestricted H3 remain open."
+}

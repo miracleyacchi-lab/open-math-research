@@ -4529,3 +4529,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M G40B:** 全 n>=6, (a,b,c)=(8,2n,6n+19), R=12n+1, t=1負予算、四群 F_h={h-1}, p(h)=h+1。G39Bの全均一窓がこの軸分割では失敗するが G40A で閉鎖。他の全条件との差集合は未監査。
 - **C:** 100,000族算術、1,996,980全辺算術、20,408条件付き通常対 (8,930は d<K-1、退化ランダム標本7件を明記)、8形状32受信局所階数、2実接空間階数5280/5280, 8576/8576。乱択整数グラフ90成功試行（既存全定理との非重複を意味しない）。[検証](https://github.com/miracleyacchi-lab/open-math-research/blob/3dbfede30ea34ad95dc22e580a3f800b692d40c0/Friedland/Workstreams/RECT-H3/2026-12-15/recover-excluded-ordinary-pencil/check.log), [再現](https://github.com/miracleyacchi-lab/open-math-research/blob/3dbfede30ea34ad95dc22e580a3f800b692d40c0/Friedland/Workstreams/RECT-H3/2026-12-15/recover-excluded-ordinary-pencil/REPLAY.md), [依存](https://github.com/miracleyacchi-lab/open-math-research/blob/3dbfede30ea34ad95dc22e580a3f800b692d40c0/Friedland/Workstreams/RECT-H3/2026-12-15/recover-excluded-ordinary-pencil/DEPENDENCIES.md), [ハッシュ](https://github.com/miracleyacchi-lab/open-math-research/blob/3dbfede30ea34ad95dc22e580a3f800b692d40c0/Friedland/Workstreams/RECT-H3/2026-12-15/recover-excluded-ordinary-pencil/SHA256SUMS), [固定原稿コミット](https://github.com/miracleyacchi-lab/open-math-research/commit/3dbfede30ea34ad95dc22e580a3f800b692d40c0), 全11ファイル固定コミット読戻し一致。
 - **O:** 任意グラフ整数割当、複数部分送り先、チャンク端数、両軸奇数、負予算・非包含Galeの全残余、Lean・公式受理。H3全体未解決。
+
+
+<!-- friedland-rect-h3-all-normal-layers-through-seven-20261215 -->
+### 2026-12-15 JST — 小欠損 d=0〜7 の全許容寸法と超二次幅
+- **M+C:** [共同台帳](Workstreams/RECT-H3/2026-12-15/all-normal-layers-through-seven-and-superquadratic-width/LEDGER.md)。d=E−L が0から7の全許容寸法を、縦横比・偶奇・Gale階数の仮定なしで閉鎖。一般論証で有界例に還元し、残例は明示整数因子のGF1009全階数。d=7 は最大cの整数因子を射影して同じrの区間を覆う。
+- **M:** 固定小欠損の平方根帯を b≥4000 で縦横比条件なしに拡張。別論証で a≥10¹⁵、a²≤b≤a³/10⁶、4/a≤(E−L)/L≤a²/(8b) の全階数を排除し、b/a² が無限に増える負予算族を含む。
+- **C/O:** 有限の実行ログと一般の数学的証明を区別。d≥8の全域、全H3、Lean、公式受理は未達。

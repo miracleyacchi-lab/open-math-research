@@ -1,0 +1,9 @@
+# Pinned dependencies and scope
+
+Inspected main 0d3c408cb0d33b7b88a69f58207467465e70650e, both shared ledger and proof trace. Target [H3](https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3) and [original rank conjecture](https://arxiv.org/abs/0805.3777).
+
+- The all-four-row result is odd-four.md and its prior even companion in omitted-label-and-gale-displacement at aedc17bad88f204a9aaba1870dfeb92e4e41ff24; old normal-line boundary and full normal sums are recorded in Friedland/Research/2026-12-04/full-normal-sums-gale-period/PROOF.md, blob 4e370fc28a8264731b8e5bf8038393db13f7fd6b. The latter's sections 2–3 provide the explicit actual Cauchy graph and rank opens, not generic independent normals.
+- Prior package full-support-plane-compression-and-actual-periods, fixed 0d3c408cb0d33b7b88a69f58207467465e70650e: REMAINDER_ONE.md and ARBITRARY_REMAINDER.md for actual overlap-to-disjoint gluing. The new extra graph coordinate for d≥3 is an extension of that model, not a change to its row budget.
+- Friedland/Research/2026-12-06/receiver-dominance-period/PROOF.md, blob 4de565990520edde8b14b77e31254b919ff88e09, and 2026-12-07/bilinear-nonannihilation-gale/PROOF.md, blob da3263ebac48254b12412a25f8be4970da6c0982. The latter is used with u≥2 so its B equals its L (our m). These receiver theorems are existence results at actual labels.
+- For the large-width extension: the aggregate-frame proof in full-first-layer-and-aggregate-frame-shadow, the normal-kernel theorem FIXED_FIRST in omitted-label-and-gale-displacement, the fractional pure-arm proof, COMMON_TANGENT, the exact genuine radial kernel and LONG_RADIAL. LINEAR_50 is separately used only in the aspect-free square-root corollary for b<4a.
+- No claim to have re-proved the full historical dependency DAG, independently reviewed it externally, or received official validation.
