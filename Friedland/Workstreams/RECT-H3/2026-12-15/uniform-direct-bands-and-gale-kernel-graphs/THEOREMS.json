@@ -1,0 +1,34 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "theorems": [
+    {
+      "grade": "M",
+      "id": "G57BANDS",
+      "domain": "strict H3; E=ab-ceil(abc/(a+b+c-2)), L=a+b-2",
+      "assumptions": [
+        "(ac>=28 b^2 and E>=2L) OR (ac>=19 b^2 and E>=3L)"
+      ],
+      "conclusion": "actual ordinary tangent rank abc; bounded coordinatewise integer witness"
+    },
+    {
+      "grade": "M",
+      "id": "G57RATIONAL",
+      "domain": "actual-label CUT_GROWTH setup p<c, 1<=v<=w-1, marked rank cutoff K>=2",
+      "assumptions": [
+        "(K-1)r>aKv+K(a-K)-3 OR [b>=2a and (2K-1)r>bKv+K(a+b-2K)-3]"
+      ],
+      "conclusion": "tau_v=0"
+    },
+    {
+      "grade": "M",
+      "id": "G57GRAPH",
+      "domain": "a>=2,b>=a,r<=ab generic pairs, e-plane annihilates all pairs and supplies witnesses of rank a-1 singular at more than (ae)^2 marks",
+      "conclusion": "e>=a and e(ae)^2+binom(a,2)b-(a-1)r+(e-a)E>=0; paper consequences for conditional thin branches"
+    }
+  ],
+  "open": [
+    "other dimensional bands",
+    "unrestricted general Gale exclusion",
+    "full H3; Lean/official submission"
+  ]
+}

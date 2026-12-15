@@ -1,0 +1,14 @@
+# Pinned dependencies
+
+Read both common ledgers and the G56 contact proof at `464a8eae4879066656ee8559638cae4e790e016a`. Paper dependency paths under `Friedland/Workstreams/RECT-H3/2026-12-15/` at this fixed commit:
+- [rank-conditioned-joint-contact-obstructions/PROOF.md](https://github.com/miracleyacchi-lab/open-math-research/blob/464a8eae4879066656ee8559638cae4e790e016a/Friedland/Workstreams/RECT-H3/2026-12-15/rank-conditioned-joint-contact-obstructions/PROOF.md)
+- [contact-planes-and-global-negative-peeling/CONTACT_PLANES.md](https://github.com/miracleyacchi-lab/open-math-research/blob/464a8eae4879066656ee8559638cae4e790e016a/Friedland/Workstreams/RECT-H3/2026-12-15/contact-planes-and-global-negative-peeling/CONTACT_PLANES.md)
+- [bounded-gale-closure-and-extended-negative-routing/FRACTIONAL_PURE_ARM.md](https://github.com/miracleyacchi-lab/open-math-research/blob/464a8eae4879066656ee8559638cae4e790e016a/Friedland/Workstreams/RECT-H3/2026-12-15/bounded-gale-closure-and-extended-negative-routing/FRACTIONAL_PURE_ARM.md)
+- [all-c-coverage-and-mixed-hessian/MIXED_HESSIAN.md](https://github.com/miracleyacchi-lab/open-math-research/blob/464a8eae4879066656ee8559638cae4e790e016a/Friedland/Workstreams/RECT-H3/2026-12-15/all-c-coverage-and-mixed-hessian/MIXED_HESSIAN.md)
+- [linear-50-and-global-negative-packets/LINEAR_50.md](https://github.com/miracleyacchi-lab/open-math-research/blob/464a8eae4879066656ee8559638cae4e790e016a/Friedland/Workstreams/RECT-H3/2026-12-15/linear-50-and-global-negative-packets/LINEAR_50.md)
+- [local-cuts-and-symmetric-long-axis/CUT_GROWTH.md](https://github.com/miracleyacchi-lab/open-math-research/blob/464a8eae4879066656ee8559638cae4e790e016a/Friedland/Workstreams/RECT-H3/2026-12-15/local-cuts-and-symmetric-long-axis/CUT_GROWTH.md)
+- [local-cuts-and-symmetric-long-axis/CONTACT_CUTS.md](https://github.com/miracleyacchi-lab/open-math-research/blob/464a8eae4879066656ee8559638cae4e790e016a/Friedland/Workstreams/RECT-H3/2026-12-15/local-cuts-and-symmetric-long-axis/CONTACT_CUTS.md)
+- [omitted-label-and-gale-displacement/OMITTED_IDENTITY.md](https://github.com/miracleyacchi-lab/open-math-research/blob/464a8eae4879066656ee8559638cae4e790e016a/Friedland/Workstreams/RECT-H3/2026-12-15/omitted-label-and-gale-displacement/OMITTED_IDENTITY.md)
+- [omitted-label-and-gale-displacement/GRASSMANN_NORMAL.md](https://github.com/miracleyacchi-lab/open-math-research/blob/464a8eae4879066656ee8559638cae4e790e016a/Friedland/Workstreams/RECT-H3/2026-12-15/omitted-label-and-gale-displacement/GRASSMANN_NORMAL.md)
+
+[Official H3 statement](https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3); [Friedland](https://arxiv.org/abs/0805.3777); [Abo–Ottaviani–Peterson](https://arxiv.org/abs/math/0607191) for prior context. No classification or official Lean acceptance is assumed.

@@ -4845,3 +4845,11 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M:** 両側射影による接触空間の和の下界。対称 Hessian、入れ子の混合 Hessian の正確な積空間次元と、多列の接触シャドウを統合。共同運動の小さい側と大きい側の双方に別の必要条件。
 - **C:** GF(1009) の接触積次元 2430 検算、補助階数の整数式 1000 検算。長方形 H3 の有限テンソル検算ではない。[再現手順](Workstreams/RECT-H3/2026-12-15/rank-conditioned-joint-contact-obstructions/REPLAY.md)。
 - **O:** 低階数切断が得られない高階数候補、列の追加増分の一般下界、未処理の非包含型の枝、全域 H3、Lean・受理。
+
+
+<!-- h3-g57-uniform-direct-bands-and-gale-kernel-graphs-20261215 -->
+### 2026-12-15 JST — G57: 全階数を排除する長軸域と実ラベルの核の条件
+- **M:** [全階数の証明](Workstreams/RECT-H3/2026-12-15/uniform-direct-bands-and-gale-kernel-graphs/PROOF.md)。ac≥28b² かつ E≥2L、または ac≥19b² かつ E≥3L なら、実接空間が全体を張る。短軸の別下限・縦横比の追加制限・Gale階数の上限なし。大きさが異なる接触部分空間を組み合わせ、印付き最小階数の境界でも補助写像の全射を確保。該当範囲の整数格子への接続を含む。
+- **M（条件付き）:** [有理曲線による切断](Workstreams/RECT-H3/2026-12-15/uniform-direct-bands-and-gale-kernel-graphs/RATIONAL_CUT.md) は階数低下の次数を計上し、単独の極も真の標本として加える。[核グラフによる階数の下限](Workstreams/RECT-H3/2026-12-15/uniform-direct-bands-and-gale-kernel-graphs/FULL_RANK_GRAPH.md) は第三係数を独立とみなさず全radial条件を使用。固定短軸二族の薄い接触分岐も処理したが、寸法族全体の解決とは数えない。
+- **C:** 解析に使う定数と15847件の寸法算術を厳密検算。[再現手順](Workstreams/RECT-H3/2026-12-15/uniform-direct-bands-and-gale-kernel-graphs/REPLAY.md)。有限の接空間 rank witness とは別。
+- **O:** 上記寸法域の外の一般高階数、全域の非包含型排除、長方形H3全体、Lean・公式受理。
