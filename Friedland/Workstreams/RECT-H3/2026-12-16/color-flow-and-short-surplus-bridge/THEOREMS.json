@@ -1,0 +1,49 @@
+{
+  "date_jst": "2026-12-16",
+  "official_h3_proved": false,
+  "lean_verified": false,
+  "local": [
+    {
+      "id": "G66-C",
+      "status": "M",
+      "bound": "sum_c min(K,(d+1)*k_c+d*chi_c)"
+    },
+    {
+      "id": "G66-F",
+      "status": "M",
+      "bound": "B+max_integral_flow",
+      "donor_cap": "min(s_c,k_c)",
+      "edge_cap": "k_recipient",
+      "recipient_cap": "min(u_c,(d-1)*k_c)"
+    },
+    {
+      "id": "G66-U",
+      "status": "M",
+      "expected_gate": "d>=3,K>=d*(d+1) OR d=2,K>=9; additional gate in proof"
+    }
+  ],
+  "global": [
+    {
+      "id": "G66-Short",
+      "status": "M+C (arithmetic bridge only, pinned literal theorem dependencies)",
+      "region": "all strict 41<=a<=b<c<a+b-2",
+      "earlier_threshold": 581,
+      "tracks": 333506,
+      "success": 333171,
+      "failed": 335,
+      "max_failed_a": 40,
+      "slack_repair": 398
+    }
+  ],
+  "rank_check": {
+    "selected": 180,
+    "arbitrary": 100,
+    "focused": 40
+  },
+  "concurrent": {
+    "head": "1143b1e84bb5064a036af022f064d35b68c583e2",
+    "short_complete_recorded": true,
+    "our_short_is_alternate": true,
+    "independent_full_atlas_replay": false
+  }
+}
