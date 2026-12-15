@@ -1,0 +1,6 @@
+# RECT-H3 G19–G20 (2026-12-15 JST)
+M G19: strict H3, 14<=t<=a, 1<=d=E-f(t)<=t-1. Improved P(w) bound, two preloads per singleton, finer p bound and exact arithmetic at t=14,w=9,d=1. 
+M G20: strict H3, 14<=t<=a, t<=d<=2floor(t^2/16), d odd. Cyclic ordinary I, clean unit bridge Hall, shared donor pools for intermediate nonunit stars and t unit bridges, at most one intermediate unit overall, aggregate packing.
+M §5: even band G12 extends to t=14,15. Combined G9/G12/G19/G20: ALL 0<=d<=2floor(t^2/16) for t>=14, from previous full band cutoff 128. No parity, divisibility, ownership-rounding, a>=3t restrictions.
+C: check.py: 12,065 arithmetic and scalar gate sample calls, 169 selected complete allocations plus the unique low arithmetic case (33,34,35,14,1) checked as a complete allocation; check_even_extension.py: 11,880 arithmetic and scalar gate sample calls and 64 complete allocations. Total 23,945 sample calls, 234 full allocation replays (not necessarily distinct). No new full tangent-rank computations, no Lean, no official submission. Proof is general analytic relative to prior geometric lemmas.
+O: t<14 and offsets above quadratic bound not covered by other workstreams; arbitrary H3 open. Gale and negative receiver research remains separate. No full archive independent reproof/novelty claim.
