@@ -1,0 +1,115 @@
+name: Friedland square H2 split integration recovery
+on:
+  push:
+    branches: [friedland-h2-official-first-steps-20261214]
+    paths:
+      - '.github/workflows/friedland-square-h2-split-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: friedland-square-h2-recover-one-seed
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3d1f3201d63d6617da148eeba346c819edcb632f
+          path: candidate
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49330787834
+          name: square-h2-integration-batch-01-1
+          path: ${{ runner.temp }}/common
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49297976543
+          pattern: square-h2-pending-shard-*-1
+          path: ${{ runner.temp }}/shards
+      - name: Verify split source boundaries and enforce memory cap
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = "3d1f3201d63d6617da148eeba346c819edcb632f"
+          FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
+          python3 -B -m py_compile "$FIN/split_seed_modules.py" "$FIN/split_recovery_driver.py"
+          PYTHONPATH="$FIN" python3 -B - <<'PY'
+          from split_seed_modules import split_group
+          ns="ResearchVerification.Friedland.SquareH2.PivotWitness.Mark"
+          raw=("import Bundle8_33\nimport Mathlib\n\nsection\nnamespace A\n"
+               "open Nat\nset_option maxHeartbeats 2000000\ndef n : Nat := 1\n"
+               "theorem one : n = 1 := rfl\n#print axioms one\nend A\nend\n"
+               "\nsection\nnamespace B\ndef m : Nat := A.n\n"
+               "theorem two : m = 1 := A.one\nend B\nend\n\nnamespace "+ns+
+               "\n\ntheorem verified_1_2 : compactCheck 0 := by exact h\n"
+               "#print axioms verified_1_2\nend "+ns+"\n")
+          files,parts=split_group("SeedGroup0",raw,"1_2",max_declarations=1)
+          assert len(files)==5 and len(parts)==4
+          assert "theorem one : n = 1 := rfl" in files["SeedGroup0Part0_1"]
+          assert "theorem two : m = 1 := A.one" in files["SeedGroup0Part1_1"]
+          assert files["SeedGroup0"].startswith("import SeedGroup0Part1_1\n")
+          print("Split boundary regression passed; synthetic fixture is not a Lean proof.")
+          PY
+          sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
+      - name: Check three existing cases in smaller modules
+        shell: bash
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          LEAN_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/h2-python"
+          PY="$RUNNER_TEMP/h2-python/bin/python"
+          "$PY" -m pip install numpy
+          FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
+          args=(--reuse-closure "$RUNNER_TEMP/common")
+          for i in 0 1 2 3 4 5; do
+            d="$RUNNER_TEMP/shards/square-h2-pending-shard-$i-1"
+            test -f "$d/receipt.json"
+            args+=(--reuse-shard "$d")
+          done
+          timeout --kill-after=30s 18000 lake env "$PY" -B "$FIN/split_recovery_driver.py" . "$RUNNER_TEMP/recovery" --case 11_31 13_24 23_23 "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+      - name: Preserve new checkpoints and resource diagnostics
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B candidate/Friedland/Lean/H2Integration/finite/archive_seed_delta.py "$RUNNER_TEMP/recovery" "$RUNNER_TEMP/delta" --log "$RUNNER_TEMP/recovery.log"
+          python3 - <<'PY'
+          import os,pathlib,shutil
+          t=pathlib.Path(os.environ['RUNNER_TEMP'])
+          for d in ("project","numbers"):
+              for p in (t/"recovery"/d).glob("*.resources"):
+                  dst=t/"delta"/"resources"/d/p.name
+                  dst.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(p,dst)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-split-pilot-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/delta/
+          if-no-files-found: error
+          retention-days: 30
