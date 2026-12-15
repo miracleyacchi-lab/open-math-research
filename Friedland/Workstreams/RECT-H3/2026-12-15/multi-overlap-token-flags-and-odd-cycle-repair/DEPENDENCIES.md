@@ -1,0 +1,7 @@
+- G49 aa80dbc43df4efeb4d4be1bcd5e2cd160c6a322f singleton-polynomial-bins-and-divisible-closure/PROOF.md §§1,4: G49A included-exponent realization and polynomial matrix module; exact fractional pool design.
+- G50 7b7aa29e41d22e8f76096055b4b4c3ec44ad2403 fixed-quotient-singleton-overlap-and-alternating-obstruction/PROOF.md §§1,2,3,4,6: selected evaluation budget and fixed quotient flags, ordinary completion and odd loss proof, G50F.
+- G51 b1e827c0f66e764b7a54ecc857757d858039a91c augmented-bins-at-infinity-and-cyclic-fractions/PROOF.md §§1–3: augmented original coefficient realization and reduced column degree, single overlap, G51D/E narrow transversality and small d original rank.
+- G48 4f3b0ea09c67f3bd24cfce3d4a24137d4189c932 diagonal-repeated-markers-and-all-singleton-jets/PROOF.md original singleton perturbation/normalization.
+- G39 f3e440e359f695e08f073bc35de1f8faf30ff6a4 multi-donor-chunks-and-full-windows/PROOF.md genuine lifting and integer-grid bridge.
+- Primary Friedland https://arxiv.org/abs/0805.3777 ; Abo/Ottaviani/Peterson https://arxiv.org/abs/math/0607191 ; official https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical . Current turn rechecked primary literature, no all-archive novelty claim.
+- Presave main 13828c98fa1fd8357f1d32a9ae961d1d43cbbc40 both ledgers rechecked: parallel fixed-band finite-width reduction (all fixed n,Y, but finite complements not checked) and narrow quotient packet/cohort transport (explicit capacity gates) recorded after G51. Preserve these, not re-proved here.

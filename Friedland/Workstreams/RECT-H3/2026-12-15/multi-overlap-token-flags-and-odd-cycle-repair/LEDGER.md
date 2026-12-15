@@ -1,0 +1,6 @@
+- P: G52A all narrow original local rank M=K+d-1 (M>K) at all ell, d>=4 subset p as well, small d full from G51E. G51D then all narrow triples and all mixed-count fractional local ranks.
+- P: G52B q>=2 original and augmented chain multiple merges, actual exponent cost K+2 independent of d. G51 diagnostic separate from genuine rows.
+- P: G52C distinct tokens on full receiver sets, precise rank conditions, exact cyclic pools with G51 fixed flags. Unbounded example B=3k+1 M=2k+1 k>=4 old common component fails but all three pools pass.
+- P: G52D s>=2 odd alternating square donors jointly exactly 2Ks, first-order cyclic Schur repair; G52E single plus K ordinary budgeted rows exactly 3K second-order Schur repair. Genuine isolated odd loss remains.
+- C: plancheck 55025 narrow, 2643 subset q>=2, 9755 aug q>=2. 400 actual merged, 205 multi, max13. Nine token pools, 36 odd pairs,24 odd cycles,36 odd+ordinary. No global tangent certs this turn.
+- O: arbitrary graph/assignment existence, unresolved token incidence and q=1 outside gates, pair donor, general Gale, H3, Lean/external.
