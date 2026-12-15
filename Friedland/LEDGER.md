@@ -5170,3 +5170,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Residual long-third cases with 2E>3b outside earlier gates and the explicit b<500,000,000, a<1000 outer box. Full H3 and formal acceptance not claimed.
 
 [Proof, exact scalar replay and seven actual ranks](Workstreams/RECT-H3/2026-12-16/half-anchor-width-free/PROOF.md).
+
+
+### RECT-H3: absolute linear outer width (2026-12-16 JST)
+
+- **M:** b≥40,000a now guarantees the full actual critical tangent rank throughout strict H3. At a nearly collapsed nodal factor, a determinantal incidence supplies several genuine first-arm equations per label; the complementary score region is treated by effective old-code growth.
+- **M:** Together with the pinned a≥1,000 result and the inclusive boundary, possible residual triples have 5≤a≤999 and b<40,000a≤39,960,000, after removing the already proved high-third, short-third, diagonal, and other strips. The earlier half-billion envelope is superseded.
+- **O:** Complete exclusion of the finite remainder and formal acceptance remain open.
+
+[Proof and independent review](Workstreams/RECT-H3/2026-12-16/linear-outer-width/PROOF.md).

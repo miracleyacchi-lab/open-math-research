@@ -1,0 +1,3 @@
+# Dependencies and independent review
+
+The manuscript pins genuine initial tangent geometry, reductions and exact small-case inputs at 3036d9ffe739d6f428cc646b8c8020516dc39e04. The earlier broader width and all-parameter high-third strip are compatible; the linear outer proof does not invoke the latter extra strip. Independent review checked the nearly collapsed nodal factor variation and its determinantal cost, invariance under the factor gauge, independent true first-arm conditions, and every effective old-code row and endpoint comparison. No small-format scan or unspecified asymptotic bound is used.
