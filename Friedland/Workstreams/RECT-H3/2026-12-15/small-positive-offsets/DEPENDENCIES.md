@@ -1,0 +1,5 @@
+# Fixed dependencies
+- G10–G12 [proof](https://github.com/miracleyacchi-lab/open-math-research/blob/68b3dc4ab9d5dc345d743c5a0b300e937b3f2e8a/Friedland/Workstreams/RECT-H3/2026-12-15/positive-even-residual-band/PROOF.md), blob 276ea57144810b66fec865282b7b4a9fed7e817e.
+- G13–G14 [proof](https://github.com/miracleyacchi-lab/open-math-research/blob/31b8f65bc94677654f7935f3dcda31db91472f10/Friedland/Workstreams/RECT-H3/2026-12-15/positive-odd-residual-band/PROOF.md), blob 0c41c08096401231d567bf94a6e2db974fa57580.
+- The preceding two packages read back in full. Their earlier dependencies provide G1/G2/G3/G8. G15 changes only the reservation and packing at small d, all geometry inherited. No H2 dependency.
+- Concurrent new [non-equality-routing-and-bounded-obstructions ledger](https://github.com/miracleyacchi-lab/open-math-research/blob/main/Friedland/Workstreams/RECT-H3/2026-12-15/non-equality-routing-and-bounded-obstructions/LEDGER.md), blob 985b5c28273f8373c7f1c35c83e70535e5e7dec0, was read after prior package publication; its wide non-equality a>=3t sector may overlap, not used here. No novelty claim across all proofs.
