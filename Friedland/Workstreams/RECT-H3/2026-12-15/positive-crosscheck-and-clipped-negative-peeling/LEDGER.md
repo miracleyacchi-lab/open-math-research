@@ -1,0 +1,5 @@
+# RECT-H3: positive cross-check and negative clipped peeling
+2026-12-15 JST. Common ledger checked at b31fd7834c6989113217ac922814b0a56b8ab371: positive canonical region already closed by the parallel team; containment Gale closed; noncontainment and negative remain.
+- M: NEGATIVE.md G35, gates A and B including general s>=2 with a>=4s^2+40. Concentrated whole short packets and clipped overfilled receivers, exact budget, global Hall, actual first/second-order transfer, fixed rectangle and exterior ranks. s=2..5,a>=40 also. Not asserted new relative to every other theorem.
+- M+C (redundant confirmation): POSITIVE_CROSSCHECK.md, G33 t=3 tail sharpened and finite remainder audited: 7866 exact allocations plus (7,23,27) GF(1009) full rank 4347. Not another positive-region gain over all-canonical-positive-budgets.
+- C: 11 negative abstract packing checks, no new full negative tangent rank. See REPLAY.md, DEPENDENCIES.md, SHA256SUMS. No Lean, independent peer review, official submission or acceptance. O: arbitrary negative budget (including primitive exact-budget residuals), noncontainment Gale and unrestricted H3. No false closure.
