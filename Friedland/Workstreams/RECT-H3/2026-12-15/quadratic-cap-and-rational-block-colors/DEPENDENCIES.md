@@ -1,0 +1,8 @@
+# Dependencies and scope
+- Shared ledger at start: 41895eee7ebbe6d89d250ffc339371b6b7f2d503, G63-R/P (shared-chain anchored ordinary transfers). Read PROOF_TRACE. G63-R/P formula and its Cauchy support rank are used in G64-Q/O.
+- G49A actual normalization: aa80dbc43df4efeb4d4be1bcd5e2cd160c6a322f. G51 shared chains and G52 refinements: b1e827c0f66e764b7a54ecc857757d858039a91c and a52095fc957caf167cc3f1208a099807e7cdf0a3. G62-R multi-slot: 32be19ba2b960e08fb1f6e3be588ec30ed02bbdd. Prior aligned bin cases may overlap.
+- Official strict rectangular H3 definition: https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3 ; Friedland https://arxiv.org/abs/0805.3777. Previously checked original sources, and generic rank literature Abo–Ottaviani–Peterson https://arxiv.org/abs/math/0607191 and Bruzda–Friedland–Życzkowski https://doi.org/10.1080/03081087.2023.2211717.
+- Balanced pencil open-orbit proof supplied explicitly, not a black-box unverified generic-normal-form argument. G64-R uses rational Cauchy factorization + simultaneous nonempty rank opens. No claim to priority over all inaccessible research.
+- Parallel transpose-frames descent, all existing ledgers and earlier results preserved. Global H3 is not proved by local results.
+- Pre-save head 1cfb434fb373ed74331c0e552b9279db4df65985; central ledger and RECT-H3 proof trace read, parallel work preserved.
+- Relevant pencil literature cross-checked: F. De Terán and F. M. Dopico, “A Note on Generic Kronecker Orbits of Matrix Pencils with Fixed Rank,” SIAM J. Matrix Anal. Appl. 30 (2008), 491–496, https://doi.org/10.1137/060662538. The open-orbit calculation in §1 is supplied directly. The paper does not assert our normalized diagnostic rank bound.

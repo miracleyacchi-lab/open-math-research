@@ -4959,3 +4959,15 @@ O: arbitrary partition/anchor and clipping complement, M=K alternating, non-flag
 M (G63-P): remove the count gate for the general lower bound. Put A=sum [r_nu-m_nu]_+, B=sum [m_nu-r_nu]_+, tau=M-K, C_tau=sum of top tau [r_nu-m_nu-1]_+ (pad zero). Corank <=max(0,[A-tau]_+-min(B,C_tau)) for EVERY partition and M>=K. Allocate anchors to the largest deficits, other ordinary spares to unanchored deficits first, then transfer only to anchored deficits. This also covers some q>tau exactly and recovers G63-R when q<=tau. C: additional 100/100 partial-anchor exact normalized cases that fail the full anchor count (19 expected, 81 lower-bound-only, 87 multislot); six exact thin-width family cases (up to rank 1640). Thus 306 recorded checks across three runs, not a global H3 proof.
 
 [Detailed proof, dependencies, replay, and checksums](Workstreams/RECT-H3/2026-12-15/shared-chain-anchored-ordinary-transfers/PROOF.md).
+
+
+## 2026-12-15 — G64-Q / G64-O / G64-R: quadratic cap and rational block colors
+
+M: quadratic cap for ALL normalized choices with v quadratic (completed polynomial derivative+diag generic exact cap K ell-R*, balanced j=K-d path lengths; total min(K ell,K ell+M-R*)). Open dense balanced pencil orbit proved by explicit stabilizer dimension j^2. Strict gap cannot be fixed by quadratic-only transfers. G63-R with balanced gate attains quadratic cap. Not H3 obstruction.
+M: exact O(K)-candidate optimization of G63-P corank bound over ALL partitions: split sorted parts at min(M-K,K-d), balance both groups at fixed respective totals. Not exact unrestricted rank.
+M: rational common velocity v=sum lambda/(T-p) yields genuine generic lower bound sum_(b,c) min(m_b,d_b(k_c+chi_c)+x_bc) with sum m_b=K,sum d_b=d, d_b in {1,m_b-1}, m_b>=2, column k_c sum M, row x sums>=m_b. Such group partitions exist for every permitted M,K,d; choose arbitrary allocations. Independent block/slot rank by Cauchy (simple) and distinct hyperplanes (saturated). Full rank criterion for allocations, unbounded M=K through M<K+d family for all h, strictly beyond quadratic cap (not archive-wide novelty claim). No extra true tangent rows. Arbitrary quotient geometry not inferred.
+C: quadratic cap comparison 180/180; cubic exceeds cap 180/180, 158 expected, random arbitrary velocity 179 expected; analytic rational theorem 100 strict-cap saturating +60 arbitrary simple allocations +91 mixed allocations confirmed. G63 optimizer arithmetic separate. No finite-to-infinite inference.
+O: universal allocation/remaining local ranks, global quotient/graph/Gale, short axis, exact H3, Lean or acceptance.
+C: exact enumeration optimizer 10000 cases, including 9 improvements over fully balanced. Random-velocity 17/18 at (9,9,1,2,0) is consistent with the known odd square alternating exception; retained. Rational rank tests total 251 exact witnesses, not all full ambient (100 strict-gap full, others test computed sums).
+
+[Detailed proofs, dependencies, replay, and checksums](Workstreams/RECT-H3/2026-12-15/quadratic-cap-and-rational-block-colors/PROOF.md).
