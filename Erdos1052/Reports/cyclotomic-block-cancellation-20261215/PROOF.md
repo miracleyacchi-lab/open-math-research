@@ -95,10 +95,62 @@ The common N_L counts anchors only ONCE; the other charge sizes, u, index prime 
  J >= (2L+1) max(0,v*tau(u/q^v)-N_L).                (9)
 More locally, every disjoint subcollection of these groups has at most N_L groups of total charge <=2L, collectively across both sources. These follow from one joint anchor set, not a separate exceptional set for each q. Neither (8) nor (9) bounds X when u is prime or has bounded divisor count. Earlier work contains closely related local-charge/packing ideas; no comprehensive novelty claim for these consequences is made.
 
-## 7. Scope and validation
+## 7. Practical exact local bounds and a 1000-charge binary matching certificate
+For concrete L it is unnecessary to use enormous Matveev constants. For beta=2,5, gamma the other base, define the exact minimum gap over j=1,...,J and integer z of |gamma^j beta^z -1|. For fixed j the minimum is attained at R_j or R_j/beta, where R_j is the unique representative in (1,beta). Both are exact rationals. The minimum delta>0 by unique factorization. Put J=2L for groups, choose the least K>=3 with 8*2^(-K)<delta/2, and use Section 4 to get F-1>delta/2 for every eligible group of local charge <=2L. No Matveev is needed for this particular finite local-budget certificate.
+
+For individual nonbase packets all of whose index primes are >=K, normalize instead by lambda=1 for nonsquarefree d, lambda=(1+x^(-1))^mu(d) for squarefree d. The remaining Mobius terms have k>=K, so |f_d(x)/lambda-1|<4*2^(-K) by summing the geometric tail. For the corresponding delta minimize |gamma^j beta^z/lambda-1| for 1<=j<=L and lambda in {1,1+x^(-1),(1+x^(-1))^(-1)}. For binary x=2 nonunit follows from v5, for five x=625 from v313 if lambda!=1, or v2 otherwise. The same argument gives F-1>delta/2. In both cases the finite minimum involves LOCAL charge only, never a cutoff on the host's exponents or total transfer.
+
+We now tighten the small-leaf pool exactly. For even M=10^8, enumerate all ordinary primes p<=M with p+1=2^h5^w, h>=1,w>=0, p=3 or p=1 mod3, p!=5. Trial division through isqrt(p) is exact. In odd-a H2 these are all possible leaves below M. For any real threshold B<=M, if no actual leaf is <=B, the path cap yields
+ F <= 1/[1-T(B)], T(B)=sum_(eligible B<p<=M) 2/(p-1) + S_M,
+ S_M=2/(M-1) * [2(floor(log_5(M+1))+1)+5/4].
+The tail estimate from global-prefix-cover follows by summing geometric h tails for each w and then the w tail. Count actual distinct paths starting at leaves; their product <=1/(1-sum increments). For any target gap g>0, choose a prefix of the eligible leaf list so T(B)<g/(1+g). Then F-1>g forces at least one of these leaves. This is a rigorous all-size tail, not a primality search cutoff on actual forests. For nonbase packets 3 and 79 are unavailable by their fixed base ownership (3 binary, 313->157->79 five), so delete both if present in the necessary prefix.
+
+Exact results from finite_local.py:
+ L        group K  group max leaf  group anchors    individual K  max leaf  nonbase anchors
+ 1          7          31              4                9           127         4
+ 4         10         199              7               10           199         5
+ 16        11        1249              9               12          1279         8
+ 32        12        1999             11               12          1279         8
+ 100       14        8191             14               14          8191        12
+ 256       14        8191             14               17         51199        17
+ 1000      17       79999             20               19        199999        21
+The "group" columns apply to local group charge <=2L and (2)/(3) with B>=K. Thus for example delete at most 20 anchored primitive packets in BOTH forests, and every edge corresponding to q>=17 has sum of charges >2000. The individual columns apply to nonbase packets with charge <=L and all index primes >=K, in either source; the last column counts the shared possible leaf pool after deleting base leaves. At most 21 SUCH packets across BOTH sources can have charge <=1000. This is an explicit practical local refinement of the earlier rank-free large-index-prime theorem, not an unrestricted count of all low-charge packets with small index primes.
+
+### Stronger binary-only certificate using large minimum index
+The prior source-bundle theorem proves every prime divisor of odd a exceeds 100 (the elementarily excluded classes q=3 or q=2 mod3 plus exact compulsory root-to-3 paths for all remaining q<=100). Hence in every binary nonbase packet
+ |f_d(2)/lambda-1|<epsilon=4/2^101,
+ lambda=1,3/2,2/3 for nonsquarefree, squarefree mu=+1,-1 respectively.
+For each integer j=W_d in 1,...,1000 (j>=2 in squarefree types), let R=R(j,lambda) be the unique representative of 5^j 2^z/lambda in (1,2). The exact code verifies 1-R/2>epsilon for EVERY such j. Since F_d>1, S/ lambda = (f_d/lambda) F_d >1-epsilon, so S/lambda >=R. Moreover F_d<3/2 by the fixed root 3 and F_binary<2. Reject R>= (3/2)(1+epsilon). Otherwise
+ F_d-1>R-1-2 epsilon
+by |S/lambda-1|<=F_d-1+F_d epsilon. Apply the exact prime-leaf tail with this per-charge gap. For each type and potential required leaf p, record the least eligible j forcing a prefix that includes p (or cost 1001 if none). The resulting distinct possible leaf tokens are:
+ p       nonsq   sq+   sq-
+ 7         1      2     2
+ 19        1      2     2
+ 31       13      2     5
+ 127      25      5    20
+ 199      28      5    20
+ 499      28     36    51
+ 1249     87     36    51
+ 1279    146     36    51
+ 1999    146    387    51
+ 4999    146    387   402
+ 5119    146    387   402
+ 8191   1001   1001   402
+ 12799  1001   1001   402
+ 20479  1001   1001   402
+ 31249  1001   1001   402
+ 49999  1001   1001   402
+ 51199  1001   1001   402
+ 79999  1001   1001   402
+ 81919  1001   1001   402
+The costs are necessary lower bounds, not existence assertions. Any nonbase binary packet with W<=1000 consumes one of these leaves, with W>=its table cost. Distinct packets consume distinct leaves. In particular at most 19 nonbase binary packets have W<=1000, and at most 11 low-charge packets of the first TWO types COMBINED. This holds even when the other packets' charges are unbounded. Use baseline 1001 for every d>1, and a discount of at most 1001 minus the table cost per assigned leaf. The sum of the maximal discounts over all nineteen tokens is exactly 15346. Hence
+ X >= 1001(tau(a)-1)-15346.                            (10)
+One can also respect the exact capacities N0=tau(a)-2^omega(a), N+=2^(omega(a)-1)-1, N-=2^(omega(a)-1) in the finite maximum-weight matching. The executed DP gives for squarefree a of rank 1,...,8 the lower bounds 2,6,106,2560,16177,48209,112273,240401, respectively; keep the maximum with previous independent bounds including X>=33. This substantially strengthens the concrete earlier 25-per-packet lower budget in high divisor-count odd-a cases, although the prior project asymptotic polylog upper bound on tau(a) is stronger for sufficiently large X. Equation (10) is a lower bound on X, not its absolute cap. The remaining bounded-divisor-count cases, notably arbitrary large prime a, are not eliminated.
+
+## 8. Scope and validation
 The grouping argument is independent of the prefix cutoff used in global-prefix-cover and avoids increasing it. It rederives an all-size constraint on divisor counts and provides the explicit anchor-deletion/independent-set formulation of the local constraints in Section 6, as well as restrictions on index factorizations (in particular v_q(u)+1<=tau(u), 2^omega(u)<=tau(u)). It does NOT bound the magnitudes of index primes q, prove bounded X, exclude arbitrary prime a, or handle the even-a strata. The earlier W_d positivity and e=4 mod8 reductions are paper-level dependencies; no Lean recheck or comprehensive priority audit.
 
-Run python3 check.py (standard library). Two byte-identical executions: 41,517 partition controls covering 82,171 groups, 2,804 exact rational normalization identities, 1,402 independently checked polynomial identities, 1,600 abstract anchor cube controls, and a rational Matveev coefficient check. Controls check the combinatorial/normalization implementation, not existence of solutions, and do not replace the preceding universal derivation.
+Run python3 check.py and python3 finite_local.py (standard library). The finite_local.py computation verifies all rational local gaps, all candidate prime leaves through M by exact trial division, the analytic tail comparisons, the binary type cost table and matching. Two identical outputs retained. Two byte-identical executions: 41,517 partition controls covering 82,171 groups, 2,804 exact rational normalization identities, 1,402 independently checked polynomial identities, 1,600 abstract anchor cube controls, and a rational Matveev coefficient check. Controls check the combinatorial/normalization implementation, not existence of solutions, and do not replace the preceding universal derivation.
 
 Sources:
 - Assigned H2 and shared ledger: https://github.com/miracleyacchi-lab/open-math-research/blob/main/Erdos1052/LEDGER.md
@@ -106,6 +158,7 @@ Sources:
 - Odd-a e restriction, transfer identities: https://github.com/miracleyacchi-lab/open-math-research/tree/567cd44acdfa45671f824ebc83c72b24e71fa45e/Erdos1052/Reports/odd-transfer-coloring-20261215
 - Stronger prior all-parity local-max theorem: https://github.com/miracleyacchi-lab/open-math-research/blob/3631f941f8398ffedf5cbde7bc09ecf1eea70a45/Erdos1052/Reports/auxiliary-prime-local-charge-20261205/PROOF.md
 - Prior joint moving-alphabet packing: https://github.com/miracleyacchi-lab/open-math-research/blob/main/Erdos1052/Reports/joint-moving-alphabet-packets-20261212/PROOF.md
+- Large-index-prime divisor exclusion: https://github.com/miracleyacchi-lab/open-math-research/tree/main/Erdos1052/Reports/source-packet-smooth-exclusion-20261215
 - Former subpower theorem: https://github.com/miracleyacchi-lab/open-math-research/blob/main/Erdos1052/Reports/small-leaf-packet-budget-20261215/PROOF.md
 - Matveev's product estimate, Theorem 3 in Bravo-Herrera (2020), Mathematica Bohemica 145, pp.19-32: https://www.dml.cz/bitstream/handle/10338.dmlcz/148061/MathBohem_145-2020-1_3.pdf
 - Graham path comparison: https://www.fq.math.ca/Scanned/27-5/graham.pdf
