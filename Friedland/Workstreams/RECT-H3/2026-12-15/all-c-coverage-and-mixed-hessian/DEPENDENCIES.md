@@ -1,0 +1,12 @@
+# Fixed dependencies
+
+Base snapshot: `87ed16838845c370305013c0afba42c1686cc25d` of miracleyacchi-lab/open-math-research. Paths below are relative to `Friedland/Workstreams/RECT-H3/2026-12-15`. These are dependencies, not fresh independent proofs or Lean checks.
+
+- ALL_C and TRANSITION: [G23 at the base snapshot](https://github.com/miracleyacchi-lab/open-math-research/blob/87ed16838845c370305013c0afba42c1686cc25d/Friedland/Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/PROOF.md); equality via all-equality-layers; [CONTACT_PLANES](../contact-planes-and-global-negative-peeling/CONTACT_PLANES.md); [LINEAR_THRESHOLD_50](../bounded-gale-closure-and-extended-negative-routing/LINEAR_THRESHOLD_50.md); [MULTICAST](../bounded-gale-closure-and-extended-negative-routing/MULTICAST.md) and [SMALL_Y](../bounded-gale-closure-and-extended-negative-routing/SMALL_Y.md).
+- LOW_C: [BOUNDED_PROJECTION](../contact-planes-and-global-negative-peeling/BOUNDED_PROJECTION.md) §5 is independent of Gale type in the stated band. [BOUNDED_FILTER](../bounded-gale-closure-and-extended-negative-routing/BOUNDED_FILTER.md) lists the exact pins of G9/G19/G20 and wide lemmas; this work does **not** apply the bounded-rank necessity tests to the newly covered band. [BOUNDED_STAR_RESCUE](../bounded-gale-closure-and-extended-negative-routing/BOUNDED_STAR_RESCUE.md) and [BOUNDED_LAST80](../bounded-gale-closure-and-extended-negative-routing/BOUNDED_LAST80.md) justify the geometric assignment, rank replay, and integral-grid lift.
+- LOW_C_5_2 additionally uses [CYCLIC_TRANSFER](../non-equality-routing-and-bounded-obstructions/CYCLIC_TRANSFER.md), only its checked global corollary; its proof records the blob pin.
+- FREE_M: MULTICAST, including actual paired normalized columns, exterior incidence and grid lift, plus its stated dependencies. The extra arithmetic log is not a proof of incidence.
+- RESIDUAL tests the scope of the stated cyclic, peeled, Euclidean, cubic, deep-cluster and multicast gates. It does not classify the scope of every archive theorem.
+- MIXED_HESSIAN uses the compatible contact lifts, stationary restriction to the Hessian pencil, and the DUAL_SUBMERSION rank-count test at the base snapshot, as listed in the proof. Its log checks numerical bounds only.
+
+Historical snapshots of `Friedland/LEDGER.md`, `PROOF_TRACE.md`, `non-equality-routing-and-bounded-obstructions`, `diagonal-threshold-and-larger-defect-free-band` and `all-small-positive-offsets` were checked at the base. Only the central ledger and central index are appended here.

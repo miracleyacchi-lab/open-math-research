@@ -1,0 +1,13 @@
+# Completing the full $c<L$ range through $2b\le5a$
+
+This is an extension of the $2b\le3a$ or $a\ge27,\ b\le3a$ corollary. It requires no rank assumption. The missing interval is $4\le a\le26,\ 3a<2b\le5a,\ b<c<a+b-2$. Run node continued.js 10 | python3 continued.py (four workers by default; append 1 to the Python command to use one). Both scripts assume the extra band's exporting bounded-rescue.js. The Node bound is $4b\le Ba$ at parameter $B$, with $B=10$ in this result; other parameters do not give a proof unless their entire output is also certified.
+
+* 170 formats satisfy a positive filter (G9/G19/G20 or wide even/odd); 4,633 further formats have verified allocation certificates via the same rescue checker; 35 are already in the exact bounded last-80 list. All these uses prove H3 on the particular formats regardless of the branch being investigated.
+* 13 more satisfy the global corollary of non-equality-routing-and-bounded-obstructions/CYCLIC_TRANSFER.md (blob 25f6c09f16c31103d8635446abc8b2dbff21243a). Its lower index is $s=t$ in the code, $g(s)<E<g(s+1)$, $s\ge2$, $Y=E-sL>0$, $J=(s+1)L-E$, $u=(s+1)c-r$, $v=c-u$. We use only $v\ge u\lceil Y/J\rceil$. The branch for PARITY_FREE_PEELING.md (blob 313c662488abee849d70e9d81920a8b893c49a5f; $s\ge6$, $L=qJ+R$, $J-R\le q s(s-1)$) is included for reusability but not needed at $B=10$.
+* All remaining 301 formats gave a full-column-rank projected actual Jacobian over $\mathbb F_{1009}$, seed 1. The same first-order kernel-to-cokernel proof, lifting, and finite-grid bridge as BOUNDED_LAST80 apply. The output records $a,b,c,r$, columns, rows, rank and seed. Results are sorted for comparison since parallel execution can alter output order.
+
+The independent routine in continued.py is the same finite-field elimination with two performance changes: instead of copying every row at each panel permutation, only nonfixed indices are copied; instead of a floating remainder instruction, the bulk remainder is computed as $x-1009\lfloor x/1009\rfloor$. The panel entries at that step have absolute value below $1009+48\cdot1009^2$, so the nearest nonintegral quotient is separated from an integer by at least $1/1009$ and the floor is exact. No tolerance test is involved. All other dot products are within the same 20,000-term bound as in BOUNDED_LAST80; the new labels and quotient dimensions also obey the bound.
+
+This completes the stated band; it does not settle unrestricted H3.
+
+Together with LOW_C this proves **all** \(c<L\) with \(2b\le5a\), and the larger bound \(b\le3a\) when \(a\ge27\). The 301 matrices here and the 112 extra matrices of LOW_C have disjoint dimension triples.
