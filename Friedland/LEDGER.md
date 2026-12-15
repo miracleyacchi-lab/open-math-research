@@ -4265,3 +4265,13 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M・奇ブロックの二つの欠位。** [混合丸め込み](Workstreams/RECT-H3/2026-12-14/astra-ultra-arbitrary-target/ODD_BLOCK_PLUS_TWO.md)：奇数 d≥5、n=kd+2≤min(A,B)、t 本の外部第三腕で全体を張るための条件 dt≥dAB−n(A+B+d−2) を必要十分とした。d 奇数≥5、T≥2、(a,b,c)=(d+2,Td,d[T(d−1)−1]) の perfect 無限族に適用。有限体の12対照は補助検査、証明は全パラメータ。
 
 **O.** 上記の合併は任意の許容形式を尽くしていない。特に寸法比 c/a が無制限の領域、k が小さい領域はこれらの追加条件で覆い切れない。条件外は反例ではない。新規Leanカーネル検証・公式提出・公式受理なし。
+
+
+<!-- friedland-rect-h3-chat-reconciliation-20261215-1347 -->
+## 2026-12-15 JST — RECT-H3 チャット研究の保存追補・受信長方形と等号層（M/C/O）
+
+- **保存監査。** [チャット個別台帳](Workstreams/RECT-H3/2026-12-15/chat-research-archive/LEDGER.md) ([索引コミット 3055f5e](https://github.com/miracleyacchi-lab/open-math-research/commit/3055f5e46759520908814177bb348d14a0bf44b8)) に現存した先行21原稿を原文保存。最新の sender-rank 原稿も含む。26件の元ZIPは [マニフェスト・SHA256](Workstreams/RECT-H3/2026-12-15/chat-research-archive/bundles/MANIFEST.json) と5つの可逆volumeに収録し、全volumeのGitHub読み戻しが作業領域の原本と一致、ローカル復元で全26件のSHA256一致を確認した。今回回収できた資料を記録したもので、全過去チャット・Library・全数学的主張を独立監査したとの主張ではない。
+- **M・強制受信長方形。** [新原稿](Workstreams/RECT-H3/2026-12-15/receiver-rectangle-scalar-elimination/PROOF.md) §1–2：異なる重みの受信条件から送信行列に受信側の完全長方形の零条件が強制される。階数r・サイズtの完全長方形の余次元 C_t(r)=t²−floor(max(2t−r,0)²/4)。従来の送信階数排除の左辺に Σ(C_t(r)−t) を追加。従来定理のその他の仮定は維持。
+- **M・正の受信核の消去。** 同§3：K_j=E−t_jL+t_j(t_j−1)≥0、Q_j≤K_j の追加実交差テストについて商上の評価写像が全射なら、受信成分の自由度は厳密に K_j−Q_j。幅・所有点方向数の上限なし。K_j<0または過剰テストは未処理、供給の大域的存在は別問題。
+- **M・全等号層。** 同§4：公式厳密H3における E=ab−ceil(abc/(L+c))=2L−2, L=a+b−2 の全(a,b,c)について固定整数格子上の元接空間全射性を紙上証明。a,bの固定なし、丸め・偶奇・幅の追加条件なし。奇数残余は二送信源の共有受信点対による実条件で消去。前回 a=6 帯を一般化。他の研究手法との網羅的な新規性比較は未実施。
+- **C.** [個別台帳](Workstreams/RECT-H3/2026-12-15/receiver-rectangle-scalar-elimination/LEDGER.md)、[検証ログ](Workstreams/RECT-H3/2026-12-15/receiver-rectangle-scalar-elimination/verification.log)、[SHA256](Workstreams/RECT-H3/2026-12-15/receiver-rectangle-scalar-elimination/SHA256SUMS)。元形式9例・正の受信核5例・算術48,403例。有限検査は一般証明の代用でない。**O：任意Eについての完全H3。** 新規Leanカーネル検証・公式受理なし。
