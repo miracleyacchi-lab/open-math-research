@@ -57,7 +57,11 @@ jobs:
         run: |
           set -euo pipefail
           FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
-          PY="$(command -v python3)"
+          # Match the Python environment used by the successful split pilot.
+          python3 -m venv "$RUNNER_TEMP/h2-python"
+          PY="$RUNNER_TEMP/h2-python/bin/python"
+          "$PY" -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.5.5
+          lake env "$PY" -c 'import numpy, sys; assert numpy.__version__ == "2.5.5"; print(sys.version, "NumPy", numpy.__version__)'
           sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
           args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot")
           for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
