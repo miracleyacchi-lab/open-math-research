@@ -1,0 +1,3 @@
+# Replay
+
+Run `sha256sum -c SHA256SUMS`, `python3 alpha3_primal.py` and `python3 small_gale.py` (NumPy), followed by `python3 filter.py` (standard library). The five-primal replay enumerates the entire small-axis complement, then constructs actual integer-labeled tangent generators and performs exact GF(1009) elimination. The second replay uses actual pair marks and a full-row-rank Gale array and confirms `38` exact ranks of the resulting normal systems. It is not a literal full tensor matrix proof by itself; its precise equivalence is the pinned Gale bridge. `filter.py` checks set subtraction only. No finite checks are used in the stationary or positive-offset analytical results.

@@ -1,0 +1,29 @@
+{
+  "M": [
+    {
+      "file": "ALPHA3_ALL.md",
+      "gate": "strict H3, E=2L-3",
+      "result": "all admissible a,b,c; original full tangent rank; finite residual five proved separately"
+    },
+    {
+      "file": "FIRST_NEGATIVE_STATIONARY.md",
+      "gate": "strict H3, E=2L+1",
+      "result": "both stationary-two-arm directness; pure contact branches excluded, mixed open"
+    },
+    {
+      "file": "POSITIVE_OFFSETS.md",
+      "gate": "strict H3, k>=1,a>=2k+3,d=k*b+j,b>=10*a^5,0<=j<=k(a-2)-(k+1)(2k-1)-1",
+      "result": "actual full tangent rank for all c"
+    }
+  ],
+  "C": [
+    "alpha3_primal.log",
+    "small_gale.log",
+    "exact_filter.log"
+  ],
+  "O": [
+    "mixed E=2L+1",
+    "unrestricted noncontained Gale",
+    "official acceptance"
+  ]
+}
