@@ -477,3 +477,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Explicit numerical bounds, or complete exclusion of the finite remainder; Lean and official acceptance not attempted.
 
 [Proof, genuine quotient and nodal manuscripts, dependencies, and replay](2026-12-16/fixed-axis-and-finite-exception-reduction/PROOF.md).
+
+
+### RECT-H3: G70 effective near-diagonal band by unit transport (2026-12-16 JST)
+
+- **M:** For every strict long-third a>=5, if b>=a(100000a^2+2a)^2+1000a^2+100 and 1<=t=c-(a+b-2)<=b/(10^6 a^4), actual full tangent rank and official bounded integer-grid witness follow. Explicit, conservative constants; no parity or divisibility restriction. Uses genuine SECTOR §§1–3, with independent weighted Hall transportation and exact unit correction along a connected receiver graph, rather than large multiplicities of packet sizes.
+- **C:** All 26 small-owner offset/tree certificates checked by exact finite combinatorics, not tangent rank computation.
+- **O:** This complements the concurrent non-effective finite-exception reduction; numerical global thresholds, elimination of its finite remainder, Lean and official acceptance are still open.
+
+[Proof and exact graph certificates](2026-12-16/fixed-first-axis-unit-transport-near-diagonal/PROOF.md).

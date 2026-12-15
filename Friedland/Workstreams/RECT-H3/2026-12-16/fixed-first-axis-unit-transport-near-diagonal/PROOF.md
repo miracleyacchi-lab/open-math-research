@@ -1,0 +1,41 @@
+# G70: Effective small-first-axis near-diagonal sector by unit transport
+
+**Theorem (M, relative to the pinned genuine packet and four-owner lemmas).**
+For strict admissible 5 <= a <= b < c < (a-1)(b-1), put L=a+b-2, t=c-L, T=100000 a^2, B=a(T+2a)^2+1000a^2+100. If b>=B and 1<=t<=b/(10^6 a^4), then the actual critical tangent matrix has full rank abc, and has a witness on the official integer grid. There is no parity or divisibility condition. This gives an explicit positive proportional band for every a, not merely t=o(b). The width threshold is deliberately conservative. The concurrent fixed-axis finite-exception package already reports a stronger qualitative all-format tail, but is non-effective; this result supplies an independent effective sector.
+
+## 1. Pinned genuine rank input
+Use all-large-first-axes/SECTOR.md §§1–3, at 8e0fa2ac59601279f1dd0fa57d80c92d19d3a66e. For cyclic owners let R=ceil(abc/(L+c)), sum M_i=R, K_i=b-M_i, full receiver i+1, d_i=M_i+M_{i+1}-b, ell_g=c-M_g-M_{g-1}. The sufficient test uses M_i>=K_g, 1<=d_i<=K_g-2, and a nonnegative integer allocation p_ig on g not in {i,i+1}, with sum_g p_ig=M_i. On each positive edge require p_ig>=3ell_g and ell_g>=d_i+2. If the sum over i not in {g,g-1} of (M_i+d_i p_ig) is at least K_g ell_g at each g, the literal tangent matrix spans. This is not an abstract weighted-flow-to-rank assumption: the pinned input proves genuine double and slope perturbations, a path of simultaneous quotient incidences at each receiver, and private middle-column pooling. The proof here supplies its arithmetic gates only.
+
+Use exact-contact-flags-and-additive-band/NEAR_DIAGONAL.md at the same commit for the four-consecutive-owners theorem: 2b>(at-1)(2a-4+t) suffices, as does R=ceil(a(2b+t)/4) and b>=3t+8. The first criterion covers 1<=t<=T under b>=B. Henceforth t>T. The second criterion will also be used on three offsets at a=5.
+
+## 2. Exact arithmetic and offset choice
+Set m=floor(R/a), h=R-am, D=2m-b, y=t-2D, sigma=RL-c(ab-R). Thus 0<=h<a, 0<=sigma<L+c. The identity
+  abc/(L+c)=a(2b+t)/4 - at(2a-4+t)/(4(2L+t))
+gives y>4(h-1)/a, and therefore y>=floor(4(h-1)/a)+1. Additionally D<=t/2 (2D is an integer strictly less than t+4/a), D>bt/(2L+t)-2>=t/5-2, m>=b/2-1>=b/3. Also D<=m. Set M_i=m+u_i for integral offsets with sum u_i=h and |u_i|<=2. Then d_i=D+u_i+u_{i+1}, ell_g=t-D+a-2-u_g-u_{g-1}. These have 1<=d_i<=K_g-2, M_i>=K_g and 0<ell_g<=t+a+4 once the gate ell_g>=d_i+2 is established. Indeed D>=t/5-2>4, and t<=b/(10^6 a^4) and b>=B imply d_i<=t/2+4 and K_g>=b/2-t/4-3, as well as 0<M_i<b.
+
+Define the correction graph on the receiver indices: g,g' are adjacent if there exist two distinct donors i,j allowed at both receivers, with |d_i-d_j|=1. We need this graph connected and ell_g-d_i>=2 on all allowed edges.
+
+For a>=9, take the first six entries (0,0,1,1,0,0). For h<=a-4 choose remaining offsets in [-1,1] summing to h-2; for h>=a-3 choose them in [-1,2] summing to h-2. Both choices exist by the interval bounds on the possible sums. Donor pairs (i,i+1) for i=0,1,2,3 have sizes differing by one, yielding complete subgraphs on the complements of {i,i+1,i+2}. They cover all receivers (no receiver belongs to all four excluded triples) and intersect pairwise since a>=9. When h<=a-4 all adjacent sums are at most two and y>=0; when h>=a-3 all adjacent sums are at most four and y>=3. In the two cases ell_g-d_i>=a-2+y-4>=2 or >=a-2+y-8>=2, respectively.
+
+For a=5,6,7,8 the offset-patterns.json lists all h and an explicit spanning tree, verified by verify.py. Its ymin is floor(4(h-1)/a)+1 except (5,0),(5,2),(5,3), where the table uses 1,2,3 respectively. The omitted y values are respectively 0,1,2. In each omitted case h=ceil(ay/4), 0<=y<4, so R=ceil(a(2b+t)/4), and b>=3t+8; apply the four-owner theorem. The actual allowed-edge test matters: the largest adjacent sum at (5,2) occurs just once, and pairing it with itself would be a forbidden edge. No finite rank test is used; the 26 certificates are only elementary finite graph checks for the small owner counts.
+
+## 3. Balanced weighted transportation
+Let x_g=K_g ell_g-(R-M_g-M_{g-1}). Direct expansion gives sum_i M_i d_i - sum_g x_g = sigma. Set X_g=x_g except add sigma to one receiver. Thus the row supplies S_i=M_i d_i and column demands X_g have identical total. Write mu=R/a, kappa=b-mu, delta=2mu-b, tau=c-2mu, Delta_i=M_i-mu. Then
+  x_g=mu delta-sigma/a-Delta_g tau-(kappa-1-Delta_g)(Delta_g+Delta_{g-1}).
+Here |Delta_i|<=3, 0<tau<=a+t<=b (positivity also follows from the upper bound on mu and t>T), sigma<2L+t<=5b, kappa<=b/2, m>=b/3 and D<=m. We have 0<=mu delta-Dm<=2m+D+2; |kappa-1-Delta_g|<=b/2+4<=2m; |Delta_g tau|<=3b<=9m and |Delta_g+Delta_{g-1}|<=6. Therefore |X_g-Dm|<=100m. Directly expanding (m+u_i)(D+u_i+u_{i+1}) gives |S_i-Dm|<=4m+2D+8<=100m as well. Since D>t/5-2 and t>T, both margins lie in [(1-e)Dm,(1+e)Dm] with e=1/(100a).
+
+Consider the bipartite graph of every allowed pair i,g, i.e. deleting the two forbidden pairs g=i,i+1 per row. It is connected: any two donors have at least a-4 common targets. It is (a-2)-regular on both sides. Every proper nonempty donor subset U satisfies |N(U)|>=|U|+1: equality in the elementary degree-count Hall inequality would exhaust every edge incident to N(U), contradicting connectedness. Put a real baseline Dm/[4(a-2)] on every edge, subtract it from the supplies/demands. All residual margins are within [(3/4-e)Dm,(3/4+e)Dm]. For any proper nonempty U,
+  sum_{g in N(U)} X'_g - sum_{i in U} S'_i >= (3/4-(2a-1)e)Dm>0.
+The empty and full sets are trivial. The weighted Hall / max-flow criterion yields nonnegative residual flows. Restoring baseline gives f_ig>=Dm/[4(a-2)] and exact weighted margins. Divide row i by d_i to obtain real label numbers p*_ig>=m/[5(a-2)], since D>=16 and d_i<=D+4. Their row sums equal M_i.
+
+## 4. Exact integer correction
+Round each row of p* to floors or ceilings, preserving its integer row sum (choose as many ceilings as the difference of the row sum from the sum of floors). Each column weighted error e_g=X_g-sum_i d_i p_ig is integral and has |e_g|<=a(D+4), with sum_g e_g=0.
+
+On an edge of the correction graph, choose its two witness donors i,j. Exchange a label of i from one receiver to the other and a label of j in the opposite direction. Because their packet sizes differ by exactly one, the weighted column loads change by +1 and -1 (choose orientation as desired); row sums are unchanged. Route all signed errors along a spanning tree of the correction graph, with the error across a cut equal to the sum on one side. Each tree edge uses at most a^2(D+4) signed exchanges. The absolute net change of any allocation entry, even including all intermediate exchanges, is at most a^3(D+4)<=a^3 t<=b/(10^6 a). Thus all entries are still at least
+  m/[5(a-2)]-1-b/(10^6 a) >= m/[10(a-2)] >= b/(30a) >= 3(t+a+4) >=3ell_g.
+For the first inequality use m>=b/3, b>=1000a^2. For the last numerical bound, 3t<=b/(60a) and 3(a+4)<=b/(60a) under the same hypotheses. Hence the exchanges are feasible as actual nonnegative label counts, and they realize the X_g exactly. Every receiver satisfies the genuine rank inequality, including slack sigma at one receiver. All structural gates from section 1 now hold.
+
+## 5. Conclusion and remaining work
+The genuine packet theorem gives a nonzero full minor of the literal critical tangent matrix. It is an integer polynomial of total degree at most 2abc, giving a witness on {0,...,2abc} by coordinatewise interpolation. No numerical rank computation, finite extrapolation, or unrestricted claim is made.
+
+The concurrent fixed-axis-and-finite-exception-reduction/PROOF.md (same snapshot) reports a finite-exception theorem over the entire strict domain. Its thresholds are existential. G70 supplies explicit arithmetic on a near-diagonal sector, with new unit-exchange transport independent of that package's two-pair residue correction. It does not make the other asymptotic estimates effective, nor resolve the finite exception set. No Lean or official acceptance claim.
