@@ -1,0 +1,40 @@
+{
+  "M+C": [
+    {
+      "file": "PROOF.md",
+      "assumptions": "4 <= a <= b < c < (a-1)(b-1), L=a+b-2, r=ceil(abc/(L+c)), E=ab-r=2L+3",
+      "conclusion": "genuine full tangent rank abc and factors on the grid {0,...,2abc} for every such format",
+      "finite_complement": 27
+    }
+  ],
+  "M": [
+    {
+      "file": "PROJECTED_COMPONENT.md",
+      "assumptions": "internal-cycle coefficient systems, a>=5, b>=3Y+5, k>=2, (a-3)(b-3)>=2k+3, m=Yk<=b-1",
+      "conclusion": "integral dominant component of the common zero scheme with exact selected bilinear span"
+    },
+    {
+      "file": "ARBITRARY_Y_UNSPLIT.md",
+      "assumptions": "strict H3, Y=E-2L>0, K=r-2c>0, P=c-K>=2K, h=ceil(P/K), a>=5, b>=8, Yh<=min(b-5,L-Y), (a-3)(b-3)>=2h+3, (a-2)(b-5)>=2h",
+      "conclusion": "full actual critical tangent span and prescribed integer-grid witness"
+    },
+    {
+      "file": "ARBITRARY_Y_RESIDUE_ONE.md",
+      "assumptions": "strict H3, Y=E-2L>=3, L=Yu+1,u>=5,a>=Y+4,b>=8,L>=2Y+8, K=r-2c>0,P=c-K>=2K,k=ceil(P/K),(a-3)(b-3)>=2k+3,(a-2)(b-5)>=2k",
+      "conclusion": "full actual critical tangent span for all corresponding c including genuine overflow, with prescribed integer-grid factors"
+    }
+  ],
+  "C": [
+    "check_complement.log",
+    "full_gf4.log",
+    "a5_finite_derivative.log",
+    "six_axis_alternative.log",
+    "seven_axis_replay.log"
+  ],
+  "O": [
+    "unrestricted higher overflow",
+    "general non-contained Gale exclusion",
+    "unrestricted H3",
+    "Lean verification or official acceptance"
+  ]
+}
