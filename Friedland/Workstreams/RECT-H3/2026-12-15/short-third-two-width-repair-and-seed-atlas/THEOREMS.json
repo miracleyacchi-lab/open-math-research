@@ -1,0 +1,37 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "theorems": [
+    {
+      "id": "G59LIFT",
+      "grade": "M",
+      "hypotheses": "strict H3 with c<L and full tangent rank at critical r for (a,b,c)",
+      "conclusion": "full actual tangent rank with r+a points on (a,b+2,c+2); gives uniform plateau base reduction, not +a−1"
+    },
+    {
+      "id": "G59ATLAS",
+      "grade": "M+C",
+      "hypotheses": "strict H3 and 4<=a<=10 and c<L",
+      "conclusion": "full actual critical tangent span in all widths and bounded integer witness",
+      "new_exact_seeds": 39,
+      "local_strip_controls": 4
+    },
+    {
+      "id": "G59MOVEMENT",
+      "grade": "M",
+      "hypotheses": "generic Gale defect, c<L, p<c, m<=H−h",
+      "conclusion": "m>=c−p+s+1 and j<=L−c−1; e.g. no m<=2 if ab>=4L−2"
+    },
+    {
+      "id": "G59PROJECTION",
+      "grade": "M",
+      "hypotheses": "generic projected old radials, proper equivariant first projection U, (A−dimU)(B−dimU)>R−1",
+      "conclusion": "old intersection with U tensor B is zero; corresponding Hessian bound is direct"
+    }
+  ],
+  "open": [
+    "a>10 uniform base theorem for c<L",
+    "critical +a−1 jump without reseeding",
+    "Q<2 general",
+    "all H3; Lean/official"
+  ]
+}
