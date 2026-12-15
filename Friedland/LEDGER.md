@@ -4559,3 +4559,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M+C:** a=5の半整数余りでは別証明で一般定理の m 門を外す（記載した最小 n 条件）。
 - **M:** 混合QのFourier実グラフ構成で d=b−1 の新しい範囲の全階数。従来の小欠損モデルの外。
 - **O:** 任意分母と小さい余り高さ、一般高欠損、非包含型全体、完全H3と公式受理は未達。
+
+
+<!-- friedland-rect-h3-fourier-split-many-high-normal-20261215 -->
+### 2026-12-15 JST — 高欠損の偶奇撤廃・二次幅・複数Fourier帯
+- **M:** [共同台帳](Workstreams/RECT-H3/2026-12-15/fourier-split-bands-and-many-high-normal-strips/LEDGER.md)。b≥10a³、b−a+4≤d≤b−1 の全許容 c で実接空間の全階数。d=b−1 は b≥a³、さらに b≥a² かつ b≡1 mod(a−1) なら slack 条件なしで全 c。根の衝突は正規化階数で処理。
+- **M:** b≥100a⁴、d=k(b−1)−η、0≤η≤a−2k−3 の無限帯。k を固定せず、実際の混合固有基底行を構成。分割Fourier帯で二次幅近傍の別の十分条件も得た。
+- **C/O:** 算術・正規化GF行列・係数区画を検算。有限の元テンソルランク検査とは区別。帯間や幅条件外の一般非包含型、完全H3・Lean・公式受理は未達。

@@ -1,0 +1,63 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "format": "strict rectangular H3, r critical, L=a+b-2, E=ab-r, d=E-L",
+  "theorems": [
+    {
+      "id": "wide-strip",
+      "status": "M",
+      "conditions": [
+        "a>=5",
+        "b>=10a^3",
+        "b-a+4<=d<=b-1"
+      ],
+      "file": "FOURIER_STRIP.md"
+    },
+    {
+      "id": "wide-boundary",
+      "status": "M",
+      "conditions": [
+        "a>=5",
+        "b>=a^3",
+        "d=b-1"
+      ],
+      "file": "FOURIER_STRIP.md"
+    },
+    {
+      "id": "quadratic-congruence",
+      "status": "M",
+      "conditions": [
+        "a>=5",
+        "b>=a^2",
+        "b=1 mod (a-1)",
+        "d=b-1"
+      ],
+      "file": "SPLIT_BANDS.md"
+    },
+    {
+      "id": "split-budget",
+      "status": "M",
+      "conditions": [
+        "a>=5",
+        "0<=eta<=a-5",
+        "d=b-1-eta",
+        "alpha=a+eta-1",
+        "p=floor((alpha-1)/2)",
+        "b>=alpha(p+3)",
+        "existence condition (A) or stated sufficient gates"
+      ],
+      "file": "SPLIT_BANDS.md"
+    },
+    {
+      "id": "many-strips",
+      "status": "M",
+      "conditions": [
+        "b>=100a^4",
+        "k>=1",
+        "0<=eta<=a-2k-3",
+        "d=k(b-1)-eta"
+      ],
+      "file": "MANY_STRIPS.md"
+    }
+  ],
+  "conclusion": "Actual critical tangent rank and the integer-grid witness in each stated range. Unrestricted H3 OPEN."
+}
