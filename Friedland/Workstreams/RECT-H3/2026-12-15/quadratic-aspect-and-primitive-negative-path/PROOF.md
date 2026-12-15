@@ -1,0 +1,11 @@
+# RECT-H3: quadratic aspect ranges and a primitive nonclustered path
+
+Target: [strict rectangular H3](https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3). As before restrict to \(4\le a\le b<c<(a-1)(b-1)\), \(L=a+b-2\), \(R=\lceil abc/(L+c)\rceil\), \(E=ab-R\), and \(X=b/a\).
+
+* **All allowed \(c\)** when \(a\ge\max(700X^2,3120X)\): [QUADRATIC_ASPECT](QUADRATIC_ASPECT.md), using the established entire positive interval and an existing negative construction. At \(X\ge100\), [HIGH_ASPECT_ALL_C](HIGH_ASPECT_ALL_C.md) strengthens this to \(a\ge(41/4)X^2\), using [COEFFICIENT_NINE_HALVES](COEFFICIENT_NINE_HALVES.md) for the high-\(c\), \(E\ge2L\) branch.
+  For X≥4, [COEFFICIENT_TEN](COEFFICIENT_TEN.md) also gives all c at a≥max(650X,48X²), and a coefficient 10 long-axis theorem for E≥2L.
+* **Every \(c<L\) with \(b\le3a\)**: [SHORT_AXIS_3A](SHORT_AXIS_3A.md) resolves the finite remainder in the range \(4\le a\le26\); the unbounded tail was already proved. The 558 recorded ranks include the prior 301, not 558 new formats. [DOUBLE_STAR_A4](DOUBLE_STAR_A4.md) supplies a separate four-row theorem with four constant-size exact seeds and unbounded induction, including all even \(p=3b-R\) that divide \(2b\).
+* **Nonclustered negative path:** [PRIMITIVE_BLOCK](PRIMITIVE_BLOCK.md) reduces all repeats and a rounded tail to one primitive block using the same radial labels, assuming the tested block has full genuine rank and \(c\ge2L/\gcd(L,Y)\). The root finite replay confirms 18 whole perfect paths and 20 whole rounded paths, and the local block test on 10 and 20 of those, respectively. These are certificates for the checked formats, not a rank theorem for all primitive blocks. [FRESH_AXIS](FRESH_AXIS.md) gives a square generic tensor problem without exposing any second vectors; [DENSITY_COUNTEREXAMPLE](DENSITY_COUNTEREXAMPLE.md) shows why general subspace inequalities alone cannot imply the final tensor rank.
+  [OWNER_DENSITY](OWNER_DENSITY.md) proves the necessary density condition on every whole-owner coordinate cut of the actual perfect-path arrangement.
+
+The unrestricted H3 target and a uniform rank theorem for the primitive path remain open. All mathematical claims invoke their cited paper dependencies; no Lean or official submission.

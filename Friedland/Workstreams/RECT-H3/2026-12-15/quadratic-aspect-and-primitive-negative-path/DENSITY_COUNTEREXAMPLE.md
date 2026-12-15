@@ -1,0 +1,13 @@
+# Dimension cuts alone do not solve the fresh-axis problem
+
+For a list \(S_\ell\subset Q\) and \(b=\dim B\), in the square case \(\sum_\ell\dim S_\ell=b\dim Q\), injectivity of
+\[
+ (u_\ell)_\ell\longmapsto\sum_\ell u_\ell\otimes y_\ell
+\]
+implies \(\sum_\ell\dim(S_\ell\cap D)\le b\dim D\) for every \(D\subset Q\), by restriction to the displayed intersections. These are genuine necessary tests. They are not sufficient for arbitrary fixed subspace arrangements, even with independent generic \(y_\ell\).
+
+Take \(Q=\mathbb C^5,\ B=\mathbb C^2\), index coordinates modulo 5, and set \(S_i=\langle e_i,e_{i-1}+e_{i+1}\rangle\). Distinct planes meet only at zero (their supports each have a coordinate outside the other's support, and the only resulting coordinate lines are different). For a line \(D\) the claimed bound is immediate. A 3-space contains at most one full plane, giving total at most \(2+4=6\). A 4-space cannot contain four planes: it would then contain their four coordinate axes and equal the coordinate hyperplane missing the other axis, but one of the four planes contains a neighbor sum with a nonzero component on the missing axis. So its total is at most \(2\cdot3+2=8\).
+
+For a 2-space \(D\), if it contains one full plane it has zero intersection with the others. It remains to rule out meeting all five in lines. Choose a nonzero vector \(w_i=a_i e_i+b_i(e_{i-1}+e_{i+1})\) in each intersection. Three zero \(b_i\)'s give three independent axes. Three consecutive nonzero \(b_i\)'s give three independent vectors: for indices \(i,i+1,i+2\), take rows \(i-1,i,i+3\) to get a triangular minor with diagonal \(b_i,b_{i+1},b_{i+2}\). These alternatives leave only exactly two zeros at nonadjacent indices. Their two axes span \(D\), whereas at most one other index has both of its neighbors in those two axes. One of the other \(w_i\)'s must therefore leave \(D\), a contradiction. The trivial dimensions 0 and 5 give the remaining inequalities.
+
+Nonetheless the genuine square tensor map is singular for all generic second vectors. Scale them to \(y_i=(1,z_i)\), write \(A\) for the symmetric adjacency matrix of the 5-cycle and \(D_z=\operatorname{diag}(z_i)\). A relation with coefficients \(\alpha_i,\beta_i\) has first component \(\alpha+A\beta\) and second \(D_z\alpha+AD_z\beta\). Substituting \(\alpha=-A\beta\) leaves \((AD_z-D_zA)\beta\), an odd-dimensional skew-symmetric matrix with determinant zero. A nonzero kernel \(\beta\) gives a genuine dependency. Thus counting subspaces alone cannot justify the last step of FRESH_AXIS. This example is not an H3 format and does not disprove any actual path rank.
