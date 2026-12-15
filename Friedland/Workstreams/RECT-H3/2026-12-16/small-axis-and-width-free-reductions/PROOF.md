@@ -1,0 +1,16 @@
+# Smaller explicit first axis, width-free upper strip, and small-axis windows
+
+Let \(L=a+b-2,\ R=\lceil abc/(L+c)\rceil,\ E=ab-R,\ h=E-L,\ \delta=(E-b)/b\), and work over \(\mathbb C\). In each proved range a genuine full critical tangent minor gives a bounded integer witness (total degree at most \(2abc\)); parameter counting then gives generic rank exactly \(R\).
+
+1. **M, all first axes from 1,000.** [Whole-plane Hessian and effective proof](FIRST_1000.md) removes all width, gap, ratio, parity, and support restrictions at \(a\ge1000\). It refines the contact test by the actual dimension of the mixed symmetric products of one plane, uses genuine variable marked-plane tests, and completes the near-diagonal integer allocation by charging crossing edges to each gap. The complete finite proof was independently reviewed.
+2. **M, high-third strip with no width cutoff.** [Width-free upper proof](WIDTH_FREE_UPPER.md) proves every strict format \(b\ge(a-1)h\), which includes \(c\ge(a-2)b\). In the last two offsets it uses simultaneous genuine return transfers and chooses the two low ordinary arrays without rotating their already-fixed outgoing coefficients. This covers the high region including \(a=5,6\).
+3. **M+C, further high/middle coverage.** [Shared spine](SHARED_SPINE.md) proves every strict long-third format with \(a\ge7,\ \delta\le1/3\), and with \(a\ge11,\ \delta\le1/2\), without a width gate. The added genuine row maps share the same projection; their difference has a simple-spectrum witness so rank-one eigenvector products fill the extra radial kernel. Three small scalar corners are decided by exact rational checks, not tangent-rank samples. The [two-free-offset extension](TWO_FREE_OFFSETS.md) includes $a=5,6$ up to $\delta\le1/3$. Hence $\delta\le1/3$ now works at every $a\ge5$ without a width gate.
+4. **M, linear-width diagonal band.** [G70-linear](G70_LINEAR.md) gives the entire \(1\le c-L\le b/20\) whenever \(a\ge5,\ b\ge40000a\). The [four-recipient extension](G70_FIFTH.md) then enlarges the gap to $b/5$ under the same linear width gate, including its separate five-owner allocation. These constructions do not treat local packet ranks as automatically simultaneous.
+5. **C, explicit small windows.** For \(a=5,b\le27\) and \(a=6,b\le20\), all inclusive admissible formats are covered. Of these, the frozen earlier theorem sieve left 204 and 99 respectively. For all 303, the [exact witness replay](finite_windows.py) gives full rank over \(\mathbf F_{1009}\) for actual marked rank-one factors. A literal raw tangent check is additionally supplied for \((5,10,15)\). This finite evidence proves those formats only.
+
+The inherited inclusive boundary, four-row, short-third, diagonal and effective outer-width theorems remain in force. Consequently possible unresolved triples have
+\[
+ 5\le a<1000,\qquad a\le b<(100a)^{12}<10^{60},\qquad
+ (a+b-2)<c<(a-1)(b-1).
+\]
+The new and old covered regions must be subtracted, including the small windows above. The bound is an enclosure, not a list of genuine open triples or counterexamples. The middle ratios at small axes and below the effective gates are not all closed; the unrestricted statement remains unproved.

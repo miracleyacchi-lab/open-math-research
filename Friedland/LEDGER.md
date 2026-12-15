@@ -5139,3 +5139,14 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Complete middle-ratio and small-axis remainder, full independent geometric audit, Lean and acceptance.
 
 [Integration](Workstreams/RECT-H3/2026-12-16/boundary-repair-and-million-first-axis/FOUR_CLASS_INTEGRATION.md).
+
+
+### RECT-H3: a≥1,000, width-free upper strip, wider diagonal, and small-axis bases (2026-12-16 JST)
+
+- **M:** Every strict format with a≥1000 is proved, from the whole-plane symmetric Hessian test, genuine selected-label incidence, explicit nodal bounds, and finite crossing-edge Hall. Replaces the 10000 threshold. Possible exceptions are under a<1000 and b<(100a)^12<10^60 before subtracting other gates.
+- **M:** b≥(a−1)(E−L) is proved with no width restriction; in particular c≥(a−2)b. The two exact upper offsets use simultaneous actual returns. Shared-spine and two-free-offset theorems cover (E−b)/b≤1/3 at every a≥5 and (E−b)/b≤1/2 at a≥11, without a width gate.
+- **M:** Diagonal band 1≤c−L≤b/5 at b≥40000a, a≥5. Linear gate and four-recipient extension have genuine row lifts and exact integer corrections, including five owners.
+- **M+C:** Complete inclusive windows a=5,b≤27 and a=6,b≤20. The pinned old gates cover the other formats in these windows; all 303 not matched by those gates have exact modular witnesses, plus a raw actual-tangent check on one example. No extrapolation.
+- **O:** All strict residual formats outside proved unions. No unrestricted proof or formal acceptance claimed.
+
+[Proofs, exact small-axes replay and checksums](Workstreams/RECT-H3/2026-12-16/small-axis-and-width-free-reductions/PROOF.md).
