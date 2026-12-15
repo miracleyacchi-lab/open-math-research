@@ -1,0 +1,11 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "status": "PARTIAL_GENERAL_THEOREMS_NOT_COMPLETE_H3",
+  "definitions": {"A":"2s >= 6, either nonlargest axis","B":">=5","L":"A+B-2","C":"L<C<(A-1)(B-1)","R":"ceil(ABC/(L+C))=sm+q, 0<q<s"},
+  "G42A":{"scope":"m=B, low square target K=B, any number of selected partial sources, no full edges","conclusion":"exact genuine rank min(sum n_h*(M_h-B+2),B*l) without B>=2K","proof":"PROOF.md section 1"},
+  "G42B":{"scope":"m=B, j=s-q, M=B+1, k=B-1, Delta=max(0,B*(C-B)-2*(R-B)), H=ceil(Delta/M); k(C-M)<=2(R-M), jH<=q","conclusion":"actual rectangular H3","proof":"section 2"},
+  "G42C":{"scope":"every B>=5, k=B-1, j=floor((k-1)/2), rho=2 if k%4=0 else 0, all s>=2k^2 satisfying 4(s-1)=2j+rho mod k","format":"(B,2s,[2(s(B+1)-j)+(k-2)(B+1)-rho]/k)","conclusion":"H3, canonical strictly negative t=j unbounded together with B","proof":"section 2.1"},
+  "G42D":{"scope":"arbitrary G41C full/marker graph, optional target order, coordinate colors may repeat, coverage includes marked label ordinary and any earlier-target marked evaluations; Hall label capacities 1/2 when B>=2K or pair matrix factorization rank<=B; global-covector case scalar budget only","conclusion":"full actual target rank, hence H3 when every target passes","proof":"section 3"},
+  "G42E":{"scope":"all s>=3: (5,2s,3s+1), R=6s-2, negative t=1","conclusion":"H3 including odd s by true six-row joint two-low block, fixed GF1009 local certificate; overlaps prior Fourier family for large dimensions","proof":"section 4.2"},
+  "open":["all dimensions graph feasibility","m>B small-middle arbitrary pools and shared recipients","multiple-target general shared-source partition","odd/odd axes","general negative/noncontained Gale","full H3/Lean/official review"]
+}

@@ -1,0 +1,10 @@
+# Fixed dependencies and scope
+
+- Initial common head: 4ab2407dd88935c0592a5a58dbf9707c5149ca9a, parallel residue-module induction/Fourier high-normal proof. Checked both common Friedland/LEDGER.md and RECT-H3/PROOF_TRACE.md. d=0..9 all dimensions and several large negative bands had already been reported. The parallel Fourier proof at d=b-1 overlaps the B=5 family for large b; no archive-wide novelty claim.
+- G38 296bc8c027a74820e1012fde2974a107e053c554, `mixed-count-cyclic-and-middle-axis/PROOF.md` §§1.1–1.3 actual square-pencil realization and ordinary-pair argument.
+- G39 f3e440e359f695e08f073bc35de1f8faf30ff6a4, `multi-donor-chunks-and-full-windows/PROOF.md` §1: actual full normalization, mixed counts, true derivative and private chunk rank, degeneration, grid bridge.
+- G41 2e25994872ab77594d7ecccbfa2937e06242a853, `subset-pools-supported-markers-and-line/PROOF.md` §§1,4,5: exact selected label rank, actual marker extraction (onto at every evaluation), and automatic line exclusion for full-count main pools once exact pooled rank is supplied. G42A replaces G41B's rotation gate with square-pencil permutation symmetry and torus degeneration. G42D uses G41C's actual normalized formula but proves new third coverage certificates. G42E uses the same true first-order derivative with two simultaneous targets and a SINGLE combined block rank, not two separately counted partial rows.
+- G40 3dbfede30ea34ad95dc22e580a3f800b692d40c0 is an indirect dependency via G41. No conditional ordinary-row recovery is assumed in the G42D explicit separated-row rank test.
+- EVEN_FOUR and cyclic-even pinned in G39/G41; no new reliance on their conclusion of equal ownership.
+- Friedland arXiv:0805.3777, LAA 478–497 (2012), https://arxiv.org/abs/0805.3777 ; formal source https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/Arxiv/%C2%AB0805.3777%C2%BB/TensorRank/ ; Abo–Ottaviani–Peterson arXiv:math/0607191 as background for secant induction. Our exact target is `Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3`.
+- No complete H3, no full archive-wide audit or nonoverlap claim, no Lean/independent referee/official acceptance.
