@@ -1,0 +1,29 @@
+{
+  "M": [
+    {
+      "file": "NARROW_ADJACENT.md",
+      "gate": "strict H3,a>=5,b>=3a-8,E=2b-1",
+      "result": "all admissible c; actual full tangent rank; exact integer grid"
+    },
+    {
+      "file": "NARROW_ADJACENT.md",
+      "gate": "strict H3,E=2b-1,n=a-2>=3,mu=2c-r-n^2,t=2mu-n, either 0<=mu<=floor((n+1)/2) or t>=2 and n>=3t-2",
+      "result": "actual full tangent rank without width gate"
+    },
+    {
+      "file": "HIGHER_AFFINE.md",
+      "gate": "strict H3,k>=2,a>=4k+8,1-k<=eta<=a-2k-4,d=k(b-1)-eta,g=a-2k-3-eta,b>=100a^2 max(1,k/g)",
+      "result": "actual full tangent rank without congruence or slack restrictions"
+    }
+  ],
+  "C": [
+    "narrow_check.log",
+    "mixed_check.log",
+    "higher_check.log"
+  ],
+  "O": [
+    "unrestricted Gale",
+    "remaining negative budgets",
+    "official acceptance"
+  ]
+}

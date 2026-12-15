@@ -4633,3 +4633,9 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M:** [原稿・局所台帳](Workstreams/RECT-H3/2026-12-15/width-free-central-band/LEDGER.md)。a≥65,d=b−1 の全 b,c。通常行条件のある下側連続帯も、合同・余剰条件なしに証明。a≥1000 なら b≤d≤L−3 の全 b,c。既存3層を接続し、b−1−⌊(7a−39)/9⌋≤d≤L の連続区間を全許容寸法で証明。
 - **M:** d=kb の可換固有対構成と幅広全c、完全予算無限族。
 - **C/O:** 算術・局所行列の実行ログ。区間外の非包含型・完全H3・公式受理は未達。
+
+<!-- h3-narrow-adjacent-and-higher-affine-20261215 -->
+### 2026-12-15 JST — E=2b−1 の線形幅と多チャネル高欠損帯
+- **M:** [証明・局所台帳](Workstreams/RECT-H3/2026-12-15/narrow-adjacent-and-higher-affine/LEDGER.md)。a≥5、b≥3a−8、E=2b−1 全許容c。実RS符号の共有同時移送と対角傾きで、以前の二次幅を線形へ。より細い幅も表示した残差条件で扱う。
+- **M:** 高欠損符号付き帯で b≥100a² max(1,k/g)、合同・余剰条件なし。実際の非衝突点で核と余核を処理。
+- **C/O:** 縮約GF検算と整数条件は有限検査。任意寸法・非包含全域・正式受理は未達。
