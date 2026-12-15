@@ -1,0 +1,15 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "definitions": {"L":"a+b-2","R":"ceil(abc/(L+c))","E":"ab-R","strict":"4<=a<=b<c<(a-1)(b-1)"},
+  "status_legend": {"M":"paper proof recorded, independent formal review pending","C":"exact finite diagnostic","O":"open"},
+  "results": [
+    {"id":"RECT-H3-20261215-G1","status":"M","section":1,"dependencies":["RR-1"],"statement":"scalar directed subgraph codimension at least t+e-min(e,delta_t(r)); exact rank under explicit stratum gate; exact star cost"},
+    {"id":"RECT-H3-20261215-G2","status":"M","section":2,"dependencies":["G1","BR-1"],"statement":"one-dimensional scalar residuals for arbitrary distinct owner groups killed by clean shared last star under explicit incidence bounds"},
+    {"id":"RECT-H3-20261215-G3","status":"M","section":3,"dependencies":["G1","G2","RR-1"],"statement":"all strict triples of E=t(L-t+1), 2<=t<=a, if R>=tc or (t-1)|(tc-R)","remaining":"nondivisible boundary when G3R fails"},
+    {"id":"RECT-H3-20261215-G3R","status":"M","section":6,"dependencies":["G3"],"statement":"for R<tc, u=ceil((tc-R)/(t-1)), uL<=tc, D even or D odd with even u>=4; unused owners promoted"},
+    {"id":"RECT-H3-20261215-G4","status":"M","section":4,"dependencies":["G1","G2","RR-1","RT-1"],"statement":"all strict triples with E=2L-1 or E=2L; no other parameter restriction"},
+    {"id":"RECT-H3-ALL","status":"O","remaining":"uncovered occupancies, other E layers, receiver affine compatibility K<0, global allocation for arbitrary parameters"}
+  ],
+  "formal_verification":"not_run",
+  "upstream_submission":"none"
+}
