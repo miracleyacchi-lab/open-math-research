@@ -1,0 +1,4 @@
+- **M:** Entire residue-two strip with E=2L+Y, L=Yu+2, Y>=12,u>=2, including near-square widths. Its low test uses one integral projective owner lift with up to two actual external cuts and exact ambient bilinear span.
+- **M:** Entire u=2 residue-one strip with E=2L+Y,L=2Y+1,Y>=14 using a true pencil whose maximal-minor torsion has bounded length. Uniform injectivity at bad weights is not assumed.
+- **C:** None needed. These are unbounded analytic families.
+- **O:** Other u=2 residues, unbounded capacity cases and unrestricted H3. Sharper cutoff suggestions are separate and not claimed here.

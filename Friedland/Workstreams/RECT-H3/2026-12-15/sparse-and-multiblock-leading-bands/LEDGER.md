@@ -1,0 +1,4 @@
+- **M:** A sparse-bin ordinary theorem uses the actual source derivative and exact projected bilinear span even for only one receiver per occupied source. It closes a perfect half-offset family with n and Y both unbounded and b quadratic in n.
+- **M:** True multiblock peeling uses distinct scales on label blocks of one n-source, not freely assigned abstract cross rows. It closes the previously identified minimum-axis hard ray a=2n+1, b=4n², c=b+1 for all n>=40 and gives the stated numerical medium-width extension.
+- **C:** Arithmetic controls are only for gate and family identities, not tangent matrix experiments.
+- **O:** The remaining medium-width and overlap constraints outside these gates, complete non-contained Gale exclusion, full H3 and formal acceptance.

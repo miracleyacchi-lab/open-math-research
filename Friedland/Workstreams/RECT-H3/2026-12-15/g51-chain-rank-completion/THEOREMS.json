@@ -1,0 +1,27 @@
+{
+  "M": [
+    {
+      "proof": "PROOF.md",
+      "assumptions": "G49A actual singleton normalization, M>K, 1<=d<=K-2, genuine fraction, M>=K+d-1",
+      "conclusion": "exact original, private and augmented local ranks (wide by prior, mixed narrow via chain/transfers/partial projection), retaining fixed-quotient/common-functional/global hypotheses"
+    },
+    {
+      "proof": "DEEPER.md",
+      "assumptions": "genuine fraction, M>=2d, ell<=M, K-d chains of lengths m>=2 with m(M-ell+1)<=M",
+      "conclusion": "exact original/private/augmented local ranks, including specified thinner widths"
+    },
+    {
+      "proof": "SHARED_CAUCHY.md",
+      "assumptions": "G49A genuine fractional normalization with stated chain/family gates. In particular K-d divides K, M>K, or K-d=2 with the indicated archive edge",
+      "conclusion": "exact original/private/augmented ranks even below mixed narrow width, no M>=2d premise"
+    }
+  ],
+  "C": [
+    "replay.log"
+  ],
+  "O": [
+    "unrestricted thinner widths",
+    "global graph existence and common-functional conflicts",
+    "unrestricted H3 and formal acceptance"
+  ]
+}

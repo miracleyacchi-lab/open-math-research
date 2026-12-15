@@ -1,0 +1,1 @@
+Run sha256sum -c SHA256SUMS and python3 check.py. The control replays only exact integer identities and inequalities in two explicit families. All tangent-rank conclusions are the analytic statements in SPARSE_BINS.md and MULTIBLOCK.md, not extrapolated from numerical cases.

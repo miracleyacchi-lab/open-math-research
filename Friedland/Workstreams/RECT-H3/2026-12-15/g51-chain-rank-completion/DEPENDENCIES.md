@@ -1,0 +1,3 @@
+- [G49 actual normalization and bin construction](https://github.com/miracleyacchi-lab/open-math-research/commit/aa80dbc43df4efeb4d4be1bcd5e2cd160c6a322f).
+- [G51 augmented polynomial bins and the fixed-quotient interpretation](https://github.com/miracleyacchi-lab/open-math-research/blob/b1e827c0f66e764b7a54ecc857757d858039a91c/Friedland/Workstreams/RECT-H3/2026-12-15/augmented-bins-at-infinity-and-cyclic-fractions/PROOF.md).
+- [Parallel G52 multi-overlap result, not re-counted as this result's novelty](https://github.com/miracleyacchi-lab/open-math-research/blob/a52095fc957caf167cc3f1208a099807e7cdf0a3/Friedland/Workstreams/RECT-H3/2026-12-15/multi-overlap-token-flags-and-odd-cycle-repair/LEDGER.md).
