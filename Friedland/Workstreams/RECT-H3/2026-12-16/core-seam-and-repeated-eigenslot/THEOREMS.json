@@ -1,0 +1,58 @@
+{
+  "status": "partial rectangular H3",
+  "results": [
+    {
+      "id": "shared second-width seam",
+      "assumptions": "strict; a>=7; b>=350; E<=2b",
+      "conclusion": "full literal tangent rank and bounded grid witness",
+      "proof": "SHARED_CORE_SEAM.md",
+      "status": "M+C one reusable exact auxiliary block"
+    },
+    {
+      "id": "repeat eigenslot",
+      "assumptions": "strict; a>=5; b>=200a; 9b/20<=c-L<=b-15a-240",
+      "conclusion": "full literal tangent rank and bounded grid witness",
+      "proof": "REPEATED_EIGENSLOT.md",
+      "status": "M"
+    },
+    {
+      "id": "finite windows",
+      "assumptions": "inclusive; a=5,b<=40 or a=6,b<=30",
+      "conclusion": "prior proofs plus 1144 exact rank witnesses",
+      "proof": "windows.py",
+      "status": "M+C"
+    },
+    {
+      "id": "integer-centred",
+      "assumptions": "strict; c>L; 2<=q<=a-3; K=E/a>=max(40a^2,6a(q+1)^2); c>=qb; (q+1)K>=b+q-1",
+      "conclusion": "full literal tangent rank and bounded witness, includes exact c=qb at stated width",
+      "proof": "INTEGER_CENTRED.md",
+      "status": "M"
+    },
+    {
+      "id": "small-two",
+      "assumptions": "strict; a=5,6; E<=2b",
+      "conclusion": "actual full rank without a width gate",
+      "proof": "SMALL_SEAM.md",
+      "status": "M+C"
+    },
+    {
+      "id": "six-one",
+      "assumptions": "strict; a=6; E=2b+1; b>=27",
+      "conclusion": "actual full rank, remaining smaller b in rank windows",
+      "proof": "SIX_ONE.md",
+      "status": "M"
+    },
+    {
+      "id": "below-two",
+      "assumptions": "strict; b>=10000a; c<2b; c-L>=b-15a-240",
+      "proof": "BELOW_TWO_B.md",
+      "status": "M"
+    }
+  ],
+  "open": [
+    "unrestricted H3",
+    "uncovered finite widths and ratio seams",
+    "official/formal acceptance"
+  ]
+}

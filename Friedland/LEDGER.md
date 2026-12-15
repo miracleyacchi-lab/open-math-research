@@ -5179,3 +5179,14 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Complete exclusion of the finite remainder and formal acceptance remain open.
 
 [Proof and independent review](Workstreams/RECT-H3/2026-12-16/linear-outer-width/PROOF.md).
+
+
+### RECT-H3: E≤2b for small and large first axes, and adjacent integer seams (2026-12-16 JST)
+
+- **M+C:** E≤2b holds at every width for a=5,6 and at b≥350 for a≥7, by genuine common-core products and charged moving annihilator. The exact small-axis scalar sieve has no survivors. In addition the entire a=6,E=2b+1 layer is covered by the direct six-owner proof and earlier small windows.
+- **M:** Integer-centred actual switches cover every stated c=qb ray at explicit width, q=2..a−3. In particular a=6,b≥4320,c≥2b is fully covered by the two adjacent E layers and q=2. Lower-flank c<2b actual transport closes the displayed near-seam band b≥10000a.
+- **M:** Repeated eigenslot proves b≥200a, 9b/20≤c−L≤b−15a−240. This is a new exact interior strip, not a complete middle-region claim.
+- **M+C:** Inclusive small windows a=5,b≤40 and a=6,b≤30 are fully covered: 1,144 actual modular tangent witnesses on the triples left by the frozen earlier catalogue, including prior proofs. No extrapolation from rank experiments.
+- **O:** All remaining candidates lie in the earlier finite outer box and outside these additional regions. The small-width upper strip when a≥7, and the uncovered strict middle and integer seams, are not asserted closed by this entry. No unrestricted proof or formal acceptance claimed.
+
+[Integrated proofs, exact seam replays and explicitly stated remaining gates](Workstreams/RECT-H3/2026-12-16/core-seam-and-repeated-eigenslot/PROOF.md).
