@@ -10,12 +10,12 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
-        case: ['12_34', '18_26', '21_23']
+        case: ['18_26', '18_28', '21_26', '22_25', '23_24']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,18 +95,33 @@ jobs:
           name: square-h2-partial-resume-13_30-1
           path: ${{ runner.temp }}/accepted13_30
       - uses: actions/download-artifact@v4
+        if: matrix.case == '18_26'
         with:
           github-token: ${{ github.token }}
           run-id: 49488528047
           name: square-h2-next-frontier-${{ matrix.case }}-1
           path: ${{ runner.temp }}/latest_partial
       - uses: actions/download-artifact@v4
-        if: matrix.case != '12_34'
+        if: matrix.case == '18_26'
         with:
           github-token: ${{ github.token }}
           run-id: 49496798624
           name: square-h2-frontier-resume-${{ matrix.case }}-1
           path: ${{ runner.temp }}/partial_2218
+      - uses: actions/download-artifact@v4
+        if: matrix.case == '18_26'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49549396770
+          name: square-h2-frontier-resume-18_26-1
+          path: ${{ runner.temp }}/partial_2353
+      - uses: actions/download-artifact@v4
+        if: matrix.case != '18_26'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49549412083
+          name: square-h2-next-frontier-${{ matrix.case }}-1
+          path: ${{ runner.temp }}/partial_new
       - name: Resume next-frontier target from original exact receipts
         shell: bash
         run: |
@@ -135,22 +150,25 @@ jobs:
             args+=(--reuse-closure "$d")
           done
           args+=(--reuse-closure "$RUNNER_TEMP/accepted12_26" --reuse-closure "$RUNNER_TEMP/accepted12_33" --reuse-closure "$RUNNER_TEMP/accepted13_30")
-          test -f "$RUNNER_TEMP/latest_partial/receipt.json"
-          args+=(--reuse-closure "$RUNNER_TEMP/latest_partial")
           for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
           done
           expected=50
-          if test "${{ matrix.case }}" != 12_34; then
-            test -f "$RUNNER_TEMP/partial_2218/receipt.json"
-            args+=(--reuse-closure "$RUNNER_TEMP/partial_2218")
-            expected=52
+          if test "${{ matrix.case }}" = 18_26; then
+            for d in latest_partial partial_2218 partial_2353; do
+              test -f "$RUNNER_TEMP/$d/receipt.json"
+              args+=(--reuse-closure "$RUNNER_TEMP/$d")
+            done
+            expected=54
+          else
+            test -f "$RUNNER_TEMP/partial_new/receipt.json"
+            args+=(--reuse-closure "$RUNNER_TEMP/partial_new")
           fi
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
-          timeout --kill-after=15s 900 lake env "$PY" -B "$FIN/split_recovery_driver.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+          timeout --kill-after=15s 1500 lake env "$PY" -B "$FIN/split_recovery_driver.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
       - name: Preserve fresh objects, receipts and failure diagnostics
         if: always()
         shell: bash
