@@ -1,0 +1,37 @@
+{
+  "official": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "range": "strict H3: 4<=a<=b<c<(a-1)(b-1), L=a+b-2, r=ceil(abc/(L+c)),E=ab-r,d=E-L",
+  "M": [
+    {
+      "file": "ALL_WIDTH_CENTER.md",
+      "gate": "d=b-1-eta, eta>=0, alpha=a-1+eta>=64, a-5-eta>=alpha/8, eta=0 or d>=128",
+      "result": "all corresponding b,c, actual full tangent rank"
+    },
+    {
+      "file": "PLAIN_UPPER.md",
+      "gate": "a>=1000,b<=d<=L-3",
+      "result": "all admissible b,c; actual full tangent rank"
+    },
+    {
+      "file": "PROOF.md",
+      "gate": "a>=1000, b-1-floor((7a-39)/9)<=d<=L",
+      "result": "all admissible b,c; actual full tangent rank including archived last three layers"
+    },
+    {
+      "file": "COMMUTING_HIGH_STRIPS.md",
+      "gate": "k>=1,a>=2k+3,d=k*b,b>=10a^4, or exact displayed zero-slack family",
+      "result": "actual full tangent rank"
+    }
+  ],
+  "C": [
+    "center.log",
+    "two_class.log",
+    "plain.log",
+    "commuting.log"
+  ],
+  "O": [
+    "arbitrary d",
+    "unrestricted noncontained Gale",
+    "formal acceptance"
+  ]
+}
