@@ -4754,3 +4754,7 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M+C:** [第四負予算層](Workstreams/RECT-H3/2026-12-15/whole-fourth-negative-layer/PROOF.md) E=2L+4 の全許容寸法。余り2の真の二行移送、余り1・3の短辺7までの移動切断、小軸の無限尾部、最大 c の51形式の厳密な GF(1009) 実接空間縮約と厳密射影。公式と同じ整数格子まで帰着。
 - **M:** [主指数も任意に増える負予算帯](Workstreams/RECT-H3/2026-12-15/arbitrary-leading-negative-bands/PROOF.md)。E=nL+Y、n,Y≥2、a≥6nY+3、b≥100nY³、L≥n(n+1)+2Y で全許容 c・全余り・余剰ゼロを処理。n点の実交差と n+1 点の実共通延長を明示。算術検査は一般階数の証拠には用いていない。
 - **O:** 寸法仮定なしの全 H3・一般非包含型・公式受理は未達。
+
+
+<!-- h3-projected-wide-leading-20261215 -->
+- **M — 高い主指数の幅尾部:** [射影主成分による広幅の一般定理](Workstreams/RECT-H3/2026-12-15/projected-wide-leading-bands/PROOF.md)。E=nL+Y、a≥2n+2、2≤Y≤a+n−1、b≥100a²(n+Y)²では全許容 c。短辺に nY に比例する下限を課さず、広幅の全形式で予算を満たし、実 n 点交差と n+1 点の共通延長の階数まで示す。C は算術再現のみ。O は寸法制限撤廃・全 H3。

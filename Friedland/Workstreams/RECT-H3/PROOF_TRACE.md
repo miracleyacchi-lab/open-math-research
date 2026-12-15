@@ -171,3 +171,6 @@ This is the persistent proof index and recording protocol for the rectangular H3
 
 - [Whole fourth negative layer](2026-12-15/whole-fourth-negative-layer/PROOF.md), [replay](2026-12-15/whole-fourth-negative-layer/REPLAY.md): M+C, every strict E=2L+4. Covers intermediate remainder by true balanced pair packets and the two extremes by mobile Bertini down to a=7; checks 51 maximal-c complements exactly and projects with r fixed.
 - [Unbounded leading negative bands](2026-12-15/arbitrary-leading-negative-bands/PROOF.md): M, E=nL+Y for unbounded n,Y under explicit axis and compatibility gates. True n-owner cross packets, (n+1)-owner source compatibilities, and simultaneous anchors handle all remainder/slack cases. C arithmetic only. O unrestricted H3, general non-contained Gale ranks, formal/official acceptance.
+
+
+- [Projected wide leading bands](2026-12-15/projected-wide-leading-bands/PROOF.md): M, lowering the short-axis gate to a≥2n+2 in the stated wide domain with 2≤Y≤a+n−1. Literal n-owner / (n+1)-source extensions with an integral projected component of exact bilinear span. All corresponding c, and no extra parity or slack condition. C arithmetic only; O unrestricted H3.

@@ -1,0 +1,1 @@
+Run sha256sum -c SHA256SUMS and python3 check.py. The latter checks arithmetic identities and bounds on exact critical formats only. PROOF.md is the general tangent-rank proof; the control neither establishes nor approximates a necessary geometric condition.

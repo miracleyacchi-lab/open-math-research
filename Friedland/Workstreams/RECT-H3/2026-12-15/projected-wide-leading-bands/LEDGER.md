@@ -1,0 +1,3 @@
+- **M:** In wider \(E=nL+Y\) bands, the short-axis requirement is now linear in \(n\) alone: \(a\ge2n+2\) under the stated wide-width and offset gates. Ordinary assignment is derived for *every* corresponding critical \(c\); the exact projected moving span realizes true target ranks and the common source extension tests.
+- **C:** Arithmetic control only; replay confirms exact quota/projection inequalities on actual admissible critical formats. None of the analytic claims depends on extrapolation.
+- **O:** All widths and residual offsets outside these gates; general non-contained Gale exclusion and formal acceptance.
