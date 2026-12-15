@@ -87,6 +87,12 @@ jobs:
           run-id: 49484646000
           name: square-h2-exact-resume-23_23-1
           path: ${{ runner.temp }}/latest_partial
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49488371024
+          name: square-h2-exact-resume-23_23-1
+          path: ${{ runner.temp }}/partial_1721
       - name: Resume only unfinished modules with the original source pin
         shell: bash
         run: |
@@ -99,8 +105,8 @@ jobs:
           lake env "$PY" -c 'import numpy, sys; assert numpy.__version__ == "2.5.5"; print(sys.version, "NumPy", numpy.__version__)'
           sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
           args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot" --reuse-closure "$RUNNER_TEMP/group5")
-          args+=(--reuse-closure "$RUNNER_TEMP/micro_previous" --reuse-closure "$RUNNER_TEMP/layout_previous" --reuse-closure "$RUNNER_TEMP/exact_previous" --reuse-closure "$RUNNER_TEMP/latest_partial")
-          expected=26
+          args+=(--reuse-closure "$RUNNER_TEMP/micro_previous" --reuse-closure "$RUNNER_TEMP/layout_previous" --reuse-closure "$RUNNER_TEMP/exact_previous" --reuse-closure "$RUNNER_TEMP/latest_partial" --reuse-closure "$RUNNER_TEMP/partial_1721")
+          expected=28
           for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
