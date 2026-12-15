@@ -1,0 +1,19 @@
+# Mixed Schur identity for actual old conormal slices
+
+## 1. Old low ordinary matrix ranks, and a general mixed Schur lemma
+
+Use the independently audited low-first-flattening curve lemma from the near-\(2a\) note: every nonzero old conormal has first flattening rank at least \(K\) for \(a\ge64\) and \(r_0\ge a(b+3)/4\). The latter budget inequality follows here from \(J>0,c>b\ge a\). In addition, **any nonzero bilinear slice** \(T(x,-,-)\), for any old conormal and any x, has ordinary matrix rank at least \(\lfloor a/12\rfloor+1\). Indeed all such slices annihilate all the generic old rank-one radial pairs on the second and third factors, from the literal old first-axis arms. For fixed \(m\le\lfloor a/12\rfloor\), the ordinary rank-at-most-m matrix locus has projective dimension \(m(b+c-m)-1\); for any fixed such nonzero form each of the \(r_0\) rank-one pair zeros independently has codimension one in its own parameter space. Since \(b+c\le3b-3\) and \(r_0\ge a(b+3)/4\), the dimension is strictly less than the number of conditions. This excludes all such nonzero forms on a nonempty open of the old data, compatible with the curve lemma's open.
+
+Let \(W\) be any prescribed subspace of the actual old conormal space and \(P_0\subset A\) any first-axis subspace. Define \(M(y,z):W\to P_0^*\) by radial evaluation, and suppose its generic rank is \(h\). At a generic old pair \(y_0,z_0\) choose constant bases pivoting an identity \(h\times h\) block \(A_0\) and leaving all other blocks zero there. For \(y=y_0+sY,z=z_0+t'Z\), the matrix is exactly bilinear in \(s,t'\). Its lower-right Schur complement is identically zero over the formal power series field,
+\(D-CA^{-1}B=0\), as its actual rank is universally at most \(h\). For \(x\) in the left kernel and \(T\) in the right kernel at the selected pair, the coefficient of \(st'\) gives the exact polynomial identity
+\[
+   T(x,Y,Z)=C_Y(x)B_Z(T)+C_Z(x)B_Y(T).
+\]
+Both products are respectively between h linear-in-Y and linear-in-Z entries, or vice versa, hence this ordinary bilinear form has matrix rank at most \(2h\). If \(2h\le\lfloor a/12\rfloor\), the old radial ideal exclusion forces all these forms to be zero. Consequently for every x in that left kernel the **matrix evaluation map** \(W\to B^*\otimes C^*,\ T\mapsto T(x,-,-)\) has rank at most \(h\), as it annihilates the full radial right kernel of codimension h. The conclusion also holds for \(h=0\) directly.
+
+For \(d=\dim W\), the first-evaluation rank \(<r\) locus in \(\mathbb P(A)\) has codimension at least \(K-r+1\), whenever \(r\le d\). Indeed the incidence with \([T]\in\mathbb P(W)\) in its kernel has total dimension at most \((d-1)+(a-1-K)\), and every rank \(<r\) first direction has projective fiber dimension at least \(d-r\). Two consequences:
+1. On every prescribed W, generic **full** old A-radial evaluation has rank at least \(\min(d,\lfloor a/24\rfloor+1)\). Otherwise h at most \(\lfloor a/24\rfloor\), and the whole projective left kernel of codimension h lies in the matrix-evaluation rank \(\le h\) locus of codimension at least \(K-h>h\), contradiction.
+2. For a generic \(p\)-plane \(P_0\), every nonzero \(x\in P_0\) has **matrix** evaluation rank at least \(\min(d,K-p+1)\), since the bad locus then has codimension at least p and misses a general projective \(p-1\) plane. On any later restricted W, if all such matrix ranks are still \(\ge r\), for some \(r\le p,\dim W\), and \(2(p-1)\le\lfloor a/12\rfloor\), then generic **partial radial** rank through \(P_0^*\) is at least r: otherwise the preceding Schur lemma yields a nonzero left-kernel x with matrix rank \(<r\).
+
+
+The fixed-plane strengthening and its higher rank cutoffs are proved in SHORT_LINEAR.md. These statements concern actual old radial equations and use no finite rank experiments.

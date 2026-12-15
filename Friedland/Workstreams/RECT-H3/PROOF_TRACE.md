@@ -377,3 +377,11 @@ O: universal allocation/remaining local ranks, global quotient/graph/Gale, short
 C: exact enumeration optimizer 10000 cases, including 9 improvements over fully balanced. Random-velocity 17/18 at (9,9,1,2,0) is consistent with the known odd square alternating exception; retained. Rational rank tests total 251 exact witnesses, not all full ambient (100 strict-gap full, others test computed sums).
 
 [Detailed proofs, dependencies, replay, and checksums](2026-12-15/quadratic-cap-and-rational-block-colors/PROOF.md).
+
+### RECT-H3: Complete short-third at a≥581 and fixed higher-layer bands (G63-Gale)
+
+- **M+C (C is integer starts only):** All strict short-third formats c<L with a≥581, every allowed width, gap, and parity. The fixed-active mixed-Schur chart gives the new b≥17a band and canonical positive/equality covers b≤17a. Independent replays: 10,213,284 uncapped and 695,704 capped integer start cases; no new finite tangent rank is taken as a general proof.
+- **M:** Fixed ratio band beyond E=2L up to (2+η)L through (4/3−ε)a², and complete fixed higher ratio layers under the explicit aspect gates. In particular the entire 2L≤E≤3L layer holds at b≤((3+sqrt(5))/6−ε)a² for sufficiently large a. These are literal rank conclusions, not numerical extrapolation.
+- **M:** Arbitrary-integral and upper color literal pencils; optimized existing G63-P *local* bound. **C:** 12 literal auxiliary finite-field ranks, max 897/897.
+- **O:** Remaining short formats with a<581, long-third formats outside established bands, unrestricted non-contained Gale exclusion. No official acceptance.
+- [Proofs](2026-12-15/linear-width-and-upper-color-second-layer/PROOF.md) · [Dependencies](2026-12-15/linear-width-and-upper-color-second-layer/DEPENDENCIES.md) · [Theorems](2026-12-15/linear-width-and-upper-color-second-layer/THEOREMS.json) · [Research ledger](2026-12-15/linear-width-and-upper-color-second-layer/LEDGER.md) · [Replay](2026-12-15/linear-width-and-upper-color-second-layer/REPLAY.md) · [SHA256](2026-12-15/linear-width-and-upper-color-second-layer/SHA256SUMS).
