@@ -183,8 +183,9 @@ def main():
         s=s.replace(old,new)
     replace("from assemble_case import bundle","from assemble_case import bundle\nfrom split_seed_modules import split_group\nfrom micro_weight_recovery import refine_weight, refine_layout")
     replace('        generated[name] = sha(g)', '''        original_hash=sha(g)
-        # Keep the six already verified original grouped modules unchanged.
-        if k in {"13_108","9_28","8_34","11_26","10_36","10_24"}:
+        # Keep all fifteen kernel-checked original grouped modules unchanged.
+        if k in {"13_108","9_28","8_34","11_26","10_36","10_24",
+                 "13_258","13_153","20_21","18_21","16_20","14_22","14_23","10_76","11_23"}:
             generated[name]=original_hash
         else:
             files,chunks=split_group(name,g.read_text(),k)
