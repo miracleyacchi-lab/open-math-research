@@ -1,0 +1,73 @@
+{
+  "strict": "4<=a<=b<c<(a-1)(b-1); L=a+b-2; R=ceil(abc/(L+c)); E=ab-R; Q=E/L",
+  "status": "partial H3; not formal acceptance",
+  "results": [
+    {
+      "id": "additive",
+      "status": "M",
+      "assumptions": "strict; a sufficiently large absolute; c-L>=1000(a+b/a)",
+      "conclusion": "actual tangent rank abc; official grid witness",
+      "proof": "ADDITIVE_BAND.md"
+    },
+    {
+      "id": "fixed-margin",
+      "status": "M",
+      "assumptions": "strict; epsilon>0 fixed; a sufficiently large depending only on epsilon; c/L>=1+epsilon",
+      "conclusion": "actual tangent rank abc; no aspect restriction",
+      "proof": "ADDITIVE_BAND.md"
+    },
+    {
+      "id": "flag",
+      "status": "M necessary",
+      "assumptions": "strict c>L; hypothetical generic defect; notation in article",
+      "conclusion": "g(m-delta)<=Rm-nu-sigma-(c-w)H, delta=min((n1+K-2-A)_+,(n2+K-2-B)_+), delta=0 if K=1",
+      "proof": "EXACT_CONTACT_FLAG.md"
+    },
+    {
+      "id": "matched",
+      "status": "M",
+      "assumptions": "strict; a sufficiently large; Q<=a/1000",
+      "conclusion": "actual tangent rank abc with no aspect restriction",
+      "proof": "MATCHED_GRAPHS.md"
+    },
+    {
+      "id": "terminal",
+      "status": "M sufficient",
+      "assumptions": "A<=B, B>=13, balanced owner counts m or m+1, m>=B/2; d=1 true splits; other local and graph gates retained",
+      "conclusion": "terminal-order condition eliminated",
+      "proof": "TERMINAL_COROLLARY.md"
+    },
+    {
+      "id": "cluster",
+      "status": "M",
+      "assumptions": "strict; A=(w+1)s, w>=3, 2<=s<=w+1, (B+w-2)/(w+1)>4w^2(A-w), E=s(B+w-2)+j, integer 0<=j<=s",
+      "conclusion": "actual tangent rank abc and integer witness",
+      "proof": "CLUSTER_SWAPS.md"
+    },
+    {
+      "id": "separated-velocities",
+      "status": "M sufficient",
+      "assumptions": "G67 actual fixed-quotient graph; residual derivative dimension d>=2; t>=K_g+1 and d<K_g at retained partial targets; p_g(K_g-d)<=M for prefixes; specified principal and remaining local/global rank tests",
+      "conclusion": "actual global critical tangent rank and official integer witness in those graph formats",
+      "proof": "SEPARATED_VELOCITIES.md"
+    },
+    {
+      "id": "additive-direct-gates",
+      "status": "M",
+      "assumptions": "strict; a sufficiently large absolute; D=c-L>=200a and QD>=200L",
+      "conclusion": "actual full tangent rank and integer witness with no aspect restriction",
+      "proof": "ADDITIVE_BAND.md"
+    },
+    {
+      "id": "near-diagonal-four-owners",
+      "status": "M",
+      "assumptions": "strict with t=c-L>=1; 2b>(at-1)(2a-4+t), or R=ceil(a(2b+t)/4) and b>=3t+8",
+      "conclusion": "actual full tangent rank and official grid witness, all a and all parities in this domain",
+      "proof": "NEAR_DIAGONAL.md"
+    }
+  ],
+  "open": [
+    "unrestricted thin long-third axis including remaining small-a cases",
+    "universal actual split graph matching"
+  ]
+}

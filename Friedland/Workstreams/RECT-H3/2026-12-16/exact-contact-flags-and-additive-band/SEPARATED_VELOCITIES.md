@@ -1,0 +1,40 @@
+# Higher-dimensional split sources by separated velocities
+
+**M, sufficient graph theorem, not unrestricted H3.** Use the true quotient, sources, normalization and target gates of G67-V/S (affine-fiber-and-split-global-ranks/SPLIT_GLOBAL.md at d6821a71cef472c5a9c4ca1e2e92311cf0ad2d69). Keep its other source types. The following additional type is allowed independently for any number of sources, including cycles and shared receivers. The parameter d is the remaining derivative dimension per evaluation, not E−L.
+
+## 1. Input
+
+At source h write M=M_h, d=M−1−sum over f in F_h of (K_f−1). Suppose d≥2. Use t terminal labels and P=M−t prefix labels.
+
+* The t terminal labels go to a principal partial target g0, or to waste. Each prefix label goes to a partial target g distinct from g0 or to waste. Every partial target excludes h and F_h. For a prefix target let p=p_g be its count and K=K_g. Count x_hg=pd; at a retained terminal target count x_hg0=td. The ordinary rows from all M labels at each partial target remain in the original G67 budget even for wasted derivatives.
+* At every retained partial target require d<K and t≥K+1. At each prefix target require p(K−d)≤M. In particular there is no such additional gate for p=1.
+* At the terminal target, if retained, require the ordinary-plus-d-derivative local single-donor tests of G67 for **t**, not M, active labels, with kernel dimension d. For example when d≤K−2 the sufficient K gate of G68-U/R is 8 for d=2, 11 for d=3, or d² for d≥4. The other proved local tests can equally be used. When d=K−1, the local t test is automatic since each active evaluation supplies a whole V tensor z slot: set its velocity equal to the slope, so the derivative image together with its ordinary column spans V generically.
+* Retain all global target inequalities, removals and other single-donor tests of G67. No new independence of the quotient maps after normalization is hypothesized.
+
+Then the original critical tangent rank is ABC and the official integer-grid witness exists.
+
+## 2. Actual row limit
+
+Work after the genuine δ and ε reductions of G67 §2. The actual projected kernel W_i has dimension d. Let the divided-difference slope at prefix label i be t_i=τ^(3i), with partial velocity v_ig=τ^(2i) for its prescribed color and zero otherwise. Take all partial velocities zero at wasted prefix labels. At a terminal label j use t_j=τ^(3(P+1))u_j and v_jg0=τ^(2(P+1))v'_j, every other partial component zero. Use distinct u_j; when the terminal is wasted omit its derivative rows. For τ nonzero generic these are actual permitted choices. Full-receiver normalization is independent of these slopes as in G67.
+
+Multiply each of the d residual derivative rows of prefix label i by τ^i. For j<i the divided difference after multiplication is O(τ^(i−j)) and vanishes; for j>i the own velocity dominates and the scaled difference tends to the unit vector of i's prescribed color. Thus the genuine limit at i has single-target support and sends a row w from W_i to
+
+    sum over j>i of w_j Y_j tensor z_i,   Y_j=P_g y_j.
+
+Multiply terminal residual rows by τ^(P+1). All earlier terms vanish and the terminal rows give exactly the local divided differences (v'_j−v'_i)/(u_j−u_i) on their own terminal label set, supported only at g0. No derivative row or independent velocity not in the original problem has been inserted. Ordinary rows at all targets are unchanged. The single-target support follows directly from the orders of vanishing, not from independent slope restrictions on different receivers.
+
+## 3. Rank tests in a single witness fiber
+
+At one receiver g use the common-functional single-source witness of G67 §3. In this witness W_i comes from W⊂ker(ones) by omitting coordinate i, and its d columns are independent after that omission. We may specialize W supported on the terminal set alone, still inside ker(ones), for each individual target test. Indeed the G67 matching argument realizes the source with the actual fixed quotients whenever (Y,ones) has full rank, Y|W has rank d and W maps onto the same d-plane as the fixed full kernel, the latter obtained by a common rotation. These opens are compatible here because t≥K+1. No simultaneous support restriction on W at distinct targets is imposed.
+
+At a prefix target the d designated rows for each active prefix label are exactly D tensor z_i with D=YW, since the terminal set follows every prefix label. The t terminal columns of Y restricted to the sum-zero hyperplane surject onto V=C^K generically. Hence D can be any d-plane for generic Y by choosing lifts of its basis in that hyperplane. In particular the joint variables (Y,D) are dominant onto generic unrestricted such pairs. We need only establish ranks on this witness family, not claim this genericity for arbitrary fixed W.
+
+Put n=M+pd=Kλ+r, 0≤r<K. The numerical condition p(K−d)≤M is equivalent to p≤λ. At lengths λ and λ+1 the p active generic third labels are independent, and at length λ+1 they are also independent of the final extra coordinate. The active derivative rows and, when needed, the d diagnostic rows D in that final coordinate are thus independent; the p individual ordinary rows at the active labels are independent modulo them since the Y_i lie outside D. The other M−p ordinary rows complete the dimension up to the row or ambient bound, whichever comes first: their independent parameters are generic decomposable vectors, and such vectors span the ambient space, so each additional vector increases rank unless the ambient has already been filled. Dependence of D on terminal variables causes no issue by the dominance just proved. This establishes the required private, extra and diagnostic tests.
+
+At a terminal target the t ordinary and td derivative rows are exactly its assumed local model, and D is its own projected kernel plane. The remaining M−t ordinary vectors are unrestricted generic decomposable rows, since W is supported on the terminal set for this test. To see the tests explicitly, write t(d+1)=Kλ0+r0. At length λ0 the terminal model spans the ambient space. At λ0+1 its rank is t(d+1), with the requisite augmented rank if r0>0. If r0=0 or a larger length is needed, putting the model into the first slots realizing its full rank leaves a free final slot for D whenever the length exceeds the minimum full row length. Thus at the private and extra lengths for M+td the original and augmented lower bounds follow by adding the generic ordinary vectors as above. The upper bounds follow by row count.
+
+## 4. Joint realization
+
+In each case with a genuine fractional remainder, the augmented test means the residual plane has minimum intersection with D. Since M>K the stabilizer of D is transitive on this open stratum. A rotation remains a legitimate single-source basis change by G67 §3; it does not alter W or the chosen slope orders. Vertical dominance therefore passes from the single witness to generic fixed base maps. This uses the actual rational maps of the separated row limit and their constant-rank pivot charts. For a fixed target, independent source variables now pool by G67 §6; for different targets the nonempty rank opens meet in the shared irreducible family. In particular a donor to several partial targets is not required to choose incompatible witness bases at once. Single-target support makes these rank tests additive. If old d=1 coefficient splits occur as well, their determinant coefficient extraction is unchanged. Lift τ to a generic nonzero value, then ε and δ, obtaining full rank for the true tangent rows. The nonzero integer polynomial full minor has total degree at most 2ABC and therefore is nonzero somewhere on the product grid {0,...,2ABC} by successive interpolation.
+
+**O.** This proves arbitrary d with potentially many receivers under explicit gates. It neither supplies an admissible graph for every format nor splits the d rows of one evaluation independently. In particular no conclusion is claimed under arbitrary singular fixed quotient maps.

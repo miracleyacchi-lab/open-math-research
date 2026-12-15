@@ -5040,3 +5040,15 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** $Q^2/a$ approaching 1 without fixed margin or exceeding 1 outside other coverage, remaining small first axes, unrestricted H3, Lean/official acceptance. Analytic proof, no new finite rank tests. No archive-wide priority claim.
 
 [Proof, dependencies, theorem register, review](Workstreams/RECT-H3/2026-12-16/minimal-contact-cut-growing-ratio/PROOF.md).
+
+
+### RECT-H3: Exact contact flag, additive long-axis band, and split lifts (2026-12-16 JST)
+
+- **M:** At sufficiently large first axis, full actual tangent rank for c−L≥1000(a+b/a); direct sufficient gates D=c−L≥200a and QD≥200L. In particular c/L≥1+epsilon for any fixed epsilon>0, sufficiently large a and all b. No Gale support gate or aspect bound.
+- **M:** Moving-subspace correction makes the relevant small contact sets independent up to the minimum of two actual projection losses. Matched-graph quotient gives Q≤a/1000 for sufficiently large a, all widths. The full-spark outer-code theorem permits dependence between the code and original marks.
+- **M (conditional):** Balanced terminal-order repair and separated actual velocities allow higher-dimensional splits with explicit numerical and ownership gates. Genuine cyclic cluster swaps cover all stated offsets but are not universal.
+- **M:** Uniform four-owner near-diagonal theorem for any t=c−L≥1 under 2b>(at−1)(2a−4+t) (or the stated rank/width gate), all parity and first-axis cases therein.
+- **C:** Symbolic flag rewrites and finite exact routing budget controls only; no finite rank experiment is used for these general results.
+- **O:** The remaining thin long-third band, small first axes outside earlier coverage, and the unrestricted H3 conclusion; no Lean or official acceptance claimed.
+
+[Proofs, theorem statements, dependencies and replay](Workstreams/RECT-H3/2026-12-16/exact-contact-flags-and-additive-band/PROOF.md).
