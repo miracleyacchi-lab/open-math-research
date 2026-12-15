@@ -1,0 +1,29 @@
+{
+  "M": [
+    {
+      "file": "MULTICHANNEL.md",
+      "domain": "strict H3,d=b-1,alpha=a-1>=7,L=alpha*u+s,0<=s<alpha,u>=6,u(u-4)>=alpha-1",
+      "result": "all corresponding c; actual full tangent rank; integer grid"
+    },
+    {
+      "file": "EVEN_OFFSETS.md",
+      "domain": "strict H3,s>=2 even,n=a-2>=40s,L=n+b,kappa=s/2+1,ceil((3s+4)n/4)<=b<=floor((7s+8)n/8),E=2b+s,2c<=nL-n*kappa-s-2",
+      "result": "actual full tangent rank; integer grid"
+    },
+    {
+      "file": "SIGNED_STRIPS.md",
+      "domain": "strict H3, k>=1,a>=8k+10,d=k(b-1)-eta,1-k<=eta<=a-2k-4,b>=20k^2*a^2",
+      "result": "actual full rank for all c without slack or congruence"
+    },
+    {
+      "file": "ALL_MINUS_ONE.md",
+      "domain": "strict H3, n=a-2>=3,E=2b-1,N=b-1>=3n,1<=mu=2c-r-n^2<=floor(n/2)",
+      "result": "actual full rank, also all strict E=2b-1 at a>=5,b>=a^2 including mu=0 by prior packet"
+    }
+  ],
+  "O": [
+    "remaining widths and defects",
+    "unrestricted H3",
+    "official acceptance"
+  ]
+}

@@ -4607,3 +4607,8 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M:** [証明・局所台帳](Workstreams/RECT-H3/2026-12-15/all-endpoint-residues-and-odd-offsets/LEDGER.md)。a≥5、b≥a²、d=b−1 の全許容c（最大値を含む）。下側と上側の実Fourierブロックの間に任意の核→余核写像を実現し、分離配置で残った余りを解消。
 - **M:** E=2b−1 の幅広層を最大cの一部を除いて証明し、重み付き移送で別の無限族も確保。E=2b+s の奇数sの所定領域、Cauchy比 m+2/v の任意の奇数分母も実接空間で排除。
 - **C/O:** 実接空間有限体検証・局所行列・整数割当を分離。非包含型全体と完全H3、公式受理は未達。
+
+<!-- h3-multichannel-and-even-offsets-20261215 -->
+### 2026-12-15 JST — 準二次幅・全下隣層・偶数オフセット
+- **M:** [原稿・局所台帳](Workstreams/RECT-H3/2026-12-15/multichannel-and-even-offsets/LEDGER.md)。d=b−1 の合同条件なし全cの十分な幅を a^{3/2} オーダーへ。E=2b−1 は a≥5,b≥a² で全許容c（最大cを含む）。偶数sの E=2b+s と符号付き高欠損帯も、明記した寸法領域で実接空間が全階数。
+- **C/O:** 局所行列・整数割当を分離。一般の非包含型と完全H3・公式受理は未達。
