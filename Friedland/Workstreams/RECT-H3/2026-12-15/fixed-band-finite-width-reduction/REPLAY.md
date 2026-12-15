@@ -1,0 +1,1 @@
+Run sha256sum -c SHA256SUMS, then python3 check.py. The deterministic integer controls exercise the four exact arithmetic branches. The general dimension and rank arguments are in PROOF.md and PEELED_TAIL.md. In particular no numerical rank data is used as a substitute for the wide-domain proof or claimed for the remaining finite width sets.

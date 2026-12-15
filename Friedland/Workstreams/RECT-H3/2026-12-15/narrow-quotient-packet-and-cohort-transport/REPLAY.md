@@ -1,0 +1,1 @@
+Run sha256sum -c SHA256SUMS and python3 check.py. The arithmetic controls check explicit families and exact gates only. Full tangent rank in each stated general domain follows from the analytic transfer proof, not from any control's rank or from a finite-to-infinite extrapolation.

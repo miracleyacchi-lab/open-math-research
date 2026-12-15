@@ -1,0 +1,3 @@
+- **M:** Every fixed pair n,Y has an explicit finite width complement for the canonical E=nL+Y decomposition. The theorem includes the smallest admissible short axis and Y=1; in the large-offset regime a literal two-cross limit split from an n-owner source drives genuine high/low transfer.
+- **C:** Exact integer checks of the branch inequalities only; no residual tangent minor is inferred from them.
+- **O:** n,Y are simultaneously unbounded, so this is not a single finite exhaustion of H3. The remaining bounded-width sets for each fixed pair are not declared verified. General Gale exclusion and official acceptance remain open.

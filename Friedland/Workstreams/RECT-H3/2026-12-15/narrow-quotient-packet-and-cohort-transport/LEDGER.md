@@ -1,0 +1,4 @@
+- **M:** With \(u\ge5\), concentration replaces the old growing quotient floor by a precise aggregate donor capacity and includes \(a=5\). Medium width \(u\ge3,Y\ge11\) permits the sharper capacity and can use exact orphan-receiver pencil probes.
+- **M:** At \(u=2\) the stated small-remainder gate includes \(v=2\) and arbitrarily large \(Y\); the high pencil stays exact at all three degenerate ratios. At \(u=1\) the stated general-leading cohort gates close perfect fractional rays with \(Y\) comparable to \(L\), keeping all intrinsic cross rows.
+- **C:** Exact integer controls and three sampling-free arithmetic examples stress true overflow. None certifies a tangent matrix by itself.
+- **O:** Capacity-failing and missing cohort parameter regimes; arbitrary H3, all non-contained Gale ranks, Lean and official acceptance. The explicitly remaining stress families are not counterexamples to H3.

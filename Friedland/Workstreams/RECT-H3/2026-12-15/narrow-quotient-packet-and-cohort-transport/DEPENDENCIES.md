@@ -1,0 +1,5 @@
+- [True radial quotient and integer-grid bridge](https://github.com/miracleyacchi-lab/open-math-research/blob/5e27ae074cdeca118605081807b596f803a82a9e/Friedland/Workstreams/RECT-H3/2026-12-15/complete-center-and-first-negative/REVERSE_INCIDENCE.md).
+- [Actual pair packets and high pencil](https://github.com/miracleyacchi-lab/open-math-research/tree/6c3c0026c6b2121f2f69ac9dc6d5e25470224a95/Friedland/Workstreams/RECT-H3/2026-12-15/simultaneous-multi-direction-overflow).
+- [Rectangular projected span and exact weighted probes](https://github.com/miracleyacchi-lab/open-math-research/tree/275fc063297c0b50d55d12b76cf446e07183a74b/Friedland/Workstreams/RECT-H3/2026-12-15/whole-fifth-negative-layer).
+- [Projected kernel bundle/Hartogs exact span](https://github.com/miracleyacchi-lab/open-math-research/blob/40a2f18bed8db248e24acf50cb326b28e815ac60/Friedland/Workstreams/RECT-H3/2026-12-15/whole-third-negative-layer/PROJECTED_COMPONENT.md).
+- [Unbounded leading group construction](https://github.com/miracleyacchi-lab/open-math-research/blob/40d0e95b013e69f8d3bfd87190c6ccb8425340c1/Friedland/Workstreams/RECT-H3/2026-12-15/arbitrary-leading-negative-bands/PROOF.md).

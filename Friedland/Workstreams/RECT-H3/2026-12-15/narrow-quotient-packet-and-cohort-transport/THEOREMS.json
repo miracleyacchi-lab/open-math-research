@@ -1,0 +1,6 @@
+{"M":[
+{"file":"PROOF.md","assumptions":"strict H3, E=2L+Y, Y>=5, u=floor(L/Y)>=5, v=L mod Y, K=r-2c, j=c-Ku; either j<=0 or j floor((Y-v)/2)<=(K-j) min(u-2,ceil(v/2))","conclusion":"actual full tangent rank and prescribed grid"},
+{"file":"MEDIUM_WIDTH.md","assumptions":"strict H3, E=2L+Y,Y>=11,u>=3,j>0; aggregate capacity j floor((Y-v)/2)<=(K-j) min(u-1,ceil(v/2))","conclusion":"actual full rank, every overflow with v<=2u-2 included"},
+{"file":"SMALL_REMAINDER.md","assumptions":"strict H3, E=2L+Y,Y>=12,u>=2,b>=Y+8,2<=v<Y; ordinary or overflow gate j floor((Y-v)/2)<=(K-j) min(u-1,floor(v/2))","conclusion":"actual full rank, including all v=2"},
+{"file":"U_ONE_COHORT.md","assumptions":"strict H3, E=nL+Y,n>=2,L/2<Y<L under stated cohort width, support and raw label inequalities","conclusion":"actual full tangent span and grid, including explicit perfect fractional rays"}
+],"C":["check.py: exact arithmetic and capacity controls"],"O":["unrestricted H3","non-contained Gale full exclusion","official acceptance"]}
