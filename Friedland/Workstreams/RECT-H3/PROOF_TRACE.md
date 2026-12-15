@@ -596,3 +596,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** All remaining candidates lie in the earlier finite outer box and outside these additional regions. The small-width upper strip when a≥7, and the uncovered strict middle and integer seams, are not asserted closed by this entry. No unrestricted proof or formal acceptance claimed.
 
 [Integrated proofs, exact seam replays and explicitly stated remaining gates](2026-12-16/core-seam-and-repeated-eigenslot/PROOF.md).
+
+
+### RECT-H3: no width restriction at E≤2b; full outer widths for five and six rows (2026-12-16 JST)
+
+- **M+C:** The entire E≤2b strip is covered, without a width cutoff. The prior small-axis and inclusive results are combined with the width-free shared-core proof and exact actual Gale chains for 349 maximal critical c (covering 921 triples). Independent full replay matched the rank log.
+- **M:** Low diagonal through b/5 for a=5,6,b≥2600, by exact centered transport and genuine mixed slots. Together with the proven neighboring bands and exact E=2b+1 seam, **all c** are covered at a=5,b≥2600 and at a=6,b≥60000.
+- **O:** Remaining strict formats require E>2b and are outside these and other proved regions. For a=5 only 41≤b<2600 and for a=6 only 31≤b<60000 are left before other certified gates. No unrestricted H3 or formal acceptance claimed.
+
+[Proof, exact replay and dependencies](2026-12-16/full-second-width-and-small-axis-closure/PROOF.md).

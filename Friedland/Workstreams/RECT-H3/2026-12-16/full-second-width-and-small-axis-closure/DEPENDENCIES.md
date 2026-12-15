@@ -1,0 +1,3 @@
+# Dependencies and review
+
+See the pinned [genuine seam and repeated-eigenslot proof](https://github.com/miracleyacchi-lab/open-math-research/blob/460ee1606f18e241b197b20950df43c90e6314b1/Friedland/Workstreams/RECT-H3/2026-12-16/core-seam-and-repeated-eigenslot/PROOF.md), including SMALL_SEAM, INTEGER_CENTRED, SIX_ONE and BELOW_TWO_B. The shared-core geometry, rank-incidence inequalities, exact fixed-R intervals and maximal-c projection, and the genuine compressed path propagation were independently reviewed. The low-diagonal proof was independently checked including the arithmetic overlap. The exact rank records and scalar exclusions are kept separate.
