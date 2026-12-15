@@ -346,3 +346,11 @@ G62-R: for M>=K+d, 1<=d<K-1, 1<=ell<=M, 0<=h<=ell, generic genuine normalized si
 Remaining: universal gluing/ownership, arbitrary non-flag residuals, width failures, alternating/M=K, high-rank noncontained Gale, short axis and other independently recorded obstructions. No promotion of official H3.
 
 [Detailed proof, dependencies, replay and checksums](2026-12-15/sheared-multislot-no-cut-gates/PROOF.md).
+
+### RECT-H3: Transpose frames and near-2a shared descent (G62)
+
+- **M:** Entire first layer 0<E−L<L for each fixed ε>0 and sufficiently large a, at b≤(4/3−ε)a² (nonempty bound). The exact radial excess strengthens the independently audited 1.1-square theorem and removes its old zero-margin square obstruction. No prescribed Gale rank.
+- **M:** Short-third descent at positive J and L−c≥2 pays min(ν,J,2a−2ceil(sqrt(a))−4). At a≥60000 the critical width threshold is asymptotic to a²/4 for every gap and parity; all widths for 1≤L−c≤7.
+- **M:** Arbitrary-color pure-arm interpolation and independent pure-second routing under the stated capacity. **C:** Raw fixed GF(1009) rank 924/924 (det 563) at one perfect high-J jump; local exact certificates are separate.
+- **O:** Arbitrary moderate short widths, remaining high-aspect first-layer and higher-layer long-third formats, and unrestricted non-contained Gale exclusion. No official acceptance.
+- [Proofs](2026-12-15/transpose-frames-and-near-two-a-descent/PROOF.md) · [Dependencies](2026-12-15/transpose-frames-and-near-two-a-descent/DEPENDENCIES.md) · [Theorems](2026-12-15/transpose-frames-and-near-two-a-descent/THEOREMS.json) · [Research ledger](2026-12-15/transpose-frames-and-near-two-a-descent/LEDGER.md) · [Replay](2026-12-15/transpose-frames-and-near-two-a-descent/REPLAY.md) · [SHA256](2026-12-15/transpose-frames-and-near-two-a-descent/SHA256SUMS).

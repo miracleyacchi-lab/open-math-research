@@ -1,0 +1,26 @@
+# Pure second-velocity injectivity around the two-per-third-coordinate transition
+
+**M.** Put \(r=R\), \(E=ab-r\), \(B=b-1\). Assume generic literal labels, \(c\le r\le2c\), and write \(P_2=r-c,\ L_1=2c-r\). A true left tangent relation in which every projected first velocity vanishes is zero if either:
+1. \(E\ge2B\); or
+2. \(E<2B\), \(D=2b-E=\delta+2\) with \(\delta>0\), and
+\[
+ P_2\le L_1\min\left(\left\lfloor\frac{a-2}{2}\right\rfloor,
+                        \left\lfloor\frac{b-D}{\delta}\right\rfloor\right).
+\]
+Here the claim is about actual pure second velocities, not the full three-arm map by itself.
+
+## Actual quotient and unperturbed map
+
+Take the independent radial pairs \(R_i=x_i\otimes y_i\) and quotient \(W^*=(\mathbb C^a\otimes\mathbb C^b)/\langle R_i\rangle\). Let \(U_i\) be the image of \(x_i\otimes\mathbb C^b\). The individual maps from projective second velocities into \(U_i\) are injective, by quotienting by \(x_i\otimes\mathbb C^b\) and genericity of the other projected rank-one pairs (or the witness below). Pure second tangent left relations reduce to the kernel of \((u_i)\mapsto\sum_i z_i\otimes u_i\); the omitted third-vector velocities are uniquely determined by the independent radials. Place \(P_2\) pairs and \(L_1\) singletons at distinct third-coordinate axes. In case 1 the two \(U_i\) in each pair sum directly: modulo the full unprojected two-row arm span, all \(r-2\) outside radials are independent in dimension \((a-2)b\), since \(r-2\le(a-2)b\). This proves the claim by simultaneous nonempty opens for the finitely many pairs.
+
+## The actual shared singleton quotient in case 2
+
+Assign the pairs to receivers (singleton groups), at most \(m\le\min(\lfloor(a-2)/2\rfloor,\lfloor(b-D)/\delta\rfloor)\) per receiver. For one receiver choose its first vector, the \(2m\) first vectors of its donor pairs, and an extra vector \(w\), linearly independent. Reserve distinct second-coordinate columns for all selected labels. Specialize \((a-2)b\) honest radial pairs by taking, in each column, a basis of the kernel of a surjection \(f_l:A\to\mathbb C^2\); this basis contains the one prescribed selected first vector in its own column. In every column set \(f_l(w)=e_1\). Send the receiver's first vector to \(e_2\) except in its own column, where it maps to zero. For donor pair \(i\), send its first vector to \(e_2+\mu_{il}e_1\), and its second vector to \(e_2+(\mu_{il}-1)e_1\), except a designated own vector maps to zero in its own column. At the receiver's own column there is still a donor image with nonzero \(e_2\) if \(m>0\). Thus each column map is a surjection and the kernel can be filled with \((a-2)\) genuine first factors. The baseline quotient is \(W_0=\bigoplus_l\mathbb C^2\). Add \(D\) genuine radials \(w\otimes Y_j\) for a basis of a full-spark \(D\)-plane \(Y_D\subset\mathbb C^b\); their images are independent \(e_1\otimes Y_D\). The final quotient is \(W^*=W_0/(e_1\otimes Y_D)\), with exactly the original \(r=(a-2)b+D\) labels.
+
+The intersection \(U_{i1}\cap U_{i2}\) is naturally identified with the \(y\in Y_D\) which vanish at the pair's two own columns, hence has dimension \(\delta=D-2\). To see it, in every other column the two arms have independent indicated directions; a difference representing an extra radial, i.e. \(e_1y\), therefore uniquely decomposes into these directions. In an own column the surviving other arm is not parallel to \(e_1\), so a difference there can equal \(e_1y\) only with \(y_l=0\). The e1 component of the first representative is \(\mu_{il}y_l\). The receiver has its full \(B\) dimensions, all in the e2 component.
+
+Choose disjoint \(\delta\)-element sets of columns \(S_i\) avoiding each pair's two own columns. Greedy choice is possible since \(m\delta\le b-D\) leaves at least \(D\ge2\) extra columns at the last pick. Set \(\mu_i\) to the indicator of \(S_i\). Full spark gives that each \(Y_D\) with two zeros projects isomorphically onto \(S_i\). Coordinate vectors on the whole union, of size \(\le b-D\), are independent modulo \(Y_D\). Consequently the donor overlap spaces sum directly modulo the actual receiver's \(U_k\). The chosen local witness retains the generic minimal intersection dimension \(\delta\) and full individual ranks, so the directness is an open condition on the original generic x,y. Simultaneous opens over all receivers follow, without requiring their respective local specializations to coincide.
+
+## Actual derivative and consequence
+
+At the coordinate third placement the left kernel in the pure second arm map is the direct sum of pair overlaps, represented by \((u,-u)\) in each pair. Tilt the first \(z\) in each donor pair toward its receiver's axis. On the first kernel-to-cokernel derivative it sends \(u\) to the receiver quotient by \(U_k\). The just-proved simultaneous directness makes that derivative injective. Pivoting the true tangent matrix lifts it to injectivity for generic third vectors. This closes specifically the all-pure-second left-relation branch. In a contact proof where every \(J_i\) is pure second and genuine left relations must project inside those \(J_i\), it also rules out defects there. It does not eliminate mixed-velocity branches without another argument.

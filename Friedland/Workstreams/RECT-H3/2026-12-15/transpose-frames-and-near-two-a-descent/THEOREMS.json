@@ -1,0 +1,59 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "items": [
+    {
+      "id": "G62-FIRST-EXCESS",
+      "grade": "M",
+      "hypotheses": "strict H3, 0<E-L<L, fixed epsilon in (0,1/3), a sufficiently large in epsilon, b<=(4/3-epsilon)a^2",
+      "conclusion": "full critical literal tangent rank and bounded integer grid"
+    },
+    {
+      "id": "G62-FIRST",
+      "grade": "M",
+      "hypotheses": "strict H3, 0<E-L<L, fixed epsilon in (0,.1), a sufficiently large in epsilon, b<=(1.1-epsilon)a^2",
+      "conclusion": "full critical literal tangent rank and bounded integer grid"
+    },
+    {
+      "id": "G62-DESCENT",
+      "grade": "M",
+      "hypotheses": "short-third, a>=64, L-c>=2, positive J=4r0-a(b+c-a+2), integral old budget r0",
+      "conclusion": "new actual corank at b+2,c+2,r0+a is <=max(0,nu-min(J,2a-2ceil(sqrt(a))-4))"
+    },
+    {
+      "id": "G62-WIDTH",
+      "grade": "M using archived width bases",
+      "hypotheses": "strict short-third, a>=60000, b>=ceil(a(a-2)^2/[2(2a-2ceil(sqrt(a))-7)]) or 1<=L-c<=7",
+      "conclusion": "full actual critical tangent rank and bounded integer grid"
+    },
+    {
+      "id": "G62-COLORS",
+      "grade": "M",
+      "hypotheses": "arbitrary color gate (A); H3 gate (Q) under indicated first-layer hypotheses",
+      "conclusion": "literal auxiliary independence; conditional first-layer rank"
+    },
+    {
+      "id": "G62-PURE",
+      "grade": "M",
+      "hypotheses": "PURE_SECOND_ROUTING.md: c<=r<=2c, E>=2B or displayed total capacity",
+      "conclusion": "no nonzero true left relation with all first velocities zero"
+    },
+    {
+      "id": "G62-C",
+      "grade": "C",
+      "case": [
+        7,
+        11,
+        12,
+        33
+      ],
+      "field": 1009,
+      "raw_rank": 924,
+      "raw_determinant": 563
+    }
+  ],
+  "open": [
+    "unrestricted H3",
+    "unrestricted non-contained Gale",
+    "official acceptance"
+  ]
+}
