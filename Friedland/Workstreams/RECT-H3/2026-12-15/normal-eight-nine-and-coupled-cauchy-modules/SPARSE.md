@@ -1,0 +1,13 @@
+# Sparse row maps lower the Plücker stabilization cost
+
+**M.** In the arbitrary-remainder theorem write \(E=md+s\), \(v=d/\gcd(d,s)\), \(q=s/\gcd(d,s)\), with \(0<s<d\). Replace the stabilization hypothesis by the weaker
+\[
+ r-q\ge vm+\min\{\binom{vs}{s},\binom{2d}{s}\}-1.              \tag{S}
+\]
+Use the freed-coordinate graph theorem if \(d\ge3\), so the local-graph hypothesis is \(a\ge s+3\). The overlap capacity \(m-1+v+q\le b\) and small-normal hypothesis \(2\le d\le b-2\) are unchanged.
+
+For an \(\ell\)-row group let \(q'=\lfloor \ell s/d\rfloor\). Put the \(q'\) pivot intervals, each of length \(d\), consecutively first on the \(\ell s\) ordered slot positions, followed by the dummy positions. Divide the slots into \(\ell\) consecutive row intervals of length \(s\). Use coefficients \(\lambda_{ij}\) only when row interval \(i\) overlaps pivot interval \(j\) (zero otherwise). As \(s<d\), each row intersects at most two pivots. A row with dummy positions intersects at most one pivot and has at most \(s\) dummy positions. Therefore each fixed row map \(A_i\) from the ambient pivot-plus-dummy domain \(\mathcal B\) has rank at most \(2d\), besides the bound \(\dim\mathcal B=\ell s\).
+
+In the freely adjustable overlap witness, assign each pivot position its coordinate \(1,\ldots,d\) cyclically through that interval. In each row these coordinates are distinct, since \(s<d\). Use these coordinate functionals as that row's quotient tests in those slots; fill dummy slots by their own dummy columns. For any fixed coordinate, the nonzero pivot columns are \(q'\) scalar variables, and there is one corresponding assigned test slot for every pivot. This gives a \(q'\)-by-\(q'\) coefficient matrix supported on the indicated row/pivot intersections. The prescribed assignment gives one perfect matching because all these same-coordinate slots are on distinct rows. Its determinant contains a nonzero monomial in the independent row/pivot coefficients: competing permutations cannot give the same monomial. Thus all coordinate systems are invertible on simultaneous nonempty coefficient opens. This does not need an artificial row matrix or all-pivot couplings.
+
+For a given row, the pulled-back exterior lines tested in span stabilization now lie in the subspace \(\bigwedge^s\operatorname{im} A_i^*\), of dimension at most \(\binom{\min(\ell s,2d)}s\). The rest of that stabilization and the genuine actual Gale block argument are unchanged, giving (S). Optionally one can project to the unique multidegree for each row in the interval incidence forest, but no such additional sharpening is used here.

@@ -4536,3 +4536,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M+C:** [共同台帳](Workstreams/RECT-H3/2026-12-15/all-normal-layers-through-seven-and-superquadratic-width/LEDGER.md)。d=E−L が0から7の全許容寸法を、縦横比・偶奇・Gale階数の仮定なしで閉鎖。一般論証で有界例に還元し、残例は明示整数因子のGF1009全階数。d=7 は最大cの整数因子を射影して同じrの区間を覆う。
 - **M:** 固定小欠損の平方根帯を b≥4000 で縦横比条件なしに拡張。別論証で a≥10¹⁵、a²≤b≤a³/10⁶、4/a≤(E−L)/L≤a²/(8b) の全階数を排除し、b/a² が無限に増える負予算族を含む。
 - **C/O:** 有限の実行ログと一般の数学的証明を区別。d≥8の全域、全H3、Lean、公式受理は未達。
+
+
+<!-- friedland-rect-h3-normal-eight-nine-and-coupled-cauchy-20261215 -->
+### 2026-12-15 JST — 欠損8・9全域と結合Cauchyによる非包含型無限族
+- **M+C:** [共同台帳](Workstreams/RECT-H3/2026-12-15/normal-eight-nine-and-coupled-cauchy-modules/LEDGER.md)。欠損 d=8、9 を全許容寸法で閉鎖。一般論証・分割DP・厳密上界で残る120形式と111形式を実因子とGF1009 Gale注入で検証。既証明と合わせ d=0〜9 は全寸法。
+- **M:** 任意の d≥9、a+b≥d²−2d+2 で真の接空間全階数。各固定 d の未被覆は有限三角領域だが、d の絶対上限は出ない。
+- **M+C/O:** a=5,b=9n−3,d=2n の非包含型無限族を、結合Cauchy小行列式と一般の実二行区画で排除。均等区画だけでは大きな n に届かない。全H3、一般非包含型、Lean、公式受理は未達。
