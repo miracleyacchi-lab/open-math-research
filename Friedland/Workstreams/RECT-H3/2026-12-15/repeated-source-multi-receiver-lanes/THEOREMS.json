@@ -1,0 +1,69 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "date": "2026-12-15 JST",
+  "theorems": [
+    {
+      "id": "G55A",
+      "grade": "M",
+      "assumptions": [
+        "Strict H3 with c>L; a=2n+1, n>=2; 2<=k<=n; v=k+1 divides L and c",
+        "Y=L/v, E=nL+Y, R=(nv+1)c/v",
+        "B0=c/v, M*=B0+(k-1) floor(nB0/a), K*=b-B0-(k-1)ceil(nB0/a); delta=n(n-1)+Y, rho*=ceil(delta/(n+1))",
+        "floor(delta/(n+1))>=ceil(n/k); K*>=max(nk+rho*,n+1+k(n-1)); M*>=k; M*-1>=(n+1)ceil((k rho*-n)/n)"
+      ],
+      "conclusion": "genuine full tangent rank abc, integer witness; min-axis G54C exact rays for 3<=v<=n+1 and sufficiently large t"
+    },
+    {
+      "id": "G55B",
+      "grade": "M",
+      "assumptions": [
+        "strict H3, c>L, a=2n+1, n=floor(R/c)>=2, r=R-nc, Y=E-nL>0",
+        "partition c-r lows in groups of sizes 1<=j<=n with one high per group, using at most r highs",
+        "(j+1)Y<=L and A's width gates for each used j with schedule counts; if singleton high is used E<=f(n+1)"
+      ],
+      "conclusion": "genuine full tangent rank abc and integer witness, no perfect-budget hypothesis"
+    },
+    {
+      "id": "G55-limit",
+      "grade": "M",
+      "assumptions": [
+        "k>n; same retained external label-to-axis assignment in all lows of the single-high repeated-set architecture"
+      ],
+      "conclusion": "for g!=g0 necessary (k-n)rho_g<=n^2, so this architecture cannot realize arbitrarily large balanced offsets"
+    },
+    {
+      "id": "G55-control",
+      "grade": "C",
+      "format": [
+        5,
+        63,
+        69
+      ],
+      "actual_rank": 21735,
+      "normalized_blocks": 23,
+      "quotient_rank_per_block": 462,
+      "prime": 1009,
+      "seed": 88301
+    },
+    {
+      "id": "G55-slack-control",
+      "grade": "C",
+      "format": [
+        5,
+        44,
+        48
+      ],
+      "sigma": 80,
+      "actual_rank": 10560,
+      "normalized_blocks": 16,
+      "quotient_rank_per_block": 324,
+      "prime": 1009,
+      "seed": 15918331
+    }
+  ],
+  "open": [
+    "remaining general non-contained Gale",
+    "k>n repeated-set/all other uncovered geometry",
+    "unrestricted H3; formal/official acceptance"
+  ]
+}

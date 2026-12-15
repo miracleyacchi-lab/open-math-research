@@ -4821,3 +4821,11 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M（構成の限界）:** 短軸 (2n+1)・高レーン比 (1/v)（(v≥3)）の完全予算族では、同一ブロック内の送り元をすべて相異なるものにする構成は成立しない。長方形 H3 自体の反例ではない。
 - **C:** ((7,19,33)), GF(1009), 真の正規化ブロック 11 個と元の接空間の full rank 4389/4389, [replay](Workstreams/RECT-H3/2026-12-15/genuine-derivative-cycle-circulation/REPLAY.md).
 - **O:** 重複する送り元を持つ閉路の同時実現、任意の整数輸送から実接空間への持ち上げ、一般非包含型 Gale、全域 H3、Lean・公式受理。
+
+
+<!-- h3-g55-repeated-source-multi-receiver-20261215 -->
+### 2026-12-15 JST — G55: 同じ送り元を再利用する実接空間の同時移送
+- **M:** [proof](Workstreams/RECT-H3/2026-12-15/repeated-source-multi-receiver-lanes/PROOF.md). 短軸 a=2n+1 で 1 高レーンと k≤n 個の低レーンに同じ第一軸ラベルを再利用。共通ラベルの実ベクトルを保ったまま独立な方向を同時実現。G54 の相異なるラベル構成が失敗する比率 1/v の族を 3≤v≤n+1 の十分な幅で処理。余剰ゼロ以外も明示の仮定の下で処理。
+- **M（構成の限界）:** 同一外部ラベル割当を守るモデルの k>n では各非特別受け軸に (k−n)ρ_g≤n² が必要。一般 H3 の反例ではない。
+- **C:** 完全予算 (5,63,69) と余剰 80 の (5,44,48) で実接空間 full rank 21735/21735 と 10560/10560。両者とも正規化系も確認。 [replay](Workstreams/RECT-H3/2026-12-15/repeated-source-multi-receiver-lanes/REPLAY.md).
+- **O:** k>n、より短い軸と上の条件外の寸法、一般非包含型 Gale、全域 H3、Lean・公式受理。

@@ -1,0 +1,3 @@
+# Replay
+
+Run `node check.js` and compare with `check.log`. Arithmetic is exact modulo 1009. The first frozen seed 88301 passes without retry on strict (5,63,69), R=161. All 23 literal normalized 3-lane blocks have rank 462, and quotienting the independently generated full original AB-radial span gives the same ranks from actual A/B arms at nonzero perturbations; the full original rank is 21735. Then run `node check_slack.js` and compare `check_slack.log`: on strict (5,44,48), R=112, surplus 80, sixteen overlapped blocks each have rank 324, and actual full tangent rank is 10560. Seed 15918331 passes without retry. Finite checks are not used in the paper proof. Run `sha256sum -c SHA256SUMS` for integrity.
