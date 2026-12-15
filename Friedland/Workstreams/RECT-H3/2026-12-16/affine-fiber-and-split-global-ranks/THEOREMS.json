@@ -1,0 +1,54 @@
+{
+  "format": "4<=a<=b<c<(a-1)(b-1), L=a+b-2, R=ceil(abc/(L+c)), E=ab-R, Q=E/L",
+  "official": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "results": [
+    {
+      "id": "all-ratio",
+      "status": "M",
+      "assumptions": "strict format; c>L; epsilon>0 fixed; a>=A(epsilon); Qb/a^2<=3+2sqrt(2)-epsilon",
+      "conclusion": "actual tangent rank abc, integer grid witness",
+      "proof": "ALL_RATIO.md"
+    },
+    {
+      "id": "stationary",
+      "status": "M",
+      "assumptions": "strict format; c>L; generic marked points",
+      "conclusion": "no nonradial genuine relation with all first-factor projective velocities zero",
+      "proof": "STATIONARY_FOURIER.md"
+    },
+    {
+      "id": "pure-second-cubic",
+      "status": "M",
+      "assumptions": "integers e,q>=1, 0<=s<e, t=qe+s<=min(b,r), a>=q+7, tb<=eE, r=ab-E",
+      "conclusion": "genuine selected second arms rank t(b-1) modulo all radial pairs, for generic codes and pairs",
+      "proof": "PURE_SECOND_CUBIC.md"
+    },
+    {
+      "id": "split",
+      "status": "M conditional",
+      "assumptions": "genuine ownership and fixed quotient, local ranks and pool compatibility as in SPLIT_GLOBAL.md sections 1–6; split donors d=1; in particular the two-slot test uses M+p_g<=2K_g",
+      "conclusion": "actual simultaneous selected jets give the claimed full quotient dimension; conditional H3",
+      "proof": "SPLIT_GLOBAL.md"
+    },
+    {
+      "id": "width-four",
+      "status": "M+C",
+      "assumptions": "strict format; c>L; reduced denominator of R/c <=4",
+      "conclusion": "actual tangent rank abc, integer grid witness",
+      "proof": "WIDTH_FOUR_MANY.md"
+    },
+    {
+      "id": "quarter-step",
+      "status": "M+C",
+      "assumptions": "strict format; c>L even; exists odd integer a<T<2a with 4E<=TL and Tc<=4R",
+      "conclusion": "actual tangent rank abc, integer grid witness",
+      "proof": "WIDTH_FOUR_PARKING.md"
+    }
+  ],
+  "open": [
+    "general non-contained Gale obstruction with nonzero first velocities",
+    "general c>L and arbitrary aspect/small a",
+    "universal ownership and d>=2 arbitrary split graphs",
+    "official submission or acceptance not attempted"
+  ]
+}

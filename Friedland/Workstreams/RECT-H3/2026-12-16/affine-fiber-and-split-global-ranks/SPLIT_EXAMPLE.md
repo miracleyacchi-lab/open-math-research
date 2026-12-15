@@ -1,0 +1,8 @@
+
+## 7. An unbounded layout that needs both changes
+
+Let k≥3. Take A=5, B=3k, C=6k+6=2L, R=10k. These are strict formats. Every M_h=2k and every K_h=k. Work modulo 5 with F_h={h+1,h+2}, giving d_h=1. Give k−1 labels to h+3 and k+1 labels to h+4, choosing the final pair in h+4 and the preceding label in h+3. Each target has residual length 6. The donors g−3 and g−4 provide 3k−1 and 3k+1 rows, with private lengths 2 and 3 and remainders k−1 and 1. This is a true split with fractional pooling at zero slack.
+
+The old component test at g fails since g−3 belongs to the connected component of its own full destinations. Even G52C tokens cannot meet the prescribed ranks: the token of g−4 occurs on both g−3 and g−2. If it equals that of g−3 then the latter donor has its own token, forbidden. If different then J_{g−3}={g−3,g−2,g−1} has an extra duplicate in addition to the repeated token of g−3, so its required stack rank fails. This demonstrates an enlarged layout class, **not** new H3 dimensions: G49B already proves the uniform formats by a different layout.
+
+**C.** Run `node split_replay.js` and compare the JSON lines with `split_replay.log`. The deterministic generator, all label data rules and elimination over GF(1009) are in the file. Each operation before reduction is an exact integer below 2^53 in absolute value (the largest generator product is below 2^47; all matrix dimensions are at most 1140). For k=3,…,12 it checks all five assigned ranks, the combined limit with the actual shared coefficients, and finite distinct slopes in the combined normalized system. Only k=3 also computes an uncompressed original tangent rank, 1080/1080. No finite result is used for the general proof.

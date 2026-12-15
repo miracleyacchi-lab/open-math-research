@@ -423,3 +423,14 @@ M: distinct-slope whole-label genuine ordinary+derivative transfer from saturate
 C: 210 exact graded+nongraded profile tests (60 nonzero flows, 161 expected bounds, 48 nongraded strict gains), 90 distinct-slope whole-label tests (40 empty recipient,57 multiple donors), 80 subset tests (see log); no new global literal full tangent ranks. H3, arbitrary global conditioned variable freedom, graph, noncontained Gale, Lean/acceptance remain O. Inherited concurrent short-third completion preserved.
 
 [Proofs, dependencies, replay and checksums](2026-12-16/arbitrary-fixed-diagnostics-and-whole-label-transfers/PROOF.md).
+
+
+### RECT-H3: Affine-fiber excess, stationary exclusion, and genuine split transfers (2026-12-16 JST)
+
+- **M:** For sufficiently large a (depending on fixed epsilon>0), strict c>L, and Qb/a^2<=3+2 sqrt(2)-epsilon, the true tangent span is full without a ratio-layer or Gale-rank restriction. Exact affine-fiber excess and old-label evaluations replace the one-component shadow.
+- **M:** In every strict c>L format, no genuine nonradial generic tangent relation is stationary in the first factor. A separate rational cubic proof gives local pure-second interpolation and an alternate stationary proof for a>=13. This excludes the stationary branch, not all non-contained Gale obstructions.
+- **M (conditional):** Sourcewise vertical openness allows distinct normalizing tokens; the genuine d=1 derivative split permits multiple receivers under explicit rank and ownership gates. No general d>=2 graph theorem.
+- **M+C:** All c>L formats whose reduced denominator of R/c is at most four (using pinned earlier widths plus the new width-four analysis). The even long-axis quarter-step theorem also permits unbounded reduced denominator with an odd T in (a,2a) satisfying 4E<=TL and Tc<=4R. The finite replays are distinguished from the paper proofs.
+- **O:** Unrestricted H3 and nonstationary non-contained Gale outside covered ranges, universal global layouts, formal or official acceptance.
+
+[Proofs, dependencies, replay and checksums](2026-12-16/affine-fiber-and-split-global-ranks/PROOF.md).
