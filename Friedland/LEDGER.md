@@ -4305,3 +4305,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M G9:** [原稿§G9](Workstreams/RECT-H3/2026-12-15/all-equality-layers/PROOF.md)。厳密H3で E=t(L−t+1), 任意整数2≤t≤a の全パラメータを紙面証明。単一点u群、中間s=t−q所有1群、t点v群、n=tc−R=(t−1)u+q の正確予算。切断ブロックの完全部分和、奇数残余を清潔な共有星の巡回割当で処理、u=2特殊橋・u奇数での混合所有群橋も含む、G8比例損失およびG2、元接空間実摂動、指定整数格子。従来の整除・偶奇・丸め所有予算 uL≤tc・t固定・アスペクト比条件を全撤廃。**等号層という条件そのものは残る。**
 - **C:** 23,200非整除パラメータ（13,998件は旧丸め予算失敗）、820構成標本、1,348橋、19,454星集合/階数検査、480,646最小値DP状態、GF1009実交差7件・元形式2件。大きい初回総探索は最終結果未取得で計上外。すべて有限検査で一般論証の代替でない。[依存DAG](Workstreams/RECT-H3/2026-12-15/all-equality-layers/DEPENDENCIES.md)、[定理](Workstreams/RECT-H3/2026-12-15/all-equality-layers/THEOREMS.json)、[個別台帳](Workstreams/RECT-H3/2026-12-15/all-equality-layers/LEDGER.md)、[再現手順](Workstreams/RECT-H3/2026-12-15/all-equality-layers/REPLAY.md)、[ハッシュ](Workstreams/RECT-H3/2026-12-15/all-equality-layers/SHA256SUMS)。固定コミット c3e83c9c460b26b17a661e6ad15a8ae9e251a6df の16ファイル全て再取得内容一致、原稿blob 735f2994b30befdde4c5e77380739835a9cada57。
 - **O:** 等号層・既証明隣接層以外の任意E、一般の負受信核と大域配分。公式H3全体未証明、Lean未実施・公式受理なし、独立査読なし。
+
+
+<!-- friedland-rect-h3-all-equality-and-negative-transfer-20261215 -->
+### 2026-12-15 JST — RECT-H3: 全等号層の別構成と負予算転送
+- **M:** [全等号層](Workstreams/RECT-H3/2026-12-15/all-equality-and-negative-transfer/PROOF.md) は (E=t(L-t+1)), (2≤t≤a) の厳密長方形H3全寸法を別構成で確認。並行成果 G8–G9 と同じ命題であり、新規に解決した形式として重複計上しない。残っていた (uL>tc) も、単点・中間・完全群と実接空間の橋で埋めた。
+- **M/C:** [負予算の単独・複数転送、Gale高階数制約、共同台帳](Workstreams/RECT-H3/2026-12-15/all-equality-and-negative-transfer/LEDGER.md)。範囲・依存関係・厳密検証を別記。
+- **O:** 一般非等号層、無条件大域配分、全高階数の排除は未完成。Lean検証、公式提出・受理なし。
