@@ -1,0 +1,126 @@
+name: Square H2 15x26 exact checkpoint resume
+on:
+  push:
+    branches: [friedland-square-h2-weight-micro-20261215]
+    paths: ['.github/workflows/friedland-square-h2-high-15-26-resume.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        case: ['15_26']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: miracleyacchi-lab/open-math-research
+          ref: 34e545de118fe0181659acd2ab9d52558d177fba
+          path: candidate
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          use-mathlib-cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49330787834
+          name: square-h2-integration-batch-01-1
+          path: ${{ runner.temp }}/common
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49297976543
+          pattern: square-h2-pending-shard-*-1
+          path: ${{ runner.temp }}/shards
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49438594166
+          name: square-h2-split-pilot-1
+          path: ${{ runner.temp }}/pilot
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49414993222
+          name: square-h2-integration-delta-5-1
+          path: ${{ runner.temp }}/group5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49465966557
+          pattern: square-h2-small-*-1
+          path: ${{ runner.temp }}/small_previous
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49473263497
+          name: square-h2-small-resume-14_21-1
+          path: ${{ runner.temp }}/high_accepted
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49477062949
+          name: square-h2-high-frontier-15_26-1
+          path: ${{ runner.temp }}/target_partial
+      - name: Resume original 15x26 proof from verified objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
+          # Match the Python environment used by the successful split pilot.
+          python3 -m venv "$RUNNER_TEMP/h2-python"
+          PY="$RUNNER_TEMP/h2-python/bin/python"
+          "$PY" -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.5.5
+          lake env "$PY" -c 'import numpy, sys; assert numpy.__version__ == "2.5.5"; print(sys.version, "NumPy", numpy.__version__)'
+          sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
+          args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot" --reuse-closure "$RUNNER_TEMP/group5" --reuse-closure "$RUNNER_TEMP/high_accepted")
+          for k in 12_25 13_23 14_21; do
+            d="$RUNNER_TEMP/small_previous/square-h2-small-$k-1"
+            test -f "$d/receipt.json"
+            args+=(--reuse-closure "$d")
+          done
+          test -f "$RUNNER_TEMP/target_partial/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/target_partial")
+          for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
+            test -f "$d/receipt.json"
+            args+=(--reuse-shard "$d")
+          done
+          test "${#args[@]}" -eq 28
+          # Keep the run bounded even if a large case needs several resumptions.
+          # The delta archive is written regardless of timeout or checker error.
+          timeout --kill-after=15s 900 lake env "$PY" -B "$FIN/split_recovery_driver.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+      - name: Preserve fresh objects, receipts and failure diagnostics
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
+          python3 -B "$FIN/archive_seed_delta.py" "$RUNNER_TEMP/recovery" "$RUNNER_TEMP/delta" --log "$RUNNER_TEMP/recovery.log"
+          if test -d "$RUNNER_TEMP/recovery"; then
+            cd "$RUNNER_TEMP/recovery"
+            while IFS= read -r -d '' f; do
+              install -D "$f" "$RUNNER_TEMP/delta/resources/$f"
+            done < <(find project numbers -type f -name '*.resources' -print0)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-high-resume-${{ matrix.case }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/delta/
+          if-no-files-found: error
+          retention-days: 30
+
