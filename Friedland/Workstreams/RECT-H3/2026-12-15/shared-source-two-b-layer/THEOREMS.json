@@ -1,0 +1,24 @@
+{
+  "official": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "range": "4<=a<=b<c<(a-1)(b-1), L=a+b-2, r=ceil(abc/(L+c)), E=ab-r",
+  "M": [
+    {
+      "file": "PROOF.md",
+      "hypothesis": "E=2b or (E=2b-1 and 2c<=(a-2)L+1)",
+      "conclusion": "actual full tangent rank; integer witness"
+    },
+    {
+      "file": "UNIFORM_INDEGREE.md",
+      "hypothesis": "b<E<=2b, n=a-2, s=2b-E, e=b-s, D=max(0,ceil((2c-r)/n)-1), D<=b-1,eD<=b(n-1)+s",
+      "conclusion": "actual full tangent rank; integer witness"
+    }
+  ],
+  "C": [
+    "finite_replay.log"
+  ],
+  "O": [
+    "other negative budgets",
+    "unrestricted noncontained Gale",
+    "formal/official validation"
+  ]
+}
