@@ -1,0 +1,6 @@
+# RECT-H3 G8–G9, 2026-12-15 JST
+Prior ledger and proof trace retrieved, fixed proof dependencies and latest commits checked, see DEPENDENCIES.md.
+M G8: proportional fixed-rank incidence loss bound for arbitrary t,r,any subset of ordered stars; strongest minimum identity derived by induction from G7, not finite case analysis.
+M G9: every strict triple satisfying E=t(L-t+1) for any integer 2<=t<=a. All rounded-budget/ownership/divisibility/parity conditions gone. General mixed ownership one intermediate group and proportional rank loss, paired integer bins with cyclic clean bridge allocation including u=2,3. Actual conormal and prescribed grid via literal perturbation.
+C: completed exact arithmetic 23,200 nondivisible cases (13,998 former rounded-budget failures), 820 schedules, 1,348 bridges, 19,454 mask/rank checks and 480,646 recurrence states; seven actual crossing ranks and two original tangent/conormal ranks. Initial larger schedule regression had no final result at checkpoint, not counted.
+O: arbitrary E not on proved equality/adjacent layers, negative receiver kernel and corresponding global allocation. No Lean/kernel verification, official submission, peer review, or archive-wide novelty claim.
