@@ -10,12 +10,12 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
-        case: ['23_24', '22_25', '18_28', '13_33', '21_26']
+        case: ['22_26', '9_41', '23_26', '13_36', '17_35']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -94,6 +94,24 @@ jobs:
           run-id: 49484658384
           name: square-h2-partial-resume-13_30-1
           path: ${{ runner.temp }}/accepted13_30
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49488528047
+          name: square-h2-next-frontier-12_34-1
+          path: ${{ runner.temp }}/accepted12_34_initial
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49549396770
+          name: square-h2-frontier-resume-12_34-1
+          path: ${{ runner.temp }}/accepted12_34_final
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49549412083
+          name: square-h2-next-frontier-13_33-1
+          path: ${{ runner.temp }}/accepted13_33
       - name: Reuse audited exact dependencies and check one untouched case
         shell: bash
         run: |
@@ -121,15 +139,15 @@ jobs:
             test -f "$d/receipt.json"
             args+=(--reuse-closure "$d")
           done
-          args+=(--reuse-closure "$RUNNER_TEMP/accepted12_26" --reuse-closure "$RUNNER_TEMP/accepted12_33" --reuse-closure "$RUNNER_TEMP/accepted13_30")
+          args+=(--reuse-closure "$RUNNER_TEMP/accepted12_26" --reuse-closure "$RUNNER_TEMP/accepted12_33" --reuse-closure "$RUNNER_TEMP/accepted13_30" --reuse-closure "$RUNNER_TEMP/accepted12_34_initial" --reuse-closure "$RUNNER_TEMP/accepted12_34_final" --reuse-closure "$RUNNER_TEMP/accepted13_33")
           for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
           done
-          test "${#args[@]}" -eq 48
+          test "${#args[@]}" -eq 54
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
-          timeout --kill-after=15s 900 lake env "$PY" -B "$FIN/split_recovery_driver.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+          timeout --kill-after=15s 1500 lake env "$PY" -B "$FIN/split_recovery_driver.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
       - name: Preserve fresh objects, receipts and failure diagnostics
         if: always()
         shell: bash
