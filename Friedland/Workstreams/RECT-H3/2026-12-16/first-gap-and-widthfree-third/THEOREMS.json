@@ -1,0 +1,28 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "field": "C",
+  "common": "4<=a<=b<c<(a-1)(b-1); L=a+b-2; R=ceil(abc/(L+c)); E=ab-R",
+  "conclusion": "grank(a,b,c)=R and an actual full-order tangent witness exists on {0,...,2abc}",
+  "theorems": [
+    {
+      "hypotheses": "c=L+1",
+      "proof": "FIRST_GAP.md",
+      "classification": "M+C"
+    },
+    {
+      "hypotheses": "a>=8, E<=3b",
+      "proof": "THIRD.md",
+      "classification": "M+C"
+    },
+    {
+      "hypotheses": "9<=a<=24, b>=600, 1<=c-L<=3b/4",
+      "proof": "NINE_TWENTYFOUR.md",
+      "classification": "M+C (finite scalar profiles only)"
+    },
+    {
+      "hypotheses": "a in {9,10}, b>=65, 1<=c-L<=3b/4",
+      "proof": "NINE_TEN.md, TEN.md and NINE_TWENTYFOUR.md",
+      "classification": "M+C"
+    }
+  ]
+}

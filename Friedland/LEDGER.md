@@ -5228,3 +5228,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Any remaining strict example has 9≤a≤999, c>L, b<99,900 and is outside the earlier proved regions; the width cutoffs by first axis give sharper necessary restrictions. H3 overall and unrestricted Gale exclusion are not asserted complete.
 
 [Seven- and eight-row closure, linear width theorems and verified replay](Workstreams/RECT-H3/2026-12-16/seven-eight-closure/PROOF.md).
+
+
+### RECT-H3: universal first gap and width-free E≤3b (2026-12-16 JST)
+
+- **M+C:** c=L+1 at every admissible a,b, with no width or parity gate. The full-pivot overflow construction retains actual ordinary dependencies, including with no available slack; three final joint matrices have exact ranks 40, 91, 98.
+- **M+C:** E≤3b now has no width cutoff. Marked genuine quotient dominance and exact incidence gates close the small-width gap; 2,282 exact maximal-third-axis witnesses cover the remaining 5,863 triples by projection at fixed critical rank.
+- **M+C:** 9≤a≤24,b≥600,1≤c−L≤3b/4 by the genuine deficient-core completion and 576 exact scalar profiles; at a=9,10 the interval extends down to b=65 including three verified exact witnesses.
+- **O:** A remaining strict case has 9≤a≤999, b<99,900, c≥L+2 and E≥3b+1, and must miss the other established regions. General H3 and official acceptance are not claimed.
+
+[Proof, exact rank certificates and independently checked coverage](Workstreams/RECT-H3/2026-12-16/first-gap-and-widthfree-third/PROOF.md).
