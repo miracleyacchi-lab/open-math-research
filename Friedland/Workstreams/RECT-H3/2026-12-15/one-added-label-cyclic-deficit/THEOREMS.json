@@ -1,0 +1,9 @@
+{
+ "target":"strict rectangular H3: 4<=a<=b<c<(a-1)*(b-1)",
+ "definitions":{"L":"a+b-2","R":"ceil(abc/(L+c))","E":"ab-R","f":"f(i)=i(L-i+1)","delta":"2bc-m(L+c)"},
+ "results":[
+  {"id":"G37","status":"paper proof with fixed geometric dependencies","hypotheses":"a=2s>=6, c>L, integer m with delta in {1,2}","result":"H3, R=sm+1"},
+  {"id":"G37-family","status":"paper proof","hypotheses":"s>=3,n>=s,delta=1 or 2; k=2n(n+2s-2)+delta; (a,b,c)=(2s,k+n,k+3n+2s-1)","result":"H3, negative canonical index s-1, R=s(k+2n)+1"}
+ ],
+ "open":["unrestricted nondivisible ranks","unrestricted odd short axis and negative budget","general noncontainment Gale branch","full H3","Lean and independent audit / official acceptance"]
+}
