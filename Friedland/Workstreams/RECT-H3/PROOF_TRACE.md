@@ -396,3 +396,11 @@ C: 253/253 exact normalized rank tests (73 parity repair,120 mixed,60 hyperplane
 O: mixed-band complement, base/recipient rank gates at collisions, global quotient/graph/Gale, short axes, full H3, Lean/acceptance.
 
 [Proof, dependencies, replay and checksums](2026-12-16/independent-block-rank-and-collision-transfers/PROOF.md).
+
+### RECT-H3 G66-Gale: Complete short-third and unbounded ratio coefficient three (2026-12-16 JST)
+
+- **M+C: COMPLETE short-third branch.** Every strict 4≤a≤b<c<L has full critical actual tangent span and the H3 bounded integer-grid witness. Union of pinned a≤13 proofs, complete first-width scans at a14–62 with 360 actual q=1 packet certificates and 15 supplemental cluster/excess bases, exact seed arithmetic at a63–1017, and the archived all-width large-a proof. No unproved short-third cases remain in this paper argument.
+- **M:** For fixed ε>0, sufficiently large a and Q=E/L, κ=Qb/a²≤3−ε implies H3 with no upper bound on Q and all support ranks including p=c. Full actual moving-subspace correction, transpose jets, degree-three lex excess; no finite experiment supports this general theorem.
+- **C:** Fixed logs include complete scans, checks of actual clean packets and all supplemental integer inputs. Archived raw-rank certificates are inherited, not asserted as proof outside their original finite bases.
+- **O:** Long-third cases outside proved bands, unrestricted H3, Lean and official acceptance. Complete short-third does not imply complete Friedland.
+- [Proofs](2026-12-16/complete-short-axis-and-unbounded-ratio-three/PROOF.md) · [Dependencies](2026-12-16/complete-short-axis-and-unbounded-ratio-three/DEPENDENCIES.md) · [Theorems](2026-12-16/complete-short-axis-and-unbounded-ratio-three/THEOREMS.json) · [Research ledger](2026-12-16/complete-short-axis-and-unbounded-ratio-three/LEDGER.md) · [Replay](2026-12-16/complete-short-axis-and-unbounded-ratio-three/REPLAY.md) · [SHA256](2026-12-16/complete-short-axis-and-unbounded-ratio-three/SHA256SUMS).
