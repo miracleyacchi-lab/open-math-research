@@ -458,3 +458,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** The remaining thin long-third band, small first axes outside earlier coverage, and the unrestricted H3 conclusion; no Lean or official acceptance claimed.
 
 [Proofs, theorem statements, dependencies and replay](2026-12-16/exact-contact-flags-and-additive-band/PROOF.md).
+
+
+### RECT-H3: all sufficiently large first axes (2026-12-16 JST)
+
+- **M:** The genuine near-diagonal sector is complete for a≥200000, all t=c−L≥1, and b≥100000(a+t). Hamilton-chain visibility, private middle-column pooling, exact circular Hall transport, small-gap routing, and controlled first-gap four-label collisions are separate parts of the proof. No finite experiment is used.
+- **M:** There is one absolute a₀ such that every strict admissible triple with a≥a₀ has full actual tangent rank and an official bounded integer-grid witness. Proof: reduce a countersequence to b/a→∞ by quadratic aspect; short and diagonal cases were closed; the additive long-third proof eliminates t≥1000(a+b/a); otherwise (a+t)/b→0 so the explicit sector applies. No support, aspect, gap, parity, or layer condition on b,c survives.
+- **O:** The threshold is not effective in this paper and the remaining bounded first axes have not been exhausted; this is not a finite leftover in (a,b,c). No Lean or official acceptance claimed.
+
+[Proof, three sector manuscripts, dependencies and review](2026-12-16/all-large-first-axes/PROOF.md).

@@ -1,0 +1,27 @@
+{
+  "status": "M",
+  "official": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "results": [
+    {
+      "id": "sector-all-positive-gaps",
+      "assumptions": "strict a>=200000; t=c-(a+b-2)>=1; b>=100000(a+t)",
+      "conclusion": "full actual R tangent rank abc, official bounded integer witness",
+      "proof": [
+        "SECTOR.md",
+        "SECOND_AND_SMALL_GAPS.md",
+        "FIRST_GAP.md"
+      ]
+    },
+    {
+      "id": "all-sufficiently-large-a",
+      "assumptions": "strict dimensions; a>=a0 for one absolute (ineffective here) a0",
+      "conclusion": "full rank for every admissible b,c, no other gate; official bounded integer witness",
+      "proof": "PROOF.md"
+    }
+  ],
+  "unresolved": [
+    "remaining bounded first axes, with unbounded b,c possible",
+    "explicit threshold a0",
+    "Lean and official acceptance not attempted"
+  ]
+}
