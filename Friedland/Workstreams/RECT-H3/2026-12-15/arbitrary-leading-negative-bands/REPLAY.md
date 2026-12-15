@@ -1,0 +1,1 @@
+Run sha256sum -c SHA256SUMS and python3 check.py. The exact integer controls reproduce the perfect-budget family and all displayed quota inequalities for varying leading and remainder parameters. They are separate from the analytic full-rank proof, which does not rely on numerical exhaustion.

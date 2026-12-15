@@ -1,0 +1,3 @@
+- **M:** Batched actual multi-direction transfers extend to \(E=nL+Y\), with both \(n,Y\) unbounded, under the explicit dimension and compatibility gates. All remainders, including zero slack, are handled under the gates.
+- **C:** Replay checks the explicit family algebra and all arithmetic capacity requirements, not tangent rank. The tangent proof is the analytic argument in PROOF.md.
+- **O:** Removing the extra bounds and completely excluding non-contained Gale obstacles for all strict dimensions.

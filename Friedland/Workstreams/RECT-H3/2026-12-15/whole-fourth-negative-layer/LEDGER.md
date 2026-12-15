@@ -1,0 +1,4 @@
+- **M+C:** All admissible strict rectangular H3 formats with \(E=2L+4\) have actual full critical tangent rank and the prescribed small-grid witness.
+- **M:** In remainder two, move one entire predecessor packet per high bin from a distinct low bin; all modified bins are already balanced at \(a\ge9,L\ge20\). In remainders one and three, mobile Bertini extends the actual pencil ranks down to \(a=7\). Unbounded \(a=5,6\) tails use fiber–Hartogs.
+- **C:** The exact analytic complement consists of 51 maximal-third formats. All exact GF(1009) actual pair/triple common-extension replays passed. These 51 have total literal ambient dimension 850,301 and include 45 nonempty coupled spill batches. Projection to smaller \(c\) is proved mathematically at unchanged \(r\).
+- **O:** This does not settle every higher negative layer, full H3, or general non-contained Gale exclusion. No Lean formal verification or official acceptance claimed.
