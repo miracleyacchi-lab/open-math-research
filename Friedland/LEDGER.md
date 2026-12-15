@@ -4296,3 +4296,12 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M G7** 同§1：任意の選択済み順序付き双方向星グラフに対し、固定階数rの正確な余次元を中心ベクトル2側の部分空間階数(p,q)の遷移で与える。任意 t,r,星集合、全体の大域配分の存在証明とは別。
 - **C** 算術38,337例 (29,830+8,507)、配分標本1,858、DP比較3,841 (旧評価より厳密に改善2,724)、GF(2)独立点数列挙21。GF(1009)制限実交差5件、元形式2件全射確認。初回標本seed1902で純所有核の一般性条件不成立の1件を記録しseed1903で再検査成功。全検証を一括再実行したとの主張なし。[再現手順](Workstreams/RECT-H3/2026-12-15/parity-free-star-routing/REPLAY.md) [ハッシュ](Workstreams/RECT-H3/2026-12-15/parity-free-star-routing/SHA256SUMS) [依存DAG](Workstreams/RECT-H3/2026-12-15/parity-free-star-routing/DEPENDENCIES.md) [個別台帳](Workstreams/RECT-H3/2026-12-15/parity-free-star-routing/LEDGER.md)。固定コミット 7487cd23cd5cc3c6a92f77f9b2be95b98531665f の15ファイル全て再取得内容一致、原稿blob c7644cbbcd24a9bc89962bc98e1cf6315a5cb465。
 - **O** t>=4の丸め予算不足 uL>tc（例 (9,12,13,t=4) は構成への障害のみでH3反例ではない）、一般非等号層、負の受信核と大域割当。Lean未実施・公式受理なし。新規性に関する全アーカイブ横断の主張なし。
+
+
+<!-- friedland-rect-h3-all-equality-layers-20261215 -->
+### 2026-12-15 JST — RECT-H3: G8–G9 全t受信等号層・丸め予算の完全撤廃
+- 開始時共通台帳blob 24ec9dac192029d997824acad3077001dfccb72a・追跡索引blob a7f112f2b90733e3fd69918221e02e728381ac19を確認。RR-1/G1–G7の固定依存原稿を参照。最新並行コミットPARENT61はErdos研究であり依存なし。全アーカイブの独立再監査はしていない。
+- **M G8:** [原稿§G8](Workstreams/RECT-H3/2026-12-15/all-equality-layers/PROOF.md)。任意t,r,任意選択済み順序付き双方向星グラフについて固定階数余次元損失 <= e*floor(max(2t−r,0)^2/4)/(t(t−1))。G7順位遷移の厳密な最小値恒等式を帰納法で導出。任意の受信群数に対し条件数比例で損失を制御する一般補題。
+- **M G9:** [原稿§G9](Workstreams/RECT-H3/2026-12-15/all-equality-layers/PROOF.md)。厳密H3で E=t(L−t+1), 任意整数2≤t≤a の全パラメータを紙面証明。単一点u群、中間s=t−q所有1群、t点v群、n=tc−R=(t−1)u+q の正確予算。切断ブロックの完全部分和、奇数残余を清潔な共有星の巡回割当で処理、u=2特殊橋・u奇数での混合所有群橋も含む、G8比例損失およびG2、元接空間実摂動、指定整数格子。従来の整除・偶奇・丸め所有予算 uL≤tc・t固定・アスペクト比条件を全撤廃。**等号層という条件そのものは残る。**
+- **C:** 23,200非整除パラメータ（13,998件は旧丸め予算失敗）、820構成標本、1,348橋、19,454星集合/階数検査、480,646最小値DP状態、GF1009実交差7件・元形式2件。大きい初回総探索は最終結果未取得で計上外。すべて有限検査で一般論証の代替でない。[依存DAG](Workstreams/RECT-H3/2026-12-15/all-equality-layers/DEPENDENCIES.md)、[定理](Workstreams/RECT-H3/2026-12-15/all-equality-layers/THEOREMS.json)、[個別台帳](Workstreams/RECT-H3/2026-12-15/all-equality-layers/LEDGER.md)、[再現手順](Workstreams/RECT-H3/2026-12-15/all-equality-layers/REPLAY.md)、[ハッシュ](Workstreams/RECT-H3/2026-12-15/all-equality-layers/SHA256SUMS)。固定コミット c3e83c9c460b26b17a661e6ad15a8ae9e251a6df の16ファイル全て再取得内容一致、原稿blob 735f2994b30befdde4c5e77380739835a9cada57。
+- **O:** 等号層・既証明隣接層以外の任意E、一般の負受信核と大域配分。公式H3全体未証明、Lean未実施・公式受理なし、独立査読なし。
