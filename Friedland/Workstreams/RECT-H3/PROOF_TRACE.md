@@ -615,3 +615,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** The remaining strict formats have 6≤a≤999, c>L, E>2b, b<40000a, b<a² if a≥130 and E>3b in the new third-width regions. This implies b<5,160,000 globally; these are enclosing restrictions, not a declaration that every format inside remains open.
 
 [Proofs, certified ranks and dependency map](2026-12-16/five-rows-and-third-width/PROOF.md).
+
+
+### RECT-H3: all six-row admissible formats (2026-12-16 JST)
+
+- **M+C:** Generic rank equals the expected critical rank at a=6 for every admissible b,c, with the bounded integer-grid witness. The separate old upper-boundary theorem includes c=5(b−1).
+- **M:** The previously uncovered lower flank c<2b at b≥2600 uses genuine repeated/mixed slots and simultaneous completion, without a further upper width restriction.
+- **C with proved gates and exact rank:** The finite upper flank has no gate misses among 21,445 candidates. The narrow-width lower flank has 100 residuals above the inherited small window, split as 45 low and 55 high gaps. The Hamiltonian cluster rule and exact normalized ranks verify all; two final single-format joint matrices have ranks 1929 and 2249 modulo 1009. Independent replays and exact list reconciliation pass.
+- **O:** Remaining strict candidates now require a≥7, and remain subject to the previous third-width, high-axis and outer-width restrictions. The unrestricted non-contained Gale problem and official formal acceptance are not claimed.
+
+[Six-row proof, gate replay and joint certificates](2026-12-16/six-row-closure/PROOF.md).

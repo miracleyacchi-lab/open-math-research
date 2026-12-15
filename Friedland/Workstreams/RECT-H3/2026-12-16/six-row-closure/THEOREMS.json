@@ -1,0 +1,18 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "theorems": [
+    {
+      "classification": "M+C",
+      "field": "C",
+      "hypotheses": "a=6, b,c integers, 6<=b<c<5(b-1)",
+      "conclusion": "grank(6,b,c)=ceil(6bc/(b+c+4)) with full actual tangent rank at an integer-grid witness",
+      "proof": "PROOF.md"
+    },
+    {
+      "classification": "M (inherited)",
+      "hypotheses": "a=6, b,c integers, 6<=b<c=5(b-1)",
+      "conclusion": "same generic rank and tangent witness formula",
+      "proof": "DEPENDENCIES.md"
+    }
+  ]
+}
