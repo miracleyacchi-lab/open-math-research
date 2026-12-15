@@ -1,0 +1,38 @@
+{
+  "G50A": {
+    "status": "paper proof",
+    "result": "subset rank min(p min(d+1,K), K ell) with total exponent budget M"
+  },
+  "G50B": {
+    "status": "paper proof conditional local",
+    "result": "fixed quotients via flag isomorphism; all one-full cycles allowed for individual tests"
+  },
+  "G50C": {
+    "status": "paper proof conditional graph",
+    "result": "overlapping private chunks, salvage unused labels, one main donor"
+  },
+  "G50D": {
+    "status": "paper proof exact local obstruction",
+    "result": "M=K,d=1,ell=2,one full: rank 2M-(M mod 2), not global obstruction"
+  },
+  "G50E": {
+    "status": "paper proof conditional pool",
+    "result": "fractional exact pool with acyclic overlap and free-stack gate"
+  },
+  "family": {
+    "status": "paper proof application",
+    "parameters": "A>=5,k>=4A^2,B=2k+1,C=L+4,R=A(k+1)+ceil(A/2)"
+  },
+  "open": [
+    "universal nonuniform graph feasibility",
+    "cyclic fractional overlap",
+    "pair pooling",
+    "general Gale",
+    "H3",
+    "Lean and official acceptance"
+  ],
+  "G50F": {
+    "status": "paper proof conditional reduction",
+    "result": "cyclic fractional pool if residual intersections with fixed D are minimal; augmented local rank test equivalent, not established generally"
+  }
+}

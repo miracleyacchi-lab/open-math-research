@@ -1,0 +1,25 @@
+square local odd/even 3 5 expected 5
+square local odd/even 4 8 expected 8
+square local odd/even 5 9 expected 9
+square local odd/even 6 12 expected 12
+square local odd/even 7 13 expected 13
+square local odd/even 8 16 expected 16
+square local odd/even 9 17 expected 17
+square local odd/even 10 20 expected 20
+square local odd/even 11 21 expected 21
+square local odd/even 12 24 expected 24
+square local odd/even 13 25 expected 25
+square local odd/even 14 28 expected 28
+square local odd/even 15 29 expected 29
+square local odd/even 16 32 expected 32
+square local odd/even 17 33 expected 33
+square local odd/even 18 36 expected 36
+square local odd/even 19 37 expected 37
+reciprocal 12 7 5 8 (40, 40, 4, 0)
+reciprocal 12 7 5 9 (41, 41, 4, 0)
+reciprocal 13 7 6 4 (24, 24, 2, 1)
+reciprocal 13 7 6 5 (27, 27, 2, 1)
+reciprocal 15 8 7 5 (31, 31, 2, 1)
+reciprocal 16 9 7 8 (50, 50, 3, 2)
+reciprocal 19 10 9 4 (36, 36, 2, 1)
+PASS Counter({'fixed subset': 172, 'skew cases': 17, 'reciprocal': 7})
