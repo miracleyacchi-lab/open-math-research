@@ -1,0 +1,90 @@
+name: Square H2 remaining small-case verification
+on:
+  push:
+    branches: [friedland-square-h2-weight-micro-20261215]
+    paths: ['.github/workflows/friedland-square-h2-small-resume.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        case: ['12_25', '13_23', '14_21']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: miracleyacchi-lab/open-math-research
+          ref: 34e545de118fe0181659acd2ab9d52558d177fba
+          path: candidate
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          use-mathlib-cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49330787834
+          name: square-h2-integration-batch-01-1
+          path: ${{ runner.temp }}/common
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49297976543
+          pattern: square-h2-pending-shard-*-1
+          path: ${{ runner.temp }}/shards
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49438594166
+          name: square-h2-split-pilot-1
+          path: ${{ runner.temp }}/pilot
+      - name: Reuse checked dependencies and verify one remaining case
+        shell: bash
+        run: |
+          set -euo pipefail
+          FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
+          PY="$(command -v python3)"
+          sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
+          args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot")
+          for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
+            test -f "$d/receipt.json"
+            args+=(--reuse-shard "$d")
+          done
+          test "${#args[@]}" -eq 16
+          # Keep the run bounded even if a large case needs several resumptions.
+          # The delta archive is written regardless of timeout or checker error.
+          timeout --kill-after=15s 720 lake env "$PY" -B "$FIN/split_recovery_driver.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+      - name: Preserve fresh objects, receipts and failure diagnostics
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
+          python3 -B "$FIN/archive_seed_delta.py" "$RUNNER_TEMP/recovery" "$RUNNER_TEMP/delta" --log "$RUNNER_TEMP/recovery.log"
+          if test -d "$RUNNER_TEMP/recovery"; then
+            cd "$RUNNER_TEMP/recovery"
+            while IFS= read -r -d '' f; do
+              install -D "$f" "$RUNNER_TEMP/delta/resources/$f"
+            done < <(find project numbers -type f -name '*.resources' -print0)
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-small-${{ matrix.case }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/delta/
+          if-no-files-found: error
+          retention-days: 30
