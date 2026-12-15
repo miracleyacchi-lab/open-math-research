@@ -1,0 +1,7 @@
+# G39 pinned dependencies
+Repository: miracleyacchi-lab/open-math-research. Initial shared ledger blob 2a06778e8e3767c91e14a80a9ca995e69262f212, trace blob 5eb2e9f8bfc0d4aea0a3bca1c45e601f9fcc58cf. Latest first-layer half-square/cut-lattice and joint-normal series checked in commit history. G39 is separate actual two-plane work, no duplicate credit.
+- Commit aedc17bad88f204a9aaba1870dfeb92e4e41ff24, Friedland/Workstreams/RECT-H3/2026-12-15/four-row-interpolation-and-period-extension/EVEN_FOUR.md blob addb37f1367d04032197159269b435f84294619b: real dependent rows, monic marker, bin polynomial module and endpoint transport, integer-grid bridge.
+- Same commit, omitted-label-and-gale-displacement/cyclic-even.md blob 9c09a6f3e2bbf08922562ecd74b304178f1c4761: full-column projection and partial-bin rank including underfilled tail. We use intermediate lemmas, not its equal-count final theorem.
+- Commit 296bc8c027a74820e1012fde2974a107e053c554, mixed-count-cyclic-and-middle-axis/PROOF.md blob 338d3d442dc2d9f9a12b60adbab42595597ea45f: different counts one-retained-position saving, square pencil at D=0, common-line argument and clipped one-donor test. G39 explicitly accounts for full marker spending and d_h=0 in the partial lemma.
+- Source: Friedland arXiv:0805.3777; official Left to Solve target Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3.
+No literature priority or independent full-archive audit is claimed.

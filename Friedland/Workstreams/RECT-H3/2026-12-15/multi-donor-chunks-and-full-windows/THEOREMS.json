@@ -1,0 +1,12 @@
+{
+ "target":"strict rectangular H3: sorted 4<=a<=b<c<(a-1)*(b-1)",
+ "setting":"A=2s>=6 either non-largest axis, B>=4, L=A+B-2<C<(A-1)(B-1), r=ceil(ABC/(L+C))=sm+q,1<=q<s, M_g=m or m+1, K_g=2B-M_g, D_g=M_g-B",
+ "results":[
+  {"id":"G39A","status":"paper proof with fixed geometric dependencies","hypotheses":"each source h has full set F_h, at most one partial receiver p(h), no self, disjoint; f_h=sum(K_g-2)<=D_h, d_h=D_h-f_h; target full/partial incoming S_g,T_g; discard ordinary groups Z_g=union_{h in T_g}F_h minus {g} union S_g union T_g. l=C-M_g-sum_{S_g}M_h, N=r-M_g-sum_{S_g union T_g union Z_g}M_h. If l>0 choose chunks lambda_h for all but at most one main donor, K_g lambda_h<=M_h min(d_h+2,K_g), sum<=l. l'=l-sum. If l'>0 require 2N>=K_g l' without main, or M_j min(d_j+2,K_g)+2N>=K_g l' with main; if main alone insufficient require M_j+N-l'>=floor((K_g-1)/2).","result":"H3"},
+  {"id":"G39B","hypotheses":"any binary circular word with q ones and full window w<=s-1; same G39A gate, no excluded groups, one partial donor if w<s-1","result":"H3"},
+  {"id":"G39B-family","hypotheses":"even s>=6, p=s-2, n>=100s^2, T=(2p-1)(2s-2)-p^2-1; a=2s,b=pn,c=(2p-1)b+T","result":"H3, negative t=1, q=s/2, w=s-3, fails one-donor gate for this split"},
+  {"id":"G39C-family","hypotheses":"all s>=4, (a,b,c)=(5,2s,3s+2)","result":"H3, negative t=1, q=s-1, arbitrary many partial donors sending to one low"},
+  {"id":"G39C-family2","hypotheses":"s>=4, s=4 mod 5, (a,b,c)=(6,2s,(14s+19)/5)","result":"H3, q=s-1, negative t=2 for s>=9"}
+ ],
+ "open":["arbitrary simultaneous partial destinations from one donor, overlapping fractional chunks, all remaining parameter formats","odd/odd non-largest axes","general negative budget and noncontainment Gale","Lean, independent review, official acceptance"]
+}
