@@ -1,0 +1,55 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "strict": "4<=a<=b<c<(a-1)(b-1)",
+  "conventions": "X=b/a, Q=E/L, E=ab-R, L=a+b-2",
+  "results": [
+    {
+      "id": "coefficient_five_thirds",
+      "type": "M",
+      "assumptions": "a>=1000, X>=100, E>=2L, 3ac>=5b^2",
+      "conclusion": "entire tangent span, fixed integer-grid witness"
+    },
+    {
+      "id": "all_third_dimensions",
+      "type": "M",
+      "assumptions": "X>=100, 2a>=5X^2",
+      "conclusion": "all eligible c satisfy H3"
+    },
+    {
+      "id": "small_deficit_all_ranks",
+      "type": "M",
+      "assumptions": "a>=1000,b>=4a, 1<Q<2,25Qb<=a^2",
+      "conclusion": "entire tangent span, fixed integer-grid witness"
+    },
+    {
+      "id": "local_cuts",
+      "type": "M",
+      "assumptions": "generic actual defect with cut/axis gates in LOCAL_CUT and MULTICUT",
+      "conclusion": "compressed covering-rank and count inequalities"
+    },
+    {
+      "id": "thirteen_formats",
+      "type": "M+C",
+      "assumptions": "each of 13 exact TRIPLES in cut-test.py",
+      "conclusion": "H3 by exhaustive necessary-condition arithmetic certificates"
+    },
+    {
+      "id": "first_layer_line",
+      "type": "M",
+      "assumptions": "p<c,a>=5,b>=300a,1<=E-L<=L-3",
+      "conclusion": "no defect with contact dimension m=1"
+    },
+    {
+      "id": "extended_contact",
+      "type": "M",
+      "assumptions": "a>=100,b>=4a,3/2<=Q<=a/20, any support rank",
+      "conclusion": "hypothetical defect requires m+j>min(b/2,a^2/(128Q^2))"
+    },
+    {
+      "id": "complete_noncontainment",
+      "type": "O",
+      "conclusion": "open; no unrestricted theorem claimed"
+    }
+  ],
+  "formal": "not run; not submitted or accepted"
+}
