@@ -1,0 +1,47 @@
+# Partial packet rank and the Hessian deficit bound
+
+Target: Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3. All 4<=a<=b<c<(a-1)(b-1), r=ceil(abc/(a+b+c-2)), D=2abc+1. Mathematical sufficient criteria, NOT unrestricted H3. No H2 dependencies. Previous fixed commit 81a55e05c6a90f1e0f58ca797358db1ae707a72c, independent-packets-collective-hessian/PROOF.md; comparison to main found 20 commits, proof trace blob 515d7b826bbeaa477463336d86532de958261b65. Prior packet proof audited directly; parallel G53 universal integer transport does not prove universal geometric realization. References: Friedland arXiv:0805.3777; Abo--Ottaviani--Peterson arXiv:math/0607191. Official H3.R1.H1 proved and H3.R1.H2 open.
+
+## 1. Arbitrary partial packet lemma
+
+Write L=a+b-2, E=ab-r, S=rL-cE>=0, E=gL+Y, 0<=Y<L, K=r-gc. In strict H3, 1<=g<a/2, K>=0. Use X=C^a, Yspace=C^b, Z=C^c. Let P be the span of all r radial tensors p_i=x_i tensor y_i; W=(X tensor Yspace)/P has dimension E for general pairs. R_i is the image of A_i=x_i tensor Yspace+X tensor y_i. Since E>=L, dim R_i=L and P intersect A_i is exactly span(p_i): projected other radial tensors are generically independent, as witnessed by coordinate cells in the quotient by A_i.
+
+Select m<=r labels divided into c groups of sizes t_j in [1,a]. Each group of size at least 2 may send its ordered cross relations to one other group, or send none. For each receiving group of size t_j, suppose its incoming groups of sizes u can be packed in disjoint u by u Cartesian cell blocks in an (a-t_j) by (b-t_j) rectangle. Set b_j=min(E,t_j L-t_j(t_j-1)), v_j=E-b_j, N_j=sum_incoming u(u-1). Then the selected quotient map M: direct sum R_i -> W tensor Z has generic rank at least
+
+    R*=sum_j [b_j+min(v_j,N_j)].
+
+Proof: at z_i=e_j for group j, its actual first-second tangent sum is X_j tensor Yspace+X tensor Y_j, dimension t_j(a+b-t_j), where X_j,Y_j are the spans of the marked factors. In the quotient by this sum, the other r-t_j radial tensors are generically of rank min(r-t_j,(a-t_j)(b-t_j)): rank-one images span and coordinate cells witness this. Thus the initial slice rank is b_j, including when the slice is already saturated (new case). For each ordered pair i!=l in a source group, the two opposite copies of x_i tensor y_l form a kernel vector. These vectors are independent even when the group kernel is larger: in the i-th R_i copy, all incident incoming and outgoing cross directions are independent modulo p_i, since the source factors are independent and P intersect A_i=span(p_i). Choose min(v_j,N_j) crossed cells at each receiver. When v_j>0, all incoming projected radials are placed on distinct diagonal cells in the designated disjoint blocks; place the remaining r-t_j radial labels on unused distinct cells avoiding the selected crosses. This is possible because r-t_j+min(v_j,N_j)<=(a-t_j)(b-t_j). The selected crosses are independent in the recipient quotient by both its tangent sum and P. No avoidance of the unselected cross cells is required. When v_j=0 no cross is needed. Each such rank property is a nonempty Zariski-open condition on the same irreducible pair space, so all hold simultaneously. For a source sent to j, perturb z_i=e_source+epsilon lambda_i e_j, with distinct lambdas in that source. The derivative of its (i,l) cross relation is (lambda_i-lambda_l)x_i tensor y_l in the recipient. Thus the derivative from initial kernel to cokernel has rank >=sum min(v_j,N_j). Schur elimination on a maximal initial rank block proves generic rank >=R*. This is a lower bound, not an injectivity claim. It needs no assumption that all initial cross relations span the entire kernel in a saturated group.
+
+## 2. Defect bound with partial, rather than independent, packets
+
+Put eta=mL-R*>=0. Let nu be the generic full Jacobian defect. The all-label quotient map has kernel dimension S+nu. Its projection onto the r-m omitted labels has kernel dimension <=eta. If nu>0, choose a nonzero annihilating trilinear form T. At every label the local pair variation space of full relations is isotropic for H0(T)=[0 F_i; F_i^t 0], F_i=T(-,-,z_i). Indeed differentiate a local section of the full Jacobian kernel at constant maximal rank; pairing with T gives the local equations H0 v+J w=0, J^t v=0, so v'^t H0 v=0 for any two projected relation directions. Quotient-kernel vectors lift to full-kernel vectors by third variations because all radial tensors times Z are in the full image. Radial gauge directions are harmless since T annihilates the marked tangent. By permutation symmetry on the irreducible generic parameter space, evaluation of the annihilator at each marked z_i is nonzero for some T (otherwise it is zero for all labels and the z_i span Z). Any nonzero F_i of rank k must satisfy r<=k(L-k): on the projective rank<=k locus in the (a-1) by (b-1) matrices after own axes are removed, dimension k(L-k)-1, the remaining r-1 general rank-one evaluations cut dimension successively by at least one (the rank-one system is base point free). Let k0 be the least k in [1,a-1] satisfying this, or conclude nu=0 if none. Thus local relation dimension <=L-k0 by the maximal isotropic bound for a rank-2k0 symmetric form. Consequently
+
+    1<=nu<=eta+(r-m)(L-k0)-S  if nu>0.
+
+This extends the previous eta=0 argument. If the right side is nonpositive, H3 holds. No use of an unproved independence of multiple Hessian constraints.
+
+## 3. Explicit arithmetic criterion for every g,Y
+
+Take c-s small groups of size g, s large groups of size g+1, m=gc+s<=r. For g>=2 make the small groups a cycle (at least 2 groups); each large group sends to exactly one small group, evenly distributed. For g=1 small groups need no outgoing crosses. Let A=a-g, B=b-g, u=g+1, C=g(g+1), n=c-s. The small recipient admits q large blocks as follows:
+
+    g=1: q=floor(A/u) floor(B/u), n_min=1.
+    g>=2: q=max(floor(A/u) floor((B-g)/u), floor((A-g)/u) floor(B/u), floor(A/u) floor(B/u)-1), n_min=2.
+
+First two terms reserve a strip for the single small predecessor, third term tiles u by u blocks and reserves one for the small predecessor. Because 2g<a<=b, this is valid, q>=0. Choose 0<=s<=min(K,c-n_min,floor(cq/(q+1))). Write s=nd+j, 0<=j<n. Each small group receives d or d+1 large groups. After the small predecessor recovers g(g-1) directions (0 for g=1), its capacity is Y. Total further rank recovery
+
+    X_s=(n-j)min(Y,dC)+j min(Y,(d+1)C).
+
+Each large slice contributes min(E,(g+1)L-C) before transfers; it needs not receive any. Therefore R*=(c-s)gL+s min(E,(g+1)L-C)+X_s and
+
+    eta_s=s max(L-Y,C)-X_s.
+    B_s=eta_s+(K-s)(L-k0)-S.
+
+For any s with B_s<=0, H3 is proved, even Y<L-C where the previous independent mixed packet criterion did not permit any large groups. This construction allows arbitrary g, not a finite band. To optimize without scanning s, set w=floor(Y/C), delta=Y-wC. Then X_s is piecewise affine: Cs for s<=wn; wCn+delta(s-wn) for wn<=s<=(w+1)n; Yn for s>=(w+1)n. B_s is affine on each interval. Test only the endpoints of the allowed integer interval and the floor/ceiling of cw/(w+1), c(w+1)/(w+2), clipped to the interval (at most six candidates). For even/odd c there is no extra divisibility gate.
+
+Alternating option: for s<=min(K,floor(c/2)) put the large groups singly between small groups on a cycle. All incoming single blocks fit (2g+1<=a). Initial rank b=(c-s)(gL-g(g-1))+s min(E,(g+1)L-C). Recovered rank R'= (c-2s)g(g-1)+s min(g(g-1)+Y,C)+s min(max(0,Y-L+C),g(g-1)). Thus eta=mL-b-R' and the same B_s bound holds, affine in s (endpoints suffice). Both choices include the previous direct injectivity conditions as the special eta=0 case. The original full integer grid condition follows from a nonzero abc minor of total degree <=2abc in raw factor coordinates, by successive univariate interpolation on {0,...,2abc}; quantifiers and r unchanged.
+
+## 4. Verification and limits
+
+Integer scan 4<=a<=25, a<=b<=50 all strict c: 295020 shapes, 288921 with a k0, breakpoint optimum matched exhaustive on all 288921. Compared ONLY to previous mixed independent packet bound, 192294 strictly improved, 2017 additional shapes with B<=0 (g=1..5: 1057,664,214,57,25), 1993 in official open child, 698 below previous large-packet threshold, 434 where the selected rank lower bound alone is short of cE and Hessian closes it. No additional perfect-budget shape. Not a claim of archive-wide or literature novelty. Actual GF(1009) replay 10 shapes; selected rank >= proven bound and full specialized rank=cE in all ten; diagnostic only. Example (7,14,17): L=19,r=47,E=51,g=2,Y=13,K=13,S=26,k0=3,s=12,m=46,eta=10, lower rank 864<867, defect bound 10+16-26=0. Example (7,7,8): L=12,r=20,E=29,g=2,Y=5<L-C=6,s=4,m=r,eta=8=S, direct quotient rank 232. These are not asserted as new-to-archive.
+
+The graph restriction still uses one destination per source and a rectangle packing per receiver. Partial transfers remove the previous all-or-nothing rank demand but not the need for genuine simultaneous multi-destination realization. Perfect-budget shapes require eta=0 and m=r here; general negative bands and unrestricted H3 remain open. No independent third-party audit, Lean, official checker, or submission. No H2 changes. Verification code/logs accompany this report; shared ledger not overwritten. Next: split source cross pairs across several recipients without pretending lambda_i-lambda_j are independent for different ordered pairs; establish global Schur minor noncancellation or joint rank bounds on actual factors.
