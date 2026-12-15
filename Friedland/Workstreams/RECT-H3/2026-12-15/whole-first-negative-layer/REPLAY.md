@@ -1,0 +1,3 @@
+# Replay
+
+Run `sha256sum -c SHA256SUMS`, `python3 enumerate.py`, `node primal_a.js`, and `node primal_b.js`. The enumeration uses the exact ceiling inequalities and the analytic tails of INTERNAL_CYCLES.md. The two Node scripts generate actual factor arrays and original ordinary tangent generators, not reduced abstract normals; all eight finite-field ranks equal the original ambient dimensions. Both checks are deterministic and independent implementations. The second output records the nonzero minor determinants. A nonzero result in the prime field proves that an integral determinant minor is not identically zero, and the exact small-grid bridge then applies. The infinite-dimensional theorem is independent of this finite replay.
