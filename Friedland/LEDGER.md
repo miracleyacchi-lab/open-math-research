@@ -4365,3 +4365,11 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 ### 2026-12-15 JST — RECT-H3: 接触面・包含型の有限還元・負予算の大域移送
 - **M:** [今回の証明と共同台帳](Workstreams/RECT-H3/2026-12-15/contact-planes-and-global-negative-peeling/LEDGER.md)。接触面と純粋軸の評価により、異なる無限領域で全階数を排除。包含型は有限箱へ還元、k≤7 を閉鎖。負予算で整除・偶奇不要の割当、旧ゲートの拡張、別条件での真正多受信移送を証明。
 - **C:** 元接空間の有限体ランクと局所・割当検査を分けて [再現手順](Workstreams/RECT-H3/2026-12-15/contact-planes-and-global-negative-peeling/REPLAY.md) に記録。**O:** 有限箱内の残りの包含型、一般非包含型、全負予算は未完。Lean・公式提出/受理なし。
+
+
+<!-- friedland-rect-h3-g21-g23-large-positive-offset-bands-20261215 -->
+### 2026-12-15 JST — RECT-H3 G21–G23: 全正残差の上限拡張・隣接層の残存幅 O(t)
+- **M G21/G22:** [固定原稿](https://github.com/miracleyacchi-lab/open-math-research/blob/50d1a60eb2bf178426f6d19233b3beb6de9ba7e1/Friedland/Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/PROOF.md) blob 15cba8e0357ccf4842dd9602c9be6d6653efd671。厳密H3で14≤t≤a、全整数0≤d=E−t(L−t+1)≤floor(t²/4)−2 (G21)、さらに全整数0≤d≤floor(t²/2)−2 (G22)。拡張階数条件 d≤ℓ(ℓ−1)+(ℓ+1)(A+B−4ℓ)−2。高重み予約集合の区間和、接尾星の単位節約、u≥3で最大3予備配分、Hall・G18の残余重み評価。14≤t≤23 の大偶奇残差の中間供給については有限 t,d,q の係数不等式15,200組を有理算術で検証し、任意Lへの単調性を証明。有限寸法ランク検査ではない。
+- **M G23:** 21≤t≤a、w=L−4t、0≤d≤min(t(t−7),floor(t²/4)+(floor(t/2)+1)w−2)。隣接等号層 d≤L−2t−1 では後者の階数上限が自動的に満たされ、0≤d≤t(t−7) の全正予算を証明。正の上限 t(t−1) との差は6t。21≤t≤a, L≤t²−5t+1 なら隣接層の正予算全域。残る正予算末端を除く一般領域、偶奇・整除・所有丸め・a≥3t制約なし。別系列の全階数Gale・負予算成果は既存台帳参照、重複計上なし。
+- **C:** 6,936算術/階数標本、66完全配分再生+4上端実寸法配分（t=21,24,40,64）、15,200厳密有理係数照合。固定コミット 50d1a60eb2bf178426f6d19233b3beb6de9ba7e1 の12ファイル全再読一致。 [依存DAG](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/DEPENDENCIES.md) [定理](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/THEOREMS.json) [個別台帳](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/LEDGER.md) [再現](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/REPLAY.md) [標本](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/verification.log) [係数](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/constants.log) [上端](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/upper_examples.log) [ハッシュ](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/SHA256SUMS)。新規元全接空間rank検証、Lean、公式提出/受理、独立査読なし。
+- **O:** t<14（G22）、t<21の残差帯外、隣接層の t(t−7)<d≤t(t−1)、非隣接で階数上限外、ならびに未処理Gale/負予算。別の旧定理で覆われる部分もある。全許容長方H3は未解決。全アーカイブ独立再証明・新規性監査は未実施。
