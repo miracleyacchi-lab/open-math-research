@@ -4275,3 +4275,14 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M・正の受信核の消去。** 同§3：K_j=E−t_jL+t_j(t_j−1)≥0、Q_j≤K_j の追加実交差テストについて商上の評価写像が全射なら、受信成分の自由度は厳密に K_j−Q_j。幅・所有点方向数の上限なし。K_j<0または過剰テストは未処理、供給の大域的存在は別問題。
 - **M・全等号層。** 同§4：公式厳密H3における E=ab−ceil(abc/(L+c))=2L−2, L=a+b−2 の全(a,b,c)について固定整数格子上の元接空間全射性を紙上証明。a,bの固定なし、丸め・偶奇・幅の追加条件なし。奇数残余は二送信源の共有受信点対による実条件で消去。前回 a=6 帯を一般化。他の研究手法との網羅的な新規性比較は未実施。
 - **C.** [個別台帳](Workstreams/RECT-H3/2026-12-15/receiver-rectangle-scalar-elimination/LEDGER.md)、[検証ログ](Workstreams/RECT-H3/2026-12-15/receiver-rectangle-scalar-elimination/verification.log)、[SHA256](Workstreams/RECT-H3/2026-12-15/receiver-rectangle-scalar-elimination/SHA256SUMS)。元形式9例・正の受信核5例・算術48,403例。有限検査は一般証明の代用でない。**O：任意Eについての完全H3。** 新規Leanカーネル検証・公式受理なし。
+
+
+<!-- friedland-rect-h3-star-boundary-20261215 -->
+### 2026-12-15 JST — RECT-H3 scalar graph splitting / arbitrary receiver boundary / complete adjacent layers
+- 事前照合：共同台帳旧blob 4d00a6fca3302cf10ae1b2b7a93cf784effdc02d、RR-1固定コミット36da8205b115e573f4f531345785ef602cdefafa、および並行Gale研究（402a5cfa0634d19d3fa939d119bc91af695eef16、保存前に01cd1749456d75c8b4b644107788eeca5f808038も確認）。並行Gale補題への依存なし。
+- **追跡規約と索引:** [PROOF_TRACE.md](Workstreams/RECT-H3/PROOF_TRACE.md)。今後は作業開始時に共通台帳・索引・関連新規コミットを確認し、固定コミット付き依存DAG、番号付き原稿、検証ログ、実行コード、SHA256、残存条件を記録。既存資料非破壊、紙面証明とLeanを区別。
+- **M G1/G2:** [原稿](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/PROOF.md) §§1–2。任意有向交差グラフの固定階数余次元下界 t+e−min(e,floor(max(2t−r,0)^2/4))。任意サイズの異なる二送信所有群の一次元残余を、明示された階数層条件の下で共有最後星で消去。
+- **M G3/G3R:** 同§§3,6。E=t(L−t+1), 2≤t≤a。R≥tc または (t−1)|(tc−R) の全厳密パラメータ。丸め緩和 u=ceil((tc−R)/(t−1)), uL≤tc, D偶数またはD奇数でu偶数かつu≥4（t=2はRR-1）。任意tの分割、奇数残余、複数送信源の受信適合性を扱う。非該当所有予算は未解決。
+- **M G4:** 同§4、公式厳密領域の E=2L−1 と E=2L の全(a,b,c)（追加条件なし）の元接空間全射性。RR-1と合わせ E=2L−2,2L−1,2L の三層。既存資料全体に対する新規性・独立監査の主張なし。
+- **C:** [依存関係](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/DEPENDENCIES.md)、[定理一覧](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/THEOREMS.json)、[個別台帳](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/LEDGER.md)、[再現手順](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/REPLAY.md)、[ハッシュ](Workstreams/RECT-H3/2026-12-15/star-boundary-routing/SHA256SUMS)。算術88,756例、構成ルーティング標本703例、行列検査11例及び元形式4例。初回長時間総当たりは中断、完了検査のみ計上。保存済み資料・追跡索引15ファイル全て固定コミット5da9867da2d853222c20f3de843879d1c4f4e7acから再取得し内容一致確認。原稿blob ed2afe34ad703e974acc605a278fad5f65e5e014。
+- **O:** 任意E、G3Rを満たさない所有予算、K<0の一般受信適合性と大域配分。完全H3未証明、Lean未実行・公式提出なし。
