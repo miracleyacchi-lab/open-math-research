@@ -385,3 +385,14 @@ C: exact enumeration optimizer 10000 cases, including 9 improvements over fully 
 - **M:** Arbitrary-integral and upper color literal pencils; optimized existing G63-P *local* bound. **C:** 12 literal auxiliary finite-field ranks, max 897/897.
 - **O:** Remaining short formats with a<581, long-third formats outside established bands, unrestricted non-contained Gale exclusion. No official acceptance.
 - [Proofs](2026-12-15/linear-width-and-upper-color-second-layer/PROOF.md) · [Dependencies](2026-12-15/linear-width-and-upper-color-second-layer/DEPENDENCIES.md) · [Theorems](2026-12-15/linear-width-and-upper-color-second-layer/THEOREMS.json) · [Research ledger](2026-12-15/linear-width-and-upper-color-second-layer/LEDGER.md) · [Replay](2026-12-15/linear-width-and-upper-color-second-layer/REPLAY.md) · [SHA256](2026-12-15/linear-width-and-upper-color-second-layer/SHA256SUMS).
+
+
+### RECT-H3 G65-R/H/S/O/C: independent common block ranks and exact collision transfers (2026-12-16 JST)
+
+M: independent block rank opens in one common genuine parameter space (not shared color constraint). Exact expected rank of every hyperplane block with arbitrary h,n>=m and simple block except explicit single-block exceptions, via pure color pairs and free-spare odd-bin repair. For every >=2-block simple/hyperplane composition, rank >=sum min(m_b ell,d_b(M+h)+n_b). Optimize ordinary spares to corank <=[sum [m_b(ell-1)-d_b(M+h)]_+-(M-K)]_+. Optimal scalar composition: if K>=2d use d balanced simple groups; if K<=2d use K-d balanced hyperplane groups. Closed form, no search. Exact all local ranks for divisible K/d (K>=2d,d>=2), and outside explicit mixed-sign bands; within band when positive deficit <=M-K. Not global H3.
+M: special diagnostic case (M,K,d,ell,h)=(4,4,1,3,3) actual generic augmented rank 10/11: common line in four ordinary/derivative quotient planes, via interpolation. M=5 with W supported on four has restriction-only failure. Odd square existing. Not H3 counterexample.
+M: slope-collision exact commuting GL label transfer preserves normalized W, D, DD rows; conditional independence gate, no spare anchors necessary but no general mixed-band closure.
+C: 253/253 exact normalized rank tests (73 parity repair,120 mixed,60 hyperplane), 10000/10000 exact cost composition DP comparisons. Collision: 120/120 increased their actual base rank, 119/120 base retained, 117/120 full planned gain, 45/120 expected rank (exploratory). Diagnostic exception 20/20 rank 10/11.
+O: mixed-band complement, base/recipient rank gates at collisions, global quotient/graph/Gale, short axes, full H3, Lean/acceptance.
+
+[Proof, dependencies, replay and checksums](2026-12-16/independent-block-rank-and-collision-transfers/PROOF.md).

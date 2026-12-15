@@ -1,0 +1,51 @@
+{
+  "date_jst": "2026-12-16",
+  "official_h3_proved": false,
+  "lean_verified": false,
+  "theorems": [
+    {
+      "id": "G65-H",
+      "status": "local expected block rank",
+      "rank": "min(m*ell,(m-1)*(M+h)+n)"
+    },
+    {
+      "id": "G65-S",
+      "status": "local expected simple block rank except stated single-block cases",
+      "rank": "min(m*ell,M+h+n)"
+    },
+    {
+      "id": "G65-R",
+      "status": "generic local lower bound for >=2 allowed blocks",
+      "bound": "K*ell-max(0,sum(max(0,m*(ell-1)-d_b*(M+h)))-(M-K))"
+    },
+    {
+      "id": "G65-O",
+      "status": "optimal scalar composition",
+      "method": "balanced d simple groups if K>=2d, else balanced K-d hyperplane groups"
+    },
+    {
+      "id": "G65-C",
+      "status": "conditional collision transfer",
+      "method": "ones-preserving label change commuting with DD diagonal; exact derivative+diagnostic preservation"
+    }
+  ],
+  "rank_regression": {
+    "passed": 253,
+    "parity_repaired": 73,
+    "mixed": 120,
+    "hyperplane": 60
+  },
+  "optimizer_regression": 10000,
+  "collision_exploratory": {
+    "all": 120,
+    "base retained": 119,
+    "increased actual rank": 120,
+    "full planned gain": 117,
+    "expected": 45
+  },
+  "diagnostic_exception_regression": {
+    "passed": 20,
+    "actual": 10,
+    "naive_expected": 11
+  }
+}

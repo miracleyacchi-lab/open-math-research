@@ -1,0 +1,4 @@
+# Exact replay
+GF(1009), Python 3 numpy, field.py. Run OPENBLAS_NUM_THREADS=1 python check.py (253 recorded actual normalized block expectation tests, parity and mixed and hyperplane). Random rational common DD with generic common z; tests do not prove theorem. Run python optimize.py (10000 exact partition-cost DP comparisons). Run OPENBLAS_NUM_THREADS=1 python collision.py (exploratory equal-slope transfer, checks exact derivative+diagnostic constancy and W normalization, real ranks at equal slopes can persist to distinct slopes). Logs retained. No literal global H3 tangent ranks. No finite-to-infinite inference.
+
+Collision replay counts: {'all': 120, 'base retained': 119, 'increased actual rank': 120, 'full planned gain': 117, 'expected': 45}. A separate exact trial(4,[4],[1],3,3,[4],651980+s) for 0<=s<20 reports rank 10, row-count expectation 11; exception.log.
