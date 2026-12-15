@@ -467,3 +467,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** The threshold is not effective in this paper and the remaining bounded first axes have not been exhausted; this is not a finite leftover in (a,b,c). No Lean or official acceptance claimed.
 
 [Proof, three sector manuscripts, dependencies and review](2026-12-16/all-large-first-axes/PROOF.md).
+
+
+### RECT-H3: fixed first axes and finite possible exception set (2026-12-16 JST)
+
+- **M:** For each fixed a≥4, sufficiently large b (depending only on a) covers every admissible c. The near-diagonal fixed-axis construction, genuine five-row two-batch quotient, asymmetric nodal and nodal-gauge arguments, and genuine old-code growth exhaust every limiting c/b and E/b, including both endpoints.
+- **M:** Combined with the previous all-large-a result, the set of triples not covered is finite. Equivalently there is a single finite threshold on b beyond which every admissible a,c is covered. No numerical last width is asserted and no claim is made that any exception exists.
+- **C:** Exact rational overlap and scalar incidence gap replay. No finite rank computation is invoked to replace any general step.
+- **O:** Explicit numerical bounds, or complete exclusion of the finite remainder; Lean and official acceptance not attempted.
+
+[Proof, genuine quotient and nodal manuscripts, dependencies, and replay](2026-12-16/fixed-axis-and-finite-exception-reduction/PROOF.md).

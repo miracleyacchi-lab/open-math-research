@@ -1,0 +1,27 @@
+{
+  "status": "M finite reduction; unrestricted target not proved",
+  "results": [
+    {
+      "id": "fixed-a-all-eventual",
+      "assumptions": "each fixed a>=4; strict format; b sufficiently large depending on a",
+      "conclusion": "full actual tangent rank abc uniformly in c; official bounded integer witness",
+      "proof": "PROOF.md"
+    },
+    {
+      "id": "finite-exception",
+      "assumptions": "strict format; outside a finite not numerically bounded set of triples",
+      "conclusion": "actual critical tangent rank abc and integer-grid witness",
+      "proof": "PROOF.md"
+    },
+    {
+      "id": "five-row",
+      "assumptions": "a>=5,d=E-b>=1,b>=3d+1",
+      "conclusion": "actual radial quotient realizes floor(b/(d+1))+floor((b-2d)/(d+1)) jointly generic B-planes up to common GL",
+      "proof": "FIVE_ROW.md"
+    }
+  ],
+  "open": [
+    "numerical bounds and elimination of finite exceptional set",
+    "official/formal acceptance"
+  ]
+}
