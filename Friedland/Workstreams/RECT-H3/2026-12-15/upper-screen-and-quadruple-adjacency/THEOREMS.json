@@ -1,0 +1,40 @@
+{
+  "M": [
+    {
+      "file": "QUADRUPLES.md",
+      "gate": "strict H3, a>=5,b>=2a,E=2b-1",
+      "result": "all admissible c, full actual rank"
+    },
+    {
+      "file": "ALPHA_THREE.md",
+      "gate": "strict H3,a>=6,E=2L-3,3 divides L",
+      "result": "all admissible width/rounding, full actual rank"
+    },
+    {
+      "file": "ALPHA_THREE_ALL_ROUNDING.md",
+      "gate": "strict H3,a>=24,E=2L-3",
+      "result": "all widths and residues, full actual rank"
+    },
+    {
+      "file": "UPPER_COMBINED.md",
+      "gate": "strict H3,a>=26,b<=d<=L-3",
+      "result": "all b,c by analytic proofs plus exact arithmetic gate certificates"
+    }
+  ],
+  "C": [
+    {
+      "file": "arbitrary_parts.js",
+      "input": 877,
+      "proved_by_analytic_gates": 606,
+      "unclassified_by_these_routes": 271,
+      "max_a": 25,
+      "max_b": 25,
+      "max_c": 289
+    }
+  ],
+  "O": [
+    "unrestricted Gale exclusion",
+    "full H3",
+    "official acceptance"
+  ]
+}
