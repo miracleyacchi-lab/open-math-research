@@ -1,0 +1,10 @@
+PASS 12000 q=1 rounded-family exact checks {'positive': 12000, 'negative': 0, 'zero': 0}
+PASS 12000 unbounded q,K,w exact checks; three explicit full+tag routing checks
+q=1 examples
+(28, 110, 2585, 2927, 9)
+(30, 110, 2623, 3136, 9)
+(32, 110, 2661, 3345, 9)
+q>=2 examples
+(260, 4032, 536315, 1040002, 4094, 7998, 16314)
+(870, 20592, 6116296, 17852403, 28076, 41038, 165495)
+(32020, 2558400, 8281569257, 81894352010, 4655982, 5115198, 92134056)
