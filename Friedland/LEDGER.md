@@ -4373,3 +4373,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M G23:** 21≤t≤a、w=L−4t、0≤d≤min(t(t−7),floor(t²/4)+(floor(t/2)+1)w−2)。隣接等号層 d≤L−2t−1 では後者の階数上限が自動的に満たされ、0≤d≤t(t−7) の全正予算を証明。正の上限 t(t−1) との差は6t。21≤t≤a, L≤t²−5t+1 なら隣接層の正予算全域。残る正予算末端を除く一般領域、偶奇・整除・所有丸め・a≥3t制約なし。別系列の全階数Gale・負予算成果は既存台帳参照、重複計上なし。
 - **C:** 6,936算術/階数標本、66完全配分再生+4上端実寸法配分（t=21,24,40,64）、15,200厳密有理係数照合。固定コミット 50d1a60eb2bf178426f6d19233b3beb6de9ba7e1 の12ファイル全再読一致。 [依存DAG](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/DEPENDENCIES.md) [定理](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/THEOREMS.json) [個別台帳](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/LEDGER.md) [再現](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/REPLAY.md) [標本](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/verification.log) [係数](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/constants.log) [上端](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/upper_examples.log) [ハッシュ](Workstreams/RECT-H3/2026-12-15/large-positive-offset-bands/SHA256SUMS)。新規元全接空間rank検証、Lean、公式提出/受理、独立査読なし。
 - **O:** t<14（G22）、t<21の残差帯外、隣接層の t(t−7)<d≤t(t−1)、非隣接で階数上限外、ならびに未処理Gale/負予算。別の旧定理で覆われる部分もある。全許容長方H3は未解決。全アーカイブ独立再証明・新規性監査は未実施。
+
+
+<!-- friedland-rect-h3-bounded-gale-closure-and-extended-negative-routing-20261215 -->
+### 2026-12-15 JST — RECT-H3: 包含型Gale枝を全排除、負予算と非包含型地域を拡張
+- **M+C:** [証明・共同台帳](Workstreams/RECT-H3/2026-12-15/bounded-gale-closure-and-extended-negative-routing/LEDGER.md)。包含型残余を21,734形式に還元、21,654は整数の星割当、80は実接空間の正規化一次変形の厳密全階数。低階数の既証明と併せて包含型枝を閉じた。
+- **M:** 非包含型にも通用する全階数の追加十分領域と、負予算の剰余なし三次帯・複数例外ラベル・小残余連鎖。既証明の c=L は再証明していない。
+- **O:** 任意形式の非包含型および残る負予算は未完。[再現](Workstreams/RECT-H3/2026-12-15/bounded-gale-closure-and-extended-negative-routing/REPLAY.md)。Lean/公式提出・受理なし。

@@ -1,0 +1,15 @@
+# Verified star certificates for the bounded-filter residual
+
+Use the finite candidate list of BOUNDED_FILTER.md. For a candidate, the certificate search may choose any axis as the sliced axis; all arguments below work with either order for the other two dimensions, denoted \(a\le b\). The critical number \(r\) is unchanged by permutations. This is a **finite construction and independent certificate check**, not an infinite band extrapolation.
+
+The verifier checks the realized owner sizes, total \(r\), ordinary stars, exact ordinary demands, disjoint bridge endpoints and all clean-donor exclusions from G2. For a certificate with \(r\ge tc\), \(a\ge2t+1\), and \(0\le E-f(t)\le t(t-1)\), case 2 of [sliced matching](../sliced-matching-transfer/PROOF.md) gives the theorem after slicing the size-\(c\) axis with \(K=t\). All these inequalities are checked.
+
+For all other accepted certificates, a group of size \(s\) has scalar deficit \(D_s=E-s(L-s+1)\). An unpaired target receives exactly \(D_s\) or \(D_s+1\) ordinary directed tests; a paired one receives \(D_s-1\) and a clean shared last star. A size-\(t\) target sees at most one ordinary donor, itself a distinct size-\(t\) group. By the rectangular scalar argument (and G13 when paired), its \(t\) diagonals and its distinct ordinary crosses are independent up to the target's required dimension; \(a-t,b-t\ge t+1\) permits the normalized bridge coordinates. The \(D_s+1\) case can ignore an excess row. This use of one ordinary donor does not require that graph to be a complete rectangle.
+
+For any other target, let \(l-1\) be its largest incoming star weight; if it receives no ordinary stars, set \(l=1\). In each donor the used stars are contained in the trailing \(l\) labels (or the entire group if it is shorter). For individual matrix rank \(h\), G8's proportional loss bound is at most
+\[
+ e\lfloor\max(0,2l-h)^2/4\rfloor/[l(l-1)]
+\]
+for \(e\) ordinary directed crosses when \(l\ge2\); it is zero when \(l=1\). The verifier checks this inequality in multiplied form against \((a-s-h)(b-s-h)\) and reserves the additional loss one for rank two when there is a normalized G2 bridge. Rank one is impossible by the unaffected generic radials since \(r-s-1\ge (a-s)+(b-s)-1\). Hence the incidence gate proves each scalar system full on a common open, including the separated normalized tests at every paired target. Cleanliness ensures the shared stars are actual G2 links; no two partners share conflicting ordinary owner tests.
+
+Finally, as in G9, the genuine two opposite occurrences of each crossed product subtract to its tensor with the difference of the third vectors. The planned perturbation with decreasing powers implements exactly the chosen ordinary and shared stars. All relevant opens coexist. A nonzero augmented minor survives at a nonzero parameter, where all regularized rows are genuine tangent-row combinations; the grid conclusion follows. The independent verifier in bounded-rescue.js tests the actual combinatorial sufficient conditions, not just whether the allocation heuristic returned a plan. The remaining formats, if any, require a separate exact tangent certificate.

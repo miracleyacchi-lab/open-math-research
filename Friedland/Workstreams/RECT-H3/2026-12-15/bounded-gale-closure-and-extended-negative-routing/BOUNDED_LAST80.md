@@ -1,0 +1,18 @@
+# Exact certificates for the last 80 bounded-filter formats
+
+The [filter](BOUNDED_FILTER.md) leaves 21,734 distinct eligible formats. The independent combinatorial verifier described in [BOUNDED_STAR_RESCUE.md](BOUNDED_STAR_RESCUE.md) proves H3 for 21,654 of them; its remaining 80 are the input of the attached exact matrix check. This section explains the matrix theorem and arithmetic certification, so the small-matrix replay is not an unexplained rank heuristic.
+
+Work first over \(\mathbb F_{1009}\), and keep the genuine input pairs \(x_i,y_i\) fixed, whose \(r\) radial products are independently verified. Let \(W\) be the annihilator of those radials in \((A\otimes B)^*\), with \(\dim W=E\). Retain at each pair all ordinary first- and second-axis scalar tests, removing one radial in each redundant arm by using the first nonzero coordinates (both fixed to 1). This gives an \(L\times E\) matrix \(M_i\) whose rows are the actual tangent-arm tests.
+
+Divide the labels as evenly as possible into \(c\) groups; at zero assign each \(z_i\) to its owner's coordinate basis vector. Deform by \(z_i=e_{g(i)}+\epsilon Z_i\), where \(Z_i\) is the recorded reproducible vector. The block conormal map on \(W^c\) is the linear pencil \(A_0+\epsilon A_1\); its \(i\)-th equation block is \(\sum_j(\mathbf1_{j=g(i)}+\epsilon Z_{ij})M_i F_j\). At zero use right-kernel bases \(B_j\) and left-kernel row bases \(K_j\) from the group \(j\)'s stack of \(M_i\). The derivative from the kernel to the cokernel has blocks
+\[
+ C_{jh}=K_j\,\operatorname{diag}_{i\in g^{-1}(j)}(Z_{ih}I_L)\,
+                      \operatorname{stack}_{i\in g^{-1}(j)}(M_i)\,B_h.
+\]
+For \(j=h\) every \(M_i B_j=0\), so that block is identically zero. The script checks \(C\) has full column rank in every one of the 80 inputs.
+
+To see why this certificate suffices, take bases putting \(A_0\) into a nonsingular pivot block and zero kernel/cokernel blocks. Over the formal power series ring the pivot block of \(A_0+\epsilon A_1\) remains a unit. Eliminating it leaves \(\epsilon C+O(\epsilon^2)\) on the kernel columns. A maximal-column minor of \(C\) is nonzero, hence the corresponding full minor of the pencil is nonzero. This holds over the rational function field, without asserting a characteristic-1009 numeric specialization of \(\epsilon\). The original tensor tangent system has full rank over characteristic zero because the finite-field polynomial minor arose from reduction of integral factor coordinates. Radial elimination is legitimate as the entire third arms exactly provide the factored-out radial directions. Use ordinary polynomial interpolation on the full Jacobian to supply the official integer grid.
+
+The Python verifier performs panel Gaussian elimination modulo 1009, using NumPy float64 only for **exactly represented integer** operands and sums: after reductions entries are at most 1008, panel widths at most 48, and multiplication or sum bounds (even allowing 20,000 terms of size \(1008^2\)) stay below \(2^{53}\). Within a panel the unreduced subtraction sums add at most 48 such products per entry, still exact; the script checks both nullspace identities at every kernel extraction. No numerical tolerance or approximate floating-point rank test is used.
+
+Since the bounded filter is a necessary superset for every bounded obstruction, with low \(k\) already excluded, the exhaustive two-part routing/certificate verification **eliminates the bounded Gale branch at every strict H3 dimension**. It does not rule out a noncontained obstruction outside the proved regions. No Lean verification or official submission.
