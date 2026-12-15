@@ -1,0 +1,9 @@
+# Dependencies and proof order
+
+At start: [main 2c004e4f](https://github.com/miracleyacchi-lab/open-math-research/commit/2c004e4ff6a464bdb39025e0db3d2776125cb7fb); central ledger blob `9e5290d009c3fbd4b08827392a1a92f06a8cbfe9`, trace blob `74523642ea2fb7626b125f0ab916c4a419f18c85`. See [Friedland's paper](https://arxiv.org/abs/0805.3777) and the [official H3 target](https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3).
+
+- Boundary: [sliced matching](../sliced-matching-transfer/PROOF.md) handles even inputs; the new two- and three-group construction handles odd inputs, with two exact finite-field full-rank witnesses.
+- Wider band: [vertical contact/shadow and movement](../non-equality-routing-and-bounded-obstructions/CONTACT_REFINEMENTS.md), [dual submersion](../non-equality-routing-and-bounded-obstructions/DUAL_SUBMERSION.md) → the re-estimated common-line reduction → [COMMON_TANGENT.md](COMMON_TANGENT.md). The common-tangent lemma is proved by a scalar pencil and a conic incidence count.
+- Peeled transfer: [adjacent donor rank](../non-equality-routing-and-bounded-obstructions/ADJACENT_TRANSFER.md), [variable-ratio argument](../non-equality-routing-and-bounded-obstructions/VARIABLE_RATIOS.md), [single and multiple negative transfer](../all-equality-and-negative-transfer/NEGATIVE_TRANSFER.md), and [dual lifts for multiple donors](../all-equality-and-negative-transfer/MULTI_NEGATIVE_TRANSFER.md) → modified exterior incidence → actual two-order global packing.
+- Omitted contact: [contact-lift identity](../uniform-high-rank-contact/LIFTS.md) plus a separate direct two-slice packing. No assumption of independently generic contact radicals.
+- All full complex rank outputs use the existing nonzero polynomial minor bridge to the official integer grid. Lean verification and acceptance are separate.

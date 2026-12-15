@@ -4338,3 +4338,9 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **並行照合:** non-equality-routing-and-bounded-obstructions の台帳と WIDE_EVEN/WIDE_ODD/OVERLAP_BRIDGES 原稿を確認（blobは新依存DAGに記録）。a≥3t の広い非等号層や重なり共有星と一部重複。G17はa≥3tを使わず、清潔な共有星のみ。全旧文献・全旧原稿に対する新規性または独立再証明は主張しない。
 - **C G16–G17:** 554実形式算術、39全配分、2,936,832混合階数不等式の有限照合、64 GF1009多葉正規化局所実積全階数。[依存DAG](Workstreams/RECT-H3/2026-12-15/all-small-positive-offsets/DEPENDENCIES.md) [定理](Workstreams/RECT-H3/2026-12-15/all-small-positive-offsets/THEOREMS.json) [個別台帳](Workstreams/RECT-H3/2026-12-15/all-small-positive-offsets/LEDGER.md) [再現](Workstreams/RECT-H3/2026-12-15/all-small-positive-offsets/REPLAY.md) [ハッシュ](Workstreams/RECT-H3/2026-12-15/all-small-positive-offsets/SHA256SUMS)。固定コミット f0c0a77baf5e5943e369d3eea4e787d7fd9039a7 全14ファイル再読一致。有限検査は一般証明代替でない。巨大元行列・多源結合全実検査は未実施。
 - **O:** 任意長方H3全体未完成。残る帯外・低t・一般負受信核・高階数Galeなど（既存経路で覆う部分を除く）。Leanカーネル検証・公式提出/受理・独立査読なし。
+
+
+<!-- friedland-rect-h3-diagonal-boundary-and-wider-band-20261215 -->
+### 2026-12-15 JST — RECT-H3: c=L 全域・高階数排除領域の拡大・負群の二次転送
+- **M/C:** [共同研究台帳と証明](Workstreams/RECT-H3/2026-12-15/diagonal-threshold-and-larger-defect-free-band/LEDGER.md)。c=a+b−2 の全許容寸法。別に a≥10⁶、b−a≤√a/6、c≥100a^(3/2) で未知の階数・予算差を問わず成立。負群の重複交差を二次で移送する非等号層の追加証明も記録。
+- **O:** 任意の許容寸法全体は依然未証明。Lean・公式提出なし。
