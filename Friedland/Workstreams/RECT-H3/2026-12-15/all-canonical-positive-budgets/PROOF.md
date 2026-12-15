@@ -1,0 +1,9 @@
+# All canonical positive budgets in strict rectangular H3
+
+Write \(E=ab-R\), \(R=\lceil abc/(a+b+c-2)\rceil\), \(L=a+b-2\), and \(f(t)=t(L-t+1)\). In every strict format choose the largest integer \(1\le t\le a-1\) with \(f(t)\le E\). This index exists: \(L+c<ab\) by the strict upper bound on \(c\), so \(E=\lfloor abL/(L+c)\rfloor\ge L=f(1)\); moreover \(R\ge b\) gives \(E\le f(a-1)\). The sequence \(f\) is increasing on these indices.
+
+**Theorem.** If \(E\le tL\), the original strict rectangular H3 conclusion holds. In particular there is no missing small \(t\) in the canonical positive region, irrespective of \(a,b,c\), parity, or exact rounding surplus.
+
+If \(E=f(t)\), use the one-owner radial argument for \(t=1\) and the equality theorem otherwise. For a strict adjacent layer the canonical index satisfies \(E<f(t+1)\). Use [POSITIVE_T123](POSITIVE_T123.md) when \(t\le3\); use [POSITIVE_T45](../four-row-interpolation-and-period-extension/POSITIVE_T45.md) for \(t=4,5\); and use [G31](../low-positive-affine-classes/PROOF.md) for \(t\ge6\), including the G24–G27 arguments imported there. Their strict format, adjacency, and positive-budget hypotheses are exactly the displayed ones. Each proof provides a genuine tangent witness and the prescribed integer-grid lift. This is a composition of proven sufficient conditions covering the indicated region; it does not assume the unrestricted conjecture.
+
+Thus the remaining canonical budget problem must have \(E>tL\). Some of that negative region already follows from other theorems, including the [radial period extension](../four-row-interpolation-and-period-extension/RADIAL_EXTENSION.md). This composition makes no assertion that all remaining negative budgets or arbitrary H3 are solved. Positivity here is precisely the condition \(E\le tL\) for the **canonical** \(t\), not an arbitrary index.

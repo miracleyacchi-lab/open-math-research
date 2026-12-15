@@ -4431,3 +4431,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M:** [証明と共同台帳](Workstreams/RECT-H3/2026-12-15/four-row-interpolation-and-period-extension/LEDGER.md)。a=4 で偶数臨界階数は全許容寸法。奇数も余裕 σ≥|3b+c−2R−2| なら成立。多項式補間は整数切断の端数を含む。
 - **M:** L=211n, Y=130n を含む完全負予算の無限族を構成。原始ブロックの始点と第2軸の周期延長を証明し、疎性条件下で基底独立性を要しない延長補題も記録。
 - **M+C:** 正予算 t=4,5 を全域化。G31と合わせて t≥4。厳密な整数クラス検査は無限等差数列の初項と傾きまで含む。[再現と検証範囲](Workstreams/RECT-H3/2026-12-15/four-row-interpolation-and-period-extension/REPLAY.md)。任意の負予算・全許容寸法H3、Lean、公式受理は未達。
+
+
+<!-- friedland-rect-h3-all-canonical-positive-budgets-20261215 -->
+### 2026-12-15 JST — RECT-H3: 正予算領域を全域閉鎖
+- **M:** [正予算の統合証明](Workstreams/RECT-H3/2026-12-15/all-canonical-positive-budgets/PROOF.md)。標準の t に対して E≤tL となる全許容寸法でH3。t≤3 の全残差を閉じ、t=4,5 および G31（t≥6）と合流。有限体での大型行列計算ではなく、実接空間の紙面証明。
+- **C:** t=3 の小寸法40形式の整数条件と495件の割当・清浄条件を再現。これらと一般証明・正規化の独立性は区別。
+- **O:** E>tL の未処理負予算は残る。任意の全長方形H3、Lean、公式受理なし。[再現](Workstreams/RECT-H3/2026-12-15/all-canonical-positive-budgets/REPLAY.md)。
