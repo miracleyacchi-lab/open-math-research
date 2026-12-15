@@ -1,0 +1,6 @@
+const P=[3n,5n,7n,11n,13n,17n,19n], pow=(e)=>2n**e;let c=[0,0,0,0];function ok(x){if(!x)throw Error('failed')};function gcd(x,y){while(y){[x,y]=[y,x%y]}return x}
+for(let a=1n;a<=100n;a++)for(const r of P)for(const d of [3n,5n,7n]){let x=pow(a),q=(pow(a*r)+1n)/(x+1n);ok(q*(x+1n)==pow(a*r)+1n);ok(pow(a*(r-1n))*pow(a*d)>q*(pow(a*d)+1n));c[0]++}
+for(let a=1n;a<=60n;a++)for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){let x=pow(a)+1n;ok(gcd((pow(a*P[i])+1n)/x,(pow(a*P[j])+1n)/x)==1n);c[1]++}
+for(let a=3n;a<=256n;a++){let x=pow(a),p=x*x-x+1n,rev=[p];while(rev.length<Number(a)){ok(p%4n==1n);p=(p+1n)/2n;rev.push(p)}let path=rev.reverse();ok(path[0]==2n*x-1n);if(a%2n)ok(path[0]%3n==0n&&path[0]>3n);else{let b=1n,d=a;while(d%2n==0n){d/=2n;b*=2n}if(d>1n){let m=pow(b)+1n;ok((x+1n)%m==0n&&(path[Number(2n*b-1n)]+1n)%m==0n)}else if(a>=16n)ok(path.slice(0,10).some(v=>v%11n==0n&&v>11n));else ok(a==4n&&path[2]==121n||a==8n&&path[0]==511n)}c[2]++}
+for(let a=3n;a<=256n;a++){let x=pow(a);ok(2n*2n*x*45n<=32n*3n*(2n*x-1n));ok(32n*64n<59n*45n);ok(59n*2n*x*x<=64n*(2n*x*x-x-2n));c[3]++}
+ok(8n*14n*4n*65n==7n*13n*5n*64n);console.log('packet',c[0],'fork',c[1],'triple',c[2],'tail',c[3],'boundary 60->87360 PASS');
