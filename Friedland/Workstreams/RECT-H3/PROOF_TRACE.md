@@ -319,3 +319,11 @@ This is the persistent proof index and recording protocol for the rectangular H3
 - **M:** Genuine shared-owner (+a-1) jump reduces actual old corank by at least one when it is positive and preserves full rank otherwise ((a≥10)); no expected-corank substitution. **C:** one literal full raw rank example across old corank 18.
 - **M:** First-layer reciprocal/rounded lanes, short-axis extension for half-integral critical ratios, and an all-rank superquadratic strip. **O:** arbitrary non-contained obstructions and unrestricted H3 remain open; no official acceptance claim.
 - [Proofs](2026-12-15/short-axis-breakpoints-and-first-layer-lanes/PROOF.md) · [Dependencies](2026-12-15/short-axis-breakpoints-and-first-layer-lanes/DEPENDENCIES.md) · [Theorems](2026-12-15/short-axis-breakpoints-and-first-layer-lanes/THEOREMS.json) · [Research ledger](2026-12-15/short-axis-breakpoints-and-first-layer-lanes/LEDGER.md) · [Replay](2026-12-15/short-axis-breakpoints-and-first-layer-lanes/REPLAY.md) · [SHA256](2026-12-15/short-axis-breakpoints-and-first-layer-lanes/SHA256SUMS).
+
+
+<!-- h3-g61-r-mobius-multislot-flag-ranks-20261215 -->
+### 2026-12-15 JST — G61-R: 有限追加評価による独立再証明と多枠の交差条件
+- **M（独立再証明）:** G50F の一枠条件 M>=K+d を M+1 評価から普通行を一つ除き、M 個の実ラベルだけでメビウス変換により再証明。G51A と G52 に既出の範囲であり、新規範囲とは数えない。
+- **M:** 多枠次元 h の診断を、実多項式行列の h 個の次数低下と最高係数検査で実現。明示の no-wrap/cut compatibility と bin width 条件の下、任意 h に対する augmented rank min(M(d+1)+dh,K ell) を証明。診断は実接空間の予算に加えない。任意の切断、テンソル積旗の同時実現はなお OPEN。
+- **C:** 99 構成的有限体例、524 一枠の独立正規化検算、180 多枠 GF(1009) 検算（h=2..11）、2980 算術 gate。有限検算を一般証明と区別。**O:** 全域の長方 H3、一般 Gale、global packet/graph、Lean・公式受理。
+- [PROOF.md](2026-12-15/mobius-multislot-flag-ranks/PROOF.md) · [DEPENDENCIES.md](2026-12-15/mobius-multislot-flag-ranks/DEPENDENCIES.md) · [THEOREMS.json](2026-12-15/mobius-multislot-flag-ranks/THEOREMS.json) · [REPLAY.md](2026-12-15/mobius-multislot-flag-ranks/REPLAY.md) · [SHA256SUMS](2026-12-15/mobius-multislot-flag-ranks/SHA256SUMS).

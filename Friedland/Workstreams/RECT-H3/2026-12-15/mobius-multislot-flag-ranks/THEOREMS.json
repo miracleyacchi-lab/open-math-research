@@ -1,0 +1,35 @@
+{
+  "G61A": {
+    "status": "M",
+    "claim": "generic augmented singleton rank min(M(d+1)+d,K*ell) under M>=K+d or explicit augmented bin width gate",
+    "unrestricted_H3": false,
+    "novelty": "independent alternative finite-evaluation proof of existing G51A"
+  },
+  "G61B": {
+    "status": "M",
+    "claim": "G50F minimum intersection and cyclic pooling under fixed-quotient hypotheses, M>K, exact private and full rank plus width gate",
+    "unrestricted_H3": false,
+    "novelty": "reproved consequence, not new coverage"
+  },
+  "checks": {
+    "status": "C",
+    "constructive": 99,
+    "random_regression": 524,
+    "multislot_random": 180,
+    "multislot_gate_instances": 2980
+  },
+  "open": [
+    "M=K",
+    "outside bin gates",
+    "universal ownership graph",
+    "general Hom and seed ranks",
+    "noncontained Gale",
+    "unrestricted H3",
+    "arbitrary multi-slot cuts and joint tensor-product flag pooling"
+  ],
+  "G61C": {
+    "status": "M",
+    "claim": "multi-slot augmented rank min(M(d+1)+d*h,K*ell) under bin width and corrected no-wrap/cut-compatibility conditions of section 7",
+    "unrestricted_H3": false
+  }
+}

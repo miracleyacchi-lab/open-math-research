@@ -1,0 +1,7 @@
+# Dependencies and sources
+- Exact official leaf: https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3
+- Friedland arXiv:0805.3777, conjecture 5.1, LAA 436 (2012); Abo–Ottaviani–Peterson, arXiv:math/0607191; Bruzda–Friedland–Życzkowski, arXiv:1912.06854v4.
+- G49 aa80dbc43df4efeb4d4be1bcd5e2cd160c6a322f, singleton-polynomial-bins-and-divisible-closure/PROOF.md §§1.1–1.2,4: monic extraction, exact bin ranks and private/fractional pooling. The bin proof is recalled and augmented here.
+- G50 7b7aa29e41d22e8f76096055b4b4c3ec44ad2403, fixed-quotient-singleton-overlap-and-alternating-obstruction/PROOF.md §§2,6: actual fixed-quotient flag matching and stabilizer propagation. The diagonal completed difference is a genuine row by G49A/G48C, not an arbitrary independent coefficient.
+- Reviewed central ledger/proof trace, G53, G56, G57-R, G58-R, G59-R, G60-R. These later constructions are not premises of G61A; no archive-wide detailed re-verification or claim of priority.
+- G51 b1e827c0f66e764b7a54ecc857757d858039a91c, augmented-bins-at-infinity-and-cyclic-fractions/PROOF.md §1 and G51D, already proves single-slot augmented rank, including the wider region; G52 a52095fc957caf167cc3f1208a099807e7cdf0a3 extends to mixed narrow and multi-overlap. G61A is an independent alternative finite-point proof with no new one-slot coverage. The corrected multi-slot result in §7 uses the G51A reduced-degree mechanism and explicitly records its additional cut-compatibility assumption.
