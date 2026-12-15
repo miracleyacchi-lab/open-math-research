@@ -327,3 +327,11 @@ This is the persistent proof index and recording protocol for the rectangular H3
 - **M:** 多枠次元 h の診断を、実多項式行列の h 個の次数低下と最高係数検査で実現。明示の no-wrap/cut compatibility と bin width 条件の下、任意 h に対する augmented rank min(M(d+1)+dh,K ell) を証明。診断は実接空間の予算に加えない。任意の切断、テンソル積旗の同時実現はなお OPEN。
 - **C:** 99 構成的有限体例、524 一枠の独立正規化検算、180 多枠 GF(1009) 検算（h=2..11）、2980 算術 gate。有限検算を一般証明と区別。**O:** 全域の長方 H3、一般 Gale、global packet/graph、Lean・公式受理。
 - [PROOF.md](2026-12-15/mobius-multislot-flag-ranks/PROOF.md) · [DEPENDENCIES.md](2026-12-15/mobius-multislot-flag-ranks/DEPENDENCIES.md) · [THEOREMS.json](2026-12-15/mobius-multislot-flag-ranks/THEOREMS.json) · [REPLAY.md](2026-12-15/mobius-multislot-flag-ranks/REPLAY.md) · [SHA256SUMS](2026-12-15/mobius-multislot-flag-ranks/SHA256SUMS).
+
+### RECT-H3: Multi-shared descent and quadratic short-third widths (G61)
+
+- **M:** A literal multi-shared +2,+2,+a step decreases actual corank by at least min(ν,J,a−3), for all a≥4 and positive J in the short-third regime.
+- **M using archived small-width rank:** Every short-third gap and parity at a≥20000 and b≥ceil(a²/2+3a). The least-residue final plateau closes from its first width at a≥287; arithmetic searches, not new rank experiments, bridge the finite starting inequalities. Separate no-seed theorem: b≥ceil(a³/2−a²) for every a≥4.
+- **M:** Quantitative Farey first-layer gate, including all first-layer deficits below the stated shrinking square margin. **M+C:** complete gap c−b=8 at a=14 using two new exact derivative bases, and one raw Möbius rank 2160/2160.
+- **O:** Moderate short widths, unrestricted long-third, and general non-contained Gale exclusion. No official checker acceptance.
+- [Proofs](2026-12-15/multi-shared-descent-and-quadratic-short-axis/PROOF.md) · [Dependencies](2026-12-15/multi-shared-descent-and-quadratic-short-axis/DEPENDENCIES.md) · [Theorems](2026-12-15/multi-shared-descent-and-quadratic-short-axis/THEOREMS.json) · [Research ledger](2026-12-15/multi-shared-descent-and-quadratic-short-axis/LEDGER.md) · [Replay](2026-12-15/multi-shared-descent-and-quadratic-short-axis/REPLAY.md) · [SHA256](2026-12-15/multi-shared-descent-and-quadratic-short-axis/SHA256SUMS).

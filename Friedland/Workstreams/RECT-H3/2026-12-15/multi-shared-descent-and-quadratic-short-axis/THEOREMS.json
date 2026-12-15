@@ -1,0 +1,71 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "items": [
+    {
+      "id": "G61-MULTI-SHARED",
+      "grade": "M",
+      "hypotheses": "a>=4, short-third, q integral, J=4q-a(b+c-a+2)>0",
+      "conclusion": "actual corank at (a,b+2,c+2), q+a marks, <=max(0,nu-min(J,a-3))"
+    },
+    {
+      "id": "G61-QUADRATIC-TAIL",
+      "grade": "M using archived M+C",
+      "hypotheses": "strict H3, c<a+b-2, a>=20000 and b>=ceil(a^2/2+3a), archived b<=3a rank",
+      "conclusion": "full actual critical tangent rank and bounded integer grid, all gaps and both parities"
+    },
+    {
+      "id": "G61-DESCENT",
+      "grade": "M",
+      "hypotheses": "a>=4, a<=b<c<a+b-2, q positive integral, J=4q-a(b+c-a+2)>0; nu actual generic literal corank of q old marks",
+      "conclusion": "at (a,b+2,c+2) with q+a marks the actual generic corank is <=nu-min(J,h_rad)<=max(0,nu-min(J,2))"
+    },
+    {
+      "id": "G61-TAIL",
+      "grade": "M",
+      "hypotheses": "strict H3, c<a+b-2, b>=ceil(a^3/2-a^2), analytic 2D blocks and 132 small integer-budget substitutions",
+      "conclusion": "full literal tangent rank at critical R; official bounded integer grid"
+    },
+    {
+      "id": "G61-TAIL-IMPROVED",
+      "grade": "M using archived M+C",
+      "hypotheses": "strict H3, c<a+b-2, b>=ceil(a(a-2)^2/2+7a+1); archived critical b<=3a result",
+      "conclusion": "full genuine critical tangent span; sharper exact bound in START_FROM_SMALL_WIDTH.md"
+    },
+    {
+      "id": "G61-FAREY",
+      "grade": "M",
+      "hypotheses": "strict H3, all sufficiently large a, d=E-L in (0,L), beta=b/a^2, tau=d/a^2; 1-(beta^2+tau^2)/(beta+tau)>=1000/sqrt(a)",
+      "conclusion": "full critical tangent rank and bounded integer grid; in particular all d in (0,L) if b<=a^2-1001a^(3/2)"
+    },
+    {
+      "id": "G61-MOBIUS-C",
+      "grade": "C",
+      "case": [
+        10,
+        12,
+        18,
+        57
+      ],
+      "prior_corank": 2,
+      "rank": 2160
+    },
+    {
+      "id": "G61-A14-GAP8",
+      "grade": "M+C",
+      "hypotheses": "a=14 and c=b+8, b>=14",
+      "conclusion": "all widths give full critical tangent rank"
+    },
+    {
+      "id": "G61-FINAL-PLATEAU",
+      "grade": "M using archived M+C",
+      "hypotheses": "strict H3, short-third, a>=287, least residue J in {1,2,3,4}, J(2b+D)>=aDdelta, archived b<=3a range and finite integer arithmetic for a<20000",
+      "conclusion": "entire final critical plateau from its first width, every gap and width parity satisfying J"
+    }
+  ],
+  "open": [
+    "unrestricted H3",
+    "all moderate short widths",
+    "general long third axis",
+    "official acceptance"
+  ]
+}
