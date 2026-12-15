@@ -1,0 +1,13 @@
+# G59-R-I — Integral ratios without any surplus gate, via mixed block widths
+
+2026-12-15 JST. This strengthens the integral supplemental result in PROOF.md. For strict admissible c>L and R/c=N an integer (N>=2), H3 holds if either c is even OR a>=3N. In particular there is no requirement on s=NL-E in these families, even exact perfect budgets.
+
+The proof of PROOF §§2–5 and the uniform balancing lemma in §6 applies to non-reduced block parameters whenever the block has v axes, T distinct centres with T<=a, T/v=N, and the global critical inequalities E<=NL, E>NL-2. Reduction of T/v was not needed in these arguments. For multiple block widths, read total R successive labels from the periodic sequence of all a axes and divide into runs of the chosen T_j=N v_j. Every run still has distinct labels if T_j<=a; total labels sum to R=Nc. The common global loads remain floor/ceil(R/a). Each block's rank-open condition is simultaneously achievable by the same open-intersection proof, irrespective of the other block widths. Each block uses its own critical slack s_j=T_j L-v_j E=v_j(NL-E)>=0.
+
+If c is even, use only width v=2 and T=2N. The strict inequality R/c<a/2 gives a>=2N+1. PROOF §4's v=2 argument uses T>=3 and a>=T+1, never oddness of T. Therefore all its exact cuts hold, also at even T=2N>=4.
+
+If c is odd and a>=3N, use one block of width 3 and (c-3)/2 blocks of width 2. Width 2 is treated above. The width-3 block has T=3N<=a. For N>=3, T>=9>=2v+1, so PROOF §5 applies literally, without using coprimality. For N=2, T=6 and v=3. E>2L-2>=4a-6>=3a because a>=6. Thus K_g>=3. All active deficits D_g=2K_g-5 are strictly positive and inactive deficits 3K_g-6 are nonnegative. The uniform fractional balancing procedure in PROOF §6 uses only T>v>=2, positivity of active deficits and ordinary rows fitting, rather than the subsection's outer restriction T<2v. It gives integral full flow here too.
+
+Hence actual full tangent rank follows for all these formats. This proof is wholly symbolic; no extra finite exceptions. The previous integral single-centre width-1 result still covers any other format with NL-E>=N(N-1). The actual remaining integer-ratio branch for THIS construction is c odd, a<3N and NL-E<N(N-1); some such dimensions may already be covered by other workstreams. We do not claim that all integer ratios or overall H3 are solved.
+
+Example with exact perfect budget previously outside the width-1 surplus gate: (a,b,c)=(12,36,170), N=2, E=92 and L=46. Width-2 blocks prove it by this theorem. This is a repair of the architecture failure documented in PROOF.md, not a counterexample to H3.
