@@ -4359,3 +4359,9 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M G20:** 同原稿§3–4。14≤t≤a、t≤d≤2floor(t²/16)、d奇数。G10のI巡回通常交差、G13/G2の単位橋、Hall、G18残余星を合成。中間群の重み≥2の星供給とt-only単位橋で同じ供給群を共有できることを明示、単位星の中間消費は最多1個。全残余の降順大域割当、元接空間および整数格子は固定幾何補題へ接続。G12偶数帯もt=14,15に拡張（§5）。**統合 G9/G12/G19/G20: 14≤t≤a, 全整数 0≤d≤2floor(t²/16)**。旧全二次帯下限128→14。偶奇・整除・丸め・a≥3t制約なし。 
 - **C:** 23,945算術・階数条件標本呼出し、234完全整数配分再生（重複可能）、低t例追加。 [依存DAG](Workstreams/RECT-H3/2026-12-15/low-t-quadratic-positive-band/DEPENDENCIES.md) [定理](Workstreams/RECT-H3/2026-12-15/low-t-quadratic-positive-band/THEOREMS.json) [個別台帳](Workstreams/RECT-H3/2026-12-15/low-t-quadratic-positive-band/LEDGER.md) [再現](Workstreams/RECT-H3/2026-12-15/low-t-quadratic-positive-band/REPLAY.md) [奇偶検証](Workstreams/RECT-H3/2026-12-15/low-t-quadratic-positive-band/verification.log) [偶数追加検証](Workstreams/RECT-H3/2026-12-15/low-t-quadratic-positive-band/even_verification.log) [ハッシュ](Workstreams/RECT-H3/2026-12-15/low-t-quadratic-positive-band/SHA256SUMS)。固定コミット 9d1f45fa05cc4019315a53e30e02367ab5b8d2e2 の11ファイル全再読一致。有限検証は一般証明の代替でない。新規元全接空間行列検証、Lean、公式提出/受理、独立査読なし。
 - **O:** 全許容寸法のH3は未解決。t<14、二次帯より大きい正残差、他証明との合併外がこの担当の次課題。別のGale・負受信予算作業は依存なし。旧成果の独立再証明・網羅的新規性監査は未実施。
+
+
+<!-- friedland-rect-h3-contact-planes-and-global-negative-peeling-20261215 -->
+### 2026-12-15 JST — RECT-H3: 接触面・包含型の有限還元・負予算の大域移送
+- **M:** [今回の証明と共同台帳](Workstreams/RECT-H3/2026-12-15/contact-planes-and-global-negative-peeling/LEDGER.md)。接触面と純粋軸の評価により、異なる無限領域で全階数を排除。包含型は有限箱へ還元、k≤7 を閉鎖。負予算で整除・偶奇不要の割当、旧ゲートの拡張、別条件での真正多受信移送を証明。
+- **C:** 元接空間の有限体ランクと局所・割当検査を分けて [再現手順](Workstreams/RECT-H3/2026-12-15/contact-planes-and-global-negative-peeling/REPLAY.md) に記録。**O:** 有限箱内の残りの包含型、一般非包含型、全負予算は未完。Lean・公式提出/受理なし。
