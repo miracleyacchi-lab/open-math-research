@@ -1,0 +1,48 @@
+{
+  "official": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "range": "strict H3 4<=a<=b<c<(a-1)(b-1), L=a+b-2, r=ceil(abc/(L+c)), E=ab-r, d=E-L",
+  "M": [
+    {
+      "file": "ALL_ENDPOINT_RESIDUES.md",
+      "assumptions": "a>=5, b>=a^2, d=b-1",
+      "conclusion": "all corresponding c; actual full tangent rank, integer grid"
+    },
+    {
+      "file": "RESONANCE_TRANSFER.md",
+      "assumptions": "a>=5, d=b-1, L=(a-1)u+1, u>=a-1",
+      "conclusion": "actual full tangent rank"
+    },
+    {
+      "file": "WEIGHTED_ROUTING.md",
+      "assumptions": "s=2b-E, 0<=s<=b-1, e=b-s, n=a-2; feasible weighted inequality in manuscript",
+      "conclusion": "actual full tangent rank"
+    },
+    {
+      "file": "ODD_OFFSETS.md",
+      "assumptions": "n=a-2>=5, D0=floor((n-2)/2), 1<=s<2D0 odd, E=2b+s, either b>=8n^3 or (s<=D0 and b>=(7s+3)n), 2c<=nL-s-n(s+1)/2",
+      "conclusion": "actual full tangent rank"
+    },
+    {
+      "file": "CAUCHY_TWO.md",
+      "assumptions": "a>=5,v>=3 odd,m>=2,n>=max(a-2,m),d=vn,E=(vm+2)n",
+      "conclusion": "actual full tangent rank"
+    },
+    {
+      "file": "WIDE_MINUS_ONE.md",
+      "assumptions": "n=a-2>=3,E=2b-1,N=b-1,mu=2c-r-n^2,1<=mu<n/2,N>=8n(n^2+mu)",
+      "conclusion": "actual full rank"
+    }
+  ],
+  "C": [
+    "resonance.log",
+    "weighted_hall.log",
+    "weighted_literal.log",
+    "opposite.log",
+    "odd.log"
+  ],
+  "O": [
+    "general d outside the proved subregions",
+    "unrestricted noncontained Gale",
+    "formal verification and official acceptance"
+  ]
+}

@@ -4601,3 +4601,9 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 ### 2026-12-15 JST — 共有供給元で E=2b の全許容寸法を閉鎖
 - **M:** [証明・局所台帳](Workstreams/RECT-H3/2026-12-15/shared-source-two-b-layer/LEDGER.md)。E=2b は追加の幅・縦横比・合同・階数条件なく全許容 c。E=2b−1 でも 2c≤(a−2)L+1。共有供給元の全依存に対する一つのSchur微分なので、局所階数の単純和ではない。整数格子への持ち上げを含む。
 - **M/C/O:** 一般入次数の十分条件と無限族、実接空間10件の独立した有限体再現。一般の非包含型・完全H3・公式受理は未達。
+
+<!-- h3-all-endpoint-residues-odd-offsets-20261215 -->
+### 2026-12-15 JST — d=b−1 の合同制限撤廃、奇数オフセットと共有ピボット
+- **M:** [証明・局所台帳](Workstreams/RECT-H3/2026-12-15/all-endpoint-residues-and-odd-offsets/LEDGER.md)。a≥5、b≥a²、d=b−1 の全許容c（最大値を含む）。下側と上側の実Fourierブロックの間に任意の核→余核写像を実現し、分離配置で残った余りを解消。
+- **M:** E=2b−1 の幅広層を最大cの一部を除いて証明し、重み付き移送で別の無限族も確保。E=2b+s の奇数sの所定領域、Cauchy比 m+2/v の任意の奇数分母も実接空間で排除。
+- **C/O:** 実接空間有限体検証・局所行列・整数割当を分離。非包含型全体と完全H3、公式受理は未達。
