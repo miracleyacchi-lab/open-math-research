@@ -5161,3 +5161,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Remaining finite strict formats outside proved strips; no global completion, finite-box exhaustion, or official acceptance asserted.
 
 [Integrated proof, independent inputs and exact replay](Workstreams/RECT-H3/2026-12-16/half-billion-and-middle-strips/PROOF.md).
+
+
+### RECT-H3: width-free high ratio through 2E≤3b (2026-12-16 JST)
+
+- **M+C:** Every strict format with 2E≤3b is covered, with no width cutoff. The support-fibre dimension strengthens Schubert incidence for the small first axes; the movable companion removes the last scalar seam b=2(E−b). The larger-axis shared-spine input is unchanged.
+- **C:** Seven named remaining scalar cases verified by exact genuine-pair Gale ranks. The exact scalar replay and finite rank certificates are distinct; neither is extrapolated.
+- **O:** Residual long-third cases with 2E>3b outside earlier gates and the explicit b<500,000,000, a<1000 outer box. Full H3 and formal acceptance not claimed.
+
+[Proof, exact scalar replay and seven actual ranks](Workstreams/RECT-H3/2026-12-16/half-anchor-width-free/PROOF.md).

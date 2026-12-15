@@ -1,0 +1,5 @@
+# Pinned inputs and review
+
+- [Shared spine and two-free-offset proofs](https://github.com/miracleyacchi-lab/open-math-research/blob/1b360b7e8c42db7f8af4902d3e420ca8e1ee2c85/Friedland/Workstreams/RECT-H3/2026-12-16/small-axis-and-width-free-reductions/PROOF.md), [folded and mixed strips, bounded remaining box and exact replay code](https://github.com/miracleyacchi-lab/open-math-research/blob/1b360b7e8c42db7f8af4902d3e420ca8e1ee2c85/Friedland/Workstreams/RECT-H3/2026-12-16/half-billion-and-middle-strips/PROOF.md).
+- HIGHER_RANK.md at d6821a71cef472c5a9c4ca1e2e92311cf0ad2d69 as cited in the charged-Schubert manuscript: the support movement derivative is at fixed pair labels. The finite small-deficit, upper and diagonal results retain the same prior pins.
+- Independent reviewers checked the support-fibre derivative, exact numerical gates, oversized first-batch lifts, averaged anchor and one-label rank-open arguments. The scalar scripts and seven genuine ranks were run independently of these paper arguments.
