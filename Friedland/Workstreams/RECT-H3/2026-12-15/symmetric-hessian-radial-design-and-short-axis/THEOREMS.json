@@ -1,0 +1,29 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "theorems": [
+    {
+      "id": "G58BANDS",
+      "grade": "M",
+      "conclusion": "actual ABC tangent rank, all Gale ranks excluded and official coordinatewise integer-grid witness",
+      "hypotheses": "strict H3 and (ac>=19 b^2 and E>=2L) or (ac>=15 b^2 and E>=3L) or (ac>=13 b^2 and E>=5L)"
+    },
+    {
+      "id": "G58RADIAL",
+      "grade": "M",
+      "conclusion": "uniform radial design for small second-axis cuts and true thin-contact exclusion on strict rays a=5,c=13b/5,m<=4 and a=6,c=69b/20,m<=8 for b>=1000000 with divisibility, p<c, no first-projection assumption",
+      "detail": "RADIAL_DESIGN.md; not all contact dimensions"
+    },
+    {
+      "id": "G58RNC",
+      "grade": "M",
+      "conclusion": "rational-normal first-factor specialization fails under the displayed rank and product conditions, explicitly strict a=5,b=2u,c=2u+1,u>=5",
+      "detail": "obstruction only to this specialization, not actual generic defect"
+    }
+  ],
+  "open": [
+    "Q<2 and short third-axis ranges in general",
+    "unrestricted noncontained Gale",
+    "full H3",
+    "official and Lean acceptance"
+  ]
+}
