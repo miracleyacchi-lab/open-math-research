@@ -1,0 +1,3 @@
+- **M:** All remainders (not just one) handled under the explicit extra slack condition in PROOF.md and the same geometric gates. The proof certifies actual available slack spaces and each selected actual response.
+- **C:** Independent exact arithmetic replay of a growing perfect-budget family outside this method. This is not a rank test or a counterexample.
+- **O:** General zero-slack remainder >=2 outside the new gate needs more than a single response from some low donor; unrestricted H3 and official acceptance not claimed.

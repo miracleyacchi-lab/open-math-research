@@ -1,0 +1,1 @@
+Run sha256sum -c SHA256SUMS and python3 check.py. The latter replays arithmetic identities and range gates only. The proof for every parameter satisfying the theorem is PROOF.md; no numerical extrapolation or actual rank experiment is invoked as evidence in that proof.

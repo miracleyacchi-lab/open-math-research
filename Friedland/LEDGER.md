@@ -4727,3 +4727,6 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M+C:** [全域証明・原稿](Workstreams/RECT-H3/2026-12-15/whole-third-negative-layer/PROOF.md)。真の共有接移送で余り1・2を処理し、短辺5は整数予算に加えて射影主成分の厳密な双線形スパンで処理。一般構成から漏れる27形式はすべて実ペア/Gale行列をGF(4)で検証。独立GF(1009)証明書と整数格子帰着も保存。
 - **M:** [任意に大きい Y の余り1](Workstreams/RECT-H3/2026-12-15/whole-third-negative-layer/ARBITRARY_Y_RESIDUE_ONE.md) は明記の幾何仮定下で真の余剰移送まで処理。別に通常予算の短辺依存を取り除く十分条件を保存。
 - **O:** 一般の余り2以上、追加幾何仮定の撤廃、一般非包含型全階数、完全H3・Lean・正式受理は未達。
+
+
+- **M/O — higher-layer slack:** [All-remainder one-response transfer](Workstreams/RECT-H3/2026-12-15/all-remainder-one-response-slack/PROOF.md) extends the actual moving-pencil construction to every remainder v under s(Y-v+1)≤K and the stated geometry. A strict perfect-budget family lies outside the new gate and needs a multi-response proof; it is not a counterexample.
