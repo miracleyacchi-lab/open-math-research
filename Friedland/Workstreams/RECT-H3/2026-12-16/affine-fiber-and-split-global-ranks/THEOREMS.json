@@ -43,6 +43,20 @@
       "assumptions": "strict format; c>L even; exists odd integer a<T<2a with 4E<=TL and Tc<=4R",
       "conclusion": "actual tangent rank abc, integer grid witness",
       "proof": "WIDTH_FOUR_PARKING.md"
+    },
+    {
+      "id": "bounded-ratios-aspect-free",
+      "status": "M",
+      "assumptions": "strict format; Q0>=2 fixed; a sufficiently large depending only on Q0; 1<=Q<=Q0",
+      "conclusion": "actual tangent rank abc, integer grid witness; no aspect bound",
+      "proof": "GRAPH_QUOTIENTS.md"
+    },
+    {
+      "id": "contact-flag",
+      "status": "M",
+      "assumptions": "strict format; c>L; genuine generic defect, notation in CONTACT_FLAG.md",
+      "conclusion": "g(m-n)<=Rm-nu-sigma-(c-w)H for both support cases",
+      "proof": "CONTACT_FLAG.md"
     }
   ],
   "open": [

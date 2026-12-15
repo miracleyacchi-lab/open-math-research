@@ -5028,3 +5028,5 @@ C: 210 exact graded+nongraded profile tests (60 nonzero flows, 161 expected boun
 - **O:** Unrestricted H3 and nonstationary non-contained Gale outside covered ranges, universal global layouts, formal or official acceptance.
 
 [Proofs, dependencies, replay and checksums](Workstreams/RECT-H3/2026-12-16/affine-fiber-and-split-global-ranks/PROOF.md).
+
+Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at sufficiently large a, with no aspect restriction, via independent actual graph/Kronecker quotient realizations; **M**, exact all-support contact inequality, not a complete growing-Q exclusion. [Proof update](Workstreams/RECT-H3/2026-12-16/affine-fiber-and-split-global-ranks/PROOF.md).

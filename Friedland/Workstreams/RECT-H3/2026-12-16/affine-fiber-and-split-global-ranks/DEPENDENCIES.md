@@ -28,3 +28,5 @@ Width-four arithmetic and geometry use the following earlier pinned snapshot:
 - [2026-12-15/normal-eight-nine-and-coupled-cauchy-modules/PROOF.md](https://github.com/miracleyacchi-lab/open-math-research/blob/fc4491bbedbd05bc0d8fc3bcf819d26e5ab588f9/Friedland/Workstreams/RECT-H3/2026-12-15/normal-eight-nine-and-coupled-cauchy-modules/PROOF.md)
 - [2026-12-15/normal-eight-nine-and-coupled-cauchy-modules/D8.md](https://github.com/miracleyacchi-lab/open-math-research/blob/fc4491bbedbd05bc0d8fc3bcf819d26e5ab588f9/Friedland/Workstreams/RECT-H3/2026-12-15/normal-eight-nine-and-coupled-cauchy-modules/D8.md)
 - [D9 pinned normal-layer proof](https://github.com/miracleyacchi-lab/open-math-research/blob/fc4491bbedbd05bc0d8fc3bcf819d26e5ab588f9/Friedland/Workstreams/RECT-H3/2026-12-15/normal-eight-nine-and-coupled-cauchy-modules/D9.md) (width-two end block parking exception).
+
+The graph-quotient and contact flag manuscripts identify the additional pinned paths and sections inline; the proof of the all-stationary branch used by the graph-quotient theorem is the present bundle's `STATIONARY_FOURIER.md`.
