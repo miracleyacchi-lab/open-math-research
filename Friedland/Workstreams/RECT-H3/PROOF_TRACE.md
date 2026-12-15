@@ -496,3 +496,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Remove the remaining finite cases by uniform theorems and exact certificates as needed; no Lean or official acceptance asserted.
 
 [Proof, effective papers, review and checksums](2026-12-16/effective-finite-box/PROOF.md).
+
+
+### RECT-H3: G71/G72 distributed integer transport and smaller effective box (2026-12-16 JST)
+
+- **M (G71):** For every strict long-third a>=5, t=c-(a+b-2)>=1, b>=200a(a+t) implies actual full critical tangent rank and official integer-grid witness. Improves G70's effective threshold and gap range; uses genuine SECTOR §§1–3, exact Hall for the complement of a two-edge-per-owner graph, two nonadjacent pairs of consecutive packet sizes (credited to the fixed-axis package), and distributed signed balancing O(a+t) instead of tree correction. No rank computations.
+- **M (G72, relative to pinned finite geometric inequalities):** For a>=9, b>=(100a)^6 covers every strict long-third c. Reuses the effective outer-width incidence estimates with quantitative lower contact growth and G71 in the near-diagonal branch. For a<=8 retain b>=(100a)^12. Together with the earlier absolute first-axis cutoff, the possible finite remainder has b<10^60 rather than b<10^120. This is not complete elimination of the remainder.
+- **C:** 26 exact small-owner offset certificates and exponent constant inequalities; no finite rank extrapolation.
+- **O:** Independent audit of all inherited geometry, complete residual elimination, Lean and official acceptance.
+
+[Proof and effective bounds](2026-12-16/distributed-integer-transport-and-smaller-finite-box/PROOF.md).
