@@ -4582,3 +4582,9 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 - **M:** [共同台帳](Workstreams/RECT-H3/2026-12-15/exact-fourier-incidence-and-quadratic-rounding/LEDGER.md)。正規化した共通零点層の次元論により、混合グラフの局所条件を Ee≤αn まで改善。b≥2a² の符号付き高欠損帯に、合同条件または明記した slack 条件の下で全階数。
 - **M:** d=b−1、b≥a² で最大値を除く全許容 c を合同条件なしで証明。gcd(b−1,a−1)≥3、または a=5,6,8 なら最大 c も排除。別に二次幅かつ σ=0 で k→∞ の明示族。
 - **C/O:** 端点の厳密算術は一般証明と分離。帯間や最大 c の残余、全非包含型、完全H3・公式受理は未達。
+
+<!-- h3-nonzero-first-chart-and-analytic-adjacent-20261215 -->
+### 2026-12-15 JST — 非零第一座標と解析的Cauchy局所構成
+- **M:** [原稿・局所台帳](Workstreams/RECT-H3/2026-12-15/nonzero-first-chart-and-analytic-adjacent/LEDGER.md)。上側高欠損帯の最小予算の剰余を非零第一座標で除去。所定の広幅で全対応c・全階数。第1上側帯では二次幅で最大cを除いて全階数。
+- **M:** Cauchyの隣接比 E/d=m+1/v で分母上限撤廃。実供給元の局所移送階数と省略型private radial分岐の排除も証明。
+- **M/C/O:** d=b−1最大cの無限共鳴は既存の分離丸め法の限界であり、H3の反例ではない。算術検算を分離。非包含型全体・完全H3・公式受理は未達。

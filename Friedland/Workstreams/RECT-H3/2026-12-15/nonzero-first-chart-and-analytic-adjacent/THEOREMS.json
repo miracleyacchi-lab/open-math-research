@@ -1,0 +1,45 @@
+{
+  "official": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "domain": "4 <= a <= b < c < (a-1)(b-1), L=a+b-2, r=ceil(abc/(L+c)), E=ab-r, d=E-L, sigma=rL-cE",
+  "M": [
+    {
+      "file": "ABOVE_CENTER.md, NONZERO_FIRST_CHART.md",
+      "hypotheses": "k>=1, a>=2k+3, d=k(b-1)+delta, k<=delta<=k(a-k-2)-1, b>=100a^5 (b>=100a^4 for k=1)",
+      "conclusion": "actual full tangent rank; integer witness"
+    },
+    {
+      "file": "QUADRATIC.md",
+      "hypotheses": "a>=5, b>=2a^2, b<=d<=L-3; alpha=(a-1)-(d-b+1); alpha divides L OR sigma>=2a(alpha-1)",
+      "conclusion": "actual full tangent rank, including all nonfinal c at fixed E"
+    },
+    {
+      "file": "ANALYTIC_ADJACENT.md",
+      "hypotheses": "a>=5, v,m>=2, n>=max(2(a-2),m), d=vn and E=(vm+1)n",
+      "conclusion": "actual full tangent rank; integer witness"
+    },
+    {
+      "file": "MULTIPLE_DONORS.md",
+      "hypotheses": "c<=r<=ac, m>=1, n=a-2, a>=m+3, c>(m+1)n+m, m disjoint donor groups size n+1 and receiver size n",
+      "conclusion": "exact remaining receiver annihilator max(0,(m+2)c-(m+1)r-(m+1)n-m)"
+    },
+    {
+      "file": "AMBIENT_OMISSION.md",
+      "hypotheses": "strict H3, c>=6b, generic defect",
+      "conclusion": "every ambient one-label omission spans the full ambient contact sum"
+    },
+    {
+      "file": "RESONANCE.md",
+      "hypotheses": "m>=11, m≡3 mod 4, explicit dimensions",
+      "conclusion": "no disjoint partition satisfying the k=1 local Fourier block certificate conditions; not an H3 counterexample"
+    }
+  ],
+  "C": [
+    "check.log"
+  ],
+  "O": [
+    "unrestricted noncontained Gale obstruction",
+    "whole first-layer shared source routing",
+    "full H3",
+    "official formal validation"
+  ]
+}
