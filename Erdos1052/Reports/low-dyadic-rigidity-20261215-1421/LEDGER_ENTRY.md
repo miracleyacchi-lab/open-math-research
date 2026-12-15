@@ -1,0 +1,5 @@
+# Ledger entry: 2026-12-15, low dyadic rigidity (M)
+
+Target Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R3.H2 / R2.H2. See [PROOF.md](PROOF.md). For actual source forests, B counts nonleaves with v2(p+1)>=5 or positive repeated odd charge. Universal B<=K<=17L+9B+36; single-five +18. Constant-run cover J<=8L+4B+16; single-five +8. The mod-3/5 automaton and mod-7 obstruction are elementary. Both e parities; no additional official exclusions used. Prior periodic compression (963f760c933b100ebaf400fa05ec6a0b26e84ac1) yields unilateral bounded L2+B2 => bounded a (Matveev). Neither B nor L has been bounded absolutely. No official node closed. No Lean verification.
+
+Checks: python3 check.py and node independent.js, both returned 12 CRT transitions, 96 admissible abstract paths (with mod-7 run cap), 7 mod-7 checks and 12 counts on actual source forests of the five known UPNs. These are regression checks, not proofs by finite search. Starting main 6ab3e86c8de17628ab53c95c9e7d744efd87a86c; publication parent e1cdfa28a9a6c21db3ed16d68f3d67195b771ed0. Immutable note avoids rewriting large shared ledger; do not treat as an official proof.
