@@ -1,0 +1,9 @@
+{
+ "target":"strict rectangular H3: sorted 4<=a<=b<c<(a-1)(b-1)",
+ "results":[
+  {"id":"G40-pencil","hypotheses":"generic independently variable quotient pairs V=C^B -> C^J, C^K; 1<=J<B, 2<=K<=B, d=B-J, 2B-ceil(B/d)>2(K-2)","result":"for every 2-plane W in target dual there is a finite slope and a middle vector in the fixed f-pencil kernel giving two independent ordinary evaluations on W; nonzero on lines"},
+  {"id":"G40A","hypotheses":"A=2s>=6, B>=5, L=A+B-2<C<(A-1)(B-1), R=ceil(ABC/(L+C))=sm+q, 1<=q<s; mixed counts M=m or m+1; all G39A source/target chunk, main and line gates with the replacement N_g=R-M_g-sum_{h in S_g union T_g}M_h (no Z penalty)","result":"H3, actual tangent witness and integer grid"},
+  {"id":"G40B","hypotheses":"all n>=6, (a,b,c)=(8,2n,6n+19)","result":"H3, canonical negative t=1, R=12n+1, fails G39B uniform windows in this split"}
+ ],
+ "open":["all-parameter graph feasibility","multiple simultaneous partial targets per source","fractional overlapping chunks","odd/odd axes","unrestricted H3 and noncontainment Gale","Lean and official acceptance"]
+}
