@@ -4694,3 +4694,9 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 ### 2026-12-15 JST — 第一負予算 E=2L+1 を全許容寸法で閉鎖
 - **M+C:** [原稿・再現・共同台帳](Workstreams/RECT-H3/2026-12-15/whole-first-negative-layer/LEDGER.md)。内部サイクル・一側射影・整な切断の一般証明と、残り8形式の元接空間行列の厳密二重再現。a≥16 の制限は不要。全許容 b,c、最大c・完全予算も含む。
 - **O:** これは第一負予算層の全証明。一般 E≥2L+2、非包含型全域、完全H3・正式受理は未達。
+
+
+## RECT-H3: complete second negative layer
+
+- **M+C:** Strict rectangular H3 holds for all admissible formats with `E=2L+2`. [Proof packet](Workstreams/RECT-H3/2026-12-15/whole-second-negative-layer/LEDGER.md): reverse incidence with two actual conormal conditions per receiver in the ordinary case, and an actual shared spill derivative in the odd overflow case. The exact arithmetic complement of 17 formats has independent GF(1009) global derivative and GF(4) literal pair/Gale full-rank certificates.
+- **M/O:** The packet also proves a gated higher-multiplicity construction. It does not close all `E=2L+Y` for `Y>=3`, or imply general non-contained Gale exclusion.
