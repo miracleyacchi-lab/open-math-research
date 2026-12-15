@@ -4344,3 +4344,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 ### 2026-12-15 JST — RECT-H3: c=L 全域・高階数排除領域の拡大・負群の二次転送
 - **M/C:** [共同研究台帳と証明](Workstreams/RECT-H3/2026-12-15/diagonal-threshold-and-larger-defect-free-band/LEDGER.md)。c=a+b−2 の全許容寸法。別に a≥10⁶、b−a≤√a/6、c≥100a^(3/2) で未知の階数・予算差を問わず成立。負群の重複交差を二次で移送する非等号層の追加証明も記録。
 - **O:** 任意の許容寸法全体は依然未証明。Lean・公式提出なし。
+
+
+<!-- friedland-rect-h3-g18-aggregate-small-offsets-20261215 -->
+### 2026-12-15 JST — RECT-H3 G18: 小正残差の下限 t≥128 → t≥22、分担の明確化
+- **M G18:** [固定原稿](https://github.com/miracleyacchi-lab/open-math-research/blob/3d5d8335f7c0abd6c47c82631e1b706fa9621bb8/Friedland/Workstreams/RECT-H3/2026-12-15/aggregate-small-offset-packing/PROOF.md) blob 4fe51127073f1ced87aa46f81e8182856a938c0f。厳密H3、22≤t≤a、1≤d=E−t(L−t+1)≤t−1 の全整数で元接空間全射性。G17の小群清潔橋・G11/G16階数ゲート・真の摂動を継承し、大域配分を改善。中間群は重み2以上の接尾星で、全体で最多1個の単位星。Hallの余裕 M≥B_T、残余星個数 N_j に対する Σ_{j<w} j N_j≥u(w−1) を d=1,2,≥3 のすべてで証明し、未使用群全体でなく残り星を利用、降順で厳密予算配分。偶奇・整除・a≥3t・丸め予算条件なし。G9と合わせ 0≤d≤t−1、t≥22。t<22およびより大きい残差は他の定理との合併外で残る。
+- **C:** 7,413算術標本、93完全整数割当、例 (53,87,109,t=22,d=2) は c≠L, a<3t。新規性の全アーカイブ比較は未実施。固定コミット 3d5d8335f7c0abd6c47c82631e1b706fa9621bb8 の9ファイル全て再取得して内容一致。 [依存DAG](Workstreams/RECT-H3/2026-12-15/aggregate-small-offset-packing/DEPENDENCIES.md) [定理](Workstreams/RECT-H3/2026-12-15/aggregate-small-offset-packing/THEOREMS.json) [個別台帳](Workstreams/RECT-H3/2026-12-15/aggregate-small-offset-packing/LEDGER.md) [検証ログ](Workstreams/RECT-H3/2026-12-15/aggregate-small-offset-packing/verification.log) [再現](Workstreams/RECT-H3/2026-12-15/aggregate-small-offset-packing/REPLAY.md) [ハッシュ](Workstreams/RECT-H3/2026-12-15/aggregate-small-offset-packing/SHA256SUMS)。有限検査は一般論証の代用でない。新規全テンソル階数、Lean、公式提出・受理なし。
+- **分担:** この系列は正の残差 E≤tL（特に低tおよびG18帯より上）を担当。別系列は一般の全階数Gale、包含型 p=c かつ c<L、非包含型、負群 E>tL の多源実転送を優先するための指示をユーザーに出力。境界 c=L、並行高階数無限領域、既存全等号層は再証明・重複計上しない。未完の任意H3全体は未解決。 
