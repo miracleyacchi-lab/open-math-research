@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-15 JST",
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "theorems": [
+    {
+      "id": "G54A",
+      "grade": "M",
+      "base": "4<=a<=b<c<(a-1)(b-1), c>a+b-2=L; R=ceil(abc/(L+c)), E=ab-R, K*=b-ceil(R/a)",
+      "assumptions": [
+        "Cycle partition of c lanes with total R owner slots; t_l>=2 on non-singletons, t_l>=1 on singletons; total slots per cycle <=a; K*>=2max(t)-1",
+        "Integer x_l>=0; singleton flow zero; incoming x_prev>=max(0,E-f(t_l)); outgoing x_l<=t_l L-E+x_prev; edge x_l<=t_l(K*-t_l')"
+      ],
+      "conclusion": "R genuine affine Segre tangents span abc; expected complex generic rank and bounded integer minor witness."
+    },
+    {
+      "id": "G54B",
+      "grade": "M",
+      "assumptions": [
+        "base G54A",
+        "n=floor(R/c)>=2, r=R-nc, Y=E-nL>0; k>=1, c-r<=kr",
+        "a>=(k+1)n+1; (k+1)Y<=L; K*>=2n+1",
+        "n(n-1)+kY<=(n+1)(K*-n); if k>=2, n(n-1)+(k-1)Y<=n(K*-n)",
+        "if c-r<r, E<=f(n+1)"
+      ],
+      "conclusion": "same full tangent rank, including explicit unbounded family in PROOF.md"
+    },
+    {
+      "id": "G54C",
+      "grade": "M",
+      "assumptions": [
+        "base G54A; n>=2",
+        "A proposed block b0 with h high lanes, hL>=b0Y, Y<=L-2n, b0 n+h<=a; balanced-word carries meet A edge capacities"
+      ],
+      "conclusion": "The block fits A. If q=L-Y>n(n+1), g=gcd(Y,q), a>=E/g, K*>=2n+1, n(n-1)+L-1<=(n+1)(K*-n-1) and n(n-1)+q-1<=n(K*-n-1), mixed rational blocks give full tangent rank. Strict perfect-budget rays show the disjoint-source architecture is not universal."
+    },
+    {
+      "id": "G54-control",
+      "grade": "C",
+      "parameters": {
+        "a": 7,
+        "b": 19,
+        "c": 33,
+        "R": 77,
+        "n": 2,
+        "Y": 8
+      },
+      "conclusion": "Exact normalized block ranks 168 x 11 and full original tangent rank 4389/4389 over GF(1009), seed 15918331."
+    }
+  ],
+  "open": [
+    "unrestricted non-contained Gale",
+    "G54 block-overlap or other general transfer",
+    "remaining H3 geometries",
+    "Lean and official acceptance"
+  ]
+}
