@@ -625,3 +625,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Remaining strict candidates now require a≥7, and remain subject to the previous third-width, high-axis and outer-width restrictions. The unrestricted non-contained Gale problem and official formal acceptance are not claimed.
 
 [Six-row proof, gate replay and joint certificates](2026-12-16/six-row-closure/PROOF.md).
+
+
+### RECT-H3: all seven and eight rows; width enclosure below 99,900 (2026-12-16 JST)
+
+- **M+C:** Every admissible b,c at a=7,8. Analytic widths use exact discrepancy and genuine mixed/repeated completion. The last finite gates leave 36 seven-row formats, now certified exactly. The smaller-width certificate run gives 9,054 maximal third axes covering 11,410 strict triples without changing the critical rank. Adjacent upper equality remains a separate inherited proof.
+- **M+C:** Every admissible c for b≥1000a at 7≤a≤24, b≥400a at 25≤a≤99, and b≥100a at a≥100. First-third and outer gap results meet at t=b/3. The outer proof uses uniform averaged products of coefficient codes and 5,709 exact interval margins, not finite geometric extrapolation.
+- **O:** Any remaining strict example has 9≤a≤999, c>L, b<99,900 and is outside the earlier proved regions; the width cutoffs by first axis give sharper necessary restrictions. H3 overall and unrestricted Gale exclusion are not asserted complete.
+
+[Seven- and eight-row closure, linear width theorems and verified replay](2026-12-16/seven-eight-closure/PROOF.md).

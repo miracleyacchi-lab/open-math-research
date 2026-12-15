@@ -1,0 +1,24 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "field": "C",
+  "theorems": [
+    {
+      "hypotheses": "a in {7,8}, a<=b<c<(a-1)(b-1)",
+      "conclusion": "grank=ceil(abc/(a+b+c-2)); actual bounded integer-grid tangent witness",
+      "classification": "M+C",
+      "proof": "PROOF.md"
+    },
+    {
+      "hypotheses": "strict H3, 1<=c-(a+b-2)<=b/3 and (7<=a<=24,b>=1000a or 25<=a<=99,b>=400a or a>=100,b>=100a)",
+      "conclusion": "same critical rank and integer-grid witness",
+      "classification": "M",
+      "proof": "SEVEN_EIGHT.md §4 and LINEAR_NEAR.md"
+    },
+    {
+      "hypotheses": "strict H3, (7<=a<=24,b>=1000a or 25<=a<=99,b>=400a or a>=100,b>=100a)",
+      "conclusion": "same critical rank and integer-grid witness for every admissible c",
+      "classification": "M+C (exact scalar margins and inherited inputs)",
+      "proof": "PROOF.md final section"
+    }
+  ]
+}
