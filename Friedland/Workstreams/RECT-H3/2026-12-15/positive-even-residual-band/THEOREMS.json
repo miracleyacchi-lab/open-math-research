@@ -1,0 +1,11 @@
+{
+  "date_jst":"2026-12-15",
+  "M":{
+    "G10":"t>=16, 3<=h<=floor(t^2/16): reserved subset of weights with complete complement and complete prefixes",
+    "G11":"uniform rank gate for all owner sizes 1<=s<t and all external ordered stars on suffix length <=ceil((t+t-s)/2) under G12 band",
+    "G12":"strict H3, 16<=t<=a, E=t(L-t+1)+d, d even, 6<=d<=2 floor(t^2/16): all actual tangent directions span with required integer grid"
+  },
+  "C":{"complete_complements":263528,"arithmetic_and_rank_gate_cases":1863,"nondivisible_cases":1810,"bridge_cases":471,"actual_integer_routings":180,"projected_finite_field_ranks":[682,1170]},
+  "O":["unrestricted H3","odd residuals","d=2,4","larger residuals or t<16 outside already proved routes","general overowned negative receiver allocation"],
+  "formal_verification":false,"official_submission":false,"peer_review":false
+}
