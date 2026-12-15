@@ -17,8 +17,8 @@ jobs:
       matrix:
         include:
           - case: '23_23'
-            ref: 46b4162a248a4814ed24cfdcfcbbad9c5575ccc0
-            driver: micro_weight_recovery.py
+            ref: 2df897b7f1bd5aac0306cfe5ae34645ad0c8b19e
+            driver: oom_interval_recovery_v2.py
     steps:
       - uses: actions/checkout@v4
         with:
@@ -111,6 +111,12 @@ jobs:
           run-id: 49568849953
           name: square-h2-exact-resume-23_23-1
           path: ${{ runner.temp }}/partial_0048
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49581060482
+          name: square-h2-exact-resume-23_23-1
+          path: ${{ runner.temp }}/partial_0114
       - name: Resume only unfinished modules with the original source pin
         shell: bash
         run: |
@@ -123,8 +129,8 @@ jobs:
           lake env "$PY" -c 'import numpy, sys; assert numpy.__version__ == "2.5.5"; print(sys.version, "NumPy", numpy.__version__)'
           sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
           args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot" --reuse-closure "$RUNNER_TEMP/group5")
-          args+=(--reuse-closure "$RUNNER_TEMP/micro_previous" --reuse-closure "$RUNNER_TEMP/layout_previous" --reuse-closure "$RUNNER_TEMP/exact_previous" --reuse-closure "$RUNNER_TEMP/latest_partial" --reuse-closure "$RUNNER_TEMP/partial_1721" --reuse-closure "$RUNNER_TEMP/partial_2218" --reuse-closure "$RUNNER_TEMP/partial_2353" --reuse-closure "$RUNNER_TEMP/partial_0048")
-          expected=34
+          args+=(--reuse-closure "$RUNNER_TEMP/micro_previous" --reuse-closure "$RUNNER_TEMP/layout_previous" --reuse-closure "$RUNNER_TEMP/exact_previous" --reuse-closure "$RUNNER_TEMP/latest_partial" --reuse-closure "$RUNNER_TEMP/partial_1721" --reuse-closure "$RUNNER_TEMP/partial_2218" --reuse-closure "$RUNNER_TEMP/partial_2353" --reuse-closure "$RUNNER_TEMP/partial_0048" --reuse-closure "$RUNNER_TEMP/partial_0114")
+          expected=36
           for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
@@ -132,6 +138,7 @@ jobs:
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
+          date -u +%FT%TZ > "$RUNNER_TEMP/check-start-utc"
           timeout --kill-after=15s 1500 lake env "$PY" -B "$FIN/${{ matrix.driver }}" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
       - name: Preserve fresh objects, receipts and failure diagnostics
         if: always()
@@ -140,6 +147,9 @@ jobs:
           set -euo pipefail
           FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
           python3 -B "$FIN/archive_seed_delta.py" "$RUNNER_TEMP/recovery" "$RUNNER_TEMP/delta" --log "$RUNNER_TEMP/recovery.log"
+          if test -f "$RUNNER_TEMP/check-start-utc"; then
+            timeout 10 sudo -n journalctl -k --since "$(cat "$RUNNER_TEMP/check-start-utc")" --no-pager --grep='oom-kill|Out of memory|Killed process|Memory cgroup out of memory' > "$RUNNER_TEMP/delta/kernel-oom-diagnostics.log" 2>&1 || true
+          fi
           if test -d "$RUNNER_TEMP/recovery"; then
             cd "$RUNNER_TEMP/recovery"
             while IFS= read -r -d '' f; do
