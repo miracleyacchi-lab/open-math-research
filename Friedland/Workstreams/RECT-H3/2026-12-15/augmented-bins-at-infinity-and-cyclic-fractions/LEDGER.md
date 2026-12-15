@@ -1,0 +1,9 @@
+# G51 research ledger
+- P: Augmented bin rank at infinity using degree sum M with virtual degree M+1 and one reduced degree. d complete derivative bins M+1 and ordinary M, any remainder. G50F minimum intersection proved whenever augmented width<=M and original exact local gates, especially all M>=K+d.
+- P: Saves one exponent for specified overlapping adjacent derivative blocks. Narrow cases not all.
+- P: Cyclic fractional exact pools under fixed quotient/common-component and local gates, single full receiver cycles automatically satisfy component gate; mixed M>=K+d except low-target/high-full single edge case.
+- P: Actual graph (5,8,14) has reciprocal donors and exact pooled receiver budget, old same-graph one-main gap 1; not archive-wide novelty.
+- P: G51D complete augmented test M>=K+d-1 via third overlap (internal coefficient zero) and combinatorial classification + finite complement. Thus mixed-count transversality no extra condition if original local ranks.
+- P: G51E original ranks in all narrow K>=(d+1)^2 by mixed evaluation/private projection, and for all d<=8 via 219 small complements.
+- O: remaining original local ranks in narrow large d small K, M<K+d-1, general common-component conflicts, universal graph existence, pair pooling, general Gale, full H3, Lean/external acceptance.
+- C: 874 baseline augmented exact normalized cases, 24 additional third-overlap cases, 591 exhaustive small polynomial-module systems, 503 sampled module systems and 37 baseline actual overlap checks, 3271 exploratory generic augmented tests, 219 narrow complement simultaneous private/full/augmented witnesses, 54 private projection tests, six cyclic pool checks and six literal original tangent full-rank cases. Tests overlap; do not sum as distinct H3 dimensions. Unfinished long module stress excluded.

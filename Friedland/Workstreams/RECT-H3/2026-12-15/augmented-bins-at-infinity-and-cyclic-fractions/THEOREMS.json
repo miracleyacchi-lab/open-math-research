@@ -1,0 +1,41 @@
+{
+  "G51A": {
+    "status": "paper proof",
+    "result": "augmented rank min(c+d,K ell) (M>K, d<=K-2, genuine fraction, augmented bin width<=M); with original local gates, proves G50F; automatic M>=K+d"
+  },
+  "G51B": {
+    "status": "paper proof conditional extension",
+    "result": "saves one exponent via overlap of adjacent derivative blocks with stated maximal-width ordering"
+  },
+  "G51C": {
+    "status": "paper proof conditional global graph",
+    "result": "exact cyclic fractional pool under fixed quotient/common-component and local gates; no acyclic condition for one-full receiver"
+  },
+  "example": {
+    "status": "paper proof graph gate and finite tangent certificate",
+    "shape": [
+      5,
+      8,
+      14
+    ],
+    "full": "reciprocal donors 1,3 share target 0; old one-main graph gap 1"
+  },
+  "open": [
+    "original private/full ranks for remaining narrow large d small K",
+    "general M<K+d-1",
+    "general common component conflicts",
+    "universal graph feasibility",
+    "pair pooling",
+    "general Gale",
+    "unrestricted H3",
+    "Lean and external acceptance"
+  ],
+  "G51D": {
+    "status": "paper proof + finite complement",
+    "result": "augmented rank and G50F (given original ranks) for all M>=K+d-1, including all mixed counts with d>0 and a full receiver"
+  },
+  "G51E": {
+    "status": "paper proof + finite complement",
+    "result": "original private/full plus augmented for all narrow K>=(d+1)^2 or d<=8"
+  }
+}
