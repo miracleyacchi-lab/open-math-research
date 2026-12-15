@@ -335,3 +335,14 @@ This is the persistent proof index and recording protocol for the rectangular H3
 - **M:** Quantitative Farey first-layer gate, including all first-layer deficits below the stated shrinking square margin. **M+C:** complete gap c−b=8 at a=14 using two new exact derivative bases, and one raw Möbius rank 2160/2160.
 - **O:** Moderate short widths, unrestricted long-third, and general non-contained Gale exclusion. No official checker acceptance.
 - [Proofs](2026-12-15/multi-shared-descent-and-quadratic-short-axis/PROOF.md) · [Dependencies](2026-12-15/multi-shared-descent-and-quadratic-short-axis/DEPENDENCIES.md) · [Theorems](2026-12-15/multi-shared-descent-and-quadratic-short-axis/THEOREMS.json) · [Research ledger](2026-12-15/multi-shared-descent-and-quadratic-short-axis/LEDGER.md) · [Replay](2026-12-15/multi-shared-descent-and-quadratic-short-axis/REPLAY.md) · [SHA256](2026-12-15/multi-shared-descent-and-quadratic-short-axis/SHA256SUMS).
+
+
+## 2026-12-15 — G62-R / G62-F: sheared multi-slot singleton without G61C cut gates
+
+Status M: explicit paper-level proof, pending independent review; C: exact constructed finite-field rank 350/350. Not global H3, not Lean, not accepted by upstream.
+
+G62-R: for M>=K+d, 1<=d<K-1, 1<=ell<=M, 0<=h<=ell, generic genuine normalized singleton S has rank after diagnostic augmentation by D tensor U equal to min(M(d+1)+dh,K ell), for arbitrary fixed h-plane U. Removes G61C no-wrap, cutoff and derivative-only saturation gates. Exact incidence-width alternative given in proof. G62-F: quotient by arbitrary fixed V tensor A, then add D tensor B; expected rank with only dim(B/(A intersect B)) additional third dimensions. Does not resolve simultaneous global residual realization. Prior single-slot coverage credited to G51/G52.
+
+Remaining: universal gluing/ownership, arbitrary non-flag residuals, width failures, alternating/M=K, high-rank noncontained Gale, short axis and other independently recorded obstructions. No promotion of official H3.
+
+[Detailed proof, dependencies, replay and checksums](2026-12-15/sheared-multislot-no-cut-gates/PROOF.md).

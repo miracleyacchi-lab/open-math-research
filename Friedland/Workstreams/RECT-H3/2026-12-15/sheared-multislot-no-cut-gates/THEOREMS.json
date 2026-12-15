@@ -1,0 +1,10 @@
+{
+  "date_jst": "2026-12-15",
+  "official_h3_proved": false,
+  "lean_verified": false,
+  "theorems": [
+    {"id":"G62-R","status":"paper-level-local-proof","hypotheses":["M>=K+d","1<=d<K-1","1<=ell<=M","0<=h<=ell"],"rank":"min(M*(d+1)+d*h,K*ell)","removed_g61c_gates":["no-wrap","internal cut","derivative-only saturation"]},
+    {"id":"G62-F","status":"paper-level-quotient-corollary","rank":"min(M*(d+1)+K*dim(A)+d*(dim(B)-dim(A intersect B)),K*ell)","scope":"fixed two-level flags, not arbitrary residual spaces"}
+  ],
+  "regression":{"passed":350,"wrap":175,"zero_residue":37,"underfull":124,"derivative_only_saturation":189,"old_cut_failure":132}
+}
