@@ -4730,3 +4730,10 @@ K/P/C. User requests full Lean formalization and submission; existing hourly Fri
 
 
 - **M/O — higher-layer slack:** [All-remainder one-response transfer](Workstreams/RECT-H3/2026-12-15/all-remainder-one-response-slack/PROOF.md) extends the actual moving-pencil construction to every remainder v under s(Y-v+1)≤K and the stated geometry. A strict perfect-budget family lies outside the new gate and needs a multi-response proof; it is not a counterexample.
+
+
+<!-- h3-simultaneous-multi-direction-20261215 -->
+### 2026-12-15 JST — 負予算の複数方向を同時移送
+- **M:** [同時移送の証明](Workstreams/RECT-H3/2026-12-15/simultaneous-multi-direction-overflow/PROOF.md)。Y=E−2L≥2、a≥4Y+3、b≥Y²+6Y+32では全許容 c・全余り・余剰ゼロを実接空間上で処理。真の二交差をまとめて移す別の全余り構成も保存。従来の一方向移送で残った完全予算族 a=2Y+1,b=5Y²−2Y,c=(Y−1)(5Y²−1) の全 Y≥4 を最大余りの別証明で処理。
+- **C:** 三つの独立な設計目的の GF(1009) 再現。中間余りや旧小区画に1次元欠損が生じる場合も、実制約の完全な階数で確認。
+- **O:** すべての追加寸法条件を外した一般H3、非包含型Gale障害の全階数排除、Lean・公式受理は未達。

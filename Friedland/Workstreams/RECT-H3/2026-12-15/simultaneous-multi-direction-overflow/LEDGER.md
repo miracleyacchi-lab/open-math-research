@@ -1,0 +1,4 @@
+- **M:** Actual simultaneous transfers remove every rounding obstruction for unbounded \(Y\) in the explicit all-remainder axis/width regions; proofs are [anchors in batches](BATCHED_REMAINDERS.md), [one-sided smaller gates](ONE_SIDED_GATES.md), and [whole predecessor packets](PACKET_REROUTING.md).
+- **M:** At maximal remainder, two separate proofs close the indicated domains. This includes the entire perfect-budget stress family left open by the earlier one-response method.
+- **C:** Finite GF(1009) replays exercise simultaneous transfer and actual ranks. The packet replays verify reduced full ranks 580 and 1170, with four former-small line deficits in the second case.
+- **O:** Unrestricted rectangular H3 and general non-contained Gale exclusion remain open, including omitted parameter ranges and formal acceptance.

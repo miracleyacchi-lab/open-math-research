@@ -1,0 +1,10 @@
+{
+  "M": [
+    {"file":"ONE_SIDED_GATES.md","assumptions":"strict H3; Y=E-2L>=2, a>=4Y+3, b>=Y^2+6Y+32","conclusion":"actual full tangent span at r and prescribed grid, all critical c, residues and slacks"},
+    {"file":"ANCHORED_MAX_REMAINDER.md","assumptions":"strict H3; q=L mod Y=Y-1>=3, a>=8, K=r-2c>=3, h0=(L-Y-q)/Y>=2, c-K>K h0, b>=q+9, (a-3)(b-3)>=2h0+9+2q, and either q>=a-1 or a>=Y+3 with L>=6Y+7","conclusion":"actual full tangent span including the indicated infinite perfect-budget family"},
+    {"file":"UNIVERSAL_HIGH_PENCIL.md","assumptions":"strict H3; Y>=3, L=Yu+Y-1, u>=5, a>=6, b>=8, L>=2Y+8, K=r-2c>0, P=c-K>=2K, (a-4)(b-4)>=2u+5, and either a>=Y+4 or Y>=a with b>=3Y+5","conclusion":"actual full tangent span across the maximal remainder, with prescribed integer grid"},
+    {"file":"PACKET_REROUTING.md","assumptions":"strict H3; Y>=3, L=Yu+v, a>=Y+6, K=r-2c>0, P=c-K>=2K, u>=max(9,ceil(Y/2)+2), (a-4)(b-4)>=2u+Y+3","conclusion":"actual full tangent span for all remainders and slacks under these gates"}
+  ],
+  "C":["batched_exact_replay.log","max_remainder_replay.log","packet_exact_replay.log"],
+  "O":["full rectangular H3 domain","unrestricted non-contained Gale ranks","Lean verification and official acceptance"]
+}

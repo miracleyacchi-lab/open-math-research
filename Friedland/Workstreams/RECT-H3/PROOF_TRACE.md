@@ -154,3 +154,6 @@ This is the persistent proof index and recording protocol for the rectangular H3
 
 
 - [All-remainder one-response transfer](2026-12-15/all-remainder-one-response-slack/PROOF.md): M under exact slack and geometry; 997 arithmetic stress checks C; multiple responses from the same low source O. Whole Y=3 closure unchanged.
+
+
+- [Simultaneous multi-direction overflow](2026-12-15/simultaneous-multi-direction-overflow/PROOF.md), [replay](2026-12-15/simultaneous-multi-direction-overflow/REPLAY.md): M under stated gates, full shared transfer at every remainder and slack with batched literal radial anchors; comparator-coupled high pencils and whole two-row predecessor routing give separate domains. Entire prior maximal-remainder perfect stress ray is covered. C replays underlying true normalized derivative ranks; O unrestricted H3, full non-contained Gale exclusion and official acceptance.
