@@ -1,4 +1,4 @@
-name: Square H2 next four untouched cases
+name: Square H2 next five untouched cases
 on:
   push:
     branches: [friedland-square-h2-weight-micro-20261215]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        case: ['21_23', '18_26', '10_37', '12_34']
+        case: ['23_24', '22_25', '18_28', '13_33', '21_26']
     steps:
       - uses: actions/checkout@v4
         with:
