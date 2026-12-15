@@ -1,0 +1,41 @@
+{
+  "status": "partial H3, smaller explicit finite box",
+  "results": [
+    {
+      "id": "absolute-width",
+      "conditions": "strict; 5<=a<1000; c>L; b>=500000000",
+      "conclusion": "full actual critical rank",
+      "proof": "HALF_BILLION.md",
+      "status": "M"
+    },
+    {
+      "id": "folded",
+      "conditions": "strict; a>=26; b>=a^2; Q<=a/4",
+      "proof": "FOLDED_CROSSES.md",
+      "status": "M"
+    },
+    {
+      "id": "mixed",
+      "conditions": "strict; a>=5; b>=200a; b/5<=c-L<=b/2-10a-80",
+      "proof": "MIXED_FIRST_INTERIOR.md",
+      "status": "M"
+    },
+    {
+      "id": "small-windows",
+      "conditions": "inclusive; a=5,b<=36 or a=6,b<=25",
+      "proof": "actual_witnesses.py",
+      "status": "M+C"
+    },
+    {
+      "id": "anchors",
+      "conditions": "(5,32,89), (5,34,94), (6,34,123), (6,36,129)",
+      "proof": "anchor_witnesses.py",
+      "status": "C"
+    }
+  ],
+  "open": [
+    "finite remainder",
+    "unrestricted H3",
+    "official/formal acceptance"
+  ]
+}

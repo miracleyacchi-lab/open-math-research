@@ -5150,3 +5150,14 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** All strict residual formats outside proved unions. No unrestricted proof or formal acceptance claimed.
 
 [Proofs, exact small-axes replay and checksums](Workstreams/RECT-H3/2026-12-16/small-axis-and-width-free-reductions/PROOF.md).
+
+
+### RECT-H3: b<500,000,000 remainder and two wider strips (2026-12-16 JST)
+
+- **M:** Absolute outer width b≥500,000,000 for each 5≤a<1000 in the strict long-third branch, by the genuine compressed nodal near-collapse count and old-code growth. Combined with previous results, every possible exception now has b<500,000,000, not b<10^60.
+- **M:** Folded full tangent quotient with mandatory crosses proves a≥26, b≥a², Q≤a/4. In particular c≥3L in that range. No assumptions of independent full tangent planes or canonical-layer sign.
+- **M:** One genuine mixed evaluation per source gives b≥200a and b/5≤c−L≤b/2−10a−80; joins with the prior diagonal band at b≥40000a. Actual simultaneous quotient ranks, not just scalar transport.
+- **M+C:** The complete inclusive windows a=5,b≤34 and a=6,b≤23 now have exact rank or prior-proof coverage; 615 replayed cases not matched by the frozen earlier sieve. Four named integer-seam witness replays are supplied separately.
+- **O:** Remaining finite strict formats outside proved strips; no global completion, finite-box exhaustion, or official acceptance asserted.
+
+[Integrated proof, independent inputs and exact replay](Workstreams/RECT-H3/2026-12-16/half-billion-and-middle-strips/PROOF.md).
