@@ -1,0 +1,10 @@
+# Five rows, third-width Gale, and the high-axis width seam
+
+Let `4 ≤ a ≤ b < c < (a−1)(b−1)`, `L=a+b−2`, `R=ceil(abc/(L+c))` and `E=ab−R`. In each of the following regions the actual affine tangent sum at R rank-one points attains dimension abc over the complex numbers. Its literal minor has integer coefficients and degree at most 2abc, hence also gives the bounded integer-grid witness. The usual parameter-count lower bound yields equality for generic rank.
+
+1. **M+C: Every strict format with a=5.** For 41≤b<2600, c>L and E>2b use [FIVE](FIVE.md); for b≤40 and E≤2b use the respective archived results referenced below. For b≥2600 use the previously proved all-c theorem. The short-third and exactly diagonal cases are taken from their separate existing proofs. The five-row gate replay reduces the newly treated window to 29 actual modular witnesses; projection to smaller c with R unchanged is a mathematical inference, not extrapolation of a successful sample.
+2. **M+C: a≥9, b≥65, E≤3b.** [HIGHER](HIGHER.md) supplies an actual moving-annihilator charge, including full support, and a general genuine realization at arbitrary reserve height. In 65≤b<350 an exact comparison chooses which proved scalar gate applies; no geometric rank is sampled in that sweep.
+3. **M+C: a=8, b≥78, E≤3b.** [POLES](POLES.md) gives six general B-planes from seven genuine core rows at every height from 2B to 3B, then checks the actual record normalization. The finite ranks are auxiliary blocks only and lift to characteristic zero. The whole width range follows by the explicit construction and inequalities.
+4. **M (with archived M+C where noted): a≥130 and b≥a².** [AXIS_INTEGRATION](AXIS_INTEGRATION.md) gives the full partition into strict cases and the dependencies of [TINY](TINY.md), [WIDE](WIDE.md) and [TORUS_HIGH](TORUS_HIGH.md). The latter uses the uniform penalized old-code multiplication lemma [TORUS](TORUS.md); the new high-axis integration does not extrapolate a finite rank test.
+
+The separately archived upper boundary c=(a−1)(b−1) can be adjoined without applying any strict inequality to it. No Left to Solve acceptance or Lean verification asserted.

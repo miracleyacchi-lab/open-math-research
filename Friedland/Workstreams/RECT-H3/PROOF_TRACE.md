@@ -605,3 +605,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Remaining strict formats require E>2b and are outside these and other proved regions. For a=5 only 41≤b<2600 and for a=6 only 31≤b<60000 are left before other certified gates. No unrestricted H3 or formal acceptance claimed.
 
 [Proof, exact replay and dependencies](2026-12-16/full-second-width-and-small-axis-closure/PROOF.md).
+
+
+### RECT-H3: all five rows, third-width Gale, and the high-axis width seam (2026-12-16 JST)
+
+- **M+C:** All admissible third axes and widths with a=5. In the last window, exact geometry gates reduce 1,688,300 triples to 32, then 29 maximal-c actual witnesses suffice. All 29 passed independent exact replay.
+- **M+C:** E≤3b at a≥9,b≥65 and a=8,b≥78. Genuine quotient realization and full-support movement give the former; the latter uses the six-plane differential and its auxiliary exact ranks. Finite scalar gate selection is not a sampled ambient-rank argument.
+- **M:** All c at a≥130,b≥a², via exact small gaps, two mixed strips and the uniform penalized old-code bound; inherited M+C branches are labeled in the partition.
+- **O:** The remaining strict formats have 6≤a≤999, c>L, E>2b, b<40000a, b<a² if a≥130 and E>3b in the new third-width regions. This implies b<5,160,000 globally; these are enclosing restrictions, not a declaration that every format inside remains open.
+
+[Proofs, certified ranks and dependency map](2026-12-16/five-rows-and-third-width/PROOF.md).

@@ -1,0 +1,28 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "field": "C",
+  "common": "4<=a<=b<c<(a-1)(b-1); L=a+b-2; R=ceil(abc/(L+c)); E=ab-R",
+  "conclusion": "R genuine affine tangents can span C^(abc); an integer-grid full-rank witness exists in {0,...,2abc}; generic rank equals R",
+  "theorems": [
+    {
+      "region": "a=5",
+      "classification": "M+C",
+      "proof": "FIVE.md and archived regions"
+    },
+    {
+      "region": "a>=9, b>=65, E<=3b",
+      "classification": "M+C",
+      "proof": "HIGHER.md"
+    },
+    {
+      "region": "a=8, b>=78, E<=3b",
+      "classification": "M+C",
+      "proof": "POLES.md"
+    },
+    {
+      "region": "a>=130, b>=a^2",
+      "classification": "M (inherited M+C as cited)",
+      "proof": "AXIS_INTEGRATION.md"
+    }
+  ]
+}
