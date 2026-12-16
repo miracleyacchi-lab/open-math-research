@@ -5909,3 +5909,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave65: guarded SIX scalar-record dominance
 
 [Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave65/README.md). The checked independence and coefficient guards support a common-denominator curve in every scalar-record direction; algebraic dominance follows with a 26-element independent pure-product kernel basis. The scalar-to-core lift and global contact exclusion remain open.
+
+
+### LeanWave66: SIX joint core interpolation and kernel lift
+
+[Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave66/README.md). Verified the simultaneous V0 interpolation on twenty independent core vectors with one shared first-two-row increment, and the kernel decomposition after sewing. Instantiating the common projection P and full geometric hypotheses remains open.
