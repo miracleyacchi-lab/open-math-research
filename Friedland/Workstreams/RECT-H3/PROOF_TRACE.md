@@ -1221,3 +1221,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave64: verified exact residual packet capacities
 
 [Lean sources and logs](2026-12-17/LeanWave64/README.md). EarlyHallGlue51 converts exact divisible residual capacity bounds into the hypotheses of the verified weighted Hall theorem. The cyclic data and tangent realization remain open.
+
+
+### LeanWave65: guarded SIX scalar-record dominance
+
+[Lean sources and logs](2026-12-17/LeanWave65/README.md). The checked independence and coefficient guards support a common-denominator curve in every scalar-record direction; algebraic dominance follows with a 26-element independent pure-product kernel basis. The scalar-to-core lift and global contact exclusion remain open.
