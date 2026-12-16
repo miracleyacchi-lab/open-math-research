@@ -1,0 +1,55 @@
+{
+  "status": "lean-compiler-checked",
+  "field": "Complex",
+  "partition": "rectangular-H3 / strict / a in {25,26} / E=2L+1",
+  "build": {
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "independent_replay": false,
+    "official_acceptance": false
+  },
+  "definitions": {
+    "L": "a+b-2",
+    "expected": "ceil(abc/(L+c))",
+    "deficit": "ab-expected",
+    "grid_upper": "2abc+1"
+  },
+  "theorems": [
+    {
+      "name": "RectangularH3.Wide29.Forest39.Splice.unit26",
+      "parameters": "b c : Nat",
+      "requires": [
+        "Strict 26 b c",
+        "deficit 26 b c = 2*(b+24)+1"
+      ],
+      "conclusion": "GridSpan 26 b c (expected 26 b c)"
+    },
+    {
+      "name": "RectangularH3.Wide29.Forest39.Splice.unit_pair",
+      "parameters": "a b c : Nat",
+      "requires": [
+        "Strict a b c",
+        "25 <= a",
+        "a <= 26",
+        "deficit a b c = 2*L a b+1"
+      ],
+      "conclusion": "GridSpan a b c (expected a b c)"
+    },
+    {
+      "name": "RectangularH3.Wide29.Forest39.Splice.unit_pair_span",
+      "parameters": "a b c : Nat",
+      "requires": [
+        "Strict a b c",
+        "25 <= a",
+        "a <= 26",
+        "deficit a b c = 2*L a b+1"
+      ],
+      "conclusion": "SpanAt a b c"
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

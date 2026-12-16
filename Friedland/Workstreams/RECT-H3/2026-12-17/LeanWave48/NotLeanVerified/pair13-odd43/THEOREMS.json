@@ -1,0 +1,9 @@
+{
+  "finiteCertificate": {"status":"C", "fixedFirstAxis":13, "oddSeedModulus":37, "ordinaryMatrixRows":46, "freeCoordinates":48, "ordinaryRank":46, "prime":65537, "testedModePairs":37, "testedSupplementalPairs":6},
+  "amplification": {"status":"M+C, not Lean", "q":"odd q>=41", "conclusion":"Scaled 13 q (2*q+2) 1 (q-11)"},
+  "terminals": [
+    {"status":"M+C, not Lean", "strict":"13<=a<=b<c<(a-1)*(b-1)", "parameters":"s=a-2; L=b+s; R=ceil(abc/(L+c)); E=ab-R", "hypotheses":"delta>=1; E=2L+delta; a*delta*(2*s+delta)<(4-(a*(2*b-delta)%4))*(2L+delta)", "conclusion":"GridSpan a b c R on grid Fin(2*abc+1)"},
+    {"status":"M+C, not Lean", "strict":"a=13; b>=64; b<c<12*(b-1)", "parameters":"L=b+11; R=ceil(13*b*c/(L+c)); E=13*b-R", "hypotheses":"E=2L+2", "conclusion":"GridSpan 13 b c R on grid Fin(26*b*c+1)"}
+  ],
+  "open": ["Lean proof of finite entrance, widening, and terminals", "independent kernel validation and official checker", "full H3"]
+}
