@@ -1,0 +1,15 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "q*(k+D+3)<3*(2*k+1)",
+   "hypotheses": "k,l,m,D,\u03b4,q natural; D+3\u2264k, 0<\u03b4, k*l=m*(D+2)+\u03b4, q\u22644, q*(m+1+l)\u22643*(2*m+1)",
+   "name": "RectangularH3.Four.PairedArithmetic.disjoint"
+  },
+  {
+   "conclusion": "3*(2*m+1)+min 4 (3*(2*m+1)/c)*(b+2)<3*(4*b)",
+   "hypotheses": "b,c,k,l,m,D,\u03b4 natural, b=k+D+1, c=m+1+l, D+3\u2264k, \u03b4>0, k*l=m*(D+2)+\u03b4, m=b+D",
+   "name": "RectangularH3.Four.PairedArithmetic.floor_disjoint"
+  }
+ ]
+}

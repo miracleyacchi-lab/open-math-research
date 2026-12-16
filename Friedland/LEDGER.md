@@ -5648,3 +5648,10 @@ All numeric-only and unverified geometric residuals remain separate.
 - WordDerivative31 checks the single-word derivative, radial descent and common linear deformation identities. The global inequality and large-first theorem are not claimed.
 
 - The unified early wing theorem `grid_except31` now checks the exact 57-key (11,239 proved of 11,296) reduction within one Lean file. `official_iff_57` retains wing DeficitEnds and the outside wing; not full H3.
+
+### Lean Wave 33
+
+- Wide: sparse charts, exact mixed prices, pure arm_general and two-core composition prove actual tangent realizations under their stated arithmetic hypotheses. The entire wide field and quarter-rate terminal are not asserted.
+- Long: sheared geometry allows q>a when 3 divides q and both budgets hold (c>L). The old gate's failure on a separating infinite family is checked, distinct from any tensor defect. On strict failure, WordMovement31 independently replays a genuine polynomial relation and cH<H(L−M)+rM; universal numerical exclusion not yet proved.
+- Middle and short: checked downward witness projection within a fixed-rank interval and exact official equivalences retaining the 2+3 short keys and three further predicates. The (12,69,70) independent terminal replay is recorded.
+- Axis four: genuine doubled endpoint under two bilinear detection premises and a common third-axis choice. The remaining existence argument is not discharged.

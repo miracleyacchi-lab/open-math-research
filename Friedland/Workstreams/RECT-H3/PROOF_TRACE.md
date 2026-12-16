@@ -1030,3 +1030,10 @@ Four-axis derivative recovery lemma: LeanWave32/Added/Four/FourPairDerivative32.
 Actual single-word derivative identities: LeanWave32/Added/Large/word-derivative-lean.
 
 Unified exact early reduction: LeanWave32/Wing/Middle/winggate31.
+
+### Lean Wave 33 verified increments
+
+[Sources, dependencies and scope](2026-12-16/paper/LeanWave33/Results/README.md).
+Wide price/pure-arm construction, sheared q>a gate, genuine word-movement
+inequality, paired conormal reduction, exact same-rank projection,
+and the integrated 2+3 short residual. Official H3 remains open here.

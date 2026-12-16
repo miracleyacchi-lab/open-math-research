@@ -1,0 +1,20 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "There is s:Fin \u03b4 with reflected s=i.",
+   "hypotheses": "\u03b4<l, i:Fin l and l\u2264i.val+\u03b4",
+   "name": "RectangularH3.Four.PairedPacking.reflected_range"
+  },
+  {
+   "conclusion": "Disjoint injective f,g:Fin \u03b4\u2192Batch m l with a common layer per pair, f s in the tail at position m%l\u22121\u2212s.",
+   "hypotheses": "2*\u03b4\u2264m%l",
+   "name": "RectangularH3.Four.PairedPacking.tail_alloc"
+  },
+  {
+   "conclusion": "Disjoint injective f,g:Fin \u03b4\u2192Batch m l with a common layer per pair, f s in an ordinary layer at position l\u22121\u2212s.",
+   "hypotheses": "\u03b4<l, 2\u2264m/l and (m/l=2 \u2192 2*\u03b4\u2264l)",
+   "name": "RectangularH3.Four.PairedPacking.row_alloc"
+  }
+ ]
+}

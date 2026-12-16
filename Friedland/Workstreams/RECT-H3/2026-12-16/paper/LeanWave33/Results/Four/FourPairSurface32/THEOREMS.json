@@ -1,0 +1,15 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "GridSpan 4 b c (2*m+1)",
+   "hypotheses": "Simultaneous b c m \u03b4 as defined in PairSurface32 and \u03b4\u2264m",
+   "name": "RectangularH3.Four.Jet.simultaneous_grid"
+  },
+  {
+   "conclusion": "\u2200 b c, Strict 4 b c \u2192 GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "For every strict 4,b,c and k,l,m,D,\u03b4 with b=k+D+1, m=b+D, c=m+1+l, expected 4 b c=2*m+1, PairData k l m D \u03b4 and (k+1)*(l+1)+\u03b4\u2264(D+3)*(m+1), the simultaneous witness exists.",
+   "name": "RectangularH3.Four.Jet.all_axes_four"
+  }
+ ]
+}

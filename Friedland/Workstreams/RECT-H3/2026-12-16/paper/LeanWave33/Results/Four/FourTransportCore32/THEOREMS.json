@@ -1,0 +1,20 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "\u2203j:Fin l,shift v j=i",
+   "hypotheses": "v<l and i:Fin l",
+   "name": "RectangularH3.Four.PairedTransport.onto"
+  },
+  {
+   "conclusion": "Tail Z t Y and ((\u2200i,Z(Y i)) \u2192 (\u2200i,Z(X i)))",
+   "hypotheses": "An arbitrary coefficient predicate Z, v<l, Cut q v l s t w, Tail Z s X and Next Z q v w X Y, with definitions in PairTransportCore32",
+   "name": "RectangularH3.Four.PairedTransport.transport"
+  },
+  {
+   "conclusion": "\u2200 j,j\u2264n \u2192 \u2200i,Z(X j i)",
+   "hypotheses": "An arbitrary coefficient predicate Z, v<l, initial tail s(0)=l, n successive Cut and Next conditions, terminal implication Tail Z (s n) (X n) \u2192 \u2200i,Z(X n i)",
+   "name": "RectangularH3.Four.PairedTransport.endpoints"
+  }
+ ]
+}

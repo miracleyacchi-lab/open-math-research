@@ -1,0 +1,1 @@
+Lean 4.33.1: leanchecker -v Zip12_69_70W29Grid. The exit code was zero. The input module source matches checked-Zip12_69_70W29Grid. The surrounding imported modules were previously checked by Lean, not all independently replayed by this terminal-only check. This receipt does not claim official LTS acceptance.

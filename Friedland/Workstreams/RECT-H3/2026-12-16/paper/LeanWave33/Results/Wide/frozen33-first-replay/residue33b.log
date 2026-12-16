@@ -1,0 +1,15 @@
+command ./pack33 WideResidue33 kernel:WideSchedule33 kernel:WideFull33 kernel:WideDetect33
+headroom_kB 5040772
+module WideResidue33
+'RectangularH3.Wide29.residue_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.layers_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.residue_payment' depends on axioms: [propext, Quot.sound]
+rss_kB=2651208 elapsed=21.20
+WideResidue33 checked
+replaying WideSchedule33
+kernel:WideSchedule33 checked
+replaying WideFull33
+kernel:WideFull33 checked
+replaying WideDetect33
+kernel:WideDetect33 checked
+exit 0 seconds 44.48 rss_KiB 2651208

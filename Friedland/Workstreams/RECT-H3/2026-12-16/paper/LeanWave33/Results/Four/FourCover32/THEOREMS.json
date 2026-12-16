@@ -1,0 +1,15 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "There is an r<j with a(r).val\u2264p.val\u2264a(r+1).val.",
+   "hypotheses": "a:Nat\u2192Fin k, a(0).val=0, j positive, p.val\u2264a(j).val",
+   "name": "RectangularH3.Four.PairedTransport.visit"
+  },
+  {
+   "conclusion": "Every coefficient satisfies Z.",
+   "hypotheses": "n>0, v<l, initial/final cuts 0 and k\u22121, initial/final supports l and \u03b4, local Cut, Next and inside implications for every j<n, and final Tail test as specified in PairCover32",
+   "name": "RectangularH3.Four.PairedTransport.all_cells"
+  }
+ ]
+}
