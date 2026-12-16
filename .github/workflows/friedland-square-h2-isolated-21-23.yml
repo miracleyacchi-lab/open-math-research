@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: miracleyacchi-lab/open-math-research
-          ref: ae795614d21451758fb179163d10cffad48a2add
+          ref: 44dbddf41eb36a4b12e120194613c7eb440a88f5
           path: candidate
           persist-credentials: false
       - uses: leanprover/lean-action@v1.7.1
@@ -113,6 +113,12 @@ jobs:
           run-id: 49581066006
           name: square-h2-isolated-21-23-21_23-1
           path: ${{ runner.temp }}/partial_0212
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49599509372
+          name: square-h2-isolated-21-23-21_23-1
+          path: ${{ runner.temp }}/partial_1206
       - name: Resume next-frontier target from original exact receipts
         shell: bash
         run: |
@@ -151,14 +157,16 @@ jobs:
           if test "${{ matrix.case }}" != 12_34; then
             test -f "$RUNNER_TEMP/partial_2218/receipt.json"
             args+=(--reuse-closure "$RUNNER_TEMP/partial_2218")
-            expected=54
+            expected=56
           fi
           args+=(--reuse-closure "$RUNNER_TEMP/partial_0212")
+          test -f "$RUNNER_TEMP/partial_1206/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_1206")
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
           date -u +%FT%TZ > "$RUNNER_TEMP/check-start-utc"
-          timeout --kill-after=15s 1500 lake env "$PY" -B "$FIN/oom_interval_recovery.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+          timeout --kill-after=15s 1500 lake env "$PY" -B "$FIN/oom_interval_recovery_v4.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
       - name: Preserve fresh objects, receipts and failure diagnostics
         if: always()
         shell: bash
