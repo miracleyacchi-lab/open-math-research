@@ -930,3 +930,11 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 [Late geometry checkpoints](2026-12-16/paper/LeanWave24/LateGeometry/README.md): five-residue gap-seven first-axis-4 family and genuine multicolour common-layout bridge. The 42 reflected gates do not yet change the 129-key remainder.
 
 [Middle-lower typed closure](2026-12-16/paper/LeanWave24/MiddleClosure/README.md): all 42 new actual GridSpan proofs and the exact 129→87 remaining equivalence now compile. Previous staged arithmetic and geometric snapshots are retained.
+
+### Lean Wave 25
+
+[Verified scope and replay](2026-12-16/paper/LeanWave25/README.md). Adds all first-axis-11 gap-eight widths, three actual cyclic first-axis-nine witnesses, unbounded Skolem triple designs, and verified geometric chart extensions. Exact ambient and roster status is stated in the final receipts. No submission or official acceptance.
+
+[Exact Wave 25 terminal supplement](2026-12-16/paper/LeanWave25/Addendum/README.md): 42 actual middle-lower GridSpan proofs, 87→45 equivalent named remainder, and short-roster and combinatorial scopes. This does not close the official H3 statement.
+
+[Late checked certificates](2026-12-16/paper/LeanWave25/LateCertificates/README.md) close fifth-gap residue 5 and independently replay the middle 42 exact reduction.

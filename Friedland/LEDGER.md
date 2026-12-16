@@ -5540,3 +5540,11 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Global terminal supplement:** literal (7,70,72;240), (9,63,65;273) and (9,85,88;374) now pass Lean, closing all strict short first axes 4–7 and both odd-width first-axis-9 gap bands. The exact a=9 short list goes 7→5. Literal (10,29,35;141) passes too, closing the first-axis-10 odd gap-six band. [Final receipts](Workstreams/RECT-H3/2026-12-16/paper/LeanWave24/Addendum/README.md).
 - **Late geometry:** fixed a=4, c=b+7, b≥19, b≠20 uses five residues (excludes 4,5 mod 7); middle Color.arrange global layout bridge checked, with no new roster count. [Receipts](Workstreams/RECT-H3/2026-12-16/paper/LeanWave24/LateGeometry/README.md).
 - **Final exact middle terminal:** all 42 additional multicolour ambient GridSpan cases now compile and the exact remaining list is 87, down from 129. This supersedes the arithmetic-only checkpoint count. [Checked reduction](Workstreams/RECT-H3/2026-12-16/paper/LeanWave24/MiddleClosure/README.md).
+
+### 2026-12-16 — Rectangular H3 Lean Wave 25
+
+- **Lean:** first-axis 11 gap eight for every b≥11, verified using both exact GridSpan seeds; tracked short roster 57→55. Three new actual first-axis-nine cyclic GridSpan witnesses.
+- **Lean:** arbitrary Skolem triple designs t=6n+1 and the optimal all-residue rank selector; variable-centre middle tangent chart; first-axis-four flexible donor theorem; moving outside incidence and spark lemmas.
+- **Open:** full official H3 and acceptance. See [verified scopes](Workstreams/RECT-H3/2026-12-16/paper/LeanWave25/README.md) and final receipts for individual roster updates.
+- **Final exact outcomes:** 42 real middle-lower GridSpan instances, 87→45; a=9 named short roster 5→2 and all even short widths; a=10 retained list 29; a=11 gap eight all widths and 57→55. Arbitrary Skolem 6n+1 and Bose 6n+3 design heads reach actual conditional GridSpan. The a=4 top residue closes the former exceptional quotient, including b=20 at c=b+7. [Exact final receipts](Workstreams/RECT-H3/2026-12-16/paper/LeanWave25/Addendum/README.md).
+- **Late checked receipts:** a=4, c=b+7 for every b≥19 except residue 4 mod 7; independent terminal/geometry replay for middle 42 and exact 87→45. [Evidence](Workstreams/RECT-H3/2026-12-16/paper/LeanWave25/LateCertificates/README.md).
