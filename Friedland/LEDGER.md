@@ -5484,3 +5484,10 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Lean verified named routes:** the middle lower union now covers 26,230/26,430 keys, with 200 outside (+91 checked). The middle upper packet yields GridSpan in 206 explicit distinct strict triples, not the entire branch.
 - **Lean verified general constructions:** four-row long gaps at the precise multi-slot residue and budget gates; width-free divisible first-remainder improvement; conditional simultaneous owner specialization and projective NoList-to-literal-local-rank. A windowed finite-checking lemma permits smaller third-coordinate arithmetical checks.
 - **Open:** official H3 and official checker; residual short specifications, remaining near/long geometric coverage and finite obligations. [Checked code and scope](Workstreams/RECT-H3/2026-12-16/paper/LeanWave18/README.md), [proof archive](LeanArchive/2026-12-16/Wave18/README.md).
+
+### 2026-12-16 — Rectangular H3 Lean Wave 19
+
+- **Verified in Lean:** the literal (9,18,19;70) witness and the literal (10,12,18;57) witness. The latter gives all even b≥10 at a=10,c=b+6.
+- **Reusable verified reductions:** actual periodic centered-column scheduling, modular-to-characteristic-zero uneliminated rank lifting with simultaneous principal-open selection, and smaller packed donor/owner arithmetic checks.
+- **Partial only:** (8,33,34) at 60/141 certified quotient rows; (13,13,30) has all arithmetic row modules but no terminal grid assembly. Neither is counted as a terminal proof.
+- **Open:** a complete Lean proof of strict H3 and official checker verification; no final theorem claimed from the partial finite packets. [Proof files and verification scope](Workstreams/RECT-H3/2026-12-16/paper/LeanWave19/README.md).

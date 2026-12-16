@@ -1,0 +1,5 @@
+# First actual owner window checks on the (7,39,40) radial factors
+
+GF3Wide73940Owner12C1 replays exactly the two old sparse-arm shards and three old flat-concatenation shards for zero-based owner 12, using the new memory-bounded window checkers. The module compiled with the per-process Lean memory cap at 850 MiB. Owner12WindowLanding derives the scalar equations on actual data: arm rows 200–272 and concatenated rows 0–119. These are partial verified owner checks: they do not discharge the owner's inverse/pivot or a donor block.
+
+Compile with Lean 4.33.1 and the existing published import roots. Build parent windows-all before this archive. This is an alternative source for the old unverified module GF3Wide73940Owner12C1, with the same packed data, so place this directory ahead of the old root in LEAN_PATH; do not import both variants at once. Use one Lean command per file as reported in ORDER and 850 MiB for the numerical file with -j1 and -DwarningAsError=true. Standard-only axiom output is recorded for the scalar landing theorem.

@@ -1,0 +1,30 @@
+{
+ "PackedDigit": {
+  "closure": "2edc944a555d6803a89691837151d3af3a58941515a68d5184d02479aa79dd45",
+  "deps": [
+   "Init.Data.Nat.Bitwise.Lemmas",
+   "Lean.Elab.Tactic.Omega"
+  ],
+  "source": "6d899f6ccc91cd72ccf9f0ded303fd8e687c301d1636d2669dc3478dfe8a8e79"
+ },
+ "PackedGF2": {
+  "closure": "76a2a91830d27a7a68de958abd7cbef41c400612b1b4ec7d217b39490afae3e3",
+  "deps": [],
+  "source": "885fb7f1e0204f37ad6c28d0ee0fbd6660225616ec287314350953ee93d1530c"
+ },
+ "PackedLaneDirect19": {
+  "closure": "b8fd0fa1e4af12f6cf99ca29982392fa206f08f2f8425aa91887521536b06d67",
+  "deps": [
+   "PackedLaneFold18"
+  ],
+  "source": "a4120bfcae89204290085f1ccb55e295b487f04ebedb4910f1f141e14062183f"
+ },
+ "PackedLaneFold18": {
+  "closure": "8985ceaf6f267b4d0ef078f134641aa8becae2be52772a6e06d5f82e4f633577",
+  "deps": [
+   "PackedDigit",
+   "PackedGF2"
+  ],
+  "source": "88f5bbbc880468d44694bcfe467835472f6aaedb9aa513683366c498950be8c0"
+ }
+}

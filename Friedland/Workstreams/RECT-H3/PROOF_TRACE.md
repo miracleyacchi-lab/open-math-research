@@ -884,3 +884,7 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 ### Lean Wave 18
 
 [Verified scopes and replays](2026-12-16/paper/LeanWave18/README.md). The newest exact-equivalent residual interface is in Integration/Wave18Final.lean (see Wave18Narrow.lean for the separate margin filter). It uses one unclosed eight-row seed and the filtered infinite short-seed predicate and the trimmed ten-row list above first axis 12, with the named checked gates removed from the long and near obligations. The conditional geometric bridges do not themselves discharge the remaining original hypotheses. No official submission or checker pass.
+
+### Lean Wave 19
+
+[Checked increments and remaining conditions](2026-12-16/paper/LeanWave19/README.md). Adds verified literal widths 9×18×19 and 10×12×18 (the latter propagates to an unbounded even-width class); verifies reusable packed-check and upper exceptional-column construction tools. Preserve the fixed Wave18 exact residual theorem.

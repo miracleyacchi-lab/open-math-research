@@ -1,0 +1,4 @@
+PencilHeadCuts is a verified core-Lean index-pairing module. It imports only Lean.Elab.Tactic.Omega. Recompile with:
+    lean -M1500 -j1 -DwarningAsError=true --root=. -o PencilHeadCuts.olean PencilHeadCuts.lean
+    LEAN_PATH=. leanchecker -v PencilHeadCuts
+The compiled module proves that deleting head 0 or head 2s from Fin (2s+1) leaves the displayed pairs (2j,2j+1) or (2j+1,2j+2), with distinct endpoints. Its compile and axiom audit passed. Independent replay is only claimed if a successful separate verified receipt is included. This is useful preparatory combinatorics, not a GridSpan theorem. The corresponding actual matrix and geometry modules are separate unverified drafts. Do not simultaneously import PencilHeadCuts and PencilPairsLocal until their duplicate definitions have been consolidated.
