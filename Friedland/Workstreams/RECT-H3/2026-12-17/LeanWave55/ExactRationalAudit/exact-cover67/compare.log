@@ -1,0 +1,8 @@
+Rationalized division sites: 142
+PASS: construction endpoint groups 395
+Original: 1439 leaves with nested subdivisions [('Q_split', 396), ('empty', 88), ('folded', 30), ('low_split', 5), ('mixed', 402), ('mixedL', 104), ('submersion', 252), ('wide', 162)]
+Original expanded: 7384 [('empty', 617), ('folded', 30), ('mixed', 834), ('mixedL', 104), ('submersion', 2578), ('wide', 3221)]
+Replacement of 104 mixedL: cuts [('Q', 62), ('a', 42)] outputs [('empty', 5), ('mixed', 137), ('wide', 66)]
+Replacement of 396 Q_split: number of children [(2, 391), (3, 4), (4, 1)]
+Revised expanded: 1950 [('empty', 93), ('folded', 30), ('mixed', 780), ('submersion', 568), ('wide', 479)]
+PASS: no revised leaf uses mixedL. Arithmetic cover check only; no geometric proof or Lean check.

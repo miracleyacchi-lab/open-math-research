@@ -1,0 +1,9 @@
+# FORTYEIGHT residual routing in Lean
+
+**M.** In RectangularH3.FortyEight.Route65 the theorem `covered` proves that every input meeting its explicit residual assumptions reaches a nonempty leaf of one of three types in a fixed tree. For every axis and layer 48 ≤ a ≤ 64, 1 ≤ s ≤ 31, the trees are checked by definitional reduction using Lean's own kernel (`decide +kernel`), not compiled native evaluation. Some boxes cover multiple adjacent parts of the binary split, so 741 distinct records are used at 774 leaves.
+
+The leaf geometry is as in the preceding arithmetic certificate slim-cover64/boxes.tsv, SHA256 b0fadde7d6c9a3597f1df0e0b1d41a82acf825ae9017775f800b2b163b1b37ad. Direct Lean coverage does not depend on that external file at compile time. Aspect intervals are closed, ratios open-left and closed-right. Here 32 and 80 are the respective common denominators. The precondition Ec≤RL follows from the critical ceiling and E+R=ab. At the root, 3b<E, E>floor(E/L)L and L≤c imply 1≤floor(E/L)≤31 using a≤64. For each empty tag the checker requires either X≥2 and Q≤2, impossible since E>3b, or X≥4 and 7Q>3a, impossible since b<3(c−L), L≥b and Ec≤RL. Thus even the void-tag elimination is symbolic rather than a sampled tensor computation.
+
+**O.** No geometric implication of any of the other three tags is assumed by the routing theorem or proved in this packet. The terminal does not assert an unconditional H3 or an entire PaperInputs field. It does not use the folded or mixedL exit.
+
+With Lean 4.33.1 and the pinned Coverage.lean on LEAN_PATH, check SHA256SUMS and INPUT_SHA256 and build in ORDER. Use `lean -j1 -M3130 -DwarningAsError=true --root=. -o "$m.olean" "$m.lean"`, followed by `leanchecker -v "$m"` with the resulting oleans on LEAN_PATH. This module replay is against built imports; not a fresh external kernel audit or an official checker result.

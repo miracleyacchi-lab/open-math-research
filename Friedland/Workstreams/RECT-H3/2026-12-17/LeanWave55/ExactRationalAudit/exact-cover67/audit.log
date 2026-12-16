@@ -1,0 +1,27 @@
+One-line patch SHA256 (resulting source): 48f766f167fbf5fa3ee6b2feef32c4eee2727d04c834bbaf7c971955aa9e0c0a
+direct cases 741 explicit comparison results 173449
+float origins (source line: cases) [(73, 520)]
+float and changed value counts [('H', 19), ('H_different', 19), ('M', 33), ('M_different', 33), ('T', 19), ('T_different', 19), ('beta', 337), ('cost', 19), ('cost_different', 19), ('floating', 520), ('mixed_final', 19), ('rho', 19), ('rho_different', 19), ('right', 19), ('right_different', 19), ('submersion_final', 14)]
+tag changes 0 explicit comparison trace changes 0
+all recorded absolute errors < 10^-8: True
+one-line patch: all observed division results rational; same comparison traces and tags as exact
+Rationalized division sites: 142
+PASS: construction endpoint groups 395
+Original: 1439 leaves with nested subdivisions [('Q_split', 396), ('empty', 88), ('folded', 30), ('low_split', 5), ('mixed', 402), ('mixedL', 104), ('submersion', 252), ('wide', 162)]
+Original expanded: 7384 [('empty', 617), ('folded', 30), ('mixed', 834), ('mixedL', 104), ('submersion', 2578), ('wide', 3221)]
+Replacement of 104 mixedL: cuts [('Q', 62), ('a', 42)] outputs [('empty', 5), ('mixed', 137), ('wide', 66)]
+Replacement of 396 Q_split: number of children [(2, 391), (3, 4), (4, 1)]
+Revised expanded: 1950 [('empty', 93), ('folded', 30), ('mixed', 780), ('submersion', 568), ('wide', 479)]
+PASS: no revised leaf uses mixedL. Arithmetic cover check only; no geometric proof or Lean check.
+expanded cases 7384 explicit comparison results 729162
+float origins (source line: cases) [(73, 3364)]
+float and changed value counts [('H', 19), ('H_different', 19), ('M', 35), ('M_different', 35), ('T', 19), ('T_different', 19), ('beta', 697), ('cost', 19), ('cost_different', 19), ('floating', 3364), ('mixed_final', 19), ('rho', 19), ('rho_different', 19), ('right', 19), ('right_different', 19), ('submersion_final', 16)]
+tag changes 0 explicit comparison trace changes 0
+all recorded absolute errors < 10^-8: True
+one-line patch: all observed division results rational; same comparison traces and tags as exact
+first compression cases 1950 explicit comparison results 416331
+float origins (source line: cases) [(73, 1314)]
+float and changed value counts [('H', 19), ('H_different', 19), ('M', 35), ('M_different', 35), ('T', 19), ('T_different', 19), ('beta', 696), ('cost', 19), ('cost_different', 19), ('floating', 1314), ('mixed_final', 19), ('rho', 19), ('rho_different', 19), ('right', 19), ('right_different', 19), ('submersion_final', 16)]
+tag changes 0 explicit comparison trace changes 0
+all recorded absolute errors < 10^-8: True
+one-line patch: all observed division results rational; same comparison traces and tags as exact

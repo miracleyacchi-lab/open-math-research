@@ -1,0 +1,11 @@
+--- a/Friedland/Workstreams/RECT-H3/2026-12-16/fortyeight-and-hall-windows/fortyeight.py
++++ b/Friedland/Workstreams/RECT-H3/2026-12-16/fortyeight-and-hall-windows/fortyeight.py
+@@ -70,7 +70,7 @@
+     if high>low: tau=min(tau,F(2*low,low+1))
+     tau-=1/base
+     k=floor(rows/high)
+-    return (k/max(min(2,hi/low+1/base),tau),tau) if k>=2 and tau>1 else (F(0),F(1))
++    return (F(k)/max(min(2,hi/low+1/base),tau),tau) if k>=2 and tau>1 else (F(0),F(1))
+ 
+ def projected(C,Y,gamma,block,a):
+     # n/m >= 1 - M/m; gamma <= L/B. Each successful upper test
