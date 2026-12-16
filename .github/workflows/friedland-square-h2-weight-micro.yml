@@ -17,8 +17,8 @@ jobs:
       matrix:
         include:
           - case: '23_23'
-            ref: e381b433c8d925249ba8a3a6f4e22cf808f1852c
-            driver: oom_interval_recovery_v6.py
+            ref: aa6e99256a91ca28d6296ee561de442bce468512
+            driver: oom_interval_recovery_v7.py
     steps:
       - uses: actions/checkout@v4
         with:
@@ -141,6 +141,12 @@ jobs:
           run-id: 49718121121
           name: square-h2-exact-resume-23_23-1
           path: ${{ runner.temp }}/partial_1403
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49723452122
+          name: square-h2-exact-resume-23_23-1
+          path: ${{ runner.temp }}/partial_1428
       - name: Resume only unfinished modules with the original source pin
         shell: bash
         run: |
@@ -154,7 +160,7 @@ jobs:
           sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
           args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot" --reuse-closure "$RUNNER_TEMP/group5")
           args+=(--reuse-closure "$RUNNER_TEMP/micro_previous" --reuse-closure "$RUNNER_TEMP/layout_previous" --reuse-closure "$RUNNER_TEMP/exact_previous" --reuse-closure "$RUNNER_TEMP/latest_partial" --reuse-closure "$RUNNER_TEMP/partial_1721" --reuse-closure "$RUNNER_TEMP/partial_2218" --reuse-closure "$RUNNER_TEMP/partial_2353" --reuse-closure "$RUNNER_TEMP/partial_0048" --reuse-closure "$RUNNER_TEMP/partial_0114")
-          expected=44
+          expected=46
           for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
@@ -166,6 +172,8 @@ jobs:
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1322")
           test -f "$RUNNER_TEMP/partial_1403/receipt.json"
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1403")
+          test -f "$RUNNER_TEMP/partial_1428/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_1428")
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
