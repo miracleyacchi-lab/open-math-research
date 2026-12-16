@@ -1,0 +1,133 @@
+name: Square H2 selected replay staging dry run
+on:
+  push:
+    branches: [friedland-square-h2-weight-micro-20261215]
+    paths: ['.github/workflows/friedland-square-h2-stage-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0b81b8b6517b71f60573ec4e99a376062d0e94d1
+          persist-credentials: false
+      - name: Fetch immutable artifact candidates and verify exact digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          REC=Friedland/Lean/H2Integration/records/integration
+          INV="$REC/square_checkpoint_inventory_20261216_2240JST.json"
+          echo "2b2f7c8bf9d32e8e06da570ba29ec0625e4a91c16ffb4d92cc411e30bab0a891  $INV" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/replay-zips" "$RUNNER_TEMP/replay-report"
+          python3 - "$INV" "$RUNNER_TEMP/replay-zips" "$RUNNER_TEMP/replay-report" <<'PY'
+          import concurrent.futures,hashlib,json,os,pathlib,re,shutil,subprocess,sys
+          inv,root,out=map(pathlib.Path,sys.argv[1:])
+          doc=json.loads(inv.read_text())
+          entries=doc["artifacts"]+[doc["source_preflight"]]
+          assert len(entries)==153 and len({v["id"] for v in entries})==153
+          assert os.environ["GITHUB_REPOSITORY"]=="miracleyacchi-lab/open-math-research"
+          assert os.environ["GITHUB_API_URL"]=="https://api.github.com"
+          def download(v):
+              i=v["id"]; digest=v["sha256"]
+              assert isinstance(i,int) and i>0 and re.fullmatch(r"[0-9a-f]{64}",digest)
+              p=root/f"{i}.zip"; part=root/f"{i}.partial"
+              if shutil.disk_usage(root).free < 2*1024**3:
+                  return {"id":i,"ok":False,"error":"disk reserve"}
+              # curl strips Authorization on cross-host redirects unless
+              # --location-trusted is requested. Never use that option.
+              cmd=["curl","--fail","--silent","--show-error","--location",
+                   "--retry","2","--retry-delay","3","--max-time","300",
+                   "--max-filesize",str(512*1024**2),
+                   "-H","Authorization: Bearer "+os.environ["GH_TOKEN"],
+                   "-H","Accept: application/vnd.github+json",
+                   "--output",str(part),
+                   f'https://api.github.com/repos/{os.environ["GITHUB_REPOSITORY"]}/actions/artifacts/{i}/zip']
+              try:
+                  r=subprocess.run(cmd,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                  if r.returncode:return {"id":i,"ok":False,"error":f"curl exit {r.returncode}"}
+                  with part.open("rb") as f:actual=hashlib.file_digest(f,"sha256").hexdigest()
+                  if actual!=digest:return {"id":i,"ok":False,"error":"digest mismatch","actual":actual}
+                  part.replace(p)
+                  return {"id":i,"ok":True,"bytes":p.stat().st_size,"sha256":actual}
+              finally:
+                  part.unlink(missing_ok=True)
+          results=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              for r in pool.map(download,entries):
+                  results.append(r)
+                  print(r,flush=True)
+                  (out/"downloads.json").write_text(json.dumps(results,indent=2)+"\n")
+          print("Verified downloads:",sum(r["ok"] for r in results),"/",len(results),flush=True)
+          PY
+      - name: Audit dependency-matched replay coverage without Lean compilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=Friedland/Lean/H2Integration
+          echo "af9ea7d9f597607edf227714e75d08806d3c4445ed2ad62982fbfe5b336081ae  $ROOT/finite/audit_final_replay_inputs.py" | sha256sum -c -
+          python3 -B "$ROOT/finite/audit_final_replay_inputs.py" \
+            --source-zip "$RUNNER_TEMP/replay-zips/17002191079.zip" \
+            --inventory "$ROOT/records/integration/square_checkpoint_inventory_20261216_2240JST.json" \
+            --archives "$RUNNER_TEMP/replay-zips" \
+            --report "$RUNNER_TEMP/replay-report/replay.json" --report-only
+      - name: Verify newly accepted pins and exact remaining frontier
+        shell: bash
+        run: |
+          set -euo pipefail
+          DELTA=Friedland/Lean/H2Integration/records/integration/frontier_checked_source_delta_20261216_2240JST.tsv
+          echo "0c571a75e9aa99a5f49e0cc1cad0a21bd3a7d929b951e6e389ab58c172c3db05  $DELTA" | sha256sum -c -
+          python3 - "$DELTA" "$RUNNER_TEMP/replay-zips/17002191079.zip" "$RUNNER_TEMP/replay-report/replay.json" <<'PY'
+          import json,pathlib,sys,zipfile
+          delta,src,rep=map(pathlib.Path,sys.argv[1:])
+          pins=dict(line.split("\t") for line in delta.read_text().splitlines())
+          with zipfile.ZipFile(src) as z:source=json.loads(z.read("source_receipt.json"))
+          r=json.loads(rep.read_text())
+          assert len(pins)==722 and all(source["closure"][k]==v for k,v in pins.items())
+          assert not r["absent_artifacts"] and r["present_archives"]==152
+          assert r["source_closure_modules"]==15032
+          assert set(pins)<=r["chosen_artifact"].keys()
+          assert r["dependency_hash_closed_modules"]==11816,r["dependency_hash_closed_modules"]
+          missing=set(r["missing_modules"])
+          assert len(missing)==3216
+          assert {"SquareAssembly","ReviewSquare"}<=missing
+          import re
+          assert all(n in {"SquareAssembly","ReviewSquare"} or re.match(r"SeedGroup(?:0|2|6)(?:Part|$)",n) for n in missing),sorted(missing)[:20]
+          print("Exact remaining frontier: three cases and two endpoints; previous sources preserved")
+          PY
+      - name: Stage the exact selected previously verified objects without Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=Friedland/Lean/H2Integration
+          echo "b57d57510ce50bfa33bd5031c2840250a1485818a29c30272437026f7791169d  $ROOT/finite/stage_square_replay.py" | sha256sum -c -
+          python3 -B "$ROOT/finite/stage_square_replay.py" \
+            --source-zip "$RUNNER_TEMP/replay-zips/17002191079.zip" \
+            --inventory "$ROOT/records/integration/square_checkpoint_inventory_20261216_2240JST.json" \
+            --replay-json "$RUNNER_TEMP/replay-report/replay.json" \
+            --archives "$RUNNER_TEMP/replay-zips" \
+            --output "$RUNNER_TEMP/staged-replay" --allow-partial-test 2>&1 | tee "$RUNNER_TEMP/replay-report/staging.log"
+          cp "$RUNNER_TEMP/staged-replay/stage_receipt.json" "$RUNNER_TEMP/replay-report/stage_receipt.json"
+          cp "$RUNNER_TEMP/staged-replay/selected_olean_hashes.json" "$RUNNER_TEMP/replay-report/selected_olean_hashes.json"
+          python3 - "$RUNNER_TEMP/replay-report/stage_receipt.json" <<'PY'
+          import json,sys
+          s=json.load(open(sys.argv[1]))
+          assert s["status"]=="STAGED_PARTIAL_ONLY"
+          assert s["selected_modules"]==11816 and s["remaining_modules"]==3216
+          assert s["greedy_selection_matches"] and not s["compile_performed"]
+          print("Staging dry run PASS; no final proof acceptance.")
+          PY
+          df -h "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-staged-replay-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/replay-report/
+          if-no-files-found: error
+          retention-days: 30
