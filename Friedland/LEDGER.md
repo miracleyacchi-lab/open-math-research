@@ -5889,3 +5889,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave61: verified weighted Hall transport
 
 [Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave61/README.md). EarlyTransportHall46 now compiles: weighted Hall constraints imply a bijection on actual unit labels. The paper-specific capacity inputs and tangent realization remain open.
+
+
+### LeanWave62: literal SIX deformation equations
+
+[Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave62/README.md). Rows64 and Polynomial64 verify the literal rank-one factor motion and identify the exact joint equation, including its invertible linear part. Solving it on a common chart and global contact exclusion remain open.
