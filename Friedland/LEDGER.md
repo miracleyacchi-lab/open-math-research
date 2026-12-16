@@ -5829,3 +5829,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave49: six-row geometric transfer closure
 
 [Lean sources, exact scope and verification](Workstreams/RECT-H3/2026-12-17/LeanWave49/README.md). The numerical six-row transport alternatives are realized by actual simultaneous tangent-space constructions and yield exact GridSpan on the stated unbounded bands. Full H3 remains open in Lean.
+
+
+### PaperRoute50: paper-first formalization map
+
+[Six workstreams mapped to all 13 exact Lean fields](Workstreams/RECT-H3/2026-12-17/PaperRoute50/README.md). The fixed paper dependencies, the checked official upstream carveouts, and partial local witnesses are tracked separately. This mapping is not a new Lean proof or a claim of full H3 closure.
