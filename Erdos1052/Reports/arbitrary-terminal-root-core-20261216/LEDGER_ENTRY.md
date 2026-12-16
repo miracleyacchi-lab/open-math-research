@@ -1,0 +1,3 @@
+# Ledger entry — 2026-12-16 JST — arbitrary terminal roots / exact Fermat deletion
+
+M/C/O. For k>=2 true roots with root-specific defects <=B, alpha=1-1/k, binary a<log2(4B-1)/alpha or five e<((1+alpha)/alpha^2)log5 B+(log5 2)/alpha. Literal H2 Fermat-prime source deletion preserves every official filter, X and Y, and decreases a by exactly one. Further 17 prime divisors of the dyadic index t forbidden, plus even t, using exact modular and Pocklington certificates (check.py PASS). No unconditional X/a upper bound; condition of multiple small defects not established. No Lean or official submission. See PROOF.md. Additive immutable ledger entry.
