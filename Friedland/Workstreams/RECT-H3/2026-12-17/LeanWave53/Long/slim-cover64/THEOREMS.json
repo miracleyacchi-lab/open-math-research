@@ -1,0 +1,21 @@
+{
+  "scope": "FORTYEIGHT residual boxes, arithmetic only",
+  "source": "58927f725f961e631b70391e5c009c50cb93fe14",
+  "C": {
+    "domain": "48<=a<=64 and 1<=s<=31 integers, 1<=X<=400 and s<Q<=s+1 real",
+    "closed_aspect_segments_checked": 3736,
+    "axis_layer_pairs": 527,
+    "original_expanded_rows": 7384,
+    "rows": 741,
+    "counts": {"mixed":301,"submersion":250,"wide":180,"empty":10,"mixedL":0,"folded":0}
+  },
+  "M": {
+    "implication_assumptions": [
+      "strict H3, 48<=a<=64, b<400a, c>L=a+b-2, E=ab-ceil(abc/(L+c))>3b",
+      "Q=E/L, X=b/a, s=floor(Q), 2s+1<=a, 0<E-sL<L-s(s+1)",
+      "4a<=b implies b<3(c-L)"
+    ],
+    "conclusion": "The parameters lie in a checked row not discarded by the empty test. Only the ordinary mixed, submersion and wide implications are needed in this residual comparison."
+  },
+  "O": "Earlier reductions, soundness of the geometric exits and Lean verification do not follow from the arithmetic certificate."
+}

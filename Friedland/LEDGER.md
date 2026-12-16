@@ -5844,3 +5844,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave52: six-row proof closure replay and exact coverage simplification
 
 [Replay program, results, and exact coverage audit](Workstreams/RECT-H3/2026-12-17/LeanWave52/README.md). Seven six-row terminals and their 2,089 used project declarations replayed, and the paper’s strict b≥31, c≥2b, E≥2b branch now compiles. The separate FORTYEIGHT partition simplification is exact calculation, not Lean coverage. Full H3 remains open in Lean.
+
+
+### LeanWave53: first-layer terminal and paper components
+
+[Lean sources and exact verification scopes](Workstreams/RECT-H3/2026-12-17/LeanWave53/README.md). Checked wide first-layer tangent witnesses, CENTERED integer-load lemmas, and MARKED shared-record linear lemmas. The compressed FORTYEIGHT coverage remains exact computation only. Full H3 remains open in Lean.
