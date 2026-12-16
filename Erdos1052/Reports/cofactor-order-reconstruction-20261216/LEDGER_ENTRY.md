@@ -1,0 +1,3 @@
+# Ledger entry — 2026-12-16 JST — cofactor-order reconstruction
+
+M/C/O. Exact dichotomy for M=(b^E+1)/p>2: E=ord_M(b)/2, or E=G r^j, M=b^(G r^(j-1))+1, prime quotient p. For five-root defect d<=B, full-order distinct exponents e<=N number at most B(1+floor(sqrt(N log_5 B))); deficient j>=2 bounded by (log_5(B-2))^2, j=1 singleton unresolved. Dominant root complement charge < log_5 d+sqrt(e log_5 d), other defects exponentially large for bounded d; binary complement including direct 5-charge <3+log_2 d. Supplemental reserved-label congruences. 176 exact arithmetic controls and known fifth-UPN checks pass. No global absolute X/a/e bound, no Lean/official submission. Time-limited prefix exploration not a certificate. See PROOF.md. Additive immutable entry.
