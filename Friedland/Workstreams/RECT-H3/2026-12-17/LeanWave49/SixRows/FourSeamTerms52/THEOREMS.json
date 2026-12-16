@@ -1,0 +1,29 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.edgebill",
+   "signature": "theorem edgebill (h\u2080 : 1\u2264K) (h\u2081 : 1\u2264l) :\n    (K-1)*(l-1)+K+l=K*l+1",
+   "source": "SeamTerms52.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.basebill",
+   "signature": "theorem basebill (hb : b=K+D) (hm : m=b+D) (hc : c=m+l)\n    (he : 2*b*c=m*(b+c+4)+u) : K*l=(D+4)*m+u",
+   "source": "SeamTerms52.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.one",
+   "signature": "theorem one (hD : 1\u2264D) (hk : D+3\u2264K) (hb : b=K+D) (hm : m=b+D)\n    (hc : c=m+l) (hl : D+4\u2264l) (hm' : l+3\u2264m)\n    (he : 2*b*c=m*(b+c+4)+u) (head : K+l\u22645*D+6)\n    (h\u2080 : K<4*D+u) (h\u2081 : u\u22643*D+5) (h\u2082 : u\u2264K+D)\n    (h\u2083 : u+D+1\u2264K+l) (h\u2084 : 3<D+u) :\n    Terms b c m K D l K D m l 3 1",
+   "source": "SeamTerms52.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.two",
+   "signature": "theorem two (hD : 1\u2264D) (hk : D+4\u2264K) (hb : b=K+D) (hm : m=b+D)\n    (hc : c=m+l) (hl : D+5\u2264l) (hm' : l+3\u2264m)\n    (he : 2*b*c=m*(b+c+4)+u) (head : K+l\u22645*D+6)\n    (h\u2080 : 2*K+3<D+u) (h\u2081 : u\u2264K+l+2*D+3) (h\u2082 : u\u2264m+2*D+6)\n    (h\u2083 : u+2*D+1\u2264K+l+m) (h\u2084 : l+2<D+u) :\n    Terms b c m K D l (K-1) (D+1) (m+1) (l-1) 2 3",
+   "source": "SeamTerms52.lean"
+  }
+ ]
+}

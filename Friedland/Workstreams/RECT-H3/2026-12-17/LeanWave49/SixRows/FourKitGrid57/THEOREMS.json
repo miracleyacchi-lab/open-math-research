@@ -1,0 +1,113 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.sees",
+   "signature": "theorem sees {T : Vec r} {D : Rate m} {S : Finset (Fin h)} {E : Rate h}\n    {y : Team m b} {Y : Team r b} {B : Team h b}\n    {z : Team m c} {W : Team r c} {Z : Team h c}\n    (H : Law T D S E y Y B z W Z) (hm : 0<m) : Sees y",
+   "source": "KitRecover57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.own_rows",
+   "signature": "theorem own_rows (ht : Function.Injective t) (hp : Sees y) (i : Fin m) (v : Vec b) :\n    F A v (Z i)=0 \u2227 F B v (Z i)=0",
+   "source": "KitRecover57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.radial_rows",
+   "signature": "theorem radial_rows (r : Fin c) (i : Fin m) :\n    read (y i) (form F A pAxis r)+t i*read (y i) (form F B pAxis r)=0",
+   "source": "KitRecover57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.read_off",
+   "signature": "theorem read_off (h : form F A pAxis=0) (v : Vec b) (w : Vec c) : F A v w=0",
+   "source": "KitRecover57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.recovered",
+   "signature": "theorem recovered (hm : 0<m) (hn : 0<n) (hh : 0<h)\n    (he : e\u22600) (h\u03b4 : \u03b4\u22600) (hf : f\u22600) (h\u03b3 : \u03b3\u22600)\n    (hA : LowA q \u03c1 p y Z 0) (hB : LowB q \u03c1 p y Z 0 0) (hH : High q p y Z 1)\n    (hC : Ready q \u03c1 p y Z e \u03b4 f \u03b3) (hS : Level q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 F)\n    (v : Vec b) (w : Vec c) :\n    (F A\u2080 v w=0 \u2227 F A\u2081 v w=0) \u2227 (F B\u2080 v w=0 \u2227 F B\u2081 v w=0) \u2227\n    (F H\u2080 v w=0 \u2227 F H\u2081 v w=0)",
+   "source": "KitRecover57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.at_rest",
+   "signature": "theorem at_rest (h\u2080 : charge q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 0 F=0) :\n    Level q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 F",
+   "source": "KitTilt57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.on_tilt",
+   "signature": "theorem on_tilt (h\u03b7 : \u03b7\u22600) (ht : Tilted q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 \u03b7 F) :\n    charge q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 \u03b7 F=0",
+   "source": "KitTilt57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.charge_affine",
+   "signature": "theorem charge_affine :\n    charge q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 0 F+\n    \u03b7 \u2022 ((charge q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 1-\n      charge q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 0) F)=\n    charge q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 \u03b7 F",
+   "source": "KitTilt57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.both_jets",
+   "signature": "theorem both_jets\n    (H : \u2200 G : Cube a b c,Level q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 G \u2192 G=0) :\n    \u2203 \u03b7 : \u2102,\u03b7\u22600 \u2227 \u2200 G : Cube a b c,Tilted q \u03c1 p y Z e \u03b4 f \u03b3 A\u2080 A\u2081 B\u2080 B\u2081 H\u2080 H\u2081 \u03b7 G \u2192 G=0",
+   "source": "KitTilt57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.discharge",
+   "signature": "theorem discharge (hm : 0<m) (hn : 0<n) (hh : 0<h) (hA : LowA q \u03c1 p y Z 0)\n    (hB : LowB q \u03c1 p y Z 0 0) (hH : High q p y Z 1) : GridSpan 6 b c (m+(n+h))",
+   "source": "KitTilt57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.relax",
+   "signature": "theorem relax (P : Terms b c m K D l k d n j s t) :\n    Relaxed b c m K D l k d n j s t",
+   "source": "KitGrid57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.draft",
+   "signature": "theorem draft (P : Relaxed b c m K D l k d n j s t) :\n    \u2203 q : Scheme m n (m+1), Raw q b l j s t",
+   "source": "KitGrid57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.relaxed_grid",
+   "signature": "theorem relaxed_grid (P : Relaxed b c m K D l k d n j s t) :\n    GridSpan 6 b c (m+(n+(m+1)))",
+   "source": "KitGrid57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.terms_grid",
+   "signature": "theorem terms_grid (P : Terms b c m K D l k d n j s t) :\n    GridSpan 6 b c (m+(n+(m+1)))",
+   "source": "KitGrid57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.kit_to_grid",
+   "signature": "theorem kit_to_grid (hk : Kit b c) : GridSpan 6 b c (expected 6 b c)",
+   "source": "KitGrid57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.signed_grid",
+   "signature": "theorem signed_grid (hs : Strict 6 b c) (hw : Width b j)\n    (he : (deficit 6 b c : \u2124)=2*b+j) :\n    GridSpan 6 b c (expected 6 b c)",
+   "source": "KitGrid57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.six_one",
+   "signature": "theorem six_one (hs : Strict 6 b c) (hb : 27\u2264b) (he : deficit 6 b c=2*b+1) :\n    GridSpan 6 b c (expected 6 b c)",
+   "source": "KitGrid57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.six_seam",
+   "signature": "theorem six_seam (hs : Strict 6 b c) (hb : 34\u2264b)\n    (h\u2080 : 2*b\u2264deficit 6 b c) (h\u2081 : deficit 6 b c\u22642*L 6 b) :\n    GridSpan 6 b c (expected 6 b c)",
+   "source": "KitGrid57.lean"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.synth_exists",
+   "signature": "theorem synth_exists (hl : l\u2264m) :\n    \u2203 x : Fin m \u2192 Vec l, Function.Surjective (synth x)",
+   "source": "SplitSpine42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.withBody_eq",
+   "signature": "theorem withBody_eq : Body \u03c1 T V z y Y B Z \u2194\n    \u2200 v,withBody \u03c1 T V z y Y B Z v=0 \u2192 v=0",
+   "source": "SplitSpine42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.reinforce",
+   "signature": "theorem reinforce (e : Fin b \u2243 Fin s \u2295 Fin n) (hl : l\u2264m)\n    (h : Body \u03c1 T V z y Y B Z) :\n    \u2203 z' B', Body \u03c1 T V z' y Y B' Z \u2227\n      Function.Surjective (synth z') \u2227\n      Submodule.span \u2102 (Set.range (fun i => B' (baseLabel \u03c1 e i)))=\u22a4",
+   "source": "SplitSpine42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.expand",
+   "signature": "theorem expand (e : Fin r \u2295 Fin l \u2243 Fin c)\n    (H : Law T D S E y Y B z 0 Z) :\n    Law T D S E y Y B (fun i => push e (z i))\n      (fun j => axis (e (.inl j))) (fun i => push e (Z i))",
+   "source": "SplitLawMap42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.from_direction",
+   "signature": "theorem from_direction {t : Fin m \u2192 \u2102} {u : \u2115}\n    (H : Orbit.Direction t T u z y Y B Z) :\n    Law T (cuts t u) \u2205 0 y Y B z 0 Z",
+   "source": "SplitLawMap42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.from_cut",
+   "signature": "theorem from_cut {t : Fin m \u2192 \u2102} {u : \u2115} {R : Finset (Fin m)}\n    (H : Cut R t T u z y Y B Z) :\n    Law T (muted t u R) \u2205 0 y Y B z 0 Z",
+   "source": "SplitLawMap42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.marked_card",
+   "signature": "theorem marked_card : (marked \u03c1).card=s",
+   "source": "SplitLawMap42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.from_body",
+   "signature": "theorem from_body {V : Rate m}\n    (e : Fin b \u2243 Fin s \u2295 Fin n)\n    (H : Body \u03c1 T V z y Y B Z)\n    (hB : Submodule.span \u2102 (Set.range (fun j => B (baseLabel \u03c1 e j)))=\u22a4) :\n    Law T V (marked \u03c1) (pulses (spikes \u03c1)) y Y B z 0 Z",
+   "source": "SplitLawMap42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.lawMap_eq",
+   "signature": "theorem lawMap_eq : Law T D S E y Y B z W Z \u2194\n    \u2200 v,lawMap T D S E y Y B z W Z v=0 \u2192 v=0",
+   "source": "SplitLawMap42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.law_regular",
+   "signature": "theorem law_regular : Regular (fun x => Law T D S (pulses x) y Y B z W Z)",
+   "source": "SplitLawMap42.lean"
+  }
+ ]
+}

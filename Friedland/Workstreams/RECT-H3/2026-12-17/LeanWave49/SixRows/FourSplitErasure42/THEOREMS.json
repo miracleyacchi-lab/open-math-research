@@ -1,0 +1,23 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Flex.Order.head_iff",
+   "signature": "theorem head_iff : Separates t (tiles z) y w u Q \u2194\n    Function.Injective ((headSquare t y w u Q g).map (eval z)).mulVec",
+   "source": "SplitErasure42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Flex.Order.spark_layout",
+   "signature": "theorem spark_layout (e : Fin s \u2295 Fin g \u2243 Fin l) (hg : d\u2264g)\n    {x : Fin m \u2192 Fin g \u2192 \u2102} (H : Separates t x y w u Q) :\n    \u2203 x' : Fin m \u2192 Fin g \u2192 \u2102,Separates t x' y w u Q \u2227 Spark e d x'",
+   "source": "SplitErasure42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Flex.Order.spark_drop",
+   "signature": "theorem spark_drop {y : Fin m \u2192 P \u2192 \u2102} {Q : Projection P K}\n    {e : Fin s \u2295 Fin g \u2243 Fin l} {z : Fin m \u2192 Fin g \u2192 \u2102}\n    (hs : Protected y D Q) (hz : Spark e (D+1) z) (hn : l\u2264n+(D+1))\n    (X : Submodule \u2102 ((Fin l \u2192 \u2102) \u2192\u2097[\u2102] (Fin K \u2192 \u2102)))\n    (hr : \u2200 f\u2208X,\u2200 i,Shape.Opposite.Erasure.arm (Q 0) (f (push e (z i))) (y i)=0)\n    (x : Fin K \u2192 \u2102) (hx : x\u22600) :\n    finrank \u2102 (X\u2293TwoProbe.fiber (Fin l \u2192 \u2102) (\u2102 \u2219 x) :\n      Submodule \u2102 ((Fin l \u2192 \u2102) \u2192\u2097[\u2102] (Fin K \u2192 \u2102)))\u2264n",
+   "source": "SplitErasure42.lean"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Flex.Order.together_bound",
+   "signature": "theorem together_bound (X : Submodule \u2102 (Vec g \u2192\u2097[\u2102] Vec K)) (T : Submodule \u2102 (Vec K)) :\n    finrank \u2102 (together e X T)\u2264finrank \u2102 X+s*finrank \u2102 T",
+   "source": "SplitReceive42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Flex.Order.impact",
+   "signature": "theorem impact (hr : 0<r) (t' : Fin r \u2192 \u2102) (Y : Fin r \u2192 P \u2192 \u2102)\n    (hT : TwoProbe.Contact (Shape.Opposite.Erasure.arm (Q 0)) (Shape.Opposite.Erasure.arm (Q 1)) t' Y)\n    (hs : Separates t z y w u Q) (hd : d+2\u2264K)\n    (hg : 0<g) (hN : g\u2264N) (h\u2080 : K*g-(J+2)*m+J*R\u2080.card\u2264N+2*d)\n    (hy : Shape.Opposite.Asym.Cascade.Protected y D Q) (hz : Spark e (D+1) z)\n    (hn : l\u2264n+(D+1)) (h\u2081 : N+s*(K-d-2)\u22642*n) :\n    \u2203 x : Fin d \u2192 P \u2192 \u2102, \u2203 a b,\u2203 (B : Fin n \u2192 P \u2192 \u2102) Z,Impact e t z y w u Q R\u2080 x a b B Z",
+   "source": "SplitReceive42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.body_direction",
+   "signature": "theorem body_direction (R\u2080 : Finset (Fin m)) (w : Fin J \u2192 Fin m \u2192 \u2102) (Q : Projection P K)\n    (e : Fin s \u2295 Fin g \u2243 Fin l) (a : Fin m \u2192 Fin g \u2192 \u2102)\n    (x : Fin d \u2192 P \u2192 \u2102) (b' : Fin d \u2192 Fin l \u2192 \u2102) (p : P \u2192 \u2102)\n    (L : Fin n \u2192 P \u2192 \u2102) (X : Fin n \u2192 Fin l \u2192 \u2102)\n    (hy : Submodule.span \u2102 (Set.range y)=\u22a4) (hw : \u2200 j, \u2211 i, w j i \u2022 y i = 0)\n    (hs : Impact e t a y w u Q R\u2080 x b' p L X) (hp : Presents T Q Y) :\n    Body \u03c1 T (muted t u R\u2080) (fun i => push e (a i)) y Y\n      (assembly \u03c1 x (fun _ => p) L) (assembly \u03c1 b' (fun i => axis (e (.inl i))) X)",
+   "source": "SplitBody42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.prepare",
+   "signature": "theorem prepare {\u03b4 : \u2115} (R\u2080 : Finset (Fin m)) (e : Fin s \u2295 Fin g \u2243 Fin l)\n    (hg : 0<g) (hm : g\u2264m) (hd : 0<\u03b4) (hb : b=K+\u03b4)\n    (hr : r=b+\u03b4) (hM : m=b+D) (h\u03b4 : D\u2264\u03b4+1) (hdg : \u03b4+1\u2264g)\n    (lo : (D+2)*m<K*g) (hk : d+2\u2264K) (hN : g\u2264N)\n    (h\u2080 : K*g-(D+2)*m+D*R\u2080.card\u2264N+2*d)\n    (hn : l\u2264n+(\u03b4+1)) (h\u2081 : N+s*(K-d-2)\u22642*n)\n    (T' : Vec r) (hT : Function.Injective T')\n    (P' : Vec m \u2192 Prop) (hP : Regular P') (hP' : \u2203 v,P' v) :\n    \u2203 (t : Vec m) (u : \u2115) (z : Fin m \u2192 Vec l)\n      (y : Fin m \u2192 Vec b) (Y : Fin r \u2192 Vec b)\n      (B : Fin h \u2192 Vec b) (Z : Fin h \u2192 Vec l),\n      Function.Injective t \u2227 P' t \u2227 Body \u03c1 T' (muted t u R\u2080) z y Y B Z",
+   "source": "SplitBody42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.body_available",
+   "signature": "theorem body_available (e : Fin s \u2295 Fin g \u2243 Fin l) (hg : 0<g) (hm : g\u2264m)\n    (hd : 0<D) (hb : b=K+D) (hM : m=b+D) (lo : (D+2)*m<K*g)\n    (hk : d+2\u2264K) (hN : g\u2264N) (h\u2080 : K*g-(D+2)*m\u2264N+2*d)\n    (hn : l\u2264n+(D+1)) (h\u2081 : N+s*(K-d-2)\u22642*n)\n    (T' : Fin m \u2192 \u2102) (hT : Function.Injective T') :\n    \u2203 (t : Fin m \u2192 \u2102) (u : \u2115) (z : Fin m \u2192 Fin l \u2192 \u2102)\n      (y Y : Fin m \u2192 Fin b \u2192 \u2102)\n      (B : Fin h \u2192 Fin b \u2192 \u2102) (Z : Fin h \u2192 Fin l \u2192 \u2102),\n      Function.Injective t \u2227 Body \u03c1 T' (cuts t u) z y Y B Z",
+   "source": "SplitBody42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.primary_eq",
+   "signature": "theorem primary_eq (v : Input l m (Fin b)) :\n    primary T D y Y z v=0 \u2194\n    (\u2200 r i, read (Y i) (part0 v r)+T i*read (Y i) (part1 v r)=0) \u2227\n    (\u2200 i, sample (z i) (y i) (part0 v)=0) \u2227\n    (\u2200 i, sample (z i) (y i) (part1 v)=0) \u2227\n    (\u2200 i j, D i j * sample (z i) (y j) (part0 v) = read (y j) (part2 v i))",
+   "source": "SplitBody42.lean"
+  }
+ ]
+}

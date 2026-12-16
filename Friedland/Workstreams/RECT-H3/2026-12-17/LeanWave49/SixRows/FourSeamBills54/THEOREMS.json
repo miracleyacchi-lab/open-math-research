@@ -1,0 +1,17 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.first_room",
+   "signature": "theorem first_room (P : Gear b c m 1 K D l u j p r) (hz : j\u22600)\n    (hi : j=8 \u2192 c+4\u22602*b) :\n    Terms b c m K D l K D m l 3 1",
+   "source": "SeamBills54.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Seam.other_room",
+   "signature": "theorem other_room (P : Gear b c m 2 K D l u j p r) (hz : j\u22600)\n    (hi : j=8 \u2192 c+4\u22602*b) :\n    (u\u2264K+l+1 \u2227 u\u2264m+D+5 \u2227 b<m \u2227 m<2*b \u2227 m+2\u2264c \u2227 c\u22642*m+1) \u2228\n    Terms b c m K D l (K-1) (D+1) (m+1) (l-1) 2 3",
+   "source": "SeamBills54.lean"
+  }
+ ]
+}

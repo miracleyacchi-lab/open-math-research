@@ -1,0 +1,35 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.TwoProbe.Sieve.leftover",
+   "signature": "theorem Sieve.leftover {F : I \u2192 Submodule K V} {M : J \u2192 V \u2192\u2097[K] W}\n    (A : Sieve F M) [Nonempty J] [FiniteDimensional K V] (X : Submodule K V)\n    {d t : \u2115} (h\u2080 : \u2200 i,finrank K (F i)\u2264t) (h : finrank K X\u2264t+2*d) :\n    \u2203 (\u03c4 : Fin d \u2192 J) (Y : Submodule K V),Y\u2264X \u2227 finrank K Y\u2264t \u2227\n      \u2200 x\u2208X, (\u2200 i,M (\u03c4 i) x=0) \u2192 x\u2208Y",
+   "source": "SplitReserve42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.TwoProbe.Contact.retain",
+   "signature": "theorem Contact.retain (H : Contact U V' t y) (X : Submodule K (Z \u2192\u2097[K] V))\n    {d n : \u2115} (hn : 0<n) (hz : finrank K Z\u2264n) (h : finrank K X\u2264n+2*d) :\n    \u2203 (b : Fin d \u2192 B) (z : Fin d \u2192 Z) (Y : Submodule K (Z \u2192\u2097[K] V)),\n      Y\u2264X \u2227 finrank K Y\u2264n \u2227\n      \u2200 f\u2208X, (\u2200 i,U (f (z i)) (b i)=0 \u2227 V' (f (z i)) (b i)=0) \u2192 f\u2208Y",
+   "source": "SplitReserve42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.mark_exists",
+   "signature": "theorem mark_exists (H : TwoProbe.Contact U W t y) (hd : d\u2264K) :\n    \u2203 x : Fin d \u2192 B,Function.Surjective (mark U x)",
+   "source": "SplitReserve42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.keep_onto",
+   "signature": "theorem keep_onto (H : TwoProbe.Contact U W t y) (hd : d\u2264K)\n    (X : Submodule \u2102 (Z \u2192\u2097[\u2102] Vec K)) (hn : 0<n) (hz : finrank \u2102 Z\u2264n)\n    (h : finrank \u2102 X\u2264n+2*d) :\n    \u2203 (x : Fin d \u2192 B) (z : Fin d \u2192 Z),Function.Surjective (mark U x) \u2227\n      finrank \u2102 (X\u2293LinearMap.ker (pack U W x z) : Submodule \u2102 (Z \u2192\u2097[\u2102] Vec K))\u2264n",
+   "source": "SplitReserve42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.tail",
+   "signature": "theorem tail (H : TwoProbe.Contact U W t y) (hd : d+2\u2264K)\n    (x : Fin d \u2192 B) (hx : Function.Surjective (mark U x)) :\n    \u2203 b : B,finrank \u2102 (LinearMap.ker (mark U x) \u2293 LinearMap.ker (point U W b) :\n      Submodule \u2102 (Vec K))\u2264K-d-2",
+   "source": "SplitReserve42.lean"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.critical",
+   "signature": "theorem critical (h : 3*(w+2)\u2264b+c+4) :\n    expected 6 b c=3*m+1 \u2227 m*(b+c+4)+2<2*b*c",
+   "source": "SplitPrices42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.local_rooms",
+   "signature": "theorem local_rooms :\n    ((D+1)+2)*(m+1)<K*l \u2227\n    K*l-((D+1)+2)*(m+1)+(D+1)*s\u22642*m \u2227\n    (D+2)*m<K*(l-s) \u2227\n    (K-1)*(l-1)\u2264(D+2)*m+2*m",
+   "source": "SplitPrices42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.first_example",
+   "signature": "theorem first_example (hD : 6\u2264D) :\n    Strict 6 (3*D+2) (6*D+9) \u2227\n    expected 6 (3*D+2) (6*D+9)=12*D+7 \u2227\n    Prices (3*D+2) (6*D+9) (4*D+2) (2*D+2) D (2*D+7) 1 4",
+   "source": "SplitPrices42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.second_example",
+   "signature": "theorem second_example (hD : 3\u2264D) :\n    Strict 6 (3*D+9) (6*D+13) \u2227\n    expected 6 (3*D+9) (6*D+13)=12*D+28 \u2227\n    Prices (3*D+9) (6*D+13) (4*D+9) (2*D+9) D (2*D+4) 1 (D-2)",
+   "source": "SplitPrices42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.ordinary",
+   "signature": "theorem ordinary (ha : \u2200 j p,F A p (Z j)=0) (he : e\u22600) (i : Fin m)\n    (hv : F A (y i) (shifted S \u03b1 Z W e i)=0) : F A (y i) (W i)=0",
+   "source": "SplitPrices42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.handoff",
+   "signature": "theorem handoff (ha : \u2200 j p,F A p (Z j)=0) (he : e\u22600)\n    (h : Mixed B A t u y (shifted S \u03b1 Z W (e*\u03b4)) e\u207b\u00b9 F) :\n    scaled t u y A B S \u03b1 Z W e \u03b4 F",
+   "source": "SplitPrices42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.leading",
+   "signature": "theorem leading (h : scaled t u y A B S \u03b1 Z W 0 0 F) :\n    (\u2200 i,i\u2209S \u2192 \u2203 Q : Fin b \u2192 \u2102,\u2200 j,\n      diff u (t j) (t i)*F A (y j) (W i)=read (y j) Q) \u2227\n    (\u2200 i,i\u2208S \u2192 \u2203 Q : Fin b \u2192 \u2102,\u2200 j,\n      (t j+t i)*F B (y j) (\u2211 z,\u03b1 i z \u2022 Z z)=read (y j) Q)",
+   "source": "SplitPrices42.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.impulse",
+   "signature": "theorem impulse (v : Fin c \u2192 \u2102) (i : Fin m) (hi : t i=0)\n    (o : Fin b \u2192 Fin m) (ho : \u2200 j,t (o j)=0)\n    (hy : Submodule.span \u2102 (Set.range (fun j => y (o j)))=\u22a4)\n    (h : \u2203 Q : Fin b \u2192 \u2102,\u2200 j,(t j+t i)*F B (y j) v=read (y j) Q) :\n    \u2200 j,t j=1 \u2192 F B (y j) v=0",
+   "source": "SplitPrices42.lean"
+  }
+ ]
+}

@@ -5824,3 +5824,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave48: axis-26 unit layer and lightweight fee proof
 
 [Lean sources and exact proof scopes](Workstreams/RECT-H3/2026-12-17/LeanWave48/README.md). Strict a=26, E=2L+1 now has checked GridSpan for every admissible width; the previously certified 983 fee formats have a smaller proof graph. The separate odd-width manuscript and finite calculations are not Lean results. Full H3 remains open in Lean.
+
+
+### LeanWave49: six-row geometric transfer closure
+
+[Lean sources, exact scope and verification](Workstreams/RECT-H3/2026-12-17/LeanWave49/README.md). The numerical six-row transport alternatives are realized by actual simultaneous tangent-space constructions and yield exact GridSpan on the stated unbounded bands. Full H3 remains open in Lean.
