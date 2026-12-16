@@ -134,6 +134,12 @@ jobs:
           run-id: 49586557993
           name: square-h2-oom-21-26-21_26-1
           path: ${{ runner.temp }}/partial_0212
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49707575162
+          name: square-h2-oom-21-26-21_26-1
+          path: ${{ runner.temp }}/partial_1322
       - name: Resume next-frontier target from original exact receipts
         shell: bash
         run: |
@@ -176,9 +182,11 @@ jobs:
           else
             test -f "$RUNNER_TEMP/partial_new/receipt.json"
             args+=(--reuse-closure "$RUNNER_TEMP/partial_new" --reuse-closure "$RUNNER_TEMP/partial_0114")
-            expected=54
+            expected=56
           fi
           args+=(--reuse-closure "$RUNNER_TEMP/partial_0212")
+          test -f "$RUNNER_TEMP/partial_1322/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_1322")
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
