@@ -1,0 +1,144 @@
+{
+  "compiler": "4.33.1",
+  "roots": [
+    "AxisFreeRelation",
+    "AxisFreeBlocks"
+  ],
+  "records": {
+    "ContactOpen": {
+      "sha256": "1bc2b7ce7f32e206fdc981606bbd3c2d1e818f63813610ab370b8b4c815a0cf6",
+      "imports": [
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Data.Complex.Basic"
+      ],
+      "tree_sha256": "aee2310927b3d22d1f1edbb685109d9caeb60742a1b9a01b9eb85033b7c3f50c"
+    },
+    "ContactColumns": {
+      "sha256": "7d54273d8faf36adc3bd23694f62774a02b33b9687b2d6cb0b3d9f74080de97d",
+      "imports": [
+        "ContactOpen"
+      ],
+      "tree_sha256": "a365f9c0057d6fd0311fdf1593b0e8d431482be0af4c5f1827df0f0461d0eaac"
+    },
+    "NodalGeneric": {
+      "sha256": "ebdbeb79bf159994513920f71eff6c57f7cef853cdecb935c7e6ef66ed3796b4",
+      "imports": [
+        "ContactColumns",
+        "Mathlib.Logic.Equiv.Fintype"
+      ],
+      "tree_sha256": "22734765784f8f01496a30ef0dc21f05759d1310116d16961ea9426c5c7d00f7"
+    },
+    "GaleCells": {
+      "sha256": "9921422e6d8ddc5d1e7d36c830ff8a85563f8fdcd15649fef92853aa678f45d8",
+      "imports": [
+        "NodalGeneric"
+      ],
+      "tree_sha256": "71dbf83c07ab206098bd863a46d6183cb6ef4826e1dbf075548373a50fff6809"
+    },
+    "ProjectedLift": {
+      "sha256": "91ce7f3e4c5f613867079c21b8635bcbde7098ed2ad13c54e0470c2c8baa0bb5",
+      "imports": [
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.LinearAlgebra.Prod"
+      ],
+      "tree_sha256": "65d5c9604083e9a1bedc2c60903a46135208125dba7120f2acafb4d35468d47f"
+    },
+    "ModularLift": {
+      "sha256": "16c9f93001d3b884e544511e55ff50738ac694aa5e05da43bd7cbeccf0ab1a38",
+      "imports": [
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+      ],
+      "tree_sha256": "44dd316942f7d76eb6fa5904839124a2896dfaf089795338a64c5eef5f4c53f1"
+    },
+    "Coverage": {
+      "sha256": "fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679",
+      "imports": [
+        "Lean"
+      ],
+      "tree_sha256": "0a629cdb04e384306e4847ff9e5a723214a713165bd015515593504b0d987def"
+    },
+    "GridBase": {
+      "sha256": "86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01",
+      "imports": [
+        "Mathlib.Combinatorics.Nullstellensatz",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ],
+      "tree_sha256": "347fb976bf33f7f2dc438ca7abd507c64c2cd664780518dcee51dddd1abce8b7"
+    },
+    "Target": {
+      "sha256": "82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b",
+      "imports": [
+        "Coverage",
+        "GridBase",
+        "Mathlib.Algebra.Order.Floor.Div"
+      ],
+      "tree_sha256": "02d54163894688ee6048b30a9b7b332615ebd9326f00e1ac2f62a7808e977a6c"
+    },
+    "ProjectedTangent": {
+      "sha256": "70f36bb079191988b525623567e7957fb9a85395e2a5e5ad06bc842c6072278b",
+      "imports": [
+        "ProjectedLift",
+        "ModularLift",
+        "Target",
+        "Mathlib.Tactic.Ring"
+      ],
+      "tree_sha256": "cb56c31f3fc6dca575b47be93f701d453bece0cbf125a09c4f62846441e4af58"
+    },
+    "NodalDual": {
+      "sha256": "063b6dbdabb24b00574315a22f8c2a82d1d0703f5100412308c57b3008aac5ec",
+      "imports": [
+        "NodalGeneric",
+        "ProjectedTangent"
+      ],
+      "tree_sha256": "294c5b61832473ad9ccf8926e8fa4fc2339018244ee8cda27a6a7adfb54b7dba"
+    },
+    "GaleOwners": {
+      "sha256": "50964efc957c9904eca83181f3c87edcf592a79de8ff3b6fe3eda9d2d1db2684",
+      "imports": [
+        "GaleCells",
+        "NodalDual"
+      ],
+      "tree_sha256": "de020ae261cbde03d88c7170d6391bf95bb86e823deff975e50bc217b2265090"
+    },
+    "GaleBlocks": {
+      "sha256": "e0076b74fa100c3d1bb0e5e554aab3383c2168a5d2af300008c4d0dcdcd78e28",
+      "imports": [
+        "GaleCells",
+        "GaleOwners"
+      ],
+      "tree_sha256": "c96a0b938bd726a12ab6206567a161334f9c185b4d33ff8a3613dced67eb38d9"
+    },
+    "AxisFreeRelation": {
+      "sha256": "d510d2a82c2ecdb7b928aced8b44bd93e16b9d787ff474a4257a49f2df4d1b71",
+      "imports": [
+        "GaleBlocks",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Matrix.Rank"
+      ],
+      "tree_sha256": "565117b6f7e9aef8d356c494b0f9cb99abf273d13d702422435f196c0fff7fc5"
+    },
+    "GaleRestrict": {
+      "sha256": "0f1b4da1927e9f2871501ab505d39a972bae74676bb5908fa1101fbb5be28936",
+      "imports": [
+        "GaleCells",
+        "Mathlib.Logic.Equiv.Fintype"
+      ],
+      "tree_sha256": "c790b2a7aea96216e68801f06263493dd67e3c2de7e0a76c73144af9a6bd430a"
+    },
+    "AxisFreeBlocks": {
+      "sha256": "426b4bd11a7f95f16fe7b185f69e7a1cafcbc2b6c9dc79391376377da68fa028",
+      "imports": [
+        "AxisFreeRelation",
+        "GaleRestrict"
+      ],
+      "tree_sha256": "e0739dacfd7d721a39b8a4a9b4b5c9ca3eef41a3df9993e2040575612acc87b0"
+    }
+  }
+}

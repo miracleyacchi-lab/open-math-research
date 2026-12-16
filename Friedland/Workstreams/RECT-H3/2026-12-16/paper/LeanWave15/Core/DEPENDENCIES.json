@@ -1,0 +1,203 @@
+{
+  "compiler": "4.33.1",
+  "roots": [
+    "AxisGraphControl",
+    "AxisGraphPairs",
+    "AxisGraphDirect",
+    "AxisGraphCapacity",
+    "AxisGraphCoverage",
+    "AxisGraphRemainder"
+  ],
+  "records": {
+    "PencilCauchy": {
+      "sha256": "1ccfc11865e020c305234bc23ab4906fef96076af30823e3fb3fc7a517b69679",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Roots",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ],
+      "tree_sha256": "0087ae63ad55f2283d5b45621012b6bc26e855c96cfba3d01d8604b0d2eb0159"
+    },
+    "CauchyPlus": {
+      "sha256": "8b1a637546e4f6e2d40fb45226db2eb005d11aeb973a0caa8dd115125e5f5d21",
+      "imports": [
+        "PencilCauchy",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "tree_sha256": "050038790ff04984d7dea48e486c318e29b1f97beefe5014e0b2811da737fe5f"
+    },
+    "ContactOpen": {
+      "sha256": "1bc2b7ce7f32e206fdc981606bbd3c2d1e818f63813610ab370b8b4c815a0cf6",
+      "imports": [
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Data.Complex.Basic"
+      ],
+      "tree_sha256": "aee2310927b3d22d1f1edbb685109d9caeb60742a1b9a01b9eb85033b7c3f50c"
+    },
+    "ContactColumns": {
+      "sha256": "7d54273d8faf36adc3bd23694f62774a02b33b9687b2d6cb0b3d9f74080de97d",
+      "imports": [
+        "ContactOpen"
+      ],
+      "tree_sha256": "a365f9c0057d6fd0311fdf1593b0e8d431482be0af4c5f1827df0f0461d0eaac"
+    },
+    "AxisGraphControl": {
+      "sha256": "45230d27d0a784747163b811e2856a8870723877be991791b6ac1fd75605457f",
+      "imports": [
+        "CauchyPlus",
+        "ContactColumns"
+      ],
+      "tree_sha256": "2a21f5a54e98e1f4acc84baba6f0737216232fd27b61fefbe9c9e3449b8ec000"
+    },
+    "NodalGeneric": {
+      "sha256": "ebdbeb79bf159994513920f71eff6c57f7cef853cdecb935c7e6ef66ed3796b4",
+      "imports": [
+        "ContactColumns",
+        "Mathlib.Logic.Equiv.Fintype"
+      ],
+      "tree_sha256": "22734765784f8f01496a30ef0dc21f05759d1310116d16961ea9426c5c7d00f7"
+    },
+    "AxisGraphPairs": {
+      "sha256": "09bcc0542835a5d83269f83037b510b851a3c5618e189cf49fef24c763d110ce",
+      "imports": [
+        "AxisGraphControl",
+        "NodalGeneric",
+        "Mathlib.Tactic.LinearCombination"
+      ],
+      "tree_sha256": "f498d745766133943fa00a05965cc5036b6d5b6687621d2d8d0e44a6624187e1"
+    },
+    "AxisGraphDirect": {
+      "sha256": "b5b0972b05d0e86fe3b67b4dd922a3534d6faafef48c4b398f45c1212a972f51",
+      "imports": [
+        "AxisGraphPairs"
+      ],
+      "tree_sha256": "03f4f5e9dc7226c30097f211a49d46566e44a984896dcc47ce10e387fdc37092"
+    },
+    "AxisGraphCapacity": {
+      "sha256": "9f3d1cc91b501e50c7accd717123d96b43e3eac1ddd75a31ca44248dacbefc98",
+      "imports": [
+        "AxisGraphDirect",
+        "Mathlib.Logic.Equiv.Fintype"
+      ],
+      "tree_sha256": "72371a198ee078cc94b1db10ae8644e9f985c9cd8fac2f8375358bfdc35b76fe"
+    },
+    "ProjectedLift": {
+      "sha256": "91ce7f3e4c5f613867079c21b8635bcbde7098ed2ad13c54e0470c2c8baa0bb5",
+      "imports": [
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.LinearAlgebra.Prod"
+      ],
+      "tree_sha256": "65d5c9604083e9a1bedc2c60903a46135208125dba7120f2acafb4d35468d47f"
+    },
+    "ModularLift": {
+      "sha256": "16c9f93001d3b884e544511e55ff50738ac694aa5e05da43bd7cbeccf0ab1a38",
+      "imports": [
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+      ],
+      "tree_sha256": "44dd316942f7d76eb6fa5904839124a2896dfaf089795338a64c5eef5f4c53f1"
+    },
+    "Coverage": {
+      "sha256": "fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679",
+      "imports": [
+        "Lean"
+      ],
+      "tree_sha256": "0a629cdb04e384306e4847ff9e5a723214a713165bd015515593504b0d987def"
+    },
+    "GridBase": {
+      "sha256": "86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01",
+      "imports": [
+        "Mathlib.Combinatorics.Nullstellensatz",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ],
+      "tree_sha256": "347fb976bf33f7f2dc438ca7abd507c64c2cd664780518dcee51dddd1abce8b7"
+    },
+    "Target": {
+      "sha256": "82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b",
+      "imports": [
+        "Coverage",
+        "GridBase",
+        "Mathlib.Algebra.Order.Floor.Div"
+      ],
+      "tree_sha256": "02d54163894688ee6048b30a9b7b332615ebd9326f00e1ac2f62a7808e977a6c"
+    },
+    "ProjectedTangent": {
+      "sha256": "70f36bb079191988b525623567e7957fb9a85395e2a5e5ad06bc842c6072278b",
+      "imports": [
+        "ProjectedLift",
+        "ModularLift",
+        "Target",
+        "Mathlib.Tactic.Ring"
+      ],
+      "tree_sha256": "cb56c31f3fc6dca575b47be93f701d453bece0cbf125a09c4f62846441e4af58"
+    },
+    "NodalDual": {
+      "sha256": "063b6dbdabb24b00574315a22f8c2a82d1d0703f5100412308c57b3008aac5ec",
+      "imports": [
+        "NodalGeneric",
+        "ProjectedTangent"
+      ],
+      "tree_sha256": "294c5b61832473ad9ccf8926e8fa4fc2339018244ee8cda27a6a7adfb54b7dba"
+    },
+    "DirectPacking": {
+      "sha256": "89466c97e980342c5a03b9656acbe378462a956987f85b51077c95560a31e166",
+      "imports": [
+        "NodalDual"
+      ],
+      "tree_sha256": "f3a6eb5b3e4c9b28c1ac0834ba0b17a4a3e26a46bfd1faea7fc8c2baccc8aeaa"
+    },
+    "NodalContact": {
+      "sha256": "7b5f19fce57178b9b148c0e28a68dd96ffb75f6e6114d37c5d9e3b3078c755d7",
+      "imports": [
+        "Mathlib.LinearAlgebra.Vandermonde",
+        "Mathlib.Logic.Equiv.Fin.Rotate",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ],
+      "tree_sha256": "58f9607a19525855724f4ea464c11046ccc916f1eaff34e22c1e30ee92fdcf66"
+    },
+    "NodalIndependent": {
+      "sha256": "300937eb8253eb1ea232b3fe7f5cfd9e8640dff954c27b2a991b44315d0aaf17",
+      "imports": [
+        "NodalContact"
+      ],
+      "tree_sha256": "44d6256b3c0820e1149a1539bbe694345c67c8070b84c417584c0b7a95bc2415"
+    },
+    "NodalWitness": {
+      "sha256": "c4199d088447d4c22703c9967542dac4fba13e15ba4d56d37a197e553e3d7150",
+      "imports": [
+        "NodalIndependent",
+        "NodalGeneric"
+      ],
+      "tree_sha256": "b4ca5280fe85355cf8bd8b26c727a4244b4a0e58de571abe8202d51b950c9830"
+    },
+    "DirectAxes": {
+      "sha256": "1a8bcf1e2f873912d5537476bcfcfa02f5fdeb10bb9336b6ebcc3144eb4a4171",
+      "imports": [
+        "NodalWitness"
+      ],
+      "tree_sha256": "1a4f87e254e8c733739d4b81583468eda5d21ecd83f93b4d697e06bc3e959871"
+    },
+    "AxisGraphCoverage": {
+      "sha256": "d1d8e196eff4fac4a2b94d0f25ccc61238a246bcef00451dace6a925553d843a",
+      "imports": [
+        "AxisGraphCapacity",
+        "DirectPacking",
+        "DirectAxes"
+      ],
+      "tree_sha256": "cab08afcf8db92bc3f5a388516c0073d6f9987e2ac3cca6c8a7591a2bd880237"
+    },
+    "AxisGraphRemainder": {
+      "sha256": "23f604f03d57354bb49aad168b6b38815c02d7cf682d693ba1c108d6f8557465",
+      "imports": [
+        "AxisGraphCoverage"
+      ],
+      "tree_sha256": "07a98d34bdca49ed212d57da83cc583bddd66fc9a56f13318f2c0009f10d5a6f"
+    }
+  }
+}

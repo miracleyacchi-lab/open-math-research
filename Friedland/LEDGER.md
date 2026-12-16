@@ -5444,3 +5444,14 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **O:** official all-parameter Lean statement and official acceptance.
 
 [Lean Wave 14](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave14) and [source preservation](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/LeanArchive/2026-12-16/Wave14) include exact check status, replay and SHA256.
+
+
+### Rectangular H3, Lean Wave 15 (2026-12-16)
+
+- **Alignment / independent kernel:** exact official H3 type, grid order and bound are unchanged. The paper's 13 fields and foundation branch's 20 fields are alternative sufficient proof bundles; their equivalence does not inhabit them.
+- **M/Lean:** new genuine axis-graph and spare-label grid criteria. FORTYEIGHT rank for correlated cuts and true no-clipping plateau reduction checked. Shared projective frame at a fixed output verified; global moving-record dominance remains open.
+- **C/Lean:** complete seeds (8,15,16;52) and (8,23,26;87), with checked same-parity extension; five short eight-row goals remain. Middle packet atlas covers 11,013 keys, including 16 of PACKETS31; unchecked generated keys are separate.
+- **CI:** missing CLI parse fixed in the research foundations branch at 9445f2db0e73e816ea7a2013cda402fdcaac96ba. The scoped local replay is not an official GitHub Actions verdict or an official H3 checker pass.
+- **O:** the full 13 inputs, the unconditional official theorem, and final official submission are not complete.
+
+[Lean Wave 15](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave15) and [source preservation](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/LeanArchive/2026-12-16/Wave15).

@@ -1,0 +1,9 @@
+# Research CI repair and upstream submission boundary
+
+The fixed branch commit is `9445f2db0e73e816ea7a2013cda402fdcaac96ba`. The branch verifier previously failed at the first reference to `args` without parsing its CLI. The minimal repair assigns the result of argument parsing. Driver tests cover default, focused and rejected-axiom code paths with mocked Lake commands, and are distinct from real local Lean/kernel rechecks. No H2 or already verified Lean source was edited in that branch.
+
+The official strict H3 target belongs to the merged parent reduction of blob `e14cfa345c4ce68b585750a8d302e50e45d18b4e`. The merged child reduction of blob `a88dc90e53ef1060432e0bfbd14bb67958d4af51` is a dependency option, not a proof of the still-open child. It covers three higher-slice families in its proof and routes to two named hypotheses.
+
+The current [Left to Solve rules](https://lefttosolve.com/join.txt) give an exact pinned target, one Lean proof file for a direct proof, required upstream import first, mathlib helper proofs within the file, allowed standard axioms, and about 7 GB / 30 minutes. Local research imports cannot be submitted as-is. An actual candidate would have to use the real upstream import, end at the named theorem with the exact target type, and pass the official checker as a complete file. No official PR or complete checker pass is claimed.
+
+Independent local scope: all seven foundation modules and the statement alignment were compiled and rechecked with Lean 4.33.1 and the pinned Mathlib sources. Because the local cache did not contain the full Mathlib umbrella module, the reproducible scoped run replaces two umbrella imports with explicit imports and adds their required inherited imports to PrimeTrace. Proof bodies are unchanged. See Evidence and ScopedSources. Build any uncached explicit imports at the same pinned Mathlib commit before replay. This is distinct from a GitHub Actions verdict.
