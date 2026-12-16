@@ -160,6 +160,12 @@ jobs:
           run-id: 49734994952
           name: square-h2-oom-22-26-22_26-1
           path: ${{ runner.temp }}/partial_1707
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49750287090
+          name: square-h2-oom-22-26-22_26-1
+          path: ${{ runner.temp }}/partial_2020
       - name: Reuse audited exact dependencies and check one untouched case
         shell: bash
         run: |
@@ -205,7 +211,9 @@ jobs:
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1523")
           test -f "$RUNNER_TEMP/partial_1707/receipt.json"
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1707")
-          test "${#args[@]}" -eq 70
+          test -f "$RUNNER_TEMP/partial_2020/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_2020")
+          test "${#args[@]}" -eq 72
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
           date -u +%FT%TZ > "$RUNNER_TEMP/check-start-utc"
