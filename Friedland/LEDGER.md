@@ -5296,3 +5296,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Residual strict candidates lie at 13≤a≤47, E>3b and c≥L+5, with b<65 at a≤24 or b<400a at a≥25. At a≥25 both low-gap tests must fail; if b<4a only c≥2L−5 remains. No H3-wide or formal acceptance asserted.
 
 [Proofs, bounds and exact replays](Workstreams/RECT-H3/2026-12-16/fortyeight-and-hall-windows/PROOF.md).
+
+
+### RECT-H3: every first axis a≥25 (2026-12-16 JST)
+
+- **M+C:** Complete strict H3 for a≥25, with no width, ratio, third-axis, support or slack condition. At 25≤a≤47 the two width ranges split at b=4a, then at t=b (braid/projective) or c=2L−5 (centered/narrow upper). The earlier all-a≥48 result covers the rest.
+- **M+C, replay types distinguished:** Genuine braided slot placements and projective quotient dominance use exact interval inequalities. The narrow upper branch verifies 1,699,694 intervals with E>3b; the final 47 marked records use 117 exact auxiliary differential matrices, not a sampled full tensor rank.
+- **O:** Remaining strict candidates before the separate small-width packet have 13≤a≤24, b<65, c≥L+5 and E>3b. No formal acceptance asserted.
+
+[All a≥25, exact scope and replays](Workstreams/RECT-H3/2026-12-16/all-first-axes-from-25/PROOF.md).
