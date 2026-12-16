@@ -1,0 +1,1178 @@
+{
+  "compiler": "4.33.1",
+  "roots": [
+    "AxisSplitSlots",
+    "AxisSplitRead"
+  ],
+  "records": {
+    "PencilCauchy": {
+      "sha256": "1ccfc11865e020c305234bc23ab4906fef96076af30823e3fb3fc7a517b69679",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Roots",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ],
+      "tree_sha256": "0087ae63ad55f2283d5b45621012b6bc26e855c96cfba3d01d8604b0d2eb0159"
+    },
+    "CauchyPlus": {
+      "sha256": "8b1a637546e4f6e2d40fb45226db2eb005d11aeb973a0caa8dd115125e5f5d21",
+      "imports": [
+        "PencilCauchy",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "tree_sha256": "050038790ff04984d7dea48e486c318e29b1f97beefe5014e0b2811da737fe5f"
+    },
+    "ContactOpen": {
+      "sha256": "1bc2b7ce7f32e206fdc981606bbd3c2d1e818f63813610ab370b8b4c815a0cf6",
+      "imports": [
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Data.Complex.Basic"
+      ],
+      "tree_sha256": "aee2310927b3d22d1f1edbb685109d9caeb60742a1b9a01b9eb85033b7c3f50c"
+    },
+    "ContactColumns": {
+      "sha256": "7d54273d8faf36adc3bd23694f62774a02b33b9687b2d6cb0b3d9f74080de97d",
+      "imports": [
+        "ContactOpen"
+      ],
+      "tree_sha256": "a365f9c0057d6fd0311fdf1593b0e8d431482be0af4c5f1827df0f0461d0eaac"
+    },
+    "AxisGraphControl": {
+      "sha256": "45230d27d0a784747163b811e2856a8870723877be991791b6ac1fd75605457f",
+      "imports": [
+        "CauchyPlus",
+        "ContactColumns"
+      ],
+      "tree_sha256": "2a21f5a54e98e1f4acc84baba6f0737216232fd27b61fefbe9c9e3449b8ec000"
+    },
+    "AxisMultiControl": {
+      "sha256": "9e3100de73cfdb84ea61c211b245aa1d4c4dfd46a873ad0bcadbdb4af436d33f",
+      "imports": [
+        "AxisGraphControl"
+      ],
+      "tree_sha256": "eeb84b0da3e76f7e8996520bce228d5dbd0925df0e850010557b378f108cbe90"
+    },
+    "NodalGeneric": {
+      "sha256": "ebdbeb79bf159994513920f71eff6c57f7cef853cdecb935c7e6ef66ed3796b4",
+      "imports": [
+        "ContactColumns",
+        "Mathlib.Logic.Equiv.Fintype"
+      ],
+      "tree_sha256": "22734765784f8f01496a30ef0dc21f05759d1310116d16961ea9426c5c7d00f7"
+    },
+    "AxisGraphPairs": {
+      "sha256": "09bcc0542835a5d83269f83037b510b851a3c5618e189cf49fef24c763d110ce",
+      "imports": [
+        "AxisGraphControl",
+        "NodalGeneric",
+        "Mathlib.Tactic.LinearCombination"
+      ],
+      "tree_sha256": "f498d745766133943fa00a05965cc5036b6d5b6687621d2d8d0e44a6624187e1"
+    },
+    "AxisGraphDirect": {
+      "sha256": "b5b0972b05d0e86fe3b67b4dd922a3534d6faafef48c4b398f45c1212a972f51",
+      "imports": [
+        "AxisGraphPairs"
+      ],
+      "tree_sha256": "03f4f5e9dc7226c30097f211a49d46566e44a984896dcc47ce10e387fdc37092"
+    },
+    "GaleCells": {
+      "sha256": "9921422e6d8ddc5d1e7d36c830ff8a85563f8fdcd15649fef92853aa678f45d8",
+      "imports": [
+        "NodalGeneric"
+      ],
+      "tree_sha256": "71dbf83c07ab206098bd863a46d6183cb6ef4826e1dbf075548373a50fff6809"
+    },
+    "ProjectedLift": {
+      "sha256": "91ce7f3e4c5f613867079c21b8635bcbde7098ed2ad13c54e0470c2c8baa0bb5",
+      "imports": [
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.LinearAlgebra.Prod"
+      ],
+      "tree_sha256": "65d5c9604083e9a1bedc2c60903a46135208125dba7120f2acafb4d35468d47f"
+    },
+    "ModularLift": {
+      "sha256": "16c9f93001d3b884e544511e55ff50738ac694aa5e05da43bd7cbeccf0ab1a38",
+      "imports": [
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+      ],
+      "tree_sha256": "44dd316942f7d76eb6fa5904839124a2896dfaf089795338a64c5eef5f4c53f1"
+    },
+    "Coverage": {
+      "sha256": "fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679",
+      "imports": [
+        "Lean"
+      ],
+      "tree_sha256": "0a629cdb04e384306e4847ff9e5a723214a713165bd015515593504b0d987def"
+    },
+    "GridBase": {
+      "sha256": "86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01",
+      "imports": [
+        "Mathlib.Combinatorics.Nullstellensatz",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ],
+      "tree_sha256": "347fb976bf33f7f2dc438ca7abd507c64c2cd664780518dcee51dddd1abce8b7"
+    },
+    "Target": {
+      "sha256": "82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b",
+      "imports": [
+        "Coverage",
+        "GridBase",
+        "Mathlib.Algebra.Order.Floor.Div"
+      ],
+      "tree_sha256": "02d54163894688ee6048b30a9b7b332615ebd9326f00e1ac2f62a7808e977a6c"
+    },
+    "ProjectedTangent": {
+      "sha256": "70f36bb079191988b525623567e7957fb9a85395e2a5e5ad06bc842c6072278b",
+      "imports": [
+        "ProjectedLift",
+        "ModularLift",
+        "Target",
+        "Mathlib.Tactic.Ring"
+      ],
+      "tree_sha256": "cb56c31f3fc6dca575b47be93f701d453bece0cbf125a09c4f62846441e4af58"
+    },
+    "NodalDual": {
+      "sha256": "063b6dbdabb24b00574315a22f8c2a82d1d0703f5100412308c57b3008aac5ec",
+      "imports": [
+        "NodalGeneric",
+        "ProjectedTangent"
+      ],
+      "tree_sha256": "294c5b61832473ad9ccf8926e8fa4fc2339018244ee8cda27a6a7adfb54b7dba"
+    },
+    "GaleOwners": {
+      "sha256": "50964efc957c9904eca83181f3c87edcf592a79de8ff3b6fe3eda9d2d1db2684",
+      "imports": [
+        "GaleCells",
+        "NodalDual"
+      ],
+      "tree_sha256": "de020ae261cbde03d88c7170d6391bf95bb86e823deff975e50bc217b2265090"
+    },
+    "GaleBlocks": {
+      "sha256": "e0076b74fa100c3d1bb0e5e554aab3383c2168a5d2af300008c4d0dcdcd78e28",
+      "imports": [
+        "GaleCells",
+        "GaleOwners"
+      ],
+      "tree_sha256": "c96a0b938bd726a12ab6206567a161334f9c185b4d33ff8a3613dced67eb38d9"
+    },
+    "AxisFreeRelation": {
+      "sha256": "d510d2a82c2ecdb7b928aced8b44bd93e16b9d787ff474a4257a49f2df4d1b71",
+      "imports": [
+        "GaleBlocks",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Matrix.Rank"
+      ],
+      "tree_sha256": "565117b6f7e9aef8d356c494b0f9cb99abf273d13d702422435f196c0fff7fc5"
+    },
+    "GaleRestrict": {
+      "sha256": "0f1b4da1927e9f2871501ab505d39a972bae74676bb5908fa1101fbb5be28936",
+      "imports": [
+        "GaleCells",
+        "Mathlib.Logic.Equiv.Fintype"
+      ],
+      "tree_sha256": "c790b2a7aea96216e68801f06263493dd67e3c2de7e0a76c73144af9a6bd430a"
+    },
+    "AxisFreeBlocks": {
+      "sha256": "426b4bd11a7f95f16fe7b185f69e7a1cafcbc2b6c9dc79391376377da68fa028",
+      "imports": [
+        "AxisFreeRelation",
+        "GaleRestrict"
+      ],
+      "tree_sha256": "e0739dacfd7d721a39b8a4a9b4b5c9ca3eef41a3df9993e2040575612acc87b0"
+    },
+    "FourCounts": {
+      "sha256": "332d73552f378182680956b90090d8b0fe54cdf73b5cfecc35ccb33d99ea1fb8",
+      "imports": [
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.Sigma",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "tree_sha256": "5cbcbf8d005d75bf4682af5b72f8b4ad098003ee5688442da78848d37508126e"
+    },
+    "FourRoute": {
+      "sha256": "3b89ea21b00ec8cfeba73a5a2201ac5da15b4b9f2fdc5a4cbfcfc900ca8babfd",
+      "imports": [
+        "FourCounts",
+        "Mathlib.Logic.Equiv.Fintype",
+        "Mathlib.Data.Fintype.Card"
+      ],
+      "tree_sha256": "b30c51abd4a3a27fc6854b45036f768ce77001d5ee95021cb6a77c0c0de971dc"
+    },
+    "SwapBasis": {
+      "sha256": "2348205487450d67b78ef9eeac72e2acdee9747b9abd9367788800ff17053c44",
+      "imports": [
+        "FourRoute"
+      ],
+      "tree_sha256": "a4f4221fd6f60b194a97b5b0d507c47492ffc6c0b001bf33a6fb6743cf83787c"
+    },
+    "FourCauchy": {
+      "sha256": "e7b7226c3e022a0f80f9d635ed46f18c66889e7d62114313a6c58a2e3fe19a5a",
+      "imports": [
+        "FourRoute",
+        "CauchyPlus",
+        "ContactColumns"
+      ],
+      "tree_sha256": "c02c641f838d96962626b20888db8f58b1c62cc36a8c9db07cecd7954926b70b"
+    },
+    "FourChosen": {
+      "sha256": "88c0f303b722d70cecf457e26570f20fd5d2ba895be2fd1657d7d8044d0369d1",
+      "imports": [
+        "FourCauchy"
+      ],
+      "tree_sha256": "fb936338c62dfa279389d9fc99ba9e46b47553f5a0598f016cf30989b80782ae"
+    },
+    "SwapChart": {
+      "sha256": "734b8bd9e85cc63f4ffa1cbd0340dadf35130e2fb250e423c1340961ea21a0bc",
+      "imports": [
+        "SwapBasis",
+        "FourChosen"
+      ],
+      "tree_sha256": "5c901e9617242ed68b972172ffce21e42dcce87dec68e7237a86df3df2b42e4f"
+    },
+    "SwitchLinear": {
+      "sha256": "15d1694a858a53c6691ecaef0a54cd056920193d292f6305f2218bb8820dd56e",
+      "imports": [
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.LinearAlgebra.Pi",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "tree_sha256": "c105004597ebf1aeb31ae1a735ab46f9ad8c957e79b2e4e3ff470a4054325714"
+    },
+    "SwapIso": {
+      "sha256": "56eb1e0cddbf62146be62dca2a55e602d74763e596fdfe5149c2a1bc83757f4a",
+      "imports": [
+        "SwapChart",
+        "SwitchLinear",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic"
+      ],
+      "tree_sha256": "37cd7af5bb685935a0d70a5e3c8d757a4ab56000946fa58e5618d378d26bc3e0"
+    },
+    "FourActual": {
+      "sha256": "5e5a950bae706b1352910c25a6b658508aeef10c1e19d188fcae562b1bd60c39",
+      "imports": [
+        "NodalGeneric",
+        "Mathlib.Tactic.LinearCombination"
+      ],
+      "tree_sha256": "77598023d56bbe36a9db1f4346510443a1f8262e7df0af6c7ca1856f768d06b9"
+    },
+    "FourExtra": {
+      "sha256": "5cb47141f61a1802940e1ebef1e29c0d97a4b6802b2c03cb37841a7f451b40dd",
+      "imports": [
+        "FourActual",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "tree_sha256": "72a848cef1585595f044ae43f453c0b545896124e4ef55100a46bfadd67b4ef6"
+    },
+    "FourBuild": {
+      "sha256": "28225c572d8658c4c914389b51b7843e38e6bf1a5f6dc1ffb82196df95923cff",
+      "imports": [
+        "FourExtra",
+        "FourChosen",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "tree_sha256": "04518762904a7781b6ad8cbdb85aa064f726da87358ec3a1d260b9b7bdad4448"
+    },
+    "SwapModel": {
+      "sha256": "7f983966f2160b886eb9fe9a041acdc0738bb8d858cbbe83ffd25048bbfe0397",
+      "imports": [
+        "SwapIso",
+        "FourBuild"
+      ],
+      "tree_sha256": "28b973498b42a6a79816a26afad666b1b757bbfb2a742ffc262acb5cd8c8140b"
+    },
+    "DoubleReadout": {
+      "sha256": "b04b559e2c0992f55664b945607ca6c5109370cf0c9632238d04048ac7e38f01",
+      "imports": [
+        "FourExtra"
+      ],
+      "tree_sha256": "979f92cf96af73a86c940d9e72bd9717b9e7de5a634c921bb7ddfb2f14ee82a3"
+    },
+    "ReadProbes": {
+      "sha256": "4735e18782db10852ae74908fb065da75af8ba9d5760d2c1f77042955df74596",
+      "imports": [
+        "SwapModel",
+        "DoubleReadout"
+      ],
+      "tree_sha256": "d83eb8252c59cfbc62b7f028be19eaa27a94dca961f6476c1e9cf84c0d97a35b"
+    },
+    "OverlapCodes": {
+      "sha256": "ccd7a59e4a2ea458b7948de74c1ff10f1fb4caec87b5d9572e43a6a3a288c50d",
+      "imports": [
+        "SwitchLinear",
+        "SwapBasis",
+        "Mathlib.Data.Fintype.Card"
+      ],
+      "tree_sha256": "183bc4ebb2b7376c84d61f59e62b594858f921cd833f68a58ae4237dbaddf837"
+    },
+    "OverlapWitness": {
+      "sha256": "2de68e2d3965120287cf6d4db92299a227bd81a81b373872c7607e4f70391fdd",
+      "imports": [
+        "ReadProbes",
+        "OverlapCodes",
+        "GaleCells"
+      ],
+      "tree_sha256": "1515fa8f9a5bd7a6b75f9a7a5b0f2ea5fbc299a87dc5f385923d7aedd7e4069b"
+    },
+    "SwapCapacity": {
+      "sha256": "4eff76ad977520f730d9e678547fea372e5381ae2b67e7116f64c2ecc1b0d451",
+      "imports": [
+        "FourCounts"
+      ],
+      "tree_sha256": "fd9bdf20eba8ac6a30dd383baf7585667c679a0d88109b3de0f1c7171820d8a2"
+    },
+    "FourDirect": {
+      "sha256": "8a31fa30ea68b49b337b964ee52dd2d621af46946234fd0f955a9a17c7dfe8d4",
+      "imports": [
+        "FourBuild"
+      ],
+      "tree_sha256": "a52681a1b960d8f1dac2cf4badddb3c23e2f0567c5c54e6341b80a36523d22a4"
+    },
+    "DirectPacking": {
+      "sha256": "89466c97e980342c5a03b9656acbe378462a956987f85b51077c95560a31e166",
+      "imports": [
+        "NodalDual"
+      ],
+      "tree_sha256": "f3a6eb5b3e4c9b28c1ac0834ba0b17a4a3e26a46bfd1faea7fc8c2baccc8aeaa"
+    },
+    "NodalContact": {
+      "sha256": "7b5f19fce57178b9b148c0e28a68dd96ffb75f6e6114d37c5d9e3b3078c755d7",
+      "imports": [
+        "Mathlib.LinearAlgebra.Vandermonde",
+        "Mathlib.Logic.Equiv.Fin.Rotate",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ],
+      "tree_sha256": "58f9607a19525855724f4ea464c11046ccc916f1eaff34e22c1e30ee92fdcf66"
+    },
+    "NodalIndependent": {
+      "sha256": "300937eb8253eb1ea232b3fe7f5cfd9e8640dff954c27b2a991b44315d0aaf17",
+      "imports": [
+        "NodalContact"
+      ],
+      "tree_sha256": "44d6256b3c0820e1149a1539bbe694345c67c8070b84c417584c0b7a95bc2415"
+    },
+    "NodalWitness": {
+      "sha256": "c4199d088447d4c22703c9967542dac4fba13e15ba4d56d37a197e553e3d7150",
+      "imports": [
+        "NodalIndependent",
+        "NodalGeneric"
+      ],
+      "tree_sha256": "b4ca5280fe85355cf8bd8b26c727a4244b4a0e58de571abe8202d51b950c9830"
+    },
+    "DirectAxes": {
+      "sha256": "1a8bcf1e2f873912d5537476bcfcfa02f5fdeb10bb9336b6ebcc3144eb4a4171",
+      "imports": [
+        "NodalWitness"
+      ],
+      "tree_sha256": "1a4f87e254e8c733739d4b81583468eda5d21ecd83f93b4d697e06bc3e959871"
+    },
+    "SliceOpen": {
+      "sha256": "d1ac84fa2c3c54295cce97118e67fcba12e18e6e384b49ce504ecb574a72b201",
+      "imports": [
+        "ContactOpen"
+      ],
+      "tree_sha256": "17ff772a4607fcf041a3c4bf48daeefa57da209ae5c37c66583193d2c0577bfb"
+    },
+    "SliceLift": {
+      "sha256": "7a286adfd57ef9beaf410e98ab648991912164aef0f8121dd132a15136b38832",
+      "imports": [
+        "SliceOpen",
+        "Target"
+      ],
+      "tree_sha256": "ccd08c83ecd26034dbf8bb9f041456f309d3da2437c68dcee08d7746778006a9"
+    },
+    "Plateau": {
+      "sha256": "e05e9ca1bd4d780c286a7e61aea5d75765508caab0acc23989efc86c46e84ad6",
+      "imports": [
+        "Target"
+      ],
+      "tree_sha256": "1ec5d3be0008129f636880e11eb86b526e987fa4c915cb9b2ccf77124ef375ea"
+    },
+    "BoundaryPlateau": {
+      "sha256": "9ec3c2196255a51b14aad00e1d1c8fe6dee7712e921b523422ae085274bcf583",
+      "imports": [
+        "SliceLift",
+        "Plateau"
+      ],
+      "tree_sha256": "d911d4101da2716aae74a15591254db67669e59f21a8e2980b0c9bf2ba33a8f1"
+    },
+    "PackedGF2": {
+      "sha256": "885fb7f1e0204f37ad6c28d0ee0fbd6660225616ec287314350953ee93d1530c",
+      "imports": [],
+      "tree_sha256": "394ed8bf12f63496df3cb5ad5315327522fec64321eaa824400d02847b642b1f"
+    },
+    "SmallModGrid": {
+      "sha256": "e5f362532dbe9f8d22f15bf44bdafbb9c498a5c0695c94f30087ae5ed2b0231b",
+      "imports": [
+        "ProjectedTangent"
+      ],
+      "tree_sha256": "ab505c5c1c523c4870d0439cda75bb7d1bbaed8898d9fda9f279551607a821d9"
+    },
+    "BinaryTangent": {
+      "sha256": "649527b88acea413c9a60c2e6e1beb375b34d3ca900f0ac617860e3343387f73",
+      "imports": [
+        "PackedGF2",
+        "SmallModGrid",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ],
+      "tree_sha256": "a8758bb0656d60b75814a910cf3256db3bc0457621a6f505e32d70c807da3143"
+    },
+    "GF2Data4_4_6": {
+      "sha256": "cce3412cf84e8b74ce80411881cf8d3a40d4ac93afee5455f97835fd78f075d5",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "8a25197fbbe5d78833b8eb31658784c9bcfa1b44ba91b31c62e478ebb4d72b3b"
+    },
+    "GF2Data4_4_7": {
+      "sha256": "895eaf6195e0ac4e8ad9bb24a1e35c0221c43d211a9535c0f93e8f7e8db6018e",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "bb51fb43d2070da79c98715fcfe718777d8530427ef8959ed4b0fcdeb5c78bcb"
+    },
+    "GF2Data4_4_8": {
+      "sha256": "947954196ff70e7bdd8c9a3842495168982c0f1d0ceab5857bc469b45887ca3a",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "ab7297e4af8f051886b902c73428d64a96f52736fbf0a85173aaab5cd8e6b79e"
+    },
+    "BinaryScope4_4": {
+      "sha256": "2f2878af4ed165f609ece3d420c4d80cdff3cf33a7a52f4ff7149154e4876bb9",
+      "imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data4_4_6",
+        "GF2Data4_4_7",
+        "GF2Data4_4_8"
+      ],
+      "tree_sha256": "1e924fee9ed92b7483c9a0bbb5e2c232b712c12f2457b12606387cce08d447bd"
+    },
+    "GF2Data4_5_7": {
+      "sha256": "6541016f6d3936f3d04d6da64e603a43b20b8312e28f060614c6fb0217a18945",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "1ea31e6f30f899da46d8a3fa9faffeeba5396cde905d0f3a0b8dfac4800ca9d1"
+    },
+    "GF2Data4_5_8": {
+      "sha256": "fa688e33e1164ffc61ab57ae76f8ba67b9f3f66ff9b5e76db71f4a1a4fbb744a",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "2c0f3e724f9a9932229e4dc6bd118fd58ef127923ab2960dbdefb37586476ff4"
+    },
+    "GF2Data4_5_10": {
+      "sha256": "346cac6b7139dc24971fda1a5f60d0aa3f0acb9d8cf015cfbafd2ad281cf6848",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "e143c8ccbba1030aa5c89c43d8d4c3cbaa3fbb76420dc74a78c3158dbd33483d"
+    },
+    "GF2Data4_5_11": {
+      "sha256": "b9d4d8663f49ad4d9687c8845eb06fc25ca331fdbe27d6d0fe84bc479e4084c0",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "9b070e20e9947fc871aa9d4c525972b89a5f73d7902f2c3767627ade4dbb4a86"
+    },
+    "BinaryScope4_5": {
+      "sha256": "76337b80d947f8e52e8ac9516c515f285a0959d8d269cbcae9e3dad59df22934",
+      "imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data4_5_7",
+        "GF2Data4_5_8",
+        "GF2Data4_5_10",
+        "GF2Data4_5_11"
+      ],
+      "tree_sha256": "8b91e966549162be85bab363a886875f908e8ce0dde5c7787cf99803014ed5da"
+    },
+    "GF2Data4_6_8": {
+      "sha256": "8b26123a85119e01cadfacedc6972ca50253a94fae4a35fecb6f847b4a592cf3",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "8d4f2d65296f51ff932521e16064ce4632c0103550c8552b768f5f44d3d55451"
+    },
+    "GF2Data4_6_9": {
+      "sha256": "3ec37f9861293c745f4f6464ea08d275d1e177ab3a25885d2ca560d0eaa9f8d4",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "7cda051d069b1f380d91c21a34cec3e66897d2afc17f0b40e495d09010197ae2"
+    },
+    "GF2Data4_6_11": {
+      "sha256": "0fb37fbe1ed6362f9f9e10ff347fdb0b92b5eb84761c1692db2f26cfe9fffae1",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "201b8c93e8db1ace94400928c91902dfc2c644d03b0bbd7bc374bd3052fd0f0d"
+    },
+    "GF2Data4_6_13": {
+      "sha256": "613c25220a66afd74fc56f64ec74515ddec272167946d3a100c0a04c3e535d82",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "6cfca5407463b36f75df8da0bb8f6c0940b3b1b35b84c3e01c6a075e196ba565"
+    },
+    "GF2Data4_6_14": {
+      "sha256": "f81669465eac738cf3044249de82d00827be0507376ec977eb15862a1390f8fe",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "4b53dd00ac9db09ea027179c812228b236f8f644a1c2cda7aed220347998d9e9"
+    },
+    "BinaryScope4_6": {
+      "sha256": "4ab779c31592ce6425f76a8fd0641737872e3328bd235bb9a2cc31edccf980af",
+      "imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data4_6_8",
+        "GF2Data4_6_9",
+        "GF2Data4_6_11",
+        "GF2Data4_6_13",
+        "GF2Data4_6_14"
+      ],
+      "tree_sha256": "b79a7f307b2aa86a1f1729f6f03999d8816ced772691663dd7911f23fd206d41"
+    },
+    "BinaryFour": {
+      "sha256": "850391a1705a1dcfb2720d3a08d92ed0e2e46159628e28cf2674f8f22bf3d911",
+      "imports": [
+        "BinaryScope4_4",
+        "BinaryScope4_5",
+        "BinaryScope4_6"
+      ],
+      "tree_sha256": "9d1012aaf1bf288f81983b920468912dd25f66f4ab3582377ee62881b6b1705a"
+    },
+    "GF2Data5_5_6": {
+      "sha256": "487eb5af8735a896c2b327b44922d068676cd95c61f168639cb2a7ae55034fb0",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "87c31b63d3f73b63c4427117edcd951d34f2f84261070da166ae775f1b2ee517"
+    },
+    "GF2Data5_5_7": {
+      "sha256": "1048aa4eb90b97341aaecf7284d73ed1da77597844860c267ee55dfc2d59cc6f",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "38dbed554bf36431944fdc250850924fa533f8e889609e9a73a82a9b39b4c7c5"
+    },
+    "GF2Data5_5_8": {
+      "sha256": "f6db0ea3aa39cc8d217fee2f59f2ac8c0aeb5651998d1d4a7ae86416f1fd056b",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "b131ec6ec98e7fd73ad165471666f76b6fd4410de7657040d91eb39998f06acc"
+    },
+    "GF2Data5_5_10": {
+      "sha256": "c2127726fed956d26bbf23399f768f62c083699d2fb556b54ea74c41245e2bc8",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "5f52d9cbdc749d9755f8a62fa9fc10b845c113ec68bb2b4670e020d13b214327"
+    },
+    "GF2Data5_5_12": {
+      "sha256": "0922fecb4fa3c3e796d7f95b252d2cb2af585e0b3dd62157eb8e6049d220f36c",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "a7bd889ac75cdd9a96e8f59921d300d79e717149f975243e7f58375f6badfe2a"
+    },
+    "GF2Data5_5_14": {
+      "sha256": "e6b668758d6cec8200a50fd9d226d965006770343cd1dad05c67c720dcf50fa5",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "35c0c2fbd2c3a10e68ab0e65d865976445fb7f29c4e289164f69b870fd40eb19"
+    },
+    "GF2Data5_5_15": {
+      "sha256": "97bc55e196f49bb6481c32b111922cceefb1f2853eba625dd0509f246748ab72",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "cf0f0b8826fca2415a5b8130d0b75e5f2fa0a183386e4fe21a9121295297e7bd"
+    },
+    "BinaryScope5_5": {
+      "sha256": "e1ea5d0224584dd215498f7f983aacdf16ad0dabe4e28fdda9664a7b146909a8",
+      "imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data5_5_6",
+        "GF2Data5_5_7",
+        "GF2Data5_5_8",
+        "GF2Data5_5_10",
+        "GF2Data5_5_12",
+        "GF2Data5_5_14",
+        "GF2Data5_5_15"
+      ],
+      "tree_sha256": "db476696501a82df68f814bd2edfeba655f97db1c5f56fb42a4cbf4493080c9e"
+    },
+    "GF2Data5_6_7": {
+      "sha256": "05166c155219c2d97482a74f7ba2c44859f01c978d2b7e991fe7e6d6964e1d8f",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "49b758feee1056fdce95230f60902ee1885d0e7f08b8704fb49c3b4577a01107"
+    },
+    "GF2Data5_6_9": {
+      "sha256": "e19c524fea63abc2f913b32f9fa9876ea1bbdb684d8d2748e3f7c02ccb64ed3c",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "5bbdc3382d9d1255b93c440adda6a6d3328ebde802c35a9fc2c7addc65d59c62"
+    },
+    "GF2Data5_6_10": {
+      "sha256": "b00a5dcd16cc4d4407a38d2affcd580e1eea4586f7a43482fedc82aebe80fa5e",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "2631fa9b58e797d34d0d5add7ad7c90c44b6f307f4147c02baa8fefc7226cda2"
+    },
+    "GF2Data5_6_11": {
+      "sha256": "67addd6987482f199ba11c841d406a4d8ad4c58b6737f3475fc84609ae6e15a9",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "6a772696107c9046c98aedb7628adbd692073475d4dbd0c73639e5bafd1bb3de"
+    },
+    "GF2Data5_6_13": {
+      "sha256": "157481ca07e5b31c4f353bd2531a4a990c77fa7b55eedd6e911b043f01f9a919",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "2f033c4a9d3f886a055857717c298f7cdcedd10a152459059cabc05189c1e34e"
+    },
+    "GF2Data5_6_15": {
+      "sha256": "49b2ca5fcde2c194213520e0f9d149e280dcc9cb7b9bca9efa8006a12d128d94",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "b26b19d605e9cefba08682848bf2761b05e47fa072cbf487a01e674daf25da45"
+    },
+    "GF2Data5_6_18": {
+      "sha256": "ab56ab4cc8e876291a3a9e98a5a17d279951c29a43072f2fff4f1472c5df4917",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "aa689c983ef70fecf00f7a0f4040eae6ac71b5e255eb4eb9f79f67f9e8ce6011"
+    },
+    "GF2Data5_6_19": {
+      "sha256": "7c1293229ad4dd369ca522c1d19f9e5d10f052d102a8d448d592cef0576d6cce",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "dc24af08574a5e91929789de8ee4880debe3261cf362c80d9063abcd5ccd0f07"
+    },
+    "BinaryScope5_6": {
+      "sha256": "db5d2400f045187873ccf750467b5d78ba1e56d6a4a623af7eff24c343e32a54",
+      "imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data5_6_7",
+        "GF2Data5_6_9",
+        "GF2Data5_6_10",
+        "GF2Data5_6_11",
+        "GF2Data5_6_13",
+        "GF2Data5_6_15",
+        "GF2Data5_6_18",
+        "GF2Data5_6_19"
+      ],
+      "tree_sha256": "08947725d559397e4a4a6a73fc0eba06018f08ca91ddfba1665fd7e7283a142e"
+    },
+    "GF2Data6_6_7": {
+      "sha256": "85771143b9821cdf7d55fb7c34664fa6baade60ca8fc02d885a390087721a6c2",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "d559c3b04adc2b2e780f104c5f3b655aec11b626e31f817a1eae56ed691dd326"
+    },
+    "GF2Data6_6_8": {
+      "sha256": "260a49f854d3f20abbc20f2380a0df5f8f1186da4fddf9e87aea6f8988a7da7c",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "b363bff3392a52335f1a005bf087e9e0fc3da670d7e0572c7640a2ec3ac3e8ce"
+    },
+    "GF2Data6_6_10": {
+      "sha256": "b200cfcaa0eaacb8d5ebeaac251eb22903011be8077caf8f5d4a09bb8dd4f21f",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "2d627fdd684ee717b057db01e389df149a86e57ff05408adc807ae22153da1de"
+    },
+    "GF2Data6_6_11": {
+      "sha256": "94495f8619fb421f2ee51d4fa73c52103cee290ce2b346c04575dd58c57475c7",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "24c6c9fcf7a0e6b8f2a465eec7424d7a04e7a78738889aca565f90659bac8fab"
+    },
+    "GF2Data6_6_12": {
+      "sha256": "32b0877f37964b865fc5e495ef55205011bb8146d31eff3f166ed3a3a9bc08a4",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "38993abeda21dbf0bbe457e4e10b807a197cbb0f9909bca2e38a7ddfaeddbe33"
+    },
+    "GF2Data6_6_14": {
+      "sha256": "5ea0b5a1226c313370ed41a3ad56e58319f50463f64c20fec0dba9a72ec4bf86",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "6247c86ca18016e47be06286c811efc7b24986b3cb9d946a89ee7099314d23e9"
+    },
+    "GF2Data6_6_15": {
+      "sha256": "ef0e8d8a2ffec54be406a1d2f7816a9bd582a08a0a687615cee2d86334f16586",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "eab5088c89025128da8687d4c3343b58ae538673a7d010a4969014cd4ad028b7"
+    },
+    "GF2Data6_6_17": {
+      "sha256": "e101ae311267111411c7e985192b477602a7e3fcc9853c0d4da549028eccd306",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "ffced27c0ef2f3288cab7a1a9a19b89dd9381dd706ac9efa8eb2f4066f224d30"
+    },
+    "GF2Data6_6_20": {
+      "sha256": "e79575d5e720e7b59f4347eff28bff3124bee662fcde68055666b87f462319ad",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "8fb329e4f1f25d2c45ed3d0689754b7def25074f3872cd31a5deeadf9dcf887e"
+    },
+    "GF2Data6_6_22": {
+      "sha256": "5c1e489b8b089f6f64d3bd234fb28f060cd2654b46b4489aa0c1a01e327e8ad7",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "6ea731646b46698bb8462f98408feb5bc3ef9e5ee48c01aac3a18deddad75223"
+    },
+    "GF2Data6_6_24": {
+      "sha256": "e010a8f7d1dd60c9f3ebd2d43af4d650be9c815cb22a72b2e9d0fa1a2f6dd8d5",
+      "imports": [
+        "PackedGF2"
+      ],
+      "tree_sha256": "16f8f3ee389a3178a4129d80f762af0b65fd56a0119455ad1fe46895f180ba47"
+    },
+    "BinaryScope6_6": {
+      "sha256": "3d09ba4e610b98e2c1be0f9280c4ce6cba02248693bc8883c5d9edc1f51a7b14",
+      "imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data6_6_7",
+        "GF2Data6_6_8",
+        "GF2Data6_6_10",
+        "GF2Data6_6_11",
+        "GF2Data6_6_12",
+        "GF2Data6_6_14",
+        "GF2Data6_6_15",
+        "GF2Data6_6_17",
+        "GF2Data6_6_20",
+        "GF2Data6_6_22",
+        "GF2Data6_6_24"
+      ],
+      "tree_sha256": "19f661db0ce89ee31bb5516cd33efbbe47410730d7d2e584d6a0122c41b2bc8f"
+    },
+    "BinarySmall": {
+      "sha256": "19419c0be7e67e995d842f73b953ed003412a2ef30a9e8d81b2a3d3856e7fafd",
+      "imports": [
+        "BinaryFour",
+        "BinaryScope5_5",
+        "BinaryScope5_6",
+        "BinaryScope6_6"
+      ],
+      "tree_sha256": "8b6c97bd46ce31ba4988b89b7cb51f2d02e4c80a062b0ded230adbddb6fa680e"
+    },
+    "FourEven": {
+      "sha256": "56bc18f3db1f0a164aea6b0b581d26b7a41954bad436b970f8f59abdd3370006",
+      "imports": [
+        "FourDirect",
+        "DirectPacking",
+        "DirectAxes",
+        "BoundaryPlateau",
+        "BinarySmall"
+      ],
+      "tree_sha256": "59b524b06ce81a8af42fd70587898ce87508a3e5442c874ab5fb2806ac4fc677"
+    },
+    "FreeRow": {
+      "sha256": "d8caebb29dc6614c62ab0a8f41add5bc68e8d5cac27b9db0e617cf68e8d1de0a",
+      "imports": [
+        "FourEven"
+      ],
+      "tree_sha256": "cf13daf9b272dc6326934b34eb0d7bf376a3ecb052787907dea65d2ef39399ea"
+    },
+    "OddSlack": {
+      "sha256": "10451a3d5f98aafc003b4f4e3981aab2c9d45686ba349f21efec16bd03ce33f0",
+      "imports": [
+        "FreeRow"
+      ],
+      "tree_sha256": "93ecd9dd94a0aaad2252769006e6bc963813dccd0d9fc185d06df2c4e4ec46b3"
+    },
+    "OddSlots": {
+      "sha256": "ddfacc09396ae476d3984a5edf0f40da2414a3aadcc576dc0bf093a197b475c6",
+      "imports": [
+        "GaleBlocks",
+        "GaleRestrict",
+        "Mathlib.Data.Fintype.Sigma"
+      ],
+      "tree_sha256": "c4c619619a3bdf796f4e5e29c2e197d444015a460b51cbf1c565165a3c0fa458"
+    },
+    "OddTarget": {
+      "sha256": "3491aaf843f32fcba771072bd5917df1cda6eb367c636eeae7f3fa98e3d282c6",
+      "imports": [
+        "OddSlots",
+        "BoundaryPlateau"
+      ],
+      "tree_sha256": "baff3a2ca5b119b17871cd92f88bfec5259a7a75b66155e5d0572fbed60a2b60"
+    },
+    "OddPairOnly": {
+      "sha256": "38ff627084c942d0999a49d2285836a786771a5d9bf2414d204a0b837bbf5edb",
+      "imports": [
+        "OddSlack",
+        "OddTarget"
+      ],
+      "tree_sha256": "47717130e5590d239d24106158c0afb19ce75b7da77dab1c64bb3eb790693bc2"
+    },
+    "OverlapLift": {
+      "sha256": "5513ca9c073d28dc9632eeffe6e91e29f18f933efd9982b3ae1bb36f5f80ce85",
+      "imports": [
+        "OverlapWitness",
+        "SwapCapacity",
+        "OddPairOnly"
+      ],
+      "tree_sha256": "7bcf807ab795a2e71d914774df4d0d994c547c7eb2cd1adf123510fe94a2b233"
+    },
+    "AxisMultiDirect": {
+      "sha256": "384769632cb4acb620eb83a7d6e5c44a8b03eec55fa1f03d16bfc7a7cbcd14ab",
+      "imports": [
+        "AxisMultiControl",
+        "AxisGraphDirect",
+        "AxisFreeBlocks",
+        "OverlapLift"
+      ],
+      "tree_sha256": "20d5eb10b5d8bb815da16081c8f8021fc956e6611880aaf28bc71a888b11ea0c"
+    },
+    "AxisMultiProfile": {
+      "sha256": "0a4f486c4f859dcaaa83e0e9c7414b6dbd1262800d53d247994501c514acf4cc",
+      "imports": [
+        "AxisMultiDirect"
+      ],
+      "tree_sha256": "f254dd9b6a11c0724e8a3093046c6cb683067a628e4937183b5bdeda9becdced"
+    },
+    "AxisFractionProfile": {
+      "sha256": "236fdcf2e6d3044e9bf13f448474afafcf6cb0670c20fbaac322cdd650670fab",
+      "imports": [
+        "AxisMultiProfile"
+      ],
+      "tree_sha256": "70d1b4bbdc411ddbdf375afe61aad8e1f9421e5c96d3d971c4206755132b42fc"
+    },
+    "AxisRationalProfile": {
+      "sha256": "dc909cfda69e1ea8a09ae5871293fe3b7ffa25399c069ee20214a8a6e54e0e12",
+      "imports": [
+        "AxisFractionProfile"
+      ],
+      "tree_sha256": "0fc05c35a4d96a46939d68944331058c0bb528155d60917c76ae0ec3764f64e4"
+    },
+    "AxisGraphCapacity": {
+      "sha256": "9f3d1cc91b501e50c7accd717123d96b43e3eac1ddd75a31ca44248dacbefc98",
+      "imports": [
+        "AxisGraphDirect",
+        "Mathlib.Logic.Equiv.Fintype"
+      ],
+      "tree_sha256": "72371a198ee078cc94b1db10ae8644e9f985c9cd8fac2f8375358bfdc35b76fe"
+    },
+    "AxisGraphCoverage": {
+      "sha256": "d1d8e196eff4fac4a2b94d0f25ccc61238a246bcef00451dace6a925553d843a",
+      "imports": [
+        "AxisGraphCapacity",
+        "DirectPacking",
+        "DirectAxes"
+      ],
+      "tree_sha256": "cab08afcf8db92bc3f5a388516c0073d6f9987e2ac3cca6c8a7591a2bd880237"
+    },
+    "AxisGraphRemainder": {
+      "sha256": "23f604f03d57354bb49aad168b6b38815c02d7cf682d693ba1c108d6f8557465",
+      "imports": [
+        "AxisGraphCoverage"
+      ],
+      "tree_sha256": "07a98d34bdca49ed212d57da83cc583bddd66fc9a56f13318f2c0009f10d5a6f"
+    },
+    "AxisFractionGrid": {
+      "sha256": "3eb9fd9eac98f7194a9c902d9c63523a84439e7000e7dae4b4fa59f63c8e073e",
+      "imports": [
+        "AxisFractionProfile",
+        "AxisGraphRemainder"
+      ],
+      "tree_sha256": "dccc9f14dc63ede34d39487a2c93a8b3f3cdf0700ed12d7a4a504c0c73fa64df"
+    },
+    "AxisRationalGrid": {
+      "sha256": "d78b550236e393e492f1c509c9c977ee6f33ba60cde7b2c5d2d591195016ea5b",
+      "imports": [
+        "AxisRationalProfile",
+        "AxisFractionGrid"
+      ],
+      "tree_sha256": "08912ba1bf5dae92f0323a45d81a8cfd1462dbc85236139a37f22255e4c76efd"
+    },
+    "AxisUniformSlots": {
+      "sha256": "31706d0bbfc05b260860b8d64d5b45c7fdd1209c6e09cc90d4e4aee5b6b48b64",
+      "imports": [
+        "AxisRationalGrid"
+      ],
+      "tree_sha256": "2a7c409fdb4f20e59b65e39b522942a647ec842beb0f2e304c965b68b5d87991"
+    },
+    "AxisUniformGrid": {
+      "sha256": "e3934ecb1edd6204b2d4c97c30d561caa73438c5b780ab0dea88f4220076ce85",
+      "imports": [
+        "AxisUniformSlots"
+      ],
+      "tree_sha256": "b9ae9b61699cd45ad35e25e3bcd9d286d39ecf04c3412f6ccf07f4daf7849f83"
+    },
+    "AxisSplitCoordinates": {
+      "sha256": "ae5254b8b09721db9c54c472e818e237aa272650b95f1ce2bc974cd06103596d",
+      "imports": [
+        "AxisUniformGrid",
+        "Mathlib.LinearAlgebra.Determinant",
+        "Mathlib.Data.Finset.Powerset",
+        "Mathlib.Data.Finset.Sort"
+      ],
+      "tree_sha256": "5515a19d54f07b5c5b4290b8d00e4321e847009f3154768b987a987e4404d141"
+    },
+    "AxisSplitDiagonal": {
+      "sha256": "3587a38222b5b4a3369b1ba7093e74636a5a3bc9c37365b9eeaf98832e914d55",
+      "imports": [
+        "AxisSplitCoordinates"
+      ],
+      "tree_sha256": "ac08b2f212d4cc6dc25d6f789b4e033a35694662b0e324fd4d5d2085f3f44a9a"
+    },
+    "AxisSplitPadding": {
+      "sha256": "1779e83f046c9a45a63439227630feb8e4d0f7a3f5c37f95e9b65aef8515152c",
+      "imports": [
+        "AxisSplitDiagonal"
+      ],
+      "tree_sha256": "01d3db7c72855ef932a5d22c08b54885a520fd73de86629f71306e2ecc7bf5f1"
+    },
+    "AxisSplitStack": {
+      "sha256": "b64c0a1ddd6edfef20ad5614461f0f912979d17dbe2ad242d486e7cb177a529f",
+      "imports": [
+        "AxisSplitPadding"
+      ],
+      "tree_sha256": "81a001a15220f1d3c1b347ce6ffa5622b8f893f586898bb2dc4affbb44fc89e5"
+    },
+    "AnnDimension": {
+      "sha256": "ac7ac038373e53c5b3b98835f4af04f7e2544dcae8fbb54c86f3e048dd864759",
+      "imports": [
+        "NodalGeneric",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ],
+      "tree_sha256": "0209695fa27d52f3d4904e02524e85f744c5bb2f08fa1cd1e79ce8ac96f16889"
+    },
+    "RadialRank": {
+      "sha256": "c0ccce1e93e9c5340883d45524b1e184e9ca75bb4834d7f72ff606a8e6fe55e8",
+      "imports": [
+        "AnnDimension"
+      ],
+      "tree_sha256": "7ab0ef4390a12c988ec87a62b2bebb971a29b2a48867e13260cc2538dd9b6662"
+    },
+    "RankOpen": {
+      "sha256": "68181950b167e38716bc8d86d6ad73eca9e1491c6cb8549137b5825438f2abcf",
+      "imports": [
+        "ContactColumns",
+        "Mathlib.LinearAlgebra.Matrix.Rank"
+      ],
+      "tree_sha256": "e4b7351679578a674b3c3af6f68d49d531b475e1c6041161ef586e2a9a4f9015"
+    },
+    "MarkMatrix": {
+      "sha256": "41ed4811f8764e6f02afabefdbd52dc496e105a48253383261c70efe819b01f1",
+      "imports": [
+        "RadialRank",
+        "RankOpen",
+        "GaleCells"
+      ],
+      "tree_sha256": "5785a7ecfb09d2d22f54dda1a8d6836f263a6316619083ac641915264c537bd6"
+    },
+    "NormalSum": {
+      "sha256": "2e2a3e38978a6e8044100ecad739ceb1b45a1437eee6e52a09d82f42ab769202",
+      "imports": [
+        "MarkMatrix"
+      ],
+      "tree_sha256": "225af59d90d465b8ba2d016b267b1ae6d4bbab265d337b42230b81a9badab8ab"
+    },
+    "AxisPivotFan": {
+      "sha256": "f5665fd703b9eace56f2366411700d74b17b54e3eb9cdbc4574a398536dbd8fd",
+      "imports": [
+        "NormalSum",
+        "GaleCells"
+      ],
+      "tree_sha256": "7f6e298033ba94367f96ef4cd4598c3322b18b51928273991569dfb0568d3eb5"
+    },
+    "AxisPivotSlots": {
+      "sha256": "d0a65f2a8b8a6104ac26dfb6034c3020d9c25e87d72b1fd7ca8b0c6ea4fc2bae",
+      "imports": [
+        "AxisGraphCapacity"
+      ],
+      "tree_sha256": "43c317659cc772eefdf8ebc7f9c588fcf382bda9151bc2fcb4ca6c8848e4fe55"
+    },
+    "AxisPivotRead": {
+      "sha256": "b44da0d7d326472d4bf2f944f28167766047a0e71a83db5a0ac3f8c3cbcfad65",
+      "imports": [
+        "AxisPivotSlots"
+      ],
+      "tree_sha256": "91c7e96960b407c38ba2915eb4128bf2d17a92e2ee5b1abb7e340cf428356e1b"
+    },
+    "AxisPivotLocal": {
+      "sha256": "32066d11496c250efe77a142ab562ab1498f86ea4e0c1ba3a5cbba88b4877453",
+      "imports": [
+        "AxisPivotFan",
+        "AxisPivotRead"
+      ],
+      "tree_sha256": "a3b499feb08b5a2db13b810f01d226d95d0dc0cd0c0f5fb6fb35668e7b7b0cb9"
+    },
+    "DoubleGale": {
+      "sha256": "2a7996183f0aab6a1ba23438aba4da0ac9d177497578193c5331ed50a2e81daf",
+      "imports": [
+        "NormalSum",
+        "OverlapWitness"
+      ],
+      "tree_sha256": "0c1387ab517fcfa2a47f9890de005569fffa2a8b8f3e95f7fcba26f83720525d"
+    },
+    "SinglePivot": {
+      "sha256": "b27fd005c3f64de9255ea34488bffb0689c7e8beedb38c0b5f41af72a99e0bd5",
+      "imports": [
+        "DoubleGale"
+      ],
+      "tree_sha256": "9198ee57cf9b91c777dcccfa398458ccc12b8f597b834f287a68611d03af0a96"
+    },
+    "KneserSwaps": {
+      "sha256": "ce89229593c91e23c0201329119491fa97dfc11f36ffe40d4d8be2f15c23502d",
+      "imports": [
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic"
+      ],
+      "tree_sha256": "e618ae9f0d21c229b8416e066d0439351bac4425e646fdcfe6d0a23ea493b5da"
+    },
+    "PivotLines": {
+      "sha256": "d97ed4e708613d147fd4ecdbd5101af96342b80ff31abdc3e87807090aa0532b",
+      "imports": [
+        "KneserSwaps",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ],
+      "tree_sha256": "4c31ebfc56c49a9d8bdf0ce02c4e759d166e458af4d536911dd7289184b69b6c"
+    },
+    "NormalSets": {
+      "sha256": "b17b1ed7e88f906ed89d19e34116da2b394e8dadb86720d5d305d64da6f80f9f",
+      "imports": [
+        "SinglePivot",
+        "PivotLines"
+      ],
+      "tree_sha256": "75a8346b206d7f78203433c584f4cc4997d969b731776523c640d83b2b200465"
+    },
+    "GenericPivots": {
+      "sha256": "b91bbe7a99259bf0ba0617f8a843d210c9ea7deacefad705de83570fb9c96cc9",
+      "imports": [
+        "NormalSets"
+      ],
+      "tree_sha256": "576a3590b6ae930ee35c8cf7524e93a1bf85de01100fc5a3d65b24b4e0483527"
+    },
+    "AxisPivotPrep": {
+      "sha256": "1be40ee68a15a82db3453e1cddc320bf22779cc9f7ea22dd578162c5c939bcd9",
+      "imports": [
+        "AxisPivotLocal",
+        "AxisGraphCoverage",
+        "GenericPivots",
+        "OverlapLift"
+      ],
+      "tree_sha256": "a79b1d04fef6529f8a7d70e60d85cadedaf98a85ef8b1c86983bf73a986c61b2"
+    },
+    "AxisSplitRows": {
+      "sha256": "c7af356441940acf1143148951883d581b32be66993ac852fa4af683f2eed03e",
+      "imports": [
+        "AxisSplitStack",
+        "AxisPivotPrep"
+      ],
+      "tree_sha256": "943f6d573dd5b6acc6aa48b86187ca7e52476a5bf3c4a77a9afa976adb84be95"
+    },
+    "AxisSplitQuotient": {
+      "sha256": "a821ca0de97c662ff3fac5c6bee0f17a62ad077915a16c6c0a447e9a6f33c171",
+      "imports": [
+        "AxisSplitRows"
+      ],
+      "tree_sha256": "2dda7c23596138fec11f0a9ceb11c967a85c4491e269959128466c06af1ba12e"
+    },
+    "AxisSplitActual": {
+      "sha256": "4b89cdd56f28a6251883d9b25256b36a0da89e9e17c2622d8c4aed9d592fdac8",
+      "imports": [
+        "AxisSplitQuotient"
+      ],
+      "tree_sha256": "573944dd78d31c96d72f1d7b098718520bd74e4d134ca919a4fba9ffdb6b026e"
+    },
+    "AxisSplitLabels": {
+      "sha256": "10c0f770deade5e48d015de6eeaa80396a79949efcd7f91f936818b5b9a6f609",
+      "imports": [
+        "AxisSplitActual"
+      ],
+      "tree_sha256": "52b8e4f98ec274a66d1005d770130964f2f50a1f269a65bf60b523c2bafaf235"
+    },
+    "SetPivot": {
+      "sha256": "d1ef04703092fd02bb1fce43e070fd502e3987ebb1c876b79ad87ef3ddef1c35",
+      "imports": [
+        "GenericPivots"
+      ],
+      "tree_sha256": "b8bda25d9e107c3ead0417dd264bfc1056b6fbb61f8375998dfa3af6b0fc03b7"
+    },
+    "PairedTransport": {
+      "sha256": "7a69a106dd5e6dd40cac79d7f5efc26449397371f5d4e83009d8d65ba8c55a7e",
+      "imports": [
+        "SetPivot",
+        "OverlapLift"
+      ],
+      "tree_sha256": "9e0d5515108a1bcc070147cf0080473c3959084193615a6d0af41427ea3c7cac"
+    },
+    "AxisSplitBlock": {
+      "sha256": "eba49011353c97a9301446ec92041bbefe62f6aea2db82822115154af9bee4fe",
+      "imports": [
+        "AxisSplitLabels",
+        "PairedTransport"
+      ],
+      "tree_sha256": "3e7f467590e036148438c7ac5841c4a386ab6c34c5e4289cf39b6cb53006e6da"
+    },
+    "AxisSplitGrid": {
+      "sha256": "c21efc9b3d1770a26aaef3e57cb060755ecc225a0f073f16d4e51ea49e3032f5",
+      "imports": [
+        "AxisSplitBlock"
+      ],
+      "tree_sha256": "12cb9f254e715bcadd21a56a4aa1100f591c6b130afb418842651898eb74366d"
+    },
+    "AxisSplitSlots": {
+      "sha256": "43fe327d7867e0c7efc3eb3cac78c56d10a8826be83922774a4d548d108db00e",
+      "imports": [
+        "AxisSplitGrid"
+      ],
+      "tree_sha256": "cc460381b01120018a30a98135432873e24fdbbd2e05bbd43c29f9c6b4c56277"
+    },
+    "AxisSplitRead": {
+      "sha256": "31314983b4a4e26440bd8c774ea8fd24ee54a57b5342bc0537981b9f89526edd",
+      "imports": [
+        "AxisSplitSlots"
+      ],
+      "tree_sha256": "23b6751db0ec645726623315191920e52d01857303241998a236fbdc4160d889"
+    }
+  }
+}

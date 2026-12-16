@@ -5468,3 +5468,10 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Submission:** pinned 512 KiB child-step preflight tests; no official checker pass, no PR. **O:** full PaperInputs and exact official H3 remain open.
 
 [Lean Wave 16](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave16) and [certificate sources](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/LeanArchive/2026-12-16/Wave16).
+
+### 2026-12-16 — Rectangular H3 Lean Wave 17
+
+- **Lean-verified:** `four_initial` covers all strict four-row cases with c ≤ b+4, including the previously missing congruence class. The literal (8,29,31) witness leaves two eight-row short seeds; the (9,15,16) and (9,15,17) witnesses complete the width ≤15 short strip in Lean. Two further (7,39,40) component proofs are not whole-format spanning.
+- **Lean-verified on exact keys:** 82 Mono and 65 Flex lower atlas cases close via genuine constructions. Named-route census: 26,058/26,430, with 372 outside. The census and provisional finite searches are not standalone H3 proofs.
+- **Lean-verified conditional tools:** local slot allocation and overlap-to-grid, a shared projective chart for the exact full-rank local matrices, and graded incidence with maximal-basis balancing. Their remaining existence/incidence inputs are not assumed as new axioms.
+- **Open:** residual exact H3, in particular remaining short seeds and near and long construction obligations; the official statement and official checker are not claimed complete. See [Wave 17 proofs and notes](Workstreams/RECT-H3/2026-12-16/paper/LeanWave17/README.md) and [source archive](LeanArchive/2026-12-16/Wave17/README.md).

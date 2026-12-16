@@ -874,3 +874,7 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Submission:** pinned 512 KiB child-step preflight tests; no official checker pass, no PR. **O:** full PaperInputs and exact official H3 remain open.
 
 [Lean Wave 16](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave16) and [certificate sources](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/LeanArchive/2026-12-16/Wave16).
+
+### Lean Wave 17
+
+[Modular integration and audit logs](2026-12-16/paper/LeanWave17/Integration/REPLAY.md) and [checked scope and open obligations](2026-12-16/paper/LeanWave17/README.md). The exact-equivalent wide interface removes the all-width four-row initial strip and both new middle packet lists; the separate short interfaces add eight-row and nine-row literal witnesses. A residual equivalence is not a proof of its residual proposition. Prior checked artifacts are unchanged.

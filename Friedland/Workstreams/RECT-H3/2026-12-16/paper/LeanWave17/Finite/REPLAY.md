@@ -1,0 +1,3 @@
+# Finite certificate packets
+
+Reassemble the archives in the Wave17 archive manifest and verify SHA256. Use the same toolchain, imports and per-module replay commands as Wave16. Axis7 extends the Wave16 donor sequence with independently checked terminal geometry for donor 1 and donor 3 (`donor1.order`, `donor3.order` list dependency order). These do not furnish a full-format witness. Axis9 contains checked base/cache/slices and terminal proofs at (9,15,16) and (9,15,17); the (9,16,20) candidate is not counted without a checked terminal log. Axis13 preserves the separate residual (13,13,30) candidate and its reduced-memory bound sharding; do not infer a terminal Lean theorem from the search log or from partial sharded checks.
