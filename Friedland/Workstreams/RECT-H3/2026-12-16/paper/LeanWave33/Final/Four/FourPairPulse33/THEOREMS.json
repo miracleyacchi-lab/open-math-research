@@ -1,0 +1,25 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "(marker j).val+m/l+1 \u2264 (marker i).val",
+   "hypotheses": "H: PairData k l m D \u03b4, j<i in Fin D",
+   "name": "RectangularH3.Four.Bins.PairData.earlier"
+  },
+  {
+   "conclusion": "(marker j).val+3 \u2264 (marker i).val",
+   "hypotheses": "H: PairData k l m D \u03b4, j<i in Fin D",
+   "name": "RectangularH3.Four.Bins.PairData.sep"
+  },
+  {
+   "conclusion": "pulseA at marker i and slot j,w equals z^(m/l+2\u2212w) if i=j, and its own value at zero otherwise.",
+   "hypotheses": "H: PairData k l m D \u03b4, i,j in Fin D, 0<w, w+offset(m,l,j)\u2264m/l+1, z complex",
+   "name": "RectangularH3.Four.Bins.PairData.slotA"
+  },
+  {
+   "conclusion": "pulseB at marker i and slot j,w equals z^(2\u2212w) if i=j, and zero otherwise.",
+   "hypotheses": "H: PairData k l m D \u03b4, i,j in Fin D, 0<w\u22642, z complex",
+   "name": "RectangularH3.Four.Bins.PairData.slotB"
+  }
+ ]
+}

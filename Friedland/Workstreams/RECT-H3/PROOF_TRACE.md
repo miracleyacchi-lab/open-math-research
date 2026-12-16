@@ -1044,3 +1044,7 @@ Quarter-rate whole branch `wide_four`: LeanWave33/Late/Wide/frozen34-quarter wit
 [Checked sheared gain, exact modulo gate, and bidirectional prices](2026-12-16/paper/LeanWave33/Terminal/README.md).
 
 [Separate H/G witnesses and reproducible price coverage accounting](2026-12-16/paper/LeanWave33/Added/README.md).
+
+Modulo replay and pulse coefficient lemma: LeanWave33/Final.
+
+Sheared exact target adapter: LeanWave33/Final/Long/ShearedTarget.

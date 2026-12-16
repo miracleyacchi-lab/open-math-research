@@ -5665,3 +5665,13 @@ All numeric-only and unverified geometric residuals remain separate.
 
 - PairUnion33 joins the two detection witnesses with independently chosen second and third factors under a common projection, slopes and pairing. It yields actual GridSpan from explicit conditions; construction of both witnesses throughout Paired remains open.
 - Exact C-only price-scope accounting is separated from the Lean theorem (not a new coverage count against all prior methods).
+
+- Independent replay passed for exact older Long31 modulo equivalence. FourPairPulse33 isolates pulse coefficients, not full paired detection.
+
+- The seven quarter-rate modules of the new wide branch independently replayed. Logs in LeanWave33/Final/Wide/frozen34-quarter-replay.
+
+- Large-axis obstruction sharpened via StarField32: strict failure forces H+w<E, w≥2, and 2(E−H)≤w(w+1) with w=L−M. This is a proved necessary condition, not a numerical exclusion of every obstruction.
+
+- ShearResidual32 attaches the sheared and plateau-lifted selector to the exact official-target equivalence without asserting unresolved predicates.
+
+- Middle priceEnds33 proves DeficitEnds iff its unpaid endpoint residual, with actual witnesses for (14,15,112…114;170).
