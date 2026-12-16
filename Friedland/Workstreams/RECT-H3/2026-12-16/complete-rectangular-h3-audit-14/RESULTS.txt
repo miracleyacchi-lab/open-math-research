@@ -1,0 +1,6 @@
+Local exact modular regression, F_1009:
+constructed: {'ordinary': 3472, 'selected': 3472} random: 1386 extra attempts: 7 field: 1009
+bridge witnesses: 243 extra products: 324 max columns: 468 extra attempts: 2
+specific a=6 k=3 M=11 q=3: products=48 bridges=4 rows=153 cols=144 rank=144 attempt=1
+Commands: python check.py; python bridge.py. Specific example calls bridge_witness(6,3,3,11) and matrix(F,X,Y,3) with generic F, and checks rank=144.
+Local scripts/logs SHA256 and ZIP integrity passed. GitHub file readback not performed; uploaded script comments differ from local versions but executable statements are the same. No extrapolation of these finite tests to H3.
