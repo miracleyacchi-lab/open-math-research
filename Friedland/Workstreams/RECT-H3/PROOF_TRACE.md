@@ -878,3 +878,5 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 ### Lean Wave 17
 
 [Modular integration and audit logs](2026-12-16/paper/LeanWave17/Integration/REPLAY.md) and [checked scope and open obligations](2026-12-16/paper/LeanWave17/README.md). The exact-equivalent wide interface removes the all-width four-row initial strip and both new middle packet lists; the separate short interfaces add eight-row and nine-row literal witnesses. A residual equivalence is not a proof of its residual proposition. Prior checked artifacts are unchanged.
+
+**Wave 17 addendum:** [late verified nine-row, split-packet and first-remainder proofs](2026-12-16/paper/LeanWave17/LateChecked/README.md); the strict H3 residual and official checker remain open.
