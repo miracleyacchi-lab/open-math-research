@@ -5879,3 +5879,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave59: checked SIX small-seam seed
 
 [Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave59/README.md). Packed kernel checks and their lift to the literal complex matrices prove the fixed base determinant and all 26 transverse determinants nonzero. The common deformation, small-seam terminal, and full H3 remain open.
+
+
+### LeanWave60: verified common ordinary and exceptional FORTYEIGHT data
+
+[Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave60/README.md). WideOrdinary68 realizes ordinary outer-product and exceptional-arm data together in an adapted frame given projected independence. The common actual-label input, exterior incidence, largeFirst and full H3 remain open. In SIX, the determinant tests now produce the 26 scalar quotient equivalences and the joint 20-block linear equivalence; the analytic and contact steps remain open.

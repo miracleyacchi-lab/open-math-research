@@ -1,0 +1,5 @@
+# RECT-H3: simultaneous ordinary and exceptional data in adapted coordinates
+
+WideOrdinary68 checks FORTYEIGHT §1.3 in one adapted coordinate frame, with the stated projected first-axis independence within active columns and projected second-axis independence within each owner's list. Two actual dual matrices then realize both ordinary lists and all exceptional arms at once. This does not construct the common actual-label open, prove exterior incidence, or discharge largeFirst or official H3. All four declarations passed Lean with standard axioms, not a separate official checker.
+
+**SIX.** The Wave59 determinant facts give 26 complex linear quotient isomorphisms and the direct product for the 20 moving points (PaperSmallSlotPartial63). Both new modules compile with standard axioms. An equation identifying their direct product with the differential of the literal perturbation, the local simultaneous deformation itself, and contact exclusion are subsequent steps, not claims of this packet.

@@ -1,0 +1,3 @@
+* M / checked Lean: Tests.paint, Tests.adjust, Frame.keep_arms and Frame.onto_fixed. Arbitrary ordinary outer-product prescriptions plus all exceptional restrictions of both owners are realized in the same two dual matrices after the stated projected independence conditions.
+* C / build receipt: corrected import overlay, source unchanged; 46.45 seconds, 2,275,636 KiB peak, warnings-as-errors, standard axioms only. The existing failed pre-elaboration log is separate. No separate kernel replay.
+* O: fixed special scalar tests, normalized shared bridge, actual label/frame witness, incidence exclusion and the full width, largeFirst and official H3 terminals are not implied by this local result. No new finite counting or rank claim.
