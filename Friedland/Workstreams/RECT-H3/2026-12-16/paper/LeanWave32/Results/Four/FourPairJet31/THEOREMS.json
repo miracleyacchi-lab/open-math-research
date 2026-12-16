@@ -1,0 +1,25 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "\u2203e\u22600, \u2200 x, A x+e \u2022 B x=0 \u2192 x=0",
+   "hypotheses": "complex-linear A,B:V\u2192W; a finite coordinate injection for V; \u2200x y,A x=0\u2192A y=B x\u2192x=0",
+   "name": "RectangularH3.Four.Jet.lift"
+  },
+  {
+   "conclusion": "F(q j-q i)(y j)(z i)=u*G b(y j)(z i)",
+   "hypotheses": "Compatible x q y z F G; x j-x i=u \u2022 b",
+   "name": "RectangularH3.Four.Jet.compare"
+  },
+  {
+   "conclusion": "F b(y j)(z i)=0 \u2227 F b(y i)(z j)=0",
+   "hypotheses": "Compatible x q y z F G; x i=x j; q j-q i=u \u2022 b; u\u22600",
+   "name": "RectangularH3.Four.Jet.collision"
+  },
+  {
+   "conclusion": "GridSpan a b c r",
+   "hypotheses": "I,P,U finite of cardinality r,b,c; x,q:I\u2192Fin a\u2192\u2102, y:I\u2192P\u2192\u2102, z:I\u2192U\u2192\u2102; \u2200F G, Annihilates F x y z \u2192 Compatible x q y z F G \u2192 F=0",
+   "name": "RectangularH3.Four.Jet.grid"
+  }
+ ]
+}

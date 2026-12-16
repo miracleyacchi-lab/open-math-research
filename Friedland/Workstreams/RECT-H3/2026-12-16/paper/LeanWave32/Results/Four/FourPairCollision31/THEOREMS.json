@@ -1,0 +1,15 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "for some t\u22600, Af=0, Ag=Bf+t Df imply f=0",
+   "hypotheses": "A,B,D:V\u2192W, E:V\u2192R complex-linear; V admits finite coordinates; Af=0,Ag=Bf,Ef=0 imply f=0; for t\u22600, Af=0, Ag=Bf+t Df imply Ef=0",
+   "name": "RectangularH3.Four.Jet.nested"
+  },
+  {
+   "conclusion": "GridSpan 4 b c r",
+   "hypotheses": "card P=b, card U=c, card I=r; x,q,d:I\u2192Fin 4\u2192\u2102, y:I\u2192P\u2192\u2102, z:I\u2192U\u2192\u2102; \u2200 F G, Annihilates F x y z \u2192 Compatible x q y z F G \u2192 (\u2200i j, x i=x j \u2192 q i=q j \u2192 F(d j-d i)(y j)(z i)=0) \u2192 F=0",
+   "name": "RectangularH3.Four.Jet.paired_grid"
+  }
+ ]
+}

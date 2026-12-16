@@ -1,0 +1,30 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "Fintype.card H.Seat + \u03b4 = k+D+1",
+   "hypotheses": "H:PairData k l m D \u03b4",
+   "name": "RectangularH3.Four.Bins.PairData.seat_card"
+  },
+  {
+   "conclusion": "\u2211 i, row t (H.marker j) i \u2022 H.middle t i = 0",
+   "hypotheses": "H:PairData k l m D \u03b4; t:Fin (m-\u03b4)\u2192\u2102 injective; j:Fin D",
+   "name": "RectangularH3.Four.Bins.PairData.zero_rows"
+  },
+  {
+   "conclusion": "Submodule.span \u2102 (H.middle t '' ({i}\u1d9c : Set (Fin (m-\u03b4))))=\u22a4",
+   "hypotheses": "H:PairData k l m D \u03b4; t:Fin (m-\u03b4)\u2192\u2102 injective and nowhere zero; i:Fin(m-\u03b4)",
+   "name": "RectangularH3.Four.Bins.PairData.erased"
+  },
+  {
+   "conclusion": "freeTail m l (D+2)=\u03b4",
+   "hypotheses": "PairData k l m D \u03b4",
+   "name": "RectangularH3.Four.Bins.PairData.final_tail"
+  },
+  {
+   "conclusion": "(v<s_j \u2227 width k l m j=q+1 \u2227 s_(j+1)+v=s_j) \u2228 (s_j\u2264v \u2227 width k l m j=q+2 \u2227 s_(j+1)+v=s_j+l)",
+   "hypotheses": "PairData k l m D \u03b4; j<D+2; q=m/l, v=m%l, s_i=freeTail m l i",
+   "name": "RectangularH3.Four.Bins.PairData.tail_step"
+  }
+ ]
+}

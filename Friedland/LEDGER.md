@@ -5630,3 +5630,9 @@ All numeric-only and unverified geometric residuals remain separate.
 - Wave31 follow-up: `thirteen_early_grid` is checked for all 780 strict formats a=13, 13≤b≤64, b<c≤b+15. A single polynomial-word construction and generic rank bounds are Lean checked; no large-first elimination claimed. See `Workstreams/RECT-H3/2026-12-16/paper/LeanWave31/VerifiedFollowup`.
 
 - Wave31 terminal `long_all31` is checked and independently replayed: for c>L at official r, 3≤q≤a≤b, 3ab≤3r+qL and cq≤3r suffice for actual GridSpan, without the old readiness or residue conditions. The existence of q over the entire strict domain and unconditional H3 are not asserted. See `Workstreams/RECT-H3/2026-12-16/paper/LeanWave31/LongGate`.
+
+### Lean Wave 32
+
+- Complete checked early atlas registry a=13–24, b≤64, c≤L+4: 11,296 formats = 2,223 quick + 9,014 typed routes + 59 literal keys. Separately checked a=13 closes two of the 59; this registry alone does not close the other leaves.
+- The first-axis-four doubled conormal zero test implies actual GridSpan; uniform vanishing on the paired branch is still open. The exact long-gate arithmetic identifies the cap and remainder conditions without treating failures of this test as defects.
+- `Early30Official` connects the atlas to the actual grid witness off the 59 keys. `long_gain31` proves that the revised long gate covers an infinite strict family missed by all orientations of Certified30 (a≥11, a≡2 mod 3, b=2a+1, c=3a+4).
