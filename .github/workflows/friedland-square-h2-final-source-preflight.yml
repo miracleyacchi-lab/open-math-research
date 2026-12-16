@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: miracleyacchi-lab/open-math-research
-          ref: 171aa3ed99bdbb7c82dc8d8626cac708879ca3d7
+          ref: 0c0dcc723659654ef52e82a7fca728592ccaa231
           path: candidate
           persist-credentials: false
       - name: Regenerate the full pinned 61-case source closure only
@@ -27,27 +27,27 @@ jobs:
         run: |
           set -euo pipefail
           FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
-          PIN="$PWD/candidate/Friedland/Lean/H2Integration/records/integration/frontier_checked_source_pins_20261216_1445JST.tsv"
-          echo "233316a0afa9fa37536ee754a4081c242ccf0fd7b1f2d7d8ed9cc8ad5aaaf889  $PIN" | sha256sum -c -
-          echo "440adfb9b4d455725760499e00052856bc99aa4d63efa77d91b2d45811488c61  $FIN/oom_interval_recovery_v8.py" | sha256sum -c -
+          PIN="$PWD/candidate/Friedland/Lean/H2Integration/records/integration/frontier_checked_source_pins_20261216_1527JST.tsv"
+          echo "fb95c09fecdcb7ae70b576863ee6083624d491a13b7a24f269cd5bc4c3d0f332  $PIN" | sha256sum -c -
+          echo "716c347f7523045cfb10a9f1de260058d0299c758c7136e7c698748bb55154d3  $FIN/oom_interval_recovery_v9.py" | sha256sum -c -
           python3 -m venv "$RUNNER_TEMP/h2-python"
           PY="$RUNNER_TEMP/h2-python/bin/python"
           "$PY" -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.5.5
           "$PY" -c 'import numpy; assert numpy.__version__ == "2.5.5"'
           mkdir -p "$RUNNER_TEMP/source-evidence"
           # SOURCE PREPARATION ONLY: deliberately omit --check; no accepted proof is rebuilt.
-          timeout --kill-after=15s 3000 "$PY" -B "$FIN/oom_interval_recovery_v8.py" . "$RUNNER_TEMP/source-recovery" --finish 2>&1 | tee "$RUNNER_TEMP/source-evidence/generate.log"
+          timeout --kill-after=15s 3000 "$PY" -B "$FIN/oom_interval_recovery_v9.py" . "$RUNNER_TEMP/source-recovery" --finish 2>&1 | tee "$RUNNER_TEMP/source-evidence/generate.log"
       - name: Match all audited frontier source pins and exact endpoint sources
         shell: bash
         run: |
           set -euo pipefail
-          python3 - "$RUNNER_TEMP/source-recovery" "$PWD/candidate/Friedland/Lean/H2Integration/records/integration/frontier_checked_source_pins_20261216_1445JST.tsv" "$RUNNER_TEMP/source-evidence" <<'PY'
+          python3 - "$RUNNER_TEMP/source-recovery" "$PWD/candidate/Friedland/Lean/H2Integration/records/integration/frontier_checked_source_pins_20261216_1527JST.tsv" "$RUNNER_TEMP/source-evidence" <<'PY'
           import hashlib,json,pathlib,sys
           root,pins,out=map(pathlib.Path,sys.argv[1:])
           r=json.loads((root/"receipt.json").read_text())
           lines=[line.split("\t") for line in pins.read_text().splitlines()]
           expected=dict(lines)
-          assert len(lines)==len(expected)==2058
+          assert len(lines)==len(expected)==2589
           assert r["finish_requested"] and r["source_ready"] and not r["endpoint_kernel_accepted"]
           assert len(r["case_modules"])==60 and len(r["targets"])==60
           assert not r["checked"] and not r["reused"] and not r["failures"]
