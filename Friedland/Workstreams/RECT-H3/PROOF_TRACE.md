@@ -796,3 +796,5 @@ The [article PDF](2026-12-16/paper/RECT-H3.pdf) and [editable LaTeX](2026-12-16/
 - **M / frontier:** the hard G59 graph-to-Jacobian lift and the single-low actual graph are verified. The many-low graph and its full critical-rank integration are not yet checked.
 - **C:** the three pressure formats have independently replayed exact GF(5) factored matrix witnesses, not Lean-kernel certificates.
 - **O:** `SubmissionWave9` is a checked residual equivalence, not the final unconditional H3 theorem. Long nondivisible and other residual branches remain; no official acceptance claimed. [Sources, replay and scope](2026-12-16/paper/LeanWave9/README.md).
+
+- **Wave 9 checked addendum (M / Lean):** the many-low G59 graph and its lift to the actual Jacobian are now checked for the stated numerical gate and an explicit old witness, including 2≤ell, 2ell≤a, and 4≤k. This resolves the graph-construction subgoal recorded above, not the unrestricted critical-rank and seed integration. [Proof and replay](2026-12-16/paper/LeanWave9/Short/ManyLowChecked/README.md).
