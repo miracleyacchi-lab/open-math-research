@@ -165,6 +165,23 @@ jobs:
           run-id: 49750299826
           name: square-h2-exact-resume-23_23-1
           path: ${{ runner.temp }}/partial_2020
+      - name: Fetch and verify the newly audited partial ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "miracleyacchi-lab/open-math-research"
+          p="$RUNNER_TEMP/partial_exact_latest.zip"
+          curl --fail --silent --show-error --location --retry 2 --max-time 300 \
+            --max-filesize 536870912 -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' --output "$p" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17019765789/zip"
+          echo "d780cd5bdac8ea9940d37642e3b25e7a3b6fccd373f17c4f08c50339466572ea  $p" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/partial_exact_latest"
+          unzip -q "$p" -d "$RUNNER_TEMP/partial_exact_latest"
+          test -f "$RUNNER_TEMP/partial_exact_latest/receipt.json"
+          test -f "$RUNNER_TEMP/partial_exact_latest/full_receipt.json"
       - name: Resume only unfinished modules with the original source pin
         shell: bash
         run: |
@@ -178,7 +195,7 @@ jobs:
           sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
           args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot" --reuse-closure "$RUNNER_TEMP/group5")
           args+=(--reuse-closure "$RUNNER_TEMP/micro_previous" --reuse-closure "$RUNNER_TEMP/layout_previous" --reuse-closure "$RUNNER_TEMP/exact_previous" --reuse-closure "$RUNNER_TEMP/latest_partial" --reuse-closure "$RUNNER_TEMP/partial_1721" --reuse-closure "$RUNNER_TEMP/partial_2218" --reuse-closure "$RUNNER_TEMP/partial_2353" --reuse-closure "$RUNNER_TEMP/partial_0048" --reuse-closure "$RUNNER_TEMP/partial_0114")
-          expected=52
+          expected=54
           for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
@@ -198,6 +215,8 @@ jobs:
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1707")
           test -f "$RUNNER_TEMP/partial_2020/receipt.json"
           args+=(--reuse-closure "$RUNNER_TEMP/partial_2020")
+          test -f "$RUNNER_TEMP/partial_exact_latest/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_exact_latest")
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
