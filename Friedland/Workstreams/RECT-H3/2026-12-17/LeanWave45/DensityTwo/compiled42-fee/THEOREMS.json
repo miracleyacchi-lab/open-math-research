@@ -1,0 +1,7 @@
+{
+  "status": "Lean compiler verified against pinned dependency objects; official checker not run",
+  "theorem": "RectangularH3.Wide29.Forest39.Fleet.Plain.charged_grid",
+  "hypotheses": ["Strict a b c", "a >= 13", "s=a-2", "L=b+s", "R=expected a b c", "E=ab-R=2L+delta", "delta>=1", "a*delta*(2*s+delta)<(4-(a*(2*b-delta)%4))*(2L+delta)", "delta<=2*s+10 or 2*(L%delta)<=2*s+4+delta"],
+  "conclusion": "GridSpan a b c R",
+  "axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

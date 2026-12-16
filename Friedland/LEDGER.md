@@ -5804,3 +5804,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave44: reproduction erratum and checked interpolation
 
 [Correction, sources and verification logs](Workstreams/RECT-H3/2026-12-17/LeanWave44/README.md). For Wave43 Unit25 use the corrected manifest here: two sources now match the actual imports; the checked theorem and compiler receipt are unchanged. This also archives Fleet restoration and checked interpolation components. Full H3 remains open in Lean.
+
+
+### LeanWave45: width-free density-two regimes and new witnesses
+
+[Lean sources, hypotheses and logs](Workstreams/RECT-H3/2026-12-17/LeanWave45/README.md). Width-free density-two witnesses under the exact fee and offset/remainder conditions, 12 new strict formats in the middle ledger, and checked transfer components. Full H3 remains open in Lean.

@@ -1,0 +1,71 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.away",
+   "signature": "theorem away : Contact.Generic (fun x : Unit \u2192 \u2102 => x ()\u22600)",
+   "source": "KitFlow57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.start",
+   "signature": "theorem start (hA : LowA q \u03c1 p y Z 0) (hB : LowB q \u03c1 p y Z 0 0) :\n    Closed q \u03c1 p y Z 0 0",
+   "source": "KitFlow57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.above",
+   "signature": "theorem above (\u03b4 : \u2102) (H : Tall q p y Z \u03b4) :\n    Contact.Generic (fun x : Unit \u2192 \u2102 => Tall q p y Z (x ()*\u03b4))",
+   "source": "KitFlow57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.first_open",
+   "signature": "theorem first_open (hA : LowA q \u03c1 p y Z 0) (hB : LowB q \u03c1 p y Z 0 0)\n    (hH : High q p y Z 1) :\n    \u2203 e \u03b4 : \u2102,e\u22600 \u2227 \u03b4\u22600 \u2227 Closed q \u03c1 p y Z e \u03b4 \u2227 Tall q p y Z (e*\u03b4)",
+   "source": "KitFlow57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.wake",
+   "signature": "theorem wake (hC : Closed q \u03c1 p y Z e \u03b4) (hH : Tall q p y Z (e*\u03b4)) :\n    Ready q \u03c1 p y Z e \u03b4 0 0",
+   "source": "KitFlow57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.closure_change",
+   "signature": "theorem closure_change (f \u03b3 : \u2102) (v : Near q b c) :\n    coupled q \u03c1 p y Z e \u03b4 (f*\u03b3) v=coupled q \u03c1 p y Z e \u03b4 0 v+\n      f \u2022 ((coupled q \u03c1 p y Z e \u03b4 \u03b3-coupled q \u03c1 p y Z e \u03b4 0) v)",
+   "source": "KitFlow57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.second_open",
+   "signature": "theorem second_open (hC : Closed q \u03c1 p y Z e \u03b4) (hH : Tall q p y Z (e*\u03b4)) :\n    \u2203 f \u03b3 : \u2102,f\u22600 \u2227 \u03b3\u22600 \u2227 Ready q \u03c1 p y Z e \u03b4 f \u03b3",
+   "source": "KitFlow57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.live",
+   "signature": "theorem live (hA : LowA q \u03c1 p y Z 0) (hB : LowB q \u03c1 p y Z 0 0) (hH : High q p y Z 1) :\n    \u2203 e \u03b4 f \u03b3 : \u2102,e\u22600 \u2227 \u03b4\u22600 \u2227 f\u22600 \u2227 \u03b3\u22600 \u2227 Ready q \u03c1 p y Z e \u03b4 f \u03b3",
+   "source": "KitFlow57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.pay_A",
+   "signature": "theorem pay_A\n    (hR : \u2200 r i,read (y.1 i) (u r)+q.tA i*read (y.1 i) (U r)=0)\n    (hH : \u2200 i,sample (Z.2.2 i) (y.2.2 i) u=0 \u2227 sample (Z.2.2 i) (y.2.2 i) U=0)\n    (hB : \u2200 i,sample (sendB q \u03c1 p Z (f*\u03b3) i) (y.2.1 i) u=0 \u2227\n      sample (sendB q \u03c1 p Z (f*\u03b3) i) (y.2.1 i) U=0)\n    (hA : \u2200 i x,sample (Z.1 i) x u=0 \u2227 sample (Z.1 i) x U=0)\n    (hJ : \u2200 i,i\u2209q.S \u2192 \u2200 j,\n      diff q.k (q.tH j) (q.tH i) * sample (Z.2.2 i) (y.2.2 j) u +\n      e*((q.tH j+q.tH i)*sample (Z.2.2 i) (y.2.2 j) v)=read (y.2.2 j) (M i))\n    (hK : \u2200 i,i\u2208q.T \u2192 \u2200 j,\n      (q.tB j+q.tB i)*sample (sendB q \u03c1 p Z (f*\u03b3) i) (y.2.1 j) u +\n      \u03b3*(diff q.b (q.tB j) (q.tB i)*sample (Z.2.1 i) (y.2.1 j) w)=read (y.2.1 j) (N i)) :\n    aBill q \u03c1 p y Z (f*\u03b3) (Acolumn q u U M N) +\n      e \u2022 xAB q y Z (Bcolumn q v V M D) + \u03b3 \u2022 xAH q y Z (Hcolumn q w W N)=0",
+   "source": "KitAssign57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.pay_B",
+   "signature": "theorem pay_B\n    (hR : \u2200 r i,read (y.2.1 i) (v r)+q.tB i*read (y.2.1 i) (V r)=0)\n    (hA : \u2200 i,sample (Z.1 i) (y.1 i) v=0 \u2227 sample (Z.1 i) (y.1 i) V=0)\n    (hH : \u2200 i,sample (sendH q p Z (e*\u03b4) i) (y.2.2 i) v=0 \u2227\n      sample (sendH q p Z (e*\u03b4) i) (y.2.2 i) V=0)\n    (hB : \u2200 i x,sample (sendB q \u03c1 p Z (f*\u03b3) i) x v=0 \u2227\n      sample (sendB q \u03c1 p Z (f*\u03b3) i) x V=0)\n    (hD : \u2200 i j,diff q.a (q.tA j) (q.tA i)*sample (Z.1 i) (y.1 j) v=read (y.1 j) (D i))\n    (hJ : \u2200 i,i\u2208q.S \u2192 \u2200 j,\n      (q.tH j+q.tH i)*sample (sendH q p Z (e*\u03b4) i) (y.2.2 j) v +\n      \u03b4*(diff q.k (q.tH j) (q.tH i)*sample (Z.2.2 i) (y.2.2 j) u)=read (y.2.2 j) (M i)) :\n    bBill q \u03c1 p y Z (e*\u03b4) (f*\u03b3) (Bcolumn q v V M D) + \u03b4 \u2022 xBA q y Z (Acolumn q u U M N)=0",
+   "source": "KitAssign57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.pay_H",
+   "signature": "theorem pay_H\n    (hR : \u2200 r i,read (y.2.2 i) (w r)+q.tH i*read (y.2.2 i) (W r)=0)\n    (hB : \u2200 i,sample (Z.2.1 i) (y.2.1 i) w=0 \u2227 sample (Z.2.1 i) (y.2.1 i) W=0)\n    (hA : \u2200 i,sample (Z.1 i) (y.1 i) w=0 \u2227 sample (Z.1 i) (y.1 i) W=0)\n    (hH : \u2200 i x,sample (sendH q p Z (e*\u03b4) i) x w=0 \u2227\n      sample (sendH q p Z (e*\u03b4) i) x W=0)\n    (hJ : \u2200 i,i\u2209q.T \u2192 \u2200 j,\n      diff q.b (q.tB j) (q.tB i) * sample (Z.2.1 i) (y.2.1 j) w +\n      f*((q.tB j+q.tB i)*sample (Z.2.1 i) (y.2.1 j) u)=read (y.2.1 j) (N i)) :\n    hBill q p y Z (e*\u03b4) (Hcolumn q w W N) + f \u2022 xHA q y Z (Acolumn q u U M N)=0",
+   "source": "KitAssign57.lean"
+  }
+ ]
+}
