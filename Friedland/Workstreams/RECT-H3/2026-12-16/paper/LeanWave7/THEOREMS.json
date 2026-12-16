@@ -1,0 +1,59 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "checked": [
+    {
+      "name": "ShortPlateau.every_odd_seven_gap_three",
+      "scope": "a=7,b>=7,b%2=1,c=b+3",
+      "result": "GridSpan at the exact critical rank"
+    },
+    {
+      "name": "ShortPlateau.every_eight_gap_three_easy",
+      "scope": "a=8,b>=8,c=b+3 with EasyWidth",
+      "result": "GridSpan at the exact critical rank"
+    },
+    {
+      "name": "SubmissionWave7.finite_verified",
+      "scope": "NewFinite",
+      "result": "actual finite certificate"
+    },
+    {
+      "name": "SubmissionWave7.short_verified",
+      "scope": "NewShort",
+      "result": "actual short-axis certificate"
+    },
+    {
+      "name": "G59.hard_dimensions_joint",
+      "scope": "specified old-mark and row-rank data",
+      "result": "simultaneous actual high ker / low coker dimension one; not the global hard lift"
+    },
+    {
+      "name": "Contact.projected_record_fixed_motion",
+      "scope": "compatible first-order lifts of the marked intersections",
+      "result": "common projection preserves the graph differential rank; does not supply dimension lower bounds"
+    },
+    {
+      "name": "Packet.Bin.rank_exact",
+      "scope": "0<e<=m",
+      "result": "maximal occupied-bin rank; interface to full actual normalized interpolation still open"
+    },
+    {
+      "name": "Binary.grid_band_8_9_21_55",
+      "scope": "a=8,b=9,21<=c<=55",
+      "result": "35 new strict formats; with earlier c=10..20 this completes the a=8,b=9 slice"
+    },
+    {
+      "name": "Binary.grid_band_9_9_10_27",
+      "scope": "a=9,b=9,10<=c<=27",
+      "result": "18 new strict formats"
+    },
+    {
+      "name": "Packet.Bin.normalized_rank",
+      "scope": "0<e<=m, 0<k,n and k+n-1<=m",
+      "result": "normalized divided-difference row tests attain exact min(n*m,k*e) without a layout assumption; global realized receiver/quotient construction distinct"
+    }
+  ],
+  "open": [
+    "three remaining geometric route obligations",
+    "official submission and acceptance"
+  ]
+}

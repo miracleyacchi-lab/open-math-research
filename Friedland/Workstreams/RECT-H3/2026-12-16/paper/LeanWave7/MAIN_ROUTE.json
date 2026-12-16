@@ -1,0 +1,3750 @@
+{
+  "entry": [
+    "SubmissionWave7",
+    "KnownShortWave7",
+    "KnownFiniteWave7"
+  ],
+  "modules": 418,
+  "certificates": 235,
+  "nodes": [
+    {
+      "name": "ContactOpen",
+      "sha256": "1bc2b7ce7f32e206fdc981606bbd3c2d1e818f63813610ab370b8b4c815a0cf6",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "ContactColumns",
+      "sha256": "7d54273d8faf36adc3bd23694f62774a02b33b9687b2d6cb0b3d9f74080de97d",
+      "local_imports": [
+        "ContactOpen"
+      ],
+      "generated": null
+    },
+    {
+      "name": "NodalGeneric",
+      "sha256": "ebdbeb79bf159994513920f71eff6c57f7cef853cdecb935c7e6ef66ed3796b4",
+      "local_imports": [
+        "ContactColumns"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ProjectedLift",
+      "sha256": "91ce7f3e4c5f613867079c21b8635bcbde7098ed2ad13c54e0470c2c8baa0bb5",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "ModularLift",
+      "sha256": "16c9f93001d3b884e544511e55ff50738ac694aa5e05da43bd7cbeccf0ab1a38",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "Coverage",
+      "sha256": "fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "GridBase",
+      "sha256": "86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "Target",
+      "sha256": "82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b",
+      "local_imports": [
+        "Coverage",
+        "GridBase"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ProjectedTangent",
+      "sha256": "70f36bb079191988b525623567e7957fb9a85395e2a5e5ad06bc842c6072278b",
+      "local_imports": [
+        "ProjectedLift",
+        "ModularLift",
+        "Target"
+      ],
+      "generated": null
+    },
+    {
+      "name": "NodalDual",
+      "sha256": "063b6dbdabb24b00574315a22f8c2a82d1d0703f5100412308c57b3008aac5ec",
+      "local_imports": [
+        "NodalGeneric",
+        "ProjectedTangent"
+      ],
+      "generated": null
+    },
+    {
+      "name": "NodalContact",
+      "sha256": "7b5f19fce57178b9b148c0e28a68dd96ffb75f6e6114d37c5d9e3b3078c755d7",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "NodalIndependent",
+      "sha256": "300937eb8253eb1ea232b3fe7f5cfd9e8640dff954c27b2a991b44315d0aaf17",
+      "local_imports": [
+        "NodalContact"
+      ],
+      "generated": null
+    },
+    {
+      "name": "NodalWitness",
+      "sha256": "c4199d088447d4c22703c9967542dac4fba13e15ba4d56d37a197e553e3d7150",
+      "local_imports": [
+        "NodalIndependent",
+        "NodalGeneric"
+      ],
+      "generated": null
+    },
+    {
+      "name": "NodalAssembly",
+      "sha256": "8d4f3426ad340d7645ce1688cfab0a1745f9f847bc65dd6166a49bd7fe686c06",
+      "local_imports": [
+        "NodalDual",
+        "NodalWitness"
+      ],
+      "generated": null
+    },
+    {
+      "name": "SliceOpen",
+      "sha256": "d1ac84fa2c3c54295cce97118e67fcba12e18e6e384b49ce504ecb574a72b201",
+      "local_imports": [
+        "ContactOpen"
+      ],
+      "generated": null
+    },
+    {
+      "name": "SliceLift",
+      "sha256": "7a286adfd57ef9beaf410e98ab648991912164aef0f8121dd132a15136b38832",
+      "local_imports": [
+        "SliceOpen",
+        "Target"
+      ],
+      "generated": null
+    },
+    {
+      "name": "Plateau",
+      "sha256": "e05e9ca1bd4d780c286a7e61aea5d75765508caab0acc23989efc86c46e84ad6",
+      "local_imports": [
+        "Target"
+      ],
+      "generated": null
+    },
+    {
+      "name": "BoundaryPlateau",
+      "sha256": "9ec3c2196255a51b14aad00e1d1c8fe6dee7712e921b523422ae085274bcf583",
+      "local_imports": [
+        "SliceLift",
+        "Plateau"
+      ],
+      "generated": null
+    },
+    {
+      "name": "NodalPlateau",
+      "sha256": "bcf79278acaeb84a740930496a2dc680c4919e75fe5129a1a859ffd3b30fe3da",
+      "local_imports": [
+        "NodalAssembly",
+        "BoundaryPlateau"
+      ],
+      "generated": null
+    },
+    {
+      "name": "SliceBudget",
+      "sha256": "9cb1b9cf079b2de59d1d9496a97e9416fa2a8fe479adebe0e78eff05cd22c5fb",
+      "local_imports": [
+        "SliceLift"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ShortJoint",
+      "sha256": "8488f31bce89b933e74bcbceba7e5bb1d2444df7e1133e3dc19b65b32658226d",
+      "local_imports": [
+        "Target"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddJoint",
+      "sha256": "af04b2ab52f7a8752a95e4c20720a204955d7cfbcc1b8d8da5c52cf5086b4c8a",
+      "local_imports": [
+        "ShortJoint"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ShortLocal",
+      "sha256": "125f4f589386071073b30084b6e3ae79492ea3bf68745fee78ac5368eadc0efd",
+      "local_imports": [
+        "ShortJoint"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ShortEven",
+      "sha256": "d7cda338ad314c552414019ea43c3a9c765e99e7cdec0bb599c43b3ac6cd545d",
+      "local_imports": [
+        "ShortLocal"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddShared",
+      "sha256": "d97ed895aaeaad8f9cc4149930f6a83fff5d591d49f8bdc6ec8ab322e3c01eea",
+      "local_imports": [
+        "ShortEven"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddGlue",
+      "sha256": "59d59c2ef584f902ecc1a221bcf7597eb031f0bd0da2b7435168b6851c359452",
+      "local_imports": [
+        "OddShared"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddParam",
+      "sha256": "84584ad7a4bd5b1ab3417914c59ff3efa1715363424f4f31c971925fcbd11d46",
+      "local_imports": [
+        "OddJoint",
+        "OddGlue"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddOld",
+      "sha256": "f66499596426df900ba07bb110a0811e358a99ca12fd1d24f9f4f3577de20702",
+      "local_imports": [
+        "OddParam"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddCore",
+      "sha256": "3d47842b81b05d7f5532fd7345d30e4ab4915ed2256886f9e228b2a2e1314dcf",
+      "local_imports": [
+        "OddGlue"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddWitness",
+      "sha256": "ab29a318c2920735d1529c1096ec474c83f466e6e13f12f63385035329f14ac6",
+      "local_imports": [
+        "OddOld",
+        "OddCore"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddPair",
+      "sha256": "8f11582284aff5e9ff4531a9775b6a98a17666106dc23c80343ecce28a2ac7ef",
+      "local_imports": [
+        "OddGlue"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddStep",
+      "sha256": "20e244ab1db53fa5edeef332e3dbcb6b07ae83733afe3c2e4ef70214e47ff322",
+      "local_imports": [
+        "OddParam",
+        "OddCore",
+        "OddPair"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddFinal",
+      "sha256": "9d0ddc50c58bad8b3af5ae647cbcd3ac6ecbe8b983183b0a46f6e8c617873856",
+      "local_imports": [
+        "OddWitness",
+        "OddStep"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ShortPlanes",
+      "sha256": "ddd35c8e2940187882d5f8c3a4d70b8848ec25cdbe66364275b236d452d30ca1",
+      "local_imports": [
+        "Target"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FourActual",
+      "sha256": "5e5a950bae706b1352910c25a6b658508aeef10c1e19d188fcae562b1bd60c39",
+      "local_imports": [
+        "NodalGeneric"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FourExtra",
+      "sha256": "5cb47141f61a1802940e1ebef1e29c0d97a4b6802b2c03cb37841a7f451b40dd",
+      "local_imports": [
+        "FourActual"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FourCounts",
+      "sha256": "332d73552f378182680956b90090d8b0fe54cdf73b5cfecc35ccb33d99ea1fb8",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "FourRoute",
+      "sha256": "3b89ea21b00ec8cfeba73a5a2201ac5da15b4b9f2fdc5a4cbfcfc900ca8babfd",
+      "local_imports": [
+        "FourCounts"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PencilCauchy",
+      "sha256": "1ccfc11865e020c305234bc23ab4906fef96076af30823e3fb3fc7a517b69679",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "CauchyPlus",
+      "sha256": "8b1a637546e4f6e2d40fb45226db2eb005d11aeb973a0caa8dd115125e5f5d21",
+      "local_imports": [
+        "PencilCauchy"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FourCauchy",
+      "sha256": "e7b7226c3e022a0f80f9d635ed46f18c66889e7d62114313a6c58a2e3fe19a5a",
+      "local_imports": [
+        "FourRoute",
+        "CauchyPlus",
+        "ContactColumns"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FourChosen",
+      "sha256": "88c0f303b722d70cecf457e26570f20fd5d2ba895be2fd1657d7d8044d0369d1",
+      "local_imports": [
+        "FourCauchy"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FourBuild",
+      "sha256": "28225c572d8658c4c914389b51b7843e38e6bf1a5f6dc1ffb82196df95923cff",
+      "local_imports": [
+        "FourExtra",
+        "FourChosen"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FourDirect",
+      "sha256": "8a31fa30ea68b49b337b964ee52dd2d621af46946234fd0f955a9a17c7dfe8d4",
+      "local_imports": [
+        "FourBuild"
+      ],
+      "generated": null
+    },
+    {
+      "name": "DirectPacking",
+      "sha256": "89466c97e980342c5a03b9656acbe378462a956987f85b51077c95560a31e166",
+      "local_imports": [
+        "NodalDual"
+      ],
+      "generated": null
+    },
+    {
+      "name": "DirectAxes",
+      "sha256": "1a8bcf1e2f873912d5537476bcfcfa02f5fdeb10bb9336b6ebcc3144eb4a4171",
+      "local_imports": [
+        "NodalWitness"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PackedGF2",
+      "sha256": "885fb7f1e0204f37ad6c28d0ee0fbd6660225616ec287314350953ee93d1530c",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "SmallModGrid",
+      "sha256": "e5f362532dbe9f8d22f15bf44bdafbb9c498a5c0695c94f30087ae5ed2b0231b",
+      "local_imports": [
+        "ProjectedTangent"
+      ],
+      "generated": null
+    },
+    {
+      "name": "BinaryTangent",
+      "sha256": "649527b88acea413c9a60c2e6e1beb375b34d3ca900f0ac617860e3343387f73",
+      "local_imports": [
+        "PackedGF2",
+        "SmallModGrid"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data4_4_6",
+      "sha256": "cce3412cf84e8b74ce80411881cf8d3a40d4ac93afee5455f97835fd78f075d5",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data4_4_7",
+      "sha256": "895eaf6195e0ac4e8ad9bb24a1e35c0221c43d211a9535c0f93e8f7e8db6018e",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data4_4_8",
+      "sha256": "947954196ff70e7bdd8c9a3842495168982c0f1d0ceab5857bc469b45887ca3a",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "BinaryScope4_4",
+      "sha256": "2f2878af4ed165f609ece3d420c4d80cdff3cf33a7a52f4ff7149154e4876bb9",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data4_4_6",
+        "GF2Data4_4_7",
+        "GF2Data4_4_8"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data4_5_7",
+      "sha256": "6541016f6d3936f3d04d6da64e603a43b20b8312e28f060614c6fb0217a18945",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data4_5_8",
+      "sha256": "fa688e33e1164ffc61ab57ae76f8ba67b9f3f66ff9b5e76db71f4a1a4fbb744a",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data4_5_10",
+      "sha256": "346cac6b7139dc24971fda1a5f60d0aa3f0acb9d8cf015cfbafd2ad281cf6848",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data4_5_11",
+      "sha256": "b9d4d8663f49ad4d9687c8845eb06fc25ca331fdbe27d6d0fe84bc479e4084c0",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "BinaryScope4_5",
+      "sha256": "76337b80d947f8e52e8ac9516c515f285a0959d8d269cbcae9e3dad59df22934",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data4_5_7",
+        "GF2Data4_5_8",
+        "GF2Data4_5_10",
+        "GF2Data4_5_11"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data4_6_8",
+      "sha256": "8b26123a85119e01cadfacedc6972ca50253a94fae4a35fecb6f847b4a592cf3",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data4_6_9",
+      "sha256": "3ec37f9861293c745f4f6464ea08d275d1e177ab3a25885d2ca560d0eaa9f8d4",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data4_6_11",
+      "sha256": "0fb37fbe1ed6362f9f9e10ff347fdb0b92b5eb84761c1692db2f26cfe9fffae1",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data4_6_13",
+      "sha256": "613c25220a66afd74fc56f64ec74515ddec272167946d3a100c0a04c3e535d82",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data4_6_14",
+      "sha256": "f81669465eac738cf3044249de82d00827be0507376ec977eb15862a1390f8fe",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "BinaryScope4_6",
+      "sha256": "4ab779c31592ce6425f76a8fd0641737872e3328bd235bb9a2cc31edccf980af",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data4_6_8",
+        "GF2Data4_6_9",
+        "GF2Data4_6_11",
+        "GF2Data4_6_13",
+        "GF2Data4_6_14"
+      ],
+      "generated": null
+    },
+    {
+      "name": "BinaryFour",
+      "sha256": "850391a1705a1dcfb2720d3a08d92ed0e2e46159628e28cf2674f8f22bf3d911",
+      "local_imports": [
+        "BinaryScope4_4",
+        "BinaryScope4_5",
+        "BinaryScope4_6"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data5_5_6",
+      "sha256": "487eb5af8735a896c2b327b44922d068676cd95c61f168639cb2a7ae55034fb0",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_5_7",
+      "sha256": "1048aa4eb90b97341aaecf7284d73ed1da77597844860c267ee55dfc2d59cc6f",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_5_8",
+      "sha256": "f6db0ea3aa39cc8d217fee2f59f2ac8c0aeb5651998d1d4a7ae86416f1fd056b",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_5_10",
+      "sha256": "c2127726fed956d26bbf23399f768f62c083699d2fb556b54ea74c41245e2bc8",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_5_12",
+      "sha256": "0922fecb4fa3c3e796d7f95b252d2cb2af585e0b3dd62157eb8e6049d220f36c",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_5_14",
+      "sha256": "e6b668758d6cec8200a50fd9d226d965006770343cd1dad05c67c720dcf50fa5",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_5_15",
+      "sha256": "97bc55e196f49bb6481c32b111922cceefb1f2853eba625dd0509f246748ab72",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "BinaryScope5_5",
+      "sha256": "e1ea5d0224584dd215498f7f983aacdf16ad0dabe4e28fdda9664a7b146909a8",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data5_5_6",
+        "GF2Data5_5_7",
+        "GF2Data5_5_8",
+        "GF2Data5_5_10",
+        "GF2Data5_5_12",
+        "GF2Data5_5_14",
+        "GF2Data5_5_15"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data5_6_7",
+      "sha256": "05166c155219c2d97482a74f7ba2c44859f01c978d2b7e991fe7e6d6964e1d8f",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_6_9",
+      "sha256": "e19c524fea63abc2f913b32f9fa9876ea1bbdb684d8d2748e3f7c02ccb64ed3c",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_6_10",
+      "sha256": "b00a5dcd16cc4d4407a38d2affcd580e1eea4586f7a43482fedc82aebe80fa5e",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_6_11",
+      "sha256": "67addd6987482f199ba11c841d406a4d8ad4c58b6737f3475fc84609ae6e15a9",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_6_13",
+      "sha256": "157481ca07e5b31c4f353bd2531a4a990c77fa7b55eedd6e911b043f01f9a919",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_6_15",
+      "sha256": "49b2ca5fcde2c194213520e0f9d149e280dcc9cb7b9bca9efa8006a12d128d94",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_6_18",
+      "sha256": "ab56ab4cc8e876291a3a9e98a5a17d279951c29a43072f2fff4f1472c5df4917",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data5_6_19",
+      "sha256": "7c1293229ad4dd369ca522c1d19f9e5d10f052d102a8d448d592cef0576d6cce",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "BinaryScope5_6",
+      "sha256": "db5d2400f045187873ccf750467b5d78ba1e56d6a4a623af7eff24c343e32a54",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data5_6_7",
+        "GF2Data5_6_9",
+        "GF2Data5_6_10",
+        "GF2Data5_6_11",
+        "GF2Data5_6_13",
+        "GF2Data5_6_15",
+        "GF2Data5_6_18",
+        "GF2Data5_6_19"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data6_6_7",
+      "sha256": "85771143b9821cdf7d55fb7c34664fa6baade60ca8fc02d885a390087721a6c2",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data6_6_8",
+      "sha256": "260a49f854d3f20abbc20f2380a0df5f8f1186da4fddf9e87aea6f8988a7da7c",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data6_6_10",
+      "sha256": "b200cfcaa0eaacb8d5ebeaac251eb22903011be8077caf8f5d4a09bb8dd4f21f",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data6_6_11",
+      "sha256": "94495f8619fb421f2ee51d4fa73c52103cee290ce2b346c04575dd58c57475c7",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data6_6_12",
+      "sha256": "32b0877f37964b865fc5e495ef55205011bb8146d31eff3f166ed3a3a9bc08a4",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data6_6_14",
+      "sha256": "5ea0b5a1226c313370ed41a3ad56e58319f50463f64c20fec0dba9a72ec4bf86",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data6_6_15",
+      "sha256": "ef0e8d8a2ffec54be406a1d2f7816a9bd582a08a0a687615cee2d86334f16586",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data6_6_17",
+      "sha256": "e101ae311267111411c7e985192b477602a7e3fcc9853c0d4da549028eccd306",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data6_6_20",
+      "sha256": "e79575d5e720e7b59f4347eff28bff3124bee662fcde68055666b87f462319ad",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data6_6_22",
+      "sha256": "5c1e489b8b089f6f64d3bd234fb28f060cd2654b46b4489aa0c1a01e327e8ad7",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "GF2Data6_6_24",
+      "sha256": "e010a8f7d1dd60c9f3ebd2d43af4d650be9c815cb22a72b2e9d0fa1a2f6dd8d5",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w2"
+    },
+    {
+      "name": "BinaryScope6_6",
+      "sha256": "3d09ba4e610b98e2c1be0f9280c4ce6cba02248693bc8883c5d9edc1f51a7b14",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "GF2Data6_6_7",
+        "GF2Data6_6_8",
+        "GF2Data6_6_10",
+        "GF2Data6_6_11",
+        "GF2Data6_6_12",
+        "GF2Data6_6_14",
+        "GF2Data6_6_15",
+        "GF2Data6_6_17",
+        "GF2Data6_6_20",
+        "GF2Data6_6_22",
+        "GF2Data6_6_24"
+      ],
+      "generated": null
+    },
+    {
+      "name": "BinarySmall",
+      "sha256": "19419c0be7e67e995d842f73b953ed003412a2ef30a9e8d81b2a3d3856e7fafd",
+      "local_imports": [
+        "BinaryFour",
+        "BinaryScope5_5",
+        "BinaryScope5_6",
+        "BinaryScope6_6"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FourEven",
+      "sha256": "56bc18f3db1f0a164aea6b0b581d26b7a41954bad436b970f8f59abdd3370006",
+      "local_imports": [
+        "FourDirect",
+        "DirectPacking",
+        "DirectAxes",
+        "BoundaryPlateau",
+        "BinarySmall"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FreeRow",
+      "sha256": "d8caebb29dc6614c62ab0a8f41add5bc68e8d5cac27b9db0e617cf68e8d1de0a",
+      "local_imports": [
+        "FourEven"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OddSlack",
+      "sha256": "10451a3d5f98aafc003b4f4e3981aab2c9d45686ba349f21efec16bd03ce33f0",
+      "local_imports": [
+        "FreeRow"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketLimit",
+      "sha256": "ca4b5d006334c599e3ac569f26e81cf9a32618cff471941e71d70efeb0285f0b",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "PacketRows",
+      "sha256": "693ad853c7a1bafdf6000c9577cd7945f2809cd433e8cf6e5f15fe16b981ee9a",
+      "local_imports": [
+        "PacketLimit"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketTransfer",
+      "sha256": "b12c9504192b3dfcc7cde3a409537bb8bffe4389400d1a5cd0ebddca3917a981",
+      "local_imports": [
+        "PacketRows"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketTarget",
+      "sha256": "0220a828d0feded92d61fe14342a71e51f7bb64420f31d4fa84adb36c0b435f0",
+      "local_imports": [
+        "PacketTransfer",
+        "Target"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketSeparate",
+      "sha256": "0dd5a991f5b1d4e7fa412d4793fdba88518985b3a48e6a5260bbb6ee797bab36",
+      "local_imports": [
+        "PacketTarget"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketDifference",
+      "sha256": "8fcf0bcd593acc201a65a14d658a4837745fbac00816b83f28f3a0d31fac8be7",
+      "local_imports": [
+        "PacketSeparate"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketCharges",
+      "sha256": "ad7a946a3bd1e2d3e78291fef1dcc1799a905717424737021a7d6a37ed747771",
+      "local_imports": [
+        "PacketTarget"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketCore",
+      "sha256": "037d9e09fc5bc78dd018dde08502c258352d459c31b9a02c257af9f09ce9a56d",
+      "local_imports": [
+        "PacketDifference",
+        "PacketCharges"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketCharts",
+      "sha256": "419883545a6b517a98ccff70b5d122dd2218c5b64f332ca2094d1e96e468a3d0",
+      "local_imports": [
+        "GridBase"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketSlots",
+      "sha256": "0ff603f476b2cb3c6ccae0cc9eed529b1b0eba8654789cd212acec1642afb6ca",
+      "local_imports": [
+        "PacketCharts"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketCondition",
+      "sha256": "2d073f7dc9ea04d485dfd647ad4846e9a9e8c8c5afab808ce1522c573bdde738",
+      "local_imports": [
+        "PacketSlots"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketFibre",
+      "sha256": "4b9ceae1ad4935079c080e640194bf698c1603a04d140c47419c459f44cadaae",
+      "local_imports": [
+        "PacketCondition"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketSpark",
+      "sha256": "73dee6e3f1b485b65de7e2283290e57187579fcb6a3e3a48e8b38274d9ccab33",
+      "local_imports": [
+        "PacketFibre"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketQuotient",
+      "sha256": "472938b895b158203fb94c7748b78196068b8732df89c292e9bb5d9510570e73",
+      "local_imports": [
+        "PacketSpark"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketPlain",
+      "sha256": "890ef914e63edcdc133d469a07ac82d18daa084dabda73df7dfec23f249f8d89",
+      "local_imports": [
+        "PacketCore",
+        "PacketQuotient"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketUniversal",
+      "sha256": "40d9ba7df13aac781af4103aa3718fa42e388538551d17109a5baba3beeb583c",
+      "local_imports": [
+        "PacketPlain"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketReceiver",
+      "sha256": "b5c057f265d196c2aa8ee61f5a025ce40112101aad5bb142565a33f1d68b305e",
+      "local_imports": [
+        "PacketCharges"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketRecipe",
+      "sha256": "6c67010053c6309e8fb1dbed98c94af3704d1a26f6c8f2312c88df8d140ea260",
+      "local_imports": [
+        "PacketUniversal",
+        "PacketReceiver"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketAssembly",
+      "sha256": "6710da3ad1c3948d68d0c7942c8e2a2229e5aa41cb7c8e05421a540834b32a7c",
+      "local_imports": [
+        "PacketRecipe"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketPlacement",
+      "sha256": "a37c3500903eff58cf552356d4827f5181b582acb717169f87776c77a16b5953",
+      "local_imports": [
+        "PacketAssembly"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketCover",
+      "sha256": "99216e49faff3f1a83f8b68ba617b7e984a0750eb043a59d79782d43320af104",
+      "local_imports": [
+        "PacketPlacement"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketPrefix",
+      "sha256": "26ebe20da1f45d132f3e38cb0da2b8469e258010d9add3c237fd29024ac66ee7",
+      "local_imports": [
+        "PacketPlacement"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketReserve",
+      "sha256": "1d24964eec1b22099f8830461a1bd16df7636881d882bd4d86e5c30d9fe4c20b",
+      "local_imports": [
+        "PacketCover",
+        "PacketPrefix"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketOverlay",
+      "sha256": "366084f52b29c27cfb0d5fb08831882d9daa30f02c8c6a7203b47d87361b2503",
+      "local_imports": [
+        "PacketReserve"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketResidues",
+      "sha256": "2bc7974536016243db691456096e0eb6726dfa3b4d88f5ed5831e6f625ec4b20",
+      "local_imports": [
+        "PacketOverlay"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketGroups",
+      "sha256": "4161c8fe79725ca3f4435cce002f2583e69e4162e9c002830629719190d7070f",
+      "local_imports": [
+        "PacketPrefix"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketPrimary",
+      "sha256": "279422f2e05d4e853be99cf8cc9afa0106c66edcd37625c36d8bf33118498b97",
+      "local_imports": [
+        "PacketReserve"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketCanonical",
+      "sha256": "2b3f50e7a5564f38fcd86ca0b3780d6474278da11310cdef2a639e2fb91c09cd",
+      "local_imports": [
+        "PacketPrimary"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketDivisible",
+      "sha256": "7ef2720024e0431cc7890a1bbb707ffd6ed0dc0c068047ff9ab8542ec43f0f09",
+      "local_imports": [
+        "PacketCanonical"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketLayered",
+      "sha256": "cf44761bcfd9b49d683e066dea431b4ece5223601dcd4282f053f58cad9820c6",
+      "local_imports": [
+        "PacketResidues",
+        "PacketGroups",
+        "PacketDivisible"
+      ],
+      "generated": null
+    },
+    {
+      "name": "LayeredGate",
+      "sha256": "ab4174267b5e72843da3c0d3b43ce4cc2764ecea3afd17372afcff34b4551b52",
+      "local_imports": [
+        "PacketLayered"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketLowerAtlas",
+      "sha256": "809630c3fdbdf8e0e1dec94b5cd4f1ae25b9a7b45f30f123236fbddc9de08a28",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "PacketLowerBridge",
+      "sha256": "5c762f59c762444c75c4c85229e4dc75ac2ca981e5e1f7bf34834e17f7f1a90c",
+      "local_imports": [
+        "PacketLayered",
+        "PacketLowerAtlas"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketDuoSlots",
+      "sha256": "4c3c3ee8b3fb534392d882fbca0b458c683db610bb6989fbdaa938c2bc8eb9d3",
+      "local_imports": [
+        "PacketOverlay"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketDuoRows",
+      "sha256": "8cdbaad787c8a17d498b5d433ca173a056fa23e031ff79d50b437669ec7f2a97",
+      "local_imports": [
+        "PacketDuoSlots",
+        "PacketGroups"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketDuoPicker",
+      "sha256": "2b57d8a2f2ac62531b30e8501582e0b2a6f48932a68ce14a4b168be064023f4f",
+      "local_imports": [
+        "PacketDuoRows"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketDuoReceiver",
+      "sha256": "0e966b6e97491f7f48d811d2d7fcd576cb2089938c25f6559f4dd36c4b9aad3e",
+      "local_imports": [
+        "PacketDuoPicker"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketDuoSupply",
+      "sha256": "eb883676cf34286571e51b01ae06ade6e59567042c326fe78509e6e3460d243c",
+      "local_imports": [
+        "PacketDuoPicker"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketDuoCycle",
+      "sha256": "be28e601c38bf6e7c8d460b9bc465994915f2270f6bf281794e89be6d142ab1e",
+      "local_imports": [
+        "PacketDuoReceiver",
+        "PacketDuoSupply",
+        "PacketPrimary"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketDuoAtlas",
+      "sha256": "27b407673107038268f94bf469e6ac634b3a4dc0cee6b74426b1ec8d6df3519b",
+      "local_imports": [
+        "PacketLowerBridge",
+        "PacketDuoCycle"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketShiftTest",
+      "sha256": "25352a4e6842a3b3b3d86327c663ecac5cd1ca8f527e83b5dcc93f1d448448bb",
+      "local_imports": [
+        "PacketLowerAtlas"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketShiftPrefix",
+      "sha256": "54a2bf34496ce5a7b871037dc5e74114ae5377957fe9bc55063f9bc7cd743263",
+      "local_imports": [
+        "PacketDuoSupply"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketShiftSupply",
+      "sha256": "1ac774fd63a23b605d985f4480fd46e5e4b6ec76c796a38250d0eb0397fa8b30",
+      "local_imports": [
+        "PacketShiftPrefix"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketShiftSlots",
+      "sha256": "95f98d5b23ee57f987672b5ce3b70bff513ca959076572757d4868824b54701b",
+      "local_imports": [
+        "PacketDuoSlots"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketShiftPicker",
+      "sha256": "2dd9a68659ca701a9a8c958f353307c1192f0588d993e3933b4dfb673862cb67",
+      "local_imports": [
+        "PacketShiftSupply",
+        "PacketShiftSlots"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketShiftReceiver",
+      "sha256": "29f4044fe2c3342cbf8a542591734064aebd4c42b219b097ce6cb7bcf0cd9b7c",
+      "local_imports": [
+        "PacketShiftPicker"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketShiftPermute",
+      "sha256": "8407872a66df201a0fc3732cb3b8a2faeebab6c9e243dca427ee29d426c3d24a",
+      "local_imports": [
+        "PacketShiftReceiver",
+        "PacketDuoCycle"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PacketShiftGate",
+      "sha256": "342fecb5427e34f46d0b78ad8610c5bf46bf6d838d7714a486eaee9815469ff8",
+      "local_imports": [
+        "PacketShiftTest",
+        "PacketShiftPermute",
+        "PacketCanonical"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PencilTest",
+      "sha256": "f78e4352de8e6ba35b3e161062b7551cc2c083bb4fcb59abd2319ab3ae4ce4de",
+      "local_imports": [
+        "NodalGeneric"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PencilRadials",
+      "sha256": "b318f5558a8ecbffbfd11c763e2228f9add7636c97f20f4f4b4eb603a294e53c",
+      "local_imports": [
+        "PencilTest",
+        "NodalWitness"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PencilWitness",
+      "sha256": "ce4b1abe8a91efe1b09877c6c063ef0a43a5d4a43178d7c8d105fc6aee822776",
+      "local_imports": [
+        "PencilTest",
+        "PencilCauchy",
+        "NodalContact"
+      ],
+      "generated": null
+    },
+    {
+      "name": "MixedPencils",
+      "sha256": "ac78695684ec8a6a28db4856fe8141efb259b4aec593d16fdc4b44d378bfd66f",
+      "local_imports": [
+        "PencilRadials",
+        "PencilWitness",
+        "DirectAxes"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PencilJoin",
+      "sha256": "1eba9c43101f924a1cdd525540b6c42e21d4ed8fbabb4d652b310c0d7bf5dc18",
+      "local_imports": [
+        "PencilRadials",
+        "PencilWitness",
+        "DirectAxes"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PencilPlateau",
+      "sha256": "2bbf66dafb372b1b4ca0e1ac36f4187c73d4bad2afeaa6887b5a78fddc037a68",
+      "local_imports": [
+        "DirectPacking",
+        "PencilJoin",
+        "BoundaryPlateau"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PlateauEndpoint",
+      "sha256": "ba8f79fdc5391f6514524da699570812841e28296539cd815449c294028519b5",
+      "local_imports": [
+        "Plateau"
+      ],
+      "generated": null
+    },
+    {
+      "name": "MixedPencilGrid",
+      "sha256": "f25f5ef06dab4884210a10a33f5db6c847d9153f8e727182063e1e3063012f38",
+      "local_imports": [
+        "MixedPencils",
+        "PencilPlateau",
+        "PlateauEndpoint"
+      ],
+      "generated": null
+    },
+    {
+      "name": "MixedPencilSelect",
+      "sha256": "f122f3ed78905595a5a8ef13d1d5a60f1e48a677bc1662d058626b2a5ba98ca5",
+      "local_imports": [
+        "MixedPencilGrid"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data4_7_9",
+      "sha256": "ae5230f959c7e3556dd4a89f19cde582ab1abba90622a7cb60c45cdb5572ba9b",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data4_7_10",
+      "sha256": "574d13d94a96a18bc25dccfd206a29316949a845f2f5514f35d434593ba2bea0",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data4_7_13",
+      "sha256": "b80a19d4de67dc13a9d01dd6166bff5bbfe4ba9e5838ba061b27dcd5d72a70b4",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "PackedGF3",
+      "sha256": "447b1a313f908b1bd4762efc70beb921d13e86614cce9cf434d87fe1d9ee750a",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": null
+    },
+    {
+      "name": "TernaryTangent",
+      "sha256": "8ac1dd7c8eb506b3aed3b46aea13197744bd60c1f56d5f467453217871c97232",
+      "local_imports": [
+        "PackedGF3",
+        "BinaryTangent"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF3Data4_7_12",
+      "sha256": "20173354caf6e04f6e9b3450412b12d073f177386383e9c65f781fc2cc3e4c3c",
+      "local_imports": [
+        "PackedGF3"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "BinaryScope4_7",
+      "sha256": "91d7c829e3beb5838ff951fc40d5ef6f9bc5a452369ee92a79ef86000db9749b",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "GF2Data4_7_9",
+        "GF2Data4_7_10",
+        "GF2Data4_7_13",
+        "TernaryTangent",
+        "GF3Data4_7_12"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data5_7_8",
+      "sha256": "932c2602c8ade5aa1a6b292e1cf258fdc5db537a8a020c5e9cfda7a2e49a12c2",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_7_9",
+      "sha256": "ad80e0ed41749f26db030714d14d92768203e08e2e313f32328d424d765ed297",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_7_10",
+      "sha256": "8e45b5d442424b2e2c11718e70d743c60976ffc72e993bb920b8d92902b96a65",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_7_11",
+      "sha256": "9ce4ed74022bca7121213d9e9efce0df75e843f40d2e2155003219eb8a613c19",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_7_13",
+      "sha256": "e9ce12ac67010876ea80b0a453ace64af062710201393e2c8e24ee0b4311e1fe",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_7_15",
+      "sha256": "946c6e89f841cf93efb986d08e3eaae8f9e0d4a6f016057f99550a940b97771e",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_7_16",
+      "sha256": "84bb8ef6df7c37a065ba5ddf5408776f5bada4ede32dbd6a0b2bd878f492bae4",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_7_19",
+      "sha256": "d0be20f5dc01b2260e3f39632fa25788b5780320521b29662f12eaf0fd6d1d9d",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "BinaryScope5_7",
+      "sha256": "24bea98150d15bd46ec74efb7ef07bbf5bbbc816044a131415fc33dde6e4b049",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "GF2Data5_7_8",
+        "GF2Data5_7_9",
+        "GF2Data5_7_10",
+        "GF2Data5_7_11",
+        "GF2Data5_7_13",
+        "GF2Data5_7_15",
+        "GF2Data5_7_16",
+        "GF2Data5_7_19"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data6_7_8",
+      "sha256": "95324fd4bd5805053497b3a56089668c95cc0030234d5b66b27656b9592edfca",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_9",
+      "sha256": "3c731aa4d14ca976fd23f513979ac266b265fcd6a0f9105af23ca8078530cc95",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_10",
+      "sha256": "c07395bd80a968b75f63edc160c1103a1def8eff89a3c0044a4f65942e60626e",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_11",
+      "sha256": "aa1d12c704b0639e6f3075f99133f734be3941921b555be23222ea0ad2f00be4",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_12",
+      "sha256": "ad6949af47d2087d0a839786b64d58b9c157c60157a4cee6792901fe5c06a6c2",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_13",
+      "sha256": "0f35cbf9ebfae03b184e675be22de063d74979c9443bf8a5c3b1f8f0b937deeb",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_14",
+      "sha256": "218012049d4a44cb739dc833dd103b65365e1a2e0ba682b4473e9ef2c3f7eb86",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_16",
+      "sha256": "89e92ab1d68c2b560cd529dd7a2b62e5e8fa1b47423cc508d29c99b51822ea38",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_17",
+      "sha256": "388c38f4c2409587eb487de21b1c352dbea92a3c675da730a3685ac4718a46d4",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_19",
+      "sha256": "949df194e8ef8f5871df3c0fa42d902b34f82b1e058b80ae349c1e5fe8a53cde",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_22",
+      "sha256": "c8850463a6e7afc96bc991e9b7b7be9d718d31c22feb091ad2ee4fcc2f4f458f",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_7_24",
+      "sha256": "67fa409d08fb65b86607f9a7769865b0be702fbfcf4819b20e1ff3009a14ba3c",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "BinaryScope6_7",
+      "sha256": "c10e0f57af91df977890967ada589c1eb83f2723cd7566b5d18a1b6b22724aae",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "GF2Data6_7_8",
+        "GF2Data6_7_9",
+        "GF2Data6_7_10",
+        "GF2Data6_7_11",
+        "GF2Data6_7_12",
+        "GF2Data6_7_13",
+        "GF2Data6_7_14",
+        "GF2Data6_7_16",
+        "GF2Data6_7_17",
+        "GF2Data6_7_19",
+        "GF2Data6_7_22",
+        "GF2Data6_7_24"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PackedGF2Fast",
+      "sha256": "7a0a8b8da3eeec24a1ed1394c10dd25901d7489939c3e9ac0ea53fa4f2b0ef1a",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FastBinaryTangent",
+      "sha256": "cc4a49e6e6f39b7f33fc3c2aba455d7f3ccc6e85cea471e8239c00845ba49d6c",
+      "local_imports": [
+        "PackedGF2Fast",
+        "BinaryTangent"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data7_7_8",
+      "sha256": "4faaf0cb11ad4da60a179e8ece7f0c8401ed435f01f8a85b979b06c9de61129b",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_9",
+      "sha256": "c0f13b852009fb4e3cabda15bb6c8e1f575f4a59a0919dac8ca276ca9dc34fe5",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_10",
+      "sha256": "8cc1abfd43eb8295975da1d9a7095292f372f0e5b14cce0ea9ca337c615194c1",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_11",
+      "sha256": "6e344e48dc7b31b182cbb174120984067f40bdff8dcad452f14370f400d3134d",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_12",
+      "sha256": "4a1fbb182ec8962bae47b8c406e94750f3816bb4eae2fd02e50b91c45547d1d3",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_13",
+      "sha256": "8f2a2a0603d7df5cbc8bd30a2358aa194e1e503b990ae78c34e91cd3d2cd8a6d",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_14",
+      "sha256": "cc6244c4fa6449a919d4c2f7c2b61cf4cfa20b56a1c7132dbb251db617e2209b",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_16",
+      "sha256": "cd1beb830308b6c1f6b233c203eb4e2182a276de39b96a9f792d49d947f5d2e3",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_17",
+      "sha256": "c2a12bf6c5791ca6d9b891b912912991b0e0269b6e5176e977be9084d0a07e26",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_18",
+      "sha256": "086452e6c1789e173990fe0849a425934a97df82868258799ee2d55ed723d154",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_20",
+      "sha256": "974f8da38e5df5a1d9a653d48e4aef340d2a2593fcbe70e12b6170a4097e573d",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data7_7_22",
+      "sha256": "516cc9bc7f29898e76005face58cf3b96f60d12c8ce72f2af028ad8e91fe820d",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "FastGF2Data7_7_24",
+      "sha256": "9109754af3ee36b2715aff6c0405efd6a1932d398b94dff1811e4ce698ee5342",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "FastGF2Data7_7_27",
+      "sha256": "43f4093909eb3b3e2d5bd8f606ae500e74987491afd845bc2def0be04d2be9ed",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "FastGF2Data7_7_30",
+      "sha256": "90a1a71086a3337e497e0a70192d276e599dac8ac82c11159b0cbda64cc0c201",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "BinaryScope7_7",
+      "sha256": "fdafe0112293a07b4cb0446a3f774c133d9afe50591e0804d6dae455273c3bff",
+      "local_imports": [
+        "FastBinaryTangent",
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "GF2Data7_7_8",
+        "GF2Data7_7_9",
+        "GF2Data7_7_10",
+        "GF2Data7_7_11",
+        "GF2Data7_7_12",
+        "GF2Data7_7_13",
+        "GF2Data7_7_14",
+        "GF2Data7_7_16",
+        "GF2Data7_7_17",
+        "GF2Data7_7_18",
+        "GF2Data7_7_20",
+        "GF2Data7_7_22",
+        "FastGF2Data7_7_24",
+        "FastGF2Data7_7_27",
+        "FastGF2Data7_7_30"
+      ],
+      "generated": null
+    },
+    {
+      "name": "BinaryThroughSeven",
+      "sha256": "e299bcc63c8175c4194cddf9889ec007acd1a2c2884a024b3cb7c09b06bacf75",
+      "local_imports": [
+        "BinarySmall",
+        "BinaryScope4_7",
+        "BinaryScope5_7",
+        "BinaryScope6_7",
+        "BinaryScope7_7"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data4_8_11",
+      "sha256": "03bfe159ad33ed8b66c03490cd4ca198f273d8fde3c342132dea52ba1f4b8604",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data4_8_12",
+      "sha256": "1ee4464587b483189665b1094cbc2608798716f008e37541c63f6923db9d5ff5",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data4_8_14",
+      "sha256": "69babc2be27f654d18a1bbad0320e212e119601bd549ed202b449f8d42c0dcfd",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF3Data4_8_16",
+      "sha256": "29b34e7335a9118f61fbf285bd734ef79794969c0e936f182b1ccf87abcca0cc",
+      "local_imports": [
+        "PackedGF3"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "BinaryScope4_8",
+      "sha256": "e78f1a647b14720e2f11051b44eaebf111dbed6976adce80655c73087adb2d32",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "GF2Data4_8_11",
+        "GF2Data4_8_12",
+        "GF2Data4_8_14",
+        "TernaryTangent",
+        "GF3Data4_8_16"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data5_8_9",
+      "sha256": "6e84b95375e7425f45ff64ec78286553a505e01dc05a306208643a912d0586a1",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_8_11",
+      "sha256": "ca6130dbd3726d3ac29da9128b197c9b4d07ff87e7b77089ee0263830f37ef1e",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_8_12",
+      "sha256": "9bf697cd8def0f79f3057dd2d722fe86a9cc34d0565df670335254973d8db483",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_8_13",
+      "sha256": "907e3ba1bb8544f322b27eb76beed70fd76ef157480bf0deb87ec9bf07c152b2",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_8_14",
+      "sha256": "fbbb7d0cbcc5f9cfaf0eb2ec20e70ac96a19c20621fdb51d44c3c4c14a59dd03",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_8_16",
+      "sha256": "53d92d730873ea71b7366f2e4e7220a2aff746fc19fc6096822ca6b28abc04fc",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_8_18",
+      "sha256": "a34b87f8eb7d7fc9598d2c4c226595ab68b14a7c57d1755f747c0c5a47f8e958",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_8_20",
+      "sha256": "b07941fe60580091ca33a7933da3df65181dc6a4a0ba275915e341379e4e7c5d",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data5_8_22",
+      "sha256": "c64cfe9293930aea99e17acbd4e0109dd4d8accf8db38aeaf3b2cb34cd7e995d",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "BinaryScope5_8",
+      "sha256": "11fc467c22bd5c9a11af71e9cbea1d50a9b0bc710582d0bea933d0d6031b6653",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "GF2Data5_8_9",
+        "GF2Data5_8_11",
+        "GF2Data5_8_12",
+        "GF2Data5_8_13",
+        "GF2Data5_8_14",
+        "GF2Data5_8_16",
+        "GF2Data5_8_18",
+        "GF2Data5_8_20",
+        "GF2Data5_8_22"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data6_8_9",
+      "sha256": "285661c10090d19ba9bcb517c8981af311eb2b7a59b80514d7faa03df0c93417",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_10",
+      "sha256": "ebf2468b2e2570cd02fe1826368d9d8fed8594424b3a20dc45444be817f2f609",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_11",
+      "sha256": "960edefcf3e0097972ca3f82a3896882c5c245eaa483f3c603e41601ac04cf04",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_12",
+      "sha256": "240ea9a86b655dea27d87e40ae8a2d23c960a7a9eabbde3ec2776681c78d39bb",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_13",
+      "sha256": "ab36667a7d235a28e588330d49781ced3e05660422f5bbc977a0a8945c65a23e",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_14",
+      "sha256": "bba1a7a5c6c2cba92f9f9e8c96969d37fb2d41e3fe4e85ace84c3656c7a4d759",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_15",
+      "sha256": "a28420c20b83b253cdd9a297bce936368aa6af2eda1145ea22aa159e44a0e0f6",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_16",
+      "sha256": "05fb02848e2926e22e57d41ffc39df8ff819895b35bd9ee80e3e1265f3de5c57",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_18",
+      "sha256": "ddec5e0e771572dab625195d722c10987ad78f99c566cd1bcdf0ad0d2debe66c",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_20",
+      "sha256": "f574634c7bb4b8b178c3cf67a618b89e074efbaab4840e94a30af9a3007ad369",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_21",
+      "sha256": "79e677400cda17357580c3f7dd08b6628c03e15e5d0337543267ff501b88cd49",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "GF2Data6_8_24",
+      "sha256": "835fc90c563e95cc131b821e5c32242259e632a0044e03f74a5d925c0696adc3",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "FastGF2Data6_8_26",
+      "sha256": "d6d1b9a12f60a07ed653145defbb4f1d52d7559fdd714de334203e7be28e42f7",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "FastGF2Data6_8_29",
+      "sha256": "7c3590c09b495fbec560124cec963758ca2d986b7fd22d487f4aa373cc0cd1d6",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w3"
+    },
+    {
+      "name": "BinaryScope6_8",
+      "sha256": "1a18fd03c3402c30bdfb05912312ec9c0a35b71dc49d3dc8d9e255e5e196dec2",
+      "local_imports": [
+        "FastBinaryTangent",
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "GF2Data6_8_9",
+        "GF2Data6_8_10",
+        "GF2Data6_8_11",
+        "GF2Data6_8_12",
+        "GF2Data6_8_13",
+        "GF2Data6_8_14",
+        "GF2Data6_8_15",
+        "GF2Data6_8_16",
+        "GF2Data6_8_18",
+        "GF2Data6_8_20",
+        "GF2Data6_8_21",
+        "GF2Data6_8_24",
+        "FastGF2Data6_8_26",
+        "FastGF2Data6_8_29"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data7_8_9",
+      "sha256": "d5d1f74e116c9c103ea5dd160d06bd08996d71084e358b994f24adb3fe61752a",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_10",
+      "sha256": "eee6db339b406a135c7916216e98b0e3a770de0210aab66ac23985445cf92c68",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_11",
+      "sha256": "537cdffdf63006c364b07c73554582254f7f66dcebd19ebf3e786e342ea20c29",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_12",
+      "sha256": "6b2147bf6c5f294ff8086e49090fc5286c31840687e9ad7412e90196d4a9e93c",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_13",
+      "sha256": "eb4083180a35d030cabb61be4c33fbcb7995529c9831433cc588af1f09182b43",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_15",
+      "sha256": "7d701bdab7d8d123d91c8bbb9a05cddabbcce4e322793bea41cf7ce45734624f",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_16",
+      "sha256": "0a5dbaf0e7404a51816794564c04c604032672b8f491d6aeec1dc921d55fd3fe",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_17",
+      "sha256": "142bb91ca8e5c115d45d1b25120264258d19734a732d71c434383ab1e0bc34c8",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_18",
+      "sha256": "98ff7744b0fb6828c4d45a6192be7aeb4bc8cf89ff35c1eb2fb7610608746abd",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_20",
+      "sha256": "14ab021629cd02dd6a686db661a5731a2b87859305844ff3427ea0173b74fb3c",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_21",
+      "sha256": "c1b072a372cc78b64c7a56477b8068f15757bfdb7fc51b1dffc9456f87c2ffd9",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_23",
+      "sha256": "a3659edfe5ac4656d78bbd9b489ac3d9d403f5136481efcdb8b8414efa4c2831",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data7_8_25",
+      "sha256": "14b895e3862ee73080601f21320d3d2dadd39cf8bccf882fe4e755375ad23f6c",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data7_8_27",
+      "sha256": "52cba5ed0c28e6b7fc426b74a3e02dcc7e5ffbaceed3b47092470ff323204301",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data7_8_29",
+      "sha256": "ec24eb8c17cca7c9b368ff1233afc9e0b521e1519183356f2eff885195a36bdc",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data7_8_32",
+      "sha256": "0473ebc0b033c0157fb32e45e11b36a85ddbfb41ab4a0603b816fd9a06f26ab7",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data7_8_35",
+      "sha256": "d2d7b921fb90f6134980f7bd15b0565e713b2fe63c2eb445add64ad94850bb37",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "BinaryScope7_8",
+      "sha256": "4c7537f8052702be6f43f5b4bc472efb58d11aa1fce0413d349d04d609eb1ed4",
+      "local_imports": [
+        "FastBinaryTangent",
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "GF2Data7_8_9",
+        "GF2Data7_8_10",
+        "GF2Data7_8_11",
+        "GF2Data7_8_12",
+        "GF2Data7_8_13",
+        "GF2Data7_8_15",
+        "GF2Data7_8_16",
+        "GF2Data7_8_17",
+        "GF2Data7_8_18",
+        "GF2Data7_8_20",
+        "GF2Data7_8_21",
+        "GF2Data7_8_23",
+        "GF2Data7_8_25",
+        "FastGF2Data7_8_27",
+        "FastGF2Data7_8_29",
+        "FastGF2Data7_8_32",
+        "FastGF2Data7_8_35"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data8_8_9",
+      "sha256": "107f1bfec10191df2f730452c24a946ef50471fa66cace152479e4d26f8ee1bd",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data8_8_10",
+      "sha256": "a44857e1f7ff8dc9532a3495420f9ca018e1a6524895196a698ffd408ab81dbe",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data8_8_11",
+      "sha256": "30665d32c8bd8a83a778cc96296fb44988bfa48fdad767a7ea117cd10c90a775",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data8_8_12",
+      "sha256": "2754a67fcda69d7c8de4c35abf9ae48e3a1b9f72c36ec0e94441e9784399c0a4",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data8_8_13",
+      "sha256": "8cad096f2400d639c32c117600671128606273dd629946e98176e6c63f114790",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data8_8_15",
+      "sha256": "9659dda4df87f485a4f01100469c678df78fcef7a7752918035aebe426807ef0",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data8_8_16",
+      "sha256": "ccd925646324de5ac143405ab7c1f4577839c8eaf297d2be2d3c014e097e002c",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data8_8_18",
+      "sha256": "d97759d414caeca5f9c1dbbd1ea907efb72830eadd1242e5c480891d77ae4bd3",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "GF2Data8_8_19",
+      "sha256": "15adb3481b4b15dddcd9e1bc0a935400330bddd8bc609ad9b7d6d9b7302a9cfd",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data8_8_20",
+      "sha256": "bd68425b6d860bfdc7eb2e9c29b0b69748ccc14863709aac7dc145a66eb0e409",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data8_8_21",
+      "sha256": "45afb6722e5fec1b36434f793b65e952085621144d5de7b631ac0eb2f7448717",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data8_8_23",
+      "sha256": "5b70717e984b82c39a2310afed92f14e202b8269db64b8b819a30bbc3b30e4fc",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data8_8_24",
+      "sha256": "7a37b469a568e5b4f1c775cf259cac3f282a579b478fb4dff3a4556d6bb9bb09",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data8_8_26",
+      "sha256": "0083e996327eb492d86a5712e1128719aad0d80ef1dbb7f54f0759de8e171069",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data8_8_28",
+      "sha256": "44de0cd3c871d54f59369031aa11f642fe1bed0c99bb561d401b1537c1ad4240",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data8_8_30",
+      "sha256": "d6357ddd346dcff874bccac310abb245ad658f15e31a887cbddb8b6534a75150",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data8_8_33",
+      "sha256": "8067e6ea4c609721166bcfb6c016072ee4d5409d8f24179b5124b549ac535fc6",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data8_8_35",
+      "sha256": "a76ec178d3a8268ecaf3b6d67400cab8216aae7f8aeb3949f6d6917537e72f82",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastGF2Data8_8_38",
+      "sha256": "0d551a4ff9774c6728e37047e0b83933bde58a50a857c010f4201cd8e09694d3",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "FastRows",
+      "sha256": "c3e9745dc429b3d29190f8d32ccbf66a57839430c4f8956eeca901c1fae7a15e",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FastGF2Data8_8_42",
+      "sha256": "0f137e0a391af3ee64c8e5e2f6cdfed7f47e566a10922ca9d9ad99597aa23e93",
+      "local_imports": [
+        "FastRows"
+      ],
+      "generated": "w4"
+    },
+    {
+      "name": "BinaryScope8_8",
+      "sha256": "735f90a71b85e6d098583d4af0887ca0cdbd414b26e819ec8fa4a91de2eb79e3",
+      "local_imports": [
+        "FastBinaryTangent",
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "GF2Data8_8_9",
+        "GF2Data8_8_10",
+        "GF2Data8_8_11",
+        "GF2Data8_8_12",
+        "GF2Data8_8_13",
+        "GF2Data8_8_15",
+        "GF2Data8_8_16",
+        "GF2Data8_8_18",
+        "GF2Data8_8_19",
+        "FastGF2Data8_8_20",
+        "FastGF2Data8_8_21",
+        "FastGF2Data8_8_23",
+        "FastGF2Data8_8_24",
+        "FastGF2Data8_8_26",
+        "FastGF2Data8_8_28",
+        "FastGF2Data8_8_30",
+        "FastGF2Data8_8_33",
+        "FastGF2Data8_8_35",
+        "FastGF2Data8_8_38",
+        "FastGF2Data8_8_42"
+      ],
+      "generated": null
+    },
+    {
+      "name": "BinaryThroughEight",
+      "sha256": "be7898c91f54a5a6e764e3fa6dbc8bc0e9cb966ce0a69063360ed405d2f6c513",
+      "local_imports": [
+        "BinaryThroughSeven",
+        "BoundaryPlateau",
+        "BinaryScope4_8",
+        "BinaryScope5_8",
+        "BinaryScope6_8",
+        "BinaryScope7_8",
+        "BinaryScope8_8"
+      ],
+      "generated": null
+    },
+    {
+      "name": "QuotientLift",
+      "sha256": "133092af22f00846b58cefd452719adcb3c6d9a13f8520a1fdcc04249e672c93",
+      "local_imports": [
+        "FastBinaryTangent"
+      ],
+      "generated": null
+    },
+    {
+      "name": "PackedQuotient",
+      "sha256": "7dab005f11f8b1bc104679690c253d9d120a40feca5936c10c18d2f5f88c4283",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": null
+    },
+    {
+      "name": "QuotientSound",
+      "sha256": "50ed5f99532d6535a573ae42608c46b0dc1242d02d2ae16db56218976dcf0689",
+      "local_imports": [
+        "QuotientLift",
+        "PackedQuotient"
+      ],
+      "generated": null
+    },
+    {
+      "name": "QuotGF2Data4_9_13",
+      "sha256": "6f25f5da5de8b440f68930438e4c5bb2731cc791456dc2977632b28901d82508",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotientCase413",
+      "sha256": "6e3b49de24f3973f07a2aff402b99ca0d1c1e2aed89735ff61df61f3992f6534",
+      "local_imports": [
+        "QuotientSound",
+        "QuotGF2Data4_9_13"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF3Data4_9_19",
+      "sha256": "1e255e279c12ee300034a7b68532b8ce67f44d2c28ace44477c35be496a6d040",
+      "local_imports": [
+        "PackedGF3"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF3Data4_9_17",
+      "sha256": "af431cc7aff2cb31655e78ce8206feddcbd60f5f201b9a8011ef8820c38dfb7e",
+      "local_imports": [
+        "PackedGF3"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF3Data4_9_15",
+      "sha256": "53843bf4856e46c5c485089ee88ebb2dc280cf4c6e7de61b2c25ccbe2a8b8d0e",
+      "local_imports": [
+        "PackedGF3"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF3Data4_9_12",
+      "sha256": "1cdc9332055aedc95063ab2fb6091a6a6f40f99324f47f04f77e9c77dca8fecb",
+      "local_imports": [
+        "PackedGF3"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "BinaryScope4_9",
+      "sha256": "fc09e5900d81ef6a0fb0df45af763b60da4376bf435ec8550857076dce0783a6",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "QuotientCase413",
+        "TernaryTangent",
+        "GF3Data4_9_19",
+        "GF3Data4_9_17",
+        "GF3Data4_9_15",
+        "GF3Data4_9_12"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GF2Data5_9_10",
+      "sha256": "83e66ff0f70c67545738b29efafa1a41310cc313b4ab2f7486ca0347e27302e6",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF2Data5_9_11",
+      "sha256": "cc01a0dfb8056bba6f40e2becec6d3018d0200c23b312db3eb395c3ce508368e",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF2Data5_9_12",
+      "sha256": "5b8d396e3214e0b2dff51c2ee60f4e33b7e85e98865c69b5c94f43a75fb08f65",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF2Data5_9_13",
+      "sha256": "fa190de28a17695e501da58fee79df1c7443de0fe761fb76086b9bb2e97c7271",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF2Data5_9_15",
+      "sha256": "18c2f1e5ed56a2c369161c79d618b0f315ed2d503b065f1b149e3831a232c3bb",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF2Data5_9_16",
+      "sha256": "206b8c35640e756a795ba413f6be81874443b8937620160e22d1ea7d1eb9e193",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF2Data5_9_18",
+      "sha256": "07bb58b73d8c5439af8bd2e8616e1023cc95a70b6c0328793811b935f5f823a8",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF2Data5_9_19",
+      "sha256": "58a4fbcfbd3d5481706ed169099e85917e7d6c29ef87595aedd60509929eb866",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF2Data5_9_21",
+      "sha256": "a202d8768645ceb177300ed07c9b6b856a1293e1f98b7101e4a6654bdf2b7250",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF2Data5_9_24",
+      "sha256": "2c9d5020f64e9c5ff7fee01fd6d7d718c9dd323928563f1bc4f20dbd51eea657",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "GF2Data5_9_26",
+      "sha256": "fec09948a0084f7ed1089f3315e52ed9c481866d41905757f677bb1c1219c026",
+      "local_imports": [
+        "PackedGF2"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "BinaryScope5_9",
+      "sha256": "27cc8c111ef135732546c2473067e3b8d6bd0a41ac15634e831f9aa142364062",
+      "local_imports": [
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "GF2Data5_9_10",
+        "GF2Data5_9_11",
+        "GF2Data5_9_12",
+        "GF2Data5_9_13",
+        "GF2Data5_9_15",
+        "GF2Data5_9_16",
+        "GF2Data5_9_18",
+        "GF2Data5_9_19",
+        "GF2Data5_9_21",
+        "GF2Data5_9_24",
+        "GF2Data5_9_26"
+      ],
+      "generated": null
+    },
+    {
+      "name": "NineFiveRows",
+      "sha256": "5f6cc7df66c0f3df9d4c43fd3404cf2ec61e56abcf840039924bb8fba445fd2f",
+      "local_imports": [
+        "BinaryThroughEight",
+        "BinaryScope4_9",
+        "BinaryScope5_9"
+      ],
+      "generated": null
+    },
+    {
+      "name": "QuotGF2Data6_9_10",
+      "sha256": "064c9d5ddc91a782ebb9972ada20dcd9c1db7be6bdf723f10b2ee2d72d80328f",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_11",
+      "sha256": "7a1c02dbc41b78f309af86b67f168bc63a0d5ad8d5d8ad785fd7d212ab90bf61",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_12",
+      "sha256": "dac1728bc3eb12e7d7aeb6b7b8755294e57cde903e90b2faa591dff74f75fddf",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_13",
+      "sha256": "fc5be208a332b55e9c4fef054887b988bfbf02e3b96c23918f2aee490b4c3bef",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_14",
+      "sha256": "1c6b0bc876594d43d8cea4d30815f3c5d81a4882dd04c63827cd938202977c85",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_15",
+      "sha256": "fdbf668a56d52d7e36ef6eeb5273424b55d8dc21eab51d2a909e0215f5857958",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_16",
+      "sha256": "19c1472212c02c366254edb17e3743c5702fff825652cffbc089118b5be1a12e",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_17",
+      "sha256": "6973a9f3c83f06bb4100a4358bf1d0eca2655226ad48847051467d8389e2a97b",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_18",
+      "sha256": "8bdc99f542879b7c73705a7c83ec75889f4b789ae8137551f0cf567d31aeb409",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_20",
+      "sha256": "61ade06ca8bff2d84bf76d9ebeb0f1aec1cebeb9391ac405b3108096a048d41b",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_22",
+      "sha256": "b31572642661bc0ccf232a5c3dfc275036e324a41b30ffbf12a39da43b598f8e",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_23",
+      "sha256": "2104c18c752e45473b3e44e7cac37c68a3fa192657881b89291e7bbaed20a37a",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_26",
+      "sha256": "86e27ad020b0c474c45387233633e60db18913cc00e0ad00ac7fab69f04c9ae7",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_28",
+      "sha256": "7ab2a3b98db9e997a07bbabd89c31374b8416401a0ed663f40f3c99d6f991be0",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_30",
+      "sha256": "9f52240c70b7d1058fe799fcf050b4952735941ee98a61013683c414f2288e5f",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "QuotGF2Data6_9_33",
+      "sha256": "ded70455fed35c5b8e08a3617699678277951b350e4ff62b278fd6df87fc5229",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w5"
+    },
+    {
+      "name": "BinaryScope6_9",
+      "sha256": "e13f26d0f4ca36ac7fb25a4e84e494d883f564c07cb9c4671825682caa38fab0",
+      "local_imports": [
+        "QuotientSound",
+        "Plateau",
+        "BinaryTangent",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "QuotGF2Data6_9_10",
+        "QuotGF2Data6_9_11",
+        "QuotGF2Data6_9_12",
+        "QuotGF2Data6_9_13",
+        "QuotGF2Data6_9_14",
+        "QuotGF2Data6_9_15",
+        "QuotGF2Data6_9_16",
+        "QuotGF2Data6_9_17",
+        "QuotGF2Data6_9_18",
+        "QuotGF2Data6_9_20",
+        "QuotGF2Data6_9_22",
+        "QuotGF2Data6_9_23",
+        "QuotGF2Data6_9_26",
+        "QuotGF2Data6_9_28",
+        "QuotGF2Data6_9_30",
+        "QuotGF2Data6_9_33"
+      ],
+      "generated": null
+    },
+    {
+      "name": "NineSixRows",
+      "sha256": "9171fd096b91ddc664c33914f1d53f5e6e25811c51a637a1781a9ed82ce4a84d",
+      "local_imports": [
+        "NineFiveRows",
+        "BinaryScope6_9"
+      ],
+      "generated": null
+    },
+    {
+      "name": "QuotGF2Data7_9_41",
+      "sha256": "c627a6127b69888f3b0b2138da42364dc3f5fa18ae5bc0ea2176f074db19d2ab",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "top79"
+    },
+    {
+      "name": "HighestSevenNine",
+      "sha256": "ba90923af17491593f53d4c1ae255b24d86a46ba23bf9235d8208e4590608028",
+      "local_imports": [
+        "QuotientSound",
+        "QuotGF2Data7_9_41",
+        "Plateau"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ShortPlateau",
+      "sha256": "e2572195ac42c9aa83bc764e39ceb07f33de8e463a15cabb330a1b98952960b9",
+      "local_imports": [
+        "Target"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ShortDirectSeeds",
+      "sha256": "67b112509e6f90ec8d3800c75dce58566f280978ca4c1c8d5904f2c21531aec7",
+      "local_imports": [
+        "ShortPlateau"
+      ],
+      "generated": null
+    },
+    {
+      "name": "EasySeedPropagation",
+      "sha256": "253e443671f3a0d9d53ec943b073416de7faf2d1b9333f5c7f1ddc2cabd66a70",
+      "local_imports": [
+        "ShortDirectSeeds"
+      ],
+      "generated": null
+    },
+    {
+      "name": "CornerG59",
+      "sha256": "c4d20741aecf66fe2288d008e65199f0bd9dbe5993b72294a3861245a8b530c0",
+      "local_imports": [
+        "ShortJoint"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ActualG59",
+      "sha256": "d3c43ce2c2373dbe12abd46866a7017ab56b19ffe987802d45ebcfc645ffb723",
+      "local_imports": [
+        "CornerG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "SpanG59",
+      "sha256": "2584be4b3ebef4d0e021fc18408da87bcaf2dbf1c4575b6c367af4a5bff3af3b",
+      "local_imports": [
+        "ActualG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ExactG59",
+      "sha256": "c08390ce74131d024f66e139393b3516313c2a149f03a51dbc824f44e11a2267",
+      "local_imports": [
+        "SpanG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "RowTopG59",
+      "sha256": "fbade1dceccb3fdcbe020438fd4034800a313557dab4405536487dd63fee96ee",
+      "local_imports": [
+        "ExactG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "TiltG59",
+      "sha256": "03a69800a115f870c1a4d0d0bde7f8fdc3df812db7e2acd057b347582ec6846d",
+      "local_imports": [
+        "CornerG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FillG59",
+      "sha256": "801d48d65bf93b1203f8a4b33746859aee05309bccd5846a4d06873a12feaecf",
+      "local_imports": [
+        "TiltG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "CombineG59",
+      "sha256": "57d73522476da0c212d1c3e22d57692abc5e095d6b81a9583a44cddd1a78d104",
+      "local_imports": [
+        "RowTopG59",
+        "FillG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "EasyG59",
+      "sha256": "3eb336c10bd2d2d790c40199a04bf8bc147d62e38390141e1f45eb0fe4b839f2",
+      "local_imports": [
+        "CombineG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "LabelsG59",
+      "sha256": "b7992d5f3c834fadd6aa6804eb98762a2e6f63f9656ca5016fd300d86e3a18d6",
+      "local_imports": [
+        "TiltG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "BalancedEdges",
+      "sha256": "9e3229dd73812417e4512b10c8d6998729e95dbc4469d06458e7ce36ac03cfba",
+      "local_imports": [],
+      "generated": null
+    },
+    {
+      "name": "EdgeArmG59",
+      "sha256": "b73ab378f7386abfe4ec32ff387ccc7d57f25dbcf04f986d06f9bae3e5f180c9",
+      "local_imports": [
+        "TiltG59",
+        "ShortLocal",
+        "BalancedEdges"
+      ],
+      "generated": null
+    },
+    {
+      "name": "RowMatrixG59",
+      "sha256": "d5391cf51351d36d9bc388f51f14c0c1f7e63e42d42c95ad2e20cb4b4ddc6a9e",
+      "local_imports": [
+        "EasyG59",
+        "LabelsG59",
+        "EdgeArmG59",
+        "ContactOpen"
+      ],
+      "generated": null
+    },
+    {
+      "name": "RowOpenG59",
+      "sha256": "74b00457665639266d7eda01700517359408d15c67dfd11aeffa45abc7513f85",
+      "local_imports": [
+        "RowMatrixG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FrameG59",
+      "sha256": "26290f2220efef8ef93a9a46d1aa8af1a16bd40d515685b541577c2d50749c73",
+      "local_imports": [
+        "EdgeArmG59",
+        "ActualG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "StandaloneG59",
+      "sha256": "8d91292e74dc5da2939b1e2bbccfe742dceb70ab2cc9294de38ff7b34e7ccc42",
+      "local_imports": [
+        "ExactG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ActualGlobalG59",
+      "sha256": "0e5db56b42b60d27475116d916d9bdaf524e4697af7400374bb2b55cd3c3706c",
+      "local_imports": [
+        "RowOpenG59",
+        "FrameG59",
+        "StandaloneG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "TrueJacG59",
+      "sha256": "dd88dae8ce51ca1d98d62d59d2bc2d15599f40c39437dc993f11dbf9a52ed31a",
+      "local_imports": [
+        "ActualGlobalG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "TrueImageG59",
+      "sha256": "ba33b610e0a25e6d81206ad3a45b089c8c81e579272778b5ffa9976c8c2458db",
+      "local_imports": [
+        "TrueJacG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "CoreOpenG59",
+      "sha256": "cf9b148c5a91c5619b47dc783aed88fb97c98329e9edd2438350b9900cfbd18a",
+      "local_imports": [
+        "TrueImageG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "NewArmsG59",
+      "sha256": "bc3d34a2aa259a1f59cb82f6a069f03a756dffac702f4b20d88e4d578317d8f5",
+      "local_imports": [
+        "ActualGlobalG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "OldArmsG59",
+      "sha256": "a6a17496e350ae88e0facbccecb21ce43ffb4f606832c796d1e0870653842138",
+      "local_imports": [
+        "NewArmsG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "QuotientG59",
+      "sha256": "26cb4aa1b3c336f3c11b22f5c08900ad46a745fdbd134ab6cdb4b10ac26845c8",
+      "local_imports": [
+        "OldArmsG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "BudgetG59",
+      "sha256": "02a18916add56f77f9e255e4f0d6a4b874a8f296de6a63ce7bfa8de794b9a1fc",
+      "local_imports": [
+        "ShortPlateau"
+      ],
+      "generated": null
+    },
+    {
+      "name": "GlobalEasyG59",
+      "sha256": "64cc2eb5f5af0c334be7272239a89ae95d71d240dc356fb5708a0755f2a4b0da",
+      "local_imports": [
+        "CoreOpenG59",
+        "QuotientG59",
+        "BudgetG59"
+      ],
+      "generated": null
+    },
+    {
+      "name": "EasyShortGrid",
+      "sha256": "3384243ec95e366d6c4f7b2c6b53d5ef29fd67e6e0f6ee820becc40bf63e0dca",
+      "local_imports": [
+        "EasySeedPropagation",
+        "GlobalEasyG59",
+        "BinaryThroughEight",
+        "PlateauEndpoint"
+      ],
+      "generated": null
+    },
+    {
+      "name": "SubmissionScope",
+      "sha256": "d4f59dd99ff85ea89d0e3f2e034633265312eea9d4d6d179fc18df6dcf8078ea",
+      "local_imports": [
+        "NodalPlateau",
+        "SliceBudget",
+        "OddFinal",
+        "ShortPlanes",
+        "FourEven",
+        "OddSlack",
+        "LayeredGate",
+        "PacketDivisible",
+        "PacketDuoAtlas",
+        "PacketShiftGate",
+        "MixedPencilSelect",
+        "NineSixRows",
+        "HighestSevenNine",
+        "EasyShortGrid"
+      ],
+      "generated": null
+    },
+    {
+      "name": "Wave7Gates",
+      "sha256": "a1e53e860de9ab478afc80f4e3546d188810349d531b47718af5e4dcb5b0ef6b",
+      "local_imports": [
+        "EasySeedPropagation"
+      ],
+      "generated": null
+    },
+    {
+      "name": "SubmissionWave7",
+      "sha256": "6fb264f1e636c0924e172d55ec17b462a6874be2cdbbde421febbad1d48c60a8",
+      "local_imports": [
+        "SubmissionScope",
+        "Wave7Gates"
+      ],
+      "generated": null
+    },
+    {
+      "name": "SeedRouteBase",
+      "sha256": "68ea2d212924d6a46c469b108bdd5fa159162d7f0db1bedbea43a30c8fbbe0b0",
+      "local_imports": [
+        "EasyShortGrid"
+      ],
+      "generated": null
+    },
+    {
+      "name": "QuotGF2Data7_11_14",
+      "sha256": "bc41684b19761f1a7c525aeae928b169e07fa84b3166ac2b5c1b283ebf0e8c8d",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-short"
+    },
+    {
+      "name": "QuotGF2Data8_10_13",
+      "sha256": "656d3933bf6fdb9d7e90757de47f2035441ab7cbb849560526949eab75d0f3d7",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-short"
+    },
+    {
+      "name": "FastGF2Data8_9_10",
+      "sha256": "f3e909e7e8bf2d6e84120e1b8ecd072f8ef6cd5eb458348c47b97d4e14a52268",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "FastGF2Data8_9_11",
+      "sha256": "5f553344f67885446b4d36ccb47180a6c1191049a6c7125d21c728ca6b8bfe9e",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "FastGF2Data8_9_12",
+      "sha256": "179ab6083216b84ec44351fd67c4b621703cad40279ddb08fc48610d94434419",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "FastGF2Data8_9_13",
+      "sha256": "a927d25ee075ef7fe9218b65503ca3f44692210c40ffe47a1fed669a9e08e470",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "FastGF2Data8_9_14",
+      "sha256": "899b72899923724a9c4a6f0f81e626e1e1b40f2fa34e038599a36b3f5d68b9e9",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "FastGF2Data8_9_16",
+      "sha256": "f314c5372094b723efde72b2a1c69e4ab24ddf56bd6f19f8365dee86a5f7291d",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "FastGF2Data8_9_17",
+      "sha256": "27e5471cf1c96ccf6a38854230a81cbd19e7069e151684ef867fa98a0f98b9ee",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "FastGF2Data8_9_18",
+      "sha256": "9254021e5dc9af61beac79672959dd23bc3f291005a4c6dfd082387e3d588851",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "FastGF2Data8_9_19",
+      "sha256": "099016c8a4ec9d3f30e9d4fe5398703e37b6e73b9a0cbd85b83791f99405302b",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data8_9_21",
+      "sha256": "b7ed68eca43620e8beaae19fae32c5f8be2cb4648e013d6fa22e0850386630a9",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "B9Band8_10_20",
+      "sha256": "c60ab08e27a6a602e217dfc73c4b75f74deadbac25b666cf058390447f760130",
+      "local_imports": [
+        "QuotientSound",
+        "Plateau",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "FastGF2Data8_9_10",
+        "FastGF2Data8_9_11",
+        "FastGF2Data8_9_12",
+        "FastGF2Data8_9_13",
+        "FastGF2Data8_9_14",
+        "FastGF2Data8_9_16",
+        "FastGF2Data8_9_17",
+        "FastGF2Data8_9_18",
+        "FastGF2Data8_9_19",
+        "QuotGF2Data8_9_21"
+      ],
+      "generated": null
+    },
+    {
+      "name": "ReadyShortProof",
+      "sha256": "0dd9f1e7a302e872f91c3c51cde1a6e8f16e527437bf860982e65da68d4744e2",
+      "local_imports": [
+        "SeedRouteBase",
+        "QuotientSound",
+        "QuotGF2Data7_11_14",
+        "QuotGF2Data8_10_13",
+        "B9Band8_10_20"
+      ],
+      "generated": null
+    },
+    {
+      "name": "KnownShortWave7",
+      "sha256": "508d48ce41e64251a1caa25bc4387f33c7d9da87a7cd4c5ed82b9d1545af0ba9",
+      "local_imports": [
+        "Wave7Gates",
+        "ReadyShortProof"
+      ],
+      "generated": null
+    },
+    {
+      "name": "QuotGF2Data7_9_10",
+      "sha256": "a5b3d85e541334a09a8d4d395c60e5c96a601ea7c99da3a09933ac70f555a441",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_11",
+      "sha256": "c7a91d9925df836d4eb20070ff5c9c62bad5b468b273bb18aef93dd496e4d5a7",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_12",
+      "sha256": "c9839017cdba5801fee304be89324856d27a65b1a03363bc8d1a6b8327d69138",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_13",
+      "sha256": "9463feb160698a0e710441d7eddfbdca7fee729c78b9a8162a0cc7884caad453",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_14",
+      "sha256": "b2a235de0ea620171ccd85fcafa1afc20b4e9b574c331d029a6d608d92bf750b",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_15",
+      "sha256": "2f3a405129556db10df7a62e9d74524971d870a0eb40757bd20160da0c4d0b7a",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_16",
+      "sha256": "b26ed473384a52d8fac259f45328dcfabd2e185d24693e84b487b8c984e82209",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_17",
+      "sha256": "9126197b0ea93d14a2f7bb21bf510d83aaaa6881c9e82d88203b8e1add2e8805",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_18",
+      "sha256": "362fad038edd5aacd3e3b532520ca133e812646cde84f68a3f9d1b26fe861b89",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_19",
+      "sha256": "f4ac722ad36f959c52370e9db16f3ed396e2d9b828c5f0f83fc79da907cc098a",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_21",
+      "sha256": "328c9a18b173b7f6237493e929341e172e254d451327c9dddf7591c60ab10249",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_22",
+      "sha256": "3875b51b832e216ba0f29de2fd30c0c04aabe3ab68d3694a8e92901aad6a7f26",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_24",
+      "sha256": "58c1ad24497d06c17388f301076b3738dca5924361d8337cde2aec17e9fbe97e",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_26",
+      "sha256": "1a146b6af81ea6aed1ed4b1be73dbe977f4874fb887004a946961b97d777cb05",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_28",
+      "sha256": "8a79020ce31b0502ca2b8fbf163ccd73f8d71c192856528ef47b45b30e0ebfd8",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_30",
+      "sha256": "3b778875161338c1c38098b592972b5d19645b3effd9badaa6925f35aebe4bc0",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_32",
+      "sha256": "b18eeb55bc4670373a2b2f1441bb90e1c11e506bf74990a7ef07f30527d2ae87",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_35",
+      "sha256": "57387d4d6b6519d4337c38fcae7eaeea4f38ee3038d8dc72ba616fae48a7c7a3",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "QuotGF2Data7_9_37",
+      "sha256": "35ebd16efcda40aea453d011094c71917de159102a6b47a6f82f9f465f47a7a0",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w6-direct"
+    },
+    {
+      "name": "B9Scope7",
+      "sha256": "ac4e80489935de5388b7c0bdd6b28baf9c2a9bcc09ba854bb4b1d91ec22154cf",
+      "local_imports": [
+        "QuotientSound",
+        "Plateau",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "HighestSevenNine",
+        "QuotGF2Data7_9_10",
+        "QuotGF2Data7_9_11",
+        "QuotGF2Data7_9_12",
+        "QuotGF2Data7_9_13",
+        "QuotGF2Data7_9_14",
+        "QuotGF2Data7_9_15",
+        "QuotGF2Data7_9_16",
+        "QuotGF2Data7_9_17",
+        "QuotGF2Data7_9_18",
+        "QuotGF2Data7_9_19",
+        "QuotGF2Data7_9_21",
+        "QuotGF2Data7_9_22",
+        "QuotGF2Data7_9_24",
+        "QuotGF2Data7_9_26",
+        "QuotGF2Data7_9_28",
+        "QuotGF2Data7_9_30",
+        "QuotGF2Data7_9_32",
+        "QuotGF2Data7_9_35",
+        "QuotGF2Data7_9_37"
+      ],
+      "generated": null
+    },
+    {
+      "name": "QuotGF2Data8_9_22",
+      "sha256": "c60d08c982aaf2adf3bd43a8f8296db7f13e301e24a0a7714ce8d81dd5a926a8",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_23",
+      "sha256": "2343dc763db804a57cdc1df656a5093ac2df2b26888f5b2293f3acd14e63539d",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_25",
+      "sha256": "a4b9caf95de27ace23d0ae0db2f4a1389145ad408f496c5bcea0cdb65c2f559c",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_26",
+      "sha256": "2f4c6944aa34dbc34015ad44ee8147b8a90e28ea9cdfc94a025933f52466efbf",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_28",
+      "sha256": "eed5d5982c9ed21a1c82139fd60b40f0b5db5d71ce3f604e47c8e9dbb1a72213",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_30",
+      "sha256": "23a9ed37ee22593a43c1fff0f5a2346ca1f3e0e482242693879c5d7cc407421c",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_31",
+      "sha256": "ed145ae7bae60393270f97d308f7a90ca9a8457c9d2933ca0b0b92ad0eb929a3",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_34",
+      "sha256": "551b2bd604a58283739008de690864f6436565257d8e11071e5593db4c3791e7",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_36",
+      "sha256": "77a3313122e3e778fde8af5b5f6000063a911e80a4b700469f5d12e28a75af27",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_39",
+      "sha256": "98375b3e4b3efe2ab597ee049b9e2577df159a0f0ec765459fa1004907b2e125",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_41",
+      "sha256": "3f33733374eb3d4be3994210793f0089ae279527eb5b71a2db9992e6a75ca8f8",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_45",
+      "sha256": "8d063548f80c8d77eea3e326242f5bbffe4b167d53be78cff2f79868bb4204cf",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "QuotGF2Data8_9_48",
+      "sha256": "c70712d0b399a5355e65f807e0f24a6e5c1e9e2d9a281e52bee20291668cd2b1",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-band8"
+    },
+    {
+      "name": "B9Band8_21_55",
+      "sha256": "5352d1e9ed3c8616c2b76a9cd22d3fe3806350762a16b334938ae37d4accede9",
+      "local_imports": [
+        "QuotientSound",
+        "Plateau",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "QuotGF2Data8_9_21",
+        "QuotGF2Data8_9_22",
+        "QuotGF2Data8_9_23",
+        "QuotGF2Data8_9_25",
+        "QuotGF2Data8_9_26",
+        "QuotGF2Data8_9_28",
+        "QuotGF2Data8_9_30",
+        "QuotGF2Data8_9_31",
+        "QuotGF2Data8_9_34",
+        "QuotGF2Data8_9_36",
+        "QuotGF2Data8_9_39",
+        "QuotGF2Data8_9_41",
+        "QuotGF2Data8_9_45",
+        "QuotGF2Data8_9_48"
+      ],
+      "generated": null
+    },
+    {
+      "name": "FastGF2Data9_9_10",
+      "sha256": "786ed0190396b0835dbbfeb7ecb91acf567e952e34c19c233b6173a982e6b5d9",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "FastGF2Data9_9_11",
+      "sha256": "22eaad77fbcf22c34304cc54ce7f653fb0f7b0131214f84d882fbfaa5b075fd5",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "FastGF2Data9_9_12",
+      "sha256": "fa2c046eaa132a230ee4505331ed97e40834c63d867dddd9d4f6a938b52a0413",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "FastGF2Data9_9_13",
+      "sha256": "609c1b9afa85aa00f86603a63e9c06dc4ccefb9312103ca165998e38b3ab765a",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "FastGF2Data9_9_14",
+      "sha256": "415e0d0610c27ab26b69edaa890d5d93414d42f0ed3045d24896d074493d5839",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "FastGF2Data9_9_15",
+      "sha256": "b9abca46059c0668f479229831cae279ae27bff3ce58e498372c0209e293bf5c",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "FastGF2Data9_9_16",
+      "sha256": "a9acb58b3dc0ad9c9e2877b386c23759b407d12105ab103be22095fd380a4205",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "FastGF2Data9_9_17",
+      "sha256": "e12c3d8a9f599ae03499c0da6381e0d545e7b1c261b627d4a2d5f42653693b4f",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "FastGF2Data9_9_18",
+      "sha256": "a699aa84bd9f5e1a24920cd5e0dfbbba0551a83b4b57bf2ae46dde1e0a7b4a68",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "FastGF2Data9_9_19",
+      "sha256": "531308cd70f1bedd0d2694a43ac5c2bb20dd19ddafb59344592a789e7461ebbf",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "FastGF2Data9_9_20",
+      "sha256": "948ddb4ab0817f5a0e3763db5289def48aae3292f10195ef8bfc4eab1183e1ec",
+      "local_imports": [
+        "PackedGF2Fast"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "QuotGF2Data9_9_21",
+      "sha256": "090c67fb8a92a68c5f0cde46bbd2695f4a03c6c4d4d59e613f4e0753c568e5b9",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "QuotGF2Data9_9_22",
+      "sha256": "29c2376f2fefb504c7c52edc3f327e601296ebbc7980c4aa5fdb67b169e6b2fa",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "QuotGF2Data9_9_23",
+      "sha256": "6cb432cff3769e54148f02b34925813edacc109e2a294238214730fcfca08980",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "QuotGF2Data9_9_24",
+      "sha256": "570d502d45e06210fddfe2b203647b42d86bd97f677053205842785644bb5cc1",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "QuotGF2Data9_9_25",
+      "sha256": "8dfb3ca95ee66617a7773cc00514ce3887261512f24c4897218b22dcbeb66d8b",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "QuotGF2Data9_9_27",
+      "sha256": "df1421722f946fcf39d9fc2ba39e3998e52b4c36f95bedf426d5073c968f86e8",
+      "local_imports": [
+        "PackedQuotient"
+      ],
+      "generated": "w7-prefix9"
+    },
+    {
+      "name": "B9Band9_10_27",
+      "sha256": "3eaf6e0300141921a2f129118758e3a07582aa5a1641e25cb7361475ad5b1205",
+      "local_imports": [
+        "QuotientSound",
+        "Plateau",
+        "NodalPlateau",
+        "ShortEven",
+        "ShortPlanes",
+        "FastGF2Data9_9_10",
+        "FastGF2Data9_9_11",
+        "FastGF2Data9_9_12",
+        "FastGF2Data9_9_13",
+        "FastGF2Data9_9_14",
+        "FastGF2Data9_9_15",
+        "FastGF2Data9_9_16",
+        "FastGF2Data9_9_17",
+        "FastGF2Data9_9_18",
+        "FastGF2Data9_9_19",
+        "FastGF2Data9_9_20",
+        "QuotGF2Data9_9_21",
+        "QuotGF2Data9_9_22",
+        "QuotGF2Data9_9_23",
+        "QuotGF2Data9_9_24",
+        "QuotGF2Data9_9_25",
+        "QuotGF2Data9_9_27"
+      ],
+      "generated": null
+    },
+    {
+      "name": "KnownFiniteWave7",
+      "sha256": "0e4025eff8f53072dc93fb7f93037f2240be439034869b1ae714fc0b14610e17",
+      "local_imports": [
+        "Wave7Gates",
+        "B9Scope7",
+        "B9Band8_10_20",
+        "B9Band8_21_55",
+        "B9Band9_10_27"
+      ],
+      "generated": null
+    }
+  ]
+}

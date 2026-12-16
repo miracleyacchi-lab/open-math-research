@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+: "${MATHLIB_PROJECT:?pinned Mathlib checkout required}"
+: "${DEP_PATH:?colon-separated directories of checked dependency oleans required}"
+base="$(cd "$(dirname "$0")" && pwd)"
+out="$(mktemp -d)"
+export LEAN_PATH="$out:$DEP_PATH"
+cd "$MATHLIB_PROJECT"
+for m in HardQuotG59 HardRowsG59 HardRankG59 JointRowsG59; do
+  lake env lean -j1 -M3072 -DwarningAsError=true --root="$base" -o "$out/$m.olean" "$base/$m.lean"
+done
