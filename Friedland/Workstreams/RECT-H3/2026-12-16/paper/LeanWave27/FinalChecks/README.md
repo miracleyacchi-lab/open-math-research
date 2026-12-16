@@ -1,0 +1,3 @@
+# Wave 27 final checked modules
+TwelveGrid: `RectangularH3.SubmissionWave27.twelve_checked27` proves genuine ambient GridSpan for the 59 keys of the three split routes already published in Results/Low/TwelveSplitRoutes. The reduced 68→9 roster wrapper is not included or claimed checked here.
+ChartEvaluation: the shared-product-chart estimate MIXED_GROWTH (8) is checked under the explicit joint algebraic-independence condition on evaluation marks over the parent coefficient ring; normalization, cut correlations and the sum-of-block parameter bound are handled. Constructing the required owner field and common-open mark specialization for every initial tuple is separate. No whole H3 proof or checker acceptance.
