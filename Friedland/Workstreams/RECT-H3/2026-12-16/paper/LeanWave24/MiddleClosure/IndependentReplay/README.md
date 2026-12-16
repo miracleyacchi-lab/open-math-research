@@ -1,0 +1,1 @@
+Independent LeanChecker replay passed for all four terminal modules covering 42 actual GridSpan proofs, the exact 129-to-87 residual reduction, and the five symbolic geometry modules. SHA256SUMS is the independently audited packet manifest. The proofs and their coverage are unchanged.
