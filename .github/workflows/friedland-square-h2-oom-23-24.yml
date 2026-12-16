@@ -158,6 +158,23 @@ jobs:
           run-id: 49750308214
           name: square-h2-oom-23-24-23_24-1
           path: ${{ runner.temp }}/partial_2020
+      - name: Fetch and verify the newly audited partial ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "miracleyacchi-lab/open-math-research"
+          p="$RUNNER_TEMP/partial_exact_latest.zip"
+          curl --fail --silent --show-error --location --retry 2 --max-time 300 \
+            --max-filesize 536870912 -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' --output "$p" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17020520432/zip"
+          echo "3f8d73a58d538d78f4e407251e3529edfc57dacdca66b604830ab1c378501e71  $p" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/partial_exact_latest"
+          unzip -q "$p" -d "$RUNNER_TEMP/partial_exact_latest"
+          test -f "$RUNNER_TEMP/partial_exact_latest/receipt.json"
+          test -f "$RUNNER_TEMP/partial_exact_latest/full_receipt.json"
       - name: Resume next-frontier target from original exact receipts
         shell: bash
         run: |
@@ -190,7 +207,7 @@ jobs:
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
           done
-          expected=62
+          expected=64
           if test "${{ matrix.case }}" = 18_26; then
             for d in latest_partial partial_2218 partial_2353; do
               test -f "$RUNNER_TEMP/$d/receipt.json"
@@ -212,6 +229,8 @@ jobs:
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1707")
           test -f "$RUNNER_TEMP/partial_2020/receipt.json"
           args+=(--reuse-closure "$RUNNER_TEMP/partial_2020")
+          test -f "$RUNNER_TEMP/partial_exact_latest/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_exact_latest")
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
