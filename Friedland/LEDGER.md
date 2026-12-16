@@ -5266,3 +5266,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Remaining candidates have 11≤a≤141 and b<39,600, with b<600 at 11≤a≤24, b<400a at 25≤a≤99 and b<100a at 100≤a≤141. In all cases E≥3b+1, c≥L+4 and previously certified gates must be excluded. General H3 and formal acceptance are not asserted.
 
 [Proofs, rational replay and exact certificates](Workstreams/RECT-H3/2026-12-16/balanced-hessian-and-third-gap/PROOF.md).
+
+
+### RECT-H3: a=11, a≥100, and the fourth gap (2026-12-16 JST)
+
+- **M+C:** All a=11. The upper flank follows from a width-free genuine eight-row core with 18 fixed differential tests. The bounded part uses independently checked scalar gates, seven actual ladder assignments, and 912 exact maximal-third-axis ranks.
+- **M+C:** All a≥100. The one-private-donor proof and 792 exact rational interval comparisons close 100≤a≤141; this is a general incidence argument, not sampled tensor ranks.
+- **M+C:** All c=L+4. The redistributed owner word and exact modular transport of adjacent classes prove the unbounded region; four final exact joint matrices certify the finite exceptions.
+- **O:** Residual strict candidates have 12≤a≤99, E>3b and c≥L+5, with b<600 for a≤24 and b<400a for a≥25. Earlier sufficient gates remove further cases. No unrestricted H3 or formal acceptance is claimed.
+
+[Proofs and exact replays](Workstreams/RECT-H3/2026-12-16/eleven-hundred-and-fourth-gap/PROOF.md).

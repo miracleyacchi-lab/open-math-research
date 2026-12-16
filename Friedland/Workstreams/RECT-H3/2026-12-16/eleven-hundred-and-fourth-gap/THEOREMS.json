@@ -1,0 +1,22 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "common": "4<=a<=b<c<(a-1)(b-1), L=a+b-2",
+  "conclusion": "full span of actual critical tangents, bounded integer-grid witness, expected generic complex rank",
+  "theorems": [
+    {
+      "region": "a=11",
+      "proof": "ELEVEN.md",
+      "classification": "M+C"
+    },
+    {
+      "region": "a>=100",
+      "proof": "HUNDRED.md and frozen BALANCED_HESSIAN.md",
+      "classification": "M+C"
+    },
+    {
+      "region": "c=L+4",
+      "proof": "FOURTH_GAP.md",
+      "classification": "M+C"
+    }
+  ]
+}
