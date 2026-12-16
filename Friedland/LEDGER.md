@@ -5574,3 +5574,7 @@ Seven further apparent-to-actual checked GridSpan cases via the third-axis fan, 
 ### Lean Wave 27 late supplement
 
 [Upper35 first axes 14–16 and directed-triple cover](Workstreams/RECT-H3/2026-12-16/paper/LeanWave27/Late/README.md). The exact typed routing hypotheses of the checked Upper35 grid theorem are discharged for the three new rows, adding 11,567 formats to the checked a=13 proof (14,097 in total). Directed-cover combinatorics is separate and does not close the owner-plane geometry.
+
+### Lean Wave 28 opening checkpoint (2026-12-16)
+
+[Exact ten-row roster and Upper35 axes 17–18](Workstreams/RECT-H3/2026-12-16/paper/LeanWave28/Initial/README.md). Ten-row short residual 29→6, and checked typed routing hypotheses for all a=17,18 in smallUpper35 (11,236 formats, cumulative 25,333 for a=13..18). These instantiate the earlier checked grid bridge. No full official theorem or official checker acceptance.
