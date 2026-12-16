@@ -1,0 +1,1 @@
+Kernel-verified strict E = L + 2 dispatcher for all first axes. Build SecondNormalCore, then SecondNormalOne after the earlier Lean waves and the checked first-pressure grid. Only (4,25,66) and (4,27,72) remain. These source units are independent of the general exact dispatcher.
