@@ -1001,3 +1001,9 @@ First-axis four has the checked exact reduction four_iff_paired and actual proof
 short 2+4 with actual GridSpan (10,92,97;453), reversed third-axis
 divisor theorem, conditional shifted widths and four-plane sharp
 repair. Whole H3 and official acceptance remain separate.
+
+[Wave 31 late results](2026-12-16/paper/LeanWave31/Late/README.md):
+actual (12,69,70;389), (13,24,26;133) Lean witnesses, and explicit
+small-deficit contact under its arithmetic conditions.
+
+The exact 2+3 short remainder is checked in LeanWave31/Late/Short/TwelveExactThree. Compressed-pencil replay scope: LeanWave31/Late/Long-DoublePieces; not the terminal assembly.

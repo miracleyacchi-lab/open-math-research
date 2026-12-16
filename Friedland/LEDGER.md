@@ -5619,3 +5619,10 @@ WideBackFinal30 adds c∣2R or c∣3R under original Strict, 13≤a≤24,
 65≤b, with no previous E or L/c cut. WideShift31 checks actual
 shifted matrix tails in its explicit scope. FourGate30 repairs sharp
 slack-one when 4q≤3a. This is not complete H3.
+
+[Wave 31 late short/early proofs and contact](Workstreams/RECT-H3/2026-12-16/paper/LeanWave31/Late/README.md):
+actual (12,69,70;389) and (13,24,26;133) GridSpan; new strict q=2,3
+contact construction under exact divisibility and deficit equality.
+All numeric-only and unverified geometric residuals remain separate.
+
+- Lean checked exact short residual: five literal triples, namely a=10 at (b,c−b)=(133,3),(154,1) and a=12 at (89,6),(120,4),(139,2). Eight compressed-pencil subassemblies have independent kernel replay; final assembly is not claimed here.
