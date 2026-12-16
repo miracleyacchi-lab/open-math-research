@@ -682,3 +682,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Residual strict candidates have 12≤a≤99, E>3b and c≥L+5, with b<600 for a≤24 and b<400a for a≥25. Earlier sufficient gates remove further cases. No unrestricted H3 or formal acceptance is claimed.
 
 [Proofs and exact replays](2026-12-16/eleven-hundred-and-fourth-gap/PROOF.md).
+
+
+### RECT-H3: a=12, a≥65, and the complete b≥65 seam through a=24 (2026-12-16 JST)
+
+- **M+C:** Every strict a≥65, by low-rank pivots, actual compressed Hessian/contact tests and transport; 695 exact rational boxes check analytic inequalities rather than ambient ranks.
+- **M+C:** Every a=12, with a genuine four-slot shared-variable lift, complete lower-side routing and 1,110 exact maximal-c witnesses. The paired regression (12,14,40) has full actual rank even though the fixed-orientation donor-packing architecture fails in every orientation.
+- **M+C:** All c for 12≤a≤24,b≥65. The genuine marked atlas and core fans provide the upper flank; on the lower side the split ladder and shifted REP were applied to 2,350,790 exact triples, with no ambient rank sweep.
+- **O:** Residual strict candidates satisfy 13≤a≤64, E>3b, c≥L+5, and b<65 at a≤24 or b<400a at a≥25. Thus b<25,600; these are coarse bounds before further gates. No general H3 or formal acceptance asserted.
+
+[Proofs, scope and exact replays](2026-12-16/twelve-sixtyfive-and-seam-atlas/PROOF.md).
