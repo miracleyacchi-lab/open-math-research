@@ -940,3 +940,5 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 [Late checked certificates](2026-12-16/paper/LeanWave25/LateCertificates/README.md) close fifth-gap residue 5 and independently replay the middle 42 exact reduction.
 
 [Middle carry, 45→19](2026-12-16/paper/LeanWave25/MiddleCarry/README.md): second exact terminal (26 additional real GridSpan cases). Together with the first 42 this is 68 newly checked on the named middle-lower route. The whole official H3 remains open.
+
+[All large widths at first-axis four and gap seven](2026-12-16/paper/LeanWave25/FifthGapAllLarge/REPLAY.md): the last residue-four branch for b≥19 passed Lean and independent kernel replay. This separately extends the prior sufficient region.
