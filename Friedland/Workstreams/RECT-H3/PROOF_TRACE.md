@@ -898,3 +898,13 @@ Adds a checked q-window terminal at (13,13,30), eight actual clipped-split witne
 The typed lower atlas remainder is 184, from the fixed old 200-key list. The small short seed lists are narrowed to 10/34/58/70 for axes 9–12, and the general three-axis pencil selector is integrated without changing the official target.
 
 The checked terminal for (8,33,34) closes the entire short-third-axis branch at first axis 8. Integration/Wave20NoEight.lean is the latest exact equivalence; it does not prove the remaining branches.
+
+### Lean Wave 21
+
+[Checked evidence and residual scope](2026-12-16/paper/LeanWave21/README.md). Adds heterogeneous odd-axis grid spanning, its independently replayed all-odd long family, an exact arithmetic selector across axis orientations, and the seven-row terminal assuming only the 27 remaining weak owners and five donors. The complete arbitrary-format statement remains open.
+
+The independently replayed integration adds the three-plane selector to all three large residuals while keeping the small component parametric. The source location is Integration/FanoResidual/PencilTriResidual21.lean in this wave.
+
+Use the thirteen-key atlas (171 remaining) and combined four-row gap-five packet as the latest optional inputs. Their narrower predecessor packets in this wave remain preserved for reproducibility.
+
+Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3 at all even widths and the width≤18 whole short band are derived from the last literal terminal in this wave. This is not an unconditional global theorem.

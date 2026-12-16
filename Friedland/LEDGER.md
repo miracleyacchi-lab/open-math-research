@@ -5501,3 +5501,15 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Exact Lean coverage:** the former 200-key lower list has 184 remaining after eleven individual proofs and five applications of the new pencil gate. Short seed list counts at 9–12 are 10,34,58,70. Width-lifting from the pencil proof of (12,13,22) gives the entire odd-width gap-nine class.
 - **Closed sub-branch:** for a=8 every strict short format c≤L is now proved. The last literal (8,33,34) seed at rank 123 passed all 141 quotient rows and the unrestricted width lift; the exact official residual no longer has its former eight-row field.
 - **Open:** unconditional official H3 and official checker validation. See [checked content and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave20/README.md).
+
+### 2026-12-16 — Rectangular H3 Lean Wave 21
+
+- **General Lean theorem:** heterogeneous odd third axis with n two-plane blocks and one final plane, exact slot/budget hypotheses in PencilOddTail. A constant-size selector decides feasibility for this specific uniform block assignment. The all-odd long family (7,6k+7,22k+21) for arbitrary k was checked independently and is outside the earlier even gate.
+- **Lean verified:** wider remainder-two side condition h+4≤2a, literal (10,10,11;38), and the seven-row terminal using the 13th verified owner. The latter still has five donor groups and 27 owner pivots remaining.
+- **General Lean theorem:** active plateau lift and doubled-budget even-width tail four below L; a second unbounded odd family a=b=3m+3, c=6m²+6m+1. The exact remaining-interface wrapper now removes the odd selector on all its certified scopes.
+- **Additional checked geometry:** independently replayed three-plane Fano slices and perfect all-odd (7,6k+7,12k+9) family. Arbitrary-mask actual proofs reduce the old lower 184 to 179. The first ten-row literal seed reduces its roster 34→33.
+- **Four-row c=b+5:** all admissible b≡3 mod 5, including the small endpoint (4,8,13), and exact endpoint (4,9,14). Additional arbitrary first-axis matching parity tails below the diagonal are recorded.
+- **Lean verified:** literal short seed (9,18,21;74), with all bounded certificate shards and the terminal standard axiom audit.
+- **Latest verified updates:** lower atlas 184→171 (thirteen, not five, newly certified keys). Four-row gap-five band now has only b≡1 mod 5, b≥11 left; the ten-row seed list is 32 after both literal proofs. Intermediate checked packets are preserved separately.
+- **Exact remaining-interface:** the new (9,18,21) terminal gives every even width at first-axis nine gap three; nine/ten short seed counts now 9/32. The typed wrapper composes those removals with the odd-tail and Fano three-plane gates.
+- **Open:** unconditional official H3 and official checker verification. See [checked sources and scope](Workstreams/RECT-H3/2026-12-16/paper/LeanWave21/README.md).
