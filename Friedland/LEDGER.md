@@ -5684,3 +5684,9 @@ All numeric-only and unverified geometric residuals remain separate.
 
 - Independent `full_gain` verification separates sheared GridSpan from all five Plain32 tests even after same-rank upward search, on the whole infinite family (6k+5,16k+16,26k+21). Scope does not include every other proof method.
 - Four-pair common-data replays and the conditional slope-variation theorem, and the genuine free-orbit reversal bridge, are recorded separately.
+
+- Economic33 gives a Lean-checked exact H3 reduction combining both price orientations, normalized pair/odd, and the plateau-lifted sheared selector. The small and three large residual predicates are retained.
+
+- Independent replay passed for all five third-axis quarter modules including the actual all-width endpoint.
+
+- RankQuotient33 checks the exact maximal divisible sheared quota test: a<3⌊R/c⌋ and abc+(R mod c)L≤R(c+L). No arithmetic scan over q is needed.
