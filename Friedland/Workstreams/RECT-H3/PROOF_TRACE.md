@@ -1111,3 +1111,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave42: uniform sixth-excess theorem
 
 [Lean source and exact remaining scope](2026-12-17/LeanWave42/README.md). The literal grid target is proved on all strict axes with E≤L+6. An exact equivalence restricts the global Lean goal to E>L+6. Full H3 remains open in Lean.
+
+
+### LeanWave43: exact residual reduction and density-two witnesses
+
+[Lean sources, exact hypotheses, and verification logs](2026-12-17/LeanWave43/README.md). The exact residual reduction incorporates the bounded middle box, while actual grid witnesses close the unit layer at a=25 and the stated Fleet regimes. Full H3 remains open in Lean.

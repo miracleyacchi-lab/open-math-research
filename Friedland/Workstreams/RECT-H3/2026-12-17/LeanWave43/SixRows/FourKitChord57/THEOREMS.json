@@ -1,0 +1,53 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.vectors",
+   "signature": "theorem vectors (T : Vec r) (V : Rate m) (S : Finset (Fin h)) (E : Rate h)\n    (H : Present b l T V S E) (\u03b9 : Fin l \u21aa Fin m) (\u03ba : Fin l \u21aa Fin h) :\n    \u2203 (y : Team m b) (Y : Team r b) (B : Team h b) (z : Team m l) (Z : Team h l),\n      Law T V S E y Y B z 0 Z \u2227 Function.Surjective (synth (z \u2218 \u03b9)) \u2227\n        Function.Surjective (synth (Z \u2218 \u03ba))",
+   "source": "KitChord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.extra",
+   "signature": "theorem extra {T : Vec r} {V : Rate m} {S : Finset (Fin h)} {E : Rate h}\n    {y : Team m b} {Y : Team r b} {B : Team h b} {z : Team m c}\n    {W : Team r c} {Z Z' : Team h c}\n    (H : Law T V S E y Y B z W Z)\n    (hs : \u2200 i,Z' i=Z i \u2228 \u2203 j,Z' i=Z i+W j) :\n    Law T V S E y Y B z W Z'",
+   "source": "KitChord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.surplus_if",
+   "signature": "theorem surplus_if (hi : l+T.card+S.card\u2264h) (hl : l+1\u2264h)\n    (hj : T.Nonempty \u2192 l+1+S.card\u2264h) :\n    Nonempty (Sender S T l)",
+   "source": "KitChord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.surplus",
+   "signature": "theorem surplus (hi : l+T.card+S.card\u2264h) (hj : l+1+S.card\u2264h) :\n    Nonempty (Sender S T l)",
+   "source": "KitChord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.reserve_eq",
+   "signature": "theorem reserve_eq {a : \u2115} (e : Fin m \u2295 Fin a \u2243 Fin c) (Z : Team h a) (i : Fin h) :\n    reserve S T \u03c1 e Z i=push e (Z i) \u2228\n      \u2203 j,reserve S T \u03c1 e Z i=push e (Z i)+axis (e (.inl j))",
+   "source": "KitChord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.unchanged",
+   "signature": "theorem unchanged {a : \u2115} (\u03b1 : Team h a) (A : Team a c) (H : Team h c) (B : Team m c)\n    (e f : \u2102) :\n    shifted T (bridge S T \u03c1 \u03b2) (shifted S \u03b1 A H e) B f=\n      shifted T (bridge S T \u03c1 \u03b2) H B f",
+   "source": "KitChord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.left",
+   "signature": "theorem left (Z : Team m a) (hz : Function.Surjective (synth (z \u2218 other S T \u03c1))) :\n    \u2203 \u03b2 : Chord T l, shifted T (bridge S T \u03c1 \u03b2) (fun i => push e (z i))\n      (fun i => push e (Z i)) 0=(fun i => push e (Z i))",
+   "source": "KitChord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.right",
+   "signature": "theorem right (hz : Function.Surjective (synth (z \u2218 first S T \u03c1))) :\n    \u2203 \u03b2 : Chord T l,shifted T (bridge S T \u03c1 \u03b2) (reserve S T \u03c1 eB z)\n      (fun i => axis (eB (.inl i))) 0=(fun i => axis (eB (.inl i)))",
+   "source": "KitChord57.lean"
+  }
+ ]
+}

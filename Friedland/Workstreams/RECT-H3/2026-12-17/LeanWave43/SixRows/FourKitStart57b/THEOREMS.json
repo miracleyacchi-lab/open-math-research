@@ -1,0 +1,77 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Solid.and",
+   "signature": "theorem Solid.and (p : Solid P) (q : Solid Q) : Solid (fun v w => P v w \u2227 Q v w)",
+   "source": "SplitJoin42.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.middle_law",
+   "signature": "theorem middle_law (y' : Team m b) (Y' : Team r b) (B' : Team h b)\n    (w : \u2102) (hw : Law T D S E (line w y y') (line w Y Y') (line w B B') z W Z) :\n    Contact.Generic (fun e : Unit \u2192 \u2102 =>\n      Law T D S E (line (e ()) y y') (line (e ()) Y Y') (line (e ()) B B') z W Z)",
+   "source": "SplitJoin42.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.third_law",
+   "signature": "theorem third_law (z' : Team m l) (W' : Team r l) (Z' : Team h l)\n    (w : \u2102) (hw : Law T D S E y Y B (line w z z') (line w W W') (line w Z Z')) :\n    Contact.Generic (fun e : Unit \u2192 \u2102 =>\n      Law T D S E y Y B (line (e ()) z z') (line (e ()) W W') (line (e ()) Z Z'))",
+   "source": "SplitJoin42.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.shifted_line",
+   "signature": "theorem shifted_line (\u03b1 : Team h m) (p e : \u2102) (x x' : Team m l) (w w' : Team h l) :\n    shifted S \u03b1 (line e x x') (line e w w') p =\n      line e (shifted S \u03b1 x w p) (shifted S \u03b1 x' w' p)",
+   "source": "SplitJoin42.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.receiver_along",
+   "signature": "theorem receiver_along (x x' : Vec r) (p : \u2102)\n    (hw : Law (line p x x') D S E y Y B z W Z) :\n    Contact.Generic (fun e : Unit \u2192 \u2102 => Law (line (e ()) x x') D S E y Y B z W Z)",
+   "source": "DoubleThree43.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.receiver_joint",
+   "signature": "theorem receiver_joint {P : Vec r \u2192 Prop} (hP : Regular P) (h : \u2203 t,P t)\n    (hA : \u2203 v, Law v D S E y Y B z W Z) :\n    (\u2203 t, P t \u2227 Law t D S E y Y B z W Z) \u2227\n    Regular (fun t => P t \u2227 Law t D S E y Y B z W Z)",
+   "source": "DoubleThree43.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.spare_treasury",
+   "signature": "theorem spare_treasury (R : Finset (Fin m)) (\u03c1 : Fin d \u2295 Fin s \u2295 Fin (b-s) \u2243 Fin h)\n    (T : Vec r) (hT : Function.Injective T)\n    (hd : 0<\u03b4) (hb : b=K+\u03b4) (hr : r=b+\u03b4) (hm : m=b+D)\n    (h\u03b4 : D\u2264\u03b4+1) (h\u2080 : \u03b4+1\u2264l-s) (hl : l\u2264m) (hs : s\u2264b)\n    (hk : d+2\u2264K) (hw : w\u2264s*d) (hy : K*s+(l-s)\u22642*b+s*d)\n    (hc : (D+2)*m<K*(l-s)) (he : K*l+D*R.card\u2264(D+2)*m+2*(b+d)+w)\n    (hn : l\u2264b-s+(\u03b4+1)) (P : Vec m \u2192 Prop) (hP : Regular P) (hP' : \u2203 x,P x) :\n    \u2203 (x : Vec m) (u : \u2115),Function.Injective x \u2227 P x \u2227\n      Present b l T (muted x u R) (marked \u03c1) (pulses (spikes \u03c1))",
+   "source": "DoubleThree43.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.fund",
+   "signature": "theorem fund (hs : s\u2264b) (hd : d+2\u2264K) (hw : w\u2264s*d)\n    (h : K*s+(l-s)\u22642*b+s*d)\n    (hc : (D+2)*m<K*(l-s)) (f : \u2115)\n    (he : K*l+D*f\u2264(D+2)*m+2*(b+d)+w) :\n    \u2203 N, l-s\u2264N \u2227 K*(l-s)-(D+2)*m+D*f\u2264N+2*d \u2227 N+s*(K-d-2)\u22642*(b-s)",
+   "source": "DoubleThree43.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.pulse_open",
+   "signature": "theorem pulse_open (T : Vec r) (V : Rate m) (S : Finset (Fin h)) :\n    Regular (fun x => Present b l T V S (pulses x))",
+   "source": "DoubleThree43.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.both_roles",
+   "signature": "theorem both_roles {j k j' : \u2115} (T : Vec r) (V : Rate j) (R : Finset (Fin m))\n    (U : Rate k) (S : Finset (Fin h)) (E : Rate h)\n    (hA : \u2203 x,Present b l T V R (pulses x))\n    (hB : \u2203 x : Vec m,Present b j' x U S E) :\n    let F := fun x : Vec m => Present b l T V R (pulses x) \u2227 Present b j' x U S E\n    (\u2203 x,F x) \u2227 Regular F",
+   "source": "DoubleThree43.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.treasury",
+   "signature": "theorem treasury (R : Finset (Fin m)) (\u03c1 : Fin d \u2295 Fin s \u2295 Fin (b-s) \u2243 Fin h)\n    (T : Vec r) (hT : Function.Injective T)\n    (hd : 0<\u03b4) (hb : b=K+\u03b4) (hr : r=b+\u03b4) (hm : m=b+D)\n    (h\u03b4 : D\u2264\u03b4+1) (h\u2080 : \u03b4+1\u2264l-s) (hl : l\u2264m) (hs : s\u2264b)\n    (hk : d+2\u2264K) (hw : w\u2264s*d) (hy : K*s+2*d+(l-s)\u22642*(b+d)+w)\n    (hc : (D+2)*m<K*(l-s)) (he : K*l+D*R.card=(D+2)*m+2*(b+d)+w)\n    (hn : l\u2264b-s+(\u03b4+1)) (P : Vec m \u2192 Prop) (hP : Regular P) (hP' : \u2203 x,P x) :\n    \u2203 (x : Vec m) (u : \u2115),Function.Injective x \u2227 P x \u2227\n      Present b l T (muted x u R) (marked \u03c1) (pulses (spikes \u03c1))",
+   "source": "DoubleThree43.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.three",
+   "signature": "theorem three (P : Prices b c m K D l s t w r) :\n    \u2203 q : Scheme m m (m+1), Raw q b l l s t",
+   "source": "DoubleThree43.lean"
+  }
+ ]
+}
