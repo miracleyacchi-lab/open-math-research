@@ -1,0 +1,61 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+CHECK Coverage
+'RectangularH3.inclusive_cases' does not depend on any axioms
+'RectangularH3.partition' depends on axioms: [propext, Quot.sound]
+'RectangularH3.early_split' depends on axioms: [propext, Quot.sound]
+PASS Coverage: 1575.5 MiB peak RSS; 6.32s
+CHECK GridBase
+'ResearchVerification.Friedland.BoundedGrid.bounded_of_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS GridBase: 2561.4 MiB peak RSS; 10.86s
+CHECK Target
+'RectangularH3.grid_of_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.exact_iff_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.span_of_paper_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.official_of_paper_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Target: 3006.4 MiB peak RSS; 13.56s
+CHECK ContactOpen
+'RectangularH3.Contact.simultaneous_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ContactOpen: 2331.0 MiB peak RSS; 7.81s
+CHECK ContactPair
+'RectangularH3.Contact.generic_all_pair_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ContactPair: 2339.7 MiB peak RSS; 13.36s
+CHECK ContactQuotient
+'RectangularH3.Contact.generic_quotient_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ContactQuotient: 2328.5 MiB peak RSS; 10.55s
+CHECK PacketLimit
+'RectangularH3.Packet.eventually_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.cancellation_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.exists_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PacketLimit: 2503.2 MiB peak RSS; 8.85s
+CHECK PacketRows
+'RectangularH3.Packet.base_le_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.crossed_in_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.crossed_in_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PacketRows: 2507.8 MiB peak RSS; 15.06s
+CHECK PacketTransfer
+'RectangularH3.Packet.normalized_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.lift_filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PacketTransfer: 2513.5 MiB peak RSS; 18.51s
+CHECK PacketTarget
+'RectangularH3.Packet.complex_of_filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.grid_of_filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.grid_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PacketTarget: 3009.5 MiB peak RSS; 4.80s
+CHECK PacketCharges
+'RectangularH3.Packet.kernel_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.unit_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.coefficient_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PacketCharges: 3019.5 MiB peak RSS; 5.17s
+CHECK PacketSeparate
+'RectangularH3.Packet.drift_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.charge_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.grid_of_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PacketSeparate: 3017.5 MiB peak RSS; 10.11s
+CHECK ShortJoint
+'RectangularH3.ShortJoint.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.ShortJoint.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ShortJoint: 3023.3 MiB peak RSS; 20.14s
+PASS 13 modules, 31 reported axiom audits, max 3023.3 MiB peak RSS.

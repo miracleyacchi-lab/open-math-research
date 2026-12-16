@@ -1,0 +1,72 @@
+{
+  "proof_target": "RectangularH3.H3Exact",
+  "strict_domain": "4 <= a <= b < c < (a-1)*(b-1)",
+  "critical_rank": "R = ceil(a*b*c / (a+b+c-2))",
+  "grid_bound_inclusive": "2*a*b*c",
+  "unconditionally_proved": [
+    {
+      "lean": "RectangularH3.Boundary.boundary_grid",
+      "domains": [
+        "4 <= a <= b",
+        "c = (a-1)*(b-1)"
+      ],
+      "result": "GridSpan a b c R"
+    },
+    {
+      "lean": "RectangularH3.Boundary.strict_terminal_grid",
+      "domains": [
+        "strict_domain",
+        "ab-R <= a+b-2"
+      ],
+      "result": "GridSpan a b c R"
+    },
+    {
+      "lean": "RectangularH3.Nodal.penultimate_grid",
+      "domains": [
+        "strict_domain",
+        "ab-R <= a+b-1"
+      ],
+      "result": "GridSpan a b c R"
+    },
+    {
+      "lean": "RectangularH3.grid_of_slice_budget",
+      "domains": [
+        "a <= b",
+        "0 < c",
+        "t=min(a,floor(R/c))",
+        "(a-t)*(b-t)+t <= R"
+      ],
+      "result": "GridSpan a b c R"
+    },
+    {
+      "lean": "RectangularH3.ShortPlanes.four_short_grid",
+      "domains": [
+        "a=4",
+        "4<=b",
+        "b<c<a+b-2"
+      ],
+      "result": "GridSpan a b c R"
+    },
+    {
+      "lean": "RectangularH3.ShortJoint.diagonal_grid",
+      "domains": [
+        "2<=a,b",
+        "c=a+b-2",
+        "even(a) or even(b)"
+      ],
+      "result": "GridSpan a b c R"
+    },
+    {
+      "lean": "RectangularH3.grid_through_six",
+      "domains": [
+        "strict_domain",
+        "b<=6"
+      ],
+      "result": "GridSpan a b c R",
+      "format_count": 59,
+      "checked_mod_2_endpoints": 38
+    }
+  ],
+  "remaining_reduction": "RectangularH3.exact_iff_needsNodalH3",
+  "unconditional_H3Exact_completed": false
+}
