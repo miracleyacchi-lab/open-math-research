@@ -5325,3 +5325,9 @@ The [article PDF](Workstreams/RECT-H3/2026-12-16/paper/RECT-H3.pdf) and [editabl
 
 - **Lean checked:** [source and replay notes](Workstreams/RECT-H3/2026-12-16/paper/Lean/README.ja.md), with [kernel output](Workstreams/RECT-H3/2026-12-16/paper/Lean/LEAN-VERIFY.log). Six modules compile on Lean v4.33.1 and pinned Mathlib. They cover the strict partition, quotient interface, ceiling/plateau equations, coordinate projection, ordinary transport budget, and the actual complex witness to exact bounded-grid bridge.
 - **Precise limit:** official_of_paper_inputs is a checked implication from the geometric region inputs; it is not an unconditional Lean proof. No sorryAx or custom axiom is used. The formalization of those genuine geometric proofs and certificate lifts remains outstanding. The mathematical article and its pinned proof graph are unchanged.
+
+
+### RECT-H3: single-volume manuscript and memory-aware Lean bridge
+
+- The PDF delivered separately contains the six-page article, the component proof texts, internal bookmarks, and an embedded offline source/certificate archive. [Build source and PDF validation](Workstreams/RECT-H3/2026-12-16/paper/Standalone/README.ja.md) give the fixed source commit and the file digest. This assembly does not replace an independent mathematical audit or rerun every archived certificate.
+- [Lean low-memory implementation](Workstreams/RECT-H3/2026-12-16/paper/LeanLowMemory/README.ja.md): formal projection-plus-kernel lift for genuine tangent matrices, finite-modulus to characteristic-zero bridge without evaluating an ambient determinant, and direct bounded-grid representatives when the modulus is small enough. The small smoke case uses a symbolic single-coordinate reduction instead of evaluating the whole product. All eleven modules checked serially; observed per-process peak RSS 3074.3 MiB. Full region geometry, concrete certificate integration and unconditional formal H3 are not claimed.

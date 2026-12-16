@@ -1,0 +1,19 @@
+@page { size: A4; margin: 19mm 19mm 18mm; }
+:root { color: #183145; }
+body { font: 10.25pt/1.42 "DejaVu Serif", "Noto Serif CJK JP", serif; }
+h1,h2,h3,h4,h5,h6 { break-after: avoid; font-family:"DejaVu Sans","Noto Sans CJK JP",sans-serif; color:#1d4661; line-height:1.22; margin:1em 0 .45em; }
+h1 { font-size:19pt; padding-bottom:3mm; border-bottom:1px solid #8babbf; }
+h2 { font-size:14pt; } h3 { font-size:12pt; } h4,h5,h6 {font-size:10.6pt;}
+p,li { overflow-wrap:anywhere; }
+a { color:#164f78; text-underline-offset:2px; }
+li p {margin-top:.38em;margin-bottom:.38em;}
+pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:8px 0; padding:8px; border-left:2px solid #a9c5d3; background:#f5f8fa; font:8.2pt/1.4 "DejaVu Sans Mono","Noto Sans Mono CJK JP",monospace; }
+code { font-family:"DejaVu Sans Mono","Noto Sans Mono CJK JP",monospace; font-size:.93em; }
+table { border-collapse:collapse; width:100%; font-size:8.2pt; line-height:1.32; margin:.9em 0; }
+th,td { padding:3px 5px; vertical-align:top; border-bottom:1px solid #dae3e9; overflow-wrap:anywhere; }
+thead { background:#edf2f6; }
+th {text-align:left;}
+th, math[display="block"], tr {break-inside:avoid;}
+blockquote { margin:0 0 0 1em; padding-left:.8em; border-left:2px solid #afc8d6; }
+math[display="block"] { margin:.45em 0; }
+math {color:#142f43;}

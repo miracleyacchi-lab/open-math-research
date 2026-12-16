@@ -1,0 +1,58 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+CHECK Coverage (single worker; allocation guard 3072 MB)
+'RectangularH3.inclusive_cases' does not depend on any axioms
+'RectangularH3.partition' depends on axioms: [propext, Quot.sound]
+'RectangularH3.early_split' depends on axioms: [propext, Quot.sound]
+PASS Coverage: peak RSS 1576.3 MiB; 2.69s
+CHECK GridBase (single worker; allocation guard 3072 MB)
+'ResearchVerification.Friedland.BoundedGrid.bounded_of_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS GridBase: peak RSS 2563.9 MiB; 14.82s
+CHECK Target (single worker; allocation guard 3072 MB)
+'RectangularH3.grid_of_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.exact_iff_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.span_of_paper_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.official_of_paper_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Target: peak RSS 3009.1 MiB; 4.41s
+CHECK Plateau (single worker; allocation guard 3072 MB)
+'RectangularH3.ceil_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.critical_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.span_project_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_on_smaller_critical_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.inclusive_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Plateau: peak RSS 3036.9 MiB; 4.61s
+CHECK QuotientCore (single worker; allocation guard 3072 MB)
+'RectangularH3.full_span_iff_full_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QuotientCore: peak RSS 1900.8 MiB; 2.33s
+CHECK TransportBudget (single worker; allocation guard 3072 MB)
+'RectangularH3.transport_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS TransportBudget: peak RSS 1717.6 MiB; 2.21s
+CHECK ProjectedLift (single worker; allocation guard 3072 MB)
+'RectangularH3.surjective_of_projected_and_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.surjective_of_projected_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.surjective_iff_projected_and_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.lower_block_surjective' does not depend on any axioms
+PASS ProjectedLift: peak RSS 1901.1 MiB; 2.58s
+CHECK ModularLift (single worker; allocation guard 3072 MB)
+'RectangularH3.int_det_nonzero_of_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.int_matrix_surjective_of_mod_rightInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.int_matrix_surjective_of_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.int_square_surjective_of_mod_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ModularLift: peak RSS 2290.9 MiB; 3.03s
+CHECK ProjectedTangent (single worker; allocation guard 3072 MB)
+'RectangularH3.tangentMatrix_map' depends on axioms: [propext, Quot.sound]
+'RectangularH3.tangentMatrix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.complexSpan_of_tangent_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.complexSpan_of_mod_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_of_mod_projected_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProjectedTangent: peak RSS 3023.5 MiB; 3.62s
+CHECK SmallModGrid (single worker; allocation guard 3072 MB)
+'RectangularH3.grid_of_mod_tangent_of_modulus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_of_mod_projected_tangent_of_modulus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SmallModGrid: peak RSS 3013.0 MiB; 3.53s
+CHECK InterfaceSmoke (single worker; allocation guard 3072 MB)
+'RectangularH3.ProjectedExample.grid_two_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.ProjectedExample.grid_two_cube_small_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS InterfaceSmoke: peak RSS 3074.3 MiB; 5.35s
+PASS 11 modules; maximum observed peak RSS 3074.3 MiB; not full H3.
