@@ -1201,3 +1201,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave60: verified common ordinary and exceptional FORTYEIGHT data
 
 [Lean sources and logs](2026-12-17/LeanWave60/README.md). WideOrdinary68 realizes ordinary outer-product and exceptional-arm data together in an adapted frame given projected independence. The common actual-label input, exterior incidence, largeFirst and full H3 remain open. In SIX, the determinant tests now produce the 26 scalar quotient equivalences and the joint 20-block linear equivalence; the analytic and contact steps remain open.
+
+
+### LeanWave61: verified weighted Hall transport
+
+[Lean sources and logs](2026-12-17/LeanWave61/README.md). EarlyTransportHall46 now compiles: weighted Hall constraints imply a bijection on actual unit labels. The paper-specific capacity inputs and tangent realization remain open.
