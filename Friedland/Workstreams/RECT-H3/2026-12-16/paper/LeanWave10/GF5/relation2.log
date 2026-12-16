@@ -1,0 +1,22 @@
+CHECK Packed5FactoredSound
+Packed5FactoredSound.lean:39:4: error: 'change' tactic failed, pattern
+  ↑(if ↑x = ↑i / b then entry Y (↑t) (↑i % b) else 0) = if x = i.divNat then ↑(entry Y (↑t) (↑i % b)) else 0
+is not definitionally equal to target
+  ↑(if ↑x < a then if ↑x = ↑i / b then entry Y (↑t) (↑i % b) else 0
+      else if ↑x - a = ↑i % b then entry X (↑t) (↑i / b) else 0) =
+    if x = (finProdFinEquiv.symm i).1 then matrix Y r b t (finProdFinEquiv.symm i).2 else 0
+Packed5FactoredSound.lean:38:22: error: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [GF5.arm, Matrix.of_apply, finSumFinEquiv_symm_apply_castAdd, Sum.elim_inl, armNat, Fin.val_castAdd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Packed5FactoredSound.lean:43:71: error: This simp argument is unused:
+  Fin.val_natAdd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_neg (by omega : ¬a + x.val < a), Nat.add_sub_cancel_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.Packed5.donor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

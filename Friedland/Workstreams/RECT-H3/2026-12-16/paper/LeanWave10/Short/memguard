@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+avail="$(awk '/MemAvailable:/{print $2}' /proc/meminfo)"
+if [[ "$avail" -lt 4718592 ]]; then echo "Deferred: MemAvailable ${avail} kB below 4.5 GiB"; exit 75; fi
+exec "$@"

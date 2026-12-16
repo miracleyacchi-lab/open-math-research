@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -eu
+d=/workspace/scratch/2ad3bf610b58/h3-lean-v433
+mydir="$(cd "$(dirname "$0")" && pwd)"
+export PATH="$d/lean-4.33.1-linux/bin:$PATH"
+cd "$d/mathlib"
+export LEAN_PATH="$mydir:/tmp/friedland-selflean:/tmp/h3-next-finite:/tmp/h3-wave5-finite:/tmp/h3-wave9-finite:/tmp/h3-wave4-finite:/tmp/h3-front-root:/tmp/h3-front-boundary:/tmp/h3-front-finite/extra:/tmp/h3-front-finite:/tmp/h3-wave9-root:/tmp/h3-wave9-short:/tmp/h3-odd-wave:/tmp/h3-wave4-root:/tmp/h3-wave8-short:/tmp/h3-wave7-short:/tmp/h3-wave6-short:/tmp/h3-wave5-short:/tmp/h3-wave4-short:/tmp/h3-front-contact:/tmp/h3-front-packets:/tmp/h3-next-root:/tmp/h3-front-short:/tmp/friedland-paper/out/lean"
+exec "$mydir/memguard" lake env lean -j1 -M3072 -DwarningAsError=true --root="$mydir" -o "$mydir/$1.olean" "$mydir/$1.lean"

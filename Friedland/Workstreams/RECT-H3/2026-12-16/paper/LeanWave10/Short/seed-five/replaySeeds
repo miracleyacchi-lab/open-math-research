@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+for tag in "$@"; do
+  for path in ShortSeed"${tag}"Base.lean $(printf '%s\n' ShortSeed"${tag}"Chunk*.lean | sort -V) ShortSeed"${tag}".lean; do
+    module=${path%.lean}
+    if [[ ! -s "$module.olean" ]]; then
+      ./check "$module" > "$module.log" 2>&1 || { cat "$module.log"; exit 1; }
+    fi
+  done
+done

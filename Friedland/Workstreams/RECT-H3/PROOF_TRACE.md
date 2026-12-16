@@ -798,3 +798,11 @@ The [article PDF](2026-12-16/paper/RECT-H3.pdf) and [editable LaTeX](2026-12-16/
 - **O:** `SubmissionWave9` is a checked residual equivalence, not the final unconditional H3 theorem. Long nondivisible and other residual branches remain; no official acceptance claimed. [Sources, replay and scope](2026-12-16/paper/LeanWave9/README.md).
 
 - **Wave 9 checked addendum (M / Lean):** the many-low G59 graph and its lift to the actual Jacobian are now checked for the stated numerical gate and an explicit old witness, including 2≤ell, 2ell≤a, and 4≤k. This resolves the graph-construction subgoal recorded above, not the unrestricted critical-rank and seed integration. [Proof and replay](2026-12-16/paper/LeanWave9/Short/ManyLowChecked/README.md).
+
+
+### RECT-H3 Lean wave 10: short-axis plateau lift and bounded seed reduction
+
+- **M / Lean:** all critical short-axis width-two lift steps are checked for actual tangent spaces. The arbitrary short axis is reduced to its first critical seeds, with explicit width cap (a+1+2lceil a(a-2)^2/4ceil). The new sharded GF(2) witness at (5,10,12) discharges all short-and-diagonal cases for first axis 5. Prior smaller-axis proofs are unchanged.
+- **M / frontier:** exact four-owner critical rounding, cyclic counts, local capacity and the global weighted-graph slack identity; actual square one-waste local rank and residual-hyperplane transport; first-gap zero-ordinary coefficient chart on original fixed-pivot exterior factors; actual first-order moving-contact lift under bordered tangent equations. Global near/long geometric coverage is not implied. The critical one-slice corner route provably cannot cover new long-axis residuals.
+- **M / certificate infrastructure:** factored GF(5) tangent solver and packed product soundness are kernel verified. This alone is not a proof of the three individual pressure formats; keep their exact external results and individual Lean verification separate.
+- **O:** short seeds for larger first axes, near-diagonal and nondivisible long remainders still need integration. No official acceptance claimed. [Sources, scope and replay](2026-12-16/paper/LeanWave10/README.md).
