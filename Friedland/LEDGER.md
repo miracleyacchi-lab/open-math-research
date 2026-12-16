@@ -5566,3 +5566,7 @@ Seven further apparent-to-actual checked GridSpan cases via the third-axis fan, 
 ### Lean Wave 27 initial carry (2026-12-16)
 
 [Checked roster and actual four-row GridSpan](Workstreams/RECT-H3/2026-12-16/paper/LeanWave27/Initial/README.md). The exact first-axis-eleven short roster now has seven keys after consuming all four Wave26 supplemental witnesses. MultiOwner26 and Penultimate26 archive checked multiple-owner tangent constructions, including the improved remainder-m criterion, with source and scope-specific kernel logs. This does not close the other eleven-row seeds, all four-row gaps, or the official H3.
+
+### Lean Wave 27 checked results (2026-12-16)
+
+[Lean proofs, fixed-scope integer-grid witnesses and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave27/Results/README.md). The first axes 9 and 11 now have full strict short-axis conclusions with independent endpoint replays; axis 10's exact short roster drops 29→7. Four narrow-upper batches and the verified disjoint analytic top case establish 23,740 same-rank formats, including the full a=13..18 subregion; first axis 13's wide-upper branch is wholly verified (2,530 formats). The exact paper interface now supplies smallLower internally. Heterogeneous Steiner residuals, the four-row arc extension and uniform correlated-parameter evaluation are separately scoped. The 10×25×29 Fourier computation is not Lean; neither whole official H3 nor official checker acceptance is asserted.

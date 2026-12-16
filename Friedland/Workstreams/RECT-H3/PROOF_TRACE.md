@@ -956,3 +956,7 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 ### Lean Wave 27 initial carry
 
 [Checked roster and genuine multiple-owner tangent witnesses](2026-12-16/paper/LeanWave27/Initial/README.md). Exact first-axis-eleven short roster: 11→7 (55→7 composed). New four-row witnesses at `b%(m+2)=m` in the applicable critical parameter region dispense with the previous quotient and parity requirements; the other MultiOwner26 gates are recorded separately. No official acceptance.
+
+### Lean Wave 27 checked results
+
+[Formal scope and replay](2026-12-16/paper/LeanWave27/Results/README.md). Full strict short-third-axis conclusions for a=9 and a=11; 22 additional actual a=10 short seeds (exact 29→7). Four smallUpper34 packets plus the disjoint analytic top branch cover 23,740 formats and close the entire a=13..18 subregion; the complete a=13 projection of smallUpper35 covers 2,530. SmallLower is supplied by the new exact paper interface. The optimized mixed Steiner residual, unpadded Skolem witness, and four-row actual arc construction enlarge independent covered regions. Shared-cut evaluation results are constituent lemmas, not a global owner-rank result. No official acceptance.
