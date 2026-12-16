@@ -1,0 +1,6 @@
+command lean -M4600 -j1 -DwarningAsError=true --root=. -o Early48Compact.olean Early48Compact.lean
+headroom_kB 4462400
+'RectangularH3.Middle48.all_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Middle48.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Middle48.merge' depends on axioms: [propext]
+exit 0 seconds 40.85 rss_KiB 2409028

@@ -1096,3 +1096,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave39: long-axis pencil region
 
 [Exact hypotheses, Lean sources and verification logs](2026-12-16/paper/LeanWave39/LongPencil/README.md). At strict H3 dimensions, the pencil and balanced pencil theorems certify actual bounded-grid tangent witnesses on the stated regimes. The terminal compiled and separately replayed; the full H3 formalization and official checker remain open.
+
+
+### LeanWave40: checked density-two witnesses and two-axis extension
+
+[Proof scopes and archived packets](2026-12-16/paper/LeanWave40/README.md). Concrete chart entrances now give actual GridSpan for the stated density-two regions at first axes 6–13. The two-axis extension is checked from seed inputs. The three Middle batches certify 4,361 strict formats; the complete H3 formalization and official checker remain open.

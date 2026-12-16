@@ -1,0 +1,5 @@
+command lean -M4600 -j1 -DwarningAsError=true --root=. -o Early48BatchPilot.olean Early48BatchPilot.lean
+headroom_kB 4516928
+'RectangularH3.Middle48.validPilot' depends on axioms: [propext]
+'RectangularH3.Middle48.gridPilot' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 seconds 34.23 rss_KiB 2304684

@@ -1,0 +1,4 @@
+# Optimal-height packet witness
+
+In RectangularH3.Wide29.Forest39.Flow, floor_payout proves that l≤h, k*l≤c, (k+1)*l≤k*h+1 and c≤n*h (positive c, l≥2) suffice to choose the least packet count x=floor((c−1)/h)+1 satisfying x*l≤c≤x*h and x≤n. It does not require use of every nominal owner. The helper accept and its E=jL+1 corollary one feed this count to the previously verified EchoForestRoute39.assigned (and its imports). Those two application lemmas still require an actual supply G of unit charts and the displayed integer inequalities; the separate application packets construct G. The compiler results are independent of the later unverified Price draft. Direct import: EchoForestRoute39.
+Verification: Lean 4.33.1 compiler with warnings treated as errors; see individual logs including the declarations' axiom reports. These are compiler passes, not fresh-import kernel replay or Left to Solve acceptance. No claim beyond the stated hypotheses.
