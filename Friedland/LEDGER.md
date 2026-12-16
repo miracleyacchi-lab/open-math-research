@@ -5550,3 +5550,7 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Late checked receipts:** a=4, c=b+7 for every b≥19 except residue 4 mod 7; independent terminal/geometry replay for middle 42 and exact 87→45. [Evidence](Workstreams/RECT-H3/2026-12-16/paper/LeanWave25/LateCertificates/README.md).
 - **Final middle carry:** 26 further unconditional GridSpan proofs (68 new this wave), with exact nonoverlapping roster 87→45→19. Independent replay passed for the aggregate carry. [Final checked receipts](Workstreams/RECT-H3/2026-12-16/paper/LeanWave25/MiddleCarry/README.md).
 - **First-axis-four large-width completion:** for every b≥19, actual Lean GridSpan at c=b+7 now holds with no residue restriction. Independent kernel replay passed. Small widths 15–18 are not closed by this addition. [Proof and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave25/FifthGapAllLarge/REPLAY.md).
+
+### Lean Wave 26 initial carry
+
+Seven further apparent-to-actual checked GridSpan cases via the third-axis fan, exact named middle lower list 19→12. First-axis-four gap seven now reduces exactly to two small seeds b=17 and b=18. [Evidence](Workstreams/RECT-H3/2026-12-16/paper/LeanWave26/Initial/README.md).
