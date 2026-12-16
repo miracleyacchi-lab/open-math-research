@@ -1,0 +1,10 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": {
+  "TailActual.Skip.band_grid": "\u2200 b m : \u2115, Strict 4 b (b+m+2) \u2192 2\u2264m \u2227 (m=3 \u2228 m=4 \u2228 m=5 \u2228 (b%(m+2)=3 \u2227 m\u2264b/(m+2)+2) \u2228 ((b%(m+2)\u22642 \u2228 b%(m+2)=m+1) \u2227 m*(m+4)<2*b+m+4)) \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+  "TailActual.Skip.exact_third_grid": "\u2200 b m : \u2115, 2\u2264m \u2192 b%(m+2)=3 \u2192 m\u22642*(b/(m+2)) \u2192 m\u2264b/(m+2)+2 \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+  "TailActual.Skip.low_or_top": "\u2200 b m : \u2115, Strict 4 b (b+m+2) \u2192 2\u2264m \u2192 m\u2264b/(m+2)+2 \u2192 (b%(m+2)\u22643 \u2228 b%(m+2)=m+1) \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+  "TailActual.Skip.third_band": "\u2200 b m : \u2115, Strict 4 b (b+m+2) \u2192 b%(m+2)=3 \u2192 m\u2264b/(m+2)+2 \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+  "TailActual.Skip.third_grid": "\u2200 m n : \u2115, [NeZero m] \u2192 2\u2264m \u2192 m\u22642*n \u2192 m\u2264n+2 \u2192 let b:=(m+2)*n+3; GridSpan 4 b (b+m+2) (2*b+m)"
+ }
+}

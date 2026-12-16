@@ -1,0 +1,22 @@
+{
+  "category": "M (Lean) + C (kernel-reduced dispatch)",
+  "namespace": "RectangularH3.Packet.Lower26",
+  "input_sha256sums_path": "33c88b0ebdf7f51992d171721799a26b3382b61348b2b7bf262ad78fb2f07180",
+  "base_repo": "06c5ab979a55d0cc4a7bc3392c75256295c89f26 plus Wave25C fan extension and Wave26 path closure",
+  "assumptions": [
+    "Strict a b c",
+    "13 ≤ a",
+    "a ≤ 24",
+    "b ≤ 64",
+    "L a b + 5 ≤ c",
+    "c + 6 ≤ 2 * L a b"
+  ],
+  "conclusions": {
+    "lower_grid": "GridSpan a b c (expected a b c)",
+    "smallLower": "SpanAt a b c"
+  },
+  "rows": 558,
+  "triples": 26430,
+  "external_direct_imports": 110,
+  "scope": "No deficit, rank parity, divisibility or interval-endpoint hypothesis. One PaperInputs field only. No claim of full H3 or LTS acceptance."
+}

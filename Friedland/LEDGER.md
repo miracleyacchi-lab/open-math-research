@@ -5554,3 +5554,11 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 ### Lean Wave 26 initial carry
 
 Seven further apparent-to-actual checked GridSpan cases via the third-axis fan, exact named middle lower list 19→12. First-axis-four gap seven now reduces exactly to two small seeds b=17 and b=18. [Evidence](Workstreams/RECT-H3/2026-12-16/paper/LeanWave26/Initial/README.md).
+
+### Lean Wave 26 checked closures
+
+- All strict first-axis-four gap-seven widths now reach actual Lean GridSpan, with final independent replay.
+- The 12 remaining entries of the named 200-triple middle atlas now all reach actual GridSpan; the entire named prior GridOn is compiled.
+- First-axis-nine (9,25,29;107) terminal; reusable verified AOP foundations and exact terminal supplement.
+- Exact universal Steiner selector (Skolem+Bose), actual GridSpan, and official residual integration preserving the unresolved short part. See [scopes and receipts](Workstreams/RECT-H3/2026-12-16/paper/LeanWave26/README.md).
+- **Exact final Wave26:** complete PaperInputs.smallLower field compiled and independently replayed (12 axes, 558 widths, 26,430 triples). Two last named a=9 short witnesses proved by the formal split gluing. A11 adds 44 exact roster keys (55→11) and four further actual witnesses. The heterogeneous plane construction also supplies an explicit new infinite long-axis family. [Final scopes and evidence](Workstreams/RECT-H3/2026-12-16/paper/LeanWave26/Addendum/README.md).

@@ -1,0 +1,1 @@
+These integration sources were retained as work in progress and are not dependencies of the checked terminals. Use the independent checked Wave26SteinerExact residual theorem and other checked terminal modules for proof evidence.
