@@ -5789,3 +5789,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave41: early rectangle closure and additional exact witnesses
 
 [Theorems, replay logs, and exact remaining scope](Workstreams/RECT-H3/2026-12-17/LeanWave41/README.md). The 13–24 / b≤64 early strip c≤L+4 is now closed by a quantified GridSpan theorem. Two further small-axis families replay, and two Middle batches add 4,157 exact witnesses. Full H3 remains open in Lean.
+
+
+### LeanWave42: uniform sixth-excess theorem
+
+[Lean source and exact remaining scope](Workstreams/RECT-H3/2026-12-17/LeanWave42/README.md). The literal grid target is proved on all strict axes with E≤L+6. An exact equivalence restricts the global Lean goal to E>L+6. Full H3 remains open in Lean.
