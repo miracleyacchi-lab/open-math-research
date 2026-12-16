@@ -1,0 +1,75 @@
+name: Square H2 nine preserved group dependency audit
+on:
+  push:
+    branches: [friedland-square-h2-weight-micro-20261215]
+    paths: ['.github/workflows/friedland-square-h2-preserved-delta-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fed2c14a176c8ce49c48c6b56f6f291a0c2b991a
+          persist-credentials: false
+      - name: Download only the six selected checkpoints and two audit receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=Friedland/Lean/H2Integration
+          INV="$ROOT/records/integration/square_checkpoint_inventory_20261216_2020JST.json"
+          echo "2e445f031638496ba385be817dc338dd3b077b3d66c0eee0fb94c821ef6b69b3  $INV" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/preserved-zips" "$RUNNER_TEMP/preserved-report"
+          python3 - "$INV" "$RUNNER_TEMP/preserved-zips" <<'PY'
+          import concurrent.futures,hashlib,json,os,pathlib,subprocess,sys
+          inv,root=map(pathlib.Path,sys.argv[1:])
+          ids={16837508013,16772120781,16767846200,16793267975,16783948023,16791561821}
+          doc=json.loads(inv.read_text())
+          entries=[(a["id"],a["sha256"],f'checkpoint_{a["id"]}.zip') for a in doc["artifacts"] if a["id"] in ids]
+          assert len(entries)==6
+          entries += [(doc["source_preflight"]["id"],doc["source_preflight"]["sha256"],"preflight_1707.zip"),
+                      (16994115641,"1a30510a8e6ee02ee1aa64d882242918ddb06bfca924d9fc7e742c34848c0bac","replay_audit_21.zip")]
+          assert os.environ["GITHUB_REPOSITORY"]=="miracleyacchi-lab/open-math-research"
+          assert os.environ["GITHUB_API_URL"]=="https://api.github.com"
+          def fetch(row):
+              i,h,n=row; p=root/n; part=p.with_suffix(".partial")
+              try:
+                  subprocess.run(["curl","--fail","--silent","--show-error","--location","--retry","2","--retry-delay","3",
+                      "--max-time","600","--max-filesize",str(512*1024**2),
+                      "-H","Authorization: Bearer "+os.environ["GH_TOKEN"],"-H","Accept: application/vnd.github+json",
+                      "--output",str(part),
+                      f'https://api.github.com/repos/{os.environ["GITHUB_REPOSITORY"]}/actions/artifacts/{i}/zip'],
+                      check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                  with part.open("rb") as f:actual=hashlib.file_digest(f,"sha256").hexdigest()
+                  assert actual==h,i
+                  part.replace(p);print(i,n,p.stat().st_size,"SHA256 PASS",flush=True)
+              finally:part.unlink(missing_ok=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              list(pool.map(fetch,entries))
+          PY
+      - name: Verify old root source and all direct dependency object hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=Friedland/Lean/H2Integration
+          echo "395fc1963330788225c0cb657af559eadba6ff5ba9c5e93df5ec40803281bcc1  $ROOT/finite/audit_preserved_groups.py" | sha256sum -c -
+          echo "af9ea7d9f597607edf227714e75d08806d3c4445ed2ad62982fbfe5b336081ae  $ROOT/finite/audit_final_replay_inputs.py" | sha256sum -c -
+          python3 -B "$ROOT/finite/audit_preserved_groups.py" \
+            --inventory "$ROOT/records/integration/square_checkpoint_inventory_20261216_2020JST.json" \
+            --source "$RUNNER_TEMP/preserved-zips/preflight_1707.zip" \
+            --prior-audit "$RUNNER_TEMP/preserved-zips/replay_audit_21.zip" \
+            --archives "$RUNNER_TEMP/preserved-zips" \
+            --report "$RUNNER_TEMP/preserved-report/preserved_groups_audit.json" 2>&1 | tee "$RUNNER_TEMP/preserved-report/audit.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-preserved-delta-audit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/preserved-report/
+          if-no-files-found: error
+          retention-days: 30
