@@ -5591,3 +5591,7 @@ Seven further apparent-to-actual checked GridSpan cases via the third-axis fan, 
 
 [Checked proof and replay packets](Workstreams/RECT-H3/2026-12-16/paper/LeanWave29/Integration/README.md).
 The exact original H3 is equivalent to the residual ten-field interface after the three checked narrow-middle fields (129,798 formats) are supplied. Additional actual short-grid endpoints yield the exact 3+5 rosters. The four-row b+c−2 band has no parity/remainder assumption in its stated scope. The scoped Upper34 closure and Upper35 individual replays remain distinct from a complete checker acceptance.
+
+[Wave 29 supplemental audit](Workstreams/RECT-H3/2026-12-16/paper/LeanWave29/Terminal/README.md): independent MiddleFinal28 replay against imports, source-resolved dependency inventory, and checked true-motion erasure modulo the radial span. No complete H3 or complete fresh transitive replay is asserted.
+
+The unpadded directed gate now also covers q≡0 (mod 3) under its stated restrictions; the exact resulting H3 residual equivalence is checked and independently replayed.
