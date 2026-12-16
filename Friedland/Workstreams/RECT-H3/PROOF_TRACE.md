@@ -888,3 +888,13 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 ### Lean Wave 19
 
 [Checked increments and remaining conditions](2026-12-16/paper/LeanWave19/README.md). Adds verified literal widths 9×18×19 and 10×12×18 (the latter propagates to an unbounded even-width class); verifies reusable packed-check and upper exceptional-column construction tools. Preserve the fixed Wave18 exact residual theorem.
+
+### Lean Wave 20
+
+[Lean proofs and scope](2026-12-16/paper/LeanWave20/README.md). Replaces the numeric owner-section requirement in the stated seven-row terminal implication; extends the genuine nine-row first short gap. No global H3 completion.
+
+Adds a checked q-window terminal at (13,13,30), eight actual clipped-split witnesses, the odd-width 11-row gap-eight class, and the short two-dimensional pencil family. First-order pencil results and finite atlas coverage are distinct from the general official H3 assertion.
+
+The typed lower atlas remainder is 184, from the fixed old 200-key list. The small short seed lists are narrowed to 10/34/58/70 for axes 9–12, and the general three-axis pencil selector is integrated without changing the official target.
+
+The checked terminal for (8,33,34) closes the entire short-third-axis branch at first axis 8. Integration/Wave20NoEight.lean is the latest exact equivalence; it does not prove the remaining branches.

@@ -5491,3 +5491,13 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Reusable verified reductions:** actual periodic centered-column scheduling, modular-to-characteristic-zero uneliminated rank lifting with simultaneous principal-open selection, and smaller packed donor/owner arithmetic checks.
 - **Partial only:** (8,33,34) at 60/141 certified quotient rows; (13,13,30) has all arithmetic row modules but no terminal grid assembly. Neither is counted as a terminal proof.
 - **Open:** a complete Lean proof of strict H3 and official checker verification; no final theorem claimed from the partial finite packets. [Proof files and verification scope](Workstreams/RECT-H3/2026-12-16/paper/LeanWave19/README.md).
+
+### 2026-12-16 — Rectangular H3 Lean Wave 20
+
+- **Lean verified:** the (7,39,40) exact terminal implication no longer requests 28 separately calculated owner section identities. It still needs the remaining donor groups and weaker owner certificates.
+- **Lean verified:** nine-row c=b+1 at all even b<104 and odd b<51, with 9≤b. The (9,18,19) width seed is integrated into the exact reduced short list.
+- **Lean verified:** literal (13,13,30;94), eight distinct clipped-split cases and the odd-width (11,b,b+8) family. The first nine give 26,239/26,430 lower named-route cases. The literal grid case (13,13,14) and all positive odd-scale (15k,15k,20k+2) follow from independently replayed pencil modules.
+- **General Lean theorem:** rectangular even-axis pencil budget, yielding all strict even-largest-axis H3 formats with c/2 dividing the expected rank; three-axis selectable gate independently replayed.
+- **Exact Lean coverage:** the former 200-key lower list has 184 remaining after eleven individual proofs and five applications of the new pencil gate. Short seed list counts at 9–12 are 10,34,58,70. Width-lifting from the pencil proof of (12,13,22) gives the entire odd-width gap-nine class.
+- **Closed sub-branch:** for a=8 every strict short format c≤L is now proved. The last literal (8,33,34) seed at rank 123 passed all 141 quotient rows and the unrestricted width lift; the exact official residual no longer has its former eight-row field.
+- **Open:** unconditional official H3 and official checker validation. See [checked content and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave20/README.md).

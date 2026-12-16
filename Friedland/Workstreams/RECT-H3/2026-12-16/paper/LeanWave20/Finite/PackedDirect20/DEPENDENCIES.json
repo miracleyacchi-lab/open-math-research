@@ -1,0 +1,267 @@
+{
+ "BinaryTangent": {
+  "closure": "c8cec388578cf4c111e17ad519a2f0321a9cf7fee3b4d7f43bcefd7e5b68c3bb",
+  "deps": [
+   "PackedGF2",
+   "SmallModGrid",
+   "Mathlib.Algebra.BigOperators.Fin"
+  ],
+  "source": "649527b88acea413c9a60c2e6e1beb375b34d3ca900f0ac617860e3343387f73"
+ },
+ "CachedReduced": {
+  "closure": "78e5d8f42d4a0847683f5a41fe4dadbbe3101f598e5cf16c882c30d5279df554",
+  "deps": [
+   "ReducedSound",
+   "ReducedPartsRows"
+  ],
+  "source": "dcc2a35a6f1df1c923a52432ea2ac2fa1f9a3da0cad32fc6f4fecf9029fbcacf"
+ },
+ "Coverage": {
+  "closure": "18b20150cda6d62d51e6e8a8eddd500d79ade4f78c4757dadeaab6d1d96a2c9d",
+  "deps": [
+   "Lean"
+  ],
+  "source": "fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679"
+ },
+ "FastBinaryTangent": {
+  "closure": "f0494f55fd2b9c4cb2a98532754f962d77e7f360f1beaf03905e3a8b28c1c32b",
+  "deps": [
+   "PackedGF2Fast",
+   "BinaryTangent"
+  ],
+  "source": "cc4a49e6e6f39b7f33fc3c2aba455d7f3ccc6e85cea471e8239c00845ba49d6c"
+ },
+ "FastParts": {
+  "closure": "1290e0b350df005b12f5455b72eae46d9c977faba2ddc30503b3be7a1063745c",
+  "deps": [
+   "WordParity"
+  ],
+  "source": "a720042c883f05afc5ebc34d4023347fd92f405d914e6bdaa384d7c884b30c5e"
+ },
+ "FastRows": {
+  "closure": "cc1a38691fb8230febe53a2142bc314e31bef0c08f8dda1f9a15d5dc7b31dc35",
+  "deps": [
+   "PackedGF2Fast"
+  ],
+  "source": "c3e9745dc429b3d29190f8d32ccbf66a57839430c4f8956eeca901c1fae7a15e"
+ },
+ "GridBase": {
+  "closure": "317b939b9159b81167542ab092d6f29af38313e5de6aa6ea3bd3669d2d9d6f15",
+  "deps": [
+   "Mathlib.Combinatorics.Nullstellensatz",
+   "Mathlib.Algebra.MvPolynomial.Funext",
+   "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+   "Mathlib.Analysis.Complex.Basic",
+   "Mathlib.Tactic.Ring"
+  ],
+  "source": "86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01"
+ },
+ "InlineReduced15": {
+  "closure": "bccb9ac57e10d58fd3717458c81739933fc5f5120d8208e72818011f060a4330",
+  "deps": [
+   "PackedThirdFinal",
+   "ReducedRows"
+  ],
+  "source": "438e7be780b45f32fee5bd646057f8e83ad1c4effcc968f9f1d73f6ece05d3c6"
+ },
+ "ModularLift": {
+  "closure": "3ca6b0bb3af499a4ea578565caade781850e2466f6c4eacf9b2b256efbcb80bc",
+  "deps": [
+   "Mathlib.Data.ZMod.Basic",
+   "Mathlib.Algebra.Field.ZMod",
+   "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+  ],
+  "source": "16c9f93001d3b884e544511e55ff50738ac694aa5e05da43bd7cbeccf0ab1a38"
+ },
+ "PackedDigit": {
+  "closure": "2edc944a555d6803a89691837151d3af3a58941515a68d5184d02479aa79dd45",
+  "deps": [
+   "Init.Data.Nat.Bitwise.Lemmas",
+   "Lean.Elab.Tactic.Omega"
+  ],
+  "source": "6d899f6ccc91cd72ccf9f0ded303fd8e687c301d1636d2669dc3478dfe8a8e79"
+ },
+ "PackedDirectFold20": {
+  "closure": "22fdf8cd804f6677a5c6cda58e981ff512c73fbae525ee79350bde22e5c6df78",
+  "deps": [
+   "PackedLaneDirect19",
+   "PackedLabelsThin19"
+  ],
+  "source": "df297bbb7b4dc016ffa7af90c4d4dbf0b9f7bf35ce58daf785778101862c8637"
+ },
+ "PackedDirectGrid20": {
+  "closure": "180eb733be747808f91fd2cc7ca1d30d8bbf601d1a1c9c6cf406b0a090aee383",
+  "deps": [
+   "PackedDirectRows20",
+   "PackedLabelsGrid"
+  ],
+  "source": "0e53374db73daaccbfd09c6455479e816e2d3884ad7052a8bbd9dee7af67a9a9"
+ },
+ "PackedDirectRows20": {
+  "closure": "0bd9a06286d18a1d80fcfa4cc32ddfa5160c2a80908cd711a2e38534dd613a46",
+  "deps": [
+   "PackedDirectFold20"
+  ],
+  "source": "58f8ebc36678441e31d258858bff5f0ae05eb94eae27b8434c1b9174eb635cda"
+ },
+ "PackedGF2": {
+  "closure": "76a2a91830d27a7a68de958abd7cbef41c400612b1b4ec7d217b39490afae3e3",
+  "deps": [],
+  "source": "885fb7f1e0204f37ad6c28d0ee0fbd6660225616ec287314350953ee93d1530c"
+ },
+ "PackedGF2Fast": {
+  "closure": "1d3bd0a13027cfb2d62ce1f97f081401fb43b970ef44e2e4c73a0c5b20d3084c",
+  "deps": [
+   "PackedGF2"
+  ],
+  "source": "7a0a8b8da3eeec24a1ed1394c10dd25901d7489939c3e9ac0ea53fa4f2b0ef1a"
+ },
+ "PackedLabels": {
+  "closure": "7bb14ff525bcbef39b514819bc41da66b6b983659eb730c86e5109a43af86e11",
+  "deps": [
+   "InlineReduced15"
+  ],
+  "source": "2a888af402f4d63c0b07623348441ea5cebe22d2a6bdcbd541d5a06b5c1faac8"
+ },
+ "PackedLabelsGrid": {
+  "closure": "929e6f55f42785a71c68ef0943314993113062bde26ee9690b1795efba8954d7",
+  "deps": [
+   "PackedLabels"
+  ],
+  "source": "90d43a00c5558778378ee74696cb2862846edf45db27e7c039239fb4bcaa01a2"
+ },
+ "PackedLabelsThin19": {
+  "closure": "3d697cb9872411b230eaa98eb1eb43b2e987fd178f74ff4798659b6cd56ca6f2",
+  "deps": [
+   "PackedReduced",
+   "PackedDigit"
+  ],
+  "source": "e1049e5646f364ce0e5dd1d7214c9abde343a1c77ff1295538f576e2e31c2efa"
+ },
+ "PackedLaneDirect19": {
+  "closure": "b8fd0fa1e4af12f6cf99ca29982392fa206f08f2f8425aa91887521536b06d67",
+  "deps": [
+   "PackedLaneFold18"
+  ],
+  "source": "a4120bfcae89204290085f1ccb55e295b487f04ebedb4910f1f141e14062183f"
+ },
+ "PackedLaneFold18": {
+  "closure": "8985ceaf6f267b4d0ef078f134641aa8becae2be52772a6e06d5f82e4f633577",
+  "deps": [
+   "PackedDigit",
+   "PackedGF2"
+  ],
+  "source": "88f5bbbc880468d44694bcfe467835472f6aaedb9aa513683366c498950be8c0"
+ },
+ "PackedQuotient": {
+  "closure": "ab8cf0141469d7cb3d7c2da4272b13ea474021f29422e9cd1667a473269b8e17",
+  "deps": [
+   "PackedGF2Fast"
+  ],
+  "source": "7dab005f11f8b1bc104679690c253d9d120a40feca5936c10c18d2f5f88c4283"
+ },
+ "PackedReduced": {
+  "closure": "20a3b3d1b79d6bfa2db29dc0c1489a51f9e6230070d239f4b0b557ccee772d9f",
+  "deps": [
+   "PackedQuotient"
+  ],
+  "source": "3cbd096671d606cbb185ff23ba1269e59280963cd7794b7a361a47136b4cfab2"
+ },
+ "PackedThird": {
+  "closure": "7cf927266c8888e1123cfb98fddb126af4b412c8ea0d5bd0bd107f7a2b13e131",
+  "deps": [
+   "CachedReduced",
+   "PackedDigit"
+  ],
+  "source": "d88b84bedf26f275dfcffde6862e5eaeb8a4d41caee9c00c415b11f98e205166"
+ },
+ "PackedThirdFinal": {
+  "closure": "6f0742cf2d791eb3cb94967c78d4051270c07e07a6f39585c6a64ad4d4d28527",
+  "deps": [
+   "PackedThird",
+   "FastParts"
+  ],
+  "source": "fbd1fd522b65697397df4772eb2f469ffcf2876446af7b0f4ff386b9cb707b52"
+ },
+ "ProjectedLift": {
+  "closure": "3623d5c9f5be9aa7bdc768b83dc54d5524b2162a84f244faaa95943e89540450",
+  "deps": [
+   "Mathlib.LinearAlgebra.Quotient.Basic",
+   "Mathlib.LinearAlgebra.Prod"
+  ],
+  "source": "91ce7f3e4c5f613867079c21b8635bcbde7098ed2ad13c54e0470c2c8baa0bb5"
+ },
+ "ProjectedTangent": {
+  "closure": "4ffa875b476d6e75a69b3f0f4a2e8d6f610463dc6888f4a130cd4bdc9faa5f0f",
+  "deps": [
+   "ProjectedLift",
+   "ModularLift",
+   "Target",
+   "Mathlib.Tactic.Ring"
+  ],
+  "source": "70f36bb079191988b525623567e7957fb9a85395e2a5e5ad06bc842c6072278b"
+ },
+ "QuotientLift": {
+  "closure": "4474a0578b18f4a203f37d82f7cd60c9fd2681ca8886f92172a142a6ccbb842a",
+  "deps": [
+   "FastBinaryTangent"
+  ],
+  "source": "133092af22f00846b58cefd452719adcb3c6d9a13f8520a1fdcc04249e672c93"
+ },
+ "QuotientSound": {
+  "closure": "6b05e7a3a3d33c98a19fd2d539094bef86e713b3c99fd408bc95f25fae14a745",
+  "deps": [
+   "QuotientLift",
+   "PackedQuotient"
+  ],
+  "source": "50ed5f99532d6535a573ae42608c46b0dc1242d02d2ae16db56218976dcf0689"
+ },
+ "ReducedPartsRows": {
+  "closure": "38ca9c54565da8977dd1f8b16ecf301ad0a6696da583efff1112671e21c524d1",
+  "deps": [
+   "PackedReduced",
+   "FastRows"
+  ],
+  "source": "8011b1863053751119b810ef2a9f0c6bc5521b35d0706ed57e99f9473b1622f5"
+ },
+ "ReducedRows": {
+  "closure": "6dcf6652ff58286d8211869f19a82f38328a80cae6f68ee82e8309483b87c35a",
+  "deps": [
+   "PackedReduced",
+   "FastRows"
+  ],
+  "source": "118f773de06f333cb747ed8d7f557d775d9985865f86300ee773e7de3ef893df"
+ },
+ "ReducedSound": {
+  "closure": "ee2e940b5b9bc980ac4eb3ba6cd5b908833682e47d7ff2fe2b773bd3bd68130a",
+  "deps": [
+   "QuotientSound",
+   "PackedReduced",
+   "FastRows"
+  ],
+  "source": "42a9dc6d03a452064a6d3a9005e04712f06703b4cb21691a1ea78675580db440"
+ },
+ "SmallModGrid": {
+  "closure": "38dedfa561f236716b5dbf4bd86e95da2dcc46ace12d409484fcc2d89f2ba8b6",
+  "deps": [
+   "ProjectedTangent"
+  ],
+  "source": "e5f362532dbe9f8d22f15bf44bdafbb9c498a5c0695c94f30087ae5ed2b0231b"
+ },
+ "Target": {
+  "closure": "796dae24d4358cf16d207d8a6e063ec14cabe5d54564dfda9050dafa4ca668dc",
+  "deps": [
+   "Coverage",
+   "GridBase",
+   "Mathlib.Algebra.Order.Floor.Div"
+  ],
+  "source": "82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b"
+ },
+ "WordParity": {
+  "closure": "1d31e78018ae698e606e924a8d93c79fde5a7a2046c88a64d079763086973113",
+  "deps": [
+   "CachedReduced"
+  ],
+  "source": "b2b4ff00e1b1ad46adcadd17dd8ab23f9c88368910358eebcc42478f043d65a2"
+ }
+}
