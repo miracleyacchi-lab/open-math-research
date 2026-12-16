@@ -5690,3 +5690,14 @@ All numeric-only and unverified geometric residuals remain separate.
 - Independent replay passed for all five third-axis quarter modules including the actual all-width endpoint.
 
 - RankQuotient33 checks the exact maximal divisible sheared quota test: a<3⌊R/c⌋ and abc+(R mod c)L≤R(c+L). No arithmetic scan over q is needed.
+
+- Short certificate progress: 72/87 for (12,89,95), still not an endpoint. The general odd geometric hinges and volume calculation for the wide third-axis route are checked separately.
+
+- `grid_for_all_small_divisors33` constructs explicit strict endpoints at c=⌊(ab−d)L/d⌋ for d=a+(b−2)k, 2≤k, k∣a and k²≤a. No independent slack or ceiling premise.
+
+- New actual axis-four Paired family: for every j≥1, (4,30j+3,42j+7) is strict, satisfies Paired, and has GridSpan at rank 70j+7. The reuse of WideRays33 introduces no conormal test assumption.
+- ShearQuotientTarget33 gives the exact two scalar tests for the combined long-side quota gate and connects them to the genuine GridSpan.
+
+- Six checked local shear debt modules preserve actual owner/column geometry; the other-residue terminal is not completed.
+
+- Independently replayed StarField32 and SymmetricPlanes31. The latter proves simultaneous symmetric projected-plane selection under its size hypotheses and does not eliminate the remaining mixed incidence.

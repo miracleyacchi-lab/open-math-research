@@ -1056,3 +1056,5 @@ Sheared exact target adapter: LeanWave33/Final/Long/ShearedTarget.
 [Sheared plateau separation, free reversal and paired replay](2026-12-16/paper/LeanWave34/Late/README.md).
 
 [Exact economic target reduction](2026-12-16/paper/LeanWave34/Economic/README.md).
+
+[Additional Wave 34 checks](2026-12-16/paper/LeanWave34/Final/README.md).
