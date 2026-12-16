@@ -5528,3 +5528,4 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Lean and exact typed middle-lower count:** 21 new genuine suffix-cropped constructions, 150→129.
 - **Lean:** eight-head Steiner catalog 13/19/25/37/43/49/55/61 and unbounded Fano products; exact catalog residual interface. **M+C:** shared-exponent block proof and modular certificates, with explicit Lean terminal gaps.
 - **Open:** unconditional official H3 and official checker verification. See [source, verification scopes and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave23/README.md).
+- **Wave 23 final terminals:** (9,25,28;105) and (12,12,18;65) now pass Lean. Exact roster updates 8→7 at a=9 and 69→68 at a=12. The latter closes even widths at c=b+6; the a=9 odd-width gap-three class reduces to (9,85,88). [Final receipts](Workstreams/RECT-H3/2026-12-16/paper/LeanWave23/TerminalAddendum/README.md).
