@@ -17,8 +17,8 @@ jobs:
       matrix:
         include:
           - case: '23_23'
-            ref: 2df897b7f1bd5aac0306cfe5ae34645ad0c8b19e
-            driver: oom_interval_recovery_v2.py
+            ref: 44dbddf41eb36a4b12e120194613c7eb440a88f5
+            driver: oom_interval_recovery_v4.py
     steps:
       - uses: actions/checkout@v4
         with:
@@ -123,6 +123,12 @@ jobs:
           run-id: 49586552601
           name: square-h2-exact-resume-23_23-1
           path: ${{ runner.temp }}/partial_0212
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49599525134
+          name: square-h2-exact-resume-23_23-1
+          path: ${{ runner.temp }}/partial_1206
       - name: Resume only unfinished modules with the original source pin
         shell: bash
         run: |
@@ -136,12 +142,14 @@ jobs:
           sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
           args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot" --reuse-closure "$RUNNER_TEMP/group5")
           args+=(--reuse-closure "$RUNNER_TEMP/micro_previous" --reuse-closure "$RUNNER_TEMP/layout_previous" --reuse-closure "$RUNNER_TEMP/exact_previous" --reuse-closure "$RUNNER_TEMP/latest_partial" --reuse-closure "$RUNNER_TEMP/partial_1721" --reuse-closure "$RUNNER_TEMP/partial_2218" --reuse-closure "$RUNNER_TEMP/partial_2353" --reuse-closure "$RUNNER_TEMP/partial_0048" --reuse-closure "$RUNNER_TEMP/partial_0114")
-          expected=38
+          expected=40
           for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
           done
           args+=(--reuse-closure "$RUNNER_TEMP/partial_0212")
+          test -f "$RUNNER_TEMP/partial_1206/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_1206")
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
