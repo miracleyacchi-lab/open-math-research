@@ -41,7 +41,7 @@ For $r=1$ the tokens are $1,2,5,7,\ldots,2d+1$, stopping after $1,2$ if $d=1$. T
 
 For a requested side of size four when $d\ge2$, remove only $d-2$ anchors, all assigned to the other side. The residual class two has four labels. Pair them and use slopes tending to centers $1,2$ with internal differences $\tau^2$. Use velocities with centers $0,E_B$ and internal differences $\tau E_A$, where $A$ is the side requesting four, $B$ the other. At each evaluation the paired column dominates with factor $\tau^{-1}E_A$, so scaling one kernel row gives that column at $A$. The remaining kernel line vanishes on the mate and gives a nonzero combination of the opposite pair at $B$: its opposite-pair restriction is nonzero by the two-coordinate test, and both cross divided differences tend to $E_B$. These four evaluations deliver four derivatives to each side before counting the anchors, as required.
 
-Finally $p=2d+2$ is the enlarged group with $r=1$ in the earlier margin lemma §1: core $d+2$ and $d$ tails give all splits except possibly $2,dp-2$. For these take two disjoint pure cores of size $d+1$ and put one size-two token alone on the small side. One may still place all $p$ reserved labels in distinct slots as for a single group. This completes the claim.
+Finally $p=2d+2$ is the enlarged group with $r=1$ in [EARLIER_MARGINS](EARLIER_MARGINS.md) §1: core $d+2$ and $d$ tails give all splits except possibly $2,dp-2$. For these take two disjoint pure cores of size $d+1$ and put one size-two token alone on the small side. One may still place all $p$ reserved labels in distinct slots as for a single group. This completes the claim.
 
 ## 3. Sharper arbitrary-margin theorem
 
@@ -62,7 +62,7 @@ All lengths are at least $d+1$. Treat the longest $h-1$ as flexible and all othe
 
 When $h$ margins and $h-1$ flexible groups remain, every group delivery is between $C=d(d+2)$ and $d(2d+2)<2C$. The case $h=2$ follows from §2. Otherwise take the smallest margin $x$. If $x$ is at most the smallest group delivery $v$, the other margins sum to at least $(h-1)v-x$, so at least one can absorb $v-x$. If $x$ is larger than the smallest group delivery, take the largest group delivery $v$. Necessarily $x<v$ by averaging, and $v-x<C<x$ fits on any other margin. Split the chosen group by §2 and delete the margin $x$. Induction completes the assignment. The argument even permits zero margins.
 
-Every group uses at most two receivers. The elementary receiver test from the previous margin lemma §3 still applies: reserve the whole of each visiting group (at most $p_*$ labels per group). A donor delivering $x_g$ to $g$ contributes at most
+Every group uses at most two receivers. The elementary receiver test from [EARLIER_MARGINS](EARLIER_MARGINS.md) §3 still applies: reserve the whole of each visiting group (at most $p_*$ labels per group). A donor delivering $x_g$ to $g$ contributes at most
 $$
                \min(M,\lfloor x_g/d\rfloor+(h-1)p_*)
 $$
