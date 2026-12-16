@@ -1,0 +1,22 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "common": "strict rectangular H3; L=a+b-2, t=c-L",
+  "conclusion": "full critical tangent span; expected generic rank and bounded integer-grid witness",
+  "theorems": [
+    {
+      "region": "a>=48",
+      "proof": "FORTYEIGHT.md",
+      "classification": "M+C"
+    },
+    {
+      "region": "a>=25, t>=5, (3t<=b or t^2+(a+3)t<=2(a-7)L)",
+      "proof": "HALL_WINDOW.md and NARROW_WINDOW.md",
+      "classification": "M+C"
+    },
+    {
+      "region": "25<=a<=47, a<=b<4a, 5<=t<=L-6",
+      "proof": "CENTERED.md",
+      "classification": "M+C"
+    }
+  ]
+}

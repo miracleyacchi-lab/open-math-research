@@ -5286,3 +5286,13 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Residual strict candidates satisfy 13≤a≤64, E>3b, c≥L+5, and b<65 at a≤24 or b<400a at a≥25. Thus b<25,600; these are coarse bounds before further gates. No general H3 or formal acceptance asserted.
 
 [Proofs, scope and exact replays](Workstreams/RECT-H3/2026-12-16/twelve-sixtyfive-and-seam-atlas/PROOF.md).
+
+
+### RECT-H3: a≥48 and width-free Hall windows (2026-12-16 JST)
+
+- **M+C:** Every strict format at a≥48 via actual mixed selections and strengthened exterior proofs. The 1,439 exact rational boxes validate analytic inequalities rather than sampled tensor ranks.
+- **M+C:** At a≥25, every positive t=c−L up to b/3 or with t²+(a+3)t≤2(a−7)L, including t²≤ab. Gaps up to four are inherited; the new geometry is genuine split and anchored Hall transport, with a separate exact scalar complement at b<4a.
+- **M+C:** For 25≤a≤47 and b<4a all lower gaps through c=2L−6. The new finite complement contains 28,335 exact centered packet plans after canonical filtering. Opposing slots give actual tangent rank without an ambient finite-field rank sweep.
+- **O:** Residual strict candidates lie at 13≤a≤47, E>3b and c≥L+5, with b<65 at a≤24 or b<400a at a≥25. At a≥25 both low-gap tests must fail; if b<4a only c≥2L−5 remains. No H3-wide or formal acceptance asserted.
+
+[Proofs, bounds and exact replays](Workstreams/RECT-H3/2026-12-16/fortyeight-and-hall-windows/PROOF.md).
