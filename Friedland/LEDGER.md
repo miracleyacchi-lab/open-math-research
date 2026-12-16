@@ -5638,3 +5638,5 @@ All numeric-only and unverified geometric residuals remain separate.
 - `Early30Official` connects the atlas to the actual grid witness off the 59 keys. `long_gain31` proves that the revised long gate covers an infinite strict family missed by all orientations of Certified30 (a≥11, a≡2 mod 3, b=2a+1, c=3a+4).
 
 - Actual wide contact: arbitrary positive q in the exact density rays q(a−2)∣b, qE=(q+1)b; also the remainder theorem b<E≤2b, (a−2)∣(E−b), (b mod (E−b))(a−2+c)≤⌊b/(E−b)⌋σ. The Lean endpoint is SpanAt at critical rank. Six modules compiled; independent replay scope is logged.
+
+- Independent replay supplements for named short-radix, short terminal, cross-profile and derivative modules are recorded in LeanWave32/Verification. No additional short H3 literal closure claimed by these replays.

@@ -1020,3 +1020,5 @@ and two-obstruction factorization of the long-side quotient criterion.
 Typed atlas-to-target theorem and independently replayed strict infinite gain are in Middle/EarlyOfficial and Long/StrictGain respectively.
 
 [Wide arbitrary q and nonzero remainders](2026-12-16/paper/LeanWave32/Late/Wide/AllQ/README.md). Actual SpanAt under the stated arithmetic hypotheses, not a full wide-field discharge.
+
+[Independent replay scopes](2026-12-16/paper/LeanWave32/Verification/README.md).
