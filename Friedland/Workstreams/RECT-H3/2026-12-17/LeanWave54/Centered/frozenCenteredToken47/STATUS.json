@@ -1,0 +1,41 @@
+{
+  "accepted": true,
+  "status": "lean-compiler-checked",
+  "lean": "4.33.1",
+  "source_sha256": "1de750512ef799945f713f8ed91417405f9ca195eadd3500e3f7f76d9a2eea67",
+  "observed_object_sha256": "6ce6e1bd0815ced7f923d74c9d6cd90aa692f906556d187f71b2faabb2d0fbab",
+  "receipt_sha256": "3693f929fdd65cc8c37224892b614392cdf6f410c46ca26d332f0e34e0e2df68",
+  "seconds": 1.2,
+  "peak_rss_KiB": 814132,
+  "lean_memory_cap_MiB": 1450,
+  "guard_headroom_kB": 4450000,
+  "axioms": {
+    "RectangularH3.Centered.row_tail": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RectangularH3.Centered.row_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RectangularH3.Centered.own_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RectangularH3.Centered.load": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RectangularH3.Centered.total": [
+      "propext"
+    ],
+    "RectangularH3.Centered.receiver": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "independent_kernel_replay": false,
+  "official_acceptance": false,
+  "statement_scope": "CENTERED integer coefficient accounting, not SpanAt"
+}

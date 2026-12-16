@@ -1,0 +1,97 @@
+{
+  "status": "LEAN_COMPILE_PASS",
+  "target": "Arithmetic for LINEAR_NEAR Sections 2–3; not PaperInputs.outer or a GridSpan witness",
+  "paper": {
+    "commit": "b505b83240697dd4a9fd9153709471ad18f56122",
+    "path": "Friedland/Workstreams/RECT-H3/2026-12-16/seven-eight-closure/LINEAR_NEAR.md",
+    "sha256": "e179a15c0b505d16ecb5af668fe319c831d7743e1a2af582ba74a22b0cc937e3"
+  },
+  "toolchain": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "imports": [
+      "Implicit Init"
+    ],
+    "arguments": [
+      "-M512",
+      "-j1",
+      "-DwarningAsError=true"
+    ],
+    "wall_s": 1.2,
+    "rss_KiB": 495952,
+    "independent_replay": false,
+    "official_checker": false
+  },
+  "namespace": "RectangularH3.PaperOuter44.Core",
+  "theorems": [
+    {
+      "name": "ceil_lower",
+      "variables": "n d : Nat",
+      "assumptions": [
+        "0<d"
+      ],
+      "conclusion": "n≤((n+d-1)/d)*d",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "donor_count",
+      "variables": "a n : Nat",
+      "assumptions": [
+        "25≤a",
+        "6*a≤25*n"
+      ],
+      "conclusion": "6≤n",
+      "axioms": []
+    },
+    {
+      "name": "reserve",
+      "variables": "a m : Nat",
+      "assumptions": [
+        "a≤47",
+        "200*a≤m"
+      ],
+      "conclusion": "3*(a*(a+17))≤m",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "discrepancy_scale",
+      "variables": "a e den t z : Nat",
+      "assumptions": [
+        "0<a",
+        "800*a≤den",
+        "t≤29",
+        "z≤3*a",
+        "e*den≤a*t*z"
+      ],
+      "conclusion": "800*e≤87*a",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "group_ceil",
+      "variables": "d ell P : Nat",
+      "assumptions": [
+        "ell≤P",
+        "d+4≤ell"
+      ],
+      "conclusion": "(P*(d+1)+ell-1)/ell≤P-3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "open": [
+    "Connect discrepancy_scale to the expanded R bound in checked Lean",
+    "Build actual cyclic owners and integer quotas",
+    "Weighted Hall over genuine residual slots",
+    "Joint CUBEROOT/SECTOR and GridSpan",
+    "Independent kernel replay and official checker not run"
+  ]
+}

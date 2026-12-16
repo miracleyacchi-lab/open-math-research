@@ -5849,3 +5849,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave53: first-layer terminal and paper components
 
 [Lean sources and exact verification scopes](Workstreams/RECT-H3/2026-12-17/LeanWave53/README.md). Checked wide first-layer tangent witnesses, CENTERED integer-load lemmas, and MARKED shared-record linear lemmas. The compressed FORTYEIGHT coverage remains exact computation only. Full H3 remains open in Lean.
+
+
+### LeanWave54: verified paper flank and fixed-quotient algebra
+
+[Lean sources, theorem scopes and logs](Workstreams/RECT-H3/2026-12-17/LeanWave54/README.md). Checked high-width portion of SIX §4 and component lemmas for the actual fixed-quotient chart and LINEAR_NEAR arithmetic. Full H3 remains open in Lean.
