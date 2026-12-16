@@ -711,3 +711,12 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O:** Remaining strict candidates before the separate small-width packet have 13≤a≤24, b<65, c≥L+5 and E>3b. No formal acceptance asserted.
 
 [All a≥25, exact scope and replays](2026-12-16/all-first-axes-from-25/PROOF.md).
+
+
+### RECT-H3 COMPLETE: every admissible integer triple (2026-12-16 JST)
+
+- **M+C:** The complete rectangular H3 proof is assembled, for every strict 4≤a≤b<c<(a−1)(b−1). The final a=13..24,b≤64 lower side is exhaustive: 26,430 exact formats, no leftover, ending with 31 genuine checked packet constructions. The upper side uses 103,368 formats after E>3b, covered by exact arithmetic and checked auxiliary joint-record matrices, with independently replayed logs. Every earlier dimension range is linked to its fixed proof in the final partition.
+- **M:** The separate inclusive equality c=(a−1)(b−1) is proved by actual pair tangents and is included in the final theorem. Literal-minor interpolation gives exactly the bounded H3 grid witness; dominance and cone dimension give the expected generic complex rank.
+- **O (formalization only):** No dimensional residue in this integrated mathematical proof. Lean formalization, official checker, submission and acceptance have not been asserted. This proves rectangular H3, not independent other branches of Friedland's conjecture.
+
+[Complete proof, frozen dependencies, replays and hashes](2026-12-16/complete-rectangular-h3/PROOF.md).
