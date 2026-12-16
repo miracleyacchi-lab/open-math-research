@@ -1,0 +1,14 @@
+command ./pack31 WideAllTail32 WideAllContact32
+headroom_kB 5099752
+module WideAllTail32
+'RectangularH3.Wide29.chain_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.chain_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.all_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+rss_kB=2438164 elapsed=6.84
+WideAllTail32 checked
+module WideAllContact32
+module WideContactCost32
+'RectangularH3.Wide29.pay_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.split_owners' depends on axioms: [propext, Classical.choice, Quot.sound]
+rss_kB=3164668 elapsed=9.83
+WideContactCost32 checked

@@ -1,0 +1,12 @@
+command ./pack31 WideChain32 WidePencil32
+headroom_kB 5070952
+module WideChain32
+'RectangularH3.Wide29.Chain.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.Chain.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+rss_kB=1617172 elapsed=6.68
+WideChain32 checked
+module WidePencil32
+'RectangularH3.Wide29.Chain.pencil_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+rss_kB=1656304 elapsed=7.15
+WidePencil32 checked
+exit 0 seconds 14.44 rss_KiB 1656304

@@ -5636,3 +5636,5 @@ All numeric-only and unverified geometric residuals remain separate.
 - Complete checked early atlas registry a=13–24, b≤64, c≤L+4: 11,296 formats = 2,223 quick + 9,014 typed routes + 59 literal keys. Separately checked a=13 closes two of the 59; this registry alone does not close the other leaves.
 - The first-axis-four doubled conormal zero test implies actual GridSpan; uniform vanishing on the paired branch is still open. The exact long-gate arithmetic identifies the cap and remainder conditions without treating failures of this test as defects.
 - `Early30Official` connects the atlas to the actual grid witness off the 59 keys. `long_gain31` proves that the revised long gate covers an infinite strict family missed by all orientations of Certified30 (a≥11, a≡2 mod 3, b=2a+1, c=3a+4).
+
+- Actual wide contact: arbitrary positive q in the exact density rays q(a−2)∣b, qE=(q+1)b; also the remainder theorem b<E≤2b, (a−2)∣(E−b), (b mod (E−b))(a−2+c)≤⌊b/(E−b)⌋σ. The Lean endpoint is SpanAt at critical rank. Six modules compiled; independent replay scope is logged.
