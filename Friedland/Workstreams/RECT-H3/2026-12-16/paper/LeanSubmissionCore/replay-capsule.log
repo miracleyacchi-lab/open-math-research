@@ -1,0 +1,75 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+16 Lean modules; only 1 needed generated sources.
+PASS materialized certificate digests
+PASS verified SHA256 of materialized witnesses
+CHECK PackedGF2
+'RectangularH3.Binary.checked_row' depends on axioms: [propext, Quot.sound]
+PASS PackedGF2, 812.5 MiB, 1.38s
+CHECK PackedGF2Fast
+'RectangularH3.FastBinary.checked_row' depends on axioms: [propext, Quot.sound]
+PASS PackedGF2Fast, 812.5 MiB, 1.88s
+CHECK ProjectedLift
+'RectangularH3.surjective_of_projected_and_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.surjective_of_projected_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.surjective_iff_projected_and_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.lower_block_surjective' does not depend on any axioms
+PASS ProjectedLift, 1869.2 MiB, 3.32s
+CHECK ModularLift
+'RectangularH3.int_det_nonzero_of_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.int_matrix_surjective_of_mod_rightInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.int_matrix_surjective_of_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.int_square_surjective_of_mod_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ModularLift, 2246.3 MiB, 3.76s
+CHECK Coverage
+'RectangularH3.inclusive_cases' does not depend on any axioms
+'RectangularH3.partition' depends on axioms: [propext, Quot.sound]
+'RectangularH3.early_split' depends on axioms: [propext, Quot.sound]
+PASS Coverage, 1566.7 MiB, 2.52s
+CHECK GridBase
+'ResearchVerification.Friedland.BoundedGrid.bounded_of_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS GridBase, 2516.0 MiB, 11.42s
+CHECK Target
+'RectangularH3.grid_of_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.exact_iff_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.span_of_paper_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.official_of_paper_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Target, 2958.8 MiB, 6.70s
+CHECK ProjectedTangent
+'RectangularH3.tangentMatrix_map' depends on axioms: [propext, Quot.sound]
+'RectangularH3.tangentMatrix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.complexSpan_of_tangent_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.complexSpan_of_mod_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_of_mod_projected_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProjectedTangent, 2972.7 MiB, 4.50s
+CHECK SmallModGrid
+'RectangularH3.grid_of_mod_tangent_of_modulus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_of_mod_projected_tangent_of_modulus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SmallModGrid, 2955.2 MiB, 4.70s
+CHECK BinaryTangent
+'RectangularH3.Binary.matrix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Binary.binary_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Binary.binary_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BinaryTangent, 2959.4 MiB, 4.01s
+CHECK FastBinaryTangent
+'RectangularH3.FastBinary.matrix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FastBinary.binary_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FastBinary.binary_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FastBinaryTangent, 2956.1 MiB, 3.56s
+CHECK QuotientLift
+'RectangularH3.QuotientBinary.grid_of_checked_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QuotientLift, 2961.2 MiB, 3.81s
+CHECK PackedQuotient
+PASS PackedQuotient, 812.8 MiB, 7.44s
+CHECK QuotientSound
+'RectangularH3.QuotientBinary.quotient_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QuotientSound, 2969.7 MiB, 10.26s
+CHECK QuotGF2Data4_9_13
+'RectangularH3.QuotientBinary.Q4_9_13_old' depends on axioms: [propext]
+'RectangularH3.QuotientBinary.Q4_9_13_proj' depends on axioms: [propext]
+PASS QuotGF2Data4_9_13, 817.1 MiB, 93.97s
+CHECK QuotientCase413
+'RectangularH3.QuotientBinary.grid_4_9_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS QuotientCase413, 2968.6 MiB, 18.74s
+PASS 16 modules, peak 2972.7 MiB.

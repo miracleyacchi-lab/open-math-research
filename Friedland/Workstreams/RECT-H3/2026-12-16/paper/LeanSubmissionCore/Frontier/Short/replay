@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${MATHLIB_PROJECT:?set the pinned mathlib checkout directory}"
+: "${DEPENDENCY_OLEANS:?set colon-separated directories of previously checked imports}"
+own="$(cd "$(dirname "$0")" && pwd)"
+dest="$(mktemp -d)"
+export LEAN_PATH="$dest:$DEPENDENCY_OLEANS${LEAN_PATH:+:$LEAN_PATH}"
+cd "$MATHLIB_PROJECT"
+for mod in CommonHardG59 ListOpenG59 TuneHardG59 ReservedDualG59 IndependenceHardG59 JointHardMarksG59 PairTuneG59 HardCountG59; do
+  flock /tmp/h3-lean-heavy.lock lake env lean -j1 -M3072 -DwarningAsError=true --root="$own" -o "$dest/$mod.olean" "$own/$mod.lean"
+done
