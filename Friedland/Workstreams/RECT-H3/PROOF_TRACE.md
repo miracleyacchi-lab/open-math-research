@@ -1216,3 +1216,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave63: verified rational SIX curve and fixed-quotient interpolation
 
 [Lean sources and logs](2026-12-17/LeanWave63/README.md). Checked the common rational solution method for the SIX perturbation and the FORTYEIGHT fixed-quotient rank-one interpolation. Geometric guards and the shared global configurations remain open.
+
+
+### LeanWave64: verified exact residual packet capacities
+
+[Lean sources and logs](2026-12-17/LeanWave64/README.md). EarlyHallGlue51 converts exact divisible residual capacity bounds into the hypotheses of the verified weighted Hall theorem. The cyclic data and tangent realization remain open.
