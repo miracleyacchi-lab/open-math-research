@@ -5455,3 +5455,5 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **O:** the full 13 inputs, the unconditional official theorem, and final official submission are not complete.
 
 [Lean Wave 15](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave15) and [source preservation](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/LeanArchive/2026-12-16/Wave15).
+
+**Wave 15 final addendum.** The partial middle atlas now has 21,525 distinct selected lower keys with a verified literal GridSpan implication (numeric tally, not all lower triples). The new fractional-axis gate, the odd nine-row family, and the generic actual-owner bound are checked. The overall H3 theorem and official checker result remain open.
