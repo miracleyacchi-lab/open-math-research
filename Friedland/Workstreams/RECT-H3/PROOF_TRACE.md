@@ -938,3 +938,5 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 [Exact Wave 25 terminal supplement](2026-12-16/paper/LeanWave25/Addendum/README.md): 42 actual middle-lower GridSpan proofs, 87→45 equivalent named remainder, and short-roster and combinatorial scopes. This does not close the official H3 statement.
 
 [Late checked certificates](2026-12-16/paper/LeanWave25/LateCertificates/README.md) close fifth-gap residue 5 and independently replay the middle 42 exact reduction.
+
+[Middle carry, 45→19](2026-12-16/paper/LeanWave25/MiddleCarry/README.md): second exact terminal (26 additional real GridSpan cases). Together with the first 42 this is 68 newly checked on the named middle-lower route. The whole official H3 remains open.
