@@ -1,0 +1,8 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": {
+  "Fan.Odd.fringe": "\u2200 n, 0<n \u2192 let m:=2*n+1; let b:=(m+2)*n+m; GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+  "Fan.Odd.second_top_complete": "\u2200 b m, 2\u2264m \u2192 b%(m+2)=m \u2192 m*(m+4)<2*b+m+4 \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+  "Fan.Uniform.Single.second_top_room": "\u2200 b m, 2\u2264m \u2192 b%(m+2)=m \u2192 m\u22642*(b/(m+2)) \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))"
+ }
+}

@@ -952,3 +952,7 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 [Wave 26 verified scope](2026-12-16/paper/LeanWave26/README.md): the strict first-axis-four gap-seven family and all 200 named middle-lower atlas cases are closed. This is not the entire middle region or H3. Actual first-axis-nine grid certificates, AOP gluing, universal Steiner and other geometric proof receipts remain separately scoped.
 
 [Final Wave26 typed proof scope](2026-12-16/paper/LeanWave26/Addendum/README.md): complete PaperInputs.smallLower (26,430 triples; independent replay), both last first-axis-nine short witnesses, 48 additional first-axis-eleven witnesses (44 in exact 55→11 equivalence), and checked mixed-plane long-axis family. No official checker acceptance.
+
+### Lean Wave 27 initial carry
+
+[Checked roster and genuine multiple-owner tangent witnesses](2026-12-16/paper/LeanWave27/Initial/README.md). Exact first-axis-eleven short roster: 11→7 (55→7 composed). New four-row witnesses at `b%(m+2)=m` in the applicable critical parameter region dispense with the previous quotient and parity requirements; the other MultiOwner26 gates are recorded separately. No official acceptance.

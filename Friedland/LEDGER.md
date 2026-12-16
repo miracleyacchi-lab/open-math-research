@@ -5562,3 +5562,7 @@ Seven further apparent-to-actual checked GridSpan cases via the third-axis fan, 
 - First-axis-nine (9,25,29;107) terminal; reusable verified AOP foundations and exact terminal supplement.
 - Exact universal Steiner selector (Skolem+Bose), actual GridSpan, and official residual integration preserving the unresolved short part. See [scopes and receipts](Workstreams/RECT-H3/2026-12-16/paper/LeanWave26/README.md).
 - **Exact final Wave26:** complete PaperInputs.smallLower field compiled and independently replayed (12 axes, 558 widths, 26,430 triples). Two last named a=9 short witnesses proved by the formal split gluing. A11 adds 44 exact roster keys (55→11) and four further actual witnesses. The heterogeneous plane construction also supplies an explicit new infinite long-axis family. [Final scopes and evidence](Workstreams/RECT-H3/2026-12-16/paper/LeanWave26/Addendum/README.md).
+
+### Lean Wave 27 initial carry (2026-12-16)
+
+[Checked roster and actual four-row GridSpan](Workstreams/RECT-H3/2026-12-16/paper/LeanWave27/Initial/README.md). The exact first-axis-eleven short roster now has seven keys after consuming all four Wave26 supplemental witnesses. MultiOwner26 and Penultimate26 archive checked multiple-owner tangent constructions, including the improved remainder-m criterion, with source and scope-specific kernel logs. This does not close the other eleven-row seeds, all four-row gaps, or the official H3.

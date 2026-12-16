@@ -1,0 +1,9 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": {
+  "Fan.Uniform.actual": "\u2200 m d s u n : \u2115, 1\u2264s \u2227 2\u2264d \u2227 2*s+u+d=m+2 \u2227 d*s\u2264m \u2227 d*u\u22642*s+u \u2192 0<m \u2192 2*m\u2264n \u2192 let b:=(m+2)*n+(2*s+u); GridSpan 4 b (b+m+2) (2*b+m)",
+  "Fan.Uniform.critical": "\u2200 m d s u b : \u2115, 1\u2264s \u2227 2\u2264d \u2227 2*s+u+d=m+2 \u2227 d*s\u2264m \u2227 d*u\u22642*s+u \u2192 0<m \u2192 b%(m+2)=2*s+u \u2192 2*m\u2264b/(m+2) \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+  "Fan.Uniform.second_top": "\u2200 b m : \u2115, 2\u2264m \u2192 b%(m+2)=m \u2192 2*m\u2264b/(m+2) \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+  "Fan.Uniform.third_top": "\u2200 b m : \u2115, 3\u2264m \u2192 b%(m+2)=m-1 \u2192 m%3\u22602 \u2192 2*m\u2264b/(m+2) \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))"
+ }
+}
