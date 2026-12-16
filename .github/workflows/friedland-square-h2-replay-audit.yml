@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6bb1b514e61fc92ea4549d5d6c9e1fbbd70c9733
+          ref: 288274468bbf1f649d8fbac1f5a3a01823454301
           persist-credentials: false
       - name: Fetch immutable artifact candidates and verify exact digests
         env:
@@ -23,15 +23,15 @@ jobs:
         run: |
           set -euo pipefail
           REC=Friedland/Lean/H2Integration/records/integration
-          INV="$REC/square_checkpoint_inventory_20261216_2240JST.json"
-          echo "2b2f7c8bf9d32e8e06da570ba29ec0625e4a91c16ffb4d92cc411e30bab0a891  $INV" | sha256sum -c -
+          INV="$REC/square_checkpoint_inventory_20261217_0636JST.json"
+          echo "de5d6ce14401bf6daae28d3fcda14d6aecffe32cbf40c807efb7e4248cd134c9  $INV" | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/replay-zips" "$RUNNER_TEMP/replay-report"
           python3 - "$INV" "$RUNNER_TEMP/replay-zips" "$RUNNER_TEMP/replay-report" <<'PY'
           import concurrent.futures,hashlib,json,os,pathlib,re,shutil,subprocess,sys
           inv,root,out=map(pathlib.Path,sys.argv[1:])
           doc=json.loads(inv.read_text())
           entries=doc["artifacts"]+[doc["source_preflight"]]
-          assert len(entries)==153 and len({v["id"] for v in entries})==153
+          assert len(entries)==156 and len({v["id"] for v in entries})==156
           assert os.environ["GITHUB_REPOSITORY"]=="miracleyacchi-lab/open-math-research"
           assert os.environ["GITHUB_API_URL"]=="https://api.github.com"
           def download(v):
@@ -74,28 +74,28 @@ jobs:
           echo "af9ea7d9f597607edf227714e75d08806d3c4445ed2ad62982fbfe5b336081ae  $ROOT/finite/audit_final_replay_inputs.py" | sha256sum -c -
           python3 -B "$ROOT/finite/audit_final_replay_inputs.py" \
             --source-zip "$RUNNER_TEMP/replay-zips/17002191079.zip" \
-            --inventory "$ROOT/records/integration/square_checkpoint_inventory_20261216_2240JST.json" \
+            --inventory "$ROOT/records/integration/square_checkpoint_inventory_20261217_0636JST.json" \
             --archives "$RUNNER_TEMP/replay-zips" \
             --report "$RUNNER_TEMP/replay-report/replay.json" --report-only
       - name: Verify newly accepted pins and exact remaining frontier
         shell: bash
         run: |
           set -euo pipefail
-          DELTA=Friedland/Lean/H2Integration/records/integration/frontier_checked_source_delta_20261216_2240JST.tsv
-          echo "0c571a75e9aa99a5f49e0cc1cad0a21bd3a7d929b951e6e389ab58c172c3db05  $DELTA" | sha256sum -c -
+          DELTA=Friedland/Lean/H2Integration/records/integration/frontier_checked_source_delta_20261217_0636JST.tsv
+          echo "3b46973e85c9c706cdc291640ffcd7bf5909d4ed711c244fa395f8815a424d42  $DELTA" | sha256sum -c -
           python3 - "$DELTA" "$RUNNER_TEMP/replay-zips/17002191079.zip" "$RUNNER_TEMP/replay-report/replay.json" <<'PY'
           import json,pathlib,sys,zipfile
           delta,src,rep=map(pathlib.Path,sys.argv[1:])
           pins=dict(line.split("\t") for line in delta.read_text().splitlines())
           with zipfile.ZipFile(src) as z:source=json.loads(z.read("source_receipt.json"))
           r=json.loads(rep.read_text())
-          assert len(pins)==722 and all(source["closure"][k]==v for k,v in pins.items())
-          assert not r["absent_artifacts"] and r["present_archives"]==152
+          assert len(pins)==2598 and all(source["closure"][k]==v for k,v in pins.items())
+          assert not r["absent_artifacts"] and r["present_archives"]==155
           assert r["source_closure_modules"]==15032
           assert set(pins)<=r["chosen_artifact"].keys()
-          assert r["dependency_hash_closed_modules"]==11816,r["dependency_hash_closed_modules"]
+          assert r["dependency_hash_closed_modules"]==14414,r["dependency_hash_closed_modules"]
           missing=set(r["missing_modules"])
-          assert len(missing)==3216
+          assert len(missing)==618
           assert {"SquareAssembly","ReviewSquare"}<=missing
           import re
           assert all(n in {"SquareAssembly","ReviewSquare"} or re.match(r"SeedGroup(?:0|2|6)(?:Part|$)",n) for n in missing),sorted(missing)[:20]
