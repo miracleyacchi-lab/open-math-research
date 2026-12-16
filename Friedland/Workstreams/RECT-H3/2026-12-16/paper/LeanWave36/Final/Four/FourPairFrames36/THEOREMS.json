@@ -1,0 +1,20 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "Contact.Generic (fun q => \u2200 i,Function.Surjective (probe e (S.bus H t i) (unroll q)))",
+   "hypotheses": "H:Flex b k l m D J; S:Order k l m J; t:Fin m\u2192\u2102 injective and everywhere nonzero; e:Option (Fin J)\u2192Fin k injective",
+   "name": "RectangularH3.Four.Bins.Flex.Order.all_buses"
+  },
+  {
+   "conclusion": "\u2203 d:Option (Fin J)\u2192S.Seat b,Function.Injective d \u2227 \u2200 i,width k l m J \u2264 (S.index H (d i)).val",
+   "hypotheses": "H:Flex b k l m D J; S:Order k l m J; J+1+width k l m J\u2264b",
+   "name": "RectangularH3.Four.Bins.Flex.Order.large_seats"
+  },
+  {
+   "conclusion": "Nonempty (Layout (S.Seat b) k l m J)",
+   "hypotheses": "H:Flex b k l m D J; S:Order k l m J; J+1\u2264start m l J; J+1+width k l m J\u2264b",
+   "name": "RectangularH3.Four.Bins.Flex.Order.grid_layout"
+  }
+ ]
+}

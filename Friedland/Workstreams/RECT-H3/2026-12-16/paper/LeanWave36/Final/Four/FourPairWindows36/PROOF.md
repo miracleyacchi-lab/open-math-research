@@ -1,0 +1,5 @@
+# Detecting every window
+
+Take distinct real nodes aᵢ=i+2, and let uᵢ range through all lth roots of unity. No aᵢ equals 0, 1/2 or the inverse of any uⱼ^v. For each integer window apply the scalar division to its harmonic readouts at frequency uᵢ with w=uᵢ^v. At the ordinary nodes all coordinates vanish. At 1/w the harmonic value at uᵢ vanishes. The half-node tests use just the last v inverse-change rows.
+
+With P(T)=∏(T−aᵢ), A=P(0), B=P(1/2), the short case has endpoint multiplier −1/A and half-node multiplier B/(2A); in the long case the two half-node multipliers are B/(2A) and −B/4. Both are nonzero as needed. The polynomial identities therefore imply exactly the Next laws for the actual rows, and vanishing of the endpoint rows implies vanishing of the harmonic polynomials. The transport theorem clears every endpoint if the final δ positions are detected. Every array coordinate belongs to a window, hence coefficient extraction and the injectivity of the l harmonic coordinates clear the entire array.

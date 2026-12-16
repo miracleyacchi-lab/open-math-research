@@ -1,0 +1,11 @@
+# From ordinary augmented rank to the actual G room
+
+Denote the two ordinary maps by U and V, and the selected projection by Γ. The section r satisfies U r=0 and Γ V r=id. Choose the split chart C for Γ V with section r and the split chart A for Γ with section V r. Both regular dimensions are checked. The new middle list is C.change on the ordinary list, and Q is obtained by reading the regular coordinates of A on U and V applied to the regular basis in C.
+
+On the weak side Γ U=0 because its selected front columns vanish. On the strong side Γ V is precisely the partner-coordinate readout. The exact change-of-variables identities therefore give the weak and strong sampled tests on the pulled-back array, including all individual partner coefficients. The actual G compatibility functionals imply that completed mixed tests vanish: multiply each equality by its marker weights and sum. The right side vanishes by linearity and cancellation on the same middle list. This verifies every row in the augmented ordinary map. Its injectivity gives zero amplitudes and zero pulled-back array. Injectivity of back gives zero for both original arrays. This proves RoomG with a total list, not just formal injectivity of a collection of numbers.
+
+# The strict four-row endpoint
+
+For H:PairData with the G-side capacity use K=k+1, L=l+1, n=m+1 and J=D+1. The theorem flexG supplies the exact asymmetric Flex data with b=k+D+1. The bound front gives J+1 columns strictly before the reserved bin. The stride upper bound together with opposite_room gives J+1+width≤b, as needed for the separate middle axes.
+
+Obtain a common Layout, augment it by δ independently detected columns, and apply the chart realization theorem. The dimensions agree because card(H.Seat)+δ=b and (K−δ)+δ=K. This proves the one required supply. Theorem four_of_oneG now combines it with the already unconditional everyH, including simultaneous open intersection, actual doubled tangent detection, and transfer to the official integer grid. The unpaired cases are handled by the existing four_iff_paired. There are no remaining paired restrictions in the strict four-row conclusion. Neither the inclusive upper boundary nor axes above four are asserted by this theorem.

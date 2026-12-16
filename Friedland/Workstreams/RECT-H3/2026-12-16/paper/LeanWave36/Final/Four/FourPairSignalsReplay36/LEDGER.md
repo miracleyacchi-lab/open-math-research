@@ -1,0 +1,2 @@
+C: All 2 listed modules have now passed separate Lean kernel replay against imports. The precise manifests, source and object hashes are recorded in RECEIPTS.json. Sources and compilation receipts are in FourPairSignals36. The already verified imports were not replayed as part of these checks. The reported real times include waits for the shared memory guard.
+O: This adds no mathematical coverage. This is not a fresh replay of all dependencies or a claim of the complete H3 target or the official checker.

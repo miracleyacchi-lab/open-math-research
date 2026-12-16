@@ -1,0 +1,20 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "Nonempty (Nodes r l v)",
+   "hypotheses": "r,l,v:\u2115; l>0",
+   "name": "RectangularH3.Four.Bins.PairData.nodes"
+  },
+  {
+   "conclusion": "Next (m/l) (m%l) (width k l m j) (atRow x (start m l j)) (atRow x (start m l (j+1))); if both endpoints vanish, every band x m j (wave (N.u i)) vanishes as a polynomial",
+   "hypotheses": "H:PairData k l m D \u03b4; N:Nodes (m/l\u22121) l (m%l); x:Cell k l\u2192\u2102; j<D+2; rowsAt N x j (Nat.mod_lt m H.pos)",
+   "name": "RectangularH3.Four.Bins.PairData.window"
+  },
+  {
+   "conclusion": "x=0",
+   "hypotheses": "H:PairData k l m D \u03b4; N:Nodes (m/l\u22121) l (m%l); x:Cell k l\u2192\u2102; rowsAt N x j (Nat.mod_lt m H.pos) for every j<D+2; Tail \u03b4 (atRow x (start m l (D+2))) implies atRow x (start m l (D+2))=0",
+   "name": "RectangularH3.Four.Bins.PairData.clear_windows"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "\u2203 (Q:Projection E p) (W:Fin m\u2192E\u2295Fin \u03b4\u2192\u2102), Total W \u2227 RoomG Q F.t W F.z u F.r",
+   "hypotheses": "finite P,E; F:Layout P k l m J; a:Fin \u03b4\u2192Option(Fin J)\u2192\u2102 linearly independent; u:Fin m\u2192Fin \u03b4\u2192\u2102; F.clear a u; card E+\u03b4=card P; p+\u03b4=k",
+   "name": "RectangularH3.Four.Jet.Block.Layout.realize"
+  },
+  {
+   "conclusion": "\u2203 Q:Projection H.Seat (k+1\u2212\u03b4),suppliesG H Q",
+   "hypotheses": "H:PairData k l m D \u03b4; (k+1)*(l+1)+\u03b4\u2264(D+3)*(m+1)",
+   "name": "RectangularH3.Four.Jet.everyG"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "b,c:\u2115; Strict 4 b c",
+   "name": "RectangularH3.Four.Jet.four_complete"
+  }
+ ]
+}

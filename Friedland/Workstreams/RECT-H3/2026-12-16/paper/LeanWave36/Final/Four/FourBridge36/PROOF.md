@@ -1,0 +1,3 @@
+# Integration after four_complete
+
+The four-row theorem gives factors in the exact finite alphabet of the project, with the prescribed quantifier order (one factor tuple before all target tensors). Casting every factor coordinate from its natural representative to the complex numbers leaves the displayed velocity identity definitionally unchanged, proving SpanAt. Therefore any paper field with a shape predicate p(a,b,c) may now be restricted to a≥5: the converse direction uses the unconditional four-row theorem at a=4 and the original restricted proof otherwise. In particular, firstAxes still requires 5≤a≤12. Applying the original exact_iff_grid lemma similarly removes exactly a=4 from the full strict H3 problem.

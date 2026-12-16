@@ -1,0 +1,25 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "\u2200 w z u, U w (attachTwin \u03c4 Z z u)=U w z \u2227 V w (attachTwin \u03c4 Z z u)=V w z+\u2211 s,u s*(w (.inr s)*amps \u03c4 V Z s)",
+   "hypotheses": "finite S; \u03c4:S\u2192J injective; \u2200 s,t(\u03c4 s)=0; Total y; Shadow \u03c4 t U V (actualY y) Z",
+   "name": "RectangularH3.Four.Jet.twin_eval"
+  },
+  {
+   "conclusion": "\u2203 (x : Cell p l \u2192 \u2102) (h : S \u2192 Fin l \u2192 \u2102), \u2200 w z, U w (push d z)=freeA Q x w z \u2227 V w (push d z)=(pairSheet Q x).2 (w \u2218 Sum.inl) z + \u2211 s,w (.inr s) * \u2211 i,z i*h s i",
+   "hypotheses": "finite E,S; d:(Fin m \u2295 Fin l) \u2243 Fin c; \u03c4:S\u2192Fin n; \u2200 s,t(\u03c4 s)=0; Presents t Q y; Rad (t \u2218 index \u03c4) (actualY y) U V",
+   "name": "RectangularH3.Four.Jet.compressed_g"
+  },
+  {
+   "conclusion": "let Z := fun i => axis (d (.inl (e i))); DetectG \u03c4 t T (actualY y) Z W (fun i => attachTwin \u03c4 Z (push d (z i)) (u i)) r",
+   "hypotheses": "finite E,S; d:(Fin m \u2295 Fin l) \u2243 Fin c; e:(Fin n \u2295 S) \u2243 Fin m; \u03c4:S\u2192Fin n injective; \u2200 s,t(\u03c4 s)=0; T injective; Presents t Q y; Total y; RoomG Q T W z u r",
+   "name": "RectangularH3.Four.Jet.honestG"
+  },
+  {
+   "conclusion": "GoalG H \u03c4 (m+1+l)",
+   "hypotheses": "H : PairData k l m D \u03b4; \u03c4 : Fin \u03b4 \u2192 Fin (m-\u03b4) injective; Contact.Generic (fun q : Vars H.Seat (k+1-\u03b4) \u2192 \u2102 => suppliesG H (project q))",
+   "name": "RectangularH3.Four.Jet.gateG"
+  }
+ ]
+}

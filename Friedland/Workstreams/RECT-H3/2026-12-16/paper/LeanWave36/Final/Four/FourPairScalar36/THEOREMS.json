@@ -1,0 +1,25 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "p = piece a w * C (p.eval 0 / (base a).eval 0)",
+   "hypotheses": "a: Fin r\u2192\u2102 injective with a_i nonzero; w nonzero with a_i\u2260w\u207b\u00b9; p.natDegree\u2264r+1; p.eval(a_i)=0 for each i and p.eval(w\u207b\u00b9)=0",
+   "name": "RectangularH3.Four.Bins.PairData.affine"
+  },
+  {
+   "conclusion": "p = piece a w * line (p.eval 0 / (base a).eval 0) (-p.coeff (r+2)/w)",
+   "hypotheses": "a: Fin r\u2192\u2102 injective with a_i nonzero; w nonzero with a_i\u2260w\u207b\u00b9; p.natDegree\u2264r+2; p.eval(a_i)=0 for each i and p.eval(w\u207b\u00b9)=0",
+   "name": "RectangularH3.Four.Bins.PairData.quadratic"
+  },
+  {
+   "conclusion": "\u2203 t, Function.Injective t \u2227 (\u2200 i,t i\u22600) \u2227 sound k l m D idx rep t z",
+   "hypotheses": "finite I; sound k l m D idx rep s z",
+   "name": "RectangularH3.Four.Bins.PairData.perturb"
+  },
+  {
+   "conclusion": "GoalH H \u03c4 (m+1+l)",
+   "hypotheses": "H:PairData k l m D \u03b4; e:Group m \u03b4 \u2243 I; \u03c4:Fin \u03b4\u2192Fin(m\u2212\u03b4); \u2200 s,a (e (.inl (\u03c4 s)))=a (e (.inr s)); Covers (e \u2218 twin \u03c4) z k m D a",
+   "name": "RectangularH3.Four.Bins.PairData.exposedH"
+  }
+ ]
+}

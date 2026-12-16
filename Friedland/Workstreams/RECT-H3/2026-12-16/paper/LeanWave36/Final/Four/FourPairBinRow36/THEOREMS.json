@@ -1,0 +1,25 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "Flex (k+D+1) (k+1) (l+1) (m+1) (D+1) (D+1)",
+   "hypotheses": "H:PairData k l m D \u03b4; (k+1)*(l+1)+\u03b4\u2264(D+3)*(m+1)",
+   "name": "RectangularH3.Four.Bins.PairData.flexG"
+  },
+  {
+   "conclusion": "D+2 \u2264 start (m+1) (l+1) (D+1)",
+   "hypotheses": "H:PairData k l m D \u03b4",
+   "name": "RectangularH3.Four.Bins.PairData.front"
+  },
+  {
+   "conclusion": "\u2203 (t:Fin m\u2192\u2102) (z:Fin m\u2192Fin l\u2192\u2102), Function.Injective t \u2227 (\u2200 i,t i\u22600) \u2227 Interpolates k (J+2) t z \u2227 Direct (k:=k) (J:=J) t z",
+   "hypotheses": "H:Flex b k l m D J",
+   "name": "RectangularH3.Four.Bins.Flex.both_bins"
+  },
+  {
+   "conclusion": "\u2200 y:Fin m\u2192\u2102, \u2203 v:Cell k l\u2192\u2102, \u2200 i,test (z i) (value m l J (t i)) v=y i",
+   "hypotheses": "H:Flex b k l m D J; the square blockRows z evaluated at t has injective multiplication",
+   "name": "RectangularH3.Four.Bins.Flex.direct"
+  }
+ ]
+}

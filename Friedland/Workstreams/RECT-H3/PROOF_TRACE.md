@@ -1082,3 +1082,7 @@ All first axes: `denominator_le_four` at LeanWave35/Late/Wide/frozen35-all.
 [Unbounded-q ribbon and exact mosaic gate](2026-12-16/paper/LeanWave36/Late/README.md).
 
 [Exact collision certificates and actual maximal-word bounds](2026-12-16/paper/LeanWave36/Geometry/README.md).
+
+[Wave36 current boundary: first two Paired layers, all-density families, executable residual](2026-12-16/paper/LeanWave36/Final/README.md).
+
+All a=4 now closed in Lean: LeanWave36/Final/Four/FourPairClose36 and FourBridge36. Original H3 still retains strict a≥5.

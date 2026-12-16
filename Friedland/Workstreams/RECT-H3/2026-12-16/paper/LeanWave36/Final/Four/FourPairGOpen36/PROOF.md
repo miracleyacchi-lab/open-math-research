@@ -1,0 +1,5 @@
+# One projection suffices in the G direction
+
+Let the free variables consist of the regular quotient array, the extra δ rows of length l, and the δ scalar amplitudes. The first two answers of readAll record the two direct evaluations. Its other answers record all ordered pairs, with the actual divided difference times the second evaluation. Divide only the latter answers by the subspace of assignments Lᵢ(Wⱼ) for linear functionals Lᵢ. Membership in this subspace is proved equivalent to the existential compatibility clause in RoomG; the direct answers are not changed.
+
+For fixed slopes, vectors, labels and coefficients this quotient is independent of the two projection matrices. Each column is polynomial, since the only variable factor is pairSheet on the regular quotient array. The injectivity open therefore follows from one witness, even one whose underlying projection has special rank. The previously proved gateG intersects this open with the regular flat radial chart for each injection τ. Nothing about the projection is imposed as a genericity assumption.

@@ -1,0 +1,35 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "\u2203 C:Chart R E,C.pin=r",
+   "hypotheses": "finite P,E,S; R:(P\u2192\u2102)\u2192\u2097[\u2102]S\u2192\u2102; r:(S\u2192\u2102)\u2192\u2097[\u2102]P\u2192\u2102; \u2200 s,R(r s)=s; card E+card S=card P",
+   "name": "RectangularH3.Four.Jet.Block.chart"
+  },
+  {
+   "conclusion": "Total (fun i => C.change (y i))",
+   "hypotheses": "C:Chart R E; Submodule.span \u2102 (Set.range y)=\u22a4",
+   "name": "RectangularH3.Four.Jet.Block.Chart.total"
+  },
+  {
+   "conclusion": "\u2200 v z, test z v (A.back x h) = test z (A.out v) x + \u2211 s, \u0393 v s * \u2211 j,z j*h s j",
+   "hypotheses": "finite S; \u0393:(Fin k\u2192\u2102)\u2192\u2097[\u2102]S\u2192\u2102; A:Chart \u0393 (Fin p); x:Cell p l\u2192\u2102; h:S\u2192Fin l\u2192\u2102",
+   "name": "RectangularH3.Four.Jet.Block.Chart.back_test"
+  },
+  {
+   "conclusion": "x=0 \u2227 h=0",
+   "hypotheses": "finite S; \u0393:(Fin k\u2192\u2102)\u2192\u2097[\u2102]S\u2192\u2102; A:Chart \u0393 (Fin p); x:Cell p l\u2192\u2102; h:S\u2192Fin l\u2192\u2102; A.back x h=0",
+   "name": "RectangularH3.Four.Jet.Block.Chart.back_zero"
+  },
+  {
+   "conclusion": "\u2203 R:(Fin \u03b4\u2192\u2102)\u2192\u2097[\u2102]P\u2192\u2102, (\u2200 x,lift U (R x)=0) \u2227 (\u2200 x,select e a (lift V (R x))=x)",
+   "hypotheses": "finite I,P; e:I\u2192Fin k; d:I\u2192P; U,V:Fin k\u2192P\u2192\u2102; \u2200 p i, read (axis (d i)) (U p)=0; probe e (fun i => axis (d i)) V onto; a:Fin \u03b4\u2192I\u2192\u2102 linearly independent",
+   "name": "RectangularH3.Four.Jet.Block.fill_axes"
+  },
+  {
+   "conclusion": "\u2203 (a:Fin \u03b4\u2192Option(Fin J)\u2192\u2102) (u:Fin m\u2192Fin \u03b4\u2192\u2102), LinearIndependent \u2102 a \u2227 F.clear a u",
+   "hypotheses": "finite P; F:Layout P k l m J; \u03b4\u2264J+1; k*l+\u03b4\u2264(J+2)*m",
+   "name": "RectangularH3.Four.Jet.Block.Layout.augment"
+  }
+ ]
+}

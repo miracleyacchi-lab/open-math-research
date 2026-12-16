@@ -1,0 +1,30 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "\u2200 j\u2264D+2, X j=0",
+   "hypotheses": "H:PairData k l m D \u03b4; X:\u2115\u2192Fin l\u2192\u2102; \u2200 j < D+2, Next (m/l) (m%l) (width k l m j) (X j) (X (j+1)); Tail \u03b4 (X (D+2)) implies X (D+2)=0",
+   "name": "RectangularH3.Four.Bins.PairData.endpoints"
+  },
+  {
+   "conclusion": "X=0",
+   "hypotheses": "\u03c0:Equiv.Perm (Fin l); Tail s X; \u2200 i : Fin l, l\u2264i.val+s \u2192 \u2211 j, testAt \u03c0 i j * X j = 0",
+   "name": "RectangularH3.Four.Bins.PairData.tail_kill"
+  },
+  {
+   "conclusion": "X vanishes at all i where l\u2264i.val+v; \u2200 i, Y (shift v i)=0 \u2194 X i=0",
+   "hypotheses": "v<l; u:Fin l\u2192\u2102 injective with all u_i^l=1; \u03b1 \u03b2 nonzero; LastRows for T; \u2200 i, harmonic u_i Y = \u03b1*(u_i^v*harmonic u_i X) and harmonic u_i T = \u03b2*((2-u_i^v)*harmonic u_i X)",
+   "name": "RectangularH3.Four.Bins.PairData.small_endpoint"
+  },
+  {
+   "conclusion": "\u2200 i with l\u2264i.val+v, Y (shift v i)=0 \u2194 X i=0",
+   "hypotheses": "v<l; u:Fin l\u2192\u2102 injective with all u_i^l=1; \u03b1 \u03b2 nonzero; LastRows for T; \u2200 i, harmonic u_i T = (2-u_i^v)*(\u03b1*harmonic u_i X+\u03b2*harmonic u_i Y/u_i^v)",
+   "name": "RectangularH3.Four.Bins.PairData.wide_endpoint"
+  },
+  {
+   "conclusion": "There exist e:Labels m \u03b4 \u2243 Batch m l and injective \u03c4:Fin \u03b4\u2192Fin (m\u2212\u03b4) with sameSlope on e(.inl(\u03c4 s)),e(.inr s) for every s. If m/l=1 then the regular choices are the reversed last \u03b4 tail rows, otherwise the reversed last \u03b4 coordinates in the ordinary nodes, as specified by design.",
+   "hypotheses": "H:PairData k l m D \u03b4",
+   "name": "RectangularH3.Four.PairedPacking.design"
+  }
+ ]
+}

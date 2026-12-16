@@ -1,0 +1,45 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "GridSpan a b c r",
+   "hypotheses": "x,d : Fin r \u2192 Fin a \u2192 \u2102; y : Fin r \u2192 Fin b \u2192 \u2102; z : Fin r \u2192 Fin c \u2192 \u2102; u,v : Fin m \u2192 Fin r; \u2200 e, x(u e)=x(v e); Function.Surjective (wide x d y z u v).mulVec",
+   "name": "RectangularH3.ClusterLift.toGrid"
+  },
+  {
+   "conclusion": "GridSpan a b c r",
+   "hypotheses": "p : \u2115; Nontrivial (ZMod p); x,d : Fin r \u2192 Fin a \u2192 ZMod p; y : Fin r \u2192 Fin b \u2192 ZMod p; z : Fin r \u2192 Fin c \u2192 ZMod p; u,v : Fin m \u2192 Fin r; \u2200 e, x(u e)=x(v e); Function.Surjective (wide x d y z u v).mulVec",
+   "name": "RectangularH3.ClusterLift.of_mod"
+  },
+  {
+   "conclusion": "wide (factor D.source.x r a) (factor D.direction r a) (factor D.source.y r b) (factor D.source.z r c) (first h) (second h) * rightInverse D a b c r m = 1",
+   "hypotheses": "D : Extra; h : valid D a b c r m=true",
+   "name": "RectangularH3.Binary.Cluster.matrix_identity"
+  },
+  {
+   "conclusion": "GridSpan a b c r",
+   "hypotheses": "D : Extra; valid D a b c r m=true",
+   "name": "RectangularH3.Binary.Cluster.genuine_grid"
+  },
+  {
+   "conclusion": "valid data 4 24 32 53 138=true",
+   "hypotheses": "none",
+   "name": "RectangularH3.Binary.Cluster.Crossed4_24_32.valid_cross"
+  },
+  {
+   "conclusion": "GridSpan 4 24 32 53",
+   "hypotheses": "none",
+   "name": "RectangularH3.Binary.Cluster.Crossed4_24_32.certified_rank"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "Strict 4 b c; expected 4 b c\u22642*(b+2)+1",
+   "name": "RectangularH3.Four.PairedArithmetic.first_two"
+  },
+  {
+   "conclusion": "(\u2200 b c, Strict 4 b c \u2192 GridSpan 4 b c (expected 4 b c)) \u2194 (\u2200 b c, Strict 4 b c \u2192 Paired b c \u2192 16\u2264b \u2192 2*(b+3)+1\u2264expected 4 b c \u2192 (\u00ac c\u22233*expected 4 b c) \u2192 (\u00ac c\u22234*expected 4 b c) \u2192 GridSpan 4 b c (expected 4 b c))",
+   "hypotheses": "none",
+   "name": "RectangularH3.Four.PairedArithmetic.after_two"
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "continued_commit": "224f79a2ebea3ae2bf5a8a128e34ec7d79ea0c39",
+ "modules": {
+  "ActualBudget28": {
+   "closure": "b0ef2b17d3c732203214d1f8933eae6a1443a3ff6dd3edc34cd74950a5affc01",
+   "deps": [
+    "Target",
+    "Mathlib.Tactic.Linarith"
+   ],
+   "source": "415d3f9064ab3d4afe6e1a9200bdd318165f4fe16f16ad4134972d71af4ad51c"
+  },
+  "BinFourier28": {
+   "closure": "12ed646833a9fd02059601bffcc67b45062c27ae5b7f812d3582cb33321ecf7e",
+   "deps": [
+    "BinPath28",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.RingTheory.RootsOfUnity.Complex"
+   ],
+   "source": "1ed71bf7fe561863898c78581198d2eed0afdb5555a5f84457665d8d03e644ae"
+  },
+  "BinMoment28": {
+   "closure": "b8c7063047a310ca15a9fac04934f412e3e2691dfe0b5be975137eba23b630ad",
+   "deps": [
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Data.Fin.Rev"
+   ],
+   "source": "8b903ba16ad40e379f0c5ce3528a94d4ae4f2bd8bc73ae0df0b0044aff121702"
+  },
+  "BinOpen28": {
+   "closure": "a3ad2f13e93e5b1d9a4685a08e38c2cb2722b60be0e1adc20154ae95e6981dd7",
+   "deps": [
+    "BinFourier28",
+    "ContactColumns"
+   ],
+   "source": "ae46cfaef4b579ec971f31acb4de4af152c6d88451b436dd46d9b839bc8bd602"
+  },
+  "BinPath28": {
+   "closure": "c9fd4193ac28a89a72c7fd5e4a2d96566d461571036de65358137cadc5127a5e",
+   "deps": [
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Tactic.Linarith"
+   ],
+   "source": "ca65b9a0d6734d942b330027c04961e5f71368ad17b76480fcc4b811cbcc5295"
+  },
+  "BinProject28": {
+   "closure": "6343f2d3f9f3e2a468d86a875c729f2bc13883cacffeab4b0c60820cd484adbb",
+   "deps": [
+    "BinMoment28",
+    "BinWidths28",
+    "Mathlib.Algebra.Ring.GeomSum"
+   ],
+   "source": "d97cfa9031b4764f9fa4e7a119763d13c5bda7dfbc6d7f6c65c9a619cca5497d"
+  },
+  "BinWidths28": {
+   "closure": "92d8c471a454bc06ce06ea96d997056e18b45f8de53fc20f89165c039c9e815c",
+   "deps": [
+    "BinOpen28"
+   ],
+   "source": "49e71358056611d92b16069fb73a69a291844c55c8390dfa7306b183cbdecee0"
+  },
+  "ContactColumns": {
+   "closure": "d993cd5143c2cd2b9ef466abaea33e65b9830aa7bc4cfc72a87e81d09659ceb9",
+   "deps": [
+    "ContactOpen"
+   ],
+   "source": "7d54273d8faf36adc3bd23694f62774a02b33b9687b2d6cb0b3d9f74080de97d"
+  },
+  "ContactOpen": {
+   "closure": "be50c9097086636c227f53d5e20a00b1c6d73b6501f9091b8418c4c4fe26d136",
+   "deps": [
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.Data.Complex.Basic"
+   ],
+   "source": "1bc2b7ce7f32e206fdc981606bbd3c2d1e818f63813610ab370b8b4c815a0cf6"
+  },
+  "Coverage": {
+   "closure": "18b20150cda6d62d51e6e8a8eddd500d79ade4f78c4757dadeaab6d1d96a2c9d",
+   "deps": [
+    "Lean"
+   ],
+   "source": "fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679"
+  },
+  "GridBase": {
+   "closure": "317b939b9159b81167542ab092d6f29af38313e5de6aa6ea3bd3669d2d9d6f15",
+   "deps": [
+    "Mathlib.Combinatorics.Nullstellensatz",
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Tactic.Ring"
+   ],
+   "source": "86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01"
+  },
+  "OddParams29": {
+   "closure": "91fd93784b790ed958cf33c0124ab6c374a5c55fcce93b3c61f980aeca404afb",
+   "deps": [
+    "ActualBudget28"
+   ],
+   "source": "cd5b1f1644f17a26102c44a10a2f667129aa71d5312afc95c8bbc93273a8d2a9"
+  },
+  "PairBudget30": {
+   "closure": "faa9b0e81c820c643eb728b13a73119d7e5adddc1d38cd215630fcad43ed87df",
+   "deps": [
+    "OddParams29",
+    "BinProject28"
+   ],
+   "source": "4e37e9cee832a14dc1a753d3983ae3a40d0cdb1efdd7e13d8766ea22ebb5371d"
+  },
+  "PairCarry30": {
+   "closure": "aab5697352ad1ca4b59cfd56a100bd7799e87f61a01e5422c7039c30c83b205a",
+   "deps": [
+    "PairBudget30"
+   ],
+   "source": "4464694e5bd38a52e2f80929124f8460b7ac8b874fdcd24b4a09b4c65d3cd845"
+  },
+  "PairHarmonic36": {
+   "closure": "810885e57b7b8a102168d95825c7d05358f3572581bad28187c3028a94729983",
+   "deps": [
+    "PairCarry30",
+    "PairTransportCore32",
+    "PairPacking32"
+   ],
+   "source": "4be2f02e25988da966582a436c8667fefadc214b41cbdb292dec01cd72b1c574"
+  },
+  "PairPacking32": {
+   "closure": "9230e01fdb13422040b7db389a4257b62dff15c91bef3d0fc5ad19cc74518b41",
+   "deps": [
+    "Lean.Elab.Tactic.Omega"
+   ],
+   "source": "452d0495a854b9429b14954056fc04da63e78443835a15e9206ada0bd2a4cc1f"
+  },
+  "PairTransportCore32": {
+   "closure": "b60bd6b9bf3d2ab8a5842a30e4f28c8f24433364e54aae49a00194f374119a53",
+   "deps": [
+    "Lean.Elab.Tactic.Omega"
+   ],
+   "source": "9d1a6ad8d82e47b9dbea4a4b734b54f765a452e0463882e5bace8aa688c76a4e"
+  },
+  "Target": {
+   "closure": "796dae24d4358cf16d207d8a6e063ec14cabe5d54564dfda9050dafa4ca668dc",
+   "deps": [
+    "Coverage",
+    "GridBase",
+    "Mathlib.Algebra.Order.Floor.Div"
+   ],
+   "source": "82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b"
+  }
+ },
+ "start_commit": "b620ca32733ff9acba491b58f05e70c311a63c97"
+}

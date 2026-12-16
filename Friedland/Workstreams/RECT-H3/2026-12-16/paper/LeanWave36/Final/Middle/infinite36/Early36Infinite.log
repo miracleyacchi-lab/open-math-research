@@ -1,0 +1,6 @@
+command lean -M4600 -j1 -DwarningAsError=true --root=. -o Early36Infinite.olean Early36Infinite.lean
+headroom_kB 4963284
+'RectangularH3.Middle36.Example.shortest' depends on axioms: [propext]
+'RectangularH3.Middle36.Example.strict_of_ratio' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Middle36.Example.seed_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 seconds 4.81 rss_KiB 3046280

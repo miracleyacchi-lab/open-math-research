@@ -5761,3 +5761,11 @@ All numeric-only and unverified geometric residuals remain separate.
 - CubicMixed33 independent replay passes.
 
 - All eight core/terminal modules for the unbounded-width ribbon by grid witnesses independently replayed.
+
+- Actual GridSpan 4 24 32 53 closes the strict a=4 R≤2b+5 branch (all 21 modules independently replayed). PairHome36 proves everyH with no separate H hypothesis. The remaining general a=4 task is an actual suppliesG witness for every admitted PairData, not just dimension bookkeeping.
+- WideAllRates36 and AnyDensity verify actual GridSpan respectively under stated axis cutoffs and explicit strict families at every rational critical density p/q>1. Non-overlap examples and dependencies preserved; no all-tuple claim.
+- FoldComplete34 removes all residue/rounded-price restrictions for 6≤a≤b, c>L whenever (3R mod c)L≤3σ. FoldEndpoint34 and Middle37.executable37 expose precise proof obligations, without assuming the false sets proved.
+- Actual GridSpan 14 29 35 187, exact early roster 56→55. Short four atoms still remain; partial exact block receipts retained. Separate part-budget obstructions do not refute H3.
+- **All first-axis-four formats now verified**: PairComplete36.four_complete, FourBridge36.all_four and remaining_exact; exact global H3 equivalent to strict residual at a≥5. Terminal replay passes, not a complete transitive or official checker pass.
+- ShearThreeAll34 proves the exact triple quota for all official a≥4. ShearAllBlock34 verifies its actual infinite residual (not a defect of the original tensor).
+- WideTotalArm37 gives genuine unbounded pure arms; AspectTerminal36 replays whole negative-budget layers within its stated conditions; doubleFinal37 handles all strict a≥7,E=b+2(a−2). The marked-cell and large residuals are not asserted globally.

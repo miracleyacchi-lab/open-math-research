@@ -1,0 +1,9 @@
+command lean -M4600 -j1 -DwarningAsError=true --root=. -o Early37Rates.olean Early37Rates.lean
+headroom_kB 4975576
+'RectangularH3.Middle37.Rate.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Middle37.Elevated.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Middle37.Extra.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Middle37.check37_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Middle37.executable37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Middle37.tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 seconds 3.6 rss_KiB 3106264

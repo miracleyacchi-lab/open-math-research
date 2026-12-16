@@ -1,0 +1,20 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "RoomG Q T W z u r \u2194 \u2200 a : FreeData S p l,fullG T W z u r Q a=0 \u2192 a=0",
+   "hypotheses": "finite E,S; Q:Projection E p; T:K\u2192\u2102; W:K\u2192E\u2295S\u2192\u2102; z:K\u2192Fin l\u2192\u2102; u:K\u2192S\u2192\u2102; r:\u2115",
+   "name": "RectangularH3.Four.Jet.roomG_iff"
+  },
+  {
+   "conclusion": "Contact.Generic (fun q : Vars E p \u2192 \u2102 => RoomG (project q) T W z u r)",
+   "hypotheses": "finite E,S; RoomG Q T W z u r",
+   "name": "RectangularH3.Four.Jet.free_G"
+  },
+  {
+   "conclusion": "GoalG H \u03c4 (m+1+l)",
+   "hypotheses": "H:PairData k l m D \u03b4; \u03c4:Fin \u03b4\u2192Fin (m\u2212\u03b4) injective; Q:Projection H.Seat (k+1\u2212\u03b4); suppliesG H Q",
+   "name": "RectangularH3.Four.Jet.oneG"
+  }
+ ]
+}

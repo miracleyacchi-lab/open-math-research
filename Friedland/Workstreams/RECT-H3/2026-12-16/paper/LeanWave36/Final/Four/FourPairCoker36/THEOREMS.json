@@ -1,0 +1,15 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "\u2203 j:Fin \u03b4\u2192J and x:Fin \u03b4\u2192V, LinearIndependent K x and LinearIndependent K (fun i => B (j i) (x i))",
+   "hypotheses": "V,W are vector spaces over a field K; B:J\u2192V\u2192\u2097[K]W; \u2200 proper S\u2282W, \u2203 j x, B j x\u2209S; \u03b4\u2264finrank K V; \u03b4\u2264finrank K W",
+   "name": "RectangularH3.Four.Paired.select_columns"
+  },
+  {
+   "conclusion": "\u2203 j:Fin \u03b4\u2192J and K-linearly independent x:Fin \u03b4\u2192V such that \u2200 u r, A u + \u2211 i,r i \u2022 B (j i) (x i)=0 implies u=0 and r=0",
+   "hypotheses": "finite J; A:U\u2192\u2097[K]W injective, B:J\u2192V\u2192\u2097[K]W, C:W\u2192\u2097[K]Z; C.comp A surjective; \u2200 w\u2208ker C, \u2203 x:J\u2192V with (\u2211 i, B i (x i))=w; \u03b4\u2264finrank K V and \u03b4\u2264finrank K (W \u29f8 LinearMap.range A)",
+   "name": "RectangularH3.Four.Paired.extend"
+  }
+ ]
+}

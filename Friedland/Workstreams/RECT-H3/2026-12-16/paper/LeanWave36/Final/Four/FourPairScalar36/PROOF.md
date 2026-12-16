@@ -1,0 +1,5 @@
+# Scalar interpolation for repeated labels
+
+Write P=∏(T−aᵢ) and A=P(0), with all aᵢ distinct, nonzero and different from 1/w. The polynomial H=P(1−wT) has constant term A and coefficient −w at r+1. Given p vanishing at every aᵢ and 1/w and of degree at most r+1, subtract H times p(0)/A. The remainder has r+2 distinct zeros including 0. For degree at most r+2 subtract H times the affine polynomial with the same constant p(0)/A and linear coefficient −[T^(r+2)]p/w. The top coefficients cancel; apply the same root bound. This works for r=0.
+
+The window polynomial band reads the sampled test exactly, and within the window its coefficients are the prescribed row pairings. A common slope at a designated pair is represented by the same variable, not by two independently moved variables. The rank condition on the sampled rows is polynomial in those shared variables, including the mandatory terminal tests. Intersect its nonempty open with the simple-nonzero regular-node condition and apply the existing H-direction gate. Neither an injectivity condition on all batch slopes nor a prior nonzero condition on the original batch slopes is needed.

@@ -1,0 +1,25 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "SpanAt 4 b c",
+   "hypotheses": "Strict 4 b c",
+   "name": "RectangularH3.Four.all_four"
+  },
+  {
+   "conclusion": "(\u2200 {a b c}, Strict a b c \u2192 p a b c \u2192 SpanAt a b c) \u2194 (\u2200 {a b c}, Strict a b c \u2192 5\u2264a \u2192 p a b c \u2192 SpanAt a b c)",
+   "hypotheses": "p : \u2115 \u2192 \u2115 \u2192 \u2115 \u2192 Prop",
+   "name": "RectangularH3.Four.field_iff"
+  },
+  {
+   "conclusion": "(\u2200 {a b c}, Strict a b c \u2192 a\u226412 \u2192 SpanAt a b c) \u2194 (\u2200 {a b c}, Strict a b c \u2192 5\u2264a \u2192 a\u226412 \u2192 SpanAt a b c)",
+   "hypotheses": "none",
+   "name": "RectangularH3.Four.firstAxes_iff"
+  },
+  {
+   "conclusion": "H3Exact \u2194 \u2200 a b c, Strict a b c \u2192 5\u2264a \u2192 GridSpan a b c (expected a b c)",
+   "hypotheses": "none",
+   "name": "RectangularH3.Four.remaining_exact"
+  }
+ ]
+}

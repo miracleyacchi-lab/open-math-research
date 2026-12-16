@@ -1,0 +1,11 @@
+command lean -M4600 -j1 -DwarningAsError=true --root=. -o Early36Wing.olean Early36Wing.lean
+headroom_kB 5026956
+'RectangularH3.Middle36.WingJoin.valid_after18' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Middle36.WingJoin.filter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Middle36.WingJoin.reduce_wing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Middle36.WingJoin.current_of_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Middle36.WingJoin.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+("retained after18 keys", 56)
+("newly covered after18 keys", [])
+("short: check true?", [false, false, false, false])
+exit 0 seconds 25.89 rss_KiB 3106348
