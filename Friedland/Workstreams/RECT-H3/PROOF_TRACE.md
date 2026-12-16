@@ -1176,3 +1176,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave55: FORTYEIGHT Lean routing and exact-rational correction
 
 [Lean routing and exact program replay](2026-12-17/LeanWave55/README.md). Corrects the old Python exactness claim: whole Fraction rerun retains all three sets of terminal labels and interval coverage. Separately, the Lean routing and numerical wide conditions have individual kernel replay receipts. Geometric exits and full H3 remain open.
+
+
+### LeanWave56: paper-to-geometry components
+
+[Verified components, auxiliary seed, and submission notes](2026-12-17/LeanWave56/README.md). The algebraic dominance test and compatible-coordinate two-owner frame passed ordinary Lean. The SMALL_SEAM seed has a separate finite-field certificate. Full H3 remains open.

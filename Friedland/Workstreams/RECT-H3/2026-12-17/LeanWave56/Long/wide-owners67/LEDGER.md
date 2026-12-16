@@ -1,0 +1,3 @@
+* M / Lean compilation: Frame.onto and Frame.tangent in adapted two-owner coordinates, for all exception labels simultaneously. Both use the same pair of owner matrices across all first, second and third arm velocities.
+* C: Lean compilation with warnings as errors, axiom output and peak memory in WideOwners67.log. No measurement is used to justify a mathematical statement.
+* O: Fixed-label lifts, basis transport, remaining width cases, the exterior-label argument and grid connection are not certified by this packet. Separate kernel replay, dependency-wide audit and official checker status are not claimed.

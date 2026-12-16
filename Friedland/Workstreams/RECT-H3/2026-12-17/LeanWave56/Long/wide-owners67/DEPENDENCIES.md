@@ -1,0 +1,4 @@
+* Paper context: miracleyacchi-lab/open-math-research, Friedland/Workstreams/RECT-H3/2026-12-16/fortyeight-and-hall-windows/FORTYEIGHT.md §1.3 at 58927f725f961e631b70391e5c009c50cb93fe14.
+* The exceptional restrictions with the extra ordinary-group restriction removed are explained by 2026-12-15/bounded-gale-closure-and-extended-negative-routing/MULTICAST.md §4 at the integrated paper commit 406860f29b06ae98dba887dbedf753496ea0803d. The present lemma needs neither its geometric dimension estimate nor a numerical comparison.
+* No project Lean imports. Direct Mathlib source hashes are in INPUT_SHA256, with paths relative to Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. Lean 4.33.1.
+* The arithmetic Route65.wide_of_leaf and the terminal geometry are logically separate. No Python-generated inequality or external oracle is used here.

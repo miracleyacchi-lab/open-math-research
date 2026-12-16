@@ -1,0 +1,12 @@
+{
+  "namespace": "RectangularH3.FortyEight.Wide67.Frame",
+  "assumptions": [
+    "K a field, A,B,J types, X:J→A and Y:J→B injective",
+    "U,S predicates on A with disjoint support, both false on X(J); V,T on B analogously false on Y(J)",
+    "l,r:J→K nonzero at every j; l(i)r(j)-r(i)l(j) nonzero whenever i≠j",
+    "P:J→A→K and Q:J→B→K, P(j,X(j))=Q(j,Y(j))=0 for every j"
+  ],
+  "onto": "There are F,G:A→B→K killing their respective masks and all exceptional radial entries; l(j)F(i,Y(j))+r(j)G(i,Y(j))=P(j,i), l(j)F(X(j),k)+r(j)G(X(j),k)=Q(j,k) for every j,i,k.",
+  "tangent": "With finite A,B,J there are such admissible F,G whose summed slice contractions equal Σ_j(Σ_i u(j,i)P(j,i)+Σ_k v(j,k)Q(j,k)) for every u,v and every two third-velocity lists d,e.",
+  "scope": "Projected coordinate exceptional arm step only; not complete GridSpan or largeFirst."
+}
