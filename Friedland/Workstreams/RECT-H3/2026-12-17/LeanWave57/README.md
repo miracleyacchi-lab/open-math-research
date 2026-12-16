@@ -1,0 +1,5 @@
+# SMALL_SEAM: verified modular-to-complex determinant bridge
+
+`PaperSmallSlotLift62` checks the actual algebraic implication over the declared matrix indices: a right inverse for the base matrix modulo 1009, identical upper rows, and a right inverse for the 10-dimensional quotient block imply a nonzero determinant of the original integer matrix over the complex numbers. It uses a block triangular product and the existing exact modular lift. Lean compilation passed with only the standard three axioms; independent replay is not asserted.
+
+The packed literals were generated deterministically from the [Wave56 finite-field certificate](../LeanWave56/SixRowsAuxiliaryC/six-slot-seed56). To reproduce them, put Wave56's replay.py alongside pack_for_lean.py and give it Wave56's certificate.json. A byte check reproduced the stored draft. The packed numerical propositions are not yet checked by Lean and are not inserted as assumptions in an asserted regional theorem. Use the separate data, numerical checker, and verified algebraic rule, then the moving-chart and rank argument. This does not itself close SIX §2 or H3.

@@ -5864,3 +5864,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave56: paper-to-geometry components
 
 [Verified components, auxiliary seed, and submission notes](Workstreams/RECT-H3/2026-12-17/LeanWave56/README.md). The algebraic dominance test and compatible-coordinate two-owner frame passed ordinary Lean. The SMALL_SEAM seed has a separate finite-field certificate. Full H3 remains open.
+
+
+### LeanWave57: checked SMALL_SEAM quotient determinant reduction
+
+[Lean source, log, and separated packed inputs](Workstreams/RECT-H3/2026-12-17/LeanWave57/README.md). The modular base inverse and projected inverse imply the complex determinant witness by a checked block-matrix argument. Lean verification of the concrete numerical data and the geometry remain open.
