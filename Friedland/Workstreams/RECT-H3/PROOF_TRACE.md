@@ -1022,3 +1022,6 @@ Typed atlas-to-target theorem and independently replayed strict infinite gain ar
 [Wide arbitrary q and nonzero remainders](2026-12-16/paper/LeanWave32/Late/Wide/AllQ/README.md). Actual SpanAt under the stated arithmetic hypotheses, not a full wide-field discharge.
 
 [Independent replay scopes](2026-12-16/paper/LeanWave32/Verification/README.md).
+
+First-axis-four independent replays: LeanWave32/Terminal/Four/FourPairJetReplay32.
+Latest directed-selector reduction: LeanWave32/Terminal/Long/ExactDirected/DoubleResidual31.lean.

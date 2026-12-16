@@ -5640,3 +5640,6 @@ All numeric-only and unverified geometric residuals remain separate.
 - Actual wide contact: arbitrary positive q in the exact density rays q(a−2)∣b, qE=(q+1)b; also the remainder theorem b<E≤2b, (a−2)∣(E−b), (b mod (E−b))(a−2+c)≤⌊b/(E−b)⌋σ. The Lean endpoint is SpanAt at critical rank. Six modules compiled; independent replay scope is logged.
 
 - Independent replay supplements for named short-radix, short terminal, cross-profile and derivative modules are recorded in LeanWave32/Verification. No additional short H3 literal closure claimed by these replays.
+
+- First-axis four: independent replay passes the shared-velocity Jet and Collision endpoints; the actual paired conormal zero-test remains conditional.
+- Compiled `official_target_iff_directed31` transfers the improved directed selector to the exact official residual. Retained narrow/near/long and small obligations are not asserted proved.
