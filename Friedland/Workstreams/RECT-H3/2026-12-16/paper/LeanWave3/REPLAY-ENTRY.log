@@ -1,0 +1,10 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Located 111 wave 3 Lean sources; materialized pinned certificate literals.
+CHECK BalancedEdges
+'RectangularH3.ShortEdges.edge_loopless' depends on axioms: [propext, Quot.sound]
+'RectangularH3.ShortEdges.balanced_edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BalancedEdges: 1585.5 MiB peak RSS; 4.43s
+CHECK BalancedParts
+'RectangularH3.ShortEdges.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BalancedParts: 1643.0 MiB peak RSS; 6.81s
+PASS 2 modules, 3 reported axiom audits, max 1643.0 MiB peak RSS.

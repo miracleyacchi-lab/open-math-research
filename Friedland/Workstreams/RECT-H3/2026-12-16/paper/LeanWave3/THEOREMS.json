@@ -1,0 +1,38 @@
+{
+  "official_target": "RectangularH3.H3Exact",
+  "unconditional_H3Exact_completed": false,
+  "new_closed_ranges": [
+    {
+      "source": "RectangularH3.ShortJoint.diagonal_all",
+      "range": "a,b>=3; c=a+b-2",
+      "conclusion": "GridSpan at expected rank"
+    },
+    {
+      "source": "RectangularH3.grid_through_seven",
+      "range": "Strict a b c; b<=7",
+      "count": 135
+    },
+    {
+      "source": "RectangularH3.Binary.all_grid_4_8, all_grid_5_8, all_grid_6_8",
+      "range": "Strict a b c; b=8; 4<=a<=6",
+      "count": 57
+    },
+    {
+      "source": "RectangularH3.Packing.normal_two_even_grid",
+      "range": "Strict a b c; E=L+2; even(a+b); b>=a+4; b!=3a-2",
+      "conclusion": "GridSpan at expected rank"
+    }
+  ],
+  "new_small_formats_since_last_wave": 133,
+  "remaining_equivalence": "RectangularH3.exact_iff_needsAfterPencils",
+  "extra_checked_components": [
+    "joint_moment_detector",
+    "stopped_linear_cross_minors",
+    "grid_of_placements",
+    "balanced_edge_count",
+    "pairing",
+    "joint_detector_of_card",
+    "grid_of_primary",
+    "canonical_gate"
+  ]
+}
