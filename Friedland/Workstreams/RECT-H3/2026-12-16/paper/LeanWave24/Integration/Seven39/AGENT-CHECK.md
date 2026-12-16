@@ -1,0 +1,3 @@
+# Checked odd-width route and kernel receipts
+
+The exact ShortSevenOddBand source was compiled warning-as-error, with only propext, Classical.choice and Quot.sound for seven_odd_gap_one, short_first_le_seven_off_even_tail and short_first_le_seven_iff_seed70. Its original checked byte digest was 10f2333493729da204a585e266026b96ff8f030ff8bc6f1dcc7a4b970c411c69. The standalone literal endpoint Seven39Orbit.lean was compiled in the split project with the same standard axioms; the independent arithmetic replay is separately recorded. Do not conflate a replay of the arithmetic module with independent replay of the entire endpoint.

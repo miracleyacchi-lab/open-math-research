@@ -1,0 +1,8 @@
+{
+ "namespace": "RectangularH3.OneSided.Many",
+ "theorems": {
+  "Fifth.fifth_gap_early": "\u2200 b : \u2115, 19\u2264b \u2192 (b%7=0 \u2228 b%7=1 \u2228 b%7=2 \u2228 (b%7=6 \u2227 b\u226020)) \u2192 GridSpan 4 b (b+7) (expected 4 b (b+7))",
+  "TailPlus.Top.top_residue": "\u2200 b m : \u2115, 2\u2264m \u2192 b%(m+2)=m+1 \u2192 (Even m \u2228 m\u22642*(b/(m+2))) \u2192 m*(m+4)<2*b+m+4 \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+  "TailPlus.Top.top_room_or": "\u2200 {m n : \u2115}, m*(m+4)<2*((m+2)*n+m+1)+m+4 \u2192 m\u22642*n \u2228 m=2*n+1"
+ }
+}

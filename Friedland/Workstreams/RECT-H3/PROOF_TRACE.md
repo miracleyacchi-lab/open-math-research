@@ -920,3 +920,9 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 [Checked source and exact scopes](2026-12-16/paper/LeanWave23/README.md). Integrates the three prior short literals; closes strict first-axis-4 gap six and even first-axis-10 gap four; adds the eight-head catalog, Fano powers, and 21 suffix-cropped middle-lower tangent proofs (150→129). The cyclic block witnesses distinguish exact arithmetic, mathematical implication and remaining Lean bridges. No previous content is replaced.
 
 [Final terminal receipts](2026-12-16/paper/LeanWave23/TerminalAddendum/README.md): (9,25,28;105), (12,12,18;65), and their exact short-roster reductions. The earlier arithmetic checkpoints are preserved.
+
+### Lean Wave 24
+
+[Proof scopes and replay](2026-12-16/paper/LeanWave24/README.md). The symmetric (7,39,40) route now proves literal GridSpan and the odd-width gap-one band. A reusable cyclic multislot bridge checks simultaneous blocks. A8+ branches support the exact combined Fano/finite catalog; first-axis-4 and first-axis-10 residual clauses advance. Check final receipts for each individual terminal.
+
+[Final global terminals](2026-12-16/paper/LeanWave24/Addendum/README.md): (7,70,72;240), (9,63,65;273), (9,85,88;374), and (10,29,35;141). All strict short first axes 4–7 and the specified odd-width bands are closed. The formal small/middle/large remainder is not empty.

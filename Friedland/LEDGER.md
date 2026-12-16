@@ -5529,3 +5529,12 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Lean:** eight-head Steiner catalog 13/19/25/37/43/49/55/61 and unbounded Fano products; exact catalog residual interface. **M+C:** shared-exponent block proof and modular certificates, with explicit Lean terminal gaps.
 - **Open:** unconditional official H3 and official checker verification. See [source, verification scopes and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave23/README.md).
 - **Wave 23 final terminals:** (9,25,28;105) and (12,12,18;65) now pass Lean. Exact roster updates 8→7 at a=9 and 69→68 at a=12. The latter closes even widths at c=b+6; the a=9 odd-width gap-three class reduces to (9,85,88). [Final receipts](Workstreams/RECT-H3/2026-12-16/paper/LeanWave23/TerminalAddendum/README.md).
+
+### 2026-12-16 — Rectangular H3 Lean Wave 24
+
+- **Lean:** actual GridSpan (7,39,40;130) via an 84×86 modular right inverse and cyclic Vandermonde gluing; exact official reduction removes ShortSeed39. All odd widths at first-axis 7 gap one are proved; short first axes ≤7 reduce to the single (7,70,72) seed.
+- **Lean:** generic multislot cyclic bridge, prime/primitive roots, and field-level reconstructed prototypes for (7,70,72), (9,63,65), and (9,85,88). The final receipt distinguishes prototype checks from global terminal theorems.
+- **Lean:** exact combined finite/Fano residual, first-axis-4 fifth-gap early scope, and first-axis-10 odd gap-six initial interval, with its exact one-seed remainder.
+- **Open:** unconditional official H3 and acceptance. See [proof scopes and verification](Workstreams/RECT-H3/2026-12-16/paper/LeanWave24/README.md).
+- **Mixed design and coupled-strip theorems:** real GridSpan for admissible heads 7^i·13^j with a complete checked arithmetic selector, and a genuine three-cell coupling at the original budget for both residue classes ≤2.
+- **Global terminal supplement:** literal (7,70,72;240), (9,63,65;273) and (9,85,88;374) now pass Lean, closing all strict short first axes 4–7 and both odd-width first-axis-9 gap bands. The exact a=9 short list goes 7→5. Literal (10,29,35;141) passes too, closing the first-axis-10 odd gap-six band. [Final receipts](Workstreams/RECT-H3/2026-12-16/paper/LeanWave24/Addendum/README.md).
