@@ -1,0 +1,105 @@
+name: Square H2 preserve accepted groups source preflight
+on:
+  push:
+    branches: [friedland-square-h2-weight-micro-20261215]
+    paths: ['.github/workflows/friedland-square-h2-preserved-source-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: miracleyacchi-lab/open-math-research
+          ref: 7c31a2c8a517fbb62efb6c030bdbc52f3ca6d081
+          path: candidate
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49735074800
+          name: square-h2-final-source-preflight-1
+          path: ${{ runner.temp }}/old-source
+      - name: Regenerate the full pinned 61-case source closure only
+        shell: bash
+        run: |
+          set -euo pipefail
+          FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
+          PIN="$PWD/candidate/Friedland/Lean/H2Integration/records/integration/frontier_checked_source_pins_20261216_2020JST.tsv"
+          echo "4eb8b9235f62ba6e2f5f92c9a55baf6eff446ffe80b7f357a4edb768911203a6  $PIN" | sha256sum -c -
+          echo "2edbb64bd381dbd9c11f6cd322e3afdd3c925338489dc4314e90ca7e0ba6b85c  $FIN/oom_interval_recovery_v10.py" | sha256sum -c -
+          python3 -m venv "$RUNNER_TEMP/h2-python"
+          PY="$RUNNER_TEMP/h2-python/bin/python"
+          "$PY" -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.5.5
+          "$PY" -c 'import numpy; assert numpy.__version__ == "2.5.5"'
+          mkdir -p "$RUNNER_TEMP/source-evidence"
+          # SOURCE PREPARATION ONLY: deliberately omit --check; no accepted proof is rebuilt.
+          timeout --kill-after=15s 3000 "$PY" -B "$FIN/oom_interval_recovery_v10.py" . "$RUNNER_TEMP/source-recovery" --finish 2>&1 | tee "$RUNNER_TEMP/source-evidence/generate.log"
+      - name: Match all audited frontier source pins and exact endpoint sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/source-recovery" "$PWD/candidate/Friedland/Lean/H2Integration/records/integration/frontier_checked_source_pins_20261216_2020JST.tsv" "$RUNNER_TEMP/source-evidence" <<'PY'
+          import hashlib,json,pathlib,sys
+          root,pins,out=map(pathlib.Path,sys.argv[1:])
+          r=json.loads((root/"receipt.json").read_text())
+          lines=[line.split("\t") for line in pins.read_text().splitlines()]
+          expected=dict(lines)
+          assert len(lines)==len(expected)==8608
+          assert r["finish_requested"] and r["source_ready"] and not r["endpoint_kernel_accepted"]
+          assert len(r["case_modules"])==60 and len(r["targets"])==60
+          assert not r["checked"] and not r["reused"] and not r["failures"]
+          mismatches=[(m,s,r["closure"].get(m)) for m,s in expected.items() if r["closure"].get(m)!=s]
+          assert not mismatches,mismatches[:10]
+          import re,os
+          old_path=pathlib.Path(os.environ["RUNNER_TEMP"])/"old-source/source_receipt.json"
+          assert hashlib.sha256(old_path.read_bytes()).hexdigest()=="b31ab1583b502fb39f70288f9f5db421e000f9a629915dafd8c1c3e0756f52df"
+          old=json.loads(old_path.read_text())
+          preserve={"13_258","13_153","20_21","18_21","10_76","11_23","16_20","14_22","14_23"}
+          roots={old["case_modules"][k]:old["split_cases"][k]["original"] for k in preserve}
+          removed={m for m in old["closure"] if any(re.match(re.escape(n)+r"Part",m) for n in roots)}
+          assert len(removed)==567
+          projection={m:roots.get(m,h) for m,h in old["closure"].items() if m not in removed}
+          assert len(projection)==15032
+          assert projection==r["closure"],"unexpected source change outside nine preserved groups"
+          assert r["case_modules"]==old["case_modules"]
+          assert not preserve.intersection(r["split_cases"])
+          assert {k:v for k,v in old["split_cases"].items() if k not in preserve}==r["split_cases"]
+          endpoint={"SquareAssembly":"b368ee0783312ae8004a3e822b62a552b561c57a",
+                    "ReviewSquare":"442e7ec455c769be0e5c46434deb250ba52b5e81"}
+          for name,blob in endpoint.items():
+              data=(root/"project"/(name+".lean")).read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==blob
+              assert r["closure"][name]==hashlib.sha256(data).hexdigest()
+          summary={"status":"FULL_SOURCE_PREFLIGHT_ONLY","cases":61,"matching_checked_frontier_source_pins":len(expected),
+                   "closure_modules":len(r["closure"]),"endpoint_blobs":endpoint,
+                   "preserved_original_groups":sorted(preserve),"removed_unneeded_split_modules":len(removed),
+                   "kernel_checked":False,"official_submission_ready":False}
+          (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          (out/"source_receipt.json").write_text(json.dumps(r,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          PY
+      - name: Preserve receipt if source generation or pin check fails
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/source-evidence"
+          if test -f "$RUNNER_TEMP/source-recovery/receipt.json"; then
+            cp "$RUNNER_TEMP/source-recovery/receipt.json" "$RUNNER_TEMP/source-evidence/source_receipt.json"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-preserved-source-preflight-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-evidence/
+          if-no-files-found: error
+          retention-days: 30
