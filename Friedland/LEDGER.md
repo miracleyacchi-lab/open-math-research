@@ -5659,3 +5659,6 @@ All numeric-only and unverified geometric residuals remain separate.
 - Independently replayed wide strict family a=m+2, p=(m+1)t−m, k=(t+m)i+1, b=tk, c=p(ti+1), m,t≥2, i≥1. The specialization a=13,b=60i+4,c=148i+37,i≥9 has E>3b and is outside the old 2R/3R divisor gates for both b and c. Genuine SpanAt, not just a scalar gain.
 - Supplemented the common-data gauge, plateau normalization, independent crossed-pair components and compact short proof-source regeneration. No new short literal closure is claimed.
 - `wide_four` is now Lean-checked at the original target on the whole strict infinite branch 13≤a≤24, 65≤b, L<c, 3b<E and b∣4R, with no assumed chart/rank premise. The union b∣3R or b∣4R is proved at SpanAt; not the full wide field.
+
+- Independent 17-module sheared terminal: `long_all32` accepts q≤a or 3∣q with both budgets; infinite separation `long_gain32` proves actual GridSpan on (6k+5,16k+16,26k+21), k≥0, while Certified31 fails. ExactModulo formalizes the earlier Long31 criterion at the official rank.
+- Bidirectional prices, same-rank transfer, and actual (14,15,114;170) endpoint are Lean checked. QuotaRoute32 proves owner sizes on its three long-axis ranges, not the remaining mixed-incidence theorem.
