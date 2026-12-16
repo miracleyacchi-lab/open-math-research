@@ -5710,3 +5710,9 @@ All numeric-only and unverified geometric residuals remain separate.
 
 - Actual Paired (4,10,20;25) GridSpan is kernel-checked, closing all strict a=4,b≤11 and all b≤15 except (12,18),(13,26). The witness uses four exact right-inverse proof slices over GF(3).
 - Three additional sheared head/strip modules check the rounded building blocks. The full residue selector is not claimed by this entry.
+
+- Lean checks the unbounded third-axis c∣3R or c∣4R result for every Strict a≥13, without upper a, numerator or aspect restrictions and without a b cutoff. Low-a anchor records are separate. Independent half-rate replay passes.
+- The earlier t=3 Paired ray extends to every odd t=2s+3 and j≥1, with b=t((t+2)(2j)+1), c=(6s+7)(2tj+1), on the original GridSpan. All seven first Paired endpoint modules independently replay. Separate-slope construction retains its explicit test assumptions.
+- The (18,20,26) arithmetic blocks pass 18/18; the actual endpoint and removal from the 57-key early roster remain independent checks at this snapshot.
+
+- `denominator_le_four` now proves actual GridSpan for every Strict triple and any 1≤q≤4 with c∣qR. Includes a=4..12, no added size or aspect assumption.

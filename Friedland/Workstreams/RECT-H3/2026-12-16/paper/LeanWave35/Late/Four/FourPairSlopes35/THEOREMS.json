@@ -1,0 +1,35 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "The regular restriction of chosen H t is Deletable under plane",
+   "hypotheses": "H : PairData k l m D \u03b4; t : Fin (m-\u03b4) \u2192 \u2102 injective and nowhere zero",
+   "name": "RectangularH3.Four.Jet.chosen_delete"
+  },
+  {
+   "conclusion": "The row at H.marker p annihilates all regular chosen columns as a weighted sum",
+   "hypotheses": "H : PairData k l m D \u03b4; t injective; p : Fin D",
+   "name": "RectangularH3.Four.Jet.chosen_moments"
+  },
+  {
+   "conclusion": "There are common injective slopes v:J\u2192\u2102 and u:K\u2192\u2102 preserving both tests at their respective middle and third lists",
+   "hypotheses": "Finite J,S,K,P; finite dimensional C over \u2102; fixed \u03c4:S\u2192J and p,r,w; DetectH and DetectG with possibly different initial t,T,Y,Z,W,R lists and no initial injectivity assumptions",
+   "name": "RectangularH3.Four.Jet.slopes_meet"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (2*m+1)",
+   "hypotheses": "Finite J,S,K,P; |P|=b, |J|+|S|=m, |K|=m+1; \u03c4:S\u2192J injective; \u03c0 idempotent; regular middle labels on \u03c0 for both trials; Deletable in H and Total opposite list in G; DetectH and DetectG at their own arbitrary slope, middle and third lists",
+   "name": "RectangularH3.Four.Jet.separate_grid"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (2*m+1)",
+   "hypotheses": "H : PairData k l m D \u03b4; \u03c4:Fin \u03b4\u2192Fin(m-\u03b4) injective; b=k+D+1; GoalH H \u03c4 c and GoalG H \u03c4 c",
+   "name": "RectangularH3.Four.Jet.directed"
+  },
+  {
+   "conclusion": "For every Strict 4 b c, GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "For every H:PairData k l m D \u03b4, some injective \u03c4 realizes GoalH H \u03c4 (m+1+l); for every such H satisfying (k+1)*(l+1)+\u03b4\u2264(D+3)*(m+1), every injective \u03c4 realizes GoalG H \u03c4 (m+1+l)",
+   "name": "RectangularH3.Four.Jet.four_separate"
+  }
+ ]
+}
