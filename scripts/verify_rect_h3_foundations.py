@@ -10,7 +10,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "ResearchVerification.Friedland.RectH3"
-MODULES = ("ExactTarget", "TangentBridge", "CertificateBridge", "PrimeTrace", "Smoke")
+MODULES = ("ExactTarget", "TangentBridge", "CertificateBridge", "PrimeTrace", "Smoke",
+           "PlateauProjection", "PaperAssembly")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 def run(cmd, out):
@@ -25,13 +26,15 @@ def run(cmd, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--module", action="append", choices=MODULES,
+                    help="focused module; omit for full seven-module check")
     out = ap.parse_args().output.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    report = {"scope": "partial foundations only", "commit": subprocess.check_output(
+    report = {"scope": "partial H3 proof modules only", "selected": args.module or list(MODULES), "commit": subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), "modules": {}}
     report_file = out / "report.json"
     try:
-        for name in MODULES:
+        for name in (args.module or MODULES):
             module = PREFIX + "." + name
             source = ROOT / Path(*module.split(".")).with_suffix(".lean")
             raw = source.read_bytes()

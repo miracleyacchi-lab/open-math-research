@@ -38,8 +38,12 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
+      - name: Confirm exact prior verified Lean sources
+        run: |
+          grep 'ResearchVerification/Friedland/RectH3/' Friedland/Workstreams/RECT-H3/2026-12-16/lean-foundations/SHA256SUMS | sha256sum -c -
       - name: Scoped compile, kernel recheck, and axiom audit
-        run: python3 scripts/verify_rect_h3_foundations.py --output "$RUNNER_TEMP/rect-h3-foundations"
+        run: |
+          python3 scripts/verify_rect_h3_foundations.py --output "$RUNNER_TEMP/rect-h3-foundations" --module PlateauProjection --module PaperAssembly
       - uses: actions/upload-artifact@v4
         if: always()
         with:
