@@ -1058,3 +1058,7 @@ Sheared exact target adapter: LeanWave33/Final/Long/ShearedTarget.
 [Exact economic target reduction](2026-12-16/paper/LeanWave34/Economic/README.md).
 
 [Additional Wave 34 checks](2026-12-16/paper/LeanWave34/Final/README.md).
+
+[Latest short certificate and four-axis chart checkpoint](2026-12-16/paper/LeanWave34/Checkpoint/README.md).
+
+Unbounded half_third and combined third_through_four: LeanWave34/Checkpoint/Wide.

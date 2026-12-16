@@ -5701,3 +5701,7 @@ All numeric-only and unverified geometric residuals remain separate.
 - Six checked local shear debt modules preserve actual owner/column geometry; the other-residue terminal is not completed.
 
 - Independently replayed StarField32 and SymmetricPlanes31. The latter proves simultaneous symmetric projected-plane selection under its size hypotheses and does not eliminate the remaining mixed incidence.
+
+- Latest checked short block checkpoint is 80/87 for (12,89,95); seven degrees and the terminal still remain. FourPairFlat35 verifies actual radial charts under zero twin slopes, without claiming full detection.
+
+- Unbounded half_third: for every Strict format, c∣2R suffices for actual GridSpan, with no axis cutoff. For 13≤a≤24, third_through_four additionally certifies the c∣3R or c∣4R cases with b≥a.

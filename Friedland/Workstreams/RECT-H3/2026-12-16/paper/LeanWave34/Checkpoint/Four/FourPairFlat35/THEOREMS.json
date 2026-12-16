@@ -1,0 +1,30 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "initial d is injective",
+   "hypotheses": "d : Labels p s \u2243 Fin M",
+   "name": "RectangularH3.Four.PairedChart.initial_injective"
+  },
+  {
+   "conclusion": "Locked (flat d) (piv e) (middle0 e d (flat d))",
+   "hypotheses": "e : Middle p s \u2243 P; d : Labels p s \u2243 Fin M; P finite",
+   "name": "RectangularH3.Four.PairedChart.locked_flat"
+  },
+  {
+   "conclusion": "The corresponding lifted locked test with fixed flat slopes is generic in the projection parameters",
+   "hypotheses": "e : Middle p s \u2243 P; d : Labels p s \u2243 Fin M; P finite",
+   "name": "RectangularH3.Four.PairedChart.locked_flat_open"
+  },
+  {
+   "conclusion": "There is u : Labels (k+1-\u03b4) (D-1) \u2243 Fin (m-\u03b4) such that flat u (\u03c4 j)=0 for all j",
+   "hypotheses": "H : PairData k l m D \u03b4; \u03c4 : Fin \u03b4 \u2192 Fin (m-\u03b4) injective",
+   "name": "RectangularH3.Four.PairedChart.arrange"
+  },
+  {
+   "conclusion": "\u2203 t Q Y, (\u2200 j,t (\u03c4 j)=0) \u2227 A Q \u2227 Presents t Q Y \u2227 \u2203 \u03c0,Locked t \u03c0 Y",
+   "hypotheses": "H : PairData k l m D \u03b4; \u03c4 : Fin \u03b4 \u2192 Fin (m-\u03b4) injective; A : Projection H.Seat (k+1-\u03b4) \u2192 Prop generic on project q",
+   "name": "RectangularH3.Four.PairedChart.radial_regular"
+  }
+ ]
+}
