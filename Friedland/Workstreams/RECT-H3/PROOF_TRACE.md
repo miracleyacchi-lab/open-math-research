@@ -1191,3 +1191,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave58: checked same-quotient and label bridges
 
 [Lean sources and logs](2026-12-17/LeanWave58/README.md). Two successive CENTERED quotient steps and the LINEAR_NEAR reserve/matching bridge now compile with explicit inputs. The original geometric input construction and full H3 remain open.
+
+
+### LeanWave59: checked SIX small-seam seed
+
+[Lean sources and logs](2026-12-17/LeanWave59/README.md). Packed kernel checks and their lift to the literal complex matrices prove the fixed base determinant and all 26 transverse determinants nonzero. The common deformation, small-seam terminal, and full H3 remain open.
