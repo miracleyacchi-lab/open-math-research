@@ -1009,3 +1009,5 @@ small-deficit contact under its arithmetic conditions.
 The exact 2+3 short remainder is checked in LeanWave31/Late/Short/TwelveExactThree. Compressed-pencil replay scope: LeanWave31/Late/Long-DoublePieces; not the terminal assembly.
 
 Wave31 follow-up: `LeanWave31/VerifiedFollowup/EarlyAxis13` closes the a=13 early strip at b≤64; `SingleWord` checks two common-word lemmas, not the asymptotic result.
+
+Wave31 terminal: `LeanWave31/LongGate/Long31.lean` and `DoubleSelector31.lean`; 13/13 independent replays. Quotient eligibility still required.

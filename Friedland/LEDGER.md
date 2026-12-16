@@ -5628,3 +5628,5 @@ All numeric-only and unverified geometric residuals remain separate.
 - Lean checked exact short residual: five literal triples, namely a=10 at (b,c−b)=(133,3),(154,1) and a=12 at (89,6),(120,4),(139,2). Eight compressed-pencil subassemblies have independent kernel replay; final assembly is not claimed here.
 
 - Wave31 follow-up: `thirteen_early_grid` is checked for all 780 strict formats a=13, 13≤b≤64, b<c≤b+15. A single polynomial-word construction and generic rank bounds are Lean checked; no large-first elimination claimed. See `Workstreams/RECT-H3/2026-12-16/paper/LeanWave31/VerifiedFollowup`.
+
+- Wave31 terminal `long_all31` is checked and independently replayed: for c>L at official r, 3≤q≤a≤b, 3ab≤3r+qL and cq≤3r suffice for actual GridSpan, without the old readiness or residue conditions. The existence of q over the entire strict domain and unconditional H3 are not asserted. See `Workstreams/RECT-H3/2026-12-16/paper/LeanWave31/LongGate`.
