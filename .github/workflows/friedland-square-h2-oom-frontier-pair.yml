@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: miracleyacchi-lab/open-math-research
-          ref: 44dbddf41eb36a4b12e120194613c7eb440a88f5
+          ref: e381b433c8d925249ba8a3a6f4e22cf808f1852c
           path: candidate
           persist-credentials: false
       - uses: leanprover/lean-action@v1.7.1
@@ -134,6 +134,12 @@ jobs:
           run-id: 49707578007
           name: square-h2-oom-frontier-pair-${{ matrix.case }}-1
           path: ${{ runner.temp }}/partial_1322
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49718137438
+          name: square-h2-oom-frontier-pair-${{ matrix.case }}-1
+          path: ${{ runner.temp }}/partial_1403
       - name: Resume next-frontier target from original exact receipts
         shell: bash
         run: |
@@ -166,7 +172,7 @@ jobs:
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
           done
-          expected=54
+          expected=56
           if test "${{ matrix.case }}" = 18_26; then
             for d in latest_partial partial_2218 partial_2353; do
               test -f "$RUNNER_TEMP/$d/receipt.json"
@@ -180,11 +186,13 @@ jobs:
           args+=(--reuse-closure "$RUNNER_TEMP/partial_0212")
           test -f "$RUNNER_TEMP/partial_1322/receipt.json"
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1322")
+          test -f "$RUNNER_TEMP/partial_1403/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_1403")
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
           date -u +%FT%TZ > "$RUNNER_TEMP/check-start-utc"
-          timeout --kill-after=15s 1500 lake env "$PY" -B "$FIN/oom_interval_recovery_v4.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+          timeout --kill-after=15s 1500 lake env "$PY" -B "$FIN/oom_interval_recovery_v6.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
       - name: Preserve fresh objects, receipts and failure diagnostics
         if: always()
         shell: bash
