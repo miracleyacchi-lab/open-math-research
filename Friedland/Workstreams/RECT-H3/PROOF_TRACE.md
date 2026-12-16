@@ -1062,3 +1062,7 @@ Sheared exact target adapter: LeanWave33/Final/Long/ShearedTarget.
 [Latest short certificate and four-axis chart checkpoint](2026-12-16/paper/LeanWave34/Checkpoint/README.md).
 
 Unbounded half_third and combined third_through_four: LeanWave34/Checkpoint/Wide.
+
+### Lean Wave 35 checked progress
+
+[Actual first Paired endpoint and rounded strip geometry](2026-12-16/paper/LeanWave35/Results/README.md). The global H3 residual remains open.

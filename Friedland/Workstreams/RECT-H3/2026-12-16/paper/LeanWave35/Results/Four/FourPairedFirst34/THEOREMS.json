@@ -1,0 +1,35 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "(b,c) belongs to {(10,20),(12,18),(13,26)}",
+   "hypotheses": "natural b c k l m D \u03b4; b=k+D+1, m=b+D, c=m+1+l, D+3\u2264k, 0<\u03b4\u2264D, k*l=m*(D+2)+\u03b4, 2*\u03b4+l\u22643*D+3, b\u226415",
+   "name": "RectangularH3.Four.PairedArithmetic.first_deficits"
+  },
+  {
+   "conclusion": "Ternary.check Paired4_10_20.D 4 10 20 25 = true",
+   "hypotheses": "none",
+   "name": "RectangularH3.Ternary.Paired4_10_20.witnessCheck"
+  },
+  {
+   "conclusion": "GridSpan 4 10 20 (expected 4 10 20)",
+   "hypotheses": "none",
+   "name": "RectangularH3.Ternary.Paired4_10_20.exact_grid"
+  },
+  {
+   "conclusion": "(b,c) belongs to {(10,20),(12,18),(13,26)}",
+   "hypotheses": "Paired b c, b\u226415",
+   "name": "RectangularH3.Four.PairedArithmetic.first_paired"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "Strict 4 b c, b\u226411",
+   "name": "RectangularH3.Four.PairedArithmetic.through_eleven"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "Strict 4 b c, b\u226415, (b,c)\u2260(12,18), (b,c)\u2260(13,26)",
+   "name": "RectangularH3.Four.PairedArithmetic.small_except_two"
+  }
+ ]
+}

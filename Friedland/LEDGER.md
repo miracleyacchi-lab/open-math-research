@@ -5705,3 +5705,8 @@ All numeric-only and unverified geometric residuals remain separate.
 - Latest checked short block checkpoint is 80/87 for (12,89,95); seven degrees and the terminal still remain. FourPairFlat35 verifies actual radial charts under zero twin slopes, without claiming full detection.
 
 - Unbounded half_third: for every Strict format, c∣2R suffices for actual GridSpan, with no axis cutoff. For 13≤a≤24, third_through_four additionally certifies the c∣3R or c∣4R cases with b≥a.
+
+### Lean Wave 35
+
+- Actual Paired (4,10,20;25) GridSpan is kernel-checked, closing all strict a=4,b≤11 and all b≤15 except (12,18),(13,26). The witness uses four exact right-inverse proof slices over GF(3).
+- Three additional sheared head/strip modules check the rounded building blocks. The full residue selector is not claimed by this entry.

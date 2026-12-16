@@ -1,0 +1,25 @@
+import Paired4_10_20Data
+namespace RectangularH3.Ternary.Paired4_10_20
+open Binary (slot checkRange)
+set_option maxRecDepth 16384
+set_option maxHeartbeats 64000000
+set_option exponentiation.threshold 8192
+
+def row3 (j : Nat) := checkRange (fun k =>
+    accum (block D 4 10 20 3 j k) 25 == (2^(slot 10 20 3 j k), 0)) 20
+theorem row3_0 : row3 0=true := by rfl
+theorem row3_1 : row3 1=true := by rfl
+theorem row3_2 : row3 2=true := by rfl
+theorem row3_3 : row3 3=true := by rfl
+theorem row3_4 : row3 4=true := by rfl
+theorem row3_5 : row3 5=true := by rfl
+theorem row3_6 : row3 6=true := by rfl
+theorem row3_7 : row3 7=true := by rfl
+theorem row3_8 : row3 8=true := by rfl
+theorem row3_9 : row3 9=true := by rfl
+
+theorem plane3 : checkRange row3 10=true :=
+  (Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(Bool.and_eq_true_iff.mpr ⟨(rfl : checkRange row3 0=true),row3_0⟩),row3_1⟩),row3_2⟩),row3_3⟩),row3_4⟩),row3_5⟩),row3_6⟩),row3_7⟩),row3_8⟩),row3_9⟩)
+
+#print axioms plane3
+end RectangularH3.Ternary.Paired4_10_20
