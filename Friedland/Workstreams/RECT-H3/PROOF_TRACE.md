@@ -839,3 +839,13 @@ The [article PDF](2026-12-16/paper/RECT-H3.pdf) and [editable LaTeX](2026-12-16/
 - **O:** final GridSpan for both seven-row seeds, remaining near-gap residue classes, positive excess in the multi-neighbour proof, and the unconditional official H3 Lean theorem.
 
 Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave13). Source capsules, including drafts kept separately: [Friedland Lean archive, Wave13](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/LeanArchive/2026-12-16/Wave13).
+
+### Rectangular H3, Lean Wave 14 (2026-12-16)
+
+- **M/Lean:**  gives the first gap (4,b,b+3) at the expected rank for all b≥4. Both outstanding residues modulo 3 are closed by genuine tangent constructions. No enumeration.
+- **M/Lean:**  supplies prior routes and isolates two short a=7 seeds, the a=8 seed list, higher short-axis starts, and the remaining near and long cases. Finite candidate key bounds were proved for each fixed first axis. This is an equivalence, not an unconditional H3 proof.
+- **C/Lean:** 2 of nine short-axis a=8 seeds now have literal grid witnesses in Lean; other GF(2) checks remain distinct. At each open seven-row seed checked subsystems expanded; both full GridSpan theorems are open.
+- **M/Lean conditional:** the positive-excess budget gives literal GridSpan from the specific local receiver matrix witnesses, with simultaneous genuine perturbations and with exact lower-row/tilted-model linkage. The local combined rank witness stays open. The wide near-first integral pair routing is checked; earlier packet setup and its common geometric realization remain open.
+- **O:** official all-parameter Lean statement and official acceptance.
+
+[Lean Wave 14](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave14) and [source preservation](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/LeanArchive/2026-12-16/Wave14) include exact check status, replay and SHA256.
