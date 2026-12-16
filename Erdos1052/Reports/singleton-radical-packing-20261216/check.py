@@ -67,4 +67,31 @@ for _ in range(3000):
     assert sum(ki*h for ki,h in zip(k,H))*S*S>A*sum(isqrt(d*h*S*S) for d,h in zip(delta,H))**2
     c+=1
 print('harmonic packing regressions:',c)
+# Exact LTE and combined packet/5-resonance divisibility.
+def val(n,p):
+    s=0
+    while n%p==0:
+        n//=p;s+=1
+    return s
+c=0
+for H in range(1,2001):
+    z=val(2**H-1,5)
+    assert (z>0)==(H%4==0)
+    if z:
+        assert z==1+val(H//4,5) and 4*z<=H and H%(4*5**(z-1))==0
+        for d in P:
+            if H%(2*d)==0:
+                assert H%(4*d*5**(z-1))==0
+                c+=1
+print('5-adic tests:',2000,'combined packet payments:',c)
+# Factor degree dominance for any g0|qr and any tested positive t multiple of g0.
+c=0
+for q,r in combinations(P,2):
+    for g in (1,q,r,q*r):
+        phi=prod(x-1 for x in (q,r) if g%x==0)
+        for z in range(1,20):
+            t=g*z
+            assert Fraction(t*phi,g)>Fraction(t+1,4)
+            c+=1
+print('degree dominance controls:',c)
 print('PASS (finite regressions and exhaustive small residue table, not UPN witnesses)')
