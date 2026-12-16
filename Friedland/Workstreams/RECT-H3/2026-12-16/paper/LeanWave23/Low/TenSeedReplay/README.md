@@ -1,0 +1,1 @@
+Independent Lean 4.33.1 checker replay of the named modules **from their checked imports**. The ordinary compile packages contain their sources and dependency hashes. The .local-hashes files bind the local source, olean and replay log. This scoped replay is not an all-imports-with-a-fresh-environment replay nor official checker acceptance.

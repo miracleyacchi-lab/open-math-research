@@ -914,3 +914,7 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 [Checked source, evidence, and limits](2026-12-16/paper/LeanWave22/README.md). Removes the fixed seven-head restriction, factors out expanded binary cases in the exact reduction, closes the whole strict first-axis-4 gap-five band, and reduces the exact middle-lower list from 171 to 150. Earlier proof files remain immutable.
 
 [Final replay and exact combined reduction](2026-12-16/paper/LeanWave22/Addendum/README.md): `official_target_iff_combined22`, plus terminal literal witnesses `(9,25,27;103)` and `(12,12,15;59)`. These do not close every required branch.
+
+### Lean Wave 23
+
+[Checked source and exact scopes](2026-12-16/paper/LeanWave23/README.md). Integrates the three prior short literals; closes strict first-axis-4 gap six and even first-axis-10 gap four; adds the eight-head catalog, Fano powers, and 21 suffix-cropped middle-lower tangent proofs (150→129). The cyclic block witnesses distinguish exact arithmetic, mathematical implication and remaining Lean bridges. No previous content is replaced.

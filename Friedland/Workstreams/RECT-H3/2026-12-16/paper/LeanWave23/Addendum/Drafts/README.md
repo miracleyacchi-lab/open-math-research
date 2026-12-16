@@ -1,0 +1,1 @@
+These development snapshots are not verified proofs. They are retained to preserve source and to resume integration without recomputing previous work. The published proof dependency closure does not import this directory.

@@ -1,0 +1,7 @@
+# Unbounded Fano-product head orders, without recomputing the binary family
+
+A Steiner law is an idempotent and commutative operation satisfying x*(x*y)=y. For an unequal pair x,y, its third point x*y is distinct from both. Commutativity and the involution show that any other pair in the resulting triple recovers that same triangle. Thus every distinct pair has exactly one triangle. The checked double-counting theorem gives a Design with the correct label count, without an independent counting premise.
+
+Take coordinate products of the verified seven-point Fano law. All three laws survive by function extensionality, for any number of coordinates. This gives t=7^(k+1), a symbolic unbounded family; only the three fixed seven-point laws use finite kernel reduction. The proof reindexes the finite product, then applies the same already verified exterior residues and projection. Its sound gate is a fixed-rank GridSpan theorem, not a claim about the missing H3 regions.
+
+For a fixed a,b,c,r, let n=ceil(c/3) and cap=min(a,b,r/n). The largest power of seven below cap is computed via the integer base-seven logarithm. Our optimality equivalence concerns only the sufficient Fano-power gates, not GridSpan itself. Selecting the largest admissible order weakens the budget inequality because t*L increases and all candidate head orders are congruent to 1 mod 3. The exact residues and their surcharge therefore remain unchanged. Axes can be permuted as before.

@@ -5521,3 +5521,10 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Lean verified components:** exact uniform coordinate-window verification and actual fourteenth weak owner at `(7,39,40)`.
 - **Open:** arbitrary-format official H3 and official checker verification. See [checked source scopes](Workstreams/RECT-H3/2026-12-16/paper/LeanWave22/README.md).
 - **Final verification:** literal `(9,25,27;103)` and `(12,12,15;59)` reached Lean `GridSpan`. The combined exact residual adds the unconditional first-axis-4 gap-five route to the Steiner reduction. See [final receipts and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave22/Addendum/README.md).
+
+### 2026-12-16 — Rectangular H3 Lean Wave 23
+
+- **Lean and exact typed reductions:** first-axis 4 gap six for all strict widths; first-axis 10 even gap four, list 32→31; integrated Wave22 short-literal removals in first axes 9,11,12. A9 odd gap-two reduces exactly to (9,63,65).
+- **Lean and exact typed middle-lower count:** 21 new genuine suffix-cropped constructions, 150→129.
+- **Lean:** eight-head Steiner catalog 13/19/25/37/43/49/55/61 and unbounded Fano products; exact catalog residual interface. **M+C:** shared-exponent block proof and modular certificates, with explicit Lean terminal gaps.
+- **Open:** unconditional official H3 and official checker verification. See [source, verification scopes and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave23/README.md).
