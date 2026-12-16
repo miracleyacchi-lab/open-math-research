@@ -928,3 +928,5 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 [Final global terminals](2026-12-16/paper/LeanWave24/Addendum/README.md): (7,70,72;240), (9,63,65;273), (9,85,88;374), and (10,29,35;141). All strict short first axes 4–7 and the specified odd-width bands are closed. The formal small/middle/large remainder is not empty.
 
 [Late geometry checkpoints](2026-12-16/paper/LeanWave24/LateGeometry/README.md): five-residue gap-seven first-axis-4 family and genuine multicolour common-layout bridge. The 42 reflected gates do not yet change the 129-key remainder.
+
+[Middle-lower typed closure](2026-12-16/paper/LeanWave24/MiddleClosure/README.md): all 42 new actual GridSpan proofs and the exact 129→87 remaining equivalence now compile. Previous staged arithmetic and geometric snapshots are retained.
