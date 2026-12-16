@@ -1,0 +1,40 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "One short pulse vector simultaneously realizes the constant response C at every marker and every complex slope",
+   "hypotheses": "H : PairData k l m D \u03b4, any C:Fin D\u2192\u2102",
+   "name": "RectangularH3.Four.Bins.PairData.cancel"
+  },
+  {
+   "conclusion": "A single pair of Seat columns realizes z^(r+offset m l j) at bin j and zero in all other bins",
+   "hypotheses": "H : PairData k l m D \u03b4; j:Fin D, r<width k l m j",
+   "name": "RectangularH3.Four.Bins.PairData.basis"
+  },
+  {
+   "conclusion": "One Seat column pair gives z^offset times the coefficient-p bin response for all bins and slopes simultaneously",
+   "hypotheses": "H : PairData k l m D \u03b4; p:Fin k",
+   "name": "RectangularH3.Four.Bins.PairData.column"
+  },
+  {
+   "conclusion": "There exist projection columns A,B such that for every scalar a, marker i, slope x and coefficient p the projected derivative on direct arms plus a times A,B equals a*x^(offset m l i)*value m l i x p",
+   "hypotheses": "H : PairData k l m D \u03b4; NeZero (m-\u03b4); injective t:Fin(m-\u03b4)\u2192\u2102",
+   "name": "RectangularH3.Four.Bins.PairData.realize"
+  },
+  {
+   "conclusion": "There are regular projected columns A,B giving a simultaneously separating derivative, direct and tail array",
+   "hypotheses": "H : PairData k l m D \u03b4; NeZero (m-\u03b4); t injective and nowhere zero; sound k l m D idx rep t z",
+   "name": "RectangularH3.Four.Bins.PairData.activate"
+  },
+  {
+   "conclusion": "There are U,V such that H.PartnerGate \u03c4 t z A B U V",
+   "hypotheses": "H : PairData k l m D \u03b4; arbitrary \u03c4:Fin \u03b4\u2192Fin(m-\u03b4); t nowhere zero; the array of H.projected (Jet.index \u03c4) t A B with rowZ (twin \u03c4) z is Separable",
+   "name": "RectangularH3.Four.Bins.PairData.prescribe"
+  },
+  {
+   "conclusion": "\u2203 A B U V, H.PartnerGate \u03c4 t z A B U V",
+   "hypotheses": "H : PairData k l m D \u03b4; NeZero (m-\u03b4); arbitrary \u03c4:Fin \u03b4\u2192Fin(m-\u03b4); injective nowhere-zero t; sound k l m D (Jet.index \u03c4) (twin \u03c4) t z",
+   "name": "RectangularH3.Four.Bins.PairData.partner_solution"
+  }
+ ]
+}

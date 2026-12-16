@@ -5741,3 +5741,9 @@ All numeric-only and unverified geometric residuals remain separate.
 - Independent LocalExit30/cubic endpoint checks preserve explicit mixed-lift inputs; no global exclusion claim.
 
 - All 88 literal Lean sources for (12,89,95) archived losslessly with extraction and per-source hashes.
+
+### Lean Wave 36
+
+- Exact short 2+2 is checked by ShortA12Drop89W29, reusing the actual rank-523 witness. Outstanding literals are (10,133,136), (10,154,155), (12,120,124), (12,139,141).
+- Actual GridSpan on 522 checked mixed-height intervals, 2,672 listed strict formats. No net gain over all existing selectors is asserted. mosaicEnds34 gives the equivalence of the prior deficit endpoint obligation with its unpaid/unplaced residue.
+- Wide excess_band/excess_grid and ribbons remove the pure-arm q≤a cap, keeping actual core assumptions explicit. PencilGauge32 independently replays an actual compatible-motion injection. FourPairSignals36 verifies the stated partial H-side construction.
