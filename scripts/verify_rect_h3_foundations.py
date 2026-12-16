@@ -28,6 +28,7 @@ def main():
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--module", action="append", choices=MODULES,
                     help="focused module; omit for full seven-module check")
+    args = ap.parse_args()
     out = ap.parse_args().output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     report = {"scope": "partial H3 proof modules only", "selected": args.module or list(MODULES), "commit": subprocess.check_output(
