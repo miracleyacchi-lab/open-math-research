@@ -1151,3 +1151,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### PaperRoute50: paper-first formalization map
 
 [Six workstreams mapped to all 13 exact Lean fields](2026-12-17/PaperRoute50/README.md). The fixed paper dependencies, the checked official upstream carveouts, and partial local witnesses are tracked separately. This mapping is not a new Lean proof or a claim of full H3 closure.
+
+
+### LeanWave51: first-axis 16 witnesses and paper dependency follow-through
+
+[Checked sources and paper dependency extensions](2026-12-17/LeanWave51/README.md). An already-running first-axis 16 batch certifies 4,348 additional strict formats. Drawing41 and paper dependency data are separately scoped. Full H3 remains open in Lean.
