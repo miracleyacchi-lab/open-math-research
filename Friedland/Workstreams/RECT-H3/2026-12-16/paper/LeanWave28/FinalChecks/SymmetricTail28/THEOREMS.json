@@ -1,0 +1,20 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": [
+  {
+   "conclusion": "There are simultaneous spanning shared parameters in both directions satisfying Aug with the specified mark at every bucket.",
+   "hypotheses": "m>0; m\u22642n; injective s on Option (Tail m n).",
+   "name": "Symmetric.aug_slices"
+  },
+  {
+   "conclusion": "GridSpan 4 b (b+2*m+2) (2*b+2*m).",
+   "hypotheses": "m>0; m\u22642n; b=(m+2)n+(m+1).",
+   "name": "Symmetric.tail_grid"
+  },
+  {
+   "conclusion": "GridSpan 4 b (b+2*m+2) (expected 4 b (b+2*m+2)).",
+   "hypotheses": "m>0; 4\u2264b; (2*m)*(2*m+4)<2*b+2*m+4.",
+   "name": "Symmetric.even_full"
+  }
+ ]
+}
