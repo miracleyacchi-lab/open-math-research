@@ -1,0 +1,25 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+CHECK Coverage
+'RectangularH3.inclusive_cases' does not depend on any axioms
+'RectangularH3.partition' depends on axioms: [propext, Quot.sound]
+'RectangularH3.early_split' depends on axioms: [propext, Quot.sound]
+CHECK GridBase
+'ResearchVerification.Friedland.BoundedGrid.bounded_of_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CHECK Target
+'RectangularH3.grid_of_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.exact_iff_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.span_of_paper_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.official_of_paper_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK Plateau
+'RectangularH3.ceil_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.critical_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.span_project_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_on_smaller_critical_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.inclusive_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK QuotientCore
+'RectangularH3.full_span_iff_full_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK TransportBudget
+'RectangularH3.transport_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS six modules; official_of_paper_inputs is conditional on the geometric inputs.

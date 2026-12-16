@@ -725,3 +725,9 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 ### RECT-H3: unified manuscript for the complete proof
 
 The [article PDF](2026-12-16/paper/RECT-H3.pdf) and [editable LaTeX](2026-12-16/paper/RECT-H3.tex) organize the established proof at 406860f into a common literal tangent and grid interface, a strict coverage partition and a separate inclusive boundary. The fixed detailed logical inputs and all exact replays remain the electronic appendices. A four-row unpaired endpoint note clarifies an empty-bin convention; no new dimension, formal acceptance or submitted Lean claim.
+
+
+### RECT-H3: first verified Lean modules from the unified article
+
+- **Lean checked:** [source and replay notes](2026-12-16/paper/Lean/README.ja.md), with [kernel output](2026-12-16/paper/Lean/LEAN-VERIFY.log). Six modules compile on Lean v4.33.1 and pinned Mathlib. They cover the strict partition, quotient interface, ceiling/plateau equations, coordinate projection, ordinary transport budget, and the actual complex witness to exact bounded-grid bridge.
+- **Precise limit:** official_of_paper_inputs is a checked implication from the geometric region inputs; it is not an unconditional Lean proof. No sorryAx or custom axiom is used. The formalization of those genuine geometric proofs and certificate lifts remains outstanding. The mathematical article and its pinned proof graph are unchanged.
