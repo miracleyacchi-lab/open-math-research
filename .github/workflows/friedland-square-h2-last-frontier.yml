@@ -1,4 +1,4 @@
-name: Square H2 final seven unassigned witnesses
+name: Square H2 final three exact checkpoint continuations
 on:
   push:
     branches: [friedland-square-h2-weight-micro-20261215]
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        case: ['10_77', '12_71', '11_85', '13_83', '11_144', '12_145', '12_146']
+        case: ['13_83', '11_144', '12_146']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -142,6 +142,12 @@ jobs:
           run-id: 49581080725
           name: square-h2-later-frontier-13_41-1
           path: ${{ runner.temp }}/accepted13_41
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49599563110
+          name: square-h2-last-frontier-${{ matrix.case }}-1
+          path: ${{ runner.temp }}/partial_1206
       - name: Reuse audited exact dependencies and check one untouched case
         shell: bash
         run: |
@@ -174,7 +180,9 @@ jobs:
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
           done
-          test "${#args[@]}" -eq 64
+          test -f "$RUNNER_TEMP/partial_1206/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_1206")
+          test "${#args[@]}" -eq 66
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
           timeout --kill-after=15s 1500 lake env "$PY" -B "$FIN/split_recovery_driver.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
