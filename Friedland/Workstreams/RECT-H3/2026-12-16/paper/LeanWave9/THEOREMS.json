@@ -1,0 +1,10 @@
+{
+  "scope": "Strict rectangular H3 only",
+  "lean_verified": [
+    {"name":"RectangularH3.Packet.Multi.long_of_either_divides","assumptions":"Strict a b c; L≤c; a|R or b|R"},
+    {"name":"RectangularH3.grid_square_nine_last","assumptions":"Strict 9 9 c"},
+    {"name":"RectangularH3.Four.four_second_except_pressure","assumptions":"Strict 4 b c; E=L+2; (b,c) not (11,25),(25,66),(27,72)"},
+    {"name":"RectangularH3.SubmissionWave9.exact_iff_remaining","assumptions":"Previous dispatch certificates plus separately proved Wave 9 certificates","result":"H3Exact iff remaining grid goals"}
+  ],
+  "whole_theorem_lean_verified": false
+}

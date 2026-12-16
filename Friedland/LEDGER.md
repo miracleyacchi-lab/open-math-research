@@ -5382,3 +5382,11 @@ The [article PDF](Workstreams/RECT-H3/2026-12-16/paper/RECT-H3.pdf) and [editabl
 - **M / Lean:** for every strict format with L≤c, c+3≤2L and a dividing R, the actual simultaneous quotient construction yields GridSpan. This removes the earlier 2b+2≤a+c bound and improves c+6≤2L to c+3≤2L. The 1,644 a-divisible lower atlas keys no longer require enumeration on this route. Also verified: 8 more strict (9,9,c) formats, c=28..35.
 - **M / frontier:** hard G59 paired blocks in one tilt are nonzero together, with actual eta-column and signed transfer identities. The moving contact pivot factorization now yields compatible first-order sections when the chart identities hold. Actual short-axis global lift and moving-incidence cost are not closed; a=4 odd second layer and whole H3 remain open.
 - [Wave 8 checked theorem sources and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave8/README.ja.md). The separately committed historical Lean source archive preserves exact versions, including drafts and packed generated source, and has an added late snapshot. No official submission or acceptance.
+
+
+### RECT-H3 Lean wave 9: long-axis divisible ranks and completed width-nine atlas
+
+- **M / Lean:** every strict format with (c\ge a+b-2) and (a\mid R) or (b\mid R) now has an actual `GridSpan` witness, without aspect-ratio restrictions. All strict (a=b=9) are verified (21 new values (c=36,\ldots,56)). For (a=4,E=L+2), the Lean proof leaves only the three pressure formats ((4,11,25),(4,25,66),(4,27,72)).
+- **M / frontier:** the hard G59 graph-to-Jacobian lift and the single-low actual graph are verified. The many-low graph and its full critical-rank integration are not yet checked.
+- **C:** the three pressure formats have independently replayed exact GF(5) factored matrix witnesses, not Lean-kernel certificates.
+- **O:** `SubmissionWave9` is a checked residual equivalence, not the final unconditional H3 theorem. Long nondivisible and other residual branches remain; no official acceptance claimed. [Sources, replay and scope](Workstreams/RECT-H3/2026-12-16/paper/LeanWave9/README.md).

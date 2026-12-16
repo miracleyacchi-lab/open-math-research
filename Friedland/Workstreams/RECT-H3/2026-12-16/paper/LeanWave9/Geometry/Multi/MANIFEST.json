@@ -1,0 +1,161 @@
+{
+  "files": [
+    {
+      "module": "PacketMultiColumns",
+      "imports": [
+        "PacketStarStack"
+      ],
+      "source": "PacketMultiColumns.lean",
+      "log": "columns.log",
+      "status": 0,
+      "rss_KiB": 3122832
+    },
+    {
+      "module": "PacketMultiPile",
+      "imports": [
+        "PacketMultiColumns"
+      ],
+      "source": "PacketMultiPile.lean",
+      "log": "pile.log",
+      "status": 0,
+      "rss_KiB": 3138604
+    },
+    {
+      "module": "PacketMultiSplit",
+      "imports": [
+        "PacketMultiPile",
+        "PacketStarAlign"
+      ],
+      "source": "PacketMultiSplit.lean",
+      "log": "split.log",
+      "status": 0,
+      "rss_KiB": 3135464
+    },
+    {
+      "module": "PacketMultiProfile",
+      "imports": [
+        "PacketBinUniform"
+      ],
+      "source": "PacketMultiProfile.lean",
+      "log": "profile.log",
+      "status": 0,
+      "rss_KiB": 2663672
+    },
+    {
+      "module": "PacketMultiFill",
+      "imports": [
+        "PacketMultiProfile",
+        "PacketStarFill"
+      ],
+      "source": "PacketMultiFill.lean",
+      "log": "fill.log",
+      "status": 0,
+      "rss_KiB": 3123004
+    },
+    {
+      "module": "PacketMultiChart",
+      "imports": [
+        "PacketMultiPile",
+        "PacketStarChart"
+      ],
+      "source": "PacketMultiChart.lean",
+      "log": "chart.log",
+      "status": 0,
+      "rss_KiB": 3138740
+    },
+    {
+      "module": "PacketMultiLabels",
+      "imports": [
+        "PacketMultiChart",
+        "PacketMultiFill",
+        "PacketCover"
+      ],
+      "source": "PacketMultiLabels.lean",
+      "log": "labels.log",
+      "status": 0,
+      "rss_KiB": 3131160
+    },
+    {
+      "module": "PacketMultiSpecialize",
+      "imports": [
+        "PacketMultiLabels",
+        "PacketStarSpecialize"
+      ],
+      "source": "PacketMultiSpecialize.lean",
+      "log": "specialize.log",
+      "status": 0,
+      "rss_KiB": 3139196
+    },
+    {
+      "module": "PacketMultiOutput",
+      "imports": [
+        "PacketMultiSplit",
+        "PacketMultiChart",
+        "PacketBinTangent"
+      ],
+      "source": "PacketMultiOutput.lean",
+      "log": "output.log",
+      "status": 0,
+      "rss_KiB": 3130816
+    },
+    {
+      "module": "PacketMultiGlue",
+      "imports": [
+        "PacketMultiOutput",
+        "PacketStarGlue"
+      ],
+      "source": "PacketMultiGlue.lean",
+      "log": "glue.log",
+      "status": 0,
+      "rss_KiB": 3132932
+    },
+    {
+      "module": "PacketMultiCycle",
+      "imports": [
+        "PacketMultiGlue",
+        "Mathlib.Algebra.Group.Fin.Basic"
+      ],
+      "source": "PacketMultiCycle.lean",
+      "log": "cycle.log",
+      "status": 0,
+      "rss_KiB": 3136724
+    },
+    {
+      "module": "PacketMultiUniform",
+      "imports": [
+        "PacketMultiCycle",
+        "PacketMultiSpecialize"
+      ],
+      "source": "PacketMultiUniform.lean",
+      "log": "uniform.log",
+      "status": 0,
+      "rss_KiB": 3130232
+    },
+    {
+      "module": "PacketMultiBudget",
+      "imports": [
+        "Mathlib.Tactic.Linarith"
+      ],
+      "source": "PacketMultiBudget.lean",
+      "log": "budget.log",
+      "status": 0,
+      "rss_KiB": 1697144
+    },
+    {
+      "module": "PacketMultiBalanced",
+      "imports": [
+        "PacketMultiUniform",
+        "PacketMultiBudget",
+        "PacketStarArithmetic"
+      ],
+      "source": "PacketMultiBalanced.lean",
+      "log": "balanced.log",
+      "status": 0,
+      "rss_KiB": 3129668
+    }
+  ],
+  "drafts": [],
+  "name": "RectangularH3.Packet.Multi.balanced_expected",
+  "scope": "d+2≤a, expected a b c=a*m, b=m+k, c=m+d*m+e, m,k,e,n,d positive, d*(k-1)+n=m, e≤m or n≤k → GridSpan a b c (expected a b c)",
+  "not_claimed": "The integer parameter selector is separate; no all-H3 theorem or Lean checker submission."
+}
