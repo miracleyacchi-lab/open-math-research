@@ -830,3 +830,12 @@ The [article PDF](2026-12-16/paper/RECT-H3.pdf) and [editable LaTeX](2026-12-16/
 - **C and partial M:** both large a=7 GF(3) data sets have independent exact replay. Generic GF(3) soundness and the first seed's radial subsystem and two actual typed inverses of raw donor blocks are checked. Neither full fixed Lean GridSpan is claimed.
 - **M / Lean frontier:** first-gap (4,10,13),(4,11,14),(4,12,15) are checked. The centered Cauchy row, two-donor common slot, and genuine variable filled/plain isolation now have proved local witnesses; no global near-gap or remaining long allocation is inferred without instantiating their tests.
 - **O:** the full H3 theorem remains unclosed in Lean. [Verified scope and replay](2026-12-16/paper/LeanWave12/README.md).
+
+### Rectangular H3, Lean Wave 13 (2026-12-16)
+
+- **M/Lean:** zero-excess sliced matching with joint donor transport now reaches the literal integer-grid statement. The strict family `(4,3*n+2,6*n+5;8*n+5)`, `n≥4`, is checked end to end.
+- **M/Lean:** four-row first gap for b divisible by three now reaches literal GridSpan for both parities without finite enumeration. Separate even and odd transport-budget identities do not imply realized tangent span.
+- **C/Lean:** concrete seven-row GF(3) radial kernel checked for `(7,70,72;240)`; new packed donor/owner certificate shards for `(7,39,40;130)`. Raw products do not constitute whole-grid certificates.
+- **O:** final GridSpan for both seven-row seeds, remaining near-gap residue classes, positive excess in the multi-neighbour proof, and the unconditional official H3 Lean theorem.
+
+Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave13). Source capsules, including drafts kept separately: [Friedland Lean archive, Wave13](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/LeanArchive/2026-12-16/Wave13).
