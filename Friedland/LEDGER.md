@@ -5869,3 +5869,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave57: checked SMALL_SEAM quotient determinant reduction
 
 [Lean source, log, and separated packed inputs](Workstreams/RECT-H3/2026-12-17/LeanWave57/README.md). The modular base inverse and projected inverse imply the complex determinant witness by a checked block-matrix argument. Lean verification of the concrete numerical data and the geometry remain open.
+
+
+### LeanWave58: checked same-quotient and label bridges
+
+[Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave58/README.md). Two successive CENTERED quotient steps and the LINEAR_NEAR reserve/matching bridge now compile with explicit inputs. The original geometric input construction and full H3 remain open.

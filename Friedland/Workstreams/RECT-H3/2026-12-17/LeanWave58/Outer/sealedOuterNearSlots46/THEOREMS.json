@@ -1,0 +1,46 @@
+{
+  "status": "LEAN_COMPILE_PASS_CONDITIONAL_LABEL_BIJECTION",
+  "theorem": "RectangularH3.PaperOuter44.Labels.fromRoster",
+  "proofSource": "OuterNearSlots46.lean",
+  "paper": {
+    "commit": "b505b83240697dd4a9fd9153709471ad18f56122",
+    "path": "Friedland/Workstreams/RECT-H3/2026-12-16/seven-eight-closure/LINEAR_NEAR.md",
+    "section": 3
+  },
+  "assumptions": [
+    "a≤47",
+    "200*a≤m",
+    "catalogS and catalogT are bijections between original labels and their exact raw counts",
+    "edgesS and edgesT enumerate exactly permitted endpoints",
+    "sender counts rawS i≥m and outgoing degree out i≤a",
+    "receiver seats (a+17)*incoming j≤rawT j",
+    "HallInput is one compatible residual bijection of the exact source/recipient Fin labels after reserving (a+17) per allowed edge"
+  ],
+  "conclusion": "A bijection Σ i,S i ≃ Σ j,T j (represented by SlotIso) whose image of each label lies at an allowed receiving endpoint.",
+  "markTheorems": [
+    "keep_label preserves the original source and receiver labels for each allowed edge's mark",
+    "distinct_labels proves distinct marks on an allowed edge use distinct source labels"
+  ],
+  "checks": {
+    "lean": "4.33.1",
+    "toolchainCommit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "capMiB": 512,
+    "threads": 1,
+    "seconds": 1.2,
+    "rssKiB": 497608,
+    "headroomKB": 4600272,
+    "exit": 0,
+    "fromRosterAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "independentReplay": false,
+    "officialChecker": false
+  },
+  "stillOpen": [
+    "Use paper geometry and exact integer rounding to construct all original catalogs and seats",
+    "Prove or instantiate the residual Hall matching",
+    "Realize all actual tangent rows jointly (CUBEROOT/SECTOR)",
+    "Reach GridSpan and the complete PaperInputs.outer field"
+  ]
+}

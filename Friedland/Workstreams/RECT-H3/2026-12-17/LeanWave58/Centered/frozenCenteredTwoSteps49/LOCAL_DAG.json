@@ -1,0 +1,67 @@
+{
+  "modules": {
+    "GridBase": {
+      "source_sha256": "86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01",
+      "imports": [
+        "Mathlib.Combinatorics.Nullstellensatz",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    "PacketCharts": {
+      "source_sha256": "419883545a6b517a98ccff70b5d122dd2218c5b64f332ca2094d1e96e468a3d0",
+      "imports": [
+        "GridBase"
+      ]
+    },
+    "PacketSlots": {
+      "source_sha256": "0ff603f476b2cb3c6ccae0cc9eed529b1b0eba8654789cd212acec1642afb6ca",
+      "imports": [
+        "PacketCharts",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ]
+    },
+    "PacketCondition": {
+      "source_sha256": "2d073f7dc9ea04d485dfd647ad4846e9a9e8c8c5afab808ce1522c573bdde738",
+      "imports": [
+        "PacketSlots"
+      ]
+    },
+    "PacketFibre": {
+      "source_sha256": "4b9ceae1ad4935079c080e640194bf698c1603a04d140c47419c459f44cadaae",
+      "imports": [
+        "PacketCondition",
+        "Mathlib.Algebra.MvPolynomial.Monad"
+      ]
+    },
+    "PacketSpark": {
+      "source_sha256": "73dee6e3f1b485b65de7e2283290e57187579fcb6a3e3a48e8b38274d9ccab33",
+      "imports": [
+        "PacketFibre"
+      ]
+    },
+    "PacketQuotient": {
+      "source_sha256": "472938b895b158203fb94c7748b78196068b8732df89c292e9bb5d9510570e73",
+      "imports": [
+        "PacketSpark"
+      ]
+    },
+    "CenteredTwoSteps48": {
+      "source_sha256": "65dd739826af93f36b61fbc2c04fabd5318b7db56b02deead116186ea9500455",
+      "imports": [
+        "PacketQuotient"
+      ]
+    }
+  },
+  "external_imports": [
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.Algebra.MvPolynomial.Monad",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Combinatorics.Nullstellensatz",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.Tactic.Ring"
+  ]
+}
