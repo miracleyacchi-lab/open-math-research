@@ -1,0 +1,28 @@
+{
+  "theorem_namespace": "RectangularH3.SubmissionWave39",
+  "closed_components": [
+    {
+      "name": "short_through_nine",
+      "assumptions": "Strict a b c, a≤9, c≤L a b"
+    },
+    {
+      "name": "ten_eleven_short",
+      "assumptions": "10≤a≤11, a≤b<c≤a+b−2"
+    },
+    {
+      "name": "twelve_all_short",
+      "assumptions": "Strict 12 b c, c≤L 12 b"
+    }
+  ],
+  "common_conclusion": "GridSpan a b c (expected a b c)",
+  "union": "4≤a≤12, a≤b<c≤a+b−2",
+  "pointwise_exception_set": [],
+  "joined_Lean_wrapper": false,
+  "independent_full_kernel_replay": false,
+  "nonstandard_source_closures": {
+    "ShortThroughNine39": 2187,
+    "ShortAxisPair39": 744,
+    "PairTwelve39": 570
+  },
+  "unique_by_name_and_source_digest": 3109
+}

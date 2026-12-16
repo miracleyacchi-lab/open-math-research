@@ -5769,3 +5769,8 @@ All numeric-only and unverified geometric residuals remain separate.
 - **All first-axis-four formats now verified**: PairComplete36.four_complete, FourBridge36.all_four and remaining_exact; exact global H3 equivalent to strict residual at a≥5. Terminal replay passes, not a complete transitive or official checker pass.
 - ShearThreeAll34 proves the exact triple quota for all official a≥4. ShearAllBlock34 verifies its actual infinite residual (not a defect of the original tensor).
 - WideTotalArm37 gives genuine unbounded pure arms; AspectTerminal36 replays whole negative-budget layers within its stated conditions; doubleFinal37 handles all strict a≥7,E=b+2(a−2). The marked-cell and large residuals are not asserted globally.
+
+
+### LeanWave39: short-third-axis closure, a=4..12
+
+Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combining separate checked modules ShortThroughNine39, ShortAxisPair39 and PairTwelve39 proves all strict cases with 4<=a<=12 and c<=L. All of H3 remains open in the formal development. See the LeanWave39/Short archive.

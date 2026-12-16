@@ -1086,3 +1086,8 @@ All first axes: `denominator_le_four` at LeanWave35/Late/Wide/frozen35-all.
 [Wave36 current boundary: first two Paired layers, all-density families, executable residual](2026-12-16/paper/LeanWave36/Final/README.md).
 
 All a=4 now closed in Lean: LeanWave36/Final/Four/FourPairClose36 and FourBridge36. Original H3 still retains strict a≥5.
+
+
+### LeanWave39: short-third-axis closure, a=4..12
+
+Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combining separate checked modules ShortThroughNine39, ShortAxisPair39 and PairTwelve39 proves all strict cases with 4<=a<=12 and c<=L. All of H3 remains open in the formal development. See the LeanWave39/Short archive.
