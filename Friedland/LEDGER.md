@@ -5646,3 +5646,5 @@ All numeric-only and unverified geometric residuals remain separate.
 
 - FourPairDerivative32 checks recovery of all missing matched-slope derivative tests from one relation with nonzero twin coefficient; the condition is retained. See LeanWave32/Added/Four.
 - WordDerivative31 checks the single-word derivative, radial descent and common linear deformation identities. The global inequality and large-first theorem are not claimed.
+
+- The unified early wing theorem `grid_except31` now checks the exact 57-key (11,239 proved of 11,296) reduction within one Lean file. `official_iff_57` retains wing DeficitEnds and the outside wing; not full H3.

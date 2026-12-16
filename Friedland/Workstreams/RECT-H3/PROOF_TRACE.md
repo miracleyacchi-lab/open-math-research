@@ -1028,3 +1028,5 @@ Latest directed-selector reduction: LeanWave32/Terminal/Long/ExactDirected/Doubl
 
 Four-axis derivative recovery lemma: LeanWave32/Added/Four/FourPairDerivative32.
 Actual single-word derivative identities: LeanWave32/Added/Large/word-derivative-lean.
+
+Unified exact early reduction: LeanWave32/Wing/Middle/winggate31.
