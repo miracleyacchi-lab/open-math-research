@@ -5774,3 +5774,8 @@ All numeric-only and unverified geometric residuals remain separate.
 ### LeanWave39: short-third-axis closure, a=4..12
 
 Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combining separate checked modules ShortThroughNine39, ShortAxisPair39 and PairTwelve39 proves all strict cases with 4<=a<=12 and c<=L. All of H3 remains open in the formal development. See the LeanWave39/Short archive.
+
+
+### LeanWave39: long-axis pencil region
+
+[Exact hypotheses, Lean sources and verification logs](Workstreams/RECT-H3/2026-12-16/paper/LeanWave39/LongPencil/README.md). At strict H3 dimensions, the pencil and balanced pencil theorems certify actual bounded-grid tangent witnesses on the stated regimes. The terminal compiled and separately replayed; the full H3 formalization and official checker remain open.
