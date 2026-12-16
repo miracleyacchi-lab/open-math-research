@@ -982,3 +982,15 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 [Wave 29 terminal replay and true-motion erasure](2026-12-16/paper/LeanWave29/Terminal/README.md): official_iff_without_narrow_middle28 independently replayed against imports; verified structural deletion lemma for the actual projected Jacobian motions. The remaining H3 hypotheses are explicit.
 
 DirectedZeroOne adds the checked q≡0 branch and official_target_iff_directed28 with its exact conditional target.
+
+### Lean Wave 30 checked increments
+
+[Exact scope and source packets](2026-12-16/paper/LeanWave30/Results/README.md):
+actual short GridSpan (12,62,65;353), checked q≡2 strip/lift extension
+and all-residue gate with explicit Ready29 boundary, true-motion
+budget. No assertion of all-parameter H3 or official checker result.
+Exact short cut 3+4. A genuine unbounded-width theorem is provided under
+the precise WideFinal29 range and divisibility premises. Early atlas
+row checks and long obstruction lemmas are recorded separately.
+
+First-axis four has the checked exact reduction four_iff_paired and actual proofs outside Paired.

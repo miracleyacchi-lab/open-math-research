@@ -1,0 +1,30 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "A single projected separating test, with spanning middle vectors and proved marker relations.",
+   "hypotheses": "Flex b k l m D J; S : Flex.Order k l m J",
+   "name": "RectangularH3.Four.Bins.Flex.Order.layout"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (2*m+1)",
+   "hypotheses": "b=k+D+1; m=b+D; c=m+1+l; 0<D; D+2\u2264k; D+2\u2264l\u2264m; k*l\u2264(D+2)*m; (k+1)*(l+1)\u2264(D+3)*(m+1)",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.ordinary"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "Strict 4 b c; b+4\u2264c; expected 4 b c=2*m+1; (2*b-(m+1))*(c-(m+1))\u2264(m-b+2)*m",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.odd_gate"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "Strict 4 b c; not Paired b c (see OddParams29)",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.outside_paired"
+  },
+  {
+   "conclusion": "(\u2200 b c, Strict 4 b c \u2192 GridSpan 4 b c (expected 4 b c)) \u2194 (\u2200 b c, Strict 4 b c \u2192 Paired b c \u2192 GridSpan 4 b c (expected 4 b c))",
+   "hypotheses": "none",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.four_iff_paired"
+  }
+ ]
+}

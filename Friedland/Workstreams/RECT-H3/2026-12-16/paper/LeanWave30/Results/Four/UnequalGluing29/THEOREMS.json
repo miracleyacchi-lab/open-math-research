@@ -1,0 +1,20 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "GridSpan 4 b c (m+n)",
+   "hypotheses": "0<m,n; card P=b; c=n+l=m+l'; t,T injective; Dual t T z u y Y and Dual T t z' v q p. The pairs (y,Y) and (p,q) may differ.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.from_independent"
+  },
+  {
+   "conclusion": "(k+1)*(l+1)\u2264(D+3)*(m+1)",
+   "hypotheses": "b=k+D+1, m=b+D, k\u2265D+2, k*l\u2264(D+2)*m",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.second"
+  },
+  {
+   "conclusion": "Paired b c as defined in OddParams29",
+   "hypotheses": "b=k+D+1, m=b+D, c=m+1+l, expected 4 b c=2*m+1, k\u2265D+2, l\u2264m, k*l>(D+2)*m",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.paired_of_gap"
+  }
+ ]
+}

@@ -5595,3 +5595,18 @@ The exact original H3 is equivalent to the residual ten-field interface after th
 [Wave 29 supplemental audit](Workstreams/RECT-H3/2026-12-16/paper/LeanWave29/Terminal/README.md): independent MiddleFinal28 replay against imports, source-resolved dependency inventory, and checked true-motion erasure modulo the radial span. No complete H3 or complete fresh transitive replay is asserted.
 
 The unpadded directed gate now also covers q≡0 (mod 3) under its stated restrictions; the exact resulting H3 residual equivalence is checked and independently replayed.
+
+### Lean Wave 30 incremental proof checkpoint (2026-12-16)
+
+[Checked files and scope](Workstreams/RECT-H3/2026-12-16/paper/LeanWave30/Results/README.md).
+Actual GridSpan for (12,62,65;353), a transposed finite-field checker,
+and the checked all-residue directed gate subject to the isolated
+Ready29 boundary exception. The true-kernel uniform motion budget
+is independently replayed under its exact hypotheses; numerical
+covering and the whole official H3 remain separate.
+The exact short roster is now 3+4. WideFinal29 gives a genuine
+unbounded-width family when b divides 2R or 3R under its stated strict
+range conditions; 1,188 typed seed routes are checked. The first three
+partial early row registries and four-row gluing have scoped receipts.
+
+The four-row theorem four_iff_paired is now checked: the entire original first-axis-four subproblem is exactly reduced to a genuine, nonempty Paired subproblem. No paired GridSpan conclusion is inferred from the arithmetic example.
