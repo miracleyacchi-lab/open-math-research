@@ -1,0 +1,3 @@
+# 2026-12-17 — three-divisibility and leaf budgets (M/C)
+
+Target original R3.H2 and R2 children; also R1.H2 and original #1052. For arbitrary UPN with repeated odd support S, 3 absent implies |S|>=3 and sum_{q in S}1/q>2/15. For S={5}, e>=2, both 3 and 7 are actual ordinary leaves; if C(1+2^-a)<T2<2/[C(1+5^-e)] for C=51200/39997, they belong to opposite source forests. Includes both e parities and 8|e. Proof: PROOF.md; exact certificates check.py and independent.js. Both ran successfully locally. No new official closure, Lean or checker; no absolute bound on a,X,L,K. Prior-art completeness not established. Immutable note rather than modifying existing multi-megabyte ledger under storage budget.
