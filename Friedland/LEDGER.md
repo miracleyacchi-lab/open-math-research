@@ -5586,3 +5586,8 @@ Seven further apparent-to-actual checked GridSpan cases via the third-axis fan, 
 ### Lean Wave 28 middle-field completion (2026-12-16)
 
 [Complete checked smallUpper35 and exact scope](Workstreams/RECT-H3/2026-12-16/paper/LeanWave28/MiddleClosure/README.md). U35Final.smallUpper35 supplies precisely the original field: first axes 13–24, widths 35–64; 77,642 strict formats. Alongside the checked lower and narrow upper fields this completes the three specified manuscript obligations (129,798 disjoint formats). Actual Fourier inputs and intrinsic relation/section results are separately scoped; the whole official H3 remains open in Lean.
+
+### Lean Wave 29: exact middle integration, short frontier and scoped audits
+
+[Checked proof and replay packets](Workstreams/RECT-H3/2026-12-16/paper/LeanWave29/Integration/README.md).
+The exact original H3 is equivalent to the residual ten-field interface after the three checked narrow-middle fields (129,798 formats) are supplied. Additional actual short-grid endpoints yield the exact 3+5 rosters. The four-row b+c−2 band has no parity/remainder assumption in its stated scope. The scoped Upper34 closure and Upper35 individual replays remain distinct from a complete checker acceptance.

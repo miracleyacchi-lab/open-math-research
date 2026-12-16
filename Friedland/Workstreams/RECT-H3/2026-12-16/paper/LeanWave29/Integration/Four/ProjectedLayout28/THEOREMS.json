@@ -1,0 +1,25 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": [
+  {
+   "conclusion": "There exists J\u2264D with (J+1)*m<k*l\u2264(J+2)*m and Shape b k l m D J.",
+   "hypotheses": "0<l\u2264m, b=k+D, m=b+D, m<k*l\u2264(D+2)*m.",
+   "name": "RectangularH3.Four.Bins.Shape.exists_shape"
+  },
+  {
+   "conclusion": "Fintype.card (Seat b k l m J)=b.",
+   "hypotheses": "Shape b k l m D J.",
+   "name": "RectangularH3.Four.Bins.Shape.seat_card"
+  },
+  {
+   "conclusion": "The jth marker row gives a zero linear combination of all middle vectors.",
+   "hypotheses": "Shape b k l m D J, t injective, j : Fin J.",
+   "name": "RectangularH3.Four.Bins.Shape.zero_rows"
+  },
+  {
+   "conclusion": "There are injective nonzero nodes t, l-vectors z, spanning b-coordinate vectors y, J relations w and one projection Q satisfying Separate t z y w (length m l) Q.",
+   "hypotheses": "Shape b k l m D J.",
+   "name": "RectangularH3.Four.Bins.Shape.layout"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": [
+  {
+   "conclusion": "There is a local two-plane Lock, with no requirement on the relative palette order.",
+   "hypotheses": "Surjective d-colouring of the opposite labels, injective opposite slopes, embedding of a finite residual set into the d colours, source Local for every injective eigenvalue assignment.",
+   "name": "Pair.lock_of_local"
+  },
+  {
+   "conclusion": "Pair.Ready m d (Fin b).",
+   "hypotheses": "m>0,d>0,m\u2264d+1,m\u22642*(b/(m+2)).",
+   "name": "Pair.ready"
+  },
+  {
+   "conclusion": "GridSpan 4 b (b+(m+d)+2) (2*b+(m+d)).",
+   "hypotheses": "m,d>0; b\u22652; Pair.Ready m d (Fin b) and Pair.Ready d m (Fin b).",
+   "name": "Pair.paired_grid"
+  },
+  {
+   "conclusion": "GridSpan 4 b (b+(m+d)+2) (2*b+(m+d)).",
+   "hypotheses": "m,d>0; b\u22652; m\u2264d+1,d\u2264m+1; m\u22642*(b/(m+2)); d\u22642*(b/(d+2)).",
+   "name": "Pair.balanced"
+  },
+  {
+   "conclusion": "GridSpan 4 b (b+M+2) (expected 4 b (b+M+2)).",
+   "hypotheses": "4\u2264b, 2\u2264M, M*(M+4)<2*b+M+4.",
+   "name": "Pair.critical"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c).",
+   "hypotheses": "4\u2264b, b+4\u2264c, (c-b)*(c-b-1)<2*b+6.",
+   "name": "Pair.exact_band"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c).",
+   "hypotheses": "4\u2264b, b+4\u2264c, expected 4 b c=b+c-2.",
+   "name": "Pair.exact_rank"
+  }
+ ]
+}

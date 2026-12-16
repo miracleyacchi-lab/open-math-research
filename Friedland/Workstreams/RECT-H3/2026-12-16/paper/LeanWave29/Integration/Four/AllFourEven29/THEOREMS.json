@@ -1,0 +1,20 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "GridSpan 4 b (m+l) (2*m)",
+   "hypotheses": "0<l\u2264m, b=k+D, m=b+D, 0<D, m<k*l\u2264(D+2)*m",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.grid_bins"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "4\u2264b, b+3\u2264c, c\u22643*(b-1), expected 4 b c % 2 = 0",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.even_long"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "Strict 4 b c, expected 4 b c % 2 = 0",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.even_all"
+  }
+ ]
+}

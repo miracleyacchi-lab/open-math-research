@@ -1,0 +1,30 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": [
+  {
+   "conclusion": "The d+1 padded bin widths sum to at most k+d.",
+   "hypotheses": "Arbitrary natural k,l,m,d.",
+   "name": "RectangularH3.Four.Bins.width_total"
+  },
+  {
+   "conclusion": "\u03a3_i row t a i * (t i)^r * col t i s = [s.val+r=a.val].",
+   "hypotheses": "Injective nodes t:Fin m\u2192\u2102, a,s:Fin m, natural r\u2264a.val.",
+   "name": "RectangularH3.Four.Bins.moment"
+  },
+  {
+   "conclusion": "col t i 0\u22600.",
+   "hypotheses": "m\u22600, injective t:Fin m\u2192\u2102, i:Fin m.",
+   "name": "RectangularH3.Four.Bins.origin_ne"
+  },
+  {
+   "conclusion": "The completed divided-difference moment is exactly pulse u a s x, for all s and x.",
+   "hypotheses": "Injective nodes, u\u2264a.val+1.",
+   "name": "RectangularH3.Four.Bins.completed"
+  },
+  {
+   "conclusion": "The initial-block seed polynomial evaluates to col t i 0 times the prescribed bin monomial at all nodes.",
+   "hypotheses": "m\u22600, injective nodes, any bin j and column p.",
+   "name": "RectangularH3.Four.Bins.seed_eval"
+  }
+ ]
+}

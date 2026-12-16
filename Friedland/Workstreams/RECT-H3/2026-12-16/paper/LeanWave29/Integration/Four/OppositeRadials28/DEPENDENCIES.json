@@ -1,0 +1,170 @@
+{
+ "continued_commit": "a778c27c4553ab48fdffa4d46e5635c7ff531ea8",
+ "modules": {
+  "BinFourier28": {
+   "closure": "12ed646833a9fd02059601bffcc67b45062c27ae5b7f812d3582cb33321ecf7e",
+   "deps": [
+    "BinPath28",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.RingTheory.RootsOfUnity.Complex"
+   ],
+   "source": "1ed71bf7fe561863898c78581198d2eed0afdb5555a5f84457665d8d03e644ae"
+  },
+  "BinLock28": {
+   "closure": "0f8220ca47668d6a8e97c14e2a9af0b755e73f836c870f418a7e2aa6cc1d6e74",
+   "deps": [
+    "BinPerturb28"
+   ],
+   "source": "8328fb43921d52cf5b0f245f20270201e2d699ae554ff9250fb7f81ad044d245"
+  },
+  "BinMoment28": {
+   "closure": "b8c7063047a310ca15a9fac04934f412e3e2691dfe0b5be975137eba23b630ad",
+   "deps": [
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Data.Fin.Rev"
+   ],
+   "source": "8b903ba16ad40e379f0c5ce3528a94d4ae4f2bd8bc73ae0df0b0044aff121702"
+  },
+  "BinOpen28": {
+   "closure": "a3ad2f13e93e5b1d9a4685a08e38c2cb2722b60be0e1adc20154ae95e6981dd7",
+   "deps": [
+    "BinFourier28",
+    "ContactColumns"
+   ],
+   "source": "ae46cfaef4b579ec971f31acb4de4af152c6d88451b436dd46d9b839bc8bd602"
+  },
+  "BinPath28": {
+   "closure": "c9fd4193ac28a89a72c7fd5e4a2d96566d461571036de65358137cadc5127a5e",
+   "deps": [
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Tactic.Linarith"
+   ],
+   "source": "ca65b9a0d6734d942b330027c04961e5f71368ad17b76480fcc4b811cbcc5295"
+  },
+  "BinPerturb28": {
+   "closure": "9dbd6af5101264459f235d56ed13ac7ae68e09bc9e06d5fe3bafade9edfdf459",
+   "deps": [
+    "BinSignals28",
+    "SymPencil28"
+   ],
+   "source": "ebd8811c784796968ad5bd319a215684beb666f713dba7d5cbdf8d5694270c6e"
+  },
+  "BinProject28": {
+   "closure": "6343f2d3f9f3e2a468d86a875c729f2bc13883cacffeab4b0c60820cd484adbb",
+   "deps": [
+    "BinMoment28",
+    "BinWidths28",
+    "Mathlib.Algebra.Ring.GeomSum"
+   ],
+   "source": "d97cfa9031b4764f9fa4e7a119763d13c5bda7dfbc6d7f6c65c9a619cca5497d"
+  },
+  "BinRows28": {
+   "closure": "fecd21134f59d5bae84940372af5630743cf2899c5bcf42c5e22942cedd12aa0",
+   "deps": [
+    "BinSeats28"
+   ],
+   "source": "57f8b86d818472b6bf541de4e9df1a7ced4ccf979e64f381c2458b5495f03b4a"
+  },
+  "BinSeats28": {
+   "closure": "e01f73fbf6183d43e7c8ff6ae06f8dc8f14a982a6e7a0a3a29c24359e8c2f14c",
+   "deps": [
+    "BinShape28",
+    "BinProject28",
+    "Mathlib.Data.Fintype.Sigma",
+    "Mathlib.Data.Fintype.BigOperators"
+   ],
+   "source": "14a9bb7c02aeb246f149233986b7b8aa4007c81e21e5e7acba256e9f7cf52e8f"
+  },
+  "BinShape28": {
+   "closure": "cf4900665a1fa8c02e8d111951f81301d8d9c569f029b9243f260dddf059928b",
+   "deps": [
+    "BinWidths28"
+   ],
+   "source": "a44edd3ee973338f9cd223b02a5313913a0cad966fd3507703f470319c3f4109"
+  },
+  "BinSignals28": {
+   "closure": "1748a76c89a2644f99bfef0fc8bd47a5f26d3401350bfc228937b3fd4d2397a5",
+   "deps": [
+    "BinRows28"
+   ],
+   "source": "afae5a98168007079fe1d4da41f66accee10cdf633f13bd222c6316b9df7de0b"
+  },
+  "BinWidths28": {
+   "closure": "92d8c471a454bc06ce06ea96d997056e18b45f8de53fc20f89165c039c9e815c",
+   "deps": [
+    "BinOpen28"
+   ],
+   "source": "49e71358056611d92b16069fb73a69a291844c55c8390dfa7306b183cbdecee0"
+  },
+  "ContactColumns": {
+   "closure": "d993cd5143c2cd2b9ef466abaea33e65b9830aa7bc4cfc72a87e81d09659ceb9",
+   "deps": [
+    "ContactOpen"
+   ],
+   "source": "7d54273d8faf36adc3bd23694f62774a02b33b9687b2d6cb0b3d9f74080de97d"
+  },
+  "ContactOpen": {
+   "closure": "be50c9097086636c227f53d5e20a00b1c6d73b6501f9091b8418c4c4fe26d136",
+   "deps": [
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.Data.Complex.Basic"
+   ],
+   "source": "1bc2b7ce7f32e206fdc981606bbd3c2d1e818f63813610ab370b8b4c815a0cf6"
+  },
+  "OppChain28": {
+   "closure": "a0a0d19a2231b23b78ef874f9cafff68fd79104e107c6f8cd011534a848b364f",
+   "deps": [
+    "OppModel28"
+   ],
+   "source": "c93e28e52544276a26041aa5685362e04238d8e99d8f14be3dceb71efe4001d8"
+  },
+  "OppCramer28": {
+   "closure": "fa56ee44003572ff7182ae0ea0e92a82f10ef996a315a1ca7dbe965f70df58fc",
+   "deps": [
+    "OppChain28"
+   ],
+   "source": "dd98cd224e919b96beaa59702500ac74ebf3dde3b672f02b5475575e065ae941"
+  },
+  "OppLocked28": {
+   "closure": "c3b4ffb63baac8014d9c4734e8a0ca97c75293f213e923df8652e58bed83953c",
+   "deps": [
+    "OppCramer28"
+   ],
+   "source": "1033fa95c51b325a7dd20b6bff0146768d1dbf788725398084c3553023a18a02"
+  },
+  "OppModel28": {
+   "closure": "83368752945937066f5a5f584ce7f2a3ef327cfa640a77a9f21f2f4d6871d134",
+   "deps": [
+    "BinLock28"
+   ],
+   "source": "c0a737baf368eaf06dd822e45bac564c4cff5ff2685844798824f0a40f49c546"
+  },
+  "OppRadial28": {
+   "closure": "e318cf23ba50ad03c6ca47ed592e118147e63a1ec05006e4752b09497abf725f",
+   "deps": [
+    "OppLocked28",
+    "OppTests28"
+   ],
+   "source": "792850c5c5b50fac01c38033fd051e2436316b1486824545c61e86b1d85e5f06"
+  },
+  "OppTests28": {
+   "closure": "986defed9c317b5b6017752bc832ce38e06321421b709f6cd96f5164e24fe941",
+   "deps": [
+    "OppCramer28"
+   ],
+   "source": "eda1d681a8791a2577a67aa3e4dff35f3b228afc20381f7b3e1b989f20ab30ce"
+  },
+  "SymPencil28": {
+   "closure": "3eac34015460c720878077449d90ac4c98d33018d6cc2cac5db0fca699d12c6f",
+   "deps": [
+    "ContactColumns"
+   ],
+   "source": "61a57460d70d8980f44f466491826a160dbd8fdabfb550554bcce0aa7a966c5c"
+  }
+ },
+ "start_commit": "b620ca32733ff9acba491b58f05e70c311a63c97"
+}

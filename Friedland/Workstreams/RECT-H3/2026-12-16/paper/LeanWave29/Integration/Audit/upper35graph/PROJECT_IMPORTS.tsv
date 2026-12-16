@@ -1,0 +1,271 @@
+Coverage	Init	Lean
+GridBase	Init	Mathlib.Algebra.MvPolynomial.Funext	Mathlib.Analysis.Complex.Basic	Mathlib.Combinatorics.Nullstellensatz	Mathlib.LinearAlgebra.Matrix.NonsingularInverse	Mathlib.Tactic.Ring
+Target	Coverage	GridBase	Init	Mathlib.Algebra.Order.Floor.Div
+MatchingCases	Init	Target
+ContactOpen	Init	Mathlib.Algebra.MvPolynomial.Funext	Mathlib.Data.Complex.Basic	Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+SliceOpen	ContactOpen	Init
+MatchingSliceMatrix	Init	SliceOpen
+PacketLimit	Init	Mathlib.Analysis.Complex.Basic	Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+PacketRows	Init	Mathlib.Tactic.Ring	PacketLimit
+PacketTransfer	Init	PacketRows
+PacketTarget	Init	PacketTransfer	Target
+PacketCharges	Init	PacketTarget
+PacketReceiver	Init	PacketCharges
+MatchingSliceRows	Init	PacketReceiver
+MatchingSliceLayout	Init	MatchingSliceMatrix	MatchingSliceRows	Mathlib.Logic.Equiv.Fin.Rotate
+MatchingSliceGlue	Init	MatchingSliceLayout
+Plateau	Init	Target
+PlateauEndpoint	Init	Plateau
+MatchingSliceBudget	Init	MatchingSliceGlue	PlateauEndpoint
+MatchingCovers	Init	MatchingCases	MatchingSliceBudget
+PacketBinAddress	Init	Mathlib.Algebra.BigOperators.Group.Finset.Basic	Mathlib.Data.Finset.Range	Mathlib.Data.Nat.Basic
+PacketBinFourier	Init	Mathlib.LinearAlgebra.Vandermonde	Mathlib.RingTheory.RootsOfUnity.Complex	PacketBinAddress
+PacketBinMoments	Init	Mathlib.Algebra.Field.GeomSum	Mathlib.LinearAlgebra.Matrix.Block	PacketBinFourier
+PacketBinExtract	Init	PacketBinMoments
+PacketBinBlocks	Init	PacketBinExtract
+PacketBinTangent	Init	PacketBinBlocks	PacketCharges
+PacketBinFull	Init	Mathlib.LinearAlgebra.Matrix.ToLin	PacketBinBlocks
+PacketBinLimit	Init	Mathlib.LinearAlgebra.Matrix.ToLin	PacketLimit
+PacketBinLift	Init	PacketBinBlocks	PacketBinLimit
+PacketCharts	GridBase	Init
+PacketBinOpen	Init	Mathlib.LinearAlgebra.Matrix.ToLin	PacketBinFourier	PacketCharts
+PacketBinLocal	Init	PacketBinLift	PacketBinOpen
+PacketStarPrefix	Init	Mathlib.LinearAlgebra.Matrix.ToLin	PacketReceiver
+PacketBinGraphs	Init	PacketCharges
+PacketStarQuot	Init	PacketBinGraphs	PacketReceiver
+PacketStarFill	Init	PacketBinLocal	PacketStarPrefix	PacketStarQuot
+PacketStarStack	Init	PacketBinFull	PacketStarFill
+PacketMultiColumns	Init	PacketStarStack
+PacketMultiPile	Init	PacketMultiColumns
+PacketSeparate	Init	PacketTarget
+PacketDifference	Init	PacketSeparate
+PacketCore	Init	PacketCharges	PacketDifference
+PacketSlots	Init	Mathlib.LinearAlgebra.FiniteDimensional.Lemmas	PacketCharts
+PacketCondition	Init	PacketSlots
+PacketFibre	Init	Mathlib.Algebra.MvPolynomial.Monad	PacketCondition
+PacketSpark	Init	PacketFibre
+PacketQuotient	Init	PacketSpark
+PacketPlain	Init	PacketCore	PacketQuotient
+PacketUniversal	Init	PacketPlain
+PacketRecipe	Init	PacketReceiver	PacketUniversal
+PacketAssembly	Init	PacketRecipe
+PacketStarCorrection	Init	PacketCharts
+PacketStarChart	Init	PacketAssembly	PacketStarCorrection	PacketStarStack
+PacketMultiChart	Init	PacketMultiPile	PacketStarChart
+PacketPlacement	Init	PacketAssembly
+PacketCover	Init	PacketPlacement
+PacketStarLabels	Init	PacketCover	PacketStarChart
+PacketStarAlign	Init	PacketStarLabels
+PacketMultiSplit	Init	PacketMultiPile	PacketStarAlign
+PacketMultiOutput	Init	PacketBinTangent	PacketMultiChart	PacketMultiSplit
+PacketStarActual	Init	PacketBinTangent	PacketStarChart
+PacketBinResolve	Init	PacketBinFull	PacketBinTangent
+PacketBinInstall	Init	PacketBinGraphs	PacketBinResolve
+PacketStarSpecialize	Init	PacketBinInstall	PacketStarLabels
+PacketStarGlue	Init	PacketStarActual	PacketStarAlign	PacketStarSpecialize
+PacketMultiGlue	Init	PacketMultiOutput	PacketStarGlue
+PacketMultiCycle	Init	Mathlib.Algebra.Group.Fin.Basic	PacketMultiGlue
+PacketBinCount	Init	Mathlib.Algebra.BigOperators.Fin	Mathlib.Data.Finset.Sum	PacketBinAddress
+PacketBinPlace	Init	PacketBinBlocks
+PacketBinUniform	Init	PacketBinCount	PacketBinLocal	PacketBinPlace
+PacketMultiProfile	Init	PacketBinUniform
+PacketMultiFill	Init	PacketMultiProfile	PacketStarFill
+PacketMultiLabels	Init	PacketCover	PacketMultiChart	PacketMultiFill
+PacketMultiSpecialize	Init	PacketMultiLabels	PacketStarSpecialize
+PacketMultiUniform	Init	PacketMultiCycle	PacketMultiSpecialize
+MidSpareGeometry	Init	PacketMultiUniform
+UniformChoice	Init	Mathlib.Algebra.Order.Floor.Div
+MidSpareBudget	Init	MatchingCovers	MidSpareGeometry	UniformChoice
+UniformShape	Init	PlateauEndpoint
+MidSpareCritical	Init	MidSpareBudget	UniformShape
+PencilHeadCuts	Init	Lean.Elab.Tactic.Omega
+PencilPairsLocal	Init	Mathlib.Algebra.Module.Pi	Mathlib.Algebra.Module.Submodule.Basic	Mathlib.Data.Complex.Basic	Mathlib.Tactic.Convert	Mathlib.Tactic.LinearCombination	Mathlib.Tactic.Ring	PencilHeadCuts
+PencilWideLocal	Init	PencilPairsLocal
+PencilWideCells	Init	PencilWideLocal
+PencilWideRank	ContactOpen	Init	PencilWideCells
+PencilWideGlobal	Init	PacketTarget	PencilWideRank
+PencilWideBudget	Init	MatchingSliceBudget	PencilWideGlobal
+PencilWideGate	Init	MatchingCovers	PencilWideBudget
+KernelBool	Init	Lean.Elab.Tactic.Basic
+NineSplitRoute25	Init	KernelBool
+PacketLowerAtlas	Init	Lean.Elab.Tactic.Decide	Lean.Elab.Tactic.Omega
+SplitBatch27	Init	NineSplitRoute25	PacketLowerAtlas
+MatrixBlock26	Init	Mathlib.Algebra.BigOperators.Ring.Finset	Mathlib.Data.Fintype.BigOperators	Mathlib.Data.Matrix.Mul	Mathlib.Logic.Equiv.Fin.Basic
+SplitRaw26	Init	Mathlib.Data.Complex.Basic	Mathlib.Data.Fintype.Basic	Mathlib.Data.Matrix.Mul
+SplitCore26	ContactOpen	Init	SplitRaw26
+SplitSparse26	Init	SplitRaw26
+SplitShare26	Init	SplitCore26	SplitSparse26
+SplitCols26	Init	SplitRaw26
+SplitSupported26	Init	SplitCols26	SplitSparse26
+SplitGlue26	Init	MatrixBlock26	SplitShare26	SplitSupported26
+SplitRelabel26	Init	MatrixBlock26	SplitRaw26
+SplitFin26	Init	NineSplitRoute25	SplitGlue26	SplitRelabel26
+ModularLift	Init	Mathlib.Algebra.Field.ZMod	Mathlib.Data.ZMod.Basic	Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+ProjectedLift	Init	Mathlib.LinearAlgebra.Prod	Mathlib.LinearAlgebra.Quotient.Basic
+ProjectedTangent	Init	Mathlib.Tactic.Ring	ModularLift	ProjectedLift	Target
+SplitGridBridge26	Init	MatrixBlock26	ProjectedTangent	SplitRaw26
+SplitLeaf26	Init	KernelBool	NineSplitRoute25	SplitRaw26
+SplitGridBatch27	Init	PlateauEndpoint	SplitBatch27	SplitFin26	SplitGridBridge26	SplitLeaf26
+U35Coverage	Init	SplitBatch27
+U35Bridge	Init	MidSpareCritical	PencilWideGate	SplitGridBatch27	U35Coverage
+U35Compact	Init	U35Coverage
+U35A13S0	Init	SplitBatch27
+U35A13S1	Init	SplitBatch27
+U35A13S2	Init	SplitBatch27
+U35A13S3	Init	SplitBatch27
+U35A13S4	Init	SplitBatch27
+U35A13S5	Init	SplitBatch27
+U35A13S6	Init	SplitBatch27
+U35A13S7	Init	SplitBatch27
+U35A13S8	Init	SplitBatch27
+U35Reg13	Init	U35A13S0	U35A13S1	U35A13S2	U35A13S3	U35A13S4	U35A13S5	U35A13S6	U35A13S7	U35A13S8	U35Compact
+U35Endpoint	Init	U35Bridge	U35Compact	U35Reg13
+U35A14S0	Init	SplitBatch27
+U35A14S1	Init	SplitBatch27
+U35A14S2	Init	SplitBatch27
+U35A14S3	Init	SplitBatch27
+U35A14S4	Init	SplitBatch27
+U35Reg14	Init	U35A14S0	U35A14S1	U35A14S2	U35A14S3	U35A14S4	U35Compact
+U35A15S0	Init	SplitBatch27
+U35A15S1	Init	SplitBatch27
+U35A15S2	Init	SplitBatch27
+U35A15S3	Init	SplitBatch27
+U35A15S4	Init	SplitBatch27
+U35A15S5	Init	SplitBatch27
+U35Reg15	Init	U35A15S0	U35A15S1	U35A15S2	U35A15S3	U35A15S4	U35A15S5	U35Compact
+U35A16S0	Init	SplitBatch27
+U35A16S1	Init	SplitBatch27
+U35A16S2	Init	SplitBatch27
+U35A16S3	Init	SplitBatch27
+U35A16S4	Init	SplitBatch27
+U35A16S5	Init	SplitBatch27
+U35A16S6	Init	SplitBatch27
+U35Reg16	Init	U35A16S0	U35A16S1	U35A16S2	U35A16S3	U35A16S4	U35A16S5	U35A16S6	U35Compact
+U35A17S0	Init	SplitBatch27
+U35A17S1	Init	SplitBatch27
+U35A17S2	Init	SplitBatch27
+U35A17S3	Init	SplitBatch27
+U35A17S4	Init	SplitBatch27
+U35A17S5	Init	SplitBatch27
+U35A17S6	Init	SplitBatch27
+U35A17S7	Init	SplitBatch27
+U35A17S8	Init	SplitBatch27
+U35A17S9	Init	SplitBatch27
+U35Reg17	Init	U35A17S0	U35A17S1	U35A17S2	U35A17S3	U35A17S4	U35A17S5	U35A17S6	U35A17S7	U35A17S8	U35A17S9	U35Compact
+U35A18S0	Init	SplitBatch27
+U35A18S1	Init	SplitBatch27
+U35A18S10	Init	SplitBatch27
+U35A18S11	Init	SplitBatch27
+U35A18S12	Init	SplitBatch27
+U35A18S2	Init	SplitBatch27
+U35A18S3	Init	SplitBatch27
+U35A18S4	Init	SplitBatch27
+U35A18S5	Init	SplitBatch27
+U35A18S6	Init	SplitBatch27
+U35A18S7	Init	SplitBatch27
+U35A18S8	Init	SplitBatch27
+U35A18S9	Init	SplitBatch27
+U35Reg18	Init	U35A18S0	U35A18S1	U35A18S10	U35A18S11	U35A18S12	U35A18S2	U35A18S3	U35A18S4	U35A18S5	U35A18S6	U35A18S7	U35A18S8	U35A18S9	U35Compact
+U35A19S0	Init	SplitBatch27
+U35A19S1	Init	SplitBatch27
+U35A19S2	Init	SplitBatch27
+U35A19S3	Init	SplitBatch27
+U35A19S4	Init	SplitBatch27
+U35A19S5	Init	SplitBatch27
+U35A19S6	Init	SplitBatch27
+U35A19S7	Init	SplitBatch27
+U35A19S8	Init	SplitBatch27
+U35Reg19	Init	U35A19S0	U35A19S1	U35A19S2	U35A19S3	U35A19S4	U35A19S5	U35A19S6	U35A19S7	U35A19S8	U35Compact
+U35A20S0	Init	SplitBatch27
+U35A20S1	Init	SplitBatch27
+U35A20S10	Init	SplitBatch27
+U35A20S11	Init	SplitBatch27
+U35A20S12	Init	SplitBatch27
+U35A20S13	Init	SplitBatch27
+U35A20S14	Init	SplitBatch27
+U35A20S15	Init	SplitBatch27
+U35A20S16	Init	SplitBatch27
+U35A20S2	Init	SplitBatch27
+U35A20S3	Init	SplitBatch27
+U35A20S4	Init	SplitBatch27
+U35A20S5	Init	SplitBatch27
+U35A20S6	Init	SplitBatch27
+U35A20S7	Init	SplitBatch27
+U35A20S8	Init	SplitBatch27
+U35A20S9	Init	SplitBatch27
+U35Reg20	Init	U35A20S0	U35A20S1	U35A20S10	U35A20S11	U35A20S12	U35A20S13	U35A20S14	U35A20S15	U35A20S16	U35A20S2	U35A20S3	U35A20S4	U35A20S5	U35A20S6	U35A20S7	U35A20S8	U35A20S9	U35Compact
+U35A21S0	Init	SplitBatch27
+U35A21S1	Init	SplitBatch27
+U35A21S10	Init	SplitBatch27
+U35A21S11	Init	SplitBatch27
+U35A21S12	Init	SplitBatch27
+U35A21S13	Init	SplitBatch27
+U35A21S2	Init	SplitBatch27
+U35A21S3	Init	SplitBatch27
+U35A21S4	Init	SplitBatch27
+U35A21S5	Init	SplitBatch27
+U35A21S6	Init	SplitBatch27
+U35A21S7	Init	SplitBatch27
+U35A21S8	Init	SplitBatch27
+U35A21S9	Init	SplitBatch27
+U35Reg21	Init	U35A21S0	U35A21S1	U35A21S10	U35A21S11	U35A21S12	U35A21S13	U35A21S2	U35A21S3	U35A21S4	U35A21S5	U35A21S6	U35A21S7	U35A21S8	U35A21S9	U35Compact
+U35A22S0	Init	SplitBatch27
+U35A22S1	Init	SplitBatch27
+U35A22S10	Init	SplitBatch27
+U35A22S11	Init	SplitBatch27
+U35A22S12	Init	SplitBatch27
+U35A22S13	Init	SplitBatch27
+U35A22S14	Init	SplitBatch27
+U35A22S2	Init	SplitBatch27
+U35A22S3	Init	SplitBatch27
+U35A22S4	Init	SplitBatch27
+U35A22S5	Init	SplitBatch27
+U35A22S6	Init	SplitBatch27
+U35A22S7	Init	SplitBatch27
+U35A22S8	Init	SplitBatch27
+U35A22S9	Init	SplitBatch27
+U35Reg22	Init	U35A22S0	U35A22S1	U35A22S10	U35A22S11	U35A22S12	U35A22S13	U35A22S14	U35A22S2	U35A22S3	U35A22S4	U35A22S5	U35A22S6	U35A22S7	U35A22S8	U35A22S9	U35Compact
+U35A23S0	Init	SplitBatch27
+U35A23S1	Init	SplitBatch27
+U35A23S10	Init	SplitBatch27
+U35A23S11	Init	SplitBatch27
+U35A23S12	Init	SplitBatch27
+U35A23S13	Init	SplitBatch27
+U35A23S14	Init	SplitBatch27
+U35A23S15	Init	SplitBatch27
+U35A23S16	Init	SplitBatch27
+U35A23S17	Init	SplitBatch27
+U35A23S18	Init	SplitBatch27
+U35A23S19	Init	SplitBatch27
+U35A23S2	Init	SplitBatch27
+U35A23S3	Init	SplitBatch27
+U35A23S4	Init	SplitBatch27
+U35A23S5	Init	SplitBatch27
+U35A23S6	Init	SplitBatch27
+U35A23S7	Init	SplitBatch27
+U35A23S8	Init	SplitBatch27
+U35A23S9	Init	SplitBatch27
+U35Reg23	Init	U35A23S0	U35A23S1	U35A23S10	U35A23S11	U35A23S12	U35A23S13	U35A23S14	U35A23S15	U35A23S16	U35A23S17	U35A23S18	U35A23S19	U35A23S2	U35A23S3	U35A23S4	U35A23S5	U35A23S6	U35A23S7	U35A23S8	U35A23S9	U35Compact
+U35A24S0	Init	SplitBatch27
+U35A24S1	Init	SplitBatch27
+U35A24S10	Init	SplitBatch27
+U35A24S11	Init	SplitBatch27
+U35A24S12	Init	SplitBatch27
+U35A24S13	Init	SplitBatch27
+U35A24S14	Init	SplitBatch27
+U35A24S15	Init	SplitBatch27
+U35A24S16	Init	SplitBatch27
+U35A24S17	Init	SplitBatch27
+U35A24S18	Init	SplitBatch27
+U35A24S19	Init	SplitBatch27
+U35A24S2	Init	SplitBatch27
+U35A24S3	Init	SplitBatch27
+U35A24S4	Init	SplitBatch27
+U35A24S5	Init	SplitBatch27
+U35A24S6	Init	SplitBatch27
+U35A24S7	Init	SplitBatch27
+U35A24S8	Init	SplitBatch27
+U35A24S9	Init	SplitBatch27
+U35Reg24	Init	U35A24S0	U35A24S1	U35A24S10	U35A24S11	U35A24S12	U35A24S13	U35A24S14	U35A24S15	U35A24S16	U35A24S17	U35A24S18	U35A24S19	U35A24S2	U35A24S3	U35A24S4	U35A24S5	U35A24S6	U35A24S7	U35A24S8	U35A24S9	U35Compact
+U35Routes13to24	Init	U35Reg13	U35Reg14	U35Reg15	U35Reg16	U35Reg17	U35Reg18	U35Reg19	U35Reg20	U35Reg21	U35Reg22	U35Reg23	U35Reg24
+U35Final	Init	U35Endpoint	U35Routes13to24

@@ -974,3 +974,7 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 ### Lean Wave 28 middle-field completion
 
 [Exact smallUpper35, compiled source inventory and replay](2026-12-16/paper/LeanWave28/MiddleClosure/README.md). Upper35.smallUpper35 matches the original paper interface without new premises. Together with lower and narrow-upper fields, all three pieces and 129,798 strict formats are Lean-certified. No official checker acceptance or all-parameter H3 claimed.
+
+### Lean Wave 29 integration and short checks
+
+[Checked sources, exact residual rosters and audit scopes](2026-12-16/paper/LeanWave29/Integration/README.md). MiddleFinal28 supplies the exact three fields, leaving ten explicit obligations. First-axis 10 short 29→3 and first-axis 12 short 68→5 are checked using actual GridSpan proofs. Large/ and Design/ carry their stated partial structural results only.

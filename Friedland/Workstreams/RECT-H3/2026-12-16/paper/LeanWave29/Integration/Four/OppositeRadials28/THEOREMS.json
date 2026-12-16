@@ -1,0 +1,20 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": [
+  {
+   "conclusion": "For the explicit model rows, the radial equations jointly with the k first-arm pivots are injective.",
+   "hypotheses": "Equivalences Middle k s \u2243 P and Labels k s \u2243 Fin m; injective t:Fin m\u2192\u2102.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.model_locked"
+  },
+  {
+   "conclusion": "The polynomial Cramer-corrected vector annihilates Q0_j+x Q1_j identically.",
+   "hypotheses": "Any k pivots, any projected pair Q, any slope x, any middle vector y and column j.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.lift_ann"
+  },
+  {
+   "conclusion": "There are Q' and actual opposite middle vectors Y such that Separate t z y w u Q' and Presents t Q' Y: all radial solutions (f,g) are exactly the linear combinations of the projected columns.",
+   "hypotheses": "Fintype.card P=k+1+s, m=k+2+2*s, injective t:Fin m\u2192\u2102; arbitrary z,y,w,u with Separate t z y w u Q for some Q.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.exists_realization"
+  }
+ ]
+}

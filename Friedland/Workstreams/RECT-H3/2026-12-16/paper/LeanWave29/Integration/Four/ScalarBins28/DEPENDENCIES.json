@@ -1,0 +1,48 @@
+{
+ "continued_commit": "7d21a120046b4640ac0219f2e795a5e2ac5839fa",
+ "modules": {
+  "BinFourier28": {
+   "closure": "12ed646833a9fd02059601bffcc67b45062c27ae5b7f812d3582cb33321ecf7e",
+   "deps": [
+    "BinPath28",
+    "Mathlib.LinearAlgebra.Vandermonde",
+    "Mathlib.RingTheory.RootsOfUnity.Complex"
+   ],
+   "source": "1ed71bf7fe561863898c78581198d2eed0afdb5555a5f84457665d8d03e644ae"
+  },
+  "BinOpen28": {
+   "closure": "a3ad2f13e93e5b1d9a4685a08e38c2cb2722b60be0e1adc20154ae95e6981dd7",
+   "deps": [
+    "BinFourier28",
+    "ContactColumns"
+   ],
+   "source": "ae46cfaef4b579ec971f31acb4de4af152c6d88451b436dd46d9b839bc8bd602"
+  },
+  "BinPath28": {
+   "closure": "c9fd4193ac28a89a72c7fd5e4a2d96566d461571036de65358137cadc5127a5e",
+   "deps": [
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Tactic.Linarith"
+   ],
+   "source": "ca65b9a0d6734d942b330027c04961e5f71368ad17b76480fcc4b811cbcc5295"
+  },
+  "ContactColumns": {
+   "closure": "d993cd5143c2cd2b9ef466abaea33e65b9830aa7bc4cfc72a87e81d09659ceb9",
+   "deps": [
+    "ContactOpen"
+   ],
+   "source": "7d54273d8faf36adc3bd23694f62774a02b33b9687b2d6cb0b3d9f74080de97d"
+  },
+  "ContactOpen": {
+   "closure": "be50c9097086636c227f53d5e20a00b1c6d73b6501f9091b8418c4c4fe26d136",
+   "deps": [
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.Data.Complex.Basic"
+   ],
+   "source": "1bc2b7ce7f32e206fdc981606bbd3c2d1e818f63813610ab370b8b4c815a0cf6"
+  }
+ },
+ "start_commit": "b620ca32733ff9acba491b58f05e70c311a63c97"
+}

@@ -1,0 +1,25 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": [
+  {
+   "conclusion": "S=\u2205.",
+   "hypotheses": "0<m,l\u2264m; S a finite set of cells in Fin k \u00d7 Fin l, each with an outgoing Link m to a cell in S.",
+   "name": "RectangularH3.Four.Bins.no_cycle"
+  },
+  {
+   "conclusion": "v=0.",
+   "hypotheses": "0<m,l\u2264m,k*l\u2264d*m; z:Fin m\u2192\u2102 injective with z_i^m=1; all absolute-position samples vanish as stated in BinFourier28.lean.",
+   "name": "RectangularH3.Four.Bins.fourier_clear"
+  },
+  {
+   "conclusion": "There exist vectors z indexed by Fin m for which Interpolates k d t z holds for t in a nonempty principal open.",
+   "hypotheses": "0<m,l\u2264m,k*l\u2264d*m.",
+   "name": "RectangularH3.Four.Bins.open_bins"
+  },
+  {
+   "conclusion": "There are injective, nonzero complex nodes t and vectors z:Fin m\u2192Fin l\u2192\u2102 with Interpolates k d t z.",
+   "hypotheses": "0<m,l\u2264m,k*l\u2264d*m.",
+   "name": "RectangularH3.Four.Bins.interpolation"
+  }
+ ]
+}
