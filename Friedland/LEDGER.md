@@ -5662,3 +5662,6 @@ All numeric-only and unverified geometric residuals remain separate.
 
 - Independent 17-module sheared terminal: `long_all32` accepts q≤a or 3∣q with both budgets; infinite separation `long_gain32` proves actual GridSpan on (6k+5,16k+16,26k+21), k≥0, while Certified31 fails. ExactModulo formalizes the earlier Long31 criterion at the official rank.
 - Bidirectional prices, same-rank transfer, and actual (14,15,114;170) endpoint are Lean checked. QuotaRoute32 proves owner sizes on its three long-axis ranges, not the remaining mixed-incidence theorem.
+
+- PairUnion33 joins the two detection witnesses with independently chosen second and third factors under a common projection, slopes and pairing. It yields actual GridSpan from explicit conditions; construction of both witnesses throughout Paired remains open.
+- Exact C-only price-scope accounting is separated from the Lean theorem (not a new coverage count against all prior methods).

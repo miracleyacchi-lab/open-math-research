@@ -1,0 +1,30 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "Generic (fun e : Unit \u2192 \u2102 => L(e ()) has zero kernel)",
+   "hypotheses": "V,W complex vector spaces; V finite-dimensional; affine family L(e)=F+e(G\u2212F):V\u2192W with L(w) injective",
+   "name": "RectangularH3.Four.Jet.along_any"
+  },
+  {
+   "conclusion": "There are common middle lists X,A satisfying regular Erased, DetectH at X,Z,A,R and DetectG at X,Z\u2032,A,R\u2032.",
+   "hypotheses": "Finite J,S,K,P, finite-dimensional C; shared \u03c4,t,T,p,r,w, injective t,T; \u03c0 idempotent fixes regular Y and Y\u2032; Deletable \u03c0 Yreg; Total W\u2032; DetectH at Y,Z,W,R and DetectG at Y\u2032,Z\u2032,W\u2032,R\u2032",
+   "name": "RectangularH3.Four.Jet.middle_meet"
+  },
+  {
+   "conclusion": "There are common middle and third lists X,B,A,D with regular Erased, DetectH and DetectG at those same lists.",
+   "hypotheses": "as in middle_meet",
+   "name": "RectangularH3.Four.Jet.common_lists"
+  },
+  {
+   "conclusion": "Simultaneous b c m \u03b4 as in PairSurface32",
+   "hypotheses": "Independent b c m \u03b4 as in PairUnion33",
+   "name": "RectangularH3.Four.Jet.independent_simultaneous"
+  },
+  {
+   "conclusion": "\u2200 b c, Strict 4 b c \u2192 GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "For every strict 4,b,c and k,l,m,D,\u03b4 with b=k+D+1, m=b+D, c=m+1+l, expected 4 b c=2*m+1, PairData k l m D \u03b4 and (k+1)*(l+1)+\u03b4\u2264(D+3)*(m+1), Independent b c m \u03b4 exists.",
+   "name": "RectangularH3.Four.Jet.four_independent"
+  }
+ ]
+}

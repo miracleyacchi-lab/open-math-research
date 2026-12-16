@@ -1042,3 +1042,5 @@ and the integrated 2+3 short residual. Official H3 remains open here.
 Quarter-rate whole branch `wide_four`: LeanWave33/Late/Wide/frozen34-quarter with Results/Wide/frozen34-data.
 
 [Checked sheared gain, exact modulo gate, and bidirectional prices](2026-12-16/paper/LeanWave33/Terminal/README.md).
+
+[Separate H/G witnesses and reproducible price coverage accounting](2026-12-16/paper/LeanWave33/Added/README.md).
