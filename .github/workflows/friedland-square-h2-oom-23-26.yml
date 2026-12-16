@@ -166,6 +166,23 @@ jobs:
           run-id: 49750289859
           name: square-h2-oom-23-26-23_26-1
           path: ${{ runner.temp }}/partial_2020
+      - name: Fetch and verify the newly audited partial ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "miracleyacchi-lab/open-math-research"
+          p="$RUNNER_TEMP/partial_exact_latest.zip"
+          curl --fail --silent --show-error --location --retry 2 --max-time 300 \
+            --max-filesize 536870912 -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' --output "$p" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17019476632/zip"
+          echo "4c511aea249c5a17df9a43c20c69ded81a788455d733bd8c94a2ac4c26dac812  $p" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/partial_exact_latest"
+          unzip -q "$p" -d "$RUNNER_TEMP/partial_exact_latest"
+          test -f "$RUNNER_TEMP/partial_exact_latest/receipt.json"
+          test -f "$RUNNER_TEMP/partial_exact_latest/full_receipt.json"
       - name: Reuse audited exact dependencies and check one untouched case
         shell: bash
         run: |
@@ -213,7 +230,9 @@ jobs:
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1707")
           test -f "$RUNNER_TEMP/partial_2020/receipt.json"
           args+=(--reuse-closure "$RUNNER_TEMP/partial_2020")
-          test "${#args[@]}" -eq 72
+          test -f "$RUNNER_TEMP/partial_exact_latest/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_exact_latest")
+          test "${#args[@]}" -eq 74
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
           date -u +%FT%TZ > "$RUNNER_TEMP/check-start-utc"
