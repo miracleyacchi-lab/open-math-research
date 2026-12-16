@@ -1,0 +1,9 @@
+# Independent radial supplementation
+
+Let A and B be the coordinate vector spaces on the two pair axes over the complex field; write V for the space of their pair matrices. Let S be an arbitrary fixed subspace of V, with n at most dim(V/S).
+
+1. The coordinate rank-one cells span V, hence their images span V/S; explicitly the expansion of any matrix into these cells gives the quotient expansion after applying the quotient map. Choose n independent images among this spanning list. No generic condition on S is imposed.
+2. Use those coordinate cells to realize one list of n actual rank-one pairs. A linear map from V to coordinates of V/S reads their images. Its matrix on n arbitrary rank-one pairs has polynomial entries: each pair contributes the product of its two marked coordinates, times the evaluation of the coordinate cell. At the displayed witness the n columns are independent. The polynomial rank-open theorem therefore supplies one nonempty principal open on the entire new parameter list, on which the n images are independent modulo S.
+3. Fix any list on this open. Given an arbitrary previous functional F and new right hand sides p_i, extend the rule sending each selected quotient image to p_i-F(R_i) to a linear functional H on V/S. This is ordinary extension from an independent family. The functional F+H∘quotient agrees with F on S and has the desired values. The open and its witness are selected before F and the requested values.
+
+The statement makes no independence assumption relating S to the newly chosen pairs because S is fixed first. In the intended global use, different owners can have different new lists. Scaling the rank witness to that situation requires building separate polynomial rank opens on the same original parameter space and intersecting them. This packet does not claim that an arbitrary moving S can be treated as frozen or that all labels can be freely selected twice.

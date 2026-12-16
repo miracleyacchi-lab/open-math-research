@@ -1,0 +1,3 @@
+* M / checked Lean: coordinate_supply selects n true coordinate radials with independent quotient images; scalar_open transports this to a principal open of genuine decomposable marks; scalar_correct gives every target scalar value while preserving the whole prior span S.
+* C / recorded build: warnings-as-errors, 37.07 seconds, peak 2,245,308 KiB, axiom audit limited to the three new public lemmas. No separate module replay.
+* O: moving spaces over the original mark variables, normalized shared-edge geometry, owner-index/capacity data, exterior-label incidence, the complete width terminal and official H3. Numeric closure is not asserted.

@@ -1211,3 +1211,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave62: literal SIX deformation equations
 
 [Lean sources and logs](2026-12-17/LeanWave62/README.md). Rows64 and Polynomial64 verify the literal rank-one factor motion and identify the exact joint equation, including its invertible linear part. Solving it on a common chart and global contact exclusion remain open.
+
+
+### LeanWave63: verified rational SIX curve and fixed-quotient interpolation
+
+[Lean sources and logs](2026-12-17/LeanWave63/README.md). Checked the common rational solution method for the SIX perturbation and the FORTYEIGHT fixed-quotient rank-one interpolation. Geometric guards and the shared global configurations remain open.

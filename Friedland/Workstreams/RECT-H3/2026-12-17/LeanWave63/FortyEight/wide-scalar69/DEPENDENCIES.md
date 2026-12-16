@@ -1,0 +1,3 @@
+* FORTYEIGHT.md §1.3 at 58927f725f961e631b70391e5c009c50cb93fe14, plus the fixed-label part of MULTICAST §§3–4 at 406860f29b06ae98dba887dbedf753496ea0803d.
+* FoldRestriction52.lean supplies coordinate expansion and interpolation from an independent family. FreeColumns28.lean supplies the polynomial open from an independent-column witness. FortyEightRowMinor.lean supplies independent columns selected from an ambient span. The exact transitive project sources are in INPUT_SHA256, matching first-endpoint64's source manifest (base 3c618c2f34de12714e86fffd405429fbfcdf6085 and its verified deltas).
+* Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. No fresh dependency build; an already present Mathlib overlay supplied PDeriv.
