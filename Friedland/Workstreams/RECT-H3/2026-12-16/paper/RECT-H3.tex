@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\grank}{\operatorname{grank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\repo}{https://github.com/miracleyacchi-lab/open-math-research}
+\title{The Rectangular H3 Step of Friedland's Conjecture\\[0.3em]\large A unified proof with reproducible appendices}
+\author{}
+\date{Working manuscript \textbullet{} 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof of rectangular H3 in the form of a common tangent-space
+argument and an exhaustive coverage partition. For
+\(4\le a\le b<c\le(a-1)(b-1)\), the generic complex rank is
+\(\lceil abc/(a+b+c-2)\rceil\). The strict part supplies the prescribed
+integer-grid witness. We separate general geometry, exact selection of
+proved sufficient tests, and finite matrix certificates. Detailed proofs
+and executable certificates are supplied in version-pinned electronic
+appendices. The upper equality has a short direct proof.
+\end{abstract}
+\section{Statement and proof structure}
+
+Let \(A=\CC^a\), \(B=\CC^b\), and \(C=\CC^c\). Write
+\[
+ N=abc,\quad L=a+b-2,\quad R=\left\lceil\frac{N}{L+c}\right\rceil,
+ \quad E=ab-R,\quad t=c-L.
+\]
+For each choice of factors \(x_i,y_i,z_i\) indexed by \(1\le i\le R\),
+define the literal linear map
+\begin{equation}\label{eq:J}
+ J_{x,y,z}(u,v,w)=
+ \sum_{i=1}^R
+ (u_i\otimes y_i\otimes z_i+x_i\otimes v_i\otimes z_i+
+                      x_i\otimes y_i\otimes w_i).
+\end{equation}
+Its range is the sum of the actual affine rank-one tangent
+parametrizations at the indicated labels. The official strict H3
+statement asks for a single bounded integer-grid choice of labels
+whose map spans for every right-hand side.
+
+\begin{theorem}\label{thm:main}
+For integers \(4\le a\le b<c\le(a-1)(b-1)\) there are factors in
+\(\{0,\ldots,2N\}\) in the standard bases for which \eqref{eq:J}
+is surjective, and \(\grank_{\CC}(a,b,c)=R\).
+For \(c<(a-1)(b-1)\) this is the official rectangular H3 grid witness.
+\end{theorem}
+
+All parts of the proof use the same interface: establish existence of
+surjective \eqref{eq:J} over \(\CC\).
+Section~\ref{sec:partition} partitions the strict parameters and invokes
+proved geometric or exact certificate inputs at their stated gates.
+Their detailed proofs are in the electronic appendices
+(Appendix~\ref{app:index}); counts of these tests do not replace their
+rank arguments. Section~\ref{sec:boundary} treats the upper equality
+separately.
+
+
+\section{Common reductions}
+
+\begin{proposition}[Grid and generic rank]\label{prop:grid}
+For a fixed format and number of labels \(R\), if some complex factors
+make \eqref{eq:J} onto, some factors in \(\{0,\ldots,2N\}\) do so.
+At the stated critical \(R\) this implies generic rank \(R\).
+\end{proposition}
+\begin{proof}
+A full-order nonzero minor of \(J\) is a nonzero polynomial with
+integer coefficients in the factor coordinates. Each matrix entry
+is bilinear in the factor coordinates, so its determinant has total
+degree at most \(2N\), and hence each individual degree is less
+than \(2N+1\). A nonzero polynomial with these individual degree
+bounds cannot vanish on the product of grids of \(2N+1\) distinct
+scalars. To prove this, view it as a polynomial in one coordinate
+and apply the univariate root bound at each fixed choice of the
+other coordinates. Each coefficient would vanish on the smaller
+product grid; induction would make the polynomial zero.
+
+At a nonvanishing grid point the same factors work for every \(T\):
+solve the invertible square submatrix for the corresponding velocity
+coordinates and set the others to zero. Thus the grid factors precede
+the quantifier over \(T\). No nonzero-factor condition is needed for
+the official literal map.
+
+The addition morphism of \(R\) rank-one factors has derivative
+\eqref{eq:J}. Surjectivity gives dominance in characteristic zero,
+and constructibility gives an open subset in the image. Thus the
+generic rank is at most \(R\). The affine rank-one cone has dimension
+\(L+c\), so sums of fewer than \(R\) such cones have image of dimension
+at most \((R-1)(L+c)<N\). This gives the reverse bound.
+\end{proof}
+
+\begin{lemma}[Radial quotient]\label{lem:radial}
+Write \(W=\spn\{x_i\otimes y_i\}\) and
+\(\pi:A\otimes B\to V=(A\otimes B)/W\). The map \eqref{eq:J}
+is onto exactly when
+\[
+ \sum_{i=1}^R \pi(x_i\otimes B+A\otimes y_i)\otimes z_i=V\otimes C .
+\]
+Equivalently, there is no nonzero \(F:C\to V^*\) with
+\(F(z_i)\in\Ann\pi(x_i\otimes B+A\otimes y_i)\) for all \(i\).
+\end{lemma}
+\begin{proof}
+The third arms of \eqref{eq:J} span \(W\otimes C\); quotient by
+them and then dualize. In the strict regime \(R>c\) and \(R<ab\):
+\(L+c<ab\) gives the first inequality, and
+\(abL/(L+c)>L\) gives the second. The \(R\) general pair products
+can be independent, by a coordinate-product witness, so
+\(\dim V=E\) on this open set.
+\end{proof}
+
+\begin{lemma}[Critical plateaux and projection]\label{lem:plateau}
+Fix \(a,b\) and a critical value \(r=ab-E\), with \(E>0\).
+Its admissible third axes are the intersection with the integer interval
+\[
+ \left\lfloor\frac{(r-1)L}{E+1}\right\rfloor+1
+       \ \le c\le\
+ \left\lfloor\frac{rL}{E}\right\rfloor .
+\]
+A spanning witness at the largest selected \(c\) yields a spanning
+witness at a smaller \(c'\) in the same interval.
+\end{lemma}
+\begin{proof}
+Clear denominators in \(r-1<abc/(L+c)\le r\).
+An onto linear map \(C\to C'\) carries \eqref{eq:J} onto
+the corresponding range for the projected labels, because all
+third velocities in \(C'\) lift. The number of labels is still
+critical at \(c'\); apply Proposition~\ref{prop:grid} separately
+to obtain its grid bound.
+\end{proof}
+
+\section{How the proof inputs establish full span}
+
+\subsection{Genuine row transport}
+In the one-full-destination charts, let \(M_i\) be the owner
+counts, \(K_i=b-M_i\), and \(i+1\) the full destination of \(i\).
+The other variables are
+\[
+ d_i=M_i-K_{i+1},\quad e_g=c-M_g-M_{g-1},\quad
+ N_g=R-M_g-M_{g-1},\quad X_g=K_ge_g-N_g .
+\]
+Here \(X_g\) is the residual demand after ordinary rows. A
+first-order difference of actual rows gives derivatives from a
+kernel of the full pivot. Split ladders specify the evaluation
+and destination of each such direction. Charged packets also
+use actual relations among ordinary rows at an overfilled
+receiver, before the projection to the destination.
+
+The verifier reserves every ordinary label supporting a packet,
+assigns its evaluations to distinct slots among \(e_g\), checks
+slot load at most \(K_g\), and checks delivered derivative count
+at least \(X_g\). The ordinary and derivative directions must be
+independent \emph{in each slot}. For split combinations,
+the unguarded receiver test uses \(M_{i+1}\ge K_g\): varying donor
+columns in its successor span changes their projected values at
+\(g\) without changing their full-pivot kernel. The reverse cyclic
+order preserves the previously fixed values. After a separate
+test at each receiver, the nonempty rank opens intersect in the
+same irreducible raw parameter space. These are the geometric
+inputs of SPLIT\_LADDER and FIRST\_GAP. A numerical allocation
+without this rank argument does not prove full span.
+
+For cyclic Hall windows, a set of recipients whose neighborhoods
+cover all donors meets Hall by equality of total demand and supply.
+Otherwise cut at an omitted donor. The connected components of
+the union of neighborhoods are intervals; filling recipient holes
+in each component only increases its demand. Therefore testing
+consecutive recipient intervals suffices. Integral flow supplies
+the margins. ANCHOR\_SPLIT and the slot tests supply the actual
+directions, a separate step. PACKETS31 applies the plain and
+charged tests to the final explicit lower-seam assignments.
+
+\subsection{Joint marked quotients and contact exclusion}
+The upper-side proofs work with a hypothetical generic defect and
+its moving contact space in the genuine quotient of
+Lemma~\ref{lem:radial}. The marked projective tangent domains
+are subspaces of a \emph{single} joint domain; each pair shares
+two off-diagonal cells. A dominance result for unrelated
+abstract planes would not apply. CORE\_FANS, MARKED\_FAN,
+PROJECTIVE\_RECORD and EXCEPTIONAL\_COLUMNS prove dominance
+using actual pair products and quotient bases, with allowed
+changes fixing the shared cells.
+
+The dominant-record tests use the cotangent annihilator of the
+differential. In the block charts its equations separate into
+ordered source-target component systems. Self pairs and
+different pairs are tested with their respective constraints.
+For a prescribed finite list of blocks, all required nonzero
+minor conditions pull back to nonempty opens on a common
+irreducible product of genuine label lists. Their intersection,
+not independently sampled unrelated tangent spaces, gives
+the surjective differential. If a component matrix is checked
+modulo \(1009\), its recorded nonzero pivots lift to
+characteristic zero in the same charts. HIGHER, CROSS\_COST and
+their inputs apply the resulting incidence inequalities to the
+\emph{original} moving defect. Their arguments cover both support
+branches wherever cited.
+
+\subsection{Exact genuine finite witnesses}
+Several earlier bounded branches certify actual rank modulo a
+prime, rather than auxiliary dominance. BAND rewrites
+Lemma~\ref{lem:radial} as a conormal system: choose the first
+\(c\) third factors to be coordinate vectors, restrict each slice
+to its actual pair-arm kernel, and impose the other third
+equations on specified linear combinations. The window
+elimination retains the full current parameter count, including
+directions invisible in the live slice maps. Thus retirement
+cannot discard a hidden kernel. Zero terminal nullity proves
+surjectivity, and a nonzero literal minor modulo a prime gives a
+nonzero determinant over \(\ZZ\) at lifted coordinates. Smaller
+formats in the same critical plateau are handled only by
+Lemma~\ref{lem:plateau}. A finite witness is never extrapolated
+to a broader family.
+
+\section{Exhaustion of the strict parameters}\label{sec:partition}
+
+The electronic appendix names below identify immutable sources.
+The short branch, diagonal, gaps \(1,\ldots,4\), and \(E\le3b\)
+are preliminary results at their stated conditions.
+\begin{table}[htbp]\small
+\centering
+\begin{tabularx}{\textwidth}{@{}p{.20\textwidth}p{.23\textwidth}X@{}}
+\toprule
+First axis & Second axis & Source proving full tangent span\\
+\midrule
+\(a=4\) & all & FOUR: even interpolation and odd paired-label closure\\
+\(a=5,6\) & all & FIVE and SIX, respectively\\
+\(a=7,8\) & all & SEVEN for both first axes\\
+\(a=9,10\) & all & TEN, including the two upper flanks\\
+\(a=11,12\) & all & ELEVEN and TWELVE, respectively\\
+\(13\le a\le24\) & \(b\ge65\) & TWELVE integration, all third axes\\
+\(13\le a\le24\) & \(a\le b\le64\) & preliminary cases and the small-width partition below\\
+\(25\le a\le47\) & all & TWENTYFIVE partition below\\
+\(a\ge48\) & all & FORTYEIGHT and its inherited cutoff proofs\\
+\bottomrule
+\end{tabularx}
+\caption{Strict rectangular H3 coverage.}
+\end{table}
+
+\paragraph{The middle first axes.}
+For \(25\le a\le47\), \(b\ge400a\) is covered by the earlier
+linear-width theorem. At \(4a\le b<400a\), after the preliminary cases,
+BRAID\_WINDOW covers \(5\le t\le b\), and PROJECTIVE\_COVER covers
+\(t>b\). At \(a\le b<4a\), CENTERED covers \(5\le t\le L-6\)
+and UPPER47 covers \(c\ge2L-5\). Since \(c=L+t\), the latter
+two sides are consecutive integer ranges. The fixed TWENTYFIVE
+appendix consolidates all these inputs.
+
+\paragraph{The final small-width range.}
+Take \(13\le a\le24,\ a\le b\le64\).
+Remove \(c\le L+4\) and \(E\le3b\) by the preliminary results.
+For \(L+5\le c\le2L-6\), LOWER enumerates the exact critical
+plateaux and checks their endpoints against a direct enumeration.
+Here the plateaux are singletons. Its disjoint allocation of
+\(26{,}430\) formats is:
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test or construction & Formats\\
+\midrule
+Canonical nonnegative budget & 13,169\\
+Divisible ownership & 1,192\\
+Reduced denominator & 255\\
+Centered packets & 9,250\\
+Hall windows & 2,376\\
+Split packets & 146\\
+Additional explicit splits & 11\\
+PACKETS31 & 31\\
+\midrule
+Total & 26,430\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses explicit genuine tangent constructions,
+including the charged argument for seven cases. The lower
+selector tests exactly the final recorded keys. This lower
+branch requires no ambient finite-field rank tests.
+
+For \(c\ge2L-5\) use UPPER35 at \(35\le b\le64\) and
+LOWER34 at \(b\le34\). After removing \(E\le3b\) these
+inputs account for \(77{,}642\) and \(25{,}726\) strict triples,
+respectively. LOWER34 checks \(3{,}031\) auxiliary component
+systems, not \(3{,}031\) full tensor ranks. Where the transposed
+local block has \(p=k\), its conditions are verified by the
+direct equations, not by applying a sufficient theorem that
+assumes \(k<a\) to that local block. The actual joint
+normalization and the contact restriction are both part of
+the conclusion. Independent direct enumeration gives
+\(365{,}855=9{,}064+2{,}232+224{,}761+26{,}430+103{,}368\)
+strict triples in the bounded first/second-axis range, separated
+into short/diagonal, early gaps, remaining \(E\le3b\), lower
+and upper. The count checks coverage, not rank.
+
+\section{Upper equality and completion}\label{sec:boundary}
+
+\begin{proposition}\label{prop:boundary}
+At \(c=(a-1)(b-1)\) the critical rank is \(c+1\), and
+the actual critical tangent map is onto at general labels.
+\end{proposition}
+\begin{proof}
+\(L+c=ab-1\), so \(R=c+1\). For a fixed \(i\), the other
+\(c\) pair products generically project to a basis of
+\[
+ (A/\langle x_i\rangle)\otimes(B/\langle y_i\rangle).
+\]
+A nonempty rank open is witnessed by taking the marked pair
+at \(i\) to be the first coordinate pair and the others to be
+the complementary rectangular coordinate products. These rank
+opens for all \(i\) are in the same irreducible space and meet.
+Thus \(W+(x_i\otimes B+A\otimes y_i)=A\otimes B\) for every \(i\).
+Modulo \(W\otimes C\), the pair tangent arms give
+\(V\otimes z_i\). General \(z_i\) span \(C\), and
+Lemma~\ref{lem:radial} proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~\ref{sec:partition} exhausts the strict range.
+Proposition~\ref{prop:boundary} supplies the adjacent equality.
+Apply Proposition~\ref{prop:grid} at each admissible format.
+\end{proof}
+
+\appendix
+\section{Electronic appendices and verification contract}\label{app:index}
+
+The detailed geometric proofs and executable certificates below
+are part of this proof record. A dependency refers to its fixed
+revision, not to the current main branch. The proof does not rely
+on a heuristic or require outside acceptance of a rank experiment.
+
+\begin{enumerate}
+ \item \href{\repo/blob/406860f29b06ae98dba887dbedf753496ea0803d/Friedland/Workstreams/RECT-H3/2026-12-16/complete-rectangular-h3/DEPENDENCIES.md}{Frozen proof dependency graph}.
+ Contains the fixed links for FOUR, FIVE, SIX, SEVEN, TEN, ELEVEN,
+ TWELVE and TWENTYFIVE, with their individual geometric and
+ computational premises.
+ \item \href{\repo/tree/406860f29b06ae98dba887dbedf753496ea0803d/Friedland/Workstreams/RECT-H3/2026-12-16/complete-rectangular-h3}{Final small-width appendices}.
+ Includes LOWER, PACKETS31, UPPER35, LOWER34, EXCEPTIONAL\_COLUMNS,
+ exact replay commands and SHA-256 manifest.
+ \item \href{\repo/tree/fc29f194675232a073a87817aef5ecbf99bffc40/Friedland/Workstreams/RECT-H3/2026-12-16/all-first-axes-from-25}{TWENTYFIVE}.
+ The braid and projective-record proofs and the bounded upper complement.
+ \item \href{\repo/tree/58927f725f961e631b70391e5c009c50cb93fe14/Friedland/Workstreams/RECT-H3/2026-12-16/fortyeight-and-hall-windows}{FORTYEIGHT and Hall windows}.
+ The large-first-axis cutoff, genuine transport inputs, and their exact comparisons.
+\end{enumerate}
+
+Reproduction distinguishes three objects: an exact integer selector for
+a proved gate, a modular auxiliary differential matrix whose pivot
+charts lift, and a literal finite full-rank witness (or its justified
+conormal compression). The first two are not ambient rank tests.
+The third is used only for its specified finite formats and the
+same-critical-rank projection of Lemma~\ref{lem:plateau}. No
+statistical extrapolation is used.
+
+\paragraph{Status.} This is a mathematical proof with exact
+replay components. It is not a monolithic Lean proof and does not
+claim official acceptance or settlement of the other reduction branches.
+
+\section*{References}
+\begin{enumerate}
+ \item S. Friedland, \emph{On the generic and typical ranks of
+ 3-tensors}, \href{https://arxiv.org/abs/0805.3777}{arXiv:0805.3777}.
+ \item Left to Solve, \href{https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3}{Step H3
+ of Friedland's conjecture}, official strict grid formulation.
+ \item Open Math Research, \emph{Complete rectangular H3},
+ proof and replay bundle at commit \texttt{406860f}.
+\end{enumerate}
+\end{document}

@@ -5314,3 +5314,8 @@ Follow-up (same parallel pass): **M**, for each fixed bound Q0, all 1<=Q<=Q0 at 
 - **O (formalization only):** No dimensional residue in this integrated mathematical proof. Lean formalization, official checker, submission and acceptance have not been asserted. This proves rectangular H3, not independent other branches of Friedland's conjecture.
 
 [Complete proof, frozen dependencies, replays and hashes](Workstreams/RECT-H3/2026-12-16/complete-rectangular-h3/PROOF.md).
+
+
+### RECT-H3: unified manuscript for the complete proof
+
+The [article PDF](Workstreams/RECT-H3/2026-12-16/paper/RECT-H3.pdf) and [editable LaTeX](Workstreams/RECT-H3/2026-12-16/paper/RECT-H3.tex) organize the established proof at 406860f into a common literal tangent and grid interface, a strict coverage partition and a separate inclusive boundary. The fixed detailed logical inputs and all exact replays remain the electronic appendices. A four-row unpaired endpoint note clarifies an empty-bin convention; no new dimension, formal acceptance or submitted Lean claim.
