@@ -5809,3 +5809,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave45: width-free density-two regimes and new witnesses
 
 [Lean sources, hypotheses and logs](Workstreams/RECT-H3/2026-12-17/LeanWave45/README.md). Width-free density-two witnesses under the exact fee and offset/remainder conditions, 12 new strict formats in the middle ledger, and checked transfer components. Full H3 remains open in Lean.
+
+
+### LeanWave46: additional middle-axis exact certificates
+
+[Lean source, exact scoped count and logs](Workstreams/RECT-H3/2026-12-17/LeanWave46/README.md). Adds 155 endpoint keys and 983 strict formats beyond the existing five batches and Wave45 certificates. Full H3 remains open in Lean.
