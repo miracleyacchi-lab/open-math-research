@@ -1037,3 +1037,6 @@ Unified exact early reduction: LeanWave32/Wing/Middle/winggate31.
 Wide price/pure-arm construction, sheared q>a gate, genuine word-movement
 inequality, paired conormal reduction, exact same-rank projection,
 and the integrated 2+3 short residual. Official H3 remains open here.
+
+[New strict infinite wide family and supporting checks](2026-12-16/paper/LeanWave33/Late/README.md).
+Quarter-rate whole branch `wide_four`: LeanWave33/Late/Wide/frozen34-quarter with Results/Wide/frozen34-data.

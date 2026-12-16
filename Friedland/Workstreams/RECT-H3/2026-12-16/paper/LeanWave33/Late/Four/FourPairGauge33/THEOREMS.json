@@ -1,0 +1,40 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "Essential \u03c0 Sum.inl (t \u2218 index \u03c4) Y",
+   "hypotheses": "\u03c4:S\u2192J, t:J\u2192\u2102 injective; \u03c0 linear and Deletable \u03c0 on regular middle points",
+   "name": "RectangularH3.Four.Jet.Deletable.essential"
+  },
+  {
+   "conclusion": "Erased y",
+   "hypotheses": "\u03c0 linear idempotent fixing all y j and Deletable \u03c0 y",
+   "name": "RectangularH3.Four.Jet.Deletable.actual"
+  },
+  {
+   "conclusion": "Deletable \u03c0 y iff dell \u03c0 y has zero kernel",
+   "hypotheses": "arbitrary \u03c0 and y",
+   "name": "RectangularH3.Four.Jet.dell_iff"
+  },
+  {
+   "conclusion": "dell interpolates affinely on their common affine line",
+   "hypotheses": "arbitrary \u03c0,y,y\u2032",
+   "name": "RectangularH3.Four.Jet.dell_line"
+  },
+  {
+   "conclusion": "full \u03c0 \u03b9 s Y Z p r U V A has zero kernel",
+   "hypotheses": "certified directional row test and Essential \u03c0 \u03b9 s Y",
+   "name": "RectangularH3.Four.Jet.intro_full"
+  },
+  {
+   "conclusion": "certified \u03b9 s Y Z p r U V A",
+   "hypotheses": "\u03c0 idempotent, OnPlane \u03c0 \u03b9 Y and full \u03c0 \u03b9 s Y Z p r U V A has zero kernel",
+   "name": "RectangularH3.Four.Jet.from_full"
+  },
+  {
+   "conclusion": "the whole gauged test interpolates at its expanded argument with the same e",
+   "hypotheses": "direct test at Y+e(Y\u2032\u2212Y) interpolates at the sheet argument with the same e",
+   "name": "RectangularH3.Four.Jet.full_line"
+  }
+ ]
+}
