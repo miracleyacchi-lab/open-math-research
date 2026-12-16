@@ -1,0 +1,20 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": [
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "Strict 4 b c; b+4\u2264c; (c\u2212b)(c\u2212b\u22121)<2b+6; r=b%(c\u2212b); r\u22642 or c\u2212b\u2264r+3",
+   "name": "Fan.Coupled.six_extreme"
+  },
+  {
+   "conclusion": "GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+   "hypotheses": "Strict 4 b (b+m+2); 2\u2264m; m\u2264b%(m+2)+1; expected 4 b (b+m+2)=2b+m",
+   "name": "Fan.Coupled.top_three_rank"
+  },
+  {
+   "conclusion": "GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+   "hypotheses": "Strict 4 b (b+m+2); TailActual.Skip.Band m b or (2\u2264m and m\u2264b%(m+2)+1 and m(m+4)<2b+m+4)",
+   "name": "Fan.Coupled.band_grid"
+  }
+ ]
+}

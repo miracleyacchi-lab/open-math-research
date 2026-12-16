@@ -5578,3 +5578,7 @@ Seven further apparent-to-actual checked GridSpan cases via the third-axis fan, 
 ### Lean Wave 28 opening checkpoint (2026-12-16)
 
 [Exact ten-row roster and Upper35 axes 17–18](Workstreams/RECT-H3/2026-12-16/paper/LeanWave28/Initial/README.md). Ten-row short residual 29→6, and checked typed routing hypotheses for all a=17,18 in smallUpper35 (11,236 formats, cumulative 25,333 for a=13..18). These instantiate the earlier checked grid bridge. No full official theorem or official checker acceptance.
+
+### Lean Wave 28 verified results (2026-12-16)
+
+[Scope, proofs and reproducibility](Workstreams/RECT-H3/2026-12-16/paper/LeanWave28/Results/README.md). The original smallUpper34 field is unconditional in Lean and independently replayed: 25,726 formats, final three endpoint branches from a genuine 27×27 scaled right inverse. The smallUpper35 checked route registries cover all 66,865 formats at a=13..23. Exact 12-row short roster 68→9; actual (10,25,29) replaces its former arithmetic-only certificate and gives the exact ten-row 29→5 residual; four-row coupled extremal bands; actual directed-head grid and its official residual equivalence; uniform actual owner cut/common-open specialization proof. Numerical-only witness notes are explicitly marked, and the whole official H3 is not closed.

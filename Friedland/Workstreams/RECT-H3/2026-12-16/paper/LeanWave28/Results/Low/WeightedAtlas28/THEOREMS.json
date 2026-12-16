@@ -1,0 +1,15 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": [
+  {
+   "conclusion": "Weighted.Kills on the actual batch.",
+   "hypotheses": "Coordinate equivalence, mask permutation preserving all colours, active local rows mapped to active target rows with identical batch weights, and local weighted kernel condition on pulled-back slopes, eigenvalues and shared parameters.",
+   "name": "Weighted.relabel_kills"
+  },
+  {
+   "conclusion": "GridSpan 4 b (b+m+2) (2*b+m).",
+   "hypotheses": "m>0; b\u22652; Fintype.card Q=b; chart data g,tag,weight,idx satisfying cover and support; injective anchor with unit-vector weights; an Atlas for each k, including local kernel witnesses for all injective slopes and eigenvalues as specified in GridLocal27.lean.",
+   "name": "Weighted.atlas_grid"
+  }
+ ]
+}

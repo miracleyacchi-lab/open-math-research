@@ -1,0 +1,374 @@
+{
+ "continued_commit": "cd69133e1512a4adbafcfac56635ecac9f7b588c",
+ "modules": {
+  "A4ManyFrame": {
+   "closure": "2684e52c4d91bd8f4a523906de0acaabf126f5b844c59b218b984eb2cc0a6d0e",
+   "deps": [
+    "GConormal"
+   ],
+   "source": "e96738e49c989a1ded79a9bfb3a1e81dd5eb945ea5863d45dc3b53c13e90abc8"
+  },
+  "A4ManyH": {
+   "closure": "a0366cb4119c8d8a16b054faec8e36e2ae1cc18ba5e62dc928ca2eaac2a96bef",
+   "deps": [
+    "A4ManyLabels"
+   ],
+   "source": "6518cde2ed9510337e383f89ea8330388e7db30a02537f5a453bc859987707fc"
+  },
+  "A4ManyLabels": {
+   "closure": "104f98cc25d64a31dfb90584ef745256dad1966fc4a5ccba7db922f22e85fd1e",
+   "deps": [
+    "A4ManyMark",
+    "HConormal"
+   ],
+   "source": "71b99e5d6e40fa4547d31348b07860838f244a42d8a4a3e5644b7e81979c7a7b"
+  },
+  "A4ManyMark": {
+   "closure": "3b0e4af437fd5ada4cc5edf7f940d9fbdb5a7c90c257f3123efac41aaf1834c8",
+   "deps": [
+    "MarkRows",
+    "Mathlib.Algebra.MvPolynomial.Monad"
+   ],
+   "source": "41870fed66be97d9b7081c680b6c35beca0ff7a0772645c9442ae3451420aa74"
+  },
+  "A4ManyParity": {
+   "closure": "5fcf0e4b7fd55593f95d069c97c0de2b34945a806e19309447583159d80486a6",
+   "deps": [
+    "A4ManyH",
+    "HWitnessTransport"
+   ],
+   "source": "d7dd96195c914f699d29a4250408c340fcd21201270417939ba5fb4b37178072"
+  },
+  "A4TwinTransport": {
+   "closure": "a4fe6f44903214149817b3ade8073655d7d2e10636d00866bc1b360ae35fe36d",
+   "deps": [
+    "ProbeGrid"
+   ],
+   "source": "4877dedda3bd01f6ea02eef0cded2071639ac2cc6f0d08905602ec161ff11141"
+  },
+  "CenteredCauchy": {
+   "closure": "6dc5874bbd780578334ab4ab41f05b127d22c43b9109a2a55505c19eee9ac8c7",
+   "deps": [
+    "PencilCauchy",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring"
+   ],
+   "source": "bc036edceb4f119e421d9dfa4c2d946161cf439b3058603a15d327deb7061541"
+  },
+  "ContactColumns": {
+   "closure": "d993cd5143c2cd2b9ef466abaea33e65b9830aa7bc4cfc72a87e81d09659ceb9",
+   "deps": [
+    "ContactOpen"
+   ],
+   "source": "7d54273d8faf36adc3bd23694f62774a02b33b9687b2d6cb0b3d9f74080de97d"
+  },
+  "ContactOpen": {
+   "closure": "be50c9097086636c227f53d5e20a00b1c6d73b6501f9091b8418c4c4fe26d136",
+   "deps": [
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.Data.Complex.Basic"
+   ],
+   "source": "1bc2b7ce7f32e206fdc981606bbd3c2d1e818f63813610ab370b8b4c815a0cf6"
+  },
+  "Coverage": {
+   "closure": "18b20150cda6d62d51e6e8a8eddd500d79ade4f78c4757dadeaab6d1d96a2c9d",
+   "deps": [
+    "Lean"
+   ],
+   "source": "fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679"
+  },
+  "ExactVelocity": {
+   "closure": "b557f60d7145d001d7456fe5a4815d73adae3d98e82d22c5407b1859b9720615",
+   "deps": [
+    "Mathlib.Tactic.Abel",
+    "Mathlib.LinearAlgebra.Pi",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring"
+   ],
+   "source": "ec7779b000e9e96a68a1aeff5466e839a4bd48bad295925846b596e8af583203"
+  },
+  "GConormal": {
+   "closure": "7feba7e7ded49174d8b252a362c9c1860545f2a44560a2d894d885b69c30a4ce",
+   "deps": [
+    "GPivot",
+    "JointThreeMarks"
+   ],
+   "source": "baf07dd1c92366fe2da946c097f64d4218a771fbe909524bf0907b23fb9d68ae"
+  },
+  "GPivot": {
+   "closure": "532367efc1a5388a2ad9b485a12658c412c57bc770a1dc12fedddc8bc7351199",
+   "deps": [
+    "HPivot"
+   ],
+   "source": "fb6115854428a91607c8a2625c247a50f098bd4a638d16ab4b32d0fefe65242a"
+  },
+  "GridBase": {
+   "closure": "317b939b9159b81167542ab092d6f29af38313e5de6aa6ea3bd3669d2d9d6f15",
+   "deps": [
+    "Mathlib.Combinatorics.Nullstellensatz",
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Tactic.Ring"
+   ],
+   "source": "86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01"
+  },
+  "GridLocal27": {
+   "closure": "1bfb28baa39ecf31c769137bab6fc31eba0c5a667c77821a03ae61fc63704a18",
+   "deps": [
+    "WeightedLocal27",
+    "A4ManyParity"
+   ],
+   "source": "b68d1f94b23e420fd272647e6e875ae91889fc4464a491b3625a3277a9a4cfab"
+  },
+  "HConormal": {
+   "closure": "f4d5e6dcc089fb5425492971402ca67709436107e239575b1ec6d55a3ecc9938",
+   "deps": [
+    "GConormal",
+    "HQuotient"
+   ],
+   "source": "8f92e252c8978de3f09a2cf112470d55cb29f3802aef36ef69ce115844a6d3c9"
+  },
+  "HKernel": {
+   "closure": "bc46a977aef47ce7f8ccac380fb38787837b86b4a436d56304c1c5854d379703",
+   "deps": [
+    "Mathlib.Data.Complex.Basic",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.FinCases"
+   ],
+   "source": "efd2cc0b9a88022da6dbc2fcb33c2d91f4f33646ea13fc0e24467784486f87af"
+  },
+  "HOpen": {
+   "closure": "18e2cc9425f209f109ac7fc18ed649dfb7687b6f1f9956b1ab9319cbaedea516",
+   "deps": [
+    "SharedMiddle"
+   ],
+   "source": "e2341282a587ba48efe65853fed975866261da3f7338d07c9e86dfbceda72e32"
+  },
+  "HPivot": {
+   "closure": "52da6665248b9e47b922eaee44b04671d64cf440308fc3e2328ab11adb2b9397",
+   "deps": [
+    "ExactVelocity",
+    "Mathlib.LinearAlgebra.Span.Basic"
+   ],
+   "source": "173fd111315aa74cfc13703cbfbd7ffbb915a5e47d482ab7b903a0bfe7d12140"
+  },
+  "HQuotient": {
+   "closure": "924c6295096c8dc84a6eb2a52df50a39078606b7e02686572dc05ba1b3b62bbf",
+   "deps": [
+    "HPivot"
+   ],
+   "source": "cd53db06b964febcbf617569ce3842668f07423450b1935ce52b920ac0460ebc"
+  },
+  "HWitnessEven": {
+   "closure": "3e3e770948b790cb13d842f36c21aae9f844edb6ee0121957a14d3216f37b1ef",
+   "deps": [
+    "HOpen",
+    "HKernel"
+   ],
+   "source": "c5cb4d8e25a449f9ff0ad647f68d7df8abea2ac3d24dfeaf0894b8c5093da647"
+  },
+  "HWitnessOdd": {
+   "closure": "0dd8b48c971b0d2ef51c9b54c82e52df6eca46a545e1b22e462e0b56d5eb6430",
+   "deps": [
+    "HWitnessEven"
+   ],
+   "source": "f0bef2438f14263a908a8b8de2fe3a9b85fafbf09b2e40e847475c95ad167c86"
+  },
+  "HWitnessTransport": {
+   "closure": "dcb914534e700b44b74ebdb9b4f597afe44dd00dc60a49286d465193d713aba9",
+   "deps": [
+    "HWitnessOdd"
+   ],
+   "source": "49c9041c21503e1a63c6d17383b162ab43aa5086a638f538115782ad11c3ae4c"
+  },
+  "JointThreeMarks": {
+   "closure": "aa7aaac1902ea6912a0bccfaf7782af733676d01c16243bf7ec0e1b15bac34e9",
+   "deps": [
+    "MarkTransport",
+    "YSpanOpen",
+    "HOpen"
+   ],
+   "source": "03e8c98330d55ba3a6c67313ba8700d9e537224c28d1a7f0efea957d1d695c6e"
+  },
+  "ManySlotsMark": {
+   "closure": "f0cbd7fcae67772b99c1520719ec0d22134cf6697adaa1b09164062b34b66407",
+   "deps": [
+    "A4ManyLabels",
+    "A4ManyFrame"
+   ],
+   "source": "7a13678de0527e0193c1dc0d5642d28733c98653b1ba1b471a11f59f896e4d77"
+  },
+  "MarkLocal": {
+   "closure": "b6b967a7715d3d23c75aa2651a34eb1bd1b5262348c212851b6b815d02b6ed0e",
+   "deps": [
+    "CenteredCauchy",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.LinearCombination"
+   ],
+   "source": "a9d9e75787e0e0a41713db9238dec37a51446919a13fe2421822c0fb1efceb2c"
+  },
+  "MarkOpen": {
+   "closure": "0aa67591ad5d78c2adfa28183274aa1cbfeab354a6cdf32248455024627278f2",
+   "deps": [
+    "MarkLocal",
+    "ContactColumns"
+   ],
+   "source": "42f7360daad7e8d3b83c187e576e6c0d2d86a5c7593835b2728c967a2b796365"
+  },
+  "MarkRectangular": {
+   "closure": "342512ace80695c3d5c79aad98e5f17a56124e798cbb30ac20d55cfe3dfaa131",
+   "deps": [
+    "CenteredCauchy",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Tactic.LinearCombination"
+   ],
+   "source": "b8fdd0a598f7e51e37bf2784a6735fd76e4d8bf2fe7d45ad94eb94465b76a005"
+  },
+  "MarkReindex": {
+   "closure": "a6bf51830eead7453e45555164049e0fc4a394786c3f8e1477ebc127ab1623b3",
+   "deps": [
+    "MarkOpen"
+   ],
+   "source": "6b0b092dfd7214f014f7fcfcba2ce37bb45bbbbfea1dc8261e742999dd4ed3d8"
+  },
+  "MarkRows": {
+   "closure": "723440ee7b80936ce11488280c8fa99cddaee0722773c4f6cbea2e7e6c117b3a",
+   "deps": [
+    "HWitnessTransport",
+    "MarkRectangular"
+   ],
+   "source": "10dd30bcbfd11cc77eed0f6693ceedc03287870140ce1c0469cdc1a91df5f299"
+  },
+  "MarkTransport": {
+   "closure": "33ebb2f4483dafd5f73d23106dc32045854c2bbef9c3f255d6149403f5dbbee1",
+   "deps": [
+    "SharedMiddle"
+   ],
+   "source": "4afe0ca083278969edd59f189ca55a200170227622abd6ddb3fa846ba8b2230f"
+  },
+  "ModularLift": {
+   "closure": "3ca6b0bb3af499a4ea578565caade781850e2466f6c4eacf9b2b256efbcb80bc",
+   "deps": [
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Algebra.Field.ZMod",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+   ],
+   "source": "16c9f93001d3b884e544511e55ff50738ac694aa5e05da43bd7cbeccf0ab1a38"
+  },
+  "PencilCauchy": {
+   "closure": "3084330fc6679c33ba4bec7e40d07ed347ef405f1a3fcb93e766f75d1ec4ee49",
+   "deps": [
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Data.Complex.Basic",
+    "Mathlib.Tactic.Ring"
+   ],
+   "source": "1ccfc11865e020c305234bc23ab4906fef96076af30823e3fb3fc7a517b69679"
+  },
+  "ProbeGrid": {
+   "closure": "eb53c2b495e4fdc81045c06b86a9095a11c5f3f610ae07191eaeeaae15e816bf",
+   "deps": [
+    "ExactVelocity",
+    "ProjectedTangent",
+    "ContactColumns"
+   ],
+   "source": "a44f14b2f467ae868c1d1c84aa6b723adb692628f291ce7062f6448595be5155"
+  },
+  "ProjectedLift": {
+   "closure": "3623d5c9f5be9aa7bdc768b83dc54d5524b2162a84f244faaa95943e89540450",
+   "deps": [
+    "Mathlib.LinearAlgebra.Quotient.Basic",
+    "Mathlib.LinearAlgebra.Prod"
+   ],
+   "source": "91ce7f3e4c5f613867079c21b8635bcbde7098ed2ad13c54e0470c2c8baa0bb5"
+  },
+  "ProjectedTangent": {
+   "closure": "4ffa875b476d6e75a69b3f0f4a2e8d6f610463dc6888f4a130cd4bdc9faa5f0f",
+   "deps": [
+    "ProjectedLift",
+    "ModularLift",
+    "Target",
+    "Mathlib.Tactic.Ring"
+   ],
+   "source": "70f36bb079191988b525623567e7957fb9a85395e2a5e5ad06bc842c6072278b"
+  },
+  "RectMarkOpen": {
+   "closure": "825b1ca45264f4410726e51cf25e9a31f1bfb632ccfd966caeb7ef494a413180",
+   "deps": [
+    "MarkRows"
+   ],
+   "source": "52c6fc89862f1a65fbad192b7aa93a105ee6f4bbe766fcc300e6310a45f402fa"
+  },
+  "SharedMiddle": {
+   "closure": "7921b1931a363a2273a7e3d9a51ad9a552864945f0e18f6aac4027d9b82a6baa",
+   "deps": [
+    "MarkReindex"
+   ],
+   "source": "e7f7b06ccda2cfdac074c97fb30727183421a45716dad283ffca4a3f29325880"
+  },
+  "Target": {
+   "closure": "796dae24d4358cf16d207d8a6e063ec14cabe5d54564dfda9050dafa4ca668dc",
+   "deps": [
+    "Coverage",
+    "GridBase",
+    "Mathlib.Algebra.Order.Floor.Div"
+   ],
+   "source": "82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b"
+  },
+  "WeightedEnd": {
+   "closure": "2bfe047f67dbd9c4629b166da9de4ebb1e2ecd6a81b10274e7995b5e764ed48b",
+   "deps": [
+    "A4ManyH",
+    "WeightedG",
+    "WeightedFrame",
+    "A4TwinTransport",
+    "A4ManyFrame",
+    "Mathlib.Logic.Equiv.Set"
+   ],
+   "source": "370b5d7f373c29eb122a60f437dccfce2b0f1e0087126ffed2fcac04ac55aa5d"
+  },
+  "WeightedFrame": {
+   "closure": "dc2223a56c9a8945d2ee4bcd9c300aa2057b3f8d9ce8c42337c5b9bcb214797a",
+   "deps": [
+    "A4ManyFrame",
+    "WeightedMark"
+   ],
+   "source": "797d490c7083d0d3d02985f26aa505461d1fc83072a1db006839e3379c929737"
+  },
+  "WeightedG": {
+   "closure": "7dbe25a04b22a62582a026e306aac72e616f56902492c829fb12da30afdabe6c",
+   "deps": [
+    "WeightedMark"
+   ],
+   "source": "f24242091856484038fa2ce8e369d226bdfe55ef24687865b08fec034707ed31"
+  },
+  "WeightedLocal27": {
+   "closure": "c9f9d85d70478fe0b0ab476a103c342271ef584fcafaecdba9160a0c6d45f44f",
+   "deps": [
+    "WeightedEnd",
+    "RectMarkOpen"
+   ],
+   "source": "79a5260b4aeb9bd7ca1c114db0b8cf95e1e0deac30b5bbaceef2085558f7cb60"
+  },
+  "WeightedMark": {
+   "closure": "9a856c65d1dc97559b15caacc305c974f1d5b76392589088fd1d66134a4dc24a",
+   "deps": [
+    "ManySlotsMark"
+   ],
+   "source": "f0d8753861ee6c366ae8b8373ff8d3ee0437a4995366cdaf4f13ca6f569db675"
+  },
+  "YSpanOpen": {
+   "closure": "6607fb4edd7e45a823772e43e390f8479a14f868ea4c20afbd76a57b0cd67ede",
+   "deps": [
+    "SharedMiddle",
+    "Mathlib.LinearAlgebra.Span.Basic"
+   ],
+   "source": "424ad0e8a3dba9dc25fe4cc0fcb252f0ac17761907823ad124b244fb8bd605cc"
+  }
+ },
+ "start_commit": "b620ca32733ff9acba491b58f05e70c311a63c97"
+}

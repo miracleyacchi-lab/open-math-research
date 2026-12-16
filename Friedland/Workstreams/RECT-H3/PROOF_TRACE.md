@@ -966,3 +966,7 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 ### Lean Wave 28 opening checkpoint
 
 [Scope and replay](2026-12-16/paper/LeanWave28/Initial/README.md): exact ten-row short reduction 29→6; Upper35.routed17 and routed18 consumed by the checked width-strip grid theorem. The cumulative strict formats of the full a=13..18 subregion of smallUpper35 are 25,333. Remaining higher axes and whole H3 are separate.
+
+### Lean Wave 28 verified results
+
+[Fixed scope and proof files](2026-12-16/paper/LeanWave28/Results/README.md). Narrow.smallUpper34 discharges the exact original field, independently kernel-replayed, all 25,726 formats. Three genuinely proved final endpoints use the same checked 27×27 arm leaf. Upper35 exact route certificates through a=23 (66,865 formats); first axis 24 still separate at this snapshot. Checked twelve-row residual 68→9, actual ten-row seed (25,29) and exact 29→5 residual, directed-head exact gate, and owner-field common-open proofs. No official acceptance.
