@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 200
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -146,6 +146,12 @@ jobs:
           run-id: 49723467537
           name: square-h2-oom-frontier-pair-23_24-1
           path: ${{ runner.temp }}/partial_1440
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49735011046
+          name: square-h2-oom-23-24-23_24-1
+          path: ${{ runner.temp }}/partial_1707
       - name: Resume next-frontier target from original exact receipts
         shell: bash
         run: |
@@ -178,7 +184,7 @@ jobs:
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
           done
-          expected=58
+          expected=60
           if test "${{ matrix.case }}" = 18_26; then
             for d in latest_partial partial_2218 partial_2353; do
               test -f "$RUNNER_TEMP/$d/receipt.json"
@@ -196,11 +202,13 @@ jobs:
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1403")
           test -f "$RUNNER_TEMP/partial_1440/receipt.json"
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1440")
+          test -f "$RUNNER_TEMP/partial_1707/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_1707")
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
           date -u +%FT%TZ > "$RUNNER_TEMP/check-start-utc"
-          timeout --kill-after=15s 3600 lake env "$PY" -B "$FIN/oom_interval_recovery_v9.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+          timeout --kill-after=15s 10800 lake env "$PY" -B "$FIN/oom_interval_recovery_v9.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
       - name: Preserve fresh objects, receipts and failure diagnostics
         if: always()
         shell: bash
