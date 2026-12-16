@@ -1,0 +1,40 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "D+2+\u03b4<k",
+   "hypotheses": "PairData k l m D \u03b4 (exact fields in PairBudget30)",
+   "name": "RectangularH3.Four.Bins.PairData.slack_strict"
+  },
+  {
+   "conclusion": "a+(D+2)\u2264k+1",
+   "hypotheses": "PairData k l m D \u03b4; a\u2264(m+1)/(l+1)+2 (natural division)",
+   "name": "RectangularH3.Four.Bins.PairData.opposite_room"
+  },
+  {
+   "conclusion": "2*\u03b4\u2264m%l",
+   "hypotheses": "PairData k l m D \u03b4; m/l=1",
+   "name": "RectangularH3.Four.Bins.PairData.twin_room_one"
+  },
+  {
+   "conclusion": "2*\u03b4\u2264l",
+   "hypotheses": "PairData k l m D \u03b4; m/l=2",
+   "name": "RectangularH3.Four.Bins.PairData.twin_room_two"
+  },
+  {
+   "conclusion": "2*(m/l)+2\u2264initial m l D \u03b4",
+   "hypotheses": "PairData k l m D \u03b4",
+   "name": "RectangularH3.Four.Bins.PairData.first_big"
+  },
+  {
+   "conclusion": "width k l m i+(m/l+2)\u2264lead m l D \u03b4 j.val",
+   "hypotheses": "PairData k l m D \u03b4; j:Fin D; i<D+2",
+   "name": "RectangularH3.Four.Bins.PairData.direct_guard"
+  },
+  {
+   "conclusion": "Strict 4 10 20 \u2227 Shape.Opposite.Asym.Paired 10 20",
+   "hypotheses": "none",
+   "name": "RectangularH3.Four.Bins.PairData.paired_example"
+  }
+ ]
+}

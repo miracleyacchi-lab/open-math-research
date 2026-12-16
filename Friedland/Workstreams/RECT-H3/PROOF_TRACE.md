@@ -994,3 +994,10 @@ the precise WideFinal29 range and divisibility premises. Early atlas
 row checks and long obstruction lemmas are recorded separately.
 
 First-axis four has the checked exact reduction four_iff_paired and actual proofs outside Paired.
+
+### Lean Wave 31 checked increments
+
+[Sources and exact hypotheses](2026-12-16/paper/LeanWave31/Results/README.md):
+short 2+4 with actual GridSpan (10,92,97;453), reversed third-axis
+divisor theorem, conditional shifted widths and four-plane sharp
+repair. Whole H3 and official acceptance remain separate.

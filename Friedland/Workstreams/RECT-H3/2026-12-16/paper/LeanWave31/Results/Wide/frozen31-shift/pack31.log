@@ -1,0 +1,20 @@
+command ./pack31 WideMatrixTail30 WideShift31
+headroom_kB 5287232
+module WideMatrixTail30
+'RectangularH3.Wide29.matrix_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.Piece.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.Piece.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.Piece.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.Piece.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+rss_kB=2344648 elapsed=6.66
+WideMatrixTail30 checked
+module WideShift31
+'RectangularH3.Wide29.shifted_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.shifted_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.shifted_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.grid_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Wide29.wide_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+rss_kB=3173960 elapsed=9.68
+WideShift31 checked
+exit 0 seconds 16.83 rss_KiB 3173960

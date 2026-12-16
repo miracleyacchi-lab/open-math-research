@@ -5610,3 +5610,12 @@ range conditions; 1,188 typed seed routes are checked. The first three
 partial early row registries and four-row gluing have scoped receipts.
 
 The four-row theorem four_iff_paired is now checked: the entire original first-axis-four subproblem is exactly reduced to a genuine, nonempty Paired subproblem. No paired GridSpan conclusion is inferred from the arithmetic example.
+
+### Lean Wave 31 checked increments
+
+[Checked short, reversed width and sharp-boundary packets](Workstreams/RECT-H3/2026-12-16/paper/LeanWave31/Results/README.md).
+The actual (10,92,97;453) closes the exact small short roster to 2+4.
+WideBackFinal30 adds c∣2R or c∣3R under original Strict, 13≤a≤24,
+65≤b, with no previous E or L/c cut. WideShift31 checks actual
+shifted matrix tails in its explicit scope. FourGate30 repairs sharp
+slack-one when 4q≤3a. This is not complete H3.
