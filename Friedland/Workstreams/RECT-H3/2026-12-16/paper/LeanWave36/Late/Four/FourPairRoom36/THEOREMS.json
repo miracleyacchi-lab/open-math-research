@@ -1,0 +1,30 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "Total W",
+   "hypotheses": "finite P; T : Fin n \u2192 \u2102; W : Fin n \u2192 P \u2192 \u2102; \u03c0 : Fin k \u2192 P; Locked T \u03c0 W",
+   "name": "RectangularH3.Four.Jet.total_locked"
+  },
+  {
+   "conclusion": "\u2203 x : Cell k l \u2192 \u2102, \u2200 y z, U y (push d z)=(pairSheet Q x).1 y z \u2227 V y (push d z)=(pairSheet Q x).2 y z",
+   "hypotheses": "finite P; d : (Fin n \u2295 Fin l) \u2243 Fin c; Presents T Q W; Rad T W U V",
+   "name": "RectangularH3.Four.Jet.projected"
+  },
+  {
+   "conclusion": "Contact.Generic (fun q : Vars P k \u2192 \u2102 => RoomH \u03c4 t Y z p r (project q))",
+   "hypotheses": "finite P; RoomH \u03c4 t Y z p r Q",
+   "name": "RectangularH3.Four.Jet.free_room"
+  },
+  {
+   "conclusion": "DetectH \u03c4 t T Y (fun i => push d (z i)) W (fun j => axis (d (.inl j))) p r",
+   "hypotheses": "finite P; d : (Fin n \u2295 Fin l) \u2243 Fin c; RoomH \u03c4 t Y z p r Q; Presents T Q W; Total W",
+   "name": "RectangularH3.Four.Jet.honestH"
+  },
+  {
+   "conclusion": "\u2203 (Z : J \u2295 S \u2192 Fin c \u2192 \u2102) (W : Fin n \u2192 P \u2192 \u2102) (R : Fin n \u2192 Fin c \u2192 \u2102), DetectH \u03c4 t T Y Z W R p r",
+   "hypotheses": "finite P; T : Fin n \u2192 \u2102; s : \u2115; Fintype.card P=k+1+s; n=k+2+2*s; c=n+l; Function.Injective T; RoomH \u03c4 t Y z p r Q",
+   "name": "RectangularH3.Four.Jet.room_lift"
+  }
+ ]
+}

@@ -5747,3 +5747,7 @@ All numeric-only and unverified geometric residuals remain separate.
 - Exact short 2+2 is checked by ShortA12Drop89W29, reusing the actual rank-523 witness. Outstanding literals are (10,133,136), (10,154,155), (12,120,124), (12,139,141).
 - Actual GridSpan on 522 checked mixed-height intervals, 2,672 listed strict formats. No net gain over all existing selectors is asserted. mosaicEnds34 gives the equivalence of the prior deficit endpoint obligation with its unpaid/unplaced residue.
 - Wide excess_band/excess_grid and ribbons remove the pure-arm q≤a cap, keeping actual core assumptions explicit. PencilGauge32 independently replays an actual compatible-motion injection. FourPairSignals36 verifies the stated partial H-side construction.
+
+- Actual unbounded-q critical ribbon family passes under its stated hypotheses qR=(q+s)c, s+2≤min(a,q), s²≤q and width/denominator bounds. No q≤a cap. Gate-parametric mosaic substitution and the conditional H-side lift are certified. Five sheared modules independently replayed.
+
+- Complementary ribbon cell permits owner slack pn≤R; exact witness (13,39,410;452) included. WordExit31 independently verifies the actual equivariant plane-to-test bridge, preserving explicit lifts.
