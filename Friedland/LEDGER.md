@@ -5784,3 +5784,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave40: checked density-two witnesses and two-axis extension
 
 [Proof scopes and archived packets](Workstreams/RECT-H3/2026-12-16/paper/LeanWave40/README.md). Concrete chart entrances now give actual GridSpan for the stated density-two regions at first axes 6–13. The two-axis extension is checked from seed inputs. The three Middle batches certify 4,361 strict formats; the complete H3 formalization and official checker remain open.
+
+
+### LeanWave41: early rectangle closure and additional exact witnesses
+
+[Theorems, replay logs, and exact remaining scope](Workstreams/RECT-H3/2026-12-17/LeanWave41/README.md). The 13–24 / b≤64 early strip c≤L+4 is now closed by a quantified GridSpan theorem. Two further small-axis families replay, and two Middle batches add 4,157 exact witnesses. Full H3 remains open in Lean.

@@ -1,0 +1,29 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Orbit.half_cross",
+   "signature": "theorem half_cross (hq : 3\u2264q) (hp : 1\u2264p) (hc : c+4*p+t=3*b)\n    (ht : t+2=2*q) (hv : V=p*(p+t)) (hw : q*V+p<b) :\n    4*b*c+4*V=(c+3*p)*(b+c+t) \u2227 4*p+3*t<b \u2227 p+t\u2264V \u2227\n    b+c+t=4*(b-p)",
+   "source": "OrbitQuarter51.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Orbit.half_even",
+   "signature": "theorem half_even (hq : 3\u2264q) (hd : d+2=b+c+2*q)\n    (h\u2080 : 4*b*c+4*V=(2*m)*d) (hs : 4*(q*V)<d)\n    (hb : 2*q\u2264b) (hc : b+2*q\u2264c) (hm : c\u22642*m) :\n    GridSpan (2*q) b c (expected (2*q) b c)",
+   "source": "OrbitQuarter51.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Orbit.half_odd",
+   "signature": "theorem half_odd (hq : 3\u2264q) (hp : 1\u2264p) (hd : d+2=b+c+2*q)\n    (h\u2080 : 4*b*c+4*V=(2*m+1)*d) (hs : 4*(q*V)<d)\n    (ht : t+2=2*q) (hv : p+t\u2264V) (hw : 4*p+3*t<b)\n    (hc : c+4*p+t=3*b) (hm : c+3*p=2*m+1) :\n    GridSpan (2*q) b c (expected (2*q) b c)",
+   "source": "OrbitQuarter51.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Orbit.quarter_strip",
+   "signature": "theorem quarter_strip (hq : 3\u2264q) (hp : 1\u2264p)\n    (hc : c+4*p+(2*q-2)=3*b) (hw : q*(p*(p+(2*q-2)))+p<b) :\n    GridSpan (2*q) b c (expected (2*q) b c)",
+   "source": "OrbitQuarter51.lean"
+  }
+ ]
+}

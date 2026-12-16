@@ -1,0 +1,17 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Shift.cold_or_transfer",
+   "signature": "theorem cold_or_transfer (P : Strip b c m K D l e r u) :\n    GridSpan 6 b c (expected 6 b c) \u2228\n    (r\u22642 \u2227 expected 6 b c=3*m+1 \u2227 c\u22642*m \u2227 u\u22642*D+4) \u2228\n    (r=5 \u2227 expected 6 b c=3*m+2 \u2227 l<m \u2227 K+l+1<u \u2227 u\u2264K+l+D+2 \u2227\n      m+4<u \u2227 u\u2264m+2*D+6)",
+   "source": "ColdStrip50.lean"
+  },
+  {
+   "context": "Implicit variables, typeclass declarations and definitions as in source, without extension.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Shift.five_digits",
+   "signature": "theorem five_digits (hg : 4\u2264g) (h : c+g=3*b) (hw : (g+10)^2\u2264b)\n    (h\u2081 : (b+c+4)%8\u22601) (h\u2082 : (b+c+4)%8\u22602) (h\u2085 : (b+c+4)%8\u22605) :\n    GridSpan 6 b c (expected 6 b c)",
+   "source": "ColdStrip50.lean"
+  }
+ ]
+}
