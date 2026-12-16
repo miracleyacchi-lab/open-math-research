@@ -1072,3 +1072,5 @@ Unbounded half_third and combined third_through_four: LeanWave34/Checkpoint/Wide
 All first axes: `denominator_le_four` at LeanWave35/Late/Wide/frozen35-all.
 
 [Additional Wave35 checked geometry](2026-12-16/paper/LeanWave35/Terminal/README.md).
+
+[Mixed-height global construction and additional checks](2026-12-16/paper/LeanWave35/Added/README.md).

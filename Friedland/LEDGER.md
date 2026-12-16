@@ -5723,3 +5723,21 @@ All numeric-only and unverified geometric residuals remain separate.
 - ShearCompletePrice33 proves the unlimited strict family (6k+13,24k+64,42k+81), k≥0, and separation from Certified32.
 
 - Actual pair endpoints (4,12,18;27) and (4,13,26;33) close every strict a=4,b≤15 in Lean. Remaining a=4 proof obligations are Paired with b≥16. The first two D layers reduce arithmetically to exactly the four named candidates.
+
+- Mosaic.lots_grid formally combines arbitrary lists of permitted q≤4 height cells in a single common rank, with genuine outside-arm completion. Two actual endpoints are recorded, one outside both old c∣3R and c∣4R tests.
+
+- Independent replay passes for all 19 Wide Wave35 modules, including the original-target denominator ≤4 endpoint.
+
+- All 87 arithmetic blocks for (12,89,95) plus layout pass; exact source regeneration checked. The actual GridSpan terminal is recorded below.
+- Paired D≤2 is Lean-equivalent to the single GridSpan 4 24 32 53; D=1 is fully proved using half_third. This is not a proof of the remaining D=2 case.
+
+- Both nonzero shear residues have a checked two-parameter strict gain with unbounded q−a=d. The five listed historical tests fail even after same-rank width lift; exact families and proof in Added/Design.
+
+- Exact early roster reduction 57→56 is now Lean-checked in trim18, using the genuine (18,20,26) witness. Upper endpoint obligations are unchanged.
+
+- Independent replay passes all 11 modules of through_fifteen.
+
+- Actual GridSpan 12 89 95 523 now Lean-checked, separate from the compact proof blocks. The short case is proved; exact revised roster module tracked separately.
+- Independent LocalExit30/cubic endpoint checks preserve explicit mixed-lift inputs; no global exclusion claim.
+
+- All 88 literal Lean sources for (12,89,95) archived losslessly with extraction and per-source hashes.
