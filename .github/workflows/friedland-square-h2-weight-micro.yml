@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -159,6 +159,12 @@ jobs:
           run-id: 49735006220
           name: square-h2-exact-resume-23_23-1
           path: ${{ runner.temp }}/partial_1707
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49750299826
+          name: square-h2-exact-resume-23_23-1
+          path: ${{ runner.temp }}/partial_2020
       - name: Resume only unfinished modules with the original source pin
         shell: bash
         run: |
@@ -172,7 +178,7 @@ jobs:
           sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
           args=(--reuse-closure "$RUNNER_TEMP/common" --reuse-closure "$RUNNER_TEMP/pilot" --reuse-closure "$RUNNER_TEMP/group5")
           args+=(--reuse-closure "$RUNNER_TEMP/micro_previous" --reuse-closure "$RUNNER_TEMP/layout_previous" --reuse-closure "$RUNNER_TEMP/exact_previous" --reuse-closure "$RUNNER_TEMP/latest_partial" --reuse-closure "$RUNNER_TEMP/partial_1721" --reuse-closure "$RUNNER_TEMP/partial_2218" --reuse-closure "$RUNNER_TEMP/partial_2353" --reuse-closure "$RUNNER_TEMP/partial_0048" --reuse-closure "$RUNNER_TEMP/partial_0114")
-          expected=50
+          expected=52
           for d in "$RUNNER_TEMP"/shards/square-h2-pending-shard-*-1; do
             test -f "$d/receipt.json"
             args+=(--reuse-shard "$d")
@@ -190,11 +196,13 @@ jobs:
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1523")
           test -f "$RUNNER_TEMP/partial_1707/receipt.json"
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1707")
+          test -f "$RUNNER_TEMP/partial_2020/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_2020")
           test "${#args[@]}" -eq "$expected"
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
           date -u +%FT%TZ > "$RUNNER_TEMP/check-start-utc"
-          timeout --kill-after=15s 10800 lake env "$PY" -B "$FIN/${{ matrix.driver }}" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+          timeout --kill-after=15s 16200 lake env "$PY" -B "$FIN/${{ matrix.driver }}" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
       - name: Preserve fresh objects, receipts and failure diagnostics
         if: always()
         shell: bash
