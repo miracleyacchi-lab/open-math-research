@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 200
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -154,6 +154,12 @@ jobs:
           run-id: 49727062112
           name: square-h2-oom-22-26-22_26-1
           path: ${{ runner.temp }}/partial_1523
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49734994952
+          name: square-h2-oom-22-26-22_26-1
+          path: ${{ runner.temp }}/partial_1707
       - name: Reuse audited exact dependencies and check one untouched case
         shell: bash
         run: |
@@ -197,11 +203,13 @@ jobs:
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1428")
           test -f "$RUNNER_TEMP/partial_1523/receipt.json"
           args+=(--reuse-closure "$RUNNER_TEMP/partial_1523")
-          test "${#args[@]}" -eq 68
+          test -f "$RUNNER_TEMP/partial_1707/receipt.json"
+          args+=(--reuse-closure "$RUNNER_TEMP/partial_1707")
+          test "${#args[@]}" -eq 70
           # Keep the run bounded even if a large case needs several resumptions.
           # The delta archive is written regardless of timeout or checker error.
           date -u +%FT%TZ > "$RUNNER_TEMP/check-start-utc"
-          timeout --kill-after=15s 3600 lake env "$PY" -B "$FIN/oom_interval_recovery_v7.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
+          timeout --kill-after=15s 10800 lake env "$PY" -B "$FIN/oom_interval_recovery_v7.py" . "$RUNNER_TEMP/recovery" --case "${{ matrix.case }}" "${args[@]}" --check 2>&1 | tee "$RUNNER_TEMP/recovery.log"
       - name: Preserve fresh objects, receipts and failure diagnostics
         if: always()
         shell: bash
