@@ -5799,3 +5799,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave43: exact residual reduction and density-two witnesses
 
 [Lean sources, exact hypotheses, and verification logs](Workstreams/RECT-H3/2026-12-17/LeanWave43/README.md). The exact residual reduction incorporates the bounded middle box, while actual grid witnesses close the unit layer at a=25 and the stated Fleet regimes. Full H3 remains open in Lean.
+
+
+### LeanWave44: reproduction erratum and checked interpolation
+
+[Correction, sources and verification logs](Workstreams/RECT-H3/2026-12-17/LeanWave44/README.md). For Wave43 Unit25 use the corrected manifest here: two sources now match the actual imports; the checked theorem and compiler receipt are unchanged. This also archives Fleet restoration and checked interpolation components. Full H3 remains open in Lean.

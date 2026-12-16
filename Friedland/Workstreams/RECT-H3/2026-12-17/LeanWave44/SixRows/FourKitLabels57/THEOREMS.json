@@ -1,0 +1,125 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.lift_selection",
+   "signature": "theorem lift_selection (S : Finset (Fin h)) (z : Team m l) (Z : Team h l)\n    (e : Fin r \u2295 Fin l \u2243 Fin c) (hz : Function.Surjective (synth z)) :\n    \u2203 \u03b1 : Team h m,shifted S \u03b1 (fun j => push e (z j)) (fun i => push e (Z i)) 0=\n      (fun i => push e (Z i))",
+   "source": "KitConcord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.enlarge",
+   "signature": "theorem enlarge {p a r : \u2115} (i : Fin a \u21aa Fin p) (z : Team p r)\n    (hz : Function.Surjective (synth (z \u2218 i))) : Function.Surjective (synth z)",
+   "source": "KitConcord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.raise_A",
+   "signature": "theorem raise_A : \u2203 (p : Coeff q j) (y : Trip m n (m+1) b) (Z : Trip m n (m+1) c),\n    LowA q \u03c1 p y Z 0",
+   "source": "KitConcord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.raise_B",
+   "signature": "theorem raise_B : \u2203 (p : Coeff q j) (y : Trip m n (m+1) b) (Z : Trip m n (m+1) c),\n    LowB q \u03c1 p y Z 0 0",
+   "source": "KitConcord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.raise_H",
+   "signature": "theorem raise_H (he : c=m+1+(l-1)) :\n    \u2203 (p : Coeff q j) (y : Trip m n (m+1) b) (Z : Trip m n (m+1) c),High q p y Z 1",
+   "source": "KitConcord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.Concord.and",
+   "signature": "theorem Concord.and (hP : Concord P) (hQ : Concord Q) :\n    Concord (fun x y z => P x y z \u2227 Q x y z)",
+   "source": "KitConcord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.stable",
+   "signature": "theorem stable (T : Vec r) (D : Rate m) (S : Finset (Fin h)) (E : Rate h)\n    (Y : V \u2192 Team m b \u00d7 Team r b \u00d7 Team h b)\n    (Z : U \u2192 W \u2192 Team m c \u00d7 Team r c \u00d7 Team h c)\n    (hy : \u2200 x y e,Y (line e x y)=line e (Y x) (Y y))\n    (hp : \u2200 v x y e,Z (line e x y) v=line e (Z x v) (Z y v))\n    (hz : \u2200 a x y e,Z a (line e x y)=line e (Z a x) (Z a y))\n    (hw : \u2203 p y z,Law T D S E (Y y).1 (Y y).2.1 (Y y).2.2\n      (Z p z).1 (Z p z).2.1 (Z p z).2.2) :\n    Concord (fun p y z => Law T D S E (Y y).1 (Y y).2.1 (Y y).2.2\n      (Z p z).1 (Z p z).2.1 (Z p z).2.2)",
+   "source": "KitConcord57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.b_linear",
+   "signature": "theorem b_linear (x y : Trip m n h c) (e : \u2102) :\n    sendB q \u03c1 p (line e x y) v=line e (sendB q \u03c1 p x v) (sendB q \u03c1 p y v)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.h_linear",
+   "signature": "theorem h_linear (x y : Trip m n h c) (e : \u2102) :\n    sendH q p (line e x y) v=line e (sendH q p x v) (sendH q p y v)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.sendB_line",
+   "signature": "theorem sendB_line :\n    sendB q \u03c1 (line e p p') Z v=line e (sendB q \u03c1 p Z v) (sendB q \u03c1 p' Z v)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.sendH_line",
+   "signature": "theorem sendH_line :\n    sendH q (line e p p') Z v=line e (sendH q p Z v) (sendH q p' Z v)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.front_A",
+   "signature": "theorem front_A (hA : \u2203 (p : Coeff q l) (y : Trip m n h b) (z : Trip m n h c),\n    LowA q \u03c1 p y z 0) :\n    Concord (fun (p : Coeff q l) (y : Trip m n h b) (z : Trip m n h c) => LowA q \u03c1 p y z 0)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.front_B",
+   "signature": "theorem front_B (hB : \u2203 (p : Coeff q l) (y : Trip m n h b) (z : Trip m n h c),\n    LowB q \u03c1 p y z 0 0) :\n    Concord (fun (p : Coeff q l) (y : Trip m n h b) (z : Trip m n h c) => LowB q \u03c1 p y z 0 0)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.front_H",
+   "signature": "theorem front_H (hH : \u2203 (p : Coeff q l) (y : Trip m n h b) (z : Trip m n h c),\n    High q p y z 1) :\n    Concord (fun (p : Coeff q l) (y : Trip m n h b) (z : Trip m n h c) => High q p y z 1)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.lamp",
+   "signature": "theorem lamp (T : Vec r) (D : Rate m) (S : Finset (Fin h)) (E : Rate h)\n    (y : Team m b) (Y : Team r b) (B : Team h b)\n    (z : Team m c) (W W' : Team r c) (Z Z' : Team h c)\n    (e : \u2102) (v : Frame m c b S) :\n    lawMap T D S E y Y B z (line e W W') (line e Z Z') v=\n      lawMap T D S E y Y B z W Z v+\n        e \u2022 ((lawMap T D S E y Y B z W' Z'-lawMap T D S E y Y B z W Z) v)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.wave",
+   "signature": "theorem wave (S : Finset (Fin h)) (\u03b1 : Team h m) (Z : Team m c) (W : Team h c)\n    (e \u03b4 : \u2102) :\n    shifted S \u03b1 Z W (e*\u03b4)=line e (shifted S \u03b1 Z W 0) (shifted S \u03b1 Z W \u03b4)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.a_change",
+   "signature": "theorem a_change (f \u03b3 : \u2102) (x : DataA q b c) :\n    aBill q \u03c1 p y Z (f*\u03b3) x=aBill q \u03c1 p y Z 0 x+\n      f \u2022 ((aBill q \u03c1 p y Z \u03b3-aBill q \u03c1 p y Z 0) x)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.b_change",
+   "signature": "theorem b_change (e \u03b4 v : \u2102) (x : DataB q b c) :\n    bBill q \u03c1 p y Z (e*\u03b4) v x=bBill q \u03c1 p y Z 0 v x+\n      e \u2022 ((bBill q \u03c1 p y Z \u03b4 v-bBill q \u03c1 p y Z 0 v) x)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.owner_change",
+   "signature": "theorem owner_change (u f \u03b3 : \u2102) (x : DataB q b c) :\n    bBill q \u03c1 p y Z u (f*\u03b3) x=bBill q \u03c1 p y Z u 0 x+\n      f \u2022 ((bBill q \u03c1 p y Z u \u03b3-bBill q \u03c1 p y Z u 0) x)",
+   "source": "KitPencils57.lean"
+  },
+  {
+   "context": "All section variables, includes, typeclass parameters and definitions are those in the source; no additional assumptions.",
+   "name": "RectangularH3.Four.Bins.Shape.Opposite.Asym.Cascade.Split.Double.Kit57.h_change",
+   "signature": "theorem h_change (e \u03b4 : \u2102) (x : DataH m n b c) :\n    hBill q p y Z (e*\u03b4) x=hBill q p y Z 0 x+e \u2022 ((hBill q p y Z \u03b4-hBill q p y Z 0) x)",
+   "source": "KitPencils57.lean"
+  }
+ ]
+}
