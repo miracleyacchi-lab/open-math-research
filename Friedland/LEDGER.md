@@ -5751,3 +5751,13 @@ All numeric-only and unverified geometric residuals remain separate.
 - Actual unbounded-q critical ribbon family passes under its stated hypotheses qR=(q+s)c, s+2≤min(a,q), s²≤q and width/denominator bounds. No q≤a cap. Gate-parametric mosaic substitution and the conditional H-side lift are certified. Five sheared modules independently replayed.
 
 - Complementary ribbon cell permits owner slack pn≤R; exact witness (13,39,410;452) included. WordExit31 independently verifies the actual equivariant plane-to-test bridge, preserving explicit lifts.
+
+- Exact 3072-row/138-correction certificate for (4,24,32) independently replayed, distinct from the remaining lift. SharpBound33 plus CubicMixed33/SharpMixed33 derives simultaneous true-obstruction bounds w(r−H)<c(E−H), a<512M, a²<3072H in the indicated long band. General large-contact exclusion remains.
+
+- WideExactRates36 proves actual strict GridSpan for a symbolic family with every reduced denominator Q+1≥3, even fixing a. All smaller positive multipliers fail the divisibility test by formal proof.
+
+- Exact four-atom short target splice checks; no short witness added. New sharp sheared owner layout with 3a−2q≥11 and tagged three-debt product star are checked building blocks.
+
+- CubicMixed33 independent replay passes.
+
+- All eight core/terminal modules for the unbounded-width ribbon by grid witnesses independently replayed.

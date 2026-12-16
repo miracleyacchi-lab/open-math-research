@@ -1080,3 +1080,5 @@ All first axes: `denominator_le_four` at LeanWave35/Late/Wide/frozen35-all.
 [Exact short residue and mixed-height cases](2026-12-16/paper/LeanWave36/Results/README.md). Both long geometric obstructions and uncovered general residuals remain separate.
 
 [Unbounded-q ribbon and exact mosaic gate](2026-12-16/paper/LeanWave36/Late/README.md).
+
+[Exact collision certificates and actual maximal-word bounds](2026-12-16/paper/LeanWave36/Geometry/README.md).

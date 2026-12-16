@@ -1,0 +1,5 @@
+C: Every link and packed row for the binary collision certificate valid data 4 24 32 53 138 = true is proved in Lean by exact computation and conjunction. The generator also reproduced all 18 data/check sources byte for byte.
+O: The decoding theorem and geometric lift are separate; these checks alone are not a GridSpan theorem.
+
+C: Every source in ORDER compiled under Lean 4.33.1 with warnings treated as errors, and the displayed axiom sets are standard. Independent Lean kernel replay against imports: CollisionChunk35, CollisionWord35, Crossed4_24_32Data, Crossed4_24_32P0_0, Crossed4_24_32P0_16, Crossed4_24_32P0_8, Crossed4_24_32P1_0, Crossed4_24_32P1_16, Crossed4_24_32P1_8, Crossed4_24_32P2_0, Crossed4_24_32P2_16, Crossed4_24_32P2_8, Crossed4_24_32P3_0, Crossed4_24_32P3_16, Crossed4_24_32P3_8, Crossed4_24_32Pack, Crossed4_24_32Test, Crossed4_24_32U, Crossed4_24_32V, Crossed4_24_32W. Wall times include any wait for the shared memory guard.
+O: This is not a fresh replay of all upstream modules, or a complete proof of H3.
