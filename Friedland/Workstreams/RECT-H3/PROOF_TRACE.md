@@ -1025,3 +1025,6 @@ Typed atlas-to-target theorem and independently replayed strict infinite gain ar
 
 First-axis-four independent replays: LeanWave32/Terminal/Four/FourPairJetReplay32.
 Latest directed-selector reduction: LeanWave32/Terminal/Long/ExactDirected/DoubleResidual31.lean.
+
+Four-axis derivative recovery lemma: LeanWave32/Added/Four/FourPairDerivative32.
+Actual single-word derivative identities: LeanWave32/Added/Large/word-derivative-lean.

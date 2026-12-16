@@ -5643,3 +5643,6 @@ All numeric-only and unverified geometric residuals remain separate.
 
 - First-axis four: independent replay passes the shared-velocity Jet and Collision endpoints; the actual paired conormal zero-test remains conditional.
 - Compiled `official_target_iff_directed31` transfers the improved directed selector to the exact official residual. Retained narrow/near/long and small obligations are not asserted proved.
+
+- FourPairDerivative32 checks recovery of all missing matched-slope derivative tests from one relation with nonzero twin coefficient; the condition is retained. See LeanWave32/Added/Four.
+- WordDerivative31 checks the single-word derivative, radial descent and common linear deformation identities. The global inequality and large-first theorem are not claimed.
