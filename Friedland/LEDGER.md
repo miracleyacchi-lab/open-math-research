@@ -5402,3 +5402,12 @@ The [article PDF](Workstreams/RECT-H3/2026-12-16/paper/RECT-H3.pdf) and [editabl
 - **O:** short seeds for larger first axes, near-diagonal and nondivisible long remainders still need integration. No official acceptance claimed. [Sources, scope and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave10/README.md).
 
 - **Wave 10 checked addendum (M / Lean), First pressure format checked:** the complete factored GF(5) actual tangent witness (4,11,25), R=29, is kernel verified. For four rows and E=L+2 only (4,25,66) and (4,27,72) remain to be Lean-checked. The radial fields of both are separately checked, not a whole-grid proof. [Checked witness, narrowed dispatcher and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave10/GF5/FirstPressure/README.md).
+
+
+### RECT-H3 Lean wave 11: actual first-gap routes and exact critical seed arithmetic
+
+- **M / Lean frontier:** the full odd first-gap numerical gate now constructs the actual cyclic owner slots and legal two-donor label routing, with exact demand and waste. The quarter-deficit bound and its large-axis wide consequence are checked. Genuine geometric realization of all assigned receiver ranks is still required.
+- **M / Lean frontier:** actual simultaneous overflow in the ambient two-stage transfer is checked for prescribed projected lifts. A separate repeated-color two-scale result supplies a common nonzero parameter choice from a full selected coefficient matrix; the auxiliary diagnostic is not counted. Moving pivots have verified polynomial clearing where the frames are invertible. No general near/long rank conclusion is inferred solely from these lemmas.
+- **M / Lean arithmetic:** the exact largest short seed tick and the first strictly smaller plateau jump are checked, with an odd-axis family of cubic limiting-seed width. This sharpens enumeration and does not close the geometric seeds.
+- **M / Lean routing:** the existing exact dispatcher leaves only b≥10. Its extended equivalence excludes the entire second-deficit layer only once that independently verified certificate is provided, and excludes the checked first axes through 5 on the short branch.
+- Prior fixed certificates are unchanged; see checked addenda for end-to-end validations completing after this snapshot. Two distinct recovered historical 7×9×9 Lean sources are archived with their fixed original identities, outside the strict H3 proof. [Scope, files, and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave11/README.md).
