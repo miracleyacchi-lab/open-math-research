@@ -118,3 +118,7 @@ int main(){for(int i=0;i<81;i++){int t=i,s=0;V a{};for(int j=0;j<4;j++){a[j]=t%3
  if(q==5){assert(P.size()==156&&independent==604500&&dependent==16120);}
  }}
 ```
+
+### F. Upstream PR audit after rate limit recovered (07:55 JST)
+
+A targeted upstream PR search returned open [#251095](https://github.com/lefttosolve2/open-math-agents/pull/251095). Its changed files include `reductions/opg-the-permanent-conjecture.R2.H2.R1.lean`; inspected full patch (97 lines). This proposed reduction discharges the empty case and rules out 1–3 rows under the >=4 support premise, then splits characteristic zero versus positive characteristic, both retaining **4 <= card E <= card J**. It does NOT prove the four independent forms case, and does not duplicate Sections A or B. Do not submit a competing identical reduction. If that PR merges, focus the positive-characteristic child and shrink its lower endpoint from four to five after a genuinely kernel-checked four-form proof. This search did not certify absence of every other PR/branch or preprint. No official submission or lease was performed.
