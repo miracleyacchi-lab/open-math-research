@@ -1,0 +1,149 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Located 39 wave 5 Lean sources; materialized exact witness data.
+CHECK Coverage
+'RectangularH3.inclusive_cases' does not depend on any axioms
+'RectangularH3.partition' depends on axioms: [propext, Quot.sound]
+'RectangularH3.early_split' depends on axioms: [propext, Quot.sound]
+PASS Coverage: 1567.2 MiB peak RSS; 3.29s
+CHECK GridBase
+'ResearchVerification.Friedland.BoundedGrid.bounded_of_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS GridBase: 2511.4 MiB peak RSS; 12.12s
+CHECK Target
+'RectangularH3.grid_of_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.exact_iff_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.span_of_paper_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.official_of_paper_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Target: 2953.9 MiB peak RSS; 3.75s
+CHECK Plateau
+'RectangularH3.ceil_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.critical_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.span_project_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_on_smaller_critical_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.inclusive_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Plateau: 2985.4 MiB peak RSS; 4.72s
+CHECK ProjectedLift
+'RectangularH3.surjective_of_projected_and_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.surjective_of_projected_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.surjective_iff_projected_and_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.lower_block_surjective' does not depend on any axioms
+PASS ProjectedLift: 1865.6 MiB peak RSS; 3.09s
+CHECK ModularLift
+'RectangularH3.int_det_nonzero_of_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.int_matrix_surjective_of_mod_rightInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.int_matrix_surjective_of_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.int_square_surjective_of_mod_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ModularLift: 2241.9 MiB peak RSS; 3.22s
+CHECK ProjectedTangent
+'RectangularH3.tangentMatrix_map' depends on axioms: [propext, Quot.sound]
+'RectangularH3.tangentMatrix_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.complexSpan_of_tangent_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.complexSpan_of_mod_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_of_mod_projected_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProjectedTangent: 2969.8 MiB peak RSS; 4.58s
+CHECK ContactOpen
+'RectangularH3.Contact.simultaneous_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ContactOpen: 2283.4 MiB peak RSS; 3.28s
+CHECK ContactColumns
+'RectangularH3.Contact.simultaneous_ordered_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ContactColumns: 2282.3 MiB peak RSS; 3.18s
+CHECK ContactFresh
+'RectangularH3.Contact.generic_fresh_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ContactFresh: 2318.8 MiB peak RSS; 4.12s
+CHECK ContactFreshDual
+'RectangularH3.Contact.generic_conormal_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ContactFreshDual: 2311.6 MiB peak RSS; 3.32s
+CHECK ContactProjection
+'RectangularH3.Contact.generic_projection_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ContactProjection: 2302.3 MiB peak RSS; 3.03s
+CHECK ContactRecovery
+'RectangularH3.Contact.recover_contact_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Contact.generic_recover_and_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ContactRecovery: 2309.0 MiB peak RSS; 3.16s
+CHECK ContactRepeated
+'RectangularH3.Contact.repeated_conormal_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Contact.mem_cutList' depends on axioms: [propext, Quot.sound]
+PASS ContactRepeated: 2316.9 MiB peak RSS; 4.17s
+CHECK NodalContact
+PASS NodalContact: 2281.1 MiB peak RSS; 4.09s
+CHECK NodalGeneric
+'RectangularH3.Nodal.generic_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS NodalGeneric: 2290.3 MiB peak RSS; 4.96s
+CHECK NodalDual
+'RectangularH3.Nodal.span_of_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS NodalDual: 2966.6 MiB peak RSS; 4.41s
+CHECK DirectPacking
+'RectangularH3.Packing.span_of_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DirectPacking: 2963.4 MiB peak RSS; 4.83s
+CHECK NodalIndependent
+'RectangularH3.Nodal.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS NodalIndependent: 2265.8 MiB peak RSS; 3.42s
+CHECK NodalWitness
+'RectangularH3.Nodal.direct_nodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Nodal.direct_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS NodalWitness: 2286.5 MiB peak RSS; 3.83s
+CHECK DirectAxes
+'RectangularH3.Packing.direct_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packing.direct_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS DirectAxes: 2285.4 MiB peak RSS; 3.54s
+CHECK PencilCauchy
+'RectangularH3.Packing.cauchy_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PencilCauchy: 2052.2 MiB peak RSS; 3.02s
+CHECK PencilTest
+'RectangularH3.Packing.pencil_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PencilTest: 2282.6 MiB peak RSS; 4.06s
+CHECK PencilRadials
+'RectangularH3.Packing.contract_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packing.pencil_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PencilRadials: 2289.6 MiB peak RSS; 3.59s
+CHECK PencilWitness
+'RectangularH3.Packing.pencil_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PencilWitness: 2295.4 MiB peak RSS; 3.47s
+CHECK MixedPencils
+'RectangularH3.Packing.mixed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MixedPencils: 2291.8 MiB peak RSS; 5.52s
+CHECK PencilJoin
+'RectangularH3.Packing.joint_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PencilJoin: 2290.7 MiB peak RSS; 5.27s
+CHECK PlateauEndpoint
+'RectangularH3.complex_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_from_rank_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.expected_pos_lt_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.plateauTop_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.strict_plateauTop_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_from_plateauTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PlateauEndpoint: 2966.7 MiB peak RSS; 5.09s
+CHECK SliceOpen
+'RectangularH3.Boundary.one_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.shared_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SliceOpen: 2287.9 MiB peak RSS; 3.27s
+CHECK SliceLift
+'RectangularH3.Boundary.slice_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.rectangular_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.rectangular_slices_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SliceLift: 2959.9 MiB peak RSS; 4.25s
+CHECK BoundaryPlateau
+'RectangularH3.Boundary.boundary_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.boundary_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.strict_terminal_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.terminal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.strict_terminal_by_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.inclusive_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.exact_iff_off_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BoundaryPlateau: 2971.3 MiB peak RSS; 3.73s
+CHECK PencilPlateau
+'RectangularH3.Packing.normal_two_even_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packing.direct_pencils' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packing.strict_pencils_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PencilPlateau: 3023.7 MiB peak RSS; 6.32s
+CHECK MixedPencilGrid
+'RectangularH3.Packing.mixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packing.grid_of_mixed_pencil_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MixedPencilGrid: 3019.4 MiB peak RSS; 5.74s
+CHECK MixedPencilSelect
+'RectangularH3.Packing.mixedPencilCheck_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packing.grid_of_mixed_pencil_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packing.mixed_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MixedPencilSelect: 2975.3 MiB peak RSS; 3.36s
+PASS 34 modules, 76 reported axiom audits, max 3023.7 MiB peak RSS.

@@ -1,0 +1,6 @@
+# Wave 5 research ledger
+
+- **M / Lean:** Unequal pencil blocks plus a closed-form core selector; full genuine two-receiver transport for the five prior exceptions; a natural certificate interface for unequal ownership (including a nondivisible example); global G59 easy width lift, arithmetic invariance and connection to verified seeds; odd second-normal slack, exact remainder and conditional paired-block reduction; simultaneous fixed-conormal cuts.
+- **C / Lean:** Complete divisible lower box (1,644 strict cases in the fixed range). In addition to b≤8, 66 strict b=9 cases in rows 4–6 and four top cases in row 7; same-factor memory benchmark for 6×9×33. Comparing mixed selector coverage in a bounded box is an arithmetic diagnostic, not a novelty count or an input to the general proof.
+- **O:** Hard η still needs a simultaneous genuine rank witness despite checked algebraic helpers. The odd paired normal block still needs a rank witness in the shortfall region. Moving/high-rank contact exclusions and the entire remaining nondivisible transport atlas are not formally closed. The theorem `exact_iff_needsWaveFive` is kernel-checked; its universal residual is unproved. No official acceptance.
+- `Packet.Shift.Sample.representative` gives one actual witness in each of 210 nonzero remainder categories in the stated lower box, not all formats in those categories.

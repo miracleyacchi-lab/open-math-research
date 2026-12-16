@@ -1,0 +1,63 @@
+DoubleReadout.lean: OK
+FreeRow.lean: OK
+GaleBlocks.lean: OK
+GaleCells.lean: OK
+GaleOwners.lean: OK
+GaleRestrict.lean: OK
+KneserSwaps.lean: OK
+OddBudget.lean: OK
+OddPairOnly.lean: OK
+OddResidual.lean: OK
+OddSlack.lean: OK
+OddSlots.lean: OK
+OddTarget.lean: OK
+PivotLines.lean: OK
+ODD-WAVE.md: OK
+verify_odd_wave.sh: OK
+0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+===== GaleCells =====
+'RectangularH3.Gale.generic_gale' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=4.987 s max_rss_kib=2340968
+===== GaleOwners =====
+'RectangularH3.Gale.owner_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=3.666 s max_rss_kib=3031564
+===== GaleBlocks =====
+'RectangularH3.Gale.common_gale_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Gale.grid_of_gale_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=3.219 s max_rss_kib=3028236
+===== GaleRestrict =====
+'RectangularH3.Gale.restrict_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=2.572 s max_rss_kib=2331772
+===== KneserSwaps =====
+'RectangularH3.Gale.distinct_gives_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=2.708 s max_rss_kib=2207824
+===== PivotLines =====
+'RectangularH3.Gale.disjoint_receivers_two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Gale.pivot_line_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=2.828 s max_rss_kib=2205156
+===== OddSlots =====
+elapsed=3.969 s max_rss_kib=3036024
+===== OddTarget =====
+'RectangularH3.Gale.packed_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Gale.odd_grid_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=4.538 s max_rss_kib=3060924
+===== OddBudget =====
+'RectangularH3.Gale.exactly_shared_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=4.082 s max_rss_kib=3045940
+===== FreeRow =====
+'RectangularH3.Four.free_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=4.390 s max_rss_kib=3048236
+===== OddSlack =====
+'RectangularH3.Four.odd_slack_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=8.048 s max_rss_kib=3079948
+===== OddResidual =====
+'RectangularH3.Four.second_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Four.positive_shortfall' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=3.309 s max_rss_kib=3041568
+===== OddPairOnly =====
+'RectangularH3.Gale.odd_grid_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=3.453 s max_rss_kib=3045112
+===== DoubleReadout =====
+'RectangularH3.Four.TwoReadout.top_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=4.336 s max_rss_kib=2359512

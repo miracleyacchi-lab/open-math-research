@@ -1,0 +1,92 @@
+{
+  "target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "strict": "4 <= a <= b < c < (a-1)*(b-1)",
+  "R": "ceil(a*b*c/(a+b+c-2))",
+  "L": "a+b-2",
+  "E": "a*b-R",
+  "entries": [
+    {
+      "kind": "M, Lean checked",
+      "name": "Packing.grid_of_mixed_pencil_check",
+      "extra": "d=E-L>=2, c<R, w=ceil(c/(R-c)), v=max(3,w+2-a), u=(if v=a then v+1 else v), u+(d-1)*w<=b",
+      "result": "GridSpan a b c R"
+    },
+    {
+      "kind": "M, Lean checked",
+      "name": "Packet.lower_divisible_complete",
+      "extra": "13<=a<=24, b<=64, L+5<=c<=2*L-6, a divides R",
+      "result": "GridSpan a b c R on all 1644 strict formats in this box"
+    },
+    {
+      "kind": "C and Lean checked reduction",
+      "name": "Binary.all_grid_5_9",
+      "extra": "a=5, b=9",
+      "result": "GridSpan 5 9 c R for all 22 strict c"
+    },
+    {
+      "kind": "C and Lean checked reduction",
+      "name": "Binary.all_grid_4_9",
+      "extra": "a=4, b=9",
+      "result": "GridSpan 4 9 c R for all 14 strict c"
+    },
+    {
+      "kind": "C and Lean checked reduction",
+      "name": "QuotientBinary.grid_4_9_13",
+      "extra": "a=4, b=9, c=13",
+      "result": "GridSpan 4 9 13 R by actual quotient and right inverse"
+    },
+    {
+      "kind": "M, Lean checked",
+      "name": "Contact.repeated_conormal_cut",
+      "extra": "infinite field, finite list of starting conormals, each extra open stage test available",
+      "result": "common n genuine Segre products reduce each starting dimension d to max(0,d-n)"
+    },
+    {
+      "kind": "M, Lean checked",
+      "name": "G59.easy_width_two",
+      "extra": "a>=2, b<=c, c-b<=a-2, b+c<=2*floor(2*r/a)+(a-2), ComplexSpan a b c r",
+      "result": "ComplexSpan a (b+2) (c+2) (r+a); from actual common Jacobian"
+    },
+    {
+      "kind": "M, Lean checked",
+      "name": "ShortPlateau.grid_of_easy_short_eight",
+      "extra": "a strict short-third format that passes EasyShortEight, with first-tick seed's width<=8",
+      "result": "GridSpan a b c R"
+    },
+    {
+      "kind": "M, Lean checked",
+      "name": "Four.odd_slack_grid",
+      "extra": "a>=5, E=L+2, a+b=2*m+1, c<=(R-c)*(m-1)",
+      "result": "GridSpan a b c R"
+    },
+    {
+      "kind": "C and Lean checked reduction",
+      "name": "grid_through_nine_six_rows",
+      "extra": "b<=9, and b=9 implies a<=6",
+      "result": "All strict b<=8 plus all 66 strict b=9 cases with a=4,5,6"
+    },
+    {
+      "kind": "M, Lean checked",
+      "name": "Packet.Shift.gate",
+      "extra": "a>=4, c>0, arithmetic certificate Shift.check a b c code = true",
+      "result": "GridSpan a b c R, including the checked non-divisible example 13\u00d714\u00d730"
+    },
+    {
+      "kind": "C and Lean checked reduction",
+      "name": "QuotientBinary.grid_7_9_top_plateau",
+      "extra": "a=7,b=9,38<=c<=41",
+      "result": "GridSpan 7 9 c R, four strict cases"
+    },
+    {
+      "kind": "C and Lean checked reduction",
+      "name": "Packet.Shift.Sample.representative",
+      "extra": "13<=a<=24 and 0<i<a",
+      "result": "Exists strict lower-box b,c with R%a=i and GridSpan, one representative per 210 categories, not all formats"
+    },
+    {
+      "kind": "O",
+      "name": "exact_iff_needsWaveFive",
+      "result": "equivalence checked; universal residual unproved"
+    }
+  ]
+}
