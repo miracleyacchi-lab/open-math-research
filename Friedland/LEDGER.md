@@ -5457,3 +5457,14 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 [Lean Wave 15](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave15) and [source preservation](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/LeanArchive/2026-12-16/Wave15).
 
 **Wave 15 final addendum.** The partial middle atlas now has 21,525 distinct selected lower keys with a verified literal GridSpan implication (numeric tally, not all lower triples). The new fractional-axis gate, the odd nine-row family, and the generic actual-owner bound are checked. The overall H3 theorem and official checker result remain open.
+
+
+### Rectangular H3, Lean Wave 16 (2026-12-16)
+
+- **M/Lean:** actual arbitrary-numerator rational-axis route and the coprime remainder-one pivot route (d,q≥3). New four-row twin family (4,b,b+4), 4∣b. Exact official residual integration updated without changing the target.
+- **C/Lean:** a=8 short certificates (8,24,27;91) and (8,28,30;105), plus verified all-width gaps 3–6; three a=8 short seed obligations remain. A=9: seven new short seeds, all short formats through b=14. One additional actual donor/contact block for (7,39,40), not whole GridSpan.
+- **C/Lean:** 25,911 of 26,430 prescribed lower-band keys in the exact named union by manifest tally. Its checked gates imply GridSpan; 519 keys outside these routes. No claim of all smallLower.
+- **M/Lean conditional:** projective fixed-output product/gauge variation proof and high-axis mixed-exit contradiction with the precise input charts/code/rank assumptions. Global incidence and unconditional ranges remain open.
+- **Submission:** pinned 512 KiB child-step preflight tests; no official checker pass, no PR. **O:** full PaperInputs and exact official H3 remain open.
+
+[Lean Wave 16](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave16) and [certificate sources](https://github.com/miracleyacchi-lab/open-math-research/tree/main/Friedland/LeanArchive/2026-12-16/Wave16).
