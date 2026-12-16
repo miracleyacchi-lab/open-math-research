@@ -5814,3 +5814,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave46: additional middle-axis exact certificates
 
 [Lean source, exact scoped count and logs](Workstreams/RECT-H3/2026-12-17/LeanWave46/README.md). Adds 155 endpoint keys and 983 strict formats beyond the existing five batches and Wave45 certificates. Full H3 remains open in Lean.
+
+
+### LeanWave47: checked first-axis 15 batch
+
+[Lean sources and replay logs](Workstreams/RECT-H3/2026-12-17/LeanWave47/README.md). Adds 1,229 checked endpoint keys and 4,270 strict first-axis 15 formats, disjoint from the archived middle batches. Full H3 remains open in Lean.
