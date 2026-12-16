@@ -5513,3 +5513,11 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 - **Latest verified updates:** lower atlas 184→171 (thirteen, not five, newly certified keys). Four-row gap-five band now has only b≡1 mod 5, b≥11 left; the ten-row seed list is 32 after both literal proofs. Intermediate checked packets are preserved separately.
 - **Exact remaining-interface:** the new (9,18,21) terminal gives every even width at first-axis nine gap three; nine/ten short seed counts now 9/32. The typed wrapper composes those removals with the odd-tail and Fano three-plane gates.
 - **Open:** unconditional official H3 and official checker verification. See [checked sources and scope](Workstreams/RECT-H3/2026-12-16/paper/LeanWave21/README.md).
+
+### 2026-12-16 — Rectangular H3 Lean Wave 22
+
+- **General Lean theorem:** arbitrary Steiner triple design at the stated budget; unbounded binary projective orders, cyclic order 13 and residue-expanded shapes. The binary selector is integrated as an exact removal in three branches of the official reduction.
+- **Lean verified:** all strict `(4,b,b+5)`; 21 lower-atlas cases (15 masks + six clipped), exact 171→150; literal `(11,11,12)` and typed width reductions at first axes 11 and 12.
+- **Lean verified components:** exact uniform coordinate-window verification and actual fourteenth weak owner at `(7,39,40)`.
+- **Open:** arbitrary-format official H3 and official checker verification. See [checked source scopes](Workstreams/RECT-H3/2026-12-16/paper/LeanWave22/README.md).
+- **Final verification:** literal `(9,25,27;103)` and `(12,12,15;59)` reached Lean `GridSpan`. The combined exact residual adds the unconditional first-axis-4 gap-five route to the Steiner reduction. See [final receipts and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave22/Addendum/README.md).

@@ -908,3 +908,9 @@ The independently replayed integration adds the three-plane selector to all thre
 Use the thirteen-key atlas (171 remaining) and combined four-row gap-five packet as the latest optional inputs. Their narrower predecessor packets in this wave remain preserved for reproducibility.
 
 Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3 at all even widths and the width≤18 whole short band are derived from the last literal terminal in this wave. This is not an unconditional global theorem.
+
+### Lean Wave 22
+
+[Checked source, evidence, and limits](2026-12-16/paper/LeanWave22/README.md). Removes the fixed seven-head restriction, factors out expanded binary cases in the exact reduction, closes the whole strict first-axis-4 gap-five band, and reduces the exact middle-lower list from 171 to 150. Earlier proof files remain immutable.
+
+[Final replay and exact combined reduction](2026-12-16/paper/LeanWave22/Addendum/README.md): `official_target_iff_combined22`, plus terminal literal witnesses `(9,25,27;103)` and `(12,12,15;59)`. These do not close every required branch.

@@ -1,0 +1,3 @@
+Raw witness: previous research input. See status and replay below.
+Compile canonical.order with build, thin.order with build-thin, then Thin9x25Link and SeedThin9_25_27Final with build using the pinned toolchain. Paths in scripts reflect the verified workspace; substitute equivalent import roots. Thin slices check exactly 122 quotient rows, not 122 tensor instances.
+PASS: `RectangularH3.QuotientBinary.seed_9_25_27 : GridSpan 9 25 27 103` compiled with the standard three axioms. The terminal retry uses build-final, which adds the import root of PackedLaneFold18. See final log here; the immutable compressed source archive was frozen before the terminal retry.

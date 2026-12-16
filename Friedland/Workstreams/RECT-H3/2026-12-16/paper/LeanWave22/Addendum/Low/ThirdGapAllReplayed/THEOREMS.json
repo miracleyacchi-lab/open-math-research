@@ -1,0 +1,9 @@
+{
+ "namespace": "RectangularH3.OneSided.Many.Unary",
+ "theorems": {
+  "covers_third_gap_grid": "\u2200 {a b c : \u2115}, Strict a b c \u2192 CoversThirdGap a b c \u2192 GridSpan a b c (expected a b c)",
+  "long_gap_offset_one": "\u2200 b m : \u2115, 4\u2264b \u2192 0<m \u2192 m+2 \u2223 b-1 \u2192 m*(m+4)<2*b+m+4 \u2192 GridSpan 4 b (b+m+2) (expected 4 b (b+m+2))",
+  "third_gap_all": "\u2200 {b : \u2115}, Strict 4 b (b+5) \u2192 GridSpan 4 b (b+5) (expected 4 b (b+5))",
+  "third_gap_one_from_eleven": "\u2200 b : \u2115, 11\u2264b \u2192 b%5=1 \u2192 GridSpan 4 b (b+5) (expected 4 b (b+5))"
+ }
+}
