@@ -1,0 +1,3 @@
+# Ten manually assigned proof tracks
+
+The GPT-6.3 Astra persistent jobs were issued as two groups, six followed by four after slots were freed. The ten separate targets were (1) the remaining eight-row short witnesses, (2) nine-row parity rays and endpoint witnesses, (3) the middle lower atlas, (4) large-axis owner-limit specialization, (5) projective local-rank transfer, (6) subsequent four-row gaps, (7) the 7×39×40 simultaneous donor assembly, (8) short seeds above first axis 12, (9) first-axis 10–12 short cutoffs and endpoint witnesses, and (10) middle upper literal tangent packets. Existing proof sources were not overwritten. Each proof result is described by its precise scope, and partially checked finite packets do not count as proofs.

@@ -1,0 +1,7 @@
+# (7,39,40): compressed grouped donor map, first four complete groups
+
+The exact row and column maps are the paper's contact and projected arm coordinates: rows group four slices of 99 contacts; columns select 44 arms of each of nine donors. `Seven39Prefix` uses the checked third-factor support to prove that blocks outside these groups vanish. It glues arbitrary checked diagonal inverses to a **single** projected donor map with the same X, Y, Z, Q, proving surjectivity to the first p*396 rows. No unexplained column selection assumption is needed. The four verified blocks are assembled in `Seven39Four`. See the stronger packet if five were certified.
+
+`Seven39Terminal` provides the concrete final reduction to 10 diagonal block identities and the 40 per-owner certificates for precisely these contacts: radial equations, genuine arm formulas, block index normalization and the implication to GridSpan are proved, not additional inputs. The reduction is conditional on the unfinished owner and block checks. This is **not** a whole-format GridSpan result.
+
+Use Lean 4.33.1 and the pinned Mathlib import closure. Check SHA256SUMS and the direct import file digests in DEPENDENCIES.json, put the old and current compiled module roots in LEAN_PATH and run each source in ORDER in a fresh Lean process, e.g. `lake env lean -j1 -M3250 -DwarningAsError=true --root=. -o "$m.olean" "$m.lean"`. The logs record compilation and the printed axiom lists; this is not an official checker submission.

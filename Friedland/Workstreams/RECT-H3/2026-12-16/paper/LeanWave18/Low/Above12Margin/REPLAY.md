@@ -1,0 +1,1 @@
+Compile ShortFirstMargin with the same flags as the four checked modules, after ShortExactInterval. The theorem narrow_iff removes firstTick, base width and offset enumeration: after direct matching and sliced donor discharge, only b≤a+1 or strict excess smaller than the invariant slope is needed. This is an exact residual equivalence, not a proof of the residual.
