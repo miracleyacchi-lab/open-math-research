@@ -1,0 +1,35 @@
+
+namespace RectangularH3.Four.PairedArithmetic
+open Bins.Shape.Opposite.Asym
+
+theorem positive_second : Strict 4 12 18 ∧ Paired 12 18 :=
+  ⟨⟨by decide,by decide,by decide,by decide⟩,1,10,4,1,by decide⟩
+
+theorem positive_third : Strict 4 13 26 ∧ Paired 13 26 :=
+  ⟨⟨by decide,by decide,by decide,by decide⟩,3,9,9,1,by decide⟩
+
+theorem through_fifteen {b c : ℕ} (h : Strict 4 b c) (hb : b≤15) :
+    GridSpan 4 b c (expected 4 b c) := by
+  by_cases hp : Paired b c
+  · rcases first_paired hp hb with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+    · exact Ternary.Paired4_10_20.exact_grid
+    · exact Ternary.Paired4_12_18.exact_grid
+    · exact Ternary.Paired4_13_26.exact_grid
+  · exact outside_paired h hp
+
+theorem after_fifteen :
+    (∀ b c : ℕ, Strict 4 b c → GridSpan 4 b c (expected 4 b c)) ↔
+    (∀ b c : ℕ, Strict 4 b c → 16≤b → Paired b c → GridSpan 4 b c (expected 4 b c)) := by
+  refine ⟨fun h b c hs _ _ => h b c hs,?_⟩
+  intro h
+  apply four_iff_paired.mpr
+  intro b c hs hp
+  rcases Nat.lt_or_ge b 16 with hb|hb
+  · exact through_fifteen hs (by omega)
+  · exact h b c hs hb hp
+
+#print axioms positive_second
+#print axioms positive_third
+#print axioms through_fifteen
+#print axioms after_fifteen
+end RectangularH3.Four.PairedArithmetic

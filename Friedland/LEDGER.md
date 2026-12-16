@@ -5716,3 +5716,10 @@ All numeric-only and unverified geometric residuals remain separate.
 - The (18,20,26) arithmetic blocks pass 18/18; the actual endpoint and removal from the 57-key early roster remain independent checks at this snapshot.
 
 - `denominator_le_four` now proves actual GridSpan for every Strict triple and any 1≤q≤4 with c∣qR. Includes a=4..12, no added size or aspect assumption.
+
+- ShearRoundedGate33 checks an actual long-axis witness for both nonzero shear residues under its explicit Ready29, size and rounded price conditions. Independent replay succeeds for the full two-parameter PairedOddRays theorem.
+
+- Actual GridSpan 18 20 26 151 verified, with all finite matrix-block sources inventoried. One of the 57 early literal obligations is now proved; exact roster reduction is separate.
+- ShearCompletePrice33 proves the unlimited strict family (6k+13,24k+64,42k+81), k≥0, and separation from Certified32.
+
+- Actual pair endpoints (4,12,18;27) and (4,13,26;33) close every strict a=4,b≤15 in Lean. Remaining a=4 proof obligations are Paired with b≥16. The first two D layers reduce arithmetically to exactly the four named candidates.

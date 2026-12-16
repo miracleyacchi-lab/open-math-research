@@ -1070,3 +1070,5 @@ Unbounded half_third and combined third_through_four: LeanWave34/Checkpoint/Wide
 [Unbounded third-axis rates, general odd Paired rays and independent replays](2026-12-16/paper/LeanWave35/Late/README.md).
 
 All first axes: `denominator_le_four` at LeanWave35/Late/Wide/frozen35-all.
+
+[Additional Wave35 checked geometry](2026-12-16/paper/LeanWave35/Terminal/README.md).

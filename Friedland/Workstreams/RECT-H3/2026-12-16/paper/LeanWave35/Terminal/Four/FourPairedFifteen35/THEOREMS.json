@@ -1,0 +1,45 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "Ternary.check Paired4_12_18.D 4 12 18 27 = true",
+   "hypotheses": "none",
+   "name": "RectangularH3.Ternary.Paired4_12_18.witnessCheck"
+  },
+  {
+   "conclusion": "GridSpan 4 12 18 (expected 4 12 18)",
+   "hypotheses": "none",
+   "name": "RectangularH3.Ternary.Paired4_12_18.exact_grid"
+  },
+  {
+   "conclusion": "Ternary.check Paired4_13_26.D 4 13 26 33 = true",
+   "hypotheses": "none",
+   "name": "RectangularH3.Ternary.Paired4_13_26.witnessCheck"
+  },
+  {
+   "conclusion": "GridSpan 4 13 26 (expected 4 13 26)",
+   "hypotheses": "none",
+   "name": "RectangularH3.Ternary.Paired4_13_26.exact_grid"
+  },
+  {
+   "conclusion": "Strict 4 12 18 \u2227 Paired 12 18",
+   "hypotheses": "none",
+   "name": "RectangularH3.Four.PairedArithmetic.positive_second"
+  },
+  {
+   "conclusion": "Strict 4 13 26 \u2227 Paired 13 26",
+   "hypotheses": "none",
+   "name": "RectangularH3.Four.PairedArithmetic.positive_third"
+  },
+  {
+   "conclusion": "GridSpan 4 b c (expected 4 b c)",
+   "hypotheses": "Strict 4 b c, b\u226415",
+   "name": "RectangularH3.Four.PairedArithmetic.through_fifteen"
+  },
+  {
+   "conclusion": "(\u2200 b c, Strict 4 b c \u2192 GridSpan 4 b c (expected 4 b c)) \u2194 (\u2200 b c, Strict 4 b c \u2192 16\u2264b \u2192 Paired b c \u2192 GridSpan 4 b c (expected 4 b c))",
+   "hypotheses": "none",
+   "name": "RectangularH3.Four.PairedArithmetic.after_fifteen"
+  }
+ ]
+}
