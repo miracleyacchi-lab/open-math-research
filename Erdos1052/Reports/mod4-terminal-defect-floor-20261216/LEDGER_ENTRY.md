@@ -1,0 +1,3 @@
+# Ledger entry — 2026-12-16 JST — mod-four lower-source defect floor
+
+M/C/O. Arbitrary odd b>=3 with b^E=1 mod4: for any odd prime p|b^E+1, any proper g|E with E/g odd, d=((b^E+1)/p+1)/b^h >= b^g+2, h=max{k:b^k|p+1}. All proper five-source cuts containing the lower-source roots have the same defect floor, persistently, including local quotient packet cuts. Literal H2, e=G u, G in {1,2,4}: if u composite and ANY root-specific d<=B, e<=log_5(B-2)^2/G; above this threshold u must be prime. Strengthens prior prime/semiprime alternative. Exact checker PASS (1650,440,102 and known fifth UPN controls). No unconditional X/a cap, no Lean/official submission. See PROOF.md. Additive immutable ledger entry.
