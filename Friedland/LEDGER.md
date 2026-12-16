@@ -5675,3 +5675,9 @@ All numeric-only and unverified geometric residuals remain separate.
 - ShearResidual32 attaches the sheared and plateau-lifted selector to the exact official-target equivalence without asserting unresolved predicates.
 
 - Middle priceEnds33 proves DeficitEnds iff its unpaid endpoint residual, with actual witnesses for (14,15,112…114;170).
+
+### Lean Wave 34
+
+- Formal third-axis quarter branch: Strict, 13≤a≤24, c∣4R and c∤2R yield actual GridSpan with no width threshold; c∣4R is sufficient at b≥65. Odd (4R=pc), (p≤47), also gives the actual conclusion for unbounded a≥13 under the stated strict hypotheses.
+- Divisible-price family: (k>0, k∣a, E=a+k(b-2)) is proved at the ordinary strict target, with no extra first- or second-axis restrictions.
+- The checked short case (12,89,95) has a 68/87 certificate-block checkpoint, not yet a GridSpan endpoint. The paired seats theorem and independent owner-size replay are recorded with their retained premises.

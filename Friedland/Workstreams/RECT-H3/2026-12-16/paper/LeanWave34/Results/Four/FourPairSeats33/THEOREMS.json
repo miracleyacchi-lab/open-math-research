@@ -1,0 +1,25 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "zeroSeat k h is injective",
+   "hypotheses": "natural k,\u03b4,D with \u03b4\u2264D",
+   "name": "RectangularH3.Four.PairedChart.seats_distinct"
+  },
+  {
+   "conclusion": "nodal (zeroSeat k h i)=0",
+   "hypotheses": "natural k,\u03b4,D with \u03b4\u2264D and i:Fin \u03b4",
+   "name": "RectangularH3.Four.PairedChart.all_zero"
+  },
+  {
+   "conclusion": "i is in the image of zeroSeat k",
+   "hypotheses": "\u03b4=D>0 and i:Row (k+1\u2212\u03b4) (D\u22121) with nodal i=0",
+   "name": "RectangularH3.Four.PairedChart.seats_exact"
+  },
+  {
+   "conclusion": "(k+1\u2212\u03b4)+1+(D\u22121)=k+D+1\u2212\u03b4, (k+1\u2212\u03b4)+2+2(D\u22121)=k+2D+1\u2212\u03b4 and (k+1\u2212\u03b4)+\u03b4=k+1",
+   "hypotheses": "\u03b4\u2264D, 0<D, D+3\u2264k",
+   "name": "RectangularH3.Four.PairedChart.sizes"
+  }
+ ]
+}

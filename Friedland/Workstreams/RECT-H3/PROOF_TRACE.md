@@ -1048,3 +1048,7 @@ Quarter-rate whole branch `wide_four`: LeanWave33/Late/Wide/frozen34-quarter wit
 Modulo replay and pulse coefficient lemma: LeanWave33/Final.
 
 Sheared exact target adapter: LeanWave33/Final/Long/ShearedTarget.
+
+### Lean Wave 34 checked progress
+
+[Third-axis denominator four, divisible prices, and short block checkpoint](2026-12-16/paper/LeanWave34/Results/README.md). The global H3 residual remains open.
