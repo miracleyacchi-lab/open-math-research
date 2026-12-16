@@ -1052,3 +1052,5 @@ Sheared exact target adapter: LeanWave33/Final/Long/ShearedTarget.
 ### Lean Wave 34 checked progress
 
 [Third-axis denominator four, divisible prices, and short block checkpoint](2026-12-16/paper/LeanWave34/Results/README.md). The global H3 residual remains open.
+
+[Sheared plateau separation, free reversal and paired replay](2026-12-16/paper/LeanWave34/Late/README.md).

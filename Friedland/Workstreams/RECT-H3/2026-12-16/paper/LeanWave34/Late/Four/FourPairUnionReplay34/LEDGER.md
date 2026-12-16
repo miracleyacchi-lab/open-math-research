@@ -1,0 +1,2 @@
+C: All 2 listed modules have now passed separate Lean kernel replay against imports. The precise manifests, source and object hashes are recorded in RECEIPTS.json. Sources and compilation receipts are in FourPairGauge33, FourPairUnion33. The already verified imports were not replayed as part of these checks. The reported real times include waits for the shared memory guard.
+O: This adds no mathematical coverage. The positive paired deficit still remains on this route; the complete H3 target and the official checker are not claimed.

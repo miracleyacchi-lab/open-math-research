@@ -5681,3 +5681,6 @@ All numeric-only and unverified geometric residuals remain separate.
 - Formal third-axis quarter branch: Strict, 13≤a≤24, c∣4R and c∤2R yield actual GridSpan with no width threshold; c∣4R is sufficient at b≥65. Odd (4R=pc), (p≤47), also gives the actual conclusion for unbounded a≥13 under the stated strict hypotheses.
 - Divisible-price family: (k>0, k∣a, E=a+k(b-2)) is proved at the ordinary strict target, with no extra first- or second-axis restrictions.
 - The checked short case (12,89,95) has a 68/87 certificate-block checkpoint, not yet a GridSpan endpoint. The paired seats theorem and independent owner-size replay are recorded with their retained premises.
+
+- Independent `full_gain` verification separates sheared GridSpan from all five Plain32 tests even after same-rank upward search, on the whole infinite family (6k+5,16k+16,26k+21). Scope does not include every other proof method.
+- Four-pair common-data replays and the conditional slope-variation theorem, and the genuine free-orbit reversal bridge, are recorded separately.

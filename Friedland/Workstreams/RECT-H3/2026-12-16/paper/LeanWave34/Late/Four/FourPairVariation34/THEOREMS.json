@@ -1,0 +1,35 @@
+{
+ "namespace": "fully qualified",
+ "theorems": [
+  {
+   "conclusion": "Generic (fun x => \u2200 v, F x v=0 \u2192 v=0)",
+   "hypotheses": "V finite dimensional, W any complex vector space; F(x):V\u2192\u2097W; for every v, every scalar linear functional of F(x)v is polynomial in x; F(x\u2080) injective",
+   "name": "RectangularH3.Four.Jet.Vary.universal"
+  },
+  {
+   "conclusion": "mask at s=a equals the original dual quotient test",
+   "hypotheses": "any comparison scheme, fixed slope list a",
+   "name": "RectangularH3.Four.Jet.mask_start"
+  },
+  {
+   "conclusion": "the masked row quotient vanishes at s",
+   "hypotheses": "every originally unequal slope comparison remains unequal at s and Missing holds at s",
+   "name": "RectangularH3.Four.Jet.mask_zero"
+  },
+  {
+   "conclusion": "the masked quotient at slopes x\u2218b applied to f has Vary",
+   "hypotheses": "finite label and comparison lists, arbitrary fixed coordinate selector b and sheet pair f",
+   "name": "RectangularH3.Four.Jet.mask_vary"
+  },
+  {
+   "conclusion": "direct H rows at selected slopes have Vary",
+   "hypotheses": "opposite label list finite, arbitrary fixed selector and sheet pair",
+   "name": "RectangularH3.Four.Jet.hrow_vary"
+  },
+  {
+   "conclusion": "direct G rows at selected slopes have Vary",
+   "hypotheses": "regular label list finite, arbitrary fixed selector and sheet pair",
+   "name": "RectangularH3.Four.Jet.grow_vary"
+  }
+ ]
+}
