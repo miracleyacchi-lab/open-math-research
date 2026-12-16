@@ -1,0 +1,165 @@
+{
+  "files": [
+    {
+      "module": "PacketStarCorrection",
+      "imports": [
+        "PacketCharts"
+      ],
+      "source": "PacketStarCorrection.lean",
+      "log": "correction.log",
+      "status": 0,
+      "rss_KiB": 2553932
+    },
+    {
+      "module": "PacketStarPrefix",
+      "imports": [
+        "PacketReceiver",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ],
+      "source": "PacketStarPrefix.lean",
+      "log": "prefix.log",
+      "status": 0,
+      "rss_KiB": 3038008
+    },
+    {
+      "module": "PacketStarQuot",
+      "imports": [
+        "PacketBinGraphs",
+        "PacketReceiver"
+      ],
+      "source": "PacketStarQuot.lean",
+      "log": "quot.log",
+      "status": 0,
+      "rss_KiB": 3049132
+    },
+    {
+      "module": "PacketStarFill",
+      "imports": [
+        "PacketStarPrefix",
+        "PacketStarQuot",
+        "PacketBinLocal"
+      ],
+      "source": "PacketStarFill.lean",
+      "log": "fill.log",
+      "status": 0,
+      "rss_KiB": 3135852
+    },
+    {
+      "module": "PacketStarStack",
+      "imports": [
+        "PacketStarFill",
+        "PacketBinFull"
+      ],
+      "source": "PacketStarStack.lean",
+      "log": "stack.log",
+      "status": 0,
+      "rss_KiB": 3141636
+    },
+    {
+      "module": "PacketStarChart",
+      "imports": [
+        "PacketStarStack",
+        "PacketStarCorrection",
+        "PacketAssembly"
+      ],
+      "source": "PacketStarChart.lean",
+      "log": "chart.log",
+      "status": 0,
+      "rss_KiB": 3128012
+    },
+    {
+      "module": "PacketStarLabels",
+      "imports": [
+        "PacketStarChart",
+        "PacketCover"
+      ],
+      "source": "PacketStarLabels.lean",
+      "log": "labels.log",
+      "status": 0,
+      "rss_KiB": 3106136
+    },
+    {
+      "module": "PacketStarSpecialize",
+      "imports": [
+        "PacketStarLabels",
+        "PacketBinInstall"
+      ],
+      "source": "PacketStarSpecialize.lean",
+      "log": "specialize.log",
+      "status": 0,
+      "rss_KiB": 3072112
+    },
+    {
+      "module": "PacketStarActual",
+      "imports": [
+        "PacketStarChart",
+        "PacketBinTangent"
+      ],
+      "source": "PacketStarActual.lean",
+      "log": "actual.log",
+      "status": 0,
+      "rss_KiB": 3085592
+    },
+    {
+      "module": "PacketStarAlign",
+      "imports": [
+        "PacketStarLabels"
+      ],
+      "source": "PacketStarAlign.lean",
+      "log": "align.log",
+      "status": 0,
+      "rss_KiB": 3013240
+    },
+    {
+      "module": "PacketStarGlue",
+      "imports": [
+        "PacketStarSpecialize",
+        "PacketStarAlign",
+        "PacketStarActual"
+      ],
+      "source": "PacketStarGlue.lean",
+      "log": "glue.log",
+      "status": 0,
+      "rss_KiB": 3149828
+    },
+    {
+      "module": "PacketStarCycle",
+      "imports": [
+        "PacketStarAlign",
+        "PacketPrimary"
+      ],
+      "source": "PacketStarCycle.lean",
+      "log": "cycle.log",
+      "status": 0,
+      "rss_KiB": 3149900
+    },
+    {
+      "module": "PacketStarArithmetic",
+      "imports": [
+        "Mathlib.Algebra.Order.Floor.Div"
+      ],
+      "source": "PacketStarArithmetic.lean",
+      "log": "arithmetic.log",
+      "status": 0,
+      "rss_KiB": 1688124
+    },
+    {
+      "module": "PacketStarUniform",
+      "imports": [
+        "PacketStarArithmetic",
+        "PacketStarGlue",
+        "PacketStarCycle",
+        "PacketBinCount",
+        "PacketBinPlace"
+      ],
+      "source": "PacketStarUniform.lean",
+      "log": "uniform.log",
+      "status": 0,
+      "rss_KiB": 3149340
+    }
+  ],
+  "drafts": [],
+  "name": "RectangularH3.Packet.Star.uniform_expected",
+  "scope": "3≤a, expected a b c=a*m, b=m+k, c=m+m+e, 0<k≤m and 0<e≤m → GridSpan a b c (expected a b c)",
+  "not_claimed": "Outside stated range, non-uniform counts, all rectangular H3, Lean checker submission."
+}
