@@ -1156,3 +1156,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave51: first-axis 16 witnesses and paper dependency follow-through
 
 [Checked sources and paper dependency extensions](2026-12-17/LeanWave51/README.md). An already-running first-axis 16 batch certifies 4,348 additional strict formats. Drawing41 and paper dependency data are separately scoped. Full H3 remains open in Lean.
+
+
+### LeanWave52: six-row proof closure replay and exact coverage simplification
+
+[Replay program, results, and exact coverage audit](2026-12-17/LeanWave52/README.md). Seven six-row terminals and their 2,089 used project declarations replayed, and the paper’s strict b≥31, c≥2b, E≥2b branch now compiles. The separate FORTYEIGHT partition simplification is exact calculation, not Lean coverage. Full H3 remains open in Lean.

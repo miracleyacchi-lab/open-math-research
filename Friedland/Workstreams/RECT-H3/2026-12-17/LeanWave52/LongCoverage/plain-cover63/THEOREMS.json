@@ -1,0 +1,13 @@
+{
+  "scope": "FORTYEIGHT residual ordinary-plane cover only",
+  "source": "58927f725f961e631b70391e5c009c50cb93fe14",
+  "assumptions": [
+    "strict rectangular H3: 4 <= a <= b < c < (a-1)(b-1)",
+    "48 <= a <= 64, b < 400a, L=a+b-2, c>L, E=ab-ceil(abc/(L+c)) > 3b",
+    "s=floor(E/L), 2s+1 <= a, 0 < E-sL < L-s(s+1)",
+    "b >= 4a implies 3(c-L) > b"
+  ],
+  "M": "The listed domain lies in the union of the revised children. With the paper's exit implications, the mixedL exit can be omitted for this box cover.",
+  "C": {"original":7384,"revised":1950,"empty":93,"wide":479,"folded":30,"submersion":568,"mixed":780,"mixedL":0},
+  "O": "Retained geometric exits and prior reductions in Lean; no unconditional GridSpan conclusion from the cover alone."
+}
