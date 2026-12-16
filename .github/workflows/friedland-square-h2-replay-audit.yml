@@ -1,0 +1,86 @@
+name: Square H2 exact pre-integration archive audit
+on:
+  push:
+    branches: [friedland-square-h2-weight-micro-20261215]
+    paths: ['.github/workflows/friedland-square-h2-replay-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 70eebe7a867fabfbbc63730248e7942e2cdc443b
+          persist-credentials: false
+      - name: Fetch immutable artifact candidates and verify exact digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          REC=Friedland/Lean/H2Integration/records/integration
+          INV="$REC/square_checkpoint_inventory_20261216_2020JST.json"
+          echo "2e445f031638496ba385be817dc338dd3b077b3d66c0eee0fb94c821ef6b69b3  $INV" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/replay-zips" "$RUNNER_TEMP/replay-report"
+          python3 - "$INV" "$RUNNER_TEMP/replay-zips" "$RUNNER_TEMP/replay-report" <<'PY'
+          import concurrent.futures,hashlib,json,os,pathlib,re,shutil,subprocess,sys
+          inv,root,out=map(pathlib.Path,sys.argv[1:])
+          doc=json.loads(inv.read_text())
+          entries=doc["artifacts"]+[doc["source_preflight"]]
+          assert len(entries)==151 and len({v["id"] for v in entries})==151
+          assert os.environ["GITHUB_REPOSITORY"]=="miracleyacchi-lab/open-math-research"
+          assert os.environ["GITHUB_API_URL"]=="https://api.github.com"
+          def download(v):
+              i=v["id"]; digest=v["sha256"]
+              assert isinstance(i,int) and i>0 and re.fullmatch(r"[0-9a-f]{64}",digest)
+              p=root/f"{i}.zip"; part=root/f"{i}.partial"
+              if shutil.disk_usage(root).free < 2*1024**3:
+                  return {"id":i,"ok":False,"error":"disk reserve"}
+              # curl strips Authorization on cross-host redirects unless
+              # --location-trusted is requested. Never use that option.
+              cmd=["curl","--fail","--silent","--show-error","--location",
+                   "--retry","2","--retry-delay","3","--max-time","300",
+                   "--max-filesize",str(512*1024**2),
+                   "-H","Authorization: Bearer "+os.environ["GH_TOKEN"],
+                   "-H","Accept: application/vnd.github+json",
+                   "--output",str(part),
+                   f'https://api.github.com/repos/{os.environ["GITHUB_REPOSITORY"]}/actions/artifacts/{i}/zip']
+              try:
+                  r=subprocess.run(cmd,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                  if r.returncode:return {"id":i,"ok":False,"error":f"curl exit {r.returncode}"}
+                  with part.open("rb") as f:actual=hashlib.file_digest(f,"sha256").hexdigest()
+                  if actual!=digest:return {"id":i,"ok":False,"error":"digest mismatch","actual":actual}
+                  part.replace(p)
+                  return {"id":i,"ok":True,"bytes":p.stat().st_size,"sha256":actual}
+              finally:
+                  part.unlink(missing_ok=True)
+          results=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              for r in pool.map(download,entries):
+                  results.append(r)
+                  print(r,flush=True)
+                  (out/"downloads.json").write_text(json.dumps(results,indent=2)+"\n")
+          print("Verified downloads:",sum(r["ok"] for r in results),"/",len(results),flush=True)
+          PY
+      - name: Audit dependency-matched replay coverage without Lean compilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=Friedland/Lean/H2Integration
+          echo "af9ea7d9f597607edf227714e75d08806d3c4445ed2ad62982fbfe5b336081ae  $ROOT/finite/audit_final_replay_inputs.py" | sha256sum -c -
+          python3 -B "$ROOT/finite/audit_final_replay_inputs.py" \
+            --source-zip "$RUNNER_TEMP/replay-zips/16969584676.zip" \
+            --inventory "$ROOT/records/integration/square_checkpoint_inventory_20261216_2020JST.json" \
+            --archives "$RUNNER_TEMP/replay-zips" \
+            --report "$RUNNER_TEMP/replay-report/replay.json" --report-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-replay-audit-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/replay-report/
+          if-no-files-found: error
+          retention-days: 30
