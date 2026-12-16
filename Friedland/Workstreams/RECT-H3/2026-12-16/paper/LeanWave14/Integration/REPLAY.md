@@ -12,3 +12,5 @@ The coverage integration itself was run with a 3800 MiB interpreter cap, after s
 `ShortEightRemaining` is a sufficient finite list for the whole a=8 short family with the matching and earlier checks applied. The nine named start widths are not an assertion that other constructions cannot cover them. `ShortKey` gives a finite, non-enumerating bound on candidate start obligations for each fixed first axis. Outputs or scripts that find a full rank in a finite field are separate from checking those inputs in Lean.
 
 4. After replaying the final four-row mixed work, compile `Wave14AfterFourRows` to remove the entire a=4 first gap from the residual. `Wave14EightAfterOne` (replay the named complete GF(2) source first) removes `(8,13,15)` from the nine-entry list; this is an actual GridSpan proof. Earlier waves need not be rerun when the audited Lean source and pinned mathlib remain unchanged.
+
+5. Replay the named `ShortSeed8_16_20FinalCached` certificate, then `Wave14EightAfterTwo` removes the second seed, including in the official-equivalence statement `exact_iff_latest`.

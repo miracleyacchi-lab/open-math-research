@@ -3,7 +3,7 @@
 **Status:** the strict all-parameter official statement is not yet Lean-proved.
 
 ## Exact remaining obligations
-`Integration/Wave14AfterFourRows.lean` proves `H3Exact ↔ AfterFourRows`, using the existing checked proofs, actual six-orientation zero-excess matching, and the whole checked four-row first gap. This is a reduction, not a proof of all fields. It separates:
+`Integration/Wave14EightAfterTwo.lean` proves `H3Exact ↔ LatestOpen`, using the existing checked proofs, actual six-orientation zero-excess matching, and the whole checked four-row first gap. This is a reduction, not a proof of all fields. It separates:
 1. The two explicit short-third seeds `(7,39,40;130)` and `(7,70,72;240)`.
 2. A short-third eight-row list of nine positions after earlier rank and matching proofs, and the short-third start certificates with first axis at least nine. For each fixed first axis, the checked key type gives a finite bound independent of the second axis. These are not nine exceptions to the conjecture.
 3. Near-diagonal and long-third residual actual GridSpan theorems after the checked regions have been removed.

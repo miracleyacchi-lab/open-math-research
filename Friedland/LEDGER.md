@@ -5396,7 +5396,8 @@ The [article PDF](Workstreams/RECT-H3/2026-12-16/paper/RECT-H3.pdf) and [editabl
 
 ### RECT-H3 Lean wave 10: short-axis plateau lift and bounded seed reduction
 
-- **M / Lean:** all critical short-axis width-two lift steps are checked for actual tangent spaces. The arbitrary short axis is reduced to its first critical seeds, with explicit width cap (a+1+2lceil a(a-2)^2/4ceil). The new sharded GF(2) witness at (5,10,12) discharges all short-and-diagonal cases for first axis 5. Prior smaller-axis proofs are unchanged.
+- **M / Lean:** all critical short-axis width-two lift steps are checked for actual tangent spaces. The arbitrary short axis is reduced to its first critical seeds, with explicit width cap (a+1+2lceil a(a-2)^2/4
+ceil). The new sharded GF(2) witness at (5,10,12) discharges all short-and-diagonal cases for first axis 5. Prior smaller-axis proofs are unchanged.
 - **M / frontier:** exact four-owner critical rounding, cyclic counts, local capacity and the global weighted-graph slack identity; actual square one-waste local rank and residual-hyperplane transport; first-gap zero-ordinary coefficient chart on original fixed-pivot exterior factors; actual first-order moving-contact lift under bordered tangent equations. Global near/long geometric coverage is not implied. The critical one-slice corner route provably cannot cover new long-axis residuals.
 - **M / certificate infrastructure:** factored GF(5) tangent solver and packed product soundness are kernel verified. This alone is not a proof of the three individual pressure formats; keep their exact external results and individual Lean verification separate.
 - **O:** short seeds for larger first axes, near-diagonal and nondivisible long remainders still need integration. No official acceptance claimed. [Sources, scope and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave10/README.md).
@@ -5436,8 +5437,8 @@ Sources, bounded replay and SHA256: [LeanWave13](https://github.com/miracleyacch
 
 ### Rectangular H3, Lean Wave 14 (2026-12-16)
 
-- **M/Lean:**  gives the first gap (4,b,b+3) at the expected rank for all b≥4. Both outstanding residues modulo 3 are closed by genuine tangent constructions. No enumeration.
-- **M/Lean:**  supplies prior routes and isolates two short a=7 seeds, the a=8 seed list, higher short-axis starts, and the remaining near and long cases. Finite candidate key bounds were proved for each fixed first axis. This is an equivalence, not an unconditional H3 proof.
+- **M/Lean:** `MixedFirstGap.a4_first_gap` gives the first gap (4,b,b+3) at the expected rank for all b≥4. Both outstanding residues modulo 3 are closed by genuine tangent constructions. No enumeration.
+- **M/Lean:** `Wave14EightAfterTwo.exact_iff_latest` supplies prior routes and isolates two short a=7 seeds, seven remaining a=8 seed goals after the two checked witnesses, higher short-axis starts, and the remaining near and long cases. Finite candidate key bounds were proved for each fixed first axis. This is an equivalence, not an unconditional H3 proof.
 - **C/Lean:** 2 of nine short-axis a=8 seeds now have literal grid witnesses in Lean; other GF(2) checks remain distinct. At each open seven-row seed checked subsystems expanded; both full GridSpan theorems are open.
 - **M/Lean conditional:** the positive-excess budget gives literal GridSpan from the specific local receiver matrix witnesses, with simultaneous genuine perturbations and with exact lower-row/tilted-model linkage. The local combined rank witness stays open. The wide near-first integral pair routing is checked; earlier packet setup and its common geometric realization remain open.
 - **O:** official all-parameter Lean statement and official acceptance.
