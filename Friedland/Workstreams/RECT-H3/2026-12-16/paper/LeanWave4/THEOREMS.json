@@ -1,0 +1,16 @@
+{
+  "official_target":"RectangularH3.H3Exact",
+  "unconditional_H3Exact_completed":false,
+  "remaining_equivalence":"RectangularH3.exact_iff_needsWaveFourFinal",
+  "kernels":[
+    {"theorem":"RectangularH3.Four.even_grid","scope":"Strict a b c; E=L+2; Even(a+b)"},
+    {"theorem":"RectangularH3.grid_through_eight","scope":"Strict a b c; b<=8","form_count":265},
+    {"theorem":"RectangularH3.inclusive_grid_through_eight","scope":"Inclusive a b c; b<=8","form_count":280},
+    {"theorem":"RectangularH3.Packet.lower_divisible_except","scope":"13<=a<=24; a<=b<=64; L+5<=c<=2L-6; a divides R","form_count_checked":1639,"exceptions":[[13,57,100],[13,60,106],[13,62,108],[13,63,112],[14,62,109]]}
+  ],
+  "compression":[
+    "RectangularH3.ShortPlateau.all_widths_direct",
+    "RectangularH3.Packet.grid_of_eight_words",
+    "representative witnesses per constant rank interval"
+  ]
+}

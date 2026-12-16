@@ -1,0 +1,11 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Located 61 wave 4 Lean sources; materialized exact witness data.
+CHECK BalancedParts
+'RectangularH3.ShortEdges.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BalancedParts: 1640.4 MiB peak RSS; 6.21s
+CHECK ShortHardQuota
+'RectangularH3.ShortEdges.reserve_one_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.ShortEdges.reserve_one_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.ShortEdges.reserve_many_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ShortHardQuota: 1719.9 MiB peak RSS; 8.89s
+PASS 2 modules, 4 reported axiom audits, max 1719.9 MiB peak RSS.
