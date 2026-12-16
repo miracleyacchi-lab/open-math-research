@@ -5582,3 +5582,7 @@ Seven further apparent-to-actual checked GridSpan cases via the third-axis fan, 
 ### Lean Wave 28 verified results (2026-12-16)
 
 [Scope, proofs and reproducibility](Workstreams/RECT-H3/2026-12-16/paper/LeanWave28/Results/README.md). The original smallUpper34 field is unconditional in Lean and independently replayed: 25,726 formats, final three endpoint branches from a genuine 27×27 scaled right inverse. The smallUpper35 checked route registries cover all 66,865 formats at a=13..23. Exact 12-row short roster 68→9; actual (10,25,29) replaces its former arithmetic-only certificate and gives the exact ten-row 29→5 residual; four-row coupled extremal bands; actual directed-head grid and its official residual equivalence; uniform actual owner cut/common-open specialization proof. Numerical-only witness notes are explicitly marked, and the whole official H3 is not closed.
+
+### Lean Wave 28 middle-field completion (2026-12-16)
+
+[Complete checked smallUpper35 and exact scope](Workstreams/RECT-H3/2026-12-16/paper/LeanWave28/MiddleClosure/README.md). U35Final.smallUpper35 supplies precisely the original field: first axes 13–24, widths 35–64; 77,642 strict formats. Alongside the checked lower and narrow upper fields this completes the three specified manuscript obligations (129,798 disjoint formats). Actual Fourier inputs and intrinsic relation/section results are separately scoped; the whole official H3 remains open in Lean.

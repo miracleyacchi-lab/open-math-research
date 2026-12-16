@@ -970,3 +970,7 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 ### Lean Wave 28 verified results
 
 [Fixed scope and proof files](2026-12-16/paper/LeanWave28/Results/README.md). Narrow.smallUpper34 discharges the exact original field, independently kernel-replayed, all 25,726 formats. Three genuinely proved final endpoints use the same checked 27×27 arm leaf. Upper35 exact route certificates through a=23 (66,865 formats); first axis 24 still separate at this snapshot. Checked twelve-row residual 68→9, actual ten-row seed (25,29) and exact 29→5 residual, directed-head exact gate, and owner-field common-open proofs. No official acceptance.
+
+### Lean Wave 28 middle-field completion
+
+[Exact smallUpper35, compiled source inventory and replay](2026-12-16/paper/LeanWave28/MiddleClosure/README.md). Upper35.smallUpper35 matches the original paper interface without new premises. Together with lower and narrow-upper fields, all three pieces and 129,798 strict formats are Lean-certified. No official checker acceptance or all-parameter H3 claimed.

@@ -1,0 +1,35 @@
+{
+ "namespace": "RectangularH3.OneSided.Many unless fully qualified",
+ "theorems": [
+  {
+   "conclusion": "There are simultaneous shared parameters v,w with both middle families spanning and Slice in both directions at every bucket.",
+   "hypotheses": "m>0, m\u22642n, finite T with given embedding T\u2192Fin m, s injective on Option (Pad m n T).",
+   "name": "Symmetric.actual_slices"
+  },
+  {
+   "conclusion": "Some nonzero complex z makes ker(f+z g) trivial.",
+   "hypotheses": "Complex-linear embedding e:V\u2192\u2102^I, I finite; f,g:V\u2192W linear; ker f trivial.",
+   "name": "Symmetric.pencil"
+  },
+  {
+   "conclusion": "Extra F e g s v Z (all masked divided differences vanish).",
+   "hypotheses": "Injective Option slopes; nonzero scalar z; F annihilates all three actual tangent arms of the tilted family.",
+   "name": "Symmetric.honest_extra"
+  },
+  {
+   "conclusion": "There exists one nonzero parameter for which the genuine joint conormal kernel is trivial.",
+   "hypotheses": "Finite coordinate embedding of conormals, injective Option slopes, trivial kernel for the two augmented planes at zero.",
+   "name": "Symmetric.two_families"
+  },
+  {
+   "conclusion": "GridSpan 4 b (b+2*m+2) (2*b+2*m).",
+   "hypotheses": "m>0; m\u22642n; T a finite type with embedding into Fin m; b=(m+2)n+card T.",
+   "name": "Symmetric.grid"
+  },
+  {
+   "conclusion": "GridSpan 4 b (b+2*m+2) (expected 4 b (b+2*m+2)).",
+   "hypotheses": "m>0; 4\u2264b; b%(m+2)\u2264m; (2*m)*(2*m+4)<2*b+2*m+4.",
+   "name": "Symmetric.even_rank"
+  }
+ ]
+}

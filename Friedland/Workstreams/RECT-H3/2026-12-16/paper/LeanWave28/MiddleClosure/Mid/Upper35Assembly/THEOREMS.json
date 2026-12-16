@@ -1,0 +1,43 @@
+{
+  "namespace": "RectangularH3.SplitBatch27.Upper35",
+  "theorem": "grid13to24 at exactly expected and smallUpper35 : SpanAt a b c",
+  "checked_modules": [
+    "U35Routes13to24",
+    "U35Final"
+  ],
+  "assumptions": [
+    "13≤a",
+    "a≤24",
+    "Strict a b c",
+    "35≤b",
+    "b≤64",
+    "2L≤c+5",
+    "3b<E"
+  ],
+  "diagnostic_counts": {
+    "endpoints": 53416,
+    "split_endpoints": 48387,
+    "triples": 77642,
+    "split_triples": 70320
+  },
+  "checked_full_smallUpper35": true,
+  "scope_limited_leanchecker": [
+    "U35A13S3",
+    "U35A13S2",
+    "U35A13S1",
+    "U35A13S0",
+    "U35Compact",
+    "U35Coverage",
+    "U35Reg13",
+    "U35A13S8",
+    "U35A13S7",
+    "U35A13S6",
+    "U35A13S5",
+    "U35A13S4",
+    "U35Routes13to18"
+  ],
+  "official_checker": false,
+  "full_upper35_modules": 163,
+  "data_modules": 145,
+  "largest_observed_compile_rss_KiB": 3164200
+}
