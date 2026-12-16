@@ -960,3 +960,5 @@ Latest exact wrapper: Integration/Wave21SmallRefined.lean. First-axis nine c=b+3
 ### Lean Wave 27 checked results
 
 [Formal scope and replay](2026-12-16/paper/LeanWave27/Results/README.md). Full strict short-third-axis conclusions for a=9 and a=11; 22 additional actual a=10 short seeds (exact 29→7). Four smallUpper34 packets plus the disjoint analytic top branch cover 23,740 formats and close the entire a=13..18 subregion; the complete a=13 projection of smallUpper35 covers 2,530. SmallLower is supplied by the new exact paper interface. The optimized mixed Steiner residual, unpadded Skolem witness, and four-row actual arc construction enlarge independent covered regions. Shared-cut evaluation results are constituent lemmas, not a global owner-rank result. No official acceptance.
+
+[Wave 27 late checked supplement](2026-12-16/paper/LeanWave27/Late/README.md): checked Upper35.routed14–routed16, consumed by the already checked generic grid theorem; a=13..16 covers 14,097 Upper35 formats by this route. Directed-cover geometry remains open. No official acceptance.

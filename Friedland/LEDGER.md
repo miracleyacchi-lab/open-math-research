@@ -5570,3 +5570,7 @@ Seven further apparent-to-actual checked GridSpan cases via the third-axis fan, 
 ### Lean Wave 27 checked results (2026-12-16)
 
 [Lean proofs, fixed-scope integer-grid witnesses and replay](Workstreams/RECT-H3/2026-12-16/paper/LeanWave27/Results/README.md). The first axes 9 and 11 now have full strict short-axis conclusions with independent endpoint replays; axis 10's exact short roster drops 29→7. Four narrow-upper batches and the verified disjoint analytic top case establish 23,740 same-rank formats, including the full a=13..18 subregion; first axis 13's wide-upper branch is wholly verified (2,530 formats). The exact paper interface now supplies smallLower internally. Heterogeneous Steiner residuals, the four-row arc extension and uniform correlated-parameter evaluation are separately scoped. The 10×25×29 Fourier computation is not Lean; neither whole official H3 nor official checker acceptance is asserted.
+
+### Lean Wave 27 late supplement
+
+[Upper35 first axes 14–16 and directed-triple cover](Workstreams/RECT-H3/2026-12-16/paper/LeanWave27/Late/README.md). The exact typed routing hypotheses of the checked Upper35 grid theorem are discharged for the three new rows, adding 11,567 formats to the checked a=13 proof (14,097 in total). Directed-cover combinatorics is separate and does not close the owner-plane geometry.
