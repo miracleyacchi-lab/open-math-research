@@ -1677,3 +1677,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: actual outside full spark and evaluation of correlated cuts
 
 [Checked results and scope](2026-12-17/PaperProofFromH3-OutsideSparkAndEvaluation/README.md). The direct outside relation ranks are uniform in the actual polynomial family. Conditional terminal pieces and unproved geometric/selector obligations are kept separate from completed H3.
+
+
+### Rectangular H3: owner-local evaluation and balanced support
+
+[Checked results and scope](2026-12-18/PaperProofFromH3-OwnerLocalFields/README.md). Lean proves a single balanced owner specialization preserving the incidence budget and proportional support, with algebraically independent first marks. The generic mixed incidence input, column evaluation and final H3 assembly are separate; CENTERED and SIX_ONE advances do not close those branches.
