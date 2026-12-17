@@ -6254,3 +6254,14 @@ C: independent FORTYEIGHT traversal expands 1,439 outer leaves to 7,384 terminal
 The projective obstruction contradiction yields the official grid witness for all formats routed to the 882 terminal projective boxes, distinct from the width exit.
 M+C: reconstructs CENTERED negative-budget geometry on one physical point configuration; both exact arithmetic guard programs reproduce the archived result records (32,830 noncanonical formats). Canonical cases use the prior theorem.
 M: connects all 92 width leaves to literal tangent full rank using the frozen allocation lemmas; row 10 is combined relative to the earlier exits and these pinned paper dependencies. Does not certify global H3 or the a>=48 width geometry.
+
+
+### Rectangular H3: large-axis proof audit
+
+[Proof boundaries, code and verification receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-LargeAxis/README.md). M: supplies the actual common-configuration selection, moving-radial coefficient bound and uniform correlated-cut evaluation for the FORTYEIGHT mixed exits. C: recovers the exact terminal classification, not rank sampling. O: previously proved routes and their imported geometry remain listed as inputs; no complete standalone paper or Lean acceptance is claimed.
+
+M: analytic high-layer width gates and joint genuine exception restrictions close the high-layer width exit on 48–64 relative to pinned allocations and normalized columns.
+
+M+C: adds the same-configuration arguments and exact fixed replays for BRAID_WINDOW (row 9) and UPPER47 (row 12), subject to each stated prior input.
+
+M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrarily correlated full-spark coefficients.

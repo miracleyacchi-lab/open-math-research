@@ -1,0 +1,55 @@
+{
+  "official_target": "Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3",
+  "strict_domain": "4 <= a <= b < c < (a-1)(b-1)",
+  "base_integrated_paper": "406860f29b06ae98dba887dbedf753496ea0803d",
+  "base_audit": "6c6971e637e7ccc61339e0b47ff33a7be96c4865",
+  "statements": [
+    {
+      "class": "M",
+      "name": "mixed_selection_without_independent_contact_planes",
+      "hypotheses": [
+        "Generic constant-rank genuine contact family with independent radials and projected pair tangent lifts unique modulo own radial.",
+        "Each selected contact space J_i has dimension m, and S is their all-label span of dimension H. Its orthogonal Z satisfies codim_Z(Z intersect K_i)=w.",
+        "Some direction in each J_i has nonzero first projective velocity (pinned OLD_CODE_GROWTH using the corrected STATIONARY_FOURIER).",
+        "m <= b-a, a-2+2(k-1) < b, N=r-a+2-k >= b, rho>0, H+rho <= (a-2)m+k."
+      ],
+      "conclusion": "On the same genuine configuration there is a full-spark outside coefficient list alpha_i in C^rho with dim sum(alpha_i tensor (U_i+S)/S) <= (H+rho)w.",
+      "file": "MIXED-SELECTION-AND-CUTS.ja.md, sections 1–2"
+    },
+    {
+      "class": "M",
+      "name": "ordered_products_uniform_under_correlated_cuts",
+      "hypotheses": [
+        "TORUS balanced quotient/equal-norm frame degeneration on the exact incidence, N>=2rho.",
+        "Distinct tuples of n columns; the ordered list size q0 is a uniform lower bound for q_j, K_* an upper bound for q_j.",
+        "B_j counts tuples of length j with each entry in [0,q0) and sum less than a_-<=a.",
+        "pi is the distinct-tuple probability; T_*=(1-n H B_(n-1)/(b B_n)) min(B_n,N)-nN/b>0; 0<d and d^n rho<pi T_*."
+      ],
+      "conclusion": "d (1-pi n K_* H/[b (pi T_*-d^n rho)]) <= P_* /(b rho).",
+      "file": "MIXED-SELECTION-AND-CUTS.ja.md, sections 3–4"
+    },
+    {
+      "class": "M",
+      "name": "large_axis_high_layer_width",
+      "hypotheses": [
+        "Strict H3 dimensions, 48<=a<=64, c>L, s=floor(E/L), 20<=s<=31 and 2s+1<=a.",
+        "0<Y=E-sL<L-s(s+1), W=s(s-1), either Y<W or Y>=W and Y^2+2WY<=(s-9)LW.",
+        "Pinned actual allocations and shared-edge normalizations, cited by exact source in the companion packet."
+      ],
+      "conclusion": "An actual critical Jacobian of r marked triples is surjective; literal minor interpolation gives the official fixed integer-grid witness.",
+      "file": "../HighWidth/HIGH_WIDTH.md"
+    },
+    {
+      "class": "C",
+      "name": "fortyeight_terminal_box_scope",
+      "hypotheses": ["The frozen exact-rational FORTYEIGHT classifier and source hashes."],
+      "conclusion": "7384 terminal boxes; 834 mixed and 104 mixedL; 41 wide with s>=20. This is a classifier replay, not a rank calculation.",
+      "file": "BoxScope/replay.log"
+    },
+    {
+      "class": "O",
+      "name": "not_claimed",
+      "conclusion": "No all-H3 standalone audit, independent reproof of every inherited construction, Lean proof, or official submission."
+    }
+  ]
+}

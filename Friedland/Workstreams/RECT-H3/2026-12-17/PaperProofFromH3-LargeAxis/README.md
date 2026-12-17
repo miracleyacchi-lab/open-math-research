@@ -1,0 +1,15 @@
+# Rectangular H3 paper proof: large first axis
+
+Base manuscript is the fixed integrated paper at 406860f29b06ae98dba887dbedf753496ea0803d, continuing the reverse audit at 6c6971e637e7ccc61339e0b47ff33a7be96c4865. The new [master paper audit](Main/PROOF.ja.md) preserves the official quantifier order, degree bound and strict domain.
+
+- **M:** [Large-axis dispatch](Main/LARGE-AXIS-DISPATCH.ja.md) identifies the exact ranges of the existing large-axis results and proves the interval endpoint conventions.
+- **M:** [Mixed selection and correlated cuts](Main/MIXED-SELECTION-AND-CUTS.ja.md) supplies the missing standalone connection from a single genuine contact configuration to the FORTYEIGHT necessary inequality; the numerical mixed exits then contradict it using their pinned earlier contact bounds.
+- **C:** [Exact scoped replay](Main/BoxScope/replay.log) distinguishes 834 mixed, 104 mixedL, and 41 width boxes with layer index at least 20, among the 7,384 terminal boxes of FORTYEIGHT. No tangent-matrix sampling.
+
+These are paper audit results and not a claim that all reused inputs have been independently reproved. No Lean builds or upstream submission.
+
+- **M:** [High-layer width exit](HighWidth/HIGH_WIDTH.md), \(48\le a\le64,\ 20\le s\le31\). This gives a common genuine rank witness on the upper layers using the [pinned allocation lemmas](HighWidth/ALLOCATIONS.md). The intermediate restrictions are verified in the actual row and column spaces, including supports involving several owners. Under the applicable width condition this reaches the literal Jacobian and hence the official grid. The [small-layer projection supplement](Main/LOW-WIDTH-PROJECTION.ja.md) handles the multi-exception and long one-exception tests for the smaller layers with their fixed numeric gates. The small short private-donor rule still invokes the pinned original proof.
+
+- **M+C:** [BRAID_WINDOW](MiddleAxes/BRAID-COMMON.ja.md) and [UPPER47](MiddleAxes/UPPER47-COMMON.ja.md) now have explicit common-configuration arguments. The archived integer-cover and residual exact-check logs match on replay. Prior e.g. CUBEROOT, CONCENTRATION and INTEGER_CONTACT theorems are retained as pinned inputs rather than silently inferred from a count.
+
+- **M:** [Uniform submersion check](Main/SUBMERSION-CHECK.ja.md) proves the SIXTYFIVE supplementary differential test even when the full-spark coefficients are correlated with the actual marked pairs.
