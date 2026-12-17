@@ -6411,3 +6411,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3: shared receiver and factored certificate checks
 
 [Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-Reuse146/README.md). Continued shared receiver reduction, exact actual radial mark binding and factored tail checks, and CENTERED overlap capacity without mask search. All-format geometry, full endpoint replay and remaining fields are not claimed.
+
+
+### Rectangular H3: analytic two colour reachability and actual charge
+
+[Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-TwoColourAndActualCharge/README.md). Added checked analytic weight-interval extension and actual higher-flag charge, plus physical SIX_ONE frame and compact LongSecond operations. No new unconditional top-level field is claimed.
