@@ -1,0 +1,8 @@
+# Final interfaces narrowed to actual certificates
+
+LongSecond at (13,22,181): the packed replay is proved to implement kernel-preserving row operations; the actual path and two-level slice contraction have formal semantic endpoints. The compact data emitter reads the already archived endpoint JSON. The checked theorem endpoint181_of_actual_rank143 reaches the official GridSpan from the literal radial, own-arm and owner-block rank certificates. A numeric test on a literal selected minor, even if checked, is not its identification with the actual contracted matrix and is not the full endpoint. The 242-row radial replay, all 181 actual slice kernels, and all 61 actual blocks must still be wired and checked; do not count the endpoint as closed.
+
+CENTERED: a mask-free uniform separated case is proved under scalar inequalities. It replaces repeated donor mask checking for that route. A catalog is only counted when the source and independent log accompanying uniformCatalog_grid are present; it is not the full CENTERED range.
+SIX_ONE: Paper contains a uniform analytic synthesis for the seam, with a precise one-family common witness and ordinary completion. It is recorded as a paper proof manuscript, not a new whole Lean field; the user-facing unconditional H3 Lean count remains 3/13.
+
+Final catalog promotion: uniformCatalog_grid now passes strict elaboration and an independent kernel replay, yielding actual ceiling-rank GridSpan for all 152 listed CENTERED formats. It does not assert these formats were all new relative to existing proofs. No masks were enumerated by Lean; the small ordered list is verified using scalar inequalities and the uniform construction.
