@@ -6084,3 +6084,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave97 actual tangent row construction
 
 [Proof scope, checked sources and receipts](Workstreams/RECT-H3/2026-12-17/LeanWave97/README.md). 3 of 13 fields complete; no new complete field. No extra bundle closed: 76 remaining (early: 6), 3 of 13 fields complete. Full common raw-data receiver rank remains open. New guarded compiler passes: EarlyActualPlanLadder97, EarlyChargedAnchors97, EarlyChargedChart97, EarlyChargedCore97, EarlyChargedCount97, EarlyChargedKernel97, EarlyChargedRealize97, EarlyCommonMixedChart97, EarlyComplementPivots97, EarlyCyclicGrid97, EarlyCyclicMomentChart97, EarlyCyclicPivotPlan97, EarlyFullPivotWitness97, EarlyGenuineCoreSlots97, EarlyGenuineMixedSlots97, EarlyGenuinePackedSlots97, EarlyLadderRoster97, EarlyMixedReceiverRank97, EarlyMomentPivots97, EarlyPacketLadder97, EarlyPureLadder97, EarlyPureReceiverChart97, EarlyPureReceivingFilled98, EarlyPureProductRank98, EarlyThirdSlotLift99, EarlySecondGapReceiverRank99, EarlyMixedPlanLadder98, EarlySecondGapRawRank100. No official H3 checker acceptance. 
+
+
+### LeanWave97Addendum cyclic and moment geometry joins
+
+[Proof scope, checked sources and receipts](Workstreams/RECT-H3/2026-12-17/LeanWave97Addendum/README.md). 3 of 13 fields complete; no new complete field. No extra bundle closed: 76 remaining (early: 6), 3 of 13 fields complete. New guarded compiler passes: EarlyCyclicMixedGrid97, EarlyMomentPlanLadder98, EarlyMomentMixedPlanLadder98. No official H3 checker acceptance. 
