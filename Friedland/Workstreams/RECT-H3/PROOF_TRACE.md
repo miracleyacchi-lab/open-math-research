@@ -1718,3 +1718,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3: exact normalized chart and maximum fibre
 
 [Checked results and scope](2026-12-18/PaperProofFromH3-ExactChart/README.md). Verified explicit descended record chart, true joint maximum conormal profile, and actual same-label CENTERED capacity-to-grid. The higher contradiction, actual analytic profile bounds, and full all-format acceptance remain; completion count is 3/13.
+
+
+### Rectangular H3: concrete reduced checks and bottlenecks
+
+[Checked results and scope](2026-12-18/PaperProofFromH3-ActualBottlenecks/README.md). Added kernel-safe packed replay for the literal LongSecond tail minor, all-primary nonuniform CENTERED construction, actual joint contact roster, and HIGHER rank comparison pieces. Literal certificate-to-geometry identification, compatible Gale-fibre movement and universal coverage remain separate.
