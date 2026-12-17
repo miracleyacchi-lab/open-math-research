@@ -1622,3 +1622,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: odd FOUR balanced and FIVE width handoffs
 
 [Paper and exact-comparison receipts](2026-12-17/PaperProofFromH3-FourFive/README.md). Actual odd FOUR balanced rank uses a square-pencil construction in the weak-budget D=0 case; companion paired branch remains cited. Wide FIVE has exact analytic overlap and actual normalized repeat rows/common receiver ranks. Narrow FIVE corrects an omitted reference and certifies 126 actual fixed-rank endpoints instead of 148 format-specific records; the separate small deficit seam is retained. No Lean or official submission.
+
+
+### Rectangular H3: the thirteen strict H3 branches connected to one literal theorem
+
+[Paper and exact-comparison receipts](2026-12-17/PaperProofFromH3-Integrated/README.md). Six paper sections assemble the inherited strict-domain proofs in 13 disjoint branches into the same literal marks-first H3 statement. Fixed theorem assumptions, modular and scalar replays, citation repairs, and inherited limitations are explicit. Prior audit §§18–19 math rendering repaired without changing claims. No new Lean or official checker.

@@ -150,13 +150,17 @@ FORTYEIGHT の幅出口のうち \(20\le s\le31\) は [実例外の同時階数�
 
 ## 18. 第1〜3行の残余接続と、不要な密行列検証
 
-第1行から第2行に移る時点では既に (cge L+5) である。この順序を守ると、FIVE の重い密行列証明書3件はすべて (c=L+3) のため、第2行の依存関係から外れる。残る29形式は臨界階数一定の26端点で代表され、[鎖型消去](../../PaperProofFromH3-ActualSeams/Five/ROUTE.md)ですべて実接空間の全階数を確認した。射影後には小さい寸法で格子補間を行う。第1行の[短軸補証](../../PaperProofFromH3-ActualSeams/Early/AUDIT.md)は、零次の像と核を取り除いた一次係数から元の非零小行列式を導く。有限体の中でうまくいく摂動値が存在すると仮定しない。
+第1行から第2行に移る時点では既に \(c\ge L+5\) である。この順序を守ると、FIVE の重い密行列証明書3件はすべて \(c=L+3\) のため、第2行の依存関係から外れる。残る29形式は臨界階数一定の26端点で代表され、[鎖型消去](../../PaperProofFromH3-ActualSeams/Five/ROUTE.md)ですべて実接空間の全階数を確認した。射影後には小さい寸法で格子補間を行う。第1行の[短軸補証](../../PaperProofFromH3-ActualSeams/Early/AUDIT.md)は、零次の像と核を取り除いた一次係数から元の非零小行列式を導く。有限体の中でうまくいく摂動値が存在すると仮定しない。
 
-[奇数FOURの補証](../../PaperProofFromH3-ActualSeams/Four/ODD-FOUR-PAIRED.md)では、片側で消せない (delta) 個の係数を元の接ベクトルから導出し、他方の制約と同じ対配置で消す。均衡枝と偶数補間は別の固定入力。第3行の広幅では、[HIGHERの核生成](../../PaperProofFromH3-ActualSeams/Higher/CORE.md)から一般記録を作り、先行接触評価を適用する。(65le b<350) の[端点比較](../../PaperProofFromH3-ActualSeams/Higher/FINITE.md)はその条件だけを確認し、階数計算とは区別する。第一軸8の[POLES](../../PaperProofFromH3-ActualSeams/Eight/PROOF.md)はこの第3行ではなく第2行の依存である。先行幾何を引用せず全枝を追える自立稿、未監査の均衡FOUR・FIVEの外側の枝などの再検査はなお別である。
+[奇数FOURの補証](../../PaperProofFromH3-ActualSeams/Four/ODD-FOUR-PAIRED.md)では、片側で消せない \(\delta\) 個の係数を元の接ベクトルから導出し、他方の制約と同じ対配置で消す。均衡枝と偶数補間は別の固定入力。第3行の広幅では、[HIGHERの核生成](../../PaperProofFromH3-ActualSeams/Higher/CORE.md)から一般記録を作り、先行接触評価を適用する。\(65\le b<350\) の[端点比較](../../PaperProofFromH3-ActualSeams/Higher/FINITE.md)はその条件だけを確認し、階数計算とは区別する。第一軸8の[POLES](../../PaperProofFromH3-ActualSeams/Eight/PROOF.md)はこの第3行ではなく第2行の依存である。先行幾何を引用せず全枝を追える自立稿、未監査の均衡FOUR・FIVEの外側の枝などの再検査はなお別である。
 
 ## 19. 第2行：奇数FOURの均衡枝とFIVEの幅境界
 
-[奇数FOURの均衡枝](../../PaperProofFromH3-FourFive/OddBalanced/ODD-FOUR-BALANCED.md)は (Deltale0) で両方向の容量を別々に証明し、同じ無対配置で階数を同時に満たす。(D=0) の一方向では商の次元が (b) となり、長方形ペンシルを使えない。そこで単純固有値をもつ正方ペンシルから、放射核を張る実際の階数1積を作る。正の (Delta) は第18節の対付き補証。これで長第三軸の奇数枝は、既存の偶数側多項式補間補題を入力として、全て公式格子に接続する。
+[奇数FOURの均衡枝](../../PaperProofFromH3-FourFive/OddBalanced/ODD-FOUR-BALANCED.md)は \(\Delta\le0\) で両方向の容量を別々に証明し、同じ無対配置で階数を同時に満たす。\(D=0\) の一方向では商の次元が \(b\) となり、長方形ペンシルを使えない。そこで単純固有値をもつ正方ペンシルから、放射核を張る実際の階数1積を作る。正の \(\Delta\) は第18節の対付き補証。これで長第三軸の奇数枝は、既存の偶数側多項式補間補題を入力として、全て公式格子に接続する。
 
-FIVE の広幅 (bge2600) は、[低いギャップでの共通配置](../../PaperProofFromH3-FourFive/LowWideFive/LOW-LIFT.md)と[三つの解析範囲の接続および反復固有枠](../../PaperProofFromH3-FourFive/WideFive/PROOF.md)を使う。MIX の上端 (b/2-130) と REP の下端 (9b/20) は (b=2600) でも等号でつながる。REP において各評価に独立な中間面を割り当てず、同じ面に独立な第三方向を組み合わせる。有限標本からの外挿ではない。正規化されたクラスタ階数など、引用して使う局所補題は明記した。これとは別に、(ble40, cge L+5, E>2b) には固定版の狭幅定理を明示的に引用する。(Ele2b) の定理だけではこの範囲を覆わない。
+FIVE の広幅 \(b\ge2600\) は、[低いギャップでの共通配置](../../PaperProofFromH3-FourFive/LowWideFive/LOW-LIFT.md)と[三つの解析範囲の接続および反復固有枠](../../PaperProofFromH3-FourFive/WideFive/PROOF.md)を使う。MIX の上端 \(b/2-130\) と REP の下端 \(9b/20\) は \(b=2600\) でも等号でつながる。REP において各評価に独立な中間面を割り当てず、同じ面に独立な第三方向を組み合わせる。有限標本からの外挿ではない。正規化されたクラスタ階数など、引用して使う局所補題は明記した。これとは別に、\(b\le40, c\ge L+5, E>2b\) には固定版の狭幅定理を明示的に引用する。\(E\le2b\) の定理だけではこの範囲を覆わない。
  [狭幅の監査と有限証明書](../../PaperProofFromH3-FourFive/NarrowFive/AUDIT.md)では、後続枝が実際に必要とする148形式を、臨界階数を固定した射影により126端点にまとめ、その全件について元の接空間の全階数を再現した。小欠損側に必要な記録まで除いたわけではない。
+
+## 20. 六担当の統合本文
+
+[公式H3へ接続する統合本文](../../PaperProofFromH3-Integrated/Main/PROOF.ja.md)に、13行の厳密な条件、6節の局所入力と、その (J) から格子証人を固定する共通の証明を集約した。古い引用のピン違いは担当節に記録。第18〜19節の表記のみを修正し、主張や寸法範囲は変えていない。

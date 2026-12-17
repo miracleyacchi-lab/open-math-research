@@ -33,3 +33,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 [Actual live seams](../PaperProofFromH3-ActualSeams/README.md): removes the three dense certificates from the active FIVE seam, derives opposite odd-FOUR tests on the same paired stratum, and connects the short-axis and wide THIRD/POLES compressed calculations to real tangent witnesses.
 
 [Odd FOUR and the FIVE width seams](../PaperProofFromH3-FourFive/README.md) supplies the missing square-pencil edge case, the exact wide FIVE overlap, and the narrow FIVE archival citation with only its live endpoint witnesses.
+
+[全13行の定理レベルの統合本文](../PaperProofFromH3-Integrated/Main/PROOF.ja.md)を追加。旧証明からの6節を共通の格子証明に接続し、継承・再検証・残存事項を区別する。
