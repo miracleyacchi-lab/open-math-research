@@ -1461,3 +1461,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave105Addendum third-gap low positive layers and checker outcome
 
 [Checked low layers and checker receipt](2026-12-17/LeanWave105Addendum/README.md). Full GridSpan verified in the third-gap positive canonical t=2 and t=3 layers. Checked dispatcher integrates prior gates. Eleven axis-six widths verified. Official dry run faulted at merged dependency (Lean exit 137), before candidate checking. 3/13 full fields; 76 planned bundles remain.
+
+
+### LeanWave105SixAxis third-gap first axis six completed
+
+[Checked a=6 for every width](2026-12-17/LeanWave105SixAxis/README.md). The actual GridSpan theorem now covers a=6, every b≥6, c=a+b+1, using all fifteen new pure-packet certificates. 3/13 full fields; 76 planned bundles remain.
