@@ -1286,3 +1286,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave77: SIX exact fixed-incidence count and early receiver labels
 
 [Lean sources and logs](2026-12-17/LeanWave77/README.md). The six-mark cell layout gives exactly 6*(b0+10)*g independent constraints for fixed disjoint test spaces; actual residual target labels also compile. The varying-flag incidence and derivative lower bound remain open.
+
+
+### LeanWave78: SIX chart and linear support count, including MARKED common open
+
+[Lean sources and compiler logs](2026-12-17/LeanWave78/README.md). Verified seven modules covering pivot-chart uniqueness, preimage and support rank-nullity, early slot load, common injectivity given local witnesses, labeled matrix projection, and the actual linear-near graph quotient. Varying-family bounds, paper-specific witnesses, and official H3 remain open.
