@@ -6295,3 +6295,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: width-free THIRD and selected small first-axis leaves
 
 [Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-ThirdAndSmallAxes/README.md). M: actual THIRD marked-record and scalar-reserve connectors, true banded annihilator state and literal minor lift, finite conormal endpoint conditions, plus four-row odd polynomial endgame, five-row two-batch radical graph and six-row analytic/finite interface. C: full archived THIRD bounded rank replay matches all 2,282 band endpoints, with 980 direct requests after strict master exits; two six-axis joint certificates reproduced. O: listed high-width and small-axis imported geometry remains; no all-H3 standalone paper, Lean check or official submission.
+
+
+### Rectangular H3: live FIVE and genuine short, odd-four and third-width handoffs
+
+[Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-ActualSeams/README.md). Live FIVE excludes its three dense endpoints (all (c=L+3)); the 26 actual chain endpoints replay byte-identically. Supplement: same-stratum odd FOUR and genuine HIGHER/POLES kernels with exact scalar gates; short-third first-order lift, ten replays and 39 audited starts. Fixed dependencies and unresolved standalone portions explicit; Lean remains paused.

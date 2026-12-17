@@ -147,3 +147,9 @@ FORTYEIGHT の幅出口のうち \(20\le s\le31\) は [実例外の同時階数�
 ## 17. 低欠損THIRDと小さい第一軸
 
 [THIRDと小第一軸の補証](../../PaperProofFromH3-ThirdAndSmallAxes/README.md)を追加。THIRDは \(E\le3b\) の幅非依存補題で、\(c=L+3\) の THIRD_GAP と別である。先行出口を適用してから使うため、主分岐の直接呼出しでは \(a\ge13,c\ge L+5\)。有限帯域の階数端点2,282のうち直接必要なのは980で、他の小軸の内部依存をこれだけで除いてはいない。BANDの消去では生存スライスへの射影で見えない係数も厳密に解の次元として保持し、有限体の純粋な縮約を実接行列の非零小行列式へ戻す。四軸奇数側の多項式末尾、五軸の共同商、六軸の解析から有限への接続を補ったが、各軸で別の固定補題が残る場所は依存一覧に明記した。
+
+## 18. 第1〜3行の残余接続と、不要な密行列検証
+
+第1行から第2行に移る時点では既に (cge L+5) である。この順序を守ると、FIVE の重い密行列証明書3件はすべて (c=L+3) のため、第2行の依存関係から外れる。残る29形式は臨界階数一定の26端点で代表され、[鎖型消去](../../PaperProofFromH3-ActualSeams/Five/ROUTE.md)ですべて実接空間の全階数を確認した。射影後には小さい寸法で格子補間を行う。第1行の[短軸補証](../../PaperProofFromH3-ActualSeams/Early/AUDIT.md)は、零次の像と核を取り除いた一次係数から元の非零小行列式を導く。有限体の中でうまくいく摂動値が存在すると仮定しない。
+
+[奇数FOURの補証](../../PaperProofFromH3-ActualSeams/Four/ODD-FOUR-PAIRED.md)では、片側で消せない (delta) 個の係数を元の接ベクトルから導出し、他方の制約と同じ対配置で消す。均衡枝と偶数補間は別の固定入力。第3行の広幅では、[HIGHERの核生成](../../PaperProofFromH3-ActualSeams/Higher/CORE.md)から一般記録を作り、先行接触評価を適用する。(65le b<350) の[端点比較](../../PaperProofFromH3-ActualSeams/Higher/FINITE.md)はその条件だけを確認し、階数計算とは区別する。第一軸8の[POLES](../../PaperProofFromH3-ActualSeams/Eight/PROOF.md)はこの第3行ではなく第2行の依存である。先行幾何を引用せず全枝を追える自立稿、未監査の均衡FOUR・FIVEの外側の枝などの再検査はなお別である。

@@ -29,3 +29,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 - **Small-width follow-up:** [Actual record and receiver proofs for axes 13–24](../PaperProofFromH3-SmallActualRecords/README.md) connects LOWER34/UPPER35, LOWER and TWELVE-wide with their independent replay scopes.
 
 - **Low defect and small first axes:** [THIRD/BAND, graph quotient and four-row tail](../PaperProofFromH3-ThirdAndSmallAxes/README.md); distinguishes the exact part of THIRD called directly by the official master row.
+
+[Actual live seams](../PaperProofFromH3-ActualSeams/README.md): removes the three dense certificates from the active FIVE seam, derives opposite odd-FOUR tests on the same paired stratum, and connects the short-axis and wide THIRD/POLES compressed calculations to real tangent witnesses.
