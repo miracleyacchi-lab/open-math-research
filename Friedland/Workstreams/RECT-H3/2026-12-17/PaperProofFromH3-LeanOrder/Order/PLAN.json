@@ -1,0 +1,195 @@
+{
+  "edge_meaning": "prerequisite, not a claim that an archived theorem compiles as one graph",
+  "nodes": [
+    {
+      "id": "Literal",
+      "requires": [],
+      "output": "strict_literal, exact_iff_grid",
+      "status": "archived"
+    },
+    {
+      "id": "Projection",
+      "requires": [
+        "Literal"
+      ],
+      "output": "grid_on_smaller_critical_plateau, all_iff_ends",
+      "status": "archived"
+    },
+    {
+      "id": "MiddleBind",
+      "requires": [
+        "Literal"
+      ],
+      "output": "Middle: smallLower + smallUpper34 + smallUpper35",
+      "status": "three archived fields; combined value not rebuilt here"
+    },
+    {
+      "id": "Routing",
+      "requires": [
+        "Projection"
+      ],
+      "output": "PaperRows ↔ OpenCells; exact endpoint obligations",
+      "status": "adapter locally compiled/replayed; no field supplied"
+    },
+    {
+      "id": "CertificateReuse",
+      "requires": [
+        "Projection"
+      ],
+      "output": "strict GridSpan only for already checked keys/intervals",
+      "status": "partial catalog"
+    },
+    {
+      "id": "Transport",
+      "requires": [
+        "Literal"
+      ],
+      "output": "actual receiver rank from physical schedules",
+      "status": "conditional/partial components"
+    },
+    {
+      "id": "ActualRecord",
+      "requires": [
+        "Literal"
+      ],
+      "output": "genuine joint radial quotient and same-mark record",
+      "status": "partial components"
+    },
+    {
+      "id": "MovingContact",
+      "requires": [
+        "ActualRecord"
+      ],
+      "output": "existence on dense genuine fibres + contact-rank contradiction",
+      "status": "to formalize"
+    },
+    {
+      "id": "Fourier",
+      "requires": [
+        "ActualRecord"
+      ],
+      "output": "joint pure second-arm injectivity; mixed/long extension",
+      "status": "to formalize"
+    },
+    {
+      "id": "early",
+      "requires": [
+        "Routing",
+        "CertificateReuse",
+        "Transport"
+      ],
+      "output": "case 1 GridSpan",
+      "status": "partial"
+    },
+    {
+      "id": "firstAxes",
+      "requires": [
+        "Routing",
+        "CertificateReuse",
+        "Transport",
+        "MovingContact"
+      ],
+      "output": "case 2 GridSpan",
+      "status": "partial; some live SIX subbranches use MovingContact"
+    },
+    {
+      "id": "smallDeficit",
+      "requires": [
+        "Routing",
+        "CertificateReuse",
+        "MovingContact"
+      ],
+      "output": "case 3 GridSpan",
+      "status": "partial"
+    },
+    {
+      "id": "smallWide",
+      "requires": [
+        "Routing",
+        "CertificateReuse",
+        "Transport",
+        "ActualRecord"
+      ],
+      "output": "case 4 GridSpan",
+      "status": "partial"
+    },
+    {
+      "id": "outer",
+      "requires": [
+        "Routing",
+        "Transport",
+        "Fourier"
+      ],
+      "output": "case 8 GridSpan",
+      "status": "partial"
+    },
+    {
+      "id": "braid",
+      "requires": [
+        "Routing",
+        "Transport"
+      ],
+      "output": "case 9 GridSpan",
+      "status": "partial"
+    },
+    {
+      "id": "projective",
+      "requires": [
+        "Routing",
+        "MovingContact",
+        "Transport"
+      ],
+      "output": "case 10 GridSpan",
+      "status": "partial"
+    },
+    {
+      "id": "centered",
+      "requires": [
+        "Routing",
+        "Transport",
+        "CertificateReuse"
+      ],
+      "output": "case 11 GridSpan",
+      "status": "partial initial reservations"
+    },
+    {
+      "id": "upper47",
+      "requires": [
+        "Routing",
+        "MovingContact",
+        "CertificateReuse"
+      ],
+      "output": "case 12 GridSpan",
+      "status": "partial"
+    },
+    {
+      "id": "largeFirst",
+      "requires": [
+        "Routing",
+        "Fourier",
+        "MovingContact",
+        "Transport"
+      ],
+      "output": "case 13 GridSpan",
+      "status": "partial"
+    },
+    {
+      "id": "Final",
+      "requires": [
+        "MiddleBind",
+        "early",
+        "firstAxes",
+        "smallDeficit",
+        "smallWide",
+        "outer",
+        "braid",
+        "projective",
+        "centered",
+        "upper47",
+        "largeFirst"
+      ],
+      "output": "literal strict H3, then separate full replay and official checker",
+      "status": "open"
+    }
+  ]
+}

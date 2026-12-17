@@ -1632,3 +1632,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: single-file offline reader and replay bundle
 
 [Paper and exact-comparison receipts](2026-12-17/PaperProofFromH3-OfflineBundle/README.md). The offline reader embeds the existing 13-branch proof, its fixed source appendices and internal references; the companion archive contains source versions, scripts and receipts. HTML internal targets and archive hashes are checked. This is a publication integration, not an independent mathematical reproof or a Lean/checker run.
+
+
+### Rectangular H3: proof dependency order and checked Lean adapter
+
+[Paper and exact-comparison receipts](2026-12-17/PaperProofFromH3-LeanOrder/README.md). The thirteen strict paper branches map to three individually checked archived middle signatures and ten open fields. The incremental early-first adapter compiles and passes a local kernel replay without additional axioms. The roadmap separates source reuse, residual geometry, local replay, and official verification. It is not an unconditional whole-H3 proof.
