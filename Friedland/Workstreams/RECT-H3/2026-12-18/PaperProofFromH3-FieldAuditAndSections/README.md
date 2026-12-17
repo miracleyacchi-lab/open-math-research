@@ -14,3 +14,4 @@
 - SIX_ONE の同時化について、各受信先の実全射と非零チャートが個別に証明されれば、一つの共通パラメータを取れることをLeanで検証した。元の標点を消去する多項式商の核も確認した。各実受信先で仮定を与える配置・三腕の持ち上げが未完。
 - `ProjectiveFullContactStopped140` は、各 (G\in Z) が停止標点を保つ同じ実一次変分で実現できるなら、満支持側の停止標点の消滅条件を導く。`ProjectiveActualFirstOrder140` はその一次方程式を元のヤコビアンから同定する。全 (G) に実現を供給する部分はこのパケットには含まれない。
 - `ActualMixedPacketRank141`：同じ標点で一度得た混合方向の独立性を、実際の放射方向で割った商における多項式階数として、一つの開集合に拡張する。
+- `ActualMixedSectionPacket141` completes the common polynomial lift construction from a pointwise generic packet of independent genuine radical lifts. Its output is a single covariant family with independent actual directions on one principal open. Existence of the input packet in the full-plane mixed geometric branch and the all-format dispatch remain separate.
