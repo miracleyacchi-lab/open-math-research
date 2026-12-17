@@ -1,0 +1,83 @@
+name: Square H2 anchor candidate official checker dry run
+on:
+  push:
+    branches: [friedland-square-h2-weight-micro-20261215]
+    paths: ['.github/workflows/friedland-square-h2-anchor-candidate-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            Friedland/Lean/H2Integration/integration/Square61.lean
+            Friedland/Lean/H2Integration/submission-prep
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Regenerate exact drafts using archived official checker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_API_URL" = https://api.github.com
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          curl --fail --silent --show-error --location --retry 2 --retry-delay 5 --max-time 300 \
+            --max-filesize 16777216 -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            --output "$RUNNER_TEMP/official-width.zip" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16824321671/zip"
+          DIR="$PWD/candidate/Friedland/Lean/H2Integration"
+          python3 -B "$DIR/submission-prep/prepare_r3_anchor_candidates.py" \
+            "$RUNNER_TEMP/official-width.zip" "$DIR/integration/Square61.lean" "$RUNNER_TEMP/anchor-candidates"
+          for p in "$RUNNER_TEMP"/anchor-candidates/stage/reductions/*R3.H*.R1.lean; do
+            cmp "$p" "$DIR/submission-prep/reductions/$(basename "$p")"
+          done
+      - name: Check both prospective reductions sequentially
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD" OMA_LINT_MERGED=1 LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+          unset OMA_FC_TEMPLATE OMA_FC_SHARED_SOURCES LEAN_PATH
+          OUT="$RUNNER_TEMP/anchor-candidates"
+          cd "$OUT/stage"
+          rc=0
+          for leaf in H3 H4; do
+            n="reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.$leaf.R1.lean"
+            /usr/bin/time -v bash tools/check.sh "$n" "$OUT/verdict-$leaf.json" > "$OUT/checker-$leaf.log" 2>&1 || rc=1
+            python3 - "$OUT/verdict-$leaf.json" "$n" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert d["file"]==sys.argv[2] and d["verdict"]=="accepted" and d["ok"] and not d.get("errors")
+          PY
+          done
+          test "$rc" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-r3-anchor-drafts-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/anchor-candidates/anchor_candidates.json
+            ${{ runner.temp }}/anchor-candidates/verdict-*.json
+            ${{ runner.temp }}/anchor-candidates/checker-*.log
+            ${{ runner.temp }}/anchor-candidates/stage/reductions/*R3.H*.R1.lean
+          if-no-files-found: warn
+          retention-days: 30
