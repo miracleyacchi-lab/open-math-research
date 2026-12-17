@@ -6009,3 +6009,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave85: maximal-rank kernel motion on original coordinates
 
 [Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave85/README.md). Checked: PaperRankMinor85, PaperPivotPartition85, PaperBlockRank85, PaperRankJet85, PaperGaleMaxLift85, PaperGaleMotionRank85, PaperAugmented85, CenteredBasis85, OuterNearReceiverFrame59, EarlyLeafIncidence61. No new full domain or official H3 proof is claimed.
+
+
+### LeanWave86: verification by exact field
+
+[Scope audit and evidence](Workstreams/RECT-H3/2026-12-17/LeanWave86/README.md). 3 of 13 full fields, unchanged. New compiled modules: PaperSupportGraph86, PaperSupportRational86, PaperPhysicalSupport86, CenteredBox88, SmallDeficitArithmetic86, SmallWideShift61. No official H3 checker result.
