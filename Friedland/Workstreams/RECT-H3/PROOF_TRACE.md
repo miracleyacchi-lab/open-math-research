@@ -1471,3 +1471,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave106 third-gap small axes and canonical construction
 
 [Checked proofs and open conditions](2026-12-17/LeanWave106/README.md). Third-gap canonical positive through t=4; structural nonoverlap; a=6 integrated; 256 more finite masks (891/7995) checked. 3/13 full fields; 76 planned bundles remain.
+
+
+### LeanWave106Addendum all-width first axis four
+
+[Checked axis four for the third gap](2026-12-17/LeanWave106Addendum/README.md). First axis four, third gap c=b+5, complete exact GridSpan for every width b≥4 with strict compiler and separate kernel replay. 3/13 full fields; 76 planned bundles remain.
