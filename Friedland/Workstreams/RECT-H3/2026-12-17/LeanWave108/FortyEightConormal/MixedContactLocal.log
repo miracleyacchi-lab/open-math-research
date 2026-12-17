@@ -1,0 +1,5 @@
+'RectangularH3.FortyEight.Mixed.triple_conormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.contracted_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.local_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.true_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o MixedContactLocal.olean MixedContactLocal.lean exit= 0 rss_kB= 2458224 elapsed_seconds= 6.912

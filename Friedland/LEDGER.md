@@ -6179,3 +6179,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave107Disjoint strict separation of third-gap residuals
 
 [Checked signed dispatch and scoped census](Workstreams/RECT-H3/2026-12-17/LeanWave107Disjoint/README.md). The proven dispatch now sends only negative canonical budget to finite callback. Independent arithmetic census yields 478 relative unresolved slots before further existing-proof reuse, not unproven math; unbounded thin positive separate. 3/13 full fields; 76 planned bundles remain.
+
+
+### Long rectangular H3: checked geometric bridges and routing
+
+[Proof boundaries, code and verification receipts](Workstreams/RECT-H3/2026-12-17/LeanWave108/README.md). FORTYEIGHT §2: the genuine maximum-rank Jacobian relation implies the per-label restricted-Hessian radical condition, with an explicit fixed-coefficient conormal and a replayable local block proof. No global converse, new whole PaperInputs field, or official submission is asserted.

@@ -1,0 +1,3 @@
+'RectangularH3.FortyEight.Mixed.kernel_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.invariant_conormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o MixedContactConormal.olean MixedContactConormal.lean exit= 0 rss_kB= 2398900 elapsed_seconds= 2.553
