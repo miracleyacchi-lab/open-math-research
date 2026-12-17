@@ -6205,3 +6205,12 @@ Recovered the original binary (9,9,19) witness by its fixed SHA and removed that
 The three selected historical Wing roots also replay through to critical GridSpan: (19,22,42), (20,20,41), (24,24,49).
 All four fixed joint examples now connect to the disjoint negative callback and exact backwards route, with actual critical plateau-end hypotheses checked.
 Verified the simultaneous true PROJECTIVE_RECORD two-arm tangent readout on the same genuine quotient with shared cells. HIGHER and whole H3 are not closed.
+
+
+### Long rectangular H3: finite slot books and unified routing
+
+[Proof boundaries, code and verification receipts](Workstreams/RECT-H3/2026-12-17/LeanWave109/README.md). Verified CENTERED conversion of finite slot books and compressed per-label assignments to true common GridSpan. The numerical existence of books on the full CENTERED region remains separate.
+Unified the original and supplemental intervals plus all four historical points in one signed grid and exact backwards route (8,094 distinct widths verified); nonnegative thin and remainder negative callbacks still open.
+The HIGHER audit identifies the remaining actual moving-flag fibre link and checks the exact primary-cell count without double-counting crosses.
+A verified remainder condition now also removes matching-compatible positive thin cases from that branch, and proves that uniform owner matching cannot settle its new complement.
+The concrete CENTERED endpoint has checked ingredients and a first pure-natural receipt, not yet a checked final GridSpan.

@@ -1,0 +1,5 @@
+# CENTERED tight endpoint: checked ingredients, not yet GridSpan
+
+The roster and compact occupancy at (25,25,89) are accepted. The slot instructions have a checked one-pass histogram theorem, and the active first two donor groups have checked injective slot placement. A separate pure-natural evaluator decodes the literal raw data and certifies the complete histogram at receiver zero as a pilot. The typed equality identifying those raw computations with the actual geometric packet data is not part of this snapshot. Do not infer the concrete endpoint GridSpan from the pilot receipt alone.
+
+Replay under the existing toolchain and H3CENTERED paths. Use run.sh to build and replay the modules in this order: CenteredTightBase134, CenteredTightData135, CenteredTally137, CenteredTightInj138, CenteredTightRaw141, CenteredTightCheck142. The first four use the earlier CENTERED packets; the last two are lightweight and checked separately. Build and replay measurements for each are in logs. Lean 4.33.1; standard axioms only.
