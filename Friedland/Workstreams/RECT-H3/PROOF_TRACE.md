@@ -1351,3 +1351,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave89 normalized physical flags and rank-one kernels
 
 [Scope audit and evidence](2026-12-17/LeanWave89/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperPhysicalFlag89, PaperNestedFlag89, PaperFlagParameter89, PaperFlagOutput89, PaperActualFlagFamily89, SecondCoreBasis89, SecondCoreBasisColumns89, EarlyPhysicalHall67, EarlyChosenMargins89, CenteredAmbientGrid97, SmallWidePackets66, WideRankCap86, WideCapacity87. No official H3 checker result.
+
+
+### LeanWave90 common rational cell chart and scalar reserve
+
+[Scope audit and evidence](2026-12-17/LeanWave90/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperJointFlagChart90, PaperPhysicalCellSplit90, PaperActualJointFlag90, PaperActualJointThin90, SecondReserve90, SecondReserveIndependent90, EarlyLeafBalance68, CenteredTwoFactor99, SmallWideRoster67, WideActualCapacity90, EarlyLeafBudget90. No official H3 checker result.
