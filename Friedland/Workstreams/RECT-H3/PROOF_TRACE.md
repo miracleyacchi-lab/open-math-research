@@ -1281,3 +1281,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave76: simultaneous moving-pair conormal exclusion
 
 [Lean sources and logs](2026-12-17/LeanWave76/README.md). The actual moving-label minors yield one common nonzero polynomial. If n+E=ab and E≤2b, a configuration can pass any additional nonzero polynomial test and simultaneously have trivial common radial-annihilating conormal for all distinct marked pairs. The remaining incidence and contact bounds are not proved.
+
+
+### LeanWave77: SIX exact fixed-incidence count and early receiver labels
+
+[Lean sources and logs](2026-12-17/LeanWave77/README.md). The six-mark cell layout gives exactly 6*(b0+10)*g independent constraints for fixed disjoint test spaces; actual residual target labels also compile. The varying-flag incidence and derivative lower bound remain open.
