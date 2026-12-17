@@ -1,4 +1,6 @@
 # Kahn: exact annihilator formula, doubled permanent-rank bound, compound orthogonality, and mixed-order-five branches
+
+> **Subsequent audit (2026-12-17):** For a minimum-order Kahn counterexample every proper independent row product is nonzero by restriction to an invertible smaller minor. Hence the doubled permanent-rank deficit is exactly one. Any minimum-order branches with deficit ≥2 discussed below are vacuous; their exclusion is not additional progress on the minimum-order problem. See [the correction and new dual-direction lemmas](KAHN-MINIMAL-DEFICIT-AUDIT-DUAL-LOCAL-20261217.md). The original text is retained for provenance.
 2026-12-17 JST. New partial paper results relative to this repository. Not an arbitrary-order solution; no Lean verification or historical priority claim. The main annihilator results are independent of the earlier fixed-order paper claims.
 
 ## 1. Setup and prior work
