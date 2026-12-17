@@ -39,4 +39,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Second cancellation and mixed-gcd constraints](Research/2026-12-17-second-cancellation/PROOF.md): dependent shifted-square-class lower bound p>d*q^2/25, exact exclusion of all i>=9 and of i>=4,p<=1000q, general mixed parameter gcd constraints; [verification](Research/2026-12-17-second-cancellation/verify.py), [ratio scan](Research/2026-12-17-second-cancellation/scan_ratio.py), [log](Research/2026-12-17-second-cancellation/run.log), [ratio log](Research/2026-12-17-second-cancellation/ratio.log). Not a full proof or Lean certification.
 
+- [Complete shifted-dependent square-class exclusion](Research/2026-12-17-shift-squareclass-complete/PROOF.md): independent recertification of the norm bound, exact Lucas polynomial-part identity and lattice obstruction; complete exclusion of all p>q>=5 with (p-4)(q-4) square, including small indices; [executed verification](Research/2026-12-17-shift-squareclass-complete/verify.py), [actual log](Research/2026-12-17-shift-squareclass-complete/run.log). Independent classes and q=4 remain open. Not Lean certified.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
