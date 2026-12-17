@@ -1356,3 +1356,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave90 common rational cell chart and scalar reserve
 
 [Scope audit and evidence](2026-12-17/LeanWave90/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperJointFlagChart90, PaperPhysicalCellSplit90, PaperActualJointFlag90, PaperActualJointThin90, SecondReserve90, SecondReserveIndependent90, EarlyLeafBalance68, CenteredTwoFactor99, SmallWideRoster67, WideActualCapacity90, EarlyLeafBudget90. No official H3 checker result.
+
+
+### LeanWave91 physical pivots, payments, and kernel lifts
+
+[Scope audit and evidence](2026-12-17/LeanWave91/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperDenseOpen91, PaperFlagVariables91, PaperSixActualTests91, PaperSixCellOnto91, PaperPhysicalChartGuard91, PaperGaleWords91, PaperFullPhysicalArc91, PaperPolynomialRankGuard91, PaperGaleActualArc91, SecondReserveTrunc91, SecondReserveFamily91, SecondReserveCount91, SecondReserveDegree91, SecondReserveEval91, SecondReserveBasis91, CenteredFront100, CenteredGlobalFront101, CenteredFrontGrid102, CenteredPlanFront103, CenteredAbstractFront104, CenteredIncoming105, CenteredPlanGrid106, SmallWideLocalRows91, SmallWideLocalSpecialize91, EarlyPaidPath91, EarlyPaidCap91, EarlyExactLeafCap91, EarlyPaidPathExact91, WideRemainingCapacity91. No official H3 checker result.
