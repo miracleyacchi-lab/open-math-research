@@ -6320,3 +6320,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: proof dependency order and checked Lean adapter
 
 [Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-LeanOrder/README.md). The thirteen strict paper branches map to three individually checked archived middle signatures and ten open fields. The incremental early-first adapter compiles and passes a local kernel replay without additional axioms. The roadmap separates source reuse, residual geometry, local replay, and official verification. It is not an unconditional whole-H3 proof.
+
+
+### Rectangular H3: shared formalization work and checked residual links
+
+[Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-LeanRound127/README.md). Successful independent lane builds and exact archived shape recovery. Genuine witnesses, conditional interfaces, and unverified future integration are recorded separately; no unconditional full H3 or upstream submission.

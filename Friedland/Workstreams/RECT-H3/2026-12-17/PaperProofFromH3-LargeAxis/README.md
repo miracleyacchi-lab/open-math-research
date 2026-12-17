@@ -39,3 +39,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 [オフライン版の再生成手順と出力ハッシュ](../PaperProofFromH3-OfflineBundle/README.md)を追加。配布物のHTMLでは同一文書内の付録に移動できる。
 
 [Leanの依存図と実装順](../PaperProofFromH3-LeanOrder/README.md)を追加。紙面の全13行と既存の欄、先行補題、残る実際の格子証人を対応させた。
+
+[Leanの分担実装・検証の続き](../PaperProofFromH3-LeanRound127/README.md)を追加。歴史的な狭幅3欄統合のログを再確認し、今の残余の塗り分けと接続する。

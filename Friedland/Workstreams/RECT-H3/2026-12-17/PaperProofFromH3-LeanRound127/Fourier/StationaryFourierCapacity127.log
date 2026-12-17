@@ -1,0 +1,6 @@
+'RectangularH3.FortyEight.Mixed.stationary_fourier_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.fourier_count_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.stationary_fourier_critical_allocation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o StationaryFourierCapacity127.olean StationaryFourierCapacity127.lean exit= 0 rss_kB= 1738356 elapsed_seconds= 7.626

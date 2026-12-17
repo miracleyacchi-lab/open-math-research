@@ -1,0 +1,15 @@
+lean -j1 -M3350 -DwarningAsError=true -o LowDeficitInterval127.olean LowDeficitInterval127.lean: code=0 time_s=3.375 maxrss_kib=3052384
+lean -j1 -M3350 -DwarningAsError=true -o LowDeficitLift127.olean LowDeficitLift127.lean: code=0 time_s=3.336 maxrss_kib=3049788
+lean -j1 -M3350 -DwarningAsError=true -o LowDeficitProjection127.olean LowDeficitProjection127.lean: code=0 time_s=3.528 maxrss_kib=3047940
+lean -j1 -M3350 -DwarningAsError=true -o NodalAssembly.olean NodalAssembly.lean: code=0 time_s=3.980 maxrss_kib=3054248
+lean -j1 -M3350 -DwarningAsError=true -o NodalContact.olean NodalContact.lean: code=0 time_s=3.034 maxrss_kib=2347748
+lean -j1 -M3350 -DwarningAsError=true -o NodalDual.olean NodalDual.lean: code=0 time_s=4.248 maxrss_kib=3049880
+lean -j1 -M3350 -DwarningAsError=true -o NodalGeneric.olean NodalGeneric.lean: code=0 time_s=3.993 maxrss_kib=2358864
+lean -j1 -M3350 -DwarningAsError=true -o NodalIndependent.olean NodalIndependent.lean: code=0 time_s=2.123 maxrss_kib=2337840
+lean -j1 -M3350 -DwarningAsError=true -o NodalPlateau.olean NodalPlateau.lean: code=0 time_s=3.714 maxrss_kib=3069708
+lean -j1 -M3350 -DwarningAsError=true -o NodalWitness.olean NodalWitness.lean: code=0 time_s=2.810 maxrss_kib=2353344
+leanchecker -v LowDeficitInterval127: code=0 time_s=10.537 maxrss_kib=2666664
+leanchecker -v LowDeficitLift127: code=0 time_s=10.135 maxrss_kib=2678060
+leanchecker -v LowDeficitProjection127: code=0 time_s=9.798 maxrss_kib=2667296
+leanchecker -v NodalContact: code=0 time_s=9.857 maxrss_kib=2057728
+leanchecker -v NodalPlateau: code=0 time_s=10.726 maxrss_kib=2677088
