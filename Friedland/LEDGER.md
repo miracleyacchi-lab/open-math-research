@@ -6169,3 +6169,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave107 interval transport, literal residuals, and geometric audits
 
 [Checked interval and remaining proof obligations](Workstreams/RECT-H3/2026-12-17/LeanWave107/README.md). Complete 7995-point maskless GridSpan catalog in 106 stride runs and 126 endpoint rows, zero individual masks needed; a=4..8 third gap integrated; new exact CENTERED/PROJECTIVE/FORTYEIGHT bridges. H3 globally still open. 3/13 full fields; 76 planned bundles remain.
+
+
+### LeanWave107Geometry from finite Centered plans to the original grid
+
+[Verified common-configuration geometry](Workstreams/RECT-H3/2026-12-17/LeanWave107Geometry/README.md). CENTERED: finite labelled plan to actual common full rank and official GridSpan, without rank premises. Exact numerical coverage still open. PROJECTIVE_RECORD P to genuine nonlinear full-record dominance before selected-radial quotient checked. Unsubmitted complex-cap reduction and checker diagnostics kept separate. 3/13 full fields; 76 planned bundles remain.
