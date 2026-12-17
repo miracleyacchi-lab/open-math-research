@@ -6109,3 +6109,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave100 third-gap analytical numeric application and submission scope
 
 [Proof scope, checked sources and receipts](Workstreams/RECT-H3/2026-12-17/LeanWave100/README.md). 3 of 13 fields complete; no new complete field. Actual pure analytic width branch of THIRD_GAP §3 verified. Direct-four equality and bounded complement separate. Original whole-frame count remains 76, with 3/13 full fields. New guarded compiler passes: EarlyBalancedClassCounts100, EarlyBalancedClassMargins100, EarlyBalancedOwners100, EarlyBalancedParity100, EarlyExactProportionalRound103, EarlyOfficialAxisDraft100, EarlyThirdAnalyticBalance100, EarlyThirdAnalyticGrid100, EarlyThirdBalancedApplication100, EarlyThirdBalancedPointwise100, EarlyThirdBalancedSlack104, EarlyThirdBudgetIdentity100, EarlyThirdGridFromQuotas100, EarlyThirdGroupBalance100, EarlyThirdHallSlack100, EarlyThirdParity100, EarlyThirdPopulation100, EarlyThirdRankSurplus100, EarlyThirdRankWindow100, EarlyThirdReceiverCeiling100, EarlyThirdRoundFromSlack104, EarlyThirdRoundedBounds100, EarlyTwoClassRound103. No official H3 checker acceptance. 
+
+
+### LeanWave101 third-gap literal width and gate arithmetic
+
+[Checked arithmetic and finite scope](Workstreams/RECT-H3/2026-12-17/LeanWave101/README.md). ThirdCriticalDeficit101, ThirdNegativeWidthArithmetic101, ThirdNegativeCriticalWidth101, ThirdGapCheckedGates101, ThirdCanonicalCriticalBand101. Exact direct-four ceiling selector and negative canonical width; geometry dispatch and remaining finite verification not claimed. 3/13 full fields; 76 planned bundles remain.
