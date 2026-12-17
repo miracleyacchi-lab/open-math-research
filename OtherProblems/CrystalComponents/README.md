@@ -15,4 +15,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 - [Common real-quadratic unit rigidity](Research/2026-12-17-common-unit-rigidity/PROOF.md): unconditional exclusion of equal real quadratic fields.
 - [Uniform index and parameter-gap bounds](Research/2026-12-17-uniform-index-gap/PROOF.md): explicit polylogarithmic index cap for q>=5, near-diagonal finiteness, effective q=4 bound.
 
+- [Parameter gcd and reduced-ratio bounds](Research/2026-12-17-parameter-gcd/PROOF.md): universal gcd congruences, effective reduced-ratio finiteness, and residual-gap lower bound; [checks](Research/2026-12-17-parameter-gcd/verify.py).
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
