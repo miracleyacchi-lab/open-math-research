@@ -6380,3 +6380,9 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: field audit and true-contact sections
 
 [Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-FieldAuditAndSections/README.md). The literal 13 fields remain at 3 independently verified unconditional archives and 10 open. New formal work strengthens the same-mark mixed contact width, the nonfull PROJECTIVE link and exact CENTERED mask decoding; it is not an all-format proof or an official submission.
+
+
+### Rectangular H3: true incidence and stopped markers
+
+[Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-TrueIncidence/README.md). Lean and independent kernel replay verified the true mixed packet selection and uniform incidence exit, and the actual stopped-marker rank-one realization and annihilation. The 3/13 unconditional field count is unchanged; full-only radical generation and the projective all-rank contradiction remain open.
+The original-label CENTERED histogram now connects directly to GridSpan; full-domain acceptance of the guards remains open.
