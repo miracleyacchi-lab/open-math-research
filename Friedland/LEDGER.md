@@ -6054,3 +6054,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave93 actual Hall transport and common physical pooling
 
 [Scope audit and evidence](Workstreams/RECT-H3/2026-12-17/LeanWave93/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperRegularGaleArc93, PaperChooseRegularArcs93, PaperSupportedRegularArc93, PaperPhysicalSlopeRecovery93, PaperSupportPivotJet93, PaperSupportRationalArc93, PaperSupportPhysicalBlocks93, PaperSupportPivotDominance93, SecondActualMarkedArc93, SecondMarkedCompensation93, SecondWholeMovingKernel93, SmallWidePrivateMiddle93, SmallWidePrivateSources93, CenteredReverse108, CenteredTightSlots108, CenteredPairedReceiving109, CenteredExterior110, CenteredExteriorDemand111, EarlyPaidMaterialize93, EarlyPaidResidualJoin93, EarlyPathPaidUnits93, WideOwnerGeneric88, WideOwnersProof93, WideOwnerSchedule93. No official H3 checker result.
+
+
+### LeanWave94 actual Hall transport and common physical pooling
+
+[Scope audit and evidence](Workstreams/RECT-H3/2026-12-17/LeanWave94/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperSupportVelocityRank93, PaperRankSelectedPivot94, PaperChartVelocityMatrix94, PaperLinearChartDensity94, PaperGaleSelectedDensity94, PaperGaleVelocityLinear94, SmallWidePrivateMixed94, CenteredSuccessor112, SecondPhysicalTransverse94, EarlyPacketAtomic94, EarlyResidualPacketExact94, EarlyResidualPacketInt94, WideExternalRelation94. No official H3 checker result.

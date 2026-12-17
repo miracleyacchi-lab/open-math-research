@@ -1,0 +1,19 @@
+# Wave94: audited dependency bundles for PaperInputs.smallDeficit
+
+The verified equivalence `SmallDeficit87.exact_split` reduces the exact field to two statements. Both assume Strict and c>L and E>L+6. LongSecond additionally assumes E≤2b; LongThird assumes 2b<E≤3b. The short and E≤L+6 branches already discharge at the field's exact interface. Neither long branch is known to have a verified total Lean terminal. The following are dependency bundles, not percentages or an estimate of Lean files.
+
+## Common constructions
+- **A. Joint marked dominance:** assemble the actual marked scalar chart for a general t-dimensional system (not just one functional with prescribed first derivative), with sufficient non-marked products avoiding the required affine hyperplanes and with independent marked factor lists; choose simultaneously in all needed overlapping scalar domains, then prove density of the resulting joint records. W91–94 verify a specific retained product family, simultaneous first-order transverse detection on a one-functional curve, and local polynomial kernel solving. This does not yet prove the full joint chart. See WIDTHFREE_SECOND §3.1, THIRD §2, HIGHER §1.
+- **B. Global obstruction calculus:** from actual generic tangent defect and the jointly dominated record, derive the necessary dimension/support bounds; show the small/large contact inequalities, strict margins, and moving-support costs, including the counted crossed-cell loss in THIRD equation (3). Generic maximal-rank/open and actual projection lemmas exist, but do not replace this implication.
+
+## LongSecond
+- **S1. Scalar partition:** connect the earlier low strip E≤3b/2 and applicable scalar gates to the required strict long-axis domain; implement unbounded b≥350 branch inequalities and all integrality/rounding endpoints. See WIDTHFREE_SECOND §§1,5; do not treat E>3b/2 as part of the LongSecond hypothesis.
+- **S2. Core + lifts:** finish the common two-plane core realization and combine with A in both spare and no-spare routes, including all capacities, joint independence of slots, and exact kernel completion; lift to the conclusion of B. See WIDTHFREE_SECOND §§2–4.
+- **S3. Bounded-width certificates + routing:** a theorem, not only a replay, linking the integer interval cover, the successful gates of §§5–6 and finite-factor rank certificates. WIDTHFREE_SECOND archives 349 endpoint witnesses (921 triples); scope and overlap must be filtered against exact_split and verified sufficient gates. Relate these to literal tangent rank and downward c projection via verified schematic bridge as appropriate.
+
+## LongThird
+- **T1. Small/unbounded width routing:** explicitly discharge a≤7 via a suitable accepted small-axis theorem or standalone route (THIRD is only a≥8); for a=8 route b≥78 by POLES and remaining widths by BAND; for a≥9 route b≥65 by HIGHER. Interface is LongThird, not a wider conjecture whose terminal depends on smallDeficit.
+- **T2. Multi-core realizations + tests:** adapt A/B to actual three-slot realizations and each applicable marked/higher/fivecore/poles record. Justify small/large contact and scalar/integer tests on actual records; register sufficient gates from earlier Lean theorems only where their exact hypotheses match. Include the reduced-denominator terminal tails separately. See THIRD §§1–3.
+- **T3. Bounded-width certificates + routing:** formalize exhaustive ordered endpoint/tail map including exact gates and remaining genuine BAND rank evidence (THIRD reports 2,282 endpoints covering 5,863 triples); downward projection only along fixed critical rank. Archive numbers summarize the paper's original a≥9, b≤64 route, not the re-filtered Lean residual or proven Lean progress.
+
+Completion requires supplying both exact LongSecond/LongThird terminals and instantiating the verified equivalence. Independent checker replay of assembled dependencies remains distinct from per-module strict Lean compilation.
