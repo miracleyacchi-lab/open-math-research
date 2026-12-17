@@ -6124,3 +6124,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave102Addendum third-gap word and finite certificates
 
 [Checked dispatch, physical plan, and open geometry](Workstreams/RECT-H3/2026-12-17/LeanWave102Addendum/README.md). ThirdFourWord102, ThirdFourSmallThreshold102, ThirdFourActualDelivery102, ThirdFourAllReceiverCapacity102, ThirdFourFiniteDelivery102. The four previously unlocated exceptional grid-span cases are now proved at the original critical rank; the eight-case joint roster therefore has individual Lean proofs for all entries (four prior receipts, four new). The full third-gap selector and remaining general geometry are not closed. 3/13 full fields; 76 planned bundles remain.
+
+
+### LeanWave103 third-gap actual owner join and five-axis certificates
+
+[Checked dispatch, physical plan, and open geometry](Workstreams/RECT-H3/2026-12-17/LeanWave103/README.md). . Actual original-grid direct-four branch at a>=5 verified under its exact arithmetic gate (no geometric premise), plus twenty first-axis-five certificates and a portable replay of the four earlier exceptions. Remaining third-gap and full H3 not claimed. 3/13 full fields; 76 planned bundles remain.

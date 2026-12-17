@@ -1,0 +1,30 @@
+{
+  "target": "Left to Solve rectangular H3, original expected and GridSpan",
+  "parent": "5ac508f75e69ba599dba370a71c2a1f8b0fd70d1",
+  "theorems": [
+    {
+      "name": "RectangularH3.third_five_initial103",
+      "scope": "a=5, 5<=b<=19, c=b+6",
+      "conclusion": "GridSpan 5 b (b+6) (expected 5 b (b+6))"
+    },
+    {
+      "name": "RectangularH3.third_four_five_small103",
+      "scope": "a=5, 20<=b<=28, b even, c=b+6",
+      "conclusion": "GridSpan 5 b (5+b+1) (expected 5 b (5+b+1))"
+    },
+    {
+      "name": "RectangularH3.EarlyTransport46.third_gap_direct_four_unified103",
+      "scope": "5<=a, 17<=b, c=a+b+1, expected a b c=ceil(a*(2*b+3)/4)",
+      "conclusion": "GridSpan a b (a+b+1) (expected a b (a+b+1))",
+      "geometry_hypotheses": [],
+      "Lean": "warningAsError and kernel replay",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "full_h3": false,
+  "official_checker": false
+}

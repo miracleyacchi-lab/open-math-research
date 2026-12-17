@@ -1,0 +1,34 @@
+--- pinned/NineSplitRoute25.lean
++++ portable/NineSplitRoute25.lean
+@@ -1,4 +1,3 @@
+-import KernelBool
+ 
+ /-! An arithmetic derivation certificate. This is not the unspecialized
+ geometric realization theorem for the augmented tangent problem. -/
+@@ -30,7 +29,7 @@
+ def unitTest : Bool := (List.range 12).all fun i => (List.range 12).all fun j =>
+   ((List.range 12).map fun k => coefficient i k * inverse k j).sum == (if i = j then 1 else 0)
+ 
+-theorem inverse_check : unitTest = true := by kernel_bool_refl
++theorem inverse_check : unitTest = true := by decide +kernel
+ 
+ /-- Seven indices: three axis dimensions, full owners, and A/B/C-only labels.
+ Permutations act on axes and on the corresponding extra label counts.
+--- pinned/SplitLeaf26.lean
++++ portable/SplitLeaf26.lean
+@@ -1,5 +1,4 @@
+ import SplitRaw26
+-import KernelBool
+ import NineSplitRoute25
+ 
+ namespace RectangularH3.Split26
+@@ -42,7 +41,7 @@
+ tangent coefficient matrix, avoiding a cast of the abstract route test. -/
+ private theorem leafCheck : rows.all (fun i => rows.all (fun j =>
+     decide ((matrix leafParams * leafInverse) i j = (1 : Matrix W W ℤ) i j))) = true := by
+-  kernel_bool_refl
++  decide +kernel
+ 
+ private theorem leafMulAt (i j : W) :
+     (matrix leafParams * leafInverse) i j = (1 : Matrix W W ℤ) i j :=
+Removed legacy KernelBool.lean; no reachable imports reference it.
