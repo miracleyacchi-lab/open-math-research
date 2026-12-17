@@ -6396,3 +6396,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3: actual endpoint certificate and chart advances
 
 [Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-EndpointCertificate/README.md). Archived the true LongSecond endpoint (13,22,181) modular rank certificate separately from Lean, plus checked CENTERED cyclic construction, actual contact profile, PROJECTIVE coordinate coflag gates, and SIX_ONE concrete assembly. The endpoint's certificate-to-kernel wiring and the unclosed field obligations remain.
+
+
+### Rectangular H3: exact normalized chart and maximum fibre
+
+[Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-ExactChart/README.md). Verified explicit descended record chart, true joint maximum conormal profile, and actual same-label CENTERED capacity-to-grid. The higher contradiction, actual analytic profile bounds, and full all-format acceptance remain; completion count is 3/13.
