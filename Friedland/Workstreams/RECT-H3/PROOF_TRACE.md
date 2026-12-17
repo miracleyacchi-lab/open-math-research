@@ -1536,3 +1536,8 @@ The concrete CENTERED endpoint has checked ingredients and a first pure-natural 
 ### Long rectangular H3: finite slot books and unified routing
 
 [Proof boundaries, code and verification receipts](2026-12-17/LeanWave109Family/README.md). The checked uniform-owner reuse covers the actual infinite thin family (5k,20k−2,25k−1), k≥6, with membership and critical GridSpan both verified.
+
+
+### Long rectangular H3: finite slot books and unified routing
+
+[Proof boundaries, code and verification receipts](2026-12-17/LeanWave109Centered/README.md). Closed and rechecked the concrete CENTERED proof GridSpan(25,25,89;407) from all 25 numerical slot receipts through typed erasure and the actual shared-configuration geometry. Five lightweight split groups first, then terminal Lean/leanchecker without increased cap. The whole CENTERED field remains open.
