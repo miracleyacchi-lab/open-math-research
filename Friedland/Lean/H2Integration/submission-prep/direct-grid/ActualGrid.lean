@@ -142,23 +142,23 @@ theorem bounded_of_residue (a m q h k : ℕ)
 
 open ResearchVerification.Friedland.Submission.CrossCommutator
 
-def headX {K : Type*} [CommRing K] (D : Data K a q h k) (b : Fin q) :
+def headX {K : Type} [CommRing K] (D : Data K a q h k) (b : Fin q) :
     Matrix (Fin a) (Fin a) K := fun t i => D.x (.inl (b,t)) i
 
-def headY {K : Type*} [CommRing K] (D : Data K a q h k) (b : Fin q) :
+def headY {K : Type} [CommRing K] (D : Data K a q h k) (b : Fin q) :
     Fin a → Fin 2 → K := fun t u => D.y (.inl (b,t)) (.inl u)
 
-def headZ {K : Type*} [CommRing K] (D : Data K a q h k) (b : Fin q) :
+def headZ {K : Type} [CommRing K] (D : Data K a q h k) (b : Fin q) :
     Fin a → Fin 2 → K := fun t u => D.z (.inl (b,t)) (.inl u)
 
-theorem cross_indexed_matches {K : Type*} [Field K] (D : Data K a q h k)
+theorem cross_indexed_matches {K : Type} [Field K] (D : Data K a q h k)
     (b c : Fin q) (e : XE a) (p : XR a) :
     crossMatrix D b c (xeCode e) (xrCode p) =
       crossIndexed (headX D b) (headX D c) (headY D b) (headZ D c) e p := by
   rcases e with ⟨t,j|j⟩ <;> rcases p with ⟨i,u,v⟩ <;>
     simp [crossMatrix,crossAt,crossEq,entry,X,Y,Z,crossIndexed,headX,headY,headZ]
 
-theorem indexed_to_original {K : Type*} [Field K] (D : Data K a q h k)
+theorem indexed_to_original {K : Type} [Field K] (D : Data K a q h k)
     (b c : Fin q)
     (H : ∀ f : XR a → K,
       (crossIndexed (headX D b) (headX D c) (headY D b) (headZ D c)).mulVec f=0 → f=0)
