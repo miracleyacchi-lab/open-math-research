@@ -1,0 +1,10 @@
+'RectangularH3.FortyEight.Mixed.restrictedPairHessian_kernel143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.Mixed.actualProjectedHessianRank143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.Mixed.actualProjectedHessianBound143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o ActualContactRank143.olean ActualContactRank143.lean exit= 0 rss_kB= 3132036 elapsed_seconds= 3.962

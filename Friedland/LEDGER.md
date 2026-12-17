@@ -6391,3 +6391,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3: actual Hessian and projective gates
 
 [Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-ActualGates/README.md). Lean verified the mixed packet construction from the actual Hessian, genuine-motion stopped gates in the projective quotient, and a common nonzero SIX_ONE perturbation. Universal Hessian lower bounds, higher fixed-record rank comparison, and the final block-bank lift remain. Three of thirteen fields are unconditionally checked.
+
+
+### Rectangular H3: actual endpoint certificate and chart advances
+
+[Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-EndpointCertificate/README.md). Archived the true LongSecond endpoint (13,22,181) modular rank certificate separately from Lean, plus checked CENTERED cyclic construction, actual contact profile, PROJECTIVE coordinate coflag gates, and SIX_ONE concrete assembly. The endpoint's certificate-to-kernel wiring and the unclosed field obligations remain.
