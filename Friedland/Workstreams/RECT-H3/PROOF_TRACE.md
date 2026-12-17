@@ -1331,3 +1331,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave86: verification by exact field
 
 [Scope audit and evidence](2026-12-17/LeanWave86/README.md). 3 of 13 full fields, unchanged. New compiled modules: PaperSupportGraph86, PaperSupportRational86, PaperPhysicalSupport86, CenteredBox88, SmallDeficitArithmetic86, SmallWideShift61. No official H3 checker result.
+
+
+### LeanWave86 addendum: short small-deficit and Hall lift
+
+[Scope audit and evidence](2026-12-17/LeanWave86/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperSupportGraph86, PaperSupportRational86, PaperPhysicalSupport86, CenteredBox88, SmallDeficitArithmetic86, SmallWideShift61, SmallDeficitShort86, EarlyLeafProduct61. No official H3 checker result.
