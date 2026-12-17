@@ -33,4 +33,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Exact cross-gcd determinant and transfer bounds](Research/2026-12-17-transfer-determinant/PROOF.md): unrestricted determinant and gcd normalization, improved polynomial bounds, complete A<=11 exclusion for i>=3 and product<=201 exclusion for all indices; [actual execution log](Research/2026-12-17-transfer-determinant/run.log). No full proof or Lean certification.
 
+- [Cross-discriminant square-class exclusions](Research/2026-12-17-cross-discriminant-exclusion/PROOF.md): unconditional exclusion of q(p-4) square and p(q-4) square (latter for q>=5), arbitrary indices and prime support, integer-gap argument and complete finite cubic checks; [code](Research/2026-12-17-cross-discriminant-exclusion/verify.py), [actual log](Research/2026-12-17-cross-discriminant-exclusion/run.log). Not a complete conjecture proof or Lean certification.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
