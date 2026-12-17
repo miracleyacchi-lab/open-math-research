@@ -6099,3 +6099,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave98Addendum physical-plan completion with exact occupied origin gate
 
 [Proof scope, checked sources and receipts](Workstreams/RECT-H3/2026-12-17/LeanWave98Addendum/README.md). 3 of 13 fields complete; no new complete field. No extra bundle closed. Plan remains 76 bundles, early 6, full fields 3 of 13. New guarded compiler passes: EarlyPurePlanCompletion100. No official H3 checker acceptance. 
+
+
+### LeanWave99 actual pure ticket origins and geometry
+
+[Proof scope, checked sources and receipts](Workstreams/RECT-H3/2026-12-17/LeanWave99/README.md). 3 of 13 fields complete; no new complete field. Pure full-sender-margin geometry closed from the numerical (1),(2) hypotheses. Whole geometry bundle and 10 incomplete fields remain open. Plan: 76 bundles, early 6, full fields 3 of 13. New guarded compiler passes: EarlyCanonicalPurePhysical101, EarlyChargedThirdFixture102, EarlyCyclicPureGeometry99, EarlyPositiveTicketOrigin99, EarlyPureNumericGrid102, EarlyPureNumericPlan101, EarlyPurePlanNumericBook102, EarlyTwoDefectClass99, EarlyChargedFixture99. No official H3 checker acceptance. 
