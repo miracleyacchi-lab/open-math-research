@@ -1301,3 +1301,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave80: pivot-kernel charts and actual placement interfaces
 
 [Lean sources and logs](2026-12-17/LeanWave80/README.md). Checked: PaperPivotKernel80, PaperFractionParams80, PaperRationalThin80, PaperPrincipalChart80, CenteredOwnerCharge80, PaperOppPack80, OuterNearReceiverMinor54, EarlyReceiverJoin56, EarlyActualJoin80, WideLabels80. No new full domain or official H3 proof is claimed.
+
+
+### LeanWave81: moving incidence charts and physical column selection
+
+[Lean sources and logs](2026-12-17/LeanWave81/README.md). Checked: PaperNestedGraphCoeff81, PaperLocalizedPivot81, PaperPivotIncidence81, PaperSelectPivot81, PaperCellPivots81, PaperCommonDenom81, PaperJointCellChart81, PaperFiniteIncidence81, CenteredFullProjection81, PaperOwnerPoly81, WideBridgeSupport81, EarlySkeletonHall57. No new full domain or official H3 proof is claimed.
