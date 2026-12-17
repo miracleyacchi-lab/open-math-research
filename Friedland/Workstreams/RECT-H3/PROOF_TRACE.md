@@ -1667,3 +1667,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: stationary Fourier exact witness integration and parallel Lean implementation
 
 [Checked results and scope](2026-12-17/PaperProofFromH3-FourierIntegration/README.md). The stationary Fourier coded-arm genericity theorem is now fully checked, including the short nonintegral branch and one supported local witness for each actual batch. This is not the final rectangular H3 theorem.
+
+
+### Rectangular H3: correlated cuts and actual contact motion with parallel H3 Lean implementation
+
+[Checked results and scope](2026-12-17/PaperProofFromH3-CutsAndMotion/README.md). No final rectangular H3 proof is claimed. The narrow results are formal statements of cut rank, contact motion or intermediate paper obligations.

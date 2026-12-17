@@ -1,0 +1,25 @@
+import ActualSingletonOpen133
+import FourierActualWord132
+
+/-! Connect the verified long-branch Fourier provider only at the end,
+to avoid loading its geometry when elaborating the contact machinery. -/
+namespace RectangularH3.FortyEight.Mixed
+open Matrix MvPolynomial Module Submodule
+noncomputable section
+variable {a b c k : ℕ}
+
+theorem long_strict_actual_singletons133 (ha : 10 ≤ a) (h : Strict a b c) (hc : L a b < c)
+    (hfail : ¬ GridSpan a b c (expected a b c))
+    (s : Fin k ↪ Fin (expected a b c)) (hb : 2*(k-1) < b) :
+    ∃ (w : Word133 (expected a b c) a b c) (T : ConormalWord133 (expected a b c) a b c),
+      WordEquivariant133 w ∧ WordInKernel133 w ∧
+      (∀ z g, eval (z ∘ markAction a b c g) ∘ T = eval z ∘ T) ∧
+      (∀ z, IsConormal133 z (eval z ∘ T)) ∧
+      Contact.Generic (fun z => eval z ∘ T ≠ 0 ∧ ContactWordPoint133 w z ∧
+        LinearIndependent ℂ (fun i =>
+          (SelectedRadials133 z s).mkQ (actual z (s i) (eval z ∘ w)))) :=
+  strict_actual_singletons133 h hc hfail (long_strict_actual_first_word132 ha h hc hfail) s hb
+
+#print axioms long_strict_actual_singletons133
+end
+end RectangularH3.FortyEight.Mixed

@@ -1,0 +1,8 @@
+'RectangularH3.FortyEight.Mixed.actual_contact_preimage_dimension133' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.Mixed.outside_relation_rank133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.actual_outside_independent_coefficients133' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o ActualOutsideRank133.olean ActualOutsideRank133.lean exit= 0 rss_kB= 3144480 elapsed_seconds= 4.547
