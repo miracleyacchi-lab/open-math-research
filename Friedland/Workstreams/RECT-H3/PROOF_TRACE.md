@@ -1251,3 +1251,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave70: SIX triangular seed and spectral guard
 
 [Lean sources and logs](2026-12-17/LeanWave70/README.md). The concrete triangular seed has invertible matrices and separable relative characteristic polynomials; the attached images span and the resultant is a valid polynomial separability guard. Actual eigenbasis extraction and paper-wide integration remain open.
+
+
+### LeanWave71: SIX common spectral guard and eigenbasis extraction
+
+[Lean sources and logs](2026-12-17/LeanWave71/README.md). A single verified polynomial imposes invertibility and all four separability tests, is nonzero at the triangular seed, and yields the exact four relative eigenbases when the characteristic polynomials split. The complex algebraic-closure adapter and geometric integration remain open.
