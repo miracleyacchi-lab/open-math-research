@@ -1,0 +1,66 @@
+{
+  "root": "2117b20158b2beeddd07840bb55528ef135f343a",
+  "source_hashes": {
+    "CenteredExterior110": "2d78809fcd9993aee3bf115bb2b018a487a861448bac1bc47dc3515d3d622771",
+    "CenteredVacancies147": "115034621eb3caf0224505c62ad1e60a4a3c58d97b8b764add6bef539206f84a",
+    "CenteredFill148": "4f512998ddb429d64dd4412f42eda9f0e2e3b085f490ac9c240800696c9eae7c"
+  },
+  "tally_sha256": "7620e58e58bc38b34c250d608f5e7af68dd563efc52eab87d914ce029ffe9b81",
+  "restored_base_107": "5e7244e42863d3679e989672c9369802da05d2073a49443ce0c6ad17c5e3b4cf",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "v4.33.1",
+  "jobs": [
+    {
+      "module": "CenteredExterior110",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 1.318,
+      "peak_rss_kib": 1669188
+    },
+    {
+      "module": "CenteredExterior110",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 2.195,
+      "peak_rss_kib": 1432604
+    },
+    {
+      "module": "CenteredFill148",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 3.012,
+      "peak_rss_kib": 3060208
+    },
+    {
+      "module": "CenteredFill148",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 2.535,
+      "peak_rss_kib": 2659968
+    },
+    {
+      "module": "CenteredVacancies147",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 2.796,
+      "peak_rss_kib": 3064004
+    },
+    {
+      "module": "CenteredVacancies147",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 2.764,
+      "peak_rss_kib": 2659616
+    }
+  ],
+  "metrics": {
+    "build": {
+      "seconds": 7.126,
+      "peak_rss_kib": 3064004
+    },
+    "replay": {
+      "seconds": 7.494,
+      "peak_rss_kib": 2659968
+    }
+  }
+}

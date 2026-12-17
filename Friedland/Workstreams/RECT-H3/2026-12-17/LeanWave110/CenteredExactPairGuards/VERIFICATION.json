@@ -1,0 +1,59 @@
+{
+  "parent_manifest": "ae8996168b3135100ecab313c6e9dc08aa2c50cb67f5df73f6b8e4bdb3ad7525",
+  "source_frozen_git": "2117b20158b2beeddd07840bb55528ef135f343a",
+  "theorem": "RectangularH3.Centered.Bank.PairBook.grid_of_paired_counts",
+  "jobs": [
+    {
+      "module": "CenteredBudget149",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 2.952,
+      "peak_rss_kib": 3064848
+    },
+    {
+      "module": "CenteredBudget149",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 2.648,
+      "peak_rss_kib": 2660548
+    },
+    {
+      "module": "CenteredPaired150",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 2.956,
+      "peak_rss_kib": 3066664
+    },
+    {
+      "module": "CenteredPaired150",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 2.662,
+      "peak_rss_kib": 2660812
+    },
+    {
+      "module": "CenteredPairedCounts151",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 2.443,
+      "peak_rss_kib": 3060068
+    },
+    {
+      "module": "CenteredPairedCounts151",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 2.638,
+      "peak_rss_kib": 2660524
+    }
+  ],
+  "metrics": {
+    "build": {
+      "seconds": 8.351,
+      "rss_kib": 3066664
+    },
+    "replay": {
+      "seconds": 7.948,
+      "rss_kib": 2660812
+    }
+  }
+}

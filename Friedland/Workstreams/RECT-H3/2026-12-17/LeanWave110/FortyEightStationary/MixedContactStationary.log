@@ -1,0 +1,4 @@
+'RectangularH3.FortyEight.Mixed.jac_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.stationary_of_codedSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.first_witness_of_codedSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o MixedContactStationary.olean MixedContactStationary.lean exit= 0 rss_kB= 2447084 elapsed_seconds= 3.595

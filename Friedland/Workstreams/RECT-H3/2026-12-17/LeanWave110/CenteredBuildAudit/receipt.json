@@ -1,0 +1,155 @@
+{
+  "frozenReleaseManifestSHA256": "27cf9fd8c76d8fedf7cf7f89bea64532318f795cd60d65cd785d20171574b2f0",
+  "endpointSignature": "5e54e0dda9a7751cc987ed60e50cfc01ed3a9cce1d4e2671c24c212257e3670d",
+  "resolvedResearchModules": 53,
+  "externalParts": 15,
+  "sourceBytes": 263172,
+  "noNewerInputsWithUnchangedSources": true,
+  "actualArchiveMetrics": [
+    {
+      "module": "CenteredTightErase143",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 2.855,
+      "peak_rss_kib": 3064876
+    },
+    {
+      "module": "CenteredTightErase143",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 2.651,
+      "peak_rss_kib": 2664432
+    },
+    {
+      "module": "CenteredTightCheckGroup0145",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 14.018,
+      "peak_rss_kib": 2404716
+    },
+    {
+      "module": "CenteredTightCheckGroup0145",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 15.32,
+      "peak_rss_kib": 1896556
+    },
+    {
+      "module": "CenteredTightCheckGroup1145",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 13.622,
+      "peak_rss_kib": 2347040
+    },
+    {
+      "module": "CenteredTightCheckGroup1145",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 14.402,
+      "peak_rss_kib": 1870200
+    },
+    {
+      "module": "CenteredTightCheckGroup2145",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 13.725,
+      "peak_rss_kib": 2354624
+    },
+    {
+      "module": "CenteredTightCheckGroup2145",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 15.077,
+      "peak_rss_kib": 1882192
+    },
+    {
+      "module": "CenteredTightCheckGroup3145",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 13.818,
+      "peak_rss_kib": 2444792
+    },
+    {
+      "module": "CenteredTightCheckGroup3145",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 15.395,
+      "peak_rss_kib": 1890708
+    },
+    {
+      "module": "CenteredTightCheckGroup4145",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 13.737,
+      "peak_rss_kib": 2390776
+    },
+    {
+      "module": "CenteredTightCheckGroup4145",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 14.427,
+      "peak_rss_kib": 1892396
+    },
+    {
+      "module": "CenteredTightFinal146",
+      "stage": "build",
+      "rc": 0,
+      "seconds": 4.505,
+      "peak_rss_kib": 3064716
+    },
+    {
+      "module": "CenteredTightFinal146",
+      "stage": "replay",
+      "rc": 0,
+      "seconds": 2.68,
+      "peak_rss_kib": 2662512
+    }
+  ],
+  "unchanged": {
+    "seconds": 2.7693,
+    "exit": 0,
+    "wouldRebuild": []
+  },
+  "oneGroupEdit": {
+    "seconds": 2.8463,
+    "exit": 3,
+    "wouldRebuild": [
+      "CenteredTightCheckGroup0145",
+      "CenteredTightFinal146"
+    ]
+  },
+  "rawEdit": {
+    "seconds": 2.6517,
+    "exit": 3,
+    "wouldRebuild": [
+      "CenteredTightCheckGroup0145",
+      "CenteredTightCheckGroup1145",
+      "CenteredTightCheckGroup2145",
+      "CenteredTightCheckGroup3145",
+      "CenteredTightCheckGroup4145",
+      "CenteredTightErase143",
+      "CenteredTightFinal146",
+      "CenteredTightRaw141"
+    ]
+  },
+  "newBuilds": 0,
+  "note": "Lean --deps only; temporary edits leave old objects untouched and cannot be used as proofs.",
+  "genericReuse": {
+    "root": "CenteredTally137",
+    "modules": 42,
+    "sourceBytes": 201449,
+    "distinctFixtureModules": [
+      "CenteredTightBase134",
+      "CenteredTightCheckGroup0145",
+      "CenteredTightCheckGroup1145",
+      "CenteredTightCheckGroup2145",
+      "CenteredTightCheckGroup3145",
+      "CenteredTightCheckGroup4145",
+      "CenteredTightData135",
+      "CenteredTightErase143",
+      "CenteredTightFinal146",
+      "CenteredTightInj138",
+      "CenteredTightRaw141"
+    ]
+  }
+}

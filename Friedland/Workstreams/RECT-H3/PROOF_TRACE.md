@@ -1541,3 +1541,13 @@ The concrete CENTERED endpoint has checked ingredients and a first pure-natural 
 ### Long rectangular H3: finite slot books and unified routing
 
 [Proof boundaries, code and verification receipts](2026-12-17/LeanWave109Centered/README.md). Closed and rechecked the concrete CENTERED proof GridSpan(25,25,89;407) from all 25 numerical slot receipts through typed erasure and the actual shared-configuration geometry. Five lightweight split groups first, then terminal Lean/leanchecker without increased cap. The whole CENTERED field remains open.
+
+
+### Long rectangular H3: geometric constructions and finer residuals
+
+[Proof boundaries, code and verification receipts](2026-12-17/LeanWave110/README.md). FORTYEIGHT became conditional only on the actual joint pure-arm injectivity at this local step: Lean proves that injectivity excludes every all-first-stationary relation with nonzero pair image.
+Reused 125 Wing roots via a shared checked DAG and actual GridSpan, with signed and backwards adapters. The exact-arithmetic finite negative census is 387 widths after subtracting these (before other routes), not an H3 total.
+Pinned the 53-module CENTERED dependency/replay closure and byte-identical generator; kept resource audit separate from mathematical coverage.
+Verified actual GridSpan from valid ordered nonuniform multi-target star schedules, and CENTERED fill of ordinary vacancies from the existing partial books and budget. HIGHER contact ranks are local ingredients; existence of all required schedules and the generic moving flag remain open.
+Under simultaneously supplied real support arcs and rank guards, the formal HIGHER fibre step now gives the joint flag dimensions and actual polynomial separation; those guards on dense record bases remain to be constructed.
+Tight paired CENTERED now terminates at an exact scalar criterion (two opposite-order packet loads and D≥eK−N) with no assumed geometric rank or prefilled exterior seats; uniform numeric feasibility remains to be proved.
