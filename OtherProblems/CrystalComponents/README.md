@@ -1,0 +1,8 @@
+# Unique Crystal Components
+
+Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unconditional uniqueness for every odd crystal, or a valid counterexample. Current status: OPEN. Focus: R3.H3 and R1.H2.R2.H2. No complete proof or formal verification is claimed.
+
+- [2026-12-17 proof notes](Research/2026-12-17/PROOF.md): baseline, prior-work audit, arbitrary-gap identities, finite-field obstruction, cyclotomic gcd/resultant bound, and limits of local methods.
+- [Reproducible exact checks](Research/2026-12-17/verify.py): Python 3, no dependencies. Finite diagnostics only.
+
+Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
