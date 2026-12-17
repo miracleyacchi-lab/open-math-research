@@ -1336,3 +1336,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave86 addendum: short small-deficit and Hall lift
 
 [Scope audit and evidence](2026-12-17/LeanWave86/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperSupportGraph86, PaperSupportRational86, PaperPhysicalSupport86, CenteredBox88, SmallDeficitArithmetic86, SmallWideShift61, SmallDeficitShort86, EarlyLeafProduct61. No official H3 checker result.
+
+
+### LeanWave87 exact long-deficit split and physical charts
+
+[Scope audit and evidence](2026-12-17/LeanWave87/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: SmallDeficit87, EarlyLeafPaper61, WideOldRight85, PaperReassembleArc87, PaperProjectedDerivative87, EarlySkeletonComplete64, PaperArcNormalize87, PaperProjectionDominance87, PaperArcGuard87, CenteredOrdinary94, SmallWideProfile64. No official H3 checker result.
