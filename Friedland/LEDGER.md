@@ -6174,3 +6174,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave107Geometry from finite Centered plans to the original grid
 
 [Verified common-configuration geometry](Workstreams/RECT-H3/2026-12-17/LeanWave107Geometry/README.md). CENTERED: finite labelled plan to actual common full rank and official GridSpan, without rank premises. Exact numerical coverage still open. PROJECTIVE_RECORD P to genuine nonlinear full-record dominance before selected-radial quotient checked. Unsubmitted complex-cap reduction and checker diagnostics kept separate. 3/13 full fields; 76 planned bundles remain.
+
+
+### LeanWave107Disjoint strict separation of third-gap residuals
+
+[Checked signed dispatch and scoped census](Workstreams/RECT-H3/2026-12-17/LeanWave107Disjoint/README.md). The proven dispatch now sends only negative canonical budget to finite callback. Independent arithmetic census yields 478 relative unresolved slots before further existing-proof reuse, not unproven math; unbounded thin positive separate. 3/13 full fields; 76 planned bundles remain.
