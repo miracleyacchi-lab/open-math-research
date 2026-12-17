@@ -1,0 +1,27 @@
+{
+  "scope": "research dry-run with archived official checker; parent staged, not merged and not official PR",
+  "run_id": 50023013884,
+  "artifact_id": 17101023146,
+  "archive_sha256": "6d0f5384906a45f571022348e432bb0986b05753d52c5c7201b5399b189ea5dc",
+  "source_commit": "1d04049710908e02ca0a5b341d3ee26518c47f86",
+  "checks": {
+    "H3": {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H3.R1.lean",
+      "sha256": "5c71867c5f88f1b6ed32e91d1aead2962f486b142a1906177fe37b4ed52503c8",
+      "bytes": 9971,
+      "verdict": "accepted",
+      "guard_and_axioms": "OMA guard: ok\nOMA_AUDIT_2188ea90fd4fc37dec29df33a4332bf0\n'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H3_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "time": "check times: lint=0.12 prepare=0.13 stage=0.94 build=669.77 lean=10.75 audit=0.07 total=681.78",
+      "rss_KiB": 14054976
+    },
+    "H4": {
+      "path": "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H1.R1.H2.R1.H2.R3.H4.R1.lean",
+      "sha256": "0ca706c91bbdae1884278d7b639b32fd34a02ee2650b13147e186787df3ac65e",
+      "bytes": 2647,
+      "verdict": "accepted",
+      "guard_and_axioms": "OMA guard: ok\nOMA_AUDIT_32ec53e0618f64f6ab9178af1c026724\n'OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H1_R1_H2_R1_H2_R3_H4_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+      "time": "check times: lint=0.14 prepare=0.12 stage=0.90 build=21.30 lean=4.55 audit=0.07 total=27.07",
+      "rss_KiB": 7341612
+    }
+  }
+}
