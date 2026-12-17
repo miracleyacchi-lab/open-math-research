@@ -23,4 +23,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Odd-prime support: three excluded, four finite](Research/2026-12-17-prime-support-four/PROOF.md): complete exclusion for at most three distinct odd primes of n+1, exact Lehmer power-of-two classification, general prime valuation constraints, four-prime finiteness; [executed exact checks](Research/2026-12-17-prime-support-four/verify.py). The earlier at-least-three bound is already known upstream.
 
+- [Four-prime index refinement](Research/2026-12-17-four-prime-small-indices/PROOF.md): elementary even-factor lemma, high-index uniqueness, reduction to three fixed polynomial pairs and two q=4 branches; [executed verification](Research/2026-12-17-four-prime-small-indices/verify.py).
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
