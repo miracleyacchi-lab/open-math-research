@@ -8,7 +8,7 @@ FOURIER全分岐の証明を再利用する。公式長方形H3の完成・提�
 
 [ActualOutsideSpark134](Contact/ActualOutsideSpark134.lean)：
 一つの実標点配置と同じ多項式の接関係・余法線で、外ラベルに許される係数を実際の
-多項式接行列から構成する。選択条件 (H+hoe k) のもとで、どの (ho)
+多項式接行列から構成する。選択条件 (H+\rho\le k) のもとで、どの (\rho)
 外ラベルを取っても非零小行列式を持つ係数行列を得る。
 単なる一組の列独立性ではなく、選択ラベルを固定した有限置換を元の多項式関係
 に施して同一の開集合に揃える。
@@ -46,3 +46,6 @@ FOURIER全分岐の証明を再利用する。公式長方形H3の完成・提�
 
 ### Verified arithmetic exit for FORTYEIGHT
 All 938 mixed rate rows (834 mixed and 104 mixedL) pass strict Lean and independent kernel replay, including the aggregate dispatch in `FortyEightAllMixedRows134`. This closes their rational arithmetic, not the hypotheses `BoxGrowthInput` and actual normalized geometric bounds. The worst strict run for the numerical chunks used 2,866,880 KiB peak RSS. `FortyEightEvalToCode134` proves the surviving-evaluation to column-code transfer with explicit agreement of the column generators.
+
+### Balanced code connection
+`FortyEightFrameSupport134` proves the existence of an actual word with the joint support of the subcode. `FortyEightTightNecessary134` uses it to derive the mixed necessary inequality when an actual balanced unit-tight frame and the correlated-sample configuration are supplied. The existence of such a frame on the same actual geometric configuration is not proved here.
