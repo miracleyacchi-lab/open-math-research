@@ -49,7 +49,14 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem source_exact : (∀ i j, Xb i j=sourceX {b} i j ∧ Xc i j=sourceX {c} i j) ∧
     (∀ i, y0 i=sourceY {b} 0 i ∧ y1 i=sourceY {b} 1 i ∧
-          z0 i=sourceZ {c} 0 i ∧ z1 i=sourceZ {c} 1 i) := by decide +kernel
+          z0 i=sourceZ {c} 0 i ∧ z1 i=sourceZ {c} 1 i) := by
+  have hx : ∀ i j : Fin {a}, (Xb i j).val=(sourceX {b} i j).val ∧
+      (Xc i j).val=(sourceX {c} i j).val := by decide +kernel
+  have hy : ∀ i : Fin {a}, (y0 i).val=(sourceY {b} 0 i).val ∧
+      (y1 i).val=(sourceY {b} 1 i).val ∧
+      (z0 i).val=(sourceZ {c} 0 i).val ∧ (z1 i).val=(sourceZ {c} 1 i).val := by decide +kernel
+  exact ⟨fun i j => ⟨val_eq (hx i j).1,val_eq (hx i j).2⟩,
+    fun i => ⟨val_eq (hy i).1,val_eq (hy i).2.1,val_eq (hy i).2.2.1,val_eq (hy i).2.2.2⟩⟩
 
 """
  for name,e in [('leftL','L*(P0+s • P1) = (1 : Matrix I I F)'),('leftM','M*(Q0+t • Q1) = (1 : Matrix I I F)'),('normA','L*P1=A'),('normB','M*Q1=B'),('leftN','N*(A*B-B*A) = (1 : Matrix I I F)')]:
@@ -58,9 +65,9 @@ theorem source_exact : (∀ i j, Xb i j=sourceX {b} i j ∧ Xc i j=sourceX {c} i
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem {name} : {e} := by
-  have h : ∀ i j : I, ({lhs.strip()}) i j = ({rhs.strip()}) i j := by decide +kernel
+  have h : ∀ i j : Fin {a}, (({lhs.strip()}) i j).val = (({rhs.strip()}) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 """
  out+=f"""
 theorem pilot_kernel (f00 f01 f10 f11 : I → F)
@@ -111,6 +118,11 @@ def lcg (seed : ℕ) : ℕ → ℕ
   | i+1 => (1664525*lcg seed i + 1013904223) % (2^32)
 def draw (seed i : ℕ) : ℕ := ((lcg seed (i+1))/256)%1009
 local instance prime1009 : Fact (Nat.Prime 1009) := ⟨by decide +kernel⟩
+theorem val_eq {x y : ZMod 1009} (h : x.val=y.val) : x=y := by
+  calc
+    x = (x.val : ZMod 1009) := (ZMod.natCast_zmod_val x).symm
+    _ = (y.val : ZMod 1009) := congrArg (fun n : ℕ => (n : ZMod 1009)) h
+    _ = y := ZMod.natCast_zmod_val y
 """
  meta=[]
  for a,m,b,c in [(8,33,0,1),(9,70,0,2)]:

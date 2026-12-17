@@ -7,6 +7,11 @@ def lcg (seed : ℕ) : ℕ → ℕ
   | i+1 => (1664525*lcg seed i + 1013904223) % (2^32)
 def draw (seed i : ℕ) : ℕ := ((lcg seed (i+1))/256)%1009
 local instance prime1009 : Fact (Nat.Prime 1009) := ⟨by decide +kernel⟩
+theorem val_eq {x y : ZMod 1009} (h : x.val=y.val) : x=y := by
+  calc
+    x = (x.val : ZMod 1009) := (ZMod.natCast_zmod_val x).symm
+    _ = (y.val : ZMod 1009) := congrArg (fun n : ℕ => (n : ZMod 1009)) h
+    _ = y := ZMod.natCast_zmod_val y
 
 namespace Pilot8_33_0_1
 abbrev I := Fin 8
@@ -40,43 +45,50 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem source_exact : (∀ i j, Xb i j=sourceX 0 i j ∧ Xc i j=sourceX 1 i j) ∧
     (∀ i, y0 i=sourceY 0 0 i ∧ y1 i=sourceY 0 1 i ∧
-          z0 i=sourceZ 1 0 i ∧ z1 i=sourceZ 1 1 i) := by decide +kernel
+          z0 i=sourceZ 1 0 i ∧ z1 i=sourceZ 1 1 i) := by
+  have hx : ∀ i j : Fin 8, (Xb i j).val=(sourceX 0 i j).val ∧
+      (Xc i j).val=(sourceX 1 i j).val := by decide +kernel
+  have hy : ∀ i : Fin 8, (y0 i).val=(sourceY 0 0 i).val ∧
+      (y1 i).val=(sourceY 0 1 i).val ∧
+      (z0 i).val=(sourceZ 1 0 i).val ∧ (z1 i).val=(sourceZ 1 1 i).val := by decide +kernel
+  exact ⟨fun i j => ⟨val_eq (hx i j).1,val_eq (hx i j).2⟩,
+    fun i => ⟨val_eq (hy i).1,val_eq (hy i).2.1,val_eq (hy i).2.2.1,val_eq (hy i).2.2.2⟩⟩
 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem leftL : L*(P0+s • P1) = (1 : Matrix I I F) := by
-  have h : ∀ i j : I, (L*(P0+s • P1)) i j = ((1 : Matrix I I F)) i j := by decide +kernel
+  have h : ∀ i j : Fin 8, ((L*(P0+s • P1)) i j).val = (((1 : Matrix I I F)) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem leftM : M*(Q0+t • Q1) = (1 : Matrix I I F) := by
-  have h : ∀ i j : I, (M*(Q0+t • Q1)) i j = ((1 : Matrix I I F)) i j := by decide +kernel
+  have h : ∀ i j : Fin 8, ((M*(Q0+t • Q1)) i j).val = (((1 : Matrix I I F)) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem normA : L*P1=A := by
-  have h : ∀ i j : I, (L*P1) i j = (A) i j := by decide +kernel
+  have h : ∀ i j : Fin 8, ((L*P1) i j).val = ((A) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem normB : M*Q1=B := by
-  have h : ∀ i j : I, (M*Q1) i j = (B) i j := by decide +kernel
+  have h : ∀ i j : Fin 8, ((M*Q1) i j).val = ((B) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem leftN : N*(A*B-B*A) = (1 : Matrix I I F) := by
-  have h : ∀ i j : I, (N*(A*B-B*A)) i j = ((1 : Matrix I I F)) i j := by decide +kernel
+  have h : ∀ i j : Fin 8, ((N*(A*B-B*A)) i j).val = (((1 : Matrix I I F)) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 
 theorem pilot_kernel (f00 f01 f10 f11 : I → F)
     (hb0 : (fun i => sourceY 0 0 i * ∑ j, sourceX 0 i j * f00 j +
@@ -144,43 +156,50 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem source_exact : (∀ i j, Xb i j=sourceX 0 i j ∧ Xc i j=sourceX 2 i j) ∧
     (∀ i, y0 i=sourceY 0 0 i ∧ y1 i=sourceY 0 1 i ∧
-          z0 i=sourceZ 2 0 i ∧ z1 i=sourceZ 2 1 i) := by decide +kernel
+          z0 i=sourceZ 2 0 i ∧ z1 i=sourceZ 2 1 i) := by
+  have hx : ∀ i j : Fin 9, (Xb i j).val=(sourceX 0 i j).val ∧
+      (Xc i j).val=(sourceX 2 i j).val := by decide +kernel
+  have hy : ∀ i : Fin 9, (y0 i).val=(sourceY 0 0 i).val ∧
+      (y1 i).val=(sourceY 0 1 i).val ∧
+      (z0 i).val=(sourceZ 2 0 i).val ∧ (z1 i).val=(sourceZ 2 1 i).val := by decide +kernel
+  exact ⟨fun i j => ⟨val_eq (hx i j).1,val_eq (hx i j).2⟩,
+    fun i => ⟨val_eq (hy i).1,val_eq (hy i).2.1,val_eq (hy i).2.2.1,val_eq (hy i).2.2.2⟩⟩
 
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem leftL : L*(P0+s • P1) = (1 : Matrix I I F) := by
-  have h : ∀ i j : I, (L*(P0+s • P1)) i j = ((1 : Matrix I I F)) i j := by decide +kernel
+  have h : ∀ i j : Fin 9, ((L*(P0+s • P1)) i j).val = (((1 : Matrix I I F)) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem leftM : M*(Q0+t • Q1) = (1 : Matrix I I F) := by
-  have h : ∀ i j : I, (M*(Q0+t • Q1)) i j = ((1 : Matrix I I F)) i j := by decide +kernel
+  have h : ∀ i j : Fin 9, ((M*(Q0+t • Q1)) i j).val = (((1 : Matrix I I F)) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem normA : L*P1=A := by
-  have h : ∀ i j : I, (L*P1) i j = (A) i j := by decide +kernel
+  have h : ∀ i j : Fin 9, ((L*P1) i j).val = ((A) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem normB : M*Q1=B := by
-  have h : ∀ i j : I, (M*Q1) i j = (B) i j := by decide +kernel
+  have h : ∀ i j : Fin 9, ((M*Q1) i j).val = ((B) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem leftN : N*(A*B-B*A) = (1 : Matrix I I F) := by
-  have h : ∀ i j : I, (N*(A*B-B*A)) i j = ((1 : Matrix I I F)) i j := by decide +kernel
+  have h : ∀ i j : Fin 9, ((N*(A*B-B*A)) i j).val = (((1 : Matrix I I F)) i j).val := by decide +kernel
   ext i j
-  exact h i j
+  exact val_eq (h i j)
 
 theorem pilot_kernel (f00 f01 f10 f11 : I → F)
     (hb0 : (fun i => sourceY 0 0 i * ∑ j, sourceX 0 i j * f00 j +

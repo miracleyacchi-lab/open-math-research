@@ -1,0 +1,19 @@
+{
+  "run": 50062780634,
+  "artifact": 17120362714,
+  "artifact_sha256": "aaaa103a29fc67e9ad72c583c05614501690b15d5f12ed8a63651328130029ec",
+  "source_commit": "0a41235221f09655cdf4192be25064961ad42a24",
+  "generic_source_sha256": "5d46d9e8eeb88f50cd3b993d896c79ef7aa6ccc610727cb9f5b3076e7d520de1",
+  "generic_olean_sha256": "0db6efd78cb59a81bfd5d18f522c65c0dce21108ffb91d0430ff1e89647454a8",
+  "generic_compile_seconds": 5.94,
+  "maxrss_KiB": 7226584,
+  "generic_kernel_replay": "success",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pilot_verdict": "failed: decidability synthesis for finite forall of ZMod equalities; no pilot kernel acceptance",
+  "repair": "check equality of natural representative values, then use natCast_zmod_val",
+  "scope": "generic commutator lemma only"
+}
