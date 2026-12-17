@@ -6139,3 +6139,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave105 third-gap canonical owner shortage and dispatch refinement
 
 [Checked dispatch, physical plan, and open geometry](Workstreams/RECT-H3/2026-12-17/LeanWave105/README.md). Exact ceiling shortage and general thin bound, checked t=2/t=3 arithmetic lists, and 32 new actual finite-mask certificates (635/7995); low-layer GridSpan and proposed reduction verdict not claimed. 3/13 full fields; 76 planned bundles remain.
+
+
+### LeanWave105Addendum third-gap low positive layers and checker outcome
+
+[Checked low layers and checker receipt](Workstreams/RECT-H3/2026-12-17/LeanWave105Addendum/README.md). Full GridSpan verified in the third-gap positive canonical t=2 and t=3 layers. Checked dispatcher integrates prior gates. Eleven axis-six widths verified. Official dry run faulted at merged dependency (Lean exit 137), before candidate checking. 3/13 full fields; 76 planned bundles remain.
