@@ -1,0 +1,355 @@
+{
+  "branch_parent": "1fa9a3a60efcc5c927677705333e5676ea62e1bb",
+  "paper_commit": "406860f29b06ae98dba887dbedf753496ea0803d",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "EarlyCanonicalPureLadder99": {
+      "source_sha256": "b333642ee13d08f6428417b7642c0a24560865d80364c2ef53b8ba555d37cf07",
+      "olean_sha256": "0e8eef77d30bb1b89e79a05b8d0f80213dfda0b7a7ceeaf525c530dca64cf661",
+      "imports": [
+        "EarlyPlanCenterPremises99",
+        "EarlyMomentPlanLadder98"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPlanCenterPremises99": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyPlanCenterPremises99.lean"
+        ],
+        "EarlyMomentPlanLadder98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave97Addendum/EarlyMomentPlanLadder98.lean"
+        ]
+      }
+    },
+    "EarlyCyclicHeads98": {
+      "source_sha256": "edf03fe953061c086997d8c9bebda6f77590745f928ae4f635a3e80d26114cc7",
+      "olean_sha256": "6e203922bb5ff8f79d4f24fbe58964fe45e9bf988117f8f4f14d8f354d3de17f",
+      "imports": [
+        "EarlyFixedMomentExterior98",
+        "EarlyGenuineMixedSlots97",
+        "PacketReceiver"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyFixedMomentExterior98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyFixedMomentExterior98.lean"
+        ],
+        "EarlyGenuineMixedSlots97": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave97/EarlyGenuineMixedSlots97.lean"
+        ],
+        "PacketReceiver": [
+          "Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketReceiver.lean"
+        ]
+      }
+    },
+    "EarlyFixedMiddleExterior104": {
+      "source_sha256": "80bb058114e523601c8f2ef88b9e162839392222583c089926eea986b583727c",
+      "olean_sha256": "a76999dabc5e73d858e1a4ea5934460a0b1873b616c6230cf29fd95731fd7b71",
+      "imports": [
+        "EarlyFixedMiddleSlots103",
+        "EarlySlotThirdWitness102"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyFixedMiddleSlots103": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyFixedMiddleSlots103.lean"
+        ],
+        "EarlySlotThirdWitness102": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlySlotThirdWitness102.lean"
+        ]
+      }
+    },
+    "EarlyFixedMiddleGlue98": {
+      "source_sha256": "6695fede9b9c8cc5929b55c9f651d4e96ee96115e8b4112e43371bd63955a679",
+      "olean_sha256": "d039ad5fb5c1af1ebc668e2796559cb9d800ab28ef431d4b45543a39a45ca6a9",
+      "imports": [
+        "PacketAssembly"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "PacketAssembly": [
+          "Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketAssembly.lean"
+        ]
+      }
+    },
+    "EarlyFixedMiddleSlots103": {
+      "source_sha256": "31f5d8a3b4aa0c746bb3167aa19ede9d14e135d0c635972b1eaecc9800ee85f3",
+      "olean_sha256": "e78e1686125a6bf8cbc97cc8f331638834e5172abbb08b0542c277caacc41651",
+      "imports": [
+        "EarlyPureReceivingFilled98"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPureReceivingFilled98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave97/EarlyPureReceivingFilled98.lean"
+        ]
+      }
+    },
+    "EarlyFixedMomentExterior98": {
+      "source_sha256": "6dd3981c1e6821d3d6d81b0ae3e1cc3b1f9dac0ae7837ebc536476f10cbdc59e",
+      "olean_sha256": "79201fe7841e9b2fcf3633b163c69c7defa102295ea28d1bd13c70bb504d07f7",
+      "imports": [
+        "EarlyCyclicMomentChart97"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyCyclicMomentChart97": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave97/EarlyCyclicMomentChart97.lean"
+        ]
+      }
+    },
+    "EarlyFixedPureGeometry98": {
+      "source_sha256": "40cc76dd050ae0d05ade9ed5ba324144c05ac5474f3b29c265233a19df415601",
+      "olean_sha256": "919bfcd9cbff66d3acd2c841488b994296960c150aab9d7d930474023d05033c",
+      "imports": [
+        "EarlyCyclicHeads98"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyCyclicHeads98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyCyclicHeads98.lean"
+        ]
+      }
+    },
+    "EarlyLiteralReceiverMinor101": {
+      "source_sha256": "966a6fd4b1bd550b97a4eeee1f7f961818f14973ad51e5aedea5115f75941c2d",
+      "olean_sha256": "44d6aff4806eb6bc635cccb3214767772f73e783f0d6cb419114276e57d1d421",
+      "imports": [
+        "EarlySecondGapRawRank100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlySecondGapRawRank100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave97/EarlySecondGapRawRank100.lean"
+        ]
+      }
+    },
+    "EarlyLocalAmbientReceiver98": {
+      "source_sha256": "b96e58fe09ff3cc10ef3a5b7c982fc8041ec739469705bd98a261b70a115ceaa",
+      "olean_sha256": "44f29c96828cbd35e3d4714785394b1461aef2fe537f28ead61038240a5e6e30",
+      "imports": [
+        "EarlyFixedMiddleGlue98",
+        "PacketStarQuot",
+        "CenteredProjectionMatrix78"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyFixedMiddleGlue98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyFixedMiddleGlue98.lean"
+        ],
+        "PacketStarQuot": [
+          "Friedland/LeanArchive/2026-12-16/Continuation/Sources/ba7ee0b4f960dc8e61ef/PacketStarQuot.lean",
+          "Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave8/Checked/Packets/PacketStarQuot.lean"
+        ],
+        "CenteredProjectionMatrix78": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave78/CenteredProjectionMatrix78.lean"
+        ]
+      }
+    },
+    "EarlyLocalAmbientSeed98": {
+      "source_sha256": "b43577a05300ad8d3ea4af895031d37078c6e44148ed37011850c3a6a3288b2c",
+      "olean_sha256": "967d0baec681e9c6454e3a7deb03bc754d1718e1012ff9e8fd077c5183c9d831",
+      "imports": [
+        "EarlyLocalAmbientReceiver98",
+        "EarlySlotThirdWitness102"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyLocalAmbientReceiver98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyLocalAmbientReceiver98.lean"
+        ],
+        "EarlySlotThirdWitness102": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlySlotThirdWitness102.lean"
+        ]
+      }
+    },
+    "EarlyOriginalExterior98": {
+      "source_sha256": "7493f056f0e0e881b893abdb448a203631f794f005996b6d3621c632fa6074bb",
+      "olean_sha256": "de35dbf7636c02bd52ae5afef6cb9658d0cd8694373c30a29f672973c528dd1d",
+      "imports": [
+        "EarlyUnusedExterior98"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyUnusedExterior98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyUnusedExterior98.lean"
+        ]
+      }
+    },
+    "EarlyPhysicalPacketCenters98": {
+      "source_sha256": "418f838820ef39f63ab7f88c7977938d3a44fc38f87315f9c7d9e51c01d6cf76",
+      "olean_sha256": "7c57d4b2169ae1e85a925dce55fa0c7d545e167892e7ad7724c585370eae83cf",
+      "imports": [
+        "EarlyPureSlotLists98",
+        "EarlyActualPlanLadder97"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPureSlotLists98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyPureSlotLists98.lean"
+        ],
+        "EarlyActualPlanLadder97": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave97/EarlyActualPlanLadder97.lean"
+        ]
+      }
+    },
+    "EarlyPhysicalTagFill105": {
+      "source_sha256": "b8bedc787cbeed379b7ace3ef5a2cb3a4d62ae8dc74d46680eb6c5df5ade02a3",
+      "olean_sha256": "26da1ffa60dfca301ea6f51e7cb72ed827a8a4abd1f738a929d8a56c764b6223",
+      "imports": [
+        "EarlyFixedMiddleExterior104"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyFixedMiddleExterior104": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyFixedMiddleExterior104.lean"
+        ]
+      }
+    },
+    "EarlyPlanCenterPremises99": {
+      "source_sha256": "19565824efd10ed7d5a7273ede27cc16d90a478a66fe113fc5c6248914ff80cb",
+      "olean_sha256": "0932f6bd7a99239b6b124a50ea58a710238f02a8c6ac8aa5ef2352267994459d",
+      "imports": [
+        "EarlyPhysicalPacketCenters98"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPhysicalPacketCenters98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyPhysicalPacketCenters98.lean"
+        ]
+      }
+    },
+    "EarlyPureCyclicAmbient98": {
+      "source_sha256": "9702663f23d66529813ba11eedcd14b2fa4e43022e20385e14d452b5518ff751",
+      "olean_sha256": "a81818d68c7339d585e06a361aefa89a929dbc4d1563e678788f06be303b758f",
+      "imports": [
+        "EarlyLocalAmbientSeed98",
+        "EarlyCyclicHeads98"
+      ],
+      "kernel_replay": "passed, imported declarations trusted",
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyLocalAmbientSeed98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyLocalAmbientSeed98.lean"
+        ],
+        "EarlyCyclicHeads98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyCyclicHeads98.lean"
+        ]
+      }
+    },
+    "EarlyPurePhysicalSupport98": {
+      "source_sha256": "4fe792cd428db9384af8500c298dd5fe85696c602c15cbb292feeb6b4bdfa6ed",
+      "olean_sha256": "d5357b57680198e4b4201682f818e2f588857d32b84348640fa52cddc64c580e",
+      "imports": [
+        "EarlyWeightedFrame96",
+        "EarlyLadderRoster97",
+        "Mathlib.Order.Fin.Basic"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyWeightedFrame96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyWeightedFrame96.lean"
+        ],
+        "EarlyLadderRoster97": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave97/EarlyLadderRoster97.lean"
+        ]
+      }
+    },
+    "EarlyPureSlotAccount99": {
+      "source_sha256": "4ab4a9fa97ed3418ffb6453742b664ce72097328132fcd5217a4df0892ef550b",
+      "olean_sha256": "25e3c0143efa1757f44d97d1dc61341926126243c2bf131d9494557906fb11c3",
+      "imports": [
+        "EarlyPureSlotPart99"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPureSlotPart99": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyPureSlotPart99.lean"
+        ]
+      }
+    },
+    "EarlyPureSlotLadderMatch98": {
+      "source_sha256": "bf0f5c268e004058d428796b2316f067833306c1a94a7d86a61116c78e365140",
+      "olean_sha256": "5bd1a1afa1caa8c9f1e7cc1737ea049afdd82901a2c700167516ad8c84282e32",
+      "imports": [
+        "EarlyPurePhysicalSupport98",
+        "EarlyActualPlanLadder97"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPurePhysicalSupport98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyPurePhysicalSupport98.lean"
+        ],
+        "EarlyActualPlanLadder97": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave97/EarlyActualPlanLadder97.lean"
+        ]
+      }
+    },
+    "EarlyPureSlotLists98": {
+      "source_sha256": "8e1c39e0772e4ac4b718e8da7a858cbcf3b024e9ab21482d8238e8f10629947f",
+      "olean_sha256": "74fa5250711098e96bd262656617ed81dd20660fe0ef781dc53e0ac71b0a70b2",
+      "imports": [
+        "EarlyPurePhysicalSupport98"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPurePhysicalSupport98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyPurePhysicalSupport98.lean"
+        ]
+      }
+    },
+    "EarlyPureSlotPart99": {
+      "source_sha256": "48dfae293f8bcc1e62e234042b8b957d9f6bedceffd029d549b098090d82ee1d",
+      "olean_sha256": "45c0005e1d07e869c475aaccfbf0c67ef47dae0f739cb3118379bbe661d348b3",
+      "imports": [
+        "EarlyPureSlotLists98"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPureSlotLists98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyPureSlotLists98.lean"
+        ]
+      }
+    },
+    "EarlySlotThirdWitness102": {
+      "source_sha256": "f92ab97b07251b5a33463afdab86f4ad5200b2b561b87d631e737f2fe53b5c6c",
+      "olean_sha256": "c7fde3edc75dfab6132507d41889bb7f4be18d0fdc382b7105b0f40a675761ac",
+      "imports": [
+        "EarlyFrozenThirdSlot97"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyFrozenThirdSlot97": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyFrozenThirdSlot97.lean"
+        ]
+      }
+    },
+    "EarlyTicketLadderOrigin100": {
+      "source_sha256": "c4025ddbcffc68849d9fae2e93a79b0c614ea40f401f9da0e243315e652bbadd",
+      "olean_sha256": "066cae934df9a2224fd5482d34a6ad5fa8f8c85667d71116a54836e8086d1bf6",
+      "imports": [
+        "EarlyPureSlotLadderMatch98",
+        "EarlyPureSlotLists98",
+        "PacketReceiver"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPureSlotLadderMatch98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyPureSlotLadderMatch98.lean"
+        ],
+        "EarlyPureSlotLists98": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave98/EarlyPureSlotLists98.lean"
+        ],
+        "PacketReceiver": [
+          "Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketReceiver.lean"
+        ]
+      }
+    },
+    "EarlyUnusedExterior98": {
+      "source_sha256": "1f8806b71563a978a19bb7c2efe491d161035c0a168b68f87098be0cbcecbc76",
+      "olean_sha256": "72876a002073f5ceaa99683df5fac8ae767bd1f9e4855b34391cff568f160eb2",
+      "imports": [
+        "EarlyGlobalWeightedSlots96",
+        "EarlyClassRoster96"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyGlobalWeightedSlots96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyGlobalWeightedSlots96.lean"
+        ],
+        "EarlyClassRoster96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyClassRoster96.lean"
+        ]
+      }
+    },
+    "EarlyFrozenThirdSlot97": {
+      "source_sha256": "5f238f5d2edb922486b69e5038678a9b7113dfba28fe13bb4647e309ae7da789",
+      "olean_sha256": "bfecd1292e4c445cb30ce1da9fbe588c7f57dd51659f43968d39cc3db6c6e465",
+      "imports": [
+        "EarlyThirdSlotLift99"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdSlotLift99": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave97/EarlyThirdSlotLift99.lean"
+        ]
+      }
+    }
+  }
+}

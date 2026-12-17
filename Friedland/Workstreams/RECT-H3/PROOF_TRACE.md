@@ -1406,3 +1406,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave97Addendum cyclic and moment geometry joins
 
 [Proof scope, checked sources and receipts](2026-12-17/LeanWave97Addendum/README.md). 3 of 13 fields complete; no new complete field. No extra bundle closed: 76 remaining (early: 6), 3 of 13 fields complete. New guarded compiler passes: EarlyCyclicMixedGrid97, EarlyMomentPlanLadder98, EarlyMomentMixedPlanLadder98. No official H3 checker acceptance. 
+
+
+### LeanWave98 pure common ambient receiver minors
+
+[Proof scope, checked sources and receipts](2026-12-17/LeanWave98/README.md). 3 of 13 fields complete; no new complete field. No extra bundle closed. Plan remains 76 bundles, early 6, full fields 3 of 13. New guarded compiler passes: EarlyCanonicalPureLadder99, EarlyCyclicHeads98, EarlyFixedMiddleExterior104, EarlyFixedMiddleGlue98, EarlyFixedMiddleSlots103, EarlyFixedMomentExterior98, EarlyFixedPureGeometry98, EarlyLiteralReceiverMinor101, EarlyLocalAmbientReceiver98, EarlyLocalAmbientSeed98, EarlyOriginalExterior98, EarlyPhysicalPacketCenters98, EarlyPhysicalTagFill105, EarlyPlanCenterPremises99, EarlyPureCyclicAmbient98, EarlyPurePhysicalSupport98, EarlyPureSlotAccount99, EarlyPureSlotLadderMatch98, EarlyPureSlotLists98, EarlyPureSlotPart99, EarlySlotThirdWitness102, EarlyTicketLadderOrigin100, EarlyUnusedExterior98, EarlyFrozenThirdSlot97. No official H3 checker acceptance. 
