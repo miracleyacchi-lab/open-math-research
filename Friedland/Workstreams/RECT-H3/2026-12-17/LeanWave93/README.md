@@ -28,3 +28,9 @@ New guarded Lean compilation: `PaperRegularGaleArc93`, `PaperChooseRegularArcs93
 - `WideOwnerGeneric88`: See source for exact hypotheses and conclusion.
 - `WideOwnersProof93`: See source for exact hypotheses and conclusion.
 - `WideOwnerSchedule93`: See source for exact hypotheses and conclusion.
+
+Late checked addendum (27 modules in Wave93 total):
+
+- PaperGalePhysicalPivot93: for any actual supported lift, the regular kernel words satisfy the physical pivot graph equations and have the prescribed quotient derivative on the original columns.
+- WideActualEndpoints93: owner-size bounds supply the owner-open hypotheses for all three actual endpoint families; capacity still uses the listed numerical premises.
+- SecondPhysicalCovector93: constructs an actual polynomial covector killing the literal product arcs, with fixed marked factors and a prescribed compatible first jet, using a physical pivot selected from the independent rows.
