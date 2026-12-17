@@ -1,0 +1,6 @@
+command timeout 50s python3 ../../h3-wave26-short/measure.py ./h3-lean-v433/lean-4.33.1-linux/bin/lean -M1800 -j1 -DwarningAsError=true --root=. -o SmallWidePackets66.olean SmallWidePackets66.lean
+headroom_kB 5103308
+'RectangularH3.SmallWide.exact_packet_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.SmallWide.packet_receiver_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+rss_kB=1707572 elapsed=2.51
+exit 0 seconds 3.01 rss_KiB 1707572

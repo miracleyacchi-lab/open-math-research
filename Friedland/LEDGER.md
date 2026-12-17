@@ -6029,3 +6029,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave88 joint incidence and checked physical kernels
 
 [Scope audit and evidence](Workstreams/RECT-H3/2026-12-17/LeanWave88/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperFibreSpecialize88, PaperFiniteFibre88, PaperFibreChartBound88, PaperSixFlagAccount88, PaperSixIncidenceTerminal88, SecondCore88, SecondCoreMany88, SecondCoreRankOne88, EarlyLegalPath65, EarlyResiduePath47, EarlyPhysicalResidue66, CenteredMixed96, SmallWideProfile65, WideOldNonEnd85, WideOrdinaryLabels88. No official H3 checker result.
+
+
+### LeanWave89 normalized physical flags and rank-one kernels
+
+[Scope audit and evidence](Workstreams/RECT-H3/2026-12-17/LeanWave89/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperPhysicalFlag89, PaperNestedFlag89, PaperFlagParameter89, PaperFlagOutput89, PaperActualFlagFamily89, SecondCoreBasis89, SecondCoreBasisColumns89, EarlyPhysicalHall67, EarlyChosenMargins89, CenteredAmbientGrid97, SmallWidePackets66, WideRankCap86, WideCapacity87. No official H3 checker result.
