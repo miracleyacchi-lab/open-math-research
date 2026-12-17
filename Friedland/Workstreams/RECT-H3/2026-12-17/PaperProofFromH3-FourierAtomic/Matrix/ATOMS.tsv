@@ -1,0 +1,26 @@
+id	depends_on	source	output
+base_types		Matrix/MATRIX.ja.md	Ordered PairMarks, radial span, projected arm range, coded map with fixed quotient
+raw_rank	base_types	Matrix/MATRIX.ja.md	Augmented-column LinearIndependent iff independent radials and actual arm injection on coordinate chart
+integer_groups	raw_rank	MainConics/PROOF.md	MF1 s=0 witness including radials of every original label
+index_words		Cycles/CYCLIC.md	Periodic floor-word counts including n=0 and wraparound
+source_sink	index_words	Cycles/CYCLIC.md	Every forward arc between sources has a sink, including repeated source endpoint
+list_sizes		MainConics/PROOF.md	MF3 ownership lists, d in 1..b-1 and injective physical columns
+main_conics	list_sizes	MainConics/PROOF.md	MF4 dimension 2q+3 with no extra linear identification
+main_column	main_conics	MainConics/PROOF.md	MF5 onto linear maps, independent actual owners in kernels, correct w coordinate
+main_radials	main_column	MainConics/PROOF.md	MF6 independent baseline kernels and additional radial images
+main_pivot	main_radials	MainConics/PROOF.md	MF7 eliminate ordinary and main coordinates, exact last-coordinate residual
+short_parameters	list_sizes	Matrix/MATRIX.ja.md	Explicit nonzero distinct slopes and no denominator collision
+short_conics	short_parameters	ShortConics/SMALL-SPACE.ja.md	Two gluing equations with verified common two-plane and dimension q+3
+short_owners	short_conics	ShortConics/SMALL-SPACE.ja.md	Own-column kernel and independent owners after adding the ordinary directions
+short_pivot	short_owners	ShortConics/SMALL-SPACE.ja.md	Distinguish ordinary-owner vs none, remove leakage without changing w
+fourier_bases	list_sizes	Cycles/CYCLIC.md	Two Vandermonde bases, diagonal/shift correspondence
+cyclic_equations	fourier_bases	Cycles/CYCLIC.md	Residual vector equations iff scalar recursion and mask supports
+cycle_zero	cyclic_equations,source_sink	Cycles/CYCLIC.md	Zero at all sources/sinks and on source-free cycles
+main_witness	main_pivot,cycle_zero	Matrix/MATRIX.ja.md	True radials plus actual directions, all virtual columns deleted
+short_witness	short_pivot,cycle_zero	Matrix/MATRIX.ja.md	True radials plus actual directions, all virtual columns deleted
+one_batch_open	integer_groups,main_witness,short_witness,raw_rank	Matrix/MATRIX.ja.md	Nonzero polynomial for any legal single batch including smaller load
+count_allocation		Lean/INTERFACES.md	Existing checked literal critical count and exact batch capacity, not geometry
+keep_labels	one_batch_open,count_allocation	Global/GLOBAL-CODE.ja.md	Each local matrix uses all R pair radials and its assigned actual arms only
+common_marks	keep_labels	Global/GLOBAL-CODE.ja.md	Product of pulled-back minors is nonzero on shared pair and private-code variables
+coded_second	common_marks,raw_rank	Global/GLOBAL-CODE.ja.md	Specialized full coded second injective, then principal open on all triple marks
+stationary_handoff	coded_second	Lean/INTERFACES.md	Existing conditional lemma consumes injectivity and actual nonradial relation; no H3 conclusion

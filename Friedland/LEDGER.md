@@ -6325,3 +6325,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: shared formalization work and checked residual links
 
 [Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-LeanRound127/README.md). Successful independent lane builds and exact archived shape recovery. Genuine witnesses, conditional interfaces, and unverified future integration are recorded separately; no unconditional full H3 or upstream submission.
+
+
+### Rectangular H3: atomic paper proof of jointly coded real pair arms
+
+[Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-FourierAtomic/README.md). One atomic paper item: jointly coded actual second arms, from finite one-batch constructions through the two conic charts, cyclic exact elimination, no virtual arms in the output, common nonzero polynomial on physical marks, and the pre-existing Lean stationary handoff. Scope excludes full mixed/contact H3 and does not claim new Lean verification.
