@@ -1,0 +1,5 @@
+'RectangularH3.FortyEight.Mixed.one_nonradial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.axes_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.first_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.second_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o MixedContactExposure.olean MixedContactExposure.lean exit= 0 rss_kB= 2418604 elapsed_seconds= 3.478

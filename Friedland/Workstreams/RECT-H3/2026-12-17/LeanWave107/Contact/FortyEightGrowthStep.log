@@ -1,0 +1,4 @@
+'RectangularH3.FortyEight.rank_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.singleton_left_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.growth_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o FortyEightGrowthStep.olean FortyEightGrowthStep.lean exit= 0 rss_kB= 2229868 elapsed_seconds= 2.65

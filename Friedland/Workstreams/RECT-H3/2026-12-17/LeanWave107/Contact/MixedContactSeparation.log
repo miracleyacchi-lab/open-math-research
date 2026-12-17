@@ -1,0 +1,3 @@
+'RectangularH3.FortyEight.Mixed.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.mixed_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o MixedContactSeparation.olean MixedContactSeparation.lean exit= 0 rss_kB= 2298408 elapsed_seconds= 2.956

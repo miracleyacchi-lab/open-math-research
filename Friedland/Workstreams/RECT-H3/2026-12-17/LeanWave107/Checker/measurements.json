@@ -1,0 +1,1220 @@
+{
+  "description": "Selected successful development attempts only. No rebuild or final-target acceptance implied; dependency counts are transitive file closures, not declaration-level necessity. Peak RSS is per process, not a cgroup total.",
+  "base": {
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "manifest": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03"
+  },
+  "grid484": {
+    "changed": [
+      "Interval484Rank107",
+      "ThirdGapInterval484107",
+      "ThirdOwnerGroups107",
+      "ThirdReserve107",
+      "ThirdRobustGrid107",
+      "ThirdScaledDemand107"
+    ],
+    "build": {
+      "successSeconds": 23.8796,
+      "maxSinglePeakKiB": 3249084
+    },
+    "replay": {
+      "successSeconds": 38.3053,
+      "maxSinglePeakKiB": 2775120
+    }
+  },
+  "modules": {
+    "ThirdOwnerGroups107": {
+      "group": "robust",
+      "sourceSha": "f11bbb2d44679b71a9e07cb729de20fda1ffbabe52ffa4b4cdee4a863024715e",
+      "objectSha": "17398bcf498292651cca6b67f9ed7fa06f26a2326d6be091e0bac9dc0aa6b8be",
+      "logSha": "57b2480e6987549925bc11f6afbb73efa4bc0a5a4e4cad73007a79bc30587074",
+      "replaySha": "dc0153edfa22bd3d6167ed39293f47d76ee5cbe932e87fec08c0df389807b5ab",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.third_owner_groups107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.938,
+        "rssKiB": 1767268,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 5.51,
+        "rssKiB": 1521208,
+        "exit": 0
+      },
+      "merkle": "8334825725ee35d67a48cd5101abdbc598ab0441bf2b14911710d3326d145c06",
+      "localModules": 2,
+      "localSourceBytes": 11505,
+      "directImports": [
+        "EarlyBalancedOwners100"
+      ]
+    },
+    "ThirdReserve107": {
+      "group": "robust",
+      "sourceSha": "90f0ccd267269bdd34190b1ed142702e85bfb37c3cccca74e1f07cba34a049e9",
+      "objectSha": "11dd9aaf517fef97addb4baf4e8415ef24cf9b83cf958b0156bd69a87a72da2c",
+      "logSha": "60bd3a1284c009f900325c89bc31be15f1f79de8b5bc084a8b208d910efa7329",
+      "replaySha": "e8ade8c7d0f6cb96d97b10dd24360d246c5cd9d556a4984b61c0402d5c5ddec3",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.third_reserve_quotas107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.446,
+        "rssKiB": 1770728,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 5.366,
+        "rssKiB": 1522024,
+        "exit": 0
+      },
+      "merkle": "fb7505c6afa57099f50f9be6856df67ab91a473bfe79d8365b3490849cf8a448",
+      "localModules": 3,
+      "localSourceBytes": 10260,
+      "directImports": [
+        "EarlyTwoClassRound103"
+      ]
+    },
+    "ThirdRobustGrid107": {
+      "group": "robust",
+      "sourceSha": "dc6aed1e17a6de2e0bb64eb58311ef688a8f3b76d3348f367319755b52514f89",
+      "objectSha": "76f6c31c2389a7e8e245369852d0c97e6ac39da357b6f9eba533aa0a149d179e",
+      "logSha": "1d02e9513ab7c1c506eff71dba53323c0ec8bba878049102cafb52b5cfe4efd9",
+      "replaySha": "3d920f9c3be17e0e959bb97f19d65702afd11f9650f94504bd79e511df21815c",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.grid_of_third_scalar107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 7.42,
+        "rssKiB": 3249084,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 8.314,
+        "rssKiB": 2775120,
+        "exit": 0
+      },
+      "merkle": "49f8ab2a64fe8c303cae58a7d8af25ae3beaa9f352fe2c731be68fc779c205b7",
+      "localModules": 146,
+      "localSourceBytes": 486978,
+      "directImports": [
+        "ThirdReserve107",
+        "ThirdOwnerGroups107",
+        "ThirdScaledDemand107",
+        "EarlyThirdGroupBalance100",
+        "EarlyPureNumericGrid102"
+      ]
+    },
+    "ThirdScaledDemand107": {
+      "group": "robust",
+      "sourceSha": "090d16029bd0ff112706d9c1b4af9d65f9215e4c5befc67c196a8e478b7f65d1",
+      "objectSha": "4c25775ce017cc46b57b0a18f78cc033922091daae03b4d508f5cb0396eac35c",
+      "logSha": "8a6f97c21e9663ac7e4d1959ad5893455832471c0e77bbaacd9d74fc8ed5f549",
+      "replaySha": "f9d84185fb6bb45b547e42b8ac6409d762661256540a46874c9426d8445edaa9",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.third_scaled_demand107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.EarlyTransport46.third_slot_ceiling107": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 3.949,
+        "rssKiB": 3158064,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 6.774,
+        "rssKiB": 2752704,
+        "exit": 0
+      },
+      "merkle": "e8bea8c374a1ed3a3f99f3c935efdce0503fa23679b7254ab93d663f04ee217a",
+      "localModules": 140,
+      "localSourceBytes": 463035,
+      "directImports": [
+        "EarlyBalancedOwners100",
+        "EarlyThirdAnalyticBalance100"
+      ]
+    },
+    "Interval484Rank107": {
+      "group": "route",
+      "sourceSha": "5a591201fbe593e1a7d07c26242661db0082d7fbe801e65bcffcf0e277f40569",
+      "objectSha": "6c35c7214670cd3048fa64f2a7f45cadef188bb1cec83121889a3ab33e1e0da6",
+      "logSha": "29568b080f4306b4a86398e9c032555add37f1306d98368b2ecadd8212974d2c",
+      "replaySha": "617be4141d549e2b5745d6bdab2f2263f2dc00c5676db6c6ce7d3fb451469677",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.interval484_surplus107": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RectangularH3.EarlyTransport46.interval484_rank107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.958,
+        "rssKiB": 3057560,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 6.0766,
+        "rssKiB": 2667664,
+        "exit": 0
+      },
+      "merkle": "cbf32b44ec7e7cd89c9a223ba7d8b629af02bbad4fdcffc9e2579fe1f455cbeb",
+      "localModules": 6,
+      "localSourceBytes": 26047,
+      "directImports": [
+        "EarlyThirdRankSurplus100"
+      ]
+    },
+    "IntervalQuadratic107": {
+      "group": "route",
+      "sourceSha": "7d8d1b83d77ddd37c9cb5ed8a42b87ed8e43314c882086cac4fad23b4abb4183",
+      "objectSha": "395a48a6244a048d42480cd60a08aac1b20a4ec3ae2f5cd6c69d54abb3d002d2",
+      "logSha": "72c274b8df7108561e61eb432148f07a60e0ac09eff314637f1d2eb83e6b07d8",
+      "replaySha": "952fc1d467440af7108ca0a9d40e51f025ab1845c81b6aea20c1ab0b43a96272",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.ExactIntegerInterval107.endpoints_of_concave": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.EarlyTransport46.ExactIntegerInterval107.left_of_increasing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.EarlyTransport46.ExactIntegerInterval107.right_of_decreasing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.EarlyTransport46.ExactIntegerInterval107.integer_vertex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.0686,
+        "rssKiB": 1701912,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 5.4134,
+        "rssKiB": 1456000,
+        "exit": 0
+      },
+      "merkle": "ce1d78b9b493a2fefaa485e341132d3da5cfa37b53d209140d8a55014a7b23fd",
+      "localModules": 1,
+      "localSourceBytes": 2819,
+      "directImports": []
+    },
+    "StrideRank107": {
+      "group": "route",
+      "sourceSha": "ffccd28842373cd2bddf6b06791b12ce962b6c053be23c803c2af98324b799b7",
+      "objectSha": "ac26d2a1bbcbb1d37fde76bc3d967526d2370b1cc53e771cdf3889a6d9fbf101",
+      "logSha": "1a67fa28138240e70c9ba541317c37c973b94cce59d5dd70c82c2b0437e7462e",
+      "replaySha": "55eac5ca21f64de287adab3728600a4b8a5eebc928fcf8ad0e49c84bbc8730bc",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.stride_ceiling107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.EarlyTransport46.stride_ceiling_endpoints107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 4.9936,
+        "rssKiB": 3077804,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 6.768,
+        "rssKiB": 2674188,
+        "exit": 0
+      },
+      "merkle": "3b56e8a0bba58d640f21893d2fb344105aad90f535814ea9c7992d41783b665c",
+      "localModules": 7,
+      "localSourceBytes": 31576,
+      "directImports": [
+        "IntervalQuadratic107",
+        "EarlyThirdRankSurplus100"
+      ]
+    },
+    "StrideSurplus107": {
+      "group": "route",
+      "sourceSha": "ee2c7cfbcd92d7891413a922ead4619e0dce4b1ffa05d1349a0f27ab2e06b0d0",
+      "objectSha": "1852558d836e1b2f9e25687c26ec58132a9c7cb4f64fed8df668d30a9ea5154f",
+      "logSha": "8f408158fbf8cf8235b3022aa4a501989dd47aca4ecb041c8b205dd32aac65c2",
+      "replaySha": "023ac58764b7e62329700e529668fa6c1056a0034542820729d556e5f162bc65",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.stride_budget107": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.4064,
+        "rssKiB": 3051264,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 6.1502,
+        "rssKiB": 2679544,
+        "exit": 0
+      },
+      "merkle": "7710e05d6b76e9c849bd73658694b47f1b412a8847675b58f1a4a9a4055b8c41",
+      "localModules": 8,
+      "localSourceBytes": 32216,
+      "directImports": [
+        "StrideRank107"
+      ]
+    },
+    "ThirdGapInterval484107": {
+      "group": "route",
+      "sourceSha": "b15b2082604721e4b21c43dabd2bc01ee8c6881d285674c0d191d48f410a2c5e",
+      "objectSha": "5ac8e9bc6f18229854b94ec31fee188c82d9e0875c207a7c47b91cf6d6be4122",
+      "logSha": "686332afa926603438ff551e318051abae1c5e9064c0c2e0dd37dc27aa711622",
+      "replaySha": "16708fd0c1b04732918401daa561f4c5e2a7326a2a13c28d432c2a3981c4e762",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.third_gap_interval_484107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.EarlyTransport46.third_gap_even_width_484107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 4.1686,
+        "rssKiB": 3144656,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 6.2647,
+        "rssKiB": 2764596,
+        "exit": 0
+      },
+      "merkle": "ea7861409c49775924307a506c91889a78f25411f78bc7248b44d1a67d194b8f",
+      "localModules": 150,
+      "localSourceBytes": 496075,
+      "directImports": [
+        "ThirdRobustGrid107",
+        "Interval484Rank107"
+      ]
+    },
+    "CenteredAnchor121": {
+      "group": "centered",
+      "sourceSha": "ba7aa1150e69cbc034cd7961214e81dd4e3e4abc3f7fcc0279d12705e6db8c9f",
+      "objectSha": "a2576174e25fbc2dec63124a8528992c1e0e9ae0e28514518c70daa19a293e98",
+      "logSha": "49d97df8a3788923f8294681ef4b227f7f9b92dccb16721d2e33ce8326c4b708",
+      "replaySha": "c3a1976bbb03d9971c3d528940110ab7816cbf88e4d916130c1b4d2251388716",
+      "reportedAxioms": {
+        "RectangularH3.Centered.Pivot.realize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Centered.anchor_onto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 3.234,
+        "rssKiB": 3075440,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.608,
+        "rssKiB": 2667340,
+        "exit": 0
+      },
+      "merkle": "ed02d9793dca9eb38ed862de7686b3a21789980ccf5851b79df276c473a766bf",
+      "localModules": 27,
+      "localSourceBytes": 124194,
+      "directImports": [
+        "CenteredPhysical118"
+      ]
+    },
+    "CenteredAugmented117": {
+      "group": "centered",
+      "sourceSha": "6470fdc9927ec1cf7166549bce561bba0b313f91ab3e9c882fd714f7de32caa5",
+      "objectSha": "1aba991d84bc3fc5cf1cf4763a39b194b3aea2ccde27de299b936cf9ae9cb2e6",
+      "logSha": "6d1fe0e4c827fa9143ce6c991fda3a61bc3c6db05c37ce336e4ed740c2399c1d",
+      "replaySha": "ec37a4a4a3beb1c3f4b82881eafd8153f7e3cd76f066ba7fb922c7de0046a7ac",
+      "reportedAxioms": {
+        "RectangularH3.Centered.augmented_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Centered.common_kernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.33,
+        "rssKiB": 3053068,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.361,
+        "rssKiB": 2654588,
+        "exit": 0
+      },
+      "merkle": "53b7fe4aeb82715b35a0a16b48766c41298ef74f694b936431e3ae40e80e140e",
+      "localModules": 25,
+      "localSourceBytes": 113737,
+      "directImports": [
+        "CenteredJoint116"
+      ]
+    },
+    "CenteredCorrection122": {
+      "group": "centered",
+      "sourceSha": "90fa9092fe9156719188236a0dac6f89c5de8e89c92b438c29ad5eab40bf931b",
+      "objectSha": "4cacebbed6efe9a7df89b0f9522c820829c4e8c6080b06905a7f53229cd608be",
+      "logSha": "713bcc35923a44913b06ef03a719a6c62c4e078b37395b091215e8d97d2464eb",
+      "replaySha": "e2b2089a0d0de4d453ea541e466ef3b08fc54c63f1e016bb353679580788e258",
+      "reportedAxioms": {
+        "RectangularH3.Centered.Correction.ready": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Centered.Correction.actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 3.208,
+        "rssKiB": 3075572,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.65,
+        "rssKiB": 2668824,
+        "exit": 0
+      },
+      "merkle": "e3a85c4e523d2aae830e6acab3b4a83bdbc654f737cba4c11c388835ce924444",
+      "localModules": 30,
+      "localSourceBytes": 138364,
+      "directImports": [
+        "CenteredSlots120",
+        "CenteredAnchor121"
+      ]
+    },
+    "CenteredJoint116": {
+      "group": "centered",
+      "sourceSha": "ac9c000c15a378ce43f9884856f9dba4a339c0cb457e90709f935e64c191fabd",
+      "objectSha": "9ea4cdffa91db9438f91889aa189161b0fe94a21e9602d2985937c9f1553ca5f",
+      "logSha": "25893ba3b9a9f0cfadebbd59080dc0acb126ceda7ce5ffa026158045cfb4291f",
+      "replaySha": "7d5e14800aa63f15c9bc22ef19ed5a4ff50ca27a2265429b96402541fcd947f4",
+      "reportedAxioms": {
+        "RectangularH3.Centered.Motion.charged": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Centered.Motion.grid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.779,
+        "rssKiB": 3066056,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.402,
+        "rssKiB": 2654236,
+        "exit": 0
+      },
+      "merkle": "f4a58c4ac85b5c36918aff26e7a6fc24afd499f251a6f77045636463fc7986b6",
+      "localModules": 24,
+      "localSourceBytes": 109775,
+      "directImports": [
+        "CenteredWeight115"
+      ]
+    },
+    "CenteredLocal119": {
+      "group": "centered",
+      "sourceSha": "d3f856d0500249dae5eecfa1342c9512cdd548ba700d53eabeea4ca464e199c7",
+      "objectSha": "10de6c5f09ab649a2dabd8183bb1cc0d01e854bb1e44f826defce9feaa0272d8",
+      "logSha": "97113a8a51ca4c19fce604c519bcf7ccd83079e143df0b54e0bece6a1a53dc0c",
+      "replaySha": "a1b766ed5b67232659dc8f4de0a1647401bb4ac3d694aeb66b2dc678b1040e24",
+      "reportedAxioms": {
+        "RectangularH3.Centered.Receiver.charge_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Centered.Receiver.covers_of_boxes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 6.542,
+        "rssKiB": 3079220,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.792,
+        "rssKiB": 2668492,
+        "exit": 0
+      },
+      "merkle": "fd88ffb63624852b2b7beff7eaa3523f3f597af6b9c81bfc3a9732042ddf44b6",
+      "localModules": 27,
+      "localSourceBytes": 125866,
+      "directImports": [
+        "CenteredPhysical118"
+      ]
+    },
+    "CenteredPhysical118": {
+      "group": "centered",
+      "sourceSha": "2eb3c9ad3ee6fdcbab8aad106eb87428d16ea70f1197f7e7e2cb43b5d86dcd5e",
+      "objectSha": "87ae2a5e0f5bd5c5e1b7b9032a3651918c4b4f89417e15004a26a54f26af8e1f",
+      "logSha": "5733174fb6609983cd9504df069fd3543b66737bc9b049fadfdc5bc95a8bc4ef",
+      "replaySha": "26c45b669978498998aaa419047bad6c3ea19008929320350b410974d45f146f",
+      "reportedAxioms": {
+        "RectangularH3.Centered.Charge.mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Centered.Receiver.mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Centered.grid_of_local_charges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 4.766,
+        "rssKiB": 3074248,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.712,
+        "rssKiB": 2655660,
+        "exit": 0
+      },
+      "merkle": "6d131967d271e64895ab301074bf4ba4b1a39a3777431deea51581424175b20e",
+      "localModules": 26,
+      "localSourceBytes": 120492,
+      "directImports": [
+        "CenteredAugmented117"
+      ]
+    },
+    "CenteredSlots120": {
+      "group": "centered",
+      "sourceSha": "1261bef01ecc9802efb1ec186b7129b19a8cb601d36af1e367a91d0c6f92bf63",
+      "objectSha": "1b031c25f7acb063366129a7ec7a2c0c0c766d49aca59ccabf0954199a3f37dc",
+      "logSha": "84a31e8bf5522afd019f26181fb9644c4384b90d7419c3a103f76409b95c9090",
+      "replaySha": "52038ac6550478348c6ae50b61bfcaa4e28947c9a5ded04f9c8608319977efde",
+      "reportedAxioms": {
+        "RectangularH3.Centered.SlotSeed.local_seed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Centered.grid_of_local_slots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 21.833,
+        "rssKiB": 3076452,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.601,
+        "rssKiB": 2668752,
+        "exit": 0
+      },
+      "merkle": "aab7a20f58cff18a4b22a940af7f14902428940091a1d8dacafcd28cfb34a80e",
+      "localModules": 28,
+      "localSourceBytes": 131046,
+      "directImports": [
+        "CenteredLocal119"
+      ]
+    },
+    "CenteredTicket123": {
+      "group": "centered",
+      "sourceSha": "d279bf091834e30a5de50c0b8870fc2bb26da95f0b54ac23d2c63a87ef9edb1d",
+      "objectSha": "2350387a52d6dc0b513089fc42584366cee360db7e3dc8b59197a9d21ccd2979",
+      "logSha": "eda4b465d0e3a0e695fe81110a78c7d23787c0fe3dc310740bd28afe78a5dfe3",
+      "replaySha": "03ab914b9cc57d7eb841f2212f5b9ae9f60d06aef48ef2af5822cbfc0592c26c",
+      "reportedAxioms": {
+        "RectangularH3.Centered.Ticket.exists_valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Centered.donor_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.578,
+        "rssKiB": 3080712,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.427,
+        "rssKiB": 2669344,
+        "exit": 0
+      },
+      "merkle": "ce78b02f05bee52dbbf44f8a86c322e8404f6cb093cf4cc8287c2c671f73275c",
+      "localModules": 31,
+      "localSourceBytes": 142443,
+      "directImports": [
+        "CenteredCorrection122"
+      ]
+    },
+    "CenteredWeight115": {
+      "group": "centered",
+      "sourceSha": "41caef53f8781f490523aff801c3a319e5c10c6edc60751cde700a61a12a73ad",
+      "objectSha": "4a327540c94dd790b04bfbc5bb9bab26adceb81de7e29480dc16d263c0176271",
+      "logSha": "89f943debce0e7df808f1f93efce2d97d21484070b41ac9490873129cd0184d6",
+      "replaySha": "c5779e262e158f54fbf8e5199e81c5d3ac5e96ee07edf6f62454980708b62130",
+      "reportedAxioms": {
+        "RectangularH3.Centered.paid_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Centered.paid_after": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.68,
+        "rssKiB": 3060968,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.465,
+        "rssKiB": 2654236,
+        "exit": 0
+      },
+      "merkle": "2ae4892844bdefe297d36ce0cac39d1347e41856cb1865feb04ef3753ef79aa6",
+      "localModules": 23,
+      "localSourceBytes": 104927,
+      "directImports": [
+        "PacketAssembly"
+      ]
+    },
+    "ProjectiveFromP": {
+      "group": "projective-exact",
+      "sourceSha": "ce59ab7fdc90fde22a3a003f46741d93df37a704ca141facbaa56b20bda298b0",
+      "objectSha": "542cc42d677a2fab6d3db668963879ee5a6713e02d205f6be12d46b5c2e4cc27",
+      "logSha": "618c33f1b2551a7cd4efe86f40005d85a9d1a95ed2a07d1ab8c4bb64950094f9",
+      "replaySha": "9ca61769318c197e2e8ebeb3bf315321da6d46b8fa63a834f5542b05e97b122f",
+      "reportedAxioms": {
+        "RectangularH3.Projective.realize_output_from_gates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Projective.projective_differential_from_P": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.454,
+        "rssKiB": 2375476,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.408,
+        "rssKiB": 2072632,
+        "exit": 0
+      },
+      "merkle": "51ffbff95bbadf4fcb235469311f2eb8aa29131a76749ba1dd9327b88ee2a4c3",
+      "localModules": 46,
+      "localSourceBytes": 176980,
+      "directImports": [
+        "ProjectiveRawRealization",
+        "ProjectiveTransport"
+      ]
+    },
+    "ProjectiveNumerical": {
+      "group": "projective-exact",
+      "sourceSha": "63392ef41330fdc50846c38fbf97d1c9de6b9c422f38c652a910690fd7ad8a07",
+      "objectSha": "8bb13c81b7390abbbecb167073c71e0de82bd8055aea7cad0462b1f58e963e8c",
+      "logSha": "e15d6104b79fd4b1243d8a8a92b98889f7fc8d7195cbc324cd2534343bcbf554",
+      "replaySha": "cce480d9603f591af45de2fa283baaebc1eab7a8edd8036c245bd4d69a5d0ec7",
+      "reportedAxioms": {
+        "RectangularH3.Projective.full_record_differential": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Projective.full_record_differential_of_cuts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.223,
+        "rssKiB": 2377296,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.386,
+        "rssKiB": 2070328,
+        "exit": 0
+      },
+      "merkle": "a3e893ac87c1d4d07b0dadb7a87a920e09da9080ff5cc83709a1c8f115fc16a1",
+      "localModules": 47,
+      "localSourceBytes": 181638,
+      "directImports": [
+        "ProjectiveFromP"
+      ]
+    },
+    "ProjectiveOntoUpgrade": {
+      "group": "projective-exact",
+      "sourceSha": "37840fb8716ebd3fb506140616d7da5355e34d479cea62d3de81662fac0ef3bd",
+      "objectSha": "2897114c371698e9ab7e8f0ed9dac02bf3dc8db5978dc48e0cd04b341cd16a36",
+      "logSha": "a6412fcccfb7500569fe4b00d824452596a5bd37a4e7816e2e9f83cf3d1ca4cd",
+      "replaySha": "62de230776165e52b315d84802339d42700ebe62ed2da8146235abc4670580c7",
+      "reportedAxioms": {
+        "RectangularH3.Projective.noList_onto_upgrade": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.652,
+        "rssKiB": 2362624,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.173,
+        "rssKiB": 2053468,
+        "exit": 0
+      },
+      "merkle": "4b72c566a21cd6108792a279df4044dfec6987021ab27ed2bcd7e77ce417cddf",
+      "localModules": 21,
+      "localSourceBytes": 78637,
+      "directImports": [
+        "ProjectiveAnnihilator"
+      ]
+    },
+    "ProjectiveRawRealization": {
+      "group": "projective-exact",
+      "sourceSha": "806d067f5e9deddeedc0bfe1e887691babd7937be160b24edc784263c74e058f",
+      "objectSha": "97e72a182d526c976b18dd1c7ff2174aa80cfdbbefc554287e513be27f5e12d3",
+      "logSha": "a23ce7467041d639dc42642770c8546a5c235086537bd4c597d2d78e31a0ec59",
+      "replaySha": "c75b2fa5fbb84a7311881802d03d3b0f2c41173dd4618954187e71d3d88c2513",
+      "reportedAxioms": {
+        "RectangularH3.Projective.raw_realize_local": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.457,
+        "rssKiB": 2376240,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.067,
+        "rssKiB": 2069104,
+        "exit": 0
+      },
+      "merkle": "66fee5cf494938cfce47e9097b52cf0215f7553e58a026fcfeabcf06c0a8e06d",
+      "localModules": 44,
+      "localSourceBytes": 164193,
+      "directImports": [
+        "ProjectiveNoListRaw",
+        "ProjectiveOntoUpgrade",
+        "ProjectiveSlots"
+      ]
+    },
+    "ProjectiveSlots": {
+      "group": "projective-exact",
+      "sourceSha": "54a032376126b280296dcb4c29a24f1840f0a82d63a720eb276886770310edc5",
+      "objectSha": "d1ef31a29e7636978cacb46256cd76ba125ae0b0c7ee122a19e84021e00151c9",
+      "logSha": "11db397abec0e6765d5268bdbd30623b85fe748b1d23fac72ac6c5944d341968",
+      "replaySha": "c0156d63b39dc7aaa9633428e7fbb29fa44666adbd2c05633967cb0a358c8cb5",
+      "reportedAxioms": {
+        "RectangularH3.Projective.extend_slots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Projective.receiving_slots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Projective.owner_slots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Projective.marked_slots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.221,
+        "rssKiB": 2356788,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 1.991,
+        "rssKiB": 2054776,
+        "exit": 0
+      },
+      "merkle": "80acbf6f81e418b8b42cfd00c892d3a3a8d0ce6a31b8e0678b860e57bb09c50a",
+      "localModules": 26,
+      "localSourceBytes": 97335,
+      "directImports": [
+        "ProjectiveCompletion"
+      ]
+    },
+    "ProjectiveTransport": {
+      "group": "projective-exact",
+      "sourceSha": "3398367b8ae911107e9fbbb452bb2636ca54c3cb2283fb5ab9b4373238ead501",
+      "objectSha": "86ae9744b57efae2a1dab3ee46371c579e658b9ba1c4f47512cdc45c7d36622c",
+      "logSha": "7b4bda0c7b195f4bbab9fbca6a2b19f3a8b8344466d6f40b12eb69715aef70d9",
+      "replaySha": "7f583f44dd7d707eae52e7fd9d279d195e6543abb2e778b9682b80182c3de422",
+      "reportedAxioms": {
+        "RectangularH3.Projective.pull_raw_chart": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Projective.transport_output": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 4.216,
+        "rssKiB": 2391160,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.406,
+        "rssKiB": 2068860,
+        "exit": 0
+      },
+      "merkle": "8ca5d149f517cb3bcb72f28f533d46e81654512f865b1b3482192f3e58c7c7af",
+      "localModules": 33,
+      "localSourceBytes": 130196,
+      "directImports": [
+        "ProjectiveRawChart"
+      ]
+    },
+    "MixedContactSeparation": {
+      "group": "contact",
+      "sourceSha": "0f0bb92f9fd07cf1d87cc20b31d65c7f59b8c051ac3af53cc210b99202268f8f",
+      "objectSha": "7ebc4411e15776cbc12d0b85fbf0d42e0c94f1b9c768682b17cc69458be3388d",
+      "logSha": "0182d22513ba487421dd1bd51cc202097c898d022f2c27dc94308358b0dba60a",
+      "replaySha": "9cf95532446756bc40149b7e62f36e3f9b7b2968d49a1f67c851c7369259385c",
+      "reportedAxioms": {
+        "RectangularH3.FortyEight.Mixed.peel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.FortyEight.Mixed.mixed_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 2.956,
+        "rssKiB": 2298408,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 2.239,
+        "rssKiB": 1989512,
+        "exit": 0
+      },
+      "merkle": "4d2c7231b3c383f5171f75fbf192f5e6e7d4205153603565631bb73c406d1844",
+      "localModules": 1,
+      "localSourceBytes": 6473,
+      "directImports": []
+    },
+    "Literal107": {
+      "group": "reverse",
+      "sourceSha": "7c15bcc32c5697e29e0c261580bd18e4ed3faa9057901693501f8c7ff55fbabe",
+      "objectSha": "b27a6aae8ae46009533e6633fef233dcadab265ee8b359355587619874699c71",
+      "logSha": "3210bb7675105c9fe4d58d17cf15af254a55f123cf41399b3f0c8ee203c22228",
+      "replaySha": "435b91b182f65933410276cfd77d9a588c9d434263f1ae6530c91d6b0e1a6d97",
+      "reportedAxioms": {
+        "RectangularH3.Backwards107.Reference.strict_literal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.Reference.child_literal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.Reference.strict_iff_open": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.Reference.child_iff_open": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 3.502,
+        "rssKiB": 3223340,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 9.828,
+        "rssKiB": 2845676,
+        "exit": 0
+      },
+      "merkle": "0203a1f2d642ef77114e9203109b727029569588d72289234404f92ca04188b4",
+      "localModules": 425,
+      "localSourceBytes": 4212334,
+      "directImports": [
+        "MiddleAndRoutes107"
+      ]
+    },
+    "MiddleAndRoutes107": {
+      "group": "reverse",
+      "sourceSha": "5109cb35b9d3374a141c0c4cbf3cc9dcf25b42e8d4881c0bf6b8948f9bbf0a4d",
+      "objectSha": "49e90880c038941e05f7a7b69a81fde5050ab240bb9040782970de8b74b31924",
+      "logSha": "a702a5f43f82d526d6851ffaf37a42ed9c9639ab688dfd6e398c05c8d0f17081",
+      "replaySha": "8e2866af0b81d7b5a922e42369f722f4a8fab537d38198fd7910c16589186461",
+      "reportedAxioms": {
+        "RectangularH3.Backwards107.all_of_cells": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.official_iff_cells": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.child_iff_cells": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 3.406,
+        "rssKiB": 3232180,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 10.037,
+        "rssKiB": 2846236,
+        "exit": 0
+      },
+      "merkle": "a680dca8b678286d09874b1704213db036d59a78e868549f6a86ff85b26550f8",
+      "localModules": 424,
+      "localSourceBytes": 4209867,
+      "directImports": [
+        "OfficialCore107",
+        "ThirdGapRoute107"
+      ]
+    },
+    "OfficialCore107": {
+      "group": "reverse",
+      "sourceSha": "6ab678e9ce5c8601e0bb7bbc9df381de91152c41e9cf64f8d9f56471c4f58f48",
+      "objectSha": "ae8d1b7e1f0951fc26cb9283f6ef99208debfbf7f95b1feb20ede9fa4ac578a7",
+      "logSha": "d43f48051a7789793e9688a2b96bded010551930323930b1cfbd0949a690bb13",
+      "replaySha": "4b9afbe83eadf5334954d63044b8ac5236975611873805662ead87998cfd310e",
+      "reportedAxioms": {
+        "RectangularH3.Backwards107.all_iff_ends": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.official_iff_ends": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 3.223,
+        "rssKiB": 3056488,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 10.0,
+        "rssKiB": 2679444,
+        "exit": 0
+      },
+      "merkle": "f0ecbf4a23c78926420b970e4a7444081fc22d51a09a6bb85928d954898de062",
+      "localModules": 5,
+      "localSourceBytes": 24957,
+      "directImports": [
+        "Plateau"
+      ]
+    },
+    "Reuse107": {
+      "group": "reverse",
+      "sourceSha": "3a296524ad25fc3d056f05c7387fa27ee42d0938aa1ba04a59b20678e7ba9e00",
+      "objectSha": "d7ee3c904f3db597a122a96ac6bea953d7acc462eef6d3d5d5ac1069aa4a570a",
+      "logSha": "ba9cdd05acab0c92246568a07feb7708a355c3f371824c17c96e1001ced8f03e",
+      "replaySha": "ead525674c45aea2dfc4654af44d9d0d23651a3f34fe4e5b306169dfb1e648d4",
+      "reportedAxioms": {
+        "RectangularH3.Backwards107.afterHit_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.pilot_valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.third_without_pilot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.official_after_pilot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.historical_valid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.strict_after_archive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.Backwards107.child_after_archive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 3.451,
+        "rssKiB": 3230208,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 10.117,
+        "rssKiB": 2849612,
+        "exit": 0
+      },
+      "merkle": "17a476f08da7aa9d7f0cc914ceb8d2d2f4aec8e96272ff8b7d5deff818d1c539",
+      "localModules": 432,
+      "localSourceBytes": 4239934,
+      "directImports": [
+        "Literal107",
+        "ThirdGapInterval484107"
+      ]
+    },
+    "SevenAllGapThree107": {
+      "group": "reverse",
+      "sourceSha": "586af1eb14ed64e619ebae2c519b475dd5ab2855a7b53ee295f858682432400f",
+      "objectSha": "a8ba66f8b1618c7af8cd6e8c97f68404532dd8f606d2741abc8708eb917be63e",
+      "logSha": "9b996318526765e061b7a3e29135f8098e8eb40cfac139356c2b856340740ce0",
+      "replaySha": "c912aa3dcfdcf100a947bf8cf15da89cc2a38c0afb1997f6d83383e6fa25fdd0",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.third_gap_seven_all107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 3.346,
+        "rssKiB": 3164048,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 9.12,
+        "rssKiB": 2781580,
+        "exit": 0
+      },
+      "merkle": "4ec4fd99741f0c70db03e1cca76d05700eb13de268d05c3e57e66b4ac835498b",
+      "localModules": 249,
+      "localSourceBytes": 1021651,
+      "directImports": [
+        "SevenPacketB20W106",
+        "SevenPacketB21W106",
+        "SevenPacketB22W106",
+        "SevenPacketB23W106",
+        "SevenPacketB24W106",
+        "SevenPacketB25W106",
+        "SevenPacketB26W106",
+        "SevenPacketB27W106",
+        "SevenPacketB28W106",
+        "SevenPacketB29W106",
+        "SevenPacketB30W106",
+        "SevenPacketB31W106",
+        "SevenPacketB32W106",
+        "SevenPacketB33W106",
+        "SevenPacketB34W106",
+        "SevenPacketB35W106",
+        "SevenPacketB36W106",
+        "SevenPacketB37W106",
+        "SevenPacketB38W106",
+        "SevenPacketB39W106",
+        "SevenPacketB40W106",
+        "SevenPacketB42W106",
+        "SevenPacketB44W106",
+        "SevenPacketB46W106",
+        "SevenPacketB48W106",
+        "SevenPacketB50W106",
+        "SevenPacketB52W106",
+        "SevenPacketB54W106",
+        "SevenPacketB56W106",
+        "SevenPacketB58W106",
+        "SevenPacketB60W106",
+        "SevenPacketB62W106",
+        "SevenPacketB64W106",
+        "SevenPacketB66W106",
+        "SevenPacketB68W106",
+        "SevenPacketB70W106",
+        "SevenPacketB72W106",
+        "SevenPacketB74W106",
+        "SevenPacketB76W106",
+        "SevenPacketB78W106",
+        "SevenPacketB80W106",
+        "SevenPacketB82W106",
+        "SevenPacketB84W106",
+        "SevenPacketB86W106",
+        "SevenPacketB88W106",
+        "SevenPacketB90W106",
+        "SevenPacketB92W106",
+        "SevenPacketB94W106",
+        "SevenPacketB96W106",
+        "SevenPacketB98W106",
+        "SevenPacketB100W106",
+        "SevenPacketB102W106",
+        "SevenPacketB104W106",
+        "SevenPacketB106W106",
+        "SevenPacketB108W106",
+        "SevenPacketB110W106",
+        "SevenPacketB112W106",
+        "SevenPacketB114W106",
+        "SevenPacketB116W106",
+        "SevenPacketB118W106",
+        "SevenPacketB120W106",
+        "SevenPacketB122W106",
+        "SevenPacketB124W106",
+        "SevenPacketB126W106",
+        "SevenPacketB128W106",
+        "SevenPacketB130W106",
+        "SixEightGapThree104",
+        "ThirdSmallExactGates104",
+        "ThirdDirectFourUnified103"
+      ]
+    },
+    "ThirdGapRoute107": {
+      "group": "reverse",
+      "sourceSha": "eb573c60d8e50399a34c84cf98417ca183a55301ea912056c6d1545226d36b18",
+      "objectSha": "f462d286c578e2af19963b89344a53c8d48c46158ca96151b09ad80a3953af84",
+      "logSha": "0131bd932ff40d687d90f438921c3418bd46039398a7d2f8e8257246a782b01e",
+      "replaySha": "689bb3871f7835e209a41d5aa1e18be8bf5bcd7e0ee477050e1a9626a0260282",
+      "reportedAxioms": {
+        "RectangularH3.EarlyTransport46.third_gap_except_tail107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RectangularH3.EarlyTransport46.third_gap_four_to_eight107": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "build": {
+        "seconds": 3.341,
+        "rssKiB": 3213348,
+        "exit": 0
+      },
+      "replay": {
+        "seconds": 9.543,
+        "rssKiB": 2832776,
+        "exit": 0
+      },
+      "merkle": "e0c0f8bbac63d7e61a3d365d27825ea901bc822154cbe93775479d7d6bf63c1f",
+      "localModules": 421,
+      "localSourceBytes": 4197912,
+      "directImports": [
+        "ThirdGapOnlyFiveSeven106",
+        "ThirdFiveGapComplete106",
+        "SevenAllGapThree107",
+        "ThirdCanonicalFive106"
+      ]
+    }
+  }
+}
