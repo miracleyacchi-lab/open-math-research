@@ -1,0 +1,83 @@
+name: Square H2 cross commutator and two concrete seed pilots
+on:
+  push:
+    branches: [friedland-square-h2-weight-micro-20261215]
+    paths: ['.github/workflows/friedland-square-h2-commutator-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            Friedland/Lean/H2Integration/submission-prep/direct-grid
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Compile and replay the generic theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/commutator"
+          mkdir "$out"
+          dir=candidate/Friedland/Lean/H2Integration/submission-prep/direct-grid
+          cp "$dir"/CrossCommutator*.lean .
+          cp CrossCommutator*.lean "$out/"
+          export LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+          /usr/bin/time -v lake env lean -o CrossCommutator.olean CrossCommutator.lean >"$out/generic-compile.log" 2>&1
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; leanchecker CrossCommutator' >"$out/generic-kernel.log" 2>&1
+          cat > AuditGeneric.lean <<'EOF'
+          import CrossCommutator
+          #print axioms ResearchVerification.Friedland.Submission.CrossCommutator.matrix_cross_kernel
+          EOF
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditGeneric.lean' >"$out/generic-audit.log" 2>&1
+          python3 - "$out/generic-audit.log" <<'PY'
+          import sys,re
+          s=open(sys.argv[1]).read()
+          hits=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(hits)==1 and set(x.strip() for x in hits[0].split(','))<={'propext','Classical.choice','Quot.sound'},s
+          PY
+          sha256sum CrossCommutator.lean CrossCommutator.olean > "$out/generic-hashes.txt"
+      - name: Compile and replay both concrete pilots
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/commutator"
+          export LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+          /usr/bin/time -v lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o CrossCommutatorPilot.olean CrossCommutatorPilot.lean' >"$out/pilot-compile.log" 2>&1
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; leanchecker CrossCommutatorPilot' >"$out/pilot-kernel.log" 2>&1
+          cat > AuditPilot.lean <<'EOF'
+          import CrossCommutatorPilot
+          #print axioms ResearchVerification.Friedland.Submission.CrossCommutator.Pilot8_33_0_1.pilot_kernel
+          #print axioms ResearchVerification.Friedland.Submission.CrossCommutator.Pilot9_70_0_2.pilot_kernel
+          EOF
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditPilot.lean' >"$out/pilot-audit.log" 2>&1
+          python3 - "$out/pilot-audit.log" <<'PY'
+          import sys,re
+          s=open(sys.argv[1]).read()
+          hits=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(hits)==2 and all(set(x.strip() for x in h.split(','))<={'propext','Classical.choice','Quot.sound'} for h in hits),s
+          PY
+          sha256sum CrossCommutatorPilot.lean CrossCommutatorPilot.olean > "$out/pilot-hashes.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-commutator-pilots
+          path: ${{ runner.temp }}/commutator/
+          retention-days: 30
+          if-no-files-found: warn
