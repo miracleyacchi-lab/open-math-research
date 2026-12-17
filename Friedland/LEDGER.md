@@ -6275,3 +6275,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: actual nodal factors, divided columns, and SECTOR local rank
 
 [Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-NodalAndLocalRank/README.md). M: saturated actual nodal factors and the matched-minor bound on the *joint* rank loss; same-configuration divided columns with no spill and both G52B local ranks needed by SECTOR; audited near-diagonal rounding and short-gap handoff. O: retain the distinct short-gap single-donor inputs and earlier contact/other-axis dependencies as explicitly listed. No numerical rank sampling, Lean work, official submission, or all-H3 standalone claim.
+
+
+### Rectangular H3: the proof budget traced back from the official conclusion
+
+[Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-BackwardLedger/README.md). M: common genuine quotient and strict constant-R endpoints, audit of the three proof slices, actual PACKETS31 charged relation lift, FOLDED quotient completion, and short-diagonal two-slot split via actual quotients. C: integer finite partition and charge counts are not rank computations. O: retained cited inputs (notably SPLIT_LADDER receiver, FOLDED exclusions and unsplit G51/G52A) are named; no standalone all-H3 proof, Lean or official submission is claimed.

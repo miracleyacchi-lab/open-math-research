@@ -21,3 +21,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 - **Follow-up:** [Exterior marks and FIRST_1000](../PaperProofFromH3-ExteriorAndFirst1000/README.md) tracks the genuine exterior rank and the ratio, nodal and near-diagonal exits with exact remaining inputs.
 
 - **Follow-up:** [Actual nodal factors, divided columns and local rank](../PaperProofFromH3-NodalAndLocalRank/README.md) expands the two main inherited constructions and the small-gap handoff.
+
+- **Reverse ledger and work split:** [Required leaves from the literal official proposition](../PaperProofFromH3-BackwardLedger/README.md), including common pair geometry, constant-rank endpoints, and PACKETS31/FOLDED/short-diagonal work.
