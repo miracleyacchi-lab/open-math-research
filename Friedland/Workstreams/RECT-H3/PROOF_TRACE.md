@@ -1256,3 +1256,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave71: SIX common spectral guard and eigenbasis extraction
 
 [Lean sources and logs](2026-12-17/LeanWave71/README.md). A single verified polynomial imposes invertibility and all four separability tests, is nonzero at the triangular seed, and yields the exact four relative eigenbases when the characteristic polynomials split. The complex algebraic-closure adapter and geometric integration remain open.
+
+
+### LeanWave72: SIX complex eigenbases and actual guarded kernel
+
+[Lean sources and logs](2026-12-17/LeanWave72/README.md). The verified complex splitting adapter discharges the previous Splits input. On the same actual row pencil a nonzero guard supplies all bases and gives a surjective sewn quotient with pure-generated kernel. Global record density and contact exclusion remain open.
