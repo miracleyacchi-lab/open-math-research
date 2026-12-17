@@ -1306,3 +1306,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave81: moving incidence charts and physical column selection
 
 [Lean sources and logs](2026-12-17/LeanWave81/README.md). Checked: PaperNestedGraphCoeff81, PaperLocalizedPivot81, PaperPivotIncidence81, PaperSelectPivot81, PaperCellPivots81, PaperCommonDenom81, PaperJointCellChart81, PaperFiniteIncidence81, CenteredFullProjection81, PaperOwnerPoly81, WideBridgeSupport81, EarlySkeletonHall57. No new full domain or official H3 proof is claimed.
+
+
+### LeanWave82: exact SIX parameter count and independence criteria
+
+[Lean sources and logs](2026-12-17/LeanWave82/README.md). Checked: PaperSixFreeCount82, PaperChartIndependent82, PaperSixMovementBudget82, PaperRelativeChart82, PaperDerivationChain82, PaperGradientDegree82, PaperJacobianIndependent82, PaperJacobianMinor82, CenteredPacketOutput82, PaperSharedOwner82, WideOldRank82, OuterNearReceiverClear56. No new full domain or official H3 proof is claimed.
