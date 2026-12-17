@@ -1512,3 +1512,13 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 
 [Proof boundaries, code and verification receipts](2026-12-17/LeanWave108GeometryTail/README.md). PROJECTIVE_RECORD section 4: composed the fixed numeric (P) or the three-cut criterion with the exact shared-configuration descent; checked E-dimensional genuine record density. HIGHER and the resulting GridSpan remain open.
 Also checked the two local scaling directions in the genuine FORTYEIGHT Hessian radical; the global contact exclusion is not claimed.
+
+
+### Long rectangular H3: checked geometric bridges and routing
+
+[Proof boundaries, code and verification receipts](2026-12-17/LeanWave108Final/README.md). FORTYEIGHT: verified the exact two-dimensional scaling kernel using the transversality output, and survival of genuine nonstationary directions. Existence of those directions and global contact bounds remain separate.
+CENTERED: the ordered-paper-packet selector also produces actual signed Charge and safe Correction objects; whole-plan assembly is still open.
+Recovered the original binary (9,9,19) witness by its fixed SHA and removed that actual callback obligation without replacing the witness or claiming Wing as a whole.
+The three selected historical Wing roots also replay through to critical GridSpan: (19,22,42), (20,20,41), (24,24,49).
+All four fixed joint examples now connect to the disjoint negative callback and exact backwards route, with actual critical plateau-end hypotheses checked.
+Verified the simultaneous true PROJECTIVE_RECORD two-arm tangent readout on the same genuine quotient with shared cells. HIGHER and whole H3 are not closed.
