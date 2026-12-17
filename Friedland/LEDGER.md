@@ -6375,3 +6375,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: actual contact incidence and mask decoder
 
 [Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-ActualIncidenceAndMaskDecoder/README.md). Record formal verification of actual-contact incidence bridges and arithmetic-to-geometric mask decoding. Conditions generating the generic mixed witness and universal profiles remain separate. No complete H3 proof or submission is claimed.
+
+
+### Rectangular H3: field audit and true-contact sections
+
+[Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-FieldAuditAndSections/README.md). The literal 13 fields remain at 3 independently verified unconditional archives and 10 open. New formal work strengthens the same-mark mixed contact width, the nonfull PROJECTIVE link and exact CENTERED mask decoding; it is not an all-format proof or an official submission.

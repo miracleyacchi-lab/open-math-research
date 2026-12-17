@@ -1,0 +1,5 @@
+'RectangularH3.FortyEight.Mixed.mixedStabilizer141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Mixed.trueLocalSection_invariant141' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o ActualMixedInvariantSections141.olean ActualMixedInvariantSections141.lean exit= 0 rss_kB= 3128032 elapsed_seconds= 3.678
