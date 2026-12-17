@@ -1,0 +1,11 @@
+'RectangularH3.FortyEight.Fourier.Main.ordinary_eval_nonowner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.assembledColumn_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.assembled_owners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.assembled_owners_coefficients_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o MainAssembly129.olean MainAssembly129.lean exit= 0 rss_kB= 1980572 elapsed_seconds= 2.832

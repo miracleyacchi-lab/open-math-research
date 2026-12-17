@@ -1,0 +1,4 @@
+MemAvailable before lean: 7556688 KiB
+lean -j1 -M3350 -DwarningAsError=true -o FourierLiteralAllocation129.olean FourierLiteralAllocation129.lean: code=0 time_s=2.833 maxrss_kib=3056848
+MemAvailable before leanchecker: 7470888 KiB
+leanchecker -v FourierLiteralAllocation129: code=0 time_s=2.778 maxrss_kib=2647432

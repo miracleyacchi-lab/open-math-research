@@ -1,0 +1,10 @@
+'RectangularH3.FortyEight.Fourier.Main.physicalColumn_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.physicalColumn_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.recover_physical_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o MainPivot129.olean MainPivot129.lean exit= 0 rss_kB= 1918876 elapsed_seconds= 1.968

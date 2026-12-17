@@ -43,3 +43,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 [Leanの分担実装・検証の続き](../PaperProofFromH3-LeanRound127/README.md)を追加。歴史的な狭幅3欄統合のログを再確認し、今の残余の塗り分けと接続する。
 
 [FOURIER一項目の紙面補題図](../PaperProofFromH3-FourierAtomic/README.md)を追加。容量と実純第二腕の単射の間を、二つの円錐構成・巡回消去・一つの標点配置に集める操作へ分解した。
+
+[FOURIERをLeanで検証した部分](../PaperProofFromH3-FourierLean/README.md)。一バッチの物理標点全体から非零小行列式を供給する残りを分離。

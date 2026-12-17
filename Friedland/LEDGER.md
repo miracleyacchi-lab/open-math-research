@@ -6330,3 +6330,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: atomic paper proof of jointly coded real pair arms
 
 [Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-FourierAtomic/README.md). One atomic paper item: jointly coded actual second arms, from finite one-batch constructions through the two conic charts, cyclic exact elimination, no virtual arms in the output, common nonzero polynomial on physical marks, and the pre-existing Lean stationary handoff. Scope excludes full mixed/contact H3 and does not claim new Lean verification.
+
+
+### Rectangular H3: checked formalization components of the stationary Fourier item
+
+[Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-FourierLean/README.md). Checked Lean components for the atomic stationary-Fourier plan: conic owner charts, exact cyclic Fourier reduction and zero solution, literal augmented columns to quotient injectivity, and genuine conditional global/defect handoffs. The universal actual one-batch rank witness is still absent; no native certificate, full H3, or official checker claim.

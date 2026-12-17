@@ -1,0 +1,10 @@
+'RectangularH3.FortyEight.Fourier.Main.shared_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.map_conicB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.map_conicA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.map_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.owners_in_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.columnMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.Fourier.Main.owners_coefficients_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o MainConic129.olean MainConic129.lean exit= 0 rss_kB= 1927080 elapsed_seconds= 2.471

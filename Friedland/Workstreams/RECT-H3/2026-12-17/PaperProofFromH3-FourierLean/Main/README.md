@@ -1,0 +1,12 @@
+# Checked Lean parts of the main conic stationary Fourier batch
+
+The frozen paper input is the main branch of d6821a71 STATIONARY_FOURIER, as decomposed in the main conic paper packet. Lean uses the pinned v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 environment. Compile and independent replay use the shared lock, one Lean thread, memory bound, and warnings as errors.
+
+- MainConic129: explicit Fin 5 realizations share B(0)=A(1); an actual complex-linear column map satisfies both conic formulas and the infinity formula, is onto by an explicit section, and kills the two independent owners.
+- MainPivot129: actual physical column sums with base coordinate codes, extra codes and the physical infinity radial. The zero equation is equivalent to the base pivot plus the exact residual equation. Recovery of true coefficients uses zero owner masks; no virtual column is declared physical.
+- MainRecurrence129: divide off the shared nonzero infinity scaling to get the two precise pre-Fourier equations; recover all true column coefficients once the normalized extra coefficients vanish.
+- MainChart129: using the checked transform import StationaryFourierPhysical129, takes the literal projected conic equations with the physical source mask and original radial Fourier codes to the precise two-frequency cyclic coefficient equations, preserving the inverse syntheses for coefficient recovery.
+- MainAssembly129: add the genuine ordinary two-spaces and the unused direct summand; the simultaneous column map is onto, kills every owner, and the full list of prospective owners is independent.
+- MainRadialCount129: the strict nonintegral width gives 0<d<b; the number (a−q−1)b+d of physical radial vectors plus the ceiling of tb/e equals ab, so at least r radials can be retained. This proves the count, not independence by counting.
+
+This packet is not a proof of global stationary-arm injectivity. In particular the isolated physical columns must still be built from the full exact list of rank-one marked pairs: choose finite ownership placements, extend owner lists to the actual column-kernel bases, include the true Fourier radial copies, prove the raw full-rank minor through projection and pruning, and then use common pair/code opens and block concatenation. The integral s=0 construction and the smaller-first-dimension conic variant do not follow from the displayed main model.
