@@ -12,4 +12,7 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 - [2026-12-17 reduced gap and factor transport](Research/2026-12-17-gap-transport/PROOF.md): effective bounded-gap algorithm, cubic prime-power exclusion and parameter transport; [checks](Research/2026-12-17-gap-transport/verify.py).
 - [2026-12-17 transport matrix and common-quotient bounds](Research/2026-12-17-transport-matrix/PROOF.md): exact transport, bounded E and D, prime-quotient exclusion; [E check](Research/2026-12-17-transport-matrix/verify.py), [D check](Research/2026-12-17-transport-matrix/check_D.py).
 
+- [Common real-quadratic unit rigidity](Research/2026-12-17-common-unit-rigidity/PROOF.md): unconditional exclusion of equal real quadratic fields.
+- [Uniform index and parameter-gap bounds](Research/2026-12-17-uniform-index-gap/PROOF.md): explicit polylogarithmic index cap for q>=5, near-diagonal finiteness, effective q=4 bound.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
