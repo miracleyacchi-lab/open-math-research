@@ -1,0 +1,84 @@
+name: Square H2 actual residue configuration bridge
+on:
+  push:
+    branches: [friedland-square-h2-weight-micro-20261215]
+    paths: ['.github/workflows/friedland-square-h2-actual-grid-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            Friedland/Lean/H2Integration/submission-prep/direct-grid
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Prepare pinned source from unchanged checker artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_API_URL" = https://api.github.com
+          out="$RUNNER_TEMP/actual-grid"
+          mkdir "$out"
+          curl --fail --silent --show-error --location --retry 2 --retry-delay 5 --max-time 300 \
+            --max-filesize 16777216 -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            --output "$RUNNER_TEMP/official-width.zip" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16824321671/zip"
+          dir=candidate/Friedland/Lean/H2Integration/submission-prep/direct-grid
+          python3 -B "$dir/prepare_core_geometry.py" "$RUNNER_TEMP/official-width.zip" CoreGeometry.lean
+          cp "$dir"/{DirectModularGrid,CrossCommutator,CrossIndex,ActualGrid}.lean .
+          printf '%s\n' 'b78e8ea08bb1742da1ab0e678491c1c980f5938f2bf5a2afe38fa0ad2ded307a  DirectModularGrid.lean' \
+            '5d46d9e8eeb88f50cd3b993d896c79ef7aa6ccc610727cb9f5b3076e7d520de1  CrossCommutator.lean' | sha256sum -c -
+          cp {CoreGeometry,DirectModularGrid,CrossCommutator,CrossIndex,ActualGrid}.lean "$out/"
+      - name: Compile exact bridge dependencies and new modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+          out="$RUNNER_TEMP/actual-grid"
+          for n in DirectModularGrid CrossCommutator CrossIndex CoreGeometry ActualGrid; do
+            /usr/bin/time -v lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o "$1.olean" "$1.lean"' _ "$n" >"$out/$n-compile.log" 2>&1
+            lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; leanchecker "$1"' _ "$n" >"$out/$n-kernel.log" 2>&1
+            sha256sum "$n.lean" "$n.olean" >>"$out/hashes.txt"
+          done
+          cat > AuditActualGrid.lean <<'EOF'
+          import ActualGrid
+          #print axioms ResearchVerification.Friedland.Submission.CrossCommutator.indexed_kernel
+          #print axioms ResearchVerification.Friedland.SquareH2.LiteralParameterGlue.indexed_to_original
+          #print axioms ResearchVerification.Friedland.SquareH2.LiteralParameterGlue.bounded_of_residue
+          EOF
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditActualGrid.lean' >"$out/audit.log" 2>&1
+          python3 - "$out/audit.log" <<'PY'
+          import sys,re
+          s=open(sys.argv[1]).read()
+          hits=re.findall(r'depends on axioms: \[([^\]]*)\]',s)
+          assert len(hits)==3 and all(set(x.strip() for x in h.split(','))<={'propext','Classical.choice','Quot.sound'} for h in hits),s
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-actual-grid-bridge
+          path: ${{ runner.temp }}/actual-grid/
+          retention-days: 30
+          if-no-files-found: warn
