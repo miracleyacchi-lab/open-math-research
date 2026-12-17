@@ -35,4 +35,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Cross-discriminant square-class exclusions](Research/2026-12-17-cross-discriminant-exclusion/PROOF.md): unconditional exclusion of q(p-4) square and p(q-4) square (latter for q>=5), arbitrary indices and prime support, integer-gap argument and complete finite cubic checks; [code](Research/2026-12-17-cross-discriminant-exclusion/verify.py), [actual log](Research/2026-12-17-cross-discriminant-exclusion/run.log). Not a complete conjecture proof or Lean certification.
 
+- [Shifted square-class tensor determinant](Research/2026-12-17-shift-squareclass-norm/PROOF.md): cross-research audit, integer Kronecker determinant, bound N<11664*p^12*q^9/d^8 when (p-4)(q-4) is square, exact exclusion of i>=11 in that branch; [index caps for 7<=i<=10](Research/2026-12-17-shift-squareclass-norm/ADDENDUM.md), [executed verification](Research/2026-12-17-shift-squareclass-norm/verify.py), [log](Research/2026-12-17-shift-squareclass-norm/run.log). No full proof, direct arithmetic-tensor comparison application or Lean certification.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
