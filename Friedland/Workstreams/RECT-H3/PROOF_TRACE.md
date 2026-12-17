@@ -1466,3 +1466,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave105SixAxis third-gap first axis six completed
 
 [Checked a=6 for every width](2026-12-17/LeanWave105SixAxis/README.md). The actual GridSpan theorem now covers a=6, every b≥6, c=a+b+1, using all fifteen new pure-packet certificates. 3/13 full fields; 76 planned bundles remain.
+
+
+### LeanWave106 third-gap small axes and canonical construction
+
+[Checked proofs and open conditions](2026-12-17/LeanWave106/README.md). Third-gap canonical positive through t=4; structural nonoverlap; a=6 integrated; 256 more finite masks (891/7995) checked. 3/13 full fields; 76 planned bundles remain.
