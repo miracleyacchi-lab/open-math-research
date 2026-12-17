@@ -1,0 +1,14 @@
+# RECT-H3: remaining Lean work and acceptance gates
+
+Baseline: verified branch commit `7ed825497704c9dcf0dab2db8b15e0b01d1f7ee2`, Wave83. The 13 exact fields of the paper adapter were checked against its literal source, not inferred from wave names. See FIELD_AUDIT.log. PaperRoute50 pins exact-signature source and proof evidence for only three fields; the existing narrow middle wrapper is `MiddleFinal28` with `official_iff_without_narrow_middle28`. The archived clean kernel log for that wrapper was inspected, not rerun in this round.
+
+| Lane | Exact coverage gate | Working endpoint and outstanding connection |
+| --- | --- | --- |
+| 1. Small first axes | `firstAxes` (open) | Reuse the whole four-row domain and checked short strip. In SIX, identify the coordinate matrix with the actual fixed-mark Gale map; choose a rank-maximal pivot chart, realize supported derivatives, prove the Grassmannian movement bound, and combine with the nodal/seam inequalities. Complete inherited FIVE and 7–12 cases not already covered. |
+| 2. Early/common | `early` (open) | Actual adjacent sender pairs can be matched, and prefix/suffix labels can be merged. Complete the remaining recipient/slot construction and prove full tangent rank for every early branch beyond the checked strips. |
+| 3. Middle proof integration | `smallLower`, `smallUpper34`, `smallUpper35` (exact extracts verified) | Preserve these three, confirm their import compatibility at integration, and assist with the complement. In MARKED, independent radial columns alone are not enough; add true tangent columns to the same determinant on the shared physical variables. |
+| 4. Width and deficit | `smallWide`, `smallDeficit`, `outer` (open) | Reuse the strict `E≤L+6` theorem and exact width subfamilies. Prove each remaining owner/receiver quotient restriction actual and onto after correcting moving-owner terms. |
+| 5. First axis 25–47 geometry | `braid`, `projective`, `centered`, `upper47` (open) | Actual centered blocks and their row projections are being composed; the per-block generation and braid/projective/upper witnesses must still be supplied. |
+| 6. First axis ≥48 | `largeFirst` (open) | Reuse FORTYEIGHT's actual shared-label coordinate maps and local rank bounds. Close the residual HALL_WINDOW and negative-budget incidence branches, verifying the normalized bridge, owner independence, and physical labels. |
+
+At the integration gate produce an inhabitant of all 13 fields with no local premises left, or replace the adapter by an independently complete proof of the same literal proposition. Maintain strict upper bound, critical rank, integer grid `D=2abc+1`, and witness quantifier order. The paper's inclusive endpoint is separate. Separate clean pinned Lean and full dependency kernel replay, permitted-axiom audit, and the official checker/packaging from local compile/axiom logs. This table records blockers, not a percentage of completed work.

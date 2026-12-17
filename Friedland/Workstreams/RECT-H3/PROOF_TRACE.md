@@ -1316,3 +1316,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave83: genuine kernel arcs and exact support rank accounting
 
 [Lean sources and logs](2026-12-17/LeanWave83/README.md). Checked: PaperJetMatrix83, PaperPivotArc83, PaperFullKernelArc83, PaperRangeProjection83, PaperSchurConstantRank83, PaperSchurOnArc83, PaperInitialKernelSection83, PaperSupportEval83, PaperFixedSupport83, PaperGaleCoefficient83, PaperGaleLiftRank83, PaperExactGaleRank83, CenteredBlockSupport83, OuterNearReceiverPivots57, EarlyPairDegree59, EarlyPairPaper59, WideOldColumns83. No new full domain or official H3 proof is claimed.
+
+
+### LeanWave84: remaining field audit and actual Gale coordinate bridge
+
+[Lean sources and logs](2026-12-17/LeanWave84/README.md). Checked: PaperGaleAmbient84, PaperGaleMaxRank84, PaperGaleFlatten84, PaperGaleCoordinateRank84, PaperAffineGaleJet84, CenteredBlockSpan84, OuterNearReceiverProbe58, WideOldPoly84. No new full domain or official H3 proof is claimed.
