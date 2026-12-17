@@ -1341,3 +1341,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave87 exact long-deficit split and physical charts
 
 [Scope audit and evidence](2026-12-17/LeanWave87/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: SmallDeficit87, EarlyLeafPaper61, WideOldRight85, PaperReassembleArc87, PaperProjectedDerivative87, EarlySkeletonComplete64, PaperArcNormalize87, PaperProjectionDominance87, PaperArcGuard87, CenteredOrdinary94, SmallWideProfile64. No official H3 checker result.
+
+
+### LeanWave88 joint incidence and checked physical kernels
+
+[Scope audit and evidence](2026-12-17/LeanWave88/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperFibreSpecialize88, PaperFiniteFibre88, PaperFibreChartBound88, PaperSixFlagAccount88, PaperSixIncidenceTerminal88, SecondCore88, SecondCoreMany88, SecondCoreRankOne88, EarlyLegalPath65, EarlyResiduePath47, EarlyPhysicalResidue66, CenteredMixed96, SmallWideProfile65, WideOldNonEnd85, WideOrdinaryLabels88. No official H3 checker result.
