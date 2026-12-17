@@ -29,4 +29,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Two-sided uniform prime-power complement bound](Research/2026-12-17-smaller-complement-uniform/PROOF.md): arbitrary-parameter polynomial bound on n+1 in either cofactor complement, complete smaller-complement exclusion through 9, exact unrestricted quadratic reformulation; [executed verification](Research/2026-12-17-smaller-complement-uniform/verify.py). The M=11 run was incomplete.
 
+- [Four-prime complete exclusion and cross-transport bounds](Research/2026-12-17-four-prime-complete/PROOF.md): paper proof excluding all collisions with at most four distinct odd primes in n+1, using the earlier paper reductions and independently rerun finite dependencies; arbitrary-index cross-transport identities and effective bounds for i>=3. [Executed verification](Research/2026-12-17-four-prime-complete/verify.py). No Lean certification or full conjecture proof.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
