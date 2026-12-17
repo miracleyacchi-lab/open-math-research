@@ -1291,3 +1291,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave78: SIX chart and linear support count, including MARKED common open
 
 [Lean sources and compiler logs](2026-12-17/LeanWave78/README.md). Verified seven modules covering pivot-chart uniqueness, preimage and support rank-nullity, early slot load, common injectivity given local witnesses, labeled matrix projection, and the actual linear-near graph quotient. Varying-family bounds, paper-specific witnesses, and official H3 remain open.
+
+
+### LeanWave79: FORTYEIGHT moving-open split and MARKED witness
+
+[Lean sources and logs](2026-12-17/LeanWave79/README.md). WideJoin78: Lean checked; WideOpen78: Lean checked; WideRaw78: Lean checked; PaperOppositeRectangle79: Lean checked. None of these components by itself establishes the actual schedule, global tangent rank, or official H3.
