@@ -6069,3 +6069,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave95Addendum ordered receiver intervals and quotient velocity
 
 [Proof scope, checked sources and receipts](Workstreams/RECT-H3/2026-12-17/LeanWave95Addendum/README.md). 3 of 13 fields complete; no new complete field. New guarded compiler passes: EarlyPaidTargetInterval95, PaperGaleQuotientRank95, SecondJointDensity96. No official H3 checker acceptance. This addendum follows the Wave95 checkpoint.
+
+
+### LeanWave95Bridge injective consecutive targets and exact physical tangent rank
+
+[Proof scope, checked sources and receipts](Workstreams/RECT-H3/2026-12-17/LeanWave95Bridge/README.md). 3 of 13 fields complete; no new complete field. New guarded compiler passes: EarlyPaidTargetInjective95, PaperGalePhysicalMotion95. No official H3 checker acceptance. This addendum follows the Wave95 checkpoint.
