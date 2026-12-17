@@ -13,3 +13,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 - **M+C:** [BRAID_WINDOW](MiddleAxes/BRAID-COMMON.ja.md) and [UPPER47](MiddleAxes/UPPER47-COMMON.ja.md) now have explicit common-configuration arguments. The archived integer-cover and residual exact-check logs match on replay. Prior e.g. CUBEROOT, CONCENTRATION and INTEGER_CONTACT theorems are retained as pinned inputs rather than silently inferred from a count.
 
 - **M:** [Uniform submersion check](Main/SUBMERSION-CHECK.ja.md) proves the SIXTYFIVE supplementary differential test even when the full-spark coefficients are correlated with the actual marked pairs.
+
+- **M+C:** [First-axis 65 and above handoff](LargeHandoff/HANDOFF.md) identifies the actual balanced graph and compressed Hessian connections, with 695 / 792 / 646 replayed boxes in the three bounded-axis ranges. It marks the inherited width/exterior geometry and FIRST_1000 long-ratio proof explicitly.
