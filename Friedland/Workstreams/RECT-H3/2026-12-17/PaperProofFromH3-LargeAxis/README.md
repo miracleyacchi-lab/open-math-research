@@ -35,3 +35,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 [Odd FOUR and the FIVE width seams](../PaperProofFromH3-FourFive/README.md) supplies the missing square-pencil edge case, the exact wide FIVE overlap, and the narrow FIVE archival citation with only its live endpoint witnesses.
 
 [全13行の定理レベルの統合本文](../PaperProofFromH3-Integrated/Main/PROOF.ja.md)を追加。旧証明からの6節を共通の格子証明に接続し、継承・再検証・残存事項を区別する。
+
+[オフライン版の再生成手順と出力ハッシュ](../PaperProofFromH3-OfflineBundle/README.md)を追加。配布物のHTMLでは同一文書内の付録に移動できる。

@@ -1627,3 +1627,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: the thirteen strict H3 branches connected to one literal theorem
 
 [Paper and exact-comparison receipts](2026-12-17/PaperProofFromH3-Integrated/README.md). Six paper sections assemble the inherited strict-domain proofs in 13 disjoint branches into the same literal marks-first H3 statement. Fixed theorem assumptions, modular and scalar replays, citation repairs, and inherited limitations are explicit. Prior audit §§18–19 math rendering repaired without changing claims. No new Lean or official checker.
+
+
+### Rectangular H3: single-file offline reader and replay bundle
+
+[Paper and exact-comparison receipts](2026-12-17/PaperProofFromH3-OfflineBundle/README.md). The offline reader embeds the existing 13-branch proof, its fixed source appendices and internal references; the companion archive contains source versions, scripts and receipts. HTML internal targets and archive hashes are checked. This is a publication integration, not an independent mathematical reproof or a Lean/checker run.
