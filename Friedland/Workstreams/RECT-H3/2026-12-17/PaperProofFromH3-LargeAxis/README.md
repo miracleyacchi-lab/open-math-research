@@ -31,3 +31,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 - **Low defect and small first axes:** [THIRD/BAND, graph quotient and four-row tail](../PaperProofFromH3-ThirdAndSmallAxes/README.md); distinguishes the exact part of THIRD called directly by the official master row.
 
 [Actual live seams](../PaperProofFromH3-ActualSeams/README.md): removes the three dense certificates from the active FIVE seam, derives opposite odd-FOUR tests on the same paired stratum, and connects the short-axis and wide THIRD/POLES compressed calculations to real tangent witnesses.
+
+[Odd FOUR and the FIVE width seams](../PaperProofFromH3-FourFive/README.md) supplies the missing square-pencil edge case, the exact wide FIVE overlap, and the narrow FIVE archival citation with only its live endpoint witnesses.

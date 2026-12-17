@@ -6300,3 +6300,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: live FIVE and genuine short, odd-four and third-width handoffs
 
 [Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-ActualSeams/README.md). Live FIVE excludes its three dense endpoints (all (c=L+3)); the 26 actual chain endpoints replay byte-identically. Supplement: same-stratum odd FOUR and genuine HIGHER/POLES kernels with exact scalar gates; short-third first-order lift, ten replays and 39 audited starts. Fixed dependencies and unresolved standalone portions explicit; Lean remains paused.
+
+
+### Rectangular H3: odd FOUR balanced and FIVE width handoffs
+
+[Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-FourFive/README.md). Actual odd FOUR balanced rank uses a square-pencil construction in the weak-budget D=0 case; companion paired branch remains cited. Wide FIVE has exact analytic overlap and actual normalized repeat rows/common receiver ranks. Narrow FIVE corrects an omitted reference and certifies 126 actual fixed-rank endpoints instead of 148 format-specific records; the separate small deficit seam is retained. No Lean or official submission.
