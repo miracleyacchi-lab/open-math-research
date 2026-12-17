@@ -10,3 +10,5 @@
 | Reusable short-diagonal local rank | [At most two split slots](Short/SPLIT-TWO-SLOTS.md) | Common actual quotient with square and odd first-gap endpoint cases | Non-square unsplit G51/G52A, not replaceable by existing SECTOR G52B |
 
 The global endpoint formulas and shared genuine pair quotient are proved in the common note. The finite endpoint and charge replays are checks of exact input sets, not reconstructions of numerical tensor rank. No all-H3 independent completion, Lean formalization or acceptance.
+
+**PACKETS31 follow-through.** [Actual common receivers](Receivers/PACKET-RECEIVERS.ja.md) reconstructs ordinary ladders, slot completion and the common raw configuration. Together with the charged lift and the fixed decoder, this connects the 31 specified keys to literal rank on the actual marks. The rest of LOWER and other first-axis branches remain separate.
