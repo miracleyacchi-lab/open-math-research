@@ -6386,3 +6386,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 
 [Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-TrueIncidence/README.md). Lean and independent kernel replay verified the true mixed packet selection and uniform incidence exit, and the actual stopped-marker rank-one realization and annihilation. The 3/13 unconditional field count is unchanged; full-only radical generation and the projective all-rank contradiction remain open.
 The original-label CENTERED histogram now connects directly to GridSpan; full-domain acceptance of the guards remains open.
+
+
+### Rectangular H3: actual Hessian and projective gates
+
+[Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-ActualGates/README.md). Lean verified the mixed packet construction from the actual Hessian, genuine-motion stopped gates in the projective quotient, and a common nonzero SIX_ONE perturbation. Universal Hessian lower bounds, higher fixed-record rank comparison, and the final block-bank lift remain. Three of thirteen fields are unconditionally checked.
