@@ -5944,3 +5944,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave72: SIX complex eigenbases and actual guarded kernel
 
 [Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave72/README.md). The verified complex splitting adapter discharges the previous Splits input. On the same actual row pencil a nonzero guard supplies all bases and gives a surjective sewn quotient with pure-generated kernel. Global record density and contact exclusion remain open.
+
+
+### LeanWave73: SIX joint nonzero record with full pure kernel
+
+[Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave73/README.md). One actual perturbation parameter preserves any given nonzero polynomial test on the fixed-chart joint core records while providing an onto sewn quotient with pure-generated kernel. Normalization to the original marked incidence and contact exclusion remain open.

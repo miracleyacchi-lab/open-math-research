@@ -1,0 +1,5 @@
+# RECT-H3: nonzero joint core record with whole pure kernel on the same chart
+
+For fixed admissible marked scalar data and spanning interpolation subspaces, the actual weighted core record is an affine function along the line from zero increments to the interpolated increments. A product test gives one parameter at which the record polynomial and the common spectral guard are both nonzero. The explicit triangular seed supplies the nonzero origin of that guard. On the same parameter the final theorem supplies the onto sewn quotient, the pure-generated full kernel, and the free complement outputs.
+
+The exact scalar input, common projection, head agreement, spanning interpolation subspaces, and independence of a seed for the twenty core vectors are explicit. This does not assert normalization and joint genericity in the original contact incidence problem, its final exclusion inequality, or official H3. Replay using the same pinned dependency overlay as LeanWave72; standard-axiom ordinary Lean, warnings as errors.
