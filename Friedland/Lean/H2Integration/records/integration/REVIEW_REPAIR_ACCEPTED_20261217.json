@@ -1,0 +1,45 @@
+{
+  "run_url": "https://github.com/miracleyacchi-lab/open-math-research/actions/runs/50019535235",
+  "artifact_id": 17099022466,
+  "artifact_sha256": "988fc29b93fddbaada6a9fba36d820e461933d0711c736d9cc9f32b811715601",
+  "verification": "Run success; ZIP and individual phase source/object/log hashes independently matched; OMA guard: ok; only standard axioms.",
+  "receipt": {
+    "scope": "research endpoint only; not official submission or merge",
+    "prior_artifact_sha256": "e9b25f6f749a6e0ebbd96a94526f324637dec8d6ef3e9bbeb35b5d278b507e7f",
+    "prior_cases": 61,
+    "prior_exact_dag_modules": 15031,
+    "old_review_sha256": "0b3cc8217b3b4574f2879272d92c124ab827620e0300ea8d3592a82a209b0fb8",
+    "new_review_sha256": "cf9c2ef1cc5e043c8dceeecece02f3835c562752a8650b62ba4ad50efe16c1a2",
+    "fresh_kernel_accepted": true,
+    "reused_olean_count": 15031,
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "flags": [
+      "-j1",
+      "-DElab.async=false",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "-DwarningAsError=true"
+    ],
+    "memory_cap_gib": 9,
+    "compile": {
+      "returncode": 0,
+      "seconds": 9.221,
+      "sha256": "fbc1d945fb32b90b145c33f34b0bdbda6bd8ca6066a053bdcc7ad95be0e6aaf1",
+      "maxrss_kib": 8390220,
+      "resources_sha256": "df855f065a169b894f491963c844049772367c6fca3de3215cb23a0d0e2fa7ef"
+    },
+    "audit": {
+      "returncode": 0,
+      "seconds": 0.024,
+      "sha256": "66cd7a1aa487797fcd802268a8408217563c4fbc58cc1c292a6ae093906b2dc3"
+    },
+    "kernel": {
+      "returncode": 0,
+      "seconds": 11.285,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxrss_kib": 7847048,
+      "resources_sha256": "6cd0476bbc7cf676d1ff6af3e7dddf356a09684b4684e5be4b590e8730eab6fb"
+    },
+    "new_review_olean_sha256": "ed4ecda9d49c8f8c340541e976c476ec3ea52fdb886bd32b3afe84c3a5368601"
+  }
+}
