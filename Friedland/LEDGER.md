@@ -5914,3 +5914,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave66: SIX joint core interpolation and kernel lift
 
 [Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave66/README.md). Verified the simultaneous V0 interpolation on twenty independent core vectors with one shared first-two-row increment, and the kernel decomposition after sewing. Instantiating the common projection P and full geometric hypotheses remains open.
+
+
+### LeanWave67: SIX joint core record density
+
+[Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave67/README.md). Verified that both outputs of the same six row maps form a dense joint record on independent core vectors. Also verified the 26 independent pure-product lifts to the sewn kernel. The spectral and image-rank conditions and the full contact argument remain open.

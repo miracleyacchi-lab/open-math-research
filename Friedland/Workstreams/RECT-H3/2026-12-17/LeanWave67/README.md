@@ -1,0 +1,5 @@
+# RECT-H3: joint core record density for the six-row seam
+
+A common onto map P, nonzero scalar weights and a single independent seed provide rational lines testing every direction in the weighted P-record. A coordinate determinant excludes every bad parameter where the 20 vectors would lose independence. On those same vectors, the verified Wave66 interpolation prescribes the other coordinate of the core record. Thus the literal six-row core maps jointly avoid any nonzero multivariate polynomial in both output coordinates, not just independently for each coordinate. The first two rows retain agreement on ker(P), and each other row remains in its prescribed image subspace under the specified inclusions.
+
+The sewn module lifts the six marked and twenty moving products into the split core plus scalar space as genuine independent pure products in the same kernel, and freely assigns the ten complement values. Here P and the spanning subspaces are input, and spectral and image-rank openings and lifting to full H3 are not claimed. This is standard-axiom Lean module compilation, not official checker acceptance.
