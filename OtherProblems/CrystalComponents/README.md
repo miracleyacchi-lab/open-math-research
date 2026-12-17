@@ -9,5 +9,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 - [2026-12-17 genus and irreducibility](Research/2026-12-17-2adic-genus/PROOF.md): simultaneous 2-adic rescaling, absolute irreducibility, explicit geometric genus lower bounds, and rational-point finiteness for all fixed index pairs; [checks](Research/2026-12-17-2adic-genus/verify.py).
 - [2026-12-17 real roots and monodromy](Research/2026-12-17-real-monodromy/PROOF.md): absolute indecomposability, symmetric monodromy, genus and gonality bounds; [checks](Research/2026-12-17-real-monodromy/verify.py).
 - [2026-12-17 reduced quotient bounds](Research/2026-12-17-reduced-quotient/PROOF.md): effective finite algorithm for any reduced quotient numerator bound, arbitrary indices and parameters; [checks](Research/2026-12-17-reduced-quotient/verify.py).
+- [2026-12-17 reduced gap and factor transport](Research/2026-12-17-gap-transport/PROOF.md): effective bounded-gap algorithm, cubic prime-power exclusion and parameter transport; [checks](Research/2026-12-17-gap-transport/verify.py).
 
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
