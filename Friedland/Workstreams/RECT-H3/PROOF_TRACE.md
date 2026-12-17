@@ -1321,3 +1321,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave84: remaining field audit and actual Gale coordinate bridge
 
 [Lean sources and logs](2026-12-17/LeanWave84/README.md). Checked: PaperGaleAmbient84, PaperGaleMaxRank84, PaperGaleFlatten84, PaperGaleCoordinateRank84, PaperAffineGaleJet84, CenteredBlockSpan84, OuterNearReceiverProbe58, WideOldPoly84. No new full domain or official H3 proof is claimed.
+
+
+### LeanWave85: maximal-rank kernel motion on original coordinates
+
+[Lean sources and logs](2026-12-17/LeanWave85/README.md). Checked: PaperRankMinor85, PaperPivotPartition85, PaperBlockRank85, PaperRankJet85, PaperGaleMaxLift85, PaperGaleMotionRank85, PaperAugmented85, CenteredBasis85, OuterNearReceiverFrame59, EarlyLeafIncidence61. No new full domain or official H3 proof is claimed.
