@@ -1,0 +1,171 @@
+name: Square H2 one-shot research review repair
+on:
+  push:
+    branches: [friedland-square-h2-weight-micro-20261215]
+    paths: ['.github/workflows/friedland-square-h2-review-repair.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: miracleyacchi-lab/open-math-research
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - name: Require an immutable final inventory of all 61 individually accepted cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/replay-report"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re
+          rec=pathlib.Path("candidate/Friedland/Lean/H2Integration/records/integration")
+          pinpath=rec/"square_final_replay_pins.json"
+          if not pinpath.is_file():raise SystemExit("No final pin manifest: refuse to run endpoint verification")
+          pin=json.loads(pinpath.read_text())
+          assert pin["schema"]=="square-h2-final-replay/v1"
+          name=pin["inventory_file"]; digest=pin["inventory_sha256"]
+          assert re.fullmatch(r"square_checkpoint_inventory_\d{8}_\d{4}JST\.json",name)
+          assert re.fullmatch(r"[0-9a-f]{64}",digest)
+          inv=rec/name
+          assert hashlib.sha256(inv.read_bytes()).hexdigest()==digest
+          d=json.loads(inv.read_bytes())
+          assert d["counts"]["accepted_cases"]==61 and d["counts"]["remaining_cases"]==0
+          assert len(d["cases"])==len({c["case"] for c in d["cases"]})==61
+          assert all(c["latest_status"]=="accepted_case" for c in d["cases"])
+          assert d["source_preflight"]["id"]==17002191079 and d["source_preflight"]["sha256"]=="36d71a34313d3d8b994bbb860dfdaf56abe060456501278f602b82ceda3e81cc"
+          assert d["source_preflight"]["closure_modules"]==15032
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("FINAL_INVENTORY="+str(inv.resolve())+"\nFINAL_INVENTORY_SHA="+digest+"\n")
+          print("All 61 accepted case receipts registered; still require exact dependency audit")
+          PY
+      - name: Fetch immutable artifact candidates and verify exact digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          INV="$FINAL_INVENTORY"
+          echo "$FINAL_INVENTORY_SHA  $INV" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/replay-zips" "$RUNNER_TEMP/replay-report"
+          python3 - "$INV" "$RUNNER_TEMP/replay-zips" "$RUNNER_TEMP/replay-report" <<'PY'
+          import concurrent.futures,hashlib,json,os,pathlib,re,shutil,subprocess,sys
+          inv,root,out=map(pathlib.Path,sys.argv[1:])
+          doc=json.loads(inv.read_text())
+          entries=doc["artifacts"]+[doc["source_preflight"]]
+          assert len(entries)==doc["counts"]["artifact_candidates"]+1 and len({v["id"] for v in entries})==len(entries)
+          assert os.environ["GITHUB_REPOSITORY"]=="miracleyacchi-lab/open-math-research"
+          assert os.environ["GITHUB_API_URL"]=="https://api.github.com"
+          def download(v):
+              i=v["id"]; digest=v["sha256"]
+              assert isinstance(i,int) and i>0 and re.fullmatch(r"[0-9a-f]{64}",digest)
+              p=root/f"{i}.zip"; part=root/f"{i}.partial"
+              if shutil.disk_usage(root).free < 2*1024**3:
+                  return {"id":i,"ok":False,"error":"disk reserve"}
+              # curl strips Authorization on cross-host redirects unless
+              # --location-trusted is requested. Never use that option.
+              cmd=["curl","--fail","--silent","--show-error","--location",
+                   "--retry","2","--retry-delay","3","--max-time","300",
+                   "--max-filesize",str(512*1024**2),
+                   "-H","Authorization: Bearer "+os.environ["GH_TOKEN"],
+                   "-H","Accept: application/vnd.github+json",
+                   "--output",str(part),
+                   f'https://api.github.com/repos/{os.environ["GITHUB_REPOSITORY"]}/actions/artifacts/{i}/zip']
+              try:
+                  r=subprocess.run(cmd,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                  if r.returncode:return {"id":i,"ok":False,"error":f"curl exit {r.returncode}"}
+                  with part.open("rb") as f:actual=hashlib.file_digest(f,"sha256").hexdigest()
+                  if actual!=digest:return {"id":i,"ok":False,"error":"digest mismatch","actual":actual}
+                  part.replace(p)
+                  return {"id":i,"ok":True,"bytes":p.stat().st_size,"sha256":actual}
+              finally:
+                  part.unlink(missing_ok=True)
+          results=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              for r in pool.map(download,entries):
+                  results.append(r)
+                  print(r,flush=True)
+                  (out/"downloads.json").write_text(json.dumps(results,indent=2)+"\n")
+          print("Verified downloads:",sum(r["ok"] for r in results),"/",len(results),flush=True)
+          PY
+      - name: Audit every selected dependency before any Lean compilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          FIN=candidate/Friedland/Lean/H2Integration/finite
+          echo "af9ea7d9f597607edf227714e75d08806d3c4445ed2ad62982fbfe5b336081ae  $FIN/audit_final_replay_inputs.py" | sha256sum -c -
+          echo "b57d57510ce50bfa33bd5031c2840250a1485818a29c30272437026f7791169d  $FIN/stage_square_replay.py" | sha256sum -c -
+          echo "023d4bf095cce171bbc757bccd1c64a194acaf242506b0f590b27442a2bb9ac6  $FIN/endpoint_only_replay_v2.py" | sha256sum -c -
+          python3 -B "$FIN/audit_final_replay_inputs.py" \
+            --source-zip "$RUNNER_TEMP/replay-zips/17002191079.zip" \
+            --inventory "$FINAL_INVENTORY" --archives "$RUNNER_TEMP/replay-zips" \
+            --report "$RUNNER_TEMP/replay-report/replay.json"
+          python3 -B "$FIN/stage_square_replay.py" \
+            --source-zip "$RUNNER_TEMP/replay-zips/17002191079.zip" \
+            --inventory "$FINAL_INVENTORY" --archives "$RUNNER_TEMP/replay-zips" \
+            --replay-json "$RUNNER_TEMP/replay-report/replay.json" \
+            --output "$RUNNER_TEMP/staged-replay" 2>&1 | tee "$RUNNER_TEMP/replay-report/staging.log"
+          cp "$RUNNER_TEMP/staged-replay/stage_receipt.json" "$RUNNER_TEMP/replay-report/stage_receipt.json"
+          cp "$RUNNER_TEMP/staged-replay/selected_olean_hashes.json" "$RUNNER_TEMP/replay-report/selected_olean_hashes.json"
+          AUDIT="$RUNNER_TEMP/replay-report/replay.json"
+          AUDIT_SHA=$(sha256sum "$AUDIT" | cut -d " " -f 1)
+          python3 -B "$FIN/endpoint_only_replay_v2.py" --source-zip "$RUNNER_TEMP/replay-zips/17002191079.zip" --audit-json "$AUDIT" --audit-sha "$AUDIT_SHA" --gate-only
+          # Only delete transient downloaded ZIP copies after exact staging;
+          # the original artifacts and source preflight remain untouched.
+          find "$RUNNER_TEMP/replay-zips" -maxdepth 1 -type f -name '*.zip' ! -name '17002191079.zip' -delete
+          df -h "$RUNNER_TEMP"
+      - uses: leanprover/lean-action@v1.7.1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          use-mathlib-cache: true
+      - name: Download the exact previously accepted Assembly and diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = miracleyacchi-lab/open-math-research
+          test "$GITHUB_API_URL" = https://api.github.com
+          curl --fail --silent --show-error --location --retry 2 --retry-delay 5 --max-time 300 \
+            --max-filesize 33554432 -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            --output "$RUNNER_TEMP/prior-square-review.zip" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/17065361208/zip"
+          echo "e9b25f6f749a6e0ebbd96a94526f324637dec8d6ef3e9bbeb35b5d278b507e7f  $RUNNER_TEMP/prior-square-review.zip" | sha256sum -c -
+      - name: Verify only the repaired review using 15031 exact accepted objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          FIN="$PWD/candidate/Friedland/Lean/H2Integration/finite"
+          sudo -n systemd-run --quiet --scope -p MemoryMax=9G -p MemorySwapMax=0 -p OOMPolicy=kill --uid="$(id -u)" --gid="$(id -g)" -- /usr/bin/true
+          timeout --kill-after=30s 7200 lake env python3 -B "$FIN/review_square_repair.py" \
+            --previous "$RUNNER_TEMP/prior-square-review.zip" \
+            --source-zip "$RUNNER_TEMP/replay-zips/17002191079.zip" \
+            --stage "$RUNNER_TEMP/staged-replay" --fc "$PWD" \
+            --out "$RUNNER_TEMP/replay-report/review-repair" 2>&1 | tee "$RUNNER_TEMP/replay-report/repair-console.log"
+          python3 - "$RUNNER_TEMP/replay-report/review-repair/repair_receipt.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r["fresh_kernel_accepted"] and r["reused_olean_count"]==15031
+          assert all(r[k]["returncode"]==0 for k in ("compile","audit","kernel"))
+          assert r["new_review_sha256"]=="cf9c2ef1cc5e043c8dceeecece02f3835c562752a8650b62ba4ad50efe16c1a2"
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-h2-review-repair-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/replay-report/
+          if-no-files-found: error
+          retention-days: 30
