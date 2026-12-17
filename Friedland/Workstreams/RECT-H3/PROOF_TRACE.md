@@ -1296,3 +1296,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave79: FORTYEIGHT moving-open split and MARKED witness
 
 [Lean sources and logs](2026-12-17/LeanWave79/README.md). WideJoin78: Lean checked; WideOpen78: Lean checked; WideRaw78: Lean checked; PaperOppositeRectangle79: Lean checked. None of these components by itself establishes the actual schedule, global tangent rank, or official H3.
+
+
+### LeanWave80: pivot-kernel charts and actual placement interfaces
+
+[Lean sources and logs](2026-12-17/LeanWave80/README.md). Checked: PaperPivotKernel80, PaperFractionParams80, PaperRationalThin80, PaperPrincipalChart80, CenteredOwnerCharge80, PaperOppPack80, OuterNearReceiverMinor54, EarlyReceiverJoin56, EarlyActualJoin80, WideLabels80. No new full domain or official H3 proof is claimed.
