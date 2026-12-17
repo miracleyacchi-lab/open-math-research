@@ -43,4 +43,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Fixed-field finiteness, square gaps and parabolic index bounds](Research/2026-12-17-fixed-fields-parabolic/PROOF.md): uniform finite collision count per pair of distinct quadratic fields via nondegenerate S-unit blocks and Laurent-polynomial kernel exclusion; universal square-gap theorem; explicit polynomial cap on i for N_i(p)+1 square; complete q=4,p<=1000 exclusion by exact Pell seed and rational-log reduction; [actual execution summary](Research/2026-12-17-fixed-fields-parabolic/RUN-SUMMARY.txt). Full code and logs in conversation archive crystal-fixed-fields-20261217.zip. No global proof or Lean certification.
 
+- [Fixed generation-field square-class finiteness](Research/2026-12-18-fixed-field-subspace/PROOF.md): Schmidt Subspace Theorem proof for fixed generation field and squarefree part of n+2, including q=4; independently rerun complete parabolic exclusion through p=5000 with per-parameter exact cap; full code and actual logs in conversation archive crystal-subspace-20261218.zip. No global proof, Lean certification, or absolute Subspace Theorem application to varying fields.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
