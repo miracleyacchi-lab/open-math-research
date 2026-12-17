@@ -1,0 +1,17 @@
+--- a/SplitLeaf26.lean
++++ b/SplitLeaf26.lean
+@@ -1,5 +1,4 @@
+ import SplitRaw26
+-import KernelBool
+ import NineSplitRoute25
+ 
+ namespace RectangularH3.Split26
+@@ -42,7 +41,7 @@
+ tangent coefficient matrix, avoiding a cast of the abstract route test. -/
+ private theorem leafCheck : rows.all (fun i => rows.all (fun j =>
+     decide ((matrix leafParams * leafInverse) i j = (1 : Matrix W W ℤ) i j))) = true := by
+-  kernel_bool_refl
++  decide +kernel
+ 
+ private theorem leafMulAt (i j : W) :
+     (matrix leafParams * leafInverse) i j = (1 : Matrix W W ℤ) i j :=

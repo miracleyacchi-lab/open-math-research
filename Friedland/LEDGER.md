@@ -6119,3 +6119,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave102 third-gap dispatch and original cyclic-shift packets
 
 [Checked dispatch, physical plan, and open geometry](Workstreams/RECT-H3/2026-12-17/LeanWave102/README.md). ThirdFourOwnerWidth101, ThirdRouteComplete101, ThirdRouteElimLiteral101, ThirdConsecutivePackets102, ThirdShiftRoute102, ThirdShiftPhysicalPlan102, ThirdCyclicShiftPlan102, ThirdFourSignedDelivery102, ThirdFourExactTrigger102, ThirdShiftCapacity102. Exact five-way dispatcher, contiguous original-label packets, legal third cyclic shift, and local signed/weighted transfer identities. Direct-four GridSpan and remaining finite verification not claimed. 3/13 full fields; 76 planned bundles remain.
+
+
+### LeanWave102Addendum third-gap word and finite certificates
+
+[Checked dispatch, physical plan, and open geometry](Workstreams/RECT-H3/2026-12-17/LeanWave102Addendum/README.md). ThirdFourWord102, ThirdFourSmallThreshold102, ThirdFourActualDelivery102, ThirdFourAllReceiverCapacity102, ThirdFourFiniteDelivery102. The four previously unlocated exceptional grid-span cases are now proved at the original critical rank; the eight-case joint roster therefore has individual Lean proofs for all entries (four prior receipts, four new). The full third-gap selector and remaining general geometry are not closed. 3/13 full fields; 76 planned bundles remain.
