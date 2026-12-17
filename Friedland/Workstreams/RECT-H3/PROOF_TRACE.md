@@ -1451,3 +1451,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave104 third-gap divisible branch and incremental exact grids
 
 [Checked dispatch, physical plan, and open geometry](2026-12-17/LeanWave104/README.md). . The entire divisible branch and first-axis-eight third gap are closed at actual GridSpan. New pointwise increment 256, cumulative 603 separately audited dimensions. Full third-gap and official H3 remain open. 3/13 full fields; 76 planned bundles remain.
+
+
+### LeanWave105 third-gap canonical owner shortage and dispatch refinement
+
+[Checked dispatch, physical plan, and open geometry](2026-12-17/LeanWave105/README.md). Exact ceiling shortage and general thin bound, checked t=2/t=3 arithmetic lists, and 32 new actual finite-mask certificates (635/7995); low-layer GridSpan and proposed reduction verdict not claimed. 3/13 full fields; 76 planned bundles remain.
