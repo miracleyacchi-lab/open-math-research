@@ -5954,3 +5954,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave74: SIX simultaneous marked normalization and early actual labels
 
 [Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave74/README.md). One reversible shear preserves each marked domain image and fixes shared scalar cells. The two-mark coordinate span and actual packet-label embedding also compile. Generic pair transfer and full contact exclusion remain open.
+
+
+### LeanWave75: two-mark conormal exclusion on a nonzero minor
+
+[Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave75/README.md). The literal cross plus tail minor has nonzero determinant polynomial, and on its open the two fixed marked tangent conormals have trivial common restriction. Transfer to all moving mark pairs and the full contact exclusion remain open.
