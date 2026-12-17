@@ -6246,3 +6246,11 @@ Added pinned local-coverage and CENTERED audits and an explicit HIGHER fixed-rec
 
 [Proof boundaries, code and verification receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-Projective/README.md). M: gives a common-configuration proof of projective record dominance under (P). M+C: independently replays all 1,172 cover leaves, auditing their parameter inclusion and inequalities; not a tangent-rank computation. Fixes the Fourier small-axis addendum's TeX. O: downstream contact-rank comparisons and width geometry and all-axis integration are separate; no Lean change. M: the contact identities are derived separately from the true conormal bundle, at both support ranks.
 C: independent FORTYEIGHT traversal expands 1,439 outer leaves to 7,384 terminal boxes.
+
+
+### Rectangular H3: contact-rank contradiction and realized configurations
+
+[Proof boundaries, code and verification receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-RankContradiction/README.md). M: derives the common radical and short-set exact flag estimate, including full support, using the genuine conormal family. The estimates feed the PROJECTIVE_COVER defect contradiction. No Lean work or upstream submission.
+The projective obstruction contradiction yields the official grid witness for all formats routed to the 882 terminal projective boxes, distinct from the width exit.
+M+C: reconstructs CENTERED negative-budget geometry on one physical point configuration; both exact arithmetic guard programs reproduce the archived result records (32,830 noncanonical formats). Canonical cases use the prior theorem.
+M: connects all 92 width leaves to literal tangent full rank using the frozen allocation lemmas; row 10 is combined relative to the earlier exits and these pinned paper dependencies. Does not certify global H3 or the a>=48 width geometry.
