@@ -1551,3 +1551,9 @@ Pinned the 53-module CENTERED dependency/replay closure and byte-identical gener
 Verified actual GridSpan from valid ordered nonuniform multi-target star schedules, and CENTERED fill of ordinary vacancies from the existing partial books and budget. HIGHER contact ranks are local ingredients; existence of all required schedules and the generic moving flag remain open.
 Under simultaneously supplied real support arcs and rank guards, the formal HIGHER fibre step now gives the joint flag dimensions and actual polynomial separation; those guards on dense record bases remain to be constructed.
 Tight paired CENTERED now terminates at an exact scalar criterion (two opposite-order packet loads and D≥eK−N) with no assumed geometric rank or prefilled exterior seats; uniform numeric feasibility remains to be proved.
+
+
+### Rectangular H3: paper proof from the exact final statement
+
+[Proof boundaries, code and verification receipts](2026-12-17/PaperProofFromH3/README.md). Paper-first manuscript: exact quantifier and integer-grid reduction, same-configuration quotient, constant-rank projection and complete disjoint scope. Corrected an invalid STATIONARY_FOURIER inequality and proved the replacement capacity bound for all strict long third axes. The complete self-contained H3 proof and submission are not asserted.
+Added pinned local-coverage and CENTERED audits and an explicit HIGHER fixed-record fibre supplement conditional on the actual contact identities and dominance. No new formalization or official acceptance is claimed.
