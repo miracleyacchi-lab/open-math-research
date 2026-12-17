@@ -1,0 +1,11 @@
+Executed Python 3 with exact modular arithmetic, 2026-12-17 JST.
+
+matrix regression 58 local scalar cases 339 old covered 31 new covered 27 unresolved 0 PASS
+normal-span rank cases 87066 PASS
+J-I example 5 5 4 True
+J-I example 6 7 3 True
+J-I example 8 11 7 True
+pair cancellation identities 200 PASS
+invertible J+diagonal matrices 5171 singular skipped 1897 PASS
+
+The 58 endpoint matrices were seeded tests, not exhaustive. The diagonal tuples in the last line were exhaustive within F3 through order 5, F5 through order 5 and F7 through order 4. Singular matrices were not counterexamples. The first pair test contained a sign error in its assertion; corrected and reran the full test successfully. Repository scripts have descriptive names; the second script's import was adjusted accordingly. Local execution hashes appear in the paper note. The calculations are supplemental regressions, not formal verification of the geometric argument or the unrestricted Kahn conjecture.
