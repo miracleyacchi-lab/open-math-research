@@ -1,0 +1,7 @@
+'RectangularH3.FortyEight.Mixed.outside_mixed_projection_equal_open139' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.Mixed.actual_outside_mixed_spark_open139' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o ActualOutsideMixedSpark139.olean ActualOutsideMixedSpark139.lean exit= 0 rss_kB= 3132340 elapsed_seconds= 3.69

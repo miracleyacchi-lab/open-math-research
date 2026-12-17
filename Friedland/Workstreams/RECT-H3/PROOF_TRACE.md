@@ -1687,3 +1687,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: explicit owner pivot and cut evaluation
 
 [Checked results and scope](2026-12-18/PaperProofFromH3-OwnerPivotEvaluation/README.md). The same-mark evaluation, balanced specialization and scalar comparison are joined directly to all 938 verified mixed rows. Actual generic geometry and profile coverage are still required. CENTERED histogram-to-GridSpan and SIX_ONE local two-bin surjectivity are separate verified advances, not a complete H3 proof.
+
+
+### Rectangular H3: actual contact incidence and mask decoder
+
+[Checked results and scope](2026-12-18/PaperProofFromH3-ActualIncidenceAndMaskDecoder/README.md). Record formal verification of actual-contact incidence bridges and arithmetic-to-geometric mask decoding. Conditions generating the generic mixed witness and universal profiles remain separate. No complete H3 proof or submission is claimed.
