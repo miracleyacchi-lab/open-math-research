@@ -1607,3 +1607,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: actual record and receiver witnesses on the small and narrow ranges
 
 [Paper and exact-comparison receipts](2026-12-17/PaperProofFromH3-SmallActualRecords/README.md). M: same-configuration differential for full and exceptional records, full-row-marked transpose, crossed-cell endpoint gates, genuine LOWER Hall/centered/split/extra completions, and TWELVE-wide connector for axes 13–24. C: independently reproduced all UPPER35 auxiliary tests and the full LOWER allocation run; also independently reproduced all 3,031 LOWER34 auxiliary systems over all four shards, byte-identical. O: named prior fan/core, canonical/divisible/reduced and wide packet/REP inputs retained; no all-H3 standalone proof, Lean work or official submission.
+
+
+### Rectangular H3: width-free THIRD and selected small first-axis leaves
+
+[Paper and exact-comparison receipts](2026-12-17/PaperProofFromH3-ThirdAndSmallAxes/README.md). M: actual THIRD marked-record and scalar-reserve connectors, true banded annihilator state and literal minor lift, finite conormal endpoint conditions, plus four-row odd polynomial endgame, five-row two-batch radical graph and six-row analytic/finite interface. C: full archived THIRD bounded rank replay matches all 2,282 band endpoints, with 980 direct requests after strict master exits; two six-axis joint certificates reproduced. O: listed high-width and small-axis imported geometry remains; no all-H3 standalone paper, Lean check or official submission.

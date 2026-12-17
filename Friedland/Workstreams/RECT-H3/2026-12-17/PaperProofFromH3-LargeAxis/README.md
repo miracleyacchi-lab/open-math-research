@@ -27,3 +27,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 - **Live leaves follow-up:** [FOLDED defect exclusion and original unsplit ranks](../PaperProofFromH3-FoldedAndUnsplit/README.md) now ties the two prioritized leaves to actual rank, with remaining prior inputs listed.
 
 - **Small-width follow-up:** [Actual record and receiver proofs for axes 13–24](../PaperProofFromH3-SmallActualRecords/README.md) connects LOWER34/UPPER35, LOWER and TWELVE-wide with their independent replay scopes.
+
+- **Low defect and small first axes:** [THIRD/BAND, graph quotient and four-row tail](../PaperProofFromH3-ThirdAndSmallAxes/README.md); distinguishes the exact part of THIRD called directly by the official master row.
