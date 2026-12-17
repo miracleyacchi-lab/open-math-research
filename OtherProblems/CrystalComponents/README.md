@@ -31,4 +31,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Four-prime complete exclusion and cross-transport bounds](Research/2026-12-17-four-prime-complete/PROOF.md): paper proof excluding all collisions with at most four distinct odd primes in n+1, using the earlier paper reductions and independently rerun finite dependencies; arbitrary-index cross-transport identities and effective bounds for i>=3. [Executed verification](Research/2026-12-17-four-prime-complete/verify.py). No Lean certification or full conjecture proof.
 
+- [Exact cross-gcd determinant and transfer bounds](Research/2026-12-17-transfer-determinant/PROOF.md): unrestricted determinant and gcd normalization, improved polynomial bounds, complete A<=11 exclusion for i>=3 and product<=201 exclusion for all indices; [actual execution log](Research/2026-12-17-transfer-determinant/run.log). No full proof or Lean certification.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
