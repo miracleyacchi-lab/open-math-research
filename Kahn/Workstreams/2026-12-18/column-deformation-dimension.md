@@ -1,0 +1,10 @@
+# Column deformation dimension obstruction
+Status: partial, not Lean checked; novelty not established.
+
+Use minimal-column-support-compression.md, over an algebraically closed field of fixed characteristic p>=5. Let V=ker L, let q be the dimension of the span of scalar quadratic equations defining Q restricted to V, and let lambda be the invertibility functional. Normalize lambda(t)=1 (rescale the known all-ones solution). The affine space A=V intersect {lambda=1} has dimension dim V-1. The solution variety X in A is cut out by q polynomials of degree <=2. Every point of X has all s coordinates nonzero by minimal support.
+
+If q<dim V-1, every irreducible component of X has positive dimension by the height theorem. This alone does NOT imply a coordinate vanishes: e.g. xy=1. Instead, on any positive-dimensional component, at least one coordinate is nonconstant and is a unit in its coordinate ring. Thus a proof via dimension alone fails. If a component is an affine linear subspace, every coordinate must be constant on it (a nonconstant affine linear function has a zero), so its dimension is zero.
+
+A stronger usable local condition: write a known solution a with lambda(a)=1. For v in V intersect ker lambda, if Q(v)=0 and the polarization B_Q(a,v)=Q(a+v)-Q(a)-Q(v)=0, then a+u v is a solution for all scalars u. If v!=0 choose a coordinate j with v_j!=0 and u=-a_j/v_j; this contradicts minimal support. Hence the common zero locus of Q restricted to H=V intersect ker lambda intersect ker B_Q(a,-) is {0}. Over an algebraically closed field, the height theorem gives dim H<=q. More sharply use q_H, the dimension of scalar quadratic equations restricted to H, yielding dim H<=q_H. This is a necessary condition valid for arbitrary s, not a proof of contradiction.
+
+No new literature search or Lean verification. The earlier proposed dimension-only argument is explicitly rejected.
