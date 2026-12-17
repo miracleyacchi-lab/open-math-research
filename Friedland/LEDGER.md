@@ -6270,3 +6270,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: actual exterior-mark incidence and FIRST_1000 checkpoints
 
 [Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-ExteriorAndFirst1000/README.md). M: proves the genuine exterior-mark rank test and its application to the multi-owner width gates; independently records actual whole-plane Hessian and old-coefficient incidence and the capped-ratio/outer-code and near-diagonal realization steps of FIRST_1000, with original geometric inputs explicitly marked. C: exact rational endpoint inequalities in §§4–5, not tensor rank sampling. O: short private-donor paths and parts of the original conormal, split-column/local G52B, polynomial saturation and short near-diagonal inputs remain imported. Standalone all-H3 paper, Lean and official submission not claimed.
+
+
+### Rectangular H3: actual nodal factors, divided columns, and SECTOR local rank
+
+[Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-NodalAndLocalRank/README.md). M: saturated actual nodal factors and the matched-minor bound on the *joint* rank loss; same-configuration divided columns with no spill and both G52B local ranks needed by SECTOR; audited near-diagonal rounding and short-gap handoff. O: retain the distinct short-gap single-donor inputs and earlier contact/other-axis dependencies as explicitly listed. No numerical rank sampling, Lean work, official submission, or all-H3 standalone claim.
