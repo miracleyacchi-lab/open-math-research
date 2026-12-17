@@ -1,0 +1,3 @@
+# The fifteen nonuniform all-primary formats
+
+nonuniformCatalog_grid145 is an actual critical-rank GridSpan for every entry in the separately checked catalog of fifteen nonuniform CENTERED formats, in addition to 152 previously checked uniform formats. It reuses the same all-primary geometry; verification consists of exact scalar inequalities at the floor owner sizes, not mask search. Strict 3.217 s; independent replay 4.230 s. This closes the complete 167-format all-primary catalog identified by the arithmetic selector, not the full CENTERED field. No assertion is made that these cases were outside every older proof route.
