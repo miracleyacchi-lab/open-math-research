@@ -6280,3 +6280,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: the proof budget traced back from the official conclusion
 
 [Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-BackwardLedger/README.md). M: common genuine quotient and strict constant-R endpoints, audit of the three proof slices, actual PACKETS31 charged relation lift, FOLDED quotient completion, and short-diagonal two-slot split via actual quotients. C: integer finite partition and charge counts are not rank computations. O: retained cited inputs (notably SPLIT_LADDER receiver, FOLDED exclusions and unsplit G51/G52A) are named; no standalone all-H3 proof, Lean or official submission is claimed.
+
+
+### Rectangular H3: FOLDED obstruction and original unsplit receiver ranks
+
+[Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-FoldedAndUnsplit/README.md). M: actual shared-cross conormal exclusion; literal multibatch radical construction; scalar-to-geometry gates for uniform and linear-width FOLDED; actual original unsplit local rank in FIRST_1000 short-diagonal, with ordinary-row completion instead of augmented/pooling premises. C: exact rational endpoint comparisons, not tensor-rank sampling. O: retain named prior contact identities, width/deficit exits and genuine normalization; do not infer standalone all-H3, Lean verification or official acceptance.
