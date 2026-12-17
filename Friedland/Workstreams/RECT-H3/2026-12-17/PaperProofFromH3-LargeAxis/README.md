@@ -25,3 +25,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 - **Reverse ledger and work split:** [Required leaves from the literal official proposition](../PaperProofFromH3-BackwardLedger/README.md), including common pair geometry, constant-rank endpoints, and PACKETS31/FOLDED/short-diagonal work.
 
 - **Live leaves follow-up:** [FOLDED defect exclusion and original unsplit ranks](../PaperProofFromH3-FoldedAndUnsplit/README.md) now ties the two prioritized leaves to actual rank, with remaining prior inputs listed.
+
+- **Small-width follow-up:** [Actual record and receiver proofs for axes 13–24](../PaperProofFromH3-SmallActualRecords/README.md) connects LOWER34/UPPER35, LOWER and TWELVE-wide with their independent replay scopes.

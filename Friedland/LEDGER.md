@@ -6285,3 +6285,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: FOLDED obstruction and original unsplit receiver ranks
 
 [Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-FoldedAndUnsplit/README.md). M: actual shared-cross conormal exclusion; literal multibatch radical construction; scalar-to-geometry gates for uniform and linear-width FOLDED; actual original unsplit local rank in FIRST_1000 short-diagonal, with ordinary-row completion instead of augmented/pooling premises. C: exact rational endpoint comparisons, not tensor-rank sampling. O: retain named prior contact identities, width/deficit exits and genuine normalization; do not infer standalone all-H3, Lean verification or official acceptance.
+
+
+### Rectangular H3: actual record and receiver witnesses on the small and narrow ranges
+
+[Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-SmallActualRecords/README.md). M: same-configuration differential for full and exceptional records, full-row-marked transpose, crossed-cell endpoint gates, genuine LOWER Hall/centered/split/extra completions, and TWELVE-wide connector for axes 13–24. C: independently reproduced all UPPER35 auxiliary tests and the full LOWER allocation run; also independently reproduced all 3,031 LOWER34 auxiliary systems over all four shards, byte-identical. O: named prior fan/core, canonical/divisible/reduced and wide packet/REP inputs retained; no all-H3 standalone proof, Lean work or official submission.
