@@ -25,4 +25,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Four-prime index refinement](Research/2026-12-17-four-prime-small-indices/PROOF.md): elementary even-factor lemma, high-index uniqueness, reduction to three fixed polynomial pairs and two q=4 branches; [executed verification](Research/2026-12-17-four-prime-small-indices/verify.py).
 
+- [Prime-power complement bounds](Research/2026-12-17-prime-power-complement/PROOF.md): arbitrary-index effective bound for the complement of a full prime power in the larger cofactor (and smaller one for q=4), exact exclusion through 50, elimination of four-prime index-three branches and additional index-four restrictions; [executed scan](Research/2026-12-17-prime-power-complement/verify.py), [small rows](Research/2026-12-17-prime-power-complement/check_small.py).
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
