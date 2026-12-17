@@ -1,0 +1,6 @@
+Actual local integer/rational execution (2026-12-17 JST)
+square-gap finite cases 230; nonintegral real-shift exceptions [(10,2,271,1),(11,2,342,-76)]; PASS
+p<=60 initial brute-seed run: squareclass_excluded=12; p_processed=44; seed_count=108; reduced_seeds=108; complete_p=44; index_checks=940; max_i_cap=59; square N+1 rows [(21,2,181)]; unresolved=[]; hits=[]; elapsed 0.096s
+p<=1000 improved exact continued-fraction seed run: squareclass_excluded=60; p_processed=936; seed_count=3632; reduced_seeds=3632; complete_p=936; index_checks=12261; max_i_cap=70; square N+1 rows [(21,2,181),(300,2,10349)]; unresolved=[]; hits=[]; elapsed 2.898s
+exact rational Laurent identities 5700 PASS
+Full reproducible verification scripts and detailed logs are in conversation artifact crystal-fixed-fields-20261217.zip. No Lean certification.
