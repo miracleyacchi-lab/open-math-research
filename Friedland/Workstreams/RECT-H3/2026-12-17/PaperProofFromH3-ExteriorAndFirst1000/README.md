@@ -1,0 +1,13 @@
+# Rectangular H3: exterior marks and the FIRST_1000 reduction
+
+This paper-first packet continues the [large-axis master audit](../PaperProofFromH3-LargeAxis/Main/PROOF.ja.md) at read-back commit 60c7f42613779758d3642f84043aa861f4736e97. All conclusions use the strict official dimensions and actual marked configurations. “Independently audited” does not mean that every imported geometry lemma has been replaced by a new proof.
+
+| Location | What this packet shows | Still invoked as earlier input |
+|---|---|---|
+| [Exterior marks](Exterior/EXTERIOR.md), [applications](Exterior/APPLICATIONS.md) | A common-placement full-rank exterior test, with constant and varying coefficient ratios treated separately. Applies to the indicated multi-owner width exits of SIXTYFIVE and BALANCED_HESSIAN. | Actual divided columns, clean allocation, local fixed/exception tests; short private donor uses a distinct argument. |
+| [Whole-plane Hessian](Hessian/PROOF.md), [narrow aspect](Main/NARROW-AXIS.ja.md) | FIRST_1000 §§2–3: shared actual contact incidence, no independent generic-coefficient assumption; applies the resulting estimates to the narrow aspect branch. | Hessian vanishing, fractional arm and mixed rectangle tests on actual data. |
+| [Variable contact bounds](Main/CONTACT-GATES.ja.md) and [old coefficients](Main/OLD-INCIDENCE.ja.md) | §4 contact inequalities and §5 actual simultaneous incidence, retaining the negative overlap term, with strict rational checks for all six rows. | Earlier contact flags and genuine graph/low-ratio constructions. |
+| [Nodal inputs](Main/NODAL-GATES.ja.md) and [outer code](Outer/OUTER-TAIL.md) | §6 saturated-rank inequalities imply the three table inputs; uniform external code contradicts the normalized rank bound. | Actual saturated factors, normalized lex shadow as cited, earlier moving-quotient degeneration machinery. |
+| [Terminal seams and Hall](Terminal/TERMINAL.md), [residue rounding](Main/NEAR-RESIDUE.ja.md), [literal lift](Main/SECTOR-HANDOFF.ja.md) | §7 (including equality endpoints): round without losing weighted column sums, preserve lower edge margins, and link the resulting allocations to actual simultaneous rank for \(D\ge100\). | Fixed genuine split columns and local G52B; short \(D<100\) invokes fixed NEAR_DIAGONAL. |
+
+**C versus M.** `python3 Main/contact_numeric.py` and `python3 Main/old_numeric.py` replay the exact rational comparisons (`.log` files); they do not sample or certify a numerical tensor rank. All geometry is stated separately. Full all-H3 standalone paper, Lean verification and official acceptance are not claimed.

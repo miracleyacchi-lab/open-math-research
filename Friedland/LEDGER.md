@@ -6265,3 +6265,8 @@ M: analytic high-layer width gates and joint genuine exception restrictions clos
 M+C: adds the same-configuration arguments and exact fixed replays for BRAID_WINDOW (row 9) and UPPER47 (row 12), subject to each stated prior input.
 
 M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrarily correlated full-spark coefficients.
+
+
+### Rectangular H3: actual exterior-mark incidence and FIRST_1000 checkpoints
+
+[Paper and exact-comparison receipts](Workstreams/RECT-H3/2026-12-17/PaperProofFromH3-ExteriorAndFirst1000/README.md). M: proves the genuine exterior-mark rank test and its application to the multi-owner width gates; independently records actual whole-plane Hessian and old-coefficient incidence and the capped-ratio/outer-code and near-diagonal realization steps of FIRST_1000, with original geometric inputs explicitly marked. C: exact rational endpoint inequalities in §§4–5, not tensor rank sampling. O: short private-donor paths and parts of the original conormal, split-column/local G52B, polynomial saturation and short near-diagonal inputs remain imported. Standalone all-H3 paper, Lean and official submission not claimed.

@@ -17,3 +17,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 - **M+C:** [First-axis 65 and above handoff](LargeHandoff/HANDOFF.md) identifies the actual balanced graph and compressed Hessian connections, with 695 / 792 / 646 replayed boxes in the three bounded-axis ranges. It marks the inherited width/exterior geometry and FIRST_1000 long-ratio proof explicitly.
 
 - **M:** [FORTYEIGHT contact and compressed scalar bridge](FortyeightContact/FORTYEIGHT-contact.ja.md) audits the three analytic exits (submersion, mixed and mixedL) in the 48–64 axis band. It supplies their link from the exact box thresholds to genuine contact-plane contradictions; the distinct width, folded and exterior routes retain their own proof sources.
+
+- **Follow-up:** [Exterior marks and FIRST_1000](../PaperProofFromH3-ExteriorAndFirst1000/README.md) tracks the genuine exterior rank and the ratio, nodal and near-diagonal exits with exact remaining inputs.
