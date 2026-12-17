@@ -1,0 +1,13 @@
+diff --git a/FourierFloorWords129.lean b/FourierFloorWords129.lean
+index 412e694..fb8a970 100644
+--- a/FourierFloorWords129.lean
++++ b/FourierFloorWords129.lean
+@@ -1,5 +1,7 @@
++import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+ import Mathlib.Algebra.Order.Floor.Div
+-import Mathlib.Tactic
++import Mathlib.Tactic.Ring
++import Mathlib.Tactic.ByContra
+ 
+ namespace RectangularH3.Fourier129
+ 

@@ -1,0 +1,5 @@
+'RectangularH3.FortyEight.FourierShort.shortOwn_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.FourierShort.short_base_mask131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.FourierShort.short_extra_mask131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.FourierShort.attach_short_sites131' depends on axioms: [propext, Classical.choice, Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o ShortSiteMasks131.olean ShortSiteMasks131.lean exit= 0 rss_kB= 3389632 elapsed_seconds= 3.852
