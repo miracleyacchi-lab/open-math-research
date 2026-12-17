@@ -15,3 +15,5 @@ These are paper audit results and not a claim that all reused inputs have been i
 - **M:** [Uniform submersion check](Main/SUBMERSION-CHECK.ja.md) proves the SIXTYFIVE supplementary differential test even when the full-spark coefficients are correlated with the actual marked pairs.
 
 - **M+C:** [First-axis 65 and above handoff](LargeHandoff/HANDOFF.md) identifies the actual balanced graph and compressed Hessian connections, with 695 / 792 / 646 replayed boxes in the three bounded-axis ranges. It marks the inherited width/exterior geometry and FIRST_1000 long-ratio proof explicitly.
+
+- **M:** [FORTYEIGHT contact and compressed scalar bridge](FortyeightContact/FORTYEIGHT-contact.ja.md) audits the three analytic exits (submersion, mixed and mixedL) in the 48–64 axis band. It supplies their link from the exact box thresholds to genuine contact-plane contradictions; the distinct width, folded and exterior routes retain their own proof sources.
