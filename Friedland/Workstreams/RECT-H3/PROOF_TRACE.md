@@ -1557,3 +1557,9 @@ Tight paired CENTERED now terminates at an exact scalar criterion (two opposite-
 
 [Proof boundaries, code and verification receipts](2026-12-17/PaperProofFromH3/README.md). Paper-first manuscript: exact quantifier and integer-grid reduction, same-configuration quotient, constant-rank projection and complete disjoint scope. Corrected an invalid STATIONARY_FOURIER inequality and proved the replacement capacity bound for all strict long third axes. The complete self-contained H3 proof and submission are not asserted.
 Added pinned local-coverage and CENTERED audits and an explicit HIGHER fixed-record fibre supplement conditional on the actual contact identities and dominance. No new formalization or official acceptance is claimed.
+
+
+### Rectangular H3: common projective record and coverage
+
+[Proof boundaries, code and verification receipts](2026-12-17/PaperProofFromH3-Projective/README.md). M: gives a common-configuration proof of projective record dominance under (P). M+C: independently replays all 1,172 cover leaves, auditing their parameter inclusion and inequalities; not a tangent-rank computation. Fixes the Fourier small-axis addendum's TeX. O: downstream contact-rank comparisons and width geometry and all-axis integration are separate; no Lean change. M: the contact identities are derived separately from the true conormal bundle, at both support ranks.
+C: independent FORTYEIGHT traversal expands 1,439 outer leaves to 7,384 terminal boxes.
