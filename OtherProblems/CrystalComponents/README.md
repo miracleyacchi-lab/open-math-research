@@ -21,4 +21,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Prime-power square lifts and bounded common recurrence gcd](Research/2026-12-17-square-lift-H/PROOF.md): exact gap factorization, effective bounds for i>=3 and complete H<=2 exclusion, cubic transport and bounded-H finiteness; [scan](Research/2026-12-17-square-lift-H/scan_H.py), [diagnostics](Research/2026-12-17-square-lift-H/check.py), [cubic diagnostics](Research/2026-12-17-square-lift-H/check_cubic.py).
 
+- [Odd-prime support: three excluded, four finite](Research/2026-12-17-prime-support-four/PROOF.md): complete exclusion for at most three distinct odd primes of n+1, exact Lehmer power-of-two classification, general prime valuation constraints, four-prime finiteness; [executed exact checks](Research/2026-12-17-prime-support-four/verify.py). The earlier at-least-three bound is already known upstream.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
