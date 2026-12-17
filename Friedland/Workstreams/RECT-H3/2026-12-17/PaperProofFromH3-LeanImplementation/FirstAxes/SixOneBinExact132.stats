@@ -1,0 +1,4 @@
+SixOneBinExact132 .log: MemAvailable_KiB=7514900
+lean -j1 -M3350 -DwarningAsError=true -o SixOneBinExact132.olean SixOneBinExact132.lean: code=0 time_s=2.207 maxrss_kib=1806816
+SixOneBinExact132 .kernel.log: MemAvailable_KiB=7452860
+leanchecker -v SixOneBinExact132: code=0 time_s=2.823 maxrss_kib=1538468

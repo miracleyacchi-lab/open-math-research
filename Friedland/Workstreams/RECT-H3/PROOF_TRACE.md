@@ -1657,3 +1657,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: stationary Fourier actual-column witnesses and replay comparison
 
 [Checked results and scope](2026-12-17/PaperProofFromH3-FourierWitness/README.md). The actual proof of stationary Fourier for arbitrary nonintegral batches is not yet fully formalized. This update preserves old files, checks concrete integral and projected nonintegral components separately, and measures clean local versus incremental replay without claiming end-to-end speedup.
+
+
+### Rectangular H3: parallel Lean implementation of the fixed paper
+
+[Checked results and scope](2026-12-17/PaperProofFromH3-LeanImplementation/README.md). Lean implementation and verification are tracked separately. No new assumption or placeholder is counted as a completed official H3 proof.
