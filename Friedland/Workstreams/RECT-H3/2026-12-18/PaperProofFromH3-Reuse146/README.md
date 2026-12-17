@@ -1,0 +1,8 @@
+# Rectangular H3: shared receiver and factored certificate checks
+
+Three out of thirteen field obligations are unconditionally checked. Existing proof data are unchanged. Strict Lean and independent replay receipts are adjacent to checked sources. Draft is explicitly separated; the arithmetic files and Lean code generator in Computational are not theorem proofs.
+
+- LongSecond: the actual radial matrix is defined using a single LCG prefix table, and Lean identifies all its entries with the literal actual geometry. The fixed tail factors satisfy the recorded 11-column minor product with exact arithmetic, and the exact geometric contraction splits into that product. A full genuine radial and slice certificate binding, and all 61 owner blocks, remain necessary to close the actual endpoint. The fixed tail result is not this endpoint.
+- SIX_ONE: checked receiver-to-GridSpan reduction now includes the full epsilon lifting and kernel fill using actual ordinary corrections, and returns actual integer grid witnesses. Its premises are local residual surjectivity and exact coverage on one common raw frame; they have not been proved uniformly inside Lean.
+- FORTYEIGHT: exact canonical sample and selected pure-leaf contradiction from the required actual m and H estimates. The estimates themselves are not inferred from array arithmetic.
+- CENTERED: an overlap-capacity route reuses the all-primary construction (the reserved secondary packet has weight one). Exact scalar counting identifies 885 candidates including the earlier 167 checked formats, no mask search. Only independently verified entries with explicit logs are counted as Lean results. The conditional two-color separated refinement is separate.

@@ -1723,3 +1723,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3: concrete reduced checks and bottlenecks
 
 [Checked results and scope](2026-12-18/PaperProofFromH3-ActualBottlenecks/README.md). Added kernel-safe packed replay for the literal LongSecond tail minor, all-primary nonuniform CENTERED construction, actual joint contact roster, and HIGHER rank comparison pieces. Literal certificate-to-geometry identification, compatible Gale-fibre movement and universal coverage remain separate.
+
+
+### Rectangular H3: shared receiver and factored certificate checks
+
+[Checked results and scope](2026-12-18/PaperProofFromH3-Reuse146/README.md). Continued shared receiver reduction, exact actual radial mark binding and factored tail checks, and CENTERED overlap capacity without mask search. All-format geometry, full endpoint replay and remaining fields are not claimed.
