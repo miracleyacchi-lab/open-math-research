@@ -19,4 +19,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Elementary four-block gap and sum-gcd bounds](Research/2026-12-17-cross-gap/PROOF.md): arbitrary-index bounds for either cross-gap, exact exclusion of both gaps through 60 and sum-gcd through 2000; [gap check](Research/2026-12-17-cross-gap/verify.py), [sum-gcd check](Research/2026-12-17-cross-gap/verify_sum_gcd.py).
 
+- [Prime-power square lifts and bounded common recurrence gcd](Research/2026-12-17-square-lift-H/PROOF.md): exact gap factorization, effective bounds for i>=3 and complete H<=2 exclusion, cubic transport and bounded-H finiteness; [scan](Research/2026-12-17-square-lift-H/scan_H.py), [diagnostics](Research/2026-12-17-square-lift-H/check.py), [cubic diagnostics](Research/2026-12-17-square-lift-H/check_cubic.py).
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
