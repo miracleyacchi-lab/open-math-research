@@ -1276,3 +1276,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave75: two-mark conormal exclusion on a nonzero minor
 
 [Lean sources and logs](2026-12-17/LeanWave75/README.md). The literal cross plus tail minor has nonzero determinant polynomial, and on its open the two fixed marked tangent conormals have trivial common restriction. Transfer to all moving mark pairs and the full contact exclusion remain open.
+
+
+### LeanWave76: simultaneous moving-pair conormal exclusion
+
+[Lean sources and logs](2026-12-17/LeanWave76/README.md). The actual moving-label minors yield one common nonzero polynomial. If n+E=ab and E≤2b, a configuration can pass any additional nonzero polynomial test and simultaneously have trivial common radial-annihilating conormal for all distinct marked pairs. The remaining incidence and contact bounds are not proved.
