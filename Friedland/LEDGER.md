@@ -6074,3 +6074,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave95Bridge injective consecutive targets and exact physical tangent rank
 
 [Proof scope, checked sources and receipts](Workstreams/RECT-H3/2026-12-17/LeanWave95Bridge/README.md). 3 of 13 fields complete; no new complete field. New guarded compiler passes: EarlyPaidTargetInjective95, PaperGalePhysicalMotion95. No official H3 checker acceptance. This addendum follows the Wave95 checkpoint.
+
+
+### LeanWave96 third-gap physical allocations
+
+[Proof scope, checked sources and receipts](Workstreams/RECT-H3/2026-12-17/LeanWave96/README.md). 3 of 13 fields complete; no new complete field. Closed exactly 1 prior bundle: early item 3, the physical allocation at the paper margin hypotheses. Early now 6 remaining bundles; combined estimate 76, with shared work counted in more than one field. New guarded compiler passes: EarlySpecifiedPrefixJoin96, EarlyFullConsecutivePackets96, EarlyPaidTargetReorder96, EarlyPaidPhysicalModulo96, EarlyClassRoster96, EarlyPhysicalMulticlass96, EarlyResidualPhysicalModulo96, EarlyResidualPhysicalCover96, EarlyWeightedSlots96, EarlyWeightedFrame96, EarlyGlobalWeightedSlots96, EarlyThirdGapFrame96, EarlyFullBoundaryPackets96, EarlyFullPrefixPackets96, EarlyPhysicalPacketPlanCore96, EarlyHallPacketPlan96, EarlyPacketCyclicSlots96, EarlyPhysicalPacketPlan96. No official H3 checker acceptance. 

@@ -1,0 +1,295 @@
+{
+  "branch_parent": "ceebe2fc0d8a93af97d1340f2b0bc42c598b4594",
+  "paper_commit": "406860f29b06ae98dba887dbedf753496ea0803d",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "EarlySpecifiedPrefixJoin96": {
+      "source_sha256": "0f8fe003494c7a383fc644218ecf6ff274ddda6f6b2ef93fed943358d05d4e9a",
+      "olean_sha256": "4fc9b1f29d1afd2213c36dc4436fdb7d4ce0b6958a841c8826ac6cbded1f02cf",
+      "imports": [
+        "EarlyPaidMaterialize93"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPaidMaterialize93": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave93/EarlyPaidMaterialize93.lean"
+        ]
+      }
+    },
+    "EarlyFullConsecutivePackets96": {
+      "source_sha256": "4f4c19205922106aa1b357579b1456808ba0723bf01dbf89db15caddc0888eab",
+      "olean_sha256": "2c98712b574b6f8a27f0428092b8036bc40a4ea1461a54032116ec337a54c624",
+      "imports": [
+        "EarlyPaidTargetInjective95",
+        "EarlySpecifiedPrefixJoin96",
+        "EarlyResidualPacketInt94"
+      ],
+      "kernel_replay": "passed, imported declarations trusted",
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPaidTargetInjective95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95Bridge/EarlyPaidTargetInjective95.lean"
+        ],
+        "EarlySpecifiedPrefixJoin96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlySpecifiedPrefixJoin96.lean"
+        ],
+        "EarlyResidualPacketInt94": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave94/EarlyResidualPacketInt94.lean"
+        ]
+      }
+    },
+    "EarlyPaidTargetReorder96": {
+      "source_sha256": "5ab7cd991ee98ff27b9777e3f8bdc79aebaff9042f2f687d8abea41d63a1220f",
+      "olean_sha256": "4de6c544b2f91bf8d3f0863866259c1305236ebf5b9ca9b4166abc91bf14843c",
+      "imports": [
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Logic.Equiv.Sum"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {}
+    },
+    "EarlyPaidPhysicalModulo96": {
+      "source_sha256": "4d3cd0946a0024375a7ca67a8ea585dd15d8943a74d8f261c76ebd219c82f6e1",
+      "olean_sha256": "049b79153167d5a9e635322bfd155dacf855d9618ee4f0c50098ec4e9cd77f5f",
+      "imports": [
+        "EarlyPaidTargetInjective95",
+        "EarlyPaidTargetReorder96",
+        "EarlyReceiverModulo55"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPaidTargetInjective95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95Bridge/EarlyPaidTargetInjective95.lean"
+        ],
+        "EarlyPaidTargetReorder96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyPaidTargetReorder96.lean"
+        ],
+        "EarlyReceiverModulo55": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave78/EarlyReceiverModulo55.lean"
+        ]
+      }
+    },
+    "EarlyClassRoster96": {
+      "source_sha256": "235526411a06ff01a717fc5d8900354f6101026a2a43b64b37990e0091d64fa6",
+      "olean_sha256": "3005df7b49beac40fd0ca8af8d5a96f989529d7ce2ce5bf90329e8da6255f5cd",
+      "imports": [
+        "EarlyFullPaidPackets95"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyFullPaidPackets95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/EarlyFullPaidPackets95.lean"
+        ]
+      }
+    },
+    "EarlyPhysicalMulticlass96": {
+      "source_sha256": "f69b566852dc15023da00b7a43ad9e57b2d0815d2efa7ba927c89e8647be62f1",
+      "olean_sha256": "66ca25643406d78f5a09b0491186dbc41a12e1eb480e96ae2b6d6b2a3ff875aa",
+      "imports": [
+        "EarlyClassRoster96",
+        "EarlyFullConsecutivePackets96"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyClassRoster96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyClassRoster96.lean"
+        ],
+        "EarlyFullConsecutivePackets96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyFullConsecutivePackets96.lean"
+        ]
+      }
+    },
+    "EarlyResidualPhysicalModulo96": {
+      "source_sha256": "8f884a7d06208f198298f2b42148cb0ef9c07269a839468b2f70bf4db358e6f7",
+      "olean_sha256": "842bf3a87394d9a7cf8c9364e9bf952c14a256c9d59470b42d778831ba28ebef",
+      "imports": [
+        "EarlyFullConsecutivePackets96",
+        "EarlyReceiverModulo55"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyFullConsecutivePackets96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyFullConsecutivePackets96.lean"
+        ],
+        "EarlyReceiverModulo55": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave78/EarlyReceiverModulo55.lean"
+        ]
+      }
+    },
+    "EarlyResidualPhysicalCover96": {
+      "source_sha256": "144aaf46b428d791663777262126e4777807772d1d8fa37f8bd00856b7e5b299",
+      "olean_sha256": "c103b37935b74126c8f3aa15fdca51cece5377f4a7595078df3deb9ad2b0fc4b",
+      "imports": [
+        "EarlyResidualPhysicalModulo96"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyResidualPhysicalModulo96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyResidualPhysicalModulo96.lean"
+        ]
+      }
+    },
+    "EarlyWeightedSlots96": {
+      "source_sha256": "4370b7bf9d712a3a385b623c627ed243598c85328214b1fba0292d75ed952339",
+      "olean_sha256": "bfd179d54b8cf81b6fb9d5511ef309ab66cc4664b5a4c4edecd041637c4d1e3c",
+      "imports": [
+        "EarlyReceiverJoin56",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Fintype.Sigma",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyReceiverJoin56": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave80/EarlyReceiverJoin56.lean"
+        ]
+      }
+    },
+    "EarlyWeightedFrame96": {
+      "source_sha256": "d4f9470bf350f0442af82365305254e23145b3321d45b076024c1405385ad4a4",
+      "olean_sha256": "e297f4296f98e4ee2c86b163fd31e4244618c49098f26cb26b401759e1f6489b",
+      "imports": [
+        "EarlyWeightedSlots96",
+        "EarlyClassRoster96",
+        "EarlyPhysicalPacketPlanCore96"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyWeightedSlots96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyWeightedSlots96.lean"
+        ],
+        "EarlyClassRoster96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyClassRoster96.lean"
+        ],
+        "EarlyPhysicalPacketPlanCore96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyPhysicalPacketPlanCore96.lean"
+        ]
+      }
+    },
+    "EarlyGlobalWeightedSlots96": {
+      "source_sha256": "d221478f5faa648685f0cce6172792c9e4852dec0c96ee817a1be7d764595597",
+      "olean_sha256": "7496fa33d0e282f952ec90f4b790d8db568c31a204ee5ea28a4d470c3e9798c8",
+      "imports": [
+        "EarlyWeightedSlots96"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyWeightedSlots96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyWeightedSlots96.lean"
+        ]
+      }
+    },
+    "EarlyThirdGapFrame96": {
+      "source_sha256": "9733a067f9af6a16139aea56a3d7b4532913239212623f92cb71c5f0c93be302",
+      "olean_sha256": "fbaa490f754d6b3a12f8d1206c626ff459e004f107b6b4309e89ad5ca3374eb6",
+      "imports": [
+        "EarlyHallPacketPlan96",
+        "EarlyPhysicalMulticlass96",
+        "EarlyWeightedFrame96"
+      ],
+      "kernel_replay": "passed, imported declarations trusted",
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyHallPacketPlan96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyHallPacketPlan96.lean"
+        ],
+        "EarlyPhysicalMulticlass96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyPhysicalMulticlass96.lean"
+        ],
+        "EarlyWeightedFrame96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyWeightedFrame96.lean"
+        ]
+      }
+    },
+    "EarlyFullBoundaryPackets96": {
+      "source_sha256": "3bfbc938e33e5a117a85dbd1f841f63c95754a47e3a22eff95bf1f1b34d8e4aa",
+      "olean_sha256": "6e4670268f38fde91ae88a2025fd92fe2cc8b5d5120f78edb5b98645ebbaeab2",
+      "imports": [
+        "EarlyPaidTargetInjective95",
+        "EarlySpecifiedPrefixJoin96",
+        "EarlyResidualPacketInt94"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPaidTargetInjective95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95Bridge/EarlyPaidTargetInjective95.lean"
+        ],
+        "EarlySpecifiedPrefixJoin96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlySpecifiedPrefixJoin96.lean"
+        ],
+        "EarlyResidualPacketInt94": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave94/EarlyResidualPacketInt94.lean"
+        ]
+      }
+    },
+    "EarlyFullPrefixPackets96": {
+      "source_sha256": "b8e370513b459661b58565f1ff009aeb228d1bdb0b0e2d94e956abaf2efd8786",
+      "olean_sha256": "341beaf7705868f3fa597717b9c469f176b7877ccac4fda725181b222c013aee",
+      "imports": [
+        "EarlyPaidTargetInjective95",
+        "EarlySpecifiedPrefixJoin96",
+        "EarlyResidualPacketInt94"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPaidTargetInjective95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95Bridge/EarlyPaidTargetInjective95.lean"
+        ],
+        "EarlySpecifiedPrefixJoin96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlySpecifiedPrefixJoin96.lean"
+        ],
+        "EarlyResidualPacketInt94": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave94/EarlyResidualPacketInt94.lean"
+        ]
+      }
+    },
+    "EarlyPhysicalPacketPlanCore96": {
+      "source_sha256": "88abbd477c2ec644077a1b9c56708de4a8a317c1568ea1d4237ff21452deb28d",
+      "olean_sha256": "74e483e79070e3d115d1afce470c72381137b20b381cbfe450ba36f4b5a82fe3",
+      "imports": [
+        "EarlyPacketCyclicSlots96"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPacketCyclicSlots96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyPacketCyclicSlots96.lean"
+        ]
+      }
+    },
+    "EarlyHallPacketPlan96": {
+      "source_sha256": "9d168e57386ccb0739c627ca61d109d74ff80a49493d5278f5ca414d969a382c",
+      "olean_sha256": "e54852793172c72ef1301e8af1edc578d01c43a46a61788999299283027c9188",
+      "imports": [
+        "EarlyFullPrefixPackets96",
+        "EarlyPhysicalPacketPlan96"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyFullPrefixPackets96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyFullPrefixPackets96.lean"
+        ],
+        "EarlyPhysicalPacketPlan96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyPhysicalPacketPlan96.lean"
+        ]
+      }
+    },
+    "EarlyPacketCyclicSlots96": {
+      "source_sha256": "2dd9a4f8372dc04b75cc1af0f354959f7749147ec4de9145810b00f8ecfb6ae5",
+      "olean_sha256": "b108c495923b41bbb5659fc786c8f9b699a749d05f70a61b0ba797d49196184a",
+      "imports": [
+        "EarlyPaidTargetInjective95",
+        "EarlyReceiverJoin56"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPaidTargetInjective95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95Bridge/EarlyPaidTargetInjective95.lean"
+        ],
+        "EarlyReceiverJoin56": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave80/EarlyReceiverJoin56.lean"
+        ]
+      }
+    },
+    "EarlyPhysicalPacketPlan96": {
+      "source_sha256": "1ec0d1b31999e755c1d1e0fe78e19874ddd519b4c3e9067b586236a91de6c4d5",
+      "olean_sha256": "3b239da2e4a09615656c7607fb23aeb29b12d60c38f20d4eb28fba0e6dae5bcb",
+      "imports": [
+        "EarlyPhysicalPacketPlanCore96"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPhysicalPacketPlanCore96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyPhysicalPacketPlanCore96.lean"
+        ]
+      }
+    }
+  }
+}
