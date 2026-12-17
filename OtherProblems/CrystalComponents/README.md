@@ -37,4 +37,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Shifted square-class tensor determinant](Research/2026-12-17-shift-squareclass-norm/PROOF.md): cross-research audit, integer Kronecker determinant, bound N<11664*p^12*q^9/d^8 when (p-4)(q-4) is square, exact exclusion of i>=11 in that branch; [index caps for 7<=i<=10](Research/2026-12-17-shift-squareclass-norm/ADDENDUM.md), [executed verification](Research/2026-12-17-shift-squareclass-norm/verify.py), [log](Research/2026-12-17-shift-squareclass-norm/run.log). No full proof, direct arithmetic-tensor comparison application or Lean certification.
 
+- [Second cancellation and mixed-gcd constraints](Research/2026-12-17-second-cancellation/PROOF.md): dependent shifted-square-class lower bound p>d*q^2/25, exact exclusion of all i>=9 and of i>=4,p<=1000q, general mixed parameter gcd constraints; [verification](Research/2026-12-17-second-cancellation/verify.py), [ratio scan](Research/2026-12-17-second-cancellation/scan_ratio.py), [log](Research/2026-12-17-second-cancellation/run.log), [ratio log](Research/2026-12-17-second-cancellation/ratio.log). Not a full proof or Lean certification.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
