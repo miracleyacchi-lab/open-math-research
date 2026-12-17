@@ -1,0 +1,13 @@
+Actual stdout from check.py and structured.py in /mnt/data/kahn_polar_ratio:
+
+J-I 5 5 ([4, 4, 4, 4, 4], False, 5, 5, 5, 5)
+J-I 6 7 ([3, 3, 3, 3, 3, 3], False, 0, 1, 6, 6)
+J-I 8 11 ([7, 7, 7, 7, 7, 7, 7, 7], False, 8, 8, 8, 8)
+running counts 5 5 [20, 20, 20, 20] flat cases 309
+running counts 6 7 [40, 40, 40, 40] flat cases 1557
+running counts 8 11 [44, 44, 44, 44] flat cases 20137
+FINAL [44, 44, 44, 44] flat cases 20137
+circulant 5 5 invertible 51 stationary 1 pair-cancellation 1 new covered 1 uncovered 0 example None
+circulant 6 7 invertible 528 stationary 6 pair-cancellation 6 new covered 6 uncovered 0 example None
+
+The 44 random cases already satisfy the previous criterion; the 7 stationary circulant cases already satisfy the earlier elementary pair cancellation criterion. These are exact finite regressions of sufficient conditions, not a proof of universal solvability, nor formal verification of the geometric argument. The import in the saved circulant script is adjusted to the descriptive repository filename.
