@@ -1,5 +1,7 @@
 # Kahn: annihilator expansion in arbitrary dimension and exclusion of the quadratic boundary for deficit at least three
 
+> **Subsequent audit (2026-12-17):** For a minimum-order Kahn counterexample every proper independent row product is nonzero by restriction to an invertible smaller minor. Hence the doubled permanent-rank deficit is exactly one. Any minimum-order branches with deficit ≥2 discussed below are vacuous; their exclusion is not additional progress on the minimum-order problem. See [the correction and new dual-direction lemmas](KAHN-MINIMAL-DEFICIT-AUDIT-DUAL-LOCAL-20261217.md). The original text is retained for provenance.
+
 2026-12-17 JST. Partial paper results, not a proof of the unrestricted conjecture. No Lean kernel verification, no upstream submission, no claim of historical priority. The new results below do not rely on the claimed fixed-order proofs through order seven.
 
 ## 1. Setup and exact scope
