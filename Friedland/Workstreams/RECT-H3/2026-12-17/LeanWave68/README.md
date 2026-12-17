@@ -1,0 +1,5 @@
+# RECT-H3: pure-product spanning for the full six-row sewn kernel
+
+Build order: PaperSmallCoreRadial68 and PaperSlotSewnSpan68, then PaperSmallCoreHead68, PaperSmallCoreSpan68, and PaperSmallSlotWhole68. Exact eigen-identities give pure kernel directions for the four tail rows. Expanding in each eigenbasis removes all four tail coordinates. The two remaining coordinates are a rank-one radial from ker(P), using first-row injectivity and the common agreement there. This exhausts the core kernel without dimension counting. The 26 constructed v-dependent scalar lifts project onto the full scalar kernel. Their sum with the embedded pure core kernel therefore spans the whole sewn kernel and the sewn quotient is onto.
+
+The theorem still assumes the four actual eigenbases, invertibility/onto of the first core row, and the other stated geometric inputs. Supplying those conditions on a shared nonempty open, contact exclusion, and official H3 remain open. Standard-axiom ordinary Lean compilation only.

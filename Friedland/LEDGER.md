@@ -5919,3 +5919,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave67: SIX joint core record density
 
 [Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave67/README.md). Verified that both outputs of the same six row maps form a dense joint record on independent core vectors. Also verified the 26 independent pure-product lifts to the sewn kernel. The spectral and image-rank conditions and the full contact argument remain open.
+
+
+### LeanWave68: SIX whole sewn pure-product kernel span
+
+[Lean sources and logs](Workstreams/RECT-H3/2026-12-17/LeanWave68/README.md). With actual eigenbases of the four tail operators supplied, the rank-one core directions and 26 scalar lifts span the full sewn kernel, and the sewn map is onto. The simultaneous spectral and image-rank openings and the full contact argument remain open.
