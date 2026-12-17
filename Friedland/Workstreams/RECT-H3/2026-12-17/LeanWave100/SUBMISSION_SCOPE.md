@@ -1,0 +1,9 @@
+# Submission scope (not an official checker verdict)
+
+The [official rectangular H3 parent](https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3) lists checked R1 with H1 proved and H2 open. The [merged R1 reduction](https://github.com/lefttosolve2/open-math-agents/pull/186426) handles four families separately. The open child is the original H3 statement outside (a,c)=(4,b+1), (5,b+1), and triples (4,2k,2k+2), (6,2k,2k+4). The strict upper inequality, grid bound, rank and position of the universal tensor do not change.
+
+The [official verifier documentation](https://github.com/lefttosolve2/open-math-agents/blob/main/VERIFY.md) requires exact upstream type, normal dependency axioms only, and the lint gate. Current checker code gives the proof compilation 1800 seconds. Current lint has a default 512 KiB source cap, exact first parent import for a step/reduction, and restricts other imports to Mathlib. In particular, research-only imports cannot be copied unchanged into an upstream solution.
+
+The draft proposes a partition of residual H2 into a≤12, 13≤a≤24, 25≤a≤47, and a≥48, with the same residual exclusions throughout. If adopted, each group still needs a complete proof and the prerequisite reductions must be merged in the right order. No pull request is filed and no acceptance is claimed. Only local checks explicitly recorded in the receipt are counted.
+
+The actual candidate and source-lint verdict are under UnsubmittedDraft. The local Lean mirror uses the byte-extracted public parent's H2 definition and the candidate proof body; its main theorem compiled with standard axioms. This is not a replay of the compiled official parent module by official check.sh. The local public-source checks were against the upstream content inspected on 2026-12-17 (main shown as 9a2f273a6040bd2ec849bee97abf00adffe0d67f when checked).

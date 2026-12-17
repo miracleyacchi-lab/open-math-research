@@ -1,0 +1,327 @@
+{
+  "branch_parent": "f6ddb7745562984b79a371ee0229a501d0f6c427",
+  "paper_commit": "406860f29b06ae98dba887dbedf753496ea0803d",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "EarlyBalancedClassCounts100": {
+      "source_sha256": "11dbd0dc453ceee1eae4d2ab37186f3525bd4c01b2681fb313b20278c07604ac",
+      "olean_sha256": "6cc7dc9dd0b9c4e28a1b10073190b6bfc15573a9dde62c227b9af0fda2da2f9e",
+      "imports": [
+        "EarlyBalancedOwners100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyBalancedOwners100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyBalancedOwners100.lean"
+        ]
+      }
+    },
+    "EarlyBalancedClassMargins100": {
+      "source_sha256": "a8f3daa107f515992696ef963bdee296631a0c219efcf435741726b281df64d0",
+      "olean_sha256": "3d6c0523a7511ffd2cee89494b9da70299a8b06c8c8ef04e11486c7933ea43e0",
+      "imports": [
+        "EarlyBalancedClassCounts100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyBalancedClassCounts100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyBalancedClassCounts100.lean"
+        ]
+      }
+    },
+    "EarlyBalancedOwners100": {
+      "source_sha256": "7dfdd577c685fe21b996fa546da3df5e8b6183e456b630ae60b4a6317284c66b",
+      "olean_sha256": "c31da60e0ed4e92021de68cc658717daaaf692ae16e73ab2b368198b374b4c24",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Logic.Equiv.Fin.Rotate",
+        "Mathlib.Tactic.Ring"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {}
+    },
+    "EarlyBalancedParity100": {
+      "source_sha256": "f29bcca4fab6a90ea1fac0d6a051ab70f341b73e0aa1f149679b6fc3e302663e",
+      "olean_sha256": "acca630a64556efa16aa2fd2f1f49e2aee7abb92c959a0c7a20d1e9e3dae84f5",
+      "imports": [
+        "EarlyBalancedOwners100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyBalancedOwners100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyBalancedOwners100.lean"
+        ]
+      }
+    },
+    "EarlyExactProportionalRound103": {
+      "source_sha256": "5f3f8250979671489884d25645193c6d89bc43d2950b6e0c5b6e36c6a75ca6f4",
+      "olean_sha256": "0a0002606284d06c5276f360e5e7e6ab06b69de8ae0a42615af1c5b280c142ab",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Finset.Card"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {}
+    },
+    "EarlyOfficialAxisDraft100": {
+      "source_sha256": "e14ad1b5b34ef44815cef47c1c88ece2036743677f57f92fd0d38d70b38bbf11",
+      "olean_sha256": "b4f4dd79b5cfb6c447efa8e5dfc89612754cfef4ba565979f34754bbbd4e48d0",
+      "imports": [
+        "Mathlib.Algebra.Order.Floor.Div",
+        "Mathlib.Analysis.Complex.Basic"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {}
+    },
+    "EarlyThirdAnalyticBalance100": {
+      "source_sha256": "f0eae5f652d815a31eaa2b775b60e1ad7444b002065d6da9930b3286cce4c33a",
+      "olean_sha256": "8b12e5020dff8172f7f594122c3f97a430ae8984b27534bc49e19b6d3f9fc4c8",
+      "imports": [
+        "EarlyThirdBudgetIdentity100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdBudgetIdentity100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdBudgetIdentity100.lean"
+        ]
+      }
+    },
+    "EarlyThirdAnalyticGrid100": {
+      "source_sha256": "c71341c6dc555231def2a2562937bd740b3ef235af82d0134898d90bcbc0c329",
+      "olean_sha256": "2be8dad2d220fe370f7cb7e2e48b7013389ce8f14557ace02c6b886fb3cdeb76",
+      "imports": [
+        "EarlyThirdBalancedApplication100",
+        "EarlyThirdRankSurplus100",
+        "EarlyThirdBalancedPointwise100"
+      ],
+      "kernel_replay": "passed, imported declarations trusted",
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdBalancedApplication100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdBalancedApplication100.lean"
+        ],
+        "EarlyThirdRankSurplus100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdRankSurplus100.lean"
+        ],
+        "EarlyThirdBalancedPointwise100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdBalancedPointwise100.lean"
+        ]
+      }
+    },
+    "EarlyThirdBalancedApplication100": {
+      "source_sha256": "8f51d780d31e4a510b6343f7f280caea7fe5c2a3353a39f5b0a895640df72792",
+      "olean_sha256": "26763770ef50f2f45742878d38c75e27336f7fd2ac250dd71ec46963a0f755e4",
+      "imports": [
+        "EarlyThirdGridFromQuotas100",
+        "EarlyThirdGroupBalance100",
+        "EarlyBalancedClassCounts100",
+        "EarlyThirdPopulation100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdGridFromQuotas100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdGridFromQuotas100.lean"
+        ],
+        "EarlyThirdGroupBalance100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdGroupBalance100.lean"
+        ],
+        "EarlyBalancedClassCounts100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyBalancedClassCounts100.lean"
+        ],
+        "EarlyThirdPopulation100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdPopulation100.lean"
+        ]
+      }
+    },
+    "EarlyThirdBalancedPointwise100": {
+      "source_sha256": "7aa318b16620e47304c17d336011ffb65e191e6b11994e1f98d204995e176fe0",
+      "olean_sha256": "2abd1d45661ae5b038bd74792e8de270721dc768e7d0922c3ed86a69f36f112f",
+      "imports": [
+        "EarlyThirdParity100",
+        "EarlyThirdRankWindow100",
+        "EarlyBalancedParity100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdParity100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdParity100.lean"
+        ],
+        "EarlyThirdRankWindow100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdRankWindow100.lean"
+        ],
+        "EarlyBalancedParity100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyBalancedParity100.lean"
+        ]
+      }
+    },
+    "EarlyThirdBalancedSlack104": {
+      "source_sha256": "3a381dc7acd9906786d70fe1caf9ff82115d2a94b7e08062129a9abc68c3998c",
+      "olean_sha256": "6e69b947d679e36be6e24a98a7bea1edbb9680e35b0f02589a47e631aeebd4db",
+      "imports": [
+        "EarlyBalancedOwners100",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyBalancedOwners100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyBalancedOwners100.lean"
+        ]
+      }
+    },
+    "EarlyThirdBudgetIdentity100": {
+      "source_sha256": "143e6ea52bbc5bd33e7f237ffa605e6e9f803d2f47175db0a3499fb91406c0b3",
+      "olean_sha256": "f4685c4cbfd632884432833e290d98f242034a7e934072413d1e8ca3101a4600",
+      "imports": [
+        "EarlyPureNumericGrid102"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPureNumericGrid102": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave99/EarlyPureNumericGrid102.lean"
+        ]
+      }
+    },
+    "EarlyThirdGridFromQuotas100": {
+      "source_sha256": "bbb18699934694584b16e00f74803091695b9da0bcb3a003fb15f68cb6e81234",
+      "olean_sha256": "cf413e44da6a54de56d6ed24f8db8bd41ad18af458ba577dd77230dcdab8ca62",
+      "imports": [
+        "EarlyThirdReceiverCeiling100",
+        "EarlyThirdHallSlack100",
+        "EarlyTwoClassRound103"
+      ],
+      "kernel_replay": "passed, imported declarations trusted",
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdReceiverCeiling100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdReceiverCeiling100.lean"
+        ],
+        "EarlyThirdHallSlack100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdHallSlack100.lean"
+        ],
+        "EarlyTwoClassRound103": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyTwoClassRound103.lean"
+        ]
+      }
+    },
+    "EarlyThirdGroupBalance100": {
+      "source_sha256": "d4f11e66678d616a6c6478ba03933283015c0b98510f5fc5f58e4e280626f5b6",
+      "olean_sha256": "c04d81f3af292e1e27b81075fc53f0c5a4fb5158a02b5ce9ab58763f82a2cb51",
+      "imports": [
+        "EarlyThirdAnalyticBalance100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdAnalyticBalance100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdAnalyticBalance100.lean"
+        ]
+      }
+    },
+    "EarlyThirdHallSlack100": {
+      "source_sha256": "14df691deb703f1559902fc4b97d3cd7547f729ef60729c50b41f1f0f64bbce9",
+      "olean_sha256": "bd220fd9de8739ee67208c48da49a44506fa77697185684b714e1e42204afeca",
+      "imports": [
+        "EarlyThirdRoundedBounds100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdRoundedBounds100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdRoundedBounds100.lean"
+        ]
+      }
+    },
+    "EarlyThirdParity100": {
+      "source_sha256": "d3028bb8ae0e6a51d6bb4d843a0ff741f05010b3c3d458d393a217f476eb675d",
+      "olean_sha256": "4cca812058a853cc71222f7d87bd45e90a7a967803f7ebb19a938ab20ac0e65a",
+      "imports": [
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {}
+    },
+    "EarlyThirdPopulation100": {
+      "source_sha256": "85e14e97357b4ecfc0b1de2c838f24eef19b0d5fee74bc9ebd0518cf2d61de7d",
+      "olean_sha256": "0cfc184f2f1a97be6612df6e94493187e531f8cb6817a353c882ab77457e815e",
+      "imports": [
+        "EarlyThirdRoundedBounds100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdRoundedBounds100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdRoundedBounds100.lean"
+        ]
+      }
+    },
+    "EarlyThirdRankSurplus100": {
+      "source_sha256": "cf372ce4f12607cfd4046fbb4c23147aca61ab96bb20ff2f589d197a444fc3cd",
+      "olean_sha256": "714fd485947c4510dff4a776e308aded28a94d4f3c325d31c28fb1c8fbc834e3",
+      "imports": [
+        "EarlyThirdRankWindow100"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdRankWindow100": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdRankWindow100.lean"
+        ]
+      }
+    },
+    "EarlyThirdRankWindow100": {
+      "source_sha256": "e8be9f4c4d15c9980297b493d3bf9b3047b0f1f7dc497b4e649109612e7eeb68",
+      "olean_sha256": "52d20d2f1356aceac67b08427ae2216df4b3ceb6e02aa9bab51a799ac576495f",
+      "imports": [
+        "Target",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "Target": [
+          "Friedland/Workstreams/RECT-H3/2026-12-16/paper/Lean/Target.lean",
+          "Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave39/LongPencil/Sources/Target.lean",
+          "Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave39/Short/short-two-actual39/Target.lean",
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave42/Sixth/short-compact-ghost40/src/Target.lean"
+        ]
+      }
+    },
+    "EarlyThirdReceiverCeiling100": {
+      "source_sha256": "8413670479ada4222bf6b530ac77531417678d7c90fa8c6a44ef13fadd8593bc",
+      "olean_sha256": "549ae560a721cab71747d82f3e78a307c95d4811b6249d1dd8204b3f508ff10b",
+      "imports": [
+        "EarlyPureNumericGrid102"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPureNumericGrid102": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave99/EarlyPureNumericGrid102.lean"
+        ]
+      }
+    },
+    "EarlyThirdRoundFromSlack104": {
+      "source_sha256": "6e8cb457fb671a14ccba8bf004d891efae9539b9c102fe981939effc8c9eaf63",
+      "olean_sha256": "3cec9c9735d9c70893f95a0c967603dd24018083a3781809ca2ea9b0278af136",
+      "imports": [
+        "EarlyThirdBalancedSlack104",
+        "EarlyTwoClassRound103"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyThirdBalancedSlack104": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyThirdBalancedSlack104.lean"
+        ],
+        "EarlyTwoClassRound103": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyTwoClassRound103.lean"
+        ]
+      }
+    },
+    "EarlyThirdRoundedBounds100": {
+      "source_sha256": "621043fc4f8df3a954bf0589c7d1b4f0e94ffc69658830d6c5e3b9b1c6a63f7a",
+      "olean_sha256": "ed2f73e1af0b5e10eff15f068e7b1a3d8e53a008517541b398a0b0818805e53d",
+      "imports": [
+        "EarlyGlobalWeightedSlots96",
+        "Mathlib.Tactic.Ring"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyGlobalWeightedSlots96": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave96/EarlyGlobalWeightedSlots96.lean"
+        ]
+      }
+    },
+    "EarlyTwoClassRound103": {
+      "source_sha256": "873d336926b10c979add55a315014c0bc8f40d599070a3885a91faff218cc29e",
+      "olean_sha256": "03df8347cff4d8c8fde0d6687cd26529afd710361521acb818860f5361081273",
+      "imports": [
+        "EarlyExactProportionalRound103",
+        "Mathlib.Tactic.Ring"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyExactProportionalRound103": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave100/EarlyExactProportionalRound103.lean"
+        ]
+      }
+    }
+  }
+}
