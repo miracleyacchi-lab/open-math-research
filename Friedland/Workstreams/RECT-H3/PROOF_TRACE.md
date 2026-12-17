@@ -1531,3 +1531,8 @@ Unified the original and supplemental intervals plus all four historical points 
 The HIGHER audit identifies the remaining actual moving-flag fibre link and checks the exact primary-cell count without double-counting crosses.
 A verified remainder condition now also removes matching-compatible positive thin cases from that branch, and proves that uniform owner matching cannot settle its new complement.
 The concrete CENTERED endpoint has checked ingredients and a first pure-natural receipt, not yet a checked final GridSpan.
+
+
+### Long rectangular H3: finite slot books and unified routing
+
+[Proof boundaries, code and verification receipts](2026-12-17/LeanWave109Family/README.md). The checked uniform-owner reuse covers the actual infinite thin family (5k,20k−2,25k−1), k≥6, with membership and critical GridSpan both verified.

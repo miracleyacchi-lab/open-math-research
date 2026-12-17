@@ -1,0 +1,3 @@
+# Third-gap thin positive owner shortage: exact infinite family
+
+The [verified family](ThinFamily/EXAMPLES.md) proves actual critical GridSpan and literal ThirdThin107 membership at (a=5k,b=20k-2,c=25k-1) for every (kge6). It is an infinite example, not an enumeration. See the preceding ThinRemainder packet for the general signed route. The examples document separately analyzes nonoverlap with previous filters and a second family obstructing uniform owners; the latter symbolic family analysis is not called Lean-verified. The new module compiled/replayed in 5.864/11.631 seconds, peak 3,259,776 KiB.
