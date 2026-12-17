@@ -1,0 +1,1 @@
+Axiom audit pass: True. Lean 4.33.1, pinned Mathlib, Hall overlay then Hall46 and Glue51 before shared caches. Existing guard, -M3500 -j1 -DwarningAsError=true. One invocation only. No independent checker or complete early H3 claim.

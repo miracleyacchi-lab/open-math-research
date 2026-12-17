@@ -1241,3 +1241,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave68: SIX whole sewn pure-product kernel span
 
 [Lean sources and logs](2026-12-17/LeanWave68/README.md). With actual eigenbases of the four tail operators supplied, the rank-one core directions and 26 scalar lifts span the full sewn kernel, and the sewn map is onto. The simultaneous spectral and image-rank openings and the full contact argument remain open.
+
+
+### LeanWave69: verified cyclic residual Hall specialization
+
+[Lean sources and logs](2026-12-17/LeanWave69/README.md). EarlyHallCycle52 supplies the cyclic successor and two-exclusion bounds for the residual Hall bijection. The residual data constructed from tangent rows, seat and target glue, and full early are not yet proved.
