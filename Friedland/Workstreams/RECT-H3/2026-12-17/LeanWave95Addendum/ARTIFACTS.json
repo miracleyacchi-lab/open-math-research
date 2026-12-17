@@ -1,0 +1,52 @@
+{
+  "branch_parent": "e48c820697596417c4fd2dc0d772eac858a1728e",
+  "paper_commit": "406860f29b06ae98dba887dbedf753496ea0803d",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "EarlyPaidTargetInterval95": {
+      "source_sha256": "df177fac985f1f8ce3aa5458b673aecc61760f8c9a30c4ace20aa13805a4cce0",
+      "olean_sha256": "438a6c9838d9ffb7f50eb64460427560dd84ac65c4d0b16b55dea5a7fe8d34d8",
+      "imports": [
+        "EarlyFullPaidPackets95"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyFullPaidPackets95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/EarlyFullPaidPackets95.lean"
+        ]
+      }
+    },
+    "PaperGaleQuotientRank95": {
+      "source_sha256": "ced9b78d940c64c18584a00fbfb45f2ca26e463e2c4b34156111caf1715e36b1",
+      "olean_sha256": "4e723fcb50ee82af46e9c5a860826a59b032bd60f6075eaf7744b7df22bafa97",
+      "imports": [
+        "PaperGaleGraphKernel95"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "PaperGaleGraphKernel95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/PaperGaleGraphKernel95.lean"
+        ]
+      }
+    },
+    "SecondJointDensity96": {
+      "source_sha256": "250e58a790050012d427a0a27dd4cf418fbb966ecb7340b02dd216e00a61fba7",
+      "olean_sha256": "6f0dcd2c26903cb3573b06c91dbe612d4b86fe2376fefdda7fc4e0fec16c3e36",
+      "imports": [
+        "SecondJointMarked95",
+        "PaperArcNormalize87",
+        "PaperFibreSpecialize88"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "SecondJointMarked95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/SecondJointMarked95.lean"
+        ],
+        "PaperArcNormalize87": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave87/PaperArcNormalize87.lean"
+        ],
+        "PaperFibreSpecialize88": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave88/PaperFibreSpecialize88.lean"
+        ]
+      }
+    }
+  }
+}

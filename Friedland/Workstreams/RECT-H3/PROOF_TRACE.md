@@ -1381,3 +1381,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave95 original-label transport and actual joint deformations
 
 [Proof scope, checked sources and receipts](2026-12-17/LeanWave95/README.md). 3 of 13 fields complete; no new complete field. New guarded compiler passes: EarlyPaidSourceFibre93, EarlyPaidTargetFibre93, EarlyPaidCostBound95, EarlyFullPaidPackets94, EarlyFullPaidPackets95, SecondJointMarked95, PaperGaleRankSelected94, PaperGaleGraphKernel95, PaperChartVelocityMatrix95, SmallWideElementaryLong95, SmallWideElementaryMixed95, CenteredReverseStep113, CenteredReverseChain114, WideConstantExterior95. No official H3 checker acceptance. The previous entry heading is LeanWave94; its internal “Wave86” label refers to that Wave94 list.
+
+
+### LeanWave95Addendum ordered receiver intervals and quotient velocity
+
+[Proof scope, checked sources and receipts](2026-12-17/LeanWave95Addendum/README.md). 3 of 13 fields complete; no new complete field. New guarded compiler passes: EarlyPaidTargetInterval95, PaperGaleQuotientRank95, SecondJointDensity96. No official H3 checker acceptance. This addendum follows the Wave95 checkpoint.
