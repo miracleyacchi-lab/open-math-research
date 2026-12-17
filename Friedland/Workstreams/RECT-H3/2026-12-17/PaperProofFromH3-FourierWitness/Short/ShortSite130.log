@@ -1,0 +1,10 @@
+'RectangularH3.FortyEight.FourierShort.ordinary_coefficients_none' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.FourierShort.main_zero_of_projected_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.FourierShort.ordinary_coefficients_owner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o ShortSite130.olean ShortSite130.lean exit= 0 rss_kB= 2094204 elapsed_seconds= 2.789

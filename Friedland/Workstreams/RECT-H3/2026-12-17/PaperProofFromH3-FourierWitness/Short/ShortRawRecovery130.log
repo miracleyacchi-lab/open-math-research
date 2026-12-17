@@ -1,0 +1,5 @@
+'RectangularH3.FortyEight.FourierShort.siteQ_shortRawColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.FourierShort.short_raw_coefficients_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o ShortRawRecovery130.olean ShortRawRecovery130.lean exit= 0 rss_kB= 3369320 elapsed_seconds= 3.673

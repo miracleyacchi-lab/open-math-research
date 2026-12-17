@@ -1,0 +1,14 @@
+'RectangularH3.FortyEight.FourierShort.siteQ_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.FourierShort.mainSiteOwners_in_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.FourierShort.mainSiteOwners_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.FourierShort.solitaryOrdinaryOwner_in_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.FourierShort.solitaryOrdinaryOwner_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o ShortSiteOwners130.olean ShortSiteOwners130.lean exit= 0 rss_kB= 2099900 elapsed_seconds= 2.002

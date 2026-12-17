@@ -1,0 +1,7 @@
+'RectangularH3.FortyEight.FourierShort.shortResidual_to_physicalColumn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.FourierShort.physicalChart_of_shortSite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o ShortLiteral130.olean ShortLiteral130.lean exit= 0 rss_kB= 2115392 elapsed_seconds= 2.251

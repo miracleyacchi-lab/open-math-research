@@ -1,0 +1,23 @@
+source	this_commit	prior_fourier	other
+Global/FourierFullBlock130.lean		FourierActual129,FourierMinorOpen129	
+Integral/FourierIntegralLocal130.lean		FourierMinorOpen129	Mathlib.Data.Fintype.CardEmbedding
+Baseline/FourierKernelRoster130.lean		MainAssembly129	Mathlib.LinearAlgebra.Basis.VectorSpace,Mathlib.LinearAlgebra.Dimension.Constructions,Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+Owners/FourierOwnership130.lean			Mathlib.Logic.Equiv.Fin.Basic
+Owners/FourierRadialCount130.lean			Mathlib.Data.Fintype.Card,Mathlib.Data.Fintype.Fin,Mathlib.Data.Fintype.Prod,Mathlib.Data.Fintype.Sigma,Mathlib.Data.Fintype.Sum,Mathlib.Data.Nat.Basic,Mathlib.Tactic.Ring
+Main/MainColumnZero129.lean		FourierFiniteChart129,MainChart129	
+Short/ShortSite130.lean		FourierShortPivot129	
+Integral/FourierIntegralBatch130.lean	FourierIntegralLocal130		Mathlib.Algebra.CharZero.Infinite
+Main/FourierMainQuarter130.lean	MainColumnZero129		
+Baseline/FourierPhysicalBaseline130.lean	FourierKernelRoster130		Mathlib.LinearAlgebra.Finsupp.LinearCombination,Mathlib.LinearAlgebra.StdBasis
+Owners/FourierSelect130.lean	FourierOwnership130,FourierRadialCount130	FourierColumnLifting129	Mathlib.Logic.Equiv.Set
+Short/ShortLiteral130.lean	ShortSite130	MainRecurrence129	
+Short/ShortSiteOwners130.lean	ShortSite130	FourierShortOwners129	Mathlib.LinearAlgebra.LinearIndependent.Basic,Mathlib.Tactic.FinCases,Mathlib.Tactic.LinearCombination
+Integral/FourierIntegralAdapter130.lean	FourierFullBlock130,FourierIntegralBatch130		
+Integral/FourierIntegralBudget130.lean	FourierIntegralBatch130		
+Owners/FourierLiteralRoster130.lean	FourierFullBlock130,FourierSelect130		Mathlib.LinearAlgebra.Matrix.ToLin
+Baseline/FourierMainBaseline130.lean	FourierPhysicalBaseline130		
+Main/FourierMainProjected130.lean	FourierPhysicalBaseline130,MainColumnZero129		
+Main/FourierOffOwnerExpand130.lean	FourierPhysicalBaseline130		
+Owners/FourierSiteSelection130.lean	FourierSelect130		Mathlib.Logic.Embedding.Basic
+Short/ShortPhysicalZero130.lean	MainColumnZero129,ShortLiteral130		
+Short/ShortRawRecovery130.lean	ShortPhysicalZero130		Mathlib.LinearAlgebra.LinearIndependent.Basic
