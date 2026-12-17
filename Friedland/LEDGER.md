@@ -6159,3 +6159,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave106Addendum all-width first axis four
 
 [Checked axis four for the third gap](Workstreams/RECT-H3/2026-12-17/LeanWave106Addendum/README.md). First axis four, third gap c=b+5, complete exact GridSpan for every width b≥4 with strict compiler and separate kernel replay. 3/13 full fields; 76 planned bundles remain.
+
+
+### LeanWave106FiveAxis all-width first axis five and canonical layer five
+
+[Checked axis five and canonical layer five](Workstreams/RECT-H3/2026-12-17/LeanWave106FiveAxis/README.md). Verified actual third-gap GridSpan for a=5 and all b≥5: 21 exact pure-packet endpoints, 15 typed small-width certificates and a verified final join. The complete positive canonical t=5 GridSpan (including all 110 thin cases) is also strictly verified. 3/13 full fields; 76 planned bundles remain.
