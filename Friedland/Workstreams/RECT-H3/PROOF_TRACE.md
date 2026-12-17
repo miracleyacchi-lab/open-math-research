@@ -1672,3 +1672,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: correlated cuts and actual contact motion with parallel H3 Lean implementation
 
 [Checked results and scope](2026-12-17/PaperProofFromH3-CutsAndMotion/README.md). No final rectangular H3 proof is claimed. The narrow results are formal statements of cut rank, contact motion or intermediate paper obligations.
+
+
+### Rectangular H3: actual outside full spark and evaluation of correlated cuts
+
+[Checked results and scope](2026-12-17/PaperProofFromH3-OutsideSparkAndEvaluation/README.md). The direct outside relation ranks are uniform in the actual polynomial family. Conditional terminal pieces and unproved geometric/selector obligations are kept separate from completed H3.

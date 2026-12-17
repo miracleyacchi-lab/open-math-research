@@ -1,0 +1,25 @@
+Equiv.sigmaAssoc.{u_1, u_2, u_3} {α : Type u_1} {β : α → Type u_2} (γ : (a : α) → β a → Type u_3) :
+  (ab : (a : α) × β a) × γ ab.fst ab.snd ≃ (a : α) × (b : β a) × γ a b
+Equiv.sigmaCongrRight.{u_1, u_2, u_3} {α : Type u_3} {β₁ : α → Type u_1} {β₂ : α → Type u_2}
+  (F : (a : α) → β₁ a ≃ β₂ a) : (a : α) × β₁ a ≃ (a : α) × β₂ a
+Function.Embedding.sigmaMap.{u_1, u_2, u_3, u_4} {α : Type u_1} {α' : Type u_2} {β : α → Type u_3} {β' : α' → Type u_4}
+  (f : α ↪ α') (g : (a : α) → β a ↪ β' (f a)) : (a : α) × β a ↪ (a' : α') × β' a'
+Equiv.sigmaCongrLeft.{u_1, u_2, u_3} {α₁ : Type u_1} {α₂ : Type u_2} {β : α₂ → Type u_3} (e : α₁ ≃ α₂) :
+  (a : α₁) × β (e a) ≃ (a : α₂) × β a
+Equiv.sigmaCongrLeft'.{u_1, u_2, u_3} {α₁ : Type u_1} {α₂ : Type u_2} {β : α₁ → Type u_3} (f : α₁ ≃ α₂) :
+  (a : α₁) × β a ≃ (a : α₂) × β (f.symm a)
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Fintype.sum_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid M] (f : α₁ ⊕ α₂ → M) : ∑ x, f x = ∑ a₁, f (Sum.inl a₁) + ∑ a₂, f (Sum.inr a₂)
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+finRotate (n : ℕ) : Equiv.Perm (Fin n)
+finRotate_succ (n : ℕ) : finRotate (n + 1) = finAddFlip.trans (finCongr ⋯)
+coe_finRotate {n : ℕ} (i : Fin n.succ) : ↑((finRotate n.succ) i) = if i = Fin.last n then 0 else ↑i + 1
+Nat.mul_div_le (m n : ℕ) : n * (m / n) ≤ m
+Nat.div_add_mod (m n : ℕ) : n * (m / n) + m % n = m
+RectangularH3.SmallWide.Near132.SlotCount {a c : ℕ} {M : Fin a → ℕ} (next : Equiv.Perm (Fin a)) (g : Fin a) : ℕ
+RectangularH3.EarlyTransport46.cyclicPivotLabel97 {a r : ℕ} {M : Fin a → ℕ} (roster : (g : Fin a) × Fin (M g) ≃ Fin r)
+  (g : Fin a) : Fin (M g) ↪ Fin r
+Matrix.{u, u', v} (m : Type u) (n : Type u') (α : Type v) : Type (max u u' v)
