@@ -6365,3 +6365,8 @@ M: records the exact pivot-incidence contradiction for SIXTYFIVE under arbitrari
 ### Rectangular H3: owner-local evaluation and balanced support
 
 [Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-OwnerLocalFields/README.md). Lean proves a single balanced owner specialization preserving the incidence budget and proportional support, with algebraically independent first marks. The generic mixed incidence input, column evaluation and final H3 assembly are separate; CENTERED and SIX_ONE advances do not close those branches.
+
+
+### Rectangular H3: explicit owner pivot and cut evaluation
+
+[Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-OwnerPivotEvaluation/README.md). The same-mark evaluation, balanced specialization and scalar comparison are joined directly to all 938 verified mixed rows. Actual generic geometry and profile coverage are still required. CENTERED histogram-to-GridSpan and SIX_ONE local two-bin surjectivity are separate verified advances, not a complete H3 proof.
