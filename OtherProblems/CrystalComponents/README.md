@@ -10,5 +10,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 - [2026-12-17 real roots and monodromy](Research/2026-12-17-real-monodromy/PROOF.md): absolute indecomposability, symmetric monodromy, genus and gonality bounds; [checks](Research/2026-12-17-real-monodromy/verify.py).
 - [2026-12-17 reduced quotient bounds](Research/2026-12-17-reduced-quotient/PROOF.md): effective finite algorithm for any reduced quotient numerator bound, arbitrary indices and parameters; [checks](Research/2026-12-17-reduced-quotient/verify.py).
 - [2026-12-17 reduced gap and factor transport](Research/2026-12-17-gap-transport/PROOF.md): effective bounded-gap algorithm, cubic prime-power exclusion and parameter transport; [checks](Research/2026-12-17-gap-transport/verify.py).
+- [2026-12-17 transport matrix and common-quotient bounds](Research/2026-12-17-transport-matrix/PROOF.md): exact transport, bounded E and D, prime-quotient exclusion; [E check](Research/2026-12-17-transport-matrix/verify.py), [D check](Research/2026-12-17-transport-matrix/check_D.py).
 
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
