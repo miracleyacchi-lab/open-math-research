@@ -1,0 +1,194 @@
+{
+  "branch_parent": "1f8ee63ff615fb3405c90f0c44ce4372ef14ffee",
+  "paper_commit": "406860f29b06ae98dba887dbedf753496ea0803d",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "EarlyPaidSourceFibre93": {
+      "source_sha256": "1211bff8b478391b257ca037e818c88160cef98825fd529e7f2a9f78e6d3b038",
+      "olean_sha256": "2d4c233149131d8ac5e47f5de49a0a656c21df87c88d69d8a6aaa26da5c7fe3b",
+      "imports": [
+        "EarlyPathPaidUnits93"
+      ],
+      "kernel_replay": "passed, imported declarations trusted",
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPathPaidUnits93": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave93/EarlyPathPaidUnits93.lean"
+        ]
+      }
+    },
+    "EarlyPaidTargetFibre93": {
+      "source_sha256": "05b45aeeca6189dc645c16da4d0c4045a8bb1743d36d1b5cb94afc3690752a43",
+      "olean_sha256": "dad3a7dffad989d3e76b145baeec5d4f4cc250d487e31e91229ac7caf13fcea6",
+      "imports": [
+        "EarlyPaidSourceFibre93"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPaidSourceFibre93": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/EarlyPaidSourceFibre93.lean"
+        ]
+      }
+    },
+    "EarlyPaidCostBound95": {
+      "source_sha256": "5a8973ed8914d2bb1b24a641b8d7b86545d18b3a36e5ce7b4d2ef2df41110c74",
+      "olean_sha256": "6be7ed1d55ec208d53b25d152ca732ec611e6f4e6dd4972cef2c8f2bdee70c1d",
+      "imports": [
+        "EarlyPaidTargetFibre93"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPaidTargetFibre93": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/EarlyPaidTargetFibre93.lean"
+        ]
+      }
+    },
+    "EarlyFullPaidPackets94": {
+      "source_sha256": "42eb692f5366efde71a9ececc493d53692144af7aff5ee524b63cedc97082117",
+      "olean_sha256": "40a6c221f62d749a8b820d7e2f16096b4bf92b2ad51959b5e557389ef0762727",
+      "imports": [
+        "EarlyPaidTargetFibre93",
+        "EarlyResidualPacketInt94"
+      ],
+      "kernel_replay": "passed, imported declarations trusted",
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPaidTargetFibre93": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/EarlyPaidTargetFibre93.lean"
+        ],
+        "EarlyResidualPacketInt94": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave94/EarlyResidualPacketInt94.lean"
+        ]
+      }
+    },
+    "EarlyFullPaidPackets95": {
+      "source_sha256": "150cbb8ca9a5151f3e014a25bea9e1b3dac88a036d9b930ba5688ee75b98174f",
+      "olean_sha256": "7ae563d2092ab228bd81f76f7f4c39efc81f751795b9dd9efabf1495d54427f4",
+      "imports": [
+        "EarlyPaidCostBound95",
+        "EarlyResidualPacketInt94"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "EarlyPaidCostBound95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/EarlyPaidCostBound95.lean"
+        ],
+        "EarlyResidualPacketInt94": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave94/EarlyResidualPacketInt94.lean"
+        ]
+      }
+    },
+    "SecondJointMarked95": {
+      "source_sha256": "dab62c953efb92ca246f7edc42fe3a29ca01c4e735b9944f92a5e6c43e2ef5d1",
+      "olean_sha256": "3a298efe0616e959b85673d00bddbfab72365288687634ffbce4bf7638580e85",
+      "imports": [
+        "SecondPhysicalCovector93",
+        "PaperPolynomialRankGuard91"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "SecondPhysicalCovector93": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave93/SecondPhysicalCovector93.lean"
+        ],
+        "PaperPolynomialRankGuard91": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave91/PaperPolynomialRankGuard91.lean"
+        ]
+      }
+    },
+    "PaperGaleRankSelected94": {
+      "source_sha256": "224d42c61dc9d295dc237f102e9cb0cf910a14287261fce4ed8e654a0db5ef24",
+      "olean_sha256": "33de923f0904652ce7d9f79dd4394e9c81663ef9479c7d1ff9078ba1222fc645",
+      "imports": [
+        "PaperGaleVelocityLinear94",
+        "PaperChartVelocityMatrix95"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "PaperGaleVelocityLinear94": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave94/PaperGaleVelocityLinear94.lean"
+        ],
+        "PaperChartVelocityMatrix95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/PaperChartVelocityMatrix95.lean"
+        ]
+      }
+    },
+    "PaperGaleGraphKernel95": {
+      "source_sha256": "31cdb2d4fb62ec9197b5570f3b20300cb7bd941e125621a5d8d3a1e167f8ef57",
+      "olean_sha256": "a477939b8c7afc2517b6d8ae1381ae6160cf0022bf6bcf31e8f51fd1a0c99b60",
+      "imports": [
+        "PaperGaleVelocityLinear94"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "PaperGaleVelocityLinear94": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave94/PaperGaleVelocityLinear94.lean"
+        ]
+      }
+    },
+    "PaperChartVelocityMatrix95": {
+      "source_sha256": "7c3e3ccb6e1f14baf237fbfc0ec24b9d470d17a7c2d034cb1f1d348a81522817",
+      "olean_sha256": "5944532a38c9131ca9e09b2c0e429a23fad65912471224c0a32da904afda9851",
+      "imports": [
+        "PaperChartVelocityMatrix94"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "PaperChartVelocityMatrix94": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave94/PaperChartVelocityMatrix94.lean"
+        ]
+      }
+    },
+    "SmallWideElementaryLong95": {
+      "source_sha256": "36a63d394facb98efd0f56883ea87cd5b74f1821d72fce6fe214c60e5399578a",
+      "olean_sha256": "c5600b6f7d9dd17079e20f5345f9d751305d19cc9680e0982838e31e74be06dd",
+      "imports": [
+        "SmallWideActualSharedShort92"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "SmallWideActualSharedShort92": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave92/SmallWideActualSharedShort92.lean"
+        ]
+      }
+    },
+    "SmallWideElementaryMixed95": {
+      "source_sha256": "997fa88bcaf7b50f2363255340196adcd96cdd86f50a7c8a0e94f32789174d07",
+      "olean_sha256": "c90577f405236a1161571995b1edd2d5ed898d1488da152e1aa07daff75b1b6f",
+      "imports": [
+        "SmallWideElementaryLong95"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "SmallWideElementaryLong95": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/SmallWideElementaryLong95.lean"
+        ]
+      }
+    },
+    "CenteredReverseStep113": {
+      "source_sha256": "581688cf7a7ff87f571c1fad3950bc5f8c3d75b10abcdf5632f0545f6c22ec70",
+      "olean_sha256": "743a658530ec6a2eb2bad8a84c512e2408be635075e9a0b2e037bc7e8ff98f7c",
+      "imports": [
+        "CenteredSuccessor112"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "CenteredSuccessor112": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave94/CenteredSuccessor112.lean"
+        ]
+      }
+    },
+    "CenteredReverseChain114": {
+      "source_sha256": "1da5dc6f6fea7b9e2021183f0866d3cdc9bb084135bb02f37c59740afa7c61f1",
+      "olean_sha256": "472ea9f8ed8f3d51ae27473d1e551e3f17c83f6fe8bb000b3b1ca6b04840dbeb",
+      "imports": [
+        "CenteredReverseStep113"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "CenteredReverseStep113": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave95/CenteredReverseStep113.lean"
+        ]
+      }
+    },
+    "WideConstantExterior95": {
+      "source_sha256": "6a6e73ddd1096b992316990d8f2e671e4f00a869004238309e7e6a915e90a39a",
+      "olean_sha256": "79fcacb7f9ddb18fcf50b809fbba0e73d2ab7ce8dd15d5f3e8fedf0c70fc4d35",
+      "imports": [
+        "WideExternalRelation94"
+      ],
+      "same_bytes_source_paths_for_local_direct_imports": {
+        "WideExternalRelation94": [
+          "Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave94/WideExternalRelation94.lean"
+        ]
+      }
+    }
+  }
+}

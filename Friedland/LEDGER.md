@@ -6059,3 +6059,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### LeanWave94 actual Hall transport and common physical pooling
 
 [Scope audit and evidence](Workstreams/RECT-H3/2026-12-17/LeanWave94/README.md). 3 of 13 full fields, unchanged. All Wave86 checked modules: PaperSupportVelocityRank93, PaperRankSelectedPivot94, PaperChartVelocityMatrix94, PaperLinearChartDensity94, PaperGaleSelectedDensity94, PaperGaleVelocityLinear94, SmallWidePrivateMixed94, CenteredSuccessor112, SecondPhysicalTransverse94, EarlyPacketAtomic94, EarlyResidualPacketExact94, EarlyResidualPacketInt94, WideExternalRelation94. No official H3 checker result.
+
+
+### LeanWave95 original-label transport and actual joint deformations
+
+[Proof scope, checked sources and receipts](Workstreams/RECT-H3/2026-12-17/LeanWave95/README.md). 3 of 13 fields complete; no new complete field. New guarded compiler passes: EarlyPaidSourceFibre93, EarlyPaidTargetFibre93, EarlyPaidCostBound95, EarlyFullPaidPackets94, EarlyFullPaidPackets95, SecondJointMarked95, PaperGaleRankSelected94, PaperGaleGraphKernel95, PaperChartVelocityMatrix95, SmallWideElementaryLong95, SmallWideElementaryMixed95, CenteredReverseStep113, CenteredReverseChain114, WideConstantExterior95. No official H3 checker acceptance. The previous entry heading is LeanWave94; its internal “Wave86” label refers to that Wave94 list.
