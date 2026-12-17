@@ -27,4 +27,6 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Prime-power complement bounds](Research/2026-12-17-prime-power-complement/PROOF.md): arbitrary-index effective bound for the complement of a full prime power in the larger cofactor (and smaller one for q=4), exact exclusion through 50, elimination of four-prime index-three branches and additional index-four restrictions; [executed scan](Research/2026-12-17-prime-power-complement/verify.py), [small rows](Research/2026-12-17-prime-power-complement/check_small.py).
 
+- [Two-sided uniform prime-power complement bound](Research/2026-12-17-smaller-complement-uniform/PROOF.md): arbitrary-parameter polynomial bound on n+1 in either cofactor complement, complete smaller-complement exclusion through 9, exact unrestricted quadratic reformulation; [executed verification](Research/2026-12-17-smaller-complement-uniform/verify.py). The M=11 run was incomplete.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
