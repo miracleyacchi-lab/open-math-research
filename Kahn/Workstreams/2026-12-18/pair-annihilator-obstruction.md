@@ -1,0 +1,8 @@
+# Pair annihilator obstruction (partial, not Lean checked)
+Use normalized column setup from arbitrary-support-annihilator-constraints.md. Let b_i be images of B_i modulo W, with affine independence, and K=Ann(G). For any distinct i,j, B_i-B_j is not in K by minimality since b_i-b_j !=0.
+
+Suppose B_i B_j belongs to K. By minimality b_i,b_j are linearly dependent. Neither b_i nor b_j can be zero unless the other is independent of the remaining s-2 images; handle zero cases directly below. Put H=product of all B_l with l different from i,j. Since e_{s-1} belongs to K and all terms except the two omitting i or j contain B_i B_j, (B_i+B_j)H belongs to K. The images of the other s-2 forms together with b_i-b_j are independent: any relation would be a relation on the s images, whose unique relation is supported on i,j (because the pair is dependent) and has nonzero coefficient sum. In particular the other images together with any nonzero vector in span(b_i,b_j) are independent. This also covers one image zero, since their difference is nonzero. Thus minimality forces b_i+b_j=0. Both images are consequently nonzero in characteristic !=2.
+
+Write E=e_{s-3} of the other s-2 forms (including e_0=1). Modulo K, e_{s-2}=H+(B_i+B_j)E, since remaining terms contain B_i B_j. Hence B_i+B_j cannot belong to K: otherwise H belongs to K, contradicting independence of the other s-2 images. Therefore every annihilating pair satisfies b_i=-b_j !=0, B_i+B_j in W but not in K. The unique relation among all b's is supported exactly on that pair, so at most one unordered pair can have B_i B_j in K.
+
+This is a necessary condition only, not a full exclusion. No new literature search or formal verification performed.
