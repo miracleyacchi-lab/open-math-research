@@ -1,0 +1,99 @@
+{
+  "oma": "764a9eedbbce5b5e21ae15cdb2ea269ca78b3726",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "leanprover/lean4:v4.33.1",
+  "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    ".github/workflows/batch-check.yml": {
+      "bytes": 51548,
+      "blob": "4bf1b008fae6c928370e5a677203fea8ae05b49b",
+      "sha256": "20543452ffb7294c74266e375fefd1f5e10760c47807944ac6e659302887349c"
+    },
+    ".github/workflows/check-proof.yml": {
+      "bytes": 9773,
+      "blob": "7b86792069df495766a9f9aa0da82f3b704d5a2f",
+      "sha256": "3c586bee167e6420c817cc75db641796b5d142aef877806e328a77ff0a345314"
+    },
+    "VERIFY.md": {
+      "bytes": 12511,
+      "blob": "84034bf61be8dcb382cc1e204f16fc131499bca6",
+      "sha256": "a4aa4a69b2040b5422689adb5abcf73e17524b992f7e02b60e5fae60df3dc28c"
+    },
+    "data/catalog.json": {
+      "bytes": 3586087,
+      "blob": "f192b5794c4601cd49af2be728e5a78728dc562f",
+      "sha256": "18a68b3c561a3f94b7d03ead2e92f021834b392b1387fca0a7d207079bf18896"
+    },
+    "data/placeholders.json": {
+      "bytes": 17194,
+      "blob": "472e3dbffd748bf8a7c9a7b115bae2c4691117c9",
+      "sha256": "0e41abb773b4e029b73bf9e36c922311a8e90066482d738d4a1063929db60334"
+    },
+    "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3.R1.H1.lean": {
+      "bytes": 63575,
+      "blob": "4d388d683193793aba6dba3da19f9c6dc60198b7",
+      "sha256": "ad8950031da99ded0b8ea364eaaba29cd501425c2bf58192035a74411f84c0f8"
+    },
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H3.R1.lean": {
+      "bytes": 34270,
+      "blob": "a88dc90e53ef1060432e0bfbd14bb67958d4af51",
+      "sha256": "858f134ecae5f9860f16c69175f5661d01734cfd57ba91322e2d45adc0f443db"
+    },
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.lean": {
+      "bytes": 7079,
+      "blob": "e14cfa345c4ce68b585750a8d302e50e45d18b4e",
+      "sha256": "f73f500e158ce70add72b90af8320f6ff91f714afa68f1f22ca9d8b109c98c4a"
+    },
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.lean": {
+      "bytes": 440726,
+      "blob": "673c04b5d83642f872bcde896424ac50edd7ae1e",
+      "sha256": "ef72d7e85dce4249f6ad14a3729af3f35a841638a2e0a9c7488afbaa8b2e0ce6"
+    },
+    "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean": {
+      "bytes": 37854,
+      "blob": "34ef7941b6dc9418c877acd25fef135c4b446715",
+      "sha256": "beb604cf5512f5e885450ddda49776ec3c9c42b76132189cd75c14d43eaf9772"
+    },
+    "tools/batch_check.sh": {
+      "bytes": 110650,
+      "blob": "f0bb68d2b3880defc82f08fddf7b27ed24812898",
+      "sha256": "84166de0ebc9c8daafa05836312570ee80d89130381cad27bb2ff8f494c599a6"
+    },
+    "tools/check.sh": {
+      "bytes": 24556,
+      "blob": "c3be00318ef49888528dc9f41b4687a53242cbde",
+      "sha256": "403ed63a82f8799653835ba52d62d31ebc7f7cd1b57847394ba5581026850fa8"
+    },
+    "tools/large_proofs.txt": {
+      "bytes": 813,
+      "blob": "968d23a10027c5d00c86a1d1688a8f4ed627f82d",
+      "sha256": "f0aff425394338f1f854cc5257325e6f7f9493af3ff458b344f3ec564e57c06d"
+    },
+    "tools/lint.py": {
+      "bytes": 65844,
+      "blob": "000095cd45a9301ecf8245e3ccc691a24f57bb3c",
+      "sha256": "9b525b9723b48f4514d7ef6db16f422a77d09bf8ec95e66d8fb589f66cd0020b"
+    },
+    "tools/oma_audit.lean": {
+      "bytes": 2563,
+      "blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "sha256": "d473a98797e10a52126c5960dcdd64c54fe1fb85124b8c4abecb6428d8da820f"
+    },
+    "tools/oma_guard.lean": {
+      "bytes": 7009,
+      "blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+      "sha256": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f"
+    },
+    "tools/oma_stage.lean": {
+      "bytes": 3990,
+      "blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "sha256": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4"
+    },
+    ".github/workflows/warm-lean-cache.yml": {
+      "bytes": 5635,
+      "blob": "c558d5992423f33a54a1654b1018f4dbe09212d9",
+      "sha256": "b895fc1802ba08dd99d16f7fb23ac5d1cb0ead514c58f9fda9eccb6b9b4e7c96"
+    }
+  }
+}

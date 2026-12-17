@@ -6184,3 +6184,8 @@ Actual witnesses at (12,120,124;703) and (12,139,141;811) both pass Lean. Combin
 ### Long rectangular H3: checked geometric bridges and routing
 
 [Proof boundaries, code and verification receipts](Workstreams/RECT-H3/2026-12-17/LeanWave108/README.md). FORTYEIGHT §2: the genuine maximum-rank Jacobian relation implies the per-label restricted-Hessian radical condition, with an explicit fixed-coefficient conormal and a replayable local block proof. No global converse, new whole PaperInputs field, or official submission is asserted.
+
+
+### Long rectangular H3: checked geometric bridges and routing
+
+[Proof boundaries, code and verification receipts](Workstreams/RECT-H3/2026-12-17/LeanWave108Links/README.md). The third-gap compact catalog removes the checked 28 supplemental rows (95 distinct widths), with literal GridSpan and backwards integration. Verified PROJECTIVE_RECORD descent on genuine shared configurations and the CENTERED label/correction selection. Whole PaperInputs: 3/13; official H3 and submission still open.
