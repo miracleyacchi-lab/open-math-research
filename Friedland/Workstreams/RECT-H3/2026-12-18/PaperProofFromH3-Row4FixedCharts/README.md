@@ -21,3 +21,5 @@ Set the repository's pinned Lean toolchain and predecessor .olean directories in
 The verified `SplitFrameChange160` and `SplitQuotientChange160` remove one compatibility premise from reverse realization: replacing the constructed quotient by the literal head quotient multiplies every coefficient of a fixed donor frame by the same nonzero determinant. Compile the former before the latter. This is row-by-row, so support restrictions and the earlier-label vanishing survive the change.
 
 The segmented typed coefficient decoder `SplitPackedCoeff160` was checked separately (including the exact three donor masks of seat 0/9). It reads all slots into the typed index space. The full packed receipt independent comparison is from the C replay; no claim that each packed entry was proved equal to an actual polynomial column, or that the local rank theorem is instantiated globally.
+
+[Actual fixed-frame tangent repair and reduced CORE_FANS charts](../PaperProofFromH3-Row4ActualSeat/README.md).
