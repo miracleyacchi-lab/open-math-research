@@ -12,3 +12,5 @@ The independent exact audit (C) verifies packet membership, physical paint, rank
 **Verified for receiver 1:** all 39 middle seat matrices reach rank 26 at one common middle point, and the seat sum spans 26×39 = 1,014 projected coordinates. A separate exact third proof gives all 39 seats on one common third assignment. The unit-only 728 rows have pointwise literal geometry, factor, and projection proofs. For the 11 nested seats, the structural core+earlier origins are checked; their final literal row reindexing and receiver-ready packaging are not claimed here.
 
 Supplement: the generic literal-column evaluation and all 93 surviving nested core rows (including the truncated exceptional ticket) are now verified with exact polynomial readback. The remaining prefix/completion origins must still be tied to the fixed third labels and the final receiver-ready record.
+
+[Receiver 1 actual derivative slice](../PaperProofFromH3-Row4Receiver1Closed/README.md).
