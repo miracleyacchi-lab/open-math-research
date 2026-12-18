@@ -11,3 +11,5 @@ The assembly separates incoming heads, the equality of functions of projected co
 `receiver0_ready` is unconditional for this concrete format and receiver: it packages the actual row provenance, full projected rank, both quotient splittings and the incoming head at the same middle and third point. `receiver0_full_slice` then proves that the entire 66×118 = 7,788 dimensional first-coordinate-0 slice belongs to the genuine common tangent-limit space. The choice of marks precedes the universal quantifier over supported tensors. The reusable slice lemma requires only one receiver's ready certificate.
 
 A complete first-format proof still needs matching certificates for receivers 1–14 and one common raw middle/third configuration for all fifteen ready receivers. The single-receiver result is not `GridSpan` or a proof of the whole item 4.
+
+[Receiver 1 and joint raw variable reduction](../PaperProofFromH3-Row4Receiver1Common/README.md).
