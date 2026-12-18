@@ -14,3 +14,5 @@ Lean import order. For newly checked modules, replay with `lean -j1 -M3350
 -DwarningAsError=true -o MODULE.olean MODULE.lean`, then `leanchecker -v MODULE`.
 Use one heavy process at a time. The predecessor's runtime configuration was not
 changed. Use `sha256sum -c SHA256SUMS` to check this delta packet.
+
+[Follow-up: generic catalog proof and exact pilot scope](../PaperProofFromH3-Row4CatalogLean/README.md).
