@@ -10,3 +10,5 @@ This supplement freezes only strict Lean and independently kernel-verified sourc
 First compile the previous packet's Mathlib dependencies. Within Split, compile TailLift153 and CoreSecants153 before CoreRows153, then SplitAddress153, then SplitPivots153. TailLift imports the fixed `2026-12-16/paper/LeanWave3/Packet/PacketReceiver.lean`; SplitPivots imports fixed `2026-12-17/LeanWave97/EarlyPacketLadder97.lean`. LiteralJets imports FactorCurve153 and RealizedJets153 from the parent. See receipts for each strict build and independent kernel run.
 
 The remaining paired step is to integrate these actual rows with receiver-by-receiver reverse conditioning on one common raw configuration and apply `grid_of_splitActual`. The first paired `GridSpan`, the entire fourth field, and the other 74 CORE_FANS witnesses are not proved here. No item 13 changes.
+
+[Verified reverse assembly, common receiver tests and Grassmann chart](../PaperProofFromH3-Row4RankAssembly/README.md).
