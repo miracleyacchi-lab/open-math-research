@@ -14,3 +14,5 @@ Strict and independent kernel logs are beside each source. Compile in dependency
 The owner-12 core/earlier rows and the fifteen successor ticket rows for each of seats 25–27 have genuine limit-origin proofs under their stated quotient and complementary minor guards. The successor's fourteen pure products use its physically distinct evaluation mark on the third axis. Lean readback identifies the middle API order with the exact third mark for both nested families. This does not silently discharge the remaining unit-seat origin/placement readbacks.
 
 `receiver0_projected_full` now kernel-verifies the direct-sum step: the 39 seat-labeled matrices give the whole 1053-dimensional projected receiver space. It is paired with a separate fixed-third theorem for the nine nested families. Only after the remaining unit-row alignment is proved may these algebraic and physical statements be packaged as the unconditional receiver-0 certificate.
+
+[Receiver 0 literal tangent rows and chart gates](../PaperProofFromH3-Row4Receiver0Physical/README.md).
