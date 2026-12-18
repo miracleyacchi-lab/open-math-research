@@ -76,4 +76,40 @@ def markedBasisRightInverse
     intro i
     cases i <;> simp [markedBasisExtension]
 
+/-- Extend the prescription to the entire scalar domain, assigning zero
+to the marked vectors and the complementary basis vectors. -/
+theorem ambient_marked_prescription
+    {M N I X V : Type*} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup V] [Module ℂ V]
+    (b : Module.Basis ((M ⊕ N) ⊕ I) ℂ X) :
+    ∃ R : (N → V) →ₗ[ℂ] (X →ₗ[ℂ] V),
+      (∀ w i, R w (b (Sum.inl (Sum.inl i))) = 0) ∧
+      (∀ w i, R w (b (Sum.inl (Sum.inr i))) = w i) ∧
+      (∀ w i, R w (b (Sum.inr i)) = 0) := by
+  classical
+  let R : (N → V) →ₗ[ℂ] (X →ₗ[ℂ] V) :=
+    { toFun := fun w => b.constr ℂ
+        (Sum.elim (Sum.elim (fun _ => 0) w) (fun _ => 0))
+      map_add' := by
+        intro u v
+        apply b.ext
+        intro i
+        rcases i with (i | i)
+        · cases i <;> simp
+        · simp
+      map_smul' := by
+        intro c u
+        apply b.ext
+        intro i
+        rcases i with (i | i)
+        · cases i <;> simp
+        · simp }
+  refine ⟨R, ?_, ?_, ?_⟩
+  · intro w i
+    simp [R]
+  · intro w i
+    simp [R]
+  · intro w i
+    simp [R]
+
 end RectangularH3.ElevenCore
