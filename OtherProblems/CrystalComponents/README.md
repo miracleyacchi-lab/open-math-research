@@ -45,4 +45,12 @@ Research ledger for Arxiv.1601.03081.crystals_components_unique. Main goal: unco
 
 - [Fixed generation-field square-class finiteness](Research/2026-12-18-fixed-field-subspace/PROOF.md): Schmidt Subspace Theorem proof for fixed generation field and squarefree part of n+2, including q=4; independently rerun complete parabolic exclusion through p=5000 with per-parameter exact cap; full code and actual logs in conversation archive crystal-subspace-20261218.zip. No global proof, Lean certification, or absolute Subspace Theorem application to varying fields.
 
+- [quadratic-character-transport](Research/2026-12-18-quadratic-character-transport/PROOF.md): partial continuation notes; see consolidated audit for limitations.
+- [cross-resultant-bound](Research/2026-12-18-cross-resultant-bound/PROOF.md): partial continuation notes; see consolidated audit for limitations.
+- [resultant-period-refinement](Research/2026-12-18-resultant-period-refinement/PROOF.md): partial continuation notes; see consolidated audit for limitations.
+- [adjacent-resultants](Research/2026-12-18-adjacent-resultants/PROOF.md): partial continuation notes; see consolidated audit for limitations.
+- [central-factor](Research/2026-12-18-central-factor/PROOF.md): partial continuation notes; see consolidated audit for limitations.
+- [residual-2adic](Research/2026-12-18-residual-2adic/PROOF.md): partial continuation notes; see consolidated audit for limitations.
+- [consolidated-audit](Research/2026-12-18-consolidated-audit/PROOF.md): partial continuation notes; see consolidated audit for limitations.
+
 Keep subsequent notes in uniquely dated packages, preserve sources, distinguish paper proof from Lean/checker acceptance, and never treat finite searches as a general proof.
