@@ -1,0 +1,97 @@
+def ownMiddle0 : Fin 43 ↪ Fin 689 := cyclicPivotLabel97 roster 0
+
+theorem ownMiddle0_val (i : Fin 43) : (ownMiddle0 i).val=0+i.val := rfl
+
+set_option maxHeartbeats 800000 in
+theorem unit0OK (i : Fin 32) : UnitListOK 689 0 43 28 (unit0MiddleLabels i) := by
+  fin_cases i <;> constructor <;> decide +kernel
+
+def midUnit0 : UnitBlock (I:=Fin 32) (b:=71) ownMiddle0 :=
+  listedUnitBlock ownMiddle0 ownMiddle0_val unit0MiddleLabels unit0OK
+
+def bank0Succ (i : Fin 12) : ℕ := if i.val<7 then 44 else 43
+def bank0Free (i : Fin 12) : ℕ := if i.val<7 then 16 else 15
+
+set_option maxHeartbeats 1000000 in
+theorem bank0OK (i : Fin 12) : BankOK 689 71 43 (bank0Succ i) 43 (bank0Free i) (bank0 i) := by
+  fin_cases i <;> constructor <;> decide +kernel
+
+theorem bank0ReceiptSize (i : Fin 12) : (bank0ReceiptOrder i).length=28 := by
+  fin_cases i <;> decide +kernel
+
+theorem bank0ReceiptNodup (i : Fin 12) : (bank0ReceiptOrder i).Nodup := by
+  fin_cases i <;> decide +kernel
+
+theorem bank0ReceiptBound (i : Fin 12) :
+    (bank0ReceiptOrder i).all (fun j => j<28)=true := by
+  fin_cases i <;> decide +kernel
+
+def bank0Order (i : Fin 12) : BankIndex (bank0 i) ≃ Fin 28 :=
+  (bankEquiv (bank0OK i)).trans (receiptOrderEquiv (bank0ReceiptOrder i)
+    (bank0ReceiptSize i) (bank0ReceiptNodup i) (bank0ReceiptBound i))
+
+abbrev MidFrame0 := Fin 43 ⊕ Fin 28 ≃ Fin 71
+abbrev MidFrame15 := Fin 44 ⊕ Fin 27 ≃ Fin 71
+abbrev DonorFrame13 := Fin 28 ⊕ Fin 15 ≃ Fin 43
+abbrev DonorFrame14 := Fin 27 ⊕ Fin 16 ≃ Fin 43
+
+def bank0S (S14 : MidFrame0) (S15 : MidFrame15) (i : Fin 12) :
+    Fin (bank0Succ i) ⊕ Fin (71-bank0Succ i) ≃ Fin 71 :=
+  if h : i.val<7 then
+    (by have he : bank0Succ i=44 := if_pos h
+        rw [he]; exact S15)
+  else
+    (by have he : bank0Succ i=43 := if_neg h
+        rw [he]; exact S14)
+
+def bank0E (E13 : DonorFrame13) (E14 : DonorFrame14) (i : Fin 12) :
+    Fin (71-bank0Succ i) ⊕ Fin (bank0Free i) ≃ Fin 43 :=
+  if h : i.val<7 then
+    (by have he : bank0Succ i=44 := if_pos h
+        have hf : bank0Free i=16 := if_pos h
+        rw [he,hf]; exact E14)
+  else
+    (by have he : bank0Succ i=43 := if_neg h
+        have hf : bank0Free i=15 := if_neg h
+        rw [he,hf]; exact E13)
+
+theorem bank0Disj (D S14 : MidFrame0) (S15 : MidFrame15)
+    (h14 : ∀ j k, outPart S14 j≠outPart D k)
+    (h15 : ∀ j k, outPart S15 j≠outPart D k) (i : Fin 12) :
+    ∀ j k, outPart (bank0S S14 S15 i) j≠outPart D k := by
+  fin_cases i <;> first | exact h15 | exact h14
+
+theorem bank0_owner (i : Fin 12) :
+    (frozenLabels (bank0OK i)).receiver=ownMiddle0 := by
+  fin_cases i <;> rfl
+
+def middle0 (D S14 : MidFrame0) (S15 : MidFrame15)
+    (E13 : DonorFrame13) (E14 : DonorFrame14) (i : Fin 44) :
+    Matrix (Fin 28) (Fin 28) (MvPolynomial (RawVar 689 71) ℂ) :=
+  Sum.elim (unitPoly midUnit0 D)
+    (fun j => bankMatrix (bank0OK j) (bank0S S14 S15 j) D (bank0E E13 E14 j)
+      (bank0Order j)) (decodeMiddle0 i)
+
+/-- Local full rank of every actual archive seat with the same fixed frames.
+The tuple may differ between seats here; the joint-open theorem is separate. -/
+theorem middle0_local (D S14 : MidFrame0) (S15 : MidFrame15)
+    (E13 : DonorFrame13) (E14 : DonorFrame14)
+    (h14 : ∀ j k, outPart S14 j≠outPart D k)
+    (h15 : ∀ j k, outPart S15 j≠outPart D k) (i : Fin 44) :
+    ∃ p : RawVar 689 71→ℂ, Function.Surjective
+      (((middle0 D S14 S15 E13 E14 i).map (eval p)).mulVec) := by
+  cases h : decodeMiddle0 i with
+  | inl j =>
+    simpa only [middle0,h,Sum.elim_inl] using unitPoly_local midUnit0 D j
+  | inr j =>
+    obtain ⟨p,hp⟩ := bank_matrix_local (bank0OK j) (bank0S S14 S15 j) D
+      (bank0E E13 E14 j) (bank0Order j) (bank0Disj D S14 S15 h14 h15 j)
+    refine ⟨p,?_⟩
+    rw [middle0,h,Sum.elim_inr, hp]
+    exact fun v => ⟨v,Matrix.one_mulVec v⟩
+
+#print axioms unit0OK
+#print axioms bank0OK
+#print axioms middle0_local
+end
+end RectangularH3.SmallWide.Paired186.Ordinary

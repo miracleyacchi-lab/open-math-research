@@ -1,0 +1,25 @@
+# Strict Lean and independent kernel
+
+- `PairedComboOrigin187`
+- `PairedComboReadback187`
+- `PairedOrdinaryCombo0187`
+- `PairedOrdinaryComboRows0187`
+- `PairedBankRaw187`
+- `PairedOrdinaryBankTags0187`
+- `PairedOrdinaryClose0187`
+- `PairedOrdinaryFrames0187`
+- `PairedOrdinaryProject0187`
+- `PairedOrdinaryReceive0187`
+- `PairedSeatAssembly187`
+- `PairedSeatOpens187`
+- `PairedOrdinaryMiddle0187`
+- `PairedOrdinaryMiddleUnitBind187`
+- `PairedIntervalThird187`
+- `PairedOrdinaryThird0187`
+- `PairedOrdinaryThird0Compat187`
+- `PairedOrdinaryThird1187`
+- `PairedOrdinaryThird2187`
+- `TwoTicketRank187`
+- `PairedOrdinaryRaw187`
+- `PairedOrdinaryRawData187`
+- `PairedOrdinaryRecognize187`

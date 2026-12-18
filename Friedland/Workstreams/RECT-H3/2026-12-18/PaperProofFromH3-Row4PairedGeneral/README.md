@@ -51,3 +51,5 @@ leaf test of the generic geometry, not a full receiver proof.
 list for that same seat: distinct exterior labels, a local full-rank
 polynomial matrix, and projection back to the actual 28 middle rows.
 This does not cover other seats of the receiver.
+
+[Ordinary and overlapping-donor receipt replay](../PaperProofFromH3-Row4PairedReceipts/README.md).
