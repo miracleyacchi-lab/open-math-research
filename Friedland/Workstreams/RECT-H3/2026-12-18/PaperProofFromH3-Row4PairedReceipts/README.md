@@ -43,3 +43,5 @@ change the H3 statement, its grid bound, the proof for the already closed
 - Item 4 remains open, and 3/13 PaperRows items have all-domain
   Lean verification. The closed `(15,66,118;593)` pilot remains
   the only paired format with a complete `GridSpan` in this series.
+
+[Batch ordinary-receiver proofs and normalized two-ticket certificates](../PaperProofFromH3-Row4BatchReceivers/README.md).

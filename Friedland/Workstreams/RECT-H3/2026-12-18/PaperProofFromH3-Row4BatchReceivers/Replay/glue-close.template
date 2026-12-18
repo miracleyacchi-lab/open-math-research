@@ -1,0 +1,108 @@
+import PairedTaggedClose188
+import PairedThirdBridge188
+import PairedPhysical@G@188
+import PairedOrdinaryMiddle@G@188
+import PairedOrdinaryComboRows@G@188
+import PairedBankRaw187
+import PairedOrdinaryFrames0187
+
+namespace RectangularH3.SmallWide.Paired186.Ordinary
+open Matrix RectangularH3.Packet RectangularH3.EarlyTransport46
+open RectangularH3.SmallWide.Split154 RectangularH3.SmallWide.Split158
+open RectangularH3.SmallWide.Split159 RectangularH3.SmallWide.Split160
+open RectangularH3.SmallWide.Split168 RectangularH3.SmallWide.Split171
+open RectangularH3.SmallWide.Split172 RectangularH3.SmallWide.Split186
+open RectangularH3.SmallWide.Paired187
+open RectangularH3.SmallWide.Paired187.Ordinary
+noncomputable section
+
+set_option maxHeartbeats 1500000 in
+private theorem ordinary@G@_unit_receipt (i : Fin @U@) :
+    rawReceipt@G@ (midUnitSlots@G@ i)=(unit@G@MiddleLabels i).map some := by
+  fin_cases i <;> decide +kernel
+
+private theorem ordinary@G@_unit_tag (i : Fin @U@) (j : Fin @K@) :
+    rawMiddle@G@ (midUnitSlots@G@ i) j=some (midUnit@G@.labels i j) := by
+  have hjL : j.val<(unit@G@MiddleLabels i).length :=
+    Nat.lt_of_lt_of_eq j.isLt (unit@G@OK i).length_eq.symm
+  have hjR : j.val<(rawReceipt@G@ (midUnitSlots@G@ i)).length :=
+    Nat.lt_of_lt_of_eq j.isLt (rawCheck@G@ (midUnitSlots@G@ i)).1.symm
+  have h := congrArg (fun l : List (Option ℕ) => l[j.val]?) (ordinary@G@_unit_receipt i)
+  simp only [List.getElem?_map,List.getElem?_eq_getElem hjR,
+    List.getElem?_eq_getElem hjL,Option.map_some] at h
+  have he : rawEntry188 @G@ rawReceipt@G@ labels@G@ rawCheck@G@ (midUnitSlots@G@ i) j=
+      some (unit@G@MiddleLabels i)[j.val] :=
+    Option.some.inj h
+  unfold rawMiddle@G@ rawMiddle188
+  rw [he]
+  apply congrArg some
+  apply Fin.ext
+  exact Nat.mod_eq_of_lt (unitList_get (unit@G@OK i) j).1
+
+set_option maxHeartbeats 2000000 in
+private theorem ordinary@G@_bank_tag (i : Fin @B@) :
+    ∀ u : BankIndex (bank@G@ i), rawMiddle@G@ (bankSlots@G@ i) (bank@G@Order i u) =
+      bankRawLabel (bank@G@OK i) u := by
+  fin_cases i <;> decide +kernel
+
+private theorem ordinary@G@_readback (x : RawVar 689 71 → ℂ)
+    (s : Fin @S@) (j : Fin @K@) (l : Fin 689) (h : rawMiddle@G@ s j=some l) :
+    middleRows@G@ x s j = middleRaw x l := by
+  have hs := middle@G@_slot_readback s
+  cases hi : decodeMiddle@G@ s with
+  | inl i =>
+    rw [hi] at hs
+    change midUnitSlots@G@ i = s at hs
+    have he := ordinary@G@_unit_tag i j
+    rw [hs,h] at he
+    rw [middleRows@G@,hi,Sum.elim_inl,←Option.some.inj he]
+  | inr i =>
+    rw [hi] at hs
+    change bankSlots@G@ i = s at hs
+    have hh := ordinary@G@_bank_tag i ((bank@G@Order i).symm j)
+    rw [(bank@G@Order i).apply_symm_apply,hs,h] at hh
+    rw [middleRows@G@,hi,Sum.elim_inr]
+    exact bank_raw_label_eval _ _ _ _ _ hh.symm
+
+private theorem ordinary@G@_combo (x : RawVar 689 71 → ℂ) (z : ListOf 689 131)
+    (hx : ChartsAt roster next (midFramesFor188 @G@) x)
+    (s : Fin @S@) (j : Fin @K@) (h : rawMiddle@G@ s j=none) :
+    box (axis (@G@:Fin 16)) (middleRows@G@ x s j) (z (mark@G@ s j)) ∈
+      sameRaw roster next (withSplitAddress roster coreWidth tailWidth ink) (middleRaw x) z := by
+  have hs := middle@G@_slot_readback s
+  cases hi : decodeMiddle@G@ s with
+  | inl i =>
+    rw [hi] at hs
+    change midUnitSlots@G@ i = s at hs
+    have he := ordinary@G@_unit_tag i j
+    rw [hs,h] at he
+    contradiction
+  | inr i =>
+    rw [hi] at hs
+    change bankSlots@G@ i = s at hs
+    have hh := ordinary@G@_bank_tag i ((bank@G@Order i).symm j)
+    rw [(bank@G@Order i).apply_symm_apply,hs,h] at hh
+    generalize hk : (bank@G@Order i).symm j = k at hh
+    rcases k with (k|k)|(k|k)
+    · simp [bankRawLabel] at hh
+    · exact middleRows@G@_bank_combo_origin x z hx s i hi j k hk
+    · simp [bankRawLabel] at hh
+    · simp [bankRawLabel] at hh
+
+theorem ordinary_receiver@G@ :
+    Nonempty (PairedReceiptCertificate (b:=71) (c:=131)
+      roster next (withSplitAddress roster coreWidth tailWidth ink) (@G@ : Fin 16)) := by
+  refine paired_certificate_of_tagged_middle roster next noFixed _
+    (midFramesFor188 @G@)
+    (show Fin @HEAD@ ⊕ Fin @S@ ≃ Fin 131 from finSumFinEquiv)
+    mark@G@ (data@G@.slot (by decide +kernel)) incomingFits
+    (data@G@.mark_exterior checks@G@ roster (by intro u j; rfl))
+    (data@G@.mark_fits checks@G@ (by decide +kernel))
+    middleMatrix@G@ middleRows@G@ middle@G@_local
+    (fun x _ => middleRows@G@_project x) rawMiddle@G@ ordinary@G@_readback
+    (fun x z hx s j l h => raw_origin@G@ (middleRaw x) z (middleChart roster (midFramesFor188 @G@) x)
+      hx.1 hx.2 s j h) ordinary@G@_combo
+
+#print axioms ordinary_receiver@G@
+end
+end RectangularH3.SmallWide.Paired186.Ordinary

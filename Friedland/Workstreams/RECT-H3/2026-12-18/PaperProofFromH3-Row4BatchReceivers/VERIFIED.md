@@ -1,0 +1,30 @@
+# Strict Lean and independent kernel
+
+- `PairedComboPhysical188`
+- `PairedOrdinaryComboRows1188`
+- `PairedOrdinaryComboRows2188`
+- `PairedOrdinaryComboRows3188`
+- `PairedOrdinaryClose1188`
+- `PairedOrdinaryClose2188`
+- `PairedTaggedClose188`
+- `PairedOrdinaryFrames188`
+- `PairedOrdinaryMiddle1188`
+- `PairedOrdinaryMiddle2188`
+- `PairedOrdinaryMiddle3188`
+- `PairedOrdinaryMiddle4188`
+- `Seat36Order188`
+- `TwoTicketNormalize188`
+- `TwoTicketNormalizedRows188`
+- `PairedPhysical1188`
+- `PairedPhysical188`
+- `PairedPhysical2188`
+- `PairedOrdinaryThird3187`
+- `PairedOrdinaryThird4187`
+- `PairedOrdinaryThird5187`
+- `PairedOrdinaryThird6187`
+- `PairedOrdinaryThird7187`
+- `PairedOrdinaryThird8187`
+- `PairedThirdBridge188`
+- `Seat36ChartTail15188`
+- `Seat36Scaling188`
+- `TwoTicketNumeric188`
