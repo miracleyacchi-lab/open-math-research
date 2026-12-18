@@ -26,3 +26,5 @@ pinned Lean and Mathlib dependencies. The two audit scripts use the
 `PairedFirstExact153.json` receipt archived in the receiver-0 common
 seats packet. See the source hashes and logs. The first paired format
 has no unconditional GridSpan yet; item 13 is untouched.
+
+[Receiver 2 literal unit blocks and fixed-chart bridge](../PaperProofFromH3-Row4Receiver2Unit/README.md).
