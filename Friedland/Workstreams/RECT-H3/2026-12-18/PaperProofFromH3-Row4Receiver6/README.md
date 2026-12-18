@@ -27,3 +27,5 @@ witness, not seven separate existential slice results.
 The other eight receiver opens (7 through 14) still need to be
 proved for this format. The whole fourth item and official H3 are
 not claimed.
+
+[Receiver 7 Lean sources and exact replay](../PaperProofFromH3-Row4Receiver7/README.md).
