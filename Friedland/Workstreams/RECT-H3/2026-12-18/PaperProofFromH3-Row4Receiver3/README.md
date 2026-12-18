@@ -41,3 +41,5 @@ Four of the fifteen receivers (0–3) are now individually closed for
 this single format. The remaining receivers and one joint witness for
 the whole format are still open. This is not a GridSpan proof for the
 format, an item 4 closure, or an official rectangular H3 submission.
+
+[Receiver 4 Lean sources and exact replay](../PaperProofFromH3-Row4Receiver4/README.md).
