@@ -37,3 +37,5 @@ The individual slices 0 through 4 are closed for this one format.
 The remaining ten slices, any missing exports for earlier slices,
 and the full family instantiation remain open. This is not closure
 of item 4 or submission of official H3.
+
+[Receiver 5 Lean sources and exact replay](../PaperProofFromH3-Row4Receiver5/README.md).
