@@ -17,3 +17,5 @@ Selected marked rows are represented in an explicit Grassmann graph chart. The c
 - Core order: GraphProject154 then GraphSurj154 and SelectedGraph154; GraphChart154 then GraphModel154. Direct shared imports SmallWideCoreLift152 and SmallWideCoreChartJets153 are in `PaperProofFromH3-Row4SplitAndCore/Core/`.
 - Each adjacent log is strict Lean and independent kernel replay; no extra axioms. The computational scripts are not dependencies of those theorems.
 - Reproduce the pilot with Python and NumPy: run the previous packet's `Replay/replay_first_paired.py` on the pinned checkout, then `python3 Computational/paired_mod155.py PairedFirstExact153.json | cmp - Computational/PairedModulo155.json`. Products use int64 with explicit bounds.
+
+[All 102 paired computational receipts, exact quotient and selected-pivot Lean lemmas, and local REP](../PaperProofFromH3-Row4PairedRankCatalog/README.md).
