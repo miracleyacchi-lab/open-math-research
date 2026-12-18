@@ -53,7 +53,9 @@ theorem scalar_greedy_extend
     (hP : ∀ r, Submodule.span ℂ (P r) = K r)
     (h0 : ∀ r, K0 ≤ K r)
     (M0 : Submodule ℂ W) (T : ℕ) (hT : 47 ≤ 3*T) (h6 : 6 ≤ T)
-    (hK0 : Module.finrank ℂ K0 = 35)
+    (psi0 : (Fin 8 → Fin 6 → ℂ) →ₗ[ℂ] (Fin 13 → ℂ))
+    (hpsi0 : Function.Surjective psi0)
+    (e0 : psi0.ker ≃ₗ[ℂ] K0)
     (Q : W →ₗ[ℂ] (Fin 3 → Fin 6 → ℂ))
     (hK : Q.ker = K0)
     (hM : Module.finrank ℂ M0 = 24)
@@ -67,6 +69,14 @@ theorem scalar_greedy_extend
           (Set.range Prod.snd ∩ {v | ∃ r, (r,v) ∈ L})) =
           Module.finrank ℂ M0 + q := by
   classical
+  have hK0 : Module.finrank ℂ K0 = 35 := by
+    have hr : Module.finrank ℂ psi0.range = 13 := by
+      rw [LinearMap.range_eq_top.mpr hpsi0, finrank_top]
+      simp
+    have hd := LinearMap.finrank_range_add_finrank_ker psi0
+    have hdom : Module.finrank ℂ (Fin 8 → Fin 6 → ℂ) = 48 := by simp
+    have he := e0.finrank_eq
+    omega
   have hinter : Module.finrank ℂ (M0 ⊓ K0) = 6 := by
     let f := Q.comp M0.subtype
     have hr : Module.finrank ℂ f.range = 18 := by
