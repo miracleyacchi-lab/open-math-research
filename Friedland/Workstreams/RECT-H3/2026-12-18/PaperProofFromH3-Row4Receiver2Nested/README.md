@@ -47,3 +47,5 @@ The exact 236-row unit origin module took 27.673 s for strict Lean and
 8.690 s. The generic polynomial construction took 4.690 s and 6.343 s.
 The all-39 common rank took 4.046 s and 8.742 s. These are successful build times; we do not compare incomplete
 receiver 2 end-to-end against the completed receiver 1.
+
+[Receiver 2 actual full slice and shared-point interface](../PaperProofFromH3-Row4Receiver2Closed/README.md).
