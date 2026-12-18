@@ -38,4 +38,42 @@ theorem dense_realizations_of_prescriptions
     Dense T :=
   (dense_prescription_pullback L R hr S hd).mono hreal
 
+/-- Prescribe the nonmarked basis values while killing all marked
+basis vectors. This is the algebraic right inverse of evaluation. -/
+def markedBasisExtension
+    {M N X V : Type*} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup V] [Module ℂ V]
+    (b : Module.Basis (M ⊕ N) ℂ X) (w : N → V) : X →ₗ[ℂ] V :=
+  b.constr ℂ (Sum.elim (fun _ => 0) w)
+
+theorem markedBasisExtension_mark
+    {M N X V : Type*} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup V] [Module ℂ V]
+    (b : Module.Basis (M ⊕ N) ℂ X) (w : N → V) (i : M) :
+    markedBasisExtension b w (b (Sum.inl i)) = 0 := by
+  simp [markedBasisExtension]
+
+theorem markedBasisExtension_value
+    {M N X V : Type*} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup V] [Module ℂ V]
+    (b : Module.Basis (M ⊕ N) ℂ X) (w : N → V) (i : N) :
+    markedBasisExtension b w (b (Sum.inr i)) = w i := by
+  simp [markedBasisExtension]
+
+/-- The extension is linear in the prescribed values. -/
+def markedBasisRightInverse
+    {M N X V : Type*} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup V] [Module ℂ V]
+    (b : Module.Basis (M ⊕ N) ℂ X) :
+    (N → V) →ₗ[ℂ] (X →ₗ[ℂ] V) where
+  toFun := markedBasisExtension b
+  map_add' u v := by
+    apply b.ext
+    intro i
+    cases i <;> simp [markedBasisExtension]
+  map_smul' c u := by
+    apply b.ext
+    intro i
+    cases i <;> simp [markedBasisExtension]
+
 end RectangularH3.ElevenCore
