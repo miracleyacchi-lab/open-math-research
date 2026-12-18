@@ -9,3 +9,5 @@ A symbolic full-spark gate guarantees the head quotients and all selected comple
 The receiver-0 common quotient data retains the already checked ranks of all 39 matrices, their exact donor frames, and a single fixed raw third chart. Other receivers and the whole paired GridSpan are not covered here.
 
 Replay the semantic list proof source with `python3 Replay/gen_rules.py <pinned UnitThirdAudit.json>`; the source receipt is in the base packet. Each of the three batches checks independent closed list entries, and `all_810_unit_rules` ties them back to indexed physical rows. The chart product proof quantifies over finite complementary embeddings symbolically; the kernel does not evaluate the product at a huge list of marks.
+
+[Receiver 0 assembled physical certificate](../PaperProofFromH3-Row4Receiver0Closed/README.md).
