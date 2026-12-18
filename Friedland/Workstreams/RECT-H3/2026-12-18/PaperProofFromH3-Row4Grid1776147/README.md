@@ -15,3 +15,5 @@ is recomputed and no trusted native evaluator is introduced.
 Only the files in Proof are verified. Draft files are not evidence of
 closure. Item 4 and the full official H3 theorem remain open. No changes
 to item 13 and no official submission.
+
+[Follow-up: checked proof scope for the (16,78,139) format](../PaperProofFromH3-Row4Grid1678139/README.md).
