@@ -31,4 +31,27 @@ theorem eleven_record_polynomial_witness
   obtain ⟨q,hq,hqt⟩ := (mem_closure_iff_nhds.mp hc) U (hu.mem_nhds hzU)
   exact ⟨z.1,hz.1,q,hqt,hq⟩
 
+/-- Final polynomial selection directly from dense prescription values.
+The right inverses may depend on the scalar map; no continuous family
+of choices is required. -/
+theorem eleven_record_witness_of_prescriptions
+    {P Q W : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℂ P]
+    [NormedAddCommGroup Q] [NormedSpace ℂ Q]
+    [NormedAddCommGroup W] [NormedSpace ℂ W]
+    (O : Set P) (ho : IsOpen O) (hne : O.Nonempty)
+    (T : P → Set Q)
+    (hp : ∀ p ∈ O, ∃ (L : Q →L[ℂ] W) (R : W →L[ℂ] Q)
+      (S : Set W), (∀ y, L (R y) = y) ∧ Dense S ∧
+      (∀ q, L q ∈ S → q ∈ T p))
+    (f : P × Q → ℂ) (hf : Continuous f)
+    (w : P × Q) (hw : f w ≠ 0)
+    (hl : ∀ x : P × Q, ∃ pol : Polynomial ℂ, ∀ t : ℂ,
+      pol.eval t = f (x + t • (w-x))) :
+    ∃ p ∈ O, ∃ q ∈ T p, f (p,q) ≠ 0 := by
+  apply eleven_record_polynomial_witness O ho hne T _ f hf w hw hl
+  intro p h
+  obtain ⟨L,R,S,hr,hd,hreal⟩ := hp p h
+  exact dense_realizations_of_prescriptions L R hr S hd (T p) hreal
+
 end RectangularH3.ElevenCore
