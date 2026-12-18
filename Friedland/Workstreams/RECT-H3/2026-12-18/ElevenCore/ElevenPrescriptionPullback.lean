@@ -139,4 +139,28 @@ theorem independent_marked_prescription
     rw [← he]
     exact hp w i
 
+/-- Finite-dimensional evaluation on independent products admits a
+continuous linear correction, with all marked values fixed. -/
+theorem independent_marked_continuous_prescription
+    {M N X V : Type*} [Fintype N]
+    [NormedAddCommGroup X] [NormedSpace ℂ X] [FiniteDimensional ℂ X]
+    [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+    (m : M → X) (p : N → X)
+    (h : LinearIndependent ℂ (Sum.elim m p)) :
+    ∃ R : (N → V) →L[ℂ] (X →L[ℂ] V),
+      (∀ w i, R w (m i) = 0) ∧
+      (∀ w i, R w (p i) = w i) := by
+  classical
+  obtain ⟨R,hm,hp⟩ := independent_marked_prescription (V := V) m p h
+  let C : (X →ₗ[ℂ] V) →ₗ[ℂ] (X →L[ℂ] V) :=
+    { toFun := fun f => ⟨f, f.continuous_of_finiteDimensional⟩
+      map_add' := by intro f g; ext x; rfl
+      map_smul' := by intro c f; ext x; rfl }
+  let T := C.comp R
+  refine ⟨⟨T, T.continuous_of_finiteDimensional⟩, ?_, ?_⟩
+  · intro w i
+    exact hm w i
+  · intro w i
+    exact hp w i
+
 end RectangularH3.ElevenCore
