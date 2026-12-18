@@ -76,4 +76,50 @@ theorem four_graph_planes_span
   have he := K.add_mem (hg 0 a) (hv (b - L 0 a))
   simpa [add_comm, add_left_comm, add_assoc] using he
 
+/-- Explicit coordinate witness for the four-plane condition.
+Three blocks of width d cover every vertical coordinate when h ≤ 3*d. -/
+theorem four_graph_coordinate_witness (d h : ℕ) (hh : h ≤ 3*d) :
+    ∃ L : Fin 4 → (Fin d → ℂ) →ₗ[ℂ] (Fin h → ℂ),
+      (⨆ i : Fin 4, planeGraph (L i)) = ⊤ := by
+  classical
+  let L : Fin 4 → (Fin d → ℂ) →ₗ[ℂ] (Fin h → ℂ) :=
+    fun i =>
+      { toFun := fun a j => if i.val*d ≤ j.val+d ∧ j.val+d < (i.val+1)*d
+          then if hi : j.val % d < d then a ⟨j.val % d, hi⟩ else 0
+          else 0
+        map_add' := by
+          intro a b
+          ext j
+          split <;> simp_all
+        map_smul' := by
+          intro c a
+          ext j
+          split <;> simp_all }
+  refine ⟨L, four_graph_planes_span L ?_⟩
+  let K := ⨆ i : Fin 4, (L i - L 0).range
+  have hzero : L 0 = 0 := by
+    ext a j
+    simp [L]
+  have hunit : ∀ j : Fin h, (Pi.single j (1 : ℂ)) ∈ K := by
+    intro j
+    have hd : 0 < d := by omega
+    have hq : j.val / d < 3 := (Nat.div_lt_iff_lt_mul hd).2 (by omega)
+    let i : Fin 4 := ⟨j.val / d + 1, by omega⟩
+    let k : Fin d := ⟨j.val % d, Nat.mod_lt _ hd⟩
+    apply (le_iSup (fun i : Fin 4 => (L i - L 0).range) i)
+    refine ⟨Pi.single k 1, ?_⟩
+    rw [hzero, sub_zero]
+    ext t
+    have hj := Nat.div_add_mod j.val d
+    have ht := Nat.div_add_mod t.val d
+    simp only [L, LinearMap.coe_mk, AddHom.coe_mk, Pi.single_apply]
+    split <;> split <;> simp_all [i,k,Fin.ext_iff] <;> omega
+  apply top_unique
+  intro z _
+  have hz : z = ∑ j : Fin h, z j • Pi.single j (1 : ℂ) := by
+    ext j
+    simp [Pi.single_apply, Finset.sum_apply]
+  rw [hz]
+  exact K.sum_mem (fun j _ => K.smul_mem (z j) (hunit j))
+
 end RectangularH3.ElevenCore
