@@ -54,7 +54,10 @@ theorem scalar_greedy_extend
     (h0 : ∀ r, K0 ≤ K r)
     (M0 : Submodule ℂ W) (T : ℕ) (hT : 47 ≤ 3*T) (h6 : 6 ≤ T)
     (hK0 : Module.finrank ℂ K0 = 35)
-    (hinter : Module.finrank ℂ (M0 ⊓ K0) = 6) :
+    (Q : W →ₗ[ℂ] (Fin 3 → Fin 6 → ℂ))
+    (hK : Q.ker = K0)
+    (hM : Module.finrank ℂ M0 = 24)
+    (hQ : Function.Surjective (Q.comp M0.subtype)) :
     ∀ q : ℕ, q ≤ 29 →
       ∃ L : List (Fin 3 × W),
         L.length = q ∧
@@ -64,6 +67,24 @@ theorem scalar_greedy_extend
           (Set.range Prod.snd ∩ {v | ∃ r, (r,v) ∈ L})) =
           Module.finrank ℂ M0 + q := by
   classical
+  have hinter : Module.finrank ℂ (M0 ⊓ K0) = 6 := by
+    let f := Q.comp M0.subtype
+    have hr : Module.finrank ℂ f.range = 18 := by
+      rw [LinearMap.range_eq_top.mpr hQ, finrank_top]
+      simp
+    have hd := LinearMap.finrank_range_add_finrank_ker f
+    have hk : Module.finrank ℂ f.ker = 6 := by omega
+    have he : f.ker.map M0.subtype = M0 ⊓ K0 := by
+      ext w
+      constructor
+      · rintro ⟨v,hv,rfl⟩
+        exact ⟨v.property, by rw [← hK]; exact hv⟩
+      · rintro ⟨hm,hk⟩
+        refine ⟨⟨w,hm⟩,?_,rfl⟩
+        rw [← hK] at hk
+        exact hk
+    rw [← he, Submodule.finrank_map_eq_of_injective M0.subtype_injective]
+    exact hk
   have hobs (M : Submodule ℂ W) (hm : M0 ≤ M)
       (hd : Module.finrank ℂ M < Module.finrank ℂ M0 + 29) :
       ¬ K0 ≤ M := by
