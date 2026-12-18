@@ -1733,3 +1733,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3: analytic two colour reachability and actual charge
 
 [Checked results and scope](2026-12-18/PaperProofFromH3-TwoColourAndActualCharge/README.md). Added checked analytic weight-interval extension and actual higher-flag charge, plus physical SIX_ONE frame and compact LongSecond operations. No new unconditional top-level field is claimed.
+
+
+### Rectangular H3: row 4 only: exact caps and actual NEAR and core fans
+
+[Checked results and scope](2026-12-18/PaperProofFromH3-Row4Only/README.md). User requested only paper row 4 (smallWide). Verified exact endpoint reduction and literal NEAR head estimates and advanced actual upper CORE_FANS structures. This does not close row 4; row 13 left untouched.

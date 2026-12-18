@@ -1,0 +1,36 @@
+import SmallWideFastGate148
+
+namespace RectangularH3.SmallWide.CheckedCatalog148
+open EarlyTransport46 RectangularH3.SmallWide.Near134
+open scoped Nat
+abbrev Point148 := Nat × Nat × Nat × Nat × Int
+
+def entryOk148 (q : Point148) : Prop :=
+  let (n,b,c,k,z) := q
+  13≤n+1 ∧ n+1≤24 ∧ 65≤b ∧ n+1≤b ∧ b<c ∧ c<Upper (n+1) b ∧
+    L (n+1) b+5≤c ∧ 3*b<deficit (n+1) b c ∧ k<n+1 ∧
+    fastShift148 b c (⟨k%(n+1),Nat.mod_lt _ (by omega)⟩ : Fin (n+1)) z = true
+
+instance (q : Point148) : Decidable (entryOk148 q) := by
+  rcases q with ⟨n,b,c,k,z⟩
+  unfold entryOk148
+  infer_instance
+
+theorem grid_of_entry148 {n b c k : Nat} {z : Int} (h : entryOk148 (n,b,c,k,z)) :
+    GridSpan (n+1) b c (expected (n+1) b c) := by
+  rcases h with ⟨ha,ha',hb,hab,hbc,hu,hc,he,hk,hs⟩
+  let off : Fin (n+1) := ⟨k%(n+1),Nat.mod_lt _ (by omega)⟩
+  have ht : Strict (n+1) b c := ⟨by omega,hab,hbc,hu⟩
+  exact grid_of_fastShift148 (by omega) hb ht hc off z hs
+
+__GENERATED__
+
+theorem explicitPureGrid148 {n b c k : Nat} {z : Int}
+    (h : (n,b,c,k,z) ∈ checkedPureChunks148.flatten) :
+    GridSpan (n+1) b c (expected (n+1) b c) := by
+  obtain ⟨r,hr,he⟩ := List.mem_flatten.mp h
+  have allOK := List.all_eq_true.mp checkedPureChunks148_pass r hr
+  exact grid_of_entry148 (of_decide_eq_true (List.all_eq_true.mp allOK _ he))
+
+#print axioms explicitPureGrid148
+end RectangularH3.SmallWide.CheckedCatalog148

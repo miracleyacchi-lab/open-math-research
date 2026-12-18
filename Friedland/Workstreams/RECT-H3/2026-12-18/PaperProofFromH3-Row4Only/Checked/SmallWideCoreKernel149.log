@@ -1,0 +1,5 @@
+'RectangularH3.FortyEight.SmallWide.independent_core_blocks149' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.SmallWide.core_quotient_kernel149' depends on axioms: [propext, Classical.choice, Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o SmallWideCoreKernel149.olean SmallWideCoreKernel149.lean exit= 0 rss_kB= 2359884 elapsed_seconds= 4.35
