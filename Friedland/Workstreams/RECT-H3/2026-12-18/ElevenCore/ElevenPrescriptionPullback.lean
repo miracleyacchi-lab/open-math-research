@@ -240,4 +240,39 @@ theorem dense_four_slot_marked_maps
   obtain ⟨v,hv,he⟩ := hf
   exact ⟨v,hv,fun j => congrFun he j⟩
 
+/-- Capacity supplies the independent slots required by the concrete
+prescribed kernel construction, on a dense set of marked-zero maps. -/
+theorem dense_independent_four_slot_maps
+    {X V : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℂ X] [FiniteDimensional ℂ X]
+    [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+    (b : ℕ) (hb : 70 ≤ b) (r : Fin 47 → Fin 3)
+    (hcap : ∀ s : Fin 3,
+      (Finset.univ.filter (fun k : Fin 47 => r k = s)).card ≤ (b - 6) / 4)
+    (m : Fin 6 → X) (p : Fin 47 → X)
+    (h : LinearIndependent ℂ (Sum.elim m p))
+    (F : Fin 4 → (Fin (b - 6) → ℂ) →ₗ[ℂ] V)
+    (H : Fin 47 → (Fin (b - 6) → ℂ) →ₗ[ℂ] V)
+    (hF : (⨆ i, (F i).range) = ⊤) :
+    let K : Submodule ℂ (X →L[ℂ] V) :=
+      { carrier := {f | ∀ i, f (m i) = 0}
+        zero_mem' := by simp
+        add_mem' := by intro f g hf hg i; simp [hf i, hg i]
+        smul_mem' := by intro c f hf i; simp [hf i] }
+    ∃ lam : ℂ, lam ≠ 0 ∧
+      Dense {f : K | ∃ v : Fin 47 → Fin 4 → Fin (b - 6) → ℂ,
+        (∀ s : Fin 3, LinearIndependent ℂ
+          (fun q : FlexibleRowSlots r s => v q.val.1 q.val.2)) ∧
+        ∀ j, fourRowSum (fun i => H j + lam • F i) (v j) =
+          (f : X →L[ℂ] V) (p j)} := by
+  classical
+  dsimp only
+  obtain ⟨lam,hlam,hd⟩ :=
+    eleven_flexible_dense_prescriptions b hb r hcap F H hF
+  refine ⟨lam,hlam,?_⟩
+  apply (dense_marked_product_prescriptions m p h _ hd).mono
+  intro f hf
+  obtain ⟨v,hv,he⟩ := hf
+  exact ⟨v,hv,fun j => congrFun he j⟩
+
 end RectangularH3.ElevenCore
