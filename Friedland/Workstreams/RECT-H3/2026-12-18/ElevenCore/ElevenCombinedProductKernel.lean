@@ -13,13 +13,10 @@ theorem combined_product_kernel
     (psi : (R → S → ℂ) →ₗ[ℂ] D)
     (hcore : Submodule.span ℂ {u | u ∈ A.ker ∧
       ∃ x : R → ℂ, ∃ y : B → ℂ, u = fun i j => x i * y j} = A.ker)
-    (hscalar : Submodule.span ℂ {w | w ∈ psi.ker ∧
-      ∃ x : R → ℂ, ∃ y : S → ℂ, w = fun i j => x i * y j} = psi.ker)
-    (hlift : ∀ (x : R → ℂ) (y : S → ℂ),
-      psi (fun i j => x i * y j) = 0 →
-      ∃ v : B → ℂ, A (fun i j => x i * v j) = C (fun i j => x i * y j)) :
-    let L := (A.coprod C).prod ((LinearMap.snd ℂ (R → B → ℂ)
-      (R → S → ℂ)).comp (LinearMap.id))
+    (J : Type*) (xj : J → R → ℂ) (yj : J → S → ℂ)
+    (hscalar : Submodule.span ℂ (Set.range (fun j => fun i k => xj j i * yj j k)) = psi.ker)
+    (hlift : ∀ j : J, ∃ v : B → ℂ,
+      A (fun i k => xj j i * v k) = C (fun i k => xj j i * yj j k)) :
     ∀ (u : R → B → ℂ) (w : R → S → ℂ),
       A u + C w = 0 → psi w = 0 →
       (u,w) ∈ Submodule.span ℂ
@@ -28,7 +25,6 @@ theorem combined_product_kernel
           ∃ (x : R → ℂ) (v : B → ℂ) (y : S → ℂ),
             p = (fun i j => x i * v j, fun i j => x i * y j)} := by
   classical
-  dsimp only
   intro u w hu hw
   let K := Submodule.span ℂ
         {p : (R → B → ℂ) × (R → S → ℂ) |
@@ -48,8 +44,14 @@ theorem combined_product_kernel
   have hs : psi.ker ≤ K.map pr := by
     rw [← hscalar]
     apply Submodule.span_le.mpr
-    rintro z ⟨hz,x,y,rfl⟩
-    obtain ⟨v,hv⟩ := hlift x y hz
+    rintro z ⟨j,rfl⟩
+    let x := xj j
+    let y := yj j
+    have hz : psi (fun i k => x i * y k) = 0 := by
+      change (fun i k => x i * y k) ∈ psi.ker
+      rw [← hscalar]
+      exact Submodule.subset_span (Set.mem_range_self j)
+    obtain ⟨v,hv⟩ := hlift j
     refine ⟨(-(fun i j => x i * v j), fun i j => x i * y j), ?_, rfl⟩
     apply Submodule.subset_span
     refine ⟨?_,hz,x,-v,y,?_⟩
