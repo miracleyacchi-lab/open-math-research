@@ -1763,3 +1763,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3 item 4: common catalog Lean proof
 
 [Verified scope, dependencies and remaining coverage](2026-12-18/PaperProofFromH3-Row4CatalogLean/LEDGER.md). No full-domain closure is claimed.
+
+
+### Rectangular H3 item 4: receiver bundles for (17,76,147)
+
+[Verified scope, dependencies and remaining coverage](2026-12-18/PaperProofFromH3-Row4Grid1776147/LEDGER.md). No full-domain closure is claimed.

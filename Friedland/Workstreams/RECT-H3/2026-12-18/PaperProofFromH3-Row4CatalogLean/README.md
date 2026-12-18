@@ -13,3 +13,5 @@ item 13 or the official H3 statement. No official submission.
 Proof contains only strict plus independent-kernel checked modules.
 Draft files, even generated arithmetic kernels, are not in the verified
 dependency closure. See DEPENDENCIES.md, VERIFIED.md and SHA256SUMS.
+
+[Follow-up: checked proof scope for the (17,76,147) format](../PaperProofFromH3-Row4Grid1776147/README.md).
