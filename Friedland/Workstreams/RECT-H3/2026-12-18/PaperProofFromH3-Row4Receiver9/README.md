@@ -25,3 +25,5 @@ or the numerical receipt comparisons, are the proof evidence.
 `receivers0123456789_ready_common` proves receivers 0–9 are all
 physically ready at one and the same raw pair. That common witness
 now covers ten of the fifteen receivers in this one format.
+
+[Receiver 10 Lean sources and exact replay](../PaperProofFromH3-Row4Receiver10/README.md).
