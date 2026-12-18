@@ -112,4 +112,31 @@ theorem ambient_marked_prescription
   · intro w i
     simp [R]
 
+/-- The actual independent marked and nonmarked products suffice:
+no complementary basis needs to be supplied by the caller. -/
+theorem independent_marked_prescription
+    {M N X V : Type*} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup V] [Module ℂ V]
+    (m : M → X) (p : N → X)
+    (h : LinearIndependent ℂ (Sum.elim m p)) :
+    ∃ R : (N → V) →ₗ[ℂ] (X →ₗ[ℂ] V),
+      (∀ w i, R w (m i) = 0) ∧
+      (∀ w i, R w (p i) = w i) := by
+  classical
+  let b := Basis.sumExtend h
+  have hb : ∀ i, b (Sum.inl i) = Sum.elim m p i := by
+    intro i
+    simp [b]
+  obtain ⟨R,hm,hp,_⟩ := ambient_marked_prescription
+    (M := M) (N := N) (V := V) b
+  refine ⟨R, ?_, ?_⟩
+  · intro w i
+    have he : b (Sum.inl (Sum.inl i)) = m i := hb _
+    rw [← he]
+    exact hm w i
+  · intro w i
+    have he : b (Sum.inl (Sum.inr i)) = p i := hb _
+    rw [← he]
+    exact hp w i
+
 end RectangularH3.ElevenCore
