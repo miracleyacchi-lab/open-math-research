@@ -1,0 +1,47 @@
+import Seat37ExtendedRaw194
+import Seat37Tail15Data194
+import Seat36ChartDonor15188
+
+namespace RectangularH3.SmallWide.Split188.Seat37Tail15
+open Matrix RectangularH3.SmallWide.Split186 RectangularH3.SmallWide.RepChart153
+noncomputable section
+abbrev C := Seat37.ticket15
+abbrev A := (normalizedFrame C.ed (matrixOf Donor15.upper)).submatrix C.earlier id
+
+set_option maxHeartbeats 5000000 in
+private theorem left : ∀ i j : Fin 12,
+    tailNat C Donor15.upper i (C.et.symm (.inl j)) = digit pivot i.val j.val := by decide +kernel
+private theorem right : ∀ i : Fin 12, ∀ j : Fin 2,
+    tailNat C Donor15.upper i (C.et.symm (.inr j)) = digit free i.val j.val := by decide +kernel
+theorem actual_pivot : pivotLeft A C.et = matrixOf pivot := by
+  ext i j
+  exact (tailNat_cast C Donor15.upper i (C.et.symm (.inl j))).symm.trans
+    (congrArg (fun n : Nat => (n : Q)) (left i j))
+theorem actual_free : pivotRight A C.et = matrixOf free := by
+  ext i j
+  exact (tailNat_cast C Donor15.upper i (C.et.symm (.inr j))).symm.trans
+    (congrArg (fun n : Nat => (n : Q)) (right i j))
+theorem actual_norm :
+    pivotLeft A C.et * matrixOf upper = -pivotRight A C.et := by
+  rw [actual_pivot,actual_free]
+  exact normal
+theorem actual_det : (pivotLeft A C.et).det ≠ 0 := by
+  have : Fact (1 < (65521 : Nat)) := ⟨by decide⟩
+  rw [actual_pivot]
+  exact det_ne_of_rightInverse rightInverse
+
+set_option maxHeartbeats 5000000 in
+private theorem rowCheck : ∀ i : Fin 2, ∀ j : Fin 71,
+    ticketNat C Donor15.upper upper i j = digit Seat37.normalTicket15 i.val j.val := by
+  decide +kernel
+
+theorem norm_rows : ticketNorm C Donor15.upper upper = matrixOf Seat37.normalTicket15 := by
+  ext i j
+  exact (ticketNat_cast C Donor15.upper upper i j).symm.trans
+    (congrArg (fun n : Nat => (n : Q)) (rowCheck i j))
+
+#print axioms actual_norm
+#print axioms actual_det
+#print axioms norm_rows
+end
+end RectangularH3.SmallWide.Split188.Seat37Tail15

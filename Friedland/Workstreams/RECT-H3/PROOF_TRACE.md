@@ -1773,3 +1773,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3 item 4: terminal-band format (16,78,139)
 
 [Checked results and remaining coverage](2026-12-18/PaperProofFromH3-Row4Grid1678139/LEDGER.md). No full-domain closure is claimed.
+
+
+### Rectangular H3 item 4: paired catalog source-first pass
+
+[Lean drafts, actual replay and remaining coverage](2026-12-18/PaperProofFromH3-Row4SourcePass193/LEDGER.md). No full-domain closure is claimed.
