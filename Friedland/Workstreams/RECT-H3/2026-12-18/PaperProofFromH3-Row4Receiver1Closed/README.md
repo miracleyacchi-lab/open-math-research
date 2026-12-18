@@ -23,3 +23,5 @@ Receiver 0 was closed separately. The two receiver-local existential theorems
 do not assert a common point for multiple receivers. The remaining 13
 receiver slices for this format and their joint nonvanishing assembly remain
 to be proved, as do the other residual branches of item 4. Item 13 is untouched.
+
+[Generic reserved successor geometry and receiver 2 third placements](../PaperProofFromH3-Row4ReservedSuccessor/README.md).
