@@ -44,8 +44,8 @@ theorem scalar_greedy_capacity (b q : ℕ) (hb : 70 ≤ b) (hq : q < 29)
 
 /-- Extend the initial 24-dimensional span to dimension 53, retaining
 the per-row capacities. The common kernel has dimension 35 and its
-intersection with the initial span has dimension six; the caller
-supplies the resulting dimension obstruction. -/
+intersection with the initial span has dimension six. The dimension
+obstruction follows directly from the submodule dimension formula. -/
 theorem scalar_greedy_extend
     {W : Type*} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
     (K0 : Submodule ℂ W) (K : Fin 3 → Submodule ℂ W)
@@ -53,8 +53,8 @@ theorem scalar_greedy_extend
     (hP : ∀ r, Submodule.span ℂ (P r) = K r)
     (h0 : ∀ r, K0 ≤ K r)
     (M0 : Submodule ℂ W) (T : ℕ) (hT : 47 ≤ 3*T) (h6 : 6 ≤ T)
-    (hobs : ∀ M : Submodule ℂ W, M0 ≤ M →
-      Module.finrank ℂ M < Module.finrank ℂ M0 + 29 → ¬ K0 ≤ M) :
+    (hK0 : Module.finrank ℂ K0 = 35)
+    (hinter : Module.finrank ℂ (M0 ⊓ K0) = 6) :
     ∀ q : ℕ, q ≤ 29 →
       ∃ L : List (Fin 3 × W),
         L.length = q ∧
@@ -64,6 +64,14 @@ theorem scalar_greedy_extend
           (Set.range Prod.snd ∩ {v | ∃ r, (r,v) ∈ L})) =
           Module.finrank ℂ M0 + q := by
   classical
+  have hobs (M : Submodule ℂ W) (hm : M0 ≤ M)
+      (hd : Module.finrank ℂ M < Module.finrank ℂ M0 + 29) :
+      ¬ K0 ≤ M := by
+    intro hk
+    have hle := Submodule.finrank_mono (sup_le hm hk)
+    have he := Submodule.finrank_sup_add_finrank_inf M0 K0
+    rw [hK0, hinter] at he
+    omega
   intro q
   induction q with
   | zero =>
