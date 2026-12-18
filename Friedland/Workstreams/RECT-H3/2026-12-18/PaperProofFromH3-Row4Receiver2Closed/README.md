@@ -31,3 +31,5 @@ Do not extrapolate from it to all 13 top-level items.
 
 Receivers 0, 1 and 2 are individually closed. This does not assert
 a common point for all 15 receivers, nor GridSpan for this format.
+
+[Receiver 3 Lean sources and exact replay](../PaperProofFromH3-Row4Receiver3/README.md).
