@@ -23,3 +23,5 @@ and Replay for input provenance.
 `receivers012345678_ready_common` proves readiness at one same raw
 pair for all nine receivers 0 through 8. The six opens for receivers
 9 through 14 remain to be proved for this format.
+
+[Receiver 9 Lean sources and exact replay](../PaperProofFromH3-Row4Receiver9/README.md).
