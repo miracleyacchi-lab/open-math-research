@@ -30,3 +30,5 @@ at one and the same raw configuration. This is eight simultaneously
 ready slices, not just eight separate existential configurations.
 The seven opens for receivers 8–14 remain to be proved for this
 particular format. Item 4 as a whole remains open.
+
+[Receiver 8 Lean sources and exact replay](../PaperProofFromH3-Row4Receiver8/README.md).
