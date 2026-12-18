@@ -16,3 +16,5 @@ From actual factor matrices with nonzero marked row pivots and all the stated or
 - SplitFrame158 and SplitIndex158 use previously verified SplitNested158 and SplitKernelCompare157, or SplitAddressRead158 and EarlyPacketLadder97 as their imports state. SplitCoreIndex159 then SplitTicket159 follow the index module. The adjacent receipts list the pinned strict and independent kernel runs.
 - SmallWideCoreIndexJets156 first; then IndexGraph156 and NativeLiteral156; ActualArc156, ActualDominance156 and ActualExact156 follow. These depend on the verified RealizedJets153, GraphModel154, FactorCurve153 and GraphDominance155 from the parent chain.
 - Recreate the seat table with `python3 Replay/export_pilot_seats159.py PairedFirstExact153.json Seat/SplitPilotThird159.lean`, using the earlier pinned replay for the JSON. The emitted Lean source compared byte-for-byte. The scripts are not Lean dependencies.
+
+[Fixed polynomial receiver charts and ordered CORE_FANS certificates](../PaperProofFromH3-Row4FixedCharts/README.md).

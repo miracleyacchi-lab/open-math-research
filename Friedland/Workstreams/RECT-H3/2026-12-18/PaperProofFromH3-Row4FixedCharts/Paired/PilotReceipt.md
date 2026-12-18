@@ -1,0 +1,9 @@
+# Fixed-frame coefficient tickets for NEAR12 paired pilot
+
+Only `smallWide`, the first paired pilot `(15,66,118; R=593)`. No final paired GridSpan, no receiver-wide full rank, no scope #13. Source receipt SHA256 `ae0ac3b4301b2314344471891956bc5d08fa18719d1b9709a7a462250ba0ec2f` at SPLIT_LADDER paper pin `1660eff1a996e3ec08a68beabc19a621409667b0`. Standard axioms only.
+
+- `SplitFixedFrame160.lean`: genuine fixed donor columns remain independent after the core mask by comparing to one selected complementary core-coordinate chart. The same masked columns plus admitted unit coefficients are independent. No numerical rank. Strict 2.883s / 2,635,840 KiB; independent kernel 4.481s / 2,315,480 KiB.
+- `SplitPilotTicket160.lean`: fixed source for receiver 0, slot 9, owner 13. Raw eval 529; earlier unit 528; thirteen later-frame columns zero on that earlier label and injective after the genuine core mask. Both paints match receiver 0. Strict 4.674s / 3,127,760 KiB; independent kernel 5.819s / 2,715,172 KiB.
+- `export_slot_coeff_codec160.py` and `PackedReceipt.json`: exact **C** compression check of 584 receiver seats, 1,764 nonempty donor slots, 14,098 unit rows, and 1,359 combination rows from 183 nonempty tail choices. No rank computation. The checker enforces uniqueness and verifies that units coexist with a tail only outside that tail's core support. The packed unit table does not by itself encode the different evaluation label of each derivative; that must be read back from full original semantic tickets.
+
+Still required: the correspondence between all actual evaluation/receiver tickets and all polynomial columns, and the local receiver rank specializations from the checked reverse-condition chain. Exact raw coefficient independence in the sample is not itself a receiving quotient rank.
