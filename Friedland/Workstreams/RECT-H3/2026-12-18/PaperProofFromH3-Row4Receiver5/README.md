@@ -34,3 +34,5 @@ The nine other not-yet-closed individual slices and the shared-point
 exports of the first two are still needed for the full format.
 `pilot_grid_of_receiver_opens` states the exact final implication
 when all fifteen opens have been constructed.
+
+[Receiver 6 Lean sources and exact replay](../PaperProofFromH3-Row4Receiver6/README.md).
