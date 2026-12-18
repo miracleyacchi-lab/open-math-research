@@ -18,3 +18,5 @@ Replay the structural audit and unit source generation against the bundled exact
 An exact C audit checks the ordered middle/third labels for every one of the 810 unit rows. For 395 pure rows the third label is that of the eval ticket, not the middle label. The audit is included to prevent substituting the wrong raw factor. Those 810 row identifications are not yet individually kernel theorems.
 
 The terminal `pilot31_common_middle` verifies common middle full rank for 31 of receiver 0's 39 seats: the thirty literal unit matrices and the nested seat 9 polynomial. It uses one common tuple, off every prescribed nonzero gate. The remaining eight local rank inputs, literal origin integration, other receivers, and GridSpan are not claimed in this packet.
+
+[Receiver 0 nested-seat families and common middle rank](../PaperProofFromH3-Row4Receiver0Rank/README.md).
