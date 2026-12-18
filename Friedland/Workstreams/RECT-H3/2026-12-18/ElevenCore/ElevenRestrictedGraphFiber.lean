@@ -1,0 +1,61 @@
+import ElevenRestrictedSubmersion
+
+namespace RectangularH3.ElevenCore
+
+open Filter Set
+
+theorem restricted_polynomial_graph_fiber
+    {U A B C : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℂ U]
+    [NormedAddCommGroup A] [NormedSpace ℂ A]
+    [NormedAddCommGroup B] [NormedSpace ℂ B]
+    [NormedAddCommGroup C] [NormedSpace ℂ C]
+    [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+    [CompleteSpace A] [CompleteSpace B]
+    (f : U → A) (N : U → B) (P : U → C)
+    (mul : B →L[ℂ] C →L[ℂ] B)
+    (x : U) (D : U →L[ℂ] A) (M : U →L[ℂ] B)
+    (R : U →L[ℂ] C)
+    (hf : f x = 0) (hn : N x = 0)
+    (hD : HasStrictFDerivAt f D x)
+    (hM : HasStrictFDerivAt N M x)
+    (hR : HasStrictFDerivAt P R x)
+    (hs : Function.Surjective (D.prod M))
+    (S : Set U) (hS : S ∈ 𝓝 x) :
+    {L : B | ∃ u ∈ S, f u = 0 ∧ N u = mul L (P u)} ∈ 𝓝 (0 : B) := by
+  let p := ContinuousLinearMap.fst ℂ U B
+  let q := ContinuousLinearMap.snd ℂ U B
+  have hd : HasStrictFDerivAt (fun z : U × B => f z.1)
+      (D.comp p) (x,0) := hD.comp _ p.hasStrictFDerivAt
+  have hm : HasStrictFDerivAt (fun z : U × B => N z.1)
+      (M.comp p) (x,0) := hM.comp _ p.hasStrictFDerivAt
+  have hr : HasStrictFDerivAt (fun z : U × B => P z.1)
+      (R.comp p) (x,0) := hR.comp _ p.hasStrictFDerivAt
+  have hmul := (mul.hasStrictFDerivAt.comp (x,0) q.hasStrictFDerivAt).clm_apply hr
+  let E : B →L[ℂ] A × B :=
+    (0 : B →L[ℂ] A).prod (-(mul.flip (P x)))
+  have hj : HasStrictFDerivAt
+      (fun z : U × B => (f z.1, N z.1 - mul z.2 (P z.1)))
+      ((D.prod M).comp p + E.comp q) (x,0) := by
+    convert hd.prodMk (hm.sub hmul) using 1
+    ext z <;> simp [E,p,q,ContinuousLinearMap.comp_apply]
+  have hw : Prod.fst ⁻¹' S ∈ 𝓝 (x,(0 : B)) :=
+    continuous_fst.continuousAt.preimage_mem_nhds hS
+  have hh := restricted_parameterized_fiber
+    (fun z : U × B => (f z.1,N z.1 - mul z.2 (P z.1)))
+    x (D.prod M) E (by simp [hf,hn]) hj hs _ hw
+  apply Filter.mem_of_superset hh
+  rintro L ⟨u,hu,he⟩
+  exact ⟨u,hu,congrArg Prod.fst he,sub_eq_zero.mp (congrArg Prod.snd he)⟩
+
+theorem graph_fiber_meets_dense
+    {B : Type*} [TopologicalSpace B] [Zero B]
+    (realizable G : Set B) (hr : realizable ∈ 𝓝 (0 : B))
+    (hg : Dense G) : (realizable ∩ G).Nonempty := by
+  obtain ⟨O,hO,hopen,hzero⟩ := mem_nhds_iff.mp hr
+  obtain ⟨z,hzO,hzG⟩ := hg.inter_open_nonempty O hopen ⟨0,hzero⟩
+  exact ⟨z,hO hzO,hzG⟩
+
+#print axioms restricted_polynomial_graph_fiber
+#print axioms graph_fiber_meets_dense
+end RectangularH3.ElevenCore
