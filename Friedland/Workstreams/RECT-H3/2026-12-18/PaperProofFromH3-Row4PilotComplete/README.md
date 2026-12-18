@@ -39,3 +39,5 @@ Remaining: the other 101 archived paired receipts (or a common Lean
 proof covering them), the general NEAR12/atlas/fans/seam/CORE_FANS
 branches of item 4, then the other open H3 fields. The top-level
 completed count remains 3/13.
+
+[Reusable paired-format Lean proofs and workflow](../PaperProofFromH3-Row4PairedGeneral/README.md).
