@@ -1,0 +1,7 @@
+'RectangularH3.FortyEight.SmallWide.actualCrossSourceChart150' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.SmallWide.actualCrossTargetChart150' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o SmallWideCoreCrossChart150.olean SmallWideCoreCrossChart150.lean exit= 0 rss_kB= 2405236 elapsed_seconds= 5.835

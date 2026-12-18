@@ -1,0 +1,5 @@
+'RectangularH3.FortyEight.SmallWide.coreCross_mod_certificate150' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.SmallWide.coreCross_injective150' depends on axioms: [propext, Classical.choice, Quot.sound]
+CMD lean -j1 -M3350 -DwarningAsError=true -o SmallWideCoreCrossRank150.olean SmallWideCoreCrossRank150.lean exit= 0 rss_kB= 2770364 elapsed_seconds= 10.155

@@ -6426,3 +6426,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3: row 4 only: sharp receiver bounds and lightweight certificates
 
 [Checked results and scope](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-Row4Certificates/README.md). Continued only item 4 smallWide: sharp actual packing, lightweight shift-check receipts, stopping rule for pure upper band, and upper CORE_FANS reduction. No unconditional item closure and no item 13 changes.
+
+
+### Rectangular H3 item 4: REP completion and literal rank witnesses
+
+[Source, verified scope and open bridges](Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-Row4ActualRanks/README.md). Verified literal REP completion from grouped ranks, the zero-tail NEAR packet geometry and actual GridSpan at (19,65,87), and the first CORE_FANS cross-rank and actual quotient charts. This does not close item 4 or change item 13.
