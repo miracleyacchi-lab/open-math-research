@@ -9,3 +9,5 @@ Parent `22467fe3eb560f61ef197b5efb1b1e4cbf08c9b0`. This is item 4 only.
 ## Replay
 - Run `python3 Computational/run_catalog155.py /path/to/checkout | cmp - Computational/PairedFullCatalog155.jsonl` with the pinned repository available and NumPy. Every row hash is derived from the exact record and actual projected determinants. These are not inputs trusted by any theorem.
 - Lean: the adjacent logs give strict and independently checked builds. The fixed `2026-12-16/paper/LeanWave3/Packet/PacketSpark.lean` is used by ClearedPivot154. LiteralQuotient154 uses ClearedPivot154 and the fixed PacketQuotient. SplitSelectedPivot155 uses ClearedPivot154 and SplitPivots153. REP imports the fixed `2026-12-16/paper/LeanWave2/Additions/PacketSlots.lean` and `NearRepRawSource153` from `PaperProofFromH3-Row4SplitAndCore/REP/`.
+
+[Independent-kernel verification of the literal local REP foreground](../PaperProofFromH3-Row4REPLiteralForeground/README.md).
