@@ -38,3 +38,5 @@ apart. Extrapolating that observed interval to thirteen remaining
 receiver slices gives 4h09m10s for slices only, before joint assembly.
 This is a serial same-pace scenario, not an estimate of closure of item 4
 or all of H3. Speedup or a new proof obstruction can change it.
+
+[Receiver 2 nested rows and generic frozen polynomial](../PaperProofFromH3-Row4Receiver2Nested/README.md).
