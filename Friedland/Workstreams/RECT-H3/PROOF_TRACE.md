@@ -1753,3 +1753,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3 item 4: plain residual replay and shared proof steps
 
 [Source, verified scope and open bridges](2026-12-18/PaperProofFromH3-Row4PlainAndShared/README.md). Continued only item 4: common checker for the plain NEAR12 residuals with actual grid endpoints, paired-tail coefficient and kernel steps, REP symmetry on one actual parameter value under explicit relabeling, and shared seam/atlas/core reductions. Item 4 is not yet closed; item 13 is unchanged.
+
+
+### Rectangular H3 item 4: paired-format grid and coverage update
+
+[Verified scope, dependencies and remaining coverage](2026-12-18/PaperProofFromH3-Row4OrdinaryGrid/LEDGER.md). No full-domain closure is claimed.

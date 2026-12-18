@@ -29,3 +29,5 @@ The generated ordinary-format source ends at
 the fifteen receiver certificates in addition to the previously
 verified receiver 0. Its appearance in Draft is not a closed format.
 For a compact checkpoint, see VERIFIED.md and the ledger.
+
+[Follow-up receiver and bounded-grid proof](../PaperProofFromH3-Row4OrdinaryGrid/README.md).
