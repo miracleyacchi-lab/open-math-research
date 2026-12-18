@@ -8,3 +8,5 @@ Parent `7e00b358114004eadb892142cfedd820065c58ca`.
 
 ## Reproduction
 Regenerate `PairedFirstExact153.json` via `PaperProofFromH3-Row4SplitAndCore/Replay/replay_first_paired.py`. Then run `python3 Replay/export_seat157.py PairedFirstExact153.json | cmp - Replay/PairedPilotSeat00157.json` and `python3 Replay/mk_pilot157.py Replay/PairedPilotSeat00157.json SplitPilotInverse157.lean`. Exporter and canonical rank builder use the same exact modular data; scripts are not Lean dependencies. The normalized-frame lemma imports the established `NearRepRawSource153.lean` from the parent chain. Adjacent logs give strict Lean and independent checker evidence; all proved results depend only on standard axioms.
+
+[Verified raw roster, literal row readback and Grassmann graph density](../PaperProofFromH3-Row4LiteralReadback/README.md).
