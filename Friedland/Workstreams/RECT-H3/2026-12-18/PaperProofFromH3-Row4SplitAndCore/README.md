@@ -24,3 +24,5 @@ The verified raw source chart obtains both target kernels from the same physical
 - NearRepRawSource153 imports Mathlib only.
 - Run each strict Lean check and independent `leanchecker -v MODULE` with the pinned Mathlib; see the exact commands and exit receipts next to sources.
 - For the pilot, from this directory run `python3 Replay/replay_first_paired.py /path/to/checkout > PairedFirstExact153.json`, then `sha256sum -c Replay/PILOT_SHA256` and `python3 Replay/verify_pilot_lean_data.py PairedFirstExact153.json Split/SplitPilotCounts153.lean`. The Lean proofs do not trust either script.
+
+[Verified literal split-ladder rows and exact rank-one quotient derivative](../PaperProofFromH3-Row4LiteralRows/README.md).
