@@ -42,4 +42,33 @@ theorem eleven_combined_kernel_prescription_eq
     rw [hag x hx]
     exact hz
 
+/-- Transfer the actual generating family, keeping all its product
+properties unchanged, from the constructed map to the prescribed map. -/
+theorem eleven_prescribed_product_span
+    {U X V D J : Type*}
+    [AddCommGroup U] [Module ℂ U]
+    [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup D] [Module ℂ D]
+    (A : U →ₗ[ℂ] V) (psi : X →ₗ[ℂ] D)
+    (m : Fin 6 → X) (p : Fin 47 → X)
+    (hs : Submodule.span ℂ (Set.range (Sum.elim m p)) = psi.ker)
+    (C C₀ : X →ₗ[ℂ] V)
+    (hm : ∀ i, C (m i) = 0)
+    (hm₀ : ∀ i, C₀ (m i) = 0)
+    (hp : ∀ i, C (p i) = C₀ (p i))
+    (z : J → U × X)
+    (hz : Submodule.span ℂ (Set.range z) =
+      ((A.coprod C₀).prod (psi.comp (LinearMap.snd ℂ U X))).ker) :
+    Submodule.span ℂ (Set.range z) =
+      ((A.coprod C).prod (psi.comp (LinearMap.snd ℂ U X))).ker := by
+  have he : ∀ i, C (Sum.elim m p i) = C₀ (Sum.elim m p i) := by
+    intro i
+    cases i with
+    | inl j => exact (hm j).trans (hm₀ j).symm
+    | inr j => exact hp j
+  exact hz.trans
+    (eleven_combined_kernel_prescription_eq A psi (Sum.elim m p)
+      hs C C₀ he).symm
+
 end RectangularH3.ElevenCore
