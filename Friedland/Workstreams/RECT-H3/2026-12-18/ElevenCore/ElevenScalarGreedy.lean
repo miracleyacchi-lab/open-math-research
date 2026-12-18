@@ -42,4 +42,76 @@ theorem scalar_greedy_capacity (b q : ℕ) (hb : 70 ≤ b) (hq : q < 29)
   have h := (fourSlots_capacity b hb).2.2
   omega
 
+/-- Extend the initial 24-dimensional span to dimension 53, retaining
+the per-row capacities. The common kernel has dimension 35 and its
+intersection with the initial span has dimension six; the caller
+supplies the resulting dimension obstruction. -/
+theorem scalar_greedy_extend
+    {W : Type*} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
+    (K0 : Submodule ℂ W) (K : Fin 3 → Submodule ℂ W)
+    (P : Fin 3 → Set W)
+    (hP : ∀ r, Submodule.span ℂ (P r) = K r)
+    (h0 : ∀ r, K0 ≤ K r)
+    (M0 : Submodule ℂ W) (T : ℕ) (hT : 47 ≤ 3*T) (h6 : 6 ≤ T)
+    (hobs : ∀ M : Submodule ℂ W, M0 ≤ M →
+      Module.finrank ℂ M < Module.finrank ℂ M0 + 29 → ¬ K0 ≤ M) :
+    ∀ q : ℕ, q ≤ 29 →
+      ∃ L : List (Fin 3 × W),
+        L.length = q ∧
+        (∀ p ∈ L, p.2 ∈ P p.1) ∧
+        (∀ r : Fin 3, 6 + (L.filter (fun p => p.1 == r)).length ≤ T) ∧
+        Module.finrank ℂ (M0 ⊔ Submodule.span ℂ
+          (Set.range Prod.snd ∩ {v | ∃ r, (r,v) ∈ L})) =
+          Module.finrank ℂ M0 + q := by
+  classical
+  intro q
+  induction q with
+  | zero =>
+    intro _
+    refine ⟨[],rfl,by simp,by simpa using fun _ : Fin 3 => h6,?_⟩
+    simp
+  | succ q ih =>
+    intro hq
+    obtain ⟨L,hl,hmem,hcap,hd⟩ := ih (by omega)
+    let M := M0 ⊔ Submodule.span ℂ
+      (Set.range (Prod.snd : Fin 3 × W → W) ∩ {v | ∃ r, (r,v) ∈ L})
+    let n : Fin 3 → ℕ := fun r => 6 + (L.filter (fun p => p.1 == r)).length
+    have hn : ∑ r, n r = 18 + q := by
+      have hcount : ∑ r : Fin 3, (L.filter (fun p => p.1 == r)).length = L.length := by
+        induction L with
+        | nil => simp
+        | cons p l ih =>
+          simp only [List.filter_cons]
+          simp [Finset.sum_add_distrib, ih, List.length_cons, Finset.sum_ite_eq']
+      simp [n,Finset.sum_add_distrib,hcount,hl]
+    obtain ⟨r,hr,v,hv,hout⟩ := scalar_greedy_step K0 K P hP h0 M
+      (hobs M le_sup_left (by change Module.finrank ℂ M < _; rw [show Module.finrank ℂ M = _ from hd]; omega))
+      T n (by omega)
+    refine ⟨(r,v)::L,by simp [hl],?_,?_,?_⟩
+    · intro p hp
+      rcases List.mem_cons.mp hp with he | he
+      · simpa [he] using hv
+      · exact hmem p he
+    · intro s
+      by_cases he : r = s
+      · subst s
+        simpa [n] using hr
+      · simpa [he] using hcap s
+    · have he : (Set.range (Prod.snd : Fin 3 × W → W) ∩
+          {w | ∃ s, (s,w) ∈ (r,v)::L}) =
+          insert v (Set.range (Prod.snd : Fin 3 × W → W) ∩
+            {w | ∃ s, (s,w) ∈ L}) := by
+        ext w
+        simp [List.mem_cons, Prod.mk.injEq, and_or_left]
+      rw [he,Submodule.span_insert]
+      rw [sup_left_comm, ← sup_assoc]
+      have hdim := Submodule.finrank_sup_add_finrank_inf M (ℂ ∙ v)
+      have hi : M ⊓ (ℂ ∙ v) = ⊥ :=
+        Submodule.disjoint_iff_inf_le.mp (Submodule.disjoint_span_singleton.mpr hout) |> le_antisymm · bot_le
+      have hv0 : v ≠ 0 := fun e => hout (e ▸ M.zero_mem)
+      rw [hi,finrank_bot,finrank_span_singleton hv0] at hdim
+      change Module.finrank ℂ (M ⊔ (ℂ ∙ v)) = _
+      change Module.finrank ℂ M = _ at hd
+      omega
+
 end RectangularH3.ElevenCore
