@@ -207,4 +207,37 @@ theorem dense_marked_product_prescriptions
     abel
   simpa only [Set.mem_setOf_eq, hev] using hw
 
+/-- Apply joint four-slot density directly to the marked-zero
+evaluation space. The slot family is chosen before the scalar values. -/
+theorem dense_four_slot_marked_maps
+    {X Y V : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℂ X] [FiniteDimensional ℂ X]
+    [NormedAddCommGroup Y] [NormedSpace ℂ Y] [FiniteDimensional ℂ Y]
+    [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+    (m : Fin 6 → X) (p : Fin 47 → X)
+    (h : LinearIndependent ℂ (Sum.elim m p))
+    (F : Fin 4 → Y →ₗ[ℂ] V) (G : Fin 47 → Y →ₗ[ℂ] V)
+    (hF : (⨆ i, (F i).range) = ⊤)
+    (S : Set (Fin 47 → Fin 4 → Y)) (hS : Dense S) :
+    let K : Submodule ℂ (X →L[ℂ] V) :=
+      { carrier := {f | ∀ i, f (m i) = 0}
+        zero_mem' := by simp
+        add_mem' := by intro f g hf hg i; simp [hf i, hg i]
+        smul_mem' := by intro c f hf i; simp [hf i] }
+    ∃ lam : ℂ, lam ≠ 0 ∧
+      Dense {f : K | ∃ v ∈ S, ∀ j,
+        fourRowSum (fun i => G j + lam • F i) (v j) =
+          (f : X →L[ℂ] V) (p j)} := by
+  classical
+  dsimp only
+  obtain ⟨lam,hlam,hd⟩ := joint_lifting_dense_prescriptions F G hF S hS
+  refine ⟨lam,hlam,?_⟩
+  let W : Set (Fin 47 → V) := {c | ∃ v ∈ S,
+    (fun j => fourRowSum (fun i => G j + lam • F i) (v j)) = c}
+  have hW : Dense W := hd
+  apply (dense_marked_product_prescriptions m p h W hW).mono
+  intro f hf
+  obtain ⟨v,hv,he⟩ := hf
+  exact ⟨v,hv,fun j => congrFun he j⟩
+
 end RectangularH3.ElevenCore
