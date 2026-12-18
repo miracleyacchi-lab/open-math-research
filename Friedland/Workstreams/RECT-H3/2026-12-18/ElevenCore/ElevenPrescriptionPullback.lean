@@ -163,4 +163,48 @@ theorem independent_marked_continuous_prescription
   · intro w i
     exact hp w i
 
+/-- Dense prescribed values give dense maps in the subspace killing
+the marked products. Evaluation and correction both stay in that subspace. -/
+theorem dense_marked_product_prescriptions
+    {M N X V : Type*} [Fintype N]
+    [NormedAddCommGroup X] [NormedSpace ℂ X] [FiniteDimensional ℂ X]
+    [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+    (m : M → X) (p : N → X)
+    (h : LinearIndependent ℂ (Sum.elim m p))
+    (S : Set (N → V)) (hd : Dense S) :
+    let K : Submodule ℂ (X →L[ℂ] V) :=
+      { carrier := {f | ∀ i, f (m i) = 0}
+        zero_mem' := by simp
+        add_mem' := by intro f g hf hg i; simp [hf i, hg i]
+        smul_mem' := by intro c f hf i; simp [hf i] }
+    Dense {f : K | (fun i => (f : X →L[ℂ] V) (p i)) ∈ S} := by
+  classical
+  dsimp only
+  obtain ⟨R,hm,hp⟩ := independent_marked_continuous_prescription (V := V) m p h
+  intro f
+  let e : N → V := fun i => f.val (p i)
+  let g := fun w : N → V =>
+    (⟨f.val + R (w - e), by
+      intro i
+      change f.val (m i) + R (w - e) (m i) = 0
+      rw [f.property i, hm, add_zero]⟩ : _)
+  have hg : Continuous g := by
+    apply Continuous.subtype_mk
+    exact continuous_const.add (R.continuous.comp (continuous_id.sub continuous_const))
+  have he : g e = f := by
+    apply Subtype.ext
+    simp [g]
+  have hc := hg.image_closure_subset_closure_image S
+    (show e ∈ closure S from hd e)
+  rw [he] at hc
+  apply closure_mono _ hc
+  rintro _ ⟨w,hw,rfl⟩
+  have hev : (fun i => (g w).val (p i)) = w := by
+    funext i
+    change f.val (p i) + R (w - e) (p i) = w i
+    rw [hp]
+    change e i + (w i - e i) = w i
+    abel
+  simpa only [Set.mem_setOf_eq, hev] using hw
+
 end RectangularH3.ElevenCore
