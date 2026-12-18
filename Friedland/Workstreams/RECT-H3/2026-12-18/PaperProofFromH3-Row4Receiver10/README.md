@@ -20,3 +20,5 @@ eleven of the fifteen in this one format. The remaining four opens
 (11, 12, 13, and 14) and the application of the existing full-prefix
 grid theorem are the remaining steps for this format. This is not
 coverage of all other paired NEAR12 formats or the whole fourth item.
+
+[Complete paired pilot and exact replay](../PaperProofFromH3-Row4PilotComplete/README.md).
