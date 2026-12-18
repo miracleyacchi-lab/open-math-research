@@ -21,3 +21,5 @@ The lowest nonzero homogeneous term argument proves Zariski density from arcs in
 - Replay physical roster constants with `python3 Replay/check_pilot_roster.py PairedFirstExact153.json Roster/SplitRosterPilot158.lean`, after regenerating the existing exact first paired receipt.
 - NearRepMixedContained156 imports NearRepForegroundActualPaired155 from `PaperProofFromH3-Row4REPLiteralForeground/REP/`. Optional arithmetic replay: `node REP/mixed_replay156.js`.
 - The adjacent strict Lean and independent kernel logs are the verification evidence. No exact computational transcript is trusted as a Lean theorem.
+
+[Literal receiver matrix, seat specialization and actual CORE_FANS dominance](../PaperProofFromH3-Row4ReceiverMatrix/README.md).
