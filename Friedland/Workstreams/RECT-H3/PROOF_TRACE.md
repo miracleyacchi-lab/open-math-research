@@ -1748,3 +1748,8 @@ The original-label CENTERED histogram now connects directly to GridSpan; full-do
 ### Rectangular H3 item 4: REP completion and literal rank witnesses
 
 [Source, verified scope and open bridges](2026-12-18/PaperProofFromH3-Row4ActualRanks/README.md). Verified literal REP completion from grouped ranks, the zero-tail NEAR packet geometry and actual GridSpan at (19,65,87), and the first CORE_FANS cross-rank and actual quotient charts. This does not close item 4 or change item 13.
+
+
+### Rectangular H3 item 4: plain residual replay and shared proof steps
+
+[Source, verified scope and open bridges](2026-12-18/PaperProofFromH3-Row4PlainAndShared/README.md). Continued only item 4: common checker for the plain NEAR12 residuals with actual grid endpoints, paired-tail coefficient and kernel steps, REP symmetry on one actual parameter value under explicit relabeling, and shared seam/atlas/core reductions. Item 4 is not yet closed; item 13 is unchanged.
