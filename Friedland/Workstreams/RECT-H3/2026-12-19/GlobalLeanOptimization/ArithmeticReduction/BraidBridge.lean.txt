@@ -1,0 +1,58 @@
+import BraidNear
+open scoped Topology BigOperators
+open Filter Matrix
+
+namespace BraidBridgeAudit
+open RectangularH3.Packet RectangularH3.SmallWide.Split153
+open BraidLaurentAudit BraidConcreteAudit
+noncomputable section
+
+variable {a b c r m s : ℕ}
+
+def weightedSecant (P : Fin r → Kind a) (A B : ListOf r a) (k₀ : Fin a)
+    (ρ ε σ w : ℂ) (i j : Fin r) (k : Fin a) : ℂ :=
+    σ*w*(braidVelocity P A B ρ ε j k-braidVelocity P A B ρ ε i k) /
+      (braidSlope P k₀ ρ ε j-braidSlope P k₀ ρ ε i)
+
+/-- Reusable physical readback for any normalized BRAID row, including
+zero-weight suppressed pairs and normalization depending on ρ. -/
+theorem braid_of_coordinate_secants
+    (P : Fin r → Kind a) (A B : ListOf r a) (k₀ : Fin a)
+    (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (center : Fin r → ℂ) (i : Fin r) (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (ho : ∀ l, x (j l)=x i) (hf : ∀ l, f (j l)=f i)
+    (hc : ∀ l, center (j l)=center i)
+    (hu : ∀ l, x (u l)=f i)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ)
+    (q : QuotientSplit (labels y u) F)
+    (w : Fin m → ℂ) (hw : vecMul w (labels y j*F)=0)
+    (σ : ℂ → ℂ → ℂ) (L : ℂ → Fin m → Coords a) (C : Fin m → Coords a)
+    (valid : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ᶠ ε in 𝓝[≠] (0:ℂ),
+      ∀ l, j l=i ∨ braidSlope P k₀ ρ ε (j l) ≠ braidSlope P k₀ ρ ε i)
+    (hL : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ l k,
+      Tendsto (fun ε : ℂ => weightedSecant P A B k₀ ρ ε (σ ρ ε) (w l) i (j l) k)
+        (𝓝[≠] 0) (𝓝 (L ρ l k)))
+    (hC : ∀ l k, Tendsto (fun ρ : ℂ => L ρ l k) (𝓝[≠] 0) (𝓝 (C l k))) :
+    (∑ l, box (C l) (y (j l)) (z i)) ∈
+      splitActual x y z f center (braidSlope P k₀) (braidVelocity P A B) := by
+  apply genuine_double_extract x y z f center (braidSlope P k₀) (braidVelocity P A B)
+    i j ho hf w (from_kernel x y z f i j u hu F q w hw) σ
+    (fun ρ l => box (L ρ l) (y (j l)) (z i)) _ valid
+  · refine hL.mono fun ρ hρ l => ?_
+    apply tendsto_pi_nhds.mpr
+    intro p
+    have ht := (hρ l p.1).mul (tendsto_const_nhds (x:=y (j l) p.2.1*z i p.2.2))
+    simp only [box]
+    refine ht.congr' (Eventually.of_forall fun ε => ?_)
+    simp only [weightedSecant,innerDrift,if_pos (hc l),drift,Pi.smul_apply,box,smul_eq_mul,
+      Pi.sub_apply,div_eq_mul_inv]
+    ring
+  · intro l
+    apply tendsto_pi_nhds.mpr
+    intro p
+    have h := (hC l p.1).mul (tendsto_const_nhds (x:=y (j l) p.2.1*z i p.2.2))
+    simpa only [box,mul_assoc] using h
+
+#print axioms braid_of_coordinate_secants
+end
+end BraidBridgeAudit
