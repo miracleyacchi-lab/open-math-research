@@ -1,0 +1,36 @@
+import ProjectiveNormalizedActualQuotient142
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+namespace RectangularH3.Projective
+open Matrix Polynomial Filter
+open scoped Topology
+noncomputable section
+variable {K I A B C W T : Type*} [Field K]
+  [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+
+theorem fixed_pair_normalized_record_and_quotient142
+    (F : NormalizedFrameData142 K I A B W T)
+    (s₀ s : MarkedState141 K I A B C) (hx : s.x=s₀.x) (hy : s.y=s₀.y) :
+    normalizedRecord142 F s = normalizedRecord142 F s₀ ∧
+    actualNormalizedQuotient142 F s = actualNormalizedQuotient142 F s₀ ∧
+    (normalizedRecordChart142 F s ↔ normalizedRecordChart142 F s₀) := by
+  cases s₀
+  cases s
+  dsimp only at hx hy
+  subst_vars
+  exact ⟨rfl,rfl,Iff.rfl⟩
+
+theorem fixed_pair_record_vertical_deriv142
+    (F : NormalizedFrameData142 ℂ I A B W T)
+    (s : ℂ → MarkedState141 ℂ I A B C)
+    (hx : ∀ t, (s t).x=(s 0).x) (hy : ∀ t, (s t).y=(s 0).y) (j : W × T) :
+    HasDerivAt (fun t => normalizedRecord142 F (s t) j) 0 0 := by
+  have he : (fun t => normalizedRecord142 F (s t) j) =
+      (fun _ : ℂ => normalizedRecord142 F (s 0) j) := by
+    funext t
+    exact congrFun (fixed_pair_normalized_record_and_quotient142 F (s 0) (s t) (hx t) (hy t)).1 j
+  rw [he]
+  exact hasDerivAt_const _ _
+#print axioms fixed_pair_record_vertical_deriv142
+end
+end RectangularH3.Projective
