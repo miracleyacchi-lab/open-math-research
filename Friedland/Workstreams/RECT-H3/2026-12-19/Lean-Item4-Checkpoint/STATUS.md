@@ -703,3 +703,19 @@ common denominator. The characteristic-zero full-Jacobian converse
 remains separate and is not inferred from a conditional seed theorem.
 `CoreFanHigherOfficialCases415` picks the actual critical integer
 ceiling and exhausts the h=q and h=q+1 alternatives.
+
+`CoreFanWeightedShortLift395` lifts an actual projected relation
+of the selected contact velocities to selected radials only, using
+the proved actual elimination of outside coefficients. This is not
+yet the total graded lower bound. `CoreFanRadialPlaneJet421`
+derives the vanishing of the first outer-flag jet on every old radial
+from exact moving-radial equations and the base annihilation of the
+actual pair velocities.
+
+`CoreFanActualRadialJet422` derives the moving-radial polynomial identity
+from the same evaluated outer kernel on the actual rational chart.
+`CoreFanFullUpperTangent431` puts the prescribed pair velocities in
+the original contact span using full-support saturation.
+`CoreFanRadialQuotLift424` lifts a bilinear test on the original
+marked radial quotient without changing the prescribed evaluations
+and keeps the ambient lift zero on the original radials.
