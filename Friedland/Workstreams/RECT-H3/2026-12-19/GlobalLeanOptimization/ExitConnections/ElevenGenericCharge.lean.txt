@@ -1,0 +1,48 @@
+import CoreFanGenericSameGramMotionCharge561
+
+namespace RectangularH3.FortyEight.SmallWide
+open Matrix LinearMap Module MvPolynomial Polynomial RectangularH3.Projective.MotionLift RectangularH3.Contact
+noncomputable section
+set_option maxHeartbeats 500000 in
+theorem eleven_generic_charge_checked {b c r : ℕ} {H I J : Type}
+    [Fintype H] [DecidableEq H] [Fintype I] [DecidableEq I] [Fintype J]
+    (ρ : H ⊕ Fin c ≃ Fin r) (η : I ⊕ J ≃ Fiber293 11 b c)
+    (hb : 0<b) (hr : 0<r) (hc : L 11 b+2≤c)
+    (hDefect : ¬ ComplexSpan 11 b c r)
+    (hD : fanRawPolyDen307 (r:=r) η≠0)
+    (hR : ∀ u : Arm293 11 b c r → ℂ, ((literalJacPoly294 11 b c r).map (eval u)).rank≤Fintype.card I)
+    (hSeed : ∃ u : Arm293 11 b c r → ℂ,
+      Function.Injective (((literalJacPoly294 11 b c r).map (eval u)).submatrix
+        _root_.id (η ∘ Sum.inl)).mulVec) :
+    ∃ w g : ℕ, Generic (fun x : Arm293 11 b c r ⊕ J → ℂ =>
+      let f := fanRawWord307 (r:=r) η
+      let m := literalMarkOf294 (x ∘ Sum.inl)
+      let T := slices293 (fun p => eval x (f p))
+      let x₀ := upperRawPoint447 η m T
+      let Z := (extendedContact308 Sum.inl f x₀).dualAnnihilator
+      let A := (extendedStack308 Sum.inl f).map (eval x₀)
+      let X := stackContact302.map (eval (literalMarkPack294 m))
+      let W := (rawRadialSpan313 (literalMarkPack294 m)).dualAnnihilator
+      let N := Z.comap W.subtype
+      let j := N.mapQ Z W.subtype le_rfl
+      let G := normalizedSeedGale341 (literalThird343 ρ m)
+      let D := fun i => Fin (finrank ℂ (seedPairSpace343 m (ρ i)))
+      let B : (i : H ⊕ Fin c) → D i → Fin 11 × Fin b → ℂ :=
+        fun i j => (Module.finBasis ℂ (seedPairSpace343 m (ρ i)) j).val
+      x₀=x ∧ finrank ℂ Z=w+g ∧
+      ∃ seed : Matrix ((i : H ⊕ Fin c) × D i) Unit ℂ,
+        pairValues B seed=T*literalThird343 ρ m ∧
+        let U := WordVelocity133 B G seed
+        let dA := (actualBorderDerivative550 B Sum.inr ρ.symm ((literalThird343 ρ m).submatrix _root_.id Sum.inr)
+          (literalPairMatrix362 m)).comp (wordColumnLinear552.comp U.subtype)
+        ∃ (Q : Z →ₗ[ℂ] Module.Dual ℂ (Fin r × Row302 11 b c → ℂ))
+          (dZ : U →ₗ[ℂ] (Z →ₗ[ℂ] (Module.Dual ℂ (Fin 11 × Fin b → ℂ) ⧸ Z))),
+          (∀ z v, Q z (A *ᵥ v)=z.val (X *ᵥ v)) ∧
+          (∀ u z (z' : Module.Dual ℂ (Fin 11 × Fin b → ℂ)),
+            (∀ v ∈ ker A.mulVecLin, z' (X *ᵥ v)=Q z (dA u *ᵥ v)) → dZ u z=Z.mkQ z') ∧
+          ∃ d' : U →ₗ[ℂ] (Z →ₗ[ℂ] W ⧸ N),
+            (∀ u z, j (d' u z)=dZ u z) ∧ 1+r*w≤finrank ℂ (range d')+c*(w+g)) :=
+  generic_same_gram_motion_charge561 ρ η (by decide : 0 < 11) hb hr hc hDefect hD hR hSeed
+#print axioms eleven_generic_charge_checked
+end
+end RectangularH3.FortyEight.SmallWide
