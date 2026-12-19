@@ -1,0 +1,12 @@
+import CenteredRunCompression
+namespace RectangularH3.Centered
+set_option maxRecDepth 4000
+def runLabelPair (d : Nat) (primary : Bool) (C T : List (Bool × Nat)) :=
+  ticketRuns d primary 0 0 C ++ ticketRuns d primary 0 0 T
+theorem run_check_bench (d1 d2 K e : Nat)
+    (C1 T1 C2 T2 : List (Bool × Nat))
+    (h : runSupportCheck (runLabelPair d1 true C1 T1) (runLabelPair d2 false C2 T2) K e = true) :
+    ∀ t ≤ K+1, paddedRuns e t (runLabelPair d1 true C1 T1) +
+      paddedRuns e (K+1-t) (runLabelPair d2 false C2 T2) ≤ e :=
+  paddedRuns_of_check _ _ _ _ h
+end RectangularH3.Centered
