@@ -1,0 +1,43 @@
+import PacketCanonical
+import Mathlib.Data.Nat.ModEq
+namespace RectangularH3.Packet
+
+private theorem difference_at_most_one {p q t : ℕ}
+    (hl : p+q≤t) (hu : t≤p+q+1) :
+    t-p=q ∨ t-p=q+1 := by omega
+
+theorem countAt_two_sizes {a r i : ℕ} :
+    countAt a r i = r/a ∨ countAt a r i = r/a+1 := by
+  unfold countAt
+  rw [Nat.add_mul,Nat.one_mul]
+  have hlo : i*r/a + r/a ≤ (i*r+r)/a := Nat.div_add_div_le_add_div
+  have hhi := Nat.add_div_le_div_add_div_add_one (i*r) r a
+  exact difference_at_most_one hlo hhi
+
+/-- Eight scalar cuts, independent of a. Sufficient, not necessary, for the
+existing constructive canonical-primary route. -/
+def TwoSizePrimary (a b c : ℕ) : Prop :=
+  let r := expected a b c
+  let q := r/a
+  ∀ x y z : Bool, PrimaryCut b c r (q + x.toNat) (q + y.toNat) (q + z.toNat)
+
+private theorem countAt_bool (a r i : ℕ) : ∃ x : Bool, countAt a r i = r/a+x.toNat := by
+  rcases countAt_two_sizes (a:=a) (r:=r) (i:=i) with h | h
+  · exact ⟨false,h⟩
+  · exact ⟨true,h⟩
+
+theorem canonical_primary_of_two_size {a b c : ℕ} (h : TwoSizePrimary a b c) :
+    CanonicalPrimary a b c := by
+  intro i
+  obtain ⟨x,hx⟩ := countAt_bool a (expected a b c) (finRotate a (finRotate a i)).val
+  obtain ⟨y,hy⟩ := countAt_bool a (expected a b c) (finRotate a i).val
+  obtain ⟨z,hz⟩ := countAt_bool a (expected a b c) i.val
+  rw [hx,hy,hz]
+  exact h x y z
+
+theorem grid_of_eight_primary_cuts {a b c : ℕ} (hs : Strict a b c)
+    (h : TwoSizePrimary a b c) : GridSpan a b c (expected a b c) :=
+  canonical_gate hs (canonical_primary_of_two_size h)
+
+#print axioms grid_of_eight_primary_cuts
+end RectangularH3.Packet
