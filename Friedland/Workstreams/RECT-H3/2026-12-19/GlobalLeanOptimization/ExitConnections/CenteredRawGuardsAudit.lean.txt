@@ -1,0 +1,20 @@
+import CenteredRawArithmeticBase
+
+namespace RectangularH3.Centered.ArithmeticAudit
+
+theorem chartGuards :
+    (∀ i : Fin 25, literalTail i ≤ size i) ∧
+    (∀ i : Fin 25, size i = (77-size (suc i)) + diff i) ∧
+    (∀ i : Fin 25, diff i < size i-literalTail i) ∧
+    (∀ i : Fin 25, literalTail i ≤ diff i) ∧
+    (∀ i j : Fin 25, 77-size i ≤ size j) ∧
+    (∀ i : Fin 25, size i ≤ 77) := by decide +kernel
+
+theorem receiverGuards :
+    (∀ g : Fin 25, size g + size (gpre g) ≤ 159) ∧
+    (∀ g : Fin 25, size (gpri g) ≤ slots g) ∧
+    (∀ g : Fin 25, size (gsec g) ≤ slots g) := by decide +kernel
+
+#print axioms chartGuards
+#print axioms receiverGuards
+end RectangularH3.Centered.ArithmeticAudit
