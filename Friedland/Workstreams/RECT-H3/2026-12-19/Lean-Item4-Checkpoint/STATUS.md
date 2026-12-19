@@ -328,3 +328,21 @@ replacement contact plane or a proof of the full-support case.
 It passed strict Lean and independent kernel. The full-support
 stationary motion still needs integration with the literal mark
 equations and the exact bounds on the common record fibre.
+
+## Stationary literal motion and derivative of the nested flag
+
+The stationary-at-one-mark linear solve and integration into a
+literal polynomial conormal arc are verified
+(`CoreFanFullStationaryLinear355`, `CoreFanFullStationaryArc356`,
+`CoreFanFullStationaryLiteral357`). The fixed-mark coefficient
+restriction follows from the exact rank guard
+(`CoreFanFullStationaryRestriction358`). The normalized flag arc
+differential derives its quotient compatibility directly from actual
+pathwise containment (`CoreFanFlagArcCompat355`).
+The stationary tangent still has to be supplied at the original
+full-support seed with its simultaneous Gram rank guard.
+
+Verified low-contact ingredients now separate the graded tensor
+injections, the telescoping bound and the vanishing of outside
+coefficients given the actual symmetry and radial tests. None of these
+results closes the complete incidence bound or item 4.
