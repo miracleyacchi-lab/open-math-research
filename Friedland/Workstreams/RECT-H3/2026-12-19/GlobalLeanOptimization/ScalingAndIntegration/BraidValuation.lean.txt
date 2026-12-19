@@ -1,0 +1,139 @@
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+open scoped Topology
+open Filter
+
+namespace BraidLaurentAudit
+
+/-- At fixed outer ρ the far perturbations are constant coefficients.
+Ungrouped far satellites use χ=ψ=0. -/
+inductive Label
+  | core (s : ℂ)
+  | parity
+  | near
+  | far (γ χ ψ : ℂ)
+
+noncomputable def slope : Label → ℂ → ℂ
+  | .core s, ε => ε^6*s
+  | .parity, _ => 1
+  | .near, ε => ε⁻¹
+  | .far γ χ _, ε => γ/(ε^3)+ε*χ
+
+noncomputable def velocity (A B : ℂ) : Label → ℂ → ℂ
+  | .core s, ε => ε^3*s*A
+  | .parity, _ => A
+  | .near, ε => B/(ε^2)
+  | .far _ _ ψ, ε => B/(ε^2)+ε*ψ
+
+noncomputable def normalizationUnit : Label → ℂ → ℂ
+  | .core _, ε => (ε^6)⁻¹
+  | .parity, _ => 1
+  | .near, ε => ε
+  | .far _ _ _, ε => ε^3
+
+noncomputable def coreDen (t : ℂ) : Label → ℂ → ℂ
+  | .core s, _ => s-t
+  | .parity, ε => 1-ε^6*t
+  | .near, ε => 1-ε^7*t
+  | .far γ χ _, ε => γ+ε^4*χ-ε^9*t
+
+noncomputable def coreNum (t A B : ℂ) : Label → ℂ → ℂ
+  | .core s, _ => (s-t)*A
+  | .parity, ε => ε^3*(A-ε^3*t*A)
+  | .near, ε => ε^2*B-ε^7*t*A
+  | .far _ _ ψ, ε => ε^4*B+ε^7*ψ-ε^9*t*A
+
+def legal (t : ℂ) : Label → Prop
+  | .core s => s≠t
+  | .parity => True
+  | .near => True
+  | .far γ _ _ => γ≠0
+
+noncomputable def coreValue (A : ℂ) : Label → ℂ
+  | .core _ => A
+  | _ => 0
+
+theorem normalizationUnit_ne (l : Label) {ε : ℂ} (he : ε≠0) :
+    normalizationUnit l ε ≠ 0 := by
+  cases l <;> simp [normalizationUnit,he]
+
+theorem coreDen_factor (t : ℂ) (l : Label) {ε : ℂ} (he : ε≠0) :
+    normalizationUnit l ε*(slope l ε-slope (.core t) ε)=coreDen t l ε := by
+  cases l with
+  | core s =>
+      simp only [normalizationUnit,slope,coreDen]
+      field_simp [he]
+  | parity => simp [normalizationUnit,slope,coreDen]
+  | near =>
+      simp only [normalizationUnit,slope,coreDen]
+      field_simp [he]
+  | far γ χ ψ =>
+      simp only [normalizationUnit,slope,coreDen]
+      field_simp [he]
+
+theorem coreNum_factor (t A B : ℂ) (l : Label) {ε : ℂ} (he : ε≠0) :
+    normalizationUnit l ε*(ε^3*(velocity A B l ε-velocity A B (.core t) ε))=
+      coreNum t A B l ε := by
+  cases l with
+  | core s =>
+      simp only [normalizationUnit,velocity,coreNum]
+      field_simp [he]
+  | parity => simp [normalizationUnit,velocity,coreNum]
+  | near =>
+      simp only [normalizationUnit,velocity,coreNum]
+      field_simp [he]
+  | far γ χ ψ =>
+      simp only [normalizationUnit,velocity,coreNum]
+      field_simp [he]
+
+theorem core_secant_factor (t A B : ℂ) (l : Label) {ε : ℂ} (he : ε≠0) :
+    ε^3*(velocity A B l ε-velocity A B (.core t) ε)/(slope l ε-slope (.core t) ε) =
+      coreNum t A B l ε/coreDen t l ε := by
+  rw [←coreDen_factor t l he,←coreNum_factor t A B l he,
+    mul_div_mul_left _ _ (normalizationUnit_ne l he)]
+
+theorem core_den_zero_ne (t : ℂ) (l : Label) (hl : legal t l) :
+    coreDen t l (0:ℂ) ≠ 0 := by
+  cases l with
+  | core s => exact sub_ne_zero.mpr hl
+  | parity => simp [coreDen]
+  | near => simp [coreDen]
+  | far γ χ ψ => simpa [coreDen,legal] using hl
+
+theorem core_den_continuous (t : ℂ) (l : Label) : Continuous (coreDen t l) := by
+  cases l <;> unfold coreDen <;> fun_prop
+
+theorem core_num_continuous (t A B : ℂ) (l : Label) : Continuous (coreNum t A B l) := by
+  cases l <;> unfold coreNum <;> fun_prop
+
+theorem core_slope_eventually_ne (t : ℂ) (l : Label) (hl : legal t l) :
+    ∀ᶠ ε : ℂ in 𝓝[≠] 0, slope l ε ≠ slope (.core t) ε := by
+  have hD : Tendsto (coreDen t l) (𝓝[≠] (0:ℂ)) (𝓝 (coreDen t l 0)) :=
+    (core_den_continuous t l).continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+  have hE : ∀ᶠ ε : ℂ in 𝓝[≠] 0, ε ≠ 0 := self_mem_nhdsWithin
+  filter_upwards [hE,hD.eventually_ne (core_den_zero_ne t l hl)] with ε hε hD
+  rw [←coreDen_factor t l hε] at hD
+  exact sub_ne_zero.mp (right_ne_zero_of_mul hD)
+
+theorem core_secant_limit (t A B : ℂ) (l : Label) (hl : legal t l) :
+    Tendsto (fun ε : ℂ => ε^3*(velocity A B l ε-velocity A B (.core t) ε)/
+      (slope l ε-slope (.core t) ε)) (𝓝[≠] 0) (𝓝 (coreValue A l)) := by
+  have hN : Tendsto (coreNum t A B l) (𝓝[≠] (0:ℂ)) (𝓝 (coreNum t A B l 0)) :=
+    (core_num_continuous t A B l).continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+  have hD : Tendsto (coreDen t l) (𝓝[≠] (0:ℂ)) (𝓝 (coreDen t l 0)) :=
+    (core_den_continuous t l).continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+  have hval : coreNum t A B l 0/coreDen t l 0 = coreValue A l := by
+    cases l with
+    | core s => simp [coreNum,coreDen,coreValue,mul_div_cancel_left₀,sub_ne_zero.mpr hl]
+    | parity => simp [coreNum,coreDen,coreValue]
+    | near => simp [coreNum,coreDen,coreValue]
+    | far γ χ ψ => simp [coreNum,coreDen,coreValue]
+  have hE : ∀ᶠ ε : ℂ in 𝓝[≠] 0, ε ≠ 0 := self_mem_nhdsWithin
+  rw [←hval]
+  exact (hN.div hD (core_den_zero_ne t l hl)).congr' (hE.mono fun ε hε =>
+    (core_secant_factor t A B l hε).symm)
+
+#print axioms core_secant_limit
+#print axioms core_slope_eventually_ne
+end BraidLaurentAudit
