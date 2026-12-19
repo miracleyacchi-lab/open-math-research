@@ -1,0 +1,224 @@
+Pinned source d367950139538e540e52769a5f49dd9bf3ef0db7; Lean v4.33.1; strict warningAsError and independent leanchecker as recorded. Existing memory cap unchanged.
+== CenteredReceiptNatCodec ==
+c9831fef4beea2037e4dd2edf83784b3cb718104e3dca6541c30aed9340a124a  CenteredReceiptNatCodec.lean
+wall=1.800 peakKiB=1809056 exit=0
+wall=2.352 peakKiB=1542436 exit=0
+== CenteredPackedNatBase ==
+657f338fd5eb606348f6e246545512727eff71ec42590a5daf948c838ab96052  CenteredPackedNatBase.lean
+wall=1.243 peakKiB=1810276 exit=0
+wall=2.662 peakKiB=1544964 exit=0
+== CenteredPackedNatPart00 ==
+98d26d3589e341da826caf26df8c814164b0178515f56a4ffbcaf75a107caaba  CenteredPackedNatPart00.lean
+wall=8.847 peakKiB=1966568 exit=0
+wall=4.740 peakKiB=1595052 exit=0
+== CenteredPackedNatPart01 ==
+d1ac0778fd3783c445d2646e1e92e9e9c176b44d29a4b1e9b889d78538ebcbf1  CenteredPackedNatPart01.lean
+wall=2.787 peakKiB=1956296 exit=0
+wall=3.845 peakKiB=1586828 exit=0
+== CenteredPackedNatPart02 ==
+fcc9ce130bd0eb6ade299b6b88f8e8643e6f124115fb9a88e726efeb741b6798  CenteredPackedNatPart02.lean
+wall=2.460 peakKiB=1926080 exit=0
+wall=3.532 peakKiB=1564656 exit=0
+== CenteredPackedNatPart03 ==
+a02f84791cba44a3c950e1635baa8283c76329a2b99aa24f840b16de23004985  CenteredPackedNatPart03.lean
+wall=2.722 peakKiB=1951792 exit=0
+wall=3.684 peakKiB=1580084 exit=0
+== CenteredPackedNatPart04 ==
+e77f644e8cff59595e81768485818f357cb84f18d7f0499abea559f0e874ba0c  CenteredPackedNatPart04.lean
+wall=3.363 peakKiB=1950116 exit=0
+wall=3.758 peakKiB=1580204 exit=0
+== CenteredPackedNatPart05 ==
+603a5f19d2a9959df873b0e4204c8a1e83a55f2b90363364373fa834fd4c3c0d  CenteredPackedNatPart05.lean
+wall=2.577 peakKiB=1950164 exit=0
+wall=3.178 peakKiB=1580492 exit=0
+== CenteredPackedNatPart06 ==
+9dfd308d96841b07623d7434b73c095b84a58c29028b636877fe8f0f8d5c6a55  CenteredPackedNatPart06.lean
+wall=3.346 peakKiB=1941452 exit=0
+wall=3.803 peakKiB=1580152 exit=0
+== CenteredPackedNatPart07 ==
+4e7aab00b0efc3038debccaa94f6d05c938a7d67629b0b592568e83cb71a5beb  CenteredPackedNatPart07.lean
+wall=2.662 peakKiB=1909684 exit=0
+wall=2.852 peakKiB=1580836 exit=0
+== CenteredPackedNatFinal ==
+f9537823b5c05537538ab26a8c143622e842439400a31863d7ec71c6b95ce8dd  CenteredPackedNatFinal.lean
+wall=1.751 peakKiB=1811004 exit=0
+wall=3.028 peakKiB=1540076 exit=0
+'RectangularH3.Centered.PackedNatCatalogue.member_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredExampleCoverage ==
+639f1d527e9d9b559e59ed38c4dbd8c26475e31f02302b63c0fd84e466f1d5ac  CenteredExampleCoverage.lean
+wall=1.758 peakKiB=1833480 exit=0
+wall=2.417 peakKiB=1552628 exit=0
+'RectangularH3.Centered.ResidueGridAudit.example_all_residue_targets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== CenteredAdjacentEndpointCheck ==
+d96a7aa69494cdc9ae3033d16b0eb82daf179141ed80b813b2911c16e16a284d  CenteredAdjacentEndpointCheck.lean
+wall=3.297 peakKiB=1779212 exit=0
+wall=2.454 peakKiB=1505556 exit=0
+'RectangularH3.Centered.ResidueGridAudit.phase_target_of_adjacent_check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== CenteredReceiptLookup ==
+2824e0b0ce6d1cf457f830db7a1afb5615c571a13bfe438fc764c61025322c4c  CenteredReceiptLookup.lean
+wall=1.535 peakKiB=1820772 exit=0
+wall=2.483 peakKiB=1545612 exit=0
+'RectangularH3.Centered.ResidueGridAudit.lookupReceipt_checked' depends on axioms: [propext, Quot.sound]
+== CenteredPairedDomainAudit ==
+83df3fe4a95accd75e5b9e9906882e3b0f8cf4056297794b59b690fc43e628f6  CenteredPairedDomainAudit.lean
+wall=1.112 peakKiB=1014264 exit=0
+wall=2.096 peakKiB=872552 exit=0
+'RectangularH3.Centered.PairedDomainAudit.paired_index_iff' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.PairedDomainAudit.quadratic_cut_iff' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.PairedDomainAudit.positive_t_of_cut' depends on axioms: [propext, Quot.sound]
+== CenteredRunMomentBridge ==
+b04132511a5248db5ad4668438f7e04cbb1092707807be27c4677a64d66ff41d  CenteredRunMomentBridge.lean
+wall=2.005 peakKiB=1736796 exit=0
+wall=2.996 peakKiB=1466092 exit=0
+'RectangularH3.Centered.Histogram.ticket_run_capacity_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Shape/endpoint exact integer audit (not independent Lean proof) ==
+{'shape': 28335, 'cells': 135550, 'nonempty_parities': 234346}
+25 76 19
+25 77 18
+25 99 37
+47 187 14
+== Geometry-independent Hall and positive structural lemmas ==
+orient
+wall=2.193 peakKiB=3034592 exit=0
+wall=3.075 peakKiB=3046900 exit=0
+wall=3.684 peakKiB=2634344 exit=0
+'RectangularH3.Packet.centered_grid_of_oriented_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+g28
+wall=3.710 peakKiB=3103232 exit=0
+wall=5.003 peakKiB=2545692 exit=0
+'RectangularH3.Packet.g28_affine_identities' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Packet.g28_four_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+halltransport
+wall=2.012 peakKiB=1696208 exit=0
+wall=2.567 peakKiB=1411508 exit=0
+'RectangularH3.Centered.hallOverlap_sum_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.hallOverlap_eq_zero_of_outside' depends on axioms: [propext, Quot.sound]
+hallshift
+wall=1.293 peakKiB=1676096 exit=0
+wall=2.686 peakKiB=1409180 exit=0
+'RectangularH3.Centered.hall_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.hall_row_sum_from_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BRAID structural kernel and leading96 strict-only ==
+wall=2.771 peakKiB=2420508 exit=0
+wall=2.611 peakKiB=2094976 exit=0
+'BraidSlotReductionAudit.kernel_core_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidSlotReductionAudit.slot_bank_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall=4.839 peakKiB=2480644 exit=0
+'BraidRep96Data.first_96_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ElevenActualCoreQuotientArc ==
+wall=2.772 peakKiB=2443388 exit=0
+wall=2.765 peakKiB=2112896 exit=0
+== ElevenActualCoreGraphJet ==
+wall=3.821 peakKiB=2441708 exit=0
+wall=3.560 peakKiB=2113200 exit=0
+== ElevenLiteralRadialJet ==
+wall=2.766 peakKiB=2300556 exit=0
+wall=2.442 peakKiB=1981164 exit=0
+== Narrow live staged tail (the two earlier exits remain independently verified) ==
+START ReducedPartsRows 14:44:04
+PASS ReducedPartsRows
+START CachedReduced 14:44:16
+PASS CachedReduced
+START PackedDigit 14:44:19
+PASS PackedDigit
+START PackedThird 14:47:32
+PASS PackedThird
+START WordParity 14:48:12
+PASS WordParity
+START FastParts 14:48:42
+PASS FastParts
+== CenteredShapeEnvelope ==
+09a977df4d06f98cf77cb3d996382c2b05086d9625c9b3b28bf5928b074ef4d9  CenteredShapeEnvelope.lean
+wall=2.143 peakKiB=1803944 exit=0
+wall=2.429 peakKiB=1523576 exit=0
+'RectangularH3.Centered.ResidueGridAudit.ShapeEnvelope.target_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== CenteredReceiptBins ==
+4d211d83fb2b358a7e8dcd0e4d77f85e039813f329cf19b50f6460650c053a38  CenteredReceiptBins.lean
+wall=1.708 peakKiB=1794224 exit=0
+wall=2.509 peakKiB=1524356 exit=0
+== CenteredPairedDomain ==
+dbd81b39c26186c49b1df7c227b6c42e7da7532b3d8e6057d383decf4859aa94  CenteredPairedDomain.lean
+wall=1.829 peakKiB=1799828 exit=0
+wall=2.401 peakKiB=1524616 exit=0
+'RectangularH3.Centered.ResidueGridAudit.paired_shape_mass_of_check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.ResidueGridAudit.paired_check_of_width' depends on axioms: [propext, Quot.sound]
+== CenteredPairedAdjacentWidth ==
+b5ab68134c3e84ba983fac7a1a37f7f456f16e3d5773d4eddedecbecc88136e5  CenteredPairedAdjacentWidth.lean
+wall=4.256 peakKiB=2173900 exit=0
+wall=5.101 peakKiB=1910412 exit=0
+'RectangularH3.Centered.ResidueGridAudit.example25_77_159_fullindex' depends on axioms: [propext]
+'RectangularH3.Centered.ResidueGridAudit.width25_77_ok' depends on axioms: [propext]
+== CenteredSortedCells ==
+b3c798185a4edc9a84373bb9d009389a7299bbfa18bcf2d9aa9d13f614a54615  CenteredSortedCells.lean
+wall=1.997 peakKiB=1799456 exit=0
+wall=2.208 peakKiB=1523672 exit=0
+'RectangularH3.Centered.ResidueGridAudit.sortedCutPairs_le_five' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.ResidueGridAudit.sortedCutPair_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredRunBudget ==
+08400eeba70f14360553feecd1841654045431b59f845802386b8140ada5325f  CenteredRunBudget.lean
+wall=2.017 peakKiB=1791612 exit=0
+wall=2.996 peakKiB=1510072 exit=0
+'RectangularH3.Centered.Histogram.ticket_run_degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.Histogram.ticket_run_budget_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== CenteredRunExactCapacity ==
+a84ff173ff6c35648d5569195fc20ad5cfd0bb9c32a3694a9d18f2dd08a39885  CenteredRunExactCapacity.lean
+wall=1.783 peakKiB=1776748 exit=0
+wall=2.888 peakKiB=1507896 exit=0
+'RectangularH3.Centered.Histogram.ticket_run_support_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== CenteredOrientedCatalogueBase ==
+f81648bd7f8c569bdce9efb52846549c4bae226fb9c8523b13d28d20d072cce8  CenteredOrientedCatalogueBase.lean
+wall=2.659 peakKiB=2974816 exit=0
+wall=3.344 peakKiB=2559460 exit=0
+'RectangularH3.Packet.OrientedCatalogue.checkRow_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredOrientedPos00 ==
+da44068a008ce7d38b72e26bef10bfc86d77f25ecd7dd7fa0748cfc5c824896d  CenteredOrientedPos00.lean
+wall=4.773 peakKiB=3156872 exit=0
+wall=4.783 peakKiB=2740564 exit=0
+'RectangularH3.Packet.OrientedCatalogue.rows_grid_pos00' depends on axioms: [propext, Classical.choice, Quot.sound]
+== early fourth-gap odd strip ==
+wall=3.935 peakKiB=3080360 exit=0
+wall=3.151 peakKiB=2653992 exit=0
+'RectangularH3.Packet.early_fourth_odd_strip_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+== verified width shards since the singleton ==
+CenteredPairedWidthBatch00
+wall=4.800 peakKiB=2207100 exit=0
+wall=4.950 peakKiB=1939680 exit=0
+'RectangularH3.Centered.ResidueGridAudit.mass_25_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+CenteredPairedWidthBatch01
+wall=8.386 peakKiB=2658228 exit=0
+wall=8.922 peakKiB=2410076 exit=0
+'RectangularH3.Centered.ResidueGridAudit.mass_25_99' depends on axioms: [propext, Classical.choice, Quot.sound]
+== verified oriented candidate shards ==
+CenteredOrientedPos00
+wall=4.773 peakKiB=3156872 exit=0
+wall=4.783 peakKiB=2740564 exit=0
+'RectangularH3.Packet.OrientedCatalogue.rows_grid_pos00' depends on axioms: [propext, Classical.choice, Quot.sound]
+CenteredOrientedPos01
+wall=4.497 peakKiB=3171276 exit=0
+wall=4.694 peakKiB=2755280 exit=0
+'RectangularH3.Packet.OrientedCatalogue.rows_grid_pos01' depends on axioms: [propext, Classical.choice, Quot.sound]
+== verified early infinite strips ==
+strip
+wall=3.935 peakKiB=3080360 exit=0
+wall=3.151 peakKiB=2653992 exit=0
+'RectangularH3.Packet.early_fourth_odd_strip_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+third
+wall=3.477 peakKiB=3081204 exit=0
+wall=3.827 peakKiB=2654492 exit=0
+'RectangularH3.Packet.early_third_odd_width_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+even
+wall=4.406 peakKiB=2995640 exit=0
+wall=3.658 peakKiB=2561424 exit=0
+'RectangularH3.Packet.early_fourth_even_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
