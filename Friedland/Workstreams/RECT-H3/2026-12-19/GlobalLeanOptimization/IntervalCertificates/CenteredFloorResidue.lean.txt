@@ -1,0 +1,35 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Data.Int.Basic
+namespace RectangularH3.Centered.FloorResidueAudit
+
+theorem shift_floor (x y a : Int) (ha : a ≠ 0) :
+    (x-y)/a = x/a+(x%a-y)/a := by
+  have h := Int.emod_add_ediv_mul x a
+  have h₁ : x-y = (x%a-y)+(x/a)*a := by
+    linear_combination -h
+  rw [h₁, Int.add_mul_ediv_right _ _ ha]
+  exact add_comm _ _
+
+theorem scale_floor (x s a : Int) (ha : a ≠ 0) :
+    (s*x)/a = s*(x/a)+(s*(x%a))/a := by
+  have h₁ : s*x=(s*(x%a))+(s*(x/a))*a := by
+    calc
+      s*x = s*(x%a + x/a*a) := by rw [Int.emod_add_ediv_mul]
+      _ = _ := by ring
+  rw [h₁, Int.add_mul_ediv_right _ _ ha]
+  exact add_comm _ _
+
+theorem reduce_prefix_to_residue (n r a A B D : Int) (ha : a ≠ 0) :
+    A * ((n*r-2*r)/a) + B * ((n*r-r)/a-r/a) +
+      D * ((n*r)/a-(2*r)/a) -
+      (((A+B+D)*(n*r))/a-((A+B+D)*(2*r))/a) =
+    A * (((n*r)%a-2*r)/a) + B * (((n*r)%a-r)/a) -
+      ((A+B+D)*((n*r)%a))/a - B*(r/a) - D*((2*r)/a) +
+      ((A+B+D)*(2*r))/a := by
+  rw [shift_floor (n*r) (2*r) a ha, shift_floor (n*r) r a ha,
+    scale_floor (n*r) (A+B+D) a ha]
+  ring
+
+#print axioms reduce_prefix_to_residue
+end RectangularH3.Centered.FloorResidueAudit
