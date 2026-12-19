@@ -229,3 +229,21 @@ The intrinsic horizontal graph and vertical reserve-slot derivatives
 also now give a verified full formal Jacobian rank seed for the split
 literal chart, conditional on its regular common-denominator readout
 (`CoreFanActualJointSeed325`).
+
+## Literal joint-record dominance
+
+`CoreFanAmbientRankInput327` supplies the actual common denominator at
+the original seed, including the precise reassociation of the reserve
+coordinates. `CoreFanJointDominance328` proves full record dominance on
+any supplied nonempty open of that same chart. `CoreFanJointUnShear330`
+extends the scalar unshear to arbitrary coupled graph-and-scalar guards.
+`CoreFanLiteralDominance331` then realizes every such nonzero guard by
+one actual configuration with its original products, quotient and
+reserved slots. All four modules passed strict Lean and independent
+kernel checks.
+
+This closes the chart-level dominance step under the stated chart and
+seed hypotheses, not the generic-defect transfer. The necessary contact
+and flag hypotheses still have to be realized on that defective family,
+and the final charged obstruction is not proved. The finite catalog
+remains at 41/76 in this checkpoint.
