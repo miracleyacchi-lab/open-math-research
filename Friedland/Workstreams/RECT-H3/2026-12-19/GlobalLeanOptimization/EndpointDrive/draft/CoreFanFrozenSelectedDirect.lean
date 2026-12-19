@@ -99,10 +99,8 @@ theorem actual_frozen_selected_direct_scratch {a b c r p s k d E w g V : ℕ} {H
   let dA := (actualBorderDerivative550 B Sum.inr ρ.symm ((literalThird343 ρ m).submatrix _root_.id Sum.inr)
       (literalPairMatrix362 m)).comp (wordColumnLinear552.comp U.subtype)
   have hp := transported_pinned_quotient608 e₁ e₂ A₁ A₂ ha hb e t₀ z₀ hA
-  have hPack : Y₀ ∘ Sum.inl=literalMarkPack294 m := by
-    rw [← hReplay]
-    funext j
-    rfl
+  have hPack : Y₀ ∘ Sum.inl=literalMarkPack294 m :=
+    congrArg (fun y : Arm293 a b c r ⊕ J → ℂ => y ∘ Sum.inl) hReplay.symm
   have hMR : ker M=rawRadialSpan313 (literalMarkPack294 m) := by
     have hh : ker M=rawRadialSpan313 (Y₀ ∘ Sum.inl) := hp.2.1
     rwa [hPack] at hh
