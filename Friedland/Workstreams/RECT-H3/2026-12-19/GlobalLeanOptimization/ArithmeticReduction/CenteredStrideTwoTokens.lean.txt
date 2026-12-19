@@ -1,0 +1,58 @@
+import CenteredConsecutiveTokens
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Data.Int.Basic
+open scoped BigOperators
+namespace RectangularH3.Centered
+
+/-- Once the number of tokens in a band is chosen, membership in the whole
+stride-two interval is sound. This is a sum-of-indices identity, not a
+claim that a generated mask meets the receiver capacity. -/
+theorem choose_stride_two_band {k n D : ℕ} (hk : 0<k) (hn : k≤n)
+    (hD : D≤k*(n-k)) (b : ℤ) :
+    ∃ pick : Fin k → Fin n, StrictMono pick ∧
+      (∑ i, (b - 2*((pick i).val : ℤ))) =
+        (k : ℤ)*b - 2*(((∑ i : Fin k, i.val)+D : ℕ) : ℤ) := by
+  obtain ⟨pick,hp,hs⟩ := consecutive_token_indices hk hn hD
+  refine ⟨pick,hp,?_⟩
+  rw [Finset.sum_sub_distrib,← Finset.mul_sum]
+  have hh : (∑ i, ((pick i).val : ℤ)) =
+      (((∑ i : Fin k, i.val)+D : ℕ) : ℤ) := by exact_mod_cast hs
+  rw [hh]
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+
+/-- Choose both bands simultaneously: one split of the integral drop from
+the maximum realizes the exact total. All bounds are for fixed cardinalities;
+a zero-count band needs no certificate. -/
+theorem choose_two_stride_two_bands {k₁ k₂ n₁ n₂ D : ℕ}
+    (h₁ : k₁≤n₁) (h₂ : k₂≤n₂)
+    (hD : D≤k₁*(n₁-k₁)+k₂*(n₂-k₂)) (b₁ b₂ : ℤ) :
+    ∃ (pick₁ : Fin k₁ → Fin n₁) (pick₂ : Fin k₂ → Fin n₂),
+      StrictMono pick₁ ∧ StrictMono pick₂ ∧
+      (∑ i, (b₁-2*((pick₁ i).val : ℤ))) + (∑ j, (b₂-2*((pick₂ j).val : ℤ))) =
+        (k₁ : ℤ)*b₁ + (k₂ : ℤ)*b₂ -
+          2*(((∑ i : Fin k₁, i.val)+(∑ j : Fin k₂, j.val)+D : ℕ) : ℤ) := by
+  have band (k n d : ℕ) (hkn : k≤n) (h : d≤k*(n-k)) (b : ℤ) :
+      ∃ pick : Fin k → Fin n, StrictMono pick ∧
+        (∑ i, (b-2*((pick i).val : ℤ))) =
+          (k : ℤ)*b - 2*(((∑ i : Fin k, i.val)+d : ℕ) : ℤ) := by
+    by_cases hk : k=0
+    · subst k
+      have hd : d=0 := by simpa using h
+      subst d
+      exact ⟨Fin.elim0,by intro i; exact Fin.elim0 i,by simp⟩
+    · exact choose_stride_two_band (Nat.pos_of_ne_zero hk) hkn h b
+  let DL := min D (k₁*(n₁-k₁))
+  let DR := D-DL
+  have hL : DL≤k₁*(n₁-k₁) := min_le_right _ _
+  have hR : DR≤k₂*(n₂-k₂) := by dsimp [DL,DR]; omega
+  have hd : DL+DR=D := Nat.add_sub_of_le (min_le_left _ _)
+  obtain ⟨p,hp,hps⟩ := band k₁ n₁ DL h₁ hL b₁
+  obtain ⟨q,hq,hqs⟩ := band k₂ n₂ DR h₂ hR b₂
+  refine ⟨p,q,hp,hq,?_⟩
+  rw [hps,hqs,← hd]
+  push_cast
+  ring
+
+#print axioms choose_two_stride_two_bands
+end RectangularH3.Centered
