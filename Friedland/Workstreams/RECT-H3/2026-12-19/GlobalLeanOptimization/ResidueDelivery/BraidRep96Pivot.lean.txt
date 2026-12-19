@@ -1,0 +1,12 @@
+import BraidRep96P
+open Matrix BraidBlockCertAudit
+namespace BraidRep96Data
+set_option maxRecDepth 4000 in
+theorem top_pivot_units : IsUnit (natMatrix (p:=1009) P).det :=
+  nat_lu_unit P pivotL pivotU (fun _ => 1) pivotInv productP (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem first_actual48_nonzero : (natMatrix (p:=1009) P).det≠0 := by
+  let _ : Fact (1<1009) := ⟨by decide⟩
+  exact top_pivot_units.ne_zero
+#print axioms first_actual48_nonzero
+end BraidRep96Data
