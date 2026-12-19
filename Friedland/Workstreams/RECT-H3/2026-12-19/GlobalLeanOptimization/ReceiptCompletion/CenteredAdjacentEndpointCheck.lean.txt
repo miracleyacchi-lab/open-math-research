@@ -1,0 +1,72 @@
+import CenteredEndpointCheck
+
+namespace RectangularH3.Centered.ResidueGridAudit
+open Finset
+
+def distinctCuts (a r : Int) : List Int := (cutList a r).eraseDups
+def nextCut (cs : List Int) (l : Int) : Option Int :=
+  (cs.filter fun c => decide (l<c)).min?
+
+theorem mem_distinctCuts {a r c : Int} : c∈distinctCuts a r ↔ c∈cCuts a r := by
+  simp [distinctCuts,mem_cutList]
+
+def checkAdjacentRow (a r m d k N A B C shift : Int)
+    (table : ReceiptKey → Option IntervalReceipt) (l h p : Int) : Bool :=
+  let U := phaseTarget a r N A B C shift
+  let lo := parityLo (U h) p
+  let hi := parityHi (U l) p
+  if lo≤hi then
+    let row := receiptBox (table (rawKey a r m d k l p))
+    decide (row.1≤lo ∧ hi≤row.2)
+  else true
+
+def adjacentPairs (a r : Int) : List (Int × Int) :=
+  let cs := distinctCuts a r
+  cs.filterMap fun l => (nextCut cs l).map fun stop => (l,stop)
+
+def checkAdjacentEndpoints (a r m d k N A B C shift g : Int)
+    (table : ReceiptKey → Option IntervalReceipt) : Bool :=
+  (adjacentPairs a r).all fun (l,stop) =>
+    checkAdjacentRow a r m d k N A B C shift table l (stop-g) 0 &&
+    checkAdjacentRow a r m d k N A B C shift table l (stop-g) 1
+
+theorem adjacentPair_mem {a r l h g : Int} (hg : 0<g)
+    (hga : g∣a) (hgr : g∣r) (hl : l∈cCuts a r) (hh : h+g∈cCuts a r)
+    (hle : l≤h) (same : ∀ c∈cCuts a r, l<c ↔ h<c) :
+    (l,h+g) ∈ adjacentPairs a r := by
+  have hn : nextCut (distinctCuts a r) l = some (h+g) := by
+    unfold nextCut
+    apply List.min?_eq_some_iff.mpr
+    constructor
+    · exact List.mem_filter.mpr ⟨mem_distinctCuts.mpr hh,decide_eq_true (by omega)⟩
+    · intro c hc
+      obtain ⟨hc1,hc2⟩ := List.mem_filter.mp hc
+      exact no_cut_between hg hh (cuts_dvd _ _ _ hga hgr) same c
+        (mem_distinctCuts.mp hc1) (of_decide_eq_true hc2)
+  apply List.mem_filterMap.mpr
+  exact ⟨l,mem_distinctCuts.mpr hl,by simp [hn]⟩
+
+theorem phase_target_of_adjacent_check
+    (a r m d k N A B C shift g s : Int)
+    (table : ReceiptKey → Option IntervalReceipt)
+    (ha : 0<a) (hg : 0<g) (hga : g∣a) (hgr : g∣r)
+    (hs : 0≤s ∧ s<a) (hgs : g∣s) (hN : 0≤N)
+    (checked : ∀ key rc, table key=some rc → keyOf rc=key ∧ rc.accept=true)
+    (hc : checkAdjacentEndpoints a r m d k N A B C shift g table=true) :
+    let y := phaseTarget a r N A B C shift s
+    let key := rawKey a r m d k s (y%2)
+    ∃ rc, table key=some rc ∧ keyOf rc=key ∧ rc.packet.mass y := by
+  apply phase_target_lookup _ _ _ _ _ _ _ _ _ _ _ _ _ ha hg hga hgr hs hgs hN checked
+  intro l h hl hh hlo hle hh' hSame p hp0 hp2 hWidth
+  unfold checkAdjacentEndpoints at hc
+  have ht := List.all_eq_true.mp hc (l,h+g) (adjacentPair_mem hg hga hgr hl hh hle hSame)
+  change (checkAdjacentRow a r m d k N A B C shift table l (h+g-g) 0 &&
+    checkAdjacentRow a r m d k N A B C shift table l (h+g-g) 1) = true at ht
+  rw [Int.add_sub_cancel, Bool.and_eq_true] at ht
+  have hp : p=0 ∨ p=1 := by omega
+  rcases hp with rfl | rfl
+  · simpa only [checkAdjacentRow,if_pos hWidth,decide_eq_true_eq] using ht.1
+  · simpa only [checkAdjacentRow,if_pos hWidth,decide_eq_true_eq] using ht.2
+
+#print axioms phase_target_of_adjacent_check
+end RectangularH3.Centered.ResidueGridAudit
