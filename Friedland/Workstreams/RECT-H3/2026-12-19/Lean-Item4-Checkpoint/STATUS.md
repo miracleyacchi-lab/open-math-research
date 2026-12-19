@@ -444,3 +444,33 @@ condition from positive quotient contact, nonzero component marks and
 the long-axis inequality. Those tests and the actual-Grade selection
 `CoreFanWeightedGrade375` are not a proof of the final fee on the whole
 physical family.
+
+## Literal conditions toward the mixed and low-rank comparisons
+
+`CoreFanActualContactPositive370` supplies the two-preimage hypothesis
+of full-support saturation from positive actual quotient contact on
+the same regular long-axis Gram family. `CoreFanActualContactLeft370`
+places every original left relation's pair velocity in the actual
+bordered contact, without restricting the support to be nonfull.
+`CoreFanMixedHessian374` transfers the common radical to an enlarged
+Hessian once the literal original-common-radical and compatible path
+inputs are supplied. `CoreFanMixedMovingGuard375` and
+`CoreFanMixedPairRows376` identify and control the differentiated pair
+test on the moving Gram family.
+
+`CoreFanWeightedActualNoOutside374` supplies the exact elimination of
+outside radial coefficients on the actual generic relation, conditional
+on the moving-radial annihilation test. `CoreFanWeightedMovingRadial380`
+computes the cancellation using only the base relation and valid moving
+extensions, not an extension of the scalar relation. The simultaneous
+existence of all required extensions is not asserted here.
+
+The higher (h=q+1) path verifies the full joint candidate graph test at
+the literal core (`CoreFanHigherJointCore365`) and normalization of a
+direct-sum candidate in its original quotient (`CoreFanHigherCandidate366`).
+The pure graph result does not include the final jointly realized reserve
+scalar guard or the global defect contradiction.
+
+`CoreFanActualContactZero370` gives the labelwise contrapositive on the
+same Gram chart: restricted third nullity at most one forces the actual
+quotient contact intersection at that label to vanish.
