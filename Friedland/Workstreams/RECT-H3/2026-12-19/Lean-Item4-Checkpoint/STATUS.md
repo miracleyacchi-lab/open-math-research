@@ -493,3 +493,27 @@ expressed as one common dual graph. In this chart the cross correction
 uses only its in-arm complement, and the shared outer flag is paid once.
 Existence of these normalized paths on the full actual defect family
 and attainment of the needed physical test rank remain separate.
+
+## Higher core and reserve on one original physical quotient
+
+`CoreFanHigherJointOriginal367` transports the joint graph test to the
+original physical quotient coordinates. `CoreFanHigherJointReserve369`
+then attains an arbitrary coupled graph-and-scalar guard that has a
+nonzero direct-sum candidate, realizing that guard on the same actual
+core, marks and scalar reserve. `CoreFanHigherIntrinsicProbe376`
+constructs a raw representative of any intrinsic graph point at a
+normalized seed. Passing from arbitrary intrinsic guards to appropriate
+direct-sum candidates for the whole branch is still separate.
+
+`CoreFanMixedLiteralKernel371` checks the exact original Jacobian
+kernel equivalence, including the radial equations.
+
+`CoreFanPhysicalChartCells376` identifies the literal record coordinates
+with the scalar and private graph slots. A single rowwise source
+automorphism preserves the individual pair domains and transports cross
+columns without changing the target flag (`CoreFanPhysicalRowGauge380`);
+its readout fixes the selected scalar columns
+(`CoreFanPhysicalRowReadout382)). The cross-coordinate derivative
+depends only on the in-arm quotient
+(`CoreFanPhysicalCrossOverhead381`), with no additional dimensions
+charged to that reparametrization.
