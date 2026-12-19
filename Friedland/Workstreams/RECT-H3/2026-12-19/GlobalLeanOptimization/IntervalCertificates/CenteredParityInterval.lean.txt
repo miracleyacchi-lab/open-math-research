@@ -1,0 +1,31 @@
+import Mathlib.Data.Int.Basic
+import Lean.Elab.Tactic.Omega
+namespace RectangularH3.Centered
+
+/-- The Minkowski sum of two step-two integer intervals has no holes
+beyond the prescribed parity. The chosen first summand is deterministic. -/
+theorem two_band_split {l₁ h₁ l₂ h₂ y : ℤ}
+    (hr₁ : l₁ ≤ h₁) (hr₂ : l₂ ≤ h₂)
+    (hp₁ : (h₁-l₁)%2=0) (hp₂ : (h₂-l₂)%2=0)
+    (hy₁ : l₁+l₂≤y) (hy₂ : y≤h₁+h₂)
+    (hpy : (h₁+h₂-y)%2=0) :
+    let x := if l₁≤y-h₂ then y-h₂ else l₁
+    l₁≤x ∧ x≤h₁ ∧ l₂≤y-x ∧ y-x≤h₂ ∧
+      (h₁-x)%2=0 ∧ (h₂-(y-x))%2=0 := by
+  dsimp only
+  by_cases hx : l₁ ≤ y-h₂
+  · rw [if_pos hx]
+    omega
+  · rw [if_neg hx]
+    omega
+
+/-- Use only the endpoints of two adjacent closed parity intervals. -/
+theorem cover_join {l₁ h₁ l₂ h₂ y : ℤ}
+    (hc : l₂≤h₁+2) (hp : (y-h₁)%2=0)
+    (hl : l₁≤y) (hu : y≤h₂) :
+    (l₁≤y ∧ y≤h₁) ∨ (l₂≤y ∧ y≤h₂) := by
+  omega
+
+#print axioms two_band_split
+#print axioms cover_join
+end RectangularH3.Centered
