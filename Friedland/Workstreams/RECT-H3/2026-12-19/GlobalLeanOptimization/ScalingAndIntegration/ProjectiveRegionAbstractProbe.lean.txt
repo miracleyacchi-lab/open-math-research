@@ -1,0 +1,20 @@
+import ProjectiveAbstractCoflag142Probe
+import ProjectiveActualRegionProbe
+
+namespace RectangularH3.Projective
+theorem example_region_complex_descended :
+    ProjectiveDescended ℂ 25 100 7 493 regionQ := by
+  apply projective_record_after_radials_of_cuts ℂ regionQ
+    (d:=5) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by intro i; simp [regionQ]) (by intro i; simp [regionQ]) (by simp [regionQ])
+  intro i
+  exact ⟨_, example_region_capacity i⟩
+
+theorem example_region_142_of_defect (hn : ¬ SpanAt 25 100 500) :
+    AbstractProjectiveCoflag142 25 100 500 7 493 regionQ :=
+  actual_abstract_coflag_of_defect142 example_region_guards.1
+    (by decide) (by decide) (by decide) (by decide)
+    example_region_guards.2.2.2.2.2.2.2.symm example_region_complex_descended hn
+
+#print axioms example_region_142_of_defect
+end RectangularH3.Projective
