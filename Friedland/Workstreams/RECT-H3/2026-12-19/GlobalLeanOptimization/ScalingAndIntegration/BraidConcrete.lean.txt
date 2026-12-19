@@ -1,0 +1,90 @@
+import BraidPhysical
+open scoped Topology BigOperators
+open Matrix
+
+namespace BraidConcreteAudit
+open RectangularH3.Packet RectangularH3.SmallWide.Split153
+open BraidLaurentAudit BraidPhysicalAudit
+noncomputable section
+
+/-- The exact BRAID §1 labels, not arbitrary scalar profiles. -/
+inductive Kind (a : ℕ)
+  | core (s : ℂ)
+  | parity
+  | near
+  | flatFar (γ : ℂ)
+  | groupedFar (γ : ℂ) (n j : ℕ) (paint : Coords a)
+
+def atCoord {a : ℕ} (ρ : ℂ) (k : Fin a) : Kind a → Label
+  | .core t => .core t
+  | .parity => .parity
+  | .near => .near
+  | .flatFar γ => .far γ 0 0
+  | .groupedFar γ n j paint => .far γ (ρ^(n-j)) (ρ^j*paint k)
+
+def legalKind {a : ℕ} (t : ℂ) : Kind a → Prop
+  | .core s => s≠t
+  | .parity => True
+  | .near => True
+  | .flatFar γ => γ≠0
+  | .groupedFar γ _ _ _ => γ≠0
+
+def isCore {a : ℕ} : Kind a → Bool
+  | .core _ => true
+  | _ => false
+
+theorem coord_slopes {a : ℕ} (P : Kind a) (ρ ε : ℂ) (k l : Fin a) :
+    slope (atCoord ρ k P) ε = slope (atCoord ρ l P) ε := by
+  cases P <;> rfl
+
+variable {a b c r m s : ℕ}
+
+def braidSlope (P : Fin r → Kind a) (k₀ : Fin a) (ρ ε : ℂ) (i : Fin r) : ℂ :=
+  slope (atCoord ρ k₀ (P i)) ε
+
+def braidVelocity (P : Fin r → Kind a) (A B : ListOf r a) (ρ ε : ℂ)
+    (i : Fin r) : Coords a :=
+  fun k => velocity (A i k) (B i k) (atCoord ρ k (P i)) ε
+
+theorem scheduled_original_core
+    (P : Fin r → Kind a) (A B : ListOf r a) (k₀ : Fin a)
+    (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (center : Fin r → ℂ) (i : Fin r) (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (ho : ∀ l, x (j l)=x i) (hf : ∀ l, f (j l)=f i)
+    (hc : ∀ l, center (j l)=center i)
+    (hu : ∀ l, x (u l)=f i)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ)
+    (q : QuotientSplit (labels y u) F)
+    (w : Fin m → ℂ) (hw : vecMul w (labels y j*F)=0)
+    (t : ℂ) (he : P i=.core t)
+    (hA : ∀ l, A (j l)=A i) (hB : ∀ l, B (j l)=B i)
+    (hl : ∀ l, j l≠i → legalKind t (P (j l))) :
+    box (A i) (∑ l, if j l≠i ∧ isCore (P (j l)) = true then w l • y (j l) else 0) (z i) ∈
+      splitActual x y z f center (braidSlope P k₀) (braidVelocity P A B) := by
+  apply literal_projectable_core x y z f center (braidSlope P k₀) (braidVelocity P A B)
+    i j u ho hf hc hu F q w hw (A i) (B i) t
+    (fun l => j l≠i ∧ isCore (P (j l)) = true) (fun ρ l k => atCoord ρ k (P (j l))) k₀
+  · intro ρ ε
+    simp [braidSlope,he,atCoord]
+  · intro ρ ε k
+    simp [braidVelocity,he,atCoord]
+  · intro ρ ε l _ k
+    exact coord_slopes _ _ _ _ _
+  · intro ρ ε l _ k
+    simp [braidVelocity,hA l,hB l]
+  · intro ρ l hn k
+    have h := hl l hn
+    cases hP : P (j l) with
+    | core u => simpa [hP,legalKind,atCoord,legal] using h
+    | parity => trivial
+    | near => trivial
+    | flatFar γ => simpa [hP,legalKind,atCoord,legal] using h
+    | groupedFar γ n j paint => simpa [hP,legalKind,atCoord,legal] using h
+  · intro ρ l hn k
+    cases P (j l) <;> simp [hn,isCore,atCoord,coreValue]
+  · intro l hh
+    simp [hh]
+
+#print axioms scheduled_original_core
+end
+end BraidConcreteAudit
