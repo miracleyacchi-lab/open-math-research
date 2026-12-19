@@ -1,0 +1,65 @@
+import ElevenActualCoreQuotientArc
+
+namespace RectangularH3.ElevenCore
+open Matrix Polynomial RectangularH3.Projective
+noncomputable section
+
+/-- One exact graph readback. Its numerator and denominator use the very
+same quotient matrix and marked-row inclusion, not substitute records. -/
+theorem actual_core_graph_jet
+    {K I J B C : Type*} [Field K] [Fintype I] [Fintype J] [Fintype B] [Fintype C] [DecidableEq B]
+    (N : Matrix J I K[X]) (Q D : Matrix J I K) (d : K[X])
+    (h0 : atParam N 0=Q) (h1 : pCoeff 1 N=d.coeff 1 • Q+D)
+    (mark : Matrix I B K) (upper : Matrix B J K) (lower : Matrix C J K)
+    (hu : upper*Q*mark=1) (hl : lower*Q*mark=0) :
+    let A := upper.map Polynomial.C*N*mark.map Polynomial.C
+    let B₀ := lower.map Polynomial.C*N*mark.map Polynomial.C
+    let g := A.det
+    let W := B₀*A.adjugate
+    g.eval 0=1 ∧ atParam W 0=0 ∧ pCoeff 1 W=lower*D*mark ∧
+      ∀ t, g.eval t≠0 →
+        (g.eval t)⁻¹ • atParam W t =
+          (lower*atParam N t*mark) * (upper*atParam N t*mark)⁻¹ := by
+  classical
+  dsimp only
+  let A := upper.map Polynomial.C*N*mark.map Polynomial.C
+  let B₀ := lower.map Polynomial.C*N*mark.map Polynomial.C
+  let g := A.det
+  let W := B₀*A.adjugate
+  have hA (t : K) : atParam A t=upper*atParam N t*mark := by
+    simp [A,atParam_mul,atParam_const]
+  have hB (t : K) : atParam B₀ t=lower*atParam N t*mark := by
+    simp [B₀,atParam_mul,atParam_const]
+  have hA0 : atParam A 0=1 := by rw [hA,h0,hu]
+  have hB0 : atParam B₀ 0=0 := by rw [hB,h0,hl]
+  have hAdj (t : K) : atParam A.adjugate t=(atParam A t).adjugate :=
+    RingHom.map_adjugate (Polynomial.evalRingHom t) A
+  have hg0 : g.eval 0=1 := by
+    rw [show g=A.det from rfl,eval_det,hA0,Matrix.det_one]
+  have hB1 : pCoeff 1 B₀=lower*D*mark := by
+    have hL0 : pCoeff 0 (lower.map Polynomial.C)=lower := by
+      rw [coeff_zero_matrix132,atParam_const]
+    have hM0 : pCoeff 0 (mark.map Polynomial.C)=mark := by
+      rw [coeff_zero_matrix132,atParam_const]
+    have hL1 : pCoeff 1 (lower.map Polynomial.C)=0 := by ext; simp [pCoeff]
+    have hM1 : pCoeff 1 (mark.map Polynomial.C)=0 := by ext; simp [pCoeff]
+    rw [show B₀=lower.map Polynomial.C*N*mark.map Polynomial.C from rfl,
+      pCoeff_mul_one,pCoeff_mul_one,hL0,hL1,hM0,hM1,h1,Matrix.zero_mul,zero_add,
+      Matrix.mul_zero,add_zero,Matrix.mul_add,Matrix.mul_smul,Matrix.add_mul,
+      Matrix.smul_mul,hl,smul_zero,zero_add]
+  refine ⟨hg0,?_,?_,?_⟩
+  · change atParam W 0=0
+    rw [show W=B₀*A.adjugate from rfl,atParam_mul,hB0,Matrix.zero_mul]
+  · change pCoeff 1 W=lower*D*mark
+    rw [show W=B₀*A.adjugate from rfl,pCoeff_mul_one,hB1,
+      coeff_zero_matrix132 B₀,coeff_zero_matrix132 A.adjugate,hAdj,hA0,
+      Matrix.adjugate_one,Matrix.mul_one,hB0,Matrix.zero_mul,add_zero]
+  · intro t _
+    change (g.eval t)⁻¹ • atParam W t = _
+    rw [show W=B₀*A.adjugate from rfl,atParam_mul,hAdj,hB,←hA]
+    rw [Matrix.inv_def, Ring.inverse_eq_inv, Matrix.mul_smul,
+      show g.eval t=(atParam A t).det from eval_det A t]
+
+#print axioms actual_core_graph_jet
+end
+end RectangularH3.ElevenCore
