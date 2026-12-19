@@ -995,3 +995,9 @@ full-support charge with the actual short-prefix rank and uniform
 native plane rank, and instantiates the exact literal critical
 rounding and corank counts. The stated chart, low-width and
 full-support conditions are not claimed on all inputs.
+
+`CoreFanCert43W200Join251` now also passes the canonical strict
+Lean path and independent kernel replay, using the original source,
+target and physical rank certificate. This makes 46/76 local gates
+including the two pilots. The official aggregated row and Item 4
+are not closed.
