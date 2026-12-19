@@ -1,0 +1,32 @@
+import CenteredEightPrimaryCuts
+import PacketDivisible
+namespace RectangularH3.Packet
+
+/-- The actual cyclic primary criterion imposes no ordering on the factors. -/
+theorem canonical_free {a b c r : ℕ} (ha : 3 ≤ a) (hc : 0 < c)
+    (h : ∀ i : Fin a, PrimaryCut b c r
+      (countAt a r (finRotate a (finRotate a i)).val)
+      (countAt a r (finRotate a i).val) (countAt a r i.val)) :
+    GridSpan a b c r :=
+  cyclic_primary (fun i => countAt a r i.val) ha (count_sum (by omega) r) hc h
+
+theorem centered_grid_of_oriented_canonical {a b c : ℕ} (hs : Strict a b c)
+    (h : CanonicalPrimary a b c ∨ CanonicalPrimary b a c) :
+    GridSpan a b c (expected a b c) := by
+  rcases h with h | h
+  · exact canonical_gate hs h
+  · have he : expected b a c = expected a b c := by
+      unfold expected
+      rw [Nat.mul_comm b a,Nat.add_comm b a]
+    have ha : 3 ≤ b := by have := hs.first; have := hs.ordered₁; omega
+    have hc : 0 < c := by have := hs.ordered₂; omega
+    exact swap_grid (he ▸ canonical_free ha hc h)
+
+theorem centered_grid_of_oriented_eight {a b c : ℕ} (hs : Strict a b c)
+    (h : TwoSizePrimary a b c ∨ TwoSizePrimary b a c) :
+    GridSpan a b c (expected a b c) :=
+  centered_grid_of_oriented_canonical hs
+    (h.imp canonical_primary_of_two_size canonical_primary_of_two_size)
+
+#print axioms centered_grid_of_oriented_eight
+end RectangularH3.Packet
