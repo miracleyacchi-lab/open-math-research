@@ -1,0 +1,64 @@
+Endpoint drive, first checkpoint. Lean 4.33.1, repository research pin d367950139538e540e52769a5f49dd9bf3ef0db7.
+Existing receipt intervals not replayed; one over-memory block split without raising guard.
+SPLIT memory: CenteredGroupA25B094N04 CenteredGroupA25B094N02 CenteredGroupA25B096N02
+[failed 4-width block only, retained as evidence]
+wall=38.376 peakKiB=3431744 exit=1
+  (kernel) excessive memory consumption detected
+[CenteredAllWidthsA25]
+8d4cb115f88277cac047cebe33bcc6c959f6b9ca446c4aa286f514acaa5dcc29  CenteredAllWidthsA25.lean
+strict wall=2.099 peakKiB=1785644 exit=0
+independent wall=2.492 peakKiB=1511276 exit=0
+'RectangularH3.Centered.ResidueGridAudit.closedWidthMass25' depends on axioms: [propext, Classical.choice, Quot.sound]
+[CenteredGroupA25B094N02]
+48f06f9100e080959b6ff0e9a29c8412336f8c7ac4aed85fae8323746e271298  CenteredGroupA25B094N02.lean
+strict wall=8.723 peakKiB=2611036 exit=0
+independent wall=8.964 peakKiB=2355676 exit=0
+'RectangularH3.Centered.ResidueGridAudit.group_25_94_2_ok' depends on axioms: [propext]
+[CenteredGroupA25B096N02]
+aa7c05ccfdabc59ff58f2b3a8eb7881db39504d4920b33e0d9bd083df9b862ea  CenteredGroupA25B096N02.lean
+strict wall=10.211 peakKiB=2614836 exit=0
+independent wall=11.461 peakKiB=2440600 exit=0
+'RectangularH3.Centered.ResidueGridAudit.group_25_96_2_ok' depends on axioms: [propext]
+[CenteredGroupA25B098N01]
+4277c7eb2da27d252e2caede4e4ea8ef7ec73c09b380723ecc46eb4e3d4006f8  CenteredGroupA25B098N01.lean
+strict wall=6.720 peakKiB=2174556 exit=0
+independent wall=7.113 peakKiB=1981980 exit=0
+'RectangularH3.Centered.ResidueGridAudit.group_25_98_1_ok' depends on axioms: [propext]
+[CenteredGroupA26B026N04]
+938236ae153c98c00458a0693bc27410290fd9a53ddb95bafa4c16f86cce6ebe  CenteredGroupA26B026N04.lean
+strict wall=7.887 peakKiB=2063648 exit=0
+independent wall=5.354 peakKiB=1817324 exit=0
+'RectangularH3.Centered.ResidueGridAudit.group_26_26_4_ok' depends on axioms: [propext]
+[CenteredGroupA26B030N04]
+345a144303d61830449dd81fbd8cabe98d205aea1ab3b5212ac508ec35a42542  CenteredGroupA26B030N04.lean
+strict wall=5.543 peakKiB=2215376 exit=0
+independent wall=6.788 peakKiB=1951112 exit=0
+'RectangularH3.Centered.ResidueGridAudit.group_26_30_4_ok' depends on axioms: [propext]
+[CoreFanHVertResidualProbe]
+fd3d109f29e8e9af889c9083b76cc9b43dd8d122072f5b48b26a923c37c3959b  CoreFanHVertResidualProbe.lean
+strict wall=59.879 peakKiB=2188580 exit=0
+independent wall=27.041 peakKiB=2208680 exit=0
+'RectangularH3.FortyEight.SmallWide.actual_outer_residual_to_owned_column_classes_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[CoreFanHVertSelectedBaseProbe]
+c28e1735341e9aa359417936839905f11d734ba81a7e1684d65ca49cdada119c  CoreFanHVertSelectedBaseProbe.lean
+strict wall=25.731 peakKiB=2872740 exit=0
+independent wall=14.017 peakKiB=2650252 exit=0
+'RectangularH3.FortyEight.SmallWide.pinned_arc_owned_zero_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.SmallWide.fixed_pinned_gauge_owner_jet_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.SmallWide.actual_frozen_raw_gauge_owner_jet_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.SmallWide.actual_hVert_selected_base_from_fixed_jets_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+named widths 87 paired shapes 1382
+all widths 2484 nonempty widths 2415 all paired shapes 28335
+[existing final narrow independent logs]
+INDEPENDENT PASS NarrowFinal28
+INDEPENDENT PASS U35Final
