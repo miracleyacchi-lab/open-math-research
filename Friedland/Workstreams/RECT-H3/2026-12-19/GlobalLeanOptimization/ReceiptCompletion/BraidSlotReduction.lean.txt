@@ -1,0 +1,85 @@
+import BraidKernelPartial
+open Matrix RectangularH3.Packet
+
+namespace BraidSlotReductionAudit
+
+/-- Extend a specified set of complementary coordinates to the numbering
+used by the already verified exact kernel assignment theorem. -/
+private theorem out_part_numbering {m k d : ℕ} (hm : m=k+d)
+    (e : Fin d ↪ Fin m) :
+    ∃ E : Fin k ⊕ Fin d ≃ Fin m, ∀ i, outPart E i=e i := by
+  classical
+  have hcard : Fintype.card (Fin k ⊕ Fin d) = Fintype.card (Fin m) := by simp [hm]
+  let inc : Fin d → Fin k ⊕ Fin d := Sum.inr
+  have hi : Function.Injective inc := Sum.inr_injective
+  let f : (Fin k ⊕ Fin d) → Fin m := Function.extend inc e (Fintype.equivOfCardEq hcard)
+  have hf (i : Fin d) : f (inc i)=e i := hi.extend_apply _ _ _
+  have hmap : (Set.range inc).MapsTo f ↑(Finset.univ : Finset (Fin m)) := by simp [Set.MapsTo]
+  have hinj : (Set.range inc).InjOn f := by
+    rintro _ ⟨i,rfl⟩ _ ⟨j,rfl⟩ h
+    simp only [hf] at h
+    rw [e.injective h]
+  obtain ⟨E,hE⟩ := hmap.exists_equiv_extend_of_card_eq (by simpa using hcard) hinj
+  let forget : (Finset.univ : Finset (Fin m)) ≃ Fin m :=
+    ⟨Subtype.val,fun i => ⟨i,Finset.mem_univ _⟩,fun _ => rfl,fun _ => rfl⟩
+  refine ⟨E.trans forget,fun i => ?_⟩
+  change (E (inc i) : Fin m)=e i
+  rw [hE _ (Set.mem_range_self i),hf]
+
+/-- Any kernel combination is determined by its coordinates on a core of
+size at least d. In particular deleting coordinates outside that core
+never needs another matrix rank check. -/
+theorem kernel_core_faithful {m k d s : ℕ}
+    (Y : Matrix (Fin m) (Fin k) ℂ) (hY : Spark Y) (hm : m=k+d)
+    (core : Fin s ↪ Fin m) (hd : d≤s) {w w' : Fin m → ℂ}
+    (hw : vecMul w Y = 0) (hw' : vecMul w' Y = 0)
+    (agree : ∀ i, w (core i)=w' (core i)) : w=w' := by
+  let e : Fin d ↪ Fin m :=
+    ⟨fun i => core (Fin.castLE hd i),core.injective.comp (Fin.castLE_injective hd)⟩
+  obtain ⟨E,hE⟩ := out_part_numbering hm e
+  obtain ⟨u, _, uniq⟩ := kernel_assignment Y hY E (w ∘ outPart E)
+  have he : w' ∘ outPart E = w ∘ outPart E := by
+    funext i
+    simp only [Function.comp_apply,hE]
+    exact (agree (Fin.castLE hd i)).symm
+  exact (uniq w ⟨hw,rfl⟩).trans (uniq w' ⟨hw',he⟩).symm
+
+noncomputable def combineBank {m t : ℕ} {V : Type*}
+    (mask : Fin m → Prop) [DecidablePred mask] (newAxes : Fin t ↪ Fin m)
+    (W : V → Fin m → ℂ) (v : V × (Fin t → ℂ)) (j : Fin m) : ℂ :=
+  (if mask j then W v.1 j else 0)+Function.extend newAxes v.2 (fun _ => 0) j
+
+/-- A surviving d-coordinate core certifies the original coefficient list,
+even when the original mask also retains the parked ordinary coordinates.
+No proof of projected row rank is needed before varying the receiving frame. -/
+theorem slot_bank_injective {m k d s t : ℕ} {V : Type*}
+    (Y : Matrix (Fin m) (Fin k) ℂ) (hY : Spark Y) (hm : m=k+d)
+    (core : Fin s ↪ Fin m) (hd : d≤s)
+    (newAxes : Fin t ↪ Fin m) (hdisj : ∀ i j, core i≠newAxes j)
+    (mask : Fin m → Prop) [DecidablePred mask] (hCore : ∀ i, mask (core i))
+    (W : V → Fin m → ℂ) (hW : Function.Injective W)
+    (hker : ∀ v, vecMul (W v) Y=0) :
+    Function.Injective (combineBank mask newAxes W) := by
+  classical
+  rintro ⟨u,v⟩ ⟨u',v'⟩ h
+  have hu : u=u' := by
+    apply hW
+    apply kernel_core_faithful Y hY hm core hd (hker u) (hker u')
+    intro i
+    have hzero (x : Fin t → ℂ) : Function.extend newAxes x (fun _ => 0) (core i)=0 :=
+      Function.extend_apply' _ _ _ (fun ⟨j,hj⟩ => hdisj i j hj.symm)
+    have hr := congrFun h (core i)
+    simpa only [combineBank,Prod.fst,Prod.snd,if_pos (hCore i),hzero,add_zero]
+      using hr
+  subst u'
+  refine Prod.ext rfl (funext fun j => ?_)
+  have hTake (x : Fin t → ℂ) :
+      Function.extend newAxes x (fun _ => 0) (newAxes j)=x j :=
+    newAxes.injective.extend_apply _ _ _
+  have hr := congrFun h (newAxes j)
+  simp only [combineBank,hTake] at hr
+  exact add_left_cancel hr
+
+#print axioms kernel_core_faithful
+#print axioms slot_bank_injective
+end BraidSlotReductionAudit
