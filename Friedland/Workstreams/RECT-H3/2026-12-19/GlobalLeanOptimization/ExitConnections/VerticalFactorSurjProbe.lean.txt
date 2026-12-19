@@ -1,0 +1,41 @@
+import VerticalExactProbe
+open LinearMap Module
+noncomputable section
+
+/-- Lightweight entry for the same surjective physical quotient as 581:
+the needed covector equivalence follows directly from range_dualMap_eq_dualAnnihilator_ker. -/
+theorem vertical_factor_surj_probe {A F V Y U : Type*}
+    [AddCommGroup A] [Module ℂ A] [AddCommGroup F] [Module ℂ F]
+    [AddCommGroup V] [Module ℂ V] [AddCommGroup Y] [Module ℂ Y]
+    [AddCommGroup U] [Module ℂ U]
+    (border : A →ₗ[ℂ] F) (X : A →ₗ[ℂ] V) (dA : U →ₗ[ℂ] (A →ₗ[ℂ] F))
+    (M : V →ₗ[ℂ] Y) (hM : Function.Surjective M)
+    (Z : Submodule ℂ (Module.Dual ℂ V))
+    (Q : Z →ₗ[ℂ] Module.Dual ℂ F)
+    (dZ : U →ₗ[ℂ] (Z →ₗ[ℂ] (Module.Dual ℂ V ⧸ Z)))
+    (hRead : ∀ u z (z' : Module.Dual ℂ V),
+      (∀ v ∈ ker border, z' (X v)=Q z (dA u v)) → dZ u z=Z.mkQ z')
+    (hSections : ∀ u z, ∃ dl : Module.Dual ℂ Y,
+      ∀ v ∈ ker border, dl (M (X v))=Q z (dA u v)) :
+    let W := (ker M).dualAnnihilator
+    let N := Z.comap W.subtype
+    let j := N.mapQ Z W.subtype le_rfl
+    ∃ d' : U →ₗ[ℂ] (Z →ₗ[ℂ] (W ⧸ N)),
+      (∀ u z, j (d' u z) = dZ u z) ∧ finrank ℂ (range d') = finrank ℂ (range dZ) := by
+  classical
+  dsimp only
+  let W := (ker M).dualAnnihilator
+  have hW : range M.dualMap = W := LinearMap.range_dualMap_eq_dualAnnihilator_ker M
+  let F := M.dualMap.codRestrict W (fun l => hW ▸ LinearMap.mem_range_self M.dualMap l)
+  have hFi : Function.Injective F := fun a b h =>
+    LinearMap.dualMap_injective_of_surjective hM (congrArg Subtype.val h)
+  have hFs : Function.Surjective F := by
+    intro l
+    obtain ⟨v,hv⟩ := show l.val ∈ range M.dualMap from hW.symm ▸ l.property
+    exact ⟨v,Subtype.ext hv⟩
+  let q := LinearEquiv.ofBijective F ⟨hFi,hFs⟩
+  have hq : ∀ l, (q l).val = M.dualMap l := fun _ => rfl
+  obtain ⟨E,hE,hR,_⟩ := vertical_exact_probe border X dA M W q hq Z Q dZ hRead hSections
+  exact ⟨E,hE,hR⟩
+#print axioms vertical_factor_surj_probe
+end
