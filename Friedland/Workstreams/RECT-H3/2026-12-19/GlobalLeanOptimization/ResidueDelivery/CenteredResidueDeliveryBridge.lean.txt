@@ -1,0 +1,57 @@
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+import Lean.Elab.Tactic.Omega
+namespace RectangularH3.Centered.ResidueDeliveryBridge
+
+def packetBudget (m d₀ x y : Int) : Int := (m+x)*(d₀+x+y)
+def actualDemand (m K e R u v : Int) : Int :=
+  (K-u)*(e-u-v)-R+2*m+u+v
+
+theorem signed_difference_affine (m d₀ K e R H x y z : Int)
+    (hx : x=0 ∨ x=1) (hz : z=0 ∨ z=1)
+    (hxy : x*y=H*(x+y-1)) (hyz : z*y=H*(z+y-1)) :
+    packetBudget m d₀ x y - actualDemand m K e R z y =
+      (m*d₀-K*e+R-2*m)+(m+d₀+1+H)*x+(m+K-1)*y+(K+e-2-H)*z := by
+  have hxx : x*x=x := by rcases hx with rfl | rfl <;> decide
+  have hzz : z*z=z := by rcases hz with rfl | rfl <;> decide
+  unfold packetBudget actualDemand
+  linear_combination hxx - hzz + hxy - hyz
+
+theorem adjacent_product (a r s x y : Int) (ha : 0<a) (hr : 0≤r ∧ r<a)
+    (hs : 0≤s ∧ s<a) (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1)
+    (hsum : x+y=(s+2*r)/a) :
+    x*y=(if 2*r<a then 0 else 1)*(x+y-1) := by
+  by_cases hl : 2*r<a
+  · have hdiv : (s+2*r)/a ≤ 1 := by
+      by_cases h₁ : s+2*r<a
+      · rw [Int.ediv_eq_zero_of_lt (by omega) h₁]
+        decide
+      · have he := (Int.ediv_eq_iff_of_pos ha).mpr (show
+            1*(a:ℤ)≤s+2*r ∧ s+2*r<1*a+a by omega)
+        rw [he]
+    have hxy : x+y≤1 := hsum ▸ hdiv
+    rw [if_pos hl]
+    rcases hx with h | h <;> rcases hy with k | k
+    · simp [h,k]
+    · simp [h,k]
+    · simp [h,k]
+    · omega
+  · have hdiv : 1 ≤ (s+2*r)/a := by
+      apply (Int.le_ediv_iff_mul_le ha).2
+      omega
+    have hxy : 1≤x+y := hsum ▸ hdiv
+    rw [if_neg hl]
+    rcases hx with h | h <;> rcases hy with k | k
+    · omega
+    · simp [h,k]
+    · simp [h,k]
+    · simp [h,k]
+
+theorem delivered_target_bounds (S U lo hi : Int)
+    (hlo : lo≤U) (hhi : hi≤S-U) (hsum : 0≤lo+hi) :
+    0≤U+(hi-lo)/2 ∧ U+(hi-lo)/2≤S := by omega
+
+#print axioms signed_difference_affine
+#print axioms adjacent_product
+#print axioms delivered_target_bounds
+end RectangularH3.Centered.ResidueDeliveryBridge
