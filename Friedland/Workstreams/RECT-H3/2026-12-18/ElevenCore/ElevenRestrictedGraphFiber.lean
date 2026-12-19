@@ -110,4 +110,30 @@ theorem restricted_graph_fiber_of_kernel
   exact restricted_polynomial_graph_fiber f N P mul x D M R
     hf hn hD hM hR (joint_derivative_surjective_of_kernel D M hd hm) S hS
 
+/-- Apply the graph fiber theorem using the restricted tangent condition
+rather than requiring a second independent joint-surjectivity proof. -/
+theorem restricted_graph_fiber_of_kernel
+    {U A B C : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℂ U]
+    [NormedAddCommGroup A] [NormedSpace ℂ A]
+    [NormedAddCommGroup B] [NormedSpace ℂ B]
+    [NormedAddCommGroup C] [NormedSpace ℂ C]
+    [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]
+    [CompleteSpace A] [CompleteSpace B]
+    (f : U → A) (N : U → B) (P : U → C)
+    (mul : B →L[ℂ] C →L[ℂ] B)
+    (x : U) (D : U →L[ℂ] A) (M : U →L[ℂ] B)
+    (R : U →L[ℂ] C)
+    (hf : f x = 0) (hn : N x = 0)
+    (hD : HasStrictFDerivAt f D x)
+    (hM : HasStrictFDerivAt N M x)
+    (hR : HasStrictFDerivAt P R x)
+    (hsD : Function.Surjective D)
+    (hsM : Function.Surjective
+      (M.toLinearMap.domRestrict D.toLinearMap.ker))
+    (S : Set U) (hS : S ∈ 𝓝 x) :
+    {L : B | ∃ u ∈ S, f u = 0 ∧ N u = mul L (P u)} ∈ 𝓝 (0 : B) := by
+  exact restricted_polynomial_graph_fiber f N P mul x D M R
+    hf hn hD hM hR (joint_derivative_surjective_of_kernel D M hsD hsM) S hS
+
 end RectangularH3.ElevenCore
