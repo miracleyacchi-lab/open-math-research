@@ -1,0 +1,17 @@
+import MidSplitPermGate
+import MidSplitPermData0
+import MidSplitPermData1
+import MidSplitExtra
+
+namespace RectangularH3.Packet.SplitPerm
+
+theorem grid_keys {a b c : ℕ} (hs : Strict a b c)
+    (h : Flow.InList data0 a b c ∨ Flow.InList data1 a b c) :
+    GridSpan a b c (expected a b c) := by
+  have hc : 0 < c := (Nat.zero_le b).trans_lt hs.ordered₂
+  rcases h with h0 | h1
+  · exact grid_list hc verified0 h0
+  · exact grid_list hc verified1 h1
+
+#print axioms grid_keys
+end RectangularH3.Packet.SplitPerm
