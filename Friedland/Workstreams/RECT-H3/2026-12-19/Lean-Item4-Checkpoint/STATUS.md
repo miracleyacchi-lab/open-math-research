@@ -622,3 +622,23 @@ independently verified on the literal outside arc
 common and selected kernel sections can be chosen simultaneously on
 that same arc. The remaining step is to instantiate these clauses for
 every actual relation and traverse the zero-loss graded lower bound.
+
+## Upper comparison from one prescribed incidence curve
+
+`CoreFanTensorUpper403` proves the sharp dimension comparison for the
+actual labelled tensor spans once annihilating bilinear forms extend.
+`CoreFanContactLinearJet405` gives one linear normal derivative of the
+outer kernel and identifies it with the derivative of every exact
+section through the same point. `CoreFanContactArcUpper407` uses this
+to extract the upper bound from a single common kernel curve: old
+support sections recover the prescribed bilinear form; sections of the
+enlarged labelled intersections test its extension.
+`CoreFanContactPairJet408` proves the latter zero test by differentiating
+the literal moving pair equation and using the verified mixed Hessian
+vanishing. Applying this on all prescribed actual Gram arcs still
+requires simultaneous normalization and the original support readout.
+
+`CoreFanRationalMatrix410` produces one common matrix denominator along
+the actual rational Gram arc. `CoreFanRationalKernel411` transports its
+kernel sections and the common normal derivative to these exact Gram
+coordinates, retaining the original marked readout on the guarded locus.
