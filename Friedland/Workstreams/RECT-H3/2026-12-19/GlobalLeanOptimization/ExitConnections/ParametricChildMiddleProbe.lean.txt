@@ -1,0 +1,20 @@
+import ParametricPaperOrderProbe
+
+namespace RectangularH3.Backwards107.Parametric
+
+/-- The three narrow inputs are kept separate, so consumers can audit the
+provenance of each actual SpanAt theorem without imposing them on the other cells. -/
+theorem reference_child_of_narrow_and_residual_probe {tail : ℕ → ℕ → Prop}
+    (hThird : ∀ {a b : ℕ}, 4 ≤ a → a ≤ b →
+      (tail a b → Goal a b (a+b+1)) → Goal a b (a+b+1))
+    (hLower : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 64 →
+      L a b + 5 ≤ c → c + 6 ≤ 2 * L a b → SpanAt a b c)
+    (hUpper34 : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 34 →
+      2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c)
+    (hUpper35 : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → 35 ≤ b → b ≤ 64 →
+      2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c)
+    (other : PaperRows tail child) : Reference.H2 :=
+  (literal_child_iff_paperRows hThird ⟨hLower,hUpper34,hUpper35⟩).mpr other
+
+#print axioms reference_child_of_narrow_and_residual_probe
+end RectangularH3.Backwards107.Parametric
