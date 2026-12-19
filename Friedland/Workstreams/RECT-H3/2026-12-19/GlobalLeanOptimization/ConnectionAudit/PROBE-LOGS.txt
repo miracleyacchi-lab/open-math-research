@@ -1,0 +1,109 @@
+# Strict and independent replay
+
+Lean v4.33.1; timeout 130s per phase; -j1 -M3350 -DwarningAsError=true; shared flock and host memory floor. Existing dependency cache reused; not a clean H3 build.
+
+Plateau strict
+wall=3.916 peakKiB=3074028 exit=0
+'RectangularH3.ceil_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.critical_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.span_project_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.grid_on_smaller_critical_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.inclusive_expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Plateau independent
+wall=3.411 peakKiB=2628564 exit=0
+replaying Plateau
+
+SliceOpen strict
+wall=2.126 peakKiB=2359156 exit=0
+'RectangularH3.Boundary.one_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.shared_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+SliceOpen independent
+wall=2.653 peakKiB=2030668 exit=0
+replaying SliceOpen
+
+SliceLift strict
+wall=2.984 peakKiB=3046784 exit=0
+'RectangularH3.Boundary.slice_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.rectangular_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.rectangular_slices_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+SliceLift independent
+wall=2.858 peakKiB=2627852 exit=0
+replaying SliceLift
+
+BoundaryPlateau strict
+wall=2.736 peakKiB=3058472 exit=0
+'RectangularH3.Boundary.boundary_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.boundary_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.strict_terminal_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.terminal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.strict_terminal_by_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.inclusive_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Boundary.exact_iff_off_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+BoundaryPlateau independent
+wall=3.024 peakKiB=2629464 exit=0
+replaying BoundaryPlateau
+
+OfficialCore107 strict
+wall=2.254 peakKiB=3046944 exit=0
+'RectangularH3.Backwards107.all_iff_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Backwards107.official_iff_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+OfficialCore107 independent
+wall=2.779 peakKiB=2628120 exit=0
+replaying OfficialCore107
+
+RootProbe strict
+wall=2.086 peakKiB=3038952 exit=0
+@Boundary.strict_terminal_grid : ∀ {a b c : ℕ}, Strict a b c → deficit a b c ≤ L a b → GridSpan a b c (expected a b c)
+@grid_on_smaller_critical_plateau : ∀ {a b c c' : ℕ},
+  c' ≤ c → expected a b c' = expected a b c → SpanAt a b c → GridSpan a b c' (expected a b c')
+@all_iff_ends : ∀ {P : Scope}, All P ↔ Ends P
+official_iff_ends : H3Exact ↔ Ends full
+'RectangularH3.Backwards107.residual_ends_of_terminal_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Backwards107.terminal_small_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+RootProbe independent
+wall=2.570 peakKiB=2629036 exit=0
+replaying RootProbe
+
+FactorProbe strict
+wall=2.056 peakKiB=1958176 exit=0
+LinearMap.codRestrict₂.{u_1, u_5, u_6, u_7, u_8} {R : Type u_1} {M : Type u_5} {M₁ : Type u_6} {M₂ : Type u_7}
+  {M₃ : Type u_8} [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommMonoid M₃]
+  [Module R M] [Module R M₁] [Module R M₂] [Module R M₃] (f : M₁ →ₗ[R] M₂ →ₗ[R] M) (i : M₃ →ₗ[R] M)
+  (hi : Function.Injective ⇑i) (hf : ∀ (x : M₁) (y : M₂), (f x) y ∈ i.range) : M₁ →ₗ[R] M₂ →ₗ[R] M₃
+LinearMap.codRestrict₂_apply.{u_1, u_5, u_6, u_7, u_8} {R : Type u_1} {M : Type u_5} {M₁ : Type u_6} {M₂ : Type u_7}
+  {M₃ : Type u_8} [CommSemiring R] [AddCommMonoid M] [AddCommMonoid M₁] [AddCommMonoid M₂] [AddCommMonoid M₃]
+  [Module R M] [Module R M₁] [Module R M₂] [Module R M₃] (f : M₁ →ₗ[R] M₂ →ₗ[R] M) (i : M₃ →ₗ[R] M)
+  (hi : Function.Injective ⇑i) (hf : ∀ (x : M₁) (y : M₂), (f x) y ∈ i.range) (x : M₁) (y : M₂) :
+  i (((f.codRestrict₂ i hi hf) x) y) = (f x) y
+Submodule.equivMapOfInjective.{u_1, u_3, u_5, u_7} {R : Type u_1} {R₂ : Type u_3} {M : Type u_5} {M₂ : Type u_7}
+  [Semiring R] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂}
+  {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) (i : Function.Injective ⇑f)
+  (p : Submodule R M) : ↥p ≃ₛₗ[σ₁₂] ↥(Submodule.map f p)
+'factor_bilinear_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+FactorProbe independent
+wall=2.283 peakKiB=1678716 exit=0
+replaying FactorProbe
+
+OuterNearReceiverMinor54 strict
+wall=1.865 peakKiB=2207948 exit=0
+'RectangularH3.PaperOuter44.Receiver.lift_normalized_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+OuterNearReceiverMinor54 independent
+wall=2.204 peakKiB=1906916 exit=0
+replaying OuterNearReceiverMinor54
+
+BraidProbe strict
+wall=2.211 peakKiB=2333572 exit=0
+'normalized_col_compression_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+BraidProbe independent
+wall=2.360 peakKiB=2020720 exit=0
+replaying BraidProbe
+
+Initial BraidProbe before explicit Matrix.isUnit_iff_isUnit_det argument: rejected.
+(scratch)/BraidProbe.lean:19:36: error(lean.invalidField): Invalid field `mpr`: The environment does not contain `Function.mpr`, so it is not possible to project the field `mpr` from an expression
+  isUnit_iff_isUnit_det
+of type
+  ∀ (A : Matrix ?m.157 ?m.157 ?m.158), IsUnit A ↔ IsUnit A.det
+(scratch)/BraidProbe.lean:13:87: error: unsolved goals
+F I A : Type
+inst✝⁴ : Field F
+inst✝³ : Infinite F
