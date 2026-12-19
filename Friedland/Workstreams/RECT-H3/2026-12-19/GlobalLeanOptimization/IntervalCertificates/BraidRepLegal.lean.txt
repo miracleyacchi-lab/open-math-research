@@ -1,0 +1,27 @@
+import BraidRep25
+open scoped Topology
+open RectangularH3.Packet BraidConcreteAudit BraidValidityAudit BraidRep25Audit
+open BraidParityAudit BraidNearAudit
+
+namespace BraidRepLegalAudit
+theorem local_legal (i : Owners) (u v : Fin (M i)) (hn : v≠u) :
+    LegalPair (localKind i u) (localKind i v) := by
+  have hvu : v.val≠u.val := fun h => hn (Fin.ext h)
+  have hpar : parity i≤1 := Nat.le_of_lt_succ (Nat.mod_lt _ (by decide : 0<2))
+  unfold localKind
+  dsimp only
+  split_ifs
+  all_goals simp [LegalPair, legalKind, parityKindLegal, nearKindLegal, foreignFar] at *
+  all_goals try norm_cast
+  all_goals try simp only [not_false_eq_true,true_and]
+  all_goals try omega
+
+theorem schedule_legal (i : Owners) (u v : Fin (M i)) (hn : v≠u) :
+    LegalPair (schedule (roster ⟨i,u⟩)) (schedule (roster ⟨i,v⟩)) := by
+  let L : (Σ j : Owners, Fin (M j)) → Kind 25 := fun w => localKind w.1 w.2
+  change LegalPair (L (roster.symm (roster ⟨i,u⟩))) (L (roster.symm (roster ⟨i,v⟩)))
+  rw [roster.symm_apply_apply,roster.symm_apply_apply]
+  exact local_legal i u v hn
+
+#print axioms schedule_legal
+end BraidRepLegalAudit
