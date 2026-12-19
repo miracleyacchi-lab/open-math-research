@@ -1,0 +1,11 @@
+import CenteredOrientedCatalogueBase
+namespace RectangularH3.Packet.OrientedCatalogue
+set_option maxRecDepth 12000
+set_option maxHeartbeats 6000000
+def rows_pos00 : List Row := [(25,27,89,true,false), (25,36,64,true,true), (25,39,79,true,true), (25,45,121,true,false), (25,50,93,true,true), (25,60,90,true,true), (25,61,107,true,true), (25,63,153,true,false), (25,72,103,true,true), (25,72,121,true,true), (25,72,169,true,false), (25,81,185,true,false), (25,83,135,true,true), (25,84,116,true,true), (25,94,149,true,true), (25,96,129,true,true), (26,28,71,true,true), (26,39,86,true,true), (26,50,101,true,true), (26,61,116,true,true), (26,83,146,true,true), (26,94,161,true,true), (27,32,97,true,false), (27,36,108,false,false), (27,39,69,true,true), (27,43,99,true,true), (27,43,127,false,false), (27,52,131,true,false), (27,54,115,true,true), (27,65,97,true,true), (27,65,131,true,true), (27,78,111,true,true), (27,82,182,true,false), (27,87,163,true,true), (27,91,125,true,true), (27,92,199,true,false), (27,98,179,true,true), (27,104,139,true,true), (28,32,67,true,true), (28,38,99,true,true), (28,45,82,true,true), (28,58,97,true,true), (28,60,133,true,true), (28,71,112,true,true), (28,82,167,true,true), (28,84,127,true,true), (28,93,184,true,true), (28,99,239,false,false), (28,104,201,true,true), (28,110,157,true,true), (29,31,95,true,true), (29,42,74,true,true), (29,42,85,true,true), (29,42,113,true,true), (29,52,112,true,true), (29,55,101,true,true), (29,64,129,true,true), (29,64,149,true,true), (29,68,117,true,true), (29,70,104,true,true), (29,76,146,true,true), (29,81,133,true,true), (29,84,119,true,true), (29,86,185,true,true), (29,94,149,true,true), (29,97,203,true,true), (29,98,134,true,true), (29,100,180,true,true), (29,107,165,true,true), (29,108,221,true,true), (29,112,149,true,true), (29,112,197,true,true), (30,31,102,true,false), (30,40,89,true,true), (30,42,121,true,false), (30,49,145,false,false), (30,53,106,true,true), (30,64,159,true,false), (30,66,123,true,true), (30,75,178,true,false)]
+theorem rows_ok_pos00 : rows_pos00.all checkRow=true := by decide +kernel
+theorem rows_grid_pos00 (u : Row) (h : u∈rows_pos00) :
+    GridSpan u.1 u.2.1 u.2.2.1 (expected u.1 u.2.1 u.2.2.1) :=
+  checkRow_grid u (List.all_eq_true.mp rows_ok_pos00 u h)
+#print axioms rows_grid_pos00
+end RectangularH3.Packet.OrientedCatalogue
