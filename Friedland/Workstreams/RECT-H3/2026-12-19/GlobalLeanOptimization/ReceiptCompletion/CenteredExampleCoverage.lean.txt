@@ -1,0 +1,25 @@
+import CenteredEndpointCheck
+import CenteredReceiptLookup
+namespace RectangularH3.Centered.ResidueGridAudit
+set_option maxRecDepth 12000
+def exampleRows : List IntervalReceipt := [
+  ⟨47,17,17,0,0,0,302,504, [(9,10)]⟩,
+  ⟨47,17,17,0,0,1,303,495, [(9,9)]⟩,
+  ⟨47,18,18,0,0,0,328,526, [(10,10)]⟩,
+  ⟨47,18,18,0,0,1,319,527, [(9,11)]⟩,
+  ⟨48,18,18,0,0,0,320,550, [(10,10)]⟩,
+  ⟨48,18,18,0,0,1,321,545, [(11,8)]⟩
+]
+theorem exampleRows_ok : exampleRows.all IntervalReceipt.accept=true := by decide +kernel
+def exampleTable : ReceiptKey → Option IntervalReceipt := (lookupReceipt · exampleRows)
+theorem exampleEndpoints_ok : checkEndpoints 25 7 47 17 30 234 65 76 131 451 1 exampleTable=true := by decide +kernel
+theorem example_all_residue_targets (s : ℤ) (hs : 0≤s ∧ s<25) (hsd : (1:ℤ)∣s) :
+    let y := phaseTarget 25 7 234 65 76 131 451 s
+    let key := rawKey 25 7 47 17 30 s (y%2)
+    ∃ rc, exampleTable key=some rc ∧ keyOf rc=key ∧ rc.packet.mass y :=
+  phase_target_of_endpoint_check 25 7 47 17 30 234 65 76 131 451 1 s exampleTable (by decide) (by decide)
+    (by decide) (by decide) hs hsd (by decide) (lookupReceipt_checked exampleRows exampleRows_ok)
+    exampleEndpoints_ok
+
+#print axioms example_all_residue_targets
+end RectangularH3.Centered.ResidueGridAudit
