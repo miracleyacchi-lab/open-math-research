@@ -1,0 +1,38 @@
+import CenteredPrefixAudit
+namespace RectangularH3.Centered.PrefixAudit
+
+def prefixTableCheck (p : Nat → Bool) (D : Nat) (P : Nat → Nat) : Bool :=
+  decide (P 0 = 0 ∧ ∀ i : Fin D,
+    P (i.val+1) = P i.val + (if p i.val then 1 else 0))
+
+theorem prefixTableCheck_sound (p : Nat → Bool) (D : Nat) (P : Nat → Nat)
+    (h : prefixTableCheck p D P = true) (i : Nat) (hi : i ≤ D) :
+    P i = (List.range i).countP p := by
+  simp only [prefixTableCheck, decide_eq_true_eq] at h
+  induction i with
+  | zero => simpa using h.1
+  | succ i ih =>
+    have hii : i < D := by omega
+    have hs := h.2 ⟨i,hii⟩
+    rw [List.range_succ, List.countP_append, List.countP_singleton, ← ih hii.le]
+    exact hs
+
+def tableWeight (paint : Nat → Nat) (k d g v : Nat) (P Q : Nat → Nat) : Nat :=
+  if v < k then 1 + (P (min v d) + if paint v == g then d-v else 0)
+  else 1 + (Q (min (v-k) d) + if paint v == g then d-(v-k) else 0)
+
+theorem rawWeight_eq_tableWeight (paint : Nat → Nat) (k d g v : Nat)
+    (P Q : Nat → Nat) (hd : d ≤ k)
+    (hp : prefixTableCheck (fun j => paint j == g) d P = true)
+    (hq : prefixTableCheck (fun j => paint (k+j) == g) d Q = true) :
+    rawWeight paint k d g v = tableWeight paint k d g v P Q := by
+  rw [rawWeight_eq_prefixWeight _ _ _ _ _ hd]
+  unfold prefixWeight tableWeight
+  by_cases hv : v < k
+  · simp only [if_pos hv, Nat.sub_zero, Nat.zero_add]
+    rw [prefixTableCheck_sound _ _ _ hp _ (min_le_right _ _)]
+  · simp only [if_neg hv]
+    rw [prefixTableCheck_sound _ _ _ hq _ (min_le_right _ _)]
+
+#print axioms rawWeight_eq_tableWeight
+end RectangularH3.Centered.PrefixAudit
