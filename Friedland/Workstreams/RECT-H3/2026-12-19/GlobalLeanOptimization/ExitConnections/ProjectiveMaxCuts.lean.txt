@@ -1,0 +1,57 @@
+import ProjectiveNumerical
+
+namespace RectangularH3.Projective
+open scoped BigOperators
+
+def maxCapacityP {I : Type} (a k d : ℕ) (q : I → ℕ) (i : I) : ℕ :=
+  a - max d ((k-q i)*(d-1)+1)
+
+theorem capacityP_max_exact {I : Type} [Fintype I] {a k d : ℕ} (q : I → ℕ) :
+    (∃ δ : I → ℕ, CapacityP a k d q δ) ↔ CapacityP a k d q (maxCapacityP a k d q) := by
+  constructor
+  · rintro ⟨δ,h₁,h₂,h₃,h₄,h₅⟩
+    have hδ (i : I) : δ i + max d ((k-q i)*(d-1)+1) ≤ a := by
+      rw [← Nat.add_max_add_left]
+      exact max_le (h₁ i) (by simpa only [Nat.add_assoc] using h₂ i)
+    have hi (i : I) : δ i ≤ maxCapacityP a k d q i := by
+      unfold maxCapacityP
+      have hh := hδ i
+      omega
+    have hlocal (i : I) :
+        maxCapacityP a k d q i + max d ((k-q i)*(d-1)+1) ≤ a := by
+      have hh := hδ i
+      unfold maxCapacityP
+      omega
+    refine ⟨fun i => (Nat.add_le_add_left (le_max_left _ _) _).trans (hlocal i),
+      fun i => by
+        rw [Nat.add_assoc]
+        exact (Nat.add_le_add_left (le_max_right d ((k-q i)*(d-1)+1)) _).trans (hlocal i),
+      h₃.trans (Finset.sum_le_sum fun i _ => min_le_min (hi i) le_rfl),
+      h₄.trans (Finset.sum_le_sum fun i _ => min_le_min (hi i) le_rfl),
+      h₅.trans (Finset.sum_le_sum fun i _ => hi i)⟩
+  · exact fun h => ⟨_,h⟩
+
+theorem maxCapacityP_iff_quotas {I : Type} [Fintype I] {a k d : ℕ}
+    (q : I → ℕ) (hk : 1≤k) (ha : k≤a) (hd : 2≤d) :
+    CapacityP a k d q (maxCapacityP a k d q) ↔
+      ∃ p u : I → ℕ, QuotasP a k d q p u := by
+  constructor
+  · exact quotasP_of_cuts_probe q _ hk ha hd
+  · rintro ⟨p,u,hp,hu,hdlo,hdhi,hps,hus⟩
+    apply (capacityP_max_exact q).mp
+    refine ⟨fun i => p i + u i, hdlo, ?_, ?_, ?_, ?_⟩
+    · intro i
+      have hh := hdhi i
+      omega
+    · refine hps.trans (Finset.sum_le_sum fun i _ => le_min ?_ (hp i))
+      change p i ≤ p i + u i
+      omega
+    · refine hus.trans (Finset.sum_le_sum fun i _ => le_min ?_ (hu i))
+      change u i ≤ p i + u i
+      omega
+    · rw [Finset.sum_add_distrib]
+      exact Nat.add_le_add hps hus
+
+#print axioms capacityP_max_exact
+#print axioms maxCapacityP_iff_quotas
+end RectangularH3.Projective
