@@ -1,0 +1,27 @@
+import CoreFanMotionGaleNullity350
+
+namespace RectangularH3.FortyEight.SmallWide
+open Matrix Module RectangularH3.Projective.MotionLift
+noncomputable section
+theorem actual_seed_same_at_eleven {b c r : ℕ} {H : Type*}
+    [Fintype H] [DecidableEq H] (ρ : H ⊕ Fin c ≃ Fin r)
+    (m : Mark293 11 b c r) (C : Matrix (Fin 11 × Fin b) (Fin c) ℂ) :
+    let Kp := fun i => seedPairSpace343 m (ρ i)
+    let D := fun i => Fin (finrank ℂ (Kp i))
+    let B : (i : H ⊕ Fin c) → D i → Fin 11 × Fin b → ℂ :=
+      fun i j => (Module.finBasis ℂ (Kp i) j).val
+    ∀ (f g : Matrix ((i : H ⊕ Fin c) × D i) Unit ℂ),
+      pairValues B f=C*literalThird343 ρ m →
+      pairValues B g=C*literalThird343 ρ m → f=g := by
+  classical
+  dsimp only
+  intro f g hF hG
+  have h : f.col () = g.col () := by
+    apply seedCoeffWord_inj350 (fun i => seedPairSpace343 m (ρ i)) (fun i => Module.finBasis ℂ _)
+    exact hF.trans hG.symm
+  ext k u
+  cases u
+  exact congrFun h k
+#print axioms actual_seed_same_at_eleven
+end
+end RectangularH3.FortyEight.SmallWide
