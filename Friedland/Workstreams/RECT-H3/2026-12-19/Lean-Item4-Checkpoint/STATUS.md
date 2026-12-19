@@ -1244,3 +1244,31 @@ pullback (585); the raw Gram open can therefore be carried on a concrete
 translated pinned chart (586). No numerical cases were added.
 
 On any affine direction of the actual raw Gram chart, prescribed outer and owned-intersection covectors extend to regular polynomial sections on that same line (580).
+
+## Common outer/inner derivatives and rank-preserving coordinate chart
+
+Nested flag jets in arbitrary differentiable outer and inner bases are
+read in one common frame: the projection of an inner first derivative
+is the outer first derivative applied to that inner basis (590). The
+remaining in-flag coefficient splits into the inner quotient motion
+and the inner basis motion. The latter vanishes in the actual retained
+tests (589/591). Complementary columns exist for the specified
+injective frames (594), and the outer quotient derivative is carried
+to its matrix coordinates by an exact rank-preserving linear
+equivalence (595). With the real and vertical jets as inputs, the
+high-contact upper comparison now closes in these coordinates (596).
+
+The canonical lower-bound residual is also read by a true polynomial
+outer section in the physical quotient, with no independent choice of
+a flag differential (592–593/597). At the higher-record end, the
+normalized readback and rational dominance carry the actual canonical
+mark embedding explicitly (377/570/572 Canonical).
+
+Not yet closed: instantiate the common chart and both jet families on
+a single actual physical/vertical base with the needed simultaneous
+inner sections and tests. The charged comparison theorem still takes
+those actual jets as hypotheses. Item 4 remains open.
+
+The genuine vertical outer section now comes from the very same original fixed-pair Gram word and reads in the constant physical quotient with the exact canonical residual (598).
+
+A physical affine direction through the translated pinned chart is exactly an affine direction in the same raw Gram variables (599).
