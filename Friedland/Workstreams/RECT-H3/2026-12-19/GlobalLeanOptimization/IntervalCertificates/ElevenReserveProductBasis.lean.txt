@@ -1,0 +1,77 @@
+import ElevenReserveFromSlots
+
+namespace RectangularH3.ElevenCore
+open Module RectangularH3.FortyEight.SmallWide
+universe u
+noncomputable section
+
+theorem eleven_actual_reserve_product_basis {Y : Type u} {V : Type*}
+    [AddCommGroup Y] [Module ℂ Y] [AddCommGroup V] [Module ℂ V]
+    (r : Fin 47 → Fin 3) (x : Fin 47 → Fin 11 → ℂ)
+    (v : Fin 47 → Fin 4 → Y) (F : Fin 8 → Y →ₗ[ℂ] V)
+    (a : Fin 4 → Fin 8) (lam : ℂ)
+    (hx_self : ∀ k, x k ⟨8+(r k).val,by omega⟩=1)
+    (hx_other : ∀ k s, s ≠ r k → x k ⟨8+s.val,by omega⟩=0)
+    (hv : ∀ s : Fin 3, LinearIndependent ℂ (fun p : RowSlots r s => v p.val.1 p.val.2)) :
+    ∃ (G : Fin 3 → Y →ₗ[ℂ] V) (S : Fin 3 → Y →ₗ[ℂ] (Fin 8 → Y)),
+      (∀ k i, G (r k) (v k i)=lam • F (a i) (v k i) ∧
+        S (r k) (v k i)=Pi.single (a i) (-lam • v k i)) ∧
+      (∀ s y, (∑ t : Fin 8, F t (S s y t))+G s y=0) ∧
+      (∀ k, elevenReserveMap F G (fun t => x k t • ∑ i, v k i) =
+        ∑ i : Fin 4, ((∑ t : Fin 8, x k ⟨t.val,by omega⟩ • F t (v k i))+
+          lam • F (a i) (v k i))) ∧
+      (∀ s, ∃ (J : Type u) (B : Basis J ℂ Y) (e : RowSlots r s ↪ J),
+        (∀ p, B (e p)=v p.val.1 p.val.2) ∧
+        (∀ j, ∃ coeff : Fin 8 → ℂ, S s (B j)=fun i => coeff i • B j) ∧
+        LinearIndependent ℂ (fun j => (S s (B j),B j))) := by
+  classical
+  let A : (Fin 8 → Y) →ₗ[ℂ] V := ∑ t, (F t).comp (LinearMap.proj t)
+  have hA (z) : A z=∑ t, F t (z t) := by simp [A,LinearMap.sum_apply]
+  have hs (s : Fin 3) : ∃ (S : Y →ₗ[ℂ] (Fin 8 → Y)),
+      (∀ p : RowSlots r s, S (v p.val.1 p.val.2)=Pi.single (a p.val.2) (-lam • v p.val.1 p.val.2)) ∧
+      (∃ (J : Type u) (B : Basis J ℂ Y) (e : RowSlots r s ↪ J),
+        (∀ p, B (e p)=v p.val.1 p.val.2) ∧
+        (∀ j, ∃ coeff : Fin 8 → ℂ, S (B j)=fun i => coeff i • B j) ∧
+        LinearIndependent ℂ (fun j => (S (B j),B j))) := by
+    obtain ⟨J,B,e,S,hB,hS,hS0⟩ := linearMap_complete_zero197 _ (hv s)
+      (fun p => (Pi.single (a p.val.2) (-lam • v p.val.1 p.val.2) : Fin 8 → Y))
+    refine ⟨S,hS,J,B,e,hB,?_,?_⟩
+    · intro j
+      by_cases hj : j∈Set.range e
+      · obtain ⟨p,rfl⟩ := hj
+        refine ⟨Pi.single (a p.val.2) (-lam),?_⟩
+        rw [hB,hS]
+        funext i
+        by_cases hi : i=a p.val.2
+        · subst i
+          simp
+        · simp [Pi.single_eq_of_ne hi]
+      · refine ⟨0,?_⟩
+        rw [hS0 j hj]
+        funext i
+        simp
+    · apply LinearIndependent.of_comp (LinearMap.snd ℂ (Fin 8 → Y) Y)
+      exact B.linearIndependent
+  choose S hS hBasis using hs
+  let G : Fin 3 → Y →ₗ[ℂ] V := fun s => -(A.comp (S s))
+  have hG (k : Fin 47) (i : Fin 4) : G (r k) (v k i)=lam • F (a i) (v k i) := by
+    have hy := hS (r k) ⟨(k,i),rfl⟩
+    change -A (S (r k) (v k i))=_
+    rw [hy,hA]
+    rw [Finset.sum_eq_single (a i)]
+    · simp
+    · intro j _ hj
+      simp [Pi.single_eq_of_ne hj]
+    · simp
+  refine ⟨G,S,fun k i => ⟨hG k i,hS (r k) ⟨(k,i),rfl⟩⟩,?_,?_,hBasis⟩
+  · intro s y
+    change (∑ t : Fin 8, F t (S s y t))+-A (S s y)=0
+    rw [←hA,add_neg_cancel]
+  · intro k
+    exact eleven_scalar_lift_identity F G (elevenReserveMap F G)
+      (fun z => by simp [elevenReserveMap,LinearMap.sum_apply]) r x v a lam
+      hx_self hx_other hG k
+#print axioms eleven_actual_reserve_product_basis
+
+end
+end RectangularH3.ElevenCore
