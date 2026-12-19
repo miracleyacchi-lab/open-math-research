@@ -1,0 +1,72 @@
+import ProjectiveGaleArc130
+import ProjectivePolynomialMotion132
+
+namespace RectangularH3.ElevenCore
+open Matrix Polynomial RectangularH3.Projective
+noncomputable section
+
+/-- Correct an affine quotient velocity without losing its first coefficient.
+P is the polynomial matrix of the same varying actual radial products. -/
+theorem actual_core_quotient_arc
+    {K I J R : Type*} [Field K] [Fintype I] [Fintype R] [DecidableEq R]
+    (P : Matrix I R K[X]) (L : Matrix R I K) (Q D : Matrix J I K)
+    (hL : L*atParam P 0=1)
+    (hQ : Q*atParam P 0=0)
+    (hD : D*atParam P 0+Q*pCoeff 1 P=0) :
+    ∃ (N : Matrix J I K[X]) (d : K[X]),
+      d.eval 0=1 ∧ N*P=0 ∧
+      atParam N 0=Q ∧ pCoeff 1 N=d.coeff 1 • Q+D := by
+  classical
+  let U := affineLine Q D
+  let B := L.map C*P
+  let d := B.det
+  let V := U*P
+  let E := B.adjugate * L.map C
+  let N := d • U - V*E
+  have hB (t : K) : atParam B t=L*atParam P t := by
+    simp [B,atParam_mul,atParam_const]
+  have hd : d.eval 0=1 := by
+    rw [show d=B.det from rfl,eval_det,hB,hL,Matrix.det_one]
+  have hU0 : pCoeff 0 U=Q := by
+    ext i j
+    simp [U,affineLine,pCoeff,smul_eq_mul]
+  have hU1 : pCoeff 1 U=D := by
+    ext i j
+    simp [U,affineLine,pCoeff,smul_eq_mul]
+  have hp0 : pCoeff 0 P=atParam P 0 :=
+    coeff_zero_matrix132 P
+  have hV0 : pCoeff 0 V=0 := by
+    rw [show V=U*P from rfl,pCoeff_mul_zero,hU0,hp0,hQ]
+  have hV1 : pCoeff 1 V=0 := by
+    rw [show V=U*P from rfl,pCoeff_mul_one,hU0,hU1,hp0,hD]
+  have hCorrection : (V*E)*P=d • V := by
+    calc
+      (V*E)*P = V*(B.adjugate*B) := by simp only [E,B,Matrix.mul_assoc]
+      _ = d • V := by rw [Matrix.adjugate_mul,Matrix.mul_smul,Matrix.mul_one]
+  have hN : N*P=0 := by
+    rw [show N=d • U - V*E from rfl,Matrix.sub_mul,Matrix.smul_mul,hCorrection]
+    exact sub_self _
+  have hd0 : d.coeff 0=1 := by simpa only [coeff_zero_eq_eval_zero] using hd
+  have hD0 : pCoeff 0 (d • U)=Q := by
+    ext i j
+    simp [pCoeff,U,affineLine,smul_eq_mul,Polynomial.coeff_mul,hd0]
+  have hD1 : pCoeff 1 (d • U)=d.coeff 1 • Q+D := by
+    ext i j
+    have hstrip : (Finset.antidiagonal 1 : Finset (ℕ × ℕ)) = {(0,1),(1,0)} := by decide
+    simp [pCoeff,U,affineLine,smul_eq_mul,Polynomial.coeff_mul,hstrip,hd0,add_comm]
+  have h0 : pCoeff 0 (V*E)=0 := by rw [pCoeff_mul_zero,hV0,Matrix.zero_mul]
+  have h1 : pCoeff 1 (V*E)=0 := by rw [pCoeff_mul_one,hV0,hV1,Matrix.zero_mul,Matrix.zero_mul,add_zero]
+  refine ⟨N,d,hd,hN,?_,?_⟩
+  · rw [←coeff_zero_matrix132]
+    have ht : pCoeff 0 N=pCoeff 0 (d • U)-pCoeff 0 (V*E) := by
+      ext i j
+      simp [N,pCoeff]
+    rw [ht,hD0,h0,sub_zero]
+  · have ht : pCoeff 1 N=pCoeff 1 (d • U)-pCoeff 1 (V*E) := by
+      ext i j
+      simp [N,pCoeff]
+    rw [ht,hD1,h1,sub_zero]
+
+#print axioms actual_core_quotient_arc
+end
+end RectangularH3.ElevenCore
