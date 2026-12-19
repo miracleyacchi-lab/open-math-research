@@ -1074,3 +1074,36 @@ width branch itself are not assumed to cover all instances.
 inequalities to the exact scalar fee. The separate movement budget
 and official integer-grid implication are not inferred from this
 interface.
+
+## Direct connections in the existing paper route
+
+`CoreFanFullActualLowScalarFee531` verifies the scalar fee for the
+low-width full-support branch. It joins the existing actual upper
+and both lower comparisons on one shared Gram point, uses the
+critical rounding exactly, and counts the genuine contact width.
+The branch and the positive-corank/width inputs remain explicit.
+In particular this is the fee input of
+`CoreFanPhysicalLowTerminal402`, not the complete movement budget.
+
+`CoreFanNonfullAmbientBound537` establishes the true nonfull upper
+comparison in the native contact tensor, using the actual exact
+identity between the support and outer coefficient space in that
+branch. Together with the already verified exact old-rank loss,
+this is the upper half of the original nonfull contact comparison.
+
+`CoreFanMotionActualSeedWord532` and `CoreFanMotionWordScale536`
+verify that the moving support word reads back from the actual
+conormal and original marked third vectors, and can share the
+cleared border's first scalar factor without changing its derivative
+modulo the starting support. The linear variation of the actual
+annihilator and the equality of the two physical readouts required
+for the separate movement budget are not claimed here.
+
+`CoreFanHigherActualDerivative534` reuses the original h=q+1 literal
+fixed-chart dominance `higher_actual_rational439` and the verified
+Jacobian converse: it obtains an actual full-rank derivative of the
+literal stored scalar and projected graph record on any supplied
+generic open of that original chart. It reads the pivot conditions
+back at the selected point and preserves the exact vertical kernel
+when splitting the record outputs. No new rank witness is assumed
+and no h=q roster substitution is made.
