@@ -822,3 +822,30 @@ from the actual original conormal equations.
 preserves the same actual Gram conormal and whole contact sum,
 by transporting each bordered pair/Hessian separately. No iid
 contact-plane or unstated symmetry assumption is used here.
+
+## Actual short-contact rank for the complete local quotient images
+
+`CoreFanWeightedCanonicalShort433` chooses gauge-fixed linear lifts
+of each entire old bordered contact quotient image. With a nonzero
+form in the actual selected common intersection and the stated
+short projection guard, the sum of their dimensions is bounded by
+the dimension of their sum on that same physical Gram configuration.
+`CoreFanWeightedPrefixMatch434` identifies this sum with the actual
+filtered prefix contact subspace in the original radial quotient.
+This is the canonical short-family lower bound, not the full
+weighted lower estimate on the whole coefficient flag.
+
+`CoreFanFlagSymmetry460` proves equal coefficient intersection ranks
+at equal cardinality on a single generic Gram open, from the actual
+outer-kernel and pair-test relabeling. `CoreFanTerminalFirstSlices466`
+verifies terminal first-slice spanning from a literal coordinate
+configuration with distinct outside product slots.
+
+`CoreFanOldLiftRank456` proves the exact old tensor projection-loss
+rank formula under the literal containment, and
+`CoreFanOldDecomposableSlice464` recovers the actual per-third-coordinate
+quotient equality from the true lifted left equations.
+`CoreFanPhysicalDerivSimpleLift461` verifies the elementary separable
+simple-extension derivation construction;
+`CoreFanPhysicalFracLift463` verifies fraction field localization.
+The general transcendence-field presentation is still separate.
