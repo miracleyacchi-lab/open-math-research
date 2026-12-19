@@ -1,0 +1,75 @@
+import CenteredEndpointCheck
+namespace RectangularH3.Centered.ResidueGridAudit
+open Finset
+
+theorem mem_zip_tail_of_successor {l v : Int} (xs : List Int)
+    (ordered : xs.Pairwise (· ≤ ·))
+    (hl : l∈xs) (hv : v∈xs) (hlt : l<v)
+    (minimal : ∀ j∈xs, l<j → v≤j) :
+    (l,v) ∈ xs.zip xs.tail := by
+  induction xs with
+  | nil => simp at hl
+  | cons x xs ih =>
+    have hx := List.pairwise_cons.mp ordered
+    have hvt : v∈xs := by
+      rcases List.mem_cons.mp hv with h | h
+      · rcases List.mem_cons.mp hl with g | g
+        · omega
+        · have := hx.1 l g
+          omega
+      · exact h
+    cases xs with
+    | nil => simp at hvt
+    | cons y ys =>
+      simp only [List.tail_cons,List.zip_cons_cons,List.mem_cons]
+      by_cases hp : l∈y::ys
+      · exact Or.inr (ih hx.2 hp hvt (fun j hj => minimal j (List.mem_cons_of_mem _ hj)))
+      · have he : l=x := (List.mem_cons.mp hl).resolve_right hp
+        have hlY : l<y := by
+          have hh := hx.1 y List.mem_cons_self
+          have hne : l≠y := fun e => hp (by rw [e]; exact List.mem_cons_self)
+          omega
+        have h₁ : v≤y := minimal y (List.mem_cons_of_mem _ List.mem_cons_self) hlY
+        have h₂ : y≤v := by
+          rcases List.mem_cons.mp hvt with h | h
+          · omega
+          · exact (List.pairwise_cons.mp hx.2).1 _ h
+        exact Or.inl (Prod.ext he (by omega))
+
+def sortedCutPairs (a r : Int) : List (Int × Int) :=
+  let xs := (cutList a r).mergeSort
+  (xs.zip xs.tail).filter fun z => decide (z.1<z.2)
+
+theorem sortedCutPairs_le_five (a r : Int) : (sortedCutPairs a r).length≤5 := by
+  unfold sortedCutPairs
+  dsimp only
+  apply (List.length_filter_le _ _).trans
+  rw [List.length_zip, List.length_tail,List.length_mergeSort]
+  change min 6 5 ≤ 5
+  decide
+
+theorem sortedCutPair_mem {a r l h g : Int} (hg : 0<g)
+    (hga : g∣a) (hgr : g∣r) (hl : l∈cCuts a r) (hh : h+g∈cCuts a r)
+    (hle : l≤h) (same : ∀ c∈cCuts a r, l<c ↔ h<c) :
+    (l,h+g) ∈ sortedCutPairs a r := by
+  let xs := (cutList a r).mergeSort
+  have hm (x : Int) : x∈xs ↔ x∈cCuts a r := by simp [xs,mem_cutList]
+  have hs : xs.Pairwise (· ≤ ·) := by
+    unfold xs
+    simpa only [decide_eq_true_eq] using
+      (List.pairwise_mergeSort
+        (le:=fun (x y : Int) => decide (x≤y))
+        (fun _ _ _ p q => decide_eq_true ((of_decide_eq_true p).trans (of_decide_eq_true q)))
+        (fun x y => by
+          rcases le_total x y with h | h
+          · simp [h]
+          · simp [h])
+        (cutList a r))
+  apply List.mem_filter.mpr
+  refine ⟨mem_zip_tail_of_successor xs hs ((hm _).mpr hl) ((hm _).mpr hh)
+    (by omega) (fun j hj => no_cut_between hg hh (cuts_dvd _ _ _ hga hgr) same j ((hm _).mp hj)),
+    decide_eq_true (by dsimp only; omega)⟩
+
+#print axioms sortedCutPairs_le_five
+#print axioms sortedCutPair_mem
+end RectangularH3.Centered.ResidueGridAudit
