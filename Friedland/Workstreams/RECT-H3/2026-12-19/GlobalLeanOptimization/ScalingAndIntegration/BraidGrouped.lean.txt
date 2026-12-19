@@ -1,0 +1,63 @@
+import BraidConcrete
+open scoped Topology
+open Filter
+
+namespace BraidGroupedAudit
+open BraidLaurentAudit
+noncomputable section
+
+/-- Internal grouped far contact: cancel the literal ε after the common
+far center and common ε⁻² secondary velocity have both disappeared. -/
+theorem internal_secant (γ B ρ P Q : ℂ) (n j v : ℕ) {ε : ℂ} (he : ε≠0) :
+    (velocity 0 B (.far γ (ρ^(n-j)) (ρ^j*P)) ε -
+      velocity 0 B (.far γ (ρ^(n-v)) (ρ^v*Q)) ε) /
+    (slope (.far γ (ρ^(n-j)) (ρ^j*P)) ε -
+      slope (.far γ (ρ^(n-v)) (ρ^v*Q)) ε) =
+    (ρ^j*P - ρ^v*Q) / (ρ^(n-j) - ρ^(n-v)) := by
+  simp only [velocity,slope]
+  rw [show B / ε ^ 2 + ε * (ρ ^ j * P) - (B / ε ^ 2 + ε * (ρ ^ v * Q)) =
+      ε * (ρ ^ j * P - ρ ^ v * Q) by ring,
+    show γ / ε ^ 3 + ε * ρ ^ (n-j) - (γ / ε ^ 3 + ε * ρ ^ (n-v)) =
+      ε * (ρ ^ (n-j) - ρ ^ (n-v)) by ring,
+    mul_div_mul_left _ _ he]
+
+/-- Punctured ρ-limit of a grouped pair for j<v. This normalization is a
+quotient of natural powers, so no signed-exponent Nat truncation occurs. -/
+theorem first_index_color (n j v : ℕ) (h : j<v) (hv : v≤n) (P Q : ℂ) :
+    Tendsto (fun ρ : ℂ => (ρ^(n-v)/ρ^j) *
+      ((ρ^j*P - ρ^v*Q)/(ρ^(n-j)-ρ^(n-v)))) (𝓝[≠] 0) (𝓝 (-P)) := by
+  have hp : 0 < v-j := by omega
+  have hpow : Tendsto (fun ρ : ℂ => ρ^(v-j)) (𝓝[≠] 0) (𝓝 0) := by
+    simpa only [zero_pow (Nat.ne_of_gt hp)] using
+      ((continuous_pow (v-j)).continuousAt.tendsto.mono_left nhdsWithin_le_nhds :
+        Tendsto (fun ρ : ℂ => ρ^(v-j)) (𝓝[≠] 0) (𝓝 ((0:ℂ)^(v-j))))
+  have hn : Tendsto (fun ρ : ℂ => P-ρ^(v-j)*Q) (𝓝[≠] 0) (𝓝 P) := by
+    simpa using tendsto_const_nhds.sub (hpow.mul (tendsto_const_nhds (x:=Q)))
+  have hd : Tendsto (fun ρ : ℂ => ρ^(v-j)-1) (𝓝[≠] 0) (𝓝 (-1)) := by
+    simpa using hpow.sub (tendsto_const_nhds (x:=(1:ℂ)))
+  have final := hn.div hd (neg_ne_zero.mpr one_ne_zero)
+  rw [show P/(-1:ℂ) = -P by rw [div_neg,div_one]] at final
+  refine final.congr' ?_
+  have hρ : ∀ᶠ ρ : ℂ in 𝓝[≠] 0, ρ≠0 := self_mem_nhdsWithin
+  filter_upwards [hρ,hd.eventually_ne (neg_ne_zero.mpr one_ne_zero)] with ρ hρ hr
+  have e1 : ρ^v = ρ^j * ρ^(v-j) := by
+    rw [←pow_add, Nat.add_sub_of_le (Nat.le_of_lt h)]
+  have e2 : ρ^(n-j) = ρ^(n-v) * ρ^(v-j) := by
+    rw [←pow_add]
+    congr 1
+    omega
+  change (P-ρ^(v-j)*Q)/(ρ^(v-j)-1) = _
+  have hpow1 : ρ^j≠0 := pow_ne_zero _ hρ
+  have hpow2 : ρ^(n-v)≠0 := pow_ne_zero _ hρ
+  have hden : ρ^(n-j)-ρ^(n-v)≠0 := by
+    rw [e2, ←mul_sub_one]
+    exact mul_ne_zero hpow2 hr
+  rw [e1,e2, ←mul_sub_one]
+  have hnum : ρ^j * P - ρ ^ j * ρ ^ (v-j) * Q = ρ^j * (P-ρ^(v-j)*Q) := by ring
+  rw [hnum]
+  field_simp [hpow1,hpow2,hr]
+
+#print axioms internal_secant
+#print axioms first_index_color
+end
+end BraidGroupedAudit
