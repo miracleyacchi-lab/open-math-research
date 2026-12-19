@@ -1,0 +1,70 @@
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Data.Complex.Basic
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Dual.Lemmas
+
+open LinearMap Module
+noncomputable section
+
+/-- Restriction of the actual residual differential to the physical quotient.
+hSections is the specific residual equality to be supplied by the 558/629 adapter. -/
+theorem vertical_exact_probe {A F V Y U : Type*}
+    [AddCommGroup A] [Module ℂ A] [AddCommGroup F] [Module ℂ F]
+    [AddCommGroup V] [Module ℂ V] [AddCommGroup Y] [Module ℂ Y]
+    [AddCommGroup U] [Module ℂ U]
+    (border : A →ₗ[ℂ] F) (X : A →ₗ[ℂ] V) (dA : U →ₗ[ℂ] (A →ₗ[ℂ] F))
+    (M : V →ₗ[ℂ] Y) (W : Submodule ℂ (Module.Dual ℂ V))
+    (q : Module.Dual ℂ Y ≃ₗ[ℂ] W) (hq : ∀ l, (q l).val = M.dualMap l)
+    (Z : Submodule ℂ (Module.Dual ℂ V))
+    (Q : Z →ₗ[ℂ] Module.Dual ℂ F)
+    (dZ : U →ₗ[ℂ] (Z →ₗ[ℂ] (Module.Dual ℂ V ⧸ Z)))
+    (hRead : ∀ u z (z' : Module.Dual ℂ V),
+      (∀ v ∈ ker border, z' (X v)=Q z (dA u v)) → dZ u z=Z.mkQ z')
+    (hSections : ∀ u z, ∃ dl : Module.Dual ℂ Y,
+      ∀ v ∈ ker border, dl (M (X v))=Q z (dA u v)) :
+    let N := Z.comap W.subtype
+    let j : (W ⧸ N) →ₗ[ℂ] Module.Dual ℂ V ⧸ Z := N.mapQ Z W.subtype le_rfl
+    ∃ d' : U →ₗ[ℂ] (Z →ₗ[ℂ] (W ⧸ N)),
+      (∀ u z, j (d' u z) = dZ u z) ∧
+      finrank ℂ (range d') = finrank ℂ (range dZ) ∧
+      ∀ u z (dl : Module.Dual ℂ Y),
+        (∀ v ∈ ker border, dl (M (X v))=Q z (dA u v)) → d' u z = N.mkQ (q dl) := by
+  dsimp only
+  let N := Z.comap W.subtype
+  let j : (W ⧸ N) →ₗ[ℂ] Module.Dual ℂ V ⧸ Z := N.mapQ Z W.subtype le_rfl
+  have hj : Function.Injective j := by
+    apply LinearMap.ker_eq_bot.mp
+    change ker (N.mapQ Z W.subtype le_rfl)=⊥
+    rw [Submodule.ker_mapQ]
+    apply le_antisymm _ bot_le
+    rw [Submodule.map_le_iff_le_comap]
+    exact (Submodule.ker_mkQ N).symm.le
+  have hm (u : U) (z : Z) : dZ u z ∈ range j := by
+    obtain ⟨dl,hd⟩ := hSections u z
+    refine ⟨N.mkQ (q dl), ?_⟩
+    change Z.mkQ (q dl).val = dZ u z
+    rw [hq]
+    exact (hRead u z (M.dualMap dl) hd).symm
+  let D := dZ.codRestrict₂ j hj hm
+  have he (u : U) (z : Z) : j (D u z) = dZ u z :=
+    LinearMap.codRestrict₂_apply _ _ _ _ _ _
+  let JJ : (Z →ₗ[ℂ] (W ⧸ N)) →ₗ[ℂ] (Z →ₗ[ℂ] (Module.Dual ℂ V ⧸ Z)) :=
+    LinearMap.llcomp ℂ Z (W ⧸ N) (Module.Dual ℂ V ⧸ Z) j
+  have hJJ : Function.Injective JJ := by
+    intro f g hfg
+    apply LinearMap.ext
+    intro z
+    exact hj (congrArg (fun l : Z →ₗ[ℂ] (Module.Dual ℂ V ⧸ Z) => l z) hfg)
+  have hcomp : JJ.comp D = dZ := LinearMap.ext fun u => LinearMap.ext (he u)
+  have hrank : finrank ℂ (range D) = finrank ℂ (range dZ) := by
+    rw [← hcomp, LinearMap.range_comp]
+    exact (Submodule.equivMapOfInjective JJ hJJ (range D)).finrank_eq
+  refine ⟨D,he,hrank,?_⟩
+  intro u z dl hd
+  apply hj
+  rw [he]
+  change dZ u z = Z.mkQ (q dl).val
+  rw [hq]
+  exact hRead u z (M.dualMap dl) hd
+#print axioms vertical_exact_probe
+end
