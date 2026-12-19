@@ -165,4 +165,46 @@ theorem fourGraphMinor_dense (d h : ℕ) (hd : 0 < d) (hh : h ≤ 3*d) :
     Matrix.sub_apply,Matrix.smul_apply,Pi.add_apply,Pi.sub_apply,Pi.smul_apply]
   ring
 
+/-- The selected columns of the difference maps span the vertical
+space when the fixed minor is invertible. -/
+theorem fourGraphMinor_spanning (d h : ℕ) (hd : 0 < d) (hh : h ≤ 3*d)
+    (L : Fin 6 → Fin h → Fin d → ℂ)
+    (hn : (fourGraphMinor d h hd hh L).det ≠ 0) :
+    (⨆ i : Fin 4, planeGraph
+      ((L ⟨i.val, by omega⟩).mulVecLin)) = ⊤ := by
+  classical
+  let F : Fin 4 → (Fin d → ℂ) →ₗ[ℂ] (Fin h → ℂ) :=
+    fun i => (L ⟨i.val, by omega⟩).mulVecLin
+  apply four_graph_planes_span F
+  let K := ⨆ i : Fin 4, (F i - F 0).range
+  let M := fourGraphMinor d h hd hh L
+  have hc : ∀ k : Fin h, (fun j => M j k) ∈ K := by
+    intro k
+    have hk : k.val / d < 3 := (Nat.div_lt_iff_lt_mul hd).2 (by omega)
+    let i : Fin 4 := ⟨k.val / d + 1, by omega⟩
+    let l : Fin d := ⟨k.val % d, Nat.mod_lt _ hd⟩
+    apply (le_iSup (fun i : Fin 4 => (F i - F 0).range) i)
+    refine ⟨Pi.single l 1, ?_⟩
+    ext j
+    simp [F, M, fourGraphMinor, i, l, Matrix.mulVecLin,
+      Matrix.mulVec, dotProduct, Pi.single_apply]
+  apply top_unique
+  intro z _
+  let w := M⁻¹.mulVec z
+  have hw : M.mulVec w = z := by
+    dsimp [w]
+    rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv M
+      (isUnit_iff_ne_zero.mpr hn), Matrix.one_mulVec]
+  have he : M.mulVec w = ∑ k : Fin h, w k • (fun j => M j k) := by
+    ext j
+    simp [Matrix.mulVec, dotProduct, Finset.sum_apply, mul_comm]
+  rw [← hw, he]
+  exact K.sum_mem (fun k _ => K.smul_mem (w k) (hc k))
+
+theorem fourGraph_spanning_dense (d h : ℕ) (hd : 0 < d) (hh : h ≤ 3*d) :
+    Dense {L : Fin 6 → Fin h → Fin d → ℂ |
+      (⨆ i : Fin 4, planeGraph ((L ⟨i.val, by omega⟩).mulVecLin)) = ⊤} :=
+  (fourGraphMinor_dense d h hd hh).mono
+    (fun L hL => fourGraphMinor_spanning d h hd hh L hL)
+
 end RectangularH3.ElevenCore
