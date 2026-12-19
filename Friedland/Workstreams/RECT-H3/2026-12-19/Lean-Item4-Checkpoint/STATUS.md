@@ -362,3 +362,21 @@ The fixed-pair Gale kernel now has the same nullity as the literal
 conormal operator by exact equality of their word images. These are
 component proofs; the joint generic incidence application and the
 full-support contact equality remain open.
+
+## Full-support stationary saturation on the original seed
+
+On the common literal Gram principal opens, assuming for each label
+that the restricted third-kernel dimension is at least two, the verified
+stationary-at-one-label argument equates the actual contact sum and the
+actual tangency sum after adjoining the original radial span
+(`CoreFanFullStationarySaturation368`). It uses the actual Hessian
+conditions and the original marked Jacobian rows. This is a full local
+saturation result, not the full-support contradiction.
+
+Global literal Jacobian maximality also supplies the all-competitor
+fixed-pair Gale rank comparison (`CoreFanMotionGaleMax351)).
+The verified finite flag and quotient lemmas now include the exact
+weighted contact sum, shortening the actual selection, the low
+arithmetic cut, and preservation of the physical cross independence
+under selected radial corrections. Joint incidence instantiation and
+the final charged contradiction remain open.
