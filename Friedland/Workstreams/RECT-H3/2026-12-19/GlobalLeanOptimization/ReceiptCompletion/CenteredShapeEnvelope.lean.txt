@@ -1,0 +1,109 @@
+import CenteredAdjacentEndpointCheck
+import CenteredReceiptLookup
+import CenteredReceiptNatCodec
+
+namespace RectangularH3.Centered.ResidueGridAudit
+
+/-- The original CENTERED paired range, expressed entirely by integral cuts.
+The canonical index on this branch is the floor of E/L (strict remainder). -/
+def pairedShape (a b c : Nat) : Bool :=
+  let L := a+b-2
+  let t := c-L
+  let E := a*b*L/(L+c)
+  let j := E/L
+  decide (25≤a ∧ a≤47 ∧ a≤b ∧ b<4*a ∧ L<c ∧ t+6≤L ∧
+    2*(a-7)*L<t*(t+a+3) ∧ 1≤j ∧ j<a ∧ j*L<E ∧
+    E<(j+1)*(L-j))
+
+structure ShapeEnvelope where
+  a : Int
+  r : Int
+  m : Int
+  d : Int
+  k : Int
+  N : Int
+  A : Int
+  B : Int
+  C : Int
+  shift : Int
+  g : Int
+
+def sortedCuts (a r : Int) : List Int :=
+  (cutList a r).mergeSort
+
+def donorSize (a r m d l : Int) : Int :=
+  (m+(l-2*r)/a-(l-3*r)/a)*(d+(l-r)/a-(l-3*r)/a)
+
+/-- Endpoint extrema only, with duplicates removed by the positive gap test. -/
+def endpointRanges (a r m d N A B C g : Int) : List (Int × Int) :=
+  let u := phaseTarget a r N A B C 0
+  let cs := cutList a r
+  cs.filterMap fun l =>
+    let v := cs.foldl (fun z t => if l<t then min z t else z) a
+    if l<v then some (u (v-g), donorSize a r m d l-u l) else none
+
+def envelopeFor (a b c : Nat) : ShapeEnvelope :=
+  let L := a+b-2
+  let R := a*b-a*b*L/(L+c)
+  let m : Int := R/a
+  let r : Int := R%a
+  let d := 2*m-b
+  let k := (b:Int)-m
+  let e := (c:Int)-2*m
+  let H : Int := if 2*r≥a then 1 else 0
+  let A := m+d+1+H
+  let B := (b:Int)-1
+  let D := k+e-2-H
+  let N := A+B+D
+  let C := -D*((2*r)/a)+(N*(2*r))/a
+  let g : Int := Nat.gcd a (R%a)
+  let rs := endpointRanges a r m d N A B C g
+  let umin := (rs.map Prod.fst).foldl min 100000
+  let uupper := (rs.map Prod.snd).foldl min 100000
+  ⟨a,r,m,d,k,N,A,B,C,(uupper-umin)/2,g⟩
+
+def ShapeEnvelope.check (e : ShapeEnvelope) (t : ReceiptKey → Option IntervalReceipt) : Bool :=
+  checkEndpoints e.a e.r e.m e.d e.k e.N e.A e.B e.C e.shift e.g t
+
+def ShapeEnvelope.phase (e : ShapeEnvelope) (s : Int) : Int :=
+  phaseTarget e.a e.r e.N e.A e.B e.C e.shift s
+
+def ShapeEnvelope.phaseKey (e : ShapeEnvelope) (s : Int) : ReceiptKey :=
+  rawKey e.a e.r e.m e.d e.k s ((e.phase s)%2)
+
+/-- Check untrusted indexed buckets without making the lookup index axiomatic.
+Decoding a bucket never provides a receipt with an incorrect key. -/
+def indexedReceipt (bins : Array (Nat × Nat)) (key : ReceiptKey) : Option IntervalReceipt := do
+  let (encoded,n) ← bins[key.1.toNat]?
+  let rs ← decodeReceiptsN encoded n
+  let rc ← lookupReceipt key rs
+  if rc.accept then some rc else none
+
+theorem indexedReceipt_checked (bins : Array (Nat × Nat)) :
+    ∀ key rc, indexedReceipt bins key=some rc → keyOf rc=key ∧ rc.accept=true := by
+  intro key rc h
+  unfold indexedReceipt at h
+  cases hbin : bins[key.1.toNat]? with
+  | none => simp [hbin] at h
+  | some z =>
+    cases hdec : decodeReceiptsN z.1 z.2 with
+    | none => simp [hbin,hdec] at h
+    | some rs =>
+      cases hrec : lookupReceipt key rs with
+      | none => simp [hbin,hdec,hrec] at h
+      | some r =>
+        simp [hbin,hdec,hrec] at h
+        obtain ⟨ha,rfl⟩ := h
+        exact ⟨(lookupReceipt_read key rs _ hrec).2,ha⟩
+
+theorem ShapeEnvelope.target_sound (e : ShapeEnvelope) (bins : Array (Nat × Nat))
+    (ha : 0<e.a) (hg : 0<e.g) (hga : e.g∣e.a) (hgr : e.g∣e.r)
+    (hN : 0≤e.N) (h : e.check (indexedReceipt bins)=true)
+    (s : Int) (hs : 0≤s ∧ s<e.a) (hgs : e.g∣s) :
+    ∃ rc, indexedReceipt bins (e.phaseKey s)=some rc ∧ keyOf rc=e.phaseKey s ∧
+      rc.packet.mass (e.phase s) :=
+  phase_target_of_endpoint_check _ _ _ _ _ _ _ _ _ _ _ _ _ ha hg hga hgr hs hgs hN
+    (indexedReceipt_checked bins) h
+
+#print axioms ShapeEnvelope.target_sound
+end RectangularH3.Centered.ResidueGridAudit
