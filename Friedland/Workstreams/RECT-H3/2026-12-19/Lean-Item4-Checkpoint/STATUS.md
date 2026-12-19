@@ -139,3 +139,28 @@ What is not proved: the preceding reserve construction and the low-case
 dimension hypothesis have not been established together on a generic
 defective family of the exact statement, and the charged obstruction
 and final conclusion are still open.
+
+## Checked joint configuration and maximal conormal
+
+**34/76 exact local rank gates** are checked, including receipt 23.
+The third selector row has 7 of its 14 local gates verified.
+
+- `CoreFanJointSource311` realizes the original marks, their quotient, and
+  the reserved products on the very same multivariate source, with the
+  graph readout and prescribed scalar slot readout. Its common open
+  ensures the required core, prefix and reserve conditions.
+- `CoreFanDefectSlice315` selects an actual globally maximal conormal
+  slice rank on the same fixed Gram family under the hypothetical
+  failure, rather than limiting the maximization to an unrelated
+  auxiliary family or to exceptional fixed marks.
+- `CoreFanMotionRationalFree315` transfers the joint rank guard along
+  recovered rational Gram coordinates. `CoreFanMotionThirdPivot316`
+  checks the rational third quotient using a fixed complement.
+- `CoreFanLowAssemble314` reduces the low-branch second-factor dimension
+  assumption to the physical contact dimension in the radial quotient
+  and the cost of a single radial line. `CoreFanGenericRadial313` provides
+  its exact off-axis determinant-one witness.
+
+The existence of a compatible common source for core record dominance
+and all actual contact/flag hypotheses is not yet proved. The full
+charged obstruction and final rectangular H3 statement remain open.
