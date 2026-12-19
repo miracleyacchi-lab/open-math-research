@@ -1,0 +1,9 @@
+import CenteredRawArithmeticBase
+namespace RectangularH3.Centered.ArithmeticAudit
+set_option maxRecDepth 12000
+set_option maxHeartbeats 4000000
+theorem ok00 : rowPass ⟨0,by decide⟩ = true := by decide +kernel
+theorem demand00 : demand ⟨0,by decide⟩ := by decide +kernel
+#print axioms ok00
+#print axioms demand00
+end RectangularH3.Centered.ArithmeticAudit
