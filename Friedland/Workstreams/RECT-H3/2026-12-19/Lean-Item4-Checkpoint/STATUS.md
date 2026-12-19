@@ -1019,3 +1019,38 @@ For the already counted #47, `CoreFanCert47W200Vertex250` and
 `CoreFanCert47W200Prefix257` now verify the actual vertex and
 prefix interfaces. This does not increment the gate count or
 close an official row by itself.
+
+## Native contact span after multiple omitted labels
+
+`CoreFanNativeCover515` verifies that any original label subset
+whose cardinality is at least the full native contact rank spans the
+whole native quotient on a common good Gram open. This generalizes
+one-label omission without replacing the actual contact planes.
+`CoreFanBasicContactSelected516` combines independently selected
+kernel directions and the projected outside planes into the basic
+rank lower bound, assuming the complement conditions explicitly.
+`CoreFanCriticalComplementRoom520` proves the required strict count
+of marks, including room above the third-axis dimension after a
+single deletion and enough labels after extracting the complement.
+
+`CoreFanFullActualContactChargeLowGood512` proves the maximal
+Jacobian, literal conormal kernel, and radial independence and
+intersections on the same generic Gram open; full support and the
+remaining local nullity and width hypotheses are not inferred from
+this theorem.
+
+`CoreFanNativeNonfullRankGram513` proves the old marked-tensor rank on
+the original nonfull-support Gram chart, with exact loss
+`(c-p)*(E-p)` in passing to the true support. Containment and lifts
+are proved using native local contacts. The separate contact cuts
+are verified in `CoreFanNonfullContactCut515`.
+`CoreFanFullActualContactChargeSelectedLowGood516` reads the low-width
+hypothesis from the actual common coefficient width and the chosen
+critical integer. `CoreFanOldRankPhysicalBound517` proves the old
+restriction nullity bound for the longer axis given nonzero local
+mark coordinates; full support itself is not asserted.
+`CoreFanActualScalarDimensions513` verifies the exact flag dimension
+plus native contact rank equals the deficit of the original radial
+space. `CoreFanFullActualBasicCharge518` reduces any proven concrete
+basic rank contribution on the original chart to the exact scalar
+inequality, without replacing its tensor span.
