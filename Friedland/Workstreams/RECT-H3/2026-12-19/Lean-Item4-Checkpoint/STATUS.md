@@ -769,3 +769,19 @@ literal domain equivalence and direct guard attainment. The final
 characteristic-zero existence of dual derivations is still needed
 for the Jacobian rank argument. The specializations from such
 derivations in `CoreFanPhysicalDualSeed424` are verified.
+
+## Full-support contact-tensor upper comparison on canonical physical spaces
+
+`CoreFanFullActualUpper448` constructs the prescribed conormal motion,
+transports its original Gram guard, and supplies the common outer,
+labelled pair, and radial equations needed for the upper comparison.
+`CoreFanFullCanonicalUpper449` specializes it to the actual original
+support-pair kernels, enlarged outer-pair kernels, and true labelled
+contact images in the marked radial quotient. Under full support and
+at least two restricted third-kernel dimensions at every original
+label, on the common regular maximal-rank Gram open it proves
+`dim M_Z + dim P · H ≤ dim M_P + dim Z · H`.
+The old/enlarged spaces and their lifts are not extra hypotheses
+in the canonical statement. No moving upper-curve input is assumed.
+The exact old tensor rank, graded lower bound on the same flag, and
+final charge/defect exclusion remain separate.
