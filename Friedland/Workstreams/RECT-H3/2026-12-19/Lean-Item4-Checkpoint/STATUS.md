@@ -263,3 +263,12 @@ from the exact finite leaves. The checked exhaustive selector
 rows without taking their proof packets as hypotheses. The remaining
 finite inputs and the actual geometric contradiction are not discharged
 by that dispatch. This is not a complete H3 proof or a submission.
+
+The same first- and second-factor basis changes now transport the literal
+normalized contacts and their projected coordinates
+(`CoreFanPhysicalTransport342`). The restricted Hessian implication
+puts the pair tangent in the actual bordered contact sum
+(`CoreFanContactBorder340`). Restoring arbitrary private bases without
+altering the scalar guard is verified at the graph-chart level
+(`CoreFanPrivateBasis344`). All three results passed both checkers.
+These steps do not prove the full same-record charged dimension bound.
