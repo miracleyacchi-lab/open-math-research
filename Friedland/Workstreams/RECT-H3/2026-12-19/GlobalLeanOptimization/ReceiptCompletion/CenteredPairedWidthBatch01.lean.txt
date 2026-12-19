@@ -1,0 +1,14 @@
+import CenteredPairedDomain
+namespace RectangularH3.Centered.ResidueGridAudit
+set_option maxRecDepth 25000
+set_option maxHeartbeats 12000000
+theorem ok_25_99 : checkWidth 25 99=true := by decide +kernel
+theorem mass_25_99 (c : Nat) (hd : pairedShape 25 99 c=true)
+    (s : Int) (hs : 0≤s ∧ s<(envelopeFor 25 99 c).a)
+    (hgs : (envelopeFor 25 99 c).g∣s) :
+    let e := envelopeFor 25 99 c
+    ∃ rc, indexedReceipt receiptBins (e.phaseKey s)=some rc ∧
+      keyOf rc=e.phaseKey s ∧ rc.packet.mass (e.phase s) :=
+  paired_shape_mass_of_check 25 99 c hd (paired_check_of_width 25 99 c hd ok_25_99) s hs hgs
+#print axioms mass_25_99
+end RectangularH3.Centered.ResidueGridAudit
