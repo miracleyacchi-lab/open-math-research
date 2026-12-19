@@ -1,0 +1,118 @@
+import CenteredResidueCells
+import CenteredIntervalCertificates
+import CenteredDeliveryPrimitive
+
+namespace RectangularH3.Centered.ResidueGridAudit
+
+abbrev ReceiptKey := Int × Int × Int × Bool × Bool × Int
+
+def keyOf (r : IntervalReceipt) : ReceiptKey :=
+  (r.m,r.d,r.q,decide (r.force=1),decide (r.chosen=1),r.par)
+
+/-- Only the endpoints of consecutive residue cells are numerical inputs.
+Each actual donor inherits a constructive two-band packet with the actual
+target. The packet's load matching in the receiver is a separate theorem. -/
+theorem phase_target_covered
+    (a r m d k N A B C shift g s : Int)
+    (table : ReceiptKey → IntervalReceipt)
+    (ha : 0<a) (hg : 0<g) (hga : g∣a) (hgr : g∣r)
+    (hs : 0≤s ∧ s<a) (hgs : g∣s) (hN : 0≤N)
+    (entry : let y := phaseTarget a r N A B C shift s
+      let key := rawKey a r m d k s (y%2)
+      keyOf (table key)=key ∧ (table key).accept=true)
+    (rows : ∀ l h, l ∈ cCuts a r → h+g ∈ cCuts a r → 0≤l → l≤h → h<a →
+      (∀ c ∈ cCuts a r, l<c ↔ h<c) → ∀ p, 0≤p → p<2 →
+      parityLo (phaseTarget a r N A B C shift h) p ≤
+        parityHi (phaseTarget a r N A B C shift l) p →
+      (table (rawKey a r m d k l p)).lo ≤ parityLo (phaseTarget a r N A B C shift h) p ∧
+        parityHi (phaseTarget a r N A B C shift l) p ≤ (table (rawKey a r m d k l p)).hi) :
+    let y := phaseTarget a r N A B C shift s
+    let key := rawKey a r m d k s (y%2)
+    (table key).packet.mass y := by
+  dsimp only
+  let U := phaseTarget a r N A B C shift
+  let key := rawKey a r m d k
+  let rc := table (key s (U s%2))
+  have cell := gridCell_exists (cCuts a r) a g s hg hs
+    (by simp [cCuts]) (by simp [cCuts]) (cuts_dvd _ _ _ hga hgr) hgs
+  have box := target_of_cell (cCuts a r) a g s U key
+    (fun p => ((table p).lo,(table p).hi)) cell
+    (fun _ _ hx hz hxz hcut p =>
+      rawKey_stable _ _ _ _ _ _ _ p ha ⟨hx,by omega⟩ ⟨by omega,hz⟩ hcut)
+    (fun _ _ hx hz hxz hcut =>
+      phaseTarget_antitone _ _ _ _ _ _ _ _ _ ha hN ⟨hx,by omega⟩ ⟨by omega,hz⟩ hxz hcut)
+    rows
+  have he : keyOf rc=key s (U s%2) ∧ rc.accept=true := entry
+  have hp : rc.par=U s%2 := by
+    have hh := congrArg (fun x : ReceiptKey => x.2.2.2.2.2) he.1
+    exact hh
+  exact rc.sound he.2 (U s) box.1 box.2 hp.symm
+
+def receiptBox (o : Option IntervalReceipt) : Int × Int :=
+  o.elim (1,0) (fun r => (r.lo,r.hi))
+
+/-- A missing lookup is inconsistent with the endpoint check. No
+hypothesis is indexed by the actual donor, only by candidate cell ends. -/
+theorem phase_target_lookup
+    (a r m d k N A B C shift g s : Int)
+    (table : ReceiptKey → Option IntervalReceipt)
+    (ha : 0<a) (hg : 0<g) (hga : g∣a) (hgr : g∣r)
+    (hs : 0≤s ∧ s<a) (hgs : g∣s) (hN : 0≤N)
+    (checked : ∀ key rc, table key=some rc → keyOf rc=key ∧ rc.accept=true)
+    (rows : ∀ l h, l ∈ cCuts a r → h+g ∈ cCuts a r → 0≤l → l≤h → h<a →
+      (∀ c ∈ cCuts a r, l<c ↔ h<c) → ∀ p, 0≤p → p<2 →
+      parityLo (phaseTarget a r N A B C shift h) p ≤
+        parityHi (phaseTarget a r N A B C shift l) p →
+      (receiptBox (table (rawKey a r m d k l p))).1 ≤
+        parityLo (phaseTarget a r N A B C shift h) p ∧
+      parityHi (phaseTarget a r N A B C shift l) p ≤
+        (receiptBox (table (rawKey a r m d k l p))).2) :
+    let y := phaseTarget a r N A B C shift s
+    let key := rawKey a r m d k s (y%2)
+    ∃ rc, table key=some rc ∧ keyOf rc=key ∧ rc.packet.mass y := by
+  dsimp only
+  let U := phaseTarget a r N A B C shift
+  let key := rawKey a r m d k
+  have cell := gridCell_exists (cCuts a r) a g s hg hs
+    (by simp [cCuts]) (by simp [cCuts]) (cuts_dvd _ _ _ hga hgr) hgs
+  have box := target_of_cell (cCuts a r) a g s U key
+    (fun p => receiptBox (table p)) cell
+    (fun _ _ hx hz hxz hcut p =>
+      rawKey_stable _ _ _ _ _ _ _ p ha ⟨hx,by omega⟩ ⟨by omega,hz⟩ hcut)
+    (fun _ _ hx hz hxz hcut =>
+      phaseTarget_antitone _ _ _ _ _ _ _ _ _ ha hN ⟨hx,by omega⟩ ⟨by omega,hz⟩ hxz hcut)
+    rows
+  dsimp only at box
+  cases he : table (key s (U s%2)) with
+  | none =>
+    rw [he] at box
+    simp only [receiptBox, Option.elim] at box
+    omega
+  | some rc =>
+    rw [he] at box
+    obtain ⟨hkey,haccept⟩ := checked _ rc he
+    have hp : rc.par=U s%2 :=
+      congrArg (fun x : ReceiptKey => x.2.2.2.2.2) hkey
+    exact ⟨rc,rfl,hkey,rc.sound haccept _ box.1 box.2 hp.symm⟩
+
+theorem no_cut_between {cuts : Finset Int} {l h g : Int}
+    (hg : 0<g) (hnext : h+g ∈ cuts)
+    (hd : ∀ c∈cuts, g∣c) (same : ∀ c∈cuts, l<c ↔ h<c) :
+    ∀ c ∈ cuts, l<c → h+g≤c := by
+  intro c hc hlt
+  have hh : g∣h := by
+    have h1 := Int.dvd_sub (hd _ hnext) (dvd_refl g)
+    simpa using h1
+  obtain ⟨v,hv⟩ := Int.dvd_sub (hd c hc) hh
+  have hc' := (same c hc).mp hlt
+  have vpos : 0<v := by
+    by_contra hn
+    have prod : g*v≤0 := mul_nonpos_of_nonneg_of_nonpos hg.le (by omega)
+    omega
+  have hj := mul_le_mul_of_nonneg_left (show 1≤v by omega) hg.le
+  simp only [mul_one] at hj
+  omega
+
+#print axioms phase_target_lookup
+
+end RectangularH3.Centered.ResidueGridAudit
