@@ -549,3 +549,9 @@ inverse-transported cross variation incurs only the original in-arm
 overhead, as checked by the accompanying private gauge arcs.
 The intrinsic derivative must still be aligned with the actual defect
 chart, selected contact frame and vertical Gale/flag derivative.
+
+`CoreFanPhysicalTestRank389` computes the exact low selected-test rank
+from this derivative, while `CoreFanPhysicalHighTest390` obtains the
+exact high rank for an embedding of retained literal cells, avoiding
+double charges for shared cells. Both are conditional on the intrinsic
+scalar-plus-graph derivative at the underlying allowed chart.
