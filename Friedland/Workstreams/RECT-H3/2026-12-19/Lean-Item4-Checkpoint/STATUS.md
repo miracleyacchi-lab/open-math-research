@@ -247,3 +247,19 @@ seed hypotheses, not the generic-defect transfer. The necessary contact
 and flag hypotheses still have to be realized on that defective family,
 and the final charged obstruction is not proved. The finite catalog
 remains at 41/76 in this checkpoint.
+
+## Literal normalized third-axis motion and the selected-row dispatcher
+
+On one principal open of the actual maximal-defect Gram family, a fixed
+third-axis complement of the original marks is invertible. The actual
+normalized Gale relation annihilates the original third-axis marks; the
+quotient relation and original third-factor coefficients agree on the
+same data (`CoreFanMotionSeedNormalize341`, `CoreFanMotionSeedOpen342`).
+The proof does not select a new unconstrained mark configuration.
+
+The conditional assembly for the remaining selector rows is separated
+from the exact finite leaves. The checked exhaustive selector
+(`CoreFanOfficialDispatch346`) uses the already verified first three
+rows without taking their proof packets as hypotheses. The remaining
+finite inputs and the actual geometric contradiction are not discharged
+by that dispatch. This is not a complete H3 proof or a submission.
