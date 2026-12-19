@@ -181,3 +181,31 @@ variation is verified in `CoreFanMotionThirdGraph317`.
 The width hypothesis still has to be selected for the actual defective
 branch and connected to the full joint marked record, flag motion,
 and charged obstruction. This is not a proof of item 4 or a submission.
+
+## Lean construction and checked components
+
+The local catalog remains at the **37/76 checked** snapshot here.
+This update primarily extends the proof, rather than the catalog count.
+
+- `CoreFanJointRational320` expresses the literal graph and scalar
+  record on the shared core-plus-reserve source with one denominator.
+  `CoreFanIntrinsicRecord321` identifies the intrinsic graph target
+  and carries the numerator through its coordinate linear map.
+  `CoreFanJointPartialBlocks320` and `CoreFanJointSeedFromReadout323`
+  check the rank argument from the actual ordinary partial derivatives
+  and explicitly account for equality on the regular locus only.
+- `CoreFanActualFlagWidth320` and `CoreFanActualContactSupport322`
+  identify the actual coflag dimensions and support containment using
+  the literal contact space rather than an independently chosen flag.
+  `CoreFanPhysicalLowCharge321` supplies the independent physical
+  cross family and surjective readout given its common-frame and
+  local contact hypotheses.
+- `CoreFanMotionPhysicalSeed321` and
+  `CoreFanMotionPhysicalAnnihilator322` check the actual seed and
+  annihilator identities for the fixed-pair motion.
+- `CoreFanOfficialSelectedRow313` factors the verified final common
+  construction through the selected row, allowing unfinished exact
+  leaves to be formalized separately without redoing the assembly.
+
+The full joint chart seed and the final connection from an actual
+defective family to the charged obstruction remain in progress.
