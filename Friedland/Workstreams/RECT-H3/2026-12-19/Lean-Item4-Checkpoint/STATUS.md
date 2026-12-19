@@ -536,3 +536,16 @@ outer-flag form in the fixed-pair kernel has zero mixed Hessian against
 the actual radical and contact kernel. The original common radical is
 not a premise of this endpoint. This proves the mixed vanishing, not
 the final upper/lower tensor comparison or defect exclusion.
+
+## Tested derivative from the mixed chart
+
+`CoreFanPhysicalRestoredTest388` constructs surjectivity on the low
+selected contact tests from the intrinsic scalar-plus-graph derivative
+in its literal cell codec and independent prequotient cross columns.
+It does not require an outside-elimination hypothesis or assume
+surjectivity of the whole contact-test derivative. The private row
+variables preserve each actual pair domain and target flag, and the
+inverse-transported cross variation incurs only the original in-arm
+overhead, as checked by the accompanying private gauge arcs.
+The intrinsic derivative must still be aligned with the actual defect
+chart, selected contact frame and vertical Gale/flag derivative.
