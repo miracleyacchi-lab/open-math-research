@@ -1,0 +1,54 @@
+import B25_75_155
+import B31_93_190
+import B47_141_323
+
+namespace RectangularH3.Centered.B25_75_155
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 25 := ⟨0,by decide⟩
+
+theorem capOK : rowPass g = true := by decide +kernel
+theorem demandOK : demand g := by decide +kernel
+
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g :=
+  paddedCount_of_overlapReceiptCheck (w g) (z g) _ _ _ _ capOK
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B25_75_155
+
+namespace RectangularH3.Centered.B31_93_190
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 31 := ⟨0,by decide⟩
+
+theorem capOK : rowPass g = true := by decide +kernel
+theorem demandOK : demand g := by decide +kernel
+
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g :=
+  paddedCount_of_overlapReceiptCheck (w g) (z g) _ _ _ _ capOK
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B31_93_190
+
+namespace RectangularH3.Centered.B47_141_323
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 47 := ⟨0,by decide⟩
+
+theorem capOK : rowPass g = true := by decide +kernel
+theorem demandOK : demand g := by decide +kernel
+
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g :=
+  paddedCount_of_overlapReceiptCheck (w g) (z g) _ _ _ _ capOK
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B47_141_323
