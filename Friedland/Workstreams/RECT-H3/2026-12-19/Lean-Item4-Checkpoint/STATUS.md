@@ -320,3 +320,11 @@ radial intersection has dimension L, and its intersection with the
 quotient contact space has dimension L−w
 (`CoreFanPhysicalTangentExact347`). Neither check proves the joint
 incidence dimension bound or final charged contradiction.
+
+The actual nonfull proof is now applied on the original maximal
+Gram-defect and maximal-slice chart (`CoreFanActualNonfull340`).
+Its exact conclusion is P=Z for the nonfull stratum, not a
+replacement contact plane or a proof of the full-support case.
+It passed strict Lean and independent kernel. The full-support
+stationary motion still needs integration with the literal mark
+equations and the exact bounds on the common record fibre.
