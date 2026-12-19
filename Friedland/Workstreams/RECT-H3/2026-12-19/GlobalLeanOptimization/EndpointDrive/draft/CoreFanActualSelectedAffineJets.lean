@@ -5,7 +5,7 @@ namespace RectangularH3.FortyEight.SmallWide
 open Matrix LinearMap Module MvPolynomial Filter
 open scoped Topology Matrix
 noncomputable section
-set_option maxHeartbeats 860000 in
+set_option maxHeartbeats 490000 in
 theorem actual_selected_affine_jets_scratch {a b c p s k d r E w g D : ℕ}
     {J : Type*} [Fintype J]
     (e₁ : Fin a ≃ HigherFirst432 p s) (e₂ : Fin b ≃ HigherSecond432 k d)
@@ -60,15 +60,39 @@ theorem actual_selected_affine_jets_scratch {a b c p s k d r E w g D : ℕ}
   let N (t : ℂ) := (pinnedHigherQuotient583 e₁ e₂ e (Z t)).comp G.symm.toLinearMap
   have hDim := same_principal_width_matrix_jets_scratch Sum.inl word ω Y N sel hCY hω
     (hQuot.mono (fun t ht => ⟨ht.2.1,ht.2.2⟩)) hWidth
-  have jets := actual_affine_owned_matrix_jets_scratch e₁ e₂ e A₁ A₂ ha hb aux pZ
-    word dY sel Z₀ B L₀ π hL hπ
-  dsimp only at jets
-  have hPZ (t : ℂ) : (fun i => (pZ i).eval t)=Z t := congrFun hP t
-  simp only [hPZ] at jets
-  obtain ⟨F,H,dF,dH,hF,hH,hDF,hDH,hMem,hRel⟩ :=
-    jets (by simpa only [Z,zero_smul,add_zero] using hA) hY hO hR hB
-      (hDim.mono (fun t h => ⟨h.1,fun i => (h.2 i).1⟩))
-  exact ⟨dF,H,dH,hH,hDH,hMem.mono (fun t ht => ht.2),hRel⟩
+  let Zp (t : ℂ) : HigherPinnedAmbient571 p s k d r E → ℂ := Polynomial.eval t ∘ pZ
+  have hPZ (t : ℂ) : Zp t=Z t := congrFun hP t
+  let Yp (t : ℂ) := higherGramExtension565 e₁ e₂ aux (pinnedFrameAction584 A₁ A₂ (Zp t))
+  let Np (t : ℂ) := (pinnedHigherQuotient583 e₁ e₂ e (Zp t)).comp G.symm.toLinearMap
+  have hYp (t : ℂ) : Yp t=Y t := congrArg _ (hPZ t)
+  have hNp (t : ℂ) : Np t=N t := congrArg _ (hPZ t)
+  let Tp (t : ℂ) := transportedCoefficientRead622 (Np t)
+  let K (t : ℂ) (o : Finset (Fin r)) := (actualCoefficient460 Sum.inl word (Yp t) o).comap (Tp t)
+  have hDim' : ∀ᶠ t in 𝓝 (0:ℂ), finrank ℂ (K t ∅)=w+g ∧ ∀ i, K t {sel i}≤K t ∅ := by
+    filter_upwards [hDim] with t ht
+    dsimp only [K,Tp]
+    rw [hYp,hNp]
+    exact ⟨ht.1,fun i => (ht.2 i).1⟩
+  have hA' : IsUnit (((higherAmbientPoly412 (higherLiteralProductPoly416 e)).map (eval (Zp 0))).det) := by
+    rw [hPZ]
+    simpa only [Z,zero_smul,add_zero] using hA
+  have hY' (t : ℂ) : Yp t=Yp 0+t • dY := by rw [hYp,hYp]; exact hY t
+  have hO' : AffineOwnedOpen619 Sum.inl word (Yp 0) := hYp 0 ▸ hO
+  have hR' : range ((Tp 0).comp Z₀.mulVecLin)=actualCoefficient460 Sum.inl word (Yp 0) ∅ := by
+    change range ((transportedCoefficientRead622 (Np 0)).comp Z₀.mulVecLin)=_
+    rw [hYp,hNp]; exact hR
+  have hB' (i : Fin k) : range (((Tp 0).comp Z₀.mulVecLin).comp (B i).mulVecLin)
+      =actualCoefficient460 Sum.inl word (Yp 0) {sel i} := by
+    change range (((transportedCoefficientRead622 (Np 0)).comp Z₀.mulVecLin).comp (B i).mulVecLin)=_
+    rw [hYp,hNp]; exact hB i
+  obtain ⟨F,H,dF,dH,_,hH,_,hDH,hMem,hRel⟩ :=
+    actual_affine_owned_matrix_jets_scratch e₁ e₂ e A₁ A₂ ha hb aux pZ
+      word dY sel Z₀ B L₀ π hL hπ hA' hY' hO' hR' hB' hDim'
+  refine ⟨dF,H,dH,hH,hDH,?_,hRel⟩
+  filter_upwards [hMem] with t ht i j
+  have hj : Tp t ((H i t).col j)∈actualCoefficient460 Sum.inl word (Yp t) {sel i} := ht.2 i j
+  change transportedCoefficientRead622 (Np t) ((H i t).col j)∈_ at hj
+  rwa [hNp,hYp] at hj
 
 #print axioms actual_selected_affine_jets_scratch
 end
