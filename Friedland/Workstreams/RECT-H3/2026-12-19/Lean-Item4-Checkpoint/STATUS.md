@@ -287,3 +287,22 @@ original quotient exactly at the supplied witness
 checks and the support/flag consequence of contact-kernel equality are
 included. These statements do not assert that equality at the general
 nonfull defect or complete the charged obstruction.
+
+## Nonfull contact and the exact low-contact scalar test
+
+For actual maximal-rank complex marked Jacobians and maximal-slice
+conormals on that stratum, nonfull third support has the same
+annihilator as the full sum of the actual bordered contacts
+(`CoreFanContactLegacy340`). This is proved via a genuine conormal
+arc and the mixed Hessian equations, not independent replacement
+planes. The verified low-contact scalar extraction
+(`CoreFanExactLowFee356`) converts the exact contact-tensor rank
+inequalities into the low fee condition of the charged obstruction.
+The rank inequalities remain required inputs at that stage.
+
+The restored third-axis arc and its transfer back into the original
+Gram coordinates preserve the original tensor exactly
+(`CoreFanMotionSeedPairs343`, `CoreFanMotionSeedRestore347`,
+`CoreFanMotionRawExact354`). The (h=q+1) reserve sizes were checked
+for the actual strict-domain parameters (`CoreFanHigherActualShape350`).
+These are not the complete dimension comparison or the final theorem.
