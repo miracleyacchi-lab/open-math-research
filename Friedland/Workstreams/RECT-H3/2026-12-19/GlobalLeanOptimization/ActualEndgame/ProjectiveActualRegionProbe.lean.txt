@@ -1,0 +1,50 @@
+import ProjectiveMaxCuts
+import Projective142InputProbe
+import Target
+import Mathlib.Data.Real.Basic
+
+namespace RectangularH3.Projective
+open Matrix
+
+def regionQ (_i : Fin 100) : ℕ := 5
+
+/-- The original projective row guards, before proof-state-specific Need/Cap.
+In contrast, the former sample (25,100,1437) has E ≤ 3b. -/
+theorem example_region_guards :
+    Strict 25 100 500 ∧ (25 : ℕ) ≤ 47 ∧
+    (4 : ℕ)*25 ≤ 100 ∧ (100 : ℕ) < 400*25 ∧
+    L 25 100 + 5 ≤ 500 ∧ L 25 100 + 100 < 500 ∧
+    3*100 < deficit 25 100 500 ∧ deficit 25 100 500 = 493 := by
+  exact ⟨⟨by decide,by decide,by decide,by decide⟩,
+    by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+
+theorem example_region_capacity (i : Fin 100) :
+    CapacityP 25 7 5 (fun j : {j : Fin 100 // j ≠ i} => regionQ j.val)
+      (maxCapacityP 25 7 5 (fun j : {j : Fin 100 // j ≠ i} => regionQ j.val)) := by
+  have hcard : Fintype.card {j : Fin 100 // j ≠ i} = 99 := by
+    rw [Fintype.card_subtype_compl]
+    simp
+  simp [CapacityP, maxCapacityP, regionQ, hcard]
+
+theorem example_region_descended108 :
+    ProjectiveDescended ℝ 25 100 7 493 regionQ := by
+  apply projective_record_after_radials_of_cuts ℝ regionQ
+    (d:=5) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by intro i; simp [regionQ]) (by intro i; simp [regionQ]) (by simp [regionQ])
+  intro i
+  exact ⟨_, example_region_capacity i⟩
+
+theorem example_region_input142 :
+    ∃ es : Anchor 7 ↪ Fin 100,
+    ∃ eb : ∀ j, Outside 25 regionQ j ⊕ QBlock regionQ j ≃ Axis (Anchor 7) (Tail 25 7),
+    ∃ Y : Matrix (Fin 100) (Fin 100) ℝ, Y.det ≠ 0 ∧
+    Nonempty (((Anchor 7 ⊕ (Σ j, Outside 25 regionQ j)) ⊕ Fin 493) ≃
+      Rim (Anchor 7) (Tail 25 7) (Fin 100)) ∧
+    ∀ f : MvPolynomial (Fin 493 × Retained (radialMarks (L:=Tail 25 7) es)) ℝ,
+      f ≠ 0 → ∃ z ∈ descendedRecordSet es (ownerSel eb) Y (Fin 493),
+        MvPolynomial.eval z f ≠ 0 :=
+   projective_142_input_of_descended_probe (by decide) (by decide) (by decide) example_region_descended108
+
+#print axioms example_region_guards
+#print axioms example_region_input142
+end RectangularH3.Projective
