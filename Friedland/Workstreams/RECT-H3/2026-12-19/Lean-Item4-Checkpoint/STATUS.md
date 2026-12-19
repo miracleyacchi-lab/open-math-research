@@ -415,3 +415,32 @@ together with the quotient when transferring a nonvanishing polynomial
 to a principal open. Both kinds of coordinates use one denominator;
 mixed monomials are not split into separate guard tests. This is
 guard transfer, not full rank of the fixed-complement differential.
+
+## Only the tested record directions are charged
+
+`CoreFanTestedCharge376` discards all record coordinates not seen by the
+literal linearized test, with no loss in the final dimension comparison.
+The gauge criterion and gauge jet are verified in
+`CoreFanPhysicalRecordCriterion372` and `CoreFanPhysicalGaugeJet370`.
+They do not by themselves supply the frozen-gauge physical motion in
+all relations among the selected quotient crosses.
+
+`CoreFanActualContactGram370` identifies the contact quotient on the
+regular original Gram chart, conditional on the individual restricted
+third-kernel nullity test. `CoreFanMixedFixedPair369` constructs the
+simultaneous fixed-pair rank-one inverse and preserves both the selected
+slice and all pair-test images on one regular parameter guard. The
+enlarged mixed Hessian identity still requires the actual common-radical
+argument. `CoreFanWeightedActualOutside373` instantiates generic
+outside-label invariance on the Gram relation matrix itself.
+
+`CoreFanFoldedTested377` gives the two exact high/low fee adapters for
+this projected test, and `CoreFanTestRank378` further needs only the
+attained test rank to pay the specified fee and overhead. The mixed
+gauge criterion is made test-specific in `CoreFanPhysicalTestKernel375`:
+frozen-gauge physical derivatives must still fill the relevant projected
+relations. `CoreFanActualContactSecond370` obtains the two-preimage
+condition from positive quotient contact, nonzero component marks and
+the long-axis inequality. Those tests and the actual-Grade selection
+`CoreFanWeightedGrade375` are not a proof of the final fee on the whole
+physical family.
