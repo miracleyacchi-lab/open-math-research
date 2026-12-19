@@ -136,4 +136,37 @@ theorem restricted_graph_fiber_of_kernel
   exact restricted_polynomial_graph_fiber f N P mul x D M R
     hf hn hD hM hR (joint_derivative_surjective_of_kernel D M hsD hsM) S hS
 
+/-- In the incidence chart with an independently varying quotient map,
+the quotient-map variation alone supplies every incidence value. -/
+theorem incidence_evaluation_surjective
+    {J X V : Type*} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup V] [Module ℂ V]
+    (p : J → X) (hp : LinearIndependent ℂ p) :
+    Function.Surjective (fun Q : X →ₗ[ℂ] V => fun j => Q (p j)) := by
+  classical
+  intro w
+  let b := Module.Basis.sumExtend hp
+  let Q := b.constr ℂ (Sum.elim w (fun _ => 0))
+  refine ⟨Q, ?_⟩
+  funext j
+  have hj : b (Sum.inl j) = p j := by simp [b]
+  rw [← hj]
+  simp [Q]
+
+/-- Adding product-factor variations does not destroy incidence
+surjectivity, since these variations may be set to zero. -/
+theorem incidence_chart_derivative_surjective
+    {J X V Z : Type*} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup Z] [Module ℂ Z]
+    (p : J → X) (hp : LinearIndependent ℂ p)
+    (T : Z →ₗ[ℂ] (J → V)) :
+    Function.Surjective
+      (fun z : (X →ₗ[ℂ] V) × Z => fun j => z.1 (p j) + T z.2 j) := by
+  intro w
+  obtain ⟨Q,hQ⟩ := incidence_evaluation_surjective (V := V) p hp w
+  refine ⟨(Q,0), ?_⟩
+  funext j
+  simpa using congrFun hQ j
+
 end RectangularH3.ElevenCore
