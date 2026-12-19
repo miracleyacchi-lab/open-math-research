@@ -1,0 +1,48 @@
+import CenteredDivisibleReduce
+import Plateau
+
+namespace RectangularH3.Packet
+open scoped Nat
+
+/-- An exact ceiling computation for one whole early infinite strip. -/
+theorem early_fourth_odd_strip_expected {k b : ℕ} (hk : 2 ≤ k)
+    (hb : 2*k+1 ≤ b) (hwidth : b ≤ 2*k+4) :
+    expected (2*k+1) b (2*k+1+b+2) = b*(k+1) := by
+  obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hb
+  have hj : j ≤ 3 := by omega
+  let a := 2*k+1
+  let b := a+j
+  let c := a+b+2
+  let d := 2*(a+b)
+  let r := b*(k+1)
+  change expected a b c = r
+  have hden : a+b+c-2=d := by dsimp [c,d]; omega
+  have hd : 0 < d := by dsimp [d,a,b]; omega
+  have hr : 0 < r := by dsimp [r,a,b]; positivity
+  have hn : d*r = a*b*c+b*j := by dsimp [d,r,a,b,c]; ring
+  have hgap : b*j < d := by
+    have h := Nat.mul_le_mul_left b hj
+    have hh : b*3 < d := by dsimp [b,d,a]; omega
+    exact h.trans_lt hh
+  have hstep : d*(r-1)+d=d*r := by
+    rw [← Nat.mul_succ]
+    congr 1
+    omega
+  unfold expected
+  rw [hden, ceil_eq_iff hd hr]
+  omega
+
+/-- No numerical certificates, source-specific masks or additional
+configuration assumptions for the odd first-axis width-four strip. -/
+theorem early_fourth_odd_strip_grid {k b : ℕ} (hk : 2 ≤ k)
+    (hs : Strict (2*k+1) b (2*k+1+b+2)) (hwidth : b ≤ 2*k+4) :
+    GridSpan (2*k+1) b (2*k+1+b+2) (expected (2*k+1) b (2*k+1+b+2)) := by
+  apply RectangularH3.Centered.grid_without_masks_if_divisible hs
+  · unfold L
+    omega
+  · right
+    rw [early_fourth_odd_strip_expected hk hs.ordered₁ hwidth]
+    exact dvd_mul_right _ _
+
+#print axioms early_fourth_odd_strip_grid
+end RectangularH3.Packet
