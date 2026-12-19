@@ -40,8 +40,8 @@ labels once their exact quotient ranks are supplied
 
 - For the second selector row ((h=q=5)), all ten local rank gates
   and the vertex and prefix checks now assemble into one actual common
-  configuration with reserved slots (`CoreFanOfficialRowOne287`). The
-  checked catalog as a whole contains 28 out of 76 exact local gates.
+  configuration with reserved slots (`CoreFanOfficialRowOne287`). See the
+  current catalog count below.
 - `CoreFanMultiMarked293` verifies the horizontal chart: one family
   of literal mark products and quotients realizes the required ordinary
   graph derivatives, simultaneously.
@@ -54,3 +54,37 @@ labels once their exact quotient ranks are supplied
   expresses the projected kernel by a polynomial matrix on a principal
   open. These do not yet identify all actual contact and reserve data
   with a single defective chart.
+
+## Current catalog and exact geometry checks
+
+**30 of 76 local gates** have passed strict Lean and independent kernel.
+This includes receipt 20 from the third selector row and the separately
+[archived receipt 63](./RECEIPT-63.md). The third row and item 4 remain open.
+
+- `CoreFanRawGram299` connects the invariant Gram chart to the literal
+  Jacobian kernel and selects its maximal conormal slice rank on a
+  nonempty compatible chart open.
+- `CoreFanLiteralBorder300` and `CoreFanLiteralLowPreimage301`
+  encode the actual marked contact equations and their second-factor
+  projection. The fixed-pair path modules now identify the same
+  bordered test in the third-axis quotient and the labelled Gale
+  coordinates (`CoreFanMotionThirdSpan305` and its imports).
+- `CoreFanRecordAligned304` eliminates a separate algebraic density
+  premise when the full rational record Jacobian is onto at one regular
+  seed. This is not a proof that the true joint record has such a seed.
+- `CoreFanReserveFrame301` realizes the exact reserved-slot equations
+  using a fixed complement, which is the identity frame at the coordinate
+  seed. It also checks the scalar partial derivative on those slots.
+
+Still needed: simultaneous realization of the full marked record with
+the required actual contact ranks, followed by the obstruction and
+official bounded-grid conclusion. This is not a complete H3 proof.
+
+The verified literal contact sum is expressed as one exact projected
+kernel, including the original radial directions (`CoreFanLiteralContactSum302`).
+
+The common contact space itself is now one verified polynomial projected
+kernel. It contains exactly the contact images and original radial
+directions used by the construction (`CoreFanLiteralContactSum302`).
+
+`CoreFanLiteralLowCommon306` was also independently checked in this checkpoint.
