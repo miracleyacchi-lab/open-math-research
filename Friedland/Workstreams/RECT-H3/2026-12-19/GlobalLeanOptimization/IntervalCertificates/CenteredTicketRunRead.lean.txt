@@ -1,0 +1,52 @@
+import CenteredRunCompression
+
+namespace RectangularH3.Centered
+
+def ticketEach (d : Nat) (primary : Bool) : Nat → Nat → List Bool → List Nat
+  | _, _, [] => []
+  | j,p,q::bs =>
+    let v := p + if q then d-j else 0
+    (if primary then d+1-v else 1+v) ::
+      ticketEach d primary (j+1) (p+if q then 1 else 0) bs
+
+def expandBits (rs : List (Bool × Nat)) : List Bool :=
+  rs.flatMap fun r => List.replicate r.2 r.1
+
+def admissibleBlocks (d : Nat) : Nat → List (Bool × Nat) → Prop
+  | _, [] => True
+  | j, (q,n)::rs => (q = true → j+n≤d) ∧ admissibleBlocks d (j+n) rs
+
+/-- For an admissible run followed by arbitrary bits, the real per-seat
+decoder has the same constant output as the compressed representation. -/
+theorem ticketEach_replicate_append (d : Nat) (primary q : Bool) (bs : List Bool)
+    (j p n : Nat) (h : q = true → j+n≤d) :
+    ticketEach d primary j p (List.replicate n q ++ bs) =
+      List.replicate n (let v := p+if q then d-j else 0; if primary then d+1-v else 1+v) ++
+      ticketEach d primary (j+n) (p+if q then n else 0) bs := by
+  induction n generalizing j p with
+  | zero => simp
+  | succ n ih =>
+    rw [List.replicate_succ,List.replicate_succ]
+    simp only [List.cons_append,ticketEach]
+    have h' : q = true → j+1+n≤d := by intro hq; have := h hq; omega
+    rw [ih _ _ h']
+    have hv := constant_ticket_on_run p d j 1 q (by intro hq; have := h hq; omega)
+    rw [hv]
+    cases q <;> simp [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+
+/-- Read back the entire list, in physical order, with multiplicity;
+there is no sorting witness or independently supplied histogram. -/
+theorem ticketEach_eq_expandRuns (d : Nat) (primary : Bool) (rs : List (Bool × Nat))
+    (j p : Nat) (h : admissibleBlocks d j rs) :
+    ticketEach d primary j p (expandBits rs) = expandRuns (ticketRuns d primary j p rs) := by
+  induction rs generalizing j p with
+  | nil => rfl
+  | cons r rs ih =>
+    obtain ⟨q,n⟩ := r
+    change (q = true → j+n≤d) ∧ admissibleBlocks d (j+n) rs at h
+    change ticketEach d primary j p (List.replicate n q ++ expandBits rs) =
+      List.replicate n _ ++ expandRuns (ticketRuns d primary (j+n) (p+if q then n else 0) rs)
+    rw [ticketEach_replicate_append _ _ _ _ _ _ _ h.1, ih _ _ h.2]
+
+#print axioms ticketEach_eq_expandRuns
+end RectangularH3.Centered
