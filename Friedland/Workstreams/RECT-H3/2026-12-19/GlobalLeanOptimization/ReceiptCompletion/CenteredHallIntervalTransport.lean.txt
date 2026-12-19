@@ -1,0 +1,43 @@
+import CenteredHallPotential
+open scoped BigOperators
+namespace RectangularH3.Centered
+
+def hallClip (l h x : ℤ) : ℤ := max l (min h x)
+
+def hallOverlap (l h x y : ℤ) : ℤ := max 0 (min h y - max l x)
+
+theorem hallOverlap_eq_clip_diff {l h x y : ℤ}
+    (hlh : l ≤ h) (hxy : x ≤ y) :
+    hallOverlap l h x y = hallClip l h y - hallClip l h x := by
+  unfold hallOverlap hallClip
+  omega
+
+/-- Match an interval against a contiguous list of adjacent intervals:
+the multiplicities telescope without a finite matching argument. -/
+theorem hallOverlap_sum (P : ℕ → ℤ) (hP : Monotone P) {l h : ℤ}
+    (hlh : l ≤ h) (i n : ℕ) :
+    (∑ k ∈ Finset.range n, hallOverlap l h (P (i+k)) (P (i+k+1))) =
+      hallClip l h (P (i+n)) - hallClip l h (P i) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ih, hallOverlap_eq_clip_diff hlh (hP (by omega))]
+    have hi : i + (n+1) = i+n+1 := by omega
+    rw [hi]
+    omega
+
+theorem hallOverlap_sum_cover (P : ℕ → ℤ) (hP : Monotone P) {l h : ℤ}
+    (hlh : l ≤ h) (i n : ℕ) (hL : P i ≤ l) (hH : h ≤ P (i+n)) :
+    (∑ k ∈ Finset.range n, hallOverlap l h (P (i+k)) (P (i+k+1))) = h-l := by
+  rw [hallOverlap_sum P hP hlh]
+  unfold hallClip
+  omega
+
+theorem hallOverlap_eq_zero_of_outside {l h x y : ℤ}
+    (hout : y ≤ l ∨ h ≤ x) : hallOverlap l h x y = 0 := by
+  unfold hallOverlap
+  omega
+
+#print axioms hallOverlap_sum_cover
+#print axioms hallOverlap_eq_zero_of_outside
+end RectangularH3.Centered
