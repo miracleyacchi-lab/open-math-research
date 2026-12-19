@@ -1,0 +1,80 @@
+import CoreFanSameGramRationalWordArc605
+import CoreFanMotionRowRange294
+
+namespace RectangularH3.FortyEight.SmallWide
+open Matrix LinearMap Module MvPolynomial Polynomial RectangularH3.Projective.MotionLift
+noncomputable section
+set_option maxHeartbeats 500000 in
+theorem checked_eleven_actual_lift_arc {b c r : ℕ} {H I J : Type*}
+    [Fintype H] [DecidableEq H] [Fintype I] [DecidableEq I] [Fintype J]
+    (ρ : H ⊕ Fin c ≃ Fin r) (η : I ⊕ J ≃ Fiber293 11 b c)
+    (m : Mark293 11 b c r) (C : Matrix (Fin 11 × Fin b) (Fin c) ℂ)
+    (h : literalJac293 m *ᵥ (fun q => C q.1 q.2)=0)
+    (hMax : ∀ n : Mark293 11 b c r, (literalJac293 n).rank≤(literalJac293 m).rank)
+    (hS : IsUnit ((literalThird343 ρ m).submatrix _root_.id Sum.inr).det)
+    (hR : ∀ u : Arm293 11 b c r → ℂ,
+      ((literalJacPoly294 11 b c r).map (eval u)).rank ≤ Fintype.card I)
+    (hD : eval (Sum.elim (literalMarkPack294 m) (fun _ : J => 0)) (fanRawPolyDen307 η)≠0) :
+    let Z := literalThird343 ρ m
+    let Γ := normalizedSeedGale341 Z
+    let D := fun i => Fin (finrank ℂ (seedPairSpace343 m (ρ i)))
+    let B : (i : H ⊕ Fin c) → D i → Fin 11 × Fin b → ℂ :=
+      fun i j => (Module.finBasis ℂ (seedPairSpace343 m (ρ i)) j).val
+    ∃ seed : Matrix ((i : H ⊕ Fin c) × D i) Unit ℂ,
+      pairValues B seed=C*Z ∧
+      ∀ v : H × (Fin 11 × Fin b) → ℂ,
+        (∀ i, (fun j => v (i,j))∈Support131 B seed) →
+        ∃ (g : Matrix ((i : H ⊕ Fin c) × D i) Unit ℂ)
+          (W : Matrix (Fin 11 × Fin b) (Fin r) ℂ[X]) (d e : ℂ[X])
+          (x : ℂ → (Arm293 11 b c r ⊕ J → ℂ)),
+          (fixedPairGale B Γ).mulVecLin (g.col ()) = v ∧
+          e.eval 0≠0 ∧ d.eval 0=1 ∧ x 0=upperRawPoint447 η m C ∧
+          atParam W 0=(pairValues B seed).submatrix _root_.id ρ.symm ∧
+          pCoeff 1 W=d.coeff 1 • atParam W 0+(pairValues B g).submatrix _root_.id ρ.symm ∧
+          ∀ t, e.eval t≠0 →
+            let n := literalMarkOf294 (x t ∘ Sum.inl)
+            let T := slices293 (fun p => eval (x t) (fanRawWord307 (r:=r) η p))
+            eval (x t) (fanRawPolyDen307 η)≠0 ∧ d.eval t≠0 ∧
+            (∀ i j, literalMarkPack294 m (i,.inl j) = (x t ∘ Sum.inl) (i,.inl j)) ∧
+            (∀ i j, literalMarkPack294 m (i,.inr (.inl j)) = (x t ∘ Sum.inl) (i,.inr (.inl j))) ∧
+            literalJac293 n *ᵥ (fun p => T p.1 p.2)=0 ∧
+            atParam W t=(d.eval t) • (T*(Matrix.of n.z).transpose) := by
+  classical
+  dsimp only
+  let Z := literalThird343 ρ m
+  let Γ := normalizedSeedGale341 Z
+  let D := fun i => Fin (finrank ℂ (seedPairSpace343 m (ρ i)))
+  let bas := fun i : H ⊕ Fin c => Module.finBasis ℂ (seedPairSpace343 m (ρ i))
+  let B : (i : H ⊕ Fin c) → D i → Fin 11 × Fin b → ℂ := fun i j => (bas i j).val
+  obtain ⟨seed, hs, hae⟩ := same_gram_rational_word_arc605 ρ η m C h hMax hS hR hD
+  refine ⟨seed,hs,?_⟩
+  intro v hv
+  have hword : (pairValues B seed) * Γ.transpose=0 := by
+    rw [show pairValues B seed = C*Z from hs]
+    exact (descended_seed_gale341 Z C hS).1
+  have hf' : (fixedPairGale B Γ).mulVec (seed.col ())=0 := by
+    apply (gale_coeff_relation_iff350 B Γ (seed.col ())).mpr
+    exact hword
+  have hf : fixedPairGale B Γ * seed=0 := by
+    ext k u
+    cases u
+    exact congrFun hf' k
+  obtain ⟨z,hz⟩ := support_rows_in_gale_range294 B Γ seed
+    (normalized_seed_gale341 Z hS).2.1
+    (literal_max_implies_gale_max351 ρ m hMax hS bas) hf v hv
+  let g := asColumn133 z
+  have hg : ∀ j, (fun p => (fixedPairGale B Γ*g) (j,p) ())∈Support131 B seed := by
+    intro j
+    convert hv j using 1
+    funext p
+    exact congrFun hz (j,p)
+  obtain ⟨A,W,d,e,x,p,q,he,hd,hx,hq,hA,hW,hA1,hW1,hArc⟩ := hae g hg
+  refine ⟨g,W,d,e,x,hz,he,hd,hx,hW,?_,?_⟩
+  · rw [hW]
+    exact hW1
+  · intro t ht
+    obtain ⟨hd0,hd1,hxs,hys,hker,_hA,hWt,_⟩ := hArc t ht
+    exact ⟨hd0,hd1,hxs,hys,hker,hWt⟩
+#print axioms checked_eleven_actual_lift_arc
+end
+end RectangularH3.FortyEight.SmallWide
