@@ -849,3 +849,25 @@ quotient equality from the true lifted left equations.
 simple-extension derivation construction;
 `CoreFanPhysicalFracLift463` verifies fraction field localization.
 The general transcendence-field presentation is still separate.
+
+## Exact literal Jacobian gauge and radial restoration
+
+`CoreFanLiteralGaugeExcess470` accounts for exactly two pair-velocity
+scaling directions per original mark and relates the dimension of the
+projected left kernel to the actual Jacobian rank. Nonzero original
+coordinates follow from radial independence and the stated local
+radial-intersection hypothesis.
+`CoreFanLiteralRadialRestore471` extends pair velocities to a genuine
+left-kernel element whenever their third-coordinate sums lie in the
+original radial span, by choosing the compensations independently on
+each coordinate. Identification of the full projected kernel with the
+marked contact relation space is not claimed here.
+`CoreFanMarkedContactSlices472` identifies that marked contact
+relation with one explicit vanishing sum for each third coordinate.
+
+`CoreFanContactSubsetSymmetry465` proves equal-cardinality symmetry
+for the actual selected contact sums modulo the original radial span.
+`CoreFanTerminalFlag468` proves the selected terminal coefficient
+intersection zero on a generic open, under the exact slot budget
+`a*b ≤ r + k*(b−1)` and `k ≤ a`. These statements do not yet combine
+the whole weighted flag or close the item-4 range.
