@@ -1054,3 +1054,23 @@ plus native contact rank equals the deficit of the original radial
 space. `CoreFanFullActualBasicCharge518` reduces any proven concrete
 basic rank contribution on the original chart to the exact scalar
 inequality, without replacing its tensor span.
+
+## Actual selection transport and scalar bridge
+
+`CoreFanFoldedGenericWitness528` produces an actual selected polynomial
+rank from the fixed original chart given its generic width and local
+nullity. `CoreFanFoldedMarkedRankTransport524` then transports such
+a rank to every eligible selected set and outside test on a single
+generic open, using the actual relabel of the conormal and marks.
+`CoreFanFoldedActualBasicLower526` uses the projected rank conditions
+to get the basic lower estimate for the same native tensor, using
+the verified native outside span, not independent resampling.
+`CoreFanFullActualContactChargeSelectedLowComplete520` specializes
+the exact low-width full-support charge with the actual numerical
+selection and automatically supplies the common Jacobi, radial and
+local nullity guards in its stated range; full support and the low
+width branch itself are not assumed to cover all instances.
+`CoreFanScalarFeeFromCharges517` connects the two contact
+inequalities to the exact scalar fee. The separate movement budget
+and official integer-grid implication are not inferred from this
+interface.
