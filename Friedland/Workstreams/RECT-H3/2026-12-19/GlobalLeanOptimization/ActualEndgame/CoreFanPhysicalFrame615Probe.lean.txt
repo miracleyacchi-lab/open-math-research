@@ -1,0 +1,62 @@
+import CoreFanPhysicalNestedBase615
+import CoreFanVerticalQuotientFlag581
+namespace RectangularH3.FortyEight.SmallWide
+open Matrix LinearMap Module MvPolynomial
+noncomputable section
+set_option maxHeartbeats 150000 in
+theorem physical_outer_frame_range_scratch {a b c r E p : ℕ} {σ : Type*}
+    (inc : Arm293 a b c r → σ) (word : Fiber293 a b c → MvPolynomial σ ℂ) (x : σ → ℂ)
+    (M : (Fin a × Fin b → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (W : Submodule ℂ (Module.Dual ℂ (Fin a × Fin b → ℂ)))
+    (q : Module.Dual ℂ (Fin E → ℂ) ≃ₗ[ℂ] W)
+    (hq : ∀ l, (q l).val=M.dualMap l)
+    (F : Matrix (Fin E) (Fin p) ℂ)
+    (hRange :
+      let tr := (dotProductEquiv ℂ (Fin a × Fin b)).symm.toLinearMap.comp
+        (M.dualMap.comp (dotProductEquiv ℂ (Fin E)).toLinearMap)
+      range (tr.comp F.mulVecLin)=actualCoefficient460 inc word x ∅) :
+    let Z := (extendedContact308 inc word x).dualAnnihilator
+    let e := q.symm.trans (dotProductEquiv ℂ (Fin E)).symm
+    range F.mulVecLin = (Z.comap W.subtype).map e.toLinearMap := by
+  classical
+  dsimp only at hRange ⊢
+  let D := dotProductEquiv ℂ (Fin a × Fin b)
+  let Q := dotProductEquiv ℂ (Fin E)
+  let Z := (extendedContact308 inc word x).dualAnnihilator
+  let e := q.symm.trans Q.symm
+  let T := D.symm.toLinearMap.comp (M.dualMap.comp Q.toLinearMap)
+  have hT (v : Fin E → ℂ) : D (T v) = (e.symm v).val := by
+    change D (D.symm (M.dualMap (Q v))) = (q (Q v)).val
+    rw [LinearEquiv.apply_symm_apply,hq]
+  have hTi : Function.Injective T := by
+    intro v w hw
+    apply e.symm.injective
+    exact Subtype.ext ((hT v).symm.trans ((congrArg D hw).trans (hT w)))
+  have hK : actualCoefficient460 inc word x ∅ = Z.comap D.toLinearMap := by
+    ext v
+    constructor
+    · exact fun hv => hv.1
+    · intro hv
+      exact ⟨hv,(Submodule.mem_iInf _).2 fun i => (Finset.notMem_empty _ i.property).elim⟩
+  change range (T.comp F.mulVecLin) = actualCoefficient460 inc word x ∅ at hRange
+  rw [hK] at hRange
+  change range F.mulVecLin = (Z.comap W.subtype).map e.toLinearMap
+  ext v
+  constructor
+  · rintro ⟨u,rfl⟩
+    refine ⟨e.symm (F.mulVecLin u),?_,e.apply_symm_apply _⟩
+    have hv : T (F.mulVecLin u) ∈ Z.comap D.toLinearMap :=
+      hRange ▸ mem_range_self (T.comp F.mulVecLin) u
+    change (e.symm (F.mulVecLin u)).val∈Z
+    rw [← hT]
+    exact hv
+  · rintro ⟨l,hl,rfl⟩
+    have hv : T (e l) ∈ Z.comap D.toLinearMap := by
+      change D (T (e l)) ∈ Z
+      rw [hT,LinearEquiv.symm_apply_apply]
+      exact hl
+    obtain ⟨u,hu⟩ := show T (e l) ∈ range (T.comp F.mulVecLin) from hRange.symm ▸ hv
+    exact ⟨u,hTi hu⟩
+#print axioms physical_outer_frame_range_scratch
+end
+end RectangularH3.FortyEight.SmallWide
