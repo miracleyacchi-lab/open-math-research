@@ -88,3 +88,32 @@ kernel. It contains exactly the contact images and original radial
 directions used by the construction (`CoreFanLiteralContactSum302`).
 
 `CoreFanLiteralLowCommon306` was also independently checked in this checkpoint.
+
+## Next checked checkpoint
+
+**32 of 76 exact local rank gates** are now verified, including new
+receipts 21 and 31 from the third selector row. Supersedes the earlier
+30/76 snapshot above. This does not close that row or item 4.
+
+- `CoreFanRawWord307` builds an actual conormal word with all original
+  mark coordinates and free conormal coefficients in one polynomial
+  parameter space. On the nonzero Gram guard it annihilates the
+  literal three-arm marked Jacobian.
+- `CoreFanContactExtended308` reads the original bordered contact
+  operators on this enlarged source space and provides a polynomial
+  test for the actual contact sum including radial directions.
+- `CoreFanLiteralLowRelabel307` checks that literal mark relabeling
+  transports the contact preimage when the conormal word is invariant.
+  `CoreFanLowTransverseExtra308` supports dependent row sizes and extra
+  conormal coordinates, without treating the projected spaces as
+  independently sampled.
+- `CoreFanMotionJointRank306` and `CoreFanMotionJointArc307`
+  give one principal open controlling both ordinary border rank and
+  projected kernel rank, and pull that same guard back along a path.
+- `CoreFanReserveOpen305` shows the private frames for all reserved
+  rows are invertible on one principal open using the fixed literal
+  coordinates, with a common explicit identity-frame witness.
+
+The outstanding proof still needs to put the full record, the
+necessary contact bounds, and the reserve realization on the same
+defective family. No claim of an unconditional proof or submission.
