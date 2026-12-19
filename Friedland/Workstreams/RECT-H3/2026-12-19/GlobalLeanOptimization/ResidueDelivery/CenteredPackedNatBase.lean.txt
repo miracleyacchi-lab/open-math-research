@@ -1,0 +1,9 @@
+import CenteredReceiptNatCodec
+namespace RectangularH3.Centered.PackedNatCatalogue
+set_option maxRecDepth 12000
+set_option maxHeartbeats 4000000
+def good (r : Option (List IntervalReceipt)) (n w : Nat) : Bool :=
+  match r with
+  | none => false
+  | some rows => decide (rows.length=n ∧ (rows.map (fun r => r.windows.length)).sum=w) && rows.all IntervalReceipt.accept
+end RectangularH3.Centered.PackedNatCatalogue
