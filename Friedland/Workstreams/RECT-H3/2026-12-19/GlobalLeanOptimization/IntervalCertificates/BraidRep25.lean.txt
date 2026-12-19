@@ -1,0 +1,105 @@
+import BraidValidity
+import Mathlib.Data.Fintype.BigOperators
+open scoped Topology BigOperators
+
+namespace BraidRep25Audit
+open RectangularH3.Packet BraidConcreteAudit BraidValidityAudit
+
+/-- Pin the first representative to the paper formula, not a synthetic rank. -/
+abbrev Owners := Fin 25
+def R : ℕ := (25*100*185+(25+100-2+185)-1)/(25+100-2+185)
+def slack : ℕ := R*(25+100-2+185)-25*100*185
+def nxt (i : Owners) (t : ℕ) : Owners := ⟨(i.val+t)%25,Nat.mod_lt _ (by decide)⟩
+def M (i : Owners) : ℕ := ((i.val+1)*R)/25 - (i.val*R)/25
+def K (g : Owners) : ℕ := 100-M g
+def d (i : Owners) : ℕ := M i - K (nxt i 1)
+def ell (g : Owners) : ℕ := 185-M g-M (nxt g 24)
+def ext (g : Owners) : ℕ := R-M g-M (nxt g 24)
+def sg (g : Owners) : ℕ := ((g.val+1)*slack)/25 - (g.val*slack)/25
+def Z (g : Owners) : ℤ := (K g : ℤ)*(ell g)-(ext g)+(sg g)
+def diff (i : Owners) : ℤ := (M i : ℤ)*(d i)-Z (nxt i 2)
+def potential (i : Owners) : ℤ := ((List.range i.val).map
+  (fun j => diff (nxt 0 (j+1)))).sum
+def supply (i : Owners) : ℕ := Int.toNat (potential i+330)
+def q (i : Owners) : ℕ := supply i / d i
+def rem (i : Owners) : ℕ := supply i % d i
+def parity (i : Owners) : ℕ := (d i-rem i)%2
+def p (i : Owners) : ℕ := M i-q i-1-parity i
+def pri (g : Owners) : Owners := nxt g 23
+def sec (g : Owners) : Owners := nxt g 22
+
+def primDemand (i : Owners) : ℕ := d i-rem i+parity i
+
+/-- Group indices 0..5 here represent paper 1..6, hence min with no truncation. -/
+def colored (mask u v : ℕ) : Bool := u != v && mask.testBit (min u v)
+def coloredLoad (mask v : ℕ) : ℕ := (List.range 6).countP (fun u => colored mask u v)
+def totalLoad (mask : ℕ) : ℕ := ((List.range 6).map (coloredLoad mask)).sum
+def chosen (i : Owners) : ℕ :=
+    ((List.range 32).find? (fun m => totalLoad m == primDemand i)).getD 0
+
+def batchSize (g : Owners) : ℕ := q (pri g)+1-6+p (sec g)
+def coreStart (g : Owners) : ℕ := q (sec g)+4
+def corner (g : Owners) : ℕ := ell g-coreStart g
+
+def secondaryDerivatives (g : Owners) (slot : ℕ) : ℕ :=
+  if 1≤slot ∧ slot≤6 then d (sec g)-coloredLoad (chosen (sec g)) (slot-1)
+  else d (sec g)
+
+def overlayLoad (g : Owners) (slot : ℕ) : ℕ :=
+  if 1≤slot ∧ slot≤6 then 1+coloredLoad (chosen (pri g)) (slot-1) else 0
+
+def satelliteLoad (g : Owners) (slot : ℕ) : ℕ :=
+  1 + secondaryDerivatives g slot + overlayLoad g slot
+
+def parityLoad (g : Owners) : ℕ := parity (pri g)*d (pri g)+parity (sec g)*2
+
+def occupiedLoad (g : Owners) : ℕ :=
+  ((List.range (q (sec g)+1)).map (satelliteLoad g)).sum +
+  parityLoad g + batchSize g + p (pri g)*(d (pri g)+1)
+
+def foreignLabels (g : Owners) : ℕ := ext g-M (pri g)-M (sec g)
+
+theorem pin : R=1502 ∧ slack=116 := by decide
+theorem rosterCount : (∑ i : Owners, M i)=R := by decide
+theorem receiverAccounting :
+    ∀ g : Owners, (M (pri g) : ℤ)*(d (pri g))-(supply (pri g))+
+      (supply (sec g))=Z g := by decide
+theorem certified_braided_group_table :
+    ∀ i : Owners, 60≤M i ∧ M i≤61 ∧ 39≤K i ∧ K i≤40 ∧ 20≤d i ∧ d i≤21 ∧
+      6≤q i ∧ q i≤16 ∧ p i+parity i+1+q i=M i ∧
+      43≤p i ∧ d i+1≤p i ∧ totalLoad (chosen i)=primDemand i ∧
+      ((q i+1)*d i-primDemand i+parity i)=supply i := by decide
+theorem certified_receiving_slots :
+    ∀ g : Owners, (∀ z : Fin 17, z.val≤q (sec g) → satelliteLoad g z.val≤K g) ∧
+      parityLoad g≤K g ∧ K g<batchSize g ∧ batchSize g≤2*K g ∧
+      45≤corner g ∧ p (pri g)≤corner g ∧ d (pri g)+1≤K g ∧
+      occupiedLoad g≤K g*ell g ∧
+      occupiedLoad g+foreignLabels g=K g*ell g+sg g ∧
+      K g*ell g-occupiedLoad g≤foreignLabels g := by decide
+
+noncomputable def roster : (Σ i : Owners, Fin (M i)) ≃ Fin R :=
+  Fintype.equivOfCardEq (by simpa [Fintype.card_sigma] using rosterCount)
+
+noncomputable def localKind (i : Owners) (j : Fin (M i)) : Kind 25 := by
+  let k := j.val
+  exact if k < p i then .core ((k+1 : ℕ) : ℂ)
+    else if k < p i+parity i then .parity
+    else if k = p i+parity i then .near
+    else
+      let h := k-(p i+parity i+1)
+      if h<6 then .groupedFar 1 6 (h+1)
+        (if (chosen i).testBit h then Pi.single (nxt i 2) 1 else Pi.single (nxt i 3) 1)
+      else .flatFar (((h-6+2) : ℕ) : ℂ)
+
+/-- These schedule parameters are not re-chosen per receiving projection. -/
+noncomputable def schedule (j : Fin R) : Kind 25 :=
+  localKind (roster.symm j).1 (roster.symm j).2
+
+noncomputable def primaryColor (j : Fin R) : Coords 25 := Pi.single (nxt (roster.symm j).1 2) 1
+noncomputable def secondaryColor (j : Fin R) : Coords 25 := Pi.single (nxt (roster.symm j).1 3) 1
+noncomputable def center (j : Fin R) : ℂ := ((roster.symm j).1.val+1 : ℕ)
+
+#print axioms rosterCount
+#print axioms certified_braided_group_table
+#print axioms certified_receiving_slots
+end BraidRep25Audit
