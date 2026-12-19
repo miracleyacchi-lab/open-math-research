@@ -1,0 +1,158 @@
+import CenteredHistogramLabels
+import Lean.Elab.Tactic.Omega
+
+namespace RectangularH3.Centered.Histogram
+
+def overlapCheck (A B : Nat → Nat) (K shift : Nat) : Nat → Nat → Nat → Bool
+  | 0, _, len => len == 0
+  | fuel+1, lo, len =>
+    if len = 0 then true else
+    if A (lo+len-1) + B (shift+lo) ≤ K then true else
+    if len = 1 then false else
+      overlapCheck A B K shift fuel lo (len/2) &&
+      overlapCheck A B K shift fuel (lo+len/2) (len-len/2)
+
+theorem overlapCheck_sound (A B : Nat → Nat) (K shift ma mb : Nat)
+    (ha : ∀ i j, i ≤ j → j < ma → A i ≤ A j)
+    (hb : ∀ i j, i ≤ j → j < mb → B j ≤ B i)
+    (fuel lo len : Nat) (hA : lo + len ≤ ma) (hB : shift + lo + len ≤ mb)
+    (ok : overlapCheck A B K shift fuel lo len = true) :
+    ∀ j, lo ≤ j → j < lo+len → A j + B (shift+j) ≤ K := by
+  induction fuel generalizing lo len with
+  | zero =>
+    have hlen : len = 0 := by simpa only [overlapCheck, beq_iff_eq] using ok
+    intro j hj hj'
+    omega
+  | succ fuel ih =>
+    intro j hj hj'
+    rw [overlapCheck] at ok
+    by_cases h0 : len = 0
+    · omega
+    simp only [if_neg h0] at ok
+    by_cases hp : A (lo+len-1) + B (shift+lo) ≤ K
+    · exact (Nat.add_le_add (ha _ _ (by omega) (by omega))
+        (hb _ _ (by omega) (by omega))).trans hp
+    simp only [if_neg hp] at ok
+    by_cases h1 : len = 1
+    · simp [h1] at ok
+    simp only [if_neg h1, Bool.and_eq_true] at ok
+    by_cases hl : j < lo + len/2
+    · exact ih lo (len/2) (by omega) (by omega) ok.1 j hj hl
+    · exact ih (lo+len/2) (len-len/2) (by omega) (by omega) ok.2 j (by omega) (by omega)
+
+def finGet {m : Nat} (w : Fin m → Nat) (i : Nat) : Nat :=
+  if h : i < m then w ⟨i,h⟩ else 0
+
+theorem finGet_mono {m : Nat} (w : Fin m → Nat) (hw : Monotone w) :
+    ∀ i j, i ≤ j → j < m → finGet w i ≤ finGet w j := by
+  intro i j hij hj
+  have hi := Nat.lt_of_le_of_lt hij hj
+  simpa only [finGet, dif_pos hi, dif_pos hj] using
+    (hw (show (⟨i,hi⟩ : Fin m) ≤ ⟨j,hj⟩ from hij))
+
+theorem finGet_anti {m : Nat} (w : Fin m → Nat) (hw : Antitone w) :
+    ∀ i j, i ≤ j → j < m → finGet w j ≤ finGet w i := by
+  intro i j hij hj
+  have hi := Nat.lt_of_le_of_lt hij hj
+  simpa only [finGet, dif_pos hi, dif_pos hj] using
+    (hw (show (⟨i,hi⟩ : Fin m) ≤ ⟨j,hj⟩ from hij))
+
+def tailEmb {m e : Nat} (hm : m ≤ e) : Fin m ↪ Fin e where
+  toFun i := ⟨e-m+i.val, by have := i.isLt; omega⟩
+  inj' i j h := Fin.ext (by have := congrArg Fin.val h; simp at this; exact this)
+
+theorem padded_tail {m e : Nat} (hm : m≤e) (w : Fin m → Nat)
+    (p : Equiv.Perm (Fin m)) (j : Fin e) :
+    padded (p.symm.toEmbedding.trans (tailEmb hm)) w j =
+      if e-m ≤ j.val then finGet (w ∘ p) (j.val-(e-m)) else 0 := by
+  by_cases hj : e-m ≤ j.val
+  · have h : j.val-(e-m) < m := by have := j.isLt; omega
+    let i : Fin m := ⟨j.val-(e-m),h⟩
+    have hhit : (p.symm.toEmbedding.trans (tailEmb hm)) (p i) = j := by
+      apply Fin.ext
+      change e-m+(p.symm (p i)).val = j.val
+      rw [p.symm_apply_apply]
+      dsimp [i]
+      omega
+    calc
+      _ = w (p i) := by rw [← hhit,padded_hit]
+      _ = _ := by simp only [if_pos hj, finGet, dif_pos h, Function.comp_apply]; rfl
+  · rw [if_neg hj]
+    apply padded_miss
+    intro i hi
+    have h := congrArg Fin.val hi
+    change e-m+(p.symm i).val = j.val at h
+    omega
+
+theorem padded_head {n e : Nat} (hn : n≤e) (z : Fin n → Nat)
+    (q : Equiv.Perm (Fin n)) (j : Fin e) :
+    padded (q.symm.toEmbedding.trans (Fin.castLEEmb hn)) z j =
+      finGet (z ∘ q) j.val := by
+  by_cases hj : j.val < n
+  · let i : Fin n := ⟨j.val,hj⟩
+    have hhit : (q.symm.toEmbedding.trans (Fin.castLEEmb hn)) (q i) = j := by
+      apply Fin.ext
+      change (q.symm (q i)).val = j.val
+      rw [q.symm_apply_apply]
+    calc
+      _ = z (q i) := by rw [← hhit,padded_hit]
+      _ = _ := by simp only [finGet,dif_pos hj]; rfl
+  · rw [finGet,dif_neg hj]
+    apply padded_miss
+    intro i hi
+    have h := congrArg Fin.val hi
+    change (q.symm i).val = j.val at h
+    have := (q.symm i).isLt
+    omega
+
+theorem paddedCount_of_pointwise {m n e K : Nat}
+    (P : Fin m ↪ Fin e) (Q : Fin n ↪ Fin e) (w : Fin m → Nat) (z : Fin n → Nat)
+    (cap : ∀ j, padded P w j + padded Q z j ≤ K) :
+    ∀ t ≤ K+1, paddedCount e w t + paddedCount e z (K+1-t) ≤ e := by
+  intro t ht
+  have hdis : Disjoint (above (padded P w) t) (above (padded Q z) (K+1-t)) := by
+    rw [Finset.disjoint_left]
+    intro j hj hk
+    have hw := mem_above.mp hj
+    have hz := mem_above.mp hk
+    have hc := cap j
+    omega
+  have hu := Finset.card_le_card (Finset.subset_univ
+    (above (padded P w) t ∪ above (padded Q z) (K+1-t)))
+  rwa [Finset.card_union_of_disjoint hdis, padded_count, padded_count,
+    Finset.card_univ, Fintype.card_fin] at hu
+
+theorem paddedCount_of_overlapCheck {m n e K fuel : Nat}
+    (w : Fin m → Nat) (z : Fin n → Nat)
+    (p : Equiv.Perm (Fin m)) (q : Equiv.Perm (Fin n))
+    (hm : m≤e) (hn : n≤e)
+    (ha : Monotone (w ∘ p)) (hb : Antitone (z ∘ q))
+    (hw : ∀ i, w i≤K) (hz : ∀ i, z i≤K)
+    (ok : overlapCheck (finGet (w ∘ p)) (finGet (z ∘ q)) K (e-m)
+      fuel 0 (n-(e-m)) = true) :
+    ∀ t ≤ K+1, paddedCount e w t + paddedCount e z (K+1-t) ≤ e := by
+  apply paddedCount_of_pointwise
+    (p.symm.toEmbedding.trans (tailEmb hm))
+    (q.symm.toEmbedding.trans (Fin.castLEEmb hn))
+  intro j
+  rw [padded_tail,padded_head]
+  by_cases hj : e-m ≤ j.val
+  · rw [if_pos hj]
+    by_cases h' : j.val < n
+    · have hA : 0 + (n-(e-m)) ≤ m := by omega
+      have hB : e-m + 0 + (n-(e-m)) ≤ n := by omega
+      have h := overlapCheck_sound _ _ K (e-m) m n
+        (finGet_mono _ ha) (finGet_anti _ hb) fuel 0 (n-(e-m)) hA hB ok
+        (j.val-(e-m)) (by omega) (by omega)
+      rwa [show e-m+(j.val-(e-m)) = j.val by omega] at h
+    · have hlt : j.val-(e-m) < m := by have := j.isLt; omega
+      simpa only [finGet,dif_neg h',dif_pos hlt, Nat.add_zero,Function.comp_apply]
+        using hw (p ⟨j.val-(e-m),hlt⟩)
+  · rw [if_neg hj, Nat.zero_add]
+    by_cases h' : j.val < n
+    · simpa only [finGet,dif_pos h',Function.comp_apply] using hz (q ⟨j.val,h'⟩)
+    · simp [finGet,h']
+
+#print axioms overlapCheck_sound
+#print axioms paddedCount_of_overlapCheck
+end RectangularH3.Centered.Histogram
