@@ -1,0 +1,195 @@
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.LinearAlgebra.Matrix.Polynomial
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.Tactic.Ring
+
+
+namespace RectangularH3.ElevenCore
+
+open scoped BigOperators
+
+variable {Y V : Type*} [AddCommGroup Y] [Module ℂ Y]
+  [AddCommGroup V] [Module ℂ V]
+
+def fourRowSum (F : Fin 4 → Y →ₗ[ℂ] V) :
+    (Fin 4 → Y) →ₗ[ℂ] V :=
+  ∑ i, (F i).comp (LinearMap.proj i)
+
+theorem fourRowSum_range (F : Fin 4 → Y →ₗ[ℂ] V) :
+    (fourRowSum F).range = ⨆ i, (F i).range := by
+  classical
+  apply le_antisymm
+  · rintro v ⟨y,rfl⟩
+    change (∑ i, (F i).comp (LinearMap.proj i)) y ∈ _
+    rw [LinearMap.sum_apply]
+    exact Submodule.sum_mem _ fun i _ =>
+      (le_iSup (fun i => (F i).range) i) ⟨y i,rfl⟩
+  · apply iSup_le
+    intro i
+    rintro v ⟨y,rfl⟩
+    refine ⟨Pi.single i y,?_⟩
+    simp [fourRowSum, LinearMap.sum_apply, LinearMap.comp_apply,
+      Pi.single_apply, apply_ite, Finset.sum_ite_eq']
+
+theorem fourRowSum_surjective (F : Fin 4 → Y →ₗ[ℂ] V)
+    (h : (⨆ i, (F i).range) = ⊤) :
+    Function.Surjective (fourRowSum F) := by
+  rw [← LinearMap.range_eq_top, fourRowSum_range, h]
+
+/-- The exact lifting operator in ELEVEN section 2. Its coefficient
+of lambda is the surjective four-row sum. -/
+theorem four_lifting_operator (F : Fin 4 → Y →ₗ[ℂ] V)
+    (G : Y →ₗ[ℂ] V) (lam : ℂ) :
+    fourRowSum (fun i => G + lam • F i) =
+      fourRowSum (fun _ => G) + lam • fourRowSum F := by
+  ext y
+  simp [fourRowSum, LinearMap.sum_apply, LinearMap.comp_apply,
+    Finset.sum_add_distrib, Finset.smul_sum]
+
+#print axioms fourRowSum_surjective
+#print axioms four_lifting_operator
+end RectangularH3.ElevenCore
+
+
+namespace RectangularH3.ElevenCore
+
+open Polynomial
+
+theorem lifting_pencil_nonzero
+    {J : Type*} [Fintype J] [DecidableEq J]
+    (A B : Matrix J J ℂ) (ha : A.det ≠ 0) :
+    ((X : ℂ[X]) • A.map C + B.map C).det ≠ 0 := by
+  intro h
+  have hc := Polynomial.coeff_det_X_add_C_card A B
+  rw [h, Polynomial.coeff_zero] at hc
+  exact ha hc.symm
+
+theorem lifting_pencil_eval
+    {J : Type*} [Fintype J] [DecidableEq J]
+    (A B : Matrix J J ℂ) (z : ℂ) :
+    (((X : ℂ[X]) • A.map C + B.map C).det).eval z = (z • A + B).det := by
+  change (Polynomial.evalRingHom z) (((X : ℂ[X]) • A.map C + B.map C).det) = _
+  rw [RingHom.map_det, RingHom.mapMatrix_apply]
+  congr 1
+  ext i j
+  simp [Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply]
+  exact mul_comm _ _
+
+theorem lifting_pencil_finite_bad
+    {J : Type*} [Fintype J] [DecidableEq J]
+    (A B : Matrix J J ℂ) (ha : A.det ≠ 0) :
+    ∃ bad : Finset ℂ, ∀ z ∉ bad, (z • A + B).det ≠ 0 := by
+  classical
+  let p := ((X : ℂ[X]) • A.map C + B.map C).det
+  have hp : p ≠ 0 := lifting_pencil_nonzero A B ha
+  refine ⟨p.roots.toFinset, ?_⟩
+  intro z hz hzero
+  apply hz
+  apply Multiset.mem_toFinset.mpr
+  apply (Polynomial.mem_roots hp).mpr
+  change (((X : ℂ[X]) • A.map C + B.map C).det).eval z = 0
+  rw [lifting_pencil_eval, hzero]
+
+#print axioms lifting_pencil_finite_bad
+end RectangularH3.ElevenCore
+
+
+namespace RectangularH3.ElevenCore
+
+variable {Y V : Type*} [AddCommGroup Y] [Module ℂ Y]
+  [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+
+theorem lifting_surjective_of_section
+    (A B : Y →ₗ[ℂ] V) (R : V →ₗ[ℂ] Y)
+    (hR : A.comp R = LinearMap.id) :
+    ∃ bad : Finset ℂ, ∀ z ∉ bad,
+      Function.Surjective (z • A + B) := by
+  classical
+  let e := Module.finBasis ℂ V
+  let C := LinearMap.toMatrix e e (B.comp R)
+  obtain ⟨bad,hbad⟩ := lifting_pencil_finite_bad
+    (1 : Matrix (Fin (Module.finrank ℂ V)) (Fin (Module.finrank ℂ V)) ℂ)
+    C (by simp)
+  refine ⟨bad,?_⟩
+  intro z hz
+  let H := (z • A + B).comp R
+  have hH : H = z • LinearMap.id + B.comp R := by
+    simp [H, LinearMap.add_comp, LinearMap.smul_comp,hR]
+  have hm : LinearMap.toMatrix e e H = z • 1 + C := by
+    rw [hH]
+    simp [C]
+  have hd : LinearMap.det H ≠ 0 := by
+    rw [← LinearMap.det_toMatrix e,hm]
+    exact hbad z hz
+  have hi : Function.Injective H :=
+    by
+      apply LinearMap.ker_eq_bot.mp
+      by_contra hn
+      exact hd (LinearMap.det_eq_zero_iff_ker_ne_bot.mpr hn)
+  have hs : Function.Surjective H :=
+    (LinearMap.injective_iff_surjective).mp hi
+  intro v
+  obtain ⟨w,hw⟩ := hs v
+  exact ⟨R w,hw⟩
+
+theorem four_slot_lifting_generic
+    (F : Fin 4 → Y →ₗ[ℂ] V) (G : Y →ₗ[ℂ] V)
+    (h : (⨆ i, (F i).range) = ⊤) :
+    ∃ bad : Finset ℂ, ∀ z ∉ bad,
+      Function.Surjective (fourRowSum (fun i => G + z • F i)) := by
+  obtain ⟨R,hR⟩ := (fourRowSum F).exists_rightInverse_of_surjective
+    (LinearMap.range_eq_top.mpr (fourRowSum_surjective F h))
+  obtain ⟨bad,hbad⟩ := lifting_surjective_of_section
+    (fourRowSum F) (fourRowSum (fun _ => G)) R hR
+  refine ⟨bad,?_⟩
+  intro z hz
+  rw [four_lifting_operator,add_comm]
+  exact hbad z hz
+
+#print axioms four_slot_lifting_generic
+end RectangularH3.ElevenCore
+
+
+namespace RectangularH3.ElevenCore
+
+variable {Y V : Type*} [AddCommGroup Y] [Module ℂ Y]
+  [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+
+/-- The common parameter and simultaneous prescription in SECOND §3.2,
+with the four slots of ELEVEN §2. Slot independence is a separate
+open condition, not asserted by this theorem. -/
+theorem eleven_joint_lifting
+    (F : Fin 4 → Y →ₗ[ℂ] V)
+    (G : Fin 47 → Y →ₗ[ℂ] V)
+    (h : (⨆ i, (F i).range) = ⊤) :
+    ∃ lam : ℂ, lam ≠ 0 ∧
+      Function.Surjective (fun v : Fin 47 → Fin 4 → Y =>
+        fun j => fourRowSum (fun i => G j + lam • F i) (v j)) := by
+  classical
+  choose bad hbad using fun j : Fin 47 => four_slot_lifting_generic F (G j) h
+  let S : Finset ℂ := insert 0 (Finset.univ.biUnion bad)
+  obtain ⟨lam,hlam⟩ := Infinite.exists_notMem_finset S
+  have hn : lam ≠ 0 := by
+    intro he
+    apply hlam
+    simp [S,he]
+  refine ⟨lam,hn,?_⟩
+  intro c
+  have hh (j : Fin 47) : lam ∉ bad j := by
+    intro hj
+    apply hlam
+    apply Finset.mem_insert_of_mem
+    exact Finset.mem_biUnion.mpr ⟨j,Finset.mem_univ _,hj⟩
+  choose v hv using fun j : Fin 47 => hbad j lam (hh j) (c j)
+  exact ⟨v,funext hv⟩
+
+end RectangularH3.ElevenCore
+
+
+namespace RectangularH3.ElevenCore
+
+open Module
+
+end RectangularH3.ElevenCore
