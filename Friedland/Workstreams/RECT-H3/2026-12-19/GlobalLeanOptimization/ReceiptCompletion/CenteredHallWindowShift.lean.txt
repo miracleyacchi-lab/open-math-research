@@ -1,0 +1,39 @@
+import CenteredHallIntervalTransport
+import Mathlib.Data.Finset.Max
+open scoped BigOperators
+namespace RectangularH3.Centered
+
+/-- All truncated Hall-window endpoint comparisons supply one integer
+registration shift, independent of sender and recipient. -/
+theorem hall_shift {ι : Type*} [Fintype ι] [Nonempty ι]
+    (lo hi : ι → ℤ) (h : ∀ i j, lo i ≤ hi j) :
+    ∃ k : ℤ, (∀ i, lo i ≤ k) ∧ ∀ i, k ≤ hi i := by
+  classical
+  let S := Finset.univ.image lo
+  have hS : S.Nonempty := Finset.Nonempty.image Finset.univ_nonempty _
+  refine ⟨S.max' hS, fun i => Finset.le_max' S (lo i) (Finset.mem_image_of_mem lo (Finset.mem_univ _)), ?_⟩
+  intro j
+  apply Finset.max'_le
+  intro m hm
+  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hm
+  exact h i j
+
+theorem hallOverlap_comm (l h x y : ℤ) :
+    hallOverlap l h x y = hallOverlap x y l h := by
+  unfold hallOverlap
+  rw [min_comm h y, max_comm l x]
+
+/-- A local rowwise assignment, with no demand duplicated. The second
+marginal is the same theorem applied to the transposed overlap. -/
+theorem hall_row_sum_from_shift (S : ℕ → ℤ) (hS : Monotone S)
+    {di dj k : ℤ} (hD : di ≤ dj) (left width : ℕ)
+    (hl : S left-di ≤ k) (hr : k ≤ S (left+width)-dj) :
+    (∑ z ∈ Finset.range width,
+      hallOverlap (di+k) (dj+k) (S (left+z)) (S (left+z+1))) = dj-di := by
+  rw [hallOverlap_sum_cover S hS (show di+k ≤ dj+k by omega)
+    left width (by omega) (by omega)]
+  omega
+
+#print axioms hall_shift
+#print axioms hall_row_sum_from_shift
+end RectangularH3.Centered
