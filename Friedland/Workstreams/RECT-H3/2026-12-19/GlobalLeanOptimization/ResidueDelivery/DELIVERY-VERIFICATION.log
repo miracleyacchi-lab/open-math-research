@@ -1,0 +1,169 @@
+Pinned source d367950139538e540e52769a5f49dd9bf3ef0db7 · leanprover/lean4:v4.33.1 · strict + independent unless explicitly marked. Times exclude global lock wait.
+== CenteredIntervalCertificates ==
+59799349c27dec9507ae6615007c3dfd23efb86ab0e4cd22b8a3892cffeb0e47  CenteredIntervalCertificates.lean
+wall=2.335 peakKiB=1849060 exit=0
+wall=2.330 peakKiB=1547824 exit=0
+'RectangularH3.Centered.IntervalReceipt.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredReceiptCodec ==
+0e74f4966750530cddb29d899bf5728813bdfa1f10d39d7382c6ab4af0055f90  CenteredReceiptCodec.lean
+wall=1.436 peakKiB=1803072 exit=0
+wall=2.097 peakKiB=1538308 exit=0
+== CenteredReceiptNatCodec ==
+c9831fef4beea2037e4dd2edf83784b3cb718104e3dca6541c30aed9340a124a  CenteredReceiptNatCodec.lean
+wall=1.800 peakKiB=1809056 exit=0
+wall=2.352 peakKiB=1542436 exit=0
+== CenteredResidueCells ==
+29175858f3445289fdd2a9198d39d071e4bc2fa848b157d438fb2c40b5ae6d77  CenteredResidueCells.lean
+wall=2.479 peakKiB=1758988 exit=0
+wall=2.506 peakKiB=1470968 exit=0
+'RectangularH3.Centered.ResidueGridAudit.gridCell_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.ResidueGridAudit.target_of_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.ResidueGridAudit.rawKey_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.ResidueGridAudit.phaseTarget_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.ResidueGridAudit.cuts_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredResidueDeliveryLink ==
+dae654e781c46ed7da2a6245bb50d5e6b831520b32cbb89b20d64342bd8221fc  CenteredResidueDeliveryLink.lean
+wall=1.924 peakKiB=1827924 exit=0
+wall=2.345 peakKiB=1549772 exit=0
+'RectangularH3.Centered.ResidueGridAudit.phase_target_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredResidueDeliveryBridge ==
+b79c3082c91d0ecfa6ddb187a8e757ad09cee94a1c8715ac7a075f7bfdec2d7d  CenteredResidueDeliveryBridge.lean
+wall=1.726 peakKiB=1656184 exit=0
+wall=2.144 peakKiB=1383052 exit=0
+'RectangularH3.Centered.ResidueDeliveryBridge.signed_difference_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.ResidueDeliveryBridge.adjacent_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.ResidueDeliveryBridge.delivered_target_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== CenteredResidueDeliveryPrefix ==
+5841df8734d497fb98fb6ba30cd5ab679c45ee889b2ab2004181d3eefe28c1f5  CenteredResidueDeliveryPrefix.lean
+wall=4.252 peakKiB=1805568 exit=0
+wall=2.492 peakKiB=1529944 exit=0
+'RectangularH3.Centered.ResidueDeliveryPrefix.primitivePrefix_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.ResidueDeliveryPrefix.residue_of_primitivePrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== CenteredDivisibleIntervalEndpoint ==
+bee8addf43a91ce4b7d14b7e72a01e68ca35e9b2a3676275e4e30b9840da6c66  CenteredDivisibleIntervalEndpoint.lean
+wall=4.030 peakKiB=3163244 exit=0
+wall=3.080 peakKiB=2730348 exit=0
+'RectangularH3.Centered.floor_eq_iff_unshifted_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.floor_eq_iff_shifted_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.floor_eq_iff_clipped_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.expected_sub_dvd_either_iff' depends on axioms: [propext]
+'RectangularH3.Centered.sub_ceilDiv_is_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.grid_of_divisible_clipped_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredCapacityGate ==
+cc3bc57730e98ef92bab4505c2ab71cdb25472fbc12e8a2abc64bd298301d3a7  CenteredCapacityGate.lean
+wall=5.816 peakKiB=1663492 exit=0
+wall=2.941 peakKiB=1416540 exit=0
+'RectangularH3.Centered.Histogram.paddedCount_of_capacityByBounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ProjectiveActualRecordTransport ==
+b7303525c415a532d0146ca534a5a392c006d97b3d78d4ca93f15b84e2f3ff3d  ProjectiveActualRecordTransport.lean
+wall=9.905 peakKiB=2871612 exit=0
+wall=3.360 peakKiB=2511432 exit=0
+'RectangularH3.Projective.normalized_record_same_point_transport143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.normalized_record_onto_of_retained_same_point143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ElevenIndexedCoreBlocks ==
+d1f20000a357f570b0a78f5220b3e9082f6b7f7836ddce32e0d341b07537f59f  ElevenIndexedCoreBlocks.lean
+wall=6.396 peakKiB=3056464 exit=0
+wall=3.434 peakKiB=2630204 exit=0
+== ElevenCoreAxisReadback ==
+a1154421c0091fdc7feeacafafdf119bed95187b7c874b340cb38d6a8c1835cc  ElevenCoreAxisReadback.lean
+wall=4.805 peakKiB=3045940 exit=0
+wall=2.794 peakKiB=2630576 exit=0
+== ElevenCoreFirstFour ==
+26aac7fb87e35499bf533227a654637b3aac2476fffccbb2a1b39666c78ff276  ElevenCoreFirstFour.lean
+wall=3.322 peakKiB=2549612 exit=0
+wall=2.482 peakKiB=2221216 exit=0
+== ElevenGraphScalarJoin ==
+6d155071befa2c39431e8c41a8232b1ef79e7728c386f12cfb7b9cc2ae345b36  ElevenGraphScalarJoin.lean
+wall=2.447 peakKiB=2620404 exit=0
+wall=2.775 peakKiB=2283728 exit=0
+== U35Final ==
+1a9fb37a95b61ec96b2f221431cea3536f9aa64620affea965e0aba9cbac069a  U35Final.lean
+wall=7.431 peakKiB=3206548 exit=0
+wall=3.124 peakKiB=2800584 exit=0
+'RectangularH3.SplitBatch27.Upper35.grid13to24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.SplitBatch27.Upper35.smallUpper35' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Divisible-overlap exact integer audit; counts are not Lean counts ==
+full branches {'positive': 259730, 'hall': 4495, 'paired': 28335}
+positive [7504, 3448, 236] 11188
+hall [123, 62, 10] 195
+paired [823, 322, 17] 1162
+formats 12545 nonempty plateau pieces 12545 max plateau length 1
+interval row SHA256 531b27f4e15c536e0ad572967fda29047b4c50fbaca5a7e590b0461dbe55d319
+triples SHA256 6b7f858a8ec3e84cf5d025adea9011e6e7485b341b47ab1acda71df81c0e31f6
+== BRAID macro proof ==
+wall=2.384 peakKiB=2315984 exit=0
+wall=2.362 peakKiB=1987996 exit=0
+'BraidBlockCertAudit.nat_lu_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidBlockCertAudit.det_schur_no_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Attempted whole-module comparisons under existing Lean memory limit ==
+wall=20.867 peakKiB=3432380 exit=-6
+wall=49.687 peakKiB=3434324 exit=-6
+These monolithic jobs did not complete. A capacity-only measurement is not an end-to-end comparison.
+== BRAID actual first 48 ==
+BraidRep96Data
+wall=2.190 peakKiB=2308192 exit=0
+independent result not captured
+BraidRep96P
+wall=18.909 peakKiB=3241312 exit=0
+wall=54.973 peakKiB=3192076 exit=0
+BraidRep96S
+wall=20.507 peakKiB=3383888 exit=0
+independent result not captured
+== CENTERED packed chunks, snapshot ==
+CenteredPackedNatPart00.strict
+wall=8.847 peakKiB=1966568 exit=0
+wall=4.740 peakKiB=1595052 exit=0
+CenteredPackedNatPart01.strict
+wall=2.787 peakKiB=1956296 exit=0
+wall=3.845 peakKiB=1586828 exit=0
+== Narrow staged tail ==
+START MidAllMaskDoneNext 14:26:26
+PASS MidAllMaskDoneNext
+START MidAllMaskData13_33_81 14:27:54
+PASS MidAllMaskData13_33_81
+START MidAllMaskData14_38_93 14:28:42
+PASS MidAllMaskData14_38_93
+START MidAllMaskData14_39_75 14:29:39
+PASS MidAllMaskData14_39_75
+START MidAllMaskData15_51_116 14:30:50
+PASS MidAllMaskData15_51_116
+START MidAllMaskData15_51_118 14:33:04
+PASS MidAllMaskData15_51_118
+== Endpoint check ==
+wall=3.422 peakKiB=1801724 exit=0
+wall=2.297 peakKiB=1529792 exit=0
+'RectangularH3.Centered.ResidueGridAudit.phase_target_of_endpoint_check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== Proofs of periodic slack and surjective residue orbit ==
+CenteredSlackWrap
+wall=2.244 peakKiB=1624216 exit=0
+wall=2.573 peakKiB=1367488 exit=0
+'RectangularH3.Centered.SlackWrapAudit.slack_wrap' depends on axioms: [propext]
+CenteredResidueOrbit
+wall=1.475 peakKiB=1655440 exit=0
+wall=2.255 peakKiB=1389072 exit=0
+'RectangularH3.Centered.ResidueOrbitAudit.phase_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+== single raw receiver on stride mask: still exceeds cap during the proof kernel ==
+wall=15.555 peakKiB=3459240 exit=1
+/tmp/h3-conn/src/CenteredFullStrideChunk00.lean:5:50: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
