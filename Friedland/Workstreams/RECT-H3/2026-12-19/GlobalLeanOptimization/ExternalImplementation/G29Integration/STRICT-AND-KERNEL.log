@@ -1,0 +1,36 @@
+G29OwnedKernel
+sha256 740c5b70302c3cfbd41bb8dd535690c89f0e777dbdb742a55bb91aa89e6f6d6c
+strict wall=2.274 peakKiB=1905604 exit=0
+independent wall=2.801 peakKiB=1905604 exit=0
+
+
+G29Block01DataAudit
+sha256 2f3178840c825090ac05c9da157eac0b2832fa49e78353d83690861fe1570d92
+strict wall=4.030 peakKiB=1729136 exit=0
+independent wall=4.415 peakKiB=1359196 exit=0
+'RectangularH3.External.G29.selectedCol01' depends on axioms: [propext, Quot.sound]
+'RectangularH3.External.G29.selectedPoint01' depends on axioms: [propext, Quot.sound]
+
+
+G29Block01RankTransport
+sha256 caa7be2108df639751236ff3b26ca621b13f600ffe2cbc8409c00eb62f41c858
+strict wall=2.491 peakKiB=1924848 exit=0
+independent wall=2.833 peakKiB=1636192 exit=0
+'RectangularH3.External.G29.injective_of_two_corank_one_banks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+G29Block01SharedPivot
+sha256 0b655f1820baf7d0279eedec881fceefa31e1e68f55ace82b605fda269d5e061
+strict wall=2.184 peakKiB=1986996 exit=0
+independent wall=2.541 peakKiB=1695328 exit=0
+'RectangularH3.External.G29.sharedPivot01_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+G29Block01Selection
+sha256 05ddbeb969ab3637f3d80ae1271c7d6c34528eb16c49710f62ade876d6b02633
+strict wall=1.346 peakKiB=1488032 exit=0
+independent wall=2.551 peakKiB=1243428 exit=0
+'RectangularH3.External.G29.selectedCol01_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
