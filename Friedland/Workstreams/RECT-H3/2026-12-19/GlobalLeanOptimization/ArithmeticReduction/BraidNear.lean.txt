@@ -1,0 +1,174 @@
+import BraidConcrete
+open scoped Topology BigOperators
+open Filter Matrix
+
+namespace BraidNearAudit
+open BraidLaurentAudit BraidConcreteAudit
+open RectangularH3.Packet RectangularH3.SmallWide.Split153
+noncomputable section
+
+def nearLegal : Label → Prop
+  | .near => False
+  | .far γ _ _ => γ≠0
+  | _ => True
+
+def nearValue (B : ℂ) : Label → ℂ
+  | .core _ | .parity => B
+  | _ => 0
+
+def nearUnit (l : Label) (ε : ℂ) : ℂ := match l with
+  | .far .. => ε^3
+  | _ => ε
+
+def nearDen : Label → ℂ → ℂ
+  | .core s, ε => ε^7*s-1
+  | .parity, ε => ε-1
+  | .near, _ => 0
+  | .far γ χ _, ε => γ+ε^4*χ-ε^2
+
+def nearNum (A B : ℂ) : Label → ℂ → ℂ
+  | .core s, ε => ε^5*s*A-B
+  | .parity, ε => ε^2*A-B
+  | .near, _ => 0
+  | .far _ _ ψ, ε => ε^5*ψ
+
+theorem near_den_factor (l : Label) {ε : ℂ} (he : ε≠0) :
+    nearUnit l ε * (slope l ε-slope .near ε)=nearDen l ε := by
+  cases l <;> simp only [nearUnit,slope,nearDen]
+  all_goals field_simp [he]
+  all_goals ring
+
+theorem near_num_factor (A B : ℂ) (l : Label) {ε : ℂ} (he : ε≠0) :
+    nearUnit l ε * (ε * (velocity A B l ε-velocity A B .near ε))=nearNum A B l ε := by
+  cases l <;> simp only [nearUnit,velocity,nearNum]
+  all_goals field_simp [he]
+  all_goals ring
+
+theorem near_den_nz (l : Label) (hl : nearLegal l) : nearDen l 0≠0 := by
+  cases l <;> simp_all [nearLegal,nearDen]
+
+theorem near_den_tendsto (l : Label) :
+    Tendsto (nearDen l) (𝓝[≠] (0:ℂ)) (𝓝 (nearDen l 0)) := by
+  have h : Continuous (nearDen l) := by cases l <;> unfold nearDen <;> fun_prop
+  exact h.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+
+theorem near_eventually_distinct (l : Label) (hl : nearLegal l) :
+    ∀ᶠ ε : ℂ in 𝓝[≠] 0, slope l ε ≠ slope .near ε := by
+  have hE : ∀ᶠ ε : ℂ in 𝓝[≠] 0, ε ≠ 0 := self_mem_nhdsWithin
+  filter_upwards [hE,(near_den_tendsto l).eventually_ne (near_den_nz l hl)] with ε he hd
+  rw [←near_den_factor l he] at hd
+  exact sub_ne_zero.mp (right_ne_zero_of_mul hd)
+
+theorem near_secant_limit (A B : ℂ) (l : Label) (hl : nearLegal l) :
+    Tendsto (fun ε : ℂ => ε*(velocity A B l ε-velocity A B .near ε) /
+      (slope l ε-slope .near ε)) (𝓝[≠] 0) (𝓝 (nearValue B l)) := by
+  have hN : Tendsto (nearNum A B l) (𝓝[≠] (0:ℂ)) (𝓝 (nearNum A B l 0)) := by
+    have h : Continuous (nearNum A B l) := by cases l <;> unfold nearNum <;> fun_prop
+    exact h.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+  have hv : nearNum A B l 0/nearDen l 0 = nearValue B l := by
+    cases l <;> simp [nearNum,nearDen,nearValue]
+  rw [←hv]
+  have hE : ∀ᶠ ε : ℂ in 𝓝[≠] 0, ε ≠ 0 := self_mem_nhdsWithin
+  refine (hN.div (near_den_tendsto l) (near_den_nz l hl)).congr' (hE.mono fun ε he => ?_)
+  have hUnit : nearUnit l ε ≠ 0 := by cases l <;> simp [nearUnit,he]
+  change nearNum A B l ε/nearDen l ε=_
+  rw [←near_den_factor l he,←near_num_factor A B l he,mul_div_mul_left _ _ hUnit]
+
+def nearKeep {a : ℕ} : Kind a → Bool
+  | .core _ | .parity => true
+  | _ => false
+
+def nearKindLegal {a : ℕ} : Kind a → Prop
+  | .near => False
+  | .flatFar γ | .groupedFar γ _ _ _ => γ≠0
+  | _ => True
+
+theorem near_atCoord_legal {a : ℕ} {S : Kind a} (h : nearKindLegal S)
+    (ρ : ℂ) (k : Fin a) : nearLegal (atCoord ρ k S) := by
+  cases S <;> exact h
+
+theorem near_atCoord_value {a : ℕ} (S : Kind a) (B ρ : ℂ) (k : Fin a) :
+    nearValue B (atCoord ρ k S) = if nearKeep S then B else 0 := by
+  cases S <;> rfl
+
+variable {a b c r m s : ℕ}
+
+theorem scheduled_original_near
+    (P : Fin r → Kind a) (A B : ListOf r a) (k₀ : Fin a)
+    (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (center : Fin r → ℂ) (i : Fin r) (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (ho : ∀ l, x (j l)=x i) (hf : ∀ l, f (j l)=f i)
+    (hc : ∀ l, center (j l)=center i)
+    (hu : ∀ l, x (u l)=f i)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ)
+    (q : QuotientSplit (labels y u) F)
+    (w : Fin m → ℂ) (hw : vecMul w (labels y j*F)=0)
+    (he : P i=.near)
+    (hA : ∀ l, A (j l)=A i) (hB : ∀ l, B (j l)=B i)
+    (hl : ∀ l, j l≠i → nearKindLegal (P (j l))) :
+    box (B i) (∑ l, if nearKeep (P (j l)) then w l • y (j l) else 0) (z i) ∈
+      splitActual x y z f center (braidSlope P k₀) (braidVelocity P A B) := by
+  let out : Fin m → Ambient a b c := fun l => w l •
+    box (if nearKeep (P (j l)) then B i else 0) (y (j l)) (z i)
+  have hDep : (∑ l, out l) ∈
+      splitActual x y z f center (braidSlope P k₀) (braidVelocity P A B) := by
+    apply genuine_double_extract x y z f center (braidSlope P k₀) (braidVelocity P A B)
+      i j ho hf w (from_kernel x y z f i j u hu F q w hw) (fun _ ε => ε)
+      (fun _ l => out l)
+    · refine Eventually.of_forall fun ρ => ?_
+      rw [eventually_all]
+      intro l
+      by_cases hd : j l=i
+      · exact Eventually.of_forall fun _ => Or.inl hd
+      · exact (near_eventually_distinct (atCoord ρ k₀ (P (j l)))
+          (near_atCoord_legal (hl l hd) ρ k₀)).mono fun ε hε => Or.inr (by
+            simpa only [braidSlope,he,atCoord] using hε)
+    · refine Eventually.of_forall fun ρ l => ?_
+      by_cases hd : j l=i
+      · have hL : ∀ ε : ℂ, ε • w l • innerDrift y z (braidSlope P k₀ ρ ε)
+          (braidVelocity P A B ρ ε) center i (j l) = 0 := by
+          intro ε
+          simp [hd,innerDrift,drift]
+        have hR : out l = 0 := by
+          ext p
+          simp [out,hd,he,nearKeep,box]
+        simpa only [hL,hR] using
+          (tendsto_const_nhds : Tendsto (fun _ : ℂ => (0:Ambient a b c)) (𝓝[≠] 0) (𝓝 0))
+      · apply tendsto_pi_nhds.mpr
+        intro p
+        have hS := near_secant_limit (A i p.1) (B i p.1) (atCoord ρ p.1 (P (j l)))
+          (near_atCoord_legal (hl l hd) ρ p.1)
+        have ht := hS.mul (tendsto_const_nhds (x:=w l*y (j l) p.2.1*z i p.2.2))
+        rw [near_atCoord_value] at ht
+        have hV : (if nearKeep (P (j l)) then B i else 0) p.1 =
+            if nearKeep (P (j l)) then B i p.1 else 0 := by split <;> rfl
+        have hR : out l p = (if nearKeep (P (j l)) then B i p.1 else 0) *
+            (w l*y (j l) p.2.1*z i p.2.2) := by
+          simp only [out,Pi.smul_apply,smul_eq_mul,box,hV]
+          ring
+        rw [hR]
+        refine ht.congr' (Eventually.of_forall fun ε => ?_)
+        simp only [innerDrift, if_pos (hc l),drift,Pi.smul_apply, box, smul_eq_mul,
+          Pi.sub_apply, braidSlope,braidVelocity,he,atCoord,hA l,hB l,div_eq_mul_inv]
+        have hSame := coord_slopes (P (j l)) ρ ε k₀ p.1
+        simp only [atCoord] at hSame
+        rw [hSame]
+        ring
+    · exact fun _ => tendsto_const_nhds
+  have hEq : (∑ l, out l) =
+    box (B i) (∑ l, if nearKeep (P (j l)) then w l • y (j l) else 0) (z i) := by
+    funext p
+    simp only [out,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,box]
+    rw [Finset.sum_mul,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro l _
+    by_cases hk : nearKeep (P (j l)) = true
+    · simp only [hk,if_true,Pi.smul_apply,smul_eq_mul]
+      ring
+    · simp [hk]
+  exact hEq ▸ hDep
+
+#print axioms near_secant_limit
+#print axioms scheduled_original_near
+end
+end BraidNearAudit
