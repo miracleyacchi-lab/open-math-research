@@ -122,4 +122,47 @@ theorem four_graph_coordinate_witness (d h : ℕ) (hh : h ≤ 3*d) :
   rw [hz]
   exact K.sum_mem (fun j _ => K.smul_mem (z j) (hunit j))
 
+/-- A fixed minor in the graph chart: columns are selected by the
+quotient and remainder of each vertical coordinate. -/
+def fourGraphMinor (d h : ℕ) (hd : 0 < d) (hh : h ≤ 3*d)
+    (L : Fin 6 → Fin h → Fin d → ℂ) : Matrix (Fin h) (Fin h) ℂ :=
+  fun j k =>
+    L ⟨k.val / d + 1, by
+      have hk : k.val / d < 3 := (Nat.div_lt_iff_lt_mul hd).2 (by omega)
+      omega⟩ j ⟨k.val % d, Nat.mod_lt _ hd⟩ -
+    L 0 j ⟨k.val % d, Nat.mod_lt _ hd⟩
+
+theorem fourGraphMinor_dense (d h : ℕ) (hd : 0 < d) (hh : h ≤ 3*d) :
+    Dense {L : Fin 6 → Fin h → Fin d → ℂ |
+      (fourGraphMinor d h hd hh L).det ≠ 0} := by
+  classical
+  let w : Fin 6 → Fin h → Fin d → ℂ := fun i j k =>
+    if i.val = j.val / d + 1 ∧ k.val = j.val % d then 1 else 0
+  have hw : fourGraphMinor d h hd hh w = 1 := by
+    ext j k
+    have hj := Nat.div_add_mod j.val d
+    have hk := Nat.div_add_mod k.val d
+    by_cases he : j = k
+    · subst k
+      simp [fourGraphMinor, w, Matrix.one_apply]
+    · have hn : ¬ (k.val / d = j.val / d ∧ k.val % d = j.val % d) := by
+        intro ⟨h1,h2⟩
+        apply he
+        apply Fin.ext
+        rw [← hj, ← hk, h1, h2]
+      simp [fourGraphMinor, w, Matrix.one_apply, he, hn]
+  apply dense_of_line_polynomial _ w (by rw [hw]; simp)
+  intro L
+  let M := fourGraphMinor d h hd hh L
+  let W := fourGraphMinor d h hd hh w
+  refine ⟨(M.map Polynomial.C + Polynomial.X • (W-M).map Polynomial.C).det, ?_⟩
+  intro t
+  change Polynomial.evalRingHom t _ = _
+  rw [← RingHom.map_det]
+  congr 1
+  ext i j
+  simp [M,W,fourGraphMinor,Matrix.map_apply,Matrix.add_apply,
+    Matrix.sub_apply,Matrix.smul_apply,Pi.add_apply,Pi.sub_apply,Pi.smul_apply]
+  ring
+
 end RectangularH3.ElevenCore
