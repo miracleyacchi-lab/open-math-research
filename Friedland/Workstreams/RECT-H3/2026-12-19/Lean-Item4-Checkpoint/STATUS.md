@@ -912,3 +912,14 @@ bound, with the stationary support property verified rather than
 taken as an extra hypothesis. The remaining chart, full-column rank
 and radial hypotheses are explicit, and the weighted all-grade
 lower bound and terminal GridSpan implication are still separate.
+
+## Two more checked local gates and exact upper rank charge
+
+`CoreFanCert36W200Join251` and `CoreFanCert42W200Join251` prove
+two further literal rank gates with strict Lean and independent
+kernel replay. These make 44 of the 76 local gates with the two
+pilots included; this is not all formats or a proof of Item 4.
+
+`CoreFanFullMarkedRankCharge481` combines the exact old marked rank
+and the full-support upper estimate on a single original Gram
+configuration, with the existing chart and radial guards.
