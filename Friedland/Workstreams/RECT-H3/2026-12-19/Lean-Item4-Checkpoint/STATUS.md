@@ -684,3 +684,22 @@ once the numerator solves that same outer kernel. The original support
 coefficients are reused unchanged. `CoreFanHigherAmbientAdapter412`
 identifies the quotient from any physical witness with the inverse-tail
 of one fixed universal original mark/complement chart.
+
+## Simultaneous true outer and labelled sections on the physical arc
+
+`CoreFanActualStack416` obtains the common outer matrix and all
+label-specific pair sections on the same actual generic Gram chart.
+Regular rational parameters use the original literal pair equation;
+the exact common-kernel and pair equations hold as polynomial
+identities. `CoreFanWordOuter419` shows that all numerator columns of
+the old support solve the very same polynomial outer kernel, using
+literal support containment under the original Jacobian.
+
+`CoreFanPhysicalFracIndependent415` derives fraction-field algebraic
+independence from guard attainment on a fixed rational chart;
+`CoreFanHigherLiteralAmbient416` and `CoreFanHigherAmbientOpen414`
+realize the physical marks and quotient via this fixed formula and its
+common denominator. The characteristic-zero full-Jacobian converse
+remains separate and is not inferred from a conditional seed theorem.
+`CoreFanHigherOfficialCases415` picks the actual critical integer
+ceiling and exhausts the h=q and h=q+1 alternatives.
