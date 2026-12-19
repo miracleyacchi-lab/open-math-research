@@ -1,0 +1,60 @@
+import CenteredPrefixAudit
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+namespace RectangularH3.Centered.PrefixAudit
+open scoped BigOperators
+open Finset
+
+theorem rawExtras_complement (paint : Nat → Nat) (k d p q v : Nat)
+    (distinct : p ≠ q) (cover : ∀ i, paint i=p ∨ paint i=q) :
+    (rawWeight paint k d p v-1) + (rawWeight paint k d q v-1) = d := by
+  have colour_cover (i : Nat) : color paint k v i=p ∨ color paint k v i=q := by
+    dsimp only [color]
+    split
+    · apply cover
+    · split <;> apply cover
+  have h : (List.range d).countP (fun j => color paint k v j == p) +
+      (List.range d).countP (fun j => color paint k v j == q) = (List.range d).length := by
+    rw [List.length_eq_countP_add_countP (fun j => color paint k v j == p)]
+    congr 1
+    apply List.countP_congr
+    intro j _
+    rcases colour_cover j with hp | hq
+    · simp [hp,distinct]
+    · simp [hq,Ne.symm distinct]
+  simp only [List.length_range,List.countP_eq_length_filter] at h
+  unfold rawWeight
+  omega
+
+theorem primaryTotal_of_secondary (paint : Nat → Nat) (m k d p q Y : Nat)
+    (distinct : p ≠ q) (cover : ∀ i, paint i=p ∨ paint i=q)
+    (hY : (∑ i : Fin m, (rawWeight paint k d q i.val-1)) = Y) :
+    (∑ i : Fin m, (rawWeight paint k d p i.val-1)) = m*d-Y := by
+  have h : (∑ i : Fin m, ((rawWeight paint k d p i.val-1) +
+       (rawWeight paint k d q i.val-1))) = ∑ _i : Fin m, d := by
+    apply Finset.sum_congr rfl
+    intro i _
+    exact rawExtras_complement paint k d p q i.val distinct cover
+  rw [Finset.sum_add_distrib,hY,Finset.sum_const,Finset.card_univ,Fintype.card_fin,Nat.nsmul_eq_mul] at h
+  omega
+
+end RectangularH3.Centered.PrefixAudit
+
+namespace RectangularH3.Centered.Histogram
+/-- The cyclic primitive is genuinely signed; a single global shift
+guarantees nonnegative integer packet targets, not nonnegative prefixes. -/
+theorem automatic_delivery_signed {n : Nat} (prev : Fin n → Fin n)
+    (U : Fin n → Int) (T X slack Y : Fin n → Nat) (shift : Int)
+    (step : ∀ i, U i + X i + slack i = U (prev i) + T i)
+    (hy : ∀ i, (Y i : Int) = U i + shift)
+    (hb : ∀ i, Y i ≤ T i) :
+    ∀ i, T i-Y i+Y (prev i)=X i+slack i := by
+  intro i
+  have h := step i
+  have hi := hy i
+  have hj := hy (prev i)
+  have hb' := hb i
+  omega
+
+#print axioms PrefixAudit.primaryTotal_of_secondary
+#print axioms automatic_delivery_signed
+end RectangularH3.Centered.Histogram
