@@ -474,3 +474,22 @@ scalar guard or the global defect contradiction.
 `CoreFanActualContactZero370` gives the labelwise contrapositive on the
 same Gram chart: restricted third nullity at most one forces the actual
 quotient contact intersection at that label to vanish.
+
+## Exact residual physical rank and left-defect comparison
+
+`CoreFanPhysicalGaugeAddRank378` splits tested derivative rank into a
+target-basis contribution from the original quotient cross image and
+the physical derivative rank on its kernel of projected relations.
+It does not replace those physical motions by gauge directions.
+`CoreFanActualContactLeftDefect370` gives the exact same-Gram
+comparison for the labelled span of every actual left relation:
+equality in the support-plus-left-span dimension bound is equivalent
+to equality of both corresponding subspaces. No equality of dimensions
+is assumed or deduced from mere saturation.
+
+`CoreFanLowFixedArm380` verifies the exact derivative with the selected
+cross expressed as a graph in its fixed tangent arm and the outer flag
+expressed as one common dual graph. In this chart the cross correction
+uses only its in-arm complement, and the shared outer flag is paid once.
+Existence of these normalized paths on the full actual defect family
+and attainment of the needed physical test rank remain separate.
