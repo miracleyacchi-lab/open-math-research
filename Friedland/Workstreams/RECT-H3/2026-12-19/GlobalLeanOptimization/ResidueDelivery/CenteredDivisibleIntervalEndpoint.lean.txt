@@ -1,0 +1,113 @@
+import CenteredDivisibleReduce
+
+namespace RectangularH3.Centered
+
+theorem floor_eq_iff_unshifted_interval {N L c E : ℕ} (hE : 0 < E)
+    (hD : 0 < L+c) :
+    N / (L+c) = E ↔ N / (E+1) < L+c ∧ L+c ≤ N / E := by
+  have hl : N / (E+1) < L+c ↔ N/(L+c) < E+1 := by
+    rw [Nat.div_lt_iff_lt_mul (Nat.zero_lt_succ E), Nat.div_lt_iff_lt_mul hD,
+      Nat.mul_comm (L+c) (E+1)]
+  have hu : L+c ≤ N/E ↔ E ≤ N/(L+c) := by
+    rw [Nat.le_div_iff_mul_le hE, Nat.le_div_iff_mul_le hD,
+      Nat.mul_comm (L+c) E]
+  rw [hl,hu]
+  omega
+
+theorem floor_eq_iff_shifted_interval {N L c E : ℕ} (hE : 0 < E)
+    (hc : 0 < c) :
+    N / (L+c) = E ↔ N / (E+1) - L + 1 ≤ c ∧ c ≤ N / E - L := by
+  rw [floor_eq_iff_unshifted_interval hE (by omega : 0 < L+c)]
+  omega
+
+theorem floor_eq_iff_clipped_interval {N L c E lo hi : ℕ}
+    (hE : 0 < E) (hc : 0 < c) :
+    (N / (L+c) = E ∧ lo ≤ c ∧ c ≤ hi) ↔
+      max lo (N / (E+1) - L + 1) ≤ c ∧ c ≤ min hi (N / E - L) := by
+  rw [floor_eq_iff_shifted_interval hE hc]
+  simp only [max_le_iff,le_min_iff]
+  tauto
+
+theorem expected_sub_dvd_either_iff {a b E : ℕ} (he : E ≤ a*b) :
+    (a ∣ a*b-E ∨ b ∣ a*b-E) ↔ a ∣ E ∨ b ∣ E := by
+  have ha : a ∣ a*b := ⟨b,rfl⟩
+  have hb : b ∣ a*b := ⟨a,Nat.mul_comm a b⟩
+  rw [Nat.dvd_sub_iff_right he ha, Nat.dvd_sub_iff_right he hb]
+
+#print axioms floor_eq_iff_unshifted_interval
+#print axioms floor_eq_iff_shifted_interval
+#print axioms floor_eq_iff_clipped_interval
+#print axioms expected_sub_dvd_either_iff
+
+end RectangularH3.Centered
+
+open scoped Nat
+
+namespace RectangularH3.Centered
+
+theorem sub_ceilDiv_is_floor (n l c : ℕ) (hd : 0 < l+c) :
+    n - (n*c ⌈/⌉ (l+c)) = n*l/(l+c) := by
+  let d := l+c
+  let r := n*c ⌈/⌉ d
+  let q := n*l/d
+  have hd' : 0 < d := hd
+  have hqMul' : q*d ≤ n*l := Nat.div_mul_le_self _ _
+  have hqMul : d*q ≤ n*l := by simpa only [Nat.mul_comm] using hqMul'
+  have hqnext' : n*l < (q+1)*d :=
+    (Nat.div_lt_iff_lt_mul hd').mp (Nat.lt_succ_self q)
+  have hqnext : n*l < d*q+d := by
+    rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm q d] at hqnext'
+    exact hqnext'
+  have hdq : q ≤ n := by
+    apply Nat.le_of_mul_le_mul_right _ hd'
+    exact hqMul'.trans (Nat.mul_le_mul_left n (by dsimp [d]; omega))
+  have heq : d*(n-q) + d*q = n*l+n*c := by
+    rw [←Nat.mul_add, Nat.sub_add_cancel hdq, Nat.mul_comm d n]
+    simp only [d,Nat.mul_add]
+  have hRmul : n*c ≤ d*r :=
+    (ceilDiv_le_iff_le_mul hd').mp (show r ≤ r from le_rfl)
+  have hRle : r ≤ n-q :=
+    (ceilDiv_le_iff_le_mul hd').mpr (by omega)
+  have hRge : n-q ≤ r := by
+    by_contra! hb
+    have h := Nat.mul_le_mul_left d (show r+1 ≤ n-q by omega)
+    rw [Nat.mul_add, Nat.mul_one] at h
+    omega
+  change n-r=q
+  rw [Nat.le_antisymm hRle hRge, Nat.sub_sub_self hdq]
+
+#print axioms sub_ceilDiv_is_floor
+end RectangularH3.Centered
+
+namespace RectangularH3.Centered
+open scoped Nat
+
+/-- The existing direct construction closes every member of the arithmetic
+interval bearing a divisible deficit. The first and last c bounds can be
+chosen as either the positive or Hall scope, without listing formats. -/
+theorem grid_of_divisible_clipped_interval {a b c E lo hi : ℕ}
+    (hs : Strict a b c) (hl : L a b ≤ c) (hE : 0 < E)
+    (hdiv : a ∣ E ∨ b ∣ E)
+    (hlo : max lo ((a*b*L a b)/(E+1)-L a b+1) ≤ c)
+    (hhi : c ≤ min hi ((a*b*L a b)/E-L a b)) :
+    GridSpan a b c (expected a b c) := by
+  have hc : 0<c := (Nat.zero_le b).trans_lt hs.ordered₂
+  have hD : 0<L a b+c := by omega
+  have hDen : a+b+c-2=L a b+c := by
+    have := hs.first
+    unfold L
+    omega
+  have hf : (a*b*L a b)/(L a b+c)=E :=
+    ((floor_eq_iff_clipped_interval hE hc).mpr ⟨hlo,hhi⟩).1
+  have he : deficit a b c = E := by
+    rw [deficit,expected,hDen,sub_ceilDiv_is_floor (a*b) (L a b) c hD,hf]
+  have hR : expected a b c ≤ a*b := by
+    rw [expected,hDen,ceilDiv_le_iff_le_mul hD,Nat.mul_comm (L a b+c) (a*b)]
+    exact Nat.mul_le_mul_left (a*b) (by omega)
+  apply grid_without_masks_if_divisible hs hl
+  apply (expected_sub_dvd_either_iff hR).mp
+  change a ∣ deficit a b c ∨ b ∣ deficit a b c
+  rwa [he]
+
+#print axioms grid_of_divisible_clipped_interval
+end RectangularH3.Centered
