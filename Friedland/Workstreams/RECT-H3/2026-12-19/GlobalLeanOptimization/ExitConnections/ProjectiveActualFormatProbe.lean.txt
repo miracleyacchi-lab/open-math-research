@@ -1,0 +1,46 @@
+import ProjectiveMaxCuts
+import Projective142InputProbe
+import Target
+import Mathlib.Data.Real.Basic
+
+namespace RectangularH3.Projective
+open Matrix
+
+def representativeQ (_i : Fin 100) : ℕ := 2
+
+theorem representative_projective_numerics :
+    Strict 25 100 1437 ∧
+    L 25 100 + 100 < 1437 ∧
+    deficit 25 100 1437 = 197 := by
+  exact ⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide⟩
+
+theorem representative_capacity_max (i : Fin 100) :
+    CapacityP 25 3 2 (fun j : {j : Fin 100 // j ≠ i} => representativeQ j.val)
+      (maxCapacityP 25 3 2 (fun j : {j : Fin 100 // j ≠ i} => representativeQ j.val)) := by
+  have hcard : Fintype.card {j : Fin 100 // j ≠ i} = 99 := by
+    rw [Fintype.card_subtype_compl]
+    simp
+  simp [CapacityP, maxCapacityP, representativeQ, hcard]
+
+theorem representative_descended108 :
+    ProjectiveDescended ℝ 25 100 3 197 representativeQ := by
+  apply projective_record_after_radials_of_cuts ℝ representativeQ
+    (d:=2) (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by intro i; simp [representativeQ]) (by intro i; simp [representativeQ]) (by simp [representativeQ])
+  intro i
+  exact ⟨_, representative_capacity_max i⟩
+
+theorem representative_input142 :
+    ∃ es : Anchor 3 ↪ Fin 100,
+    ∃ eb : ∀ j, Outside 25 representativeQ j ⊕ QBlock representativeQ j ≃ Axis (Anchor 3) (Tail 25 3),
+    ∃ Y : Matrix (Fin 100) (Fin 100) ℝ, Y.det ≠ 0 ∧
+    Nonempty (((Anchor 3 ⊕ (Σ j, Outside 25 representativeQ j)) ⊕ Fin 197) ≃
+      Rim (Anchor 3) (Tail 25 3) (Fin 100)) ∧
+    ∀ f : MvPolynomial (Fin 197 × Retained (radialMarks (L:=Tail 25 3) es)) ℝ,
+      f ≠ 0 → ∃ z ∈ descendedRecordSet es (ownerSel eb) Y (Fin 197),
+        MvPolynomial.eval z f ≠ 0 :=
+   projective_142_input_of_descended_probe (by decide) (by decide) (by decide) representative_descended108
+
+#print axioms representative_projective_numerics
+#print axioms representative_input142
+end RectangularH3.Projective
