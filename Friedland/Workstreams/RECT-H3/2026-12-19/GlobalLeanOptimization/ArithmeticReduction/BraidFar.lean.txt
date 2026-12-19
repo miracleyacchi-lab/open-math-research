@@ -1,0 +1,149 @@
+import BraidBridge
+open scoped Topology BigOperators
+open Filter Matrix
+
+namespace BraidFarAudit
+open RectangularH3.Packet RectangularH3.SmallWide.Split153
+open BraidLaurentAudit BraidConcreteAudit BraidBridgeAudit
+noncomputable section
+
+def farExternal (γ : ℂ) : Label → Prop
+  | .far δ _ _ => δ≠γ
+  | _ => True
+
+def farDen (γ χ : ℂ) : Label → ℂ → ℂ
+  | .core t, ε => ε^9*t-γ-ε^4*χ
+  | .parity, ε => ε^3-γ-ε^4*χ
+  | .near, ε => ε^2-γ-ε^4*χ
+  | .far δ η _, ε => δ-γ+ε^4*(η-χ)
+
+def farNum (ψ A B : ℂ) : Label → ℂ → ℂ
+  | .core t, ε => ε^5*t*A-B-ε^3*ψ
+  | .parity, ε => ε^2*A-B-ε^3*ψ
+  | .near, ε => -(ε^3*ψ)
+  | .far _ _ ζ, ε => ε^3*(ζ-ψ)
+
+def farValue (γ B : ℂ) : Label → ℂ
+  | .core _ | .parity => B/γ
+  | _ => 0
+
+theorem far_den_factor (γ χ ψ : ℂ) (l : Label) {ε : ℂ} (he : ε≠0) :
+    ε^3*(slope l ε-slope (.far γ χ ψ) ε)=farDen γ χ l ε := by
+  cases l <;> simp only [slope,farDen]
+  all_goals field_simp [he]
+  all_goals ring
+
+theorem far_num_factor (γ χ ψ A B : ℂ) (l : Label) {ε : ℂ} (he : ε≠0) :
+    ε^3*(ε⁻¹*(velocity A B l ε-velocity A B (.far γ χ ψ) ε))=farNum ψ A B l ε := by
+  cases l <;> simp only [velocity,farNum]
+  all_goals field_simp [he]
+  all_goals ring
+
+theorem far_den_nz {γ χ : ℂ} (hg : γ≠0) {l : Label} (hl : farExternal γ l) :
+    farDen γ χ l 0≠0 := by
+  cases l with
+  | far δ η ζ => simpa [farDen] using sub_ne_zero.mpr hl
+  | core t => simp [farDen,hg]
+  | parity => simp [farDen,hg]
+  | near => simp [farDen,hg]
+
+theorem far_den_tendsto (γ χ : ℂ) (l : Label) :
+    Tendsto (farDen γ χ l) (𝓝[≠] (0:ℂ)) (𝓝 (farDen γ χ l 0)) := by
+  have h : Continuous (farDen γ χ l) := by cases l <;> unfold farDen <;> fun_prop
+  exact h.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+
+theorem far_external_distinct (γ χ ψ : ℂ) (l : Label) (hg : γ≠0) (hl : farExternal γ l) :
+    ∀ᶠ ε : ℂ in 𝓝[≠] 0, slope l ε ≠ slope (.far γ χ ψ) ε := by
+  have hE : ∀ᶠ ε : ℂ in 𝓝[≠] 0, ε ≠ 0 := self_mem_nhdsWithin
+  filter_upwards [hE,(far_den_tendsto γ χ l).eventually_ne (far_den_nz hg hl)] with ε he hd
+  rw [←far_den_factor γ χ ψ l he] at hd
+  exact sub_ne_zero.mp (right_ne_zero_of_mul hd)
+
+theorem far_internal_distinct (γ χ ψ η ζ : ℂ) (hχη : η≠χ) :
+    ∀ᶠ ε : ℂ in 𝓝[≠] 0, slope (.far γ η ζ) ε ≠ slope (.far γ χ ψ) ε := by
+  have hE : ∀ᶠ ε : ℂ in 𝓝[≠] 0, ε ≠ 0 := self_mem_nhdsWithin
+  refine hE.mono fun ε he => ?_
+  apply sub_ne_zero.mp
+  simp only [slope]
+  rw [show γ / ε^3 + ε*η - (γ / ε^3 + ε*χ) = ε*(η-χ) by ring]
+  exact mul_ne_zero he (sub_ne_zero.mpr hχη)
+
+theorem far_secant_limit (γ χ ψ A B : ℂ) (l : Label) (hg : γ≠0) (hl : farExternal γ l) :
+    Tendsto (fun ε : ℂ => ε⁻¹*(velocity A B l ε-velocity A B (.far γ χ ψ) ε) /
+      (slope l ε-slope (.far γ χ ψ) ε)) (𝓝[≠] 0) (𝓝 (farValue γ B l)) := by
+  have hN : Tendsto (farNum ψ A B l) (𝓝[≠] (0:ℂ)) (𝓝 (farNum ψ A B l 0)) := by
+    have h : Continuous (farNum ψ A B l) := by cases l <;> unfold farNum <;> fun_prop
+    exact h.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+  have hv : farNum ψ A B l 0/farDen γ χ l 0 = farValue γ B l := by
+    cases l <;> simp [farNum,farDen,farValue]
+  rw [←hv]
+  have hE : ∀ᶠ ε : ℂ in 𝓝[≠] 0, ε ≠ 0 := self_mem_nhdsWithin
+  refine (hN.div (far_den_tendsto γ χ l) (far_den_nz hg hl)).congr' (hE.mono fun ε he => ?_)
+  change farNum ψ A B l ε/farDen γ χ l ε=_
+  rw [←far_den_factor γ χ ψ l he,←far_num_factor γ χ ψ A B l he,mul_div_mul_left _ _ (pow_ne_zero _ he)]
+
+def farKindValue {a : ℕ} (γ B : ℂ) : Kind a → ℂ
+  | .core _ | .parity => B/γ
+  | _ => 0
+
+theorem far_atCoord_value {a : ℕ} (S : Kind a) (γ B ρ : ℂ) (k : Fin a) :
+    farValue γ B (atCoord ρ k S) = farKindValue γ B S := by cases S <;> rfl
+
+variable {a b c r m s : ℕ}
+
+/-- Actual flat far or residual grouped far row. Suppressed internal terms
+require the original donor kernel weight zero, not merely a zero projection. -/
+theorem scheduled_far_residual
+    (P : Fin r → Kind a) (A B : ListOf r a) (k₀ : Fin a)
+    (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (center : Fin r → ℂ) (i : Fin r) (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (ho : ∀ l, x (j l)=x i) (hf : ∀ l, f (j l)=f i) (hc : ∀ l, center (j l)=center i)
+    (hu : ∀ l, x (u l)=f i)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ) (q : QuotientSplit (labels y u) F)
+    (w : Fin m → ℂ) (hw : vecMul w (labels y j*F)=0)
+    (γ : ℂ) (χ : ℂ → ℂ) (ψ : ℂ → Coords a) (hg : γ≠0)
+    (he : ∀ ρ k, atCoord ρ k (P i) = .far γ (χ ρ) (ψ ρ k))
+    (hA : ∀ l, A (j l)=A i) (hB : ∀ l, B (j l)=B i)
+    (hLegal : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ l, j l≠i →
+      farExternal γ (atCoord ρ k₀ (P (j l))) ∨
+      ∃ η ζ, atCoord ρ k₀ (P (j l)) = .far γ η ζ ∧ η≠χ ρ)
+    (hwExt : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ l k,
+      farExternal γ (atCoord ρ k (P (j l))) ∨ w l=0 ∨ j l=i) :
+    (∑ l, box (fun k => w l*farKindValue γ (B i k) (P (j l))) (y (j l)) (z i)) ∈
+      splitActual x y z f center (braidSlope P k₀) (braidVelocity P A B) := by
+  apply braid_of_coordinate_secants P A B k₀ x y z f center i j u ho hf hc hu F q w hw
+    (fun _ ε => ε⁻¹) (fun _ l k => w l*farKindValue γ (B i k) (P (j l)))
+  · refine hLegal.mono fun ρ hρ => ?_
+    rw [eventually_all]
+    intro l
+    by_cases hd : j l=i
+    · exact Eventually.of_forall fun _ => Or.inl hd
+    · have hne : ∀ᶠ ε : ℂ in 𝓝[≠] 0, slope (atCoord ρ k₀ (P (j l))) ε ≠
+          slope (.far γ (χ ρ) (ψ ρ k₀)) ε := by
+        rcases hρ l hd with hExt | ⟨η,ζ,hz,hh⟩
+        · exact far_external_distinct γ (χ ρ) (ψ ρ k₀) _ hg hExt
+        · rw [hz]
+          exact far_internal_distinct _ _ _ _ _ hh
+      exact hne.mono fun ε hε => Or.inr (by
+        simpa only [braidSlope,he ρ k₀] using hε)
+  · refine hwExt.mono fun ρ hρ l k => ?_
+    rcases hρ l k with hh | hh | hd
+    · have hsv := far_secant_limit γ (χ ρ) (ψ ρ k) (A i k) (B i k) _ hg hh
+      rw [far_atCoord_value] at hsv
+      refine ((tendsto_const_nhds (x:=w l)).mul hsv).congr'
+        (Eventually.of_forall fun ε => ?_)
+      simp only [weightedSecant,braidVelocity,braidSlope,he ρ k,he ρ k₀,hA l,hB l]
+      rw [coord_slopes (P (j l)) ρ ε k₀ k]
+      rw [show slope (.far γ (χ ρ) (ψ ρ k₀)) ε = slope (.far γ (χ ρ) (ψ ρ k)) ε from rfl]
+      ring
+    · simp [weightedSecant,hh]
+    · have hz : farKindValue γ (B i k) (P i)=0 := by
+        rw [←far_atCoord_value (P i) γ (B i k) ρ k,he ρ k]
+        rfl
+      simp [weightedSecant,hd,hz]
+  · exact fun _ _ => tendsto_const_nhds
+
+#print axioms far_secant_limit
+#print axioms scheduled_far_residual
+end
+end BraidFarAudit
