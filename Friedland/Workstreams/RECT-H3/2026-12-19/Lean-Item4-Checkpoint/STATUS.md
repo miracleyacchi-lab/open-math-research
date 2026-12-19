@@ -164,3 +164,20 @@ The third selector row has 7 of its 14 local gates verified.
 The existence of a compatible common source for core record dominance
 and all actual contact/flag hypotheses is not yet proved. The full
 charged obstruction and final rectangular H3 statement remain open.
+
+## Latest exact gates and low-contact branch
+
+**37/76 exact local rank gates** have passed. Newly stored here are
+22 and the two [checked source archives for 24 and 28](./RECEIPTS-24-28.md).
+The third selector row has 10 of 14 checked local gates.
+
+`CoreFanLowPhysical319` proves simultaneous second-factor
+transversality on the actual Gram family in the rectangular range
+from the actual low-width hypothesis. The bound of one on the radial
+intersection is verified for all labels on one open, rather than
+assumed. The normalized third quotient with arbitrary permitted Gale
+variation is verified in `CoreFanMotionThirdGraph317`.
+
+The width hypothesis still has to be selected for the actual defective
+branch and connected to the full joint marked record, flag motion,
+and charged obstruction. This is not a proof of item 4 or a submission.
