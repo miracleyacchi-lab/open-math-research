@@ -1,0 +1,157 @@
+import Mathlib.Data.List.Count
+import Mathlib.Tactic.Linarith
+
+namespace RectangularH3.Centered
+
+/-- The secondary load in a run starting after p selected positions.
+The value is constant throughout the run: for a selected run the
+increment in the prefix exactly cancels the decrement in its ticket. -/
+theorem constant_ticket_on_run (p d start h : Nat) (take : Bool)
+    (hf : take = true → start + h ≤ d) :
+    (p + (if take then h else 0)) +
+      (if take then d - (start + h) else 0) =
+      p + (if take then d - start else 0) := by
+  cases take
+  · simp
+  · simp at hf ⊢
+    omega
+
+def expandRuns (xs : List (Nat × Nat)) : List Nat :=
+  xs.flatMap fun x => List.replicate x.2 x.1
+
+def runCount (t : Nat) (xs : List (Nat × Nat)) : Nat :=
+  (xs.map fun x => if t ≤ x.1 then x.2 else 0).sum
+
+/-- Count actual weights by arithmetic on runs, without expanding them. -/
+theorem count_expandRuns (xs : List (Nat × Nat)) (t : Nat) :
+    (expandRuns xs).countP (fun x => decide (t ≤ x)) = runCount t xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    unfold expandRuns runCount at ih ⊢
+    simp [List.countP_replicate, ih]
+
+/-- Check only the right ends of the constant intervals of the first
+histogram. The other count is monotone as the threshold moves right. -/
+theorem capacity_from_support (A B : List (Nat × Nat)) (K e : Nat)
+    (hb : runCount 1 B ≤ e)
+    (hs : ∀ x ∈ A, 0 < x.1 →
+      runCount x.1 A + runCount (K+1-x.1) B ≤ e) :
+    ∀ t, 0 < t → t ≤ K →
+      runCount t A + runCount (K+1-t) B ≤ e := by
+  intro t ht htk
+  have mono (xs : List (Nat × Nat)) {u v : Nat} (hu : u ≤ v) :
+      runCount v xs ≤ runCount u xs := by
+    induction xs with
+    | nil => exact le_rfl
+    | cons x l ih =>
+      simp only [runCount, List.map_cons, List.sum_cons] at *
+      split_ifs <;> omega
+  have scan (xs : List (Nat × Nat)) :
+      (∀ x ∈ xs, ¬ t ≤ x.1) ∨
+      ∃ x ∈ xs, t ≤ x.1 ∧ ∀ y ∈ xs, t ≤ y.1 → x.1 ≤ y.1 := by
+    induction xs with
+    | nil => simp
+    | cons x l ih =>
+      rcases ih with ih | ⟨y,hy,hyt,hmin⟩
+      · by_cases hx : t≤x.1
+        · right
+          refine ⟨x,by simp,hx,?_⟩
+          intro z hz hzt
+          simp only [List.mem_cons] at hz
+          rcases hz with rfl | hz
+          · exact le_rfl
+          · exact (ih z hz hzt).elim
+        · left
+          intro z hz
+          simp only [List.mem_cons] at hz
+          rcases hz with rfl | hz
+          · exact hx
+          · exact ih z hz
+      · right
+        by_cases hx : t≤x.1 ∧ x.1≤y.1
+        · refine ⟨x,by simp,hx.1,?_⟩
+          intro z hz hzt
+          simp only [List.mem_cons] at hz
+          rcases hz with rfl | hz
+          · exact le_rfl
+          · exact hx.2.trans (hmin z hz hzt)
+        · refine ⟨y,by simp [hy],hyt,?_⟩
+          intro z hz hzt
+          simp only [List.mem_cons] at hz
+          rcases hz with rfl | hz
+          · omega
+          · exact hmin z hz hzt
+  rcases scan A with hall | ⟨x,hx,htx,hm⟩
+  · have zeroCount (l : List (Nat × Nat)) (h : ∀ x ∈ l, ¬ t ≤ x.1) :
+        runCount t l = 0 := by
+      induction l with
+      | nil => rfl
+      | cons x xs ih =>
+        simp only [runCount,List.map_cons,List.sum_cons] at *
+        rw [if_neg (h x (by simp)), ih (fun y hy => h y (by simp [hy]))]
+    rw [zeroCount A hall, Nat.zero_add]
+    exact (mono B (show 1 ≤ K+1-t by omega)).trans hb
+  · have countsEqual (l : List (Nat × Nat))
+        (h : ∀ y ∈ l, (t≤y.1) ↔ (x.1 ≤ y.1)) : runCount t l = runCount x.1 l := by
+      induction l with
+      | nil => rfl
+      | cons y ys ih =>
+        have hh := h y (by simp)
+        have hr := ih (fun z hz => h z (by simp [hz]))
+        simp only [runCount,List.map_cons,List.sum_cons] at hr ⊢
+        simp only [hh,hr]
+    have same := countsEqual A (fun y hy => ⟨hm y hy, htx.trans⟩)
+    rw [same]
+    exact (Nat.add_le_add_left (mono B (show K+1-x.1 ≤ K+1-t by omega)) _).trans
+      (hs x hx (by omega))
+
+#print axioms constant_ticket_on_run
+#print axioms count_expandRuns
+#print axioms capacity_from_support
+end RectangularH3.Centered
+namespace RectangularH3.Centered
+
+def paddedRuns (e t : Nat) (xs : List (Nat × Nat)) : Nat :=
+  if t = 0 then e else runCount t xs
+
+/-- Bit blocks of a single band, each expressed by (selected?, length).
+Track the left endpoint and selected prefix only; do not expand slots. -/
+def ticketRuns (d : Nat) (primary : Bool) :
+    Nat → Nat → List (Bool × Nat) → List (Nat × Nat)
+  | _, _, [] => []
+  | j, p, (q,n)::rest =>
+    let v := p + if q then d-j else 0
+    (if primary then d+1-v else 1+v,n) ::
+      ticketRuns d primary (j+n) (p+if q then n else 0) rest
+
+theorem paddedRuns_of_support (A B : List (Nat × Nat)) (K e : Nat)
+    (hb : runCount 1 B ≤ e)
+    (hA : runCount (K+1) A = 0)
+    (hB : runCount (K+1) B = 0)
+    (hs : ∀ x ∈ A, 0 < x.1 →
+      runCount x.1 A + runCount (K+1-x.1) B ≤ e) :
+    ∀ t ≤ K+1, paddedRuns e t A + paddedRuns e (K+1-t) B ≤ e := by
+  intro t ht
+  by_cases h0 : t=0
+  · simp [paddedRuns,h0,hB]
+  by_cases he : K+1-t=0
+  · have hx : t=K+1 := by omega
+    simp [paddedRuns,hx,hA]
+  simp only [paddedRuns,if_neg h0,if_neg he]
+  exact capacity_from_support A B K e hb hs t (by omega) (by omega)
+
+def runSupportCheck (A B : List (Nat × Nat)) (K e : Nat) : Bool :=
+  decide (runCount 1 B ≤ e ∧ runCount (K+1) A = 0 ∧ runCount (K+1) B = 0) &&
+    A.all (fun x => decide (x.1=0 ∨ runCount x.1 A + runCount (K+1-x.1) B ≤ e))
+
+theorem paddedRuns_of_check (A B : List (Nat × Nat)) (K e : Nat)
+    (h : runSupportCheck A B K e = true) :
+    ∀ t ≤ K+1, paddedRuns e t A + paddedRuns e (K+1-t) B ≤ e := by
+  simp only [runSupportCheck,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true] at h
+  refine paddedRuns_of_support A B K e h.1.1 h.1.2.1 h.1.2.2 ?_
+  intro x hx hpos
+  exact (h.2 x hx).resolve_left (by omega)
+
+#print axioms paddedRuns_of_check
+end RectangularH3.Centered
