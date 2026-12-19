@@ -169,4 +169,36 @@ theorem incidence_chart_derivative_surjective
   funext j
   simpa using congrFun hQ j
 
+/-- Independent incidence products allow arbitrary first-order incidence
+values by varying the quotient map alone. -/
+theorem incidence_evaluation_surjective
+    {J W V : Type*} [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup V] [Module ℂ V]
+    (p : J → W) (hp : LinearIndependent ℂ p) :
+    Function.Surjective (fun Q : W →ₗ[ℂ] V => fun j => Q (p j)) := by
+  classical
+  intro v
+  let b := Module.Basis.sumExtend hp
+  let Q := b.constr ℂ (Sum.elim v (fun _ => 0))
+  refine ⟨Q, ?_⟩
+  funext j
+  have hj : b (Sum.inl j) = p j := by simp [b]
+  rw [← hj]
+  simp [Q]
+
+/-- Surjectivity of the incidence derivative with independent quotient
+variation. The product variation can be set to zero. -/
+theorem incidence_joint_variation_surjective
+    {J W V T : Type*} [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup T] [Module ℂ T]
+    (p : J → W) (hp : LinearIndependent ℂ p)
+    (E : T →ₗ[ℂ] (J → V)) :
+    Function.Surjective
+      (fun z : (W →ₗ[ℂ] V) × T => fun j => z.1 (p j) + E z.2 j) := by
+  intro v
+  obtain ⟨Q,hQ⟩ := incidence_evaluation_surjective p hp v
+  refine ⟨(Q,0), ?_⟩
+  simpa using hQ
+
 end RectangularH3.ElevenCore
