@@ -1,0 +1,9 @@
+import CenteredPairedDomain
+namespace RectangularH3.Centered.ResidueGridAudit
+set_option maxRecDepth 25000
+set_option maxHeartbeats 12000000
+theorem example25_77_159_fullindex : checkPairedShape 25 77 159=true := by decide +kernel
+theorem width25_77_ok : checkWidth 25 77=true := by decide +kernel
+#print axioms example25_77_159_fullindex
+#print axioms width25_77_ok
+end RectangularH3.Centered.ResidueGridAudit
