@@ -555,3 +555,45 @@ from this derivative, while `CoreFanPhysicalHighTest390` obtains the
 exact high rank for an embedding of retained literal cells, avoiding
 double charges for shared cells. Both are conditional on the intrinsic
 scalar-plus-graph derivative at the underlying allowed chart.
+
+## Prescribed actual conormal arcs and the original vertical charge
+
+`CoreFanPrescribedTangent400` constructs an original literal
+Jacobian tangent from any prescribed conormal derivative satisfying each
+bordered contact compatibility and killing all original radial columns;
+it is not confined to a stationary rank-one derivative.
+`CoreFanPrescribedArc401` integrates this tangent with the exact
+prescribed physical first coefficient on the maximal-rank mark locus.
+
+`CoreFanPhysicalCharged399` uses the same actual tested record in the
+rank comparison and proves vertical zero upon freezing all private row
+variables on the original Gale directions. `CoreFanPhysicalChargedSeed391`
+applies the low tested rank to the exact fee without assuming a separate
+test-surjectivity or rank bound. The actual common-chart incidence, Gale
+flag compatibility, and geometric charge still have to be supplied.
+
+`CoreFanWeightedKernelArc381` gives actual kernel sections from one
+polynomial frame on the common principal open. The exact Gram matrices
+for the outer flag and its fixed-label intersections, principal-open
+continuation, and actual outside-label radial jet are checked in
+`CoreFanWeightedFlagMatrix382`, `CoreFanWeightedRegularArc383` and
+`CoreFanWeightedOutsideArc384`. These provide the section inputs, not
+yet the final geometric upper/lower comparison.
+
+In the higher branch the canonical rank seed
+(`CoreFanHigherCandidateSeed374`) and its exact original-quotient
+readback (`CoreFanHigherCandidateRead373`) support the separate rank tests;
+`CoreFanHigherKeepChart372` combines a rank seed with a graph probe
+without replacing the latter's chart. The generic joint endpoint is
+still separate.
+`CoreFanActualContactFullWidth392` identifies the fixed-pair kernel
+nullity with the full-support outer intersection when the actual left
+defect is zero, and adds the quotient contact width to recover the
+original conormal support dimension.
+
+`CoreFanPhysicalHighChargedSeed393` supplies the analogous high charged
+endpoint with no independent test-rank premise.
+`CoreFanPhysicalIntrinsicSeed392` proves exact reindexing and preserves
+the vertical kernel of the rational seed Jacobian;
+`CoreFanPhysicalSelectedFrame394` gives the pointwise selected-frame
+relabeling. The same-chart geometric incidence is still a premise.
