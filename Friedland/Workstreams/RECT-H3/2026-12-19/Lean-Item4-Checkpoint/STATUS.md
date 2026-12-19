@@ -905,3 +905,10 @@ not assumed. Stationary contact containment in the chosen coefficient
 space, radial independence and exact radial intersections remain
 explicit hypotheses. This is not an official GridSpan proof.
 At the literal expected critical rank in the strict domain, the same automatic terminal conclusion follows: CoreFanTerminalExpected479.
+
+`CoreFanActualOldRankOnUpperSeed480` now evaluates this exact old
+marked tensor rank on the very same original Gram seed as the upper
+bound, with the stationary support property verified rather than
+taken as an extra hypothesis. The remaining chart, full-column rank
+and radial hypotheses are explicit, and the weighted all-grade
+lower bound and terminal GridSpan implication are still separate.
