@@ -890,3 +890,18 @@ marks, removing any single label does not change the span.
 directly in the actual filtered quotient, under its stated common
 nonzero form and projected-independence hypotheses. A proof of the
 full weighted lower bound is still separate.
+
+`CoreFanLiteralContactEmbedded476` verifies the same exact rank
+identity in a native support and an injectively embedded native
+coefficient space. The stated local conditions apply to actual lifts.
+`CoreFanTerminalAutomatic477` proves the zero terminal intersection
+simultaneously for every label subset of size
+`ceil((a*b-r)/(b-1))`, under `b≥2` and `r≥a`.
+`CoreFanActualFullMarkedRank479` specializes the rank identity to
+the original marked contact planes at a full-column-rank conormal
+and a maximal-rank literal Jacobian. The input that each projected
+left relation is tangent to its own marked contact is now proved,
+not assumed. Stationary contact containment in the chosen coefficient
+space, radial independence and exact radial intersections remain
+explicit hypotheses. This is not an official GridSpan proof.
+At the literal expected critical rank in the strict domain, the same automatic terminal conclusion follows: CoreFanTerminalExpected479.
