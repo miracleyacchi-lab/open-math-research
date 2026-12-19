@@ -1,0 +1,54 @@
+import CenteredFloorResidue
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.BigOperators.Intervals
+import Lean.Elab.Tactic.Omega
+open scoped BigOperators
+namespace RectangularH3.Centered.ResidueDeliveryPrefix
+open FloorResidueAudit
+
+theorem primitivePrefix_affine (S X F Q : Nat → Int) (A B D C : Int)
+    (step : ∀ i, S i - X (i+2) = C+A*(F (i+1)-F i)+B*(F (i+2)-F (i+1))+
+      D*(F (i+3)-F (i+2))) (n : Nat) :
+    (∑ i ∈ Finset.range n, (S i - X (i+2) - (Q (i+3)-Q (i+2)))) =
+       (n:Int)*C+A*(F n-F 0)+B*(F (n+1)-F 1)+D*(F (n+2)-F 2)-
+      (Q (n+2)-Q 2) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ,ih,step n]
+    simp only [Nat.cast_succ]
+    ring
+
+theorem quotient_cancel (a C N r j : Int) (ha : a≠0) :
+    (j*(a*C+N*r))/a = j*C+(N*(j*r))/a := by
+  rw [show j*(a*C+N*r)=N*(j*r)+(j*C)*a by ring,Int.add_mul_ediv_right _ _ ha]
+  exact add_comm _ _
+
+def rosterF (a r : Int) (j : Nat) : Int := (j*r)/a
+def slackQ (a C N r : Int) (j : Nat) : Int := (j*(a*C+N*r))/a
+
+theorem residue_of_primitivePrefix (S X : Nat → Int) (a r A B D C : Int) (ha : a≠0)
+    (step : ∀ i, S i-X (i+2) =
+      C+A*(rosterF a r (i+1)-rosterF a r i)+
+      B*(rosterF a r (i+2)-rosterF a r (i+1))+
+      D*(rosterF a r (i+3)-rosterF a r (i+2))) (n : Nat) :
+    let Q := slackQ a C (A+B+D) r
+    let s := (((n:Int)+2)*r)%a
+    (∑ i ∈ Finset.range n, (S i-X (i+2)-(Q (i+3)-Q (i+2)))) =
+      A*((s-2*r)/a)+B*((s-r)/a)-((A+B+D)*s)/a
+       -B*(r/a)-D*((2*r)/a)+((A+B+D)*(2*r))/a := by
+  dsimp only
+  rw [primitivePrefix_affine S X (rosterF a r) _ A B D C step n]
+  unfold rosterF slackQ
+  rw [quotient_cancel _ _ _ _ _ ha, quotient_cancel _ _ _ _ _ ha]
+  simp only [Nat.cast_add,Nat.cast_ofNat,Nat.cast_zero,zero_mul,Int.zero_ediv,
+    sub_zero,Nat.cast_one,one_mul]
+  have h := reduce_prefix_to_residue ((n:Int)+2) r a A B D ha
+  rw [show ((n:Int)+2)*r-2*r=(n:Int)*r by ring,
+    show ((n:Int)+2)*r-r=((n:Int)+1)*r by ring] at h
+  linear_combination h
+
+#print axioms primitivePrefix_affine
+#print axioms residue_of_primitivePrefix
+end RectangularH3.Centered.ResidueDeliveryPrefix
