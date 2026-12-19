@@ -117,3 +117,25 @@ receipts 21 and 31 from the third selector row. Supersedes the earlier
 The outstanding proof still needs to put the full record, the
 necessary contact bounds, and the reserve realization on the same
 defective family. No claim of an unconditional proof or submission.
+
+## Latest checked connections
+
+**33/76 exact local rank gates** are independently verified, including
+receipt 30. The third selector row has 6 of its 14 checked local gates.
+
+- `CoreFanReserveLiteral310` constructs actual rank-one factors for the
+  augmented configuration from a fixed original quotient and marks and
+  fixed admissible slot coordinates. It verifies that the new products
+  span the enlarged quotient kernel and that the literal scalar entries
+  are exactly the prescribed slot equations.
+- `CoreFanLowTransverseRaw312` proves simultaneous second-factor
+  transversality on the same labelled Gram conormal chart, provided the
+  literal low-case dimension bound holds on its good open. The raw word
+  permutation identity is discharged in `CoreFanRawWordRelabel308`.
+- `CoreFanMotionJointZ308` uses one rank guard on a fixed-pair path and
+  produces actual contact flag derivatives along that path.
+
+What is not proved: the preceding reserve construction and the low-case
+dimension hypothesis have not been established together on a generic
+defective family of the exact statement, and the charged obstruction
+and final conclusion are still open.
