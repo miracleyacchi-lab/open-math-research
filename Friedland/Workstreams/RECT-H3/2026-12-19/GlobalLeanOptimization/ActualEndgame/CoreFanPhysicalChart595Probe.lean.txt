@@ -1,0 +1,51 @@
+import CoreFanOuterMotionCoordinates595
+namespace RectangularH3.FortyEight.SmallWide
+open Matrix LinearMap Module
+noncomputable section
+set_option maxHeartbeats 150000 in
+theorem physical_outer_chart_scratch {S U : Type*}
+    [AddCommGroup S] [Module ℂ S] [AddCommGroup U] [Module ℂ U]
+    {E p : ℕ} (hp : p ≤ E)
+    (W Z : Submodule ℂ S) (hZW : Z ≤ W)
+    (e : W ≃ₗ[ℂ] (Fin E → ℂ))
+    (F : Matrix (Fin E) (Fin p) ℂ) (hF : Function.Injective F.mulVecLin)
+    (hFrame : range F.mulVecLin = (Z.comap W.subtype).map e.toLinearMap)
+    (d : U →ₗ[ℂ] (Z →ₗ[ℂ] (W ⧸ Z.comap W.subtype))) :
+    let N := Z.comap W.subtype
+    let R := range F.mulVecLin
+    let eF := LinearEquiv.ofInjective F.mulVecLin hF
+    ∃ (eZ : Z ≃ₗ[ℂ] R) (eQ : (W ⧸ N) ≃ₗ[ℂ] ((Fin E → ℂ) ⧸ R))
+      (V : Matrix (Fin E) (Fin (E-p)) ℂ)
+      (L : Matrix (Fin p) (Fin E) ℂ) (π : Matrix (Fin (E-p)) (Fin E) ℂ)
+      (dM : U →ₗ[ℂ] Matrix (Fin (E-p)) (Fin p) ℂ),
+      (∀ z : W, eQ (N.mkQ z) = R.mkQ (e z)) ∧
+      (∀ z : N, (eZ ((Submodule.comapSubtypeEquivOfLe hZW) z)).val = e z.val) ∧
+      L*F=1 ∧ π*F=0 ∧ L*V=0 ∧ π*V=1 ∧ F*L+V*π=1 ∧
+      finrank ℂ (range dM) = finrank ℂ (range d) ∧
+      ∀ u (A : Matrix (Fin E) (Fin p) ℂ),
+        (∀ x, eQ (d u (eZ.symm (eF x))) = R.mkQ (A *ᵥ x)) → dM u = π*A := by
+  classical
+  dsimp only
+  let N := Z.comap W.subtype
+  let R := range F.mulVecLin
+  let eZ : Z ≃ₗ[ℂ] R := (Submodule.comapSubtypeEquivOfLe hZW).symm.trans
+    ((Submodule.equivMapOfInjective e.toLinearMap e.injective N).trans (LinearEquiv.ofEq _ _ hFrame.symm))
+  let eQ : (W ⧸ N) ≃ₗ[ℂ] ((Fin E → ℂ) ⧸ R) := Submodule.Quotient.equiv N R e hFrame.symm
+  have hDim : Fintype.card (Fin E) = Fintype.card (Fin p) + Fintype.card (Fin (E-p)) := by
+    simp only [Fintype.card_fin]
+    omega
+  obtain ⟨V,L,π,hL,hπF,hLV,hπV,hSplit⟩ := matrix_frame_complement594 F hF hDim
+  obtain ⟨em,hem⟩ := outer_motion_coordinates595 F V L π hF hπF hπV hSplit
+  let eAll := (eZ.arrowCongr eQ).trans em
+  let dM := eAll.toLinearMap.comp d
+  refine ⟨eZ,eQ,V,L,π,dM,fun _ => rfl,?_,hL,hπF,hLV,hπV,hSplit,
+    outer_motion_rank_transport595 eAll d,?_⟩
+  · intro z
+    change e (((Submodule.comapSubtypeEquivOfLe hZW).symm
+      ((Submodule.comapSubtypeEquivOfLe hZW) z)).val) = e z.val
+    rw [LinearEquiv.symm_apply_apply]
+  · intro u A hA
+    exact hem ((eZ.arrowCongr eQ) (d u)) A hA
+#print axioms physical_outer_chart_scratch
+end
+end RectangularH3.FortyEight.SmallWide
