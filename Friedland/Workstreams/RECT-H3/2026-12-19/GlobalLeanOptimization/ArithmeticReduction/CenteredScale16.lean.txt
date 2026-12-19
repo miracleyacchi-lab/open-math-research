@@ -1,0 +1,789 @@
+import B25_75_155
+import B31_93_190
+import B47_141_323
+import CenteredDirectAudit
+import CenteredPrefixTableAudit
+
+namespace RectangularH3.Centered.B25_75_155.Receipt0
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 25 := ⟨0,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 10, 11, 12, 13, 14, 14] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1149-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B25_75_155.Receipt0
+
+namespace RectangularH3.Centered.B31_93_190.Receipt0
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 31 := ⟨0,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 13, 14, 15, 16, 16] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1756-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B31_93_190.Receipt0
+
+namespace RectangularH3.Centered.B47_141_323.Receipt0
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 47 := ⟨0,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 25, 26, 27, 28, 29, 29] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (4206-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B47_141_323.Receipt0
+
+namespace RectangularH3.Centered.B25_75_155.Receipt1
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 25 := ⟨1,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 13, 14] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1149-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B25_75_155.Receipt1
+
+namespace RectangularH3.Centered.B31_93_190.Receipt1
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 31 := ⟨1,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 13, 14, 15, 16, 17] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1756-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B31_93_190.Receipt1
+
+namespace RectangularH3.Centered.B47_141_323.Receipt1
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 47 := ⟨1,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 11] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 23, 24, 25, 26, 27, 28, 29] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (4206-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B47_141_323.Receipt1
+
+namespace RectangularH3.Centered.B25_75_155.Receipt2
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 25 := ⟨2,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9, 9, 10, 10, 10] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1149-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B25_75_155.Receipt2
+
+namespace RectangularH3.Centered.B31_93_190.Receipt2
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 31 := ⟨2,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1756-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B31_93_190.Receipt2
+
+namespace RectangularH3.Centered.B47_141_323.Receipt2
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 47 := ⟨2,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 10] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 21, 22, 23, 24, 25, 26, 27, 27] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (4206-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B47_141_323.Receipt2
+
+namespace RectangularH3.Centered.B25_75_155.Receipt3
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 25 := ⟨3,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 7] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 4, 5, 6] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1149-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B25_75_155.Receipt3
+
+namespace RectangularH3.Centered.B31_93_190.Receipt3
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 31 := ⟨3,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1756-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B31_93_190.Receipt3
+
+namespace RectangularH3.Centered.B47_141_323.Receipt3
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 47 := ⟨3,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 16, 16, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 24, 25, 26, 27, 27] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (4206-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B47_141_323.Receipt3
+
+namespace RectangularH3.Centered.B25_75_155.Receipt4
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 25 := ⟨4,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1149-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B25_75_155.Receipt4
+
+namespace RectangularH3.Centered.B31_93_190.Receipt4
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 31 := ⟨4,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1756-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B31_93_190.Receipt4
+
+namespace RectangularH3.Centered.B47_141_323.Receipt4
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 47 := ⟨4,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (4206-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B47_141_323.Receipt4
+
+namespace RectangularH3.Centered.B25_75_155.Receipt5
+open Histogram
+set_option maxRecDepth 16000
+set_option maxHeartbeats 8000000
+def g : Fin 25 := ⟨5,by decide⟩
+private def pW0 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9] : Array Nat)[u]!
+private theorem pW0OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) u == g.val) (diff (gpri g)) pW0 = true := by decide +kernel
+private def pW1 (u : Nat) : Nat := (#[0, 1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5] : Array Nat)[u]!
+private theorem pW1OK : PrefixAudit.prefixTableCheck (fun u => paint (gpri g) ((size (gpri g)-literalTail (gpri g))+u) == g.val) (diff (gpri g)) pW1 = true := by decide +kernel
+private def pZ0 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8] : Array Nat)[u]!
+private theorem pZ0OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) u == g.val) (diff (gsec g)) pZ0 = true := by decide +kernel
+private def pZ1 (u : Nat) : Nat := (#[0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11] : Array Nat)[u]!
+private theorem pZ1OK : PrefixAudit.prefixTableCheck (fun u => paint (gsec g) ((size (gsec g)-literalTail (gsec g))+u) == g.val) (diff (gsec g)) pZ1 = true := by decide +kernel
+def wf (v : Fin (size (gpri g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gpri g)) (size (gpri g)-literalTail (gpri g))
+    (diff (gpri g)) g.val v.val pW0 pW1
+def zf (v : Fin (size (gsec g))) : Nat :=
+  PrefixAudit.tableWeight (paint (gsec g)) (size (gsec g)-literalTail (gsec g))
+    (diff (gsec g)) g.val v.val pZ0 pZ1
+private theorem whd : diff (gpri g) ≤ size (gpri g)-literalTail (gpri g) := by decide +kernel
+private theorem zhd : diff (gsec g) ≤ size (gsec g)-literalTail (gsec g) := by decide +kernel
+private theorem wf_eq : w g = wf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ whd pW0OK pW1OK
+private theorem zf_eq : z g = zf := by
+  funext i
+  exact PrefixAudit.rawWeight_eq_tableWeight _ _ _ _ _ _ _ zhd pZ0OK pZ1OK
+private theorem cacheCap : directReceiptCheck wf zf
+    (permAt pa g) (permAt pi g) (permAt qa g) (permAt qi g) (slots g) (cap g) = true := by decide +kernel
+
+theorem thresholdOK : ∀ t ≤ cap g + 1, paddedCount (slots g) (w g) t +
+    paddedCount (slots g) (z g) (cap g + 1 - t) ≤ slots g := by
+  rw [wf_eq,zf_eq]
+  exact paddedCount_of_directReceiptCheck _ _ _ _ _ _ cacheCap
+
+private def demandFast : Prop :=
+  slots g * cap g - (1149-size g-size (gpre g)) ≤
+    (List.ofFn (fun v => wf v - 1)).sum + (List.ofFn (fun v => zf v - 1)).sum
+instance : Decidable demandFast := by unfold demandFast; infer_instance
+private theorem demandFastOK : demandFast := by decide +kernel
+theorem demandOK : demand g := by
+  unfold demand
+  rw [wf_eq, zf_eq]
+  exact demandFastOK
+
+#print axioms thresholdOK
+#print axioms demandOK
+end RectangularH3.Centered.B25_75_155.Receipt5
