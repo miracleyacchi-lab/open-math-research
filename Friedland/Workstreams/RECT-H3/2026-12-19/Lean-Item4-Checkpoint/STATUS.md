@@ -272,3 +272,18 @@ puts the pair tangent in the actual bordered contact sum
 altering the scalar guard is verified at the graph-chart level
 (`CoreFanPrivateBasis344`). All three results passed both checkers.
 These steps do not prove the full same-record charged dimension bound.
+
+## Exact literal chart extensions
+
+A single open on the original labelled parameter list gives independence
+of both selected ambient mark families (`CoreFanPhysicalMarkFrame343`).
+The normalized Gale quotient is identified with the original third-factor
+marks label by label (`CoreFanMotionSeedQuotient346`); every full-row
+competitor arises from actual third marks with the same first and second
+marks (`CoreFanMotionGaleMarks348`). The ambient marked products admit a
+rational quotient formula with a fixed complement, recovering the
+original quotient exactly at the supplied witness
+(`CoreFanAmbientQuotient348`). The literal Hessian and first-order motion
+checks and the support/flag consequence of contact-kernel equality are
+included. These statements do not assert that equality at the general
+nonfull defect or complete the charged obstruction.
