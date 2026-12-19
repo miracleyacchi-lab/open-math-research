@@ -40,8 +40,7 @@ theorem high_chart_596_on_actual_614_point {a b c r p s k d E w g q : ℕ} {H I 
       let A := extendedStack308 Sum.inl f
       ∀ x : Arm293 a b c r ⊕ J → ℂ, (A.map (eval x)).rank≤(A.map (eval x₀)).rank ∧
         ((A.map (eval x)).rank=(A.map (eval x₀)).rank →
-          finrank ℂ (extendedContact308 Sum.inl f x)≤finrank ℂ (extendedContact308 Sum.inl f x₀))) :
-
+          finrank ℂ (extendedContact308 Sum.inl f x)≤finrank ℂ (extendedContact308 Sum.inl f x₀)))
     (hs : Strict a b c)
     (ha₀ : 13≤a) (ha₁ : a≤24) (hb₀ : 600≤b) (hc₀ : 2*L a b≤c+5)
     (he₀ : 3*b<deficit a b c)
