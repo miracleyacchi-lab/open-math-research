@@ -1,0 +1,30 @@
+import ProjectiveCommonMaxima141
+import CoreFanLiteralDefect293
+namespace RectangularH3.Projective
+open Matrix
+open RectangularH3.FortyEight.SmallWide
+
+theorem marked_rank_lt_of_no_literal_span {a b c r : ℕ} {I A B C : Type}
+    [Fintype I] [Fintype A] [Fintype B] [Fintype C]
+    [DecidableEq A] [DecidableEq B] [DecidableEq C]
+    (ei : Fin r ≃ I) (ea : Fin a ≃ A) (eb : Fin b ≃ B) (ec : Fin c ≃ C)
+    (s : MarkedState141 ℂ I A B C) (hn : ¬ ComplexSpan a b c r) :
+    s.jac.rank < a*b*c := by
+  let e₁ : Arm293 a b c r ≃ I × Arms139 A B C :=
+    ei.prodCongr (ea.sumCongr (eb.sumCongr ec))
+  let e₂ : Fiber293 a b c ≃ (A × B) × C := (ea.prodCongr eb).prodCongr ec
+  let m : Mark293 a b c r := ⟨fun t i => s.x (ei t) (ea i),
+    fun t j => s.y (ei t) (eb j), fun t k => s.z (ei t) (ec k)⟩
+  have hJ : s.jac.submatrix e₁ e₂ = literalJac293 m := by
+    ext ⟨t,u⟩ ⟨⟨i,j⟩,k⟩
+    rcases u with u | (u | u) <;>
+      simp [e₁,e₂,m,MarkedState141.jac,actualJacobian139,literalJac293,Matrix.submatrix_apply]
+  have he : (literalJac293 m).rank = s.jac.rank := by
+    rw [← hJ, Matrix.rank_submatrix]
+  rw [← he]
+  have hbound : (literalJac293 m).rank < Fintype.card (Fiber293 a b c) :=
+    lt_of_le_of_ne (Matrix.rank_le_card_width _) (fun hf => hn (literal_span_iff293.mpr ⟨m,hf⟩))
+  simpa only [Fiber293,Fintype.card_prod,Fintype.card_fin] using hbound
+
+#print axioms marked_rank_lt_of_no_literal_span
+end RectangularH3.Projective
