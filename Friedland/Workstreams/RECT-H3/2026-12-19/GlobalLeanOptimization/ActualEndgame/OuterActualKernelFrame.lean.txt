@@ -1,0 +1,47 @@
+import OuterNearReceiverFrame59
+
+namespace RectangularH3.PaperOuter44.Receiver
+open Matrix LinearMap Module
+noncomputable section
+
+/-- Use the actual evaluated owner matrix, not an enlarged space. Choose
+coordinates for its full kernel without prescribing a new owner basis. -/
+def ownerKernelFrame {F O J : Type} [Field F] [Fintype O] [Fintype J]
+    (A : Matrix O J F) : Matrix J (Fin (finrank F (ker A.mulVecLin))) F :=
+  let basis := Module.finBasis F (ker A.mulVecLin)
+  Matrix.of fun i k => (basis k).val i
+
+theorem ownerKernelFrame_exact {F O J : Type} [Field F] [Fintype O] [Fintype J]
+    (A : Matrix O J F) :
+    let P := ownerKernelFrame A
+    A * P = 0 ∧ ∀ x, A.mulVec x = 0 → ∃ v, P.mulVec v = x := by
+  classical
+  dsimp only
+  let basis := Module.finBasis F (ker A.mulVecLin)
+  constructor
+  · ext i k
+    have h : A.mulVec (basis k).val = 0 := (LinearMap.mem_ker.mp (basis k).property)
+    simpa only [Matrix.mul_apply, ownerKernelFrame, Matrix.of_apply, Matrix.zero_apply, Matrix.mulVec,
+      dotProduct, Pi.zero_apply] using congrFun h i
+  · intro x hx
+    let z : ker A.mulVecLin := ⟨x, LinearMap.mem_ker.mpr hx⟩
+    refine ⟨fun k => basis.repr z k,?_⟩
+    funext j
+    have hs := congrArg (fun y : ker A.mulVecLin => y.val j) (basis.sum_repr z)
+    change ∑ i, ownerKernelFrame A j i * basis.repr z i = x j
+    simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul_of_tower,
+      Pi.smul_apply, smul_eq_mul] at hs
+    simpa only [ownerKernelFrame,Matrix.of_apply,mul_comm] using hs
+
+/-- The F-valued rank test stays on the same owner state. -/
+theorem outer_corrected_response_from_owner_frame {F O R J : Type} [Field F]
+    [Fintype O] [Fintype R] [Fintype J]
+    (A A1 : Matrix O J F) (D : Matrix R J F) (u : Matrix R O F)
+    (test : ∀ w : R → F, Matrix.vecMul w ((D-u*A1)*ownerKernelFrame A)=0 → w=0) :
+    ∀ y : R → F, ∃ x : J → F, A.mulVec x=0 ∧ (D-u*A1).mulVec x=y :=
+  corrected_onto_of_no_relation A A1 D u _ (ownerKernelFrame_exact A).1 test
+
+#print axioms ownerKernelFrame_exact
+#print axioms outer_corrected_response_from_owner_frame
+end
+end RectangularH3.PaperOuter44.Receiver
