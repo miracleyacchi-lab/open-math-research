@@ -1,0 +1,39 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+namespace RectangularH3.Centered
+
+def tailLo (B j : ℤ) := j*(B+j-1)
+def tailHi (B Q j : ℤ) := j*(B+2*Q-j-1)
+
+/-- At fixed head count the next admissible tail cardinality gives the
+smallest lower endpoint among all cardinalities that pass the upper test. -/
+theorem tailLo_monotone {B i j : ℤ} (hB : 1≤B) (hi : 0≤i) (hij : i≤j) :
+    tailLo B i ≤ tailLo B j := by
+  have hprod := mul_nonneg (sub_nonneg.mpr hij) (show 0≤B+i+j-1 by linarith)
+  unfold tailLo
+  nlinarith only [hprod]
+
+theorem tailHi_monotone {B Q i j : ℤ} (hB : 1≤B) (hij : i≤j) (hj : j≤Q) :
+    tailHi B Q i ≤ tailHi B Q j := by
+  have hprod := mul_nonneg (sub_nonneg.mpr hij) (show 0≤B+2*Q-i-j-1 by linarith)
+  unfold tailHi
+  nlinarith only [hprod]
+
+/-- A first tail passing parity and the upper endpoint suffices. No
+enumeration of later cardinalities can rescue a failed lower endpoint. -/
+theorem tail_first_candidate {B Q T H L j₀ : ℤ}
+    (hB : 1≤B) (P : ℤ → Prop) (hj₀ : 0≤j₀ ∧ j₀≤Q)
+    (hp : P j₀) (hh : T≤H+tailHi B Q j₀)
+    (hfirst : ∀ j, 0≤j → j≤Q → P j → T≤H+tailHi B Q j → j₀≤j) :
+    (∃ j, 0≤j ∧ j≤Q ∧ P j ∧ L+tailLo B j≤T ∧ T≤H+tailHi B Q j) ↔
+      L+tailLo B j₀≤T := by
+  constructor
+  · rintro ⟨j,hj,hq,hp',hl,hu⟩
+    have h := tailLo_monotone hB hj₀.1 (hfirst j hj hq hp' hu)
+    linarith only [h,hl]
+  · intro hl
+    exact ⟨j₀,hj₀.1,hj₀.2,hp,hl,hh⟩
+
+#print axioms tail_first_candidate
+#print axioms tailHi_monotone
+end RectangularH3.Centered
