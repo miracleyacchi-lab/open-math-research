@@ -731,3 +731,13 @@ normal vanishing by differentiating the genuine moving radial and pair
 equations and using the mixed Hessian conclusion. What remains is the
 assembly of all these curve inputs for the full actual defect family
 and comparison with its graded lower bound.
+
+## Receipt 39 complete
+
+`CoreFanCert39W200Join251` establishes the exact local rank gate for
+receipt 39 at its pinned physical configuration. The packed evaluator,
+all 38 physical readback strips, all 19 inverse strips, their aggregates,
+and the final joined theorem pass strict Lean and independent kernel
+replay with unchanged resource caps. No new numerical assumption is
+used. This is one additional local gate (42/76 including the two pilots),
+not closure of the q=7 row, item 4, or rectangular H3.
