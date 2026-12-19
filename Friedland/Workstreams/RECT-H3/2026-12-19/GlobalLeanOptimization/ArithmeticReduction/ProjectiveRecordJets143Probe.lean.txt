@@ -1,0 +1,51 @@
+import ProjectiveFixedPairVerticalProbe
+import Mathlib.Analysis.Calculus.Deriv.Inv
+namespace RectangularH3.Projective
+open Matrix Polynomial Filter
+open scoped Topology
+noncomputable section
+variable {I A B C W T : Type*} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+
+theorem fixed_pair_record_comp_gale_zero142
+    {U V : Type*} [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
+    (F : NormalizedFrameData142 ℂ I A B W T)
+    (record : V →ₗ[ℂ] (W × T → ℂ)) (gale : U →ₗ[ℂ] V)
+    (base : MarkedState141 ℂ I A B C)
+    (hPaths : ∀ u, ∃ s : ℂ → MarkedState141 ℂ I A B C,
+      s 0 = base ∧ (∀ t, (s t).x = (s 0).x) ∧ (∀ t, (s t).y = (s 0).y) ∧
+      ∀ j, HasDerivAt (fun t => normalizedRecord142 F (s t) j) (record (gale u) j) 0) :
+    record.comp gale = 0 := by
+  apply LinearMap.ext
+  intro u
+  obtain ⟨s,_,hx,hy,hRead⟩ := hPaths u
+  funext j
+  exact (hRead j).unique (fixed_pair_record_vertical_deriv142 F s hx hy j)
+
+theorem normalized_actual_record_quotient_jet142
+    (F : NormalizedFrameData142 ℂ I A B W T)
+    (s : MarkedState141 ℂ[X] I A B C)
+    (hc : normalizedRecordChart142 F (s.at 0)) :
+    ∃ (den : ℂ[X]) (num : W × T → ℂ[X]), den.eval 0 ≠ 0 ∧
+      (∀ t, den.eval t ≠ 0 → normalizedRecordChart142 F (s.at t) ∧
+        normalizedRecord142 F (s.at t) = fun j => (den.eval t)⁻¹*(num j).eval t) ∧
+      ∀ j, HasDerivAt (fun t => normalizedRecord142 F (s.at t) j)
+        (((num j).derivative.eval 0 -
+          normalizedRecord142 F (s.at 0) j * den.derivative.eval 0) / den.eval 0) 0 := by
+  obtain ⟨den,num,hd,hRead⟩ := normalized_record_is_cleared142 (C:=C) F s 0 hc
+  refine ⟨den,num,hd,hRead,?_⟩
+  intro j
+  have hNear : ∀ᶠ t in 𝓝 (0:ℂ), den.eval t ≠ 0 :=
+    (den.hasDerivAt (0:ℂ)).continuousAt.eventually_ne hd
+  have hj : (fun t => normalizedRecord142 F (s.at t) j) =ᶠ[𝓝 (0:ℂ)]
+      (fun t => (num j).eval t / den.eval t) := hNear.mono fun t ht => by
+    change normalizedRecord142 F (s.at t) j = (num j).eval t / den.eval t
+    exact (congrFun (hRead t ht).2 j).trans (by rw [div_eq_mul_inv,mul_comm])
+  have hAt := ((num j).hasDerivAt (0:ℂ)).fun_div (den.hasDerivAt (0:ℂ)) hd
+  refine (hAt.congr_of_eventuallyEq hj).congr_deriv ?_
+  rw [congrFun (hRead 0 hd).2 j]
+  field_simp
+
+#print axioms fixed_pair_record_comp_gale_zero142
+#print axioms normalized_actual_record_quotient_jet142
+end
+end RectangularH3.Projective
