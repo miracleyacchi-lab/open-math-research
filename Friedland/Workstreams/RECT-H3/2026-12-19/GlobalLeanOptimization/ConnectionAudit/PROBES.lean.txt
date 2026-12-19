@@ -1,0 +1,88 @@
+===== RootProbe.lean =====
+import BoundaryPlateau
+import OfficialCore107
+
+namespace RectangularH3.Backwards107
+#check @RectangularH3.Boundary.strict_terminal_grid
+#check @RectangularH3.grid_on_smaller_critical_plateau
+#check @all_iff_ends
+#check @official_iff_ends
+
+theorem residual_ends_of_terminal_probe
+    (h : ∀ a b c : ℕ, Strict a b c → Cap full a b c →
+      L a b < deficit a b c → Goal a b c) :
+    H3Exact := by
+  apply official_iff_ends.mpr
+  intro a b c hs _ hc
+  rcases le_or_gt (deficit a b c) (L a b) with ht | ht
+  · exact Boundary.strict_terminal_grid hs ht
+  · exact h a b c hs hc ht
+
+theorem terminal_small_probe : Goal 4 4 8 :=
+  Boundary.strict_terminal_grid ⟨by decide, by decide, by decide, by decide⟩ (by decide)
+
+#print axioms residual_ends_of_terminal_probe
+#print axioms terminal_small_probe
+end RectangularH3.Backwards107
+
+===== FactorProbe.lean =====
+import Mathlib.Algebra.Module.Submodule.Equiv
+import Mathlib.LinearAlgebra.Dimension.Finrank
+
+open LinearMap
+section
+variable {K U Z W Q : Type*} [Field K]
+  [AddCommGroup U] [Module K U] [AddCommGroup Z] [Module K Z]
+  [AddCommGroup W] [Module K W] [AddCommGroup Q] [Module K Q]
+
+#check LinearMap.codRestrict₂
+#check LinearMap.codRestrict₂_apply
+#check Submodule.equivMapOfInjective
+
+theorem factor_bilinear_probe
+    (d : U →ₗ[K] Z →ₗ[K] Q) (j : W →ₗ[K] Q)
+    (hj : Function.Injective j) (hr : ∀ u z, d u z ∈ LinearMap.range j) :
+    ∃ e : U →ₗ[K] Z →ₗ[K] W,
+      (∀ u, j.comp (e u) = d u) ∧
+      (∀ u, Module.finrank K (LinearMap.range (e u)) =
+        Module.finrank K (LinearMap.range (d u))) := by
+  let e := LinearMap.codRestrict₂ d j hj hr
+  have he (u : U) : j.comp (e u) = d u := by
+    ext z
+    exact LinearMap.codRestrict₂_apply d j hj hr u z
+  refine ⟨e, he, ?_⟩
+  intro u
+  have hmap : (LinearMap.range (e u)).map j = LinearMap.range (d u) := by
+    rw [← LinearMap.range_comp, he]
+  rw [← hmap]
+  exact (Submodule.equivMapOfInjective j hj (LinearMap.range (e u))).finrank_eq
+#print axioms factor_bilinear_probe
+end
+
+===== BraidProbe.lean =====
+import OuterNearReceiverMinor54
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+open Polynomial Matrix
+open scoped Polynomial
+
+theorem normalized_col_compression_probe {F I A : Type} [Field F] [Infinite F]
+    [Fintype I] [DecidableEq I] [Fintype A]
+    (J : Matrix I A F[X]) (C : Matrix A I F[X]) (L N : Matrix I I F[X])
+    (o : I → ℕ)
+    (hrows : L * (J*C)ᵀ = Matrix.of (fun i j => (X:F[X])^o i * N i j))
+    (hzero : (N.map (evalRingHom 0)).det ≠ 0) (extra : Finset F) :
+    ∃ t : F, t ≠ 0 ∧ t ∉ extra ∧ Function.Surjective (J.map (evalRingHom t)).mulVec := by
+  obtain ⟨t, ht, he, hd⟩ :=
+    RectangularH3.PaperOuter44.Receiver.lift_normalized_minor (J*C)ᵀ L N o hrows hzero extra
+  have hd' : ((J.map (evalRingHom t)) * (C.map (evalRingHom t))).det ≠ 0 := by
+    simpa only [Matrix.transpose_map, Matrix.det_transpose, Matrix.map_mul] using hd
+  have hs := Matrix.mulVec_surjective_iff_isUnit.mpr
+    ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hd'))
+  refine ⟨t,ht,he,?_⟩
+  intro y
+  obtain ⟨w,hw⟩ := hs y
+  refine ⟨(C.map (evalRingHom t)).mulVec w, ?_⟩
+  rwa [Matrix.mulVec_mulVec]
+#print axioms normalized_col_compression_probe
+
