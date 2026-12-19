@@ -1,0 +1,32 @@
+import CenteredIntervalCertificates
+namespace RectangularH3.Centered
+
+private def digit (c : Char) : Nat := c.toNat-48
+private def dbl (c d : Char) : Nat := 64*digit c+digit d
+
+private def readRoute : Nat → List Char → Option (List (Nat × Nat) × List Char)
+  | 0, cs => some ([],cs)
+  | n+1, a::b::cs => do
+      let (xs,rest) ← readRoute n cs
+      pure ((digit a,digit b)::xs,rest)
+  | _, _ => none
+
+private def readOne : List Char → Option (IntervalReceipt × List Char)
+  | m₁::m₂::d::q::f::l₁::l₂::h₁::h₂::rest => do
+      let n := digit f
+      let (ks,rest) ← readRoute (n/8) rest
+      pure (⟨dbl m₁ m₂,digit d,digit q,n%2,n/2%2,(n/4%2 : Nat),
+        dbl l₁ l₂,dbl h₁ h₂,ks⟩,rest)
+  | _ => none
+
+private def readRows : Nat → List Char → Option (List IntervalReceipt)
+  | 0, [] => some []
+  | n+1, cs => do
+      let (r,rest) ← readOne cs
+      return r :: (← readRows n rest)
+  | _, _ => none
+
+def decodeReceipts (s : String) (n : Nat) : Option (List IntervalReceipt) :=
+  readRows n s.toList
+
+end RectangularH3.Centered
