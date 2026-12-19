@@ -1,0 +1,113 @@
+import ProjectiveDescendedContact142
+import ProjectiveExactRankBridge
+import ProjectiveContactSupportSplit
+
+namespace RectangularH3.Projective
+open Matrix LinearMap Module
+open scoped Nat
+noncomputable section
+
+abbrev ProjectiveLabelA (a k : ℕ) := Axis (Anchor k) (Tail a k)
+abbrev ProjectiveLabelI (a b k : ℕ) (q : Fin b → ℕ) :=
+  Anchor k ⊕ (Σ j : Fin b, Outside a q j)
+abbrev ProjectiveAbstractState (a b c k : ℕ) (q : Fin b → ℕ) :=
+  MarkedState141 ℂ (ProjectiveLabelI a b k q) (ProjectiveLabelA a k) (Fin b) (Fin c)
+
+def AbstractProjectiveCoflag142 (a b c k E : ℕ) (q : Fin b → ℕ) : Prop :=
+  ∃ es : Anchor k ↪ Fin b, ∃ Y : Matrix (Fin b) (Fin b) ℂ,
+  ∃ d : ℕ, d < a*b*c ∧ (∀ s : ProjectiveAbstractState a b c k q, s.jac.rank ≤ d) ∧
+  ∀ f : MvPolynomial (Fin E × Retained (radialMarks (L:=Tail a k) es)) ℂ, f ≠ 0 →
+  ∃ (F : NormalizedFrameData142 ℂ (ProjectiveLabelI a b k q) (ProjectiveLabelA a k)
+    (Fin b) (Fin E) (Retained (radialMarks (L:=Tail a k) es)))
+    (s : ProjectiveAbstractState a b c k q),
+    s.good d ∧ CertifiedReferenceFrame142 es Y F ∧ normalizedRecordChart142 F s ∧
+    MvPolynomial.eval (normalizedRecord142 F s) f ≠ 0 ∧
+    let R₀ := actualRadialSpan139 s.x s.y
+    let T₀ := fun i : ProjectiveLabelI a b k q => (LinearMap.range
+      (markerTest140 (s.x i) (s.y i)).transpose.mulVecLin).map R₀.mkQ
+    let S := (actualPairContactSum139 s.x s.y s.z s.f).map R₀.mkQ
+    let Pflat := (pairSupportPerp139 s.f).map R₀.mkQ
+    let Z := S.dualAnnihilator
+    let P := Pflat.dualAnnihilator
+    P ≤ Z ∧ ((conormalMatrix139 s.f).rank < c → P = Z) ∧
+    (finrank ℂ P = c ∨ finrank ℂ P = finrank ℂ Z) ∧
+    (∀ i : ProjectiveLabelI a b k q, T₀ i ⊓ S = T₀ i ⊓ Pflat) ∧
+    ∀ i : ProjectiveLabelI a b k q, finrank ℂ (Z ⊓ (T₀ i).dualAnnihilator : Submodule ℂ _) +
+      (finrank ℂ (T₀ i) - finrank ℂ ((T₀ i ⊓ Pflat) : Submodule ℂ _)) = finrank ℂ Z
+
+theorem actual_abstract_coflag_of_defect142 {a b c k E : ℕ} {q : Fin b → ℕ}
+    (hs : Strict a b c) (hl : L a b < c) (hk : 1 ≤ k) (hka : k ≤ a)
+    (hEk : E+k ≤ a*b) (hE : E = deficit a b c)
+    (hDesc : ProjectiveDescended ℂ a b k E q) (hNo : ¬ SpanAt a b c) :
+    AbstractProjectiveCoflag142 a b c k E q := by
+  classical
+  obtain ⟨ho,es,eb,Y,hY,hDense⟩ := hDesc
+  have ha := hs.first
+  have hab := hs.ordered₁
+  have hbc := hs.ordered₂
+  have hDen : a+b+c-2 = L a b+c := by unfold L; omega
+  have hpos : 0 < L a b+c := by omega
+  have hR : expected a b c ≤ a*b := by
+    unfold expected
+    rw [hDen]
+    apply (ceilDiv_le_iff_le_mul hpos).2
+    calc
+      a*b*c = c*(a*b) := by ac_rfl
+      _ ≤ (L a b+c)*(a*b) := Nat.mul_le_mul_right _ (by omega)
+  have hRE : expected a b c + E = a*b := by
+    unfold deficit at hE
+    omega
+  have hA0 : Fintype.card (Anchor k) = k := by
+    simp only [Anchor,Fintype.card_option,Fintype.card_fin]
+    omega
+  have hA : Fintype.card (ProjectiveLabelA a k) = a := by
+    simp only [ProjectiveLabelA,Axis,Tail,Fintype.card_sum,hA0,Fintype.card_fin]
+    omega
+  have hI : Fintype.card (ProjectiveLabelI a b k q) = expected a b c := by
+    simp only [ProjectiveLabelI,Fintype.card_sum,hA0,ho]
+    omega
+  let i : Fin (expected a b c) ≃ ProjectiveLabelI a b k q :=
+    Fintype.equivOfCardEq (by rw [Fintype.card_fin,hI])
+  let ea : Fin a ≃ ProjectiveLabelA a k :=
+    Fintype.equivOfCardEq (by rw [Fintype.card_fin,hA])
+  let e : (ProjectiveLabelI a b k q ⊕ Fin E) ≃ Rim (Anchor k) (Tail a k) (Fin b) :=
+    Fintype.equivOfCardEq (by
+      simp only [Fintype.card_sum,Fintype.card_fin,hI,hRE,Rim,Fintype.card_prod,
+        show Fintype.card (Axis (Anchor k) (Tail a k)) = a from hA])
+  let : Nonempty (ProjectiveLabelI a b k q) := ⟨i ⟨0,by omega⟩⟩
+  let : Nonempty (ProjectiveLabelA a k) := ⟨ea ⟨0,by omega⟩⟩
+  let : Nonempty (Fin b) := ⟨⟨0,by omega⟩⟩
+  obtain ⟨d,s₀,hs₀,hdMax⟩ := exists_max_actual_rank141
+    (K:=ℂ) (I:=ProjectiveLabelI a b k q) (A:=ProjectiveLabelA a k) (B:=Fin b) (C:=Fin c)
+  have hd : d < a*b*c := by
+    have ht := marked_rank_lt_of_no_literal_span i ea (Equiv.refl (Fin b))
+      (Equiv.refl (Fin c)) s₀ hNo
+    rwa [hs₀.1] at ht
+  have hLong : Fintype.card (ProjectiveLabelA a k)+Fintype.card (Fin b) <
+      Fintype.card (Fin c)+2 := by
+    rw [hA,Fintype.card_fin,Fintype.card_fin]
+    unfold L at hl
+    omega
+  obtain ⟨hOut,hD⟩ := strict_rectangular_H3_contact_arithmetic141 a b c d ha hab hs.upper hd
+  have hOut' : Fintype.card (ProjectiveLabelI a b k q)-1 ≤
+      (Fintype.card (ProjectiveLabelA a k)-1)*(Fintype.card (Fin b)-1) := by
+    simp only [hI,hA,Fintype.card_fin]
+    simpa only [expected,hDen,L] using hOut
+  have hD' : d+2*Fintype.card (ProjectiveLabelI a b k q) <
+      Fintype.card (ProjectiveLabelI a b k q × Arms139 (ProjectiveLabelA a k) (Fin b) (Fin c)) := by
+    simp only [Fintype.card_prod,Arms139,Fintype.card_sum,Fintype.card_fin,hI,hA]
+    simpa only [expected,hDen,L] using hD
+  refine ⟨es,Y,d,hd,hdMax,?_⟩
+  intro f hf
+  obtain ⟨F,s,hs',hCert,hChart,hEval,hP,hPS,hTB,hDim⟩ :=
+    actual_projective_descended_contact_dense142 (K:=ℂ)
+      (H:=Anchor k) (L:=Tail a k) (C:=Fin b) (R:=Σ j : Fin b, Outside a q j)
+      (W:=Fin E) (J:=Fin c) es Y hY (ownerSel eb) e d hdMax s₀ hs₀ hLong hD' hOut' hDense f hf
+  have hSplit := support_split_of_contact_coflag s.x s.y s.z s.f hs'.2 hPS
+  refine ⟨F,s,hs',hCert,hChart,hEval,hP,?_,?_,hTB,hDim⟩
+  · simpa only [Fintype.card_fin] using hPS
+  · simpa only [Fintype.card_fin] using hSplit
+
+#print axioms actual_abstract_coflag_of_defect142
+end
+end RectangularH3.Projective
