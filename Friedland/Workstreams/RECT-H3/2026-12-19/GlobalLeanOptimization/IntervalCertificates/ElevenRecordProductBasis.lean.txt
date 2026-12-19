@@ -1,0 +1,49 @@
+import ElevenRecordReserve
+import ElevenReserveProductBasis
+
+namespace RectangularH3.ElevenCore
+open MvPolynomial Module
+noncomputable section
+
+theorem eleven_common_reserve_product_record {B E : ℕ}
+    (r : Fin 47 → Fin 3) (slot : Fin 47 → Fin 4 → Fin B)
+    (hinj : ∀ k l i j, r k=r l → slot k i=slot l j → k=l ∧ i=j)
+    (x : Fin 47 → Fin 11 → ℂ)
+    (hx_self : ∀ k, x k ⟨8+(r k).val,by omega⟩=1)
+    (hx_other : ∀ k s, s ≠ r k → x k ⟨8+s.val,by omega⟩=0)
+    (F : Fin 8 → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (a : Fin 4 → Fin 8) (hF : (⨆ i, (F (a i)).range)=⊤)
+    (P : MvPolynomial (Fin 47 × Fin E) ℂ) (hP : P≠0) :
+    ∃ (lam : ℂ) (v : Fin 47 → Fin 4 → Fin B → ℂ)
+      (G : Fin 3 → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+      (S : Fin 3 → (Fin B → ℂ) →ₗ[ℂ] (Fin 8 → Fin B → ℂ)),
+      lam≠0 ∧
+      (∀ s : Fin 3, LinearIndependent ℂ (fun p : RowSlots r s => v p.val.1 p.val.2)) ∧
+      (∀ k i, G (r k) (v k i)=lam • F (a i) (v k i) ∧
+        S (r k) (v k i)=Pi.single (a i) (-lam • v k i)) ∧
+      (∀ s y, (∑ t : Fin 8, F t (S s y t))+G s y=0) ∧
+      eval (fun j => elevenReserveMap F G (fun t => x j.1 t • ∑ i, v j.1 i) j.2) P≠0 ∧
+      (∀ s, ∃ (J : Type) (U : Basis J ℂ (Fin B → ℂ)) (e : RowSlots r s ↪ J),
+        (∀ p, U (e p)=v p.val.1 p.val.2) ∧
+        (∀ j, ∃ coeff : Fin 8 → ℂ, S s (U j)=fun i => coeff i • U j) ∧
+        LinearIndependent ℂ (fun j => (S s (U j),U j))) := by
+  let H : Fin 47 → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ) :=
+    fun k => ∑ t : Fin 8, x k ⟨t.val,by omega⟩ • F t
+  obtain ⟨lam,hLam,hS⟩ := eleven_joint_lifting (fun i => F (a i)) H hF
+  have hs : Function.Surjective (fun v : Fin 47 → Fin 4 → Fin B → ℂ =>
+      fun k => ∑ i, (H k + lam • F (a i)) (v k i)) := by
+    simpa only [fourRowSum,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply] using hS
+  obtain ⟨v,hv,hEval⟩ :=
+    four_slot_polynomial_selection r slot hinj (fun i => F (a i)) H lam hs P hP
+  obtain ⟨G,S,hGS,hKer,hA,hBasis⟩ := eleven_actual_reserve_product_basis r x v F a lam hx_self hx_other hv
+  refine ⟨lam,v,G,S,hLam,hv,hGS,hKer,?_,hBasis⟩
+  have he : (fun j : Fin 47 × Fin E =>
+      elevenReserveMap F G (fun t => x j.1 t • ∑ i, v j.1 i) j.2) =
+      fun j => (∑ i, (H j.1 + lam • F (a i)) (v j.1 i)) j.2 := by
+    funext j
+    rw [hA]
+    simp [H, LinearMap.sum_apply]
+  rwa [he]
+#print axioms eleven_common_reserve_product_record
+end
+end RectangularH3.ElevenCore
