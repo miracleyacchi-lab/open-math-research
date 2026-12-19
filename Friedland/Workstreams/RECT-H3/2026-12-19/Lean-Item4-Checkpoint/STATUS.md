@@ -209,3 +209,23 @@ This update primarily extends the proof, rather than the catalog count.
 
 The full joint chart seed and the final connection from an actual
 defective family to the charged obstruction remain in progress.
+
+## Third selector row verified
+
+**41/76 exact local rank gates** have passed. The third selector row
+((h=q=6)) is complete for the explicit shared configuration with the
+actual reserved slots: all 14 local gates, four vertices and four prefixes.
+See [verified source and replay instructions](./Q6-VERIFIED.md).
+This is not a proof of the row's generic-defect contradiction.
+
+The verified rational physical path now retains the original third-axis
+seed, satisfies the literal Jacobian kernel equations, and can be moved
+into the same Gram coordinates without changing its word. The exact
+shared-cell support and the gauge-fixed low-contact domain also pass
+independent verification. The full actual joint-record seed and the
+final geometric contradiction remain in progress.
+
+The intrinsic horizontal graph and vertical reserve-slot derivatives
+also now give a verified full formal Jacobian rank seed for the split
+literal chart, conditional on its regular common-denominator readout
+(`CoreFanActualJointSeed325`).
