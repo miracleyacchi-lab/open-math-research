@@ -1,0 +1,11 @@
+# G29 Block01: rectangular PLU and shared packed strips
+
+The selected 2208-column projection now has a checked conditional terminal: `block01_surjective_of_checked_reduced` consumes `Function.Surjective reducedMod01.mulVec`. It needs neither an assumed ownership kernel witness nor the other 37 blocks. The assumption itself is still open.
+
+A rectangular certificate `B.submatrix e id = L * U` includes the free column. One certificate then suffices both for leading-square injectivity and for transfer of `U *ᵥ q = 0` back to `B *ᵥ q = 0`; see `g29_finSucc_kernel_line_of_rect_plu`. Full rectangular factorization and normalized q vectors were reproduced with exact residue comparisons outside Lean, not yet for every literal coefficient in the independent Lean kernel.
+
+The shared strip test uses side 1, rows 1099–1102 and columns 976–1103, including the free column. Four large integer equalities, no additional axioms; this is not a proof that every digit comes from the literal reduced matrix. `gen_shared_packed_bench.py` generates the exact test from `g29_25_47_75.py`, `g29_25_47_75_light.json`, and `block01-side-q.json`. Pin of generated Lean bytes: SHA-256 `c935c6abb5378750561076681d390c9e81f9daa34886b09cdbd2a52c8cc88544`. Regenerate with `OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python gen_shared_packed_bench.py <G29-BLOCK evidence dir> <block01-side-q.json>`. Numeric certificate generation is outside the trusted kernel; the packed equalities themselves are kernel-checked.
+
+Other same-row strict-only probes: width32 4.108 s / 1,020,516 KiB; width128 5.349 s / 1,025,108 KiB; width512 16.391 s / 1,039,712 KiB; width1103 reached a 40 s timeout. The four shared width128 rows took 8.763 s strict and 2.913 s independent, with peaks 1,213,288 KiB and 901,664 KiB. These are individual probes, not full 1103×1104 measurements. No full-matrix runtime is asserted. Prefer reuse of width128 packed U strips and bounded row groups over full-width single declarations.
+
+Remaining: check the two leading factors against the actual physical submatrix via separable coordinate readback, nonzero diagonals, `Uq` and all four shared evaluations as actual values; invoke the existing 2×2 determinant proof, `hred`, then the checked terminal. Full 38-block shared layout still a separate integration.

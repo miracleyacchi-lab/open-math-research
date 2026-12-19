@@ -1,0 +1,32 @@
+===G29Block01ReducedBase
+wall=2.805 peakKiB=2993416 exit=0
+wall=3.351 peakKiB=2583708 exit=0
+replaying G29Block01ReducedBase
+===G29Block01FinalConditional
+wall=2.758 peakKiB=2995816 exit=0
+'RectangularH3.External.G29.block01_surjective_of_checked_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+wall=3.035 peakKiB=2579216 exit=0
+replaying G29Block01FinalConditional
+===G29RectPLUKernel
+wall=2.366 peakKiB=2338984 exit=0
+'RectangularH3.g29_finSucc_kernel_line_of_rect_plu' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall=2.782 peakKiB=2020004 exit=0
+replaying G29RectPLUKernel
+===G29SharedPackedBench
+wall=8.763 peakKiB=1213288 exit=0
+'G29SharedPackedBench.cert1099' does not depend on any axioms
+'G29SharedPackedBench.cert1100' does not depend on any axioms
+'G29SharedPackedBench.cert1101' does not depend on any axioms
+'G29SharedPackedBench.cert1102' does not depend on any axioms
+wall=2.913 peakKiB=901664 exit=0
+replaying G29SharedPackedBench
+===OuterNearPhysicalRows
+wall=3.097 peakKiB=2995144 exit=0
+wall=3.114 peakKiB=2995144 exit=0
+===OuterNearCollisionBudget
+wall=0.854 peakKiB=1001920 exit=0
+wall=2.587 peakKiB=1001920 exit=0
+92f7f5ece7ca4701d5d59fdf078162e21f76e0466db5477a1c7d44cbe737d866  OuterNearPhysicalRows.lean
+56b04270e475e9499d39147628adfa88ab4d5f8b82c107bb5b16dd13ed1b4a72  OuterNearCollisionBudget.lean
