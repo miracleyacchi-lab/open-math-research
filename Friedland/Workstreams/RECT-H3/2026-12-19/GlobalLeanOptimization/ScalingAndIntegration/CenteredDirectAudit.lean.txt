@@ -1,0 +1,38 @@
+import CenteredCacheAudit
+namespace RectangularH3.Centered.Histogram
+
+def directReceiptCheck {m n : Nat} (w : Fin m → Nat) (z : Fin n → Nat)
+    (p pinv : Fin m → Fin m) (q qinv : Fin n → Fin n) (e K : Nat) : Bool :=
+  decide (m ≤ e ∧ n ≤ e ∧
+    (∀ i, pinv (p i) = i) ∧ (∀ i, p (pinv i) = i) ∧
+    (∀ i, qinv (q i) = i) ∧ (∀ i, q (qinv i) = i) ∧
+    (∀ j : Fin e, (if e-m ≤ j.val then finGet (w ∘ p) (j.val-(e-m)) else 0)
+        + finGet (z ∘ q) j.val ≤ K))
+
+theorem paddedCount_of_directReceiptCheck {m n e K : Nat}
+    (w : Fin m → Nat) (z : Fin n → Nat)
+    (p pinv : Fin m → Fin m) (q qinv : Fin n → Fin n)
+    (ok : directReceiptCheck w z p pinv q qinv e K = true) :
+    ∀ t ≤ K+1, paddedCount e w t + paddedCount e z (K+1-t) ≤ e := by
+  simp only [directReceiptCheck, decide_eq_true_eq] at ok
+  obtain ⟨hm, hn, hpl, hpr, hql, hqr, cap⟩ := ok
+  let pe : Equiv.Perm (Fin m) := ⟨p,pinv,hpl,hpr⟩
+  let qe : Equiv.Perm (Fin n) := ⟨q,qinv,hql,hqr⟩
+  apply paddedCount_of_pointwise
+    (pe.symm.toEmbedding.trans (tailEmb hm))
+    (qe.symm.toEmbedding.trans (Fin.castLEEmb hn))
+  intro j
+  rw [padded_tail,padded_head]
+  exact cap j
+
+theorem paddedCount_of_cachedDirect {m n e K : Nat}
+    (w v : Fin m → Nat) (z u : Fin n → Nat)
+    (p pinv : Fin m → Fin m) (q qinv : Fin n → Fin n)
+    (hw : cachedAgreement w v) (hz : cachedAgreement z u)
+    (ok : directReceiptCheck v u p pinv q qinv e K = true) :
+    ∀ t ≤ K+1, paddedCount e w t + paddedCount e z (K+1-t) ≤ e := by
+  rw [eq_of_cachedAgreement w v hw, eq_of_cachedAgreement z u hz]
+  exact paddedCount_of_directReceiptCheck v u p pinv q qinv ok
+
+#print axioms paddedCount_of_cachedDirect
+end RectangularH3.Centered.Histogram
