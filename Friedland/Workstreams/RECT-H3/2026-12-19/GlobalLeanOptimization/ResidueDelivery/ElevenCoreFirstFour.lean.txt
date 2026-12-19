@@ -1,0 +1,92 @@
+import ContactOpen
+import Mathlib.Analysis.Complex.Basic
+
+namespace RectangularH3.ElevenCore
+open Matrix MvPolynomial RectangularH3.Contact
+
+abbrev CoreRecordVariable (B H : ℕ) := Fin 6 × Fin H × Fin B
+
+def coreRecordRows {B H : ℕ} (z : CoreRecordVariable B H → ℂ) (i : Fin 6) :
+    Matrix (Fin H) (Fin B) ℂ := fun p q => z (i,p,q)
+
+noncomputable def coreRecordFirstFourPoly (B H : ℕ) :
+    Matrix (Fin H) (Fin 4 × Fin B) (MvPolynomial (CoreRecordVariable B H) ℂ) :=
+  fun p q => X (⟨q.1.val, by omega⟩,p,q.2)
+
+theorem eleven_first_four_generic {B H : ℕ} (hH : H≤4*B) :
+    Generic (fun z : CoreRecordVariable B H → ℂ =>
+      Function.Surjective ((coreRecordFirstFourPoly B H).map (eval z)).mulVec) := by
+  classical
+  have he : Nonempty (Fin H ↪ Fin 4 × Fin B) := by
+    apply Function.Embedding.nonempty_of_card_le
+    simpa using hH
+  let e := Classical.choice he
+  let z : CoreRecordVariable B H → ℂ :=
+    fun j => if j.1.val=(e j.2.1).1.val ∧ j.2.2=(e j.2.1).2 then 1 else 0
+  apply generic_surjective
+  refine ⟨z,?_⟩
+  apply Matrix.mulVec_surjective_iff_exists_right_inverse.mpr
+  let R : Matrix (Fin 4 × Fin B) (Fin H) ℂ := fun i j => if i=e j then 1 else 0
+  refine ⟨R,?_⟩
+  ext p q
+  rw [Matrix.mul_apply,Finset.sum_eq_single (e q)]
+  · change (eval z (X (⟨(e q).1.val,by omega⟩,p,(e q).2))) * (if e q=e q then 1 else 0)=_
+    rw [eval_X]
+    by_cases h : p=q
+    · subst q
+      simp [z]
+    · have hn : ¬ ((e q).1.val = (e p).1.val ∧ (e q).2 = (e p).2) := by
+        rintro ⟨h1,h2⟩
+        exact h ((e.injective (Prod.ext (Fin.ext h1) h2)).symm)
+      simp [z, hn,h]
+  · intro j _ hj
+    change _ * (if j=e q then 1 else 0)=0
+    simp [hj]
+  · simp
+
+theorem eleven_graph_pivots_generic {B H : ℕ}
+    (P : Fin 6 → Matrix (Fin B) (Fin H) ℂ)
+    (hP : ∀ i, ∃ W : Matrix (Fin H) (Fin B) ℂ, P i*W=1) :
+    Generic (fun z : CoreRecordVariable B H → ℂ =>
+      ∀ i, (P i * coreRecordRows z i).det ≠ 0) := by
+  classical
+  refine generic_forall (fun i : Fin 6 => ?_)
+  let W : Matrix (Fin H) (Fin B) (MvPolynomial (CoreRecordVariable B H) ℂ) :=
+    fun p q => X (i,p,q)
+  let C₀ : ℂ →+* MvPolynomial (CoreRecordVariable B H) ℂ := C
+  let M₀ : Matrix (Fin B) (Fin B) (MvPolynomial (CoreRecordVariable B H) ℂ) := (P i).map C₀ * W
+  let d : MvPolynomial (CoreRecordVariable B H) ℂ := M₀.det
+  have hEval (z : CoreRecordVariable B H → ℂ) :
+      eval z d=(P i * coreRecordRows z i).det := by
+    have hP' : ((P i).map C₀).map (eval z)=P i := by
+      ext p q
+      change eval z (C (P i p q))=_
+      exact eval_C _
+    have hW : W.map (eval z)=coreRecordRows z i := by
+      ext p q
+      change eval z (X (i,p,q))=_
+      exact eval_X _
+    rw [show d=M₀.det from rfl,RingHom.map_det,RingHom.mapMatrix_apply,
+      show M₀=(P i).map C₀ * W from rfl,Matrix.map_mul,hP',hW]
+  obtain ⟨M,hM⟩ := hP i
+  let z : CoreRecordVariable B H → ℂ := fun j => M j.2.1 j.2.2
+  have hz : eval z d=1 := by
+    rw [hEval,show coreRecordRows z i=M from rfl,hM,Matrix.det_one]
+  refine ⟨d,?_,?_⟩
+  · intro hd
+    rw [hd,map_zero] at hz
+    exact zero_ne_one hz
+  · intro w hw
+    rwa [←hEval w]
+
+theorem eleven_six_guard_first_four {B H : ℕ} (hH : H≤4*B)
+    (P : Fin 6 → Matrix (Fin B) (Fin H) ℂ)
+    (hP : ∀ i, ∃ W : Matrix (Fin H) (Fin B) ℂ, P i*W=1)
+    (q : MvPolynomial (CoreRecordVariable B H) ℂ) (hq : q≠0) :
+    ∃ z, Function.Surjective ((coreRecordFirstFourPoly B H).map (eval z)).mulVec ∧
+      (∀ i, (P i * coreRecordRows z i).det ≠ 0) ∧ eval z q≠0 := by
+  have hg : Generic fun z => eval z q≠0 := ⟨q,hq,fun _ h => h⟩
+  exact ((eleven_first_four_generic hH).and ((eleven_graph_pivots_generic P hP).and hg)).nonempty
+
+#print axioms eleven_six_guard_first_four
+end RectangularH3.ElevenCore
