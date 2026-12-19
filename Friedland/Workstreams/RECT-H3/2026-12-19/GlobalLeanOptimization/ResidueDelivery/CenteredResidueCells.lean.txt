@@ -1,0 +1,175 @@
+import Mathlib.Data.Finset.Max
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Data.Int.Basic
+import Lean.Elab.Tactic.Omega
+
+namespace RectangularH3.Centered.ResidueGridAudit
+open Finset
+
+theorem gridCell_exists (cuts : Finset Int) (a g s : Int)
+    (hg : 0 < g) (hs : 0 ≤ s ∧ s < a)
+    (h0 : 0 ∈ cuts) (ha : a ∈ cuts)
+    (hd : ∀ x ∈ cuts, g ∣ x) (hds : g ∣ s) :
+    ∃ l h, l ∈ cuts ∧ h+g ∈ cuts ∧
+      0 ≤ l ∧ l ≤ s ∧ s ≤ h ∧ h < a ∧
+      ∀ c ∈ cuts, (l < c ↔ s < c) ∧ (h < c ↔ s < c) := by
+  let L := cuts.filter fun x => x ≤ s
+  let H := cuts.filter fun x => s < x
+  have hL : L.Nonempty := ⟨0, mem_filter.mpr ⟨h0,hs.1⟩⟩
+  have hH : H.Nonempty := ⟨a, mem_filter.mpr ⟨ha,hs.2⟩⟩
+  let l := L.max' hL
+  let z := H.min' hH
+  have hl := mem_filter.mp (max'_mem L hL)
+  have hz := mem_filter.mp (min'_mem H hH)
+  have hl0 : 0 ≤ l := le_max' L _ (mem_filter.mpr ⟨h0,hs.1⟩)
+  have hza : z ≤ a := min'_le H _ (mem_filter.mpr ⟨ha,hs.2⟩)
+  have hlS : l ≤ s := hl.2
+  have hSz : s < z := hz.2
+  have hp : g ≤ z-s := by
+    obtain ⟨v,hv⟩ := Int.dvd_sub (hd z hz.1) hds
+    have hv0 : 0 < v := by
+      by_contra hn
+      have hneg : g*v ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hg.le (by omega)
+      omega
+    have hv1 : 1 ≤ v := by omega
+    have hh := mul_le_mul_of_nonneg_left hv1 hg.le
+    simp only [mul_one] at hh
+    omega
+  refine ⟨l,z-g,hl.1,?_,hl0,hlS,by omega,by omega,?_⟩
+  · have he : z-g+g=z := by omega
+    rw [he]
+    exact hz.1
+  intro c hc
+  constructor
+  · constructor
+    · intro hc'
+      by_contra hn
+      have hh : c ≤ l := le_max' L _ (mem_filter.mpr ⟨hc,by omega⟩)
+      omega
+    · omega
+  · constructor
+    · omega
+    · intro hc'
+      have hh : z ≤ c := min'_le H _ (mem_filter.mpr ⟨hc,hc'⟩)
+      omega
+
+def parityLo (l p : Int) : Int := l + (p-l)%2
+def parityHi (h p : Int) : Int := h - (h-p)%2
+
+theorem parity_clip (l h y : Int) (hl : l ≤ y) (hh : y ≤ h) :
+    parityLo l (y%2) ≤ y ∧ y ≤ parityHi h (y%2) := by
+  unfold parityLo parityHi
+  omega
+
+theorem target_of_cell {κ : Type} (cuts : Finset Int)
+    (a g s : Int) (U : Int → Int) (key : Int → Int → κ) (box : κ → Int × Int)
+    (cell : ∃ l h, l ∈ cuts ∧ h+g ∈ cuts ∧
+      0 ≤ l ∧ l ≤ s ∧ s ≤ h ∧ h < a ∧
+      ∀ c ∈ cuts, (l < c ↔ s < c) ∧ (h < c ↔ s < c))
+    (stable : ∀ x z, 0 ≤ x → z < a → x ≤ z →
+      (∀ c∈cuts, x<c ↔ z<c) → ∀ p, key x p = key z p)
+    (decreasing : ∀ x z, 0 ≤ x → z < a → x ≤ z →
+      (∀ c∈cuts, x<c ↔ z<c) → U z ≤ U x)
+    (rows : ∀ l h, l ∈ cuts → h+g ∈ cuts → 0≤l → l≤h → h<a →
+      (∀ c∈cuts, l<c ↔ h<c) → ∀ p, 0≤p → p<2 →
+      parityLo (U h) p ≤ parityHi (U l) p →
+      (box (key l p)).1 ≤ parityLo (U h) p ∧
+      parityHi (U l) p ≤ (box (key l p)).2) :
+    let y := U s
+    (box (key s (y%2))).1 ≤ y ∧ y ≤ (box (key s (y%2))).2 := by
+  obtain ⟨l,h,hlc,hhc,hl0,hls,hsh,hha,hcut⟩ := cell
+  have h₁ : U h ≤ U s :=
+    decreasing s h (by omega) hha hsh (fun c hc => (hcut c hc).2.symm)
+  have h₂ : U s ≤ U l :=
+    decreasing l s hl0 (by omega) hls (fun c hc => (hcut c hc).1)
+  have hpar := parity_clip _ _ _ h₁ h₂
+  have hc := rows l h hlc hhc hl0 (hls.trans hsh) hha
+    (fun c hc => (hcut c hc).1.trans (hcut c hc).2.symm)
+    (U s%2) (by omega) (by omega) (hpar.1.trans hpar.2)
+  have hk := stable l s hl0 (by omega) hls (fun c hc => (hcut c hc).1) (U s%2)
+  rw [hk] at hc
+  exact ⟨hc.1.trans hpar.1,hpar.2.trans hc.2⟩
+
+theorem floor_shift_step (s x a : Int) (ha : 0 < a) (hs : 0 ≤ s ∧ s < a) :
+    (s-x)/a = -(x/a) - if s < x%a then 1 else 0 := by
+  have hne : a ≠ 0 := ne_of_gt ha
+  have hm₀ := Int.emod_nonneg x hne
+  have hm₁ := Int.emod_lt_of_pos x ha
+  have h := Int.emod_add_ediv_mul x a
+  have he : s-x = (s-x%a)+(-(x/a))*a := by
+    linear_combination h
+  rw [he,Int.add_mul_ediv_right _ _ hne]
+  by_cases hc : s < x%a
+  · rw [if_pos hc, Int.ediv_eq_neg_one_of_neg_of_le (by omega) (by omega)]
+    omega
+  · rw [if_neg hc,Int.ediv_eq_zero_of_lt (by omega) (by omega)]
+    omega
+
+theorem floor_shift_constant (s t x a : Int) (ha : 0<a)
+    (hs : 0≤s ∧ s<a) (ht : 0≤t ∧ t<a)
+    (cut : s<x%a ↔ t<x%a) : (s-x)/a=(t-x)/a := by
+  rw [floor_shift_step s x a ha hs, floor_shift_step t x a ha ht]
+  by_cases h : s<x%a
+  · simp [h,cut.mp h]
+  · have h' : ¬t < x%a := fun ht' => h (cut.mpr ht')
+    simp [h,h']
+
+def cCuts (a r : Int) : Finset Int := {0,a,r%a,(2*r)%a,(3*r)%a,(-r)%a}
+
+def rawKey (a r m d k s p : Int) : Int × Int × Int × Bool × Bool × Int :=
+  let b₁ := (s-r)/a
+  let b₂ := (s-2*r)/a
+  let b₃ := (s-3*r)/a
+  let M := m+b₂-b₃
+  let D := d+b₁-b₃
+  let K₀ := k+b₁
+  let K₁ := k-(s-(-r))/a
+  let f := decide (min K₀ K₁≤D)
+  let w := f && decide (K₀≤D)
+  let q := min D (M-D-1)
+  (M,D, q-(if q=D-1 ∧ p=1 then 1 else 0),f,w,p)
+
+theorem rawKey_stable (a r m d k x z p : Int)
+    (ha : 0<a) (hx : 0≤x ∧ x<a) (hz : 0≤z ∧ z<a)
+    (hc : ∀ y ∈ cCuts a r, x<y ↔ z<y) :
+    rawKey a r m d k x p = rawKey a r m d k z p := by
+  have f (u : Int) (hu : u%a ∈ cCuts a r) :
+    (x-u)/a=(z-u)/a := floor_shift_constant x z u a ha hx hz (hc _ hu)
+  simp only [rawKey,f r (by simp [cCuts]),f (2*r) (by simp [cCuts]),
+    f (3*r) (by simp [cCuts]), f (-r) (by simp [cCuts])]
+
+def phaseTarget (a r N A B C shift s : Int) : Int :=
+  A*((s-2*r)/a)+B*((s-r)/a)-(N*s)/a+C+shift
+
+theorem phaseTarget_antitone (a r N A B C shift x z : Int)
+    (ha : 0<a) (hN : 0≤N) (hx : 0≤x ∧ x<a) (hz : 0≤z ∧ z<a)
+    (hle : x≤z) (hc : ∀ y ∈ cCuts a r, x<y ↔ z<y) :
+    phaseTarget a r N A B C shift z ≤ phaseTarget a r N A B C shift x := by
+  have f (u : Int) (hu : u%a ∈ cCuts a r) :
+    (x-u)/a=(z-u)/a := floor_shift_constant x z u a ha hx hz (hc _ hu)
+  unfold phaseTarget
+  rw [f r (by simp [cCuts]), f (2*r) (by simp [cCuts])]
+  have h := Int.ediv_le_ediv ha (mul_le_mul_of_nonneg_left hle hN)
+  omega
+
+theorem cuts_dvd (a r g : Int) (ha : g ∣ a) (hr : g ∣ r) :
+    ∀ x∈cCuts a r, g ∣ x := by
+  intro x hx
+  have emod (u : Int) (hu : g ∣ u) : g ∣ u%a := by
+    simpa using Int.dvd_emod_add_of_dvd_add (c:=0) (by simpa using hu) ha
+  simp only [cCuts, mem_insert, mem_singleton] at hx
+  rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact dvd_zero _
+  · exact ha
+  · exact emod _ hr
+  · exact emod _ (dvd_mul_of_dvd_right hr _)
+  · exact emod _ (dvd_mul_of_dvd_right hr _)
+  · exact emod _ (by simpa using Int.dvd_sub (dvd_zero g) hr)
+
+#print axioms gridCell_exists
+#print axioms target_of_cell
+#print axioms rawKey_stable
+#print axioms phaseTarget_antitone
+#print axioms cuts_dvd
+end RectangularH3.Centered.ResidueGridAudit
