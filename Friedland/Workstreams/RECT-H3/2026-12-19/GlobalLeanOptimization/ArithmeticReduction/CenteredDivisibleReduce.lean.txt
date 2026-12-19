@@ -1,0 +1,12 @@
+import UniformGlobal
+namespace RectangularH3.Centered
+
+/-- The prior general constructive theorem covers this overlap without
+selecting a paired mask or producing a receiver certificate. -/
+theorem grid_without_masks_if_divisible {a b c : ℕ} (hs : Strict a b c)
+    (hl : L a b ≤ c) (div : a ∣ expected a b c ∨ b ∣ expected a b c) :
+    GridSpan a b c (expected a b c) :=
+  RectangularH3.Packet.Multi.long_of_either_divides hs hl div
+
+#print axioms grid_without_masks_if_divisible
+end RectangularH3.Centered
