@@ -1,0 +1,82 @@
+**Original checksums and Lean 4.33.1 / mathlib 0df444a360eaa60ab8c11dca51a86af692955474**
+34c0f8750b5a2ed25597187f9bc6370438f475429f99c762c41899143bd22b6c  raw/LongSecond.lean
+a446e386b651d6b7c1712600a6d2dfff13e969eb446ac11d325ec06aef90ab11  raw/LongThird.lean
+===RawSlotOmega.log
+LowDeficitSecondSlotK9.lean:22:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 12
+  h ≥ 0
+  h - 9*i ≤ -19
+  g ≥ 0
+  g - 170*i ≥ -1530
+  f ≥ 341
+  f - 4*i ≥ -5
+  d ≥ 170
+  -1 ≤ 2*d - f ≤ 0
+  c ≥ 0
+  c - 2*f ≤ 18
+  2*c - 3*f ≥ 28
+where
+ c := ↑e
+ d := ↑(b - 9) / 2
+ f := ↑(b - 9)
+ g := ↑(a - 10) * ↑((b - 9) / 2)
+ h := ↑(a - (9 + 1)) * ↑((b - 9) / 2)
+ i := ↑(a - 1)
+'RectangularH3.LowDeficit127.LongSecond.widthfree_second_slot_S_k9' depends on axioms: [propext, sorryAx, Quot.sound]
+===RawThirdTruncation.log
+LongThird.lean:20:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ f ≤ 2
+  f ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  c + d ≤ 1
+  2*c - f ≤ -1
+where
+ c := ↑b
+ d := ↑a
+ f := ↑(e - (a + b - 2))
+'RectangularH3.LowDeficit127.LongThird.excess_ge_three' depends on axioms: [sorryAx]
+'RectangularH3.LowDeficit127.LongThird.endpoint_spec' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.LowDeficit127.LongThird.grid_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+===lite-LowDeficitInterval127.strict
+wall=3.377 peakKiB=2993024 exit=0
+===lite-LowDeficitInterval127.kernel
+wall=3.461 peakKiB=2564532 exit=0
+===lite-LowDeficitProjection127.strict
+wall=3.749 peakKiB=3044160 exit=0
+===lite-LowDeficitProjection127.kernel
+wall=3.521 peakKiB=2561396 exit=0
+===check-LongSecond.strict
+wall=2.826 peakKiB=2994308 exit=0
+===check-LongSecond.log
+'RectangularH3.LowDeficit127.LongSecond.endpoint_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.LowDeficit127.LongSecond.deficit_lt_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.LowDeficit127.LongSecond.widthfree_second_slot_S_k9' depends on axioms: [propext, Quot.sound]
+'RectangularH3.LowDeficit127.LongSecond.grid_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+===check-LongSecond.kernel
+wall=3.424 peakKiB=2577356 exit=0
+===check-LongSecond.kernel.log
+replaying LongSecond
+===check-LongThird.strict
+wall=2.771 peakKiB=3009300 exit=0
+===check-LongThird.log
+'RectangularH3.LowDeficit127.LongThird.excess_ge_three' depends on axioms: [propext, Quot.sound]
+'RectangularH3.LowDeficit127.LongThird.endpoint_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.LowDeficit127.LongThird.grid_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+===OuterNearCollisionMinor
+wall=3.116 peakKiB=2476876 exit=0
+wall=3.167 peakKiB=2476876 exit=0
+===G29Block01PointProduct
+wall=3.084 peakKiB=2994256 exit=0
+wall=3.319 peakKiB=2576152 exit=0
+'RectangularH3.External.G29.selected_slice_outer01' depends on axioms: [propext, Classical.choice, Quot.sound]
+===G29Block01Reduced
+wall=2.754 peakKiB=3026944 exit=0
+wall=3.729 peakKiB=2609152 exit=0
+'RectangularH3.External.G29.reducedMod01_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
