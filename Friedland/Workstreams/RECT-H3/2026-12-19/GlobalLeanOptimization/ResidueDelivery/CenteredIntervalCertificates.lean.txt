@@ -1,0 +1,145 @@
+import CenteredStrideTwoTokens
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Tactic.LinearCombination
+
+open scoped BigOperators
+namespace RectangularH3.Centered
+
+structure BandSpec where
+  first : ℤ
+  size : ℕ
+  deriving DecidableEq
+
+def BandSpec.low (B : BandSpec) (k : ℕ) : ℤ :=
+  (k : ℤ)*(B.first+k-1)
+def BandSpec.high (B : BandSpec) (k : ℕ) : ℤ :=
+  (k : ℤ)*(B.first+2*B.size-k-1)
+
+structure PacketSpec where
+  head : BandSpec
+  tail : BandSpec
+  forced : ℤ
+  deriving DecidableEq
+
+def PacketSpec.low (P : PacketSpec) (k : ℕ × ℕ) : ℤ :=
+  P.forced + P.head.low k.1 + P.tail.low k.2
+def PacketSpec.high (P : PacketSpec) (k : ℕ × ℕ) : ℤ :=
+  P.forced + P.head.high k.1 + P.tail.high k.2
+
+def PacketSpec.mass (P : PacketSpec) (y : ℤ) : Prop :=
+  ∃ (k l : ℕ) (p : Fin k → Fin P.head.size) (q : Fin l → Fin P.tail.size),
+    StrictMono p ∧ StrictMono q ∧
+    P.forced +
+      ((∑ i, (P.head.first+2*((P.head.size:ℤ)-1-(p i).val))) +
+       (∑ i, (P.tail.first+2*((P.tail.size:ℤ)-1-(q i).val)))) = y
+
+private theorem twice_sum_fin (k : ℕ) :
+    2 * ((∑ i : Fin k, i.val) : ℤ) = (k : ℤ)*(k-1) := by
+  have hsum : (∑ i : Fin k, i.val) = ∑ i ∈ Finset.range k, i := by
+    rw [Finset.sum_fin_eq_sum_range]
+    apply Finset.sum_congr rfl
+    intro i hi
+    simp [Finset.mem_range.mp hi]
+  have h := Finset.sum_range_id_mul_two k
+  rw [← hsum] at h
+  by_cases hk : k = 0
+  · subst k
+    simp
+  · have hk' : 1≤k := by omega
+    have hf : ((∑ i : Fin k, i.val):ℤ)*2 =
+        (k:ℤ)*((k-1:ℕ):ℤ) := by exact_mod_cast h
+    rw [Nat.cast_sub hk',Nat.cast_one] at hf
+    linear_combination hf
+
+theorem packet_mass_of_interval (P : PacketSpec) (k : ℕ × ℕ) (y : ℤ)
+    (hk : k.1 ≤ P.head.size) (hl : k.2 ≤ P.tail.size)
+    (ha : P.low k ≤ y) (hb : y ≤ P.high k) (hp : (P.high k-y)%2=0) :
+    P.mass y := by
+  have hhw : P.head.high k.1-P.head.low k.1 =
+      2*((k.1 * (P.head.size-k.1) : ℕ):ℤ) := by
+    unfold BandSpec.high BandSpec.low
+    rw [Nat.cast_mul,Nat.cast_sub hk]
+    ring
+  have htw : P.tail.high k.2-P.tail.low k.2 =
+      2*((k.2 * (P.tail.size-k.2) : ℕ):ℤ) := by
+    unfold BandSpec.high BandSpec.low
+    rw [Nat.cast_mul,Nat.cast_sub hl]
+    ring
+  let dz : ℤ := (P.high k-y)/2
+  let D := dz.toNat
+  have hz : 0≤dz := Int.ediv_nonneg (sub_nonneg.mpr hb) (by decide)
+  have hc : (D:ℤ)=dz := Int.toNat_of_nonneg hz
+  have hdrop : 2*(D:ℤ)=P.high k-y := by rw [hc]; dsimp [dz]; omega
+  have hD' : (D:ℤ) ≤ ((k.1*(P.head.size-k.1)+k.2*(P.tail.size-k.2) : ℕ):ℤ) := by
+    push_cast
+    unfold PacketSpec.low at ha
+    unfold PacketSpec.high at hdrop
+    omega
+  have hD : D ≤ k.1*(P.head.size-k.1)+k.2*(P.tail.size-k.2) := by exact_mod_cast hD'
+  obtain ⟨p,q,hm,hn,he⟩ := choose_two_stride_two_bands hk hl hD
+    (P.head.first+2*((P.head.size:ℤ)-1)) (P.tail.first+2*((P.tail.size:ℤ)-1))
+  refine ⟨k.1,k.2,p,q,hm,hn,?_⟩
+  simp_rw [show ∀ (c n i : ℤ), c+2*(n-1-i)=c+2*(n-1)-2*i by intros; ring]
+  rw [he]
+  push_cast
+  have h1 := twice_sum_fin k.1
+  have h2 := twice_sum_fin k.2
+  unfold PacketSpec.high BandSpec.high at hdrop
+  linear_combination -hdrop - h1 - h2
+
+def checkChain (P : PacketSpec) (par : ℤ) : List (ℕ × ℕ) → ℤ → ℤ → Bool
+  | [], l, h => decide (h<l)
+  | k::ks, l, h =>
+    decide (k.1≤P.head.size ∧ k.2≤P.tail.size ∧ P.low k≤l ∧
+      l≤P.high k ∧ (P.high k)%2=par) &&
+    checkChain P par ks (P.high k+2) h
+
+theorem checkChain_sound (P : PacketSpec) (ks : List (ℕ × ℕ)) (par l h : ℤ)
+    (hc : checkChain P par ks l h=true)
+    (hl : l%2=par) :
+    ∀ y, l≤y → y≤h → y%2=par → P.mass y := by
+  induction ks generalizing l with
+  | nil =>
+    have hno : h<l := of_decide_eq_true hc
+    intro y hy hy' _
+    omega
+  | cons k ks ih =>
+    simp only [checkChain,Bool.and_eq_true,decide_eq_true_eq] at hc
+    obtain ⟨⟨hk,ht,hlk,hlh,hp⟩,hrest⟩ := hc
+    intro y hy hy' hpy
+    by_cases he : y≤P.high k
+    · exact packet_mass_of_interval P k y hk ht (hlk.trans hy) he (by omega)
+    · exact ih _ hrest (by omega) y (by omega) hy' hpy
+
+def rawPacket (M d q force chosen : ℕ) : PacketSpec :=
+  let k := (M:ℤ)-q
+  let fc := min force d
+  let ft := min force q
+  ⟨⟨k-d+1,d-fc⟩,⟨(d:ℤ)-q+1,q-ft⟩,
+    (chosen:ℤ)*(fc*(k+d-1)+ft*((d:ℤ)+q-1))⟩
+
+structure IntervalReceipt where
+  m : ℕ
+  d : ℕ
+  q : ℕ
+  force : ℕ
+  chosen : ℕ
+  par : ℤ
+  lo : ℤ
+  hi : ℤ
+  windows : List (ℕ × ℕ)
+
+def IntervalReceipt.packet (r : IntervalReceipt) : PacketSpec :=
+  rawPacket r.m r.d r.q r.force r.chosen
+
+def IntervalReceipt.accept (r : IntervalReceipt) : Bool :=
+  decide (r.lo%2=r.par) && checkChain r.packet r.par r.windows r.lo r.hi
+
+theorem IntervalReceipt.sound (r : IntervalReceipt) (hr : r.accept=true)
+    (y : ℤ) (hy : r.lo≤y) (hh : y≤r.hi) (hypar : y%2=r.par) :
+    r.packet.mass y := by
+  simp only [IntervalReceipt.accept, Bool.and_eq_true, decide_eq_true_eq] at hr
+  exact checkChain_sound _ _ _ _ _ hr.2 hr.1 y hy hh hypar
+
+#print axioms IntervalReceipt.sound
+end RectangularH3.Centered
