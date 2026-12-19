@@ -1132,3 +1132,20 @@ therefore does not require a separate derivative of the third
 marks. Contact-flag motion rank and the physical incidence readout
 still have to be identified for the grid obstruction.
 CoreFanFrozenActualArc548 identifies the cleared polynomial border with the evaluated original border along the entire guarded arc, when fed the exact marked-word readback and fixed pairs.
+
+## Actual full-support moving annihilator on the original Gram seed
+
+`CoreFanSameGramWordArc549` realizes the cleared border and marked
+support word simultaneously on the same original Gram arc. Its
+constant pair readout, original ordering, common first scalar,
+derivative, and pointwise support word are explicit. 
+`CoreFanSameGramFullMotionCharge552` uses the exact word-support
+derivative `CoreFanMotionSupportCovectorRank550` and genuine
+annihilator membership `CoreFanFrozenContactWord549` to prove the
+HIGHER vertical lower charge on the full-support branch:
+`1+r*w ≤ rank(dZ)+c*dim Z`. It retains the whole-border derivative
+readout with a linear dual section, not just the numerical lower
+bound or the restriction to the old support. The uniform literal
+fibres and maximality of the original chart's border are stated
+inputs of this entrypoint. The separate comparison with the
+fixed-record incidence and the official GridSpan proof remain open.
