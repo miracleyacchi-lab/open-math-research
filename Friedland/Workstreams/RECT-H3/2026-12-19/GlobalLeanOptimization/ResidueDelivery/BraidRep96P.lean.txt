@@ -1,0 +1,9 @@
+import BraidRep96Data
+open scoped BigOperators
+namespace BraidRep96Data
+set_option maxRecDepth 4000 in
+set_option maxHeartbeats 3000000 in
+theorem productP : ∀ i j : N, (∑ k, pivotL i k * pivotU k j)%1009=P i j := by decide +kernel
+
+#print axioms productP
+end BraidRep96Data
