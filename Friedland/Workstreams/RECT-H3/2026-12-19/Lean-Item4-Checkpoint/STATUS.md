@@ -1182,3 +1182,31 @@ have simultaneous zero border value and zero border derivative. The
 quotient inclusion preserves the motion rank. The fixed-record incidence
 upper comparison on physical tangent directions has not been proved by this
 checkpoint. Item 4 remains open.
+
+## Physical chart: shared raw Gram marks and pinned record derivative
+
+Strict Lean plus an independent kernel replay checked the common
+physical/raw Gram pair variables (565, 568) and proved that the literal
+physical quotient is exactly the quotient by the original radial span
+(567). The free complement is independent of the raw Gram variables.
+
+For the existing h=q+1 physical construction, guard hitting can be
+witnessed with the prescribed labelled marked pairs pinned to their
+coordinate vectors (569–570). Substituting these fixed values preserves
+density of the scalar/private graph record (571–572); its derivative
+on that pinned chart is still surjective (573). The pointwise upper
+comparison (566) needs only one auxiliary flag jet per direction rather
+than a globally linear choice of all such jets.
+
+The fixed-record upper rank comparison is not yet established. The
+arbitrary-open alignment (568) is for the unpinned chart; the raw Gram
+flag on the pinned chart must still be shown compatible with the
+normalized coordinates in the differentiated incidence. Item 4 and
+the official H3 theorem remain open.
+
+Each retained pinned cell is an actual pair tangent direction at its
+designated original label (574). If the pullback of a quotient covector
+annihilates that tangent, the covector evaluates to zero on the exact
+physical quotient column (575). This is the pointwise vanishing
+identity to differentiate. It is not yet the derivative cancellation
+for every augmented physical direction on one normalized Gram chart.
