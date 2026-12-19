@@ -1,0 +1,167 @@
+Lean 4.33.1 / -j1 -M3350 -DwarningAsError=true / independent leanchecker -v
+
+==== ParametricMiddleRoutesProbe
+87e966119f2468b08a7e7c3621508636553693a1bbffedefdd3f436f8a26ebe0  ParametricMiddleRoutesProbe.lean
+strict: wall=3.068 peakKiB=3047020 exit=0
+kernel: wall=3.112 peakKiB=2628416 exit=0
+log: 'RectangularH3.Backwards107.Parametric.all_of_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Backwards107.Parametric.official_iff_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Backwards107.Parametric.child_iff_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying ParametricMiddleRoutesProbe
+
+==== ParametricLiteralProbe
+67f9a1fc1b54af90548e5b2223716e398fb9c06ae90e9a742e7d864669a7c219  ParametricLiteralProbe.lean
+strict: wall=2.648 peakKiB=3039060 exit=0
+kernel: wall=2.969 peakKiB=2628420 exit=0
+log: 'RectangularH3.Backwards107.Parametric.Reference.strict_literal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Backwards107.Parametric.Reference.child_literal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Backwards107.Parametric.Reference.strict_iff_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Backwards107.Parametric.Reference.child_iff_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel.log: replaying ParametricLiteralProbe
+
+==== ParametricPaperOrderProbe
+b8a5709c2b3ab8a29dd6e44b936cefd4fbce8464e0838e252382951524536322  ParametricPaperOrderProbe.lean
+strict: wall=2.192 peakKiB=3041872 exit=0
+kernel: wall=2.786 peakKiB=2628412 exit=0
+log: 'RectangularH3.Backwards107.Parametric.paperRows_iff_openCells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Backwards107.Parametric.literal_h3_iff_paperRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Backwards107.Parametric.literal_child_iff_paperRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel.log: replaying ParametricPaperOrderProbe
+
+==== ParametricChildMiddleProbe
+29c79ece68e9388363e0b7ecbc8b3a1031f59d53fb429a0b21774f08f5b43a19  ParametricChildMiddleProbe.lean
+strict: wall=2.259 peakKiB=3036896 exit=0
+kernel: wall=2.986 peakKiB=2628668 exit=0
+log: 'RectangularH3.Backwards107.Parametric.reference_child_of_narrow_and_residual_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel.log: replaying ParametricChildMiddleProbe
+
+==== ProjectiveMaxCuts
+f280567878ddc2f6d3ca9c2f3c8fcc7d46198d95b0e3216e858426e754fb94c6  ProjectiveMaxCuts.lean
+strict: wall=2.014 peakKiB=2363544 exit=0
+kernel: wall=2.925 peakKiB=2044948 exit=0
+log: 'RectangularH3.Projective.capacityP_max_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.maxCapacityP_iff_quotas' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying ProjectiveMaxCuts
+
+==== ProjectiveActualFormatProbe
+a00144f3a4e141bc19526d297450ff7a29b1809848b28661ff774c2118802863  ProjectiveActualFormatProbe.lean
+strict: wall=2.523 peakKiB=3060596 exit=0
+kernel: wall=2.845 peakKiB=2647156 exit=0
+log: 'RectangularH3.Projective.representative_projective_numerics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.representative_input142' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying ProjectiveActualFormatProbe
+
+==== ProjectiveNormalizedSurvivorProbe
+03cc94723a5de6afde5df766944a9095a7eea1c6e8b6c613223749efababccf7  ProjectiveNormalizedSurvivorProbe.lean
+strict: wall=5.427 peakKiB=2431540 exit=0
+kernel: wall=2.592 peakKiB=2064512 exit=0
+log: 'RectangularH3.Projective.normalized_record_is_cleared142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.aligned_normalizedRecord_recovers142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.concrete_descended_record_witness142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel.log: replaying ProjectiveNormalizedSurvivorProbe
+
+==== CoreFanReadSectionsActualProbe
+7af24220c34bba2e22431dfa9e8f51b65f2f1884db9d3dc48317022f7456e59c  CoreFanReadSectionsActualProbe.lean
+strict: wall=5.415 peakKiB=3341120 exit=0
+kernel: wall=3.225 peakKiB=2876284 exit=0
+log: 'RectangularH3.FortyEight.SmallWide.actual_sections_bridge_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.SmallWide.same_gram_read_sections_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel.log: replaying CoreFanReadSectionsActualProbe
+
+==== VerticalFactorSurjProbe
+18ebd298f65f35c9e03bb6f2ce40a12289ce38a5b954187fd44db9031a6f8c34  VerticalFactorSurjProbe.lean
+strict: wall=2.304 peakKiB=2312848 exit=0
+kernel: wall=2.699 peakKiB=1986116 exit=0
+log: 'vertical_factor_surj_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying VerticalFactorSurjProbe
+
+==== CoreFanFactorActualProbe
+d38178f39fd2032adecce6b67d9ca4328595ba31c9c0ed35117ff290e393aaf6  CoreFanFactorActualProbe.lean
+strict: wall=5.595 peakKiB=3342532 exit=0
+kernel: wall=3.098 peakKiB=2887088 exit=0
+log: 'RectangularH3.FortyEight.SmallWide.actual_factor_charge_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel.log: replaying CoreFanFactorActualProbe
+
+==== BraidActualConnectors
+42f2682094158c99003199c73f854094d3e58e3b1e2d00b20714cd34339431c5  BraidActualConnectors.lean
+strict: wall=3.606 peakKiB=3057828 exit=0
+kernel: wall=3.084 peakKiB=2628404 exit=0
+log: 'BraidScratch.completed_linear_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidScratch.distinguished_slot_injective' depends on axioms: [Quot.sound]
+'BraidScratch.fixed_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidScratch.embedded_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying BraidActualConnectors
+
+==== ElevenCore
+0ac11c8831b1a5c1d3266b84c467ccb7eb162a124a65e59b406ed1b216ee3e7d  ElevenCharge.lean
+wall=17.668 peakKiB=3160508 exit=0
+wall=3.291 peakKiB=2729496 exit=0
+3c10c30bad6e71a9bdf34052d0938ce640e0c44f68aba5e10cc26cc86bef315f  ElevenGenericCharge.lean
+wall=3.331 peakKiB=3340708 exit=0
+wall=3.384 peakKiB=2895636 exit=0
+52fa2e2b95641f0cf8c6c71bb9fc2af2337e9860b9b46a7baca7464915e9eeb3  ElevenSeedUnique.lean
+wall=3.131 peakKiB=3120824 exit=0
+wall=3.153 peakKiB=2699928 exit=0
+
+==== CENTERED
+0331569b318bd1d1e134965f5885f70a883a8a4590bd342038fc1a4decaec776  CenteredRawArithmeticBase.lean
+wall=4.632 peakKiB=1705880 exit=0
+wall=2.611 peakKiB=1382152 exit=0
+4fcdda741878796469c8310b3b375dbebf65b03f8c70d0c9e19b7788dd3f37da  CenteredRawGuardsAudit.lean
+wall=1.306 peakKiB=1647764 exit=0
+wall=2.760 peakKiB=1399588 exit=0
+055a3300edc8601af6d4297c0fcdb3f10395b2f1e873a0d2576973214f10e550  CenteredRawNum00.lean
+wall=4.429 peakKiB=2037512 exit=0
+wall=5.624 peakKiB=1804912 exit=0
+
+==== Narrow rebuild snapshot (partial)
+START MidSplitPermData1 13:12:05
+PASS MidSplitPermData1
+START PacketLimit 13:12:14
+PASS PacketLimit
+START PacketRows 13:12:30
+PASS PacketRows
+START PacketTransfer 13:12:48
+PASS PacketTransfer
+START PacketTarget 13:13:04
+PASS PacketTarget
+START PacketSeparate 13:13:21
+PASS PacketSeparate
+START PacketDifference 13:13:54
+PASS PacketDifference
+START PacketCharges 13:14:36
+PASS PacketCharges
+START PacketCore 13:15:03
+PASS PacketCore
+
+==== 142 exact import rebuild snapshot (partial)
+ProjectivePolynomialConormal140 strict and independent PASS
+ProjectiveStoppedMarker140 strict and independent PASS
+ProjectiveActualStoppedMarker140 strict and independent PASS
+ProjectiveActualFirstOrder140 strict and independent PASS
