@@ -1,0 +1,10 @@
+import ProjectiveAbstractQuotientCoflag142Probe
+import ProjectiveRegionAbstractProbe
+namespace RectangularH3.Projective
+theorem example_region_quotient_142_of_defect (hn : ¬ SpanAt 25 100 500) :
+    AbstractProjectiveQuotientCoflag142 25 100 500 7 493 regionQ :=
+  actual_abstract_quotient_coflag_of_defect142 example_region_guards.1
+    (by decide) (by decide) (by decide) (by decide)
+    example_region_guards.2.2.2.2.2.2.2.symm example_region_complex_descended hn
+#print axioms example_region_quotient_142_of_defect
+end RectangularH3.Projective
