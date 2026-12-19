@@ -58,4 +58,30 @@ theorem graph_fiber_meets_dense
 
 #print axioms restricted_polynomial_graph_fiber
 #print axioms graph_fiber_meets_dense
+/-- The joint derivative is onto if the incidence derivative is onto
+and the marked derivative is onto on its kernel. This is the exact
+interface needed by the restricted graph fiber theorem. -/
+theorem joint_derivative_surjective_of_kernel
+    {U A B : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℂ U]
+    [NormedAddCommGroup A] [NormedSpace ℂ A]
+    [NormedAddCommGroup B] [NormedSpace ℂ B]
+    (D : U →L[ℂ] A) (M : U →L[ℂ] B)
+    (hD : Function.Surjective D)
+    (hM : Function.Surjective
+      (M.toLinearMap.domRestrict D.toLinearMap.ker)) :
+    Function.Surjective (D.prod M) := by
+  rintro ⟨a,b⟩
+  obtain ⟨u,hu⟩ := hD a
+  obtain ⟨v,hv⟩ := hM (b - M u)
+  have hvD : D v.val = 0 := v.property
+  have hvM : M v.val = b - M u := hv
+  refine ⟨u + v.val, ?_⟩
+  apply Prod.ext
+  · change D (u + v.val) = a
+    rw [map_add,hu,hvD,add_zero]
+  · change M (u + v.val) = b
+    rw [map_add,hvM]
+    abel
+
 end RectangularH3.ElevenCore
