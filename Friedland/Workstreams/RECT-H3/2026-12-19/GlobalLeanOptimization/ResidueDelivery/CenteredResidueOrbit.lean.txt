@@ -1,0 +1,25 @@
+import Mathlib.Data.Int.ModEq
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+import Lean.Elab.Tactic.Omega
+namespace RectangularH3.Centered.ResidueOrbitAudit
+
+theorem phase_surjective (a r g s u v : Int) (ha : 0<a)
+    (hBezout : a*u+r*v=g) (hs : 0≤s ∧ s<a) (hg : g ∣ s) :
+    ∃ i : Int, 0≤i ∧ i<a ∧ ((i+3)*r)%a=s := by
+  obtain ⟨k,hk⟩ := hg
+  let i := (v*k-3)%a
+  have h1 : (i+3)*r ≡ (v*k-3+3)*r [ZMOD a] :=
+    (Int.mod_modEq (v*k-3) a).add_right 3 |>.mul_right r
+  have h2 : (v*k-3+3)*r ≡ s [ZMOD a] := by
+    apply Int.modEq_iff_dvd.mpr
+    use u*k
+    rw [hk]
+    linear_combination -k*hBezout
+  have h3 := h1.trans h2
+  refine ⟨i,Int.emod_nonneg _ (ne_of_gt ha),Int.emod_lt_of_pos _ ha,?_⟩
+  change ((i+3)*r)%a=s%a at h3
+  simpa [Int.emod_eq_of_lt hs.1 hs.2] using h3
+
+#print axioms phase_surjective
+end RectangularH3.Centered.ResidueOrbitAudit
