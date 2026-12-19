@@ -1,0 +1,201 @@
+Lean 4.33.1 strict warningAsError; leanchecker, standard axioms only.
+
+== CenteredCacheAudit
+24a23eb808ee97b1ba246fd2963f00146c78f11c0278561dfecb5f419424307e  CenteredCacheAudit.lean
+compile: wall=1.481 peakKiB=1630744 exit=0
+kernel: wall=3.129 peakKiB=1383624 exit=0
+
+== CenteredDirectAudit
+17ba8d7a39a3fb7fedc6b9ef98009728b18a9358a175cd328e547f5d7213183c  CenteredDirectAudit.lean
+compile: wall=1.226 peakKiB=1633620 exit=0
+kernel: wall=2.932 peakKiB=1384080 exit=0
+
+== CenteredPrefixAudit
+7ce88fa59e83410e44e235bd78cee6f6aa144c686060d87022398a27b1911c78  CenteredPrefixAudit.lean
+compile: wall=2.478 peakKiB=1637080 exit=0
+kernel: wall=3.359 peakKiB=1384028 exit=0
+
+== CenteredPrefixTableAudit
+42dd07fdb59a53c06458ae134f15d0536a80e60eaf4df751803c039057447bfc  CenteredPrefixTableAudit.lean
+compile: wall=1.781 peakKiB=1632604 exit=0
+kernel: wall=3.230 peakKiB=1384176 exit=0
+
+== B25_75_155Old00
+7d8a508a5660b7b65e4b68930eaec38a65a58d84e154bf90a38333fbc29b6cc0  B25_75_155Old00.lean
+compile: wall=4.819 peakKiB=2057188 exit=0
+kernel: wall=5.974 peakKiB=1790596 exit=0
+
+== B25_75_155Compact00
+b25ad8ea6ce65e74fa53268faca5d64571bf9c526d74d34deffc51687ac78c6a  B25_75_155Compact00.lean
+compile: wall=3.326 peakKiB=1916860 exit=0
+kernel: wall=4.924 peakKiB=1596220 exit=0
+
+== B31_93_190Old00
+2580bfcdaa7109f69d7f2d1990dc7bd69b6c81b21f6d1cb1d2ea60bdf099d123  B31_93_190Old00.lean
+compile: wall=6.896 peakKiB=2244684 exit=0
+kernel: wall=7.850 peakKiB=1985252 exit=0
+
+== B31_93_190Compact00
+28eaf0f95b592d370fefbd1385f731521945dbae846b32480ebb5db67ae84387  B31_93_190Compact00.lean
+compile: wall=3.631 peakKiB=2013092 exit=0
+kernel: wall=4.492 peakKiB=1696992 exit=0
+
+== B47_141_323Old00
+aaceca07fb55f1334e38e46ac48914d85ed90d102a4c2affae7264a2e9c5b725  B47_141_323Old00.lean
+compile: wall=14.763 peakKiB=3225120 exit=0
+kernel: wall=15.062 peakKiB=2985632 exit=0
+
+== B47_141_323Compact00
+f7352c8b06ab31fa9df428472b407bb6bba6dbef0a6d60509b7545bcf9a2658a  B47_141_323Compact00.lean
+compile: wall=6.546 peakKiB=2458676 exit=0
+kernel: wall=7.523 peakKiB=2156540 exit=0
+
+== CenteredBatchOld
+fd3c2e617441172b8dd596932e56d69a70a403c2d70923f33f6c00ef9085ff27  CenteredBatchOld.lean
+compile: wall=25.758 peakKiB=3336356 exit=0
+kernel: wall=25.745 peakKiB=2987344 exit=0
+
+== CenteredBatchCompact
+95c4000eaf7dcab9c76e7a310bcfe2a14a1bde2b8630489ade63a240f385e451  CenteredBatchCompact.lean
+compile: wall=9.789 peakKiB=2613208 exit=0
+kernel: wall=11.102 peakKiB=2158336 exit=0
+== Exact benchmark logical targets: CenteredBatchOld.batch.run
+'RectangularH3.Centered.B25_75_155.thresholdOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.B25_75_155.demandOK' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.B31_93_190.thresholdOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.B31_93_190.demandOK' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.B47_141_323.thresholdOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.B47_141_323.demandOK' depends on axioms: [propext, Quot.sound]
+== Exact benchmark logical targets: CenteredBatchCompact.batch.run
+'RectangularH3.Centered.B25_75_155.thresholdOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.B25_75_155.demandOK' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.B31_93_190.thresholdOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.B31_93_190.demandOK' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.B47_141_323.thresholdOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.B47_141_323.demandOK' depends on axioms: [propext, Quot.sound]
+
+== reusable arithmetic and coflag proofs
+
+CenteredNoPlateau
+wall=3.822 peakKiB=3062184 exit=0
+wall=3.464 peakKiB=2630492 exit=0
+'RectangularH3.expected_succ_lt_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.no_larger_equal_expected_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CenteredNoPlateau
+
+CenteredHallPotential
+wall=1.637 peakKiB=1745244 exit=0
+wall=2.739 peakKiB=1469312 exit=0
+'RectangularH3.Centered.cyclic_hall_interval_from_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CenteredHallPotential
+
+ProjectiveAbstractCoflag142Probe
+wall=3.957 peakKiB=3179052 exit=0
+wall=3.741 peakKiB=2727932 exit=0
+'RectangularH3.Projective.actual_abstract_coflag_of_defect142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying ProjectiveAbstractCoflag142Probe
+
+ProjectiveRegionAbstractProbe
+wall=3.499 peakKiB=3144104 exit=0
+wall=4.025 peakKiB=2725252 exit=0
+'RectangularH3.Projective.example_region_142_of_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ProjectiveRegionAbstractProbe
+
+CoreFanNestedJetsResidual620Probe
+wall=2.964 peakKiB=3236120 exit=0
+wall=3.735 peakKiB=2797320 exit=0
+'RectangularH3.FortyEight.SmallWide.assemble_nested_matrix_jets_with_residual_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CoreFanNestedJetsResidual620Probe
+
+CoreFanOwnedSectionsTopology629Probe
+wall=5.659 peakKiB=3366412 exit=0
+wall=3.210 peakKiB=2888780 exit=0
+'RectangularH3.FortyEight.SmallWide.same_gram_owned_physical_sections_topology_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CoreFanOwnedSectionsTopology629Probe
+
+CoreFanMovingOwnerRead618Probe
+wall=3.174 peakKiB=3445300 exit=0
+wall=3.598 peakKiB=2993796 exit=0
+'RectangularH3.FortyEight.SmallWide.fixed_owned_physical_read_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CoreFanMovingOwnerRead618Probe
+
+== ElevenReserveFromSlots
+wall=3.642 peakKiB=2364136 exit=0
+wall=2.744 peakKiB=2034448 exit=0
+
+== Latest staged narrow checkpoint (partial)
+17
+PASS PacketBinLift
+START PacketBinOpen 13:40:40
+PASS PacketBinOpen
+START PacketBinLocal 13:42:07
+PASS PacketBinLocal
+START PacketStarFill 13:43:19
+PASS PacketStarFill
+
+== Standalone 47 receiver 0 compact, exact comparable goals
+wall=6.546 peakKiB=2458676 exit=0
+wall=7.523 peakKiB=2156540 exit=0
+
+== Verified transport of threshold certificates by histogram equality
+wall=1.380 peakKiB=1626516 exit=0
+wall=2.620 peakKiB=1379308 exit=0
+'RectangularH3.Centered.Histogram.paddedCount_eq_of_histogram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CenteredHistogramReuse
+
+== Original actual normalized quotient module
+wall=2.446 peakKiB=2464836 exit=0
+wall=2.502 peakKiB=2133004 exit=0
+'RectangularH3.Projective.actual_normalized_quotient_exact142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying ProjectiveNormalizedActualQuotient142
+
+== 142 actual quotient and representative, conditional on defect
+ProjectiveAbstractQuotientCoflag142Probe
+wall=3.378 peakKiB=3182064 exit=0
+wall=3.488 peakKiB=2729780 exit=0
+'RectangularH3.Projective.actual_abstract_quotient_coflag_of_defect142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying ProjectiveAbstractQuotientCoflag142Probe
+ProjectiveRegionQuotientProbe
+wall=2.190 peakKiB=3143580 exit=0
+wall=2.822 peakKiB=2726132 exit=0
+'RectangularH3.Projective.example_region_quotient_142_of_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying ProjectiveRegionQuotientProbe
+
+== BRAID physical Laurent readback
+4025d1ec72841ef80a0880dd583396f9edf99bd29e730e373d4a88afe4d96d5b  BraidValuation.lean
+wall=3.396 peakKiB=2092648 exit=0
+'BraidLaurentAudit.core_secant_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidLaurentAudit.core_slope_eventually_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+31ca91ec984650bb133a4c1d50a6cb1e2a7302191941523bc90273e058022242  BraidPhysical.lean
+wall=2.963 peakKiB=2637560 exit=0
+'BraidPhysicalAudit.core_inner_drift_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidPhysicalAudit.literal_projectable_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidPhysicalAudit.literal_core_from_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Narrow progress after pinned Mathlib recovery (partial)
+90
+27
+START PacketStarLabels 13:44:35
+PASS PacketStarLabels
+START PacketStarAlign 13:44:38
+PASS PacketStarAlign
+START PacketMultiSplit 13:44:40
+PASS PacketMultiSplit
+START PacketMultiChart 13:44:43
+PASS PacketMultiChart
