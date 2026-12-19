@@ -1,0 +1,99 @@
+import Mathlib.Data.ZMod.Basic
+import Mathlib.LinearAlgebra.Matrix.Block
+
+open scoped BigOperators
+open Matrix
+
+namespace BraidBlockCertAudit
+variable {A : Type*} [CommRing A]
+variable {m n : ℕ}
+
+/-- Inverse-free Schur step. The elimination certificate only proves E P = C;
+the rectangular solve E cannot be replaced by a freely chosen rank matrix. -/
+theorem det_schur_no_inverse
+    (P : Matrix (Fin m) (Fin m) A) (B : Matrix (Fin m) (Fin n) A)
+    (C : Matrix (Fin n) (Fin m) A) (D S : Matrix (Fin n) (Fin n) A)
+    (E : Matrix (Fin n) (Fin m) A)
+    (hp : E*P=C) (hs : E*B+S=D) :
+    (fromBlocks P B C D).det=P.det*S.det := by
+  have heq :
+      fromBlocks (1 : Matrix (Fin m) (Fin m) A) 0 E 1 * fromBlocks P B 0 S =
+        fromBlocks P B C D := by
+    rw [fromBlocks_multiply]
+    simp [hp,hs]
+  rw [←heq,det_mul,det_fromBlocks_zero₁₂,det_fromBlocks_zero₂₁,det_one,det_one,one_mul,one_mul]
+
+theorem schur_unit_no_inverse
+    (P : Matrix (Fin m) (Fin m) A) (B : Matrix (Fin m) (Fin n) A)
+    (C : Matrix (Fin n) (Fin m) A) (D S : Matrix (Fin n) (Fin n) A)
+    (E : Matrix (Fin n) (Fin m) A)
+    (hp : E*P=C) (hs : E*B+S=D) (hP : IsUnit P.det) (hS : IsUnit S.det) :
+    IsUnit (fromBlocks P B C D).det := by
+  rw [det_schur_no_inverse _ _ _ _ _ _ hp hs]
+  exact hP.mul hS
+
+variable {p : ℕ}
+
+def natMatrix {ι κ : Type*} (B : ι → κ → ℕ) : Matrix ι κ (ZMod p) :=
+  fun i j => B i j
+
+theorem natMatrix_mul {a b c : ℕ}
+    (P : Fin a → Fin b → ℕ) (Q : Fin b → Fin c → ℕ) (B : Fin a → Fin c → ℕ)
+    (h : ∀ i j, (∑ k, P i k * Q k j)%p=B i j) :
+    (natMatrix (p:=p) P)*(natMatrix Q)=natMatrix B := by
+  ext i j
+  change (∑ k, (P i k : ZMod p) * (Q k j : ZMod p))=B i j
+  rw [←h i j,ZMod.natCast_mod]
+  simp only [Nat.cast_sum,Nat.cast_mul]
+
+theorem natMatrix_mul_add {a b c : ℕ}
+    (P : Fin a → Fin b → ℕ) (Q : Fin b → Fin c → ℕ) (S B : Fin a → Fin c → ℕ)
+    (h : ∀ i j, ((∑ k, P i k * Q k j)+S i j)%p=B i j) :
+    (natMatrix (p:=p) P)*(natMatrix Q)+natMatrix S=natMatrix B := by
+  ext i j
+  change (∑ k, (P i k : ZMod p) * (Q k j : ZMod p))+(S i j : ZMod p) = B i j
+  rw [←h i j,ZMod.natCast_mod]
+  simp only [Nat.cast_sum,Nat.cast_mul,Nat.cast_add]
+
+private theorem finite_prod_isUnit {ι : Type*} (S : Finset ι) (f : ι → A)
+    (h : ∀ i ∈ S, IsUnit (f i)) : IsUnit (∏ i ∈ S, f i) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | insert a S ha ih =>
+      rw [Finset.prod_insert ha]
+      exact (h a (Finset.mem_insert_self _ _)).mul
+        (ih (fun i hi => h i (Finset.mem_insert_of_mem hi)))
+
+/-- Triangular factorization checker using only small modular dot products
+and one scalar unit witness per diagonal entry, not a matrix inverse. -/
+theorem nat_lu_unit (M L U : Fin m → Fin m → ℕ) (lInv uInv : Fin m → ℕ)
+    (hProd : ∀ i j, (∑ k, L i k * U k j)%p=M i j)
+    (hL : ∀ i j, i < j → L i j=0) (hU : ∀ i j, j < i → U i j=0)
+    (hLI : ∀ i, (L i i*lInv i)%p=1) (hUI : ∀ i, (U i i*uInv i)%p=1) :
+    IsUnit (natMatrix (p:=p) M).det := by
+  rw [←natMatrix_mul L U M hProd,det_mul]
+  have hLt : (natMatrix (p:=p) L).IsLowerTriangular := by
+    intro i j h
+    change (L i j : ZMod p)=0
+    rw [hL i j (show i < j from h),Nat.cast_zero]
+  have hUt : (natMatrix (p:=p) U).IsUpperTriangular := by
+    intro i j h
+    change (U i j : ZMod p)=0
+    rw [hU i j (show j < i from h),Nat.cast_zero]
+  rw [det_of_isLowerTriangular _ hLt, det_of_isUpperTriangular hUt]
+  apply IsUnit.mul
+  · apply finite_prod_isUnit
+    intro i _
+    apply IsUnit.of_mul_eq_one (lInv i : ZMod p)
+    change (L i i : ZMod p)*(lInv i : ZMod p)=1
+    rw [←Nat.cast_mul,←ZMod.natCast_mod (L i i*lInv i) p,hLI i,Nat.cast_one]
+  · apply finite_prod_isUnit
+    intro i _
+    apply IsUnit.of_mul_eq_one (uInv i : ZMod p)
+    change (U i i : ZMod p)*(uInv i : ZMod p)=1
+    rw [←Nat.cast_mul,←ZMod.natCast_mod (U i i*uInv i) p,hUI i,Nat.cast_one]
+
+#print axioms nat_lu_unit
+#print axioms det_schur_no_inverse
+end BraidBlockCertAudit
