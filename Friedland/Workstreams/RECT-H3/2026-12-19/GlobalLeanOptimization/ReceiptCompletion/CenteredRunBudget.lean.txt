@@ -1,0 +1,64 @@
+import CenteredRunMomentBridge
+import Mathlib.Tactic.Ring
+
+namespace RectangularH3.Centered.Histogram
+
+/-- Both primary and secondary physical labels are bounded by degree+1.
+No hypothesis about its selected cardinality or position enters the bound. -/
+theorem ticket_run_degree_le (d j p : Nat) (isPrimary : Bool)
+    (bs : List (Bool × Nat)) (hpj : p≤j) (hpd : p≤d)
+    (ha : admissibleBlocks d j bs) :
+    runMax (ticketRuns d isPrimary j p bs)≤d+1 := by
+  induction bs generalizing j p with
+  | nil => exact Nat.zero_le _
+  | cons x bs ih =>
+    obtain ⟨q,n⟩ := x
+    change (q=true → j+n≤d) ∧ admissibleBlocks d (j+n) bs at ha
+    let v := p+if q then d-j else 0
+    have hde : v≤d := by
+      cases q <;> simp [v] <;> omega
+    have hpj' : p+(if q then n else 0) ≤ j+n := by
+      cases q <;> simp <;> omega
+    have hpd' : p+(if q then n else 0) ≤ d := by
+      cases q with
+      | false => simpa using hpd
+      | true => simp; have h := ha.1 rfl; omega
+    have hs : (if isPrimary then d+1-v else 1+v)≤d+1 := by
+      cases isPrimary
+      · simp; omega
+      · simp
+    change max (if isPrimary then d+1-v else 1+v)
+      (runMax (ticketRuns d isPrimary (j+n) (p+if q then n else 0) bs)) ≤ d+1
+    exact max_le hs (ih _ _ hpj' hpd' ha.2)
+
+theorem ticket_run_budget_complement (d j p : Nat)
+    (bs : List (Bool × Nat)) (hpj : p≤j) (hpd : p≤d)
+    (ha : admissibleBlocks d j bs) :
+    runMoment (ticketRuns d true j p bs) + runMoment (ticketRuns d false j p bs) =
+      d*(bs.map Prod.snd).sum := by
+  induction bs generalizing j p with
+  | nil => simp [ticketRuns,runMoment]
+  | cons x bs ih =>
+    obtain ⟨q,n⟩ := x
+    change (q=true → j+n≤d) ∧ admissibleBlocks d (j+n) bs at ha
+    let v := p+if q then d-j else 0
+    have hde : v≤d := by cases q <;> simp [v] <;> omega
+    have hpj' : p+(if q then n else 0) ≤ j+n := by cases q <;> simp <;> omega
+    have hpd' : p+(if q then n else 0) ≤ d := by
+      cases q with
+      | false => simpa using hpd
+      | true => simp; have h := ha.1 rfl; omega
+    change (n*(d+1-v-1)+runMoment (ticketRuns d true (j+n) (p+if q then n else 0) bs)) +
+      (n*(1+v-1)+runMoment (ticketRuns d false (j+n) (p+if q then n else 0) bs)) =
+      d*(n+(bs.map Prod.snd).sum)
+    have hv : (d+1-v-1)+(1+v-1)=d := by omega
+    have hm := ih _ _ hpj' hpd' ha.2
+    calc
+      _ = n*((d+1-v-1)+(1+v-1)) +
+          (runMoment (ticketRuns d true (j+n) (p+if q then n else 0) bs) +
+           runMoment (ticketRuns d false (j+n) (p+if q then n else 0) bs)) := by ring
+      _ = _ := by rw [hv,hm]; ring
+
+#print axioms ticket_run_degree_le
+#print axioms ticket_run_budget_complement
+end RectangularH3.Centered.Histogram
