@@ -1,0 +1,228 @@
+CENTERED actual endpoint: strict & independent
+'RectangularH3.Centered.FloorRoster.exactGrid_25_77_159' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CenteredPlanBridgeAudit
+wall=3.064 peakKiB=3071772 exit=0
+wall=3.421 peakKiB=2658092 exit=0
+
+CENTERED whole arithmetic compiled+aggregate independent:
+wall=3.241 peakKiB=1649492 exit=0
+wall=3.124 peakKiB=1389980 exit=0
+
+CENTERED per-receiver time records captured to date:
+CenteredRawNum00.compile: wall=4.429 peakKiB=2037512 exit=0
+CenteredRawNum01.compile: wall=4.714 peakKiB=2049756 exit=0
+CenteredRawNum02.compile: wall=4.821 peakKiB=2043584 exit=0
+CenteredRawNum03.compile: wall=4.842 peakKiB=2029320 exit=0
+CenteredRawNum04.compile: wall=4.736 peakKiB=2035272 exit=0
+CenteredRawNum05.compile: wall=4.775 peakKiB=2063312 exit=0
+CenteredRawNum06.compile: wall=4.506 peakKiB=2043660 exit=0
+CenteredRawNum07.compile: wall=4.215 peakKiB=2029324 exit=0
+CenteredRawNum08.compile: wall=4.533 peakKiB=2037516 exit=0
+CenteredRawNum09.compile: wall=4.624 peakKiB=2049804 exit=0
+CenteredRawNum10.compile: wall=4.747 peakKiB=2050392 exit=0
+CenteredRawNum11.compile: wall=4.073 peakKiB=2037516 exit=0
+CenteredRawNum12.compile: wall=4.469 peakKiB=2049800 exit=0
+CenteredRawNum13.compile: wall=4.528 peakKiB=2043656 exit=0
+CenteredRawNum14.compile: wall=4.736 peakKiB=2036824 exit=0
+CenteredRawNum15.compile: wall=4.733 peakKiB=2037572 exit=0
+CenteredRawNum16.compile: wall=4.941 peakKiB=2049936 exit=0
+CenteredRawNum17.compile: wall=4.416 peakKiB=2053196 exit=0
+CenteredRawNum18.compile: wall=4.301 peakKiB=2037520 exit=0
+CenteredRawNum19.compile: wall=4.471 peakKiB=2049744 exit=0
+CenteredRawNum20.compile: wall=4.737 peakKiB=2045708 exit=0
+CenteredRawNum21.compile: wall=4.284 peakKiB=2031340 exit=0
+CenteredRawNum22.compile: wall=4.233 peakKiB=2039584 exit=0
+CenteredRawNum23.compile: wall=4.444 peakKiB=2064016 exit=0
+CenteredRawNum24.compile: wall=4.552 peakKiB=2049552 exit=0
+CenteredRawNum00.kernel: wall=5.624 peakKiB=1804912 exit=0
+CenteredRawNum01.kernel: wall=6.272 peakKiB=1818908 exit=0
+CenteredRawNum02.kernel: wall=5.979 peakKiB=1812716 exit=0
+CenteredRawNum03.kernel: wall=5.540 peakKiB=1798356 exit=0
+CenteredRawNum04.kernel: wall=5.647 peakKiB=1804512 exit=0
+CenteredRawNum05.kernel: wall=5.714 peakKiB=1817064 exit=0
+CenteredRawNum06.kernel: wall=5.970 peakKiB=1812816 exit=0
+CenteredRawNum07.kernel: wall=5.812 peakKiB=1798444 exit=0
+
+OTHER CHECKED ENDPOINTS AND CONNECTORS:
+
+EarlyActualEndpoint
+9f90efab5230f2e43304e7dfb16877ff13627ae1b88c25cba17490fbb300485c  EarlyActualEndpoint.lean
+wall=2.495 peakKiB=3040836 exit=0
+wall=2.867 peakKiB=2632124 exit=0
+'RectangularH3.Backwards107.early_example_14_65_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Backwards107.child_after_even_diagonal_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OuterActualKernelFrame
+56fbcd803dd4134db6601c4436493c9332f5d201f00fc2bf30694e31568902cd  OuterActualKernelFrame.lean
+wall=2.130 peakKiB=2407896 exit=0
+wall=2.425 peakKiB=2086196 exit=0
+'RectangularH3.PaperOuter44.Receiver.ownerKernelFrame_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.PaperOuter44.Receiver.outer_corrected_response_from_owner_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+ProjectiveActualRegionProbe
+d94f02a7cee2742165a0f68464bcb9488999e976a4f619b420e936c7d2638709  ProjectiveActualRegionProbe.lean
+wall=3.120 peakKiB=3062780 exit=0
+wall=2.765 peakKiB=2648588 exit=0
+'RectangularH3.Projective.example_region_guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.example_region_input142' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ProjectiveExactRankBridge
+bccf93ec1ab5231bed2804bb7dde980672d655c23fe979facbda4a344d531bba  ProjectiveExactRankBridge.lean
+wall=2.521 peakKiB=3133716 exit=0
+wall=2.847 peakKiB=2712940 exit=0
+'RectangularH3.Projective.marked_rank_lt_of_no_literal_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ProjectiveContactSupportSplit
+576415f306c3ef0c4a43fa0e3db71ec6b4535b51e536b61e98819faf6642ae73  ProjectiveContactSupportSplit.lean
+wall=1.873 peakKiB=2446736 exit=0
+wall=2.743 peakKiB=2124980 exit=0
+'RectangularH3.Projective.support_split_of_contact_coflag' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ProjectiveStackOpen141
+ef65bb7dfff41cf38148a3f370569e0b0de6c1086f63a9235e5909fa637c3804  ProjectiveStackOpen141.lean
+wall=4.099 peakKiB=2471300 exit=0
+wall=3.096 peakKiB=2128220 exit=0
+'RectangularH3.Projective.actualStack_matrix_rank141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.actual_stack_rank_open141' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CoreFanFactorReadback
+6f9604b39c2c571fd7eebab9dc0e498a2d9720522c0c5e320d5ff6c9126d8bca  CoreFanFactorReadback.lean
+wall=7.656 peakKiB=3368732 exit=0
+wall=3.321 peakKiB=2896324 exit=0
+'vertical_factor_surj_readback_scratch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.FortyEight.SmallWide.actual_factor_charge_readback_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+CoreFanPhysicalChart595Probe
+df9029d79489d6436b138aa70702c5b917b4faa5dab8411ab70d094bda72df70  CoreFanPhysicalChart595Probe.lean
+wall=3.393 peakKiB=3244764 exit=0
+wall=2.929 peakKiB=2798356 exit=0
+'RectangularH3.FortyEight.SmallWide.physical_outer_chart_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+CoreFanPhysicalFrame615Probe
+d72a6aee6667b5916d482b974ff1bfaea173465b25b67aa3467172dbf967144b  CoreFanPhysicalFrame615Probe.lean
+wall=2.996 peakKiB=3443956 exit=0
+wall=3.152 peakKiB=2994316 exit=0
+'RectangularH3.FortyEight.SmallWide.physical_outer_frame_range_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+ELEVEN prep and scalar handoff:
+eb8644206bb817a1f479bbf77dec091215e00449ee40f1adf6d626c432ff201f  ElevenNumerical.lean
+wall=2.574 peakKiB=3046808 exit=0
+wall=3.558 peakKiB=2629564 exit=0
+93b624eb7afab2612242f0521d233be568e1b87c0def02a71f1a3c88ecbf0ef2  ElevenNumericalPacket.lean
+wall=3.147 peakKiB=3057424 exit=0
+wall=2.809 peakKiB=2631568 exit=0
+
+142 exact import progress (partial):
+ProjectiveTwoEndedConormal141 strict and independent PASS
+ProjectiveActualOpenJoin141 strict and independent PASS
+ProjectiveRankOpenTests141 strict and independent PASS
+ProjectiveCommonMaxima141 strict and independent PASS
+ProjectiveRecordCommon141 strict and independent PASS
+ProjectiveStackOpen141 strict and independent PASS
+ProjectiveTangentOpen141 strict and independent PASS
+ProjectiveStackLabelSwap141 strict and independent PASS
+ProjectiveActualContactGateJoin141 strict and independent PASS
+ProjectiveSelectedRecordCoflag141 strict and independent PASS
+ProjectiveRadialUpper141 strict and independent PASS
+ProjectiveRecordCoflagAssembly141 strict and independent PASS
+ProjectiveActualStackWitness141 strict and independent PASS
+ProjectiveMarksOnlyPromote141 strict and independent PASS
+ProjectiveCoordinateWitness141 strict and independent PASS
+ProjectiveCoordinateCoflagAssembly141 strict and independent PASS
+
+Narrow exact import progress (partial):
+START MidSplitSupply 13:24:41
+PASS MidSplitSupply
+START MidMonoReceive 13:24:49
+PASS MidMonoReceive
+START MidMonoSupply 13:25:03
+PASS MidMonoSupply
+START MidMonoLayout 13:25:28
+PASS MidMonoLayout
+START MidMonoGate 13:25:41
+PASS MidMonoGate
+START MidMaskOrder 13:25:58
+PASS MidMaskOrder
+START MidMaskReceiver 13:26:21
+PASS MidMaskReceiver
+START MidMaskGlue 13:26:36
+PASS MidMaskGlue
+
+142 actual tail (not isolated)
+ProjectiveNormalizedFrame142: wall=2.809 peakKiB=2479064 exit=0
+wall=2.774 peakKiB=2132192 exit=0
+'RectangularH3.Projective.normalized_record_is_cleared142' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ProjectiveNormalizedFrame142
+ProjectiveAlignedRecordWitness142: wall=2.342 peakKiB=2474936 exit=0
+wall=2.577 peakKiB=2133040 exit=0
+'RectangularH3.Projective.aligned_normalizedRecord_recovers142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying ProjectiveAlignedRecordWitness142
+ProjectiveDescendedWitness142: wall=2.909 peakKiB=2483620 exit=0
+wall=2.444 peakKiB=2140632 exit=0
+'RectangularH3.Projective.concrete_descended_record_witness142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying ProjectiveDescendedWitness142
+ProjectiveDescendedContact142: wall=2.539 peakKiB=2480516 exit=0
+wall=2.425 peakKiB=2143368 exit=0
+'RectangularH3.Projective.concrete_descended_record_rank_d_witness142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.actual_projective_descended_contact_dense142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying ProjectiveDescendedContact142
+
+143 exact module (not a complete instantiated comparison):
+HigherFlagMovement142
+wall=2.901 peakKiB=2470684 exit=0
+wall=2.634 peakKiB=2142072 exit=0
+'RectangularH3.Projective.higher_flag_motion_quotient_budget142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.higher_actual_motion_charge142' depends on axioms: [propext, Quot.sound]
+replaying HigherFlagMovement142
+HigherSameRealizedCharge143
+wall=11.695 peakKiB=2527784 exit=0
+wall=3.203 peakKiB=2156296 exit=0
+'RectangularH3.Projective.actual_border_arc_kernel_first143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.polynomial_true_kernel_frameOn143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.polynomial_actual_outer_frame143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.higher_bordered_charge_from_literal_kernel_paths143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.higher_true_border_dual_section143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.higher_true_border_linear_motion_on_kernel143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.higher_charge_of_same_realized_flag143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.higher_pointwise_charged_incidence143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.higher_pointwise_comparison_of_actual_charge143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying HigherSameRealizedCharge143
+
+Narrow snapshot at publication check:
+78
+START MatchingSliceBudget 13:28:13
+PASS MatchingSliceBudget
+START MatchingCases 13:28:21
+PASS MatchingCases
+START MatchingCovers 13:28:39
+PASS MatchingCovers
+START MidMaskGate 13:29:03
+PASS MidMaskGate
