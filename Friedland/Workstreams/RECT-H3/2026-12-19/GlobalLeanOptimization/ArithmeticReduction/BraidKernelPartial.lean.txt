@@ -1,0 +1,44 @@
+import PacketSpark
+import Mathlib.Data.Fintype.Sum
+open Matrix
+open RectangularH3.Packet
+
+namespace BraidKernelPartialAudit
+noncomputable section
+
+/-- Prescribe a unit pair, or zero the whole internal slice, directly in the
+kernel of the actual projected donor matrix. No abstract coefficient space. -/
+theorem kernel_partial_assignment {m k d s : ℕ}
+    (Y : Matrix (Fin m) (Fin k) ℂ) (hy : Spark Y) (hm : m=k+d)
+    (e : Fin s ↪ Fin m) (hs : s≤d) (v : Fin s → ℂ) :
+    ∃ w : Fin m → ℂ, vecMul w Y=0 ∧ ∀ i, w (e i)=v i := by
+  classical
+  have hcard : Fintype.card (Fin k ⊕ Fin d) = Fintype.card (Fin m) := by simp [hm]
+  let inc : Fin s → Fin k ⊕ Fin d := fun i => .inr (Fin.castLE hs i)
+  have hi : Function.Injective inc := Sum.inr_injective.comp (Fin.castLE_injective hs)
+  let f : (Fin k ⊕ Fin d) → Fin m := Function.extend inc e (Fintype.equivOfCardEq hcard)
+  have hf (i : Fin s) : f (inc i)=e i := hi.extend_apply _ _ _
+  have hmap : (Set.range inc).MapsTo f ↑(Finset.univ : Finset (Fin m)) := by simp [Set.MapsTo]
+  have hinj : (Set.range inc).InjOn f := by
+    rintro _ ⟨i,rfl⟩ _ ⟨j,rfl⟩ h
+    simp only [hf] at h
+    rw [e.injective h]
+  obtain ⟨E,hE⟩ := hmap.exists_equiv_extend_of_card_eq (by simpa using hcard) hinj
+  let forget : (Finset.univ : Finset (Fin m)) ≃ Fin m :=
+    ⟨Subtype.val,fun i => ⟨i,Finset.mem_univ _⟩,fun _ => rfl,fun _ => rfl⟩
+  let ev := E.trans forget
+  have he (i : Fin s) : outPart ev (Fin.castLE hs i)=e i := by
+    change (E (inc i) : Fin m)=e i
+    rw [hE _ (Set.mem_range_self i),hf]
+  let values : Fin d → ℂ := Function.extend (Fin.castLE hs) v (fun _ => 0)
+  obtain ⟨w,⟨hw,hv⟩,_⟩ := kernel_assignment Y hy ev values
+  refine ⟨w,hw,fun i => ?_⟩
+  rw [←he i]
+  have hAt := congrFun hv (Fin.castLE hs i)
+  change w (outPart ev (Fin.castLE hs i))=values (Fin.castLE hs i) at hAt
+  rw [hAt]
+  exact (Fin.castLE_injective hs).extend_apply _ _ _
+
+#print axioms kernel_partial_assignment
+end
+end BraidKernelPartialAudit
