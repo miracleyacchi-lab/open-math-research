@@ -1,0 +1,30 @@
+import CenteredResidueDeliveryLink
+
+namespace RectangularH3.Centered.ResidueGridAudit
+
+def lookupReceipt (key : ReceiptKey) : List IntervalReceipt → Option IntervalReceipt
+  | [] => none
+  | r::rs => if keyOf r=key then some r else lookupReceipt key rs
+
+theorem lookupReceipt_read (key : ReceiptKey) (rs : List IntervalReceipt)
+    (r : IntervalReceipt) (h : lookupReceipt key rs=some r) :
+    r∈rs ∧ keyOf r=key := by
+  induction rs with
+  | nil => simp [lookupReceipt] at h
+  | cons t ts ih =>
+    by_cases he : keyOf t=key
+    · have hr : t=r := by simpa [lookupReceipt,he] using h
+      subst r
+      exact ⟨List.mem_cons_self,he⟩
+    · have h' : lookupReceipt key ts=some r := by simpa [lookupReceipt,he] using h
+      exact ⟨List.mem_cons_of_mem t (ih h').1,(ih h').2⟩
+
+theorem lookupReceipt_checked (rs : List IntervalReceipt)
+    (hs : rs.all IntervalReceipt.accept=true) :
+    ∀ key r, lookupReceipt key rs=some r → keyOf r=key ∧ r.accept=true := by
+  intro key r h
+  obtain ⟨hmem,hkey⟩ := lookupReceipt_read key rs r h
+  exact ⟨hkey,List.all_eq_true.mp hs r hmem⟩
+
+#print axioms lookupReceipt_checked
+end RectangularH3.Centered.ResidueGridAudit
