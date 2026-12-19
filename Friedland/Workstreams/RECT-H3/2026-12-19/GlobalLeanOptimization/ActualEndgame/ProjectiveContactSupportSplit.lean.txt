@@ -1,0 +1,35 @@
+import ProjectiveSupportReadout140
+import ProjectiveFullContactSpan140
+namespace RectangularH3.Projective
+open Matrix LinearMap Module
+noncomputable section
+
+/-- 143's full-support/equal-support split for the SAME evaluated
+conormal and radial quotient supplied by the 142 coflag. -/
+theorem support_split_of_contact_coflag {K I A B C : Type*} [Field K]
+    [Fintype A] [Fintype B] [Fintype C]
+    [DecidableEq A] [DecidableEq B] [DecidableEq C]
+    (x : I → A → K) (y : I → B → K) (z : I → C → K) (f : Matrix ((A × B) × C) Unit K)
+    (hf : actualJacobian139 x y z * f = 0) :
+    let R := actualRadialSpan139 x y
+    let P := ((pairSupportPerp139 f).map R.mkQ).dualAnnihilator
+    let Z := ((actualPairContactSum139 x y z f).map R.mkQ).dualAnnihilator
+    ((conormalMatrix139 f).rank < Fintype.card C → P = Z) →
+    finrank K P = Fintype.card C ∨ finrank K P = finrank K Z := by
+  classical
+  dsimp only
+  intro hEq
+  by_cases hRank : (conormalMatrix139 f).rank < Fintype.card C
+  · right
+    rw [hEq hRank]
+  · left
+    have hR : actualRadialSpan139 x y ≤ pairSupportPerp139 f := by
+      apply Submodule.span_le.mpr
+      rintro _ ⟨i,rfl⟩
+      exact literal_radial_annihilates140 x y z f hf i
+    rw [actual_quotient_support_rank140 _ _ hR]
+    exact le_antisymm (Matrix.rank_le_card_width _) (Nat.le_of_not_gt hRank)
+
+#print axioms support_split_of_contact_coflag
+end
+end RectangularH3.Projective
