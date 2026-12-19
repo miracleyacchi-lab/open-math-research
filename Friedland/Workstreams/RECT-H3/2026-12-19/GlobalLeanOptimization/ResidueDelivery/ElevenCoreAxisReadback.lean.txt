@@ -1,0 +1,20 @@
+import ElevenIndexedCoreBlocks
+
+namespace RectangularH3.ElevenCore
+
+theorem eleven_actual_core_index_equivs {b c : ℕ} (s : Strict 11 b c)
+    (hb : 70≤b) (hc : 2*L 11 b≤c+5) (he : 3*b<deficit 11 b c) :
+    let B := b-6
+    let H := deficit 11 b c-13
+    ∃ n m q : ℕ, ∃ typ : Fin n ⊕ Fin m → Fin 5,
+      (∀ i, (typ i).val=q ∨ (typ i).val=q+1) ∧
+      Nonempty ((Σ i, Fin (elevenWidth (typ i))) ≃ Fin B) ∧
+      Nonempty ((Σ i, Fin (elevenHeight (typ i))) ≃ Fin H) ∧
+      Nonempty ((Σ i, Fin (8*elevenWidth (typ i)-elevenHeight (typ i))) ≃ Fin (8*B-H)) := by
+  obtain ⟨n,m,q,typ,ht,hB,hH,hR⟩ := eleven_actual_indexed_core_blocks s hb hc he
+  refine ⟨n,m,q,typ,ht,⟨Fintype.equivOfCardEq ?_⟩,⟨Fintype.equivOfCardEq ?_⟩,⟨Fintype.equivOfCardEq ?_⟩⟩
+  · simpa [Fintype.card_sigma] using hB
+  · simpa [Fintype.card_sigma] using hH
+  · simpa [Fintype.card_sigma] using hR
+#print axioms eleven_actual_core_index_equivs
+end RectangularH3.ElevenCore
