@@ -1,0 +1,77 @@
+import CenteredEightPrimaryCuts
+namespace RectangularH3.Centered.OtherPrimaryCatalogue
+open Packet
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 10000000
+
+def checkRow (t : Nat × Nat × Nat) : Bool :=
+  let (a,b,c) := t
+  let r := expected a b c
+  let q := r/a
+  decide (4≤a ∧ a≤b ∧ b<c ∧ c<(a-1)*(b-1) ∧
+    ∀ x y z : Bool, PrimaryCut b c r (q+x.toNat) (q+y.toNat) (q+z.toNat))
+
+theorem grid_of_checkRow (t : Nat × Nat × Nat) (h : checkRow t = true) :
+    GridSpan t.1 t.2.1 t.2.2 (expected t.1 t.2.1 t.2.2) := by
+  obtain ⟨a,b,c⟩ := t
+  simp only [checkRow, decide_eq_true_eq] at h
+  exact grid_of_eight_primary_cuts ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1⟩ h.2.2.2.2
+
+def hallRows : List (Nat × Nat × Nat) := [(27, 40, 88), (27, 64, 122), (28, 29, 78), (28, 34, 97), (28, 48, 113), (28, 79, 139), (30, 83, 160), (31, 44, 116), (31, 70, 140), (32, 41, 111), (32, 69, 145), (32, 97, 181), (33, 47, 115), (36, 103, 199)]
+theorem hallRows_ok : hallRows.all checkRow = true := by decide +kernel
+theorem hallRows_grid (t : Nat × Nat × Nat) (h : t ∈ hallRows) :
+    GridSpan t.1 t.2.1 t.2.2 (expected t.1 t.2.1 t.2.2) :=
+  grid_of_checkRow t (List.all_eq_true.mp hallRows_ok t h)
+
+def positiveRows0 : List (Nat × Nat × Nat) := [(25, 36, 66), (25, 41, 111), (25, 43, 101), (25, 56, 98), (25, 61, 121), (25, 71, 173), (25, 95, 185), (26, 72, 127), (27, 28, 82), (27, 30, 72), (27, 37, 73), (27, 37, 91), (27, 57, 105), (27, 73, 167), (27, 79, 145), (27, 80, 166), (27, 81, 171), (28, 31, 79), (28, 40, 73), (28, 45, 117), (28, 47, 83), (28, 50, 105), (28, 57, 99), (28, 59, 124), (28, 65, 113), (28, 80, 151), (28, 92, 211), (28, 97, 191), (28, 108, 219), (29, 29, 69), (29, 51, 95), (29, 54, 94), (29, 59, 117), (29, 60, 140), (29, 64, 142), (29, 69, 169), (29, 89, 179), (30, 42, 103), (30, 76, 151), (30, 82, 181), (30, 86, 151), (30, 91, 166), (30, 93, 210), (30, 103, 215), (31, 43, 91), (31, 44, 80)]
+theorem positiveRows0_ok : positiveRows0.all checkRow = true := by decide +kernel
+theorem positiveRows0_grid (t : Nat × Nat × Nat) (h : t ∈ positiveRows0) :
+    GridSpan t.1 t.2.1 t.2.2 (expected t.1 t.2.1 t.2.2) :=
+  grid_of_checkRow t (List.all_eq_true.mp positiveRows0_ok t h)
+
+def positiveRows1 : List (Nat × Nat × Nat) := [(31, 53, 107), (31, 53, 125), (31, 56, 122), (31, 62, 118), (31, 71, 163), (31, 74, 128), (31, 75, 165), (32, 33, 97), (32, 37, 88), (32, 43, 84), (32, 47, 104), (32, 49, 97), (32, 53, 93), (32, 53, 117), (32, 53, 137), (32, 59, 113), (32, 67, 153), (32, 68, 117), (32, 73, 132), (32, 81, 170), (32, 83, 155), (32, 88, 217), (32, 89, 212), (32, 93, 163), (32, 97, 225), (32, 111, 223), (32, 113, 261), (32, 115, 234), (32, 119, 254), (33, 103, 187), (34, 48, 87), (34, 58, 137), (34, 62, 107), (34, 67, 115), (34, 80, 197), (34, 83, 143), (34, 87, 215), (34, 100, 175), (34, 104, 209), (34, 110, 239), (34, 117, 230), (34, 127, 280), (35, 63, 167), (35, 91, 181), (35, 98, 216), (35, 105, 199)]
+theorem positiveRows1_ok : positiveRows1.all checkRow = true := by decide +kernel
+theorem positiveRows1_grid (t : Nat × Nat × Nat) (h : t ∈ positiveRows1) :
+    GridSpan t.1 t.2.1 t.2.2 (expected t.1 t.2.1 t.2.2) :=
+  grid_of_checkRow t (List.all_eq_true.mp positiveRows1_ok t h)
+
+def positiveRows2 : List (Nat × Nat × Nat) := [(35, 120, 274), (36, 38, 89), (36, 39, 105), (36, 43, 107), (36, 43, 130), (36, 49, 143), (36, 52, 127), (36, 55, 115), (36, 59, 103), (36, 61, 112), (36, 61, 157), (36, 67, 181), (36, 71, 128), (36, 73, 145), (36, 73, 172), (36, 75, 183), (36, 79, 135), (36, 79, 166), (36, 79, 175), (36, 81, 159), (36, 85, 162), (36, 87, 208), (36, 89, 199), (36, 91, 191), (36, 97, 222), (36, 103, 255), (36, 105, 217), (36, 107, 187), (36, 107, 227), (36, 114, 211), (36, 115, 208), (36, 127, 265), (36, 139, 328), (36, 143, 275), (37, 38, 112), (37, 44, 104), (37, 49, 95), (37, 52, 94), (37, 54, 120), (37, 63, 149), (37, 89, 159), (37, 92, 158), (37, 102, 188), (37, 110, 264), (37, 119, 293), (37, 142, 280)]
+theorem positiveRows2_ok : positiveRows2.all checkRow = true := by decide +kernel
+theorem positiveRows2_grid (t : Nat × Nat × Nat) (h : t ∈ positiveRows2) :
+    GridSpan t.1 t.2.1 t.2.2 (expected t.1 t.2.1 t.2.2) :=
+  grid_of_checkRow t (List.all_eq_true.mp positiveRows2_ok t h)
+
+def positiveRows3 : List (Nat × Nat × Nat) := [(38, 50, 101), (38, 52, 111), (38, 57, 148), (38, 61, 172), (38, 67, 135), (38, 71, 155), (38, 85, 157), (38, 99, 191), (38, 101, 237), (38, 111, 251), (38, 114, 199), (38, 119, 246), (39, 46, 118), (39, 50, 142), (39, 55, 149), (39, 57, 139), (39, 70, 120), (39, 74, 154), (39, 75, 159), (39, 80, 136), (39, 119, 239), (39, 126, 274), (39, 127, 229), (39, 145, 281), (39, 154, 364), (40, 41, 101), (40, 41, 137), (40, 47, 137), (40, 51, 138), (40, 53, 110), (40, 56, 101), (40, 59, 115), (40, 65, 113), (40, 65, 145), (40, 65, 176), (40, 68, 161), (40, 69, 177), (40, 71, 149), (40, 74, 195), (40, 77, 131), (40, 77, 213), (40, 83, 158), (40, 83, 203), (40, 84, 155), (40, 89, 187), (40, 90, 153)]
+theorem positiveRows3_ok : positiveRows3.all checkRow = true := by decide +kernel
+theorem positiveRows3_grid (t : Nat × Nat × Nat) (h : t ∈ positiveRows3) :
+    GridSpan t.1 t.2.1 t.2.2 (expected t.1 t.2.1 t.2.2) :=
+  grid_of_checkRow t (List.all_eq_true.mp positiveRows3_ok t h)
+
+def positiveRows4 : List (Nat × Nat × Nat) := [(40, 95, 191), (40, 95, 218), (40, 100, 235), (40, 101, 173), (40, 101, 212), (40, 101, 221), (40, 101, 251), (40, 106, 211), (40, 114, 251), (40, 116, 243), (40, 118, 293), (40, 121, 211), (40, 127, 238), (40, 131, 241), (40, 131, 323), (40, 137, 269), (40, 149, 329), (41, 41, 113), (41, 45, 115), (41, 49, 139), (41, 69, 149), (42, 43, 127), (42, 51, 120), (42, 55, 106), (42, 59, 155), (42, 61, 136), (42, 62, 151), (42, 62, 173), (42, 67, 132), (42, 73, 137), (42, 73, 162), (42, 77, 148), (42, 78, 145), (42, 82, 223), (42, 85, 197), (42, 87, 198), (42, 92, 215), (42, 94, 189), (42, 100, 219), (42, 105, 186), (42, 121, 221), (42, 123, 238), (42, 128, 223), (42, 130, 247), (42, 131, 316), (42, 137, 308)]
+theorem positiveRows4_ok : positiveRows4.all checkRow = true := by decide +kernel
+theorem positiveRows4_grid (t : Nat × Nat × Nat) (h : t ∈ positiveRows4) :
+    GridSpan t.1 t.2.1 t.2.2 (expected t.1 t.2.1 t.2.2) :=
+  grid_of_checkRow t (List.all_eq_true.mp positiveRows4_ok t h)
+
+def positiveRows5 : List (Nat × Nat × Nat) := [(42, 139, 250), (42, 145, 341), (42, 148, 337), (42, 151, 315), (43, 47, 109), (43, 60, 108), (43, 71, 129), (43, 73, 173), (43, 86, 204), (43, 87, 173), (43, 91, 161), (43, 94, 208), (43, 110, 188), (43, 111, 207), (43, 114, 276), (43, 130, 302), (43, 143, 353), (43, 146, 292), (43, 155, 337), (43, 159, 339), (44, 49, 132), (44, 55, 135), (44, 64, 189), (44, 71, 123), (44, 77, 197), (44, 78, 133), (44, 91, 223), (44, 93, 157), (44, 99, 208), (44, 101, 171), (44, 102, 253), (44, 111, 233), (44, 112, 213), (44, 123, 307), (44, 128, 293), (44, 133, 331), (44, 134, 269), (44, 135, 235), (44, 142, 309), (44, 148, 271), (44, 173, 332), (45, 45, 145), (45, 46, 106), (45, 58, 116), (45, 58, 178), (45, 61, 131)]
+theorem positiveRows5_ok : positiveRows5.all checkRow = true := by decide +kernel
+theorem positiveRows5_grid (t : Nat × Nat × Nat) (h : t ∈ positiveRows5) :
+    GridSpan t.1 t.2.1 t.2.2 (expected t.1 t.2.1 t.2.2) :=
+  grid_of_checkRow t (List.all_eq_true.mp positiveRows5_ok t h)
+
+def positiveRows6 : List (Nat × Nat × Nat) := [(45, 67, 163), (45, 70, 180), (45, 76, 216), (45, 81, 163), (45, 85, 151), (45, 85, 223), (45, 86, 188), (45, 89, 247), (45, 106, 202), (45, 106, 256), (45, 108, 196), (45, 121, 241), (45, 121, 277), (45, 128, 242), (45, 130, 268), (45, 130, 286), (45, 131, 311), (45, 133, 283), (45, 147, 337), (45, 149, 277), (45, 151, 271), (45, 163, 327), (45, 171, 349), (45, 172, 372), (45, 174, 402), (45, 176, 374), (46, 64, 115), (46, 78, 185), (46, 87, 147), (46, 92, 155), (46, 115, 287), (46, 119, 203), (46, 122, 305), (46, 142, 247), (46, 155, 383), (46, 157, 308), (46, 170, 329), (46, 171, 378), (47, 48, 142), (47, 58, 136), (47, 61, 117), (47, 68, 152), (47, 121, 213), (47, 140, 254), (47, 152, 368), (47, 169, 399)]
+theorem positiveRows6_ok : positiveRows6.all checkRow = true := by decide +kernel
+theorem positiveRows6_grid (t : Nat × Nat × Nat) (h : t ∈ positiveRows6) :
+    GridSpan t.1 t.2.1 t.2.2 (expected t.1 t.2.1 t.2.2) :=
+  grid_of_checkRow t (List.all_eq_true.mp positiveRows6_ok t h)
+
+#print axioms hallRows_grid
+#print axioms positiveRows0_grid
+#print axioms positiveRows1_grid
+#print axioms positiveRows2_grid
+#print axioms positiveRows3_grid
+#print axioms positiveRows4_grid
+#print axioms positiveRows5_grid
+#print axioms positiveRows6_grid
+end RectangularH3.Centered.OtherPrimaryCatalogue
