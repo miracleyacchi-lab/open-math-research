@@ -1,0 +1,166 @@
+import ProjectiveRadialChart108
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+namespace RectangularH3.Projective
+open Matrix LinearMap
+noncomputable section
+variable {K H V W T : Type*} [Field K] [Fintype W] [DecidableEq W]
+
+def radialRetainedLinear143 (m : H ↪ T) (e : H ⊕ V ≃ W) (y : W × T → K) :
+    (W × T → K) →ₗ[K] (V × Retained m → K) where
+  toFun dy vt := (radialProjection m e y *ᵥ (fun w => dy (w,vt.2.val))) vt.1
+  map_add' x z := by
+    funext vt
+    change (radialProjection m e y *ᵥ
+      ((fun w => x (w,vt.2.val)) + (fun w => z (w,vt.2.val)))) vt.1 = _
+    rw [Matrix.mulVec_add]
+    rfl
+  map_smul' a x := by
+    funext vt
+    change (radialProjection m e y *ᵥ (a • (fun w => x (w,vt.2.val)))) vt.1 = _
+    rw [Matrix.mulVec_smul]
+    rfl
+
+theorem radial_retained_lift143 [Fintype H] [Fintype V]
+    (m : H ↪ T) (e : H ⊕ V ≃ W) (y : W × T → K)
+    (hy : (radialFrame m e y).det ≠ 0) (v : V × Retained m → K) :
+    ∃ dy : W × T → K, (∀ w i, dy (w,m i)=0) ∧ radialRetainedLinear143 m e y dy = v := by
+  classical
+  have h (t : Retained m) : ∃ b : W → K,
+      radialProjection m e y *ᵥ b = fun i => v (i,t) :=
+    radial_projection_onto m e y hy _
+  choose lift hLift using h
+  let dy (p : W × T) : K := if ht : p.2∈Set.range m then 0 else lift ⟨p.2,ht⟩ p.1
+  refine ⟨dy,fun w i => ?_,?_⟩
+  · simp [dy]
+  · funext ⟨i,t⟩
+    change (radialProjection m e y *ᵥ (fun w => dy (w,t.val))) i = v (i,t)
+    have he : (fun w => dy (w,t.val)) = lift t := by
+      funext w
+      simp only [dy,dif_neg t.property]
+      rfl
+    rw [he,hLift]
+
+theorem radial_record_fixed_columns_line143
+    (m : H ↪ T) (e : H ⊕ V ≃ W) (y dy : W × T → K)
+    (hz : ∀ w i, dy (w,m i)=0) (t : K) :
+    radialFrame m e (y+t • dy)=radialFrame m e y ∧
+    radialRecord m e (y+t • dy)=radialRecord m e y +
+      t • Matrix.of (fun i j => radialRetainedLinear143 m e y dy (i,j)) := by
+  have hf : radialFrame m e (y+t • dy)=radialFrame m e y := by
+    ext w j
+    obtain ⟨j,rfl⟩ := e.surjective j
+    cases j <;> simp [radialFrame,hz]
+  refine ⟨hf,?_⟩
+  have hp : radialProjection m e (y+t • dy)=radialProjection m e y := by
+    simp only [radialProjection,hf]
+  have he : Matrix.of (fun w (j : Retained m) => (y+t • dy) (w,j.val)) =
+      Matrix.of (fun w (j : Retained m) => y (w,j.val)) +
+        t • Matrix.of (fun w (j : Retained m) => dy (w,j.val)) := rfl
+  rw [radialRecord,hp,he,Matrix.mul_add,Matrix.mul_smul]
+  rfl
+
+theorem radial_record_map143 {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (m : H ↪ T) (e : H ⊕ V ≃ W) (y : W × T → R) :
+    (radialRecord m e y).map f = radialRecord m e (f ∘ y) := by
+  have hF : (radialFrame m e y).map f = radialFrame m e (f ∘ y) := by
+    ext w j
+    obtain ⟨j,rfl⟩ := e.surjective j
+    cases j with
+    | inl h => simp [radialFrame]
+    | inr v =>
+      by_cases hk : w = e (.inr v) <;> simp [radialFrame,hk]
+  have hP : (radialProjection m e y).map f = radialProjection m e (f ∘ y) := by
+    have hA : (radialFrame m e y).adjugate.map f =
+        (radialFrame m e (f ∘ y)).adjugate := by
+      rw [show (radialFrame m e y).adjugate.map f = ((radialFrame m e y).map f).adjugate from
+        RingHom.map_adjugate f _, hF]
+    ext i w
+    exact congrFun (congrFun hA (e (.inr i))) w
+  rw [radialRecord,Matrix.map_mul,hP]
+  rfl
+
+private theorem differentiable_mv_eval143 {σ : Type*} [Fintype σ]
+    (p : MvPolynomial σ ℂ) : Differentiable ℂ (fun y : σ → ℂ => MvPolynomial.eval y p) := by
+  induction p using MvPolynomial.induction_on with
+  | C a =>
+      have h : Differentiable ℂ (fun _ : σ → ℂ => a) := differentiable_const a
+      simpa only [MvPolynomial.eval_C] using h
+  | add p q hp hq =>
+      have h := hp.add hq
+      change Differentiable ℂ (fun y : σ → ℂ => MvPolynomial.eval y p + MvPolynomial.eval y q) at h
+      simpa only [map_add] using h
+  | mul_X p i hp =>
+      have hi : Differentiable ℂ (fun y : σ → ℂ => y i) := fun x => differentiableAt_apply i x
+      have h := hp.mul hi
+      change Differentiable ℂ (fun y : σ → ℂ => MvPolynomial.eval y p * y i) at h
+      simpa only [map_mul,MvPolynomial.eval_X] using h
+
+theorem radial_record_coordinate_differentiable143 [Fintype T]
+    (m : H ↪ T) (e : H ⊕ V ≃ W) (j : V × Retained m) :
+    Differentiable ℂ (fun y : W × T → ℂ => radialRecord m e y j.1 j.2) := by
+  let p := radialRecord m e (MvPolynomial.X : W × T → MvPolynomial (W × T) ℂ) j.1 j.2
+  convert differentiable_mv_eval143 p using 1
+  funext y
+  have h := radial_record_map143 (MvPolynomial.eval y) m e MvPolynomial.X
+  have hy : MvPolynomial.eval y ∘ MvPolynomial.X = y := by
+    funext i
+    exact MvPolynomial.eval_X i
+  rw [hy] at h
+  exact (congrFun (congrFun h j.1) j.2).symm
+
+def radialActualDerivative143 [Fintype T] (m : H ↪ T) (e : H ⊕ V ≃ W)
+    (y : W × T → ℂ) : (W × T → ℂ) →ₗ[ℂ] (V × Retained m → ℂ) :=
+  LinearMap.pi fun j =>
+    (fderiv ℂ (fun x : W × T → ℂ => radialRecord m e x j.1 j.2) y).toLinearMap
+
+theorem radial_actual_derivative_retained143 [Fintype T]
+    (m : H ↪ T) (e : H ⊕ V ≃ W) (y dy : W × T → ℂ)
+    (hz : ∀ w i, dy (w,m i)=0) :
+    radialActualDerivative143 m e y dy = radialRetainedLinear143 m e y dy := by
+  funext j
+  have dA : HasDerivAt (fun t : ℂ => y+t • dy) dy 0 := by
+    apply (hasDerivAt_const_add_iff y).2
+    simpa only [one_smul] using (HasDerivAt.smul_const (hasDerivAt_id' (0:ℂ)) dy)
+  have dB := (radial_record_coordinate_differentiable143 m e j y).hasFDerivAt
+  have d := dB.comp_hasDerivAt_of_eq (0:ℂ) dA (by simp)
+  have d' : HasDerivAt
+      (fun t : ℂ => radialRecord m e y j.1 j.2+t*(radialRetainedLinear143 m e y dy j))
+      (radialRetainedLinear143 m e y dy j) 0 := by
+    apply (hasDerivAt_const_add_iff (radialRecord m e y j.1 j.2)).2
+    exact hasDerivAt_mul_const _
+  have hEq : (fun t : ℂ => radialRecord m e (y+t • dy) j.1 j.2) =
+      (fun t : ℂ => radialRecord m e y j.1 j.2+t*(radialRetainedLinear143 m e y dy j)) := by
+    funext t
+    rw [(radial_record_fixed_columns_line143 m e y dy hz t).2]
+    rfl
+  change (fderiv ℂ (fun x : W × T → ℂ => radialRecord m e x j.1 j.2) y) dy = _
+  have d'R : HasDerivAt (fun t : ℂ => radialRecord m e (y+t • dy) j.1 j.2)
+      (radialRetainedLinear143 m e y dy j) 0 := by
+    rw [hEq]
+    exact d'
+  exact d.unique d'R
+
+theorem radial_actual_derivative_onto143 [Fintype H] [Fintype V] [Fintype T]
+    (m : H ↪ T) (e : H ⊕ V ≃ W) (y : W × T → ℂ)
+    (hy : (radialFrame m e y).det ≠ 0) :
+    Function.Surjective (radialActualDerivative143 m e y) := by
+  intro v
+  obtain ⟨dy,hz,hdy⟩ := radial_retained_lift143 m e y hy v
+  exact ⟨dy,(radial_actual_derivative_retained143 m e y dy hz).trans hdy⟩
+
+theorem radial_actual_derivative_onto_after_pre143 [Fintype H] [Fintype V] [Fintype T]
+    {U : Type*} [AddCommGroup U] [Module ℂ U]
+    (m : H ↪ T) (e : H ⊕ V ≃ W) (y : W × T → ℂ)
+    (hy : (radialFrame m e y).det ≠ 0)
+    (pre : U →ₗ[ℂ] (W × T → ℂ)) (hp : Function.Surjective pre) :
+    Function.Surjective ((radialActualDerivative143 m e y).comp pre) :=
+  (radial_actual_derivative_onto143 m e y hy).comp hp
+
+#print axioms radial_actual_derivative_onto143
+#print axioms radial_actual_derivative_onto_after_pre143
+end
+end RectangularH3.Projective
