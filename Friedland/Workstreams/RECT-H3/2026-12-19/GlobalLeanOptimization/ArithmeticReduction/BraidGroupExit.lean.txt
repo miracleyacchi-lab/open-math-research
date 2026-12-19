@@ -1,0 +1,54 @@
+import BraidGroupedPhysical
+import BraidKernelPartial
+open scoped Topology BigOperators
+open Filter Matrix
+
+namespace BraidGroupExitAudit
+open RectangularH3.Packet RectangularH3.SmallWide.Split153
+open BraidLaurentAudit BraidConcreteAudit BraidFarAudit BraidGroupedPhysicalAudit
+open BraidKernelPartialAudit
+noncomputable section
+
+variable {a b c r m s d g : ℕ}
+
+/-- A physical unit derivative for one pair t<v, with no assumed pre-existing
+weight vector. The real quotient frame and its complementary minors suffice. -/
+theorem grouped_unit_of_actual_spark
+    (P : Fin r → Kind a) (A B : ListOf r a) (k₀ : Fin a)
+    (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (center : Fin r → ℂ) (i : Fin r) (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (ho : ∀ l, x (j l)=x i) (hf : ∀ l, f (j l)=f i) (hc : ∀ l, center (j l)=center i)
+    (hu : ∀ l, x (u l)=f i)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ) (q : QuotientSplit (labels y u) F)
+    (hspark : Spark (labels y j*F)) (hm : m=(b-s)+d)
+    (e : Fin g ↪ Fin m) (hgD : g≤d) (j₀ : Fin g)
+    (γ : ℂ) (n t v : ℕ) (ht : t<v) (hv : v≤n) (hg : γ≠0)
+    (paintT paintV : Coords a)
+    (he : P i=.groupedFar γ n v paintV) (hj : P (j (e j₀))=.groupedFar γ n t paintT)
+    (hA : ∀ l, A (j l)=A i) (hB : ∀ l, B (j l)=B i)
+    (valid : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ᶠ ε in 𝓝[≠] (0:ℂ),
+      ∀ l, j l=i ∨ braidSlope P k₀ ρ ε (j l) ≠ braidSlope P k₀ ρ ε i)
+    (cover : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ l k, l∉Set.range e →
+      farExternal γ (atCoord ρ k (P (j l))) ∨ j l=i) :
+    box (fun k => -(paintT k)) (y (j (e j₀))) (z i) ∈
+      splitActual x y z f center (braidSlope P k₀) (braidVelocity P A B) := by
+  obtain ⟨w,hw,hvW⟩ := kernel_partial_assignment (labels y j*F) hspark hm e hgD
+    (fun u => if u=j₀ then 1 else 0)
+  have hSupp : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ l k, l≠e j₀ →
+      farExternal γ (atCoord ρ k (P (j l))) ∨ w l=0 ∨ j l=i := by
+    refine cover.mono fun ρ hρ l k hl => ?_
+    by_cases h : l ∈ Set.range e
+    · obtain ⟨u,rfl⟩ := h
+      have hu₀ : u≠j₀ := fun h => hl (congrArg e h)
+      exact Or.inr (Or.inl (by rw [hvW u,if_neg hu₀]))
+    · rcases hρ l k h with h₁ | h₂
+      · exact Or.inl h₁
+      · exact Or.inr (Or.inr h₂)
+  have hOne : w (e j₀) = 1 := by rw [hvW j₀,if_pos rfl]
+  simpa only [hOne,one_mul] using
+    scheduled_internal_min P A B k₀ x y z f center i j u ho hf hc hu F q w hw
+      γ n t v ht hv hg paintT paintV (e j₀) he hj hA hB valid hSupp
+
+#print axioms grouped_unit_of_actual_spark
+end
+end BraidGroupExitAudit
