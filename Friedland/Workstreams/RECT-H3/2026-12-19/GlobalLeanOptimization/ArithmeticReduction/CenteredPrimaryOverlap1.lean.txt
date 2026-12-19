@@ -1,0 +1,96 @@
+import PacketCanonical
+
+namespace RectangularH3.Centered.PrimaryOverlap
+set_option maxRecDepth 6000
+
+theorem grid_30_109_256 : GridSpan 30 109 256 (expected 30 109 256) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_30_109_256
+
+theorem grid_31_46_128 : GridSpan 31 46 128 (expected 31 46 128) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_31_46_128
+
+theorem grid_31_95_233 : GridSpan 31 95 233 (expected 31 95 233) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_31_95_233
+
+theorem grid_32_57_161 : GridSpan 32 57 161 (expected 32 57 161) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_32_57_161
+
+theorem grid_32_67_163 : GridSpan 32 67 163 (expected 32 67 163) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_32_67_163
+
+theorem grid_32_117_253 : GridSpan 32 117 253 (expected 32 117 253) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_32_117_253
+
+theorem grid_32_120_233 : GridSpan 32 120 233 (expected 32 120 233) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_32_120_233
+
+theorem grid_33_55_163 : GridSpan 33 55 163 (expected 33 55 163) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_33_55_163
+
+theorem grid_33_124_292 : GridSpan 33 124 292 (expected 33 124 292) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_33_124_292
+
+theorem grid_34_107_263 : GridSpan 34 107 263 (expected 34 107 263) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_34_107_263
+
+theorem grid_34_126_305 : GridSpan 34 126 305 (expected 34 126 305) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_34_126_305
+
+theorem grid_35_65_179 : GridSpan 35 65 179 (expected 35 65 179) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_35_65_179
+
+theorem grid_36_66_187 : GridSpan 36 66 187 (expected 36 66 187) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_36_66_187
+
+theorem grid_36_115_259 : GridSpan 36 115 259 (expected 36 115 259) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_36_115_259
+
+theorem grid_36_134_311 : GridSpan 36 134 311 (expected 36 134 311) := by
+  apply RectangularH3.Packet.canonical_gate
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · decide +kernel
+#print axioms grid_36_134_311
+
+end RectangularH3.Centered.PrimaryOverlap
