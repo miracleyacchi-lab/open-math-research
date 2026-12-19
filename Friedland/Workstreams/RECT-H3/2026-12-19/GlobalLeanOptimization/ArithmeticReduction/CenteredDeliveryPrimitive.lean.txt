@@ -1,0 +1,71 @@
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Int.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.Linarith
+
+open scoped BigOperators
+namespace RectangularH3.Centered
+
+def deliveryPrev {n : ℕ} (i : Fin n) : Fin n :=
+  if i.val = 0 then ⟨n-1, by have := i.isLt; omega⟩ else ⟨i.val-1,by have := i.isLt; omega⟩
+
+def deliveryPrimitive {n : ℕ} (S X slack : Fin n → ℕ) (i : Fin n) : ℤ :=
+  ∑ j ∈ Finset.range (i.val+1),
+    if h : j<n then (S ⟨j,h⟩ : ℤ) - X ⟨j,h⟩ - slack ⟨j,h⟩ else 0
+
+private theorem delivery_primitive_step {n : ℕ} (S X slack : Fin n → ℕ)
+    (balance : ∑ i, ((S i : ℤ)-X i-slack i) = 0) (i : Fin n) :
+    deliveryPrimitive S X slack i - deliveryPrimitive S X slack (deliveryPrev i) =
+      (S i : ℤ) - X i - slack i := by
+  classical
+  by_cases hi : i.val=0
+  · have hlast : deliveryPrimitive S X slack (deliveryPrev i)=0 := by
+      have h := balance
+      rw [Finset.sum_fin_eq_sum_range] at h
+      have hpn : (deliveryPrev i).val+1=n := by
+        have := i.isLt
+        simp [deliveryPrev,hi]
+        omega
+      unfold deliveryPrimitive
+      rw [hpn]
+      exact h
+    rw [hlast,sub_zero]
+    unfold deliveryPrimitive
+    rw [hi,Finset.sum_range_one,dif_pos (by have := i.isLt; omega : 0 < n)]
+    have he : (⟨0,by have := i.isLt; omega⟩ : Fin n) = i := Fin.ext hi.symm
+    rw [he]
+  · have hpred : (deliveryPrev i).val+1=i.val := by
+      simp [deliveryPrev,hi]
+      omega
+    unfold deliveryPrimitive
+    rw [hpred,Finset.sum_range_succ]
+    simp [i.isLt]
+
+/-- With one exact total balance and constructive packet range conditions,
+    the receiving-side demand inequalities require no additional checks.
+    Actual mask weights must still be shown to realize these chosen totals. -/
+theorem delivery_from_one_balance {n : ℕ} (S X slack : Fin n → ℕ) (shift : ℤ)
+    (balance : ∑ i, ((S i : ℤ)-X i-slack i) = 0)
+    (fit : ∀ i, 0 ≤ deliveryPrimitive S X slack i+shift ∧
+      deliveryPrimitive S X slack i+shift ≤ S i) :
+    let Y := fun i => (deliveryPrimitive S X slack i+shift).toNat
+    (∀ i, Y i ≤ S i) ∧
+      (∀ i, S i - Y i + Y (deliveryPrev i) = X i + slack i) := by
+  dsimp only
+  have hY (i : Fin n) :
+      ((deliveryPrimitive S X slack i+shift).toNat : ℤ) =
+        deliveryPrimitive S X slack i+shift :=
+    Int.toNat_of_nonneg (fit i).1
+  have hYS (i : Fin n) : (deliveryPrimitive S X slack i+shift).toNat ≤ S i := by
+    have hFit := (fit i).2
+    have hi := hY i
+    omega
+  refine ⟨hYS,fun i => ?_⟩
+  have h := delivery_primitive_step S X slack balance i
+  have hi := hY i
+  have hp := hY (deliveryPrev i)
+  have hsi := hYS i
+  omega
+
+#print axioms delivery_from_one_balance
+end RectangularH3.Centered
