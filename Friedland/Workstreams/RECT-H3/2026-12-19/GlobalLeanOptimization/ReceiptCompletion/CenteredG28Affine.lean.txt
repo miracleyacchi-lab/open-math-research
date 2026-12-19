@@ -1,0 +1,55 @@
+import CenteredDivisibleIntervalEndpoint
+namespace RectangularH3.Packet
+
+/-- Algebraic core of the G28 paper reduction. Work in integers so negative
+progression intercepts and slopes are represented rather than truncated. -/
+theorem g28_affine_identities {a b c L R E t : ℤ}
+    (hL : L = a+b-2) (hE : E = a*b-R) :
+    let g := t*L-E
+    let n := t*c-R
+    let σ := R*(L+c)-a*b*c
+    let A₀ := a-t
+    let B₀ := -a*(a-2)+g+n
+    n*L = c*g-σ ∧
+    t*c = A₀*L+B₀ ∧
+    t*σ = (A₀*g-t*n)*L+B₀*g := by
+  dsimp
+  constructor
+  · rw [hE]
+    ring
+  have hc : t*c = (a-t)*L+(-a*(a-2)+(t*L-E)+(t*c-R)) := by
+    rw [hL,hE]
+    ring
+  refine ⟨hc,?_⟩
+  rw [hL,hE]
+  ring
+
+/-- The four G28 affine gates are precisely the lower/upper dimension and
+rounding-surplus bounds, provided the two affine identities hold. -/
+theorem g28_four_gates {a b c L t A B g n σ : ℤ}
+    (ht : 0 < t) (hL : L = a+b-2)
+    (hc : t*c = A*L+B) (hσ : t*σ = (A*g-t*n)*L+B*g) :
+    (b+1 ≤ c ∧ c ≤ (a-1)*(b-1)-1 ∧ 0 ≤ σ ∧ σ ≤ L+c-1) ↔
+    (0 ≤ (A-t)*L+B+t*(a-3) ∧
+      0 ≤ (t*(a-1)-A)*L+t*((a-1)*(1-a)-1)-B ∧
+      0 ≤ (A*g-t*n)*L+B*g ∧
+      0 ≤ (t+A-A*g+t*n)*L+B-B*g-t) := by
+  have one : (A-t)*L+B+t*(a-3) = t*(c-(b+1)) := by
+    calc
+      _ = (A*L+B)+t*(a-3-L) := by ring
+      _ = _ := by rw [← hc,hL]; ring
+  have two : (t*(a-1)-A)*L+t*((a-1)*(1-a)-1)-B =
+      t*((a-1)*(b-1)-1-c) := by
+    calc
+      _ = t*((a-1)*(L+1-a)-1)-(A*L+B) := by ring
+      _ = _ := by rw [← hc,hL]; ring
+  have four : (t+A-A*g+t*n)*L+B-B*g-t = t*(L+c-1-σ) := by
+    calc
+      _ = t*(L-1)+(A*L+B)-((A*g-t*n)*L+B*g) := by ring
+      _ = _ := by rw [← hc,← hσ]; ring
+  rw [one,two,four,← hσ]
+  simp only [mul_nonneg_iff_of_pos_left ht, sub_nonneg]
+
+#print axioms g28_affine_identities
+#print axioms g28_four_gates
+end RectangularH3.Packet
