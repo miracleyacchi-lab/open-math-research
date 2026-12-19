@@ -1,0 +1,22 @@
+import PaperOrder126
+import MidLowerResult
+import NarrowFinal28
+import U35Final
+
+namespace RectangularH3.Backwards107
+
+theorem narrow_middle_from_archived_exits : Middle := by
+  constructor
+  · intro a b c
+    exact RectangularH3.Packet.Lower26.smallLower
+  · intro a b c
+    exact RectangularH3.SplitBatch27.Narrow.smallUpper34
+  · intro a b c
+    exact RectangularH3.SplitBatch27.Upper35.smallUpper35
+
+theorem child_of_remaining_paperRows (other : PaperRows child) : Reference.H2 :=
+  (literal_child_iff_paperRows narrow_middle_from_archived_exits).mpr other
+
+#print axioms narrow_middle_from_archived_exits
+#print axioms child_of_remaining_paperRows
+end RectangularH3.Backwards107
