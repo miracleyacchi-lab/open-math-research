@@ -1,0 +1,62 @@
+import CoreFanActualQuotientFlagDimensions618
+namespace RectangularH3.FortyEight.SmallWide
+open Matrix LinearMap Module MvPolynomial
+noncomputable section
+theorem fixed_owned_physical_read_scratch {a b c r E : ℕ} {J : Type*}
+    (m : Mark293 a b c r) (x : Arm293 a b c r ⊕ J → ℂ)
+    (f : Fiber293 a b c → MvPolynomial (Arm293 a b c r ⊕ J) ℂ)
+    (M : (Fin a × Fin b → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (hx : ∀ i j, literalMarkPack294 m (i,.inl j) = (x ∘ Sum.inl) (i,.inl j))
+    (hy : ∀ i j, literalMarkPack294 m (i,.inr (.inl j)) = (x ∘ Sum.inl) (i,.inr (.inl j)))
+    (o : Option (Fin r)) (v : Fin E → ℂ) :
+    let U : Finset (Fin r) := o.elim ∅ (fun i => {i})
+    let l := dotProductEquiv ℂ (Fin E) v
+    v ∈ (actualCoefficient460 Sum.inl f x U).comap (actualQuotientRead618 M) ↔
+      M.dualMap l ∈ (extendedContact308 Sum.inl f x).dualAnnihilator ∧
+      ∀ i, o=some i → fixedPairMatrix364 m i *ᵥ
+        ((dotProductEquiv ℂ (Fin a × Fin b)).symm (M.dualMap l))=0 := by
+  classical
+  dsimp only
+  let D := dotProductEquiv ℂ (Fin a × Fin b)
+  let l := dotProductEquiv ℂ (Fin E) v
+  let u := D.symm (M.dualMap l)
+  let U : Finset (Fin r) := o.elim ∅ (fun i => {i})
+  have hFix (i : Fin r) :
+      fixedPairMatrix364 (literalMarkOf294 (x ∘ Sum.inl)) i = fixedPairMatrix364 m i := by
+    ext a' ⟨p,q⟩
+    rcases a' with j|j
+    · by_cases hp : p = j
+      · simpa [fixedPairMatrix364,pairPoly300,hp,literalMarkOf294,literalMarkPack294,Function.comp_apply] using (hy i q).symm
+      · simp [fixedPairMatrix364,pairPoly300,hp]
+    · by_cases hq : q = j
+      · simpa [fixedPairMatrix364,pairPoly300,hq,literalMarkOf294,literalMarkPack294,Function.comp_apply] using (hx i p).symm
+      · simp [fixedPairMatrix364,pairPoly300,hq]
+  change u ∈ actualCoefficient460 Sum.inl f x U ↔ _
+  rw [actualCoefficient460,Submodule.mem_inf]
+  constructor
+  · rintro ⟨hL,hV⟩
+    constructor
+    · change D u ∈ (extendedContact308 Sum.inl f x).dualAnnihilator at hL
+      simpa only [u,LinearEquiv.apply_symm_apply] using hL
+    · intro i hi
+      have hUi : i ∈ U := by simp [U,hi]
+      have hh := (Submodule.mem_iInf _).1 hV ⟨i,hUi⟩
+      rw [hFix] at hh
+      exact LinearMap.mem_ker.mp hh
+  · rintro ⟨hL,hV⟩
+    constructor
+    · change D u ∈ (extendedContact308 Sum.inl f x).dualAnnihilator
+      simpa only [u,LinearEquiv.apply_symm_apply] using hL
+    · apply (Submodule.mem_iInf _).2
+      intro i
+      rw [hFix]
+      apply LinearMap.mem_ker.mpr
+      apply hV
+      cases ho : o with
+      | none => exact (Finset.notMem_empty _ (by simpa only [U,ho,Option.elim_none] using i.property)).elim
+      | some j =>
+        have hji : i.val = j := Finset.mem_singleton.mp (by simpa only [U,ho,Option.elim_some] using i.property)
+        rw [hji]
+#print axioms fixed_owned_physical_read_scratch
+end
+end RectangularH3.FortyEight.SmallWide
