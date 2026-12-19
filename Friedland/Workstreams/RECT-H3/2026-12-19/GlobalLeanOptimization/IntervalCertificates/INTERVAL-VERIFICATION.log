@@ -1,0 +1,185 @@
+Research environment Lean v4.33.1; pinned source checkout d367950139538e540e52769a5f49dd9bf3ef0db7. Strict warningAsError, separate leanchecker. Times exclude flock wait.
+== CenteredRunCompression ==
+88bdf189dcdd1fd5dafd26a41ef13fb6b7fec16e6bd37f9a3be822c584ecbf81  CenteredRunCompression.lean
+strict wall=2.247 peakKiB=1699680 exit=0
+kernel wall=2.416 peakKiB=1422740 exit=0
+'RectangularH3.Centered.constant_ticket_on_run' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.count_expandRuns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.capacity_from_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.paddedRuns_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredTicketRunRead ==
+88c76432c2b0c1273ffd4d66b5cfd368e0d908af29663e09ab684c4a6d12647a  CenteredTicketRunRead.lean
+strict wall=2.283 peakKiB=1693356 exit=0
+kernel wall=2.616 peakKiB=1422996 exit=0
+'RectangularH3.Centered.ticketEach_eq_expandRuns' depends on axioms: [propext, Quot.sound]
+== CenteredTicketPrefix ==
+ec912b30def4e2eea8d34741ff91828f2b51c4648bd0ff99471f0992923eb9a6  CenteredTicketPrefix.lean
+strict wall=2.129 peakKiB=1686692 exit=0
+kernel wall=2.255 peakKiB=1423084 exit=0
+'RectangularH3.Centered.ticketEach_get' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredRunBench00 ==
+9a1bff450b878492f1d0aa1c9f73da26642c1c164f9b25a570608992263adbe3  CenteredRunBench00.lean
+strict wall=1.414 peakKiB=1681280 exit=0
+kernel wall=2.214 peakKiB=1422488 exit=0
+== CenteredRunBench08 ==
+12569654dce9b6feea19d60d37a35cdd6f5917b7dff196cbaceeb067c5b33b7a  CenteredRunBench08.lean
+strict wall=1.676 peakKiB=1683464 exit=0
+kernel wall=2.186 peakKiB=1423268 exit=0
+'RectangularH3.Centered.bench0_31_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredRunBench16 ==
+ed32832bb7b2a70984069fc83e5588a43f0417efc94add3ab13280d6c3fceb28  CenteredRunBench16.lean
+strict wall=2.126 peakKiB=1690304 exit=0
+kernel wall=3.043 peakKiB=1422856 exit=0
+'RectangularH3.Centered.bench3_25_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredTailMonotone ==
+a86f394d73e510d42a9c971dd8eab80c3aa8f428f273b72e3539337a431d17de  CenteredTailMonotone.lean
+strict wall=2.439 peakKiB=1695764 exit=0
+kernel wall=2.892 peakKiB=1418220 exit=0
+'RectangularH3.Centered.tail_first_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.tailHi_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredParityInterval ==
+b61228df0bdb552880e7651cd71916cb2c551557c831f3d400e2d628f68f7716  CenteredParityInterval.lean
+strict wall=1.152 peakKiB=1048968 exit=0
+kernel wall=2.102 peakKiB=899752 exit=0
+'RectangularH3.Centered.two_band_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.cover_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CenteredFloorResidue ==
+032878654a5150eace8a9af09d0e5325199dba626e752971792aed213b4ce49d  CenteredFloorResidue.lean
+strict wall=1.463 peakKiB=1646228 exit=0
+kernel wall=1.983 peakKiB=1382336 exit=0
+'RectangularH3.Centered.FloorResidueAudit.reduce_prefix_to_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== CenteredOtherPrimaryCatalogue ==
+7a71a23daedeabff349d19819f3da2ee9c433e3a0107e642d78d83c6ae748855  CenteredOtherPrimaryCatalogue.lean
+strict wall=4.894 peakKiB=3284356 exit=0
+kernel wall=4.187 peakKiB=2656616 exit=0
+'RectangularH3.Centered.OtherPrimaryCatalogue.hallRows_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.OtherPrimaryCatalogue.positiveRows0_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.OtherPrimaryCatalogue.positiveRows1_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.OtherPrimaryCatalogue.positiveRows2_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.OtherPrimaryCatalogue.positiveRows3_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.OtherPrimaryCatalogue.positiveRows4_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.OtherPrimaryCatalogue.positiveRows5_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.OtherPrimaryCatalogue.positiveRows6_grid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ElevenFourSlotPencil ==
+64d00b563e6eec35ce466a0c11f5d477bbb9ca22d2d6317aff9dff74f108a457  ElevenFourSlotPencil.lean
+strict wall=3.725 peakKiB=2624316 exit=0
+kernel wall=2.721 peakKiB=2277968 exit=0
+== ElevenAlgebraicSlotsDirect ==
+1423e05447844e97424deb6f97a5899612335197082722ee1e36552fbe39af16  ElevenAlgebraicSlotsDirect.lean
+strict wall=6.268 peakKiB=2561912 exit=0
+kernel wall=3.246 peakKiB=2221396 exit=0
+== ElevenRecordReserve ==
+ee8b87c0314e8b52e37e8cba7163f0fae823dcf23c42c9f1690612774d87a1a2  ElevenRecordReserve.lean
+strict wall=3.004 peakKiB=2620640 exit=0
+kernel wall=3.228 peakKiB=2282196 exit=0
+== ElevenReserveProductBasis ==
+3a828673808f3b90bde2116810cbd71f465b10c24709fe7275acc63cdf268f52  ElevenReserveProductBasis.lean
+strict wall=3.137 peakKiB=2360212 exit=0
+kernel wall=2.536 peakKiB=2034440 exit=0
+== ElevenRecordProductBasis ==
+6c9af84aa0277e00fde674421bb91e15de4ac869bfe01bc43016fb858c60af00  ElevenRecordProductBasis.lean
+strict wall=2.917 peakKiB=2618560 exit=0
+kernel wall=2.698 peakKiB=2282876 exit=0
+== BraidReverse ==
+8c3432351fca60dced2bd624cfab1680de8c088de27562f443919dbd52d390a5  BraidReverse.lean
+strict wall=3.298 peakKiB=3070116 exit=0
+kernel wall=2.885 peakKiB=2639040 exit=0
+'BraidReverseAudit.scheduled_internal_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidReverseAudit.grouped_reverse_unit_of_actual_spark' depends on axioms: [propext, Classical.choice, Quot.sound]
+== BraidRep25 ==
+26866c7a142887b47e4d86335c3d43037d99fbfa5bc58247139438fe0c33c30a  BraidRep25.lean
+strict wall=6.495 peakKiB=3184656 exit=0
+kernel wall=4.125 peakKiB=2756072 exit=0
+'BraidRep25Audit.rosterCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidRep25Audit.certified_braided_group_table' depends on axioms: [propext]
+'BraidRep25Audit.certified_receiving_slots' depends on axioms: [propext]
+== ProjectiveRadialActualDerivative143 ==
+20bfef6c412dc1278ca1dd93954b943de6e2c3f8dfeb32fff632c00798cefbf6  ProjectiveRadialActualDerivative143.lean
+strict wall=3.461 peakKiB=2810048 exit=0
+kernel wall=2.823 peakKiB=2434976 exit=0
+'RectangularH3.Projective.radial_actual_derivative_onto143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.radial_actual_derivative_onto_after_pre143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== census: integer replay, not Lean ==
+wall=135.137 peakKiB=472928 exit=0
+forms {'residual': 27127, 'still_mask_dependent': 15078, 'all_capacity_mask_independent': 12049, 'divisible': 1162, 'primary45': 45, 'pilot': 1}
+receivers {'residual': 942809, 'degree': 203431, 'divisible': 38765, 'moment': 254490, 'primary45': 1530, 'pilot': 25}
+groups {'new': Counter({'breakpoints': 3008935, 'queries': 1162455, 'one': 361671, 'two': 121997, 'max': 1220}), 'old': Counter({'queries': 975644, 'one': 477406, 'two': 6263, 'max': 1219})}
+distinct residual donor signatures 414222
+unique threshold queries {'new': 403270, 'old': 341075} unique compressed paired histograms 368146
+residual triple SHA256 7e6d05bc8c7fe45543acf07466e8854ca7208a32b27b2d08078cb2b963bc5809 seconds 133.9804894520057
+== donor: integer replay, not Lean ==
+wall=4.967 peakKiB=32640 exit=0
+{'shapes': 28335, 'donors': 983129} {4: 26541, 1: 840, 2: 451, 3: 503}
+2479 199678 2588 [(1, 2378), (2, 93), (3, 8)]
+== residue: integer replay, not Lean ==
+wall=2.661 peakKiB=12160 exit=0
+{'shapes': 28335, 'cells': 135550} {5: 26135, 1: 840, 2: 451, 3: 503, 4: 406}
+2489 2606 [(1, 2380), (2, 101), (3, 8)]
+== tail: integer replay, not Lean ==
+wall=44.833 peakKiB=61036 exit=0
+{'paired': 28335, 'donors': 983129, 'capacity_pass_receivers': 983129, 'capacity_pass_formats': 28335}
+SHA256(pass formats alternate masks) e77aee4194d392bfc3182a83c7b0d949d17da649beff73812961c3939a33df0f
+wall_s 44.694 maxRSS_KiB 61036
+== Narrow staged tail (not whole Middle) ==
+PASS U35A21S1
+START U35A21S0 14:09:17
+PASS U35A21S0
+START U35Reg21 14:09:23
+PASS U35Reg21
+START U35A22S14 14:09:29
+PASS U35A22S14
+START U35A22S13 14:09:31
+PASS U35A22S13
+START U35A22S12 14:09:37
+PASS U35A22S12
+START U35A22S11 14:09:53
+PASS U35A22S11
+START U35A22S10 14:10:02
+PASS U35A22S10
+START U35A22S9 14:10:08
+== BRAID finite field, independent of Lean kernel rank replay ==
+8ccd762019de6cc288007cad209f313a4bbec5f54b4383224f3964c3722a6ffe  REP25-finite-prime.json
+prime 1009 Y ce53abd7fb4966157efbed1ee7d4336053aa5bd3d94ec5cb7feb9b85384a451f Z 3281de3e56a242a79c8ad7f10edd644916471aef3534ba7b31626308690e854f R 1502
+0 (2560, 2564) 827dae4fc4d858c3e88da8604681a24537b551e5f7ba5c1d14a3798282ea33d1 True 4.087
+1 (2600, 2605) 06cf7643b69431d1a34aa39a316e474e1346ad2d8ddc14644ae79a55ee0c86ca True 4.122
+2 (2600, 2604) 90c4f4d22fe5e7e5f52d510edcc0b4f1438deea9de9f2068baf07a7d07ef7fd5 True 4.321
+3 (2600, 2605) a25e62d2991c53864491e2226a19c6e8dd789f05341ac3dc4aea7ca85876a43e True 4.295
+4 (2600, 2605) 764ece8e482a7608f0c056d8b8b8c7d27194bb0ea40339963aea0dd06b84ee89 True 4.174
+5 (2600, 2604) f83b464d50d0aec1fecd8ba44219d671c3572dc149441bb535256c76e4563af4 True 3.915
+6 (2600, 2605) e3ccd4ebc652db33e8b48bd8201bf441cc98fa766ae5a58d7bb55cba0dce6b5b True 4.294
+7 (2600, 2605) 769f87106cbdce5dd500d6ec81ce83b7d52b24e92959c2a8495e4a6be2105c3c True 4.506
+8 (2600, 2604) 44639e6db6daca88c8bd32054000d6eda1f05b684fa6b9de200dad08b0d3c286 True 4.344
+9 (2600, 2605) ffe8474f737da4ee724818ebada2ac9b7f465e381961bba82ceeb5f89610d881 True 4.292
+10 (2600, 2605) 3755dca235cf7ce70b06f97c2278fbb3bea64eacaf50bbeff6fa1da4b2428be3 True 3.974
+11 (2600, 2604) c29637ab4696ec6aac09d8667748f0ab3a8a65e197be0c4f18bd2e4080f2a235 True 3.971
+12 (2496, 2501) 45f7f6fee201e2f9c710252b8a52d757e0d0e453586a06d42e7d7ab3d7e6b77c True 3.669
+13 (2560, 2564) 6bfa9892a1e039e27acf463e4026e4f3e42f1d6b9a180329ec85ae2bf9d25038 True 3.721
+14 (2600, 2605) 5e2b0609c1a19693fb6f8736b85b89502ff2487d8fae102905301f32c8efa903 True 4.104
+15 (2600, 2605) e3ef6b9e287951425be53ca88bea6d1806e36a3d91e7d84ce76ea8bf223994d2 True 4.302
+16 (2600, 2604) c5d5263eb443d2db74760db897850c97a03ffee3367523c22605cc1eec8c51c1 True 4.309
+17 (2600, 2605) 085bc73c24c712a176bc2e1438e5312b37dadd7c42a46f30975e9d2e532db2aa True 4.101
+18 (2600, 2605) 3cd3b456ed41245041d870d7776d65bda0e78e47481601aad4e540a5033bd784 True 4.101
+19 (2600, 2604) f67b8e01ee3875345bfc53cd90ecc487227a8460fe36119f356c7fbc8a776405 True 4.048
+20 (2600, 2605) 39a3a41fa2ab6e8ebcd1cadefee005b2ff69eac4b17aaca2e19258d81acafc4b True 4.071
+21 (2600, 2605) 42376c2e185921f14a9a34060bf6e003ba2830ea14430bf1d6622c14b6d6ad01 True 3.909
+22 (2600, 2604) 211417eef08352c9014833d88e4d5aacf7a2dd076ec72bdec129e8faea45cb45 True 4.014
+23 (2600, 2605) 2400530050692cacb9225d917d6cc0acb769d38e3d45f84d87e95973cba5461c True 4.135
+24 (2496, 2501) 6acac2c8948025ec416e905b3f48f29224c4bf5be1567e203a517aa54e5568b6 True 3.623
