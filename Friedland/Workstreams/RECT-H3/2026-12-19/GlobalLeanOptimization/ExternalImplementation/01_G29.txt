@@ -1,0 +1,4058 @@
+# G29 Block01：縮約minorから実配置の全射へ
+
+本資料は長方形H3・第4版の非圧縮単体引継ぎです。
+
+## 外部検討用：長方形H3・G29 共有星の固定形式を、既存Lean出口に接続
+
+## 依頼する範囲
+**既存の厳格Lean・独立カーネル済みの幾何を変更せず、固定形式 `(a,b,c,r)=(25,47,75,608)` の finite certificate を、無条件 `RectangularH3.GridSpan 25 47 75 608` へ運ぶ最小の証明を設計・実装してください。** 最初は非自明な1ブロック `(0,1)` を通し、同じ形式で残り37ブロックに一般化。一般O1/G29、割当探索、複素幾何の再構築、H3 の全域統合は今回の範囲外。大きな dense 行列の一括カーネル検査は避け、どの節を再利用し何を分割するか、詰まれば正確なLean型と未証明箇所を返してください。新しい仮定・`sorry`・`admit`・追加公理・外部プログラムを信頼する証明を残さないでください。外部コードを証明書の生成・診断に使うのは可。
+
+## 正式ゴールと既存コード
+- 固定 checkout: `miracleyacchi-lab/open-math-research` `d367950139538e540e52769a5f49dd9bf3ef0db7`（研究資料）; Lean 4.33.1 / mathlib `0df444a360eaa60ab8c11dca51a86af692955474`。添付 `src/` は WIDE アダプタとその非 Mathlib import の写し。モジュール名はファイル名。元の三軸を維持する。
+- `src/Target.lean:30` の `RectangularH3.GridSpan` の `D=2*(a*b*c)+1=176251`。`Fin r→Fin a→Fin D` 等の3種の格子マークを先に選び、任意の複素テンソルに接速度が存在する。格子境界・量化順は変更不可。H3 全域と固定 triple は別。
+- 直接出口 `src/WideSharedBlockAssembly.lean:72` の厳格・独立カーネル済み型（記法・暗黙引数は実ファイル参照）：
+
+```lean
+theorem RectangularH3.Packet.wide_grid_of_shared_block_recipes
+    [Fintype G] {I : G → Type*} [∀ g, Fintype (I g)]
+    (owner : Fin r → Fin c) (P : ListOf r c)
+    (e : Fin r → ℕ) (he : ∀ i, 0 < e i)
+    (R : ∀ g, I g → WideRow r a b c)
+    (hR : ∀ g i, WideBlockAllowed owner P e (R g i))
+    (hsupport : ∀ g i k, classify k ≠ g → (R g i).2 k = 0)
+    (hr : ∀ g, ∃ x y, Function.Surjective
+      (wideBlock classify g (R g) x y).mulVec) :
+    GridSpan a b c r
+```
+
+  引数 `classify : Fin c → G` と `[DecidableEq G]` はセクション引数。定理が同一物理因子・同一の ordered-star family と整数格子への帰着をすでに扱う。ここで数値表が同一 raw `x,y` を与える事実を壊さない。
+- `WideSharedPairClasses.lean` の `widePairClass`, `widePairClass_eq_iff`, `widePairClass_axis_support`, `widePairClass_share_support` が involutive mate の支持を扱う。推奨は `G := Fin 38` の圧縮 class（または `Fin 75` と未使用 class の空行列）。`WideActualOrderedStars.lean` と `WideActualSharedStar.lean` の実変分は再証明不要。紙面O1を一般化する場合だけ `WideSharedLocal` / `WideLocalSliceCapacity` / `WideScalarDualGate.wide_local_block_rank_from_no_conormals` が別経路。固定有限形式にこれらの一般 no-conormal を仮定してはいけない。
+
+## データの向き・復号（最重要）
+全て 0-based。 `evidence/g29_25_47_75_light.json` は `owner_sizes=[1]*8+[6]+[9]*66`、`mate`、`star_roster`、38ブロックの `quotient_pivots, cols, det` を固定。 `star_roster` の一行 `[g,d,ks]` は owner g 最後 d+1 ラベルの先頭 i を center とし leaf j を昇順に列挙する。 `e i=i+1`。 `P i=∑ k∈ks axis k`、未選定センターは `P i=0`。同じ中心からの2方向とも**同じ `P i`**：
+- radial `(i,i,[k])` → `((.inl i,.inl i),axis k)`。
+- ordered cross `(i,j,ks)` と transpose `(j,i,ks)` → `((.inl i,.inl j),P i)` と `((.inl j,.inl i),P i)`。それぞれ `WideBlockAllowed.cross/transpose`。二つの軸を切り分けた独立列は不可。
+- first arm `(u,i,k)` → `((.inr u,.inl i),axis k)` (`e_u⊗y_i`)、second arm `(i,v,k)` → `((.inl i,.inr v),axis k)` (`x_i⊗e_v`)。
+- `wideBlock` は **行**を `Fin a × Fin b × {k // classify k=g}`、 **列**を選択行キーに取る。一方 Python で `mat` はこの転置、row は「選択される物理列」、column は「受け手軸→first→second」の展開順。 `cols` は縮約後の座標添字ではなく、**縮約前の物理 radial/cross レシピへの選択番号**。縮約レシピは、blockの axis 昇順、それぞれ全 R radial、続けて `star_roster` 順、leaf昇順、cross→transpose。軸の並び替えは固定同型で、判定は非零。報告値 `det` は選択番号列の並びにおける**縮約**小行列式の符号付き残余で、元の full determinant の値ではない。
+- Raw x,y は seed=1、各ラベルについて Park–Miller `s=(48271*s)%2147483647` を一回進めた後 `s%1009` を採用し、25個の x と47個の y の順に格納。**同じ整数配列**を38ブロックすべてに使う（証明書の rank 計算はこの整数値を mod1009 へ写したもの）。第三因子そのものは seed の配列ではない。 `axis owner` と ordered-star の物理退化は既存Leanで扱う。
+
+## 検証済みの有限計算と数学
+- `L=70,E=567,d=E−f(9)=9,n=9c−r=67,g=63,σ=35`。原 G28 四条件、厳密H3、CENTERED範囲の `25≤a≤47, a≤b<4a, 5≤c−L≤L−6`、G29小側 rank gate の整数不等式を assert 済み。語義として d は局所星の weight とは別。
+- 小小 (0,1) は donor20 が weight8 普通と unit shared を同時担当する真正 overlap。全側の共有ドナーは、自分の二受け手、各全受け手の普通 donor、mixed H を避ける。各受け手の正確な必要有向数・suffix・無 self-route・支出をチェック。37共有組+1単独。
+- mod1009 の同一 seed で 38/38 の実縮約全射（行選択と符号付き小行列式を再計算）。小小 (0,1) 2208 次、det=182。mixed (8,9) 1387 次、det=560。full pair は1216次、単独 (74) は608次、det=830。
+- 各受け手 k の所有 first/second 枠の RREF、pivot と free 座標を `quotient_pivots` で固定。 `πx⊗πy` の核は所有腕で張る。独立な物理列は、全所有 `x_i⊗e_v`、および x 商の自由座標 u に対する `e_u⊗y_i`。これに縮約小行列が選んだ元の radial/cross 列を加えると同一物理行の基底。38ブロックで計 88,125 物理選択列。 `π` は受け手ごとの座標表示で、raw x,y の取り直しではない。
+- **標数0へは縮約行列の field cast を直接しない。** `ZMod 1009→ℂ` の環準同型は存在しない。選択した元の full literal minors を **整数** raw X,Y、軸、腕で定義する。所有腕と縮約 minor が mod1009 で full rank ⇒ その整数 minor の mod1009 画像が非零 ⇒ 整数 det≠0 ⇒ ℂへの行列式輸送と ℂ上の mulVec 全射。Lean では `RingHom.map_det`／`Matrix.det_ne_zero_of_left_inverse` 等の実在する名前を環境で確認し、`WideBlock` の行キーの同型を明示する。
+
+## 残るLean作業・優先順
+1. 38の class、owner、e、P、物理列レシピ、支持を有限 index と依存型に読ませる。任意の外部JSONを仮定にせずデータ・assert証明を区別。まず (0,1) で型合わせ。
+2. **最重要未検証**：同じ literal 整数列を mod1009 評価したとき選択所有腕と縮約小行列を同じ行列から読み、満階数へ戻す。縮約 frame の 4RREF は小幅なので個別に、選択 2208 次などの本体は小分けした証明書／反射・三角行列・可逆消去で監査する。素朴な `by decide` で巨大 determinant を展開しない。計算チェックの結果だけを読む方法は不可。固定格子全体を再検証しない。
+3. 整数→ℂ transfer と `hr`、その後に新しい無条件 `GridSpan 25 47 75 608` を既存出口で得る。標準公理だけ、記録つき厳格Lean、別途独立カーネル検証。38全体を回す前に1ブロックで実測。難しければ未証明の型、試した手法、失敗条件を返す。
+4. **現状**：既存幾何アダプタは検証済み。今回の固定配送と有限 rankは計算C、転送は上記の数学証明。固定形式のLean正式化・独立K、一般O1/G29、公式受理はまだ。
+
+## 証明書の軽量再生
+Python 3 + NumPy。オプションの小さい高速化ビルド `cd evidence; g++ -std=c++17 -O3 fp1009minor.cc -o fp1009minor`。 `python g29_25_47_75.py --all --seed-one` → 非圧縮中間表、 `python verify_g29_physical.py` → 同一順の符号付き縮約 minor と物理列検査。これは証明の置き換えではない。既存ログ・軽量JSON・SHA256を添付。作業は定理の型接続を優先し、同じログを無闇に再生成しない。
+
+
+## 今回の最小成果物（固定 Block01）
+`WideSharedBlockAssembly` の `wideBlock` には行＝物理座標、列＝選択した物理方向を渡す。既存 Python 行列はその転置。 `classify` の class 0 は axes 0,1 を同時に含む。片方で得た解をもう片方に流用しない。
+
+新規ファイルの型付き枠（未実装の定理本体を仮定にしない）：
+
+```lean
+import WideSharedBlockAssembly
+import WideSharedPairClasses
+import SmallModGrid
+
+namespace RectangularH3.External.G29
+open RectangularH3.Packet
+-- classify : Fin 75 → Fin 38 を下の mate 表から定義
+-- rows01 : J → WideRow 608 25 47 75 を下の順序と物理腕から定義
+-- rawX : ListOf 608 25, rawY : ListOf 608 47 を同じ整数 seed から定義
+-- その後の出口（仮定なし・同じ1ブロック）:
+-- theorem block01_surjective :
+--   Function.Surjective (wideBlock classify (0 : Fin 38) rows01 rawX rawY).mulVec := by
+--   以下の商写像・有限体移送を実装する
+-- 全38ブロックが揃ったときのみ GridSpan 25 47 75 608 へ。
+end RectangularH3.External.G29
+```
+
+### 物理腕→商→標数0の証明
+各軸で所有リストの一次独立性は、その軸の両ピボット行の可逆性から従う。X空間とY空間で所有空間をそれぞれ U,V とする。ピボットで消去した商座標 πx,πy と自由座標の切断を取ると、核は U⊗Y + X⊗V。より具体的に U⊗Y は所有 x_i⊗e_v、補空間⊗V は自由 x 座標 e_u⊗所有 y_i が張る。二者の和は直和で次元も合う。Block01 の二軸ではこの議論を直和で適用する。残りの列が商全体に全射なら、任意の元をまず商で合わせ、差を所有腕だけで埋められる。元の整数物理列の正方選択小行列に対し、mod 1009 の像が可逆なら整数行列式は非零。これを ℂ へ埋め込んだ行列式も非零。この議論で標数の異なる体同士の環準同型を仮定しない。最終固定形は全38ブロックの物理列支持と `wide_grid_of_shared_block_recipes` を使い、CENTERED全域へは別の被覆証明が必要。
+
+
+## 数学・前提の供給元
+
+### G29-BLOCK/evidence/G29-25-47-75.ja.md
+
+````markdown
+# (25,47,75;608) の原 G29 共有配置を literal wideBlock に渡す証明書
+この形式の B3/t は9、L=70、R=608、E=567、d=9、n=67、g=63、σ=35。格子境界は変更しない。G28の4条件、第三軸厳密境界、CENTERED幅、G29 small scalar gates を Python の整数 assert で検査。持ち主は singleton 8、size6 1、size9 66。37組と1単独。各受け手の D は奇数、単一宛先では容量40不足の同じ形式。G29 の実共有でこれを解消する。
+
+受け手へ full ordinary weight4 は巡回 predecessor から。small-small (0,1) の共有 unit は donor20 で、donor20 の普通 weight8 も receiver0 に送る（実際に小側 overlap）。各 full/mixed の共有は両 owner、full predecessor および mixed H から外すので、原稿どおり full 側は clean。intermediate の普通星は suffix長≤6。shared center の物理優先指数は label i+1、同じ星の全leafはそれより後ろ。同じ星の2方向とも third vector e_k+e_l を持つ。各実行列では片方を別々のサンプルとせず、joined block の両側を同じ raw X,Y に評価する。余りは17 half-weight。全label数608、予算・行割当・全ての self-route 不在を整数で検査。
+
+## 縮約 minor が literal endpoint へ渡る理由
+各受け手 k の所有 first/second 枠を、実候補 X,Y の行消去（mod1009）で階数 s_k と確認。first quotient の自由座標 U_k と second quotient の自由座標 V_k を固有の pivot list で固定する。写像 π^x_k⊗π^y_k の核は所有 first×全 second + 全 first×所有 second。具体的な独立列として全ての owner x_i⊗e_v（s_k b 本）、次に first quotient の自由座標 u∈U_k の e_u⊗owner y_i（(a−s_k)s_k本）を取る。後者は前者で割った商においてテンソル基底の一部なので独立。この全列は既存 `WideBlockAllowed.second/first`。縮約 rank minor が選んだ radial / 両方向 shared/ordinary の元列を足すと実 `wideBlock` の正方列集合を得る。縮約は実配置を別々に取る操作でなく、同じ raw integer X,Y の receiver 別固定線形商。したがって GF(1009) で literal full rank ⇒ 当該整数係数 minor 非零 ⇒ 複素数上へ輸送。既存 `wide_grid_of_shared_block_recipes` に渡すべき `hR,hsupport,hr` の数学証明となる。Lean における証明書の読み込み・rank transfer は未検証であり、一般 G29 を覆わない。
+
+## 全件の再生結果
+原G29制約を満たす修正版で 38/38 ブロックすべて raw seed=1。小小4組は縮約2208次、mixed 1387次、32全全組は1216次、単独fullは608次。各ブロックを固定済みの列順で再消去して、符号付き残余の検算に合格（小小 (0,1) は182、mixed (8,9) は560、単独 (74) は830）。所有腕を戻した選択列は37×2350+1175=88,125。符号付き残余は縮約 minor のもの。literal minor 非零の数学的帰結を上で明記したが、literal full determinant 自体を計算したという意味ではない。
+
+再生: Python 3 + NumPy。任意の高速化 `g++ -std=c++17 -O3 fp1009minor.cc -o fp1009minor`（ない場合は NumPy 整数演算のみで同じ判定）。
+`g29_25_47_75_light.json` は compressed roster / pivots / 選択列番号 / residue。辞書を元の行レシピへ戻すには、各 block の Radial を軸昇順と label 昇順で並べ、続けて star_roster 順に、その block の普通 star または shared star の各昇順 leaf に対し (center,leaf),(leaf,center) を加える。実際の選択 arm 列は quotient pivot の complement から前節の式どおり付ける。
+```sh
+OPENBLAS_NUM_THREADS=1 python g29_25_47_75.py --all --seed-one
+OPENBLAS_NUM_THREADS=1 python verify_g29_physical.py
+```
+固定計算 C のみ、Lean化・独立カーネル・公式受理・一般O1は未完。
+````
+
+# G29 データ付録：固定形式 (25,47,75;608)、ブロック {0,1} だけ
+
+**証拠区分：C（正確な有限体計算）です。以下の縮約小行列と復号は再生済みですが、この固定ブロックのLean証明・独立カーネル検証は未完です。** 一般O1、全38ブロックのLean証明、公式H3は対象外。添字はすべて0始まり。
+
+## 1. 寸法と持ち主
+
+\((a,b,c,R)=(25,47,75,608), L=70,E=567,t=9,\ f(9)=558,\ d=9,\ n=67,\ g=63,\sigma=35\)。owner は \(g=0,\ldots,74\)。ラベルの連続区間は次の通り。
+
+| owner g | 物理ラベル（両端込み） |
+|---|---|
+| 0〜7 | [g,g] |
+| 8 | [8,13] |
+| 9〜74 | [14+9(g−9), 22+9(g−9)] |
+
+受信 block \(K=\{0,1\}\) は1ラベル所有者の対。K内の owner ラベルはそれぞれ0,1。外部 donor は以下の星だけがこのレシピに現れる。他のブロックの配送表は不要で、この局所ブロックについて言及しない。全部の物理ラベル \(0,\ldots,607\) は各受け手の基礎放射に現れる。
+
+## 2. 同一 raw X,Y の厳密な生成
+
+以下は両受け手に共通な**整数値**。法1009は元の整数候補の値を作る手順であり、複素数への直接環準同型を仮定しない。
+
+```python
+s = 1
+X, Y = [], []
+for i in range(608):
+    z = []
+    for j in range(72):        # 状態リセットなし
+        s = (48271 * s) % 2147483647
+        z.append(s % 1009)    # 更新した s を使う
+    X.append(z[:25])
+    Y.append(z[25:])
+```
+
+先頭・末端の spot checks:
+
+| i | X[i,0:5] | Y[i,0:5] | X[i,24] | Y[i,46] |
+|---:|---|---|---:|---:|
+| 0 | 848,1,2,868,898 | 506,263,69,308,291 | 288 | 296 |
+| 1 | 46,370,387,450,955 | 59,442,724,638,221 | 101 | 122 |
+| 2 | 260,466,841,547,504 | 564,138,937,987,484 | 576 | 178 |
+| 8 | 348,340,196,472,402 | 708,788,773,177,493 | 919 | 445 |
+| 13 | 771,831,304,343,888 | 854,713,483,924,168 | 545 | 145 |
+| 14 | 12,835,620,522,440 | 422,970,146,195,245 | 875 | 814 |
+| 607 | 440,842,909,221,288 | 884,134,398,152,297 | 979 | 990 |
+
+## 3. 正確な星リストと2210物理列の順序
+
+星 \((g,w,K')\) は donor g の最終ラベル \(m_g\) を用い、中心 \(i=m_g-w\)、leaf \(j=i+1,\ldots,m_g\)。中心の指数は \(e(i)=i+1\)。順に \((i,j,K'),(j,i,K')\) を出力する。両方とも同じ第三方向 \(\sum_{k\in K'}e_k\) を持つ。以下のリスト順は絶対に変えない（範囲の中は昇順）。
+
+| 順 | donor g | weight w | 宛先 K' |
+|---|---|---|---|
+| 1 | 20 | 1 | [0,1] |
+| 2 | 20 | 8 | [0] |
+| 3 | 8 | 1,2,3,4,5（この順） | [0] |
+| 4 | 9〜19, 次いで21〜37 | 8 | [0] |
+| 5 | 38〜68 | 8 | [1] |
+| 6 | 9 | 1 | [0] |
+
+donor20 は 113〜121。shared は center120 と leaf121 の2方向、ordinary weight8 は center113 と leaf114〜121 の16方向。**同じ donor の普通と共有が重なる**が、共有方向を片側だけ切り離さない。上表の普通重量は受け手ごとに248。各側は通常496有向＋共有1有効方向の必要数497を得る。
+
+レシピの前半は次の基礎放射。続けて表の星の列を加える。
+
+```text
+indices     0..607 : (i,i,[0]), i=0..607
+indices  608..1215 : (i,i,[1]), i=0..607
+indices 1216..1217 : (120,121,[0,1]), (121,120,[0,1])
+indices 1218..2209 : 通常星（上表の残り、leaf昇順、forward→transpose）
+```
+
+ここでの「物理列」はLeanの \(\texttt{wideBlock}\) の列。縮約計算の Python はその転置で、これらは Python の行。 `WideBlockAllowed.radial` / `.cross` / `.transpose` の実構造そのもの。
+
+## 4. 所有腕の pivot と縮約行列の向き
+
+両側 \(k=0,1\) で RREF pivot は first = [0], second = [0]。自由座標は first=[1,…,24], second=[1,…,46]。所有者の生の pivot 値は first=[848,46]、second=[506,59]（受け手0,1順）。法1009で全て非零。 \(\mathbf F_{1009}\) 上、
+
+\[
+(\pi^x_k u)_p=u_p-u_0\,X[k,p]/X[k,0]\quad(p=1,\ldots,24),\qquad
+(\pi^y_k v)_q=v_q-v_0\,Y[k,q]/Y[k,0]\quad(q=1,\ldots,46).
+\]
+
+昇順辞書式 \((k,p,q)\), \(k=0,1\) を縮約座標の列順に取る（q が最速）。Python の縮約行列の行 \((i,j,K')\) の値は
+\[
+A[(i,j,K'),(k,p,q)]=[k\in K']\,(\pi^x_k X_i)_p(\pi^y_k Y_j)_q .
+\]
+したがって形は 2210 行 × 2208 列、Lean向きでは 2208 行 × 2210 列。全両側で同一 raw X,Y。選択小行列の座標列は上の2208列**全部**、昇順辞書式。
+
+## 5. 選択2208物理列の完全指定（符号込み）
+
+次の15区間を**書かれた順**に連結。すべて両端込み、各区間は昇順。長さ2208、重複なし、2210物理列から除くのは \(0,609\) のみ（各受け手自身の放射）。
+
+```text
+[1,607], [1216,1316], [1318,1318], [1317,1317], [1319,1711],
+[2208,2208], [1104,1215], [608,608], [610,707], [709,709],
+[708,708], [710,1102], [1712,2207], [1103,1103], [2209,2209]
+```
+
+この順で選択した縮約正方行列の符号付き \(\det=182\pmod{1009}\)。指定順を自然昇順に並べ替える置換の反転数は358,113（奇数）なので、同じ選択集合を昇順で取るなら \(\det=-182\equiv827\pmod{1009}\)。転置は行列式の値を変えない。違う axis/座標順で値が変わる場合でも、非零だけが必要。上の182は**縮約**行列式で、literal full 2350次の数値ではない。
+
+## 6. 既存 Lean の受け口に戻す数学（未形式化部分）
+
+各側 k で独立な所有腕71本：
+1. \(X_k\otimes e_v\), v=0,…,46（47本、`WideBlockAllowed.second`）。
+2. \(e_u\otimes Y_k\), u=1,…,24（24本、`WideBlockAllowed.first`）。
+
+最初の族を割った商では後者24本が独立であり、合計は正確に \(\ker(\pi^x_k\otimes\pi^y_k)\)。両側で142腕、上の2208選択物理列を加えると、元の \(25\cdot47\cdot2=2350\) 行の literal \(\texttt{wideBlock}\) に対する2350本の列。したがって有限体上ではフルランク。**整数で定義した元の literal minor の det** を mod1009 へ写して非零となるので、整数で非零、複素数に写しても非零。縮約の除算を現物の整数行列へ混入させず、 \(\mathbf F_{1009}\to\mathbf C\) の環準同型で送らない。Lean ではこの連鎖を検証したあと、`WideSharedBlockAssembly.wide_grid_of_shared_block_recipes` の `hR`, `hsupport`, `hr` のうち、このブロックの局所インスタンスに供給する。**未検証は有限数値証明・quotientからliteral列へのこの型接続・整数→複素のこの証明書への適用。** 先行の幾何・公式格子への一般接続は別途厳格Lean・独立K済み。本付録作成に伴うカーネル再実行はなし。
+
+## 入力・検証の資料
+
+### G29-BLOCK/evidence/g29_25_47_75.py
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+from subprocess import check_output
+assert __debug__
+p=1009;a=25;b=47;c=75;L=70;t=9
+E=a*b*L//(L+c);R=a*b-E
+assert (E,R)==(567,608)
+assert 4<=a<=b<c<(a-1)*(b-1)
+assert L==a+b-2 and 25<=a<=47 and a<=b<4*a and 5<=c-L<=L-6
+sigma=R*(L+c)-a*b*c;g=t*L-E;n=t*c-R;d=E-t*(L-t+1)
+assert (sigma,g,n,d)==(35,63,67,9) and 0<=sigma<L+c
+assert t>=6 and 2*t+1<=a<=3*t-1 and 0<d<L-2*t and 0<n<2*g
+A0=a-t;B0=-a*(a-2)+g+n
+assert (A0*L+B0)%t==0 and (A0*L+B0)//t==c
+assert min((A0-t)*L+B0+t*(a-3),
+  (t*(a-1)-A0)*L+t*((a-1)*(1-a)-1)-B0,
+  (A0*g-t*n)*L+B0*g,
+  (t+A0-A0*g+t*n)*L+B0-B0*g-t)>=0
+for s in (1,6):
+ A=a-s;B=b-s;ell=t-s//2;den=ell*(ell-1);D=E-s*(L-s+1)
+ assert A>=2*ell and B>=2*ell and R-s-1>=A+B-1
+ assert all((((A-r)*(B-r)-1)*den>=(D+2*den)*((2*ell-r)**2//4))
+        for r in range(2,min(A,2*ell-1)+1))
+
+sizes=[1]*8+[6]+[9]*66
+labels=[];n=0
+for q in sizes:labels.append(list(range(n,n+q)));n+=q
+assert n==R
+allStars={(g,d) for g,s in enumerate(sizes) for d in range(1,s)}
+use={}
+def put(g,d,*ks):
+ assert (g,d) in allStars and (g,d) not in use and g not in ks
+ use[g,d]=ks
+for g in range(9,c):put(g,4,9+(g-9+1)%66)
+pairs=[(i,i+1) for i in range(0,8,2)]+[(8,9)]+[(i,i+1) for i in range(10,74,2)]
+mate=list(range(c))
+for i,j in pairs:mate[i]=j;mate[j]=i
+singles=[(74,)]
+H=9
+def predecessor(k): return 9+(k-9-1)%66
+def allowed_bridge(g,ks):
+ return g not in ks and g!=H and all(k<9 or g!=predecessor(k) for k in ks)
+put(20,1,0,1) # ordinary + shared overlap on small side only, as in O1/G29
+put(20,8,0)
+slots=[ks for ks in pairs+singles if ks!=(0,1)]
+for ks in slots:
+ d=next(g for g in range(9,c) if allowed_bridge(g,ks) and (g,1) not in use)
+ put(d,1,*ks)
+assert all(allowed_bridge(g,ks) for (g,d),ks in use.items() if len(ks)==2)
+assert use[20,1]==(0,1) and use[20,8]==(0,)
+for d in range(1,6):put(8,d,0)
+for g in range(9,17):
+ for d in [2,3,5]:put(g,d,8)
+put(17,3,8);put(17,5,8)
+lhs=[248]*8;lhs[0]-=15+8
+left=sorted(allStars-set(use),key=lambda j:(-j[1],j[0]))
+lhs.append(sum(d for g,d in left)-sum(lhs))
+for g,d in left:
+ i=next(i for i,x in enumerate(lhs) if x>=d)
+ lhs[i]-=d
+ if i!=8:put(g,d,i)
+assert lhs==[0]*9
+for k in range(c):
+ directed=sum((2 if len(ks)==1 else 1)*d for (g,d),ks in use.items() if k in ks)
+ assert directed==E-sizes[k]*(L-sizes[k]+1)+(k==74)
+ if k<9:
+  ell=t-sizes[k]//2
+  assert all(d<ell for (g,d),ks in use.items() if k in ks)
+assert len(pairs)==37 and sum(d for g,d in allStars-set(use))==17
+assert all(g not in ks and (len(ks)==1 or mate[ks[0]]==ks[1]) for (g,d),ks in use.items())
+
+def rows(block):
+ out=[]
+ # Omit owned arm columns only in this reduced matrix.
+ for k in block:
+  out.extend([(i,i,(k,)) for i in range(R)])
+ for (g,d),ks in use.items():
+  if not set(ks)<=set(block):continue
+  i=labels[g][-d-1]
+  for j in labels[g][-d:]:
+   assert i<j
+   out.extend([(i,j,ks),(j,i,ks)])
+ return out
+def values(seed):
+ z=[]
+ for _ in range(R*(a+b)): seed=48271*seed%2147483647;z.append(seed%p)
+ arr=np.array(z,dtype=np.int64).reshape(R,a+b)
+ return arr[:,:a],arr[:,a:]
+def quotient(M,own):
+ B=M[own,:].copy();d=0;pp=[]
+ for j in range(B.shape[1]):
+  k=np.flatnonzero(B[d:,j])
+  if not len(k):continue
+  k=int(k[0])+d
+  B[[k,d]]=B[[d,k]]
+  B[d,:]=B[d,:]*pow(int(B[d,j]),-1,p)%p
+  c=B[:,j:j+1].copy();c[d,0]=0
+  B=(B-c*B[d:d+1,:])%p
+  pp.append(j);d+=1
+  if d==len(own):break
+ assert d==len(own)
+ free=sorted(set(range(M.shape[1]))-set(pp))
+ return (M[:,free]-M[:,pp]@B[:,free])%p,pp,free
+def mat(rr,block,x,y):
+ ops=[(quotient(x,labels[k]),quotient(y,labels[k])) for k in block]
+ out=[]
+ for i,j,ks in rr:
+  out.append(np.concatenate([np.outer(X[0][i],Y[0][j]).ravel()%p if k in ks
+              else np.zeros(X[0].shape[1]*Y[0].shape[1],dtype=np.int64) for k,(X,Y) in zip(block,ops)]))
+ piv=[(X[1],X[2],Y[1],Y[2]) for X,Y in ops]
+ return np.array(out,dtype=np.int64),piv
+def elim_numpy(M):
+ M=M.copy();d,n=M.shape; js=list(range(d));det=1;h=0
+ for i in range(n):
+  k=np.flatnonzero(M[h:,i])
+  if not len(k):return js[:h],0
+  j=int(k[0])+h
+  M[[j,h]]=M[[h,j]];js[j],js[h]=js[h],js[j]
+  u=int(M[h,i]);det=det*u%p
+  M[h,i:]=M[h,i:]*pow(u,-1,p)%p
+  M[h+1:,i:]=(M[h+1:,i:]-M[h+1:,i:i+1]*M[h:h+1,i:])%p
+  h+=1
+ return js[:h],det
+def elim(M):
+ exe=Path(__file__).with_name('fp1009minor')
+ if not exe.exists():
+  return elim_numpy(M)
+ blob=np.array(M.shape,dtype='<u4').tobytes()+M.astype('<u4').tobytes()
+ d,*ix=map(int,check_output([str(exe)],input=blob).split())
+ return ix,d
+
+if __name__=='__main__':
+ import argparse
+ args=argparse.ArgumentParser()
+ args.add_argument('--all',action='store_true')
+ args.add_argument('--seed-one',action='store_true')
+ opts=args.parse_args()
+ target=[(k,mate[k]) if mate[k]!=k else (k,) for k in range(c) if k<=mate[k]] if opts.all else [(0,1)]
+ outfile=Path(__file__).with_name('g29_25_47_75_all.json' if opts.all else 'g29_25_47_75_overlap.json')
+ out=json.loads(outfile.read_text())['blocks'] if opts.all and outfile.exists() else {}
+ for block in target:
+  key=','.join(map(str,block))
+  if key in out:continue
+  rr=rows(block)
+  for seed in ([1] if opts.seed_one else range(1,6)):
+   x,y=values(seed)
+   mat0,piv=mat(rr,block,x,y); cols,d=elim(mat0)
+   if d:break
+  else:raise Exception((block,'no rank witness'))
+  if not opts.all:
+   _,check=elim_numpy(mat0[cols,:]);assert d==check
+  print(block,len(rr),len(cols),d,'seed',seed,flush=True)
+  out[key]=dict(source_seed=seed, quotient_pivots=piv,reduced_recipe=rr,cols=cols,det=d)
+  outfile.write_text(json.dumps(dict(
+   prime=p,dims=[a,b,c,R],owner_sizes=sizes,mate=mate,star_roster=[(g,d,ks) for (g,d),ks in use.items()],
+   blocks=out),separators=(',',':')))
+```
+
+### G29-BLOCK/evidence/verify_g29_physical.py
+
+```python
+from pathlib import Path
+from itertools import accumulate
+assert __debug__
+import json
+from g29_25_47_75 import values, quotient, mat, elim, p, a, b, c, R
+f=Path(__file__).with_name('g29_25_47_75_all.json')
+cert=json.loads(f.read_text())
+assert cert['prime']==p and cert['dims']==[a,b,c,R]
+sz=cert['owner_sizes']; ends=[0,*accumulate(sz)]
+assert ends[-1]==R
+owners=[k for k,s in enumerate(sz) for j in range(s)]
+mate=cert['mate']; assert all(mate[mate[i]]==i for i in range(c))
+blocks={tuple(sorted({i,mate[i]})) for i in range(c)}
+assert len(blocks)==38 and set(cert['blocks'])=={','.join(map(str,k)) for k in blocks}
+routes={}
+for g,d,ks in cert['star_roster']:
+ i=ends[g+1]-d-1
+ assert ends[g]<=i<ends[g+1]-1 and i not in routes
+ assert g not in ks and tuple(ks) in blocks if len(ks)==2 else g not in ks
+ routes[i]=tuple(ks)
+x,y=values(1)
+manifest={}
+for k,block in sorted(cert['blocks'].items()):
+ axes=tuple(map(int,k.split(',')))
+ assert block['source_seed']==1
+ pp=block['quotient_pivots']; rr=block['reduced_recipe']; xx=block['cols']
+ chosen=[rr[i] for i in xx]
+ assert len(chosen)==len(set(xx))
+ # hR and hsupport for the chosen literal radial and ordered/shared cross columns.
+ for i,j,ks in chosen:
+  assert 0<=i<R and 0<=j<R and ks and set(ks)<=set(axes)
+  if i==j:
+   assert len(ks)==1
+  else:
+   h=min(i,j); q=max(i,j)
+   assert owners[h]==owners[q] and h in routes and tuple(ks)==routes[h] and h+1<q+1
+ # Independently verify signed determinant of the selected reduced columns in their listed order.
+ A,piv=mat(chosen,axes,x,y)
+ assert [[list(j) for j in o] for o in piv]==pp
+ ids,d=elim(A)
+ assert d==block['det'] and ids==list(range(len(chosen)))
+ # Choose a literal independent owner-arm basis using unpivoted x coordinates.
+ # "first" means e_u⊗y_i; "second" means x_i⊗e_v, as in WideBlockAllowed.
+ arms=[]
+ for h,(_,freeX,_,_) in zip(axes,pp):
+  lab=range(ends[h],ends[h+1])
+  arms += [('second',i,j,[h]) for i in lab for j in range(b)]
+  arms += [('first',j,i,[h]) for i in lab for j in freeX]
+  assert len(freeX)==a-sz[h]
+ lit=arms+[('point',i,j,ks) for i,j,ks in chosen]
+ assert len(lit)==len(axes)*a*b
+ manifest[k]=dict(seed=1, rows=lit, quotient_minor_residue=d,quotient_pivots=pp)
+ print(k,len(lit),len(chosen),d,flush=True)
+f.with_name('g29_25_47_75_literal.json').write_text(json.dumps(dict(
+ dims=cert['dims'], seed=1, prime=p, owner=owners, mate=mate, exponent=list(range(1,R+1)),
+ direction={i:ks for i,ks in sorted(routes.items())},blocks=manifest),separators=(',',':')))
+```
+
+### G29-BLOCK/evidence/fp1009minor.cc
+
+```cpp
+#include <cstdio>
+#include <cstdint>
+#include <vector>
+#include <numeric>
+#include <algorithm>
+constexpr unsigned P=1009;
+unsigned power(unsigned x,unsigned e){unsigned y=1;for(;e;e>>=1,x=x*x%P) if(e&1)y=y*x%P;return y;}
+int main(){
+ uint32_t sz[2];if(fread(sz,4,2,stdin)!=2)return 2;auto m=sz[0],n=sz[1];
+ std::vector<uint32_t> A(m*n), idx(m); if(fread(A.data(),4,A.size(),stdin)!=A.size())return 3;
+ auto at=[&](unsigned row){return A.data()+size_t(row)*n;};
+ std::iota(idx.begin(),idx.end(),0);unsigned det=1;
+ for(unsigned i=0;i<n;i++){
+   unsigned q=i;while(q<m&&!at(idx[q])[i])q++;
+   if(q==m) {puts("0");return 0;}
+   std::swap(idx[i],idx[q]);auto s=at(idx[i]); det=det*s[i]%P; auto v=power(s[i],P-2);
+   for(unsigned k=i+1;k<n;k++)s[k]=s[k]*v%P;
+   for(unsigned j=i+1;j<m;j++){
+     auto w=at(idx[j]); auto f=w[i]; if(!f)continue;
+     auto g=(P-f);
+     for(unsigned k=i+1;k<n;k++)w[k]=(w[k]+s[k]*g)%P;
+   }
+ }
+ printf("%u",det);
+ for(unsigned i=0;i<n;i++)printf(" %u",idx[i]);
+ puts("");return 0;
+}
+```
+
+### G29-BLOCK/evidence/g29_25_47_75_literal.log
+
+```text
+0,1 2350 2208 182
+10,11 2350 1216 676
+12,13 2350 1216 280
+14,15 2350 1216 635
+16,17 2350 1216 426
+18,19 2350 1216 329
+2,3 2350 2208 626
+20,21 2350 1216 907
+22,23 2350 1216 688
+24,25 2350 1216 338
+26,27 2350 1216 174
+28,29 2350 1216 965
+30,31 2350 1216 851
+32,33 2350 1216 945
+34,35 2350 1216 728
+36,37 2350 1216 363
+38,39 2350 1216 404
+4,5 2350 2208 924
+40,41 2350 1216 716
+42,43 2350 1216 791
+44,45 2350 1216 183
+46,47 2350 1216 831
+48,49 2350 1216 997
+50,51 2350 1216 602
+52,53 2350 1216 159
+54,55 2350 1216 11
+56,57 2350 1216 400
+58,59 2350 1216 106
+6,7 2350 2208 809
+60,61 2350 1216 959
+62,63 2350 1216 272
+64,65 2350 1216 668
+66,67 2350 1216 145
+68,69 2350 1216 480
+70,71 2350 1216 468
+72,73 2350 1216 529
+74 1175 608 830
+8,9 2350 1387 560
+```
+
+## 検証と提出範囲
+既存の研究用定義は変更しない。新規証明に sorry/admit/axiom/native_decide を使わず、独立チェックで許す公理は propext / Classical.choice / Quot.sound のみ。証明書生成や診断用外部計算は可だが、Lean の入力や当該計算結果を仮定にしない。既合格の依存を再実装しない。対象定理に `#print axioms` を付ける。第4版、担当と容量ゲート、公開研究ブランチの方針は維持。公式提出はしない。
+
+復元する場合、同梱の manifest、toolchain とLake設定を配置してから以下を実行。下の順序一覧を BUILD-ORDER.txt とする。自分の新規ファイルは VendorUnit.lean として入力し、必要に応じてモジュール名を合わせる。Gemini がコード案を出すだけならコードブロックを読み、外部リポジトリを開く必要はない。
+
+```bash
+lake exe cache get
+bash replay-capsule.sh BUILD-ORDER.txt VendorUnit
+```
+
+### lean-toolchain
+
+```text
+leanprover/lean4:v4.33.1
+```
+
+### lakefile.toml
+
+```toml
+name = "research_verification"
+version = "0.1.0"
+defaultTargets = ["ResearchVerification"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+
+[[lean_lib]]
+name = "ResearchVerification"
+```
+
+### lake-manifest.json
+
+```json
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "type": "git",
+      "subDir": null,
+      "scope": "",
+      "rev": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "name": "formal_conjectures",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "name": "mathlib",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "v4.33.1",
+      "inherited": true,
+      "configFile": "lakefile.lean"
+    },
+    {
+      "url": "https://github.com/leanprover-community/plausible",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "name": "plausible",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "name": "LeanSearchClient",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/import-graph",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+      "name": "importGraph",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "name": "proofwidgets",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": true,
+      "configFile": "lakefile.lean"
+    },
+    {
+      "url": "https://github.com/leanprover-community/aesop",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "name": "aesop",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "master",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/quote4",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "name": "Qq",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "master",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover-community/batteries",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover-community",
+      "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "name": "batteries",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "main",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "url": "https://github.com/leanprover/lean4-cli",
+      "type": "git",
+      "subDir": null,
+      "scope": "leanprover",
+      "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+      "name": "Cli",
+      "manifestFile": "lake-manifest.json",
+      "inputRev": "v4.33.0",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "research_verification",
+  "lakeDir": ".lake",
+  "fixedToolchain": false
+}
+```
+
+### replay-capsule.sh
+
+```bash
+#!/usr/bin/env bash
+# Usage: from one capsule directory, after installing the pinned Lean and lake dependencies:
+#   bash ../replay-capsule.sh [BUILD-ORDER.txt]
+#   bash ../replay-capsule.sh BUILD-ORDER.txt VendorUnit
+# Never launch concurrent jobs against the same checkout or proof cache.
+set -euo pipefail
+order=${1:-BUILD-ORDER.txt}
+cap=$(pwd -P)
+mkdir -p obj logs
+command -v lake >/dev/null
+lake env lean --version
+lake env bash -c '
+  set -euo pipefail
+  c=$1; order=$2; shift 2
+  export LEAN_PATH="$c/obj:${LEAN_PATH:-}"
+  check_module () {
+    local m=$1 file="${1//.//}"
+    [[ "$m" =~ ^[A-Za-z0-9_.]+$ ]]
+    mkdir -p "$(dirname "$c/obj/$file.olean")"
+    timeout 180 lean -j1 -M3350 -DwarningAsError=true       -R "$c/src" -o "$c/obj/$file.olean" "$c/src/$file.lean"       >"$c/logs/$m.strict.log" 2>&1 || { cat "$c/logs/$m.strict.log"; return 1; }
+    ! grep -Eq "sorryAx|Lean.ofReduceBool" "$c/logs/$m.strict.log"
+    timeout 180 leanchecker -v "$m" >"$c/logs/$m.kernel.log" 2>&1 ||
+      { cat "$c/logs/$m.kernel.log"; return 1; }
+    sha256sum "$c/src/$file.lean" "$c/obj/$file.olean" >"$c/logs/$m.pins"
+    printf "strict + kernel: %s\n" "$m"
+  }
+  while IFS= read -r m; do
+    [ -z "$m" ] || check_module "$m"
+  done <"$order"
+  for m in "$@"; do check_module "$m"; done
+' _ "$cap" "$order" "${@:2}"
+```
+
+
+## 復元する既存Leanソース（全文）
+
+非パッケージ依存を下記の順に復元します。Mathlib と依存パッケージは下の固定 Lake 環境を使用。
+
+```text
+PacketLimit
+PacketRows
+PacketTransfer
+Coverage
+GridBase
+Target
+PacketTarget
+WideActualOrderedStars
+WideActualSharedStar
+PacketSeparate
+PacketDifference
+PacketCharges
+PacketCore
+PacketCharts
+PacketSlots
+PacketCondition
+PacketFibre
+PacketSpark
+PacketQuotient
+PacketPlain
+PacketUniversal
+PacketReceiver
+PacketRecipe
+PacketAssembly
+WideSharedBlockAssembly
+ProjectedLift
+ModularLift
+ProjectedTangent
+SmallModGrid
+```
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave2/PacketLimit.lean
+
+モジュール: `PacketLimit`。復元先: `src/PacketLimit.lean`。SHA-256: `ca4b5d006334c599e3ac569f26e81cf9a32618cff471941e71d70efeb0285f0b`。
+
+```lean
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Analysis.Complex.Basic
+
+/-!
+# Common specialization of actual rows
+
+A vector in `limitRows S` is the limit of a section which belongs to the
+single family of spaces `S t` for all sufficiently small nonzero `t`.
+Sections for different vectors may differ; the family may not. Crossing,
+division and cancellation are carried out *before* taking each limit.
+-/
+namespace RectangularH3.Packet
+
+open Filter Topology
+
+noncomputable section
+
+variable {I : Type*}
+
+/-- No uniformity in the choice of section is built into this definition. -/
+def limitRows (S : ℂ → Submodule ℂ (I → ℂ)) : Submodule ℂ (I → ℂ) where
+  carrier := {v | ∃ f : ℂ → I → ℂ, Tendsto f (𝓝[≠] 0) (𝓝 v) ∧
+                  ∀ᶠ t in 𝓝[≠] (0 : ℂ), f t ∈ S t}
+  zero_mem' := ⟨fun _ => 0, tendsto_const_nhds, Eventually.of_forall fun t => (S t).zero_mem⟩
+  add_mem' := by
+    rintro v w ⟨f,hf,hS⟩ ⟨g,hg,hT⟩
+    refine ⟨fun t => f t + g t, hf.add hg, ?_⟩
+    exact (hS.and hT).mono fun t h => (S t).add_mem h.1 h.2
+  smul_mem' := by
+    rintro c v ⟨f,hf,hS⟩
+    exact ⟨fun t => c • f t, hf.const_smul c, hS.mono fun t h => (S t).smul_mem c h⟩
+
+theorem punctured_ne_zero : ∀ᶠ t in 𝓝[≠] (0 : ℂ), t ≠ 0 :=
+  self_mem_nhdsWithin
+
+theorem punctured_tendsto : Tendsto (fun z : ℂ => z) (𝓝[≠] 0) (𝓝 0) :=
+  tendsto_nhdsWithin_of_tendsto_nhds tendsto_id
+
+/-- A constant row (possibly obtained by singular rescaling) survives. -/
+theorem constant_mem {S : ℂ → Submodule ℂ (I → ℂ)} {v : I → ℂ}
+    (h : ∀ t : ℂ, t ≠ 0 → v ∈ S t) : v ∈ limitRows S :=
+  ⟨fun _ => v, tendsto_const_nhds, punctured_ne_zero.mono h⟩
+
+/-- The initial row of a pencil survives. -/
+theorem leading_mem {S : ℂ → Submodule ℂ (I → ℂ)} {v w : I → ℂ}
+    (h : ∀ t : ℂ, t ≠ 0 → v + t • w ∈ S t) : v ∈ limitRows S := by
+  refine ⟨fun t => v + t • w, ?_, punctured_ne_zero.mono h⟩
+  have h₀ : Tendsto (fun t : ℂ => v + t • w) (𝓝[≠] 0) (𝓝 (v + (0 : ℂ) • w)) :=
+    tendsto_const_nhds.add (punctured_tendsto.smul tendsto_const_nhds)
+  simpa only [zero_smul,add_zero] using h₀
+
+/-- If the leading row can actually be removed, the next coefficient
+survives; this is a division in the row space at nonzero t. -/
+theorem cancellation_mem {S : ℂ → Submodule ℂ (I → ℂ)} {v w : I → ℂ}
+    (h : ∀ t : ℂ, t ≠ 0 → v + t • w ∈ S t)
+    (hbase : ∀ t : ℂ, t ≠ 0 → v ∈ S t) : w ∈ limitRows S := by
+  refine constant_mem fun t ht => ?_
+  have h₁ := (S t).sub_mem (h t ht) (hbase t ht)
+  rw [add_sub_cancel_left] at h₁
+  simpa only [inv_smul_smul₀ ht] using (S t).smul_mem t⁻¹ h₁
+
+/-- Full rank lifts *simultaneously*. No generic-position axiom:
+choose sections for the finitely many coordinate vectors, then their
+matrix tends entrywise to the identity. -/
+theorem eventually_top [Fintype I] {S : ℂ → Submodule ℂ (I → ℂ)}
+    (h : limitRows S = ⊤) : ∀ᶠ t in 𝓝[≠] (0 : ℂ), S t = ⊤ := by
+  classical
+  have hcol (j : I) : (fun i => (1 : Matrix I I ℂ) i j) ∈ limitRows S := by
+    rw [h]
+    exact Submodule.mem_top
+  unfold limitRows at hcol
+  change ∀ j : I, ∃ f : ℂ → I → ℂ, Tendsto f (𝓝[≠] 0)
+    (𝓝 (fun i => (1 : Matrix I I ℂ) i j)) ∧ ∀ᶠ t in 𝓝[≠] (0 : ℂ), f t ∈ S t at hcol
+  choose f hf hmem using hcol
+  let M : ℂ → Matrix I I ℂ := fun t i j => f j t i
+  have hdet : Tendsto (fun t => (M t).det) (𝓝[≠] (0 : ℂ))
+      (𝓝 (1 : Matrix I I ℂ).det) := by
+    simp_rw [Matrix.det_apply']
+    refine tendsto_finsetSum _ fun σ _ => tendsto_const_nhds.mul ?_
+    exact tendsto_finsetProd _ fun j _ => (tendsto_pi_nhds.mp (hf j)) (σ j)
+  have hd := hdet.eventually_ne (by rw [Matrix.det_one]; exact one_ne_zero :
+    (1 : Matrix I I ℂ).det ≠ 0)
+  have hm : ∀ᶠ t in 𝓝[≠] (0 : ℂ), ∀ j : I, f j t ∈ S t := eventually_all.mpr hmem
+  refine (hd.and hm).mono fun t ht => ?_
+  have hsur : Function.Surjective (M t).mulVec :=
+    Matrix.mulVec_surjective_iff_isUnit.mpr
+      ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr ht.1))
+  apply top_unique
+  intro v _
+  obtain ⟨u,rfl⟩ := hsur v
+  have ee : (M t).mulVec u = ∑ j, u j • f j t := by
+    funext i
+    simp only [Matrix.mulVec_apply_eq_sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    apply Finset.sum_congr rfl
+    intro j _
+    exact mul_comm _ _
+  rw [ee]
+  exact (S t).sum_mem fun j _ => (S t).smul_mem _ (ht.2 j)
+
+theorem exists_top [Fintype I] {S : ℂ → Submodule ℂ (I → ℂ)}
+    (h : limitRows S = ⊤) : ∃ t : ℂ, t ≠ 0 ∧ S t = ⊤ :=
+  (punctured_ne_zero.and (eventually_top h)).exists
+
+end
+
+#print axioms eventually_top
+#print axioms cancellation_mem
+#print axioms exists_top
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave2/PacketRows.lean
+
+モジュール: `PacketRows`。復元先: `src/PacketRows.lean`。SHA-256: `693ad853c7a1bafdf6000c9577cd7945f2809cd433e8cf6e5f15fe16b981ee9a`。
+
+```lean
+import PacketLimit
+import Mathlib.Tactic.Ring
+
+/-!
+# Actual affine tangent rows and the first radial limit
+
+The third leg at j in the direction zᵢ minus the middle leg at i in
+the direction yⱼ has the SAME crossed middle/third factors. This is
+the cancellation responsible for the full-pivot mechanism.
+-/
+
+namespace RectangularH3.Packet
+
+noncomputable section
+
+abbrev Coords (n : ℕ) := Fin n → ℂ
+abbrev ListOf (r n : ℕ) := Fin r → Coords n
+abbrev Ambient (a b c : ℕ) := (Fin a × Fin b × Fin c) → ℂ
+
+variable {a b c r : ℕ}
+
+def box (x : Coords a) (y : Coords b) (z : Coords c) : Ambient a b c :=
+  fun p => x p.1 * (y p.2.1 * z p.2.2)
+
+theorem box_add (x x' : Coords a) (y : Coords b) (z : Coords c) :
+    box (x + x') y z = box x y z + box x' y z := by
+  funext p
+  simp only [box, Pi.add_apply, add_mul]
+
+theorem box_sub (x x' : Coords a) (y : Coords b) (z : Coords c) :
+    box (x - x') y z = box x y z - box x' y z := by
+  funext p
+  simp only [box, Pi.sub_apply, sub_mul]
+
+theorem box_smul (t : ℂ) (x : Coords a) (y : Coords b) (z : Coords c) :
+    box (t • x) y z = t • box x y z := by
+  funext p
+  simp only [box, Pi.smul_apply, smul_eq_mul, mul_assoc]
+
+/-- The actual parametrization, with velocities u,v,w; no auxiliary rows. -/
+def tang (x : ListOf r a) (y : ListOf r b) (z : ListOf r c)
+    (u : ListOf r a) (v : ListOf r b) (w : ListOf r c) : Ambient a b c :=
+  fun p => ∑ t, (u t p.1 * (y t p.2.1 * z t p.2.2) +
+    x t p.1 * (v t p.2.1 * z t p.2.2) + x t p.1 * (y t p.2.1 * w t p.2.2))
+
+def tangentRows (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) :
+    Submodule ℂ (Ambient a b c) where
+  carrier := {T | ∃ u v w, T = tang x y z u v w}
+  zero_mem' := by
+    refine ⟨0,0,0,?_⟩
+    funext p
+    simp [tang]
+  add_mem' := by
+    rintro _ _ ⟨u,v,w,rfl⟩ ⟨u',v',w',rfl⟩
+    refine ⟨u+u',v+v',w+w',?_⟩
+    funext p
+    simp only [Pi.add_apply, tang, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  smul_mem' := by
+    rintro d _ ⟨u,v,w,rfl⟩
+    refine ⟨d • u,d • v,d • w,?_⟩
+    funext p
+    simp only [Pi.smul_apply, tang, smul_eq_mul, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+
+variable (x : ListOf r a) (y : ListOf r b) (z : ListOf r c)
+
+theorem first_mem (i : Fin r) (u : Coords a) :
+    box u (y i) (z i) ∈ tangentRows x y z := by
+  refine ⟨fun t => if t = i then u else 0, 0, 0, ?_⟩
+  funext p
+  simp [tang,box,ite_apply,ite_mul]
+
+theorem middle_mem (i : Fin r) (v : Coords b) :
+    box (x i) v (z i) ∈ tangentRows x y z := by
+  refine ⟨0, fun t => if t = i then v else 0, 0, ?_⟩
+  funext p
+  simp [tang,box,ite_apply,ite_mul,mul_ite]
+
+theorem last_mem (i : Fin r) (w : Coords c) :
+    box (x i) (y i) w ∈ tangentRows x y z := by
+  refine ⟨0, 0, fun t => if t = i then w else 0, ?_⟩
+  funext p
+  simp [tang,box,ite_apply,mul_ite]
+
+def radial (V : ListOf r a) : Submodule ℂ (Ambient a b c) :=
+  limitRows (fun δ => tangentRows (x + δ • V) y z)
+
+/-- The entire original tangent image, not just its first legs, survives. -/
+theorem base_le_radial (V : ListOf r a) :
+    tangentRows x y z ≤ radial x y z V := by
+  rintro _ ⟨u,v,w,rfl⟩
+  refine leading_mem (w := tang V y z 0 v w) fun δ _ => ?_
+  refine ⟨u,v,w,?_⟩
+  funext p
+  simp only [tang, Pi.add_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul,
+    Finset.mul_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+/-- Every nonzero radial parameter realizes the divided cross difference
+as an actual linear combination of tangent columns. -/
+theorem crossed_in_actual (V : ListOf r a) (i j : Fin r) (hx : x j = x i)
+    (δ : ℂ) (hδ : δ ≠ 0) :
+    box (V j - V i) (y j) (z i) ∈ tangentRows (x + δ • V) y z := by
+  have h := (tangentRows (x + δ • V) y z).sub_mem
+    (last_mem _ y z j (z i)) (middle_mem _ y z i (y j))
+  rw [← box_sub, Pi.add_apply, Pi.add_apply, Pi.smul_apply, Pi.smul_apply, hx,
+    add_sub_add_left_eq_sub, ← smul_sub, box_smul] at h
+  simpa only [inv_smul_smul₀ hδ] using (tangentRows (x + δ • V) y z).smul_mem δ⁻¹ h
+
+theorem crossed_in_radial (V : ListOf r a) (i j : Fin r) (hx : x j = x i) :
+    box (V j - V i) (y j) (z i) ∈ radial x y z V :=
+  constant_mem (crossed_in_actual x y z V i j hx)
+
+end
+
+#print axioms base_le_radial
+#print axioms crossed_in_actual
+#print axioms crossed_in_radial
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave2/PacketTransfer.lean
+
+モジュール: `PacketTransfer`。復元先: `src/PacketTransfer.lean`。SHA-256: `b12c9504192b3dfcc7cde3a409537bb8bffe4389400d1a5cd0ebddca3917a981`。
+
+```lean
+import PacketRows
+
+/-!
+# FIRST_GAP (1)-(2), without an abstract tangent model
+
+We diagonalize nothing numerically. `pivot` is the literal crossed row at
+the full destination and `drift` the simultaneous divided-difference row
+at all partial destinations. Every coefficient vector whose pivot sum is
+in the ordinary/base image, including a relation shared by many evaluations,
+supplies its **joint** drift. Projected receiver tests still have to prove
+that these rows fill the required quotient.
+-/
+
+namespace RectangularH3.Packet
+
+noncomputable section
+
+variable {a b c r : ℕ} {J : Type*} [Fintype J]
+
+def family (f : ListOf r a) (s : Fin r → ℂ) (V : ListOf r a) (θ : ℂ) :
+    ListOf r a := fun i => s i • f i + θ • V i
+
+def pivot (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (i j : Fin r) : Ambient a b c := box (f i) (y j) (z i)
+
+def drift (y : ListOf r b) (z : ListOf r c) (s : Fin r → ℂ)
+    (V : ListOf r a) (i j : Fin r) : Ambient a b c :=
+  (s j - s i)⁻¹ • box (V j - V i) (y j) (z i)
+
+variable (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (s : Fin r → ℂ) (V : ListOf r a)
+
+/-- The off-diagonal case is the literal radial cancellation divided by
+the slope difference. For j=i use the ordinary first leg, with zero drift. -/
+theorem normalized_radial (i j : Fin r) (hx : x j = x i) (hf : f j = f i)
+    (hs : j = i ∨ s j ≠ s i) (θ : ℂ) :
+    pivot y z f i j + θ • drift y z s V i j ∈ radial x y z (family f s V θ) := by
+  rcases hs with rfl | hs
+  · simp only [pivot,drift,sub_self,inv_zero,zero_smul,smul_zero,add_zero]
+    exact base_le_radial x y z _ (first_mem x y z _ _)
+  have hcross := crossed_in_radial x y z (family f s V θ) i j hx
+  have heq : family f s V θ j - family f s V θ i =
+      (s j - s i) • f i + θ • (V j - V i) := by
+    simp only [family,hf,sub_smul,smul_sub]
+    abel
+  rw [heq,box_add,box_smul,box_smul] at hcross
+  have h := (radial x y z (family f s V θ)).smul_mem (s j-s i)⁻¹ hcross
+  rw [smul_add,inv_smul_smul₀ (sub_ne_zero.mpr hs),smul_comm _ θ] at h
+  exact h
+
+/-- Global labels e, m give evaluation and middle indices of each allowed
+pair. Repeated evaluations and multiple donors use the same f, s, V, x, y, z. -/
+structure Plan (J : Type*) (x f : ListOf r a) (s : Fin r → ℂ) where
+  eval : J → Fin r
+  mid : J → Fin r
+  owner : ∀ q, x (mid q) = x (eval q)
+  dest : ∀ q, f (mid q) = f (eval q)
+  slope : ∀ q, mid q = eval q ∨ s (mid q) ≠ s (eval q)
+
+def rowMap {I : Type*} (rows : J → I → ℂ) : (J → ℂ) →ₗ[ℂ] (I → ℂ) where
+  toFun u := ∑ q, u q • rows q
+  map_add' u v := by simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib]
+  map_smul' t u := by simp only [RingHom.id_apply, Pi.smul_apply, smul_eq_mul, mul_smul,
+    Finset.smul_sum]
+
+variable (p : Plan J x f s)
+
+def pivotMap (p : Plan J x f s) : (J → ℂ) →ₗ[ℂ] Ambient a b c :=
+  rowMap fun q => pivot y z f (p.eval q) (p.mid q)
+
+def driftMap (p : Plan J x f s) : (J → ℂ) →ₗ[ℂ] Ambient a b c :=
+  rowMap fun q => drift y z s V (p.eval q) (p.mid q)
+
+def transfer : Submodule ℂ (Ambient a b c) :=
+  limitRows (fun θ => radial x y z (family f s V θ))
+
+theorem mixed_sum (u : J → ℂ) (θ : ℂ) :
+    pivotMap x y z f s p u + θ • driftMap x y z f s V p u ∈
+      radial x y z (family f s V θ) := by
+  change (∑ q, u q • pivot y z f (p.eval q) (p.mid q)) +
+      θ • (∑ q, u q • drift y z s V (p.eval q) (p.mid q)) ∈ _
+  rw [Finset.smul_sum, ← Finset.sum_add_distrib]
+  refine (radial x y z (family f s V θ)).sum_mem fun q _ => ?_
+  rw [smul_comm θ (u q), ← smul_add]
+  exact (radial x y z (family f s V θ)).smul_mem _
+    (normalized_radial x y z f s V _ _ (p.owner q) (p.dest q) (p.slope q) θ)
+
+/-- Every pivot sum remains available without its partial contributions. -/
+theorem pivots_le :
+    LinearMap.range (pivotMap x y z f s p) ≤ transfer x y z f s V := by
+  rintro _ ⟨u,rfl⟩
+  exact leading_mem (w := driftMap x y z f s V p u) fun θ _ =>
+    mixed_sum x y z f s V p u θ
+
+/-- Exact ordinary-dependency overflow. The hypothesis is **one relation
+in the original image**, not separate solvability in each receiver. -/
+theorem overflow (u : J → ℂ)
+    (hu : pivotMap x y z f s p u ∈ tangentRows x y z) :
+    driftMap x y z f s V p u ∈ transfer x y z f s V :=
+  cancellation_mem (v := pivotMap x y z f s p u)
+    (fun θ _ => mixed_sum x y z f s V p u θ)
+    (fun _ _ => base_le_radial x y z _ hu)
+
+/-- Ordinary rows and full-pivot rows. -/
+def front (p : Plan J x f s) : Submodule ℂ (Ambient a b c) :=
+  tangentRows x y z ⊔ LinearMap.range (pivotMap x y z f s p)
+
+/-- The allowed coefficient vectors are the preimage of the genuine
+ordinary image, often strictly larger than the kernel of the pivot map. -/
+def charges (p : Plan J x f s) : Submodule ℂ (J → ℂ) :=
+  (tangentRows x y z).comap (pivotMap x y z f s p)
+
+/-- The actual pre-projection limit test. -/
+def filled (p : Plan J x f s) : Submodule ℂ (Ambient a b c) :=
+  front x y z f s p ⊔
+    (charges x y z f s p).map (driftMap x y z f s V p)
+
+theorem front_le : front x y z f s p ≤ transfer x y z f s V := by
+  refine sup_le ?_ (pivots_le x y z f s V p)
+  intro v hv
+  exact constant_mem (fun _ _ => base_le_radial x y z _ hv)
+
+theorem filled_le : filled x y z f s V p ≤ transfer x y z f s V := by
+  refine sup_le (front_le x y z f s V p) ?_
+  rintro _ ⟨u,hu,rfl⟩
+  exact overflow x y z f s V p u hu
+
+/-- Lift both perturbations in the correct order, retaining the very same
+labels in all spatial components. -/
+theorem lift_filled (h : filled x y z f s V p = ⊤) :
+    ∃ θ δ : ℂ, θ ≠ 0 ∧ δ ≠ 0 ∧
+      tangentRows (x + δ • family f s V θ) y z = ⊤ := by
+  have htr : transfer x y z f s V = ⊤ :=
+    top_unique (h ▸ filled_le x y z f s V p)
+  obtain ⟨θ,hθ,hr⟩ := exists_top htr
+  obtain ⟨δ,hδ,ht⟩ := exists_top hr
+  exact ⟨θ,δ,hθ,hδ,ht⟩
+
+end
+
+#print axioms normalized_radial
+#print axioms overflow
+#print axioms lift_filled
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/Lean/Coverage.lean
+
+モジュール: `Coverage`。復元先: `src/Coverage.lean`。SHA-256: `fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679`。
+
+```lean
+import Lean
+
+/-!
+# Rectangular H3: the exact parameter partition of the manuscript
+
+This module is deliberately independent of Mathlib and tensor algebra.
+The deficit is an explicit parameter; the partition holds for every natural deficit.
+No geometric statement or certificate is imported as an axiom.
+-/
+namespace RectangularH3
+
+def L (a b : Nat) : Nat := a + b - 2
+
+def Upper (a b : Nat) : Nat := (a - 1) * (b - 1)
+
+structure Strict (a b c : Nat) : Prop where
+  first : 4 ≤ a
+  ordered₁ : a ≤ b
+  ordered₂ : b < c
+  upper : c < Upper a b
+
+structure Inclusive (a b c : Nat) : Prop where
+  first : 4 ≤ a
+  ordered₁ : a ≤ b
+  ordered₂ : b < c
+  upper : c ≤ Upper a b
+
+theorem inclusive_cases {a b c : Nat} (h : Inclusive a b c) :
+    Strict a b c ∨ c = Upper a b := by
+  rcases Nat.lt_or_eq_of_le h.upper with hlt | heq
+  · exact Or.inl ⟨h.first, h.ordered₁, h.ordered₂, hlt⟩
+  · exact Or.inr heq
+
+/-- Section 4 uses arguments with addition in place of Nat subtraction.
+For example, lower means c+6 ≤ 2L and upper means 2L ≤ c+5. -/
+inductive Piece (a b c E : Nat) : Prop where
+  | firstAxes (ha : a ≤ 12) : Piece a b c E
+  | largeFirst (ha : 48 ≤ a) : Piece a b c E
+  | smallWide (ha : 13 ≤ a) (ha' : a ≤ 24) (hb : 65 ≤ b) : Piece a b c E
+  | early (hc : c ≤ L a b + 4) : Piece a b c E
+  | smallDeficit (hE : E ≤ 3 * b) : Piece a b c E
+  | smallLower (ha : 13 ≤ a) (ha' : a ≤ 24) (hb : b ≤ 64)
+      (hc : L a b + 5 ≤ c) (hc' : c + 6 ≤ 2 * L a b) :
+      Piece a b c E
+  | smallUpper34 (ha : 13 ≤ a) (ha' : a ≤ 24) (hb : b ≤ 34)
+      (hc : 2 * L a b ≤ c + 5) (hE : 3 * b < E) : Piece a b c E
+  | smallUpper35 (ha : 13 ≤ a) (ha' : a ≤ 24) (hb : 35 ≤ b) (hb' : b ≤ 64)
+      (hc : 2 * L a b ≤ c + 5) (hE : 3 * b < E) : Piece a b c E
+  | outer (ha : 25 ≤ a) (ha' : a ≤ 47) (hb : 400 * a ≤ b) : Piece a b c E
+  | braid (ha : 25 ≤ a) (ha' : a ≤ 47) (hb : 4 * a ≤ b) (hb' : b < 400 * a)
+      (hc : L a b + 5 ≤ c) (hc' : c ≤ L a b + b) : Piece a b c E
+  | projective (ha : 25 ≤ a) (ha' : a ≤ 47) (hb : 4 * a ≤ b)
+      (hc : L a b + b < c) : Piece a b c E
+  | centered (ha : 25 ≤ a) (ha' : a ≤ 47) (hb : b < 4 * a)
+      (hc : L a b + 5 ≤ c) (hc' : c + 6 ≤ 2 * L a b) : Piece a b c E
+  | upper47 (ha : 25 ≤ a) (ha' : a ≤ 47) (hb : b < 4 * a)
+      (hc : 2 * L a b ≤ c + 5) : Piece a b c E
+
+/-- The covering partition has no omitted integer seam. -/
+theorem partition (a b c E : Nat) : Piece a b c E := by
+  by_cases h₁ : a ≤ 12
+  · exact .firstAxes h₁
+  by_cases h₂ : 48 ≤ a
+  · exact .largeFirst h₂
+  by_cases hr : c ≤ L a b + 4
+  · exact .early hr
+  by_cases he : E ≤ 3 * b
+  · exact .smallDeficit he
+  have hlate : L a b + 5 ≤ c := by omega
+  by_cases hs : a ≤ 24
+  · have ha : 13 ≤ a := by omega
+    by_cases hw : 65 ≤ b
+    · exact .smallWide ha hs hw
+    have hb : b ≤ 64 := by omega
+    by_cases hlow : c + 6 ≤ 2 * L a b
+    · exact .smallLower ha hs hb hlate hlow
+    have hup : 2 * L a b ≤ c + 5 := by omega
+    by_cases hb34 : b ≤ 34
+    · exact .smallUpper34 ha hs hb34 hup (by omega)
+    · exact .smallUpper35 ha hs (by omega) hb hup (by omega)
+  · have ha : 25 ≤ a := by omega
+    have ha' : a ≤ 47 := by omega
+    by_cases ho : 400 * a ≤ b
+    · exact .outer ha ha' ho
+    by_cases hw : 4 * a ≤ b
+    · by_cases ht : c ≤ L a b + b
+      · exact .braid ha ha' hw (by omega) hlate ht
+      · exact .projective ha ha' hw (by omega)
+    · by_cases hlow : c + 6 ≤ 2 * L a b
+      · exact .centered ha ha' (by omega) hlate hlow
+      · exact .upper47 ha ha' (by omega) (by omega)
+
+theorem early_split {l c : Nat} (h : c ≤ l + 4) :
+    c < l ∨ c = l ∨ c = l + 1 ∨ c = l + 2 ∨ c = l + 3 ∨ c = l + 4 := by
+  omega
+
+#print axioms inclusive_cases
+#print axioms partition
+#print axioms early_split
+
+end RectangularH3
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/Lean/GridBase.lean
+
+モジュール: `GridBase`。復元先: `src/GridBase.lean`。SHA-256: `86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01`。
+
+```lean
+import Mathlib.Combinatorics.Nullstellensatz
+import Mathlib.Algebra.MvPolynomial.Funext
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic.Ring
+
+/-! Reused from the merged upstream reduction R1, blob 34ef7941b6dc9418c877acd25fef135c4b446715.
+Source: https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+Apache-2.0; original contributors retain credit. Only namespace renamed for
+standalone research CI; this is not a new mathematical result. -/
+
+namespace ResearchVerification.Friedland.BoundedGrid.Grid
+
+open MvPolynomial
+
+/-- A nonzero polynomial of total degree at most `D` has a nonzero value on
+`{0, …, D}` in each coordinate, even if the ambient variable type is infinite. -/
+lemma nonvanishing {V : Type*} (P : MvPolynomial V ℂ) (D : ℕ)
+    (hP : P ≠ 0) (hd : P.totalDegree ≤ D) :
+    ∃ v : V → Fin (D+1), eval (fun i => ((v i).val : ℂ)) P ≠ 0 := by
+  classical
+  by_contra! hall
+  obtain ⟨n,f,hf,Q,rfl⟩ := exists_fin_rename P
+  apply hP
+  suffices hQ : Q=0 by rw [hQ,map_zero]
+  let castGrid : Fin (D+1) ↪ ℂ := ⟨fun j => (j.val : ℂ),fun _ _ h => Fin.ext (Nat.cast_injective h)⟩
+  let S : Finset ℂ := Finset.univ.map castGrid
+  apply eq_zero_of_eval_zero_at_prod_finset Q (fun _ => S)
+  · intro i
+    have hq := (degreeOf_le_totalDegree (rename f Q) (f i)).trans hd
+    rw [degreeOf_rename_of_injective hf] at hq
+    simpa [S] using Nat.lt_succ_of_le hq
+  · intro x hx
+    have hhit (i : Fin n) : ∃ j : Fin (D+1), castGrid j=x i := by
+      obtain ⟨j,_,hj⟩ := Finset.mem_map.mp (hx i)
+      exact ⟨j,hj⟩
+    choose u hu using hhit
+    let v := Function.extend f u (fun _ => (0 : Fin (D+1)))
+    have he : (fun i => ((v i).val : ℂ)) ∘ f=x := by
+      funext i
+      change ((Function.extend f u (fun _ => (0 : Fin (D+1))) (f i)).val : ℂ) = x i
+      rw [hf.extend_apply]
+      exact hu i
+    simpa only [eval_rename,he] using hall v
+
+/-- A degree bound on each entry bounds the determinant through the Leibniz formula. -/
+lemma degree_det {I V : Type*} [Fintype I] [DecidableEq I] (M : Matrix I I (MvPolynomial V ℂ))
+    (d : ℕ) (hd : ∀ i j, (M i j).totalDegree ≤ d) : M.det.totalDegree ≤ d*Fintype.card I := by
+  classical
+  have ci (z : ℤ) : ((z : MvPolynomial V ℂ)).totalDegree=0 := by
+    rw [← map_intCast (C : ℂ →+* MvPolynomial V ℂ) z,totalDegree_C]
+  rw [Matrix.det_apply']
+  apply totalDegree_finsetSum_le
+  intro σ _
+  apply (totalDegree_mul _ _).trans
+  rw [ci,zero_add]
+  apply (totalDegree_finsetProd _ _).trans
+  exact (Finset.sum_le_sum (fun i _ => hd (σ i) i)).trans_eq (by simp [Nat.mul_comm])
+
+/-- A surjective specialization of an entrywise quadratic matrix can be chosen with
+all parameter coordinates integers between zero and twice the number of rows. -/
+lemma quadratic_matrix {I J V : Type*} [Fintype I] [Fintype J]
+    (M : Matrix I J (MvPolynomial V ℂ)) (hm : ∀ i j, (M i j).totalDegree ≤ 2)
+    (x₀ : V → ℂ) (h₀ : Function.Surjective (M.map (eval x₀)).mulVec) :
+    ∃ v : V → Fin (2*Fintype.card I+1),
+      Function.Surjective (M.map (eval (fun i => ((v i).val : ℂ)))).mulVec := by
+  classical
+  obtain ⟨B,hB⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp h₀
+  let L := M * B.map (C : ℂ →+* MvPolynomial V ℂ)
+  have hs (x : V → ℂ) : eval x L.det = (M.map (eval x)*B).det := by
+    have hb : (B.map (C : ℂ →+* MvPolynomial V ℂ)).map (eval x)=B := by
+      ext i j
+      simp [Matrix.map_apply]
+    rw [RingHom.map_det,RingHom.mapMatrix_apply,show L = _ from rfl,Matrix.map_mul,hb]
+  have h₁ : eval x₀ L.det=1 := by rw [hs,hB,Matrix.det_one]
+  have hn : L.det≠0 := by intro h; rw [h,map_zero] at h₁; exact zero_ne_one h₁
+  have hd : L.det.totalDegree ≤ 2*Fintype.card I := by
+    apply degree_det
+    intro i j
+    change (∑ k, M i k * C (B k j)).totalDegree ≤ 2
+    apply totalDegree_finsetSum_le
+    intro k _
+    exact (totalDegree_mul _ _).trans (by simpa only [totalDegree_C,add_zero] using hm i k)
+  obtain ⟨v,hv⟩ := nonvanishing L.det _ hn hd
+  refine ⟨v,?_⟩
+  let x : V → ℂ := fun i => ((v i).val : ℂ)
+  have hdet : (M.map (eval x)*B).det≠0 := hs x ▸ hv
+  have hsur : Function.Surjective (M.map (eval x)*B).mulVec := Matrix.mulVec_surjective_iff_isUnit.mpr
+    ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hdet))
+  intro y
+  obtain ⟨u,hu⟩ := hsur y
+  exact ⟨B.mulVec u,(Matrix.mulVec_mulVec _ _ _).trans hu⟩
+
+end ResearchVerification.Friedland.BoundedGrid.Grid
+
+namespace ResearchVerification.Friedland.BoundedGrid
+
+/-- One complex spanning tangent configuration gives a configuration whose
+factor coordinates are integers between zero and twice the tensor dimension. -/
+theorem bounded_of_witness {a b c r : ℕ} (h :
+    ∃ x : Fin r → Fin a → ℂ, ∃ y : Fin r → Fin b → ℂ, ∃ z : Fin r → Fin c → ℂ,
+      ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ, ∃ v : Fin r → Fin b → ℂ,
+        ∃ w : Fin r → Fin c → ℂ, ∀ i j k, T i j k = ∑ t, (u t i*(y t j*z t k) +
+          x t i*(v t j*z t k) + x t i*(y t j*w t k))) :
+    ∃ x : Fin r → Fin a → Fin (2*(a*b*c)+1), ∃ y : Fin r → Fin b → Fin (2*(a*b*c)+1),
+      ∃ z : Fin r → Fin c → Fin (2*(a*b*c)+1), ∀ T : Fin a → Fin b → Fin c → ℂ,
+        ∃ u : Fin r → Fin a → ℂ, ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+          ∀ i j k, T i j k = ∑ t, (u t i*(((y t j).val : ℂ)*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(v t j*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(((y t j).val : ℂ)*w t k)) := by
+  classical
+  let I := Fin a × Fin b × Fin c
+  let J := Fin r × (Fin a ⊕ (Fin b ⊕ Fin c))
+  let M : Matrix I J (MvPolynomial J ℂ) := fun (i,j,k) (t,s) =>
+    match s with
+    | .inl v => if v=i then MvPolynomial.X (t,.inr (.inl j)) * MvPolynomial.X (t,.inr (.inr k)) else 0
+    | .inr (.inl v) => if v=j then MvPolynomial.X (t,.inl i) * MvPolynomial.X (t,.inr (.inr k)) else 0
+    | .inr (.inr v) => if v=k then MvPolynomial.X (t,.inl i) * MvPolynomial.X (t,.inr (.inl j)) else 0
+  have degree (s t : J) : ((MvPolynomial.X s : MvPolynomial J ℂ)*MvPolynomial.X t).totalDegree ≤ 2 :=
+    (MvPolynomial.totalDegree_mul _ _).trans (by simp)
+  have hm : ∀ i j, (M i j).totalDegree ≤ 2 := by
+    rintro ⟨i,j,k⟩ ⟨t,v|v|v⟩ <;> simp only [M] <;> split <;> first | apply degree | simp
+  have action (p q : J → ℂ) (i : Fin a) (j : Fin b) (k : Fin c) :
+      (M.map (MvPolynomial.eval p)).mulVec q (i,j,k) = ∑ t : Fin r,
+        (q (t,.inl i)*(p (t,.inr (.inl j))*p (t,.inr (.inr k))) +
+         p (t,.inl i)*(q (t,.inr (.inl j))*p (t,.inr (.inr k))) +
+         p (t,.inl i)*(p (t,.inr (.inl j))*q (t,.inr (.inr k)))) := by
+    change (∑ s : J, MvPolynomial.eval p (M (i,j,k) s)*q s) = _
+    rw [Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro t _
+    rw [Fintype.sum_sum_type,Fintype.sum_sum_type]
+    simp [M,apply_ite,ite_mul,Finset.sum_ite_eq']
+    ring
+  let pack (x : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ) : J → ℂ :=
+    fun (t,s) => s.elim (x t) (Sum.elim (y t) (z t))
+  obtain ⟨x,y,z,hspan⟩ := h
+  have hs : Function.Surjective (M.map (MvPolynomial.eval (pack x y z))).mulVec := by
+    intro T
+    obtain ⟨u,v,w,hu⟩ := hspan fun i j k => T (i,j,k)
+    refine ⟨pack u v w,?_⟩
+    funext ⟨i,j,k⟩
+    rw [action]
+    exact (hu i j k).symm
+  have hcard : Fintype.card I = a*b*c := by simp [I,Nat.mul_assoc]
+  obtain ⟨g₀,hg₀⟩ := Grid.quadratic_matrix M hm (pack x y z) hs
+  let g (s : J) : Fin (2*(a*b*c)+1) := Fin.cast (congrArg (fun n => 2*n+1) hcard) (g₀ s)
+  have hg : Function.Surjective (M.map (MvPolynomial.eval (fun s => ((g s).val : ℂ)))).mulVec := hg₀
+  refine ⟨fun t i => g (t,.inl i), fun t j => g (t,.inr (.inl j)), fun t k => g (t,.inr (.inr k)), ?_⟩
+  intro T
+  obtain ⟨q,hq⟩ := hg (fun s => T s.1 s.2.1 s.2.2)
+  refine ⟨fun t i => q (t,.inl i), fun t j => q (t,.inr (.inl j)), fun t k => q (t,.inr (.inr k)), ?_⟩
+  intro i j k
+  exact (congrFun hq (i,j,k)).symm.trans (action _ q i j k)
+
+end ResearchVerification.Friedland.BoundedGrid
+
+#print axioms ResearchVerification.Friedland.BoundedGrid.bounded_of_witness
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/Lean/Target.lean
+
+モジュール: `Target`。復元先: `src/Target.lean`。SHA-256: `82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b`。
+
+```lean
+import Coverage
+import GridBase
+import Mathlib.Algebra.Order.Floor.Div
+
+/-!
+# Rectangular H3: day-one assembly against the exact bounded-grid target
+
+The inputs below are explicit propositions, not axioms or admitted lemmas.
+This file proves that their genuine complex tangent witnesses imply the literal
+official grid statement. Formalizing the individual geometric inputs remains
+separate. See the manuscript's Proposition 2 and Section 4.
+-/
+
+namespace RectangularH3
+
+open scoped Nat BigOperators
+
+def expected (a b c : Nat) : Nat :=
+  a * b * c ⌈/⌉ (a + b + c - 2)
+
+def deficit (a b c : Nat) : Nat := a * b - expected a b c
+
+def ComplexSpan (a b c r : Nat) : Prop :=
+  ∃ x : Fin r → Fin a → ℂ, ∃ y : Fin r → Fin b → ℂ, ∃ z : Fin r → Fin c → ℂ,
+    ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+      ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+        ∀ i j k, T i j k = ∑ t, (u t i * (y t j * z t k) +
+          x t i * (v t j * z t k) + x t i * (y t j * w t k))
+
+def GridSpan (a b c r : Nat) : Prop :=
+  let D := 2 * (a * b * c) + 1
+  ∃ x : Fin r → Fin a → Fin D, ∃ y : Fin r → Fin b → Fin D, ∃ z : Fin r → Fin c → Fin D,
+    ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+      ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+        ∀ i j k, T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +
+          ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +
+          ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))
+
+/-- The literal official H3 target, not a generic-rank paraphrase. -/
+def H3Exact : Prop :=
+  ∀ a b c : Nat, 4 ≤ a → a ≤ b → b < c → c < (a-1)*(b-1) →
+    let r := a*b*c ⌈/⌉ (a+b+c-2)
+    let D := 2*(a*b*c)+1
+    ∃ x : Fin r → Fin a → Fin D, ∃ y : Fin r → Fin b → Fin D,
+    ∃ z : Fin r → Fin c → Fin D,
+      ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+        ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+          ∀ i j k, T i j k = ∑ t, (u t i*(((y t j).val : ℂ)*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(v t j*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(((y t j).val : ℂ)*w t k))
+
+/-- Reused arbitrary-three-axis grid interpolation; both the bound and
+the quantifier order are exactly those of the official target. -/
+theorem grid_of_complex {a b c r : Nat} (h : ComplexSpan a b c r) :
+    GridSpan a b c r :=
+  ResearchVerification.Friedland.BoundedGrid.bounded_of_witness h
+
+theorem exact_iff_grid :
+    H3Exact ↔ ∀ a b c : Nat, Strict a b c → GridSpan a b c (expected a b c) := by
+  constructor
+  · intro h a b c h₀
+    exact h a b c h₀.first h₀.ordered₁ h₀.ordered₂ h₀.upper
+  · intro h a b c ha hab hbc hc
+    exact h a b c ⟨ha, hab, hbc, hc⟩
+
+abbrev SpanAt (a b c : Nat) : Prop := ComplexSpan a b c (expected a b c)
+
+/-- Exactly the sufficient-region statements required by the manuscript's
+coverage theorem. This structure has no inhabitant asserted here. -/
+structure PaperInputs : Prop where
+  firstAxes : ∀ {a b c}, Strict a b c → a ≤ 12 → SpanAt a b c
+  largeFirst : ∀ {a b c}, Strict a b c → 48 ≤ a → SpanAt a b c
+  smallWide : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → 65 ≤ b → SpanAt a b c
+  early : ∀ {a b c}, Strict a b c → c ≤ L a b + 4 → SpanAt a b c
+  smallDeficit : ∀ {a b c}, Strict a b c → deficit a b c ≤ 3 * b → SpanAt a b c
+  smallLower : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 64 →
+    L a b + 5 ≤ c → c + 6 ≤ 2 * L a b → SpanAt a b c
+  smallUpper34 : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 34 →
+    2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c
+  smallUpper35 : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → 35 ≤ b → b ≤ 64 →
+    2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c
+  outer : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → 400 * a ≤ b → SpanAt a b c
+  braid : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → 4 * a ≤ b → b < 400 * a →
+    L a b + 5 ≤ c → c ≤ L a b + b → SpanAt a b c
+  projective : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → 4 * a ≤ b →
+    L a b + b < c → SpanAt a b c
+  centered : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → b < 4 * a →
+    L a b + 5 ≤ c → c + 6 ≤ 2 * L a b → SpanAt a b c
+  upper47 : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → b < 4 * a →
+    2 * L a b ≤ c + 5 → SpanAt a b c
+
+theorem span_of_paper_inputs (p : PaperInputs) {a b c : Nat} (h : Strict a b c) :
+    SpanAt a b c := by
+  cases partition a b c (deficit a b c) with
+  | firstAxes ha => exact p.firstAxes h ha
+  | largeFirst ha => exact p.largeFirst h ha
+  | smallWide ha ha' hb => exact p.smallWide h ha ha' hb
+  | early hc => exact p.early h hc
+  | smallDeficit hE => exact p.smallDeficit h hE
+  | smallLower ha ha' hb hc hc' => exact p.smallLower h ha ha' hb hc hc'
+  | smallUpper34 ha ha' hb hc he => exact p.smallUpper34 h ha ha' hb hc he
+  | smallUpper35 ha ha' hb hb' hc he => exact p.smallUpper35 h ha ha' hb hb' hc he
+  | outer ha ha' hb => exact p.outer h ha ha' hb
+  | braid ha ha' hb hb' hc hc' => exact p.braid h ha ha' hb hb' hc hc'
+  | projective ha ha' hb hc => exact p.projective h ha ha' hb hc
+  | centered ha ha' hb hc hc' => exact p.centered h ha ha' hb hc hc'
+  | upper47 ha ha' hb hc => exact p.upper47 h ha ha' hb hc
+
+theorem official_of_paper_inputs (p : PaperInputs) : H3Exact :=
+  exact_iff_grid.mpr (fun _ _ _ h => grid_of_complex (span_of_paper_inputs p h))
+
+#print axioms grid_of_complex
+#print axioms exact_iff_grid
+#print axioms span_of_paper_inputs
+#print axioms official_of_paper_inputs
+
+end RectangularH3
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave2/PacketTarget.lean
+
+モジュール: `PacketTarget`。復元先: `src/PacketTarget.lean`。SHA-256: `0220a828d0feded92d61fe14342a71e51f7bb64420f31d4fa84adb36c0b435f0`。
+
+```lean
+import PacketTransfer
+import Target
+
+/-! From a genuine packet test to the exact H3 complex and bounded-grid interfaces. -/
+namespace RectangularH3.Packet
+
+noncomputable section
+
+variable {a b c r : ℕ} {J : Type*} [Fintype J]
+variable (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (s : Fin r → ℂ) (V : ListOf r a) (p : Plan J x f s)
+
+theorem complex_of_top (h : tangentRows x y z = ⊤) : ComplexSpan a b c r := by
+  refine ⟨x,y,z,?_⟩
+  intro T
+  have hh : (fun ijk => T ijk.1 ijk.2.1 ijk.2.2) ∈ tangentRows x y z := by
+    rw [h]
+    exact Submodule.mem_top
+  obtain ⟨u,v,w,he⟩ := hh
+  exact ⟨u,v,w,fun i j k => congrFun he (i,j,k)⟩
+
+theorem complex_of_filled (h : filled x y z f s V p = ⊤) :
+    ComplexSpan a b c r := by
+  obtain ⟨θ,δ,_,_,ht⟩ := lift_filled x y z f s V p h
+  exact complex_of_top _ y z ht
+
+theorem grid_of_filled (h : filled x y z f s V p = ⊤) :
+    GridSpan a b c r :=
+  grid_of_complex (complex_of_filled x y z f s V p h)
+
+/-- A projected test is sufficient when the actual front covers the
+projection kernel, and all residual classes can be hit jointly by allowed
+ordinary-dependency charges. No direct ambient determinant is evaluated. -/
+theorem filled_of_residual {Q : Type*} [AddCommGroup Q] [Module ℂ Q]
+    (π : Ambient a b c →ₗ[ℂ] Q)
+    (hfront : LinearMap.ker π ≤ front x y z f s p)
+    (hres : ∀ q : Q, ∃ u ∈ charges x y z f s p, π (driftMap x y z f s V p u) = q) :
+    filled x y z f s V p = ⊤ := by
+  apply top_unique
+  intro t _
+  obtain ⟨u,hu,he⟩ := hres (π t)
+  have hk : t - driftMap x y z f s V p u ∈ LinearMap.ker π := by
+    rw [LinearMap.mem_ker,map_sub,he,sub_self]
+  have hv : driftMap x y z f s V p u ∈
+      (charges x y z f s p).map (driftMap x y z f s V p) :=
+    Submodule.mem_map.mpr ⟨u,hu,rfl⟩
+  exact Submodule.mem_sup.mpr ⟨_,hfront hk,_,hv, sub_add_cancel _ _⟩
+
+theorem grid_of_residual {Q : Type*} [AddCommGroup Q] [Module ℂ Q]
+    (π : Ambient a b c →ₗ[ℂ] Q)
+    (hfront : LinearMap.ker π ≤ front x y z f s p)
+    (hres : ∀ q : Q, ∃ u ∈ charges x y z f s p, π (driftMap x y z f s V p u) = q) :
+    GridSpan a b c r :=
+  grid_of_filled x y z f s V p (filled_of_residual x y z f s V p π hfront hres)
+
+end
+
+#print axioms complex_of_filled
+#print axioms grid_of_filled
+#print axioms grid_of_residual
+
+end RectangularH3.Packet
+```
+
+
+### RECT-H3-External-Kit.tar.gz!/G29-BLOCK/src/WideActualOrderedStars.lean @ ca9ece560e2d774625be12b8a9508b658dd61c55
+
+モジュール: `WideActualOrderedStars`。復元先: `src/WideActualOrderedStars.lean`。SHA-256: `45f8fb7fbf40c20fa6548e46785954d5ac161c246e6b478acdd8878191e01c26`。
+
+```lean
+import PacketTarget
+
+namespace RectangularH3.Packet
+open Filter Topology
+noncomputable section
+variable {a b c r : ℕ}
+
+/-- Earlier owner stars appear before all later stars in the same actual
+third-axis perturbation. A shared star uses a sum as its direction. -/
+def wideStarPath (Z P : ListOf r c) (e : Fin r → ℕ) (η : ℂ) : ListOf r c :=
+  fun i => Z i - η ^ e i • P i
+
+def wideStarLimit (x : ListOf r a) (y : ListOf r b)
+    (Z P : ListOf r c) (e : Fin r → ℕ) : Submodule ℂ (Ambient a b c) :=
+  limitRows (fun η => tangentRows x y (wideStarPath Z P e η))
+
+private theorem wide_z_zero (Z P : ListOf r c) (e : Fin r → ℕ)
+    (he : ∀ i, 0 < e i) (i : Fin r) (k : Fin c) :
+    Tendsto (fun η => wideStarPath Z P e η i k) (𝓝[≠] 0) (𝓝 (Z i k)) := by
+  simpa [wideStarPath,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,zero_pow (he i).ne']
+    using tendsto_const_nhds.sub ((punctured_tendsto.pow (e i)).mul
+      (tendsto_const_nhds (x := P i k)))
+
+theorem wide_base_le_limit (x : ListOf r a) (y : ListOf r b)
+    (Z P : ListOf r c) (e : Fin r → ℕ) (he : ∀ i, 0 < e i) :
+    tangentRows x y Z ≤ wideStarLimit x y Z P e := by
+  rintro _ ⟨u,v,w,rfl⟩
+  refine ⟨fun η => tang x y (wideStarPath Z P e η) u v w, ?_, ?_⟩
+  · apply tendsto_pi_nhds.mpr
+    intro p
+    simp only [tang]
+    apply tendsto_finsetSum
+    intro t _
+    exact ((tendsto_const_nhds.mul (tendsto_const_nhds.mul (wide_z_zero Z P e he t p.2.2))).add
+      (tendsto_const_nhds.mul (tendsto_const_nhds.mul (wide_z_zero Z P e he t p.2.2)))).add
+        tendsto_const_nhds
+  · exact Eventually.of_forall fun _ => ⟨u,v,w,rfl⟩
+
+private theorem star_box_sub (v : Coords a) (w : Coords b) (p q : Coords c) :
+    box v w p - box v w q = box v w (p-q) := by
+  ext k
+  simp only [box,Pi.sub_apply]
+  ring
+
+private theorem star_box_smul (v : Coords a) (w : Coords b) (p : Coords c) (q : ℂ) :
+    box v w (q • p) = q • box v w p := by
+  ext k
+  simp only [box,Pi.smul_apply,smul_eq_mul]
+  ring
+
+private theorem star_cross_limit (x : ListOf r a) (y : ListOf r b)
+    (Z P : ListOf r c) (e : Fin r → ℕ) (i j : Fin r)
+    (hZ : Z i = Z j) (he : e i < e j) (flip : Bool) :
+    box (x (if flip then j else i)) (y (if flip then i else j)) (P i) ∈
+      wideStarLimit x y Z P e := by
+  let v := x (if flip then j else i)
+  let w := y (if flip then i else j)
+  let S := fun η => tangentRows x y (wideStarPath Z P e η)
+  let f : ℂ → Ambient a b c := fun η =>
+    box v w (P i) - η^(e j-e i) • box v w (P j)
+  refine ⟨f, ?_, punctured_ne_zero.mono ?_⟩
+  · have hp := (punctured_tendsto.pow (e j-e i)).smul
+      (tendsto_const_nhds (x := box v w (P j)))
+    simpa [f,zero_pow (Nat.sub_pos_of_lt he).ne',zero_smul,sub_zero]
+      using tendsto_const_nhds.sub hp
+  · intro η hη
+    let ζ := wideStarPath Z P e η
+    have hi : box v w (ζ i) ∈ S η := by
+      cases flip
+      · exact middle_mem x y ζ i (y j)
+      · exact first_mem x y ζ i (x j)
+    have hj : box v w (ζ j) ∈ S η := by
+      cases flip
+      · exact first_mem x y ζ j (x i)
+      · exact middle_mem x y ζ j (y i)
+    have hrow : box v w (ζ j) - box v w (ζ i) ∈ S η := (S η).sub_mem hj hi
+    have heq : (η^e i) • f η = box v w (ζ j) - box v w (ζ i) := by
+      rw [star_box_sub]
+      have hp : η ^ e i * η ^ (e j - e i) = η ^ e j := by
+        rw [← pow_add,Nat.add_sub_of_le he.le]
+      dsimp only [f]
+      rw [smul_sub,smul_smul,hp,← star_box_smul,← star_box_smul,star_box_sub]
+      rw [show ζ j-ζ i = η^e i • P i-η^e j • P j by
+        dsimp only [ζ,wideStarPath]
+        rw [hZ]
+        abel]
+    rw [← heq] at hrow
+    simpa only [inv_smul_smul₀ (pow_ne_zero _ hη)] using (S η).smul_mem (η^e i)⁻¹ hrow
+
+theorem wide_ordered_pair_mem (x : ListOf r a) (y : ListOf r b)
+    (Z P : ListOf r c) (e : Fin r → ℕ) (i j : Fin r)
+    (hZ : Z i = Z j) (he : e i < e j) :
+    box (x i) (y j) (P i) ∈ wideStarLimit x y Z P e ∧
+      box (x j) (y i) (P i) ∈ wideStarLimit x y Z P e :=
+  ⟨star_cross_limit x y Z P e i j hZ he false, star_cross_limit x y Z P e i j hZ he true⟩
+
+def wideOrderedRows (x : ListOf r a) (y : ListOf r b) (Z P : ListOf r c)
+    (e : Fin r → ℕ) : Submodule ℂ (Ambient a b c) :=
+  tangentRows x y Z ⊔ Submodule.span ℂ {v | ∃ i j, Z i = Z j ∧ e i < e j ∧
+    (v = box (x i) (y j) (P i) ∨ v = box (x j) (y i) (P i))}
+
+/-- Discharge only the leading system. The original tangent rows of one
+actual marking then span at a single nonzero parameter. -/
+theorem wide_grid_of_ordered_rows (x : ListOf r a) (y : ListOf r b)
+    (Z P : ListOf r c) (e : Fin r → ℕ) (he : ∀ i, 0 < e i)
+    (hspan : wideOrderedRows x y Z P e = ⊤) : GridSpan a b c r := by
+  have hle : wideOrderedRows x y Z P e ≤ wideStarLimit x y Z P e := by
+    apply sup_le (wide_base_le_limit x y Z P e he)
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i,j,hZ,he',rfl|rfl⟩
+    · exact (wide_ordered_pair_mem x y Z P e i j hZ he').1
+    · exact (wide_ordered_pair_mem x y Z P e i j hZ he').2
+  rw [hspan] at hle
+  obtain ⟨η,_,ht⟩ := exists_top (top_unique hle)
+  exact grid_of_complex (complex_of_top x y (wideStarPath Z P e η) ht)
+
+#print axioms wide_ordered_pair_mem
+#print axioms wide_grid_of_ordered_rows
+end
+end RectangularH3.Packet
+```
+
+
+### RECT-H3-External-Kit.tar.gz!/G29-BLOCK/src/WideActualSharedStar.lean @ ca9ece560e2d774625be12b8a9508b658dd61c55
+
+モジュール: `WideActualSharedStar`。復元先: `src/WideActualSharedStar.lean`。SHA-256: `e70ff98a5731ad13195a54da973a85b997e70fc0f1295fcd578118738d58e49f`。
+
+```lean
+import WideActualOrderedStars
+
+namespace RectangularH3.Packet
+open Filter Topology
+noncomputable section
+variable {a b c r : ℕ}
+
+private theorem star_box_last_add (u : Coords a) (v : Coords b) (p q : Coords c) :
+    box u v (p+q) = box u v p + box u v q := by
+  ext k
+  simp only [box,Pi.add_apply]
+  ring
+
+private theorem star_box_middle_sub (u : Coords a) (v w : Coords b) (p : Coords c) :
+    box u (v-w) p = box u v p - box u w p := by
+  ext k
+  simp only [box,Pi.sub_apply]
+  ring
+
+private theorem star_box_middle_smul (u : Coords a) (v : Coords b) (p : Coords c) (a' : ℂ) :
+    box u (a' • v) p = a' • box u v p := by
+  ext k
+  simp only [box,Pi.smul_apply,smul_eq_mul]
+  ring
+
+private theorem box_tendsto {v : ℂ → Coords a} {w : ℂ → Coords b} {v₀ w₀}
+    (hv : Tendsto v (𝓝[≠] 0) (𝓝 v₀)) (hw : Tendsto w (𝓝[≠] 0) (𝓝 w₀))
+    (p : Coords c) :
+    Tendsto (fun η => box (v η) (w η) p) (𝓝[≠] 0) (𝓝 (box v₀ w₀ p)) := by
+  apply tendsto_pi_nhds.mpr
+  intro k
+  exact (tendsto_pi_nhds.mp hv k.1).mul
+    ((tendsto_pi_nhds.mp hw k.2.1).mul tendsto_const_nhds)
+
+/-- B1/O1: separated bridge rows are limits of actual selected star rows
+minus the corresponding owner's ordinary arm. The endpoints are evaluated
+at the original (possibly collapsed) first and second vectors. -/
+theorem wide_shared_separates (x : ℂ → ListOf r a) (y : ℂ → ListOf r b)
+    (x₀ : ListOf r a) (y₀ : ListOf r b) (Z P : ListOf r c) (e : Fin r → ℕ)
+    (i j α β : Fin r) (hZ : Z i = Z j) (he : e i < e j) (hP : P i = Z α + Z β)
+    (hx : ∀ k, Tendsto (fun t => x t k) (𝓝[≠] 0) (𝓝 (x₀ k)))
+    (hy : ∀ k, Tendsto (fun t => y t k) (𝓝[≠] 0) (𝓝 (y₀ k)))
+    (hα : x₀ i = x₀ α) (hβ : y₀ i = y₀ β) :
+    let S := limitRows (fun t => wideOrderedRows (x t) (y t) Z P e)
+    box (x₀ i) (y₀ j) (Z β) ∈ S ∧ box (x₀ j) (y₀ i) (Z α) ∈ S := by
+  dsimp only
+  constructor
+  · refine ⟨fun t => box (x t i) (y t j) (P i) - box (x t α) (y t j) (Z α),
+      ?_, Eventually.of_forall fun t => ?_⟩
+    · simpa [hP,star_box_last_add,hα,add_sub_cancel_left]
+        using (box_tendsto (hx i) (hy j) (P i)).sub (box_tendsto (hx α) (hy j) (Z α))
+    · apply (wideOrderedRows (x t) (y t) Z P e).sub_mem
+      · exact Submodule.mem_sup_right (Submodule.subset_span ⟨i,j,hZ,he,Or.inl rfl⟩)
+      · exact Submodule.mem_sup_left (middle_mem (x t) (y t) Z α (y t j))
+  · refine ⟨fun t => box (x t j) (y t i) (P i) - box (x t j) (y t β) (Z β),
+      ?_, Eventually.of_forall fun t => ?_⟩
+    · simpa [hP,star_box_last_add,hβ,add_sub_cancel_right]
+        using (box_tendsto (hx j) (hy i) (P i)).sub (box_tendsto (hx j) (hy β) (Z β))
+    · apply (wideOrderedRows (x t) (y t) Z P e).sub_mem
+      · exact Submodule.mem_sup_right (Submodule.subset_span ⟨i,j,hZ,he,Or.inr rfl⟩)
+      · exact Submodule.mem_sup_left (first_mem (x t) (y t) Z β (x t j))
+
+/-- Ordinary rows involving the collapsed first factor are normalized by
+the same owner's arm, not dropped or declared independent. -/
+theorem wide_shared_normalized_first (x : ℂ → ListOf r a) (y : ℂ → ListOf r b)
+    (Z P : ListOf r c) (e : Fin r → ℕ) (i α : Fin r) (v : Coords a)
+    (w : ℂ → Coords b) (w₀ : Coords b)
+    (haff : ∀ t, x t i - x t α = t • v)
+    (hw : Tendsto w (𝓝[≠] 0) (𝓝 w₀))
+    (hor : ∀ᶠ t in 𝓝[≠] (0 : ℂ), box (x t i) (w t) (Z α) ∈ wideOrderedRows (x t) (y t) Z P e) :
+    box v w₀ (Z α) ∈ limitRows (fun t => wideOrderedRows (x t) (y t) Z P e) := by
+  refine ⟨fun t => box v (w t) (Z α), box_tendsto tendsto_const_nhds hw _, ?_⟩
+  refine (hor.and punctured_ne_zero).mono fun t ⟨h,hn⟩ => ?_
+  let S := wideOrderedRows (x t) (y t) Z P e
+  have h' : box (x t i) (w t) (Z α) - box (x t α) (w t) (Z α) ∈ S :=
+    S.sub_mem h (Submodule.mem_sup_left (middle_mem (x t) (y t) Z α (w t)))
+  rw [← box_sub,haff,box_smul] at h'
+  simpa only [inv_smul_smul₀ hn] using S.smul_mem t⁻¹ h'
+
+/-- The transposed normalization uses the same actual second-axis path. -/
+theorem wide_shared_normalized_second (x : ℂ → ListOf r a) (y : ℂ → ListOf r b)
+    (Z P : ListOf r c) (e : Fin r → ℕ) (i β : Fin r) (w : Coords b)
+    (v : ℂ → Coords a) (v₀ : Coords a)
+    (haff : ∀ t, y t i - y t β = t • w)
+    (hv : Tendsto v (𝓝[≠] 0) (𝓝 v₀))
+    (hor : ∀ᶠ t in 𝓝[≠] (0 : ℂ), box (v t) (y t i) (Z β) ∈ wideOrderedRows (x t) (y t) Z P e) :
+    box v₀ w (Z β) ∈ limitRows (fun t => wideOrderedRows (x t) (y t) Z P e) := by
+  refine ⟨fun t => box (v t) w (Z β), box_tendsto hv tendsto_const_nhds _, ?_⟩
+  refine (hor.and punctured_ne_zero).mono fun t ⟨h,hn⟩ => ?_
+  let S := wideOrderedRows (x t) (y t) Z P e
+  have h' : box (v t) (y t i) (Z β) - box (v t) (y t β) (Z β) ∈ S :=
+    S.sub_mem h (Submodule.mem_sup_left (first_mem (x t) (y t) Z β (v t)))
+  rw [← star_box_middle_sub,haff,star_box_middle_smul] at h'
+  simpa only [inv_smul_smul₀ hn] using S.smul_mem t⁻¹ h'
+
+theorem wide_grid_of_shared_limit (x : ℂ → ListOf r a) (y : ℂ → ListOf r b)
+    (Z P : ListOf r c) (e : Fin r → ℕ) (he : ∀ i, 0 < e i)
+    (hspan : limitRows (fun t => wideOrderedRows (x t) (y t) Z P e) = ⊤) :
+    GridSpan a b c r := by
+  obtain ⟨τ,_,hτ⟩ := exists_top hspan
+  exact wide_grid_of_ordered_rows (x τ) (y τ) Z P e he hτ
+
+#print axioms wide_shared_separates
+#print axioms wide_shared_normalized_first
+#print axioms wide_shared_normalized_second
+#print axioms wide_grid_of_shared_limit
+end
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave2/Additions/PacketSeparate.lean
+
+モジュール: `PacketSeparate`。復元先: `src/PacketSeparate.lean`。SHA-256: `0dd5a991f5b1d4e7fa412d4793fdba88518985b3a48e6a5260bbb6ee797bab36`。
+
+```lean
+import PacketTarget
+
+/-!
+# Separating packet centers while retaining all full pivots
+
+Every pair in a plan remains available for cancellation, including
+cross-packet pairs. Only their next order rows disappear. A third limit
+lifts through the earlier two to actual affine tangent spaces.
+-/
+namespace RectangularH3.Packet
+
+open Filter Topology
+
+noncomputable section
+
+variable {a b c r : ℕ} {J : Type*} [Fintype J]
+variable (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (s : Fin r → ℂ) (V : ListOf r a) (p : Plan J x f s) (d : Fin r → ℂ)
+
+def centered (d s : Fin r → ℂ) (η : ℂ) : Fin r → ℂ := fun i => d i + η * s i
+
+theorem center_difference (η : ℂ) (i j : Fin r) :
+    centered d s η j - centered d s η i = (d j - d i) + η * (s j - s i) := by
+  unfold centered
+  ring
+
+theorem change_limit (i j : Fin r) :
+    Tendsto (fun η => centered d s η j - centered d s η i)
+      (𝓝[≠] (0 : ℂ)) (𝓝 (d j - d i)) := by
+  simp_rw [center_difference]
+  simpa only [zero_mul,add_zero] using
+    (tendsto_const_nhds (x := d j-d i)).add
+      (punctured_tendsto.mul (tendsto_const_nhds (x := s j-s i)))
+
+theorem valid_centers :
+    ∀ᶠ η in 𝓝[≠] (0 : ℂ), ∀ q : J, p.mid q = p.eval q ∨
+      centered d s η (p.mid q) ≠ centered d s η (p.eval q) := by
+  refine eventually_all.mpr fun q => ?_
+  rcases p.slope q with h | h
+  · exact Eventually.of_forall fun _ => .inl h
+  by_cases hd : d (p.mid q) = d (p.eval q)
+  · refine punctured_ne_zero.mono fun η hη => .inr (sub_ne_zero.mp ?_)
+    rw [center_difference,hd,sub_self,zero_add]
+    exact mul_ne_zero hη (sub_ne_zero.mpr h)
+  exact ((change_limit s d (p.eval q) (p.mid q)).eventually_ne (sub_ne_zero.mpr hd)).mono
+    fun _ ht => .inr (sub_ne_zero.mp ht)
+
+open Classical in
+def innerDrift (i j : Fin r) : Ambient a b c :=
+  if d j = d i then drift y z s V i j else 0
+
+theorem drift_limit (i j : Fin r) :
+    Tendsto (fun η => drift y z (centered d s η) (η • V) i j)
+      (𝓝[≠] (0 : ℂ)) (𝓝 (innerDrift y z s V d i j)) := by
+  classical
+  by_cases hd : d j = d i
+  · refine tendsto_const_nhds.congr' (punctured_ne_zero.mono fun η hη => ?_)
+    simp only [innerDrift,if_true,drift,center_difference,hd,sub_self,zero_add,
+      Pi.smul_apply,← smul_sub,box_smul,mul_inv_rev,mul_smul,inv_smul_smul₀ hη]
+  simp only [innerDrift,if_neg hd,drift,Pi.smul_apply,← smul_sub,box_smul]
+  have hl := ((change_limit s d i j).inv₀ (sub_ne_zero.mpr hd)).smul
+    (punctured_tendsto.smul (tendsto_const_nhds (x := box (V j-V i) (y j) (z i))))
+  simpa only [zero_smul,smul_zero] using hl
+
+def innerMap (p : Plan J x f s) : (J → ℂ) →ₗ[ℂ] Ambient a b c :=
+  rowMap fun q => innerDrift y z s V d (p.eval q) (p.mid q)
+
+def separated : Submodule ℂ (Ambient a b c) :=
+  limitRows fun η => transfer x y z f (centered d s η) (η • V)
+
+theorem front_separated : front x y z f s p ≤ separated x y z f s V d := by
+  intro w hw
+  refine ⟨fun _ => w,tendsto_const_nhds,?_⟩
+  refine (valid_centers x f s p d).mono fun η hη => ?_
+  let p' : Plan J x f (centered d s η) := ⟨p.eval,p.mid,p.owner,p.dest,hη⟩
+  exact front_le x y z f _ (η • V) p' hw
+
+theorem charge_separated (u : J → ℂ) (hu : u ∈ charges x y z f s p) :
+    innerMap x y z f s V d p u ∈ separated x y z f s V d := by
+  refine ⟨fun η => ∑ q, u q • drift y z (centered d s η) (η • V) (p.eval q) (p.mid q),?_,?_⟩
+  · change Tendsto _ _ (𝓝 (∑ q, u q • innerDrift y z s V d (p.eval q) (p.mid q)))
+    exact tendsto_finsetSum _ fun q _ => (drift_limit y z s V d _ _).const_smul (u q)
+  refine (valid_centers x f s p d).mono fun η hη => ?_
+  let p' : Plan J x f (centered d s η) := ⟨p.eval,p.mid,p.owner,p.dest,hη⟩
+  exact overflow x y z f _ (η • V) p' u hu
+
+def packed (p : Plan J x f s) : Submodule ℂ (Ambient a b c) :=
+  front x y z f s p ⊔ (charges x y z f s p).map (innerMap x y z f s V d p)
+
+theorem packed_le : packed x y z f s V d p ≤ separated x y z f s V d := by
+  refine sup_le (front_separated x y z f s V p d) ?_
+  rintro _ ⟨u,hu,rfl⟩
+  exact charge_separated x y z f s V p d u hu
+
+theorem grid_of_packed (h : packed x y z f s V d p = ⊤) : GridSpan a b c r := by
+  have ht : separated x y z f s V d = ⊤ := top_unique (h ▸ packed_le x y z f s V p d)
+  obtain ⟨η,_,hη⟩ := exists_top ht
+  obtain ⟨θ,_,hθ⟩ := exists_top hη
+  obtain ⟨δ,_,hδ⟩ := exists_top hθ
+  exact grid_of_complex (complex_of_top _ y z hδ)
+
+end
+
+#print axioms drift_limit
+#print axioms charge_separated
+#print axioms grid_of_packed
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketDifference.lean
+
+モジュール: `PacketDifference`。復元先: `src/PacketDifference.lean`。SHA-256: `8fcf0bcd593acc201a65a14d658a4837745fbac00816b83f28f3a0d31fac8be7`。
+
+```lean
+import PacketSeparate
+
+/-!
+# Plain core divided differences
+
+Use xₕ=ρʰ, slope −1/xₕ and velocity xₕ times the assigned color vector.
+This absorbs the common signed power of ρ in SPLIT_LADDER §2 into the
+row normalization. The leading term comes from the smaller label.
+The identities hold for any complex vector of contributions, so the
+same normalization acts on all receiver components at once.
+-/
+namespace RectangularH3.Packet
+
+open Filter Topology
+
+noncomputable section
+
+variable {I : Type*}
+
+def slopeAt (j : ℕ) (ρ : ℂ) := -(ρ^j)⁻¹
+
+def normalized (v t : ℕ) (ρ : ℂ) : ℂ := (ρ^v * ρ^t)⁻¹
+
+def divided (v j : ℕ) (E G : I → ℂ) (ρ : ℂ) : I → ℂ :=
+  (slopeAt j ρ - slopeAt v ρ)⁻¹ • (ρ^j • G - ρ^v • E)
+
+def secant (v j : ℕ) (E G : I → ℂ) (ρ : ℂ) : I → ℂ :=
+  (ρ^j - ρ^v)⁻¹ • (ρ^j • G - ρ^v • E)
+
+theorem norm_identity (v j : ℕ) (E G : I → ℂ) (ρ : ℂ) (h : ρ ≠ 0) :
+    normalized v j ρ • divided v j E G ρ = secant v j E G ρ := by
+  have h₁ := pow_ne_zero v h
+  have h₂ := pow_ne_zero j h
+  have hs : (slopeAt j ρ - slopeAt v ρ) * (ρ^v * ρ^j) = ρ^j - ρ^v := by
+    rw [slopeAt,slopeAt,neg_sub_neg,sub_mul,← mul_assoc,inv_mul_cancel₀ h₁,one_mul,
+      mul_comm (ρ^v),← mul_assoc,inv_mul_cancel₀ h₂,one_mul]
+  rw [normalized,divided,smul_smul,← mul_inv_rev,hs]
+  rfl
+
+theorem secant_swap (v j : ℕ) (E G : I → ℂ) (ρ : ℂ) :
+    secant v j E G ρ = secant j v G E ρ := by
+  unfold secant
+  rw [← neg_sub (ρ^v) (ρ^j),← neg_sub (ρ^v • E) (ρ^j • G),inv_neg,neg_smul,smul_neg,neg_neg]
+
+theorem vanish_pow {a b : ℕ} (h : a < b) :
+    Tendsto (fun ρ : ℂ => ρ^(b-a)) (𝓝[≠] 0) (𝓝 0) := by
+  simpa only [zero_pow (Nat.sub_ne_zero_of_lt h)] using punctured_tendsto.pow (b-a)
+
+theorem power_separated {a b : ℕ} (h : a < b) :
+    ∀ᶠ ρ in 𝓝[≠] (0 : ℂ), ρ^a ≠ ρ^b := by
+  refine (punctured_ne_zero.and ((vanish_pow h).eventually_ne zero_ne_one)).mono
+    fun ρ hρ he => ?_
+  apply hρ.2
+  apply mul_left_cancel₀ (pow_ne_zero a hρ.1)
+  rw [← pow_add,Nat.add_sub_of_le h.le,mul_one,he]
+
+theorem slope_separated {a b : ℕ} (h : a ≠ b) :
+    ∀ᶠ ρ in 𝓝[≠] (0 : ℂ), slopeAt a ρ ≠ slopeAt b ρ := by
+  have hp : ∀ᶠ ρ in 𝓝[≠] (0 : ℂ), ρ^a ≠ ρ^b := by
+    rcases lt_or_gt_of_ne h with hab | hab
+    · exact power_separated hab
+    exact (power_separated hab).mono fun _ he => Ne.symm he
+  exact hp.mono fun _ he h' => he (inv_injective (neg_injective h'))
+
+theorem secant_left {v j : ℕ} (h : v < j) (E G : I → ℂ) :
+    Tendsto (secant v j E G) (𝓝[≠] 0) (𝓝 E) := by
+  have ht := (((vanish_pow h).sub (tendsto_const_nhds (x := (1 : ℂ)))).inv₀
+    (by simp)).smul (((vanish_pow h).smul (tendsto_const_nhds (x := G))).sub
+      (tendsto_const_nhds (x := E)))
+  simp only [zero_sub,inv_neg,inv_one,zero_smul,neg_smul,one_smul,neg_neg] at ht
+  refine ht.congr' (punctured_ne_zero.mono fun ρ hρ => ?_)
+  have he : ρ^j = ρ^v * ρ^(j-v) := by rw [← pow_add,Nat.add_sub_of_le h.le]
+  unfold secant
+  rw [he,← mul_sub_one, mul_inv_rev,mul_smul,mul_smul,← smul_sub,
+    inv_smul_smul₀ (pow_ne_zero v hρ)]
+
+theorem norm_limit {v j : ℕ} (h : v ≠ j) (E G : I → ℂ) :
+    Tendsto (fun ρ => normalized v j ρ • divided v j E G ρ) (𝓝[≠] 0)
+      (𝓝 (if v < j then E else G)) := by
+  have hsec : Tendsto (secant v j E G) (𝓝[≠] 0) (𝓝 (if v < j then E else G)) := by
+    rcases lt_or_gt_of_ne h with h | h
+    · rw [if_pos h]
+      exact secant_left h E G
+    rw [if_neg h.not_gt]
+    exact (secant_left h G E).congr' (Eventually.of_forall fun ρ => secant_swap j v G E ρ)
+  exact hsec.congr' (punctured_ne_zero.mono fun ρ hρ => (norm_identity v j E G ρ hρ).symm)
+
+theorem later_zero {v j t : ℕ} (ht : t < j) (hv : v ≠ j) (E G : I → ℂ) :
+    Tendsto (fun ρ => normalized v t ρ • divided v j E G ρ) (𝓝[≠] 0)
+      (𝓝 (0 : I → ℂ)) := by
+  have hh := (vanish_pow ht).smul (norm_limit hv E G)
+  rw [zero_smul] at hh
+  refine hh.congr' (punctured_ne_zero.mono fun ρ hρ => ?_)
+  have he : ρ^j = ρ^t * ρ^(j-t) := by rw [← pow_add,Nat.add_sub_of_le ht.le]
+  rw [smul_smul,normalized,he,← mul_assoc,mul_inv_rev,
+    ← mul_assoc,mul_inv_cancel₀ (pow_ne_zero _ hρ),one_mul]
+  rfl
+
+end
+
+#print axioms norm_identity
+#print axioms norm_limit
+#print axioms later_zero
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave2/Additions/PacketCharges.lean
+
+モジュール: `PacketCharges`。復元先: `src/PacketCharges.lean`。SHA-256: `ad7a946a3bd1e2d3e78291fef1dcc1799a905717424737021a7d6a37ed747771`。
+
+```lean
+import PacketTarget
+
+/-!
+# Ordinary lifts of charged coefficients (PACKETS31 §1)
+
+The relation is witnessed in actual tangent rows, without postulating a
+choice of complement or using an equality of integer budgets.
+-/
+namespace RectangularH3.Packet
+
+noncomputable section
+
+variable {a b c r : ℕ} {J : Type*} [Fintype J]
+variable (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (s : Fin r → ℂ) (p : Plan J x f s)
+
+def middleBox (v : Coords a) (w : Coords c) : Coords b →ₗ[ℂ] Ambient a b c where
+  toFun m := box v m w
+  map_add' := by
+    intro m n
+    funext k
+    simp only [box,Pi.add_apply,add_mul,mul_add]
+  map_smul' := by
+    intro t m
+    funext k
+    simp only [box,Pi.smul_apply,RingHom.id_apply,smul_eq_mul]
+    ring
+
+def ownerSpan (v : Coords a) : Submodule ℂ (Coords b) :=
+  Submodule.span ℂ {m | ∃ i, x i = v ∧ m = y i}
+
+theorem owner_rows (v : Coords a) (w : Coords c) :
+    ownerSpan x y v ≤ (tangentRows x y z).comap (middleBox v w) := by
+  refine Submodule.span_le.mpr ?_
+  rintro _ ⟨i,rfl,rfl⟩
+  exact last_mem x y z i w
+
+/-- A fixed-evaluation kernel vector gives a genuine ordinary relation. -/
+theorem kernel_charge (i : Fin r) (u : J → ℂ)
+    (hs : ∀ q, u q ≠ 0 → p.eval q = i)
+    (hw : (∑ q, u q • y (p.mid q)) ∈ ownerSpan x y (f i)) :
+    u ∈ charges x y z f s p := by
+  have hh := owner_rows x y z (f i) (z i) hw
+  rw [Submodule.mem_comap,map_sum] at hh
+  change (∑ q, u q • pivot y z f (p.eval q) (p.mid q)) ∈ tangentRows x y z
+  convert hh using 1
+  refine Finset.sum_congr rfl fun q _ => ?_
+  rw [map_smul]
+  by_cases h : u q = 0
+  · simp [h]
+  rw [hs q h]
+  rfl
+
+/-- An exterior ordinary label supplies the individual pivot modulo
+the full recipient's own middle span. -/
+theorem exterior_row (i j α : Fin r) (hz : z α = z i)
+    (hy : y j - y α ∈ ownerSpan x y (f i)) :
+    pivot y z f i j ∈ tangentRows x y z := by
+  have h := owner_rows x y z (f i) (z i) hy
+  rw [Submodule.mem_comap,map_sub] at h
+  have hα := first_mem x y z α (f i)
+  rw [hz] at hα
+  exact (tangentRows x y z).sub_mem_iff_left hα |>.mp h
+
+theorem unit_charge [DecidableEq J] (q : J) (α : Fin r)
+    (hz : z α = z (p.eval q))
+    (hy : y (p.mid q) - y α ∈ ownerSpan x y (f (p.eval q))) :
+    (fun j => if q = j then (1 : ℂ) else 0) ∈ charges x y z f s p := by
+  change (∑ j, (if q = j then (1 : ℂ) else 0) •
+    pivot y z f (p.eval j) (p.mid j)) ∈ tangentRows x y z
+  simpa [ite_smul] using exterior_row x y z f (p.eval q) (p.mid q) α hz hy
+
+/-- Omit the coordinates in D. Kernel lifts on D plus ordinary lifts
+of all remaining coordinate vectors span the full coefficient space,
+before applying any joint receiving map. -/
+theorem coefficient_cover [DecidableEq J] (U : Submodule ℂ (J → ℂ)) (D : Set J)
+    (hker : ∀ v : J → ℂ, ∃ u ∈ U, ∀ i ∈ D, u i = v i)
+    (hext : ∀ j ∉ D, (fun i => if j = i then (1 : ℂ) else 0) ∈ U) :
+    U = ⊤ := by
+  classical
+  apply top_unique
+  intro v _
+  obtain ⟨u,hu,he⟩ := hker v
+  have hd : (∑ j, (v j - u j) • (fun i => if j = i then (1 : ℂ) else 0)) ∈ U := by
+    refine U.sum_mem fun j _ => ?_
+    by_cases h : j ∈ D
+    · rw [he j h,sub_self,zero_smul]
+      exact U.zero_mem
+    exact U.smul_mem _ (hext j h)
+  have hsub : v-u ∈ U := by
+    convert hd using 1
+    funext i
+    simp [Finset.sum_apply]
+  exact (U.sub_mem_iff_left hu).mp hsub
+
+end
+
+#print axioms kernel_charge
+#print axioms unit_charge
+#print axioms coefficient_cover
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketCore.lean
+
+モジュール: `PacketCore`。復元先: `src/PacketCore.lean`。SHA-256: `037d9e09fc5bc78dd018dde08502c258352d459c31b9a02c257af9f09ce9a56d`。
+
+```lean
+import PacketDifference
+import PacketCharges
+
+/-!
+# Actual plain core rows in a common four-stage limit
+
+The normalization is allowed to depend on the requested row. All rows
+use exactly one family of tangent subspaces, with common ρ, η, θ, δ.
+Neither a private choice of labels per slot nor a derivative surrogate
+is used. A pivot sum in the actual ordinary space suffices.
+-/
+namespace RectangularH3.Packet
+
+open Filter Topology
+
+noncomputable section
+
+variable {a b c r : ℕ} {J : Type*} [Fintype J]
+variable (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (d : Fin r → ℂ) (h : Fin r → ℕ) (E : ListOf r a)
+
+def coreSlope (ρ : ℂ) : Fin r → ℂ := fun i => slopeAt (h i) ρ
+def coreVel (ρ : ℂ) : ListOf r a := fun i => ρ^(h i) • E i
+
+def coreSpace : Submodule ℂ (Ambient a b c) :=
+  limitRows fun ρ => separated x y z f (coreSlope h ρ) (coreVel h E ρ) d
+
+def output (i j : Fin r) : Ambient a b c :=
+  box (if h i < h j then E i else E j) (y j) (z i)
+
+theorem actual_inner (i j : Fin r) (hd : d j = d i) (ρ : ℂ) :
+    innerDrift y z (coreSlope h ρ) (coreVel h E ρ) d i j =
+      divided (h i) (h j) (box (E i) (y j) (z i)) (box (E j) (y j) (z i)) ρ := by
+  rw [innerDrift,if_pos hd,drift,box_sub,coreVel,coreVel,box_smul,box_smul]
+  rfl
+
+theorem actual_leader (i j : Fin r) (hd : d j = d i) (hv : h i ≠ h j) :
+    Tendsto (fun ρ => normalized (h i) (h j) ρ •
+      innerDrift y z (coreSlope h ρ) (coreVel h E ρ) d i j)
+      (𝓝[≠] 0) (𝓝 (output y z h E i j)) := by
+  simp_rw [actual_inner y z d h E i j hd]
+  unfold output
+  rw [apply_ite (fun X => box X (y j) (z i))]
+  exact norm_limit hv _ _
+
+theorem actual_later (i j : Fin r) (t : ℕ) (hv : h i ≠ h j)
+    (w : ℂ) (hw : w ≠ 0 → d j = d i → t < h j) :
+    Tendsto (fun ρ => normalized (h i) t ρ •
+      w • innerDrift y z (coreSlope h ρ) (coreVel h E ρ) d i j)
+      (𝓝[≠] 0) (𝓝 0) := by
+  classical
+  by_cases hn : w = 0
+  · simp only [hn,zero_smul,smul_zero]
+    exact tendsto_const_nhds
+  by_cases hd : d j = d i
+  · simp_rw [actual_inner y z d h E i j hd,smul_comm (normalized _ _ _) w]
+    have hl := (later_zero (hw hn hd) hv
+      (box (E i) (y j) (z i)) (box (E j) (y j) (z i))).const_smul w
+    simpa only [smul_zero] using hl
+  simp only [innerDrift,if_neg hd,smul_zero]
+  exact tendsto_const_nhds
+
+theorem usable_slopes (hh : Function.Injective h) (i j : J → Fin r) :
+    ∀ᶠ ρ in 𝓝[≠] (0 : ℂ), ∀ q, j q = i q ∨ coreSlope h ρ (j q) ≠ coreSlope h ρ (i q) := by
+  refine eventually_all.mpr fun q => ?_
+  by_cases he : j q = i q
+  · exact Eventually.of_forall fun _ => .inl he
+  exact (slope_separated (hh.ne he)).mono fun _ ht => .inr ht
+
+/-- The entire original front persists through core specialization. -/
+theorem front_core (hh : Function.Injective h) (s : Fin r → ℂ) (p : Plan J x f s) :
+    front x y z f s p ≤ coreSpace x y z f d h E := by
+  intro w hw
+  refine ⟨fun _ => w,tendsto_const_nhds,?_⟩
+  refine (usable_slopes h hh p.eval p.mid).mono fun ρ hs => ?_
+  let p' : Plan J x f (coreSlope h ρ) := ⟨p.eval,p.mid,p.owner,p.dest,hs⟩
+  exact front_separated x y z f _ (coreVel h E ρ) p' d hw
+
+/-- A leading crossed product is present if all earlier terms except
+the evaluation and other packet centers vanish in one actual charge. -/
+theorem extract_crossed (hh : Function.Injective h) (i : Fin r) (j : J → Fin r)
+    (ho : ∀ l, x (j l) = x i) (hf : ∀ l, f (j l) = f i)
+    (w : J → ℂ)
+    (hw : (∑ l, w l • pivot y z f i (j l)) ∈ tangentRows x y z)
+    (q : J) (hq : j q ≠ i) (hd : d (j q) = d i) (hwq : w q = 1)
+    (hz : ∀ l, l ≠ q → j l ≠ i → w l ≠ 0 → d (j l) = d i → h (j q) < h (j l)) :
+    output y z h E i (j q) ∈ coreSpace x y z f d h E := by
+  classical
+  let t := h (j q)
+  let sec := fun (l : J) (ρ : ℂ) => normalized (h i) t ρ • w l •
+    innerDrift y z (coreSlope h ρ) (coreVel h E ρ) d i (j l)
+  let goal := fun l => if l = q then output y z h E i (j q) else 0
+  have hl (l : J) : Tendsto (sec l) (𝓝[≠] 0) (𝓝 (goal l)) := by
+    by_cases he : l = q
+    · subst l
+      simp only [sec,goal,if_true,hwq,one_smul]
+      exact actual_leader y z d h E i _ hd (hh.ne (Ne.symm hq))
+    rw [show goal l = 0 from if_neg he]
+    by_cases hj : j l = i
+    · simp only [sec,hj,innerDrift,if_true,drift,sub_self,inv_zero,zero_smul,smul_zero]
+      exact tendsto_const_nhds
+    exact actual_later y z d h E i _ _ (hh.ne (Ne.symm hj)) _ (hz l he hj)
+  have hs : Tendsto (fun ρ => ∑ l, sec l ρ) (𝓝[≠] 0) (𝓝 (∑ l, goal l)) :=
+    tendsto_finsetSum _ fun l _ => hl l
+  have he : (∑ l, goal l) = output y z h E i (j q) := by simp [goal]
+  rw [he] at hs
+  refine ⟨_,hs,?_⟩
+  refine (usable_slopes h hh (fun _ => i) j).mono fun ρ hu => ?_
+  let p : Plan J x f (coreSlope h ρ) := ⟨fun _ => i,j,ho,hf,hu⟩
+  have hp := charge_separated x y z f _ (coreVel h E ρ) p d w hw
+  have hp' := (separated x y z f (coreSlope h ρ) (coreVel h E ρ) d).smul_mem
+    (normalized (h i) t ρ) hp
+  unfold sec
+  rw [← Finset.smul_sum]
+  exact hp'
+
+theorem grid_of_core (ht : coreSpace x y z f d h E = ⊤) : GridSpan a b c r := by
+  obtain ⟨ρ,_,hρ⟩ := exists_top ht
+  obtain ⟨η,_,hη⟩ := exists_top hρ
+  obtain ⟨θ,_,hθ⟩ := exists_top hη
+  obtain ⟨δ,_,hδ⟩ := exists_top hθ
+  exact grid_of_complex (complex_of_top _ y z hδ)
+
+end
+
+#print axioms actual_leader
+#print axioms extract_crossed
+#print axioms grid_of_core
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave2/PacketCharts.lean
+
+モジュール: `PacketCharts`。復元先: `src/PacketCharts.lean`。SHA-256: `419883545a6b517a98ccff70b5d122dd2218c5b64f332ca2094d1e96e468a3d0`。
+
+```lean
+import GridBase
+
+/-!
+# Simultaneous nonempty polynomial rank charts
+
+This formalizes the intersection step for genuine witnesses on the SAME
+raw parameter space. The local specializations proving that each rank
+test succeeds need not agree; the resulting specialization does.
+-/
+
+namespace RectangularH3.Packet
+
+open MvPolynomial
+
+variable {σ : Type*}
+
+/-- A predicate holding on a demonstrably nonempty principal open. -/
+def Chart (A : (σ → ℂ) → Prop) : Prop :=
+  ∃ P : MvPolynomial σ ℂ, P ≠ 0 ∧ ∀ x, eval x P ≠ 0 → A x
+
+theorem Chart.ex {A : (σ → ℂ) → Prop} (h : Chart A) : ∃ x, A x := by
+  obtain ⟨P,hP,hA⟩ := h
+  obtain ⟨x,hx⟩ := ResearchVerification.Friedland.BoundedGrid.Grid.nonvanishing
+    P P.totalDegree hP le_rfl
+  exact ⟨_,hA _ hx⟩
+
+theorem Chart.mono {A B : (σ → ℂ) → Prop} (h : Chart A) (hab : ∀ x, A x → B x) :
+    Chart B := by
+  obtain ⟨P,hP,hA⟩ := h
+  exact ⟨P,hP,fun x hx => hab x (hA _ hx)⟩
+
+theorem Chart.pair {A B : (σ → ℂ) → Prop} (ha : Chart A) (hb : Chart B) :
+    Chart (fun x => A x ∧ B x) := by
+  obtain ⟨P,hP,hA⟩ := ha
+  obtain ⟨Q,hQ,hB⟩ := hb
+  refine ⟨P*Q,mul_ne_zero hP hQ,fun x hx => ?_⟩
+  rw [map_mul, mul_ne_zero_iff] at hx
+  exact ⟨hA x hx.1,hB x hx.2⟩
+
+/-- Finite open conditions established at different sets of coordinates
+can be imposed on a common list without a genericity axiom. -/
+theorem Chart.all {ι : Type*} [Fintype ι] {A : ι → (σ → ℂ) → Prop}
+    (h : ∀ i, Chart (A i)) : Chart (fun x => ∀ i, A i x) := by
+  classical
+  unfold Chart at h
+  choose P hP hA using h
+  refine ⟨∏ i, P i, Finset.prod_ne_zero_iff.mpr fun i _ => hP i, fun x hx i => ?_⟩
+  rw [map_prod, Finset.prod_ne_zero_iff] at hx
+  exact hA i x (hx i (Finset.mem_univ i))
+
+/-- A rectangular polynomial matrix of arbitrary degree has full-rank
+locus containing a principal open whenever there is one witness. -/
+theorem chart_surjective {I J : Type*} [Fintype I] [Fintype J]
+    (M : Matrix I J (MvPolynomial σ ℂ)) (x₀ : σ → ℂ)
+    (h₀ : Function.Surjective (M.map (eval x₀)).mulVec) :
+    Chart (fun x => Function.Surjective (M.map (eval x)).mulVec) := by
+  classical
+  obtain ⟨B,hB⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp h₀
+  let L := M * B.map (C : ℂ →+* MvPolynomial σ ℂ)
+  have hs (x : σ → ℂ) : eval x L.det = (M.map (eval x)*B).det := by
+    have hb : (B.map (C : ℂ →+* MvPolynomial σ ℂ)).map (eval x)=B := by
+      ext i j
+      simp [Matrix.map_apply]
+    rw [RingHom.map_det,RingHom.mapMatrix_apply,show L = _ from rfl,Matrix.map_mul,hb]
+  have h₁ : eval x₀ L.det = 1 := by rw [hs,hB,Matrix.det_one]
+  have hn : L.det ≠ 0 := by intro h; rw [h,map_zero] at h₁; exact zero_ne_one h₁
+  refine ⟨L.det,hn,fun x hx => ?_⟩
+  rw [hs] at hx
+  have hsur : Function.Surjective (M.map (eval x)*B).mulVec :=
+    Matrix.mulVec_surjective_iff_isUnit.mpr
+      ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hx))
+  intro y
+  obtain ⟨u,hu⟩ := hsur y
+  exact ⟨B.mulVec u,(Matrix.mulVec_mulVec _ _ _).trans hu⟩
+
+/-- Fully heterogeneous simultaneous rank test. Each receiving slot can
+use a different number of source and target coordinates. -/
+theorem simultaneous_ranks {ι : Type*} [Fintype ι] {I J : ι → Type*}
+    [∀ i, Fintype (I i)] [∀ i, Fintype (J i)]
+    (M : ∀ i, Matrix (I i) (J i) (MvPolynomial σ ℂ))
+    (h : ∀ i, ∃ x : σ → ℂ, Function.Surjective ((M i).map (eval x)).mulVec) :
+    ∃ x : σ → ℂ, ∀ i, Function.Surjective ((M i).map (eval x)).mulVec := by
+  refine Chart.ex (Chart.all ?_)
+  intro i
+  obtain ⟨x,hx⟩ := h i
+  exact chart_surjective (M i) x hx
+
+#print axioms Chart.all
+#print axioms chart_surjective
+#print axioms simultaneous_ranks
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave2/Additions/PacketSlots.lean
+
+モジュール: `PacketSlots`。復元先: `src/PacketSlots.lean`。SHA-256: `0ff603f476b2cb3c6ccae0cc9eed529b1b0eba8654789cd212acec1642afb6ca`。
+
+```lean
+import PacketCharts
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+/-!
+# Reverse cyclic conditioning: the donor step (SPLIT_LADDER §4)
+
+The previous rows in each slot are fixed. The donor coefficient lists
+may have different widths and overlap from slot to slot. If every list
+is independent before receiving projection and every slot has capacity,
+one middle matrix simultaneously preserves row independence in all slots.
+This is an existence theorem, not a conditional test for joint rank.
+-/
+namespace RectangularH3.Packet
+
+open Matrix MvPolynomial
+
+noncomputable section
+
+variable {k m p n : ℕ}
+
+def stackRows {R : Type*} (B : Matrix (Fin p) (Fin k) R) (D : Matrix (Fin n) (Fin k) R) :
+    Matrix (Fin p ⊕ Fin n) (Fin k) R := Matrix.of (Sum.elim B D)
+
+theorem stackRows_mulVec (B : Matrix (Fin p) (Fin k) ℂ) (D : Matrix (Fin n) (Fin k) ℂ)
+    (x : Fin k → ℂ) : (stackRows B D).mulVec x = Sum.elim (B.mulVec x) (D.mulVec x) := by
+  funext i
+  cases i <;> rfl
+
+/-- Choose n independent restrictions to the previously unused directions. -/
+theorem fresh_rows (B : Matrix (Fin p) (Fin k) ℂ)
+    (hb : Function.Surjective B.mulVec) (hw : p + n ≤ k) :
+    ∃ D : Matrix (Fin n) (Fin k) ℂ, Function.Surjective (stackRows B D).mulVec := by
+  let F := B.toLin'
+  have hf : Function.Surjective F := hb
+  have he := LinearMap.finrank_range_add_finrank_ker F
+  rw [LinearMap.range_eq_top.mpr hf,finrank_top,Module.finrank_pi,Module.finrank_pi,
+    Fintype.card_fin,Fintype.card_fin] at he
+  have hn : n ≤ Module.finrank ℂ (LinearMap.ker F) := by omega
+  let K := LinearMap.ker F
+  let e := (Module.finBasis ℂ K).equivFun
+  obtain ⟨L,hL⟩ := LinearMap.exists_leftInverse_of_injective K.subtype
+    (LinearMap.ker_eq_bot.mpr K.subtype_injective)
+  let D : (Fin k → ℂ) →ₗ[ℂ] (Fin n → ℂ) :=
+    { toFun := fun v i => e (L v) (Fin.castLE hn i)
+      map_add' := by intro u v; simp [map_add]; rfl
+      map_smul' := by intro t v; simp [map_smul]; rfl }
+  have hd : ∀ z : Fin n → ℂ, ∃ v, B.mulVec v = 0 ∧ D v = z := by
+    intro z
+    obtain ⟨w,hw'⟩ := (Fin.castLE_injective hn).surjective_comp_right z
+    let v := e.symm w
+    refine ⟨K.subtype v, v.property, ?_⟩
+    have hLv : L (K.subtype v) = v := LinearMap.congr_fun hL v
+    change (fun i => e (L (K.subtype v)) (Fin.castLE hn i)) = z
+    rw [hLv,show e v = w from e.apply_symm_apply w]
+    exact hw'
+  refine ⟨LinearMap.toMatrix' D,?_⟩
+  intro z
+  obtain ⟨u,hu⟩ := hb (fun i => z (.inl i))
+  obtain ⟨v,hv,hdv⟩ := hd ((fun i => z (.inr i)) - D u)
+  refine ⟨u+v,?_⟩
+  rw [stackRows_mulVec,mulVec_add,hu,hv,add_zero,← Matrix.toLin'_apply,
+    Matrix.toLin'_toMatrix',map_add,hdv,add_sub_cancel]
+  funext i
+  cases i <;> rfl
+
+theorem slot_witness (B : Matrix (Fin p) (Fin k) ℂ)
+    (A : Matrix (Fin n) (Fin m) ℂ)
+    (hb : Function.Surjective B.mulVec) (ha : Function.Surjective A.mulVec)
+    (hw : p + n ≤ k) :
+    ∃ Y : Matrix (Fin m) (Fin k) ℂ, Function.Surjective (stackRows B (A * Y)).mulVec := by
+  obtain ⟨D,hD⟩ := fresh_rows B hb hw
+  obtain ⟨T,hT⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp ha
+  exact ⟨T*D,by rw [← Matrix.mul_assoc,hT,Matrix.one_mul]; exact hD⟩
+
+abbrev SlotsVar (m k : ℕ) := Fin m × Fin k
+def middleMatrix (y : SlotsVar m k → ℂ) : Matrix (Fin m) (Fin k) ℂ :=
+  Matrix.of (fun i j => y (i,j))
+
+theorem slot_chart (B : Matrix (Fin p) (Fin k) ℂ)
+    (A : Matrix (Fin n) (Fin m) ℂ)
+    (hb : Function.Surjective B.mulVec) (ha : Function.Surjective A.mulVec)
+    (hw : p + n ≤ k) :
+    Chart (fun y => Function.Surjective (stackRows B (A * middleMatrix y)).mulVec) := by
+  let Y : Matrix (Fin m) (Fin k) (MvPolynomial (SlotsVar m k) ℂ) :=
+    Matrix.of (fun i j => X (i,j))
+  let M := stackRows (B.map (C : ℂ →+* MvPolynomial (SlotsVar m k) ℂ)) (A.map C * Y)
+  have hM (y : SlotsVar m k → ℂ) :
+      M.map (eval y) = stackRows B (A * middleMatrix y) := by
+    have hA : (A.map (C : ℂ →+* MvPolynomial (SlotsVar m k) ℂ)).map (eval y) = A := by
+      ext; simp
+    have hY : Y.map (eval y) = middleMatrix y := by
+      ext; simp [Y,middleMatrix]
+    ext (i|i) j
+    · change eval y (C (B i j)) = B i j
+      rw [eval_C]
+    change ((A.map C * Y).map (eval y)) i j = _
+    rw [Matrix.map_mul,hA,hY]
+    rfl
+  obtain ⟨Z,hZ⟩ := slot_witness B A hb ha hw
+  let y₀ : SlotsVar m k → ℂ := fun ij => Z ij.1 ij.2
+  have h₀ : Function.Surjective (M.map (eval y₀)).mulVec := by rw [hM]; exact hZ
+  exact (chart_surjective M y₀ h₀).mono fun y hy => by rwa [hM] at hy
+
+theorem simultaneous_slots {ι : Type*} [Fintype ι] {p n : ι → ℕ}
+    (B : ∀ i, Matrix (Fin (p i)) (Fin k) ℂ) (A : ∀ i, Matrix (Fin (n i)) (Fin m) ℂ)
+    (hb : ∀ i, Function.Surjective (B i).mulVec)
+    (ha : ∀ i, Function.Surjective (A i).mulVec)
+    (hw : ∀ i, p i + n i ≤ k) :
+    ∃ Y : Matrix (Fin m) (Fin k) ℂ, ∀ i, Function.Surjective
+      (stackRows (B i) (A i * Y)).mulVec := by
+  have h : Chart (fun y : SlotsVar m k → ℂ => ∀ i,
+      Function.Surjective (stackRows (B i) (A i * middleMatrix y)).mulVec) :=
+    Chart.all fun i => slot_chart (B i) (A i) (hb i) (ha i) (hw i)
+  obtain ⟨y,hy⟩ := h.ex
+  exact ⟨middleMatrix y,hy⟩
+
+end
+
+#print axioms fresh_rows
+#print axioms slot_chart
+#print axioms simultaneous_slots
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave2/Additions/PacketCondition.lean
+
+モジュール: `PacketCondition`。復元先: `src/PacketCondition.lean`。SHA-256: `2d073f7dc9ea04d485dfd647ad4846e9a9e8c8c5afab808ce1522c573bdde738`。
+
+```lean
+import PacketSlots
+
+/-! Reverse step with genuine projected columns and unchanged full-map data.
+All matrices use row vectors for labels; Q is the receiving projection. -/
+namespace RectangularH3.Packet
+
+open Matrix
+
+variable {b m s k kf : ℕ}
+
+/-- The same raw matrix can be conditioned on its full-map coordinates
+while all the slots are extended simultaneously. The equation U*F=0
+expresses that the already fixed successor rows are killed by F.
+A left inverse to U*Q means their receiving projections span. -/
+theorem conditioned_slots {ι : Type*} [Fintype ι] {p n : ι → ℕ}
+    (B : ∀ i, Matrix (Fin (p i)) (Fin k) ℂ) (A : ∀ i, Matrix (Fin (n i)) (Fin m) ℂ)
+    (hb : ∀ i, Function.Surjective (B i).mulVec)
+    (ha : ∀ i, Function.Surjective (A i).mulVec)
+    (hw : ∀ i, p i + n i ≤ k)
+    (Y₀ : Matrix (Fin m) (Fin b) ℂ)
+    (U : Matrix (Fin s) (Fin b) ℂ)
+    (F : Matrix (Fin b) (Fin kf) ℂ) (Q : Matrix (Fin b) (Fin k) ℂ)
+    (hf : U * F = 0) (hq : ∃ L : Matrix (Fin k) (Fin s) ℂ, L * (U * Q) = 1) :
+    ∃ Y : Matrix (Fin m) (Fin b) ℂ, Y * F = Y₀ * F ∧
+      ∀ i, Function.Surjective (stackRows (B i) (A i * (Y * Q))).mulVec := by
+  obtain ⟨Z,hZ⟩ := simultaneous_slots B A hb ha hw
+  obtain ⟨L,hL⟩ := hq
+  let Y := Y₀ + (Z - Y₀ * Q) * L * U
+  have hF : Y * F = Y₀ * F := by
+    unfold Y
+    rw [Matrix.add_mul,Matrix.mul_assoc _ U F,hf,Matrix.mul_zero,add_zero]
+  have hQ : Y * Q = Z := by
+    unfold Y
+    rw [Matrix.add_mul,Matrix.mul_assoc _ U Q,Matrix.mul_assoc _ L _,hL,
+      Matrix.mul_one,add_sub_cancel]
+  exact ⟨Y,hF,fun i => by rw [hQ]; exact hZ i⟩
+
+#print axioms conditioned_slots
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave2/Additions/PacketFibre.lean
+
+モジュール: `PacketFibre`。復元先: `src/PacketFibre.lean`。SHA-256: `4b9ceae1ad4935079c080e640194bf698c1603a04d140c47419c459f44cadaae`。
+
+```lean
+import PacketCondition
+import Mathlib.Algebra.MvPolynomial.Monad
+
+/-!
+# Preservation of the successor hypothesis through a donor step
+
+Work in the **actual affine family** Y₀ + H U of the full projection.
+For the current receiver, Q is complementary enough on U that this
+fibre maps onto the full projected matrix space. The raw rank chart is
+nonempty at H = 0. The new receiver rank and successor charts are nonempty
+by surjectivity. Their common point thus has all three properties.
+-/
+namespace RectangularH3.Packet
+
+open Matrix MvPolynomial
+
+noncomputable section
+
+theorem Chart.pull {σ τ : Type*} {A : (σ → ℂ) → Prop} (h : Chart A)
+    (g : σ → MvPolynomial τ ℂ)
+    (f : (τ → ℂ) → (σ → ℂ))
+    (he : ∀ t i, eval t (g i) = f t i)
+    (hs : Function.Surjective f) : Chart (fun t => A (f t)) := by
+  obtain ⟨P,hP,ha⟩ := h
+  have heval (t : τ → ℂ) : eval t (bind₁ g P) = eval (f t) P := by
+    have hv : (fun i => eval t (g i)) = f t := funext (he t)
+    rw [← hv]
+    exact eval₂Hom_bind₁ (RingHom.id ℂ) t g P
+  have hn : bind₁ g P ≠ 0 := by
+    obtain ⟨x,hx⟩ := Chart.ex (A := fun x => eval x P ≠ 0)
+      ⟨P,hP,fun _ hx => hx⟩
+    obtain ⟨t,rfl⟩ := hs x
+    rw [← heval] at hx
+    intro hz
+    exact hx (by rw [hz,map_zero])
+  exact ⟨_,hn,fun t ht => ha _ (by rwa [← heval])⟩
+
+variable {b m s k kf : ℕ}
+
+def farRank (Y : Matrix (Fin m) (Fin k) ℂ) : Prop :=
+  k ≤ m → ∃ L : Matrix (Fin k) (Fin m) ℂ, L * Y = 1
+
+theorem far_chart (m k : ℕ) : Chart (fun y : SlotsVar m k → ℂ => farRank (middleMatrix y)) := by
+  by_cases h : k ≤ m
+  · let T : Matrix (Fin k) (Fin m) (MvPolynomial (SlotsVar m k) ℂ) :=
+      Matrix.of (fun j i => X (i,j))
+    let y₀ : SlotsVar m k → ℂ := fun ij => if Fin.castLE h ij.2 = ij.1 then 1 else 0
+    have ht : Function.Surjective (T.map (eval y₀)).mulVec := by
+      intro v
+      obtain ⟨w,hw⟩ := (Fin.castLE_injective h).surjective_comp_right v
+      refine ⟨w,?_⟩
+      funext i
+      simp [mulVec_apply_eq_sum,T,y₀,ite_mul]
+      exact congrFun hw i
+    refine (chart_surjective T y₀ ht).mono fun y hy _ => ?_
+    apply Matrix.vecMul_surjective_iff_exists_left_inverse.mp
+    have he : (T.map (eval y)) = (middleMatrix y).transpose := by
+      ext; simp [T,middleMatrix]
+    rw [he] at hy
+    simpa only [Function.Surjective,Matrix.mulVec_transpose] using hy
+  exact ⟨1,one_ne_zero,fun _ _ hw => (h hw).elim⟩
+
+abbrev Par (m s : ℕ) := MvPolynomial (SlotsVar m s) ℂ
+
+def freeVars (m s : ℕ) : Matrix (Fin m) (Fin s) (Par m s) :=
+  Matrix.of (fun i j => X (i,j))
+
+def fibre (Y₀ : Matrix (Fin m) (Fin b) ℂ) (U : Matrix (Fin s) (Fin b) ℂ) :
+    Matrix (Fin m) (Fin b) (Par m s) :=
+  Y₀.map C + freeVars m s * U.map C
+
+def atFibre (Y₀ : Matrix (Fin m) (Fin b) ℂ) (U : Matrix (Fin s) (Fin b) ℂ)
+    (t : SlotsVar m s → ℂ) : Matrix (Fin m) (Fin b) ℂ := Y₀ + middleMatrix t * U
+
+theorem eval_fibre (Y₀ : Matrix (Fin m) (Fin b) ℂ) (U : Matrix (Fin s) (Fin b) ℂ)
+    (t : SlotsVar m s → ℂ) :
+    (fibre Y₀ U).map (eval t) = atFibre Y₀ U t := by
+  have hu : (U.map (C : ℂ →+* Par m s)).map (eval t) = U := by ext; simp
+  have hy : (Y₀.map (C : ℂ →+* Par m s)).map (eval t) = Y₀ := by ext; simp
+  have hv : (freeVars m s).map (eval t) = middleMatrix t := by
+    ext; simp [freeVars,middleMatrix]
+  unfold fibre atFibre
+  rw [Matrix.map_add,Matrix.map_mul,hu,hy,hv]
+  exact fun _ _ => map_add _ _ _
+
+theorem raw_chart (Y₀ : Matrix (Fin m) (Fin b) ℂ) (U : Matrix (Fin s) (Fin b) ℂ)
+    (h₀ : Function.Surjective Y₀.mulVec) :
+    Chart (fun t => Function.Surjective (atFibre Y₀ U t).mulVec) := by
+  have hzero : middleMatrix (m := m) (k := s) 0 = 0 := rfl
+  have hw : Function.Surjective ((fibre Y₀ U).map (eval 0)).mulVec := by
+    rw [eval_fibre,atFibre,hzero,Matrix.zero_mul,add_zero]
+    exact h₀
+  exact (chart_surjective (fibre Y₀ U) 0 hw).mono fun t ht => by rwa [eval_fibre] at ht
+
+theorem pull_projected (Y₀ : Matrix (Fin m) (Fin b) ℂ) (U : Matrix (Fin s) (Fin b) ℂ)
+    (Q : Matrix (Fin b) (Fin k) ℂ)
+    (hq : ∃ L : Matrix (Fin k) (Fin s) ℂ, L * (U * Q) = 1)
+    {A : Matrix (Fin m) (Fin k) ℂ → Prop}
+    (h : Chart (fun y : SlotsVar m k → ℂ => A (middleMatrix y))) :
+    Chart (fun t => A (atFibre Y₀ U t * Q)) := by
+  obtain ⟨L,hL⟩ := hq
+  let g : SlotsVar m k → Par m s := fun ij => (fibre Y₀ U * Q.map (C : ℂ →+* Par m s)) ij.1 ij.2
+  let f : (SlotsVar m s → ℂ) → SlotsVar m k → ℂ :=
+    fun t ij => (atFibre Y₀ U t * Q) ij.1 ij.2
+  have he (t : SlotsVar m s → ℂ) (i : SlotsVar m k) : eval t (g i) = f t i := by
+    change ((fibre Y₀ U * Q.map (C : ℂ →+* Par m s)).map (eval t)) i.1 i.2 = _
+    have hv : (Q.map (C : ℂ →+* Par m s)).map (eval t) = Q := by ext; simp
+    rw [Matrix.map_mul,hv,eval_fibre]
+  have hs : Function.Surjective f := by
+    intro y
+    let H := (middleMatrix y - Y₀ * Q) * L
+    let t : SlotsVar m s → ℂ := fun ij => H ij.1 ij.2
+    have hq' : atFibre Y₀ U t * Q = middleMatrix y := by
+      rw [atFibre,show middleMatrix t = H from rfl, Matrix.add_mul, Matrix.mul_assoc _ U Q]
+      unfold H
+      rw [Matrix.mul_assoc _ L _,hL,Matrix.mul_one,add_sub_cancel]
+    refine ⟨t,?_⟩
+    funext i
+    change (atFibre Y₀ U t * Q) i.1 i.2 = _
+    rw [hq']
+    rfl
+  exact h.pull g f he hs
+
+/-- The successor hypothesis is re-created at the current donor whenever
+its size permits. The raw rank condition at Y₀ and every condition on Y₀ F
+survive, not just the prescribed projected slot ranks. -/
+theorem strong_conditioned_slots {ι : Type*} [Fintype ι] {p n : ι → ℕ}
+    (B : ∀ i, Matrix (Fin (p i)) (Fin k) ℂ) (A : ∀ i, Matrix (Fin (n i)) (Fin m) ℂ)
+    (hb : ∀ i, Function.Surjective (B i).mulVec)
+    (ha : ∀ i, Function.Surjective (A i).mulVec)
+    (hw : ∀ i, p i + n i ≤ k)
+    (Y₀ : Matrix (Fin m) (Fin b) ℂ) (h₀ : Function.Surjective Y₀.mulVec)
+    (U : Matrix (Fin s) (Fin b) ℂ)
+    (F : Matrix (Fin b) (Fin kf) ℂ) (Q : Matrix (Fin b) (Fin k) ℂ)
+    (hf : U * F = 0) (hq : ∃ L : Matrix (Fin k) (Fin s) ℂ, L * (U * Q) = 1) :
+    ∃ Y : Matrix (Fin m) (Fin b) ℂ, Y * F = Y₀ * F ∧ Function.Surjective Y.mulVec ∧
+      farRank (Y * Q) ∧
+      ∀ i, Function.Surjective (stackRows (B i) (A i * (Y * Q))).mulVec := by
+  let S := fun Z : Matrix (Fin m) (Fin k) ℂ =>
+    ∀ i, Function.Surjective (stackRows (B i) (A i * Z)).mulVec
+  have hs : Chart (fun y : SlotsVar m k → ℂ => S (middleMatrix y)) :=
+    Chart.all fun i => slot_chart (B i) (A i) (hb i) (ha i) (hw i)
+  have hp := pull_projected Y₀ U Q hq (A := fun Z => farRank Z ∧ S Z) ((far_chart m k).pair hs)
+  obtain ⟨t,hr,hf',hs'⟩ := ((raw_chart Y₀ U h₀).pair hp).ex
+  refine ⟨atFibre Y₀ U t,?_,hr,hf',hs'⟩
+  rw [atFibre,Matrix.add_mul,Matrix.mul_assoc _ U F,hf,Matrix.mul_zero,add_zero]
+
+end
+
+#print axioms strong_conditioned_slots
+#print axioms Chart.pull
+#print axioms far_chart
+#print axioms pull_projected
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketSpark.lean
+
+モジュール: `PacketSpark`。復元先: `src/PacketSpark.lean`。SHA-256: `73dee6e3f1b485b65de7e2283290e57187579fcb6a3e3a48e8b38274d9ccab33`。
+
+```lean
+import PacketFibre
+
+/-!
+# Complementary minors and unrestricted kernel coordinates
+
+A full-map kernel in the packet proof is not a random independent
+subspace. It is the row kernel of the actual YF. The chart below is
+nonempty for every fixed full quotient F. Every choice of omitted
+coordinates then has the required restriction isomorphism.
+-/
+namespace RectangularH3.Packet
+
+open Matrix MvPolynomial
+
+noncomputable section
+
+variable {b m k d : ℕ}
+
+def Spark (Y : Matrix (Fin m) (Fin k) ℂ) : Prop :=
+  ∀ r : Fin k ↪ Fin m, IsUnit (Y.submatrix r id)
+
+theorem spark_chart (m k : ℕ) :
+    Chart (fun y : SlotsVar m k → ℂ => Spark (middleMatrix y)) := by
+  refine Chart.all fun (r : Fin k ↪ Fin m) => ?_
+  let M := (freeVars m k).submatrix r id
+  have hM (y : SlotsVar m k → ℂ) :
+      M.map (eval y) = (middleMatrix y).submatrix r id := by
+    ext; simp [M,freeVars,middleMatrix]
+  let y₀ : SlotsVar m k → ℂ := fun ij => if r ij.2 = ij.1 then 1 else 0
+  have he : M.map (eval y₀) = 1 := by
+    rw [hM]
+    ext i j
+    simp [middleMatrix,y₀,r.injective.eq_iff,Matrix.one_apply,eq_comm]
+  have hs : Function.Surjective (M.map (eval y₀)).mulVec := by
+    rw [he]
+    exact fun v => ⟨v,Matrix.one_mulVec v⟩
+  refine (chart_surjective M y₀ hs).mono fun y hy => ?_
+  rw [hM] at hy
+  exact Matrix.mulVec_surjective_iff_isUnit.mp hy
+
+theorem raw_rank_chart (hm : m ≤ b) :
+    Chart (fun y : SlotsVar m b → ℂ => Function.Surjective (middleMatrix y).mulVec) := by
+  let y₀ : SlotsVar m b → ℂ := fun ij => if Fin.castLE hm ij.1 = ij.2 then 1 else 0
+  have hM (y : SlotsVar m b → ℂ) : (freeVars m b).map (eval y) = middleMatrix y := by
+    ext; simp [freeVars,middleMatrix]
+  have hs : Function.Surjective ((freeVars m b).map (eval y₀)).mulVec := by
+    rw [hM]
+    intro v
+    obtain ⟨w,hw⟩ := (Fin.castLE_injective hm).surjective_comp_right v
+    refine ⟨w,?_⟩
+    funext i
+    simp [Matrix.mulVec_apply_eq_sum,middleMatrix,y₀,ite_mul]
+    exact congrFun hw i
+  exact (chart_surjective _ y₀ hs).mono fun y hy => by rwa [hM] at hy
+
+/-- Raw independence and the full map's complementary minor conditions
+are simultaneously realizable. This does not assume genericity. -/
+theorem fresh_spark (F : Matrix (Fin b) (Fin k) ℂ) (hm : m ≤ b)
+    (hf : ∃ L : Matrix (Fin k) (Fin b) ℂ, L * F = 1) :
+    ∃ Y : Matrix (Fin m) (Fin b) ℂ, Function.Surjective Y.mulVec ∧ Spark (Y * F) := by
+  have hp := pull_projected (0 : Matrix (Fin m) (Fin b) ℂ) 1 F
+    (by rwa [Matrix.one_mul]) (A := Spark) (spark_chart m k)
+  obtain ⟨t,hr,hs⟩ := ((raw_rank_chart hm).pair hp).ex
+  rw [atFibre,Matrix.mul_one,zero_add] at hs
+  exact ⟨_,hr,hs⟩
+
+def inPart (e : Fin k ⊕ Fin d ≃ Fin m) : Fin k ↪ Fin m :=
+  ⟨fun i => e (.inl i),fun _ _ h => Sum.inl.inj (e.injective h)⟩
+
+def outPart (e : Fin k ⊕ Fin d ≃ Fin m) : Fin d ↪ Fin m :=
+  ⟨fun i => e (.inr i),fun _ _ h => Sum.inr.inj (e.injective h)⟩
+
+theorem split_vec (Y : Matrix (Fin m) (Fin k) ℂ) (e : Fin k ⊕ Fin d ≃ Fin m)
+    (u : Fin m → ℂ) :
+    vecMul u Y = vecMul (u ∘ inPart e) (Y.submatrix (inPart e) id)
+              + vecMul (u ∘ outPart e) (Y.submatrix (outPart e) id) := by
+  funext j
+  change (∑ i, u i * Y i j) = _
+  rw [← e.sum_comp,Fintype.sum_sum_type]
+  rfl
+
+/-- Exactly one full-map kernel vector has any assigned values on the
+last d indices of any relabeling. Existence and uniqueness both hold. -/
+theorem kernel_assignment (Y : Matrix (Fin m) (Fin k) ℂ) (hy : Spark Y)
+    (e : Fin k ⊕ Fin d ≃ Fin m) (w : Fin d → ℂ) :
+    ∃! u : Fin m → ℂ, vecMul u Y = 0 ∧ u ∘ outPart e = w := by
+  let A := Y.submatrix (inPart e) id
+  let D := Y.submatrix (outPart e) id
+  have hA : IsUnit A := hy (inPart e)
+  obtain ⟨v,hv⟩ := Matrix.vecMul_surjective_iff_isUnit.mpr hA (-vecMul w D)
+  let u := Sum.elim v w ∘ e.symm
+  have h₁ : u ∘ inPart e = v := funext fun i => congrArg (Sum.elim v w) (e.symm_apply_apply (.inl i))
+  have h₂ : u ∘ outPart e = w := funext fun i => congrArg (Sum.elim v w) (e.symm_apply_apply (.inr i))
+  refine ⟨u,⟨?_,h₂⟩,?_⟩
+  · rw [split_vec Y e,h₁,h₂]
+    change vecMul v A + vecMul w D = 0
+    change vecMul v A = _ at hv
+    rw [hv]
+    exact neg_add_cancel _
+  rintro t ⟨ht,he⟩
+  rw [split_vec Y e,he] at ht
+  have htv : t ∘ inPart e = v := by
+    apply Matrix.vecMul_injective_iff_isUnit.mpr hA
+    rw [hv]
+    exact eq_neg_of_add_eq_zero_left ht
+  funext i
+  obtain ⟨j,rfl⟩ := e.surjective i
+  cases j with
+  | inl j => exact congrFun (htv.trans h₁.symm) j
+  | inr j => exact congrFun (he.trans h₂.symm) j
+
+end
+
+#print axioms fresh_spark
+#print axioms kernel_assignment
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketQuotient.lean
+
+モジュール: `PacketQuotient`。復元先: `src/PacketQuotient.lean`。SHA-256: `472938b895b158203fb94c7748b78196068b8732df89c292e9bb5d9510570e73`。
+
+```lean
+import PacketSpark
+
+/-!
+# Exact quotients and one complete reverse cyclic donor step
+
+No quotient is supplied as an unexplained auxiliary subspace. It is
+constructed from the already placed successor. Rank tests may depend on
+YF in any way, provided the per-slot coefficient lists are independent
+on its full-spark locus. Distinct slots need not use disjoint coordinates.
+-/
+namespace RectangularH3.Packet
+
+open Matrix
+
+noncomputable section
+
+variable {b m k s : ℕ}
+
+/-- Full column quotient together with a splitting of the raw middle space. -/
+structure QuotientSplit (U : Matrix (Fin s) (Fin b) ℂ)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ) : Prop where
+  killed : U * F = 0
+  lifted : ∃ L : Matrix (Fin (b-s)) (Fin b) ℂ, L * F = 1
+  split : ∃ T : Matrix (Fin b) (Fin s) ℂ, ∃ L : Matrix (Fin (b-s)) (Fin b) ℂ,
+    T * U + F * L = 1
+
+theorem quotient_split (U : Matrix (Fin s) (Fin b) ℂ)
+    (hu : Function.Surjective U.mulVec) :
+    ∃ F : Matrix (Fin b) (Fin (b-s)) ℂ, QuotientSplit U F := by
+  let A := U.toLin'
+  have hs : Function.Surjective A := hu
+  have ha : LinearMap.range A = ⊤ := LinearMap.range_eq_top.mpr hs
+  have he := LinearMap.finrank_range_add_finrank_ker A
+  rw [ha,finrank_top,Module.finrank_pi,Module.finrank_pi,
+    Fintype.card_fin,Fintype.card_fin] at he
+  let K := LinearMap.ker A
+  have hd : Module.finrank ℂ K = b - s := by unfold K; omega
+  let e := (Module.finBasisOfFinrankEq ℂ K hd).equivFun
+  obtain ⟨T,hT⟩ := LinearMap.exists_rightInverse_of_surjective A ha
+  let D := LinearMap.id - T.comp A
+  have hD (v : Fin b → ℂ) : D v ∈ K := by
+    change A (v - T (A v)) = 0
+    rw [map_sub,show A (T (A v)) = A v from LinearMap.congr_fun hT (A v),sub_self]
+  let F := K.subtype.comp e.symm.toLinearMap
+  let L := e.toLinearMap.comp (D.codRestrict K hD)
+  have hF (v : Fin (b-s) → ℂ) : A (F v) = 0 := (e.symm v).property
+  have hL (v : Fin (b-s) → ℂ) : L (F v) = v := by
+    have hv : D.codRestrict K hD (F v) = e.symm v := by
+      apply Subtype.ext
+      change F v - T (A (F v)) = F v
+      rw [hF,map_zero,sub_zero]
+    change e (D.codRestrict K hD (F v)) = v
+    rw [hv,e.apply_symm_apply]
+  have hFL (v : Fin b → ℂ) : F (L v) = D v := by
+    change K.subtype (e.symm (e (D.codRestrict K hD v))) = D v
+    rw [e.symm_apply_apply]
+    rfl
+  refine ⟨LinearMap.toMatrix' F,?_,⟨LinearMap.toMatrix' L,?_⟩,
+    ⟨LinearMap.toMatrix' T,LinearMap.toMatrix' L,?_⟩⟩
+  · apply Matrix.toLin'.injective
+    rw [Matrix.toLin'_mul,Matrix.toLin'_toMatrix',map_zero]
+    exact LinearMap.ext hF
+  · apply Matrix.toLin'.injective
+    rw [Matrix.toLin'_mul,Matrix.toLin'_toMatrix',Matrix.toLin'_toMatrix',Matrix.toLin'_one]
+    exact LinearMap.ext hL
+  · apply Matrix.toLin'.injective
+    rw [map_add,Matrix.toLin'_mul,Matrix.toLin'_mul,Matrix.toLin'_toMatrix',
+      Matrix.toLin'_toMatrix',Matrix.toLin'_toMatrix',Matrix.toLin'_one]
+    refine LinearMap.ext fun v => ?_
+    change T (A v) + F (L v) = v
+    rw [hFL]
+    exact add_sub_cancel _ _
+
+/-- A killed row is precisely an actual linear combination of successor rows. -/
+theorem QuotientSplit.exact {U : Matrix (Fin s) (Fin b) ℂ}
+    {F : Matrix (Fin b) (Fin (b-s)) ℂ} (h : QuotientSplit U F) (v : Fin b → ℂ) :
+    vecMul v F = 0 ↔ ∃ w : Fin s → ℂ, vecMul w U = v := by
+  constructor
+  · intro hv
+    obtain ⟨T,L,he⟩ := h.split
+    refine ⟨vecMul v T,?_⟩
+    have hh := congrArg (vecMul v) he
+    rw [vecMul_add,← vecMul_vecMul,← vecMul_vecMul,hv,zero_vecMul,add_zero,vecMul_one] at hh
+    exact hh
+  rintro ⟨w,rfl⟩
+  rw [vecMul_vecMul,h.killed,vecMul_zero]
+
+/-- This step starts with the successor U, not with an assumed kernel
+or any preselected middle matrix Y₀. The chosen actual Y satisfies every
+per-slot test simultaneously, preserves the raw rank, and is eligible
+to serve as successor whenever m ≥ k. -/
+theorem active_step {ι : Type*} [Fintype ι] {p n : ι → ℕ}
+    (B : ∀ i, Matrix (Fin (p i)) (Fin k) ℂ)
+    (A : Matrix (Fin m) (Fin (b-s)) ℂ → ∀ i, Matrix (Fin (n i)) (Fin m) ℂ)
+    (hb : ∀ i, Function.Surjective (B i).mulVec)
+    (ha : ∀ Z, Spark Z → ∀ i, Function.Surjective (A Z i).mulVec)
+    (hw : ∀ i, p i + n i ≤ k) (hm : m ≤ b)
+    (U : Matrix (Fin s) (Fin b) ℂ) (Q : Matrix (Fin b) (Fin k) ℂ)
+    (hu : Function.Surjective U.mulVec) (hq : farRank (U * Q)) (hs : k ≤ s) :
+    ∃ F : Matrix (Fin b) (Fin (b-s)) ℂ, ∃ Y : Matrix (Fin m) (Fin b) ℂ,
+       QuotientSplit U F ∧ Spark (Y * F) ∧ Function.Surjective Y.mulVec ∧
+       farRank (Y * Q) ∧ ∀ i,
+         Function.Surjective (stackRows (B i) (A (Y * F) i * (Y * Q))).mulVec := by
+  obtain ⟨F,hf⟩ := quotient_split U hu
+  obtain ⟨Y₀,h₀,hz⟩ := fresh_spark F hm hf.lifted
+  obtain ⟨Y,he,hr,hs',hw'⟩ := strong_conditioned_slots B (A (Y₀ * F)) hb (ha _ hz) hw
+    Y₀ h₀ U F Q hf.killed (hq hs)
+  exact ⟨F,Y,hf,he.symm ▸ hz,hr,hs',fun i => by rw [he]; exact hw' i⟩
+
+end
+
+#print axioms quotient_split
+#print axioms QuotientSplit.exact
+#print axioms active_step
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketPlain.lean
+
+モジュール: `PacketPlain`。復元先: `src/PacketPlain.lean`。SHA-256: `890ef914e63edcdc133d469a07ac82d18daa084dabda73df7dfec23f249f8d89`。
+
+```lean
+import PacketCore
+import PacketQuotient
+
+/-!
+# Plain core extraction from actual complementary minors
+
+The only combinatorial selector hypothesis below says that the chosen d
+coordinates include the requested index and every earlier relevant index.
+No kernel vector, coefficient relation, or projected independence is assumed.
+-/
+namespace RectangularH3.Packet
+
+open Matrix
+
+noncomputable section
+
+variable {a b c m r s D : ℕ}
+variable (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (d : Fin r → ℂ) (h : Fin r → ℕ) (E : ListOf r a)
+
+def labels (j : Fin m → Fin r) : Matrix (Fin m) (Fin b) ℂ := Matrix.of (fun l => y (j l))
+
+theorem rows_sum (j : Fin m → Fin r) (w : Fin m → ℂ) :
+    vecMul w (labels y j) = ∑ l, w l • y (j l) := by
+  funext u
+  simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+  rfl
+
+theorem from_kernel (i : Fin r) (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (hu : ∀ l, x (u l) = f i)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ) (hf : QuotientSplit (labels y u) F)
+    (w : Fin m → ℂ) (hw : vecMul w (labels y j * F) = 0) :
+    (∑ l, w l • pivot y z f i (j l)) ∈ tangentRows x y z := by
+  rw [← vecMul_vecMul] at hw
+  obtain ⟨v,hv⟩ := (hf.exact _).mp hw
+  have hs : vecMul w (labels y j) ∈ ownerSpan x y (f i) := by
+    rw [← hv,rows_sum]
+    refine (ownerSpan x y (f i)).sum_mem fun l _ =>
+      (ownerSpan x y (f i)).smul_mem _ ?_
+    exact Submodule.subset_span ⟨u l,hu l,rfl⟩
+  have hl := owner_rows x y z (f i) (z i) hs
+  rw [Submodule.mem_comap,rows_sum,map_sum] at hl
+  simp_rw [map_smul] at hl
+  exact hl
+
+theorem plain_core (hh : Function.Injective h) (i : Fin r)
+    (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (ho : ∀ l, x (j l) = x i) (hf : ∀ l, f (j l) = f i)
+    (hu : ∀ l, x (u l) = f i)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ) (hq : QuotientSplit (labels y u) F)
+    (hm : Spark (labels y j * F)) (e : Fin (b-s) ⊕ Fin D ≃ Fin m)
+    (t : Fin D) (ht : j (outPart e t) ≠ i)
+    (hd : d (j (outPart e t)) = d i)
+    (hsel : ∀ l, j l ≠ i → d (j l) = d i → h (j l) ≤ h (j (outPart e t)) →
+      ∃ t', outPart e t' = l) :
+    output y z h E i (j (outPart e t)) ∈ coreSpace x y z f d h E := by
+  obtain ⟨w,⟨hw,he⟩,_⟩ := kernel_assignment _ hm e (fun v => if v = t then 1 else 0)
+  have hwt : w (outPart e t) = 1 := (congrFun he t).trans (if_pos rfl)
+  refine extract_crossed x y z f d h E hh i j ho hf w
+    (from_kernel x y z f i j u hu F hq w hw) _ ht hd hwt ?_
+  intro l hlt hli hw' hd'
+  by_contra! hle
+  obtain ⟨v,rfl⟩ := hsel l hli hd' hle
+  exact hw' ((congrFun he v).trans (if_neg (fun h => hlt (congrArg (outPart e) h))))
+
+end
+
+#print axioms from_kernel
+#print axioms plain_core
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketUniversal.lean
+
+モジュール: `PacketUniversal`。復元先: `src/PacketUniversal.lean`。SHA-256: `40d9ba7df13aac781af4103aa3718fa42e388538551d17109a5baba3beeb583c`。
+
+```lean
+import PacketPlain
+
+/-!
+# One common middle chart for every actual plain-core row
+
+The projection F is reconstructed from the receiver's labels. Spark on
+the raw middle list implies every required complementary minor, including
+all choices of donors, omissions, and center orders simultaneously.
+-/
+namespace RectangularH3.Packet
+
+open Matrix
+
+noncomputable section
+
+variable {a b c m r s D : ℕ}
+
+theorem stack_spark (U : Matrix (Fin s) (Fin b) ℂ)
+    (Y : Matrix (Fin m) (Fin b) ℂ)
+    (j₀ : Fin (b-s) ↪ Fin m)
+    (h : ∀ j : Fin (b-s) ↪ Fin m, Function.Surjective
+      (stackRows U (Y.submatrix j id)).mulVec) :
+    ∃ F : Matrix (Fin b) (Fin (b-s)) ℂ, QuotientSplit U F ∧ Spark (Y * F) := by
+  have hu : Function.Surjective U.mulVec := by
+    intro v
+    obtain ⟨w,hw⟩ := h j₀ (Sum.elim v 0)
+    rw [stackRows_mulVec] at hw
+    exact ⟨w,funext fun i => congrFun hw (.inl i)⟩
+  obtain ⟨F,hf⟩ := quotient_split U hu
+  obtain ⟨T,L,hL⟩ := hf.split
+  refine ⟨F,hf,fun j => Matrix.mulVec_surjective_iff_isUnit.mp ?_⟩
+  intro v
+  obtain ⟨w,hw⟩ := h j (Sum.elim 0 v)
+  rw [stackRows_mulVec] at hw
+  have h₁ : U.mulVec w = 0 := funext fun i => congrFun hw (.inl i)
+  have h₂ : (Y.submatrix j id).mulVec w = v := funext fun i => congrFun hw (.inr i)
+  have he := congrArg (fun A : Matrix (Fin b) (Fin b) ℂ => A.mulVec w) hL
+  change (T * U + F * L).mulVec w = (1 : Matrix (Fin b) (Fin b) ℂ).mulVec w at he
+  rw [Matrix.add_mulVec,← Matrix.mulVec_mulVec,h₁,mulVec_zero,zero_add,one_mulVec,
+    ← Matrix.mulVec_mulVec] at he
+  refine ⟨L.mulVec w,?_⟩
+  change ((Y.submatrix j id) * F).mulVec (L.mulVec w) = v
+  rw [← Matrix.mulVec_mulVec,he,h₂]
+
+theorem common_quotient (y : ListOf r b) (hy : Spark (Matrix.of y))
+    (u : Fin s → Fin r) (j : Fin m → Fin r)
+    (hs : s ≤ b) (hj : Function.Injective (Sum.elim u j))
+    (e : Fin (b-s) ⊕ Fin D ≃ Fin m) :
+    ∃ F : Matrix (Fin b) (Fin (b-s)) ℂ, QuotientSplit (labels y u) F ∧
+      Spark (labels y j * F) := by
+  apply stack_spark _ _ (inPart e)
+  intro σ
+  let K := Fin s ⊕ Fin (b-s)
+  let l : K → Fin r := Sum.elim u (j ∘ σ)
+  have hl : Function.Injective l := by
+    intro i k hik
+    cases i with
+    | inl i =>
+      cases k with
+      | inl k => exact congrArg Sum.inl (Sum.inl.inj (hj (a₁ := .inl i) (a₂ := .inl k) hik))
+      | inr k => exact (Sum.inl_ne_inr (hj (a₁ := .inl i) (a₂ := .inr (σ k)) hik)).elim
+    | inr i =>
+      cases k with
+      | inl k => exact (Sum.inr_ne_inl (hj (a₁ := .inr (σ i)) (a₂ := .inl k) hik)).elim
+      | inr k => exact congrArg Sum.inr (σ.injective (Sum.inr.inj (hj (a₁ := .inr (σ i)) (a₂ := .inr (σ k)) hik)))
+  let g : K ≃ Fin b := Fintype.equivFinOfCardEq (by simp [K]; omega)
+  let z : Fin b ↪ Fin r := ⟨l ∘ g.symm,hl.comp g.symm.injective⟩
+  intro v
+  obtain ⟨w,hw⟩ := Matrix.mulVec_surjective_iff_isUnit.mpr (hy z) (v ∘ g.symm)
+  refine ⟨w,?_⟩
+  funext i
+  have hw' := congrFun hw (g i)
+  change (∑ t, y (l (g.symm (g i))) t * w t) = v (g.symm (g i)) at hw'
+  rw [g.symm_apply_apply] at hw'
+  cases i <;> exact hw'
+
+variable (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (d : Fin r → ℂ) (h : Fin r → ℕ) (E : ListOf r a)
+
+/-- All non-numerical conditions have reduced to a single raw Spark
+condition on the middle lists, with no exceptional choice of quotient. -/
+theorem universal_core (hh : Function.Injective h) (hy : Spark (Matrix.of y)) (i : Fin r)
+    (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (hs : s ≤ b) (hj : Function.Injective (Sum.elim u j))
+    (ho : ∀ l, x (j l) = x i) (hf : ∀ l, f (j l) = f i)
+    (hu : ∀ l, x (u l) = f i)
+    (e : Fin (b-s) ⊕ Fin D ≃ Fin m)
+    (t : Fin D) (ht : j (outPart e t) ≠ i)
+    (hd : d (j (outPart e t)) = d i)
+    (hsel : ∀ l, j l ≠ i → d (j l) = d i → h (j l) ≤ h (j (outPart e t)) →
+      ∃ t', outPart e t' = l) :
+    output y z h E i (j (outPart e t)) ∈ coreSpace x y z f d h E := by
+  obtain ⟨F,hq,hm⟩ := common_quotient y hy u j hs hj e
+  exact plain_core x y z f d h E hh i j u ho hf hu F hq hm e t ht hd hsel
+
+end
+
+#print axioms common_quotient
+#print axioms universal_core
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketReceiver.lean
+
+モジュール: `PacketReceiver`。復元先: `src/PacketReceiver.lean`。SHA-256: `b5c057f265d196c2aa8ee61f5a025ce40112101aad5bb142565a33f1d68b305e`。
+
+```lean
+import PacketCharges
+
+/-!
+# Lifting real slot tests to the complete ambient tensor space
+
+At each receiver, the middle and third quotient kernels have to be
+in the actual available submodule. Entries put in one slot need agree
+only AFTER third projection. Row independence is used solely through
+the precise spanning test on the projected middle vectors.
+-/
+namespace RectangularH3.Packet
+
+open Matrix
+
+noncomputable section
+
+variable {a b c k e m : ℕ}
+
+def thirdBox (u : Coords a) (v : Coords b) : Coords c →ₗ[ℂ] Ambient a b c where
+  toFun w := box u v w
+  map_add' := by
+    intro w w'
+    funext p
+    simp only [box,Pi.add_apply,mul_add]
+  map_smul' := by
+    intro t w
+    funext p
+    simp only [box,Pi.smul_apply,RingHom.id_apply,smul_eq_mul]
+    ring
+
+theorem expand_rows (M : Matrix (Fin m) (Fin b) ℂ) (v : Coords m) :
+    vecMul v M = ∑ i, v i • M i := by
+  funext j
+  simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+  rfl
+
+theorem slot_rows (S : Submodule ℂ (Ambient a b c)) (u : Coords a)
+    (P : Matrix (Fin b) (Fin k) ℂ) (Q : Matrix (Fin c) (Fin e) ℂ)
+    (hP : ∀ v, vecMul v P = 0 → ∀ w, box u v w ∈ S)
+    (hQ : ∀ w, vecMul w Q = 0 → ∀ v, box u v w ∈ S)
+    (hs : ∃ L : Matrix (Fin e) (Fin c) ℂ, L * Q = 1)
+    {n : Fin e → ℕ} (Y : ∀ i, Matrix (Fin (n i)) (Fin b) ℂ)
+    (Z : ∀ i, Matrix (Fin (n i)) (Fin c) ℂ)
+    (hz : ∀ i j, vecMul (Z i j) Q = (1 : Matrix (Fin e) (Fin e) ℂ) i)
+    (hy : ∀ i, Function.Surjective (fun w => vecMul w (Y i * P)))
+    (hrow : ∀ i j, box u (Y i j) (Z i j) ∈ S) :
+    ∀ v w, box u v w ∈ S := by
+  obtain ⟨L,hL⟩ := hs
+  have hi (i : Fin e) (j : Fin (n i)) : box u (Y i j) (L i) ∈ S := by
+    have he : vecMul (L i) Q = (1 : Matrix (Fin e) (Fin e) ℂ) i :=
+      congrArg (fun M : Matrix (Fin e) (Fin e) ℂ => M i) hL
+    have hk := hQ (L i - Z i j) (by rw [sub_vecMul,he,hz,sub_self]) (Y i j)
+    change thirdBox u (Y i j) (L i - Z i j) ∈ S at hk
+    rw [map_sub] at hk
+    exact (S.sub_mem_iff_left (hrow i j)).mp hk
+  have hv (i : Fin e) (v : Coords b) : box u v (L i) ∈ S := by
+    obtain ⟨w,hw⟩ := hy i (vecMul v P)
+    change vecMul w (Y i * P) = vecMul v P at hw
+    have hk := hP (v - vecMul w (Y i))
+      (by rw [sub_vecMul,vecMul_vecMul,hw,sub_self]) (L i)
+    change middleBox u (L i) (v - vecMul w (Y i)) ∈ S at hk
+    rw [map_sub,expand_rows,map_sum] at hk
+    simp_rw [map_smul] at hk
+    exact (S.sub_mem_iff_left (S.sum_mem fun j _ => S.smul_mem (w j) (hi i j))).mp hk
+  intro v w
+  have hk := hQ (w - vecMul (vecMul w Q) L)
+    (by rw [sub_vecMul,vecMul_vecMul _ L Q,hL,vecMul_one,sub_self]) v
+  change thirdBox u v (w - vecMul (vecMul w Q) L) ∈ S at hk
+  rw [map_sub,expand_rows,map_sum] at hk
+  simp_rw [map_smul] at hk
+  exact (S.sub_mem_iff_left (S.sum_mem fun i _ => S.smul_mem (vecMul w Q i) (hv i v))).mp hk
+
+def axis {a : ℕ} (i : Fin a) : Coords a := fun j => if i = j then 1 else 0
+
+theorem all_boxes (S : Submodule ℂ (Ambient a b c))
+    (hS : ∀ (i : Fin a) (v : Coords b) (w : Coords c), box (axis i) v w ∈ S) :
+    S = ⊤ := by
+  apply top_unique
+  intro T _
+  have he : T = (∑ i, ∑ j, box (axis i) (axis j) (fun l => T (i,j,l))) := by
+    funext p
+    simp [Finset.sum_apply,box,axis,ite_mul]
+  rw [he]
+  exact S.sum_mem fun i _ => S.sum_mem fun j _ => hS i _ _
+
+end
+
+#print axioms slot_rows
+#print axioms all_boxes
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketRecipe.lean
+
+モジュール: `PacketRecipe`。復元先: `src/PacketRecipe.lean`。SHA-256: `6c67010053c6309e8fb1dbed98c94af3704d1a26f6c8f2312c88df8d140ea260`。
+
+```lean
+import PacketUniversal
+import PacketReceiver
+
+/-!
+# Combinatorial row recipes and their actual realization
+
+A recipe contains an ordered allocation, not a generic rank premise.
+The five constructors certify which literal products are present in
+the one common limit. For plain rows all full-kernel and pivot data are
+reconstructed from the label order and the raw middle Spark chart.
+-/
+namespace RectangularH3.Packet
+
+open Matrix
+
+noncomputable section
+
+variable {a b c r : ℕ}
+
+structure Layout (a r : ℕ) where
+  owner : Fin r → Fin a
+  dest : Fin r → Fin a
+  color : Fin r → Fin a
+  center : Fin r → ℂ
+  level : Fin r → ℕ
+  inj : Function.Injective level
+
+def Layout.space (L : Layout a r) (y : ListOf r b) (z : ListOf r c) :=
+  coreSpace (axis ∘ L.owner) y z (axis ∘ L.dest) L.center L.level (axis ∘ L.color)
+
+abbrev RowKey (r b c : ℕ) := (Fin r ⊕ Fin b) × (Fin r ⊕ Fin c)
+
+def valAt {m : ℕ} (y : ListOf r m) : Fin r ⊕ Fin m → Coords m := Sum.elim y axis
+
+inductive Allowed (L : Layout a r) (b c : ℕ) : Fin a → RowKey r b c → Prop where
+  | ordinary (g : Fin a) (i : Fin r) : Allowed L b c g (.inl i,.inl i)
+  | middle (i : Fin r) (j : Fin b) : Allowed L b c (L.owner i) (.inr j,.inl i)
+  | third (i : Fin r) (k : Fin c) : Allowed L b c (L.owner i) (.inl i,.inr k)
+  | full (i j : Fin r) (ho : L.owner j = L.owner i) (hf : L.dest j = L.dest i) :
+      Allowed L b c (L.dest i) (.inl j,.inl i)
+  | plain {m s D : ℕ} (i : Fin r) (j : Fin m → Fin r) (u : Fin s → Fin r)
+      (hs : s ≤ b) (hj : Function.Injective (Sum.elim u j))
+      (ho : ∀ l, L.owner (j l) = L.owner i) (hf : ∀ l, L.dest (j l) = L.dest i)
+      (hu : ∀ l, L.owner (u l) = L.dest i)
+      (e : Fin (b-s) ⊕ Fin D ≃ Fin m) (t : Fin D)
+      (ht : j (outPart e t) ≠ i) (hd : L.center (j (outPart e t)) = L.center i)
+      (hsel : ∀ l, j l ≠ i → L.center (j l) = L.center i →
+        L.level (j l) ≤ L.level (j (outPart e t)) → ∃ t', outPart e t' = l) :
+      Allowed L b c (if L.level i < L.level (j (outPart e t))
+        then L.color i else L.color (j (outPart e t))) (.inl (j (outPart e t)),.inl i)
+
+theorem Layout.base (L : Layout a r) (y : ListOf r b) (z : ListOf r c) :
+    tangentRows (axis ∘ L.owner) y z ≤ L.space y z := by
+  intro v hv
+  exact constant_mem fun _ _ => constant_mem fun _ _ => constant_mem fun _ _ =>
+    base_le_radial _ _ _ _ hv
+
+theorem Layout.pivot (L : Layout a r) (y : ListOf r b) (z : ListOf r c)
+    (i j : Fin r) (ho : L.owner j = L.owner i) (hf : L.dest j = L.dest i) :
+    box (axis (L.dest i)) (y j) (z i) ∈ L.space y z := by
+  let s : Fin r → ℂ := fun l => if l = i then 0 else 1
+  have hs : j = i ∨ s j ≠ s i := by
+    by_cases h : j = i
+    · exact .inl h
+    exact .inr (by simp [s,h])
+  let p : Plan Unit (axis ∘ L.owner) (axis ∘ L.dest) s :=
+    ⟨fun _ => i,fun _ => j,fun _ => congrArg axis ho,fun _ => congrArg axis hf,fun _ => hs⟩
+  apply front_core _ y z _ L.center L.level (axis ∘ L.color) L.inj s p
+  apply (le_sup_right : LinearMap.range (pivotMap _ y z _ s p) ≤ front _ y z _ s p)
+  refine ⟨fun _ => 1,?_⟩
+  change (∑ _ : Unit, (1 : ℂ) • box (axis (L.dest i)) (y j) (z i)) = _
+  simp
+
+theorem Allowed.realize {L : Layout a r} {g : Fin a} {t : RowKey r b c}
+    (ha : Allowed L b c g t) (y : ListOf r b) (z : ListOf r c)
+    (hy : Spark (Matrix.of y)) :
+    box (axis g) (valAt y t.1) (valAt z t.2) ∈ L.space y z := by
+  cases ha with
+  | ordinary g i => exact L.base y z (first_mem _ _ _ i _)
+  | middle i j => exact L.base y z (middle_mem _ _ _ i _)
+  | third i k => exact L.base y z (last_mem _ _ _ i _)
+  | full i j ho hf => exact L.pivot y z i j ho hf
+  | plain i j u hs hj ho hf hu e t ht hd hsel =>
+    have hrow := universal_core (axis ∘ L.owner) y z (axis ∘ L.dest)
+      L.center L.level (axis ∘ L.color) L.inj hy i j u hs hj
+      (fun l => congrArg axis (ho l)) (fun l => congrArg axis (hf l))
+      (fun l => congrArg axis (hu l)) e t ht hd hsel
+    rw [apply_ite axis]
+    exact hrow
+
+end
+
+#print axioms Layout.pivot
+#print axioms Allowed.realize
+
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanWave3/Packet/PacketAssembly.lean
+
+モジュール: `PacketAssembly`。復元先: `src/PacketAssembly.lean`。SHA-256: `6710da3ad1c3948d68d0c7942c8e2a2229e5aa41cb7c8e05421a540834b32a7c`。
+
+```lean
+import PacketRecipe
+
+/-!
+# Local receiver witnesses imply the official bounded-grid target
+
+A different choice of raw y,z can witness each receiver's local test.
+No compatibility between these witnesses is required. The full family
+of available rows in the final argument, however, comes from a single
+choice of labels and a single family of genuine affine tangent spaces.
+-/
+namespace RectangularH3.Packet
+
+open Matrix MvPolynomial
+
+noncomputable section
+
+variable {a b c r : ℕ} {J : Type*} [Fintype J]
+
+abbrev Raw (r b c : ℕ) := Fin r × (Fin b ⊕ Fin c)
+def rawY (w : Raw r b c → ℂ) : ListOf r b := fun i j => w (i,.inl j)
+def rawZ (w : Raw r b c → ℂ) : ListOf r c := fun i l => w (i,.inr l)
+def pack (y : ListOf r b) (z : ListOf r c) : Raw r b c → ℂ :=
+  fun ij => Sum.elim (y ij.1) (z ij.1) ij.2
+
+def block (T : J → RowKey r b c) (y : ListOf r b) (z : ListOf r c) :
+    Matrix (Fin b × Fin c) J ℂ :=
+  Matrix.of fun jk i => valAt y (T i).1 jk.1 * valAt z (T i).2 jk.2
+
+def blockPoly (T : J → RowKey r b c) :
+    Matrix (Fin b × Fin c) J (MvPolynomial (Raw r b c) ℂ) :=
+  Matrix.of fun jk i =>
+    (Sum.elim (fun l => X (l,.inl jk.1)) (fun j => C (axis j jk.1)) (T i).1) *
+    (Sum.elim (fun l => X (l,.inr jk.2)) (fun k => C (axis k jk.2)) (T i).2)
+
+omit [Fintype J] in
+theorem eval_block (T : J → RowKey r b c) (w : Raw r b c → ℂ) :
+    (blockPoly T).map (eval w) = block T (rawY w) (rawZ w) := by
+  ext jk i
+  simp only [Matrix.map_apply,blockPoly,block,Matrix.of_apply,map_mul]
+  cases (T i).1 <;> cases (T i).2 <;> simp [Sum.elim,valAt,rawY,rawZ]
+
+theorem block_chart (T : J → RowKey r b c)
+    (h : ∃ y z, Function.Surjective (block T y z).mulVec) :
+    Chart (fun w => Function.Surjective (block T (rawY w) (rawZ w)).mulVec) := by
+  obtain ⟨y,z,hz⟩ := h
+  have ht : Function.Surjective ((blockPoly T).map (eval (pack y z))).mulVec := by
+    rw [eval_block]
+    exact hz
+  exact (chart_surjective _ _ ht).mono fun w hw => by rwa [eval_block] at hw
+
+theorem raw_spark (r b c : ℕ) :
+    Chart (fun w : Raw r b c → ℂ => Spark (Matrix.of (rawY w))) := by
+  let g : SlotsVar r b → MvPolynomial (Raw r b c) ℂ := fun ij => X (ij.1,.inl ij.2)
+  let f : (Raw r b c → ℂ) → SlotsVar r b → ℂ := fun w ij => rawY w ij.1 ij.2
+  have h : Function.Surjective f := by
+    intro y
+    exact ⟨pack (fun i j => y (i,j)) 0,rfl⟩
+  exact (spark_chart r b).pull g f (fun _ _ => eval_X _) h
+
+theorem block_mem (L : Layout a r) (g : Fin a) (T : J → RowKey r b c)
+    (ht : ∀ i, Allowed L b c g (T i)) (y : ListOf r b) (z : ListOf r c)
+    (hy : Spark (Matrix.of y)) (hs : Function.Surjective (block T y z).mulVec)
+    (v : Coords b) (w : Coords c) : box (axis g) v w ∈ L.space y z := by
+  obtain ⟨u,hu⟩ := hs (fun jk => v jk.1 * w jk.2)
+  have he : box (axis g) v w =
+      ∑ i, u i • box (axis g) (valAt y (T i).1) (valAt z (T i).2) := by
+    funext p
+    have hh := congrFun hu p.2
+    change (block T y z).mulVec u p.2 = v p.2.1 * w p.2.2 at hh
+    rw [Matrix.mulVec_apply_eq_sum] at hh
+    simp only [box,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,← hh,Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [block,Matrix.of_apply]
+    ring
+  rw [he]
+  exact (L.space y z).sum_mem fun i _ => (L.space y z).smul_mem _ ((ht i).realize y z hy)
+
+/-- Arbitrary compatible combinatorial packet data, separate raw rank
+witnesses for the a projected blocks, and nothing resembling a full
+ambient rank assumption. -/
+theorem grid_of_recipes {I : Fin a → Type*} [∀ g, Fintype (I g)]
+    (L : Layout a r) (T : ∀ g, I g → RowKey r b c)
+    (ht : ∀ g i, Allowed L b c g (T g i))
+    (hr : ∀ g, ∃ y z, Function.Surjective (block (T g) y z).mulVec) :
+    GridSpan a b c r := by
+  have h : Chart (fun w : Raw r b c → ℂ => ∀ g,
+      Function.Surjective (block (T g) (rawY w) (rawZ w)).mulVec) :=
+    Chart.all fun g => block_chart (T g) (hr g)
+  obtain ⟨w,hy,hb⟩ := ((raw_spark r b c).pair h).ex
+  have full : L.space (rawY w) (rawZ w) = ⊤ :=
+    all_boxes _ fun g => block_mem L g (T g) (ht g) _ _ hy (hb g)
+  exact grid_of_core _ _ _ _ _ _ _ full
+
+end
+
+#print axioms raw_spark
+#print axioms block_mem
+#print axioms grid_of_recipes
+
+end RectangularH3.Packet
+```
+
+
+### RECT-H3-External-Kit.tar.gz!/G29-BLOCK/src/WideSharedBlockAssembly.lean @ ca9ece560e2d774625be12b8a9508b658dd61c55
+
+モジュール: `WideSharedBlockAssembly`。復元先: `src/WideSharedBlockAssembly.lean`。SHA-256: `5d102c05bc408eec09641c06a7bb71712bdf4e8ba1b01b5d015b85e5f02e7ba5`。
+
+```lean
+import WideActualSharedStar
+import PacketAssembly
+
+namespace RectangularH3.Packet
+open Matrix MvPolynomial
+noncomputable section
+variable {a b c r : ℕ}
+
+/-- Each chosen row retains its literal first and second factors and its
+actual third-axis vector.  In particular a shared row retains both axes. -/
+abbrev WideRow (r a b c : ℕ) := RowKey r a b × Coords c
+
+inductive WideBlockAllowed (owner : Fin r → Fin c) (P : ListOf r c) (e : Fin r → ℕ) :
+    WideRow r a b c → Prop
+  | radial (g : Fin c) (i : Fin r) : WideBlockAllowed owner P e ((.inl i,.inl i),axis g)
+  | first (i : Fin r) (u : Fin a) : WideBlockAllowed owner P e ((.inr u,.inl i),axis (owner i))
+  | second (i : Fin r) (v : Fin b) : WideBlockAllowed owner P e ((.inl i,.inr v),axis (owner i))
+  | cross (i j : Fin r) (ho : owner i=owner j) (he : e i<e j) :
+      WideBlockAllowed owner P e ((.inl i,.inl j),P i)
+  | transpose (i j : Fin r) (ho : owner i=owner j) (he : e i<e j) :
+      WideBlockAllowed owner P e ((.inl j,.inl i),P i)
+
+theorem WideBlockAllowed.mem_ordered {owner : Fin r → Fin c} {P : ListOf r c} {e : Fin r → ℕ}
+    {K : WideRow r a b c} (h : WideBlockAllowed owner P e K)
+    (x : ListOf r a) (y : ListOf r b) :
+    box (valAt x K.1.1) (valAt y K.1.2) K.2 ∈ wideOrderedRows x y (axis ∘ owner) P e := by
+  let Z := axis ∘ owner
+  cases h with
+  | radial g i => exact Submodule.mem_sup_left (last_mem x y Z i (axis g))
+  | first i u => exact Submodule.mem_sup_left (first_mem x y Z i (axis u))
+  | second i v => exact Submodule.mem_sup_left (middle_mem x y Z i (axis v))
+  | cross i j ho he => exact Submodule.mem_sup_right (Submodule.subset_span
+      ⟨i,j,congrArg axis ho,he,Or.inl rfl⟩)
+  | transpose i j ho he => exact Submodule.mem_sup_right (Submodule.subset_span
+      ⟨i,j,congrArg axis ho,he,Or.inr rfl⟩)
+
+abbrev WideBlockIndex {G : Type*} (classify : Fin c → G) (g : G) (a b : ℕ) :=
+  Fin a × Fin b × {k : Fin c // classify k = g}
+
+variable {G J : Type*} [DecidableEq G]
+variable (classify : Fin c → G) (g : G) (T : J → WideRow r a b c)
+
+def wideBlock (x : ListOf r a) (y : ListOf r b) : Matrix (WideBlockIndex classify g a b) J ℂ :=
+  Matrix.of fun p j => box (valAt x (T j).1.1) (valAt y (T j).1.2) (T j).2 (p.1,p.2.1,p.2.2.val)
+
+def wideBlockPoly : Matrix (WideBlockIndex classify g a b) J (MvPolynomial (Raw r a b) ℂ) :=
+  Matrix.of fun p j =>
+    (Sum.elim (fun l => X (l,.inl p.1)) (fun i => C (axis i p.1)) (T j).1.1) *
+    (Sum.elim (fun l => X (l,.inr p.2.1)) (fun i => C (axis i p.2.1)) (T j).1.2) *
+    C ((T j).2 p.2.2.val)
+
+omit [DecidableEq G] in
+theorem eval_wideBlock (w : Raw r a b → ℂ) :
+    (wideBlockPoly classify g T).map (eval w) = wideBlock classify g T (rawY w) (rawZ w) := by
+  ext p j
+  simp only [Matrix.map_apply,wideBlockPoly,wideBlock,Matrix.of_apply,map_mul,box]
+  cases (T j).1.1 <;> cases (T j).1.2 <;>
+    simp [Sum.elim,valAt,rawY,rawZ,mul_assoc]
+
+theorem wideBlock_chart [Fintype J]
+    (h : ∃ x y, Function.Surjective (wideBlock classify g T x y).mulVec) :
+    Chart (fun w => Function.Surjective (wideBlock classify g T (rawY w) (rawZ w)).mulVec) := by
+  obtain ⟨x,y,hxy⟩ := h
+  have ht : Function.Surjective ((wideBlockPoly classify g T).map (eval (pack x y))).mulVec := by
+    rw [eval_wideBlock]
+    exact hxy
+  exact (chart_surjective _ _ ht).mono fun w hw => by rwa [eval_wideBlock] at hw
+
+/-- Shared owners stay together in a joint physical block. Only blocks,
+not the two sides of a shared row, get independent local witnesses.
+Polynomial nonvanishing realizes the witnesses on the same raw factors. -/
+theorem wide_grid_of_shared_block_recipes [Fintype G]
+    {I : G → Type*} [∀ g, Fintype (I g)]
+    (owner : Fin r → Fin c) (P : ListOf r c) (e : Fin r → ℕ) (he : ∀ i, 0 < e i)
+    (R : ∀ g, I g → WideRow r a b c)
+    (hR : ∀ g i, WideBlockAllowed owner P e (R g i))
+    (hsupport : ∀ g i k, classify k ≠ g → (R g i).2 k = 0)
+    (hr : ∀ g, ∃ x y, Function.Surjective (wideBlock classify g (R g) x y).mulVec) :
+    GridSpan a b c r := by
+  classical
+  have h : Chart (fun w : Raw r a b → ℂ => ∀ q : G,
+      Function.Surjective (wideBlock classify q (R q) (rawY w) (rawZ w)).mulVec) :=
+    Chart.all fun q => wideBlock_chart classify q (R q) (hr q)
+  obtain ⟨w,hw⟩ := h.ex
+  let x : ListOf r a := rawY w
+  let y : ListOf r b := rawZ w
+  let S := wideOrderedRows x y (axis ∘ owner) P e
+  apply wide_grid_of_ordered_rows x y (axis ∘ owner) P e he
+  apply top_unique
+  intro V _
+  change V ∈ S
+  let split (q : G) : Ambient a b c := fun k =>
+    if classify k.2.2 = q then V k else 0
+  have hq (q : G) : split q ∈ S := by
+    obtain ⟨u,hu⟩ := hw q (fun k => V (k.1,k.2.1,k.2.2.val))
+    have heq : split q = ∑ i, u i • box (valAt x (R q i).1.1) (valAt y (R q i).1.2) (R q i).2 := by
+      ext p
+      by_cases hclass : classify p.2.2 = q
+      · have hh := congrFun hu (p.1,p.2.1,⟨p.2.2,hclass⟩)
+        change (wideBlock classify q (R q) x y).mulVec u (p.1,p.2.1,⟨p.2.2,hclass⟩) = V p at hh
+        rw [Matrix.mulVec_apply_eq_sum] at hh
+        rw [show split q p = V p by simp [split,hclass],← hh]
+        simp only [wideBlock, Matrix.of_apply,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+        exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
+      · simp [split,hclass,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,box,hsupport _ _ _ hclass]
+    rw [heq]
+    exact S.sum_mem fun i _ => S.smul_mem _ ((hR q i).mem_ordered x y)
+  have hs : (∑ q, split q) = V := by
+    ext p
+    simp [split,Finset.sum_apply]
+  rw [← hs]
+  exact S.sum_mem fun q _ => hq q
+
+#print axioms wide_grid_of_shared_block_recipes
+end
+end RectangularH3.Packet
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanLowMemory/ProjectedLift.lean
+
+モジュール: `ProjectedLift`。復元先: `src/ProjectedLift.lean`。SHA-256: `91ce7f3e4c5f613867079c21b8635bcbde7098ed2ad13c54e0470c2c8baa0bb5`。
+
+```lean
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Prod
+
+/-!
+# Rank via a projection and a kernel block
+
+These are exact linear-map interfaces, with no finite-dimensional or matrix
+enumeration assumptions. They let a tangent-rank proof work in a projected
+target after accounting for the rows that vanish in that projection.
+-/
+
+namespace RectangularH3
+
+section Projected
+
+variable {K M N Q P H : Type*} [Semiring K]
+  [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
+  [AddCommGroup Q] [Module K Q] [AddCommGroup P] [Module K P]
+  [AddCommGroup H] [Module K H]
+
+/-- Fill a target by first hitting its projection and then hitting the
+remaining vector in the projection kernel. The second lift must produce
+actual values of the same map, not independent abstract replacement rows. -/
+theorem surjective_of_projected_and_kernel
+    (F : M →ₗ[K] N) (π : N →ₗ[K] Q)
+    (hp : Function.Surjective (π.comp F))
+    (hk : ∀ n ∈ LinearMap.ker π, ∃ m, F m = n) :
+    Function.Surjective F := by
+  intro n
+  obtain ⟨m, hm⟩ := hp (π n)
+  change π (F m) = π n at hm
+  have hd : n - F m ∈ LinearMap.ker π := by
+    rw [LinearMap.mem_ker, map_sub, hm, sub_self]
+  obtain ⟨u, hu⟩ := hk (n - F m) hd
+  exact ⟨u + m, by rw [map_add, hu, sub_add_cancel]⟩
+
+/-- A commuting certificate for the kernel block. The ambient target N
+never becomes a computed square matrix. The witness D can be rectangular. -/
+theorem surjective_of_projected_lift
+    (F : M →ₗ[K] N) (π : N →ₗ[K] Q)
+    (e : P →ₗ[K] N) (u : H →ₗ[K] M) (D : H →ₗ[K] P)
+    (hp : Function.Surjective (π.comp F))
+    (he : LinearMap.range e = LinearMap.ker π)
+    (hu : F.comp u = e.comp D)
+    (hD : Function.Surjective D) :
+    Function.Surjective F := by
+  refine surjective_of_projected_and_kernel F π hp ?_
+  intro n hn
+  rw [← he] at hn
+  obtain ⟨p, hp⟩ := LinearMap.mem_range.mp hn
+  obtain ⟨h, hh⟩ := hD p
+  have hcomp := DFunLike.congr_fun hu h
+  change F (u h) = e (D h) at hcomp
+  exact ⟨u h, by rw [hcomp, hh, hp]⟩
+
+/-- If the projection is onto, the projected and kernel conditions together
+are also necessary. -/
+theorem surjective_iff_projected_and_kernel
+    (F : M →ₗ[K] N) (π : N →ₗ[K] Q) (hπ : Function.Surjective π) :
+    Function.Surjective F ↔
+      Function.Surjective (π.comp F) ∧
+      (∀ n ∈ LinearMap.ker π, ∃ m, F m = n) := by
+  constructor
+  · intro hF
+    exact ⟨hπ.comp hF, fun n _ => hF n⟩
+  · rintro ⟨hp, hk⟩
+    exact surjective_of_projected_and_kernel F π hp hk
+
+end Projected
+
+section Triangular
+
+variable {K X Y U V : Type*} [Semiring K]
+  [AddCommGroup X] [Module K X] [AddCommGroup Y] [Module K Y]
+  [AddCommGroup U] [Module K U] [AddCommGroup V] [Module K V]
+
+/-- Rectangular lower triangular block map. Off-diagonal values are not
+needed to certify rank, only to produce preimages. -/
+theorem lower_block_surjective (A : X →ₗ[K] U) (B : X →ₗ[K] V) (D : Y →ₗ[K] V)
+    (hA : Function.Surjective A) (hD : Function.Surjective D) :
+    Function.Surjective (fun x : X × Y => (A x.1, B x.1 + D x.2)) := by
+  rintro ⟨u, v⟩
+  obtain ⟨x, hx⟩ := hA u
+  obtain ⟨y, hy⟩ := hD (v - B x)
+  refine ⟨(x,y), Prod.ext hx ?_⟩
+  change B x + D y = v
+  rw [hy, add_comm, sub_add_cancel]
+
+end Triangular
+
+#print axioms surjective_of_projected_and_kernel
+#print axioms surjective_of_projected_lift
+#print axioms surjective_iff_projected_and_kernel
+#print axioms lower_block_surjective
+
+end RectangularH3
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanLowMemory/ModularLift.lean
+
+モジュール: `ModularLift`。復元先: `src/ModularLift.lean`。SHA-256: `16c9f93001d3b884e544511e55ff50738ac694aa5e05da43bd7cbeccf0ab1a38`。
+
+```lean
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Lift certificates from reduction modulo n to characteristic zero
+
+No map from ZMod n into a characteristic-zero field is assumed.
+The proof lifts a modular right inverse entrywise to integers and uses the
+fact that a determinant reducing to 1 cannot have been zero. This avoids
+choosing or computing a square ambient minor during certificate replay.
+-/
+
+namespace RectangularH3
+
+open Matrix
+
+section Base
+
+variable {I J F : Type*} [Fintype I] [Fintype J] [DecidableEq I]
+  [Field F] [CharZero F]
+
+/-- One nonzero modular determinant suffices for a nonzero characteristic-zero
+determinant. There is no primality premise. -/
+theorem int_det_nonzero_of_mod {p : ℕ} (A : Matrix I I ℤ)
+    (h : (A.map (Int.castRingHom (ZMod p))).det ≠ 0) :
+    (A.map (Int.castRingHom F)).det ≠ 0 := by
+  rw [← RingHom.mapMatrix_apply, ← RingHom.map_det] at h ⊢
+  intro hz
+  have hcast : ((A.det : ℤ) : F) = (0 : F) := hz
+  have hz' : A.det = 0 := Int.cast_eq_zero.mp hcast
+  exact h (by rw [hz', map_zero])
+
+/-- Use a modular right inverse for a possibly rectangular integer matrix.
+Neither the lifted square product nor its determinant is evaluated. -/
+theorem int_matrix_surjective_of_mod_rightInverse {p : ℕ} [Nontrivial (ZMod p)]
+    (A : Matrix I J ℤ) (B : Matrix J I (ZMod p))
+    (hAB : A.map (Int.castRingHom (ZMod p)) * B = 1) :
+    Function.Surjective (A.map (Int.castRingHom F)).mulVec := by
+  let B₀ : Matrix J I ℤ := B.map ZMod.cast
+  have hB : B₀.map (Int.castRingHom (ZMod p)) = B := by
+    ext j i
+    exact ZMod.intCast_zmod_cast (B j i)
+  have h₀ : ((A * B₀).map (Int.castRingHom (ZMod p))).det ≠ 0 := by
+    rw [Matrix.map_mul, hB, hAB, Matrix.det_one]
+    exact one_ne_zero
+  have hdet : ((A * B₀).map (Int.castRingHom F)).det ≠ 0 :=
+    int_det_nonzero_of_mod _ h₀
+  let A' : Matrix I J F := A.map (Int.castRingHom F)
+  let B' : Matrix J I F := B₀.map (Int.castRingHom F)
+  have hdet' : (A' * B').det ≠ 0 := by
+    simpa only [A', B', Matrix.map_mul] using hdet
+  have hs : Function.Surjective (A' * B').mulVec :=
+    Matrix.mulVec_surjective_iff_isUnit.mpr
+      ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hdet'))
+  intro y
+  obtain ⟨u, hu⟩ := hs y
+  exact ⟨B'.mulVec u, (Matrix.mulVec_mulVec _ _ _).trans hu⟩
+
+/-- A compact block proof of modular surjectivity can be lifted directly;
+there is no need to emit the modular right inverse. -/
+theorem int_matrix_surjective_of_mod {p : ℕ} [Nontrivial (ZMod p)]
+    (A : Matrix I J ℤ)
+    (h : Function.Surjective (A.map (Int.castRingHom (ZMod p))).mulVec) :
+    Function.Surjective (A.map (Int.castRingHom F)).mulVec := by
+  obtain ⟨B,hB⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp h
+  exact int_matrix_surjective_of_mod_rightInverse A B hB
+
+/-- Square finite-field kernel certificates imply characteristic-zero
+surjectivity. Requires a field structure for the modular matrix. -/
+theorem int_square_surjective_of_mod_injective {p : ℕ} [Fact p.Prime]
+    (A : Matrix I I ℤ)
+    (h : Function.Injective (A.map (Int.castRingHom (ZMod p))).mulVec) :
+    Function.Surjective (A.map (Int.castRingHom F)).mulVec := by
+  have hu : IsUnit (A.map (Int.castRingHom (ZMod p))) :=
+    Matrix.mulVec_injective_iff_isUnit.mp h
+  have hs : Function.Surjective (A.map (Int.castRingHom (ZMod p))).mulVec :=
+    Matrix.mulVec_surjective_iff_isUnit.mpr hu
+  exact int_matrix_surjective_of_mod (F := F) A hs
+
+end Base
+
+#print axioms int_det_nonzero_of_mod
+#print axioms int_matrix_surjective_of_mod_rightInverse
+#print axioms int_matrix_surjective_of_mod
+#print axioms int_square_surjective_of_mod_injective
+
+end RectangularH3
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanLowMemory/ProjectedTangent.lean
+
+モジュール: `ProjectedTangent`。復元先: `src/ProjectedTangent.lean`。SHA-256: `70f36bb079191988b525623567e7957fb9a85395e2a5e5ad06bc842c6072278b`。
+
+```lean
+import ProjectedLift
+import ModularLift
+import Target
+import Mathlib.Tactic.Ring
+
+/-!
+# Interface to the literal rectangular-H3 tangent matrix
+
+The finite certificate can prove surjectivity of the integral tangent at its
+modular coordinates by a projected front + residual test. Lifting to complex
+coefficients and then to the bounded integer grid needs no ambient finite
+elimination. This module does not discharge any H3 format's certificate.
+-/
+
+namespace RectangularH3
+
+open Matrix
+open scoped BigOperators
+
+abbrev TensorIndex (a b c : Nat) := Fin a × Fin b × Fin c
+abbrev ArmIndex (a b c r : Nat) := Fin r × (Fin a ⊕ (Fin b ⊕ Fin c))
+
+/-- Columns of the literal derivatives with respect to each factor
+coordinate. No tensor-product bases need to be expanded by the checker. -/
+def tangentMatrix {R : Type*} [Semiring R] {a b c r : Nat}
+    (x : Fin r → Fin a → R) (y : Fin r → Fin b → R) (z : Fin r → Fin c → R) :
+    Matrix (TensorIndex a b c) (ArmIndex a b c r) R :=
+  fun (i,j,k) (t,s) =>
+    match s with
+    | .inl h => if h = i then y t j * z t k else 0
+    | .inr (.inl h) => if h = j then x t i * z t k else 0
+    | .inr (.inr h) => if h = k then x t i * y t j else 0
+
+theorem tangentMatrix_map {R S : Type*} [Semiring R] [Semiring S] {a b c r : Nat}
+    (f : R →+* S)
+    (x : Fin r → Fin a → R) (y : Fin r → Fin b → R) (z : Fin r → Fin c → R) :
+    (tangentMatrix x y z).map f =
+      tangentMatrix (fun t i => f (x t i)) (fun t j => f (y t j)) (fun t k => f (z t k)) := by
+  ext ⟨i,j,k⟩ ⟨t,s|s|s⟩ <;> simp only [Matrix.map_apply, tangentMatrix] <;>
+    split <;> simp
+
+theorem tangentMatrix_action {R : Type*} [CommSemiring R] {a b c r : Nat}
+    (x : Fin r → Fin a → R) (y : Fin r → Fin b → R) (z : Fin r → Fin c → R)
+    (q : ArmIndex a b c r → R) (i : Fin a) (j : Fin b) (k : Fin c) :
+    (tangentMatrix x y z).mulVec q (i,j,k) = ∑ t : Fin r,
+      (q (t,.inl i) * (y t j * z t k) + x t i * (q (t,.inr (.inl j)) * z t k) +
+        x t i * (y t j * q (t,.inr (.inr k)))) := by
+  change (∑ s : ArmIndex a b c r, tangentMatrix x y z (i,j,k) s * q s) = _
+  rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro t _
+  rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
+  simp [tangentMatrix, ite_mul, Finset.sum_ite_eq']
+  ring
+
+theorem complexSpan_of_tangent_matrix {a b c r : Nat}
+    (x : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ)
+    (h : Function.Surjective (tangentMatrix x y z).mulVec) :
+    ComplexSpan a b c r := by
+  refine ⟨x,y,z,?_⟩
+  intro T
+  obtain ⟨q,hq⟩ := h (fun (i,j,k) => T i j k)
+  refine ⟨fun t i => q (t,.inl i), fun t j => q (t,.inr (.inl j)),
+    fun t k => q (t,.inr (.inr k)), ?_⟩
+  intro i j k
+  exact (congrFun hq (i,j,k)).symm.trans (tangentMatrix_action x y z q i j k)
+
+theorem complexSpan_of_mod_tangent {a b c r p : Nat} [Nontrivial (ZMod p)]
+    (x : Fin r → Fin a → ZMod p) (y : Fin r → Fin b → ZMod p) (z : Fin r → Fin c → ZMod p)
+    (h : Function.Surjective (tangentMatrix x y z).mulVec) :
+    ComplexSpan a b c r := by
+  let x₀ : Fin r → Fin a → ℤ := fun t i => ZMod.cast (x t i)
+  let y₀ : Fin r → Fin b → ℤ := fun t i => ZMod.cast (y t i)
+  let z₀ : Fin r → Fin c → ℤ := fun t i => ZMod.cast (z t i)
+  have hm : (tangentMatrix x₀ y₀ z₀).map (Int.castRingHom (ZMod p)) =
+      tangentMatrix x y z := by
+    have hx : (fun t i => Int.castRingHom (ZMod p) (x₀ t i)) = x := by
+      funext t i
+      exact ZMod.intCast_zmod_cast (x t i)
+    have hy : (fun t i => Int.castRingHom (ZMod p) (y₀ t i)) = y := by
+      funext t i
+      exact ZMod.intCast_zmod_cast (y t i)
+    have hz : (fun t i => Int.castRingHom (ZMod p) (z₀ t i)) = z := by
+      funext t i
+      exact ZMod.intCast_zmod_cast (z t i)
+    rw [tangentMatrix_map, hx, hy, hz]
+  have hc : Function.Surjective ((tangentMatrix x₀ y₀ z₀).map (Int.castRingHom ℂ)).mulVec :=
+    int_matrix_surjective_of_mod _ (hm ▸ h)
+  rw [tangentMatrix_map] at hc
+  exact complexSpan_of_tangent_matrix _ _ _ hc
+
+/-- Projected modular certificates feed directly into the existing literal
+bounded-grid theorem. Q, P and H are only the certificate spaces. -/
+theorem grid_of_mod_projected_tangent {a b c r p : Nat} [Nontrivial (ZMod p)]
+    {Q P H : Type*}
+    [AddCommGroup Q] [Module (ZMod p) Q] [AddCommGroup P] [Module (ZMod p) P]
+    [AddCommGroup H] [Module (ZMod p) H]
+    (x : Fin r → Fin a → ZMod p) (y : Fin r → Fin b → ZMod p) (z : Fin r → Fin c → ZMod p)
+    (π : (TensorIndex a b c → ZMod p) →ₗ[ZMod p] Q)
+    (e : P →ₗ[ZMod p] (TensorIndex a b c → ZMod p))
+    (u : H →ₗ[ZMod p] (ArmIndex a b c r → ZMod p)) (D : H →ₗ[ZMod p] P)
+    (hp : Function.Surjective (π.comp (tangentMatrix x y z).mulVecLin))
+    (he : LinearMap.range e = LinearMap.ker π)
+    (hu : (tangentMatrix x y z).mulVecLin.comp u = e.comp D)
+    (hD : Function.Surjective D) :
+    GridSpan a b c r :=
+  grid_of_complex (complexSpan_of_mod_tangent x y z
+    (surjective_of_projected_lift _ π e u D hp he hu hD))
+
+#print axioms tangentMatrix_map
+#print axioms tangentMatrix_action
+#print axioms complexSpan_of_tangent_matrix
+#print axioms complexSpan_of_mod_tangent
+#print axioms grid_of_mod_projected_tangent
+
+end RectangularH3
+```
+
+
+### Friedland/Workstreams/RECT-H3/2026-12-16/paper/LeanLowMemory/SmallModGrid.lean
+
+モジュール: `SmallModGrid`。復元先: `src/SmallModGrid.lean`。SHA-256: `e5f362532dbe9f8d22f15bf44bdafbb9c498a5c0695c94f30087ae5ed2b0231b`。
+
+```lean
+import ProjectedTangent
+
+/-!
+# A small modulus gives a bounded witness directly
+
+When p ≤ 2abc+1, every canonical representative in ZMod p already lies in
+the official grid. In this branch, lifting a modular tangent certificate
+uses no polynomial interpolation at all.
+-/
+
+namespace RectangularH3
+
+theorem grid_of_mod_tangent_of_modulus_le {a b c r p : Nat}
+    [NeZero p] [Nontrivial (ZMod p)] (hsize : p ≤ 2 * (a * b * c) + 1)
+    (x : Fin r → Fin a → ZMod p) (y : Fin r → Fin b → ZMod p) (z : Fin r → Fin c → ZMod p)
+    (h : Function.Surjective (tangentMatrix x y z).mulVec) :
+    GridSpan a b c r := by
+  let rep (n : ZMod p) : Fin (2 * (a * b * c) + 1) := ⟨n.val, (ZMod.val_lt n).trans_le hsize⟩
+  have hrep (n : ZMod p) : (Int.castRingHom (ZMod p)) ((rep n).val : ℤ) = n := by
+    change (((rep n).val : ℤ) : ZMod p) = n
+    rw [Int.cast_natCast]
+    exact ZMod.natCast_zmod_val n
+  let X := fun t i => rep (x t i)
+  let Y := fun t j => rep (y t j)
+  let Z := fun t k => rep (z t k)
+  let A := tangentMatrix
+    (fun t i => ((X t i).val : ℤ))
+    (fun t j => ((Y t j).val : ℤ))
+    (fun t k => ((Z t k).val : ℤ))
+  have hm : A.map (Int.castRingHom (ZMod p)) = tangentMatrix x y z := by
+    simp only [A, tangentMatrix_map, X, Y, Z, hrep]
+  have hc : Function.Surjective (A.map (Int.castRingHom ℂ)).mulVec :=
+    int_matrix_surjective_of_mod A (hm ▸ h)
+  let pX := fun t i => ((X t i).val : ℂ)
+  let pY := fun t j => ((Y t j).val : ℂ)
+  let pZ := fun t k => ((Z t k).val : ℂ)
+  have hc' : Function.Surjective (tangentMatrix pX pY pZ).mulVec := by
+    dsimp only [A] at hc
+    rw [tangentMatrix_map] at hc
+    simpa only [Int.coe_castRingHom, Int.cast_natCast, pX, pY, pZ] using hc
+  refine ⟨X,Y,Z,?_⟩
+  intro T
+  obtain ⟨q,hq⟩ := hc' (fun (i,j,k) => T i j k)
+  refine ⟨fun t i => q (t,.inl i), fun t j => q (t,.inr (.inl j)),
+    fun t k => q (t,.inr (.inr k)), ?_⟩
+  intro i j k
+  exact (congrFun hq (i,j,k)).symm.trans (tangentMatrix_action pX pY pZ q i j k)
+
+theorem grid_of_mod_projected_tangent_of_modulus_le {a b c r p : Nat}
+    [NeZero p] [Nontrivial (ZMod p)] (hsize : p ≤ 2 * (a * b * c) + 1)
+    {Q P H : Type*}
+    [AddCommGroup Q] [Module (ZMod p) Q] [AddCommGroup P] [Module (ZMod p) P]
+    [AddCommGroup H] [Module (ZMod p) H]
+    (x : Fin r → Fin a → ZMod p) (y : Fin r → Fin b → ZMod p) (z : Fin r → Fin c → ZMod p)
+    (π : (TensorIndex a b c → ZMod p) →ₗ[ZMod p] Q)
+    (e : P →ₗ[ZMod p] (TensorIndex a b c → ZMod p))
+    (u : H →ₗ[ZMod p] (ArmIndex a b c r → ZMod p)) (D : H →ₗ[ZMod p] P)
+    (hp : Function.Surjective (π.comp (tangentMatrix x y z).mulVecLin))
+    (he : LinearMap.range e = LinearMap.ker π)
+    (hu : (tangentMatrix x y z).mulVecLin.comp u = e.comp D)
+    (hD : Function.Surjective D) :
+    GridSpan a b c r :=
+  grid_of_mod_tangent_of_modulus_le hsize x y z
+    (surjective_of_projected_lift _ π e u D hp he hu hD)
+
+#print axioms grid_of_mod_tangent_of_modulus_le
+#print axioms grid_of_mod_projected_tangent_of_modulus_le
+
+end RectangularH3
+```
