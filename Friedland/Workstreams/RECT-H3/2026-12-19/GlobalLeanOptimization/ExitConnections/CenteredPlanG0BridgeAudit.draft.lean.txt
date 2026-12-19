@@ -1,0 +1,89 @@
+import CenteredCyclicNumeric
+import CenteredRawGuardsAudit
+import Mathlib.Algebra.BigOperators.Fin
+import CenteredRawNum00
+namespace RectangularH3.Centered.FloorRoster
+noncomputable section
+open Packet Histogram
+
+set_option maxRecDepth 12000
+set_option maxHeartbeats 4000000
+
+abbrev literalTail := ArithmeticAudit.literalTail
+abbrev literalMask := ArithmeticAudit.literalMask
+def literalDiff (i : Fin 25) : Nat := size 1182 i + size 1182 (succ i) - 77
+
+def actualPlan : Plan 25 77 1182 where
+  ha := by decide
+  hr := by decide
+  next := succ
+  primary := succ ∘ succ
+  secondary := succ ∘ succ ∘ succ
+  tail := literalTail
+  diff := literalDiff
+  mask := literalMask
+  tailFits := ArithmeticAudit.chartGuards.1
+  debt := ArithmeticAudit.chartGuards.2.1
+  protectedCore := ArithmeticAudit.chartGuards.2.2.1
+  protectedTail := ArithmeticAudit.chartGuards.2.2.2.1
+  width := ArithmeticAudit.chartGuards.2.2.2.2.1
+  sizeFits := ArithmeticAudit.chartGuards.2.2.2.2.2
+
+private theorem ha : 4 ≤ 25 := by decide
+private theorem hn : actualPlan.next = succ := rfl
+private theorem hc : ∀ g : Fin 25, size 1182 g + size 1182 (reverse g ⟨0, by decide⟩) ≤ 159 := ArithmeticAudit.receiverGuards.1
+private abbrev Bs (g : Fin 25) := actualPlan.cyclicBanks ha hn hc g
+private theorem hp : ∀ g, size 1182 (reverse g ⟨1, by decide⟩) ≤ (Bs g).e := ArithmeticAudit.receiverGuards.2.1
+private theorem hs : ∀ g, size 1182 (reverse g ⟨2, by decide⟩) ≤ (Bs g).e := ArithmeticAudit.receiverGuards.2.2
+private abbrev Ps (g : Fin 25) := actualPlan.cyclicPairs ha hn hc hp hs g
+
+private abbrev w (g : Fin 25) := (Ps g).primaryWeight (actualPlan.paint (reverse g ⟨1,by decide⟩))
+private abbrev z (g : Fin 25) := (Ps g).secondaryWeight (actualPlan.paint (reverse g ⟨2,by decide⟩))
+
+private theorem actual_eq (g : Fin 25) :
+    overlapReceiptCheck (w g) (z g)
+      (ArithmeticAudit.permAt ArithmeticAudit.pa g) (ArithmeticAudit.permAt ArithmeticAudit.pi g)
+      (ArithmeticAudit.permAt ArithmeticAudit.qa g) (ArithmeticAudit.permAt ArithmeticAudit.qi g)
+      (Bs g).e (Bs g).k = ArithmeticAudit.rowPass g := rfl
+
+private def gzero : Fin 25 := ⟨0, by decide⟩
+def trueCap (g : Fin 25) : Prop :=
+   ∀ t ≤ (Bs g).k + 1, paddedCount (Bs g).e (w g) t +
+     paddedCount (Bs g).e (z g) ((Bs g).k+1-t) ≤ (Bs g).e
+
+def trueDemand (g : Fin 25) : Prop :=
+   (Bs g).e * (Bs g).k - (1182-size 1182 g-size 1182 (reverse g ⟨0,by decide⟩)) ≤
+       (Finset.sum Finset.univ (fun v => w g v - 1)) +
+       (Finset.sum Finset.univ (fun v => z g v - 1))
+
+theorem receiver0_actualCap : trueCap gzero :=
+  paddedCount_of_overlapReceiptCheck (w gzero) (z gzero)
+    (ArithmeticAudit.permAt ArithmeticAudit.pa gzero) (ArithmeticAudit.permAt ArithmeticAudit.pi gzero)
+    (ArithmeticAudit.permAt ArithmeticAudit.qa gzero) (ArithmeticAudit.permAt ArithmeticAudit.qi gzero)
+    ((actual_eq gzero).trans ArithmeticAudit.ok00)
+
+theorem receiver0_actualDemand : trueDemand gzero := by
+  simpa only [trueDemand, ArithmeticAudit.demand,List.sum_ofFn] using ArithmeticAudit.demand00
+
+theorem exactGrid_if_remaining {hCap : ∀ g, g ≠ gzero → trueCap g}
+    {hDemand : ∀ g, g ≠ gzero → trueDemand g} :
+    GridSpan 25 77 159 (expected 25 77 159) := by
+  have hr : expected 25 77 159 = 1182 := by decide +kernel
+  rw [hr]
+  refine actualPlan.grid_of_numerical_masks ha hn hc hp hs ?_ ?_
+  · change ∀ g, trueCap g
+    intro g
+    by_cases h : g = gzero
+    · simpa only [h] using receiver0_actualCap
+    · exact hCap g h
+  · change ∀ g, trueDemand g
+    intro g
+    by_cases h : g = gzero
+    · simpa only [h] using receiver0_actualDemand
+    · exact hDemand g h
+
+#print axioms receiver0_actualCap
+#print axioms receiver0_actualDemand
+#print axioms exactGrid_if_remaining
+end
+end RectangularH3.Centered.FloorRoster
