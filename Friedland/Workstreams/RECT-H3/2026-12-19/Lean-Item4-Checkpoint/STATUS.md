@@ -1165,3 +1165,20 @@ This is not the fixed-record incidence comparison. The nonfull uniform-fibre
 premises and the identification with the derivative and cancellation of
 physical fixed-record incidence still have to be discharged before this
 closes the CORE_FANS branch; no new finite example is counted.
+
+## Both supports on one generic chart; original radial quotient
+
+The common generic raw Gram chart now supplies the entire lower-bound
+comparison for both support strata under the proposed span defect. In the
+nonfull stratum the actual coefficient space equals the conormal column
+space, so the common width immediately gives the fixed fibre dimensions.
+The positive corank is a consequence of the assumed defect, not an additional
+premise. No finite cases or alternate configuration are used.
+
+The actual whole-contact derivative has representatives along the same
+fixed-pair arcs on the maximal border-and-projected-rank open. Its values
+lie in the radial-annihilator quotient because the original radial columns
+have simultaneous zero border value and zero border derivative. The
+quotient inclusion preserves the motion rank. The fixed-record incidence
+upper comparison on physical tangent directions has not been proved by this
+checkpoint. Item 4 remains open.
