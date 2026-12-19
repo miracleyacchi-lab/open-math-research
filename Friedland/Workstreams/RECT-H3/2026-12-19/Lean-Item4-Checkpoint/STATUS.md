@@ -1001,3 +1001,21 @@ Lean path and independent kernel replay, using the original source,
 target and physical rank certificate. This makes 46/76 local gates
 including the two pilots. The official aggregated row and Item 4
 are not closed.
+
+## Fixed-chart rational Jacobian bridge and further literal checks
+
+`CoreFanPhysicalFinitePresentation490` constructs the characteristic
+zero derivations from algebraic independence in the genuine rational
+field of the original finite coordinates. `CoreFanPhysicalDominantSeed491`
+and `CoreFanPhysicalActualDominance492` use that to obtain a full-rank
+original Jacobian and then the strict intrinsic differential.
+The actual higher record's fixed-chart guard hitting and its
+pointwise germ alignment are still explicit inputs; this is not
+a proof of dominance for that whole record family.
+
+`CoreFanCert35W200Join251` adds one verified literal rank gate,
+bringing the count to 47/76 including pilots.
+For the already counted #47, `CoreFanCert47W200Vertex250` and
+`CoreFanCert47W200Prefix257` now verify the actual vertex and
+prefix interfaces. This does not increment the gate count or
+close an official row by itself.
