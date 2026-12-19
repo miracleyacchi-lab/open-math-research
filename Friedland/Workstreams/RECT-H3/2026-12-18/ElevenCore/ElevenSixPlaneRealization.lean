@@ -207,4 +207,32 @@ theorem fourGraph_spanning_dense (d h : ℕ) (hd : 0 < d) (hh : h ≤ 3*d) :
   (fourGraphMinor_dense d h hd hh).mono
     (fun L hL => fourGraphMinor_spanning d h hd hh L hL)
 
+/-- Select a realizable six-plane record with its first four row
+images spanning the entire quotient. -/
+theorem six_plane_selection_four_spanning
+    {U : Type*} (d h : ℕ) (hd : 0 < d) (hh : h ≤ 3*d)
+    (good : Set U) (incidence : U → Prop)
+    (frame : U → Fin 6 → (Fin d → ℂ) →ₗ[ℂ]
+      ((Fin d → ℂ) × (Fin h → ℂ)))
+    (hr : {L : Fin 6 → Fin h → Fin d → ℂ |
+      ∃ u ∈ good, incidence u ∧ ∀ i : Fin 6,
+        (frame u i).range = planeGraph (L i).mulVecLin} ∈
+      𝓝 (0 : Fin 6 → Fin h → Fin d → ℂ)) :
+    ∃ u ∈ good, incidence u ∧
+      (⨆ i : Fin 4, (frame u ⟨i.val, by omega⟩).range) = ⊤ := by
+  classical
+  let G : Set (Fin 6 → Fin h → Fin d → ℂ) :=
+    {L | (⨆ i : Fin 4, planeGraph ((L ⟨i.val, by omega⟩).mulVecLin)) = ⊤}
+  obtain ⟨L,hL,u,hu,hi,hframe⟩ :=
+    six_plane_generic_selection good incidence
+      (fun L i => planeGraph (L i).mulVecLin) frame G
+      (fourGraph_spanning_dense d h hd hh) hr
+  refine ⟨u,hu,hi,?_⟩
+  have he : (⨆ i : Fin 4, (frame u ⟨i.val, by omega⟩).range) =
+      (⨆ i : Fin 4, planeGraph ((L ⟨i.val, by omega⟩).mulVecLin)) := by
+    congr 1
+    funext i
+    exact hframe _
+  exact he.trans hL
+
 end RectangularH3.ElevenCore
