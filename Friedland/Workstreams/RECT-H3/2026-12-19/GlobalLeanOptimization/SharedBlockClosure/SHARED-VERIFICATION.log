@@ -1,0 +1,151 @@
+H3 shared block closure checkpoint — strict Lean and independent kernel
+Lean 4.33.1; research checkout d367950139538e540e52769a5f49dd9bf3ef0db7.
+Guard: shared lock, 4450000 KiB minimum available, lean -j1 -M3350 -DwarningAsError=true; independent leanchecker. No increase.
+[CenteredGroupedWidthRange]
+ebe242dfcaea721d236c884ce87cf565bf450bc1d51d63f39eff367f8f98009e  CenteredGroupedWidthRange.lean
+strict wall=5.064 peakKiB=1784136 exit=0
+independent wall=2.173 peakKiB=1515648 exit=0
+'RectangularH3.Centered.ResidueGridAudit.grouped_width_of_range' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.ResidueGridAudit.all_paired_mass_of_grouped_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[CenteredGroupA25B045N04]
+c96def91d160c700a240b1de2b44700458e16cfbb85c6ae56220d92753206494  CenteredGroupA25B045N04.lean
+strict wall=5.565 peakKiB=2317328 exit=0
+independent wall=6.354 peakKiB=2055900 exit=0
+'RectangularH3.Centered.ResidueGridAudit.group_25_45_4_ok' depends on axioms: [propext]
+[CenteredGroupA25B049N04]
+3e72628871a9eb0ddd22a5a0ed87c3bcdbae8d43fcfc3bd1424c035a43bc72f8  CenteredGroupA25B049N04.lean
+strict wall=6.534 peakKiB=2316744 exit=0
+independent wall=8.212 peakKiB=2131752 exit=0
+'RectangularH3.Centered.ResidueGridAudit.group_25_49_4_ok' depends on axioms: [propext]
+[CenteredGroupA25B053N04]
+62ebdcea01545b262a33a6970eeadcb25fac71cf29b22d58831440e6a8834cfa  CenteredGroupA25B053N04.lean
+strict wall=7.311 peakKiB=2309244 exit=0
+independent wall=9.046 peakKiB=2174892 exit=0
+'RectangularH3.Centered.ResidueGridAudit.group_25_53_4_ok' depends on axioms: [propext]
+[CenteredHallRosterBridge]
+1118c05a7bf37a113a7b84af12ec6155141c04481bede17c9e4955b3880a60b3  CenteredHallRosterBridge.lean
+strict wall=2.461 peakKiB=1720108 exit=0
+independent wall=2.631 peakKiB=1436360 exit=0
+'RectangularH3.Centered.rosterHallLift_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.hall_roster_short_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+[CenteredHallRosterSlots]
+3b9eae0c227463a3d96d844f54fe0b793b7203995de78e98f14bc807b36a5954  CenteredHallRosterSlots.lean
+strict wall=1.965 peakKiB=1760272 exit=0
+independent wall=2.298 peakKiB=1492352 exit=0
+'RectangularH3.Centered.hall_roster_slots_of_shift_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+[CenteredHallFixedLayout]
+c17ecb7835e6afd2d27ccb30c777cb3429b3e4d86b1bd6dff4b1347844524c7b  CenteredHallFixedLayout.lean
+strict wall=2.823 peakKiB=3027780 exit=0
+independent wall=4.170 peakKiB=2606740 exit=0
+'RectangularH3.Centered.hallShiftCheck_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.hallOwner_two_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[CenteredHallFixedGate]
+89d1fbff29ba9fa5da88ceb8cef8a3c6d189ae44c07a523148dc0298a18366fb  CenteredHallFixedGate.lean
+strict wall=2.385 peakKiB=2944248 exit=0
+independent wall=3.885 peakKiB=2540180 exit=0
+'RectangularH3.Centered.hallSenderProductSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.hallFixedSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+[CenteredLiteralPlanBands]
+6ee083293007b99ac8a46aa65edd524ffbc034e429bd164b25ad2b7bc3be6a58  CenteredLiteralPlanBands.lean
+strict wall=2.668 peakKiB=2971868 exit=0
+independent wall=4.344 peakKiB=2553988 exit=0
+'RectangularH3.Centered.FloorRoster.Plan.grid_of_literal_plan_bands' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[CoreFanCommonBaseAdapter]
+8f7e51f94d53e9dad032c2a8d48b0eaecd210dcba0d444d889208540f2ea4b0c  CoreFanCommonBaseAdapter.lean
+strict wall=8.639 peakKiB=3369540 exit=0
+independent wall=4.020 peakKiB=2942240 exit=0
+'RectangularH3.FortyEight.SmallWide.physical_restore_frame_transport_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FortyEight.SmallWide.actual_624_common_base_cancellation_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[CoreFanFixedBaseHReal]
+487df4658ff348cc95fa729351c6dddab23a04f0bf0235356082206d1d9d9322  CoreFanFixedBaseHReal.lean
+strict wall=6.525 peakKiB=3313016 exit=0
+independent wall=3.786 peakKiB=2856308 exit=0
+'RectangularH3.FortyEight.SmallWide.actual_hReal_selected_base_from_matrix_jets_scratch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[ProjectiveAnchoredConormal143]
+3b18ae02cba1a398a36e49884acadd4b35baba660c6ddb596c262416ac7947f8  ProjectiveAnchoredConormal143.lean
+strict wall=6.123 peakKiB=2433844 exit=0
+independent wall=3.007 peakKiB=2078336 exit=0
+'RectangularH3.Projective.nonzero_conormal_at_exact_marks143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.record_open_exact_nonzero_conormal143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.actual_fixed_anchor_record_conormal_arc143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.actual_fixed_anchor_conormal_open_join143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[ProjectiveOuterFlagMotion143]
+466b1cd99ac55cb04fa2b5ab39a2f48335f5db3349864f95967dc54b802b338f  ProjectiveOuterFlagMotion143.lean
+strict wall=7.148 peakKiB=2406616 exit=0
+independent wall=2.994 peakKiB=2073408 exit=0
+'RectangularH3.Projective.actual_outer_columns_with_motion_readback143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.actual_outer_polynomial_columns_same_base143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[BraidRepFlatMany]
+c48ae09b49b83ec2dabba1d56d9009bcf04114268c4209463e32945d58887c44  BraidRepFlatMany.lean
+strict wall=5.706 peakKiB=2977564 exit=0
+independent wall=3.379 peakKiB=2530424 exit=0
+'BraidFlatManyAudit.realize_fixed_mask_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidFlatManyAudit.actual_flat_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BraidRepFlatManyAudit.g0_near_flat_105_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WideSharedBlockAssembly]
+5d102c05bc408eec09641c06a7bb71712bdf4e8ba1b01b5d015b85e5f02e7ba5  WideSharedBlockAssembly.lean
+strict wall=4.018 peakKiB=2961260 exit=0
+independent wall=3.129 peakKiB=2536548 exit=0
+'RectangularH3.Packet.wide_grid_of_shared_block_recipes' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WideSharedLocal]
+8283e64e871ac804a5bb75bbd727cbaffe076e49cc7a53cb39ee3a4dc79e7d4b  WideSharedLocal.lean
+strict wall=4.171 peakKiB=3023580 exit=0
+independent wall=3.282 peakKiB=2590404 exit=0
+'RectangularH3.Packet.wide_block_rank_of_local_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.wide_block_shared_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.wide_block_normalized_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.wide_block_normalized_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WideLocalSliceCapacity]
+7f49572201c0fdfd1b3628486f399173af5fa75bc5e5d81e8c02df86de9af1cf  WideLocalSliceCapacity.lean
+strict wall=5.066 peakKiB=2998332 exit=0
+independent wall=3.469 peakKiB=2582000 exit=0
+'RectangularH3.Packet.wide_local_block_rank_from_separated_slices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[WideSharedPairClasses]
+fcc53570eed8d75fd1d1e7fb841f33edebacf65ca0d448638614642930827a66  WideSharedPairClasses.lean
+strict wall=9.458 peakKiB=2987236 exit=0
+independent wall=3.646 peakKiB=2600716 exit=0
+'RectangularH3.Packet.widePairClass_eq_iff' depends on axioms: [propext]
+'RectangularH3.Packet.widePairClass_share_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+[WideScalarDualGate]
+f1cf624a572639d5cce57f410980c5f66c4548da6d474cbf2b3cbb1ae83daff9  WideScalarDualGate.lean
+strict wall=4.530 peakKiB=3002084 exit=0
+independent wall=3.450 peakKiB=2589944 exit=0
+'RectangularH3.Packet.wide_local_block_rank_from_no_conormals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[ElevenNormalizedChartGuard]
+5ef1cc052f0254a1430cb394948d8b321c9c4f7d572e013e09c54bfe03911b4b  ElevenNormalizedChartGuard.lean
+strict wall=7.603 peakKiB=2612680 exit=0
+independent wall=3.083 peakKiB=2612680 exit=0
+[ElevenActualGraphRecord]
+64fd021cd227451bdafb4ec8f32a04de68733c4b53c51d5d040df663cacc6d76  ElevenActualGraphRecord.lean
+strict wall=5.766 peakKiB=2553660 exit=0
+independent wall=2.896 peakKiB=2553660 exit=0
+[separate integer counts, not Lean]
+named widths 39 paired shapes 452
+all widths 2484 nonempty widths 2415 all paired shapes 28335
+[narrow existing independent replays only]
+INDEPENDENT PASS NarrowFinal28
+INDEPENDENT PASS U35Final
