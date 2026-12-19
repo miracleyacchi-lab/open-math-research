@@ -785,3 +785,18 @@ The old/enlarged spaces and their lifts are not extra hypotheses
 in the canonical statement. No moving upper-curve input is assumed.
 The exact old tensor rank, graded lower bound on the same flag, and
 final charge/defect exclusion remain separate.
+
+`CoreFanCoefficientWidths452` verifies the monotonicity of adjacent
+coefficient losses and the exact quotient rank of an outside coefficient
+space, when the one-step dimensions are exchanged symmetrically.
+`CoreFanContactOmission453` shows that equal omission ranks and
+contact span dimension less than the number of labels force omission
+to preserve the span. These rank hypotheses still need to be established
+on the literal common Gram flag.
+
+`CoreFanContactGradePartition454` and
+`CoreFanActualGradePartition455` use the exact splitting of the
+surviving labels into a selected prefix and all remaining outside labels
+to feed the tensor filtration. They verify the local grade inequality
+once the actual surviving span and outside coefficient projection ranks
+are supplied.
