@@ -1,0 +1,31 @@
+Unconditional Hall representative: GridSpan 25 25 55 (expected 25 25 55). Critical rank 334.
+56 pure color groups, same literal selected rows; all receiver slots supplied. This is the fixed representative, not Hall globally.
+Verified endpoint source commit 716f8e9bcc8f22acae70cc19c674cc6668ff8e75. Lean 4.33.1, warnings-as-errors and independent kernel; standard guard unchanged.
+[HallDistinctSlotReserve]
+7be5630a1bf8ac01b03c9ca77a8accb1746108001a258ce7d3ad5e28d865bc13  HallDistinctSlotReserve.lean
+strict wall=5.688 peakKiB=2912476 exit=0
+independent wall=4.875 peakKiB=2476288 exit=0
+'RectangularH3.Packet.reserve_variable' depends on axioms: [propext, Classical.choice, Quot.sound]
+[HallPilotOwners]
+69d4662963e8391fbc12807acffb1420a2736361b207eee122e311c5f9cd8524  HallPilotOwners.lean
+strict wall=5.213 peakKiB=3361896 exit=0
+independent wall=6.015 peakKiB=2843232 exit=0
+'RectangularH3.Packet.HallPilot.owner_bounds' depends on axioms: [propext]
+'RectangularH3.Packet.HallPilot.route_external' depends on axioms: [propext, Quot.sound]
+[HallPilotIncoming]
+992d762c2f798580f2881fbf2633cbdc6bd086a048c84a51f0375c22740ae100  HallPilotIncoming.lean
+strict wall=5.747 peakKiB=3238844 exit=0
+independent wall=4.459 peakKiB=2724980 exit=0
+'RectangularH3.Packet.HallPilot.arr_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.HallPilot.arr_inj' depends on axioms: [propext, Quot.sound]
+[HallPilotData]
+eceb708942790236afa9d6226b009551eccaecca6fe72a63f566397f0bad6c80  HallPilotData.lean
+strict wall=23.863 peakKiB=3314728 exit=0
+independent wall=38.997 peakKiB=3146908 exit=0
+'RectangularH3.Packet.HallPilot.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.HallPilot.grp_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+[HallPilotPureGrid]
+ba2f5514c5e2f684a4cccf612b8588f7a8c2d773bb73d07ffe82cc4f10e9c655  HallPilotPureGrid.lean
+strict wall=6.427 peakKiB=3019976 exit=0
+independent wall=3.186 peakKiB=2606636 exit=0
+'RectangularH3.Packet.HallPilot.grid_25_25_55' depends on axioms: [propext, Classical.choice, Quot.sound]
