@@ -1,0 +1,26 @@
+import CenteredPrefixAudit
+import CenteredUniformCapAudit
+namespace RectangularH3.Centered.PrefixAudit
+open Histogram
+
+theorem rawWeight_le (paint : Nat → Nat) (k d g v : Nat) :
+    rawWeight paint k d g v ≤ d+1 := by
+  have h := List.length_filter_le
+    (p := fun j => color paint k v j == g) (l := List.range d)
+  simp only [List.length_range] at h
+  unfold rawWeight
+  omega
+
+theorem cap_of_rawDegree
+    {m n e K di dj : Nat} (p q : Nat → Nat) (ki kj g : Nat)
+    (hm : m ≤ e) (hn : n ≤ e)
+    (maxDeg : max (di+1) (dj+1) ≤ K)
+    (sep : m+n ≤ e ∨ (di+1)+(dj+1) ≤ K) :
+    ∀ t ≤ K+1,
+      paddedCount e (fun i : Fin m => rawWeight p ki di g i.val) t +
+      paddedCount e (fun j : Fin n => rawWeight q kj dj g j.val) (K+1-t) ≤ e :=
+  paddedCount_of_uniformCap _ _ hm hn (fun i => rawWeight_le p ki di g i.val)
+    (fun j => rawWeight_le q kj dj g j.val) maxDeg sep
+
+#print axioms cap_of_rawDegree
+end RectangularH3.Centered.PrefixAudit
