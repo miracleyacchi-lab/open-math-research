@@ -1,0 +1,229 @@
+import CenteredRawNum00
+import CenteredRawNum01
+import CenteredRawNum02
+import CenteredRawNum03
+import CenteredRawNum04
+import CenteredRawNum05
+import CenteredRawNum06
+import CenteredRawNum07
+import CenteredRawNum08
+import CenteredRawNum09
+import CenteredRawNum10
+import CenteredRawNum11
+import CenteredRawNum12
+import CenteredRawNum13
+import CenteredRawNum14
+import CenteredRawNum15
+import CenteredRawNum16
+import CenteredRawNum17
+import CenteredRawNum18
+import CenteredRawNum19
+import CenteredRawNum20
+import CenteredRawNum21
+import CenteredRawNum22
+import CenteredRawNum23
+import CenteredRawNum24
+namespace RectangularH3.Centered.ArithmeticAudit
+theorem fullRowPass (g:Fin 25) : rowPass g = true := by
+  by_cases h00 : g.val = 0
+  · have hh : g = (⟨0,by decide⟩ : Fin 25) := Fin.ext h00
+    rw [hh]
+    exact ok00
+  by_cases h01 : g.val = 1
+  · have hh : g = (⟨1,by decide⟩ : Fin 25) := Fin.ext h01
+    rw [hh]
+    exact ok01
+  by_cases h02 : g.val = 2
+  · have hh : g = (⟨2,by decide⟩ : Fin 25) := Fin.ext h02
+    rw [hh]
+    exact ok02
+  by_cases h03 : g.val = 3
+  · have hh : g = (⟨3,by decide⟩ : Fin 25) := Fin.ext h03
+    rw [hh]
+    exact ok03
+  by_cases h04 : g.val = 4
+  · have hh : g = (⟨4,by decide⟩ : Fin 25) := Fin.ext h04
+    rw [hh]
+    exact ok04
+  by_cases h05 : g.val = 5
+  · have hh : g = (⟨5,by decide⟩ : Fin 25) := Fin.ext h05
+    rw [hh]
+    exact ok05
+  by_cases h06 : g.val = 6
+  · have hh : g = (⟨6,by decide⟩ : Fin 25) := Fin.ext h06
+    rw [hh]
+    exact ok06
+  by_cases h07 : g.val = 7
+  · have hh : g = (⟨7,by decide⟩ : Fin 25) := Fin.ext h07
+    rw [hh]
+    exact ok07
+  by_cases h08 : g.val = 8
+  · have hh : g = (⟨8,by decide⟩ : Fin 25) := Fin.ext h08
+    rw [hh]
+    exact ok08
+  by_cases h09 : g.val = 9
+  · have hh : g = (⟨9,by decide⟩ : Fin 25) := Fin.ext h09
+    rw [hh]
+    exact ok09
+  by_cases h10 : g.val = 10
+  · have hh : g = (⟨10,by decide⟩ : Fin 25) := Fin.ext h10
+    rw [hh]
+    exact ok10
+  by_cases h11 : g.val = 11
+  · have hh : g = (⟨11,by decide⟩ : Fin 25) := Fin.ext h11
+    rw [hh]
+    exact ok11
+  by_cases h12 : g.val = 12
+  · have hh : g = (⟨12,by decide⟩ : Fin 25) := Fin.ext h12
+    rw [hh]
+    exact ok12
+  by_cases h13 : g.val = 13
+  · have hh : g = (⟨13,by decide⟩ : Fin 25) := Fin.ext h13
+    rw [hh]
+    exact ok13
+  by_cases h14 : g.val = 14
+  · have hh : g = (⟨14,by decide⟩ : Fin 25) := Fin.ext h14
+    rw [hh]
+    exact ok14
+  by_cases h15 : g.val = 15
+  · have hh : g = (⟨15,by decide⟩ : Fin 25) := Fin.ext h15
+    rw [hh]
+    exact ok15
+  by_cases h16 : g.val = 16
+  · have hh : g = (⟨16,by decide⟩ : Fin 25) := Fin.ext h16
+    rw [hh]
+    exact ok16
+  by_cases h17 : g.val = 17
+  · have hh : g = (⟨17,by decide⟩ : Fin 25) := Fin.ext h17
+    rw [hh]
+    exact ok17
+  by_cases h18 : g.val = 18
+  · have hh : g = (⟨18,by decide⟩ : Fin 25) := Fin.ext h18
+    rw [hh]
+    exact ok18
+  by_cases h19 : g.val = 19
+  · have hh : g = (⟨19,by decide⟩ : Fin 25) := Fin.ext h19
+    rw [hh]
+    exact ok19
+  by_cases h20 : g.val = 20
+  · have hh : g = (⟨20,by decide⟩ : Fin 25) := Fin.ext h20
+    rw [hh]
+    exact ok20
+  by_cases h21 : g.val = 21
+  · have hh : g = (⟨21,by decide⟩ : Fin 25) := Fin.ext h21
+    rw [hh]
+    exact ok21
+  by_cases h22 : g.val = 22
+  · have hh : g = (⟨22,by decide⟩ : Fin 25) := Fin.ext h22
+    rw [hh]
+    exact ok22
+  by_cases h23 : g.val = 23
+  · have hh : g = (⟨23,by decide⟩ : Fin 25) := Fin.ext h23
+    rw [hh]
+    exact ok23
+  have hh : g = (⟨24,by decide⟩ : Fin 25) := Fin.ext (by change g.val = 24; have := g.isLt; omega)
+  rw [hh]
+  exact ok24
+theorem allDemand (g:Fin 25) : demand g := by
+  by_cases h00 : g.val = 0
+  · have hh : g = (⟨0,by decide⟩ : Fin 25) := Fin.ext h00
+    rw [hh]
+    exact demand00
+  by_cases h01 : g.val = 1
+  · have hh : g = (⟨1,by decide⟩ : Fin 25) := Fin.ext h01
+    rw [hh]
+    exact demand01
+  by_cases h02 : g.val = 2
+  · have hh : g = (⟨2,by decide⟩ : Fin 25) := Fin.ext h02
+    rw [hh]
+    exact demand02
+  by_cases h03 : g.val = 3
+  · have hh : g = (⟨3,by decide⟩ : Fin 25) := Fin.ext h03
+    rw [hh]
+    exact demand03
+  by_cases h04 : g.val = 4
+  · have hh : g = (⟨4,by decide⟩ : Fin 25) := Fin.ext h04
+    rw [hh]
+    exact demand04
+  by_cases h05 : g.val = 5
+  · have hh : g = (⟨5,by decide⟩ : Fin 25) := Fin.ext h05
+    rw [hh]
+    exact demand05
+  by_cases h06 : g.val = 6
+  · have hh : g = (⟨6,by decide⟩ : Fin 25) := Fin.ext h06
+    rw [hh]
+    exact demand06
+  by_cases h07 : g.val = 7
+  · have hh : g = (⟨7,by decide⟩ : Fin 25) := Fin.ext h07
+    rw [hh]
+    exact demand07
+  by_cases h08 : g.val = 8
+  · have hh : g = (⟨8,by decide⟩ : Fin 25) := Fin.ext h08
+    rw [hh]
+    exact demand08
+  by_cases h09 : g.val = 9
+  · have hh : g = (⟨9,by decide⟩ : Fin 25) := Fin.ext h09
+    rw [hh]
+    exact demand09
+  by_cases h10 : g.val = 10
+  · have hh : g = (⟨10,by decide⟩ : Fin 25) := Fin.ext h10
+    rw [hh]
+    exact demand10
+  by_cases h11 : g.val = 11
+  · have hh : g = (⟨11,by decide⟩ : Fin 25) := Fin.ext h11
+    rw [hh]
+    exact demand11
+  by_cases h12 : g.val = 12
+  · have hh : g = (⟨12,by decide⟩ : Fin 25) := Fin.ext h12
+    rw [hh]
+    exact demand12
+  by_cases h13 : g.val = 13
+  · have hh : g = (⟨13,by decide⟩ : Fin 25) := Fin.ext h13
+    rw [hh]
+    exact demand13
+  by_cases h14 : g.val = 14
+  · have hh : g = (⟨14,by decide⟩ : Fin 25) := Fin.ext h14
+    rw [hh]
+    exact demand14
+  by_cases h15 : g.val = 15
+  · have hh : g = (⟨15,by decide⟩ : Fin 25) := Fin.ext h15
+    rw [hh]
+    exact demand15
+  by_cases h16 : g.val = 16
+  · have hh : g = (⟨16,by decide⟩ : Fin 25) := Fin.ext h16
+    rw [hh]
+    exact demand16
+  by_cases h17 : g.val = 17
+  · have hh : g = (⟨17,by decide⟩ : Fin 25) := Fin.ext h17
+    rw [hh]
+    exact demand17
+  by_cases h18 : g.val = 18
+  · have hh : g = (⟨18,by decide⟩ : Fin 25) := Fin.ext h18
+    rw [hh]
+    exact demand18
+  by_cases h19 : g.val = 19
+  · have hh : g = (⟨19,by decide⟩ : Fin 25) := Fin.ext h19
+    rw [hh]
+    exact demand19
+  by_cases h20 : g.val = 20
+  · have hh : g = (⟨20,by decide⟩ : Fin 25) := Fin.ext h20
+    rw [hh]
+    exact demand20
+  by_cases h21 : g.val = 21
+  · have hh : g = (⟨21,by decide⟩ : Fin 25) := Fin.ext h21
+    rw [hh]
+    exact demand21
+  by_cases h22 : g.val = 22
+  · have hh : g = (⟨22,by decide⟩ : Fin 25) := Fin.ext h22
+    rw [hh]
+    exact demand22
+  by_cases h23 : g.val = 23
+  · have hh : g = (⟨23,by decide⟩ : Fin 25) := Fin.ext h23
+    rw [hh]
+    exact demand23
+  have hh : g = (⟨24,by decide⟩ : Fin 25) := Fin.ext (by change g.val = 24; have := g.isLt; omega)
+  rw [hh]
+  exact demand24
+#print axioms fullRowPass
+#print axioms allDemand
+end RectangularH3.Centered.ArithmeticAudit
