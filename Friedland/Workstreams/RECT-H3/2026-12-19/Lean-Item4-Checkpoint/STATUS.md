@@ -1149,3 +1149,19 @@ bound or the restriction to the old support. The uniform literal
 fibres and maximality of the original chart's border are stated
 inputs of this entrypoint. The separate comparison with the
 fixed-record incidence and the official GridSpan proof remain open.
+
+## Generic full support and the common original-motion comparison
+
+Strict Lean and independent kernel accepted `CoreFanGenericFullMotionCharge556`,
+`CoreFanMaximalLiteralWordSupport559`, and `CoreFanSameGramMotionCharge558`
+with standard axioms only. 556 instantiates the full-support movement charge
+on the common generic raw Gram chart, retaining the explicit rank and
+positive-defect premises. 559 transfers maximal support to the original
+literal word family at constant Gale rank. 558 supplies the same original
+movement lower bound and whole-border readout in either allowed support
+branch, conditional on maximal support, width, and uniform actual fibres.
+
+This is not the fixed-record incidence comparison. The nonfull uniform-fibre
+premises and the identification with the derivative and cancellation of
+physical fixed-record incidence still have to be discharged before this
+closes the CORE_FANS branch; no new finite example is counted.
