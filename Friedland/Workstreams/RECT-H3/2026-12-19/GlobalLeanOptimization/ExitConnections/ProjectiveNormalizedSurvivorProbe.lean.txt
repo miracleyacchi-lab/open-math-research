@@ -1,0 +1,426 @@
+import ProjectiveDominantAfterRadials108
+import ProjectiveFrameOnlyProbe
+import ProjectiveRecordCurve
+open Matrix Polynomial
+namespace RectangularH3.Projective
+structure MarkedState141 (K I A B C : Type*) where
+  x : I → A → K
+  y : I → B → K
+  z : I → C → K
+  f : Matrix ((A × B) × C) Unit K
+noncomputable def MarkedState141.at {K I A B C : Type*} [Field K]
+    (s : MarkedState141 K[X] I A B C) (t : K) : MarkedState141 K I A B C :=
+  ⟨(fun i a => (s.x i a).eval t),(fun i b => (s.y i b).eval t),
+      (fun i c => (s.z i c).eval t),atParam s.f t⟩
+def ClearedPhysicalRecord142 {K D I A B C : Type*} [Field K]
+    (chart : MarkedState141 K I A B C → Prop)
+    (ρ : MarkedState141 K I A B C → (D → K)) : Prop :=
+  ∀ s : MarkedState141 K[X] I A B C, ∀ t₀ : K, chart (s.at t₀) →
+    ∃ (den : K[X]) (num : D → K[X]), den.eval t₀≠0 ∧
+      ∀ t, den.eval t≠0 → chart (s.at t) ∧
+        ρ (s.at t) = fun i => (den.eval t)⁻¹*(num i).eval t
+def radialReadout141 {S I A B C : Type*} [Mul S] (s : MarkedState141 S I A B C) :
+    Matrix (A × B) I S := Matrix.of fun p j => s.x j p.1*s.y j p.2
+end RectangularH3.Projective
+
+namespace RectangularH3.Projective
+open Matrix Polynomial
+noncomputable section
+
+structure NormalizedFrameData142 (K I A B W T : Type*) where
+  pickA : A → Option I
+  pickB : B → Option I
+  index : I ⊕ W ≃ A × B
+  baseA : Matrix A A K
+  baseB : Matrix B B K
+  refA : Matrix A A K
+  refB : Matrix B B K
+  quotientComp : Matrix (A × B) W K
+  sectionColumns : Matrix (A × B) T K
+
+def normalizationMatrix142 {K I A : Type*} (pick : A → Option I)
+    (base : Matrix A A K) (x : I → A → K) : Matrix A A K :=
+  Matrix.of fun a i => match pick i with
+  | none => base a i
+  | some j => x j a
+
+variable {K I A B C W T : Type*}
+
+def normalizerA142 (F : NormalizedFrameData142 K I A B W T)
+    (s : MarkedState141 K I A B C) :=
+  normalizationMatrix142 F.pickA F.baseA s.x
+
+def normalizerB142 (F : NormalizedFrameData142 K I A B W T)
+    (s : MarkedState141 K I A B C) :=
+  normalizationMatrix142 F.pickB F.baseB s.y
+
+section
+variable [CommRing K] [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+
+def normalizedXNum142 (F : NormalizedFrameData142 K I A B W T)
+    (s : MarkedState141 K I A B C) (i : I) : A → K :=
+  (F.refA * (normalizerA142 F s).adjugate) *ᵥ s.x i
+
+def normalizedYNum142 (F : NormalizedFrameData142 K I A B W T)
+    (s : MarkedState141 K I A B C) (i : I) : B → K :=
+  (F.refB * (normalizerB142 F s).adjugate) *ᵥ s.y i
+
+def normalizerDen142 (F : NormalizedFrameData142 K I A B W T)
+    (s : MarkedState141 K I A B C) : K :=
+  (normalizerA142 F s).det * (normalizerB142 F s).det
+
+def rawNormalizedQuotientFrame142 (F : NormalizedFrameData142 K I A B W T)
+    (s : MarkedState141 K I A B C) : Matrix (A × B) (A × B) K :=
+  Matrix.of fun p j => match F.index.symm j with
+  | .inl i => normalizedXNum142 F s i p.1 * normalizedYNum142 F s i p.2
+  | .inr w => normalizerDen142 F s * F.quotientComp p w
+
+def normalizedRecordChart142 (F : NormalizedFrameData142 K I A B W T)
+    (s : MarkedState141 K I A B C) : Prop :=
+  normalizerDen142 F s * (rawNormalizedQuotientFrame142 F s).det ≠ 0
+end
+
+variable [Field K] [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+
+def normalizedRecord142 (F : NormalizedFrameData142 K I A B W T)
+    (s : MarkedState141 K I A B C) (p : W × T) : K :=
+  let N := rawNormalizedQuotientFrame142 F s
+  let δ := normalizerDen142 F s
+  (δ*N.det)⁻¹ * (δ^2 * (N.adjugate*F.sectionColumns) (F.index (.inr p.1)) p.2)
+
+private theorem hAdjN142 {D : Type*} [Fintype D] [DecidableEq D] (v : K)
+    (M : Matrix D D K[X]) :
+    M.adjugate.map (evalRingHom v) = (M.map (evalRingHom v)).adjugate :=
+  RingHom.map_adjugate (evalRingHom v) M
+
+private theorem hDetN142 {D : Type*} [Fintype D] [DecidableEq D] (v : K)
+    (M : Matrix D D K[X]) :
+    (evalRingHom v) M.det = (M.map (evalRingHom v)).det :=
+  (evalRingHom v).map_det M
+
+theorem normalized_record_is_cleared142 (F : NormalizedFrameData142 K I A B W T) :
+    ClearedPhysicalRecord142 (C:=C) (normalizedRecordChart142 F) (normalizedRecord142 F) := by
+  intro s t₀ h
+  let FP : NormalizedFrameData142 K[X] I A B W T :=
+    ⟨F.pickA,F.pickB,F.index,F.baseA.map Polynomial.C,F.baseB.map Polynomial.C,
+      F.refA.map Polynomial.C,F.refB.map Polynomial.C,F.quotientComp.map Polynomial.C,
+      F.sectionColumns.map Polynomial.C⟩
+  let N := rawNormalizedQuotientFrame142 FP s
+  let δ := normalizerDen142 FP s
+  let den := δ*N.det
+  let num (p : W × T) := δ^2*(N.adjugate*FP.sectionColumns) (F.index (.inr p.1)) p.2
+  have hA (v : K) : (normalizerA142 FP s).map (evalRingHom v) = normalizerA142 F (s.at v) := by
+    ext i j
+    cases hj : F.pickA j <;> simp [FP,normalizerA142,normalizationMatrix142,MarkedState141.at,hj]
+  have hB (v : K) : (normalizerB142 FP s).map (evalRingHom v) = normalizerB142 F (s.at v) := by
+    ext i j
+    cases hj : F.pickB j <;> simp [FP,normalizerB142,normalizationMatrix142,MarkedState141.at,hj]
+  have hx (v : K) (i : I) (a : A) :
+      (evalRingHom v) (normalizedXNum142 FP s i a) = normalizedXNum142 F (s.at v) i a := by
+    unfold normalizedXNum142
+    rw [RingHom.map_mulVec,Matrix.map_mul,hAdjN142,hA,show FP.refA.map (evalRingHom v)=F.refA from by
+      exact atParam_const F.refA v]
+    rfl
+  have hy (v : K) (i : I) (b : B) :
+      (evalRingHom v) (normalizedYNum142 FP s i b) = normalizedYNum142 F (s.at v) i b := by
+    unfold normalizedYNum142
+    rw [RingHom.map_mulVec,Matrix.map_mul,hAdjN142,hB,show FP.refB.map (evalRingHom v)=F.refB from by
+      exact atParam_const F.refB v]
+    rfl
+  have hδ (v : K) : (evalRingHom v) δ = normalizerDen142 F (s.at v) := by
+    change (evalRingHom v) ((normalizerA142 FP s).det * (normalizerB142 FP s).det) = _
+    rw [map_mul, hDetN142 v (normalizerA142 FP s), hDetN142 v (normalizerB142 FP s), hA, hB]
+    rfl
+  have hN (v : K) : N.map (evalRingHom v) = rawNormalizedQuotientFrame142 F (s.at v) := by
+    ext p j
+    change (evalRingHom v) ((rawNormalizedQuotientFrame142 FP s) p j) = _
+    have hp : (rawNormalizedQuotientFrame142 FP s) p j =
+        (match F.index.symm j with
+        | .inl k => normalizedXNum142 FP s k p.1 * normalizedYNum142 FP s k p.2
+        | .inr w => δ * FP.quotientComp p w) := rfl
+    rw [hp]
+    cases hj : F.index.symm j with
+    | inl i =>
+      simp only [hj,rawNormalizedQuotientFrame142,Matrix.of_apply,map_mul,hx,hy]
+    | inr w =>
+      simp only [hj,rawNormalizedQuotientFrame142,Matrix.of_apply,map_mul,hδ]
+      have hvC : (evalRingHom v) (FP.quotientComp p w) = F.quotientComp p w := by
+        exact Polynomial.eval_C
+      exact congrArg (fun n => normalizerDen142 F (s.at v) * n) hvC
+  have hd (v : K) : den.eval v = normalizerDen142 F (s.at v) * (rawNormalizedQuotientFrame142 F (s.at v)).det := by
+    change (evalRingHom v) (δ*N.det) = _
+    rw [map_mul,hδ,hDetN142 v N,hN]
+  have hn (v : K) (p : W × T) : (num p).eval v =
+      (normalizerDen142 F (s.at v))^2 *
+        ((rawNormalizedQuotientFrame142 F (s.at v)).adjugate*F.sectionColumns) (F.index (.inr p.1)) p.2 := by
+    have hp : (N.adjugate*FP.sectionColumns).map (evalRingHom v) =
+        (rawNormalizedQuotientFrame142 F (s.at v)).adjugate*F.sectionColumns := by
+      rw [Matrix.map_mul,hAdjN142,hN,show FP.sectionColumns.map
+        (evalRingHom v)=F.sectionColumns from by exact atParam_const F.sectionColumns v]
+    change (evalRingHom v) (δ^2*(N.adjugate*FP.sectionColumns) (F.index (.inr p.1)) p.2) = _
+    rw [map_mul,map_pow,hδ]
+    exact congrArg (fun n => (normalizerDen142 F (s.at v))^2 * n) (congrFun (congrFun hp _) _)
+  refine ⟨den,num,by rwa [hd],fun v hv => ⟨?_,?_⟩⟩
+  · change normalizerDen142 F (s.at v) * (rawNormalizedQuotientFrame142 F (s.at v)).det ≠ 0
+    rwa [←hd v]
+  · funext p
+    rw [hd,hn]
+    rfl
+#print axioms normalized_record_is_cleared142
+end
+end RectangularH3.Projective
+
+/-! At a normalized reference witness the rational readout recovers the
+given genuine quotient times its actual retained/gauged reference section.
+The determinant scales disappear algebraically rather than by identifying
+two unrelated sampled quotient coordinates. -/
+namespace RectangularH3.Projective
+open Matrix LinearMap Module
+noncomputable section
+variable {K I A B C W T : Type*} [Field K]
+  [Fintype I] [Fintype A] [Fintype B] [Fintype W]
+  [DecidableEq A] [DecidableEq B] [DecidableEq W]
+
+omit [Fintype I] [Fintype W] [DecidableEq W] in
+theorem aligned_rawNormalizedFrame142 (F : NormalizedFrameData142 K I A B W T)
+    (s : MarkedState141 K I A B C)
+    (hx : normalizerA142 F s=F.refA) (hy : normalizerB142 F s=F.refB) :
+    rawNormalizedQuotientFrame142 F s = normalizerDen142 F s •
+      completedQuotientMatrix142 F.index (radialReadout141 s) F.quotientComp := by
+  classical
+  have hx' (j : I) : normalizedXNum142 F s j = (normalizerA142 F s).det • s.x j := by
+    unfold normalizedXNum142
+    rw [← hx,Matrix.mul_adjugate,Matrix.smul_mulVec,Matrix.one_mulVec]
+  have hy' (j : I) : normalizedYNum142 F s j = (normalizerB142 F s).det • s.y j := by
+    unfold normalizedYNum142
+    rw [← hy,Matrix.mul_adjugate,Matrix.smul_mulVec,Matrix.one_mulVec]
+  ext p q
+  cases hq : F.index.symm q with
+  | inl i =>
+    simp only [rawNormalizedQuotientFrame142,Matrix.of_apply,hq,hx',hy',Pi.smul_apply,
+      smul_eq_mul,completedQuotientMatrix142,Matrix.smul_apply,Matrix.submatrix_apply,
+      id_eq,Matrix.fromCols_apply_inl,radialReadout141,normalizerDen142]
+    ring
+  | inr w =>
+    simp only [rawNormalizedQuotientFrame142,Matrix.of_apply,hq,completedQuotientMatrix142,
+      Matrix.smul_apply,Matrix.submatrix_apply,id_eq,Matrix.fromCols_apply_inr,smul_eq_mul]
+
+omit [Fintype I] [Fintype W] [DecidableEq W] in
+theorem aligned_normalizedRecord_recovers142
+    (F : NormalizedFrameData142 K I A B W T) (s : MarkedState141 K I A B C)
+    (Q : Matrix W (A × B) K)
+    (hx : normalizerA142 F s=F.refA) (hy : normalizerB142 F s=F.refB)
+    (ha : F.refA.det≠0) (hb : F.refB.det≠0)
+    (hDet : (completedQuotientMatrix142 F.index (radialReadout141 s) F.quotientComp).det≠0)
+    (hQ : Q * completedQuotientMatrix142 F.index (radialReadout141 s) F.quotientComp =
+      quotientRows142 F.index) :
+    normalizedRecordChart142 F s ∧
+      ∀ w t, normalizedRecord142 F s (w,t)=(Q*F.sectionColumns) w t := by
+  classical
+  let N := rawNormalizedQuotientFrame142 F s
+  let δ := normalizerDen142 F s
+  have hδ : δ≠0 := by
+    dsimp [δ,normalizerDen142]
+    rw [hx,hy]
+    exact mul_ne_zero ha hb
+  have hB : N.det≠0 := by
+    unfold N
+    rw [aligned_rawNormalizedFrame142 F s hx hy,Matrix.det_smul]
+    exact mul_ne_zero (pow_ne_zero _ hδ) hDet
+  have hNormChart : normalizedRecordChart142 F s := mul_ne_zero hδ hB
+  refine ⟨hNormChart,?_⟩
+  intro w t
+  have hQS : Q*N=δ • quotientRows142 F.index := by
+    unfold N
+    rw [aligned_rawNormalizedFrame142 F s hx hy,Matrix.mul_smul,hQ]
+  have hComp : Q*F.sectionColumns =
+      (δ*N.det⁻¹) • ((quotientRows142 F.index * N.adjugate)*F.sectionColumns) := by
+    have hf : N.det • Q = δ • (quotientRows142 F.index * N.adjugate) := by
+      calc
+        N.det • Q = Q*(N*N.adjugate) := by
+          rw [Matrix.mul_adjugate,Matrix.mul_smul,Matrix.mul_one]
+        _ = (Q*N)*N.adjugate := by rw [Matrix.mul_assoc]
+        _ = _ := by rw [hQS,Matrix.smul_mul]
+    have hs := congrArg (fun M : Matrix W (A × B) K => N.det⁻¹ • M) hf
+    rw [smul_smul,inv_mul_cancel₀ hB,one_smul,smul_smul,mul_comm N.det⁻¹ δ] at hs
+    rw [hs,Matrix.smul_mul]
+  have hcomp := congrFun (congrFun hComp w) t
+  rw [Matrix.smul_apply,smul_eq_mul,Matrix.mul_assoc,quotient_rows_fromColumns142] at hcomp
+  rw [hcomp]
+  change (δ*N.det)⁻¹*(δ^2*(N.adjugate*F.sectionColumns) (F.index (.inr w)) t) = _
+  field_simp
+
+#print axioms aligned_normalizedRecord_recovers142
+end
+end RectangularH3.Projective
+
+/-! Realize an existing descended PROJECTIVE_RECORD witness as a value
+of the explicit normalized quotient chart, with actual outside products
+rather than arbitrary non-radial form columns. -/
+namespace RectangularH3.Projective
+open Matrix LinearMap Module
+noncomputable section
+variable {K H L C R W J : Type*} [Field K]
+  [Fintype H] [Fintype L] [Fintype C] [Fintype R] [Fintype W]
+  [DecidableEq H] [DecidableEq L] [DecidableEq C] [DecidableEq R] [DecidableEq W]
+
+/-- The selected marks are literally the required first-coordinate vectors
+and the prescribed columns of the invertible second basis. -/
+def normalizedWitnessMarks142 (es : H ↪ C) (Y : Matrix C C K)
+    (x : R → Axis H L → K) (y : R → C → K) :
+    MarkedState141 K (H ⊕ R) (Axis H L) C J :=
+  ⟨Sum.elim (fun h => Pi.single (.inl h) 1) x,Sum.elim (fun h => Y.col (es h)) y,0,0⟩
+
+private def witnessSelectedB142 (es : H ↪ C) (j : C) : Option (H⊕R) :=
+  if h : j ∈ Set.range es then some (.inl (Classical.choose h)) else none
+
+def witnessFrameData142 (es : H ↪ C) (Y : Matrix C C K)
+    (e : (H ⊕ R) ⊕ W ≃ Rim H L C)
+    (F : Matrix (Rim H L C) W K)
+    (V : Matrix (Rim H L C) (Retained (radialMarks (L:=L) es)) K) :
+    NormalizedFrameData142 K (H⊕R) (Axis H L) C W (Retained (radialMarks (L:=L) es)) :=
+  ⟨Sum.elim (fun h => some (.inl h)) (fun _ => none),witnessSelectedB142 es,e,
+    1,Y,1,Y,F,V⟩
+
+/-- Keep the exact reference/gauge certificate for later common-cell
+readout after promotion changes the physical mark coordinates. -/
+def CertifiedReferenceFrame142 (es : H ↪ C) (Y : Matrix C C K)
+    (D : NormalizedFrameData142 K (H⊕R) (Axis H L) C W (Retained (radialMarks (L:=L) es))) : Prop :=
+  D.refA=1 ∧ D.refB=Y ∧
+  (∀ h : H, D.pickA (.inl h)=some (.inl h) ∧ D.pickB (es h)=some (.inl h)) ∧
+  ∃ G : Matrix (Rim H L C) (Rim H L C) K, allowedRows es Y G ∧ (1+G).det≠0 ∧
+    D.sectionColumns=(1+G)*retainedSection es Y
+
+omit [Fintype R] [Fintype W] [DecidableEq R] [DecidableEq W] in
+theorem witnessFrameData_certified142 (es : H ↪ C) (Y : Matrix C C K)
+    (e : (H ⊕ R) ⊕ W ≃ Rim H L C)
+    (F : Matrix (Rim H L C) W K)
+    (G : Matrix (Rim H L C) (Rim H L C) K)
+    (hG : allowedRows es Y G) (hI : (1+G).det≠0) :
+    CertifiedReferenceFrame142 es Y (witnessFrameData142 es Y e F ((1+G)*retainedSection es Y)) := by
+  classical
+  refine ⟨rfl,rfl,fun h => ⟨rfl,?_⟩,G,hG,hI,rfl⟩
+  have hm : es h∈Set.range es := ⟨h,rfl⟩
+  change witnessSelectedB142 es (es h)=some (.inl h)
+  rw [witnessSelectedB142,dif_pos hm]
+  apply congrArg (fun j : H => some (Sum.inl j : H⊕R))
+  exact es.injective (Classical.choose_spec hm)
+
+omit [Fintype L] [Fintype C] [Fintype R] [Fintype W] [DecidableEq R] [DecidableEq W] in
+theorem witness_normalizers_aligned142 (es : H ↪ C) (Y : Matrix C C K)
+    (e : (H ⊕ R) ⊕ W ≃ Rim H L C) (x : R → Axis H L → K) (y : R → C → K)
+    (F : Matrix (Rim H L C) W K)
+    (V : Matrix (Rim H L C) (Retained (radialMarks (L:=L) es)) K) :
+    let D := witnessFrameData142 es Y e F V
+    let s := normalizedWitnessMarks142 (J:=J) es Y x y
+    normalizerA142 D s=D.refA ∧ normalizerB142 D s=D.refB := by
+  classical
+  constructor
+  · ext a (h|l)
+    · simp [normalizerA142,normalizationMatrix142,witnessFrameData142,
+        normalizedWitnessMarks142,Matrix.of_apply,Matrix.one_apply,Pi.single_apply]
+    · rfl
+  · ext b j
+    by_cases hj : j∈Set.range es
+    · simp only [normalizerB142,normalizationMatrix142,witnessFrameData142,witnessSelectedB142,
+        normalizedWitnessMarks142,Matrix.of_apply,dif_pos hj,Sum.elim_inl,Matrix.col_apply]
+      rw [Classical.choose_spec hj]
+    · simp only [normalizerB142,normalizationMatrix142,witnessFrameData142,witnessSelectedB142,
+        Matrix.of_apply,dif_neg hj]
+
+omit [Fintype H] [Fintype L] [Fintype C] [Fintype R] [DecidableEq C] [DecidableEq R] in
+private theorem true_radial_of_normalized_record142 (es : H ↪ C) (Y : Matrix C C K)
+    (sel : R ↪ Rim H L C) (B : Matrix (Rim H L C) (Rim H L C) K)
+    (x : R → Axis H L → K) (y : R → C → K)
+    (h : ∀ j, B.col (sel j) = product (x j) (y j)) :
+    radialReadout141 (normalizedWitnessMarks142 (J:=J) es Y x y) =
+      Matrix.fromCols (markedProducts es Y) (B.submatrix _root_.id sel) := by
+  classical
+  ext ⟨a,b⟩ (i|j)
+  · simp [radialReadout141,normalizedWitnessMarks142,Matrix.of_apply,Matrix.fromCols,
+      Matrix.col_apply,markedProducts_apply,Pi.single_apply,ite_mul]
+  · exact (congrFun (h j) (a,b)).symm
+
+omit [Fintype W] [DecidableEq W] in
+private theorem descended_kernel_is_true_radials142 (es : H ↪ C) (Y : Matrix C C K)
+    (sel : R ↪ Rim H L C) (B : Matrix (Rim H L C) (Rim H L C) K)
+    (Q : Matrix W (Rim H L C) K)
+    (hKer : ∀ v, Q*ᵥv=0 ↔
+      ∃ (s : Rim H L C → K) (u : H → K),
+      (∀ i, i∉Set.range sel → s i=0) ∧ B*ᵥs+markedProducts es Y*ᵥu=v) :
+    LinearMap.ker Q.mulVecLin =
+      LinearMap.range (Matrix.fromCols (markedProducts es Y) (B.submatrix _root_.id sel)).mulVecLin := by
+  classical
+  let Rad := Matrix.fromCols (markedProducts es Y) (B.submatrix _root_.id sel)
+  rw [show (Matrix.fromCols (markedProducts es Y) (B.submatrix _root_.id sel))=Rad from rfl]
+  apply le_antisymm
+  · intro v hv
+    obtain ⟨s,u,hs,hu⟩ := (hKer v).mp (LinearMap.mem_ker.mp hv)
+    rw [← hu]
+    apply Submodule.add_mem
+    · have hex : B *ᵥ s = ∑ z, s z • B.col z := by
+        funext p
+        simp only [Matrix.mulVec,dotProduct,Finset.sum_apply,Matrix.col_apply,Pi.smul_apply,smul_eq_mul]
+        exact Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
+      rw [hex]
+      apply Submodule.sum_mem
+      intro z _
+      by_cases hz : z∈Set.range sel
+      · obtain ⟨j,rfl⟩ := hz
+        apply Submodule.smul_mem
+        refine ⟨Pi.single (.inr j) 1,?_⟩
+        rw [Matrix.mulVecLin_apply,Matrix.mulVec_single_one]
+        rfl
+      · rw [hs z hz,zero_smul]
+        exact Submodule.zero_mem _
+    · refine ⟨Sum.elim u 0,?_⟩
+      rw [Matrix.mulVecLin_apply,show Rad=Matrix.fromCols _ _ from rfl,
+        Matrix.fromCols_mulVec_sumElim,Matrix.mulVec_zero,add_zero]
+  · rw [Matrix.range_mulVecLin]
+    apply Submodule.span_le.mpr
+    rintro v ⟨i,rfl⟩
+    apply LinearMap.mem_ker.mpr
+    apply (hKer _).mpr
+    rcases i with i|j
+    · refine ⟨0,Pi.single i 1,by simp,?_⟩
+      rw [Matrix.mulVec_zero,zero_add,Matrix.mulVec_single_one]
+      rfl
+    · refine ⟨Pi.single (sel j) 1,0,?_,?_⟩
+      · intro p hp
+        have hn : p≠sel j := fun h => hp ⟨j,h.symm⟩
+        simp [hn]
+      · rw [Matrix.mulVec_zero,add_zero,Matrix.mulVec_single_one]
+        rfl
+
+theorem concrete_descended_record_witness142
+    (es : H ↪ C) (Y : Matrix C C K) (hY : Y.det≠0)
+    (sel : R ↪ Rim H L C) (e : (H⊕R)⊕W ≃ Rim H L C)
+    (record : W × Retained (radialMarks (L:=L) es) → K)
+    (hR : record ∈ descendedRecordSet es sel Y W) :
+    ∃ (F : NormalizedFrameData142 K (H⊕R) (Axis H L) C W (Retained (radialMarks (L:=L) es)))
+      (s : MarkedState141 K (H⊕R) (Axis H L) C J),
+      s.f=0 ∧ CertifiedReferenceFrame142 es Y F ∧ normalizedRecordChart142 F s ∧ normalizedRecord142 F s=record := by
+  classical
+  obtain ⟨B,_,G,Q,_,hB,hQ,hKer,hG,hGdet,hRecord⟩ := hR
+  choose x y hxy using hB
+  let s := normalizedWitnessMarks142 (J:=J) es Y x y
+  have hKer' : LinearMap.ker Q.mulVecLin = LinearMap.range (radialReadout141 s).mulVecLin := by
+    rw [show radialReadout141 s=Matrix.fromCols (markedProducts es Y) (B.submatrix _root_.id sel) from
+      true_radial_of_normalized_record142 es Y sel B x y hxy]
+    exact descended_kernel_is_true_radials142 es Y sel B Q hKer
+  obtain ⟨F,hF,hFQ⟩ := exists_quotient_matrix_completion142 e (radialReadout141 s) Q hQ hKer'
+  let V := (1+G)*retainedSection es Y
+  let D := witnessFrameData142 es Y e F V
+  obtain ⟨hx,hy⟩ := witness_normalizers_aligned142 (J:=J) es Y e x y F V
+  obtain ⟨hc,hrec⟩ := aligned_normalizedRecord_recovers142 D s Q hx hy
+    (by change (1:Matrix (Axis H L) (Axis H L) K).det≠0; simp) hY hF hFQ
+  refine ⟨D,s,rfl,witnessFrameData_certified142 es Y e F G hG hGdet,hc,?_⟩
+  funext ⟨i,t⟩
+  rw [hrec i t]
+  have h := hRecord i t
+  rw [Matrix.mul_assoc] at h
+  exact h.symm
+
+#print axioms concrete_descended_record_witness142
+end
+end RectangularH3.Projective
