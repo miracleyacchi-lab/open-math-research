@@ -1,0 +1,161 @@
+import BraidBridge
+open scoped Topology BigOperators
+open Filter Matrix
+
+namespace BraidParityAudit
+open RectangularH3.Packet RectangularH3.SmallWide.Split153
+open BraidLaurentAudit BraidConcreteAudit BraidBridgeAudit
+noncomputable section
+
+def parityLegal : Label → Prop
+  | .parity => False
+  | .far γ _ _ => γ≠0
+  | _ => True
+
+def parityDen : Label → ℂ → ℂ
+  | .core t, ε => ε^6*t-1
+  | .parity, _ => 0
+  | .near, ε => 1-ε
+  | .far γ χ _, ε => γ+ε^4*χ-ε^3
+
+def parityUnit : Label → ℂ → ℂ
+  | .near, ε => ε
+  | .far .., ε => ε^3
+  | _, _ => 1
+
+def parityScale (secondary : Bool) (ε : ℂ) : ℂ := if secondary then ε else 1
+
+def parityNum (sec : Bool) (A B : ℂ) : Label → ℂ → ℂ
+  | .core t, ε => parityScale sec ε * (ε^3*t*A-A)
+  | .parity, _ => 0
+  | .near, ε => if sec then B-ε^2*A else 0
+  | .far _ _ ψ, ε => parityScale sec ε * (ε*B+ε^4*ψ-ε^3*A)
+
+def parityValue (sec : Bool) (A B : ℂ) : Label → ℂ
+  | .core _ => if sec then 0 else A
+  | .near => if sec then B else 0
+  | _ => 0
+
+theorem parity_den_factor (l : Label) {ε : ℂ} (he : ε≠0) :
+    parityUnit l ε * (slope l ε-slope .parity ε)=parityDen l ε := by
+  cases l <;> simp only [parityUnit,slope,parityDen]
+  all_goals field_simp [he]
+  all_goals ring
+
+theorem parity_num_factor (sec : Bool) (A B w : ℂ) (l : Label)
+    (hk : sec=false → l=.near → w=0) {ε : ℂ} (he : ε≠0) :
+    parityUnit l ε * (parityScale sec ε*w*(velocity A B l ε-velocity A B .parity ε))=
+      w*parityNum sec A B l ε := by
+  cases l with
+  | core t =>
+      simp only [parityUnit,velocity,parityNum]
+      ring
+  | parity => simp [velocity,parityNum]
+  | near =>
+      cases sec with
+      | false => simp [hk rfl rfl]
+      | true =>
+          simp only [parityUnit,parityScale,if_true,velocity,parityNum]
+          field_simp [he]
+  | far γ χ ψ =>
+      simp only [parityUnit,velocity,parityNum]
+      field_simp [he]
+
+theorem parity_den_nz (l : Label) (hl : parityLegal l) : parityDen l 0≠0 := by
+  cases l <;> simp_all [parityLegal,parityDen]
+
+theorem parity_den_tendsto (l : Label) :
+    Tendsto (parityDen l) (𝓝[≠] (0:ℂ)) (𝓝 (parityDen l 0)) := by
+  have h : Continuous (parityDen l) := by cases l <;> unfold parityDen <;> fun_prop
+  exact h.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+
+theorem parity_eventually_distinct (l : Label) (hl : parityLegal l) :
+    ∀ᶠ ε : ℂ in 𝓝[≠] 0, slope l ε ≠ slope .parity ε := by
+  have hE : ∀ᶠ ε : ℂ in 𝓝[≠] 0, ε ≠ 0 := self_mem_nhdsWithin
+  filter_upwards [hE,(parity_den_tendsto l).eventually_ne (parity_den_nz l hl)] with ε he hd
+  rw [←parity_den_factor l he] at hd
+  exact sub_ne_zero.mp (right_ne_zero_of_mul hd)
+
+theorem parity_secant_limit (sec : Bool) (A B w : ℂ) (l : Label)
+    (hl : parityLegal l) (hk : sec=false → l=.near → w=0) :
+    Tendsto (fun ε : ℂ => parityScale sec ε*w*(velocity A B l ε-velocity A B .parity ε) /
+      (slope l ε-slope .parity ε)) (𝓝[≠] 0) (𝓝 (w*parityValue sec A B l)) := by
+  have hN : Continuous (fun ε => w*parityNum sec A B l ε) := by
+    cases sec <;> cases l <;> simp only [parityNum,parityScale,Bool.false_eq_true,
+      if_false,if_true] <;> fun_prop
+  have h_N := hN.continuousAt.tendsto.mono_left
+    (nhdsWithin_le_nhds : 𝓝[≠] (0:ℂ) ≤ 𝓝 0)
+  have hv : w*parityNum sec A B l 0/parityDen l 0 = w*parityValue sec A B l := by
+    cases sec <;> cases l <;> simp [parityNum,parityScale,parityDen,parityValue]
+  rw [←hv]
+  have hE : ∀ᶠ ε : ℂ in 𝓝[≠] 0, ε ≠ 0 := self_mem_nhdsWithin
+  refine (h_N.div (parity_den_tendsto l) (parity_den_nz l hl)).congr' (hE.mono fun ε he => ?_)
+  have hUnit : parityUnit l ε ≠ 0 := by cases l <;> simp [parityUnit,he]
+  change w*parityNum sec A B l ε/parityDen l ε=_
+  rw [←parity_den_factor l he,←parity_num_factor sec A B w l hk he,mul_div_mul_left _ _ hUnit]
+
+def parityKindLegal {a : ℕ} : Kind a → Prop
+  | .parity => False
+  | .flatFar γ | .groupedFar γ _ _ _ => γ≠0
+  | _ => True
+
+def parityKindValue {a : ℕ} (sec : Bool) (A B : ℂ) : Kind a → ℂ
+  | .core _ => if sec then 0 else A
+  | .near => if sec then B else 0
+  | _ => 0
+
+theorem parity_atCoord_legal {a : ℕ} {S : Kind a} (h : parityKindLegal S)
+    (ρ : ℂ) (k : Fin a) : parityLegal (atCoord ρ k S) := by
+  cases S <;> exact h
+
+theorem parity_atCoord_value {a : ℕ} (S : Kind a) (sec : Bool) (A B ρ : ℂ) (k : Fin a) :
+    parityValue sec A B (atCoord ρ k S) = parityKindValue sec A B S := by
+  cases S <;> rfl
+
+theorem near_of_parity_label {a : ℕ} {S : Kind a} {ρ : ℂ} {k : Fin a} :
+    atCoord ρ k S=.near → S=.near := by cases S <;> simp [atCoord]
+
+variable {a b c r m s : ℕ}
+
+theorem scheduled_original_parity
+    (P : Fin r → Kind a) (A B : ListOf r a) (k₀ : Fin a)
+    (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (center : Fin r → ℂ) (i : Fin r) (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (ho : ∀ l, x (j l)=x i) (hf : ∀ l, f (j l)=f i) (hc : ∀ l, center (j l)=center i)
+    (hu : ∀ l, x (u l)=f i)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ) (q : QuotientSplit (labels y u) F)
+    (w : Fin m → ℂ) (hw : vecMul w (labels y j*F)=0)
+    (he : P i=.parity)
+    (hA : ∀ l, A (j l)=A i) (hB : ∀ l, B (j l)=B i)
+    (hl : ∀ l, j l≠i → parityKindLegal (P (j l)))
+    (sec : Bool) (hk : sec=false → ∀ l, P (j l)=.near → w l=0) :
+    (∑ l, box (fun k => w l*parityKindValue sec (A i k) (B i k) (P (j l)))
+      (y (j l)) (z i)) ∈
+      splitActual x y z f center (braidSlope P k₀) (braidVelocity P A B) := by
+  apply braid_of_coordinate_secants P A B k₀ x y z f center i j u ho hf hc hu F q w hw
+    (fun _ => parityScale sec) (fun _ l k => w l*parityKindValue sec (A i k) (B i k) (P (j l)))
+  · refine Eventually.of_forall fun ρ => ?_
+    rw [eventually_all]
+    intro l
+    by_cases hd : j l=i
+    · exact Eventually.of_forall fun _ => Or.inl hd
+    · exact (parity_eventually_distinct (atCoord ρ k₀ (P (j l)))
+        (parity_atCoord_legal (hl l hd) ρ k₀)).mono fun ε hε => Or.inr (by
+          simpa only [braidSlope,he,atCoord] using hε)
+  · refine Eventually.of_forall fun ρ l k => ?_
+    by_cases hd : j l=i
+    · simp [weightedSecant,hd,he,parityKindValue]
+    · have hsv := parity_secant_limit sec (A i k) (B i k) (w l) (atCoord ρ k (P (j l)))
+        (parity_atCoord_legal (hl l hd) ρ k) (fun h hx => hk h l (near_of_parity_label hx))
+      rw [parity_atCoord_value] at hsv
+      refine hsv.congr' (Eventually.of_forall fun ε => ?_)
+      simp only [weightedSecant,braidVelocity,braidSlope,he,atCoord,hA l,hB l]
+      have hSame := coord_slopes (P (j l)) ρ ε k₀ k
+      simp only [atCoord] at hSame
+      rw [hSame]
+  · exact fun _ _ => tendsto_const_nhds
+
+#print axioms parity_secant_limit
+#print axioms scheduled_original_parity
+end
+end BraidParityAudit
