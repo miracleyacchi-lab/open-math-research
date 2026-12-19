@@ -1,0 +1,131 @@
+Lean 4.33.1, single compiler job, -M3350, warningAsError, independent leanchecker -v
+
+108 source pins and replay provenance:
+cached ProjectiveRecordCurve a5abdb4564b80c0d1aad2cd22468e54c5f843d30b533e3934df130943ed21bf2
+replay ProjectiveArcRange 2b41c7350330f40948b1dc0453f9fe74d3466455275f215ba6d50e3d414a7175 Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave107Geometry/Projective/ProjectiveArcRange.lean
+scratch checked ProjectiveRawSupport 803cf4d188b6595502be7c9d5f6c68d90080f4e3a017653ef68ec19d56a2dc8c
+replay ProjectiveProductLift f433ac550b5f6754cce988d726e62cea5493d88c74f92b52b0717ff60a033ccf Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave107Geometry/Projective/ProjectiveProductLift.lean
+replay ProjectiveGaugeLegal d5f4513327ef4b970ac87d9fb1ca50d098c83cbf65a53131b4d6d479962f57f2 Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave107Geometry/Projective/ProjectiveGaugeLegal.lean
+scratch checked ProjectiveFromP ce59ab7fdc90fde22a3a003f46741d93df37a704ca141facbaa56b20bda298b0
+cached ProjectiveQuota 25e7ffc3cc73429e5b6fa485f754ff6f83352679994c5ac998ed7f94f3b530c4
+replacement candidate, NOT historical source ProjectiveNumerical 62a08829f40323640bb4c2c05f503cac5355f08d22a025600d401256f9f2b7b6
+replay ProjectiveDominant 5b1fc1fd9b3e56b3e25b4d3707b13d642498986b6c7b81bc0702c58fa25bd222 Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave107Geometry/Projective/ProjectiveDominant.lean
+replay ProjectiveRadialChart108 e3582788cc959f5a70530d850502abb156a059cef03a999b2ef7d6d990d56641 Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave108Links/ProjectiveRadialCore/ProjectiveRadialChart108.lean
+replay ProjectiveRadialDense108 2307245a2a8f9376fc1590b193c1a012a767401c2cbb87ceee082af1c71a6bca Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave108Links/ProjectiveRadialCore/ProjectiveRadialDense108.lean
+replay ProjectiveRadialActual108 7905e6d5db68658794b3ee8def6d3ca289be8a5197de0bb3763fef6044568bb1 Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave108Links/ProjectiveActualDescent/ProjectiveRadialActual108.lean
+replay ProjectiveDominantAfterRadials108 01b4be3a5f2705ba26985ccfca112c47f86944045662beb95babaf86f9844f91 Friedland/Workstreams/RECT-H3/2026-12-17/LeanWave108GeometryTail/ProjectiveNumeric/ProjectiveDominantAfterRadials108.lean
+
+New probe source SHA256:
+847866c40451ae506e60d8a97fc5c4cbb82841e0b7f79cf7a956f99e9e84865e  VerticalExactProbe.lean
+92e0c4bc2642a80c9118ad72aef6f3f8a7c94e6219cc3882ef586c4eb6c2d953  ProjectiveCutsProbe.lean
+0c4f7ea47723f5cacbc088bbc885f5166379b405328fd1d5153f7741221cb60e  ProjectiveNumerical.lean
+883650c350963f28e24aa721b49ff2e444690b077c0eed8f80ea96e74602f410  Projective142InputProbe.lean
+d834d2ae719580b76c210bb6701e2812eab78219961918994a3d1a7ec1d408bc  ProjectiveFrameOnlyProbe.lean
+
+==== VerticalExactProbe
+strict: wall=3.125 peakKiB=2353896 exit=0
+kernel: wall=2.376 peakKiB=2028040 exit=0
+log: 'vertical_exact_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying VerticalExactProbe
+
+==== ProjectiveCutsProbe
+strict: wall=1.908 peakKiB=2395420 exit=0
+kernel: wall=2.359 peakKiB=2079392 exit=0
+log: 'RectangularH3.Projective.quota_from_two_local_caps_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.outside_count_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying ProjectiveCutsProbe
+
+==== ProjectiveFromP
+strict: wall=2.395 peakKiB=2419228 exit=0
+kernel: wall=2.276 peakKiB=2089756 exit=0
+log: 'RectangularH3.Projective.realize_output_from_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.projective_differential_from_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying ProjectiveFromP
+
+==== ProjectiveNumerical
+strict: wall=2.582 peakKiB=2404036 exit=0
+kernel: wall=2.466 peakKiB=2077052 exit=0
+log: 'RectangularH3.Projective.full_record_differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.full_record_differential_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying ProjectiveNumerical
+
+==== ProjectiveDominant
+strict: wall=2.217 peakKiB=2420452 exit=0
+kernel: wall=2.339 peakKiB=2092920 exit=0
+log: 'RectangularH3.Projective.genuine_record_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.projective_dominant_from_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying ProjectiveDominant
+
+==== ProjectiveRadialChart108
+strict: wall=2.460 peakKiB=2415544 exit=0
+kernel: wall=2.223 peakKiB=2092472 exit=0
+log: 'RectangularH3.Projective.radial_projection_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.radial_projection_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying ProjectiveRadialChart108
+
+==== ProjectiveRadialDense108
+strict: wall=2.454 peakKiB=2416580 exit=0
+kernel: wall=2.524 peakKiB=2092576 exit=0
+log: 'RectangularH3.Projective.radial_descent_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying ProjectiveRadialDense108
+
+==== ProjectiveRadialActual108
+strict: wall=2.924 peakKiB=2428916 exit=0
+kernel: wall=2.450 peakKiB=2094004 exit=0
+log: 'RectangularH3.Projective.descent_is_genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.descended_record_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+kernel.log: replaying ProjectiveRadialActual108
+
+==== ProjectiveDominantAfterRadials108
+strict: wall=1.774 peakKiB=2410704 exit=0
+kernel: wall=2.352 peakKiB=2093908 exit=0
+log: 'RectangularH3.Projective.projective_record_after_radials_of_P' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.projective_record_after_radials_of_cuts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel.log: replaying ProjectiveDominantAfterRadials108
+
+==== ProjectiveFrameOnlyProbe
+strict: wall=2.782 peakKiB=2349512 exit=0
+kernel: wall=2.508 peakKiB=2025916 exit=0
+log: 'RectangularH3.Projective.exists_quotient_matrix_completion142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Projective.exists_quotient_matrix_completion142' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel.log: replaying ProjectiveFrameOnlyProbe
+
+==== Projective142InputProbe
+strict: wall=2.086 peakKiB=2411768 exit=0
+kernel: wall=2.488 peakKiB=2093352 exit=0
+log: 'RectangularH3.Projective.projective_142_input_of_descended_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+kernel.log: replaying Projective142InputProbe
+
+==== Eleven actual arc
+wall=3.987 peakKiB=3268816 exit=0
+wall=2.821 peakKiB=2825616 exit=0
+
+==== CENTERED
+5f4b867e582817c62c47d4511c754f3295ebd61eb417440e826ec1a2c852f814  CenteredOverlapAudit.lean
+866b4d5bc491fd48f63ce7ee9de70d92d0c02a534e9d5cbf0eb30cc76a402db1  CenteredOverlapReceiptAudit.lean
+9d36ef38fb5cd92d9ae5a1ddbb037626293f5bf2da07888cac8535bd7384ad7e  CenteredOverlapRawAudit.lean
+CenteredHistogram: strict; kernel
+wall=6.554 peakKiB=1583304 exit=0
+wall=2.079 peakKiB=1331336 exit=0
+CenteredHistogramLabels: strict; kernel
+wall=1.652 peakKiB=1626104 exit=0
+wall=2.281 peakKiB=1372360 exit=0
+CenteredOverlapAudit: strict; kernel
+wall=2.612 peakKiB=1693548 exit=0
+wall=2.272 peakKiB=1421660 exit=0
+CenteredOverlapReceiptAudit: strict; kernel
+wall=1.535 peakKiB=1679076 exit=0
+wall=2.427 peakKiB=1426988 exit=0
+CenteredOverlapRawAudit: strict; kernel
+wall=4.148 peakKiB=2090948 exit=0
+wall=4.765 peakKiB=1840928 exit=0
