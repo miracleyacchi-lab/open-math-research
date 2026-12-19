@@ -1,4 +1,5 @@
 import ElevenGeometricWitness
+import ElevenReserveRow
 
 namespace RectangularH3.ElevenCore
 
@@ -35,5 +36,39 @@ theorem adjacent_tangent_witness
   exact hj
 
 #print axioms adjacent_tangent_witness
+
+/-- In the incidence chart with independently varying quotient map,
+the quotient-map component alone realizes arbitrary incidence values. -/
+theorem incidence_evaluation_surjective
+    {J W V : Type*} [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup V] [Module ℂ V]
+    (p : J → W) (hp : LinearIndependent ℂ p) :
+    Function.Surjective (fun Q : W →ₗ[ℂ] V => fun j => Q (p j)) := by
+  intro w
+  obtain ⟨I,b,Q,hb,hQ,hzero⟩ :=
+    reserve_row_with_complement p hp w
+  exact ⟨Q, funext hQ⟩
+
+/-- Incidence differential for product variations and an independently
+varying quotient map. The product variations may be set to zero. -/
+theorem incidence_product_derivative_surjective
+    {J W V X Y : Type*} [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup Y] [Module ℂ Y]
+    (T : X →ₗ[ℂ] Y →ₗ[ℂ] W)
+    (x : J → X) (y : J → Y)
+    (Q : W →ₗ[ℂ] V)
+    (hp : LinearIndependent ℂ (fun j => T (x j) (y j))) :
+    Function.Surjective (fun z : (W →ₗ[ℂ] V) × ((J → X) × (J → Y)) =>
+      fun j => z.1 (T (x j) (y j)) +
+        Q (T (z.2.1 j) (y j) + T (x j) (z.2.2 j))) := by
+  intro w
+  obtain ⟨R,hR⟩ := incidence_evaluation_surjective
+    (V := V) (fun j => T (x j) (y j)) hp w
+  refine ⟨(R,0,0), ?_⟩
+  funext j
+  have hj := congrFun hR j
+  simpa using hj
 
 end RectangularH3.ElevenCore
