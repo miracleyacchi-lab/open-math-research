@@ -1,0 +1,9 @@
+=== G29Block01VerifiedSharedPivot
+wall=4.092 peakKiB=3117872 exit=0
+wall=3.669 peakKiB=2692232 exit=0
+'RectangularH3.External.G29.literalSharedPivot01_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.block01_surj_from_literal_bank_kernels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+4572e38f65082bd983f9ae4d51124b4f34e31fc97d427b2116843ea9e025b762
+The fixed 2×2 pivot is nonzero on the actual reduced columns. block01_surj_from_literal_bank_kernels still assumes both bank kernel statements and the exact support tags for the selected indices.
