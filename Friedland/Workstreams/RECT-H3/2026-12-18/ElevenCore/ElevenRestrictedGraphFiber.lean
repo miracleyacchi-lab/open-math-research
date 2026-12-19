@@ -201,4 +201,37 @@ theorem incidence_joint_variation_surjective
   refine ⟨(Q,0), ?_⟩
   simpa using hQ
 
+/-- Incidence evaluation is onto when the product vectors are independent.
+The quotient-map variation alone supplies every prescribed derivative. -/
+theorem incidence_evaluation_surjective
+    {J W V : Type*} [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup V] [Module ℂ V]
+    (p : J → W) (hp : LinearIndependent ℂ p) :
+    Function.Surjective (fun Q : W →ₗ[ℂ] V => fun j => Q (p j)) := by
+  classical
+  intro v
+  let b := Module.Basis.sumExtend hp
+  let Q := b.constr ℂ (Sum.elim v (fun _ => 0))
+  refine ⟨Q, ?_⟩
+  funext j
+  have hj : b (Sum.inl j) = p j := by simp [b]
+  rw [← hj]
+  simp [Q]
+
+/-- The full incidence derivative includes independent quotient-map
+variation and arbitrary product-coordinate variation. -/
+theorem incidence_derivative_surjective
+    {J W V Z : Type*} [AddCommGroup W] [Module ℂ W]
+    [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup Z] [Module ℂ Z]
+    (p : J → W) (hp : LinearIndependent ℂ p)
+    (T : Z →ₗ[ℂ] (J → V)) :
+    Function.Surjective (fun q : (W →ₗ[ℂ] V) × Z =>
+      fun j => q.1 (p j) + T q.2 j) := by
+  intro v
+  obtain ⟨Q,hQ⟩ := incidence_evaluation_surjective p hp v
+  refine ⟨(Q,0), ?_⟩
+  funext j
+  simpa using congrFun hQ j
+
 end RectangularH3.ElevenCore
