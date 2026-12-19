@@ -642,3 +642,12 @@ requires simultaneous normalization and the original support readout.
 the actual rational Gram arc. `CoreFanRationalKernel411` transports its
 kernel sections and the common normal derivative to these exact Gram
 coordinates, retaining the original marked readout on the guarded locus.
+
+## Receipt 39 preparation replay
+
+The two packed preparation identities for receipt 39 now replay in
+small exact blocks. The preparation and the gate implication itself
+passed strict Lean and independent kernel checks under the same memory
+cap. The theorem that the actual reduced physical matrix has full rank
+and the final receipt join are still separate; this does not increase
+the number of fully verified local gates.
