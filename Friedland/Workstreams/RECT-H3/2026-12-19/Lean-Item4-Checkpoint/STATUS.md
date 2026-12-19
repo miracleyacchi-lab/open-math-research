@@ -597,3 +597,28 @@ endpoint with no independent test-rank premise.
 the vertical kernel of the rational seed Jacobian;
 `CoreFanPhysicalSelectedFrame394` gives the pointwise selected-frame
 relabeling. The same-chart geometric incidence is still a premise.
+
+## Higher actual record from an arbitrary intrinsic probe
+
+`CoreFanHigherActualJoint377` gives the actual (h=q+1) mixed record
+from an arbitrary intrinsic chart shift and a coupled guard at the exact
+critical dimensions. The proof forms the rank seed on the same chart,
+retains the original graph guard, and realizes all marked graphs with
+literal scalar reserve and kernel products on the same configuration.
+This closes the higher actual record construction, not the higher
+generic-defect exclusion or the whole of item 4.
+
+`CoreFanContactKernelJet404` proves that any exact kernel section with
+the same initial vector gives the same normal first jet. This permits a
+section preserving a single labelled intersection to test the same
+normal derivative as an extension in the full outer flag.
+`CoreFanWeightedEliminateJet390` gives the moving-radial first-order
+elimination on the literal outside-label arc when supplied the
+selected/common polynomial annihilations and the actual base relation.
+
+The common radial and selected tangent polynomial annihilations are
+independently verified on the literal outside arc
+(`CoreFanWeightedSelectedFreeze385`, `CoreFanWeightedRadialAnnihilation386`);
+common and selected kernel sections can be chosen simultaneously on
+that same arc. The remaining step is to instantiate these clauses for
+every actual relation and traverse the zero-loss graded lower bound.
