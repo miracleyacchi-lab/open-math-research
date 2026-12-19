@@ -1,0 +1,35 @@
+import ElevenActualCoreQuotientArc
+
+namespace RectangularH3.ElevenCore
+open Matrix Polynomial RectangularH3.Projective
+noncomputable section
+
+def coreRadialLine {K A B R : Type*} [Field K]
+    (X₀ X₁ : A → R → K) (Y₀ Y₁ : B → R → K) :
+    Matrix (A × B) R K[X] :=
+  fun i r => (C (X₀ i.1 r) + Polynomial.X * C (X₁ i.1 r)) *
+    (C (Y₀ i.2 r) + Polynomial.X * C (Y₁ i.2 r))
+
+theorem core_radial_line_exact {K A B R : Type*} [Field K]
+    (X₀ X₁ : A → R → K) (Y₀ Y₁ : B → R → K) :
+    let P := coreRadialLine X₀ X₁ Y₀ Y₁
+    (∀ t i r, atParam P t i r =
+      (X₀ i.1 r+t*X₁ i.1 r)*(Y₀ i.2 r+t*Y₁ i.2 r)) ∧
+    (∀ i r, pCoeff 1 P i r =
+      X₀ i.1 r*Y₁ i.2 r+X₁ i.1 r*Y₀ i.2 r) := by
+  dsimp only
+  constructor
+  · intro t i r
+    change ((C (X₀ i.1 r) + Polynomial.X * C (X₁ i.1 r)) *
+      (C (Y₀ i.2 r) + Polynomial.X * C (Y₁ i.2 r))).eval t=_
+    simp
+    rw [mul_comm (X₁ i.1 r) t,mul_comm (Y₁ i.2 r) t]
+  · intro i r
+    change ((C (X₀ i.1 r) + Polynomial.X * C (X₁ i.1 r)) *
+      (C (Y₀ i.2 r) + Polynomial.X * C (Y₁ i.2 r))).coeff 1=_
+    have h : (Finset.antidiagonal 1 : Finset (ℕ × ℕ)) = {(0,1),(1,0)} := by decide
+    simp [Polynomial.coeff_mul,h]
+
+#print axioms core_radial_line_exact
+end
+end RectangularH3.ElevenCore
