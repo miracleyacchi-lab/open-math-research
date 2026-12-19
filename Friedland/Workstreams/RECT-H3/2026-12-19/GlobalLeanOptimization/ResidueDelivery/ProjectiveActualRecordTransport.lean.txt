@@ -1,0 +1,54 @@
+import ProjectiveRadialActualDerivative143
+import ProjectiveRecordJets143Probe
+
+namespace RectangularH3.Projective
+open Matrix LinearMap Filter
+open scoped Topology
+noncomputable section
+
+variable {I A B C W D E J H V T : Type*}
+  [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+  [Fintype W] [DecidableEq W] [Fintype D]
+  [AddCommGroup T] [Module ℂ T]
+
+theorem normalized_record_same_point_transport143
+    (m : H ↪ D) (e : H ⊕ V ≃ W) (y : W × D → ℂ)
+    (F : NormalizedFrameData142 ℂ I A B E J) (base : MarkedState141 ℂ I A B C)
+    (co : E × J ≃ V × Retained m) (pre : T →ₗ[ℂ] (W×D→ℂ))
+    (rec : T →ₗ[ℂ] (E×J→ℂ))
+    (hActual : ∀ u, ∃ (p : ℂ → W × D → ℂ)
+      (s : ℂ → MarkedState141 ℂ I A B C)
+      (Fs : ℂ → NormalizedFrameData142 ℂ I A B E J),
+      p 0=y ∧ s 0=base ∧ Fs 0=F ∧ HasDerivAt p (pre u) 0 ∧
+      (∀ i, HasDerivAt (fun t => normalizedRecord142 (Fs t) (s t) i) (rec u i) 0) ∧
+      ∀ᶠ t in 𝓝 (0:ℂ), normalizedRecordChart142 (Fs t) (s t) ∧
+        ∀ i, normalizedRecord142 (Fs t) (s t) i = radialRecord m e (p t) (co i).1 (co i).2) :
+    ∀ u i, rec u i = radialActualDerivative143 m e y (pre u) (co i) := by
+  intro u i
+  obtain ⟨p,s,Fs,hp,_,_,hd,hr,ha⟩ := hActual u
+  have dr := (radial_record_coordinate_differentiable143 m e (co i) y).hasFDerivAt
+  have dr' := dr.comp_hasDerivAt_of_eq 0 hd hp.symm
+  have hh := (hr i).congr_of_eventuallyEq (ha.mono (fun t h => (h.2 i).symm))
+  exact hh.unique dr'
+
+omit [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] in
+theorem normalized_record_onto_of_retained_same_point143 [Fintype H] [Fintype V]
+    (m : H ↪ D) (e : H ⊕ V ≃ W) (y : W × D → ℂ)
+    (hy : (radialFrame m e y).det ≠ 0)
+    (co : E × J ≃ V × Retained m) (pre : T →ₗ[ℂ] (W×D→ℂ))
+    (rec : T →ₗ[ℂ] (E×J→ℂ))
+    (hLift : ∀ dy : W×D→ℂ, (∀ w i, dy (w,m i)=0) → dy ∈ LinearMap.range pre)
+    (hRead : ∀ u i, rec u i = radialActualDerivative143 m e y (pre u) (co i)) :
+    Function.Surjective rec := by
+  intro b
+  obtain ⟨dy,hz,hy'⟩ := radial_retained_lift143 m e y hy (b ∘ co.symm)
+  obtain ⟨u,hu⟩ := hLift dy hz
+  refine ⟨u,?_⟩
+  funext i
+  rw [hRead,hu,radial_actual_derivative_retained143 m e y dy hz,hy']
+  exact congrArg b (co.symm_apply_apply i)
+
+#print axioms normalized_record_same_point_transport143
+#print axioms normalized_record_onto_of_retained_same_point143
+end
+end RectangularH3.Projective
