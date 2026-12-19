@@ -1,0 +1,122 @@
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.LinearIndependent.Basic
+import Mathlib.Algebra.MvPolynomial.Funext
+import Mathlib.Algebra.MvPolynomial.Monad
+
+namespace RectangularH3.ElevenCore
+open Matrix MvPolynomial
+noncomputable section
+
+abbrev ElevenSlot {B : ℕ} := Fin 47 × Fin 4 × Fin B
+abbrev AlgebraicRowSlots (r : Fin 47 → Fin 3) (s : Fin 3) :=
+  {p : Fin 47 × Fin 4 // r p.1=s}
+
+def slotCoords {B : ℕ} (v : ElevenSlot (B:=B) → ℂ) : Fin 47 → Fin 4 → Fin B → ℂ :=
+  fun k i p => v (k,i,p)
+
+theorem four_slot_polynomial_selection {B E : ℕ}
+    (r : Fin 47 → Fin 3) (slot : Fin 47 → Fin 4 → Fin B)
+    (hinj : ∀ k l i j, r k = r l → slot k i = slot l j → k = l ∧ i = j)
+    (F : Fin 4 → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (H : Fin 47 → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (lam : ℂ)
+    (hs : Function.Surjective (fun v : Fin 47 → Fin 4 → Fin B → ℂ =>
+      fun k => ∑ i, (H k + lam • F i) (v k i))) :
+    ∀ P : MvPolynomial (Fin 47 × Fin E) ℂ, P≠0 →
+      ∃ v : Fin 47 → Fin 4 → Fin B → ℂ,
+        (∀ s : Fin 3, LinearIndependent ℂ
+          (fun u : AlgebraicRowSlots r s => v u.val.1 u.val.2)) ∧
+        eval (fun j => (∑ i, (H j.1 + lam • F i) (v j.1 i)) j.2) P≠0 := by
+  classical
+  let A (k : Fin 47) (i : Fin 4) := H k + lam • F i
+  let Q (j : Fin 47 × Fin E) : MvPolynomial (ElevenSlot (B:=B)) ℂ :=
+    ∑ i : Fin 4, ∑ p : Fin B, C ((A j.1 i (Pi.single p 1)) j.2) * X (j.1,i,p)
+  have hQ (v : ElevenSlot (B:=B) → ℂ) (j) :
+      eval v (Q j) = (∑ i, A j.1 i (slotCoords v j.1 i)) j.2 := by
+    simp only [Q,
+      map_sum,map_mul,eval_C,eval_X,Finset.sum_apply]
+    apply Finset.sum_congr rfl
+    intro i _
+    have h : (∑ p : Fin B, v (j.1,i,p) • Pi.single p (1:ℂ)) = slotCoords v j.1 i := by
+      ext p
+      simp [Pi.single_apply,slotCoords]
+    rw [←h,map_sum,Finset.sum_apply]
+    apply Finset.sum_congr rfl
+    intro p _
+    simp [map_smul,mul_comm]
+  let M (s : Fin 3) : Matrix (AlgebraicRowSlots r s) (AlgebraicRowSlots r s)
+      (MvPolynomial (ElevenSlot (B:=B)) ℂ) :=
+    fun p q => X (q.val.1,q.val.2,slot p.val.1 p.val.2)
+  have hMn (s : Fin 3) : (M s).det≠0 := by
+    let u : ElevenSlot (B:=B) → ℂ := fun j => (Pi.single (slot j.1 j.2.1) (1:ℂ) : Fin B → ℂ) j.2.2
+    have hI : (M s).map (eval u)=1 := by
+      ext p q
+      change eval u (X (q.val.1,q.val.2,slot p.val.1 p.val.2)) =
+        (1 : Matrix (AlgebraicRowSlots r s) (AlgebraicRowSlots r s) ℂ) p q
+      rw [eval_X, Matrix.one_apply]
+      by_cases hp : p=q
+      · subst q
+        simp [u]
+      · have hne : slot p.val.1 p.val.2≠slot q.val.1 q.val.2 := by
+          intro h
+          obtain ⟨hk,hi⟩ := hinj _ _ _ _ (p.property.trans q.property.symm) h
+          exact hp (Subtype.ext (Prod.ext hk hi))
+        simp [u,Pi.single_apply,hp,hne]
+    intro hz
+    have hm := congrArg (eval u) hz
+    rw [map_zero,RingHom.map_det,RingHom.mapMatrix_apply,hI,Matrix.det_one] at hm
+    exact one_ne_zero hm
+  intro P hp
+  let P' := bind₁ Q P
+  have hP' : P'≠0 := by
+    obtain ⟨d,hd⟩ : ∃ d : Fin 47 × Fin E → ℂ, eval d P≠0 := by
+      by_contra! h
+      exact hp (MvPolynomial.funext (fun x => by simpa using h x))
+    obtain ⟨v,hv⟩ := hs (fun k p => d (k,p))
+    let u : ElevenSlot (B:=B) → ℂ := fun i => v i.1 i.2.1 i.2.2
+    have hu : eval u ∘ Q = d := by
+      funext j
+      rw [Function.comp_apply,hQ]
+      exact congrFun (congrFun hv j.1) j.2
+    have hz : eval u P' = eval d P := by
+      rw [show P'=bind₁ Q P from rfl, eval, eval₂Hom_bind₁]
+      change eval (eval u ∘ Q) P = eval d P
+      rw [hu]
+    exact fun h => hd (by rw [←hz,h,map_zero])
+  let R := P' * ∏ s : Fin 3, (M s).det
+  have hR : R≠0 := mul_ne_zero hP' (Finset.prod_ne_zero_iff.mpr fun s _ => hMn s)
+  obtain ⟨u,hu⟩ : ∃ u : ElevenSlot (B:=B) → ℂ, eval u R≠0 := by
+    by_contra! h
+    exact hR (MvPolynomial.funext (fun x => by simpa using h x))
+  rw [show R=P' * ∏ s : Fin 3, (M s).det from rfl,map_mul,map_prod,mul_ne_zero_iff] at hu
+  refine ⟨slotCoords u, ?_, ?_⟩
+  · intro s
+    have hm := (Finset.prod_ne_zero_iff.mp hu.2) s (Finset.mem_univ _)
+    rw [RingHom.map_det,RingHom.mapMatrix_apply] at hm
+    let W := (M s).map (eval u)
+    rw [Fintype.linearIndependent_iff]
+    intro c hc q
+    have hz : W.mulVec c=0 := by
+      funext p
+      have h := congrFun hc (slot p.val.1 p.val.2)
+      have hEval (q : AlgebraicRowSlots r s) :
+          W p q = u (q.val.1,q.val.2,slot p.val.1 p.val.2) :=
+        eval_X _
+      simpa [Matrix.mulVec, dotProduct, hEval, Finset.sum_apply,
+        Pi.smul_apply, smul_eq_mul, slotCoords, mul_comm] using h
+    have ha := congrArg (fun z => W⁻¹.mulVec z) hz
+    rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul W (isUnit_iff_ne_zero.mpr hm),
+      Matrix.one_mulVec, Matrix.mulVec_zero] at ha
+    exact congrFun ha q
+  · have hz : eval u P' = eval (fun j => (∑ i, A j.1 i (slotCoords u j.1 i)) j.2) P := by
+      rw [show P'=bind₁ Q P from rfl, eval, eval₂Hom_bind₁]
+      change eval (eval u ∘ Q) P = _
+      rw [show (eval u ∘ Q) =
+        (fun j => (∑ i, A j.1 i (slotCoords u j.1 i)) j.2) from _root_.funext (hQ u)]
+    rw [←hz]
+    exact hu.1
+#print axioms four_slot_polynomial_selection
+
+end
+end RectangularH3.ElevenCore
