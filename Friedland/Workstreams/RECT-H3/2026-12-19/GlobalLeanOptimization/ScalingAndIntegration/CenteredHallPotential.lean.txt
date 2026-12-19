@@ -1,0 +1,48 @@
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+
+open scoped BigOperators
+namespace RectangularH3.Centered
+
+/-- The input potential and balance may be periodically extended from a
+single checked cycle. No flow or rank conclusion is assumed here. -/
+theorem hall_interval_from_potential (potential balance allowance : ℕ → ℤ) (upper : ℤ)
+    (diff : ∀ i, balance i = potential (i+1) - potential i)
+    (hi : ∀ i, potential i ≤ upper)
+    (lo : ∀ i, upper ≤ potential i + allowance i)
+    (i n : ℕ) :
+    (∑ j ∈ Finset.range n, balance (i+j)) ≤ allowance i := by
+  have hs (n : ℕ) : (∑ j ∈ Finset.range n, balance (i+j)) =
+      potential (i+n) - potential i := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ, ih, diff (i+n)]
+      change potential (i+n) - potential i + (potential (i+n+1) - potential (i+n)) =
+        potential (i+n+1) - potential i
+      linarith
+  rw [hs]
+  linarith only [hi (i+n), lo i]
+
+/-- Lean only needs the three pointwise checks for one cycle. -/
+theorem cyclic_hall_interval_from_potential (n : ℕ) (hn : 0<n)
+    (potential balance allowance : Fin n → ℤ) (upper : ℤ)
+    (diff : ∀ i : Fin n, balance i =
+      potential ⟨(i.val+1)%n,Nat.mod_lt _ hn⟩ - potential i)
+    (hi : ∀ i, potential i ≤ upper)
+    (lo : ∀ i, upper ≤ potential i + allowance i)
+    (i k : ℕ) :
+    (∑ j ∈ Finset.range k, balance ⟨(i+j)%n,Nat.mod_lt _ hn⟩) ≤
+      allowance ⟨i%n,Nat.mod_lt _ hn⟩ := by
+  let embed (j : ℕ) : Fin n := ⟨j%n,Nat.mod_lt _ hn⟩
+  have hdiff (j : ℕ) : balance (embed j) = potential (embed (j+1)) - potential (embed j) := by
+    have e : ((embed j).val + 1) % n = (j+1)%n := by
+      change (j%n+1)%n = (j+1)%n
+      exact Nat.mod_add_mod j n 1
+    have ee : (⟨((embed j).val+1)%n,Nat.mod_lt _ hn⟩ : Fin n) = embed (j+1) := Fin.ext e
+    rw [diff, ee]
+  exact hall_interval_from_potential (potential ∘ embed) (balance ∘ embed)
+    (allowance ∘ embed) upper hdiff (fun i => hi (embed i)) (fun i => lo (embed i)) i k
+
+#print axioms cyclic_hall_interval_from_potential
+end RectangularH3.Centered
