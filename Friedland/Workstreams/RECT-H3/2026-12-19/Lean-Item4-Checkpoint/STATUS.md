@@ -1272,3 +1272,32 @@ those actual jets as hypotheses. Item 4 remains open.
 The genuine vertical outer section now comes from the very same original fixed-pair Gram word and reads in the constant physical quotient with the exact canonical residual (598).
 
 A physical affine direction through the translated pinned chart is exactly an affine direction in the same raw Gram variables (599).
+
+## Same original word: labelled contact sections and high test data
+
+The original fixed-pair Gram word now exports its actual rational
+coordinates and denominators (605). One regular guard on that same
+arc supplies both the whole annihilator and the prescribed inner
+sections for all original labels (606–607, 613). Independently,
+a generically valid raw Gram configuration and the surjective
+derivative of the canonically indexed pinned physical record occur
+at the same source point after one fixed invertible change of the
+pair bases (610, 612, 614). No finite cases are used.
+
+The normalized and transformed physical quotients have the exact
+transported radial kernels and the same quotient values (608).
+Reading a transported true covector on the actual complementary
+columns gives precisely the physical covector and preserves its
+owner's zero pairing (602–603, 611). The completed outer frame gives
+one common local frame for every inner derivative when the true
+ranks are fixed (604). Both base frames come from the exact original
+coefficient subspaces (609). The canonical high branch takes all
+owned cells with no double count, and the high-width scalar fee is
+now certified at the stated higher format (601).
+
+The conditional rank comparison still needs the completed
+assembly of all physical and vertical first-jet witnesses in one
+base chart. In particular the low-width branch and the other
+record height have not been closed here. Item 4 remains open.
+
+At that physical base all selected inner frames and the one outer frame can be chosen together, with the exact transported singleton ranges and zero evaluation on every owned cell (615).
