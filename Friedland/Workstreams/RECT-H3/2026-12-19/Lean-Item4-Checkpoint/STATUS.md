@@ -800,3 +800,25 @@ surviving labels into a selected prefix and all remaining outside labels
 to feed the tensor filtration. They verify the local grade inequality
 once the actual surviving span and outside coefficient projection ranks
 are supplied.
+
+## Marked tensor identity interfaces and exact contact relabeling
+
+`CoreFanFullMarkedUpper458` strengthens the actual full-support
+comparison: the old tensor need retain only the line spanned by
+the original marked conormal slice at each label, not the full
+old pair-kernel intersection. `CoreFanMarkedContactRank456` identifies
+its dimension with the rank of the actual sum of labelled marked
+simple tensors and computes that rank by rank-nullity.
+
+`CoreFanActualLeftLocal458` places each original left-relation
+velocity in its own labelled bordered contact image, not only in the
+total contact sum. `CoreFanOldRadialKernel457` proves the corresponding
+kernel comparison with exact restoration of the old radial
+coefficients. `CoreFanWeightedBorderRadial429` verifies that both
+original pure radial arm vectors lie in the literal bordered kernel
+from the actual original conormal equations.
+
+`CoreFanContactRelabel457` proves that permuting the literal marks
+preserves the same actual Gram conormal and whole contact sum,
+by transporting each bordered pair/Hessian separately. No iid
+contact-plane or unstated symmetry assumption is used here.
