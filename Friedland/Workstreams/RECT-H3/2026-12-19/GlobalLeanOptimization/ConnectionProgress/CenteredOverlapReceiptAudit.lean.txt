@@ -1,0 +1,79 @@
+import CenteredOverlapAudit
+
+namespace RectangularH3.Centered.Histogram
+
+def AdjUp {m : Nat} (w : Fin m → Nat) : Prop :=
+  ∀ i : Fin m, if h : i.val+1 < m then w i ≤ w ⟨i.val+1,h⟩ else True
+
+def AdjDown {m : Nat} (w : Fin m → Nat) : Prop :=
+  ∀ i : Fin m, if h : i.val+1 < m then w ⟨i.val+1,h⟩ ≤ w i else True
+
+instance {m : Nat} (w : Fin m → Nat) : Decidable (AdjUp w) := by
+  unfold AdjUp; infer_instance
+
+instance {m : Nat} (w : Fin m → Nat) : Decidable (AdjDown w) := by
+  unfold AdjDown; infer_instance
+
+private theorem adj_up {m : Nat} (w : Fin m → Nat) (hh : AdjUp w) : Monotone w := by
+  intro i j hij
+  have aux : ∀ (k : Nat) (hk : i.val+k < m), w i ≤ w ⟨i.val+k,hk⟩ := by
+    intro k
+    induction k with
+    | zero => intro _; exact le_rfl
+    | succ k ih =>
+      intro hk
+      let x : Fin m := ⟨i.val+k, by omega⟩
+      have h := hh x
+      simp only [dif_pos (show x.val+1 < m from hk)] at h
+      exact (ih x.isLt).trans h
+  have hval : i.val+(j.val-i.val) = j.val := Nat.add_sub_of_le hij
+  have hk : i.val+(j.val-i.val) < m := by rw [hval]; exact j.isLt
+  have he : (⟨i.val+(j.val-i.val), hk⟩ : Fin m) = j := Fin.ext hval
+  simpa only [he] using aux _ hk
+
+private theorem adj_down {m : Nat} (w : Fin m → Nat) (hh : AdjDown w) : Antitone w := by
+  intro i j hij
+  have aux : ∀ (k : Nat) (hk : i.val+k < m), w ⟨i.val+k,hk⟩ ≤ w i := by
+    intro k
+    induction k with
+    | zero => intro _; exact le_rfl
+    | succ k ih =>
+      intro hk
+      let x : Fin m := ⟨i.val+k, by omega⟩
+      have h := hh x
+      simp only [dif_pos (show x.val+1 < m from hk)] at h
+      exact h.trans (ih x.isLt)
+  have hval : i.val+(j.val-i.val) = j.val := Nat.add_sub_of_le hij
+  have hk : i.val+(j.val-i.val) < m := by rw [hval]; exact j.isLt
+  have he : (⟨i.val+(j.val-i.val), hk⟩ : Fin m) = j := Fin.ext hval
+  simpa only [he] using aux _ hk
+
+def overlapReceiptCheck {m n : Nat} (w : Fin m → Nat) (z : Fin n → Nat)
+    (p pinv : Fin m → Fin m) (q qinv : Fin n → Fin n) (e K : Nat) : Bool :=
+  decide (m ≤ e ∧ n ≤ e ∧
+    (∀ i, w i ≤ K) ∧ (∀ i, z i ≤ K) ∧
+    (∀ i, pinv (p i) = i) ∧ (∀ i, p (pinv i) = i) ∧
+    (∀ i, qinv (q i) = i) ∧ (∀ i, q (qinv i) = i) ∧
+    AdjUp (w ∘ p) ∧ AdjDown (z ∘ q)) &&
+  overlapCheck (finGet (w ∘ p)) (finGet (z ∘ q)) K (e-m) (e+1) 0 (n-(e-m))
+
+theorem paddedCount_of_overlapReceiptCheck {m n e K : Nat}
+    (w : Fin m → Nat) (z : Fin n → Nat)
+    (p pinv : Fin m → Fin m) (q qinv : Fin n → Fin n)
+    (ok : overlapReceiptCheck w z p pinv q qinv e K = true) :
+    ∀ t ≤ K+1, paddedCount e w t + paddedCount e z (K+1-t) ≤ e := by
+  simp only [overlapReceiptCheck, Bool.and_eq_true, decide_eq_true_eq] at ok
+  obtain ⟨⟨hm,hn,hw,hz,hpl,hpr,hql,hqr,hu,hd⟩,h⟩ := ok
+  exact paddedCount_of_overlapCheck w z ⟨p,pinv,hpl,hpr⟩ ⟨q,qinv,hql,hqr⟩
+    hm hn (adj_up _ hu) (adj_down _ hd) hw hz h
+
+def demoW (i : Fin 3) : Nat := if i.val=0 then 3 else if i.val=1 then 5 else 1
+def demoZ (i : Fin 3) : Nat := if i.val=0 then 5 else 4
+def demoP (i : Fin 3) : Fin 3 := if i.val=0 then 2 else if i.val=1 then 0 else 1
+def demoQ (i : Fin 3) : Fin 3 := if i.val=0 then 1 else if i.val=1 then 2 else 0
+
+example : overlapReceiptCheck demoW demoZ demoP demoQ id id 4 7 = true := by decide +kernel
+example : overlapReceiptCheck demoW demoZ demoP demoQ id id 4 6 = false := by decide +kernel
+
+#print axioms paddedCount_of_overlapReceiptCheck
+end RectangularH3.Centered.Histogram
