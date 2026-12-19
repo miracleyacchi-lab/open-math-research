@@ -1,0 +1,109 @@
+/- Scratch alternate, not a recovered copy of the historical ProjectiveNumerical. -/
+import ProjectiveFromP
+import ProjectiveQuota
+
+namespace RectangularH3.Projective
+open Matrix
+open scoped BigOperators
+noncomputable section
+
+def FullRecordDifferential (K : Type*) [Field K] (a b k E : ℕ) (q : Fin b → ℕ) : Prop :=
+    Fintype.card (Σ j, Outside a q j) = a*b-E-k ∧
+    Fintype.card (Outputs (QBlock q)) = E+k ∧
+    ∃ es : Anchor k ↪ Fin b,
+    ∃ eb : ∀ j, Outside a q j ⊕ QBlock q j ≃ Axis (Anchor k) (Tail a k),
+    ∃ t : ChartInputs (Anchor k) (Tail a k) (Fin b) K (QBlock q),
+    ∃ M : Matrix (Rim (Anchor k) (Tail a k) (Fin b)) (Rim (Anchor k) (Tail a k) (Fin b)) K,
+      chartGood t ∧ (rawChart es eb t).basis * M = 1 ∧
+      Function.Surjective (actualMatrix (rawChart es eb t) M).mulVec
+
+theorem full_record_differential (K : Type*) [Field K] [Infinite K]
+    {a b k d E : ℕ} (q : Fin b → ℕ)
+    (hk : 3 ≤ k) (hka : k < a) (hab : a ≤ b) (hda : d ≤ a)
+    (hpos : ∀ i, 1 ≤ q i) (hq : ∀ i, q i ≤ d) (hE : ∑ j,q j = E+k)
+    (hP : ∀ i : Fin b, ∃ p u : {j : Fin b // j ≠ i} → ℕ,
+      QuotasP a k d (fun j => q j.val) p u) :
+    FullRecordDifferential K a b k E q := by
+  classical
+  have hqa (j : Fin b) : q j ≤ a := (hq j).trans hda
+  have hanchor : Fintype.card (Anchor k) = k := by
+    simp only [Anchor,Fintype.card_option,Fintype.card_fin]
+    omega
+  have haxis : Fintype.card (Axis (Anchor k) (Tail a k)) = a := by
+    simp only [Axis,Fintype.card_sum,hanchor,Tail,Fintype.card_fin]
+    omega
+  obtain ⟨es⟩ := Function.Embedding.nonempty_of_card_le
+    (show Fintype.card (Anchor k) ≤ Fintype.card (Fin b) by rw [hanchor,Fintype.card_fin]; omega)
+  let eb (j : Fin b) : Outside a q j ⊕ QBlock q j ≃ Axis (Anchor k) (Tail a k) :=
+    Fintype.equivOfCardEq (by
+      simp only [Fintype.card_sum,Outside,QBlock,Fintype.card_fin,haxis]
+      exact Nat.sub_add_cancel (hqa j))
+  have hw : Fintype.card (Outputs (QBlock q)) = E+k := by
+    simp only [Outputs,Fintype.card_sigma,QBlock,Fintype.card_fin]
+    exact hE
+  have ho : Fintype.card (Σ j, Outside a q j) = a*b-E-k := by
+    have hadd : (∑ j, (a-q j)) + ∑ j, q j = a*b := by
+      rw [← Finset.sum_add_distrib]
+      simp [Nat.sub_add_cancel (hqa _), Nat.mul_comm]
+    simp only [Fintype.card_sigma,Outside,Fintype.card_fin]
+    omega
+  exact ⟨ho,hw,es,eb,projective_differential_from_P K q hk hka hab hpos hq hP es eb⟩
+
+/-- Signed local bounds written before Nat subtraction. Chosen replacement predicate. -/
+def CapacityP {I : Type*} [Fintype I] (a k d : ℕ) (q δ : I → ℕ) : Prop :=
+  (∀ j, δ j+d≤a) ∧ (∀ j, δ j+(k-q j)*(d-1)+1≤a) ∧
+  (k-1)^2 ≤ ∑ j, min (δ j) (min (q j) (k-1)) ∧
+  (k-1)*d*(a-k) ≤ ∑ j, min (δ j) (a-k) ∧
+  (k-1)^2+(k-1)*d*(a-k) ≤ ∑ j, δ j
+
+theorem quotasP_of_cuts_probe {I : Type} [Fintype I] {a k d : ℕ}
+    (q δ : I → ℕ) (hk : 1≤k) (ha : k≤a) (hd : 2≤d)
+    (h : CapacityP a k d q δ) : ∃ p u : I → ℕ, QuotasP a k d q p u := by
+  classical
+  let e := (Fintype.equivFin I).symm
+  obtain ⟨hlo,hhi,h1,h2,h3⟩ := h
+  have hh1 : (k-1)^2 ≤ ∑ j, min ((δ ∘ e) j) (min ((q ∘ e) j) (k-1)) := by
+    change (k-1)^2 ≤ ∑ j, (fun i => min (δ i) (min (q i) (k-1))) (e j)
+    exact (e.sum_comp (fun i => min (δ i) (min (q i) (k-1)))).symm ▸ h1
+  have hh2 : (k-1)*d*(a-k) ≤ ∑ j, min ((δ ∘ e) j) (a-k) := by
+    change (k-1)*d*(a-k) ≤ ∑ j, (fun i => min (δ i) (a-k)) (e j)
+    exact (e.sum_comp (fun i => min (δ i) (a-k))).symm ▸ h2
+  have hh3 : (k-1)^2+(k-1)*d*(a-k) ≤ ∑ j, (δ ∘ e) j := by
+    change (k-1)^2+(k-1)*d*(a-k) ≤ ∑ j, δ (e j)
+    rw [e.sum_comp]
+    exact h3
+  obtain ⟨p,u,hpu,hp,hu⟩ :=
+    projective_quotas (q ∘ e) (δ ∘ e) hk ha hd (fun j => hhi (e j)) hh1 hh2 hh3
+  refine ⟨p ∘ e.symm,u ∘ e.symm,?_,?_,?_,?_,?_,?_⟩
+  · intro i
+    simpa [e] using (hpu (e.symm i)).1
+  · intro i
+    exact (hpu (e.symm i)).2.1
+  · intro i
+    have hcap : (p ∘ e.symm) i + (u ∘ e.symm) i ≤ δ i := by
+      simpa using (hpu (e.symm i)).2.2
+    exact (Nat.add_le_add_right hcap d).trans (hlo i)
+  · intro i
+    have hcap : (p ∘ e.symm) i + (u ∘ e.symm) i ≤ δ i := by
+      simpa using (hpu (e.symm i)).2.2
+    have hh := hhi i
+    omega
+  · change (k-1)^2 ≤ ∑ j : I, p (e.symm j)
+    rw [e.symm.sum_comp, hp]
+  · change (k-1)*d*(a-k) ≤ ∑ j : I, u (e.symm j)
+    rw [e.symm.sum_comp, hu]
+
+theorem full_record_differential_of_cuts (K : Type*) [Field K] [Infinite K]
+    {a b k d E : ℕ} (q : Fin b → ℕ) (hk : 3≤k) (hka : k<a) (hab : a≤b)
+    (hd : 2≤d) (hda : d≤a) (hpos : ∀ i, 1≤q i) (hq : ∀ i, q i≤d)
+    (hE : ∑ j,q j=E+k)
+    (hc : ∀ i : Fin b, ∃ δ : {j : Fin b // j ≠ i} → ℕ,
+      CapacityP a k d (fun j => q j.val) δ) : FullRecordDifferential K a b k E q := by
+  apply full_record_differential K q hk hka hab hda hpos hq hE
+  intro i
+  obtain ⟨δ,hδ⟩ := hc i
+  exact quotasP_of_cuts_probe _ δ (by omega) hka.le hd hδ
+#print axioms full_record_differential
+#print axioms full_record_differential_of_cuts
+end
+end RectangularH3.Projective
