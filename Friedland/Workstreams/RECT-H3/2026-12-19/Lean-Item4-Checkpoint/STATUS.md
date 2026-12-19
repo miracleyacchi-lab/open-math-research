@@ -1210,3 +1210,37 @@ annihilates that tangent, the covector evaluates to zero on the exact
 physical quotient column (575). This is the pointwise vanishing
 identity to differentiate. It is not yet the derivative cancellation
 for every augmented physical direction on one normalized Gram chart.
+
+## Differentiated pinned incidence and one translated raw Gram chart
+
+The owned-cell identity survives an arbitrary private basis change within
+one owner (577). On an actual pinned curve with a covector in the genuine
+owner annihilator, the derivative of the quotient record cell cancels the
+derivative of that covector (583). The two terms use the same physical
+cell and curve, and the pointwise zero is proved, not assumed in
+addition. The fixed normalized private frame can be rebased without
+changing the projected graph range (579), and restoration of a private
+row along that physical curve gives the exact derivative used by the
+rank test (582).
+
+The completed quotient reads each radial-annihilating covector using
+its actual complement (576); both the covectors and their flag quotients
+transport by the fixed vertical equivalence without changing evaluation
+(581). A nonempty ambient Gram open restricts to a pinned open after
+one fixed invertible pair-basis transformation (584). This is not a
+claim that the unchanged Gram open is generic on the pinned slice.
+
+Still needed for the final upper rank comparison: construct and count
+the auxiliary flag jets in one normalized chart for every augmented
+physical direction, and identify the resulting vertical motion with the
+previous lower-rank differential. Item 4 is not closed.
+
+In addition, the exact quotient-cell readback equals the actual restored
+private curve (587), and differentiating gives the cancellation written
+with the physical rank-test record derivative itself (588), conditional
+on the genuinely moving owner covectors along the same curve. The fixed
+basis transform preserves the ordinary labelled pair tangent by exact
+pullback (585); the raw Gram open can therefore be carried on a concrete
+translated pinned chart (586). No numerical cases were added.
+
+On any affine direction of the actual raw Gram chart, prescribed outer and owned-intersection covectors extend to regular polynomial sections on that same line (580).
