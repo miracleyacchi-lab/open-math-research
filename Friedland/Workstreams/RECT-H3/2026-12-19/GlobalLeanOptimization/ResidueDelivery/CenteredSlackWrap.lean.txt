@@ -1,0 +1,23 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Data.Int.Basic
+namespace RectangularH3.Centered.SlackWrapAudit
+
+theorem quotient_offset (a n j z : Int) (ha : a≠0) :
+    ((n+j)*z)/a = (n/a)*z + ((n%a+j)*z)/a := by
+  have hn : n=(n%a)+(n/a)*a := (Int.emod_add_ediv_mul n a).symm
+  have he : (n+j)*z=((n%a+j)*z)+((n/a)*z)*a := by
+    conv_lhs => rw [hn]
+    ring
+  rw [he,Int.add_mul_ediv_right _ _ ha]
+  exact add_comm _ _
+
+theorem slack_wrap (a n z : Int) (ha : a≠0) :
+    ((n+1)*z)/a-(n*z)/a = ((n%a+1)*z)/a-((n%a)*z)/a := by
+  rw [quotient_offset a n 1 z ha]
+  have h := quotient_offset a n 0 z ha
+  simp only [add_zero] at h
+  rw [h]
+  ring
+
+#print axioms slack_wrap
+end RectangularH3.Centered.SlackWrapAudit
