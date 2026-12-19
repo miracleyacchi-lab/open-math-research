@@ -719,3 +719,15 @@ the original contact span using full-support saturation.
 `CoreFanRadialQuotLift424` lifts a bilinear test on the original
 marked radial quotient without changing the prescribed evaluations
 and keeps the ambient lift zero on the original radials.
+
+`CoreFanQuotientContactRead428` constructs one contact-quotient
+readout and proves that its value on each radial-annihilating first
+jet is independent of the chosen contact lift.
+
+`CoreFanQuotientUpper430` proves the sharp upper comparator directly
+in the marked radial quotient. The old support readout and the enlarged
+labelled sections share one outer kernel. The latter supply their
+normal vanishing by differentiating the genuine moving radial and pair
+equations and using the mixed Hessian conclusion. What remains is the
+assembly of all these curve inputs for the full actual defect family
+and comparison with its graded lower bound.
