@@ -1,0 +1,131 @@
+import BraidGroupExit
+open scoped Topology BigOperators
+open Filter Matrix
+
+namespace BraidReverseAudit
+open RectangularH3.Packet RectangularH3.SmallWide.Split153
+open BraidLaurentAudit BraidConcreteAudit BraidBridgeAudit BraidFarAudit BraidGroupedAudit
+open BraidGroupedPhysicalAudit BraidKernelPartialAudit
+noncomputable section
+
+variable {a b c r m s d g : ℕ}
+
+theorem div_eq_rev (a b c d : ℂ) : (a-b)/(c-d) = (b-a)/(d-c) := by
+  rw [show a-b = -(b-a) by ring,show c-d = -(d-c) by ring, neg_div_neg_eq]
+
+/-- One genuine internal grouped row in the reversed direction, source v>t.
+The exact weight vector is supplied by the successor quotient; its other
+internal coordinates must vanish. Exterior terms genuinely disappear. -/
+theorem scheduled_internal_reverse
+    (P : Fin r → Kind a) (A B : ListOf r a) (k₀ : Fin a)
+    (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (center : Fin r → ℂ) (i : Fin r) (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (ho : ∀ l, x (j l)=x i) (hf : ∀ l, f (j l)=f i) (hc : ∀ l, center (j l)=center i)
+    (hu : ∀ l, x (u l)=f i)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ) (q : QuotientSplit (labels y u) F)
+    (w : Fin m → ℂ) (hw : vecMul w (labels y j*F)=0)
+    (γ : ℂ) (n t v : ℕ) (ht : t<v) (hv : v≤n) (hg : γ≠0)
+    (paintT paintV : Coords a) (l₀ : Fin m)
+    (he : P i=.groupedFar γ n t paintT) (hj : P (j l₀)=.groupedFar γ n v paintV)
+    (hA : ∀ l, A (j l)=A i) (hB : ∀ l, B (j l)=B i)
+    (valid : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ᶠ ε in 𝓝[≠] (0:ℂ),
+      ∀ l, j l=i ∨ braidSlope P k₀ ρ ε (j l) ≠ braidSlope P k₀ ρ ε i)
+    (hwExt : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ l k, l≠l₀ →
+      farExternal γ (atCoord ρ k (P (j l))) ∨ w l=0 ∨ j l=i) :
+    box (fun k => -(w l₀*paintT k)) (y (j l₀)) (z i) ∈
+      splitActual x y z f center (braidSlope P k₀) (braidVelocity P A B) := by
+  let L : ℂ → Fin m → Coords a := fun ρ l k => if l=l₀ then w l₀*(ρ^(n-v)/ρ^t)*
+    ((ρ^t*paintT k-ρ^v*paintV k)/(ρ^(n-t)-ρ^(n-v))) else 0
+  let C : Fin m → Coords a := fun l k => if l=l₀ then -(w l₀*paintT k) else 0
+  have hmem := braid_of_coordinate_secants P A B k₀ x y z f center i j u ho hf hc hu F q w hw
+    (fun ρ _ => ρ^(n-v)/ρ^t) L C valid
+  have hL : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ l k,
+      Tendsto (fun ε : ℂ => weightedSecant P A B k₀ ρ ε (ρ^(n-v)/ρ^t) (w l) i (j l) k)
+        (𝓝[≠] 0) (𝓝 (L ρ l k)) := by
+    refine hwExt.mono fun ρ hρ l k => ?_
+    by_cases hh : l=l₀
+    · subst l
+      have hE : ∀ᶠ ε : ℂ in 𝓝[≠] 0, ε≠0 := self_mem_nhdsWithin
+      refine (tendsto_const_nhds (x:=L ρ l₀ k)).congr' (hE.mono fun ε hε => ?_)
+      have H := internal_secant γ (B i k) ρ (paintV k) (paintT k) n v t hε
+      have hsym : (ρ^v*paintV k-ρ^t*paintT k)/(ρ^(n-v)-ρ^(n-t)) =
+          (ρ^t*paintT k-ρ^v*paintV k)/(ρ^(n-t)-ρ^(n-v)) :=
+        div_eq_rev _ _ _ _
+      rw [hsym] at H
+      simp only [L,if_pos rfl,weightedSecant,braidVelocity,braidSlope,hj,he,atCoord,hA l₀,hB l₀]
+      simp only [velocity,slope] at H ⊢
+      rw [mul_div_assoc,H]
+      ring
+    · rw [show L ρ l k=0 by simp [L,hh]]
+      rcases hρ l k hh with hx | hx | hd
+      · have hs := unscaled_far_external_zero γ (ρ^(n-t)) (ρ^t*paintT k) (A i k)
+          (B i k) (atCoord ρ k (P (j l))) hg hx
+        have hm := (tendsto_const_nhds (x:=(ρ^(n-v)/ρ^t)*w l)).mul hs
+        simp only [mul_zero] at hm
+        refine hm.congr' (Eventually.of_forall fun ε => ?_)
+        simp only [weightedSecant,braidVelocity,braidSlope,he,atCoord,hA l,hB l]
+        have hSame := coord_slopes (P (j l)) ρ ε k₀ k
+        simp only [atCoord] at hSame
+        rw [hSame,mul_div_assoc]
+        rfl
+      · simp [weightedSecant,hx]
+      · simp [weightedSecant,hd]
+  have hC : ∀ l k, Tendsto (fun ρ : ℂ => L ρ l k) (𝓝[≠] 0) (𝓝 (C l k)) := by
+    intro l k
+    by_cases hh : l=l₀
+    · subst l
+      simpa [L,C,mul_assoc] using
+        (tendsto_const_nhds (x:=w l₀)).mul (first_index_color n t v ht hv (paintT k) (paintV k))
+    · simp [L,C,hh]
+  have hEq : (∑ l, box (C l) (y (j l)) (z i)) = box (fun k => -(w l₀*paintT k)) (y (j l₀)) (z i) := by
+    rw [Finset.sum_eq_single l₀]
+    · simp [C]
+    · intro l _ hl
+      ext p
+      simp [C,hl,box]
+    · simp
+  exact hEq ▸ hmem hL hC
+
+/-- A physical unit derivative for one pair in the reversed orientation, with no assumed pre-existing
+weight vector. The real quotient frame and its complementary minors suffice. -/
+theorem grouped_reverse_unit_of_actual_spark
+    (P : Fin r → Kind a) (A B : ListOf r a) (k₀ : Fin a)
+    (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (center : Fin r → ℂ) (i : Fin r) (j : Fin m → Fin r) (u : Fin s → Fin r)
+    (ho : ∀ l, x (j l)=x i) (hf : ∀ l, f (j l)=f i) (hc : ∀ l, center (j l)=center i)
+    (hu : ∀ l, x (u l)=f i)
+    (F : Matrix (Fin b) (Fin (b-s)) ℂ) (q : QuotientSplit (labels y u) F)
+    (hspark : Spark (labels y j*F)) (hm : m=(b-s)+d)
+    (e : Fin g ↪ Fin m) (hgD : g≤d) (j₀ : Fin g)
+    (γ : ℂ) (n t v : ℕ) (ht : t<v) (hv : v≤n) (hg : γ≠0)
+    (paintT paintV : Coords a)
+    (he : P i=.groupedFar γ n t paintT) (hj : P (j (e j₀))=.groupedFar γ n v paintV)
+    (hA : ∀ l, A (j l)=A i) (hB : ∀ l, B (j l)=B i)
+    (valid : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ᶠ ε in 𝓝[≠] (0:ℂ),
+      ∀ l, j l=i ∨ braidSlope P k₀ ρ ε (j l) ≠ braidSlope P k₀ ρ ε i)
+    (cover : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ l k, l∉Set.range e →
+      farExternal γ (atCoord ρ k (P (j l))) ∨ j l=i) :
+    box (fun k => -(paintT k)) (y (j (e j₀))) (z i) ∈
+      splitActual x y z f center (braidSlope P k₀) (braidVelocity P A B) := by
+  obtain ⟨w,hw,hvW⟩ := kernel_partial_assignment (labels y j*F) hspark hm e hgD
+    (fun u => if u=j₀ then 1 else 0)
+  have hSupp : ∀ᶠ ρ in 𝓝[≠] (0:ℂ), ∀ l k, l≠e j₀ →
+      farExternal γ (atCoord ρ k (P (j l))) ∨ w l=0 ∨ j l=i := by
+    refine cover.mono fun ρ hρ l k hl => ?_
+    by_cases h : l ∈ Set.range e
+    · obtain ⟨u,rfl⟩ := h
+      have hu₀ : u≠j₀ := fun h => hl (congrArg e h)
+      exact Or.inr (Or.inl (by rw [hvW u,if_neg hu₀]))
+    · rcases hρ l k h with h₁ | h₂
+      · exact Or.inl h₁
+      · exact Or.inr (Or.inr h₂)
+  have hOne : w (e j₀) = 1 := by rw [hvW j₀,if_pos rfl]
+  simpa only [hOne,one_mul] using
+    scheduled_internal_reverse P A B k₀ x y z f center i j u ho hf hc hu F q w hw
+      γ n t v ht hv hg paintT paintV (e j₀) he hj hA hB valid hSupp
+
+
+#print axioms scheduled_internal_reverse
+#print axioms grouped_reverse_unit_of_actual_spark
+end
+end BraidReverseAudit
