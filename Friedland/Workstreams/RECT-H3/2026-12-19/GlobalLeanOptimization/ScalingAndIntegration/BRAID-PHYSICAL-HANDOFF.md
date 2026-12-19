@@ -1,0 +1,9 @@
+# BRAID Laurent physical readback
+
+- Source pin d367950139538e540e52769a5f49dd9bf3ef0db7. Original BRAID.md §1, FIRST_GAP.md (1), and staged archive sources listed with SHA-256 in dependency-map.tsv. Core slope t_v is also its velocity coefficient b_v (allowed for the easy separated specialization).
+- BraidValuation.lean proves the **actual** ε³-normalized secant at a core evaluation, including the two-term grouped far role, and proves the raw slope differences are eventually nonzero.
+- BraidPhysical.lean packages these into a physical core row. The source weights satisfy the actual successor projection kernel equation. PacketPlain.from_kernel supplies pivot membership. Genuine raw tangent extraction uses Split153.genuine_double_extract, the same space used by SplitCommon154.ReceiverReady.origins. literal_projectable_core gives a single physical box, not an abstract rank condition.
+- BraidConcrete.lean (where verified) discharges the schedule fits by the literal BRAID core, parity, near, flat-far, grouped-far formula and makes receiver color constant on each donor.
+- This does not prove parity/near/far **evaluation** rank, grouped outer-color and parking, common raw full-receiver assignment or any global BRAID theorem. Scalar far/new core terms disappear when the evaluation is in the core; that is distinct from deriving a far satellite’s own output.
+
+Reconstruction from the same workspace and fixed toolchain: all sources staged privately under deps. Run `bash builddeps.sh "$PWD"`, `bash buildVal.sh "$PWD"`, `bash buildPhys.sh "$PWD"` and, once it passes, `bash buildConcrete.sh "$PWD"` (use full path to this directory for each). Strict timings and logs are under deplogs. Any verified kernel timing is a separate file. No repository files changed. A staged Packet cache reuse was byte-checked (REUSED.tsv).
