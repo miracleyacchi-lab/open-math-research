@@ -1,0 +1,142 @@
+import CoreFanReadSectionsActualProbe
+import VerticalExactProbe
+open LinearMap Module
+noncomputable section
+
+/-- Lightweight entry for the same surjective physical quotient as 581:
+the needed covector equivalence follows directly from range_dualMap_eq_dualAnnihilator_ker. -/
+theorem vertical_factor_surj_readback_scratch {A F V Y U : Type*}
+    [AddCommGroup A] [Module ℂ A] [AddCommGroup F] [Module ℂ F]
+    [AddCommGroup V] [Module ℂ V] [AddCommGroup Y] [Module ℂ Y]
+    [AddCommGroup U] [Module ℂ U]
+    (border : A →ₗ[ℂ] F) (X : A →ₗ[ℂ] V) (dA : U →ₗ[ℂ] (A →ₗ[ℂ] F))
+    (M : V →ₗ[ℂ] Y) (hM : Function.Surjective M)
+    (Z : Submodule ℂ (Module.Dual ℂ V))
+    (Q : Z →ₗ[ℂ] Module.Dual ℂ F)
+    (dZ : U →ₗ[ℂ] (Z →ₗ[ℂ] (Module.Dual ℂ V ⧸ Z)))
+    (hRead : ∀ u z (z' : Module.Dual ℂ V),
+      (∀ v ∈ ker border, z' (X v)=Q z (dA u v)) → dZ u z=Z.mkQ z')
+    (hSections : ∀ u z, ∃ dl : Module.Dual ℂ Y,
+      ∀ v ∈ ker border, dl (M (X v))=Q z (dA u v)) :
+    let W := (ker M).dualAnnihilator
+    let N := Z.comap W.subtype
+    let j := N.mapQ Z W.subtype le_rfl
+    ∃ (q : Module.Dual ℂ Y ≃ₗ[ℂ] W) (d' : U →ₗ[ℂ] (Z →ₗ[ℂ] (W ⧸ N))),
+      (∀ l, (q l).val = M.dualMap l) ∧
+      (∀ u z, j (d' u z) = dZ u z) ∧ finrank ℂ (range d') = finrank ℂ (range dZ) ∧
+      ∀ u z (dl : Module.Dual ℂ Y), (∀ v ∈ ker border, dl (M (X v))=Q z (dA u v)) →
+        d' u z=N.mkQ (q dl) := by
+  classical
+  dsimp only
+  let W := (ker M).dualAnnihilator
+  have hW : range M.dualMap = W := LinearMap.range_dualMap_eq_dualAnnihilator_ker M
+  let F := M.dualMap.codRestrict W (fun l => hW ▸ LinearMap.mem_range_self M.dualMap l)
+  have hFi : Function.Injective F := fun a b h =>
+    LinearMap.dualMap_injective_of_surjective hM (congrArg Subtype.val h)
+  have hFs : Function.Surjective F := by
+    intro l
+    obtain ⟨v,hv⟩ := show l.val ∈ range M.dualMap from hW.symm ▸ l.property
+    exact ⟨v,Subtype.ext hv⟩
+  let q := LinearEquiv.ofBijective F ⟨hFi,hFs⟩
+  have hq : ∀ l, (q l).val = M.dualMap l := fun _ => rfl
+  obtain ⟨E,hE,hR,hReadback⟩ := vertical_exact_probe border X dA M W q hq Z Q dZ hRead hSections
+  exact ⟨q,E,hq,hE,hR,hReadback⟩
+#print axioms vertical_factor_surj_readback_scratch
+end
+
+namespace RectangularH3.FortyEight.SmallWide
+open Matrix LinearMap Module MvPolynomial Polynomial RectangularH3.Projective.MotionLift
+noncomputable section
+set_option maxHeartbeats 300000 in
+theorem actual_factor_charge_readback_scratch {a b c r w : ℕ} {H I J Y : Type*} [AddCommGroup Y] [Module ℂ Y]
+    [Fintype H] [DecidableEq H] [Fintype I] [DecidableEq I] [Fintype J]
+    (ρ : H ⊕ Fin c ≃ Fin r) (η : I ⊕ J ≃ Fiber293 a b c)
+    (m : Mark293 a b c r) (C : Matrix (Fin a × Fin b) (Fin c) ℂ)
+    (h : literalJac293 m *ᵥ (fun p => C p.1 p.2)=0)
+    (hMax : ∀ n : Mark293 a b c r, (literalJac293 n).rank≤(literalJac293 m).rank)
+    (hRank : ∀ u : Arm293 a b c r → ℂ, ((literalJacPoly294 a b c r).map (eval u)).rank≤Fintype.card I)
+    (hD : eval (Sum.elim (literalMarkPack294 m) (fun _ : J => 0)) (fanRawPolyDen307 η)≠0)
+    (hS : IsUnit ((literalThird343 ρ m).submatrix _root_.id Sum.inr).det)
+    (hSuppMax : ∀ (n : Mark293 a b c r) (v : Fiber293 a b c → ℂ),
+      (literalJac293 n).rank=(literalJac293 m).rank →
+      literalJac293 n *ᵥ v=0 → (slices293 v).rank≤C.rank)
+    (hBranch : C.rank=c ∨ C.rank=finrank ℂ
+      (extendedContact308 Sum.inl (fanRawWord307 (r:=r) η) (upperRawPoint447 η m C)).dualAnnihilator)
+    (hw : w≤C.rank) (hν : 0<a*b*c-(literalJac293 m).rank)
+    (hFib : let D := fun i => Fin (finrank ℂ (seedPairSpace343 m (ρ i)))
+      let B : (i : H ⊕ Fin c) → D i → Fin a × Fin b → ℂ :=
+        fun i j => (Module.finBasis ℂ (seedPairSpace343 m (ρ i)) j).val
+      ∀ i, finrank ℂ ((range C.mulVecLin).comap (pairFrame133 B i))=C.rank-w)
+    (M : (Fin a × Fin b → ℂ) →ₗ[ℂ] Y) (hM : Function.Surjective M)
+    (hMR : ker M=rawRadialSpan313 (literalMarkPack294 m))
+    (hFlag : FrozenFlagOpen613 Sum.inl (fanRawWord307 (r:=r) η) (upperRawPoint447 η m C))
+    (hRanks :
+      let f := fanRawWord307 (r:=r) η
+      let x₀ := upperRawPoint447 η m C
+      let A := extendedStack308 Sum.inl f
+      ∀ x : Arm293 a b c r ⊕ J → ℂ, (A.map (eval x)).rank≤(A.map (eval x₀)).rank ∧
+        ((A.map (eval x)).rank=(A.map (eval x₀)).rank →
+          finrank ℂ (extendedContact308 Sum.inl f x)≤finrank ℂ (extendedContact308 Sum.inl f x₀))) :
+    let f := fanRawWord307 (r:=r) η
+    let x₀ := upperRawPoint447 η m C
+    let Z := (extendedContact308 Sum.inl f x₀).dualAnnihilator
+    let A := (extendedStack308 Sum.inl f).map (eval x₀)
+    let X := stackContact302.map (eval (literalMarkPack294 m))
+    let G := normalizedSeedGale341 (literalThird343 ρ m)
+    let D := fun i => Fin (finrank ℂ (seedPairSpace343 m (ρ i)))
+    let B : (i : H ⊕ Fin c) → D i → Fin a × Fin b → ℂ :=
+      fun i j => (Module.finBasis ℂ (seedPairSpace343 m (ρ i)) j).val
+    ∃ seed : Matrix ((i : H ⊕ Fin c) × D i) Unit ℂ,
+      pairValues B seed=C*literalThird343 ρ m ∧
+      let U := WordVelocity133 B G seed
+      let dA := (actualBorderDerivative550 B Sum.inr ρ.symm ((literalThird343 ρ m).submatrix _root_.id Sum.inr)
+        (literalPairMatrix362 m)).comp (wordColumnLinear552.comp U.subtype)
+      let W := (ker M).dualAnnihilator
+      let N := Z.comap W.subtype
+      let j := N.mapQ Z W.subtype le_rfl
+      ∃ (Q : Z →ₗ[ℂ] Module.Dual ℂ (Fin r × Row302 a b c → ℂ))
+        (q : Module.Dual ℂ Y ≃ₗ[ℂ] W)
+        (dZ : U →ₗ[ℂ] (Z →ₗ[ℂ] (Module.Dual ℂ (Fin a × Fin b → ℂ) ⧸ Z)))
+        (dPhysical : U →ₗ[ℂ] (Z →ₗ[ℂ] (W ⧸ N))),
+        (∀ l, (q l).val=M.dualMap l) ∧
+        (∀ u z, j (dPhysical u z) = dZ u z) ∧
+        finrank ℂ (range dPhysical) = finrank ℂ (range dZ) ∧
+        1+r*w ≤ finrank ℂ (range dPhysical) + c*finrank ℂ Z ∧
+        ∀ u z (dl : Module.Dual ℂ Y), (∀ v ∈ ker A.mulVecLin, dl (M (X *ᵥ v))=Q z (dA u *ᵥ v)) →
+          dPhysical u z=N.mkQ (q dl) := by
+  classical
+  dsimp only
+  obtain ⟨seed,hs,Q,dZ,_hQ,hRead,hSections,hCharge⟩ :=
+    same_gram_read_sections_scratch ρ η m C h hMax hRank hD hS hSuppMax hBranch hw hν hFib
+      M hM hMR hFlag hRanks
+  let B : (i : H ⊕ Fin c) → Fin (finrank ℂ (seedPairSpace343 m (ρ i))) → Fin a × Fin b → ℂ :=
+    fun i j => (Module.finBasis ℂ (seedPairSpace343 m (ρ i)) j).val
+  let U := WordVelocity133 B (normalizedSeedGale341 (literalThird343 ρ m)) seed
+  let dA := (actualBorderDerivative550 B Sum.inr ρ.symm ((literalThird343 ρ m).submatrix _root_.id Sum.inr)
+    (literalPairMatrix362 m)).comp (wordColumnLinear552.comp U.subtype)
+  let A := (extendedStack308 Sum.inl (fanRawWord307 (r:=r) η)).map (eval (upperRawPoint447 η m C))
+  let X := stackContact302.map (eval (literalMarkPack294 m))
+  obtain ⟨q,dPhysical,hq,hExact,hSame,hReadBack⟩ := vertical_factor_surj_readback_scratch A.mulVecLin X.mulVecLin
+    (Matrix.toLin'.toLinearMap.comp dA) M hM _ Q dZ
+    (by
+      intro u z z' hz
+      apply hRead u z z'
+      intro v hv
+      simpa only [X,dA,B,U,LinearMap.comp_apply, LinearEquiv.coe_coe, Matrix.toLin'_apply, Matrix.mulVecLin_apply] using hz v hv)
+    (by
+      intro u z
+      obtain ⟨dl,hdl⟩ := hSections u z
+      refine ⟨dl,?_⟩
+      intro v hv
+      simpa only [X,dA,B,U,LinearMap.comp_apply, LinearEquiv.coe_coe, Matrix.toLin'_apply, Matrix.mulVecLin_apply] using hdl v hv)
+  refine ⟨seed,hs,Q,q,dZ,dPhysical,hq,hExact,hSame,?_,?_⟩
+  · rwa [hSame]
+  · intro u z dl hdl
+    apply hReadBack u z dl
+    intro v hv
+    simpa only [X,dA,B,U,LinearMap.comp_apply, LinearEquiv.coe_coe, Matrix.toLin'_apply,
+      Matrix.mulVecLin_apply] using hdl v hv
+
+#print axioms actual_factor_charge_readback_scratch
+end
+end RectangularH3.FortyEight.SmallWide
