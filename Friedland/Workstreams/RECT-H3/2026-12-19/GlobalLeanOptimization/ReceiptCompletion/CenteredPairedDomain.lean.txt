@@ -1,0 +1,45 @@
+import CenteredReceiptBins
+namespace RectangularH3.Centered.ResidueGridAudit
+
+def checkPairedShape (a b c : Nat) : Bool :=
+  if pairedShape a b c then
+    let e := envelopeFor a b c
+    decide (0<e.a ∧ 0<e.g ∧ e.g∣e.a ∧ e.g∣e.r ∧ 0≤e.N) &&
+      e.check (indexedReceipt receiptBins)
+  else true
+
+theorem paired_shape_mass_of_check (a b c : Nat)
+    (hd : pairedShape a b c=true) (hh : checkPairedShape a b c=true)
+    (s : Int) (hs : 0≤s ∧ s<(envelopeFor a b c).a)
+    (hgs : (envelopeFor a b c).g∣s) :
+    let e := envelopeFor a b c
+    ∃ rc, indexedReceipt receiptBins (e.phaseKey s)=some rc ∧
+      keyOf rc=e.phaseKey s ∧ rc.packet.mass (e.phase s) := by
+  let e := envelopeFor a b c
+  change (if pairedShape a b c = true then
+      decide (0<e.a ∧ 0<e.g ∧ e.g∣e.a ∧ e.g∣e.r ∧ 0≤e.N) &&
+        e.check (indexedReceipt receiptBins) else true) = true at hh
+  simp only [if_pos hd,Bool.and_eq_true,decide_eq_true_eq] at hh
+  exact e.target_sound receiptBins hh.1.1 hh.1.2.1 hh.1.2.2.1 hh.1.2.2.2.1
+    hh.1.2.2.2.2 hh.2 s hs hgs
+
+def checkWidth (a b : Nat) : Bool :=
+  let L := a+b-2
+  (List.range L).all (fun t => checkPairedShape a b (L+t))
+
+theorem paired_check_of_width (a b c : Nat) (hd : pairedShape a b c=true)
+    (hb : checkWidth a b=true) : checkPairedShape a b c=true := by
+  have aux := hd
+  unfold pairedShape at aux
+  simp only [decide_eq_true_eq] at aux
+  have hc : a+b-2<c := aux.2.2.2.2.1
+  have ht : c-(a+b-2)+6≤a+b-2 := aux.2.2.2.2.2.1
+  have hm : c-(a+b-2) ∈ List.range (a+b-2) := List.mem_range.mpr (by omega)
+  have h := List.all_eq_true.mp hb _ hm
+  have he : a+b-2+(c-(a+b-2))=c := by omega
+  rw [he] at h
+  exact h
+
+#print axioms paired_shape_mass_of_check
+#print axioms paired_check_of_width
+end RectangularH3.Centered.ResidueGridAudit
