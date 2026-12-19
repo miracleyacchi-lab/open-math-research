@@ -1,0 +1,11 @@
+# Outer t=5..8, next physical proof obligation (not an endpoint)
+
+The verified rounding gate is arithmetic only. Near-diagonal source: NEAR_DIAGONAL.md at 72f08c7bb48c600aeeb26a8b768d110bcc00f6b8, nonnegative D branch. Use m=floor((2b+t)/4), y=(2b+t)%4, h=ceil(ay/4), D=2m-b>=1, and the cyclic lower mechanical word u_i=floor((i+1)h/a)-floor(ih/a). Owner sizes M_i=m+u_i sum exactly to R. Every 4 consecutive bits sum to >=y. Donor i has full owner i+1 and partial receiver g=i+3, not the i+2 endpoint in PacketPrimary. At g put K_g=b-M_g, e_g=c-M_g-M_(g-1), N_g=R-M_g-M_(g-1). The supplied d_i=M_i+M_(i+1)-b has M_i>K_g and M_i>=K_g+d_i-1. The actual ordinary deficit before delivery is X_g=K_g*e_g-N_g, and max(0,X_g)<=M_i*d_i. For D>=1 no d=1 square exception is needed.
+
+Reconstruct the original G49A/G51A,D receiver layout at these indices. For each receiver select actual columns at one shared raw mark configuration; derive the polynomial cleared row family [A0+X A1; u A0+X B] and the ordinary relation u A0 from those exact columns at X=0. All signs, dependencies, and normalization denominators must refer to the same evaluation, and the independently full owner pivot cannot be assumed. Type-level targets, with appropriate finite row/column index types O,R,J:
+    ownerInd : LinearIndependent ℂ A0.row
+    noLeft : ∀ w : R → ℂ,
+        Matrix.vecMul w ((B-u*A1)*ownerKernelFrame A0)=0 → w=0
+Here all A0,A1,B,u are evaluated at the same fixed raw data and at X=0 after choosing the selected minor. ownerKernelFrame_exact gives A0*P=0 and ∀x, A0.mulVec x=0 → ∃v, P.mulVec v=x for P=ownerKernelFrame A0, without asserting noLeft.
+
+Use RectangularH3.PaperOuter44.Receiver.outer_corrected_response_from_owner_frame for onto of the corrected rows on ker A0; choose owner and quotient probes at that same evaluation via actual_pivots / det_of_actual_owner_and_quotient and the checked polynomial lift_owner_quotient_pivots. Need full rank only for selected rows or a suitable square minor, not independent of all excess rows. The common nonzero product of witnessed minors must be realized on one marking, or apply the original explicit shared path, before RectangularH3.grid_of_complex. Do not substitute a determinant of the abstract dimension budget, nor count individually validated rank inequalities as receiver minors.
