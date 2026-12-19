@@ -923,3 +923,21 @@ pilots included; this is not all formats or a proof of Item 4.
 `CoreFanFullMarkedRankCharge481` combines the exact old marked rank
 and the full-support upper estimate on a single original Gram
 configuration, with the existing chart and radial guards.
+
+`CoreFanCert34W200Join251` closes another original rank gate, bringing
+the count to 45/76 with two pilots. The whole row is not closed.
+`CoreFanWeightedActualPrefixes439` puts the short-prefix coordinate
+and quotient-independence constructions on one shared chart for a
+fixed finite collection of actual prefixes. Its width and nonzero
+common-flag hypotheses are still exactly the stated hypotheses.
+`CoreFanActualLocalGrade488` verifies a single relative grade bound
+from the actual coefficient flag exchange and original tensor
+generators, with label omission as an explicit premise.
+`CoreFanActualLabelContact490` identifies the true local image with
+the native marked contact image before the radial quotient.
+`CoreFanFlagRestriction485` identifies the rank of the next nested
+tensor restriction inside the preceding actual coefficient space.
+`CoreFanPhysicalPrimitiveAdapter487` links a primitive generator
+and the finite-coordinate rational-field construction to the
+elementary derivation tower; the existence of the generator and
+of the enlarged independent family is not proved by this interface.
