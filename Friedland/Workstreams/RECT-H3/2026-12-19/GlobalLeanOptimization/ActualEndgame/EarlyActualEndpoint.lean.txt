@@ -1,0 +1,18 @@
+import EarlyDiagonal127
+namespace RectangularH3.Backwards107
+
+/-- A witness beyond the upper terminal plateau, with actual Strict input. -/
+theorem early_example_14_65_77 : GridSpan 14 65 77 (expected 14 65 77) := by
+  apply early_even_diagonal_grid127
+  · exact ⟨by decide,by decide,by decide,by decide⟩
+  · exact ⟨Or.inl ⟨7,by decide⟩,by decide,by decide⟩
+
+theorem early_example_off_terminal : L 14 65 < deficit 14 65 77 := by decide
+
+/-- Use the original Cap predicate, before eliminating hit formats. -/
+theorem child_after_even_diagonal_actual : All child ↔ All (afterEvenDiagonal127 child) :=
+  all_after_even_diagonal127
+
+#print axioms early_example_14_65_77
+#print axioms child_after_even_diagonal_actual
+end RectangularH3.Backwards107
