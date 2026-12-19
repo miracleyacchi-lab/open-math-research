@@ -1,0 +1,97 @@
+import BraidParity
+import BraidFar
+open scoped Topology
+open Filter
+namespace BraidValidityAudit
+open RectangularH3.Packet RectangularH3.SmallWide.Split153
+open BraidLaurentAudit BraidConcreteAudit BraidNearAudit BraidParityAudit BraidFarAudit
+noncomputable section
+
+theorem punctured_pow_ne_lt {u v : ℕ} (h : u<v) :
+    ∀ᶠ ρ : ℂ in 𝓝[≠] 0, ρ^u ≠ ρ^v := by
+  have hp : 0<v-u := by omega
+  have hpow : Tendsto (fun ρ : ℂ => ρ^(v-u)) (𝓝[≠] 0) (𝓝 0) := by
+    simpa only [zero_pow (Nat.ne_of_gt hp)] using
+      ((continuous_pow (v-u)).continuousAt.tendsto.mono_left nhdsWithin_le_nhds :
+        Tendsto (fun ρ : ℂ => ρ^(v-u)) (𝓝[≠] 0) (𝓝 ((0:ℂ)^(v-u))))
+  have hρ : ∀ᶠ ρ : ℂ in 𝓝[≠] 0, ρ≠0 := self_mem_nhdsWithin
+  filter_upwards [hρ,hpow.eventually_ne zero_ne_one] with ρ hρ hneq
+  intro bad
+  apply hneq
+  apply mul_left_cancel₀ (pow_ne_zero u hρ)
+  rw [←pow_add,Nat.add_sub_of_le (Nat.le_of_lt h),mul_one,←bad]
+
+theorem punctured_pow_ne {u v : ℕ} (h : u≠v) :
+    ∀ᶠ ρ : ℂ in 𝓝[≠] 0, ρ^u ≠ ρ^v := by
+  rcases lt_or_gt_of_ne h with huv | hvu
+  · exact punctured_pow_ne_lt huv
+  · exact (punctured_pow_ne_lt hvu).mono fun _ h => h.symm
+
+def foreignFar {a : ℕ} (γ : ℂ) : Kind a → Prop
+  | .flatFar δ | .groupedFar δ _ _ _ => δ≠γ
+  | _ => True
+
+def LegalPair {a : ℕ} : Kind a → Kind a → Prop
+  | .core t, source => legalKind t source
+  | .parity, source => parityKindLegal source
+  | .near, source => nearKindLegal source
+  | .flatFar γ, source => γ≠0 ∧ foreignFar γ source
+  | .groupedFar γ n v _, source => γ≠0 ∧ (foreignFar γ source ∨
+      ∃ t paint, source=.groupedFar γ n t paint ∧ t≠v ∧ t≤n ∧ v≤n)
+
+theorem foreign_atCoord {a : ℕ} {γ : ℂ} {S : Kind a} (h : foreignFar γ S)
+    (ρ : ℂ) (k : Fin a) : farExternal γ (atCoord ρ k S) := by cases S <;> exact h
+
+theorem legal_core_atCoord {a : ℕ} {t : ℂ} {S : Kind a} (h : legalKind t S)
+    (ρ : ℂ) (k : Fin a) : legal t (atCoord ρ k S) := by cases S <;> exact h
+
+/-- This proves the two punctured-limit conditions from literal type labels,
+including equal far centers but different group positions. -/
+theorem actual_pair_distinct {a : ℕ} (E S : Kind a) (k : Fin a) (h : LegalPair E S) :
+    ∀ᶠ ρ : ℂ in 𝓝[≠] 0, ∀ᶠ ε : ℂ in 𝓝[≠] 0,
+    slope (atCoord ρ k S) ε ≠ slope (atCoord ρ k E) ε := by
+  cases E with
+  | core t =>
+      exact Eventually.of_forall fun ρ =>
+        core_slope_eventually_ne t _ (legal_core_atCoord h ρ k)
+  | parity =>
+      exact Eventually.of_forall fun ρ =>
+        parity_eventually_distinct _ (parity_atCoord_legal h ρ k)
+  | near =>
+      exact Eventually.of_forall fun ρ =>
+        near_eventually_distinct _ (near_atCoord_legal h ρ k)
+  | flatFar γ =>
+      exact Eventually.of_forall fun ρ =>
+        far_external_distinct γ 0 0 _ h.1 (foreign_atCoord h.2 ρ k)
+  | groupedFar γ n v P =>
+      rcases h with ⟨hg,hforeign | ⟨t,Q,rfl,ht,htn,hvn⟩⟩
+      · exact Eventually.of_forall fun ρ =>
+          far_external_distinct γ _ _ _ hg (foreign_atCoord hforeign ρ k)
+      · have hExp : n-t ≠ n-v := by omega
+        exact (punctured_pow_ne hExp).mono fun ρ hρ =>
+          far_internal_distinct γ _ _ _ _ hρ
+
+theorem actual_schedule_valid {a r : ℕ} {J : Type*} [Fintype J]
+    (P : Fin r → Kind a) (k : Fin a) (eval source : J → Fin r)
+    (h : ∀ l, source l≠eval l → LegalPair (P (eval l)) (P (source l))) :
+    ∀ᶠ ρ : ℂ in 𝓝[≠] 0, ∀ᶠ ε : ℂ in 𝓝[≠] 0, ∀ l,
+      source l=eval l ∨ braidSlope P k ρ ε (source l) ≠ braidSlope P k ρ ε (eval l) := by
+  simp only [eventually_all]
+  intro l
+  by_cases he : source l=eval l
+  · exact Eventually.of_forall fun _ => Eventually.of_forall fun _ => Or.inl he
+  · exact (actual_pair_distinct _ _ k (h l he)).mono fun _ h₁ =>
+      h₁.mono fun _ h₂ => Or.inr h₂
+
+/-- Generic original front rows on the BRAID labels, without SplitAddress. -/
+theorem original_front_le {a b c r : ℕ} {J : Type*} [Fintype J]
+    (P : Fin r → Kind a) (A B : ListOf r a) (k : Fin a)
+    (x : ListOf r a) (y : ListOf r b) (z : ListOf r c) (f : ListOf r a)
+    (center s : Fin r → ℂ) (p : Plan J x f s)
+    (hLegal : ∀ l, p.mid l≠p.eval l → LegalPair (P (p.eval l)) (P (p.mid l))) :
+    front x y z f s p ≤ splitActual x y z f center (braidSlope P k) (braidVelocity P A B) :=
+  front_splitActual x y z f center _ _ s p (actual_schedule_valid P k p.eval p.mid hLegal)
+
+#print axioms original_front_le
+end
+end BraidValidityAudit
