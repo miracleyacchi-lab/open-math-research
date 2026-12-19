@@ -306,3 +306,17 @@ Gram coordinates preserve the original tensor exactly
 `CoreFanMotionRawExact354`). The (h=q+1) reserve sizes were checked
 for the actual strict-domain parameters (`CoreFanHigherActualShape350`).
 These are not the complete dimension comparison or the final theorem.
+
+## Ambient guard and physical tangent dimensions
+
+The earlier ambient quotient now transports a nonzero record guard
+to a nonempty principal open of the ambient polynomial mark family
+(`CoreFanAmbientGuard350`). It uses the same quotient at the witness
+and a fixed complementary basis, not a separately sampled record.
+
+The physical first/second transported readouts have been verified
+(`CoreFanPhysicalActualTransport344`). The tangent modulo the true
+radial intersection has dimension L, and its intersection with the
+quotient contact space has dimension L−w
+(`CoreFanPhysicalTangentExact347`). Neither check proves the joint
+incidence dimension bound or final charged contradiction.
