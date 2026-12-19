@@ -1301,3 +1301,38 @@ base chart. In particular the low-width branch and the other
 record height have not been closed here. Item 4 remains open.
 
 At that physical base all selected inner frames and the one outer frame can be chosen together, with the exact transported singleton ranges and zero evaluation on every owned cell (615).
+
+## Actual direction jets on the physical and vertical charts
+
+Along an actual affine direction the original word gives polynomial
+sections for the chosen whole and labelled coefficient subspaces (619).
+Reading their transported covectors in the moving physical quotient
+keeps the prescribed initial values and entire labelled membership
+predicate, with actual coordinate derivatives (617, 622). The same
+generic dimension guard keeps the quotient flag dimensions fixed
+(618), and the simultaneous section columns assemble to outer/inner
+matrix jets with the exact nested relative derivative (620).
+
+The canonical physical record derivative can be read on the fixed-pair
+affine line and rebased to the actual normalized private frame at the
+seed (621). The real-direction cancellation is verified using the
+transported owner conditions with the genuine physical cell derivative
+(623–624). For the fixed-record directions, frozen raw pair coordinates
+read as the same physical first/second marks, and genuine singleton
+membership gives zero against the fixed cell derivative tests
+(626–627). On a common shared bordered arc, a provided whole or owned
+section reads in the constant quotient with its true initial value,
+its derivative, its original owner test, and the canonical whole-border
+residual (616, 628).
+
+Remaining: instantiate the real and vertical jet families together
+at the high-contact upper-bound terminal, including the exact vertical
+matrix readout for the lower charge. The full high-contact rank
+contradiction, the low-contact branch and the overall item remain open.
+
+For each original fixed-pair word velocity, the physical quotient
+sections of the whole flag and every requested owned singleton can be
+taken on the exact same raw word arc, with both the original owner
+equation and the canonical derivative residual (629). This is a
+simultaneous existence statement along that word arc, not yet the
+substitution of its derivatives into the final high-rank comparison.
