@@ -1,0 +1,37 @@
+import CenteredHistogramLabels
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+namespace RectangularH3.Centered.Histogram
+
+def weightMultiplicity {m : ℕ} (w : Fin m → ℕ) (x : ℕ) : ℕ :=
+  (Finset.univ.filter fun i => w i = x).card
+
+theorem paddedCount_as_histogram {m : ℕ} (w : Fin m → ℕ) {K : ℕ}
+    (hK : ∀ i, w i≤K) (e t : ℕ) (ht : t≠0) :
+    paddedCount e w t =
+      ∑ x ∈ (Finset.range (K+1)).filter (fun x => t≤x), weightMultiplicity w x := by
+  unfold paddedCount
+  rw [if_neg ht]
+  unfold weightMultiplicity
+  rw [Finset.sum_card_fiberwise_eq_card_filter]
+  congr 1
+  ext i
+  simp only [above,Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_range]
+  have h := hK i
+  omega
+
+/-- Per-packet ordering is immaterial to threshold capacity. This is
+the exact Lean transport for the histogram keys counted in the census. -/
+theorem paddedCount_eq_of_histogram {m n e K : ℕ} (w : Fin m → ℕ) (z : Fin n → ℕ)
+    (hw : ∀ i, w i≤K) (hz : ∀ i, z i≤K)
+    (he : ∀ x≤K, weightMultiplicity w x = weightMultiplicity z x) (t : ℕ) :
+    paddedCount e w t = paddedCount e z t := by
+  by_cases ht : t=0
+  · simp [paddedCount,ht]
+  rw [paddedCount_as_histogram w hw e t ht,paddedCount_as_histogram z hz e t ht]
+  apply Finset.sum_congr rfl
+  intro x hx
+  apply he
+  exact Nat.le_of_lt_succ (Finset.mem_range.mp (Finset.mem_filter.mp hx).1)
+
+#print axioms paddedCount_eq_of_histogram
+end RectangularH3.Centered.Histogram
