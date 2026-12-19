@@ -1,0 +1,29 @@
+import CenteredTicketRunRead
+namespace RectangularH3.Centered
+
+theorem ticketEach_length (d : Nat) (primary : Bool) (j p : Nat) (xs : List Bool) :
+    (ticketEach d primary j p xs).length=xs.length := by
+  induction xs generalizing j p with
+  | nil => rfl
+  | cons x xs ih => simp [ticketEach,ih]
+
+/-- Exact equality to prefix-count semantics, with a per-seat bonus.
+This statement applies before any physical sorting or balancing. -/
+theorem ticketEach_get (d : Nat) (primary : Bool)
+    (xs : List Bool) (j p i : Nat) (hi : i < xs.length) :
+    (ticketEach d primary j p xs)[i]'(by rw [ticketEach_length]; exact hi) =
+      let v := p + ((xs.take i).countP id) + if xs[i] then d-(j+i) else 0
+      if primary then d+1-v else 1+v := by
+  induction xs generalizing i j p with
+  | nil => simp at hi
+  | cons q xs ih =>
+    cases i with
+    | zero => simp [ticketEach]
+    | succ i =>
+      have hi' : i<xs.length := by simpa using hi
+      simp only [ticketEach,List.getElem_cons_succ,List.take_succ_cons,List.countP_cons,
+        id_eq]
+      rw [ih (j+1) (p+if q then 1 else 0) i hi']
+      cases q <;> simp [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+#print axioms ticketEach_get
+end RectangularH3.Centered
