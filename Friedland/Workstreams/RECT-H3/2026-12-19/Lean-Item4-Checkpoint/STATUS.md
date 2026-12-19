@@ -392,3 +392,26 @@ kernel replay. The result is conditional on the existing
 `FanReadyRecord282` and concerns polynomial guard attainment; it
 does not yet supply the horizontal differential on the maximal
 Gram-defect family or the charged obstruction.
+
+## Actual full-support contact quotient and outside-label relation
+
+`CoreFanActualContactStationary370` identifies the original bordered
+contact and radial span with the stationary contact span.
+`CoreFanActualContactQuotient370` passes the saturation equality to the
+original radial quotient and identifies the intersection at each
+tangent summand. `CoreFanMixedSameImage370` proves that the test of
+each enlarged outer-flag form lies in the original conormal test image.
+This supplies the image condition needed for a fixed-pair perturbation;
+it does not itself show that all mixed terms vanish.
+
+`CoreFanWeightedOutsideOpen371` proves simultaneous generic
+outside-label invariance from a polynomial kernel frame and actual
+relabel transport, and `CoreFanWeightedActualRelation372` specifies
+the literal bordered-velocity/radial relation. The graded contact
+bound still requires instantiating its entire chain on one mark family.
+
+`CoreFanAmbientJointGuard374` retains the literal mark coordinates
+together with the quotient when transferring a nonvanishing polynomial
+to a principal open. Both kinds of coordinates use one denominator;
+mixed monomials are not split into separate guard tests. This is
+guard transfer, not full rank of the fixed-complement differential.
