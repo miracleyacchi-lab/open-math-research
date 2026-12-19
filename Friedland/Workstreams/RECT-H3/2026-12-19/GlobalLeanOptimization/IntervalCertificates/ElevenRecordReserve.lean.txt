@@ -1,0 +1,82 @@
+import ElevenFourSlotPencil
+import ElevenReserveFromSlots
+import ElevenAlgebraicSlotsDirect
+
+namespace RectangularH3.ElevenCore
+open MvPolynomial Module
+noncomputable section
+
+theorem flexible_four_slot_allocation
+    (b : ℕ) (_hb : 70 ≤ b) (r : Fin 47 → Fin 3)
+    (hcap : ∀ s : Fin 3,
+      (Finset.univ.filter (fun k : Fin 47 => r k = s)).card ≤ (b - 6) / 4) :
+    ∃ slot : Fin 47 → Fin 4 → Fin (b - 6),
+      ∀ k l i j, r k = r l → slot k i = slot l j → k = l ∧ i = j := by
+  classical
+  have he : ∀ s : Fin 3,
+      Nonempty (({k : Fin 47 // r k = s} × Fin 4) ↪ Fin (b - 6)) := by
+    intro s
+    apply Function.Embedding.nonempty_of_card_le
+    rw [Fintype.card_prod, Fintype.card_subtype, Fintype.card_fin, Fintype.card_fin]
+    exact (Nat.mul_le_mul_right 4 (hcap s)).trans (Nat.div_mul_le_self (b - 6) 4)
+  let e : ∀ s : Fin 3, ({k : Fin 47 // r k = s} × Fin 4) ↪ Fin (b - 6) :=
+    fun s => Classical.choice (he s)
+  refine ⟨fun k i => e (r k) (⟨k, rfl⟩, i), ?_⟩
+  intro k l i j hrl hslot
+  have hcast : ∀ (s : Fin 3) (hs : r l = s),
+      e (r l) (⟨l, rfl⟩, j) = e s (⟨l, hs⟩, j) := by
+    intro s hs
+    subst s
+    rfl
+  change e (r k) (⟨k,rfl⟩,i) = e (r l) (⟨l,rfl⟩,j) at hslot
+  rw [hcast (r k) hrl.symm] at hslot
+  have hpair := (e (r k)).injective hslot
+  exact ⟨congrArg (fun p => p.1.val) hpair, congrArg Prod.snd hpair⟩
+
+theorem eleven_common_reserve_record {B E : ℕ}
+    (r : Fin 47 → Fin 3) (slot : Fin 47 → Fin 4 → Fin B)
+    (hinj : ∀ k l i j, r k=r l → slot k i=slot l j → k=l ∧ i=j)
+    (x : Fin 47 → Fin 11 → ℂ)
+    (hx_self : ∀ k, x k ⟨8+(r k).val,by omega⟩=1)
+    (hx_other : ∀ k s, s ≠ r k → x k ⟨8+s.val,by omega⟩=0)
+    (F : Fin 8 → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (a : Fin 4 → Fin 8) (hF : (⨆ i, (F (a i)).range)=⊤)
+    (P : MvPolynomial (Fin 47 × Fin E) ℂ) (hP : P≠0) :
+    ∃ (lam : ℂ) (v : Fin 47 → Fin 4 → Fin B → ℂ)
+      (G : Fin 3 → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+      (S : Fin 3 → (Fin B → ℂ) →ₗ[ℂ] (Fin 8 → Fin B → ℂ)),
+      lam≠0 ∧
+      (∀ s : Fin 3, LinearIndependent ℂ (fun p : RowSlots r s => v p.val.1 p.val.2)) ∧
+      (∀ k i, G (r k) (v k i)=lam • F (a i) (v k i) ∧
+        S (r k) (v k i)=Pi.single (a i) (-lam • v k i)) ∧
+      (∀ s y, (∑ t : Fin 8, F t (S s y t))+G s y=0) ∧
+      eval (fun j => elevenReserveMap F G (fun t => x j.1 t • ∑ i, v j.1 i) j.2) P≠0 := by
+  let H : Fin 47 → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ) :=
+    fun k => ∑ t : Fin 8, x k ⟨t.val,by omega⟩ • F t
+  obtain ⟨lam,hLam,hS⟩ := eleven_joint_lifting (fun i => F (a i)) H hF
+  have hs : Function.Surjective (fun v : Fin 47 → Fin 4 → Fin B → ℂ =>
+      fun k => ∑ i, (H k + lam • F (a i)) (v k i)) := by
+    simpa only [fourRowSum,LinearMap.sum_apply,LinearMap.comp_apply,LinearMap.proj_apply] using hS
+  obtain ⟨v,hv,hEval⟩ :=
+    four_slot_polynomial_selection r slot hinj (fun i => F (a i)) H lam hs P hP
+  obtain ⟨G,S,hGS,hKer,hA⟩ := eleven_actual_reserve_from_slots r x v F a lam hx_self hx_other hv
+  refine ⟨lam,v,G,S,hLam,hv,hGS,hKer,?_⟩
+  have he : (fun j : Fin 47 × Fin E =>
+      elevenReserveMap F G (fun t => x j.1 t • ∑ i, v j.1 i) j.2) =
+      fun j => (∑ i, (H j.1 + lam • F (a i)) (v j.1 i)) j.2 := by
+    funext j
+    rw [hA]
+    simp [H, LinearMap.sum_apply]
+  rwa [he]
+theorem eleven_record_slots_of_cap (b : ℕ) (hb : 70≤b)
+    (r : Fin 47 → Fin 3)
+    (hcap : ∀ s : Fin 3,
+      (Finset.univ.filter (fun k : Fin 47 => r k = s)).card ≤ (b-6)/4) :
+    ∃ slot : Fin 47 → Fin 4 → Fin (b-6),
+      ∀ k l i j, r k = r l → slot k i = slot l j → k = l ∧ i = j :=
+  flexible_four_slot_allocation b hb r hcap
+
+#print axioms eleven_common_reserve_record
+
+end
+end RectangularH3.ElevenCore
