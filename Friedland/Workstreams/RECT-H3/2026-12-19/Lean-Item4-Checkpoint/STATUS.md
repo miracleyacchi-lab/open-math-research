@@ -1107,3 +1107,28 @@ generic open of that original chart. It reads the pivot conditions
 back at the selected point and preserves the exact vertical kernel
 when splitting the record outputs. No new rank witness is assumed
 and no h=q roster substitution is made.
+
+`CoreFanNonfullActualLowScalarFee539` sends the actual nonfull rank
+comparison to the same scalar endpoint as the full-support proof.
+Its conditional input is the weighted bound in the identical native
+tensor (besides the stated width/corank conditions).
+`CoreFanMotionPivotDerivative541` identifies the normalized first
+conormal coefficient on each original fixed-pair arc as a fixed
+linear readout of the admissible word velocity, using the exact
+selected pivot recovery. No new curve or unrelated tangent is chosen.
+
+`CoreFanNonfullSelectedLowFee546` supplies the weighted lower bound
+from the same generic selected low-width configuration, so it is
+no longer an external hypothesis of the nonfull scalar-fee branch.
+This and the full-support fee still do not prove a physical movement
+budget.
+
+`CoreFanFrozenBorderWord542`, `CoreFanFrozenBorderRead543` and
+`CoreFanFrozenBorderFirst545` read the true fixed-pair border as
+a linear function of the conormal and its already-read marked word.
+Their verified coefficient formula uses the same cleared support
+word and the same scalar in its first coefficient. The Hessian
+therefore does not require a separate derivative of the third
+marks. Contact-flag motion rank and the physical incidence readout
+still have to be identified for the grid obstruction.
+CoreFanFrozenActualArc548 identifies the cleared polynomial border with the evaluated original border along the entire guarded arc, when fed the exact marked-word readback and fixed pairs.
