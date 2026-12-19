@@ -43,13 +43,14 @@ for a in range(25,48):
             t=c-l
             r=-((-a*b*c)//(l+c))
             E=a*b-r
-            if t*(t+a+3)<=2*(a-7)*l:
-                N["hall"]+=1
-                continue
             m=max(j for j in range(1,min(a,(l+1)//2)+1) if j*(l-j+1)<=E)
             assert m*(l+1-m)<=E<(m+1)*(l-m)
+            # Canonical is the first exit, even if the Hall inequality also holds.
             if E<=m*l:
                 N["canonical"]+=1
+                continue
+            if t*(t+a+3)<=2*(a-7)*l:
+                N["hall"]+=1
                 continue
             M=[((i+1)*r)//a-(i*r)//a for i in range(a)]
             K=[b-x for x in M]
