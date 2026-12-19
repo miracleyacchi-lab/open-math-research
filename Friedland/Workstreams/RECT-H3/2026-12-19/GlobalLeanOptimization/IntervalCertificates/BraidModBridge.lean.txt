@@ -1,0 +1,66 @@
+import BraidConcrete
+import Mathlib.Data.ZMod.Basic
+open scoped BigOperators
+open Matrix
+namespace BraidModBridgeAudit
+
+theorem complex_det_of_mod {p n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ)
+    (h : (A.map (Int.castRingHom (ZMod p))).det≠0) :
+    (A.map (Int.castRingHom ℂ)).det≠0 := by
+  intro hz
+  change ((Int.castRingHom ℂ).mapMatrix A).det=0 at hz
+  change ((Int.castRingHom (ZMod p)).mapMatrix A).det≠0 at h
+  rw [←RingHom.map_det] at hz h
+  have hz' : A.det=0 := Int.cast_injective (α:=ℂ) (by
+    simpa only [Int.cast_zero] using (show (A.det : ℂ)=0 from hz))
+  exact h (by rw [hz',map_zero])
+
+/-- Any exact coordinate evaluation certificate can clear a common
+denominator in its chosen minor. A verified modular determinant then
+suffices to show surjectivity in the actual complex receiver. -/
+theorem square_surj_of_cleared_mod {p n : ℕ} (D : Matrix (Fin n) (Fin n) ℂ)
+    (A : Matrix (Fin n) (Fin n) ℤ) (c : ℂ)
+    (hScale : A.map (Int.castRingHom ℂ) = c • D)
+    (h : (A.map (Int.castRingHom (ZMod p))).det≠0) :
+    Function.Surjective D.mulVec := by
+  apply Matrix.mulVec_surjective_iff_isUnit.mpr
+  apply (Matrix.isUnit_iff_isUnit_det D).mpr
+  apply isUnit_iff_ne_zero.mpr
+  intro hD
+  have hz := complex_det_of_mod A h
+  rw [hScale,Matrix.det_smul,hD,mul_zero] at hz
+  exact hz rfl
+
+theorem surj_of_square_column_submatrix {n m : ℕ} (D : Matrix (Fin n) (Fin m) ℂ)
+    (e : Fin n ↪ Fin m) (h : Function.Surjective (D.submatrix id e).mulVec) :
+    Function.Surjective D.mulVec := by
+  classical
+  intro b
+  obtain ⟨u,hu⟩ := h b
+  let v := Function.extend e u (fun _ => 0)
+  refine ⟨v,?_⟩
+  funext i
+  rw [←hu,Matrix.mulVec_apply_eq_sum,Matrix.mulVec_apply_eq_sum]
+  calc
+    (∑ j, D i j*v j) = ∑ j ∈ Finset.univ.map e, D i j*v j := by
+      symm
+      apply Finset.sum_subset (Finset.subset_univ _)
+      intro j _ hj
+      have he : ¬∃ k, e k=j := fun ⟨k,hk⟩ => hj (Finset.mem_map.mpr ⟨k,Finset.mem_univ _,hk⟩)
+      rw [show v j=0 from Function.extend_apply' u (fun _ => 0) j he,mul_zero]
+    _ = ∑ k, (D.submatrix id e) i k*u k := by
+      rw [Finset.sum_map]
+      apply Finset.sum_congr rfl
+      intro k _
+      rw [show v (e k)=u k from e.injective.extend_apply _ _ _]
+      rfl
+
+theorem receiver_surj_of_cleared_mod {p n m : ℕ} (D : Matrix (Fin n) (Fin m) ℂ)
+    (e : Fin n ↪ Fin m) (A : Matrix (Fin n) (Fin n) ℤ) (c : ℂ)
+    (hScale : A.map (Int.castRingHom ℂ) = c • D.submatrix id e)
+    (h : (A.map (Int.castRingHom (ZMod p))).det≠0) :
+    Function.Surjective D.mulVec :=
+  surj_of_square_column_submatrix D e (square_surj_of_cleared_mod _ A c hScale h)
+
+#print axioms receiver_surj_of_cleared_mod
+end BraidModBridgeAudit
