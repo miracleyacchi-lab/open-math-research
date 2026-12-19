@@ -1,0 +1,83 @@
+import Plateau
+import Mathlib.Tactic.Linarith
+namespace RectangularH3
+open scoped Nat
+
+private theorem denominator_eq {a b c : ℕ} (ha : 2 ≤ a+b) :
+    a+b+c-2 = L a b+c := by unfold L; omega
+
+theorem expected_third_mono_of_axis_sum {a b c c' : ℕ}
+    (ha : 3 ≤ a+b) (hc : c ≤ c') :
+    expected a b c ≤ expected a b c' := by
+  let l := L a b
+  have hl : 0 < l := by dsimp [l,L]; omega
+  have h₀ : a*b*c' ≤ (l+c')*expected a b c' := by
+    unfold expected
+    rw [denominator_eq (by omega)]
+    exact (ceilDiv_le_iff_le_mul (by omega : 0 < l+c')).mp le_rfl
+  have hm := Nat.mul_le_mul_left (a*b*l) hc
+  have h₁ : (a*b*c)*(l+c') ≤ (a*b*c')*(l+c) := by
+    nlinarith only [hm]
+  have h₂ := h₁.trans (Nat.mul_le_mul_right (l+c) h₀)
+  have h₃ : a*b*c ≤ (l+c)*expected a b c' := by
+    apply Nat.le_of_mul_le_mul_right _ (by omega : 0 < l+c')
+    calc
+      (a*b*c)*(l+c') ≤ ((l+c')*expected a b c')*(l+c) := h₂
+      _ = ((l+c)*expected a b c')*(l+c') := by ring
+  unfold expected
+  rw [denominator_eq (by omega)]
+  exact (ceilDiv_le_iff_le_mul (by omega : 0 < l+c)).2 h₃
+
+/-- No equal-rank projection can eliminate a CENTERED row with a≥18.
+The original domain requires a≥25 and c+6≤2L, which is stronger. -/
+theorem expected_succ_lt_centered {a b c : ℕ} (ha : 18 ≤ a) (hab : a ≤ b)
+    (hc : c+1 ≤ 2*L a b) : expected a b c < expected a b (c+1) := by
+  let l := L a b
+  let D := l+c
+  let r := expected a b c
+  have hl : 0 < l := by dsimp [l,L]; omega
+  have hD : 0 < D := by dsimp [D]; omega
+  have hcap : D*(D+1) ≤ (a*b)*l := by
+    have hab9 : 9*l ≤ a*b := by
+      have hm := Nat.mul_le_mul_right b ha
+      dsimp [l,L]
+      omega
+    calc
+      D*(D+1) ≤ (3*l)*(3*l) := Nat.mul_le_mul (by dsimp [D]; omega) (by dsimp [D]; omega)
+      _ = (9*l)*l := by ring
+      _ ≤ (a*b)*l := Nat.mul_le_mul_right l hab9
+  have hCeil : a*b*c ⌈/⌉ D = r := by
+    dsimp [r,D,l]
+    unfold expected
+    rw [denominator_eq (by omega)]
+  have hrD : D*r < a*b*c + D := by
+    by_cases hr : r=0
+    · simp [hr]; omega
+    have h := ((ceil_eq_iff hD (Nat.pos_of_ne_zero hr)).mp hCeil).1
+    have hsplit : D*(r-1)+D=D*r := by simpa [← Nat.mul_succ] using congrArg (D * ·) (Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hr))
+    omega
+  have hh : (a*b*c+D)*(D+1) ≤ (a*b*(c+1))*D := by
+    dsimp [D] at hcap ⊢
+    nlinarith only [hcap]
+  have hk := (Nat.mul_lt_mul_of_pos_right hrD (by omega : 0 < D+1)).trans_le hh
+  have hlt : (D+1)*r < a*b*(c+1) := by
+    apply Nat.lt_of_mul_lt_mul_right
+    calc
+      ((D+1)*r)*D = (D*r)*(D+1) := by ring
+      _ < (a*b*(c+1))*D := hk
+  change r < expected a b (c+1)
+  by_contra! hf
+  unfold expected at hf
+  rw [denominator_eq (by omega)] at hf
+  have hf' : a*b*(c+1) ⌈/⌉ (D+1) ≤ r := by simpa only [D,l,Nat.add_assoc] using hf
+  exact (not_le_of_gt hlt) ((ceilDiv_le_iff_le_mul (by omega : 0 < D+1)).mp hf')
+
+theorem no_larger_equal_expected_centered {a b c c' : ℕ}
+    (ha : 25 ≤ a) (hab : a≤b) (hc : c+6≤2*L a b) (hcc : c<c') :
+    expected a b c < expected a b c' :=
+  (expected_succ_lt_centered (by omega) hab (by omega)).trans_le
+    (expected_third_mono_of_axis_sum (by omega) (by omega))
+
+#print axioms expected_succ_lt_centered
+#print axioms no_larger_equal_expected_centered
+end RectangularH3
