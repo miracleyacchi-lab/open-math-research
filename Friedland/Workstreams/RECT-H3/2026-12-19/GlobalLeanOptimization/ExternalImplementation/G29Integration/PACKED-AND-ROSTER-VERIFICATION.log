@@ -1,0 +1,20 @@
+G29Block01PackedPilot
+sha256 81285a08b798009903e93479e53fd6e4ae89409a7ff1d74320e43ebf4b8a0cc0
+strict wall=4.093 peakKiB=1077240 exit=0
+independent wall=2.312 peakKiB=859672 exit=0
+'RectangularH3.External.G29.rightmostPackedPilot' does not depend on any axioms
+
+G29Block01RosterAudit
+sha256 c5a31a03eb4197c5e29b82633b873d7a10e2d60c2d799edd38a1e3e44f8e4f64
+strict wall=10.450 peakKiB=2486096 exit=0
+independent wall=11.605 peakKiB=2270348 exit=0
+'RectangularH3.External.G29.reducedPointRecipe01_valid' depends on axioms: [propext, Quot.sound]
+'RectangularH3.External.G29.selectedPoint01_valid' depends on axioms: [propext, Quot.sound]
+
+G29Block01RosterReadback
+sha256 dac5bc928ac564b68d3c6d3bbb69b85ab664604f1659bd884cc777bc9080d363
+strict wall=1.332 peakKiB=1483828 exit=0
+independent wall=2.383 peakKiB=1238992 exit=0
+'RectangularH3.External.G29.validatePoint01_readback' depends on axioms: [propext, Quot.sound]
+
+Packed pilot: side 1, row 1102, columns 1071..1102 only. Exact packed Nat equality for this 32-coordinate strip. This does not verify all 1103x1103 factors, the no-carry decoding theorem, or the relation between each packed entry and the Lean literal matrix.
