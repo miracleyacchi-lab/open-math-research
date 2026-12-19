@@ -380,3 +380,15 @@ weighted contact sum, shortening the actual selection, the low
 arithmetic cut, and preservation of the physical cross independence
 under selected radial corrections. Joint incidence instantiation and
 the final charged contradiction remain open.
+
+## Unnormalized private guard on one literal record
+
+`CoreFanPrivateChart370` identifies the normalized chart with its
+restriction to the selected marks. `CoreFanPrivateReady371` lifts its
+nonzero polynomial guard to the full private matrix coordinates by
+invertible basis changes, while retaining the original realized scalar
+and graph record. Both modules passed strict Lean and independent
+kernel replay. The result is conditional on the existing
+`FanReadyRecord282` and concerns polynomial guard attainment; it
+does not yet supply the horizontal differential on the maximal
+Gram-defect family or the charged obstruction.
