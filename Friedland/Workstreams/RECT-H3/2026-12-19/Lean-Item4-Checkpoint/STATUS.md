@@ -980,3 +980,18 @@ in the true quotient contact space using the verified terminal
 prefix, native omission and the strict-domain contact budget.
 The initial widths and genuine short-prefix rank estimates are
 open inputs of this entrypoint.
+
+`CoreFanNativeWeightedLowerAssembled503` derives the complete
+native contact lower bound from the checked short-prefix family on
+the same Gram chart, under its explicit low-width, terminal-prefix
+and local plane-size inputs.
+`CoreFanFullActualContactCharge500` matches the ambient upper and
+native lower estimates on a single good original Gram point and
+cancels to the stated full-support contact obstruction. The initial
+widths, short-prefix requirements and local ranks remain explicit
+in this entrypoint. It is not the unconditional Item 4 or H3 proof.
+`CoreFanFullActualContactChargeLow507` verifies the low-width
+full-support charge with the actual short-prefix rank and uniform
+native plane rank, and instantiates the exact literal critical
+rounding and corank counts. The stated chart, low-width and
+full-support conditions are not claimed on all inputs.
