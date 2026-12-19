@@ -517,3 +517,22 @@ its readout fixes the selected scalar columns
 depends only on the in-arm quotient
 (`CoreFanPhysicalCrossOverhead381`), with no additional dimensions
 charged to that reparametrization.
+
+## Original common radical and exact literal perturbations
+
+`CoreFanMixedCommonGeneric378` proves the common radical of the
+original support on the actual Gram chart, deriving it from one
+stationary-conormal tangent and the moving pair-test ranks.
+`CoreFanMixedLiteral371` and `CoreFanMixedActualArc372` give the
+actual rank-one perturbation on the original marks with each required
+pair-test image preserved. `CoreFanLowArmRank381` gives the verified
+finite-dimensional bound for the low fixed-arm chart, conditional on
+its differentiated incidence.
+
+`CoreFanMixedFullRadical379` combines all of these with saturation on
+one principal Gram open. For full support and the stated at-least-two
+restricted third-kernel condition at each label, every enlarged
+outer-flag form in the fixed-pair kernel has zero mixed Hessian against
+the actual radical and contact kernel. The original common radical is
+not a premise of this endpoint. This proves the mixed vanishing, not
+the final upper/lower tensor comparison or defect exclusion.
