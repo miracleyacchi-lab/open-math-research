@@ -1,0 +1,62 @@
+import CenteredResidueDeliveryLink
+
+namespace RectangularH3.Centered.ResidueGridAudit
+open Finset
+
+def cutList (a r : Int) : List Int := [0,a,r%a,(2*r)%a,(3*r)%a,(-r)%a]
+
+theorem mem_cutList {a r t : Int} : t∈cutList a r ↔ t∈cCuts a r := by simp [cutList,cCuts]
+
+def checkEndpointRow (a r m d k N A B C shift g : Int)
+    (table : ReceiptKey → Option IntervalReceipt) (l stop p : Int) : Bool :=
+  let h := stop-g
+  let U := phaseTarget a r N A B C shift
+  let cuts := cutList a r
+  if decide (0≤l ∧ l≤h ∧ h<a) &&
+      cuts.all (fun c => decide (l<c ↔ h<c)) then
+    let lo := parityLo (U h) p
+    let hi := parityHi (U l) p
+    if lo≤hi then
+      let row := receiptBox (table (rawKey a r m d k l p))
+      decide (row.1≤lo ∧ hi≤row.2)
+    else true
+  else true
+
+def checkEndpoints (a r m d k N A B C shift g : Int)
+    (table : ReceiptKey → Option IntervalReceipt) : Bool :=
+  let cs := cutList a r
+  cs.all fun l => cs.all fun stop =>
+    checkEndpointRow a r m d k N A B C shift g table l stop 0 &&
+    checkEndpointRow a r m d k N A B C shift g table l stop 1
+
+/-- An executable entrance to the endpoint certificate. Failed lookups
+do not default to a legitimate packet, and no actual donor is enumerated. -/
+theorem phase_target_of_endpoint_check
+    (a r m d k N A B C shift g s : Int)
+    (table : ReceiptKey → Option IntervalReceipt)
+    (ha : 0<a) (hg : 0<g) (hga : g∣a) (hgr : g∣r)
+    (hs : 0≤s ∧ s<a) (hgs : g∣s) (hN : 0≤N)
+    (checked : ∀ key rc, table key=some rc → keyOf rc=key ∧ rc.accept=true)
+    (hc : checkEndpoints a r m d k N A B C shift g table=true) :
+    let y := phaseTarget a r N A B C shift s
+    let key := rawKey a r m d k s (y%2)
+    ∃ rc, table key=some rc ∧ keyOf rc=key ∧ rc.packet.mass y := by
+  apply phase_target_lookup _ _ _ _ _ _ _ _ _ _ _ _ _ ha hg hga hgr hs hgs hN checked
+  intro l h hl hh hlo hle hh' hSame p hp0 hp2 hWidth
+  unfold checkEndpoints at hc
+  have hleft := List.all_eq_true.mp hc l (mem_cutList.mpr hl)
+  have hstop := List.all_eq_true.mp hleft (h+g) (mem_cutList.mpr hh)
+  have hp : p=0 ∨ p=1 := by omega
+  have ht : checkEndpointRow a r m d k N A B C shift g table l (h+g) p=true := by
+    simp only [Bool.and_eq_true] at hstop
+    rcases hp with rfl | rfl
+    · exact hstop.1
+    · exact hstop.2
+  have ha' : decide (0≤l ∧ l≤h ∧ h<a) = true := decide_eq_true ⟨hlo,hle,hh'⟩
+  have hb : (cutList a r).all (fun c => decide (l<c ↔ h<c)) = true :=
+    List.all_eq_true.mpr (fun c hm => decide_eq_true (hSame c (mem_cutList.mp hm)))
+  simpa only [checkEndpointRow,Int.add_sub_cancel,ha',hb,Bool.and_self,if_true,
+    if_pos hWidth,decide_eq_true_eq] using ht
+
+#print axioms phase_target_of_endpoint_check
+end RectangularH3.Centered.ResidueGridAudit
