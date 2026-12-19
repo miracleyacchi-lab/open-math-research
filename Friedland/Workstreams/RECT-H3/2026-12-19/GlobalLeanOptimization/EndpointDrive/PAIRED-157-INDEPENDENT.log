@@ -1,0 +1,12 @@
+Unconditional representative: GridSpan 25 76 157 (expected 25 76 157). Critical rank 1166.
+Same literal Plan supplies all 25 receiver capacities and delivered demand; no threshold-gate change.
+Verified source commit 3c8a7822a3bada31fff6131461ef9c86e69da05e. Lean 4.33.1, strict warnings-as-errors and independent kernel.
+8d17f705b58d12d4de69b7c8056d218b6478c08118ba787f1fa43f14ae3afb7a  CenteredPaired157Actual.lean
+strict wall=6.366 peakKiB=3325636 exit=0
+independent wall=5.739 peakKiB=2737112 exit=0
+'RectangularH3.Centered.FloorRoster.Plan.DonorBands.receipt_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Centered.FloorRoster.NewBandPilot.exactGrid_25_76_157_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
