@@ -1,0 +1,246 @@
+Unmodified external source; failed strict compilation, no independent kernel attempt.
+wall=5.129 peakKiB=3044028 exit=1
+G29Block01GeminiRaw.lean:33:40: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+G29Block01GeminiRaw.lean:48:15: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  0 ≤ a ≤ 7
+  a - b ≤ -1
+  a - c ≥ 0
+where
+ a := ↑↑i
+ b := ↑rDim
+ c := ↑cDim
+G29Block01GeminiRaw.lean:50:11: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ c ≤ 8
+  b ≥ 0
+  8 ≤ a ≤ 13
+  a - b ≤ -1
+where
+ a := ↑↑i
+ b := ↑rDim
+ c := ↑cDim
+G29Block01GeminiRaw.lean:52:30: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b - c ≥ -9
+  -8 ≤ 9*b - d ≤ 0
+  a ≥ 0
+  a - d ≥ 15
+where
+ a := ↑rDim
+ b := ↑(↑i - 14) / 9
+ c := ↑cDim
+ d := ↑(↑i - 14)
+G29Block01GeminiRaw.lean:57:44: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 1
+where
+ a := ↑cDim
+G29Block01GeminiRaw.lean:62:17: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+  a ≥ 38
+  -1 ≤ 2*a - b ≤ 0
+where
+ a := ↑↑k / 2
+ b := ↑↑k
+ c := ↑cDim
+G29Block01GeminiRaw.lean:67:16: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 37
+  a ≥ 75
+  a - 2*b ≥ 2
+where
+ a := ↑cDim
+ b := ↑↑k / 2
+G29Block01GeminiRaw.lean:80:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  b ≥ 76
+  0 ≤ a ≤ 37
+where
+ a := ↑↑(classify l)
+ b := ↑cDim
+G29Block01GeminiRaw.lean:80:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+  c - d ≤ -1
+  c - e ≤ -1
+  0 ≤ b ≤ 36
+  -1 ≤ 2*b - c ≤ 0
+  2*b - c ≥ 0
+  2*b - d ≤ -2
+  0 ≤ a ≤ 37
+where
+ a := ↑↑(classify l)
+ b := ↑↑l / 2
+ c := ↑↑k
+ d := ↑cDim
+ e := ↑↑⟨↑l - 1, ⋯⟩
+G29Block01GeminiRaw.lean:193:38: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ 0
+where
+ a := ↑↑k
+ b := ↑rDim
+G29Block01GeminiRaw.lean:196:38: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ 0
+where
+ a := ↑↑k
+ b := ↑rDim
+G29Block01GeminiRaw.lean:213:59: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ 0
+where
+ a := ↑↑k
+ b := ↑rDim
+G29Block01GeminiRaw.lean:214:59: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ 0
+where
+ a := ↑↑k
+ b := ↑rDim
+G29Block01GeminiRaw.lean:218:45: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ 0
+where
+ a := ↑↑k
+ b := ↑rDim
+G29Block01GeminiRaw.lean:226:45: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ 0
+where
+ a := ↑↑k
+ b := ↑rDim
+G29Block01GeminiRaw.lean:243:14: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ 0
+where
+ a := ↑↑k
+ b := ↑cDim
+G29Block01GeminiRaw.lean:243:36: error: declaration uses `sorry`
+G29Block01GeminiRaw.lean:249:36: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ 0
+where
+ a := ↑↑k
+ b := ↑rDim
+G29Block01GeminiRaw.lean:273:38: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ 0
+where
+ a := ↑↑k
+ b := ↑rDim
+G29Block01GeminiRaw.lean:276:38: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 1
+  a - b ≥ 0
+where
+ a := ↑↑k
+ b := ↑rDim
+G29Block01GeminiRaw.lean:298:12: error: unsolved goals
+case pos
+u : Fin aDim
+v : Fin bDim
+ax : { k // classify k = 0 }
+idx : Fin 2208
+h✝² : ↑↑ax ∈ (selectedSpec01 idx).ks
+h✝¹ : (selectedSpec01 idx).i < rDim
+h✝ : (selectedSpec01 idx).j < rDim
+⊢ ↑(rawXInt ⟨(selectedSpec01 idx).i, h✝¹⟩ u) * ↑(rawYInt ⟨(selectedSpec01 idx).j, h✝⟩ v) =
+    rawX ⟨(selectedSpec01 idx).i, ⋯⟩ u * (rawY ⟨(selectedSpec01 idx).j, ⋯⟩ v * mkThirdVec (selectedSpec01 idx).ks ↑ax)
+
+case pos
+u : Fin aDim
+v : Fin bDim
+ax : { k // classify k = 0 }
+idx : Fin 2208
+h✝² : ↑↑ax ∉ (selectedSpec01 idx).ks
+h✝¹ : (selectedSpec01 idx).i < rDim
+h✝ : (selectedSpec01 idx).j < rDim
+⊢ rawX ⟨(selectedSpec01 idx).i, ⋯⟩ u = 0 ∨
+    rawY ⟨(selectedSpec01 idx).j, ⋯⟩ v = 0 ∨ mkThirdVec (selectedSpec01 idx).ks ↑ax = 0
+G29Block01GeminiRaw.lean:292:43: error: declaration uses `sorry`
+G29Block01GeminiRaw.lean:292:43: error: declaration uses `sorry`
+G29Block01GeminiRaw.lean:292:53: error: declaration uses `sorry`
+G29Block01GeminiRaw.lean:292:66: error: declaration uses `sorry`
+G29Block01GeminiRaw.lean:293:8: error: declaration uses `sorry`
+G29Block01GeminiRaw.lean:293:8: error: declaration uses `sorry`
+G29Block01GeminiRaw.lean:293:27: error: This simp argument is unused:
+  rawY
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [intBlock01, wideBlock, rows01, armRow01, rowFirstInt, rowSecondInt, rowThirdInt, rawX, valAt, box, axis,
+    eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+G29Block01GeminiRaw.lean:297:21: error: This simp argument is unused:
+  rawX
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [intBlock01, wideBlock, rows01, armRow01, rowFirstInt, rowSecondInt, rowThirdInt, rawY, valAt, box, axis,
+    eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+G29Block01GeminiRaw.lean:300:32: error: This simp argument is unused:
+  mkThirdVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [intBlock01, wideBlock, rows01, physRowOfSpec, rowFirstInt, rowSecondInt, rowThirdInt, thirdVecInt, rawX,
+    rawY, valAt, box]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+G29Block01GeminiRaw.lean:300:44: error: This simp argument is unused:
+  rawX
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [intBlock01, wideBlock, rows01, physRowOfSpec, rowFirstInt, rowSecondInt, rowThirdInt, thirdVecInt,
+    mkThirdVec, rawY, valAt, box]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+G29Block01GeminiRaw.lean:300:50: error: This simp argument is unused:
+  rawY
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [intBlock01, wideBlock, rows01, physRowOfSpec, rowFirstInt, rowSecondInt, rowThirdInt, thirdVecInt,
+    mkThirdVec, rawX, valAt, box]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+G29Block01GeminiRaw.lean:313:6: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'RectangularH3.External.G29.block01_surjective_of_reduced' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

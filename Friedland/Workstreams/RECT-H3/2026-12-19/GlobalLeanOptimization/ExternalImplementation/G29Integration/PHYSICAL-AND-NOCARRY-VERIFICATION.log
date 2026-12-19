@@ -1,0 +1,47 @@
+G29Block01PhysicalRows
+SHA256 5a22f1042b53c3bf821528687ff1d4ef993121e2e56d0d976e6173fdb88f65c3
+strict wall=3.660 peakKiB=3099800 exit=0
+independent wall=3.583 peakKiB=2658920 exit=0
+'RectangularH3.External.G29.rows01_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.rows01_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+G29Block01Raw
+SHA256 54a3439c674383b634bf2661313bc124622a635dfeff9fb70c7b088d2122663d
+strict wall=4.227 peakKiB=1647216 exit=0
+independent wall=5.075 peakKiB=1400480 exit=0
+'RectangularH3.External.G29.rawX01Int_eq' depends on axioms: [propext, Quot.sound]
+'RectangularH3.External.G29.rawY01Int_eq' depends on axioms: [propext, Quot.sound]
+
+
+G29Block01Literal
+SHA256 065978b291a991dbb1c2243d66f387e4681b0e82ec76e3722fa097044d868ce3
+strict wall=3.153 peakKiB=3028904 exit=0
+independent wall=3.723 peakKiB=2610064 exit=0
+'RectangularH3.External.G29.intLiteral01_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.block01_surjective_of_literal_mod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+G29Block01Kernel
+SHA256 5f8dbac70cc2e78e2dfd3e3761e939f8bf13103d5b8c0dcb75e34741163aa757
+strict wall=3.933 peakKiB=3051992 exit=0
+independent wall=3.695 peakKiB=2610884 exit=0
+'RectangularH3.External.G29.kernel01_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.hker01' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+G29PLUKernelLine
+SHA256 9b67be94787d93d686bff2ba6d57a327bcc80ece74b359eae117192559531b99
+strict wall=2.264 peakKiB=2371104 exit=0
+independent wall=2.806 peakKiB=2051304 exit=0
+'RectangularH3.g29_plu_mulVec_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.g29_finSucc_kernel_line_of_leading_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+G29PackedDigits
+SHA256 4ac1932dc6696a9684577ba784bc140a1f182f2623ad74da30504ffba1e967a0
+strict wall=1.973 peakKiB=1613068 exit=0
+independent wall=2.140 peakKiB=1613068 exit=0
+
+No-carry verified independently. Fixed Block01 hker01 and allowed/support verified. The local PLU product, kernel vectors and shared row evaluations on the fixed original coefficients must be checked in Lean before claiming hred.
