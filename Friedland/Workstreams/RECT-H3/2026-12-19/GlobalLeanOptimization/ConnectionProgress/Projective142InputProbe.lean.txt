@@ -1,0 +1,31 @@
+import ProjectiveDominantAfterRadials108
+namespace RectangularH3.Projective
+open Matrix
+
+/-- The dense family and the completion equivalence use the SAME owner labels,
+axis labels and marks. This packages only the 108 inputs of the 142 consumer. -/
+theorem projective_142_input_of_descended_probe {K : Type} [Field K]
+    {a b k E : ℕ} {q : Fin b → ℕ} (hk : 1 ≤ k) (hkE : k+E ≤ a*b) (hka : k ≤ a)
+    (h : ProjectiveDescended K a b k E q) :
+    ∃ es : Anchor k ↪ Fin b,
+    ∃ eb : ∀ j, Outside a q j ⊕ QBlock q j ≃ Axis (Anchor k) (Tail a k),
+    ∃ Y : Matrix (Fin b) (Fin b) K, Y.det ≠ 0 ∧
+    Nonempty (((Anchor k ⊕ (Σ j, Outside a q j)) ⊕ Fin E) ≃
+      Rim (Anchor k) (Tail a k) (Fin b)) ∧
+    ∀ f : MvPolynomial (Fin E × Retained (radialMarks (L:=Tail a k) es)) K,
+      f ≠ 0 → ∃ z ∈ descendedRecordSet es (ownerSel eb) Y (Fin E),
+        MvPolynomial.eval z f ≠ 0 := by
+  classical
+  obtain ⟨ho,es,eb,Y,hY,hD⟩ := h
+  have hAnchor : Fintype.card (Anchor k) = k := by
+    simp only [Anchor,Fintype.card_option,Fintype.card_fin]
+    omega
+  have hAxis : Fintype.card (Axis (Anchor k) (Tail a k)) = a := by
+    simp only [Axis,Tail,Fintype.card_sum,hAnchor,Fintype.card_fin]
+    omega
+  refine ⟨es,eb,Y,hY,⟨Fintype.equivOfCardEq ?_⟩,hD⟩
+  simp only [Fintype.card_sum, hAnchor, ho, Fintype.card_fin, Rim, Fintype.card_prod, hAxis]
+  omega
+
+#print axioms projective_142_input_of_descended_probe
+end RectangularH3.Projective
