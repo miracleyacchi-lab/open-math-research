@@ -871,3 +871,22 @@ for the actual selected contact sums modulo the original radial span.
 intersection zero on a generic open, under the exact slot budget
 `a*b ≤ r + k*(b−1)` and `k ≤ a`. These statements do not yet combine
 the whole weighted flag or close the item-4 range.
+
+## From actual Jacobian relations to the exact marked tensor count
+
+`CoreFanLiteralContactRange474` identifies the projected literal
+left kernel with the marked contact relation space under two explicit
+local hypotheses: each marked contact vector admits an original pair
+lift, and projected literal left relations belong to the labelled
+contact space. It gives an exact rank formula, with the two scaling
+directions per mark retained in the count. The remaining interface
+checks these hypotheses for the canonical old contacts on one Gram
+open rather than merely an arbitrary given family.
+
+`CoreFanActualContactOmission473` uses actual quotient span symmetry:
+if the full quotient contact span has dimension below the number of
+marks, removing any single label does not change the span.
+`CoreFanWeightedPrefixRank435` makes the short-family rank estimate
+directly in the actual filtered quotient, under its stated common
+nonzero form and projected-independence hypotheses. A proof of the
+full weighted lower bound is still separate.
