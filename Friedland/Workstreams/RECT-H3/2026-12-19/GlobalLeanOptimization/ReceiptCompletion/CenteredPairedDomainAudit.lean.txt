@@ -1,0 +1,45 @@
+import Mathlib.Data.Nat.Basic
+import Lean.Elab.Tactic.Omega
+namespace RectangularH3.Centered.PairedDomainAudit
+
+theorem paired_index_iff {L E a : Nat} (hL : 0<L) :
+    (∃ j, 1≤j ∧ j<a ∧ j*(L-j+1)≤E ∧ E<(j+1)*(L-j) ∧ j*L<E) ↔
+      let j := E/L
+      1≤j ∧ j<a ∧ j*L<E ∧ E<(j+1)*(L-j) := by
+  dsimp only
+  constructor
+  · rintro ⟨j,hj,hja,_,hE,hrem⟩
+    have hi : E < (j+1)*L :=
+      Nat.lt_of_lt_of_le hE (Nat.mul_le_mul_left _ (Nat.sub_le _ _))
+    have h : E/L = j := Nat.div_eq_of_lt_le (Nat.le_of_lt hrem) hi
+    rw [h]
+    exact ⟨hj,hja,hrem,hE⟩
+  · rintro ⟨hj,hja,hrem,hE⟩
+    refine ⟨E/L,hj,hja,?_,hE,hrem⟩
+    have h : L-E/L+1≤L := by omega
+    exact Nat.le_trans (Nat.mul_le_mul_left _ h) (Nat.le_of_lt hrem)
+
+theorem quadratic_cut_iff {A B u t : Nat}
+    (hlow : u*(u+A)≤B) (hhigh : B<(u+1)*(u+1+A)) :
+    u<t ↔ B<t*(t+A) := by
+  have mono {i j : Nat} (h : i≤j) : i*(i+A)≤j*(j+A) :=
+    Nat.mul_le_mul h (Nat.add_le_add_right h A)
+  constructor
+  · intro h
+    exact Nat.lt_of_lt_of_le hhigh (mono h)
+  · intro h
+    by_contra hn
+    have hh := Nat.le_trans (mono (by omega : t≤u)) hlow
+    omega
+
+theorem positive_t_of_cut {a b L t : Nat} (ha : 25≤a) (ha' : a≤47) (hab : a≤b)
+    (hL : L=a+b-2) (hc : 2*(a-7)*L<t*(t+a+3)) : 5≤t := by
+  by_contra hn
+  have hh : 4*54 ≥ t*(t+a+3) := Nat.mul_le_mul (by omega) (by omega)
+  have hh' : 36*48 ≤ 2*(a-7)*L := Nat.mul_le_mul (by omega) (by omega)
+  omega
+
+#print axioms paired_index_iff
+#print axioms quadratic_cut_iff
+#print axioms positive_t_of_cut
+end RectangularH3.Centered.PairedDomainAudit
