@@ -1,0 +1,65 @@
+import CenteredCanonicalOrient
+import Plateau
+
+namespace RectangularH3.Packet
+open scoped Nat
+
+theorem early_fourth_even_expected {k : ℕ} (hk : 5 ≤ k) :
+    expected (2*k) (2*k+1) (4*k+3) = 2*k*(k+1)+1 := by
+  have hd : 2*k+(2*k+1)+(4*k+3)-2=8*k+2 := by omega
+  have he : 2*k*(2*k+1)*(4*k+3) = (8*k+2)*(2*k*(k+1))+2*k := by ring
+  unfold expected
+  rw [hd,ceil_eq_iff (by omega) (Nat.zero_lt_succ _),he]
+  let q := 2*k*(k+1)
+  have hq : (8*k+2)*(q+1) = (8*k+2)*q+(8*k+2) := Nat.mul_succ _ _
+  change (8*k+2)*(q+1-1) < (8*k+2)*q+2*k ∧ (8*k+2)*q+2*k ≤ (8*k+2)*(q+1)
+  rw [Nat.add_sub_cancel,hq]
+  omega
+
+private theorem early_fourth_even_cut {k x y z : ℕ}
+    (hk : 5 ≤ k) (hx : x ≤ 1) (hy : y ≤ 1) (hz : z ≤ 1) :
+    PrimaryCut (2*k+1) (4*k+3) (2*k*(k+1)+1)
+      (k+1+x) (k+1+y) (k+1+z) := by
+  have hbase : 5*(k+1) ≤ k*(k+1) := Nat.mul_le_mul_right _ hk
+  have hslots : k+1+x + (k+1+y) + (k+1+z) ≤ 2*k*(k+1)+1 := by
+    rw [Nat.mul_assoc]
+    omega
+  unfold PrimaryCut
+  refine ⟨by omega,by omega,by omega,by omega,by omega,?_,hslots⟩
+  have hks :  k+1+x ≤ 2*k+1 := by omega
+  have hcs : k+1+x ≤ 4*k+3 := by omega
+  have hcp : k+1+y ≤ 4*k+3-(k+1+x) := by omega
+  have hrs : k+1+x ≤ 2*k*(k+1)+1 := by omega
+  have hrp : k+1+y ≤ 2*k*(k+1)+1-(k+1+x) := by omega
+  have hmp : 2*k+1 ≤ k+1+z + (k+1+y) := by omega
+  zify [hks,hcs,hcp,hrs,hrp,hmp]
+  have hx0 : 0 ≤ (x:ℤ) := by omega
+  have hy0 : 0 ≤ (y:ℤ) := by omega
+  have hz0 : 0 ≤ (z:ℤ) := by omega
+  have kx : 0 ≤ ((k:ℤ)-1)*x := mul_nonneg (by omega) hx0
+  have ky : 0 ≤ (k:ℤ)*y := mul_nonneg (by omega) hy0
+  have kz : 0 ≤ (k:ℤ)*z := mul_nonneg (by omega) hz0
+  have zy : 0 ≤ (z:ℤ)*y := mul_nonneg hz0 hy0
+  have zz : 0 ≤ (z:ℤ)*z := mul_nonneg hz0 hz0
+  have xx : (x:ℤ)*x ≤ x := by simpa using mul_le_mul_of_nonneg_left (show (x:ℤ) ≤ 1 by omega) hx0
+  have xy : (x:ℤ)*y ≤ x := by simpa using mul_le_mul_of_nonneg_left (show (y:ℤ) ≤ 1 by omega) hx0
+  nlinarith only [kx,ky,kz,zy,zz,xx,xy,hx0,hz0]
+
+/-- A second entire early strip, not using divisibility or any finite
+mask or point certificate. -/
+theorem early_fourth_even_grid {k : ℕ} (hk : 5 ≤ k)
+    (hs : Strict (2*k) (2*k+1) (4*k+3)) :
+    GridSpan (2*k) (2*k+1) (4*k+3) (expected (2*k) (2*k+1) (4*k+3)) := by
+  apply grid_of_eight_primary_cuts hs
+  unfold TwoSizePrimary
+  rw [early_fourth_even_expected hk]
+  have hq : (2*k*(k+1)+1)/(2*k)=k+1 := by
+    rw [Nat.mul_add_div (by omega : 0<2*k),
+      Nat.div_eq_of_lt (by omega : 1<2*k)]
+  dsimp only
+  rw [hq]
+  intro x y z
+  exact early_fourth_even_cut hk (by cases x <;> decide) (by cases y <;> decide) (by cases z <;> decide)
+
+#print axioms early_fourth_even_grid
+end RectangularH3.Packet
