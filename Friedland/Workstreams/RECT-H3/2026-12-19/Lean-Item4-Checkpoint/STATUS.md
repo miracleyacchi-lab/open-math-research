@@ -741,3 +741,31 @@ and the final joined theorem pass strict Lean and independent kernel
 replay with unchanged resource caps. No new numerical assumption is
 used. This is one additional local gate (42/76 including the two pilots),
 not closure of the q=7 row, item 4, or rectangular H3.
+
+## Short actual contact rank and prescribed upper motion
+
+`CoreFanWeightedActualProjection428` gives the selected short contact
+rank lower bound on the actual Gram configuration with actual bordered
+lifts and the checked second-factor projection. It uses the proper
+prequotient pair tensor coordinates and the checked outside elimination,
+not an independently sampled contact family. `CoreFanWeightedGaugeLift427`
+supplies a gauge-fixed lift of an entire actual projected plane when the
+two true radial directions are in the local kernel. The full graded
+lower bound still needs the actual full-plane choices and filtration.
+
+`CoreFanActualUpperVelocity425` lifts old-support bilinear tests to
+actual admissible conormal velocities in the marked radial quotient.
+`CoreFanPrescribedTangencyArc427` keeps every pair velocity in its
+literal first-test kernel while realizing the prescribed conormal jet.
+`CoreFanUpperGuardedArc437` recovers exactly the original raw
+Gram point and keeps every given nonzero principal guard along the
+same rational curve. `CoreFanSimultaneousOuter442` then puts old
+numerator columns and all labelled outer sections into one polynomial
+outer kernel, including the exact pair and radial equations.
+
+`CoreFanHigherActualRational439` supplies one fixed denominator and
+numerator family for the exact critical higher joint readout, with
+literal domain equivalence and direct guard attainment. The final
+characteristic-zero existence of dual derivations is still needed
+for the Jacobian rank argument. The specializations from such
+derivations in `CoreFanPhysicalDualSeed424` are verified.
