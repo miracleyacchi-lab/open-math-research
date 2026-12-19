@@ -1,0 +1,71 @@
+import ElevenRecordProductBasis
+import CoreFanFiberDensity198
+
+namespace RectangularH3.ElevenCore
+open Matrix MvPolynomial Module RectangularH3.Contact
+open RectangularH3.FortyEight.SmallWide (coreFan_fiber_density198)
+noncomputable section
+
+def fourCoreRow (i : Fin 4) : Fin 8 := ⟨i.val,by omega⟩
+
+/-- Supply six-core data in the literal eight-row quotient. The same data are
+used to produce all 47 reserve evaluations, with a joint polynomial guard. -/
+theorem eleven_graph_scalar_join {B H : ℕ} {σ : Type*}
+    (r : Fin 47 → Fin 3) (slot : Fin 47 → Fin 4 → Fin B)
+    (hinj : ∀ k l i j, r k=r l → slot k i=slot l j → k=l ∧ i=j)
+    (x : Fin 47 → Fin 11 → ℂ)
+    (hx_self : ∀ k, x k ⟨8+(r k).val,by omega⟩=1)
+    (hx_other : ∀ k s, s ≠ r k → x k ⟨8+s.val,by omega⟩=0)
+    (CoreReal : (σ → ℂ) →
+      (Fin 8 → (Fin B → ℂ) →ₗ[ℂ] (Fin H → ℂ)) → Prop)
+    (hBase : ∀ q : MvPolynomial (σ) ℂ, q≠0 →
+      ∃ z F, CoreReal z F ∧
+        (⨆ i : Fin 4, (F (fourCoreRow i)).range)=⊤ ∧
+        eval z q≠0)
+    (P : MvPolynomial ((Fin 47 × Fin H) ⊕ σ) ℂ) (hP : P≠0) :
+    ∃ z F, CoreReal z F ∧
+      ∃ (v : Fin 47 → Fin 4 → Fin B → ℂ)
+        (G : Fin 3 → (Fin B → ℂ) →ₗ[ℂ] (Fin H → ℂ))
+        (S : Fin 3 → (Fin B → ℂ) →ₗ[ℂ] (Fin 8 → Fin B → ℂ)),
+        (∀ s y, (∑ t : Fin 8, F t (S s y t))+G s y=0) ∧
+        (∀ s, ∃ (J : Type) (U : Basis J ℂ (Fin B → ℂ)) (e : RowSlots r s ↪ J),
+          (∀ p, U (e p)=v p.val.1 p.val.2) ∧
+          (∀ j, ∃ coeff : Fin 8 → ℂ, S s (U j)=fun i => coeff i • U j) ∧
+          LinearIndependent ℂ (fun j => (S s (U j),U j))) ∧
+        eval (Sum.elim
+          (fun j => elevenReserveMap F G (fun t => x j.1 t • ∑ i, v j.1 i) j.2) z) P≠0 := by
+  classical
+  let base (z : σ → ℂ) :=
+    ∃ F, CoreReal z F ∧
+      (⨆ i : Fin 4, (F (fourCoreRow i)).range)=⊤
+  let realize (y : Fin 47 × Fin H → ℂ) (z : σ → ℂ) :=
+    ∃ F, CoreReal z F ∧
+      ∃ (v : Fin 47 → Fin 4 → Fin B → ℂ)
+        (G : Fin 3 → (Fin B → ℂ) →ₗ[ℂ] (Fin H → ℂ))
+        (S : Fin 3 → (Fin B → ℂ) →ₗ[ℂ] (Fin 8 → Fin B → ℂ)),
+        (∀ s y, (∑ t : Fin 8, F t (S s y t))+G s y=0) ∧
+        (∀ s, ∃ (J : Type) (U : Basis J ℂ (Fin B → ℂ)) (e : RowSlots r s ↪ J),
+          (∀ p, U (e p)=v p.val.1 p.val.2) ∧
+          (∀ j, ∃ coeff : Fin 8 → ℂ, S s (U j)=fun i => coeff i • U j) ∧
+          LinearIndependent ℂ (fun j => (S s (U j),U j))) ∧
+        (fun j => elevenReserveMap F G (fun t => x j.1 t • ∑ i, v j.1 i) j.2)=y
+  have hOpen (q : MvPolynomial (σ) ℂ) (hq : q≠0) :
+      ∃ z, base z ∧ eval z q≠0 := by
+    obtain ⟨z,F,hF,hspan,hQ⟩ := hBase q hq
+    exact ⟨z,⟨F,hF,hspan⟩,hQ⟩
+  have hFiber (z : σ → ℂ) (hz : base z)
+      (q : MvPolynomial (Fin 47 × Fin H) ℂ) (hq : q≠0) :
+      ∃ y, realize y z ∧ eval y q≠0 := by
+    obtain ⟨F,hF,hs⟩ := hz
+    obtain ⟨lam,v,G,S,_,_,_,hKer,hEval,hBasis⟩ :=
+      eleven_common_reserve_product_record r slot hinj x hx_self hx_other F fourCoreRow
+        hs q hq
+    exact ⟨_,⟨F,hF,v,G,S,hKer,hBasis,rfl⟩,hEval⟩
+  obtain ⟨y,z,_,⟨F,hF,v,G,S,hKer,hBasis,hEq⟩,hGuard⟩ :=
+    coreFan_fiber_density198 base realize hOpen hFiber P hP
+  refine ⟨z,F,hF,v,G,S,hKer,hBasis,?_⟩
+  rwa [hEq]
+
+#print axioms eleven_graph_scalar_join
+end
+end RectangularH3.ElevenCore
