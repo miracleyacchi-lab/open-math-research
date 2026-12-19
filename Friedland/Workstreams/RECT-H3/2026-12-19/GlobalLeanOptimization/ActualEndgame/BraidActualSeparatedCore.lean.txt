@@ -1,0 +1,127 @@
+import Target
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+
+namespace BraidSeparatedTest
+open LinearMap
+open scoped BigOperators
+variable {K I J : Type*} [Field K] [Fintype I] [DecidableEq I]
+    [Fintype J] [DecidableEq J]
+
+/-- One projected middle chart makes every ordinary + core list a
+literal split frame at once. The original coefficient rows are not
+chosen independently at the different labels. -/
+theorem choose_projected_frame (W : J → I → K) (hW : LinearIndependent K W)
+    (hZero : ∀ s, ∑ i, W s i = 0) :
+    ∃ Y : I → K × (J → K), (∀ i, (Y i).1 = 1) ∧
+      ∀ s, ∑ i, W s i • Y i = (0,Pi.single s 1) := by
+  let A : (J → K) →ₗ[K] (I → K) := Fintype.linearCombination K W
+  obtain ⟨G, hG⟩ := A.exists_leftInverse_of_injective
+    (LinearMap.ker_eq_bot.mpr hW.fintypeLinearCombination_injective)
+  let Y (i : I) : K × (J → K) := (1, G (Pi.single i 1))
+  have hG' (s : J) : G (W s) = Pi.single s 1 := by
+    have h := LinearMap.congr_fun hG (Pi.single s 1)
+    simpa [A,Fintype.linearCombination_apply_single] using h
+  refine ⟨Y,fun _ => rfl,?_⟩
+  intro s
+  have hBasis : (∑ i, W s i • Pi.single i (1:K)) = W s := by
+    funext j
+    simp [Pi.single_apply, mul_ite]
+  apply Prod.ext
+  · rw [Prod.fst_sum]
+    change (∑ i, W s i • (1:K)) = 0
+    simpa only [smul_eq_mul,mul_one] using hZero s
+  · rw [Prod.snd_sum]
+    change (∑ i, W s i • G (Pi.single i 1)) = Pi.single s 1
+    simpa only [map_sum,map_smul] using (congrArg G hBasis).trans (hG' s)
+
+def projectedMiddle (W : J → I → K) (Y : I → K × (J → K))
+    (t : I → K) (i : I) : Option J → K × (J → K)
+  | none => Y i
+  | some s => ∑ j ∈ Finset.univ.erase i, (W s j*((t j-t i)/(t j-t i))) • Y j
+
+theorem core_middle_linear_velocity (W : J → I → K) (hW : LinearIndependent K W)
+    (hZero : ∀ s, ∑ i, W s i = 0) (t : I → K) (ht : Function.Injective t) :
+    ∃ Y : I → K × (J → K),
+      ∀ i, Function.Injective (fun z : Option J → K => ∑ u, z u • projectedMiddle W Y t i u) := by
+  obtain ⟨Y,hY,hS⟩ := choose_projected_frame W hW hZero
+  refine ⟨Y,?_⟩
+  intro i
+  have hVec (s : J) : projectedMiddle W Y t i (.some s) =
+      (0,Pi.single s 1)-W s i • Y i := by
+    apply eq_sub_of_add_eq
+    change (∑ j ∈ Finset.univ.erase i,(W s j*((t j-t i)/(t j-t i))) • Y j) +
+      W s i • Y i = (0,Pi.single s 1)
+    rw [←hS]
+    have he : (∑ j ∈ Finset.univ.erase i,(W s j*((t j-t i)/(t j-t i))) • Y j) =
+        ∑ j ∈ Finset.univ.erase i,W s j • Y j := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      have hn : t j-t i ≠ 0 := sub_ne_zero.mpr fun he => (Finset.mem_erase.mp hj).1 (ht he)
+      rw [div_self hn,mul_one]
+    rw [he,Finset.sum_erase_add _ _ (Finset.mem_univ i)]
+  let b (z : Option J → K) := z none-∑ s : J, z (some s)*W s i
+  have hForm (z : Option J → K) :
+      ∑ u, z u • projectedMiddle W Y t i u = b z • Y i + (0,fun s => z (some s)) := by
+    rw [Fintype.sum_option]
+    have he : (∑ s : J, z (some s) • (0,Pi.single s 1) : K × (J → K)) =
+        (0,fun s => z (some s)) := by
+      apply Prod.ext
+      · rw [Prod.fst_sum]
+        change (∑ s : J, z (some s) • (0:K)) = 0
+        simp
+      · rw [Prod.snd_sum]
+        change (∑ s : J, z (some s) • Pi.single s (1:K)) = _
+        funext j
+        simp [Pi.single_apply,mul_ite]
+    change z none • Y i + ∑ s, z (some s) • projectedMiddle W Y t i (some s) = _
+    simp only [hVec,smul_sub,smul_smul,Finset.sum_sub_distrib,← Finset.sum_smul,he,b,sub_smul]
+    abel
+  intro x y hxy
+  change (∑ u, x u • projectedMiddle W Y t i u) = (∑ u, y u • projectedMiddle W Y t i u) at hxy
+  rw [hForm,hForm] at hxy
+  have hb : b x = b y := by
+    simpa [hY i] using congrArg Prod.fst hxy
+  rw [hb,add_right_inj] at hxy
+  have hSome (s : J) : x (some s) = y (some s) := by
+    exact congrFun (congrArg Prod.snd hxy) s
+  funext j
+  cases j with
+  | none =>
+      change x none-∑ s : J, x (some s)*W s i = y none-∑ s : J, y (some s)*W s i at hb
+      simpa only [hSome,sub_left_inj] using hb
+  | some s => exact hSome s
+
+/-- The original normalized easy-core test is injective as a
+rectangular column system at one common Y and indicated third slots. -/
+theorem separated_core_rank {T : Type*} [DecidableEq T] (slot : I ↪ T)
+    (W : J → I → K) (hW : LinearIndependent K W)
+    (hZero : ∀ s, ∑ i, W s i = 0) (t : I → K) (ht : Function.Injective t) :
+    ∃ Y : I → K × (J → K), Function.Injective
+      (fun A : I × Option J → K => fun j : T =>
+        ∑ q : I × Option J, if slot q.1 = j then
+          A q • projectedMiddle W Y t q.1 q.2 else 0) := by
+  obtain ⟨Y,hY⟩ := core_middle_linear_velocity W hW hZero t ht
+  refine ⟨Y,?_⟩
+  have hs (A : I × Option J → K) (i : I) :
+      (∑ q : I × Option J, if slot q.1 = slot i then
+          A q • projectedMiddle W Y t q.1 q.2 else 0) =
+        ∑ u, A (i,u) • projectedMiddle W Y t i u := by
+    rw [Fintype.sum_prod_type]
+    simp only [slot.injective.eq_iff]
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro j _ hj
+      simp [hj]
+    · simp
+  intro A B hAB
+  funext p
+  rcases p with ⟨i,u⟩
+  have hz := congrFun hAB (slot i)
+  dsimp only at hz
+  rw [hs,hs] at hz
+  exact congrFun (hY i hz) u
+
+#print axioms separated_core_rank
+#print axioms choose_projected_frame
+#print axioms core_middle_linear_velocity
+end BraidSeparatedTest
