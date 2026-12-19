@@ -131,7 +131,15 @@ theorem high_chart_596_on_actual_614_point {a b c r p s k d E w g q : ℕ} {H I 
     have hn := LinearMap.finrank_le_finrank_of_injective hF
     simpa only [Module.finrank_fintype_fun_eq_card,Fintype.card_fin] using hn
   have hW : W=(ker M).dualAnnihilator := congrArg Submodule.dualAnnihilator hKer.symm
-  obtain ⟨qM,hqM,hBack⟩ := canonical_matrix_vertical_readback_scratch _ _ _ M hSurj W hW Z Q dZ hRead d' hFactor
+  let A := (extendedStack308 Sum.inl f).map (eval x₀)
+  let X := stackContact302.map (eval (literalMarkPack294 m))
+  let D := fun i => Fin (finrank ℂ (seedPairSpace343 m (ρ i)))
+  let B : (i : H ⊕ Fin c) → D i → Fin a × Fin b → ℂ :=
+    fun i j => (Module.finBasis ℂ (seedPairSpace343 m (ρ i)) j).val
+  let U := WordVelocity133 B (normalizedSeedGale341 (literalThird343 ρ m)) seed
+  let dA := (actualBorderDerivative550 B Sum.inr ρ.symm ((literalThird343 ρ m).submatrix _root_.id Sum.inr)
+      (literalPairMatrix362 m)).comp (wordColumnLinear552.comp U.subtype)
+  obtain ⟨qM,hqM,hBack⟩ := canonical_matrix_vertical_readback_scratch A X dA M hSurj W hW Z Q dZ hRead d' hFactor
   let eM := qM.symm.trans (dotProductEquiv ℂ (Fin (deficit a b c))).symm
   have hRange' : range ((actualQuotientRead618 M).comp F₁.mulVecLin)=actualCoefficient460 Sum.inl f x₀ ∅ := by
     rw [hReplay]
@@ -166,8 +174,10 @@ theorem high_chart_596_on_actual_614_point {a b c r p s k d E w g q : ℕ} {H I 
       · simpa only [hZero v,←hReplay] using hEach')
   have hVertRaw := actual_frozen_selected_direct_scratch ρ η m C h hMax hS hR hD e₁ e₂ e A₁ A₂ ha hb
     t₀ z₀ hA hReplay hFlag hRanks seed hSeed Q hQ mark sel G₀ F₁ B₁ L₀ π hz hL hπ ω hω hWidth hRange' hEach'
+  let Residual (u : U) (z : Z) (dl : Module.Dual ℂ (Fin (deficit a b c) → ℂ)) :=
+    ∀ v ∈ ker A.mulVecLin, dl (M (X *ᵥ v))=Q z (dA u *ᵥ v)
   have hVert := actual_outer_residual_to_owned_column_classes_scratch M W Z hZW qM hqM F₁ hF eZ
-    π B₁ higherCellOwner574 base hEZ d' _ hBack hVertRaw
+    π B₁ higherCellOwner574 base hEZ d' Residual hBack hVertRaw
   exact high_chart_actual_column_terminal_scratch hw hwL hg hH hk hCard hFee mark _ P R hJ cells
     higherCellOwner574 base F₁ V L₀ π B₁ K T J₀ hSplit hSplitB hL hR₀ hBase dM W Z eM hF eZ eQ hQ₀
     d' hRank hCharge hChart hReal hVert
