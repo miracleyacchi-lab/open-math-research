@@ -1,0 +1,39 @@
+import ProjectiveQuota
+
+namespace RectangularH3.Projective
+open scoped BigOperators
+
+/-- Exact arithmetic consumed by QuotasP, without using the missing module. -/
+theorem quota_from_two_local_caps_probe {n a k d : ℕ} (q δ : Fin n → ℕ)
+    (hk : 1 ≤ k) (ha : k ≤ a) (hd : 2 ≤ d)
+    (hlo : ∀ j, δ j + d ≤ a)
+    (hhi : ∀ j, δ j + (k-q j)*(d-1)+1 ≤ a)
+    (h₁ : (k-1)^2 ≤ ∑ j, min (δ j) (min (q j) (k-1)))
+    (h₂ : (k-1)*d*(a-k) ≤ ∑ j, min (δ j) (a-k))
+    (h₃ : (k-1)^2+(k-1)*d*(a-k) ≤ ∑ j, δ j) :
+    ∃ p u : Fin n → ℕ, (∀ j, p j ≤ min (q j) (k-1)) ∧
+      (∀ j, u j ≤ a-k) ∧ (∀ j, p j+u j+d ≤ a) ∧
+      (∀ j, p j+u j+(k-q j)*(d-1)+1 ≤ a) ∧
+      (k-1)^2 ≤ ∑ j,p j ∧ (k-1)*d*(a-k) ≤ ∑ j,u j := by
+  obtain ⟨p,u,hpu,hp,hu⟩ := projective_quotas q δ hk ha hd hhi h₁ h₂ h₃
+  refine ⟨p,u,fun j => (hpu j).1,fun j => (hpu j).2.1,?_,?_,hp.symm.le,hu.symm.le⟩
+  · intro j
+    exact (Nat.add_le_add_right (hpu j).2.2 d).trans (hlo j)
+  · intro j
+    have hh := (hpu j).2.2
+    have hd' := hhi j
+    omega
+
+theorem outside_count_probe {a b E k : ℕ} (q : Fin b → ℕ)
+    (hq : ∀ j, q j ≤ a) (hs : ∑ j,q j = E+k) :
+    Fintype.card (Σ j : Fin b, Fin (a-q j)) = a*b-E-k := by
+  have hh : (∑ j, (a-q j)) + (∑ j, q j) = a*b := by
+    rw [← Finset.sum_add_distrib]
+    simp [Nat.sub_add_cancel (hq _), Nat.mul_comm]
+  rw [Fintype.card_sigma]
+  simp only [Fintype.card_fin]
+  omega
+
+#print axioms quota_from_two_local_caps_probe
+#print axioms outside_count_probe
+end RectangularH3.Projective
