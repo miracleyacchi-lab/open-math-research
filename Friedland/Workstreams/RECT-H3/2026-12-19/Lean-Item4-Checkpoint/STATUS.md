@@ -651,3 +651,36 @@ passed strict Lean and independent kernel checks under the same memory
 cap. The theorem that the actual reduced physical matrix has full rank
 and the final receipt join are still separate; this does not increase
 the number of fully verified local gates.
+
+## Actual outside correction, vertical quotient and mixed germ
+
+`CoreFanWeightedOutsideVanish394` proves the outside coefficients
+vanish for every literal scalar relation on one generic Gram open
+when the actual selected intersection contains a nonzero form.
+It uses the proved outside-mark movement and symmetry rather than
+assuming the moving-radial acceptance. To finish the graded lower
+bound, the remaining projection estimates must be instantiated on
+those same relations.
+
+`CoreFanActualVerticalJet412` and `CoreFanActualVerticalColumns413`
+deduce the coincident normal vertical jets from actual sections of
+one moving kernel and read them on the original support columns.
+The charge also uses the existing exact original vertical rank
+identity. `CoreFanPhysicalActualSeed412` aligns a full-rank
+Jacobian witness of one fixed rational chart with the actual generic
+open and literal germ, including the equality of vertical kernels.
+The existence of that full-rank witness on the fixed chart remains
+an independent geometric step.
+
+`CoreFanHigherDispatch410` derives the h=q or h=q+1 numerical split
+at the exact critical widths. `CoreFanActualTensorUpper417` obtains
+the enlarged labelled zero test from the true pair equation and
+mixed Hessian vanishing, and then the sharp labelled tensor upper
+bound given the common actual arc sections.
+
+`CoreFanOldSupportRead418` identifies the old-support normal
+derivative directly from the prescribed physical conormal first jet,
+once the numerator solves that same outer kernel. The original support
+coefficients are reused unchanged. `CoreFanHigherAmbientAdapter412`
+identifies the quotient from any physical witness with the inverse-tail
+of one fixed universal original mark/complement chart.
