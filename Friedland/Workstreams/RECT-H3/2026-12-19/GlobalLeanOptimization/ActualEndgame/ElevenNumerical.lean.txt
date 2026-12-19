@@ -1,0 +1,34 @@
+import Target
+
+namespace RectangularH3.ElevenCore
+open scoped Nat
+theorem eleven_actual_critical_upper {b c : ℕ}
+    (s : Strict 11 b c) (hc : 2*L 11 b ≤ c+5) :
+    let E := deficit 11 b c
+    E*(3*(b+9)-5) ≤ 11*b*(b+9) := by
+  have hab := s.ordered₁
+  have hL : L 11 b=b+9 := by unfold L; omega
+  have hd : 11+b+c-2=b+9+c := by omega
+  have hpos : 0<11+b+c-2 := by omega
+  have hceil : 11*b*c ≤ expected 11 b c * (11+b+c-2) := by
+    rw [Nat.mul_comm (expected 11 b c)]
+    exact (ceilDiv_le_iff_le_mul hpos).mp (show expected 11 b c≤expected 11 b c from le_rfl)
+  have hR : expected 11 b c≤11*b := by
+    apply (ceilDiv_le_iff_le_mul hpos).mpr
+    rw [Nat.mul_comm (11+b+c-2)]
+    exact Nat.mul_le_mul_left (11*b) (show c≤11+b+c-2 by omega)
+  have hsum : deficit 11 b c+expected 11 b c=11*b := Nat.sub_add_cancel hR
+  let E := deficit 11 b c
+  let R := expected 11 b c
+  change E*(3*(b+9)-5)≤11*b*(b+9)
+  rw [hd,← hsum, Nat.add_mul, Nat.mul_add] at hceil
+  have hce : E*c≤R*(b+9) := Nat.le_of_add_le_add_right hceil
+  have hi : E*(b+9+c) ≤ 11*b*(b+9) := by
+    rw [← hsum, Nat.add_mul, Nat.mul_add]
+    exact Nat.add_le_add_left hce _
+  apply le_trans (Nat.mul_le_mul_left E ?_) hi
+  rw [hL] at hc
+  omega
+#print axioms eleven_actual_critical_upper
+
+end RectangularH3.ElevenCore
