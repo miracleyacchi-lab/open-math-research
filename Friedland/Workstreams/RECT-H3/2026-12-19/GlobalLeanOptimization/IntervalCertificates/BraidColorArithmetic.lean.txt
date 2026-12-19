@@ -1,0 +1,98 @@
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.Ring
+open scoped BigOperators
+
+namespace BraidColorArithmeticAudit
+def tri : ℕ → ℕ
+  | 0 => 0
+  | n+1 => tri n+(n+1)
+
+theorem le_tri (n : ℕ) : n≤tri n := by cases n <;> simp [tri]
+
+theorem tri_twice (n : ℕ) : 2*tri n=n*(n+1) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      simp only [tri]
+      rw [Nat.mul_add,ih]
+      ring
+
+def oneGroup {n : ℕ} (choose : Fin n → Bool) : ℕ :=
+  ∑ j : Fin n, if choose j then j.val+1 else 0
+
+/-- Every even number of directed contacts through the group can be assigned:
+the edge with smaller endpoint j contributes twice one of 1,..,n. -/
+theorem oneGroup_complete (n t : ℕ) (h : t≤tri n) :
+    ∃ choose : Fin n → Bool, oneGroup choose=t := by
+  induction n generalizing t with
+  | zero =>
+      have ht : t=0 := Nat.eq_zero_of_le_zero h
+      exact ⟨fun _ => false, by simp [oneGroup,ht]⟩
+  | succ n ih =>
+      by_cases ht : t≤tri n
+      · obtain ⟨f,hf⟩ := ih t ht
+        refine ⟨Fin.lastCases false f,?_⟩
+        rw [oneGroup,Fin.sum_univ_castSucc]
+        simpa [Fin.lastCases_castSucc,Fin.lastCases_last,oneGroup] using hf
+      · have hx : n+1≤t := by have := le_tri n; omega
+        have hrem : t-(n+1)≤tri n := by
+          rw [tri] at h
+          omega
+        obtain ⟨f,hf⟩ := ih (t-(n+1)) hrem
+        refine ⟨Fin.lastCases true f,?_⟩
+        rw [oneGroup,Fin.sum_univ_castSucc]
+        simp only [Fin.lastCases_castSucc,Fin.val_castSucc,Fin.lastCases_last,if_true,Fin.val_last]
+        change oneGroup f + (n+1)=t
+        rw [hf]
+        omega
+
+/-- A list contains w-1 for each w-satellite group, avoiding truncated
+subtraction at the actual count-to-color product. -/
+def cap : List ℕ → ℕ
+  | [] => 0
+  | n::ns => tri n+cap ns
+
+def assignable : List ℕ → ℕ → Prop
+  | [], z => z=0
+  | n::ns, z => ∃ (χ : Fin n → Bool) (rest : ℕ), assignable ns rest ∧ oneGroup χ+rest=z
+
+theorem manyGroups_complete (nl : List ℕ) (t : ℕ) (h : t≤cap nl) :
+    assignable nl t := by
+  induction nl generalizing t with
+  | nil => exact Nat.eq_zero_of_le_zero h
+  | cons n nl ih =>
+      let first := min t (tri n)
+      let rest := t-first
+      have hfirst : first≤tri n := Nat.min_le_right _ _
+      have hrest : rest≤cap nl := by
+        dsimp [rest,first]
+        rw [cap] at h
+        omega
+      obtain ⟨χ,hχ⟩ := oneGroup_complete n first hfirst
+      refine ⟨χ,rest,ih rest hrest,?_⟩
+      rw [hχ]
+      dsimp [rest,first]
+      omega
+
+theorem capacity_formula (nl : List ℕ) :
+    2*cap nl = (nl.map fun n => (n+1)*n).sum := by
+  induction nl with
+  | nil => rfl
+  | cons n nl ih =>
+      simp only [cap,List.map_cons,List.sum_cons,Nat.mul_add,tri_twice,ih]
+      ring
+
+/-- The paper's parity-corrected request s+u, u=s%2, has a color allocation
+once the total directed capacity covers the request. -/
+theorem actual_even_request (nl : List ℕ) (s : ℕ)
+    (h : s+s%2 ≤ (nl.map fun n => (n+1)*n).sum) :
+    ∃ t, assignable nl t ∧ 2*t=s+s%2 := by
+  let t := (s+s%2)/2
+  have ht : 2*t=s+s%2 := by
+    dsimp [t]
+    omega
+  rw [←capacity_formula,←ht] at h
+  exact ⟨t,manyGroups_complete nl t (by omega),ht⟩
+
+#print axioms actual_even_request
+end BraidColorArithmeticAudit
