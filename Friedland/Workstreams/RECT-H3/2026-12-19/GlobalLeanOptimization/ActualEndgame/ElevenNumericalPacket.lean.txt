@@ -1,0 +1,40 @@
+import ElevenNumerical
+import ElevenUpperInterface
+
+namespace RectangularH3.ElevenCore
+
+theorem eleven_actual_upper_scalar_packet {b c : ℕ}
+    (s : Strict 11 b c) (hb : 70≤b) (hc : 2*L 11 b≤c+5)
+    (he : 3*b<deficit 11 b c) :
+    let B := b-6
+    let E := deficit 11 b c
+    let Q : ℚ := (E:ℚ)/(b+9)
+    let u := Q-1
+    let U : ℚ := (b+9)/((c:ℚ)-(b+9))
+    3*B≤E-13 ∧ E-13≤4*B ∧
+    Q+1+max U (1/u)<6 ∧ u/U-1≥(14/(b+9))*(u^2-1) ∧
+    Q^2/u<6*((b:ℚ)-10)/((b:ℚ)-5) := by
+  dsimp only
+  have hL : L 11 b=b+9 := by unfold L; omega
+  have hc' : 2*(b+9)≤c+5 := by simpa only [hL] using hc
+  have hcrit₀ := eleven_actual_critical_upper s hc
+  dsimp only at hcrit₀
+  have ha : (70:ℚ)≤b := by exact_mod_cast hb
+  have hq₁ : (2:ℚ)*(b+9)-5≤c := by
+    have h : (2:ℚ)*(b+9)≤c+5 := by exact_mod_cast hc'
+    linarith
+  have hq₂ : (3:ℚ)*b<deficit 11 b c := by exact_mod_cast he
+  have hh : 5≤3*(b+9) := by omega
+  have hq₃ : (deficit 11 b c:ℚ)*(3*(b+9)-5)≤11*b*(b+9) := by
+    simpa only [Nat.cast_ofNat, Nat.cast_mul, Nat.cast_add, Nat.cast_sub hh] using (show ((deficit 11 b c*(3*(b+9)-5):ℕ):ℚ)≤((11*b*(b+9):ℕ):ℚ) by exact_mod_cast hcrit₀)
+  obtain ⟨hsmall,htransfer,hlarge,hheight⟩ :=
+    upper_scalar_package (b:ℚ) (c:ℚ) (deficit 11 b c:ℚ) ha hq₁ hq₂ hq₃
+  have he13 : 13≤deficit 11 b c := by omega
+  have hb6 : 6≤b := by omega
+  have hupper : deficit 11 b c-13≤4*(b-6) := by
+    exact (by exact_mod_cast (show ((deficit 11 b c-13:ℕ):ℚ)≤((4*(b-6):ℕ):ℚ) by simpa only [Nat.cast_ofNat, Nat.cast_mul, Nat.cast_sub he13, Nat.cast_sub hb6] using hheight))
+  refine ⟨by omega,hupper,hsmall,htransfer,?_⟩
+  simpa only [mul_div_assoc] using hlarge
+#print axioms eleven_actual_upper_scalar_packet
+
+end RectangularH3.ElevenCore
