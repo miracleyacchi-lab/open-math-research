@@ -346,3 +346,19 @@ Verified low-contact ingredients now separate the graded tensor
 injections, the telescoping bound and the vanishing of outside
 coefficients given the actual symmetry and radial tests. None of these
 results closes the complete incidence bound or item 4.
+
+## Physical cross family and incidence derivatives
+
+The low-contact quotient dimensions are transported to one common
+physical normalized cell record, and they give independent cross directions
+under the stated projection hypothesis (`CoreFanPhysicalQuotient345`,
+`CoreFanPhysicalLowActual346`). The exact high- and low-contact incidence
+derivatives include the moving flag and, in the low case, the moving cross
+(`CoreFanFoldedDerivative354`, `CoreFanNestedFlagChart358`,
+`CoreFanLowArcDeriv357`). The selected-velocity injectivity and graded
+projection ranks were independently checked as well.
+
+The fixed-pair Gale kernel now has the same nullity as the literal
+conormal operator by exact equality of their word images. These are
+component proofs; the joint generic incidence application and the
+full-support contact equality remain open.
