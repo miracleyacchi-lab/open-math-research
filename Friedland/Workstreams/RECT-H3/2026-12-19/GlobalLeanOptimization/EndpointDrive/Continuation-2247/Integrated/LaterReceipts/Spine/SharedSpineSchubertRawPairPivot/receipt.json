@@ -1,0 +1,68 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineSchubertRawPairPivot",
+    "source": "a11224cadbbda484f8989855cc368c57bbf010c987c41765c442d029500f40f6",
+    "inputs": {
+      "replay-actual-pullback.sh": "fc8ff6dc37f3580883fe80d80abb362fbb1b7461f5530ff73999ec211ed63cfb",
+      "SharedSpinePivotSectionBase.olean": "2b89c9818ded96e812807a1d2d42f0956d5b14d69574a1bcf19ab6596b237667"
+    },
+    "recipe": "fc8ff6dc37f3580883fe80d80abb362fbb1b7461f5530ff73999ec211ed63cfb",
+    "decls": [
+      "RectangularH3.SharedSpine.rawPairNormalConstraint_kernel_literal",
+      "RectangularH3.SharedSpine.pivotKernelFrame_has_exact_range",
+      "RectangularH3.SharedSpine.actual_normal_fixed_pivot_polynomial_frame"
+    ],
+    "position": "SharedSpine:actual-raw-normal-polynomial-frame",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineSchubertRawPairPivot.olean",
+      "SharedSpineSchubertRawPairPivot.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.736
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.72
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineSchubertRawPairPivot"
+    ],
+    "exit": 0,
+    "seconds": 2.576
+  },
+  "sha256": {
+    "AxiomAudit.lean": "05cf7c73296a49849b00c886c8019d320b6d45025491914acc3e27366e53cd89",
+    "SharedSpineSchubertRawPairPivot.lean": "a11224cadbbda484f8989855cc368c57bbf010c987c41765c442d029500f40f6",
+    "SharedSpineSchubertRawPairPivot.olean": "3b56a89895694182ea20d7afb6eb49672af3fffe7a103aaf5c96de6a3ba2d822",
+    "axioms.log": "ab8db4d278f4fd6062afbdfef3b0ba3e681c2a00987de00ed4bed5fbec3c9e25",
+    "inputs/SharedSpinePivotSectionBase.olean": "2b89c9818ded96e812807a1d2d42f0956d5b14d69574a1bcf19ab6596b237667",
+    "inputs/replay-actual-pullback.sh": "fc8ff6dc37f3580883fe80d80abb362fbb1b7461f5530ff73999ec211ed63cfb",
+    "kernel.log": "aff394c3495065519459f5ac18c24b414c7ca4ff4bca9e18c4fd091d3b07289d",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "fc8ff6dc37f3580883fe80d80abb362fbb1b7461f5530ff73999ec211ed63cfb",
+    "strict.log": "ab8db4d278f4fd6062afbdfef3b0ba3e681c2a00987de00ed4bed5fbec3c9e25"
+  }
+}
