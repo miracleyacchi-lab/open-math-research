@@ -1,0 +1,3 @@
+import ThirdOfficialAfterPencilSpare
+#print axioms RectangularH3.Backwards107.thirdSpareOwnerValid_next
+#print axioms RectangularH3.Backwards107.official_after_pencil_and_spare_owner_next

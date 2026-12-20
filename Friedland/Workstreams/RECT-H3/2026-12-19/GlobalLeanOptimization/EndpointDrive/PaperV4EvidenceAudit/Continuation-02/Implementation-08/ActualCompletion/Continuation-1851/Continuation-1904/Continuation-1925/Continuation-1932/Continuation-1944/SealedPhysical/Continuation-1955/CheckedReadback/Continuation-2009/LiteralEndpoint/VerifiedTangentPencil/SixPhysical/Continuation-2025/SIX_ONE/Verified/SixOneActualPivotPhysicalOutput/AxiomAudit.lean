@@ -1,0 +1,2 @@
+import SixOneActualPivotPhysicalOutput
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_physical_pivot_lift

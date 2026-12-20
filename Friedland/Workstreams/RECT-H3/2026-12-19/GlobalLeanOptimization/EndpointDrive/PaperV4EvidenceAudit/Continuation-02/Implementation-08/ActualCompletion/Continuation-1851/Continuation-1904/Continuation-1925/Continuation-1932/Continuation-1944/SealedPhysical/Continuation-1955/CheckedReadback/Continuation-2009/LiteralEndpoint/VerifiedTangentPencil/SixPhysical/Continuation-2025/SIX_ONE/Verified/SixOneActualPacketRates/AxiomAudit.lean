@@ -1,0 +1,3 @@
+import SixOneActualPacketRates
+#print axioms RectangularH3.FirstAxes.SixOne.actualKinematicRate_A
+#print axioms RectangularH3.FirstAxes.SixOne.actualKinematicRate_B

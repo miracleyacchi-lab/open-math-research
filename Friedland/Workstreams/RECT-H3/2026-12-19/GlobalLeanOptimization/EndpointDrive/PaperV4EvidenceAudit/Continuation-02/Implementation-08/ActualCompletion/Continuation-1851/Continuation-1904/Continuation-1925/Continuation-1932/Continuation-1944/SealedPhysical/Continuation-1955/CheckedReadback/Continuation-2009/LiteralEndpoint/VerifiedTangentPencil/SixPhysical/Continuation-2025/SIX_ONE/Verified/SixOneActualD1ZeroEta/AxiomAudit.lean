@@ -1,0 +1,2 @@
+import SixOneActualD1ZeroEta
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_zero_eta_of_subbanks

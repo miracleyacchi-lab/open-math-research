@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneActualPacketKinematics",
+    "source": "25529056b2783918bb72a5bbd9876263437941d812903dddb0c0542d153e1b2a",
+    "inputs": {
+      "SixOneActualStitchedPacket.olean": "03873a6678946acfcfc2d72827ab1a347aa4aee6d2fa26258bb2bbc0d98eeff1"
+    },
+    "recipe": "0fa7d854141b1fb85af70178abe5888c925b491e32b1ed4d367838b9ab9d8fb0",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.actualKinematic_off",
+      "RectangularH3.FirstAxes.SixOne.actualKinematic_guards",
+      "RectangularH3.FirstAxes.SixOne.actualKinematicLD_target"
+    ],
+    "position": "FIRSTAXES:full-receiver:SixOneActualPacketKinematics",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneActualPacketKinematics.olean",
+      "SixOneActualPacketKinematics.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.535
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.221
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneActualPacketKinematics"
+    ],
+    "exit": 0,
+    "seconds": 2.877
+  },
+  "sha256": {
+    "AxiomAudit.lean": "b0d1ab3fcd75426899875a6cc22f50500cf24ae690e3efb016e7680589725960",
+    "SixOneActualPacketKinematics.lean": "25529056b2783918bb72a5bbd9876263437941d812903dddb0c0542d153e1b2a",
+    "SixOneActualPacketKinematics.olean": "82917e40af267a8a4fb2ea1410f9809fcf7385c53a077b0a740689dabbe9a13a",
+    "axioms.log": "1cd1abff585ef85b814d6a790315b1aa6c2f73aea89de6c21ad2f93d3fa5b87b",
+    "inputs/SixOneActualStitchedPacket.olean": "03873a6678946acfcfc2d72827ab1a347aa4aee6d2fa26258bb2bbc0d98eeff1",
+    "kernel.log": "c0a8f6f5be08e0e4724ef65523139366ca890760c3f769c9b75f00e20b0725cf",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "0fa7d854141b1fb85af70178abe5888c925b491e32b1ed4d367838b9ab9d8fb0",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

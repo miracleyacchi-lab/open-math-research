@@ -1,0 +1,4 @@
+import SixOneActualPacketKinematics
+#print axioms RectangularH3.FirstAxes.SixOne.actualKinematic_off
+#print axioms RectangularH3.FirstAxes.SixOne.actualKinematic_guards
+#print axioms RectangularH3.FirstAxes.SixOne.actualKinematicLD_target

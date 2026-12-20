@@ -1,0 +1,3 @@
+import SixOneActualGlobalWeight
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1GuardWeight_even
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1GuardWeight_ker

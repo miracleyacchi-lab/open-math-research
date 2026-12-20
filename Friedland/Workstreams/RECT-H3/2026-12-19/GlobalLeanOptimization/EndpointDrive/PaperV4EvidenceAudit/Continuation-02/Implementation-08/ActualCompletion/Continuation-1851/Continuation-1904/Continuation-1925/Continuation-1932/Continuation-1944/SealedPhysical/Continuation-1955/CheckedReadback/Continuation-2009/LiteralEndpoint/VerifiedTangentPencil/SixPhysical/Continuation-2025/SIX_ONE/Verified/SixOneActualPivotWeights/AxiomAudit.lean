@@ -1,0 +1,2 @@
+import SixOneActualPivotWeights
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1EvenWeight_on_full_pivot

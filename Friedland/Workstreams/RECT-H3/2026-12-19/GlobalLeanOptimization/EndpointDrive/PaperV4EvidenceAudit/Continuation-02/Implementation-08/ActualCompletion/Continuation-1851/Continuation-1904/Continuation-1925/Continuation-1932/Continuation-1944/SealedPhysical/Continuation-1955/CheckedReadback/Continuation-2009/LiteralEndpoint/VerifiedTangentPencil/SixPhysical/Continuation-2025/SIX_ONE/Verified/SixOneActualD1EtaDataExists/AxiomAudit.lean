@@ -1,0 +1,2 @@
+import SixOneActualD1EtaDataExists
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_eta_data_exists
