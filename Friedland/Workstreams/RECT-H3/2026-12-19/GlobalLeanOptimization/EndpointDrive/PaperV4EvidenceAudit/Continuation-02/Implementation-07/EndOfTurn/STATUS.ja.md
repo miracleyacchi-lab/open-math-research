@@ -1,0 +1,1 @@
+actualLimit_disjoint_rank は、実受信先の選択行列を原列ラベルで重複なく埋め、同じpacketの速度以外が寄与しないことから実η=0行列の階数を合成する独立検証済み定理。全受信先の実hLocal、偶奇の列予算と同じraw点への結合が必要。無条件GridSpanやfirstAxes統合は未完成。公式提出なし。
