@@ -1,0 +1,2 @@
+import SixOneActualExteriorPartition
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1ExteriorOther_card

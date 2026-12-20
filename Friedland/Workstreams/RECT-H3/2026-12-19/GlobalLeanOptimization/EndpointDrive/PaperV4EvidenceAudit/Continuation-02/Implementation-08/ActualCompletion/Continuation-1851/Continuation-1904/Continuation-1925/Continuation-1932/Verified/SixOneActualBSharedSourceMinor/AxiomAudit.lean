@@ -1,0 +1,2 @@
+import SixOneActualBSharedSourceMinor
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1B_source_nonzero_shared

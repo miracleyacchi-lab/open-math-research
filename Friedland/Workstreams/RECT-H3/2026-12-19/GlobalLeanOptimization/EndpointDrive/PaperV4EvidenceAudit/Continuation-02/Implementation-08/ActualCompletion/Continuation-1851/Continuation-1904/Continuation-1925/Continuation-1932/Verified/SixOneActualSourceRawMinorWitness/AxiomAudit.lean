@@ -1,0 +1,2 @@
+import SixOneActualSourceRawMinorWitness
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_sourceOnly_raw_minor_witness
