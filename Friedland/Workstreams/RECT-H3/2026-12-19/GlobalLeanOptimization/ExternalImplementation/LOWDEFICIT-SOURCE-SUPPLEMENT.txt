@@ -808,11 +808,9 @@ The width range (65le b<350), (9le ale b), (2b<Ele3b) also has an exact gate rep
 
 At fixed (a,b,E), the full interval of strict long (c) is
 [
- maxigl(L+1,lfloor(R-1)L/(E+1)
-floor+1igr)
+ maxigl(L+1,lfloor(R-1)L/(E+1)floor+1igr)
  le cle
- minigl((a-1)(b-1)-1,lfloor RL/E
-floorigr).
+ minigl((a-1)(b-1)-1,lfloor RL/Efloorigr).
 ]
 It follows by writing (R-1<abc/(L+c)le R), with denominators positive. HIGHER uses the earliest endpoint even if earlier branches also handle it. Put (D=c-L>0), (U=L/D), (Q=E/L) and (u=Q-1>0). Both (C_2=Q+(1+U)/u) and (C_3=1+u(1+U)+1/u) decrease with (c), while (C_1=Q^2/u) is fixed. The alternate small bound improves or is unchanged (it removes (U) under its separate constant gates). The large refinement uses
 [
