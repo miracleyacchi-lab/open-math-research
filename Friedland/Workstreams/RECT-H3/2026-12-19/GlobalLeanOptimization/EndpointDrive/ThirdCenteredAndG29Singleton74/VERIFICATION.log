@@ -1,0 +1,90 @@
+ThirdNegativeArithmeticData SHA-256 980ac1f49abff24682feda2150ee5d9ecf93a58aa5731f562def60b5603dbe21
+wall=1.088 peakKiB=959536 exit=0
+wall=2.237 peakKiB=835544 exit=0
+replaying ThirdNegativeArithmeticData
+
+ThirdNegativeArithmeticModel SHA-256 df75a4bc3c2ca5fc96d9b68d7fcfa9a7eb8fa9822ac26561cd7b27c36286da89
+wall=1.066 peakKiB=1013896 exit=0
+wall=2.167 peakKiB=871548 exit=0
+'RectangularH3.ThirdNegativeArithmetic.readback_of_rowMatches' depends on axioms: [propext, Quot.sound]
+'RectangularH3.ThirdNegativeArithmetic.negativeCandidate_iff' depends on axioms: [propext, Quot.sound]
+'RectangularH3.ThirdNegativeArithmetic.window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThirdNegativeArithmeticModel
+
+ThirdNegativeArithmeticRank SHA-256 8c190aa4fbdb4542407a86dd0e100f5275b04c42f91793299353774ccd255183
+wall=2.548 peakKiB=3021596 exit=0
+wall=3.637 peakKiB=2614784 exit=0
+'RectangularH3.ThirdNegativeArithmetic.literalRank_eq_expected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying ThirdNegativeArithmeticRank
+
+ThirdNegativeArithmeticPilot SHA-256 c8301deefa9e06e1186244e5079ae383d6f80fb38a9feb45c39442077b3a8800
+wall=21.233 peakKiB=2694372 exit=0
+wall=21.657 peakKiB=2750500 exit=0
+'RectangularH3.ThirdNegativeArithmetic.negative_row_9' depends on axioms: [propext]
+'RectangularH3.ThirdNegativeArithmetic.negative_row_24' depends on axioms: [propext]
+'RectangularH3.ThirdNegativeArithmetic.negative_row_115' depends on axioms: [propext]
+replaying ThirdNegativeArithmeticPilot
+
+G29Singleton74Rows SHA-256 12f8ddb1ecf4c0e13db4d275229641ae8a87c7b747b4ce57d1b334c6ffc0d953
+wall=5.070 peakKiB=3275472 exit=0
+wall=5.568 peakKiB=2815596 exit=0
+'RectangularH3.External.G29.keyX_read' depends on axioms: [propext, Quot.sound]
+'RectangularH3.External.G29.keyY_read' depends on axioms: [propext, Quot.sound]
+'RectangularH3.External.G29.factorX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.factorY' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29Singleton74Rows
+
+G29Singleton74Surjective SHA-256 e95b773dac3351b3463893ca4ae1a97f916f4224f2507b9aa5325681f5132f13
+wall=4.188 peakKiB=3039168 exit=0
+wall=3.199 peakKiB=2625348 exit=0
+'RectangularH3.External.G29.block74_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29Singleton74Surjective
+
+G29Singleton74Allowed SHA-256 77ff46d9da6c84e490fc73ec91c794c058adf21b09befbfaf0920cdc48839919
+wall=4.327 peakKiB=3254684 exit=0
+wall=4.846 peakKiB=2839816 exit=0
+'RectangularH3.External.G29.rows74_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.rows74_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29Singleton74Allowed
+
+G29LiteralCoordinateSurj SHA-256 4b004ea4f56abb60a7c1e01ac146605e2bb5542e6eb78066ee58b0e213df2e2b
+wall=5.280 peakKiB=1774664 exit=0
+wall=2.873 peakKiB=1512716 exit=0
+'RectangularH3.Packet.surjective_of_literal_coordinate_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29LiteralCoordinateSurj
+
+G29Singleton74Recipe SHA-256 5ac2eb924caab8a29972a9f2b2b363d5c6fb7a0bbc4a608968a34894410269ea
+wall=5.484 peakKiB=3041864 exit=0
+wall=3.120 peakKiB=2637524 exit=0
+'RectangularH3.External.G29.block74_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.block74_legal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29Singleton74Recipe
+
+ProjectiveActualNormalizedArc143 SHA-256 1ccc351980648a5befbe4b00fa7021cb0ba750171ab19e9442165380600a6ba8
+wall=4.999 peakKiB=2867008 exit=0
+wall=3.254 peakKiB=2500312 exit=0
+'RectangularH3.Projective.actual_outer_normalized_arc143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Projective.actual_outer_normalized_jet143' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ProjectiveActualNormalizedArc143
+
+G29DirectBand0A0M8W1103 SHA-256 8f1705d38bb5d38c24fdec2a301b44f09ca357d79dd4a557dd4b587c1f2a05f2
+wall=2.694 peakKiB=3118624 exit=0
+wall=3.410 peakKiB=2707520 exit=0
+'RectangularH3.External.G29.directBand0A0M8W1103' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29DirectBand0A0M8W1103
+
+ThirdNegativeAuditA10To13 SHA-256 14394b288e25db0ef6cb57067c6d3aad23c1ba0c3a2537f97a9ea8a8d6ee7e93
+wall=3.874 peakKiB=1418036 exit=0
+wall=4.894 peakKiB=1294828 exit=0
+'RectangularH3.ThirdNegativeArithmetic.auditedRows10To13' depends on axioms: [propext]
+replaying ThirdNegativeAuditA10To13
+
+CenteredPaired158Selection SHA-256 66cef5934495713953e1a6ac39c55c3790dfcebfcab7cb929c7e07fda247ad5a
+wall=5.590 peakKiB=3315976 exit=0
+wall=5.868 peakKiB=2755216 exit=0
+'RectangularH3.Centered.FloorRoster.NewBand158.exactGrid_25_76_158_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CenteredPaired158Selection
