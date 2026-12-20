@@ -1,0 +1,65 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "HigherScalarBoundary",
+    "source": "14de2251f66635bb86cbd667875d72b031e506560b1984cd5b6e791cba984358",
+    "inputs": {},
+    "recipe": "3755c138dc5941fdb7cc19b0606d6039c6bdbcf744239d5d81a64ef1c40ee7ab",
+    "decls": [
+      "RectangularH3.HigherScalarBoundary.one_large_contact",
+      "RectangularH3.HigherScalarBoundary.one_actual_U_lt_one",
+      "RectangularH3.HigherScalarBoundary.nine_lower",
+      "RectangularH3.HigherScalarBoundary.nine_large_contact",
+      "RectangularH3.HigherScalarBoundary.nine_threshold_from_U"
+    ],
+    "position": "HIGHER:corrected-scalar-boundaries",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "HigherScalarBoundary.olean",
+      "HigherScalarBoundary.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.438
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.431
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "HigherScalarBoundary"
+    ],
+    "exit": 0,
+    "seconds": 2.536
+  },
+  "sha256": {
+    "AxiomAudit.lean": "b3ac05648b52a069c4717eab97ba51b4a441a98f8ec7e773eb8270830f6f9ae6",
+    "HigherScalarBoundary.lean": "14de2251f66635bb86cbd667875d72b031e506560b1984cd5b6e791cba984358",
+    "HigherScalarBoundary.olean": "3021c467aeed40e24d6423e255a3fe77e6716b1a3d0369420cb05bc8657196dd",
+    "axioms.log": "fd8320f70496ebc0d8b592bd8bafeb0496dbeb13e6fb79e8013191e8fb1642a7",
+    "kernel.log": "691db292d67e7abc273997b347f77906ae5a90393977806db0276c55c6f01ae0",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "3755c138dc5941fdb7cc19b0606d6039c6bdbcf744239d5d81a64ef1c40ee7ab",
+    "strict.log": "fd8320f70496ebc0d8b592bd8bafeb0496dbeb13e6fb79e8013191e8fb1642a7"
+  }
+}
