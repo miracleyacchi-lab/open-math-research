@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "ThirdAllocA24B0Residual0",
+    "source": "b066dd34c0ae40941c4ff363d4516545576948b9e0a03b4efeee119e07a8652a",
+    "inputs": {
+      "ThirdNumericAllocationPilotNext.lean": "0f1efc6a2b8e7b84a0b38f8f84d1c8ec19f75bc8533607201d3c9421555d6651",
+      "ThirdNumericAllocationPilotNext.olean": "1296ee5770f09af935e5cb0ac647a1ec5b10963363c97d6d8c34686a090e1719"
+    },
+    "recipe": "a02d78be9eb10e3e9a40a5a0b8f9ccffb92559f0d514c311119a7e13dd9c9a76",
+    "decls": [
+      "RectangularH3.EarlyTransport46.allocationsA24B0Residual0_checked"
+    ],
+    "position": "ThirdAllocA24B0Residual0:71",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "ThirdAllocA24B0Residual0.olean",
+      "ThirdAllocA24B0Residual0.lean"
+    ],
+    "exit": 0,
+    "seconds": 8.607
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.168
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "ThirdAllocA24B0Residual0"
+    ],
+    "exit": 0,
+    "seconds": 9.654
+  },
+  "sha256": {
+    "AxiomAudit.lean": "029d0dc297ee39190e3ef773b5fe05f4e835c2bb8fbae45f84e1a964f6f7ee80",
+    "ThirdAllocA24B0Residual0.lean": "b066dd34c0ae40941c4ff363d4516545576948b9e0a03b4efeee119e07a8652a",
+    "ThirdAllocA24B0Residual0.olean": "f1d076007cbe68e4d07dca4457f869386a5e45d191e2bb6de86e02b2461e5be7",
+    "axioms.log": "3f97d435c3e95f35840551a6d11fcea8a30fdd8f955542f09dd2d2ee8572614b",
+    "inputs/ThirdNumericAllocationPilotNext.lean": "0f1efc6a2b8e7b84a0b38f8f84d1c8ec19f75bc8533607201d3c9421555d6651",
+    "inputs/ThirdNumericAllocationPilotNext.olean": "1296ee5770f09af935e5cb0ac647a1ec5b10963363c97d6d8c34686a090e1719",
+    "kernel.log": "6090cf90fbfbbbb48f62a4f403dc853f9e977d377d056b97259c0f937e248afc",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "a02d78be9eb10e3e9a40a5a0b8f9ccffb92559f0d514c311119a7e13dd9c9a76",
+    "strict.log": "3f97d435c3e95f35840551a6d11fcea8a30fdd8f955542f09dd2d2ee8572614b"
+  }
+}

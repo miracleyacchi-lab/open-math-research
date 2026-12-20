@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "BandPairKernelCompose",
+    "source": "91e717ac5be238361aaeb1a012bb97eee6f0075df7607cfb15378f5e579a6693",
+    "inputs": {
+      "BandPairPilotRow0.olean": "6897f8150d86a863a94db53aefcdaf3f0646686df553161bfe4239c7ffcc6654",
+      "BandPairPilotKernelTables.olean": "57f65278437e09fc9c1f7351e5eab24b5b315bfb25d997fc18126d7074c403c6"
+    },
+    "recipe": "c701f2621c04d25e9d337429fefa0876e368f389ed00b5c1b992990b3ada1c96",
+    "decls": [
+      "RectangularH3.LowDeficit.BAND.pairMatrix_mul_eq_zero_of_receipt"
+    ],
+    "position": "BAND:first:chunked:BandPairKernelCompose",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "BandPairKernelCompose.olean",
+      "BandPairKernelCompose.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.424
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.07
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "BandPairKernelCompose"
+    ],
+    "exit": 0,
+    "seconds": 2.572
+  },
+  "sha256": {
+    "AxiomAudit.lean": "715a9c7a88fc094d73540de7cbf7d90a39f8eb17c059131f6e39851a4be1471f",
+    "BandPairKernelCompose.lean": "91e717ac5be238361aaeb1a012bb97eee6f0075df7607cfb15378f5e579a6693",
+    "BandPairKernelCompose.olean": "88952adfb2840c605c03b9a545b34513020c352d7ceaf89030cd5372b1202559",
+    "axioms.log": "7a70176c9e0cbfe42e3620263f811cc241ceefc293742c9b318757b3b63b3812",
+    "inputs/BandPairPilotKernelTables.olean": "57f65278437e09fc9c1f7351e5eab24b5b315bfb25d997fc18126d7074c403c6",
+    "inputs/BandPairPilotRow0.olean": "6897f8150d86a863a94db53aefcdaf3f0646686df553161bfe4239c7ffcc6654",
+    "kernel.log": "bc21589270aea808f24a294a50a0a715c4af722eaf88ae85151613087ba86d09",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "c701f2621c04d25e9d337429fefa0876e368f389ed00b5c1b992990b3ada1c96",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
