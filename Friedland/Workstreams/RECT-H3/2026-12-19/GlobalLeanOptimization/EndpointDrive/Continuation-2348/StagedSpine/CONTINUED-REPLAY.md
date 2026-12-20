@@ -1,0 +1,3 @@
+# Stronger fixed-P simultaneous Schubert point
+
+The split sources for 5760 (section guard and all original H-variable batches) and 94726 (numerator descent to fixed P plus the genuine full eigenbasis) passed guarded strict Lean 4.33.1 as combined stdin (raw exit 0; standard axioms only). Independent native import and kernel replay of these three split sources remain to do. The stronger condition is Δ=det(Z(x)E), not merely an existential nonzero scalar. Q is evaluated on the same x as the sections; no assumption is made that Q is nonzero at a center. Full regional formula (4), raw scalar extension, and LOWDEFICIT endpoint are not claimed.
