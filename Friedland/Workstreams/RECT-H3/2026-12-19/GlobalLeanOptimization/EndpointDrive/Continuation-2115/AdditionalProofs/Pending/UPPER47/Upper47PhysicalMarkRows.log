@@ -1,0 +1,36 @@
+/workspace/scratch/2ad3bf610b58/h3-upper47-marked42-audit/src/Upper47PhysicalMarkRows.lean:79:73: error: Application type mismatch: The argument
+  he
+has type
+  relabelCellRow L ρ k x = relabelCellRow L ρ k y
+but is expected to have type
+  x = y
+in the application
+  congrArg Prod.snd he
+/workspace/scratch/2ad3bf610b58/h3-upper47-marked42-audit/src/Upper47PhysicalMarkRows.lean:82:104: error: unsolved goals
+G : Type u_1
+L : MarkedLayout G
+g h : G
+ρ : Equiv.Perm (Fin L.a)
+k : G
+i : Cell L k
+hall : (relabelLayoutRows L ρ).mark k = some (relabelCellRow L ρ k i) ↔ L.mark k = some i
+⊢ (if L.mark k = some i then 1 else 0) = if (relabelLayoutRows L ρ).mark k = some (relabelCellRow L ρ k i) then 1 else 0
+/workspace/scratch/2ad3bf610b58/h3-upper47-marked42-audit/src/Upper47PhysicalMarkRows.lean:93:29: error: This simp argument is unused:
+  hall
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [markPolynomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.External.Upper47.physical_two_mark_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.External.Upper47.relabel_rawR_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.Upper47.relabel_rawD_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.Upper47.relabel_rawPrivate_eval_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.External.Upper47.relabel_markPolynomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
