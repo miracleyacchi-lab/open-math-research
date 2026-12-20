@@ -1,0 +1,1 @@
+37003 guarded combined strict raw exit 0, standard axioms. Original Eq.(5)/(6) simultaneous script supplies exact local hCore/hLift and physical scalar-extended projected tangent annihilator equal to the span of the old prescribed K_i graph columns. Only core H_i pencil annotations and joint Eq.(3) evaluation LI remain as inputs, along with actual batch spectral separation.
