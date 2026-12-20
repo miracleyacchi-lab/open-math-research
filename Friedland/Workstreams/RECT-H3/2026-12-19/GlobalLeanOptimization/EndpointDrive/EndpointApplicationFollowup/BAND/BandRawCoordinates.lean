@@ -61,6 +61,8 @@ def EndpointInput.coordZ (x : EndpointInput) (t : Fin x.r) (i : Fin x.c) : ZMod 
 /-- First archived literal BAND request; no rank claim. -/
 def pilot1395 : EndpointInput := ⟨13,13,95,34,1,0,32,950⟩
 
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 10000000 in
 theorem pilot1395_geometry_input :
     pilot1395.r = 135 ∧ pilot1395.windowCount = 40 ∧
     pilot1395.bandWeight 0 0 = 673 ∧

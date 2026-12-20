@@ -31,7 +31,7 @@ theorem grid_of_allocReceipt_next {a b r : ℕ} {arr : List (ℕ × ℕ × ℕ)}
         dsimp only [Q,allocQtyNext,A]
         apply Finset.sum_congr rfl
         intro i _
-        rw [show (d i=j) ↔ allocClassNext a b r i=j.val from Fin.ext_iff]
+        simp only [show (d i=j) ↔ allocClassNext a b r i=j.val from Fin.ext_iff]
   have hs (i g : Fin a) : A i g=0 ∨ (d i).val+1≤A i g := by
     by_cases hz : A i g=0
     · exact .inl hz
