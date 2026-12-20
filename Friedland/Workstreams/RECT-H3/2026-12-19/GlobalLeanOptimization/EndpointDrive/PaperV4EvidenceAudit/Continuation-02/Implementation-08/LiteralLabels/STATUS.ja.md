@@ -1,0 +1,1 @@
+実ロスターのラベル、残余商、速度と共通余因子を同一物理空間で確認する作業。以下は独立検証状態 {"SixOneActualRosterLabels":true,"SixOneActualRemovedLabels":false,"SixOneLiteralReceiverRing":false,"SixOneActualWidthResidue":true,"SixOneLiteralWidthFromDeficit":false}。局所受信先の小行列式を同一のraw環で供給し、実列の全部を一斉に全射にする共通標点が残る。SIX_ONEの無条件GridSpan・PaperRows.firstAxes未完。第三ギャップ算術 159/160（実幾何は別）。BAND実係数 116/135、G29原証跡 384/1041・34/38固定。公式提出なし。
