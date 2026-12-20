@@ -1,0 +1,1 @@
+96251 strict combined exit 0, standard axioms. Same literal M = range selectedTerm and actual P_i/J_i; hCommon and hArc are explicit. Original selected M-annihilator is lifted to original radial-annihilator-valued perturbation preserving all tests. No independent K claimed.
