@@ -1,0 +1,33 @@
+G29FullPairTransport1011 sha256=f2f337b62e9012190d4a1ceb22c41bff22479fa8e0d450894e5cd72f65d56430
+wall=2.743 peakKiB=3012796 exit=0
+wall=3.544 peakKiB=2597572 exit=0
+'RectangularH3.External.G29.FullPair1011.movedRows_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.External.G29.FullPair1011.movedRows_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+G29Mixed89SparseOrder sha256=6f81e28d228388501d8650a52268c0db5e606a967cc73ae180835b22a2f97da9
+wall=5.955 peakKiB=3290328 exit=0
+wall=6.839 peakKiB=2830948 exit=0
+'RectangularH3.External.G29.Mixed89.rowOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.Mixed89.colOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+G29FullPairRoles sha256=a04e50abd1147831c6a730b24230f940544ae81e20005db6b98a662fc1f0973d
+wall=4.772 peakKiB=3345916 exit=0
+wall=5.666 peakKiB=2923224 exit=0
+'RectangularH3.External.G29.FullPairRoles.prefix_unique' depends on axioms: [propext]
+'RectangularH3.External.G29.FullPairRoles.allRoles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+G29RawRoleRelabel sha256=2a9fb5bc9f7502705fff26b19abfdf8536b6b23d0542766d9a7f0fbe8705bcb8
+wall=2.632 peakKiB=3008600 exit=0
+wall=3.455 peakKiB=2591836 exit=0
+'RectangularH3.Packet.wideBlock_surj_by_point_roles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+CenteredPaired172Selection sha256=2c1bfd317e14b629e0a1bd2a7d2065102dba14ddaf17d683109d40d5198e785c
+wall=6.091 peakKiB=3321132 exit=0
+wall=6.372 peakKiB=2718184 exit=0
+'RectangularH3.Centered.FloorRoster.NewBand172.exactGrid_25_76_172_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Remaining: instantiate the checked full-pair transport with the role decoder and demonstrate the literal recipe third-axis support and legality for all 32 actual pairs. The transport already proves full rank for any such relabeling, not membership of each relabeled row in its intended legal recipe. For mixed the inverse lookup and reduced tape pass; physical readback and owned arms are still pending. CENTERED width (25,76): c=157..172 verified, 16 of its 19 paired forms. No submission.
