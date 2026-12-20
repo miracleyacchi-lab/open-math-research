@@ -1,0 +1,2 @@
+import SixOneActualSameRawExteriorFrame
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_same_raw_then_complete_exterior_with_frame

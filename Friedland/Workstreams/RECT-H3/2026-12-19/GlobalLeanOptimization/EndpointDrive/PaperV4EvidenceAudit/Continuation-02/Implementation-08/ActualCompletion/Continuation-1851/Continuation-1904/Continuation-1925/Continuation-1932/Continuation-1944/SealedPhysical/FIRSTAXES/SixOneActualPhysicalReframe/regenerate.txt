@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+B=$1; D=$B/h3-next-physical/FIRSTAXES; R=$B/h3-durable-restart; O=$B/h3-band-rehydrate/obj
+m=SixOneActualPhysicalReframe
+python3 "$R/replay_unit.py" --project "$PWD" --source "$D/$m.lean" --objects "$O" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$D/replay-actual-physical-reframe.sh" --position FIRSTAXES:physical-owner-reframe --input "$O/SixOneRawOwnerReframe.olean" --input "$O/SixOneRawOwnerPairNumerator.olean" --input "$O/SixOneActualAllExteriorNumerator.olean" --decl RectangularH3.FirstAxes.SixOne.actualD1_reframe_physical_raw > "$D/$m.native.log" 2>&1

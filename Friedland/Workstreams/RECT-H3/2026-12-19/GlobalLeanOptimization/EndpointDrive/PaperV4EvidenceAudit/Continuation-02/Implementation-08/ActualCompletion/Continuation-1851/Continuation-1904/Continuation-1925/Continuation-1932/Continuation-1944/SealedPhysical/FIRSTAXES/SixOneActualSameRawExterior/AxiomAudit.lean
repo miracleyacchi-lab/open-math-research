@@ -1,0 +1,2 @@
+import SixOneActualSameRawExterior
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_same_raw_then_complete_exterior

@@ -1,0 +1,2 @@
+import SixOneRawOwnerReframe
+#print axioms RectangularH3.FirstAxes.SixOne.rawOwner_reframe_same_quotient

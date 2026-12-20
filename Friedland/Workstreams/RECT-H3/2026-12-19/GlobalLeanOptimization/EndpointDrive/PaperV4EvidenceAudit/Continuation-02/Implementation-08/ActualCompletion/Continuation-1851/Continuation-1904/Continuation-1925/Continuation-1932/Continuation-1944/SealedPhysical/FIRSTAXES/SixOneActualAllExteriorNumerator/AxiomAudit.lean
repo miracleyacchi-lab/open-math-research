@@ -1,0 +1,2 @@
+import SixOneActualAllExteriorNumerator
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1OtherOrdinaryNumerator_eval

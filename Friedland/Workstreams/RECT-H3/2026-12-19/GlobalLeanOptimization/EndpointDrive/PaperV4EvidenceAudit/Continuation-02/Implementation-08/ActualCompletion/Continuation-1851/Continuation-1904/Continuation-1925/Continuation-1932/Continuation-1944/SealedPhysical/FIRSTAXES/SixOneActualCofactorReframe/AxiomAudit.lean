@@ -1,0 +1,2 @@
+import SixOneActualCofactorReframe
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_reframed_literal_cofactor_scale
