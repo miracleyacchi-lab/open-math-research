@@ -1,0 +1,3 @@
+厳格Lean・独立カーネルの原ログが揃った成果と現行キューを分離。hthird は同じO+Bに対し所有とfull receiverの全生成子を供給する。ただし実ロスターでの非零傾き、二つのfull pivotの全射入力は別。145の接続は条件付き。
+
+未合格または未回収: SixOneActualToGrid、SixOneGlobalEtaReceiver、SixOneActualEtaReadback。全受信先のゼロ極限、同一配置のhR、無条件GridSpanは未確定。BANDの小計1本以上の合格は全成分のA*N=0を意味しない。公式提出なし。
