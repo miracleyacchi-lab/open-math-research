@@ -1,0 +1,27 @@
+G29FullPairRoleRead sha256=90af9b2b9b341082719c036f76a146337f0235241c5a42c5c86f1a5eab4c44a6
+wall=3.770 peakKiB=3179200 exit=0
+wall=3.904 peakKiB=2703164 exit=0
+'RectangularH3.External.G29.FullPairRoles.relabel_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.FullPairRoles.all_owner' depends on axioms: [propext, Quot.sound]
+'RectangularH3.External.G29.FullPairRoles.all_star' depends on axioms: [propext, Quot.sound]
+'RectangularH3.External.G29.FullPairRoles.all_shared' depends on axioms: [propext, Quot.sound]
+'RectangularH3.External.G29.FullPairRoles.read_ordRoleCase' depends on axioms: [propext, Quot.sound]
+replaying G29FullPairRoleRead
+
+G29FullPairRoleEndpoint sha256=6ac5a7adccb1e5a50dbea14d9ff47be767f2b34c4313d94c23b2f2a5fd381eb4
+wall=3.046 peakKiB=3014380 exit=0
+wall=3.314 peakKiB=2595996 exit=0
+'RectangularH3.External.G29.FullPairRoles.all_full_full_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying G29FullPairRoleEndpoint
+
+G29FullPairOriginalRoster sha256=d64547986102fc82993260cef4730874fa2702c913de1c7767cea4468f9eb8a3
+wall=2.626 peakKiB=3019440 exit=0
+wall=3.446 peakKiB=2598752 exit=0
+'RectangularH3.External.G29.FullPairRoles.original_all_full_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying G29FullPairOriginalRoster
+
+original_all_full_full certifies legal supported recipe and literal complex surjectivity for each of the 32 full-full pairs, relative to a single original 516-star third-axis roster. X,Y are existential local witnesses per block; simultaneous global X,Y require the open-set assembly after the remaining blocks. Mixed and all four small-small blocks are not closed by this theorem. Singleton already checked separately. No submission.
