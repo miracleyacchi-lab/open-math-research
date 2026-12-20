@@ -1,0 +1,1 @@
+83509 guarded stdin strict exit 0; standard axioms. Exact same physical local restriction rank equals rank of ((pairDLinear x y).comp U.subtype).dualMap.comp (rawNormal N), matching outside selected roster Vandermonde and common contact pivot.
