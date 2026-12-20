@@ -1,0 +1,1 @@
+21609 strict combined exit 0, standard axioms. Dependencies: SharedSpineActualNormalPencilLinearized and SharedSpineFixedPivotPrescribedJet. Original global maximum and base nonzero pivot supply all bordered minors. Original linearized radial and pair equations imply prescribed polynomial normal jet.
