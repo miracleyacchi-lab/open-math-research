@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+B=$1; W=$B/h3-sixone-eta-overlay; R=$B/h3-durable-restart; T=$B/h3-third-legacy-exact
+export LEAN_PATH="$T/wide-analytic-obj:$T/archive-binary-obj:$W/obj:$B/h3-band-rehydrate/obj:$T/obj:$B/h3-third-geometry-rehydrate/obj:$R/obj:$B/h3-recovery-publish/ThirdGap:$B/h3-g29-rehydrate/obj:$LEAN_PATH"
+m=ThirdFourAllAxisActualNext
+python3 "$R/replay_unit.py" --project "$PWD" --source "$W/src/$m.lean" --objects "$W/obj" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$W/replay-third-four-all-axis-next.sh" --position ThirdGap:all-four-equality-and-axis4 --decl RectangularH3.Backwards107.third_four_short_only_axis4_next --decl RectangularH3.Backwards107.third_gap_axis4_actual_next --decl RectangularH3.Backwards107.third_four_all_axes_actual_next --input "$W/obj/ThirdDirectFourActualGridNext.olean" --input "$T/wide-analytic-obj/FourAllGapThree106.olean" --input "$T/wide-analytic-obj/ThirdFiveDirectGrid103.olean"

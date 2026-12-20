@@ -1,0 +1,4 @@
+import ThirdFourAllAxisActualNext
+#print axioms RectangularH3.Backwards107.third_four_short_only_axis4_next
+#print axioms RectangularH3.Backwards107.third_gap_axis4_actual_next
+#print axioms RectangularH3.Backwards107.third_four_all_axes_actual_next

@@ -1,0 +1,70 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "ThirdFourAllAxisActualNext",
+    "source": "70a7f22112dd25e9e61fbcb7342bffaaebb1dbc2b4ed270701e295259e424745",
+    "inputs": {
+      "ThirdDirectFourActualGridNext.olean": "3be085a8bc73ba94d738acb2f2d1397c9547dd8d5018213f58d468aac626e5ae",
+      "FourAllGapThree106.olean": "aa691368ce7b29df729bba03f3945c0c99a546d1462acaf1ec7f87f4835edd1f",
+      "ThirdFiveDirectGrid103.olean": "d206c26ceed36bc054a4c548e6d424aabf94fcede398d56352207aa98c194a10"
+    },
+    "recipe": "891e14abcaac7ec83885d640528fd0c0d8109c76ab365d273bdaf1f6e23231de",
+    "decls": [
+      "RectangularH3.Backwards107.third_four_short_only_axis4_next",
+      "RectangularH3.Backwards107.third_gap_axis4_actual_next",
+      "RectangularH3.Backwards107.third_four_all_axes_actual_next"
+    ],
+    "position": "ThirdGap:all-four-equality-and-axis4",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "ThirdFourAllAxisActualNext.olean",
+      "ThirdFourAllAxisActualNext.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.824
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.322
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "ThirdFourAllAxisActualNext"
+    ],
+    "exit": 0,
+    "seconds": 3.988
+  },
+  "sha256": {
+    "AxiomAudit.lean": "f1fbfeb7c696a7260adf6e6b86c7a7d965cc2dc3fd94ce4c491c8b9b694a2f1b",
+    "ThirdFourAllAxisActualNext.lean": "70a7f22112dd25e9e61fbcb7342bffaaebb1dbc2b4ed270701e295259e424745",
+    "ThirdFourAllAxisActualNext.olean": "4ce08950bc7ce072d63877db2a12f2ed303a6fd335c32c2d2962fd5578f294d8",
+    "axioms.log": "6de25f28ffc75bc7c1436ba5dc30fba1e114ab9c92fcaa79e31ad0953c1f8c29",
+    "inputs/FourAllGapThree106.olean": "aa691368ce7b29df729bba03f3945c0c99a546d1462acaf1ec7f87f4835edd1f",
+    "inputs/ThirdDirectFourActualGridNext.olean": "3be085a8bc73ba94d738acb2f2d1397c9547dd8d5018213f58d468aac626e5ae",
+    "inputs/ThirdFiveDirectGrid103.olean": "d206c26ceed36bc054a4c548e6d424aabf94fcede398d56352207aa98c194a10",
+    "kernel.log": "6ecadf9748c13689c368cb4575ce810dcb51a4460b1f086342c64c322db64317",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "891e14abcaac7ec83885d640528fd0c0d8109c76ab365d273bdaf1f6e23231de",
+    "strict.log": "6de25f28ffc75bc7c1436ba5dc30fba1e114ab9c92fcaa79e31ad0953c1f8c29"
+  }
+}
