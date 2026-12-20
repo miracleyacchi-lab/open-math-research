@@ -1,0 +1,2 @@
+import SixOneActualACommonCauchy
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1A_common_Cauchy_witness

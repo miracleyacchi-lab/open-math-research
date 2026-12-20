@@ -1,0 +1,2 @@
+import SixOneSourceOnlyKeepMinorOnto
+#print axioms RectangularH3.FirstAxes.SixOne.sourceOnly_keep_minor_and_onto

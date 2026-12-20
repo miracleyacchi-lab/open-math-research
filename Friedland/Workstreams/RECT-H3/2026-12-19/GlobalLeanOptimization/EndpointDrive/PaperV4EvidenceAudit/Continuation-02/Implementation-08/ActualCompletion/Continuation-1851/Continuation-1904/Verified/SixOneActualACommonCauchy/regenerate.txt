@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+B=$1; D=$B/h3-next-physical/FIRSTAXES; R=$B/h3-durable-restart; O=$B/h3-band-rehydrate/obj
+python3 "$R/replay_unit.py" --project "$PWD" --source "$D/SixOneActualACommonCauchy.lean" --objects "$O" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$D/replay-actual-A-cauchy.sh" --position FIRSTAXES:actual-A-cauchy --input "$O/SixOneActualOddResidueRoster.olean" --input "$O/SixOneActualReceiverBudget.olean" --input "$O/SixOneD1CommonMinor.olean" --decl RectangularH3.FirstAxes.SixOne.actualD1A_common_Cauchy_witness > "$D/SixOneActualACommonCauchy.native.log" 2>&1
