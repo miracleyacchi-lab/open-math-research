@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+B=$1; W=$B/h3-g9-third-exact; R=$B/h3-durable-restart
+lake env python3 "$R/replay_unit.py" --project "$PWD" --source "$W/src/ThirdG9LiteralStarBudget.lean" --objects "$W/obj" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$W/replay.sh" --position ThirdGap:G9-literal-shortfall-and-special-allocation  --decl RectangularH3.ThirdG9.shortfall_bounds  --decl RectangularH3.ThirdG9.odd_demand_even_shortfall  --decl RectangularH3.ThirdG9.special_source_star_budget
