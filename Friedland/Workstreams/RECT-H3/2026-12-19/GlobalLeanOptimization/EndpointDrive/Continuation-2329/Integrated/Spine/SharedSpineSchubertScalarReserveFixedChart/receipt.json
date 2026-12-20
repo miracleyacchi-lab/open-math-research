@@ -1,0 +1,64 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineSchubertScalarReserveFixedChart",
+    "source": "25a062f0bef3be3dd149bb7276f3c2791e445c1097ac504b818a3a2290f267ca",
+    "inputs": {
+      "SharedSpineSchubertScalarReserveChart.olean": "69632b1a796f71129c5aa858a0fc9f33504c5a702d119ce1340e8b9841238bb7"
+    },
+    "recipe": "9cfac14928b580b502ee1608ef97170514e6251fef66cc2e51192d2171baa458",
+    "decls": [
+      "RectangularH3.SharedSpine.prescribed_full_normal_fixed_affine_chart"
+    ],
+    "position": "SharedSpine:explicit-full-normal-affine-Q-nonzero",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineSchubertScalarReserveFixedChart.olean",
+      "SharedSpineSchubertScalarReserveFixedChart.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.872
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.531
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineSchubertScalarReserveFixedChart"
+    ],
+    "exit": 0,
+    "seconds": 2.371
+  },
+  "sha256": {
+    "AxiomAudit.lean": "c03e86dfa307ca79b2747a88836909f548e1cb0009ef97f33f169456fdb3942b",
+    "SharedSpineSchubertScalarReserveFixedChart.lean": "25a062f0bef3be3dd149bb7276f3c2791e445c1097ac504b818a3a2290f267ca",
+    "SharedSpineSchubertScalarReserveFixedChart.olean": "a0f7e5bce2c614c514fa5647a7b878fcccd0e81dc2e045e590e60bb0854a8648",
+    "axioms.log": "a13da4b6c52304cbe31995164c0c0eee79c7d3abb2f4a46358109f3fae6621ad",
+    "inputs/SharedSpineSchubertScalarReserveChart.olean": "69632b1a796f71129c5aa858a0fc9f33504c5a702d119ce1340e8b9841238bb7",
+    "kernel.log": "b9511f43558087f67dd061d2bb35375fece0c29eeeeda34934d10440f94fdaa8",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "9cfac14928b580b502ee1608ef97170514e6251fef66cc2e51192d2171baa458",
+    "strict.log": "a13da4b6c52304cbe31995164c0c0eee79c7d3abb2f4a46358109f3fae6621ad"
+  }
+}

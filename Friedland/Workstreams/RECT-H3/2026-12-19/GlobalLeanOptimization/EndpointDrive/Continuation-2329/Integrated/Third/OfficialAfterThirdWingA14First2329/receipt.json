@@ -1,0 +1,69 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialAfterThirdWingA14First2329",
+    "source": "d5d4338991468b11c29c9ff82757040e7b7e56ff7644e1c1444bf91f61567007",
+    "inputs": {
+      "OfficialAfterThirdWingG9Pure2305.olean": "e27c1657a43e582b0125d7e76f11ad66dd8afbdf3f2bed99f74419f0d0b087f1",
+      "ThirdWingThinA14Part00.olean": "b96d4a2ca9c1236c84658cb3de2d967607be27ac586532d50c128ffd0a7491a7",
+      "ThirdWingThinA14Part01.olean": "35dfe4611d947cf0aead66f98e74f07f53a54119156038d6b1b773f5dd3fa454"
+    },
+    "recipe": "924a94d7e9e35684e22dabf283431302227e7aaceaf8052c3131343b164ca003",
+    "decls": [
+      "RectangularH3.Backwards107.valid_third_wing_a14_first_2329",
+      "RectangularH3.Backwards107.official_after_third_wing_a14_first_ends_2329"
+    ],
+    "position": "ThirdGap:wing-A14-contiguous-52-to-57-root",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialAfterThirdWingA14First2329.olean",
+      "OfficialAfterThirdWingA14First2329.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.074
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.422
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialAfterThirdWingA14First2329"
+    ],
+    "exit": 0,
+    "seconds": 3.278
+  },
+  "sha256": {
+    "AxiomAudit.lean": "25c28e1ec472f0906fe68fb77bf8149a41b302866d0d7146b7d23aa156e65b9c",
+    "OfficialAfterThirdWingA14First2329.lean": "d5d4338991468b11c29c9ff82757040e7b7e56ff7644e1c1444bf91f61567007",
+    "OfficialAfterThirdWingA14First2329.olean": "e0624402f2e056de5dd293d864a5501ec4ecbe74924a057da1b54a4f3b22030f",
+    "axioms.log": "e75d1d9e136fde74445422f9bcaa89f247226270895e936aa41dc0fb5ac3058d",
+    "inputs/OfficialAfterThirdWingG9Pure2305.olean": "e27c1657a43e582b0125d7e76f11ad66dd8afbdf3f2bed99f74419f0d0b087f1",
+    "inputs/ThirdWingThinA14Part00.olean": "b96d4a2ca9c1236c84658cb3de2d967607be27ac586532d50c128ffd0a7491a7",
+    "inputs/ThirdWingThinA14Part01.olean": "35dfe4611d947cf0aead66f98e74f07f53a54119156038d6b1b773f5dd3fa454",
+    "kernel.log": "9baac5e17a86f90f9c2f6172801831c667ac39b6a86183f273c8b8d9d929115c",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "924a94d7e9e35684e22dabf283431302227e7aaceaf8052c3131343b164ca003",
+    "strict.log": "e75d1d9e136fde74445422f9bcaa89f247226270895e936aa41dc0fb5ac3058d"
+  }
+}
