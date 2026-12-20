@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+B=$1; D=$B/h3-next-physical/FIRSTAXES; R=$B/h3-durable-restart; O=$B/h3-band-rehydrate/obj
+for spec in "SixOneLiteralDeficitReadback literal_six_one_deficit_floor Target SixOneDeficitNat" "SixOneLiteralWidthFromDeficit literal_six_one_widths SixOneLiteralDeficitReadback SixOneActualWidthResidue"; do
+  read -r module decl dep1 dep2 <<< "$spec"
+  python3 "$R/replay_unit.py" --project "$PWD" --source "$D/$module.lean" --objects "$O" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$D/replay-literal-deficit.sh" --position "FIRSTAXES:literal-width-split:$module" --input "$O/$dep1.olean" --input "$O/$dep2.olean" --decl "RectangularH3.FirstAxes.SixOne.$decl" > "$D/$module.split.log" 2>&1
+done

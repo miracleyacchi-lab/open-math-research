@@ -1,0 +1,3 @@
+import ThirdHistoricalNegative387Next
+#print axioms RectangularH3.EarlyTransport46.historical_negative_the_four_wing_keys_next
+#print axioms RectangularH3.EarlyTransport46.historical_negative_387_of_old_and_four_next

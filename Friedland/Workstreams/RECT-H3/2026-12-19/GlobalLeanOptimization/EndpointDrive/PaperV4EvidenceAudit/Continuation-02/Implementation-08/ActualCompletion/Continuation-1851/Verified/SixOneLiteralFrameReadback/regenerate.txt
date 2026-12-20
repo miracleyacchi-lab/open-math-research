@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -eu
+B=$1; D=$B/h3-next-physical/FIRSTAXES; R=$B/h3-durable-restart; O=$B/h3-band-rehydrate/obj
+args=()
+for n in literalMiddleNumerator_readback literalThirdNumerator_readback literalOrdinaryNumerator_readback; do args+=(--decl "RectangularH3.FirstAxes.SixOne.$n"); done
+python3 "$R/replay_unit.py" --project "$PWD" --source "$D/SixOneLiteralFrameReadback.lean" --objects "$O" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$D/replay-literal-frame.sh" --position FIRSTAXES:literal-frame-readback --input "$O/SixOneLiteralReceiverRing.olean" "${args[@]}" > "$D/SixOneLiteralFrameReadback.log" 2>&1

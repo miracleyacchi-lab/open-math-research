@@ -1,0 +1,4 @@
+import SixOneLiteralFrameReadback
+#print axioms RectangularH3.FirstAxes.SixOne.literalMiddleNumerator_readback
+#print axioms RectangularH3.FirstAxes.SixOne.literalThirdNumerator_readback
+#print axioms RectangularH3.FirstAxes.SixOne.literalOrdinaryNumerator_readback

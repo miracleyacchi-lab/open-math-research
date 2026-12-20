@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "ThirdHistoricalNegative387Next",
+    "source": "2c167a5deb5abf3a6fd0d6c85a787d24f755b4f72f3eaf033cc5af3ed422cb13",
+    "inputs": {
+      "ThirdFiniteAllocationGridResidualNext.olean": "6233b81d58db7bbb3da119b4913fa3707f34cc0b2ef4abe32152d7fc27859fa8",
+      "ThirdFiniteOverlapRecovered.olean": "7c5913b81bcbe97f74c6aef89cd4edab1c1e2182902de37e68aafff45023cfe8"
+    },
+    "recipe": "ede82b300d93a1e429ceda42433678bd1a08b877fac81e9a4f531f69cc4d7d0f",
+    "decls": [
+      "RectangularH3.EarlyTransport46.historical_negative_the_four_wing_keys_next",
+      "RectangularH3.EarlyTransport46.historical_negative_387_of_old_and_four_next"
+    ],
+    "position": "ThirdGap:conditional-historical387",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "ThirdHistoricalNegative387Next.olean",
+      "ThirdHistoricalNegative387Next.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.677
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.38
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "ThirdHistoricalNegative387Next"
+    ],
+    "exit": 0,
+    "seconds": 3.533
+  },
+  "sha256": {
+    "AxiomAudit.lean": "631d93cdf2ae0f1c42cd01473abc58d2aa45789ceb7caabea51f106e214dc88a",
+    "ThirdHistoricalNegative387Next.lean": "2c167a5deb5abf3a6fd0d6c85a787d24f755b4f72f3eaf033cc5af3ed422cb13",
+    "ThirdHistoricalNegative387Next.olean": "6300019bfb061bb6deeab35d96facec044b8c092cfeb224b77a8aa716f6c9900",
+    "axioms.log": "428cfdac86609ca8c41e53102cfb680c86697100f28c447195af3c9d64a1f329",
+    "inputs/ThirdFiniteAllocationGridResidualNext.olean": "6233b81d58db7bbb3da119b4913fa3707f34cc0b2ef4abe32152d7fc27859fa8",
+    "inputs/ThirdFiniteOverlapRecovered.olean": "7c5913b81bcbe97f74c6aef89cd4edab1c1e2182902de37e68aafff45023cfe8",
+    "kernel.log": "f731eb154ddc6779220d23957aedacd6b28ea0ba442db4427b7fa2eb9181f338",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "ede82b300d93a1e429ceda42433678bd1a08b877fac81e9a4f531f69cc4d7d0f",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

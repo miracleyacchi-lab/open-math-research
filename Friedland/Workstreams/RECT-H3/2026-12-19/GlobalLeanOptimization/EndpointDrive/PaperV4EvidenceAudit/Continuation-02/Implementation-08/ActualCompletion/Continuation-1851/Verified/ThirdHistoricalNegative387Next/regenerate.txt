@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -eu
+B=$1; R=$B/h3-durable-restart; C=$B/h3-third-geometry-rehydrate; D=$R/ThirdGap160
+export LEAN_PATH="$C/obj:$R/obj:$B/h3-recovery-publish/ThirdGap:$B/h3-g29-rehydrate/obj:$B/h3-band-rehydrate/obj:$LEAN_PATH"
+ns=RectangularH3.EarlyTransport46
+python3 "$R/replay_unit.py" --project "$PWD" --source "$D/ThirdHistoricalNegative387Next.lean" --objects "$C/obj" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$D/replay-historical387.sh" --position ThirdGap:conditional-historical387 --input "$C/obj/ThirdFiniteAllocationGridResidualNext.olean" --input "$B/h3-recovery-publish/ThirdGap/ThirdFiniteOverlapRecovered.olean" --decl "$ns.historical_negative_the_four_wing_keys_next" --decl "$ns.historical_negative_387_of_old_and_four_next"

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+B=$1; D=$B/h3-next-physical/FIRSTAXES; R=$B/h3-durable-restart; O=$B/h3-band-rehydrate/obj
+for spec in "SixOneActualOwnerIndex SixOneActualRemovedLabels actualD1Owner_card actualD1OwnerMarkPos_ne_row actualD1OwnerNeighbor_pos_ne" "SixOnePhysicalMinorRaw SixOneRawEvenWeights physicalMinor_to_common_raw"; do
+ read -ra a <<<"$spec"; m=${a[0]}; args=(); for d in "${a[@]:2}"; do args+=(--decl "RectangularH3.FirstAxes.SixOne.$d"); done
+ python3 "$R/replay_unit.py" --project "$PWD" --source "$D/$m.lean" --objects "$O" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$D/replay-owner-minor-raw.sh" --position "FIRSTAXES:physical-owner-minor:$m" --input "$O/${a[1]}.olean" "${args[@]}" > "$D/$m.native.log" 2>&1
+done

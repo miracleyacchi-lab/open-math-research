@@ -1,0 +1,4 @@
+import SixOneActualOwnerIndex
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1Owner_card
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1OwnerMarkPos_ne_row
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1OwnerNeighbor_pos_ne
