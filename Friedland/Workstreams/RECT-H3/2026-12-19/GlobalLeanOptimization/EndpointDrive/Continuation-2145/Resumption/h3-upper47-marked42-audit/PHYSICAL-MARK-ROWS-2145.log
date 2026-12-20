@@ -1,0 +1,24 @@
+/workspace/scratch/2ad3bf610b58/h3-upper47-marked42-audit/src/Upper47PhysicalMarkRows.lean:80:61: error: Type mismatch
+  this
+has type
+  relabelCellRow L ρ k x = relabelCellRow L ρ k y
+but is expected to have type
+  x = y
+/workspace/scratch/2ad3bf610b58/h3-upper47-marked42-audit/src/Upper47PhysicalMarkRows.lean:97:41: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/workspace/scratch/2ad3bf610b58/h3-upper47-marked42-audit/src/Upper47PhysicalMarkRows.lean:98:55: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RectangularH3.External.Upper47.physical_two_mark_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.External.Upper47.relabel_rawR_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.Upper47.relabel_rawD_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.Upper47.relabel_rawPrivate_eval_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.External.Upper47.relabel_markPolynomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
