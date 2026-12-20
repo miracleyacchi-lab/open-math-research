@@ -1,0 +1,8 @@
+## Third gap
+The direct-Four branch c=a+b+1, 6<=a, 17<=b, expected=ceil(a*(2b+3)/4) is independently certified both as a regional witness and as a new official residual equivalence. The old wide non-four proof is retained. The equality remainder at a>=4 is a=4 or a=5 or b<=16; general G9 and actual historical Archive witnesses remain separate. In that gap the old Archive's short rows are inapplicable because c=L+3, and its early wing threshold c<=L+4 is automatic on the wing. These classifications alone do not furnish radial witnesses. Narrow restorations have a separate exact replay order.
+
+## Core
+SHARED_SPINE literal pencil, common row-space avoidance, direct gluing and centered fixed-P chart are supported by local checks; do not infer Schubert realization or unconditional (4). Some additional staged modules are labeled by their raw logs, not independently checked by mere inclusion. FIVECORE exact quotient/row channels now have all ten original physical cases, plus original cotangent criterion, pivot evaluation and local readback. General dominant map has not been asserted. POLES reserve radial rank and exact complex quotient kernel are independently checked; augmented and reserve-batch geometry, hit and regional coverage remain.
+
+## Branch audit
+The previously communicated link at SHA cb5601e961d9854e66eafd0e541ed4c67a9862ab. REST compare from that full SHA to prepass head b608121a7ce45665060983639b02fe20ddab686d returned ahead=2, behind=0. Readbacks confirmed the ThirdWide sealed receipt, last FIVECORE accepted proof, and first-batch positioning kernel receipt at the prepass head. Changes here are additive on research/rect-h3-global-lean-plan-20261219. No official submission.

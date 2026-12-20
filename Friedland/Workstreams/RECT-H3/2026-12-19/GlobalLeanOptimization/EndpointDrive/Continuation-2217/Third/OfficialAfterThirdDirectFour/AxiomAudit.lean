@@ -1,0 +1,3 @@
+import OfficialAfterThirdDirectFour
+#print axioms RectangularH3.Backwards107.official_after_third_wide_and_direct_four_ends
+#print axioms RectangularH3.Backwards107.thirdDirectFourHit_valid

@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialAfterThirdDirectFour",
+    "source": "d16f5aa01edccd118b491253044ee4c594216f78ee89e142d6372e6d11aa2ab2",
+    "inputs": {
+      "OfficialAfterThirdWideNonFour.olean": "146853bf3d3a2decc4c88f8f883cbe5f1575dc1f0e1903ca0fe44ffc90f69728",
+      "ThirdDirectFourActualGridNext.olean": "3be085a8bc73ba94d738acb2f2d1397c9547dd8d5018213f58d468aac626e5ae"
+    },
+    "recipe": "86fe62507d0828cc06e1fd9d3bb74707196f80778f8f970c9cf75862c025b64e",
+    "decls": [
+      "RectangularH3.Backwards107.official_after_third_wide_and_direct_four_ends",
+      "RectangularH3.Backwards107.thirdDirectFourHit_valid"
+    ],
+    "position": "ThirdGap:official-scope-after-wide-and-four",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialAfterThirdDirectFour.olean",
+      "OfficialAfterThirdDirectFour.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.978
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.676
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialAfterThirdDirectFour"
+    ],
+    "exit": 0,
+    "seconds": 4.233
+  },
+  "sha256": {
+    "AxiomAudit.lean": "fd4f73892cdb96670c18faa18dd2c6dbe2f9f7b3b965327d589aa82b0658f05c",
+    "OfficialAfterThirdDirectFour.lean": "d16f5aa01edccd118b491253044ee4c594216f78ee89e142d6372e6d11aa2ab2",
+    "OfficialAfterThirdDirectFour.olean": "327031e7283daf82d4edb1b2bd7c762975e4bead2e12bdc5636e6bb1ca6228c0",
+    "axioms.log": "c450028988393f6101cd42207fff3f84d241e61feaece6942669b7861b36890b",
+    "inputs/OfficialAfterThirdWideNonFour.olean": "146853bf3d3a2decc4c88f8f883cbe5f1575dc1f0e1903ca0fe44ffc90f69728",
+    "inputs/ThirdDirectFourActualGridNext.olean": "3be085a8bc73ba94d738acb2f2d1397c9547dd8d5018213f58d468aac626e5ae",
+    "kernel.log": "878ad6fdb1b7957e13f04191ec2789c7cc7f3ea200e2a53007fe7f803560d1c3",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "86fe62507d0828cc06e1fd9d3bb74707196f80778f8f970c9cf75862c025b64e",
+    "strict.log": "d9e3105f2551bc3a64c652717efbcb5a68e4e7a72e4130cd369a1fa165e923cd"
+  }
+}
