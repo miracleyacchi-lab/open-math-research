@@ -1,0 +1,1 @@
+G29左受信列の原証跡 144/1041 。固定G29の34/38ブロックと別。固定第4版・統合稿は変更なし。公式提出なし。SIX_ONEの新規独立検証: {"SixOneOnesJointSpecialization":false,"SixOneParityFullPivot":false,"SixOneActualRawPivotGrid":false,"SixOneActualViaEta":false}。
