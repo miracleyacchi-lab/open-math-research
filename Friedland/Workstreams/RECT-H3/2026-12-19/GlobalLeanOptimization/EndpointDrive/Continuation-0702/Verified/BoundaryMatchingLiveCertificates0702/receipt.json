@@ -1,0 +1,68 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "BoundaryMatchingLiveCertificates0702",
+    "source": "47b5a34446e5d754fe796f9244cdfb6999a52e38d2960c9ebc3b278a8c302776",
+    "inputs": {
+      "OfficialAfterAllBoundaryMatching0702.olean": "403e8074f42744cf6525e4eb417835f7399409d321ec2ff7b5458eb30ee315af",
+      "G29ResidualAfterPencilSpare0702.olean": "5248b8962e2e8b6440e08320eaf76ce2d9dacc7e0e6989c712ca104373882461"
+    },
+    "recipe": "99b378139d18cbfe190c4362f926b15c9b64b9fea54864261dc30f4e6b1e1e62",
+    "decls": [
+      "RectangularH3.Backwards107.g29_not_boundary_matching_0702",
+      "RectangularH3.Backwards107.band_window0_not_boundary_matching_0702",
+      "RectangularH3.Backwards107.g29_still_required_after_boundary_matching_0702"
+    ],
+    "position": "Official:all-boundary-matching",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "BoundaryMatchingLiveCertificates0702.olean",
+      "BoundaryMatchingLiveCertificates0702.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.922
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.171
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "BoundaryMatchingLiveCertificates0702"
+    ],
+    "exit": 0,
+    "seconds": 3.274
+  },
+  "sha256": {
+    "AxiomAudit.lean": "343a52efaeb08ed34dbd7b43092b84e558dabb799e7ed4f4845e4b35a898569a",
+    "BoundaryMatchingLiveCertificates0702.lean": "47b5a34446e5d754fe796f9244cdfb6999a52e38d2960c9ebc3b278a8c302776",
+    "BoundaryMatchingLiveCertificates0702.olean": "3f51b3adb33553bd2b80f06ec2e769893a57f7b0cb8de2709e38a6deb6897e42",
+    "axioms.log": "0a2c74f87d3fa9464c9d951cc41d34ce345610341d37213a8b3740ef71c7fc08",
+    "inputs/G29ResidualAfterPencilSpare0702.olean": "5248b8962e2e8b6440e08320eaf76ce2d9dacc7e0e6989c712ca104373882461",
+    "inputs/OfficialAfterAllBoundaryMatching0702.olean": "403e8074f42744cf6525e4eb417835f7399409d321ec2ff7b5458eb30ee315af",
+    "kernel.log": "4ae4052d1bf085cdce4e8fb3c2f65bdeeafdf3355edf989bc90cedfa5c73bedc",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "99b378139d18cbfe190c4362f926b15c9b64b9fea54864261dc30f4e6b1e1e62",
+    "strict.log": "0a2c74f87d3fa9464c9d951cc41d34ce345610341d37213a8b3740ef71c7fc08"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialAfterAllBoundaryMatching0702",
+    "source": "f628754fad4521a10a38f089ece40e4de4b5e10e9154ced850a219dafcdccd27",
+    "inputs": {
+      "OfficialAfterAllPencilSpare0243.olean": "5d8cbebe49b8d7776819ac4973c28d2a9a54f6ef0104270dde1599fa4bd1185f"
+    },
+    "recipe": "32c88144bcf5b7f042534d14e1eae28c18bd7ca1a055bcf911e7861809a744f3",
+    "decls": [
+      "RectangularH3.Backwards107.all_boundary_matching_valid_0702",
+      "RectangularH3.Backwards107.official_after_all_boundary_matching_ends_0702",
+      "RectangularH3.Backwards107.matching_13_14_35_in_previous_scope_0702",
+      "RectangularH3.Backwards107.matching_13_14_35_grid_0702"
+    ],
+    "position": "Official:all-boundary-matching",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialAfterAllBoundaryMatching0702.olean",
+      "OfficialAfterAllBoundaryMatching0702.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.672
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.473
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialAfterAllBoundaryMatching0702"
+    ],
+    "exit": 0,
+    "seconds": 3.126
+  },
+  "sha256": {
+    "AxiomAudit.lean": "cb553a1a55f46e2e2d37744a11f59f4a8f885c099fa478db00c3beda9840bbc0",
+    "OfficialAfterAllBoundaryMatching0702.lean": "f628754fad4521a10a38f089ece40e4de4b5e10e9154ced850a219dafcdccd27",
+    "OfficialAfterAllBoundaryMatching0702.olean": "403e8074f42744cf6525e4eb417835f7399409d321ec2ff7b5458eb30ee315af",
+    "axioms.log": "1022f2d0c25ebd20fd5b0051f28d538c2f9a03fd24f7dceaba627fb58958d8b8",
+    "inputs/OfficialAfterAllPencilSpare0243.olean": "5d8cbebe49b8d7776819ac4973c28d2a9a54f6ef0104270dde1599fa4bd1185f",
+    "kernel.log": "bfab4be9776ed3cf1f9a1b09a40bcb3d95aab785028258d9d739ac64a010dc23",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "32c88144bcf5b7f042534d14e1eae28c18bd7ca1a055bcf911e7861809a744f3",
+    "strict.log": "1022f2d0c25ebd20fd5b0051f28d538c2f9a03fd24f7dceaba627fb58958d8b8"
+  }
+}

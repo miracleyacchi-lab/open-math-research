@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "G29ResidualAfterPencilSpare0702",
+    "source": "b7a29cf81913827b04473b6eef1d3c6a5b2756e68bf89c8bcfeab4989f7659e6",
+    "inputs": {
+      "OfficialAfterAllPencilSpare0243.olean": "5d8cbebe49b8d7776819ac4973c28d2a9a54f6ef0104270dde1599fa4bd1185f",
+      "G29LatestResidualRelevant0115.olean": "6679aacc23e15d9a50e010caee5afcdcdc8cb23523caf5d4402d15fac427af80"
+    },
+    "recipe": "e88011853648305a94184526b42e6c9bc4875a9af3d97bb3adfbe2651c95b725",
+    "decls": [
+      "RectangularH3.Backwards107.g29_in_scope_after_all_pencil_spare_0702",
+      "RectangularH3.Backwards107.g29_required_by_endpoint_0702"
+    ],
+    "position": "G29:scope:after-all-pencil-spare",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "G29ResidualAfterPencilSpare0702.olean",
+      "G29ResidualAfterPencilSpare0702.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.573
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.473
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "G29ResidualAfterPencilSpare0702"
+    ],
+    "exit": 0,
+    "seconds": 3.076
+  },
+  "sha256": {
+    "AxiomAudit.lean": "a825e00774394a1e62aad9f472de0591ec73beaeffe2effc718280be8d28f814",
+    "G29ResidualAfterPencilSpare0702.lean": "b7a29cf81913827b04473b6eef1d3c6a5b2756e68bf89c8bcfeab4989f7659e6",
+    "G29ResidualAfterPencilSpare0702.olean": "5248b8962e2e8b6440e08320eaf76ce2d9dacc7e0e6989c712ca104373882461",
+    "axioms.log": "495e4e0790fce77ec81d025ade5de7168e1f8c60c460310d1c5ccded7a4943a5",
+    "inputs/G29LatestResidualRelevant0115.olean": "6679aacc23e15d9a50e010caee5afcdcdc8cb23523caf5d4402d15fac427af80",
+    "inputs/OfficialAfterAllPencilSpare0243.olean": "5d8cbebe49b8d7776819ac4973c28d2a9a54f6ef0104270dde1599fa4bd1185f",
+    "kernel.log": "f5a8a63f79d60eaccff287575157253aa2deaa92f858c701da176c1febe5e209",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "e88011853648305a94184526b42e6c9bc4875a9af3d97bb3adfbe2651c95b725",
+    "strict.log": "495e4e0790fce77ec81d025ade5de7168e1f8c60c460310d1c5ccded7a4943a5"
+  }
+}

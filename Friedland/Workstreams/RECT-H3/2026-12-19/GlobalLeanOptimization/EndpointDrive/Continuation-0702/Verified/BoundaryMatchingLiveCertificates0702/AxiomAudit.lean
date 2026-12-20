@@ -1,0 +1,4 @@
+import BoundaryMatchingLiveCertificates0702
+#print axioms RectangularH3.Backwards107.g29_not_boundary_matching_0702
+#print axioms RectangularH3.Backwards107.band_window0_not_boundary_matching_0702
+#print axioms RectangularH3.Backwards107.g29_still_required_after_boundary_matching_0702
