@@ -1,0 +1,2 @@
+import SharedSpineCase3aFixedPAtOriginalMaximum
+#print axioms RectangularH3.SharedSpine.Literal.actual_case3a_fixedP_at_original_normal_maximum

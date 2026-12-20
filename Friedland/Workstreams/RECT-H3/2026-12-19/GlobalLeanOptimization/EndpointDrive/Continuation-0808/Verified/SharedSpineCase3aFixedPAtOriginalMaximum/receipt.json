@@ -1,0 +1,70 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineCase3aFixedPAtOriginalMaximum",
+    "source": "74333f9371cd05bdfd733fc0e462124147dae9f8b9a773b3ad10f164c2a0999c",
+    "inputs": {
+      "SharedSpineCase3aFixedPLiteralGuard.olean": "c63aaed0d58c98b77221cb6c6e36fe2ef7f7c07ce0f1088a5aaad2fd72d03112",
+      "SharedSpineActualSelectedCase3aPoint.olean": "8e0b7cda0d4900358475dfd80fe39ab7c7974e688adaa8c4b4eee72c2b284767",
+      "SharedSpineActualCommonRadicalGuard.olean": "02fa07c27c0ccc8c342f7745fef1ca65af3b96d572174b9456643dc689ea80ff",
+      "SharedSpineActualRadicalCommonDimension.olean": "1a26d832f1fae7465dba8fa8ead0694c5300775f1239792d790acb48659a3e18"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_case3a_fixedP_at_original_normal_maximum"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineCase3aFixedPAtOriginalMaximum.olean",
+      "SharedSpineCase3aFixedPAtOriginalMaximum.lean"
+    ],
+    "exit": 0,
+    "seconds": 5.439
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.275
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineCase3aFixedPAtOriginalMaximum"
+    ],
+    "exit": 0,
+    "seconds": 3.326
+  },
+  "sha256": {
+    "AxiomAudit.lean": "0fb0159df9c86e62fdd16e77b1c2264962c3b9331288810c6aa09f3a7588e809",
+    "SharedSpineCase3aFixedPAtOriginalMaximum.lean": "74333f9371cd05bdfd733fc0e462124147dae9f8b9a773b3ad10f164c2a0999c",
+    "SharedSpineCase3aFixedPAtOriginalMaximum.olean": "65f2d0a3fd73b675d3803fa7ace4345164b69feccd3830139ef38d136b8cd0f5",
+    "axioms.log": "eee3bb34b76cff036fa7e2f0702750015a3df9ee12fa9666a94101b03a0a358f",
+    "inputs/SharedSpineActualCommonRadicalGuard.olean": "02fa07c27c0ccc8c342f7745fef1ca65af3b96d572174b9456643dc689ea80ff",
+    "inputs/SharedSpineActualRadicalCommonDimension.olean": "1a26d832f1fae7465dba8fa8ead0694c5300775f1239792d790acb48659a3e18",
+    "inputs/SharedSpineActualSelectedCase3aPoint.olean": "8e0b7cda0d4900358475dfd80fe39ab7c7974e688adaa8c4b4eee72c2b284767",
+    "inputs/SharedSpineCase3aFixedPLiteralGuard.olean": "c63aaed0d58c98b77221cb6c6e36fe2ef7f7c07ce0f1088a5aaad2fd72d03112",
+    "kernel.log": "83311aaa86cb8abf03ec23c712397175f4311a2e6b94c9866e717055dbc0c01e",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "eee3bb34b76cff036fa7e2f0702750015a3df9ee12fa9666a94101b03a0a358f"
+  }
+}

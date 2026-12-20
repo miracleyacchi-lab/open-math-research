@@ -1,0 +1,329 @@
+SharedSpineCase3aSchubertFromFixedPMaximum.lean:85:15: error: don't know how to synthesize implicit argument `r`
+  @actual_case3a_schubert_at_literal_support a b ?m.777 ?m.778 k (deficit a b c) pN H w 0 (L a b - w) sN Bn (L a b) I
+    inst✝ (fun x => pa) (fun x => pb) (fun x => bU) hEH hps hB
+    (Decidable.byContradiction fun a_1 => actual_case3a_schubert_from_fixedP_maximum._proof_1_6 hEH hps hB hWL hL a_1)
+context:
+inst✝² : IsAlgClosed ℂ
+a b c : ℕ
+hs : Strict a b c
+ha : 7 ≤ a
+hF : L a b + 10 ≤ deficit a b c
+hHalf : 2 * (deficit a b c - b) ≤ b
+q I : Type
+inst✝¹ : Fintype q
+inst✝ : Fintype I
+μ w pN sN Bn H : ℕ
+pa : Fin a
+pb : Fin b
+bU : Basis I ℂ ↥(rawPairZeroChart pa pb)
+P :
+  Matrix (RawIndex a b c) q
+    (MvPolynomial ((Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c) ℂ)
+G₀ : MvPolynomial ((Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c) ℂ
+hG₀ : G₀ ≠ 0
+Nmax :
+  MvPolynomial (((Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c) ⊕ q) ℂ
+hNmax : Nmax ≠ 0
+hMaxAt :
+  ∀ (v : (Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c → ℂ) (u : q → ℂ),
+    (eval v) G₀ ≠ 0 → (eval (Sum.elim v u)) Nmax ≠ 0 → finrank ℂ ↥(rawNormal (P.map ⇑(eval v) *ᵥ u)).range = pN
+hMax :
+  ∀ (x : Fin (expected a b c) → Fin a → ℂ) (y : Fin (expected a b c) → Fin b → ℂ)
+    (z : Fin (expected a b c) → Fin c → ℂ), (originalNormalMatrix x y z).rank ≤ μ
+hGood :
+  ∀ (v : (Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c → ℂ),
+    (eval v) G₀ ≠ 0 →
+      ((originalNormalMvMatrix (fun i j => MvPolynomial.X (Sum.inl (Sum.inl (i, j))))
+                  (fun i j => MvPolynomial.X (Sum.inl (Sum.inr (i, j)))) fun i j => MvPolynomial.X (Sum.inr (i, j))).map
+              ⇑(eval v)).rank =
+          μ ∧
+        (∀ (u : q → ℂ),
+            (originalNormalMvMatrix (fun i j => MvPolynomial.X (Sum.inl (Sum.inl (i, j))))
+                      (fun i j => MvPolynomial.X (Sum.inl (Sum.inr (i, j)))) fun i j =>
+                      MvPolynomial.X (Sum.inr (i, j))).map
+                  ⇑(eval v) *ᵥ
+                P.map ⇑(eval v) *ᵥ u =
+              0) ∧
+          ∀ (N : RawIndex a b c → ℂ),
+            (originalNormalMvMatrix (fun i j => MvPolynomial.X (Sum.inl (Sum.inl (i, j))))
+                        (fun i j => MvPolynomial.X (Sum.inl (Sum.inr (i, j)))) fun i j =>
+                        MvPolynomial.X (Sum.inr (i, j))).map
+                    ⇑(eval v) *ᵥ
+                  N =
+                0 →
+              ∃ u, P.map ⇑(eval v) *ᵥ u = N
+keep : Fin w ↪ Fin (expected a b c)
+outRows : { i // i ∉ Set.range ⇑keep } → Fin w → Vel a b
+hLocal :
+  ∀ (i : Fin (expected a b c)),
+    ∃ v u,
+      (actual_static_support_restriction (P.map ⇑(eval v) *ᵥ u)
+            (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inl (i, j)))))
+            (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inr (i, j))))) fun j => ↑(bU j)).rank =
+        w
+hUpper :
+  ∀ (v : (Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c → ℂ) (u : q → ℂ)
+    (i : Fin (expected a b c)),
+    (eval v) G₀ ≠ 0 →
+      (eval (Sum.elim v u)) Nmax ≠ 0 →
+        (actual_static_support_restriction (P.map ⇑(eval v) *ᵥ u)
+              (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inl (i, j)))))
+              (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inr (i, j))))) fun j => ↑(bU j)).rank ≤
+          w
+hOut :
+  ∀ (i : { i // i ∉ Set.range ⇑keep }),
+    ∃ v u,
+      (of fun h j =>
+            ((rawNormal (P.map ⇑(eval v) *ᵥ u)) fun l => (eval v) (MvPolynomial.X (Sum.inr (keep j, l))))
+              (pairD (fun l => (eval v) (MvPolynomial.X (Sum.inl (Sum.inl (↑i, l))))) (outRows i h).1
+                (fun l => (eval v) (MvPolynomial.X (Sum.inl (Sum.inr (↑i, l))))) (outRows i h).2)).det ≠
+        0
+hEH : deficit a b c = pN + H
+hps : pN = w + sN
+hB : sN + Bn + L a b = deficit a b c
+hWL : w ≤ L a b
+r : ℕ := ⋯
+Z : Type := ⋯
+X : Fin r → Fin a → MvPolynomial Z ℂ := ⋯
+Y : Fin r → Fin b → MvPolynomial Z ℂ := ⋯
+Z₃ : Fin r → Fin c → MvPolynomial Z ℂ := ⋯
+E : ℕ := ⋯
+f : ℕ := ⋯
+d : ℕ := ⋯
+k : ℕ := ⋯
+hab : a ≤ b
+ha₀ : 4 ≤ a
+hL : L a b = a - 1 + (b - 1)
+hd : d = E - b
+w✝ : Fin (halfK b (f + (a - 2)) (a - 2) f) → Option (Fin (a - 2 - 1))
+right✝ :
+  ∀ (g : Option (Fin (a - 2 - 1))),
+    0 < Fintype.card { i // w✝ i = g } ∧
+      (f + (a - 2)) * Fintype.card { i // w✝ i = g } ≤ b - halfK b (f + (a - 2)) (a - 2) f ∧
+        f + (a - 2) + f * Fintype.card { i // w✝ i = g } ≤ b - halfK b (f + (a - 2)) (a - 2) f
+hk : k ≤ b
+eR : Fin E ≃ ReserveY (b - k) k ⊕ Fin d := ⋯
+eF : Fin sN ⊕ Fin Bn ≃ Fin f := ⋯
+ei : Fin k × Fin E × (Fin sN ⊕ Fin Bn) ≃ Fin k × (ReserveY (b - k) k ⊕ Fin d) × Fin f := ⋯
+⊢ ℕ
+SharedSpineCase3aSchubertFromFixedPMaximum.lean:85:15: error: don't know how to synthesize implicit argument `c`
+  @actual_case3a_schubert_at_literal_support a b ?m.777 ?m.778 k (deficit a b c) pN H w 0 (L a b - w) sN Bn (L a b) I
+    inst✝ (fun x => pa) (fun x => pb) (fun x => bU) hEH hps hB
+    (Decidable.byContradiction fun a_1 => actual_case3a_schubert_from_fixedP_maximum._proof_1_6 hEH hps hB hWL hL a_1)
+context:
+inst✝² : IsAlgClosed ℂ
+a b c : ℕ
+hs : Strict a b c
+ha : 7 ≤ a
+hF : L a b + 10 ≤ deficit a b c
+hHalf : 2 * (deficit a b c - b) ≤ b
+q I : Type
+inst✝¹ : Fintype q
+inst✝ : Fintype I
+μ w pN sN Bn H : ℕ
+pa : Fin a
+pb : Fin b
+bU : Basis I ℂ ↥(rawPairZeroChart pa pb)
+P :
+  Matrix (RawIndex a b c) q
+    (MvPolynomial ((Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c) ℂ)
+G₀ : MvPolynomial ((Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c) ℂ
+hG₀ : G₀ ≠ 0
+Nmax :
+  MvPolynomial (((Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c) ⊕ q) ℂ
+hNmax : Nmax ≠ 0
+hMaxAt :
+  ∀ (v : (Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c → ℂ) (u : q → ℂ),
+    (eval v) G₀ ≠ 0 → (eval (Sum.elim v u)) Nmax ≠ 0 → finrank ℂ ↥(rawNormal (P.map ⇑(eval v) *ᵥ u)).range = pN
+hMax :
+  ∀ (x : Fin (expected a b c) → Fin a → ℂ) (y : Fin (expected a b c) → Fin b → ℂ)
+    (z : Fin (expected a b c) → Fin c → ℂ), (originalNormalMatrix x y z).rank ≤ μ
+hGood :
+  ∀ (v : (Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c → ℂ),
+    (eval v) G₀ ≠ 0 →
+      ((originalNormalMvMatrix (fun i j => MvPolynomial.X (Sum.inl (Sum.inl (i, j))))
+                  (fun i j => MvPolynomial.X (Sum.inl (Sum.inr (i, j)))) fun i j => MvPolynomial.X (Sum.inr (i, j))).map
+              ⇑(eval v)).rank =
+          μ ∧
+        (∀ (u : q → ℂ),
+            (originalNormalMvMatrix (fun i j => MvPolynomial.X (Sum.inl (Sum.inl (i, j))))
+                      (fun i j => MvPolynomial.X (Sum.inl (Sum.inr (i, j)))) fun i j =>
+                      MvPolynomial.X (Sum.inr (i, j))).map
+                  ⇑(eval v) *ᵥ
+                P.map ⇑(eval v) *ᵥ u =
+              0) ∧
+          ∀ (N : RawIndex a b c → ℂ),
+            (originalNormalMvMatrix (fun i j => MvPolynomial.X (Sum.inl (Sum.inl (i, j))))
+                        (fun i j => MvPolynomial.X (Sum.inl (Sum.inr (i, j)))) fun i j =>
+                        MvPolynomial.X (Sum.inr (i, j))).map
+                    ⇑(eval v) *ᵥ
+                  N =
+                0 →
+              ∃ u, P.map ⇑(eval v) *ᵥ u = N
+keep : Fin w ↪ Fin (expected a b c)
+outRows : { i // i ∉ Set.range ⇑keep } → Fin w → Vel a b
+hLocal :
+  ∀ (i : Fin (expected a b c)),
+    ∃ v u,
+      (actual_static_support_restriction (P.map ⇑(eval v) *ᵥ u)
+            (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inl (i, j)))))
+            (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inr (i, j))))) fun j => ↑(bU j)).rank =
+        w
+hUpper :
+  ∀ (v : (Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c → ℂ) (u : q → ℂ)
+    (i : Fin (expected a b c)),
+    (eval v) G₀ ≠ 0 →
+      (eval (Sum.elim v u)) Nmax ≠ 0 →
+        (actual_static_support_restriction (P.map ⇑(eval v) *ᵥ u)
+              (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inl (i, j)))))
+              (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inr (i, j))))) fun j => ↑(bU j)).rank ≤
+          w
+hOut :
+  ∀ (i : { i // i ∉ Set.range ⇑keep }),
+    ∃ v u,
+      (of fun h j =>
+            ((rawNormal (P.map ⇑(eval v) *ᵥ u)) fun l => (eval v) (MvPolynomial.X (Sum.inr (keep j, l))))
+              (pairD (fun l => (eval v) (MvPolynomial.X (Sum.inl (Sum.inl (↑i, l))))) (outRows i h).1
+                (fun l => (eval v) (MvPolynomial.X (Sum.inl (Sum.inr (↑i, l))))) (outRows i h).2)).det ≠
+        0
+hEH : deficit a b c = pN + H
+hps : pN = w + sN
+hB : sN + Bn + L a b = deficit a b c
+hWL : w ≤ L a b
+r : ℕ := ⋯
+Z : Type := ⋯
+X : Fin r → Fin a → MvPolynomial Z ℂ := ⋯
+Y : Fin r → Fin b → MvPolynomial Z ℂ := ⋯
+Z₃ : Fin r → Fin c → MvPolynomial Z ℂ := ⋯
+E : ℕ := ⋯
+f : ℕ := ⋯
+d : ℕ := ⋯
+k : ℕ := ⋯
+hab : a ≤ b
+ha₀ : 4 ≤ a
+hL : L a b = a - 1 + (b - 1)
+hd : d = E - b
+w✝ : Fin (halfK b (f + (a - 2)) (a - 2) f) → Option (Fin (a - 2 - 1))
+right✝ :
+  ∀ (g : Option (Fin (a - 2 - 1))),
+    0 < Fintype.card { i // w✝ i = g } ∧
+      (f + (a - 2)) * Fintype.card { i // w✝ i = g } ≤ b - halfK b (f + (a - 2)) (a - 2) f ∧
+        f + (a - 2) + f * Fintype.card { i // w✝ i = g } ≤ b - halfK b (f + (a - 2)) (a - 2) f
+hk : k ≤ b
+eR : Fin E ≃ ReserveY (b - k) k ⊕ Fin d := ⋯
+eF : Fin sN ⊕ Fin Bn ≃ Fin f := ⋯
+ei : Fin k × Fin E × (Fin sN ⊕ Fin Bn) ≃ Fin k × (ReserveY (b - k) k ⊕ Fin d) × Fin f := ⋯
+⊢ ℕ
+SharedSpineCase3aSchubertFromFixedPMaximum.lean:86:37: error(lean.inferBinderTypeFailed): Failed to infer binder type
+SharedSpineCase3aSchubertFromFixedPMaximum.lean:86:23: error(lean.inferBinderTypeFailed): Failed to infer binder type
+SharedSpineCase3aSchubertFromFixedPMaximum.lean:86:9: error(lean.inferBinderTypeFailed): Failed to infer binder type
+SharedSpineCase3aSchubertFromFixedPMaximum.lean:85:7: error: failed to infer `have` declaration type
+SharedSpineCase3aSchubertFromFixedPMaximum.lean:54:35: error: unsolved goals
+inst✝² : IsAlgClosed ℂ
+a b c : ℕ
+hs : Strict a b c
+ha : 7 ≤ a
+hF : L a b + 10 ≤ deficit a b c
+hHalf : 2 * (deficit a b c - b) ≤ b
+q I : Type
+inst✝¹ : Fintype q
+inst✝ : Fintype I
+μ w pN sN Bn H : ℕ
+pa : Fin a
+pb : Fin b
+bU : Basis I ℂ ↥(rawPairZeroChart pa pb)
+P :
+  Matrix (RawIndex a b c) q
+    (MvPolynomial ((Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c) ℂ)
+G₀ : MvPolynomial ((Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c) ℂ
+hG₀ : G₀ ≠ 0
+Nmax :
+  MvPolynomial (((Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c) ⊕ q) ℂ
+hNmax : Nmax ≠ 0
+hMaxAt :
+  ∀ (v : (Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c → ℂ) (u : q → ℂ),
+    (eval v) G₀ ≠ 0 → (eval (Sum.elim v u)) Nmax ≠ 0 → finrank ℂ ↥(rawNormal (P.map ⇑(eval v) *ᵥ u)).range = pN
+hMax :
+  ∀ (x : Fin (expected a b c) → Fin a → ℂ) (y : Fin (expected a b c) → Fin b → ℂ)
+    (z : Fin (expected a b c) → Fin c → ℂ), (originalNormalMatrix x y z).rank ≤ μ
+hGood :
+  ∀ (v : (Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c → ℂ),
+    (eval v) G₀ ≠ 0 →
+      ((originalNormalMvMatrix (fun i j => MvPolynomial.X (Sum.inl (Sum.inl (i, j))))
+                  (fun i j => MvPolynomial.X (Sum.inl (Sum.inr (i, j)))) fun i j => MvPolynomial.X (Sum.inr (i, j))).map
+              ⇑(eval v)).rank =
+          μ ∧
+        (∀ (u : q → ℂ),
+            (originalNormalMvMatrix (fun i j => MvPolynomial.X (Sum.inl (Sum.inl (i, j))))
+                      (fun i j => MvPolynomial.X (Sum.inl (Sum.inr (i, j)))) fun i j =>
+                      MvPolynomial.X (Sum.inr (i, j))).map
+                  ⇑(eval v) *ᵥ
+                P.map ⇑(eval v) *ᵥ u =
+              0) ∧
+          ∀ (N : RawIndex a b c → ℂ),
+            (originalNormalMvMatrix (fun i j => MvPolynomial.X (Sum.inl (Sum.inl (i, j))))
+                        (fun i j => MvPolynomial.X (Sum.inl (Sum.inr (i, j)))) fun i j =>
+                        MvPolynomial.X (Sum.inr (i, j))).map
+                    ⇑(eval v) *ᵥ
+                  N =
+                0 →
+              ∃ u, P.map ⇑(eval v) *ᵥ u = N
+keep : Fin w ↪ Fin (expected a b c)
+outRows : { i // i ∉ Set.range ⇑keep } → Fin w → Vel a b
+hLocal :
+  ∀ (i : Fin (expected a b c)),
+    ∃ v u,
+      (actual_static_support_restriction (P.map ⇑(eval v) *ᵥ u)
+            (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inl (i, j)))))
+            (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inr (i, j))))) fun j => ↑(bU j)).rank =
+        w
+hUpper :
+  ∀ (v : (Fin (expected a b c) × Fin a ⊕ Fin (expected a b c) × Fin b) ⊕ Fin (expected a b c) × Fin c → ℂ) (u : q → ℂ)
+    (i : Fin (expected a b c)),
+    (eval v) G₀ ≠ 0 →
+      (eval (Sum.elim v u)) Nmax ≠ 0 →
+        (actual_static_support_restriction (P.map ⇑(eval v) *ᵥ u)
+              (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inl (i, j)))))
+              (fun j => (eval v) (MvPolynomial.X (Sum.inl (Sum.inr (i, j))))) fun j => ↑(bU j)).rank ≤
+          w
+hOut :
+  ∀ (i : { i // i ∉ Set.range ⇑keep }),
+    ∃ v u,
+      (of fun h j =>
+            ((rawNormal (P.map ⇑(eval v) *ᵥ u)) fun l => (eval v) (MvPolynomial.X (Sum.inr (keep j, l))))
+              (pairD (fun l => (eval v) (MvPolynomial.X (Sum.inl (Sum.inl (↑i, l))))) (outRows i h).1
+                (fun l => (eval v) (MvPolynomial.X (Sum.inl (Sum.inr (↑i, l))))) (outRows i h).2)).det ≠
+        0
+hEH : deficit a b c = pN + H
+hps : pN = w + sN
+hB : sN + Bn + L a b = deficit a b c
+hWL : w ≤ L a b
+r : ℕ := expected a b c
+Z : Type := (Fin r × Fin a ⊕ Fin r × Fin b) ⊕ Fin r × Fin c
+X : Fin r → Fin a → MvPolynomial Z ℂ := fun i j => MvPolynomial.X (Sum.inl (Sum.inl (i, j)))
+Y : Fin r → Fin b → MvPolynomial Z ℂ := fun i j => MvPolynomial.X (Sum.inl (Sum.inr (i, j)))
+Z₃ : Fin r → Fin c → MvPolynomial Z ℂ := fun i j => MvPolynomial.X (Sum.inr (i, j))
+E : ℕ := deficit a b c
+f : ℕ := E - L a b
+d : ℕ := f + (a - 2)
+k : ℕ := halfK b d (a - 2) f
+hab : a ≤ b
+ha₀ : 4 ≤ a
+hL : L a b = a - 1 + (b - 1)
+hd : d = E - b
+w✝ : Fin (halfK b (f + (a - 2)) (a - 2) f) → Option (Fin (a - 2 - 1))
+right✝ :
+  ∀ (g : Option (Fin (a - 2 - 1))),
+    0 < Fintype.card { i // w✝ i = g } ∧
+      (f + (a - 2)) * Fintype.card { i // w✝ i = g } ≤ b - halfK b (f + (a - 2)) (a - 2) f ∧
+        f + (a - 2) + f * Fintype.card { i // w✝ i = g } ≤ b - halfK b (f + (a - 2)) (a - 2) f
+hk : k ≤ b
+eR : Fin E ≃ ReserveY (b - k) k ⊕ Fin d := Fintype.equivOfCardEq ⋯
+eF : Fin sN ⊕ Fin Bn ≃ Fin f := Fintype.equivOfCardEq ⋯
+ei : Fin k × Fin E × (Fin sN ⊕ Fin Bn) ≃ Fin k × (ReserveY (b - k) k ⊕ Fin d) × Fin f :=
+  (Equiv.refl (Fin k)).prodCongr (eR.prodCongr eF)
+⊢ k * (L a b - w) * sN ≤ pN * H
+'RectangularH3.SharedSpine.Literal.actual_case3a_schubert_from_fixedP_maximum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

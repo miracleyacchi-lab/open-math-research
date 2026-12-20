@@ -1,0 +1,6 @@
+import OfficialAfterThirdWingA16Fourth0808
+#print axioms RectangularH3.Backwards107.wing_16_42_strictly_new_0808
+#print axioms RectangularH3.Backwards107.wing_16_43_strictly_new_0808
+#print axioms RectangularH3.Backwards107.wing_16_44_strictly_new_0808
+#print axioms RectangularH3.Backwards107.valid_third_wing_a16_fourth_0808
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a16_fourth_ends_0808

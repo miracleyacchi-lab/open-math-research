@@ -1,0 +1,2 @@
+import HigherNoDiscountCritical
+#print axioms RectangularH3.LowDeficit.higher_no_discount_critical_roster

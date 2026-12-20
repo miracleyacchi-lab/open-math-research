@@ -1,0 +1,4 @@
+import ThirdWingThinA16Part03
+#print axioms RectangularH3.EarlyTransport46.wing_thin_16_42_actual
+#print axioms RectangularH3.EarlyTransport46.wing_thin_16_43_actual
+#print axioms RectangularH3.EarlyTransport46.wing_thin_16_44_actual

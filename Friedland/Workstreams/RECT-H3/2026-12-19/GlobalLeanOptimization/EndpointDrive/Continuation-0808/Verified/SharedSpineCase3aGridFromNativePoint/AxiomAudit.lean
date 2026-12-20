@@ -1,0 +1,2 @@
+import SharedSpineCase3aGridFromNativePoint
+#print axioms RectangularH3.SharedSpine.Literal.actual_case3a_grid_from_native_point
