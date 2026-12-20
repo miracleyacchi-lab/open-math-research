@@ -1,0 +1,18 @@
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpinePolynomialContact.lean:11:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instAdd', which is 'noncomputable'
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpinePolynomialContact.lean:16:11: error(lean.unknownIdentifier): Unknown constant `Finset.Nat.antidiagonal`
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpinePolynomialContact.lean:14:69: error: unsolved goals
+P Q : ℂ[X]
+⊢ ∑ x ∈ Finset.antidiagonal 1, P.coeff x.1 * Q.coeff x.2 = P.coeff 0 * Q.coeff 1 + P.coeff 1 * Q.coeff 0
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpinePolynomialContact.lean:27:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'pencilValue', which is 'noncomputable'
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpinePolynomialContact.lean:48:4: error: This simp argument is unused:
+  coeff_zero_mul_complex
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [oneMarkedLiftPolynomial, pencilValue, coeff_one_mul_complex, pairD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpinePolynomialContact.lean:51:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'semiring', which is 'noncomputable'
+'RectangularH3.SharedSpine.Literal.oneMarked_original_normal_kill' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

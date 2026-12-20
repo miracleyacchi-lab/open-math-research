@@ -1,0 +1,22 @@
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpinePivotSectionBase.lean:24:66: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -?a + ?a
+in the target expression
+  -(B.det • B.det⁻¹ • C *ᵥ z₀) + C *ᵥ B.det • y = 0
+
+K : Type u_1
+p : Type u_2
+q : Type u_3
+inst✝³ : Field K
+inst✝² : Fintype p
+inst✝¹ : DecidableEq p
+inst✝ : Fintype q
+B : Matrix p p K
+C : Matrix p q K
+hB : B.det ≠ 0
+x₀ : p → K
+z₀ : q → K
+hbase : B *ᵥ x₀ + C *ᵥ z₀ = 0
+y : q → K := B.det⁻¹ • z₀
+hz : B.det • y = z₀
+⊢ -(B.det • B.det⁻¹ • C *ᵥ z₀) + C *ᵥ B.det • y = 0
+'RectangularH3.SharedSpine.pivot_section_reads_base' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
