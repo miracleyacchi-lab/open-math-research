@@ -68,11 +68,11 @@ theorem initial_literal_slice_equations
   constructor
   · intro i
     have hi := congrFun h (t, .inl i)
-    rw [literal_first_arm] at hi
+    rw [literal_first_arm e.coordX e.coordY e.coordZ u t i] at hi
     simpa only [hreduce, Pi.zero_apply] using hi
   · intro j
     have hj := congrFun h (t, .inr (.inl j))
-    rw [literal_second_arm] at hj
+    rw [literal_second_arm e.coordX e.coordY e.coordZ u t j] at hj
     simpa only [hreduce, Pi.zero_apply] using hj
 
 #print axioms actual_pair_equations
