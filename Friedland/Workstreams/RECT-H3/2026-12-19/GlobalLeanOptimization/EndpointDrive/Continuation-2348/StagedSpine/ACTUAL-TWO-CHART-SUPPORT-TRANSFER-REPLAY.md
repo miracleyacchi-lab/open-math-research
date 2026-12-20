@@ -1,0 +1,1 @@
+72730 guarded combined strict exit 0, all declarations standard axioms only. Source witness original support rank w in its own normal chart is carried to arbitrary target raw nonzero-pivot chart, preserving the same raw N on chart overlap and any source nonzero polynomial G. The destination frame is exact only at target pivot as supplied by original chart theorem.
