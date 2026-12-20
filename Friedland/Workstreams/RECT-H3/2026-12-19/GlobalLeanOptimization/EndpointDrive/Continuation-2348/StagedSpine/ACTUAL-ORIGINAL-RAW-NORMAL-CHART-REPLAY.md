@@ -1,0 +1,1 @@
+74456 guarded strict exit 0; standard axioms only. Original literal 3-arm raw matrix over shared ring. At a nonzero original raw μ pivot, exact polynomial kernel frame maps onto the full original normal kernel in unchanged original RawIndex coordinates. Coordinates of any existing normal can be reselected in a new chart.
