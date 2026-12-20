@@ -1,0 +1,62 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "HigherFiniteConcaveBlocks",
+    "source": "c3659f05243eca0ab8a7435db5eafe19f7a751817f39fcf19a5532447ae12bad",
+    "inputs": {},
+    "recipe": "7aedba3d97bfa173c8b03871cf6952d46b2d00d66f130e3e1e66116af95eecfe",
+    "decls": [
+      "RectangularH3.LowDeficit.higher_quad_interval_nonneg",
+      "RectangularH3.LowDeficit.higher_common_f_interval"
+    ],
+    "position": "HIGHER:exact-common-f-interval",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "HigherFiniteConcaveBlocks.olean",
+      "HigherFiniteConcaveBlocks.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.676
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.521
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "HigherFiniteConcaveBlocks"
+    ],
+    "exit": 0,
+    "seconds": 2.63
+  },
+  "sha256": {
+    "AxiomAudit.lean": "35119efbeef1dbe0a73d98162af40a7dde4b1fc70b177d6e3394fd7dd3d10421",
+    "HigherFiniteConcaveBlocks.lean": "c3659f05243eca0ab8a7435db5eafe19f7a751817f39fcf19a5532447ae12bad",
+    "HigherFiniteConcaveBlocks.olean": "eee47bda28285d32167debbfe365be9cd052a4b528c60f18e869603297cb4552",
+    "axioms.log": "e8e2c61ed472a91f45bf4007f12a13cf9438f7bfa134c9d807907a83fc7c2cd7",
+    "kernel.log": "f4fb1a745e7c14d2c3df9985525eda4d30bfeb7f7bb355e26ba1c2e1c4e767da",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "7aedba3d97bfa173c8b03871cf6952d46b2d00d66f130e3e1e66116af95eecfe",
+    "strict.log": "e8e2c61ed472a91f45bf4007f12a13cf9438f7bfa134c9d807907a83fc7c2cd7"
+  }
+}
