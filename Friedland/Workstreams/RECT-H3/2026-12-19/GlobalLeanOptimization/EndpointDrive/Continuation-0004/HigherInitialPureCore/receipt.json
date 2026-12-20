@@ -1,0 +1,62 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "HigherInitialPureCore",
+    "source": "fde979490d95f07498ada27fc1d4c381a08a98ef540e2510d9bfa858602ee66c",
+    "inputs": {},
+    "recipe": "f125184801337c5d3b42c496f5f7691380e6a7b67e8efcf41527b8779865ff5a",
+    "decls": [
+      "RectangularH3.LowDeficit.higher_initial_pure_kernel_iff",
+      "RectangularH3.LowDeficit.higher_initial_core_surjective"
+    ],
+    "position": "HIGHER:initial-core-kernel",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "HigherInitialPureCore.olean",
+      "HigherInitialPureCore.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.519
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.524
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "HigherInitialPureCore"
+    ],
+    "exit": 0,
+    "seconds": 2.278
+  },
+  "sha256": {
+    "AxiomAudit.lean": "20344dccf116974292912c5d246277e3c104a8ba8a3666a03a783998453491b1",
+    "HigherInitialPureCore.lean": "fde979490d95f07498ada27fc1d4c381a08a98ef540e2510d9bfa858602ee66c",
+    "HigherInitialPureCore.olean": "904f0bc6b86eff6ec6740dbaf799ed286f73a2f5dc700944aad10e24eda3857d",
+    "axioms.log": "c75ad034a6618a44a8f030a0cd6ca5f5526ad24ea70decba797943ecf8fbf9e3",
+    "kernel.log": "194ac2fddfccde28077659154161dfe2f9c8a6257debded99f031be8b69efd5b",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "f125184801337c5d3b42c496f5f7691380e6a7b67e8efcf41527b8779865ff5a",
+    "strict.log": "c75ad034a6618a44a8f030a0cd6ca5f5526ad24ea70decba797943ecf8fbf9e3"
+  }
+}
