@@ -1,0 +1,64 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineScalarOldColumnsSplit",
+    "source": "e078e602853cc3ceb6a50ac88ba77bbd9a0017a62705372d00e87f6dcf4e6858",
+    "inputs": {
+      "SharedSpineNormalAffineGenuineSchubert.olean": "0d69be15533aad47324b6f1fb05171e6fd4e76bb1e64f2de71f605065b01bcb2"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.affine_scalar_old_columns_split"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineScalarOldColumnsSplit.olean",
+      "SharedSpineScalarOldColumnsSplit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.77
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.723
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineScalarOldColumnsSplit"
+    ],
+    "exit": 0,
+    "seconds": 2.825
+  },
+  "sha256": {
+    "AxiomAudit.lean": "cd3ad4936ecca3a164d960510ff129ea7775abe4c9ed46fc411a5b2d5ba73eb8",
+    "SharedSpineScalarOldColumnsSplit.lean": "e078e602853cc3ceb6a50ac88ba77bbd9a0017a62705372d00e87f6dcf4e6858",
+    "SharedSpineScalarOldColumnsSplit.olean": "be19a5816c7dde2e08f2a309c186f9c634316c8d3b135dfa8d469d6c2beb0f5d",
+    "axioms.log": "0003ce9f7218849a12a2dd80c18ec02f8571a2c6f06f6671129c77cc481e5e53",
+    "inputs/SharedSpineNormalAffineGenuineSchubert.olean": "0d69be15533aad47324b6f1fb05171e6fd4e76bb1e64f2de71f605065b01bcb2",
+    "kernel.log": "9f152e4e0d27aa39ff3a3ac6d7a602efe051346681c8eac8346f202412e57723",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "0003ce9f7218849a12a2dd80c18ec02f8571a2c6f06f6671129c77cc481e5e53"
+  }
+}

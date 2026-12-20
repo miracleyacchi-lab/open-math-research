@@ -1,0 +1,2 @@
+import SharedSpineActualRadicalCommonDimension
+#print axioms RectangularH3.SharedSpine.Literal.actual_case3a_radical_common_dimension

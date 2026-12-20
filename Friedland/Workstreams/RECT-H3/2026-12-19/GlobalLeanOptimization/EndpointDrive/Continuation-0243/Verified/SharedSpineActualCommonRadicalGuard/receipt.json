@@ -1,0 +1,72 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineActualCommonRadicalGuard",
+    "source": "4edf9da5c636b3e569eb23b3a6d3410436776df403602f6af9a41d8469f36cb4",
+    "inputs": {
+      "SharedSpineActualRadicalBorderPoly.olean": "aed21056bd7503ecf55a92ededfbc109c24f86ca3428b67336ee230ef48232b5",
+      "SharedSpineActualLocalSupportRankSymmetry.olean": "56ac7f9ee731049a9528bff488b1e4a0c90dc793d56b104fda2d1af7b7465146",
+      "SharedSpineActualOriginalNormalMvChart.olean": "27ccde00bfb665708496eafe00e0a0651aee50222b425e842bbbbdb322befa44",
+      "SharedSpineActualFreeNormalPoly.olean": "c2364a99fea54d0208ef4fee21c907f8661ed82ccd057560a1095e1562d538e5",
+      "SharedSpineActualMatrixCoordinatePivot.olean": "c8a5fd4c39b7890078bdb665847b827083fe5fea67d82e44129b8c06b24ea19c"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_case3a_common_radical_guard"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineActualCommonRadicalGuard.olean",
+      "SharedSpineActualCommonRadicalGuard.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.578
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.57
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineActualCommonRadicalGuard"
+    ],
+    "exit": 0,
+    "seconds": 2.534
+  },
+  "sha256": {
+    "AxiomAudit.lean": "622fda3a9c08537c700f51d460fc9d615302c00b46acc789581e307ed416706e",
+    "SharedSpineActualCommonRadicalGuard.lean": "4edf9da5c636b3e569eb23b3a6d3410436776df403602f6af9a41d8469f36cb4",
+    "SharedSpineActualCommonRadicalGuard.olean": "02fa07c27c0ccc8c342f7745fef1ca65af3b96d572174b9456643dc689ea80ff",
+    "axioms.log": "54d3f77cc5002b2670da79eb34d9d3f1649d27ae1d57c7b1a7c39c8233c6989a",
+    "inputs/SharedSpineActualFreeNormalPoly.olean": "c2364a99fea54d0208ef4fee21c907f8661ed82ccd057560a1095e1562d538e5",
+    "inputs/SharedSpineActualLocalSupportRankSymmetry.olean": "56ac7f9ee731049a9528bff488b1e4a0c90dc793d56b104fda2d1af7b7465146",
+    "inputs/SharedSpineActualMatrixCoordinatePivot.olean": "c8a5fd4c39b7890078bdb665847b827083fe5fea67d82e44129b8c06b24ea19c",
+    "inputs/SharedSpineActualOriginalNormalMvChart.olean": "27ccde00bfb665708496eafe00e0a0651aee50222b425e842bbbbdb322befa44",
+    "inputs/SharedSpineActualRadicalBorderPoly.olean": "aed21056bd7503ecf55a92ededfbc109c24f86ca3428b67336ee230ef48232b5",
+    "kernel.log": "00bd07e186a21bf4f9ec77e13306c059c8191a0da7cc2def78b4e47862e6f707",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "54d3f77cc5002b2670da79eb34d9d3f1649d27ae1d57c7b1a7c39c8233c6989a"
+  }
+}

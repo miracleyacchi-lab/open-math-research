@@ -1,0 +1,2 @@
+import SharedSpineShiftBlockwise
+#print axioms RectangularH3.SharedSpine.shiftBlockwiseCore_factored_basis

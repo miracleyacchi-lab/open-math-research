@@ -1,0 +1,2 @@
+import SharedSpineNormalAffineGenuineSchubertSeparated
+#print axioms RectangularH3.SharedSpine.normalAffine_original_Q_schubert_realized_separated

@@ -1,0 +1,69 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineShiftBlockTensorReadback",
+    "source": "5fcd28a1fe1531056d7478a3375bde98a4dba897d372f611a56f3d8b49033466",
+    "inputs": {
+      "SharedSpineShiftBlockwise.olean": "f93ef31e2efefa3bf46f1092430bfad9d938686b78505ffba0f2df4d260b292b",
+      "SharedSpinePhysicalScalarCore.olean": "937419a82f50c928c75112025f07a94bdf8cef2ba6c67281edcb539582cccb55",
+      "SharedSpineFixedPActualShiftReference.olean": "73a2b01bf1a8d8154e6173b1d6072104c297bbb9dfea4801ba0a9f4ef33aafb3"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.shiftBlock_raw_batch_commutes",
+      "RectangularH3.SharedSpine.shiftBlock_scalar_batch_factored_kernel"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineShiftBlockTensorReadback.olean",
+      "SharedSpineShiftBlockTensorReadback.lean"
+    ],
+    "exit": 0,
+    "seconds": 4.23
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.572
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineShiftBlockTensorReadback"
+    ],
+    "exit": 0,
+    "seconds": 2.524
+  },
+  "sha256": {
+    "AxiomAudit.lean": "e195180fb18310a9939065a34ef99940718a6b244e5a6de8b6e2a38421b1b4aa",
+    "SharedSpineShiftBlockTensorReadback.lean": "5fcd28a1fe1531056d7478a3375bde98a4dba897d372f611a56f3d8b49033466",
+    "SharedSpineShiftBlockTensorReadback.olean": "a410b25ac32ac1b6843ff734c44b25175bfd2a8626138accb197dd80a9f3c4f3",
+    "axioms.log": "4571ee2bd246ea9e5a275d86b34b4c73605eb1ffec0dcfb1d04bf45b5a514a5d",
+    "inputs/SharedSpineFixedPActualShiftReference.olean": "73a2b01bf1a8d8154e6173b1d6072104c297bbb9dfea4801ba0a9f4ef33aafb3",
+    "inputs/SharedSpinePhysicalScalarCore.olean": "937419a82f50c928c75112025f07a94bdf8cef2ba6c67281edcb539582cccb55",
+    "inputs/SharedSpineShiftBlockwise.olean": "f93ef31e2efefa3bf46f1092430bfad9d938686b78505ffba0f2df4d260b292b",
+    "kernel.log": "ebd3174c4a339de71e4105cd1c67ad9e34f47e264cfbb2e3cb2bfd210fbd38c8",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "4571ee2bd246ea9e5a275d86b34b4c73605eb1ffec0dcfb1d04bf45b5a514a5d"
+  }
+}

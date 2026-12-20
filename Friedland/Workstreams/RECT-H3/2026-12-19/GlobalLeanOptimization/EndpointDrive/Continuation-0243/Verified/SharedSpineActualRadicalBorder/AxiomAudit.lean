@@ -1,0 +1,2 @@
+import SharedSpineActualRadicalBorder
+#print axioms RectangularH3.SharedSpine.Literal.actual_radical_finrank_from_literal_border

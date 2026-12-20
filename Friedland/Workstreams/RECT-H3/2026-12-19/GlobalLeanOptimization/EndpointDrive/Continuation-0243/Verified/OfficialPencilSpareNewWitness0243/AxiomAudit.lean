@@ -1,0 +1,3 @@
+import OfficialPencilSpareNewWitness0243
+#print axioms RectangularH3.Backwards107.old_scope_25_25_27_0243
+#print axioms RectangularH3.Backwards107.new_spare_25_25_27_0243

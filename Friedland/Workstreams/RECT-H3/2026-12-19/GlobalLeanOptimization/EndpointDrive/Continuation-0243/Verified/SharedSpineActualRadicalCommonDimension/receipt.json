@@ -1,0 +1,64 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineActualRadicalCommonDimension",
+    "source": "17d727c20ef2d4ac0e0d4169fd1504badc3a3699de41d9743e7a587c923fb4ce",
+    "inputs": {
+      "SharedSpineActualRadicalDimension.olean": "b13e966c927e6d58a0e6a2cc93cd1a7932576681491eb6e4654624943728b5f2"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_case3a_radical_common_dimension"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineActualRadicalCommonDimension.olean",
+      "SharedSpineActualRadicalCommonDimension.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.722
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.47
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineActualRadicalCommonDimension"
+    ],
+    "exit": 0,
+    "seconds": 2.423
+  },
+  "sha256": {
+    "AxiomAudit.lean": "20bc868daa47b1f79df6b111372b51594f714acb6f4bc61e01700f8fea64f26f",
+    "SharedSpineActualRadicalCommonDimension.lean": "17d727c20ef2d4ac0e0d4169fd1504badc3a3699de41d9743e7a587c923fb4ce",
+    "SharedSpineActualRadicalCommonDimension.olean": "1a26d832f1fae7465dba8fa8ead0694c5300775f1239792d790acb48659a3e18",
+    "axioms.log": "2dbfbf51c7453ff46896f34bf728c1efed586b0de2fca1b52b13835085d34046",
+    "inputs/SharedSpineActualRadicalDimension.olean": "b13e966c927e6d58a0e6a2cc93cd1a7932576681491eb6e4654624943728b5f2",
+    "kernel.log": "82972f2ff6c5657f3d73b3644b5d6241a72288c7c167d6cdc4bfe885317b60a3",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "2dbfbf51c7453ff46896f34bf728c1efed586b0de2fca1b52b13835085d34046"
+  }
+}

@@ -1,0 +1,2 @@
+import SharedSpineScalarOldColumnsSplit
+#print axioms RectangularH3.SharedSpine.affine_scalar_old_columns_split

@@ -1,0 +1,2 @@
+import SharedSpineFixedPAffineSeparated
+#print axioms RectangularH3.SharedSpine.normalAffine_original_first_and_all_later_Q_separated

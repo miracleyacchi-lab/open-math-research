@@ -1,0 +1,74 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineFixedPAffineSeparated",
+    "source": "1ea91b5844d49744e49d5b1aabe229fee5e00a394cfcc70e9efe0ba57e43837f",
+    "inputs": {
+      "SharedSpineFirstAffinePhysical.olean": "a89a8fa207781c7ea3394effedafdc90090c818b1cddf563b04672d29d51b1a3",
+      "SharedSpineFixedPAffineFreeze.olean": "29405f153ecb8287a9a89971fc65dd6b1a0153b2b6ff80e472a1b138304d126f",
+      "SharedSpineFixedPAffineAfterShift.olean": "d1c651be27f26ce3616740de65daab51ee349471bc215ffc5ab0c03b4390ae59",
+      "SharedSpineFixedPShiftLengths.olean": "503fe51b5b3d0001db6cd39c0e5ccfd60e84f1c9c617035c5c46a313344423a0",
+      "SharedSpineFixedPShiftMatrixReference.olean": "57ff1b6ef2e81f4656bc94cf40b1b36d3b79b541a6be6d5ca03eb214668f1291",
+      "SharedSpineFixedPDirectnessReindex.olean": "718a0f747f48d5f7ce39bc0e94cede84855cb60f1c8dbe347774aaf78fef88ff"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.normalAffine_original_first_and_all_later_Q_separated"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineFixedPAffineSeparated.olean",
+      "SharedSpineFixedPAffineSeparated.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.83
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.67
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineFixedPAffineSeparated"
+    ],
+    "exit": 0,
+    "seconds": 2.828
+  },
+  "sha256": {
+    "AxiomAudit.lean": "4abd7af885be38bb0b1b1e12b32a27e370ddc20bf9a3c386e441ced09daad5a3",
+    "SharedSpineFixedPAffineSeparated.lean": "1ea91b5844d49744e49d5b1aabe229fee5e00a394cfcc70e9efe0ba57e43837f",
+    "SharedSpineFixedPAffineSeparated.olean": "ca1401f1d779ff16a75808d23c142758c160223f546d2a9efbf469c8409ec2ec",
+    "axioms.log": "ccf8a15d6608d17f8413b8eee12ac74f281d5ea18cdea1202803b999bb49e014",
+    "inputs/SharedSpineFirstAffinePhysical.olean": "a89a8fa207781c7ea3394effedafdc90090c818b1cddf563b04672d29d51b1a3",
+    "inputs/SharedSpineFixedPAffineAfterShift.olean": "d1c651be27f26ce3616740de65daab51ee349471bc215ffc5ab0c03b4390ae59",
+    "inputs/SharedSpineFixedPAffineFreeze.olean": "29405f153ecb8287a9a89971fc65dd6b1a0153b2b6ff80e472a1b138304d126f",
+    "inputs/SharedSpineFixedPDirectnessReindex.olean": "718a0f747f48d5f7ce39bc0e94cede84855cb60f1c8dbe347774aaf78fef88ff",
+    "inputs/SharedSpineFixedPShiftLengths.olean": "503fe51b5b3d0001db6cd39c0e5ccfd60e84f1c9c617035c5c46a313344423a0",
+    "inputs/SharedSpineFixedPShiftMatrixReference.olean": "57ff1b6ef2e81f4656bc94cf40b1b36d3b79b541a6be6d5ca03eb214668f1291",
+    "kernel.log": "9661ac640025e489ba9788aa2b8e74b5e69f3bd6b9d9b3f0486eb181628094f6",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "ccf8a15d6608d17f8413b8eee12ac74f281d5ea18cdea1202803b999bb49e014"
+  }
+}

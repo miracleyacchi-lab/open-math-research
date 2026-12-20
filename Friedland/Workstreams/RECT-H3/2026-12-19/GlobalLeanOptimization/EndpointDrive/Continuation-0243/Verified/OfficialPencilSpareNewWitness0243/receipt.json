@@ -1,0 +1,69 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialPencilSpareNewWitness0243",
+    "source": "c92e0bae88c2baa74f0245d43ce33b3b340e7dc3708c6184d7316a38a9514704",
+    "inputs": {
+      "OfficialAfterAllPencilSpare0243.olean": "5d8cbebe49b8d7776819ac4973c28d2a9a54f6ef0104270dde1599fa4bd1185f",
+      "PencilWideGate.olean": "2535aac77cba0c0a0289dfa0a964dbdff0a01263f8a8b7f406370b07cc12bf67",
+      "MidSpareCritical.olean": "e83c93839262537bf758c7f7d42efb6fcac79a93b51ffedc2bfe05ee088f51fd"
+    },
+    "recipe": "e692925c7d543d30724408d07cad5584686beed91a809c59ef62d6043f6a04a2",
+    "decls": [
+      "RectangularH3.Backwards107.old_scope_25_25_27_0243",
+      "RectangularH3.Backwards107.new_spare_25_25_27_0243"
+    ],
+    "position": "Official:all-remaining-pencil-spare",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialPencilSpareNewWitness0243.olean",
+      "OfficialPencilSpareNewWitness0243.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.577
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.171
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialPencilSpareNewWitness0243"
+    ],
+    "exit": 0,
+    "seconds": 3.477
+  },
+  "sha256": {
+    "AxiomAudit.lean": "85cd20fa2ce8ba09ce867750e05da4c701866a9fa4c15b50fb5ed8fa46e6ed80",
+    "OfficialPencilSpareNewWitness0243.lean": "c92e0bae88c2baa74f0245d43ce33b3b340e7dc3708c6184d7316a38a9514704",
+    "OfficialPencilSpareNewWitness0243.olean": "ca88f60fb8e4f9b96d8b81ac1da677f506499570ef45749a6b3ea6907aafc1cf",
+    "axioms.log": "abaebca9906ce57deefbe1b2e00161840221c0e2fdd972cff9a3894b51ba89e5",
+    "inputs/MidSpareCritical.olean": "e83c93839262537bf758c7f7d42efb6fcac79a93b51ffedc2bfe05ee088f51fd",
+    "inputs/OfficialAfterAllPencilSpare0243.olean": "5d8cbebe49b8d7776819ac4973c28d2a9a54f6ef0104270dde1599fa4bd1185f",
+    "inputs/PencilWideGate.olean": "2535aac77cba0c0a0289dfa0a964dbdff0a01263f8a8b7f406370b07cc12bf67",
+    "kernel.log": "1afff0ad20cc3f140ff2f32b5360c2961f8e17242c8ac333b9b6feed42e41a67",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "e692925c7d543d30724408d07cad5584686beed91a809c59ef62d6043f6a04a2",
+    "strict.log": "abaebca9906ce57deefbe1b2e00161840221c0e2fdd972cff9a3894b51ba89e5"
+  }
+}

@@ -1,0 +1,2 @@
+import SharedSpineActualRadicalBorderPoly
+#print axioms RectangularH3.SharedSpine.Literal.actual_radical_border_poly_rank

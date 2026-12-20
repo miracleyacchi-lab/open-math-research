@@ -1,0 +1,3 @@
+import SharedSpineShiftBlockTensorReadback
+#print axioms RectangularH3.SharedSpine.shiftBlock_raw_batch_commutes
+#print axioms RectangularH3.SharedSpine.shiftBlock_scalar_batch_factored_kernel

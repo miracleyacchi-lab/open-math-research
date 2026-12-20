@@ -1,0 +1,3 @@
+import OfficialAfterAllPencilSpare0243
+#print axioms RectangularH3.Backwards107.allPencilSpareHit_valid_0243
+#print axioms RectangularH3.Backwards107.official_after_all_pencil_spare_ends_0243

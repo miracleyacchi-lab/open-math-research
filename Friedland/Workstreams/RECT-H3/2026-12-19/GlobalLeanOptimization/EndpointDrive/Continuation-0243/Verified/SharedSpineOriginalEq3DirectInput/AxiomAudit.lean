@@ -1,0 +1,2 @@
+import SharedSpineOriginalEq3DirectInput
+#print axioms RectangularH3.SharedSpine.own_restriction_from_original_cross

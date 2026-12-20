@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineActualRadicalBorder",
+    "source": "5e17a18b6c24aa5363a2f43771ed0e7e4b0f8b3a40cea4ebb9adceb695a77396",
+    "inputs": {
+      "SharedSpineActualPureRadical.olean": "01d57343af1605ba9d587b145f8c5b8ef320025b396b5c088cef6742fecc613d",
+      "SharedSpineActualStaticSupportRankReadback.olean": "7171297e9fa278661797e91bb7a2765ada3defc07c8562b5639faa85f2fedfa0"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_radical_finrank_from_literal_border"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineActualRadicalBorder.olean",
+      "SharedSpineActualRadicalBorder.lean"
+    ],
+    "exit": 0,
+    "seconds": 4.581
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.419
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineActualRadicalBorder"
+    ],
+    "exit": 0,
+    "seconds": 2.979
+  },
+  "sha256": {
+    "AxiomAudit.lean": "07ae4a6cf329207b5896853e97a3f56a96961df595eed5589cc064132c129ad6",
+    "SharedSpineActualRadicalBorder.lean": "5e17a18b6c24aa5363a2f43771ed0e7e4b0f8b3a40cea4ebb9adceb695a77396",
+    "SharedSpineActualRadicalBorder.olean": "4a161cf54c9fcb0e8e5ed7d269f2f5e65f2a8996e31ea84f9e4b2805c034e1dc",
+    "axioms.log": "6fff1c5e64a866b15e5c5a0a55a0ec36024a44772ff56cd95310e4af94bbd5ea",
+    "inputs/SharedSpineActualPureRadical.olean": "01d57343af1605ba9d587b145f8c5b8ef320025b396b5c088cef6742fecc613d",
+    "inputs/SharedSpineActualStaticSupportRankReadback.olean": "7171297e9fa278661797e91bb7a2765ada3defc07c8562b5639faa85f2fedfa0",
+    "kernel.log": "1d4fb0b9bae971b490d881739ea1a7a707bbbdfd8c808491f3445825590d43c6",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "6fff1c5e64a866b15e5c5a0a55a0ec36024a44772ff56cd95310e4af94bbd5ea"
+  }
+}

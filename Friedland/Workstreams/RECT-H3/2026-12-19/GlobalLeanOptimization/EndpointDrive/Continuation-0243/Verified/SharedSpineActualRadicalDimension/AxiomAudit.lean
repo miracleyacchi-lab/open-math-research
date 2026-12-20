@@ -1,0 +1,2 @@
+import SharedSpineActualRadicalDimension
+#print axioms RectangularH3.SharedSpine.Literal.actual_radical_image_dimension_at_border
