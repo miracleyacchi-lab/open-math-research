@@ -1,0 +1,4 @@
+SIX_ONEは元の第三標点と余因子の読戻しを独立検証済み。既存の能動列に通常列を足す境界の試験／封印状態: 検証待ち。対象ロスターでの非零 minor、全 hLocal、無条件 GridSpan・公式根は残る。
+第三ギャップの旧223・Wing4は旧合格ソースを変更せず必要依存だけを復元する。新しい387統合の候補ソースを先行し、現時点で無条件統合として未認定。
+UPPER47の117鍵は具体的な順序付き群対の証人付き。逆包含のLean証明、同じ配置での階数は別。
+G29の次の原証跡: G29Small01Words0Receipt9Part0, G29Small01Words0Receipt9Part1, G29Small01Words0Receipt9Part2, G29Small01Words0Receipt9Part3。34/38ブロック。BAND窓0は標点95の薄い座標まで、最初の全物理積と核基底は未認定。公式提出なし。
