@@ -1,0 +1,159 @@
+G29FullWidth33Endpoint sha256=1b163593612b1079084f65bb6b0050bbff5cfb37e34f61dd3d2c78f5b17a3953
+wall=2.740 peakKiB=3011632 exit=0
+wall=3.241 peakKiB=2596912 exit=0
+'RectangularH3.External.G29.original_singleton74_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.original_full_width33' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29FullWidth33Endpoint
+
+G29KrylovRecurrence sha256=c226616fd8f2e5c9d96f36ef44e8052193202a564ab93b4ec18ff2f552f078c0
+wall=2.630 peakKiB=2341232 exit=0
+wall=2.723 peakKiB=2007792 exit=0
+'RectangularH3.Krylov.charpoly_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Krylov.det_ne_zero_of_reverse_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29KrylovRecurrence
+
+G29KrylovBezout sha256=b871ebedf50dce27cfec3ff18d8774ca0d997d2c11a8f843601fc1d521e35403
+wall=2.677 peakKiB=2335120 exit=0
+wall=3.200 peakKiB=2006572 exit=0
+'RectangularH3.Krylov.det_ne_zero_of_krylov_bezout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Krylov.det_ne_zero_of_checked_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29KrylovBezout
+
+G29KrylovStream sha256=771ebdddec07189b42e5eec8ed48a8271d4abdea1c6a1b43fe88f73687bbd833
+wall=2.318 peakKiB=2325240 exit=0
+wall=2.837 peakKiB=2006372 exit=0
+'RectangularH3.Krylov.checkChain_sound' does not depend on any axioms
+'RectangularH3.Krylov.checkChain_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29KrylovStream
+
+G29KrylovPackedPilot01 sha256=c562d06e665c6a2de736d3498b26cd8af485e8e171e45e82b2114115bc78cbbd
+wall=25.043 peakKiB=3194048 exit=0
+wall=42.725 peakKiB=3464920 exit=0
+'RectangularH3.Krylov.Pilot01.checked_first_four' does not depend on any axioms
+replaying G29KrylovPackedPilot01
+
+G29KrylovModularBridge sha256=8ef8ce2d8b4064d11aa7218226eb3a79e60682e0ae24c66dd39fdf2c0dcca900
+wall=2.798 peakKiB=2363588 exit=0
+wall=3.112 peakKiB=2050856 exit=0
+'RectangularH3.Krylov.complex_transpose_surj_of_scaled_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29KrylovModularBridge
+
+G29KrylovPackedPolynomial sha256=0bb658536cfcd72b95d7f43a1c56413e33bc68d4a9a91e16aba93f9033ad1573
+wall=2.271 peakKiB=2003832 exit=0
+wall=2.502 peakKiB=1716896 exit=0
+'RectangularH3.Krylov.prefix_coeff_mod_of_packed_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29KrylovPackedPolynomial
+
+G29KrylovPolyPilot01 sha256=667d84a551296057baaa57cdcfbfbe7346121a998611c6bbfdb4dc5f14b550cb
+wall=5.644 peakKiB=2000640 exit=0
+wall=2.666 peakKiB=1716992 exit=0
+'RectangularH3.Krylov.PolyPilot01.pade_product01' depends on axioms: [propext]
+'RectangularH3.Krylov.PolyPilot01.bezout_product01' does not depend on any axioms
+replaying G29KrylovPolyPilot01
+
+Upper47Union sha256=dc44fbe59d4f26041a817c7c69a3dce0d0953b0392a93ba8446ec0b9dda5f96d
+wall=3.623 peakKiB=3119596 exit=0
+wall=3.878 peakKiB=2700732 exit=0
+'RectangularH3.Upper47Union.verified_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Upper47Union.upper47_of_remain' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Upper47Union
+
+ProjectiveOuterCommonFrame143 sha256=e6553c01738f504e9dfdc62a7f7fe8ae2b0e85b1f408f7d61deef5a6a1f36a1f
+wall=6.454 peakKiB=2858748 exit=0
+wall=3.771 peakKiB=2484728 exit=0
+'RectangularH3.Projective.actual_outer_frame_on_common_arc143' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying ProjectiveOuterCommonFrame143
+
+G29Mixed89SparseData sha256=89910de9c017cf5fded41efc27a373bbc2a67643314ce4b610301ec8fa06b65e
+wall=4.256 peakKiB=3261936 exit=0
+wall=4.855 peakKiB=2830040 exit=0
+'RectangularH3.External.G29.Mixed89.checked_labels' depends on axioms: [propext]
+'RectangularH3.External.G29.Mixed89.own8_axes' depends on axioms: [propext, Quot.sound]
+'RectangularH3.External.G29.Mixed89.own9_axes' depends on axioms: [propext, Quot.sound]
+replaying G29Mixed89SparseData
+
+G29Mixed89Address sha256=397f86cfbe40d4de4533d7c9d8264768f1e8ea6c9bbd956b1de070ee3032f845
+wall=17.159 peakKiB=3046116 exit=0
+wall=5.240 peakKiB=2630568 exit=0
+'RectangularH3.External.G29.Mixed89.toPhys_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.Mixed89.encoded_toPhys' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29Mixed89Address
+
+G29Mixed89Allowed sha256=650504b5f3b992bb517706e4f7678131e78fdde52ef6032e1136115e926722ea
+wall=6.635 peakKiB=3322896 exit=0
+wall=5.500 peakKiB=2910644 exit=0
+'RectangularH3.External.G29.Mixed89.checked_allowed' depends on axioms: [propext, Quot.sound]
+'RectangularH3.External.G29.Mixed89.pointRows_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.Mixed89.pointRows_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29Mixed89Allowed
+
+G29Mixed89Arms sha256=1513fe509044b2e6ea054a657d3e763e18e61a5b1ec9f1eb4b95acf7ff600828
+wall=3.098 peakKiB=3037440 exit=0
+wall=3.545 peakKiB=2612564 exit=0
+'RectangularH3.External.G29.Mixed89.ownX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.Mixed89.ownY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.Mixed89.fullRows89_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.Mixed89.fullRows89_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29Mixed89Arms
+
+G29Mixed89SupportCore sha256=43fb1463abec62b5332dfc72ffec156e5c10885e99489eb0075578650b0deef5
+wall=3.841 peakKiB=3022540 exit=0
+wall=3.935 peakKiB=2607676 exit=0
+'RectangularH3.External.G29.Mixed89.recipeSupport_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.Mixed89.projected89_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.Mixed89.orderedSupport_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29Mixed89SupportCore
+
+CenteredPhasePrimitive sha256=c465ab20d488e4f1cf5b42986842d8c825c6138d911749a780d1da31f58a6d18
+wall=1.482 peakKiB=1635788 exit=0
+wall=2.203 peakKiB=1365000 exit=0
+'RectangularH3.Centered.PhasePrimitive.roster_slack_shared_period' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.PhasePrimitive.balanced_shifted_primitive_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CenteredPhasePrimitive
+
+CenteredActualPhase sha256=dee1c3798173ffaf59bbc972b829d3828bd06508b533806afdb7d58dc9d95c67
+wall=1.295 peakKiB=1618824 exit=0
+wall=2.097 peakKiB=1360376 exit=0
+'RectangularH3.Centered.PhasePrimitive.pairedDiscrepancy_period' depends on axioms: [propext, Quot.sound]
+'RectangularH3.Centered.PhasePrimitive.pairedCenteredTarget_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CenteredActualPhase
+
+ThirdMatchingResidueActualNext sha256=4db2d4ba6089309fab5eb395cc11db3d87b332cdd1acb21f3fc517ea574aaae5
+wall=2.842 peakKiB=2997060 exit=0
+wall=4.384 peakKiB=2583444 exit=0
+'RectangularH3.EarlyTransport46.matching_residue_actual_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThirdMatchingResidueActualNext
+
+ThirdAllocA9B3 sha256=170e9a2b210bc5b4a7f87783e63401d6d3e86511428c1995b7bde39c54d3d565
+wall=4.295 peakKiB=2167988 exit=0
+wall=5.044 peakKiB=1900028 exit=0
+'RectangularH3.EarlyTransport46.allocationsA9B3_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThirdAllocA9B3
+
+ThirdAllocA9B2 sha256=1ec10723e403107abac1e1e2b87eb7e1b2ad6a5602ad19f29b2243275b66c897
+wall=8.619 peakKiB=2299836 exit=0
+wall=6.859 peakKiB=2041384 exit=0
+'RectangularH3.EarlyTransport46.allocationsA9B2_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThirdAllocA9B2
+
+ThirdAllocA9B1 sha256=0f4644cdf9eae7ee75263fb6a6ad07046bfdb378819ef2617f8b3179bcb7e484
+wall=5.521 peakKiB=2267076 exit=0
+wall=6.186 peakKiB=2005896 exit=0
+'RectangularH3.EarlyTransport46.allocationsA9B1_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThirdAllocA9B1
+
+ThirdAllocA9B0 sha256=804c67641bef75d151f7833a5de09b0aea55b9ebde61b6deed5cc53f24d73a11
+wall=5.004 peakKiB=2237836 exit=0
+wall=5.977 peakKiB=1976748 exit=0
+'RectangularH3.EarlyTransport46.allocationsA9B0_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThirdAllocA9B0
+
+OuterNearCollisionSites sha256=045bae47a8d583840944d445620bb8ff370601d7b6e50613f02404b669fa9b91
+wall=3.423 peakKiB=3069504 exit=0
+wall=3.547 peakKiB=3069504 exit=0
