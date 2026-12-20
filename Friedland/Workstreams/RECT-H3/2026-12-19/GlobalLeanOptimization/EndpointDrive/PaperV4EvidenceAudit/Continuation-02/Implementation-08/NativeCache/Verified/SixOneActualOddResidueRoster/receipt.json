@@ -1,0 +1,61 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneActualOddResidueRoster",
+    "source": "3eb97c045f3a4b8be50cec78792928fb746c3d23213db246e6b4315e3828b2ea",
+    "inputs": {},
+    "recipe": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.actualD1OddResidueRoster"
+    ],
+    "position": "FIRSTAXES:Physical:SixOneActualOddResidueRoster",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneActualOddResidueRoster.olean",
+      "SixOneActualOddResidueRoster.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.181
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.032
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneActualOddResidueRoster"
+    ],
+    "exit": 0,
+    "seconds": 2.927
+  },
+  "sha256": {
+    "AxiomAudit.lean": "3d7d97c16ce57bdc0b8c2067497fc89312f4ff6b96ff47073168079a1b9e0504",
+    "SixOneActualOddResidueRoster.lean": "3eb97c045f3a4b8be50cec78792928fb746c3d23213db246e6b4315e3828b2ea",
+    "SixOneActualOddResidueRoster.olean": "82ec70883c3a92232d4ec122ade7143e478656069408f273b6d6692281953fed",
+    "axioms.log": "afef111550cd6732501d00fa1eca2284a9cfd13c0bbb1c264bd3fda5197c6378",
+    "kernel.log": "f0167744ec0c1717dfe71fbf12df21907496876dc8496f6cae750adf2ed49cd5",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
