@@ -1,0 +1,70 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineCase3aFixedPAndRadicalSamePoint",
+    "source": "dfce3d60fa346ae942c9ecf6f2fad338931ce91a3ab3a9c3d0aaa8a71a55d203",
+    "inputs": {
+      "SharedSpineCase3aFixedPLiteralGuard.olean": "c63aaed0d58c98b77221cb6c6e36fe2ef7f7c07ce0f1088a5aaad2fd72d03112",
+      "SharedSpineActualSelectedCase3aPoint.olean": "8e0b7cda0d4900358475dfd80fe39ab7c7974e688adaa8c4b4eee72c2b284767",
+      "SharedSpineActualCommonRadicalGuard.olean": "02fa07c27c0ccc8c342f7745fef1ca65af3b96d572174b9456643dc689ea80ff",
+      "SharedSpineActualRadicalCommonDimension.olean": "1a26d832f1fae7465dba8fa8ead0694c5300775f1239792d790acb48659a3e18"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_case3a_fixedP_and_radical_same_point"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineCase3aFixedPAndRadicalSamePoint.olean",
+      "SharedSpineCase3aFixedPAndRadicalSamePoint.lean"
+    ],
+    "exit": 0,
+    "seconds": 5.231
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.227
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineCase3aFixedPAndRadicalSamePoint"
+    ],
+    "exit": 0,
+    "seconds": 3.023
+  },
+  "sha256": {
+    "AxiomAudit.lean": "fe6dde8d52490bd8c0589de6da386631f239d1737d29ce15dc745c0d55e8403c",
+    "SharedSpineCase3aFixedPAndRadicalSamePoint.lean": "dfce3d60fa346ae942c9ecf6f2fad338931ce91a3ab3a9c3d0aaa8a71a55d203",
+    "SharedSpineCase3aFixedPAndRadicalSamePoint.olean": "fd3248c7ce75624211cd0426b6e4e2690ef772b34b795c203875dea22922203c",
+    "axioms.log": "3322fe6e557fd883ab6119a603c38a7a2d978d5c44384fb9df71d8cb8e3cf269",
+    "inputs/SharedSpineActualCommonRadicalGuard.olean": "02fa07c27c0ccc8c342f7745fef1ca65af3b96d572174b9456643dc689ea80ff",
+    "inputs/SharedSpineActualRadicalCommonDimension.olean": "1a26d832f1fae7465dba8fa8ead0694c5300775f1239792d790acb48659a3e18",
+    "inputs/SharedSpineActualSelectedCase3aPoint.olean": "8e0b7cda0d4900358475dfd80fe39ab7c7974e688adaa8c4b4eee72c2b284767",
+    "inputs/SharedSpineCase3aFixedPLiteralGuard.olean": "c63aaed0d58c98b77221cb6c6e36fe2ef7f7c07ce0f1088a5aaad2fd72d03112",
+    "kernel.log": "a1af93dd8f6e6d9ba1e60cb8d78fe8e20e39744f4aea05c8944230c4095f4458",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "3322fe6e557fd883ab6119a603c38a7a2d978d5c44384fb9df71d8cb8e3cf269"
+  }
+}

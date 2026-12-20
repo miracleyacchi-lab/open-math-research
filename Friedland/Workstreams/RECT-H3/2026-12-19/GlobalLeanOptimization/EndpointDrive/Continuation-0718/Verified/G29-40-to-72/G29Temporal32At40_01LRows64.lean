@@ -1,0 +1,7 @@
+import G29Temporal32At40_01LData
+namespace RectangularH3.Krylov.G29Temporal32At40_01L
+set_option maxRecDepth 32000
+set_option maxHeartbeats 22000000
+theorem checkedPackedRows64 : checkPackedRowRange 64 64=true := by decide +kernel
+#print axioms checkedPackedRows64
+end RectangularH3.Krylov.G29Temporal32At40_01L

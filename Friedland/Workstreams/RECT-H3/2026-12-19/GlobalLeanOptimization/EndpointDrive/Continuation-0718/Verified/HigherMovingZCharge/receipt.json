@@ -1,0 +1,61 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "HigherMovingZCharge",
+    "source": "ecc92cedd8b25e1d939d8e79388bf6a569c5194c230993aa49b5f6efdc762b39",
+    "inputs": {},
+    "recipe": "9ed88a5513f9ade47d6f7c294df422ee02c0f17e8ebc2ae920a325f2faad8900",
+    "decls": [
+      "RectangularH3.LowDeficit.higher_moving_z_rank_charge"
+    ],
+    "position": "HIGHER:moving-z-charge",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "HigherMovingZCharge.olean",
+      "HigherMovingZCharge.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.017
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.118
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "HigherMovingZCharge"
+    ],
+    "exit": 0,
+    "seconds": 2.02
+  },
+  "sha256": {
+    "AxiomAudit.lean": "7debc24e78bb64783d14fa058cd61f568894819c7ff02ac9697a7dc40a4e43b2",
+    "HigherMovingZCharge.lean": "ecc92cedd8b25e1d939d8e79388bf6a569c5194c230993aa49b5f6efdc762b39",
+    "HigherMovingZCharge.olean": "2c747d913ddd5242b4fe43e682ac35ace09a276ae2f8ab40805fd6a510779f60",
+    "axioms.log": "856e947682e5d53eaf47d17500492166dd71d6ec21bf86465bafc6de48b85992",
+    "kernel.log": "63ae479f47d49eff0394b9216a79fc46302a17e19254af2db8fe7e237e7b5bf0",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "9ed88a5513f9ade47d6f7c294df422ee02c0f17e8ebc2ae920a325f2faad8900",
+    "strict.log": "856e947682e5d53eaf47d17500492166dd71d6ec21bf86465bafc6de48b85992"
+  }
+}

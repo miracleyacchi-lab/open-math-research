@@ -1,0 +1,28 @@
+Remaining: 377
+1 377 Mathlib/Analysis/Asymptotics/TVS.lean
+2 377 Mathlib/Analysis/Calculus/FDeriv/Defs.lean
+3 377 Mathlib/Analysis/Normed/Operator/Asymptotics.lean
+4 377 Mathlib/Analysis/Calculus/TangentCone/Defs.lean
+5 377 Mathlib/Analysis/Calculus/TangentCone/Basic.lean
+6 377 Mathlib/Analysis/Calculus/TangentCone/DimOne.lean
+7 377 Mathlib/Analysis/Calculus/FDeriv/Basic.lean
+8 377 Mathlib/Analysis/Calculus/FDeriv/Congr.lean
+9 377 Mathlib/Analysis/Calculus/FDeriv/Const.lean
+10 377 Mathlib/Analysis/Calculus/TangentCone/Real.lean
+11 377 Mathlib/Analysis/Normed/Operator/NNNorm.lean
+12 377 Mathlib/Analysis/Normed/Operator/Bilinear.lean
+h3-restored-v4/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Bilinear.lean:310:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm ((Fₗ →L[𝕜] Gₗ) →L[𝕜] (E →L[𝕜] Fₗ) →L[𝕜] E →L[𝕜] Gₗ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+h3-restored-v4/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Bilinear.lean:331:53: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (E →L[𝕜] (Eₗ →L[𝕜] Fₗ) →L[𝕜] Eₗ →L[𝕜] Gₗ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+h3-restored-v4/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Bilinear.lean:333:14: error(lean.unknownIdentifier): Unknown identifier `Eₗ`
+h3-restored-v4/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Bilinear.lean:333:31: error(lean.unknownIdentifier): Unknown identifier `Eₗ`
+h3-restored-v4/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Bilinear.lean:337:53: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm ((Eₗ →L[𝕜] E) →L[𝕜] Fₗ →L[𝕜] Eₗ →L[𝕜] Gₗ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+h3-restored-v4/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Bilinear.lean:338:6: error: Failed to rewrite using equation theorems for `precompL`
