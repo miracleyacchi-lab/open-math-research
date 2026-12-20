@@ -1,0 +1,1 @@
+Independent checker confirmed the strict SameRaw SHARED_SPINE §2 integration, the general POLES hit-coordinate layout (with its original special-case exclusion), and the incoming BAND carry unique readback. These do not certify full Schubert/LOWDEFICIT, POLES reserve or complete GridSpan. Earlier two checkpoints in this pass remain ancestors. No official submission.
