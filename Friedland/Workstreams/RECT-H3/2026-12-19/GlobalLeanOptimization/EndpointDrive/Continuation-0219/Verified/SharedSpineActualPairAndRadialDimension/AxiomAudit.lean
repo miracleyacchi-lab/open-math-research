@@ -1,0 +1,2 @@
+import SharedSpineActualPairAndRadialDimension
+#print axioms RectangularH3.SharedSpine.Literal.actual_pair_and_radial_dimension_of_literal_rank

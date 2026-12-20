@@ -1,0 +1,65 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineScalarPhysicalFactoredRoster",
+    "source": "ed61bc92a8bcca59eecf9a07f5c69560ec72ffcf8e5a06a55d2fe649cbd93143",
+    "inputs": {
+      "SharedSpinePhysicalRadialRoster.olean": "7687f303f29cd0fa47c6f59d7d25562698ad58c26ea71bf7fd82e18be20db4eb"
+    },
+    "recipe": "66aceb421edd1bbfb3d13b82228ee3f3131acc6d7cd2dd152b775d3b026fa8ca",
+    "decls": [
+      "RectangularH3.SharedSpine.scalar_physical_full_surjective",
+      "RectangularH3.SharedSpine.scalar_physical_factored_full_roster"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineScalarPhysicalFactoredRoster.olean",
+      "SharedSpineScalarPhysicalFactoredRoster.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.381
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.368
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineScalarPhysicalFactoredRoster"
+    ],
+    "exit": 0,
+    "seconds": 2.427
+  },
+  "sha256": {
+    "AxiomAudit.lean": "2d664717c48d98501190782042926b11a252ce87ef15b4cadb407ed9477cdf51",
+    "SharedSpineScalarPhysicalFactoredRoster.lean": "ed61bc92a8bcca59eecf9a07f5c69560ec72ffcf8e5a06a55d2fe649cbd93143",
+    "SharedSpineScalarPhysicalFactoredRoster.olean": "ff8ef3f53b72c98bd157420dab95c9b16b72a5e93a29f761ff23b9d6c9838884",
+    "axioms.log": "ea3148a421af8b059560c872b436cec86c6b9f16ce79e2865e24f0be987dfa01",
+    "inputs/SharedSpinePhysicalRadialRoster.olean": "7687f303f29cd0fa47c6f59d7d25562698ad58c26ea71bf7fd82e18be20db4eb",
+    "kernel.log": "830cef642b4032355f7ebd860224768a800c14fb96817766a81f713130f0cdb8",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "66aceb421edd1bbfb3d13b82228ee3f3131acc6d7cd2dd152b775d3b026fa8ca",
+    "strict.log": "ea3148a421af8b059560c872b436cec86c6b9f16ce79e2865e24f0be987dfa01"
+  }
+}

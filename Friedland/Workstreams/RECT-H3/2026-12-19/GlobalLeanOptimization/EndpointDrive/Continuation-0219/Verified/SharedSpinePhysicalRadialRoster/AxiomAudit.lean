@@ -1,0 +1,2 @@
+import SharedSpinePhysicalRadialRoster
+#print axioms RectangularH3.SharedSpine.scalar_physical_roster

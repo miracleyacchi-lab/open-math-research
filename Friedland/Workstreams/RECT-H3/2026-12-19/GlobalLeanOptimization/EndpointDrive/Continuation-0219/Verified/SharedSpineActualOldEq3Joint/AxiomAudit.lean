@@ -1,0 +1,2 @@
+import SharedSpineActualOldEq3Joint
+#print axioms RectangularH3.SharedSpine.affine_normal_eq3_supplies_scalar_joint

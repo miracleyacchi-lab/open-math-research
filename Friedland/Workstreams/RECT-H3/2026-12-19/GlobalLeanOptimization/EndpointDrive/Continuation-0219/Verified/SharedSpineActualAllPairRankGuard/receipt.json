@@ -1,0 +1,64 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineActualAllPairRankGuard",
+    "source": "9dc89142d075fc82093b541be5c265a8d647a11534b44ee8084e3b2ceecebc3e",
+    "inputs": {
+      "SharedSpineActualPairAndRadialDimension.olean": "8c7e63cb2eb8085f4940a70aa7ade6a317ac0d8ea29277f4d45a15df49b98071"
+    },
+    "recipe": "66aceb421edd1bbfb3d13b82228ee3f3131acc6d7cd2dd152b775d3b026fa8ca",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_all_pair_dimensions_guard"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineActualAllPairRankGuard.olean",
+      "SharedSpineActualAllPairRankGuard.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.027
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.623
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineActualAllPairRankGuard"
+    ],
+    "exit": 0,
+    "seconds": 2.624
+  },
+  "sha256": {
+    "AxiomAudit.lean": "88382c27897341c32b75ef027198153f85514f1978d55a92da26e1637cbf18ce",
+    "SharedSpineActualAllPairRankGuard.lean": "9dc89142d075fc82093b541be5c265a8d647a11534b44ee8084e3b2ceecebc3e",
+    "SharedSpineActualAllPairRankGuard.olean": "92fa7d10bcb39b6aea5be7c62955485751dc1f9c82a8872993264e6a5f79fe9a",
+    "axioms.log": "30ec630374d991f37314095a694d572c3f0c5c39c8cf1a4dcefdf2a68f5817ee",
+    "inputs/SharedSpineActualPairAndRadialDimension.olean": "8c7e63cb2eb8085f4940a70aa7ade6a317ac0d8ea29277f4d45a15df49b98071",
+    "kernel.log": "ee0a3543c64b345c5ebe3e4002448409d5a07de32b4b1af6f2d21a4b5d891192",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "66aceb421edd1bbfb3d13b82228ee3f3131acc6d7cd2dd152b775d3b026fa8ca",
+    "strict.log": "30ec630374d991f37314095a694d572c3f0c5c39c8cf1a4dcefdf2a68f5817ee"
+  }
+}

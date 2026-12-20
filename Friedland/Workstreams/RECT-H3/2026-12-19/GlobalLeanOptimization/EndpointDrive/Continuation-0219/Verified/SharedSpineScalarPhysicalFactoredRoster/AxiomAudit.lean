@@ -1,0 +1,3 @@
+import SharedSpineScalarPhysicalFactoredRoster
+#print axioms RectangularH3.SharedSpine.scalar_physical_full_surjective
+#print axioms RectangularH3.SharedSpine.scalar_physical_factored_full_roster
