@@ -1,0 +1,8 @@
+G29Temporal32At8_01L.lean: OK
+G29Temporal01LBoundary40.lean: OK
+G29Temporal32At8_01L failed
+/workspace/scratch/2ad3bf610b58/h3-g29-rehydrate/left32/G29Temporal32At8_01L.lean:43:59: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+'RectangularH3.Krylov.G29Temporal32At8_01L.checked_observer' depends on axioms: [propext]
+'RectangularH3.Krylov.G29Temporal32At8_01L.checked_rows' depends on axioms: [propext, sorryAx]
