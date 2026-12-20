@@ -1,0 +1,2 @@
+import SixOneActualRawReceiverPhysical
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_raw_receiver_to_completed_physical

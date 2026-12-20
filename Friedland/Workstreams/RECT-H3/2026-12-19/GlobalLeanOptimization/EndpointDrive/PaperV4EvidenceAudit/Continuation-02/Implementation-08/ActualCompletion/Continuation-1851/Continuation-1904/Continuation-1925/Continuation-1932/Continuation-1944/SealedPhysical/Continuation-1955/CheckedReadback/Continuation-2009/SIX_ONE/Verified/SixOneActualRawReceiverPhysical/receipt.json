@@ -1,0 +1,68 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneActualRawReceiverPhysical",
+    "source": "6e885281618232b911cda141fbf36e2fb98293751e73924ab0683851007786a3",
+    "inputs": {
+      "SixOneActualAllExteriorEval.olean": "4d62833703eddd62983017f89e2533d7b66f6ba42d8fd7d7be96787c7d9862e8",
+      "SixOneActualEvaluatedRawFrames.olean": "d1a5f849021f1cd9dcb892bab5a59fe04f18a5e369d6c5004b7617337ff5d4fc",
+      "SixOneActualCompletedPhysical.olean": "f945f7df0ff86bcab6017768dcc819a2bfee9a545102fe3788b09a20ae06264f"
+    },
+    "recipe": "0fa7d854141b1fb85af70178abe5888c925b491e32b1ed4d367838b9ab9d8fb0",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.actualD1_raw_receiver_to_completed_physical"
+    ],
+    "position": "FIRSTAXES:full-receiver:SixOneActualRawReceiverPhysical",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneActualRawReceiverPhysical.olean",
+      "SixOneActualRawReceiverPhysical.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.126
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.681
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneActualRawReceiverPhysical"
+    ],
+    "exit": 0,
+    "seconds": 3.131
+  },
+  "sha256": {
+    "AxiomAudit.lean": "9af321c0c90795c3699efec93df04d78572bc19deeb76c994bde8eb14322b09e",
+    "SixOneActualRawReceiverPhysical.lean": "6e885281618232b911cda141fbf36e2fb98293751e73924ab0683851007786a3",
+    "SixOneActualRawReceiverPhysical.olean": "a5db9857f4d4385db864bbd7f45870c14856d4c75394bbd0ea1fbcaf9c1845bd",
+    "axioms.log": "d89b4b1f9136ca75392c18695ffb51090ecf68d2118a55f0cdefa61f0f69ebea",
+    "inputs/SixOneActualAllExteriorEval.olean": "4d62833703eddd62983017f89e2533d7b66f6ba42d8fd7d7be96787c7d9862e8",
+    "inputs/SixOneActualCompletedPhysical.olean": "f945f7df0ff86bcab6017768dcc819a2bfee9a545102fe3788b09a20ae06264f",
+    "inputs/SixOneActualEvaluatedRawFrames.olean": "d1a5f849021f1cd9dcb892bab5a59fe04f18a5e369d6c5004b7617337ff5d4fc",
+    "kernel.log": "b3652a43661f148a19539a535479c7d8bf84fa564949b5878515b6998135fa71",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "0fa7d854141b1fb85af70178abe5888c925b491e32b1ed4d367838b9ab9d8fb0",
+    "strict.log": "d89b4b1f9136ca75392c18695ffb51090ecf68d2118a55f0cdefa61f0f69ebea"
+  }
+}

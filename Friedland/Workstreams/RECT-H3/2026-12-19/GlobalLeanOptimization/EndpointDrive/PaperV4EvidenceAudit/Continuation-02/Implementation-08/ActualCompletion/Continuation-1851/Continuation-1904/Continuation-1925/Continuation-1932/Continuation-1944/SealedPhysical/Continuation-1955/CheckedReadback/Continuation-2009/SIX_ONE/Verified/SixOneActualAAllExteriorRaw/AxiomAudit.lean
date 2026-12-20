@@ -1,0 +1,3 @@
+import SixOneActualAAllExteriorRaw
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1A_all_exterior_raw
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1B_all_exterior_raw
