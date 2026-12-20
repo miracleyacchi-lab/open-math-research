@@ -1,0 +1,64 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineCase3aSchubertCoordinateRepair",
+    "source": "adde732c8f99105c375adcb812efb076ddd789c1b8ac16ab2ec785eeb2913ddd",
+    "inputs": {
+      "SharedSpineSchubertSimultaneousPullback.olean": "c9ecd7b17d06c3ef0068598024d0ef6a880d3578d52c507d39e0b731f948abea"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_case3a_schubert_invertible_coordinates"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineCase3aSchubertCoordinateRepair.olean",
+      "SharedSpineCase3aSchubertCoordinateRepair.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.277
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.727
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineCase3aSchubertCoordinateRepair"
+    ],
+    "exit": 0,
+    "seconds": 2.574
+  },
+  "sha256": {
+    "AxiomAudit.lean": "5dc568dd7b44bb20de325ed2f83b57af2662c060f8ca5c41839e182da26dedfc",
+    "SharedSpineCase3aSchubertCoordinateRepair.lean": "adde732c8f99105c375adcb812efb076ddd789c1b8ac16ab2ec785eeb2913ddd",
+    "SharedSpineCase3aSchubertCoordinateRepair.olean": "132bb057b9a9b7adde2e9b188d5fd3ba8ae5a29f263515e9db6fa1ae3dc1b611",
+    "axioms.log": "17d2bf7f4d75132754c1620198185f2562e33762d9f868bf475bc88804f6f738",
+    "inputs/SharedSpineSchubertSimultaneousPullback.olean": "c9ecd7b17d06c3ef0068598024d0ef6a880d3578d52c507d39e0b731f948abea",
+    "kernel.log": "3d02810a3b1f867fc55c07ce7ae051de5a2f9b99c8038a034953ef9f7479497b",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "17d2bf7f4d75132754c1620198185f2562e33762d9f868bf475bc88804f6f738"
+  }
+}

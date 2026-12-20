@@ -1,0 +1,70 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineCase3aFormula4AtNativePoint",
+    "source": "9ffa87da99d839d7dfc19884905e968c2d9c1006a04b65605ec182e69b50200d",
+    "inputs": {
+      "SharedSpineCase3aOutsideSpanOnContactPoint.olean": "205c32bb2df5bddbaf9e9a568ceac86c443e0acc684580bd6290cbd9a03c09f5",
+      "SharedSpineActualStaticSupportRankReadback.olean": "7171297e9fa278661797e91bb7a2765ada3defc07c8562b5639faa85f2fedfa0",
+      "SharedSpineSameContactCharge.olean": "abb546d6f3da6af8574cb92b24d27b0ae3fdde901948dc91a5b8cc664968d96a",
+      "SharedSpineActualMatrixCoordinatePivot.olean": "c8a5fd4c39b7890078bdb665847b827083fe5fea67d82e44129b8c06b24ea19c"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_case3a_formula4_at_native_point"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineCase3aFormula4AtNativePoint.olean",
+      "SharedSpineCase3aFormula4AtNativePoint.lean"
+    ],
+    "exit": 0,
+    "seconds": 8.95
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.62
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineCase3aFormula4AtNativePoint"
+    ],
+    "exit": 0,
+    "seconds": 3.128
+  },
+  "sha256": {
+    "AxiomAudit.lean": "54556853df8562d71c964d52b35785282bf5ed181d3c7aeaa14ff79b40cd905e",
+    "SharedSpineCase3aFormula4AtNativePoint.lean": "9ffa87da99d839d7dfc19884905e968c2d9c1006a04b65605ec182e69b50200d",
+    "SharedSpineCase3aFormula4AtNativePoint.olean": "19a55ceb46dd33e1269697ea3b67b480d2f27d514356d24048ba82eda88d6eb6",
+    "axioms.log": "951ec0db4f164f76d837051ae93f42e29ce68cb50386874b5f45158eec1b8d34",
+    "inputs/SharedSpineActualMatrixCoordinatePivot.olean": "c8a5fd4c39b7890078bdb665847b827083fe5fea67d82e44129b8c06b24ea19c",
+    "inputs/SharedSpineActualStaticSupportRankReadback.olean": "7171297e9fa278661797e91bb7a2765ada3defc07c8562b5639faa85f2fedfa0",
+    "inputs/SharedSpineCase3aOutsideSpanOnContactPoint.olean": "205c32bb2df5bddbaf9e9a568ceac86c443e0acc684580bd6290cbd9a03c09f5",
+    "inputs/SharedSpineSameContactCharge.olean": "abb546d6f3da6af8574cb92b24d27b0ae3fdde901948dc91a5b8cc664968d96a",
+    "kernel.log": "99200fd78046fba70aae87e13998d4491c20e233540d36304e5e56d98ef68e97",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "951ec0db4f164f76d837051ae93f42e29ce68cb50386874b5f45158eec1b8d34"
+  }
+}
