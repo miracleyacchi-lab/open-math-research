@@ -1,0 +1,11 @@
+def radialPivot : Fin 30 → Fin 48 := ![0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,35]
+
+def radialFree : Fin 18 → Fin 48 := ![29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47]
+
+def radialDet : ℤ := -744742008400388616593828447369129619914122057330562752350401791882759159575500202344106444808464062505084570581701458095891606618285904
+
+theorem radialFreeCheck : radialF.submatrix id radialFree = radialDet • (1 : Matrix (Fin 18) (Fin 18) ℤ) := by
+  ext i j
+  revert j
+  fin_cases i <;> decide +kernel
+

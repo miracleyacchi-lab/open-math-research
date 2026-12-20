@@ -1,0 +1,11 @@
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.ZMod.Basic
+import Lean.Elab.Tactic.Omega
+
+import Mathlib.Tactic.FinCases
+
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 16000
+namespace RectH3.Generated.Poles_Reserve
+open Matrix

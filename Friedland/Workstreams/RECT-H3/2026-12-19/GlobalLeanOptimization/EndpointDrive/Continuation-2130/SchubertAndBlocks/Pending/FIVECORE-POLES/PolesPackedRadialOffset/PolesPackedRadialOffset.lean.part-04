@@ -1,0 +1,5 @@
+         _ ≤ ∑ _ : Fin 48, 2^20 := Finset.sum_le_sum (fun j _ => (radialLeftBounds i j).2)
+         _ = _ := by simp
+    exact (Nat.mul_le_mul_left (2^453) h).trans_lt (by decide +kernel)
+#print axioms radialAnnihilate
+end RectH3.Generated.Poles_Reserve

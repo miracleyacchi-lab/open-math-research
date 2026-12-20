@@ -1,0 +1,72 @@
+/workspace/scratch/2ad3bf610b58/h3-upper47-marked42-audit/src/Upper47PhysicalMarkRows.lean:80:60: error: Application type mismatch: The argument
+  he
+has type
+  relabelCellRow L ρ k x = relabelCellRow L ρ k y
+but is expected to have type
+  x = y
+in the application
+  congrArg (fun w => w.2) he
+/workspace/scratch/2ad3bf610b58/h3-upper47-marked42-audit/src/Upper47PhysicalMarkRows.lean:97:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if (relabelLayoutRows L ρ).mark k = some (relabelCellRow L ρ k i) then ?m.118 else ?m.119
+in the target expression
+  1 = if (relabelLayoutRows L ρ).mark k = some (relabelCellRow L ρ k i) then 1 else 0
+
+case pos
+G : Type u_1
+L : MarkedLayout G
+g h : G
+ρ : Equiv.Perm (Fin L.a)
+k : G
+i : Cell L k
+hall : (relabelLayoutRows L ρ).mark k = some (relabelCellRow L ρ k i) ↔ L.mark k = some i
+hm : L.mark k = some i
+⊢ 1 = if (relabelLayoutRows L ρ).mark k = some (relabelCellRow L ρ k i) then 1 else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    relabelCellRow L ρ k i
+  has type
+    Cell L k
+  but is expected to have type
+    Cell (relabelLayoutRows L ρ) k
+  in the application
+    some (relabelCellRow L ρ k i)
+/workspace/scratch/2ad3bf610b58/h3-upper47-marked42-audit/src/Upper47PhysicalMarkRows.lean:98:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if (relabelLayoutRows L ρ).mark k = some (relabelCellRow L ρ k i) then ?m.132 else ?m.133
+in the target expression
+  0 = if (relabelLayoutRows L ρ).mark k = some (relabelCellRow L ρ k i) then 1 else 0
+
+case neg
+G : Type u_1
+L : MarkedLayout G
+g h : G
+ρ : Equiv.Perm (Fin L.a)
+k : G
+i : Cell L k
+hall : (relabelLayoutRows L ρ).mark k = some (relabelCellRow L ρ k i) ↔ L.mark k = some i
+hm : ¬L.mark k = some i
+⊢ 0 = if (relabelLayoutRows L ρ).mark k = some (relabelCellRow L ρ k i) then 1 else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    relabelCellRow L ρ k i
+  has type
+    Cell L k
+  but is expected to have type
+    Cell (relabelLayoutRows L ρ) k
+  in the application
+    some (relabelCellRow L ρ k i)
+'RectangularH3.External.Upper47.physical_two_mark_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.External.Upper47.relabel_rawR_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.Upper47.relabel_rawD_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.Upper47.relabel_rawPrivate_eval_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.External.Upper47.relabel_markPolynomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,11 @@
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 20000000
+theorem radialLeftBounds (i : Fin 30) :
+    ∀ j : Fin 48, 0 ≤ reserveRadial i j ∧ radialLeft i j ≤ 2^20 := by
+  fin_cases i <;> decide +kernel
+theorem radialRightBounds (i : Fin 18) :
+    ∀ j : Fin 48, 0 ≤ radialF i j + (2^453 : ℤ) ∧ radialRight j i ≤ 2^454 := by
+  fin_cases i <;> decide +kernel
+theorem radialOffsetReadback (j : Fin 48) :
+    pack (2^485) (List.ofFn (radialRight j)) = radialOffsetPack j := by

@@ -1,0 +1,10 @@
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpineLiteralPivotKernel.lean:86:4: error: Type mismatch: After simplification, term
+  Eq.symm hi
+ has type
+  @Eq ℂ[X] ((A *ᵥ N) i) 0
+but is expected to have type
+  @Eq ℂ[X] ((A *ᵥ N) i) (0 i)
+'RectangularH3.SharedSpine.fixed_pivot_section_original_indices' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

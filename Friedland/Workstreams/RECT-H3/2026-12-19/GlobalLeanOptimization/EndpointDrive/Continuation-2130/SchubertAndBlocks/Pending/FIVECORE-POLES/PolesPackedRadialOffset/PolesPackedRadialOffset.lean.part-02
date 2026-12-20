@@ -1,0 +1,11 @@
+  fin_cases j <;> decide +kernel
+theorem radialDotPack (i : Fin 30) :
+    (∑ j : Fin 48, radialLeft i j * radialOffsetPack j) =
+    pack (2^485) (List.ofFn (fun _ : Fin 18 => 2^453 * ∑ j : Fin 48, radialLeft i j)) := by
+  fin_cases i <;> decide +kernel
+
+theorem radialAnnihilate : reserveRadial * radialF.transpose = 0 := by
+  apply integer_annihilation_of_offset_pack reserveRadial radialF radialLeft radialRight
+    (2^453) (2^485) (by decide) ?_ ?_ radialOffsetPack radialOffsetReadback ?_ ?_ radialDotPack
+  · intro i j
+    exact Int.toNat_of_nonneg (radialLeftBounds i j).1

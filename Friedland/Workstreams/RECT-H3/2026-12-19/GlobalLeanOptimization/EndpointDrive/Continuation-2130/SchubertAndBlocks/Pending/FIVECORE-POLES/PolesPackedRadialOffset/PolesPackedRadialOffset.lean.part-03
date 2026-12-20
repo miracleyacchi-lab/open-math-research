@@ -1,0 +1,11 @@
+  · intro j k
+    exact Int.toNat_of_nonneg (radialRightBounds k j).1
+  · intro i k
+    calc
+      _ ≤ ∑ _ : Fin 48, 2^20 * 2^454 := by
+        exact Finset.sum_le_sum (fun j _ => Nat.mul_le_mul (radialLeftBounds i j).2 (radialRightBounds k j).2)
+      _ = 48*(2^20 * 2^454) := by simp
+      _ < _ := by decide +kernel
+  · intro i
+    have h : (∑ j : Fin 48, radialLeft i j) ≤ 48*2^20 := by
+      calc
