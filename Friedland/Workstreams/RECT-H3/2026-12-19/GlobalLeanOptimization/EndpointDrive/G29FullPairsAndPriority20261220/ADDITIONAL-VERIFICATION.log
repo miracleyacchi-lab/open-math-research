@@ -1,0 +1,22 @@
+G29FullPair1011Coverage SHA-256 592560a633ad83f44c786b614516579edd36a25efdec0282069d1bd1e7db4071
+wall=7.470 peakKiB=2788008 exit=0
+wall=9.390 peakKiB=2538740 exit=0
+'RectangularH3.External.G29.FullPair1011.ordinaryCovers0' depends on axioms: [propext]
+'RectangularH3.External.G29.FullPair1011.ordinaryCovers1' depends on axioms: [propext]
+'RectangularH3.External.G29.FullPair1011.axesOfOwner' depends on axioms: [propext, Quot.sound]
+replaying G29FullPair1011Coverage
+
+ThirdNegativeFastThreshold SHA-256 6566e5c2eb8810c128280d97a5ddd3ffe07b3b7af42dda82b06f6869b746ef24
+wall=1.456 peakKiB=1004704 exit=0
+wall=2.672 peakKiB=851728 exit=0
+'RectangularH3.ThirdNegativeArithmetic.fastBand_eq_any' depends on axioms: [propext, Quot.sound]
+replaying ThirdNegativeFastThreshold
+
+ThirdNegativeFourNext SHA-256 e9b565fb6067806442ae190df9c9e606e843a74952b37646b67297fa3c87ae44
+wall=3.400 peakKiB=3036044 exit=0
+wall=3.567 peakKiB=2635176 exit=0
+'RectangularH3.third_grid_13_27_41_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.third_grid_14_49_64_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.third_grid_15_31_47_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.third_grid_18_37_56_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThirdNegativeFourNext
