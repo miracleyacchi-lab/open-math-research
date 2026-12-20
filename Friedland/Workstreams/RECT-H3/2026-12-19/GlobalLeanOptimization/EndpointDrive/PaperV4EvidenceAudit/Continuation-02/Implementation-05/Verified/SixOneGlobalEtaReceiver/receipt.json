@@ -1,0 +1,62 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneGlobalEtaReceiver",
+    "source": "d5bed749182d220b67a83391a58057eea586eb6dc44052cb5a93776704ecffd7",
+    "inputs": {},
+    "recipe": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.globalEtaMatrix_eval",
+      "RectangularH3.FirstAxes.SixOne.globalEta_receiver_surjective"
+    ],
+    "position": "FIRSTAXES:Physical:etaGlobal",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneGlobalEtaReceiver.olean",
+      "SixOneGlobalEtaReceiver.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.424
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.823
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneGlobalEtaReceiver"
+    ],
+    "exit": 0,
+    "seconds": 2.474
+  },
+  "sha256": {
+    "AxiomAudit.lean": "475ca21a8ca1fcba421884d636572231c99c3863b3590a2163f4e6290c742c8c",
+    "SixOneGlobalEtaReceiver.lean": "d5bed749182d220b67a83391a58057eea586eb6dc44052cb5a93776704ecffd7",
+    "SixOneGlobalEtaReceiver.olean": "b151045b3984988b295946d7620a0a96061999de0df2d5cae9ad6bbc7ab87c04",
+    "axioms.log": "9ec20cd536fae0e8c96d3c7b756aa1bc9fc7daedd0ded445d8e0954fa2edc20e",
+    "kernel.log": "f7725a13bf315f08de54718509f2cf9745a4aa050a2c0e1d655d2a860b132516",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
