@@ -1,0 +1,1056 @@
+SHARED_SPINE / Case 3a: corrected mathematical handoff (2026-12-21 JST)
+Status: paper-level correction against pinned original files; no new Lean build, no kernel acceptance claimed. Do not alter V4, integrated paper, or accepted code. Do not recheck accepted proofs. No official submission.
+
+1. Scope and route
+The missing SHARED_SPINE.md has been located at fixed commit c6cab75e84e4975c24e842bc53fe0d92b6df7419 (full original appended below). Its equation (4) is k*u < (1+u)*(1/alpha+u), NOT the numbered equation in FOLDED_CROSSES §4. The relevant Case 3a is a>=13, a<=b, L+1<E, 2E<=3b, on the strict long-third live interval. Set n=a-2, L=b+n, f=E-L, d=E-b=f+n, delta=d/b, u=f/L, alpha=1-L/c. For a>=13 and delta<=1/2 the original §2 gives c>E, alpha>419/500. In the generic defect argument p<=E<c, so the entire route is proper support. In particular H=dim(sum J_i)=E-p; Z=P. Do not confuse H of a general contact flag with E-p in the full-support case. M_Z enlargement, the flag telescoping bound and the charged correction max(0,1+rw-cp) are unnecessary here. No new conditional wrappers or structure are required.
+
+2. Exact contact dimension: supply the actual identity instead of assuming it.
+Use original LIFTS §Contact identity, PROOF §The common radical and §Exact movement with contact, HIGHER_RANK for U_B. Work on the smooth constant-rank generic open of the actual incidence bundle, with pair/third marks and kernel tensor T. R_i=x_i⊗y_i; W annihilates all R_i; F_i=Tz_i; P=im T; P_i=P∩K_i; s=dim P_i, w=p-s, B_i=(K_i+P)^perp inside W*, J_i=rad(Hess F_i restricted to B_i), j=rank of that restriction, m=L-w-j. h=r-c, sigma=rL-cE>=0, nu>0.
+The linearized radial and pair equations for (dot T=Evar, pair velocities eta_i, third velocities v_i) are
+ (Evar z)(R_i)+(Tz)(dR_i eta_i)=0,
+ (Evar z_i+T v_i)(dR_i .)+Hess(F_i)(eta_i,.)=0.
+All their solutions integrate locally in the actual constant-rank incidence bundle: solve pivot variables, use the remaining variables and base marks as local coordinates, restrict to the further open of constant intersection ranks. This fact, not merely an arbitrarily chosen linearized tangent space, supplies the needed motion.
+(a) Common radical: prescribe Evar=0 and a single eta_i∈J_i. Its Hessian covector vanishes on B_i, so choose T v_i∈P to cancel it on the pair tangent. Extend arbitrary G∈P_i along the resulting arc. dot G∈P; differentiate singularity against B_i to obtain Hess(G)(eta_i,B_i)=0.
+(b) Let U_J be the maps U:P→W/P with U(F_i) annihilating J_i. For each, lift U to U~:P→W. Set Evar=U~T; solve Hess(F_i)(eta_i,.)|B_i=-(U~F_i)(dR_i .)|B_i with eta_i∈B_i. This is possible precisely because the covector kills the radical. Cancel the remaining pair covector with T v_i∈P. The radial identities hold since Evar has image in W and eta_i∈B_i. Along this genuine arc dot G mod P=U(G) for G∈P_i. The common radical from (a) shows U(G) annihilates J_i. Consequently annihilator duality gives sum_i F_i⊗J_i = sum_i P_i⊗J_i (=M_P; F_i denotes its line).
+(c) Evaluation U_J→⊕_i (B_i/J_i)^* is surjective: prescribe covectors by choosing eta_i∈B_i using the Hessian, move pairs with third marks fixed and extend T via the constant-rank kernel bundle. Radial equations imply dot T(C)⊂W, rank-p tangent condition implies dot T(ker T)⊂P, so dot T mod P descends to U T. The second linearized equation supplies the prescribed covectors. The kernel is U_B, whose dimension from HIGHER_RANK is nu+hp-rs. Thus dim U_J=nu+hp-rs+rj.
+(d) Hence dim M_P=p(E-p)-(nu+hp-rs+rj)=rm-nu-sigma-(c-p)(E-p) by m=L-w-j, w=p-s, h=r-c and sigma=rL-cE. This is the identity needed in this branch.
+(e) Independently, LIFTS gives the full span fact H=E-p: all lifts of v⊗e (v annihilates P, e in ker T) have pair velocities in J_i, because rank-maximality of T in the kernel pencil gives T'e∈P for every kernel tensor T', and differentiating against arbitrary configuration variations yields the radial and Hessian equations for the lifts. Thus sum z_i⊗J_i contains ker T⊗P^perp in C⊗W*. Project away any c-1 third marks; their images F_i span P (p<c and full spark). The image of ker T in the one-dimensional quotient is nonzero. The remaining h+1 contact subspaces span P^perp. In particular H=E-p. For the implementation use the already accepted actual pencil / radial / contact-lift lemmas and check that they supply these statements on the SAME generic original incidence. No assumption of independence of the unknown J_i or P_i.
+The original PROOF gives an independent dimension calculation of (d), while LIFTS supplies (e). Use either existing exact contact calculation already formalized, not a duplicate proof.
+
+3. Lower bound (EFFECTIVE_OUTER §1), ordinary Schubert bound, scalar contradiction.
+Take w marked F_i spanning A'⊂P of dimension w, complementary to each P_j outside the selection. Such a selection exists for each outside j because the other F_i span P (generic third marks); the desired rank condition for each fixed subset follows from generic simultaneous label symmetry, and finitely many such conditions hold together. The outside J_j span S=P^perp (r-w>=h+1 since w<=p<c). Projection to (P/A')⊗S gives sH independent dimensions because every outside P_j projects onto P/A'; its kernel contains the selected direct sum F_i⊗J_i of dimension wm. Hence dim M_P>=sH+wm.
+Comparing with (d) gives (c-w)H <= (r-w)m-nu-sigma, or
+ (c-w)(H-m) <= (r-c)m-nu-sigma < c*u*m.
+The last step uses r-c=cu+sigma/L, sigma>=0, m<=L and nu>0.
+m>0 follows also directly from (d) (all terms other than rm on the right are nonpositive, with nu>0).
+Let x=1-w/c, alpha<=x<=1 and alpha>0. Then H/m<1+u/x.
+Since s=E-H-w=f+j-(H-m), m<=L-w,
+ s>uL-u*m/x >=uL-u*(L-w)/x=u*alpha*w/x.
+In particular s>0. Ordinary Schubert: k full projected pair-tangent L-planes whose tuple is dominant up to common quotient coordinates (SHARED_SPINE §1, FULL_MULTIBATCH §§1,3) imply
+ k*(m+j)*s <= p*H.
+For fixed H-plane and L-plane incidence intersection≥m+j has codimension (m+j)(E-H-L+m+j)=(m+j)s; project over Gr(H,E). The exceptional closed set in the product must be avoided by the actual projected pair tangent family by dominance. Pull the nonzero open back on the SAME irreducible generic incidence/base. Do not assume dominance of contact data themselves. No evaluation of arbitrary independently chosen Schubert planes not realized by the actual radial family.
+As m+j>=m and p=w+s,
+ k <= (1+w/s)*H/m < (1+x/(u*alpha))*(1+u/x).
+This strict bound works also for w=0. Multiplying by u*alpha yields
+ k*u*alpha < F(x)=(x+u*alpha)*(1+u/x).
+ F(1)-F(x)=(1-x)*(1-u^2*alpha/x)>=0
+ because alpha<=x<=1, 0<u<=delta<=1/2. Divide by alpha>0: exactly SHARED_SPINE (4).
+This proof replaces the draft's FOLDED_CROSSES numbered (4) route, eliminating general M_Z/flag and charged bounds. It still requires the actual incidence/rank/genericity and actual full-arm dominance lemmas, not just a conditional scalar theorem. The latest progress reported that fixed-P joint selection is independently verified and the full-batch Schubert nonvanishing has passed strict Lean, with independent replay pending. Do not count that as completed until original logs arrive.
+
+4. Case 3a integer closure and official type
+The original §2 first excludes f<=9 and b>(f-1)^2-a using archived closures and AXIS_SUM. Reuse those actual exits (do not add hypotheses in final theorem). Under remaining f>=10, delta<=1/2, t>=1 and original capacity choice:
+ t=min(floor(b/(d+n)),floor(b/d)-1);
+ k=max(nt,b-max((t+1)d,d+(t+1)f));
+ C=max((t+1)(f+2n),(t+2)(f+n)); u_t=f/C.
+ k=max(nt,L-C+nt) in signed arithmetic.
+Important: there are TWO cases for transferring (4) to (6); do not unconditionally assume u_t<=u.
+ If L<=C: k=nt and u>=u_t; use monotonic Phi(v)=v/((1+v)(1/alpha0+v)) on (0,1/2].
+ If L>=C: k*u=f*(1-(C-nt)/L)>=nt*u_t (C>=nt), whereas u<=u_t, so the RHS of (4) is bounded by (1+u_t)(1/alpha0+u_t).
+ With alpha0=419/500 both imply nt*u_t<(1+u_t)*(1/alpha0+u_t).
+ The ratio increases in n,t,f (previous verified algebra; for f use Phi monotonicity, valid for 0<alpha0<=4). At (n,f,t)=(10,10,1), u_t=1/6 and difference LHS-RHS=1207/15084>0. Since a>=13 implies n>=11, no a=7 or 11 corner and no 977 candidate replay is needed for this scope.
+For completeness Phi difference for v1<v2 is alpha0*(v2-v1)*(1-alpha0*v1*v2) / ((1+v1)*(1+alpha0*v1)*(1+v2)*(1+alpha0*v2)), positive under the bounds.
+Conclude nu=0, actual complex tangentMatrix surjective. Use existing complexSpan_of_tangent_matrix followed by grid_of_complex; the analytic branch is not a modular certificate branch.
+Exact recorded Lean source in appendix:
+ live_iff: (Strict a b c ∧ L a b+5 ≤ c ∧ deficit a b c=e) ↔ liveLo a b e ≤ c ∧ c ≤ liveHi a b e, under 13≤a, a≤b, 0<e, 0<a*b-e.
+ NeedWitnesses and NeedEndpoints cover all e≤3*b. For the own 3a branch restrict to 2*e≤3*b, NOT to the whole NeedEndpoints. Set d_endpoint=liveHi under nonempty interval; live_iff gives a legitimate strict format, deficit=e, so expected=a*b-e. Supply GridSpan a b (liveHi a b e) (a*b-e) by this branch. The existing endpoint-to-witness implication and row3_of_actual_* combine it only once other branches are available. Or for NeedWitnesses choose d_endpoint=c. No fresh declaration name claimed or official signature changed.
+Remaining proof status: exact identity/general incidence supply and pullback to the same actual dominant family need completion in Lean; no new independent verification performed in this handoff. Do not report Case3a or LOWDEFICIT as accepted based on this note. Fixed accepted SIX_ONE, finite negative 387 and all later exits remain unchanged.
+
+APPENDIX: pinned originals, copied via GitHub fetch without changing their content.
+
+=== BEGIN SHARED_SPINE.md | blob f934e87079c168fb13b3514c724f742c8258a7ec ===
+https://github.com/miracleyacchi-lab/open-math-research/blob/c6cab75e84e4975c24e842bc53fe0d92b6df7419/Friedland/Workstreams/RECT-H3/2026-12-16/small-axis-and-width-free-reductions/SHARED_SPINE.md
+# Shared projection and eigenvector radials: wider unrestricted strips
+
+**M.** In the strict long-third problem set
+$$
+ n=a-2,\quad f=E-L,\quad d=E-b=f+n,\quad \delta=d/b.
+$$
+Then the actual generic critical tangent rank is $abc$, hence the official bounded integer-grid witness exists, throughout
+$$
+ \boxed{a\ge7,\quad \delta\le1/3}
+ \qquad\text{or}\qquad
+ \boxed{a\ge11,\quad \delta\le1/2}.                            \tag{A}
+$$
+There is no asymptotic qualifier. The only finite checks below are elementary scalar inequalities (exact replay supplied), not random linear algebra. We use the true contact motion from EFFECTIVE_OUTER §1, the archived $f\le9$ closure and AXIS_SUM. The notation and scalar-label extension in §§1,3 of FULL_MULTIBATCH are reused.
+
+## 1. One extra first row per batch after the first
+
+Suppose $f>0$. Take up to $n=a-2$ nonempty batches, with sizes $t_g$, sum $k$, and $b_0=b-k$. It suffices that
+$$
+              b_0\ge d\max_g t_g,\qquad
+              b_0\ge d+f\max_g t_g .                         \tag{1}
+$$
+Under (1) a generic tuple of $k$ full projected pair tangents of dimension $L$ can be realized up to a choice of quotient coordinates by an actual independent radial basis with the designated marks, in the sense of dominance in FULL_MULTIBATCH. In particular, no generic-position assumption on unknown contact spaces is made.
+
+Use the scalar reserves and prescribed $K_i\subset(Y\oplus D)^*$ as in FULL_MULTIBATCH §1. The inequalities there only need $b-t_gf\ge k$ and $b_0\ge f$. It remains to realize on the domain $Y_0$ the desired generic extended core planes $\bar H_i\subset(Y_0\oplus D)^*$ of dimension $d$, with direct restrictions within each batch. Row $0$ remains the inclusion. For the first batch use rows $1,2$ with the rectangular companion construction of FULL_MULTIBATCH §2, each of the $d$ block lengths at least $t_1$. It is surjective onto $Y_0\oplus D$, has a radial kernel basis, and realizes a generic first list by the stated Vandermonde and shear argument. Write
+$$
+                    F_1=(A_1,P),\quad P:Y_0\longrightarrow D
+                         \ \text{surjective}.
+$$
+
+For each additional batch $g$ use **just one** new row $p_g=g+1$, and set
+$$
+                         F_{p_g}=(A_g,P)
+$$
+with the **same** $P$ and independent variable $A_g\in\operatorname{End}(Y_0)$. Put $p_1=1$. For each additional row require $A_g-A_1$ to have distinct eigenvalues, a nonempty open over every fixed first construction. An eigenbasis $v_j$, $(A_g-A_1)v_j=\mu_jv_j$, supplies the $b_0$ genuine products
+$$
+             (e_{p_g}-e_1-\mu_j e_0)\otimes v_j .
+$$
+They are independent modulo the earlier rows by projection onto the new row, and account for the entire kernel increment. Unused first rows can be zero on the core with their coordinate products. Thus no auxiliary gluing dimensions or independent extra companions are needed.
+
+We prove that each new batch gives a generic list of $\bar H_i$ **even for fixed $P$**. Use distinct fixed $\lambda_i$ in the batch. On the nonempty open product where restrictions of the $d$-planes to $Y_0$ are jointly direct, impose for every $(\zeta,\theta)\in\bar H_i$
+$$
+              \zeta A_g=\lambda_i\zeta-\theta P.               \tag{2}
+$$
+These equations are jointly soluble by directness; the incidence is an affine bundle of dimension $b_0(b_0-t_gd)$ in each fibre, hence irreducible. The open where all $F_{p_g}-\lambda_i F_0$ have full domain rank is nonempty: use the rectangular shifts of lengths at least $t_g$, followed by a change of domain and matching change of $Y_0$ in the target to realize the given surjection $P$ (any two onto maps to the fixed $D$ are related by a change of domain). The pencil annihilators then have direct restrictions by Vandermonde. Therefore that open projects densely to the tuples. On it the equations (2) prescribe the actual annihilators, not merely subplanes. Equivalently the resulting rational map from the corresponding open in $\operatorname{End}(Y_0)$ dominates the desired product. The further simple-spectrum condition preserves this dominance. The different new rows are independent over the first construction, so the **joint** list is dense too: every general first record allows dense choices in all other coordinates. This argument does not assert that all core matrices are independent of $P$.
+
+Now extend the desired $\bar K_i$ to these generic $\bar H_i$ by the flag incidence and use FULL_MULTIBATCH §3 unchanged, with the present private principal indices: each scalar extension equation pair is imposed only on one own $\bar H_j$ and at most one other batch of restricted $\bar K_i$. The direct-sum requirements (3) there follow from $d+t_gf\le b_0$. Only the core, not the scalar extension, uses a common $P$. Exactly $a-2$ nonzero-index rows remain at each marked product after omitting its principal row, precisely the dimension needed to cut $\bar H_j$ to $\bar K_j$. This yields the claimed full tangent test.
+
+## 2. A scalar consequence with optimized integer counts
+
+Suppose a generic defect in (A). By the archived closures we need only consider
+$$
+    f\ge10,\qquad b\le(f-1)^2-a .
+$$
+Write $\alpha=1-L/c$. From $c/L>a/(1+\delta+1/b)-1$ we have $c>E$ and
+$$
+ \alpha>\alpha_0=\begin{cases}
+ .759 &\text{if }a\ge7,\ b\ge3d,\\
+ .838 &\text{if }a\ge11,\ b\ge2d .
+ \end{cases}                                                 \tag{3}
+$$
+Use either applicable row; the lower bounds on $b$ are at least $45$ and $38$ respectively. In particular $p<c$. Set $u=f/L$. The actual contact movement and the Schubert bound of FULL_MULTIBATCH §4 with the new $k$ imply
+$$
+                 ku<(1+u)(1/\alpha+u).                       \tag{4}
+$$
+
+Define
+$$
+ t=\min\left(\left\lfloor\frac b{d+n}\right\rfloor,
+               \left\lfloor\frac b d\right\rfloor-1\right)\ge1,\qquad
+ k=\max\{nt,\ b-\max((t+1)d,d+(t+1)f)\}.                     \tag{5}
+$$
+The uniform $t$ labels per batch meet (1) since $d=f+n$. If the second count is larger, it is strictly below $n(t+1)$ by maximality of $t$, and is realized by increasing that many of the $n$ batch sizes from $t$ to $t+1$, again meeting (1).
+
+For fixed $n,f,t$, put
+$$
+ C=\max((t+1)(f+2n),(t+2)(f+n)),\qquad u_t=f/C .
+$$
+Then $k=\max(nt,b+n-C+nt)$. A necessary inequality is
+$$
+           nt u_t<(1+u_t)(1/\alpha_0+u_t).                    \tag{6}
+$$
+Indeed if $L=b+n\le C$, use $k=nt$ and $u\ge u_t$ in (4), noting that $u/((1+u)(1/\alpha_0+u))$ increases for $0<u\le1/2$. If $L\ge C$, then $ku=f[1-(C-nt)/L]\ge ntu_t$ and $u\le u_t$. This proves (6).
+
+The left/right ratio in (6) increases separately in $t,n,f$ (at fixed $\alpha_0$). For $t$ or $n$ increasing, $ntu_t$ is nondecreasing while $u_t$ decreases, by both expressions for $C$. For $f$ increasing, $u_t$ increases and the preceding monotone function applies. The following exact rational corners strictly contradict (6), so they also exclude all coordinatewise larger cases at their respective $\alpha_0$:
+$$
+\begin{array}{c|rrr|c}
+ \alpha_0&n&f&t&u_t\\\hline
+ .759&5&12&2&12/68\\
+ .759&6&10&2&10/66\\
+ .838&9&11&1&11/60\\
+ .838&10&10&1&10/60
+\end{array}
+$$
+For the first row of (3), $n\le8$ implies $f\ge n$ and $b\ge3d\ge2(d+n)$, so $t\ge2$. Cases $n\ge9$ use the second row of (3) instead. Thus only $(a,f)=(7,10),(7,11)$ in the first strip and $(11,10)$ in the second remain.
+
+## 3. Exact integer closure of the three corners
+
+Here is a small exact-arithmetic check with all loop bounds and the additional inequality made explicit. The cap $b\le(f-1)^2-a$ and the exact ceiling condition give
+$$
+ b\in[3d,(f-1)^2-a]\quad(a=7),\qquad
+ b\in[2d,(f-1)^2-a]\quad(a=11),\qquad
+ \left\lfloor\frac{L(r-1)}{E+1}\right\rfloor<c\le
+                    \left\lfloor\frac{Lr}E\right\rfloor .
+$$
+Among the resulting $142,223,226$ triples respectively, (4) alone leaves just $(a,b,c)=(7,54,260\ldots264),(7,55,266\ldots270),(11,48,386\ldots392)$. These are only scalar survivors of (4), not actual defects.
+
+For the remaining check put $X=H-m\ge0$. Since $w=L-m-j\ge1$, the exact proper-support movement inequality gives
+$$
+  0\le X\le X_m=
+    \left\lfloor\frac{(r-c)m-\sigma-1}{c-L+m}\right\rfloor
+    <f,\qquad 1\le m<L .
+$$
+Indeed $(r-c)m-\sigma\le c f m/L$ and $cm<L(c-L+m)$. Furthermore $s=f-X+j$ and $p=E-m-X$. Thus the Schubert condition $k(m+j)s\le pH$ requires
+$$
+               km(f-X_m)\le(E-m-X_m)(m+X_m).                  \tag{7}
+$$
+This follows by dropping $j$ and increasing $X$ to $X_m$: $(f-X)/[(E-m-X)(m+X)]$ is decreasing because $E-m>f$. The direct loop over the $977$ candidate $m$ values leaves none. This proves (A). All finite operations in the replay compare necessary integer inequalities, with no use of sampled geometric ranks.
+
+=== END SHARED_SPINE.md ===
+
+=== BEGIN FULL_MULTIBATCH.md | blob 1427e931bc762b9336cccd423a49d2ba8b7e34e0 ===
+https://github.com/miracleyacchi-lab/open-math-research/blob/c6cab75e84e4975c24e842bc53fe0d92b6df7419/Friedland/Workstreams/RECT-H3/2026-12-16/inclusive-boundary-and-narrower-box/FULL_MULTIBATCH.md
+# Arbitrary batches of full actual tangent tests; no width cutoff for the upper endpoint when a ≥ 7
+
+**M.** Write $d=E-b$ and $f=E-L=d-a+2$ (so $f$ is a scalar, not the layer polynomial). Suppose $f>0$, $2n+1\le a$, $n\ge2$. Take positive integers $t_1,\ldots,t_n$ and write $k=\sum_g t_g,\ b_0=b-k$. If
+$$
+ b_0\ge t_1 d,\qquad b_0\ge (t_g+2)d\quad(2\le g\le n),\qquad
+ b_0\ge d+f\max_g t_g,                                      \tag{1}
+$$
+the first $k$ full projected pair tangents can be made a generic tuple of $L$-planes in dimension $E$ using genuine independent radial products defining the quotient. The precise assertion is dominance with a choice of basis of the quotient, for use in basis-invariant incidence tests. This strengthens the two-batch constructions FIVE_ROW and FULL_FIVE. In particular, **every strict long-third format with $a\ge7$ and $(E-b)/b\le19/250$ has full generic tangent rank, independently of its width**.
+
+## 1. Positions of the prescribed dual planes
+
+Use first space $A=\mathbb C^a$ and second space $Y$ of dimension $b$. We seek a surjection $A\otimes Y\to Y\oplus D$, $\dim D=d$, written as row maps $F_0,\ldots,F_{a-1}$, with $F_0$ the inclusion. Its kernel should have a basis of $r=ab-E$ rank-one products including $k$ designated tests. For each $g$ take private first-row indices $p_g=2g-1$ and $q_g=2g$. Choose a decomposition
+$$
+                Y=Y_0\oplus\bigoplus_{g=1}^n S_g,
+              \qquad \dim S_g=t_g,\quad\dim Y_0=b_0 .
+$$
+Write $y_i$ for the basis vectors of $S_g$, indexed by that batch. Our desired dual planes $K_i\subset(Y\oplus D)^*$ have dimension $f$. Require those of batch $g$ to vanish on $S_g$, to restrict injectively to $Y_0\oplus D$ (restrictions $\bar K_i$), and allow arbitrary graph lifts to the other scalar spaces.
+
+These choices dominate the full product of Grassmannians when the decomposition varies. Indeed for a generic tuple the common annihilator of the $g$-th list in $Y$ has dimension at least $b-t_g f\ge k$. Choose the $S_g$ successively in these annihilators, in direct sum. A general complementary $Y_0$ then gives injective restrictions even to $Y_0$ on each $K_i$, by $b_0\ge f$ and generic original restrictions to $Y$. The incidence parameter space of decompositions, restricted dual planes and free lifts is irreducible (Grassmannian bundles and vector bundles over the decomposition space). Thus further dense open conditions there preserve dominance.
+
+## 2. Independent core gluing for arbitrarily many batches
+
+On $Y_0$ first use the pre-glue target $Y_0\oplus\bigoplus_g D_g$ with $D_1=D$ and $\dim D_g=d$. In the $g$-th private pair of rows plus $e_0$ use only $Y_0\oplus D_g$, splitting the domain into $d$ blocks with lengths summing to $b_0$, each length at least $t_g$ for $g=1$, at least $t_g+1$ otherwise. As in FIVE_ROW §1, on each length-$h$ block set
+$$
+ F_0v_j=w_j,\quad F_{p_g}v_j=w_{j+1},\quad
+ F_{q_g}v_j=\xi_j w_j+\eta_j w_{j+1} \quad(1\le j\le h),
+$$
+where consecutive $\xi$'s and consecutive $\eta$'s differ and $w_{h+1}$ is an extra coordinate in $D_g$. The $h$ products
+$(e_{q_g}-\xi_j e_0-\eta_j e_{p_g})\otimes v_j$
+and $h-1$ adjacent products
+$(e_{q_g}-\xi_j e_0-\eta_{j+1}e_{p_g})\otimes(\rho v_j+\tau v_{j+1})$
+with $\rho(\eta_j-\eta_{j+1})+\tau(\xi_{j+1}-\xi_j)=0$, $\rho\tau\ne0$, span the entire $2h-1$ dimensional kernel: eliminating row $q_g$ in the latter gives successive independent adjacent differences. The individual three-row kernels sum directly, since the private rows are disjoint and $F_0$ is injective. Their total dimension $n(2b_0-d)$ is the full kernel on the $2n+1$ rows, by surjectivity. Any additional first rows are zero on $Y_0$; include their coordinate products.
+
+Fix distinct parameters $\lambda_i$ within each batch. In $Y_0\oplus D_g$ the pencil $F_{p_g}-\lambda_i F_0$ on $Y_0$ has annihilator an arbitrary-position $d$-plane after common changes in that batch: its restrictions to $Y_0$ sum directly for the $t_g$ labels by the block vectors $(1,\lambda_i,\ldots,\lambda_i^{h-1})$. For $g\ge2$ their sum $C_g$ is also disjoint from the last-coordinate row space $\operatorname{row}P_g$, where $F_{p_g}=(A_g,P_g)$ in that batch, by $h\ge t_g+1$. Postcomposing by automorphisms of $Y_0\oplus D_g$ preserving $Y_0$ and precomposing by the inverse on $Y_0$ preserves $F_0$; the common $\mathrm{GL}(Y_0)$ positions the restricted list arbitrarily subject to directness, and the shear $D_g\to Y_0$ assigns arbitrary graph lifts on this direct list. Different batches can use different such changes because their common row is unchanged.
+
+Prescribe generic $d$-planes $\bar H_i\subset(Y_0\oplus D_1)^*$. Realize the first batch exactly and the others on restriction to $Y_0$. For every $g\ge2$ we may require
+$$
+       C_g,\quad\operatorname{row}P_1,\quad\operatorname{row}P_g
+                      \text{ in direct sum}.                \tag{2}
+$$
+Indeed the two spaces from batch $g$ are already direct, $t_g d+2d\le b_0$, and an independent first-batch change makes each condition a nonempty open. These finitely many opens intersect in the irreducible product of change groups; their image is dense in the indicated prescription data. No simultaneous directness of all $C_g$ is needed.
+
+For each $g\ge2$ fix an isomorphism $J_g:D_g\to D_1$. Quotient by the graphs $(G_gv,J_gv,v)$ in $Y_0\oplus D_1\oplus D_g$, with all other $D$ components zero. The resulting map to $Y_0\oplus D_1$ subtracts $\sum_{g\ge2}(G_gv_g,J_gv_g)$ from the first two components. It preserves the first batch, and on the $g$-th space it acts by the isomorphism $(y,v)\mapsto(y-G_gv,-J_gv)$. Thus matching that batch's prescribed lifts is exactly prescribing $G_g^*|_{C_g}$: a target covector $(\zeta,\theta)$ pulls back to $(\zeta,-G_g^*\zeta-J_g^*\theta)$, and the projected list is direct. These prescriptions are independent **for different $g$**.
+
+For general $\lambda$ the map
+$$
+ y\longmapsto
+ \left([(\lambda I+A_1+A_g)y]_{C_g^*},P_1y,P_gy\right)
+            \quad\text{onto }C_g^*\oplus D_1\oplus D_g
+$$
+is surjective by the leading coefficient of a full minor using (2). For a basis $v$ of $D_g$, solve for $y\in Y_0$ with values the prescribed evaluation of $G_gv$ on $C_g$, and $J_gv,v$. Define $G_gv$ by the actual first component. The images of the genuine products $(\lambda e_0+e_{p_1}+e_{p_g})\otimes y$ span precisely this graph. Graphs are mutually independent by projection to $\bigoplus_{g\ge2}D_g$, so all $(n-1)d$ added products are independent modulo the previous kernel and account for the entire dimension difference. This gives the required radial basis for the core. In the glued core each designated pencil annihilator is exactly the prescribed $\bar H_i$.
+
+## 3. Full arms at scalar labels
+
+Take the $\bar H_i$ as general extensions of the $\bar K_i$; the flag incidence $\bar K_i\subset\bar H_i$ is irreducible and dominates both records separately. With hats denoting restrictions to $Y_0$, additionally require
+$$
+       \widehat H_j\oplus\bigoplus_{i\text{ in batch }g}\widehat K_i
+           \quad\text{direct whenever }j\text{ is outside batch }g.    \tag{3}
+$$
+These are simultaneous nonempty open conditions by $d+t_g f\le b_0$. The lifts to the other scalar spaces in §1 remain free.
+
+For $j$ in batch $h$ set $F_{p_h}y_j=\lambda_j y_j$, giving the marked radial $(e_{p_h}-\lambda_j e_0)\otimes y_j$. For each $l\in\{1,\dots,a-1\}\setminus\{p_h\}$ set
+$$
+ F_l y_j=\mu_{jl}y_j+(F_l-\mu_{jl}F_0)v_{jl},
+                        \qquad v_{jl}\in Y_0.              \tag{4}
+$$
+This gives the additional radial $(e_l-\mu_{jl}e_0)\otimes(y_j-v_{jl})$. The $(a-1)k$ new products are independent modulo $A\otimes Y_0$ by their private nonzero-index projections at each scalar label. Since the quotient gains $k$ dimensions, this gives exactly the full radial kernel of dimension $r$.
+
+For each $j$, choose a basis $g_{jl}$ of the annihilator of $\bar K_j$ in $\bar H_j^*$ indexed by the $a-2=d-f$ remaining indices $l$. Prescribe
+$$
+ \phi((F_l-\mu_{jl}F_0)v_{jl})=g_{jl}(\phi)
+                       \quad(\phi\in\bar H_j).               \tag{5}
+$$
+If $l=p_g$ for some $g\ne h$, also prescribe
+$$
+              \bar\psi(v_{jl})=\psi(y_j)
+                   \quad(\psi\in K_i,\ i\text{ in batch }g).             \tag{6}
+$$
+For each fixed $(j,l)$ there is **at most one** such $g$. Thus (3) makes the equations jointly soluble for general $\mu_{jl}$, by scaling (5) by $\mu_{jl}^{-1}$ and taking a leading minor. Avoid the finitely many $\lambda_i$. All these choices are independent.
+
+A covector killing the full projected pair tangent at $i$ in batch $g$ must annihilate $(F_{p_g}-\lambda_i F_0)Y$ and every $F_l y_i$. It restricts to some $\phi\in\bar H_i$ and vanishes on $S_g$ by $F_0y_i=y_i$ and distinct parameters. On each other scalar $y_j$ it is forced by the pencil equation to take the value $\phi(v_{j,p_g})$, since $\phi F_{p_g}=\lambda_i\phi F_0$ on $Y_0$ and $\mu_{j,p_g}\ne\lambda_i$. The remaining first-arm conditions at $y_i$ are exactly $g_{il}(\phi)=0$. Thus $\phi\in\bar K_i$, with all lifts correct by (6); conversely every prescribed covector passes all tests. This proves the stated dominance for full tangents. The specialization only transfers basis-invariant closed incidence on the open of independent radial products and correct marked tangent dimensions, not genericity of ancillary contact data at the special radial list.
+
+## 4. Application with no width cutoff for $a\ge7$
+
+Assume a strict long-third defect with $a\ge7$ and $\delta=d/b\le19/250$. Archived $f\le9$ and AXIS_SUM imply
+$$
+             f\ge10,\qquad b\le(f-1)^2-a .                   \tag{7}
+$$
+Here $E\ge L$ directly from strictness. Since $b\ge250d/19>13(f+5)$, (7) forces $f^2-15f-71>0$, hence $f\ge19$ and $b\ge316$. From $E=\lfloor abL/(L+c)\rfloor$,
+$$
+        c/L> a/(1+\delta+1/b)-1,\qquad c>E,\qquad
+        \alpha=1-L/c>
+        \begin{cases}.817 & a=7,\\ .84 & a\ge8.\end{cases}              \tag{8}
+$$
+In particular every possible support $p\le E$ satisfies $p<c$. Use the genuine movement inequality of EFFECTIVE_OUTER §1 with $H=E-p$, contact dimension $m\ge1$, $L-w=m+j$, $s=p-w$, $x=1-w/c\in[\alpha,1]$, and $u=f/L$:
+$$
+             H/m<1+u/x,\qquad s>u\alpha w/x .
+$$
+The second follows from $s\ge uL-(H-m)$ and $m\le L-w$. By §§1–3 the incidence with any $H$-plane meeting each of $k$ full projected pair tangents in dimension at least $m+j$ requires $k(m+j)s\le pH$: for each general $L$-plane the incidence at fixed $H$-plane has codimension $(m+j)(E-H-L+m+j)=(m+j)s$, and projecting over the Grassmannian is proper. As $p=w+s$, we get
+$$
+          ku\alpha < (x+u\alpha)(1+u/x)\le(1+u\alpha)(1+u).             \tag{9}
+$$
+The last expression bounds both endpoint values of the convex function since $0<u\le\delta<1$.
+
+Set $n=\lfloor(a-1)/2\rfloor$ and
+$$
+       t=\left\lfloor\frac{b-2d-1}{d+n}\right\rfloor,
+       \qquad t_1=t+1,\qquad t_g=t\ (g\ge2),\qquad k=nt+1 .
+$$
+Then $t\ge1$ since $n/b\le\delta/2$, and $b_0=b-nt-1\ge(t+2)d$ ensures all of (1). The floor gives $k\ge n(b-3d-n)/(d+n)$, since the omitted term is $1-n/(d+n)>0$. Thus
+$$
+    ku\ \ge\ \frac{nf}{f+a-2+n}\,
+          \frac{1-3\delta-n/b}{1+(a-2)/b}
+         \ \ge\ \frac{nf}{f+a-2+n}\frac{.734}{1.076}.
+$$
+For $a=7$ the first factor is at least $57/27$, and for $a\ge8$ it is at least $57/28$ by $a-2\le2n$, $n\ge3$, $f\ge19$. In the former case $(57/27)(.734/1.076)>1.076(1/.817+.076)$; in the latter $(57/28)(.734/1.076)>1.076(1/.84+.076)$. All displayed decimals are exact rationals. Both contradict (9). No tuple remains at these dimensions. The conclusion concerns the actual full tangent map, so its nonzero full minor specializes to the stipulated integer grid by the usual degree interpolation.
+
+=== END FULL_MULTIBATCH.md ===
+
+=== BEGIN EFFECTIVE_OUTER.md | blob 78c0bbd3de80e85e0a5e0ad8d3474e397ba1fe2f ===
+https://github.com/miracleyacchi-lab/open-math-research/blob/c6cab75e84e4975c24e842bc53fe0d92b6df7419/Friedland/Workstreams/RECT-H3/2026-12-16/effective-finite-box/EFFECTIVE_OUTER.md
+# An effective outer width for the long-third branch
+
+**M.** For every strict $a\ge5$, $c>L$, the actual tangent rank is full and the bounded H3 grid witness exists if
+$$
+                        b\ \ge\ (100a)^{12}.                 \tag{1}
+$$
+This deliberately coarse polynomial bound does not use an unspecified “sufficiently large” constant. The proof below replaces each limiting step in the fixed-axis exclusion by finite inequalities. The bound is not meant to make a naive exhaustive search practical. The four-row theorem is separate.
+
+Inputs: the factor and degree arguments of LINEAR_NODAL.md and ASYMMETRIC_NODAL.md, including the two-point interpolation in the latter; the score and disjoint-node lemmas of NODAL_GAUGE.md; the five-row construction of FIVE_ROW.md; the finite inequality (1) of OLD_CODE_GROWTH.md; the true contact identities in LIFTS.md, uniform-high-rank-contact/PROOF.md and CONTACT_FLAG.md; AXIS_SUM.md and the $E-L\le9$ closures; and [NEAR_DIAGONAL.md](https://github.com/miracleyacchi-lab/open-math-research/blob/2949943d2d428b55c6f4ac365e9f306900a60bf3/Friedland/Workstreams/RECT-H3/2026-12-16/exact-contact-flags-and-additive-band/NEAR_DIAGONAL.md). No asymptotic version of any input is assumed.
+
+## 1. A lower bound for the contact span and the low-ratio branch
+
+Suppose there is a generic defect. Write $r=R$, $A=a-1$, $d=E-b$ (not $E-L$), $\delta=d/b$, $\beta=(c-b)/b$. We have $r>ab/2$ and $E=b+d$. The sum-of-axes theorem and the small $E-L$ closures imply $d>\sqrt b$. Since $E=\lfloor abL/(L+c)\rfloor$, for some $0\le\theta<1$,
+$$
+       c/L=a/(1+\delta+\theta/b)-1.
+$$
+Use the contact notation $m,H,w,\nu$ of CONTACT_FLAG.md. We will use $(c-w)H\le rm$ and $m\le L-z$ for the marked first-slice rank $z$.
+
+In fact
+$$
+                 H\ \ge\ \frac{d}{20a^2 b^{1/A}}-a.         \tag{2}
+$$
+For $H>b/8$ this follows from $d<ab$. Otherwise use OLD_CODE_GROWTH.md with $\rho=\lfloor b/4\rfloor\ge b/5$. Its size hypotheses hold since $H+\rho\le\lfloor b/2\rfloor$ and $r>ab/2$. Its empty-column number $\lfloor d/A\rfloor$ is at least $d/a$ by $d>\sqrt b$. Its integer $n$ is at most $\lceil(A!\cdot2\rho)^{1/A}\rceil\le a b^{1/A}$ since $\binom{n+A}A\ge n^A/A!$. Use $2^{1/n}-1\ge(\log 2)/n$, $w\le L=b-1+A$ and $1+L/\rho<8$ there to get (2). In particular $H>200a$ by (1) and $1/2-1/A\ge1/4$.
+
+For $\delta\le19/250$ put $u=E/L-1>0$, $\alpha=1-L/c>29/40$ by the formula above. Here $p\le E<c$. We recall why the two strict movement bounds in FIVE_ROW.md apply without a hidden size cutoff. The proper-support contact identities give $H=E-p$, $p=w+s_P$, $s_P=\dim P_i$ and
+$$
+       \dim\sum_i P_i\otimes J_i=rm-\nu-\sigma-(c-p)H .
+$$
+That dimension is at least $s_P H+wm$: take $w$ labels, whose $F_i=Tz_i$ span a $w$-space $C_0$ complementary to each outside $P_j$. Indeed, the outside-of-$j$ vectors span $P$ by genericity of the $z_i$ (there are at least $c$ of them), so some such $w$ vectors suffice modulo $P_j$, hence any prescribed $w$ do by simultaneous permutation symmetry of the ranks. The remaining $J_j$ span $S$ since $r-w\ge H$ and every set of at least $H$ planes spans by the same symmetry. Projecting to $P/C_0$ therefore gives $s_P H$ dimensions and the kernel contains the selected $F_i\otimes J_i$ giving $wm$ more. Thus
+$$
+ (c-w)(H-m)<(r-c)m-\sigma\le cum,
+ \quad H-m<um/\alpha,\quad
+ s_P\ge uL-(H-m) >u w\alpha .
+$$
+For the last inequality use $m\le L-w$ in $cum/(c-w)$. Consequently $m>100a$, $M/m\ge1-(a-1)/m>.99$ with $M=\dim(S\cap U_i)$.
+
+The five-row construction applies since $b\ge3d+1$. Take its $k=t_1+t_2$. The exact floor bounds give
+$$
+ ku\ge(2-4\delta-2/b)\left(1-\frac{a-1}{d+1}\right)
+           \big/(1+(a-2)/b)>1.69 .
+$$
+Thus $ku(M/m)\alpha>1.69\cdot.99\cdot.725>1.21$ but $(1+u/\alpha)(1+u\alpha)<1.19$, contradicting the finite Schubert inequality (3) in FIVE_ROW.md.
+
+## 2. Finite nodal notation for $\delta>19/250$
+
+Use the one-group factorization of ASYMMETRIC_NODAL.md with
+$$
+  s=\lfloor r/b\rfloor,\quad t=a-1-s,\quad F=r/b-s,\quad
+  N=a+s-1,\quad h_c=\lfloor r/c\rfloor.
+$$
+Here $s\ge\lfloor a/2\rfloor\ge2$, $t\ge1$, $h_c\ge1$ since $r>c$. We use its finite count, not its asymptotic hypotheses: the degree and evaluation conditions there only require these integer bounds. To avoid a naming conflict, $k$ from now on is the nonzero normal rank of the nodal polynomial, $K=k/b$, $\lambda=1-K$, $y=(s-1)\lambda$. With the same $\ell,\tau,X,D$ as there we have
+$$
+  \ell+\tau\le1,\quad D\ge t\tau,\quad
+  D\ge\max(0,1-(1-F)/K),\quad X\le(s-h_c)\tau.
+$$
+The last bound follows from $d_i\le N-h_c$; $h_c\le s$ since $c\ge b$. In particular the unrelaxed count gives
+$$
+ \begin{aligned}
+   \Psi+\lambda(h_c-1)\tau &< C,\qquad C=2a^2/b,\\
+   \Psi &= y(1-\ell-\tau)+\beta(\ell+D-F)+K\ell^2 .
+ \end{aligned}                                                \tag{4}
+$$
+Indeed $(a-2)r/b+2N<2a^2$. Write $\Delta=s-1-\beta$. When $y\le\beta$ and $\Delta>0$ the same decomposition as in §2 of ASYMMETRIC_NODAL.md gives
+$$
+ \Psi\ge \Delta\lambda\min(1,(1-F)/K)+y(D-\tau).
+                                                                  \tag{5}
+$$
+When $y>\beta$ we have exactly
+$$
+ \Psi=(y-\beta)(1-\ell-\tau)+\beta(1-F+D-\tau)+K\ell^2 .        \tag{6}
+$$
+In either case $k-z\le Nk/r<4$.
+
+## 3. Very near the diagonal: $\beta<1/(10a)$
+
+We have $a/2<r/b<a/2+.026$ and $a/2-.04<r/c<a/2$. For the lower $r/c$ bound use $r/c\ge a/(2+\beta+(a-2)/b)$; the strict upper follows from $r/c<ab/(L+c)+1/c$ and $L+c>2b+2(a-2)$. Thus $s=\lfloor a/2\rfloor$, $h_c=t\ge2$ and $F\le.526$.
+
+We also have $\ell\le s/(s+1)$. To verify this extra finite fact, take a reduced basis of the polynomial row module in the rational row span of $V(T)$ satisfying all third-label sample tests, just as for $U(T)$ in LINEAR_NODAL.md. It has row degrees at least $h_c$ and is full at the nodes by the same divide-out argument. Write $V(T)=P(T)V_{\min}(T)$ with $P$ a square polynomial matrix of nonzero determinant. By the leading-row property $\deg P_{ij}$ is at most $N-d_i$ minus row degree $j$ of $V_{\min}$. Hence
+$$
+            \deg\det P\le k(N-s-h_c)=ks .
+$$
+The determinant vanishes to order at least $l=k\ell$ at each of the $s+1$ nodes by the common node rank. This proves the bound.
+
+If $y\le\beta$, (5) gives $\Psi\ge\lambda/6$. If $\beta<y\le2\beta$, use $\beta(1-F)\ge y(1-F)/2$ in (6) with the same conclusion. When $y>2\beta$, the left of (4) is at least
+$$
+  \lambda\left[\tfrac{s-1}2(1-\ell-\tau)+(t-1)\tau\right]
+        \ge\lambda\,\frac{s-1}{2(s+1)}\ge\lambda/6 .
+$$
+Therefore $b-k<12a^2$ and $m\le L-z<14a^2$.
+
+Here $d\ge ab/4$, since $E/b>a/2-.026$ and $a\ge5$. By (2), $H\ge b^{1-1/A}/(100a)$. So for $T_0=c-L$ the contact estimate gives
+$$
+          T_0\le c-w\le rm/H\le 1400a^4 b^{1/A}.
+$$
+It follows that $(aT_0-1)(2a-4+T_0)\le4\cdot10^6 a^9 b^{2/A}<2b$. For the last inequality use (1): for $5\le a\le8$ we have $b^{1-2/A}\ge(100a)^6$, and for $a\ge9$ we have $b^{1-2/A}\ge(100a)^9$. This is precisely the sufficient inequality in NEAR_DIAGONAL.md.
+
+## 4. Off the diagonal: $\beta\ge1/(10a)$
+
+Since $d>.076b$, (2) gives $H\ge b^{3/4}/(500a^2)$. Then $c-w\ge c-L\ge b/(20a)$ gives
+$$
+                m\ge b^{3/4}/(10000a^4)>10^6 a^3 .          \tag{7}
+$$
+We will show that the nodal count instead forces $b-k\le3000a^2$.
+
+### 4a. The ordinary score: $\Delta\ge .01$
+
+If $1-F\ge.076$, (5) gives $\lambda<3000a^2/b$ when $y\le\beta$, and (6) excludes $y>\beta$ since $\Psi\ge.076/(10a)>C$. Suppose now $1-F<.076$. Then $t\ge2$ since $\delta=t-F>.076$. If $y\le\beta$ and $D\ge1/2$, (5) gives $\Psi\ge y/4$ since $D-\tau\ge D/2$. If $D<1/2$, then $K<2(1-F)$ so (5) gives $\Psi\ge.005\lambda$. Both imply the claimed bound.
+
+If $y>\beta$, (6) implies
+$$
+     D<40a^3/b,\qquad 1-F<20a^3/b,\qquad K<40a^3/b.
+$$
+Indeed $D-\tau\ge D/2$ and now $D<1/2$. Hence $y-\beta=\Delta-(s-1)K>.005$ and $1-\ell\le400a^2/b+D/2\le100a^3/b$. Thus $kD<1$, $k(1-\ell)<1$. Integrality forces every $d_i=s$ and $l=k$.
+
+For clarity, the collapsed-node-product exclusion of ASYMMETRIC_NODAL.md §3 applies numerically here. Its dimensions satisfy
+$$
+    k\le40a^3,\quad D_b=(s+1)b-r\le20a^3,\quad
+    D_c=tc-r\le21a^4.
+$$
+Use $r/b+r/c\ge a-a^2/b$ and $c<ab$ for the last inequality. The two-point interpolation construction has enough spare coordinates since $2D_b<b$ and $2D_c<c$, and $k(D_b+D_c)<1000a^7<r$. Its additional genuine first-arm equation at each label therefore contradicts dominance.
+
+### 4b. The gauge score: $\Delta<.01$
+
+Necessarily $t=1$. Indeed for $t\ge2$ we have $a\ge2t+1$ and
+$$
+  \Delta\ge a-t-a/t-a^2/b\ge t-1-1/t-a^2/b>.01
+$$
+by $1+\delta=t+1-F>t$. With $s=a-2$, $h=s-1$, put $\beta_0=(s-2\delta)/(1+\delta)$. The exact ratio gives $|\beta-\beta_0|\le a^2/b$. Since $\Delta<.01$, we have $(s+1)\delta<1.021$, hence $a\le14$ and $\delta<.256$.
+
+Use the finite gauge estimates (2)–(5) of NODAL_GAUGE.md with its notation $q=K(1-\tau-\ell)$ and $z_0=l/b$. Here $F=1-\delta$ exactly. The improved score $S$ there must satisfy $S<C$. If $\lambda<q$, that proof gives
+$$
+ SK\ge\lambda[h(1-\delta)-\beta\delta-h^2\delta/4]>.4\lambda
+$$
+whenever $\lambda>0$. Indeed $\beta\le s+a^2/b$ and $\delta<1.021/(s+1)$; the bound follows by expanding at $s\ge3$ (the smallest lower bound occurs at $s=3$). Thus $b-k<5a^2$.
+
+If $\lambda\ge q$, the case $q\le\delta K/2$ gives $S\ge\beta\delta/2>C$. Otherwise the disjoint-node test with $j=s+1$ for $\delta\le1/(s+1)$ and $j=2$ for larger $\delta$ is permitted because $j\delta\le1$. Its estimate is
+$$
+       SK\ge q[h(1-\delta)-\beta+\beta j\delta]
+                     +z_0(\beta\delta-hq)+z_0^2.              \tag{8}
+$$
+If $\delta\le1/(s+1)$, the bracket is at least $\Phi_s(\delta)/(1+\delta)-a^2/b>.004$, by $\Phi_s(.076)\ge .00624$ and monotonicity on that interval. Also $\beta\ge h-a^2/b$, so the remaining terms after division by $K$ are at least $-a^2/b$. This gives $S>.004\delta/2-a^2/b>C$. If $\delta>1/(s+1)$, the bracket is at least $h\delta-a^2/b$ because $\beta_0<h$ and $1-2\delta>0$. Here $\beta>h-.01$ gives $S\ge\delta(h\delta-a^2/b)/2-.01\delta>C$. Both alternatives are impossible.
+
+In every off-diagonal case either the incidence was impossible or $b-z\le3000a^2+4$, contrary to (7) and $m\le L-z$. This finishes the effective proof. The resulting actual full minor of degree at most $2abc$ gives the official integer-grid witness by repeated univariate interpolation. No finite-field experiment is used as a general rank proof.
+
+=== END EFFECTIVE_OUTER.md ===
+
+=== BEGIN LIFTS.md | blob aea23f39e3ed8129a6999582df92b0e5ab9a6f14 ===
+https://github.com/miracleyacchi-lab/open-math-research/blob/c6cab75e84e4975c24e842bc53fe0d92b6df7419/Friedland/Workstreams/RECT-H3/2026-12-15/uniform-high-rank-contact/LIFTS.md
+# Contact-lift consequences of the moving-span identity
+
+Use the notation and assumptions of [the moving-span manuscript](../uniform-gale-rank-four-exclusion/HIGHER_RANK.md). Let $A,B,C$ be vector spaces of dimensions $a,b,c$, write $R_i=x_i\otimes y_i$, and take $z_i\in C$ general with the rows of $\Gamma$ spanning the relations among them. Thus $(F_i)$ corresponds to a tensor $T:C\to W$ with $Tz_i=F_i$. A generic choice of the $z_i$ and a basis of their relations realizes the same dense open conditions. The common kernel $C_0=\ker T$ has dimension $c-p$. Let $\sigma=rL-cE$ and $t'=t+\sigma$.
+
+Choose local affine representatives of the projective pairs near the selected points. Write $U_i=(A/\langle x_i\rangle)\oplus (B/\langle y_i\rangle)$, of dimension $L$, and identify it with its image under $u\mapsto[dR_i(u)]$ in $W^*=(A\otimes B)/\langle R_j\rangle$. This is injective: modulo the tangent space at $R_i$ the other $r-1$ generic pairs project to independent rank-one tensors in dimensions $(a-1)\times(b-1)$, as $r-1\le (a-1)(b-1)$. The image is $K_i^\perp$.
+
+Let $D_i:U_i\to P^*$ be evaluation against $P$, of rank $w=p-s$, so $\ker D_i=B_i$. Write $H_i$ for the Hessian of $F_i(x,y)$ at its critical point. Set $j=\operatorname{rank}(H_i|_{B_i\times B_i})$, $J_i=\operatorname{rad}(H_i|_{B_i\times B_i})$, $m=\dim J_i=L-w-j$. These dimensions are independent of $i$ on the symmetric generic open.
+
+## Contact identity
+
+The original tangent sum is
+$$
+ M((u_i,v_i))=\sum_i dR_i(u_i)\otimes z_i + R_i\otimes v_i,
+ \qquad u_i\in U_i,\ v_i\in C.
+$$
+Its annihilator identifies with the Gale kernel, so $\dim\ker M=t'$. Every tensor $v\otimes e$ with $e\in C_0$ and $v\in A\otimes B$ annihilating $P$ belongs to $\operatorname{im} M$. Indeed, for each $T'\in\ker M^*$ we have $T'e\in P$ by differentiating the rank-at-most-$p$ pencil $T+\lambda T'$.
+
+For every lift $M((u_i,v_i))=v\otimes e$, one has $u_i\in J_i$ for all $i$. Vary the configuration arbitrarily and extend $T$ in the kernel bundle. Its derivative $\dot T$ satisfies $\dot T(e)\in P$ by the tangent condition on rank $p$, hence $\langle\dot T,v\otimes e\rangle=0$. Differentiating $\langle T,M((u_i,v_i))\rangle=0$ with fixed lift coefficients gives $\langle T,\dot M((u_i,v_i))\rangle=0$. Varying $z_i$ shows $D_i u_i=0$. Varying the pair at $i$ along $\eta\in U_i$ gives
+$$
+ H_i(u_i,\eta)+(D_i\eta)(Tv_i)=0.
+$$
+Restricting to $\eta\in B_i$ proves the assertion. This also applies to all lifts of zero.
+
+Consequently $\sum z_i\otimes J_i\subset C\otimes P^\perp$ contains $C_0\otimes P^\perp$, now with $P^\perp\subset W^*$. The map from $\bigoplus J_i$ onto this sum has kernel of dimension $t'$, since every zero modulo the radial span determines exactly one tuple $(v_i)$ by independence of the $R_i$. Projecting via $T$ gives the exact identity
+$$
+ rm=t'+(c-p)(E-p)+\dim\sum_i F_i\otimes J_i .
+$$
+In particular $(r-p)(w+j)+t\le p(c+E-L-p)$ by taking $p$ independent $F_i$.
+
+If $p<c$, any $h+1$ of the $J_i$ span $P^\perp$: quotient $C$ by the span of the other $c-1$ vectors $z_i$. Their images $F_i$ span $P$ by full spark, so $C_0$ has nonzero image in the quotient and the asserted containment implies the result. The same holds for the larger $B_i$.
+
+## Sharpened movement test when $p<c$
+
+Write $k$ for the common matrix rank of $F_i$, $d_k=k(L-k)-r+1$. Then
+$$
+ t+hp-rs\le(p-s)(d_k-s),
+ \qquad\text{equivalently}\qquad
+ (p-s)(r-d_k+s)\le cp-t.
+$$
+
+First, $K_i\cap T_{F_i}\mathcal D_k$ has dimension $d_k$, where $\mathcal D_k$ is the variety of matrices of rank at most $k$. Indeed in the own-pair quotient of size $(a-1)\times(b-1)$ the rank-$k$ stratum is smooth of dimension $k(L-k)$. The other $r-1$ projected pairs are generic. The universal incidence of such a matrix with the $r-1$ scalar equations is smooth of codimension $r-1$ on the open where no other pair is separately killed: each equation has a nonzero derivative in its own pair coordinates. Our generic incidence point lies there, since otherwise by symmetry all other pairs would be separately killed, impossible because their first factors span the first quotient. Generic smoothness in characteristic zero gives the asserted tangent dimension in the fiber, discarding nondominating components. The ordinary rank tangent intersected with the own-pair subspace agrees with the quotient rank tangent by the complementary-block description.
+
+For every derivative lift $X$ of the moving-span manuscript, $X_i$ belongs to this rank tangent, since the generic rank of each component stays constant. This also implies $P_i$ lies there: a tuple supported at $i$ with any value in $P_i$ is such a lift. Take $p-s$ labels and their $F_j$-span $A'$. The image space of maps $U:P\to W/P$ in that manuscript injects by restriction to $A'$. In fact if $U|_{A'}=0$, it factors through $P/A'$. Each remaining $P_i$ maps onto $P/A'$, and $U(P_i)$ annihilates $B_i$. As $r-p+s\ge h+1$ and those $B_i$ span $P^\perp$, the factored map vanishes. On each selected basis label $U(F_i)$ lies in the rank tangent projected modulo $P_i$, of dimension $d_k-s$. This proves the estimate.
+
+These are paper-level necessary conditions, not a complete proof of rectangular H3.
+
+=== END LIFTS.md ===
+
+=== BEGIN PROOF.md | blob 5d0a8fe4574c7d449a8cd71b9898666892559eee ===
+https://github.com/miracleyacchi-lab/open-math-research/blob/c6cab75e84e4975c24e842bc53fe0d92b6df7419/Friedland/Workstreams/RECT-H3/2026-12-15/uniform-high-rank-contact/PROOF.md
+# Common contact kernels and a strengthened all-rank movement test
+
+Work over the complex numbers with the preceding contact-lift notation. This extends [LIFTS.md](LIFTS.md) and uses only its tangent-sum setup and rank-tangent dimension calculation. Write $t=\nu$, $X=(A\otimes B)^*$, $w=p-s$, $d_k=k(L-k)-r+1$, $J_i=\operatorname{rad}(H_{F_i}|_{B_i})$, $j=\operatorname{rank}(H_{F_i}|_{B_i})$, $m=L-w-j$. All assertions concern a general point of the hypothetical generic defect bundle.
+
+## The common radical
+
+$$
+J_i=\bigcap_{G\in P_i}\operatorname{rad}(H_G|_{B_i}).
+$$
+
+In particular the left side does not depend on which general member of $P_i$ plays the role of $F_i$. To prove this, write the incidence equations for the trilinear form $T:C\to X$ as
+$$
+ (Tz)(R_i)=0\quad(z\in C),\qquad (Tz_i)(dR_i(\cdot))=0 .
+$$
+The total space is a vector bundle on the generic base where this linear system has constant rank. Any solution of the linearized system is a tangent vector there, hence is realized by a local analytic arc. This follows also by solving for the pivot variables and using the remaining variables and base points as smooth coordinates. Work on the further open where $p,s,k$ are fixed, so every such arc has differentiable spans and intersections.
+
+The linearized equations for $E=\dot T$ (in this paragraph only), pair velocities $\eta_i$ and third-factor velocities $v_i$ are
+$$
+ (Ez)(R_i)+(Tz)(dR_i(\eta_i))=0,\qquad
+ (Ez_i+Tv_i)(dR_i(\cdot))+H_{F_i}(\eta_i,\cdot)=0 .
+$$
+Take $E=0$, a single $\eta_i\in J_i$, and zero velocities elsewhere. The last term kills $B_i$, so it is cancelled by a suitable $Tv_i\in P$. Along the corresponding arc, any $G\in P_i$ extends to $G(\epsilon)\in P_i(\epsilon)$, with $\dot G\in P$ because $\dot T=0$. Differentiating singularity gives $H_G(\eta_i,u)=0$ for $u\in B_i$, proving the claim.
+
+## Exact movement with contact
+
+Let $\mathcal U_J$ be the maps $U:P\to W/P$ satisfying $\langle U(F_i),J_i\rangle=0$ for all $i$. Each such map is realized by an incidence tangent vector with $\dot T=\widetilde U T$, where $\widetilde U:P\to W$ is any linear lift of $U$. Take $\eta_i\in B_i$ solving
+$$
+ H_{F_i}(\eta_i,\cdot)|_{B_i}=-(\widetilde U F_i)(dR_i(\cdot))|_{B_i}.
+$$
+Solvability is exactly the stated orthogonality. Choose $v_i$ to cancel the remaining covector on the entire pair tangent space, as above. The radial identities hold because $\dot T(C)\subseteq W$ and $\eta_i\in B_i$. For $G\in P_i$ along this arc one has $\dot G\bmod P=U(G)$. Differentiate singularity on $J_i$: the Hessian term vanishes by the common radical. Thus $U(P_i)$ annihilates $J_i$, proving
+$$
+\sum_i F_i\otimes J_i=\sum_i P_i\otimes J_i .
+$$
+Here $F_i$ in the sum stands for its line. The space $\mathcal U_J$ surjects onto $\bigoplus_i(B_i/J_i)^*$ by evaluation of $U(F_i)$ on $B_i$. Indeed prescribe arbitrary $\eta_i\in B_i$ realizing the desired covectors through $-H_{F_i}|_{B_i}$, and extend $T$ as the pairs move, with $z_i$ fixed. Then $\dot T(C)\subseteq W$ by the radial equation, and $\dot T(\ker T)\subseteq P$ by constant rank, so modulo $P$ this gives some $UT$. The second linearized equation gives exactly the prescribed evaluations. The kernel of this evaluation is the former $\mathcal U_B$ of [the movement theorem](../uniform-gale-rank-four-exclusion/HIGHER_RANK.md) of dimension $\nu+hp-rs$. Consequently
+$$
+ \dim\mathcal U_J=\nu+hp-rs+rj .
+$$
+This also independently recovers the contact dimension identity.
+
+## A simultaneous test, including $p=c$
+
+The image of $U\mapsto U(F_i)$ on $\mathcal U_J$ has dimension at most $d_k-s+j$. Indeed its projection to $B_i^*$ has dimension $j$. If this projection vanishes, use the above realization with $\eta_i=0$ (at that label). Then $\dot F_i=\widetilde U F_i+Tv_i\in K_i\cap T_{F_i}\mathcal D_k$ since the pair is stationary and matrix rank constant, and represents $U(F_i)$. This space has dimension $d_k$ by the projected incidence calculation; its intersection with $P$ is $P_i$ since every member of $P_i$ is tangent to the rank locus. The latter follows directly by varying $z_i$ so $Tv_i\in P_i$ and keeping $T$ and all pairs fixed.
+
+If $p<c$, take $w=p-s$ labels spanning $A'\subset P$. Restriction to $A'$ is injective on $\mathcal U_J$. Indeed if $U$ vanishes on $A'$, for every outside label $P_i\to P/A'$ is surjective by generic label symmetry, so $U(P)$ kills every outside $J_i$. There are at least $h+1$ of them, spanning $P^\perp$ by the contact-lift proof. If $p=c$, use any $p$ labels instead. Writing $n=w$ if $p<c$ and $n=p$ if $p=c$, one obtains
+$$
+ \boxed{\ \nu+hp-rs+(r-n)j\le n(d_k-s).\ }
+$$
+Equivalently, if $p<c$ this is $(r-w)(w+j)+\nu\le cp+w(d_k-p)$, and if $p=c$ it is $h\,m\ge \nu+\sigma+p(a-1-k)(b-1-k)$. These tests hold without a fixed bound on $p$ but do not alone prove absence of every possible defect.
+
+## Consequences not tied to any fixed rank
+
+Put $\lambda=\operatorname{rank}(D_i|_{\ker H_{F_i}})$, where this kernel is taken on the whole pair tangent space. Since $H_{F_i}$ has rank $2k$, the image of $B_i$ in its nondegenerate quotient has dimension $2k-w+\lambda$. A subspace of codimension $w-\lambda$ in a nondegenerate symmetric space has radical of dimension at most that codimension. Consequently
+$$
+ j\ge 2\max(0,k+\lambda-w).
+$$
+When $k=a-1$, the Hessian kernel consists of the variations of the second factor inside $\ker F_i/\langle y_i\rangle$. The left kernel of $F_i$ is $\langle x_i\rangle$, so $\lambda$ equals the complementary-block rank $\ell$ of the earlier incidence work.
+
+Whenever $h\ge d_k$, **at every $p$** one necessarily has
+$$
+ j\le s-1,\qquad
+ p\ge k+\lambda+1,\qquad
+ s\le 2(p-k-\lambda)-1 .
+$$
+Indeed for $p<c$ the new test reads $(r-w)(s-j)\ge\nu+ph-wd_k>0$. For $p=c$ the analogous inequality is $h(s-j)\ge\nu+p(h-d_k)>0$. Combine $j\le s-1$ with $j\ge 2(k+\lambda-w)$ and $w=p-s$. This applies in particular to every $c\ge L$, since
+$$
+ h-d=2r-ab+L-c\ \ge\
+ \frac{(c-L)(ab-L-c)}{L+c}\ge0,\quad
+ d-d_k=(a-1-k)(b-1-k)\ge0.
+$$
+The last inequality in the first display uses the strict rectangular upper bound $c<(a-1)(b-1)=ab-L-1$. In particular if $c\ge L$ and $k=a-1$, then $p\ge a+\ell$. Also, throughout $h\ge d_k$, any $s=1$ forces $j=0$; if $p<c$ it additionally forces $(p-1)(h-d_k+1)\le c-1$.
+
+## Contact projection detects bounded matrix spaces
+
+There is a useful improvement when the entire $P$ is not contained in the rank-at-most-$k$ variety. Consider the projection from the smooth generic incidence bundle of configurations and $T$ to the ambient space of $T$. At a general point the differential has its maximum rank on that bundle, so is constant rank on a neighborhood. Consequently the fiber with $T$ fixed is smooth there, and all its tangent vectors integrate in that fiber. In particular at one label, keeping other velocities zero, we may prescribe
+$$
+ \eta\in J_i,\qquad G=Tv_i\in P,\qquad
+ H_{F_i}(\eta,\cdot)+D_i^*G=0.
+$$
+These are tangents with $\dot T=0$ as already proved. The pairs $(\eta,G)$ have dimension $m+s$ since $\ker D_i^*=P_i$. The kernel on projecting to $G$ has dimension $\dim(\ker H_{F_i}\cap B_i)=L-2k-\lambda$. Thus the map on the fixed-$T$ fiber sending a configuration to $Tz_i\in P$ has differential rank at least
+$$
+ \rho=p+2k+\lambda-2w-j .
+$$
+Its image stays inside the rank-at-most-$k$ locus of the fixed space $P$, because the generic incidence ranks are constant on the chosen open. Therefore this rank locus has dimension at least $\rho$ (one can project further onto independent differential coordinates and use the submersion theorem). Its tangent space at $F_i$ also has codimension $\ell$ when using the restricted minors as equations. For noncontained $P$ it follows that
+$$
+ 2w+j\ge 2k+\lambda+\max(1,\ell).
+$$
+In particular when $h\ge d_k$ and $P$ is noncontained,
+$$
+ s\le 2(p-k)-1-\lambda-\max(1,\ell),\qquad p\ge k+2 .
+$$
+The case $p=k+1$ in this range therefore forces the entire space $P$ to have rank at most $k$.
+
+=== END PROOF.md ===
+
+=== Exact Lean modules extracted from fixed handoff https://github.com/miracleyacchi-lab/open-math-research/blob/fcf126b124f70151e8078244cf62409de7af7dd3/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/GeminiSourceHandoff/Gemini-H3-%E5%8E%9F%E8%B3%87%E6%96%99.txt ===
+=== BEGIN LowDeficitInterval127.lean bytes=2926 sha256=48431d27362ef0ef16397e9eff7ba7e5bc6a86aa47c1c241d75f03f37056e670 ===
+import OfficialCore107
+
+/-! Width-free low defect, not the fixed third gap.
+This module only translates critical-rank intervals, including the active
+early-first cutoff. Geometric conclusions are in the separate lift module. -/
+namespace RectangularH3.LowDeficit127
+open scoped Nat
+
+/-- E fixes R; the open lower ceiling constraint gives a strict
+inequality, translated to a floor followed by +1. -/
+def liveLo (a b e : Nat) : Nat :=
+  max (L a b + 5) (((a*b - e - 1) * L a b) / (e+1) + 1)
+
+def liveHi (a b e : Nat) : Nat :=
+  min (Upper a b - 1) (((a*b - e) * L a b) / e)
+
+theorem live_iff {a b c e : Nat} (ha : 13 ≤ a) (hab : a ≤ b)
+    (he : 0 < e) (hR : 0 < a*b-e) :
+    (Strict a b c ∧ L a b + 5 ≤ c ∧ deficit a b c = e) ↔
+      liveLo a b e ≤ c ∧ c ≤ liveHi a b e := by
+  have hab2 : 2 ≤ a+b := by omega
+  have hL : 0 < L a b := by unfold L; omega
+  have hden : 0 < L a b+c := by omega
+  have hmax : a*b-e ≤ a*b := Nat.sub_le _ _
+  have hsub : a*b-(a*b-e)=e := by omega
+  have hbasic := critical_plateau (a := a) (b := b) (c := c) hab2 hR hmax hden
+  rw [hsub] at hbasic
+  have hlow :
+      ((a*b-e-1)*L a b)/(e+1)+1 ≤ c ↔ (a*b-e-1)*L a b < (e+1)*c := by
+    rw [Nat.succ_le_iff, Nat.div_lt_iff_lt_mul (by omega : 0 < e+1), Nat.mul_comm c]
+  have hhigh : c ≤ ((a*b-e)*L a b)/e ↔ e*c ≤ (a*b-e)*L a b := by
+    rw [Nat.le_div_iff_mul_le he, Nat.mul_comm c]
+  have hUpper : 0 < Upper a b := by unfold Upper; exact Nat.mul_pos (by omega) (by omega)
+  constructor
+  · rintro ⟨hs,hl,hE⟩
+    have hcrit : expected a b c = a*b-e := by unfold deficit at hE; omega
+    obtain ⟨h₁,h₂⟩ := hbasic.mp hcrit
+    exact ⟨max_le hl (hlow.mpr h₁),le_min (by have := hs.upper; omega) (hhigh.mpr h₂)⟩
+  · rintro ⟨hl,hh⟩
+    have hg : L a b+5 ≤ c := (le_max_left _ _).trans hl
+    have hlt : b < c := by unfold L at hg; omega
+    have hu : c < Upper a b := by
+      have hcap := hh.trans (min_le_left _ _)
+      omega
+    have hcrit := hbasic.mpr
+        ⟨hlow.mp ((le_max_right _ _).trans hl), hhigh.mp (hh.trans (min_le_right _ _))⟩
+    exact ⟨⟨by omega,hab,hlt,hu⟩,hg,by unfold deficit; rw [hcrit,hsub]⟩
+
+theorem critical_at_liveHi {a b c e : Nat} (ha : 13 ≤ a) (hab : a ≤ b)
+    (he : 0 < e) (hR : 0 < a*b-e)
+    (h : Strict a b c) (hg : L a b + 5 ≤ c) (hE : deficit a b c = e) :
+    let d := liveHi a b e
+    c ≤ d ∧ Strict a b d ∧ L a b + 5 ≤ d ∧ deficit a b d = e ∧
+      expected a b c = expected a b d := by
+  obtain ⟨hl,hh⟩ := (live_iff ha hab he hR).mp ⟨h,hg,hE⟩
+  obtain ⟨h',hg',hE'⟩ := (live_iff ha hab he hR).mpr ⟨hl.trans hh,le_rfl⟩
+  have hr : expected a b c = a*b-e := by unfold deficit at hE; omega
+  have hr' : expected a b (liveHi a b e) = a*b-e := by unfold deficit at hE'; omega
+  exact ⟨hh,h',hg',hE',hr.trans hr'.symm⟩
+
+#print axioms live_iff
+#print axioms critical_at_liveHi
+end RectangularH3.LowDeficit127
+
+=== END LowDeficitInterval127.lean ===
+
+=== BEGIN LowDeficitLift127.lean bytes=2862 sha256=4b7905a33a857472638aa5b42d6dc868eb116a6c8b0f2e0713fc217c2d7d0e0b ===
+import LowDeficitProjection127
+import NodalPlateau
+
+/-! Truth at the penultimate plateau is genuine geometry. Only the remaining
+endpoint outputs are arguments to the final wrapper. -/
+namespace RectangularH3.LowDeficit127
+open scoped Nat
+
+/-- No endpoint witness or rank hypothesis is used in this verified band. -/
+theorem actual_grid_through_penultimate {a b c : Nat} (h : Strict a b c)
+    (hE : deficit a b c ≤ L a b + 1) :
+    GridSpan a b c (expected a b c) :=
+  Nodal.penultimate_grid h hE
+
+/-- Residual proof interface: the witness may be at the true maximum
+or, for example, the last point before THIRD's separately handled tail.
+Its type is actual GridSpan at the fixed critical count. -/
+def NeedWitnesses : Prop :=
+  ∀ {a b c e : Nat}, 13 ≤ a → a ≤ b → L a b+1 < e → e ≤ 3*b →
+    0 < a*b-e → liveLo a b e ≤ c → c ≤ liveHi a b e →
+    ∃ d, c ≤ d ∧ d ≤ liveHi a b e ∧ GridSpan a b d (a*b-e)
+
+theorem row3_of_actual_witnesses (H : NeedWitnesses) {a b c : Nat}
+    (h : Strict a b c) (ha : 13 ≤ a) (hE : deficit a b c ≤ 3*b) :
+    GridSpan a b c (expected a b c) := by
+  by_cases hsmall : deficit a b c ≤ L a b+1
+  · exact actual_grid_through_penultimate h hsmall
+  let e := deficit a b c
+  have hlong := long_of_low_deficit h ha hE
+  have hL : 3 ≤ L a b := by
+    unfold L
+    have := h.ordered₁
+    omega
+  have hgap : L a b+5 ≤ c := by omega
+  have he : 0 < e := by dsimp [e]; omega
+  have hRpos := expected_pos h
+  have hden : 0 < a+b+c-2 := by have := h.ordered₁; have := h.ordered₂; omega
+  have r_le : expected a b c ≤ a*b := by
+    unfold expected
+    apply (_root_.ceilDiv_le_iff_le_mul hden).mpr
+    rw [Nat.mul_comm (a+b+c-2)]
+    exact Nat.mul_le_mul_left (a*b) (by have := h.ordered₁; omega)
+  have hR : 0 < a*b-e := by unfold e deficit; omega
+  obtain ⟨hl,hh⟩ := (live_iff ha h.ordered₁ he hR).mp ⟨h,hgap,rfl⟩
+  obtain ⟨d,hcd,hd,hw⟩ := H ha h.ordered₁ (by omega) hE hR hl hh
+  exact concrete_grid_from_live_point ha h.ordered₁ he hR hl hcd hd hw
+
+/-- Convenient special case where all residual witnesses were stored at
+the upper critical endpoint. -/
+def NeedEndpoints : Prop :=
+  ∀ {a b e : Nat}, 13 ≤ a → a ≤ b → L a b+1 < e → e ≤ 3*b →
+    0 < a*b-e → liveLo a b e ≤ liveHi a b e →
+    GridSpan a b (liveHi a b e) (a*b-e)
+
+theorem row3_of_actual_endpoints (H : NeedEndpoints) {a b c : Nat}
+    (h : Strict a b c) (ha : 13 ≤ a) (hE : deficit a b c ≤ 3*b) :
+    GridSpan a b c (expected a b c) := by
+  apply row3_of_actual_witnesses ?_ h ha hE
+  intro a' b' c' e' ha' hab' hlow hhigh hR hlo hhi
+  exact ⟨liveHi a' b' e',hhi,le_rfl,H ha' hab' hlow hhigh hR (hlo.trans hhi)⟩
+
+#print axioms actual_grid_through_penultimate
+#print axioms row3_of_actual_witnesses
+#print axioms row3_of_actual_endpoints
+end RectangularH3.LowDeficit127
+
+=== END LowDeficitLift127.lean ===
+
+=== BEGIN LowDeficitProjection127.lean bytes=3222 sha256=b7390245ca1cc558d701d5deabd1537ff7d571296bd4230c6d2a71722c7a2f15 ===
+import LowDeficitInterval127
+
+/-! Actual GridSpan handoff for width-free low deficit. The terminal
+and penultimate geometric witnesses are proved in the archived
+Boundary/Nodal theories; only the remaining endpoint outputs are
+arguments to the wrapper. This does not assert all of SECOND/THIRD. -/
+namespace RectangularH3.LowDeficit127
+open scoped Nat
+
+theorem expected_pos {a b c : Nat} (h : Strict a b c) :
+    0 < expected a b c := by
+  have ha := h.first
+  have hab := h.ordered₁
+  have hbc := h.ordered₂
+  have hden : 0 < a+b+c-2 := by omega
+  have hprod : 0 < a*b*c := Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
+  by_contra! hz
+  unfold expected at hz
+  have hzero := (_root_.ceilDiv_le_iff_le_mul hden).mp hz
+  simp only [Nat.mul_zero, Nat.le_zero] at hzero
+  omega
+
+theorem long_of_low_deficit {a b c : Nat} (h : Strict a b c) (ha : 13 ≤ a)
+    (hE : deficit a b c ≤ 3*b) : 3*L a b < c := by
+  let r := expected a b c
+  let e := deficit a b c
+  have hR : 0 < r := expected_pos h
+  have hab := h.ordered₁
+  have hbc := h.ordered₂
+  have hden : 0 < a+b+c-2 := by omega
+  have hUpper : r ≤ a*b := by
+    change a*b*c ⌈/⌉ (a+b+c-2) ≤ a*b
+    apply (_root_.ceilDiv_le_iff_le_mul hden).mpr
+    rw [Nat.mul_comm (a+b+c-2)]
+    exact Nat.mul_le_mul_left (a*b) (by omega)
+  have hsum : r-1+(e+1)=a*b := by dsimp [e,deficit,r]; omega
+  have hL : 0 < L a b := by unfold L; omega
+  have hD : 0 < L a b+c := by omega
+  have hcrit := (critical_plateau (a := a) (b := b) (c := c) (r := r)
+    (by omega) hR hUpper hD).mp rfl
+  have hleft : (r-1)*L a b < (e+1)*c := hcrit.1
+  have hStrict : a*b*L a b < (e+1)*(L a b+c) := by
+    rw [←hsum,Nat.add_mul,Nat.mul_add]
+    omega
+  by_contra! hc
+  have hlen : L a b+c ≤ 4*L a b := by omega
+  have he : e+1 ≤ 3*b+1 := Nat.succ_le_succ hE
+  have hprod₁ := Nat.mul_le_mul he hlen
+  have hprod₂ : (3*b+1)*(4*L a b) ≤ a*b*L a b := by
+    rw [←Nat.mul_assoc]
+    apply Nat.mul_le_mul_right
+    have h13 : 13*b ≤ a*b := Nat.mul_le_mul_right b ha
+    have hm : (3*b+1)*4 = 12*b+4 := by ring
+    rw [hm]
+    omega
+  exact (not_lt_of_ge (hprod₁.trans hprod₂)) hStrict
+
+private theorem complex_of_concrete_grid {a b c r : Nat} (h : GridSpan a b c r) :
+    ComplexSpan a b c r := by
+  obtain ⟨x,y,z,w⟩ := h
+  exact ⟨fun t i => ((x t i).val : ℂ),fun t j => ((y t j).val : ℂ),
+     fun t k => ((z t k).val : ℂ),w⟩
+
+/-- An actual endpoint witness at any larger point of the same critical
+interval suffices. Reinterpolate at the smaller dimension, rather than
+reusing the endpoint's (potentially larger) integer grid. -/
+theorem concrete_grid_from_live_point {a b c d e : Nat}
+    (ha : 13 ≤ a) (hab : a ≤ b) (he : 0 < e) (hR : 0 < a*b-e)
+    (hc : liveLo a b e ≤ c) (hcd : c ≤ d) (hd : d ≤ liveHi a b e)
+    (hw : GridSpan a b d (a*b-e)) : GridSpan a b c (expected a b c) := by
+  obtain ⟨_,_,hE⟩ := (live_iff ha hab he hR).mpr ⟨hc,hcd.trans hd⟩
+  have hr : expected a b c = a*b-e := by unfold deficit at hE; omega
+  rw [hr]
+  exact grid_of_complex (span_project_last hcd (complex_of_concrete_grid hw))
+
+#print axioms long_of_low_deficit
+#print axioms concrete_grid_from_live_point
+end RectangularH3.LowDeficit127
+
+=== END LowDeficitProjection127.lean ===
+
+=== BEGIN ProjectedTangent.lean bytes=5315 sha256=70f36bb079191988b525623567e7957fb9a85395e2a5e5ad06bc842c6072278b ===
+import ProjectedLift
+import ModularLift
+import Target
+import Mathlib.Tactic.Ring
+
+/-!
+# Interface to the literal rectangular-H3 tangent matrix
+
+The finite certificate can prove surjectivity of the integral tangent at its
+modular coordinates by a projected front + residual test. Lifting to complex
+coefficients and then to the bounded integer grid needs no ambient finite
+elimination. This module does not discharge any H3 format's certificate.
+-/
+
+namespace RectangularH3
+
+open Matrix
+open scoped BigOperators
+
+abbrev TensorIndex (a b c : Nat) := Fin a × Fin b × Fin c
+abbrev ArmIndex (a b c r : Nat) := Fin r × (Fin a ⊕ (Fin b ⊕ Fin c))
+
+/-- Columns of the literal derivatives with respect to each factor
+coordinate. No tensor-product bases need to be expanded by the checker. -/
+def tangentMatrix {R : Type*} [Semiring R] {a b c r : Nat}
+    (x : Fin r → Fin a → R) (y : Fin r → Fin b → R) (z : Fin r → Fin c → R) :
+    Matrix (TensorIndex a b c) (ArmIndex a b c r) R :=
+  fun (i,j,k) (t,s) =>
+    match s with
+    | .inl h => if h = i then y t j * z t k else 0
+    | .inr (.inl h) => if h = j then x t i * z t k else 0
+    | .inr (.inr h) => if h = k then x t i * y t j else 0
+
+theorem tangentMatrix_map {R S : Type*} [Semiring R] [Semiring S] {a b c r : Nat}
+    (f : R →+* S)
+    (x : Fin r → Fin a → R) (y : Fin r → Fin b → R) (z : Fin r → Fin c → R) :
+    (tangentMatrix x y z).map f =
+      tangentMatrix (fun t i => f (x t i)) (fun t j => f (y t j)) (fun t k => f (z t k)) := by
+  ext ⟨i,j,k⟩ ⟨t,s|s|s⟩ <;> simp only [Matrix.map_apply, tangentMatrix] <;>
+    split <;> simp
+
+theorem tangentMatrix_action {R : Type*} [CommSemiring R] {a b c r : Nat}
+    (x : Fin r → Fin a → R) (y : Fin r → Fin b → R) (z : Fin r → Fin c → R)
+    (q : ArmIndex a b c r → R) (i : Fin a) (j : Fin b) (k : Fin c) :
+    (tangentMatrix x y z).mulVec q (i,j,k) = ∑ t : Fin r,
+      (q (t,.inl i) * (y t j * z t k) + x t i * (q (t,.inr (.inl j)) * z t k) +
+        x t i * (y t j * q (t,.inr (.inr k)))) := by
+  change (∑ s : ArmIndex a b c r, tangentMatrix x y z (i,j,k) s * q s) = _
+  rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro t _
+  rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
+  simp [tangentMatrix, ite_mul, Finset.sum_ite_eq']
+  ring
+
+theorem complexSpan_of_tangent_matrix {a b c r : Nat}
+    (x : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ)
+    (h : Function.Surjective (tangentMatrix x y z).mulVec) :
+    ComplexSpan a b c r := by
+  refine ⟨x,y,z,?_⟩
+  intro T
+  obtain ⟨q,hq⟩ := h (fun (i,j,k) => T i j k)
+  refine ⟨fun t i => q (t,.inl i), fun t j => q (t,.inr (.inl j)),
+    fun t k => q (t,.inr (.inr k)), ?_⟩
+  intro i j k
+  exact (congrFun hq (i,j,k)).symm.trans (tangentMatrix_action x y z q i j k)
+
+theorem complexSpan_of_mod_tangent {a b c r p : Nat} [Nontrivial (ZMod p)]
+    (x : Fin r → Fin a → ZMod p) (y : Fin r → Fin b → ZMod p) (z : Fin r → Fin c → ZMod p)
+    (h : Function.Surjective (tangentMatrix x y z).mulVec) :
+    ComplexSpan a b c r := by
+  let x₀ : Fin r → Fin a → ℤ := fun t i => ZMod.cast (x t i)
+  let y₀ : Fin r → Fin b → ℤ := fun t i => ZMod.cast (y t i)
+  let z₀ : Fin r → Fin c → ℤ := fun t i => ZMod.cast (z t i)
+  have hm : (tangentMatrix x₀ y₀ z₀).map (Int.castRingHom (ZMod p)) =
+      tangentMatrix x y z := by
+    have hx : (fun t i => Int.castRingHom (ZMod p) (x₀ t i)) = x := by
+      funext t i
+      exact ZMod.intCast_zmod_cast (x t i)
+    have hy : (fun t i => Int.castRingHom (ZMod p) (y₀ t i)) = y := by
+      funext t i
+      exact ZMod.intCast_zmod_cast (y t i)
+    have hz : (fun t i => Int.castRingHom (ZMod p) (z₀ t i)) = z := by
+      funext t i
+      exact ZMod.intCast_zmod_cast (z t i)
+    rw [tangentMatrix_map, hx, hy, hz]
+  have hc : Function.Surjective ((tangentMatrix x₀ y₀ z₀).map (Int.castRingHom ℂ)).mulVec :=
+    int_matrix_surjective_of_mod _ (hm ▸ h)
+  rw [tangentMatrix_map] at hc
+  exact complexSpan_of_tangent_matrix _ _ _ hc
+
+/-- Projected modular certificates feed directly into the existing literal
+bounded-grid theorem. Q, P and H are only the certificate spaces. -/
+theorem grid_of_mod_projected_tangent {a b c r p : Nat} [Nontrivial (ZMod p)]
+    {Q P H : Type*}
+    [AddCommGroup Q] [Module (ZMod p) Q] [AddCommGroup P] [Module (ZMod p) P]
+    [AddCommGroup H] [Module (ZMod p) H]
+    (x : Fin r → Fin a → ZMod p) (y : Fin r → Fin b → ZMod p) (z : Fin r → Fin c → ZMod p)
+    (π : (TensorIndex a b c → ZMod p) →ₗ[ZMod p] Q)
+    (e : P →ₗ[ZMod p] (TensorIndex a b c → ZMod p))
+    (u : H →ₗ[ZMod p] (ArmIndex a b c r → ZMod p)) (D : H →ₗ[ZMod p] P)
+    (hp : Function.Surjective (π.comp (tangentMatrix x y z).mulVecLin))
+    (he : LinearMap.range e = LinearMap.ker π)
+    (hu : (tangentMatrix x y z).mulVecLin.comp u = e.comp D)
+    (hD : Function.Surjective D) :
+    GridSpan a b c r :=
+  grid_of_complex (complexSpan_of_mod_tangent x y z
+    (surjective_of_projected_lift _ π e u D hp he hu hD))
+
+#print axioms tangentMatrix_map
+#print axioms tangentMatrix_action
+#print axioms complexSpan_of_tangent_matrix
+#print axioms complexSpan_of_mod_tangent
+#print axioms grid_of_mod_projected_tangent
+
+end RectangularH3
+
+=== END ProjectedTangent.lean ===
+
+=== BEGIN Target.lean bytes=5882 sha256=82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b ===
+import Coverage
+import GridBase
+import Mathlib.Algebra.Order.Floor.Div
+
+/-!
+# Rectangular H3: day-one assembly against the exact bounded-grid target
+
+The inputs below are explicit propositions, not axioms or admitted lemmas.
+This file proves that their genuine complex tangent witnesses imply the literal
+official grid statement. Formalizing the individual geometric inputs remains
+separate. See the manuscript's Proposition 2 and Section 4.
+-/
+
+namespace RectangularH3
+
+open scoped Nat BigOperators
+
+def expected (a b c : Nat) : Nat :=
+  a * b * c ⌈/⌉ (a + b + c - 2)
+
+def deficit (a b c : Nat) : Nat := a * b - expected a b c
+
+def ComplexSpan (a b c r : Nat) : Prop :=
+  ∃ x : Fin r → Fin a → ℂ, ∃ y : Fin r → Fin b → ℂ, ∃ z : Fin r → Fin c → ℂ,
+    ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+      ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+        ∀ i j k, T i j k = ∑ t, (u t i * (y t j * z t k) +
+          x t i * (v t j * z t k) + x t i * (y t j * w t k))
+
+def GridSpan (a b c r : Nat) : Prop :=
+  let D := 2 * (a * b * c) + 1
+  ∃ x : Fin r → Fin a → Fin D, ∃ y : Fin r → Fin b → Fin D, ∃ z : Fin r → Fin c → Fin D,
+    ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+      ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+        ∀ i j k, T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +
+          ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +
+          ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))
+
+/-- The literal official H3 target, not a generic-rank paraphrase. -/
+def H3Exact : Prop :=
+  ∀ a b c : Nat, 4 ≤ a → a ≤ b → b < c → c < (a-1)*(b-1) →
+    let r := a*b*c ⌈/⌉ (a+b+c-2)
+    let D := 2*(a*b*c)+1
+    ∃ x : Fin r → Fin a → Fin D, ∃ y : Fin r → Fin b → Fin D,
+    ∃ z : Fin r → Fin c → Fin D,
+      ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+        ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+          ∀ i j k, T i j k = ∑ t, (u t i*(((y t j).val : ℂ)*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(v t j*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(((y t j).val : ℂ)*w t k))
+
+/-- Reused arbitrary-three-axis grid interpolation; both the bound and
+the quantifier order are exactly those of the official target. -/
+theorem grid_of_complex {a b c r : Nat} (h : ComplexSpan a b c r) :
+    GridSpan a b c r :=
+  ResearchVerification.Friedland.BoundedGrid.bounded_of_witness h
+
+theorem exact_iff_grid :
+    H3Exact ↔ ∀ a b c : Nat, Strict a b c → GridSpan a b c (expected a b c) := by
+  constructor
+  · intro h a b c h₀
+    exact h a b c h₀.first h₀.ordered₁ h₀.ordered₂ h₀.upper
+  · intro h a b c ha hab hbc hc
+    exact h a b c ⟨ha, hab, hbc, hc⟩
+
+abbrev SpanAt (a b c : Nat) : Prop := ComplexSpan a b c (expected a b c)
+
+/-- Exactly the sufficient-region statements required by the manuscript's
+coverage theorem. This structure has no inhabitant asserted here. -/
+structure PaperInputs : Prop where
+  firstAxes : ∀ {a b c}, Strict a b c → a ≤ 12 → SpanAt a b c
+  largeFirst : ∀ {a b c}, Strict a b c → 48 ≤ a → SpanAt a b c
+  smallWide : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → 65 ≤ b → SpanAt a b c
+  early : ∀ {a b c}, Strict a b c → c ≤ L a b + 4 → SpanAt a b c
+  smallDeficit : ∀ {a b c}, Strict a b c → deficit a b c ≤ 3 * b → SpanAt a b c
+  smallLower : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 64 →
+    L a b + 5 ≤ c → c + 6 ≤ 2 * L a b → SpanAt a b c
+  smallUpper34 : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 34 →
+    2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c
+  smallUpper35 : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → 35 ≤ b → b ≤ 64 →
+    2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c
+  outer : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → 400 * a ≤ b → SpanAt a b c
+  braid : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → 4 * a ≤ b → b < 400 * a →
+    L a b + 5 ≤ c → c ≤ L a b + b → SpanAt a b c
+  projective : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → 4 * a ≤ b →
+    L a b + b < c → SpanAt a b c
+  centered : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → b < 4 * a →
+    L a b + 5 ≤ c → c + 6 ≤ 2 * L a b → SpanAt a b c
+  upper47 : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → b < 4 * a →
+    2 * L a b ≤ c + 5 → SpanAt a b c
+
+theorem span_of_paper_inputs (p : PaperInputs) {a b c : Nat} (h : Strict a b c) :
+    SpanAt a b c := by
+  cases partition a b c (deficit a b c) with
+  | firstAxes ha => exact p.firstAxes h ha
+  | largeFirst ha => exact p.largeFirst h ha
+  | smallWide ha ha' hb => exact p.smallWide h ha ha' hb
+  | early hc => exact p.early h hc
+  | smallDeficit hE => exact p.smallDeficit h hE
+  | smallLower ha ha' hb hc hc' => exact p.smallLower h ha ha' hb hc hc'
+  | smallUpper34 ha ha' hb hc he => exact p.smallUpper34 h ha ha' hb hc he
+  | smallUpper35 ha ha' hb hb' hc he => exact p.smallUpper35 h ha ha' hb hb' hc he
+  | outer ha ha' hb => exact p.outer h ha ha' hb
+  | braid ha ha' hb hb' hc hc' => exact p.braid h ha ha' hb hb' hc hc'
+  | projective ha ha' hb hc => exact p.projective h ha ha' hb hc
+  | centered ha ha' hb hc hc' => exact p.centered h ha ha' hb hc hc'
+  | upper47 ha ha' hb hc => exact p.upper47 h ha ha' hb hc
+
+theorem official_of_paper_inputs (p : PaperInputs) : H3Exact :=
+  exact_iff_grid.mpr (fun _ _ _ h => grid_of_complex (span_of_paper_inputs p h))
+
+#print axioms grid_of_complex
+#print axioms exact_iff_grid
+#print axioms span_of_paper_inputs
+#print axioms official_of_paper_inputs
+
+end RectangularH3
+
+=== END Target.lean ===
+
