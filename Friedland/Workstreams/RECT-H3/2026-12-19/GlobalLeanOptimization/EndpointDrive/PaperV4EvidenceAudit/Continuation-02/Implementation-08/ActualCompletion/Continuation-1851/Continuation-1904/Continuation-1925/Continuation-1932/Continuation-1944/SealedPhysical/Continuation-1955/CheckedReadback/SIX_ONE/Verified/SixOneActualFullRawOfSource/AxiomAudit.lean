@@ -1,0 +1,2 @@
+import SixOneActualFullRawOfSource
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_full_raw_of_source_minor
