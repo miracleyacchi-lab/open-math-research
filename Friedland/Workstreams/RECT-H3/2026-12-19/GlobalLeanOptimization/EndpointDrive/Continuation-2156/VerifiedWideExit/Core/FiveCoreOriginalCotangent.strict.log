@@ -1,0 +1,29 @@
+/workspace/scratch/2ad3bf610b58/h3-fivecore-poles/src/FiveCoreOriginalCotangent.lean:56:24: error: type expected, got
+  ((stackRows T).col k : Fin a × Fin b → ℂ)
+/workspace/scratch/2ad3bf610b58/h3-fivecore-poles/src/FiveCoreOriginalCotangent.lean:57:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+a b h r : ℕ
+P : Matrix (Fin h) (Fin a × Fin b) ℂ
+R : Matrix (Fin a × Fin b) (Fin r) ℂ
+T : Fin a → Matrix (Fin b) (Fin h) ℂ
+hExact : R.mulVecLin.range = P.mulVecLin.ker
+hKer : P * stackRows T = 0
+⊢ sorry ∈ R.mulVecLin.range
+/workspace/scratch/2ad3bf610b58/h3-fivecore-poles/src/FiveCoreOriginalCotangent.lean:64:23: error: Application type mismatch: The argument
+  k
+has type
+  Fin h
+but is expected to have type
+  Fin r
+in the application
+  β k
+'RectangularH3.FiveCorePoles.Cotangent.original_trace_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FiveCorePoles.Cotangent.quotient_basis_motion_forces_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.FiveCorePoles.Cotangent.original_radial_cotangent_factor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,3 @@
+import OfficialAfterThirdWideNonFour
+#print axioms RectangularH3.Backwards107.official_after_archive_binary_and_third_wide_non_four_ends
+#print axioms RectangularH3.Backwards107.thirdWideNonFourHit_valid
