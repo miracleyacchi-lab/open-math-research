@@ -1,0 +1,1 @@
+Guarded combined stdin strict exit 0 (73468), standard axioms only. Import order: SharedSpineActualContactSchubertCount; SharedSpineRawPairNormalQuotient; this module. Separate native + independent kernel pending.

@@ -1,0 +1,1 @@
+Strict guarded stdin 61394, exit 0, standard axioms. Global raw two-maxima existence 58770 likewise separate strict exit 0. Native independent checker pending. No common Schubert or flag endpoint claimed.

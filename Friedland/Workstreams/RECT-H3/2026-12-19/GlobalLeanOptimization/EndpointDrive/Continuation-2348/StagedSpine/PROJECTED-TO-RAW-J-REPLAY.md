@@ -1,0 +1,1 @@
+Strict combined stdin 40966, exit 0, standard axioms only. Native order: SharedSpineActualProjectedPureContact then SharedSpineActualPureRadical. The raw selected-form radical image is computed, not presumed. Native independent replay and identification with the exact Case 3a flag remain separate.
