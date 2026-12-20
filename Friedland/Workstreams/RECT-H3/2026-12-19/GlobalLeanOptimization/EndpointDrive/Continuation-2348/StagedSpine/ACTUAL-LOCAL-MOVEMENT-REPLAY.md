@@ -1,0 +1,1 @@
+55851 and 92408 guarded strict exit 0, standard axioms. Solve the local actual Hessian on B_i from exactly J_i annihilation; use literal third coordinate cancellation; recover the full raw pair equation from the actual zero-pivot chart plus the omitted two scaling directions, not a new conormal assumption.

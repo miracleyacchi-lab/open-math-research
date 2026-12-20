@@ -1,0 +1,1 @@
+97903 and 58110 guarded strict exit 0, standard axioms only. Singular support motion verified on every original velocity in one fixed chart, and actual normal rank is at least its base value away from a constructed polynomial nonzero at the same point.
