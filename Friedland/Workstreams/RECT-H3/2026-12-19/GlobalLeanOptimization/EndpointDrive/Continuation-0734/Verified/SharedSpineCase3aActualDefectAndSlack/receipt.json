@@ -1,0 +1,64 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineCase3aActualDefectAndSlack",
+    "source": "7cd3ebdd103719e00ea7e8b3d92314dcb36c52687eb5110fe92e3859c49e76b5",
+    "inputs": {
+      "SharedSpineActualCase3aDefect.olean": "604d8f39b497a1fc248729ae6442b6af4206c635fc7c9dd9aef3ac39ebe796ad"
+    },
+    "recipe": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_case3a_defect_and_slack"
+    ],
+    "position": "SharedSpine:actual-native:old-Q",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineCase3aActualDefectAndSlack.olean",
+      "SharedSpineCase3aActualDefectAndSlack.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.28
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.121
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineCase3aActualDefectAndSlack"
+    ],
+    "exit": 0,
+    "seconds": 3.183
+  },
+  "sha256": {
+    "AxiomAudit.lean": "f2b3baa6b259982c566de2519a3b354bbf1e0423baf1d533280a63a186201540",
+    "SharedSpineCase3aActualDefectAndSlack.lean": "7cd3ebdd103719e00ea7e8b3d92314dcb36c52687eb5110fe92e3859c49e76b5",
+    "SharedSpineCase3aActualDefectAndSlack.olean": "7c69c0661f9e4e52a7b2ffdf0fba53c3b1dd7162bc4d365b14d5fc7ccc3db235",
+    "axioms.log": "d32914aac4e7c02dbf97e4e249cfd618752d131d6afe9901548f303b21baeea4",
+    "inputs/SharedSpineActualCase3aDefect.olean": "604d8f39b497a1fc248729ae6442b6af4206c635fc7c9dd9aef3ac39ebe796ad",
+    "kernel.log": "4af10a3fe5abe6a532bc1e4f64b0f4c0e94e84ac58bb3cd441b05df4f3119ccf",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "50bf5a19246d503e6b8e5de9f10994aee312b4812f2756b6d24d8bea5d359bfc",
+    "strict.log": "d32914aac4e7c02dbf97e4e249cfd618752d131d6afe9901548f303b21baeea4"
+  }
+}
