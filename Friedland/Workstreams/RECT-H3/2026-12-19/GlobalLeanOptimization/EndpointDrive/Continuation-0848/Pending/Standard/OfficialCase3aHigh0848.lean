@@ -1,0 +1,9 @@
+import Case3aRootReduction0848
+import Case3aLocalStandard0848
+
+namespace RectangularH3.Backwards107
+theorem official_after_case3a_high_ends_0848 : H3Exact ↔ Ends scopeAfterCase3aHigh0848 :=
+  official_case3a_high_reduce_0848 case3a_local_grid_0848
+
+#print axioms official_after_case3a_high_ends_0848
+end RectangularH3.Backwards107

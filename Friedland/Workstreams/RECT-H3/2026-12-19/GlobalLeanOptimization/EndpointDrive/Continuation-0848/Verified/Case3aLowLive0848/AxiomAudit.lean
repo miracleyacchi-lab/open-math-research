@@ -1,0 +1,4 @@
+import Case3aLowLive0848
+#print axioms RectangularH3.Backwards107.case3a_low_7_live_0848
+#print axioms RectangularH3.Backwards107.case3a_low_8_live_0848
+#print axioms RectangularH3.Backwards107.case3a_low_9_live_0848

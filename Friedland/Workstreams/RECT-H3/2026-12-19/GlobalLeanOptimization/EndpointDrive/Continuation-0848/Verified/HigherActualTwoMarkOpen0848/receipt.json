@@ -1,0 +1,61 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "HigherActualTwoMarkOpen0848",
+    "source": "da5a50057b401233cecd2d4decb8b131d9ae9b3f636fe81f9e3b9ddf2054c079",
+    "inputs": {},
+    "recipe": "e28028140d3e45cdcedac9e318956c16c3250fd1cea25c28feabb7dba6b70395",
+    "decls": [
+      "RectangularH3.LowDeficit.higher_two_mark_open_on_raw_pairs"
+    ],
+    "position": "HIGHER:actual-no-discount-critical",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "HigherActualTwoMarkOpen0848.olean",
+      "HigherActualTwoMarkOpen0848.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.025
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.725
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "HigherActualTwoMarkOpen0848"
+    ],
+    "exit": 0,
+    "seconds": 2.579
+  },
+  "sha256": {
+    "AxiomAudit.lean": "8b66ed4a22905a49e96f6ccdefefd9604601737f54a356c71d7f0548f29f496e",
+    "HigherActualTwoMarkOpen0848.lean": "da5a50057b401233cecd2d4decb8b131d9ae9b3f636fe81f9e3b9ddf2054c079",
+    "HigherActualTwoMarkOpen0848.olean": "3640a006dfe24c9b9d74c2eefca2e89501f5c1286d7db5b68820cbba3e281d83",
+    "axioms.log": "2fce096242d1a32dfca3319df88685788b5b37bb9f4fd9cbe1fd6d70a7e11995",
+    "kernel.log": "e15281abb411eee7b92a0c13347bf61e5fe87c1a7666763ee474cb97fdce7a0c",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "e28028140d3e45cdcedac9e318956c16c3250fd1cea25c28feabb7dba6b70395",
+    "strict.log": "2fce096242d1a32dfca3319df88685788b5b37bb9f4fd9cbe1fd6d70a7e11995"
+  }
+}

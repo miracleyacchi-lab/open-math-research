@@ -1,0 +1,1 @@
+新規K: 物理C 行8の34成分および全C行の等式、右隅行22（全9成分）、右隅行23の列7まで。物理CW行8列0の先頭部分和はKだが、列全体および次の持ち越しは未完。全ANは前回Kを固定。左下行列は検証していない。LA-4CHUNK-RESUME.log、PHYSICAL-CW-0848-PAIR-QUEUE.log、KERNEL-LITERAL-0848.logを継続。ここに置いた strict/kernel は元ログ。

@@ -1,0 +1,2 @@
+import Case3aRootReduction0848
+#print axioms RectangularH3.Backwards107.official_case3a_high_reduce_0848

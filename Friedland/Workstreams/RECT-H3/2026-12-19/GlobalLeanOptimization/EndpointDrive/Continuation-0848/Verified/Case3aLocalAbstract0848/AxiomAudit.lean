@@ -1,0 +1,2 @@
+import Case3aLocalAbstract0848
+#print axioms RectangularH3.Backwards107.case3a_local_grid_abstract_0848

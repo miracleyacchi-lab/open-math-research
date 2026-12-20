@@ -1,0 +1,4 @@
+import Case3aScope0848
+#print axioms RectangularH3.Backwards107.halfGuard_original_iff0848
+#print axioms RectangularH3.Backwards107.case3a_partition_above_sixth0848
+#print axioms RectangularH3.Backwards107.case3a_low_half_width0848
