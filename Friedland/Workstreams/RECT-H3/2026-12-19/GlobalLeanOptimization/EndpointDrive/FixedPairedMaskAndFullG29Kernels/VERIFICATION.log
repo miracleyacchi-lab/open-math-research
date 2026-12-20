@@ -1,0 +1,645 @@
+CenteredFixedTokenMask
+wall=2.408 peakKiB=1812964 exit=0
+wall=2.807 peakKiB=1520300 exit=0
+'RectangularH3.Centered.fixedTokenPick_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.fixedTokenBlocks_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.fixedTokenPick_pair_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CenteredFixedTokenMask
+SHA-256 6fd7b9063a02642192b57e5da1b90e5c876614b295bf34ac9b82f3b33bb0671a
+
+CenteredFixedBandPaint
+wall=2.617 peakKiB=1805260 exit=0
+wall=7.748 peakKiB=1532056 exit=0
+'RectangularH3.Centered.fixedTokenBlocks_eq_bandFlags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Centered.fixedTokenBlocks_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CenteredFixedBandPaint
+SHA-256 696dd8d7adccf9d37efb54333d99aa9fef432be23035b6f244f5077b3af5e700
+
+CenteredFixedDonorBands
+wall=2.429 peakKiB=3062872 exit=0
+wall=3.522 peakKiB=2658372 exit=0
+'RectangularH3.Centered.FloorRoster.Plan.donorBandsOfFixedTokenPaint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying CenteredFixedDonorBands
+SHA-256 77736b009269e802b2cf2c52ba42489f3b34406241115017baa03b3f764e5eb2
+
+G29LeadingPackBound
+wall=1.449 peakKiB=1895012 exit=0
+wall=2.769 peakKiB=1629748 exit=0
+'RectangularH3.External.G29.leading_digit_lt_radix31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.G29Packed.packRows_outer_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Packet.G29Packed.leading_padded_digit_lt_radix31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying G29LeadingPackBound
+SHA-256 d50e12020e2e7ee749a182d4521691816f63aaa87bc2d7f85e7295b1866fcdc0
+
+G29LeadingPackedTileBridge
+wall=6.897 peakKiB=3117752 exit=0
+wall=3.459 peakKiB=2700548 exit=0
+'RectangularH3.External.G29.leading_tile_of_exact_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29LeadingPackedTileBridge
+SHA-256 5de9a2bb4df3bc2eff28fba874aba8195a9ef45f120fee602569dd4d675bae02
+
+G29OrdinaryAllVerified
+wall=4.235 peakKiB=3146072 exit=0
+wall=3.782 peakKiB=2707792 exit=0
+'RectangularH3.External.G29.both_ordinary_physical_kernels01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.External.G29.block01_surj_from_leading_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryAllVerified
+SHA-256 f036eca4c5e8f96f52d946993970c8dbb87f7b6da6298a4e4cac1c4fed4ea8c0
+
+G29OrdinaryFastFinal1016N32
+wall=5.212 peakKiB=3103012 exit=0
+wall=3.338 peakKiB=2687288 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero1016N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal1016N32
+SHA-256 e39e66115e45c7768e01a13e56cdfe3ceee094a28d698630ca8306a95225aa09
+
+G29OrdinaryFastNumeric1016N32
+wall=19.897 peakKiB=2482416 exit=0
+wall=24.023 peakKiB=2570288 exit=0
+'RectangularH3.External.G29.fastTrialZero0_1016_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_1016_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric1016N32
+SHA-256 f75a030284a00f5455f6dcc9b3a3d1f36de0dbc8639267ce3ba59ee58857a5d7
+
+G29OrdinaryFastIndex1016N32
+wall=8.126 peakKiB=2319628 exit=0
+wall=8.589 peakKiB=2048972 exit=0
+'RectangularH3.External.G29.ordinaryFastZero1016N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex1016N32
+SHA-256 7eaa14b46f2f49f151e59dbe5d1c644939364b36a273c168f7f2d523a8366cdd
+
+G29OrdinaryFastFinal1048N32
+wall=10.336 peakKiB=3117672 exit=0
+wall=3.485 peakKiB=2699144 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero1048N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal1048N32
+SHA-256 f21cfaff430929299d67af402ee0f7033ed38640d7e4167b0e0962bfa4b39ef8
+
+G29OrdinaryFastNumeric1048N32
+wall=19.760 peakKiB=2887212 exit=0
+wall=21.095 peakKiB=2591656 exit=0
+'RectangularH3.External.G29.fastTrialZero0_1048_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_1048_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric1048N32
+SHA-256 0b513328373eef289552a6e71f04de403cfc34ec41bf8116e9041b7c65d9cd8d
+
+G29OrdinaryFastIndex1048N32
+wall=7.948 peakKiB=2347344 exit=0
+wall=9.117 peakKiB=2073052 exit=0
+'RectangularH3.External.G29.ordinaryFastZero1048N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex1048N32
+SHA-256 390da6d7a7603b45dafd5ae1ac2403a438c2ebd0770c19d5a72f26134c61caa7
+
+G29OrdinaryFastFinal1080N23
+wall=3.474 peakKiB=3118060 exit=0
+wall=3.179 peakKiB=2697560 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero1080N23' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal1080N23
+SHA-256 6b796765d447a3aa4819b18427209322b1a0554748c2ac53bb759488a8c202a3
+
+G29OrdinaryFastNumeric1080N23
+wall=15.785 peakKiB=2526032 exit=0
+wall=16.414 peakKiB=2224648 exit=0
+'RectangularH3.External.G29.fastTrialZero0_1080_23' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_1080_23' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric1080N23
+SHA-256 aa472535d2112431fbe45d930dab82e5025f2e6adf602ef3cae0ae23d9a548d3
+
+G29OrdinaryFastIndex1080N23
+wall=6.477 peakKiB=2158840 exit=0
+wall=7.867 peakKiB=1884312 exit=0
+'RectangularH3.External.G29.ordinaryFastZero1080N23' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex1080N23
+SHA-256 43a9786328f6162473166285b6294fa7238818844ac7d97d95eef06e368bf6f4
+
+G29OrdinaryFastFinal224N32
+wall=2.671 peakKiB=3119268 exit=0
+wall=3.402 peakKiB=2698888 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero224N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal224N32
+SHA-256 90cf905fed14dfd9415392de19dda3264f4e756f86ded4ffc5154916d965b75f
+
+G29OrdinaryFastNumeric224N32
+wall=22.106 peakKiB=2474196 exit=0
+wall=23.439 peakKiB=2554376 exit=0
+'RectangularH3.External.G29.fastTrialZero0_224_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_224_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric224N32
+SHA-256 15a79692de95fdfe026d2460f5532bf049d9cc990631d9d43e597e27c088d80f
+
+G29OrdinaryFastIndex224N32
+wall=3.091 peakKiB=1900332 exit=0
+wall=4.477 peakKiB=1637756 exit=0
+'RectangularH3.External.G29.ordinaryFastZero224N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex224N32
+SHA-256 ca6764cc739dc242e0eef0940bfa2c7be14c6ec33b7eb8e4a818df20af1dd0b1
+
+G29OrdinaryFastFinal256N32
+wall=5.562 peakKiB=3111624 exit=0
+wall=3.278 peakKiB=2696956 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero256N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal256N32
+SHA-256 c0c677ef3935a453dbf109641ab3897cd691b3502e14072a2bfd40e050c1a124
+
+G29OrdinaryFastNumeric256N32
+wall=23.379 peakKiB=2665752 exit=0
+wall=25.774 peakKiB=2555948 exit=0
+'RectangularH3.External.G29.fastTrialZero0_256_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_256_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric256N32
+SHA-256 e4b3eecac6ded615f7ffce9502f5f7954dae2793645508f912b3915ef5d291b6
+
+G29OrdinaryFastIndex256N32
+wall=3.341 peakKiB=1909672 exit=0
+wall=4.353 peakKiB=1628468 exit=0
+'RectangularH3.External.G29.ordinaryFastZero256N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex256N32
+SHA-256 e267a1905684d6e74cdf3d26d0f270fa425015f402ea2ffe595a3be4dfda07e3
+
+G29OrdinaryFastFinal288N32
+wall=5.491 peakKiB=3111728 exit=0
+wall=3.379 peakKiB=2694884 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero288N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal288N32
+SHA-256 d6b322be8ad8203a3896a3dbc1769aa0b151bd6f045269aaa47e008f4db4cc88
+
+G29OrdinaryFastNumeric288N32
+wall=20.144 peakKiB=2380608 exit=0
+wall=25.901 peakKiB=2545104 exit=0
+'RectangularH3.External.G29.fastTrialZero0_288_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_288_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric288N32
+SHA-256 cc54517e1900e7c1af39a3507b662f3e19c6eecfb90c3bbb9b12a737df75d972
+
+G29OrdinaryFastIndex288N32
+wall=3.241 peakKiB=1916640 exit=0
+wall=4.085 peakKiB=1637196 exit=0
+'RectangularH3.External.G29.ordinaryFastZero288N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex288N32
+SHA-256 19f7b0623900e034df31f9e805227e26cfdf272486ee6749bbfdc489a9e37a60
+
+G29OrdinaryFastFinal320N32
+wall=5.496 peakKiB=3109044 exit=0
+wall=3.031 peakKiB=2694436 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero320N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal320N32
+SHA-256 42157a975323e8b52aa605fc26d815faf73eb9180de9029a65310d6ec1b41db1
+
+G29OrdinaryFastNumeric320N32
+wall=20.968 peakKiB=2847116 exit=0
+wall=20.239 peakKiB=2559116 exit=0
+'RectangularH3.External.G29.fastTrialZero0_320_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_320_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric320N32
+SHA-256 23630b5b0cc29a776538a5b9dc8e414f96f95172d13770a54428f32b46d90401
+
+G29OrdinaryFastIndex320N32
+wall=3.322 peakKiB=1930112 exit=0
+wall=4.300 peakKiB=1647376 exit=0
+'RectangularH3.External.G29.ordinaryFastZero320N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex320N32
+SHA-256 4d11835cc8525cca2eb2ebdd563e55c5a9601fd01e3e41b53d3fcf8f52b3109d
+
+G29OrdinaryFastFinal352N32
+wall=5.626 peakKiB=3112140 exit=0
+wall=3.436 peakKiB=2694932 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero352N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal352N32
+SHA-256 4b1e847ac9d46d2f42f36432102b2c55d8c80528bf99c3738d9d56ea1931dd77
+
+G29OrdinaryFastNumeric352N32
+wall=20.877 peakKiB=2499900 exit=0
+wall=24.006 peakKiB=2540324 exit=0
+'RectangularH3.External.G29.fastTrialZero0_352_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_352_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric352N32
+SHA-256 b8fff066e90340ae290a9af76243445cbf2275b11e228c56efd7a55c55abb949
+
+G29OrdinaryFastIndex352N32
+wall=3.597 peakKiB=1940956 exit=0
+wall=4.857 peakKiB=1662416 exit=0
+'RectangularH3.External.G29.ordinaryFastZero352N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex352N32
+SHA-256 0dce2451501a966fc2d912db75bfa297e29d94705b5ea2db61d6cd9383181845
+
+G29OrdinaryFastFinal384N32
+wall=4.707 peakKiB=3115088 exit=0
+wall=3.177 peakKiB=2698204 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero384N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal384N32
+SHA-256 e2a3f206ffd02a4a7e37ab54990dec5929881d13efa5fd5a56f22f33ad6af340
+
+G29OrdinaryFastNumeric384N32
+wall=20.052 peakKiB=2585868 exit=0
+wall=21.301 peakKiB=2559056 exit=0
+'RectangularH3.External.G29.fastTrialZero0_384_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_384_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric384N32
+SHA-256 4070f4d04e68c24d598fb3f3055f44d291c087915e58a64a0f34cd6a9dc57880
+
+G29OrdinaryFastIndex384N32
+wall=3.849 peakKiB=1951660 exit=0
+wall=4.746 peakKiB=1675424 exit=0
+'RectangularH3.External.G29.ordinaryFastZero384N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex384N32
+SHA-256 96427bbdd5d45cf2a932c683c436e5aa4b01850a115c499a6be197600a4fe1b5
+
+G29OrdinaryFastFinal416N32
+wall=6.407 peakKiB=3111636 exit=0
+wall=3.459 peakKiB=2696580 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero416N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal416N32
+SHA-256 619c15a7fbd6f50234009f868a023994c2fa3e1b9d19a0d0c1ee445c4d18a22e
+
+G29OrdinaryFastNumeric416N32
+wall=19.998 peakKiB=2489604 exit=0
+wall=22.761 peakKiB=2551904 exit=0
+'RectangularH3.External.G29.fastTrialZero0_416_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_416_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric416N32
+SHA-256 765057797998bd72d5aba2db5c7d3adc6537c4c06ed6fc97ef8aacc4173dd4c7
+
+G29OrdinaryFastIndex416N32
+wall=3.873 peakKiB=1961460 exit=0
+wall=4.665 peakKiB=1700276 exit=0
+'RectangularH3.External.G29.ordinaryFastZero416N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex416N32
+SHA-256 69915e6a3d156fc6fc01bde09a672938cd00cdf4d6a028703d27f5d2cac3c13f
+
+G29OrdinaryFastFinal448N32
+wall=5.801 peakKiB=3115748 exit=0
+wall=3.416 peakKiB=2699652 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero448N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal448N32
+SHA-256 f585297cc8bc583a6fd43de2811d3199040a783db01f6a1da934209a181bd32f
+
+G29OrdinaryFastNumeric448N32
+wall=20.659 peakKiB=2547360 exit=0
+wall=21.767 peakKiB=2603628 exit=0
+'RectangularH3.External.G29.fastTrialZero0_448_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_448_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric448N32
+SHA-256 1fc635caf396cf777865ac3b9bb29f10a67d7989b19a4af32de3ea3ff564c455
+
+G29OrdinaryFastIndex448N32
+wall=3.728 peakKiB=1976328 exit=0
+wall=4.718 peakKiB=1696836 exit=0
+'RectangularH3.External.G29.ordinaryFastZero448N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex448N32
+SHA-256 5e8b568d2a1058756d5aabdaf20b382f77dc6783cb2bddd17968f51faea02e57
+
+G29OrdinaryFastFinal480N32
+wall=5.790 peakKiB=3118496 exit=0
+wall=3.064 peakKiB=2701592 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero480N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal480N32
+SHA-256 9add4380f5f496782dbf24478716b201b984d6f21afd7fa18b8a5c9516fb8372
+
+G29OrdinaryFastNumeric480N32
+wall=20.241 peakKiB=2289424 exit=0
+wall=26.480 peakKiB=2573052 exit=0
+'RectangularH3.External.G29.fastTrialZero0_480_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_480_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric480N32
+SHA-256 928eb26a27f3fbff5c56ab0b35dbd408469a2cf123bfb0783075c0ac5b47e7fe
+
+G29OrdinaryFastIndex480N32
+wall=4.242 peakKiB=1984168 exit=0
+wall=5.105 peakKiB=1708892 exit=0
+'RectangularH3.External.G29.ordinaryFastZero480N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex480N32
+SHA-256 9e623630b473b1ce18365510bf21f0a527c998abb9bdbeca74c90435d67876c6
+
+G29OrdinaryFastFinal512N32
+wall=6.502 peakKiB=3110628 exit=0
+wall=3.124 peakKiB=2695288 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero512N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal512N32
+SHA-256 a17a58e6d48b4455dbc4598bfe4aadc5f745b91e6242e5811267d339d7205937
+
+G29OrdinaryFastNumeric512N32
+wall=20.475 peakKiB=2798572 exit=0
+wall=21.272 peakKiB=2586296 exit=0
+'RectangularH3.External.G29.fastTrialZero0_512_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_512_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric512N32
+SHA-256 09d5d05484dc28f15a54d0c1b1e8580bd36600c63fc5e29ce01d21d64b49c013
+
+G29OrdinaryFastIndex512N32
+wall=4.177 peakKiB=1959180 exit=0
+wall=5.362 peakKiB=1712708 exit=0
+'RectangularH3.External.G29.ordinaryFastZero512N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex512N32
+SHA-256 bb288f622cece9e9bd19f0b967df527362d5cc92c44e0ce80d4d78a7a2422054
+
+G29OrdinaryFastFinal544N32
+wall=4.809 peakKiB=3116440 exit=0
+wall=3.387 peakKiB=2698212 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero544N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal544N32
+SHA-256 4fc88dd9c40e7ac6b0161bf0729a32c9026f5696c72d94de2d64b7e43a05d8e1
+
+G29OrdinaryFastNumeric544N32
+wall=21.856 peakKiB=2391240 exit=0
+wall=23.609 peakKiB=2569192 exit=0
+'RectangularH3.External.G29.fastTrialZero0_544_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_544_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric544N32
+SHA-256 b8dc7c90a731b21bdbfb870e6bce81a365de432f8f304b5231e119038a3d17b0
+
+G29OrdinaryFastIndex544N32
+wall=4.018 peakKiB=2005288 exit=0
+wall=5.258 peakKiB=1726208 exit=0
+'RectangularH3.External.G29.ordinaryFastZero544N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex544N32
+SHA-256 41a19a343855161f136f243026dace224829683d668d39a095a3aa408b4a7613
+
+G29OrdinaryFastFinal576N31
+wall=6.927 peakKiB=3114416 exit=0
+wall=3.486 peakKiB=2699476 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero576N31' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal576N31
+SHA-256 ddb19693c33eaf537cdac4d8ed2b189727d89c2dfc066dd7d89c7cde5a23b3e0
+
+G29OrdinaryFastNumeric576N31
+wall=20.758 peakKiB=2400652 exit=0
+wall=22.482 peakKiB=2552344 exit=0
+'RectangularH3.External.G29.fastTrialZero0_576_31' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_576_31' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric576N31
+SHA-256 ce90bb06934c6a4034f53939d143f342df6f10f90b2fa2e1a1c8f271904ddcab
+
+G29OrdinaryFastIndex576N31
+wall=4.348 peakKiB=2004116 exit=0
+wall=5.704 peakKiB=1725712 exit=0
+'RectangularH3.External.G29.ordinaryFastZero576N31' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex576N31
+SHA-256 1dc089278afbe84af39864b08dd053e4b14200eef9376f6d6be5d933117feb12
+
+G29OrdinaryFastFinal632N32
+wall=6.235 peakKiB=3111028 exit=0
+wall=3.692 peakKiB=2695332 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero632N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal632N32
+SHA-256 f9ed2a59894a723bfcae2effe9df3d59dd4d47f646178784ff1330d4bc01cfbc
+
+G29OrdinaryFastNumeric632N32
+wall=20.608 peakKiB=2348844 exit=0
+wall=24.639 peakKiB=2519368 exit=0
+'RectangularH3.External.G29.fastTrialZero0_632_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_632_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric632N32
+SHA-256 4e8db1604f931a199bec65948520ef24a1cee727e8f45157433f5ca949116df3
+
+G29OrdinaryFastIndex632N32
+wall=10.033 peakKiB=2194112 exit=0
+wall=9.481 peakKiB=1922148 exit=0
+'RectangularH3.External.G29.ordinaryFastZero632N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex632N32
+SHA-256 1199115d4653eea1f42d0ba430203dcfac5a8dc30a00e4272c3393331be9a652
+
+G29OrdinaryFastFinal664N32
+wall=7.067 peakKiB=3114780 exit=0
+wall=3.508 peakKiB=2698920 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero664N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal664N32
+SHA-256 fed78b500c601064334b550641f4a981d31a29a3d1bd66790ee780f648352afe
+
+G29OrdinaryFastNumeric664N32
+wall=24.550 peakKiB=2276476 exit=0
+wall=25.363 peakKiB=2548252 exit=0
+'RectangularH3.External.G29.fastTrialZero0_664_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_664_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric664N32
+SHA-256 1e6713de901f89f8a9b7ba79c3105111f629adac3eb4e3d8726ffec4800be608
+
+G29OrdinaryFastIndex664N32
+wall=6.378 peakKiB=2207968 exit=0
+wall=8.032 peakKiB=1935844 exit=0
+'RectangularH3.External.G29.ordinaryFastZero664N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex664N32
+SHA-256 042a079ca0f0d78d7184761f9f9fff34a220dc5a4cc5d4434b7d7d0288d8f19c
+
+G29OrdinaryFastFinal696N32
+wall=5.372 peakKiB=3096856 exit=0
+wall=3.186 peakKiB=2679220 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero696N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal696N32
+SHA-256 77b5bb973fc225f08aeb71fa40ccfe1ebbe87a2b882ce41cf5eaafc6d1faaa44
+
+G29OrdinaryFastNumeric696N32
+wall=21.664 peakKiB=2703000 exit=0
+wall=22.303 peakKiB=2517564 exit=0
+'RectangularH3.External.G29.fastTrialZero0_696_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_696_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric696N32
+SHA-256 94356b448dbf7be0b72e9bd92be25a483f537a3d3b50315c31ff743f5cc0d991
+
+G29OrdinaryFastIndex696N32
+wall=7.444 peakKiB=2199552 exit=0
+wall=7.383 peakKiB=1926436 exit=0
+'RectangularH3.External.G29.ordinaryFastZero696N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex696N32
+SHA-256 6ed8592d8a86de660d1d7e205b7be2e9b200296b3134a54631affb3686bb5ecd
+
+G29OrdinaryFastFinal728N32
+wall=5.183 peakKiB=3099076 exit=0
+wall=3.225 peakKiB=2683580 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero728N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal728N32
+SHA-256 ac768b4d74a1c07c6e2cd77261e60294d6de9750bde796c8a1b74d8c93add5d2
+
+G29OrdinaryFastNumeric728N32
+wall=20.053 peakKiB=2357532 exit=0
+wall=24.893 peakKiB=2538648 exit=0
+'RectangularH3.External.G29.fastTrialZero0_728_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_728_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric728N32
+SHA-256 87dcea4ad0c120db1f9f84378e38c310ab05fbad12ddb52211f53dcaef19e69f
+
+G29OrdinaryFastIndex728N32
+wall=7.194 peakKiB=2213100 exit=0
+wall=7.423 peakKiB=1940568 exit=0
+'RectangularH3.External.G29.ordinaryFastZero728N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex728N32
+SHA-256 f81ebf4d9168bf8bcb7fcba159d80cb31f787c0479dde17fa34473fad39636a3
+
+G29OrdinaryFastFinal760N32
+wall=6.520 peakKiB=3098776 exit=0
+wall=3.282 peakKiB=2683652 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero760N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal760N32
+SHA-256 5566c6baf8dbd5385f215d95299b1f7f4e9d74719f7bd1989b57d6a38b1f21e5
+
+G29OrdinaryFastNumeric760N32
+wall=18.192 peakKiB=2780876 exit=0
+wall=19.615 peakKiB=2539340 exit=0
+'RectangularH3.External.G29.fastTrialZero0_760_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_760_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric760N32
+SHA-256 6c50b4600a2b2941afeb8bf08a3d524eeeca47e3da47d6326c684ad0fd23709b
+
+G29OrdinaryFastIndex760N32
+wall=7.637 peakKiB=2223548 exit=0
+wall=8.379 peakKiB=1952688 exit=0
+'RectangularH3.External.G29.ordinaryFastZero760N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex760N32
+SHA-256 731bb6f33007d4b3dfee98402a20d3f1f29b483d4f50534b158dbec4a23aa7cb
+
+G29OrdinaryFastFinal792N32
+wall=4.902 peakKiB=3073636 exit=0
+wall=3.276 peakKiB=2656936 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero792N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal792N32
+SHA-256 162cae4abd6de00a02155d5cded30491586c83dc963a050cf74461650e933850
+
+G29OrdinaryFastNumeric792N32
+wall=19.683 peakKiB=2658364 exit=0
+wall=21.877 peakKiB=2469452 exit=0
+'RectangularH3.External.G29.fastTrialZero0_792_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_792_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric792N32
+SHA-256 6053dab23834421aed72a9940c3291d4e31f0da11e4596d4fc5b6a98d3ca67c0
+
+G29OrdinaryFastIndex792N32
+wall=6.824 peakKiB=2208168 exit=0
+wall=7.985 peakKiB=1936308 exit=0
+'RectangularH3.External.G29.ordinaryFastZero792N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex792N32
+SHA-256 e79eed800a2518bef6e89dca6c34ce355b3b6b03cda5c0cacf199f8f2695ad5a
+
+G29OrdinaryFastFinal824N32
+wall=5.723 peakKiB=3097244 exit=0
+wall=3.307 peakKiB=2680672 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero824N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal824N32
+SHA-256 54750b97425d13cc9cd8958fd55c3a0da990100dbce1499f727c3aff02ea799f
+
+G29OrdinaryFastNumeric824N32
+wall=18.911 peakKiB=2483708 exit=0
+wall=21.137 peakKiB=2530692 exit=0
+'RectangularH3.External.G29.fastTrialZero0_824_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_824_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric824N32
+SHA-256 bc43c953fbfb0e99ead264785a8dc250a61d0d799922cf6215682e6d31da16d1
+
+G29OrdinaryFastIndex824N32
+wall=7.642 peakKiB=2248520 exit=0
+wall=8.090 peakKiB=1976872 exit=0
+'RectangularH3.External.G29.ordinaryFastZero824N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex824N32
+SHA-256 decca13ada43c562805186e9d3e69322278df95b0c94aae2df40cbd671984e41
+
+G29OrdinaryFastFinal856N32
+wall=5.584 peakKiB=3102608 exit=0
+wall=3.442 peakKiB=2685912 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero856N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal856N32
+SHA-256 04bbf9437f8f1ee6a0a4c7d96a260a822b1e715605f9110d8a11a2fae4caf719
+
+G29OrdinaryFastNumeric856N32
+wall=19.699 peakKiB=2537252 exit=0
+wall=23.224 peakKiB=2526500 exit=0
+'RectangularH3.External.G29.fastTrialZero0_856_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_856_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric856N32
+SHA-256 adcf7ca0bae75d5a71fc9e91586f080a7251151d12581de791578fa557bb0383
+
+G29OrdinaryFastIndex856N32
+wall=8.983 peakKiB=2262660 exit=0
+wall=8.173 peakKiB=1994488 exit=0
+'RectangularH3.External.G29.ordinaryFastZero856N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex856N32
+SHA-256 50e00cc65544172eca1bf9f8fd701336cb8e644ef0c4f7d604e181a852326f11
+
+G29OrdinaryFastFinal888N32
+wall=5.032 peakKiB=3108288 exit=0
+wall=3.599 peakKiB=2689568 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero888N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal888N32
+SHA-256 7c3467e3661298cbe4110f2ccd29723e101f1ec3b3b136aa48da0cd694209ccd
+
+G29OrdinaryFastNumeric888N32
+wall=20.296 peakKiB=2680776 exit=0
+wall=20.778 peakKiB=2540312 exit=0
+'RectangularH3.External.G29.fastTrialZero0_888_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_888_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric888N32
+SHA-256 ea88a36e4cd44645eea6f8eb3307f0f9083ce3241a4b0a940df616640e9c0d23
+
+G29OrdinaryFastIndex888N32
+wall=7.533 peakKiB=2275772 exit=0
+wall=8.479 peakKiB=2008144 exit=0
+'RectangularH3.External.G29.ordinaryFastZero888N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex888N32
+SHA-256 fff16ae577ef9d2eeb1ff471b2db968397a6db422c4e00984ab576771d7c4507
+
+G29OrdinaryFastFinal920N32
+wall=5.230 peakKiB=3105716 exit=0
+wall=3.138 peakKiB=2689288 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero920N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal920N32
+SHA-256 b1799f4830694b3145dbeb0f8d6c3b1ed0fd95477e00970fd11f6cf21b0a2886
+
+G29OrdinaryFastNumeric920N32
+wall=20.351 peakKiB=2452480 exit=0
+wall=21.842 peakKiB=2529756 exit=0
+'RectangularH3.External.G29.fastTrialZero0_920_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_920_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric920N32
+SHA-256 1f953f8e199cabd9e26278366ce90e5a61a138ea35a1570a829cef1b604e0889
+
+G29OrdinaryFastIndex920N32
+wall=8.581 peakKiB=2290472 exit=0
+wall=8.467 peakKiB=2018084 exit=0
+'RectangularH3.External.G29.ordinaryFastZero920N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex920N32
+SHA-256 3bb394ae3633d74768518402c1023f89f27b3772523ec85c65dc0685780cd5db
+
+G29OrdinaryFastFinal952N32
+wall=6.101 peakKiB=3113944 exit=0
+wall=4.048 peakKiB=2698696 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero952N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal952N32
+SHA-256 c4b5d05f9ffc723095fd7cb4048476a62328dc6fee28d66b975c4949ca728573
+
+G29OrdinaryFastNumeric952N32
+wall=21.117 peakKiB=2465112 exit=0
+wall=25.919 peakKiB=2575076 exit=0
+'RectangularH3.External.G29.fastTrialZero0_952_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_952_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric952N32
+SHA-256 18c12ba34acb0be009b4c348487a8dbec75fc7c0ed7a2a41d539cb6efd9303c9
+
+G29OrdinaryFastIndex952N32
+wall=8.384 peakKiB=2309368 exit=0
+wall=9.181 peakKiB=2039392 exit=0
+'RectangularH3.External.G29.ordinaryFastZero952N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex952N32
+SHA-256 7e0494b19925a36e0156ed21ea9d305fdd263eb13f5d7a557b8ce884f3eeafb2
+
+G29OrdinaryFastFinal984N32
+wall=5.299 peakKiB=3103912 exit=0
+wall=3.611 peakKiB=2687076 exit=0
+'RectangularH3.External.G29.ordinary_physical_zero984N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastFinal984N32
+SHA-256 71ba2fcb6648ceae7b04fb8f8a435b95547b7e56b22818b01b39e0712d5971f5
+
+G29OrdinaryFastNumeric984N32
+wall=20.285 peakKiB=2716768 exit=0
+wall=20.291 peakKiB=2561828 exit=0
+'RectangularH3.External.G29.fastTrialZero0_984_32' depends on axioms: [propext]
+'RectangularH3.External.G29.fastTrialZero1_984_32' depends on axioms: [propext]
+replaying G29OrdinaryFastNumeric984N32
+SHA-256 42f0b482f2f6853faa1fa026ed875fa96d7c05b1817a05fe9de684dc6800ec76
+
+G29OrdinaryFastIndex984N32
+wall=8.551 peakKiB=2306772 exit=0
+wall=8.452 peakKiB=2038616 exit=0
+'RectangularH3.External.G29.ordinaryFastZero984N32' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying G29OrdinaryFastIndex984N32
+SHA-256 f0be26aaa0ad278fac697331e3b9586557f07918beacfaef56ca1009760b40d7
