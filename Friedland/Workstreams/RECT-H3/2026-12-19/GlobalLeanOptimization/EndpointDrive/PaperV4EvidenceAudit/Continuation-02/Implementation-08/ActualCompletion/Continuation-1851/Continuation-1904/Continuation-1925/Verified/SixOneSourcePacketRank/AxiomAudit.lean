@@ -1,0 +1,2 @@
+import SixOneSourcePacketRank
+#print axioms RectangularH3.FirstAxes.SixOne.sourceOnly_packet_rank_of_Cauchy_rows

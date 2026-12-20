@@ -1,0 +1,2 @@
+import SixOneSourceCompleteLiteralPacket
+#print axioms RectangularH3.FirstAxes.SixOne.sourceOnly_complete_literal_packet

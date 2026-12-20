@@ -1,0 +1,2 @@
+import SixOneSourceOmittedPacketRow
+#print axioms RectangularH3.FirstAxes.SixOne.sourceOnly_omitted_packet_row
