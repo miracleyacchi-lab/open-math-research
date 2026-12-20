@@ -1,0 +1,42 @@
+@Need.third : ∀ {tail : ℕ → ℕ → Prop} {P : Scope} {a b c : ℕ}, Need tail P a b c → c = a + b + 1 → tail a b
+@PaperRows.early : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Need tail P a b c → c ≤ L a b + 4 → Goal a b c
+@PaperRows.firstAxes : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Need tail P a b c → a ≤ 12 → L a b + 5 ≤ c → Goal a b c
+@PaperRows.smallDeficit : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Need tail P a b c → 13 ≤ a → L a b + 5 ≤ c → deficit a b c ≤ 3 * b → Goal a b c
+@PaperRows.largeFirst : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Late tail P a b c → 48 ≤ a → Goal a b c
+@PaperRows.smallWide : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Late tail P a b c → a ≤ 24 → 65 ≤ b → Goal a b c
+@PaperRows.outer : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Late tail P a b c → 25 ≤ a → a ≤ 47 → 400 * a ≤ b → Goal a b c
+@PaperRows.braid : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P →
+    ∀ {a b c : ℕ}, Late tail P a b c → 25 ≤ a → a ≤ 47 → 4 * a ≤ b → b < 400 * a → c ≤ L a b + b → Goal a b c
+@PaperRows.projective : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P →
+    ∀ {a b c : ℕ}, Late tail P a b c → 25 ≤ a → a ≤ 47 → 4 * a ≤ b → b < 400 * a → L a b + b < c → Goal a b c
+@PaperRows.centered : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Late tail P a b c → 25 ≤ a → a ≤ 47 → b < 4 * a → c + 6 ≤ 2 * L a b → Goal a b c
+@PaperRows.upper47 : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Late tail P a b c → 25 ≤ a → a ≤ 47 → b < 4 * a → 2 * L a b ≤ c + 5 → Goal a b c
+Middle.smallLower : Middle →
+  ∀ {a b c : ℕ}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 64 → L a b + 5 ≤ c → c + 6 ≤ 2 * L a b → SpanAt a b c
+Middle.smallUpper34 : Middle →
+  ∀ {a b c : ℕ}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 34 → 2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c
+Middle.smallUpper35 : Middle →
+  ∀ {a b c : ℕ},
+    Strict a b c → 13 ≤ a → a ≤ 24 → 35 ≤ b → b ≤ 64 → 2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c
+@exact_parent_iff_residual_after_narrow : ∀ {tail : ℕ → ℕ → Prop},
+  (∀ {a b : ℕ}, 4 ≤ a → a ≤ b → (tail a b → Goal a b (a + b + 1)) → Goal a b (a + b + 1)) →
+    (H3Exact ↔ PaperRows tail full)
+@reference_child_iff_residual_after_narrow : ∀ {tail : ℕ → ℕ → Prop},
+  (∀ {a b : ℕ}, 4 ≤ a → a ≤ b → (tail a b → Goal a b (a + b + 1)) → Goal a b (a + b + 1)) →
+    (Reference.H2 ↔ PaperRows tail child)
+'RectangularH3.Backwards107.Parametric.actual_narrow_middle_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Backwards107.Parametric.exact_parent_iff_residual_after_narrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
