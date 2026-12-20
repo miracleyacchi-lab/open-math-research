@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+B=$1; W=$B/h3-g9-third-exact; R=$B/h3-durable-restart
+m=ThirdG9ActualRankOne
+lake env python3 "$R/replay_unit.py" --project "$PWD" --source "$W/src/$m.lean" --objects "$W/obj" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$W/replay-actual-rank-one-0024.sh" --position ThirdGap:G2-G8-actual-rank-one --decl RectangularH3.ThirdG9.actual_rank_one_retained_radial_nonzero
