@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+B=$1; D=$B/h3-next-physical/FIRSTAXES; R=$B/h3-durable-restart; O=$B/h3-band-rehydrate/obj
+python3 "$R/replay_unit.py" --project "$PWD" --source "$D/SixOneSourceOnlyRawMinor.lean" --objects "$O" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$D/replay-sourceonly-minor.sh" --position FIRSTAXES:active-donor-source-only-raw-minor --input "$O/SixOneRawEvenWeights.olean" --decl RectangularH3.FirstAxes.SixOne.sourceOnlyMinorMatrix_readback > "$D/SixOneSourceOnlyRawMinor.native.log" 2>&1

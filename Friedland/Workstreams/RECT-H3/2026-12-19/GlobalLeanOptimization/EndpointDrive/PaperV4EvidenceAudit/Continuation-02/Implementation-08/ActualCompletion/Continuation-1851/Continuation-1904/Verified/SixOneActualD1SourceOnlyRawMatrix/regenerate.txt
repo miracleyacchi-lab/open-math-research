@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -eu
+B=$1; D=$B/h3-next-physical/FIRSTAXES; R=$B/h3-durable-restart; O=$B/h3-band-rehydrate/obj
+for spec in "SixOneD1SourceLabels actualD1SourceLabel_exterior SixOneActualRemovedLabels" "SixOneActualD1SourceBudget d1ActualReceiverSourceBudget SixOneActualReceiverBudget" "SixOneSourceSharedThird sourceSharedThirdNumerator_readback SixOneRawEvenWeights" "SixOneActualD1SourceOnlyRawMatrix actualD1SourceOnlyRawMatrix SixOneActualOwnerIndex SixOneSourceOnlyRawMinor" "SixOneSourceSharedSubst sourceOnly_nonzero_in_common_physical_ring SixOneSourceSharedThird SixOneSourceOnlyRawMinor"; do
+ read -ra a <<<"$spec"; m=${a[0]}
+ args=(); for n in "${a[@]:2}"; do args+=(--input "$O/$n.olean"); done
+ python3 "$R/replay_unit.py" --project "$PWD" --source "$D/$m.lean" --objects "$O" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$D/replay-d1-source-local.sh" --position "FIRSTAXES:concrete-source-local:$m" --decl "RectangularH3.FirstAxes.SixOne.${a[1]}" "${args[@]}" > "$D/$m.native.log" 2>&1
+done

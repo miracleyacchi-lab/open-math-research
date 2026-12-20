@@ -1,0 +1,2 @@
+import SixOneSourceSharedSubst
+#print axioms RectangularH3.FirstAxes.SixOne.sourceOnly_nonzero_in_common_physical_ring

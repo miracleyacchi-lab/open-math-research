@@ -1,0 +1,2 @@
+import SixOneD1SourceLabels
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1SourceLabel_exterior

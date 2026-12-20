@@ -1,0 +1,2 @@
+import SixOneSourceSharedThird
+#print axioms RectangularH3.FirstAxes.SixOne.sourceSharedThirdNumerator_readback

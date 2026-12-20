@@ -1,0 +1,2 @@
+import SixOneActualD1SourceOnlyRawMatrix
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1SourceOnlyRawMatrix
