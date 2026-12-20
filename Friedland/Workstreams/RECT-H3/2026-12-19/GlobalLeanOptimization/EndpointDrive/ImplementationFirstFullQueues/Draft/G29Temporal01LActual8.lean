@@ -1,0 +1,83 @@
+import G29KrylovTemporalBatch
+import G29Small01Words0All
+
+namespace RectangularH3.Krylov.TemporalCompact01L
+open RectangularH3.External.G29.Small01.Bank0 RectangularH3.Krylov Matrix
+open scoped BigOperators Matrix
+noncomputable section
+
+private theorem foldl_range_sum (f : ℕ → ℕ) (k : ℕ) :
+    (List.range k).foldl (fun s j => s+f j) 0 = ∑ j ∈ Finset.range k, f j := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [List.range_succ, List.foldl_append, Finset.sum_range_succ, ih]
+    rfl
+
+private theorem rows_facts (i : Fin remain) :
+    (∑ j : Fin remain, exactScaledNat i j * X j.val) = getState i.val / B + 1009*getCarry i.val ∧
+    getState i.val &&& stateMask = getState i.val ∧
+    getCarry i.val &&& carryMask = getCarry i.val ∧
+    getState i.val % B = getFirst i.val ∧
+    getState i.val / lim = getLast i.val := by
+  have hb : rowOK i.val = true :=
+    List.all_eq_true.mp checked_rows _ (List.mem_range.mpr i.isLt)
+  have h := of_decide_eq_true (show decide (_) = true from hb)
+  rw [temporal_action_match i] at h
+  exact h
+
+private theorem lane_state_mask : ∀ i : Fin 9, digit B stateMask i.val ≤ 1023 := by decide +kernel
+private theorem lane_carry_mask : ∀ i : Fin 8, digit B carryMask i.val ≤ 2^22-1 := by decide +kernel
+private theorem lane_obs_mask : ∀ i : Fin 8, digit B (stateMask%lim) i.val ≤ 1023 := by decide +kernel
+private theorem observer_coeff_bound : ∀ j : Fin remain, getObs j.val ≤ 1008 := by decide +kernel
+private theorem obs_size_bound : momentsPacked < B^8 := by decide +kernel
+private theorem obs_carry_bound : observerCarry < B^8 := by decide +kernel
+
+def actualInitial (j : Fin remain) : ZMod 1009 := getFirst j.val
+def actualLast8 (j : Fin remain) : ZMod 1009 := getLast j.val
+def observed8 (k : ℕ) : ZMod 1009 := digit B momentsPacked k
+def actualObserver (j : Fin remain) : ZMod 1009 := getObs j.val
+
+/-- First eight moments on the actual row- and column-reordered left residue
+of the fixed (0,1) physical recipe, not on an independent numeric matrix. -/
+theorem first_eight_actual :
+    actualLast8 = (exactScaled^8).mulVec actualInitial ∧
+      ∀ k<8, observed8 k=moments exactScaled actualObserver actualInitial k := by
+  have hcast : exactScaledNat.map (Nat.castRingHom (ZMod 1009)) = exactScaled := by
+    ext i j
+    exact ZMod.natCast_zmod_val _
+  rw [← hcast]
+  have hObs := of_decide_eq_true (show decide (_) = true from checked_observer)
+  have h := temporal_batch_of_tapes (n:=remain) (m:=8) (start:=0)
+    (by decide) exactScaledNat exactSupport
+    (fun j => getState j.val) (fun j => getCarry j.val)
+    (fun j => getObs j.val) momentsPacked observerCarry
+    actualInitial actualLast8 observed8 exactScaledNat_bound exactScaledNat_zero
+    observer_coeff_bound
+    (fun j => Nat.mod_lt _ (by decide))
+    (fun j => Nat.mod_lt _ (by decide))
+    obs_size_bound obs_carry_bound
+    (fun k hk j => lane_bound_of_mask (rows_facts j).2.1 (lane_state_mask ⟨k,by omega⟩))
+    (fun k hk j => lane_bound_of_mask (rows_facts j).2.2.1 (lane_carry_mask ⟨k,hk⟩))
+    (fun k hk => lane_bound_of_mask hObs.2.2 (lane_obs_mask ⟨k,hk⟩))
+    (fun k hk => lane_bound_of_mask hObs.2.1 (lane_carry_mask ⟨k,hk⟩))
+    (fun k _ => by simp [observed8, B])
+    (fun j => by simpa [actualInitial,digit,B,Matrix.one_mulVec] using
+      congrArg (fun v : ℕ => (v : ZMod 1009)) (rows_facts j).2.2.2.1)
+    (fun j => by
+      change (getLast j.val : ZMod 1009) = (getState j.val / lim % B : ℕ)
+      rw [← (rows_facts j).2.2.2.2]
+      rw [Nat.mod_eq_of_lt]
+      exact (Nat.div_lt_iff_lt_mul (by decide : 0<lim)).mpr (Nat.mod_lt _ (by decide)))
+    (fun i => by
+      rw [Finset.sum_subset (Finset.subset_univ _) (fun j _ hj => by
+        rw [exactScaledNat_zero i j hj, zero_mul])]
+      exact (rows_facts i).1)
+    (by
+      rw [← Finset.sum_range (fun k => getObs k * X k), ← foldl_range_sum]
+      exact hObs.1)
+  simpa only [Nat.zero_add,actualObserver] using h
+
+#print axioms first_eight_actual
+end
+end RectangularH3.Krylov.TemporalCompact01L
