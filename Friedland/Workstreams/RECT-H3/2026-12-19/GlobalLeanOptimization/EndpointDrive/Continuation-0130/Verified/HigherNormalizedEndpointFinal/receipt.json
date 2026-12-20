@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "HigherNormalizedEndpointFinal",
+    "source": "cb6aa649c88fa97fcdf269e94ad2e5dd2d07ae051b4b83beed24fc69f795d7ad",
+    "inputs": {},
+    "recipe": "7a8fc76ad1b7e8fe9b295cb5bfe20e6299585420e7b081c7dc11c0dddfaf94bf",
+    "decls": [
+      "RectangularH3.LowDeficit.NormalizedEndpoint.higher_finite_normalized_denominator_mono",
+      "RectangularH3.LowDeficit.NormalizedEndpoint.higher_c1_normalize",
+      "RectangularH3.LowDeficit.NormalizedEndpoint.higher_scalar_terms_normalize",
+      "RectangularH3.LowDeficit.NormalizedEndpoint.higher_common_norm",
+      "RectangularH3.LowDeficit.NormalizedEndpoint.higher_small_norm",
+      "RectangularH3.LowDeficit.NormalizedEndpoint.higher_big_norm",
+      "RectangularH3.LowDeficit.NormalizedEndpoint.higher_condition_three_norm"
+    ],
+    "position": "HIGHER:corrected-original-E-Q-and-integer-denominator",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "HigherNormalizedEndpointFinal.olean",
+      "HigherNormalizedEndpointFinal.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.378
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.219
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "HigherNormalizedEndpointFinal"
+    ],
+    "exit": 0,
+    "seconds": 2.322
+  },
+  "sha256": {
+    "AxiomAudit.lean": "0559ad4404ca56929bb5c8a6fd1abb5e2bf229394b7fa3e806bd85be47038ecb",
+    "HigherNormalizedEndpointFinal.lean": "cb6aa649c88fa97fcdf269e94ad2e5dd2d07ae051b4b83beed24fc69f795d7ad",
+    "HigherNormalizedEndpointFinal.olean": "f8cfa76d3b2aa463effaca0312705fd3f78f942a5ded1702bb56f47095263a70",
+    "axioms.log": "2245e32a4aa7308b4e5a349cb4915cc8760b91c0090b31d890c3f402c5802be1",
+    "kernel.log": "9a911f23b3958a5812fc12b5c03fa8cbc4cf347eaf8346bfb1864ff60cfef9ea",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "7a8fc76ad1b7e8fe9b295cb5bfe20e6299585420e7b081c7dc11c0dddfaf94bf",
+    "strict.log": "2245e32a4aa7308b4e5a349cb4915cc8760b91c0090b31d890c3f402c5802be1"
+  }
+}

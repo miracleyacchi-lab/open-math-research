@@ -1,0 +1,1 @@
+Guarded combined strict 6636 exit 0 (standard axioms). Existing support-selected G ∈ actual raw P_i gives evaluated physical restriction kernel; the triangular form jet's missing zeroth coordinate is exactly that same P_i membership.

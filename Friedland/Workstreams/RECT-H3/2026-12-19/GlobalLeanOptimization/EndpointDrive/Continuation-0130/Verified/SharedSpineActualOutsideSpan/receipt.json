@@ -1,0 +1,61 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineActualOutsideSpan",
+    "source": "81c73aa74034007eda532aeae0fe32cb160c53c07c7745ea2a95efc884b96799",
+    "inputs": {},
+    "recipe": "56542abe64636d8817ddf92f6de4c46e5a1175db1388cdd075a7d13f4099a7ad",
+    "decls": [
+      "RectangularH3.SharedSpine.actual_outside_contact_span_of_pure_lifts"
+    ],
+    "position": "SharedSpine:actual-native:fixed-P",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineActualOutsideSpan.olean",
+      "SharedSpineActualOutsideSpan.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.424
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.723
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineActualOutsideSpan"
+    ],
+    "exit": 0,
+    "seconds": 2.523
+  },
+  "sha256": {
+    "AxiomAudit.lean": "0509bd717258e767f12f927e43085434b1e55d9db5fddf71085140ba611ab093",
+    "SharedSpineActualOutsideSpan.lean": "81c73aa74034007eda532aeae0fe32cb160c53c07c7745ea2a95efc884b96799",
+    "SharedSpineActualOutsideSpan.olean": "f0fa33b3c247bc1ed6bffe2df261bfd0489a0990398893124b3bb0e0c7f0dacf",
+    "axioms.log": "735e0776488e9eea016ab6195e4657babe256595c09198c70d512781c9ec4984",
+    "kernel.log": "d91937fa8bab276a4caea45787c96bf5eae97600785bf325b0a4b5a53b8eb8f9",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "56542abe64636d8817ddf92f6de4c46e5a1175db1388cdd075a7d13f4099a7ad",
+    "strict.log": "735e0776488e9eea016ab6195e4657babe256595c09198c70d512781c9ec4984"
+  }
+}

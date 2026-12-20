@@ -1,0 +1,1 @@
+Guarded strict 84416 exit 0, standard axioms. Actual all-original-mark polynomial pencil and its first raw row coefficient from physical radial and pair linearized equations.

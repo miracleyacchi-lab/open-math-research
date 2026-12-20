@@ -1,0 +1,65 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "G29LatestResidualRelevant0115",
+    "source": "ff754b0ae2a919797e40745bba3d9564fe899e4b0ac8b283f4b3c0cfafb76cea",
+    "inputs": {
+      "OfficialAfterCenteredSevenWidths0115.olean": "53ef942848ac4bca4909890a24163afed39c2440ae6c722fe75398c547aafdf4"
+    },
+    "recipe": "b51a4e7e0a9122cfd18428df1c3d61ba3663d49c8f9ba1abf6ee2fd6b68aaf54",
+    "decls": [
+      "RectangularH3.Backwards107.g29_fixed_still_residual_0115",
+      "RectangularH3.Backwards107.g29_fixed_required_by_latest_endpoint_0115"
+    ],
+    "position": "G29:relevance:centered-latest",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "G29LatestResidualRelevant0115.olean",
+      "G29LatestResidualRelevant0115.lean"
+    ],
+    "exit": 0,
+    "seconds": 4.733
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.525
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "G29LatestResidualRelevant0115"
+    ],
+    "exit": 0,
+    "seconds": 3.479
+  },
+  "sha256": {
+    "AxiomAudit.lean": "30b455017d30bdfcad3b5c133307fc72f9c162a16b873a3dbf131283db94d7ab",
+    "G29LatestResidualRelevant0115.lean": "ff754b0ae2a919797e40745bba3d9564fe899e4b0ac8b283f4b3c0cfafb76cea",
+    "G29LatestResidualRelevant0115.olean": "6679aacc23e15d9a50e010caee5afcdcdc8cb23523caf5d4402d15fac427af80",
+    "axioms.log": "532742e16d3ef1b38aad9c876887572fc5b8ab10ed3bc435c1509f77f0364394",
+    "inputs/OfficialAfterCenteredSevenWidths0115.olean": "53ef942848ac4bca4909890a24163afed39c2440ae6c722fe75398c547aafdf4",
+    "kernel.log": "2891a4a2b83c1ea35737503e5639b3b90808ff3a2fbca64a4f044f9b552dcfe3",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "b51a4e7e0a9122cfd18428df1c3d61ba3663d49c8f9ba1abf6ee2fd6b68aaf54",
+    "strict.log": "532742e16d3ef1b38aad9c876887572fc5b8ab10ed3bc435c1509f77f0364394"
+  }
+}
