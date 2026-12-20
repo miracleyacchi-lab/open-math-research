@@ -1,0 +1,1 @@
+35615 guarded strict combined exit 0, standard axioms. Given a labelled original restriction-rank witness in the chosen raw polynomial ring, produce its fixed labelled nonzero polynomial guard and exact evaluated pivot. Polynomial normal numerators are accepted directly; normal denominator handling is separate.
