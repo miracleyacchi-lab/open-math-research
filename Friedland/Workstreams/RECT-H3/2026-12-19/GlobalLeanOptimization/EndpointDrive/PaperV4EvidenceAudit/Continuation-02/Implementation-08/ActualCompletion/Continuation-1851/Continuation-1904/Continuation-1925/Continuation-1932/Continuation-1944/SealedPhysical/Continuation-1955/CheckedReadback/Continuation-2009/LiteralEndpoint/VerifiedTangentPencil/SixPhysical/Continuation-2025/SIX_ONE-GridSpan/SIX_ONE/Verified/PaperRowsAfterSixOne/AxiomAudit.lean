@@ -1,0 +1,2 @@
+import PaperRowsAfterSixOne
+#print axioms RectangularH3.Backwards107.paperRows_of_withoutSixOne

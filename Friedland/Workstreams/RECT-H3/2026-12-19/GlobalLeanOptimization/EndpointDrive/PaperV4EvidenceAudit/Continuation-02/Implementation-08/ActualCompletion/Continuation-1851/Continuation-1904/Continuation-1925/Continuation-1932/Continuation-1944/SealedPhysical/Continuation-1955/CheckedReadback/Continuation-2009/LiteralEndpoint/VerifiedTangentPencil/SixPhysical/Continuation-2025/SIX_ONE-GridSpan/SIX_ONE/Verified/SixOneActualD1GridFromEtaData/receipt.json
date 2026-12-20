@@ -1,0 +1,70 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneActualD1GridFromEtaData",
+    "source": "835b378d68dcaf6ed01901395967756999d17f86b1f4e2addea1f6c758e538b7",
+    "inputs": {
+      "SixOneActualD1EtaDataThin.olean": "85d862f2c8f02ab5f053a9669b51aeaf8e07d24976b1bd19819298bc0cc86a2d",
+      "SixOneActualViaEta.olean": "179c4aead43b597b9306b07e16fcb9b4299e96260b156181907e109783fd4f94",
+      "SixOneOddBudgetD1.olean": "09a7712efbf7c1cc7a49d35bfd492cfa7d36a7f146c0007aa1d76208bb3d886c",
+      "SixOneD1Balanced.olean": "4b928ca36926418077ffec038844b2e31fa5d738f1e7736e24b71c7f806aa2c7"
+    },
+    "recipe": "06187536f88458b3adc88e0afccd181ad2e05d55ab0252c5a8ed7662fae35f7e",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.actualD1_grid_from_eta_data"
+    ],
+    "position": "FIRSTAXES:exact-narrow-import:SixOneActualD1GridFromEtaData",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneActualD1GridFromEtaData.olean",
+      "SixOneActualD1GridFromEtaData.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.827
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.174
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneActualD1GridFromEtaData"
+    ],
+    "exit": 0,
+    "seconds": 3.075
+  },
+  "sha256": {
+    "AxiomAudit.lean": "1f4cfb9d448e2e0943e182d397aca8c232ad1606b359f5e6aa1ad51ce9832242",
+    "SixOneActualD1GridFromEtaData.lean": "835b378d68dcaf6ed01901395967756999d17f86b1f4e2addea1f6c758e538b7",
+    "SixOneActualD1GridFromEtaData.olean": "d8697b9c08b8e743de85991c7f011b919d0a78bc5995948eb54032b2ddea208d",
+    "axioms.log": "6587a3e087fbc847d75ebbedc2b7da0f29e9aee3be24552d5f8ccd3acfec4855",
+    "inputs/SixOneActualD1EtaDataThin.olean": "85d862f2c8f02ab5f053a9669b51aeaf8e07d24976b1bd19819298bc0cc86a2d",
+    "inputs/SixOneActualViaEta.olean": "179c4aead43b597b9306b07e16fcb9b4299e96260b156181907e109783fd4f94",
+    "inputs/SixOneD1Balanced.olean": "4b928ca36926418077ffec038844b2e31fa5d738f1e7736e24b71c7f806aa2c7",
+    "inputs/SixOneOddBudgetD1.olean": "09a7712efbf7c1cc7a49d35bfd492cfa7d36a7f146c0007aa1d76208bb3d886c",
+    "kernel.log": "86522a70a09da6c5b924b6e02df74279070d1c2f81986d63f735713a0c3d61a8",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "06187536f88458b3adc88e0afccd181ad2e05d55ab0252c5a8ed7662fae35f7e",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

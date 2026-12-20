@@ -1,0 +1,2 @@
+import SixOneActualD1GridFromEtaData
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_grid_from_eta_data

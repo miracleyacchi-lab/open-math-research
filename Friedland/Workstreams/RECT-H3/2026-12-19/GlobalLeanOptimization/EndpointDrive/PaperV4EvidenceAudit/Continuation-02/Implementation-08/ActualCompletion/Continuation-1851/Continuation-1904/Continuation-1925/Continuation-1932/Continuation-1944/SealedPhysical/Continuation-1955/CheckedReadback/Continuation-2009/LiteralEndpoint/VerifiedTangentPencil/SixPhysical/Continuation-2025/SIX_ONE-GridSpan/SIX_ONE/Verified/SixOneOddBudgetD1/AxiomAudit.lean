@@ -1,0 +1,2 @@
+import SixOneOddBudgetD1
+#print axioms RectangularH3.FirstAxes.SixOne.odd_actual_budget_d1

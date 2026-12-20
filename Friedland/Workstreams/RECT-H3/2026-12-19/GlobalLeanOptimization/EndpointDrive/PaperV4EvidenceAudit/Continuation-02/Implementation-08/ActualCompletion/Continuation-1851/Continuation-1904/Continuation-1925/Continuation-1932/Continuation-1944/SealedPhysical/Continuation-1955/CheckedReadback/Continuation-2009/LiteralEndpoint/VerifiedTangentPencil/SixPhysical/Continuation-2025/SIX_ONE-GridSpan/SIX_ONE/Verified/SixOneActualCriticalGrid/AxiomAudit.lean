@@ -1,0 +1,2 @@
+import SixOneActualCriticalGrid
+#print axioms RectangularH3.FirstAxes.SixOne.actualSixOne_critical_grid

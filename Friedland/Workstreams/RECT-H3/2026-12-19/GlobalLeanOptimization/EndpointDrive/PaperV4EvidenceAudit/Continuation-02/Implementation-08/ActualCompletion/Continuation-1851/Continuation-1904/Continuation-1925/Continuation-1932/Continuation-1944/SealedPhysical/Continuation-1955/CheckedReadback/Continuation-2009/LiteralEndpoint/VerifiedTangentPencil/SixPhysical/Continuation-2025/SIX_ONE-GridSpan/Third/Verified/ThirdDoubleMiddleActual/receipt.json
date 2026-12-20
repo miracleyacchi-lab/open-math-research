@@ -1,0 +1,65 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "ThirdDoubleMiddleActual",
+    "source": "3a6d5140d7e93c0c0dba9d79fbe86813feb8548f918dd24b5e21c198f35be97c",
+    "inputs": {
+      "ThirdOfficialAfterPencilSpare.olean": "5282ada2304b0be3cbc8e922ff3fb6bea23364db80411269f101b1b5a06fd89f"
+    },
+    "recipe": "6213109413f4b3ecf63d2c219754d49be7b132a11fb6579a9616d64aa464e0ca",
+    "decls": [
+      "RectangularH3.EarlyTransport46.third_double_middle_actual_grid_next",
+      "RectangularH3.Backwards107.third_g9_55_111_new_next"
+    ],
+    "position": "ThirdGap:official-H3-Ends-exclude-spare-owner",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "ThirdDoubleMiddleActual.olean",
+      "ThirdDoubleMiddleActual.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.476
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.88
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "ThirdDoubleMiddleActual"
+    ],
+    "exit": 0,
+    "seconds": 4.193
+  },
+  "sha256": {
+    "AxiomAudit.lean": "65b1c06f8e5a0fd1d0cf6cba1cc150ede31d90c77d459b5c74f42d3c2fbe784c",
+    "ThirdDoubleMiddleActual.lean": "3a6d5140d7e93c0c0dba9d79fbe86813feb8548f918dd24b5e21c198f35be97c",
+    "ThirdDoubleMiddleActual.olean": "ef7f0226a33c0e369f556b465dc0d14361305a45dcb4d5f4d2d0b667e69869f8",
+    "axioms.log": "65cd59fb0b33a77f6290e271c02ec8ff2c4b946e6fb613577949244ca35c5cdf",
+    "inputs/ThirdOfficialAfterPencilSpare.olean": "5282ada2304b0be3cbc8e922ff3fb6bea23364db80411269f101b1b5a06fd89f",
+    "kernel.log": "b82f363c39d0654333f8805786f0eb7f79edda8e05e72800c79ece8bbbe4d4c9",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "6213109413f4b3ecf63d2c219754d49be7b132a11fb6579a9616d64aa464e0ca",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

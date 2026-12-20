@@ -1,0 +1,2 @@
+import SixOneD1Balanced
+#print axioms RectangularH3.FirstAxes.SixOne.odd_d1_balanced_bounds

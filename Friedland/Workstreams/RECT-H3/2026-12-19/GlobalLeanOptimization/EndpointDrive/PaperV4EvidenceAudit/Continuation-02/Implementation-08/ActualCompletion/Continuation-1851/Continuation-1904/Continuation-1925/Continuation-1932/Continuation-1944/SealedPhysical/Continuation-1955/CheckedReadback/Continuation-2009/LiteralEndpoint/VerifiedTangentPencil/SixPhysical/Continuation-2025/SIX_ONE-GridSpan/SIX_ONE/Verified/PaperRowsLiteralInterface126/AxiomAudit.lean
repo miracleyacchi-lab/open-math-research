@@ -1,0 +1,2 @@
+import PaperRowsLiteralInterface126
+#print axioms RectangularH3.Backwards107.PaperRows

@@ -1,0 +1,64 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "PaperRowsLiteralInterface126",
+    "source": "82cd39d16aac063a57c0956076fabb12cc072ccf70d76e00a7e55fc87ecf5edc",
+    "inputs": {
+      "Plateau.olean": "c7fc6689e772842e4ae82a28c444d6e9169eb1481b9f6adf6c19b13353e293e6"
+    },
+    "recipe": "7cd5f30c45bb8039cef50cd00ba5ea02a7920cf5ba9adc0fbab355c84e7463bb",
+    "decls": [
+      "RectangularH3.Backwards107.PaperRows"
+    ],
+    "position": "FIRSTAXES:exact-narrow-route:PaperRowsLiteralInterface126",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "PaperRowsLiteralInterface126.olean",
+      "PaperRowsLiteralInterface126.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.777
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.375
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "PaperRowsLiteralInterface126"
+    ],
+    "exit": 0,
+    "seconds": 3.479
+  },
+  "sha256": {
+    "AxiomAudit.lean": "f6d5968c44ac65ce06e1edc082de641c4de142ea24c897a748836cf9e58ba58f",
+    "PaperRowsLiteralInterface126.lean": "82cd39d16aac063a57c0956076fabb12cc072ccf70d76e00a7e55fc87ecf5edc",
+    "PaperRowsLiteralInterface126.olean": "92f0091519022bcb9afa8f1ac15cccddf96290b64935322e5b8e1c20e54ea9f8",
+    "axioms.log": "32d7b5157a208ecd782b7eeecd1e9a85b920aa25dcab518fb60ad5a7a38783a8",
+    "inputs/Plateau.olean": "c7fc6689e772842e4ae82a28c444d6e9169eb1481b9f6adf6c19b13353e293e6",
+    "kernel.log": "a5b896cd56c6edbb88da201bd71d40c3ce0968ac7f53ab72e5ad5bf38e3902e3",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "7cd5f30c45bb8039cef50cd00ba5ea02a7920cf5ba9adc0fbab355c84e7463bb",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

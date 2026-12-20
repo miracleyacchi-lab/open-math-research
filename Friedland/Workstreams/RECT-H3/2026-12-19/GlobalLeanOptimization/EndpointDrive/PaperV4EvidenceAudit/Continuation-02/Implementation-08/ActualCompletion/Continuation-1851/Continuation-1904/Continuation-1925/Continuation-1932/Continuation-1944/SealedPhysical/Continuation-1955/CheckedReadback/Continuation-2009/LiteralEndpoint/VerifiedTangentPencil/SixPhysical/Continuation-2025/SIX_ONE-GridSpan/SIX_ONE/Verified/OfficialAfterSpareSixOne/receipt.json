@@ -1,0 +1,70 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialAfterSpareSixOne",
+    "source": "5211bd50898c5259ae08ac3c165690508d8097d0edd68b6348d8156bd5efc0f0",
+    "inputs": {
+      "ThirdOfficialAfterPencilSpare.olean": "5282ada2304b0be3cbc8e922ff3fb6bea23364db80411269f101b1b5a06fd89f",
+      "SixOneActualCriticalGrid.olean": "44416044c33702aef0b9f88bb0e6c2087991cfa7c397d18527c056d458aa9d67",
+      "SixOneOddBudgetD1.olean": "09a7712efbf7c1cc7a49d35bfd492cfa7d36a7f146c0007aa1d76208bb3d886c",
+      "SixOneD1Balanced.olean": "4b928ca36926418077ffec038844b2e31fa5d738f1e7736e24b71c7f806aa2c7"
+    },
+    "recipe": "70ecc090cf944b8a1ee56e310814b8270269501c0a2c8359fd637fe463a159c0",
+    "decls": [
+      "RectangularH3.Backwards107.official_after_spare_and_six_one_ends"
+    ],
+    "position": "FirstAxes:official-scope-after-SIX-ONE",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialAfterSpareSixOne.olean",
+      "OfficialAfterSpareSixOne.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.43
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.321
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialAfterSpareSixOne"
+    ],
+    "exit": 0,
+    "seconds": 3.734
+  },
+  "sha256": {
+    "AxiomAudit.lean": "e33caa32b858e614ea430fbed55359a344d4b9c143a5348d7a45556ed6e759de",
+    "OfficialAfterSpareSixOne.lean": "5211bd50898c5259ae08ac3c165690508d8097d0edd68b6348d8156bd5efc0f0",
+    "OfficialAfterSpareSixOne.olean": "ee5ce65a8c804648592cc1f4d383b8dc0895de1c667dc504f6a5dacf2bc75e22",
+    "axioms.log": "85f86e09cdcd102d5eb36e23dcde68435e5c6c6001fb060202f432f20e17a473",
+    "inputs/SixOneActualCriticalGrid.olean": "44416044c33702aef0b9f88bb0e6c2087991cfa7c397d18527c056d458aa9d67",
+    "inputs/SixOneD1Balanced.olean": "4b928ca36926418077ffec038844b2e31fa5d738f1e7736e24b71c7f806aa2c7",
+    "inputs/SixOneOddBudgetD1.olean": "09a7712efbf7c1cc7a49d35bfd492cfa7d36a7f146c0007aa1d76208bb3d886c",
+    "inputs/ThirdOfficialAfterPencilSpare.olean": "5282ada2304b0be3cbc8e922ff3fb6bea23364db80411269f101b1b5a06fd89f",
+    "kernel.log": "199fa84e123b946c92c008bf809ba45b2282cb760c6d0e2febc97d314adcc53a",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "70ecc090cf944b8a1ee56e310814b8270269501c0a2c8359fd637fe463a159c0",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
