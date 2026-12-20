@@ -1,0 +1,3 @@
+import ThirdG9PureActualNext
+#print axioms RectangularH3.EarlyTransport46.g9Pure13_90_actual_grid_next
+#print axioms RectangularH3.EarlyTransport46.g9Pure13_91_actual_grid_next

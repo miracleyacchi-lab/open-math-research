@@ -1,0 +1,3 @@
+import ThirdG9PureOutsideNext
+#print axioms RectangularH3.Backwards107.g9_13_90_outside_four_screens_next
+#print axioms RectangularH3.Backwards107.g9_13_91_outside_four_screens_next

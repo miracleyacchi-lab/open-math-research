@@ -1,0 +1,2 @@
+import SharedSpineZeroLift
+#print axioms RectangularH3.SharedSpine.radial_zero_lift_equiv

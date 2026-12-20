@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialAfterG9Pure",
+    "source": "6e59ed94c1c7ce46d51549918c94b7efc2f167ccaae3737d1ab3bbd30a2657ac",
+    "inputs": {
+      "ThirdG9PureActualNext.olean": "5a04a4bccfc2a63b9a4f3a04669fdceb314bfa54efdc103caeec50a78a68543d",
+      "OfficialAfterSpareSixOne.olean": "ee5ce65a8c804648592cc1f4d383b8dc0895de1c667dc504f6a5dacf2bc75e22"
+    },
+    "recipe": "70ecc090cf944b8a1ee56e310814b8270269501c0a2c8359fd637fe463a159c0",
+    "decls": [
+      "RectangularH3.Backwards107.official_after_spare_six_one_and_g9_pure_ends"
+    ],
+    "position": "ThirdGap:official-scope-after-G9-pure",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialAfterG9Pure.olean",
+      "OfficialAfterG9Pure.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.572
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.324
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialAfterG9Pure"
+    ],
+    "exit": 0,
+    "seconds": 3.946
+  },
+  "sha256": {
+    "AxiomAudit.lean": "f3ef8ec441e97b34156ca815b0236e870a799ae9e9d671e2c9e1aa825c7cb9a1",
+    "OfficialAfterG9Pure.lean": "6e59ed94c1c7ce46d51549918c94b7efc2f167ccaae3737d1ab3bbd30a2657ac",
+    "OfficialAfterG9Pure.olean": "ea948f1d55b5951f57c863b8bbd52e1d64e9252443e0b9e6986d47ea525c9fb3",
+    "axioms.log": "dacf60e2f3378cdbc28cbf0b9e0497b4e68d63667c2ff750f7fda3d21166f02d",
+    "inputs/OfficialAfterSpareSixOne.olean": "ee5ce65a8c804648592cc1f4d383b8dc0895de1c667dc504f6a5dacf2bc75e22",
+    "inputs/ThirdG9PureActualNext.olean": "5a04a4bccfc2a63b9a4f3a04669fdceb314bfa54efdc103caeec50a78a68543d",
+    "kernel.log": "62290492d15c35089d7f63cde54353fdcb28c3cabe8574672f82a915806badc0",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "70ecc090cf944b8a1ee56e310814b8270269501c0a2c8359fd637fe463a159c0",
+    "strict.log": "dacf60e2f3378cdbc28cbf0b9e0497b4e68d63667c2ff750f7fda3d21166f02d"
+  }
+}
