@@ -1,0 +1,4 @@
+import SixOneLiteralIntegratedM
+#print axioms RectangularH3.FirstAxes.SixOne.actualSixOneM_hActual
+#print axioms RectangularH3.FirstAxes.SixOne.actualSixOneM_hfactor
+#print axioms RectangularH3.FirstAxes.SixOne.actualSixOneM_howner

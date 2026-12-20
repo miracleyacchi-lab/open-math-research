@@ -1,0 +1,4 @@
+import SixOneLiteralSubbank
+#print axioms SixOneLiteralSubbank.use_projected_physical_subbank
+#print axioms SixOneLiteralSubbank.extend_kernel_in_physical_subbank
+#print axioms SixOneOwnThirdLift.ownThird_from_B

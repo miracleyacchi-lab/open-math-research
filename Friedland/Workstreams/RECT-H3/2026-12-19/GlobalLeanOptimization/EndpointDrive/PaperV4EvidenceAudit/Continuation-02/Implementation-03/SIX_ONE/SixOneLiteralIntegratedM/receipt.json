@@ -1,0 +1,63 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneLiteralIntegratedM",
+    "source": "36449a7588aaae092c1a0c7ef0c07991f0fcacdb91f9c608b9a8bc3dd9a8fd73",
+    "inputs": {},
+    "recipe": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.actualSixOneM_hActual",
+      "RectangularH3.FirstAxes.SixOne.actualSixOneM_hfactor",
+      "RectangularH3.FirstAxes.SixOne.actualSixOneM_howner"
+    ],
+    "position": "FIRSTAXES:physical:SixOneLiteralIntegratedM",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneLiteralIntegratedM.olean",
+      "SixOneLiteralIntegratedM.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.272
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.672
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneLiteralIntegratedM"
+    ],
+    "exit": 0,
+    "seconds": 2.474
+  },
+  "sha256": {
+    "AxiomAudit.lean": "a3e4084be1fb207a111e4fe28c657c4a576313c6f77a2a67a7c788ae1cbbd701",
+    "SixOneLiteralIntegratedM.lean": "36449a7588aaae092c1a0c7ef0c07991f0fcacdb91f9c608b9a8bc3dd9a8fd73",
+    "SixOneLiteralIntegratedM.olean": "dc5b71bb96b216d8d12c12ea686397dd3dccd180d9844a3216a1147dfc9de895",
+    "axioms.log": "ce6094b00f3f9d8b7beb249b76a81da6fcbf579d9622acaf80fed44ac96be490",
+    "kernel.log": "16e85b3d5c90ea203b4a808331fad4f712004b5e94c1e33d5bebb227e74d134f",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "strict.log": "25678a10f0ab3ac03cf49973e2dcd8a073b8c1bb8ba6cdf139c5502a7e62dc04"
+  }
+}

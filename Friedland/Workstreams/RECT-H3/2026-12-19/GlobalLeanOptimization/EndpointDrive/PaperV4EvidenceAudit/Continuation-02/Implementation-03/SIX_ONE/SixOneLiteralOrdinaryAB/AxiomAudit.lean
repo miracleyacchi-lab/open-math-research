@@ -1,0 +1,5 @@
+import SixOneLiteralOrdinaryAB
+#print axioms RectangularH3.FirstAxes.SixOne.literalOrdinaryA_mem
+#print axioms RectangularH3.FirstAxes.SixOne.literalOrdinaryB_mem
+#print axioms RectangularH3.FirstAxes.SixOne.literalOrdinaryA_readback
+#print axioms RectangularH3.FirstAxes.SixOne.literalOrdinaryB_readback

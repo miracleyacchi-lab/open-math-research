@@ -1,0 +1,61 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneThirdRemoved",
+    "source": "2d46cec85184fb98381925e3d954a61e48b33a5318f5dbce61ac833895bafae6",
+    "inputs": {},
+    "recipe": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "decls": [
+      "SixOneThirdRemoved.thirdQ_kernel"
+    ],
+    "position": "FIRSTAXES:physical:SixOneThirdRemoved",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneThirdRemoved.olean",
+      "SixOneThirdRemoved.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.233
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.624
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneThirdRemoved"
+    ],
+    "exit": 0,
+    "seconds": 2.728
+  },
+  "sha256": {
+    "AxiomAudit.lean": "ed87c3097be9da088753088d27969a48b286c533688f130084b0c09f55273e98",
+    "SixOneThirdRemoved.lean": "2d46cec85184fb98381925e3d954a61e48b33a5318f5dbce61ac833895bafae6",
+    "SixOneThirdRemoved.olean": "5a3630ca62472ff854aa87388dd8cb066398ed9fdbf2c7fd562f4f69f04a76f2",
+    "axioms.log": "c6f47f91e84beb984a6bc998c5612121301926da943f64b42df56e662c5ce981",
+    "kernel.log": "80a48d1308209c65fa835b190488643937979000cabf1213a99f6ee76c387aa7",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "strict.log": "c6f47f91e84beb984a6bc998c5612121301926da943f64b42df56e662c5ce981"
+  }
+}

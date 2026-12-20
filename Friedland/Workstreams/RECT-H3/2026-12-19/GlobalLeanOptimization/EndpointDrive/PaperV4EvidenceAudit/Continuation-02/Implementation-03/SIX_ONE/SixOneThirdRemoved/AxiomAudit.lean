@@ -1,0 +1,2 @@
+import SixOneThirdRemoved
+#print axioms SixOneThirdRemoved.thirdQ_kernel
