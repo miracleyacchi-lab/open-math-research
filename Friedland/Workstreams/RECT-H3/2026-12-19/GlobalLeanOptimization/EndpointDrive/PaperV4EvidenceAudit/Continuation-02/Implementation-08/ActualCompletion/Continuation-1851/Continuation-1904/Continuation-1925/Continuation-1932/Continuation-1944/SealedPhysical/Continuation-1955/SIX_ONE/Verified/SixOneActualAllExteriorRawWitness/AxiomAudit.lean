@@ -1,0 +1,2 @@
+import SixOneActualAllExteriorRawWitness
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_all_exterior_raw_witness
