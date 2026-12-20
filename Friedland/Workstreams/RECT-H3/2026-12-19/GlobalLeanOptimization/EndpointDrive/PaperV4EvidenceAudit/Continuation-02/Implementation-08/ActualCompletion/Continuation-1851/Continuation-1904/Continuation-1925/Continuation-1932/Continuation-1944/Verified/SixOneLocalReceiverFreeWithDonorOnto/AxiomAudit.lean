@@ -1,0 +1,2 @@
+import SixOneLocalReceiverFreeWithDonorOnto
+#print axioms RectangularH3.FirstAxes.SixOne.local_receiver_free_with_donor_onto

@@ -1,0 +1,3 @@
+import SixOneRawOwnerPairNumerator
+#print axioms RectangularH3.FirstAxes.SixOne.rawOwnerPairNumerator_restrict_onto
+#print axioms RectangularH3.FirstAxes.SixOne.rawOwnerPairNumerator_minor_ne

@@ -1,0 +1,6 @@
+独立検証済み: ThirdOfficialAfterRestored387Ends、SixOneRawOwnerPairNumerator、SixOneActualSourceStackOpen、SixOneActualRawSourceMinorRank、SixOneActualEvaluatedRawFrames、SixOneActualSourceExteriorPreservation、SixOneLocalReceiverFreeWithDonorOnto、SixOneActualCompleteAllExterior。
+公式H3と387形式を除いた公式残存端点の同値が合格。387そのものは再検証しない。公式全域の結論・matching/Archiveの完全区分・正薄幾何は未完。
+SIX_ONEの同一点条件、実第三商、元列保存、外部補完の各接続。全受信先の同一配置・hLocal・GridSpanは未完。
+SHARED_SPINE a≥13 の高次半幅は元式(4)を一隅の矛盾に帰着。床関数の供給と幾何は別。
+BANDは元係数を使った物理行列を短い積へ変形。保存行列と積の一致、完全核基底・全連鎖は未完。
+G29はReceipt14まで960/1041、34/38。Receipt15の次の分割はログ参照。公式提出なし。

@@ -1,0 +1,2 @@
+import SixOneActualEvaluatedRawFrames
+#print axioms RectangularH3.FirstAxes.SixOne.sourceSharedActualThird_quotient

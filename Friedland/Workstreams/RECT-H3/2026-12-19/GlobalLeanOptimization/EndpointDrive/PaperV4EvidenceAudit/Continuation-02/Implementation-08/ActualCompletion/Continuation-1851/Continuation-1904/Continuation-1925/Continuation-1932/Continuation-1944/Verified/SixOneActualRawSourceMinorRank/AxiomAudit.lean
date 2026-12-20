@@ -1,0 +1,2 @@
+import SixOneActualRawSourceMinorRank
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_raw_source_minor_rank

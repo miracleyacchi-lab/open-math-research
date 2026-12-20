@@ -1,0 +1,2 @@
+import SixOneActualSourceExteriorPreservation
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_source_readback_after_exterior_completion

@@ -1,0 +1,2 @@
+import SixOneActualCompleteAllExterior
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_complete_all_exterior
