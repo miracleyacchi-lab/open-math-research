@@ -1,0 +1,94 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "ThirdAllocA25B0",
+    "source": "5a4c24a9a5c20c0e33181127175ca8a357e76c985911ba13497638efc538d41d",
+    "inputs": {
+      "ThirdNumericAllocationPilotNext.lean": "0f1efc6a2b8e7b84a0b38f8f84d1c8ec19f75bc8533607201d3c9421555d6651",
+      "ThirdNumericAllocationPilotNext.olean": "1296ee5770f09af935e5cb0ac647a1ec5b10963363c97d6d8c34686a090e1719",
+      "ThirdAllocA25B0Residual0.lean": "9f2dcd7821537498c91bf7c53f76fc6ec292907d4f70f5d1bdcb24debc1f923b",
+      "ThirdAllocA25B0Residual0.olean": "f29df8f91f9548e508413b089cd61e21faee21c3f0d2b6adc3466de950c01148",
+      "ThirdAllocA25B0Residual1.lean": "4daf5a6282c3850315aa3c4722cc7e85c6f19e7a366304a430979e25661f96a8",
+      "ThirdAllocA25B0Residual1.olean": "846ed6c0de88f76eead8a009e56742b5146d3ad5a3d721415119cb2ca76580ba",
+      "ThirdAllocA25B0Residual2.lean": "91ec0833f4fde7f4eae55349d58b53e2c42ccb2e8c816edccf9c225452869253",
+      "ThirdAllocA25B0Residual2.olean": "dbd6d754eaba0c18235918935323091a3022cc0308f558f44649ff53d5bfd67e",
+      "ThirdAllocA25B0Residual3.lean": "4932e7650051489ea43da2afef7b587557386c794c12fd6f33fad3b807d9d30f",
+      "ThirdAllocA25B0Residual3.olean": "db2ad598cdb437c2a64af1a175409d1544f7d3b0883e382362349f696b878ea5",
+      "ThirdAllocA25B0Residual4.lean": "be0248bf72820a3c9699948dc7e5d069d15f695f201008681dbc37d8ecc12cd2",
+      "ThirdAllocA25B0Residual4.olean": "76f891f7768e7b7518c9863b5ed2eee803e4da9773b9b418491dd2d40c23d094",
+      "ThirdAllocA25B0Residual5.lean": "51aa95820b4a656729504e753cce73793f0562a00907ef9ce80bd7d4131cbc29",
+      "ThirdAllocA25B0Residual5.olean": "9ff42b55ef5faae3397670092de87ecbca04e2409c06ed3e667a66cde0b5409f",
+      "ThirdAllocA25B0Residual6.lean": "afe88627fa2623bb7c691c0f5dac7fcba117b63451c0e8fcfd43b0dbbfe4bce3",
+      "ThirdAllocA25B0Residual6.olean": "2b439c86c97b3e3f20dad78672fa144a9a448fd59411cd01266204e89acda0a4"
+    },
+    "recipe": "a02d78be9eb10e3e9a40a5a0b8f9ccffb92559f0d514c311119a7e13dd9c9a76",
+    "decls": [
+      "RectangularH3.EarlyTransport46.allocationsA25B0_receipt"
+    ],
+    "position": "ThirdAllocA25B0:append-only",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "ThirdAllocA25B0.olean",
+      "ThirdAllocA25B0.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.218
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.269
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "ThirdAllocA25B0"
+    ],
+    "exit": 0,
+    "seconds": 2.181
+  },
+  "sha256": {
+    "AxiomAudit.lean": "0d1536c2d34a7a772cdbf3ebf80efea62684429a155ed1ad12991fe29545e568",
+    "ThirdAllocA25B0.lean": "5a4c24a9a5c20c0e33181127175ca8a357e76c985911ba13497638efc538d41d",
+    "ThirdAllocA25B0.olean": "24defce8a610b13f7ff5ad0148036ad0b1201d64b268b6c36654350b1ae280c5",
+    "axioms.log": "d902c1e71fa6a5001603292b58f87c139aaa88b512a80df4a617f647791818c2",
+    "inputs/ThirdAllocA25B0Residual0.lean": "9f2dcd7821537498c91bf7c53f76fc6ec292907d4f70f5d1bdcb24debc1f923b",
+    "inputs/ThirdAllocA25B0Residual0.olean": "f29df8f91f9548e508413b089cd61e21faee21c3f0d2b6adc3466de950c01148",
+    "inputs/ThirdAllocA25B0Residual1.lean": "4daf5a6282c3850315aa3c4722cc7e85c6f19e7a366304a430979e25661f96a8",
+    "inputs/ThirdAllocA25B0Residual1.olean": "846ed6c0de88f76eead8a009e56742b5146d3ad5a3d721415119cb2ca76580ba",
+    "inputs/ThirdAllocA25B0Residual2.lean": "91ec0833f4fde7f4eae55349d58b53e2c42ccb2e8c816edccf9c225452869253",
+    "inputs/ThirdAllocA25B0Residual2.olean": "dbd6d754eaba0c18235918935323091a3022cc0308f558f44649ff53d5bfd67e",
+    "inputs/ThirdAllocA25B0Residual3.lean": "4932e7650051489ea43da2afef7b587557386c794c12fd6f33fad3b807d9d30f",
+    "inputs/ThirdAllocA25B0Residual3.olean": "db2ad598cdb437c2a64af1a175409d1544f7d3b0883e382362349f696b878ea5",
+    "inputs/ThirdAllocA25B0Residual4.lean": "be0248bf72820a3c9699948dc7e5d069d15f695f201008681dbc37d8ecc12cd2",
+    "inputs/ThirdAllocA25B0Residual4.olean": "76f891f7768e7b7518c9863b5ed2eee803e4da9773b9b418491dd2d40c23d094",
+    "inputs/ThirdAllocA25B0Residual5.lean": "51aa95820b4a656729504e753cce73793f0562a00907ef9ce80bd7d4131cbc29",
+    "inputs/ThirdAllocA25B0Residual5.olean": "9ff42b55ef5faae3397670092de87ecbca04e2409c06ed3e667a66cde0b5409f",
+    "inputs/ThirdAllocA25B0Residual6.lean": "afe88627fa2623bb7c691c0f5dac7fcba117b63451c0e8fcfd43b0dbbfe4bce3",
+    "inputs/ThirdAllocA25B0Residual6.olean": "2b439c86c97b3e3f20dad78672fa144a9a448fd59411cd01266204e89acda0a4",
+    "inputs/ThirdNumericAllocationPilotNext.lean": "0f1efc6a2b8e7b84a0b38f8f84d1c8ec19f75bc8533607201d3c9421555d6651",
+    "inputs/ThirdNumericAllocationPilotNext.olean": "1296ee5770f09af935e5cb0ac647a1ec5b10963363c97d6d8c34686a090e1719",
+    "kernel.log": "c3254a7347ceb671aeb5fd0a1e53078dc1569449c3d7be67431ebf78ad2f39ff",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "a02d78be9eb10e3e9a40a5a0b8f9ccffb92559f0d514c311119a7e13dd9c9a76",
+    "strict.log": "d902c1e71fa6a5001603292b58f87c139aaa88b512a80df4a617f647791818c2"
+  }
+}

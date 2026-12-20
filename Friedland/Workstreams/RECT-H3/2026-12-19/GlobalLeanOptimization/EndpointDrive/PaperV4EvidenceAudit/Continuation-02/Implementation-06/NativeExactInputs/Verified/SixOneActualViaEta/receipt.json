@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneActualViaEta",
+    "source": "fd0c9ce20366523e0b44f333ae71f7fcb8ca550f1968f82157d21ce9db7e6d99",
+    "inputs": {
+      "SixOneActualEtaReadback.olean": "6693c09959cf89ae7d6c8a3a174350ee970b2788258b8a0d34e441738a57256f",
+      "SixOneActualRawPivotGrid.olean": "74f03bc27147ee545f992db97c869a7765afb765a1b6d93341b326874e5d130e"
+    },
+    "recipe": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.actualSixOne_grid_of_zero_eta"
+    ],
+    "position": "FIRSTAXES:Physical:etaGrid",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneActualViaEta.olean",
+      "SixOneActualViaEta.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.624
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.275
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneActualViaEta"
+    ],
+    "exit": 0,
+    "seconds": 3.026
+  },
+  "sha256": {
+    "AxiomAudit.lean": "8517e4f0bc0646c252fb1dc329e5943df473c355579ab33ebba60dcb8c1fadcd",
+    "SixOneActualViaEta.lean": "fd0c9ce20366523e0b44f333ae71f7fcb8ca550f1968f82157d21ce9db7e6d99",
+    "SixOneActualViaEta.olean": "179c4aead43b597b9306b07e16fcb9b4299e96260b156181907e109783fd4f94",
+    "axioms.log": "c23c24beb188f9f5b72864417e3da8b5197f8679ecb707d14b8989e482f9981d",
+    "inputs/SixOneActualEtaReadback.olean": "6693c09959cf89ae7d6c8a3a174350ee970b2788258b8a0d34e441738a57256f",
+    "inputs/SixOneActualRawPivotGrid.olean": "74f03bc27147ee545f992db97c869a7765afb765a1b6d93341b326874e5d130e",
+    "kernel.log": "ae4f820f9302eb8ce487fee29a74bbe88f215115aa713d57c26eb59339d61578",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

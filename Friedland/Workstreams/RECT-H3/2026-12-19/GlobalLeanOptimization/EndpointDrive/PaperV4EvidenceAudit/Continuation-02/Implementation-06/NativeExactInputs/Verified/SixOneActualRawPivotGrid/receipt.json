@@ -1,0 +1,61 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneActualRawPivotGrid",
+    "source": "127f892313c62bfc4dbf0eb2daeda3a201a9301b61cd801b7d45c52d24a924c4",
+    "inputs": {},
+    "recipe": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.actualSixOne_grid_of_raw_pivot_receiver"
+    ],
+    "position": "FIRSTAXES:Physical:SixOneActualRawPivotGrid",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneActualRawPivotGrid.olean",
+      "SixOneActualRawPivotGrid.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.724
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.171
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneActualRawPivotGrid"
+    ],
+    "exit": 0,
+    "seconds": 3.031
+  },
+  "sha256": {
+    "AxiomAudit.lean": "4c70093c9c2d867f2250e81c48f4755daafbb7b6e4892e9ff3df902bed6ce0f2",
+    "SixOneActualRawPivotGrid.lean": "127f892313c62bfc4dbf0eb2daeda3a201a9301b61cd801b7d45c52d24a924c4",
+    "SixOneActualRawPivotGrid.olean": "74f03bc27147ee545f992db97c869a7765afb765a1b6d93341b326874e5d130e",
+    "axioms.log": "449d265e659b53a6bca7e90ef92c051483c448652984bd3517e710b0a2e07022",
+    "kernel.log": "34adcbf43e84a3855652b33ef2a35bb7f6f9a55b6bd810cb643eb59ae3559d9e",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

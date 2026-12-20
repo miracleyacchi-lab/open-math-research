@@ -1,0 +1,64 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "BandPair00Subtotal10",
+    "source": "e616cf7607acfd12a2e7e553f4069c727359013b544eb54feb36d7dfbb41b654",
+    "inputs": {
+      "BandPairKernelCompose.olean": "88952adfb2840c605c03b9a545b34513020c352d7ceaf89030cd5372b1202559"
+    },
+    "recipe": "c701f2621c04d25e9d337429fefa0876e368f389ed00b5c1b992990b3ada1c96",
+    "decls": [
+      "RectangularH3.LowDeficit.BAND.pair00subtotal10"
+    ],
+    "position": "BAND:first:opaque-chunk:BandPair00Subtotal10",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "BandPair00Subtotal10.olean",
+      "BandPair00Subtotal10.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.622
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.433
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "BandPair00Subtotal10"
+    ],
+    "exit": 0,
+    "seconds": 3.539
+  },
+  "sha256": {
+    "AxiomAudit.lean": "a075e7e536eddba2a47e7a12f6f0188344b4fd221c19e4fe37440f349e37c557",
+    "BandPair00Subtotal10.lean": "e616cf7607acfd12a2e7e553f4069c727359013b544eb54feb36d7dfbb41b654",
+    "BandPair00Subtotal10.olean": "0abaf7c72ac4d8756235cd60cd25312d249d16f34172879bd7d6a87eeb4629a0",
+    "axioms.log": "45b274357c2c052a685e7a44ae63548e58027e675ac5c28b135805c166189b67",
+    "inputs/BandPairKernelCompose.olean": "88952adfb2840c605c03b9a545b34513020c352d7ceaf89030cd5372b1202559",
+    "kernel.log": "887e4b07d46fa8856b844a54d4e2aba3e00781c535b854011321025ad1abb5a2",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "c701f2621c04d25e9d337429fefa0876e368f389ed00b5c1b992990b3ada1c96",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

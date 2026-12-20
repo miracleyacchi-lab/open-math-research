@@ -1,0 +1,39 @@
+ElevenNonself13PhysicalMatrix.lean:36:89: error: unsolved goals
+j : Fin 5
+u : Fin 8
+⊢ ↑(↑(e13SeedState 1 (9 * ↑j + ↑u + 1)) % 1009) = ↑(e13SeedState 1 (9 * ↑j + ↑u + 1))
+ElevenNonself13PhysicalMatrix.lean:39:74: error: unsolved goals
+j : Fin 5
+⊢ ↑(↑(e13SeedState 1 (9 * (↑j + 1))) % 1009) = ↑(e13SeedState 1 (9 * (↑j + 1)))
+ElevenNonself13PhysicalMatrix.lean:42:89: error: unsolved goals
+j : Fin 5
+u : Fin 8
+⊢ ↑(↑(e13SeedState 2001 (9 * ↑j + ↑u + 1)) % 1009) * ↑(↑(e13SeedState 2001 (9 * (↑j + 1))) % 1009) =
+    ↑(e13SeedState 2001 (9 * ↑j + ↑u + 1)) * ↑(e13SeedState 2001 (9 * (↑j + 1)))
+ElevenNonself13PhysicalMatrix.lean:53:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  ∑ x, e13X x ⟨6 + ↑i, ⋯⟩ * e13Y x * v (x, u) = 0
+but is expected to have type
+  (e13L * fun j u => v (j, u)) i u = 0
+ElevenNonself13PhysicalMatrix.lean:59:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (ZMod 1009) (∑ x, e13D i x * v (j, x)) 0
+but is expected to have type
+  @Eq (ZMod 1009) (∑ j_1, e13D i j_1 * (fun j u => v (j, u))ᵀ j_1 j) 0
+ElevenNonself13PhysicalMatrix.lean:77:39: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+ElevenNonself13PhysicalMatrix.lean:77:2: error: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'RectangularH3.ElevenCore.eleven_nonself_1_3_actual_complex' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
