@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneCommonFirstPivot",
+    "source": "6cf3fc262fb718d70fc25a88d07e9d66dc442efade5d19c4b0be79fa8df86693",
+    "inputs": {
+      "SixOnePivotChart140.olean": "44d45ee77ed0ed5deed7f20015a599365691d7ff05453e903261299f9c7df7f5"
+    },
+    "recipe": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.commonFirst_line_scalars",
+      "RectangularH3.FirstAxes.SixOne.commonFirst_deleted_surj",
+      "RectangularH3.FirstAxes.SixOne.commonFirst_deleted_kernel",
+      "RectangularH3.FirstAxes.SixOne.commonFirst_deleted_nonzero"
+    ],
+    "position": "FIRSTAXES:Physical:SixOneCommonFirstPivot",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneCommonFirstPivot.olean",
+      "SixOneCommonFirstPivot.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.476
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.631
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneCommonFirstPivot"
+    ],
+    "exit": 0,
+    "seconds": 2.373
+  },
+  "sha256": {
+    "AxiomAudit.lean": "65a4ec290fdbb71bb7a5d78d25a8fb6b93e8dcc668842e8bbd5434e7355b3d50",
+    "SixOneCommonFirstPivot.lean": "6cf3fc262fb718d70fc25a88d07e9d66dc442efade5d19c4b0be79fa8df86693",
+    "SixOneCommonFirstPivot.olean": "325800e7feaeab6e964a9d57f1801c3c513e9a562d30c21e13b56c33a86d6dc5",
+    "axioms.log": "d125d6cbf37bc32436fc5d179bdd4e946f41def914ef26bc6251d7ed7951d3c5",
+    "inputs/SixOnePivotChart140.olean": "44d45ee77ed0ed5deed7f20015a599365691d7ff05453e903261299f9c7df7f5",
+    "kernel.log": "d3d6b7f21fde38f08cde01f7982fe00a4c85274034ce3b3047343ed0102fba39",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
