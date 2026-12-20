@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialAfterThirdArchiveOutsideNext",
+    "source": "5dad1e971a1b4d68abee02101fba1c0fa9437318b87c7041ae8e699742ec15a4",
+    "inputs": {
+      "OfficialAfterThirdAllFour.olean": "c8ff9efbc50c4d450c425fb1e1e6b3c8e9043aef86b28ad2e62dc6e5cfe37bd5",
+      "ThirdArchiveOutsideActualNext.olean": "bbecf2663c331a1b948f4c3973b5444b3eb7984c82403454695be5dcfb456334"
+    },
+    "recipe": "7c65cd66a118e7c0a1eb45bc446fb8abe6faa9149fc456718cbd6fccc03d8bf3",
+    "decls": [
+      "RectangularH3.Backwards107.thirdArchiveOutsideHit_valid_next",
+      "RectangularH3.Backwards107.official_after_third_archive_outside_ends_next"
+    ],
+    "position": "ThirdGap:archive-outside-removed-official",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialAfterThirdArchiveOutsideNext.olean",
+      "OfficialAfterThirdArchiveOutsideNext.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.975
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.575
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialAfterThirdArchiveOutsideNext"
+    ],
+    "exit": 0,
+    "seconds": 3.188
+  },
+  "sha256": {
+    "AxiomAudit.lean": "59db5bbe6c37708bee64f7b4ad6611c22fb43ac7ea9e48d7ab7d8c6b29f42a55",
+    "OfficialAfterThirdArchiveOutsideNext.lean": "5dad1e971a1b4d68abee02101fba1c0fa9437318b87c7041ae8e699742ec15a4",
+    "OfficialAfterThirdArchiveOutsideNext.olean": "da6c8cefddd8c19c6d55078ee9d13ceaebd3f7c4197663eb09fa8686b8df225f",
+    "axioms.log": "d5d79470f544ad5a70602629e905be0ed53eed345e5f9a92cff83eb7aca84c15",
+    "inputs/OfficialAfterThirdAllFour.olean": "c8ff9efbc50c4d450c425fb1e1e6b3c8e9043aef86b28ad2e62dc6e5cfe37bd5",
+    "inputs/ThirdArchiveOutsideActualNext.olean": "bbecf2663c331a1b948f4c3973b5444b3eb7984c82403454695be5dcfb456334",
+    "kernel.log": "31caa8b55ad6ed255c315e5926789d2579c3de4ac4ef76545cb6832ab91bb0fb",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "7c65cd66a118e7c0a1eb45bc446fb8abe6faa9149fc456718cbd6fccc03d8bf3",
+    "strict.log": "d5d79470f544ad5a70602629e905be0ed53eed345e5f9a92cff83eb7aca84c15"
+  }
+}

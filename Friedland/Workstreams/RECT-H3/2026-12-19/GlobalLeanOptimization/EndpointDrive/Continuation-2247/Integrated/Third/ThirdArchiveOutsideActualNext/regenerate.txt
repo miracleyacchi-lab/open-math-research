@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+B=$1; W=$B/h3-sixone-eta-overlay; R=$B/h3-durable-restart; T=$B/h3-third-legacy-exact
+export LEAN_PATH="$T/wide-analytic-obj:$T/archive-binary-obj:$W/obj:$B/h3-band-rehydrate/obj:$T/obj:$B/h3-third-geometry-rehydrate/obj:$R/obj:$B/h3-recovery-publish/ThirdGap:$B/h3-g29-rehydrate/obj:${LEAN_PATH:-}"
+m=ThirdArchiveOutsideActualNext
+lake env python3 "$R/replay_unit.py" --project "$PWD" --source "$W/src/$m.lean" --objects "$W/obj" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$W/replay-third-archive-outside-actual-next.sh" --position ThirdGap:archive-outside-all --decl RectangularH3.Backwards107.third_archive_outside_actual_next --input "$W/obj/ThirdArchiveOutsideBoundsNext.olean" --input "$W/obj/ThirdFourAllAxisActualNext.olean" --input "$W/obj/ArchiveSixEightGapThreeRoutes104PrefixNext.olean" --input "$W/obj/ArchiveFiveSmallThirdRoutes106PrefixNext.olean"

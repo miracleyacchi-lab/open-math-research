@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialAfterArchiveWingConstructiveNext",
+    "source": "40fed256461930e1ca6ab424fbe69c1d804cdc6997bbebda48167cbe045e6e2b",
+    "inputs": {
+      "OfficialAfterThirdArchiveOutsideNext.olean": "da6c8cefddd8c19c6d55078ee9d13ceaebd3f7c4197663eb09fa8686b8df225f",
+      "ArchiveWingConstructiveNext.olean": "60a364df0ca288fd7fd4637ce1ef6ae1d845dd2711003234e38f4c6f1559a794"
+    },
+    "recipe": "66d84fe66712c2260bf8ccc2e35de16921303ad77fdff0d2e21a1aac17a2ceee",
+    "decls": [
+      "RectangularH3.Backwards107.archiveWingConstructiveHit_valid_next",
+      "RectangularH3.Backwards107.official_after_archive_wing_constructive_ends_next"
+    ],
+    "position": "Archive:remove-actual-wing-constructions-official",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialAfterArchiveWingConstructiveNext.olean",
+      "OfficialAfterArchiveWingConstructiveNext.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.683
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.322
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialAfterArchiveWingConstructiveNext"
+    ],
+    "exit": 0,
+    "seconds": 3.225
+  },
+  "sha256": {
+    "AxiomAudit.lean": "a822edb0ea3733eb3b1a66732861b85490b059da080fc536e779c5f1032012ae",
+    "OfficialAfterArchiveWingConstructiveNext.lean": "40fed256461930e1ca6ab424fbe69c1d804cdc6997bbebda48167cbe045e6e2b",
+    "OfficialAfterArchiveWingConstructiveNext.olean": "5fa4d84f22ee8b8653daf7bf64bb9c56b9da6d6cda6177942671f3e256d4e64a",
+    "axioms.log": "2c4f6ad45f02619fc05b713886d58a7e7a7cab1adf1e9f590c32e22a81f1d698",
+    "inputs/ArchiveWingConstructiveNext.olean": "60a364df0ca288fd7fd4637ce1ef6ae1d845dd2711003234e38f4c6f1559a794",
+    "inputs/OfficialAfterThirdArchiveOutsideNext.olean": "da6c8cefddd8c19c6d55078ee9d13ceaebd3f7c4197663eb09fa8686b8df225f",
+    "kernel.log": "749eb952c77f045768e7308b9b230f985974c9072698a1b639db759bd4cea182",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "66d84fe66712c2260bf8ccc2e35de16921303ad77fdff0d2e21a1aac17a2ceee",
+    "strict.log": "2c4f6ad45f02619fc05b713886d58a7e7a7cab1adf1e9f590c32e22a81f1d698"
+  }
+}
