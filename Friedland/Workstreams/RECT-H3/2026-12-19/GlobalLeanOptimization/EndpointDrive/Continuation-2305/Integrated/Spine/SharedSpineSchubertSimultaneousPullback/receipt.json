@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineSchubertSimultaneousPullback",
+    "source": "9487e61a911be1232d7d6897ae2c71a93e6715e68dc4547e5b9d51f0a6f6f873",
+    "inputs": {
+      "replay-actual-pullback.sh": "fc8ff6dc37f3580883fe80d80abb362fbb1b7461f5530ff73999ec211ed63cfb",
+      "SharedSpineSchubertRawPairPivot.olean": "3b56a89895694182ea20d7afb6eb49672af3fffe7a103aaf5c96de6a3ba2d822"
+    },
+    "recipe": "fc8ff6dc37f3580883fe80d80abb362fbb1b7461f5530ff73999ec211ed63cfb",
+    "decls": [
+      "RectangularH3.SharedSpine.simultaneous_actual_normal_schubert_pullback"
+    ],
+    "position": "SharedSpine:actual-raw-normal-polynomial-frame",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineSchubertSimultaneousPullback.olean",
+      "SharedSpineSchubertSimultaneousPullback.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.376
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.724
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineSchubertSimultaneousPullback"
+    ],
+    "exit": 0,
+    "seconds": 2.422
+  },
+  "sha256": {
+    "AxiomAudit.lean": "f44da8809abce9707b071ff33570bfec2338fd0d47e3832a7373561f9b3cc87b",
+    "SharedSpineSchubertSimultaneousPullback.lean": "9487e61a911be1232d7d6897ae2c71a93e6715e68dc4547e5b9d51f0a6f6f873",
+    "SharedSpineSchubertSimultaneousPullback.olean": "c9ecd7b17d06c3ef0068598024d0ef6a880d3578d52c507d39e0b731f948abea",
+    "axioms.log": "44205de9579e5e040862e1aa6fdec22166a15001a8b8397de8cda4bfd08da404",
+    "inputs/SharedSpineSchubertRawPairPivot.olean": "3b56a89895694182ea20d7afb6eb49672af3fffe7a103aaf5c96de6a3ba2d822",
+    "inputs/replay-actual-pullback.sh": "fc8ff6dc37f3580883fe80d80abb362fbb1b7461f5530ff73999ec211ed63cfb",
+    "kernel.log": "2e60034df9f846b70fc96215af4f199f16d84c2714c1c80a0165dcdf1e064266",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "fc8ff6dc37f3580883fe80d80abb362fbb1b7461f5530ff73999ec211ed63cfb",
+    "strict.log": "44205de9579e5e040862e1aa6fdec22166a15001a8b8397de8cda4bfd08da404"
+  }
+}
