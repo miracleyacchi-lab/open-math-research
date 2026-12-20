@@ -1,0 +1,64 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneActualPacketSlope",
+    "source": "38d998ca3c0252ab550e13687d6a57896fde21ad27fc8b1be538c9e36d10124f",
+    "inputs": {},
+    "recipe": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.actualPacketSlopeGuards",
+      "RectangularH3.FirstAxes.SixOne.finitePacketIndices",
+      "RectangularH3.FirstAxes.SixOne.actualPacketVelocity_off",
+      "RectangularH3.FirstAxes.SixOne.actualPacketVelocity_on"
+    ],
+    "position": "FIRSTAXES:Physical:SixOneActualPacketSlope",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneActualPacketSlope.olean",
+      "SixOneActualPacketSlope.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.871
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.621
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneActualPacketSlope"
+    ],
+    "exit": 0,
+    "seconds": 2.727
+  },
+  "sha256": {
+    "AxiomAudit.lean": "d58fbc317e424090c75fc60cd76f11be700c95bfd55eaa45de289031c6bc6c65",
+    "SixOneActualPacketSlope.lean": "38d998ca3c0252ab550e13687d6a57896fde21ad27fc8b1be538c9e36d10124f",
+    "SixOneActualPacketSlope.olean": "d38ac32335232e6ee075f6a143c9bb08f1ee3659870bf66bcac05d2ceab4e875",
+    "axioms.log": "f76f6674c4508cee07a73f377b1fe75f218a478fbc30d872ff815b11620fe82b",
+    "kernel.log": "66f1ed72b453f6c327ca9a7c491498278a014771ed6feffcac7574a9d6f082fe",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "4e0d7be131de3ace03841f4593b5c8e4e9d11f86ef4615fb25ec33049e0a4763",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

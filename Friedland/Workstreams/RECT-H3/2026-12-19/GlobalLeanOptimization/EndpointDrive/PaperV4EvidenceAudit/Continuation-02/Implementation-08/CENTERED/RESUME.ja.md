@@ -1,0 +1,1 @@
+(41,43),(41,58),(41,77),(42,55) のpaired幅定理が strict・独立K合格。partを番号順に連結し ARCHIVE-SHA256.txt で照合。全CENTEREDの合格を意味しない。
