@@ -1,0 +1,68 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "ThirdOfficialAfterMatchingPencil",
+    "source": "634eaace2aaad0a84568f8f3adef2fffbd368be6e2e11131b0e9c5881e76079b",
+    "inputs": {
+      "ThirdOfficialAfterRestored387Matching.olean": "b7f4f3741dbdec667761fe9e044f15f0a72624f3fc9146489cc2a25683790b70",
+      "PencilWideGate.olean": "2535aac77cba0c0a0289dfa0a964dbdff0a01263f8a8b7f406370b07cc12bf67"
+    },
+    "recipe": "3d01edc26e43f458f717aa295e1408eed3ff9bfadc9bd50a21b05b541842e91d",
+    "decls": [
+      "RectangularH3.Backwards107.official_after_387_matching_pencil_ends_next",
+      "RectangularH3.Backwards107.third_pencil_24_89_actual_next",
+      "RectangularH3.Backwards107.remaining_third_matching_D_next"
+    ],
+    "position": "ThirdGap:official-H3-Ends-exclude-pencil",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "ThirdOfficialAfterMatchingPencil.olean",
+      "ThirdOfficialAfterMatchingPencil.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.886
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.479
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "ThirdOfficialAfterMatchingPencil"
+    ],
+    "exit": 0,
+    "seconds": 3.38
+  },
+  "sha256": {
+    "AxiomAudit.lean": "67c8ac6ba3b1a84b07156666082a922088ff67c09cc227e5aac513bb631e624c",
+    "ThirdOfficialAfterMatchingPencil.lean": "634eaace2aaad0a84568f8f3adef2fffbd368be6e2e11131b0e9c5881e76079b",
+    "ThirdOfficialAfterMatchingPencil.olean": "3d548f7f850b3d0904b7aedc29140a86d783903593ba72f5076c8012deeafcee",
+    "axioms.log": "76fddacd10972697efb24b340d2f616beb20dbbb058c6afc58fe4e8b8d1126dd",
+    "inputs/PencilWideGate.olean": "2535aac77cba0c0a0289dfa0a964dbdff0a01263f8a8b7f406370b07cc12bf67",
+    "inputs/ThirdOfficialAfterRestored387Matching.olean": "b7f4f3741dbdec667761fe9e044f15f0a72624f3fc9146489cc2a25683790b70",
+    "kernel.log": "722ef37d28b468ddb39e6ad45bca8faa3a7105126dca1ac271f3739a8389d54b",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "3d01edc26e43f458f717aa295e1408eed3ff9bfadc9bd50a21b05b541842e91d",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

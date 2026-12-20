@@ -1,0 +1,4 @@
+import ThirdOfficialAfterMatchingPencil
+#print axioms RectangularH3.Backwards107.official_after_387_matching_pencil_ends_next
+#print axioms RectangularH3.Backwards107.third_pencil_24_89_actual_next
+#print axioms RectangularH3.Backwards107.remaining_third_matching_D_next
