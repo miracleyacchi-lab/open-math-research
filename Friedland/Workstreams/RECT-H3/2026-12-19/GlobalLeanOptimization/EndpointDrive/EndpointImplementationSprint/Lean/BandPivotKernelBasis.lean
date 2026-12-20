@@ -29,7 +29,7 @@ noncomputable def basis_of_pivot_free
     symm
     apply hp
     rw [← hfact, piv.map_zero]
-    exact x.property
+    exact LinearMap.mem_ker.mp x.property
   map_add' f g := by
     apply Subtype.ext
     change split.symm (0, f+g) = split.symm (0, f) + split.symm (0, g)

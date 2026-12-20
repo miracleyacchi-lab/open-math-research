@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Prod
+import Mathlib.Algebra.Module.Submodule.Lattice
 
 namespace RectangularH3.LowDeficit.BAND
 
@@ -12,7 +13,7 @@ noncomputable def transportKernel
     (e : V ≃ₗ[K] X) (A : X →ₗ[K] Y) :
     LinearMap.ker (A.comp e.toLinearMap) ≃ₗ[K] LinearMap.ker A where
   toFun x := ⟨e x.val, x.property⟩
-  invFun x := ⟨e.symm x.val, by change A (e (e.symm x.val)) = 0; simpa only [e.apply_symm_apply] using x.property⟩
+  invFun x := ⟨e.symm x.val, by change A (e (e.symm x.val)) = 0; simpa only [e.apply_symm_apply] using (LinearMap.mem_ker.mp x.property)⟩
   left_inv x := Subtype.ext (e.symm_apply_apply x.val)
   right_inv x := Subtype.ext (e.apply_symm_apply x.val)
   map_add' x y := Subtype.ext (e.map_add x.val y.val)
@@ -43,7 +44,8 @@ theorem terminal_injective
   have h : e.symm ⟨x, hx⟩ = e.symm (0 : LinearMap.ker A) :=
     Subsingleton.elim _ _
   have h' := e.symm.injective h
-  exact Submodule.mem_bot.mpr (congrArg Subtype.val h')
+  rw [Submodule.mem_bot]
+  exact congrArg Subtype.val h'
 
 end RectangularH3.LowDeficit.BAND
 

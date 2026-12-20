@@ -8,14 +8,14 @@ lake env bash -c '
 set -euo pipefail
 a=/tmp/centered-next; r=$1
 export LEAN_PATH="$a/obj:$a/cache-union:/tmp/centered-overlap-readonly.X1e8L2:/tmp/h3-conn/obj:/tmp/h3-wide-bestevidence:/tmp/h3-mid-evidence/obj:/tmp/h3-next/obj:$r/obj:$LEAN_PATH"
-for m in $(printf "CenteredPaired%sSelection " 191 $(seq 193 199) $(seq 228 235) $(seq 237 248)) CenteredPaired26Width103All; do
- if [ -f "$a/obj/$m.olean" ] && grep -qs "exit=0$" "$a/log/$m.strict" && grep -qs "exit=0$" "$a/log/$m.kernel"; then
+for m in CenteredPaired26_103_191Selection $(printf "CenteredPaired%sSelection " $(seq 193 199) $(seq 228 235) $(seq 237 248)) CenteredPaired26Width103All; do
+ if [ -f "$a/obj/$m.olean" ] && grep -qs "exit=0$" "$a/log/$m.strict" && grep -qs "exit=0$" "$a/log/$m.kernel" && [ "$a/log/$m.kernel" -nt "$a/src/$m.lean" ]; then
    continue
  fi
  (
    flock -w 220 9
    awk "/^MemAvailable:/ {exit \$2<4450000?1:0}" /proc/meminfo
-   if ! [ -f "$a/obj/$m.olean" ] || ! grep -qs "exit=0$" "$a/log/$m.strict"; then
+   if ! [ -f "$a/obj/$m.olean" ] || ! grep -qs "exit=0$" "$a/log/$m.strict" || [ "$a/src/$m.lean" -nt "$a/log/$m.strict" ]; then
      python "$r/run_timed233.py" "$a/log/$m.strict" timeout 55 lean -j1 -M3350 -DwarningAsError=true -R "$a/src" -o "$a/obj/$m.olean" "$a/src/$m.lean" >"$a/log/$m.strict.log" 2>&1 || { cat "$a/log/$m.strict.log"; exit 1; }
      ! grep -E "sorryAx|Lean.ofReduceBool" "$a/log/$m.strict.log"
    fi
