@@ -1,0 +1,80 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "ThirdGridFirst8Actual",
+    "source": "a144c9245596f8683109b2d711ab69fbc3e5351ece278dc4c953d0d030b69f3f",
+    "inputs": {
+      "ThirdAllocA17B0.lean": "5892b7d9766d5fb2dae6c77b5f64f518ebfe977e2252bc653b4b3c1adea3577b",
+      "ThirdAllocA17B0.olean": "32163f95647a2643aa754052758986f5aac4ce3a24bb97f54dff63496e7c3eea",
+      "ThirdAllocationPacketDispatchNext.lean": "a1c2acb2a3db30d90db566ef18068a0eb79c455ca33c48ae093955e2d1d65e4d",
+      "ThirdAllocationPacketDispatchNext.olean": "007f430831e84ec0de1405bcaee6d2911bc0e2f4eeecd18295b59770a84023b5",
+      "GEOMETRY-SHA256.tsv": "407fae1a329502fdb4c4aa10d18069438a46d010a7ce3aa56baf3a6bae5ba779"
+    },
+    "recipe": "c65650dc53f1d3ebf383c7d8f76d06f1a2249d5ac1d0c2981f4142bf3d9ebabe",
+    "decls": [
+      "RectangularH3.EarlyTransport46.third_actual_17_78_85",
+      "RectangularH3.EarlyTransport46.grid_gap3_17_78_archived",
+      "RectangularH3.EarlyTransport46.grid_gap3_17_79_archived",
+      "RectangularH3.EarlyTransport46.grid_gap3_17_80_archived",
+      "RectangularH3.EarlyTransport46.grid_gap3_17_81_archived",
+      "RectangularH3.EarlyTransport46.grid_gap3_17_82_archived",
+      "RectangularH3.EarlyTransport46.grid_gap3_17_83_archived",
+      "RectangularH3.EarlyTransport46.grid_gap3_17_84_archived",
+      "RectangularH3.EarlyTransport46.grid_gap3_17_85_archived"
+    ],
+    "position": "THIRD:17:78-85:actual-GridSpan",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "ThirdGridFirst8Actual.olean",
+      "ThirdGridFirst8Actual.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.955
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.83
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "ThirdGridFirst8Actual"
+    ],
+    "exit": 0,
+    "seconds": 3.479
+  },
+  "sha256": {
+    "AxiomAudit.lean": "ab5621a06f7c69c4d3d9eed935b8f0debb70aab039aef86d521ea5454f1f0e90",
+    "ThirdGridFirst8Actual.lean": "a144c9245596f8683109b2d711ab69fbc3e5351ece278dc4c953d0d030b69f3f",
+    "ThirdGridFirst8Actual.olean": "57599ca404ec47235caa47745465c3a6da4bcfb3e1eb9410d735549a6885decb",
+    "axioms.log": "62021a7e269e1eb66f7fc98c6d5c80faae3c22c598f903ee1dbf89e4146972fa",
+    "inputs/GEOMETRY-SHA256.tsv": "407fae1a329502fdb4c4aa10d18069438a46d010a7ce3aa56baf3a6bae5ba779",
+    "inputs/ThirdAllocA17B0.lean": "5892b7d9766d5fb2dae6c77b5f64f518ebfe977e2252bc653b4b3c1adea3577b",
+    "inputs/ThirdAllocA17B0.olean": "32163f95647a2643aa754052758986f5aac4ce3a24bb97f54dff63496e7c3eea",
+    "inputs/ThirdAllocationPacketDispatchNext.lean": "a1c2acb2a3db30d90db566ef18068a0eb79c455ca33c48ae093955e2d1d65e4d",
+    "inputs/ThirdAllocationPacketDispatchNext.olean": "007f430831e84ec0de1405bcaee6d2911bc0e2f4eeecd18295b59770a84023b5",
+    "kernel.log": "6e2d2a2bebdd861131bc5846aaef438b95b36d2a9ed39c9a388e153d2bf6d6d2",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "c65650dc53f1d3ebf383c7d8f76d06f1a2249d5ac1d0c2981f4142bf3d9ebabe",
+    "strict.log": "570b0b91061a1bc0e40bd9b843ead7780317814a52fc91bcbc32f4dafef4ba1d"
+  }
+}
