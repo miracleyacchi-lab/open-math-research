@@ -1,0 +1,1 @@
+49232 and 66698 guarded strict exit 0, standard axioms (strict stdin of exact bodies against original normal/raw parameter imports). Preserve actual p rank by a polynomial minor in same multivariate raw ring. Append free coefficients of one chosen fixed original normal frame as Sum.inr variables; original raw variables are unchanged Sum.inl, exact evaluation.

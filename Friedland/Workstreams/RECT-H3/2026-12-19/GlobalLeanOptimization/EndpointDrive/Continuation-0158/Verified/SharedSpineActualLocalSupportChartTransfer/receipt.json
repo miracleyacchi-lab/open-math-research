@@ -1,0 +1,61 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineActualLocalSupportChartTransfer",
+    "source": "98c55d6369becfeb1b59b1b4b3a6f0c3af4e1281aafe557588b30b232d25e98c",
+    "inputs": {},
+    "recipe": "56542abe64636d8817ddf92f6de4c46e5a1175db1388cdd075a7d13f4099a7ad",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_local_support_witness_transfer_between_normal_charts"
+    ],
+    "position": "SharedSpine:actual-native:fixed-P",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineActualLocalSupportChartTransfer.olean",
+      "SharedSpineActualLocalSupportChartTransfer.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.073
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.468
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineActualLocalSupportChartTransfer"
+    ],
+    "exit": 0,
+    "seconds": 2.378
+  },
+  "sha256": {
+    "AxiomAudit.lean": "3123e89efca25687620d31afa4f2e7af05e6a55e79e3d70da907db797ba7fa18",
+    "SharedSpineActualLocalSupportChartTransfer.lean": "98c55d6369becfeb1b59b1b4b3a6f0c3af4e1281aafe557588b30b232d25e98c",
+    "SharedSpineActualLocalSupportChartTransfer.olean": "c4cdd4c295074f396e33ab8a4de0aaf24fdbdf2af6541291cbc530ad5c71adf2",
+    "axioms.log": "43f0b054b292c8fb12a7d07156786916540a911dfc6f9136bd4befddbfc236c2",
+    "kernel.log": "4c8aa57f441ca24617cc6c9c442f8c10fb648c8d501383a183e10f4414153869",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "56542abe64636d8817ddf92f6de4c46e5a1175db1388cdd075a7d13f4099a7ad",
+    "strict.log": "43f0b054b292c8fb12a7d07156786916540a911dfc6f9136bd4befddbfc236c2"
+  }
+}

@@ -1,0 +1,1 @@
+67932 guarded strict raw exit 0; standard axioms. The rank w of the literal matrix supplies an actual labelled w×w nonzero minor plus the exact original-label sum equivalences for the fixed-pivot kernels. No dense basis changes or additional witnesses requested.
