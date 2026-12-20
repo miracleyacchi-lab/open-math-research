@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "CorrectedNormalized",
+    "source": "afefc07cef16c5418cfd3de45874e48f60ea2a84c2899446535cd95049bfc0ba",
+    "inputs": {},
+    "recipe": "48a4216f86d8ef5974f3da9cc316149770a1039486046778f74270530bfe3d4e",
+    "decls": [
+      "RectangularH3.LowDeficit.higher_finite_normalized_denominator_mono",
+      "RectangularH3.LowDeficit.higher_c1_normalize",
+      "RectangularH3.LowDeficit.higher_scalar_terms_normalize",
+      "RectangularH3.LowDeficit.higher_common_norm",
+      "RectangularH3.LowDeficit.higher_small_norm",
+      "RectangularH3.LowDeficit.higher_big_norm",
+      "RectangularH3.LowDeficit.higher_condition_three_norm"
+    ],
+    "position": "HIGHER:corrected-original-E-Q-and-integer-denominator",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "CorrectedNormalized.olean",
+      "CorrectedNormalized.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.386
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.268
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "CorrectedNormalized"
+    ],
+    "exit": 0,
+    "seconds": 2.475
+  },
+  "sha256": {
+    "AxiomAudit.lean": "1b624afed6879e3a886f74afb151b94a735bfe6d59bf24b98cbbf81248032af9",
+    "CorrectedNormalized.lean": "afefc07cef16c5418cfd3de45874e48f60ea2a84c2899446535cd95049bfc0ba",
+    "CorrectedNormalized.olean": "a5e53433f9823ebcd45f1c66240d12a01f2198455aa1187c893e86ec2d302fbb",
+    "axioms.log": "b0a5f880353cb7e05ceb3cc319798e96bbc93e944dc65c6dc9747ea5da1850bb",
+    "kernel.log": "f8847fafd7ecaf19a9a3b4f09b0a60bb99534654f837da8db2fb08c0393c8042",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "48a4216f86d8ef5974f3da9cc316149770a1039486046778f74270530bfe3d4e",
+    "strict.log": "b0a5f880353cb7e05ceb3cc319798e96bbc93e944dc65c6dc9747ea5da1850bb"
+  }
+}
