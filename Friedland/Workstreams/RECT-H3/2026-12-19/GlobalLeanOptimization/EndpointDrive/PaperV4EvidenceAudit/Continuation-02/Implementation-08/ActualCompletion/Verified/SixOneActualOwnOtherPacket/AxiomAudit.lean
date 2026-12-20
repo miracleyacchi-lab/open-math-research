@@ -1,0 +1,4 @@
+import SixOneActualOwnOtherPacket
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1Packet_disjoint
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1B_packet_A_exterior
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1A_packet_B_exterior
