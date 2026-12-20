@@ -5,19 +5,19 @@ namespace RectangularH3.SecondCarryChain
 variable {K U V W X : Type*} [Field K]
 variable [AddCommGroup U] [Module K U]
 variable [AddCommGroup V] [Module K V]
-variable [AddCommGroup W] [Module K W]
 variable [AddCommGroup X] [Module K X]
 
 /-- The next stage is computed on actual old solutions and newly introduced variables.
 Injectivity of the old readout on the old solution subspace, not on its ambient space,
 is enough for the combined readout to preserve all solutions. -/
-omit [AddCommGroup W] [Module K W] in
 theorem stage_readout_injective
     (S : Submodule K U) (R : S →ₗ[K] V) (hR : Function.Injective R) :
     Function.Injective (fun uv : S × W => (R uv.1, uv.2)) := by
   intro x y h
   have hs : x.2 = y.2 := congrArg (fun p : V × W => p.2) h
   exact Prod.ext (hR (congrArg (fun p : V × W => p.1) h)) hs
+
+variable [AddCommGroup W] [Module K W]
 
 /-- In a nonterminal SECOND step, independence of the trailing part of an exact
 kernel basis makes its readout faithful. The trailing matrix is the readout
