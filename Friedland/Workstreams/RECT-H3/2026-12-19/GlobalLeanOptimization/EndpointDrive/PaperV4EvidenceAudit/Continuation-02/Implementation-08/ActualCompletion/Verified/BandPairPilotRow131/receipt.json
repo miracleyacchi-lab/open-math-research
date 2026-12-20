@@ -1,0 +1,68 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "BandPairPilotRow131",
+    "source": "35dd45d09c0a2504369b958dbb505e919398fca400a0cc2c75aaadb19df53eb7",
+    "inputs": {
+      "ROWS-SHA256.tsv": "a3f9059c57509e1105e22c81b76322cd24d6646ee92ada75e73965070aac55c1",
+      "BandActualFront.lean": "30443506de1f4dd61c168fee8b19e8910ce9b90d2a870068efa9675ccad6d764",
+      "BandActualFront.olean": "6592e9cc41fa6dc453f058f9e69a4e2076fc479a788d28383c1ed0df2e4c72fd"
+    },
+    "recipe": "6afacfb34818a21da0fa840147589d0011123150e0cefff71c90041b4123df77",
+    "decls": [
+      "RectangularH3.LowDeficit.BAND.literal_pair_pilot_row131"
+    ],
+    "position": "BAND:13x13x95:literal-pair-row131",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "BandPairPilotRow131.olean",
+      "BandPairPilotRow131.lean"
+    ],
+    "exit": 0,
+    "seconds": 4.081
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.58
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "BandPairPilotRow131"
+    ],
+    "exit": 0,
+    "seconds": 4.449
+  },
+  "sha256": {
+    "AxiomAudit.lean": "a20244dc82689e853d3c2624c629c5110927ceaea759edbb601c2350708cc0c2",
+    "BandPairPilotRow131.lean": "35dd45d09c0a2504369b958dbb505e919398fca400a0cc2c75aaadb19df53eb7",
+    "BandPairPilotRow131.olean": "e5e4341172435ccdb52ee9177af68075e5d1dfb1fb808218b3441b38cf9b792c",
+    "axioms.log": "7f3ba4e5e0e98f2fcfa5b70cfa0ba642cb858f707f3eb15463c836a1ae0edb40",
+    "inputs/BandActualFront.lean": "30443506de1f4dd61c168fee8b19e8910ce9b90d2a870068efa9675ccad6d764",
+    "inputs/BandActualFront.olean": "6592e9cc41fa6dc453f058f9e69a4e2076fc479a788d28383c1ed0df2e4c72fd",
+    "inputs/ROWS-SHA256.tsv": "a3f9059c57509e1105e22c81b76322cd24d6646ee92ada75e73965070aac55c1",
+    "kernel.log": "9bdf2f7d742617558f01fecbbe66cc6d5e4853e6045f968a9dded25d28ff8fce",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "6afacfb34818a21da0fa840147589d0011123150e0cefff71c90041b4123df77",
+    "strict.log": "7f3ba4e5e0e98f2fcfa5b70cfa0ba642cb858f707f3eb15463c836a1ae0edb40"
+  }
+}

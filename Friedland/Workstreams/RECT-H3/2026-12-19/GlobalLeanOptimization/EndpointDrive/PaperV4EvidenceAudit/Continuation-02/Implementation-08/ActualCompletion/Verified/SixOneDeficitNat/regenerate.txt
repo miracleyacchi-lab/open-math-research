@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+B=$1; D=$B/h3-next-physical/FIRSTAXES; R=$B/h3-durable-restart
+for spec in "SixOneDeficitNat actual_deficit_ceil_to_floor" "SixOneLiteralWidthFromDeficit literal_six_one_widths"; do
+  read -r module decl <<< "$spec"
+  python3 "$R/replay_unit.py" --project "$PWD" --source "$D/$module.lean" --objects "$B/h3-band-rehydrate/obj" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$D/replay-native-width.sh" --position "FIRSTAXES:literal-width:$module" --decl "RectangularH3.FirstAxes.SixOne.$decl" > "$D/$module.native.log" 2>&1
+done
