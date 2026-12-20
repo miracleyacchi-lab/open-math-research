@@ -1,0 +1,81 @@
+import CenteredWidthCover
+import CenteredGroupA47B047N04
+import CenteredGroupA47B051N04
+import CenteredGroupA47B055N04
+import CenteredGroupA47B059N04
+import CenteredGroupA47B063N04
+import CenteredGroupA47B067N04
+import CenteredGroupA47B071N04
+import CenteredGroupA47B075N04
+import CenteredGroupA47B079N04
+import CenteredGroupA47B083N04
+import CenteredGroupA47B087N04
+import CenteredGroupA47B091N04
+import CenteredGroupA47B095N04
+import CenteredGroupA47B099N04
+import CenteredGroupA47B103N04
+import CenteredGroupA47B107N04
+import CenteredGroupA47B111N04
+import CenteredGroupA47B115N04
+import CenteredGroupA47B119N04
+import CenteredGroupA47B123N04
+import CenteredGroupA47B127N04
+import CenteredGroupA47B131N04
+import CenteredGroupA47B135N04
+import CenteredGroupA47B139N04
+import CenteredGroupA47B143N04
+import CenteredGroupA47B147N04
+import CenteredGroupA47B151N04
+import CenteredGroupA47B155N04
+import CenteredGroupA47B159N04
+import CenteredGroupA47B163N04
+import CenteredGroupA47B167N04
+import CenteredGroupA47B171N04
+import CenteredGroupA47B175N04
+import CenteredGroupA47B179N04
+import CenteredGroupA47B183N04
+import CenteredPairedWidthBatch05
+
+namespace RectangularH3.Centered.ResidueGridAudit
+def closedRow47 : List (MassBlock 47) := [
+  MassBlock.ofNew group_47_47_4_ok,
+  MassBlock.ofNew group_47_51_4_ok,
+  MassBlock.ofNew group_47_55_4_ok,
+  MassBlock.ofNew group_47_59_4_ok,
+  MassBlock.ofNew group_47_63_4_ok,
+  MassBlock.ofNew group_47_67_4_ok,
+  MassBlock.ofNew group_47_71_4_ok,
+  MassBlock.ofNew group_47_75_4_ok,
+  MassBlock.ofNew group_47_79_4_ok,
+  MassBlock.ofNew group_47_83_4_ok,
+  MassBlock.ofNew group_47_87_4_ok,
+  MassBlock.ofNew group_47_91_4_ok,
+  MassBlock.ofNew group_47_95_4_ok,
+  MassBlock.ofNew group_47_99_4_ok,
+  MassBlock.ofNew group_47_103_4_ok,
+  MassBlock.ofNew group_47_107_4_ok,
+  MassBlock.ofNew group_47_111_4_ok,
+  MassBlock.ofNew group_47_115_4_ok,
+  MassBlock.ofNew group_47_119_4_ok,
+  MassBlock.ofNew group_47_123_4_ok,
+  MassBlock.ofNew group_47_127_4_ok,
+  MassBlock.ofNew group_47_131_4_ok,
+  MassBlock.ofNew group_47_135_4_ok,
+  MassBlock.ofNew group_47_139_4_ok,
+  MassBlock.ofNew group_47_143_4_ok,
+  MassBlock.ofNew group_47_147_4_ok,
+  MassBlock.ofNew group_47_151_4_ok,
+  MassBlock.ofNew group_47_155_4_ok,
+  MassBlock.ofNew group_47_159_4_ok,
+  MassBlock.ofNew group_47_163_4_ok,
+  MassBlock.ofNew group_47_167_4_ok,
+  MassBlock.ofNew group_47_171_4_ok,
+  MassBlock.ofNew group_47_175_4_ok,
+  MassBlock.ofNew group_47_179_4_ok,
+  MassBlock.ofNew group_47_183_4_ok,
+  MassBlock.ofOldWidth ok_47_187]
+theorem closedRow47_check : massRowCovered 47 closedRow47=true := by decide +kernel
+theorem closedWidthMass47 (b : Nat) (hl : 47≤b) (hh : b<4*47) : WidthMass 47 b :=
+  widthMass_of_coveredRow 47 b closedRow47 closedRow47_check hl hh
+#print axioms closedWidthMass47
+end RectangularH3.Centered.ResidueGridAudit
