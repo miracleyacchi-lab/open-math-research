@@ -189,8 +189,16 @@ theorem actual_case3a_grid
       exact hz _ _ _
     have hpz : p = 0 := by
       have hp' : finrank ℂ (LinearMap.range (rawNormal (N v u))) = p := hp
-      rw [hNz] at hp'
-      simpa [rawNormal] using hp'.symm
+      have hzN : rawNormal (0 : RawIndex a b c → ℂ) = 0 := by
+        apply LinearMap.ext
+        intro K
+        apply LinearMap.ext
+        intro W
+        change rawNormal (0 : RawIndex a b c → ℂ) K W = 0
+        rw [rawNormal_apply]
+        simp
+      rw [hNz,hzN,LinearMap.range_zero,finrank_bot] at hp'
+      exact hp'.symm
     apply hn
     apply grid_of_original_normal_ker_bot (x v) (y v) (z v)
     apply le_antisymm _ bot_le
@@ -217,7 +225,10 @@ theorem actual_case3a_grid
       exact Nat.eq_sub_of_add_eq (by simpa only [Nat.add_comm] using hh)
     have hle := Submodule.finrank_mono (inf_le_right :
       S ⊓ (V i₀).dualAnnihilator ≤ (V i₀).dualAnnihilator)
-    simpa only [hInter,hfd] using hle
+    change finrank ℂ (S ⊓ (V i₀).dualAnnihilator : Submodule ℂ (Dual ℂ (Pair a b ⧸ R))) ≤
+      finrank ℂ (V i₀).dualAnnihilator at hle
+    rw [hInter,hfd] at hle
+    exact hle
   have hWL : w ≤ L a b := by
     have hsub := schubert_dual_intersection_dimension (V i₀) S.dualCoannihilator
     have hH := Subspace.finrank_add_finrank_dualCoannihilator_eq S
