@@ -1,0 +1,3 @@
+# Fixed-P continuation: verification scope
+
+Shared Lean guard, Lean 4.33.1, -j1 -M3350 -DwarningAsError=true. Strict stdin raw code 0 and only propext, Classical.choice, Quot.sound for the named results. Session receipts: Spectrum 88851, AdmissibleCenter 64271 (combined with Spectrum; native import wrapper replay pending), FamilyTransport 18800 (combined with PhysicalReference; native import wrapper replay pending), Eigenbasis 77854, NormalizedSection 83876, SectionEvaluation 12394, LiteralDirectness 46615. Independent leanchecker not performed within these worker sessions. None of these files claims an unconditional proof of formula (4) or LOWDEFICIT.
