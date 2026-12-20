@@ -1,0 +1,1 @@
+Guarded combined strict 83340 exit 0, standard axioms. Import original member jet before support restriction. Same original N(t) and third c(t) jet; actual local rank-w pivot and original base membership are separate inputs. No independent checker claimed.
