@@ -1,0 +1,1 @@
+43790 guarded strict combined exit 0, standard axioms. On a nonempty (μ,p) raw stratum with freely fixed shared zero coordinate chart, choose the attained rank maximum of one literal restriction. Original mark-row permutations give the same upper bound at every label. No claim of simultaneous maximal attainment at the Schubert point.
