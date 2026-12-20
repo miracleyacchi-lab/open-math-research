@@ -1,0 +1,2 @@
+import SharedSpineCase3aSchubertFromFixedPMaximum
+#print axioms RectangularH3.SharedSpine.Literal.actual_case3a_schubert_from_fixedP_maximum

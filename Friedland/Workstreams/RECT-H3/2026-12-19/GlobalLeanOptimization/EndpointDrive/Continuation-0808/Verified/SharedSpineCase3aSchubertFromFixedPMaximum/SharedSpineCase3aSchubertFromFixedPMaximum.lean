@@ -22,7 +22,6 @@ theorem actual_case3a_schubert_from_fixedP_maximum
     let f := deficit a b c-L a b
     let d := f+(a-2)
     let k := halfK b d (a-2) f
-    let p := r+(a-1)+(b-1)
     ∀ (bU : Basis I ℂ U)
       (P : Matrix (RawIndex a b c) q (MvPolynomial Z ℂ))
       (G₀ : MvPolynomial Z ℂ) (_hG₀ : G₀ ≠ 0)
@@ -142,18 +141,19 @@ theorem actual_case3a_schubert_from_fixedP_maximum
       change A i *ᵥ u' = n ∘ ec i at hu'
       refine ⟨u' ∘ eF,?_⟩
       rw [hm]
-      simpa only [Function.comp_assoc,Equiv.self_comp_symm,Function.comp_id,
-        hu', Equiv.apply_symm_apply]
+      simp only [Function.comp_assoc,Equiv.self_comp_symm,Function.comp_id,
+        hu']
   · rw [eval_rename] at hQv
-    convert hQv using 1
-    congr 1
-    funext t
-    have hM : C' * A' t.1 =
-        (C.submatrix _root_.id (ec t.1) * A t.1).submatrix eR eF := by
-      symm
-      exact (Matrix.submatrix_mul_equiv (C.submatrix _root_.id (ec t.1)) (A t.1)
-        eR (ec t.1).symm eF).symm.trans (by simp [Matrix.submatrix_submatrix,C',A'])
-    exact congrFun (congrFun hM t.2.1) t.2.2
+    have he : (fun t : Fin k × Fin E × (Fin sN ⊕ Fin Bn) => (C' * A' t.1) t.2.1 t.2.2) =
+        (fun t => (C.submatrix _root_.id (ec t.1) * A t.1) t.2.1 t.2.2) ∘ ei := by
+      funext t
+      have hM : C' * A' t.1 =
+          (C.submatrix _root_.id (ec t.1) * A t.1).submatrix eR eF := by
+        symm
+        exact (Matrix.submatrix_mul_equiv (C.submatrix _root_.id (ec t.1)) (A t.1)
+          eR (ec t.1).symm eF).symm.trans (by simp [Matrix.submatrix_submatrix,C',A'])
+      exact congrFun (congrFun hM t.2.1) t.2.2
+    rwa [he]
 
 #print axioms actual_case3a_schubert_from_fixedP_maximum
 end RectangularH3.SharedSpine.Literal
