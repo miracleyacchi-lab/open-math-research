@@ -1,0 +1,44 @@
+/workspace/scratch/2ad3bf610b58/h3-sixone-eta-overlay/src/ThirdArchiveOutsideBoundsNext.lean:25:15: error: unsolved goals
+a b : ℕ
+h2 : 2 ≤ a + b
+L : ℕ := a + b - 2
+c : ℕ := a + b + 1
+D : ℕ := 2 * (a + b) - 1
+hD : D = L + c
+hd : 0 < D
+h : (L + 7) * D ≤ a * b * L
+hs : L + 7 ≤ a * b
+⊢ a * b * L + (a * b * (a + b) + a * b * 1) = a * b * (L + c)
+/workspace/scratch/2ad3bf610b58/h3-sixone-eta-overlay/src/ThirdArchiveOutsideBoundsNext.lean:32:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  m ≥ 0
+  l ≥ 0
+  l - m ≥ 0
+  k ≥ 0
+  k - l + m ≥ 1
+  j ≥ 0
+  i ≥ 0
+  g ≥ 0
+  g - j + k ≤ 0
+  f ≥ 0
+  f - g ≥ 0
+  e ≥ 0
+  e - i ≤ -7
+  e ≥ 0
+  d ≥ 0
+  d - e ≤ 2
+where
+ d := ↑b
+ e := ↑(a + b - 2)
+ f := ↑(a * b) * ↑L
+ g := ↑(L + 7) * ↑D
+ i := ↑a * ↑b
+ j := ↑(a * b) * ↑D
+ k := ↑(a * b) * ↑c
+ l := ↑D * ↑(a * b)
+ m := ↑D * ↑(L + 7)
+/workspace/scratch/2ad3bf610b58/h3-sixone-eta-overlay/src/ThirdArchiveOutsideBoundsNext.lean:71:48: error: `Int.ofNat_nonneg` has been deprecated: Use `Int.natCast_nonneg` instead
+'RectangularH3.Backwards107.third_archive_outside_five_forms_next' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
