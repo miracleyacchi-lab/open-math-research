@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneActualSourcePacketRate",
+    "source": "783d0a4bfe1257bb3ba266aa1eb722a42574f0d3dd4ec3c1269a4b5cd3dd7828",
+    "inputs": {
+      "SixOneActualD1SourceOnlyRawMatrix.olean": "d0027a6a40a2172809d35c7a3e84d23ad786b399bb4bae325321fbcf4fe6ff16",
+      "SixOneActualPacketSlope.olean": "d38ac32335232e6ee075f6a143c9bb08f1ee3659870bf66bcac05d2ceab4e875"
+    },
+    "recipe": "4c55cc748f8533df12bfa62f5815fd9a584ba91585c5e885b1a9650d79f68841",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.actualSourceRate_off"
+    ],
+    "position": "FIRSTAXES:actual-source-rate",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneActualSourcePacketRate.olean",
+      "SixOneActualSourcePacketRate.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.525
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.324
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneActualSourcePacketRate"
+    ],
+    "exit": 0,
+    "seconds": 2.876
+  },
+  "sha256": {
+    "AxiomAudit.lean": "0cf8ef7c600de71fecc51a9534e0f8a782b1f84966e9343e330b98480e1928dc",
+    "SixOneActualSourcePacketRate.lean": "783d0a4bfe1257bb3ba266aa1eb722a42574f0d3dd4ec3c1269a4b5cd3dd7828",
+    "SixOneActualSourcePacketRate.olean": "88305f3652862be9e96093022b2d459358aab2fe10fc3a8b641054c62a3c8b7c",
+    "axioms.log": "15529b745fccc2347bf40278ad3c1e711877eea7cb2a96e229d81deb36297035",
+    "inputs/SixOneActualD1SourceOnlyRawMatrix.olean": "d0027a6a40a2172809d35c7a3e84d23ad786b399bb4bae325321fbcf4fe6ff16",
+    "inputs/SixOneActualPacketSlope.olean": "d38ac32335232e6ee075f6a143c9bb08f1ee3659870bf66bcac05d2ceab4e875",
+    "kernel.log": "9942ab2d779944254578151f585bc963466bc7d2e2d4c529d4a91fe20a144825",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "4c55cc748f8533df12bfa62f5815fd9a584ba91585c5e885b1a9650d79f68841",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

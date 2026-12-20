@@ -1,0 +1,2 @@
+import SixOneActualBCommonLinear
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1B_common_linear_witness
