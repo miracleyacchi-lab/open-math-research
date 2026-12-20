@@ -1,0 +1,1449 @@
+LOWDEFICIT 内 THIRD / BAND（UTF-8、巨大数値ログなし）
+第三ギャップ c=L+3 とは別。生成規則・元の証明・Lean接続だけを収録。端点表980件とthird.tsvは先に渡した数値パックで別管理する。このテキストからthird.py、quick.cppを取り出し再生できる。選別の正本：third.tsv SHA256 7462636b627642e25ea980349382034ea4e4f50bf059f6e67d27816ba9ff11d6。BAND-980.in 39124d88bc71aa5e6093a5f2f211a8b7333ee9ae3e02cf29609919a955ef9578。BAND-980.log 99bc14e8eb9d0e7be4d2bce4dfeb8b42c08756dc5ae54d61b1ebab019d7682ba。
+
+最初の実端点は (13,13,95;135)、L=24,E=34,f=10, seed=1,lag=0,40窓。全窓の核が載る前に端点証明だと言わない。ExactKernelStep・PivotKernelBasis・BandConormalTransportは両検証済み；RawCoordinatesとLiteralConormalは実装中。現物の X,Y,Z と各窓の厳密な可逆消去を結び、核の包含だけでなく全体を覆うことを検査。既存の標数0への輸送は字面の元の整数接行列を使う。BANDが成立した同じRの最大c以下への射影のみ。638 reduced tailは別の実証人。
+
+=== BEGIN BAND-IMPLEMENTATION.ja.md bytes=4072 sha256=197d25e5185bc06e82271c1da7e49a68cd78ad9cfc4cb138eb5ff75e13f5ef42 ===
+# LOWDEFICIT / THIRD / BAND: 入力・検査・接空間の三層
+
+この作業は THIRD_GAP (c=L+3) とは別。既存紙面と 980 行の seed/lag から再現できるが、seed/lag の登録や C++ の PASS を Lean の rank 証明としては使わない。
+
+## 1. 入力層
+BandEndpointInput と BandEndpointInputs00〜19 に 980 個の入力を原順序で記録した。各49件。原ログSHAを生成時に固定。各モジュールの scope は具体的な整数の整合だけを検査する。980形式の GridSpan や階数について宣言していない。
+
+## 2. 一般検査層（窓ごとの不変量）
+固定の a,b,c,r,E,f。元コード quick.cpp の X,Y の座標（Park–Miller の順序と先頭1）を共通入力に固定する。対の行列・すべての腕は同じ X,Y から作る。初期の放射行列について、正確な核の基底 N を検査する。各スライスの K_i も同じ N と所定のラベルから計算した腕の正確な核でなければならない。
+
+窓 j の開始時、旧解全体 S をパラメータ空間 K^d と線形同型 e で保持し、残っているスライスの読出しだけを保存する。導入済みで退役したスライスの読出しを捨てても d を縮めない。次の新規変数を W とすると、旧解＋新規変数は S×W。実写像 A は「当該行の帯内成分の重み付き和へ腕を適用」。圧縮映像の線形写像は A ∘ (e × id)。各係数を、同じ元の読出しと腕から構成された入力に照合する。圧縮行列の正確な核の基底 B を検査し、BandExactKernelStep.nextSolutions を使うと B の係数空間から ker A への線形同型が得られる。次の読出しは元の読出しをこの同型と合成する。実コードのオフセットが新規列には f(i−hi)+d、旧列には 0 なのもこの直積順序による。次段の d は B の列数であり、読出しの階数ではない。
+
+検査核の具体的な証明書方針：絶対(行,列)添字をもつ pivot の列、行交換、非零 pivot 逆元、行加算係数を順に再現し、各操作前後を実入力から有限体で照合。行操作は可逆なので核を保存。自由列に単位ベクトルを入れて pivot 行を逆順に解くと一意にすべての核ベクトルを得る。従って「核に含まれる」だけでなく「核の全体」かつ独立。圧縮実装が省略した pivot より左の成分は、この証明上は既に零か、後続の方程式からの消去に用いないことを上三角不変量で説明する必要がある。省略をそのまま全行操作と同一視しない。
+
+最終窓ではすべて c 個のスライスを導入済みで、旧方程式を含む核の係数空間が零次元なら BandExactKernelStep.terminal_injective を用いる。途中の予算超過はこの seed での失敗であり、一般の欠損ではない。SECOND の非終端の carry 単射性は別の強い仮定で、BAND 一般には要求しない。
+
+## 3. 実接空間・公式出口
+放射条件により全スライスを N で表し、最初 c ラベルの第三標点を座標基底に取る。先頭 X_i0=Y_i0=1 の放射条件から省いた縮約成分が復元できる。後半の第三標点は同じ窓の λ で決める。全式の零核を元の接行列のフルランクへ戻してから、整数代表上の同じ非零小行列式を特性0に移す。有限体へ還元した N や B を複素核基底へ直接移すのではない。以下の各未入力は省略不可：
+- 980件の全窓と初回放射／スライスの実行列と検査用テープの係数一致
+- pivot の検査、厳密核基底から各次段の読出し一致、および最終零次元
+- 元の接行列との対応と整数持ち上げ
+- 同じ r の小さい c への射影、有限区間の実際の入口と公式欄への適用
+
+上記は実装仕様。新規作成の Lean 部品と980登録が、この未入力を証明したわけではない。
+
+=== END BAND-IMPLEMENTATION.ja.md ===
+
+=== BEGIN THIRD.md bytes=9085 sha256=332aa4b21e458cc6bb7d580e2fd45fa994bab129e75708a719177cb370c945f3 ===
+# A width-free third strip by marked dominance and exact band certificates
+
+**M+C.** In strict rectangular H3 the critical rank-one tangent sum is the entire $abc$-space for every
+$$
+                         a\ge8,\qquad E\le3b .
+$$
+The bounded integer witness follows. This statement needs no lower width restriction besides $b\ge a$. Its bounded part checks all the remaining parameter intervals by the explicit methods below; the stated infinite part is not an extrapolation.
+
+Use $4\le a\le b<c<(a-1)(b-1)$, $L=a+b-2$, $r=\lceil abc/(L+c)\rceil$, $E=ab-r$, $f=E-L$. Inputs that are not in this packet are under Friedland/Workstreams/RECT-H3 at 770ee67351d44ac9d36489d8f7579c205863e9e1. In particular:
+* 2026-12-16/full-second-width-and-small-axis-closure/PROOF.md and its SECOND.md and short and diagonal inputs;
+* 2026-12-16/five-rows-and-third-width/{HIGHER,POLES}.md;
+* 2026-12-16/half-billion-and-middle-strips/FOLDED_CROSSES.md §§3–4 and 2026-12-16/exact-contact-flags-and-additive-band/EXACT_CONTACT_FLAG.md §3;
+* the already proved scalar predicates listed in 2026-12-16/inclusive-boundary-and-narrower-box/{COVERAGE,DEPENDENCIES}.md, identified below.
+
+## 1. Partition
+
+The short and diagonal ranges $c\le L$ and $E\le2b$ are already proved. At $a=8$, POLES covers $b\ge78$ and BAND.md covers the remaining widths. For $a\ge9$, HIGHER covers $b\ge65$. Thus we need only
+$$
+ 9\le a\le b\le64,\qquad c>L,\qquad 2b<E\le3b .
+$$
+For each such $a,b,E$, let $r=ab-E$. The exact nonempty interval of $c$ is
+$$
+ \max(L+1,\lfloor(r-1)L/(E+1)\rfloor+1)
+  \ \le c\le\
+ \min((a-1)(b-1)-1,\lfloor rL/E\rfloor).
+$$
+For fixed $a,b,E$ a full tangent witness at any value of $c$ projects to a witness at each smaller value of this interval, as in BAND §3.
+
+Use these prior sufficient gates, with the corresponding program labels:
+* **normal:** $f\le9$ or $L\ge f^2-2f$, by the normal and AXIS_SUM cases.
+* **positive:** $E\le jL$ for the largest $1\le j\le a$ with $j(L-j+1)\le E$, by 2026-12-15/all-canonical-positive-budgets/PROOF.md. The quadratic is nondecreasing up to $a$ for $b\ge a$.
+* **divisible:** $a\mid r$ by 2026-12-15/singleton-polynomial-bins-and-divisible-closure/PROOF.md §2, or even $a$ and $a/2\mid r$ by 2026-12-15/omitted-label-and-gale-displacement/cyclic-even.md. The uniform singleton proof uses only $m=r/a>b/2,\ m<b$ and the displayed uniform counts in its §2: these remain true for $a=b$ since $c>L$ and $r<ab$. No unequal-axis inequality is needed in that construction.
+* **reduced:** $c/\gcd(r,c)\le4$, by 2026-12-16/affine-fiber-and-split-global-ranks/PROOF.md. After the first three gates, remove just the terminal consecutive run satisfying this condition, possibly empty or the whole interval. Denote by $x$ the last remaining $c$, or zero when the run exhausts the interval.
+
+## 2. Realized joint records
+
+For each remaining interval use $3\le k\le a$ with $b>2k-2$. Each record gate below supplies the dominance needed by HIGHER §1.
+
+* **marked:** MARKED.md, applied with the recorded $M$.
+* **higher:** HIGHER §3 with the recorded $t$.
+* **fivecore, poles:** the same reserve argument with $B=b-k$, $2B<E-t\le3B$ and $k=5,6$ respectively. Take $p_0=\max(k+1,t-k+1)$ and $T=\lfloor B/3\rfloor$. Require
+$$
+ 0\le t\le a+k-2,\quad p_0<a,\quad (p_0-1)k\ge t,\quad T\ge k,\quad
+                     (a-p_0)T\ge(a-1)k-t.
+$$
+Use the core theorem of FIVECORE.md or POLES.md on the first $k+1$ rows. It realizes general $B$-planes in dimension $E-t$ as the first $k$ row images by an actual rank-one kernel. Extra base rows, if present, have zero core map and coordinate kernel. The first three general images span, so the three-slot lifting of HIGHER §3 and scalar interpolation of SECOND §3 apply unchanged. In particular $t\le p_0+k-1$ is enforced. These are the core statements at arbitrary ambient $a$, not an extension by analogy of the numerical seven- or eight-row bounds.
+
+## 3. Exact scalar and integer tests
+
+With the joint dominance supplied, the **scalar** suffix uses HIGHER §2. At the smallest $c$ of the interval write $Q=E/L$, $u=Q-1$, $U=L/(c-L)$, and use $C_1=Q^2/u$, $C=\max(C_1,Q+(1+U)/u,1+u(1+U)+1/u)$. For small contacts require either $k\ge C$ or
+$$
+ u\ge1,\quad E\le(k+1)(b-1),\quad
+ k\ge Q+1+\max(U,1/u).
+$$
+For large contacts put $v=k$ if $E\le2(L-1)$, otherwise $v=k(b-2k+2)/(b-k+1)$. Require either $v\ge C$ or
+$$
+ u\ge1,\quad u/U-1\ge(a+k-3)(u^2-1)/L,\quad v\ge C_1.
+$$
+These are contradictions to the strict necessary bounds, and they only improve as $c$ increases. The code clears the common denominator $Lf(c-L)$.
+
+The alternative **integer** suffix is evaluated only at $c=x$. Put $D=c-L$, $K=\lceil E/(b-1)\rceil$. In the genuine notation of HIGHER §1, if there is a generic defect then
+$$
+ 1\le w<L,\qquad 1\le g\le f,\qquad p_Z=w+g,\qquad
+ (c-w)g\ge(r-E-D)w+1 .                                      \tag{1}
+$$
+Indeed $g=\dim(Z\cap K_i)\le f$, and FOLDED_CROSSES (4) before dropping the corank gives the final inequality (using $j\ge0$). When $L-w\le b+1-K$, the stronger inequality
+$$
+                 D p_Z\ge (r-E-(L-w))w+1                       \tag{2}
+$$
+also holds. Here $m=L-w-j\le b+1-K$ permits the zero-loss branch of EXACT_CONTACT_FLAG §3. Its bound on $(D+j)p_Z$ gives (2) after moving $jp_Z$ to the right and dropping $j(w+r-p_Z)\ge0$, since $r>E$.
+
+Use
+$$
+ z=\begin{cases}
+  0 &L-w\le b-k,\\
+  \min(g,\max(0,E-2(L-1)))&L-w>b-k.
+ \end{cases}
+$$
+In either support a defect requires
+$$
+ k(L-w)g-k(k-1)z+\max(0,1+rw-cp_Z)\le p_Z(E-p_Z).             \tag{3}
+$$
+For the first case this is HIGHER (1) without discount. In the second use the dual incidence count of FOLDED_CROSSES §3. For each pair of selected domains, their sum has dimension $2(L-1)$, so on the general joint record the two annihilators meet in dimension $\max(0,E-2(L-1))$. Thus the two $g$-planes inside them meet in dimension at most $z$. The cost lost per crossed cell is at most $z$, since that cell annihilates the sum of the two $g$-planes, of dimension at least $2g-z$. There are exactly $k(k-1)$ such cells. The dimension bound transfers by joint dominance, and the same moving-$Z$ charge as in HIGHER §1 gives (3). This argument concerns the actual generic defect family even at full support.
+
+The integer test passes when no $w,g$ meet (1), the applicable (2), and (3). It proves the rank at $x$, hence at every smaller $c$ by projection, not by assuming monotonicity of the charge.
+
+## 4. Finite rank and exhaustive mapping
+
+The manifest generated by third.py has nine space-separated fields per interval:
+$$
+   a,\ b,\ E,\ c_{\min},\ c_{\max},\ x,\ \mathrm{method},\ k,\ M\text{ or }t.
+$$
+For an initial whole-interval gate $x=c_{\max}$; unused numerical parameters are zero. The **rank** label calls for a genuine modular certificate at $x$ by BAND.md and quick.cpp, not a dimension count. The rank log records all factors by seed and padding as in that lemma.
+
+There are 72,884 intervals representing 577,074 distinct triples. The marked gate handles 38,935 scalar and 57 integer intervals; 2,282 intervals require a band certificate. At those 2,282 maxima every check passed, with 9,822,596 verified compressed columns, peak live parameter dimension 251, and seeds 1 and 2 used 2,178 and 104 times. These certificates cover 5,863 triples by projection. In total 719 triples in the manifest use the reduced-denominator tail, counted separately from the prefixes. The full method counts, with tails included in each interval's total, are in third_audit.log.
+
+The independent third_audit.py enumerates $c$ directly via $E=\lfloor abL/(L+c)\rfloor$, with $c\ge aL/2$ unnecessary because then $E<2b$. It checks interval endpoints, all selected record and scalar conditions using integer or rational arithmetic, all integer-test exclusions by direct looping, the reduced tails and the exact rank request list. This audit does not replace the separate rank replay. Reproduce in a scratch copy with Python assertions enabled:
+
+~~~sh
+python3 -B third.py > third.tsv
+awk '$7=="rank"{print $1,$2,$6}' third.tsv > third.txt
+g++ -std=c++17 -O3 -march=native quick.cpp -o quick
+./quick < third.txt > third.check
+cmp third.log third.check
+python3 -B third_audit.py third.tsv third.check > third_audit.check
+cmp third_audit.log third_audit.check
+sha256sum third.tsv third.txt
+~~~
+
+The regenerable manifest SHA256 is
+~~~text
+7462636b627642e25ea980349382034ea4e4f50bf059f6e67d27816ba9ff11d6  third.tsv
+75c617695401b8aca1f1ea0a4fa96986c108a2a26bc75660b8520f5db828fee6  third.txt
+~~~
+Observed single-core run times were 20.748 s for the scalar manifest, 42.899 s for the modular certificates and 1.780 s for the independent manifest audit, not guaranteed timings.
+
+In all branches the conclusion is full genuine critical tangent rank. A nonzero maximal literal minor has integer coefficients and degree at most $2abc$, so repeated coordinate interpolation gives the requested bounded integer-grid witness.
+
+**O.** This width-free result alone does not cover $a=7$ or $E>3b$ beyond the separate inputs. It is not a general solution of H3.
+
+
+=== END THIRD.md ===
+
+=== BEGIN BRIDGE.md bytes=5563 sha256=c0e5c6342173153cf97d117f47020805d8feaa10c1f67af03df6fe659f164c09 ===
+# THIRD finite terminal route, actual conormal to literal grid
+Source 5e9c2d6, first-gap-and-widthfree-third/THIRD.md, with
+its pinned contact and record inputs. This is width-free THIRD
+(a≥8,E≤3b), not THIRD_GAP (c=L+3). The finite route below is only
+9≤a≤b≤64, c>L, 2b<E≤3b. Low defect, eight-row POLES/BAND and
+b≥65 HIGHER are separate prior nodes. Unlike LOWER34/UPPER35,
+these integer tests use THIRD §3's original crossing loss,
+not the stronger CROSS_COST loss.
+
+## Integer conormal: common selected columns and the first cut
+
+Use the actual generic right-kernel family of HIGHER §1;
+ν>0 is its positive integer corank. On the same generic stratum
+write C_i=Z∩K_i, dim C_i=g, S=sum J_i of dimension H,
+p_Z=E−H=w+g, dim J_i=m>0 and m+j=L−w. Inputs are
+the actual contact identities, in particular P=span F_i⊂Z
+with P→Z/C_i onto, and the exact tangent-product upper bound
+  dim sum_i(C_i⊗J_i) ≤ rm−ν−σ+(p_Z−c)H.
+We show the matching lower bound gH+wm on this same actual family.
+
+For any outside index j₀, the other third marks span the
+third axis because r−1≥c in the strict format, so their F_i
+span P. A choice of w of them projects to a basis of Z/C_j₀.
+This is an open nonzero-minor condition; by relabeling while
+fixing j₀, any prescribed subset I of w other labels has the
+same generic maximum. Thus one fixed I works simultaneously
+for every outside j₀, by intersecting finitely many opens on
+the one irreducible actual family. Let T=span(F_i:i∈I), dim w.
+Then T is complementary to every outside C_j₀.
+Likewise some subset of at most H of the J_j spans S. Because
+r−w≥H (r>E and w≤p_Z), a subset of r−w labels can span it.
+Permutation symmetry and the same generic rank-open logic
+show the actual complement of I spans S simultaneously with
+the first requirements. After projection Z→Z/T, the sum of
+the outside C_j⊗J_j thus maps onto (Z/T)⊗S, of dimension gH.
+In its kernel the selected F_i⊗J_i give independent subspaces
+of total dimension wm: F_i are linearly independent and each
+belongs to its own C_i. This proves the lower bound without
+any independence assumption between the different J_i.
+
+Combining with the input upper bound yields
+  (c−w)H ≤ (r−w)m−ν−σ.
+Insert H=E−w−g and m=L−w−j; use rL=cE+σ. The result is
+  (c−w)g ≥ (r−E−D)w+(r−w)j+ν.
+Since r−E−D=(Q−1)D+σ/L>0, this implies g>0 and cut (1)
+with the integer +1. Also 1≤w<L by w>0,m>0, and g≤E−L
+because the K_i are the true projected tangent annihilators
+of dimension E−L.
+
+## The conditional cut and the dual record
+If B=L−w≤b+1−ceil(E/(b−1)), then m≤B and the zero-loss
+branch of EXACT_CONTACT_FLAG §3 applies. It gives
+  (D+j)p_Z ≥ (r−E−m)w+rj+ν.
+Replacing m=B−j yields
+  Dp_Z ≥ (r−E−B)w+j(w+r−p_Z)+ν,
+hence cut (2) since p_Z≤E<r. Using cut (2) outside that
+threshold would not be justified.
+
+For cut (3), a selected domain has L cells, and two domains
+share exactly two physical cells. On the general full-domain
+record the intersection of their annihilators has dimension
+max(0,E−2(L−1)); the joint image of the 2(L−1) distinct cells
+has maximal possible dimension. The record is dominant;
+one may restrict to the finite intersection of these maximal
+rank opens, while keeping the *actual* generic fibre. The
+two g-planes C_i,C_j therefore meet in at most
+z=min(g,max(0,E−2(L−1))). For fixed Z and selected C_i, the
+private cells cost g each and every shared cell costs at least
+2g−z. The k(k−1) shared cells are counted once, so cost is
+at least kLg−k(k−1)z. Choosing Z and all C_i costs at most
+p_Z(E−p_Z)+kgw; subtracting leaves the incidence fibre upper
+bound. If B≤b−k instead use HIGHER's direct genuine contact
+lifts with no discount. On the same actual fixed-pair record
+the lower bound is C*=max(0,1+rw−cp_Z) from HIGHER-actual-fibre.
+Comparison gives cut (3), preserving the sign of C*. A
+selected record and its exclusion use exactly the same k.
+The geometric upper bound and contact identities cited in the
+first paragraph remain inputs; this is not a proof of them.
+
+## Certified terminal selection and literal grid
+The interval is equivalent to (r−1)L<(E+1)c and Ec≤rL.
+Early gates apply to a whole interval; otherwise strip only
+the consecutive upper tail of reduced denominator ≤4. If it
+does not exhaust the interval, let x be the largest remaining
+point. The scalar comparisons at the smaller endpoint improve
+with c. For the integer gate, no smaller-c monotonicity of
+the charge is assumed: apply all three inequalities at x and
+enumerate (w,g) there. If none survive, the full genuine
+Jacobian at x projects surjectively to each earlier c with
+the same r. Rank-flag data are not projected and are not
+presumed unchanged. For the rank gate, quick.cpp checks the
+actual modular tangent via BAND's certified compact
+elimination, not a projected contact rank or a count of roots.
+Lift, or take the actual complex full minor in a geometric
+branch. At the new c its integer polynomial degree is at most
+2abc; evaluating on the product grid 0,…,2abc yields one fixed
+choice of marks before every complex target is quantified.
+
+independent.py enumerates c directly; verifies exact gate
+precedence, the 719 reduced-tail widths, every w,g at 173
+integer endings, and the exact SHA of the 2,282 rank requests.
+The archived rank outputs concern 5,863 triples after projection.
+It is separate from the c≤L+4 receipts and from the narrow
+upper-flank ranks; no Lean or GitHub operations.
+
+=== END BRIDGE.md ===
+
+=== BEGIN third.py bytes=3361 sha256=fb40b33958061044f1d03c06cd733cfce1db4f19f29c15887fed1706a881f945 ===
+"""Exact E<=3b bounded-width gate and replay manifest. No external modules.
+Usage: python3 -B third.py > third.tsv
+Columns: a b E c_lo c_hi c_test method k M_or_t.
+For method=rank the last tested c needs an actual witness.
+"""
+from collections import Counter
+from math import gcd
+import sys
+def ceil(n,d):return -((-n)//d)
+
+def record(a,b,E,k):
+    f=E-(a+b-2)
+    if k<a:
+        for M in range(k,b):
+            B=b-M
+            h=1+ceil(f,B)
+            if h-1>k:break
+            q=1+f//B
+            if (k-q)*(h-1)>a-1:continue
+            cap=k*(a-k)//(h-1)+(M-k)*(a-k+(a-1)//(h-1))
+            if a*M-(a+M-2)-k<=cap:
+                return "marked",M
+    B=b-k
+    for t in range(a+k-1):
+        h=ceil(E-t,B)
+        if h<2:continue
+        p=max(k,h+(h-1)*max(0,k-h),t-k+1)
+        T=B//h
+        if T<k:continue
+        if p<a and (a-p)*T>=(a-1)*k-t and p*k-k>=t:
+            return "higher",t
+        if (k,h) in ((5,3),(6,3)):
+            p=max(k+1,t-k+1)
+            if p<a and (a-p)*T>=(a-1)*k-t and p*k-k>=t:
+                return "fivecore" if k==5 else "poles",t
+    return None
+
+def scalar(a,b,E,c,k):
+    L=a+b-2
+    f=E-L
+    D=c-L
+    den=L*f*D
+    C1=E*E*D
+    C=max(C1,E*f*D+c*L*L,L*f*D+f*f*c+L*L*D)
+    small=C
+    if f>=L and (b-1)*(k+1)>=E:
+        small=min(C,max(C1,(E+L)*f*D+L*L*f))
+    if k*den<small:return False
+    if E>2*(L-1):
+        big=C
+        if f>=L and f*D*L-L**3>=(a+k-3)*(f*f-L*L):
+            big=C1
+        if k*den*(b-2*k+2)<big*(b-k+1):return False
+    return True
+
+def integer(a,b,E,c,k):
+    L=a+b-2
+    f=E-L
+    D=c-L
+    r=a*b-E
+    K=ceil(E,b-1)
+    cross=max(0,E-2*(L-1))
+    for w in range(1,L):
+        low=max(1,ceil((r-E-D)*w+1,c-w))
+        if L-w<=b+1-K:
+            low=max(low,ceil((r-E-(L-w))*w+1,D)-w)
+        for g in range(low,f+1):
+            p=w+g
+            cost=k*(L-w)*g
+            if L-w>b-k:
+                cost-=k*(k-1)*min(g,cross)
+            charge=max(0,1+r*w-c*p)
+            if cost+charge<=p*(E-p):
+                return False
+    return True
+
+def classify(a,b,E,lo,hi):
+    L=a+b-2
+    f=E-L
+    r=a*b-E
+    if f<=9 or L>=f*f-2*f:return hi,"normal",0,0
+    j=1
+    while j<a and (j+1)*(L-j)<=E:j+=1
+    if E<=j*L:return hi,"positive",0,0
+    if r%a==0 or (a%2==0 and 2*r%a==0):return hi,"divisible",0,0
+    c=hi
+    while c>=lo and c//gcd(r,c)<=4:c-=1
+    if c<lo:return 0,"reduced",0,0
+    for k in range(min(a,(b+1)//2),2,-1):
+        rec=record(a,b,E,k)
+        if rec is None:continue
+        name,size=rec
+        if scalar(a,b,E,lo,k):return c,name+"_scalar",k,size
+        if integer(a,b,E,c,k):return c,name+"_integer",k,size
+    return c,"rank",0,0
+
+def intervals():
+    for a in range(9,65):
+        for b in range(a,65):
+            L=a+b-2
+            for E in range(2*b+1,3*b+1):
+                r=a*b-E
+                lo=max(L+1,(r-1)*L//(E+1)+1)
+                hi=min((a-1)*(b-1)-1,r*L//E)
+                if lo<=hi:yield a,b,E,lo,hi
+if __name__=="__main__":
+    counts=Counter()
+    triples=0
+    direct=0
+    for a,b,E,lo,hi in intervals():
+        c,name,k,size=classify(a,b,E,lo,hi)
+        print(a,b,E,lo,hi,c,name,k,size)
+        counts[name]+=1
+        triples+=hi-lo+1
+        if name=="rank":direct+=c-lo+1
+    print("intervals",sum(counts.values()),"triples",triples,"below-rank-test",direct,"methods",sorted(counts.items()),file=sys.stderr)
+
+
+=== END third.py ===
+
+=== BEGIN quick.cpp bytes=4933 sha256=8788bc98dc930fd9202f46af29414e0591870f8d8adc7d2a7b90cc3aecadc826 ===
+// Banded exact genuine tangent certificate, GF(1009). No floating point.
+#include <algorithm>
+#include <cstdint>
+#include <cstdlib>
+#include <ctime>
+#include <iostream>
+#include <stdexcept>
+#include <vector>
+using namespace std;
+using U=uint32_t;
+constexpr U P=1009;
+constexpr int CAP=3000;
+static_assert(uint64_t(P)*P*(CAP+2)<(uint64_t(1)<<32));
+U invs[P];
+struct Gen {
+    uint64_t z;
+    U next(U modulus=P){z=z*48271%2147483647;return U(z%modulus);}
+};
+struct Mat {
+    int m=0,n=0;
+    vector<U> a;
+    Mat()=default;
+    Mat(int m_,int n_):m(m_),n(n_) {
+        if(m<0 || n<0 || m>CAP || n>CAP) throw runtime_error("dimension cap");
+        a.resize(size_t(m)*n);
+    }
+    U* operator[](int i){return a.data()+size_t(i)*n;}
+    const U* operator[](int i)const{return a.data()+size_t(i)*n;}
+    void reduce(){for(auto& t:a)t%=P;}
+};
+// Sum z += q*x; arrays do not overlap. q<=P-1, x already reduced.
+inline void add(U* __restrict z,const U* __restrict x,U q,int n) {
+    for(int j=0;j<n;j++)z[j]+=q*x[j];
+}
+Mat product(const Mat& A,const Mat& B,int row0=0){
+    if(row0<0 || row0+A.n>B.m) throw runtime_error("product shape");
+    Mat C(A.m,B.n);
+    if(!B.n)return C;
+    for(int i=0;i<A.m;i++)
+        for(int k=0;k<A.n;k++)if(A[i][k])
+            add(C[i],B[k+row0],A[i][k],B.n);
+    C.reduce();return C;
+}
+Mat ker(Mat A){
+    int m=A.m,n=A.n;
+    vector<int> piv,fre;
+    for(int j=0;j<n;j++){
+        int b=int(piv.size()),i=b;
+        while(i<m && A[i][j]%P==0)i++;
+        if(i==m){fre.push_back(j);continue;}
+        if(i!=b)swap_ranges(A[i]+j,A[i]+n,A[b]+j);
+        U inv=invs[A[b][j]%P];
+        for(int t=j;t<n;t++)A[b][t]=(A[b][t]%P)*inv%P;
+        for(int h=b+1;h<m;h++){
+            U q=A[h][j]%P;
+            if(q)add(A[h]+j+1,A[b]+j+1,P-q,n-j-1);
+        }
+        piv.push_back(j);
+    }
+    int d=int(fre.size());
+    Mat N(n,d);
+    if(!d)return N;
+    for(int j=0;j<d;j++)N[fre[j]][j]=1;
+    for(int i=int(piv.size())-1;i>=0;i--){
+        int j=piv[i];
+        for(int t=j+1;t<n;t++)
+            if(A[i][t])add(N[j],N[t],P-A[i][t],d);
+        for(int t=0;t<d;t++)N[j][t]%=P;
+    }
+    return N;
+}
+int up(int a,int b){return (a+b-1)/b;}
+int check(int a,int b,int c,int seed,int lag,int& peak){
+    int L=a+b-2,r=up(a*b*c,L+c),E=a*b-r,f=E-L;
+    if(f<=0 || L*(r-c)<c*f || lag<0 || lag>6*f)throw runtime_error("bad parameters");
+    Gen g{uint64_t(seed)};
+    Mat X(r,a),Y(r,b),pairs(r,a*b);
+    for(int i=0;i<r;i++){
+        X[i][0]=Y[i][0]=1;
+        for(int u=1;u<a;u++)X[i][u]=g.next();
+        for(int v=1;v<b;v++)Y[i][v]=g.next();
+        for(int u=0;u<a;u++)for(int v=0;v<b;v++)
+            pairs[i][u*b+v]=X[i][u]*Y[i][v]%P;
+    }
+    Mat N=ker(move(pairs));
+    if(N.n!=E)return -1;
+    auto arms=[&](int i){
+        Mat C(L,E);
+        for(int u=0;u<a;u++)for(int v=0;v<b;v++){
+            const U* row=N[u*b+v];
+            if(u)add(C[u-1],row,Y[i][v],E);
+            if(v)add(C[a+v-2],row,X[i][u],E);
+        }
+        C.reduce();
+        return C;
+    };
+    int nb=up(c*f,L),lo=0,hi=0,d=0;
+    peak=0;
+    vector<Mat> live(c);
+    for(int j=0;j<nb;j++){
+        int end=min(c,up((j+1)*L+lag,f));
+        int nlo=j+1==nb?c:max(0,((j+1)*L-lag)/f);
+        int D=d+(end-hi)*f;
+        peak=max(peak,D);
+        if(nlo>end || lo>=end)throw runtime_error("bad window");
+        Mat V(E,D);
+        for(int i=lo;i<end;i++){
+            if(i>=hi){
+                live[i]=ker(arms(i));
+                if(live[i].n!=f)return -2;
+            }
+            U q=1+g.next(P-1);
+            int off=i<hi?0:d+(i-hi)*f;
+            if(live[i].n)for(int t=0;t<E;t++)
+                add(V[t]+off,live[i][t],q,live[i].n);
+        }
+        V.reduce();
+        Mat B=ker(product(arms(c+j),V));
+        if(B.n+(c-end)*f>(nb-j-1)*L)return j;
+        if(j+1==nb)return B.n?j:-3;
+        for(int i=nlo;i<end;i++)
+            live[i]=product(live[i],B,i<hi?0:d+(i-hi)*f);
+        for(int i=lo;i<nlo;i++)live[i]=Mat();
+        lo=nlo;hi=end;d=B.n;
+    }
+    throw runtime_error("missing terminal");
+}
+int main(int argc,char**){
+    invs[1]=1;
+    for(U i=2;i<P;i++)invs[i]=(P-P/i)*invs[P%i]%P;
+    int a,b,c,count=0;
+    long long cols=0;
+    while(cin>>a>>b>>c){
+        if(a<4 || a>b || b>=c || c>=(a-1)*(b-1) || b>100 || a*b>CAP)throw runtime_error("format");
+        int L=a+b-2,E=a*b-up(a*b*c,L+c),f=E-L,peak=0;
+        bool ok=false;
+        for(int seed=1;seed<=12;seed++){
+            int lag=min(6*f,(f>=L-3?max(6,(f-L+9)/2):0)+(seed-1)*(f/4+1));
+            int rc=check(a,b,c,seed,lag,peak);
+            if(rc==-3){
+                cout<<a<<" "<<b<<" "<<c<<" "<<E<<" "<<seed<<" "<<lag<<" "<<peak<<" "<<c*f<<"\n"<<flush;
+                ok=true;count++;cols+=c*f;break;
+            }
+            if(argc>1)cerr<<"retry "<<a<<" "<<b<<" "<<c<<" "<<seed<<" "<<lag<<" at "<<rc<<"\n";
+        }
+        if(!ok)throw runtime_error("no certificate");
+    }
+    cerr<<"PASS "<<count<<" sum_columns "<<cols<<"\n";
+}
+
+=== END quick.cpp ===
+
+=== BEGIN REPLAY.log bytes=636 sha256=d1f35369d2846c3110626c5eb866c6aab3a4911ec482ef1963c94f3360bf53c4 ===
+intervals 72884 triples 577074 below-rank-test 5863 methods [('divisible', 4522), ('fivecore_scalar', 1869), ('higher_integer', 116), ('higher_scalar', 16172), ('marked_integer', 57), ('marked_scalar', 38935), ('normal', 1814), ('poles_scalar', 4992), ('positive', 2107), ('rank', 2282), ('reduced', 18)]
+
+real	0m23.655s
+user	0m23.435s
+sys	0m0.068s
+PASS 2282 sum_columns 9822596
+
+real	0m46.869s
+user	0m46.446s
+sys	0m0.082s
+
+real	0m1.884s
+user	0m1.769s
+sys	0m0.103s
+7462636b627642e25ea980349382034ea4e4f50bf059f6e67d27816ba9ff11d6  third.tsv
+75c617695401b8aca1f1ea0a4fa96986c108a2a26bc75660b8520f5db828fee6  third.txt
+BYTE_IDENTICAL_ALL
+
+=== END REPLAY.log ===
+
+=== BEGIN SHA256SUMS bytes=857 sha256=8a9ef9ba0ef5dbb5937d77e3366c5a4ea409ac7f37dcaed3ef1c11b0718c34a7 ===
+c0e5c6342173153cf97d117f47020805d8feaa10c1f67af03df6fe659f164c09  BRIDGE.md
+332aa4b21e458cc6bb7d580e2fd45fa994bab129e75708a719177cb370c945f3  THIRD.md
+5d823e36a81780dae9cb8aeb4fe51df0e5cc97a111ac57cc7ceb23cb77d6a976  independent.py
+fb40b33958061044f1d03c06cd733cfce1db4f19f29c15887fed1706a881f945  third.py
+51948608f2747a2f4b7365bdbb4e2a82f28303720e2a1fb0748461c83974d735  third_audit.py
+8788bc98dc930fd9202f46af29414e0591870f8d8adc7d2a7b90cc3aecadc826  quick.cpp
+75c617695401b8aca1f1ea0a4fa96986c108a2a26bc75660b8520f5db828fee6  third.txt
+092da6c2a63a16d483c3034e6067ff0ee95e0737d68e597085f422c45433e2f8  INDEPENDENT.log
+d1f35369d2846c3110626c5eb866c6aab3a4911ec482ef1963c94f3360bf53c4  REPLAY.log
+34522338f4165d191d3b3af3c0a5db50fcdf9f486c8dd7a647c29c6ba0c28d12  third.log
+ab6fa2390464042c70692a8043d8358565fa047431360d98433ff4c6e22bfff0  third_audit.log
+
+=== END SHA256SUMS ===
+
+=== BEGIN BAND-LIFT.ja.md bytes=5643 sha256=5c0a9730a2e0a3e1681be5a2ceafcf20ce424733862e5cd40907f5189c59f99f ===
+# BAND の幅付き消去が実際の余法線を落としきる理由
+
+対象は THIRD の残り2,282端点と、同じ方式を使う七・八軸の有限枝。固定版 BAND/quick.cpp を、元の接行列から変数と消去を一枚ずつ逆に追える形にする。この補証では元の有限一覧や階数計算を新しい定理へ外挿しない。数値の探索が失敗した場合にも欠損は結論しない。
+
+## 1. 余法線の変数は何か
+
+体を一旦 \(\mathbb F_{1009}\) とする。選んだ \(R\) 組の第一・第二標点を \((x_i,y_i)\)。全放射 \(x_i\otimes y_i\) の独立性を行階数で確かめ、その消滅空間の基底列を \(N\) とする。従って \(E=ab-R\) 変数がある。第三因子は**最初の \(c\) ラベルだけ**を座標基底 \(e_0,\ldots,e_{c-1}\) とする（厳密領域で \(R>c\)）。全ラベルの第三速度を消すことは、テンソル余法線の \(c\) 枚すべてが \(N\) の張る空間に入ることと同値。この時点で後ろのラベルの第三ベクトルも使う必要はない。第三速度は標点の第三ベクトルと関係なく自由だからである。
+
+第一と第二の速度について、あるラベルにおける一つのスライスの検査行列を \(C_i\) とする。列は \(N\)、行は \(N\) のフォームを \(y_i\) で縮約した \(a-1\) 成分、及び \(x_i\) で縮約した \(b-1\) 成分。省ける成分は各々最初の座標で、\(x_{i0}=y_{i0}=1\) かつすでにその放射を消しているから、例えば
+\[
+ (\text{縮約の成分 }0)=-\sum_{j>0}x_{ij}(\text{縮約の成分 }j).
+\]
+従って \(L=a+b-2\) 行で本来の全縮約と同値。最初の \(c\) 個では、実際に \(\dim\ker C_i=f=E-L\) であることを検査し、各スライスを基底 \(K_i\) で \(K_i u_i\) と書く。後ろのラベル \(c+j\) の第三ベクトルを \((\lambda_{ji})_i\) と取ると、残る本当の接方程式は
+\[
+ C_{c+j}\sum_i \lambda_{ji}K_i u_i=0 .
+\]
+ここで同じ \((x_i,y_i)\) について最初の基底と後半の全 \(C_i\) を評価する。互いに独立な仮想の縮約行列を作ってはいない。
+
+## 2. 生きているスライスを保存するが、解の次元は切り捨てない
+
+\(n=\lceil cf/L\rceil\) とする。\(R L-cE\ge0\) から \(n\le R-c\) なので、使えるラベル数が足りる。固定のラグと帯で \(\lambda_{ji}\) を \([l_j,h_j)\) にのみ置く。\(l_j,h_j\) は単調で、最後には \(h_{n-1}=c\)。新規のスライスは \(h_{j-1}\le i<h_j\)（初回 \(h_{-1}=0\)）。未使用の後半ラベルには任意の非零第三因子を置ける。そこでの式を落とせば余法線の許容集合を広げるだけなので、残した方程式だけで零を得れば十分。
+
+過去に導入した全 \(f h_{j-1}\) 変数について、過去の式を全部満たした部分空間を \(S_{j-1}\) とする。実装は \(S_{j-1}\) と同型な \(\mathbb F^d\) を保持し、今後必要なスライスについてのみ、合成写像 \(A_i:\mathbb F^d\to\mathbb F^E\) を保持する。**保持した \(A_i\) の束が単射である必要はない。** 古いスライスが零に見えないよう、\(d\) を見えているスライスの階数で置き換えない。
+
+新しい変数を加えた空間
+\[
+ \mathbb F^d\oplus\bigoplus_{h_{j-1}\le i<h_j}\mathbb F^f
+\]
+は、実際の旧解と新変数の空間に同型。左の大きさ \(D=d+(h_j-h_{j-1})f\) に対し、重み和の行列 \(V\) の最初の列ブロックは \(\sum \lambda_{ji}A_i\)、新しいブロックは \(\lambda_{ji}K_i\)。従って次の真の式の核基底 \(B\) の列数は、全変数における \(S_j\) の正確な次元。古い \(A_i\) を \(B\) の先頭行に、新しい \(K_i\) を対応する \(f\) 行に掛けることで、同じ一つの \(S_j\) のパラメータを得る。退役したスライス行列は捨てても、\(B\) の列**そのもの**の数を減らす操作はしない。従って退役スライスだけに乗った余法線があれば最後まで \(d\) に数えられる。
+
+最後の時点で \(\mathbb F^{cf}\) の全変数が入っており、\(B\) の列数0なら全余法線は0。帯幅だけでこの結論を出していない。この不変量は \(f<L,\ f=L,\ f>L\) を区別せずに成り立つ。途中で残りの行予算を超えたときの停止は、この選択の失敗を示すだけで、他の配置の欠損を示さない。
+
+## 3. 整数格子への戻りは核基底を持ち上げることではない
+
+有限体で上記の零核が成立したとき、**元の** \(abc\) 行の接行列のある最大小行列式が非零である。元の \((x_i,y_i,z_i)\) を剰余の整数代表で持ち上げる。この小行列式はまさに整数係数なので、その整数への評価は非零。消去に使った \(N,K_i,B\) を、それぞれの有限体基底のまま特性零の同じ核へ移す必要はない。同じ \(R\) の小さい第三軸が必要なら、特性零で実際の速度写像に第三軸射影を施し、その後で小さい寸法の \(2abc'\) の格子上限を得る。
+
+固定版 [BAND](https://github.com/miracleyacchi-lab/open-math-research/blob/86a6ee8426471beec4089b22aa4eda229bd8e4aa/Friedland/Workstreams/RECT-H3/2026-12-16/seven-eight-closure/BAND.md) に対し、quick.cpp の \(N=\ker(\mathrm{pairs})\)、arms の両省略縮約、\(\mathrm{ker}(C V)\) と次の \(d=B.n\) の三箇所を照合した。この証明はランクを下げ得る近似やゼロ係数の削除で代用していない。
+
+=== END BAND-LIFT.ja.md ===
+
+=== BEGIN live_manifest.py bytes=1741 sha256=a74dbac2b49657bf9438794a1f98a64aa2ddb29f12d9ee94d97669605d521e32 ===
+#!/usr/bin/env python3
+"""Reconcile THIRD finite endpoints with the stricter master row 3, no rank replay."""
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+import sys
+src=Path(sys.argv[1]).read_bytes()
+assert sha256(src).hexdigest()=="7462636b627642e25ea980349382034ea4e4f50bf059f6e67d27816ba9ff11d6"
+n=Counter(); triples=Counter(); endpoints=[]; tails=0
+for row in src.decode().splitlines():
+    a,b,E,cmin,cmax,x=map(int,row.split()[:6])
+    label=row.split()[6]
+    L=a+b-2
+    assert 9<=a<=b<=64 and 2*b<E<=3*b and L<cmin<=cmax
+    lo=max(cmin,L+5)
+    if a<13 or lo>cmax: continue
+    stop = cmax if label in ("normal","positive","divisible") else x
+    tails+=max(0,cmax-max(lo-1,stop))
+    if stop<lo: continue
+    n[label]+=1; triples[label]+=stop-lo+1
+    if label=="rank":endpoints.append(f"{a} {b} {x}\n")
+# This independent count checks the restricted case set, not their ranks.
+target=set()
+for a in range(13,65):
+    for b in range(a,65):
+        L=a+b-2
+        for c in range(L+5,(a-1)*(b-1)):
+            E=(a*b*L)//(L+c)
+            if 2*b<E<=3*b:target.add((a,b,c))
+assert len(target)==sum(triples.values())+tails
+covered=set()
+for row in src.decode().splitlines():
+    a,b,E,cmin,cmax,x=map(int,row.split()[:6])
+    if a>=13:
+        covered.update((a,b,c) for c in range(max(cmin,a+b+3),cmax+1))
+assert covered==target
+print("master row 3 finite strip: intervals by live prefix",sorted(n.items()))
+print("master row 3 finite strip: all triples",len(target),"reduced tails",tails)
+print("BAND endpoints needed directly by master row 3",len(endpoints),
+      "matching prefix triples",triples["rank"])
+print("live BAND request SHA256",sha256(''.join(endpoints).encode()).hexdigest())
+
+=== END live_manifest.py ===
+
+=== BEGIN BAND.md bytes=10010 sha256=f0b69b1aa69887a9100f36039a1f04d23f7c8040dbe3b8a628e48a212bb88f19 ===
+# Banded conormal elimination with exact witnesses for seven and eight rows
+
+**M.** A variable-window sufficient condition for the genuine critical tangent rank works for every $f=E-L>0$, including $f\ge L$. It tracks the actual live solution space across arbitrarily many adjacent contacts. The choice of bandwidth alone is not asserted sufficient.
+
+**C.** The application verifies every strict tuple
+$$
+ a\in\{7,8\},\quad a\le b\le77,\quad L<c<(a-1)(b-1),\quad E>2b .
+$$
+Consequently the archived short, diagonal and second-width cases complete these two first axes through width 77. The separate upper-boundary theorem may be adjoined. These conclusions do not extrapolate finite ranks. References at 770ee67351d44ac9d36489d8f7579c205863e9e1 under Friedland/Workstreams/RECT-H3 include 2026-12-16/full-second-width-and-small-axis-closure/PROOF.md and its cited short and diagonal results.
+
+## 1. The variable-window lemma
+
+Let $L=a+b-2,\ r=\lceil abc/(L+c)\rceil,\ E=ab-r,\ f=E-L>0$; then $cf\le (r-c)L$. Over a field take $r$ ordered pairs $X_i,Y_i$, indexed from zero, with linearly independent products. Let $N$ be a matrix of $E$ basis columns of the forms vanishing on these products, using row-major pair coordinates. Write $C(i)$ for both contractions of those forms by the pair factors. If the first coordinate of each factor is one, we can omit the first entry of either contraction: it is determined by the other entries and radial vanishing. Take both omissions, leaving $L$ rows. Assume $C(i)$ has kernel dimension $f$ for $0\le i<c$; let $K_i$ be an $E\times f$ matrix of basis columns.
+
+Choose third factors at these first $c$ pairs to be the coordinate basis. A trilinear conormal, i.e. a functional killing the literal sum of affine rank-one tangents, then has $c$ slices $s_i=K_i u_i$ in the coordinates of $N$. This includes all radial equations on all $r$ pairs. The remaining equations, for a third vector with coefficients $\lambda_{ji}$ at label $c+j$, are precisely
+$$
+                         C(c+j)\sum_i\lambda_{ji}s_i=0 .       \tag{1}
+$$
+These are actual contractions, not independent substitute rows.
+
+Take $n=\lceil cf/L\rceil$ and an integer padding $\ell\ge0$. At step $0\le j<n$ choose arbitrary nonzero coefficients on
+$$
+         l_j\le i<h_j,\quad l_j=\max(0,\lfloor(jL-\ell)/f\rfloor),
+          \quad h_j=\min(c,\lceil((j+1)L+\ell)/f\rceil)
+$$
+and zero elsewhere. Equivalently $[if,(i+1)f)$ meets $[jL-\ell,(j+1)L+\ell)$. Use any nonzero vectors on the remaining $r-c-n$ labels, whose extra equations we may drop. Other monotone windows work too, provided every index is introduced before retiring and all needed equations are included. We use $h_{-1}=0$, $l_n=c$.
+
+**Invariant.** Before step $j$, the entire solution space on introduced indices $i<h_{j-1}$ has a basis of size $d$. For the live indices $l_j\le i<h_{j-1}$ store only their slice maps $A_i:\mathbb F^d\to\mathbb F^E$ in this common parametrization. Initially there are no indices and $d=0$. The map to the live slices need **not** be injective: the parameter count includes all hidden coordinates.
+
+Adjoin $h_j-h_{j-1}$ fresh slices with their independent $f$ coordinates as new blocks. The resulting dimension before imposing (1) is $D=d+(h_j-h_{j-1})f$. Form $V$ of size $E\times D$ by putting $\sum_{i=l_j}^{h_{j-1}-1}\lambda_{ji} A_i$ in the first $d$ columns and the fresh $\lambda_{ji} K_i$ successively after it. Compute a kernel basis $B$ of $C(c+j)V$. The full solution space including this equation block is now parametrized injectively by the columns of $B$ in the **full** previous-plus-fresh coordinates. Store the maps for $l_{j+1}\le i<h_j$: for old slices use $A_i$ times the first $d$ rows of $B$, and for new ones $K_i$ times their respective $f$-row blocks. Set $d$ to the number of columns of $B$, without compressing or quotienting by any zero images of the live maps.
+
+This proves the invariant inductively because all retired slices have zero coefficients in later equations. In particular any nonzero hidden solution remains part of the full parameter space; it cannot falsely disappear at retirement. Since $h_{n-1}=c$, terminal nullity zero proves injectivity of the entire $cf$-column conormal system. At any intermediate point a necessary condition for success using these $n$ blocks is $d+(c-h_j)f\le(n-j-1)L$. Aborting an attempt that fails this inequality does not certify a defect. Unlike a one-slice continuation, several live slices may cross a boundary, and no assumption $f<L$ is used.
+
+## 2. Exact certificate format
+
+The code quick.cpp uses $\mathbf F_{1009}$. Each record in seven.log or eight.log specifies eight integers:
+$$
+       a,\ b,\ c,\ E,\ \text{seed},\ \ell,\ \max D,\ cf .
+$$
+Start at the seed; before each output replace $z$ by $48271z\bmod2147483647$. At each pair set both first coordinates to one, fill the other first-factor entries then the other second-factor entries by the next outputs modulo 1009. After all pairs, traverse the windows in increasing $j$ and the live indices within each window in increasing $i$, taking the next output modulo 1008 plus one as each $\lambda_{ji}$. Thus the compact data specify all factors exactly; the seed is not a probability estimate.
+
+The kernel routine uses forward echelon elimination and backward substitution with one basis vector per free column. At pivot $j$, only the row suffix starting at $j$ needs to be swapped: earlier pivot entries of remaining rows have been eliminated conceptually, and every earlier nonpivot column was zero in those rows modulo 1009. The implementation does not read discarded entries when solving. It normalizes pivot-row suffixes and reduces all outputs. The prime-field inverse table follows from the Euclidean remainder recurrence. Integer accumulation is delayed only in sums of products of reduced residues. Every dimension and every factor in the count of accumulated terms is bounded by 3000, so the unsigned 32-bit bound $(3000+2)1009^2<2^{32}$ suffices, including elimination and reverse substitution. The recurrence for the seed uses 64-bit integers. Neither tolerance tests nor floating-point rank decisions occur.
+
+## 3. Exhaustiveness and projection
+
+For fixed $a,b,E$ put $r=ab-E$. The critical ceiling condition is equivalent to
+$$
+         \frac{(r-1)L}{E+1}< c\le\frac{rL}E .
+$$
+As $c>L$ implies $E<ab/2$, the loops in target.py contain every relevant interval; they emit only its largest admissible integer $c$. For every smaller admissible $c'$ in the same interval choose a surjective projection of the third factor onto dimension $c'$. It maps each tangent sum onto the corresponding sum for the projected factors, since third-factor velocities still range freely. One can take the projection general in characteristic zero to avoid zero projected factors. The same $r$ is the critical rank throughout the interval.
+
+A successful conormal calculation over the prime field proves the existence of a full maximal minor of the literal tangent matrix there. Lifting the integer representatives of the factors gives a nonzero characteristic-zero determinant. Existence therefore implies generic full rank. For each projected dimension as well, a nonzero literal minor has integer coefficients and degree at most $2abc'$; coordinatewise interpolation gives the required bounded integer-grid witness.
+
+The independent coverage.py enumerates all $c$ directly, reconstructs the expected maximum and interval multiplicities without the interval formula, and checks the entire log index. It also constructs the full raw tangent matrices, including all factor directions and without Gale compression, for $(7,7,17)$, $(7,8,15)$ and $(8,8,15)$. These represent $f<L$, $f=L$ and $f>L$, with ranks $833,840,960$ respectively. They check the coordinate and window conventions; the other certificates rely on the general lemma above.
+
+
+## 4. Replay, size and scope
+
+Regenerate the records locally with C++17 (GNU C++) and Python 3 with NumPy, without disabling Python assertions. For example, run from a copy of this directory:
+
+~~~sh
+python3 -B target.py > targets.txt
+g++ -std=c++17 -O3 -march=native quick.cpp -o quick
+awk '$1==7' targets.txt | ./quick > seven.check
+awk '$1==8' targets.txt | ./quick > eight.check
+cmp seven.log seven.check
+cmp eight.log eight.check
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B coverage.py seven.check eight.check > coverage.check
+cmp coverage.log coverage.check
+~~~
+
+For a single attempt let $P_*=\max D$, and $H_*=\max_j(h_j-l_j)$. A loose arithmetic bound is
+$$
+ O\big((ab)^3+r\,abE+cE^3+
+         n[H_* E(P_*+1)^2+LEP_*+(L+P_*)^3]\big)
+$$
+field operations: pair nullspace, computing the contractions, first-slice kernels, then live updates, matrix products and local kernels. The storage is
+$O((ab)^2+H_* E(P_*+1)+(L+P_*)^2+c)$ field or index words. One need not materialize the full $cf$-column system in the certificate generator. The Python raw checks construct full tangent matrices only on their three listed examples.
+
+The two certificate generations were run as separate single-core processes, at most two cores total. Their observed elapsed times were 338.830 and 652.652 seconds respectively; timings are machine-specific and not part of a certificate.
+
+| $a$ | Maximal-$c$ certificates | Distinct strict triples | Largest $P_*$ on success | Sum of $cf$ | Seeds 1 / 2 / 3 |
+|---|---:|---:|---:|---:|---:|
+| 7 | 3,937 | 4,833 | 350 | 32,098,974 | 3,586 / 349 / 2 |
+| 8 | 5,117 | 6,577 | 472 | 51,574,378 | 4,641 / 437 / 39 |
+
+In total 9,054 exact certificates cover 11,410 strict triples. Among the maximal cases 1,409 have $f<L$, 140 have $f=L$, and 7,505 have $f>L$. All ranks used in these counts are computed on precisely specified factors. The independent index and literal checks are recorded in coverage.log.
+
+**O.** No statement that a fixed padding or a generic choice of coefficients must succeed is needed or proved. The finite application alone makes no assertion for $b>77$ or other first axes.
+
+
+=== END BAND.md ===
+
+=== BEGIN select980.py bytes=1799 sha256=7cd276e4ca788f28abe78835c4c9360e572a071f707c26dd3656670b98e8a98c ===
+#!/usr/bin/env python3
+"""Clip the original THIRD manifest to master-row-3 BAND requests (not THIRD_GAP)."""
+from pathlib import Path
+from hashlib import sha256
+from sys import argv
+manifest, log, output = map(Path, argv[1:])
+def digest(x): return sha256(x).hexdigest()
+data = manifest.read_bytes()
+assert digest(data) == '7462636b627642e25ea980349382034ea4e4f50bf059f6e67d27816ba9ff11d6'
+raw = log.read_bytes()
+assert digest(raw) == '34522338f4165d191d3b3af3c0a5db50fcdf9f486c8dd7a647c29c6ba0c28d12'
+loglines = {}
+for line in raw.splitlines(keepends=True):
+    a,b,c,E,seed,lag,peak,total = map(int,line.split())
+    assert (a,b,c) not in loglines
+    L = a+b-2
+    assert E == a*b*L//(L+c)
+    assert 1 <= seed <= 12 and total == c*(E-L) and 0 <= lag <= 6*(E-L)
+    loglines[a,b,c] = line
+requests = []
+sat = 0
+all_requests = []
+for line in data.splitlines():
+    cols = line.split()
+    a,b,E,cmin,cmax,x = map(int,cols[:6])
+    if cols[6] != b'rank': continue
+    key = (a,b,x)
+    all_requests.append(key)
+    if a < 13 or x < max(cmin,a+b+3): continue
+    requests.append(key)
+    sat += x-max(cmin,a+b+3)+1
+assert len(all_requests) == 2282 and len(loglines) == 2282 and set(all_requests) == set(loglines)
+assert len(requests) == len(set(requests)) == 980 and sat == 3278
+request_data = ''.join(f'{a} {b} {c}\n' for a,b,c in requests).encode()
+assert digest(request_data) == '39124d88bc71aa5e6093a5f2f211a8b7333ee9ae3e02cf29609919a955ef9578'
+output.mkdir(parents=True, exist_ok=True)
+(output/'BAND-980.in').write_bytes(request_data)
+records = b''.join(loglines[k] for k in requests)
+(output/'BAND-980.log').write_bytes(records)
+print(f'980 unique BAND endpoints; {sat} input triples in the 980 live prefixes')
+print('BAND-980.in ', digest(request_data))
+print('BAND-980.log', digest(records))
+
+=== END select980.py ===
+
+=== BEGIN BandEndpointInput.lean bytes=599 sha256=16de7615c2e51af937fe54cfbb196e8164d07f8f7a9e5a5ea6616628153a6899 ===
+import Target
+
+namespace RectangularH3.LowDeficit.BAND
+
+structure EndpointInput where
+  a : Nat
+  b : Nat
+  c : Nat
+  e : Nat
+  seed : Nat
+  lag : Nat
+  peak : Nat
+  columns : Nat
+  deriving DecidableEq, Repr
+
+def EndpointInput.inScope (x : EndpointInput) : Bool :=
+  let L := x.a + x.b - 2
+  let f := x.e - L
+  decide (13 ≤ x.a ∧ x.a ≤ x.b ∧ x.b ≤ 64 ∧ L+5 ≤ x.c ∧
+    x.c < (x.a-1)*(x.b-1) ∧ 2*x.b < x.e ∧ x.e ≤ 3*x.b ∧
+    x.e = x.a*x.b*L/(L+x.c) ∧ 0 < f ∧
+    1 ≤ x.seed ∧ x.seed ≤ 12 ∧ x.lag ≤ 6*f ∧ x.columns = x.c*f)
+
+end RectangularH3.LowDeficit.BAND
+
+=== END BandEndpointInput.lean ===
+
+=== BEGIN emit_descriptors.py bytes=1012 sha256=67598b67fdc28362fc26d9890410a64e54571e314cb595d27bc736ea0a30178c ===
+"""Emit original BAND input records, not proof certificates or rank assumptions."""
+from pathlib import Path
+from hashlib import sha256
+from sys import argv
+src, dst = map(Path, argv[1:]); dst.mkdir(parents=True, exist_ok=True)
+raw=src.read_bytes()
+assert sha256(raw).hexdigest()=="99bc14e8eb9d0e7be4d2bce4dfeb8b42c08756dc5ae54d61b1ebab019d7682ba"
+rows=[tuple(map(int,r.split())) for r in raw.splitlines()]
+assert len(rows)==len({x[:3] for x in rows})==980
+for i in range(20):
+    slab=rows[49*i:49*i+49]
+    suffix=f"{i:02d}"
+    entries=",\n  ".join("⟨"+", ".join(map(str,x))+"⟩" for x in slab)
+    text=f"""import BandEndpointInput
+namespace RectangularH3.LowDeficit.BAND
+
+def endpointInputs{suffix} : List EndpointInput := [
+  {entries}
+]
+
+theorem endpointInputs{suffix}_scope :
+    endpointInputs{suffix}.all EndpointInput.inScope = true := by decide +kernel
+
+#print axioms endpointInputs{suffix}_scope
+end RectangularH3.LowDeficit.BAND
+"""
+    (dst/f"BandEndpointInputs{suffix}.lean").write_text(text)
+
+=== END emit_descriptors.py ===
+
+=== BEGIN BandExactKernelStep.lean bytes=2429 sha256=850aaa2abf24defa5bb8a923ae431abe80d2cfb26c8f6ae8075c1f8d50bf3bdc ===
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.Algebra.Module.Submodule.Lattice
+
+namespace RectangularH3.LowDeficit.BAND
+
+/-- An exact reparametrization of all old solutions and new variables induces an
+exact reparametrization of the next kernel. Neither the live-coordinate readout
+nor each retired projected component has to be injective. -/
+noncomputable def transportKernel
+    {K V X Y : Type*} [Field K]
+    [AddCommGroup V] [Module K V] [AddCommGroup X] [Module K X]
+    [AddCommGroup Y] [Module K Y]
+    (e : V ≃ₗ[K] X) (A : X →ₗ[K] Y) :
+    LinearMap.ker (A.comp e.toLinearMap) ≃ₗ[K] LinearMap.ker A where
+  toFun x := ⟨e x.val, x.property⟩
+  invFun x := ⟨e.symm x.val, by change A (e (e.symm x.val)) = 0; simpa only [e.apply_symm_apply] using (LinearMap.mem_ker.mp x.property)⟩
+  left_inv x := Subtype.ext (e.symm_apply_apply x.val)
+  right_inv x := Subtype.ext (e.apply_symm_apply x.val)
+  map_add' x y := Subtype.ext (e.map_add x.val y.val)
+  map_smul' a x := Subtype.ext (e.map_smul a x.val)
+
+/-- Consume a checked *complete*, independent basis of the compact kernel.
+Independence alone or agreement of dimensions without containment is not enough. -/
+noncomputable def nextSolutions
+    {K V X Y B : Type*} [Field K]
+    [AddCommGroup V] [Module K V] [AddCommGroup X] [Module K X]
+    [AddCommGroup Y] [Module K Y] [AddCommGroup B] [Module K B]
+    (e : V ≃ₗ[K] X) (A : X →ₗ[K] Y)
+    (basis : B ≃ₗ[K] LinearMap.ker (A.comp e.toLinearMap)) :
+    B ≃ₗ[K] LinearMap.ker A :=
+  basis.trans (transportKernel e A)
+
+/-- Only the zero dimension of the exact accumulated solution space permits
+concluding full column rank of the actual equations. -/
+theorem terminal_injective
+    {K X Y B : Type*} [Field K]
+    [AddCommGroup X] [Module K X] [AddCommGroup Y] [Module K Y]
+    [AddCommGroup B] [Module K B] [Subsingleton B]
+    (A : X →ₗ[K] Y) (e : B ≃ₗ[K] LinearMap.ker A) :
+    Function.Injective A := by
+  apply LinearMap.ker_eq_bot.mp
+  apply le_antisymm _ bot_le
+  intro x hx
+  have h : e.symm ⟨x, hx⟩ = e.symm (0 : LinearMap.ker A) :=
+    Subsingleton.elim _ _
+  have h' := e.symm.injective h
+  rw [Submodule.mem_bot]
+  exact congrArg Subtype.val h'
+
+end RectangularH3.LowDeficit.BAND
+
+#print axioms RectangularH3.LowDeficit.BAND.transportKernel
+#print axioms RectangularH3.LowDeficit.BAND.nextSolutions
+#print axioms RectangularH3.LowDeficit.BAND.terminal_injective
+
+=== END BandExactKernelStep.lean ===
+
+=== BEGIN BandPivotKernelBasis.lean bytes=1742 sha256=05d3803aae64a2551859ac6b2dbeacfc92952a7d445ddeef1f05b5f6e8f7a022 ===
+import BandExactKernelStep
+
+namespace RectangularH3.LowDeficit.BAND
+
+/-- A concrete pivot/free split gives a complete kernel basis when the
+pivot-coordinate map is injective and the actual equations factor through it.
+The supplied equality is to the actual finite-field equations, not merely a
+claimed rank or a chosen list of null vectors. -/
+noncomputable def basis_of_pivot_free
+    {K X P F Y : Type*} [Field K]
+    [AddCommGroup X] [Module K X] [AddCommGroup P] [Module K P]
+    [AddCommGroup F] [Module K F] [AddCommGroup Y] [Module K Y]
+    (A : X →ₗ[K] Y) (split : X ≃ₗ[K] P × F)
+    (piv : P →ₗ[K] Y) (hp : Function.Injective piv)
+    (hfact : ∀ x : X, A x = piv (split x).1) :
+    F ≃ₗ[K] LinearMap.ker A where
+  toFun f := ⟨split.symm (0, f), by
+    change A (split.symm (0, f)) = 0
+    rw [hfact, split.apply_symm_apply]
+    exact piv.map_zero⟩
+  invFun x := (split x.val).2
+  left_inv f := by simp
+  right_inv x := by
+    apply Subtype.ext
+    change split.symm (0, (split x.val).2) = x.val
+    apply split.injective
+    rw [split.apply_symm_apply]
+    have hj : (split x.val).1 = 0 := by
+      apply hp
+      rw [← hfact, piv.map_zero]
+      exact LinearMap.mem_ker.mp x.property
+    exact Prod.ext (show (0 : P) = (split x.val).1 from hj.symm)
+      (show (split x.val).2 = (split x.val).2 from rfl)
+  map_add' f g := by
+    apply Subtype.ext
+    change split.symm (0, f+g) = split.symm (0, f) + split.symm (0, g)
+    rw [← split.symm.map_add]
+    simp
+  map_smul' a f := by
+    apply Subtype.ext
+    change split.symm (0, a • f) = a • split.symm (0, f)
+    rw [← split.symm.map_smul]
+    simp
+
+end RectangularH3.LowDeficit.BAND
+
+#print axioms RectangularH3.LowDeficit.BAND.basis_of_pivot_free
+
+=== END BandPivotKernelBasis.lean ===
+
+=== BEGIN BandConormalTransport.lean bytes=2781 sha256=774e8a2fde1b85435541f3acc2eb1aee4c152b99492a1f097ae655f2efe5f7d3 ===
+import BandExactKernelStep
+import ProjectedTangent
+import Mathlib.LinearAlgebra.Matrix.Rank
+
+namespace RectangularH3.LowDeficit.BAND
+
+open Matrix
+open scoped Matrix
+
+/-- Use the exact front kernel parametrization and the proved terminal test on
+the residual coefficients; the elimination does not make the front vanish for
+arbitrary literal covectors. -/
+theorem injective_of_exact_front_residual
+    {K X F R B : Type*} [Field K]
+    [AddCommGroup X] [Module K X] [AddCommGroup F] [Module K F]
+    [AddCommGroup R] [Module K R] [AddCommGroup B] [Module K B]
+    (front : X →ₗ[K] F) (residual : X →ₗ[K] R)
+    (e : B ≃ₗ[K] LinearMap.ker front)
+    (h : Function.Injective (fun b : B => residual (e b).val)) :
+    Function.Injective (front.prod residual) := by
+  apply LinearMap.ker_eq_bot.mp
+  apply le_antisymm _ bot_le
+  intro x hx
+  have hh := LinearMap.mem_ker.mp hx
+  have hf : front x = 0 := congrArg (fun p : F × R => p.1) hh
+  have hr : residual x = 0 := congrArg (fun p : F × R => p.2) hh
+  let s : LinearMap.ker front := ⟨x, LinearMap.mem_ker.mpr hf⟩
+  have hz : residual s.val = residual (0 : LinearMap.ker front).val :=
+    hr.trans residual.map_zero.symm
+  have he : e.symm s = e.symm 0 :=
+    h (by simpa only [e.apply_symm_apply] using hz)
+  rw [Submodule.mem_bot]
+  exact congrArg Subtype.val (e.symm.injective he)
+
+/-- A rectangular matrix is onto if the *literal* transpose map has no
+kernel. The proof uses equality of row and column rank over a field. -/
+theorem mulVec_surjective_of_transpose_injective
+    {K I J : Type*} [Field K] [Fintype I] [Fintype J]
+    (M : Matrix I J K) (h : Function.Injective (Mᵀ).mulVec) :
+    Function.Surjective M.mulVec := by
+  classical
+  change Function.Surjective M.mulVecLin
+  change Function.Injective (Mᵀ).mulVecLin at h
+  apply LinearMap.range_eq_top.mp
+  apply Submodule.eq_top_of_finrank_eq
+  change M.rank = Module.finrank K (I → K)
+  rw [← Matrix.rank_transpose M]
+  exact LinearMap.finrank_range_of_inj h
+
+/-- Pass the verified zero conormal of one actual modular tangent matrix to
+the existing integer-representative and bounded-grid proof. Modular
+elimination bases are never cast as characteristic-zero kernels. -/
+theorem grid_of_mod_literal_zero_conormal
+    {a b c r p : Nat} [Fact p.Prime]
+    (x : Fin r → Fin a → ZMod p) (y : Fin r → Fin b → ZMod p)
+    (z : Fin r → Fin c → ZMod p)
+    (h : Function.Injective ((tangentMatrix x y z)ᵀ).mulVec) :
+    GridSpan a b c r :=
+  grid_of_complex <| complexSpan_of_mod_tangent x y z
+    (mulVec_surjective_of_transpose_injective _ h)
+
+end RectangularH3.LowDeficit.BAND
+
+#print axioms RectangularH3.LowDeficit.BAND.injective_of_exact_front_residual
+#print axioms RectangularH3.LowDeficit.BAND.grid_of_mod_literal_zero_conormal
+
+=== END BandConormalTransport.lean ===
+
+=== BEGIN BandRawCoordinates.lean bytes=3197 sha256=99aa646a30489fdbb226c013ef8f1591a3ff72932431b749f954ec9f415fb1c5 ===
+import BandEndpointInput
+import Mathlib.Data.ZMod.Basic
+
+namespace RectangularH3.LowDeficit.BAND
+
+def EndpointInput.L (x : EndpointInput) : Nat := x.a + x.b - 2
+def EndpointInput.f (x : EndpointInput) : Nat := x.e - x.L
+def EndpointInput.r (x : EndpointInput) : Nat := x.a*x.b - x.e
+
+def pmNext (s : Nat) : Nat := s * 48271 % 2147483647
+
+/-- State after advancing the source exactly once for each emitted entry. -/
+def pmTape (seed length : Nat) : Array Nat :=
+  ((List.range length).foldl (fun (p : Nat × Array Nat) _ =>
+    let n := pmNext p.1
+    (n, p.2.push n)) (seed, #[])).2
+
+def EndpointInput.windowCount (x : EndpointInput) : Nat :=
+  (x.c*x.f + x.L-1) / x.L
+
+/-- Same index convention as quick.cpp: lo is the previous right cut after
+subtracting lag, while stop is the *new* upper bound after adding lag. -/
+def EndpointInput.winStart (x : EndpointInput) (j : Nat) : Nat :=
+  if j = 0 then 0 else (j*x.L-x.lag)/x.f
+
+def EndpointInput.winEnd (x : EndpointInput) (j : Nat) : Nat :=
+  min x.c (((j+1)*x.L+x.lag+x.f-1)/x.f)
+
+def EndpointInput.windowOffset (x : EndpointInput) (j : Nat) : Nat :=
+  ((List.range j).map fun l => x.winEnd l - x.winStart l).sum
+
+def EndpointInput.drawCount (x : EndpointInput) : Nat :=
+  x.r*x.L + x.windowOffset x.windowCount
+
+def EndpointInput.tape (x : EndpointInput) : Array Nat :=
+  pmTape x.seed x.drawCount
+
+/-- Source state before the first draw is number zero. Indexing a draw uses
+state i+1, as in the original C++ generator. This is the coordinate spec;
+the materialized array is an independent representation for receipts. -/
+def pmState (seed : Nat) : Nat → Nat
+  | 0 => seed
+  | n+1 => pmNext (pmState seed n)
+
+def EndpointInput.draw (x : EndpointInput) (i : Nat) : Nat :=
+  pmState x.seed (i+1)
+
+def EndpointInput.coordX (x : EndpointInput) (t : Fin x.r) (i : Fin x.a) : ZMod 1009 :=
+  if i.val = 0 then 1 else
+    ((x.draw (t.val*x.L+i.val-1) % 1009 : Nat) : ZMod 1009)
+
+def EndpointInput.coordY (x : EndpointInput) (t : Fin x.r) (i : Fin x.b) : ZMod 1009 :=
+  if i.val = 0 then 1 else
+    ((x.draw (t.val*x.L+(x.a-1)+i.val-1) % 1009 : Nat) : ZMod 1009)
+
+def EndpointInput.bandWeight (x : EndpointInput) (j i : Nat) : Nat :=
+  1 + x.draw (x.r*x.L + x.windowOffset j + (i-x.winStart j)) % 1008
+
+def EndpointInput.coordZ (x : EndpointInput) (t : Fin x.r) (i : Fin x.c) : ZMod 1009 :=
+  if t.val < x.c then
+    if t.val = i.val then 1 else 0
+  else
+    let j := t.val - x.c
+    if j < x.windowCount then
+      if x.winStart j ≤ i.val ∧ i.val < x.winEnd j then
+        ((x.bandWeight j i.val : Nat) : ZMod 1009)
+      else 0
+    else
+      if i.val = 0 then 1 else 0
+
+/-- First archived literal BAND request; no rank claim. -/
+def pilot1395 : EndpointInput := ⟨13,13,95,34,1,0,32,950⟩
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 10000000 in
+theorem pilot1395_geometry_input :
+    pilot1395.r = 135 ∧ pilot1395.windowCount = 40 ∧
+    pilot1395.bandWeight 0 0 = 673 ∧
+    pilot1395.bandWeight 0 1 = 894 ∧
+    pilot1395.bandWeight 0 2 = 825 ∧
+    pilot1395.bandWeight 39 93 = 322 ∧
+    pilot1395.bandWeight 39 94 = 790 := by
+  decide +kernel
+
+#print axioms pilot1395_geometry_input
+end RectangularH3.LowDeficit.BAND
+
+=== END BandRawCoordinates.lean ===
+
+=== BEGIN BandLiteralConormal.lean bytes=1603 sha256=fb997f39ef41138eaf5896f23f9dd9853f81d7240ba3328e4e279f94e4cc2266 ===
+import BandConormalTransport
+
+namespace RectangularH3.LowDeficit.BAND
+open Matrix
+open scoped BigOperators Matrix
+
+variable {K : Type*} [Field K] {a b c r : Nat}
+variable (x : Fin r → Fin a → K) (y : Fin r → Fin b → K)
+variable (z : Fin r → Fin c → K) (u : TensorIndex a b c → K)
+
+/-- A component of the literal transposed tangent at a third-arm column is
+exactly the radial equation for the corresponding stress slice k. -/
+theorem literal_third_arm (t : Fin r) (k : Fin c) :
+    ((tangentMatrix x y z)ᵀ).mulVec u (t, .inr (.inr k)) =
+      ∑ i : Fin a, ∑ j : Fin b, (x t i * y t j) * u (i,j,k) := by
+  simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, Fintype.sum_prod_type,
+    tangentMatrix, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+
+/-- The first arm is the stated contraction; it uses the *same* x,y,z,
+not a newly sampled collection of compressed equations. -/
+theorem literal_first_arm (t : Fin r) (i : Fin a) :
+    ((tangentMatrix x y z)ᵀ).mulVec u (t, .inl i) =
+      ∑ j : Fin b, ∑ k : Fin c, (y t j * z t k) * u (i,j,k) := by
+  simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, Fintype.sum_prod_type,
+    tangentMatrix]
+  calc
+    _ = ∑ q : Fin a, if i = q then
+          (∑ j : Fin b, ∑ k : Fin c, (y t j * z t k) * u (q,j,k)) else 0 := by
+      apply Finset.sum_congr rfl
+      intro q _
+      by_cases hq : i = q <;> simp [hq]
+    _ = _ := by simp
+
+end RectangularH3.LowDeficit.BAND
+
+#print axioms RectangularH3.LowDeficit.BAND.literal_third_arm
+#print axioms RectangularH3.LowDeficit.BAND.literal_first_arm
+
+=== END BandLiteralConormal.lean ===
+
+=== BEGIN ModularLift.lean bytes=3775 sha256=16c9f93001d3b884e544511e55ff50738ac694aa5e05da43bd7cbeccf0ab1a38 ===
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-!
+# Lift certificates from reduction modulo n to characteristic zero
+
+No map from ZMod n into a characteristic-zero field is assumed.
+The proof lifts a modular right inverse entrywise to integers and uses the
+fact that a determinant reducing to 1 cannot have been zero. This avoids
+choosing or computing a square ambient minor during certificate replay.
+-/
+
+namespace RectangularH3
+
+open Matrix
+
+section Base
+
+variable {I J F : Type*} [Fintype I] [Fintype J] [DecidableEq I]
+  [Field F] [CharZero F]
+
+/-- One nonzero modular determinant suffices for a nonzero characteristic-zero
+determinant. There is no primality premise. -/
+theorem int_det_nonzero_of_mod {p : ℕ} (A : Matrix I I ℤ)
+    (h : (A.map (Int.castRingHom (ZMod p))).det ≠ 0) :
+    (A.map (Int.castRingHom F)).det ≠ 0 := by
+  rw [← RingHom.mapMatrix_apply, ← RingHom.map_det] at h ⊢
+  intro hz
+  have hcast : ((A.det : ℤ) : F) = (0 : F) := hz
+  have hz' : A.det = 0 := Int.cast_eq_zero.mp hcast
+  exact h (by rw [hz', map_zero])
+
+/-- Use a modular right inverse for a possibly rectangular integer matrix.
+Neither the lifted square product nor its determinant is evaluated. -/
+theorem int_matrix_surjective_of_mod_rightInverse {p : ℕ} [Nontrivial (ZMod p)]
+    (A : Matrix I J ℤ) (B : Matrix J I (ZMod p))
+    (hAB : A.map (Int.castRingHom (ZMod p)) * B = 1) :
+    Function.Surjective (A.map (Int.castRingHom F)).mulVec := by
+  let B₀ : Matrix J I ℤ := B.map ZMod.cast
+  have hB : B₀.map (Int.castRingHom (ZMod p)) = B := by
+    ext j i
+    exact ZMod.intCast_zmod_cast (B j i)
+  have h₀ : ((A * B₀).map (Int.castRingHom (ZMod p))).det ≠ 0 := by
+    rw [Matrix.map_mul, hB, hAB, Matrix.det_one]
+    exact one_ne_zero
+  have hdet : ((A * B₀).map (Int.castRingHom F)).det ≠ 0 :=
+    int_det_nonzero_of_mod _ h₀
+  let A' : Matrix I J F := A.map (Int.castRingHom F)
+  let B' : Matrix J I F := B₀.map (Int.castRingHom F)
+  have hdet' : (A' * B').det ≠ 0 := by
+    simpa only [A', B', Matrix.map_mul] using hdet
+  have hs : Function.Surjective (A' * B').mulVec :=
+    Matrix.mulVec_surjective_iff_isUnit.mpr
+      ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hdet'))
+  intro y
+  obtain ⟨u, hu⟩ := hs y
+  exact ⟨B'.mulVec u, (Matrix.mulVec_mulVec _ _ _).trans hu⟩
+
+/-- A compact block proof of modular surjectivity can be lifted directly;
+there is no need to emit the modular right inverse. -/
+theorem int_matrix_surjective_of_mod {p : ℕ} [Nontrivial (ZMod p)]
+    (A : Matrix I J ℤ)
+    (h : Function.Surjective (A.map (Int.castRingHom (ZMod p))).mulVec) :
+    Function.Surjective (A.map (Int.castRingHom F)).mulVec := by
+  obtain ⟨B,hB⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp h
+  exact int_matrix_surjective_of_mod_rightInverse A B hB
+
+/-- Square finite-field kernel certificates imply characteristic-zero
+surjectivity. Requires a field structure for the modular matrix. -/
+theorem int_square_surjective_of_mod_injective {p : ℕ} [Fact p.Prime]
+    (A : Matrix I I ℤ)
+    (h : Function.Injective (A.map (Int.castRingHom (ZMod p))).mulVec) :
+    Function.Surjective (A.map (Int.castRingHom F)).mulVec := by
+  have hu : IsUnit (A.map (Int.castRingHom (ZMod p))) :=
+    Matrix.mulVec_injective_iff_isUnit.mp h
+  have hs : Function.Surjective (A.map (Int.castRingHom (ZMod p))).mulVec :=
+    Matrix.mulVec_surjective_iff_isUnit.mpr hu
+  exact int_matrix_surjective_of_mod (F := F) A hs
+
+end Base
+
+#print axioms int_det_nonzero_of_mod
+#print axioms int_matrix_surjective_of_mod_rightInverse
+#print axioms int_matrix_surjective_of_mod
+#print axioms int_square_surjective_of_mod_injective
+
+end RectangularH3
+
+=== END ModularLift.lean ===
+
+=== BEGIN ProjectedTangent.lean bytes=5315 sha256=70f36bb079191988b525623567e7957fb9a85395e2a5e5ad06bc842c6072278b ===
+import ProjectedLift
+import ModularLift
+import Target
+import Mathlib.Tactic.Ring
+
+/-!
+# Interface to the literal rectangular-H3 tangent matrix
+
+The finite certificate can prove surjectivity of the integral tangent at its
+modular coordinates by a projected front + residual test. Lifting to complex
+coefficients and then to the bounded integer grid needs no ambient finite
+elimination. This module does not discharge any H3 format's certificate.
+-/
+
+namespace RectangularH3
+
+open Matrix
+open scoped BigOperators
+
+abbrev TensorIndex (a b c : Nat) := Fin a × Fin b × Fin c
+abbrev ArmIndex (a b c r : Nat) := Fin r × (Fin a ⊕ (Fin b ⊕ Fin c))
+
+/-- Columns of the literal derivatives with respect to each factor
+coordinate. No tensor-product bases need to be expanded by the checker. -/
+def tangentMatrix {R : Type*} [Semiring R] {a b c r : Nat}
+    (x : Fin r → Fin a → R) (y : Fin r → Fin b → R) (z : Fin r → Fin c → R) :
+    Matrix (TensorIndex a b c) (ArmIndex a b c r) R :=
+  fun (i,j,k) (t,s) =>
+    match s with
+    | .inl h => if h = i then y t j * z t k else 0
+    | .inr (.inl h) => if h = j then x t i * z t k else 0
+    | .inr (.inr h) => if h = k then x t i * y t j else 0
+
+theorem tangentMatrix_map {R S : Type*} [Semiring R] [Semiring S] {a b c r : Nat}
+    (f : R →+* S)
+    (x : Fin r → Fin a → R) (y : Fin r → Fin b → R) (z : Fin r → Fin c → R) :
+    (tangentMatrix x y z).map f =
+      tangentMatrix (fun t i => f (x t i)) (fun t j => f (y t j)) (fun t k => f (z t k)) := by
+  ext ⟨i,j,k⟩ ⟨t,s|s|s⟩ <;> simp only [Matrix.map_apply, tangentMatrix] <;>
+    split <;> simp
+
+theorem tangentMatrix_action {R : Type*} [CommSemiring R] {a b c r : Nat}
+    (x : Fin r → Fin a → R) (y : Fin r → Fin b → R) (z : Fin r → Fin c → R)
+    (q : ArmIndex a b c r → R) (i : Fin a) (j : Fin b) (k : Fin c) :
+    (tangentMatrix x y z).mulVec q (i,j,k) = ∑ t : Fin r,
+      (q (t,.inl i) * (y t j * z t k) + x t i * (q (t,.inr (.inl j)) * z t k) +
+        x t i * (y t j * q (t,.inr (.inr k)))) := by
+  change (∑ s : ArmIndex a b c r, tangentMatrix x y z (i,j,k) s * q s) = _
+  rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro t _
+  rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
+  simp [tangentMatrix, ite_mul, Finset.sum_ite_eq']
+  ring
+
+theorem complexSpan_of_tangent_matrix {a b c r : Nat}
+    (x : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ)
+    (h : Function.Surjective (tangentMatrix x y z).mulVec) :
+    ComplexSpan a b c r := by
+  refine ⟨x,y,z,?_⟩
+  intro T
+  obtain ⟨q,hq⟩ := h (fun (i,j,k) => T i j k)
+  refine ⟨fun t i => q (t,.inl i), fun t j => q (t,.inr (.inl j)),
+    fun t k => q (t,.inr (.inr k)), ?_⟩
+  intro i j k
+  exact (congrFun hq (i,j,k)).symm.trans (tangentMatrix_action x y z q i j k)
+
+theorem complexSpan_of_mod_tangent {a b c r p : Nat} [Nontrivial (ZMod p)]
+    (x : Fin r → Fin a → ZMod p) (y : Fin r → Fin b → ZMod p) (z : Fin r → Fin c → ZMod p)
+    (h : Function.Surjective (tangentMatrix x y z).mulVec) :
+    ComplexSpan a b c r := by
+  let x₀ : Fin r → Fin a → ℤ := fun t i => ZMod.cast (x t i)
+  let y₀ : Fin r → Fin b → ℤ := fun t i => ZMod.cast (y t i)
+  let z₀ : Fin r → Fin c → ℤ := fun t i => ZMod.cast (z t i)
+  have hm : (tangentMatrix x₀ y₀ z₀).map (Int.castRingHom (ZMod p)) =
+      tangentMatrix x y z := by
+    have hx : (fun t i => Int.castRingHom (ZMod p) (x₀ t i)) = x := by
+      funext t i
+      exact ZMod.intCast_zmod_cast (x t i)
+    have hy : (fun t i => Int.castRingHom (ZMod p) (y₀ t i)) = y := by
+      funext t i
+      exact ZMod.intCast_zmod_cast (y t i)
+    have hz : (fun t i => Int.castRingHom (ZMod p) (z₀ t i)) = z := by
+      funext t i
+      exact ZMod.intCast_zmod_cast (z t i)
+    rw [tangentMatrix_map, hx, hy, hz]
+  have hc : Function.Surjective ((tangentMatrix x₀ y₀ z₀).map (Int.castRingHom ℂ)).mulVec :=
+    int_matrix_surjective_of_mod _ (hm ▸ h)
+  rw [tangentMatrix_map] at hc
+  exact complexSpan_of_tangent_matrix _ _ _ hc
+
+/-- Projected modular certificates feed directly into the existing literal
+bounded-grid theorem. Q, P and H are only the certificate spaces. -/
+theorem grid_of_mod_projected_tangent {a b c r p : Nat} [Nontrivial (ZMod p)]
+    {Q P H : Type*}
+    [AddCommGroup Q] [Module (ZMod p) Q] [AddCommGroup P] [Module (ZMod p) P]
+    [AddCommGroup H] [Module (ZMod p) H]
+    (x : Fin r → Fin a → ZMod p) (y : Fin r → Fin b → ZMod p) (z : Fin r → Fin c → ZMod p)
+    (π : (TensorIndex a b c → ZMod p) →ₗ[ZMod p] Q)
+    (e : P →ₗ[ZMod p] (TensorIndex a b c → ZMod p))
+    (u : H →ₗ[ZMod p] (ArmIndex a b c r → ZMod p)) (D : H →ₗ[ZMod p] P)
+    (hp : Function.Surjective (π.comp (tangentMatrix x y z).mulVecLin))
+    (he : LinearMap.range e = LinearMap.ker π)
+    (hu : (tangentMatrix x y z).mulVecLin.comp u = e.comp D)
+    (hD : Function.Surjective D) :
+    GridSpan a b c r :=
+  grid_of_complex (complexSpan_of_mod_tangent x y z
+    (surjective_of_projected_lift _ π e u D hp he hu hD))
+
+#print axioms tangentMatrix_map
+#print axioms tangentMatrix_action
+#print axioms complexSpan_of_tangent_matrix
+#print axioms complexSpan_of_mod_tangent
+#print axioms grid_of_mod_projected_tangent
+
+end RectangularH3
+
+=== END ProjectedTangent.lean ===
+
+=== BEGIN LowDeficitLift127.lean bytes=2862 sha256=4b7905a33a857472638aa5b42d6dc868eb116a6c8b0f2e0713fc217c2d7d0e0b ===
+import LowDeficitProjection127
+import NodalPlateau
+
+/-! Truth at the penultimate plateau is genuine geometry. Only the remaining
+endpoint outputs are arguments to the final wrapper. -/
+namespace RectangularH3.LowDeficit127
+open scoped Nat
+
+/-- No endpoint witness or rank hypothesis is used in this verified band. -/
+theorem actual_grid_through_penultimate {a b c : Nat} (h : Strict a b c)
+    (hE : deficit a b c ≤ L a b + 1) :
+    GridSpan a b c (expected a b c) :=
+  Nodal.penultimate_grid h hE
+
+/-- Residual proof interface: the witness may be at the true maximum
+or, for example, the last point before THIRD's separately handled tail.
+Its type is actual GridSpan at the fixed critical count. -/
+def NeedWitnesses : Prop :=
+  ∀ {a b c e : Nat}, 13 ≤ a → a ≤ b → L a b+1 < e → e ≤ 3*b →
+    0 < a*b-e → liveLo a b e ≤ c → c ≤ liveHi a b e →
+    ∃ d, c ≤ d ∧ d ≤ liveHi a b e ∧ GridSpan a b d (a*b-e)
+
+theorem row3_of_actual_witnesses (H : NeedWitnesses) {a b c : Nat}
+    (h : Strict a b c) (ha : 13 ≤ a) (hE : deficit a b c ≤ 3*b) :
+    GridSpan a b c (expected a b c) := by
+  by_cases hsmall : deficit a b c ≤ L a b+1
+  · exact actual_grid_through_penultimate h hsmall
+  let e := deficit a b c
+  have hlong := long_of_low_deficit h ha hE
+  have hL : 3 ≤ L a b := by
+    unfold L
+    have := h.ordered₁
+    omega
+  have hgap : L a b+5 ≤ c := by omega
+  have he : 0 < e := by dsimp [e]; omega
+  have hRpos := expected_pos h
+  have hden : 0 < a+b+c-2 := by have := h.ordered₁; have := h.ordered₂; omega
+  have r_le : expected a b c ≤ a*b := by
+    unfold expected
+    apply (_root_.ceilDiv_le_iff_le_mul hden).mpr
+    rw [Nat.mul_comm (a+b+c-2)]
+    exact Nat.mul_le_mul_left (a*b) (by have := h.ordered₁; omega)
+  have hR : 0 < a*b-e := by unfold e deficit; omega
+  obtain ⟨hl,hh⟩ := (live_iff ha h.ordered₁ he hR).mp ⟨h,hgap,rfl⟩
+  obtain ⟨d,hcd,hd,hw⟩ := H ha h.ordered₁ (by omega) hE hR hl hh
+  exact concrete_grid_from_live_point ha h.ordered₁ he hR hl hcd hd hw
+
+/-- Convenient special case where all residual witnesses were stored at
+the upper critical endpoint. -/
+def NeedEndpoints : Prop :=
+  ∀ {a b e : Nat}, 13 ≤ a → a ≤ b → L a b+1 < e → e ≤ 3*b →
+    0 < a*b-e → liveLo a b e ≤ liveHi a b e →
+    GridSpan a b (liveHi a b e) (a*b-e)
+
+theorem row3_of_actual_endpoints (H : NeedEndpoints) {a b c : Nat}
+    (h : Strict a b c) (ha : 13 ≤ a) (hE : deficit a b c ≤ 3*b) :
+    GridSpan a b c (expected a b c) := by
+  apply row3_of_actual_witnesses ?_ h ha hE
+  intro a' b' c' e' ha' hab' hlow hhigh hR hlo hhi
+  exact ⟨liveHi a' b' e',hhi,le_rfl,H ha' hab' hlow hhigh hR (hlo.trans hhi)⟩
+
+#print axioms actual_grid_through_penultimate
+#print axioms row3_of_actual_witnesses
+#print axioms row3_of_actual_endpoints
+end RectangularH3.LowDeficit127
+
+=== END LowDeficitLift127.lean ===

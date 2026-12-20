@@ -1,0 +1,2342 @@
+FIRSTAXES 独立引き継ぎ（第4版・UTF-8、巨大ログなし）
+
+対象は厳密な公式区間、4≤a≤12、c≥L+5、L=a+b−2。統合証明の行2原文を全文収録し、逆算原資料、主要な実幾何原文、SIX_ONE型のLean閉包、実終端127、および最新の公式型を添付した。原文が参照する巨大な有限証明書や全ての引用元は含めない。その枝の入力が足りないときは R と明記し、数値件数や引用を精密なLean証明として置き換えない。
+
+原文の固定パスは d367950139538e540e52769a5f49dd9bf3ef0db7 の PaperProofFromH3-Integrated/Axes と、行2原文内の各参照コミット。Leanは4.33.1、mathlib 0df444a360eaa60ab8c11dca51a86af692955474。原文では 127 は旧非パラメトリック Scope を使う。最新の PaperRows.firstAxes は tail をもつので exact 型は official-root-types.log を優先し、旧型をそのまま import で代用しない。
+
+着手順：Strict＋E≤Lは既存の実終端。区間の整除は既存の実格子定理へ。6行長軸のSIX_ONEは同じ所有腕・外側枠・受信先を固定し、ActualGrid143/ReceiverToGrid145の各仮定に実際の構成を供給する。独立に選んだ配置を結合しない。a=7〜12の各幅は原文の別ケースをそのまま辿る。巨大全域がこの資料の時点でKになったものではない。上位枝や出典を利用する際も正しい幅・欠損・低側区間の仮定を確認する。公式提出なし。
+
+=== BEGIN MASTER-ROW2-ORIGINAL.md bytes=14305 sha256=0a01e4b516659d274e6e8bcbdaee2a618fefd6a4c2a68d9e6421be1d7a03db81 ===
+# Master row 2: first axes \(4\le a\le 12\) after the fourth gap
+
+This note is the exact dispatch of the **existing** fixed paper proof to row 2 of the strict official theorem. Assume throughout
+\[
+4\le a\le 12,\qquad a\le b<c<(a-1)(b-1),\qquad
+L=a+b-2,\quad t=c-L\ge 5,\quad
+R=\lceil abc/(L+c)\rceil,\quad E=ab-R=\lfloor abL/(L+c)\rfloor .
+\]
+The prior row already handled \(t\le 4\). The inclusive endpoint is not used. A positive exit below means that the stated paper theorem gives a nonzero minor of the **actual** critical tangent matrix, possibly via an auxiliary dominance argument. Numeric counts by themselves are not positive exits.
+
+## Frozen references
+
+Read all paths in this tab\le under `Friedland/Workstreams/RECT-H3` of the research repository at the named revision. Dag roots are the original complete H3 paper at **406860f29b06ae98dba887dbedf753496ea0803d**, `2026-12-16/complete-rectangular-h3/{PROOF,DEPENDENCIES}.md`, and the later original-argument audit at **27e4edff294658a3bf61af1cb7d04686439c14aa**.
+
+| Label | Commit and directory/file |
+|---|---|
+| FOUR | `58927f725f961e631b70391e5c009c50cb93fe14`, `2026-12-15/four-row-interpolation-and-period-extension/EVEN_FOUR.md`; `2026-12-15/omitted-label-and-gale-displacement/odd-four.md` |
+| Actual seams | `f94366e37d788993254a756b8daa7d86ddb8dfd0`, `2026-12-17/PaperProofFromH3-ActualSeams` |
+| FOUR/FIVE audit | `27e4edff294658a3bf61af1cb7d04686439c14aa`, `2026-12-17/PaperProofFromH3-FourFive` |
+| FIVE and POLES | `72f08c7bb48c600aeeb26a8b768d110bcc00f6b8`, `2026-12-16/five-rows-and-third-width` |
+| SMALL, SIX_ONE, IC, REP | `460ee1606f18e241b197b20950df43c90e6314b1`, `2026-12-16/core-seam-and-repeated-eigenslot`: PROOF §4, SMALL_SEAM, SIX_ONE, INTEGER_CENTRED, REPEATED_EIGENSLOT. MIX is `2026-12-16/half-billion-and-middle-strips/MIXED_FIRST_INTERIOR.md` at the same revision. |
+| SECOND, LOW_DIAGONAL | `1936ed53cae4b34c0c7621bc9674300a962f2525`, `2026-12-16/full-second-width-and-small-axis-closure` |
+| SIX | `770ee67351d44ac9d36489d8f7579c205863e9e1`, `2026-12-16/six-row-closure` |
+| SEVEN | `b505b83240697dd4a9fd9153709471ad18f56122`, `2026-12-16/seven-eight-closure` |
+| THIRD and NINE_TEN/NINE_TWENTYFOUR | `86a6ee8426471beec4089b22aa4eda229bd8e4aa`, `2026-12-16/first-gap-and-widthfree-third` |
+| TEN | `5c58829710602c07debca018ee104c7769434c83`, `2026-12-16/nine-ten-and-core-fans` |
+| ELEVEN | `43bae3607abe7242e4c23cc53e7fd4f7fe8072a9`, `2026-12-16/eleven-hundred-and-fourth-gap` |
+| TWELVE | `1660eff1a996e3ec08a68beabc19a621409667b0`, `2026-12-16/twelve-sixtyfive-and-seam-atlas` |
+
+## A. Smallest axes
+
+* **\(a=4\).** For even \(R\) apply FOUR's two-plane interpolation. For odd \(R=2m+1\) set \(D=m-b, d=D+2, k=b-D-1, \ell=c-m-1\). Since \(c>L\), the supplements have exactly the required long-third hypothesis. Use FOUR/FIVE audit's OddBalanced for \(k\ell-md\le0\), including the special square-pencil witness at \(D=0\); use Actual seams' Four/ODD-FOUR-PAIRED.md with the preceding tail supplement for \(k\ell-md>0\). These cases are disjoint, including equality in the balanced branch. The earlier even polynomial-bin interpolation is an input of both constructions, not a new numerical claim.
+* **\(a=5\).** Apply SECOND/SMALL_SEAM first for \(E\le 2b\), then use the three disjoint width bands \(b\le 40, 41\le b<2600, b\ge 2600\). The first uses SMALL item 4 (not the narrower SMALL_SEAM conclusion) and FOUR/FIVE audit's NarrowFive; the original source reference was missing for \(E>2b,b\le 40\). The second is the live FIVE mixed/repeated proof with 26 chain endpoints (the three old dense endpoints have \(t=3\)), and the third uses the three actual LOW_DIAGONAL/MIX/REP strips of the WideFive and LowWideFive audit. On the last band, \(E>2b\) entails \(2t<L=b+3\): even the stronger \(5bL/(2L+t)\ge2b+1\) holds. The MIX end \(b/2-130\) is at least the REP start \(9b/20\) precisely because \(b\ge 2600\); REP reaches \(b-315\ge (b+3)/2\). Hence no parity, rounding or uncovered width survives.
+* **\(a=6\).** Use SMALL for \(b\le 30\), SECOND and SIX_ONE for \(E\le 2b+1\). Thereafter \(b\ge 31,E\ge 2b+2\).
+  * If \(c\ge 2b\), put \(s=c-2b\ge0\). Then
+    \(E-2b=\lfloor 2b(8-s)/(3b+4+s)\rfloor\). For \(s\ge5\), this is at most 1, so \(0\le s\le 4\). At \(b\ge 4320\), IC's \(q=2\) has \(K=E/6\ge 1440=max(40a^2,6a(q+1)^2)\) and \(3K\ge b+1\), hence its actual lift applies. At \(31\le b<4320\), SIX_GATES §5 line 3 has 21,445 integer candidates and no unselected case. The accepted gates are IC, REP or divisibility with the same tested hypotheses, not a tensor-rank sample.
+  * If \(c<2b, b\ge 2600\): LOW_DIAGONAL/MIX/REP reaches \(t=b-330\), with the small analytic or exact integer overlap furnished by LOW_DIAGONAL §4 / SIX_GATES §5 line 4 for \(2600\le b<2800\). SIX_GATES §4 covers \(t\ge b-330\), still with \(c<2b\). In particular it is not the earlier \(b\ge 60000\) seam with a weakened domain.
+  * If \(c<2b, 31\le b<2600\): SIX_GATES §§1–3 and §5 line 2 select the sufficient gates on the below-2b enumeration. Of the broad 150 set aside, 50 have \(b\le 30\). The 45 with \(31\le b, t\le 20\) are in GAP's all-width small-gap result and the 55 with \(31\le b, t>20\) are checked members of the 97-triple ledger by check-lists.py, not inferred from its count. Restriction to \(t\ge 5\) only shrinks those inputs. GAP's local certificates lift using its own genuine cluster rule (203 tests, 195 distinct matrices); its two joint rows \((6,39,70; R=145)\) and \((6,42,76; R=157)\) remain live: rank 1929 and 2249 respectively in the normalized radial quotient before any collision. Their ranks are pinned in joint.log; they are not ambient matrix sizes or evidence for unrestricted \(t\).
+
+## B. Seven and eight rows
+
+Apply SECOND at \(E\le 2b\). Use these exact width cutoffs for the rest:
+
+* **\(b\le 77\):** SEVEN/BAND plus seven.log/eight.log. The 9,054 maxima of the source partition all \(c>L,E>2b\) by fixed \((a,b,E)\). Direct enumeration confirms 3,937 and 5,117 maxima; after \(t\ge 5\), 3,656 and 4,838 are needed (4,549 and 6,297 input triples respectively). This count concerns this route as stated, not minimal dependencies under every possible overlapping theorem.
+* **\(78\le b<600\):** First use the upper inputs FIVECORE at \(a=7, E\le (4-\sqrt2)b\), or POLES at \(a=8, E\le 3b\). This is where the first-axis-specific bounds matter: THIRD is not applied on \(a=7\). At \(t\ge b\), \(E/b\le aL/(2L+b)\), a decreasing function of \(b\) on this band, bounded by \(581/244<(4-\sqrt2)\) at \(a=7\) and \(672/246<3\) at \(a=8\), so the rest has \(t<b\). SEVEN_EIGHT §5's exact integer selector and EXTRA close that rest, without upgrading its count to a rank assertion. In the 36-entry EXTRA log, precisely \((7,78,88),(7,80,90)\) have \(t\ge 5\), both literal BAND certificates.
+* **\(b\ge 600\):** At \(1\le t\le 3b/4\), SEVEN_EIGHT §§1–3 use genuine receiver rows with simultaneous nonempty opens, MIX up to \(.43b\) and REP from there. If \(t>3b/4\), use the upper inputs again, since the increasing function of \(L/b\) \(a(L/b)/(2(L/b)+3/4)\) is at most \(4235/1660<4-\sqrt2\) at \(a=7\) and \(4848/1662<3\) at \(a=8\). These rational comparisons use the respective \(L\)'s at \(b=600\); any integral endpoint already lies in the first band. The numerical upper bound merely chooses the cited geometric theorem.
+
+## C. Nine and ten rows
+
+Apply THIRD at \(E\le 3b\) (here \(a\ge 9\)); this is a sublemma for the active row, not a circular application of the later master row. Where \(E>3b\):
+
+* **\(b\le 64\):** TEN/narrow's exact plateau selection, original lower-band predicates, actual normalized MIX/REP/SECTOR lifts, and 447 + 680 literal fixed-\(R\) endpoint witnesses in its nine.log and ten.log. Substituting \(t\ge 5\) leaves 434 + 673 entries relevant to this leaf (the chosen endpoint can be below the largest plateau endpoint only after a separately verified terminal run).
+* **\(b\ge 65, c\ge 2L-5\):** TEN/FLANK9 and FLANK10. FLANK9 uses the genuine HIGHER construction and contact inequalities in the new domain, not the theorem's narrower \(E\le 3b\) statement. FLANK10 uses the actual five records and six after fresh-radial projection, proving movement survives at the same genuine quotient. The fixed POLES matrices are auxiliary inputs to this geometry, not samples of these infinite formats.
+* **\(65\le b<600, c\le 2L-6\):** NINE_TEN for \(4t\le 3b\), and TEN/SEAM_9_10 for \(4t>3b\). The lower gate leaves exactly \((10,65,116),(10,67,119),(10,68,122)\), all live, and their three literal minors are in **THIRD's directory** ten.log, distinct from the 680 narrow TEN ten.log rows. Both halves use sufficient gates, with no extrapolation from these three ranks.
+* **\(b\ge 600, c\le 2L-6\):** NINE_TWENTYFOUR up to \(4t\le 3b\), and TEN/SEAM_9_24 thereafter. Both hypotheses meet at integral equality. Do not use the finite NINE_TEN gates as a proof beyond their finite scope.
+
+## D. Eleven rows
+
+Apply THIRD at \(E\le 3b\); otherwise:
+
+* At \(b\le 69\), ELEVEN §3's exact integer selector and the 912 BAND endpoints in eleven.log (909 after clipping to this row; widths 65–69 **included even on the upper flank**).
+* At \(b\ge 70,c\ge 2L-5\), ELEVEN §§1–2 (18 fixed auxiliary ordered block tests for one actual eight-row core, then actual scalar-reserve lift). The source/target distinct-block condition preserves the common real product setup and does not add the diagonal condition in a distinct block, even of the same block size. The auxiliary rank gives a geometric dominance, not a finite-rank extrapolation.
+* At \(70\le b\le 599,c\le 2L-6\), ELEVEN §3's middle finite selection applies. It checks 177,815 in the broader \(t\ge 3\) scope, with genuine MIX/REP/SECTOR gates, and the seven separate plain ladder/slot-load allocations. Only four of those allocations are live: \((b,c)=(78,92),(181,196),(183,198),(185,200)\), with slacks \(22,48,50,49\) respectively. A plain packet's projected span uses the genuine SECOND_GAP §1 ladder rows; an integer capacity alone would not suffice.
+* At \(b\ge 600,c\le 2L-6\), NINE_TWENTYFOUR and SEAM_9_24 as for axes 9–10. In both lower-\(c\) bands, \(E>3b\) was automatic even before the THIRD exit, since \(E\ge\lfloor11b/3\rfloor>3b\).
+
+## E. Twelve rows
+
+Apply THIRD on \(E\le 3b\). Otherwise invoke:
+
+1. FOUR_SLOTS on \(b\ge 62, c\ge 2L-5\), a common four-slot geometric lift, not the bounded \(b\le 64\) remainder. This includes \(b=62,63,64\) on the upper side.
+2. For \(b\ge 65, c\le 2L-6\), NEAR12 if \(b\le 599\) (the checked split ladder plus actual local gates); NINE_TWENTYFOUR/SEAM_9_24 if \(b\ge 600\). Here \(L=b+10\), and \(5\le t\le L-6\) has \(b\) possibilities. All are strictly admissible and \(E\ge 4b>3b\) throughout, giving \(177,620\) inputs for NEAR12. Its accepted packet counts must be coupled with SPLIT_LADDER's genuine row and same-configuration arguments.
+3. The exact complement is \(12\le b\le 64, t\ge 5, E>3b\) and \((b\le 61 \text{or} c\le 2L-6)\). Use TWELVE §§2–3's exact selector, audited allocation gates, and the 1,110 remaining BAND ranks in twelve.log. The \(b\ge 65\) theorem for \(a=13,\ldots,24\) is **not** used here: it is a later master row with further MARKED_ATLAS/NARROW_FANS cutoffs \(273/274\).
+
+These integer cutoffs give an exhaustive, disjoint ledger after each stated earlier exit. No case is assigned \(c\) through a gap at \(2L-6,2L-5\), \(b=61,62\), \(64,65\), \(69,70\), \(77,78\), \(599,600\), or \(2599,2600\).
+
+## F. Actual minors and the official marks-first conclusion
+
+For a fixed \(a,b,E\) with \(R=ab-E\), the entire critical plateau in \(c\) follows from \(R-1<abc/(L+c)\le R\):
+\[
+\lfloor(R-1)L/(E+1)\rfloor+1 \le c\le \lfloor RL/E\rfloor.
+\]
+Intersect it with the strict domain and branch cutoffs. If a genuine rank test holds at \(c_0\) within a plateau, any surjective \(C(c_0)\to C(c)\), \(c\le c_0\), sends the **entire actual** tangent image onto the smaller space: the first two products project in their third factor, and the third velocity can be freely lifted. There is therefore a full minor at the smaller size, still with exactly \(R\) marks. No enlargement to a larger \(c\) or jump between plateaux is justified.
+
+For a literal BAND certificate let \(W\subset(A\otimes B)^*\) be the annihilator of the \(R\) pair products, whose independence is checked. Third arms impose that a conormal tensor is \(T:C\to W\). First and second arms impose \(M_iT(z_i)=0\) for the true fixed-pair contractions \(M_i\). With \(z_i=e_i\) for the first \(c\) labels, write \(T(e_i)=K_i v_i\) using the computed kernel of \(M_i\). The remaining equations are exactly \(\sum_i z_{ji}M_jK_i v_i=0\); BAND's frontier elimination checks triviality of this whole kernel, not a collection of ranks of contact spaces. Each exact modulus check is thus at the level of the original tangent matrix, and the same integer factor coordinates supply a nonzero characteristic-zero minor. One never transfers an arbitrary modular kernel basis. The scope scan checks metadata for all cited endpoint logs and regenerates the two seven/eight small-width partitions. A separate C++ replay reruns the five live seven-row EXTRA and ten-row lower-interior witnesses, matching their exact pinned lines. It does not replay or replace the other already archived certificates.
+
+For any route, the actual Jacobian columns are the three terms \(u_i\otimes y_i\otimes z_i\), \(x_i\otimes v_i\otimes z_i\), \(x_i\otimes y_i\otimes w_i\) at each label. Some \(abc\times abc\) minor is a nonzero polynomial over the integers, degree at most \(2abc\) in total, hence in each variable. Repeated univariate interpolation on \({0,\ldots,2abc}\) selects a single fixed common label tuple. The same matrix then solves the linear equation for **every** target tensor after choosing that tuple; this is stronger than choosing labels after a target.
+
+**Audit boundary.** This is a theorem-level integration invoking the pinned proofs and their verified tests with explicit scopes. The exact index clipping and five live replays are newly checked; all cited geometric subproofs are not independently reproved in this note. No uncovered numerical cell was found in this dispatch. No new route, Lean run, or official acceptance is claimed.
+
+=== END MASTER-ROW2-ORIGINAL.md ===
+
+=== BEGIN FIRSTAXES-BACKWARD-ORIGINAL.md bytes=7831 sha256=5db2114f0d5d2ec74024563b56fa0beb02df17be7ca3678ce2f7f47dfd8a17f8 ===
+# Exact H3 backward slice: first axes 8 through 12
+
+Work at strict upper endpoint only. A leaf must give the full literal tangent map at critical \(R\), not simply a generic rank bound for some different parameter. Use \(t=c-L,\ L=a+b-2,\ E=ab-R\). Routes below are at cb28a4ca40e214bce2bbf472dfc1de2d1c393291; names refer to fixed paper files listed in SOURCES.txt.
+
+| Axis | Dispatch after common exits | Finite versus uniform geometry |
+|---|---|---|
+| 8 | Remove \(c\le L\) and \(E\le2b\). For \(b\le77\), BAND; for \(78\le b<600\), stop via the eight-row \(E\le3b\) theorem and use SEVEN_EIGHT §5 below that stop; at \(b\ge600\), use §§1–3 up to \(t\le3b/4\), then the eight-row \(E\le3b\) exit. | The BAND total 9,054 is for both axes 7 and 8, not axis 8 alone. EXTRA's 36 cases and FIVECORE's upper exit are axis 7 only; neither is an axis-8 dependency. |
+| 9,10 | At \(b\le64\), narrow; this selector starts after \(c\le L+1\) and THIRD, and consumes the positive/divisible/reduced/higher decisions only when their exact tests hold. At \(b\ge65\), the corresponding FLANK, low-gap and seam routes in the TEN integration. | Narrow’s genuine BAND residuals: 447 at axis 9, 680 at axis 10. REP is the accepted regular route there; do not count unsuccessful mixing. FLANK10’s old-radial projection and geometry are separate from the finite narrow ranks. |
+| 11 | Remove \(c\le L+2\) and \(E\le3b\). Upper \(c\ge2L-5\) at \(b\ge70\) uses ELEVEN §§1–2. At \(b\ge600\) the lower \(L+3\le c\le2L-6\) uses NINE_TWENTYFOUR and SEAM_9_24. The remaining regions are all surviving \(c\) at \(11\le b\le69\), and that lower band at \(70\le b<600\). | First bounded region: 912 BAND maxima following exact gate reductions. Second bounded region: 177,815 scalar layout checks, including seven terminal plain-ladder slot allocations, not seven dense rank calculations. The 18 finite core tests support a uniform quotient realization. |
+| 12 | Remove \(t\le4\) and \(E\le3b\). Upper \(c\ge2L-5\) at \(b\ge62\) uses FOUR_SLOTS. Lower \(L+5\le c\le2L-6\) at \(65\le b<600\) uses NEAR12; at \(b\ge600\) use NINE_TWENTYFOUR and SEAM_9_24. The bounded selector is \(b\le64\) and either \(b\le61\) or \(c\le2L-6\) after the common exits. | Bounded selector: 4,039 intervals, 4,532 triples, 1,110 literal BAND maxima. The six auxiliary FOUR_SLOTS tests are finite core tests, not ambient twelve-axis ranks. The atlas theorem for \(13\le a\le24\), SIXTYFIVE and the no-internal-donor regression are not needed for the axis-12 dispatch. |
+
+At fixed \(a,b,E\), the \(c\)-plateau follows from the exact ceiling:
+\[
+ R-1<abc/(L+c)\le R\quad\Longleftrightarrow\quad
+ (R-1)L<(E+1)c,\qquad Ec\le RL .
+\]
+Thus projection from a successful maximum never changes the label count \(R\), provided the terminal run already removed from the plateau is treated separately. To prove the projection step, any surjection \(C_{\max}\to C\) maps each of the three literal tangent arms to the corresponding lower arm (for the third arm use surjectivity). A general surjection keeps all third factors nonzero. The projected tuple therefore supplies a nonzero maximal minor for the lower format. Finite-field witnesses first lift via the same nonzero literal minor with integer entries, obtained by lifting the field coordinate representatives. Finally interpolate a nonzero minor of the *lower* format, with total degree at most \(2abc\), on \(\{0,\ldots,2abc\}\) in each coordinate. Fix the resulting tuple before taking any target tensor. Neither an upper equality proof nor a generic-rank lower bound is needed for this passage.
+
+## The shared correction in the twelve-row four-slot lift
+
+Here is the actual simultaneous-rank step of FOUR_SLOTS §2, independent of the arithmetic and of any assumption that each product gets its own correcting mark. Assume its six realizable general \(B\)-planes \(U_i\subset V'\), where \(B=b-6\), \(\dim V'=4B+d,\ 0<3d\le B\), and assume §1's generic scalar product basis. Fix one spare row. Give each assigned scalar product an edge \(\{r,s\}\) of the \(3\)-by-\(3\) complete bipartite graph with at most two products per edge (at most 14 assigned versus 18 available). Put \(D_{rs}=V'/\sum_{i\ne r,s}U_i\), of dimension \(d\).
+
+For a vertex \(r\), the three quotient maps \(V'\to D_{rs}\) are jointly surjective: for each \(s\) the plane \(U_s\) fills that quotient (five planes span) and vanishes at the other two, since there it belongs to the killed four-plane sum. All three maps involve only the five planes other than \(U_r\). Since \(B\ge3d\), restriction to a general \(U_r\) remains surjective. The six resulting conditions meet on the irreducible six-plane parameter space.
+
+Let \(u_i=F_iw_{ji}\) be the *one* vertical correction per selected mark for this spare row. Modulo the four planes available to a product \(z=(e_j+x_0)\otimes y\) assigned to \(rs\), the limiting right-side equation is \(y_r[u_r]+y_s[u_s]=-[C(z)]\) in \(D_{rs}\). One product allows any right side since each listed coefficient is nonzero. For two products, the two-by-two matrix of their \(r,s\) coordinates is invertible by the scalar basis property. Solve the projected choices edge by edge, then lift all three requested projections at a vertex using the one map \(U_i\to\bigoplus D_{is}\) just proved onto. Finally the private four slots for each product supply the difference lying in its four-plane sum. This proves onto for *all* prescriptions, not separate existence with inconsistent \(u_i\).
+
+For exact finite \(\lambda\), replace the slot vector by \(\lambda^{-1}\widehat v\). Its coefficient is \(F_\ell+\lambda^{-1}F_{x_0}\); the displayed surjective specialization at \(\lambda^{-1}=0\) proves a nonzero polynomial minor and hence surjectivity at a common nonzero finite \(\lambda\), simultaneously for four spare rows. At most \(4\cdot14\le B\) slots on any spare are required, so independence of those vectors is a nonempty open of the linear domain. A surjective linear map carries any such open to a set containing a nonempty open: choose linear splitting and note that a nonzero defining polynomial on the domain stays nonidentically zero in the kernel parameters over a nonempty open of base values. Since the scalar products plus diagonal marks are a basis of the scalar kernel, the values \(C(z)\) range independently there. We have therefore proved the needed generic joint realization *with* independent slots, not asserted independence over a fixed nongeneric right side.
+
+Define \(G_j\widehat v=\lambda F_\ell\widehat v\) on each independent slot and zero on its basis completion. This supplies actual product kernel vectors \((e_j-\lambda e_\ell)\otimes\widehat v\), plus basis-completion products on that spare row. Lifting each scalar product subtracts \(\lambda^{-1}\sum\widehat v\) from its middle factor. The corrected scalar values obey the exact equation, so the lifted product is in the kernel. The allowed triangular domain change fixes mandatory crossed cells and only changes the private scalar cell as in the paper. Radial independence follows by projecting first to scalar columns (independent original scalar products and marks), then to spare core rows (full bases), then to the eight-row quotient kernel. There are \((8B-\dim V')+4B+(72-13)=12b-E\) independent products. The core and scalar outputs are onto, so these span the full actual quotient kernel. The remaining HIGHER contact exit consumes the resulting joint record, not a product of separately supplied records.
+
+**Boundary of this receipt:** The shared four-slot implication and plateau-to-grid passage are independently proved here. SIX_GATES, the wide FLANK contact inputs, the core differential certificates and existing finite rank logs are cited, not independently replayed. No Lean or official acceptance is asserted.
+
+=== END FIRSTAXES-BACKWARD-ORIGINAL.md ===
+
+=== BEGIN INTEGER_CENTRED.md bytes=20029 sha256=99add68f3715329c43a47c43da3293d6ed252cf8b9ac6cef68d95cc41e2b8148 ===
+# Integer-centred packets: fresh marks, rank-one returns, and a symmetric background
+
+**M.** For $4\le a\le b<c<(a-1)(b-1)$ use $L=a+b-2<c$, $R=\lceil abc/(L+c)\rceil$, $E=ab-R$, $\sigma=RL-cE$. Put $K=E/a$ and choose an integer $2\le q\le a-3$. The true critical tangent rank is $abc$ and the H3 integer-grid witness exists whenever
+$$
+ K\ge\max(40a^2,6a(q+1)^2),\qquad
+ c\ge qb,\qquad (q+1)K\ge b+q-1.                         \tag{0}
+$$
+This includes **every exact integer ray $c=qb$ in this $q$ range** with the displayed width gate. In particular at $q=2$ only $K\ge40a^2$ is needed. We also give an exact sufficient criterion below. Neither a parity nor a positive critical slack assumption is made. The proof avoids both the large-$d$ and the large-$n-2d$ gates of the earlier switch tests in this seam. No finite-field computations are used.
+
+The genuine basic operations are those of the corrected PS §2 (2026-12-16/interior-switches-and-wide-diagonal/PRIMAL_SWITCHES.md), with the new returns described below. In particular the satellite scale is $\epsilon^{1/2}$, not one. All geometry is over $\mathbf C$.
+
+## 1. Parameters and exact gates
+
+Use cyclic owners modulo $a$, $K_i=\lfloor(i+1)K\rfloor-\lfloor iK\rfloor$, $M_i=b-K_i$. At source $i$ take $F_i=\{i+1,\ldots,i+q-1\}$ full, $g=i+q$ primary and $s=g+1$ satellite. Thus at $g$ the incoming source with satellite $g$ is $j=i-1$. Put
+$$
+ \begin{aligned}
+ d_i&=M_i-1-\sum_{f\in F_i}(K_f-1),&
+ h_i&=\min(d_i,K_s-1),\\
+ \ell_g&=c-\sum_{h=i+1}^g M_h,&
+ X_g&=K_g\ell_g-\left(R-\sum_{h=i+1}^g M_h\right).
+ \end{aligned}
+$$
+Choose nonnegative integers $\sigma_g$ summing to $\sigma$, and solve
+$$
+ y_g-y_{g-1}=M_i d_i-X_g-\sigma_g .
+$$
+The increments sum to zero by the full-edge cancellation of PS §1. Take nonnegative integer solutions, allowing a common shift. Divide $y_g=l_i h_i+p_i$, requiring $0<p_i<h_i$. Use $l_i$ fully switched labels, one mixed label, and $n_i=M_i-r_i$ regular labels, $r_i=l_i+1$.
+
+Here are sufficient gates at each source, with $K_+=\max K_u$:
+$$
+ \begin{gathered}
+ 0<K_i<b,\quad 1\le d_i\le K_g-1,\quad d_i\le K_s,\quad
+ n_i\ge K_+,\quad n_i\ge K_s+d_i-p_i,\\
+             \ell_g\ge M_i-l_i+l_j+1 .                        \tag{1}
+ \end{gathered}
+$$
+We will also use the following reserve test. Call a source ordinary-only at $g$ if it is exterior (outside $i+1,\ldots,g$) and different from $i,j$. Put $m_u=M_u-K_{u+q+1}$, the dimension of the raw exceptional space at $u$. If all $m_u\ge K_+$ use the **wide** gate
+$$
+                     K_g-p_j-1\ge 2l_i .                      \tag{2a}
+$$
+Alternatively put $R_g^*=l_i+\sum_{u\ {\rm ordinary\!-\!only}}r_u$ and use the **narrow** gate
+$$
+ p_j+1+R_g^*\le\min(K_g,\min_u m_u),\qquad
+                     K_g-p_j-1\ge R_g^*+l_i .                \tag{2b}
+$$
+The symbols $m_u,R_g^*$ here have no relation to contact dimension or critical rank.
+
+## 2. Genuine source rows, including a rank-one return
+
+Use generic quotient maps $P_v:\mathbf C^b\to V_v$ with $\dim V_v=K_v$, $U_v=\ker P_v$. At $i$ abbreviate $U=U_i$, $\pi_v=P_v|_U$, $d=d_i$, $p=p_i$, $n=n_i$. Let $\Psi$ be a basis of $U$ with ordered columns $u_k$, the exceptional columns (full switches and mixed $e$) lying in $\ker\pi_s$. As in PS §2 take
+$$
+ L_k=\{u\in U:\ \pi_f u\in\langle\pi_f u_k\rangle,\ f\in F_i\}/\langle u_k\rangle ,
+ \qquad
+ C_k=\pi_s\Psi D_k\Psi^{-1}|_{L_k}\quad (k\ {\rm exceptional})
+$$
+where $D_k$ has diagonal $(t_v-t_k)^{-1}$ away from $k$, zero there, for distinct slopes $t_v$. The full pivot dimension gives $\dim L_k=d$. Impose $\operatorname{rank} C_e=p$, $\operatorname{rank} C_k=d$ at the other exceptional labels. This is the **stronger** incidence before quotient at the mixed label, used here at all sources.
+
+Use the genuine first radial limit, then the full and satellite limits exactly as in PS §2: middle vectors $u_k+\epsilon^2 u'_k$ at the exceptional labels (free $u'_k\in U$), full slopes $t_k$, satellite velocity $\epsilon^{1/2}$ times the exceptional indicator, primary velocity $\epsilon t_k$ (linear), all other velocities zero. Use $\epsilon$ the square of a parameter. Write $x'_k=\pi_s u'_k$. At the satellite an exceptional label gives its restored ordinary $x'_k$ and the image of $C_k$ modulo it. At the mixed label and at a full switch with $d<K_s$ take $x'_k$ off the image. At a full switch with $d=K_s$, $C_k$ is instead an isomorphism, and every nonzero $x'_k$ leaves a one-dimensional kernel modulo it. Thus the full-switch derivative count at the satellite is precisely $h_i$ in either case.
+
+At each exceptional label the retained primary derivatives correspond to the kernel of $C_k\bmod\langle x'_k\rangle$. These are actual rows: after subtracting the order-$\epsilon^{1/2}$ satellite component along the restored ordinary, the residual satellite part is $O(\epsilon^{5/2})$ by the order-$\epsilon^2$ middle and pivot changes; divide by $\epsilon$ for the primary. This calculation is the same at each exceptional evaluation separately, including **every** one-dimensional return. At regular labels the full $d$ derivatives go to the primary. By linear velocity the primary derivatives modulo the ordinary $P_g u_k$ are just the projections of the corresponding subspaces of $L_k$. Generically
+$$
+          L_k\longrightarrow V_g/\langle P_g u_k\rangle
+$$
+is injective at every label: $P_g$ is independent of the one-source full, own and satellite choices, and $d\le K_g-1$. In the return case $d=K_s$ implies $K_g=K_s+1$ by balance and (1); this projection is an isomorphism. Therefore by choosing the line of $x'_k$ using the isomorphism $C_k$, one can prescribe **any** returned line modulo $P_g u_k$. No dimension is used twice. All the rows still carry their own free third vectors.
+
+## 3. The ordered strong incidence
+
+We justify the nonempty opens and the use of regular permutations. Over fixed generic maps choose independent exceptional marks in $\ker\pi_s$ (room follows from $n\ge K_s$), and their slopes. Require the mixed plane $L_e$ to miss the other exceptional classes in $U/\langle u_e\rangle$. As in PS §2, on that space an operator has the other exceptional classes as prescribed eigenvectors of eigenvalues $(t_k-t_e)^{-1}$. Modulo their span it is an arbitrary operator $A$ on an $n$-space $X$, on which we impose
+$$
+                     \operatorname{rank}(\pi_s A|_{\bar L_e})=p .
+$$
+Here $\bar L_e$ is the induced $d$-plane and $\pi_s:X\to V_s$ is surjective. This is an irreducible smooth rank stratum with free complementary coordinates, by surjectivity and full-rank factorization. The components into the exceptional classes are free. Choose simple nonzero eigenvalues avoiding the prescribed ones, order them, choose nonzero regular eigenvectors with lifts and set the regular slopes by their reciprocal differences from $t_e$. This is the actual ordered incidence, not merely its unordered version.
+
+For the ordering argument the following observation removes the earlier $n\ge2d$ restriction. Take a hyperplane of $X$ containing $\bar L_e$, possible since $n>d$. A general restriction of $A$ to that hyperplane has no eigenvector. At a fixed projective vector in $\bar L_e$, the condition of being an eigenvector with nonzero eigenvalue has codimension at least $n-1$: on nonzero projected values, $\pi_s A$ at that vector varies with uniform fibre dimension over $V_s\setminus0$ by general linear symmetry, and the components in $\ker\pi_s$ are free. If the prescribed line projects to zero, imposing projected zero costs $p$ (by the rank-$p$ kernel Grassmannian), and requiring the kernel component on the line costs $n-K_s-1$, giving at least $d-1$ by (1). We may and do take $\pi_s$ injective on $\bar L_e$, possible by $d\le K_s$ and the witnesses below, so this latter nonzero-eigenvalue case is absent. A zero image costs $p+n-K_s\ge d$. Thus the union over $\mathbf P(\bar L_e)$ of dimension $d-1$ is proper. Outside that plane on the hyperplane the free columns give codimension $n-1$ for an eigenvector, against projective dimension $n-2$.
+
+Hence the free last column prescribes the characteristic polynomial bijectively as proved in PS §2 (the adjugate coefficient forms are a basis). On this dense open ordering just chooses distinct free eigenvalues, so the ordered data are irreducible there. This is dense on the whole simple-root chart since the finite étale root ordering and subsequent eigenvector and lift charts are open. Projection of the incidence charts to the maps and exceptional choices is open as in PS §2. In particular nonempty opens in this family transfer to generic fixed maps, where all exceptional ordered columns can vary generically and simultaneously. The ordered regular labels can be permuted freely, preserving the family.
+
+Here is a single-source witness for the required opens. Specialize the full maps on $U$ to have a common first row $\gamma$, with all other rows independent together with it, hence common kernel $W_0$ of dimension $d$. Take $\pi_s$ injective on $W_0$, $(\pi_s,\gamma)$ onto. This is possible since $M_i\ge K_s+1$ and $d\le K_s$. Let $W$ be a $d$-plane in the regular ones kernel, $H\subset W$ a $(d-p)$-plane, with
+$$
+ D_eH\cap W=0,\qquad D_eH\cap D_kW=0\quad(k\text{ a full switch}).
+$$
+Use $d-p$ disjoint two-coordinate differences for $H$, and $p$ further independent differences, each using one new coordinate and the same first old coordinate. This fits by $n\ge K_s+d-p\ge2(d-p)+p$. Projection to the new coordinates removes the latter differences in each intersection test; the remaining assertions follow from the two-coordinate Cauchy determinants for distinct poles, or one pole and a constant.
+
+Take the kernel of $Y_s=\pi_s\Psi$ to be a generic $(M_i-K_s)$-space containing the exceptional coordinate span and $D_e H$. These fit by (1), and a generic extension misses $W$ and each full-switch $D_k W$ and meets $D_e W$ exactly in $D_e H$, by $K_s\ge d$ and the verified initial intersections. Map the quotient isomorphically to $V_s$ taking the image of $W$ to $\pi_s W_0$. The pair $(Y_s,\mathbf1)$ is onto since the exceptional columns vanish under $Y_s$. Match this pair to $(\pi_s,\gamma)$ by lifting bases, matching $W$ to $W_0$ via $\pi_s$ first and extending by kernel bases and complementary lifts. Thus a basis $\Psi$ exists and the full proportionality plane at each evaluation is represented by $W$: subtract the mark times the common first row. The mixed image has rank $p$, all full-switch images have rank $d$, and $\pi_s|_{\bar L_e}$ is injective. This verifies all claimed opens at once at this one source; the smooth incidence over the maps then gives the generic case. We have not imposed several common-row witnesses simultaneously.
+
+## 4. A simultaneous rank test with independent tagged slots
+
+Fix a receiver $g$; quotient out its own and full-incoming third labels as in PS, leaving third dimension $\ell_g$. All exterior third labels are independently free there. Assign distinct independent third slots to:
+
+* the $n_i$ regular marks of the primary, with their ordinary and $d_i$ derivatives;
+* its mixed mark with its ordinary and the $d_i-p_i$ retained derivatives;
+* all $r_j$ incoming switches at their satellite $g$, each with its ordinary and the $h_j$ or $p_j$ satellite derivatives.
+
+The number of these labels is $M_i-l_i+l_j+1$, so the last gate of (1) suffices. Their spaces in each slot have the stated dimensions by §§2–3. Complete to a third basis, with empty slots allowed.
+
+In the incoming mixed slot, of current dimension $p_j+1$, also place the $l_i$ full outgoing marks at their primary, with each ordinary and its one returned derivative if applicable. In the narrow case place **all** exceptional marks of the ordinary-only sources there as well, using their ordinary vectors. The ordinary columns to be added are generic projections of exceptional marks of sources different from $j$. At generic maps, for each such source $u$ the available raw space is $U_u\cap U_{u+q+1}$ of dimension $m_u$ and has projected dimension $\min(K_g,m_u)$ since $P_g$ is distinct from both defining maps. At fixed maps their columns are generic in these spaces by §3 and independent across sources. The incoming mixed slot so far depends on $j$ alone. Thus each next column avoids the previous span on a nonempty open: its available space has dimension at least the total dimension required before the returns by (2a) or (2b). In the wide case only the primary outgoing columns are added in this step. Prescribe the returned lines last, freely modulo the corresponding ordinary vectors as shown in §2; the remaining room follows from (2a) or (2b). Their choices affect no other slot at this target.
+
+Let $H_\alpha\subseteq V_g$ be the resulting subspace in each third slot, including zero for any empty slot. The remaining labels at this receiver carry ordinary rows only. We claim that for **each** $\alpha$, the projections of any subset of $t$ remaining middle columns to $V_g/H_\alpha$ have rank $\min(t,K_g-\dim H_\alpha)$ simultaneously.
+
+First consider the remaining exceptional labels, present only in the wide case at ordinary-only sources. Their projected columns are independently generic at fixed maps by $m_u\ge K_g$, §3 and source independence; the slot spaces do not use those sources. This proves the rank assertion for these columns. For a regular background source, its whole regular list spans $V_g$ generically. At the incoming source $j$ the exceptional projections vanish at leading order, so regular columns already project onto $V_g$. At an ordinary-only source $u$ the map $P_g$ is not used by its own, full or satellite conditions, and its $n_u\ge K_g$ regular columns are independent before projection. Hence their projected span is all $V_g$ on a nonempty open, also at generic fixed maps.
+
+Now adjoin regular columns one source at a time. The span of any already chosen columns together with $H_\alpha$ is invariant under permutations of the next source's regular labels. This includes the incoming source: its exceptional maps $C_k$ are unchanged when the regular columns and their slopes are permuted together. The returns and additional columns in the mixed slot also do not use the ordering of any background regular list. Since the ordered incidence is irreducible, every same-size subset of this next list gives the same **generic** rank increment over the given span. Some subset gives the maximum possible increment since the whole list spans $V_g$; consequently each subset does so generically. Induction and finite intersection of opens prove the claim. This argument neither requires freely prescribing the full regular list nor assumes it independent of derivative images.
+
+In the quotient by the existing tagged slots, the spaces obtained by tensoring any $t$ remaining columns with the whole third space therefore span
+$$
+ \sum_\alpha\min(t,K_g-\dim H_\alpha)
+ \ \ge\ \min\left(t,\sum_\alpha(K_g-\dim H_\alpha)\right).
+$$
+The independent-representatives lemma of PS §3 gives the corresponding rank up to saturation with just one free third vector per remaining label. Saturation follows because the number of rows available, counted exactly once, is
+$$
+ R-\sum_{h=i+1}^g M_h + M_i d_i-y_g+y_{g-1}
+                       = K_g\ell_g+\sigma_g .
+$$
+The coalesced third choices were single-receiver witnesses only. The actual ordered families are irreducible at generic maps by §3, hence all receiver minors, full pivots and row ranks hold simultaneously on an open. The limits have actual separated supports as in §2. Undo them as in PS §6; the nonzero full minor has integer coefficients and degree at most $2abc$, giving the integer witness by interpolation. This proves the finite criterion.
+
+## 5. Quantitative verification, including the exact integer
+
+Write
+$$
+ l=a-q-1\ge2,\quad \beta=(q+1)K-b-q+1,\quad
+ \mu=b-K=\rho K=qK-q+1-\beta,\quad \rho=R/E,\quad
+ \kappa_i=K_i-K,\quad \Delta_i^{(t)}=\sum_{u=i}^{i+t-1}\kappa_u .
+$$
+The floor choices give $|\Delta_i^{(t)}|<1$ for all intervals. In (0) we have
+$$
+ 0\le\beta
+ \le\frac{bq(a-2)}{(q+1)b+a-2}-q+1
+ <\frac{q(l-1)+1}{q+1}\le l-1.
+$$
+Thus the integers
+$$
+ \delta_i=K_g-1-d_i=\beta+\Delta_i^{(q+1)},\qquad
+ u_i=\ell_g-M_i=c-qb+q-1+\delta_i
+$$
+satisfy $0\le\delta_i\le l-1$, $u_i\ge q-1+\delta_i$. Also $d_i\le K_s$, $K-a<h_i\le K_+$, $M_i>qK-a$, and $m_i>K-a$. For $q\ge3$ we have $m_i\ge K_+$.
+
+Let $Y_i^0=M_i d_i-X_g$ be the unadjusted transfer increment. Choose $\sigma_g$ by subtracting the nonnegative total $\sigma$ only from the positive increments, never making them negative; the sum of the increments is $\sigma$, so this is possible integrally. The adjusted increment $Y_i=Y_i^0-\sigma_g$ then satisfies $Y_i\ge\min(0,Y_i^0)$. Start the cyclic partial sums at minimum zero.
+
+To bound the maximum put $\widehat D=K-\beta-1$, $\widehat\ell=\rho(K-\beta+l)-\sigma/E$, so $d_i=\widehat D-\Delta_i^{(q)}$, $\ell_g=\widehat\ell+\Delta_{i+1}^{(q)}$. Expanding gives
+$$
+ Y_i=-\mu\Delta_i^{(q)}-\kappa_i\widehat D+\kappa_i\Delta_i^{(q)}
+ -\kappa_g\widehat\ell-(K-1)\Delta_{i+1}^{(q)}
+ -\kappa_g\Delta_{i+1}^{(q)}-(\sigma_g-\sigma/a).
+$$
+Every interval sum has magnitude at most
+$$
+ q\mu+\widehat D+\widehat\ell+q(K-1)+2a+\sigma
+                   \le 2(q+1)^2 K+3a^2
+$$
+by $\sigma<L+c\le(1+\rho)L$ and the floor discrepancy bounds. After any common shift $\lambda\in[0,\min h_i-1]$, we therefore have
+$$
+ r_i\le\frac{2(q+1)^2 K+3a^2+K+1}{K-a}+1
+      \le2.3(q+1)^2,\qquad r_i\le20\quad(q=2)
+$$
+(the second bound uses integrality). Thus $n_i\ge K_+$.
+
+For $q\ge3$ choose $\lambda$ so that $1\le p_i\le h_i-5(q+1)^2$ for every source. For each $i$ at most $5(q+1)^2$ shifts are forbidden, since the shift interval has at most $h_i$ integers. The union is shorter than $\min h_i$ by (0). We obtain (2a); also $n_i\ge2K_++1$ so the strong mixed gate holds. For $q=2$ choose instead
+$$
+                        24\le p_i\le h_i-24a .
+$$
+Now at most $24a+23$ shifts are forbidden per source, and $K\ge40a^2$ suffices. We have $n_i-K_s-d_i+p_i=K_{i+1}-K_s-r_i+p_i\ge0$. Moreover $R_g^*\le20a$ and $K_g-p_j-1\ge24a$, proving (2b) since $m_u>K-a$ and $l_i\le19$.
+
+It remains to show the independent-slot inequality $l_i-l_j\ge1-u_i$. We have exactly
+$$
+ Y_i^0=l\mu+\Delta_i^{(q+1)}-\delta_i M_i-K_g u_i .
+$$
+Also $u_i=\rho(l-\beta)-\sigma/E+\Delta_i^{(q+1)}
+ \le(2q+1)(l-\delta_i)$ since $\rho\le q$ and $l-\delta_i\ge1$. Therefore
+$$
+ \begin{aligned}
+ Y_i^0+(u_i-1)h_i
+ &\ge(l-\delta_i)\mu-1-\delta_i-u_i(2+\delta_i)-K_+\\
+ &\ge(l-\delta_i)\big[qK-a-(2q+1)(a+2)\big]-a-K_+
+ >K/2 .
+ \end{aligned}
+$$
+Here $K_g-h_i\le2+\delta_i$ and the last bound uses $K\ge40a^2$. If $u_i\ge2$ the same lower bound $K/2$ holds after charging $\sigma_g$ since $h_i>K-a$. Now $|h_i-h_j|\le2$ as the $d_i$ differ by at most one and the $K_s$ by at most one. Consequently
+$$
+ y_g-(l_j+1-u_i)h_i
+ =Y_i+(u_i-1)h_i+l_j(h_j-h_i)+p_j>0
+$$
+by $2l_j<K/2$. This gives the desired inequality after flooring.
+
+The only case where $u_i=1$ can occur is $q=2,\ c=2b,\ \delta_i=0$. For $a\ge6$ this is impossible, since
+$$
+ \beta>\frac{2(a-2)}3-1-\frac3a-\frac{2(a-2)^2}{9b}>1 .
+$$
+For $a=5,\ q=2,\ c=2b$ one has $0<\beta<1$ and $\delta_i\in\{0,1\}$. A zero $\delta_i$ gives $Y_i^0>0$ and a unit $\delta_i$ gives $Y_i^0>-6$ by the exact formula above. The sum of negative magnitudes is below 30, so the minimum-zero adjusted solution has maximum below 30. Take the specific shift $\lambda=\lfloor K/2\rfloor$ in this case. It meets the same mixed bounds and all $l_i=0$, as $K\ge1000$; the slot inequality follows for every $u_i\ge1$.
+
+Finally at $c=qb$ the critical floor gives
+$$
+ \beta>\frac{q(l-1)+1}{q+1}
+          -\frac{q(a-2)^2}{(q+1)^2 b}-\frac{q+1}{a}>0.
+$$
+Indeed the first term is at least one, the subtraction from the denominator is at most $1/(40(q+1))$, and $(q+1)/a\le(q+1)/(q+3)$. This proves all of (0).
+
+**O.** Smaller widths and arbitrary $\beta<0$ are not asserted here, nor does (0) cover every ratio or give a formal-verifier result.
+
+=== END INTEGER_CENTRED.md ===
+
+=== BEGIN SIX_ONE.md bytes=7733 sha256=09946b4c197cec254bfa7284a88a66a506dca91f8b33f6641e66107e77f94670 ===
+# Six rows: closing the one-unit seam $E=2b+1$
+
+**M.** For strict long-third rectangular H3 with $a=6$, $L=b+4<c<5(b-1)$, $R=\lceil6bc/(L+c)\rceil$ and $E=6b-R=2b+1$, the genuine critical tangent rank is $6bc$ and the prescribed bounded integer-grid witness exists if $b\ge27$. This proof uses no finite rank experiments.
+
+Use the initial genuine radial limit and ordinary rows of G67-V/S §2 (2026-12-16/affine-fiber-and-split-global-ranks/SPLIT_GLOBAL.md), common-row normalization G49A (2026-12-15/singleton-polynomial-bins-and-divisible-closure/PROOF.md §1), and the original unaugmented normalized cubic-root theorem (2026-12-16/interior-switches-and-wide-diagonal). Only one donor's derivative rank needs to be prescribed at each receiver. In particular no common first row of the full maps is imposed at two distinct sources in one test.
+
+## 1. Two full receivers and alternating packets
+
+Since $E=\lfloor6bL/(L+c)\rfloor$, for $x=2L-c$ we have
+$$
+                 1\le\frac{2bx}{3L-x}<2 .
+$$
+Equivalently $3L/(2b+1)\le x<3L/(b+1)$, so $x=2,3$ at these widths. Thus $c=2b+5$ or $2b+6$, and $U=c-2b+1\in\{6,7\}$.
+
+Use indices modulo six. At even indices choose $K_0,K_2,K_4$ as balanced integers summing to $b-1$, in any order. For each even $i$ set $K_{i+3}=K_i+1$. Put $M_i=b-K_i$. The $K$ sum is $2b+1$, the $M$ sum is $R$, and $M_i\ge K_g$ for all pairs. At $i$ use the two full targets $i+1,i+2$. The residual derivative count per label is
+$$
+ d_i=M_i-1-(K_{i+1}-1)-(K_{i+2}-1)
+    = b+1-(K_i+K_{i+1}+K_{i+2})
+    =\begin{cases}1&i\text{ even},\\0&i\text{ odd}.\end{cases}
+$$
+Indeed the sum in parentheses is $b$ for even starts and $b+1$ for odd starts. At each target $g$, its own labels and two full incoming groups remove $2b-1+d_{g-2}$ third slots. The remaining third length and number of exterior ordinary labels are
+$$
+              \ell_g=U-d_{g-2},\qquad N_g=2b-d_{g-2}.
+$$
+
+Write $b=3k+s$, $s=0,1,2$, $k\ge9$. Each even $i$ assigns $p_B$ of its labels to $B=i+4$ (even) and $p_A=M_i-p_B$ to $A=i+3$ (odd). Use
+$$
+ p_B=\begin{cases}
+ 2 & s=0,\ K_B=k,\\
+ 3 & s=2,\ K_B=k+1,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+$$
+Thus **at most one** source sends residual derivatives to any target. We check the exact slot budgets $N_g+p\ge K_g\ell_g$ with $p$ its assigned count.
+
+* Even $B$ needs at most $6K_B-2b+1$ extra rows. For $s=0$ the even $K$ are $k-1,k,k$, so the need is at most one at a $k$, nonpositive otherwise. For $s=1$ they are all $k$ and the need is nonpositive. For $s=2$ they are $k,k,k+1$, so only a $k+1$ can have positive need, at most three.
+* Odd $A$ needs at most $7(K_i+1)-2b$. For $s=0$ this is at most $k+7$, covered by $p_A\ge2k-2$. For $s=1$ this is $k+5$, covered by $p_A=2k+1$. For $s=2$ and $K_i=k$ this is $k+3$, covered by $p_A\ge2k-1$. Finally for $s=2$ and $K_i=k+1$, the unique high even index is $i$, not $B$, so $p_B=0$ and $p_A=2k+1\ge k+10$ as required.
+
+## 2. Why these simultaneous receiver ranks are genuine
+
+Take generic quotient maps $P_v:\mathbf C^b\to V_v$, $\dim V_v=K_v$, and ordered bases $\Psi_i$ of $U_i=\ker P_i$. Use the radial limit of G67-V/S. At a source, abbreviate its middle columns as $y_j$. In the genuine differences at evaluation $j$ use the same distinct full slopes $t_h$ at both full targets and velocities $\theta v_{h,g}$ at its partial targets. Dividing the difference indexed by $h\ne j$ by $t_h-t_j$ gives full components $P_{i+1}y_h,P_{i+2}y_h$. Modulo the corresponding ordinary lines of $j$ these have full required rank on an open, by the common-row witness below. Pick bases of that full pivot kernel and divide the remaining rows by $\theta$ as in G49A. At an even source this leaves one derivative per evaluation, at an odd source none. The coefficient kernel after the slope divisions depends on the middle data, not on the slopes.
+
+At even sources separate nonempty assigned groups by taking $t_h=\lambda_G+\eta u_h$ for label $h$ in group $G=A,B$, with distinct general centres and within-group nodes. Take $v_{h,G}=\eta v_h$, all other partial velocities zero there. Let $\eta$ tend to zero after the preceding limits. The normalized divided differences between groups vanish, and each derivative is supported only at its assigned target. The unscaled ordinary rows at all exterior targets remain. This is the slope collision of SECTOR §1 after the genuine **two**-full-target normalization; no proportionality kernel was assumed independent of the omitted label.
+
+Fix a target $g$ with a nonempty assigned cluster of $p$ labels from source $i$. Specialize its two full quotient maps on $U_i$ to have first row $\mathbf1$ in the chosen basis, and all other rows independent together with it. Their common kernel is a line $W$ in the ones kernel, which can be chosen freely, supported on the $p$ assigned coordinates. This is possible because $d_i=1$; $p\ge2$ ensures a nonzero such line. The corresponding normalized kernel at every label $j$ is $W$ with that entry omitted: proportionality to the $j$th full vectors forces the same factor in the two maps by their common row, and subtraction of that multiple of the mark gives the assertion. A coordinate vector is never in $W$. The analogous specialization with zero common kernel gives the odd-source full pivots. All these pivot tests separately are nonempty opens of the original common parameter family.
+
+At this single recipient the projected $Y_h=P_g y_h$ for source $i$ are free, since $P_g$ is distinct from its own and both full maps. The isolated cluster therefore gives precisely the ordinary and original G49A tests
+$$
+ Y_j\otimes z_j,\qquad
+ \left(\sum_{h\in G}w_h\,\frac{v_h-v_j}{u_h-u_j}Y_h\right)\otimes z_j,
+               \qquad w\in W,
+$$
+with arbitrary diagonal completion by the ordinary and free projected third vectors. At an odd target $p=p_A\ge2k-2\ge K_g+3$ since $K_g\le k+2$. Apply the original normalized cubic-root theorem with $M=p$, all labels selected, $d=1$. At an even target $p=2$ or $3$, $\ell_g\ge5$; take independent third vectors and linear velocity. The derivative then has middle vector $\sum w_hY_h$ modulo the ordinary, independent of each individual $Y_j$ for generic $Y$ and a sum-zero line with all entries nonzero. Thus in both cases the rank is $\min(2p,K_g\ell_g)$.
+
+The remaining ordinary columns of this source are free of that specialized test, because $W$ is supported in the cluster. They increase rank one by one up to saturation with their free third marks. This gives a nonzero minor involving only this source's rows. Perturb into the open where $P_g|_{U_u}$ is onto for every other exterior source $u$, possible by $M_u\ge K_g$ and genericity of the independent maps. Those other sources contribute ordinary rows only here. Their ordered bases have not been used by the preceding minor, even if their **maps** were used: each projected list can be any general surjective matrix, by changing its basis inside the fixed kernel. The exterior third marks are independently free modulo the removed own and full-incoming third space. Thus these additional arbitrary ordinary products complete the rank by the exact budget in §1. With no active source the same argument uses only ordinary products.
+
+All these single-receiver witnesses imply nonempty rank opens after the limits in the common irreducible family of maps, ordered bases, slopes, velocities and third marks. Intersect them and the full-pivot opens. The limiting row supports are disjoint across targets, so the full rank lifts through the three limits to an actual tangent minor. Its integer coefficients and degree at most $2abc$ give the H3 grid witness by coordinatewise interpolation.
+
+**O.** This lemma does not assert the cases $b<27$ or other values of $E$.
+
+=== END SIX_ONE.md ===
+
+=== BEGIN SEVEN_EIGHT.md bytes=11403 sha256=1c2de58630a8c7e59b2b9656555ff999d53cc508fe6d4284f50c0c9c26e25e37 ===
+# Seven and eight rows: exact discrepancy, analytic widths and finite selection
+
+**M.** For $a=7,8$ and $b\ge600$, the true critical tangent rank is $abc$ whenever $1\le t=c-(a+b-2)\le3b/4$. No congruence or slack restriction is imposed. Section 4 also gives an independent lower-gap interval for $7\le a\le24$. All conclusions include the official integer-grid witness.
+
+**C (selection only).** At $78\le b<600$ the exact gates leave 36 triples in the long-third region outside the complementary upper results described in §5. This note does not infer any of the 36 ranks; those require separate genuine certificates.
+
+Use §§1–3 of the companion **Exact mixed and repeated gates** (GATES), formulated there for arbitrary $a\ge5$, with all its pinned actual-row inputs. Keep $L=a+b-2,\ R=\lceil abc/(L+c)\rceil,\ E=ab-R,\ \sigma=RL-cE$. The other archived inputs are G49B, NEAR_DIAGONAL and WIDE at the same pinned commit as GATES. In particular the two exact tests require rank opens on the common incidence family, not merely correct target totals.
+
+## 1. A shorter cyclic discrepancy formula
+
+Write $R=am+h,\ 0\le h<a,\ D=2m-b,\ y=t-2D$. Take balanced $u_i=\lfloor(i+1)h/a\rfloor-\lfloor ih/a\rfloor$, $M_i=m+u_i,\ s_i=u_i+u_{i+1},\ d_i=D+s_i$ and $n_i=d_i+1$. Use
+$$
+ K_g=b-M_g,\quad \ell_g=D+y+a-2-s_{g-1},\quad N_g=R-M_g-M_{g-1},
+$$
+$$
+ \sigma_g=\lfloor(g+1)\sigma/a\rfloor-\lfloor g\sigma/a\rfloor,\qquad
+ X_g=K_g\ell_g-N_g+\sigma_g .
+$$
+Let $C_i-C_{i-1}=M_id_i-X_{i+2}$. With $\omega_i=-\{(i+1)h/a\}$ and $F_i=\omega_i+2\omega_{i+1}+\omega_{i+2}$ we have, up to an additive constant,
+$$
+ C_i=mF_i+D\omega_i-(D+1)\omega_{i+1}
+ +(y+a-3)\omega_{i+2}-u_{i+1}-u_{i+2}-u_{i+1}u_{i+2}+\{(i+3)\sigma/a\}. \tag{1}
+$$
+Indeed taking differences uses $\omega_i-\omega_{i-1}=u_i-h/a$; the three binary terms have difference $u_i s_i-u_{i+2}s_{i+1}$. The constant part of the increments is determined by sum zero.
+
+For $h=1,\ldots,a-1$ the values of $a(\max F-\min F)$ are
+$$
+ (16,10,10,10,10,16)\quad(a=7),\qquad
+ (20,8,12,0,12,8,20)\quad(a=8).
+$$
+These small identities follow by taking the ranges of the sums of the three consecutive least nonnegative residues of multiples of $h$, with weights $1,2,1$. Also $\operatorname{mean} F-\min F\le 2(1-\gcd(a,h)/a)\le1.75$ by the mean and range of a single residue. Thus, whenever $D,y$ are nonnegative, (1) gives
+$$
+ \max C-\min C\le2.5m+t+10,\qquad
+ \operatorname{mean} C-\min C\le1.75m+t+10 . \tag{2}
+$$
+The sum of oscillations after $mF_i$ is at most $D+(D+1)+(y+a-3)+3+1=t+a+2$.
+
+## 2. Mixed construction for $1\le t\le.43b$
+
+Suppose $b\ge600$. We have
+$$
+ bt/(2L+t)-2<D<bt/(2L+t)+2/a . \tag{3}
+$$
+Take G49B if $h=0$ and the four-owner theorem when $R=\lceil a(2b+t)/4\rceil$ and $b\ge3t+8$. Otherwise
+$$
+ 0<e=ay-4h=a(2b+t)-4R\le at(2a-4+t)/(2L+t).
+$$
+Indeed if $b<3t+8$ then $t>b/4$ and the right side exceeds 4, so the ceiling still gives $e>0$. Thus $y\ge1$, and
+$$
+ \ell_g-n_i\ge a-3+\lceil(4h+1)/a\rceil-2\lceil2h/a\rceil\ge a-4\ge3. \tag{4}
+$$
+Also $t<2.45(D+2)$ by (3). If $D\le5$ this gives $t\le17$. For $a=8$ then $0<e<4$, impossible since $4\mid e$. For $a=7$ we have $e\le2$. If $e=2$ then $y=2,h=3$ and $t\le12$, which gives $e<2$. So $e=1,y=3,h=5$. Here $t\ge11$ since $7\cdot9\cdot19<1219$. Thus $D\ge4$ always, and $D=4,5$ uses the improved $10m/7$ in place of $2.5m$ in the first bound of (2).
+
+Take the GATES shift
+$$
+ y_i=C_i+\left\lfloor(D+\lfloor2h/a\rfloor+1/2)m/2-(\max C+\min C)/2\right\rfloor .
+$$
+Use $q_i=\lfloor y_i/d_i\rfloor,\ r_i=y_i-q_i d_i,\ e_i=\mathbf1_{r_i>0},\ p_i=M_i-q_i-e_i$. For either regular size $p=p_i,q_i$ the bound $|d_i-D-\lfloor2h/a\rfloor-1/2|\le1/2$ gives
+$$
+ |p-m/2|\le (1.5m+t/2+6)/D+1\le1.5m/D+4\quad(D\ge6).
+$$
+For $D=4,5$ replace $1.5m$ in the first expression by $(1/4+5/7)m$ and use $t\le13$. In particular
+$$
+ .235m\le p\le.765m;\qquad .436m\le p\le.564m\quad(D\ge30). \tag{5}
+$$
+These inequalities prove positivity of the proposed label divisions. By (3) and $m\ge300$,
+$$
+ D/m\le.302,\quad (D+2)/m\le.309,\quad K_g\ge.694m .
+$$
+Indeed $D<.43b/2.43+2/7$ and $D/m=2D/(b+D)$. Thus $3(D+2)\le m$ and $2(D+2)\le K_g$. If $D<30$, use $K_g\ge m-30,\ d_i\le31$. Together with (5) this proves
+$$
+ p\le K_g,\quad p-d_i\ge.125m .
+$$
+Write $r=t/b$. The bounds (3) give
+$$
+ rm+a-4+\frac{t(a-2)}{2L+t}-\frac{2+r}{a}
+ \ \le\ \ell_g\ \le\ rm+1.2a+1 .                       \tag{6}
+$$
+This follows by substituting for $D$ in $\ell_g-rm=t-(1+r/2)D-rb/2+a-2-s_{g-1}$; the upper bound also holds up to $r=.75$ for $a=7,8$. Now $p\ge\ell_g$: for $D<30$ use $\ell_g\le1.45D+11\le54$; for $D\ge30,\ r\le.365$ use (5) and (6); if $r>.365$ then $D\ge89$ by (3), so $p\ge.469m$ while $\ell_g\le.466m$.
+
+The private-column pooling bound of GATES §2.2 holds also after deleting either or both incoming mixed third slots. To see this it suffices that
+$$ p-\lceil p n_i/(\ell_g-2)\rceil\ge3 . $$
+If $\ell_g-n_i\ge5$ this follows from $p\ge\ell_g$; otherwise $y\le4$ and $t^2/(2L+t)< y+4/a\le4+4/7$ by (3). Thus $r<.13$ and $D/m\le.117$. Now $3\ell_g\le3D+21\le p$ for the close cluster: for $D\ge30$ use $3D+21\le.421m$; for $15\le D<30$ use $p\ge.386m$ and $3D+21\le108$; for $D<15$ use $3D+21\le63$. Apply (4).
+
+Consequently the regular clusters have the expected rank after any middle projection and up to two independent slot deletions. The whole foreground fits: at least $(a-2)m-2(m+1)$ ordinary rows are outside it while $\sigma_g\le(2L+t)/a+1\le.71m$. The two genuine mixed groups therefore pass the whole-slot tests of GATES; their combined size is at most $2(D+2)$. For any $s\ge1$ unassigned regular groups their supplement size $v$ is at least $.125ms$. If $v<K_g$, the pooled regular bound in middle dimension $K_g-v$ suffices since
+$$
+ v\ell_g-2(D+2)\ \ge\ .765ms .
+$$
+For $D<30$ use $\ell_g\ge t/2+a-4\ge8.5$, hence $\ell_g\ge9$, and $2(D+2)\le62$. For $D\ge30$ use $\ell_g\ge33$. This verifies the GATES ordinary subset criterion and proves the mixed interval.
+
+## 3. Repeated construction for $.43b\le t\le.75b$
+
+Continue with $b\ge600,\ a=7,8$, taking G49B if $h=0$. By (3)
+$$
+ D\ge103,\quad m\ge351,\quad m/D\le3.41,\quad D/m\le.43,\quad
+ t/D\le2.83 .
+$$
+Use $D>.43b/2.45-2$, $D<.75b/2.75+2/7$, and $t<(D+2)2.77$. Here $y\ge0$. In particular $K_g>n_i$ for all $g,i$.
+
+Take
+$$
+ y_i=C_i-\min C+\lambda,\qquad 0\le\lambda<D,
+$$
+with the same division convention as before. For each donor let $Q_i$ be the maximum possible $q_i$ over these shifts. Then
+$$
+ Q_i\le (C_i-\min C)/D+1\le12.46,\qquad
+ \sum_i(Q_i+1)\le a\left(\frac{1.75m+t+10}{D}+2\right)<88
+$$
+by (2). Since the shifts have distinct residues modulo $d_i$ for a fixed donor, we may avoid all residues $1,\ldots,Q_i+1$ at every donor. The zero residue needs no avoidance.
+
+Thus $q_i\le12$, and when mixed $r_i\ge q_i+2$, which gives
+$$
+ p_i-d_i+r_i=K_{i+1}-q_i-1+r_i\ge K_{i+3}.
+$$
+Moreover $p_i\ge m-13\ge2d_i$ and $p_i\ge K_g+5$ for every $g$. These are the incidence hypotheses of GATES §3 including the unmixed case. At a fixed $g$ use $i=g-2,\ j=g-3,\ p=p_i,\ P=p_i+e_i,\ q=q_j,\ \ell_*=\ell_g-q-e_j$. By (6),
+$$
+ .43m+3.46\le\ell_g\le.75m+10.6,\qquad
+ \ell_*\ge.43m-9.54,\quad 2P\le5\ell_*,\quad p-\ell_g\ge3q+1 .
+$$
+For the lower length use $t(a-2)/(2L+t)\ge.43\cdot5/2.45$ and $m\ge351$ for the ratio. Finally
+$$
+ \delta=N_g-p-q-e_i-e_j-\sigma_g
+ \ge(a-3)m-.79m-18
+ \ge\max\{(a-3)K_g,\ r_i+q(n_i-d_j)\}.
+$$
+Indeed $\sigma_g\le(2.75b+12)/a+1$, $D\ge m/3.41$, and $n_i-d_j\le2$. These are precisely the repeated-plane branch and full symmetric completion of GATES §3. This proves the analytic width assertion in the introduction.
+
+## 4. Uniform small-axis addendum
+
+**M.** More generally, if $7\le a\le24$ and $b\ge1000a$, then every $1\le t\le b/3$ satisfies H3. For $t\le27$ the four-owner criterion holds since $(at-1)(2a-4+t)<27\cdot71a<2b$. Otherwise take $h\ne0,e>0$ as in §2; the same proof of (4) holds. Use the balanced construction of WIDE. The estimates (3) give
+$$
+ m\ge500a,\quad D\ge12,\quad D/m\le.251,\quad
+ \ell_g\ge t/2+a-4\ge17,\quad\ell_g\le rm+1.2a+1\le.337m .
+$$
+Indeed $28/(2.002+.004)-2>11$, and the upper estimate follows from (6), whose derivation also gives that bound for these $a$ at $r\le1/3$. The partial sums have range at most $2b+t+6a\le4.68m$ by MIX §1, so the same centering as §2 gives $|p-m/2|\le2.60m/D+2$. Hence $.28m\le p\le.72m$. When $D\ge25$ we have $p\ge.395m$; when $D<25$, $t<64$. In both cases
+$$
+ \ell_g\le p\le K_g,\quad p-d_i\ge.14m,\quad
+ 3(D+2)\le m,\quad 2(D+2)\le K_g .
+$$
+If $\ell_g-n_i\le4$ then $y\le4$, and $t^2/(2L+t)<4+4/7$ gives $r<.05$ since $b\ge7000$. Therefore $\ell_g\le.053m$ and $p\ge3\ell_g$. Otherwise $\ell_g-n_i\ge5$. In view of (4), both cases give the regular private pooling estimates through two slot deletions. The unassigned count is at least $(a-2)m-2(m+1)$ while $\sigma_g\le.68m$. For $s$ unassigned regular groups, $.14ms\ell_g-2(D+2)>.72ms$ verifies the supplement test. This proves the addendum by the same mixed construction.
+
+## 5. Exact overlap and finite ledger
+
+For $a=7,8$ the analytic upper inputs used in forming the complement are $E\le(4-\sqrt2)b$ for seven rows and $E\le3b$ for eight rows, at $b\ge78$. The first is the companion seven-row upper proof; the second is the archived eight-row upper theorem in five-rows-and-third-width. Since $E=\lfloor abL/(2L+t)\rfloor$, for $b\ge600$ and $t>.75b$ we have
+$$
+ E/b < \begin{cases}
+ 7\cdot605/(2\cdot605+450)<4-\sqrt2,&a=7,\\
+ 8\cdot606/(2\cdot606+450)<3,&a=8.
+ \end{cases}
+$$
+Use that $L/b=1+(a-2)/b$ decreases with $b$. For the finite window $78\le b<600$, $t\ge b$ similarly gives upper bounds $7\cdot83/(2\cdot83+78)$ and $8\cdot84/(2\cdot84+78)$, respectively below the two thresholds. Thus it suffices there to enumerate $1\le t\le b$, stopping at the first covered value since $E$ decreases weakly. The seven-row stopping test uses $(4b-E)^2\ge2b^2$ with $E<4b$.
+
+**C, integer selection only.** The separate JavaScript replay runs under Node without packages. Below the two upper cutoffs it uses the same G49B, four-owner, mixed and repeated tests as GATES. Balanced slack rotations and a charged fallback are only alternative searches for allowed integral slacks summing to $\sigma$. Each accepted witness is required to satisfy every gate at every owner. The optional charged fallback subtracts the available slack from positive increments in cyclic order: their sum is at least $\sigma$, since the sum over all unadjusted increments is $\sigma$. All arithmetic is within the exact integer range and floor/ceiling margins of the GATES replay. The initial numerical filters and caps on shifts can only omit attempts.
+
+* $a=7$: 126,252 considered; 18,592 divisible, 3,539 four-owner, 60,787 mixed, 43,297 repeated, 1 charged repeated, **36 remaining**.
+* $a=8$: 119,190 considered; 15,522 divisible, 5,061 four-owner, 60,690 mixed, 37,913 repeated, 4 charged repeated, **none remaining**.
+
+The 36 are $(7,b,b+8)$ for even $78\le b\le130$, $(7,b,b+9)$ for odd $79\le b\le91$, and $(7,b,b+10)$ for $b=78,80$. The log uses $[b,t]$, not $[b,c]$. The literal ranks for this list, the smaller-width windows $b\le77$, and the upper regions are separate inputs to an integration proof. No success on the scalar selection loop is used instead of a missing rank argument. In the mathematical branches here the integer conclusion follows from GATES' actual full minor and grid interpolation.
+
+=== END SEVEN_EIGHT.md ===
+
+=== BEGIN FLANK9.md bytes=2506 sha256=96c6a2c246e57601385df18208af85bfa160d1ca0eabcd38d934ce736f77d6d2 ===
+# Nine rows beyond the upper seam
+
+**M.** Every strict H3 triple with $a=9,\ b\ge65$ has actual critical tangent rank $abc$ and a bounded integer-grid witness. This proof uses the geometric arguments of HIGHER §§1–3 in five-rows-and-third-width, not its restricted numerical conclusion as a substitute for the flank. All labels and dependencies refer to the frozen RECT-H3 papers and the two seam notes in this package.
+
+Write $L=b+7,\ R=\lceil9bc/(L+c)\rceil,\ E=9b-R=\lfloor9bL/(L+c)\rfloor$. The short/diagonal results and THIRD handle $c\le L$ or $E\le3b$. For $L<c\le2L-6$ use NINE_TEN and NINE_TWENTYFOUR up through $t=c-L=3b/4$, with the archived three separate certificates where required, and seam910 and seam924 above that threshold. It remains to assume $E>3b,\ c\ge2L-5$. In particular $9bL/(L+c)>3b$ gives $c<2L$. Also
+$$
+ 3b<E\le3b+\frac{15b}{3L-5}<3b+5,\qquad L\ge72.
+$$
+
+Apply HIGHER §3 at $k=5$ with reserve $t_{\rm res}=10$ (not the gap $c-L$), $B=b-5$ and $h=\lceil(E-10)/B\rceil=4$. Indeed $3B<E-10\le4B$. Then $0\le10\le a+k-2$, $p_0=\max(5,4+3,10-5+1)=7<9$, $(p_0-1)k=30\ge10$ and $T=\lfloor B/4\rfloor\ge15\ge k$. Thus $(a-p_0)T\ge30=(a-1)k-10$, proving record dominance by HIGHER (5). In particular no general-position hypothesis is being added. Here $D=c-L>0$, $E-L>10$ and $L<(E-L)^2-2(E-L)$; the hypotheses for the charged alternatives of HIGHER hold at either support.
+
+Use $Q=E/L,\ u=Q-1,\ U=L/D$. Then
+$$
+ 3-21/L<Q<3-16/L,\qquad 1<U\le L/(L-5),\qquad Q+U<4.
+$$
+For the last inequality $5/(L-5)<16/L$ suffices. In particular $u>1$ and $\lceil E/(b-1)\rceil\le4\le k+1$. If $m+j\le b-k$ then HIGHER (2) requires $5<Q+1+\max(U,1/u)=Q+1+U<5$, impossible.
+
+If $m+j>b-k$, the sufficient derivative inequality HIGHER (3) holds, since
+$$
+ u/U-1>(2-21/72)(1-5/72)-1>33/72
+ \ \ge\ \frac{a+k-3}{L}(u^2-1).
+$$
+But $Q\in(2,3)$, so $Q^2/(Q-1)<9/2$ by monotonicity. Meanwhile $k\eta=5(b-8)/(b-4)\ge285/61>9/2$. This contradicts the required $k\eta<Q^2/(Q-1)$.
+
+The two contact alternatives exhaust the actual generic-defect family, independently of its support rank. The absence of positive corank gives full tangent span. A full minor is a nonzero polynomial with integer coefficients of total degree at most $2abc$ in the factor coordinates. Interpolation in each variable gives an integer specialization in $\{0,\ldots,2abc\}$ preserving that minor. The usual dimension lower bound $r(a+b+c-2)\ge abc$ for a dominant $r$-term rank-one parametrization gives generic rank exactly $R$.
+
+=== END FLANK9.md ===
+
+=== BEGIN FLANK10.md bytes=7694 sha256=a04ca9799ae2974c79e77e590499d432425d0b2261d81c6f44e8e4ab18cdb4a5 ===
+# The ten-row upper flank by joint records at two quotient dimensions
+
+**M from the frozen geometric inputs, including the fixed POLES certificate.** In strict H3, take
+$$
+ a=10,\quad b\ge65,\quad L=b+8,\quad c\ge2L-5,\quad E=10b-R>3b,\quad
+ R=\lceil10bc/(L+c)\rceil .
+$$
+Then the actual generic critical tangent sum has full dimension $abc$. Together with the short/diagonal theorem, THIRD, the lower nine-/ten-row and nine-through-twenty-four results, both seam extensions and the narrow-width certificates, this closes $a=10$ for all widths and all strict $c$. The inclusive endpoint is separate.
+
+Use the same frozen RECT-H3/2026-12-16 inputs as the nine-row flank: five-rows-and-third-width/{HIGHER,POLES}.md, first-gap-and-widthfree-third/THIRD.md §2, half-billion-and-middle-strips/FOLDED_CROSSES.md §3, exact-contact-flags-and-additive-band/EXACT_CONTACT_FLAG.md §3, with their stated dependencies. This proof explicitly gives the projection and incidence argument, rather than requiring independence of actual pair tangents as Grassmannian planes.
+
+## 1. A projected inequality retaining all crosses
+
+Use the genuine contact notation from HIGHER §1 in the original quotient $V$ by $R$ generic pair products. If a generic defect exists, $T_i$ are the actual projected pair tangents, $S=\sum_i J_i$, $J_i\subset T_i$, $H=\dim S$, $p_Z=E-H$, $g=p_Z-w>0$, $B=\dim(S\cap T_i)=m+j=L-w$, $0<w<L$. With the pair marks fixed the family of these $S$ has dimension at least
+$$
+                          \max(0,1+Rw-cp_Z)                    \tag{1}
+$$
+by HIGHER §1 at either support ($c-w>1$). Work at the simultaneous generic point, with all indicated dimensions fixed.
+
+Suppose $E_0\le E$, $H+w\le E_0$, $B\le b-k$ and **joint full-domain record dominance** holds at $E_0$ for $k$ of the original marks, in the sense of HIGHER §§1,3. Then
+$$
+       k B(E_0-H-w)+\max(0,1+Rw-cp_Z)\le H(E_0-H).          \tag{2}
+$$
+To prove it, append $E-E_0$ fresh generic pair products and project by them to $V_0$ via $\pi:V\to V_0$. For each original $i$, $\pi$ is injective on $S+T_i$, of dimension $H+w$: at each step the forbidden proper span can be avoided because products span the current quotient. The finitely many opens intersect, and after fixing generic original and fresh pair marks this remains true on a dense open of the moving contact family. Consequently
+$$
+ \pi(S)\cap\pi(T_i)=\pi(S\cap T_i),\qquad
+ S=\sum_i(S\cap T_i).
+$$
+The second identity follows from the generators $J_i$. Thus the $H$-plane $\pi(S)$ uniquely determines $S$ on this open by inversion inside each fixed $T_i$ and summation over **all** original marks. The dimension (1) is not diminished. No contact hypothesis at the smaller dimension is invoked.
+
+For the $k$ selected original marks the $B$-planes in their pair tangent domains mapping into $S$ are independent **in the joint domain** by FOLDED_CROSSES §3 because $B\le b-k$. Briefly, at a fixed original mark the other second marks span modulo its own mark and the second projection of this $B$-plane. Hence some $k-1$ are independent there, and by generic permutation symmetry any prescribed $k-1$ are. In a relation project modulo the selected second marks and use independence of the first marks. This kills each projective second velocity and then each projective first velocity. These preimage planes are unchanged when $T_i,S$ are projected to $V_0$, by the injectivity just proved.
+
+For general records in dimension $E_0$, choose an $H$-plane in $V_0$ and independent $B$-planes in the $k$ domains. They cost at most $H(E_0-H)+kB(L-B)$ parameters. Requiring their sum to map into the chosen plane imposes $kB(E_0-H)$ independent linear conditions on the **one** joint record. Thus the dimension in the generic record fibre is at most $H(E_0-H)-kB(E_0-H-w)$, or the incidence is absent. This bound is invariant under simultaneous quotient basis change and the allowed joint-domain automorphisms preserving every domain and fixing the crosses. Dominance transfers it to the actual generic extended list. The lower bound (1) therefore gives (2).
+
+## 2. Original five records
+
+Put $v=1/L\le1/73$, $Q=E/L$, $u=Q-1$, $\gamma=c/L$, $U=1/(\gamma-1)$. The floor and the two flank hypotheses give
+$$
+ 3-24v<Q\le\frac{10(1-8v)}{3-5v}\le q:=10/3-21v,\qquad
+ \gamma\ge2-5v,\quad U\le(1-5v)^{-1}\le73/68 .              \tag{3}
+$$
+In particular $5/3<u<7/3$, $q>3$, $E-L>10$, $L<(E-L)^2-2(E-L)$ and $\lceil E/(b-1)\rceil\le4$. At $k=5$ take reserve $10$; $3(b-5)<E-10\le4(b-5)$ by (3), so $h=4,\ p_0=7$, $T=\lfloor(b-5)/4\rfloor\ge15$. Thus $p_0<a$, $(p_0-1)k=30\ge10$, $T\ge5$, $(a-p_0)T\ge45\ge35=(a-1)k-10$ and $10\le a+k-2$. This proves HIGHER (5).
+
+For $x=w/L\le1/4$, note that
+$$
+ u/U-1\ \ge\ (68/73)u-1\ >\ (u^2-1)/4.                  \tag{4}
+$$
+The difference is concave and positive at $5/3,7/3$. By the derivative in HIGHER §2 its necessary bound is then $5\eta<C_1(Q)=Q^2/(Q-1)$ for either contact size: for $g/w<u$ the function in HIGHER (4) is increasing up to $u$; for $g/w\ge u$ the direct argument there applies. But $5\eta\ge5(b-8)/(b-4)>5-24v$. Also $C_1$ increases above $2$ and has derivative at least $3/4$ from $3$ upwards, so
+$$
+ C_1(Q)\le C_1(q)\le100/21-(63/4)v<5-24v .
+$$
+This contradiction eliminates the entire $x\le1/4$ range, in particular all $B>b-5$ since then $x\le12/L$.
+
+For the rest put $z=1-x$, $y=g/w$ and $\delta=(u-y)/z$. Since $B\le b-5$ the small-contact estimate of EXACT_CONTACT_FLAG §3 used in HIGHER (2) gives $\delta\le U$. For $1/4\le x\le3/5$ the case $y\ge u$ is impossible by the same $C_1$ bound. For $y<u$ the strict necessary inequality in HIGHER (4) reads
+$$
+ 5< Q+1+x\delta+(1-\delta/U)/y
+       \le Q+1+\max\{xU,1/y\}.                              \tag{5}
+$$
+Indeed the last two terms form a convex combination with weight $\delta/U$. But $xU\le(3/5)(73/68)<2/3\le3-u$, and $y\ge u-(3/4)(73/68)$ gives $1/y<3-u$. For the latter, $(u-(3/4)(73/68))(3-u)>1$ at both endpoints $5/3,7/3$ and the product is concave. Thus the right side of (5) is below $Q+1+3-u=5$, a contradiction.
+
+## 3. Six records after fresh radial projection
+
+It remains that $x\ge3/5$, $0<z\le2/5$. Set
+$$
+             E_0=3b-6,\qquad Q_0=E_0/L=3-30v.
+$$
+At $k=6$ take reserve $12$, so $E_0-12=3(b-6)$. By the seven-row six-plane POLES core and the lifting test of THIRD §2, $p_0=\max(7,12-6+1)=7<a$, $(p_0-1)k=36\ge12$, $12\le a+k-2$, $T=\lfloor(b-6)/3\rfloor\ge19\ge6$, and $(a-p_0)T\ge57\ge42=(a-1)k-12$. These are the hypotheses for joint full-domain dominance at $E_0$, with no independence assumption on the actual planes. Further $B=zL\le b-6$ and
+$$
+ g/L=xy\ge(3/5)(5/3-(2/5)(73/68))
+       >1/3+9/73\ge Q-Q_0,
+$$
+so $H+w=E-g\le E_0$. All hypotheses of (2) hold.
+
+Put $A=Q+x\delta$, so $H/L=zA$. Since $R\ge cQ$, the charge in (2) is at least $\gamma L^2xz\max(0,\delta)$. Upon division by $L^2z$ the projected inequality forces
+$$
+ 0\le N:=(Q_0-zA)(A-6)+6x-\gamma x\max(0,\delta).
+$$
+Here the quadratic part increases in $A\le q+73/68$ because $Q_0+z(6-2A)>0$ by $Q_0\ge3-30/73$ and $z\le2/5$. For an upper bound replace any negative $\delta$ by zero and then $Q$ by $q$. Writing $d=\max(0,\delta)$ gives
+$$
+ N\le Q_0(q-6)+6+z(6q-q^2-6)
+       +xd[Q_0-\gamma+(6-2q)z]-x^2zd^2 .
+$$
+Since $q>3$, $6q-q^2-6\le3$, $Q_0-\gamma\le1-25v$ and $d\le(1-5v)^{-1}$, the $xd$ term is at most $x(1-25v)/(1-5v)\le x(1-20v)$. Therefore
+$$
+ N\le -1+2z+(20z-3)v+630v^2
+   \le -1/5+5/73+630/73^2<0 .
+$$
+This final contradiction rules out the putative generic defect. As in the nine-row flank, interpolate a nonzero actual minor of degree at most $2abc$ on the integer grid and use the rank-one dimension lower bound for equality of the generic rank.
+
+=== END FLANK10.md ===
+
+=== BEGIN ELEVEN.md bytes=11357 sha256=4e4e16021cd4bc2ff5648b38ef3d51e9ab41756bb77c2a0566f0c2d5f0662dee ===
+# Eleven rows: an eight-row core, the long flank and exact end checks
+
+**M+C.** For $a=11$ and every $11\le b<c<10(b-1)$ the general critical rank-one tangent sum spans dimension $11bc$, and the bounded integer-grid conclusion holds. Put $L=b+9,\ R=\lceil11bc/(L+c)\rceil,\ E=11b-R$. This is a proof with two different finite components: fixed auxiliary tests proving a uniform geometric result, and a bounded enumeration at the explicitly delimited remaining widths.
+
+Frozen references under Friedland/Workstreams/RECT-H3/2026-12-16 at e4a9da0519249347ba7059daf27d2121e06b2634: five-rows-and-third-width/{HIGHER,POLES}.md (including the SECOND reserve proof they use), first-gap-and-widthfree-third/{FIRST_GAP,THIRD,NINE_TEN,NINE_TWENTYFOUR}.md, six-row-closure/SIX_GATES.md (GATES), seven-eight-closure/BAND.md. Also use second-gap-and-donor-packing-limits/SECOND_GAP.md at 6ca201c9358e479bda99f089e3dc1501e9db60e8 and the upper seam proof for nine through twenty-four rows, with their inputs.
+
+## 1. A width-free six-plane core in the fourth height
+
+**Claim.** For every $B\ge1,\ 3B\le H\le4B$, a quotient of $X\otimes Y$ with $X=\mathbf C^8,\ Y=\mathbf C^B$, by $8B-H$ independent actual products, realizes six general $B$-planes as the images of rows $1,\dots,6$ in dimension $H$, allowing quotient basis changes.
+
+For a quotient $F:X\otimes Y\to V$ write $F_i(y)=F(e_i\otimes y)$ and list its kernel basis products $x_j\otimes y_j$. Work where all six marked row maps are injective. The proof of the differential criterion POLES §1 applies with **two** unmarked rows: a cotangent annihilator has maps $T_i:V\to Y$ with $T_iF_i=0$ for $i\le6$. Varying the quotient basis gives $\sum_{i\le6}F_iT_i=0$, so
+$$
+ \sum_{i\le6}e_i\otimes T_i=\sum_j (x_j\otimes y_j)\beta_j,\qquad\beta_j\in V^* .
+$$
+Vary the products independently, using $\dot F(x_j\otimes y_j)=-F(\dot x_j\otimes y_j+x_j\otimes\dot y_j)$. This gives
+$$
+ \beta_j F(x_j\otimes Y)=\beta_j F(X\otimes y_j)=0
+$$
+and comparison of the eight rows gives
+$$
+ \sum_j x_{j i} y_j\otimes(\beta_j F_i)=0 \quad(1\le i\le6),\qquad
+ \sum_j x_{j i} y_j\otimes\beta_j=0 \quad(7\le i\le8).
+$$
+A trivial solution space forces surjective differential and hence dominance. The differential allows unrestricted product variations, even at a block specialization.
+
+Use the consecutive pairs of (width, quotient height)
+$$
+                  (1,3),\ (3,10),\ (2,7),\ (3,11),\ (1,4).
+$$
+The ratios increase and adjacent determinants equal one. Thus every $(B,H)$ in the asserted cone is a nonnegative integral combination of two adjacent pairs: choose a bracketing interval and invert its unimodular matrix. Take that many separate column blocks; in a block $(n,h)$ take $8n-h$ generic products supported there. Their quotients form a direct sum.
+
+Here are the exact ordered-block tests used by core8.py. Fix a source $(n,h)$ with products $(x_j,y_j)$ and a target $(m,k)$ with products $(X_l,Y_l)$. For a diagonal test the blocks and lists are identical; otherwise even equal types use distinct lists. Represent the component of $\beta_j$ on the target by its pullback, an $8\times m$ covector matrix $Z_j$. The necessary linear equations are
+$$
+ X_l^{\mathsf T}Z_jY_l=0\ \text{for all }l,\qquad
+ x_j^{\mathsf T}Z_j=0,\qquad Z_j y_j=0\ \text{only on the diagonal},
+$$
+and for each source coordinate $u$,
+$$
+ \sum_j x_{ji}y_{ju} Z_j[i,:]=0\quad (i\le6),\qquad
+ \sum_j x_{ji}y_{ju}Z_j=0\quad (i>6).
+$$
+The first equation says the pullback factors through the target quotient; the other equations are exactly the preceding necessary conditions split by the source column and the target argument. In particular no diagonal singularity condition is imposed across different blocks.
+
+For all ordered types of distance zero or one in this list there are 13 distinct-block tests and 5 diagonal tests. The log gives source width/height, target width/height, diagonal flag, seed, rank and column count. All 18 attain $8m(8n-h)$, at most 336 columns, over GF(1009). Each test also verifies that the radial list together with the full coordinate basis of *each individual* marked row has the expected rank, ensuring independence and row injectivity. The generator is $z\leftarrow48271z\bmod2147483647$ with seed 1 for sources and 2001 for distinct targets, using $z\bmod1009$ for coordinates. The nonzero minors lift to characteristic zero as these are literal integer coefficient matrices. Each test gives a nonempty open on the corresponding product lists. For any chosen finite number of blocks, all the tests are simultaneous nonempty opens on an irreducible product of list spaces, since one may pull back each test independently to that space. Thus all $\beta_j$ vanish at a common point. This proves the claim for arbitrary width, not by extrapolation of any list of H3 ranks.
+
+## 2. Wide upper flank
+
+Assume $b\ge70,\ c\ge2L-5,\ E>3b$. Put $Q=E/L,\ u=Q-1,\ U=L/(c-L)$. Then
+$$
+ 3-27/L<Q\le\frac{11(L-9)}{3L-5}<11/3,\qquad
+ 8/5<u<8/3,\qquad U\le79/74 .
+$$
+Take $k=6$ actual marks, eight base rows, and scalar reserve $13$. With $B=b-6$,
+$$
+ 3B<E-13\le4B.
+$$
+Indeed $E\le11bL/(3L-5)=11b/3+55b/[3(3L-5)]<11b/3+7$, giving the upper bound. Use §1 at height $H=E-13$. The first four general planes span since $H\le4B$. Consequently HIGHER §3 applies with four lifting slots and the present core in place of its private-row construction: $13\le\min(11+6-2,8+6-1)$, $(8-1)6\ge13$, $T=\lfloor B/4\rfloor\ge16\ge6$, and $(11-8)T\ge48\ge47=(11-1)6-13$. Explicitly, SECOND §3.1 gives the marked scalar basis with at most $T$ unmarked products on each of three spare rows. For each $x=e_j+x_0$ there, the map $\sum_{i=1}^4(F_{x_0}+\lambda F_i)v_i$ is onto for general $\lambda$ by the leading term of a full minor of the first four row maps. The independent-slot open holds simultaneously since $4T\le B$. The prescriptions on the spare rows and genuine kernel lifts of HIGHER §3 thus realize the joint records; only the core changed. In particular the mandatory cross cells are preserved.
+
+For small contacts HIGHER (2) applies since $\lceil E/(b-1)\rceil\le4\le k+1$, $u>1$. It would force
+$$
+ 6<Q+1+\max(U,1/u)\le11/3+1+79/74<6.
+$$
+For large contacts, $(74/79)u-1-(14/79)(u^2-1)$ is concave and positive at both $8/5$ and $8/3$. This proves HIGHER (3), since $a+k-3=14$, $L\ge79$. But
+$$
+ 6\eta=6(b-10)/(b-5)\ge72/13>121/24>Q^2/(Q-1).
+$$
+This contradicts the strict necessary large-contact bound. The two cases exhaust the actual defect family at either support, proving the wide upper flank.
+
+## 3. Exact partition of what remains
+
+Use the known short/diagonal theorem, FIRST_GAP and SECOND_GAP to remove $c\le L+2$, and THIRD for $E\le3b$. For $b\ge600,\ L+3\le c\le2L-6$ combine NINE_TWENTYFOUR with the upper seam extension at $c-L=3b/4$. Section 2 covers $b\ge70,\ c\ge2L-5$ with $E>3b$. The remaining two ranges are disjoint:
+
+* $11\le b\le69$, all $c\ge L+3$ with $E>3b$ in the strict H3 range, **including** the upper flank at $65\le b\le69$;
+* $70\le b\le599$, $L+3\le c\le2L-6$. Here $E>3b$ automatically.
+
+The small-width replay independently enumerates all $c$ and checks that the constant-$E$ intervals coincide with
+$$
+ \big[\max(L+3,\lfloor(R-1)L/(E+1)\rfloor+1),
+       \ \min(10(b-1)-1,\lfloor RL/E\rfloor)\big],
+ \quad 3b<E<11b/2 .
+$$
+Use the frozen THIRD classifier and terminal-run projection as in the narrow nine-/ten-row argument. Its remaining maximum in each interval is tested by the complete NINE_TEN §1 scalar method (both MIX and REP, rotations, charged fallback) and then, when needed, the verified SECTOR test in NINE_TEN §2. These are the general sufficient tests of GATES §§1–3 and the cited refinements with their actual common realization hypotheses, not the old restricted numerical counts. The GATES range starts at five owners. The deficient-core variant tests $p_u\ge2d_u$, deficit at most $d_{u+1}+1$, $p_{u+1}\ge\ell_{u+3}$; the MIX subset tests use the smallest supplement and largest load sums as in NINE_TEN. Accepted SECTOR candidates are separately checked by its full 'check'. No JS search cutoff asserts a geometric failure. All relevant floors, ceilings and bounded integer comparisons fit safely in binary64 as in NINE_TEN. The 4,239 intervals representing 4,577 triples give the counts in eleven-summary.log. The remaining 912 maximal labels are precisely the separate actual rank certificates of eleven.log, in the format of BAND. Their total $c(E-L)$ is 6,675,447, their maximum frontier 517, and successful seed counts 795,104,13 at seeds 1,2,3. The same full-rank projection and integer-lifting arguments as in BAND §§1–3 apply throughout each interval.
+
+The middle-width replay tests every one of the 177,815 triples directly by the same NINE_TEN gates, with G49B and the four-owner gate included. It has 16,130 divisible, 1,133 four-owner, 66,303 MIX, 93,884 REP, 64 charged and 294 checked SECTOR cases. The remaining seven are exactly
+$$
+ (b,c)=(78,92),(108,121),(110,123),(181,196),(183,198),(185,200),(231,244).
+$$
+Use seven11.py for the seven independent allocations, with the arbitrary-gap **plain ladder and slot-load test** of SECOND_GAP §1. For a transfer of $q$ labels from source $h$ with $p=d_h+1\ge2$, take packets of $p$ until the final size is in $[p,2p-1]$. At the target, assign each packet to distinct least-loaded slots with weight $p$ per label. The verification checks cyclic owner sums, full-neighbor dimensions, destination eligibility, label budgets, packet sizes, derivative delivery and the actual slot-load bound. Minimum slot slack is at least 22; no overflow is needed. The seven computed lines are matched to the exact seven middle-width exceptions. This uses the genuine ladder row degeneration, not a bare allocation count.
+
+Thus every strict format on eleven rows has full critical tangent sum, by the analytic argument and the two finite parts. The nonzero literal minor interpolates on the integer grid of side $2abc+1$ by its total degree bound $2abc$. The dimension lower bound gives generic rank exactly $R$.
+
+## Replay
+
+Use Python 3 with assertions enabled, Node, and C++17:
+~~~sh
+python3 -B core8.py > core8.check
+cmp core8.log core8.check
+python3 -B eleven.py ../first-gap-and-widthfree-third eleven.log > eleven.tsv 2> eleven-summary.check
+cmp eleven-summary.log eleven-summary.check
+python3 -B seven11.py > seven11.check
+cmp seven11.log seven11.check
+awk '$7=="ladder" {print $1,$2,$6}' eleven.tsv > ladder.expected
+awk '{print $1,$2,$3}' seven11.check > ladder.seen
+cmp ladder.expected ladder.seen
+g++ -std=c++17 -O3 -march=native ../seven-eight-closure/quick.cpp -o eleven-quick
+awk '$7=="rank" {print $1,$2,$6}' eleven.tsv | ./eleven-quick > eleven.check
+cmp eleven.log eleven.check
+~~~
+The script hashes the three frozen selector sources before use. It prints the narrow manifest and the seven ladder rows; the complete middle-width ordered index is hashed as ASCII lines 'a b c gate' with a final newline on every row. The C++ source SHA256 is 8788bc98dc930fd9202f46af29414e0591870f8d8adc7d2a7b90cc3aecadc826. The index comparison is not itself a rank check: replay the C++ program as shown.
+
+Frozen seam dependency: [SEAM_9_24](https://github.com/miracleyacchi-lab/open-math-research/blob/5c58829710602c07debca018ee104c7769434c83/Friedland/Workstreams/RECT-H3/2026-12-16/nine-ten-and-core-fans/SEAM_9_24.md).
+
+=== END ELEVEN.md ===
+
+=== BEGIN TWELVE.md bytes=6022 sha256=56264cb52e844669dffd8caa5ef781eb4144b0749a4c13268ba2cd663d8a4404 ===
+# Twelve rows: exact bounded complement and assembly
+
+**M+C.** For $a=12$ and all integers $12\le b<c<11(b-1)$, the actual affine tangent spaces of
+$$
+                  R=\left\lceil\frac{12bc}{b+c+10}\right\rceil
+$$
+general rank-one tensors span the $12bc$-space. The corresponding bounded integer-grid witness exists. Write $L=b+10$, $E=12b-R$, and $t=c-L$.
+
+## 1. Disjoint routing and dependency boundary
+
+Under Friedland/Workstreams/RECT-H3/2026-12-16 at 43bae3607abe7242e4c23cc53e7fd4f7fe8072a9 use the short and diagonal inputs and the first through fourth gap results summarized by eleven-hundred-and-fourth-gap/PROOF.md; first-gap-and-widthfree-third/{THIRD,NINE_TEN,NINE_TWENTYFOUR}.md; six-row-closure/SIX_GATES.md (GATES), seven-eight-closure/BAND.md; and nine-ten-and-core-fans/SEAM_9_24.md with their pinned inputs. In this package use FOUR_SLOTS and the $a=12$ specialization of NEAR12. We use only the original sufficient gates of NINE_TEN, not a purported enlargement of its numerical conclusion to twelve rows.
+
+* For $t\le4$ use the short, diagonal and four gap results. For $t\ge5$ and $E\le3b$ use THIRD.
+* For $t\ge5,\ E>3b$ and $b\ge62,\ c\ge2L-5$, use FOUR_SLOTS. This is a proof for unbounded $b$ via the core and simultaneous lift, not one rank test per width.
+* At $b\ge600,\ 5\le t\le L-6$ combine NINE_TWENTYFOUR and the upper seam at $3b/4$. For $65\le b\le599,\ 5\le t\le L-6$ use NEAR12. The latter range contains exactly $\sum_{b=65}^{599}b=177620$ triples since $L=b+10$. Here $E>3b$ automatically.
+* Exactly the following bounded region remains:
+$$
+ 12\le b\le64,\qquad c\ge L+5,\qquad E>3b,\qquad
+                 (b\le61\ \text{or}\ c\le2L-6).           \tag{1}
+$$
+The strict upper bound on $c$ always applies. No interpolation between adjacent seams is assumed.
+
+## 2. Exact selector and its independent checks
+
+For each $b$ in (1) enumerate $3b<E<6b$. The upper inequality follows from $c>L$. With $R=12b-E$ the exact $c$ interval is
+$$
+ \max\{L+5,\lfloor(R-1)L/(E+1)\rfloor+1\}
+ \le c\le \min\{11(b-1)-1,\lfloor RL/E\rfloor\},
+$$
+cut off also at $2L-6$ when $b\ge62$. The script independently enumerates $c$ in (1) using the critical ceiling and matches every interval and its multiplicity. Thus there are 4,039 nonempty intervals containing 4,532 triples. Their manifest columns are $a,b,E,c_{\rm lo},c_{\rm hi},x,$ gate, record count, reserve. The $x$ field is the classifier's test endpoint, or zero for a fully reduced interval.
+
+On these intervals apply THIRD §§1–3, using the general record and contact tests there and in HIGHER, in exactly the archived classifier order. Its previous restriction $E\le3b$ delimited the target strip; the tests themselves here use $R>E,\ E-L>10,\ L<(E-L)^2-2(E-L),\ c>L$. The actual successful branches are 512 divisible, 822 positive, 49 reduced, 27 higher-integer and 507 higher-scalar.
+
+Apply the GATES §§1–3 constructions at the remaining endpoints $x$, with NINE_TEN §1's sorted supplement bounds, deficient-core variant and alternative slack placement. Next, NINE_TEN §2's SECTOR gate uses only the tested conditions on the chart and the allocation. All accepted candidates pass its independent 'check'. The respective counts are 295 MIX, 504 REP, 142 charged and 71 SECTOR. No search cutoff implies geometric failure. The separate audit12.py extracts the successful $y$ and slack vectors and verifies their cyclic equations, chart, rank lower bounds, whole-slot and sorted subset conditions, projected or repeated foreground condition, and symmetric completion as applicable in independent Python integer arithmetic. It also recomputes the SECTOR inequalities. There are 45 charged MIX and 97 charged REP, with 148 deficient donors and no smaller REP endpoint used. Thus the use of these arguments is not based on budget equality alone.
+
+## 3. Actual tangent certificates
+
+Exactly 1,110 maximum-$c$ representatives remain. For each, twelve.log gives the BAND certificate data $a,b,c,E,$ seed, lag, peak, $c(E-L)$. This is the frozen genuine product and banded conormal calculation of BAND §§1–3 over GF(1009), not a rank heuristic. All certificates succeeded, with total $c(E-L)$ equal to 10,313,240, maximum frontier 455 and seed counts 969/111/30 at seeds 1/2/3. The log index is matched term by term to the sieve; the C++ replay, not that index check, proves the ranks.
+
+A full row minor modulo 1009 of the literal tangent map gives a nonzero integer minor after lifting. With $b,E$ fixed, $R$ is constant; projecting a full sum of actual tangents at the tested endpoint onto any smaller third dimension in the interval still gives a full sum. Use a general projection to avoid vanishing third factors. Any terminal reduced run has already been separately proved. Hence every triple in (1) is covered. In each format a nonzero full minor has total degree at most $2abc$; interpolate on $\{0,\ldots,2abc\}$ coordinatewise for the required bounded integer point. The dimension lower bound supplies the reverse generic-rank inequality. The inclusive endpoint uses the earlier separate boundary theorem.
+
+## Replay
+
+Use Python 3 with assertions enabled, Node and GNU C++17. From this package:
+~~~sh
+F=../first-gap-and-widthfree-third
+python3 -B extra8.py > extra8.check
+cmp extra8.log extra8.check
+python3 -B twelve.py "$F" twelve.log > twelve.tsv 2> twelve-summary.check
+cmp twelve-summary.log twelve-summary.check
+python3 -B audit12.py "$F" > audit12.check
+cmp audit12.log audit12.check
+awk '$7=="rank" {print $1,$2,$6}' twelve.tsv > targets12.check
+cmp targets12.txt targets12.check
+g++ -std=c++17 -O3 -march=native ../seven-eight-closure/quick.cpp -o twelve-quick
+./twelve-quick < targets12.check > twelve.check
+cmp twelve.log twelve.check
+~~~
+The SHA256s of the archived three scalar inputs are checked by both programs. The archived quick.cpp SHA256 is 8788bc98dc930fd9202f46af29414e0591870f8d8adc7d2a7b90cc3aecadc826. The auxiliary and rank-one calculations have different purposes; neither alone proves every width.
+
+=== END TWELVE.md ===
+
+=== BEGIN FirstAxesTerminal127.lean bytes=2070 sha256=2ec5c370412bb690c0d294f2247eb4d206719efca9756e28b27c6595eae8b014 ===
+import PaperOrder126
+import BoundaryPlateau
+
+/-! Reuse the verified actual upper terminal plateau, not the excluded upper
+equality itself, on row 2 of the early-first H3 routing. No other row changes. -/
+namespace RectangularH3.Backwards107
+
+/-- The complete type of the original early-first field. -/
+def FirstAxesCell (P : Scope) : Prop :=
+  ∀ {a b c}, Need P a b c → a ≤ 12 → L a b + 5 ≤ c → Goal a b c
+
+/-- Only the off-terminal part of the first-axes cell needs further work. -/
+def FirstAxesOffTerminal (P : Scope) : Prop :=
+  ∀ {a b c}, Need P a b c → a ≤ 12 → L a b + 5 ≤ c →
+    L a b < deficit a b c → Goal a b c
+
+/-- An actual GridSpan result, with strict input, entirely within row 2.
+The inherited lemma produces the marks in the grid of this format. -/
+theorem firstAxes_terminal127 {a b c : Nat} (h : Strict a b c)
+    (_ha : a ≤ 12) (_hc : L a b + 5 ≤ c) (he : deficit a b c ≤ L a b) :
+    Goal a b c :=
+  Boundary.strict_terminal_grid h he
+
+theorem firstAxesCell_iff_offTerminal127 {P : Scope} :
+    FirstAxesCell P ↔ FirstAxesOffTerminal P := by
+  constructor
+  · intro h a b c hn ha hc _
+    exact h hn ha hc
+  · intro h a b c hn ha hc
+    by_cases he : deficit a b c ≤ L a b
+    · exact firstAxes_terminal127 hn.strict ha hc he
+    · exact h hn ha hc (Nat.lt_of_not_ge he)
+
+theorem PaperRows.firstAxesOffTerminal127 {P : Scope} (rows : PaperRows P) :
+    FirstAxesOffTerminal P :=
+  firstAxesCell_iff_offTerminal127.mp rows.firstAxes
+
+/-- Replace the original first-axes field by the strictly smaller residual.
+The other nine fields retain exactly the signatures from PaperOrder126. -/
+theorem paperRows_of_offTerminalFirstAxes127 {P : Scope}
+    (first : FirstAxesOffTerminal P)
+    (other : FirstAxesCell P → PaperRows P) : PaperRows P :=
+  other (firstAxesCell_iff_offTerminal127.mpr first)
+
+#print axioms firstAxes_terminal127
+#print axioms firstAxesCell_iff_offTerminal127
+#print axioms PaperRows.firstAxesOffTerminal127
+#print axioms paperRows_of_offTerminalFirstAxes127
+end RectangularH3.Backwards107
+
+=== END FirstAxesTerminal127.lean ===
+
+=== BEGIN BoundaryPlateau.lean bytes=3696 sha256=9ec3c2196255a51b14aad00e1d1c8fe6dee7712e921b523422ae085274bcf583 ===
+import SliceLift
+import Plateau
+
+/-!
+# Entire upper boundary and the strict terminal critical plateau
+
+This module proves the actual expected-rank grid conclusion, not only
+the ceiling identity. The strict official domain ends before the endpoint;
+the terminal plateau also contains strict formats when it is wide enough.
+-/
+
+namespace RectangularH3.Boundary
+
+variable {a b c : ℕ}
+
+theorem product_split (ha : 4 ≤ a) (hb : a ≤ b) :
+    a*b = Upper a b + L a b + 1 := by
+  have h : a*b = (a-1)*(b-1) + (a-1) + (b-1) + 1 := by
+    calc
+      a*b = ((a-1)+1)*((b-1)+1) := congrArg₂ (· * ·) (by omega) (by omega)
+      _ = _ := by ring
+  unfold Upper L
+  omega
+
+theorem terminal_span (ha : 4 ≤ a) (hb : a ≤ b) (hc : c ≤ Upper a b)
+    (hE : deficit a b c ≤ L a b) : SpanAt a b c := by
+  have hsplit := product_split ha hb
+  unfold deficit at hE
+  have hmax : Upper a b + 1 ≤ expected a b c := by omega
+  apply rectangular_slices (t := 1) (by omega) (by omega)
+  · rw [Nat.mul_one]
+    omega
+  · change Upper a b ≤ expected a b c - 1
+    omega
+
+theorem boundary_span (ha : 4 ≤ a) (hb : a ≤ b) (hc : c = Upper a b) :
+    SpanAt a b c := by
+  apply terminal_span ha hb hc.le
+  unfold deficit
+  rw [inclusive_expected ha hb hc]
+  have := product_split ha hb
+  omega
+
+theorem boundary_grid (ha : 4 ≤ a) (hb : a ≤ b) (hc : c = Upper a b) :
+    GridSpan a b c (expected a b c) := grid_of_complex (boundary_span ha hb hc)
+
+theorem strict_terminal_grid (h : Strict a b c) (hE : deficit a b c ≤ L a b) :
+    GridSpan a b c (expected a b c) :=
+  grid_of_complex (terminal_span h.first h.ordered₁ h.upper.le hE)
+
+/-- The full terminal plateau has a test involving only a,b,c.
+No determinant, membership computation, or ceiling evaluation is required
+at any individual point of the interval. -/
+theorem terminal_iff (ha : 4 ≤ a) (hb : a ≤ b) :
+    deficit a b c ≤ L a b ↔ Upper a b * L a b < (L a b + 1)*c := by
+  have hsplit := product_split ha hb
+  have hden : a+b+c-2 = L a b+c := by unfold L; omega
+  have hd : 0 < L a b+c := by unfold L; omega
+  have hprod : a*b*c = Upper a b*c + (L a b + 1)*c := by
+    rw [hsplit]
+    ring
+  have hceil : expected a b c ≤ Upper a b ↔
+      a*b*c ≤ (L a b+c)*Upper a b := by
+    unfold expected
+    rw [hden]
+    exact _root_.ceilDiv_le_iff_le_mul hd
+  rw [Nat.mul_comm (L a b+c), Nat.mul_add] at hceil
+  unfold deficit
+  omega
+
+theorem strict_terminal_by_product (h : Strict a b c)
+    (hi : Upper a b * L a b < (L a b + 1)*c) :
+    GridSpan a b c (expected a b c) :=
+  strict_terminal_grid h ((terminal_iff h.first h.ordered₁).mpr hi)
+
+/-- The only extra input needed to enlarge strict H3 to the inclusive
+domain is now a proved theorem. -/
+theorem inclusive_of_exact (he : H3Exact) (h : Inclusive a b c) :
+    GridSpan a b c (expected a b c) := by
+  rcases inclusive_cases h with hs|hc
+  · exact exact_iff_grid.mp he a b c hs
+  · exact boundary_grid h.first h.ordered₁ hc
+
+/-- In the remaining strict problem the deficit may be required to exceed L. -/
+theorem exact_iff_off_terminal : H3Exact ↔
+    ∀ a b c : ℕ, Strict a b c → L a b < deficit a b c →
+      GridSpan a b c (expected a b c) := by
+  constructor
+  · exact fun he a b c hs _ => exact_iff_grid.mp he a b c hs
+  intro h
+  apply exact_iff_grid.mpr
+  intro a b c hs
+  rcases le_or_gt (deficit a b c) (L a b) with hle|hgt
+  · exact strict_terminal_grid hs hle
+  · exact h a b c hs hgt
+
+#print axioms boundary_span
+#print axioms boundary_grid
+#print axioms strict_terminal_grid
+#print axioms terminal_iff
+#print axioms strict_terminal_by_product
+#print axioms inclusive_of_exact
+#print axioms exact_iff_off_terminal
+
+end RectangularH3.Boundary
+
+=== END BoundaryPlateau.lean ===
+
+=== BEGIN INPUT_SHA256 bytes=493 sha256=2564fbd502a31524115dab2008c915cac7ea364792845138cab6321da12b822c ===
+e8d615124c01f145770502897370d4bfaa6c232640550a553aca81a540a653d3  PaperOrder126.lean
+38b560ebf2336840437c1e7ec7137108df3873f9e2f3ee8baa9c1bedc444f345  PaperOrder126.olean
+7a286adfd57ef9beaf410e98ab648991912164aef0f8121dd132a15136b38832  SliceLift.lean
+752e4f58225756e1e3583f182e4b53d2c85e4b58a72f2b6e90731faab6325f73  SliceLift.olean
+e05e9ca1bd4d780c286a7e61aea5d75765508caab0acc23989efc86c46e84ad6  Plateau.lean
+c7fc6689e772842e4ae82a28c444d6e9169eb1481b9f6adf6c19b13353e293e6  Plateau.olean
+
+=== END INPUT_SHA256 ===
+
+=== BEGIN Coverage.lean bytes=3900 sha256=fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679 ===
+import Lean
+
+/-!
+# Rectangular H3: the exact parameter partition of the manuscript
+
+This module is deliberately independent of Mathlib and tensor algebra.
+The deficit is an explicit parameter; the partition holds for every natural deficit.
+No geometric statement or certificate is imported as an axiom.
+-/
+namespace RectangularH3
+
+def L (a b : Nat) : Nat := a + b - 2
+
+def Upper (a b : Nat) : Nat := (a - 1) * (b - 1)
+
+structure Strict (a b c : Nat) : Prop where
+  first : 4 ≤ a
+  ordered₁ : a ≤ b
+  ordered₂ : b < c
+  upper : c < Upper a b
+
+structure Inclusive (a b c : Nat) : Prop where
+  first : 4 ≤ a
+  ordered₁ : a ≤ b
+  ordered₂ : b < c
+  upper : c ≤ Upper a b
+
+theorem inclusive_cases {a b c : Nat} (h : Inclusive a b c) :
+    Strict a b c ∨ c = Upper a b := by
+  rcases Nat.lt_or_eq_of_le h.upper with hlt | heq
+  · exact Or.inl ⟨h.first, h.ordered₁, h.ordered₂, hlt⟩
+  · exact Or.inr heq
+
+/-- Section 4 uses arguments with addition in place of Nat subtraction.
+For example, lower means c+6 ≤ 2L and upper means 2L ≤ c+5. -/
+inductive Piece (a b c E : Nat) : Prop where
+  | firstAxes (ha : a ≤ 12) : Piece a b c E
+  | largeFirst (ha : 48 ≤ a) : Piece a b c E
+  | smallWide (ha : 13 ≤ a) (ha' : a ≤ 24) (hb : 65 ≤ b) : Piece a b c E
+  | early (hc : c ≤ L a b + 4) : Piece a b c E
+  | smallDeficit (hE : E ≤ 3 * b) : Piece a b c E
+  | smallLower (ha : 13 ≤ a) (ha' : a ≤ 24) (hb : b ≤ 64)
+      (hc : L a b + 5 ≤ c) (hc' : c + 6 ≤ 2 * L a b) :
+      Piece a b c E
+  | smallUpper34 (ha : 13 ≤ a) (ha' : a ≤ 24) (hb : b ≤ 34)
+      (hc : 2 * L a b ≤ c + 5) (hE : 3 * b < E) : Piece a b c E
+  | smallUpper35 (ha : 13 ≤ a) (ha' : a ≤ 24) (hb : 35 ≤ b) (hb' : b ≤ 64)
+      (hc : 2 * L a b ≤ c + 5) (hE : 3 * b < E) : Piece a b c E
+  | outer (ha : 25 ≤ a) (ha' : a ≤ 47) (hb : 400 * a ≤ b) : Piece a b c E
+  | braid (ha : 25 ≤ a) (ha' : a ≤ 47) (hb : 4 * a ≤ b) (hb' : b < 400 * a)
+      (hc : L a b + 5 ≤ c) (hc' : c ≤ L a b + b) : Piece a b c E
+  | projective (ha : 25 ≤ a) (ha' : a ≤ 47) (hb : 4 * a ≤ b)
+      (hc : L a b + b < c) : Piece a b c E
+  | centered (ha : 25 ≤ a) (ha' : a ≤ 47) (hb : b < 4 * a)
+      (hc : L a b + 5 ≤ c) (hc' : c + 6 ≤ 2 * L a b) : Piece a b c E
+  | upper47 (ha : 25 ≤ a) (ha' : a ≤ 47) (hb : b < 4 * a)
+      (hc : 2 * L a b ≤ c + 5) : Piece a b c E
+
+/-- The covering partition has no omitted integer seam. -/
+theorem partition (a b c E : Nat) : Piece a b c E := by
+  by_cases h₁ : a ≤ 12
+  · exact .firstAxes h₁
+  by_cases h₂ : 48 ≤ a
+  · exact .largeFirst h₂
+  by_cases hr : c ≤ L a b + 4
+  · exact .early hr
+  by_cases he : E ≤ 3 * b
+  · exact .smallDeficit he
+  have hlate : L a b + 5 ≤ c := by omega
+  by_cases hs : a ≤ 24
+  · have ha : 13 ≤ a := by omega
+    by_cases hw : 65 ≤ b
+    · exact .smallWide ha hs hw
+    have hb : b ≤ 64 := by omega
+    by_cases hlow : c + 6 ≤ 2 * L a b
+    · exact .smallLower ha hs hb hlate hlow
+    have hup : 2 * L a b ≤ c + 5 := by omega
+    by_cases hb34 : b ≤ 34
+    · exact .smallUpper34 ha hs hb34 hup (by omega)
+    · exact .smallUpper35 ha hs (by omega) hb hup (by omega)
+  · have ha : 25 ≤ a := by omega
+    have ha' : a ≤ 47 := by omega
+    by_cases ho : 400 * a ≤ b
+    · exact .outer ha ha' ho
+    by_cases hw : 4 * a ≤ b
+    · by_cases ht : c ≤ L a b + b
+      · exact .braid ha ha' hw (by omega) hlate ht
+      · exact .projective ha ha' hw (by omega)
+    · by_cases hlow : c + 6 ≤ 2 * L a b
+      · exact .centered ha ha' (by omega) hlate hlow
+      · exact .upper47 ha ha' (by omega) (by omega)
+
+theorem early_split {l c : Nat} (h : c ≤ l + 4) :
+    c < l ∨ c = l ∨ c = l + 1 ∨ c = l + 2 ∨ c = l + 3 ∨ c = l + 4 := by
+  omega
+
+#print axioms inclusive_cases
+#print axioms partition
+#print axioms early_split
+
+end RectangularH3
+
+=== END Coverage.lean ===
+
+=== BEGIN GridBase.lean bytes=8428 sha256=86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01 ===
+import Mathlib.Combinatorics.Nullstellensatz
+import Mathlib.Algebra.MvPolynomial.Funext
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic.Ring
+
+/-! Reused from the merged upstream reduction R1, blob 34ef7941b6dc9418c877acd25fef135c4b446715.
+Source: https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.lean
+Apache-2.0; original contributors retain credit. Only namespace renamed for
+standalone research CI; this is not a new mathematical result. -/
+
+namespace ResearchVerification.Friedland.BoundedGrid.Grid
+
+open MvPolynomial
+
+/-- A nonzero polynomial of total degree at most `D` has a nonzero value on
+`{0, …, D}` in each coordinate, even if the ambient variable type is infinite. -/
+lemma nonvanishing {V : Type*} (P : MvPolynomial V ℂ) (D : ℕ)
+    (hP : P ≠ 0) (hd : P.totalDegree ≤ D) :
+    ∃ v : V → Fin (D+1), eval (fun i => ((v i).val : ℂ)) P ≠ 0 := by
+  classical
+  by_contra! hall
+  obtain ⟨n,f,hf,Q,rfl⟩ := exists_fin_rename P
+  apply hP
+  suffices hQ : Q=0 by rw [hQ,map_zero]
+  let castGrid : Fin (D+1) ↪ ℂ := ⟨fun j => (j.val : ℂ),fun _ _ h => Fin.ext (Nat.cast_injective h)⟩
+  let S : Finset ℂ := Finset.univ.map castGrid
+  apply eq_zero_of_eval_zero_at_prod_finset Q (fun _ => S)
+  · intro i
+    have hq := (degreeOf_le_totalDegree (rename f Q) (f i)).trans hd
+    rw [degreeOf_rename_of_injective hf] at hq
+    simpa [S] using Nat.lt_succ_of_le hq
+  · intro x hx
+    have hhit (i : Fin n) : ∃ j : Fin (D+1), castGrid j=x i := by
+      obtain ⟨j,_,hj⟩ := Finset.mem_map.mp (hx i)
+      exact ⟨j,hj⟩
+    choose u hu using hhit
+    let v := Function.extend f u (fun _ => (0 : Fin (D+1)))
+    have he : (fun i => ((v i).val : ℂ)) ∘ f=x := by
+      funext i
+      change ((Function.extend f u (fun _ => (0 : Fin (D+1))) (f i)).val : ℂ) = x i
+      rw [hf.extend_apply]
+      exact hu i
+    simpa only [eval_rename,he] using hall v
+
+/-- A degree bound on each entry bounds the determinant through the Leibniz formula. -/
+lemma degree_det {I V : Type*} [Fintype I] [DecidableEq I] (M : Matrix I I (MvPolynomial V ℂ))
+    (d : ℕ) (hd : ∀ i j, (M i j).totalDegree ≤ d) : M.det.totalDegree ≤ d*Fintype.card I := by
+  classical
+  have ci (z : ℤ) : ((z : MvPolynomial V ℂ)).totalDegree=0 := by
+    rw [← map_intCast (C : ℂ →+* MvPolynomial V ℂ) z,totalDegree_C]
+  rw [Matrix.det_apply']
+  apply totalDegree_finsetSum_le
+  intro σ _
+  apply (totalDegree_mul _ _).trans
+  rw [ci,zero_add]
+  apply (totalDegree_finsetProd _ _).trans
+  exact (Finset.sum_le_sum (fun i _ => hd (σ i) i)).trans_eq (by simp [Nat.mul_comm])
+
+/-- A surjective specialization of an entrywise quadratic matrix can be chosen with
+all parameter coordinates integers between zero and twice the number of rows. -/
+lemma quadratic_matrix {I J V : Type*} [Fintype I] [Fintype J]
+    (M : Matrix I J (MvPolynomial V ℂ)) (hm : ∀ i j, (M i j).totalDegree ≤ 2)
+    (x₀ : V → ℂ) (h₀ : Function.Surjective (M.map (eval x₀)).mulVec) :
+    ∃ v : V → Fin (2*Fintype.card I+1),
+      Function.Surjective (M.map (eval (fun i => ((v i).val : ℂ)))).mulVec := by
+  classical
+  obtain ⟨B,hB⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp h₀
+  let L := M * B.map (C : ℂ →+* MvPolynomial V ℂ)
+  have hs (x : V → ℂ) : eval x L.det = (M.map (eval x)*B).det := by
+    have hb : (B.map (C : ℂ →+* MvPolynomial V ℂ)).map (eval x)=B := by
+      ext i j
+      simp [Matrix.map_apply]
+    rw [RingHom.map_det,RingHom.mapMatrix_apply,show L = _ from rfl,Matrix.map_mul,hb]
+  have h₁ : eval x₀ L.det=1 := by rw [hs,hB,Matrix.det_one]
+  have hn : L.det≠0 := by intro h; rw [h,map_zero] at h₁; exact zero_ne_one h₁
+  have hd : L.det.totalDegree ≤ 2*Fintype.card I := by
+    apply degree_det
+    intro i j
+    change (∑ k, M i k * C (B k j)).totalDegree ≤ 2
+    apply totalDegree_finsetSum_le
+    intro k _
+    exact (totalDegree_mul _ _).trans (by simpa only [totalDegree_C,add_zero] using hm i k)
+  obtain ⟨v,hv⟩ := nonvanishing L.det _ hn hd
+  refine ⟨v,?_⟩
+  let x : V → ℂ := fun i => ((v i).val : ℂ)
+  have hdet : (M.map (eval x)*B).det≠0 := hs x ▸ hv
+  have hsur : Function.Surjective (M.map (eval x)*B).mulVec := Matrix.mulVec_surjective_iff_isUnit.mpr
+    ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hdet))
+  intro y
+  obtain ⟨u,hu⟩ := hsur y
+  exact ⟨B.mulVec u,(Matrix.mulVec_mulVec _ _ _).trans hu⟩
+
+end ResearchVerification.Friedland.BoundedGrid.Grid
+
+namespace ResearchVerification.Friedland.BoundedGrid
+
+/-- One complex spanning tangent configuration gives a configuration whose
+factor coordinates are integers between zero and twice the tensor dimension. -/
+theorem bounded_of_witness {a b c r : ℕ} (h :
+    ∃ x : Fin r → Fin a → ℂ, ∃ y : Fin r → Fin b → ℂ, ∃ z : Fin r → Fin c → ℂ,
+      ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ, ∃ v : Fin r → Fin b → ℂ,
+        ∃ w : Fin r → Fin c → ℂ, ∀ i j k, T i j k = ∑ t, (u t i*(y t j*z t k) +
+          x t i*(v t j*z t k) + x t i*(y t j*w t k))) :
+    ∃ x : Fin r → Fin a → Fin (2*(a*b*c)+1), ∃ y : Fin r → Fin b → Fin (2*(a*b*c)+1),
+      ∃ z : Fin r → Fin c → Fin (2*(a*b*c)+1), ∀ T : Fin a → Fin b → Fin c → ℂ,
+        ∃ u : Fin r → Fin a → ℂ, ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+          ∀ i j k, T i j k = ∑ t, (u t i*(((y t j).val : ℂ)*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(v t j*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(((y t j).val : ℂ)*w t k)) := by
+  classical
+  let I := Fin a × Fin b × Fin c
+  let J := Fin r × (Fin a ⊕ (Fin b ⊕ Fin c))
+  let M : Matrix I J (MvPolynomial J ℂ) := fun (i,j,k) (t,s) =>
+    match s with
+    | .inl v => if v=i then MvPolynomial.X (t,.inr (.inl j)) * MvPolynomial.X (t,.inr (.inr k)) else 0
+    | .inr (.inl v) => if v=j then MvPolynomial.X (t,.inl i) * MvPolynomial.X (t,.inr (.inr k)) else 0
+    | .inr (.inr v) => if v=k then MvPolynomial.X (t,.inl i) * MvPolynomial.X (t,.inr (.inl j)) else 0
+  have degree (s t : J) : ((MvPolynomial.X s : MvPolynomial J ℂ)*MvPolynomial.X t).totalDegree ≤ 2 :=
+    (MvPolynomial.totalDegree_mul _ _).trans (by simp)
+  have hm : ∀ i j, (M i j).totalDegree ≤ 2 := by
+    rintro ⟨i,j,k⟩ ⟨t,v|v|v⟩ <;> simp only [M] <;> split <;> first | apply degree | simp
+  have action (p q : J → ℂ) (i : Fin a) (j : Fin b) (k : Fin c) :
+      (M.map (MvPolynomial.eval p)).mulVec q (i,j,k) = ∑ t : Fin r,
+        (q (t,.inl i)*(p (t,.inr (.inl j))*p (t,.inr (.inr k))) +
+         p (t,.inl i)*(q (t,.inr (.inl j))*p (t,.inr (.inr k))) +
+         p (t,.inl i)*(p (t,.inr (.inl j))*q (t,.inr (.inr k)))) := by
+    change (∑ s : J, MvPolynomial.eval p (M (i,j,k) s)*q s) = _
+    rw [Fintype.sum_prod_type]
+    apply Finset.sum_congr rfl
+    intro t _
+    rw [Fintype.sum_sum_type,Fintype.sum_sum_type]
+    simp [M,apply_ite,ite_mul,Finset.sum_ite_eq']
+    ring
+  let pack (x : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ) : J → ℂ :=
+    fun (t,s) => s.elim (x t) (Sum.elim (y t) (z t))
+  obtain ⟨x,y,z,hspan⟩ := h
+  have hs : Function.Surjective (M.map (MvPolynomial.eval (pack x y z))).mulVec := by
+    intro T
+    obtain ⟨u,v,w,hu⟩ := hspan fun i j k => T (i,j,k)
+    refine ⟨pack u v w,?_⟩
+    funext ⟨i,j,k⟩
+    rw [action]
+    exact (hu i j k).symm
+  have hcard : Fintype.card I = a*b*c := by simp [I,Nat.mul_assoc]
+  obtain ⟨g₀,hg₀⟩ := Grid.quadratic_matrix M hm (pack x y z) hs
+  let g (s : J) : Fin (2*(a*b*c)+1) := Fin.cast (congrArg (fun n => 2*n+1) hcard) (g₀ s)
+  have hg : Function.Surjective (M.map (MvPolynomial.eval (fun s => ((g s).val : ℂ)))).mulVec := hg₀
+  refine ⟨fun t i => g (t,.inl i), fun t j => g (t,.inr (.inl j)), fun t k => g (t,.inr (.inr k)), ?_⟩
+  intro T
+  obtain ⟨q,hq⟩ := hg (fun s => T s.1 s.2.1 s.2.2)
+  refine ⟨fun t i => q (t,.inl i), fun t j => q (t,.inr (.inl j)), fun t k => q (t,.inr (.inr k)), ?_⟩
+  intro i j k
+  exact (congrFun hq (i,j,k)).symm.trans (action _ q i j k)
+
+end ResearchVerification.Friedland.BoundedGrid
+
+#print axioms ResearchVerification.Friedland.BoundedGrid.bounded_of_witness
+
+=== END GridBase.lean ===
+
+=== BEGIN SixOneActualGrid143.lean bytes=3941 sha256=0c7017fbb1708f7ad63aad175c445bff749dba011b1c6b07f5c0607d1ba66b3e ===
+import SixOneGenuineArms142
+import SixOneClusterCommonLift141
+import Target
+
+/-! Convert actual tangent-span witnesses to the literal official
+integer-grid witness, and lift a full radial polynomial bank through
+its valid nonzero-δ membership certificates. -/
+namespace RectangularH3.FirstAxes.SixOne
+open scoped BigOperators Matrix
+open Submodule Polynomial
+noncomputable section
+variable {F : Type*} [Field F] {A B C L : Type*} [Fintype L]
+
+abbrev Velocities (F A B C L : Type*) :=
+    ((L → A → F) × (L → B → F) × (L → C → F))
+
+def tangentCombo (x : L → A → F) (y : L → B → F) (z : L → C → F) :
+    Velocities F A B C L →ₗ[F] TensorCoords F A B C where
+  toFun q p := ∑ t,
+    (q.1 t p.1 * (y t p.2.1 * z t p.2.2) +
+      x t p.1 * (q.2.1 t p.2.1 * z t p.2.2) +
+      x t p.1 * (y t p.2.1 * q.2.2 t p.2.2))
+  map_add' q q' := by
+    funext p
+    simp only [Prod.fst_add,Prod.snd_add,Pi.add_apply]
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro t _
+    ring
+  map_smul' c q := by
+    funext p
+    simp only [Prod.smul_fst,Prod.smul_snd,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro t _
+    ring
+
+theorem trueTangentSpan_le_range (x : L → A → F) (y : L → B → F) (z : L → C → F) :
+    trueTangentSpan x y z ≤ LinearMap.range (tangentCombo x y z) := by
+  classical
+  apply Submodule.span_le.mpr
+  rintro _ (⟨i,a,rfl⟩ | ⟨i,b,rfl⟩ | ⟨i,c,rfl⟩)
+  · refine ⟨(Pi.single i a,0,0),funext fun p => ?_⟩
+    simp [tangentCombo,simpleTensor,Pi.single_apply,mul_assoc]
+    rw [Finset.sum_eq_single i] <;> simp_all
+  · refine ⟨(0,Pi.single i b,0),funext fun p => ?_⟩
+    simp [tangentCombo,simpleTensor,Pi.single_apply,mul_assoc]
+    rw [Finset.sum_eq_single i] <;> simp_all
+  · refine ⟨(0,0,Pi.single i c),funext fun p => ?_⟩
+    simp [tangentCombo,simpleTensor,Pi.single_apply,mul_assoc]
+    rw [Finset.sum_eq_single i] <;> simp_all
+
+theorem grid_of_trueTangentSpan {a b c r : ℕ}
+    (x : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ)
+    (h : trueTangentSpan x y z=⊤) : GridSpan a b c r := by
+  apply grid_of_complex
+  refine ⟨x,y,z,fun T => ?_⟩
+  let T' : TensorCoords ℂ (Fin a) (Fin b) (Fin c) := fun p => T p.1 p.2.1 p.2.2
+  have hm : T'∈trueTangentSpan x y z := by rw [h]; exact Submodule.mem_top
+  obtain ⟨⟨u,v,w⟩,he⟩ := trueTangentSpan_le_range x y z hm
+  refine ⟨u,v,w,fun i j k => ?_⟩
+  exact (congrFun he (i,j,k)).symm
+
+theorem grid_of_radial_polynomial_witness {a b c r : ℕ} {S : Type*} [Fintype S]
+    (base v : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ)
+    (M : Matrix (Fin a×Fin b×Fin c) S (Polynomial ℂ))
+    (h0 : Function.Surjective (M.map (evalRingHom 0)).mulVec)
+    (Q : Polynomial ℂ) (hQ : Q.eval 0≠0)
+    (hmember : ∀ δ : ℂ,δ≠0 → Q.eval δ≠0 → ∀ j,
+      (M.map (evalRingHom δ)).col j ∈
+        trueTangentSpan (fun i => radialFactor (base i) (v i) δ) y z) :
+    GridSpan a b c r := by
+  let Bs : Unit → Matrix (Fin a×Fin b×Fin c) S (Polynomial ℂ) := fun _ => M
+  obtain ⟨δ,hδ,hq,hs⟩ := common_cluster_lift Bs (fun _ => h0) Q hQ
+  apply grid_of_trueTangentSpan (fun i => radialFactor (base i) (v i) δ) y z
+  apply top_unique
+  intro w _
+  obtain ⟨coeff, hw⟩ := hs () w
+  have hw' : (∑ j,coeff j • (M.map (evalRingHom δ)).col j)=w := by
+    funext i
+    have h := congrFun hw i
+    change (∑ j,(M.map (evalRingHom δ)) i j*coeff j)=w i at h
+    rw [Finset.sum_apply,← h]
+    apply Finset.sum_congr rfl
+    intro j _
+    exact mul_comm _ _
+  rw [← hw']
+  exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (hmember δ hδ hq j)
+
+#print axioms trueTangentSpan_le_range
+#print axioms grid_of_trueTangentSpan
+#print axioms grid_of_radial_polynomial_witness
+end
+end RectangularH3.FirstAxes.SixOne
+
+=== END SixOneActualGrid143.lean ===
+
+=== BEGIN SixOneClusterCommonLift141.lean bytes=3220 sha256=6d25e9b991fa0df3341d1437a103ebfe54265c3eb73e90dbc8dfbbdcc30c2a9a ===
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-! Lifting all receiver matrices from the same nonzero-denominator
+polynomial limit to the same nonzero slope parameter. This is an exact
+finite minor argument over an infinite field, not an appeal to numerics. -/
+namespace RectangularH3.FirstAxes.SixOne
+open scoped BigOperators Matrix
+open Matrix Polynomial
+noncomputable section
+variable {F I J : Type*} [Field F] [Fintype I] [Fintype J]
+
+theorem cluster_limit_surj_open (M : Matrix I J (Polynomial F))
+    (h0 : Function.Surjective (M.map (evalRingHom 0)).mulVec) :
+    ∃ Q : Polynomial F,Q.eval 0=1 ∧
+      ∀ η : F,Q.eval η≠0 → Function.Surjective (M.map (evalRingHom η)).mulVec := by
+  classical
+  let A := M.map (evalRingHom 0)
+  choose v hv using fun i : I => h0 (Pi.single i 1)
+  let B : Matrix J I F := Matrix.of fun j i => v i j
+  have hab : A*B=1 := by
+    ext i j
+    have h := congrFun (hv j) i
+    simpa [A,B,Matrix.mul_apply,Matrix.mulVec,dotProduct,Pi.single_apply,Matrix.one_apply,eq_comm] using h
+  let Q := (M*B.map (C : F →+* Polynomial F)).det
+  have eQ (η : F) : Q.eval η=((M.map (evalRingHom η))*B).det := by
+    have hB : (B.map (C : F →+* Polynomial F)).map (evalRingHom η)=B := by ext; simp
+    change (evalRingHom η) (M*B.map (C : F →+* Polynomial F)).det=_
+    rw [RingHom.map_det,RingHom.mapMatrix_apply,Matrix.map_mul,hB]
+  refine ⟨Q,?_,?_⟩
+  · rw [eQ]
+    change (A*B).det=1
+    rw [hab,Matrix.det_one]
+  · intro η hη
+    have hdet : ((M.map (evalRingHom η))*B).det≠0 := eQ η ▸ hη
+    have hsurj := Matrix.mulVec_surjective_iff_isUnit.mpr
+      ((Matrix.isUnit_iff_isUnit_det _).mpr hdet.isUnit)
+    intro y
+    obtain ⟨z,hz⟩ := hsurj y
+    exact ⟨B.mulVec z,(Matrix.mulVec_mulVec z _ B).trans hz⟩
+
+variable [Infinite F]
+
+theorem common_cluster_lift {G : Type*} [Fintype G]
+    {Rows Cols : G → Type*} [∀ g,Fintype (Rows g)] [∀ g,Fintype (Cols g)]
+    (M : ∀ g, Matrix (Rows g) (Cols g) (Polynomial F))
+    (h0 : ∀ g,Function.Surjective ((M g).map (evalRingHom 0)).mulVec)
+    (D : Polynomial F) (hD : D.eval 0≠0) :
+    ∃ η : F,η≠0 ∧ D.eval η≠0 ∧
+      ∀ g,Function.Surjective ((M g).map (evalRingHom η)).mulVec := by
+  classical
+  choose Q hQ hopen using fun g => cluster_limit_surj_open (M g) (h0 g)
+  have hD' : D≠0 := by intro h; exact hD (by simp [h])
+  have hQ' (g : G) : Q g≠0 := by
+    intro h
+    have hh := hQ g
+    rw [h,eval_zero] at hh
+    exact zero_ne_one hh
+  let P := X * D * (∏ g,Q g)
+  have hP : P≠0 := mul_ne_zero (mul_ne_zero X_ne_zero hD')
+    (Finset.prod_ne_zero_iff.mpr fun g _ => hQ' g)
+  have hex : ∃ η : F,P.eval η≠0 := by
+    by_contra! he
+    exact hP (Polynomial.zero_of_eval_zero P he)
+  obtain ⟨η,hη⟩ := hex
+  have hev : η*D.eval η*(∏ g,(Q g).eval η)≠0 := by simpa [P,eval_mul,eval_prod] using hη
+  obtain ⟨hηD,hq⟩ := mul_ne_zero_iff.mp hev
+  obtain ⟨hne,hd⟩ := mul_ne_zero_iff.mp hηD
+  exact ⟨η,hne,hd,fun g => hopen g η (Finset.prod_ne_zero_iff.mp hq g (Finset.mem_univ g))⟩
+
+#print axioms cluster_limit_surj_open
+#print axioms common_cluster_lift
+end
+end RectangularH3.FirstAxes.SixOne
+
+=== END SixOneClusterCommonLift141.lean ===
+
+=== BEGIN SixOneCommonCandidate140.lean bytes=3532 sha256=7f3cbc3663a864ca344f14f53873d474a78eaa93916e849c75485db508b7c75d ===
+import SixOnePivotChart140
+
+/-! Same algebraic representative for the actual one-dimensional normalized
+row at every specialization, irrespective of the particular local common-row
+witness used to show one receiver is full rank. -/
+namespace RectangularH3.FirstAxes.SixOne
+open scoped BigOperators Matrix
+open Matrix
+noncomputable section
+variable {R S F : Type*} [CommRing R] [CommRing S] [Field F]
+variable {n k l d : ℕ} {J : Type*}
+
+def candidatePartial (U : J → Fin (k+1) → R) (V : J → Fin (l+1) → R)
+    (i : J) (labels : Fin (n+1) → J) (E : Fin n ≃ Fin k ⊕ Fin l)
+    (s v : Fin (n+1) → R) (v₀ : R) (Y : Fin (n+1) → Fin d → R) (a : Fin d) :=
+  clearPivotPartial s (pivotCofactor (pivotChart U V i labels E)) v v₀ Y a
+
+theorem candidatePartial_map (U : J → Fin (k+1) → R) (V : J → Fin (l+1) → R)
+    (i : J) (labels : Fin (n+1) → J) (E : Fin n ≃ Fin k ⊕ Fin l)
+    (s v : Fin (n+1) → R) (v₀ : R) (Y : Fin (n+1) → Fin d → R) (a : Fin d)
+    (φ : R →+* S) :
+    φ (candidatePartial U V i labels E s v v₀ Y a) =
+      candidatePartial (fun j => φ ∘ U j) (fun j => φ ∘ V j) i labels E
+        (φ ∘ s) (φ ∘ v) (φ v₀) (fun j => φ ∘ Y j) a := by
+  unfold candidatePartial
+  rw [clearPivotPartial_map,← pivotChart_map, pivotCofactor_map]
+
+def literalPartial (s w v : Fin (n+1) → F) (v₀ : F)
+    (Y : Fin (n+1) → Fin d → F) (a : Fin d) :=
+  ∑ j,(w j/s j)*(v j-v₀)*Y j a
+
+theorem literalPartial_smul (s w v : Fin (n+1) → F) (v₀ : F)
+    (Y : Fin (n+1) → Fin d → F) (c : F) (a : Fin d) :
+    literalPartial s (c • w) v v₀ Y a = c*literalPartial s w v v₀ Y a := by
+  unfold literalPartial
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [Pi.smul_apply,smul_eq_mul,div_eq_mul_inv]
+  ring
+
+/-- In every receiver block, the universal cofactor representative is the
+same nonzero multiple of the *actual* normalized row from any nonzero
+local pivot-kernel certificate. The scalar is shared across the whole bus. -/
+theorem candidatePartial_common_smul (U : J → Fin (k+1) → F) (V : J → Fin (l+1) → F)
+    (i : J) (labels : Fin (n+1) → J) (E : Fin n ≃ Fin k ⊕ Fin l)
+    (hU : U i 0≠0) (hV : V i 0≠0)
+    (hA : LinearIndependent F (fun r => (pivotChart U V i labels E) r))
+    (s w : Fin (n+1) → F) (hs : ∀ j,s j≠0) (hw : w≠0)
+    (hP : (∃ c : F,linearTarget U labels w=c • U i) ∧
+      (∃ c : F,linearTarget V labels w=c • V i)) :
+    ∃ C : F,C≠0 ∧ ∀ d (v : Fin (n+1) → F) (v₀ : F)
+      (Y : Fin (n+1) → Fin d → F) (a : Fin d),
+      candidatePartial U V i labels E s v v₀ Y a=C*literalPartial s w v v₀ Y a := by
+  let A := pivotChart U V i labels E
+  obtain ⟨_,hspan⟩ := pivotCofactor_spans A hA
+  obtain ⟨c,hc⟩ := (hspan w).mp ((pivotChart_kernel_iff U V i labels E hU hV w).mpr hP)
+  have hcn : c≠0 := by rintro rfl; simp [hw] at hc
+  have hcof : pivotCofactor A=c⁻¹ • w := by rw [hc,smul_smul,inv_mul_cancel₀ hcn,one_smul]
+  have hD : (∏ j,s j)≠0 := Finset.prod_ne_zero_iff.mpr fun j _ => hs j
+  refine ⟨(∏ j,s j)*c⁻¹,mul_ne_zero hD (inv_ne_zero hcn),?_⟩
+  intro d v v₀ Y a
+  unfold candidatePartial
+  rw [clearPivotPartial_eq _ _ _ _ _ _ hs]
+  change (∏ j,s j)*literalPartial s (pivotCofactor A) v v₀ Y a =
+    (∏ j,s j)*c⁻¹*literalPartial s w v v₀ Y a
+  rw [hcof,literalPartial_smul,mul_assoc]
+
+#print axioms candidatePartial_map
+#print axioms candidatePartial_common_smul
+end
+end RectangularH3.FirstAxes.SixOne
+
+=== END SixOneCommonCandidate140.lean ===
+
+=== BEGIN SixOneCommonSurj140.lean bytes=2942 sha256=1b0c804067e9cb0f18d67143bda9e22b2fb5f66536438590839670afc16bfde7 ===
+import Mathlib.Algebra.MvPolynomial.Funext
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-! Simultaneous receiver opens on one common tuple, preserving a product
+of all required chart-denominator and pivot nonvanishings. -/
+namespace RectangularH3.FirstAxes.SixOne
+open scoped BigOperators Matrix
+open MvPolynomial Matrix
+noncomputable section
+variable {F : Type*} [Field F] [Infinite F] {P I J : Type*} [Fintype I] [Fintype J]
+
+omit [Infinite F] in
+theorem receiver_open_witness (M : Matrix I J (MvPolynomial P F)) (x : P → F)
+    (hx : Function.Surjective (M.map (eval x)).mulVec) :
+    ∃ Q : MvPolynomial P F, eval x Q≠0 ∧
+      ∀ p : P → F, eval p Q≠0 → Function.Surjective (M.map (eval p)).mulVec := by
+  classical
+  let A := M.map (eval x)
+  choose v hv using fun i : I => hx (Pi.single i 1)
+  let B : Matrix J I F := Matrix.of fun j i => v i j
+  have hab : A*B=1 := by
+    ext i j
+    have h := congrFun (hv j) i
+    simpa [A,B,Matrix.mul_apply,Matrix.mulVec,dotProduct,Pi.single_apply,Matrix.one_apply,eq_comm] using h
+  let Q := (M*B.map (C : F →+* MvPolynomial P F)).det
+  have eQ (p : P → F) : eval p Q=((M.map (eval p))*B).det := by
+    have hB : (B.map (C : F →+* MvPolynomial P F)).map (eval p)=B := by ext; simp
+    unfold Q
+    rw [RingHom.map_det,RingHom.mapMatrix_apply,Matrix.map_mul,hB]
+  refine ⟨Q,?_,?_⟩
+  · rw [eQ]
+    change (A*B).det≠0
+    rw [hab,Matrix.det_one]
+    exact one_ne_zero
+  ·
+    intro p hp
+    have hdet : ((M.map (eval p))*B).det≠0 := eQ p ▸ hp
+    have hsurj := Matrix.mulVec_surjective_iff_isUnit.mpr
+      ((Matrix.isUnit_iff_isUnit_det _).mpr hdet.isUnit)
+    intro y
+    obtain ⟨z,hz⟩ := hsurj y
+    exact ⟨B.mulVec z, (Matrix.mulVec_mulVec z _ B).trans hz⟩
+
+theorem normalized_common_receiver_open {G : Type*} [Fintype G]
+    {Rows Cols : G → Type*} [∀ g, Fintype (Rows g)] [∀ g, Fintype (Cols g)]
+    (M : ∀ g, Matrix (Rows g) (Cols g) (MvPolynomial P F))
+    (each : ∀ g, ∃ p : P → F, Function.Surjective ((M g).map (eval p)).mulVec)
+    {D : MvPolynomial P F} (hD : D≠0) :
+    ∃ p : P → F, eval p D≠0 ∧ ∀ g, Function.Surjective ((M g).map (eval p)).mulVec := by
+  classical
+  choose p hp using each
+  choose Q hQ hsurj using fun g => receiver_open_witness (M g) (p g) (hp g)
+  have hQ' (g : G) : Q g≠0 := fun hz => hQ g (by simp [hz])
+  have hprod : D*(∏ g,Q g)≠0 := mul_ne_zero hD (Finset.prod_ne_zero_iff.mpr (fun g _ => hQ' g))
+  have hex : ∃ z : P → F,eval z (D*(∏ g,Q g))≠0 := by
+    by_contra! he
+    exact hprod (MvPolynomial.funext fun z => by rw [he,map_zero])
+  obtain ⟨z,hz⟩ := hex
+  rw [map_mul,map_prod] at hz
+  obtain ⟨hd,hqp⟩ := mul_ne_zero_iff.mp hz
+  refine ⟨z,hd,fun g => hsurj g z ?_⟩
+  exact Finset.prod_ne_zero_iff.mp hqp g (Finset.mem_univ g)
+
+#print axioms receiver_open_witness
+#print axioms normalized_common_receiver_open
+end
+end RectangularH3.FirstAxes.SixOne
+
+=== END SixOneCommonSurj140.lean ===
+
+=== BEGIN SixOneEpsLift145.lean bytes=5511 sha256=101921f6677943a4d9195983ed817dc06f3032c711d1a04326f12fc496b81945 ===
+import SixOneClusterCommonLift141
+import Mathlib.Data.Matrix.ColumnRowPartitioned
+
+/-! Lift ε after the common cluster parameter. A derivative column is
+an actual weighted combination of the affine pivot columns, minus an
+actual ordinary correction, divided by ε. -/
+namespace RectangularH3.FirstAxes.SixOne
+open scoped BigOperators Matrix
+open Polynomial Matrix
+noncomputable section
+variable {F K I J D : Type*} [Field F] [Fintype I] [Fintype J] [Fintype D]
+
+def epsActual (O : Matrix K I F) (B P : Matrix K J F) (ε : F) :
+    Matrix K (I ⊕ J) F := Matrix.fromCols O (B + ε • P)
+
+def epsCandidate (O : Matrix K I F) (B P : Matrix K J F) (W : Matrix J D F) :
+    Matrix K (I ⊕ J ⊕ D) (Polynomial F) :=
+  Matrix.fromCols (O.map (C : F →+* Polynomial F))
+    (Matrix.fromCols (B.map (C : F →+* Polynomial F) + (X : Polynomial F) • P.map (C : F →+* Polynomial F))
+      ((P*W).map (C : F →+* Polynomial F)))
+
+omit [Fintype I] [Fintype D] in
+theorem epsCandidate_eval (O : Matrix K I F) (B P : Matrix K J F)
+    (W : Matrix J D F) (ε : F) :
+    (epsCandidate O B P W).map (evalRingHom ε) =
+      Matrix.fromCols O (Matrix.fromCols (B+ε • P) (P*W)) := by
+  ext i j
+  rcases j with j|j|j
+  · exact eval_C
+  · change (C (B i j)+X*C (P i j)).eval ε=B i j+ε*P i j
+    rw [eval_add,eval_C,eval_mul,eval_X,eval_C]
+  · exact eval_C
+
+theorem epsCandidate_zero_surj
+    {V : Type*} [AddCommGroup V] [Module F V]
+    (Q : (K→F) →ₗ[F] V)
+    (O : Matrix K I F) (B P : Matrix K J F) (W : Matrix J D F)
+    (hker : ∀ x : K→F,Q x=0 → ∃ y,(epsActual O B P 0).mulVec y=x)
+    (hproj : Function.Surjective (fun t => Q ((Matrix.fromCols O (P*W)).mulVec t))) :
+    Function.Surjective ((epsCandidate O B P W).map (evalRingHom 0)).mulVec := by
+  intro x
+  obtain ⟨t,ht⟩ := hproj (Q x)
+  let o := t ∘ Sum.inl
+  let d := t ∘ Sum.inr
+  have hd : Q (O.mulVec o+(P*W).mulVec d)=Q x := by
+    change Q ((Matrix.fromCols O (P*W)).mulVec t)=Q x at ht
+    rwa [Matrix.fromCols_mulVec] at ht
+  have hzero : Q (x-(O.mulVec o+(P*W).mulVec d))=0 := by
+    rw [map_sub,hd,sub_self]
+  obtain ⟨y,hy⟩ := hker _ hzero
+  rw [epsCandidate_eval]
+  refine ⟨Sum.elim ((y ∘ Sum.inl)+o) (Sum.elim (y ∘ Sum.inr) d),?_⟩
+  rw [Matrix.fromCols_mulVec_sumElim,Matrix.fromCols_mulVec_sumElim,Matrix.mulVec_add]
+  have hy' : O.mulVec (y ∘ Sum.inl)+(B+(0:F) • P).mulVec (y ∘ Sum.inr) =
+      x-(O.mulVec o+(P*W).mulVec d) := by
+    simpa only [epsActual,Matrix.fromCols_mulVec] using hy
+  calc
+    _ = (O.mulVec (y ∘ Sum.inl)+(B+(0:F) • P).mulVec (y ∘ Sum.inr))+
+          (O.mulVec o+(P*W).mulVec d) := by ac_rfl
+    _ = x := by rw [hy',sub_add_cancel]
+
+/-- The affine candidate has the same image as the actual bank at every
+nonzero ε, provided each weighted full component has an ordinary
+correction in the same fixed family. -/
+theorem epsCandidate_to_actual (O : Matrix K I F) (B P : Matrix K J F)
+    (W : Matrix J D F) (R : Matrix I D F) (hR : O*R=B*W)
+    {ε : F} (he : ε≠0)
+    (hfull : Function.Surjective ((epsCandidate O B P W).map (evalRingHom ε)).mulVec) :
+    Function.Surjective (epsActual O B P ε).mulVec := by
+  intro x
+  rw [epsCandidate_eval] at hfull
+  obtain ⟨y,hy⟩ := hfull x
+  rw [Matrix.fromCols_mulVec,Matrix.fromCols_mulVec] at hy
+  let o (i : I) := y (Sum.inl i)
+  let b (j : J) := y (Sum.inr (Sum.inl j))
+  let d (j : D) := y (Sum.inr (Sum.inr j))
+  let u := Sum.elim (o-ε⁻¹ • R.mulVec d) (b+ε⁻¹ • W.mulVec d)
+  have hBW : B.mulVec (W.mulVec d)=O.mulVec (R.mulVec d) := by
+    rw [Matrix.mulVec_mulVec,Matrix.mulVec_mulVec,hR]
+  have hrow :
+      (B+ε • P).mulVec (ε⁻¹ • W.mulVec d) =
+        ε⁻¹ • O.mulVec (R.mulVec d)+(P*W).mulVec d := by
+    rw [Matrix.mulVec_smul,Matrix.add_mulVec,Matrix.smul_mulVec,smul_add,hBW,
+      smul_smul,inv_mul_cancel₀ he,one_smul]
+    congr 1
+    exact Matrix.mulVec_mulVec d P W
+  refine ⟨u,?_⟩
+  rw [epsActual,Matrix.fromCols_mulVec_sumElim,Matrix.mulVec_sub,Matrix.mulVec_smul,
+    Matrix.mulVec_add,hrow]
+  have hc :
+      O.mulVec o-ε⁻¹ • O.mulVec (R.mulVec d) +
+        ((B+ε • P).mulVec b+(ε⁻¹ • O.mulVec (R.mulVec d)+(P*W).mulVec d)) =
+      O.mulVec o+((B+ε • P).mulVec b+(P*W).mulVec d) := by abel
+  rw [hc]
+  exact hy
+
+variable [Infinite F] [Fintype K]
+
+/-- Genuine ε-lift from (i) coverage of the removed third subspace by
+ordinary plus full pivot columns and (ii) the common residual receiver
+surjection. The output is the actual middle-quotient bank. -/
+theorem eps_lift_from_common_receivers
+    {V : Type*} [AddCommGroup V] [Module F V]
+    (Q : (K→F) →ₗ[F] V)
+    (O : Matrix K I F) (B P : Matrix K J F) (W : Matrix J D F)
+    (R : Matrix I D F) (hR : O*R=B*W)
+    (hker : ∀ x : K→F,Q x=0 → ∃ y,(epsActual O B P 0).mulVec y=x)
+    (hproj : Function.Surjective (fun t => Q ((Matrix.fromCols O (P*W)).mulVec t))) :
+    ∃ ε : F,ε≠0 ∧ Function.Surjective (epsActual O B P ε).mulVec := by
+  let Cands : Unit → Matrix K (I ⊕ J ⊕ D) (Polynomial F) :=
+    fun _ => epsCandidate O B P W
+  have h0 : ∀ t : Unit,Function.Surjective ((Cands t).map (evalRingHom 0)).mulVec :=
+    fun _ => epsCandidate_zero_surj Q O B P W hker hproj
+  obtain ⟨ε,he,_,hh⟩ := common_cluster_lift Cands h0 1 (by simp)
+  exact ⟨ε,he,epsCandidate_to_actual O B P W R hR he (hh ())⟩
+
+#print axioms epsCandidate_zero_surj
+#print axioms epsCandidate_to_actual
+#print axioms eps_lift_from_common_receivers
+end
+end RectangularH3.FirstAxes.SixOne
+
+=== END SixOneEpsLift145.lean ===
+
+=== BEGIN SixOneGenuineArms142.lean bytes=4392 sha256=567da66ddf167a722c6a061cb3fa5292b2d8666e90416c3a5df4e75be7945481 ===
+import SixOneCommonCandidate140
+import Mathlib.LinearAlgebra.Span.Basic
+
+/-! Literal B/C arms at the same radial source and honest cancellation of
+the two full-target ordinary directions during the partial ε scaling. -/
+namespace RectangularH3.FirstAxes.SixOne
+open scoped BigOperators
+open Submodule
+noncomputable section
+variable {F : Type*} [Field F] {A B C L J : Type*}
+
+abbrev TensorCoords (F A B C : Type*) := A×B×C → F
+
+def simpleTensor (x : A → F) (y : B → F) (z : C → F) : TensorCoords F A B C :=
+  fun ijk => x ijk.1 * y ijk.2.1 * z ijk.2.2
+
+def trueTangentSpan (x : L → A → F) (y : L → B → F) (z : L → C → F) :
+    Submodule F (TensorCoords F A B C) :=
+  span F {r | (∃ i a,r=simpleTensor a (y i) (z i)) ∨
+    (∃ i b,r=simpleTensor (x i) b (z i)) ∨ (∃ i c,r=simpleTensor (x i) (y i) c)}
+
+def radialFactor (base v : A → F) (δ : F) : A → F := base+δ • v
+
+theorem radial_BC_difference (base : A → F) (vᵢ vⱼ : A → F)
+    (yj : B → F) (zi : C → F) (δ : F) :
+    simpleTensor (radialFactor base vⱼ δ) yj zi -
+      simpleTensor (radialFactor base vᵢ δ) yj zi =
+        δ • simpleTensor (vⱼ-vᵢ) yj zi := by
+  funext p
+  simp only [simpleTensor,radialFactor,Pi.sub_apply,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+  ring
+
+/-- The genuine radial row is in the actual tangent span for δ≠0: it is
+the difference of the C-arm at j and the B-arm at i, divided by δ. -/
+theorem radial_BC_member (base v : L → A → F) (y : L → B → F) (z : L → C → F)
+    (i j : L) (hb : base j=base i) {δ : F} (hδ : δ≠0) :
+    simpleTensor (v j-v i) (y j) (z i) ∈
+      trueTangentSpan (fun l => radialFactor (base l) (v l) δ) y z := by
+  let W := trueTangentSpan (fun l => radialFactor (base l) (v l) δ) y z
+  have hC : simpleTensor (radialFactor (base j) (v j) δ) (y j) (z i) ∈ W :=
+    Submodule.subset_span (Or.inr (Or.inr ⟨j,z i,rfl⟩))
+  have hB : simpleTensor (radialFactor (base i) (v i) δ) (y j) (z i) ∈ W :=
+    Submodule.subset_span (Or.inr (Or.inl ⟨i,y j,rfl⟩))
+  have hm := W.sub_mem hC hB
+  rw [hb,radial_BC_difference] at hm
+  have h' := W.smul_mem δ⁻¹ hm
+  rwa [smul_smul,inv_mul_cancel₀ hδ,one_smul] at h'
+
+variable {n d k l : ℕ}
+
+def weightedFull (s w : Fin (n+1) → F) (Y : Fin (n+1) → Fin k → F) (a : Fin k) :=
+  ∑ j,(w j/s j)*(s j*Y j a)
+
+def weightedPartialEps (s w v : Fin (n+1) → F) (v₀ ε : F)
+    (Y : Fin (n+1) → Fin d → F) (a : Fin d) :=
+  ∑ j,(w j/s j)*(ε*v j-ε*v₀)*Y j a
+
+theorem weightedFull_exact (s w : Fin (n+1) → F) (hs : ∀ j,s j≠0)
+    (U : J → Fin (k+1) → F) (labels : Fin (n+1) → J) :
+    weightedFull s w (U ∘ labels)=linearTarget U labels w := by
+  funext a
+  unfold weightedFull linearTarget
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [← mul_assoc,div_mul_cancel₀ _ (hs j)]
+  rfl
+
+theorem weightedPartialEps_exact (s w v : Fin (n+1) → F) (v₀ ε : F)
+    (Y : Fin (n+1) → Fin d → F) (a : Fin d) :
+    weightedPartialEps s w v v₀ ε Y a=ε*literalPartial s w v v₀ Y a := by
+  unfold weightedPartialEps literalPartial
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+/-- For the actual chart kernel, the two full components of the weighted
+genuine differences are exactly ordinary multiples; removing them leaves
+just the scaled literal partial row. No common-ones specialization is
+used in the identity. -/
+theorem true_full_partial_normalization
+    (U : J → Fin (k+1) → F) (V : J → Fin (l+1) → F) (i : J)
+    (labels : Fin (n+1) → J) (E : Fin n ≃ Fin k ⊕ Fin l)
+    (hU : U i 0≠0) (hV : V i 0≠0)
+    (s w v : Fin (n+1) → F) (hs : ∀ j,s j≠0)
+    (hw : (pivotChart U V i labels E).mulVec w=0)
+    (v₀ ε : F) (Y : Fin (n+1) → Fin d → F) :
+    ∃ c₀ c₁ : F,
+      weightedFull s w (U ∘ labels)-c₀ • U i=0 ∧
+      weightedFull s w (V ∘ labels)-c₁ • V i=0 ∧
+      (∀ a,weightedPartialEps s w v v₀ ε Y a=ε*literalPartial s w v v₀ Y a) := by
+  obtain ⟨⟨c₀,h₀⟩,⟨c₁,h₁⟩⟩ := (pivotChart_kernel_iff U V i labels E hU hV w).mp hw
+  refine ⟨c₀,c₁,?_,?_,weightedPartialEps_exact s w v v₀ ε Y⟩
+  · rw [weightedFull_exact s w hs,h₀,sub_self]
+  · rw [weightedFull_exact s w hs,h₁,sub_self]
+
+#print axioms radial_BC_member
+#print axioms true_full_partial_normalization
+end
+end RectangularH3.FirstAxes.SixOne
+
+=== END SixOneGenuineArms142.lean ===
+
+=== BEGIN SixOnePivotChart140.lean bytes=5204 sha256=46b852e1aab8be4373a8f7f99edb1d91bfdd16636daf2462550c30a633766a6d ===
+import SixOnePivotCofactor140
+
+/-! The actual omitted-label projection on two receiving quotient
+line-complements, with common denominator clearing for the partial bus. -/
+namespace RectangularH3.FirstAxes.SixOne
+open scoped BigOperators Matrix
+open Matrix
+noncomputable section
+variable {R S F : Type*} [CommRing R] [CommRing S] [Field F]
+variable {n k l : ℕ} {J : Type*}
+
+def linePivot (x y : Fin (k+1) → R) (a : Fin k) :=
+  x 0*y a.succ-x a.succ*y 0
+
+theorem linePivot_zero_iff (x y : Fin (k+1) → F) (hx : x 0≠0) :
+    (∀ a,linePivot x y a=0) ↔ ∃ c : F,y=c • x := by
+  constructor
+  · intro h
+    let c := y 0/x 0
+    have hc : c*x 0=y 0 := div_mul_cancel₀ _ hx
+    refine ⟨c,funext fun j => ?_⟩
+    refine Fin.cases hc.symm (fun a => ?_) j
+    change y a.succ=c*x a.succ
+    have he := sub_eq_zero.mp (h a)
+    apply (mul_left_cancel₀ hx)
+    calc
+      x 0*y a.succ = x a.succ*y 0 := he
+      _ = x 0*(c*x a.succ) := by rw [← hc]; ring
+  · rintro ⟨c,rfl⟩ a
+    simp only [linePivot,Pi.smul_apply,smul_eq_mul]
+    ring
+
+def pivotChart (U : J → Fin (k+1) → R) (V : J → Fin (l+1) → R)
+    (i : J) (labels : Fin (n+1) → J) (E : Fin n ≃ Fin k ⊕ Fin l) :
+    Matrix (Fin n) (Fin (n+1)) R :=
+  Matrix.of fun r j =>
+    (E r).elim (fun a => linePivot (U i) (U (labels j)) a)
+      (fun b => linePivot (V i) (V (labels j)) b)
+
+def linearTarget (U : J → Fin (k+1) → R) (labels : Fin (n+1) → J)
+    (w : Fin (n+1) → R) (a : Fin (k+1)) :=
+  ∑ j,w j*U (labels j) a
+
+theorem linePivot_linearTarget (U : J → Fin (k+1) → R)
+    (i : J) (labels : Fin (n+1) → J) (w : Fin (n+1) → R) (a : Fin k) :
+    linePivot (U i) (linearTarget U labels w) a =
+      ∑ j,linePivot (U i) (U (labels j)) a*w j := by
+  simp only [linePivot,linearTarget,Finset.mul_sum,← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+theorem pivotChart_rows (U : J → Fin (k+1) → F) (V : J → Fin (l+1) → F)
+    (i : J) (labels : Fin (n+1) → J) (E : Fin n ≃ Fin k ⊕ Fin l)
+    (w : Fin (n+1) → F) :
+    (pivotChart U V i labels E).mulVec w=0 ↔
+      (∀ a,linePivot (U i) (linearTarget U labels w) a=0) ∧
+      (∀ b,linePivot (V i) (linearTarget V labels w) b=0) := by
+  have h (r : Fin n) :
+      (pivotChart U V i labels E).mulVec w r =
+        (E r).elim (linePivot (U i) (linearTarget U labels w))
+          (linePivot (V i) (linearTarget V labels w)) := by
+    simp only [Matrix.mulVec,dotProduct,pivotChart,Matrix.of_apply]
+    cases hh : E r with
+    | inl a => exact (linePivot_linearTarget U i labels w a).symm
+    | inr b => exact (linePivot_linearTarget V i labels w b).symm
+  constructor
+  · intro hz
+    refine ⟨fun a => ?_,fun b => ?_⟩
+    · simpa only [Equiv.apply_symm_apply,Sum.elim_inl,Pi.zero_apply] using
+        (h (E.symm (Sum.inl a))).symm.trans (congrFun hz _)
+    · simpa only [Equiv.apply_symm_apply,Sum.elim_inr,Pi.zero_apply] using
+        (h (E.symm (Sum.inr b))).symm.trans (congrFun hz _)
+  · rintro ⟨ha,hb⟩
+    funext r
+    rw [h]
+    cases E r with
+    | inl a => exact ha a
+    | inr b => exact hb b
+
+theorem pivotChart_kernel_iff (U : J → Fin (k+1) → F) (V : J → Fin (l+1) → F)
+    (i : J) (labels : Fin (n+1) → J) (E : Fin n ≃ Fin k ⊕ Fin l)
+    (hU : U i 0≠0) (hV : V i 0≠0) (w : Fin (n+1) → F) :
+    (pivotChart U V i labels E).mulVec w=0 ↔
+      (∃ c : F,linearTarget U labels w=c • U i) ∧
+      (∃ c : F,linearTarget V labels w=c • V i) := by
+  rw [pivotChart_rows,linePivot_zero_iff _ _ hU,linePivot_zero_iff _ _ hV]
+
+theorem pivotChart_map (U : J → Fin (k+1) → R) (V : J → Fin (l+1) → R)
+    (i : J) (labels : Fin (n+1) → J) (E : Fin n ≃ Fin k ⊕ Fin l) (φ : R →+* S) :
+    (pivotChart U V i labels E).map φ =
+      pivotChart (fun j => φ ∘ U j) (fun j => φ ∘ V j) i labels E := by
+  ext r j
+  simp only [pivotChart,Matrix.map_apply,Matrix.of_apply]
+  cases E r <;> simp [linePivot]
+
+/-- Clear all slope denominators via products omitting one factor. This
+formula uses the same weights for every receiving block. -/
+def clearPivotPartial {d : ℕ} (s w v : Fin (n+1) → R) (v₀ : R)
+    (Y : Fin (n+1) → Fin d → R) (a : Fin d) :=
+  ∑ j,w j * (∏ h ∈ Finset.univ.erase j,s h) * (v j-v₀) * Y j a
+
+theorem clearPivotPartial_eq {d : ℕ} (s w v : Fin (n+1) → F) (v₀ : F)
+    (Y : Fin (n+1) → Fin d → F) (a : Fin d) (hs : ∀ j,s j≠0) :
+    clearPivotPartial s w v v₀ Y a =
+      (∏ j,s j)*(∑ j,(w j/s j)*(v j-v₀)*Y j a) := by
+  classical
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ j)]
+  field_simp [hs j]
+
+theorem clearPivotPartial_map {d : ℕ} (s w v : Fin (n+1) → R) (v₀ : R)
+    (Y : Fin (n+1) → Fin d → R) (a : Fin d) (φ : R →+* S) :
+    φ (clearPivotPartial s w v v₀ Y a) =
+      clearPivotPartial (φ ∘ s) (φ ∘ w) (φ ∘ v) (φ v₀) (fun j => φ ∘ Y j) a := by
+  simp [clearPivotPartial]
+
+#print axioms linePivot_zero_iff
+#print axioms pivotChart_kernel_iff
+#print axioms pivotChart_map
+#print axioms clearPivotPartial_eq
+#print axioms clearPivotPartial_map
+end
+end RectangularH3.FirstAxes.SixOne
+
+=== END SixOnePivotChart140.lean ===
+
+=== BEGIN SixOnePivotCofactor140.lean bytes=3704 sha256=e29d9fa763b1c10386db981a0eae595733410f34a78bb5a20c02a31210a0fc5d ===
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+import Mathlib.LinearAlgebra.Dimension.DivisionRing
+
+/-! A single polynomial right-kernel vector for each actual omitted-label
+full pivot. This is a chart-free formula in the entries of that pivot. -/
+namespace RectangularH3.FirstAxes.SixOne
+open scoped BigOperators Matrix
+open Matrix
+noncomputable section
+variable {R S F : Type*} [CommRing R] [CommRing S] [Field F] {n : ℕ}
+
+def prependPivot (x : Fin (n+1) → R) (A : Matrix (Fin n) (Fin (n+1)) R) :
+    Matrix (Fin (n+1)) (Fin (n+1)) R :=
+  Fin.cons x A
+
+def pivotCofactor (A : Matrix (Fin n) (Fin (n+1)) R) (j : Fin (n+1)) : R :=
+  (-1)^j.val * (A.submatrix id j.succAbove).det
+
+theorem prependPivot_det (x : Fin (n+1) → R) (A : Matrix (Fin n) (Fin (n+1)) R) :
+    (prependPivot x A).det=x ⬝ᵥ pivotCofactor A := by
+  rw [Matrix.det_succ_row_zero]
+  unfold dotProduct
+  apply Finset.sum_congr rfl
+  intro j _
+  have h : (prependPivot x A).submatrix Fin.succ j.succAbove =
+      A.submatrix id j.succAbove := by ext; rfl
+  rw [h]
+  change (-1)^j.val*x j*(A.submatrix id j.succAbove).det =
+    x j*((-1)^j.val*(A.submatrix id j.succAbove).det)
+  ring
+
+theorem pivotCofactor_in_ker (A : Matrix (Fin n) (Fin (n+1)) R) :
+    A.mulVec (pivotCofactor A)=0 := by
+  funext i
+  change A i ⬝ᵥ pivotCofactor A=0
+  rw [← prependPivot_det]
+  apply Matrix.det_zero_of_row_eq (i := 0) (j := i.succ) (Fin.succ_ne_zero i).symm
+  rfl
+
+theorem pivotCofactor_map (A : Matrix (Fin n) (Fin (n+1)) R) (φ : R →+* S) :
+    pivotCofactor (A.map φ)=φ ∘ pivotCofactor A := by
+  funext j
+  change (-1: S)^j.val * ((A.map φ).submatrix id j.succAbove).det=
+    φ ((-1)^j.val * (A.submatrix id j.succAbove).det)
+  rw [map_mul,map_pow,map_neg,map_one,RingHom.map_det,RingHom.mapMatrix_apply]
+  rfl
+
+theorem prependPivot_full (A : Matrix (Fin n) (Fin (n+1)) F)
+    (hA : LinearIndependent F (fun i => A i)) :
+    ∃ x, (prependPivot x A).det≠0 := by
+  obtain ⟨x,hx⟩ := exists_linearIndependent_cons_of_lt_finrank hA
+    (by simp)
+  refine ⟨x,?_⟩
+  have hv : IsUnit (prependPivot x A) := Matrix.vecMul_injective_iff_isUnit.mp
+    (Matrix.vecMul_injective_iff.mpr hx)
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp hv).ne_zero
+
+theorem pivotCofactor_spans (A : Matrix (Fin n) (Fin (n+1)) F)
+    (hA : LinearIndependent F (fun i => A i)) :
+    pivotCofactor A≠0 ∧
+      ∀ v, A.mulVec v=0 ↔ ∃ c : F,v=c • pivotCofactor A := by
+  obtain ⟨x,hx⟩ := prependPivot_full A hA
+  have hb : Function.Injective (prependPivot x A).mulVec :=
+    Matrix.mulVec_injective_iff_isUnit.mpr
+      ((Matrix.isUnit_iff_isUnit_det _).mpr hx.isUnit)
+  rw [prependPivot_det] at hx
+  constructor
+  · intro hc
+    rw [hc,dotProduct_zero] at hx
+    exact hx rfl
+  · intro v
+    constructor
+    · intro hv
+      let c := (x ⬝ᵥ v)/(x ⬝ᵥ pivotCofactor A)
+      have hc : c*(x ⬝ᵥ pivotCofactor A)=x ⬝ᵥ v := div_mul_cancel₀ _ hx
+      refine ⟨c,hb (funext fun i => ?_)⟩
+      refine Fin.cases ?_ (fun j => ?_) i
+      · change x ⬝ᵥ v=x ⬝ᵥ (c • pivotCofactor A)
+        rw [dotProduct_smul,smul_eq_mul,hc]
+      · change A j ⬝ᵥ v=A j ⬝ᵥ (c • pivotCofactor A)
+        have h₀ : A j ⬝ᵥ v=0 := congrFun hv j
+        have h₁ : A j ⬝ᵥ pivotCofactor A=0 := congrFun (pivotCofactor_in_ker A) j
+        rw [dotProduct_smul,h₀,h₁,smul_zero]
+    · rintro ⟨c,rfl⟩
+      rw [Matrix.mulVec_smul,pivotCofactor_in_ker,smul_zero]
+
+#print axioms pivotCofactor_in_ker
+#print axioms pivotCofactor_map
+#print axioms pivotCofactor_spans
+end
+end RectangularH3.FirstAxes.SixOne
+
+=== END SixOnePivotCofactor140.lean ===
+
+=== BEGIN SixOneReceiverToGrid145.lean bytes=2652 sha256=b8c01cab12b2904a37f7d314d16c472063edaa0e9216ff30ef18139594cd9a2c ===
+import SixOneEpsLift145
+import SixOneActualGrid143
+
+/-! Exact ε/δ assembly in the two successive quotients. The input rank
+conditions are on a single already-chosen raw family (after the common η
+receiver configuration); only kernel coverage and actual-column
+factorization are left as explicit geometric obligations. -/
+namespace RectangularH3.FirstAxes.SixOne
+open scoped BigOperators Matrix
+open Polynomial Matrix
+noncomputable section
+
+theorem grid_of_common_receiver_reduction
+    {a b c r : ℕ} {K I J D S V : Type*}
+    [Fintype K] [Fintype I] [Fintype J] [Fintype D] [Fintype S]
+    [AddCommGroup V] [Module ℂ V]
+    (ownerQ : TensorCoords ℂ (Fin a) (Fin b) (Fin c) →ₗ[ℂ] (K → ℂ))
+    (thirdQ : (K → ℂ) →ₗ[ℂ] V)
+    (O : Matrix K I ℂ) (B P : Matrix K J ℂ) (W : Matrix J D ℂ)
+    (R : Matrix I D ℂ) (hR : O*R=B*W)
+    (hthird : ∀ t : K→ℂ,thirdQ t=0 → ∃ u,(epsActual O B P 0).mulVec u=t)
+    (hreceiver : Function.Surjective
+      (fun u => thirdQ ((Matrix.fromCols O (P*W)).mulVec u)))
+    (base : Fin r→Fin a→ℂ) (v : ℂ→Fin r→Fin a→ℂ)
+    (y : Fin r→Fin b→ℂ) (z : Fin r→Fin c→ℂ)
+    (M : ℂ → Matrix (Fin a×Fin b×Fin c) S (Polynomial ℂ))
+    (guard : ℂ→Polynomial ℂ) (hguard : ∀ ε,ε≠0 → (guard ε).eval 0≠0)
+    (howner : ∀ ε,ε≠0 → ∀ T,ownerQ T=0 →
+      ∃ w,((M ε).map (evalRingHom 0)).mulVec w=T)
+    (hfactor : ∀ ε,ε≠0 → ∀ u : I ⊕ J→ℂ,
+      ∃ w,ownerQ (((M ε).map (evalRingHom 0)).mulVec w)=(epsActual O B P ε).mulVec u)
+    (hactual : ∀ ε δ,ε≠0 → δ≠0 → (guard ε).eval δ≠0 → ∀ j,
+      ((M ε).map (evalRingHom δ)).col j ∈
+        trueTangentSpan (fun i => radialFactor (base i) (v ε i) δ) y z) :
+    GridSpan a b c r := by
+  obtain ⟨ε,hε,hmid⟩ := eps_lift_from_common_receivers thirdQ O B P W R hR hthird hreceiver
+  let M0 := (M ε).map (evalRingHom 0)
+  have hfull : Function.Surjective M0.mulVec := by
+    intro T
+    obtain ⟨u,hu⟩ := hmid (ownerQ T)
+    obtain ⟨w,hw⟩ := hfactor ε hε u
+    have hk : ownerQ (T-M0.mulVec w)=0 := by
+      rw [map_sub]
+      change ownerQ T - ownerQ (((M ε).map (evalRingHom 0)).mulVec w)=0
+      rw [hw,hu,sub_self]
+    obtain ⟨v',hv'⟩ := howner ε hε _ hk
+    refine ⟨v'+w,?_⟩
+    rw [Matrix.mulVec_add]
+    change ((M ε).map (evalRingHom 0)).mulVec v' + M0.mulVec w=T
+    rw [hv',sub_add_cancel]
+  exact grid_of_radial_polynomial_witness base (v ε) y z (M ε) hfull
+    (guard ε) (hguard ε hε) (fun δ => hactual ε δ hε)
+
+#print axioms grid_of_common_receiver_reduction
+end
+end RectangularH3.FirstAxes.SixOne
+
+=== END SixOneReceiverToGrid145.lean ===
+
+=== BEGIN Target.lean bytes=5882 sha256=82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b ===
+import Coverage
+import GridBase
+import Mathlib.Algebra.Order.Floor.Div
+
+/-!
+# Rectangular H3: day-one assembly against the exact bounded-grid target
+
+The inputs below are explicit propositions, not axioms or admitted lemmas.
+This file proves that their genuine complex tangent witnesses imply the literal
+official grid statement. Formalizing the individual geometric inputs remains
+separate. See the manuscript's Proposition 2 and Section 4.
+-/
+
+namespace RectangularH3
+
+open scoped Nat BigOperators
+
+def expected (a b c : Nat) : Nat :=
+  a * b * c ⌈/⌉ (a + b + c - 2)
+
+def deficit (a b c : Nat) : Nat := a * b - expected a b c
+
+def ComplexSpan (a b c r : Nat) : Prop :=
+  ∃ x : Fin r → Fin a → ℂ, ∃ y : Fin r → Fin b → ℂ, ∃ z : Fin r → Fin c → ℂ,
+    ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+      ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+        ∀ i j k, T i j k = ∑ t, (u t i * (y t j * z t k) +
+          x t i * (v t j * z t k) + x t i * (y t j * w t k))
+
+def GridSpan (a b c r : Nat) : Prop :=
+  let D := 2 * (a * b * c) + 1
+  ∃ x : Fin r → Fin a → Fin D, ∃ y : Fin r → Fin b → Fin D, ∃ z : Fin r → Fin c → Fin D,
+    ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+      ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+        ∀ i j k, T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +
+          ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +
+          ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))
+
+/-- The literal official H3 target, not a generic-rank paraphrase. -/
+def H3Exact : Prop :=
+  ∀ a b c : Nat, 4 ≤ a → a ≤ b → b < c → c < (a-1)*(b-1) →
+    let r := a*b*c ⌈/⌉ (a+b+c-2)
+    let D := 2*(a*b*c)+1
+    ∃ x : Fin r → Fin a → Fin D, ∃ y : Fin r → Fin b → Fin D,
+    ∃ z : Fin r → Fin c → Fin D,
+      ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+        ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+          ∀ i j k, T i j k = ∑ t, (u t i*(((y t j).val : ℂ)*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(v t j*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(((y t j).val : ℂ)*w t k))
+
+/-- Reused arbitrary-three-axis grid interpolation; both the bound and
+the quantifier order are exactly those of the official target. -/
+theorem grid_of_complex {a b c r : Nat} (h : ComplexSpan a b c r) :
+    GridSpan a b c r :=
+  ResearchVerification.Friedland.BoundedGrid.bounded_of_witness h
+
+theorem exact_iff_grid :
+    H3Exact ↔ ∀ a b c : Nat, Strict a b c → GridSpan a b c (expected a b c) := by
+  constructor
+  · intro h a b c h₀
+    exact h a b c h₀.first h₀.ordered₁ h₀.ordered₂ h₀.upper
+  · intro h a b c ha hab hbc hc
+    exact h a b c ⟨ha, hab, hbc, hc⟩
+
+abbrev SpanAt (a b c : Nat) : Prop := ComplexSpan a b c (expected a b c)
+
+/-- Exactly the sufficient-region statements required by the manuscript's
+coverage theorem. This structure has no inhabitant asserted here. -/
+structure PaperInputs : Prop where
+  firstAxes : ∀ {a b c}, Strict a b c → a ≤ 12 → SpanAt a b c
+  largeFirst : ∀ {a b c}, Strict a b c → 48 ≤ a → SpanAt a b c
+  smallWide : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → 65 ≤ b → SpanAt a b c
+  early : ∀ {a b c}, Strict a b c → c ≤ L a b + 4 → SpanAt a b c
+  smallDeficit : ∀ {a b c}, Strict a b c → deficit a b c ≤ 3 * b → SpanAt a b c
+  smallLower : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 64 →
+    L a b + 5 ≤ c → c + 6 ≤ 2 * L a b → SpanAt a b c
+  smallUpper34 : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 34 →
+    2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c
+  smallUpper35 : ∀ {a b c}, Strict a b c → 13 ≤ a → a ≤ 24 → 35 ≤ b → b ≤ 64 →
+    2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c
+  outer : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → 400 * a ≤ b → SpanAt a b c
+  braid : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → 4 * a ≤ b → b < 400 * a →
+    L a b + 5 ≤ c → c ≤ L a b + b → SpanAt a b c
+  projective : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → 4 * a ≤ b →
+    L a b + b < c → SpanAt a b c
+  centered : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → b < 4 * a →
+    L a b + 5 ≤ c → c + 6 ≤ 2 * L a b → SpanAt a b c
+  upper47 : ∀ {a b c}, Strict a b c → 25 ≤ a → a ≤ 47 → b < 4 * a →
+    2 * L a b ≤ c + 5 → SpanAt a b c
+
+theorem span_of_paper_inputs (p : PaperInputs) {a b c : Nat} (h : Strict a b c) :
+    SpanAt a b c := by
+  cases partition a b c (deficit a b c) with
+  | firstAxes ha => exact p.firstAxes h ha
+  | largeFirst ha => exact p.largeFirst h ha
+  | smallWide ha ha' hb => exact p.smallWide h ha ha' hb
+  | early hc => exact p.early h hc
+  | smallDeficit hE => exact p.smallDeficit h hE
+  | smallLower ha ha' hb hc hc' => exact p.smallLower h ha ha' hb hc hc'
+  | smallUpper34 ha ha' hb hc he => exact p.smallUpper34 h ha ha' hb hc he
+  | smallUpper35 ha ha' hb hb' hc he => exact p.smallUpper35 h ha ha' hb hb' hc he
+  | outer ha ha' hb => exact p.outer h ha ha' hb
+  | braid ha ha' hb hb' hc hc' => exact p.braid h ha ha' hb hb' hc hc'
+  | projective ha ha' hb hc => exact p.projective h ha ha' hb hc
+  | centered ha ha' hb hc hc' => exact p.centered h ha ha' hb hc hc'
+  | upper47 ha ha' hb hc => exact p.upper47 h ha ha' hb hc
+
+theorem official_of_paper_inputs (p : PaperInputs) : H3Exact :=
+  exact_iff_grid.mpr (fun _ _ _ h => grid_of_complex (span_of_paper_inputs p h))
+
+#print axioms grid_of_complex
+#print axioms exact_iff_grid
+#print axioms span_of_paper_inputs
+#print axioms official_of_paper_inputs
+
+end RectangularH3
+
+=== END Target.lean ===
+
+=== BEGIN FIRST-SIX-SOURCE-PINS.tsv bytes=2284 sha256=c28d24df2f56c99827d47d8df5c60750797fdfb6a9167ea9e1d4823b57ae2682 ===
+module	sha256	provenance	source
+SixOneClusterCommonLift141	6d25e9b991fa0df3341d1437a103ebfe54265c3eb73e90dbc8dfbbdcc30c2a9a	research-pin	Friedland/Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-ActualGates/Checked/SixOneClusterCommonLift141.lean
+SixOneEpsLift145	101921f6677943a4d9195983ed817dc06f3032c711d1a04326f12fc496b81945	research-pin	Friedland/Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-Reuse146/Checked/SixOneEpsLift145.lean
+SixOnePivotCofactor140	e29d9fa763b1c10386db981a0eae595733410f34a78bb5a20c02a31210a0fc5d	research-pin	Friedland/Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-FieldAuditAndSections/Checked/SixOnePivotCofactor140.lean
+SixOnePivotChart140	46b852e1aab8be4373a8f7f99edb1d91bfdd16636daf2462550c30a633766a6d	research-pin	Friedland/Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-FieldAuditAndSections/Checked/SixOnePivotChart140.lean
+SixOneCommonCandidate140	7f3cbc3663a864ca344f14f53873d474a78eaa93916e849c75485db508b7c75d	research-pin	Friedland/Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-FieldAuditAndSections/Checked/SixOneCommonCandidate140.lean
+SixOneGenuineArms142	567da66ddf167a722c6a061cb3fa5292b2d8666e90416c3a5df4e75be7945481	research-pin	Friedland/Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-ActualGates/Implementation/Draft/Additional/SixOneGenuineArms142.lean
+Coverage	fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679	archived-working-source	Coverage.lean
+GridBase	86d487adbeac2a0cae1d20580799f2e4d17532cff6d2e92acfa1a1ebc0b46c01	archived-working-source	GridBase.lean
+Target	82fcfd1e068796a23e5d5f460ecfe04a19a7f36819283bdfc5db641c88d81c4b	archived-working-source	Target.lean
+SixOneActualGrid143	0c7017fbb1708f7ad63aad175c445bff749dba011b1c6b07f5c0607d1ba66b3e	research-pin	Friedland/Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-EndpointCertificate/Supplement/Checked/SixOneActualGrid143.lean
+SixOneReceiverToGrid145	b8c01cab12b2904a37f7d314d16c472063edaa0e9216ff30ef18139594cd9a2c	research-pin	Friedland/Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-Reuse146/Checked/SixOneReceiverToGrid145.lean
+SixOneCommonSurj140	1b0c804067e9cb0f18d67143bda9e22b2fb5f66536438590839670afc16bfde7	research-pin	Friedland/Workstreams/RECT-H3/2026-12-18/PaperProofFromH3-FieldAuditAndSections/Checked/SixOneCommonSurj140.lean
+
+=== END FIRST-SIX-SOURCE-PINS.tsv ===
+
+=== BEGIN FIRST-SIX-BUILD-ORDER.txt bytes=222 sha256=cf652f362d6cab477e8633191a6c14dc9593984d855f4c9d4ca858e2161069ef ===
+SixOneClusterCommonLift141
+SixOneEpsLift145
+SixOnePivotCofactor140
+SixOnePivotChart140
+SixOneCommonCandidate140
+SixOneGenuineArms142
+Coverage
+GridBase
+Target
+SixOneActualGrid143
+SixOneReceiverToGrid145
+SixOneCommonSurj140
+
+=== END FIRST-SIX-BUILD-ORDER.txt ===
+
+=== BEGIN lean-toolchain bytes=25 sha256=3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71 ===
+leanprover/lean4:v4.33.1
+
+=== END lean-toolchain ===
+
+=== BEGIN official-root-types.log bytes=3309 sha256=b023d091abb83b6a582310823fb56f8af17f2fae711b193b2ca597b339203c0f ===
+@Need.third : ∀ {tail : ℕ → ℕ → Prop} {P : Scope} {a b c : ℕ}, Need tail P a b c → c = a + b + 1 → tail a b
+@PaperRows.early : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Need tail P a b c → c ≤ L a b + 4 → Goal a b c
+@PaperRows.firstAxes : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Need tail P a b c → a ≤ 12 → L a b + 5 ≤ c → Goal a b c
+@PaperRows.smallDeficit : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Need tail P a b c → 13 ≤ a → L a b + 5 ≤ c → deficit a b c ≤ 3 * b → Goal a b c
+@PaperRows.largeFirst : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Late tail P a b c → 48 ≤ a → Goal a b c
+@PaperRows.smallWide : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Late tail P a b c → a ≤ 24 → 65 ≤ b → Goal a b c
+@PaperRows.outer : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Late tail P a b c → 25 ≤ a → a ≤ 47 → 400 * a ≤ b → Goal a b c
+@PaperRows.braid : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P →
+    ∀ {a b c : ℕ}, Late tail P a b c → 25 ≤ a → a ≤ 47 → 4 * a ≤ b → b < 400 * a → c ≤ L a b + b → Goal a b c
+@PaperRows.projective : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P →
+    ∀ {a b c : ℕ}, Late tail P a b c → 25 ≤ a → a ≤ 47 → 4 * a ≤ b → b < 400 * a → L a b + b < c → Goal a b c
+@PaperRows.centered : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Late tail P a b c → 25 ≤ a → a ≤ 47 → b < 4 * a → c + 6 ≤ 2 * L a b → Goal a b c
+@PaperRows.upper47 : ∀ {tail : ℕ → ℕ → Prop} {P : Scope},
+  PaperRows tail P → ∀ {a b c : ℕ}, Late tail P a b c → 25 ≤ a → a ≤ 47 → b < 4 * a → 2 * L a b ≤ c + 5 → Goal a b c
+Middle.smallLower : Middle →
+  ∀ {a b c : ℕ}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 64 → L a b + 5 ≤ c → c + 6 ≤ 2 * L a b → SpanAt a b c
+Middle.smallUpper34 : Middle →
+  ∀ {a b c : ℕ}, Strict a b c → 13 ≤ a → a ≤ 24 → b ≤ 34 → 2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c
+Middle.smallUpper35 : Middle →
+  ∀ {a b c : ℕ},
+    Strict a b c → 13 ≤ a → a ≤ 24 → 35 ≤ b → b ≤ 64 → 2 * L a b ≤ c + 5 → 3 * b < deficit a b c → SpanAt a b c
+@exact_parent_iff_residual_after_narrow : ∀ {tail : ℕ → ℕ → Prop},
+  (∀ {a b : ℕ}, 4 ≤ a → a ≤ b → (tail a b → Goal a b (a + b + 1)) → Goal a b (a + b + 1)) →
+    (H3Exact ↔ PaperRows tail full)
+@reference_child_iff_residual_after_narrow : ∀ {tail : ℕ → ℕ → Prop},
+  (∀ {a b : ℕ}, 4 ≤ a → a ≤ b → (tail a b → Goal a b (a + b + 1)) → Goal a b (a + b + 1)) →
+    (Reference.H2 ↔ PaperRows tail child)
+'RectangularH3.Backwards107.Parametric.actual_narrow_middle_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Backwards107.Parametric.exact_parent_iff_residual_after_narrow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== END official-root-types.log ===
