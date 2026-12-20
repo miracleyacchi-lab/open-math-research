@@ -1,0 +1,2 @@
+import SixOneActualReceiversOnePhysical
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_all_receivers_one_physical
