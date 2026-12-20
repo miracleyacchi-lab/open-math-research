@@ -1,0 +1,1 @@
+固定の生成入力から旧 (9,9,19) 用の7モジュールだけを復元。合格済み旧証明の独立再検証は行わず、今回の新規公式統合だけ厳格Lean・独立カーネル・公理監査に合格。`official_after_g9_and_archive_binary_ends` はSIX_ONE・G9 2点に加えて旧Archiveの(9,9,19)を公式の残存端点から除外する。Archive全域・一般G9・最終H3は未完成。ここにある復元スクリプトはReplaySupplementの旧スクリプトを置き換える再開用（`/usr/bin/time`不要）。\n

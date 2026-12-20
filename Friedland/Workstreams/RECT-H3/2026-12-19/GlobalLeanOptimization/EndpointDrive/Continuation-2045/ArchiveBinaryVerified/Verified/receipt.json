@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialAfterArchiveBinary",
+    "source": "d1c5d60d2f480598b156c4fdad3de35e72e0a90aa25f40389b055a8ccf90e9a0",
+    "inputs": {
+      "BinaryThird9919108.olean": "1d58b03e621be7421d145a091cc17793acaca3d7bfd147378169eb0e51a74d0a",
+      "OfficialAfterG9Pure.olean": "ea948f1d55b5951f57c863b8bbd52e1d64e9252443e0b9e6986d47ea525c9fb3"
+    },
+    "recipe": "5a2eddd735609f79a7a0b67d5cf60c2ffea81c2c9a6cbfc5ec3614fc17068092",
+    "decls": [
+      "RectangularH3.Backwards107.official_after_g9_and_archive_binary_ends",
+      "RectangularH3.Backwards107.archive_binary_outside_screens"
+    ],
+    "position": "ThirdGap:official-scope-after-archive-binary",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialAfterArchiveBinary.olean",
+      "OfficialAfterArchiveBinary.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.872
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.576
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialAfterArchiveBinary"
+    ],
+    "exit": 0,
+    "seconds": 3.733
+  },
+  "sha256": {
+    "AxiomAudit.lean": "bfbe7c70a0089c1e8955367c58619614df9caa3928f5391c0d6f02ed222a154a",
+    "OfficialAfterArchiveBinary.lean": "d1c5d60d2f480598b156c4fdad3de35e72e0a90aa25f40389b055a8ccf90e9a0",
+    "OfficialAfterArchiveBinary.olean": "af14ff5ed0f8270ec648e0053cdff0e22d5d0c1af4e0915400b6ed47cd5e8c22",
+    "axioms.log": "13ed378fa45d74dbd0e8e638f7ee801bf3232d004929257f9c626d1d76144653",
+    "inputs/BinaryThird9919108.olean": "1d58b03e621be7421d145a091cc17793acaca3d7bfd147378169eb0e51a74d0a",
+    "inputs/OfficialAfterG9Pure.olean": "ea948f1d55b5951f57c863b8bbd52e1d64e9252443e0b9e6986d47ea525c9fb3",
+    "kernel.log": "830caff4cb2c2a623bf17accff13246ff8278769278cc37a45694f632ee6cd68",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "5a2eddd735609f79a7a0b67d5cf60c2ffea81c2c9a6cbfc5ec3614fc17068092",
+    "strict.log": "13ed378fa45d74dbd0e8e638f7ee801bf3232d004929257f9c626d1d76144653"
+  }
+}
