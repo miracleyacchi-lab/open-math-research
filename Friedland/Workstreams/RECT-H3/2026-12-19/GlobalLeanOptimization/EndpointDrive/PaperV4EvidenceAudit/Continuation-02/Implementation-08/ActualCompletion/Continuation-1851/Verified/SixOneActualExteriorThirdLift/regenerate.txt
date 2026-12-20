@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+B=$1; D=$B/h3-next-physical/FIRSTAXES; R=$B/h3-durable-restart; O=$B/h3-band-rehydrate/obj
+python3 "$R/replay_unit.py" --project "$PWD" --source "$D/SixOneActualExteriorThirdLift.lean" --objects "$O" --store "$R/sealed" --lock "$B/h3-recovery-tools/lean.lock" --recipe "$D/replay-exterior-third-lift.sh" --position FIRSTAXES:exterior-third-lift --input "$O/SixOneActualThirdCoords.olean" --decl RectangularH3.FirstAxes.SixOne.lift_literal_exterior_third_marks > "$D/SixOneActualExteriorThirdLift.native.log" 2>&1

@@ -1,0 +1,2 @@
+import SixOneActualExteriorThirdLift
+#print axioms RectangularH3.FirstAxes.SixOne.lift_literal_exterior_third_marks
