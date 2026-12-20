@@ -1,0 +1,2 @@
+import SixOneSourceChooseLiteralMinor
+#print axioms RectangularH3.FirstAxes.SixOne.sourceOnly_choose_literal_minor
