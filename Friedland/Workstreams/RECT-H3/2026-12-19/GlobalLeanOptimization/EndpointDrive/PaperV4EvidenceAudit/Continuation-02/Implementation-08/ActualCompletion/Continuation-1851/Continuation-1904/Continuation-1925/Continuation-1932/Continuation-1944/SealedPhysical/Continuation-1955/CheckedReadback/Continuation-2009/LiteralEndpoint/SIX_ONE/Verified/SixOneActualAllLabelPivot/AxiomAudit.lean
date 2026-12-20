@@ -1,0 +1,2 @@
+import SixOneActualAllLabelPivot
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1PivotMinor_ne_zero

@@ -1,0 +1,89 @@
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpineContactCharge.lean:38:10: error: Invalid projection: Projections cannot be used on functions, and
+  mul_le_mul_right ?m.804
+has function type
+  ∀ (a : ?m.798), a * ?m.802 ≤ a * ?m.803
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpineContactCharge.lean:38:28: error: Application type mismatch: The argument
+  hx
+has type
+  0 < x
+but is expected to have type
+  ?m.802 ≤ ?m.803
+in the application
+  mul_le_mul_right hx
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpineContactCharge.lean:72:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MulRightStrictMono ℚ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpineContactCharge.lean:73:4: error: No goals to be solved
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpineContactCharge.lean:81:33: error: linarith failed to find a contradiction
+L c f w m j s H k : ℚ
+hL : 0 < L
+hLc : L < c
+hf : 0 < f
+hfL : f ≤ L
+hw : 0 < w
+hm : 0 < m
+hj : 0 ≤ j
+hH : m ≤ H
+hk : 0 ≤ k
+hrel : m + j = L - w
+hS : s = L + f - H - w
+hmove : (c - w) * (H - m) < c * (f / L) * m
+hSchubert : k * (m + j) * s ≤ (w + s) * H
+u : ℚ := f / L
+alpha : ℚ := 1 - L / c
+x : ℚ := 1 - w / c
+hc : 0 < c
+hu : 0 < u
+hu1 : u ≤ 1
+ha : 0 < alpha
+hax : alpha ≤ x
+hx1 : x ≤ 1
+hx : 0 < x
+hcx : c * x = c - w
+huL : u * L = f
+hgeom : x * (H - m) < u * m
+hm' : H * x < m * (x + u)
+hX : L * x - (L - w) = alpha * w
+a✝ : u * L < H - m + s
+⊢ False
+failed
+/workspace/scratch/2ad3bf610b58/h3-shared-spine-arithmetic/SharedSpineContactCharge.lean:89:4: error: linarith failed to find a contradiction
+L c f w m j s H k : ℚ
+hL : 0 < L
+hLc : L < c
+hf : 0 < f
+hfL : f ≤ L
+hw : 0 < w
+hm : 0 < m
+hj : 0 ≤ j
+hH : m ≤ H
+hk : 0 ≤ k
+hrel : m + j = L - w
+hS : s = L + f - H - w
+hmove : (c - w) * (H - m) < c * (f / L) * m
+hSchubert : k * (m + j) * s ≤ (w + s) * H
+u : ℚ := f / L
+alpha : ℚ := 1 - L / c
+x : ℚ := 1 - w / c
+hc : 0 < c
+hu : 0 < u
+hu1 : u ≤ 1
+ha : 0 < alpha
+hax : alpha ≤ x
+hx1 : x ≤ 1
+hx : 0 < x
+hcx : c * x = c - w
+huL : u * L = f
+hgeom : x * (H - m) < u * m
+hm' : H * x < m * (x + u)
+hX : L * x - (L - w) = alpha * w
+hS' : H - m + s ≤ u * L
+hsum : x * (H - m + s) ≤ x * (u * L)
+htop : u * m ≤ u * (L - w)
+hex : x * (u * L) - u * (L - w) = u * alpha * w
+a✝ : x * s ≤ u * alpha * w
+⊢ False
+failed
+'RectangularH3.SharedSpine.contact_charge_cleared' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.SharedSpine.exact_contact_to_charge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

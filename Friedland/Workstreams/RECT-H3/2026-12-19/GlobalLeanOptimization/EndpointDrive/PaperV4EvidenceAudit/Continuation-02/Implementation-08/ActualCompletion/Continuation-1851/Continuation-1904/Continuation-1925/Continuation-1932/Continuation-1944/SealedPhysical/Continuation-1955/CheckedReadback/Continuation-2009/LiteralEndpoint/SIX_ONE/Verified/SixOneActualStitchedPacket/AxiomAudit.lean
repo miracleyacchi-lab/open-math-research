@@ -1,0 +1,5 @@
+import SixOneActualStitchedPacket
+#print axioms RectangularH3.FirstAxes.SixOne.actualStitchedPacketDatum_even
+#print axioms RectangularH3.FirstAxes.SixOne.actualStitchedPacketDatum_odd
+#print axioms RectangularH3.FirstAxes.SixOne.actualPartitionRate_left
+#print axioms RectangularH3.FirstAxes.SixOne.actualPartition_neighbour_node

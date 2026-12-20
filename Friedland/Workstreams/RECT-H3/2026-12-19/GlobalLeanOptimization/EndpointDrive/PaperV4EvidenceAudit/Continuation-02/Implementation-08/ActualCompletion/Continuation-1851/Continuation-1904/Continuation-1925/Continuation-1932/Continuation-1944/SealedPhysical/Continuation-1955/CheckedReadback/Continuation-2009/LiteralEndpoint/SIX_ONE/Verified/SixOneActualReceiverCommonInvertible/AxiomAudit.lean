@@ -1,0 +1,2 @@
+import SixOneActualReceiverCommonInvertible
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_all_receivers_common_raw_invertible
