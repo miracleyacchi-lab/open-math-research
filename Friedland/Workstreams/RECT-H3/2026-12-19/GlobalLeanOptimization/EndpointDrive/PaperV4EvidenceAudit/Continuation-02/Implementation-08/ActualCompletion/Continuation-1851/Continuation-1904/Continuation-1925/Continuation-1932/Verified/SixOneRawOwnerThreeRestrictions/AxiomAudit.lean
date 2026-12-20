@@ -1,0 +1,2 @@
+import SixOneRawOwnerThreeRestrictions
+#print axioms RectangularH3.FirstAxes.SixOne.rawOwner_realize_three_restrictions

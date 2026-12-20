@@ -1,0 +1,68 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SixOneActualLiteralOwnerCofactor",
+    "source": "c503cc34ebc437f7f8b8d2ad68109fa062d33b8b802653713d94cc7fb4c8ae24",
+    "inputs": {
+      "SixOneActualASourceRank.olean": "bb4a32be8cc0929624020bea50c6286a8ac01844e55c2570f7ff9742b035b6e8",
+      "SixOneRawOwnerThreeRestrictions.olean": "8be5fb5076c0de1ee3b694521609d2695e0765390a49e656bf09bcdec55b9b38",
+      "SixOneLiteralCommonFirstOmission.olean": "fd88108261e49a11e372024627bedbb37409874c95420cd1271021d4b434128b"
+    },
+    "recipe": "5cce55495bc8a8378ca8703ece43a0693538abc021a9434a1b79b3a3ef5f22be",
+    "decls": [
+      "RectangularH3.FirstAxes.SixOne.actualD1_raw_frames_with_literal_cofactor"
+    ],
+    "position": "FIRSTAXES:actual-owner-cofactor:SixOneActualLiteralOwnerCofactor",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SixOneActualLiteralOwnerCofactor.olean",
+      "SixOneActualLiteralOwnerCofactor.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.679
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.781
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SixOneActualLiteralOwnerCofactor"
+    ],
+    "exit": 0,
+    "seconds": 3.285
+  },
+  "sha256": {
+    "AxiomAudit.lean": "a67179775b3931908c84b5d0c7d496ff07bc0cade9995805f9e697146f617372",
+    "SixOneActualLiteralOwnerCofactor.lean": "c503cc34ebc437f7f8b8d2ad68109fa062d33b8b802653713d94cc7fb4c8ae24",
+    "SixOneActualLiteralOwnerCofactor.olean": "17d12da03c053ccd27baf7419d880d4671404e49cec01979530e9abb47feec5b",
+    "axioms.log": "7dd895af5d320553952feea4c247b7d68fd8e7fb194aadae9b9190328cf0087d",
+    "inputs/SixOneActualASourceRank.olean": "bb4a32be8cc0929624020bea50c6286a8ac01844e55c2570f7ff9742b035b6e8",
+    "inputs/SixOneLiteralCommonFirstOmission.olean": "fd88108261e49a11e372024627bedbb37409874c95420cd1271021d4b434128b",
+    "inputs/SixOneRawOwnerThreeRestrictions.olean": "8be5fb5076c0de1ee3b694521609d2695e0765390a49e656bf09bcdec55b9b38",
+    "kernel.log": "07f195e6a2d5d741bc59650ddf183fa474b9037a362b554c09cfb5496fd89e34",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "5cce55495bc8a8378ca8703ece43a0693538abc021a9434a1b79b3a3ef5f22be",
+    "strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

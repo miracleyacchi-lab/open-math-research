@@ -1,0 +1,2 @@
+import SixOneActualLiteralOwnerCofactor
+#print axioms RectangularH3.FirstAxes.SixOne.actualD1_raw_frames_with_literal_cofactor

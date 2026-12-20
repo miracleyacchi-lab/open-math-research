@@ -1,0 +1,2 @@
+import SixOneLiteralCommonFirstOmission
+#print axioms RectangularH3.FirstAxes.SixOne.literal_common_first_deleted_onto_kernel
