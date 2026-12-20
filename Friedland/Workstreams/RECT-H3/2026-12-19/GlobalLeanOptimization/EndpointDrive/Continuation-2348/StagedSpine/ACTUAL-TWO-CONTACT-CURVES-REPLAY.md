@@ -1,0 +1,1 @@
+79775 strict combined exit 0; standard axioms only. Constructs same original moving all-label raw pencil and exact normal polynomial in both prescribed cases: N' = Q ∘ T for arbitrary lifted same-M annihilator, N'=0 for any prescribed tuple in actual selected-form radicals. These are not independent verified K or Schubert/Formula (4) closure.
