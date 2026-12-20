@@ -1,0 +1,1 @@
+39100 and 50662 strict raw exit 0, standard axioms. Old fullNormalAffineFrame coordinates equal the physical scalar graph column evaluations with one shared N-transpose primal basis. Literal rawPairNormalConstraint kernel is exactly the original combined radial/pair normal subspace flattened in the original coordinates.

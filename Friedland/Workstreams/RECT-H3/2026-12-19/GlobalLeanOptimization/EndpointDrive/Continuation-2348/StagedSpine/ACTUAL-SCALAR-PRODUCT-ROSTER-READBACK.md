@@ -1,0 +1,1 @@
+21012 guarded raw strict exit 0, only standard axioms. Explicit TensorProduct congruence to literal Pair coordinates. Under actual factored product roster spanning the very same Φ₀ kernel and its distinguished test labels, actual radial span equals literal Φ kernel and each complete projected pair image agrees exactly with the same graph-annihilator consumer.

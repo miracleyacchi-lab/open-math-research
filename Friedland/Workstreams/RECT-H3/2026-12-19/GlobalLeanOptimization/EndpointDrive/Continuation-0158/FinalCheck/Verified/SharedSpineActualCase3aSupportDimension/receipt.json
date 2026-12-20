@@ -1,0 +1,61 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineActualCase3aSupportDimension",
+    "source": "f50b232dcba76a14a585e5e10d31bc3300ba39fbf8435032e7ec1a5ccf3a857b",
+    "inputs": {},
+    "recipe": "56542abe64636d8817ddf92f6de4c46e5a1175db1388cdd075a7d13f4099a7ad",
+    "decls": [
+      "RectangularH3.SharedSpine.Literal.actual_case3a_support_dimension"
+    ],
+    "position": "SharedSpine:actual-native:fixed-P",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineActualCase3aSupportDimension.olean",
+      "SharedSpineActualCase3aSupportDimension.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.473
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.625
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineActualCase3aSupportDimension"
+    ],
+    "exit": 0,
+    "seconds": 2.624
+  },
+  "sha256": {
+    "AxiomAudit.lean": "c2506f385d654d426f14905264858ad7b2e46c7c08bf3f6ddb276d0e4c46720a",
+    "SharedSpineActualCase3aSupportDimension.lean": "f50b232dcba76a14a585e5e10d31bc3300ba39fbf8435032e7ec1a5ccf3a857b",
+    "SharedSpineActualCase3aSupportDimension.olean": "a6a5d030ee1ffaf1ced744e5a2557ddd4c2cb41b2f7b0e11cc69548ad71df9fe",
+    "axioms.log": "dbbf85cd154d7e8e0fd6ee28432f4d51fba097b6a353f3276b828b2982d93389",
+    "kernel.log": "c2f45f2e363e62a9308e4e37c35ea0fae16d8d41b46b0bd6a76d166fbebb96ab",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "56542abe64636d8817ddf92f6de4c46e5a1175db1388cdd075a7d13f4099a7ad",
+    "strict.log": "dbbf85cd154d7e8e0fd6ee28432f4d51fba097b6a353f3276b828b2982d93389"
+  }
+}
