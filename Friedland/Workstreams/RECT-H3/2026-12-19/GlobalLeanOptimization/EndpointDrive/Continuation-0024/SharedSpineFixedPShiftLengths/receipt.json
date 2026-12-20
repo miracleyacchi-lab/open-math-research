@@ -1,0 +1,61 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpineFixedPShiftLengths",
+    "source": "d0b3e647864ecff17ecda4dde819e3704b0990dc07a650c5101e32b87cdd53a8",
+    "inputs": {},
+    "recipe": "b2ed8c2e140ff6a3ab8efeeb5a73612b940a2d88f142672215b7f92dd26baabb",
+    "decls": [
+      "RectangularH3.SharedSpine.fixedP_literal_lengths_and_core"
+    ],
+    "position": "SharedSpine:fixed-P:fixed-raw-sources",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpineFixedPShiftLengths.olean",
+      "SharedSpineFixedPShiftLengths.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.025
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.67
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpineFixedPShiftLengths"
+    ],
+    "exit": 0,
+    "seconds": 2.88
+  },
+  "sha256": {
+    "AxiomAudit.lean": "9e27861cb5bbc87f332a73504ba084da74d3caae56ddd086e760b4446f4ab9fa",
+    "SharedSpineFixedPShiftLengths.lean": "d0b3e647864ecff17ecda4dde819e3704b0990dc07a650c5101e32b87cdd53a8",
+    "SharedSpineFixedPShiftLengths.olean": "503fe51b5b3d0001db6cd39c0e5ccfd60e84f1c9c617035c5c46a313344423a0",
+    "axioms.log": "be69d432f40a5098723021286a4e5413b486ccd13a1df0f61192acc7b4338525",
+    "kernel.log": "5d6f3efcfa5cce168eb0045f6aa445c70e296df77331c3d2e9cae815beac9c86",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "b2ed8c2e140ff6a3ab8efeeb5a73612b940a2d88f142672215b7f92dd26baabb",
+    "strict.log": "be69d432f40a5098723021286a4e5413b486ccd13a1df0f61192acc7b4338525"
+  }
+}

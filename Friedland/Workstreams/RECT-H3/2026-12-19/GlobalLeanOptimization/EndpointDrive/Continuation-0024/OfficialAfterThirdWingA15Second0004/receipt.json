@@ -1,0 +1,71 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialAfterThirdWingA15Second0004",
+    "source": "10a7d1033fd8bebb07c3150f8ef0877a5de20b7c504a85acb519af331dff14da",
+    "inputs": {
+      "OfficialAfterThirdWingA15First0004.olean": "6b7919adfaaccf2e5fc34af7d1adec0ec2b6b8e182f00d9646cbb4a1c52a1c78",
+      "ThirdWingThinA15Part02.olean": "c91d81681abe82111c605b3f8393f6f024b3a6b47f8d1351537d492a2014a641",
+      "ThirdWingThinA15Part03.olean": "bc990b78b6b273d1bfc11fed1b08b5642ee74c7aa28f2ad6ee6df6ac1755fdc5",
+      "ThirdWingThinA15Part04.olean": "16f5371fef97c34d745055ee3d55020edcd168046e1f93dc6e8888f42ea9a368"
+    },
+    "recipe": "886fa29d630863d618c93dae8bc999e5a6faa50be182cb69fbce6eca0e99d8a2",
+    "decls": [
+      "RectangularH3.Backwards107.valid_third_wing_a15_second_0004",
+      "RectangularH3.Backwards107.official_after_third_wing_a15_second_ends_0004"
+    ],
+    "position": "ThirdGap:wing-A15-46-to-54-root",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialAfterThirdWingA15Second0004.olean",
+      "OfficialAfterThirdWingA15Second0004.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.242
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.629
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialAfterThirdWingA15Second0004"
+    ],
+    "exit": 0,
+    "seconds": 3.53
+  },
+  "sha256": {
+    "AxiomAudit.lean": "0c9d900ad7d848bc7deb39dcccffd4c780c5100d09b285e4bd09c6300cb458aa",
+    "OfficialAfterThirdWingA15Second0004.lean": "10a7d1033fd8bebb07c3150f8ef0877a5de20b7c504a85acb519af331dff14da",
+    "OfficialAfterThirdWingA15Second0004.olean": "c6bfad71dd7d781811cc7b564cb36871c9bae31b43d67976cba0b6ed185769ed",
+    "axioms.log": "dfe8342dbb97b4b2135493bf152a574e696bd3cd9615ab39f7bb32be8f7ddb72",
+    "inputs/OfficialAfterThirdWingA15First0004.olean": "6b7919adfaaccf2e5fc34af7d1adec0ec2b6b8e182f00d9646cbb4a1c52a1c78",
+    "inputs/ThirdWingThinA15Part02.olean": "c91d81681abe82111c605b3f8393f6f024b3a6b47f8d1351537d492a2014a641",
+    "inputs/ThirdWingThinA15Part03.olean": "bc990b78b6b273d1bfc11fed1b08b5642ee74c7aa28f2ad6ee6df6ac1755fdc5",
+    "inputs/ThirdWingThinA15Part04.olean": "16f5371fef97c34d745055ee3d55020edcd168046e1f93dc6e8888f42ea9a368",
+    "kernel.log": "7f0b4476ce9018538f68878c885df6f6b1238f29c3c86c4dc3db9e68a21f1f42",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "886fa29d630863d618c93dae8bc999e5a6faa50be182cb69fbce6eca0e99d8a2",
+    "strict.log": "dfe8342dbb97b4b2135493bf152a574e696bd3cd9615ab39f7bb32be8f7ddb72"
+  }
+}

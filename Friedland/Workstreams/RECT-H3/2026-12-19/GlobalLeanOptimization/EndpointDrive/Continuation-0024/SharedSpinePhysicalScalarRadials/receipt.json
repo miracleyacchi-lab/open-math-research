@@ -1,0 +1,63 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "SharedSpinePhysicalScalarRadials",
+    "source": "05f1e094e8c635f710e2c547f01acef322751663465dd07f66d123eeb65e5f72",
+    "inputs": {},
+    "recipe": "d91d855a7927cb4d15419523c4e0bdfc009aac6f745a37cdd3016c81b9ffa7ec",
+    "decls": [
+      "RectangularH3.SharedSpine.scalar_physical_radial_coordinate",
+      "RectangularH3.SharedSpine.scalar_physical_radials_independent",
+      "RectangularH3.SharedSpine.scalar_physical_radial_in_kernel"
+    ],
+    "position": "SharedSpine:literal-scalar-radial-kernel",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "SharedSpinePhysicalScalarRadials.olean",
+      "SharedSpinePhysicalScalarRadials.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.681
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.475
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "SharedSpinePhysicalScalarRadials"
+    ],
+    "exit": 0,
+    "seconds": 2.628
+  },
+  "sha256": {
+    "AxiomAudit.lean": "2f40c7af0082b6b38ecce1dc563f57cfce999f61716549df45df11a01584553f",
+    "SharedSpinePhysicalScalarRadials.lean": "05f1e094e8c635f710e2c547f01acef322751663465dd07f66d123eeb65e5f72",
+    "SharedSpinePhysicalScalarRadials.olean": "f2f9446cddc7c7ea5b73488c318cccca4de80e5d25a7781566f80de61afc9e70",
+    "axioms.log": "5f3fe9552be9f5b1defb92e11fd85cbd7d3ccfcdf5836d4d3fb422333101246a",
+    "kernel.log": "0e151a321b1f9afda1d8ffb22e6f40bb0757506aa905b1121c4e62e058559bc1",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "d91d855a7927cb4d15419523c4e0bdfc009aac6f745a37cdd3016c81b9ffa7ec",
+    "strict.log": "5f3fe9552be9f5b1defb92e11fd85cbd7d3ccfcdf5836d4d3fb422333101246a"
+  }
+}
