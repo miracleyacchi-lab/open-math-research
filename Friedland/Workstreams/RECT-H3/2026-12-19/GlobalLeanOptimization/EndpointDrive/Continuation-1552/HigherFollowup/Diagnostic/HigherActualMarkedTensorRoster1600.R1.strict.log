@@ -1,0 +1,15 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1600/HigherActualMarkedTensorRoster1600.lean:41:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `rep ?k` is a value of type
+  (I → ℂ) × U × Y
+/workspace/scratch/2ad3bf610b58/h3-higher-1600/HigherActualMarkedTensorRoster1600.lean:48:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `rep ?k` is a value of type
+  (I → ℂ) × U × Y
+/workspace/scratch/2ad3bf610b58/h3-higher-1600/HigherActualMarkedTensorRoster1600.lean:63:28: error: Type mismatch: After simplification, term
+  hE i
+ has type
+  @Eq ((I → U) × (I → Y)) (E ((rep i).1 ⊗ₜ[ℂ] (rep i).2)) ↑(B i)
+but is expected to have type
+  @Eq ((I → U) × (I → Y)) (E ((rep i).1 ⊗ₜ[ℂ] (rep i).2)) (Q.ker.subtype (B i))
+'RectangularH3.LowDeficit.higher_actual_marked_tensor_roster1600' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.871, "peakChildKiB": 2768132}

@@ -1,0 +1,21 @@
+-- Untested proof sketch for the exact arithmetic combination only.
+-- This is not needed by the one-chunk pilot and was not compiled.
+theorem nat_foldl_add_start (f : Nat → Nat) (l : List Nat) (a : Nat) :
+    l.foldl (fun s j => s + f j) a =
+      a + l.foldl (fun s j => s + f j) 0 := by
+  induction l generalizing a with
+  | nil => simp
+  | cons j l ih =>
+    simp only [List.foldl_cons, Nat.zero_add]
+    rw [ih (a + f j), ih (f j), Nat.add_assoc]
+
+theorem nat_range'_subtotal_add (f : Nat → Nat) (s m n : Nat) :
+    (List.range' s (m+n)).foldl (fun a j => a + f j) 0 =
+      (List.range' s m).foldl (fun a j => a + f j) 0 +
+        (List.range' (s+m) n).foldl (fun a j => a + f j) 0 := by
+  rw [← List.range'_append_1, List.foldl_append, nat_foldl_add_start]
+
+-- Use List.range_eq_range', and split 1041 as 64+...+64+17.
+-- Instantiate nat_range'_subtotal_add on the existing getObs*X function at
+-- each block split. Rewrite using verified observer_chunk* theorems, then
+-- decide literal subtotal sum plus exact RHS and original two digit masks.

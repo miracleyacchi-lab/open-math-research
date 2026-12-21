@@ -1,0 +1,9 @@
+# Staged mixed-path replay
+The proof path uses the same seed-1 mark arm data and original donor relations. No numerical agreement is a kernel receipt.
+
+- Band A, folded: verify the fixed donor weights V via H on the original donor marks, then one no-carry equality per owner mark. At wide slices run separate tactic reductions for each mark, not a single forall check which reached the fixed memory cap. The original reduced-matrix entry theorem consumes the weighted folding identity and both exact tapes. The actual cap remains `-M3350`.
+- `generate.py <row-start> <row-end> <mark-start> <mark-end>` and `entry.py` with the same four arguments reproduce new disjoint packed and entry modules. Run `split-kernel.py` before proof replay for wider tiles; this changes proof splitting only, not the numeric target.
+- (row0,marks2–11) uses an explicit single-row `packedD0Point` reduction in the checked artifact. The standalone proof test has the full exact source. Do not substitute the original unsplit draft.
+- `BandFolded1To2Mark0To21552Tile` tests individual modular dot products over the same folded witness, not the proposed route B that reads an entire exact R table once. Never interpret its timings as end-to-end B. True B starts with independent R readback and separately times packed (U R = I).
+- `D8SmallMixedData1552` reuses the exact `Case3aD8Gale.L2` and the newly verified common `D8Arm1552.sharedH`, restricted to first14 via `Fin.castLE`; does not substitute old numerical local arm witnesses. Donor picks/complement are frozen from the same coordinate seed. Canonical mark preservation is `D8Coordinate1522.small_mark1522`. D8-large uses L8/H on the full 57 marks but is not built by this D8-small source.
+- No reduced matrix injectivity follows from one or two inverse rows. Final gate needs full (U R = I) on every literal entry, then `galeReduced_inj_of_donorReduced1522` plus the genuine pair, two-arm and label bridges before GridSpan.

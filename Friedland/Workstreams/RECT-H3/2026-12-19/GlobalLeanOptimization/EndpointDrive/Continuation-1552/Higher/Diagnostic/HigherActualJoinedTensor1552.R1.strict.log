@@ -1,0 +1,47 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1552/HigherActualJoinedTensor1552.lean:16:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidableEq I
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/2ad3bf610b58/h3-higher-1552/HigherActualJoinedTensor1552.lean:28:84: error: unsolved goals
+case fst
+I : Type u_1
+U : Type u_2
+Y : Type u_3
+inst✝⁴ : Fintype I
+inst✝³ : AddCommGroup U
+inst✝² : Module ℂ U
+inst✝¹ : AddCommGroup Y
+inst✝ : Module ℂ Y
+x : I → ℂ
+u : U
+y : Y
+i : I
+⊢ ((sorry ()) ((u, y) ⊗ₜ[ℂ] x) i).1 = x i • u
+
+case snd
+I : Type u_1
+U : Type u_2
+Y : Type u_3
+inst✝⁴ : Fintype I
+inst✝³ : AddCommGroup U
+inst✝² : Module ℂ U
+inst✝¹ : AddCommGroup Y
+inst✝ : Module ℂ Y
+x : I → ℂ
+u : U
+y : Y
+i : I
+⊢ ((sorry ()) ((u, y) ⊗ₜ[ℂ] x) i).2 = x i • y
+/workspace/scratch/2ad3bf610b58/h3-higher-1552/HigherActualJoinedTensor1552.lean:30:10: error: declaration uses `sorry`
+/workspace/scratch/2ad3bf610b58/h3-higher-1552/HigherActualJoinedTensor1552.lean:30:33: error: This simp argument is unused:
+  TensorProduct.piScalarRightHom_tmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [higherJoinedTensor1552, thirdPureRow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.LowDeficit.higher_joined_tensor_pure1552' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.489, "peakChildKiB": 2757492}

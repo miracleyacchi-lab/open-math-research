@@ -1,0 +1,81 @@
+import HigherRawRetainedChartGuard1353
+import HigherRetainedPrivateGauge1159
+import Mathlib.Algebra.MvPolynomial.Monad
+
+namespace RectangularH3.LowDeficit
+open Matrix MvPolynomial LinearMap
+
+abbrev HigherScalarCell1600 (H I : Type*) (E : ℕ) :=
+  ((I × H) ⊕ HigherCrossCell H) × Fin E
+
+/-- Pull back the selected Schubert test on one fixed physical core.
+Only the horizontal private basis is changed, by constants chosen at
+the witness. Scalar private and crossed cells remain literal source
+atoms, so they can be specialized by the actual t=0 slot prescription. -/
+theorem higher_fixed_gauge_retained_pullback1600
+    {H I J Core : Type} [Fintype J] [DecidableEq J] {E : ℕ}
+    (T : HigherCellAtom H I J E → ℂ)
+    (Q : MvPolynomial (HigherCellAtom H I J E) ℂ) (hQ : eval T Q ≠ 0)
+    (P : H → Matrix (Fin E) J (MvPolynomial Core ℂ)) (c₀ : Core → ℂ)
+    (hA : ∀ i, Function.Injective ((P i).map (eval c₀)).mulVec)
+    (hT : ∀ i, Function.Injective
+      (Matrix.of fun e j => T (.inl (i,j),e) : Matrix (Fin E) J ℂ).mulVec)
+    (hR : ∀ i, LinearMap.range ((P i).map (eval c₀)).mulVecLin =
+      LinearMap.range (Matrix.of fun e j => T (.inl (i,j),e) : Matrix (Fin E) J ℂ).mulVecLin) :
+    ∃ (g : H → J → J → ℂ)
+      (R : MvPolynomial (Core ⊕ HigherScalarCell1600 H I E) ℂ)
+      (s₀ : HigherScalarCell1600 H I E → ℂ),
+      eval (Sum.elim c₀ s₀) R ≠ 0 ∧
+      (∀ (c : Core → ℂ) (s : HigherScalarCell1600 H I E → ℂ),
+        eval (Sum.elim c s) R = eval
+          (fun (q,e) => match q with
+            | .inl (i,j) => ∑ t, eval c (P i e t) * g i j t
+            | .inr k => s (k,e)) Q) ∧
+      (∀ k e, s₀ (k,e) = T (.inr k,e)) := by
+  classical
+  let X i := ((P i).map (eval c₀)).mulVecLin
+  let Y i := (Matrix.of fun e j => T (.inl (i,j),e) : Matrix (Fin E) J ℂ).mulVecLin
+  obtain ⟨U,hU⟩ := Classical.axiomOfChoice (fun i =>
+    higher_retained_private_gauge1159 (S:=Empty) (X i) (Y i) 0 (hA i) (hT i) (hR i).symm)
+  let g (i : H) (j : J) := ((U i (Pi.single j 1,0)).1)
+  let f : HigherCellAtom H I J E → MvPolynomial (Core ⊕ HigherScalarCell1600 H I E) ℂ :=
+    fun (q,e) => match q with
+      | .inl (i,j) => ∑ t, rename Sum.inl (P i e t) * C (g i j t)
+      | .inr k => MvPolynomial.X (.inr (k,e))
+  let R := bind₁ f Q
+  let s₀ : HigherScalarCell1600 H I E → ℂ := fun (k,e) => T (.inr k,e)
+  have hRead (c : Core → ℂ) (s : HigherScalarCell1600 H I E → ℂ) :
+      eval (Sum.elim c s) R = eval
+        (fun (q,e) => match q with
+          | .inl (i,j) => ∑ t, eval c (P i e t) * g i j t
+          | .inr k => s (k,e)) Q := by
+    change eval₂Hom (RingHom.id ℂ) (Sum.elim c s) (bind₁ f Q) = _
+    rw [eval₂Hom_bind₁]
+    change eval (fun q => eval (Sum.elim c s) (f q)) Q = _
+    have he : (fun q => eval (Sum.elim c s) (f q)) =
+        fun (q,e) => match q with
+          | .inl (i,j) => ∑ t, eval c (P i e t) * g i j t
+          | .inr k => s (k,e) := by
+      funext a
+      rcases a with ⟨q,e⟩
+      rcases q with (⟨i,j⟩|k)
+      · simp [f,eval_rename,Function.comp_def]
+      · simp [f]
+    rw [he]
+  refine ⟨g,R,s₀,?_ ,hRead,fun _ _ => rfl⟩
+  rw [hRead]
+  have hcon : (fun (q,e) => match q with
+        | .inl (i,j) => ∑ t, eval c₀ (P i e t) * g i j t
+        | .inr k => s₀ (k,e)) = T := by
+    funext a
+    rcases a with ⟨q,e⟩
+    rcases q with (⟨i,j⟩|k)
+    · have he := congrFun ((hU i).2.1 (Pi.single j 1) 0) e
+      change X i (g i j) e + 0 = Y i (Pi.single j 1) e + 0 at he
+      rw [add_zero,add_zero] at he
+      simpa only [X,Y,Matrix.mulVecLin_apply,Matrix.mulVec_single] using he
+    · rfl
+  rwa [hcon]
+
+#print axioms higher_fixed_gauge_retained_pullback1600
+end RectangularH3.LowDeficit

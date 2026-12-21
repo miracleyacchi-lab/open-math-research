@@ -1,0 +1,38 @@
+ThirdG7ExtendDenominator1552.lean:39:34: error: don't know how to synthesize placeholder for argument `hg`
+context:
+K : Type u_1
+inst✝² : Field K
+I : Type u_2
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+m : ℕ
+d : MvPolynomial (Fin m) K
+a : I → MvPolynomial (Fin m) K
+i : I
+z : { j // j ≠ i } → MvPolynomial (Fin m) K
+t : Fin m → K
+hdom : (eval t) (d * a i) ≠ 0
+s : Localization.Away (d * a i) →ₐ[K] K := ⋯
+p : MvPolynomial (Fin m) K
+⊢ IsUnit ((aeval t).toRingHom (d * a i))
+ThirdG7ExtendDenominator1552.lean:34:68: error: unsolved goals
+K : Type u_1
+inst✝² : Field K
+I : Type u_2
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+m : ℕ
+d : MvPolynomial (Fin m) K
+a : I → MvPolynomial (Fin m) K
+i : I
+z : { j // j ≠ i } → MvPolynomial (Fin m) K
+t : Fin m → K
+hdom : (eval t) (d * a i) ≠ 0
+s : Localization.Away (d * a i) →ₐ[K] K := IsLocalization.Away.liftAlgHom (d * a i) ⋯
+⊢ (fun j => (IsLocalization.Away.liftAlgHom (d * a i) ⋯) (donorPivotLocalizedFill d a i z j)) =
+    g7OnePivot (fun j => (eval t) (a j)) i fun b => (eval t) (z b)
+'RectangularH3.ThirdG9.donor_pivot_localized_readback' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.518, "peakChildKiB": 2064684}

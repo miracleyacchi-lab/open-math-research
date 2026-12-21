@@ -1,0 +1,24 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1552/HigherActualSlotLoadEval1552.lean:39:2: error: `simp` made no progress
+/workspace/scratch/2ad3bf610b58/h3-higher-1552/HigherActualSlotLoadEval1552.lean:35:4: error: This simp argument is unused:
+  Matrix.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slotPrescriptionPolynomial, map_sum, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X,
+    Matrix.smul_apply, Finset.sum_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul, higherReserveSlotValue,
+    Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-higher-1552/HigherActualSlotLoadEval1552.lean:35:21: error: This simp argument is unused:
+  Matrix.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slotPrescriptionPolynomial, map_sum, map_mul, MvPolynomial.eval_C, MvPolynomial.eval_X,
+    Matrix.add_apply, Finset.sum_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul, higherReserveSlotValue,
+    Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.LowDeficit.higher_actual_slot_load_eval1552' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.757, "peakChildKiB": 2756984}

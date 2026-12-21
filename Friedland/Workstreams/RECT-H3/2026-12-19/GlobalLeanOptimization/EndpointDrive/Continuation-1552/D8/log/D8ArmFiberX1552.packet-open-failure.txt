@@ -1,0 +1,36 @@
+D8ArmFiberX1552.lean:4:55: error: unknown namespace `RectangularH3.Packet.G29Packed`
+D8ArmFiberX1552.lean:12:65: error: Function expected at
+  cell
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  w
+
+Hint: The identifier `cell` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+D8ArmFiberX1552.lean:13:50: error: Function expected at
+  supportRowFiber1522
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  e
+
+Hint: The identifier `supportRowFiber1522` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+D8ArmFiberX1552.lean:15:8: error: Invalid argument: Variable `supportRowFiber1522` is not a proposition or let-declaration
+D8ArmFiberX1552.lean:15:29: error(lean.unknownIdentifier): Unknown identifier `retained_cell1458`
+D8ArmFiberX1552.lean:13:77: error: unsolved goals
+x✝ : Sort u_1
+supportRowFiber1522 : x✝
+i : Fin 13
+w : Fin 114
+⊢ w ∈ xr i ↔ w ∈ sorry ()
+D8ArmFiberX1552.lean:15:48: error: This simp argument is unused:
+  xmem
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [supportRowFiber1522, retained_cell1458]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.D8Arm1552.xr_exact' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 1.837, "peakChildKiB": 2359976}

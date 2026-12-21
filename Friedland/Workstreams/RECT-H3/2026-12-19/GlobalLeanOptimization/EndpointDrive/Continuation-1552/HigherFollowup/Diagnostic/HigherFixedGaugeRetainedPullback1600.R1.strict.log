@@ -1,0 +1,47 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1600/HigherFixedGaugeRetainedPullback1600.lean:44:11: error(lean.unknownIdentifier): Unknown identifier `bind₁`
+/workspace/scratch/2ad3bf610b58/h3-higher-1600/HigherFixedGaugeRetainedPullback1600.lean:33:42: error: unsolved goals
+H I J Core : Type
+inst✝¹ : Fintype J
+inst✝ : DecidableEq J
+E : ℕ
+T : HigherCellAtom H I J E → ℂ
+Q : MvPolynomial (HigherCellAtom H I J E) ℂ
+hQ : (eval T) Q ≠ 0
+P : H → Matrix (Fin E) J (MvPolynomial Core ℂ)
+c₀ : Core → ℂ
+hA : ∀ (i : H), Function.Injective ((P i).map ⇑(eval c₀)).mulVec
+hT : ∀ (i : H), Function.Injective (of fun e j => T (Sum.inl (i, j), e)).mulVec
+hR : ∀ (i : H), ((P i).map ⇑(eval c₀)).mulVecLin.range = (of fun e j => T (Sum.inl (i, j), e)).mulVecLin.range
+X : H → (J → ℂ) →ₗ[ℂ] Fin E → ℂ := fun i => ((P i).map ⇑(eval c₀)).mulVecLin
+Y : H → (J → ℂ) →ₗ[ℂ] Fin E → ℂ := fun i => (of fun e j => T (Sum.inl (i, j), e)).mulVecLin
+U : H → ((J → ℂ) × (Empty → ℂ)) ≃ₗ[ℂ] (J → ℂ) × (Empty → ℂ)
+hU :
+  ∀ (x : H),
+    (∀ (v : Empty → ℂ), (U x) (0, v) = (0, v)) ∧
+      (∀ (u : J → ℂ) (v : Empty → ℂ), (X x) ((U x) (u, v)).1 + 0 ((U x) (u, v)).2 = (Y x) u + 0 v) ∧
+        ((X x).coprod 0).range = ((Y x).coprod 0).range
+g : H → J → J → ℂ := fun i j => ((U i) (Pi.single j 1, 0)).1
+f : HigherCellAtom H I J E → MvPolynomial (Core ⊕ HigherScalarCell1600 H I E) ℂ :=
+  fun x =>
+    match x with
+    | (q, e) =>
+      match q with
+      | Sum.inl (i, j) => ∑ t, (rename Sum.inl) (P i e t) * C (g i j t)
+      | Sum.inr k => MvPolynomial.X (Sum.inr (k, e))
+⊢ ∃ g R s₀,
+    (eval (Sum.elim c₀ s₀)) R ≠ 0 ∧
+      (∀ (c : Core → ℂ) (s : HigherScalarCell1600 H I E → ℂ),
+          (eval (Sum.elim c s)) R =
+            (eval fun x =>
+                match x with
+                | (q, e) =>
+                  match q with
+                  | Sum.inl (i, j) => ∑ t, (eval c) (P i e t) * g i j t
+                  | Sum.inr k => s (k, e))
+              Q) ∧
+        ∀ (k : I × H ⊕ HigherCrossCell H) (e : Fin E), s₀ (k, e) = T (Sum.inr k, e)
+'RectangularH3.LowDeficit.higher_fixed_gauge_retained_pullback1600' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.199, "peakChildKiB": 2402524}

@@ -1,0 +1,31 @@
+ThirdG8ChartProjection1552.lean:26:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra.IsAlgebraic K R
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG8ChartProjection1552.lean:26:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a + 0
+in the target expression
+  0 + trdeg R S = ↑m
+
+K : Type u_1
+inst✝ : Field K
+m n : ℕ
+hmn : m < n
+d : MvPolynomial (Fin m) K
+hd : d ≠ 0
+f : Fin n → Localization.Away d
+R : Type (max u_1 0) := MvPolynomial (Fin m) K
+S : Type u_1 := Localization.Away d
+x✝² : IsDomain S := Localization.Away.isDomain hd
+x✝¹ : FaithfulSMul R S :=
+  (faithfulSMul_iff_algebraMap_injective R S).mpr
+    (IsLocalization.injective S (powers_le_nonZeroDivisors_of_noZeroDivisors hd))
+x✝ : Algebra.IsAlgebraic R S := IsLocalization.isAlgebraic S (Submonoid.powers d)
+⊢ 0 + trdeg R S = ↑m
+'RectangularH3.ThirdG9.donor_chart_relation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.donor_chart_specialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.donor_finite_chart_projection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.786, "peakChildKiB": 2441256}
