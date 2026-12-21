@@ -1,0 +1,86 @@
+import GalePeriodTransport2258
+import PaperGaleCompleteRows1920
+
+namespace RectangularH3.SmallDeficit
+open Gale
+noncomputable section
+
+/-- M.2 period 17 repeated seven times, final period shortened by one. -/
+def bandPeriodWidth2258 (i : Fin 8) : ℕ := if i.val < 7 then 17 else 16
+abbrev BandPeriodMark2258 (i : Fin 8) := Fin (bandPeriodWidth2258 i)
+abbrev BandPeriodRow2258 (_ : Fin 8) := Fin 5
+
+def bandPeriodSlot2258 : (Σ t : Fin 8, BandPeriodMark2258 t) ≃ Fin 135 :=
+  Fintype.equivOfCardEq (by decide +kernel)
+
+def bandPeriodRow2258 : (Σ t : Fin 8, BandPeriodRow2258 t) ≃ Fin 40 :=
+  Fintype.equivOfCardEq (by decide +kernel)
+
+def bandPeriodRestrict2258 (t : Fin 8) : BandPeriodMark2258 t ↪ Fin 17 where
+  toFun i := ⟨i.val, i.isLt.trans_le (by unfold bandPeriodWidth2258; split <;> decide)⟩
+  inj' := fun _ _ h => Fin.ext (congrArg (fun k : Fin 17 => k.val) h)
+
+def bandPeriodEmbed2258 (t : Fin 8) : BandPeriodMark2258 t ↪ Fin 135 :=
+  ⟨fun u => bandPeriodSlot2258 ⟨t,u⟩, fun _ _ h => by cases bandPeriodSlot2258.injective h; rfl⟩
+
+def bandPeriodStencil2258 (G : Matrix (Fin 5) (Fin 17) ℂ)
+    (t : Fin 8) (i : BandPeriodRow2258 t) (u : BandPeriodMark2258 t) : ℂ :=
+  G i (bandPeriodRestrict2258 t u)
+
+def bandStencilAt2258 (G : Matrix (Fin 5) (Fin 17) ℂ)
+    (i : Σ t : Fin 8, BandPeriodRow2258 t) (u : Σ t : Fin 8, BandPeriodMark2258 t) : ℂ :=
+  if h : u.1 = i.1 then bandPeriodStencil2258 G i.1 i.2 (h ▸ u.2) else 0
+
+def bandPeriodMatrix2258 (G : Matrix (Fin 5) (Fin 17) ℂ)
+    (i : Σ t : Fin 8, BandPeriodRow2258 t) (p : Fin 135) : ℂ :=
+  bandStencilAt2258 G i (bandPeriodSlot2258.symm p)
+
+private theorem band_slot_mk_eq2258 (v : Σ t : Fin 8, BandPeriodMark2258 t) {t : Fin 8}
+    (h : v.1 = t) : (⟨t,h ▸ v.2⟩ : Σ s : Fin 8, BandPeriodMark2258 s) = v := by
+  cases v
+  cases h
+  rfl
+
+/-- One true 17-owner test on original 135 pairs, plus its zero-extended
+restriction, yields the whole BAND representative. All 8 block minors
+are required on one common raw pair point. The Gale→GridSpan theorem
+then chooses the common full-row-rank relation. -/
+theorem grid_13_13_95_of_gale17_2258
+    (e : Fin 17 ↪ Fin 135)
+    (x₀ y₀ : Fin 135 → Fin 13 → ℂ)
+    (G : Matrix (Fin 5) (Fin 17) ℂ)
+    (h : GaleDirect e G x₀ y₀) : GridSpan 13 13 95 135 := by
+  have hlocal (t : Fin 8) :
+      ∃ x : Fin 135 → Fin 13 → ℂ, ∃ y : Fin 135 → Fin 13 → ℂ,
+        GaleDirect (bandPeriodEmbed2258 t) (bandPeriodStencil2258 G t) x y :=
+    move_gale_witness2258 (Function.Embedding.trans (bandPeriodRestrict2258 t) e)
+      (bandPeriodEmbed2258 t) (gale_subset2258 h (bandPeriodRestrict2258 t))
+  have hmatch (t : Fin 8) (j : BandPeriodRow2258 t) (u : BandPeriodMark2258 t) :
+      bandPeriodMatrix2258 G ⟨t,j⟩ (bandPeriodEmbed2258 t u) = bandPeriodStencil2258 G t j u := by
+    change bandStencilAt2258 G ⟨t,j⟩ (bandPeriodSlot2258.symm (bandPeriodSlot2258 ⟨t,u⟩)) = _
+    rw [Equiv.symm_apply_apply]
+    exact dif_pos rfl
+  have hzero (t : Fin 8) (j : BandPeriodRow2258 t) (p : Fin 135)
+      (hp : p ∉ Set.range (bandPeriodEmbed2258 t)) : bandPeriodMatrix2258 G ⟨t,j⟩ p = 0 := by
+    apply dif_neg
+    intro he
+    change (bandPeriodSlot2258.symm p).1 = t at he
+    apply hp
+    refine ⟨he ▸ (bandPeriodSlot2258.symm p).2, ?_⟩
+    change bandPeriodSlot2258 ⟨t,he ▸ (bandPeriodSlot2258.symm p).2⟩ = p
+    rw [band_slot_mk_eq2258 _ he, Equiv.apply_symm_apply]
+  have hcov (p : Fin 135) : ∃ t, p ∈ Set.range (bandPeriodEmbed2258 t) := by
+    obtain ⟨⟨t,u⟩,hu⟩ := bandPeriodSlot2258.surjective p
+    exact ⟨t,u,hu⟩
+  obtain ⟨x,y,hxy⟩ := common_gale_blocks bandPeriodEmbed2258 (bandPeriodStencil2258 G)
+    (bandPeriodMatrix2258 G) hlocal hmatch hzero hcov
+  let Γ : Matrix (Fin 40) (Fin 135) ℂ := fun i p => bandPeriodMatrix2258 G (bandPeriodRow2258.symm i) p
+  refine grid_of_gale1920 (h := 40) (by decide) x y Γ ?_
+  intro F hF hsum
+  apply hxy F hF
+  intro i b a
+  simpa only [Γ, Equiv.symm_apply_apply] using hsum (bandPeriodRow2258 i) b a
+
+#print axioms grid_13_13_95_of_gale17_2258
+end
+end RectangularH3.SmallDeficit

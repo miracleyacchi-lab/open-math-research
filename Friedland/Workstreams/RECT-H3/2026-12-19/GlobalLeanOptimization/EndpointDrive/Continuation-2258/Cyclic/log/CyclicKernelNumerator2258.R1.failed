@@ -1,0 +1,25 @@
+CyclicKernelNumerator2258.lean:14:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?M * ?N) *ᵥ ?v
+in the target expression
+  -(A *ᵥ A.adjugate *ᵥ B *ᵥ w) + B *ᵥ A.det • w = 0
+
+K : Type u_1
+I : Type u_2
+J : Type u_3
+inst✝³ : Field K
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : DecidableEq I
+A : Matrix I I K
+B : Matrix I J K
+w : J → K
+⊢ -(A *ᵥ A.adjugate *ᵥ B *ᵥ w) + B *ᵥ A.det • w = 0
+'RectangularH3.G29OneTarget.cleared_donor_kernel2258' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.cleared_donor_kernel_complete2258' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.176, "peakChildKiB": 2332920}

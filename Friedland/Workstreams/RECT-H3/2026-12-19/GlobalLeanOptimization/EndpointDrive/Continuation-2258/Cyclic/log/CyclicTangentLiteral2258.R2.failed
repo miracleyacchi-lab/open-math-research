@@ -1,0 +1,13 @@
+CyclicTangentLiteral2258.lean:15:92: error: unsolved goals
+a b c r : ℕ
+x : Fin r → Fin a → ℂ
+y : Fin r → Fin b → ℂ
+z : Fin r → Fin c → ℂ
+q : ArmIndex a b c r
+⊢ (tangentMatrix x y z).col q = fun p => tangentMatrix x y z p q
+'RectangularH3.G29OneTarget.native_secant_col_mem2258' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.first_arm_mem2258' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.228, "peakChildKiB": 3051192}

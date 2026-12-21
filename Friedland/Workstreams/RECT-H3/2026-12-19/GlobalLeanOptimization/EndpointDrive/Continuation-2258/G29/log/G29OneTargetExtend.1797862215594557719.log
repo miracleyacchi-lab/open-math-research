@@ -1,0 +1,9 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2258/G29/Source/G29OneTargetExtend.lean:17:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasRankNullity.{u_2, u_1} F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/2ad3bf610b58/h3-publish-2258/G29/Source/G29OneTargetExtend.lean:17:11: error: Tactic `rcases` failed: `x✝ : ?m.82` is not an inductive datatype
+'RectangularH3.G29OneTarget.choose_donor_image_one_coordinate' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

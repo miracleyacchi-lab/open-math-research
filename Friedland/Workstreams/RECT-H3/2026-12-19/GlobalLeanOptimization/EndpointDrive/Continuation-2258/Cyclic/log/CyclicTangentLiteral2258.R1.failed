@@ -1,0 +1,16 @@
+CyclicTangentLiteral2258.lean:15:92: error: unsolved goals
+a b c r : ℕ
+x : Fin r → Fin a → ℂ
+y : Fin r → Fin b → ℂ
+z : Fin r → Fin c → ℂ
+q : ArmIndex a b c r
+⊢ (tangentMatrix x y z).col q = fun p => tangentMatrix x y z p q
+CyclicTangentLiteral2258.lean:71:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RectangularH3.G29OneTarget.native_secant_col_mem2258' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.first_arm_mem2258' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.404, "peakChildKiB": 3050632}

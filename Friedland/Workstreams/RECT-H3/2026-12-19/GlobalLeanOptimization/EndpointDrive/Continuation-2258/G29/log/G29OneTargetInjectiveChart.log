@@ -1,0 +1,10 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2258/G29/Source/G29OneTargetInjectiveChart.lean:16:34: error: Type mismatch: After simplification, term
+  hp
+ has type
+  @Function.Injective (J → ℂ) (I → ℂ) (M.map ⇑(eval p)).mulVec
+but is expected to have type
+  @Function.Injective (J → ℂ) (I → ℂ) ⇑(toLin' A)
+'RectangularH3.G29OneTarget.chart_injective_of_witness' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

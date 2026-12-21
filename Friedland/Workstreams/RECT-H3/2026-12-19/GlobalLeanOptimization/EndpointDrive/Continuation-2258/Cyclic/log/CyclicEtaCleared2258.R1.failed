@@ -1,0 +1,15 @@
+CyclicEtaCleared2258.lean:29:0: error: automatically included section variable(s) unused in theorem `RectangularH3.G29OneTarget.eta_eval_denom2258`:
+  [Fintype J]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CyclicEtaCleared2258.lean:91:4: error: No goals to be solved
+'RectangularH3.G29OneTarget.eta_product_at_zero_ne2258' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.eta_numerator_at_zero2258' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.eta_numerator_readback2258' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.302, "peakChildKiB": 2349036}

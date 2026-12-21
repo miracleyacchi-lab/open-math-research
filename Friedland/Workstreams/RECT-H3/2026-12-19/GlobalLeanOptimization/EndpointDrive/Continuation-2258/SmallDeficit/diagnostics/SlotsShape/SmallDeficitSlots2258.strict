@@ -1,0 +1,36 @@
+SmallDeficitSlots2258.lean:19:51: error: Application type mismatch: The argument
+  hf
+has type
+  E ≤ 4 * B
+but is expected to have type
+  E ≤ B * 4
+in the application
+  (ceilDiv_le_iff_le_mul hB).mpr hf
+SmallDeficitSlots2258.lean:23:23: error: Type mismatch
+  (ceilDiv_le_iff_le_mul hB).mp hH2
+has type
+  E ≤ B * 2
+but is expected to have type
+  E ≤ 2 * B
+SmallDeficitSlots2258.lean:34:27: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≤ 4
+  h ≥ 13
+  3 ≤ g ≤ 4
+  f ≥ 52
+  e ≥ 0
+  d ≥ 0
+  d - 2*e ≥ 1
+  d - 4*f ≤ 0
+  d - 3*f ≤ 15
+  c ≥ 11
+where
+ c := ↑a
+ d := ↑E
+ e := ↑(L a b)
+ f := ↑(b - 5)
+ g := ↑(H - 1) * ↑(5 - H)
+ h := ↑B / ↑H
+ i := ↑(b - 5) / ↑(E ⌈/⌉ (b - 5))
+'RectangularH3.SmallDeficit.seven38_slots2258' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.63, "peakChildKiB": 3032612}

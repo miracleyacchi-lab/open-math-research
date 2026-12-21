@@ -1,0 +1,52 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CyclicOneReceiver2258.lean:30:4: error: unsolved goals
+case pos
+σ : Type u_1
+J : Type u_2
+G : Type u_3
+R : Type u_4
+inst✝³ : Fintype J
+inst✝² : DecidableEq J
+inst✝¹ : DecidableEq G
+inst✝ : DecidableEq R
+A : J → G
+center : G → ℂ
+speed : J → ℂ
+dest : G → R
+η : σ
+t : σ → ℂ
+hzero : t η = 0
+u : J
+g : R
+w Y : J → ℂ
+hh : dest (A u) = g
+j : J
+a✝ : j ∈ Finset.univ
+hj : ¬j = u
+hg : A j = A u
+⊢ w j * (eval t) (etaProduct2258 A center speed η u) * Y j =
+    (eval t) (etaProduct2258 A center speed η u) * if j ≠ u ∧ True then w j * Y j else 0
+CyclicOneReceiver2258.lean:30:48: error: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hj, hg, hh, if_false, if_true, true_and, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CyclicOneReceiver2258.lean:30:67: error: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hj, hg, hh, if_false, if_true, not_false_eq_true, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.G29OneTarget.one_receiver_packet_at_zero2258' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.113, "peakChildKiB": 2338588}

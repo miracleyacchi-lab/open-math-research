@@ -1,0 +1,51 @@
+--- h3-third-legacy-exact/src/EarlyThirdBalancedApplication100.lean	2026-12-20 20:47:53.307841991 +0900
++++ h3-quota-2258/BalancedAdaptivePhysical2258.lean	2026-12-21 23:01:14.603082947 +0900
+@@ -6,9 +6,10 @@
+ namespace RectangularH3.EarlyTransport46
+ open scoped BigOperators
+ 
+-/-- Actual canonical cyclic owner roster, from the arithmetic rank window and
+-the pointwise paper parity bounds. No free margins, roster, or classification. -/
+-theorem third_grid_of_balanced_pointwise100 {a b c r m σ : ℕ}
++/-- The same cyclic owner roster with adaptive padding. The padding can be
++redistributed provided its total is the exact critical surplus and every
++receiver respects the original upper budget. -/
++theorem third_grid_of_balanced_adaptive_pad_2258 {a b c r m σ : ℕ}
+     (ha : 25 ≤ a) (hm : 348 ≤ m) (hb : 2*m ≤ b)
+     (lo : a*(7*b+9) ≤ 7*(2*r)) (hi : 2*(2*r) < a*(2*b+3))
+     (hσ : (σ : ℤ) = (r : ℤ)*((a : ℤ)+b+c-2)-(a : ℤ)*b*c)
+@@ -16,8 +17,10 @@
+     (he : ∀ g, 24 ≤ c-(balancedOwner100 a r g+balancedOwner100 a r ((finRotate a).symm g)))
+     (hK : ∀ g, m-1 ≤ b-balancedOwner100 a r g)
+     (hxlo : ∀ g, (m:ℤ) ≤ 4*thirdX100 b c r (balancedOwner100 a r) g)
++    (pad : Fin a → ℕ)
++    (hsigma : ∑ g, pad g = σ)
+     (hxhi : ∀ g, 2*((thirdX100 b c r (balancedOwner100 a r) g).toNat+
+-      balancedOwner100 a σ g) ≤ 5*m) :
++      pad g) ≤ 5*m) :
+     GridSpan a b c r := by
+   classical
+   let M := balancedOwner100 a r
+@@ -74,13 +77,12 @@
+   have hr (g : Fin a) : M g+M ((finRotate a).symm g) ≤ r := by
+     rw [← hR]
+     exact third_pair_le_total100 M g (cyclic_prev_ne98 (by omega) g)
+-  let Z (g : Fin a) := (thirdX100 b c r M g).toNat+balancedOwner100 a σ g
+-  have hsigma : ∑ g,balancedOwner100 a σ g = σ := balanced_owner_total100 ha0
++  let Z (g : Fin a) := (thirdX100 b c r M g).toNat+pad g
+   have hxpos (g : Fin a) : 0 ≤ thirdX100 b c r M g := by
+     have h := hxlo g
+     change (m:ℤ) ≤ 4*thirdX100 b c r M g at h
+     omega
+-  have hsum := third_padded_group_balance100 M d n cls (balancedOwner100 a σ) hsigma hR
++  have hsum := third_padded_group_balance100 M d n cls pad hsigma hR
+     hσ hm' hfull hc hr hxpos hweights
+   have hN := (analytic_class_populations100 ha hns hnlo1 hnlo2
+     (fun i => M (cls false i).val) (fun i => M (cls true i).val)
+@@ -95,5 +97,5 @@
+       omega, hxhi g⟩)
+     (fun g => by change thirdX100 b c r M g ≤ (Z g : ℤ); dsimp [Z]; omega)
+ 
+-#print axioms third_grid_of_balanced_pointwise100
++#print axioms third_grid_of_balanced_adaptive_pad_2258
+ end RectangularH3.EarlyTransport46

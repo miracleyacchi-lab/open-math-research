@@ -1,0 +1,38 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2258/G29/Source/G29OneTargetLocal.lean:26:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun w => P (∑ j, w j • Yn j)) (w ?i)
+in the target expression
+  P (Y i) + P (∑ j, w i j • Yn j) = want i
+
+case refine_2
+F : Type u_1
+B : Type u_2
+V : Type u_3
+Q : Type u_4
+I : Type u_5
+J : Type u_6
+inst✝⁷ : Field F
+inst✝⁶ : AddCommGroup B
+inst✝⁵ : Module F B
+inst✝⁴ : AddCommGroup V
+inst✝³ : Module F V
+inst✝² : AddCommGroup Q
+inst✝¹ : Module F Q
+inst✝ : Fintype J
+P : B →ₗ[F] V
+Qnext : B →ₗ[F] Q
+Yn : J → B
+Y : I → B
+want : I → V
+hn : ∀ (j : J), Qnext (Yn j) = 0
+hs : Function.Surjective fun w => P (∑ j, w j • Yn j)
+w : I → J → F
+hw : ∀ (i : I), (fun w => P (∑ j, w j • Yn j)) (w i) = want i - P (Y i)
+i : I
+⊢ P (Y i) + P (∑ j, w i j • Yn j) = want i
+'RectangularH3.G29OneTarget.adjust_columns_preserving_next' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.restriction_away_injective' depends on axioms: [Quot.sound]
+'RectangularH3.G29OneTarget.group_ratio_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.cross_gate_zero' depends on axioms: [propext, Quot.sound]

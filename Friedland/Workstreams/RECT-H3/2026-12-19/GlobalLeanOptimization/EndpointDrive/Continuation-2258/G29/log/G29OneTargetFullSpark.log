@@ -1,0 +1,28 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2258/G29/Source/G29OneTargetFullSpark.lean:21:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ Finset.subtype ?p ?m.101, ?f ↑x
+in the target expression
+  ∑ j, a ↑j • c ↑j = 0
+
+F : Type u_1
+J : Type u_2
+V : Type u_3
+inst✝³ : Field F
+inst✝² : Fintype J
+inst✝¹ : AddCommGroup V
+inst✝ : Module F V
+T : (J → F) →ₗ[F] V
+S : Finset J
+c : J → V
+hread : ∀ (a : J → F), T a = ∑ j, a j • c j
+hminor : LinearIndependent F fun j => c ↑j
+a : J → F
+hzero : ∀ j ∈ ↑S, a j = 0
+hT : ∑ j, a j • c j = 0
+⊢ ∑ j, a ↑j • c ↑j = 0
+'RectangularH3.G29OneTarget.kernel_restrict_of_complement_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.prescribe_independent_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

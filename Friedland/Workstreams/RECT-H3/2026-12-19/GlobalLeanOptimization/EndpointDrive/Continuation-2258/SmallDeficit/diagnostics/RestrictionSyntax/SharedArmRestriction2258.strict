@@ -1,0 +1,27 @@
+SharedArmRestriction2258.lean:43:64: error: failed to synthesize
+  ∀ (i : I), Module.Finite ℂ ↥(U i)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+SharedArmRestriction2258.lean:53:28: error: unexpected token 'where'; expected ':=' or '|'
+SharedArmRestriction2258.lean:53:6: error: Missing cases:
+SharedArmRestriction2258.lean:50:84: error: unsolved goals
+I : Type u_1
+A : Type u_2
+B : Type u_3
+inst✝³ : Fintype I
+inst✝² : DecidableEq I
+U : I → Submodule ℂ (I ⊕ A → I ⊕ B → ℂ)
+hi : Function.Injective ⇑(armSum2258 U)
+W : Type u_4
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℂ W
+f : (i : I) → ↥(U i) →ₗ[ℂ] W
+g : ((i : I) → ↥(U i)) →ₗ[ℂ] W := nomatch
+⊢ ∃ a, (fun F i => F ∘ₗ (U i).subtype) a = f
+'RectangularH3.SmallDeficit.armSum_injective2258' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.SmallDeficit.armSum_dimension2258' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.SmallDeficit.arm_restrictions_surjective2258' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.883, "peakChildKiB": 2346724}

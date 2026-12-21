@@ -1,0 +1,309 @@
+ThirdG7ActualNextRoster2232.lean:38:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ThirdG7ActualNextRoster2232.lean:85:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailX j) ↑a
+in the target expression
+  donorFirstCoords M (⇑col) (⇑f ∘ C.zeroTailX ↑a) i = g7PrefixL M (⇑col) sel X j i a
+
+K : Type u_1
+I : Type u_2
+J : Type u_3
+P : Type wP
+inst✝⁵ : Field K
+inst✝⁴ : Fintype I
+inst✝³ : Fintype J
+inst✝² : Fintype P
+inst✝¹ : DecidableEq P
+s : ℕ
+C : G7RawPathChart K I J s
+row : P ↪ I
+col : P ↪ J
+hN : IsUnit (C.N.submatrix ⇑row ⇑col).det
+sel : Fin (s + 1) → Prop
+inst✝ : DecidablePred sel
+j : Fin (s + 1) := Fin.last s
+A : Type := EarlierChosen sel j
+Pivot : Type wP := G7OriginalPivotCodes P A
+Cfg : (c : Pivot) → G7LiteralFixedPivot P A ↑c.fst ↑c.snd.fst := fun c => c.snd.snd
+RTag : Pivot → Type wP := fun c => G7ResidualCodes { i // i ∉ Set.range ⇑(Cfg c).cc }
+T : Type wP := (c : Pivot) × RTag c
+this : Fintype T := Fintype.ofFinite T
+L : Matrix P (EarlierChosen sel j) (Localization.Away C.D) := g7PathPrefixLeft C.D C.N (⇑col) sel C.zeroTailX j
+R : Matrix (EarlierChosen sel j) P (Localization.Away C.D) := g7PathPrefixRight C.D C.N (⇑row) (⇑col) sel C.zeroTailY j
+uC : Fintype.card { i // i ∉ Set.range ⇑row } = Fintype.card I - Fintype.card P
+vC : Fintype.card { i // i ∉ Set.range ⇑col } = Fintype.card J - Fintype.card P
+ex : { i // i ∉ Set.range ⇑row } ≃ Fin (Fintype.card I - Fintype.card P) := Fintype.equivFinOfCardEq uC
+ey : { i // i ∉ Set.range ⇑col } ≃ Fin (Fintype.card J - Fintype.card P) := Fintype.equivFinOfCardEq vC
+F :
+  (c : Pivot) →
+    (b : G7ResidualCodes { i // i ∉ Set.range ⇑(Cfg c).cc }) →
+      G7ResidualPathData C.D P
+        (g7ResidualDomain C.m (Fintype.card P - ↑c.fst - ↑c.snd.fst) (Fintype.card P - ↑c.fst - ↑c.snd.fst)
+          (Fintype.card P - ↑c.fst - ↑c.snd.fst - 1) b)
+hF :
+  ∀ (c : Pivot) (z : Fin C.m → K) (hd : (eval z) C.D ≠ 0),
+    have f := g7PathEval C.D z hd;
+    have U := (L.map ⇑f).submatrix id ⇑(Cfg c).c.v;
+    have V := (R.map ⇑f).submatrix (⇑(Cfg c).c.s) id;
+    (∀ (i : Fin 3), f (g7PrefixPivotDetTape C.D L R (Cfg c).c i) ≠ 0) →
+      f (g7RightStackedTape C.D L (Cfg c).c (Cfg c).rr (Cfg c).cc) ≠ 0 →
+        ∀ (x : ↥(g7LiteralStacked V ⇑(Cfg c).c.u).ker) (y : ↥(g7LiteralStacked Uᵀ ⇑(Cfg c).c.t).ker),
+          V * U = 0 → ↑x ⬝ᵥ ↑y = 0 → ∃ b, G7CodeResidualRead C.D (F c b) z hd ↑x ↑y
+B :
+  (t : T) →
+    G7FullDonorBranch C.D I J
+      (g7ResidualDomain C.m (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst)
+            (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst) (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst - 1) t.snd +
+          (↑t.fst.fst + ↑t.fst.snd.fst) +
+        (Fintype.card I - Fintype.card P + (Fintype.card J - Fintype.card P)))
+hB :
+  ∀ (t : T) (z : Fin C.m → K) (hz : (eval z) C.D ≠ 0) (x : I → K) (y : J → K),
+    have f := g7PathEval C.D z hz;
+    have A_1 := C.N.map ⇑f;
+    have U₀ := (L.submatrix id ⇑(Cfg t.fst).c.v).map ⇑f;
+    have V₀ := (R.submatrix (⇑(Cfg t.fst).c.s) id).map ⇑f;
+    have x₀ := donorFirstCoords A_1 (⇑col) x;
+    have y₀ := donorSecondCoords A_1 (⇑row) (⇑col) y;
+    ∀ (hp : (U₀.submatrix (⇑(Cfg t.fst).c.u) id).det ≠ 0) (hq : (V₀ᵀ.submatrix (⇑(Cfg t.fst).c.t) id).det ≠ 0)
+      (hVU : V₀ * U₀ = 0) (hUV : U₀ᵀ * V₀ᵀ = 0) (hx : V₀ *ᵥ x₀ = 0) (hy : U₀ᵀ *ᵥ y₀ = 0),
+      G7CodeResidualRead C.D (F t.fst t.snd) z hz ↑(g7FirstActualResidue U₀ V₀ (⇑(Cfg t.fst).c.u) hp hVU x₀ hx)
+          ↑(g7FirstActualResidue V₀ᵀ U₀ᵀ (⇑(Cfg t.fst).c.t) hq hUV y₀ hy) →
+        G7FullDonorRead C.D (B t) z hz x y
+Leg : T → G7OriginalRawLeg C :=
+  fun t =>
+    {
+      m :=
+        g7ResidualDomain C.m (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst)
+              (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst) (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst - 1) t.snd +
+            (↑t.fst.fst + ↑t.fst.snd.fst) +
+          (Fintype.card I - Fintype.card P + (Fintype.card J - Fintype.card P)),
+      D := (B t).D, G := (B t).G, X := (B t).X, Y := (B t).Y }
+M : Matrix I J K
+X : Fin (s + 1) → I → K
+Y : Fin (s + 1) → J → K
+z : Fin C.m → K
+hz : (eval z) C.D ≠ 0
+hM : C.N.map ⇑(g7PathEval C.D z hz) = M
+hX : ∀ (j : Fin s), ⇑(g7PathEval C.D z hz) ∘ C.X j = X j.castSucc
+hY : ∀ (j : Fin s), ⇑(g7PathEval C.D z hz) ∘ C.Y j = Y j.castSucc
+hr : M.rank = Fintype.card P
+hd : ∀ (i : Fin (s + 1)), X i ⬝ᵥ M *ᵥ Y i = 0
+hs : ∀ (i j : Fin (s + 1)), i < j → sel i → X i ⬝ᵥ M *ᵥ Y j = 0 ∧ X j ⬝ᵥ M *ᵥ Y i = 0
+f : Localization.Away C.D →ₐ[K] K := g7PathEval C.D z hz
+hPrev :
+  ∀ (i : EarlierChosen sel (Fin.last s)),
+    (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailX j) ↑i = X ↑i ∧
+      (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailY j) ↑i = Y ↑i
+hDiag :
+  ∀ (i : Fin (s + 1)),
+    (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailX j) i ⬝ᵥ M *ᵥ (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailY j) i = 0
+hStar :
+  ∀ (i j : Fin (s + 1)),
+    i < j →
+      sel i →
+        (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailX j) i ⬝ᵥ
+              M *ᵥ (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailY j) j =
+            0 ∧
+          (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailX j) j ⬝ᵥ
+              M *ᵥ (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailY j) i =
+            0
+hr' : (C.N.map ⇑f).rank = Fintype.card P
+c : G7OriginalPivotCodes P (EarlierChosen sel j)
+left✝¹ :
+  ↑c.fst =
+    (g7PrefixL (C.N.map ⇑(g7PathEval C.D z hz)) (⇑col) sel (fun j i => (g7PathEval C.D z hz) (C.zeroTailX j i)) j).rank
+left✝ :
+  ↑c.snd.fst =
+    (g7PrefixR (C.N.map ⇑(g7PathEval C.D z hz)) (⇑row) (⇑col) sel (fun j i => (g7PathEval C.D z hz) (C.zeroTailY j i))
+        j).rank
+hOld :
+  ∀ (i : Fin 3),
+    (g7PathEval C.D z hz)
+        (g7PrefixPivotDetTape C.D (g7PathPrefixLeft C.D C.N (⇑col) sel C.zeroTailX j)
+          (g7PathPrefixRight C.D C.N (⇑row) (⇑col) sel C.zeroTailY j) c.snd.snd.c i) ≠
+      0
+hRight :
+  (g7PathEval C.D z hz)
+      (g7RightStackedTape C.D (g7PathPrefixLeft C.D C.N (⇑col) sel C.zeroTailX j) c.snd.snd.c c.snd.snd.rr
+        c.snd.snd.cc) ≠
+    0
+Q : G7LiteralFixedPivot P A ↑c.fst ↑c.snd.fst := Cfg c
+U : Matrix P (Fin ↑c.fst) K := (L.map ⇑f).submatrix id ⇑Q.c.v
+V : Matrix (Fin ↑c.snd.fst) P K := (R.map ⇑f).submatrix (⇑Q.c.s) id
+x : I → K := X j
+y : J → K := Y j
+x₀ : P → K := donorFirstCoords (C.N.map ⇑f) (⇑col) x
+y₀ : P → K := donorSecondCoords (C.N.map ⇑f) (⇑row) (⇑col) y
+hDet : (M.submatrix ⇑row ⇑col).det ≠ 0
+hL :
+  (g7PathPrefixLeft C.D C.N (⇑col) sel C.zeroTailX j).map ⇑(g7PathEval C.D z hz) =
+    g7PrefixL (C.N.map ⇑(g7PathEval C.D z hz)) (⇑col) sel (fun j i => (g7PathEval C.D z hz) (C.zeroTailX j i)) j
+hR :
+  (g7PathPrefixRight C.D C.N (⇑row) (⇑col) sel C.zeroTailY j).map ⇑(g7PathEval C.D z hz) =
+    g7PrefixR (C.N.map ⇑(g7PathEval C.D z hz)) (⇑row) (⇑col) sel (fun j i => (g7PathEval C.D z hz) (C.zeroTailY j i)) j
+i : P
+a : EarlierChosen sel j
+⊢ donorFirstCoords M (⇑col) (⇑f ∘ C.zeroTailX ↑a) i = g7PrefixL M (⇑col) sel X j i a
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    g7PrefixL M (⇑col) sel X j i
+ThirdG7ActualNextRoster2232.lean:90:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailY j) ↑a
+in the target expression
+  donorSecondCoords M (⇑row) (⇑col) (⇑f ∘ C.zeroTailY ↑a) i = g7PrefixR M (⇑row) (⇑col) sel Y j a i
+
+K : Type u_1
+I : Type u_2
+J : Type u_3
+P : Type wP
+inst✝⁵ : Field K
+inst✝⁴ : Fintype I
+inst✝³ : Fintype J
+inst✝² : Fintype P
+inst✝¹ : DecidableEq P
+s : ℕ
+C : G7RawPathChart K I J s
+row : P ↪ I
+col : P ↪ J
+hN : IsUnit (C.N.submatrix ⇑row ⇑col).det
+sel : Fin (s + 1) → Prop
+inst✝ : DecidablePred sel
+j : Fin (s + 1) := Fin.last s
+A : Type := EarlierChosen sel j
+Pivot : Type wP := G7OriginalPivotCodes P A
+Cfg : (c : Pivot) → G7LiteralFixedPivot P A ↑c.fst ↑c.snd.fst := fun c => c.snd.snd
+RTag : Pivot → Type wP := fun c => G7ResidualCodes { i // i ∉ Set.range ⇑(Cfg c).cc }
+T : Type wP := (c : Pivot) × RTag c
+this : Fintype T := Fintype.ofFinite T
+L : Matrix P (EarlierChosen sel j) (Localization.Away C.D) := g7PathPrefixLeft C.D C.N (⇑col) sel C.zeroTailX j
+R : Matrix (EarlierChosen sel j) P (Localization.Away C.D) := g7PathPrefixRight C.D C.N (⇑row) (⇑col) sel C.zeroTailY j
+uC : Fintype.card { i // i ∉ Set.range ⇑row } = Fintype.card I - Fintype.card P
+vC : Fintype.card { i // i ∉ Set.range ⇑col } = Fintype.card J - Fintype.card P
+ex : { i // i ∉ Set.range ⇑row } ≃ Fin (Fintype.card I - Fintype.card P) := Fintype.equivFinOfCardEq uC
+ey : { i // i ∉ Set.range ⇑col } ≃ Fin (Fintype.card J - Fintype.card P) := Fintype.equivFinOfCardEq vC
+F :
+  (c : Pivot) →
+    (b : G7ResidualCodes { i // i ∉ Set.range ⇑(Cfg c).cc }) →
+      G7ResidualPathData C.D P
+        (g7ResidualDomain C.m (Fintype.card P - ↑c.fst - ↑c.snd.fst) (Fintype.card P - ↑c.fst - ↑c.snd.fst)
+          (Fintype.card P - ↑c.fst - ↑c.snd.fst - 1) b)
+hF :
+  ∀ (c : Pivot) (z : Fin C.m → K) (hd : (eval z) C.D ≠ 0),
+    have f := g7PathEval C.D z hd;
+    have U := (L.map ⇑f).submatrix id ⇑(Cfg c).c.v;
+    have V := (R.map ⇑f).submatrix (⇑(Cfg c).c.s) id;
+    (∀ (i : Fin 3), f (g7PrefixPivotDetTape C.D L R (Cfg c).c i) ≠ 0) →
+      f (g7RightStackedTape C.D L (Cfg c).c (Cfg c).rr (Cfg c).cc) ≠ 0 →
+        ∀ (x : ↥(g7LiteralStacked V ⇑(Cfg c).c.u).ker) (y : ↥(g7LiteralStacked Uᵀ ⇑(Cfg c).c.t).ker),
+          V * U = 0 → ↑x ⬝ᵥ ↑y = 0 → ∃ b, G7CodeResidualRead C.D (F c b) z hd ↑x ↑y
+B :
+  (t : T) →
+    G7FullDonorBranch C.D I J
+      (g7ResidualDomain C.m (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst)
+            (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst) (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst - 1) t.snd +
+          (↑t.fst.fst + ↑t.fst.snd.fst) +
+        (Fintype.card I - Fintype.card P + (Fintype.card J - Fintype.card P)))
+hB :
+  ∀ (t : T) (z : Fin C.m → K) (hz : (eval z) C.D ≠ 0) (x : I → K) (y : J → K),
+    have f := g7PathEval C.D z hz;
+    have A_1 := C.N.map ⇑f;
+    have U₀ := (L.submatrix id ⇑(Cfg t.fst).c.v).map ⇑f;
+    have V₀ := (R.submatrix (⇑(Cfg t.fst).c.s) id).map ⇑f;
+    have x₀ := donorFirstCoords A_1 (⇑col) x;
+    have y₀ := donorSecondCoords A_1 (⇑row) (⇑col) y;
+    ∀ (hp : (U₀.submatrix (⇑(Cfg t.fst).c.u) id).det ≠ 0) (hq : (V₀ᵀ.submatrix (⇑(Cfg t.fst).c.t) id).det ≠ 0)
+      (hVU : V₀ * U₀ = 0) (hUV : U₀ᵀ * V₀ᵀ = 0) (hx : V₀ *ᵥ x₀ = 0) (hy : U₀ᵀ *ᵥ y₀ = 0),
+      G7CodeResidualRead C.D (F t.fst t.snd) z hz ↑(g7FirstActualResidue U₀ V₀ (⇑(Cfg t.fst).c.u) hp hVU x₀ hx)
+          ↑(g7FirstActualResidue V₀ᵀ U₀ᵀ (⇑(Cfg t.fst).c.t) hq hUV y₀ hy) →
+        G7FullDonorRead C.D (B t) z hz x y
+Leg : T → G7OriginalRawLeg C :=
+  fun t =>
+    {
+      m :=
+        g7ResidualDomain C.m (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst)
+              (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst) (Fintype.card P - ↑t.fst.fst - ↑t.fst.snd.fst - 1) t.snd +
+            (↑t.fst.fst + ↑t.fst.snd.fst) +
+          (Fintype.card I - Fintype.card P + (Fintype.card J - Fintype.card P)),
+      D := (B t).D, G := (B t).G, X := (B t).X, Y := (B t).Y }
+M : Matrix I J K
+X : Fin (s + 1) → I → K
+Y : Fin (s + 1) → J → K
+z : Fin C.m → K
+hz : (eval z) C.D ≠ 0
+hM : C.N.map ⇑(g7PathEval C.D z hz) = M
+hX : ∀ (j : Fin s), ⇑(g7PathEval C.D z hz) ∘ C.X j = X j.castSucc
+hY : ∀ (j : Fin s), ⇑(g7PathEval C.D z hz) ∘ C.Y j = Y j.castSucc
+hr : M.rank = Fintype.card P
+hd : ∀ (i : Fin (s + 1)), X i ⬝ᵥ M *ᵥ Y i = 0
+hs : ∀ (i j : Fin (s + 1)), i < j → sel i → X i ⬝ᵥ M *ᵥ Y j = 0 ∧ X j ⬝ᵥ M *ᵥ Y i = 0
+f : Localization.Away C.D →ₐ[K] K := g7PathEval C.D z hz
+hPrev :
+  ∀ (i : EarlierChosen sel (Fin.last s)),
+    (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailX j) ↑i = X ↑i ∧
+      (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailY j) ↑i = Y ↑i
+hDiag :
+  ∀ (i : Fin (s + 1)),
+    (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailX j) i ⬝ᵥ M *ᵥ (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailY j) i = 0
+hStar :
+  ∀ (i j : Fin (s + 1)),
+    i < j →
+      sel i →
+        (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailX j) i ⬝ᵥ
+              M *ᵥ (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailY j) j =
+            0 ∧
+          (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailX j) j ⬝ᵥ
+              M *ᵥ (fun j => ⇑(g7PathEval C.D z hz) ∘ C.zeroTailY j) i =
+            0
+hr' : (C.N.map ⇑f).rank = Fintype.card P
+c : G7OriginalPivotCodes P (EarlierChosen sel j)
+left✝¹ :
+  ↑c.fst =
+    (g7PrefixL (C.N.map ⇑(g7PathEval C.D z hz)) (⇑col) sel (fun j i => (g7PathEval C.D z hz) (C.zeroTailX j i)) j).rank
+left✝ :
+  ↑c.snd.fst =
+    (g7PrefixR (C.N.map ⇑(g7PathEval C.D z hz)) (⇑row) (⇑col) sel (fun j i => (g7PathEval C.D z hz) (C.zeroTailY j i))
+        j).rank
+hOld :
+  ∀ (i : Fin 3),
+    (g7PathEval C.D z hz)
+        (g7PrefixPivotDetTape C.D (g7PathPrefixLeft C.D C.N (⇑col) sel C.zeroTailX j)
+          (g7PathPrefixRight C.D C.N (⇑row) (⇑col) sel C.zeroTailY j) c.snd.snd.c i) ≠
+      0
+hRight :
+  (g7PathEval C.D z hz)
+      (g7RightStackedTape C.D (g7PathPrefixLeft C.D C.N (⇑col) sel C.zeroTailX j) c.snd.snd.c c.snd.snd.rr
+        c.snd.snd.cc) ≠
+    0
+Q : G7LiteralFixedPivot P A ↑c.fst ↑c.snd.fst := Cfg c
+U : Matrix P (Fin ↑c.fst) K := (L.map ⇑f).submatrix id ⇑Q.c.v
+V : Matrix (Fin ↑c.snd.fst) P K := (R.map ⇑f).submatrix (⇑Q.c.s) id
+x : I → K := X j
+y : J → K := Y j
+x₀ : P → K := donorFirstCoords (C.N.map ⇑f) (⇑col) x
+y₀ : P → K := donorSecondCoords (C.N.map ⇑f) (⇑row) (⇑col) y
+hDet : (M.submatrix ⇑row ⇑col).det ≠ 0
+hL :
+  (g7PathPrefixLeft C.D C.N (⇑col) sel C.zeroTailX j).map ⇑(g7PathEval C.D z hz) =
+    g7PrefixL (C.N.map ⇑(g7PathEval C.D z hz)) (⇑col) sel (fun j i => (g7PathEval C.D z hz) (C.zeroTailX j i)) j
+hR :
+  (g7PathPrefixRight C.D C.N (⇑row) (⇑col) sel C.zeroTailY j).map ⇑(g7PathEval C.D z hz) =
+    g7PrefixR (C.N.map ⇑(g7PathEval C.D z hz)) (⇑row) (⇑col) sel (fun j i => (g7PathEval C.D z hz) (C.zeroTailY j i)) j
+hLx : L.map ⇑f = g7PrefixL M (⇑col) sel X j
+a : EarlierChosen sel j
+i : P
+⊢ donorSecondCoords M (⇑row) (⇑col) (⇑f ∘ C.zeroTailY ↑a) i = g7PrefixR M (⇑row) (⇑col) sel Y j a i
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    g7PrefixR M (⇑row) (⇑col) sel Y j a
+'RectangularH3.ThirdG9.g7_actual_next_raw_roster' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 4.408, "peakChildKiB": 2432836}

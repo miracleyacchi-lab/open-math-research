@@ -1,0 +1,73 @@
+SmallDeficitFirstRows2258.lean:22:17: error(lean.unknownIdentifier): Unknown constant `Prod.fst_smul`
+SmallDeficitFirstRows2258.lean:22:32: error(lean.unknownIdentifier): Unknown constant `Prod.snd_smul`
+SmallDeficitFirstRows2258.lean:22:4: error: unsolved goals
+case fst
+K : Type u_1
+Y : Type u_2
+U : Type u_3
+I : Type u_4
+inst✝⁶ : Field K
+inst✝⁵ : AddCommGroup Y
+inst✝⁴ : Module K Y
+inst✝³ : AddCommGroup U
+inst✝² : Module K U
+V : I → Type u_5
+inst✝¹ : (i : I) → AddCommGroup (V i)
+inst✝ : (i : I) → Module K (V i)
+F : (i : I) → Y ≃ₗ[K] V i
+H : Y →ₗ[K] ((i : I) → V i) × U
+t : K
+u : (I → Y) × Y
+i : I
+⊢ (F i) ((t • u).1 i) + (H (t • u).2).1 i = (t • (fun i => (F i) (u.1 i) + (H u.2).1 i, (H u.2).2)).1 i
+SmallDeficitFirstRows2258.lean:23:17: error(lean.unknownIdentifier): Unknown constant `Prod.snd_smul`
+SmallDeficitFirstRows2258.lean:23:4: error: unsolved goals
+case snd
+K : Type u_1
+Y : Type u_2
+U : Type u_3
+I : Type u_4
+inst✝⁶ : Field K
+inst✝⁵ : AddCommGroup Y
+inst✝⁴ : Module K Y
+inst✝³ : AddCommGroup U
+inst✝² : Module K U
+V : I → Type u_5
+inst✝¹ : (i : I) → AddCommGroup (V i)
+inst✝ : (i : I) → Module K (V i)
+F : (i : I) → Y ≃ₗ[K] V i
+H : Y →ₗ[K] ((i : I) → V i) × U
+t : K
+u : (I → Y) × Y
+⊢ (H (t • u).2).2 = (t • (fun i => (F i) (u.1 i) + (H u.2).1 i, (H u.2).2)).2
+SmallDeficitFirstRows2258.lean:22:47: error: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_smul, Prod.snd_smul, map_smul, smul_add, RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SmallDeficitFirstRows2258.lean:22:62: error: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_smul, Prod.snd_smul, Pi.smul_apply, smul_add, RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SmallDeficitFirstRows2258.lean:22:72: error: This simp argument is unused:
+  smul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_smul, Prod.snd_smul, Pi.smul_apply, map_smul, RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SmallDeficitFirstRows2258.lean:23:31: error: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.snd_smul, RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.SmallDeficit.first_rows_surjective2258' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.SmallDeficit.first_rows_kernel_pure2258' depends on axioms: [propext, sorryAx, Quot.sound]
+{"exit": 1, "wallSeconds": 2.684, "peakChildKiB": 2345644}

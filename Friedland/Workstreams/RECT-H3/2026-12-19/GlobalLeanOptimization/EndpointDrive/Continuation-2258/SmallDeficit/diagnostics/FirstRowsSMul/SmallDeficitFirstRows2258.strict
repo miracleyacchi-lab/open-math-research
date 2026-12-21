@@ -1,0 +1,32 @@
+SmallDeficitFirstRows2258.lean:22:4: error: unsolved goals
+case fst
+K : Type u_1
+Y : Type u_2
+U : Type u_3
+I : Type u_4
+inst✝⁶ : Field K
+inst✝⁵ : AddCommGroup Y
+inst✝⁴ : Module K Y
+inst✝³ : AddCommGroup U
+inst✝² : Module K U
+V : I → Type u_5
+inst✝¹ : (i : I) → AddCommGroup (V i)
+inst✝ : (i : I) → Module K (V i)
+F : (i : I) → Y ≃ₗ[K] V i
+H : Y →ₗ[K] ((i : I) → V i) × U
+t : K
+u : (I → Y) × Y
+i : I
+⊢ t • (F i) (u.1 i) + (t • H u.2).1 i = t • (F i) (u.1 i) + t • (H u.2).1 i
+SmallDeficitFirstRows2258.lean:24:30: error: Application type mismatch: The argument
+  LinearMap.map_smul H t u.2
+has type
+  H (t • u.2) = t • H u.2
+but is expected to have type
+  (fun i => (F i) ((t • u).1 i) + (H (t • u).2).1 i, (H (t • u).2).2) =
+    (RingHom.id K) t • (fun i => (F i) (u.1 i) + (H u.2).1 i, (H u.2).2)
+in the application
+  congrArg Prod.snd (LinearMap.map_smul H t u.2)
+'RectangularH3.SmallDeficit.first_rows_surjective2258' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.SmallDeficit.first_rows_kernel_pure2258' depends on axioms: [propext, sorryAx, Quot.sound]
+{"exit": 1, "wallSeconds": 2.561, "peakChildKiB": 2346360}
