@@ -1,0 +1,7 @@
+# D8 17:59 continuation
+
+32/57 physical arm containments are frozen and hash-pinned from the preceding checkpoint. No already accepted arm, range consumer, pair, or older alternative is rebuilt. The same A/B/Done three-module batches use the existing single shared guard, 41-second group cap, strict22/independent17, Lean 4.33.1 -j1 -M3350 warningAsError, and the same memory floor. A Done source/object/strict/kernel receipt alone counts toward the exact physical-arm ledger.
+
+The next untouched arm is position32 (original label24). Typed groups are assembled only after each of their exact Done dependencies is sealed. Prepared sources for remaining chunks and D8AllPhysicalArms1624.lean are not accepted proof absent their individual receipts. They maintain the original Fin57 roster; the final statement is `all_physical_arms1624 (m : Fin 57) : ArmValid1624 m`. Independent exact hBig/hSmall and the conditional consumer D8ActualGridConsumer1624 remain distinct. No unconditional GridSpan, formal exclusion, or push is performed merely because an individual arm or chunk passed.
+
+18:19:30 JST start cutoff: exactly 42/57 accepted physical arms (original375–382 and 0–33), ten new. Position42/original34 has generated source only; no Lean entry. Newly accepted [28,36) consumes eight actual receipt terms, so typed coverage is now first36 positions; positions36–41 are individual. The staged [36,44) consumer awaits positions42–43. No timeout, warning, or unaccepted special route is counted as success.
