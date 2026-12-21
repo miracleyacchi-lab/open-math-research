@@ -1,0 +1,60 @@
+import D8W0Weight1312
+import D8W0Tile1312
+import D8FixedTraceEndpoint1248
+
+namespace RectangularH3.LowDeficit.BAND.D8Terminal
+open Matrix RectangularH3.Packet.G29Packed D8WidePair1139
+open scoped Matrix BigOperators
+set_option maxRecDepth 30000
+set_option maxHeartbeats 3000000
+private abbrev base : Nat := 2^48
+private abbrev mark375 : Fin case3aD8Input1104.r := ⟨375,by decide⟩
+private def word0 : Nat := @word@
+private theorem word0_read : archiveFreshWords1248[0]! = word0 := rfl
+private def u0 (i : Fin 57) (j : Fin 8) : Nat :=
+  (word0 >>> (10*(8*i.val+j.val))) % 1024
+private def a0 (i : Fin 57) : Nat := @weight@ * rW0 i
+def window0SavedRow0Slice0_1312 (j : Fin 8) : Nat :=
+  (#[ @res@ ] : Array Nat)[j.val]!
+private def q0t (j : Fin 8) : Nat := (#[ @quot@ ] : Array Nat)[j.val]!
+private def w0 (i : Fin 57) : Nat := pack base (List.ofFn (u0 i))
+
+private theorem u0_actual (i : Fin 57) (j : Fin 8) :
+    (u0 i j : F) = archiveFresh1248 0 i j := by
+  change (u0 i j : F) = ((archiveFreshWords1248[0]! >>> (10*(8*i.val+j.val))) % 1024 : ℕ)
+  rw [word0_read]
+  rfl
+
+private theorem packed_w0 :
+    (∑ i : Fin 57, a0 i * w0 i) = pack base (List.ofFn window0SavedRow0Slice0_1312) +
+      1009 * pack base (List.ofFn q0t) := by decide +kernel
+
+/-- Window zero's first actual retained row, on the eight columns of its
+first fresh slice. The right operand is the original archive word readback,
+and the left operand is the physical row C375 with its physical weight. -/
+theorem w0_physical_row0_slice0_tile1312 (j : Fin 8) :
+    (∑ i : Fin 57, (case3aD8WindowWeight1104 0 0 *
+          case3aD8C1104 pairBasis mark375 0 i) * archiveFresh1248 0 i j) =
+      (window0SavedRow0Slice0_1312 j : F) := by
+  have ha (i : Fin 57) : (a0 i : F) =
+      case3aD8WindowWeight1104 0 0 * case3aD8C1104 pairBasis mark375 0 i := by
+    rw [w0_slice0_weight1312, physical_w0_c375_row0_1312]
+    simp only [a0, Nat.cast_mul, Nat.cast_ofNat]
+  have hb (k : Fin 8) : (∑ i : Fin 57, a0 i * u0 i k) < base := by
+    calc
+      _ ≤ ∑ _i : Fin 57, (1009*1009)*1024 := Finset.sum_le_sum fun i _ =>
+        Nat.mul_le_mul (Nat.mul_le_mul (by decide : @weight@ ≤ 1009) (Nat.le_of_lt (rW0_bound i)))
+          (Nat.le_of_lt (Nat.mod_lt _ (by decide)))
+      _ = 57*((1009*1009)*1024) := by simp
+      _ < base := by decide
+  have hr (k : Fin 8) : window0SavedRow0Slice0_1312 k < 1009 := by
+    fin_cases k <;> decide +kernel
+  have hf (k : Fin 8) : window0SavedRow0Slice0_1312 k + 1009*q0t k < base := by
+    fin_cases k <;> decide +kernel
+  have H := zmod_matmul_of_exact_packed_rows1312 (B:=base) (p:=1009) (by decide)
+    (I:=Unit) (fun _ => a0) u0 (fun _ => window0SavedRow0Slice0_1312) (fun _ => q0t)
+    w0 (fun _ => rfl) (fun _ => hb) (fun _ => hr) (fun _ => hf) (fun _ => packed_w0) () j
+  simpa only [ha,u0_actual] using H
+
+#print axioms w0_physical_row0_slice0_tile1312
+end RectangularH3.LowDeficit.BAND.D8Terminal

@@ -1,0 +1,9 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-1312/Pending/PackedBound/PackedMatPolyBounds1312.lean:37:4: error: `dsimp` made no progress
+/workspace/scratch/2ad3bf610b58/h3-publish-1312/Pending/PackedBound/PackedMatPolyBounds1312.lean:64:2: error: 'change' tactic failed, pattern
+  (∑ a ∈ @Finset.univ (Fin m) (Fin.fintype m), ∑ k, ∑ b, ∑ l, if expo L a b k l = t then A a k * B l b else 0) ≤
+    n * (M * M)
+is not definitionally equal to target
+  (∑ x ∈ @Finset.univ (Fin q) (Fin.fintype q),
+      ∑ x_1, ∑ x_2, ∑ x_3, if ↑x_2 * q * L + ↑x_3 + (↑x * L + (n - 1 - ↑x_1)) = t then A x_2 x_3 * B x_1 x else 0) ≤
+    n * (M * M)
+'RectangularH3.Krylov.spaced_mul_coeff_le1312' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

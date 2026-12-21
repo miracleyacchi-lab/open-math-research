@@ -1,0 +1,9 @@
+PackedMatPolyBounds1312 R2 and the original full-width wrapper were invoked
+in one shell chain: bash run.sh PackedMatPolyBounds1312 && bash run.sh PackedMatPolyBoundedUse1312.
+Both guarded calls ran (wait_ms=20204, then 23295) and the chain exited 0.
+Each runner exits nonzero on failed strict or failed independent check.
+Permitted axioms are audited on the final bound-consuming theorem. The second successful runner overwrote the shared loose
+timing/log names; exact per-process RSS/time for the first is not available.
+The bound source and compiled object are preserved with SHA, and the final
+central-only wrapper records its consumption and axiom audit separately.
+No accepted module was re-run.

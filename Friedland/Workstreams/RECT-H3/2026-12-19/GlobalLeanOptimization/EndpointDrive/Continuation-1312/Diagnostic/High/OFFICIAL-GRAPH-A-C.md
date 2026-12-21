@@ -1,0 +1,15 @@
+# A/C: closure redesign decision (13:12)
+Measured final strict OOM 3,470,856 KiB; exact ordinary two-import header OOM 3,470,540 KiB. No replay of either this turn. Source-DAG normalized union is 5,749 headers (4,973 common, 337 supply-only, 439 root-only). A theorem body edit does not affect this import failure.
+
+## What the official root actually consumes
+OfficialAfterA17FifthD9AndD71104 imports the A17/D9 official iff and the D7 rank transfer. Its only theorem transports the former through all_iff_ends and afterHit_iff valid_case3a_d7_fixed_rank_1031. Earlier chronology uses the same pattern. A new common official_iff_ends entry plus a single cut accumulator could reduce post-import term elaboration, but cannot remove a proof-bearing import just by replacing its combining iff.
+
+ThirdOfficialAfterRestored387Ends defines afterHit P h as P ∧ Cap P ∧ ¬h; Cap depends on P at successor c. Therefore replacing nested scopes by negated union, skipping steps, or commuting cuts is not generally pointwise Scope equality. An exact redesign either retains existing predicates (migrating declarations into genuinely thin modules), or proves equivalent Ends propositions via All ↔ Ends and Valid, including the appropriate reconstruction of projected plateau points. Re-importing old declaration emitters via diagnostics defeats closure shrinkage.
+
+## Actual redundant cut and nonredundant tests
+OfficialAfterA17SecondLowAndHighInteger0941 defines sharedSpineCase3aHighIntegerHit0941 = sharedSpineCase3aHighHit0848 ∧ σ by definitional reduction; inclusion proof is fun h => h.1. OfficialAfterCase3aTwoAndHighInteger0941 applies the narrower Valid to the f=2 scope and separately includes a (13,44,421) live diagnostic. Its older separate arithmetic proof AxisGraph.strict_remainder is not needed on account of the high-integer cut once high Valid is supplied. However the surviving low-integer reduction also uses that theorem, and the high-integer predicate occurs in later retained leaf/Scope proofs. Accordingly absorption alone removes no established heavy mathematical subtree. This is a possible proof-graph compression, not a new official exclusion.
+
+Contrasting exact arithmetic: the D7 and D9 representative endpoints have E−L=7 and 9, below the high threshold 10. The seven CENTERED widths have 2E>3b. A17 fifth (17,55,73) also has 2E>3b. Dropping these old geometry closures is not justified by high Valid. SIX_ONE is an independent proven cut. The 166.5 MB chronology-dominating edge and major Centered/SIX_ONE dependency groups therefore cannot be treated as unused.
+
+## Safest C candidates and disposition
+The A17 diagnostic-only edge and four old affine shim imports remain the two source-level candidates documented in 1248 IMPORT-TRIAGE.md. Their joint maximum demonstrated reduction is three nodes / 3,108,768 .olean bytes, not a measured RSS saving. Historical 387 edge on supplier side saves zero because the official side retains it. No more substantial safe edge removal was established. Per stop rule, did not rerun small speculative variants, modify frozen originals, or add general wrappers. B module experiment is independent.
