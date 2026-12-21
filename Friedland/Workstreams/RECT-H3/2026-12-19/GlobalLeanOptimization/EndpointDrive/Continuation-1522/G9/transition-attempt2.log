@@ -1,0 +1,23 @@
+ThirdG7ActualTransition1522.lean:8:86: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Semiring K
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7ActualTransition1522.lean:26:6: error(lean.unknownIdentifier): Unknown identifier `option_centre_range`
+ThirdG7ActualTransition1522.lean:25:65: error: unsolved goals
+K : Type u_1
+W : Type u_2
+J : Type u_3
+inst✝⁴ : Field K
+inst✝³ : AddCommGroup W
+inst✝² : Module K W
+inst✝¹ : Module.Finite K W
+f : J → W
+x : W
+inst✝ : Decidable (x ∈ Submodule.span K (Set.range f))
+⊢ finrank K ↥(Submodule.span K (Set.range fun a => a.elim x f)) =
+    finrank K ↥(Submodule.span K (Set.range f)) + if x ∈ Submodule.span K (Set.range f) then 0 else 1
+'RectangularH3.ThirdG9.donor_selected_centre_transition' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.734, "peakChildKiB": 2406000}

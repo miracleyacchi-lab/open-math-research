@@ -1,0 +1,12 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualAllSpareCore1522.lean:82:6: error: Type mismatch: After simplification, term
+  hg j
+ has type
+  @Eq W (g (vec n j)) (scale • (F (owner n j)) (vec n j))
+but is expected to have type
+  @Eq W ((Sum.elim G (fun x => g) (Sum.inr ())) (vec (↑(Fin.last n)) j))
+    (scale • (F (owner (↑(Fin.last n)) j)) (vec (↑(Fin.last n)) j))
+'RectangularH3.LowDeficit.higher_actual_all_spare_core1522' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.831, "peakChildKiB": 2766764}

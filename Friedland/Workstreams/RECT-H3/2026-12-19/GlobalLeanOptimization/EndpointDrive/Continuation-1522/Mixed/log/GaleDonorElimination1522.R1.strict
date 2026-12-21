@@ -1,0 +1,52 @@
+GaleDonorElimination1522.lean:53:6: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.319 ?m.316 = Finset.sum.{?u.322, ?u.321} ?m.319 ?m.317
+with the goal
+  ∑ x, (∑ x_1, ↑(L d (Sum.inr x)) * (H (Sum.inl d) (η d q) x_1 * H (Sum.inr x) (π d x_1) t)) * z (Sum.inr x, t) =
+    Finset.sum.{u_4, 0} Finset.univ fun y =>
+      ∑ x, H (Sum.inl d) (η d q) t * (↑(L d (Sum.inr x)) * (H (Sum.inr x) (π d t) y * z (Sum.inr x, y)))
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.319, ?m.316 x = ?m.317 x) → Finset.sum ?m.319 ?m.316 = Finset.sum ?m.319 ?m.317
+
+case e_a
+D : Type u_1
+T : Type u_2
+E : Type u_3
+G : Type u_4
+Q : Type u_5
+inst✝⁵ : Fintype D
+inst✝⁴ : Fintype T
+inst✝³ : Fintype E
+inst✝² : Fintype G
+inst✝¹ : DecidableEq D
+inst✝ : DecidableEq G
+L : D → D ⊕ T → ℤ
+H : D ⊕ T → Matrix E G GaleF1422
+π : D → G → E
+η : D → Q → E
+hL : ∀ (d e : D), L d (Sum.inl e) = if e = d then 1 else 0
+hπ : ∀ (d : D) (g k : G), H (Sum.inl d) (π d g) k = if k = g then 1 else 0
+hRed : Function.Injective (donorReduced1522 L H π η).mulVec
+u v : (D ⊕ T) × G → GaleF1422
+hu : galeReduced1422 L H *ᵥ u = galeReduced1422 L H *ᵥ v
+z : (D ⊕ T) × G → GaleF1422 := u - v
+hz : galeReduced1422 L H *ᵥ z = 0
+ord : D → E → GaleF1422 := fun d e => ∑ t, ↑(L d (Sum.inr t)) * ∑ k, H (Sum.inr t) e k * z (Sum.inr t, k)
+he : ∀ (d : D) (e : E), ∑ g, H (Sum.inl d) e g * z (Sum.inl d, g) + ord d e = 0
+hd : ∀ (d : D) (g : G), z (Sum.inl d, g) = -ord d (π d g)
+w : T × G → GaleF1422 :=
+  fun x =>
+    match x with
+    | (t, k) => z (Sum.inr t, k)
+d : D
+q : Q
+t : G
+a✝ : t ∈ Finset.univ
+⊢ ∑ x, (∑ x_1, ↑(L d (Sum.inr x)) * (H (Sum.inl d) (η d q) x_1 * H (Sum.inr x) (π d x_1) t)) * z (Sum.inr x, t) =
+    ∑ y, ∑ x, H (Sum.inl d) (η d q) t * (↑(L d (Sum.inr x)) * (H (Sum.inr x) (π d t) y * z (Sum.inr x, y)))
+GaleDonorElimination1522.lean:64:27: error(lean.unknownIdentifier): Unknown identifier `eq_of_neg_add_eq_zero_left`
+'RectangularH3.Gale.galeReduced_inj_of_donorReduced1522' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.132, "peakChildKiB": 2346472}

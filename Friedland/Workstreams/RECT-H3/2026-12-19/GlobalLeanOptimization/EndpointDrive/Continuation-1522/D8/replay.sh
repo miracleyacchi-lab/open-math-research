@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+B=${1:?workspace}; S=$(dirname "$(realpath "$0")"); shift
+# Fast exit for an already frozen one-module request (no lock spent on it).
+if [[ $# -eq 1 && -s "$S/log/$1.accepted" ]]; then
+  (cd "$S"; sha256sum -c --quiet "log/$1.accepted")
+  exit
+fi
+# Only the small bounded follow-on groups. Each retains individual strict/K
+# caps, while the whole lock section remains capped at 41 seconds.
+if [[ $# -eq 1 && -f "$S/BATCH-SMALL-CHAIN" ]]; then
+  case "$1" in
+    D8CoordFrame1522) set -- "$1" D8CoordLabels1522 D8CoordFormula0to81522 ;;
+    D8CoordBlock8to161522) set -- "$1" D8CoordBlock16to241522 ;;
+    D8CoordBlock24to321522) set -- "$1" D8CoordBlock32to401522 ;;
+    D8CoordBlock40to481522) set -- "$1" D8CoordBlock48to571522 ;;
+    D8CoordNormAll1522) set -- "$1" D8CoordKernel1522 ;;
+  esac
+fi
+export PATH="$B/h3-recovery-tools/lean-4.33.1-linux/bin:$PATH"
+export LEAN_PATH="/tmp/h3-case3a-odd-0959/obj:/tmp/h3-case3a-two-0941/obj:$B/h3-third-legacy-exact/obj:/tmp/h3-case3a-divisible-0925/obj:/workspace/scratch/2ad3bf610b58/h3-publish-1312/Diagnostic/PackedBound/obj:/workspace/scratch/2ad3bf610b58/h3-publish-1248/Diagnostic/D8FixedTrace/obj:/tmp/h3-d8-1104/scope-obj:$S/obj:$B/h3-publish-1522/Arms/obj:$B/h3-publish-1445/CoordinateCandidate/obj:$B/h3-band-1200/accepted/NormalizedReadback:$B/h3-publish-1422/D8ArmNorm/obj:$B/h3-publish-1422/D8Relation/obj:$B/h3-publish-1422/D8Factor/obj:/tmp/h3-d8-local-1159/obj:/tmp/h3-d8-actual-1139/obj:/tmp/h3-d8-terminal-1116/obj:/tmp/h3-d8-1104/obj:$B/h3-fivecore-poles/obj:$B/h3-g29-rehydrate/obj:$B/h3-band-rehydrate/obj"
+export B S
+cd "$B/h3-restored-v4"
+lake env flock -E 75 -w 135 "$B/h3-recovery-tools/lean.lock" timeout 41 bash -c '
+  set -euo pipefail
+  cd "$S"
+  if [[ -f "$S/CHECKPOINT-CUTOFF" ]] && [[ "$(date +%s)" -ge "$(cat "$S/CHECKPOINT-CUTOFF")" ]]; then exit 4; fi
+  for n in "$@"; do
+    if [[ -s log/$n.accepted ]]; then sha256sum -c --quiet "log/$n.accepted"; continue; fi
+    awk "/^MemAvailable:/ {print \$2; exit}" /proc/meminfo > "log/$n.mem"
+    test "$(cat "log/$n.mem")" -ge 4450000
+    timeout 22 python3 "$B/h3-g9-third-exact/run-process-metrics.py" lean -j1 -M3350 -DwarningAsError=true -o "obj/$n.olean" "$n.lean" > "log/$n.strict" 2>&1
+    if grep -E "sorryAx|Lean.ofReduceBool|native_decide|exit.: [1-9]" "log/$n.strict"; then exit 1; fi
+    timeout 17 python3 "$B/h3-g9-third-exact/run-process-metrics.py" leanchecker -v "$n" > "log/$n.kernel" 2>&1
+    if grep -E "sorryAx|Lean.ofReduceBool|native_decide|exit.: [1-9]" "log/$n.kernel"; then exit 1; fi
+    sha256sum "$n.lean" "obj/$n.olean" "log/$n.strict" "log/$n.kernel" > "log/$n.accepted"
+    cat "log/$n.strict" "log/$n.kernel"
+  done
+' _ "$@"

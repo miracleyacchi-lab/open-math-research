@@ -1,0 +1,32 @@
+BandMixedFolded1522.lean:62:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, ?f x
+in the target expression
+  let t := Fin.castLE ⋯ b;
+  ∑ i, ↑(leftRow i) * donorReduced1522 L H pi eta i (t, k) = if t = 0 ∧ k = 0 then 1 else 0
+
+b : Fin 2
+k : Gt
+t : Ot := Fin.castLE ⋯ b
+hh :
+  (∀ (k : Fin 10), ∑ i, aNat t i * Hnat (Sum.inr t) (coordinate i) k < β) →
+    (∀ (k : Fin 10), target t k < 1009) →
+      (∀ (k : Fin 10), target t k + 1009 * quotient t k < β) →
+        ∑ i, aNat t i * pack β (List.ofFn (Hnat (Sum.inr t) (coordinate i))) =
+            pack β (List.ofFn (target t)) + 1009 * pack β (List.ofFn (quotient t)) →
+          ∀ (k : Fin 10), ∑ i, ↑(aNat t i) * ↑(Hnat (Sum.inr t) (coordinate i) k) = ↑(target t k)
+hb : ∀ (j : Gt), ∑ i, aNat t i * Hnat (Sum.inr t) (coordinate i) j < β
+htarget : ∀ (j : Gt), target t j < 1009
+hcarry : ∀ (j : Gt), target t j + 1009 * quotient t j < β
+hp : ∑ x, ∑ y, ↑(aNat t (x, y)) * H (Sum.inr t) (coordinate (x, y)) k = ↑(target t k)
+⊢ let t := Fin.castLE ⋯ b;
+  ∑ i, ↑(leftRow i) * donorReduced1522 L H pi eta i (t, k) = if t = 0 ∧ k = 0 then 1 else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    donorReduced1522 L H pi eta i
+'RectangularH3.BandCoordinate.Mixed1522.band_first_left_inverse_two_marks1522' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.813, "peakChildKiB": 3226652}

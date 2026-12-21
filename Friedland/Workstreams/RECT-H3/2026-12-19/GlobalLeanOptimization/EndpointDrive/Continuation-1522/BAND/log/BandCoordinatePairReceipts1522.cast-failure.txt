@@ -1,0 +1,12 @@
+BandCoordinatePairReceipts1522.lean:14:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1009
+in the target expression
+  ↑1009 - ↑n = -↑n
+
+n : ℕ
+hn : n < 1009
+⊢ ↑1009 - ↑n = -↑n
+'RectangularH3.BandCoordinate1458.freeTyped1522' depends on axioms: [propext, Quot.sound]
+'RectangularH3.BandCoordinate1458.resPivot1522' depends on axioms: [propext, Quot.sound]
+'RectangularH3.BandCoordinate1458.resFree1522' depends on axioms: [propext, sorryAx, Quot.sound]
+{"exit": 1, "wallSeconds": 1.844, "peakChildKiB": 2335828}

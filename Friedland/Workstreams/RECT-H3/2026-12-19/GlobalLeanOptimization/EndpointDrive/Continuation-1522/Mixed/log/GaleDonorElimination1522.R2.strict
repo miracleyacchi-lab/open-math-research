@@ -1,0 +1,78 @@
+GaleDonorElimination1522.lean:64:5: error: unknown tactic
+GaleDonorElimination1522.lean:59:56: error: unsolved goals
+D : Type u_1
+T : Type u_2
+E : Type u_3
+G : Type u_4
+Q : Type u_5
+inst✝⁵ : Fintype D
+inst✝⁴ : Fintype T
+inst✝³ : Fintype E
+inst✝² : Fintype G
+inst✝¹ : DecidableEq D
+inst✝ : DecidableEq G
+L : D → D ⊕ T → ℤ
+H : D ⊕ T → Matrix E G GaleF1422
+π : D → G → E
+η : D → Q → E
+hL : ∀ (d e : D), L d (Sum.inl e) = if e = d then 1 else 0
+hπ : ∀ (d : D) (g k : G), H (Sum.inl d) (π d g) k = if k = g then 1 else 0
+hRed : Function.Injective (donorReduced1522 L H π η).mulVec
+u v : (D ⊕ T) × G → GaleF1422
+hu : galeReduced1422 L H *ᵥ u = galeReduced1422 L H *ᵥ v
+z : (D ⊕ T) × G → GaleF1422 := u - v
+hz : galeReduced1422 L H *ᵥ z = 0
+ord : D → E → GaleF1422 := fun d e => ∑ t, ↑(L d (Sum.inr t)) * ∑ k, H (Sum.inr t) e k * z (Sum.inr t, k)
+he : ∀ (d : D) (e : E), ∑ g, H (Sum.inl d) e g * z (Sum.inl d, g) + ord d e = 0
+hd : ∀ (d : D) (g : G), z (Sum.inl d, g) = -ord d (π d g)
+w : T × G → GaleF1422 :=
+  fun x =>
+    match x with
+    | (t, k) => z (Sum.inr t, k)
+hw :
+  ∀ (d : D) (q : Q),
+    (donorReduced1522 L H π η *ᵥ w) (d, q) = ord d (η d q) - ∑ g, H (Sum.inl d) (η d q) g * ord d (π d g)
+d : D
+q : Q
+hh : -∑ x, H (Sum.inl d) (η d q) x * ord d (π d x) + ord d (η d q) = 0
+⊢ ord d (η d q) - ∑ g, H (Sum.inl d) (η d q) g * ord d (π d g) = 0 (d, q)
+GaleDonorElimination1522.lean:24:55: error: unsolved goals
+D : Type u_1
+T : Type u_2
+E : Type u_3
+G : Type u_4
+Q : Type u_5
+inst✝⁵ : Fintype D
+inst✝⁴ : Fintype T
+inst✝³ : Fintype E
+inst✝² : Fintype G
+inst✝¹ : DecidableEq D
+inst✝ : DecidableEq G
+L : D → D ⊕ T → ℤ
+H : D ⊕ T → Matrix E G GaleF1422
+π : D → G → E
+η : D → Q → E
+hL : ∀ (d e : D), L d (Sum.inl e) = if e = d then 1 else 0
+hπ : ∀ (d : D) (g k : G), H (Sum.inl d) (π d g) k = if k = g then 1 else 0
+hRed : Function.Injective (donorReduced1522 L H π η).mulVec
+u v : (D ⊕ T) × G → GaleF1422
+hu : galeReduced1422 L H *ᵥ u = galeReduced1422 L H *ᵥ v
+z : (D ⊕ T) × G → GaleF1422 := u - v
+hz : galeReduced1422 L H *ᵥ z = 0
+ord : D → E → GaleF1422 := fun d e => ∑ t, ↑(L d (Sum.inr t)) * ∑ k, H (Sum.inr t) e k * z (Sum.inr t, k)
+he : ∀ (d : D) (e : E), ∑ g, H (Sum.inl d) e g * z (Sum.inl d, g) + ord d e = 0
+hd : ∀ (d : D) (g : G), z (Sum.inl d, g) = -ord d (π d g)
+w : T × G → GaleF1422 :=
+  fun x =>
+    match x with
+    | (t, k) => z (Sum.inr t, k)
+hw :
+  ∀ (d : D) (q : Q),
+    (donorReduced1522 L H π η *ᵥ w) (d, q) = ord d (η d q) - ∑ g, H (Sum.inl d) (η d q) g * ord d (π d g)
+hw0 : donorReduced1522 L H π η *ᵥ w = 0
+⊢ u = v
+'RectangularH3.Gale.galeReduced_inj_of_donorReduced1522' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.915, "peakChildKiB": 2344832}

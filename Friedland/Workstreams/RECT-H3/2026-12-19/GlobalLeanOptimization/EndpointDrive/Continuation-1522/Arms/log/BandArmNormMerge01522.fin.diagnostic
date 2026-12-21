@@ -1,0 +1,23 @@
+BandArmNormMerge01522.lean:15:48: error: Tactic `rfl` failed: The left-hand side
+  ↑(T0.row q)
+is not definitionally equal to the right-hand side
+  ↑i
+
+i : Fin 24
+k : Fin 34
+h0 : ↑i < 6
+q : Fin 6 := ⋯
+⊢ ↑(T0.row q) = ↑i
+BandArmNormMerge01522.lean:37:48: error: Tactic `rfl` failed: The left-hand side
+  ↑(T0.row q)
+is not definitionally equal to the right-hand side
+  ↑i
+
+i : Fin 24
+k : Fin 34
+h0 : ↑i < 6
+q : Fin 6 := ⋯
+⊢ ↑(T0.row q) = ↑i
+'RectangularH3.BandCoordinate1522.M0Norm.exact_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.BandCoordinate1522.M0Norm.norm_all' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 1.767, "peakChildKiB": 2339816}

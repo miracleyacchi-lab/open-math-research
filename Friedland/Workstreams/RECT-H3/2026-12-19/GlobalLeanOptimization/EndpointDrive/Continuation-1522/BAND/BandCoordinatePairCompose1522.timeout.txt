@@ -1,0 +1,24 @@
+import BandCoordinatePairReceipts1522
+import BandCoordinateNormPacked1458
+import BandNormalizedKernelBridge1200
+namespace RectangularH3.BandCoordinate1458
+open Matrix
+local instance : Fact (Nat.Prime 1009) := ⟨by decide +kernel⟩
+theorem normTyped1522 (i : Fin 17) (j : Fin 17 ⊕ Fin 34) :
+    (L1522 * (physical : Matrix (Fin 17) (Fin 51) (ZMod 1009))) i (columnEquiv j) =
+      j.elim (fun q => (1 : Matrix (Fin 17) (Fin 17) (ZMod 1009)) i q)
+        (fun f => -reducedN (columnEquiv (.inl i)) f) := by
+  have hn : (L1522 * (physical : Matrix (Fin 17) (Fin 51) (ZMod 1009))) i (columnEquiv j) =
+      (rhs i (columnEquiv j) : ZMod 1009) := normalization_packed1458 i (columnEquiv j)
+  calc
+    _ = (rhs i (columnEquiv j) : ZMod 1009) := hn
+    _ = _ := by cases j with
+      | inl q => exact resPivot1522 i q
+      | inr f => exact resFree1522 i f
+theorem reduced_pair_kernel1522 (v : Fin 51 → ZMod 1009)
+    (hv : Matrix.mulVec (physical : Matrix (Fin 17) (Fin 51) (ZMod 1009)) v = 0) :
+    reducedN.mulVec (fun f => v (columnEquiv (.inr f))) = v :=
+  RectangularH3.LowDeficit.BAND.kernel_reconstruct_of_normalized_table1200
+    physical reducedN L1522 columnEquiv freeTyped1522 normTyped1522 v hv
+#print axioms reduced_pair_kernel1522
+end RectangularH3.BandCoordinate1458

@@ -1,0 +1,57 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualSpareLabels1522.lean:43:13: error: unsolved goals
+case succ.refine_2.last
+I : Type u_1
+n : ℕ
+e : I ⊕ Fin n ≃ actualSpareRows I n
+hl : ∀ (i : I), e (Sum.inl i) = actualSpareKeep n i
+hr : ∀ (i : Fin n), e (Sum.inr i) = actualSpareLabel n i
+step : I ⊕ Fin (n + 1) ≃ (I ⊕ Fin n) ⊕ Unit :=
+  {
+    toFun :=
+      Sum.elim (fun i => Sum.inl (Sum.inl i)) fun i => Fin.lastCases (Sum.inr ()) (fun j => Sum.inl (Sum.inr j)) i,
+    invFun := Sum.elim (Sum.elim Sum.inl (Sum.inr ∘ Fin.castSucc)) fun x => Sum.inr (Fin.last n), left_inv := ⋯,
+    right_inv := ⋯ }
+⊢ ({
+            toFun :=
+              Sum.elim (fun i => Sum.inl (Sum.inl i)) fun i =>
+                Fin.lastCases (Sum.inr ()) (fun j => Sum.inl (Sum.inr j)) i,
+            invFun := Sum.elim (Sum.elim Sum.inl (Sum.inr ∘ Fin.castSucc)) fun x => Sum.inr (Fin.last n), left_inv := ⋯,
+            right_inv := ⋯ }.trans
+        (e.sumCongr (Equiv.refl Unit)))
+      (Sum.inr (Fin.last n)) =
+    Sum.inr ()
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualSpareLabels1522.lean:44:15: error: unsolved goals
+case succ.refine_2.cast
+I : Type u_1
+n : ℕ
+e : I ⊕ Fin n ≃ actualSpareRows I n
+hl : ∀ (i : I), e (Sum.inl i) = actualSpareKeep n i
+hr : ∀ (i : Fin n), e (Sum.inr i) = actualSpareLabel n i
+step : I ⊕ Fin (n + 1) ≃ (I ⊕ Fin n) ⊕ Unit :=
+  {
+    toFun :=
+      Sum.elim (fun i => Sum.inl (Sum.inl i)) fun i => Fin.lastCases (Sum.inr ()) (fun j => Sum.inl (Sum.inr j)) i,
+    invFun := Sum.elim (Sum.elim Sum.inl (Sum.inr ∘ Fin.castSucc)) fun x => Sum.inr (Fin.last n), left_inv := ⋯,
+    right_inv := ⋯ }
+j : Fin n
+⊢ ({
+            toFun :=
+              Sum.elim (fun i => Sum.inl (Sum.inl i)) fun i =>
+                Fin.lastCases (Sum.inr ()) (fun j => Sum.inl (Sum.inr j)) i,
+            invFun := Sum.elim (Sum.elim Sum.inl (Sum.inr ∘ Fin.castSucc)) fun x => Sum.inr (Fin.last n), left_inv := ⋯,
+            right_inv := ⋯ }.trans
+        (e.sumCongr (Equiv.refl Unit)))
+      (Sum.inr j.castSucc) =
+    Sum.inl (actualSpareLabel n j)
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualSpareLabels1522.lean:44:29: error: This simp argument is unused:
+  hr j
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.LowDeficit.higher_actual_spare_labels1522' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.553, "peakChildKiB": 2757104}

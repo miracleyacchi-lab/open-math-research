@@ -1,0 +1,151 @@
+ThirdG7ActualTransition1522.lean:25:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (x ∈ Submodule.span K (Set.range f))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7ActualTransition1522.lean:28:2: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+K : Type u_1
+W : Type u_2
+J : Type u_3
+inst✝³ : Field K
+inst✝² : AddCommGroup W
+inst✝¹ : Module K W
+inst✝ : Module.Finite K W
+f : J → W
+x : W
+⊢ finrank K ↥(Submodule.span K (insert x (Set.range f))) = finrank K ↥(Submodule.span K (Set.range f)) + sorry
+ThirdG7ActualTransition1522.lean:68:2: error: unsolved goals
+case pos
+K : Type u_1
+I : Type u_2
+J : Type u_3
+P : Type u_4
+A : Type u_5
+B : Type u_6
+inst✝⁴ : Field K
+inst✝³ : Fintype I
+inst✝² : Fintype J
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+M : Matrix I J K
+r : P → I
+c : P → J
+hr : M.rank = Fintype.card P
+U : A → I → K
+V : B → J → K
+x : I → K
+y : J → K
+u : A → P → K := fun a => donorFirstCoords M c (U a)
+v : B → Dual K (P → K) := fun b => donorDualCoords (donorSecondCoords M r c (V b))
+x' : P → K := donorFirstCoords M c x
+y' : Dual K (P → K) := donorDualCoords (donorSecondCoords M r c y)
+hp : ¬(M.submatrix r c).det = 0
+hprev : ∀ (a : A) (b : B), U a ⬝ᵥ M *ᵥ V b = 0
+hx : ∀ (b : B), x ⬝ᵥ M *ᵥ V b = 0
+hy : ∀ (a : A), U a ⬝ᵥ M *ᵥ y = 0
+hxy : x ⬝ᵥ M *ᵥ y = 0
+h✝ : x' ∈ Submodule.span K (Set.range u)
+⊢ donorFirstCoords M c x ∈ Submodule.span K (Set.range fun a => donorFirstCoords M c (U a))
+
+case neg
+K : Type u_1
+I : Type u_2
+J : Type u_3
+P : Type u_4
+A : Type u_5
+B : Type u_6
+inst✝⁴ : Field K
+inst✝³ : Fintype I
+inst✝² : Fintype J
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+M : Matrix I J K
+r : P → I
+c : P → J
+hr : M.rank = Fintype.card P
+U : A → I → K
+V : B → J → K
+x : I → K
+y : J → K
+u : A → P → K := fun a => donorFirstCoords M c (U a)
+v : B → Dual K (P → K) := fun b => donorDualCoords (donorSecondCoords M r c (V b))
+x' : P → K := donorFirstCoords M c x
+y' : Dual K (P → K) := donorDualCoords (donorSecondCoords M r c y)
+hp : ¬(M.submatrix r c).det = 0
+hprev : ∀ (a : A) (b : B), U a ⬝ᵥ M *ᵥ V b = 0
+hx : ∀ (b : B), x ⬝ᵥ M *ᵥ V b = 0
+hy : ∀ (a : A), U a ⬝ᵥ M *ᵥ y = 0
+hxy : x ⬝ᵥ M *ᵥ y = 0
+h✝ : x' ∉ Submodule.span K (Set.range u)
+⊢ donorFirstCoords M c x ∉ Submodule.span K (Set.range fun a => donorFirstCoords M c (U a))
+ThirdG7ActualTransition1522.lean:70:2: error: unsolved goals
+case pos
+K : Type u_1
+I : Type u_2
+J : Type u_3
+P : Type u_4
+A : Type u_5
+B : Type u_6
+inst✝⁴ : Field K
+inst✝³ : Fintype I
+inst✝² : Fintype J
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+M : Matrix I J K
+r : P → I
+c : P → J
+hr : M.rank = Fintype.card P
+U : A → I → K
+V : B → J → K
+x : I → K
+y : J → K
+u : A → P → K := fun a => donorFirstCoords M c (U a)
+v : B → Dual K (P → K) := fun b => donorDualCoords (donorSecondCoords M r c (V b))
+x' : P → K := donorFirstCoords M c x
+y' : Dual K (P → K) := donorDualCoords (donorSecondCoords M r c y)
+hp : ¬(M.submatrix r c).det = 0
+hprev : ∀ (a : A) (b : B), U a ⬝ᵥ M *ᵥ V b = 0
+hx : ∀ (b : B), x ⬝ᵥ M *ᵥ V b = 0
+hy : ∀ (a : A), U a ⬝ᵥ M *ᵥ y = 0
+hxy : x ⬝ᵥ M *ᵥ y = 0
+h✝ : y' ∈ Submodule.span K (Set.range v)
+⊢ donorDualCoords (donorSecondCoords M r c y) ∈
+    Submodule.span K (Set.range fun b => donorDualCoords (donorSecondCoords M r c (V b)))
+
+case neg
+K : Type u_1
+I : Type u_2
+J : Type u_3
+P : Type u_4
+A : Type u_5
+B : Type u_6
+inst✝⁴ : Field K
+inst✝³ : Fintype I
+inst✝² : Fintype J
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+M : Matrix I J K
+r : P → I
+c : P → J
+hr : M.rank = Fintype.card P
+U : A → I → K
+V : B → J → K
+x : I → K
+y : J → K
+u : A → P → K := fun a => donorFirstCoords M c (U a)
+v : B → Dual K (P → K) := fun b => donorDualCoords (donorSecondCoords M r c (V b))
+x' : P → K := donorFirstCoords M c x
+y' : Dual K (P → K) := donorDualCoords (donorSecondCoords M r c y)
+hp : ¬(M.submatrix r c).det = 0
+hprev : ∀ (a : A) (b : B), U a ⬝ᵥ M *ᵥ V b = 0
+hx : ∀ (b : B), x ⬝ᵥ M *ᵥ V b = 0
+hy : ∀ (a : A), U a ⬝ᵥ M *ᵥ y = 0
+hxy : x ⬝ᵥ M *ᵥ y = 0
+h✝ : y' ∉ Submodule.span K (Set.range v)
+⊢ donorDualCoords (donorSecondCoords M r c y) ∉
+    Submodule.span K (Set.range fun b => donorDualCoords (donorSecondCoords M r c (V b)))
+'RectangularH3.ThirdG9.donor_selected_centre_transition' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 4.208, "peakChildKiB": 2403276}

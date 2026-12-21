@@ -1,0 +1,14 @@
+BandArmNormPremises01522.lean:24:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1009
+in the target expression
+  ↑1009 - ↑n = -↑n
+
+n : ℕ
+hn : n ≤ 1009
+⊢ ↑1009 - ↑n = -↑n
+'RectangularH3.BandCoordinate1522.M0Norm.typed_free1522' depends on axioms: [propext, Quot.sound]
+'RectangularH3.BandCoordinate1522.M0Norm.typed_normalized1522' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.624, "peakChildKiB": 3120524}

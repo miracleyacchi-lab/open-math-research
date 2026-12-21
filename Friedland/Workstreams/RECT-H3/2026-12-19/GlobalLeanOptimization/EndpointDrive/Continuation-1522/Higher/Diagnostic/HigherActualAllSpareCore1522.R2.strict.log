@@ -1,0 +1,61 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualAllSpareCore1522.lean:70:6: error: Type mismatch: After simplification, term
+  hg j
+ has type
+  g (vec n j) = scale • (F (owner n j)) (vec n j)
+but is expected to have type
+  (Sum.elim G (fun x => g) (if h : n < n then Sum.inl (actualSpareLabel n ⟨n, ⋯⟩) else Sum.inr ())) (vec n j) =
+    scale • (F (owner n j)) (vec n j)
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualAllSpareCore1522.lean:74:6: error: Type mismatch
+  hslots j s
+has type
+  (G (actualSpareLabel n j)) (vec (↑j) s) = scale • (F (owner (↑j) s)) (vec (↑j) s)
+but is expected to have type
+  (Sum.elim G (fun x => g) (if h : ↑j < n then Sum.inl (actualSpareLabel n ⟨↑j, ⋯⟩) else Sum.inr ())) (vec (↑j) s) =
+    scale • (F (owner (↑j) s)) (vec (↑j) s)
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualAllSpareCore1522.lean:69:47: error: This simp argument is unused:
+  lt_irrefl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [actualSpareLabel, Fin.val_last, dif_neg, Sum.elim_inr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualAllSpareCore1522.lean:69:57: error: This simp argument is unused:
+  dif_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [actualSpareLabel, Fin.val_last, lt_irrefl, Sum.elim_inr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualAllSpareCore1522.lean:69:65: error: This simp argument is unused:
+  Sum.elim_inr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [actualSpareLabel, Fin.val_last, lt_irrefl, dif_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualAllSpareCore1522.lean:73:51: error: This simp argument is unused:
+  j.isLt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [actualSpareLabel, Fin.val_castSucc, dif_pos, Sum.elim_inl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualAllSpareCore1522.lean:73:58: error: This simp argument is unused:
+  dif_pos
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [actualSpareLabel, Fin.val_castSucc, j.isLt, Sum.elim_inl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-higher-1522/HigherActualAllSpareCore1522.lean:73:66: error: This simp argument is unused:
+  Sum.elim_inl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [actualSpareLabel, Fin.val_castSucc, j.isLt, dif_pos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.LowDeficit.higher_actual_all_spare_core1522' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.561, "peakChildKiB": 2767564}

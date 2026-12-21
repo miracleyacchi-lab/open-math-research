@@ -1,0 +1,2 @@
+読み取り監査。現行受理1104 scopeの既存 Continuation-1312/Replay/BAND/ScopeAudit/census.log に (13,13,95) live/cap: True True、latest-scope-and-cap.tsv に 13 13 95 135。これは既存計算結果であり除外ではない。
+無条件 GridSpan 13 13 95 135 が得られれば、OfficialCore107のGoalでexpected=135を供給し、Reuse107のValid/afterHit_iffと Backwards107.official_after_a17_fifth_d9_and_d7_1104 を合成する。任意拡張として同じrank plateau c=92..95 への case3a_from_fixed_rank_endpoint が候補。受理済みrootを変えていない。個別cutの将来性は現状のcutではない。

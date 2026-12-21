@@ -1,0 +1,39 @@
+import D8GaleFactored1422
+import BandCoordinateRoster1458
+import BandPilotGaleMod1422
+
+namespace RectangularH3.BandCoordinate.Mixed1522
+open Gale Matrix
+open scoped BigOperators
+noncomputable section
+set_option maxRecDepth 30000
+set_option maxHeartbeats 3000000
+abbrev Dt := Fin 5
+abbrev Ot := Fin 12
+abbrev Et := Fin 34
+abbrev Gt := Fin 10
+abbrev Qt := Fin 24
+private def hTape : Nat := @H@
+private def pTape : Nat := @P@
+private def rTape : Nat := @R@
+def readWord (t w i : Nat) : Nat := (t >>> (w*i)) % 2^w
+def Hnat (t : Dt ⊕ Ot) (e : Et) (k : Gt) : Nat :=
+  readWord hTape 10 (340*(finSumFinEquiv t).val+10*e.val+k.val) % 1009
+abbrev L := RectangularH3.BandPilotGale.lInt
+def H (t : Dt ⊕ Ot) : Matrix Et Gt GaleF1422 := fun e k => Hnat t e k
+def pi (d : Dt) (g : Gt) : Et := Fin.ofNat 34 (readWord pTape 6 (10*d.val+g.val))
+def eta (d : Dt) (q : Qt) : Et := Fin.ofNat 34 (readWord rTape 6 (24*d.val+q.val))
+theorem hL : ∀ d e : Dt, L d (.inl e) = if e = d then 1 else 0 := by decide +kernel
+theorem hPi : ∀ (d : Dt) (g k : Gt), H (.inl d) (pi d g) k = if k = g then 1 else 0 := by decide +kernel
+theorem split_pi_eta : ∀ d : Dt, Function.Bijective (Sum.elim (pi d) (eta d)) := by
+  unfold Function.Bijective Function.Injective Function.Surjective
+  decide +kernel
+
+theorem Hnat_bound (t : Dt ⊕ Ot) (e : Et) (k : Gt) : Hnat t e k ≤ 1008 :=
+  Nat.le_of_lt_succ (Nat.mod_lt _ (by decide))
+
+#print axioms hL
+#print axioms hPi
+#print axioms split_pi_eta
+end
+end RectangularH3.BandCoordinate.Mixed1522

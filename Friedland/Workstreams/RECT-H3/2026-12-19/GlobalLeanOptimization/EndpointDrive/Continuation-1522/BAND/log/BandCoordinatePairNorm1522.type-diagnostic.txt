@@ -1,0 +1,17 @@
+BandCoordinatePairNorm1522.lean:7:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (Matrix (Fin 17) (Fin 17) (ZMod 1009)) (Fin 17 → Fin 51 → ZMod 1009) ?m.18
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BandCoordinatePairNorm1522.lean:9:12: error: Function expected at
+  Matrix.mul_apply
+but this term has type
+  (?m.33 * ?m.34) ?m.35 ?m.36 = ∑ j, ?m.33 ?m.35 j * ?m.34 j ?m.36
+
+Note: Expected a function because this term is being applied to the argument
+  L1522
+BandCoordinatePairNorm1522.lean:12:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (Matrix (Fin 17) (Fin 17) (ZMod 1009)) (Fin 17 → Fin 51 → ZMod 1009) ?m.36
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'RectangularH3.BandCoordinate1458.normTyped1522' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 1.695, "peakChildKiB": 2333740}
