@@ -1,0 +1,31 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1159/HigherT0CoreScalarFibre1159.lean:31:4: error: Tactic `apply` failed: could not unify the conclusion of `@_root_.funext`
+  ?f = ?g
+with the goal
+  (eval fun q => (eval f) (Sum.elim X (fun j => C (s j)) q)) = eval (Sum.elim f s)
+
+Note: The full type of `@_root_.funext` is
+  ∀ {α : Sort ?u.188} {β : α → Sort ?u.187} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+G : Type u_1
+I : Type u_2
+Core : Type u_3
+Scalar : Type u_4
+inst✝² : Fintype G
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+D : G → Matrix I I (MvPolynomial Core ℂ)
+witness : ∀ (g : G), ∃ z, ((D g).map ⇑(eval z)).charpoly.Separable
+P : MvPolynomial (Core ⊕ Scalar) ℂ
+hP : P ≠ 0
+x✝ : Infinite ℂ := Infinite.of_injective (fun n => ↑n) Nat.cast_injective
+v : Core ⊕ Scalar → ℂ
+hv : (eval v) P ≠ 0
+s : Scalar → ℂ := v ∘ Sum.inr
+R : MvPolynomial Core ℂ := (bind₁ (Sum.elim X fun j => C (s j))) P
+f : Core → ℂ
+⊢ (eval fun q => (eval f) (Sum.elim X (fun j => C (s j)) q)) = eval (Sum.elim f s)
+'RectangularH3.LowDeficit.higher_t0_core_scalar_fibre1159' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.031, "peakChildKiB": 2488256}

@@ -1,0 +1,12 @@
+D8TerminalLocalArm0.lean:40:2: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @Eq (ZMod 1009) (∑ x, x436 x * ↑(pairBasisDigit (x, 37) k)) (selectedArm 0 k)
+but is expected to have type
+  @Eq RectangularH3.LowDeficit.BAND.F✝ (∑ k_1, x436 k_1 * ↑(pairBasisDigit (k_1, ⟨↑(readRow 0) - 11, ⋯⟩) k))
+    (selectedArm 0 k)
+'RectangularH3.LowDeficit.BAND.D8Terminal.terminalArm0_local' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 4.105, "peakChildKiB": 3182148}

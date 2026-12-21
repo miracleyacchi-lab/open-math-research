@@ -1,0 +1,58 @@
+SharedSpineSylvesterLight1159.lean:38:41: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+m n : ℕ
+f g : K[X]
+hf : f.natDegree ≤ m
+hg : g.natDegree ≤ n
+pq : ↥K[X]_m × ↥K[X]_n
+hu : (↑pq.1).degree < ↑m
+hv : (↑pq.2).degree < ↑n
+h : f ≠ 0
+⊢ ¬f = 0
+SharedSpineSylvesterLight1159.lean:43:42: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+m n : ℕ
+f g : K[X]
+hf : f.natDegree ≤ m
+hg : g.natDegree ≤ n
+pq : ↥K[X]_m × ↥K[X]_n
+hu : (↑pq.1).degree < ↑m
+hv : (↑pq.2).degree < ↑n
+h : g ≠ 0
+⊢ ¬g = 0
+SharedSpineSylvesterLight1159.lean:54:56: error: declaration uses `sorry`
+SharedSpineSylvesterLight1159.lean:48:16: error: declaration uses `sorry`
+SharedSpineSylvesterLight1159.lean:140:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @LT.lt (WithBot ?m.441) WithBot.instLT ↑?m.442 ↑?m.443
+in the target expression
+  @LT.lt (WithBot ℕ) WithBot.instPreorder.toLT ↑u.natDegree ↑f.natDegree
+
+K : Type u_1
+inst✝ : Field K
+f g : K[X]
+hf : f.Monic
+hg : g ≠ 0
+h : IsCoprime f g
+u : K[X]
+hu : u ∈ K[X]_f.natDegree
+v : K[X]
+hv : v ∈ K[X]_g.natDegree
+hn : (⟨u, hu⟩, ⟨v, hv⟩) ≠ 0
+he : f * v + g * u = 0
+hfu : f ∣ g * u
+hdiv : f ∣ u
+hne : ¬u = 0
+hu' : ↑u.natDegree < ↑f.natDegree
+⊢ False
+'RectangularH3.SharedSpine.lightSylvester_map1159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.SharedSpine.lightSylvester_det_ne_zero_iff1159' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+real	0m3.984s
+user	0m3.486s
+sys	0m0.515s
+strict-exit=1

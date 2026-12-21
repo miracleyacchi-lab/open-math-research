@@ -1,0 +1,29 @@
+ThirdG9G2RightCodim1159.lean:15:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ThirdG9G2RightCodim1159.lean:22:3: error(lean.unknownIdentifier): Unknown identifier `g2_right_radical_quot_equiv`
+ThirdG9G2RightCodim1159.lean:27:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Free K ↥F.flip.range
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG9G2RightCodim1159.lean:26:87: error: unsolved goals
+K : Type u_1
+X : Type u_2
+Y : Type u_3
+inst✝⁵ : Field K
+inst✝⁴ : AddCommGroup X
+inst✝³ : Module K X
+inst✝² : AddCommGroup Y
+inst✝¹ : Module K Y
+F : X →ₗ[K] Y →ₗ[K] K
+inst✝ : Module.Finite K ↥F.flip.range
+⊢ Free K ↥F.flip.range
+ThirdG9G2RightCodim1159.lean:37:14: error(lean.unknownIdentifier): Unknown constant `g2_right_radical_quot_equiv`
+'RectangularH3.ThirdG9.g2_right_radical_quot_finrank_eq_image' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.ThirdG9.g2_right_radical_exact_codim' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 20.246, "peakChildKiB": 2217164}

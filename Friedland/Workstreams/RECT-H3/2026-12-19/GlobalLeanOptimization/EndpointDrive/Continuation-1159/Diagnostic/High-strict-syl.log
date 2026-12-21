@@ -1,0 +1,93 @@
+SharedSpineSylvesterLight1159.lean:38:41: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+m n : ℕ
+f g : K[X]
+hf : f.natDegree ≤ m
+hg : g.natDegree ≤ n
+pq : ↥K[X]_m × ↥K[X]_n
+hu : (↑pq.1).degree < ↑m
+hv : (↑pq.2).degree < ↑n
+h : f ≠ 0
+⊢ ¬f = 0
+SharedSpineSylvesterLight1159.lean:43:42: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+m n : ℕ
+f g : K[X]
+hf : f.natDegree ≤ m
+hg : g.natDegree ≤ n
+pq : ↥K[X]_m × ↥K[X]_n
+hu : (↑pq.1).degree < ↑m
+hv : (↑pq.2).degree < ↑n
+h : g ≠ 0
+⊢ ¬g = 0
+SharedSpineSylvesterLight1159.lean:46:44: error: This simp argument is unused:
+  mul_smul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SharedSpineSylvesterLight1159.lean:54:56: error: declaration uses `sorry`
+SharedSpineSylvesterLight1159.lean:48:16: error: declaration uses `sorry`
+SharedSpineSylvesterLight1159.lean:70:10: error: invalid `▸` notation, expected result type of cast is 
+  A *ᵥ ⇑(b.repr p) = ⇑(c.repr (F p))
+however, the equality 
+  lightSylMatrix f g hf hg
+of type 
+  (LinearMap.toMatrix (degreeLT.basisProd K m n) (degreeLT.basis K (m + n))) (lightSylMap f g hf hg) =
+    lightSylvester1159 f g m n
+does not contain the expected result type on either the left or the right hand side
+SharedSpineSylvesterLight1159.lean:79:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun i => (b.repr p) i
+in the target expression
+  (fun i => (A *ᵥ ⇑(b.repr p)) i) = fun i => (c.repr 0) i
+
+K : Type u_1
+inst✝ : Field K
+m n : ℕ
+f g : K[X]
+hf : f.natDegree ≤ m
+hg : g.natDegree ≤ n
+A : Matrix (Fin (m + n)) (Fin (m + n)) K := lightSylvester1159 f g m n
+b : Basis (Fin (m + n)) K (↥K[X]_m × ↥K[X]_n) := degreeLT.basisProd K m n
+c : Basis (Fin (m + n)) K ↥K[X]_(m + n) := degreeLT.basis K (m + n)
+F : ↥K[X]_m × ↥K[X]_n →ₗ[K] ↥K[X]_(m + n) := lightSylMap f g hf hg
+hm : ∀ (p : ↥K[X]_m × ↥K[X]_n), A *ᵥ ⇑(b.repr p) = ⇑(c.repr (F p))
+hd : (lightSylvester1159 f g m n).det = 0
+x : Fin (m + n) → K
+hn : x ≠ 0
+hx : lightSylvester1159 f g m n *ᵥ x = 0
+p : ↥K[X]_m × ↥K[X]_n := b.equivFun.symm x
+he : (fun i => (b.repr p) i) = x
+⊢ (fun i => (A *ᵥ ⇑(b.repr p)) i) = fun i => (c.repr 0) i
+SharedSpineSylvesterLight1159.lean:114:9: error(lean.invalidField): Invalid field `natDegree_pos_of_not_isUnit_of_dvd_monic`: The environment does not contain `Eq.natDegree_pos_of_not_isUnit_of_dvd_monic`, so it is not possible to project the field `natDegree_pos_of_not_isUnit_of_dvd_monic` from an expression
+  hf
+of type `f.leadingCoeff = 1`
+SharedSpineSylvesterLight1159.lean:115:54: error: Function expected at
+  natDegree_mul' ?m.171
+but this term has type
+  (?m.169 * ?m.170).natDegree = natDegree ?m.169 + natDegree ?m.170
+
+Note: Expected a function because this term is being applied to the argument
+  hu0
+SharedSpineSylvesterLight1159.lean:115:69: error: Application type mismatch: The argument
+  hd0
+has type
+  d ≠ 0
+but is expected to have type
+  leadingCoeff ?m.169 * leadingCoeff ?m.170 ≠ 0
+in the application
+  natDegree_mul' hd0
+SharedSpineSylvesterLight1159.lean:130:19: error: Tactic `rcases` failed: `left✝ : (u, hu) = 0 → False` is not an inductive datatype
+'RectangularH3.SharedSpine.lightSylvester_map1159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.SharedSpine.lightSylvester_det_ne_zero_iff1159' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+real	0m4.309s
+user	0m3.759s
+sys	0m0.575s
+strict-exit=1

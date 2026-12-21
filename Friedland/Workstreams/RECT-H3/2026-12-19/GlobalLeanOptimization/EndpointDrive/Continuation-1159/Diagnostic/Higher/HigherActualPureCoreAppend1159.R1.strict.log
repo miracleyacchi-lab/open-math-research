@@ -1,0 +1,55 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1159/HigherActualPureCoreAppend1159.lean:26:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/scratch/2ad3bf610b58/h3-higher-1159/HigherActualPureCoreAppend1159.lean:45:62: error: unsolved goals
+I : Type u_1
+H : Type u_2
+Y : Type u_3
+W : Type u_4
+inst✝⁶ : Fintype I
+inst✝⁵ : DecidableEq I
+inst✝⁴ : AddCommGroup Y
+inst✝³ : Module ℂ Y
+inst✝² : FiniteDimensional ℂ Y
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℂ W
+F : I → Y →ₗ[ℂ] W
+s l : I
+A : End ℂ Y
+simple : (LinearMap.charpoly A).Separable
+core : Basis H ℂ ↥(higherRowSum F).ker
+pure : ∀ (j : H), ∃ x y, ↑(core j) = thirdPureRow x y
+this : IsAlgClosed ℂ := Backwards107.case3a_complex_alg_closed_minimum_0925
+v : Basis (Fin (finrank ℂ Y)) ℂ Y
+eig : Fin (finrank ℂ Y) → ℂ
+left✝ : Function.Injective eig
+heig : ∀ (j : Fin (finrank ℂ Y)), A (v j) = eig j • v j
+G : I ⊕ Unit → Y →ₗ[ℂ] W := Sum.elim F fun x => F s + F l ∘ₗ A
+Q : (I → Y) →ₗ[ℂ] W := higherRowSum F
+old : Y →ₗ[ℂ] I → Y := LinearMap.single ℂ (fun x => Y) s
+blk : Y →ₗ[ℂ] I → Y := LinearMap.single ℂ (fun x => Y) l
+L : (I → Y) × Y →ₗ[ℂ] W := Q ∘ₗ (LinearMap.fst ℂ (I → Y) Y + (old + blk ∘ₗ A) ∘ₗ LinearMap.snd ℂ (I → Y) Y)
+split : ((I → Y) × Y) ≃ₗ[ℂ] I ⊕ Unit → Y :=
+  { toFun := fun x => Sum.elim x.1 fun x_1 => x.2, map_add' := ⋯, map_smul' := ⋯,
+    invFun := fun w => (w ∘ Sum.inl, w (Sum.inr ())), left_inv := ⋯, right_inv := ⋯ }
+i : I
+y : Y
+⊢ ∑ d, (F d) (if d = i then y else 0) = (F i) y
+/workspace/scratch/2ad3bf610b58/h3-higher-1159/HigherActualPureCoreAppend1159.lean:86:60: error: Application type mismatch: The argument
+  v j
+has type
+  Y
+but is expected to have type
+  ?m.1140 l
+in the application
+  Pi.single l (v j)
+'RectangularH3.LowDeficit.higher_actual_pure_core_append1159' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 4.082, "peakChildKiB": 2770092}

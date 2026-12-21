@@ -1,0 +1,68 @@
+SharedSpineFixedPSpectrumLight1159.lean:20:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (lightSylvester1159 ?f ?g ?m ?n).map ⇑?φ
+in the target expression
+  ((MvPolynomial.eval x).mapMatrix
+        (lightSylvester1159 A.charpoly (derivative A.charpoly) (Fintype.card V) (Fintype.card V - 1))).det =
+    (lightSylvester1159 (A.map ⇑(MvPolynomial.eval x)).charpoly (derivative (A.map ⇑(MvPolynomial.eval x)).charpoly)
+        (Fintype.card V) (Fintype.card V - 1)).det
+
+K : Type u_1
+V : Type u_2
+inst✝³ : Field K
+inst✝² : CharZero K
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+σ : Type u_3
+x : σ → K
+A : Matrix V V (MvPolynomial σ K)
+⊢ ((MvPolynomial.eval x).mapMatrix
+        (lightSylvester1159 A.charpoly (derivative A.charpoly) (Fintype.card V) (Fintype.card V - 1))).det =
+    (lightSylvester1159 (A.map ⇑(MvPolynomial.eval x)).charpoly (derivative (A.map ⇑(MvPolynomial.eval x)).charpoly)
+        (Fintype.card V) (Fintype.card V - 1)).det
+SharedSpineFixedPSpectrumLight1159.lean:30:4: error: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SharedSpineFixedPSpectrumLight1159.lean:31:71: error: Tactic `assumption` failed
+
+K : Type u_1
+V : Type u_2
+inst✝³ : Field K
+inst✝² : CharZero K
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+σ : Type u_3
+x : σ → K
+A : Matrix V V (MvPolynomial σ K)
+M : Matrix V V K := A.map ⇑(MvPolynomial.eval x)
+he : Fintype.card V = 0
+this : IsEmpty V
+⊢ IsEmpty (Fin 0)
+SharedSpineFixedPSpectrumLight1159.lean:31:4: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+SharedSpineFixedPSpectrumLight1159.lean:32:10: error: This simp argument is unused:
+  M
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.charpoly_isEmpty, Matrix.det_isEmpty, Polynomial.separable_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.SharedSpine.fixedP_simultaneous_simple_spectrum_light1159' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+real	0m2.609s
+user	0m1.931s
+sys	0m0.709s
+strict-exit=1
