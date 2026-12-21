@@ -1,0 +1,57 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetActualPropagation.lean:47:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?M *ᵥ ?N *ᵥ ?v
+in the target expression
+  (imageMatrix q * N) *ᵥ w = 0
+
+I : Type u_1
+J : Type u_2
+W : Type u_3
+B : Type u_4
+Q : Type u_5
+A : Type u_6
+inst✝⁷ : Fintype I
+inst✝⁶ : Fintype J
+inst✝⁵ : Fintype W
+inst✝⁴ : Fintype A
+inst✝³ : AddCommGroup B
+inst✝² : Module ℂ B
+inst✝¹ : AddCommGroup Q
+inst✝ : Module ℂ Q
+k : ℕ
+P : B →ₗ[ℂ] Fin k → ℂ
+qn : B →ₗ[ℂ] Q
+Yn : J → B
+Y : I → B
+hn : ∀ (j : J), qn (Yn j) = 0
+hs : Function.Surjective fun w => P ((columnMap Yn) w)
+n m : A → ℕ
+old : (a : A) → Fin (n a) → Fin k → ℂ
+coef : (a : A) → Fin (m a) → I → ℂ
+ho : ∀ (a : A), LinearIndependent ℂ (old a)
+hc : ∀ (a : A), LinearIndependent ℂ (coef a)
+hfit : ∀ (a : A), n a + m a ≤ k
+S : Matrix I (Fin k) ℂ
+hS : Function.Injective S.mulVec
+N : Matrix I W ℂ
+hN : Function.Injective N.mulVec
+hNk : Fintype.card W ≤ k
+hkernel : ∀ (x : I → ℂ), qn ((columnMap Y) x) = 0 → ∃ w, N *ᵥ w = x
+q : I × Fin k → ℂ
+hq :
+  (∀ (a : A), LinearIndependent ℂ (Fin.append (old a) fun j => imageMatrix q *ᵥ coef a j)) ∧
+    Function.Surjective (imageMatrix q).mulVec ∧ Function.Injective (imageMatrix q * N).mulVec
+Y' : I → B
+hF : ∀ (i : I), qn (Y' i) = qn (Y i)
+hP : ∀ (i : I), P (Y' i) = fun l => q (i, l)
+eP : ∀ (x : I → ℂ), P ((columnMap Y') x) = imageMatrix q *ᵥ x
+eF : ∀ (x : I → ℂ), qn ((columnMap Y') x) = qn ((columnMap Y) x)
+x : I → ℂ
+hx : x ∈ (columnMap Y').ker
+hx' : (columnMap Y') x = 0
+w : W → ℂ
+hw : N *ᵥ w = x
+⊢ (imageMatrix q * N) *ᵥ w = 0
+'RectangularH3.G29OneTarget.choose_actual_donor_with_propagation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

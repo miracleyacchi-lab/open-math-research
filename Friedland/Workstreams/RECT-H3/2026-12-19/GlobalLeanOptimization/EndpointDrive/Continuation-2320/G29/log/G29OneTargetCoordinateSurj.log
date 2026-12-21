@@ -1,0 +1,25 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetCoordinateSurj.lean:7:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.propDecidable', which is 'noncomputable'
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetCoordinateSurj.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.100, ?m.101 x
+in the target expression
+  ∑ x, (if x.1 = c then U x.1 x.2 r else 0) * w x.1 x.2 = y (r, c)
+
+V : Type u_1
+inst✝ : Fintype V
+k : ℕ
+U : V → Fin k → Fin k → ℂ
+hind : ∀ (v : V), LinearIndependent ℂ (U v)
+y : Fin k × V → ℂ
+w : V → Fin k → ℂ
+hw : ∀ (v : V), (of fun r j => U v j r) *ᵥ w v = fun r => y (r, v)
+r : Fin k
+c : V
+⊢ ∑ x, (if x.1 = c then U x.1 x.2 r else 0) * w x.1 x.2 = y (r, c)
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetCoordinateSurj.lean:30:40: error: This simp argument is unused:
+  Finset.sum_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mulVec, dotProduct, placedProducts, Matrix.of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.G29OneTarget.placed_products_surj' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+Source/PencilOddOneSlice2320.lean:152:51: error: Application type mismatch: The argument
+  hOt ?m.2283
+has type
+  O ?m.2283 ∈ S
+but is expected to have type
+  (O fun x =>
+      match x with
+      | (i, j) => T (i, j, Cc none)) ∈
+    S
+in the application
+  Submodule.add_mem S (Submodule.sum_mem S fun g x => ?m.2281) (hOt ?m.2283)
+Source/PencilOddOneSlice2320.lean:99:60: error: This simp argument is unused:
+  eval_rename
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [O, he, box, hzO, zw, mo', mo, Boundary.sliceMatrix, e, y, hh, F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Source/PencilOddOneSlice2320.lean:105:60: error: This simp argument is unused:
+  eval_rename
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [O, he, box, hzO, zw, mo', mo, Boundary.sliceMatrix, e, x, hh, F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Source/PencilOddOneSlice2320.lean:111:51: error: This simp argument is unused:
+  eval_rename
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [O, he, box, mo', mo, Boundary.sliceMatrix, e, x, y, h, F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.ShortPencil.Wide.grid_pairs_one_2320' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 11.191, "peakChildKiB": 2583948}

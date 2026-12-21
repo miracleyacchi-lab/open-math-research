@@ -1,0 +1,100 @@
+theorem RectangularH3.AxisGraph.strict_grid : ∀ {a b c d q : ℕ},
+  RectangularH3.Strict a b c →
+    3 ≤ d →
+      RectangularH3.deficit a b c = RectangularH3.L a b + d →
+        2 ≤ q →
+          d * q ≤ RectangularH3.L a b →
+            c ≤ (RectangularH3.expected a b c - c) * q → RectangularH3.GridSpan a b c (RectangularH3.expected a b c) :=
+fun {a b c d q} hs hd hE hq h hcost =>
+  RectangularH3.grid_of_complex (RectangularH3.AxisGraph.strict_span hs hd hE hq h hcost)
+theorem RectangularH3.AxisGraph.strict_span : ∀ {a b c d q : ℕ},
+  RectangularH3.Strict a b c →
+    3 ≤ d →
+      RectangularH3.deficit a b c = RectangularH3.L a b + d →
+        2 ≤ q → d * q ≤ RectangularH3.L a b → c ≤ (RectangularH3.expected a b c - c) * q → RectangularH3.SpanAt a b c :=
+fun {a b c d q} hs hd hE hq h hcost =>
+  have ha := hs.first;
+  have hb := hs.ordered₁;
+  have hc := hs.ordered₂;
+  have hr :=
+    Decidable.byContradiction fun h =>
+      RectangularH3.AxisGraph.strict_span._proof_1_1
+        (Eq.mp (congrArg (fun _a => c ≤ _a) (zero_mul q))
+          (Eq.mp (congrArg (fun _a => c ≤ _a * q) (Nat.sub_eq_zero_of_le (LT.lt.le (Eq.mp not_le._simp_1 h)))) hcost))
+        hc;
+  RectangularH3.AxisGraph.span ha hb hd
+    (Decidable.byContradiction fun a_1 => RectangularH3.AxisGraph.strict_span._proof_1_2 hd hE a_1) hq h hr hcost
+theorem RectangularH3.AxisGraph.strict_remainder : ∀ {a b c d : ℕ},
+  RectangularH3.Strict a b c →
+    3 ≤ d →
+      RectangularH3.deficit a b c = RectangularH3.L a b + d →
+        2 * d ≤ RectangularH3.L a b →
+          (RectangularH3.expected a b c - c) * (RectangularH3.L a b % d) ≤
+              RectangularH3.expected a b c * RectangularH3.L a b - RectangularH3.deficit a b c * c →
+            RectangularH3.GridSpan a b c (RectangularH3.expected a b c) :=
+fun {a b c d} hs hd hE hw hσ =>
+  And.casesOn
+    (RectangularH3.AxisGraph.budget hs
+      (Decidable.byContradiction fun a_1 => RectangularH3.AxisGraph.strict_remainder._proof_1_1 hd hE a_1) hE)
+    fun hc hb =>
+    Exists.casesOn
+      ((RectangularH3.AxisGraph.integral_iff
+            (Decidable.byContradiction fun a_1 => RectangularH3.AxisGraph.strict_remainder._proof_1_1 hd hE a_1) hc
+            hb).mpr
+        ⟨hw,
+          Eq.mp
+            (congrArg
+              (fun _a =>
+                (RectangularH3.expected a b c - c) * (RectangularH3.L a b % d) ≤
+                  RectangularH3.expected a b c * RectangularH3.L a b - _a * c)
+              hE)
+            hσ⟩)
+      fun q h =>
+      And.casesOn h fun hq right =>
+        And.casesOn right fun hL hcost => RectangularH3.AxisGraph.strict_grid hs hd hE hq hL hcost
+theorem RectangularH3.AxisGraph.strict_dvd : ∀ {a b c d : ℕ},
+  RectangularH3.Strict a b c →
+    3 ≤ d →
+      RectangularH3.deficit a b c = RectangularH3.L a b + d →
+        d < RectangularH3.L a b →
+          d ∣ RectangularH3.L a b → RectangularH3.GridSpan a b c (RectangularH3.expected a b c) :=
+fun {a b c d} hs hd hE hlt hdiv =>
+  have h2 :=
+    Exists.casesOn hdiv fun k hk =>
+      have h :=
+        Decidable.byContradiction fun h =>
+          have hh :=
+            Nat.mul_le_mul_left d
+              (have this :=
+                Decidable.byContradiction fun a_1 =>
+                  RectangularH3.AxisGraph.strict_dvd._proof_1_1 k (Eq.mp not_le._simp_1 h) a_1;
+              this);
+          RectangularH3.AxisGraph.strict_dvd._proof_1_2 hE hlt k hk
+            (Eq.mp (congrArg (fun _a => d * k ≤ _a) (mul_one d)) hh);
+      Eq.mpr (id (congrArg (fun _a => 2 * d ≤ _a) hk))
+        (Eq.mpr (id (congrArg (fun _a => _a ≤ d * k) (mul_comm 2 d))) (Nat.mul_le_mul_left d h));
+  RectangularH3.AxisGraph.strict_remainder hs hd hE h2
+    (Eq.mpr
+      (id
+        (congrArg
+          (fun _a =>
+            (RectangularH3.expected a b c - c) * _a ≤
+              RectangularH3.expected a b c * RectangularH3.L a b - RectangularH3.deficit a b c * c)
+          (Nat.mod_eq_zero_of_dvd hdiv)))
+      (Eq.mpr
+        (id
+          (congrArg
+            (fun _a => _a ≤ RectangularH3.expected a b c * RectangularH3.L a b - RectangularH3.deficit a b c * c)
+            (mul_zero (RectangularH3.expected a b c - c))))
+        (Decidable.byContradiction fun a_1 => RectangularH3.AxisGraph.strict_dvd._proof_1_3 a_1)))
+RectangularH3.AxisGraph.strict_two_grid {a b c : ℕ} (hs : RectangularH3.Strict a b c) (ha : 13 ≤ a)
+  (hf : RectangularH3.deficit a b c = RectangularH3.L a b + 2)
+  (hslack :
+    (RectangularH3.expected a b c - c) * (RectangularH3.L a b % 2) ≤
+      RectangularH3.expected a b c * RectangularH3.L a b - RectangularH3.deficit a b c * c) :
+  RectangularH3.GridSpan a b c (RectangularH3.expected a b c)
+/workspace/scratch/2ad3bf610b58/h3-general-2320/InspectActualLow2320.lean:7:6: error: unexpected token 'prefix'; expected 'axioms', 'eqns', 'equations', 'sig', 'sorries', 'tactic', identifier or string literal
+/workspace/scratch/2ad3bf610b58/h3-general-2320/InspectActualLow2320.lean:7:13: error: unexpected identifier; expected ':'
+/workspace/scratch/2ad3bf610b58/h3-general-2320/InspectActualLow2320.lean:8:6: error: unexpected token 'prefix'; expected 'axioms', 'eqns', 'equations', 'sig', 'sorries', 'tactic', identifier or string literal
+/workspace/scratch/2ad3bf610b58/h3-general-2320/InspectActualLow2320.lean:8:13: error: unexpected identifier; expected ':'
+{"exit": 1, "wallSeconds": 5.993, "peakChildKiB": 3128816}

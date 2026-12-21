@@ -1,0 +1,32 @@
+CyclicRawVandermonde2320.lean:32:11: error: Function expected at
+  eval_X ?m.94
+but this term has type
+  (eval ?m.93) (X ?m.94) = ?m.93 ?m.94
+
+Note: Expected a function because this term is being applied to the argument
+  _
+CyclicRawVandermonde2320.lean:36:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A.map ⇑(eval rawYZSeed2320)
+in the target expression
+  ((eval rawYZSeed2320).mapMatrix A).det = 0
+
+d n : ℕ
+slots : Fin n ↪ Fin 608
+hd : n ≤ d
+index : Fin 608 → Fin d → RawYZ2320
+hx : ∀ (q : Fin 608) (i : Fin d), rawYZSeed2320 (index q i) = ↑↑q ^ ↑i
+A : Matrix (Fin n) (Fin n) (MvPolynomial RawYZ2320 ℂ) := fun i j => X (index (slots j) (Fin.castLE hd i))
+v : Fin n → ℂ := fun j => ↑↑(slots j)
+hv : Function.Injective v
+hA : A.map ⇑(eval rawYZSeed2320) = (vandermonde v)ᵀ
+he : A.det = 0
+hz : ((eval rawYZSeed2320).mapMatrix A).det = 0
+⊢ False
+CyclicRawVandermonde2320.lean:46:4: error: Type mismatch: After simplification, term
+  hi
+ has type
+  ∑ x, u x * z (index (slots x) (Fin.castLE hd i)) = 0
+but is expected to have type
+  ∑ x, u x * Matrix.map (fun i j => X (index (slots j) (Fin.castLE hd i))) (⇑(eval z)) i x = 0
+'RectangularH3.G29OneTarget.vand_raw_minor2320' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.063, "peakChildKiB": 2341608}

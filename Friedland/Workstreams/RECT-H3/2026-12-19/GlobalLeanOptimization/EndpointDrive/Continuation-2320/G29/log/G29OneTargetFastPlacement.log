@@ -1,0 +1,9 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetFastPlacement.lean:24:31: error: Application type mismatch: The argument
+  (List.pairwise_cons.mp ht).left
+has type
+  ∀ (a' : Nat), a' ∈ ys → y < a'
+but is expected to have type
+  y < ?m.128
+in the application
+  Nat.lt_trans hxy (List.pairwise_cons.mp ht).left
+'RectangularH3.G29OneTarget.literal_fill_checked' depends on axioms: [propext, sorryAx, Quot.sound]

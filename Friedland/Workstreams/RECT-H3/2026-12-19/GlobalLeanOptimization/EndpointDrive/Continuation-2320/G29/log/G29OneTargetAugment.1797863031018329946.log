@@ -1,0 +1,61 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetAugment.lean:31:75: error(lean.unknownIdentifier): Unknown constant `Fin.natAdd_inj.mp`
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetAugment.lean:13:56: error: unsolved goals
+case e'_4
+I : Type u_1
+A : Type u_2
+inst✝¹ : Fintype I
+inst✝ : Fintype A
+k : ℕ
+W : Matrix I A ℂ
+hW : Function.Injective W.mulVec
+hfit : Fintype.card A ≤ k
+e : A ≃ Fin (Fintype.card A) := Fintype.equivFin A
+u : Fin (Fintype.card A) → I → ℂ := fun j => W.col (e.symm j)
+hu : LinearIndependent ℂ u
+empty : Unit → Fin 0 → Fin k → ℂ := fun x => Fin.elim0
+hempty : ∀ (a : Unit), LinearIndependent ℂ (empty a)
+hh :
+  Packet.Chart fun q =>
+    ∀ (a : Unit), LinearIndependent ℂ (Fin.append (empty a) fun j => (of fun l t => q (t, l)) *ᵥ u j)
+q : I × Fin k → ℂ
+h : ∀ (a : Unit), LinearIndependent ℂ (Fin.append (empty a) fun j => (of fun l t => q (t, l)) *ᵥ u j)
+h' : LinearIndependent ℂ (Fin.append (empty ()) fun j => (of fun l t => q (t, l)) *ᵥ u j)
+H : (imageMatrix q * W).col = fun j => imageMatrix q *ᵥ W.col j
+a : A
+⊢ (of fun l t => q (t, l)) *ᵥ W.col a =
+    Fin.append (empty ()) (fun j => (of fun l t => q (t, l)) *ᵥ W.col (e.symm j)) (Fin.cast ⋯ (e a))
+
+case e'_5
+I : Type u_1
+A : Type u_2
+inst✝¹ : Fintype I
+inst✝ : Fintype A
+k : ℕ
+W : Matrix I A ℂ
+hW : Function.Injective W.mulVec
+hfit : Fintype.card A ≤ k
+e : A ≃ Fin (Fintype.card A) := Fintype.equivFin A
+u : Fin (Fintype.card A) → I → ℂ := fun j => W.col (e.symm j)
+hu : LinearIndependent ℂ u
+empty : Unit → Fin 0 → Fin k → ℂ := fun x => Fin.elim0
+hempty : ∀ (a : Unit), LinearIndependent ℂ (empty a)
+hh :
+  Packet.Chart fun q =>
+    ∀ (a : Unit), LinearIndependent ℂ (Fin.append (empty a) fun j => (of fun l t => q (t, l)) *ᵥ u j)
+q : I × Fin k → ℂ
+h : ∀ (a : Unit), LinearIndependent ℂ (Fin.append (empty a) fun j => (of fun l t => q (t, l)) *ᵥ u j)
+h' : LinearIndependent ℂ (Fin.append (empty ()) fun j => (of fun l t => q (t, l)) *ᵥ u j)
+H : (imageMatrix q * W).col = fun j => imageMatrix q *ᵥ W.col j
+⊢ Complex.instCommSemiring.toSemiring = Complex.instSemiring
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetAugment.lean:33:24: error: This simp argument is unused:
+  Matrix.col_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, imageMatrix]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.G29OneTarget.donor_restriction_chart' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.donor_chart_with_propagation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

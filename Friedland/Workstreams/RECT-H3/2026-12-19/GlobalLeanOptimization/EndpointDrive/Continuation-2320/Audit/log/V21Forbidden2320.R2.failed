@@ -1,0 +1,49 @@
+V21Forbidden2320.lean:65:41: error(lean.unknownIdentifier): Unknown constant `Finset.mul_sum`
+V21Forbidden2320.lean:67:28: error: linarith failed to find a contradiction
+a D : ℕ
+hD : 0 < D
+C Δ : Fin a → ℤ
+φ : Fin a → Fin D → ℤ
+hc : ∀ (i : Fin a), 0 ≤ C i
+hΔ : ∀ (i : Fin a), -1 ≤ Δ i
+hcancel : ∑ i, Δ i = 0
+hinj : ∀ (i : Fin a), Function.Injective (φ i)
+hbudget : ↑a * ↑D + ∑ i, C i < ↑D * ↑D
+bad : Fin a → Finset (Fin D) := fun i => {ell | 1 ≤ φ i ell ∧ φ i ell ≤ (C i + ↑D - 1) / ↑D + Δ i}
+hcard : ∀ (i : Fin a), ↑(bad i).card ≤ forbidBound (C i) (↑D) (Δ i)
+hloc : ∀ (i : Fin a), ↑D * ↑(bad i).card ≤ C i + ↑D + ↑D * Δ i
+htot : ∑ i, ↑D * ↑(bad i).card ≤ ∑ x, C x + ↑a * ↑D + ∑ x, ↑D * Δ x
+a✝ : ?m.485 ≤ ∑ x, C x + ↑a * ↑D + ∑ x, ↑D * Δ x
+⊢ False
+failed
+V21Forbidden2320.lean:70:52: error: mod_cast has type
+  D ≤ ∑ i, (bad i).card
+but is expected to have type
+  ↑D ≤ ∑ i, ↑(bad i).card
+V21Forbidden2320.lean:65:57: error: This simp argument is unused:
+  hcancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_add_distrib, ← Finset.mul_sum, mul_zero, add_zero, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul] at htot
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+V21Forbidden2320.lean:65:66: error: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hcancel, add_zero, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul] at htot
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+V21Forbidden2320.lean:65:76: error: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hcancel, mul_zero, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul] at htot
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.V21Windows.forbidBound_scaled2320' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.V21Windows.some_legal_shift2320' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 1.87, "peakChildKiB": 1787416}

@@ -1,0 +1,14 @@
+V21CyclicAvoid2320.lean:13:4: error: mod_cast has type
+  (fun j => ↑((u + ↑j) % m)) j = (fun j => ↑((u + ↑j) % m)) k
+but is expected to have type
+  (u + ↑j) % m = (u + ↑k) % m
+'RectangularH3.V21Windows.shifted_residue_injective2320' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.V21Windows.cyclic_drift_cancels2320' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.V21Windows.avoid_from_residue_envelope2320' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 1.927, "peakChildKiB": 1787008}

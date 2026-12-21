@@ -1,0 +1,36 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetNextQuotient.lean:32:2: error: unsolved goals
+case refine_1
+m n : ℕ
+Yn : Fin m → Fin 47 → ℂ
+hy : LinearIndependent ℂ Yn
+W : Submodule ℂ (Fin 47 → ℂ) := Submodule.span ℂ (Set.range Yn)
+hdim : Module.finrank ℂ ↥W = m
+hb : Module.finrank ℂ ((Fin 47 → ℂ) ⧸ W) + m = 47
+hq : Module.finrank ℂ ((Fin 47 → ℂ) ⧸ W) = Module.finrank ℂ (Fin (47 - m) → ℂ)
+e : ((Fin 47 → ℂ) ⧸ W) ≃ₗ[ℂ] Fin (47 - m) → ℂ := LinearEquiv.ofFinrankEq ((Fin 47 → ℂ) ⧸ W) (Fin (47 - m) → ℂ) hq
+qn : (Fin 47 → ℂ) →ₗ[ℂ] Fin (47 - m) → ℂ := ↑e ∘ₗ W.mkQ
+hs : Function.Surjective ⇑qn
+V : Matrix (Fin (47 - m)) (Fin n) ℂ
+hV : ∀ (s : Fin (47 - m) ↪ Fin n), Function.Injective (V.submatrix id ⇑s).mulVec
+Y : Fin n → Fin 47 → ℂ
+hY : ∀ (j : Fin n), qn (Y j) = V.col j
+x : Fin 47 → ℂ
+⊢ x ∈ W ↔ x ∈ Submodule.span ℂ (Set.range Yn)
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetNextQuotient.lean:33:14: error: This simp argument is unused:
+  W.mkQ_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qn, Submodule.Quotient.mk_eq_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetNextQuotient.lean:33:27: error: This simp argument is unused:
+  Submodule.Quotient.mk_eq_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qn, W.mkQ_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.G29OneTarget.native_next_quotient_full_spark' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,20 @@
+CentralFirstGate2320.lean:29:38: error(lean.invalidField): Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression
+  Nat.mul_le_mul_left s hle
+of type
+  (s * (2 * B)).le (s * (2 * sideL a B + U))
+CentralFirstGate2320.lean:40:6: error: Type mismatch
+  Nat.add_le_add hh (Nat.mul_le_mul_right d hs)
+has type
+  s * (2 * sideL a B + U) + s * 2 * d ≤ a * B + a * d
+but is expected to have type
+  s * 2 * sideL a B + s * U + s * (2 * d) ≤ a * (B + d)
+CentralFirstGate2320.lean:52:13: error(lean.invalidField): Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression
+  h₄
+of type
+  Nat.le 4 (centralS a R.b₀ R.t₁)
+CentralFirstGate2320.lean:57:8: error(lean.invalidField): Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression
+  hl
+of type `(sideL a b).le (sideL a R.b₁)`
+'RectangularH3.V21Windows.centralS_eq_ratio2320' depends on axioms: [propext]
+'RectangularH3.V21Windows.central_first_rect2320' depends on axioms: [propext, sorryAx, Quot.sound]
+{"exit": 1, "wallSeconds": 1.191, "peakChildKiB": 1028476}

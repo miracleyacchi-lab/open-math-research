@@ -1,0 +1,72 @@
+ThirdG8OccupiedPrefixLedger2320.lean:31:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidablePred keep
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG8OccupiedPrefixLedger2320.lean:37:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Fin.lastCases ?m.139 ?m.140 (Fin.castSucc ?i)
+in the target expression
+  (fun i => Fin.lastCases last cost i) i.castSucc = g7_literal_branch_loss t
+
+K : Type u_1
+I : Type u_2
+J : Type u_3
+P : Type u_4
+inst✝⁴ : Field K
+inst✝³ : Fintype I
+inst✝² : Fintype J
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+s : ℕ
+B : Type u_5
+M : Matrix I J K
+row : P ↪ I
+col : P ↪ J
+part : ℕ → B
+sel : ℕ → Prop
+X : Fin (s + 1) → I → K
+Y : Fin (s + 1) → J → K
+cost : Fin s → ℕ
+last : ℕ
+hPrev : G8OccupiedLedger M row col part sel (X ∘ Fin.castSucc) (Y ∘ Fin.castSucc) cost
+hLast :
+  let keep := fun i => sel ↑i ∧ part ↑i = part s;
+  ∃ t, last = g7_literal_branch_loss t ∧ sorry
+i : Fin s
+t : G7StepBudgetCode P (EarlierChosen (fun i_1 => sel ↑i_1 ∧ part ↑i_1 = part ↑i) (Fin.last ↑i))
+ht : cost i = g7_literal_branch_loss t
+hActual :
+  G7OriginalStepStratum M row col ((X ∘ Fin.castSucc) ∘ Fin.castLE ⋯) ((Y ∘ Fin.castSucc) ∘ Fin.castLE ⋯)
+    (fun i_1 => sel ↑i_1 ∧ part ↑i_1 = part ↑i) t
+⊢ (fun i => Fin.lastCases last cost i) i.castSucc = g7_literal_branch_loss t
+ThirdG8OccupiedPrefixLedger2320.lean:40:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Fin.lastCases ?m.165 ?m.166 (Fin.last ?m.163)
+in the target expression
+  (fun i => Fin.lastCases last cost i) (Fin.last s) = g7_literal_branch_loss t
+
+K : Type u_1
+I : Type u_2
+J : Type u_3
+P : Type u_4
+inst✝⁴ : Field K
+inst✝³ : Fintype I
+inst✝² : Fintype J
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+s : ℕ
+B : Type u_5
+M : Matrix I J K
+row : P ↪ I
+col : P ↪ J
+part : ℕ → B
+sel : ℕ → Prop
+X : Fin (s + 1) → I → K
+Y : Fin (s + 1) → J → K
+cost : Fin s → ℕ
+last : ℕ
+hPrev : G8OccupiedLedger M row col part sel (X ∘ Fin.castSucc) (Y ∘ Fin.castSucc) cost
+t : G7StepBudgetCode P (EarlierChosen (fun i => sel ↑i ∧ part ↑i = part s) (Fin.last s))
+ht : last = g7_literal_branch_loss t
+hActual : sorry
+⊢ (fun i => Fin.lastCases last cost i) (Fin.last s) = g7_literal_branch_loss t
+'RectangularH3.ThirdG9.g8_occupied_ledger_extend' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.966, "peakChildKiB": 2408432}

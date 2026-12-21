@@ -1,0 +1,26 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetKernelBudget.lean:13:83: error: Application type mismatch: The argument
+  h
+has type
+  Fin.castLE hkm x = Fin.castLE hkm y
+but is expected to have type
+  x = y
+in the application
+  congrArg Fin.val h
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetKernelBudget.lean:38:40: error: Type mismatch: After simplification, term
+  hF
+ has type
+  @Function.Surjective (Fin m → ℂ) (Fin k → ℂ) F.mulVec
+but is expected to have type
+  @Function.Surjective (Fin m → ℂ) (Fin k → ℂ) ⇑(toLin' F)
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetKernelBudget.lean:39:15: error(lean.invalidField): Invalid field `finrank_range_add_finrank_ker`: The environment does not contain `LinearMap.finrank_range_add_finrank_ker`, so it is not possible to project the field `finrank_range_add_finrank_ker` from an expression
+  f
+of type `(Fin m → ℂ) →ₗ[ℂ] Fin k → ℂ`
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetKernelBudget.lean:36:49: error: unsolved goals
+m k : ℕ
+F : Matrix (Fin k) (Fin m) ℂ
+hF : Function.Surjective F.mulVec
+f : (Fin m → ℂ) →ₗ[ℂ] Fin k → ℂ := toLin' F
+hs : Function.Surjective ⇑f
+⊢ ∃ N, Function.Injective N.mulVec ∧ ∀ (x : Fin m → ℂ), F *ᵥ x = 0 ↔ ∃ w, N *ᵥ w = x
+'RectangularH3.G29OneTarget.full_spark_surj' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.native_kernel_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

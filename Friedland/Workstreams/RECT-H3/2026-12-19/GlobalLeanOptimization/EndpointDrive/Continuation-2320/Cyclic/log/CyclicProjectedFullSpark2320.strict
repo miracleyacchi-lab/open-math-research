@@ -1,0 +1,24 @@
+CyclicProjectedFullSpark2320.lean:35:67: error: unsolved goals
+case e'_5
+t : RawYZ2320 → ℂ
+ht : G29RawFrame2320 t
+i : Fin 25
+s : YChoice2320 i
+hh : LinearIndependent ℂ fun j l => t (rawYIndex2320 ((yLabels2320 i s) j) l)
+⊢ Field.toSemifield.toDivisionSemiring.toSemiring = Complex.instSemiring
+
+case e'_6
+t : RawYZ2320 → ℂ
+ht : G29RawFrame2320 t
+i : Fin 25
+s : YChoice2320 i
+hh : LinearIndependent ℂ fun j l => t (rawYIndex2320 ((yLabels2320 i s) j) l)
+⊢ Pi.addCommGroup.toAddCommMonoid = Pi.addCommMonoid
+'RectangularH3.G29OneTarget.independent_own_through_next_quotient2320' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.g29_projected_full_spark2320' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 1.976, "peakChildKiB": 2343856}

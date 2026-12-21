@@ -1,0 +1,36 @@
+CentralDeficitReadback2320.lean:25:84: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 0
+  k ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i - j + k ≥ 0
+  i + k ≥ 0
+  h ≥ 0
+  f ≥ 0
+  f - g ≥ 0
+  f - h ≥ 0
+  e ≥ 0
+  e - i - k ≤ 0
+  e - i - k + l ≥ 1
+  e - i + j - k ≤ 0
+  e - k ≤ 0
+  b ≥ 0
+  a ≥ 0
+  a + b ≥ 1
+where
+ a := ↑L
+ b := ↑c
+ e := ↑n * ↑c
+ f := ↑n
+ g := ↑(n * L) / ↑d
+ h := ↑(n * c ⌈/⌉ d)
+ i := ↑p * ↑d
+ j := ↑(n - r) * ↑d
+ k := ↑(n - p) * ↑d
+ l := ↑(n - r) * ↑(L + c)
+'RectangularH3.V21Windows.centralE_is_actual_deficit2320' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.483, "peakChildKiB": 3035964}

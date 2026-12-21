@@ -1,0 +1,63 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetAugment.lean:31:48: error: Application type mismatch: The argument
+  ?m.190 ∘ ?m.194
+has type
+  ?m.186 → ?m.188
+but is expected to have type
+  Function.Injective fun a => Fin.natAdd 0 (e a)
+in the application
+  LinearIndependent.comp h' (fun a => Fin.natAdd 0 (e a)) (?m.190 ∘ ?m.194)
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetAugment.lean:31:69: error: Application type mismatch: The argument
+  Equiv.injective e
+has type
+  Function.Injective ⇑e
+but is expected to have type
+  ?m.186 → ?m.187
+in the application
+  ?m.190 ∘ ⋯
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetAugment.lean:51:43: error: unsolved goals
+I : Type u_1
+A : Type u_2
+J : Type u_3
+inst✝² : Fintype I
+inst✝¹ : Fintype A
+inst✝ : Fintype J
+k : ℕ
+n m : A → ℕ
+old : (a : A) → Fin (n a) → Fin k → ℂ
+coef : (a : A) → Fin (m a) → I → ℂ
+ho : ∀ (a : A), LinearIndependent ℂ (old a)
+hc : ∀ (a : A), LinearIndependent ℂ (coef a)
+hfit : ∀ (a : A), n a + m a ≤ k
+S : Matrix I (Fin k) ℂ
+hS : Function.Injective S.mulVec
+W : Matrix I J ℂ
+hW : Function.Injective W.mulVec
+hwk : Fintype.card J ≤ k
+⊢ k ≤ ?m.85
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetAugment.lean:50:57: error: unsolved goals
+I : Type u_1
+A : Type u_2
+J : Type u_3
+inst✝² : Fintype I
+inst✝¹ : Fintype A
+inst✝ : Fintype J
+k : ℕ
+n m : A → ℕ
+old : (a : A) → Fin (n a) → Fin k → ℂ
+coef : (a : A) → Fin (m a) → I → ℂ
+ho : ∀ (a : A), LinearIndependent ℂ (old a)
+hc : ∀ (a : A), LinearIndependent ℂ (coef a)
+hfit : ∀ (a : A), n a + m a ≤ k
+S : Matrix I (Fin k) ℂ
+hS : Function.Injective S.mulVec
+W : Matrix I J ℂ
+hW : Function.Injective W.mulVec
+hwk : Fintype.card J ≤ k
+⊢ Packet.Chart fun q =>
+    (∀ (a : A), LinearIndependent ℂ (Fin.append (old a) fun j => imageMatrix q *ᵥ coef a j)) ∧
+      Function.Surjective (imageMatrix q).mulVec ∧ Function.Injective (imageMatrix q * W).mulVec
+'RectangularH3.G29OneTarget.donor_restriction_chart' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.donor_chart_with_propagation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

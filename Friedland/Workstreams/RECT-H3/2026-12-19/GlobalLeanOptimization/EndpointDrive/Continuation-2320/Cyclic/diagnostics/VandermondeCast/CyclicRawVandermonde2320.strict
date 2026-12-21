@@ -1,0 +1,8 @@
+CyclicRawVandermonde2320.lean:33:4: error: Type mismatch: After simplification, term
+  hx (slots j) (Fin.castLE hd i)
+ has type
+  @Eq ℂ (rawYZSeed2320 (index (slots j) (Fin.castLE hd i))) (↑↑(slots j) ^ ↑(Fin.castLE hd i))
+but is expected to have type
+  @Eq ℂ (rawYZSeed2320 (index (slots j) (Fin.castLE hd i))) (v j ^ ↑i)
+'RectangularH3.G29OneTarget.vand_raw_minor2320' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 1.898, "peakChildKiB": 2340432}

@@ -1,0 +1,23 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:39:10: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:46:2: error: Type mismatch: After simplification, term
+  congrFun h (Fin.castLE (M_le_47 g) j)
+ has type
+  (columnMap (start_g g)) a (Fin.castLE ⋯ j) = (columnMap (start_g g)) b (Fin.castLE ⋯ j)
+but is expected to have type
+  a j = b j
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:55:2: error: Type mismatch: After simplification, term
+  congrFun h (lastOwnerCoordinate (M ↑g) (M_le_47 g) j)
+ has type
+  (columnMap (start_prev g)) a (lastOwnerCoordinate (M ↑g) ⋯ j) =
+    (columnMap (start_prev g)) b (lastOwnerCoordinate (M ↑g) ⋯ j)
+but is expected to have type
+  a j = b j
+'RectangularH3.G29OneTarget.start_g_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.start_prev_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.native_start_surj' depends on axioms: [propext, Classical.choice, Quot.sound]

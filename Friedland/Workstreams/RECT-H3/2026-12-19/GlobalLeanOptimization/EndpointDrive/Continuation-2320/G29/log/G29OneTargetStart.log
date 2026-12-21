@@ -1,0 +1,48 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:33:4: error: Type mismatch
+  (columnMap fun t => Pi.single (e t) ?m.19) u (e j)
+has type
+  ?m.16 (e j)
+but is expected to have type
+  ℂ
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:45:99: error: Application type mismatch: The argument
+  he
+has type
+  Fin.castLE ⋯ x✝¹ = Fin.castLE ⋯ x✝
+but is expected to have type
+  x✝¹ = x✝
+in the application
+  congrArg Fin.val he
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:46:22: error(lean.unknownIdentifier): Unknown identifier `sum_columns_at`
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:46:2: error: Type mismatch: After simplification, term
+  congrFun h (Fin.castLE (M_le_47 g) j)
+ has type
+  (columnMap (start_g g)) a (Fin.castLE ⋯ j) = (columnMap (start_g g)) b (Fin.castLE ⋯ j)
+but is expected to have type
+  a j = b j
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:55:25: error(lean.unknownIdentifier): Unknown identifier `sum_columns_at`
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:55:2: error: Type mismatch: After simplification, term
+  congrFun h (lastOwnerCoordinate (M ↑g) (M_le_47 g) j)
+ has type
+  (columnMap (start_prev g)) a (lastOwnerCoordinate (M ↑g) ⋯ j) =
+    (columnMap (start_prev g)) b (lastOwnerCoordinate (M ↑g) ⋯ j)
+but is expected to have type
+  a j = b j
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:79:54: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  b ≥ 0
+  b - e + f ≤ -1
+  b + f ≥ 0
+  a ≥ 0
+  a - f ≤ 0
+  a + b ≥ 0
+where
+ a := ↑(K ↑g)
+ b := ↑(M ↑p - K ↑g)
+ e := ↑(M ↑(previous_fin g))
+ f := ↑(↑j - (M ↑p - K ↑g))
+/workspace/scratch/2ad3bf610b58/h3-publish-2320/G29/Source/G29OneTargetStart.lean:86:6: error: Failed to rewrite using equation theorems for `start_prev`
+'RectangularH3.G29OneTarget.start_g_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.start_prev_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.native_start_surj' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

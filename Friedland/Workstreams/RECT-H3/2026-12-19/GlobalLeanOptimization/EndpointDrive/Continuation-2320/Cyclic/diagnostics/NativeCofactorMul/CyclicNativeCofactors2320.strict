@@ -1,0 +1,40 @@
+CyclicNativeCofactors2320.lean:72:4: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.194 ?m.191 = Finset.sum ?m.194 ?m.192
+with the goal
+  ((yiPivotMatrix2320 Y i).fromCols (yiFreeMatrix2320 Y i) *ᵥ
+        cofactorOwn2320 (nativePivot2320 Y i) (yiFreeMatrix2320 Y i) w)
+      k =
+    ∑ i_1, Y (nativeLabel i ((ownSplit2320 i) i_1)) l * nativeWeight2320 Y i w ((ownSplit2320 i) i_1)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.194, ?m.191 x = ?m.192 x) → Finset.sum ?m.194 ?m.191 = Finset.sum ?m.194 ?m.192
+
+R : Type u_1
+inst✝ : CommRing R
+Y : Fin 608 → Fin 47 → R
+i : Fin 25
+w : JIdx2320 i → R
+l : Fin 47
+k : EIdx2320 i ⊕ IIdx2320 i := (pivotRows2320 i).symm l
+hh :
+  (ynMatrix2320 Y i *ᵥ
+          cofactorPivot2320 (pivotBank2320 (ynMatrix2320 Y i) (yiPivotMatrix2320 Y i)) (yiFreeMatrix2320 Y i) w ∘
+            Sum.inl)
+        k +
+      ((yiPivotMatrix2320 Y i).fromCols (yiFreeMatrix2320 Y i) *ᵥ
+          cofactorOwn2320 (pivotBank2320 (ynMatrix2320 Y i) (yiPivotMatrix2320 Y i)) (yiFreeMatrix2320 Y i) w)
+        k =
+    0
+h1 :
+  (ynMatrix2320 Y i *ᵥ fun j => nativeCompensation2320 Y i w j) k =
+    ∑ j, Y (nativeLabel (ownerNext2320 i) j) l * nativeCompensation2320 Y i w j
+⊢ ((yiPivotMatrix2320 Y i).fromCols (yiFreeMatrix2320 Y i) *ᵥ
+        cofactorOwn2320 (nativePivot2320 Y i) (yiFreeMatrix2320 Y i) w)
+      k =
+    ∑ i_1, Y (nativeLabel i ((ownSplit2320 i) i_1)) l * nativeWeight2320 Y i w ((ownSplit2320 i) i_1)
+'RectangularH3.G29OneTarget.native_cofactor_relation2320' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.native_pivot_injective2320' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.092, "peakChildKiB": 2349632}
