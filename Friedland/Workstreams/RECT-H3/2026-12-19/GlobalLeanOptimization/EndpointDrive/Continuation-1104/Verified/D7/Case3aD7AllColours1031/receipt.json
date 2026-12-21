@@ -1,0 +1,82 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "Case3aD7AllColours1031",
+    "source": "6be0a2d822723b5fc563a6f866816c68561ab84bb42baec936c6742d8edd2c6c",
+    "inputs": {
+      "Case3aD7Color0Cert1031.olean": "25b4404c04681022af3795fb15f61b6df74f94e720ae771bf5fb7208417d50ba",
+      "Case3aD7Color1Cert1031.olean": "ada7f3b49bfd8e77f586254c23964c0178cf05807521d0322603889f851afbda",
+      "Case3aD7Color2Cert1031.olean": "0d8ba3ccb5e0377a03f1599708059f13c990469dd555251ac8327c1b7d350d23",
+      "Case3aD7Color3Cert1031.olean": "cf037c05d3bedbbce96cd2eb7bbc1883dfa5835b850eb3a59b902ad022c70e85",
+      "Case3aD7Color4Cert1031.olean": "4e325edc7227f4b426e77986f28946231970b0396d1de066f94c8d55e168ab02",
+      "Case3aD7Color5Cert1031.olean": "2f1ec73cd863a373a1c4eba4baebc02fe9c0df4709217f6d27277a5a85ebbd04",
+      "Case3aD7Color6Cert1031.olean": "022a690713f9e00ab04608131d6b0416c5ab65a94f47c16ed8c8f7953284e8e1",
+      "Case3aD7Color7Cert1031.olean": "7181a7cb4f3fa5c21795b25df42e87d5a0ac9c2814bf75a2e5d1b6a861d19112",
+      "Case3aD7Actual1031.olean": "dd12eeb27cec590443c376b87071f54116fa1d90c465c48fa1744cff006c18da",
+      "OddSecondOverlap1000.olean": "02ee94bba1362a00dd7f17ff2237d2f64b2e6f55282a03b86f8bd4fb24f6f65c"
+    },
+    "recipe": "5e82f1897db342035f12223a644cd2aaa9b1a327764590571241bc47d148cade",
+    "decls": [
+      "RectangularH3.Case3aD7.grid_13_36_360_1031"
+    ],
+    "position": "Case3a:D7:1104:Case3aD7AllColours1031",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "Case3aD7AllColours1031.olean",
+      "Case3aD7AllColours1031.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.426
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.122
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "Case3aD7AllColours1031"
+    ],
+    "exit": 0,
+    "seconds": 3.234
+  },
+  "sha256": {
+    "AxiomAudit.lean": "730b770b56a6b9b6888f51412980c248f64fa75a7985b85ea9f1db6fa191adf4",
+    "Case3aD7AllColours1031.lean": "6be0a2d822723b5fc563a6f866816c68561ab84bb42baec936c6742d8edd2c6c",
+    "Case3aD7AllColours1031.olean": "82a059e01726f28426f41c716ea92e29409255585ddae8f7b81f7e43e7c6f701",
+    "axioms.log": "f2bbbbe8d047b51c3fa7dd34b7624ca0b8d537836577253f15251c1460bccf51",
+    "inputs/Case3aD7Actual1031.olean": "dd12eeb27cec590443c376b87071f54116fa1d90c465c48fa1744cff006c18da",
+    "inputs/Case3aD7Color0Cert1031.olean": "25b4404c04681022af3795fb15f61b6df74f94e720ae771bf5fb7208417d50ba",
+    "inputs/Case3aD7Color1Cert1031.olean": "ada7f3b49bfd8e77f586254c23964c0178cf05807521d0322603889f851afbda",
+    "inputs/Case3aD7Color2Cert1031.olean": "0d8ba3ccb5e0377a03f1599708059f13c990469dd555251ac8327c1b7d350d23",
+    "inputs/Case3aD7Color3Cert1031.olean": "cf037c05d3bedbbce96cd2eb7bbc1883dfa5835b850eb3a59b902ad022c70e85",
+    "inputs/Case3aD7Color4Cert1031.olean": "4e325edc7227f4b426e77986f28946231970b0396d1de066f94c8d55e168ab02",
+    "inputs/Case3aD7Color5Cert1031.olean": "2f1ec73cd863a373a1c4eba4baebc02fe9c0df4709217f6d27277a5a85ebbd04",
+    "inputs/Case3aD7Color6Cert1031.olean": "022a690713f9e00ab04608131d6b0416c5ab65a94f47c16ed8c8f7953284e8e1",
+    "inputs/Case3aD7Color7Cert1031.olean": "7181a7cb4f3fa5c21795b25df42e87d5a0ac9c2814bf75a2e5d1b6a861d19112",
+    "inputs/OddSecondOverlap1000.olean": "02ee94bba1362a00dd7f17ff2237d2f64b2e6f55282a03b86f8bd4fb24f6f65c",
+    "kernel.log": "f47785e1d10d2ec44b03ddca874027861d7017911e0bac1b023a1911a15fa09d",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "5e82f1897db342035f12223a644cd2aaa9b1a327764590571241bc47d148cade",
+    "strict.log": "f2bbbbe8d047b51c3fa7dd34b7624ca0b8d537836577253f15251c1460bccf51"
+  }
+}

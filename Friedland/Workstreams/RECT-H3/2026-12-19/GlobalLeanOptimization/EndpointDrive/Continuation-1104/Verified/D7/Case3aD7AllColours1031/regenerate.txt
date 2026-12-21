@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+B=${1:?workspace}; S=${2:?staging}
+D="$B/h3-case3a-d7-1031"
+for g in 7 0 1 2 3 4 5 6; do
+  echo "QUEUE D7 colour $g"
+  if [[ -s "$D/obj/Case3aD7Color${g}Cert1031.olean" ]]; then echo "existing D7 colour $g (archive seal checks cached K)"; continue; fi
+  if ! timeout 105 bash "$D/replay-colour.sh" "$B" "$g" >"$S/log/D7-colour-$g.queue" 2>&1; then
+    cat "$S/log/D7-colour-$g.queue"; exit 1
+  fi
+  cat "$S/log/D7-colour-$g.queue"
+done
+U=/tmp/h3-case3a-divisible-0925/obj
+T=$B/h3-third-legacy-exact; R=$B/h3-durable-restart; W=$B/h3-g9-third-exact
+export PATH="$B/h3-recovery-tools/lean-4.33.1-linux/bin:$PATH"
+export LEAN_PATH="$D/obj:/tmp/h3-case3a-odd-0959/obj:/tmp/h3-case3a-two-0941/obj:$U:$B/h3-spine-2247/obj:$B/h3-shared-spine-arithmetic/obj:$B/h3-centered-width-recovery/reduced-rank-budget-I/obj:/tmp/centered-width-recovery/obj:$B/h3-centered-next25/obj:$B/h3-centered-next42/obj:$B/h3-centered-next74/obj:$W/obj:$B/h3-sixone-eta-overlay/obj:$T/wide-analytic-obj:$T/archive-binary-obj:$T/obj:$B/h3-third-geometry-rehydrate/obj:$R/obj:$B/h3-recovery-publish/ThirdGap:$B/h3-g29-rehydrate/obj:$B/h3-band-rehydrate/obj"
+cd "$B/h3-restored-v4"
+outs=()
+for g in {0..7}; do outs+=(--input "$D/obj/Case3aD7Color${g}Cert1031.olean"); done
+outs+=(--input "$D/obj/Case3aD7Actual1031.olean" --input /tmp/h3-case3a-odd-0959/obj/OddSecondOverlap1000.olean)
+run() {
+  local n=$1; shift
+  if [[ -s "$D/obj/$n.olean" ]]; then echo "existing D7 $n (archive seal checks cached K)"; return; fi
+  timeout 110 python3 "$W/run-process-metrics.py" lake env python3 "$R/replay_unit.py" \
+    --project "$PWD" --source "$D/$n.lean" --objects "$D/obj" --store "$R/sealed" \
+    --lock "$B/h3-recovery-tools/lean.lock" --recipe "$S/replay-all-1104.sh" --timeout 40 \
+    --position "Case3a:D7:1104:$n" "$@" |& tee "$S/log/$n.queue"
+}
+run Case3aD7AllColours1031 "${outs[@]}" --decl "RectangularH3.Case3aD7.grid_13_36_360_1031"
+run Case3aD7FixedRank1031 --input "$D/obj/Case3aD7AllColours1031.olean" \
+  --input "$W/obj/Case3aLowRoute.olean" --decl "RectangularH3.Backwards107.valid_case3a_d7_fixed_rank_1031" \
+  --decl "RectangularH3.Backwards107.case3a_d7_rank_iff_1031" \
+  --decl "RectangularH3.Backwards107.case3a_d7_grid_353_through_360_1031"

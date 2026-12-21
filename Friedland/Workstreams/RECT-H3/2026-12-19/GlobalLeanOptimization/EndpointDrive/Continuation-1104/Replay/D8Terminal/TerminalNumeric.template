@@ -1,0 +1,45 @@
+import ModularLift
+
+namespace RectangularH3.LowDeficit.BAND.D8Terminal
+open Matrix
+open scoped BigOperators Matrix
+abbrev F := ZMod 1009
+abbrev J := Fin 11
+local instance : Fact (1 < 1009) := ⟨by decide⟩
+
+private def rows : Array ℕ := @ROWS@
+private def minorData : Array (Array ℕ) := @MINOR@
+private def inverseData : Array (Array ℕ) := @LEFTINV@
+def readRow (i : J) : Fin 49 := ⟨rows[i.val]! % 49, Nat.mod_lt _ (by decide)⟩
+private def raw (i j : J) : ℤ := ((minorData[i.val]!)[j.val]! : ℕ)
+private def invNum (i j : J) : ℤ := ((inverseData[i.val]!)[j.val]! : ℕ)
+def minor : Matrix J J F := fun i j => (raw i j : F)
+private def leftInv : Matrix J J F := fun i j => (invNum i j : F)
+private def entry (i j : J) : ℤ := ∑ k, invNum i k * raw k j
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 3000000
+private theorem entry_residue : ∀ i j : J, entry i j % 1009 = if i=j then (1:ℤ) else 0 := by
+  decide +kernel
+
+theorem left_inv : leftInv * minor = 1 := by
+  apply Matrix.ext
+  intro i j
+  calc
+    _ = (entry i j : F) := by simp [Matrix.mul_apply, entry, leftInv, minor]
+    _ = (1 : Matrix J J F) i j := by
+      rw [← ZMod.intCast_mod (entry i j) 1009]
+      change (((entry i j) % 1009 : ℤ) : F) = _
+      rw [entry_residue i j, Matrix.one_apply]
+      by_cases hij : i=j <;> simp [hij]
+
+theorem minor_kernel_zero (v : J → F) (h : minor.mulVec v = 0) : v = 0 := by
+  calc
+    v = (1 : Matrix J J F).mulVec v := (Matrix.one_mulVec v).symm
+    _ = (leftInv * minor).mulVec v := by rw [left_inv]
+    _ = leftInv.mulVec (minor.mulVec v) := (Matrix.mulVec_mulVec v leftInv minor).symm
+    _ = 0 := by rw [h, Matrix.mulVec_zero]
+
+#print axioms left_inv
+#print axioms minor_kernel_zero
+end RectangularH3.LowDeficit.BAND.D8Terminal

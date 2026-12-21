@@ -1,0 +1,61 @@
+BandD8Physical1104.lean:30:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d8.coordZ ⟨d8.c + ↑j, ?m.41⟩ ?i
+in the target expression
+  d8.coordZ ⟨375 + ↑j, ⋯⟩ i = case3aD8WindowWeight1104 j i
+
+j : Fin 62
+i : Fin 375
+⊢ d8.coordZ ⟨375 + ↑j, ⋯⟩ i = case3aD8WindowWeight1104 j i
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Decidable.byContradiction fun a => case3aD8WindowWeight_actual1104._proof_1 j this a
+  has type
+    @LT.lt ℕ instLTNat (375 + ↑j) 437
+  but is expected to have type
+    @LT.lt ℕ instLTNat (375 + ↑j) d8.r
+  in the application
+    id (Decidable.byContradiction fun a => case3aD8WindowWeight_actual1104._proof_1 j this a)
+BandD8Physical1104.lean:61:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((tangentMatrix ?x ?y ?z)ᵀ *ᵥ ?u) (?t, Sum.inl ?i)
+in the target expression
+  ((tangentMatrix d8.coordX d8.coordY d8.coordZ)ᵀ *ᵥ u) (t, Sum.inl i) = 0 (t, Sum.inl i)
+
+case left
+u : TensorIndex 13 38 375 → ZMod 1009
+h : (tangentMatrix d8.coordX d8.coordY d8.coordZ)ᵀ *ᵥ u = 0
+j : Fin 62
+t : Fin d8.r := ⟨375 + ↑j, ⋯⟩
+hm : ∀ (s : Fin 375), d8.coordZ t s = case3aD8WindowWeight1104 j s
+i : Fin 13
+hi : ((tangentMatrix d8.coordX d8.coordY d8.coordZ)ᵀ *ᵥ u) (t, Sum.inl i) = 0 (t, Sum.inl i)
+⊢ ∑ s, case3aD8WindowWeight1104 j s * ∑ v, d8.coordY t v * u (i, v, s) = 0
+BandD8Physical1104.lean:65:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((tangentMatrix ?x ?y ?z)ᵀ *ᵥ ?u) (?t, Sum.inr (Sum.inl ?j))
+in the target expression
+  ((tangentMatrix d8.coordX d8.coordY d8.coordZ)ᵀ *ᵥ u) (t, Sum.inr (Sum.inl v)) = 0 (t, Sum.inr (Sum.inl v))
+
+case right
+u : TensorIndex 13 38 375 → ZMod 1009
+h : (tangentMatrix d8.coordX d8.coordY d8.coordZ)ᵀ *ᵥ u = 0
+j : Fin 62
+t : Fin d8.r := ⟨375 + ↑j, ⋯⟩
+hm : ∀ (s : Fin 375), d8.coordZ t s = case3aD8WindowWeight1104 j s
+v : Fin 38
+hv : ((tangentMatrix d8.coordX d8.coordY d8.coordZ)ᵀ *ᵥ u) (t, Sum.inr (Sum.inl v)) = 0 (t, Sum.inr (Sum.inl v))
+⊢ ∑ s, case3aD8WindowWeight1104 j s * ∑ i, d8.coordX t i * u (i, v, s) = 0
+'RectangularH3.LowDeficit.BAND.case3aD8Input_parameters1104' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.LowDeficit.BAND.case3aD8WindowWeight_actual1104' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.LowDeficit.BAND.case3aD8Window_equations1104' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+real	0m2.724s
+user	0m1.926s
+sys	0m0.788s
+strict-exit=1

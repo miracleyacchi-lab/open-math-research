@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialHighAfterDirectFourA5ShortNe241104",
+    "source": "f4aff01c146cc467405445baefbcb5b821377275725ae98e60374caae58d8343",
+    "inputs": {
+      "A5ActualWidthShortNe241104.olean": "4d7442c9fbd6042665735b1adb7dd757e591abee9672d787181ff66df9f9d485",
+      "OfficialHighAfterDirectFourA5Ge29Thin1031.olean": "58e23bf0cc90f7d9a0729da0abd422b456cd8aff758238501b1ab4d615ca28f5"
+    },
+    "recipe": "c51eb75fd349697422335af858ccfdf4605093fdc3eb0665e74139c6c66a9d15",
+    "decls": [
+      "RectangularH3.Backwards107.thirdA5ShortNe24_valid_1104",
+      "RectangularH3.Backwards107.official_high_after_direct_four_a5_short_ne24_1104"
+    ],
+    "position": "Case3a:DirectFourA5ShortNe24:1104:OfficialHighAfterDirectFourA5ShortNe241104",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialHighAfterDirectFourA5ShortNe241104.olean",
+      "OfficialHighAfterDirectFourA5ShortNe241104.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.927
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.523
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialHighAfterDirectFourA5ShortNe241104"
+    ],
+    "exit": 0,
+    "seconds": 5.189
+  },
+  "sha256": {
+    "AxiomAudit.lean": "b338d1f2bfe911e833245b7229d014dca1618805a10c74829e624c4f877ae212",
+    "OfficialHighAfterDirectFourA5ShortNe241104.lean": "f4aff01c146cc467405445baefbcb5b821377275725ae98e60374caae58d8343",
+    "OfficialHighAfterDirectFourA5ShortNe241104.olean": "f54734141e23556ec6c0088caffc6330aa2b5f9dcdbbd264a9766208c1300b88",
+    "axioms.log": "a2b90f3f5539cca518cee36d6eaefd00a8b7bbedcacbfed589d1a289a3651921",
+    "inputs/A5ActualWidthShortNe241104.olean": "4d7442c9fbd6042665735b1adb7dd757e591abee9672d787181ff66df9f9d485",
+    "inputs/OfficialHighAfterDirectFourA5Ge29Thin1031.olean": "58e23bf0cc90f7d9a0729da0abd422b456cd8aff758238501b1ab4d615ca28f5",
+    "kernel.log": "a60470afd2bbf5041a408990e166cf7ea0b6a75662cd5072de2623cd335da5a3",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "c51eb75fd349697422335af858ccfdf4605093fdc3eb0665e74139c6c66a9d15",
+    "strict.log": "a2b90f3f5539cca518cee36d6eaefd00a8b7bbedcacbfed589d1a289a3651921"
+  }
+}

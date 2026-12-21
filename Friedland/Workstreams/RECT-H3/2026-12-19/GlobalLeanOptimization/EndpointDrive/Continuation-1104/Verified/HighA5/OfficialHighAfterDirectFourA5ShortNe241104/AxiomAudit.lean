@@ -1,0 +1,3 @@
+import OfficialHighAfterDirectFourA5ShortNe241104
+#print axioms RectangularH3.Backwards107.thirdA5ShortNe24_valid_1104
+#print axioms RectangularH3.Backwards107.official_high_after_direct_four_a5_short_ne24_1104

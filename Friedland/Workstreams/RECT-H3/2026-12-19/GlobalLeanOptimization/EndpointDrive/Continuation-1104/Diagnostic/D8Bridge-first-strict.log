@@ -1,0 +1,38 @@
+BandD8WindowMatrix1104.lean:33:4: error: Tactic `assumption` failed
+
+case isTrue
+t : Fin d8.r
+v : Fin 13 × Fin 38 → F
+i : Fin 49
+hi : ↑i < 12
+⊢ (∑ x, ∑ x_1, if ↑x = ↑i + 1 then d8.coordY t x_1 * v (x, x_1) else 0) = ∑ k, d8.coordY t k * v (⟨↑i + 1, ⋯⟩, k)
+BandD8WindowMatrix1104.lean:38:4: error: Tactic `assumption` failed
+
+case isFalse
+t : Fin d8.r
+v : Fin 13 × Fin 38 → F
+i : Fin 49
+hi : ¬↑i < 12
+k : Fin 13
+a✝ : k ∈ Finset.univ
+⊢ (∑ x, if ↑x = ↑i - 11 then d8.coordX t k * v (k, x) else 0) = d8.coordX t k * v (k, ⟨↑i - 11, ⋯⟩)
+BandD8WindowMatrix1104.lean:69:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'RectangularH3.LowDeficit.BAND.case3aD8Retained_apply1104' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.LowDeficit.BAND.case3aD8Test_support1104' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.LowDeficit.BAND.case3aD8Test_of_conormal1104' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+real	0m2.959s
+user	0m2.282s
+sys	0m0.694s
+strict-exit=1

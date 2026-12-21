@@ -1,0 +1,68 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "Case3aD7FixedRank1031",
+    "source": "9584f0cfee5a3860b53b185dc379e5af7e8759a1a6e7745e7cf507bbcca6985e",
+    "inputs": {
+      "Case3aD7AllColours1031.olean": "82a059e01726f28426f41c716ea92e29409255585ddae8f7b81f7e43e7c6f701",
+      "Case3aLowRoute.olean": "ca174a022e78ea65314d1429d4615b9c5e53ef96ae70f3a2d93466b9c7e8d4b0"
+    },
+    "recipe": "5e82f1897db342035f12223a644cd2aaa9b1a327764590571241bc47d148cade",
+    "decls": [
+      "RectangularH3.Backwards107.valid_case3a_d7_fixed_rank_1031",
+      "RectangularH3.Backwards107.case3a_d7_rank_iff_1031",
+      "RectangularH3.Backwards107.case3a_d7_grid_353_through_360_1031"
+    ],
+    "position": "Case3a:D7:1104:Case3aD7FixedRank1031",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "Case3aD7FixedRank1031.olean",
+      "Case3aD7FixedRank1031.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.474
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.077
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "Case3aD7FixedRank1031"
+    ],
+    "exit": 0,
+    "seconds": 3.391
+  },
+  "sha256": {
+    "AxiomAudit.lean": "4ae8f35b11c667527cc153769cd5a6d2cfd17daec6013e812e22828fb61a1dcd",
+    "Case3aD7FixedRank1031.lean": "9584f0cfee5a3860b53b185dc379e5af7e8759a1a6e7745e7cf507bbcca6985e",
+    "Case3aD7FixedRank1031.olean": "a7c984aa460bbd8cd9a534e75cf2c8240f869dbd7ecf58fc9c8b1d0811bf06e3",
+    "axioms.log": "9a3e48dc980605ac5b39104744e4cc8149a9f387d71bdb2f1fde6cae43b10b27",
+    "inputs/Case3aD7AllColours1031.olean": "82a059e01726f28426f41c716ea92e29409255585ddae8f7b81f7e43e7c6f701",
+    "inputs/Case3aLowRoute.olean": "ca174a022e78ea65314d1429d4615b9c5e53ef96ae70f3a2d93466b9c7e8d4b0",
+    "kernel.log": "a576ec0f4a4e241443d6ccda61b3e1287f19703df6f09f435b3a07643fa54878",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "5e82f1897db342035f12223a644cd2aaa9b1a327764590571241bc47d148cade",
+    "strict.log": "9a3e48dc980605ac5b39104744e4cc8149a9f387d71bdb2f1fde6cae43b10b27"
+  }
+}

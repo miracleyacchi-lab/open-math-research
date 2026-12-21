@@ -1,0 +1,58 @@
+BandCarryAllIntroduced1104.lean:82:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (↑i < cap (j + 1)) ?m.223 ?m.224
+in the target expression
+  (fresh i *ᵥ fun k => v (Sum.inr (⟨i, ⋯⟩, k))) = u i
+
+case isFalse
+K : Type u_1
+inst✝ : Field K
+c e f l : ℕ
+cap dim : ℕ → ℕ
+fresh : Fin c → Matrix (Fin e) (Fin f) K
+B : (j : ℕ) → Matrix (windowVars cap dim j) (Fin (dim (j + 1))) K
+test : ℕ → (Fin c → Fin e → K) → Fin l → K
+u : Fin c → Fin e → K
+n : ℕ
+empty : cap 0 = 0
+hFresh : ∀ (i : Fin c), ∃ ξ, fresh i *ᵥ ξ = u i
+hTest : ∀ j < n, test j u = 0
+hSupport : ∀ j < n, ∀ (r s : Fin c → Fin e → K), (∀ (i : Fin c), ↑i < cap (j + 1) → r i = s i) → test j r = test j s
+hKernel :
+  ∀ j < n,
+    ∀ (x : windowVars cap dim j → K),
+      test j (bandPreRead1104 cap dim j fresh (bandAllRead1104 cap dim fresh B j) x) = 0 → ∃ z, B j *ᵥ z = x
+ξ : Fin c → Fin f → K := fun i => Classical.choose ⋯
+hξ : ∀ (i : Fin c), fresh i *ᵥ ξ i = u i
+j : ℕ
+ih : j ≤ n → ∃ x, ∀ (i : Fin c), ↑i < cap j → bandAllRead1104 cap dim fresh B j x i = u i
+hj : j + 1 ≤ n
+hj' : j < n
+old : Fin (dim j) → K
+hold : ∀ (i : Fin c), ↑i < cap j → bandAllRead1104 cap dim fresh B j old i = u i
+v : windowVars cap dim j → K := Sum.elim old fun p => ξ (↑p.1) p.2
+i : Fin c
+hi : ↑i < cap (j + 1)
+h✝ : ¬↑i < cap j
+⊢ (fresh i *ᵥ fun k => v (Sum.inr (⟨i, ⋯⟩, k))) = u i
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨i, ⋯⟩
+  has type
+    { i // cap j ≤ ↑i ∧ ↑i < cap (j + 1) }
+  but is expected to have type
+    introduced cap j
+  in the application
+    Prod.mk ⟨i, ⋯⟩
+BandCarryAllIntroduced1104.lean:110:8: error: No goals to be solved
+'RectangularH3.LowDeficit.BAND.bandAllRead_represents1104' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.LowDeficit.BAND.bandAllRead_zero1104' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+real	0m1.829s
+user	0m1.470s
+sys	0m0.398s
+strict-exit=1
