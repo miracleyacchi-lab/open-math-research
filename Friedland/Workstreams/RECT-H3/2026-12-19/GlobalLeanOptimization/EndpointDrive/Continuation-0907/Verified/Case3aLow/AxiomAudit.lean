@@ -1,0 +1,5 @@
+import Case3aLowRoute
+#print axioms RectangularH3.Backwards107.case3a_small_rainbow_area
+#print axioms RectangularH3.Backwards107.case3a_rainbow_small_width
+#print axioms RectangularH3.Backwards107.case3a_nine_rainbow_or_small
+#print axioms RectangularH3.Backwards107.case3a_from_fixed_rank_endpoint
