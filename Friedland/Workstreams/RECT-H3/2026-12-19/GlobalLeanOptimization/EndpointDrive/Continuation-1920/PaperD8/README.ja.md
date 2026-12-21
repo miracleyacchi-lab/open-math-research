@@ -1,0 +1,10 @@
+# Paper D8/BAND common output, and D8 linked witness candidate
+
+- PaperGaleFullRows1920 and PaperGaleCompleteRows1920 formalize the final common complex relation/actual third factor bridge. The latter perturbs Γ on the same affine coefficient space, intersecting the full-row-rank and genuine finite relation injectivity opens while preserving actual x/y.
+- LinkedQuotient1920 formalizes the small quotient linear algebra given its core, alternative and shared-matrix receipts. This is not a claimed full linked witness by itself.
+- linked15_numeric.py reads the exact frozen NPZ by hash. Linked15GF1009.json is numerical only. One fixed predetermined 15-mark candidate was tested, no randomized proof or alternate coordinate seed. Linked15SharedRow0_1920 checks the actual shared H first-row readback (8 components) by carry-bounded packed identities, not the full shared rank. Failed elaborations and time-limited actual consumer attempts are preserved in diagnostics.
+- Full paper-proof plan and open missing assumptions are in AUDIT.ja.md. Actual mixed inequalities and existing numeric route have not been replaced. No unconditional D8/BAND GridSpan or official exclusion is added.
+
+Verify only current accepted files from ACCEPTED-SHA256SUMS / Verified/SOURCES; generated or attempted sources in Pending/SOURCES are never counted. Existing -j1 -M3350, strict22/K17 and 41s shared lock stay unchanged.
+
+Final status at the 19:34 JST no-new-lease cutoff: five accepted modules. The fixed actual linked consumer D8LinkedActual1920 remains source-only/strict-rejected as a module: the original tightly coupled attempt hit 22s, but after factoring LinkedStencil1920 the complete theorem elaborated with only the three standard axioms in 3.588s (3,283,832KiB). Strict returned 1 solely for an unused pattern variable; the repaired replay never entered before the cutoff, and independent check was not run. Do not count the resulting object or theorem as accepted. On resume verify only the corrected source, then supply the outstanding actual Q/core/alternative/inverse certificates. No legacy mixed or official scope changes.

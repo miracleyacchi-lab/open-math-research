@@ -1,0 +1,293 @@
+PaperGaleCompleteRows1920.lean:29:4: error: unsolved goals
+case pos
+a b r h : ℕ
+hle : h ≤ r
+x : Fin r → Fin a → ℂ
+y : Fin r → Fin b → ℂ
+Γ₀ : Matrix (Fin h) (Fin r) ℂ
+h₀ : GaleDirect id Γ₀ x y
+S : Type := Fin h × Fin r
+z : Vars (Fin a) (Fin b) (Fin r) → ℂ :=
+  fun x_1 =>
+    match x_1 with
+    | (p, i) => Sum.elim (x p) (y p) i
+Γ : (S → ℂ) → Matrix (Fin h) (Fin r) ℂ := fun g i j => g (i, j)
+P : Matrix (GaleRow (Fin a) (Fin b) (Fin r) (Fin r) (Fin h)) (Fin r × Fin b × Fin a) (MvPolynomial S ℂ) :=
+  fun u x =>
+    match x with
+    | (t, j, i) =>
+      match u with
+      | Sum.inl (l, k, v) => if j = k ∧ i = v then X (l, t) else 0
+      | Sum.inr u => C ((test id fun x x_1 => 0).map (⇑(eval z)) (Sum.inr u) (t, j, i))
+g : S → ℂ
+t : Fin r
+j : Fin b
+i : Fin a
+l : Fin h
+k : Fin b
+v : Fin a
+hc : j = k ∧ i = v
+⊢ Matrix.map
+      (fun u x =>
+        match u with
+        | Sum.inl (l, k, v) => if x.2.1 = k ∧ x.2.2 = v then X (l, x.1) else 0
+        | Sum.inr u =>
+          C
+            ((eval z)
+              (if x.1 = u.1 then
+                match u.2 with
+                | Sum.inl p => X (p, Sum.inr x.2.1) * X (p, Sum.inl x.2.2)
+                | Sum.inr (Sum.inl l) => if x.2.2 = l then X (u.1, Sum.inr x.2.1) else 0
+                | Sum.inr (Sum.inr k) => if x.2.1 = k then X (u.1, Sum.inl x.2.2) else 0
+              else 0)))
+      (⇑(eval g)) (Sum.inl (l, k, v)) (t, k, v) =
+    g (l, t)
+
+case neg
+a b r h : ℕ
+hle : h ≤ r
+x : Fin r → Fin a → ℂ
+y : Fin r → Fin b → ℂ
+Γ₀ : Matrix (Fin h) (Fin r) ℂ
+h₀ : GaleDirect id Γ₀ x y
+S : Type := Fin h × Fin r
+z : Vars (Fin a) (Fin b) (Fin r) → ℂ :=
+  fun x_1 =>
+    match x_1 with
+    | (p, i) => Sum.elim (x p) (y p) i
+Γ : (S → ℂ) → Matrix (Fin h) (Fin r) ℂ := fun g i j => g (i, j)
+P : Matrix (GaleRow (Fin a) (Fin b) (Fin r) (Fin r) (Fin h)) (Fin r × Fin b × Fin a) (MvPolynomial S ℂ) :=
+  fun u x =>
+    match x with
+    | (t, j, i) =>
+      match u with
+      | Sum.inl (l, k, v) => if j = k ∧ i = v then X (l, t) else 0
+      | Sum.inr u => C ((test id fun x x_1 => 0).map (⇑(eval z)) (Sum.inr u) (t, j, i))
+g : S → ℂ
+t : Fin r
+j : Fin b
+i : Fin a
+l : Fin h
+k : Fin b
+v : Fin a
+hc : ¬(j = k ∧ i = v)
+⊢ Matrix.map
+      (fun u x =>
+        match u with
+        | Sum.inl (l, k, v) => if x.2.1 = k ∧ x.2.2 = v then X (l, x.1) else 0
+        | Sum.inr u =>
+          C
+            ((eval z)
+              (if x.1 = u.1 then
+                match u.2 with
+                | Sum.inl p => X (p, Sum.inr x.2.1) * X (p, Sum.inl x.2.2)
+                | Sum.inr (Sum.inl l) => if x.2.2 = l then X (u.1, Sum.inr x.2.1) else 0
+                | Sum.inr (Sum.inr k) => if x.2.1 = k then X (u.1, Sum.inl x.2.2) else 0
+              else 0)))
+      (⇑(eval g)) (Sum.inl (l, k, v)) (t, j, i) =
+    0
+PaperGaleCompleteRows1920.lean:30:4: error: unsolved goals
+case inr.inl
+a b r h : ℕ
+hle : h ≤ r
+x : Fin r → Fin a → ℂ
+y : Fin r → Fin b → ℂ
+Γ₀ : Matrix (Fin h) (Fin r) ℂ
+h₀ : GaleDirect id Γ₀ x y
+S : Type := Fin h × Fin r
+z : Vars (Fin a) (Fin b) (Fin r) → ℂ :=
+  fun x_1 =>
+    match x_1 with
+    | (p, i) => Sum.elim (x p) (y p) i
+Γ : (S → ℂ) → Matrix (Fin h) (Fin r) ℂ := fun g i j => g (i, j)
+P : Matrix (GaleRow (Fin a) (Fin b) (Fin r) (Fin r) (Fin h)) (Fin r × Fin b × Fin a) (MvPolynomial S ℂ) :=
+  fun u x =>
+    match x with
+    | (t, j, i) =>
+      match u with
+      | Sum.inl (l, k, v) => if j = k ∧ i = v then X (l, t) else 0
+      | Sum.inr u => C ((test id fun x x_1 => 0).map (⇑(eval z)) (Sum.inr u) (t, j, i))
+g : S → ℂ
+t : Fin r
+j : Fin b
+i : Fin a
+q p : Fin r
+⊢ Matrix.map
+      (fun u x =>
+        match u with
+        | Sum.inl (l, k, v) => if x.2.1 = k ∧ x.2.2 = v then X (l, x.1) else 0
+        | Sum.inr u =>
+          C
+            ((eval z)
+              (if x.1 = u.1 then
+                match u.2 with
+                | Sum.inl p => X (p, Sum.inr x.2.1) * X (p, Sum.inl x.2.2)
+                | Sum.inr (Sum.inl l) => if x.2.2 = l then X (u.1, Sum.inr x.2.1) else 0
+                | Sum.inr (Sum.inr k) => if x.2.1 = k then X (u.1, Sum.inl x.2.2) else 0
+              else 0)))
+      (⇑(eval g)) (Sum.inr (q, Sum.inl p)) (t, j, i) =
+    (eval z) (if t = q then X (p, Sum.inr j) * X (p, Sum.inl i) else 0)
+
+case inr.inr.inl
+a b r h : ℕ
+hle : h ≤ r
+x : Fin r → Fin a → ℂ
+y : Fin r → Fin b → ℂ
+Γ₀ : Matrix (Fin h) (Fin r) ℂ
+h₀ : GaleDirect id Γ₀ x y
+S : Type := Fin h × Fin r
+z : Vars (Fin a) (Fin b) (Fin r) → ℂ :=
+  fun x_1 =>
+    match x_1 with
+    | (p, i) => Sum.elim (x p) (y p) i
+Γ : (S → ℂ) → Matrix (Fin h) (Fin r) ℂ := fun g i j => g (i, j)
+P : Matrix (GaleRow (Fin a) (Fin b) (Fin r) (Fin r) (Fin h)) (Fin r × Fin b × Fin a) (MvPolynomial S ℂ) :=
+  fun u x =>
+    match x with
+    | (t, j, i) =>
+      match u with
+      | Sum.inl (l, k, v) => if j = k ∧ i = v then X (l, t) else 0
+      | Sum.inr u => C ((test id fun x x_1 => 0).map (⇑(eval z)) (Sum.inr u) (t, j, i))
+g : S → ℂ
+t : Fin r
+j : Fin b
+i : Fin a
+q : Fin r
+v : Fin a
+⊢ Matrix.map
+      (fun u x =>
+        match u with
+        | Sum.inl (l, k, v) => if x.2.1 = k ∧ x.2.2 = v then X (l, x.1) else 0
+        | Sum.inr u =>
+          C
+            ((eval z)
+              (if x.1 = u.1 then
+                match u.2 with
+                | Sum.inl p => X (p, Sum.inr x.2.1) * X (p, Sum.inl x.2.2)
+                | Sum.inr (Sum.inl l) => if x.2.2 = l then X (u.1, Sum.inr x.2.1) else 0
+                | Sum.inr (Sum.inr k) => if x.2.1 = k then X (u.1, Sum.inl x.2.2) else 0
+              else 0)))
+      (⇑(eval g)) (Sum.inr (q, Sum.inr (Sum.inl v))) (t, j, i) =
+    (eval z) (if t = q then if i = v then X (q, Sum.inr j) else 0 else 0)
+
+case inr.inr.inr
+a b r h : ℕ
+hle : h ≤ r
+x : Fin r → Fin a → ℂ
+y : Fin r → Fin b → ℂ
+Γ₀ : Matrix (Fin h) (Fin r) ℂ
+h₀ : GaleDirect id Γ₀ x y
+S : Type := Fin h × Fin r
+z : Vars (Fin a) (Fin b) (Fin r) → ℂ :=
+  fun x_1 =>
+    match x_1 with
+    | (p, i) => Sum.elim (x p) (y p) i
+Γ : (S → ℂ) → Matrix (Fin h) (Fin r) ℂ := fun g i j => g (i, j)
+P : Matrix (GaleRow (Fin a) (Fin b) (Fin r) (Fin r) (Fin h)) (Fin r × Fin b × Fin a) (MvPolynomial S ℂ) :=
+  fun u x =>
+    match x with
+    | (t, j, i) =>
+      match u with
+      | Sum.inl (l, k, v) => if j = k ∧ i = v then X (l, t) else 0
+      | Sum.inr u => C ((test id fun x x_1 => 0).map (⇑(eval z)) (Sum.inr u) (t, j, i))
+g : S → ℂ
+t : Fin r
+j : Fin b
+i : Fin a
+q : Fin r
+v : Fin b
+⊢ Matrix.map
+      (fun u x =>
+        match u with
+        | Sum.inl (l, k, v) => if x.2.1 = k ∧ x.2.2 = v then X (l, x.1) else 0
+        | Sum.inr u =>
+          C
+            ((eval z)
+              (if x.1 = u.1 then
+                match u.2 with
+                | Sum.inl p => X (p, Sum.inr x.2.1) * X (p, Sum.inl x.2.2)
+                | Sum.inr (Sum.inl l) => if x.2.2 = l then X (u.1, Sum.inr x.2.1) else 0
+                | Sum.inr (Sum.inr k) => if x.2.1 = k then X (u.1, Sum.inl x.2.2) else 0
+              else 0)))
+      (⇑(eval g)) (Sum.inr (q, Sum.inr (Sum.inr v))) (t, j, i) =
+    (eval z) (if t = q then if j = v then X (q, Sum.inl i) else 0 else 0)
+PaperGaleCompleteRows1920.lean:43:48: error: unsolved goals
+a b r h : ℕ
+hle : h ≤ r
+x : Fin r → Fin a → ℂ
+y : Fin r → Fin b → ℂ
+Γ₀ : Matrix (Fin h) (Fin r) ℂ
+h₀ : GaleDirect id Γ₀ x y
+S : Type := Fin h × Fin r
+z : Vars (Fin a) (Fin b) (Fin r) → ℂ :=
+  fun x_1 =>
+    match x_1 with
+    | (p, i) => Sum.elim (x p) (y p) i
+Γ : (S → ℂ) → Matrix (Fin h) (Fin r) ℂ := fun g i j => g (i, j)
+P : Matrix (GaleRow (Fin a) (Fin b) (Fin r) (Fin r) (Fin h)) (Fin r × Fin b × Fin a) (MvPolynomial S ℂ) :=
+  fun u x =>
+    match x with
+    | (t, j, i) =>
+      match u with
+      | Sum.inl (l, k, v) => if j = k ∧ i = v then X (l, t) else 0
+      | Sum.inr u => C ((test id fun x x_1 => 0).map (⇑(eval z)) (Sum.inr u) (t, j, i))
+hp : ∀ (g : S → ℂ), P.map ⇑(eval g) = (test id (Γ g)).map ⇑(eval z)
+ho : Contact.Generic fun g => GaleDirect id (Γ g) x y
+Q : Matrix (Fin h) (Fin r) (MvPolynomial S ℂ) := fun i j => X (i, j)
+g : S → ℂ
+i : Fin h
+j : Fin r
+⊢ Matrix.map (fun i j => X (i, j)) (⇑(eval g)) i j = g (i, j)
+PaperGaleCompleteRows1920.lean:47:70: error: unsolved goals
+a b r h : ℕ
+hle : h ≤ r
+x : Fin r → Fin a → ℂ
+y : Fin r → Fin b → ℂ
+Γ₀ : Matrix (Fin h) (Fin r) ℂ
+h₀ : GaleDirect id Γ₀ x y
+S : Type := Fin h × Fin r
+z : Vars (Fin a) (Fin b) (Fin r) → ℂ :=
+  fun x_1 =>
+    match x_1 with
+    | (p, i) => Sum.elim (x p) (y p) i
+Γ : (S → ℂ) → Matrix (Fin h) (Fin r) ℂ := fun g i j => g (i, j)
+P : Matrix (GaleRow (Fin a) (Fin b) (Fin r) (Fin r) (Fin h)) (Fin r × Fin b × Fin a) (MvPolynomial S ℂ) :=
+  fun u x =>
+    match x with
+    | (t, j, i) =>
+      match u with
+      | Sum.inl (l, k, v) => if j = k ∧ i = v then X (l, t) else 0
+      | Sum.inr u => C ((test id fun x x_1 => 0).map (⇑(eval z)) (Sum.inr u) (t, j, i))
+hp : ∀ (g : S → ℂ), P.map ⇑(eval g) = (test id (Γ g)).map ⇑(eval z)
+ho : Contact.Generic fun g => GaleDirect id (Γ g) x y
+Q : Matrix (Fin h) (Fin r) (MvPolynomial S ℂ) := fun i j => X (i, j)
+hq : ∀ (g : S → ℂ), Q.map ⇑(eval g) = Γ g
+w : Fin h → Fin r → ℂ := fun i j => if j = Fin.castLE hle i then 1 else 0
+u : Fin h → ℂ
+i : Fin h
+⊢ (∑ x, if h_1 : ↑x < h then if x = Fin.castLE hle i then u ⟨↑x, ⋯⟩ else 0 else 0) = u i
+PaperGaleCompleteRows1920.lean:61:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+PaperGaleCompleteRows1920.lean:45:14: error: This simp argument is unused:
+  Matrix.map_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Γ, Q]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PaperGaleCompleteRows1920.lean:51:39: error: This simp argument is unused:
+  i.isLt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Γ, w, Matrix.mulVec, dotProduct, ite_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.Gale.exists_full_gale_of_gale1920' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.Gale.grid_of_gale1920' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.659, "peakChildKiB": 3051452}

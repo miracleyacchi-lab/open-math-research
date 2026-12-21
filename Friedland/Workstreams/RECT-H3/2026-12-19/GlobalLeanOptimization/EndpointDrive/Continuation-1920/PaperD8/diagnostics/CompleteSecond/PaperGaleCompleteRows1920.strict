@@ -1,0 +1,39 @@
+PaperGaleCompleteRows1920.lean:51:10: error: Function expected at
+  eval_X ?m.544
+but this term has type
+  (eval ?m.543) (X ?m.544) = ?m.543 ?m.544
+
+Note: Expected a function because this term is being applied to the argument
+  _
+PaperGaleCompleteRows1920.lean:53:70: error: unsolved goals
+a b r h : ℕ
+hle : h ≤ r
+x : Fin r → Fin a → ℂ
+y : Fin r → Fin b → ℂ
+Γ₀ : Matrix (Fin h) (Fin r) ℂ
+h₀ : GaleDirect id Γ₀ x y
+S : Type := Fin h × Fin r
+z : Vars (Fin a) (Fin b) (Fin r) → ℂ :=
+  fun x_1 =>
+    match x_1 with
+    | (p, i) => Sum.elim (x p) (y p) i
+Γ : (S → ℂ) → Matrix (Fin h) (Fin r) ℂ := fun g i j => g (i, j)
+P : Matrix (GaleRow (Fin a) (Fin b) (Fin r) (Fin r) (Fin h)) (Fin r × Fin b × Fin a) (MvPolynomial S ℂ) :=
+  fun u x =>
+    match x with
+    | (t, j, i) =>
+      match u with
+      | Sum.inl (l, k, v) => if j = k ∧ i = v then X (l, t) else 0
+      | Sum.inr u => C ((test id fun x x_1 => 0).map (⇑(eval z)) (Sum.inr u) (t, j, i))
+hp : ∀ (g : S → ℂ), P.map ⇑(eval g) = (test id (Γ g)).map ⇑(eval z)
+ho : Contact.Generic fun g => GaleDirect id (Γ g) x y
+Q : Matrix (Fin h) (Fin r) (MvPolynomial S ℂ) := fun i j => X (i, j)
+hq : ∀ (g : S → ℂ), Q.map ⇑(eval g) = Γ g
+w : Fin h → Fin r → ℂ := fun i j => if j = Fin.castLE hle i then 1 else 0
+u : Fin h → ℂ
+i : Fin h
+hi : ↑(Fin.castLE hle i) < h
+⊢ u ⟨↑(Fin.castLE hle i), hi⟩ = u i
+'RectangularH3.Gale.exists_full_gale_of_gale1920' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.Gale.grid_of_gale1920' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.402, "peakChildKiB": 3057580}
