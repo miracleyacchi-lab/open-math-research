@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialHighAfterDirectFourA5Ge29Thin1031",
+    "source": "1583432d42bd01d057e6bdd0764d79d4357b02c692d3a9b02bd322cf3442f59a",
+    "inputs": {
+      "A5ActualWidthGe29Pending1015.olean": "b1064f80e3a3620292adecb800bfc97ee10c57f2ddfbd2410b36a21178a12838",
+      "OfficialHighAfterDirectFour0959.olean": "1f8732a3961c6d63347f9074ac7284ccfe809fc9175c46e9f031481849df57be"
+    },
+    "recipe": "fd0a4761dda26e2855c63888cf3e3f6ed63a058d0f169a61f730a91eeb1edad7",
+    "decls": [
+      "RectangularH3.Backwards107.thirdA5Ge29Thin_valid_1031",
+      "RectangularH3.Backwards107.official_high_after_direct_four_a5_ge29_thin_1031"
+    ],
+    "position": "Case3a:DirectFourA5Ge29:1031",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialHighAfterDirectFourA5Ge29Thin1031.olean",
+      "OfficialHighAfterDirectFourA5Ge29Thin1031.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.626
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.674
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialHighAfterDirectFourA5Ge29Thin1031"
+    ],
+    "exit": 0,
+    "seconds": 4.53
+  },
+  "sha256": {
+    "AxiomAudit.lean": "1d8f463484d7772f532ea8c619d04bc808c6f806eaa3bc90658d94187b19145b",
+    "OfficialHighAfterDirectFourA5Ge29Thin1031.lean": "1583432d42bd01d057e6bdd0764d79d4357b02c692d3a9b02bd322cf3442f59a",
+    "OfficialHighAfterDirectFourA5Ge29Thin1031.olean": "58e23bf0cc90f7d9a0729da0abd422b456cd8aff758238501b1ab4d615ca28f5",
+    "axioms.log": "fb597cfe0404993dbbd502ef1a983f5fcf4c5c3cf9ce85fa3456d79775631005",
+    "inputs/A5ActualWidthGe29Pending1015.olean": "b1064f80e3a3620292adecb800bfc97ee10c57f2ddfbd2410b36a21178a12838",
+    "inputs/OfficialHighAfterDirectFour0959.olean": "1f8732a3961c6d63347f9074ac7284ccfe809fc9175c46e9f031481849df57be",
+    "kernel.log": "477ab3affc64fe71f018fce7fce835ef9257f0df852a794bf69d2987b1c12a8b",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "fd0a4761dda26e2855c63888cf3e3f6ed63a058d0f169a61f730a91eeb1edad7",
+    "strict.log": "fb597cfe0404993dbbd502ef1a983f5fcf4c5c3cf9ce85fa3456d79775631005"
+  }
+}

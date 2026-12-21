@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "A5ActualWidthGe29Pending1015",
+    "source": "90f4abe16406f8b322163847f7c57ad965199fedf8779acb9e4f8e5b3b7c0f88",
+    "inputs": {
+      "A5ActualWidthThinB1015.olean": "a947316d87ed0da6399db8765806dbc8db3f7c1206c5881f55789639077b598c",
+      "ThirdFourExactTrigger102.olean": "c59603eefabf3bdab3ba14122b7f5a388b38c9cd6f714ac2428e60771ce86e7c"
+    },
+    "recipe": "bfedf5c662568c0fc0aca1a458b14f0479d68304420073409254fa18da2e1ff1",
+    "decls": [
+      "RectangularH3.Backwards107.a5_grid_ge29_lt40_thinB_pending1015",
+      "RectangularH3.Backwards107.a5_grid_ge29_thinB_pending1015"
+    ],
+    "position": "Case3a:DirectFourA5Ge29Pending:1015",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "A5ActualWidthGe29Pending1015.olean",
+      "A5ActualWidthGe29Pending1015.lean"
+    ],
+    "exit": 0,
+    "seconds": 7.362
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.373
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "A5ActualWidthGe29Pending1015"
+    ],
+    "exit": 0,
+    "seconds": 9.573
+  },
+  "sha256": {
+    "A5ActualWidthGe29Pending1015.lean": "90f4abe16406f8b322163847f7c57ad965199fedf8779acb9e4f8e5b3b7c0f88",
+    "A5ActualWidthGe29Pending1015.olean": "b1064f80e3a3620292adecb800bfc97ee10c57f2ddfbd2410b36a21178a12838",
+    "AxiomAudit.lean": "2d8458cbaed499e97321614d1d529ca060245b2d74e52744cc2ccfa57b6b12e1",
+    "axioms.log": "84ccaa8718ac249756b17fe7442bb7b0299e0cd50eb64cde89ae172ba7796fe5",
+    "inputs/A5ActualWidthThinB1015.olean": "a947316d87ed0da6399db8765806dbc8db3f7c1206c5881f55789639077b598c",
+    "inputs/ThirdFourExactTrigger102.olean": "c59603eefabf3bdab3ba14122b7f5a388b38c9cd6f714ac2428e60771ce86e7c",
+    "kernel.log": "ae22a2bb6d7c7476cb7586b6ce7313653c89fb9ae468dbe364f8ec284dab6675",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "bfedf5c662568c0fc0aca1a458b14f0479d68304420073409254fa18da2e1ff1",
+    "strict.log": "84ccaa8718ac249756b17fe7442bb7b0299e0cd50eb64cde89ae172ba7796fe5"
+  }
+}

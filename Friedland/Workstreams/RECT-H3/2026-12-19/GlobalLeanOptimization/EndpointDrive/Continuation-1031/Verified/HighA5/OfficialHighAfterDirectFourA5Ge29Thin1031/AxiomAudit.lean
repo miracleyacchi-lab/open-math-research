@@ -1,0 +1,3 @@
+import OfficialHighAfterDirectFourA5Ge29Thin1031
+#print axioms RectangularH3.Backwards107.thirdA5Ge29Thin_valid_1031
+#print axioms RectangularH3.Backwards107.official_high_after_direct_four_a5_ge29_thin_1031
