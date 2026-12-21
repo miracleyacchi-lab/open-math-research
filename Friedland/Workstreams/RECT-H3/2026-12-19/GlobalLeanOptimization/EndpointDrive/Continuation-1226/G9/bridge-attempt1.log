@@ -1,0 +1,21 @@
+ThirdG9G2SourceBridge1226.lean:16:2: error: unsolved goals
+case left
+K : Type u_1
+X : Type u_2
+Y : Type u_3
+inst✝⁴ : Field K
+inst✝³ : AddCommGroup X
+inst✝² : Module K X
+inst✝¹ : AddCommGroup Y
+inst✝ : Module K Y
+P Q : X →ₗ[K] Y →ₗ[K] K
+xα v : X
+yβ w : Y
+t : K
+hP : P xα = 0
+hQ : Q.flip yβ = 0
+hq : ∀ (x : X), (Q x) yβ = 0
+⊢ t * (P v) yβ + t * (t * (P v) w) = t * ((P v) yβ + t * (P v) w)
+'RectangularH3.ThirdG9.g2_source_bridge_radials' depends on axioms: [propext, sorryAx, Quot.sound]
+'RectangularH3.ThirdG9.g2_source_bridge_cross_limit' depends on axioms: [propext, Quot.sound]
+{"exit": 1, "wallSeconds": 2.429, "peakChildKiB": 1877976}

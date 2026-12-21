@@ -1,0 +1,15 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1226/HigherActualInitialCoreLabels1226.lean:37:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Unique I
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/2ad3bf610b58/h3-higher-1226/HigherActualInitialCoreLabels1226.lean:38:4: error: 'change' tactic failed, pattern
+  ∑ i, (Pi.single i ((F i) (f (Sum.inl i))), 0) + (fun i => (H i) (f (Sum.inr ())), P (f (Sum.inr ()))) = ?m.459
+is not definitionally equal to target
+  (G (Sum.inl default) ∘ₗ LinearMap.proj (Sum.inl default)) f +
+      ∑ a₂, (G (Sum.inr a₂) ∘ₗ LinearMap.proj (Sum.inr a₂)) f =
+    (fun i => (F i) (f (Sum.inl i)) + (H i) (f (Sum.inr ())), P (f (Sum.inr ())))
+'RectangularH3.LowDeficit.higher_actual_initial_core_labels1226' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.466, "peakChildKiB": 2223088}

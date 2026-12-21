@@ -1,0 +1,26 @@
+BandPilotWindow0Row9Sparse1226.lean:30:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?g i
+in the target expression
+  (match Sum.inl ⟨10, ⋯⟩ with
+    | Sum.inl i => ∑ j, win0YSmall j * pairPilotN (↑i, j) f
+    | Sum.inr j => ∑ i, win0XSmall i * pairPilotN (i, ↑j) f) =
+    ∑ k, win0YSmall (nineLead k) * pairPilotN (10, nineLead k) f +
+      ∑ k, if nineTail k = f then win0YSmall (nineY k) else 0
+
+f : Fin 34
+hf : ∀ (k : Fin 8), pairPilotN (10, nineY k) f = if nineTail k = f then 1 else 0
+harm : win0ArmIndex 9 = Sum.inl ⟨10, ⋯⟩
+e : Fin 5 ⊕ Fin 8 ≃ Fin 13 := finSumFinEquiv
+⊢ (match Sum.inl ⟨10, ⋯⟩ with
+    | Sum.inl i => ∑ j, win0YSmall j * pairPilotN (↑i, j) f
+    | Sum.inr j => ∑ i, win0XSmall i * pairPilotN (i, ↑j) f) =
+    ∑ k, win0YSmall (nineLead k) * pairPilotN (10, nineLead k) f +
+      ∑ k, if nineTail k = f then win0YSmall (nineY k) else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    pairPilotN (↑i, j)
+'RectangularH3.LowDeficit.BAND.win0_C9_sparse1226' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+wall=2.369 cpu_user=1.706 cpu_sys=0.638 rss_kib=3100720 exit=1
+strict-exit=1

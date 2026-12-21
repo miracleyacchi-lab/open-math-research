@@ -1,0 +1,12 @@
+BandPilotWindow0Row9Sparse1226.lean:19:75: error: unsolved goals
+f : Fin 34
+hf : ∀ (k : Fin 8), pairPilotN (10, nineY k) f = if nineTail k = f then 1 else 0
+harm : win0ArmIndex 9 = Sum.inl ⟨10, ⋯⟩
+e : Fin 5 ⊕ Fin 8 ≃ Fin 13 := finSumFinEquiv
+⊢ (∑ k, win0YSmall (e (Sum.inl k)) * pairPilotN (10, e (Sum.inl k)) f +
+      ∑ x, if nineTail x = f then win0YSmall (nineY x) else 0) =
+    ∑ k, win0YSmall (nineLead k) * pairPilotN (10, nineLead k) f +
+      ∑ x, if nineTail x = f then win0YSmall (nineY x) else 0
+'RectangularH3.LowDeficit.BAND.win0_C9_sparse1226' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+wall=2.483 cpu_user=1.834 cpu_sys=0.644 rss_kib=3102796 exit=1
+strict-exit=1

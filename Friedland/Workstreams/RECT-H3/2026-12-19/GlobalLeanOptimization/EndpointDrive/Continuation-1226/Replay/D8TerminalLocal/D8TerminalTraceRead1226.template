@@ -1,0 +1,50 @@
+import BandD8TerminalLocalApplication1147
+
+namespace RectangularH3.LowDeficit.BAND.D8Terminal
+open Matrix
+set_option maxRecDepth 30000
+
+/-- Exact dimensions and trace-backed tables for the three pieces used at the
+terminal. These are numerical inputs, not kernel-completeness receipts. -/
+def termDim1226 : Nat → Nat := fun j => if j = 60 then 4 else if j = 61 then 3 else 0
+
+theorem termDim61_1226 : termDim1226 61 = 3 := rfl
+
+private def bankData1226 : Array (Array Nat) := @window 60@
+private def traceFreshOld1226 : Array (Array Nat) := @slice 373@
+private def traceFreshNew1226 : Array (Array Nat) := @slice 374@
+private def traceGet1226 (m : Array (Array Nat)) (i k : ℕ) : F :=
+  ((m[i]!)[k]! : Nat)
+
+def traceTermFresh1226 (i : Fin 375) : Matrix U E F :=
+  fun k j => if i.val = 373 then traceGet1226 traceFreshOld1226 k.val j.val
+    else if i.val = 374 then traceGet1226 traceFreshNew1226 k.val j.val else 0
+
+private abbrev TVars (j : Nat) := windowVars (c := 375) (f := 8) case3aD8Cap1104 termDim1226 j
+
+def traceTermBank1226 (j : Nat) : Matrix (TVars j) (Fin (termDim1226 (j+1))) F :=
+  fun k t =>
+    if j = 60 then
+      let v := match k with
+        | .inl old => old.val
+        | .inr (i,q) => (termDim1226 j) + 8 * (i.val.val - case3aD8Cap1104 j) + q.val
+      traceGet1226 bankData1226 v t.val
+    else 0
+
+theorem trace_fresh373_read1226 : traceTermFresh1226 ⟨373,by decide⟩ = fresh373 := by
+  funext k j
+  rfl
+
+theorem trace_fresh374_read1226 : traceTermFresh1226 ⟨374,by decide⟩ = fresh374 := by
+  funext k j
+  rfl
+
+theorem trace_tail60_read1226 :
+    terminalTail termDim1226 traceTermBank1226 termDim61_1226 = tail60 := by
+  ext k j
+  fin_cases k <;> fin_cases j <;> rfl
+
+#print axioms trace_fresh373_read1226
+#print axioms trace_fresh374_read1226
+#print axioms trace_tail60_read1226
+end RectangularH3.LowDeficit.BAND.D8Terminal

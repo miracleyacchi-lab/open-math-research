@@ -1,0 +1,35 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1226/HigherActualInitialCoreLabels1226.lean:45:6: error: `simp` made no progress
+/workspace/scratch/2ad3bf610b58/h3-higher-1226/HigherActualInitialCoreLabels1226.lean:51:4: error: unsolved goals
+case snd
+I : Type u_1
+Y : Type u_2
+D : Type u_3
+V : I → Type u_4
+inst✝⁹ : Fintype I
+inst✝⁸ : DecidableEq I
+inst✝⁷ : AddCommGroup Y
+inst✝⁶ : Module ℂ Y
+inst✝⁵ : FiniteDimensional ℂ Y
+inst✝⁴ : AddCommGroup D
+inst✝³ : Module ℂ D
+inst✝² : (i : I) → AddCommGroup (V i)
+inst✝¹ : (i : I) → Module ℂ (V i)
+inst✝ : ∀ (i : I), FiniteDimensional ℂ (V i)
+H : (i : I) → Y →ₗ[ℂ] V i
+P : Y →ₗ[ℂ] D
+hP : Function.Surjective ⇑P
+hd : ∀ (i : I), finrank ℂ Y = finrank ℂ (V i)
+hH : ∀ (i : I), Function.Injective ⇑(H i ∘ₗ P.ker.subtype)
+F : (i : I) → Y ≃ₗ[ℂ] V i
+hOnto : Function.Surjective fun pair => (fun i => (F i) (pair.1 i) + (H i) pair.2, P pair.2)
+hKernel : ∀ (ys : I → Y) (v : Y), (∀ (i : I), (F i) (ys i) + (H i) v = 0) ∧ P v = 0 ↔ P v = 0 ∧ ∀ (i : I), ys i = -v
+G : I ⊕ Unit → Y →ₗ[ℂ] ((i : I) → V i) × D :=
+  Sum.elim (fun i => (LinearMap.single ℂ V i ∘ₗ ↑(F i)).prod 0) fun x => (LinearMap.pi H).prod P
+Q : (I ⊕ Unit → Y) →ₗ[ℂ] ((i : I) → V i) × D := higherRowSum G
+f : I ⊕ Unit → Y
+⊢ (∑ i, (Pi.single i ((F i) (f (Sum.inl i))), 0)).2 = 0
+'RectangularH3.LowDeficit.higher_actual_initial_core_labels1226' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.628, "peakChildKiB": 2224588}
