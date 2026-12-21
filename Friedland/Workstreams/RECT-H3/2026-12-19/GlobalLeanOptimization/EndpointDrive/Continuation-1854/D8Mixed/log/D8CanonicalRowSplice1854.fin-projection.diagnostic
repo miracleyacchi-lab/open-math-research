@@ -1,0 +1,21 @@
+D8CanonicalRowSplice1854.lean:23:20: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 1
+  b ≥ 0
+  b - c ≤ -1
+  b - d ≥ 1
+  a ≥ 0
+  a + b ≥ 0
+where
+ a := ↑start
+ b := ↑↑r
+ c := ↑count
+ d := ↑↑⟨key8Marks1828 i - start, ⋯⟩
+'RectangularH3.D8Coordinate.canonicalRowSplice_at1854' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.D8Coordinate.canonicalRowSplice_prior1854' depends on axioms: [propext, Quot.sound]
+{"exit": 1, "wallSeconds": 1.387, "peakChildKiB": 1770740}
