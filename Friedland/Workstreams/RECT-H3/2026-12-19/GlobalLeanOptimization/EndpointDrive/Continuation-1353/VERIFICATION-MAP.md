@@ -24,3 +24,5 @@
 最終固定D8入口：`RectangularH3.Case3aD8Gale.grid_13_38_375_of_two_mod_tests1353`、D8Gale/Verified/D8GaleRepresentatives1353.lean。唯一の未供給引数は `Function.Injective ((integralGaleTest e8 L8 x y).map (Int.castRingHom (ZMod 1009))).mulVec` と同じ `e2 L2` 版。Strict4.155秒/K4.179秒、3,206,108 / 2,774,520 KiB。元整数標点のパック入力 D8GaleRawData1353.lean は別モジュールでStrict0.923秒/K1.788秒（516,532 / 467,560 KiB）。
 
 G29 807次：G29Physical/src/G29Small67PhysicalRow0Pilot1353.lean は固定実行列の第0行、src/G29Small67AXIRow0Pilot1353.lean はその同じ法1009行の8出力。23受理件・原公理監査・成功ハッシュと測定は G29Physical/log、SHA256SUMS、ACCEPTANCE.tsv。全幅βパックでも全detでもない。
+
+G29最終808：G29/Final808 内に両接続の正確なLean型・原ログ・公理・object pin、G29/ACCEPTANCE-20261221T050941Z-22sealed.tsv と SNAPSHOT 同日付。窓全体Strict 127.631/K 106.292秒、wait 5.631/hold 235.718秒。
