@@ -1,0 +1,1 @@
+Verified window 424: concatenate matching verified .tar.gz parts 00–03, check the archive checksum, and restore only into the exact pinned 392 baseline. Raw watchdog exits and any ordinary guarded fallbacks are not proof receipts by themselves. Next456: concatenate parts 00–01, verify next456.sha256 and source manifest; 456 is generated only, not accepted.
