@@ -1,0 +1,1 @@
+Concatenate a17third-objects.tar.gz.part00 through .part03, then check archive.sha256 and extract. Verify the per-file accepted object hashes from ../../Verified/ThirdWing/SHA256SUMS; these are only the new third-cluster receipts on the pinned predecessor.

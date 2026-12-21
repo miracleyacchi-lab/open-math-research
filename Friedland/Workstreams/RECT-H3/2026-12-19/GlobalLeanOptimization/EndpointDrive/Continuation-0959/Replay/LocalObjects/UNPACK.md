@@ -1,0 +1,1 @@
+Concatenate objects.tar.gz.part00 and .part01, verify archive.sha256, then extract into a separate overlay. Check Objects.sha256. These are the newly accepted threshold/current-membership and two HIGHER proof modules, not their previously verified dependencies.
