@@ -1,0 +1,1 @@
+The source/log archive is unsplit. Reassemble BAND-1000-cutoff-oleans.tar.gz by concatenating .part00 through .part05, verify ARCHIVE-SHA256SUMS; the archive contains per-object hashes. REPLAY-ORDER identifies the exact verified modules. This checkpoint does not supply full hA or the physical kernel-transport inputs.
