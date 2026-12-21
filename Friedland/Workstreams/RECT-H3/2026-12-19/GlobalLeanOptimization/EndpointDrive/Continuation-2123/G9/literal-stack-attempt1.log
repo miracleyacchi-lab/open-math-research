@@ -1,0 +1,44 @@
+ThirdG7LiteralStackReadback2123.lean:18:10: error: unsolved goals
+case pos
+I : Type u_2
+inst✝² : DecidableEq I
+R : Type u_4
+R' : Type u_5
+P : Type u_6
+Q : Type u_7
+inst✝¹ : CommRing R
+inst✝ : CommRing R'
+f : R →+* R'
+M : Matrix Q I R
+r : P → I
+j : I
+i : P
+h : r i = j
+⊢ 1 = Sum.elim (fun a b => if r a = b then 1 else 0) (M.map ⇑f) (Sum.inl i) j
+
+case neg
+I : Type u_2
+inst✝² : DecidableEq I
+R : Type u_4
+R' : Type u_5
+P : Type u_6
+Q : Type u_7
+inst✝¹ : CommRing R
+inst✝ : CommRing R'
+f : R →+* R'
+M : Matrix Q I R
+r : P → I
+j : I
+i : P
+h : ¬r i = j
+⊢ 0 = Sum.elim (fun a b => if r a = b then 1 else 0) (M.map ⇑f) (Sum.inl i) j
+'RectangularH3.ThirdG9.g7_left_prefix_stack_readback' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.ThirdG9.g7_right_prefix_stack_readback' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.ThirdG9.g7_literal_frame_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.311, "peakChildKiB": 2413728}

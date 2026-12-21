@@ -1,0 +1,26 @@
+ThirdG7RawPrefixAppend2123.lean:54:8: error: Type mismatch: After simplification, term
+  hx
+ has type
+  @Eq (I → K) (⇑(g7PathEval d t ht) ∘ x) (U (Fin.last s))
+but is expected to have type
+  @Eq (I → K) (⇑(g7PathEval d t ht) ∘ x) (U (Fin.last s))
+ThirdG7RawPrefixAppend2123.lean:57:8: error: Type mismatch: After simplification, term
+  Eq.trans h (hX i)
+ has type
+  @Eq (I → K) (⇑(g7PathEval d t ht) ∘ ⇑g ∘ C.X i) (U i.castSucc)
+but is expected to have type
+  @Eq (I → K) (⇑(g7PathEval d t ht) ∘ ⇑g ∘ C.X i) (U i.castSucc)
+ThirdG7RawPrefixAppend2123.lean:60:8: error: Type mismatch: After simplification, term
+  hy
+ has type
+  @Eq (J → K) (⇑(g7PathEval d t ht) ∘ y) (V (Fin.last s))
+but is expected to have type
+  @Eq (J → K) (⇑(g7PathEval d t ht) ∘ y) (V (Fin.last s))
+ThirdG7RawPrefixAppend2123.lean:63:8: error: Type mismatch: After simplification, term
+  Eq.trans h (hY i)
+ has type
+  @Eq (J → K) (⇑(g7PathEval d t ht) ∘ ⇑g ∘ C.Y i) (V i.castSucc)
+but is expected to have type
+  @Eq (J → K) (⇑(g7PathEval d t ht) ∘ ⇑g ∘ C.Y i) (V i.castSucc)
+'RectangularH3.ThirdG9.g7_raw_path_extend_readback' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.728, "peakChildKiB": 2407948}
