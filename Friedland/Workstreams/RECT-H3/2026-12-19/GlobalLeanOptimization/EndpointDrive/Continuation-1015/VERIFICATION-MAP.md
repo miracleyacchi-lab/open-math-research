@@ -16,3 +16,5 @@ The Lean sources below contain the exact declarations, bound argument types and 
 | D9 one real 18×18 colour; no regional theorem | [physical coefficients](Verified/D9/Case3aD9Chart1015.lean), [colour 0](Verified/D9/Case3aD9Color0Cert1015.lean) | [independent](Verified/D9/Case3aD9Color0Cert1015.kernel), [pending colours and generator](Replay/D9/) |
 
 Source-only pending A5≥29 and G29→424 are not accepted proofs. The 10:15 base f=2 and all earlier accepted files are unchanged. This directory does not contain either an unconditional proof of final H3 or a submission.
+
+Late D9 pass (conditional): [23-block actual consumer and its exact single argument](Verified/D9/Case3aD9Actual1015.lean), [strict](Verified/D9/Case3aD9Actual1015.strict), [independent](Verified/D9/Case3aD9Actual1015.kernel). Consume the full-colour injectivity only after colours 1–9 pass. The Pending/D9 copy of the earlier actual consumer is superseded by this file.
