@@ -1,0 +1,21 @@
+BandCoordinateRoster1458.lean:53:4: error: Tactic `rfl` failed: The left-hand side
+  ↑(rawY (Sum.inr s) (cell w).1 * rawX (Sum.inr s) (cell w).2)
+is not definitionally equal to the right-hand side
+  physical s w
+
+V : Fin 13 → Fin 13 → ZMod 1009
+hv : Gale.pairZero1422 rawX rawY V
+h :
+  (Matrix.mulVec (fun s w => ↑(rawY (Sum.inr s) (e (Sum.inr w)).1) * ↑(rawX (Sum.inr s) (e (Sum.inr w)).2)) fun w =>
+      V (e (Sum.inr w)).1 (e (Sum.inr w)).2) =
+    0
+s : Fin 17
+w : Fin 51
+⊢ ↑(rawY (Sum.inr s) (cell w).1 * rawX (Sum.inr s) (cell w).2) = physical s w
+'RectangularH3.BandCoordinate1458.retained_cell1458' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.BandCoordinate1458.raw_coordinate_zeros1458' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.BandCoordinate1458.raw_pair_restriction1458' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 10.904, "peakChildKiB": 2944344}

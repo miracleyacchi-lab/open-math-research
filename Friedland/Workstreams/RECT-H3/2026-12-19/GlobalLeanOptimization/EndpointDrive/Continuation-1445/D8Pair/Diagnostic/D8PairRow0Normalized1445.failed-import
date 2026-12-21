@@ -1,0 +1,21 @@
+D8PairRow0Normalized1445.lean:11:28: error: Function expected at
+  Matrix
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 437)
+
+Hint: The identifier `Matrix` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+D8PairRow0Normalized1445.lean:17:11: error: Function expected at
+  Matrix
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 437)
+'RectangularH3.Case3aD8Gale.pair_row0_normalized1445' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 1.542, "peakChildKiB": 2026692}

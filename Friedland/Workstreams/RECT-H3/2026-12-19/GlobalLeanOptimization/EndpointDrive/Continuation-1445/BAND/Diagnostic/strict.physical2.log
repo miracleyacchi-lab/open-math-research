@@ -1,0 +1,52 @@
+BandPilotGalePhysical1445.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (retainedArmRows ?x ?y *ᵥ ?v) (Sum.inl ?i)
+in the target expression
+  (retainedArmRows (pilot1395.coordX (repSlot t)) (pilot1395.coordY (repSlot t)) *ᵥ pairPilotN *ᵥ z) (Sum.inl i) = 0
+
+case inl
+t : Big
+z : Fin 34 → ZMod 1009
+h : armsZero1422 xInt yInt (repSlot t) fun j i => (galePairN *ᵥ z) (j, i)
+i : { i // ↑i ≠ 0 }
+⊢ (retainedArmRows (pilot1395.coordX (repSlot t)) (pilot1395.coordY (repSlot t)) *ᵥ pairPilotN *ᵥ z) (Sum.inl i) = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    repSlot t
+  has type
+    Fin 135
+  but is expected to have type
+    Fin pilot1395.r
+  in the application
+    pilot1395.coordX (repSlot t)
+BandPilotGalePhysical1445.lean:42:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (retainedArmRows ?x ?y *ᵥ ?v) (Sum.inr ?j)
+in the target expression
+  (retainedArmRows (pilot1395.coordX (repSlot t)) (pilot1395.coordY (repSlot t)) *ᵥ pairPilotN *ᵥ z) (Sum.inr j) = 0
+
+case inr
+t : Big
+z : Fin 34 → ZMod 1009
+h : armsZero1422 xInt yInt (repSlot t) fun j i => (galePairN *ᵥ z) (j, i)
+j : { j // ↑j ≠ 0 }
+⊢ (retainedArmRows (pilot1395.coordX (repSlot t)) (pilot1395.coordY (repSlot t)) *ᵥ pairPilotN *ᵥ z) (Sum.inr j) = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    repSlot t
+  has type
+    Fin 135
+  but is expected to have type
+    Fin pilot1395.r
+  in the application
+    pilot1395.coordX (repSlot t)
+'RectangularH3.BandPilotGale.gale_physical_pair1445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.BandPilotGale.gale_physical_arm1445' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.BandPilotGale.grid_13_13_95_of_physical_factors1445' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+wall=3.083 cpu_user=2.002 cpu_sys=1.088 rss_kib=3122140 exit=1
+strict-exit=1

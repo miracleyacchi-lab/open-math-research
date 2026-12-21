@@ -1,0 +1,57 @@
+GaleCoordinateComplement1458.lean:11:0: error: automatically included section variable(s) unused in theorem `RectangularH3.Gale.pair_zero_on_coordinate_complement1458`:
+  [Fintype Q]
+  [Fintype W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Q] [Fintype W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+GaleCoordinateComplement1458.lean:36:70: error(lean.invalidField): Invalid field `mulVec`: The environment does not contain `Function.mulVec`, so it is not possible to project the field `mulVec` from an expression
+  fun s w => ↑(y (Sum.inr s) (e (Sum.inr w)).1) * ↑(x (Sum.inr s) (e (Sum.inr w)).2)
+of type `S → W → GaleF1422`
+GaleCoordinateComplement1458.lean:59:38: error(lean.invalidField): Invalid field `mulVec`: The environment does not contain `Function.mulVec`, so it is not possible to project the field `mulVec` from an expression
+  fun c i => Sum.elim (fun x => 0) (fun w => N w i) (e.symm c)
+of type `B × A → G → GaleF1422`
+GaleCoordinateComplement1458.lean:64:10: error: unsolved goals
+case inl
+Q : Type u_1
+W : Type u_2
+A : Type u_3
+B : Type u_4
+G : Type u_6
+inst✝ : Fintype G
+e : Q ⊕ W ≃ B × A
+N : Matrix W G GaleF1422
+V : B → A → GaleF1422
+hz : ∀ (q : Q), V (e (Sum.inl q)).1 (e (Sum.inl q)).2 = 0
+z : G → GaleF1422
+hw : ∀ (w : W), V (e (Sum.inr w)).1 (e (Sum.inr w)).2 = (N *ᵥ z) w
+b : B
+a : A
+q : Q
+he : (b, a) = e (Sum.inl q)
+⊢ V b a = sorry ()
+GaleCoordinateComplement1458.lean:64:19: error: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dotProduct, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GaleCoordinateComplement1458.lean:64:33: error: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mulVec, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+GaleCoordinateComplement1458.lean:64:45: error: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mulVec, dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.Gale.pair_zero_on_coordinate_complement1458' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Gale.pair_zero_on_support1458' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.Gale.extend_support_frame1458' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.105, "peakChildKiB": 2335748}

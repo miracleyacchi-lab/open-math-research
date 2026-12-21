@@ -1,0 +1,13 @@
+D8LargeRelationDonorEight1445.lean:66:2: error: Type mismatch: After simplification, term
+  hR t k (packedR ti)
+ has type
+  ∑ x, ∑ x_1, ↑(paddedLargeU1445 x_1 x) * (↑(L8 x_1 t) * ↑(hr t x k)) =
+    ↑(if ↑(finSumFinEquiv t) = 0 ∧ k = 0 then 1 else 0)
+but is expected to have type
+  ∑ x, ∑ x_1, ↑(paddedLargeU1445 x_1 x) * (↑(L8 x_1 t) * ↑(hr t x k)) =
+    if ↑(finSumFinEquiv (Sum.inl ti)) = 0 ∧ k = 0 then 1 else 0
+'RectangularH3.Case3aD8Gale.large_relation_first_inverse_donor_columns1445' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.612, "peakChildKiB": 3235672}

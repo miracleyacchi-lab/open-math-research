@@ -1,0 +1,29 @@
+ThirdG7DonorResidual1445.lean:14:4: error: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+ThirdG7DonorResidual1445.lean:23:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  donorSecondCoords M r c y
+in the target expression
+  (fun y => donorDualCoords (donorSecondCoords M r c y)) y = L
+
+K : Type u_1
+inst✝³ : Field K
+I : Type u_2
+J : Type u_3
+P : Type u_4
+inst✝² : Fintype J
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+M : Matrix I J K
+r : P → I
+c : P → J
+hp : (M.submatrix r c).det ≠ 0
+L : Dual K (P → K)
+y : J → K
+hy : donorSecondCoords M r c y = g7LinearCoeffs L
+⊢ (fun y => donorDualCoords (donorSecondCoords M r c y)) y = L
+'RectangularH3.ThirdG9.donor_effective_dual_surj' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.donor_first_annihilator_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.donor_second_annihilator_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.donor_literal_residual_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.039, "peakChildKiB": 2398076}

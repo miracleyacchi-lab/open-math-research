@@ -1,0 +1,65 @@
+import D8SharedHData1422
+import D8GaleShared57_1422
+import PackedMatMul1312
+
+namespace RectangularH3.Case3aD8Gale
+open Gale Matrix
+open RectangularH3.Packet.G29Packed
+open scoped BigOperators
+set_option maxRecDepth 30000
+set_option maxHeartbeats 3000000
+abbrev betaR1422 : Nat := 2^27
+def paddedLargeU1445 (r : Fin 8) (e : Fin 57) : Nat :=
+  ((@U@ >>> (10*(57*r.val+e.val))) % 1024) % 1009
+private def weightsR (t : I8) (e : Fin 57) : Nat :=
+  (∑ r : Fin 8, paddedLargeU1445 r e * (L8 r t).toNat) % 1009
+private def hr (t : I8) (e : Fin 57) (k : Fin 8) : Nat :=
+  sharedHnat1422 t e k
+private def rr (t : I8) (k : Fin 8) : Nat := if (finSumFinEquiv t).val=0 ∧ k=0 then 1 else 0
+private def quotWords : Array Nat := @Q@
+private def qr (t : I8) (k : Fin 8) : Nat :=
+  ((quotWords[(finSumFinEquiv t).val]! >>> (17*k.val)) % 131072)
+private def wr (t : I8) (e : Fin 57) := pack betaR1422 (List.ofFn (hr t e))
+/-- Check eight lanes at a time after summing the eight donor weights, rather
+than building a separate 456-by-456 matrix of materialized selected entries. -/
+private theorem packedR : ∀ t : I8, (∑ e : Fin 57, weightsR t e * wr t e) =
+    pack betaR1422 (List.ofFn (rr t)) + 1009*pack betaR1422 (List.ofFn (qr t)) := by
+  decide +kernel
+private theorem hR (t : I8) (k : Fin 8) :
+    (∑ e, (weightsR t e : ZMod 1009) * (hr t e k : ZMod 1009)) = (rr t k : ZMod 1009) := by
+  apply zmod_product_row_of_exact_pack (B:=betaR1422) (p:=1009) (by decide)
+    (weightsR t) (hr t) (rr t) (qr t)
+  · intro j
+    calc
+      _ ≤ ∑ i : Fin 57, 1009*1009 := Finset.sum_le_sum fun i _ =>
+        Nat.mul_le_mul (Nat.le_of_lt (Nat.mod_lt _ (by decide))) (Nat.le_of_lt (sharedHnat_bound1422 _ _ _))
+      _ = 57*(1009*1009) := by simp
+      _ < betaR1422 := by decide
+  · intro j; unfold rr; split <;> decide
+  · intro j
+    have hq : qr t j < 131072 := Nat.mod_lt _ (by decide)
+    change _ < 134217728
+    unfold rr
+    split <;> omega
+  · exact packedR t
+
+private theorem L8_nonnegative : ∀ r t, 0 ≤ L8 r t := by decide +kernel
+private theorem cast_weightsR (t : I8) (e : Fin 57) :
+    (weightsR t e : ZMod 1009) =
+      ∑ r : Fin 8, (paddedLargeU1445 r e : ZMod 1009) * (L8 r t : ZMod 1009) := by
+  have hc (i : Fin 8) : ((L8 i t).toNat : ZMod 1009) = (L8 i t : ZMod 1009) := by
+    simpa only [Int.cast_natCast] using
+      congrArg (fun x : ℤ => (x : ZMod 1009)) (Int.toNat_of_nonneg (L8_nonnegative i t))
+  simp only [weightsR, ZMod.natCast_mod, Nat.cast_sum, Nat.cast_mul, hc]
+
+theorem large_relation_padded_first_inverse_row1445 (t : I8) (k : Fin 8) :
+    (∑ r : Fin 8 × Fin 57, (paddedLargeU1445 r.1 r.2 : ZMod 1009) *
+      galeReduced1422 L8 (sharedH1422) r (t,k)) =
+        (if (finSumFinEquiv t).val=0 ∧ k=0 then 1 else 0) := by
+  change (∑ r : Fin 8 × Fin 57, (paddedLargeU1445 r.1 r.2 : ZMod 1009) *
+    ((L8 r.1 t : ZMod 1009) * (hr t r.2 k : ZMod 1009))) = _
+  rw [Fintype.sum_prod_type, Finset.sum_comm]
+  simpa only [cast_weightsR, rr, Finset.sum_mul, mul_assoc] using hR t k
+
+#print axioms large_relation_padded_first_inverse_row1445
+end RectangularH3.Case3aD8Gale

@@ -1,0 +1,127 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1445/HigherRetainedFullOwnerGuard1445.lean:25:19: error: don't know how to synthesize implicit argument `α`
+  @submatrix J (Fin E) (?m.145 h) (?m.145 h) (MvPolynomial (HigherCellAtom H I (?m.145 h) E) ℂ)
+    (higherHorizontalBlock1353 h) p id
+context:
+H I J D : Type
+inst✝¹ : Fintype H
+inst✝ : Fintype J
+E : ℕ
+i₁ i₂ i₃ : H
+h12 : i₁ ≠ i₂
+h13 : i₃ ≠ i₁
+h23 : i₃ ≠ i₂
+e : Fin E ≃ J ⊕ J ⊕ D
+d : D ↪ J
+Q : MvPolynomial (HigherCellAtom H I J E) ℂ
+hQ : Q ≠ 0
+p : J → Fin E := ⋯
+hp : Function.Injective p
+h : H
+⊢ Type ?u.161
+/workspace/scratch/2ad3bf610b58/h3-higher-1445/HigherRetainedFullOwnerGuard1445.lean:25:19: error: don't know how to synthesize implicit argument `o`
+  @submatrix J (Fin E) (?m.145 h) (?m.145 h) (MvPolynomial (HigherCellAtom H I (?m.145 h) E) ℂ)
+    (higherHorizontalBlock1353 h) p id
+context:
+H I J D : Type
+inst✝¹ : Fintype H
+inst✝ : Fintype J
+E : ℕ
+i₁ i₂ i₃ : H
+h12 : i₁ ≠ i₂
+h13 : i₃ ≠ i₁
+h23 : i₃ ≠ i₂
+e : Fin E ≃ J ⊕ J ⊕ D
+d : D ↪ J
+Q : MvPolynomial (HigherCellAtom H I J E) ℂ
+hQ : Q ≠ 0
+p : J → Fin E := ⋯
+hp : Function.Injective p
+h : H
+⊢ Type ?u.161
+/workspace/scratch/2ad3bf610b58/h3-higher-1445/HigherRetainedFullOwnerGuard1445.lean:25:19: error: don't know how to synthesize implicit argument `n`
+  @submatrix J (Fin E) (?m.145 h) (?m.145 h) (MvPolynomial (HigherCellAtom H I (?m.145 h) E) ℂ)
+    (higherHorizontalBlock1353 h) p id
+context:
+H I J D : Type
+inst✝¹ : Fintype H
+inst✝ : Fintype J
+E : ℕ
+i₁ i₂ i₃ : H
+h12 : i₁ ≠ i₂
+h13 : i₃ ≠ i₁
+h23 : i₃ ≠ i₂
+e : Fin E ≃ J ⊕ J ⊕ D
+d : D ↪ J
+Q : MvPolynomial (HigherCellAtom H I J E) ℂ
+hQ : Q ≠ 0
+p : J → Fin E := ⋯
+hp : Function.Injective p
+h : H
+⊢ Type ?u.161
+/workspace/scratch/2ad3bf610b58/h3-higher-1445/HigherRetainedFullOwnerGuard1445.lean:25:68: error: don't know how to synthesize implicit argument `α`
+  @id (?m.145 h)
+context:
+H I J D : Type
+inst✝¹ : Fintype H
+inst✝ : Fintype J
+E : ℕ
+i₁ i₂ i₃ : H
+h12 : i₁ ≠ i₂
+h13 : i₃ ≠ i₁
+h23 : i₃ ≠ i₂
+e : Fin E ≃ J ⊕ J ⊕ D
+d : D ↪ J
+Q : MvPolynomial (HigherCellAtom H I J E) ℂ
+hQ : Q ≠ 0
+p : J → Fin E := ⋯
+hp : Function.Injective p
+h : H
+⊢ Type ?u.161
+/workspace/scratch/2ad3bf610b58/h3-higher-1445/HigherRetainedFullOwnerGuard1445.lean:25:20: error: don't know how to synthesize implicit argument `J`
+  @higherHorizontalBlock1353 H I (?m.145 h) E h
+context:
+H I J D : Type
+inst✝¹ : Fintype H
+inst✝ : Fintype J
+E : ℕ
+i₁ i₂ i₃ : H
+h12 : i₁ ≠ i₂
+h13 : i₃ ≠ i₁
+h23 : i₃ ≠ i₂
+e : Fin E ≃ J ⊕ J ⊕ D
+d : D ↪ J
+Q : MvPolynomial (HigherCellAtom H I J E) ℂ
+hQ : Q ≠ 0
+p : J → Fin E := ⋯
+hp : Function.Injective p
+h : H
+⊢ Type ?u.161
+/workspace/scratch/2ad3bf610b58/h3-higher-1445/HigherRetainedFullOwnerGuard1445.lean:25:6: error: failed to infer `let` declaration type
+/workspace/scratch/2ad3bf610b58/h3-higher-1445/HigherRetainedFullOwnerGuard1445.lean:21:101: error: unsolved goals
+H I J D : Type
+inst✝¹ : Fintype H
+inst✝ : Fintype J
+E : ℕ
+i₁ i₂ i₃ : H
+h12 : i₁ ≠ i₂
+h13 : i₃ ≠ i₁
+h23 : i₃ ≠ i₂
+e : Fin E ≃ J ⊕ J ⊕ D
+d : D ↪ J
+Q : MvPolynomial (HigherCellAtom H I J E) ℂ
+hQ : Q ≠ 0
+p : J → Fin E := fun j => e.symm (Sum.inl j)
+hp : Function.Injective p
+⊢ ∃ z,
+    (eval z) Q ≠ 0 ∧
+      (∀ (h : H), Function.Injective ((higherHorizontalBlock1353 h).map ⇑(eval z)).mulVec) ∧
+        Function.Injective ((higherHorizontalPair1353 i₁ i₂).map ⇑(eval z)).mulVec ∧
+          Function.Injective ((higherHorizontalPair1353 i₁ i₃).map ⇑(eval z)).mulVec ∧
+            Function.Injective ((higherHorizontalPair1353 i₂ i₃).map ⇑(eval z)).mulVec ∧
+              ∀ (h : { h // h ≠ i₁ ∧ h ≠ i₂ }),
+                Function.Surjective ((higherHorizontalTriple1353 i₁ i₂ ↑h).map ⇑(eval z)).mulVec
+'RectangularH3.LowDeficit.higher_retained_full_owner_guard1445' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.29, "peakChildKiB": 2403248}

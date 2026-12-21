@@ -1,0 +1,18 @@
+BandPilotGalePhysical1445.lean:32:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (Matrix ({ i // ↑i ≠ 0 } ⊕ { j // ↑j ≠ 0 }) (Fin pilot1395.a × Fin pilot1395.b) (ZMod 1009))
+    (Matrix (Fin 13 × Fin 13) (Fin 34) (ZMod 1009)) ?m.34
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+BandPilotGalePhysical1445.lean:50:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (Matrix ({ i // ↑i ≠ 0 } ⊕ { j // ↑j ≠ 0 }) (Fin pilot1395.a × Fin pilot1395.b) (ZMod 1009))
+    (Matrix (Fin 13 × Fin 13) (Fin 34) (ZMod 1009)) ?m.54
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'RectangularH3.BandPilotGale.gale_physical_pair1445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.BandPilotGale.gale_physical_arm1445' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.BandPilotGale.grid_13_13_95_of_physical_factors1445' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+wall=3.273 cpu_user=2.437 cpu_sys=0.794 rss_kib=3118812 exit=1
+strict-exit=1

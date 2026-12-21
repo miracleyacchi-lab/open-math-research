@@ -1,0 +1,20 @@
+BandPilotGalePhysical1445.lean:48:4: error: Type mismatch: After simplification, term
+  h.left ↑i
+ has type
+  @Eq GaleF1422 (∑ x, galeY (repSlot t) x * (galePairN *ᵥ z) (x, ↑i)) 0
+but is expected to have type
+  @Eq (ZMod 1009) (∑ j, galeY (repSlot t) j * (pairPilotN *ᵥ z) (↑i, j)) 0
+BandPilotGalePhysical1445.lean:51:4: error: Type mismatch: After simplification, term
+  h.right ↑j
+ has type
+  @Eq GaleF1422 (∑ x, galeX (repSlot t) x * (galePairN *ᵥ z) (↑j, x)) 0
+but is expected to have type
+  @Eq (ZMod 1009) (∑ i, galeX (repSlot t) i * (pairPilotN *ᵥ z) (i, ↑j)) 0
+'RectangularH3.BandPilotGale.gale_physical_pair1445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.BandPilotGale.gale_physical_arm1445' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.BandPilotGale.grid_13_13_95_of_physical_factors1445' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+wall=3.240 cpu_user=2.194 cpu_sys=1.057 rss_kib=3119280 exit=1
+strict-exit=1

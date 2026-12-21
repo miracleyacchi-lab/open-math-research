@@ -1,0 +1,153 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1445/HigherActualSpareCoreAppend1445.lean:52:67: error: unsolved goals
+I : Type u_1
+J : Type u_2
+S : Type u_3
+Y : Type u_4
+W : Type u_5
+inst✝⁵ : Fintype I
+inst✝⁴ : DecidableEq I
+inst✝³ : AddCommGroup Y
+inst✝² : Module ℂ Y
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℂ W
+F : I → Y →ₗ[ℂ] W
+owner : S → I
+v : S → Y
+hv : LinearIndependent ℂ v
+scale : ℂ
+core : Basis J ℂ ↥(higherRowSum F).ker
+pure : ∀ (j : J), ∃ x y, ↑(core j) = thirdPureRow x y
+B : Basis (S ⊕ ↑(Basis.sumExtendIndex hv)) ℂ Y
+G : Y →ₗ[ℂ] W
+hB : ∀ (j : S), B (Sum.inl j) = v j
+hG : ∀ (j : S), G (v j) = scale • ((F ∘ owner) j) (v j)
+hZero : ∀ (j : ↑(Basis.sumExtendIndex hv)), G (B (Sum.inr j)) = 0
+G' : I ⊕ Unit → Y →ₗ[ℂ] W := Sum.elim F fun x => G
+Q : (I → Y) →ₗ[ℂ] W := higherRowSum F
+u : S ⊕ ↑(Basis.sumExtendIndex hv) → I → Y := Sum.elim (fun j => Pi.single (owner j) (scale • v j)) fun x => 0
+old : Y →ₗ[ℂ] I → Y := (B.constr ℂ) u
+hsingle : ∀ (i : I) (y : Y), Q (Pi.single i y) = (F i) y
+hOld : Q ∘ₗ old = G
+L : (I → Y) × Y →ₗ[ℂ] W := Q ∘ₗ (LinearMap.fst ℂ (I → Y) Y + (old + 0 ∘ₗ 0) ∘ₗ LinearMap.snd ℂ (I → Y) Y)
+split : ((I → Y) × Y) ≃ₗ[ℂ] I ⊕ Unit → Y :=
+  { toFun := fun p => Sum.elim p.1 fun x => p.2, map_add' := ⋯, map_smul' := ⋯,
+    invFun := fun f => (f ∘ Sum.inl, f (Sum.inr ())), left_inv := ⋯, right_inv := ⋯ }
+p : (I → Y) × Y
+⊢ (∑ a₁, F a₁ ∘ₗ LinearMap.proj (Sum.inl a₁) + G ∘ₗ LinearMap.proj (Sum.inr default)) (Sum.elim p.1 fun x => p.2) =
+    ∑ d, (F d) (p.1 d) + G p.2
+/workspace/scratch/2ad3bf610b58/h3-higher-1445/HigherActualSpareCoreAppend1445.lean:91:4: error: unsolved goals
+case inr.inr.inl
+I : Type u_1
+J : Type u_2
+S : Type u_3
+Y : Type u_4
+W : Type u_5
+inst✝⁵ : Fintype I
+inst✝⁴ : DecidableEq I
+inst✝³ : AddCommGroup Y
+inst✝² : Module ℂ Y
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℂ W
+F : I → Y →ₗ[ℂ] W
+owner : S → I
+v : S → Y
+hv : LinearIndependent ℂ v
+scale : ℂ
+core : Basis J ℂ ↥(higherRowSum F).ker
+pure : ∀ (j : J), ∃ x y, ↑(core j) = thirdPureRow x y
+B : Basis (S ⊕ ↑(Basis.sumExtendIndex hv)) ℂ Y
+G : Y →ₗ[ℂ] W
+hB : ∀ (j : S), B (Sum.inl j) = v j
+hG : ∀ (j : S), G (v j) = scale • ((F ∘ owner) j) (v j)
+hZero : ∀ (j : ↑(Basis.sumExtendIndex hv)), G (B (Sum.inr j)) = 0
+G' : I ⊕ Unit → Y →ₗ[ℂ] W := Sum.elim F fun x => G
+Q : (I → Y) →ₗ[ℂ] W := higherRowSum F
+u : S ⊕ ↑(Basis.sumExtendIndex hv) → I → Y := Sum.elim (fun j => Pi.single (owner j) (scale • v j)) fun x => 0
+old : Y →ₗ[ℂ] I → Y := (B.constr ℂ) u
+hsingle : ∀ (i : I) (y : Y), Q (Pi.single i y) = (F i) y
+hOld : Q ∘ₗ old = G
+L : (I → Y) × Y →ₗ[ℂ] W := Q ∘ₗ (LinearMap.fst ℂ (I → Y) Y + (old + 0 ∘ₗ 0) ∘ₗ LinearMap.snd ℂ (I → Y) Y)
+split : ((I → Y) × Y) ≃ₗ[ℂ] I ⊕ Unit → Y :=
+  { toFun := fun p => Sum.elim p.1 fun x => p.2, map_add' := ⋯, map_smul' := ⋯,
+    invFun := fun f => (f ∘ Sum.inl, f (Sum.inr ())), left_inv := ⋯, right_inv := ⋯ }
+hsum : ∀ (p : (I → Y) × Y), (higherRowSum G') (split p) = L p
+hker : Submodule.map (↑split) L.ker = (higherRowSum G').ker
+e : ↥L.ker ≃ₗ[ℂ] ↥(higherRowSum G').ker :=
+  split.submoduleMap L.ker ≪≫ₗ LinearEquiv.ofEq (Submodule.map (↑split) L.ker) (higherRowSum G').ker hker
+he : ∀ (p : ↥L.ker), ↑(e p) = split ↑p
+N :
+  Basis (J ⊕ S ⊕ ↑(Basis.sumExtendIndex hv)) ℂ
+    ↥(Q ∘ₗ (LinearMap.fst ℂ (I → Y) Y + (old + 0 ∘ₗ 0) ∘ₗ LinearMap.snd ℂ (I → Y) Y)).ker
+ho : ∀ (i : J), ↑(N (Sum.inl i)) = (↑(core i), 0)
+hn : ∀ (j : S ⊕ ↑(Basis.sumExtendIndex hv)), ↑(N (Sum.inr j)) = (-old (B j) - 0 j • 0 (B j), B j)
+j : ↑(Basis.sumExtendIndex hv)
+hj : old (B (Sum.inr j)) = u (Sum.inr j)
+i : I
+⊢ { toFun := fun p => Sum.elim p.1 fun x => p.2, map_add' := ⋯, map_smul' := ⋯,
+        invFun := fun f => (f ∘ Sum.inl, f (Sum.inr ())), left_inv := ⋯, right_inv := ⋯ }
+      (0, B (Sum.inr j)) (Sum.inl i) =
+    0
+
+case inr.inr.inr
+I : Type u_1
+J : Type u_2
+S : Type u_3
+Y : Type u_4
+W : Type u_5
+inst✝⁵ : Fintype I
+inst✝⁴ : DecidableEq I
+inst✝³ : AddCommGroup Y
+inst✝² : Module ℂ Y
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℂ W
+F : I → Y →ₗ[ℂ] W
+owner : S → I
+v : S → Y
+hv : LinearIndependent ℂ v
+scale : ℂ
+core : Basis J ℂ ↥(higherRowSum F).ker
+pure : ∀ (j : J), ∃ x y, ↑(core j) = thirdPureRow x y
+B : Basis (S ⊕ ↑(Basis.sumExtendIndex hv)) ℂ Y
+G : Y →ₗ[ℂ] W
+hB : ∀ (j : S), B (Sum.inl j) = v j
+hG : ∀ (j : S), G (v j) = scale • ((F ∘ owner) j) (v j)
+hZero : ∀ (j : ↑(Basis.sumExtendIndex hv)), G (B (Sum.inr j)) = 0
+G' : I ⊕ Unit → Y →ₗ[ℂ] W := Sum.elim F fun x => G
+Q : (I → Y) →ₗ[ℂ] W := higherRowSum F
+u : S ⊕ ↑(Basis.sumExtendIndex hv) → I → Y := Sum.elim (fun j => Pi.single (owner j) (scale • v j)) fun x => 0
+old : Y →ₗ[ℂ] I → Y := (B.constr ℂ) u
+hsingle : ∀ (i : I) (y : Y), Q (Pi.single i y) = (F i) y
+hOld : Q ∘ₗ old = G
+L : (I → Y) × Y →ₗ[ℂ] W := Q ∘ₗ (LinearMap.fst ℂ (I → Y) Y + (old + 0 ∘ₗ 0) ∘ₗ LinearMap.snd ℂ (I → Y) Y)
+split : ((I → Y) × Y) ≃ₗ[ℂ] I ⊕ Unit → Y :=
+  { toFun := fun p => Sum.elim p.1 fun x => p.2, map_add' := ⋯, map_smul' := ⋯,
+    invFun := fun f => (f ∘ Sum.inl, f (Sum.inr ())), left_inv := ⋯, right_inv := ⋯ }
+hsum : ∀ (p : (I → Y) × Y), (higherRowSum G') (split p) = L p
+hker : Submodule.map (↑split) L.ker = (higherRowSum G').ker
+e : ↥L.ker ≃ₗ[ℂ] ↥(higherRowSum G').ker :=
+  split.submoduleMap L.ker ≪≫ₗ LinearEquiv.ofEq (Submodule.map (↑split) L.ker) (higherRowSum G').ker hker
+he : ∀ (p : ↥L.ker), ↑(e p) = split ↑p
+N :
+  Basis (J ⊕ S ⊕ ↑(Basis.sumExtendIndex hv)) ℂ
+    ↥(Q ∘ₗ (LinearMap.fst ℂ (I → Y) Y + (old + 0 ∘ₗ 0) ∘ₗ LinearMap.snd ℂ (I → Y) Y)).ker
+ho : ∀ (i : J), ↑(N (Sum.inl i)) = (↑(core i), 0)
+hn : ∀ (j : S ⊕ ↑(Basis.sumExtendIndex hv)), ↑(N (Sum.inr j)) = (-old (B j) - 0 j • 0 (B j), B j)
+j : ↑(Basis.sumExtendIndex hv)
+hj : old (B (Sum.inr j)) = u (Sum.inr j)
+val✝ : Unit
+⊢ { toFun := fun p => Sum.elim p.1 fun x => p.2, map_add' := ⋯, map_smul' := ⋯,
+        invFun := fun f => (f ∘ Sum.inl, f (Sum.inr ())), left_inv := ⋯, right_inv := ⋯ }
+      (0, B (Sum.inr j)) (Sum.inr val✝) =
+    B (Sum.inr j)
+/workspace/scratch/2ad3bf610b58/h3-higher-1445/HigherActualSpareCoreAppend1445.lean:89:54: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [thirdPureRow, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.LowDeficit.higher_actual_spare_core_append1445' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.536, "peakChildKiB": 2775700}

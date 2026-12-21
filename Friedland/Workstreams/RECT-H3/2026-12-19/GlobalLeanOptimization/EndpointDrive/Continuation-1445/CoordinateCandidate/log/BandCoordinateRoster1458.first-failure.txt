@@ -1,0 +1,35 @@
+BandCoordinateRoster1458.lean:16:60: error: Application type mismatch: The argument
+  finProdFinEquiv.symm
+has type
+  Fin (?m.19 * ?m.20) ≃ Fin ?m.19 × Fin ?m.20
+but is expected to have type
+  Fin 169 ≃ Fin 13 × Fin 13
+in the application
+  { toFun := fwd, invFun := bwd, left_inv := left, right_inv := right }.trans finProdFinEquiv.symm
+BandCoordinateRoster1458.lean:23:68: error: Tactic `decide` failed for proposition
+  ∀ (w : Fin 51), e (Sum.inr w) = cell w
+because its `Decidable` instance
+  Nat.decidableForallFin fun w => e (Sum.inr w) = cell w
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match h : (↑(e.1 (Sum.inr ⟨0, ⋯⟩)).1).beq ↑⟨cj[↑⟨0, ⋯⟩]! % 13, ⋯⟩ with
+  | true => isTrue ⋯
+  | false => isFalse ⋯
+BandCoordinateRoster1458.lean:46:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (Fin 17 → Gale.GaleF1422)
+    (Matrix.mulVec (fun s w => ↑(y s (cell w).1) * ↑(x s (cell w).2)) fun w => V (cell w).1 (cell w).2) 0
+but is expected to have type
+  @Eq (Fin 17 → ZMod 1009) (Matrix.mulVec physical fun w => V (cell w).1 (cell w).2) 0
+'RectangularH3.BandCoordinate1458.retained_cell1458' depends on axioms: [sorryAx, Quot.sound]
+'RectangularH3.BandCoordinate1458.raw_coordinate_zeros1458' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.BandCoordinate1458.raw_pair_restriction1458' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 9.759, "peakChildKiB": 2916028}
