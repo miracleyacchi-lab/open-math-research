@@ -1,0 +1,3 @@
+import G29Small01PadeConsumption0925
+#print axioms RectangularH3.Krylov.Small01LeftPolyTapes.left_pade_modular_0925
+#print axioms RectangularH3.Krylov.Small01LeftPolyTapes.left_bezout_modular_0925

@@ -1,0 +1,4 @@
+import G29Small01Lane0925
+#print axioms RectangularH3.Krylov.Small01LeftPolyTapes.poly_lane_bound_0925
+#print axioms RectangularH3.Krylov.Small01LeftPolyTapes.decoded_prefix_bound_0925
+#print axioms RectangularH3.Krylov.Small01LeftPolyTapes.poly_coeff_prod_bound_0925

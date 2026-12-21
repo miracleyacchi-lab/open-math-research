@@ -1,0 +1,69 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "G29Small01Degree0925",
+    "source": "e3c5e2db6efc4e109a0548364cfd3855ed220ddc78ce05add0fce5ab9e49e7c1",
+    "inputs": {
+      "G29KrylovBezout.olean": "67e6a5e4c182014d07772e3c509f43a195dc73630efbf5864a993ff427b81053",
+      "G29KrylovTemporalDigits.olean": "fcd420675cfc0623916ef9afa7df2068cd0d2d34bf3abf1c2dc8e314b1a2ae13",
+      "G29Small01LeftPolyTapes.olean": "b385d944a32e294a2191f13a755cf3246564a5ede20ac6041960ded3e46ee0fb"
+    },
+    "recipe": "2a229e13163c03db2c21a5229fea77a7637a3819f44b246d9915ce455eb17cdd",
+    "decls": [
+      "RectangularH3.Krylov.Small01LeftPolyTapes.fieldTape_eq_trunc",
+      "RectangularH3.Krylov.Small01LeftPolyTapes.left_poly_degrees_0925"
+    ],
+    "position": "G29:Left:Padé-polynomial-consumer",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "G29Small01Degree0925.olean",
+      "G29Small01Degree0925.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.774
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.626
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "G29Small01Degree0925"
+    ],
+    "exit": 0,
+    "seconds": 2.578
+  },
+  "sha256": {
+    "AxiomAudit.lean": "6cb5c4599a638661d142abe604781f98a25c1da0f33198a9b8cce534ea01b8fc",
+    "G29Small01Degree0925.lean": "e3c5e2db6efc4e109a0548364cfd3855ed220ddc78ce05add0fce5ab9e49e7c1",
+    "G29Small01Degree0925.olean": "1b1687dacc3877faa4814fbd3a9f7ea0188dc207904774cb1d3244892f3c30bb",
+    "axioms.log": "c7a28a493129ec65a8478da76a24c01fbf9b8f9aa7e7b2dadb5fe29d4440476e",
+    "inputs/G29KrylovBezout.olean": "67e6a5e4c182014d07772e3c509f43a195dc73630efbf5864a993ff427b81053",
+    "inputs/G29KrylovTemporalDigits.olean": "fcd420675cfc0623916ef9afa7df2068cd0d2d34bf3abf1c2dc8e314b1a2ae13",
+    "inputs/G29Small01LeftPolyTapes.olean": "b385d944a32e294a2191f13a755cf3246564a5ede20ac6041960ded3e46ee0fb",
+    "kernel.log": "b9352e978dd444639630602f626524b0ec5f1c368fc8c7c6dee9735083e4e666",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "2a229e13163c03db2c21a5229fea77a7637a3819f44b246d9915ce455eb17cdd",
+    "strict.log": "c7a28a493129ec65a8478da76a24c01fbf9b8f9aa7e7b2dadb5fe29d4440476e"
+  }
+}

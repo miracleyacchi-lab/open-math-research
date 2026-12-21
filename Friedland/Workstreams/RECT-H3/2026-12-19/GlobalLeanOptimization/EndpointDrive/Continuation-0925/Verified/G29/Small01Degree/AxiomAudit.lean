@@ -1,0 +1,3 @@
+import G29Small01Degree0925
+#print axioms RectangularH3.Krylov.Small01LeftPolyTapes.fieldTape_eq_trunc
+#print axioms RectangularH3.Krylov.Small01LeftPolyTapes.left_poly_degrees_0925

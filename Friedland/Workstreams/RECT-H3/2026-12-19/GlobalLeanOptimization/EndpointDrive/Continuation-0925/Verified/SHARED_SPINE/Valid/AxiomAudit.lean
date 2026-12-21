@@ -1,0 +1,2 @@
+import Case3aValidMinimum0925
+#print axioms RectangularH3.Backwards107.valid_case3a_high_split_minimum_0925

@@ -1,0 +1,2 @@
+import Case3aComplexFtaMinimum0925
+#print axioms RectangularH3.Backwards107.case3a_complex_alg_closed_minimum_0925

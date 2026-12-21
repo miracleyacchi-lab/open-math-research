@@ -1,0 +1,65 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "G29Small01PadeConsumption0925",
+    "source": "cd81db63ff8f7c57aa8fcb9eef7cce1099924ac017233e4bae3d3d049dad57bf",
+    "inputs": {
+      "G29Small01Lane0925.olean": "0165105173ba073c8fd0eff695ca62e21e972d200d369a9407e3276d5f2fbb3f"
+    },
+    "recipe": "2a229e13163c03db2c21a5229fea77a7637a3819f44b246d9915ce455eb17cdd",
+    "decls": [
+      "RectangularH3.Krylov.Small01LeftPolyTapes.left_pade_modular_0925",
+      "RectangularH3.Krylov.Small01LeftPolyTapes.left_bezout_modular_0925"
+    ],
+    "position": "G29:Left:Padé-polynomial-consumer",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "G29Small01PadeConsumption0925.olean",
+      "G29Small01PadeConsumption0925.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.627
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.924
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "G29Small01PadeConsumption0925"
+    ],
+    "exit": 0,
+    "seconds": 4.233
+  },
+  "sha256": {
+    "AxiomAudit.lean": "a53a29e73ee68ff3d22058099c36c941f3a8ec3b8b39e93f3d3262fd0900f084",
+    "G29Small01PadeConsumption0925.lean": "cd81db63ff8f7c57aa8fcb9eef7cce1099924ac017233e4bae3d3d049dad57bf",
+    "G29Small01PadeConsumption0925.olean": "165e8a1ffeb4000dd50b203a0e0a1128408e93363311f9324fcc0dc4bce9550f",
+    "axioms.log": "0edf5d8c0e3566cd170fb74a86bbd9175d044bf102ea81c96efe79075e783603",
+    "inputs/G29Small01Lane0925.olean": "0165105173ba073c8fd0eff695ca62e21e972d200d369a9407e3276d5f2fbb3f",
+    "kernel.log": "7d28df06a3e13d5d009be8c706b693d3e19e38dfdfeb63c6f66ba40223aa1321",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "2a229e13163c03db2c21a5229fea77a7637a3819f44b246d9915ce455eb17cdd",
+    "strict.log": "0edf5d8c0e3566cd170fb74a86bbd9175d044bf102ea81c96efe79075e783603"
+  }
+}

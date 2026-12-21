@@ -1,0 +1,2 @@
+import Case3aLocalStandardMinimum0925
+#print axioms RectangularH3.Backwards107.case3a_local_grid_minimum_0925
