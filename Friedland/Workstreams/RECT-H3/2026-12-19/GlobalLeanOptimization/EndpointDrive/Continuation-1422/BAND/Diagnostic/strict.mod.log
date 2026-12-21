@@ -1,0 +1,17 @@
+BandPilotGaleMod1422.lean:9:43: error: unsolved goals
+⊢ Nat.Prime 1009
+BandPilotGaleMod1422.lean:50:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑↑?n
+in the target expression
+  ↑(Int.ofNat ltab[↑r]![↑i]!) = coeff12 r (Sum.inr i)
+
+case inr
+r : Fin 5
+i : Fin 12
+⊢ ↑(Int.ofNat ltab[↑r]![↑i]!) = coeff12 r (Sum.inr i)
+'RectangularH3.BandPilotGale.grid_13_13_95_of_pilot_mod_test1422' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+wall=2.719 cpu_user=1.909 cpu_sys=0.788 rss_kib=3056140 exit=1
+strict-exit=1

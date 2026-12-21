@@ -1,0 +1,39 @@
+D8GalePairConsumer1422.lean:30:103: error: unsolved goals
+L : Matrix (Fin 437) (Fin 437) (ZMod 1009)
+hnorm :
+  ∀ (p : Fin 437) (j : Fin 437 ⊕ Fin 57),
+    (L * actualPair1422) p (finSumFinEquiv j) = Sum.elim (fun q => 1 p q) (fun f => -Ntop1422 p f) j
+V : Fin 38 → Fin 13 → GaleF1422
+hV : pairZero1422 x y V
+v : Fin (13 * 38) → GaleF1422 := fun k => V (finProdFinEquiv.symm k).2 (finProdFinEquiv.symm k).1
+hv : actualPair1422 *ᵥ v = 0
+a b : Fin 57
+⊢ submatrix flatN1422 (fun f => finSumFinEquiv (Sum.inr f)) id a b = if a = b then 1 else 0
+D8GalePairConsumer1422.lean:21:81: error: unsolved goals
+L : Matrix (Fin 437) (Fin 437) (ZMod 1009)
+hnorm :
+  ∀ (p : Fin 437) (j : Fin 437 ⊕ Fin 57),
+    (L * actualPair1422) p (finSumFinEquiv j) = Sum.elim (fun q => 1 p q) (fun f => -Ntop1422 p f) j
+V : Fin 38 → Fin 13 → GaleF1422
+hV : pairZero1422 x y V
+v : Fin (13 * 38) → GaleF1422 := fun k => V (finProdFinEquiv.symm k).2 (finProdFinEquiv.symm k).1
+hv : actualPair1422 *ᵥ v = 0
+hf : submatrix flatN1422 (fun f => finSumFinEquiv (Sum.inr f)) id = 1
+hn :
+  ∀ (p : Fin 437) (j : Fin 437 ⊕ Fin 57),
+    (L * actualPair1422) p (finSumFinEquiv j) =
+      Sum.elim (fun q => 1 p q) (fun q => -flatN1422 (finSumFinEquiv (Sum.inl p)) q) j
+he : (flatN1422 *ᵥ fun f => v (finSumFinEquiv (Sum.inr f))) = v
+⊢ ∃ z, ∀ (j : Fin 38) (i : Fin 13), V j i = (N1422 *ᵥ z) (j, i)
+D8GalePairConsumer1422.lean:32:10: error: This simp argument is unused:
+  flatN1422
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.Case3aD8Gale.actual_pair_reconstruction1422' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.128, "peakChildKiB": 3211008}

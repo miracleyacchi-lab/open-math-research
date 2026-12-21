@@ -1,0 +1,25 @@
+D8GalePairPack1422.lean:49:51: error: unsolved goals
+t : Fin 437
+i : Fin 13
+j : Fin 38
+⊢ ↑(Int.ofNat (RectangularH3.Case3aD8Gale.wx✝[↑t]! >>> (10 * ↑i) % 1024)).toNat *
+      ↑(Int.ofNat (RectangularH3.Case3aD8Gale.wy✝[↑t]! >>> (10 * ↑j) % 1024)).toNat =
+    ↑(Int.ofNat (RectangularH3.Case3aD8Gale.wx✝[↑t]! >>> (10 * ↑i) % 1024)) *
+      ↑(Int.ofNat (RectangularH3.Case3aD8Gale.wy✝[↑t]! >>> (10 * ↑j) % 1024))
+D8GalePairPack1422.lean:50:55: error: This simp argument is unused:
+  Int.toNat_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PN, Equiv.symm_apply_apply, xn, yn, x, y, Nat.cast_mul, Int.cast_natCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D8GalePairPack1422.lean:50:88: error: This simp argument is unused:
+  Int.cast_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PN, Equiv.symm_apply_apply, xn, yn, x, y, Int.toNat_natCast, Nat.cast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.Case3aD8Gale.physical_pair_word1422' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Case3aD8Gale.physical_pair_row1422' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 1.692, "peakChildKiB": 2034072}

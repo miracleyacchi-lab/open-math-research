@@ -1,0 +1,19 @@
+D8SmallRelationFactoredRow1422.lean:61:2: error: Type mismatch: After simplification, term
+  hR t k
+ has type
+  @Eq (ZMod 1009)
+    (∑ e,
+      (↑(paddedSmallU1422 0 e) * (↑(L2 0 t) * ↑(sharedHnat1422 (smallSlots1422 t) e k)) +
+        ↑(paddedSmallU1422 1 e) * (↑(L2 1 t) * ↑(sharedHnat1422 (smallSlots1422 t) e k))))
+    (if finSumFinEquiv t = 0 ∧ k = 0 then 1 else 0)
+but is expected to have type
+  @Eq (ZMod 1009)
+    (∑ y,
+      (↑(paddedSmallU1422 0 y) * (↑(L2 0 t) * (sharedH1422 ∘ smallSlots1422) t y k) +
+        ↑(paddedSmallU1422 1 y) * (↑(L2 1 t) * (sharedH1422 ∘ smallSlots1422) t y k)))
+    (if finSumFinEquiv t = 0 ∧ k = 0 then 1 else 0)
+'RectangularH3.Case3aD8Gale.small_relation_padded_first_inverse_row1422' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 4.113, "peakChildKiB": 3221096}

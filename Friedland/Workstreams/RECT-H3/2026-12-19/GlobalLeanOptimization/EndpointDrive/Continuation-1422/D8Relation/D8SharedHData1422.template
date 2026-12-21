@@ -1,0 +1,12 @@
+import D8GaleRepresentatives1353
+
+namespace RectangularH3.Case3aD8Gale
+set_option maxRecDepth 30000
+private def hWords : Array Nat := @HWORDS@
+def sharedHnat1422 (t : I8) (e : Fin 57) (g : Fin 8) : Nat :=
+  (((hWords[(finSumFinEquiv t).val]! >>> (10*(8*e.val+g.val))) % 1024) % 1009)
+def sharedH1422 (t : I8) (e : Fin 57) (g : Fin 8) : ZMod 1009 :=
+  sharedHnat1422 t e g
+theorem sharedHnat_bound1422 (t : I8) (e : Fin 57) (g : Fin 8) :
+    sharedHnat1422 t e g < 1009 := Nat.mod_lt _ (by decide)
+end RectangularH3.Case3aD8Gale

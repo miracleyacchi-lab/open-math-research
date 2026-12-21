@@ -1,0 +1,72 @@
+import D8SharedHData1422
+import D8GaleShared57_1422
+import PackedMatMul1312
+
+namespace RectangularH3.Case3aD8Gale
+open Gale Matrix
+open RectangularH3.Packet.G29Packed
+open scoped BigOperators
+set_option maxRecDepth 30000
+set_option maxHeartbeats 3000000
+
+def selectSmallRow1422 (j : Fin 112) : Fin 2 × Fin 57 :=
+  finProdFinEquiv.symm (Fin.castLE (by decide : 112 ≤ 2*57) j)
+def smallRelationCol1422 (k : Fin 112) : I2 × Fin 8 :=
+  let t : Fin (2+12) × Fin 8 := finProdFinEquiv.symm k
+  (finSumFinEquiv.symm t.1, t.2)
+private def br (j k : Fin 112) : Nat :=
+  let r := selectSmallRow1422 j
+  let c := smallRelationCol1422 k
+  ((L2 r.1 c.1).toNat * sharedHnat1422 (smallSlots1422 c.1) r.2 c.2) % 1009
+private theorem positive_L2 : ∀ i t, 0 ≤ L2 i t := by decide +kernel
+private theorem br_read (j k : Fin 112) :
+    (br j k : ZMod 1009) =
+      galeReduced1422 L2 (sharedH1422 ∘ smallSlots1422) (selectSmallRow1422 j) (smallRelationCol1422 k) := by
+  let r := selectSmallRow1422 j
+  let c := smallRelationCol1422 k
+  have hp := Int.toNat_of_nonneg (positive_L2 r.1 c.1)
+  have e : ((L2 r.1 c.1).toNat : ZMod 1009) = (L2 r.1 c.1 : ZMod 1009) := by
+    simpa only [Int.cast_natCast] using congrArg (fun z : ℤ => (z : ZMod 1009)) hp
+  change ((((L2 r.1 c.1).toNat * sharedHnat1422 (smallSlots1422 c.1) r.2 c.2) % 1009 : Nat) : ZMod 1009) = _
+  rw [ZMod.natCast_mod, Nat.cast_mul, e] <;> rfl
+
+def uSmall1422 (j : Fin 112) : Nat := ((@U@ >>> (10*j.val)) % 1024) % 1009
+private def carrySmall (j : Fin 112) : Nat := (@Q@ >>> (17*j.val)) % 131072
+private def residualSmall (j : Fin 112) : Nat := if j=0 then 1 else 0
+private def wordsSmall : Array Nat := @WORDS@
+private def wSmall (j : Fin 112) : Nat := wordsSmall[j.val]!
+private abbrev baseSmall : Nat := 2^27
+private theorem checkedSmallWords : ∀ j, pack baseSmall (List.ofFn (br j)) = wSmall j := by
+  decide +kernel
+private theorem checkedSmallRow :
+    (∑ j, uSmall1422 j * wSmall j) =
+    pack baseSmall (List.ofFn residualSmall) + 1009*pack baseSmall (List.ofFn carrySmall) := by
+  decide +kernel
+
+theorem small_relation_actual_first_inverse_row1422 (k : Fin 112) :
+    (∑ j, (uSmall1422 j : ZMod 1009) *
+      galeReduced1422 L2 (sharedH1422 ∘ smallSlots1422) (selectSmallRow1422 j) (smallRelationCol1422 k)) =
+        (if k=0 then 1 else 0) := by
+  have eq := zmod_matmul_of_exact_packed_rows1312
+    (B:=baseSmall) (p:=1009) (by decide)
+    (fun (_ : Unit) => uSmall1422) br (fun _ => residualSmall)
+    (fun _ => carrySmall) wSmall checkedSmallWords
+    (by
+      intro _ j
+      calc
+        _ ≤ ∑ _k : Fin 112, 1009*1009 := Finset.sum_le_sum fun k _ =>
+          Nat.mul_le_mul (Nat.le_of_lt (Nat.mod_lt _ (by decide))) (Nat.le_of_lt (Nat.mod_lt _ (by decide)))
+        _ = 112*(1009*1009) := by simp
+        _ < baseSmall := by decide)
+    (by intro _ j; unfold residualSmall; split <;> decide)
+    (by
+      intro _ j
+      have hc : carrySmall j < 131072 := Nat.mod_lt _ (by decide)
+      change _ < 134217728
+      unfold residualSmall
+      split <;> omega)
+    (fun _ => checkedSmallRow) () k
+  simpa only [br_read,residualSmall,Nat.cast_ite,Nat.cast_one,Nat.cast_zero] using eq
+
+#print axioms small_relation_actual_first_inverse_row1422
+end RectangularH3.Case3aD8Gale

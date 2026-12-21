@@ -1,0 +1,42 @@
+D8GalePairPack1422.lean:24:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+D8GalePairPack1422.lean:35:8: error: Possibly looping simp theorem: `PN.eq_1`
+
+Note: Possibly caused by: `xn`, `x`, `Nat.reduceMul`, `Int.ofNat_eq_natCast`, `Int.natCast_emod`, and `Int.natCast_shiftRight`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+D8GalePairPack1422.lean:35:12: error: Possibly looping simp theorem: `xn.eq_1`
+
+Note: Possibly caused by: `x`, `Int.ofNat_eq_natCast`, `Int.natCast_emod`, and `Int.natCast_shiftRight`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+D8GalePairPack1422.lean:35:16: error: Possibly looping simp theorem: `yn.eq_1`
+
+Note: Possibly caused by: `y`, `Int.ofNat_eq_natCast`, `Int.natCast_emod`, and `Int.natCast_shiftRight`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+D8GalePairPack1422.lean:35:20: error: Possibly looping simp theorem: `x.eq_1`
+
+Note: Possibly caused by: `Int.ofNat_eq_natCast`, `Int.natCast_emod`, and `Int.natCast_shiftRight`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+D8GalePairPack1422.lean:35:23: error: Possibly looping simp theorem: `y.eq_1`
+
+Note: Possibly caused by: `Int.ofNat_eq_natCast`, `Int.natCast_emod`, and `Int.natCast_shiftRight`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+D8GalePairPack1422.lean:35:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+D8GalePairPack1422.lean:59:32: error: Type mismatch: After simplification, term
+  have this := of_decide_eq_true (id (Eq.refl true));
+  this
+ has type
+  @LT.lt ℕ instLTNat (437 * (1008 * (1024 * 1024))) pairBase
+but is expected to have type
+  @LT.lt ℕ Nat.instPreorder.toLT (↑437 * (1008 * (1024 * 1024))) pairBase
+'RectangularH3.Case3aD8Gale.physical_pair_word1422' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.Case3aD8Gale.physical_pair_row1422' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 1.844, "peakChildKiB": 2032700}

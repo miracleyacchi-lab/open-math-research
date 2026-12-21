@@ -1,0 +1,93 @@
+import G29Small67PhysicalRow1Full1422
+import G29KrylovTemporalDigits
+namespace RectangularH3.External.G29.Small67.Bank0
+open Matrix Polynomial RectangularH3.Krylov RectangularH3.Packet.G29Packed
+open scoped BigOperators
+noncomputable section
+set_option maxRecDepth 22000
+set_option maxHeartbeats 9000000
+private def beta1422 : Nat := 2^25
+private def wordRaw1422 (j : Nat) : Nat :=
+WORDINPUT
+private def carryRaw1422 : Nat := CARRYINPUT
+private def sMask1422 : Nat := S_MASK
+private def cMask1422 : Nat := C_MASK
+private def word1422 (j : Nat) : Nat := (wordRaw1422 j % beta1422^807) &&& sMask1422
+private def carry1422 : Nat := carryRaw1422 % beta1422^807
+private theorem hBeta1422 : 0 < beta1422 := by decide
+private theorem mask_word1422 (j : Nat) : word1422 j &&& sMask1422 = word1422 j := by
+  rw [word1422, Nat.and_assoc, Nat.and_self]
+private theorem mask_carry1422 : carry1422 &&& cMask1422 = carry1422 := by decide +kernel
+private theorem s_mask_digits1422 : ∀ t : Fin 807, digit beta1422 sMask1422 t.val ≤ 1023 := by decide +kernel
+private theorem c_mask_digits1422 : ∀ t : Fin 807, digit beta1422 cMask1422 t.val ≤ 16383 := by decide +kernel
+private theorem digit_bound1422 {w mask t cap : Nat}
+    (hm : w &&& mask = w) (hd : digit beta1422 mask t ≤ cap) :
+    digit beta1422 w t ≤ cap := by
+  simp only [digit, beta1422, ← pow_mul, ← Nat.shiftRight_eq_div_pow] at hd ⊢
+  rw [← hm, Nat.shiftRight_and_distrib, Nat.and_mod_two_pow]
+  exact Nat.and_le_right.trans hd
+private theorem rowMass_identity1422 :
+    rowMass22 word1422 16 (packedActual 1) = beta1422 + 1009*carry1422 := by
+  rw [bank0_phys_packed_row1_1422.2]
+  decide +kernel
+private theorem rowMass_bound1422 : ∑ j : Fin remain, exactScaledNat 1 j = SUM_BOUND := by
+  have h : rowMass22 (fun _ => 1) 16 (packedActual 1) = SUM_BOUND := by
+    rw [bank0_phys_packed_row1_1422.2]
+    decide +kernel
+  rw [actual_mass _ _ bank0_phys_packed_row1_1422.1] at h
+  simpa only [mul_one] using h
+
+def sampledInverse1422 : Matrix (Fin remain) (Fin 807) (ZMod 1009) :=
+  Matrix.of fun j t => digit beta1422 (word1422 j.val) t.val
+
+theorem exactScaled_times_sampled_inverse_row1_1422 (t : Fin 807) :
+    (exactScaled * sampledInverse1422) 1 t = if t = 1 then 1 else 0 := by
+  let S (j : Fin remain) := tracePoly (digit beta1422 (word1422 j.val)) 807
+  let W : Nat[X] := ∑ j, C (exactScaledNat 1 j) * S j
+  let R : Nat[X] := X
+  let U := tracePoly (digit beta1422 carry1422) 807
+  have hw (k : Nat) : W.coeff k = ∑ j, exactScaledNat 1 j * (S j).coeff k := by simp [W]
+  have hA (k : Nat) (hk : k < 807) : W.coeff k < beta1422 := by
+    rw [hw]
+    calc
+      _ ≤ ∑ j : Fin remain, exactScaledNat 1 j * 1023 := by
+        apply Finset.sum_le_sum
+        intro j _
+        dsimp only [S]
+        rw [coeff_tracePoly _ hk]
+        exact Nat.mul_le_mul_left _ (digit_bound1422 (mask_word1422 j.val) (s_mask_digits1422 ⟨k,hk⟩))
+      _ < beta1422 := by rw [← Finset.sum_mul, rowMass_bound1422]; decide
+  have hR (k : Nat) (hk : k < 807) : R.coeff k + 1009*U.coeff k < beta1422 := by
+    dsimp only [U, R]
+    rw [coeff_tracePoly _ hk, coeff_X]
+    have h := digit_bound1422 mask_carry1422 (c_mask_digits1422 ⟨k,hk⟩)
+    have h1 : (if 1 = k then 1 else 0 : Nat) ≤ 1 := by split <;> decide
+    exact lt_of_le_of_lt (Nat.add_le_add h1 (Nat.mul_le_mul_left _ h)) (by decide)
+  have hW : W.eval beta1422 = ∑ j : Fin remain, exactScaledNat 1 j * word1422 j.val := by
+    simp only [W, Polynomial.eval_finsetSum, Polynomial.eval_mul, Polynomial.eval_C]
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp only [S]
+    have hb : word1422 j.val < beta1422^807 :=
+      Nat.and_le_left.trans_lt (Nat.mod_lt _ (pow_pos hBeta1422 _))
+    rw [eval_digit_trace hBeta1422 hb]
+  have hy : U.eval beta1422 = carry1422 :=
+    eval_digit_trace hBeta1422 (Nat.mod_lt _ (pow_pos hBeta1422 _))
+  have he : W.eval beta1422 % beta1422^807 =
+      (R.eval beta1422 + 1009 * U.eval beta1422) % beta1422^807 := by
+    dsimp only [R]
+    rw [hW, hy, eval_X, ← actual_mass _ _ bank0_phys_packed_row1_1422.1, rowMass_identity1422]
+  have hz := prefix_coeff_mod_of_packed_eval (p:=1009) hBeta1422 W R U hA hR he t.val t.isLt
+  rw [coeff_map, coeff_map, hw] at hz
+  change ((∑ j, exactScaledNat 1 j * (S j).coeff t.val : Nat) : ZMod 1009) = (R.coeff t.val : ZMod 1009) at hz
+  rw [Nat.cast_sum] at hz
+  rw [← exactScaled_eq, Matrix.mul_apply]
+  dsimp [sampledInverse1422]
+  dsimp only [R] at hz
+  rw [coeff_X] at hz
+  simp only [S, coeff_tracePoly _ t.isLt, Nat.cast_mul, Nat.cast_ite, Nat.cast_one, Nat.cast_zero] at hz
+  simpa only [Fin.ext_iff, Fin.val_one, eq_comm] using hz
+
+#print axioms exactScaled_times_sampled_inverse_row1_1422
+end
+end RectangularH3.External.G29.Small67.Bank0

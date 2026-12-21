@@ -1,0 +1,47 @@
+D8GaleFactored1422.lean:75:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (integralGaleTest s L x y).map ⇑(Int.castRingHom GaleF1422) *ᵥ u
+in the target expression
+  ((integralGaleTest s L x y).map fun x => ↑x) *ᵥ u - ((integralGaleTest s L x y).map fun x => ↑x) *ᵥ v = 0
+
+A : Type u_1
+B : Type u_2
+R : Type u_3
+S : Type u_4
+J : Type u_5
+E : Type u_6
+G : Type u_7
+inst✝⁸ : Fintype A
+inst✝⁷ : Fintype B
+inst✝⁶ : Fintype S
+inst✝⁵ : Fintype E
+inst✝⁴ : Fintype G
+inst✝³ : DecidableEq A
+inst✝² : DecidableEq B
+inst✝¹ : DecidableEq S
+inst✝ : DecidableEq E
+s : S → R
+L : J → S → ℤ
+x : R → A → ℤ
+y : R → B → ℤ
+N : Matrix (B × A) E GaleF1422
+H : S → Matrix E G GaleF1422
+pick : E → B × A
+hFree : ∀ (a b : E), N (pick a) b = if a = b then 1 else 0
+hPair : ∀ (V : B → A → GaleF1422), pairZero1422 x y V → ∃ z, ∀ (j : B) (i : A), V j i = (N *ᵥ z) (j, i)
+hArm : ∀ (t : S) (z : E → GaleF1422), (armsZero1422 x y (s t) fun j i => (N *ᵥ z) (j, i)) → ∃ w, z = H t *ᵥ w
+hRed : Function.Injective (galeReduced1422 L H).mulVec
+u v : S × B × A → GaleF1422
+huv :
+  (integralGaleTest s L x y).map ⇑(Int.castRingHom GaleF1422) *ᵥ u =
+    (integralGaleTest s L x y).map ⇑(Int.castRingHom GaleF1422) *ᵥ v
+f : S × B × A → GaleF1422 := u - v
+⊢ ((integralGaleTest s L x y).map fun x => ↑x) *ᵥ u - ((integralGaleTest s L x y).map fun x => ↑x) *ᵥ v = 0
+D8GaleFactored1422.lean:94:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  ∑ x, ↑(L r x) * z x e = 0
+but is expected to have type
+  ∑ x, ∑ x_1, ↑(L r x) * (H x e x_1 * w x x_1) = 0
+'RectangularH3.Gale.actual_gale_zero_rows1422' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Gale.actual_gale_inj_of_factored1422' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.601, "peakChildKiB": 2350112}

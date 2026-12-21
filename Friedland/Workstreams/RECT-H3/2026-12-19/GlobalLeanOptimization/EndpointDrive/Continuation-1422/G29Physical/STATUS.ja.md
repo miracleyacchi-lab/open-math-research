@@ -1,0 +1,4 @@
+# 670: 元の実行列・第1行（0始まり）の全幅試験
+固定 Tail0 と第0行8列の既受理成果は再検証していない。元 retained matrix の行1を計算し、保存 A0 の直読wordと照合した bank0_phys_packed_row1_1422 はStrict 7.678s / 3,149,676 KiB、独立3.195s / 2,725,228 KiB、標準3公理。定義は exactScaled の既存 tailCols/sortedNZ/packedActual と同一。
+元 split_6_7_0.json SHA cc480f8f81b67e916a5a9defb2891945dc27bb535e1a31a94c6e4a84af12dbd5。固定807×807全逆候補を決定的mod1009消去で2.515sに生成し、外部int64計算でAX=I全成分を再確認。inverse807.u16le: row-major 807×807 little-endian uint16、SHA 5d2b5d0aa4462843fc60cd01c1da45f0d95dd0a1aef5e3fee0b516b03a5dd64c。これはLean全成分証明ではない。行1の入力係数和9,205、carry最大7,149、β=2^25。消費側Leanは行1の非零支持が必要とする候補行だけを参照し、他の行は証明に不要なので0として全807列の行1等式を目指す。
+R1は構文/型/マスク分岐で未合格、R2は閉じた巨大桁のリテラル分岐でメモリ障害、R3はマスク射影で構造的に上界を供給したが通常Strictで interpreter OOM 5.644s / 3,432,948 KiB、exit134。全幅試験の独立kernel未実施。全幅行の受理なし。4–8行・16行試験へ進んでいない。16行1–16の非零支持和集合154個から25-bitをそのまま16進で記述するだけで約776,776バイトで、単一512KiBの上限を超える。既受理の小さい1×8試験を全幅や高速化に外挿しない。

@@ -1,0 +1,47 @@
+ThirdG7ResidualPairing1422.lean:48:2: error: Type mismatch
+  Submodule.liftQ ?m.27 ?m.60 ?m.71
+has type
+  ?m.23 ⧸ ?m.27 →ₛₗ[?m.33] ?m.29
+but is expected to have type
+  ?m.16
+ThirdG7ResidualPairing1422.lean:51:5: error: Function expected at
+  g7RightEval
+but this term has type
+  ?m.12
+
+Note: Expected a function because this term is being applied to the argument
+  X
+
+Hint: The identifier `g7RightEval` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+ThirdG7ResidualPairing1422.lean:67:28: error(lean.unknownIdentifier): Unknown identifier `g7RightEval`
+ThirdG7ResidualPairing1422.lean:70:24: error: Function expected at
+  g7ResidualEval
+but this term has type
+  ?m.12
+
+Note: Expected a function because this term is being applied to the argument
+  X
+
+Hint: The identifier `g7ResidualEval` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+ThirdG7ResidualPairing1422.lean:75:24: error: Function expected at
+  g7ResidualEval
+but this term has type
+  ?m.12
+
+Note: Expected a function because this term is being applied to the argument
+  X
+
+Hint: The identifier `g7ResidualEval` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+ThirdG7ResidualPairing1422.lean:90:4: error: Function expected at
+  g7ResidualEval
+but this term has type
+  ?m.12
+
+Note: Expected a function because this term is being applied to the argument
+  X
+
+Hint: The identifier `g7ResidualEval` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+ThirdG7ResidualPairing1422.lean:93:14: error(lean.unknownIdentifier): Unknown constant `g7_residual_eval_left_injective`
+ThirdG7ResidualPairing1422.lean:94:14: error(lean.unknownIdentifier): Unknown constant `g7_residual_eval_right_injective`
+'RectangularH3.ThirdG9.g7_residual_eval_mk' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 6.188, "peakChildKiB": 2282644}

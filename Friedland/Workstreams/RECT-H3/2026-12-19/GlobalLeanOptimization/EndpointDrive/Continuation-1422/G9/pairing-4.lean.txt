@@ -1,0 +1,96 @@
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+namespace RectangularH3.ThirdG9
+open Module
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+variable (X : Submodule K V) (Y : Submodule K (Dual K V))
+
+abbrev g7LeftLiftSpace := Y.dualCoannihilator
+abbrev g7RightLiftSpace := X.dualAnnihilator
+abbrev g7LeftCentre := X.comap (g7LeftLiftSpace Y).subtype
+abbrev g7RightCentre := Y.comap (g7RightLiftSpace X).subtype
+
+def g7EvalBeforeQuot : g7LeftLiftSpace Y →ₗ[K] Dual K (g7RightLiftSpace X) where
+  toFun x := x.val |> fun v => (Module.Dual.eval K V v).comp (g7RightLiftSpace X).subtype
+  map_add' x y := by
+    ext f
+    exact map_add f.val x.val y.val
+  map_smul' k x := by
+    ext f
+    exact map_smul f.val k x.val
+
+theorem g7_before_left_ker :
+    (g7EvalBeforeQuot X Y).ker = g7LeftCentre X Y := by
+  ext x
+  rw [LinearMap.mem_ker]
+  change (g7EvalBeforeQuot X Y) x = 0 ↔ x.val ∈ X
+  rw [← Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff X x.val]
+  exact ⟨fun h f hf => LinearMap.congr_fun h ⟨f,hf⟩,
+    fun h => LinearMap.ext fun f => h f.val f.property⟩
+
+theorem g7_before_right_ker [Module.Finite K V] :
+    (g7EvalBeforeQuot X Y).flip.ker = g7RightCentre X Y := by
+  ext f
+  rw [LinearMap.mem_ker]
+  change (g7EvalBeforeQuot X Y).flip f = 0 ↔ f.val ∈ Y
+  have hy : f.val ∈ Y ↔ ∀ x ∈ Y.dualCoannihilator, f.val x = 0 := by
+    calc
+      f.val ∈ Y ↔ f.val ∈ Y.dualCoannihilator.dualAnnihilator := by
+        rw [Subspace.dualCoannihilator_dualAnnihilator_eq]
+      _ ↔ _ := Submodule.mem_dualAnnihilator f.val
+  rw [hy]
+  exact ⟨fun h x hx => LinearMap.congr_fun h ⟨x,hx⟩,
+    fun h => LinearMap.ext fun x => h x.val x.property⟩
+
+noncomputable def g7RightEval [Module.Finite K V] :=
+  (g7RightCentre X Y).liftQ (g7EvalBeforeQuot X Y).flip (g7_before_right_ker X Y).ge
+
+theorem g7_partial_left_ker [Module.Finite K V] :
+    (g7RightEval X Y).flip.ker = g7LeftCentre X Y := by
+  rw [← g7_before_left_ker X Y]
+  ext x
+  simp only [LinearMap.mem_ker]
+  constructor
+  · intro h
+    apply LinearMap.ext
+    intro f
+    exact LinearMap.congr_fun h ((g7RightCentre X Y).mkQ f)
+  · intro h
+    apply LinearMap.ext
+    intro f
+    obtain ⟨f,rfl⟩ := (g7RightCentre X Y).mkQ_surjective f
+    exact LinearMap.congr_fun h f
+
+noncomputable def g7ResidualEval [Module.Finite K V] :=
+  (g7LeftCentre X Y).liftQ (g7RightEval X Y).flip (g7_partial_left_ker X Y).ge
+
+theorem g7_residual_eval_left_injective [Module.Finite K V] :
+    Function.Injective (g7ResidualEval X Y) := by
+  apply LinearMap.ker_eq_bot.mp
+  exact Submodule.ker_liftQ_eq_bot' _ _ (g7_partial_left_ker X Y).symm
+
+theorem g7_residual_eval_right_injective [Module.Finite K V] :
+    Function.Injective (g7ResidualEval X Y).flip := by
+  apply LinearMap.ker_eq_bot.mp
+  apply le_antisymm ?_ bot_le
+  intro f hf
+  have h : f ∈ (g7RightEval X Y).ker := by
+    apply LinearMap.mem_ker.mpr
+    apply LinearMap.ext
+    intro x
+    exact LinearMap.congr_fun (LinearMap.mem_ker.mp hf) ((g7LeftCentre X Y).mkQ x)
+  have hh : (g7RightEval X Y).ker = ⊥ :=
+    Submodule.ker_liftQ_eq_bot' _ _ (g7_before_right_ker X Y).symm
+  exact hh ▸ h
+
+theorem g7_residual_eval_mk [Module.Finite K V]
+    (x : g7LeftLiftSpace Y) (f : g7RightLiftSpace X) :
+    g7ResidualEval X Y ((g7LeftCentre X Y).mkQ x) ((g7RightCentre X Y).mkQ f) =
+      f.val x.val := rfl
+
+#print axioms g7_residual_eval_left_injective
+#print axioms g7_residual_eval_right_injective
+#print axioms g7_residual_eval_mk
+end RectangularH3.ThirdG9

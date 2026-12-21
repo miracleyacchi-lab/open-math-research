@@ -1,0 +1,37 @@
+D8GalePairConsumer1422.lean:17:45: error: Application type mismatch: The argument
+  j
+has type
+  Fin 437 ⊕ Fin 57
+but is expected to have type
+  Fin (Nat.mul 13 37) ⊕ Fin 13
+in the application
+  finSumFinEquiv j
+D8GalePairConsumer1422.lean:20:73: error(lean.invalidField): Invalid field `mulVec`: The environment does not contain `Function.mulVec`, so it is not possible to project the field `mulVec` from an expression
+  N1422
+of type
+  Fin 38 × Fin 13 → Fin 57 → ZMod 1009
+D8GalePairConsumer1422.lean:29:39: error(lean.invalidField): Invalid field `submatrix`: The environment does not contain `Function.submatrix`, so it is not possible to project the field `submatrix` from an expression
+  flatN1422
+of type
+  Fin (13 * 38) → Fin 57 → ZMod 1009
+D8GalePairConsumer1422.lean:30:4: error: No applicable extensionality theorem found for type
+  ℕ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+D8GalePairConsumer1422.lean:33:53: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+D8GalePairConsumer1422.lean:20:91: error: unsolved goals
+L : Matrix (Fin 437) (Fin 437) (ZMod 1009)
+hnorm :
+  ∀ (p : Fin 437) (j : Fin 437 ⊕ Fin 57),
+    (L * actualPair1422) p (finSumFinEquiv sorry) = Sum.elim (fun q => 1 p q) (fun f => -Ntop1422 p f) j
+V : Fin 38 → Fin 13 → GaleF1422
+hV : pairZero1422 x y V
+v : Fin (13 * 38) → GaleF1422 := fun k => V (finProdFinEquiv.symm k).2 (finProdFinEquiv.symm k).1
+hv : actualPair1422 *ᵥ v = 0
+hf : sorry = 1
+he : (flatN1422 *ᵥ fun f => v (finSumFinEquiv (Sum.inr f))) = v
+⊢ ∃ z, ∀ (j : Fin 38) (i : Fin 13), V j i = sorry
+D8GalePairConsumer1422.lean:37:14: error(lean.unknownIdentifier): Unknown constant `actual_pair_reconstruction1422`
+{"exit": 1, "wallSeconds": 2.981, "peakChildKiB": 3211260}

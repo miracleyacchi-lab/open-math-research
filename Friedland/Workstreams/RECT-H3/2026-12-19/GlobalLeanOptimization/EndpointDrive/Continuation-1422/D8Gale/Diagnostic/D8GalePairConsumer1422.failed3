@@ -1,0 +1,11 @@
+D8GalePairConsumer1422.lean:45:2: error: Type mismatch: After simplification, term
+  Eq.symm hh
+ has type
+  @Eq (ZMod 1009) (V j i) ((flatN1422 *ᵥ z) (finProdFinEquiv (i, j)))
+but is expected to have type
+  @Eq GaleF1422 (V j i) ((N1422 *ᵥ z) (j, i))
+'RectangularH3.Case3aD8Gale.actual_pair_reconstruction1422' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.385, "peakChildKiB": 3211008}

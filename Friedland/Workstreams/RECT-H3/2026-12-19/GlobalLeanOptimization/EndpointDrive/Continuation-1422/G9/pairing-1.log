@@ -1,0 +1,56 @@
+ThirdG7ResidualPairing1422.lean:41:15: error: Function expected at
+  Submodule.mem_dualAnnihilator ?m.172
+but this term has type
+  ?m.172 ∈ Submodule.dualAnnihilator ?m.171 ↔ ∀ w ∈ ?m.171, ?m.172 w = 0
+
+Note: Expected a function because this term is being applied to the argument
+  _
+ThirdG7ResidualPairing1422.lean:47:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasQuotient (↥(g7RightLiftSpace X)) (Submodule K ↥(g7RightLiftSpace X))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7ResidualPairing1422.lean:59:10: error: typeclass instance problem is stuck
+  Module ?m.72 ?m.74
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, and fourth type arguments to `Module` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+ThirdG7ResidualPairing1422.lean:68:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasQuotient (↥(g7RightLiftSpace X)) (Submodule K ↥(g7RightLiftSpace X))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7ResidualPairing1422.lean:73:2: error: Unused tactic linter: `apply LinearMap.ker_eq_bot.mp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ThirdG7ResidualPairing1422.lean:74:2: error: Unused tactic linter: `exact Submodule.ker_liftQ_eq_bot' _ _ (g7_partial_left_ker X Y).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ThirdG7ResidualPairing1422.lean:78:2: error: Unused tactic linter: `apply LinearMap.ker_eq_bot.mp` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ThirdG7ResidualPairing1422.lean:79:2: error: Unused tactic linter: `apply le_antisymm ?_ bot_le` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ThirdG7ResidualPairing1422.lean:80:2: error: Unused tactic linter: `intro f hf` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ThirdG7ResidualPairing1422.lean:81:2: error: Unused tactic linter: `have h : f ∈ (g7RightEval X Y).ker :=
+  by
+  apply LinearMap.mem_ker.mpr
+  apply LinearMap.ext
+  intro x
+  exact LinearMap.congr_fun (LinearMap.mem_ker.mp hf) ((g7LeftCentre X Y).mkQ x)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ThirdG7ResidualPairing1422.lean:86:2: error: Unused tactic linter: `have hh : (g7RightEval X Y).ker = ⊥ :=
+  Submodule.ker_liftQ_eq_bot' _ _ (g7_before_right_ker X Y).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ThirdG7ResidualPairing1422.lean:88:2: error: Unused tactic linter: `exact hh ▸ h` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ThirdG7ResidualPairing1422.lean:90:8: error: declaration uses `sorry`
+ThirdG7ResidualPairing1422.lean:95:14: error(lean.unknownIdentifier): Unknown constant `g7_residual_eval_left_injective`
+ThirdG7ResidualPairing1422.lean:96:14: error(lean.unknownIdentifier): Unknown constant `g7_residual_eval_right_injective`
+'RectangularH3.ThirdG9.g7_residual_eval_mk' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 6.949, "peakChildKiB": 2281456}
