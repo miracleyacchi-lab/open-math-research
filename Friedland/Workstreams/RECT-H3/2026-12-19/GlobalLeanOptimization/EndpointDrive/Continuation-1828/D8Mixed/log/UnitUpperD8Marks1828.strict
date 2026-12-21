@@ -1,0 +1,42 @@
+UnitUpperD8Marks1828.lean:15:30: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  k ≥ 0
+  j ≥ 0
+  j - k ≥ 1
+  i ≥ 0
+  i - j ≥ 1
+  i - k ≥ 1
+  0 ≤ g ≤ 7
+  f ≥ 0
+  f - i ≤ -1
+  d ≥ 0
+  d - i ≤ -1
+  -7 ≤ 8*d - 8*f - g ≤ 0
+where
+ d := ↑↑a
+ f := ↑↑c
+ g := ↑↑e
+ i := ↑n
+ j := ↑↑(c, e).1
+ k := ↑↑(a, b).1
+UnitUpperD8Marks1828.lean:15:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ k ≤ 7
+  0 ≤ j ≤ 7
+  j - k ≥ 1
+  i ≥ 0
+  0 ≤ g ≤ 7
+  f ≥ 0
+  f - i ≤ -1
+  d ≥ 0
+  d - i ≤ -1
+  -7 ≤ 8*d - 8*f - g ≤ 0
+where
+ d := ↑↑a
+ f := ↑↑c
+ g := ↑↑e
+ i := ↑n
+ j := ↑↑(c, e).2
+ k := ↑↑(a, b).2
+'RectangularH3.D8Coordinate.rounded_prefix_covers_needed_mark1828' depends on axioms: [propext, Quot.sound]
+{"exit": 1, "wallSeconds": 1.536, "peakChildKiB": 1771288}
