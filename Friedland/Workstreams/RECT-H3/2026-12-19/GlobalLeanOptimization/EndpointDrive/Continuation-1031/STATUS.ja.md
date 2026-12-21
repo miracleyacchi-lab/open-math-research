@@ -54,3 +54,12 @@ RectangularH3.Backwards107.official_after_a17_fourth_and_case3a_d9_1031 :
   H3Exact ↔ Ends scopeAfterCase3aD9A17Fourth1031
 ```
 **最新のA17第四群を保持したD9公式消費側まで合格した。** 実際に合格したA17FourthのLEAN_PATH順を固定し、D9固有の入力を追加。二つのSixOne名前についてBANDの旧Mathlib.Tactic版を先に拾っていた誤りを正し、既合格のSixOne overlayを変更せずに採用した。旧順の推移ヘッダは759件多かった（静的）。訂正後の厳格3.240秒・ピーク3,331,864 KiB、独立3.605秒・2,917,936 KiB、標準3公理。新規公式cutは a=13、b=40、c≤391、expected=460（c=384–391と同値）の実際の残存部分。これ以前のA17、D2等は保持する。同じ変更を高欠損の最新根に合格させたという意味ではない。
+
+別モジュールの `Case3aD9LatestLive1031` も厳格3.041・独立3.597秒で合格。c=391が直前のA17第四群根でLive/CapでありD9 cutで実際に除外されること、D7 (13,36,360)・D8 (13,38,375) がD9の切断後も残ることを独立検証した。
+
+### 今回の最終公式根：D9とA17第五群
+```lean
+RectangularH3.Backwards107.official_after_third_wing_a17_fifth_d9_1031 :
+  H3Exact ↔ Ends scopeAfterThirdWingA17FifthD91031
+```
+D9後の実Scope/CapからA17の (17,55,73;478),(17,56,74;486),(17,57,75;495) を正式に除外。まず直前A17第四群で3件のLive/Capを厳格5.441秒／独立4.634秒で確認し、実配置を13.638秒／14.295秒で検証。D9側のa=13と交差しない証明でLive/Capを移し、実幾何・D9との最新公式合成を厳格4.156秒・独立4.253秒、RSS 3,337,096／2,918,712 KiBで合格させた。標準3公理のみ。A17第四群、D2全域および既合格切断、D9の区間を保持する。高欠損全域の最新公式合成は未完。

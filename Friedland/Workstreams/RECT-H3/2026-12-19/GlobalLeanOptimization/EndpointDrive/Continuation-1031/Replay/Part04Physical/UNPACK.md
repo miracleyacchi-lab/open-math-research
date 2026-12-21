@@ -1,0 +1,1 @@
+Concatenate .tar.gz.part00 through .part03, check archive.sha256, then restore the two pinned accepted objects. The original Live proofs apply to A17Fourth. The latest accepted root transfers them through the verified D9 cut, maintaining Cap and the exclusion from the prior hit, without a replay of that geometry.
