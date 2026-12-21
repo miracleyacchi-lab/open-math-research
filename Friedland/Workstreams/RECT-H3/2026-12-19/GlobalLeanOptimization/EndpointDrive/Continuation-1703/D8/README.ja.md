@@ -1,0 +1,11 @@
+# D8 17:03 continuation
+
+The fixed seed1 coordinate-complement witness, H, exact 57-label roster, and 12 completed physical arms are unchanged. This tranche appends the missing marks to the D8ArmBundle{A,B,Done} three-module path, with strict 22 s/independent 17 s times, a 41 s shared guarded lock, Lean 4.33.1 -j1 -M3350 warningAsError, and the existing minimum MemAvailable. Only genuinely new Lean submissions run; 16:24 accepted sources, objects and logs remain pinned, without replay.
+
+BASE-ARM-LEDGER.tsv freezes prior arms (positions 0–11: original 375–382 and 0–3). Current ARM-LEDGER.tsv overlays the new receipt statuses. Containment only counts after Done with source/object/strict/kernel hashes. The verified first chunk is still imported from 16:24. The new second chunk joins eight already accepted arm objects without rechecking them; only the new typed aggregator is sent to strict and independent verification.
+
+New individual arms and chunks do not constitute unconditional GridSpan. The exact endpoint from D8ActualGridConsumer1624 still requires every ArmValid1624 and both fixed mixed injectivities. No push or official submission is performed here.
+
+A transient first 41-second guarded block at position12 accepted A and B but exited before Done. The original interrupted logs are preserved in diagnostics/First41sGroup. The restart consumes only Done. The bounded queue retries after a 41-second stop only if the preceding attempt sealed at least one source/object/strict/kernel receipt, and it retries only missing receipts. If there is no advancement it exits without immediate same-work replay. A plain wait expiration remains a different event and no proof computation is counted on it.
+
+Final sealed position at the 17:22:40 JST entry gate: position22/original14, exactly 23/57 fully verified individual arms; next position23/original15 has prepared source only and did not enter verification. There are 11 newly sealed individual arms. Typed chunks [4,12) and [12,20) are newly accepted; the inherited [0,4) and the new chunks jointly cover all first 20 positions. No additional physical containment is asserted by those chunks. The universal hArm and both actual mixed injectivities remain separate unmet endpoint inputs.
