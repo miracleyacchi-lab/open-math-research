@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "G29Small01ExactLeftDet0941",
+    "source": "025cab6d1ba5d5c2992ae719633d443c07227f4770dbcd4cb67043e766a1dbf2",
+    "inputs": {
+      "G29Small01PadeConsumption0925.olean": "165e8a1ffeb4000dd50b203a0e0a1128408e93363311f9324fcc0dc4bce9550f",
+      "G29Small01LeftPolyPrefix296.olean": "fce144c0145f90699cd3091628bcd67bab1a2a539e81922409bc7d8645ab5e06"
+    },
+    "recipe": "6ce6757c76891a679dcc3d22f593b82b2a8ecfdece4b4f0ee1b5eb5dcf0cdb53",
+    "decls": [
+      "RectangularH3.Krylov.Small01LeftPolyTapes.exact_left_det_ne_zero_of_tail_0941"
+    ],
+    "position": "G29:Left:Padé-polynomial-consumer",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "G29Small01ExactLeftDet0941.olean",
+      "G29Small01ExactLeftDet0941.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.875
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.171
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "G29Small01ExactLeftDet0941"
+    ],
+    "exit": 0,
+    "seconds": 3.677
+  },
+  "sha256": {
+    "AxiomAudit.lean": "268cfdf75fd23178351fc8004e7e5e332e24299b8ada07ca665637d3dd54c359",
+    "G29Small01ExactLeftDet0941.lean": "025cab6d1ba5d5c2992ae719633d443c07227f4770dbcd4cb67043e766a1dbf2",
+    "G29Small01ExactLeftDet0941.olean": "dd71301e8c70812c093545915704fbdf66cbb03681b909a93d703eca0c23791e",
+    "axioms.log": "10599d09fdb91c882a0f423499428a8abd48c6d817cf1573454d488a6215fc09",
+    "inputs/G29Small01LeftPolyPrefix296.olean": "fce144c0145f90699cd3091628bcd67bab1a2a539e81922409bc7d8645ab5e06",
+    "inputs/G29Small01PadeConsumption0925.olean": "165e8a1ffeb4000dd50b203a0e0a1128408e93363311f9324fcc0dc4bce9550f",
+    "kernel.log": "4f5f365a4a0c0efa3a941ccc48f664da9894ba1089ee556c061041e93c7f95dd",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "6ce6757c76891a679dcc3d22f593b82b2a8ecfdece4b4f0ee1b5eb5dcf0cdb53",
+    "strict.log": "10599d09fdb91c882a0f423499428a8abd48c6d817cf1573454d488a6215fc09"
+  }
+}

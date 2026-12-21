@@ -1,0 +1,2 @@
+import G29Small01ExactLeftDet0941
+#print axioms RectangularH3.Krylov.Small01LeftPolyTapes.exact_left_det_ne_zero_of_tail_0941
