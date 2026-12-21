@@ -1,0 +1,11 @@
+ThirdG9ActualIncidence1248.lean:21:0: error: automatically included section variable(s) unused in theorem `RectangularH3.ThirdG9.actualDonorBlock_assemble`:
+  [AddCommGroup X]
+  [AddCommGroup Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup X] [AddCommGroup Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'RectangularH3.ThirdG9.actualDonorBlock_assemble' does not depend on any axioms
+'RectangularH3.ThirdG9.actual_incidence_product' depends on axioms: [propext, Quot.sound]
+'RectangularH3.ThirdG9.actual_projection_budget_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.795, "peakChildKiB": 2284860}

@@ -1,0 +1,2 @@
+D8 片方向の物理核復元経路。出口は grid_13_38_375_of_one_sided_prefix1248。既存の case3aD8_grid_of_exact_physical_receipts1104 はもともと核→像のみを要求する。元の同じ余法線uから、全 i の v_i を N v_i = u_i で選び、bandAllRead_represents1104 は i<cap j を全て保持する。直前の窓での可視性の下限は保存条件に入らない。退役済みの座標も、前窓の読戻しに B_j z を代入するので原 u と一致し続ける。最後に dim62=0 から全375スライスが同時に零になる。
+hKernel の終端 j=61 は元の pairBasis に対して terminal_step_original_pair1226 を消費した。hPrefix の j<61 と、物理対・375スライスの核→像だけが大きな未供給入力。同じ構成を全窓で束ねるには、定義した実銀行と既合格終端記録の dim61=3, dim62=0, fresh373/374, B60尾部を接続する。逆包含、保存銀行の単射性、原物理Aの代わりに保存Aを無検証で使うことはどれも主張しない。新規の無条件GridSpan・公式除外なし。

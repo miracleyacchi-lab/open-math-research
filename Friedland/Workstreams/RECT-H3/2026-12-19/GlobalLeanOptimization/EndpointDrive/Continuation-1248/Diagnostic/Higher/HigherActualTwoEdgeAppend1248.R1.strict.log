@@ -1,0 +1,74 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1248/HigherActualTwoEdgeAppend1248.lean:32:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(N (Sum.inl ?j))
+in the target expression
+  ↑(N (Sum.inl (Sum.inl j))) = Sum.elim (Sum.elim ↑(core j) fun x => 0) fun x => 0
+
+I : Type u_1
+J : Type u_2
+Y : Type u_3
+W : Type u_4
+inst✝⁶ : Fintype I
+inst✝⁵ : DecidableEq I
+inst✝⁴ : AddCommGroup Y
+inst✝³ : Module ℂ Y
+inst✝² : FiniteDimensional ℂ Y
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℂ W
+F : I → Y →ₗ[ℂ] W
+root left right : I
+A B : End ℂ Y
+hA : (LinearMap.charpoly A).Separable
+hB : (LinearMap.charpoly B).Separable
+core : Basis J ℂ ↥(higherRowSum F).ker
+pure : ∀ (j : J), ∃ x y, ↑(core j) = thirdPureRow x y
+M : Basis (J ⊕ Fin (finrank ℂ Y)) ℂ ↥(higherRowSum (Sum.elim F fun x => F root + F left ∘ₗ A)).ker
+hM : ∀ (j : J), ↑(M (Sum.inl j)) = Sum.elim ↑(core j) fun x => 0
+hPure : ∀ (j : J ⊕ Fin (finrank ℂ Y)), ∃ x y, ↑(M j) = thirdPureRow x y
+N :
+  Basis ((J ⊕ Fin (finrank ℂ Y)) ⊕ Fin (finrank ℂ Y)) ℂ
+    ↥(higherRowSum
+          (Sum.elim (Sum.elim F fun x => F root + F left ∘ₗ A) fun x =>
+            Sum.elim F (fun x => F root + F left ∘ₗ A) (Sum.inr ()) +
+              Sum.elim F (fun x => F root + F left ∘ₗ A) (Sum.inl right) ∘ₗ B)).ker
+hN : ∀ (j : J ⊕ Fin (finrank ℂ Y)), ↑(N (Sum.inl j)) = Sum.elim ↑(M j) fun x => 0
+hPureN : ∀ (j : (J ⊕ Fin (finrank ℂ Y)) ⊕ Fin (finrank ℂ Y)), ∃ x y, ↑(N j) = thirdPureRow x y
+j : J
+⊢ ↑(N (Sum.inl (Sum.inl j))) = Sum.elim (Sum.elim ↑(core j) fun x => 0) fun x => 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    N
+  has type
+    @Basis ((J ⊕ Fin (finrank ℂ Y)) ⊕ Fin (finrank ℂ Y)) ℂ
+      (↥(higherRowSum
+            (Sum.elim (Sum.elim F fun x => F root + F left ∘ₗ A) fun x =>
+              Sum.elim F (fun x => F root + F left ∘ₗ A) (Sum.inr ()) +
+                Sum.elim F (fun x => F root + F left ∘ₗ A) (Sum.inl right) ∘ₗ B)).ker)
+      Complex.instSemiring
+      (higherRowSum
+            (Sum.elim (Sum.elim F fun x => F root + F left ∘ₗ A) fun x =>
+              Sum.elim F (fun x => F root + F left ∘ₗ A) (Sum.inr ()) +
+                Sum.elim F (fun x => F root + F left ∘ₗ A) (Sum.inl right) ∘ₗ B)).ker.addCommMonoid
+      (higherRowSum
+            (Sum.elim (Sum.elim F fun x => F root + F left ∘ₗ A) fun x =>
+              Sum.elim F (fun x => F root + F left ∘ₗ A) (Sum.inr ()) +
+                Sum.elim F (fun x => F root + F left ∘ₗ A) (Sum.inl right) ∘ₗ B)).ker.module
+  but is expected to have type
+    @Basis ((J ⊕ Fin (finrank ℂ Y)) ⊕ Fin (finrank ℂ Y)) ℂ
+      (↥(higherRowSum
+            (Sum.elim (Sum.elim F fun x => F root + F left ∘ₗ A) fun x => F root + F left ∘ₗ A + F right ∘ₗ B)).ker)
+      Complex.instSemiring
+      (higherRowSum
+            (Sum.elim (Sum.elim F fun x => F root + F left ∘ₗ A) fun x =>
+              F root + F left ∘ₗ A + F right ∘ₗ B)).ker.addCommMonoid
+      (higherRowSum
+            (Sum.elim (Sum.elim F fun x => F root + F left ∘ₗ A) fun x =>
+              F root + F left ∘ₗ A + F right ∘ₗ B)).ker.module
+  in the application
+    ⇑N
+'RectangularH3.LowDeficit.higher_actual_two_edge_append1248' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.514, "peakChildKiB": 2751392}

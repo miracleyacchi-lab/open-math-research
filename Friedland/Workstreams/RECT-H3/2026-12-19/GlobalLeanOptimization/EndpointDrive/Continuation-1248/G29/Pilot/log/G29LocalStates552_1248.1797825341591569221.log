@@ -1,0 +1,14 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-1248/G29/Pilot/G29LocalStates552_1248.lean:52:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ∀ k ≤ 32,
+    @Eq (Fin remain → ZMod 1009) (fun j => ↑(digit (2 ^ 32) (getState ↑j) k))
+      (exactScaledNat.map ⇑(Nat.castRingHom (ZMod 1009)) ^ k *ᵥ localInitial1248)
+but is expected to have type
+  ∀ k ≤ 32,
+    @Eq (Fin remain → ZMod 1009) (fun j => ↑(digit B (getState ↑j) k))
+      (exactScaledNat.map ⇑(Nat.castRingHom (ZMod 1009)) ^ k *ᵥ localInitial1248)
+'RectangularH3.Krylov.G29Temporal32At552_01L.local_states552_of_row_match1248' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,17 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-1248/G29/Pilot/G29WeightedWindow552_1248.lean:17:68: error: unsolved goals
+h :
+  ∑ x,
+      ↑(digit 1099511627776 Small01LeftPolyTapes.packedQ (1041 - (552 + ↑x))) *
+        ↑(digit RectangularH3.Krylov.TemporalCompact01L.b✝ (S 0) ↑x) =
+    ↑(digit RectangularH3.Krylov.TemporalCompact01L.b✝
+        (S 0 % RectangularH3.Krylov.TemporalCompact01L.b✝ ^ 32 * reverseWeights) 31)
+k : Fin 32
+a✝ : k ∈ Finset.univ
+he : ↑(digit G29Temporal32At552_01L.B (S ↑0) ↑k) = (exactScaled ^ (552 + ↑k) *ᵥ actualInitial) 0
+⊢ ↑(digit (2 ^ 40) Small01LeftPolyTapes.packedQ (1041 - (552 + ↑k))) * ↑(digit G29Temporal32At552_01L.B (S ↑0) ↑k) =
+    ↑(digit 1099511627776 Small01LeftPolyTapes.packedQ (1041 - (552 + ↑k))) *
+      ↑(digit RectangularH3.Krylov.TemporalCompact01L.b✝ (S 0) ↑k)
+'RectangularH3.Krylov.TemporalCompact01L.weighted_window_physical_1248' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
