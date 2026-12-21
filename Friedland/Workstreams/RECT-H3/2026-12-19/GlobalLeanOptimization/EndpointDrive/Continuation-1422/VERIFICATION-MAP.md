@@ -21,3 +21,7 @@
 G29第一左：G29/Final840 の Actual840Joined、Prefix840 の原型・厳格・独立ログと G29/ACCEPTANCE-20261221T053501Z-22sealed.tsv。全22件の窓Strict137.451s / K109.630s、共有ロックwait473.590s / hold248.900s。872は生成のみで正式物理位置に数えない。
 
 D8Gale/Verified: D8GalePairBasis1422 の実ラベル順・自由座標と D8GalePairPack1422 の二因子からの対係数読戻し、D8GalePairConsumer1422 の正規化左積条件付き復元が受理。494出力の対正規化行試行は独立未実施、正規化行の受理なし。標点375の実49×57全成分は D8GaleArmFull3751422 の等号まで受理。総49.125厳格／58.018独立秒、結合4.325／3.246秒を含む。D8Gale/STATUS.ja.md と MARK375-METRICS.json 参照。物理係数と核包含を別記。
+
+### D8 標点375の物理核包含まで受理
+mark375_storage_eq_physical1422 の同じ元Nと実二腕を使い、全幅49×57の正規化積を7行ずつ7モジュールで受理、all_normalized に結合。元の8自由座標の恒等と、同じ実腕が零なら共有H候補の像に入る向きだけを既受理normalized-table定理で消費した。最終接続 RectangularH3.Case3aD8Gale.actual_first_mark_arm_containment1422 は元 e8 (.inl 0)=375 の両腕を実際に受け取る。標点375だけは新経路の実腕仮定を供給できる。
+追加の正規化・結合・核包含の純検証はStrict32.756秒 / 独立38.228秒、最大3,246,572 / 2,827,668 KiB。先の実係数読み戻しを加えたこの標点の成功測定はStrict81.881秒 / 独立96.246秒（失敗試行・ロック待ち除く）。単一試験なので残り56標点やG29への時間外挿はしない。原ログ、固定入力pin、生成器、論理消費はD8ArmNorm/。共通対は未完成、他の56標点・縮約大小全体は未証明、無条件GridSpan・公式除外なし。

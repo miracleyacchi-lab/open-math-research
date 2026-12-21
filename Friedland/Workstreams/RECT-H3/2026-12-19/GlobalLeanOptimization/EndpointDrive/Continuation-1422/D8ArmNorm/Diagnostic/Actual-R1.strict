@@ -1,0 +1,65 @@
+D8Mark375ActualKernel1422.lean:10:53: error(lean.unknownIdentifier): Unknown constant `RectangularH3.Case3aD8Gale.N1422.mulVec`
+D8Mark375ActualKernel1422.lean:11:36: error(lean.invalidField): Invalid field `mulVec`: The environment does not contain `Function.mulVec`, so it is not possible to project the field `mulVec` from an expression
+  sharedH1422 (Sum.inl 0)
+of type `Fin 57 → Fin 8 → ZMod 1009`
+D8Mark375ActualKernel1422.lean:20:17: error: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dotProduct, N1422] at ha
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D8Mark375ActualKernel1422.lean:20:32: error: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mulVec, N1422] at ha
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D8Mark375ActualKernel1422.lean:20:44: error: This simp argument is unused:
+  N1422
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mulVec, dotProduct] at ha
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D8Mark375ActualKernel1422.lean:21:38: error: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mark375Physical1422, Sum.elim_inl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D8Mark375ActualKernel1422.lean:27:17: error: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dotProduct, N1422] at ha
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D8Mark375ActualKernel1422.lean:27:32: error: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mulVec, N1422] at ha
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D8Mark375ActualKernel1422.lean:27:44: error: This simp argument is unused:
+  N1422
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mulVec, dotProduct] at ha
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D8Mark375ActualKernel1422.lean:28:38: error: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mark375Physical1422, Sum.elim_inr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.Case3aD8Gale.actual_first_mark_arm_containment1422' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.424, "peakChildKiB": 3108792}

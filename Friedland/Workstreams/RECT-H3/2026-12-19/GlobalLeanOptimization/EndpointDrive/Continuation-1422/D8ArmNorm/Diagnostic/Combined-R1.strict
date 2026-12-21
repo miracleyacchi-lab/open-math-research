@@ -1,0 +1,12 @@
+D8MarkNormComplete1422.lean:81:2: error: failed to synthesize
+  Decidable (∀ (i j : Fin 8), sharedH1422 (Sum.inl 0) (cols (Sum.inr i)) j = 1 i j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+D8MarkNormComplete1422.lean:107:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'RectangularH3.Case3aD8Gale.MarkNorm3751422.all_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.Case3aD8Gale.MarkNorm3751422.physical_mark375_kernel_containment1422' does not depend on any axioms
+{"exit": 1, "wallSeconds": 21.704, "peakChildKiB": 3140048}
