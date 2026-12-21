@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialHighAfterWide0941",
+    "source": "66cd4d697b1a43a5d824dc6073e0494f078b699ecc23da14c030466733bb956e",
+    "inputs": {
+      "OfficialAfterThirdWideNonFour.olean": "146853bf3d3a2decc4c88f8f883cbe5f1575dc1f0e1903ca0fe44ffc90f69728",
+      "Case3aValidMinimum0925.olean": "06a18e93dfbb52562bcdc5b7a3848d228f820388770c5e4d5b83af3d51155e16"
+    },
+    "recipe": "e41aa8daa6c676bdd6244b5b655e8ee00e0a4ea1a7d84aa939925924547d2a24",
+    "decls": [
+      "RectangularH3.Backwards107.official_high_after_wide_0941"
+    ],
+    "position": "Case3a:Official:Wide:0941",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialHighAfterWide0941.olean",
+      "OfficialHighAfterWide0941.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.076
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.182
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialHighAfterWide0941"
+    ],
+    "exit": 0,
+    "seconds": 4.588
+  },
+  "sha256": {
+    "AxiomAudit.lean": "bf8c3eaced6cb245288847e718d96e29fdc6e30c55cabbe503a5115d9af5abbd",
+    "OfficialHighAfterWide0941.lean": "66cd4d697b1a43a5d824dc6073e0494f078b699ecc23da14c030466733bb956e",
+    "OfficialHighAfterWide0941.olean": "7bbcb8b5405f38019de8ecb912485cc442bb5ff51f715049d0d1675bf9959b50",
+    "axioms.log": "fd970395792a718475f15313d767e4aae36ad663dd8914fd60e2035ba48c4f3d",
+    "inputs/Case3aValidMinimum0925.olean": "06a18e93dfbb52562bcdc5b7a3848d228f820388770c5e4d5b83af3d51155e16",
+    "inputs/OfficialAfterThirdWideNonFour.olean": "146853bf3d3a2decc4c88f8f883cbe5f1575dc1f0e1903ca0fe44ffc90f69728",
+    "kernel.log": "2806a5a10313ce1bf8a658de66b7e508c3b33062dc07fc25c96e23a7b5ef2ea4",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "e41aa8daa6c676bdd6244b5b655e8ee00e0a4ea1a7d84aa939925924547d2a24",
+    "strict.log": "fd970395792a718475f15313d767e4aae36ad663dd8914fd60e2035ba48c4f3d"
+  }
+}

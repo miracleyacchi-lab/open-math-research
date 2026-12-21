@@ -1,0 +1,1 @@
+Concatenate objects.tar.gz.part00 through .part02, verify archive.sha256, and extract. Check each OLean against Objects.sha256. These are the five earlier-compatible geometry/proof modules and one additional live check used for the A17+small-low+D2+high-integer root, not a replacement for the pinned dependencies.
