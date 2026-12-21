@@ -47,3 +47,10 @@ RectangularH3.Backwards107.case3a_d9_grid_384_through_391_1031 {c : ℕ}
 ```
 前者の合成は厳格2.212秒・独立3.176秒、後者の区間輸送/Validは厳格2.631秒・独立4.478秒、標準3公理。rank=460の正確な条件もこの区間。
 最新A17第四群の消費側は、3 importでinterpreter OOM（3,505,632 KiB）、Scopeの記録を外した2 importでもinterpreter OOM（3,462,156 KiB）。独立未実施。D9の無条件GridSpan・区間Validは受理済みだが、この段階では最新公式根からの除外ではない。2 importのD9増分は15旧式object・9,698,184 B、うち実終点までの13objectは8,738,272 B。Scope+Cap参照を同居させると更に4object・826,712 B（静的）。メモリ上限・公理基準を引き上げていない。
+
+### 最新根へのD9の実合成：最終追補
+```lean
+RectangularH3.Backwards107.official_after_a17_fourth_and_case3a_d9_1031 :
+  H3Exact ↔ Ends scopeAfterCase3aD9A17Fourth1031
+```
+**最新のA17第四群を保持したD9公式消費側まで合格した。** 実際に合格したA17FourthのLEAN_PATH順を固定し、D9固有の入力を追加。二つのSixOne名前についてBANDの旧Mathlib.Tactic版を先に拾っていた誤りを正し、既合格のSixOne overlayを変更せずに採用した。旧順の推移ヘッダは759件多かった（静的）。訂正後の厳格3.240秒・ピーク3,331,864 KiB、独立3.605秒・2,917,936 KiB、標準3公理。新規公式cutは a=13、b=40、c≤391、expected=460（c=384–391と同値）の実際の残存部分。これ以前のA17、D2等は保持する。同じ変更を高欠損の最新根に合格させたという意味ではない。
