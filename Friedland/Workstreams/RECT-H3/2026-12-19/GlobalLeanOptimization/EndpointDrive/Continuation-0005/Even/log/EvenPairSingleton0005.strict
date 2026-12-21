@@ -1,0 +1,219 @@
+Source/EvenPairSingleton0005.lean:44:66: error: unsolved goals
+a b n r t u : ℕ
+hn : 2 ≤ n
+ha : 2 * t ≤ a
+hb : 2 * t ≤ b
+hslots : n * t + u ≤ r
+hbudget : (a - t) * (b - t) - t * t ≤ r - 2 * t
+hua : u ≤ a
+hub : u ≤ b
+hu : (a - u) * (b - u) ≤ r - u
+q : Fin n × Fin t ⊕ Fin u ↪ Fin r
+qp : Fin n × Fin t ↪ Fin r := { toFun := fun i => q (Sum.inl i), inj' := ⋯ }
+qo : Fin u ↪ Fin r := { toFun := fun i => q (Sum.inr i), inj' := ⋯ }
+C : Option (Fin n) ≃ Fin (n + 1) := Fintype.equivFinOfCardEq ⋯
+M : Fin n → Matrix (Fin a × Fin b) (At a b r t) (MvPolynomial (PairVar a b r) ℂ) := fun g => matrix (block qp hn g)
+N : Matrix (Fin a × Fin b) (SliceCol a b r u) (MvPolynomial (PairVar a b r) ℂ) := sliceMatrix a b qo
+hp✝ : Contact.Generic fun x => ∀ (t_1 : Fin n), Function.Surjective ((M t_1).map ⇑(eval x)).mulVec
+ho✝ : Contact.Generic fun x => Function.Surjective (N.map ⇑(eval x)).mulVec
+this : Infinite ℂ
+p : PairVar a b r → ℂ
+hp : ∀ (t_1 : Fin n), Function.Surjective ((M t_1).map ⇑(eval p)).mulVec
+ho : Function.Surjective (N.map ⇑(eval p)).mulVec
+x : ListOf r a := leftRaw p
+y : ListOf r b := rightRaw p
+z : ListOf r (n + 1) :=
+  Function.extend (⇑q) (fun s => Sum.elim (fun gi => axis (C (some gi.1))) (fun x => axis (C none)) s) fun x => 0
+v : ListOf r (n + 1) :=
+  Function.extend (⇑q)
+    (fun s => Sum.elim (fun gi => ↑↑gi.2 • axis (C (some ((Equiv.symm (finRotate n)) gi.1)))) (fun x => 0) s) fun x => 0
+S : Submodule ℂ (Ambient a b (n + 1)) := thirdLimit x y z v
+hz : ∀ (g : Fin n) (i : Fin t), z (qp (g, i)) = axis (C (some g))
+hzO : ∀ (i : Fin u), z (qo i) = axis (C none)
+g : Fin n
+i : Fin t
+⊢ ↑↑i • axis (C (some (g + 1 - 1))) = ↑↑i • axis (C (some g))
+Source/EvenPairSingleton0005.lean:59:4: error: unsolved goals
+case neg
+a b n r t u : ℕ
+hn : 2 ≤ n
+ha : 2 * t ≤ a
+hb : 2 * t ≤ b
+hslots : n * t + u ≤ r
+hbudget : (a - t) * (b - t) - t * t ≤ r - 2 * t
+hua : u ≤ a
+hub : u ≤ b
+hu : (a - u) * (b - u) ≤ r - u
+q : Fin n × Fin t ⊕ Fin u ↪ Fin r
+qp : Fin n × Fin t ↪ Fin r := { toFun := fun i => q (Sum.inl i), inj' := ⋯ }
+qo : Fin u ↪ Fin r := { toFun := fun i => q (Sum.inr i), inj' := ⋯ }
+C : Option (Fin n) ≃ Fin (n + 1) := Fintype.equivFinOfCardEq ⋯
+M : Fin n → Matrix (Fin a × Fin b) (At a b r t) (MvPolynomial (PairVar a b r) ℂ) := fun g => matrix (block qp hn g)
+N : Matrix (Fin a × Fin b) (SliceCol a b r u) (MvPolynomial (PairVar a b r) ℂ) := sliceMatrix a b qo
+hp✝ : Contact.Generic fun x => ∀ (t_1 : Fin n), Function.Surjective ((M t_1).map ⇑(eval x)).mulVec
+ho✝ : Contact.Generic fun x => Function.Surjective (N.map ⇑(eval x)).mulVec
+this : Infinite ℂ
+p : PairVar a b r → ℂ
+hp : ∀ (t_1 : Fin n), Function.Surjective ((M t_1).map ⇑(eval p)).mulVec
+ho : Function.Surjective (N.map ⇑(eval p)).mulVec
+x : ListOf r a := leftRaw p
+y : ListOf r b := rightRaw p
+z : ListOf r (n + 1) :=
+  Function.extend (⇑q) (fun s => Sum.elim (fun gi => axis (C (some gi.1))) (fun x => axis (C none)) s) fun x => 0
+v : ListOf r (n + 1) :=
+  Function.extend (⇑q)
+    (fun s => Sum.elim (fun gi => ↑↑gi.2 • axis (C (some ((Equiv.symm (finRotate n)) gi.1)))) (fun x => 0) s) fun x => 0
+S : Submodule ℂ (Ambient a b (n + 1)) := thirdLimit x y z v
+hz : ∀ (g : Fin n) (i : Fin t), z (qp (g, i)) = axis (C (some g))
+hzO : ∀ (i : Fin u), z (qo i) = axis (C none)
+hv : ∀ (g : Fin n) (i : Fin t), v (qp ((finRotate n) g, i)) = ↑↑i • axis (C (some g))
+cross :
+  ∀ (g : Fin n) (i j : Fin t), box (x (qp ((finRotate n) g, i))) (y (qp ((finRotate n) g, j))) (axis (C (some g))) ∈ S
+g : Fin n
+i : Fin t
+w : Fin a
+h : box (axis w) (y (qp (g, i))) (axis (C (some g))) ∈ thirdLimit x y z v
+ij : Fin a × Fin b × Fin (n + 1)
+he : ¬ij.1 = w
+⊢ ij.2.2 = C (some g) → w = ij.1 → 0 = p (qp (g, i), Sum.inr ij.2.1)
+Source/EvenPairSingleton0005.lean:65:4: error: unsolved goals
+case neg
+a b n r t u : ℕ
+hn : 2 ≤ n
+ha : 2 * t ≤ a
+hb : 2 * t ≤ b
+hslots : n * t + u ≤ r
+hbudget : (a - t) * (b - t) - t * t ≤ r - 2 * t
+hua : u ≤ a
+hub : u ≤ b
+hu : (a - u) * (b - u) ≤ r - u
+q : Fin n × Fin t ⊕ Fin u ↪ Fin r
+qp : Fin n × Fin t ↪ Fin r := { toFun := fun i => q (Sum.inl i), inj' := ⋯ }
+qo : Fin u ↪ Fin r := { toFun := fun i => q (Sum.inr i), inj' := ⋯ }
+C : Option (Fin n) ≃ Fin (n + 1) := Fintype.equivFinOfCardEq ⋯
+M : Fin n → Matrix (Fin a × Fin b) (At a b r t) (MvPolynomial (PairVar a b r) ℂ) := fun g => matrix (block qp hn g)
+N : Matrix (Fin a × Fin b) (SliceCol a b r u) (MvPolynomial (PairVar a b r) ℂ) := sliceMatrix a b qo
+hp✝ : Contact.Generic fun x => ∀ (t_1 : Fin n), Function.Surjective ((M t_1).map ⇑(eval x)).mulVec
+ho✝ : Contact.Generic fun x => Function.Surjective (N.map ⇑(eval x)).mulVec
+this : Infinite ℂ
+p : PairVar a b r → ℂ
+hp : ∀ (t_1 : Fin n), Function.Surjective ((M t_1).map ⇑(eval p)).mulVec
+ho : Function.Surjective (N.map ⇑(eval p)).mulVec
+x : ListOf r a := leftRaw p
+y : ListOf r b := rightRaw p
+z : ListOf r (n + 1) :=
+  Function.extend (⇑q) (fun s => Sum.elim (fun gi => axis (C (some gi.1))) (fun x => axis (C none)) s) fun x => 0
+v : ListOf r (n + 1) :=
+  Function.extend (⇑q)
+    (fun s => Sum.elim (fun gi => ↑↑gi.2 • axis (C (some ((Equiv.symm (finRotate n)) gi.1)))) (fun x => 0) s) fun x => 0
+S : Submodule ℂ (Ambient a b (n + 1)) := thirdLimit x y z v
+hz : ∀ (g : Fin n) (i : Fin t), z (qp (g, i)) = axis (C (some g))
+hzO : ∀ (i : Fin u), z (qo i) = axis (C none)
+hv : ∀ (g : Fin n) (i : Fin t), v (qp ((finRotate n) g, i)) = ↑↑i • axis (C (some g))
+cross :
+  ∀ (g : Fin n) (i j : Fin t), box (x (qp ((finRotate n) g, i))) (y (qp ((finRotate n) g, j))) (axis (C (some g))) ∈ S
+g : Fin n
+i : Fin t
+w : Fin b
+h : box (x (qp (g, i))) (axis w) (axis (C (some g))) ∈ thirdLimit x y z v
+ij : Fin a × Fin b × Fin (n + 1)
+he : ¬ij.2.1 = w
+⊢ ij.2.2 = C (some g) → w = ij.2.1 → 0 = p (qp (g, i), Sum.inl ij.1)
+Source/EvenPairSingleton0005.lean:80:4: error: unsolved goals
+case neg
+a b n r t u : ℕ
+hn : 2 ≤ n
+ha : 2 * t ≤ a
+hb : 2 * t ≤ b
+hslots : n * t + u ≤ r
+hbudget : (a - t) * (b - t) - t * t ≤ r - 2 * t
+hua : u ≤ a
+hub : u ≤ b
+hu : (a - u) * (b - u) ≤ r - u
+q : Fin n × Fin t ⊕ Fin u ↪ Fin r
+qp : Fin n × Fin t ↪ Fin r := { toFun := fun i => q (Sum.inl i), inj' := ⋯ }
+qo : Fin u ↪ Fin r := { toFun := fun i => q (Sum.inr i), inj' := ⋯ }
+C : Option (Fin n) ≃ Fin (n + 1) := Fintype.equivFinOfCardEq ⋯
+M : Fin n → Matrix (Fin a × Fin b) (At a b r t) (MvPolynomial (PairVar a b r) ℂ) := fun g => matrix (block qp hn g)
+N : Matrix (Fin a × Fin b) (SliceCol a b r u) (MvPolynomial (PairVar a b r) ℂ) := sliceMatrix a b qo
+hp✝ : Contact.Generic fun x => ∀ (t_1 : Fin n), Function.Surjective ((M t_1).map ⇑(eval x)).mulVec
+ho✝ : Contact.Generic fun x => Function.Surjective (N.map ⇑(eval x)).mulVec
+this : Infinite ℂ
+p : PairVar a b r → ℂ
+hp : ∀ (t_1 : Fin n), Function.Surjective ((M t_1).map ⇑(eval p)).mulVec
+ho : Function.Surjective (N.map ⇑(eval p)).mulVec
+x : ListOf r a := leftRaw p
+y : ListOf r b := rightRaw p
+z : ListOf r (n + 1) :=
+  Function.extend (⇑q) (fun s => Sum.elim (fun gi => axis (C (some gi.1))) (fun x => axis (C none)) s) fun x => 0
+v : ListOf r (n + 1) :=
+  Function.extend (⇑q)
+    (fun s => Sum.elim (fun gi => ↑↑gi.2 • axis (C (some ((Equiv.symm (finRotate n)) gi.1)))) (fun x => 0) s) fun x => 0
+S : Submodule ℂ (Ambient a b (n + 1)) := thirdLimit x y z v
+hz : ∀ (g : Fin n) (i : Fin t), z (qp (g, i)) = axis (C (some g))
+hzO : ∀ (i : Fin u), z (qo i) = axis (C none)
+hv : ∀ (g : Fin n) (i : Fin t), v (qp ((finRotate n) g, i)) = ↑↑i • axis (C (some g))
+cross :
+  ∀ (g : Fin n) (i j : Fin t), box (x (qp ((finRotate n) g, i))) (y (qp ((finRotate n) g, j))) (axis (C (some g))) ∈ S
+hP : ∀ (g : Fin n) (j : At a b r t), (placeSlice (C (some g)) fun ij => (eval p) (M g ij j)) ∈ S
+i : Fin u
+w : Fin a
+h : box (axis w) (y (qo i)) (axis (C none)) ∈ thirdLimit x y z v
+ij : Fin a × Fin b × Fin (n + 1)
+he : ¬ij.1 = w
+⊢ ij.2.2 = C none → w = ij.1 → 0 = p (qo i, Sum.inr ij.2.1)
+Source/EvenPairSingleton0005.lean:86:4: error: unsolved goals
+case neg
+a b n r t u : ℕ
+hn : 2 ≤ n
+ha : 2 * t ≤ a
+hb : 2 * t ≤ b
+hslots : n * t + u ≤ r
+hbudget : (a - t) * (b - t) - t * t ≤ r - 2 * t
+hua : u ≤ a
+hub : u ≤ b
+hu : (a - u) * (b - u) ≤ r - u
+q : Fin n × Fin t ⊕ Fin u ↪ Fin r
+qp : Fin n × Fin t ↪ Fin r := { toFun := fun i => q (Sum.inl i), inj' := ⋯ }
+qo : Fin u ↪ Fin r := { toFun := fun i => q (Sum.inr i), inj' := ⋯ }
+C : Option (Fin n) ≃ Fin (n + 1) := Fintype.equivFinOfCardEq ⋯
+M : Fin n → Matrix (Fin a × Fin b) (At a b r t) (MvPolynomial (PairVar a b r) ℂ) := fun g => matrix (block qp hn g)
+N : Matrix (Fin a × Fin b) (SliceCol a b r u) (MvPolynomial (PairVar a b r) ℂ) := sliceMatrix a b qo
+hp✝ : Contact.Generic fun x => ∀ (t_1 : Fin n), Function.Surjective ((M t_1).map ⇑(eval x)).mulVec
+ho✝ : Contact.Generic fun x => Function.Surjective (N.map ⇑(eval x)).mulVec
+this : Infinite ℂ
+p : PairVar a b r → ℂ
+hp : ∀ (t_1 : Fin n), Function.Surjective ((M t_1).map ⇑(eval p)).mulVec
+ho : Function.Surjective (N.map ⇑(eval p)).mulVec
+x : ListOf r a := leftRaw p
+y : ListOf r b := rightRaw p
+z : ListOf r (n + 1) :=
+  Function.extend (⇑q) (fun s => Sum.elim (fun gi => axis (C (some gi.1))) (fun x => axis (C none)) s) fun x => 0
+v : ListOf r (n + 1) :=
+  Function.extend (⇑q)
+    (fun s => Sum.elim (fun gi => ↑↑gi.2 • axis (C (some ((Equiv.symm (finRotate n)) gi.1)))) (fun x => 0) s) fun x => 0
+S : Submodule ℂ (Ambient a b (n + 1)) := thirdLimit x y z v
+hz : ∀ (g : Fin n) (i : Fin t), z (qp (g, i)) = axis (C (some g))
+hzO : ∀ (i : Fin u), z (qo i) = axis (C none)
+hv : ∀ (g : Fin n) (i : Fin t), v (qp ((finRotate n) g, i)) = ↑↑i • axis (C (some g))
+cross :
+  ∀ (g : Fin n) (i j : Fin t), box (x (qp ((finRotate n) g, i))) (y (qp ((finRotate n) g, j))) (axis (C (some g))) ∈ S
+hP : ∀ (g : Fin n) (j : At a b r t), (placeSlice (C (some g)) fun ij => (eval p) (M g ij j)) ∈ S
+i : Fin u
+w : Fin b
+h : box (x (qo i)) (axis w) (axis (C none)) ∈ thirdLimit x y z v
+ij : Fin a × Fin b × Fin (n + 1)
+he : ¬ij.2.1 = w
+⊢ ij.2.2 = C none → w = ij.2.1 → 0 = p (qo i, Sum.inl ij.1)
+Source/EvenPairSingleton0005.lean:23:39: error: This simp argument is unused:
+  Nat.add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.Boundary.Matching.grid_matching_and_singleton_0005' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 5.491, "peakChildKiB": 2571816}

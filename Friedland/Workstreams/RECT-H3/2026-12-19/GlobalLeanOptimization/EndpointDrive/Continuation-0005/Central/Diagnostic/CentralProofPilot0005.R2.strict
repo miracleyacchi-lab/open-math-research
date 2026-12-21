@@ -1,0 +1,147 @@
+Source/CentralProofPilot0005.lean:53:4: error(lean.unknownIdentifier): Unknown constant `Nat.sub_le_sub`
+Source/CentralProofPilot0005.lean:55:4: error(lean.unknownIdentifier): Unknown constant `Nat.sub_le_sub`
+Source/CentralProofPilot0005.lean:57:4: error(lean.unknownIdentifier): Unknown constant `Nat.sub_le_sub`
+Source/CentralProofPilot0005.lean:60:4: error(lean.unknownIdentifier): Unknown constant `Nat.sub_le_sub`
+Source/CentralProofPilot0005.lean:99:2: error: unsolved goals
+case refine_1
+a b t : ℕ
+R : Rect
+hR : OnRect a R b t
+hh :
+  decide
+      (25 ≤ a ∧
+        a ≤ minD0005 a R ∧
+          2 * maxD0005 a R + 3 ≤ minM0005 a R + R.t₀ + a ∧
+            ∀ (j : Fin 3),
+              residueScoreUpper a (actualH0005 a b t) (wrapPred a (↑j * actualH0005 a b t)) (minCoeff0005 a R)
+                    (maxCoeff0005 a R) +
+                  8 * ↑a <
+                2 * ↑(minD0005 a R) * (↑(minD0005 a R) - ↑a)) =
+    true
+ha : 25 ≤ a
+hD : a ≤ minD0005 a R
+hz : 2 * maxD0005 a R + 3 ≤ minM0005 a R + R.t₀ + a
+hbox :
+  ∀ (j : Fin 3),
+    residueScoreUpper a (actualH0005 a b t) (wrapPred a (↑j * actualH0005 a b t)) (minCoeff0005 a R)
+          (maxCoeff0005 a R) +
+        8 * ↑a <
+      2 * ↑(minD0005 a R) * (↑(minD0005 a R) - ↑a)
+hloD : minD0005 a R ≤ centralD0005 a b t
+hhiD : centralD0005 a b t ≤ maxD0005 a R
+hlo : ∀ (j : Fin 3), minCoeff0005 a R j ≤ centralCoeffs0005 a b t j
+hhi : ∀ (j : Fin 3), centralCoeffs0005 a b t j ≤ maxCoeff0005 a R j
+hm : minM0005 a R ≤ centralM0005 a b t
+hsign : 2 * centralD0005 a b t + 3 ≤ centralM0005 a b t + t + a
+⊢ ↑(centralM0005 a b t) + ↑t + ↑a - (2 * ↑(centralD0005 a b t) + 3) =
+    ↑(centralM0005 a b t) + ↑t + ↑a - (2 * ↑(centralD0005 a b t) + 3)
+Source/CentralProofPilot0005.lean:105:7: error: unsolved goals
+a b t : ℕ
+R : Rect
+hR : OnRect a R b t
+hh :
+  decide
+      (25 ≤ a ∧
+        a ≤ minD0005 a R ∧
+          2 * maxD0005 a R + 3 ≤ minM0005 a R + R.t₀ + a ∧
+            ∀ (j : Fin 3),
+              residueScoreUpper a (actualH0005 a b t) (wrapPred a (↑j * actualH0005 a b t)) (minCoeff0005 a R)
+                    (maxCoeff0005 a R) +
+                  8 * ↑a <
+                2 * ↑(minD0005 a R) * (↑(minD0005 a R) - ↑a)) =
+    true
+ha : 25 ≤ a
+hD : a ≤ minD0005 a R
+hz : 2 * maxD0005 a R + 3 ≤ minM0005 a R + R.t₀ + a
+hbox :
+  ∀ (j : Fin 3),
+    residueScoreUpper a (actualH0005 a b t) (wrapPred a (↑j * actualH0005 a b t)) (minCoeff0005 a R)
+          (maxCoeff0005 a R) +
+        8 * ↑a <
+      2 * ↑(minD0005 a R) * (↑(minD0005 a R) - ↑a)
+hloD : minD0005 a R ≤ centralD0005 a b t
+hhiD : centralD0005 a b t ≤ maxD0005 a R
+hlo : ∀ (j : Fin 3), minCoeff0005 a R j ≤ centralCoeffs0005 a b t j
+hhi : ∀ (j : Fin 3), centralCoeffs0005 a b t j ≤ maxCoeff0005 a R j
+hm : minM0005 a R ≤ centralM0005 a b t
+hsign : 2 * centralD0005 a b t + 3 ≤ centralM0005 a b t + t + a
+u : Fin a
+⊢ ↑(centralM0005 a b t) + ↑(centralD0005 a b t) = ↑?m.153
+Source/CentralProofPilot0005.lean:106:7: error: unsolved goals
+a b t : ℕ
+R : Rect
+hR : OnRect a R b t
+hh :
+  decide
+      (25 ≤ a ∧
+        a ≤ minD0005 a R ∧
+          2 * maxD0005 a R + 3 ≤ minM0005 a R + R.t₀ + a ∧
+            ∀ (j : Fin 3),
+              residueScoreUpper a (actualH0005 a b t) (wrapPred a (↑j * actualH0005 a b t)) (minCoeff0005 a R)
+                    (maxCoeff0005 a R) +
+                  8 * ↑a <
+                2 * ↑(minD0005 a R) * (↑(minD0005 a R) - ↑a)) =
+    true
+ha : 25 ≤ a
+hD : a ≤ minD0005 a R
+hz : 2 * maxD0005 a R + 3 ≤ minM0005 a R + R.t₀ + a
+hbox :
+  ∀ (j : Fin 3),
+    residueScoreUpper a (actualH0005 a b t) (wrapPred a (↑j * actualH0005 a b t)) (minCoeff0005 a R)
+          (maxCoeff0005 a R) +
+        8 * ↑a <
+      2 * ↑(minD0005 a R) * (↑(minD0005 a R) - ↑a)
+hloD : minD0005 a R ≤ centralD0005 a b t
+hhiD : centralD0005 a b t ≤ maxD0005 a R
+hlo : ∀ (j : Fin 3), minCoeff0005 a R j ≤ centralCoeffs0005 a b t j
+hhi : ∀ (j : Fin 3), centralCoeffs0005 a b t j ≤ maxCoeff0005 a R j
+hm : minM0005 a R ≤ centralM0005 a b t
+hsign : 2 * centralD0005 a b t + 3 ≤ centralM0005 a b t + t + a
+u : Fin a
+⊢ b - 1 = ?m.154
+Source/CentralProofPilot0005.lean:107:7: error: unsolved goals
+a b t : ℕ
+R : Rect
+hR : OnRect a R b t
+hh :
+  decide
+      (25 ≤ a ∧
+        a ≤ minD0005 a R ∧
+          2 * maxD0005 a R + 3 ≤ minM0005 a R + R.t₀ + a ∧
+            ∀ (j : Fin 3),
+              residueScoreUpper a (actualH0005 a b t) (wrapPred a (↑j * actualH0005 a b t)) (minCoeff0005 a R)
+                    (maxCoeff0005 a R) +
+                  8 * ↑a <
+                2 * ↑(minD0005 a R) * (↑(minD0005 a R) - ↑a)) =
+    true
+ha : 25 ≤ a
+hD : a ≤ minD0005 a R
+hz : 2 * maxD0005 a R + 3 ≤ minM0005 a R + R.t₀ + a
+hbox :
+  ∀ (j : Fin 3),
+    residueScoreUpper a (actualH0005 a b t) (wrapPred a (↑j * actualH0005 a b t)) (minCoeff0005 a R)
+          (maxCoeff0005 a R) +
+        8 * ↑a <
+      2 * ↑(minD0005 a R) * (↑(minD0005 a R) - ↑a)
+hloD : minD0005 a R ≤ centralD0005 a b t
+hhiD : centralD0005 a b t ≤ maxD0005 a R
+hlo : ∀ (j : Fin 3), minCoeff0005 a R j ≤ centralCoeffs0005 a b t j
+hhi : ∀ (j : Fin 3), centralCoeffs0005 a b t j ≤ maxCoeff0005 a R j
+hm : minM0005 a R ≤ centralM0005 a b t
+hsign : 2 * centralD0005 a b t + 3 ≤ centralM0005 a b t + t + a
+u : Fin a
+⊢ centralZ0005 a b t = ?m.155
+Source/CentralProofPilot0005.lean:147:2: error: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'RectangularH3.V21Windows.doubled_spread_bound0005' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.V21Windows.fifth_cell_check_sound0005' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.V21Windows.reflected_fifth_avoids0005' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.V21Windows.central_tree_reflect0005' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.V21Windows.fifth_smoke_unsplit_rejects0005' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.V21Windows.fifth_smoke_points0005' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.V21Windows.first_smoke_sound0005' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 4.78, "peakChildKiB": 2582428}
