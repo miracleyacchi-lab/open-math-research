@@ -1,0 +1,134 @@
+{
+  "accepted": {
+    "CyclicCofactorLinear0005": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.739,
+        "peakChildKiB": 3062428
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.771,
+        "peakChildKiB": 2647212
+      }
+    },
+    "CyclicDonorTailRead0005": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.788,
+        "peakChildKiB": 3076280
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 4.282,
+        "peakChildKiB": 2648568
+      }
+    },
+    "CyclicFillKernel0005": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.759,
+        "peakChildKiB": 3057556
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.574,
+        "peakChildKiB": 2641800
+      }
+    },
+    "CyclicFillPhysical0005": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.917,
+        "peakChildKiB": 3061008
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.831,
+        "peakChildKiB": 2639812
+      }
+    },
+    "CyclicLocalPivot0005": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.546,
+        "peakChildKiB": 3061600
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.571,
+        "peakChildKiB": 2647076
+      }
+    },
+    "CyclicNativeCofactorComplete2342": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.557,
+        "peakChildKiB": 3058548
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.485,
+        "peakChildKiB": 2647460
+      }
+    }
+  },
+  "guard_groups": [
+    {
+      "queued": 1797866948.1138177,
+      "module": "CyclicCofactorLinear0005 CyclicLocalPivot0005 CyclicDonorTailRead0005"
+    },
+    {
+      "queued": 1797867094.478347,
+      "module": "CyclicCofactorLinear0005 CyclicLocalPivot0005 CyclicDonorTailRead0005",
+      "entered": 1797867209.5293696,
+      "left": 1797867224.9478955,
+      "entered_wait_s": 115.051,
+      "held_s": 15.419
+    },
+    {
+      "queued": 1797867360.4843125,
+      "module": "CyclicDonorTailRead0005 CyclicZeroRaw0005 CyclicCompletedRow0005 CyclicReceiverGlue2342 CyclicReceiverRead2342",
+      "entered": 1797867379.052594,
+      "left": 1797867381.8134806,
+      "entered_wait_s": 18.568,
+      "held_s": 2.761
+    },
+    {
+      "queued": 1797867392.2358918,
+      "module": "CyclicDonorTailRead0005 CyclicZeroRaw0005 CyclicCompletedRow0005 CyclicReceiverGlue2342 CyclicReceiverRead2342",
+      "entered": 1797867512.269444,
+      "left": 1797867521.7771952,
+      "entered_wait_s": 120.034,
+      "held_s": 9.508
+    },
+    {
+      "queued": 1797866899.727371,
+      "module": "CyclicFillPhysical0005 CyclicFillKernel0005 CyclicZeroRaw0005",
+      "entered": 1797866942.3342435,
+      "left": 1797866957.8695545,
+      "entered_wait_s": 42.607,
+      "held_s": 15.535
+    },
+    {
+      "queued": 1797866881.153045,
+      "module": "CyclicNativeCofactorComplete2342 CyclicCofactorLinear0005 CyclicLocalPivot0005 CyclicDonorTailRead0005",
+      "entered": 1797866928.5716572,
+      "left": 1797866937.2335222,
+      "entered_wait_s": 47.419,
+      "held_s": 8.662
+    },
+    {
+      "queued": 1797866978.1153765,
+      "module": "CyclicZeroRaw0005 CyclicCompletedRow0005 CyclicReceiverGlue2342 CyclicReceiverRead2342"
+    },
+    {
+      "queued": 1797867561.9241521,
+      "module": "CyclicZeroRaw0005 CyclicCompletedRow0005 CyclicReceiverGlue2342 CyclicReceiverRead2342"
+    }
+  ],
+  "strict_accepted_total_seconds": 16.306,
+  "strict_accepted_peakKiB": 3076280,
+  "kernel_accepted_total_seconds": 22.514,
+  "kernel_accepted_peakKiB": 2648568
+}

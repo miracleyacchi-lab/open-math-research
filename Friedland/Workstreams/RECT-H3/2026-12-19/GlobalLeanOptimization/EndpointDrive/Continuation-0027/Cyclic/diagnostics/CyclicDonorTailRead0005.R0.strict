@@ -1,0 +1,82 @@
+CyclicDonorTailRead0005.lean:29:49: error: unsolved goals
+G : Type u_1
+inst✝ : DecidableEq G
+A : (i : Fin 25) → Fin (M ↑i) → G
+center : Fin 25 → G → ℂ
+speed : (i : Fin 25) → Fin (M ↑i) → ℂ
+dest : Fin 25 → G → Fin 25
+t : RawYZ2320 → ℂ
+i : Fin 25
+u : Fin (M ↑i)
+w : JIdx2320 i
+q : Fin 47 × Fin 75
+⊢ ((eval (Sum.elim t fun x => 0)) (etaProduct2258 (A i) (center i) (speed i) eta2342 u) *
+        ∑ j,
+          if j ≠ u ∧ A i j = A i u then
+            (eval (Sum.elim t fun x => 0))
+                (nativeWeight2320 (fun p l => MvPolynomial.X (Sum.inl (rawYIndex2320 p l))) i (Pi.single w 1) j) *
+              t (rawYIndex2320 (nativeLabel i j) q.1)
+          else 0) *
+      t (rawZIndex2320 (nativeLabel i u) q.2) =
+    ((eval (Sum.elim t fun x => 0)) (etaProduct2258 (A i) (center i) (speed i) eta2342 u) *
+        ∑ j,
+          if j ≠ u ∧ A i j = A i u then
+            nativeWeight2320 (fun p l => t (rawYIndex2320 p l)) i (Pi.single w 1) j *
+              t (rawYIndex2320 (nativeLabel i j) q.1)
+          else 0) *
+      t (rawZIndex2320 (nativeLabel i u) q.2)
+CyclicDonorTailRead0005.lean:33:49: error: This simp argument is unused:
+  native_weight_eval2342
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_true, eq_self, donorCutBank0005, physicalSeed2342, yi2342, Sum.elim_inl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CyclicDonorTailRead0005.lean:34:12: error: This simp argument is unused:
+  Sum.elim_inl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_true, eq_self, donorCutBank0005, native_weight_eval2342, physicalSeed2342, yi2342]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CyclicDonorTailRead0005.lean:50:4: error: unsolved goals
+case pos
+G : Type u_1
+inst✝ : DecidableEq G
+A : (i : Fin 25) → Fin (M ↑i) → G
+t : RawYZ2320 → ℂ
+i : Fin 25
+u : Fin (M ↑i)
+w : JIdx2320 i → ℂ
+l : Fin 47
+j : Fin (M ↑i)
+h : j ≠ u ∧ A i j = A i u
+⊢ (if j ≠ u ∧ True then
+      ∑ x,
+        w x *
+          (nativeWeight2320 (fun p l => t (rawYIndex2320 p l)) i (Pi.single x 1) j *
+            t (rawYIndex2320 (nativeLabel i j) l))
+    else 0) =
+    ∑ x,
+      w x *
+        if j ≠ u ∧ True then
+          nativeWeight2320 (fun p l => t (rawYIndex2320 p l)) i (Pi.single x 1) j *
+            t (rawYIndex2320 (nativeLabel i j) l)
+        else 0
+CyclicDonorTailRead0005.lean:50:20: error: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, native_weight_sum0005 (fun p l => t (rawYIndex2320 p l)) i w j, Finset.sum_mul, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.G29OneTarget.donor_tail_entry0005' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.donor_cut_cofactor_sum0005' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.donor_cut_actual_mem0005' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.584, "peakChildKiB": 3062160}
