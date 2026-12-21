@@ -1,0 +1,3 @@
+Run only after checking accepted receipt hashes:
+  ./verify-sequence.sh "$WORKSPACE" ThirdG8GuardedCharges2342 ThirdG8PhysicalDPBridge0027 ThirdG8OrderedFibreReadback0027 ThirdG8DPOriginalFibre0113 ThirdG8ActualGuardedBook0134 ThirdG8ActualProjection0134
+This tests the actual two-sided DP book rather than re-proving the accepted prefix caps. The numeric strict margin still needs exact source schedule supplies, and the coupled G2 shared bridge still needs the same raw geometry. Treat paths other than this principal dependency chain as optional W.2 drafts. The 0113 accepted results are upstream pins, not inputs for replay.
