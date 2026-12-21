@@ -39,3 +39,7 @@ RectangularH3.Backwards107.official_high_after_direct_four_a5_thinB_1015 :
 ```
 
 ここで新しい hit は a=5, b≥40, c=a+b+1, rank-Four。これは凍結の高欠損Validを消費済みのDirectFour根に、実A5幾何を実際に足した無条件公式同値。旧A5容量・組立・canonicalラッパーは不要（置換差612,928 B、静的）。B案のA5局所証明は厳格3.335秒・独立5.687秒、peak 3,148,000 KiB。実消費は厳格2.840秒、独立4.333秒、公理監査2.885秒、ピーク3,446,816 KiB。同じ -M3350、標準3公理のみ。Thin A は3,434,056 KiBで interpreter メモリ例外、独立未実施。実際のimport順・経路の差を比較した。先のA5未達からは前進したが、この公式同値で b<40、a=4、最新A17とD2の依存を同時に消費してはいない。
+
+BANDの前回cutoff直後の3件を原証跡から採取。窓0の実A行10全30列、窓1のスライス4行11全34列を合成した。今回の追加証拠として実Aの行8列1–7、初期実スライス0–2の既合格行0・1の同一配置への結合、窓1のスライス3・4の自由座標200成分とその結合を厳格・独立で検証した。`BandWindow1FreshFreeIdentity1015` は厳格3.267秒・独立3.139秒。残る hA は412成分（行8列8–29、行9全列、行12–23全列）。`pair_actual_reconstruction_iff1015` は hPair が文字どおりの対行列AN=0と実先頭135列の単射性に同値であることを厳格2.972秒・独立3.123秒で確認。既合格のANは対の(0,0)だけで、他の4,589成分と単射性が残る。hKの窓1自由座標仮定 hF は埋まったが、各A/AN/LAの実照合 hA/hN/hL は別であり、無条件窓間搬送は未成立。保存窓0のAN・逆行列・左下135成分は再検証しない。
+
+HIGHERは同じ物理商における `higher_literal_border_first_jet1015`（厳格5.363秒・独立3.060秒）、`higher_actual_word_flag_first_jet1015`（4.036秒・2.987秒）を検証。実入力としてhMとhMXを要求し、固定Zから一般の可動Zを仮定しない。平方根の無割引分枝では `higher_sqrt_forces_proper_support1015` と `higher_sqrt_actual_flag_eq_support1015`（2.272秒・2.852秒）によりE<cを証明し、元の真正接触のproper-support同一性からZ=Pを供給できる。独立な可動Zの証明はそこで不要だが、正規化された実記録の支配性・運動コスト・真正接触の下界とファイバー次元は未供給。一般cosetへの結論、HIGHERの無条件GridSpanとは数えない。

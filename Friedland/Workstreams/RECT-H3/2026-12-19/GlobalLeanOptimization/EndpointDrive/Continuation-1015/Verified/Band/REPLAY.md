@@ -1,0 +1,9 @@
+Only new modules listed in REPLAY-ORDER; the 3-module prior postcutoff delta is separate. Strict Lean (-j1 -M3350 -DwarningAsError=true), then independent leanchecker -v; execution times exclude shared-lock wait. Retain standard guard (150 seconds lock wait, MemAvailable >=4450000 KiB). Put companion OLeans beside pinned baseline OLeans and Mathlib on LEAN_PATH. No inherited OLeans are duplicated.
+
+hA: previous window0 actual receipts cover rows0–7,10,11 and row8 column0. New row8 columns1–7 have independent numeric proofs. After verified assembly the exact remaining scope is row8 columns8–29, all row9 and all rows12–23 (412 of 720). This is not the full hA.
+
+hPair: all 135 original pair input rows have verified coefficient words. pairPilotN_free is accepted for the 34 free coordinates. The sealed pairPilot_annihilation_cell0_chunked is a single actual product zero coefficient (0,0), not an entire row. It does not supply the remaining 4,589 AN entries. PairActualResidual pins hPair exactly to full actual pair AN=0 and injectivity of its first 135 columns. No new pair AN/pivot computation is claimed.
+
+hK0: accepted initial slice0,1,2 rows0,1 for original A, AN and LA were glued to the current literal reconstruction chart. In each, rows2–23 remain for literal A and those AN/LA receipts. Full initial free-column identity remains outside this checkpoint. This is separate from the already accepted archived window0 AN and literal kernel.
+
+hK1: fresh slice3,4 actual A row11 all34 comes from the preceding tranche, leaving the other 23 actual A rows in each. New free identity is available at exactly the row scope in REPLAY-ORDER, fully for both if the combined module is listed; hN and actual pivot isolation for both fresh matrices remain open. The actual unique carry is still conditional. No official endpoint or submission is claimed.
