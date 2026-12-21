@@ -1,0 +1,28 @@
+Source/X3Slope0113.lean:23:6: error: Application type mismatch: The argument
+  ?m.430
+has type
+  0 ≤ a + B - 2 - U
+but is expected to have type
+  0 ≤ B * (2 * (a + b - 2) + T)
+in the application
+  mul_le_mul
+    (have this := ?m.411;
+    this)
+    hmul ?m.430
+Source/X3Slope0113.lean:24:26: error: `ring_nf` made no progress on the goal
+Source/X3Slope0113.lean:31:60: error: Application type mismatch: The argument
+  ?m.911
+has type
+  0 ≤ 6
+but is expected to have type
+  0 ≤ B * (2 * (a + b - 2) + T)
+in the application
+  mul_le_mul
+    (have this := ?m.904;
+    this)
+    hmul ?m.911
+Source/X3Slope0113.lean:32:26: error: `ring_nf` made no progress on the goal
+'RectangularH3.V21Windows.x3_G_lower0113' depends on axioms: [sorryAx]
+'RectangularH3.V21Windows.x3_adjacent_width_bound0113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.V21Windows.x3_slope_at_rank0113' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 4.83, "peakChildKiB": 2579888}

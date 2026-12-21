@@ -1,0 +1,154 @@
+{
+  "accepted": {
+    "CyclicCompletedRow0005": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.641,
+        "peakChildKiB": 3064980
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.623,
+        "peakChildKiB": 2648200
+      }
+    },
+    "CyclicCompletionPhysical0005": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.582,
+        "peakChildKiB": 3064104
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.778,
+        "peakChildKiB": 2648012
+      }
+    },
+    "CyclicGlobalCompletion0005": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.981,
+        "peakChildKiB": 3066488
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.948,
+        "peakChildKiB": 2649836
+      }
+    },
+    "CyclicNativeFullProjection0005": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 3.764,
+        "peakChildKiB": 3062280
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.714,
+        "peakChildKiB": 2648444
+      }
+    },
+    "CyclicReceiverGlue2342": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.384,
+        "peakChildKiB": 3060620
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.802,
+        "peakChildKiB": 2646888
+      }
+    },
+    "CyclicReceiverRead2342": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 3.519,
+        "peakChildKiB": 3062592
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.651,
+        "peakChildKiB": 2647868
+      }
+    },
+    "CyclicRosterFromLocal0027": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.403,
+        "peakChildKiB": 3059988
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.833,
+        "peakChildKiB": 2649576
+      }
+    },
+    "CyclicZeroRaw0005": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 5.947,
+        "peakChildKiB": 3056676
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.607,
+        "peakChildKiB": 2648996
+      }
+    }
+  },
+  "guard_groups": [
+    {
+      "queued": 1797869762.7370217,
+      "module": "CyclicCompletionPhysical0005 CyclicNativeFullProjection0005 CyclicGlobalCompletion0005 CyclicRosterFromLocal0027",
+      "entered": 1797869819.03108,
+      "left": 1797869821.502672,
+      "entered_wait_s": 56.294,
+      "held_s": 2.472
+    },
+    {
+      "queued": 1797869927.291435,
+      "module": "CyclicCompletionPhysical0005 CyclicNativeFullProjection0005 CyclicGlobalCompletion0005 CyclicRosterFromLocal0027",
+      "entered": 1797870004.3863025,
+      "left": 1797870007.0155933,
+      "entered_wait_s": 77.095,
+      "held_s": 2.629
+    },
+    {
+      "queued": 1797870024.0847316,
+      "module": "CyclicCompletionPhysical0005 CyclicNativeFullProjection0005 CyclicGlobalCompletion0005 CyclicRosterFromLocal0027",
+      "entered": 1797870115.501486,
+      "left": 1797870132.2544723,
+      "entered_wait_s": 91.417,
+      "held_s": 16.753
+    },
+    {
+      "queued": 1797870154.9474037,
+      "module": "CyclicGlobalCompletion0005 CyclicRosterFromLocal0027",
+      "entered": 1797870252.070957,
+      "left": 1797870265.422504,
+      "entered_wait_s": 97.124,
+      "held_s": 13.352
+    },
+    {
+      "queued": 1797869840.158498,
+      "module": "CyclicNativeFullProjection0005 CyclicCompletionPhysical0005 CyclicGlobalCompletion0005 CyclicRosterFromLocal0027",
+      "entered": 1797869901.6935503,
+      "left": 1797869905.0934908,
+      "entered_wait_s": 61.535,
+      "held_s": 3.4
+    },
+    {
+      "queued": 1797869663.4791362,
+      "module": "CyclicZeroRaw0005 CyclicCompletedRow0005 CyclicReceiverGlue2342 CyclicReceiverRead2342",
+      "entered": 1797869728.811749,
+      "left": 1797869758.3635516,
+      "entered_wait_s": 65.333,
+      "held_s": 29.552
+    }
+  ],
+  "strict_accepted_total_seconds": 26.221,
+  "strict_accepted_peakKiB": 3066488,
+  "kernel_accepted_total_seconds": 29.956,
+  "kernel_accepted_peakKiB": 2649836
+}

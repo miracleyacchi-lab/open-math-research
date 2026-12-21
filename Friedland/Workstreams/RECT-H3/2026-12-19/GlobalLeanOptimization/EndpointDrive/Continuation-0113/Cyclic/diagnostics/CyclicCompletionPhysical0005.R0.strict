@@ -1,0 +1,42 @@
+CyclicCompletionPhysical0005.lean:47:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun q =>
+    (eval (physicalSeed2342 t))
+      (cyclicTailMatrix2342 A center speed (fun i G h => if dest i G = h then 1 else 0) i u w q)
+in the target expression
+  (fun q => (eval (physicalSeed2342 t)) (cyclicTailMatrix2342 A center speed (cyclicDestVector0005 dest) i u w q)) =
+    (embedPhysicalRow2320 (dest i (A i u))) fun q =>
+      (eval (physicalSeed2342 t)) (cyclicCompletionRow0005 A center speed dest (dest i (A i u)) q (Sum.inr ⟨i, (u, w)⟩))
+
+G : Type u_1
+inst✝ : DecidableEq G
+A : (i : Fin 25) → Fin (M ↑i) → G
+center : Fin 25 → G → ℂ
+speed : (i : Fin 25) → Fin (M ↑i) → ℂ
+dest : Fin 25 → G → Fin 25
+t : RawYZ2320 → ℂ
+B : Matrix (TensorIndex 25 47 75) CyclicColumn2342 ℂ :=
+  (cyclicCommonMatrix2342 A center speed (cyclicDestVector0005 dest)).map ⇑(eval (physicalSeed2342 t))
+i : Fin 25
+u : Fin (M ↑i)
+w : JIdx2320 i
+j : CyclicColumn2342 := Sum.inr (Sum.inr ⟨i, (u, w)⟩)
+H : (fun q => B q j) ∈ B.mulVecLin.range
+he' :
+  have f := fun q =>
+    (eval (physicalSeed2342 t))
+      (cyclicTailMatrix2342 A center speed (fun i G h => if dest i G = h then 1 else 0) i u w q);
+  have g := dest i (A i u);
+  f = (embedPhysicalRow2320 g) ((physicalRow2320 g) f)
+⊢ (fun q => (eval (physicalSeed2342 t)) (cyclicTailMatrix2342 A center speed (cyclicDestVector0005 dest) i u w q)) =
+    (embedPhysicalRow2320 (dest i (A i u))) fun q =>
+      (eval (physicalSeed2342 t)) (cyclicCompletionRow0005 A center speed dest (dest i (A i u)) q (Sum.inr ⟨i, (u, w)⟩))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    cyclicCompletionRow0005 A center speed dest (dest i (A i u)) q
+'RectangularH3.G29OneTarget.cyclic_completion_col_mem0005' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.42, "peakChildKiB": 3052848}

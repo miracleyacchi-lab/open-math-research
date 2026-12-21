@@ -1,0 +1,25 @@
+ThirdW2FiniteRight0113.lean:18:67: error: unsolved goals
+K : Type u_1
+I : Type u_2
+P : Type u_3
+inst✝³ : Field K
+inst✝² : Fintype I
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+A : Matrix P I K
+h : A.rank = Fintype.card P
+r : Fin A.rank → P
+c : Fin A.rank → I
+hr : Function.Injective r
+hc : Function.Injective c
+hdet : (A.submatrix r c).det ≠ 0
+b : Fin A.rank ≃ P := Equiv.ofBijective r ⋯
+c' : P ↪ I := b.symm.toEmbedding.trans { toFun := c, inj' := hc }
+i j : Fin A.rank
+⊢ A ((Equiv.ofBijective r ⋯) i) (c j) = A (r i) (c j)
+'RectangularH3.ThirdG9.W2.full_row_original_minor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.W2.finite_charts_for_original_right' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.745, "peakChildKiB": 2400224}

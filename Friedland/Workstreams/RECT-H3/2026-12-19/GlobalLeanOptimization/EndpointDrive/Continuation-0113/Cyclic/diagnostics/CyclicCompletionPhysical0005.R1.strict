@@ -1,0 +1,37 @@
+CyclicCompletionPhysical0005.lean:50:81: error: unsolved goals
+G : Type u_1
+inst✝ : DecidableEq G
+A : (i : Fin 25) → Fin (M ↑i) → G
+center : Fin 25 → G → ℂ
+speed : (i : Fin 25) → Fin (M ↑i) → ℂ
+dest : Fin 25 → G → Fin 25
+t : RawYZ2320 → ℂ
+B : Matrix (TensorIndex 25 47 75) CyclicColumn2342 ℂ :=
+  (cyclicCommonMatrix2342 A center speed (cyclicDestVector0005 dest)).map ⇑(eval (physicalSeed2342 t))
+i : Fin 25
+u : Fin (M ↑i)
+w : JIdx2320 i
+j : CyclicColumn2342 := Sum.inr (Sum.inr ⟨i, (u, w)⟩)
+H : (fun q => B q j) ∈ B.mulVecLin.range
+f : TensorIndex 25 47 75 → ℂ :=
+  fun q => (eval (physicalSeed2342 t)) (cyclicTailMatrix2342 A center speed (cyclicDestVector0005 dest) i u w q)
+g : Fin 25 := dest i (A i u)
+hf : f = (embedPhysicalRow2320 g) ((physicalRow2320 g) f)
+q : Fin 47 × Fin 75
+⊢ (eval (physicalSeed2342 t))
+      (cyclicTailMatrix2342 A center speed (cyclicDestVector0005 dest) i u w (dest i (A i u), q)) =
+    (eval (physicalSeed2342 t))
+      (cyclicTailMatrix2342 A center speed (fun i k h => if dest i k = h then 1 else 0) i u w (dest i (A i u), q))
+CyclicCompletionPhysical0005.lean:54:49: error: This simp argument is unused:
+  cyclicDestVector0005
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [physicalRow2320, LinearMap.coe_mk, AddHom.coe_mk, f, g, cyclicCompletionRow0005, Matrix.fromCols,
+    Matrix.of_apply, Sum.elim_inr, cyclicTailRow0005, eq_self, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.G29OneTarget.cyclic_completion_col_mem0005' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.577, "peakChildKiB": 3053192}

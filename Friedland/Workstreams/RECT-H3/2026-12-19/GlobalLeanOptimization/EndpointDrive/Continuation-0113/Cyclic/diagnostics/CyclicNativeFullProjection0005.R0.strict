@@ -1,0 +1,46 @@
+CyclicNativeFullProjection0005.lean:18:21: error: Application type mismatch: The argument
+  (TensorProduct.map (yRemoved2320 t g).mkQ (zRemoved2320 t g).mkQ)
+    ((physicalPairCoordinates2320 47 75).symm ((physicalPairCoordinates2320 47 75) v))
+has type
+  ((Fin 47 → ℂ) ⧸ yRemoved2320 t g) ⊗[ℂ] ((Fin 75 → ℂ) ⧸ zRemoved2320 t g)
+but is expected to have type
+  ?m.124 g
+in the application
+  Pi.single g
+    ((TensorProduct.map (yRemoved2320 t g).mkQ (zRemoved2320 t g).mkQ)
+      ((physicalPairCoordinates2320 47 75).symm ((physicalPairCoordinates2320 47 75) v)))
+CyclicNativeFullProjection0005.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Submodule.Quotient.mk y
+in the target expression
+  Pi.single g ((yRemoved2320 t g).mkQ y ⊗ₜ[ℂ] (zRemoved2320 t g).mkQ z) = 0
+
+t : RawYZ2320 → ℂ
+g : Fin 25
+y : Fin 47 → ℂ
+z : Fin 75 → ℂ
+hy : y ∈ yRemoved2320 t g
+⊢ Pi.single g ((yRemoved2320 t g).mkQ y ⊗ₜ[ℂ] (zRemoved2320 t g).mkQ z) = 0
+CyclicNativeFullProjection0005.lean:43:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Submodule.Quotient.mk z
+in the target expression
+  Pi.single g ((yRemoved2320 t g).mkQ y ⊗ₜ[ℂ] (zRemoved2320 t g).mkQ z) = 0
+
+t : RawYZ2320 → ℂ
+g : Fin 25
+y : Fin 47 → ℂ
+z : Fin 75 → ℂ
+hz : z ∈ zRemoved2320 t g
+⊢ Pi.single g ((yRemoved2320 t g).mkQ y ⊗ₜ[ℂ] (zRemoved2320 t g).mkQ z) = 0
+'RectangularH3.G29OneTarget.native_quotient_onto0005' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.native_proj_head_y_zero0005' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.native_proj_head_z_zero0005' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.357, "peakChildKiB": 3049600}

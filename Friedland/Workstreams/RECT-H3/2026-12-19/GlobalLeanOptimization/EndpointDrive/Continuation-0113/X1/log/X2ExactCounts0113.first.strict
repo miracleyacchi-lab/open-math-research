@@ -1,0 +1,7 @@
+X2ExactCounts0113.lean:35:4: error: mod_cast has type
+  ∑ i, ownerCounts0113 owner s i = s.card
+but is expected to have type
+  ∑ i, ↑(ownerCounts0113 owner s i) = ↑s.card
+'RectangularH3.X1.sum_ownerCounts0113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.X1.actual_selected_hall_rank0113' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 1.411, "peakChildKiB": 1687656}

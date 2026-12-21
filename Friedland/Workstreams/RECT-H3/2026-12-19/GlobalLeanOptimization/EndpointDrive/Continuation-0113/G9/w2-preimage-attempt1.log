@@ -1,0 +1,40 @@
+ThirdW2PreimageDim0113.lean:21:6: error: Tactic `assumption` failed
+
+case refine_1
+K : Type u_1
+X : Type u_2
+Y : Type u_3
+inst✝⁵ : Field K
+inst✝⁴ : AddCommGroup X
+inst✝³ : Module K X
+inst✝² : AddCommGroup Y
+inst✝¹ : Module K Y
+inst✝ : FiniteDimensional K X
+F : X →ₗ[K] Y
+W : Submodule K Y
+hW : W ≤ F.range
+E : Submodule K X := Submodule.comap F W
+G : ↥E →ₗ[K] ↥W := LinearMap.codRestrict W (F ∘ₗ E.subtype) ⋯
+y : ↥W
+x : X
+hx : F x = ↑y
+⊢ ↑y ∈ W
+ThirdW2PreimageDim0113.lean:31:31: error: Application type mismatch: The argument
+  hab
+has type
+  L a = L b
+but is expected to have type
+  ↑a = ↑b
+in the application
+  congrArg Subtype.val hab
+ThirdW2PreimageDim0113.lean:43:20: error: Application type mismatch: The argument
+  Nat.add_comm ?m.497 ?m.498
+has type
+  ?m.497 + ?m.498 = ?m.498 + ?m.497
+but is expected to have type
+  finrank K ↥E = ?m.502
+in the application
+  Eq.trans hsum (Nat.add_comm ?m.497 ?m.498)
+'RectangularH3.ThirdG9.W2.original_preimage_dim' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.W2.original_unmarked_charge' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.23, "peakChildKiB": 2209876}

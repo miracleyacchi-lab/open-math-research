@@ -1,0 +1,20 @@
+X1DiscreteConcavity0113.lean:21:21: error: typeclass instance problem is stuck
+  LinearOrder ?m.93
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `LinearOrder` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+X1DiscreteConcavity0113.lean:27:27: error: Type mismatch
+  le_rfl
+has type
+  @LE.le ?m.146 Preorder.toLE ?m.148 ?m.148
+but is expected to have type
+  @LE.le ℤ Int.instLEInt (f 0) (f 0)
+X1DiscreteConcavity0113.lean:33:12: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  min_le_left ?m.182 ?m.183
+has type
+  LinearOrder.toPartialOrder.toLE.1 (min ?m.182 ?m.183) ?m.182
+which does not have the necessary form.
+X1DiscreteConcavity0113.lean:35:17: error(lean.unknownIdentifier): Unknown identifier `min_le_min`
+'RectangularH3.X1.endpoint_lower_of_discrete_concavity0113' depends on axioms: [propext, sorryAx, Quot.sound]
+{"exit": 1, "wallSeconds": 0.823, "peakChildKiB": 1031844}

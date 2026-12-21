@@ -1,0 +1,8 @@
+ThirdW2UnmarkedChart0113.lean:42:4: error: Type mismatch: After simplification, term
+  Eq.symm hh
+ has type
+  (fun j => (g7PathEval d z hz) (F i j)) ⬝ᵥ x = ∑ c, y c * (g7PathEval d z hz) (G i c)
+but is expected to have type
+  (fun j => (g7PathEval d z hz) (F i j)) ⬝ᵥ x = (fun j => (g7PathEval d z hz) (G i j)) ⬝ᵥ y
+'RectangularH3.ThirdG9.W2.chart_for_unmarked_left' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.056, "peakChildKiB": 2401320}

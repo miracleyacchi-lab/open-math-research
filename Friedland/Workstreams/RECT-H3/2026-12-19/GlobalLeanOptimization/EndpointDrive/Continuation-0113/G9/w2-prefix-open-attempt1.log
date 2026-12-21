@@ -1,0 +1,32 @@
+ThirdW2PrefixNonempty0113.lean:15:53: error(lean.invalidField): Invalid field `det`: The environment does not contain `Function.det`, so it is not possible to project the field `det` from an expression
+  fun i j => X (cols j, rows i)
+of type
+  Fin n → Fin n → MvPolynomial (I × A) K
+ThirdW2PrefixNonempty0113.lean:17:53: error(lean.unknownIdentifier): Unknown identifier `K`
+ThirdW2PrefixNonempty0113.lean:19:20: error(lean.unknownIdentifier): Unknown identifier `K`
+ThirdW2PrefixNonempty0113.lean:15:64: error: unsolved goals
+I : Type u_2
+A : Type u_3
+inst✝¹ : Fintype I
+inst✝ : Fintype A
+n : ℕ
+cols : Fin n ↪ I
+rows : Fin n ↪ A
+M : Matrix (Fin n) (Fin n) sorry := of fun i j => sorry
+z : I × A → sorry := fun p => if ∃ i, p = (cols i, rows i) then sorry else sorry
+⊢ sorry ≠ 0
+ThirdW2PrefixNonempty0113.lean:49:59: error(lean.invalidField): Invalid field `comp`: The environment does not contain `Function.Embedding.comp`, so it is not possible to project the field `comp` from an expression
+  col
+of type `Fin n ↪ I`
+ThirdW2PrefixNonempty0113.lean:55:50: error: Type mismatch
+  hz
+has type
+  (M.map ⇑(eval z)).det ≠ 0
+but is expected to have type
+  (A₀.submatrix ⇑rows ⇑chosen).det ≠ 0
+'RectangularH3.ThirdG9.W2.raw_prefix_minor_nonzero0113' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.ThirdG9.W2.raw_prefix_maximal0113' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.121, "peakChildKiB": 2402204}

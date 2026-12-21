@@ -1,0 +1,15 @@
+ThirdG8OrderedFibreReadback0027.lean:26:4: error: invalid 'calc' step, left-hand side is
+  ∑ i, @ite ℕ (i < ↑(e j) ∧ part ↑i = b ∧ sel ↑i) instDecidableAnd (gain i) 0 : ℕ
+but is expected to be
+  ∑ i,
+    @ite ℕ (i < ↑(e j) ∧ part ↑i = b ∧ sel ↑i) (Classical.propDecidable (i < ↑(e j) ∧ part ↑i = b ∧ sel ↑i)) (gain i)
+      0 : ℕ
+'RectangularH3.ThirdG9.g8_ordered_fibre_prefix_gain0027' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.ThirdG9.g8_original_prefix_to_same_fibre0027' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.098, "peakChildKiB": 2499940}
