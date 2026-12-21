@@ -1,0 +1,9 @@
+# D8 17:32 continuation
+
+23/57 baseline proof receipts from 17:03 are hash-checked and frozen, including the 3 accepted group consumers through position19. The fixed coordinate-complement seed, pair, arm matrices and candidate H are unchanged. Continue only the missing real positions from position23/original15. Both verifiers use the same guarded limits and the existing successful A/B/Done bundle helper; only genuinely unaccepted components are entered. An accepted Done receipt, not generated source or an accepted A/B shard subset, determines the physical arm count.
+
+D8ArmChunk20to281624.lean is the next exact physical typed consumer and may be checked only after all its member Done objects are sealed. The previous chunks are not rebuilt. The conditional final theorem at D8ActualGridConsumer1624 remains unchanged; every arm and both hBig/hSmall of the exact same physical configuration are needed for unconditional GridSpan. No official exclusion, push, or submission is carried out here.
+
+ARM-LEDGER.tsv includes 23 inherited inputs and the new exact receipt statuses. ACCEPTED-SHA256SUMS and Verified/AcceptedObjects.tar.gz contain new accepted assets, not copied 17:03 objects. BASE-SHA256SUMS pins earlier evidence; Pending/SOURCES and Verified/RENDER-INPUTS are deliberately distinguished from accepted Lean declarations.
+
+Final at the 17:49:30 JST entry cutoff: 32/57 possible labels sealed, original375–382 and0–23. Position32/original24 is generated-only; no verification entered. The [20,28) typed chunk was accepted by both verifiers with the standard axioms, bringing accepted assembled coverage to the first28 positions. Positions28–31 are accepted individual consumers only. One transient initial 41-second group stopped before Done; A/B were already accepted and only the missing Done was restarted (diagnostics/timeout-23-1-*). No accepted input was mathematically rechecked.
