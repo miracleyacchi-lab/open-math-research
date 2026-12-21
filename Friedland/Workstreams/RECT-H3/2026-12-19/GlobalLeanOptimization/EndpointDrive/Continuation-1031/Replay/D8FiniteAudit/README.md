@@ -1,3 +1,5 @@
 # D8 candidate evaluation only
 
 Single input (13,38,375) of the archived actual BAND algorithm, not a rerun of its full catalogue. The result gives E=57, seed=1, lag=0, peak local elimination columns=56, cf=3000. The output is finite-field C++ evidence, not a Lean GridSpan, axiom audit, or official exclusion. Its advantage over the disjoint AxisGraph route is explicit: the narrow carry can cross local groups without losing retired variables. For formal use require the exact radial-kernel basis, actual per-slice/later-contraction coefficients, checked row/kernel certificates on the bounded carry, and the already accepted actual finite-field-to-complex transport. Do not treat seed selection as proof. The source is the unchanged archived BAND quick.cpp, SHA pinned below.
+
+A separate 8-colour two-donor sizing clears the local row counts, but the standard AxisGraph list then has 38+(38−8)+10*(38−1)=438 entries. R=437; no genuine omission of the one extra label is certified. This sizing is not an alternative proof. The 9-colour full-roster count is 437 but has the disjoint-block obstruction documented with the D7 candidate.

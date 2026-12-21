@@ -1,0 +1,1 @@
+The verified source/log archive and separately marked pending source archive are unsplit. Concatenate the exact OLean archive .part00–.part03, then validate ARCHIVE-SHA256SUMS and restore only after the pinned previous accepted checkpoint. This delta has only five accepted modules. Pending entries are not accepted and must not be restored as proof objects.

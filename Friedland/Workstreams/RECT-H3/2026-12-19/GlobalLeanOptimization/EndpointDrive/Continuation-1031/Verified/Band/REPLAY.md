@@ -1,0 +1,8 @@
+Five new modules only, with successful strict Lean (-j1 -M3350 -DwarningAsError=true) and independent leanchecker -v logs; all standard axioms. Predecessor OLeans and pinned Mathlib are not duplicated. Guard: 150 s lock wait, MemAvailable >=4450000 KiB, 50 s per verification phase, no reruns of accepted modules.
+
+New actual window0 A entries: row8 cols8–10, on original same C/W data. Together with prior scope physical A has 311/720 known entries and exactly 409 not yet matched: row8 cols11–29, row9 cols0–29, rows12–23 all360. The separate frontier-409 assembler is prepared but not yet checked (old certified 412-mask + three new scalar equalities suffice to audit the count). No full hA.
+
+Initial front K0/K1/K2 each have complete free-coordinate identity 10×10 under original split. Three kernel-tail proofs plus combined identity are accepted; sum strict32.050s/K17.748s for the three individual banks, strict3.413s/K3.200s for the combined required hF statement (excluding shared lock waits).
+hK0 actual reconstruction still needs A readback, AN and pivot isolation for rows2–23 in each initial slice; prior 0/1 and all free identities already have receipts.
+hK1 (fresh slices3/4) prior free identities and actual A row11 full remain accepted. For each fresh slice, A rows0–10,12–23 (782 coefficients), hN (24×10) and hL (24×24), or equivalent actual annihilation and pivot injectivity, remain.
+hPair exact earlier equivalence: literal pair AN=0 and injectivity of actual first135 pivot columns. Verified word readback of all135 rows and pair AN cell(0,0) do not settle the other4589 cells. No large pair or archival window0 AN checks rerun.
