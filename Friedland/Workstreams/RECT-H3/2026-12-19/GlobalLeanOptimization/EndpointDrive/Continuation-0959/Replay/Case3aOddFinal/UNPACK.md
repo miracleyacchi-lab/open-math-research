@@ -1,0 +1,1 @@
+Restore the earlier Case3aOdd 29/38 snapshot first. Concatenate after-1011-delta.tar.gz.part00 through .part05, validate archive.sha256, extract into the same stage, and validate DELTA-SHA256SUMS. The delta contains the remaining nine accepted geometry receipts and the accepted latest official consumer, not a rebuild of the older set.
