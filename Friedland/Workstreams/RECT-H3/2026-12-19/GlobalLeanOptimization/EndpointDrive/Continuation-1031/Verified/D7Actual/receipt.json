@@ -1,0 +1,66 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "Case3aD7Actual1031",
+    "source": "d6a70b1dfdd102d3e9fb659091c82b4dba92cdc007c36cab448f0c8a596bcf50",
+    "inputs": {
+      "Case3aD7Chart1031.olean": "c5a236104df1cffb34a43f884c05626e4e2036c23095d34f7931333d92ae42ea",
+      "OddSecondOverlap1000.olean": "02ee94bba1362a00dd7f17ff2237d2f64b2e6f55282a03b86f8bd4fb24f6f65c"
+    },
+    "recipe": "891bd7d0bbd81545e14583022cf604341bc10aa1ce197e4f7394fff47fe1f8dc",
+    "decls": [
+      "RectangularH3.Case3aD7.grid_13_36_360_of_scaled_1031"
+    ],
+    "position": "Case3a:D7Actual:1031",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "Case3aD7Actual1031.olean",
+      "Case3aD7Actual1031.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.026
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.122
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "Case3aD7Actual1031"
+    ],
+    "exit": 0,
+    "seconds": 3.177
+  },
+  "sha256": {
+    "AxiomAudit.lean": "3652c91c64463426c087020c24a94a63b83aed5dc0e0afc6099ac865b2c4aa23",
+    "Case3aD7Actual1031.lean": "d6a70b1dfdd102d3e9fb659091c82b4dba92cdc007c36cab448f0c8a596bcf50",
+    "Case3aD7Actual1031.olean": "dd12eeb27cec590443c376b87071f54116fa1d90c465c48fa1744cff006c18da",
+    "axioms.log": "317b25c3c3f38dd121ea4754942bc890c24f84e545e00642a8ba7b6ac1bfb6c6",
+    "inputs/Case3aD7Chart1031.olean": "c5a236104df1cffb34a43f884c05626e4e2036c23095d34f7931333d92ae42ea",
+    "inputs/OddSecondOverlap1000.olean": "02ee94bba1362a00dd7f17ff2237d2f64b2e6f55282a03b86f8bd4fb24f6f65c",
+    "kernel.log": "ed12d360fa98d6b92a45b71ee19055bf6a3a3a7e72dbb2a12348dc05976f7576",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "891bd7d0bbd81545e14583022cf604341bc10aa1ce197e4f7394fff47fe1f8dc",
+    "strict.log": "24e6e438390468c4472cd35ae1dc72f7a63af6562b37cb0395cb5db75cbded5b"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "Case3aD7Chart1031",
+    "source": "1804b1d0a3e18131bc6f4f66782da5f3ab79b32c09824aea88a96975a5cbe575",
+    "inputs": {
+      "AxisGraphDirect.olean": "fc90a99edc5e8a81c10525f097c802814aa5ebea140d63559e9a59153b9bf701",
+      "ModularLift.olean": "f9d80b6df528f2d608268619e0c22c7f1306e27b16558fd0f685b2d0645d49b8"
+    },
+    "recipe": "c54d44d5dbe47d337129e83d58e2053cabde7c208a420782fb07173bd2dec6bf",
+    "decls": [
+      "RectangularH3.Case3aD7.scaled_read",
+      "RectangularH3.Case3aD7.mark_outside"
+    ],
+    "position": "Case3a:D7Chart:1031",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "Case3aD7Chart1031.olean",
+      "Case3aD7Chart1031.lean"
+    ],
+    "exit": 0,
+    "seconds": 6.538
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 1.572
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "Case3aD7Chart1031"
+    ],
+    "exit": 0,
+    "seconds": 6.638
+  },
+  "sha256": {
+    "AxiomAudit.lean": "ccba927c4657ca0d40c4f5118174b144a5eea5e0c57fc437927f671eb599926d",
+    "Case3aD7Chart1031.lean": "1804b1d0a3e18131bc6f4f66782da5f3ab79b32c09824aea88a96975a5cbe575",
+    "Case3aD7Chart1031.olean": "c5a236104df1cffb34a43f884c05626e4e2036c23095d34f7931333d92ae42ea",
+    "axioms.log": "34ed9a2defd080497f505303c54c9db2ddc0eeb7bab71b88e53252868ae8ca94",
+    "inputs/AxisGraphDirect.olean": "fc90a99edc5e8a81c10525f097c802814aa5ebea140d63559e9a59153b9bf701",
+    "inputs/ModularLift.olean": "f9d80b6df528f2d608268619e0c22c7f1306e27b16558fd0f685b2d0645d49b8",
+    "kernel.log": "1edb6f2ff9d5a068d5196dc4a690f7aa91994e2f6e206bb432a9f2fc88659e9a",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "c54d44d5dbe47d337129e83d58e2053cabde7c208a420782fb07173bd2dec6bf",
+    "strict.log": "34ed9a2defd080497f505303c54c9db2ddc0eeb7bab71b88e53252868ae8ca94"
+  }
+}
