@@ -20,3 +20,5 @@ GitHub上で `.tar.gz.part00`, `.part01`, … と分けた場合は番号の昇�
 - D8実W0の行0先頭16係数→保存Q（D8W0ActualAnchors1331）2.550 / 3.027、3,161,888 / 2,730,804 KiB。元archiveBankの Ntop・自由部分（D8W0ActualBank1331）3.134 / 3.363、3,186,944 / 2,755,284 KiB。
 - BAND続きの原ログ・全宣言型は Replay/BAND/STATUS.ja.md と Verified/BAND/ 以下。hA、hPair、hK0は相異なる命題。
 - 元G7の非零成分による有理チャート `RectangularH3.ThirdG9.g7_actual_diagonal_chart (L : (I → K) →ₗ[K] K) (i : I) (hi : g7LinearCoeffs L i ≠ 0) : {y // L y = 0} ≃ ({j // j ≠ i} → K)`（体K、有限I）。G9/ThirdG7ActualDiagonal1331.lean、Strict 3.047 / K 2.984秒、2,026,396 / 1,729,288 KiB。`g7_step_exact_budget` は G9/ThirdG7StepBudget1331.lean、Strict 2.525 / K 2.657秒。全て許容公理内。
+
+G29最終744は G29/Final744 の Actual744Joined・Prefix744 原ソースと厳格/独立の原ログ、G29/ACCEPTANCE-20261221T044543Z-22sealed.tsv と G29/SNAPSHOT-20261221T044543Z-22sealed.md。窓全体 strict 125.583s / K 103.943s；wait 0.096s / hold 231.430s。
