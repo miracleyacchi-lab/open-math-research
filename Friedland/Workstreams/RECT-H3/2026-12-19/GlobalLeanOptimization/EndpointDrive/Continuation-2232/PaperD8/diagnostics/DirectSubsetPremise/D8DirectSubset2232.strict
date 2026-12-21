@@ -1,0 +1,43 @@
+D8DirectSubset2232.lean:24:4: error: unsolved goals
+case neg
+S : Type u_1
+T : Type u_2
+R : Type u_3
+A : Type u_4
+B : Type u_5
+inst✝⁴ : Fintype S
+inst✝³ : Fintype T
+inst✝² : Fintype R
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+s : S → R
+x : R → A → ℂ
+y : R → B → ℂ
+h : Direct s x y
+e : T ↪ S
+F : T → B → A → ℂ
+hF : ∀ (t : T), Ann x y ((s ∘ ⇑e) t) (F t)
+hsum : ∀ (j : B) (i : A), ∑ t, F t j i = 0
+t : T
+G : S → B → A → ℂ := fun i => if h : i ∈ Set.range ⇑e then F (Classical.choose h) else 0
+hG : ∀ (i : T), G (e i) = F i
+i : S
+hi : i ∉ Set.range ⇑e
+⊢ (∀ (q : R), ∑ x_1, y q x_1 * ∑ x_2, x q x_2 * (if h : ∃ y, e y = i then F (Classical.choose ⋯) else 0) x_1 x_2 = 0) ∧
+    (∀ (i_1 : A), ∑ x, y (s i) x * (if h : ∃ y, e y = i then F (Classical.choose ⋯) else 0) x i_1 = 0) ∧
+      ∀ (j : B), ∑ x_1, x (s i) x_1 * (if h : ∃ y, e y = i then F (Classical.choose ⋯) else 0) j x_1 = 0
+D8DirectSubset2232.lean:27:55: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  Fintype.sum_of_injective (⇑e) (Function.Embedding.injective e) ?m.140 ?m.141
+of type
+  (∀ i ∉ Set.range ⇑e, ?m.141 i = 0) → (∀ (i : T), ?m.140 i = ?m.141 (e i)) → ∑ i, ?m.140 i = ∑ j, ?m.141 j
+D8DirectSubset2232.lean:28:4: error: No goals to be solved
+D8DirectSubset2232.lean:24:15: error: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [G, Ann]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.D8Representative.direct_subset2232' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.D8Representative.single_gale_of_direct2232' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.622, "peakChildKiB": 3050576}

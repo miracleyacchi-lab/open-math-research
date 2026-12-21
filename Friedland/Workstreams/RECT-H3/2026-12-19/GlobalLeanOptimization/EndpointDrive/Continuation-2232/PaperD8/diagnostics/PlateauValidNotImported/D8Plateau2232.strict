@@ -1,0 +1,16 @@
+D8Plateau2232.lean:11:29: error: Function expected at
+  Valid
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d8PaperHit2232
+
+Hint: The identifier `Valid` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+D8Plateau2232.lean:12:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+x✝ : Sort u_1
+Valid : x✝
+⊢ sorry
+'RectangularH3.Backwards107.valid_d8_paper2232' does not depend on any axioms
+{"exit": 1, "wallSeconds": 2.668, "peakChildKiB": 3172596}

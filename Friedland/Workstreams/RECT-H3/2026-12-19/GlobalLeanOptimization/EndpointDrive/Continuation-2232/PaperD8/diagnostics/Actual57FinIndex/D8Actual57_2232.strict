@@ -1,0 +1,15 @@
+D8Actual57_2232.lean:15:49: error: Application type mismatch: The argument
+  hh
+has type
+  Sum.inr ⟨↑i, ⋯⟩ = Sum.inr ⟨↑j, ⋯⟩
+but is expected to have type
+  Sum.inr i = Sum.inr j
+in the application
+  Sum.inr.inj hh
+D8Actual57_2232.lean:12:10: error: unsolved goals
+i j : Fin 15
+hij : (fun i => rawMark ⟨↑i, ⋯⟩) i = (fun i => rawMark ⟨↑i, ⋯⟩) j
+hh : Sum.inr ⟨↑i, ⋯⟩ = Sum.inr ⟨↑j, ⋯⟩
+⊢ i = j
+'RectangularH3.D8Representative.actual_gale_57_2232' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.462, "peakChildKiB": 3179780}

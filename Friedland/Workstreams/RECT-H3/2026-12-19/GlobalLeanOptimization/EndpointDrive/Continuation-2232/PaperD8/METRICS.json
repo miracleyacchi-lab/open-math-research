@@ -1,0 +1,306 @@
+{
+  "accepted": {
+    "D8Actual57_2232": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.82,
+        "peakChildKiB": 3193252
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.718,
+        "peakChildKiB": 2775276
+      }
+    },
+    "D8BlockRoster2232": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.608,
+        "peakChildKiB": 3082100
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.304,
+        "peakChildKiB": 2660708
+      }
+    },
+    "D8Blocks2232": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 3.192,
+        "peakChildKiB": 3193964
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.958,
+        "peakChildKiB": 2776372
+      }
+    },
+    "D8DirectSubset2232": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.521,
+        "peakChildKiB": 3061316
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.163,
+        "peakChildKiB": 2650088
+      }
+    },
+    "D8LinkedActualWitness2123": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.78,
+        "peakChildKiB": 3180324
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.617,
+        "peakChildKiB": 2771060
+      }
+    },
+    "D8LinkedAlt52123": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 6.809,
+        "peakChildKiB": 3274408
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 6.793,
+        "peakChildKiB": 2796676
+      }
+    },
+    "D8LinkedAlt62123": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 6.769,
+        "peakChildKiB": 3276508
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 6.996,
+        "peakChildKiB": 2796680
+      }
+    },
+    "D8LinkedAlt72123": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 7.006,
+        "peakChildKiB": 3275296
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 7.534,
+        "peakChildKiB": 2795904
+      }
+    },
+    "D8LinkedAltDone2123": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.725,
+        "peakChildKiB": 3186400
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.698,
+        "peakChildKiB": 2766856
+      }
+    },
+    "D8LinkedCoreDone2123": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 3.065,
+        "peakChildKiB": 3184572
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.398,
+        "peakChildKiB": 2764116
+      }
+    },
+    "D8LinkedCoreInv32To402123": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 9.428,
+        "peakChildKiB": 3304716
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 8.934,
+        "peakChildKiB": 2869868
+      }
+    },
+    "D8LinkedCoreInv40To482123": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 8.891,
+        "peakChildKiB": 3304180
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 9.603,
+        "peakChildKiB": 2869864
+      }
+    },
+    "D8Plateau2232": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.796,
+        "peakChildKiB": 3187984
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.566,
+        "peakChildKiB": 2776844
+      }
+    },
+    "D8PoolSelect2232": {
+      "strict": {
+        "exit": 0,
+        "wallSeconds": 2.206,
+        "peakChildKiB": 2348544
+      },
+      "kernel": {
+        "exit": 0,
+        "wallSeconds": 3.192,
+        "peakChildKiB": 2037396
+      }
+    }
+  },
+  "guard_groups": [
+    {
+      "queued": 1797860343.5257514,
+      "module": "D8Actual57_2232",
+      "entered": 1797860396.8433008,
+      "left": 1797860399.3506336,
+      "entered_wait_s": 53.318,
+      "held_s": 2.507
+    },
+    {
+      "queued": 1797860406.0547054,
+      "module": "D8Actual57_2232",
+      "entered": 1797860455.803155,
+      "left": 1797860462.4311912,
+      "entered_wait_s": 49.748,
+      "held_s": 6.628
+    },
+    {
+      "queued": 1797860147.2487493,
+      "module": "D8BlockRoster2232",
+      "entered": 1797860264.3866403,
+      "left": 1797860270.394891,
+      "entered_wait_s": 117.138,
+      "held_s": 6.008
+    },
+    {
+      "queued": 1797860463.9626763,
+      "module": "D8Blocks2232 D8Plateau2232",
+      "entered": 1797860496.3476782,
+      "left": 1797860499.4866965,
+      "entered_wait_s": 32.385,
+      "held_s": 3.139
+    },
+    {
+      "queued": 1797860520.0241911,
+      "module": "D8Blocks2232 D8Plateau2232",
+      "entered": 1797860521.420998,
+      "left": 1797860524.5471008,
+      "entered_wait_s": 1.397,
+      "held_s": 3.126
+    },
+    {
+      "queued": 1797860537.6069393,
+      "module": "D8Blocks2232 D8Plateau2232",
+      "entered": 1797860559.7565696,
+      "left": 1797860569.7157223,
+      "entered_wait_s": 22.15,
+      "held_s": 9.959
+    },
+    {
+      "queued": 1797860108.911616,
+      "module": "D8DirectSubset2232",
+      "entered": 1797860212.1894426,
+      "left": 1797860214.8734314,
+      "entered_wait_s": 103.278,
+      "held_s": 2.684
+    },
+    {
+      "queued": 1797860230.3880754,
+      "module": "D8DirectSubset2232",
+      "entered": 1797860326.010446,
+      "left": 1797860328.6956477,
+      "entered_wait_s": 95.622,
+      "held_s": 2.685
+    },
+    {
+      "queued": 1797860338.666743,
+      "module": "D8DirectSubset2232",
+      "entered": 1797860391.0680432,
+      "left": 1797860396.8372934,
+      "entered_wait_s": 52.401,
+      "held_s": 5.769
+    },
+    {
+      "queued": 1797860291.6193252,
+      "module": "D8LinkedActualWitness2123",
+      "entered": 1797860336.0155587,
+      "left": 1797860342.4993732,
+      "entered_wait_s": 44.396,
+      "held_s": 6.484
+    },
+    {
+      "queued": 1797860084.171156,
+      "module": "D8LinkedAlt52123 D8LinkedAlt62123",
+      "entered": 1797860126.0572512,
+      "left": 1797860153.6276574,
+      "entered_wait_s": 41.886,
+      "held_s": 27.57
+    },
+    {
+      "queued": 1797860153.6709344,
+      "module": "D8LinkedAlt72123 D8LinkedAltDone2123",
+      "entered": 1797860270.4004555,
+      "left": 1797860291.5726886,
+      "entered_wait_s": 116.73,
+      "held_s": 21.172
+    },
+    {
+      "queued": 1797860013.0550976,
+      "module": "D8LinkedCoreDone2123",
+      "entered": 1797860077.5621793,
+      "left": 1797860084.125279,
+      "entered_wait_s": 64.507,
+      "held_s": 6.563
+    },
+    {
+      "queued": 1797859955.584088,
+      "module": "D8LinkedCoreInv32To402123 D8LinkedCoreInv40To482123",
+      "entered": 1797859979.5627503,
+      "left": 1797860016.6005485,
+      "entered_wait_s": 23.979,
+      "held_s": 37.038
+    },
+    {
+      "queued": 1797860587.2906485,
+      "module": "D8Plateau2232",
+      "entered": 1797860597.8626344,
+      "left": 1797860604.3151355,
+      "entered_wait_s": 10.572,
+      "held_s": 6.453
+    },
+    {
+      "queued": 1797860061.4169903,
+      "module": "D8PoolSelect2232 D8DirectSubset2232",
+      "entered": 1797860090.4197533,
+      "left": 1797860098.5968351,
+      "entered_wait_s": 29.003,
+      "held_s": 8.177
+    }
+  ],
+  "strict_accepted_total_seconds": 63.616,
+  "strict_accepted_peakKiB": 3304716,
+  "kernel_accepted_total_seconds": 71.474,
+  "kernel_accepted_peakKiB": 2869868
+}

@@ -1,0 +1,12 @@
+ThirdG7PairedRawLifts2018.lean:9:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (30000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ThirdG7PairedRawLifts2018.lean:80:8: error: (kernel) unknown constant 'RectangularH3.ThirdG9.g7_raw_pair_model_read'
+'RectangularH3.ThirdG9.g7_raw_pair_model_read' does not depend on any axioms
+'RectangularH3.ThirdG9.g7_raw_pair_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ g7_raw_pair_append]
+{"exit": 1, "wallSeconds": 6.306, "peakChildKiB": 2402240}

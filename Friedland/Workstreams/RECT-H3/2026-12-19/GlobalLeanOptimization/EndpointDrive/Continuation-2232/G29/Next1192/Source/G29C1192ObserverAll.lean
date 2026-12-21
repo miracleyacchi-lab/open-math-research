@@ -1,0 +1,148 @@
+import G29C1192ProofPack0
+import G29C1192ProofPack1
+import G29C1192ProofPack2
+import G29C1192ProofPack3
+import G29C1192ProofPack4
+namespace RectangularH3.Krylov.G29Temporal32At1160_01L
+private theorem foldl_add_start (f : Nat → Nat) (l : List Nat) (a : Nat) :
+    l.foldl (fun s j => s + f j) a =
+      a + l.foldl (fun s j => s + f j) 0 := by
+  induction l generalizing a with
+  | nil => simp
+  | cons j l ih =>
+    simp only [List.foldl_cons, Nat.zero_add]
+    rw [ih (a + f j), ih (f j), Nat.add_assoc]
+private theorem subtotal_add (f : Nat → Nat) (s m n : Nat) :
+    (List.range' s (m+n)).foldl (fun a j => a + f j) 0 =
+     (List.range' s m).foldl (fun a j => a + f j) 0 +
+     (List.range' (s+m) n).foldl (fun a j => a + f j) 0 := by
+  rw [← List.range'_append_1, List.foldl_append, foldl_add_start]
+set_option maxRecDepth 32000
+set_option exponentiation.threshold 2048
+set_option maxHeartbeats 22000000
+private theorem observer_sum :
+    ((List.range n).foldl (fun a j => a+getObs j*X j) 0) =
+      momentsPacked+1009*observerCarry := by
+  have h1024 : ((List.range' 1024 17).foldl (fun a j => a+getObs j*X j) 0) = 0x42b5950034d80d003e344700445e50003011da003992f0002f8c64003c4ade00483f7a0050b78b004ea50a003106ca003f5dbd00323abd003968e7003b9f3000302d18003f3490003ae4a3004113e5002d1a24002eb638004358c3003d0db500378f0d004055f800233e3d003f177c003770180037aba600382d4e003b523e := by
+    exact obsSubtotal1024
+  have h960 : ((List.range' 960 81).foldl (fun a j => a+getObs j*X j) 0) = 0x152abe901270ad7013c75110161a79f011b2d4b013fd84e013db936013fdb250144672901559524016275f7014da1a3017409cd015068060118ee3a0146b453012501f50132b1fc01672001013acb95014c88f80107c8e3014447c401436edd0124f296011a1eac0140d40e01639cde0155947e013e46c801621505015537d5 := by
+    calc
+      _ = ((List.range' 960 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 1024 17).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 960 64 17
+      _ = 0x10ff65400f232ca00fe40ca011d494f00eb1b710106455e010e2cd20103904700fc27af0104dd990113d0ed011c9ad90134ac10011e2d4900df8553010b152300f4d4dd00f37d6c012c3b5e00f9b7b0011f6ed400d912ab0100ef010106612800ed638900d9c8b4011d95d101248562011e246601069b220129e7b70119e597 + 0x42b5950034d80d003e344700445e50003011da003992f0002f8c64003c4ade00483f7a0050b78b004ea50a003106ca003f5dbd00323abd003968e7003b9f3000302d18003f3490003ae4a3004113e5002d1a24002eb638004358c3003d0db500378f0d004055f800233e3d003f177c003770180037aba600382d4e003b523e := congrArg₂ Nat.add obsSubtotal960 h1024
+      _ = _ := by decide +kernel
+  have h896 : ((List.range' 896 145).foldl (fun a j => a+getObs j*X j) 0) = 0x252442e0213f35b025b814f024724490219c813024510ba024044e00247185c026c0ac702616b900265c22a023d6e520293f3ae026d717901efc4700249325e024d12da023710d40259ca28022d985e024aaca1021b83c10238dd0d022f49680220380b023d58d3023122e502569f9e023e6f38022e080c0272c38f02444d71 := by
+    calc
+      _ = ((List.range' 896 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 960 81).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 896 64 81
+      _ = 0xff984500ece884011f0c3e00e57caa00fe9ac80105386c01028baa01073d370127a39e010bd66c01034c3300efccaf011fe9e1011d097300d6d63601027e0b012810e501045ed800f2aa2700f2ccc900fe23a90113bade00f4954900ebda8b00fb457501233a2700f04ed700f302c000e8daba00efc1440110ae8a00ef159c + 0x152abe901270ad7013c75110161a79f011b2d4b013fd84e013db936013fdb250144672901559524016275f7014da1a3017409cd015068060118ee3a0146b453012501f50132b1fc01672001013acb95014c88f80107c8e3014447c401436edd0124f296011a1eac0140d40e01639cde0155947e013e46c801621505015537d5 := congrArg₂ Nat.add obsSubtotal896 h960
+      _ = _ := by decide +kernel
+  have h832 : ((List.range' 832 209).foldl (fun a j => a+getObs j*X j) 0) = 0x339beb602eaa216032b48750323da4f02ee6901030ff4b50331a2d40323fa450345eff8033beb0503400e000325b356036e9132035293b102b8fe3d033947d2033f3db203264261035926f10303e78c035b848503076e2f02e852960320e6b002eeef3a0310fe0802fe78c10328a50a031d020102fc2bf4035a08c40326f02f := by
+    calc
+      _ = ((List.range' 832 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 896 145).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 832 64 145
+      _ = 0xe77a8800d6aebb00cfc72600dcb60600d4a0ee00cae3fb00f15df400dce1e900d9e53100da7f7500da4bd600e8450400da9d8400e5223800c939cd00f0157400f22ad800ef318d00ff5cc900d64f2e0110d7e400ebea6e00af758900f19d4800ceb72f00d3a53500cd55dc00d2056c00de92c900ce23e800e7453500e2a2be + 0x252442e0213f35b025b814f024724490219c813024510ba024044e00247185c026c0ac702616b900265c22a023d6e520293f3ae026d717901efc4700249325e024d12da023710d40259ca28022d985e024aaca1021b83c10238dd0d022f49680220380b023d58d3023122e502569f9e023e6f38022e080c0272c38f02444d71 := congrArg₂ Nat.add obsSubtotal832 h896
+      _ = _ := by decide +kernel
+  have h768 : ((List.range' 768 273).foldl (fun a j => a+getObs j*X j) 0) = 0x43fc06e03ea2e6f041eeff60404741103ea019303db26b6040a4ff00405278a040dda4e043fe415041c9a230411d8e504ad766e044c9cfc03bcd611044970a6043d7b180425024804518ed203e4b5c304495a4b040bd18103f2ad52040aece203be41ce0409725c03d4e56b03ffd1fd0415d3ef03eafe1a0440cbe003fb22f1 := by
+    calc
+      _ = ((List.range' 768 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 832 209).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 768 64 209
+      _ = 0x10601b800ff8c5900f3a78100e099c200fb989200cb320100d8ad1c00e12d4500c7ea560103f91000dc8c2300ec258f013ee53c00fa094b0103d7d4011028d400fe3d6600febfe700f867e100e0ce3700edd5c601046352010a5abc00ea063200cf529400f8745400d66caa00d72cf300f8d1ee00eed22600e6c31c00d432c2 + 0x339beb602eaa216032b48750323da4f02ee6901030ff4b50331a2d40323fa450345eff8033beb0503400e000325b356036e9132035293b102b8fe3d033947d2033f3db203264261035926f10303e78c035b848503076e2f02e852960320e6b002eeef3a0310fe0802fe78c10328a50a031d020102fc2bf4035a08c40326f02f := congrArg₂ Nat.add obsSubtotal768 h832
+      _ = _ := by decide +kernel
+  have h704 : ((List.range' 704 337).foldl (fun a j => a+getObs j*X j) 0) = 0x511588604da456a051750fd04bb6d7504c9cfff04c71c9304dff51004ee940c04f87d21051773a904f772ff04ecb4ee05931dc7053d4ca30498016d0510dfca052c3a33050985e40529340f04bb2c61051e2fa904bf5af704ef4ab604d4c87904a4a8b304f58a6204bd62d304d730fc04f61af204d534ab0528c54404ee9870 := by
+    calc
+      _ = ((List.range' 704 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 768 273).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 704 64 273
+      _ = 0xd1981800f016fb00f8610700b6f96400dfce6c00ebf5dd00d5a52000e96c8200eaa2d300d78f9400dad8dc00dadc0900e5a75900f0afa700db2b5c00c76f2400eebf1b00e4839c00d7a53d00d6769e00d4d55e00b3897600fc9d6400c9db9700e666e500ec180600e87d6800d75eff00e0470300ea369100e7f96400f3757f + 0x43fc06e03ea2e6f041eeff60404741103ea019303db26b6040a4ff00405278a040dda4e043fe415041c9a230411d8e504ad766e044c9cfc03bcd611044970a6043d7b180425024804518ed203e4b5c304495a4b040bd18103f2ad52040aece203be41ce0409725c03d4e56b03ffd1fd0415d3ef03eafe1a0440cbe003fb22f1 := congrArg₂ Nat.add obsSubtotal704 h768
+      _ = _ := by decide +kernel
+  have h640 : ((List.range' 640 401).foldl (fun a j => a+getObs j*X j) 0) = 0x6113ec505d4200e0622629705d0f10805eb529d05c230e105ed9e0d06006a730608356605ed6126062f5da706065944067ad0c60630b52005a8d5e50606164d063f950505f40fcf0618dd5f05d373b006428f7b05cf3bc005e968fc05f381d305dfd8ca062368a305f2f82e05d603c505eae39d05d6414b0618bd3b060fb7e8 := by
+    calc
+      _ = ((List.range' 640 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 704 337).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 640 64 337
+      _ = 0xffe63f00f9daa4010b119a011583930121829e00fb144e010da8fd0111d667010fb84500d5ed7d0137eaa80119a45600e7b2ff00f3687d0110d47800f5368301135ad200ea89eb00efa9500118474f01245fd2010fe0c900fa1e46011eb95a013b3017012dde410135955b00fed2c900f4c8ab01010ca000eff7f701211f78 + 0x511588604da456a051750fd04bb6d7504c9cfff04c71c9304dff51004ee940c04f87d21051773a904f772ff04ecb4ee05931dc7053d4ca30498016d0510dfca052c3a33050985e40529340f04bb2c61051e2fa904bf5af704ef4ab604d4c87904a4a8b304f58a6204bd62d304d730fc04f61af204d534ab0528c54404ee9870 := congrArg₂ Nat.add obsSubtotal640 h704
+      _ = _ := by decide +kernel
+  have h576 : ((List.range' 576 465).foldl (fun a j => a+getObs j*X j) 0) = 0x704a4a706b4d1ea0714db1b06e01e6f06d96d0306d0e89e06cc75ee06f175f30726b54c06d3403f071a9b580726b19c07795fef07207a6506ca3df006fb3aa4074e0f8406f148f4072b953806a9c94e07329d6906b16ff406ed4cca06ebdfb606c4ac950728778d06fe21a306d6c87906e6a87606b32b4606fd150f070bb5d2 := by
+    calc
+      _ = ((List.range' 576 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 640 401).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 576 64 401
+      _ = 0xf365e200e0b1dc00f27884010f2d6700ee1a66010eb7bd00ded7e100f10b80011e7fe600e5df1900eb3db10120585800fe8f2900efc5450121680b00f52457010e7a7f00fd39250112b7d900d6559e00f00dee00e234340103e3ce00f85de300e4d3cb01050eea010b29750100c4b400fbc4d900dce9fb00e457d400fbfdea + 0x6113ec505d4200e0622629705d0f10805eb529d05c230e105ed9e0d06006a730608356605ed6126062f5da706065944067ad0c60630b52005a8d5e50606164d063f950505f40fcf0618dd5f05d373b006428f7b05cf3bc005e968fc05f381d305dfd8ca062368a305f2f82e05d603c505eae39d05d6414b0618bd3b060fb7e8 := congrArg₂ Nat.add obsSubtotal576 h640
+      _ = _ := by decide +kernel
+  have h512 : ((List.range' 512 529).foldl (fun a j => a+getObs j*X j) 0) = 0x80f717607b4117907ffb5da07d3840407e4f7c307a617ea07a68eac07e59bd4081e1aec07adaebd081b3e5508494f970865ae1a0819c55707b2a10a07f28a94083faac707f99b710814152107c1ca33083bb48507b37e6c07f76a91080fef4207e491cd082aaf9e0818e08b07c2251807f5f2990795ad540812b051080181ea := by
+    calc
+      _ = ((List.range' 512 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 576 465).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 512 64 465
+      _ = 0x10acccf00ff3f8f00eadabf00f36595010b8ac000d52f4c00da18be00f425e100f765a000da6e7e0100a2fd01229dfb00ec4e2b00f94af200e8631a00f74ff000f19b430108527d00e87fe9011800e50109171c01020e78010a1dc701240f8c011fe53801023811011abee800eb5c9f010f4a2300e2820e01159b4200f5cc18 + 0x704a4a706b4d1ea0714db1b06e01e6f06d96d0306d0e89e06cc75ee06f175f30726b54c06d3403f071a9b580726b19c07795fef07207a6506ca3df006fb3aa4074e0f8406f148f4072b953806a9c94e07329d6906b16ff406ed4cca06ebdfb606c4ac950728778d06fe21a306d6c87906e6a87606b32b4606fd150f070bb5d2 := congrArg₂ Nat.add obsSubtotal512 h576
+      _ = _ := by decide +kernel
+  have h448 : ((List.range' 448 593).foldl (fun a j => a+getObs j*X j) 0) = 0x8e9f07508a23c9e08d37a3c089d4ff708a3ad6b08871d45087807ff08c65bcb08f13a0708a3cbd308e0983609181bc4094a4e2608c890260874bcec08d7a6cd09334e4708cee732090985c908cd7ef4090e8ee5087d5a1b08b619ba08e09f5108b43cbf08f38f8208f99f160899f80208c4b689085e4fc408cc419b08d165cf := by
+    calc
+      _ = ((List.range' 448 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 512 529).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 448 64 529
+      _ = 0xda7eff00ee2b2500d3c46200c9cbf300beb5a800e1055b00d1795300e0bff700d31f1b00f61d1600c559e100cecc2d00e4a00c00aecacf00c21be200e51c3900f3a38000d54bc100f570a8010bb4c100d2da6000c9dbaf00beaf2900d0b00f00cfaaf200c8dfe400e0be8b00d7d2ea00cec3f000c8a27000b9914a00cfe3e5 + 0x80f717607b4117907ffb5da07d3840407e4f7c307a617ea07a68eac07e59bd4081e1aec07adaebd081b3e5508494f970865ae1a0819c55707b2a10a07f28a94083faac707f99b710814152107c1ca33083bb48507b37e6c07f76a91080fef4207e491cd082aaf9e0818e08b07c2251807f5f2990795ad540812b051080181ea := congrArg₂ Nat.add obsSubtotal448 h512
+      _ = _ := by decide +kernel
+  have h384 : ((List.range' 384 657).foldl (fun a j => a+getObs j*X j) 0) = 0x9c99a84095e0e70099970e30974ed3a09636c0e0936c843095e1f9b09afe54109ad4824098fe3b309d0d61109cb429e0a0cb79e09982ca909409c84099f4a680a239d6209b6902009cf500909aa08f109ea29e90940f0e90977bd7809c2e96c097c26c809b44ee709d3fe460976487009788357091d47d1099523d90996fc86 := by
+    calc
+      _ = ((List.range' 384 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 448 593).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 384 64 593
+      _ = 0xdfaa0f00bbd1d200c5f6a700d79d4300bfbea300afaafe00e6179c00e9897600bc0e1d00ec17e000f03ddb00b326da00c2697800cf9c8300cbdf9800c7a39b00f04f1b00e7a8ee00c5ca4000dc89fd00db9b0400c396ce00c1a3be00e24a1b00c7ea0900c0bf6500da5f3000dc506e00b3ccce00bef80d00c8e23e00c596b7 + 0x8e9f07508a23c9e08d37a3c089d4ff708a3ad6b08871d45087807ff08c65bcb08f13a0708a3cbd308e0983609181bc4094a4e2608c890260874bcec08d7a6cd09334e4708cee732090985c908cd7ef4090e8ee5087d5a1b08b619ba08e09f5108b43cbf08f38f8208f99f160899f80208c4b689085e4fc408cc419b08d165cf := congrArg₂ Nat.add obsSubtotal384 h448
+      _ = _ := by decide +kernel
+  have h320 : ((List.range' 320 721).foldl (fun a j => a+getObs j*X j) 0) = 0xaacc1fe0a734f210aad979f0a5741760a3ab0750a599ac00a4564090ac0b6270ad3fb000a842ace0acf61ef0ae09cc80b08cd1d0a8c68a20a3a9d440aaff1540b1305e30aca284e0ad7fc1e0a972bee0ab243460a340d7d0a7b271f0ad78ad70a7a91e10ab44f3a0acf42180a8a42ba0a66789b0a18dc810a864e7b0a9e78b0 := by
+    calc
+      _ = ((List.range' 320 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 384 657).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 320 64 657
+      _ = 0xe3277a011540b1011426bc00e2543c00d744670122d27d00e7446e0110d0e60126b2dc00f4471b00fe8bde01155a2a00fc157f00f43bf900fa00c00110a6ec00ef68810113982e0108ac1500ed22fd00c8195d00f31c94010369a70114a16b00fe6b190100005300fb43d20113fa4a00edf54400fb94b000f12aa201077c2a + 0x9c99a84095e0e70099970e30974ed3a09636c0e0936c843095e1f9b09afe54109ad4824098fe3b309d0d61109cb429e0a0cb79e09982ca909409c84099f4a680a239d6209b6902009cf500909aa08f109ea29e90940f0e90977bd7809c2e96c097c26c809b44ee709d3fe460976487009788357091d47d1099523d90996fc86 := congrArg₂ Nat.add obsSubtotal320 h384
+      _ = _ := by decide +kernel
+  have h256 : ((List.range' 256 785).foldl (fun a j => a+getObs j*X j) 0) = 0xb98e8d70b68c6580bbf22d80b279e150b1821a30b4a76860b4f024c0bbd45ad0bc9a19f0b772b160bca17850bc3fee20c0c23f60b8252c10b3186e90b9e59cd0c0dbcf20be505310bea12970b7c5e880ba28bdb0b12e9ab0b69dc360bc5547b0b6b13ec0bab291f0bcb3fb00b6ff99a0b68f0750b1c48420b93d8e70be06651 := by
+    calc
+      _ = ((List.range' 256 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 320 721).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 256 64 721
+      _ = 0xec26d900f5773701118b3900d05c9f00dd712e00f0dbc601099e4300fc8f8600f5a69f00f3004800fab59600e3621a010356d900f5ea1f00f6e9a500ee687900fab70f011adce30112167900e5329a00f0489500dedc2e00eeb51700edc9a400f0820b00f6d9e500fbfd9800e5b6e0010277da01036bc1010d8a6c0141eda1 + 0xaacc1fe0a734f210aad979f0a5741760a3ab0750a599ac00a4564090ac0b6270ad3fb000a842ace0acf61ef0ae09cc80b08cd1d0a8c68a20a3a9d440aaff1540b1305e30aca284e0ad7fc1e0a972bee0ab243460a340d7d0a7b271f0ad78ad70a7a91e10ab44f3a0acf42180a8a42ba0a66789b0a18dc810a864e7b0a9e78b0 := congrArg₂ Nat.add obsSubtotal256 h320
+      _ = _ := by decide +kernel
+  have h192 : ((List.range' 192 849).foldl (fun a j => a+getObs j*X j) 0) = 0xca371a40c334e040ca381090bfc22450c1398090c34d0480c8123600ccdbac20ca5265a0c6074dc0cdaf1800cc1a93e0d00b30e0c8215100c1d7b5c0ca7b81b0d229fa30ce046fa0cd8d3500c8399300ca474710c0727830c542db80cc04eba0c719ea40ca08a640cdab2450c4e02de0c4bd2790c16ab010c942dd40cbeb731 := by
+    calc
+      _ = ((List.range' 192 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 256 785).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 192 64 785
+      _ = 0x10a88cd00ca87ac00e45e3100d4843000fb766600ea59c2013221140110751500db84bb00e949c60110d9fb00fdaa5c00f48f1800ffc24f00ebf47301095e4e0114e2b100fb41c900eec0b901073aa80101e89600f43dd800ea518200fafa3f01068ab800f56145010f729500de094400e2e20400fa62bf010054ed00de50e0 + 0xb98e8d70b68c6580bbf22d80b279e150b1821a30b4a76860b4f024c0bbd45ad0bc9a19f0b772b160bca17850bc3fee20c0c23f60b8252c10b3186e90b9e59cd0c0dbcf20be505310bea12970b7c5e880ba28bdb0b12e9ab0b69dc360bc5547b0b6b13ec0bab291f0bcb3fb00b6ff99a0b68f0750b1c48420b93d8e70be06651 := congrArg₂ Nat.add obsSubtotal192 h256
+      _ = _ := by decide +kernel
+  have h128 : ((List.range' 128 913).foldl (fun a j => a+getObs j*X j) 0) = 0xd8ea1070d4264190db166cb0d0fad670d3f5e9c0d17d17e0d86eb4d0df444fd0daebf660d7f0dd20de162ed0de72a610dfe62880da761e30d1fc6330da85c110e3980260dfa98590df3544f0d8a04570db3d8110d113f0d0d80197b0deb99070da69a110dc3b57c0dfecaf40d6e87510d6efd430d0cb2c70da68e6a0dba1c9e := by
+    calc
+      _ = ((List.range' 128 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 192 849).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 128 64 849
+      _ = 0xeb2f63010f1615010de5c201138b22012bc69300e301360105c7ed01268a3b0109990c011e98f60106716d0125812300fdaf7a01254cd301024ad70100a3f60116e083011a515f011a80ff01066b27010f63a0010a178a012bebc3012b4a4d0134fb6d01232b18012418af0120847301232aca00f607c60112609600fb656d + 0xca371a40c334e040ca381090bfc22450c1398090c34d0480c8123600ccdbac20ca5265a0c6074dc0cdaf1800cc1a93e0d00b30e0c8215100c1d7b5c0ca7b81b0d229fa30ce046fa0cd8d3500c8399300ca474710c0727830c542db80cc04eba0c719ea40ca08a640cdab2450c4e02de0c4bd2790c16ab010c942dd40cbeb731 := congrArg₂ Nat.add obsSubtotal128 h192
+      _ = _ := by decide +kernel
+  have h64 : ((List.range' 64 977).foldl (fun a j => a+getObs j*X j) 0) = 0xe948ee90e3444180eb4b8320de72aaf0e500ec10deb88600e702e270f0ee0dd0eae328f0e689c4d0ee3903f0f1aec020f11d84d0ed716fc0e3bcfd00eaf0cf60f269fae0ef007f70efe50810e9f64930ea0b7780e2a594e0e9b4cb90ee428da0ee1cd000ed124a80f0685c90e57105a0e63648d0e3bdcba0eac9b670ed07fa8 := by
+    calc
+      _ = ((List.range' 64 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 128 913).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 64 64 913
+      _ = 0x105ede200f1dfff0103516700d77d480110b02500d3b6e200e942da011a9be000ff732900e98e7b01022d520133c1a1011375c5012fb519011c099d0106b0e500ed1f8800f56f9e010afc320115603c00ecdf6701191a41011b333e00f88fd3013b32ef010d6f2c0107bad500e8890900f4674a012f29f301060cfd0116630a + 0xd8ea1070d4264190db166cb0d0fad670d3f5e9c0d17d17e0d86eb4d0df444fd0daebf660d7f0dd20de162ed0de72a610dfe62880da761e30d1fc6330da85c110e3980260dfa98590df3544f0d8a04570db3d8110d113f0d0d80197b0deb99070da69a110dc3b57c0dfecaf40d6e87510d6efd430d0cb2c70da68e6a0dba1c9e := congrArg₂ Nat.add obsSubtotal64 h128
+      _ = _ := by decide +kernel
+  have h0 : ((List.range' 0 1041).foldl (fun a j => a+getObs j*X j) 0) = 0xfa914ca0f3717890fcde0960ede3e260f68024c0f1643530f68f1af10085db90fa8d26d0f78de561009768b101db51d100a118e0fee5eeb0f2d42d90fa250dd1028a1af1000559b0feedd690f815afb0f8610180f2fc6690fa94c9e0fec3faf0ff5a8900ff1d1440ff6c0830f70f9720f5d58650f3db2470fa7894c0fbb9325 := by
+    calc
+      _ = ((List.range' 0 64).foldl (fun a j => a+getObs j*X j) 0) +
+          ((List.range' 64 977).foldl (fun a j => a+getObs j*X j) 0) :=
+            subtotal_add (fun j : Nat => getObs j * X j) 0 64 977
+      _ = 0x11485e10102d3710119286400f713770117f38b012abaf300f8c38800f97cdc00fa9fde011042090125e64c0102c91b00f83941011747ef00f1730900f343e70102020101104da400f08ce800e1f66800e558a001056d1b010dffe5010816d50113db900120ac9c00f03aba0119e91800f9f3d80101d58d00faede500eb137d + 0xe948ee90e3444180eb4b8320de72aaf0e500ec10deb88600e702e270f0ee0dd0eae328f0e689c4d0ee3903f0f1aec020f11d84d0ed716fc0e3bcfd00eaf0cf60f269fae0ef007f70efe50810e9f64930ea0b7780e2a594e0e9b4cb90ee428da0ee1cd000ed124a80f0685c90e57105a0e63648d0e3bdcba0eac9b670ed07fa8 := congrArg₂ Nat.add obsSubtotal0 h64
+      _ = _ := by decide +kernel
+  exact (congrArg (fun l : List Nat => l.foldl (fun a j => a+getObs j*X j) 0) (List.range_eq_range' (n:=1041))).trans h0
+
+theorem checked_observer : obsOK=true := by
+  unfold obsOK
+  apply decide_eq_true
+  exact ⟨observer_sum, by decide +kernel, by decide +kernel⟩
+#print axioms checked_observer
+
+end RectangularH3.Krylov.G29Temporal32At1160_01L

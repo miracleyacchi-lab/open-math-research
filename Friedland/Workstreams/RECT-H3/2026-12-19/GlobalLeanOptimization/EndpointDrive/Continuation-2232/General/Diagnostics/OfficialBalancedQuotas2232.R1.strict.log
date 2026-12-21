@@ -1,0 +1,36 @@
+/workspace/scratch/2ad3bf610b58/h3-general-2232/OfficialBalancedQuotas2232.lean:34:51: error: unsolved goals
+a b c : ℕ
+hs : Strict a b c
+ha : 25 ≤ a
+hm : 348 ≤ b / 2
+hlo : a * (7 * b + 9) ≤ 7 * (2 * expected a b c)
+hhi : 2 * (2 * expected a b c) < a * (2 * b + 3)
+hrow :
+  ∀ (g : Fin a),
+    (b / 2 ≤ balancedOwner100 a (expected a b c) g ∧ balancedOwner100 a (expected a b c) g ≤ b / 2 + 2) ∧
+      24 ≤
+          c -
+            (balancedOwner100 a (expected a b c) g +
+              balancedOwner100 a (expected a b c) ((Equiv.symm (finRotate a)) g)) ∧
+        b / 2 - 1 ≤ b - balancedOwner100 a (expected a b c) g ∧
+          ↑(b / 2) ≤ 4 * thirdX100 b c (expected a b c) (balancedOwner100 a (expected a b c)) g ∧
+            2 *
+                ((thirdX100 b c (expected a b c) (balancedOwner100 a (expected a b c)) g).toNat +
+                  balancedOwner100 a (expected a b c * (a + b + c - 2) - a * b * c) g) ≤
+              5 * (b / 2)
+r : ℕ := expected a b c
+m : ℕ := b / 2
+σ : ℕ := r * (a + b + c - 2) - a * b * c
+habc : 2 ≤ a + b + c
+hd : 0 < a + b + c - 2
+hprod : a * b * c ≤ r * (a + b + c - 2)
+⊢ ↑r * (↑a + ↑b + ↑c - 2) - ↑a * ↑b * ↑c = ↑r * (↑a + ↑b + ↑c - 2) - ↑a * ↑b * ↑c
+'RectangularH3.Backwards107.valid_balanced_quota_hit_2232' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Backwards107.official_after_balanced_quotas_2232' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 4.649, "peakChildKiB": 3073720}

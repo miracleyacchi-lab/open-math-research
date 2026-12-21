@@ -1,0 +1,20 @@
+ThirdG7CentrePairLifts2018.lean:26:11: error: Function expected at
+  g7FirstActualResidue
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (U.map (g7PathEval d z hd))
+
+Hint: The identifier `g7FirstActualResidue` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+ThirdG7CentrePairLifts2018.lean:29:11: error: Function expected at
+  g7FirstActualResidue
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (V.map (g7PathEval d z hd))ᵀ
+
+Hint: The identifier `g7FirstActualResidue` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+'RectangularH3.ThirdG9.g7_centre_pair_append' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 4.537, "peakChildKiB": 2413176}

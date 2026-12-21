@@ -1,0 +1,21 @@
+D8Blocks2232.lean:44:67: error: unsolved goals
+t : T2232
+j : J2232 t
+u : S2232 t
+⊢ (if h : True then stencil2232 t j (⋯ ▸ (slotEq2232.symm (slotEq2232 ⟨t, u⟩)).snd) else 0) = stencil2232 t j u
+D8Blocks2232.lean:54:4: error: 'change' tactic failed, pattern
+  s = t
+is not definitionally equal to target
+  (slotEq2232.symm p).fst = ⟨t, j⟩.fst
+D8Blocks2232.lean:47:39: error: This simp argument is unused:
+  dif_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Equiv.symm_apply_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.D8Representative.grid_13_38_375_paper2232' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.076, "peakChildKiB": 3179224}

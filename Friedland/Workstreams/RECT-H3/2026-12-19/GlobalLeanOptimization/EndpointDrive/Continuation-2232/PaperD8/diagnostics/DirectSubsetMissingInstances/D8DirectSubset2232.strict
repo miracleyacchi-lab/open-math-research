@@ -1,0 +1,51 @@
+D8DirectSubset2232.lean:10:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype A
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+D8DirectSubset2232.lean:10:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype A
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+D8DirectSubset2232.lean:12:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+S : Type u_1
+T : Type u_2
+R : Type u_3
+A : Type u_4
+B : Type u_5
+inst✝² : Fintype S
+inst✝¹ : Fintype T
+inst✝ : Fintype R
+s : S → R
+x : R → A → ℂ
+y : R → B → ℂ
+h : sorry
+e : T ↪ S
+⊢ sorry
+D8DirectSubset2232.lean:36:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype A
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+D8DirectSubset2232.lean:36:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype A
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+D8DirectSubset2232.lean:37:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+S : Type u_1
+R : Type u_2
+A : Type u_3
+B : Type u_4
+inst✝¹ : Fintype S
+inst✝ : Fintype R
+s : S → R
+x : R → A → ℂ
+y : R → B → ℂ
+h : sorry
+⊢ sorry
+'RectangularH3.D8Representative.direct_subset2232' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.D8Representative.single_gale_of_direct2232' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.587, "peakChildKiB": 3044352}

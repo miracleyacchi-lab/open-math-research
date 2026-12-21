@@ -1,0 +1,55 @@
+D8DirectSubset2232.lean:28:5: error: unknown tactic
+D8DirectSubset2232.lean:26:48: error: unsolved goals
+S : Type u_1
+T : Type u_2
+R : Type u_3
+A : Type u_4
+B : Type u_5
+inst✝⁴ : Fintype S
+inst✝³ : Fintype T
+inst✝² : Fintype R
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+s : S → R
+x : R → A → ℂ
+y : R → B → ℂ
+h : Direct s x y
+e : T ↪ S
+F : T → B → A → ℂ
+hF : ∀ (t : T), Ann x y ((s ∘ ⇑e) t) (F t)
+hsum : ∀ (j : B) (i : A), ∑ t, F t j i = 0
+t : T
+G : S → B → A → ℂ := fun i => if h : i ∈ Set.range ⇑e then F (Classical.choose h) else 0
+hG : ∀ (i : T), G (e i) = F i
+hh : ∀ (i : S), Ann x y (s i) (G i)
+b : B
+a : A
+⊢ ∑ i, G i b a = ∑ t, F t b a
+D8DirectSubset2232.lean:10:59: error: unsolved goals
+S : Type u_1
+T : Type u_2
+R : Type u_3
+A : Type u_4
+B : Type u_5
+inst✝⁴ : Fintype S
+inst✝³ : Fintype T
+inst✝² : Fintype R
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+s : S → R
+x : R → A → ℂ
+y : R → B → ℂ
+h : Direct s x y
+e : T ↪ S
+F : T → B → A → ℂ
+hF : ∀ (t : T), Ann x y ((s ∘ ⇑e) t) (F t)
+hsum : ∀ (j : B) (i : A), ∑ t, F t j i = 0
+t : T
+G : S → B → A → ℂ := fun i => if h : i ∈ Set.range ⇑e then F (Classical.choose h) else 0
+hG : ∀ (i : T), G (e i) = F i
+hh : ∀ (i : S), Ann x y (s i) (G i)
+hz : ∀ (b : B) (a : A), ∑ i, G i b a = 0
+⊢ F t = 0
+'RectangularH3.D8Representative.direct_subset2232' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.D8Representative.single_gale_of_direct2232' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.631, "peakChildKiB": 3049324}
