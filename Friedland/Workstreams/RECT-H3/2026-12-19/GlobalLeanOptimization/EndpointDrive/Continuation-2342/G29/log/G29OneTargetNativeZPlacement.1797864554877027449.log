@@ -1,0 +1,54 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeZPlacement.lean:58:25: error: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeZPlacement, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeZPlacement.lean:58:28: error: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeZPlacement, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeZPlacement.lean:66:36: error: Application type mismatch: The argument
+  1
+has type
+  ℂ
+but is expected to have type
+  ?m.25 (zHeadCoord g j)
+in the application
+  Pi.single (zHeadCoord g j) 1
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeZPlacement.lean:75:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (p ∈ Set.range ⇑(zLabels2320 g)) ?m.32 ?m.33
+in the target expression
+  (zPlaceProjection g)
+      (if h : ∃ j, (zLabels2320 g) j = p then Pi.single (zHeadCoord g (Classical.choose h)) 1
+      else
+        match (motive := Option (Fin (ell ↑g)) → Fin 75 → ℂ) loc p with
+        | none => 0
+        | some v => Pi.single (zTailCoord g v) 1) =
+    Pi.single v 1
+
+g : Fin 25
+loc : Fin 608 → Option (Fin (ell ↑g))
+p : Fin 608
+v : Fin (ell ↑g)
+hn : p ∉ Set.range ⇑(zLabels2320 g)
+hv : loc p = some v
+⊢ (zPlaceProjection g)
+      (if h : ∃ j, (zLabels2320 g) j = p then Pi.single (zHeadCoord g (Classical.choose h)) 1
+      else
+        match (motive := Option (Fin (ell ↑g)) → Fin 75 → ℂ) loc p with
+        | none => 0
+        | some v => Pi.single (zTailCoord g v) 1) =
+    Pi.single v 1
+'RectangularH3.G29OneTarget.nativeZPlacement_head_projected' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.nativeZPlacement_literal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

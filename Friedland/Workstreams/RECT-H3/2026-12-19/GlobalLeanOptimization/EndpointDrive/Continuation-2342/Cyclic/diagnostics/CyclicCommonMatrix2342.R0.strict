@@ -1,0 +1,17 @@
+CyclicCommonMatrix2342.lean:48:2: error: Type mismatch: After simplification, term
+  congrFun (congrFun h p) j
+ has type
+  @Eq ℂ
+    ((eval t)
+      (tangentMatrix (cyclicRawX2342 A center speed V) (fun p l => MvPolynomial.X (yi2342 p l))
+        (fun p l => MvPolynomial.X (zi2342 p l)) p j))
+    (tangentMatrix (fun t_1 i => (eval t) (cyclicRawX2342 A center speed V t_1 i)) (fun t_1 j => t (yi2342 t_1 j))
+      (fun t_1 k => t (zi2342 t_1 k)) p j)
+but is expected to have type
+  @Eq ℂ
+    ((eval t)
+      (tangentMatrix (cyclicRawX2342 A center speed V) (fun p l => MvPolynomial.X (yi2342 p l))
+        (fun p l => MvPolynomial.X (zi2342 p l)) p j))
+    (tangentMatrix (cyclicX2342 A center speed V t) (fun p l => t (yi2342 p l)) (fun p l => t (zi2342 p l)) p j)
+'RectangularH3.G29OneTarget.cyclic_base_eval2342' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.279, "peakChildKiB": 3047200}

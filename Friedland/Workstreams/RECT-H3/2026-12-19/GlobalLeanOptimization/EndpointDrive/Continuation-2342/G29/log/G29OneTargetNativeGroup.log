@@ -1,0 +1,17 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeGroup.lean:26:20: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  h
+of type
+  ∀ ⦃a : ℕ⦄, a ∈ localLabels2342 x✝¹ → a ∈ localLabels2342 x✝ → False
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeGroup.lean:25:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'RectangularH3.G29OneTarget.native_group_iff2342' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.native_group_literal2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

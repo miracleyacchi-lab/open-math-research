@@ -1,0 +1,16 @@
+/workspace/scratch/2ad3bf610b58/h3-d2-2342/D2Live4x25x662342.lean:15:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  44 ≤ b ≤ 65
+  b - 2*c ≤ -7
+  b - c ≥ 1
+  a ≥ 9
+where
+ a := ↑(4 - (3 + 2 * n)) * ↑(B / 3)
+ b := ↑(deficit 4 25 66)
+ c := ↑(L 4 25)
+'RectangularH3.Backwards107.d2_4_25_66_live_p30_2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 5.13, "peakChildKiB": 3181628}

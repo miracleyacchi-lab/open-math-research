@@ -1,0 +1,24 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetReceiverReverse.lean:68:6: error: Type mismatch: After simplification, term
+  native_start_surj g
+ has type
+  @Function.Surjective (Fin (M ↑(previous_fin g)) → ℂ) (Fin (K ↑g) → ℂ) fun u =>
+    (nativeStartProjection g) ((columnMap (start_prev (previous_fin g))) u)
+but is expected to have type
+  @Function.Surjective (Fin (M ↑(reverseOwner g 0)) → ℂ) (Fin (K ↑g) → ℂ) fun w =>
+    (nativeStartProjection g) ((columnMap (start_prev j)) w)
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetReceiverReverse.lean:70:6: error: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'RectangularH3.G29OneTarget.native_receiver_reverse2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.native_receiver_final_coordinate2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

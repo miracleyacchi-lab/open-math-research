@@ -1,0 +1,25 @@
+/workspace/scratch/2ad3bf610b58/h3-d2-2342/SecondDeficitBounds2342.lean:51:30: error: mod_cast has type
+  b = a + 1
+but is expected to have type
+  ↑b = A + 1
+/workspace/scratch/2ad3bf610b58/h3-d2-2342/SecondDeficitBounds2342.lean:67:2: error: mod_cast has type
+  h ≤ ↑(expected a b c * L a b - deficit a b c * c)
+but is expected to have type
+  expected a b c - c ≤ expected a b c * L a b - deficit a b c * c
+/workspace/scratch/2ad3bf610b58/h3-d2-2342/SecondDeficitBounds2342.lean:95:30: error: Invalid argument name `α` for function `Nat.cast_sub`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `R`: α̵R̲
+  • `m`: α̵m̲
+  • `n`: α̵n̲
+  • `h`: α̵h̲
+/workspace/scratch/2ad3bf610b58/h3-d2-2342/SecondDeficitBounds2342.lean:121:6: error: mod_cast has type
+  h ≤ ↑(expected a b c * L a b - deficit a b c * c)
+but is expected to have type
+  expected a b c - c ≤ expected a b c * L a b - deficit a b c * c
+'RectangularH3.Backwards107.p30_second_a_ge9_empty_2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.Backwards107.p30_second_bounded_2342' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 8.544, "peakChildKiB": 3165524}

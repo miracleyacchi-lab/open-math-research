@@ -1,0 +1,102 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:77:4: error: unsolved goals
+case refine_2
+J : Type u_1
+I : Type u_2
+W : Type u_3
+inst✝² : Fintype J
+inst✝¹ : Fintype I
+inst✝ : Fintype W
+u : J
+A : Set J
+hu : u ∈ A
+w : W → J → ℂ
+hw : LinearIndependent ℂ fun i a => w i ↑a
+fill : I ↪ J
+hf : ∀ (j : I), fill j ∉ A
+w' : W → J → ℂ := fun i a => if a ∈ A ∧ a ≠ u then w i a else 0
+B : Set J := {j | j ∈ A ∧ j ≠ u}
+hwi : LinearIndependent ℂ w'
+e : Module.Basis J ℂ (J → ℂ) := Pi.basisFun ℂ J
+hlu : LinearIndependent ℂ fun x => Pi.single u 1
+hlv : LinearIndependent ℂ fun j => Pi.single (fill j) 1
+i : Unit
+j : J
+h : j ∉ {u}
+⊢ ¬j = u
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:89:12: error: unsolved goals
+case refine_2.inl
+J : Type u_1
+I : Type u_2
+W : Type u_3
+inst✝² : Fintype J
+inst✝¹ : Fintype I
+inst✝ : Fintype W
+u : J
+A : Set J
+hu : u ∈ A
+w : W → J → ℂ
+hw : LinearIndependent ℂ fun i a => w i ↑a
+fill : I ↪ J
+hf : ∀ (j : I), fill j ∉ A
+w' : W → J → ℂ := fun i a => if a ∈ A ∧ a ≠ u then w i a else 0
+B : Set J := {j | j ∈ A ∧ j ≠ u}
+hwi : LinearIndependent ℂ w'
+e : Module.Basis J ℂ (J → ℂ) := Pi.basisFun ℂ J
+hlu : LinearIndependent ℂ fun x => Pi.single u 1
+hlv : LinearIndependent ℂ fun j => Pi.single (fill j) 1
+hh : LinearIndependent ℂ (Sum.elim (fun x => Pi.single u 1) w')
+j : J
+hj : j ∉ A
+i : Unit
+⊢ ¬j = u
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:91:2: error: unsolved goals
+case refine_3
+J : Type u_1
+I : Type u_2
+W : Type u_3
+inst✝² : Fintype J
+inst✝¹ : Fintype I
+inst✝ : Fintype W
+u : J
+A : Set J
+hu : u ∈ A
+w : W → J → ℂ
+hw : LinearIndependent ℂ fun i a => w i ↑a
+fill : I ↪ J
+hf : ∀ (j : I), fill j ∉ A
+w' : W → J → ℂ := fun i a => if a ∈ A ∧ a ≠ u then w i a else 0
+B : Set J := {j | j ∈ A ∧ j ≠ u}
+hwi : LinearIndependent ℂ w'
+e : Module.Basis J ℂ (J → ℂ) := Pi.basisFun ℂ J
+hlu : LinearIndependent ℂ fun x => Pi.single u 1
+hlv : LinearIndependent ℂ fun j => Pi.single (fill j) 1
+hh : LinearIndependent ℂ (Sum.elim (fun x => Pi.single u 1) w')
+i : I
+j : J
+hj : j ∉ Set.range ⇑fill
+⊢ ¬j = fill i
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:78:29: error: This simp argument is unused:
+  fun hh : j = u => h (hh ▸ Set.mem_singleton u)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:89:38: error: This simp argument is unused:
+  fun hh : j = u => hj (hh ▸ hu)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:92:27: error: This simp argument is unused:
+  fun he : j = fill i => hj ⟨i, he.symm⟩
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.G29OneTarget.reserve_and_fill_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

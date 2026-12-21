@@ -1,0 +1,14 @@
+Source/PencilMatchingThree2342.lean:189:21: error(lean.unknownIdentifier): Unknown identifier `Boundary.Matching.exists_top`
+Source/PencilMatchingThree2342.lean:189:9: error: Tactic `rcases` failed: `x✝ : ?m.2996` is not an inductive datatype
+Source/PencilMatchingThree2342.lean:31:52: error: This simp argument is unused:
+  Nat.add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.ShortPencil.Wide.grid_pairs_matching_three_2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 12.01, "peakChildKiB": 2588880}

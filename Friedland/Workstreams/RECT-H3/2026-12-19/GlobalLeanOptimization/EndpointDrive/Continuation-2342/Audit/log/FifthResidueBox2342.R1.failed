@@ -1,0 +1,20 @@
+FifthResidueBox2342.lean:69:6: error: Application type mismatch: The argument
+  LT.lt.trans_le (hg 0) hlift
+has type
+  residueScoreUpper a h (wrapPred a (↑0 * h)) lo hi + 8 * ↑a < 2 * ↑D * (↑D - ↑a)
+but is expected to have type
+  8 * ↑a + residueScoreUpper a h (wrapPred a 0) lo hi < ?m.221
+in the application
+  LE.le.trans_lt (add_le_add_right (score_le_upper2342 a h (wrapPred a 0) C lo hi hl hh) (8 * ↑a))
+    (LT.lt.trans_le (hg 0) hlift)
+FifthResidueBox2342.lean:74:7: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+FifthResidueBox2342.lean:51:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'RectangularH3.V21Windows.fifth_fixed_remainder_box2342' does not depend on any axioms

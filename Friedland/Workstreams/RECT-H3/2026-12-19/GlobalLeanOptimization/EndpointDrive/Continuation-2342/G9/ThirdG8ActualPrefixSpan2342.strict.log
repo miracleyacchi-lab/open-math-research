@@ -1,0 +1,30 @@
+ThirdG8ActualPrefixSpan2342.lean:23:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mulVecLin ?M).range
+in the target expression
+  (mulVecLin fun i k => u (Fin.castLE ⋯ ↑k) i).range = g7OriginalCentreSpan (g8BlockMask2342 part sel (part ↑j)) u ↑j
+
+K : Type u_1
+P : Type u_4
+B : Type u_5
+inst✝² : Field K
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+s : ℕ
+part : ℕ → B
+sel : ℕ → Prop
+j : Fin s
+u : Fin s → P → K
+⊢ (mulVecLin fun i k => u (Fin.castLE ⋯ ↑k) i).range = g7OriginalCentreSpan (g8BlockMask2342 part sel (part ↑j)) u ↑j
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun i k => u (Fin.castLE ⋯ ↑k) i
+  has type
+    P → EarlierChosen (fun i => g8BlockMask2342 part sel (part ↑j) (Fin.castLE ⋯ i)) (Fin.last ↑j) → K
+  but is expected to have type
+    Matrix P (EarlierChosen (fun i => g8BlockMask2342 part sel (part ↑j) (Fin.castLE ⋯ i)) (Fin.last ↑j)) K
+  in the application
+    mulVecLin fun i k => u (Fin.castLE ⋯ ↑k) i
+'RectangularH3.ThirdG9.g8_front_range2342' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.769, "peakChildKiB": 2405928}

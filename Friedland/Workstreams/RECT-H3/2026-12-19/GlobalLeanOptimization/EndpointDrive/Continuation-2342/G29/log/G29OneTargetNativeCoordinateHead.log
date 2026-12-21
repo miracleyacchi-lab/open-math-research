@@ -1,0 +1,38 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeCoordinateHead.lean:34:4: error: Type mismatch: After simplification, term
+  LinearIndependent.comp (Module.Basis.linearIndependent (Pi.basisFun ℂ (Fin n))) (⇑h) (Function.Embedding.injective h)
+ has type
+  LinearIndependent ℂ (⇑(Pi.basisFun ℂ (Fin n)) ∘ ⇑h)
+but is expected to have type
+  LinearIndependent ℂ fun j => Pi.single (h j) 1
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeCoordinateHead.lean:36:50: error(lean.unknownIdentifier): Unknown constant `Module.finrank_fintype_fun`
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeCoordinateHead.lean:14:64: error: unsolved goals
+n : ℕ
+J : Type u_1
+U : Type u_2
+inst✝¹ : Fintype J
+inst✝ : Fintype U
+h : J ↪ Fin n
+t : U ↪ Fin n
+ht : ∀ (u : U) (j : J), t u ≠ h j
+hd : Fintype.card J + Fintype.card U = n
+p : (Fin n → ℂ) →ₗ[ℂ] U → ℂ
+hp : ∀ (x : Fin n → ℂ) (u : U), p x u = x (t u)
+hs : Function.Surjective ⇑p
+f : J → Fin n → ℂ := fun j => Pi.single (h j) 1
+hL : Submodule.span ℂ (Set.range f) ≤ p.ker
+hI : LinearIndependent ℂ f
+hdim : Module.finrank ℂ (U → ℂ) + Module.finrank ℂ ↥p.ker = Module.finrank ℂ (Fin n → ℂ)
+⊢ p.ker = Submodule.span ℂ (Set.range fun j => Pi.single (h j) 1)
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeCoordinateHead.lean:61:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 47
+  a + b ≤ 46
+where
+ a := ↑(M ↑g)
+ b := ↑(Fintype.card (Fin (47 - M ↑g)))
+'RectangularH3.G29OneTarget.native_tail_is_exact_quotient' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.native_start_y_quotient' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

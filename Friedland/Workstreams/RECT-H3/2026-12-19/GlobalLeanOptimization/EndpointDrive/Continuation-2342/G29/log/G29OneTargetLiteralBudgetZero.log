@@ -1,0 +1,9 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetLiteralBudgetZero.lean:37:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑(List.map Reserved.cost (List.filter (fun z => z.coordinate == ↑v) (reserved 0))).sum
+ b := ↑(K 0)
+'RectangularH3.G29OneTarget.zero_literal_exact_budget2342' depends on axioms: [propext, sorryAx, Quot.sound]

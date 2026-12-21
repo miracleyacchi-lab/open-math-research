@@ -1,0 +1,14 @@
+FifthBudgetFromSpread2342.lean:22:34: error: Application type mismatch: The argument
+  h
+has type
+  ↑a * ∑ i, C i ≤ ↑a * W p - ∑ x, W x + 4 * (↑a * ↑a)
+but is expected to have type
+  ↑a * ∑ i, C i ≤ ↑a * W p - ∑ i, W i + ↑a * (4 * ↑a)
+in the application
+  mul_le_mul_of_nonneg_left h
+'RectangularH3.V21Windows.doubled_spread_bound2342' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.V21Windows.fifth_box_selects_shift2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 1.763, "peakChildKiB": 1791068}

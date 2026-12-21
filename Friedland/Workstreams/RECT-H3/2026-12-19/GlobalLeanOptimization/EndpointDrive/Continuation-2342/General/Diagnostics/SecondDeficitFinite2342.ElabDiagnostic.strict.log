@@ -1,0 +1,47 @@
+/workspace/scratch/2ad3bf610b58/h3-d2-2342/SecondDeficitFinite2342.lean:75:41: error: don't know how to synthesize placeholder
+context:
+a b c : ℕ
+hs : Strict a b c
+hp : scopeAfterOddPencil2320 a b c
+he : deficit a b c = L a b + 2
+ha : a ≤ 8
+hb : b ≤ 2 * a * a - a
+h4 : 4 ≤ a
+h120 : b < 121
+i : Fin 121 := ⟨b, h120⟩
+ht :
+  have c := c;
+  a ≤ b →
+    b < c →
+      c < Upper a b →
+        deficit a b c = L a b + 2 →
+          ¬smallSecondActualHit2320 a b c →
+            ¬oddSecondActualHit2258 a b c → ¬ShortPencil.Wide.Certified a b c → secondCandidate2342 a b c
+hc : c = secondEnd2342 a b
+⊢ ¬ShortPencil.Wide.Certified a b c
+/workspace/scratch/2ad3bf610b58/h3-d2-2342/SecondDeficitFinite2342.lean:56:65: error: unsolved goals
+a b c : ℕ
+hs : Strict a b c
+hp : scopeAfterOddPencil2320 a b c
+he : deficit a b c = L a b + 2
+ha : a ≤ 8
+hb : b ≤ 2 * a * a - a
+h4 : 4 ≤ a
+h120 : b < 121
+i : Fin 121 := ⟨b, h120⟩
+ht :
+  have c := c;
+  a ≤ b →
+    b < c →
+      c < Upper a b →
+        deficit a b c = L a b + 2 →
+          ¬smallSecondActualHit2320 a b c →
+            ¬oddSecondActualHit2258 a b c → ¬ShortPencil.Wide.Certified a b c → secondCandidate2342 a b c
+hc : c = secondEnd2342 a b
+⊢ (a, b, c) = (4, 5, 8) ∨
+    (a, b, c) = (4, 11, 25) ∨ (a, b, c) = (4, 25, 66) ∨ (a, b, c) = (4, 27, 72) ∨ (a, b, c) = (6, 11, 43)
+'RectangularH3.Backwards107.p30_second_five_candidates_2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 5.861, "peakChildKiB": 3259680}

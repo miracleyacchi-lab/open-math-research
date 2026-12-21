@@ -1,0 +1,31 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetGroupKernel.lean:17:40: error: Type mismatch: After simplification, term
+  hU₂
+ has type
+  True
+but is expected to have type
+  U.card = k
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetGroupKernel.lean:18:51: error(lean.unknownIdentifier): Unknown constant `Fin.castIso`
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetGroupKernel.lean:29:53: error: unsolved goals
+m k : ℕ
+hkm : k ≤ m
+F : Matrix (Fin k) (Fin m) ℂ
+hF : ∀ (e : Fin k ↪ Fin m), Function.Injective (F.submatrix id ⇑e).mulVec
+S : Finset (Fin m)
+hc : Sᶜ.card ≤ k
+U : Finset (Fin m)
+hU₁ : Sᶜ ⊆ U
+hU₂ : U ⊆ Finset.univ
+right✝ : U.card = k
+hcard : Fintype.card ↥U = k
+e : ↥U ≃ Fin k := (Fintype.equivFin ↥U).trans sorry
+emb : Fin k ↪ Fin m := { toFun := fun j => ↑(e.symm j), inj' := ⋯ }
+lift : { j // j ∉ S } → Fin k := fun j => e ⟨↑j, ⋯⟩
+hlift : Function.Injective lift
+hI : LinearIndependent ℂ ((F.submatrix id ⇑emb).col ∘ lift)
+j : { j // j ∉ S }
+i : Fin k
+⊢ F i ({ toFun := fun j => ↑(e.symm j), inj' := ⋯ } (e ⟨↑j, ⋯⟩)) = F i ↑j
+'RectangularH3.G29OneTarget.native_truncated_kernel_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

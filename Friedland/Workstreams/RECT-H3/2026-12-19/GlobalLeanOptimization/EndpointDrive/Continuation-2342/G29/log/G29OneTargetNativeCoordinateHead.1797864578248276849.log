@@ -1,0 +1,10 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetNativeCoordinateHead.lean:64:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  0 ≤ a ≤ 47
+  a + b ≤ 46
+where
+ a := ↑(M ↑g)
+ b := ↑(Fintype.card (Fin (47 - M ↑g)))
+'RectangularH3.G29OneTarget.native_tail_is_exact_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.native_start_y_quotient' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

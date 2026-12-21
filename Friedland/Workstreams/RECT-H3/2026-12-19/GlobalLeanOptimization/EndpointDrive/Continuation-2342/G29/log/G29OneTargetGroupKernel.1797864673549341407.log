@@ -1,0 +1,31 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetGroupKernel.lean:29:53: error: unsolved goals
+m k : ℕ
+hkm : k ≤ m
+F : Matrix (Fin k) (Fin m) ℂ
+hF : ∀ (e : Fin k ↪ Fin m), Function.Injective (F.submatrix id ⇑e).mulVec
+S : Finset (Fin m)
+hc : Sᶜ.card ≤ k
+U : Finset (Fin m)
+hU₁ : Sᶜ ⊆ U
+left✝ : U ⊆ Finset.univ
+hU₂ : U.card = k
+hcard : Fintype.card ↥U = k
+e : ↥U ≃ Fin k := (Fintype.equivFin ↥U).trans (finCongr hcard)
+emb : Fin k ↪ Fin m := { toFun := fun j => ↑(e.symm j), inj' := ⋯ }
+lift : { j // j ∉ S } → Fin k := fun j => e ⟨↑j, ⋯⟩
+hlift : Function.Injective lift
+hI : LinearIndependent ℂ ((F.submatrix id ⇑emb).col ∘ lift)
+j : { j // j ∉ S }
+i : Fin k
+⊢ F i ({ toFun := fun j => ↑(e.symm j), inj' := ⋯ } (e ⟨↑j, ⋯⟩)) = F i ↑j
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetGroupKernel.lean:31:19: error: This simp argument is unused:
+  Function.Embedding.coeFn_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [emb, lift]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.G29OneTarget.native_truncated_kernel_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

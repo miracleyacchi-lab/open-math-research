@@ -1,0 +1,25 @@
+OddGateDense2342.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  OddGate2320 a b ?m.66 ?m.67
+in the target expression
+  (have r := expected a b c;
+    OddGate2320 a b c r ∨ OddGate2320 a c b r ∨ OddGate2320 b c a r) ↔
+    have r := expected a b c;
+    oddGateCanonical a b c r ∨ oddGateCanonical a c b r ∨ oddGateCanonical b c a r
+
+a b c : ℕ
+hs : Strict a b c
+ha : 4 ≤ a
+hab : a ≤ b
+hbc : b < c
+h₁ : 0 < L a b
+h₂ : 0 < L a c
+h₃ : 0 < L b c
+⊢ (have r := expected a b c;
+    OddGate2320 a b c r ∨ OddGate2320 a c b r ∨ OddGate2320 b c a r) ↔
+    have r := expected a b c;
+    oddGateCanonical a b c r ∨ oddGateCanonical a c b r ∨ oddGateCanonical b c a r
+'RectangularH3.OddBudget2342.oddPencilActual_iff_canonical2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 4.877, "peakChildKiB": 3156600}

@@ -1,0 +1,161 @@
+CyclicPhysicalRaw2342.lean:24:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Nonempty NativePoint2342
+
+Hint: Adding the command `deriving instance Nonempty for RectangularH3.G29OneTarget.NativePoint2342` may allow Lean to derive the missing instance.
+CyclicPhysicalRaw2342.lean:28:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Nonempty NativePoint2342
+
+Hint: Adding the command `deriving instance Nonempty for RectangularH3.G29OneTarget.NativePoint2342` may allow Lean to derive the missing instance.
+CyclicPhysicalRaw2342.lean:45:28: error: Application type mismatch: The argument
+  eta2342
+has type
+  RawCyclic2342
+but is expected to have type
+  ℕ
+in the application
+  X eta2342
+CyclicPhysicalRaw2342.lean:46:8: error: Application type mismatch: The argument
+  theta2342
+has type
+  RawCyclic2342
+but is expected to have type
+  ℕ
+in the application
+  X theta2342
+CyclicPhysicalRaw2342.lean:46:24: error: Application type mismatch: The argument
+  eta2342
+has type
+  RawCyclic2342
+but is expected to have type
+  ℕ
+in the application
+  X eta2342
+CyclicPhysicalRaw2342.lean:45:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℕ (MvPolynomial ?m.24 ℂ) ?m.42
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CyclicPhysicalRaw2342.lean:51:34: error: Application type mismatch: The argument
+  theta2342
+has type
+  RawCyclic2342
+but is expected to have type
+  ℕ
+in the application
+  X theta2342
+CyclicPhysicalRaw2342.lean:51:48: error: Application type mismatch: The argument
+  eps2342
+has type
+  RawCyclic2342
+but is expected to have type
+  ℕ
+in the application
+  X eps2342
+CyclicPhysicalRaw2342.lean:52:19: error: Application type mismatch: The argument
+  A
+has type
+  (i : Fin 25) → Fin (M ↑i) → G
+of sort `Type u_1` but is expected to have type
+  Fin 25
+of sort `Type` in the application
+  cyclicTilt2342 A
+CyclicPhysicalRaw2342.lean:51:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (MvPolynomial ?m.40 ℂ) ℕ (MvPolynomial RawCyclic2342 ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CyclicPhysicalRaw2342.lean:55:25: error: Application type mismatch: The argument
+  A
+has type
+  (i : Fin 25) → Fin (M ↑i) → G
+of sort `Type u_1` but is expected to have type
+  Fin 608
+of sort `Type` in the application
+  cyclicRawX2342 A
+CyclicPhysicalRaw2342.lean:59:16: error: Application type mismatch: The argument
+  A
+has type
+  (i : Fin 25) → Fin (M ↑i) → G
+of sort `Type u_1` but is expected to have type
+  RawCyclic2342 → ℂ
+of sort `Type` in the application
+  cyclicX2342 A
+CyclicPhysicalRaw2342.lean:61:31: error: Application type mismatch: The argument
+  A
+has type
+  (i : Fin 25) → Fin (M ↑i) → G
+of sort `Type u_1` but is expected to have type
+  Fin 25
+of sort `Type` in the application
+  cyclicTilt2342 A
+CyclicPhysicalRaw2342.lean:62:13: error: declaration uses `sorry`
+CyclicPhysicalRaw2342.lean:62:26: error: declaration uses `sorry`
+CyclicPhysicalRaw2342.lean:65:16: error: Application type mismatch: The argument
+  A
+has type
+  (i : Fin 25) → Fin (M ↑i) → G
+of sort `Type u_1` but is expected to have type
+  RawCyclic2342 → ℂ
+of sort `Type` in the application
+  cyclicX2342 A
+CyclicPhysicalRaw2342.lean:72:27: error: Application type mismatch: The argument
+  A
+has type
+  (i : Fin 25) → Fin (M ↑i) → G
+of sort `Type u_1` but is expected to have type
+  Fin 25
+of sort `Type` in the application
+  cyclicTilt2342 A
+CyclicPhysicalRaw2342.lean:74:69: error: unsolved goals
+G : Type u_1
+A : (i : Fin 25) → Fin (M ↑i) → G
+center : Fin 25 → G → ℂ
+speed : (i : Fin 25) → Fin (M ↑i) → ℂ
+V : Fin 25 → G → Fin 25 → ℂ
+inst✝ : DecidableEq G
+t : RawCyclic2342 → ℂ
+i : Fin 25
+j : Fin (M ↑i)
+h : Fin 25
+⊢ (eval t) sorry =
+    (center i (A i j) + t eta2342 * speed i j) * rowDirection2320 (ownerNext2320 i) h +
+      t theta2342 * (t eta2342 * speed i j * V i (A i j) h)
+CyclicPhysicalRaw2342.lean:75:13: error: declaration uses `sorry`
+CyclicPhysicalRaw2342.lean:75:13: error: This simp argument is unused:
+  cyclicTilt2342
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slope2258, map_add, map_mul, eval_C, eval_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CyclicPhysicalRaw2342.lean:75:40: error: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cyclicTilt2342, slope2258, map_mul, eval_C, eval_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CyclicPhysicalRaw2342.lean:75:49: error: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cyclicTilt2342, slope2258, map_add, eval_C, eval_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CyclicPhysicalRaw2342.lean:75:58: error: This simp argument is unused:
+  eval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cyclicTilt2342, slope2258, map_add, map_mul, eval_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CyclicPhysicalRaw2342.lean:75:66: error: This simp argument is unused:
+  eval_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cyclicTilt2342, slope2258, map_add, map_mul, eval_C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.G29OneTarget.native_point_read2342' depends on axioms: [sorryAx]
+'RectangularH3.G29OneTarget.cyclic_x_native2342' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.cyclic_x_seed2342' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.cyclic_tilt_eval2342' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.771, "peakChildKiB": 3049760}

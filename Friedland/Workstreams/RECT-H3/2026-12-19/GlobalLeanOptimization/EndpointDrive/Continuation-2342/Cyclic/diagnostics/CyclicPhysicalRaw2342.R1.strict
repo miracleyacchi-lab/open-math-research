@@ -1,0 +1,21 @@
+CyclicPhysicalRaw2342.lean:62:58: error: unsolved goals
+G : Type u_1
+A : (i : Fin 25) → Fin (M ↑i) → G
+center : Fin 25 → G → ℂ
+speed : (i : Fin 25) → Fin (M ↑i) → ℂ
+V : Fin 25 → G → Fin 25 → ℂ
+t : RawCyclic2342 → ℂ
+i : Fin 25
+j : Fin (M ↑i)
+h : Fin 25
+⊢ rowDirection2320 i h +
+      t theta2342 * t eps2342 *
+        (eval t)
+          (cyclicTilt2342 A center speed V (nativePointRead2342 (nativeLabel i j)).fst
+            (nativePointRead2342 (nativeLabel i j)).snd h) =
+    rowDirection2320 i h + t theta2342 * t eps2342 * (eval t) (cyclicTilt2342 A center speed V i j h)
+'RectangularH3.G29OneTarget.native_point_read2342' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.cyclic_x_native2342' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.cyclic_x_seed2342' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.G29OneTarget.cyclic_tilt_eval2342' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.973, "peakChildKiB": 3049476}

@@ -1,0 +1,156 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:68:4: error: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:70:4: error: Type mismatch: After simplification, term
+  LinearIndependent.comp (Module.Basis.linearIndependent e) (⇑fill) (Function.Embedding.injective fill)
+ has type
+  @LinearIndependent I ℂ (J → ℂ) (⇑(Pi.basisFun ℂ J) ∘ ⇑fill) Complex.instSemiring Pi.addCommMonoid
+    (Pi.Function.module J ℂ ℂ)
+but is expected to have type
+  @LinearIndependent I ℂ (J → ℂ) (fun j => Pi.single (fill j) 1) Complex.instSemiring Pi.addCommMonoid
+    (Pi.Function.module J ℂ ℂ)
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:73:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Disjoint ?m.234 ?m.235
+in the target expression
+  ∀ (i : Unit), ∀ a ∉ {u}, Pi.single u 1 a = 0
+
+case h1
+J : Type u_1
+I : Type u_2
+W : Type u_3
+inst✝² : Fintype J
+inst✝¹ : Fintype I
+inst✝ : Fintype W
+u : J
+A : Set J
+hu : u ∈ A
+w : W → J → ℂ
+hw : LinearIndependent ℂ fun i a => w i ↑a
+fill : I ↪ J
+hf : ∀ (j : I), fill j ∉ A
+w' : W → J → ℂ := ⋯
+B : Set J := ⋯
+hwi : LinearIndependent ℂ w'
+e : Module.Basis J ℂ (J → ℂ) := ⋯
+hlu : LinearIndependent ℂ fun x => Pi.single u 1
+hlv : LinearIndependent ℂ fun j => Pi.single (fill j) 1
+⊢ ∀ (i : Unit), ∀ a ∉ {u}, Pi.single u 1 a = 0
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:77:53: error: Type mismatch
+  Set.mem_singleton u
+has type
+  u ∈ {u}
+but is expected to have type
+  u ∈ B
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:77:6: error: `simp` made no progress
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:79:19: error: Application type mismatch: The argument
+  h
+has type
+  i ⊆ B
+but is expected to have type
+  ¬?m.248
+in the application
+  @if_neg ?m.248 ?m.249 h
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:82:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Disjoint ?m.268 ?m.269
+in the target expression
+  ∀ (i : Unit ⊕ W), ∀ a ∉ A, Sum.elim (fun x => Pi.single u 1) w' i a = 0
+
+case h1
+J : Type u_1
+I : Type u_2
+W : Type u_3
+inst✝² : Fintype J
+inst✝¹ : Fintype I
+inst✝ : Fintype W
+u : J
+A : Set J
+hu : u ∈ A
+w : W → J → ℂ
+hw : LinearIndependent ℂ fun i a => w i ↑a
+fill : I ↪ J
+hf : ∀ (j : I), fill j ∉ A
+w' : W → J → ℂ := ⋯
+B : Set J := ⋯
+hwi : LinearIndependent ℂ w'
+e : Module.Basis J ℂ (J → ℂ) := ⋯
+hlu : LinearIndependent ℂ fun x => Pi.single u 1
+hlv : LinearIndependent ℂ fun j => Pi.single (fill j) 1
+hh : LinearIndependent ℂ (Sum.elim (fun x => Pi.single u 1) w')
+⊢ ∀ (i : Unit ⊕ W), ∀ a ∉ A, Sum.elim (fun x => Pi.single u 1) w' i a = 0
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:87:4: error: Tactic `cases` failed: major premise type is not an inductive type
+  I
+
+Explanation: the `cases` tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.
+
+case h2
+J : Type u_1
+I : Type u_2
+W : Type u_3
+inst✝² : Fintype J
+inst✝¹ : Fintype I
+inst✝ : Fintype W
+u : J
+A : Set J
+hu : u ∈ A
+w : W → J → ℂ
+hw : LinearIndependent ℂ fun i a => w i ↑a
+fill : I ↪ J
+hf : ∀ (j : I), fill j ∉ A
+w' : W → J → ℂ := fun i a => if a ∈ A ∧ a ≠ u then w i a else 0
+B : Set J := {j | j ∈ A ∧ j ≠ u}
+hwi : LinearIndependent ℂ w'
+e : Module.Basis J ℂ (J → ℂ) := Pi.basisFun ℂ J
+hlu : LinearIndependent ℂ fun x => Pi.single u 1
+hlv : LinearIndependent ℂ fun j => Pi.single (fill j) 1
+hh : LinearIndependent ℂ (Sum.elim (fun x => Pi.single u 1) w')
+i : I
+j : J
+hj : j ∉ Set.range ⇑fill
+⊢ Pi.single (fill i) 1 j = 0
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:91:43: error: Application type mismatch: The argument
+  i
+has type
+  Set J
+of sort `Type u_1` but is expected to have type
+  I
+of sort `Type u_2` in the application
+  fill i
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:91:51: error: Invalid `⟨...⟩` notation: The expected type `i ?m.283` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:90:2: error: unsolved goals
+J : Type u_1
+I : Type u_2
+W : Type u_3
+inst✝² : Fintype J
+inst✝¹ : Fintype I
+inst✝ : Fintype W
+u : J
+A : Set J
+hu : u ∈ A
+w : W → J → ℂ
+hw : LinearIndependent ℂ fun i a => w i ↑a
+fill : I ↪ J
+hf : ∀ (j : I), fill j ∉ A
+w' : W → J → ℂ := fun i a => if a ∈ A ∧ a ≠ u then w i a else 0
+B : Set J := {j | j ∈ A ∧ j ≠ u}
+hwi : LinearIndependent ℂ w'
+e : Module.Basis J ℂ (J → ℂ) := Pi.basisFun ℂ J
+hlu : LinearIndependent ℂ fun x => Pi.single u 1
+hlv : LinearIndependent ℂ fun j => Pi.single (fill j) 1
+hh : LinearIndependent ℂ (Sum.elim (fun x => Pi.single u 1) w')
+i : Set J
+j : i ⊆ A
+hj : i ⊆ Set.range ⇑fill
+⊢ i = ∅
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetPackageFill.lean:91:10: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fun he : j = fill i => hj ⟨i, he.symm⟩]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.G29OneTarget.reserve_and_fill_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

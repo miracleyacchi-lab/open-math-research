@@ -1,0 +1,25 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-2342/G29/Source/G29OneTargetZeroLocations.lean:14:4: error: Tactic `decide` failed for proposition
+  increasing ((List.map Prod.fst zeroNativeLocations2342).mergeSort fun x1 x2 => decide (x1 ≤ x2)) = true
+because its `Decidable` instance
+  instDecidableEqBool (increasing ((List.map Prod.fst zeroNativeLocations2342).mergeSort fun x1 x2 => decide (x1 ≤ x2)))
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match increasing ((List.map Prod.fst zeroNativeLocations2342).mergeSort fun x1 x2 => decide (x1 ≤ x2)), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+'RectangularH3.G29OneTarget.zeroNativeLocation_read2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.zeroReserveLocation_read2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.G29OneTarget.zeroFillerLocation_read2342' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
