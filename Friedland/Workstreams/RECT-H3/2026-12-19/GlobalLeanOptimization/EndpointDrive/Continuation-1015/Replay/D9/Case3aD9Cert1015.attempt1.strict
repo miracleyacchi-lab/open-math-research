@@ -1,0 +1,11 @@
+Case3aD9Cert1015.lean:17:44: error: failed to synthesize
+  Decidable (∀ (g : G) (i j : F), ((raw g).map ⇑(Int.castRingHom (ZMod 101)) * inverse g) i j = 1 i j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Case3aD9Cert1015.lean:23:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Nontrivial (ZMod 101)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'RectangularH3.Case3aD9.inverse_entry' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.Case3aD9.scaled_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.49, "peakChildKiB": 3101364}

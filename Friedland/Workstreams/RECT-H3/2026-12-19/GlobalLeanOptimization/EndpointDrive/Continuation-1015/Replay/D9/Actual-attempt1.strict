@@ -1,0 +1,44 @@
+Case3aD9Actual1015.lean:46:8: error: Type mismatch: After simplification, term
+  read_eq v_injective (hAnn t) j0
+ has type
+  @Eq ℂ (f t (AxisGraph.read p rep j0).1 (AxisGraph.read p rep j0).2)
+    (weight p v w j0 (Sum.inl (s t)) * f t (rep g) none)
+but is expected to have type
+  @Eq ℂ (f t (AxisGraph.read p rep j0).1 (AxisGraph.read p rep j0).2)
+    (weight p v w j0 ({ toFun := fun i => Sum.inl (s i), inj' := ⋯ } t) * f t (rep g) none)
+Case3aD9Actual1015.lean:61:20: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `l ?t` is a value of type
+  ℂ
+Case3aD9Actual1015.lean:64:19: error(lean.unknownIdentifier): Unknown identifier `scaled_injective`
+Case3aD9Actual1015.lean:83:70: error: Application type mismatch: The argument
+  hπ i
+has type
+  π (e i) = s' i
+but is expected to have type
+  s' i = π (e i)
+in the application
+  (Equiv.symm_apply_eq π).mpr (hπ i)
+Case3aD9Actual1015.lean:73:86: error: unsolved goals
+hI : ∀ (g : G), Function.Injective (scaled g).mulVec
+e : I ↪ Fin 460
+hcard : Fintype.card (Label p rep) = 460
+eR : Fin 460 ≃ Label p rep := Fintype.equivOfCardEq ⋯
+eA : Fin 13 ≃ Row A := Fintype.equivOfCardEq ⋯
+s' : I ↪ Fin 460 := { toFun := ⇑eR.symm ∘ ⇑(labelMarks s p rep), inj' := ⋯ }
+hh :
+  GaleDirect (⇑eR.symm ∘ ⇑(labelMarks s p rep)) coeff (fun p a => left Case3aD9.p rep v w (eR p) (eA a)) fun p b =>
+    right Case3aD9.p rep (eR p) ((Equiv.refl B) b)
+π : Equiv.Perm (Fin 460)
+hπ : ∀ (a : I), π (e a) = s' a
+h' : ⇑(Equiv.symm π) ∘ ⇑s' = ⇑e
+hπ' :
+  GaleDirect (⇑(Equiv.symm π) ∘ ⇑eR.symm ∘ ⇑(labelMarks s p rep)) coeff
+    (fun p a => left Case3aD9.p rep v w (eR (π p)) (eA ((Equiv.refl (Fin 13)) a))) fun p b =>
+    right Case3aD9.p rep (eR (π p)) ((Equiv.refl B) ((Equiv.refl (Fin 40)) b))
+⊢ ∃ x y, GaleDirect (⇑e) coeff x y
+'RectangularH3.Case3aD9.chart_gale' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.Case3aD9.marked_gale' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.Case3aD9.grid_13_40_391_of_scaled_1015' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.517, "peakChildKiB": 3067564}

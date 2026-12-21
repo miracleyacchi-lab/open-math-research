@@ -1,0 +1,6 @@
+Case3aD9Cert1015.lean:21:60: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+'RectangularH3.Case3aD9.inverse_entry' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.Case3aD9.scaled_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 31.619, "peakChildKiB": 3845548}
