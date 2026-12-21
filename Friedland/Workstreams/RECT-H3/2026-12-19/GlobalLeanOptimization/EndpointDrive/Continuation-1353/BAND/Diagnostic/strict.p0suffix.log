@@ -1,0 +1,34 @@
+BandPairPivotFirstRowSuffix1353.lean:25:4: error: Type mismatch: After simplification, term
+  j.isLt
+ has type
+  @LT.lt ℕ instLTNat (↑j) 119
+but is expected to have type
+  @LT.lt ℕ instLTNat (↑j) (min 135 169 - 16)
+BandPairPivotFirstRowSuffix1353.lean:34:49: error: Application type mismatch: The argument
+  hu
+has type
+  ↑j < (List.drop 16 U0.toList).length
+of sort `Prop` but is expected to have type
+  ?m.249
+of sort `Type ?u.155` in the application
+  getElem?_pos hu
+BandPairPivotFirstRowSuffix1353.lean:34:65: error: Application type mismatch: The argument
+  ha
+has type
+  ↑j < (List.drop 16 (List.take 135 pairPilotRow0.toList)).length
+of sort `Prop` but is expected to have type
+  ?m.249
+of sort `Type ?u.155` in the application
+  getElem?_pos ha
+BandPairPivotFirstRowSuffix1353.lean:34:24: error: Type mismatch: After simplification, term
+  h
+ has type
+  (List.drop 16 U0.toList)[↑j]?.getD 0 = (List.drop 16 (List.take 135 pairPilotRow0.toList))[↑j]?.getD 0
+but is expected to have type
+  (List.drop 16 U0.toList)[↑j] = (List.drop 16 (List.take 135 pairPilotRow0.toList))[↑j]
+'RectangularH3.LowDeficit.BAND.band_actual_pivot_PLU_first_row_cols16to134_1353' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+wall=2.981 cpu_user=2.022 cpu_sys=0.983 rss_kib=3105512 exit=1
+strict-exit=1

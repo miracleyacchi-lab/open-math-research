@@ -1,0 +1,39 @@
+D8GaleTwoSize1353.lean:43:12: error(lean.unknownIdentifier): Unknown identifier `Gale.gale_relabel`
+D8GaleTwoSize1353.lean:38:82: error: unsolved goals
+U : Type u_1
+J : Type u_2
+inst✝ : Fintype U
+M : J → U → ℂ
+a b : U ↪ Fin 437
+x : Fin 437 → Fin 13 → ℂ
+y : Fin 437 → Fin 38 → ℂ
+h : GaleDirect (⇑a) M x y
+π : Equiv.Perm (Fin 437)
+hπ : ∀ (a_1 : U), π (b a_1) = a a_1
+he : ⇑(Equiv.symm π) ∘ ⇑a = ⇑b
+⊢ ∃ x y, GaleDirect (⇑b) M x y
+D8GaleTwoSize1353.lean:81:4: error: unsolved goals
+case refine_1.inr
+h8 : ∃ s x y, GaleDirect (⇑s) coeff8 x y
+h2 : ∃ s x y, GaleDirect (⇑s) coeff2 x y
+hc : Fintype.card ((t : T) × O t) = 375
+hd : Fintype.card ((t : T) × D t) = 62
+eC : (t : T) × O t ≃ Fin 375 := Fintype.equivOfCardEq ⋯
+eR : Fin 375 ⊕ (t : T) × D t ≃ Fin 437 := Fintype.equivOfCardEq ⋯
+eF : (t : T) → I t → Fin 375 ⊕ (t : T) × D t :=
+  fun t u => Sum.elim (fun i => Sum.inr ⟨t, i⟩) (fun i => Sum.inl (eC ⟨t, i⟩)) u
+eLabel : (t : T) → I t ↪ Fin 437 := fun t => { toFun := ⇑eR ∘ eF t, inj' := ⋯ }
+ownerW : (t : T) × D t → Fin 375 → ℂ :=
+  fun l j =>
+    let t := eC.symm j;
+    if h : t.fst = l.fst then coeff l.fst l.snd (Sum.inr (h ▸ t.snd)) else 0
+hlocal : ∀ (t : T), ∃ x y, GaleDirect (⇑(eLabel t)) (coeff t) x y
+t : T
+j : D t
+i : O t
+⊢ coeff t j (Sum.inr (⋯ ▸ (eC.symm (eC ⟨t, i⟩)).snd)) = coeff t j (Sum.inr i)
+'RectangularH3.Case3aD8Gale.grid_13_38_375_of_two_gale_witnesses1353' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 4.219, "peakChildKiB": 3054800}

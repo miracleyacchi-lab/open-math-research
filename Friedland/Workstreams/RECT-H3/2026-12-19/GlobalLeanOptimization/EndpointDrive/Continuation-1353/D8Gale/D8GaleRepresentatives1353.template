@@ -1,0 +1,51 @@
+import D8GaleTwoSize1353
+import D8GaleFiniteInjective1353
+
+namespace RectangularH3.Case3aD8Gale
+open Gale
+set_option maxRecDepth 30000
+set_option maxHeartbeats 3000000
+local instance : Fact (Nat.Prime 1009) := ⟨by decide +kernel⟩
+
+private def rawX : Array (Array Nat) := @xx@
+private def rawY : Array (Array Nat) := @yy@
+def x (t : Fin 437) (i : Fin 13) : ℤ := ((rawX[t.val]!)[i.val]! : Nat)
+def y (t : Fin 437) (i : Fin 38) : ℤ := ((rawY[t.val]!)[i.val]! : Nat)
+
+private def slots8 : Array Nat := @labels8@
+private def slots2 : Array Nat := @labels2@
+private def s8 (j : I8) : Fin 437 := ⟨slots8[(finSumFinEquiv j).val]! % 437,Nat.mod_lt _ (by decide)⟩
+private def s2 (j : I2) : Fin 437 := ⟨slots2[(finSumFinEquiv j).val]! % 437,Nat.mod_lt _ (by decide)⟩
+def e8 : I8 ↪ Fin 437 := ⟨s8,by unfold Function.Injective; decide +kernel⟩
+def e2 : I2 ↪ Fin 437 := ⟨s2,by unfold Function.Injective; decide +kernel⟩
+
+private def R8 : Array (Array Nat) := @r8@
+private def R2 : Array (Array Nat) := @r2@
+def L8 (i : Fin 8) : I8 → ℤ :=
+  Sum.elim (fun j => if j=i then 1 else 0) (fun j => ((R8[i.val]!)[j.val]! : Nat))
+def L2 (i : Fin 2) : I2 → ℤ :=
+  Sum.elim (fun j => if j=i then 1 else 0) (fun j => ((R2[i.val]!)[j.val]! : Nat))
+
+private theorem L8_read (i : Fin 8) (j : I8) : (L8 i j : ℂ) = coeff8 i j := by
+  cases j with
+  | inl j => by_cases h : j=i <;> simp [L8,coeff8,h]
+  | inr j => rfl
+private theorem L2_read (i : Fin 2) (j : I2) : (L2 i j : ℂ) = coeff2 i j := by
+  cases j with
+  | inl j => by_cases h : j=i <;> simp [L2,coeff2,h]
+  | inr j => rfl
+
+/-- Exact target for the two representative finite certificates.  Each
+injectivity statement concerns the complete actual integral Gale test,
+not the numerical reduced matrix in isolation. -/
+theorem grid_13_38_375_of_two_mod_tests1353
+    (h8 : Function.Injective ((integralGaleTest e8 L8 x y).map
+      (Int.castRingHom (ZMod 1009))).mulVec)
+    (h2 : Function.Injective ((integralGaleTest e2 L2 x y).map
+      (Int.castRingHom (ZMod 1009))).mulVec) : GridSpan 13 38 375 437 := by
+  apply grid_13_38_375_of_two_gale_witnesses1353
+  · exact ⟨e8,_,_,by simpa only [L8_read] using actual_gale_of_mod_injective1353 e8 L8 x y h8⟩
+  · exact ⟨e2,_,_,by simpa only [L2_read] using actual_gale_of_mod_injective1353 e2 L2 x y h2⟩
+
+#print axioms grid_13_38_375_of_two_mod_tests1353
+end RectangularH3.Case3aD8Gale

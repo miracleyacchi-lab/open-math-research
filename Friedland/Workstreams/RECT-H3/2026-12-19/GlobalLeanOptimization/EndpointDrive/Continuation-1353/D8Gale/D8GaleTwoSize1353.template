@@ -1,0 +1,112 @@
+import GaleBlocks
+import OddSecondOverlap1000
+import Mathlib.Logic.Equiv.Fin.Basic
+
+namespace RectangularH3.Case3aD8Gale
+open Gale
+noncomputable section
+set_option maxRecDepth 30000
+set_option maxHeartbeats 3000000
+
+abbrev T := Fin 3 ⊕ Fin 19
+def d (t : T) : Nat := t.elim (fun _ => 8) (fun _ => 2)
+def o (t : T) : Nat := t.elim (fun _ => 49) (fun _ => 12)
+abbrev D (t : T) := Fin (d t)
+abbrev O (t : T) := Fin (o t)
+abbrev I (t : T) := D t ⊕ O t
+abbrev I8 := Fin 8 ⊕ Fin 49
+abbrev I2 := Fin 2 ⊕ Fin 12
+
+private def a8 : Array (Array Nat) := @a8@
+private def a2 : Array (Array Nat) := @a2@
+private def table (A : Array (Array Nat)) (i j : Nat) : ℂ := ((A[i]!)[j]! : Nat)
+
+def coeff8 (i : Fin 8) : I8 → ℂ :=
+  Sum.elim (fun j => if j=i then 1 else 0) (fun j => table a8 i.val j.val)
+def coeff2 (i : Fin 2) : I2 → ℂ :=
+  Sum.elim (fun j => if j=i then 1 else 0) (fun j => table a2 i.val j.val)
+
+def coeff : ∀ t : T, D t → I t → ℂ
+  | .inl _ => coeff8
+  | .inr _ => coeff2
+
+theorem coeff_donor (t : T) (i j : D t) : coeff t i (.inl j) = if j=i then 1 else 0 := by
+  cases t <;> rfl
+
+private theorem change_marks {U J : Type*} [Fintype U]
+    (M : J → U → ℂ) (a b : U ↪ Fin 437)
+    (h : ∃ x : Fin 437 → Fin 13 → ℂ, ∃ y : Fin 437 → Fin 38 → ℂ, GaleDirect a M x y) :
+    ∃ x : Fin 437 → Fin 13 → ℂ, ∃ y : Fin 437 → Fin 38 → ℂ, GaleDirect b M x y := by
+  classical
+  obtain ⟨x,y,h⟩ := h
+  obtain ⟨π,hπ⟩ := Equiv.Perm.exists_extending_pair b a b.injective a.injective
+  have he : π.symm ∘ a = b := by funext i; exact π.symm_apply_eq.mpr (hπ i).symm
+  have H := Gale.gale_relabel (Equiv.refl (Fin 13)) (Equiv.refl (Fin 38)) π h
+  change GaleDirect (π.symm ∘ a) M _ _ at H
+  rw [he] at H
+  exact ⟨_,_,H⟩
+
+theorem grid_13_38_375_of_two_gale_witnesses1353
+    (h8 : ∃ s : I8 ↪ Fin 437, ∃ x : Fin 437 → Fin 13 → ℂ,
+      ∃ y : Fin 437 → Fin 38 → ℂ, GaleDirect s coeff8 x y)
+    (h2 : ∃ s : I2 ↪ Fin 437, ∃ x : Fin 437 → Fin 13 → ℂ,
+      ∃ y : Fin 437 → Fin 38 → ℂ, GaleDirect s coeff2 x y) :
+    GridSpan 13 38 375 437 := by
+  classical
+  have hc : Fintype.card (Σ t : T, O t) = 375 := by decide +kernel
+  have hd : Fintype.card (Σ t : T, D t) = 62 := by decide +kernel
+  let eC : (Σ t : T, O t) ≃ Fin 375 :=
+    Fintype.equivOfCardEq (by simpa only [Fintype.card_fin] using hc)
+  let eR : Fin 375 ⊕ (Σ t : T, D t) ≃ Fin 437 :=
+    Fintype.equivOfCardEq (by rw [Fintype.card_sum, Fintype.card_fin, hd, Fintype.card_fin])
+  let eF (t : T) (u : I t) : Fin 375 ⊕ (Σ t : T, D t) :=
+    u.elim (fun i => .inr ⟨t,i⟩) (fun i => .inl (eC ⟨t,i⟩))
+  let eLabel (t : T) : I t ↪ Fin 437 :=
+    ⟨eR ∘ eF t, by
+      intro u v h
+      have hh := eR.injective h
+      cases u <;> cases v <;> simp_all [eF, eC.injective.eq_iff]⟩
+  let ownerW (l : Σ t : T, D t) (j : Fin 375) : ℂ :=
+    let t := eC.symm j
+    if h : t.1=l.1 then coeff l.1 l.2 (.inr (h ▸ t.2)) else 0
+  have hlocal (t : T) : ∃ x : Fin 437 → Fin 13 → ℂ,
+      ∃ y : Fin 437 → Fin 38 → ℂ, GaleDirect (eLabel t) (coeff t) x y := by
+    cases t with
+    | inl b => obtain ⟨s,h⟩ := h8; exact change_marks coeff8 s (eLabel (.inl b)) h
+    | inr b => obtain ⟨s,h⟩ := h2; exact change_marks coeff2 s (eLabel (.inr b)) h
+  refine Gale.grid_of_gale_blocks eR ownerW eLabel coeff hlocal ?_ ?_ ?_
+  · intro t j u
+    rcases u with i|i
+    · change ownerRelation eR ownerW ⟨t,j⟩ (eR (.inr ⟨t,i⟩)) = coeff t j (.inl i)
+      simp [ownerRelation,coeff_donor]
+    · change ownerRelation eR ownerW ⟨t,j⟩ (eR (.inl (eC ⟨t,i⟩))) = coeff t j (.inr i)
+      simp only [ownerRelation,Equiv.symm_apply_apply]
+      unfold ownerW
+      have h := congrArg (fun z : Σ t : T, O t =>
+        if hz : z.1=t then coeff t j (.inr (hz ▸ z.2)) else 0)
+        (eC.symm_apply_apply (⟨t,i⟩ : Σ t : T, O t))
+      exact h.trans (dif_pos rfl)
+  · intro t j p hp
+    obtain ⟨p,rfl⟩ := eR.surjective p
+    rcases p with p|⟨t',i⟩
+    · obtain ⟨⟨t',i⟩,rfl⟩ := eC.surjective p
+      have h : t' ≠ t := by
+        intro eq; subst t'
+        exact hp ⟨.inr i,rfl⟩
+      simp [ownerRelation,ownerW,h]
+    · have h : t' ≠ t := by
+        intro eq; subst t'
+        exact hp ⟨.inl i,rfl⟩
+      have h' : (⟨t',i⟩ : Σ t : T, D t) ≠ ⟨t,j⟩ :=
+        fun eq => h (congrArg Sigma.fst eq)
+      simp [ownerRelation,h']
+  · intro p
+    obtain ⟨p,rfl⟩ := eR.surjective p
+    rcases p with p|⟨t,j⟩
+    · obtain ⟨⟨t,j⟩,rfl⟩ := eC.surjective p
+      exact ⟨t,.inr j,rfl⟩
+    · exact ⟨t,.inl j,rfl⟩
+
+#print axioms grid_13_38_375_of_two_gale_witnesses1353
+end
+end RectangularH3.Case3aD8Gale

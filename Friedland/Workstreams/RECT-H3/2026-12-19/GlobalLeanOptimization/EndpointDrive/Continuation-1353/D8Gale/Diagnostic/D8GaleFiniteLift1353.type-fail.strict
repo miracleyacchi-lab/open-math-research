@@ -1,0 +1,73 @@
+D8GaleFiniteLift1353.lean:35:57: error(lean.unknownIdentifier): Unknown identifier `Nodal.X`
+D8GaleFiniteLift1353.lean:35:57: error(lean.unknownIdentifier): Unknown identifier `Nodal.X`
+D8GaleFiniteLift1353.lean:36:82: error(lean.unknownIdentifier): Unknown identifier `Nodal.X`
+D8GaleFiniteLift1353.lean:36:82: error(lean.unknownIdentifier): Unknown identifier `Nodal.X`
+D8GaleFiniteLift1353.lean:36:82: error(lean.unknownIdentifier): Unknown identifier `Nodal.X`
+D8GaleFiniteLift1353.lean:36:82: error(lean.unknownIdentifier): Unknown identifier `Nodal.X`
+D8GaleFiniteLift1353.lean:37:82: error(lean.unknownIdentifier): Unknown identifier `Nodal.X`
+D8GaleFiniteLift1353.lean:37:82: error(lean.unknownIdentifier): Unknown identifier `Nodal.X`
+D8GaleFiniteLift1353.lean:37:82: error(lean.unknownIdentifier): Unknown identifier `Nodal.X`
+D8GaleFiniteLift1353.lean:37:82: error(lean.unknownIdentifier): Unknown identifier `Nodal.X`
+D8GaleFiniteLift1353.lean:25:0: error: automatically included section variable(s) unused in theorem `RectangularH3.Gale.integralGaleTest_actual1353`:
+  [Fintype A]
+  [Fintype B]
+  [Fintype R]
+  [Fintype S]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] [Fintype R] [Fintype S] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+D8GaleFiniteLift1353.lean:50:4: error: Type mismatch: After simplification, term
+  congrArg transpose hH
+ has type
+  @Eq (Matrix (S × B × A) (S × B × A) (ZMod p)) (((integralGaleTest s L x y).map fun x => ↑x)ᵀ * Hᵀ) 1
+but is expected to have type
+  @Eq (Matrix (S × B × A) (S × B × A) (ZMod p)) ((Mᵀ.map fun x => ↑x) * Hᵀ) 1
+D8GaleFiniteLift1353.lean:54:4: error: Type mismatch: After simplification, term
+  congrArg transpose hK
+ has type
+  @Eq (Matrix (S × B × A) (S × B × A) ℂ) (Kᵀ * (Mᵀ.map fun x => ↑x)ᵀ) 1
+but is expected to have type
+  @Eq (Matrix (S × B × A) (S × B × A) ℂ) (Kᵀ * M.map fun x => ↑x) 1
+D8GaleFiniteLift1353.lean:55:2: error: Tactic `apply` failed: could not unify the conclusion of `(test_iff s (fun r t => ↑(L r t)) ?m.172).mp`
+  GaleDirect s (fun r t => ↑(L r t)) (fun p i => ?m.172 (p, Sum.inl i)) fun p j => ?m.172 (p, Sum.inr j)
+with the goal
+  GaleDirect s (fun r t => ↑(L r t)) (fun q i => ↑(x q i)) fun q j => ↑(y q j)
+
+Note: The full type of `(test_iff s (fun r t => ↑(L r t)) ?m.172).mp` is
+  Function.Injective ((test s fun r t => ↑(L r t)).map ⇑(eval ?m.172)).mulVec →
+    GaleDirect s (fun r t => ↑(L r t)) (fun p i => ?m.172 (p, Sum.inl i)) fun p j => ?m.172 (p, Sum.inr j)
+
+A : Type u_1
+B : Type u_2
+R : Type u_3
+S : Type u_4
+J : Type u_5
+inst✝⁸ : Fintype A
+inst✝⁷ : Fintype B
+inst✝⁶ : Fintype R
+inst✝⁵ : Fintype S
+inst✝⁴ : Fintype J
+inst✝³ : DecidableEq A
+inst✝² : DecidableEq B
+inst✝¹ : DecidableEq S
+p : ℕ
+inst✝ : Nontrivial (ZMod p)
+s : S → R
+L : J → S → ℤ
+x : R → A → ℤ
+y : R → B → ℤ
+H : Matrix (S × B × A) (GaleRow A B R S J) (ZMod p)
+hH : H * (integralGaleTest s L x y).map ⇑(Int.castRingHom (ZMod p)) = 1
+M : Matrix (GaleRow A B R S J) (S × B × A) ℤ := integralGaleTest s L x y
+hm : Mᵀ.map ⇑(Int.castRingHom (ZMod p)) * Hᵀ = 1
+K : Matrix (GaleRow A B R S J) (S × B × A) ℂ
+hK : Mᵀ.map ⇑(Int.castRingHom ℂ) * K = 1
+hl : Kᵀ * M.map ⇑(Int.castRingHom ℂ) = 1
+⊢ GaleDirect s (fun r t => ↑(L r t)) (fun q i => ↑(x q i)) fun q j => ↑(y q j)
+'RectangularH3.Gale.actual_gale_of_mod_left_inverse1353' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.129, "peakChildKiB": 2344548}

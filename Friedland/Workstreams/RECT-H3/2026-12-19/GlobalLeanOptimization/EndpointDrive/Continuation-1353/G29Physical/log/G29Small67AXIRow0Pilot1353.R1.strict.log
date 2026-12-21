@@ -1,0 +1,11 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-1353/G29Physical/src/G29Small67AXIRow0Pilot1353.lean:29:58: error(lean.unknownIdentifier): Unknown constant `Nat.castRingHom_apply`
+/workspace/scratch/2ad3bf610b58/h3-publish-1353/G29Physical/src/G29Small67AXIRow0Pilot1353.lean:28:2: error: Type mismatch: After simplification, term
+  hz
+ has type
+  ∑ x, ↑(exactScaledNat 0 x) * ↑(readTileEntry1353 t ↑x) = (if t = 0 then 1 else 0) + 1009 * ↑(readTileCarry1353 t)
+but is expected to have type
+  ∑ j, ↑(exactScaledNat 0 j) * ↑(readTileEntry1353 t ↑j) = if t = 0 then 1 else 0
+'RectangularH3.External.G29.Small67.Bank0.exactScaled_times_tile_row01353' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

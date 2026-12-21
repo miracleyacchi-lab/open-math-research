@@ -1,0 +1,74 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1353/HigherRawRetainedChartWitness1353.lean:57:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F ?i (?x ∘ Sum.inl) (e ?r) + F ?j (?x ∘ Sum.inr) (e ?r)
+in the target expression
+  ∑ a₁,
+        (eval z₀) (Sum.elim (higherHorizontalPair1353 i j r) (higherHorizontalBlock1353 k r) (Sum.inl a₁)) *
+          x (Sum.inl a₁) +
+      ∑ a₂,
+        (eval z₀) (Sum.elim (higherHorizontalPair1353 i j r) (higherHorizontalBlock1353 k r) (Sum.inr a₂)) *
+          x (Sum.inr a₂) =
+    F i (x ∘ Sum.inl ∘ Sum.inl) (e r) + F j (x ∘ Sum.inl ∘ Sum.inr) (e r) + F k (x ∘ Sum.inr) (e r)
+
+H I J D : Type
+inst✝¹ : Fintype H
+inst✝ : Fintype J
+E : ℕ
+i₁ i₂ i₃ : H
+h12 : i₁ ≠ i₂
+h13 : i₃ ≠ i₁
+h23 : i₃ ≠ i₂
+e : Fin E ≃ J ⊕ J ⊕ D
+d : D ↪ J
+M : H → J ⊕ J ⊕ D → J → ℂ :=
+  fun i r j =>
+    match r with
+    | Sum.inl k => if i = i₂ then 0 else if j = k then 1 else 0
+    | Sum.inr (Sum.inl k) => if i = i₁ then 0 else if j = k then 1 else 0
+    | Sum.inr (Sum.inr k) => if i = i₁ ∨ i = i₂ then 0 else if j = d k then 1 else 0
+z₀ : HigherCellAtom H I J E → ℂ :=
+  fun x =>
+    match x with
+    | (q, r) =>
+      match q with
+      | Sum.inl (i, j) => M i (e r) j
+      | Sum.inr val => 0
+F : H → (J → ℂ) → J ⊕ J ⊕ D → ℂ :=
+  fun i x =>
+    Sum.elim (fun k => if i = i₂ then 0 else x k)
+      (Sum.elim (fun k => if i = i₁ then 0 else x k) fun k => if i = i₁ ∨ i = i₂ then 0 else x (d k))
+hr : ∀ (i : H) (x : J → ℂ) (r : Fin E), ((higherHorizontalBlock1353 i).map ⇑(eval z₀) *ᵥ x) r = F i x (e r)
+hpair :
+  ∀ (i j : H) (x : J ⊕ J → ℂ) (r : Fin E),
+    ((higherHorizontalPair1353 i j).map ⇑(eval z₀) *ᵥ x) r = F i (x ∘ Sum.inl) (e r) + F j (x ∘ Sum.inr) (e r)
+i j k : H
+x : (J ⊕ J) ⊕ J → ℂ
+r : Fin E
+⊢ ∑ a₁,
+        (eval z₀) (Sum.elim (higherHorizontalPair1353 i j r) (higherHorizontalBlock1353 k r) (Sum.inl a₁)) *
+          x (Sum.inl a₁) +
+      ∑ a₂,
+        (eval z₀) (Sum.elim (higherHorizontalPair1353 i j r) (higherHorizontalBlock1353 k r) (Sum.inr a₂)) *
+          x (Sum.inr a₂) =
+    F i (x ∘ Sum.inl ∘ Sum.inl) (e r) + F j (x ∘ Sum.inl ∘ Sum.inr) (e r) + F k (x ∘ Sum.inr) (e r)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    higherHorizontalPair1353 i j r
+/workspace/scratch/2ad3bf610b58/h3-higher-1353/HigherRawRetainedChartWitness1353.lean:64:6: error: Type mismatch: After simplification, term
+  hv
+ has type
+  (u (Sum.inl j) + if True then 0 else u (Sum.inr j)) = v (Sum.inl j) + if True then 0 else v (Sum.inr j)
+but is expected to have type
+  u (Sum.inl j) = v (Sum.inl j)
+/workspace/scratch/2ad3bf610b58/h3-higher-1353/HigherRawRetainedChartWitness1353.lean:67:6: error: Type mismatch: After simplification, term
+  hv
+ has type
+  (if True then 0 else u (Sum.inl j)) + u (Sum.inr j) = (if True then 0 else v (Sum.inl j)) + v (Sum.inr j)
+but is expected to have type
+  u (Sum.inr j) = v (Sum.inr j)
+'RectangularH3.LowDeficit.higher_raw_retained_chart_witness1353' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.876, "peakChildKiB": 2417300}

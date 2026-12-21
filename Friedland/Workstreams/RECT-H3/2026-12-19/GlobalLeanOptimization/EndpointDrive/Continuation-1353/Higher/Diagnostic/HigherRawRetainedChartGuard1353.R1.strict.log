@@ -1,0 +1,13 @@
+/workspace/scratch/2ad3bf610b58/h3-higher-1353/HigherRawRetainedChartGuard1353.lean:33:55: error: Application type mismatch: The argument
+  h
+has type
+  Function.Injective.{u_3 + 1, u_2 + 1} (A.map ⇑(eval z₀)).mulVec
+but is expected to have type
+  Function.Injective.{1, 1} (mulVec ?m.53)
+in the application
+  exists_pivot_rows ?m.53 h
+'RectangularH3.LowDeficit.higher_raw_retained_chart_guard1353' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.093, "peakChildKiB": 2406232}

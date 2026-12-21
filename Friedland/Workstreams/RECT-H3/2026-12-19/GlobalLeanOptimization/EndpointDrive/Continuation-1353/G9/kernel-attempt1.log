@@ -1,0 +1,9 @@
+ThirdG7CenterKernel1353.lean:25:0: error: automatically included section variable(s) unused in theorem `RectangularH3.ThirdG9.centre_pivot_rows_split`:
+  [Fintype I]
+  [DecidableEq P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'RectangularH3.ThirdG9.centreKernelChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.5, "peakChildKiB": 2391728}

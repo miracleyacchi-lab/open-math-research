@@ -1,0 +1,47 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-1353/G29Physical/src/G29Small67Tail0.lean:22:55: error: This simp argument is unused:
+  ZMod.natCast_zmod_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [exactScaled, exactScaledNat, Matrix.mul_diagonal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/2ad3bf610b58/h3-publish-1353/G29Physical/src/G29Small67Tail0.lean:30:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero remain
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/2ad3bf610b58/h3-publish-1353/G29Physical/src/G29Small67Tail0.lean:32:8: error: declaration uses `sorry`
+/workspace/scratch/2ad3bf610b58/h3-publish-1353/G29Physical/src/G29Small67Tail0.lean:89:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  exactScaledNat i j
+in the target expression
+  ((fun e => e.2 * f e.1) ∘ fun j => (↑j, exactScaledNat i j)) j = 0
+
+f : ℕ → ℕ
+i : Fin remain
+hLen : (sortedNZ i).length ≤ 16
+hd : (sortedNZ i).Nodup
+j : Fin remain
+a✝ : j ∈ Finset.univ
+h : j ∉ (sortedNZ i).toFinset
+hZ : exactScaledNat i j = 0
+⊢ ((fun e => e.2 * f e.1) ∘ fun j => (↑j, exactScaledNat i j)) j = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    exactScaledNat i
+/workspace/scratch/2ad3bf610b58/h3-publish-1353/G29Physical/src/G29Small67Tail0.lean:76:29: error: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.External.G29.Small67.Bank0.tailCols_covers' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.External.G29.Small67.Bank0.exactScaledNat_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.External.G29.Small67.Bank0.tail_det_of_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]

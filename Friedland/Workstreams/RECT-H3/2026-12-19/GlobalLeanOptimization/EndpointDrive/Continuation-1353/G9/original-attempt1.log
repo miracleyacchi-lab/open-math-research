@@ -1,0 +1,28 @@
+ThirdG7OriginalCenter1353.lean:15:0: error: cannot omit referenced section variable `inst✝¹`
+ThirdG7OriginalCenter1353.lean:37:36: error: unsolved goals
+K : Type u_1
+inst✝⁴ : Field K
+I : Type u_2
+J : Type u_3
+P : Type u_4
+inst✝³ : Fintype I
+inst✝² : Fintype J
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+M : Matrix I J K
+r : P → I
+c : P → J
+hc : Function.Injective c
+hr : M.rank = Fintype.card P
+hd : (M.submatrix r c).det ≠ 0
+e : P ⊕ { j // j ∉ Set.range c } ≃ J := centrePivotPartition c hc
+N : Matrix I (P ⊕ { j // j ∉ Set.range c }) K := M.submatrix id ⇑e
+hn : N.rank = Fintype.card P
+hN : N.submatrix r Sum.inl = M.submatrix r c
+hnd : (N.submatrix r Sum.inl).det ≠ 0
+y : { y // M *ᵥ y = 0 }
+he : (↑y ∘ ⇑e) ∘ ⇑e.symm = ↑y
+⊢ 0 ∘ id = 0
+'RectangularH3.ThirdG9.actualOriginalCentreChart' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.original_centre_free_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 3.063, "peakChildKiB": 2393280}

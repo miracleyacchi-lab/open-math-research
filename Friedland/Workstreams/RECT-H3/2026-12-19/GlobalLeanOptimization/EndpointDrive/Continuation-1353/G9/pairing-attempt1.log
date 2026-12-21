@@ -1,0 +1,46 @@
+ThirdG7CentrePairing1353.lean:17:59: error: unsolved goals
+K : Type u_1
+X : Type u_2
+Y : Type u_3
+P : Type u_4
+Q : Type u_5
+inst✝⁶ : Field K
+inst✝⁵ : AddCommGroup X
+inst✝⁴ : Module K X
+inst✝³ : AddCommGroup Y
+inst✝² : Module K Y
+inst✝¹ : Fintype P
+inst✝ : Fintype Q
+F : X →ₗ[K] Y →ₗ[K] K
+U : P → X
+V : Q → Y
+x : X
+y : Y
+u : P → K
+v : Q → K
+hxy : ∀ (j : Q), (F x) (V j) = 0
+hyx : ∀ (i : P), (F (U i)) y = 0
+hprev : ∀ (i : P) (j : Q), (F (U i)) (V j) = 0
+hx : (F x) (∑ j, v j • V j) = 0
+hu : ∀ (i : P), (F (U i)) (y + ∑ j, v j • V j) = 0
+hh : (F (∑ i, u i • U i)) (y + ∑ j, v j • V j) = 0
+⊢ (F x) y + (F (∑ i, u i • U i)) y + (0 + (F (∑ i, u i • U i)) (∑ j, v j • V j)) = (F x) y
+ThirdG7CentrePairing1353.lean:24:43: error: This simp argument is unused:
+  hh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, LinearMap.add_apply, hx, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ThirdG7CentrePairing1353.lean:24:51: error: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, LinearMap.add_apply, hh, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.ThirdG9.actual_centre_pairing_transport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.557, "peakChildKiB": 1749868}

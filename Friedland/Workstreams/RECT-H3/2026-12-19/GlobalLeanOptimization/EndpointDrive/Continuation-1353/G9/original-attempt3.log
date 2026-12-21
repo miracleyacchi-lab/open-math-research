@@ -1,0 +1,20 @@
+ThirdG7OriginalCenter1353.lean:15:48: error: unsolved goals
+J : Type u_3
+P : Type u_4
+inst✝² : Fintype J
+inst✝¹ : Fintype P
+inst✝ : DecidableEq P
+c : P → J
+hc : Function.Injective c
+p : P
+⊢ (Equiv.Set.sumCompl (Set.range c)) (Sum.inl ⟨c p, ⋯⟩) = c p
+ThirdG7OriginalCenter1353.lean:17:30: error: This simp argument is unused:
+  Equiv.Set.sumCompl_apply_inl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [centrePivotPartition]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.ThirdG9.actualOriginalCentreChart' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.original_centre_free_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 2.912, "peakChildKiB": 2392940}
