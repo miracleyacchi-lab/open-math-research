@@ -1,0 +1,14 @@
+ThirdG9G2RightRadical1139.lean:57:40: error: Application type mismatch: The argument
+  g2_right_radical_constraints_surj F x₂ g hg
+has type
+  Function.Surjective ⇑(g2RightRadicalConstraints F x₂)
+but is expected to have type
+  Function.Surjective ⇑?m.119
+in the application
+  LinearMap.quotKerEquivOfSurjective ?m.119 ⋯
+'RectangularH3.ThirdG9.g2_right_radical_constraints_kernel_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.ThirdG9.g2_right_radical_constraints_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.g2_right_radical_exact_codim' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 5.901, "peakChildKiB": 2186744}

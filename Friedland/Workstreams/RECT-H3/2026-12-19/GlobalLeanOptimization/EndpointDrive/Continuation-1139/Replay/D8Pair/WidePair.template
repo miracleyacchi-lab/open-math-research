@@ -1,0 +1,108 @@
+import BandD8FastMark1139
+import BandWidePairWords1139
+
+namespace RectangularH3.LowDeficit.BAND.D8WidePair1139
+open Matrix RectangularH3.Packet.G29Packed
+open scoped BigOperators Matrix
+local instance : Fact (Nat.Prime 1009) := ⟨by norm_num⟩
+private abbrev D8 := case3aD8Input1104
+private abbrev b : Nat := 2^32
+
+/-- Copy of the independently reconstructed literal pair kernel. Each of
+the 494 words encodes 57 residues using a carry-free radix. -/
+private def words : Array Nat := #[
+  {{WORDS}}
+]
+
+private theorem words_size : words.size = 494 := by decide +kernel
+
+private def word (i : Fin 494) : Nat :=
+  words[i.val]'(by rw [words_size]; exact i.isLt)
+
+private abbrev digit (k : Fin 494) (j : Fin 57) : Nat := word k / b^j.val % b
+
+private theorem words_mask :
+    words.all (fun w => decide (w &&& bandWideMask1139 57 = w)) = true := by
+  decide +kernel
+
+private theorem word_mask (k : Fin 494) : word k &&& bandWideMask1139 57 = word k := by
+  have h := (Array.all_eq_true.mp words_mask) k.val
+    (by rw [words_size]; exact k.isLt)
+  exact of_decide_eq_true h
+
+private theorem digit_lt (k : Fin 494) (j : Fin 57) : digit k j < 1024 :=
+  (band_read_wide_mask1139 (word_mask k)).2 j
+
+private theorem word_pack (k : Fin 494) :
+    pack b (List.ofFn (digit k)) = word k :=
+  (band_read_wide_mask1139 (word_mask k)).1
+
+private abbrev flat : (Fin 13 × Fin 38) ≃ Fin 494 := finProdFinEquiv
+
+def pairBasis : Matrix (Fin 13 × Fin 38) (Fin 57) (ZMod 1009) :=
+  fun k j => (digit (flat k) j : ZMod 1009)
+
+def pairBasisWord (q : Fin 13 × Fin 38) : Nat := word (flat q)
+
+def pairBasisDigit (q : Fin 13 × Fin 38) (k : Fin 57) : Nat := digit (flat q) k
+
+theorem pairBasis_entry (q : Fin 13 × Fin 38) (k : Fin 57) :
+    pairBasis q k = (pairBasisDigit q k : ZMod 1009) := rfl
+
+theorem pairBasisDigit_lt (q : Fin 13 × Fin 38) (k : Fin 57) :
+    pairBasisDigit q k < 1024 := digit_lt (flat q) k
+
+theorem pairBasisWord_pack (q : Fin 13 × Fin 38) :
+    pack (2^32) (List.ofFn (pairBasisDigit q)) = pairBasisWord q := word_pack (flat q)
+
+private def coordsX0 (i : Fin 13) : Nat :=
+  (#[{{X}}] : Array Nat)[i.val]'(by exact i.isLt)
+private def coordsY0 (i : Fin 38) : Nat :=
+  (#[{{Y}}] : Array Nat)[i.val]'(by exact i.isLt)
+
+private theorem coordsX0_eq : ∀ i, D8.coordX 0 i = (coordsX0 i : ZMod 1009) := by
+  decide +kernel
+private theorem coordsY0_eq : ∀ i, D8.coordY 0 i = (coordsY0 i : ZMod 1009) := by
+  decide +kernel
+
+private def l (k : Fin 494) : Nat :=
+  let q := flat.symm k
+  coordsX0 q.1 * coordsY0 q.2 % 1009
+
+private def qs (j : Fin 57) : Nat :=
+  (#[{{Q}}] : Array Nat)[j.val]'(by exact j.isLt)
+
+private theorem fit : ∀ j, (0 : Nat) + 1009 * qs j < 2^32 := by decide +kernel
+
+/-- Only one 494-term dot product in Nat. Radix recovery and the bounds
+are shared proofs, not 57 expansions of the same archived row. -/
+private theorem row0_check :
+    (List.ofFn (fun k : Fin 494 => l k * word k)).sum =
+      pack b (List.ofFn (fun _ : Fin 57 => 0)) + 1009 * pack b (List.ofFn qs) := by
+  decide +kernel
+
+/-- Exact actual pair row 0. Remaining pivot and annihilation rows are
+not inferred from this boundary estimate. -/
+theorem pairBasis_actual_AN_row0 (j : Fin 57) :
+    ((pairMatrix D8.coordX D8.coordY) * pairBasis) 0 j = 0 := by
+  have hRaw (k : Fin 57) : (∑ i : Fin 494, l i * digit i k) < b := by
+    calc
+      _ ≤ ∑ _i : Fin 494, 1009*1024 := by
+        exact Finset.sum_le_sum fun i _ =>
+          Nat.mul_le_mul (Nat.le_of_lt (Nat.mod_lt _ (by decide))) (Nat.le_of_lt (digit_lt i k))
+      _ = 494*(1009*1024) := by simp
+      _ < b := by decide
+  have hp : (∑ i : Fin 494, l i * pack b (List.ofFn (digit i))) =
+      pack b (List.ofFn (fun _ : Fin 57 => 0)) + 1009 * pack b (List.ofFn qs) := by
+    simp only [word_pack]
+    simpa only [List.sum_ofFn] using row0_check
+  have hh := zmod_product_row_of_exact_pack (B:=b) (p:=1009) (by decide)
+    l digit (fun _ : Fin 57 => 0) qs hRaw (fun _ => by decide) fit hp j
+  rw [Matrix.mul_apply, ← flat.symm.sum_comp]
+  simp only [pairMatrix, coordsX0_eq, coordsY0_eq, pairBasis, Equiv.apply_symm_apply]
+  simpa only [l, ZMod.natCast_mod, Nat.cast_mul, Nat.cast_zero] using hh
+
+#print axioms pairBasisWord_pack
+#print axioms pairBasisDigit_lt
+#print axioms pairBasis_actual_AN_row0
+end RectangularH3.LowDeficit.BAND.D8WidePair1139

@@ -1,0 +1,56 @@
+import BandD8WidePairCore1139
+
+namespace RectangularH3.LowDeficit.BAND.D8WidePair1139
+open Matrix RectangularH3.Packet.G29Packed
+open scoped BigOperators Matrix
+local instance : Fact (Nat.Prime 1009) := ⟨by norm_num⟩
+private abbrev D8 := case3aD8Input1104
+private abbrev b : Nat := 2^32
+private def row0Y (j : Fin 4) : Nat :=
+  (#[{{Y}}] : Array Nat)[j.val]'(by exact j.isLt)
+
+private theorem row0Y_eq : ∀ j, D8.coordY 0 (Fin.castLE (by decide : 4≤38) j) = (row0Y j : ZMod 1009) := by
+  decide +kernel
+private theorem yl : ∀ j, row0Y j < 1009 := by decide +kernel
+
+def pairBasis_row0_first4_remainder (j : Fin 57) : Nat :=
+  (#[{{R}}] : Array Nat)[j.val]'(by exact j.isLt)
+private abbrev r := pairBasis_row0_first4_remainder
+private def q (j : Fin 57) : Nat :=
+  (#[{{Q}}] : Array Nat)[j.val]'(by exact j.isLt)
+private theorem rlt : ∀ j, r j < 1009 := by decide +kernel
+private theorem fit : ∀ j, r j + 1009 * q j < b := by decide +kernel
+
+private theorem packedCheck : (List.ofFn (fun j : Fin 4 => row0Y j * pairBasisWord (0,Fin.castLE (by decide : 4≤38) j))).sum =
+    pack b (List.ofFn r) + 1009 * pack b (List.ofFn q) := by
+  decide +kernel
+
+private theorem maskCheck : ∀ j : Fin 4,
+    pairBasisWord (0,Fin.castLE (by decide : 4≤38) j) &&& bandWideMask1139 57 = pairBasisWord (0,Fin.castLE (by decide : 4≤38) j) := by
+  decide +kernel
+
+/-- The first four physical columns of pair row 0, in all 57 outputs.
+This is a component of AN, not the full physical AN certificate. -/
+theorem pairBasis_row0_first4_physical_block1139 (k : Fin 57) :
+    (∑ j : Fin 4, pairMatrix D8.coordX D8.coordY 0 (0,Fin.castLE (by decide : 4≤38) j) * pairBasis (0,Fin.castLE (by decide : 4≤38) j) k) =
+      (r k : ZMod 1009) := by
+  let u (j : Fin 4) := pairBasisDigit (0,Fin.castLE (by decide : 4≤38) j)
+  have hRaw (k' : Fin 57) : (∑ i : Fin 4, row0Y i * u i k') < b := by
+    calc
+      _ ≤ ∑ _i : Fin 4, 1009*1024 := by
+        exact Finset.sum_le_sum fun i _ =>
+          Nat.mul_le_mul (Nat.le_of_lt (yl i))
+            (Nat.le_of_lt ((pairBasisWord_checked (0,Fin.castLE (by decide : 4≤38) i) (maskCheck i)).2 k'))
+      _ = 4*(1009*1024) := by simp
+      _ < b := by decide
+  have hpack : (∑ i : Fin 4, row0Y i * pack b (List.ofFn (u i))) =
+      pack b (List.ofFn r) + 1009 * pack b (List.ofFn q) := by
+    simp only [u, fun i : Fin 4 => (pairBasisWord_checked (0,Fin.castLE (by decide : 4≤38) i) (maskCheck i)).1]
+    simpa only [List.sum_ofFn] using packedCheck
+  have h := zmod_product_row_of_exact_pack (B:=b) (p:=1009) (by decide)
+    row0Y u r q hRaw rlt fit hpack k
+  have hx : D8.coordX 0 0 = 1 := rfl
+  simpa only [pairMatrix,hx,one_mul,row0Y_eq,pairBasis_entry,u] using h
+
+#print axioms pairBasis_row0_first4_physical_block1139
+end RectangularH3.LowDeficit.BAND.D8WidePair1139

@@ -1,0 +1,68 @@
+import BandD8TerminalNumeric1116
+
+namespace RectangularH3.LowDeficit.BAND.D8Terminal
+open Matrix
+open scoped BigOperators Matrix
+
+abbrev U := Fin 57
+abbrev E := Fin 8
+abbrev O := Fin 3
+def wOld : F := @WOLD@
+def wNew : F := @WNEW@
+private def aData : Array (Array ℕ) := @C@
+private def vData : Array (Array ℕ) := @V@
+private def oldData : Array (Array ℕ) := @OLD@
+private def newData : Array (Array ℕ) := @NEW@
+private def carryData : Array (Array ℕ) := @TAIL@
+private def mData : Array (Array ℕ) := @MINOR@
+private def atInt (m : Array (Array ℕ)) (i j : ℕ) : ℤ := ((m[i]!)[j]! : ℕ)
+private def aInt (i : J) (j : U) := atInt aData i.val j.val
+private def vInt (i : U) (j : J) := atInt vData i.val j.val
+private def oldInt (i : U) (j : E) := atInt oldData i.val j.val
+private def newInt (i : U) (j : E) := atInt newData i.val j.val
+private def carryInt (i : E) (j : O) := atInt carryData i.val j.val
+private def mInt (i j : J) := atInt mData i.val j.val
+def selectedArm : Matrix J U F := fun i j => (aInt i j : F)
+def V : Matrix U J F := fun i j => (vInt i j : F)
+def fresh373 : Matrix U E F := fun i j => (oldInt i j : F)
+def fresh374 : Matrix U E F := fun i j => (newInt i j : F)
+def tail60 : Matrix E O F := fun i j => (carryInt i j : F)
+
+private def exactWide (k : U) (j : J) : ℤ :=
+  if h : j.val<3 then @WOLD@ * (∑ z : E, oldInt k z * carryInt z ⟨j.val,h⟩)
+  else @WNEW@ * newInt k ⟨j.val-3,by have := j.isLt; omega⟩
+private def productInt (i j : J) : ℤ := ∑ z : U, aInt i z * vInt z j
+
+set_option maxRecDepth 60000
+set_option maxHeartbeats 5000000
+private theorem wide_mod : ∀ k j, exactWide k j % 1009 = vInt k j := by decide +kernel
+private theorem product_mod : ∀ i j, productInt i j % 1009 = mInt i j := by decide +kernel
+
+/-- Terminal assembly includes only fresh373, fresh374 and rows 44–51 of B60. -/
+theorem V_read (k : U) (j : J) :
+    V k j = if h : j.val<3 then wOld * (fresh373 * tail60) k ⟨j.val,h⟩
+      else wNew * fresh374 k ⟨j.val-3,by have := j.isLt; omega⟩ := by
+  have hEq : V k j = (exactWide k j : F) := by
+    rw [← ZMod.intCast_mod (exactWide k j) 1009]
+    change (vInt k j : F) = (((exactWide k j)%1009 : ℤ) : F)
+    rw [wide_mod]
+  rw [hEq]
+  by_cases h : j.val<3
+  · simp [exactWide, h, wOld, fresh373, tail60, Matrix.mul_apply]
+  · simp [exactWide, h, wNew, fresh374]
+
+/-- Checked equality of the compact factors with the already accepted
+terminal minor. This does not identify selectedArm with the physical N. -/
+theorem factor_minor : selectedArm * V = minor := by
+  apply Matrix.ext
+  intro i j
+  calc
+    _ = (productInt i j : F) := by simp [Matrix.mul_apply, productInt, selectedArm, V]
+    _ = minor i j := by
+      rw [← ZMod.intCast_mod (productInt i j) 1009]
+      change (((productInt i j)%1009 : ℤ) : F) = (mInt i j : F)
+      rw [product_mod]
+
+#print axioms V_read
+#print axioms factor_minor
+end RectangularH3.LowDeficit.BAND.D8Terminal

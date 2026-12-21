@@ -1,0 +1,32 @@
+BandWidePairWords1139.lean:12:9: error: unsolved goals
+case zero
+B z : ℕ
+⊢ 0 = z % 1
+BandWidePairWords1139.lean:56:4: error: Tactic `apply` failed: could not unify the conclusion of `@Nat.lt_pow_two_of_testBit`
+  ?x < 2 ^ ?n
+with the goal
+  z / base ^ ↑j % base < 1024
+
+Note: The full type of `@Nat.lt_pow_two_of_testBit` is
+  ∀ {n : ℕ} (x : ℕ), (∀ i ≥ n, x.testBit i = false) → x < 2 ^ n
+
+case refine_2
+n z : ℕ
+h : z &&& bandWideMask1139 n = z
+hb : bandWideMask1139 n < base ^ n
+hz : z ≤ bandWideMask1139 n
+j : Fin n
+⊢ z / base ^ ↑j % base < 1024
+'RectangularH3.LowDeficit.BAND.band_pack_div_digits1139' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.LowDeficit.BAND.band_read_wide_mask1139' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+real	0m1.935s
+user	0m1.502s
+sys	0m0.423s
+strict-exit=1

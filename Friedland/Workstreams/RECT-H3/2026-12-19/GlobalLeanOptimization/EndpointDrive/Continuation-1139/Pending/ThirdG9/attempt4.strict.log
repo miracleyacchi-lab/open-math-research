@@ -1,0 +1,36 @@
+ThirdG9G2RightRadical1139.lean:55:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Free K V
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG9G2RightRadical1139.lean:55:13: error: unsolved goals
+K : Type u_1
+inst✝⁵ : Field K
+P : Type u_4
+V : Type u_5
+inst✝⁴ : AddCommGroup P
+inst✝³ : Module K P
+inst✝² : AddCommGroup V
+inst✝¹ : Module K V
+inst✝ : Module.Finite K V
+L : P →ₗ[K] V × K
+hs : Function.Surjective ⇑L
+⊢ Free K V
+ThirdG9G2RightRadical1139.lean:64:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ThirdG9G2RightRadical1139.lean:66:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'RectangularH3.ThirdG9.g2_right_radical_constraints_kernel_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.ThirdG9.g2_right_radical_constraints_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularH3.ThirdG9.g2_right_radical_exact_codim' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 19.218, "peakChildKiB": 2203144}

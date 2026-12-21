@@ -1,0 +1,25 @@
+BandD8FastMark1139.lean:39:6: error: `simp` made no progress
+BandD8FastMark1139.lean:50:6: error: Type mismatch
+  Nat.mod_mul_left_mod ?m.57 ?m.58 ?m.59
+has type
+  ?m.57 % (?m.58 * ?m.59) % ?m.59 = ?m.57 % ?m.59
+but is expected to have type
+  48271 ^ n % pmod * 48271 % 2147483647 = 48271 ^ n * 48271 % pmod
+'RectangularH3.LowDeficit.BAND.bandPmPow_eq1139' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.LowDeficit.BAND.band_pmState_one_eq_fast1139' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.LowDeficit.BAND.case3aD8_coordX_fast1139' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.LowDeficit.BAND.case3aD8_coordY_fast1139' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+real	0m3.106s
+user	0m2.387s
+sys	0m0.721s
+strict-exit=1
