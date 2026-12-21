@@ -1,0 +1,1 @@
+FILE_DELTA.tsv.gz is the gzip of the exact raw per-module FILE_DELTA.tsv. Check gzip.sha256, decompress it, then check the normal SHA256SUMS. Object and byte counts do not measure Lean interpreter RSS.

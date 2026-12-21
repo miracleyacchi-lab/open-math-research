@@ -1,0 +1,1 @@
+This delta assumes the fixed 17-module cutoff archived in Continuation-0959. The logs and sources tar is unsplit. Concatenate the two parts of BAND-1000-postcutoff-oleans.tar.gz in order; check archive.sha256 before restoring. This contains only the three new proofs from the previous cutoff.

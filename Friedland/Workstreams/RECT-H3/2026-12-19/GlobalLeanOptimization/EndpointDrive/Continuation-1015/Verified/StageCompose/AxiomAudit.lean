@@ -1,0 +1,6 @@
+import OfficialStageCompose1015
+#print axioms RectangularH3.Backwards107.afterHit_factor_1015
+#print axioms RectangularH3.Backwards107.afterHit_swap_1015
+#print axioms RectangularH3.Backwards107.afterHit_absorb_1015
+#print axioms RectangularH3.Backwards107.official_add_valid_1015
+#print axioms RectangularH3.Backwards107.official_add_aggregated_valid_1015

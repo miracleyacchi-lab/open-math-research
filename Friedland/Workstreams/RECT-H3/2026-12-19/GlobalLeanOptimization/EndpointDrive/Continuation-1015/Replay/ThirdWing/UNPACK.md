@@ -1,0 +1,1 @@
+Concatenate .tar.gz.part00 to .part03 in order, then check archive.sha256. Both exact verified objects are in the archive. Restore compatible input hashes from the predecessor proof before adding these objects.
