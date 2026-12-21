@@ -1,0 +1,13 @@
+D8W0ActualBank1331.lean:22:2: error: 'change' tactic failed, pattern
+  ↑(archiveBankWords1248[0]! >>> (10 * ((8 * (↑i / 8) + ↑i % 8) * 7 + ↑j)) % 1024) = ?m.102
+is not definitionally equal to target
+  archiveBank1248 0 (w0ArchiveIndex1331 i) ⟨↑j, ⋯⟩ = ↑(w0bankWord >>> (10 * (↑i * 7 + ↑j)) % 1024)
+'RectangularH3.LowDeficit.BAND.D8Terminal.w0_archive_Ntop1331' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RectangularH3.LowDeficit.BAND.D8Terminal.w0_archive_Nfree1331' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.067, "peakChildKiB": 3174424}

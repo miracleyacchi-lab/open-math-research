@@ -1,0 +1,14 @@
+BandPairPivotTailCols2To71331.lean:14:42: error: Application type mismatch: The argument
+  h
+has type
+  (fun k => Fin.castLE ⋯ k) x✝¹ = (fun k => Fin.castLE ⋯ k) x✝
+but is expected to have type
+  x✝¹ = x✝
+in the application
+  congrArg Fin.val h
+'RectangularH3.LowDeficit.BAND.band_actual_pivot_PLU_tail_cols2to7_1331' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+wall=3.509 cpu_user=2.773 cpu_sys=0.718 rss_kib=3126560 exit=1
+strict-exit=1

@@ -1,0 +1,38 @@
+/workspace/scratch/2ad3bf610b58/h3-publish-1331/Pending/HigherSlots/HigherActualT0SlotPlacement1331.lean:4:12: error: unknown namespace `RectangularH3.FiveCorePoles.Cotangent`
+/workspace/scratch/2ad3bf610b58/h3-publish-1331/Pending/HigherSlots/HigherActualT0SlotPlacement1331.lean:29:25: error: Application type mismatch: The argument
+  Sum.noConfusion ?m.210
+has type
+  ?m.195 = ?m.198 → ?m.196 ≍ ?m.199 → Sum.noConfusionType ?m.193 ?m.196 ?m.199
+but is expected to have type
+  False
+in the application
+  False.elim (Sum.noConfusion ?m.210)
+/workspace/scratch/2ad3bf610b58/h3-publish-1331/Pending/HigherSlots/HigherActualT0SlotPlacement1331.lean:29:42: error: Application type mismatch: The argument
+  Equiv.injective e (congrArg Prod.snd h)
+has type
+  Eq.{1} (Sum.inr (ext x).2) (Sum.inl y.2)
+but is expected to have type
+  Eq.{?u.125 + 2} ?m.194 ?m.197
+in the application
+  Sum.noConfusion ⋯
+/workspace/scratch/2ad3bf610b58/h3-publish-1331/Pending/HigherSlots/HigherActualT0SlotPlacement1331.lean:30:25: error: Application type mismatch: The argument
+  Sum.noConfusion ?m.229
+has type
+  ?m.214 = ?m.217 → ?m.215 ≍ ?m.218 → Sum.noConfusionType ?m.212 ?m.215 ?m.218
+but is expected to have type
+  False
+in the application
+  False.elim (Sum.noConfusion ?m.229)
+/workspace/scratch/2ad3bf610b58/h3-publish-1331/Pending/HigherSlots/HigherActualT0SlotPlacement1331.lean:30:42: error: Application type mismatch: The argument
+  Equiv.injective e (congrArg Prod.snd h)
+has type
+  Eq.{1} (Sum.inl x.2) (Sum.inr (ext y).2)
+but is expected to have type
+  Eq.{?u.135 + 2} ?m.213 ?m.216
+in the application
+  Sum.noConfusion ⋯
+/workspace/scratch/2ad3bf610b58/h3-publish-1331/Pending/HigherSlots/HigherActualT0SlotPlacement1331.lean:35:0: error: type of theorem `RectangularH3.LowDeficit.higher_t0_slot_three_physical_coordinates1331` is not a proposition
+  {B T : ℕ} → T ≤ B / 3 → Fin T × Fin 3 ↪ Fin B
+'RectangularH3.LowDeficit.higherT0PhysicalSlot1331' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RectangularH3.LowDeficit.higher_t0_slot_three_physical_coordinates1331' does not depend on any axioms
+{"exit": 1, "wallSeconds": 6.161, "peakChildKiB": 3337092}

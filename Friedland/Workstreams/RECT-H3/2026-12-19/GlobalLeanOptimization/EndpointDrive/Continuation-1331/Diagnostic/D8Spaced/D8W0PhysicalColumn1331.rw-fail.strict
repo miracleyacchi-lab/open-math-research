@@ -1,0 +1,51 @@
+D8W0PhysicalColumn1331.lean:58:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ t, case3aD8WindowWeight1104 0 t * v t i
+in the target expression
+  case3aD8C1104 pairBasis mark375 r i * ∑ s, case3aD8WindowWeight1104 ⟨0, ⋯⟩ s * v s i =
+    case3aD8WindowWeight1104 0 ↑s * case3aD8C1104 pairBasis mark375 r i * archiveFresh1248 (↑s) i j
+
+s : introduced cap 0
+j : Fin 8
+r : Fin 49
+e : W0Vars1331 → F := w0Column1331 s j
+v : Fin 375 → Fin 57 → F :=
+  bandPreRead1104 cap archiveDim1248 0 archiveFresh1248
+    (bandAllRead1104 cap archiveDim1248 archiveFresh1248 archiveBank1248 0) e
+hcap : cap 0 = 0
+hvec : ∀ (t : Fin 375) (i : Fin 57), v t i = if t = ↑s then archiveFresh1248 (↑s) i j else 0
+i : Fin 57
+a✝ : i ∈ Finset.univ
+hs : ∑ t, case3aD8WindowWeight1104 0 t * v t i = case3aD8WindowWeight1104 0 ↑s * archiveFresh1248 (↑s) i j
+⊢ case3aD8C1104 pairBasis mark375 r i * ∑ s, case3aD8WindowWeight1104 ⟨0, ⋯⟩ s * v s i =
+    case3aD8WindowWeight1104 0 ↑s * case3aD8C1104 pairBasis mark375 r i * archiveFresh1248 (↑s) i j
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    case3aD8C1104 pairBasis mark375 r
+D8W0PhysicalColumn1331.lean:38:19: error: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Sum.inr.injEq, Prod.mk.injEq, Subtype.mk.injEq, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D8W0PhysicalColumn1331.lean:38:61: error: This simp argument is unused:
+  Subtype.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_pos rfl, Sum.inr.injEq, Prod.mk.injEq, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+D8W0PhysicalColumn1331.lean:39:14: error: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RectangularH3.LowDeficit.BAND.D8Terminal.w0_test_eq_weighted_column1331' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 2.401, "peakChildKiB": 3116784}

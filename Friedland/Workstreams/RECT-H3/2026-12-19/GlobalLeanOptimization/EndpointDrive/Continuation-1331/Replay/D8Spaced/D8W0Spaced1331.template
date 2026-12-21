@@ -1,0 +1,59 @@
+import D8W0Tile1312
+import D8W0Weight1331
+import D8FixedTraceEndpoint1248
+import PackedMatPolyCentralBoundedUse1312
+
+namespace RectangularH3.LowDeficit.BAND.D8Terminal
+open Matrix RectangularH3.Packet.G29Packed D8WidePair1139 RectangularH3.Krylov
+open scoped Matrix BigOperators
+set_option maxRecDepth 30000
+set_option exponentiation.threshold 1024
+set_option maxHeartbeats 3000000
+private abbrev radix : Nat := 2^48
+private abbrev mark375 : Fin case3aD8Input1104.r := ⟨375,by decide⟩
+private def word1 : Nat := @word@
+private theorem word1_read : archiveFreshWords1248[1]! = word1 := rfl
+private def u1 (i : Fin 57) (j : Fin 8) : Nat := (word1 >>> (10*(8*i.val+j.val))) % 1024
+private def a1 (i : Fin 57) : Nat := @weight@ * rW0 i
+def window0SavedRow0Slice1_1331 (j : Fin 8) : Nat := (#[ @rs@ ] : Array Nat)[j.val]!
+private def qt (j : Fin 8) : Nat := (#[ @qs@ ] : Array Nat)[j.val]!
+private theorem u1_read (i : Fin 57) (j : Fin 8) :
+    (u1 i j : F) = archiveFresh1248 1 i j := by
+  change (u1 i j : F) = ((archiveFreshWords1248[1]! >>> (10*(8*i.val+j.val))) % 1024 : ℕ)
+  rw [word1_read]
+  rfl
+private theorem a1_read (i : Fin 57) : (a1 i : F) =
+    case3aD8WindowWeight1104 0 1 * case3aD8C1104 pairBasis mark375 0 i := by
+  rw [w0_slice1_weight1331, physical_w0_c375_row0_1312]
+  simp only [a1,Nat.cast_mul,Nat.cast_ofNat]
+
+private def packedL : Nat := ∑ i : Fin 57, a1 i * radix^i.val
+private def packedR : Nat := ∑ j : Fin 8, ∑ i : Fin 57, u1 i j * radix^(j.val*113+(56-i.val))
+
+set_option profiler true in
+set_option profiler.threshold 0 in
+private theorem packed_product :
+    pack radix (List.ofFn fun j : Fin 8 => digit radix (packedL * packedR) (j.val*113+56)) =
+      pack radix (List.ofFn window0SavedRow0Slice1_1331) + 1009*pack radix (List.ofFn qt) := by
+  decide +kernel
+
+theorem w0_physical_row0_slice1_spaced1331 (j : Fin 8) :
+    (∑ i : Fin 57, (case3aD8WindowWeight1104 0 1 *
+          case3aD8C1104 pairBasis mark375 0 i) * archiveFresh1248 1 i j) =
+      (window0SavedRow0Slice1_1331 j : F) := by
+  have ha (i : Fin 57) : a1 i ≤ 1020000 :=
+    (Nat.mul_le_mul_left _ (Nat.le_of_lt (rW0_bound i))).trans (by decide)
+  have hb (i : Fin 57) (j : Fin 8) : u1 i j ≤ 1020000 :=
+    (Nat.le_of_lt (Nat.mod_lt _ (by decide : 0<1024))).trans (by decide)
+  have H := spaced_central_zmod_of_uniform_bounds1312
+    (m:=1) (L:=113) (base:=radix) (width:=904) (p:=1009) (M:=1020000) (Z:=100000000)
+    (fun _ => a1) u1 (fun _ => 0) id window0SavedRow0Slice1_1331 qt
+    (by decide) (by decide) (fun _ i => ha i) hb (by decide)
+    (fun k => by have h := k.isLt;  simp only [Fin.val_zero,zero_mul,zero_add,id_eq]; omega)
+    (by decide +kernel) (by decide +kernel) (by decide)
+    (by
+      simpa only [Fin.sum_univ_one,Fin.val_zero,zero_mul,zero_add,id_eq,packedL,packedR] using packed_product) j
+  simpa only [a1_read,u1_read,id_eq] using H
+
+#print axioms w0_physical_row0_slice1_spaced1331
+end RectangularH3.LowDeficit.BAND.D8Terminal

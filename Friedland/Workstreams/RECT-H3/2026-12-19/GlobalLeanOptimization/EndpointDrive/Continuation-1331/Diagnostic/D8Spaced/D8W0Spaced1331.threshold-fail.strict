@@ -1,0 +1,22 @@
+D8W0Spaced1331.lean:49:35: error: 'change' tactic failed, pattern
+  ↑k * 113 + 56 < 904
+is not definitionally equal to target
+  (↑0 * 8 + ↑(id k)) * 113 + (57 - 1) < 904
+D8W0Spaced1331.lean:52:6: error: exponent 282 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+D8W0Spaced1331.lean:52:6: error: Type mismatch: After simplification, term
+  packed_product
+ has type
+  @Eq ℕ (pack radix (List.ofFn fun j => digit radix (packedL * packedR) (↑j * 113 + 56)))
+    (pack radix (List.ofFn window0SavedRow0Slice1_1331) + 1009 * pack radix (List.ofFn qt))
+but is expected to have type
+  @Eq ℕ
+    (pack radix
+      (List.ofFn fun k =>
+        digit radix ((∑ x, a1 x * radix ^ ↑x) * ∑ j, ∑ l, u1 l j * radix ^ (↑j * 113 + (57 - 1 - ↑l)))
+          (↑k * 113 + (57 - 1))))
+    (pack radix (List.ofFn window0SavedRow0Slice1_1331) + 1009 * pack radix (List.ofFn qt))
+'RectangularH3.LowDeficit.BAND.D8Terminal.w0_physical_row0_slice1_spaced1331' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+{"exit": 1, "wallSeconds": 3.809, "peakChildKiB": 3243352}

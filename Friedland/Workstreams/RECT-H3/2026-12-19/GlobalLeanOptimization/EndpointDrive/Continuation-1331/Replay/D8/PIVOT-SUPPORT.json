@@ -1,0 +1,59 @@
+{
+  "status": "numeric shape/support audit, not a Lean receipt",
+  "trace_sha256": "9f58abbfca72de18758da3e50100cb1c971ec89e66f18aa98319c1d9a44c9830",
+  "summary": {
+    "pairs": {
+      "nblocks": 1,
+      "pivot_entries": 190969,
+      "pivot_nonzero": 190734,
+      "eliminated_row_operations": 95165,
+      "fully_strong_support": 1
+    },
+    "slice": {
+      "nblocks": 375,
+      "pivot_entries": 900375,
+      "pivot_nonzero": 892384,
+      "eliminated_row_operations": 433410,
+      "fully_strong_support": 375
+    },
+    "window": {
+      "nblocks": 61,
+      "pivot_entries": 146461,
+      "pivot_nonzero": 146307,
+      "eliminated_row_operations": 71664,
+      "fully_strong_support": 61
+    }
+  },
+  "first": {
+    "pairs": {
+      "pivot": 437,
+      "total_cols": 494,
+      "pivot_nonzero": 190734,
+      "pivot_entries": 190969,
+      "min_row_support": 399,
+      "max_row_support": 437,
+      "strong": true,
+      "elimination_updates": 95165
+    },
+    "slice": {
+      "pivot": 49,
+      "total_cols": 57,
+      "pivot_nonzero": 2382,
+      "pivot_entries": 2401,
+      "min_row_support": 30,
+      "max_row_support": 49,
+      "strong": true,
+      "elimination_updates": 1156
+    },
+    "window": {
+      "pivot": 49,
+      "total_cols": 56,
+      "pivot_nonzero": 2398,
+      "pivot_entries": 2401,
+      "min_row_support": 48,
+      "max_row_support": 49,
+      "strong": true,
+      "elimination_updates": 1176
+    }
+  }
+}

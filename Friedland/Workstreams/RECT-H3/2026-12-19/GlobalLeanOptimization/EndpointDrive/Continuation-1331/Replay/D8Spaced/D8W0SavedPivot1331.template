@@ -1,0 +1,46 @@
+import PackedMatMul1312
+
+namespace RectangularH3.LowDeficit.BAND.D8W0Saved@task@1331
+open RectangularH3.Packet.G29Packed
+open scoped BigOperators
+set_option maxRecDepth 30000
+set_option maxHeartbeats 3000000
+private abbrev base : Nat := 2^32
+private abbrev I := Fin 49
+private abbrev K := Fin @width@
+private def AA : Array (Array Nat) := @A@
+private def BB : Array (Array Nat) := @B@
+private def RR : Array (Array Nat) := @R@
+private def QQ : Array (Array Nat) := @Q@
+private def WW : Array Nat := @W@
+private def entry (M : Array (Array Nat)) (i j : Nat) : Nat := (M[i]!)[j]!
+def A (i : I) (j : I) := entry AA i.val j.val % 1009
+def B (i : I) (j : K) := entry BB i.val j.val % 1009
+def R (i : I) (j : K) := entry RR i.val j.val % 1009
+private def q (i : I) (j : K) := entry QQ i.val j.val % 50000
+private def w (i : I) : Nat := WW[i.val]!
+
+private theorem hpack : ∀ i : I, (∑ j : I, A i j * w j) =
+    pack base (List.ofFn (R i)) + 1009*pack base (List.ofFn (q i)) := by decide +kernel
+
+private theorem hw : ∀ i : I, pack base (List.ofFn (B i)) = w i := by decide +kernel
+
+theorem saved_product : ∀ i k, (∑ j : I, (A i j : ZMod 1009) * (B j k : ZMod 1009)) =
+    (R i k : ZMod 1009) := by
+  apply zmod_matmul_of_exact_packed_rows1312 (B:=base) (p:=1009) (by decide) A B R q w hw
+  · intro i k
+    calc
+      _ ≤ ∑ _j : I, 1009*1009 := Finset.sum_le_sum fun j _ =>
+        Nat.mul_le_mul (Nat.le_of_lt (Nat.mod_lt _ (by decide))) (Nat.le_of_lt (Nat.mod_lt _ (by decide)))
+      _ = 49*(1009*1009) := by simp
+      _ < base := by decide
+  · exact fun _ _ => Nat.mod_lt _ (by decide)
+  · intro i k
+    have ha : R i k < 1009 := Nat.mod_lt _ (by decide)
+    have hb : q i k < 50000 := Nat.mod_lt _ (by decide)
+    change _ < 4294967296
+    omega
+  · exact hpack
+
+#print axioms saved_product
+end RectangularH3.LowDeficit.BAND.D8W0Saved@task@1331

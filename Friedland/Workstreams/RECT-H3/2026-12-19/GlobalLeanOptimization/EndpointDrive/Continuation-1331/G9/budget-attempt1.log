@@ -1,0 +1,73 @@
+ThirdG7StepBudget1331.lean:8:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd ℕ ℕ ?m.4
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:9:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd ℕ ℕ ?m.16
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:10:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd ℕ ℕ ?m.26
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:11:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:11:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd ℕ ℕ ?m.46
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:12:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:12:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd ℕ ℕ ?m.59
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:13:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:13:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd ℕ ℕ ?m.71
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:11:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:13:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℕ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℕ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:9:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul Nat ℕ ?m.12
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:10:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul Nat ℕ ?m.22
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:11:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul Nat ℕ ?m.42
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:12:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul Nat ℕ ?m.55
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+ThirdG7StepBudget1331.lean:14:2: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+'RectangularH3.ThirdG9.g7_step_exact_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+{"exit": 1, "wallSeconds": 1.304, "peakChildKiB": 838668}

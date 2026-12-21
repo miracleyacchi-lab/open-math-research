@@ -1,0 +1,63 @@
+attribute application took 0.00267ms
+typeclass inference of OfNat took 0.0761ms
+typeclass inference of HMul took 0.209ms
+typeclass inference of HMul took 0.231ms
+typeclass inference of OfNat took 0.104ms
+typeclass inference of OfNat took 0.0824ms
+typeclass inference of OfNat took 0.0688ms
+typeclass inference of OfNat took 0.063ms
+typeclass inference of HAdd took 0.198ms
+typeclass inference of HMul took 0.0079ms
+typeclass inference of HMul took 0.0664ms
+typeclass inference of HAdd took 0.223ms
+typeclass inference of OfNat took 0.067ms
+typeclass inference of OfNat took 0.0584ms
+typeclass inference of OfNat took 0.1ms
+typeclass inference of OfNat took 0.126ms
+typeclass inference of HAdd took 0.00785ms
+typeclass inference of HMul took 0.00527ms
+typeclass inference of HMul took 0.068ms
+typeclass inference of HAdd took 0.062ms
+typeclass inference of OfNat took 0.0688ms
+instantiate metavars took 0.013ms
+instantiate metavars took 0.000411ms
+let-to-have transformation took 0.00859ms
+attribute application took 0.00188ms
+attribute application took 0.000712ms
+typeclass inference of Decidable took 0.168ms
+typeclass inference of Decidable took 0.00755ms
+type checking took 325ms
+tactic execution of Lean.Parser.Tactic.decide took 0.435ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0239ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0187ms
+instantiate metavars took 0.00546ms
+instantiate metavars took 0.000341ms
+instantiate metavars took 0.00024ms
+instantiate metavars took 0.000281ms
+instantiate metavars took 0.000231ms
+share common exprs took 0.0731ms
+fix level params took 0.0105ms
+let-to-have transformation took 0.00755ms
+attribute application took 0.00435ms
+attribute application took 0.00114ms
+process pre-definitions took 0.198ms
+elaboration took 0.443ms
+type checking took 0.178ms
+tacticAnalysis took 1.88ms
+'RectangularH3.LowDeficit.BAND.D8Terminal.w0_physical_row0_slice1_spaced1331' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+cumulative profiling times:
+	attribute application 0.00991ms
+	elaboration 0.442ms
+	fix level params 0.0101ms
+	instantiate metavars 0.0191ms
+	let-to-have transformation 0.0157ms
+	overlappingInstancesLinter 1.19ms
+	process pre-definitions 0.198ms
+	share common exprs 0.0728ms
+	tactic execution 0.475ms
+	tacticAnalysis 1.88ms
+	type checking 325ms
+	typeclass inference 2.06ms
+{"exit": 0, "wallSeconds": 3.3, "peakChildKiB": 3249008}

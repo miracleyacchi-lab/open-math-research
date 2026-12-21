@@ -1,0 +1,50 @@
+import D8FixedTraceEndpoint1248
+import D8W0SavedQN1331
+
+namespace RectangularH3.LowDeficit.BAND.D8Terminal
+open Matrix
+set_option maxRecDepth 30000
+set_option maxHeartbeats 3000000
+private abbrev cap := case3aD8Cap1104
+private abbrev WVars := windowVars (c:=375) (f:=8) cap archiveDim1248 0
+
+def w0ArchiveIndex1331 (k : Fin 56) : WVars :=
+  Sum.inr (⟨⟨k.val/8, by have := k.isLt; omega⟩,by
+    change 0 ≤ k.val/8 ∧ k.val/8 < 7
+    have := k.isLt; omega⟩, ⟨k.val%8, Nat.mod_lt _ (by decide)⟩)
+
+private def w0bankWord : Nat := @word@
+private theorem w0bankWord_read : archiveBankWords1248[0]! = w0bankWord := rfl
+
+private theorem archiveBank_cell (i : Fin 56) (j : Fin 7) :
+    archiveBank1248 0 (w0ArchiveIndex1331 i) (⟨j.val, by exact j.isLt⟩) =
+      (((w0bankWord >>> (10*(i.val*7+j.val))) % 1024 : Nat) : F) := by
+  change (((archiveBankWords1248[0]! >>> (10*((archiveDim1248 0+8*(i.val/8-cap 0)+i.val%8)*archiveDim1248 (0+1)+j.val))) %1024 : Nat) : F) = _
+  rw [w0bankWord_read, (show archiveDim1248 0 = 0 by decide), (show cap 0 = 0 by decide),
+    (show archiveDim1248 (0+1) = 7 by decide), Nat.zero_add, Nat.sub_zero, Nat.div_add_mod]
+
+private theorem bank_top_check : ∀ (i : Fin 49) (j : Fin 7),
+    ((w0bankWord >>> (10*(i.val*7+j.val))) %1024) = D8W0SavedQN1331.B i j := by
+  decide +kernel
+
+/-- Ntop used by the saved QN multiplication is read back at precisely the
+first 49 physical window-coordinate rows of the frozen bank. -/
+theorem w0_archive_Ntop1331 (i : Fin 49) (j : Fin 7) :
+    archiveBank1248 0 (w0ArchiveIndex1331 ⟨i.val,by have := i.isLt; omega⟩)
+        (⟨j.val,by exact j.isLt⟩) =
+      (D8W0SavedQN1331.B i j : F) := by
+  rw [archiveBank_cell, bank_top_check]
+
+private theorem bank_free_check : ∀ i j : Fin 7,
+    ((w0bankWord >>> (10*((49+i.val)*7+j.val))) %1024) = if i=j then 1 else 0 := by
+  decide +kernel
+
+theorem w0_archive_Nfree1331 (i j : Fin 7) :
+    archiveBank1248 0 (w0ArchiveIndex1331 ⟨49+i.val,by have := i.isLt; omega⟩)
+      (⟨j.val,by exact j.isLt⟩) = if i=j then (1:F) else 0 := by
+  rw [archiveBank_cell,bank_free_check]
+  split <;> simp [*]
+
+#print axioms w0_archive_Ntop1331
+#print axioms w0_archive_Nfree1331
+end RectangularH3.LowDeficit.BAND.D8Terminal
