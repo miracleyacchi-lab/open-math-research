@@ -1,0 +1,9 @@
+import P37ConsumeBothWitnesses1328
+
+namespace RectangularH3.Backwards107
+#check official_consume_d2_or_g9_even_wide_1328
+#check official_consume_d2_then_g9_even_wide_1328
+#print axioms official_consume_d2_or_g9_even_wide_1328
+#print axioms official_consume_d2_then_g9_even_wide_1328
+#print axioms no_second_deficit_after_d2_or_g9_1328
+end RectangularH3.Backwards107
