@@ -1,0 +1,188 @@
+-- HigherActualOriginalSlots1759Light1828Relink1328 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_original_slots1759
+    {n a k T B : ℕ} (hka : k = 3+n)
+    (hp : 3+2*n ≤ a) (hk : k ≤ T)
+    (cap : (a-1)*k ≤ (a-(3+2*n))*T) (hT : T ≤ B/3) :
+    let I := higherOwnerRows (Bool ⊕ Unit) n
+    let S := Fin (a-(3+2*n))
+    let er : Fin k ≃ (Bool ⊕ Unit) ⊕ Fin n :=
+      Fintype.equivOfCardEq (by simp [hka])
+    let mark := er.toEmbedding.trans (higherActualOriginalMarks1732 n)
+    ∃ (m : S → ℕ) (base : (Σ s, Fin (m s)) → I → ℂ)
+      (sy : (Σ s, Fin (m s)) → Fin k → ℂ)
+      (scalar : Basis (Fin k ⊕ (Σ s, Fin (m s))) ℂ ((I ⊕ S) → Fin k → ℂ))
+      (slot : ∀ s, Fin (m s) × Fin 3 ↪ Fin B),
+      (∀ j, scalar (.inl j) = thirdPureRow
+        (Pi.single (.inl (mark j)) 1) (Pi.single j 1)) ∧
+      ∀ q : Σ s, Fin (m s), scalar (.inr q) =
+        thirdPureRow ((Pi.single (Sum.inr q.1) (1:ℂ) : I ⊕ S → ℂ) + Sum.elim (base q) (fun _ => 0))
+          (sy q)
+
+-- HigherActualPreservedLead1732Relink1328 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_preserved_lead1732
+    {B E : ℕ}
+    (F : Bool ⊕ Unit → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (l r root : Bool ⊕ Unit) (A C : ℕ → Module.End ℂ (Fin B → ℂ)) (n : ℕ)
+    (hF : Function.Surjective (higherRowSum F))
+    (e : Fin 3 ≃ Bool ⊕ Unit) :
+    let G := higherOwnerTable F root l r A C n
+    let own := higherOwnerKeep n ∘ e
+    Function.Surjective (higherRowSum G) ∧
+      Function.Surjective (higherT0PhysicalSlotLead G own).mulVec
+
+-- HigherActualScalarSlotIndex1624Light1828Relink1328 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_scalar_slot_index1624
+    {a p k T B : ℕ} (hp : p+1 ≤ a) (hk : k ≤ T)
+    (cap : (a-1)*k ≤ (a-(p+1))*T) (hT : T ≤ B/3) (mark : Fin k ↪ Fin (p+1)) :
+    let S := Fin (a-(p+1))
+    let A := Fin (p+1) ⊕ S
+    let J := (Fin p × Fin k) ⊕ (S × Fin k)
+    let y : J → Fin k := Sum.elim Prod.snd Prod.snd
+    let x₀ : J → A → ℂ := Sum.elim
+      (fun (r,y) => Pi.single (.inl ((mark y).succAbove r)) (1:ℂ)) (fun _ => 0)
+    let aSlot := higherT0PhysicalSlot1331 hp hk cap
+    ∃ (m : S → ℕ) (re : (Σ s, Fin (m s)) ≃ J)
+      (Bscalar : Basis (Fin k ⊕ (Σ s, Fin (m s))) ℂ (A → Fin k → ℂ))
+      (slot : ∀ s, Fin (m s) × Fin 3 ↪ Fin B),
+      (∀ j, Bscalar (.inl j) = thirdPureRow (Pi.single (.inl (mark j)) 1) (Pi.single j 1)) ∧
+      (∀ r : Σ s, Fin (m s),
+        (aSlot (re r)).1 = r.1 ∧ Bscalar (.inr r) =
+          thirdPureRow ((Pi.single (.inr r.1) (1:ℂ) : A → ℂ) + x₀ (re r))
+            (Pi.single (y (re r)) 1)) ∧
+      ∀ s t h, slot s (t,h) =
+        higher_t0_slot_three_physical_coordinates1331 hT ((aSlot (re ⟨s,t⟩)).2,h)
+
+-- HigherActualT0Grid1759Light1828Thin1419 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_t0_grid1759
+    {a b c k n B : ℕ} (hs : Strict a b c)
+    (hka : k=3+n) (hbB : k+B=b) (hp : 3+2*n<a) (hkT : k≤B/3)
+    (hCap : (a-1)*k ≤ (a-(3+2*n))*(B/3))
+    (hE2 : 2*B ≤ deficit a b c) (hE3 : deficit a b c ≤ 3*B)
+    (hRoom : 2*k+deficit a b c < 2*L a b)
+    (hEpos : L a b < deficit a b c) (hEbound : deficit a b c ≤ 2*L a b)
+    (hEc : deficit a b c < c)
+    (hOpp :
+      let Lq : ℚ := L a b
+      let f : ℚ := (deficit a b c - L a b : ℕ)
+      (1+f/Lq)*(1/(1-Lq/c)+f/Lq) ≤ (k:ℚ)*(f/Lq)) :
+    GridSpan a b c (expected a b c)
+
+-- HigherActualT0RawOpen1759Light1828Thin1419 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_t0_raw_open1759
+    {Z : Type} {a b r k B E f n : ℕ}
+    (hka : k = 3+n) (hbB : k+B=b)
+    (hCoreA : 3+2*n < a) (hkT : k ≤ B/3)
+    (hCap : (a-1)*k ≤ (a-(3+2*n))*(B/3))
+    (hE2 : 2*B ≤ E) (hE3 : E ≤ 3*B)
+    (hDim : r+E = a*b) (hEF : (a-1)+(b-1)+f = E)
+    (hRoom : 2*k+E < 2*((a-1)+(b-1)))
+    (ha : 2 ≤ a) (hb : 2 ≤ b) (pa : Fin a) (pb : Fin b)
+    (vars : ((Fin r × Fin a) ⊕ (Fin r × Fin b)) ↪ Z)
+    (Q : MvPolynomial (Fin k × Fin E × Fin f) ℂ)
+    (hQ : Q ≠ 0) :
+    Nonempty (HigherActualRawGS1732 pa pb vars Q)
+
+-- HigherActualThirdOwnerInitial1445Relink1328 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_third_owner_initial1445
+    {Y W : Type*} [AddCommGroup Y] [Module ℂ Y]
+    [AddCommGroup W] [Module ℂ W]
+    (L R M : Y →ₗ[ℂ] W)
+    (hLR : Function.Injective (fun x : Y × Y => L x.1 + R x.2))
+    (hLM : Function.Injective (fun x : Y × Y => L x.1 + M x.2))
+    (hRM : Function.Injective (fun x : Y × Y => R x.1 + M x.2)) :
+    let S := LinearMap.range L ⊔ LinearMap.range R
+    let P := S.mkQ.comp M
+    ∃ e : ((Y × Y) × (W ⧸ S)) ≃ₗ[ℂ] W,
+      (∀ u : Y, e ((u,0),0) = L u) ∧
+      (∀ u : Y, e ((0,u),0) = R u) ∧
+      ∀ H : Y →ₗ[ℂ] ((Y × Y) × (W ⧸ S)),
+        H = e.symm.toLinearMap.comp M →
+        (∀ y, (H y).2 = P y) ∧
+        Function.Injective (fun y : LinearMap.ker P => (H y.val).1.1) ∧
+        Function.Injective (fun y : LinearMap.ker P => (H y.val).1.2)
+
+-- HigherActualThreeOwnerCore1732Relink1328 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_three_owner_core1732
+    {Y W : Type*} [AddCommGroup Y] [Module ℂ Y] [FiniteDimensional ℂ Y]
+    [AddCommGroup W] [Module ℂ W]
+    (L R M : Y →ₗ[ℂ] W)
+    (hLR : Function.Injective (fun x : Y × Y => L x.1 + R x.2))
+    (hLM : Function.Injective (fun x : Y × Y => L x.1 + M x.2))
+    (hRM : Function.Injective (fun x : Y × Y => R x.1 + M x.2))
+    (hOnto : Function.Surjective (fun x : Y × Y × Y => L x.1 + R x.2.1 + M x.2.2)) :
+    let S := LinearMap.range L ⊔ LinearMap.range R
+    let D := W ⧸ S
+    ∃ (e : (((Y × Y) × D) ≃ₗ[ℂ] W)) (G : Bool ⊕ Unit → Y →ₗ[ℂ] W),
+      (∀ y, G (.inl false) y = e ((y,0),0)) ∧
+      (∀ y, G (.inl true) y = e ((0,y),0)) ∧
+      G (.inr ()) = M ∧
+      LinearMap.range (G (.inl false)) = LinearMap.range L ∧
+      LinearMap.range (G (.inl true)) = LinearMap.range R ∧
+      (∀ u v, S.mkQ u = S.mkQ v → (e.symm u).2 = (e.symm v).2) ∧
+      Function.Surjective (higherRowSum G) ∧
+      ∃ B : Basis (Fin (finrank ℂ (LinearMap.ker (S.mkQ.comp M)))) ℂ (LinearMap.ker (higherRowSum G)),
+        ∀ j, ∃ (x : Bool ⊕ Unit → ℂ) (y : Y), (B j).val = thirdPureRow x y
+
+-- HigherActualWideSqrtGridNarrow1828Light1828Thin1419 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_wide_sqrt_grid1759
+    {a b c : ℕ} (hs : Strict a b c) (hb : 350 ≤ b)
+    (hE : 2*b < deficit a b c) (hQ : 4*deficit a b c < 5*L a b)
+    (hGap : let f : ℚ := (deficit a b c - L a b : ℕ); (L a b:ℚ) < f^2-2*f) :
+    GridSpan a b c (expected a b c)
+
+-- HigherOriginalCoreFromRetained1732Relink1328 [accepted]
+theorem RectangularH3.LowDeficit.higher_original_core_from_retained1732
+    {I : Type} {B E n : ℕ}
+    (T : HigherCellAtom (HigherMarkedOwners1732 n) I (Fin B) E → ℂ)
+    (Q : MvPolynomial (HigherCellAtom (HigherMarkedOwners1732 n) I (Fin B) E) ℂ)
+    (hQ : eval T Q ≠ 0) :
+    let U := Fin B → ℂ
+    let H := HigherMarkedOwners1732 n
+    let Mx (i : H) := (Matrix.of fun e j => T (.inl (i,j),e) : Matrix (Fin E) (Fin B) ℂ)
+    let M (i : H) := (Mx i).mulVecLin
+    let L := M (.inl (.inl false))
+    let R := M (.inl (.inl true))
+    let Fs : Unit ⊕ Fin n → U →ₗ[ℂ] (Fin E → ℂ) :=
+      Sum.elim (fun _ => M (.inl (.inr ()))) (fun j => M (.inr j))
+    let F3 := Fs (.inl ())
+    ∀ (_hI : ∀ i : H, Function.Injective (M i))
+      (_hLR : Function.Injective (fun x : U × U => L x.1 + R x.2))
+      (_hLF : Function.Injective (fun x : U × U => L x.1 + F3 x.2))
+      (_hRF : Function.Injective (fun x : U × U => R x.1 + F3 x.2))
+      (_hFull : ∀ i, Function.Surjective (fun x : U × U × U => L x.1 + R x.2.1 + Fs i x.2.2)),
+    ∃ (F : higherOwnerRows (Bool ⊕ Unit) n → U →ₗ[ℂ] (Fin E → ℂ))
+      (own : Fin 3 → higherOwnerRows (Bool ⊕ Unit) n)
+      (S : MvPolynomial (HigherScalarCell1600 H I E) ℂ)
+      (g : H → U ≃ₗ[ℂ] U),
+      Function.Surjective (higherRowSum F) ∧
+      Function.Surjective (higherT0PhysicalSlotLead F own).mulVec ∧
+      S ≠ 0 ∧
+      (∀ s, eval s S = eval (fun (q,e) => match q with
+        | .inl (i,j) => F (higherActualOriginalMarks1732 n i) (g i (Pi.single j 1)) e
+        | .inr l => s (l,e)) Q) ∧
+      ∃ (K : Type) (C : Basis K ℂ (LinearMap.ker (higherRowSum F))),
+        ∀ t, ∃ (x : higherOwnerRows (Bool ⊕ Unit) n → ℂ) (u : U),
+          (C t).val = thirdPureRow x u
+
+-- HigherWideSqrtScope1828Thin1419 [accepted]
+theorem RectangularH3.Backwards107.higher_wide_sqrt_hit_grid1828 {a b c : ℕ} (hs : Strict a b c)
+    (hh : higherWideSqrtHit1828 a b c) : GridSpan a b c (expected a b c)
+
+-- HigherWideSqrtValid1444 [candidate, not accepted]
+theorem RectangularH3.Backwards107.valid_higher_wide_sqrt_1828 : Valid higherWideSqrtHit1828 :=
+  fun hs hh => higher_wide_sqrt_hit_grid1828 hs hh
+
+#print axioms valid_higher_wide_sqrt_1828
+end RectangularH3.Backwards107
+
+
+-- HigherWideSqrtValidDirect1444 [accepted]
+theorem RectangularH3.Backwards107.valid_higher_wide_sqrt_1828 :
+    ∀ {a b c : ℕ}, Strict a b c → higherWideSqrtHit1828 a b c →
+      GridSpan a b c (expected a b c) :=
+  fun hs hh => higher_wide_sqrt_hit_grid1828 hs hh
+
+#print axioms valid_higher_wide_sqrt_1828
+end RectangularH3.Backwards107
+
+

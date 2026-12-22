@@ -1,0 +1,48 @@
+-- HigherActualT0RawOpen1759Light1828Thin1419; source only unless separately accepted
+theorem RectangularH3.LowDeficit.higher_actual_t0_raw_open1759
+    {Z : Type} {a b r k B E f n : ℕ}
+    (hka : k = 3+n) (hbB : k+B=b)
+    (hCoreA : 3+2*n < a) (hkT : k ≤ B/3)
+    (hCap : (a-1)*k ≤ (a-(3+2*n))*(B/3))
+    (hE2 : 2*B ≤ E) (hE3 : E ≤ 3*B)
+    (hDim : r+E = a*b) (hEF : (a-1)+(b-1)+f = E)
+    (hRoom : 2*k+E < 2*((a-1)+(b-1)))
+    (ha : 2 ≤ a) (hb : 2 ≤ b) (pa : Fin a) (pb : Fin b)
+    (vars : ((Fin r × Fin a) ⊕ (Fin r × Fin b)) ↪ Z)
+    (Q : MvPolynomial (Fin k × Fin E × Fin f) ℂ)
+    (hQ : Q ≠ 0) :
+    Nonempty (HigherActualRawGS1732 pa pb vars Q)
+
+-- HigherActualT0Grid1759Light1828Thin1419; source only unless separately accepted
+theorem RectangularH3.LowDeficit.higher_actual_t0_grid1759
+    {a b c k n B : ℕ} (hs : Strict a b c)
+    (hka : k=3+n) (hbB : k+B=b) (hp : 3+2*n<a) (hkT : k≤B/3)
+    (hCap : (a-1)*k ≤ (a-(3+2*n))*(B/3))
+    (hE2 : 2*B ≤ deficit a b c) (hE3 : deficit a b c ≤ 3*B)
+    (hRoom : 2*k+deficit a b c < 2*L a b)
+    (hEpos : L a b < deficit a b c) (hEbound : deficit a b c ≤ 2*L a b)
+    (hEc : deficit a b c < c)
+    (hOpp :
+      let Lq : ℚ := L a b
+      let f : ℚ := (deficit a b c - L a b : ℕ)
+      (1+f/Lq)*(1/(1-Lq/c)+f/Lq) ≤ (k:ℚ)*(f/Lq)) :
+    GridSpan a b c (expected a b c)
+
+-- HigherActualWideSqrtGridNarrow1828Light1828Thin1419; source only unless separately accepted
+theorem RectangularH3.LowDeficit.higher_actual_wide_sqrt_grid1759
+    {a b c : ℕ} (hs : Strict a b c) (hb : 350 ≤ b)
+    (hE : 2*b < deficit a b c) (hQ : 4*deficit a b c < 5*L a b)
+    (hGap : let f : ℚ := (deficit a b c - L a b : ℕ); (L a b:ℚ) < f^2-2*f) :
+    GridSpan a b c (expected a b c)
+
+-- HigherWideSqrtScope1828Thin1419; source only unless separately accepted
+theorem RectangularH3.Backwards107.higher_wide_sqrt_hit_grid1828 {a b c : ℕ} (hs : Strict a b c)
+    (hh : higherWideSqrtHit1828 a b c) : GridSpan a b c (expected a b c)
+
+-- OfficialAfterHigherWideSqrt1854Relink1444; source only unless separately accepted
+theorem RectangularH3.Backwards107.official_after_higher_wide_sqrt_1828 : H3Exact ↔ Ends scopeAfterHigherWideSqrt1828
+
+-- GridSpan supplier, expanded type of canonical Valid; no Scope definition imported.
+theorem RectangularH3.Backwards107.valid_higher_wide_sqrt_1828 :
+    ∀ {a b c : ℕ}, Strict a b c → higherWideSqrtHit1828 a b c →
+      GridSpan a b c (expected a b c)
