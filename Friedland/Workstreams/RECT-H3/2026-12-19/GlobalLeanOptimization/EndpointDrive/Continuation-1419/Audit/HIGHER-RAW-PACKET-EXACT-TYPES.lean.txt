@@ -1,0 +1,126 @@
+-- accepted producer
+theorem RectangularH3.LowDeficit.higher_actual_normalized_to_GS_packet1732
+    {I K Z : Type} {k B E a b r f : ℕ} [Fintype I] [DecidableEq (Fin k ⊕ I)]
+    (G : Fin k ⊕ I → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (C : Fin k ⊕ I → (Fin k → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (hOnto : Function.Surjective (higher_t0_quotient G C))
+    (Bn : Basis K ℂ (LinearMap.ker (higher_t0_quotient G C))) (emb : Fin k ↪ K)
+    (hMn : ∀ i, (Bn (emb i)).val =
+      (0,thirdPureRow (Pi.single (.inl i) 1) (Pi.single i 1)))
+    (hPn : ∀ t, ∃ (x : Fin k ⊕ I → ℂ) (u : Fin B → ℂ) (y : Fin k → ℂ),
+      (Bn t).val = (thirdPureRow x u,thirdPureRow x y))
+    (ex : Fin k ⊕ I ≃ Fin a) (ey : Fin k ⊕ Fin B ≃ Fin b)
+    (hDim : r+E = a*b) (hEF : (a-1)+(b-1)+f = E)
+    (ha : 2 ≤ a) (hb : 2 ≤ b) (hk : 0 < k) (pa : Fin a) (pb : Fin b)
+    (vars : ((Fin r × Fin a) ⊕ (Fin r × Fin b)) ↪ Z)
+    (Q : MvPolynomial (Fin k × Fin E × Fin f) ℂ)
+    (P : MvPolynomial (HigherCellAtom (Fin k) I (Fin B) E) ℂ)
+    (hRead : ∀ z : HigherCellAtom (Fin k) I (Fin B) E → ℂ, eval z P ≠ 0 →
+      ∃ N : Fin k → Matrix (Fin E) (Fin f) ℂ,
+        eval (fun t => N t.1 t.2.1 t.2.2) Q ≠ 0 ∧
+        ∀ i, LinearMap.range (N i).mulVecLin =
+          LinearMap.ker (higherRetainedRows (fun x j => z (x,j)) i).mulVecLin)
+    (g : Fin k → (Fin B → ℂ) ≃ₗ[ℂ] (Fin B → ℂ))
+    (hHit : eval (fun (q,t) => match q with
+        | .inl (i,j) => G (.inl i) (g i (Pi.single j 1)) t
+        | .inr (.inl (i,j)) => C (.inr i) (Pi.single j 1) t
+        | .inr (.inr l) => C (.inl l.val.1) (Pi.single l.val.2 1) t) P ≠ 0) :
+    Nonempty (HigherActualRawGS1732 pa pb vars Q)
+
+-- junction candidate
+theorem RectangularH3.LowDeficit.higher_actual_core_fibre_normalized1732
+    {I J K : Type} [Fintype I] [DecidableEq I]
+    {n k B E : ℕ} (hn : 0 < n) {m : Fin n → ℕ}
+    (F : I → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (own : Fin 3 → I)
+    (core : Basis K ℂ (LinearMap.ker (higherRowSum F)))
+    (hCore : ∀ j, ∃ (x : I → ℂ) (u : Fin B → ℂ), (core j).val = thirdPureRow x u)
+    (hOnto : Function.Surjective (higherRowSum F))
+    (base : (Σ s, Fin (m s)) → I → ℂ) (sy : (Σ s, Fin (m s)) → Fin k → ℂ)
+    (scalar : Basis (Fin k ⊕ (Σ s, Fin (m s))) ℂ ((I ⊕ Fin n) → Fin k → ℂ))
+    (mark : Fin k ↪ I) [Fintype J] [DecidableEq (Fin k ⊕ J)]
+    (e : Fin k ⊕ J ≃ I ⊕ Fin n)
+    (he : ∀ i, e (.inl i) = .inl (mark i))
+    (hM : ∀ j, scalar (.inl j) =
+      thirdPureRow (Pi.single (.inl (mark j)) 1) (Pi.single j 1))
+    (hB : ∀ q : Σ s, Fin (m s), scalar (.inr q) =
+      thirdPureRow (Pi.single (.inr q.1) 1 + Sum.elim (base q) (fun _ => 0)) (sy q))
+    (slot : ∀ s, Fin (m s) × Fin 3 ↪ Fin B)
+    (hF : Function.Surjective
+      (of fun i t => F (own t.1) (Pi.single t.2 1) i : Matrix (Fin E) (Fin 3 × Fin B) ℂ).mulVec)
+    (P : MvPolynomial (HigherCellAtom (Fin k) J (Fin B) E) ℂ)
+    (g : Fin k → (Fin B → ℂ) ≃ₗ[ℂ] (Fin B → ℂ))
+    (R : MvPolynomial (HigherScalarCell1600 (Fin k) J E) ℂ)
+    (hR : R ≠ 0)
+    (hFibre : ∀ s, eval s R = eval (fun (q,t) => match q with
+      | .inl (i,j) => F (mark i) (g i (Pi.single j 1)) t
+      | .inr v => s (v,t)) P) :
+    ∃ (G : Fin k ⊕ J → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+      (C : Fin k ⊕ J → (Fin k → ℂ) →ₗ[ℂ] (Fin E → ℂ)),
+      Function.Surjective (higher_t0_quotient G C) ∧
+      (eval (fun (q,t) => match q with
+        | .inl (i,j) => G (.inl i) (g i (Pi.single j 1)) t
+        | .inr (.inl (i,j)) => C (.inr i) (Pi.single j 1) t
+        | .inr (.inr l) => C (.inl l.val.1) (Pi.single l.val.2 1) t) P ≠ 0) ∧
+      ∃ (K' : Type) (B' : Basis K' ℂ (LinearMap.ker (higher_t0_quotient G C)))
+        (emb : Fin k ↪ K'),
+        (∀ j, (B' (emb j)).val =
+          (0,thirdPureRow (Pi.single (.inl j) 1) (Pi.single j 1))) ∧
+        ∀ t, ∃ (x : Fin k ⊕ J → ℂ) (u : Fin B → ℂ) (y : Fin k → ℂ),
+          (B' t).val = (thirdPureRow x u,thirdPureRow x y)
+
+-- actual packet connector candidate
+theorem RectangularH3.LowDeficit.higher_actual_core_fibre_raw_GS1732
+    {I J K : Type} [Fintype I] [DecidableEq I]
+    {Z : Type} {n k B E a b r f : ℕ} (hn : 0 < n) {m : Fin n → ℕ}
+    (F : I → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (own : Fin 3 → I)
+    (core : Basis K ℂ (LinearMap.ker (higherRowSum F)))
+    (hCore : ∀ j, ∃ (x : I → ℂ) (u : Fin B → ℂ), (core j).val = thirdPureRow x u)
+    (hOnto : Function.Surjective (higherRowSum F))
+    (base : (Σ s, Fin (m s)) → I → ℂ) (sy : (Σ s, Fin (m s)) → Fin k → ℂ)
+    (scalar : Basis (Fin k ⊕ (Σ s, Fin (m s))) ℂ ((I ⊕ Fin n) → Fin k → ℂ))
+    (mark : Fin k ↪ I) [Fintype J] [DecidableEq (Fin k ⊕ J)]
+    (e : Fin k ⊕ J ≃ I ⊕ Fin n)
+    (he : ∀ i, e (.inl i) = .inl (mark i))
+    (hM : ∀ j, scalar (.inl j) =
+      thirdPureRow (Pi.single (.inl (mark j)) 1) (Pi.single j 1))
+    (hB : ∀ q : Σ s, Fin (m s), scalar (.inr q) =
+      thirdPureRow (Pi.single (.inr q.1) 1 + Sum.elim (base q) (fun _ => 0)) (sy q))
+    (slot : ∀ s, Fin (m s) × Fin 3 ↪ Fin B)
+    (hF : Function.Surjective
+      (of fun i t => F (own t.1) (Pi.single t.2 1) i : Matrix (Fin E) (Fin 3 × Fin B) ℂ).mulVec)
+    (ex : Fin k ⊕ J ≃ Fin a) (ey : Fin k ⊕ Fin B ≃ Fin b)
+    (hDim : r+E = a*b) (hEF : (a-1)+(b-1)+f = E)
+    (ha : 2 ≤ a) (hb : 2 ≤ b) (hk : 0 < k) (pa : Fin a) (pb : Fin b)
+    (vars : ((Fin r × Fin a) ⊕ (Fin r × Fin b)) ↪ Z)
+    (Q : MvPolynomial (Fin k × Fin E × Fin f) ℂ)
+    (P : MvPolynomial (HigherCellAtom (Fin k) J (Fin B) E) ℂ)
+    (hRead : ∀ z : HigherCellAtom (Fin k) J (Fin B) E → ℂ, eval z P ≠ 0 →
+      ∃ N : Fin k → Matrix (Fin E) (Fin f) ℂ,
+        eval (fun t => N t.1 t.2.1 t.2.2) Q ≠ 0 ∧
+        ∀ i, LinearMap.range (N i).mulVecLin =
+          LinearMap.ker (higherRetainedRows (fun x j => z (x,j)) i).mulVecLin)
+    (g : Fin k → (Fin B → ℂ) ≃ₗ[ℂ] (Fin B → ℂ))
+    (R : MvPolynomial (HigherScalarCell1600 (Fin k) J E) ℂ)
+    (hR : R ≠ 0)
+    (hFibre : ∀ s, eval s R = eval (fun (q,t) => match q with
+      | .inl (i,j) => F (mark i) (g i (Pi.single j 1)) t
+      | .inr v => s (v,t)) P) :
+    Nonempty (HigherActualRawGS1732 pa pb vars Q)
+
+-- all-Q actual producer candidate
+theorem RectangularH3.LowDeficit.higher_actual_t0_raw_open1759
+    {Z : Type} {a b r k B E f n : ℕ}
+    (hka : k = 3+n) (hbB : k+B=b)
+    (hCoreA : 3+2*n < a) (hkT : k ≤ B/3)
+    (hCap : (a-1)*k ≤ (a-(3+2*n))*(B/3))
+    (hE2 : 2*B ≤ E) (hE3 : E ≤ 3*B)
+    (hDim : r+E = a*b) (hEF : (a-1)+(b-1)+f = E)
+    (hRoom : 2*k+E < 2*((a-1)+(b-1)))
+    (ha : 2 ≤ a) (hb : 2 ≤ b) (pa : Fin a) (pb : Fin b)
+    (vars : ((Fin r × Fin a) ⊕ (Fin r × Fin b)) ↪ Z)
+    (Q : MvPolynomial (Fin k × Fin E × Fin f) ℂ)
+    (hQ : Q ≠ 0) :
+    Nonempty (HigherActualRawGS1732 pa pb vars Q)
+
