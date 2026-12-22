@@ -1,0 +1,133 @@
+-- HigherActualSamePPolynomial1624Relink1328 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_anchored_original_test1624
+    {H I V G J : Type} [Fintype J] [DecidableEq J] [Fintype G] {E : ℕ}
+    (root : H → Matrix (Fin E) J ℂ) (L R : Matrix (Fin E) J ℂ)
+    (left right : H → V) (src dst : G → V) (diff : ∀ g, dst g ≠ src g)
+    (anchor : V) (offset : V → Matrix J J ℂ)
+    (T : HigherCellAtom H I J E → ℂ)
+    (Q : MvPolynomial (HigherCellAtom H I J E) ℂ) (hQ : eval T Q ≠ 0)
+    (c₀ : V × J × J → ℂ) (h₀ : ∀ t j, c₀ (anchor,t,j) = 0)
+    (hT : ∀ i, Function.Injective
+      (of fun e j => T (.inl (i,j),e) : Matrix (Fin E) J ℂ).mulVec)
+    (hAnchorInj : ∀ i, Function.Injective
+      (root i + L * (of fun t j => c₀ (left i,t,j)) +
+        R * (of fun t j => c₀ (right i,t,j))).mulVec)
+    (hAnchorRange : ∀ i, LinearMap.range
+      (root i + L * (of fun t j => c₀ (left i,t,j)) +
+        R * (of fun t j => c₀ (right i,t,j))).mulVecLin =
+        LinearMap.range (of fun e j => T (.inl (i,j),e) : Matrix (Fin E) J ℂ).mulVecLin) :
+    ∃ (c : V × J × J → ℂ) (F : MvPolynomial (HigherScalarCell1600 H I E) ℂ)
+      (g : H → (J → ℂ) ≃ₗ[ℂ] (J → ℂ)),
+      (∀ t j, c (anchor,t,j) = 0) ∧
+      (∀ q, (((higherEdgeAffineTable src dst offset q).map (eval c)).charpoly).Separable) ∧
+      F ≠ 0 ∧
+      ∀ s, eval s F = eval (fun (q,e) => match q with
+        | .inl (i,j) => ∑ t, (root i + L * (of fun u v => c (left i,u,v)) +
+            R * (of fun u v => c (right i,u,v))) e t * g i (Pi.single j 1) t
+        | .inr k => s (k,e)) Q
+
+-- HigherActualPhysicalAnchor1624Relink1328 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_physical_anchor1624
+    {H I J D : Type} [Fintype H] [Fintype J] [DecidableEq J] {E : ℕ}
+    [AddCommGroup D] [Module ℂ D]
+    (e : (((J → ℂ) × (J → ℂ)) × D) ≃ₗ[ℂ] (Fin E → ℂ))
+    (root selected : H → (J → ℂ) →ₗ[ℂ] (Fin E → ℂ))
+    (move : H → Bool)
+    (hQSame : ∀ i x, (e.symm (selected i x)).2 = (e.symm (root i x)).2)
+    (hKeep : ∀ i, move i = false → selected i = root i)
+    (T : HigherCellAtom H I J E → ℂ)
+    (Q : MvPolynomial (HigherCellAtom H I J E) ℂ)
+    (hQ : eval T Q ≠ 0)
+    (hT : ∀ i, Function.Injective
+      (of fun a j => T (.inl (i,j),a) : Matrix (Fin E) J ℂ).mulVec)
+    (hS : ∀ i, Function.Injective (selected i))
+    (hRange : ∀ i, LinearMap.range (selected i) =
+      LinearMap.range (of fun a j => T (.inl (i,j),a) : Matrix (Fin E) J ℂ).mulVecLin) :
+    let M := {i : H // move i = true}
+    let V := Unit ⊕ (M ⊕ M)
+    let anchor : V := .inl ()
+    let edge : M ⊕ M → V := Sum.inr
+    let l : H → V := fun i => if hi : move i = true then edge (.inl ⟨i,hi⟩) else anchor
+    let r : H → V := fun i => if hi : move i = true then edge (.inr ⟨i,hi⟩) else anchor
+    let L := LinearMap.toMatrix' (e.toLinearMap.comp
+      ((LinearMap.inl ℂ _ D).comp (LinearMap.inl ℂ (J → ℂ) (J → ℂ))))
+    let R := LinearMap.toMatrix' (e.toLinearMap.comp
+      ((LinearMap.inl ℂ _ D).comp (LinearMap.inr ℂ (J → ℂ) (J → ℂ))))
+    ∃ (c : V × J × J → ℂ) (F : MvPolynomial (HigherScalarCell1600 H I E) ℂ)
+      (g : H → (J → ℂ) ≃ₗ[ℂ] (J → ℂ)),
+      (∀ i j, c (anchor,i,j) = 0) ∧
+      (∀ q, (((higherEdgeAffineTable (fun _ : M ⊕ M => anchor) edge
+          (fun _ => 0) q).map (eval c)).charpoly).Separable) ∧
+      F ≠ 0 ∧
+      ∀ s, eval s F = eval (fun (q,a) => match q with
+        | .inl (i,j) => ∑ t, (LinearMap.toMatrix' (root i) +
+            L * (of fun u v => c (l i,u,v)) + R * (of fun u v => c (r i,u,v))) a t *
+            g i (Pi.single j 1) t
+        | .inr k => s (k,a)) Q
+
+-- HigherActualScalarFibreHit1624Relink1328 [candidate, not accepted]
+theorem RectangularH3.LowDeficit.higher_actual_scalar_fibre_hit1624
+    {G H I A : Type} [Fintype G] [Fintype H] [Fintype A]
+    [DecidableEq A] [DecidableEq H] {E B h : ℕ} {m : G → ℕ}
+    (mark : H ↪ A) (other : I ↪ A) (sep : ∀ i j, other i ≠ mark j)
+    (Bscalar : Basis (H ⊕ (Σ s, Fin (m s))) ℂ (A → H → ℂ))
+    (hDiag : ∀ j, Bscalar (.inl j) =
+      thirdPureRow (Pi.single (mark j) 1) (Pi.single j 1))
+    (slot : ∀ s, Fin (m s) × Fin h ↪ Fin B)
+    (F : Matrix (Fin E) (Fin h × Fin B) ℂ)
+    (offset : (Σ s, Fin (m s)) → Matrix (Fin E) (Fin h × Fin B) ℂ)
+    (hF : Function.Surjective F.mulVec)
+    (R : MvPolynomial (HigherScalarCell1600 H I E) ℂ)
+    (s₀ : HigherScalarCell1600 H I E → ℂ) (hs₀ : eval s₀ R ≠ 0) :
+    ∃ scale : ℂ, scale ≠ 0 ∧ ∃ z : higherReserveVariable G m B h → ℂ,
+      (∀ s, LinearIndependent ℂ (higherReserveSlotValue z s).col) ∧
+      (∃ Gmap : G → (Fin B → ℂ) →ₗ[ℂ] (Fin E → ℂ), ∀ s j,
+        Gmap s ((higherReserveSlotValue z s).col j) =
+          scale • (F.submatrix _root_.id (fun x => (j.2,x))).mulVec ((higherReserveSlotValue z s).col j)) ∧
+      let C := higher_t0_load_row Bscalar
+        (fun j k => eval z (slotPrescriptionPolynomial (fun t => scale • F + offset t) (j,k)))
+      eval (fun (q,e) => match q with
+        | .inl (i,j) => C (other i) (Pi.single j 1) e
+        | .inr k => C (mark k.val.1) (Pi.single k.val.2 1) e) R ≠ 0
+
+-- HigherActualAnchoredFibre1159Relink1300 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_anchored_fibre1159
+    {G I V S : Type*} [Fintype G] [Fintype I] [DecidableEq I]
+    (src dst : G → V) (diff : ∀ g, dst g ≠ src g)
+    (anchor : V) (offset : V → Matrix I I ℂ)
+    (P : MvPolynomial ((V × I × I) ⊕ S) ℂ)
+    (f₀ : V × I × I → ℂ) (s₀ : S → ℂ)
+    (h₀ : ∀ i j, f₀ (anchor,i,j) = 0)
+    (hP : eval (Sum.elim f₀ s₀) P ≠ 0) :
+    ∃ f : V × I × I → ℂ,
+      (∀ i j, f (anchor,i,j) = 0) ∧
+      (∀ g, (((higherEdgeAffineTable src dst offset g).map (eval f)).charpoly).Separable) ∧
+      bind₁ (Sum.elim (fun i => C (f i)) X) P ≠ (0 : MvPolynomial S ℂ)
+
+-- HigherActualPureCoreAppend1159Relink1328 [accepted]
+theorem RectangularH3.LowDeficit.higher_actual_pure_core_append1159
+    {I H Y W : Type*} [Fintype I] [DecidableEq I]
+    [AddCommGroup Y] [Module ℂ Y] [FiniteDimensional ℂ Y]
+    [AddCommGroup W] [Module ℂ W]
+    (F : I → Y →ₗ[ℂ] W) (s l : I) (A : Module.End ℂ Y)
+    (simple : A.charpoly.Separable)
+    (core : Basis H ℂ (LinearMap.ker (higherRowSum F)))
+    (pure : ∀ j, ∃ (x : I → ℂ) (y : Y), (core j).val = thirdPureRow x y) :
+    let G : I ⊕ Unit → Y →ₗ[ℂ] W := Sum.elim F (fun _ => F s + (F l).comp A)
+    ∃ B : Basis (H ⊕ Fin (finrank ℂ Y)) ℂ (LinearMap.ker (higherRowSum G)),
+      (∀ j, (B (.inl j)).val = Sum.elim (core j).val (fun _ => 0)) ∧
+      (∀ j, ∃ (x : I ⊕ Unit → ℂ) (y : Y), (B j).val = thirdPureRow x y)
+
+-- HigherActualOwnerIteration1312Relink1328 [candidate, not accepted]
+theorem RectangularH3.LowDeficit.higher_actual_owner_iteration1312
+    {I J Y W : Type*} [Fintype I] [DecidableEq I]
+    [AddCommGroup Y] [Module ℂ Y] [FiniteDimensional ℂ Y]
+    [AddCommGroup W] [Module ℂ W]
+    (F : I → Y →ₗ[ℂ] W) (root left right : I) (A B : ℕ → Module.End ℂ Y)
+    (n : ℕ) (hs : ∀ t < n, (A t).charpoly.Separable ∧ (B t).charpoly.Separable)
+    (core : Basis J ℂ (LinearMap.ker (higherRowSum F)))
+    (pure : ∀ j, ∃ (x : I → ℂ) (y : Y), (core j).val = thirdPureRow x y) :
+    ∃ bank : Basis (higherOwnerBank J (finrank ℂ Y) n) ℂ
+        (LinearMap.ker (higherRowSum (higherOwnerTable F root left right A B n))),
+      ∀ j, ∃ (x : higherOwnerRows I n → ℂ) (y : Y), (bank j).val = thirdPureRow x y
+
