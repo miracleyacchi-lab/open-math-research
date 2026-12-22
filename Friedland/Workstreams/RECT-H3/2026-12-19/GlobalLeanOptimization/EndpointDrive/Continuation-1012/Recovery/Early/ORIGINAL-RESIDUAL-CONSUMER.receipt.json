@@ -1,0 +1,62 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "ThirdFiniteAllocationGridResidualNext",
+    "source": "3d10c4a27e94d9f44654a9dcba1c8ff7d98715bdf81d1ae7894b61cc9f092923",
+    "inputs": {},
+    "recipe": "1f42da450c148d55b941e9e6407ecad506033262f60544cc5e8386467e017729",
+    "decls": [
+      "RectangularH3.EarlyTransport46.thirdResidualArchiveKeys_next",
+      "RectangularH3.EarlyTransport46.thirdResidualArchive_grid_next"
+    ],
+    "position": "ThirdGap:actual-historical-negative-160",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "ThirdFiniteAllocationGridResidualNext.olean",
+      "ThirdFiniteAllocationGridResidualNext.lean"
+    ],
+    "exit": 0,
+    "seconds": 5.39
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.604
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "ThirdFiniteAllocationGridResidualNext"
+    ],
+    "exit": 0,
+    "seconds": 4.383
+  },
+  "sha256": {
+    "AxiomAudit.lean": "95fa0c712f73545853555e6bc5bd48d498db4aa73ebce28827dff4d0674f341e",
+    "ThirdFiniteAllocationGridResidualNext.lean": "3d10c4a27e94d9f44654a9dcba1c8ff7d98715bdf81d1ae7894b61cc9f092923",
+    "ThirdFiniteAllocationGridResidualNext.olean": "6233b81d58db7bbb3da119b4913fa3707f34cc0b2ef4abe32152d7fc27859fa8",
+    "axioms.log": "43322d9905d8f51a55b9968fa7c7b7df13e87b4314d768ee757325e6ab39629d",
+    "kernel.log": "d312bf6c8b18abe472e23e2e06f29c676f4fafc5adf84500e48ae67865ffc7d1",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "1f42da450c148d55b941e9e6407ecad506033262f60544cc5e8386467e017729",
+    "strict.log": "d8cedeeddd3e0e294df40f44e434bebdd65d3da6a3b24750fe155d4618ac36dc"
+  }
+}
