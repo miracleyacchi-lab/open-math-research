@@ -1,0 +1,332 @@
+[v,dif_pos h]
+    exact (Classical.choose_spec (hOwner u h)).2.2.2.2.2.1 l b
+  · funext l b
+    change (∑ k : W u,v u (.w b k) * v u (.wc k l)) = _
+    simp only [v,dif_pos h]
+    exact (Classical.choose_spec (hOwner u h)).2.2.2.2.2.2.1 l b
+
+#print axioms x2_mixed_native_local_witness2253
+end RectangularH3.X2
+
+
+=== X2ActiveStarlessOwnerSlots2253 SHA 548b399b89759ab72cbf8fe6c5c19e54ef65cae4cd377abe8a2c60b4c9a64eb6 ===
+import X2CotypeFixedStarlessOwner2253
+import X2MixedNativeLocalWitness2253
+import X2CotypeFixedMarkCoordinates1741
+
+namespace RectangularH3.X2
+open Matrix MvPolynomial
+open scoped BigOperators
+
+variable {K B Q T A D C OC EC N J₀ Ω V₁ V₂ V₃ : Type} [Field K]
+  [Fintype B] [Fintype Q] [Fintype T] [Fintype A] [Fintype D] [IsEmpty D]
+  [Fintype OC] [Fintype EC] [Fintype N] [DecidableEq N]
+  [DecidableEq B] [DecidableEq Q] [DecidableEq T]
+  [Fintype V₁] [Fintype V₂] [Fintype V₃]
+  [DecidableEq V₁] [DecidableEq V₂] [DecidableEq V₃]
+
+local notation "F" => B ⊕ (Q ⊕ T)
+local notation "CN" => ((N ↪ (V₃ ⊕ V₁)) × (V₃ ⊕ V₁))
+local notation "CO" => ((N ↪ (V₃ ⊕ V₂)) × (V₃ ⊕ V₂))
+
+/-- Supply the exact active-owner slot input from the literal (77) source
+and physical Next/Out pullbacks. Inactive owners do not enter this
+construction; all selected marks and scalar columns are retained. -/
+theorem x2_active_starless_owner_slots2253
+    (Own : Matrix N V₃ (MvPolynomial Ω K))
+    (Next : Matrix N V₁ (MvPolynomial Ω K))
+    (Out : Matrix N V₂ (MvPolynomial Ω K))
+    (x : Ω → K)
+    (R : LiteralDonor0134 K B (Q ⊕ T) N J₀)
+    (w : A → B → K) (wp : D → B → K) (wc : C → B → K) (anchor : K)
+    (e : F ≃ A ⊕ (D ⊕ OC) ⊕ EC)
+    (W O : Submodule K (F → K))
+    (hOut : Fintype.card D + Fintype.card OC = Module.finrank K O)
+    (hW : ∀ i, nativeBasicLift0203 (E:=Q ⊕ T) (w i) ∈ W)
+    (hw : LinearIndependent K (fun i => nativeBasicLift0203 (E:=Q ⊕ T) (w i)))
+    (hDis : Disjoint W O)
+    (hWCmem : ∀ j,wc j ∈ Submodule.span K (Set.range w)) :
+    let J₀mat : Matrix N F K := fun i j => R.y j i
+    let U₀ := LinearMap.range (Own.map (eval x)).mulVecLin
+    let UN := LinearMap.range (Next.map (eval x)).mulVecLin
+    let UO := LinearMap.range (Out.map (eval x)).mulVecLin
+    let NB := (cotypeUniversalIntersection1352 Own Next).map (eval x)
+    let OB := (cotypeUniversalIntersection1352 Own Out).map (eval x)
+    U₀ ⊔ UN = ⊤ → U₀ ⊔ UO = ⊤ → LinearMap.range J₀mat.mulVecLin ≤ U₀ →
+    (UN.mkQ.comp J₀mat.mulVecLin).ker = W →
+    (UO.mkQ.comp J₀mat.mulVecLin).ker = O →
+    ∃ v : CotypeOwnerSlot1444 B (Q ⊕ T) J₀ A D OC EC C CN CO V₃ → K,
+      (∀ l j,cotypeMixedOwnerFrame2253 v none e NB OB (Own.map (eval x)) j l = R.y l j) ∧
+      (∀ l,v (.slope l) = R.slope l) ∧ (∀ l,v (.speed l) = R.speed l) ∧
+      (∀ l j,v (.third l j) = R.z l j) ∧
+      (∀ l b,v (.w b l) = w l b) ∧
+      (∀ l b,∑ k : A, v (.w b k) * v (.wp k l) = wp l b) ∧
+      (∀ l b,∑ k : A, v (.w b k) * v (.wc k l) = wc l b) ∧ v .anchor = anchor := by
+  intro J₀mat U₀ UN UO NB OB hn ho hR hNK hOK
+  obtain ⟨W₁,W₂,_,hWC,_⟩ :=
+    x2_cotype_fixed_mark_coordinates1741 (T:=Q ⊕ T) w wp wc
+      (fun i => isEmptyElim i) hWCmem
+  let WB : Matrix B A K := fun i j => w j i
+  obtain ⟨t,_,hJ,hsl,hsp,hz,hwa,_,hca,ha⟩ :=
+    x2_cotype_fixed_starless_owner2253 Own Next Out x J₀mat R.slope R.speed R.z anchor
+      WB W₁ W₂ W O hW hw hDis e hOut hn ho hR hNK hOK
+  refine ⟨t,fun l j => congrFun (congrFun hJ j) l,hsl,hsp,hz,fun l b => hwa b l,?_,?_,ha⟩
+  · intro l; exact isEmptyElim l
+  · intro l b
+    rw [hWC]
+    exact Finset.sum_congr rfl (fun k _ => by rw [hwa,hca])
+
+#print axioms x2_active_starless_owner_slots2253
+end RectangularH3.X2
+
+
+=== X2MixedNativeRank2253 SHA e52ff44101dc281ac27c4e68ba543f9e6415a0ea820bb55fe58725c844ba021e ===
+import X2MixedNativeLocalWitness2253
+import X2NormalizedSupportedProfile2113
+import X2CotypeMixedNativeOrigin2253
+import X2NativeProfileMatrix0245
+import X2NativePivotGuard0245
+import Mathlib.Algebra.MvPolynomial.Monad
+
+namespace RectangularH3.X2
+open Matrix MvPolynomial RectangularH3.X1
+open scoped BigOperators
+
+variable {K G I₀ J₀ I J Ω : Type*} [Field K]
+variable {B Q T W WP OC EC WC V₁ V₂ V₃ : G → Type*}
+variable [∀g,Fintype (B g)] [∀g,Fintype (Q g)] [∀g,Fintype (T g)]
+variable [∀g,DecidableEq (B g)] [∀g,DecidableEq (Q g)] [∀g,DecidableEq (T g)]
+variable [∀g,Fintype (W g)] [∀g,Fintype (V₁ g)] [∀g,Fintype (V₂ g)] [∀g,Fintype (V₃ g)]
+
+variable [Fintype I₀] [Fintype J₀] [Fintype I] [Fintype J]
+variable [∀u,Fintype (WP u)] [∀u,Fintype (WC u)]
+
+local notation "F" => Site0203 B Q T
+local notation "Slots" =>
+  (fun g => CotypeOwnerSlot1444 (B g) (Q g ⊕ T g) J₀ (W g) (WP g) (OC g) (EC g)
+    (WC g) (V₁ g) (V₂ g) (V₃ g))
+local notation "Raw" => (Ω ⊕ (Σ g, Slots g))
+
+/-- Insert the exact original active owners' H₀/free-column witness
+into the original cotype polynomial ring with *fixed* e/SY/SZ.  This
+returns an absolute rank witness for precisely that native profile
+matrix, not a relative rank compared across different raw points. -/
+theorem x2_mixed_native_rank_from_active_slots2253
+    (star : ∀u,Option (Q u ⊕ T u)) (e : ∀u,F u ≃ W u ⊕ (WP u ⊕ OC u) ⊕ EC u)
+    (Next : ∀u,Matrix I₀ (V₁ u) (MvPolynomial Ω K))
+    (Out : ∀u,Matrix I₀ (V₂ u) (MvPolynomial Ω K))
+    (Own : ∀u,Matrix I₀ (V₃ u) (MvPolynomial Ω K))
+    (x : Ω → K) (Active : G → Prop)
+    (g p i j : G) (s : Finset (rawBasic0134 (B:=B)))
+    (hg : Active g) (hi : Active i) (hj : Active j) (hS : ∀ l ∈ s, Active l.1)
+    (SY : YTopSplit0203 K B Q T g I₀ I) (SZ : ZTopSplit0203 K B Q T g p J₀ J)
+    (A : X2RawReceiver0134 K G I₀ J₀ B Q T W WP WC)
+    (hP : NativePivotGuard0203 A g p SY SZ)
+    (hOwner : ∀u, Active u → ∃ v : Slots u → K,
+      (∀ l j,cotypeMixedOwnerFrame2253 v (star u) (e u) ((Next u).map (eval x)) ((Out u).map (eval x)) ((Own u).map (eval x)) j l =
+        (A.donor u).y l j) ∧
+      (∀ l,v (.slope l) = (A.donor u).slope l) ∧
+      (∀ l,v (.speed l) = (A.donor u).speed l) ∧
+      (∀ l j,v (.third l j) = (A.donor u).z l j) ∧
+      (∀ l b,v (.w b l) = A.w u l b) ∧
+      (∀ l b,∑ k : W u, v (.w b k) * v (.wp k l) = A.wp u l b) ∧
+      (∀ l b,∑ k : W u, v (.w b k) * v (.wc k l) = A.wc u l b) ∧
+      v .anchor = A.anchor u) :
+    ∃ t : Raw → K, t ∘ Sum.inl = x ∧
+      (((nativeProfileMatrix0245 g p i j SY SZ s).map
+        (bind₁ (x2CotypeMixedNativeOrigin2253 star e Next Out Own))).map (eval t)).rank =
+        (normalizedFullFree0203 A g p i j SY SZ hP s).rank := by
+  let N := fun y u => (Next u).map (eval y)
+  let O := fun y u => (Out u).map (eval y)
+  let M := fun y u => (Own u).map (eval y)
+  obtain ⟨t,ht,hZ,hPR,hAct⟩ := x2_mixed_native_local_witness2253 star e N O M x Active
+    g p hg SY SZ A hP hOwner
+  let orig := x2CotypeMixedNativeOrigin2253 (WC:=WC) (J₀:=J₀) star e Next Out Own
+  let y : NativeCoord0203 G I₀ J₀ B Q T W WP WC → K := fun l => eval t (orig l)
+  have hData : y = x2CotypeMixedNativeChart2253 star e N O M t :=
+    x2_cotype_mixed_native_origin_read2253 star e Next Out Own t
+  let R := decodeNative0203 (x2CotypeMixedNativeChart2253 star e N O M t)
+  have hR : decodeNative0203 y = R := congrArg decodeNative0203 hData
+  have hry : NativePivotGuard0203 (decodeNative0203 y) g p SY SZ := hR.symm ▸ hPR
+  have hBY : nativeYMarked0203 R g = nativeYMarked0203 A g := by
+    unfold nativeYMarked0203
+    rw [(hAct g hg).1]
+  have hSup := x2_normalized_supported_profile2113 A R g p i j SY SZ hP hPR s hBY hZ
+    (hAct i hi).1 (hAct j hj).1 (hAct i hi).2.1 (hAct i hi).2.2.1
+    (hAct j hj).2.1 (hAct j hj).2.2.2.1 (hAct j hj).2.2.2.2
+    (fun l hl => congrArg (fun D => D.y (.inl l.2)) (hAct l.1 (hS l hl)).1)
+  have hEval : (((nativeProfileMatrix0245 g p i j SY SZ s).map (bind₁ orig)).map (eval t)) =
+      (nativeProfileMatrix0245 g p i j SY SZ s).map (eval y) := by
+    ext r c
+    exact eval₂Hom_bind₁ (RingHom.id K) t orig (nativeProfileMatrix0245 g p i j SY SZ s r c)
+  refine ⟨t,ht,?_⟩
+  change (((nativeProfileMatrix0245 g p i j SY SZ s).map (bind₁ orig)).map (eval t)).rank = _
+  rw [hEval,native_profile_rank_read0245 y g p i j SY SZ hry
+    ((native_y_det_iff0245 y g SY).mpr hry.yTop)
+    ((native_z_det_iff0245 y g p SZ).mpr hry.zTop) s]
+  have hAg (a r : X2RawReceiver0134 K G I₀ J₀ B Q T W WP WC) (h : a = r)
+      (ha : NativePivotGuard0203 a g p SY SZ) (hr : NativePivotGuard0203 r g p SY SZ) :
+      normalizedFullFree0203 a g p i j SY SZ ha s =
+        normalizedFullFree0203 r g p i j SY SZ hr s := by
+    subst r
+    rfl
+  rw [hAg _ _ hR hry hPR,hSup]
+
+#print axioms x2_mixed_native_rank_from_active_slots2253
+end RectangularH3.X2
+
+
+=== X2MixedPlainH0NativeWitness2253 SHA 941d82f8d3c5bf6b8a65ea50348d6d53b661f32a7df4dda4b62710a23c21db7f ===
+import X2MixedNativeRank2253
+import X2NativePhysicalRank2113
+import X2LiteralShortH00245
+import X2FullFreeColumnRank0134
+
+namespace RectangularH3.X2
+open Matrix MvPolynomial TensorProduct LinearMap Module Submodule RectangularH3.X1
+open scoped BigOperators
+
+variable {K G I₀ J₀ I Iphys J Ω Z : Type*} [Field K]
+universe uW
+variable {B Q T WP OC EC V₁ V₂ V₃ : G → Type*}
+variable {W WC : G → Type uW}
+variable [∀g,Fintype (B g)] [∀g,Fintype (Q g)] [∀g,Fintype (T g)]
+variable [∀g,DecidableEq (B g)] [∀g,DecidableEq (Q g)] [∀g,DecidableEq (T g)]
+variable [∀g,Fintype (W g)] [∀g,Fintype (V₁ g)] [∀g,Fintype (V₂ g)] [∀g,Fintype (V₃ g)]
+
+variable [Fintype I₀] [Fintype J₀] [Fintype I] [Fintype Iphys] [Fintype J]
+  [DecidableEq J] [AddCommGroup Z] [Module K Z]
+variable [∀u,Fintype (WP u)] [∀u,Fintype (WC u)]
+
+local notation "F" => Site0203 B Q T
+local notation "Slots" =>
+  (fun g => CotypeOwnerSlot1444 (B g) (Q g ⊕ T g) J₀ (W g) (WP g) (OC g) (EC g)
+    (WC g) (V₁ g) (V₂ g) (V₃ g))
+local notation "Raw" => (Ω ⊕ (Σ g, Slots g))
+
+/-- Direct (78) native rank witness for the empty roster, from the
+true ordinary, first-order and second-order stripes in the same physical
+receiver Pg and with the same protected normalized third axes.
+Uses neither augmented saturation nor count covariance for H₀. -/
+theorem x2_plain_H0_mixed_native_witness2253
+    (star : ∀u,Option (Q u ⊕ T u)) (e : ∀u,F u ≃ W u ⊕ (WP u ⊕ OC u) ⊕ EC u)
+    (Next : ∀u,Matrix I₀ (V₁ u) (MvPolynomial Ω K))
+    (Out : ∀u,Matrix I₀ (V₂ u) (MvPolynomial Ω K))
+    (Own : ∀u,Matrix I₀ (V₃ u) (MvPolynomial Ω K))
+    (x : Ω → K) (Active : G → Prop)
+    (g p i j : G) (hg : Active g) (hi : Active i) (hj : Active j)
+    (SY : YTopSplit0203 K B Q T g I₀ I) (SZ : ZTopSplit0203 K B Q T g p J₀ J)
+    (A : X2RawReceiver0134 K G I₀ J₀ B Q T W WP WC)
+    (hP : NativePivotGuard0203 A g p SY SZ)
+    (hOwner : ∀u, Active u → ∃ v : Slots u → K,
+      (∀ l j,cotypeMixedOwnerFrame2253 v (star u) (e u) ((Next u).map (eval x)) ((Out u).map (eval x)) ((Own u).map (eval x)) j l =
+        (A.donor u).y l j) ∧
+      (∀ l,v (.slope l) = (A.donor u).slope l) ∧
+      (∀ l,v (.speed l) = (A.donor u).speed l) ∧
+      (∀ l j,v (.third l j) = (A.donor u).z l j) ∧
+      (∀ l b,v (.w b l) = A.w u l b) ∧
+      (∀ l b,∑ k : W u, v (.w b k) * v (.wp k l) = A.wp u l b) ∧
+      (∀ l b,∑ k : W u, v (.w b k) * v (.wc k l) = A.wc u l b) ∧
+      v .anchor = A.anchor u)
+    (Pg : (I₀→K) →ₗ[K] (Iphys→K)) (hPg : Function.Surjective Pg)
+    (hKer : Pg.ker=(nativeYMarked0203 A g).range)
+    (cut : (J→K)→ₗ[K] Z) :
+    let qZ := actualNormalizedQuot0203 SZ (nativeZUsed0203 A g p) hP.zTop
+    let D : X2RawReceiver0134 K G Iphys J B Q T W WP WC :=
+      ⟨fun u => (A.donor u).project Pg qZ,A.w,A.wp,A.wc,A.anchor⟩
+    LinearIndependent K (secondaryThird0245 (D.donor j)) →
+    (∀ l,LinearIndependent K (secondarySecond0245 (D.donor j) (D.anchor j) (D.w j) (D.wc j) l)) →
+    (∀ l,cut (secondaryThird0245 (D.donor j) l)=0) →
+    LinearIndependent K (TensorProduct.map (LinearMap.id : (Iphys→K) →ₗ[K] (Iphys→K)) cut ∘
+      actualReceiverEquiv0134.symm ∘ primaryColumn0134 (D.donor i) (D.w i) (D.wp i)) →
+    ∃ t : Raw→K, t ∘ Sum.inl=x ∧
+      (((nativeProfileMatrix0245 g p i j SY SZ (∅ : Finset (rawBasic0134 (B:=B)))).map
+        (bind₁ (x2CotypeMixedNativeOrigin2253 star e Next Out Own))).map (eval t)).rank =
+        Fintype.card (coreMark0134 (B:=B) (Q:=Q) (T:=T) (W:=W) (WP:=WP) (WC:=WC) i j) := by
+  classical
+  intro qZ D hz hy hkill hLead
+  obtain ⟨t,ht,hNative⟩ :=
+    x2_mixed_native_rank_from_active_slots2253 star e Next Out Own x Active g p i j ∅
+      hg hi hj (by simp) SY SZ A hP hOwner
+  have hPhys := x2_native_physical_rank2113 A g p i j SY SZ hP Pg hPg hKer ∅
+  change (normalizedFullFree0203 A g p i j SY SZ hP ∅).rank =
+    (augmentedFreeThird0134 (D.core i j) D.freeBasicY ∅).rank at hPhys
+  have hH₀ := literal_H0_rank_of_physical_stripes_0245 (D.donor i) (D.donor j)
+    (D.w i) (D.wp i) (D.anchor j) (D.w j) (D.wc j) cut hz hy hkill hLead
+  have hEmpty := augmented_freeThird_rank_readback0134 (D.core i j) D.freeBasicY ∅
+  let H₀ := Submodule.span K (Set.range (D.core i j))
+  change _ = finrank K H₀ + finrank K (⊥ : Submodule K (((Iphys × J) → K) ⧸ H₀)) at hEmpty
+  rw [finrank_bot,add_zero] at hEmpty
+  change finrank K (Submodule.span K (Set.range (D.core i j))) = _ at hH₀
+  refine ⟨t,ht,hNative.trans (hPhys.trans (hEmpty.trans ?_))⟩
+  simpa only [coreMark0134,Fintype.card_sum] using hH₀
+
+#print axioms x2_plain_H0_mixed_native_witness2253
+end RectangularH3.X2
+
+
+=== X2StarlessWave2253 SHA 0c8133ff665cfb624b4e81d2e093df21e658f5810ccc55e0b9e6a337b350479d ===
+import X2OwnerWave0453
+import X2MarkedDiagonal1352
+
+namespace RectangularH3.X2
+open LinearMap Module Submodule
+
+universe u
+variable {k B Q T U : Type*} [Field k] [Fintype B]
+local notation "F" => (B ⊕ (Q ⊕ T))
+local notation "Dom" => (F → k)
+
+theorem x2_starless_wave_diag2253 (s : F → k) (s₀ : k) (v : B → k) :
+    ownerWave0453 (Q:=Q) (S:=T) (fun l => s (.inl l)) s₀ v =
+      -(coordinateDiagonal (slopeDiagonal0113 s s₀)) (Sum.elim v (fun _ => 0)) := by
+  classical
+  funext l
+  simp only [ownerWave0453, Pi.neg_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  cases l with
+  | inl l =>
+    congr 1
+    rw [Finset.sum_eq_single l]
+    · simp [ownerCoordinate0453,coordinateDiagonal,slopeDiagonal0113,mul_comm]
+    · intro j _ hj
+      have hj' : (Sum.inl j : F) ≠ Sum.inl l := fun e => hj (Sum.inl.inj e)
+      simp [ownerCoordinate0453,Ne.symm hj']
+    · simp
+  | inr l =>
+    simp [ownerCoordinate0453,coordinateDiagonal]
+
+
+/-- The routine stripe has the same original basis mapped by the
+actual off-anchor diagonal, which is injective on basic support. -/
+theorem x2_starless_wave_independent2253
+    (s : F→k) (s₀ : k) (v : U→B→k) (hv : LinearIndependent k v)
+    (hsep : ∀ b : B,s (.inl b)≠s₀) :
+    LinearIndependent k (ownerWave0453 (Q:=Q) (S:=T) (fun l => s (.inl l)) s₀ ∘ v) := by
+  let lift : (B→k) →ₗ[k] Dom :=
+    { toFun := fun v => Sum.elim v (fun _ => 0)
+      map_add' := fun x y => funext fun i => by
+        cases i <;> simp
+      map_smul' := fun c x => funext fun i => by
+        cases i <;> simp }
+  have hInj : Function.Injective lift := by
+    intro x y h
+    exact funext (fun b => congrFun h (.inl b))
+  have hphys := marked_physical_diagonal_read1352 s s₀ hsep
+  let L := -((markedPhysicalDiagonal1352 s s₀).comp lift)
+  have hLI : LinearIndependent k (L ∘ v) := by
+    apply hv.map'
+    apply LinearMap.ker_eq_bot.mpr
+    intro x y h
+    apply hInj
+    apply hphys.1
+    exact neg_injective h
+  have hEq : L ∘ v = ownerWave0453 (Q:=Q) (S:=T) (fun l => s (.inl l)) s₀ ∘ v := by
+    funext j
+    change -(markedPhysicalDiagonal1352 s s₀) (lift (v j)) = _
+    rw [hphys.2 (lift (v j)) (fun _ => rfl)]
+    exact (x2_starless_wave_diag2253 s s₀ (v j)).symm
+  rwa [hEq] at hLI
+
+#print axioms x2_starless_wave_diag2253
+#print axioms x2_starless_wave_independent2253
+end RectangularH3.X2
