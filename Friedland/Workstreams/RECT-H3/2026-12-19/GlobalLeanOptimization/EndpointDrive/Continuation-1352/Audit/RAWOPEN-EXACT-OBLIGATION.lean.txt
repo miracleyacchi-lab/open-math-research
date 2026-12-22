@@ -1,0 +1,33 @@
+-- VERIFIED CONSUMER; named rawOpen parameter is the geometric obligation.
+theorem higher_static_grid_of_actual_raw_open1759
+    {a b c k : ℕ} (hs : Strict a b c)
+    (hEpos : L a b < deficit a b c) (hEbound : deficit a b c ≤ 2 * L a b)
+    (hEc : deficit a b c < c)
+    (hOpp :
+      let Lq : ℚ := L a b
+      let f : ℚ := (deficit a b c - L a b : ℕ)
+      (1+f/Lq)*(1/(1-Lq/c)+f/Lq) ≤ (k:ℚ)*(f/Lq))
+    (rawOpen :
+      let r := expected a b c
+      let E := deficit a b c
+      let f := E - L a b
+      let Z := ((Fin r × Fin a) ⊕ (Fin r × Fin b)) ⊕ (Fin r × Fin c)
+      ∀ (pa : Fin a) (pb : Fin b) (Q : MvPolynomial (Fin k × Fin E × Fin f) ℂ),
+        Q ≠ 0 → Nonempty (@HigherActualRawGS1732 Z a b r k E f pa pb
+          ⟨Sum.inl,Sum.inl_injective⟩ Q)) :
+    GridSpan a b c (expected a b c)
+
+-- EXISTING SOURCE OF ACTUAL PRODUCER; not revalidated in 13:52 closure.
+theorem higher_actual_t0_raw_open1759
+    {Z : Type} {a b r k B E f n : ℕ}
+    (hka : k = 3+n) (hbB : k+B=b)
+    (hCoreA : 3+2*n < a) (hkT : k ≤ B/3)
+    (hCap : (a-1)*k ≤ (a-(3+2*n))*(B/3))
+    (hE2 : 2*B ≤ E) (hE3 : E ≤ 3*B)
+    (hDim : r+E = a*b) (hEF : (a-1)+(b-1)+f = E)
+    (hRoom : 2*k+E < 2*((a-1)+(b-1)))
+    (ha : 2 ≤ a) (hb : 2 ≤ b) (pa : Fin a) (pb : Fin b)
+    (vars : ((Fin r × Fin a) ⊕ (Fin r × Fin b)) ↪ Z)
+    (Q : MvPolynomial (Fin k × Fin E × Fin f) ℂ)
+    (hQ : Q ≠ 0) :
+    Nonempty (HigherActualRawGS1732 pa pb vars Q)
