@@ -1,0 +1,4 @@
+# P24最新再開
+公式根 RectangularH3.Backwards107.official_after_even_small_short0058 : H3Exact ↔ Ends scopeAfterEvenSmallShort0058。object 3e329f297bff6a80096e8a0a33cd6f4a7c076bfcb175c85e8309f4e2040dcf18、6878本体/11715付属/frontier 0 native/fresh受理。P23/P24 exact deltaと親P22をSHA照合し復元。公式根は旧バイト保全。
+BAND91: 物理42/42、終端4/4、GridSpan 13 13 91 134、singleton供給、P24 liveを固定。大和集合の再走なし。候補A：完結16/31群、部分なし、次 BandCompact0058G16。Operations/BAND-COMPACT-0058-PLAN-AND-INPUTS.tar.gz の分割と Operations/RESUME-0058.tar.gz に actual source/tickets/failed logs、各Sealsに完結proof。Stageの全変更と入力SHA、旧原本の復元が必須。各群の依存を受理後に次群。単一dispatcher前回STOP、再開時1個だけrunner開始。未受理を使わない。全31群が受理後に theorem実消費、最新P24のScope/Cap/afterHit、strict/audit/K、空選択fresh同一SHA、公式cut。候補Bは隔離別環境、原本へ混ぜない。
+公式残存13葉は official_p24_reduced0058 と REDUCED-LEAF-TYPES の実入力。全域閉鎖0。中央：星なし短実H0固定、全混在相互補償と同一raw全Hall h0/hRead、長枝が残る。early/smallDeficit：P23/P24二cutを固定、early正短幅の残り、c≤L、t4の実配送、smallDeficit補集合。OUTER正短幅1〜3空性を再走しない。各葉の本当の数学的不足は最新監査表。公式提出なし、上限変更なし。
