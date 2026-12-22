@@ -1,0 +1,361 @@
+
+【FirstAxis447Grid1858】
+source Verified/G9/FirstAxis447Grid1858.lean
+archive Seals/local-06.tar.gz
+source SHA256 480d072243e9a0cf730f43c141f759e62457cbbeb4b07de9fd90a5d7da2c3a1f
+olean SHA256 102dbae6a66823e59474b077073fa8329a465558af9108624a3e8a9d3a9d0357
+Strict 2.774s / 2579340KiB, audit 1.686s, K 2.974s / 2243928KiB
+theorem readAll : ∀ (i : Fin 112) (j : Fin 135), entry A i j % 5 = evalCoeffs X Y Z i j % 5
+
+theorem prodAll : ∀ i : Fin 112, checkWideRow A W I Q 135 112 i = true
+
+theorem wideAll : ∀ i : Fin 135, W.at i = pack 8192 112 (entry B i)
+
+theorem deltaAll : ∀ i j : Fin 112, entry I i j = if i.val=j.val then 1 else 0
+
+theorem grid_4_4_7_1858 : GridSpan 4 4 7 9
+
+
+【FirstAxis447CutPureRoster1858】
+source Verified/G9/FirstAxis447CutPureRoster1858.lean
+archive Seals/local-07.tar.gz
+source SHA256 a629c5b3b3e9fb27a1c6300dbe7e19cc3b1f073d6e56716657d531dc1a72b340
+olean SHA256 46e7f3004cfea864470d78af87ed5d3a75793957376d08c2b22818d84e2c8a92
+Strict 2.836s / 3396988KiB, audit 2.864s, K 3.715s / 3039836KiB
+theorem valid_first_axis_447_1858 : Valid firstAxis447Hit1858
+
+theorem official_after_first_axis_447_1858 : H3Exact ↔ Ends scopeAfterFirstAxis4471858
+
+theorem first_axis_447_nonempty_cut1858 :
+    Strict 4 4 7 ∧ scopeAfterPureNumericRoster1858 4 4 7 ∧
+      Cap scopeAfterPureNumericRoster1858 4 4 7 ∧ ¬scopeAfterFirstAxis4471858 4 4 7
+
+
+【Band91Window5Carry1858】
+source Verified/Relink/Band91Window5Carry1858.lean
+archive Seals/root-06.tar.gz
+source SHA256 83a14efd58f0cb7f584a926636aec3a18e9540713cb10b9ac35937bd70df4186
+olean SHA256 282e6276711d6896fd4a37e71bfa113b64cb4c0f094cc1b1e1346e063fb4e91f
+Strict 2.341s / 2668356KiB, audit 2.364s, K 4.398s / 2328328KiB
+theorem band91_window5_actual_carry1858
+    (z : Band91Coeff1858) (hz : Band91CoeffSystem1858 z)
+    (hold : bandCarry1818 z 10 11 band91W4Post1858) :
+    bandCarry1818 z 13 14 band91W5Post1858
+
+
+【Band91Window6Carry1858】
+source Verified/Relink/Band91Window6Carry1858.lean
+archive Seals/root-12.tar.gz
+source SHA256 0cd24a5dd63eef74c25c18497b3cf45ea5059679c50bf2ac71e04481817a84b5
+olean SHA256 817f86b302fce26060ac36b1b3e4926d3ac89759b4ac0ed982b411a9c0cf3fb4
+Strict 3.153s / 2681248KiB, audit 2.526s, K 5.519s / 2340584KiB
+theorem band91_window6_actual_carry1858
+    (z : Band91Coeff1858) (hz : Band91CoeffSystem1858 z)
+    (hold : bandCarry1818 z 13 14 band91W5Post1858) :
+    bandCarry1818 z 15 16 band91W6Post1858
+
+
+【Band91Window7Carry1858】
+source Verified/Relink/Band91Window7Carry1858.lean
+archive Seals/root-18.tar.gz
+source SHA256 a85283368d2bbfeca5b48d6a1c4aadeb366005e90a0c146642769bba5c0b63b0
+olean SHA256 4e7ba37ecdcfb6185201b33bc88c376fcfa027e9943ca58dab8c1ce4796fcd32
+Strict 2.861s / 2683324KiB, audit 2.163s, K 4.889s / 2342680KiB
+theorem band91_window7_actual_carry1858
+    (z : Band91Coeff1858) (hz : Band91CoeffSystem1858 z)
+    (hold : bandCarry1818 z 15 16 band91W6Post1858) :
+    bandCarry1818 z 17 18 band91W7Post1858
+
+
+【Band91Window8Carry1858】
+source Verified/Relink/Band91Window8Carry1858.lean
+archive Seals/root-33.tar.gz
+source SHA256 b8587e30999c65d924993e12506a9d6312f7a2e9006f6d0614605b742dd39e41
+olean SHA256 a59b5cb33be5351a2511a0ad310bea9a5eb49c0032351b827dcce18c6769dabb
+Strict 2.927s / 2684996KiB, audit 2.101s, K 4.987s / 2344816KiB
+theorem band91_window8_actual_carry1858
+    (z : Band91Coeff1858) (hz : Band91CoeffSystem1858 z)
+    (hold : bandCarry1818 z 17 18 band91W7Post1858) :
+    bandCarry1818 z 19 20 band91W8Post1858
+
+
+【Band91Window9Carry1858】
+source Verified/Relink/Band91Window9Carry1858.lean
+archive Seals/root-40.tar.gz
+source SHA256 1f5287c35d7f182ac17fd695e529fd496c4ecde3b749594bddd345593026315f
+olean SHA256 9a43729a552170a410aa0880fc6ca8b961425ba6cc53d01a458b379bcc8335c0
+Strict 2.865s / 2686176KiB, audit 2.543s, K 5.448s / 2347088KiB
+theorem band91_window9_actual_carry1858
+    (z : Band91Coeff1858) (hz : Band91CoeffSystem1858 z)
+    (hold : bandCarry1818 z 19 20 band91W8Post1858) :
+    bandCarry1818 z 21 22 band91W9Post1858
+
+
+【Band91Window10Carry1858】
+source Verified/Relink/Band91Window10Carry1858.lean
+archive Seals/root-44.tar.gz
+source SHA256 35ccfedb29e6ed3bd5e0fb9c86fb14ddc82138060a13af860f2ef3aadb10a468
+olean SHA256 a2b4be4a4a0b1b4949b87b86360619a6d910c21aa47cf83a01b7b31214a60f97
+Strict 3.223s / 2689668KiB, audit 2.753s, K 6.400s / 2349092KiB
+theorem band91_window10_actual_carry1858
+    (z : Band91Coeff1858) (hz : Band91CoeffSystem1858 z)
+    (hold : bandCarry1818 z 21 22 band91W9Post1858) :
+    bandCarry1818 z 24 24 band91W10Post1858
+
+
+【Band91Window11Carry1858】
+source Verified/Relink/Band91Window11Carry1858.lean
+archive Seals/root-28.tar.gz
+source SHA256 d5138cce7f64f3df4211ee26f743538bccc825179f3d4668222b899270d46e3d
+olean SHA256 e26f87e3330501061726d4273d78095739551f5b128cb10b78719cd28be3237b
+Strict 2.280s / 2663940KiB, audit 2.004s, K 3.153s / 2323540KiB
+theorem band91_window11_actual_carry1858
+    (z : Band91Coeff1858) (hz : Band91CoeffSystem1858 z)
+    (outside : ∀ k : Fin 91, k.val / 24 ≠ 1 → z k = 0) :
+    bandCarry1818 z 26 27 band91W11Post1858
+
+
+【Band91FirstBlockExit1858】
+source Verified/Relink/Band91FirstBlockExit1858.lean
+archive Seals/root-44.tar.gz
+source SHA256 88949061735988f4ed636fbbb4061d1b80ca409468defe27d298e7e53a1e8e83
+olean SHA256 e3597206e14fea4b4bdebd784371af2ae0b87f6535140e2d2588e43823f9fa6f
+Strict 2.875s / 2680504KiB, audit 3.711s, K 6.612s / 2349340KiB
+theorem band91_first_block_zero1858
+    (z : Band91Coeff1858) (hz : Band91CoeffSystem1858 z)
+    (k : Fin 91) (hk : k.val / 24 = 0) : z k = 0
+
+
+【PureNumericRosterCountBound1949】
+source Verified/Relink/PureNumericRosterCountBound1949.lean
+archive Seals/root-10.tar.gz
+source SHA256 9a84f01cd17512d06b4fb82fc20ffce92f6078382459eb718aec7e84138e0647
+olean SHA256 cf90edbd3e6f12e8ccbea9f9bb331d4cffba1418c1962f6894d55eefe371f2da
+Strict 3.058s / 2667764KiB, audit 1.904s, K 3.579s / 2331932KiB
+theorem pure_roster_count_bound1949 {a b c r : ℕ}
+    (h : PureNumericRoster1858 a b c r) : 7*r+2*a ≤ 4*(a*b)
+
+
+【PureNumericRosterMultiCount1949】
+source Verified/Relink/PureNumericRosterMultiCount1949.lean
+archive Seals/root-17.tar.gz
+source SHA256 bb88db4498ce6eba83e5221b8cc52229da8ccb101412383f79c65b97271df3b7
+olean SHA256 a033cb8494e23a98ba923cad59e6a11797e3e3e422745c7fa40475e2938ef121
+Strict 2.433s / 2671804KiB, audit 1.677s, K 2.844s / 2331752KiB
+theorem pure_roster_class_lt_axis1949 {a b c r : ℕ}
+    (h : PureNumericRoster1858 a b c r) (hk : 2≤h.k) (j : Fin h.k) : h.n j < a
+
+theorem pure_roster_multiclass_count_bound1949 {a b c r : ℕ}
+    (h : PureNumericRoster1858 a b c r) (hk : 2≤h.k) : 11*r+3*a ≤ 6*(a*b)
+
+
+【PureNumericRosterBounds1949】
+source Verified/Relink/PureNumericRosterBounds1949.lean
+archive Seals/root-23.tar.gz
+source SHA256 af7c9fe7aa05878ee92df9d025d5b56038a7396de4808f25709be88e408ab0ab
+olean SHA256 09e5d6ab4af3969d0ed3d0dccc3788b424af8ce55cfe8e32aa7ac447379dfc37
+Strict 3.129s / 3413304KiB, audit 2.743s, K 3.914s / 3048476KiB
+theorem pure_numeric_roster_le_four_thirds1949 {a b c : ℕ}
+    (hs : Strict a b c) (hh : pureNumericRosterHit1858 a b c) : 3*c ≤ 4*L a b
+
+theorem pure_numeric_roster_not_projective1949 {a b c : ℕ}
+    (hs : Strict a b c) (h : L a b+b<c) : ¬ pureNumericRosterHit1858 a b c
+
+theorem pure_numeric_roster_not_upper471949 {a b c : ℕ}
+    (hs : Strict a b c) (ha : 25≤a) (h : 2*L a b≤c+5) : ¬ pureNumericRosterHit1858 a b c
+
+theorem pure_numeric_roster_multiclass_le_six_fifths1949 {a b c : ℕ}
+    (hs : Strict a b c) (h : PureNumericRoster1858 a b c (expected a b c)) (hk : 2≤h.k) : 5*c ≤ 6*L a b
+
+theorem pure_roster_single_class_above_six_fifths1949 {a b c : ℕ}
+    (hs : Strict a b c) (h : PureNumericRoster1858 a b c (expected a b c))
+    (hc : 6*L a b < 5*c) : h.k = 1
+
+
+【PureQuotaInterval1949】
+source Verified/Relink/PureQuotaInterval1949.lean
+archive Seals/root-19.tar.gz
+source SHA256 048a8f3e4f0db0187dcbd6885c5b72bfdb78fdb01c1ba18ec37b1ad385959486
+olean SHA256 54f4bd43f461f1a6b2158c4e48b889a4b0b708161c87c6b792dfa9dae406120a
+Strict 2.796s / 2667900KiB, audit 2.053s, K 3.381s / 2331748KiB
+theorem quota_fin_interval_sum1949 (a : ℕ) :
+    ∀ (l u : Fin a → ℕ) (T : ℕ),
+      (∀ i, l i ≤ u i) → (∑ i, l i) ≤ T → T ≤ (∑ i, u i) →
+      ∃ q : Fin a → ℕ, (∀ i, l i ≤ q i ∧ q i ≤ u i) ∧ (∑ i, q i) = T
+
+theorem quota_capacity_box1949 (w g t q C : ℕ) (ht : 0<t) (hg : g≤C) :
+    g+(w+1)*((q+t-1)/t) ≤ C ↔ q ≤ ((C-g)/(w+1))*t
+
+theorem quota_demand_box1949 (w q X : ℕ) (D : ℤ) (hw : 0<w) :
+    D ≤ ((X+w*q : ℕ) : ℤ) ↔ (D-(X:ℤ)).toNat ⌈/⌉ w ≤ q
+
+
+【PureQuotaFixedClass1949】
+source Verified/Relink/PureQuotaFixedClass1949.lean
+archive Seals/root-24.tar.gz
+source SHA256 3ad4bd0f44914c2adcdaef7aa6df041959431987a3af85d944888dc129b12757
+olean SHA256 30c9b04a6f3a4a6a7047d11ce6cb60da13122c52eb0a2f48673b7c646113ace9
+Strict 2.478s / 2665736KiB, audit 1.952s, K 3.249s / 2331276KiB
+theorem quota_fixed_class_feasible_iff1949 {a : ℕ} (w Qmax T : ℕ)
+    (K C t X : Fin a → ℕ) (D : Fin a → ℤ) (ht : ∀ i, 0<t i) :
+    let lo := fun i => max (2*(2*(w+1)-1))
+      (if w=0 then 0 else ((D i-(X i:ℤ)).toNat ⌈/⌉ w))
+    let up := fun i => min Qmax (((C i-K i)/(w+1))*t i)
+    (∃ q : Fin a → ℕ, (∑ i, q i) = T ∧ ∀ i,
+      2*(2*(w+1)-1) ≤ q i ∧ q i ≤ Qmax ∧
+        K i+(w+1)*((q i+t i-1)/t i) ≤ C i ∧
+        D i ≤ ((X i+w*q i : ℕ) : ℤ)) ↔
+    (∀ i, K i ≤ C i) ∧ (w=0 → ∀ i, D i ≤ (X i:ℤ)) ∧
+      (∀ i, lo i ≤ up i) ∧ (∑ i, lo i) ≤ T ∧ T ≤ (∑ i, up i)
+
+
+【X2CotypeActualYWitnesses1949】
+source Verified/Central/X2CotypeActualYWitnesses1949.lean
+archive Seals/roster-06.tar.gz
+source SHA256 5ba2f39f554f605a86949292a71584fe37834c0dd0497a6cdb19d0fce129b457
+olean SHA256 15128eb72eaf694e4d9b90c093ce21702c00ca4e1551da022c5186b5a16c8369
+Strict 6.042s / 2459976KiB, audit 4.880s, K 15.679s / 2116164KiB
+theorem x2_cotype_actual_y_witnesses1949 [Fintype G]
+    (next out : G → G) (star : ∀u,Q u ⊕ T u)
+    (e : ∀u,F u ≃ A u ⊕ (D u ⊕ OC u) ⊕ EC u)
+    (hc : ∀u,Fintype.card (F u) = m u)
+    (ha : ∀u,Fintype.card (A u) = m u + m (next u) - b)
+    (ho : ∀u,Fintype.card (D u ⊕ OC u) = m u + m (out u) - b)
+    (hm : ∀u,m u ≤ b)
+    (hPair : ∀u v : G,u ≠ v → b ≤ m u + m v)
+    (hn : ∀u,u ≠ next u) (hout : ∀u,u ≠ out u) (hno : ∀u,next u ≠ out u)
+    (hTriple : ∀u,m u + m (next u) + m (out u) ≤ 2*b)
+    (q₀ : Ω ⊕ (Σu,CotypeOwnerSlot1444 (B u) (Q u ⊕ T u) J₀
+      (A u) (D u) (OC u) (EC u) (C u) UType[u,next u] UType[u,out u] (Fin (m u))) → ℂ) :
+    let Own := fun u => cotypeOwnerRaw1352 (K:=ℂ) (m:=m) (b:=b) u
+    let NB := fun (x : Ω → ℂ) u => (cotypeUniversalIntersection1352 (Own u) (Own (next u))).map (eval x)
+    let OB := fun (x : Ω → ℂ) u => (cotypeUniversalIntersection1352 (Own u) (Own (out u))).map (eval x)
+    let MB := fun (x : Ω → ℂ) u => (Own u).map (eval x)
+    let Rec := fun t => decodeNative0203 (x2CotypeNativeChart1444 (J₀:=J₀) (WC:=C) star e NB OB MB t)
+    (∀u,(cotypeOwnerSource1444 (fun j => q₀ (.inr ⟨u,j⟩)) (star u) (e u)).det ≠ 0) →
+    ∀u, ∃ t, Function.Injective (nativeFullY0203 ((Rec t).donor u))
+
+
+【X2CotypeGenericGuard1949】
+source Verified/Central/X2CotypeGenericGuard1949.lean
+archive Seals/roster-06.tar.gz
+source SHA256 bba75818133db442e6ed8348fdbc14b0884720c9d8478f0c535f7a3e509a6a55
+olean SHA256 f6febd6fb548dcbd70986e968547243812cb11ad973f64f3d92171acda39b8dc
+Strict 6.220s / 2467908KiB, audit 4.721s, K 16.035s / 2122924KiB
+theorem x2_cotype_generic_guard1949
+    (next out : G → G) (star : ∀u,Q u ⊕ T u)
+    (e : ∀u,F u ≃ A u ⊕ (D u ⊕ OC u) ⊕ EC u)
+    (hc : ∀u,Fintype.card (F u) = m u)
+    (ha : ∀u,Fintype.card (A u) = m u + m (next u) - b)
+    (hOut : ∀u,Fintype.card (D u ⊕ OC u) = m u + m (out u) - b)
+    (hm : ∀u,m u ≤ b)
+    (hPair : ∀u v : G,u ≠ v → b ≤ m u + m v)
+    (hn : ∀u,u ≠ next u) (ho : ∀u,u ≠ out u) (hno : ∀u,next u ≠ out u)
+    (hTriple : ∀u,m u + m (next u) + m (out u) ≤ 2*b)
+    (g p : G) (SY : YTopSplit0203 ℂ B Q T g (Fin b) (Fin (b-m g)))
+    (SZ : ZTopSplit0203 ℂ B Q T g p J₀ J) (q₀ : Raw[next,out] → ℂ) :
+    let Own := fun u => cotypeOwnerRaw1352 (K:=ℂ) (m:=m) (b:=b) u
+    let Nxt := fun u => cotypeUniversalIntersection1352 (Own u) (Own (next u))
+    let Out := fun u => cotypeUniversalIntersection1352 (Own u) (Own (out u))
+    let NB := fun (x : Ω → ℂ) u => (Nxt u).map (eval x)
+    let OB := fun (x : Ω → ℂ) u => (Out u).map (eval x)
+    let MB := fun (x : Ω → ℂ) u => (Own u).map (eval x)
+    let Pnext := fun (x : Ω → ℂ) u => cotypeNeighborQuot1702 x (next u)
+    cotypeNativeGuard1444 (WC:=C) star e NB OB MB g p SY SZ Pnext q₀ →
+    Generic (cotypeNativeGuard1444 (WC:=C) star e NB OB MB g p SY SZ Pnext)
+
+
+【X2CotypeChartPhysicalKernel1949】
+source Verified/Central/X2CotypeChartPhysicalKernel1949.lean
+archive Seals/roster-02.tar.gz
+source SHA256 cfdbd9ba3a932ea1f3771788d3057a8127fafa7f8602ddd931f2ab887c8af315
+olean SHA256 0e2866700950663766e0ffe9b67ee42b4ed5115fd27061840575bcd364961489
+Strict 5.832s / 2452800KiB, audit 4.581s, K 15.715s / 2115280KiB
+theorem x2_cotype_chart_physical_kernel1949
+    (next out : G → G) (star : ∀u,Q u ⊕ T u)
+    (e : ∀u,F u ≃ A u ⊕ (D u ⊕ OC u) ⊕ EC u)
+    (hc : ∀u,Fintype.card (F u) = m u)
+    (ha : ∀u,Fintype.card (A u) = m u + m (next u) - b)
+    (t : Ω ⊕ (Σu,CotypeOwnerSlot1444 (B u) (Q u ⊕ T u) J₀
+      (A u) (D u) (OC u) (EC u) (C u) UType[u,next u] UType[u,out u] (Fin (m u))) → ℂ) :
+    let x := t ∘ Sum.inl
+    let Pnext := fun u => cotypeNeighborQuot1702 x (next u)
+    let Own := fun u => cotypeOwnerRaw1352 (K:=ℂ) (m:=m) (b:=b) u
+    let NB := fun (x : Ω → ℂ) u => (cotypeUniversalIntersection1352 (Own u) (Own (next u))).map (eval x)
+    let OB := fun (x : Ω → ℂ) u => (cotypeUniversalIntersection1352 (Own u) (Own (out u))).map (eval x)
+    let MB := fun (x : Ω → ℂ) u => (Own u).map (eval x)
+    let Rec := decodeNative0203 (x2CotypeNativeChart1444 star e NB OB MB t)
+    let U := fun u => (cotypeOwnerEval1352 x u).mulVecLin.range
+    (∀u,Function.Injective (cotypeOwnerEval1352 x u).mulVec) →
+    (∀u,U u ⊔ U (next u) = ⊤) →
+    (∀u,U u ⊔ U (out u) = ⊤) →
+    (∀u,(cotypeOwnerSource1444 (fun j => t (.inr ⟨u,j⟩)) (star u) (e u)).det ≠ 0) →
+    (∀u,Function.Injective (nativeFullY0203 (Rec.donor u))) →
+    NativeKernelCondition0203 Rec Pnext
+
+
+【X2ActualWitnessTopSplit1949】
+source Verified/Central/X2ActualWitnessTopSplit1949.lean
+archive Seals/minor-02.tar.gz
+source SHA256 b0a0cecf5beb109d433de65eb083798684a9ae8f00de7569e9c5871b40ba329f
+olean SHA256 8ce7f8184ca1aaef30b3761dcaf2dbda089e0db9c32fb4ef5262eb16fa496121
+Strict 3.300s / 2424636KiB, audit 2.550s, K 6.106s / 2100104KiB
+theorem actual_witness_top_split1858
+    {K T F N I : Type*} [Field K] [Infinite K] [Fintype T] [Fintype F] [Fintype N] [Fintype I]
+    (J : T → (F→K) →ₗ[K] (N→K)) (seed : T)
+    (hJ : ∀ w,Function.Injective (J w))
+    (hDim : finrank K (N→K) = finrank K (F→K) + finrank K (I→K)) :
+    ∃ SY : (N→K) ≃ₗ[K] (F→K) × (I→K),
+      ∀ w,Function.Bijective (frameTop0203 SY (J w))
+
+
+【FirstAxis469P4Live1949】
+source Verified/G9/FirstAxis469P4Live1949.lean
+archive Seals/local-09.tar.gz
+source SHA256 e1e66bc5b1bb1f2e96b7fa2815d8adfcbc78252d9892959d21cdace30c36c706
+olean SHA256 cf865237cdac8b5008dbf63f779f39f3dc1e996133c8635ad344b16481c48c33
+Strict 3.596s / 3427976KiB, audit 2.476s, K 3.060s / 3052868KiB
+theorem first_axis_469_p37_live1949 :
+    Strict 4 6 9 ∧ scopeAfterG29D2425660203 4 6 9 ∧
+      Cap scopeAfterG29D2425660203 4 6 9
+
+theorem first_axis_469_p4_live1949 : Strict 4 6 9 ∧
+    scopeAfterFirstAxis4471858 4 6 9 ∧ Cap scopeAfterFirstAxis4471858 4 6 9
+
+
+【Band91LiveAfter4471949】
+source Verified/G9/Band91LiveAfter4471949.lean
+archive Seals/local-08.tar.gz
+source SHA256 f41843131acf5c2598aca9d76cb04f9ee08b1b15d30502218f8cdcc1ae41932c
+olean SHA256 6ea01ac5e32b7276003088f8f2b8d7da30a93713f3e40f3117ed78614e2b1f35
+Strict 2.534s / 3404376KiB, audit 2.442s, K 4.183s / 3054068KiB
+theorem band91_live_after_first_axis_4471949 :
+    Strict 13 13 91 ∧ scopeAfterFirstAxis4471858 13 13 91 ∧
+      Cap scopeAfterFirstAxis4471858 13 13 91
+
+
+【X2MassPairFrameR21949】
+source Verified/Central/X2MassPairFrameR21949.lean
+archive Seals/roster-01.tar.gz
+source SHA256 b44e42eaf60af500b3fdad73c8065ca2391333ac3998cfd054b6cb8e77f5a373
+olean SHA256 0e0eab7a5b06190fd40af45f92ba3954f9baad3dcc9ba5594d0ba5f8be456e6f
+Strict 5.143s / 2431304KiB, audit 4.462s, K 15.334s / 2090312KiB
+theorem anchorFrame_disjoint1858 (q : A ⊕ C) (d ds : PairLabels0134 A B C → k)
+    (hd : ∀ l, d l ≠ 0)
+    (hminor : ∀ a, d (.inl (.inl a))*ds (.inl (.inr a)) ≠
+      d (.inl (.inr a))*ds (.inl (.inl a))) :
+    Disjoint (LinearMap.range (anchorFrame1858 q d))
+      (LinearMap.range (anchorStar1858 q ds))
+
+
+【X2ActualWitnessJointTopR21949】
+source Verified/Central/X2ActualWitnessJointTopR21949.lean
+archive Seals/minor-01.tar.gz
+source SHA256 0893b521093d27f974da319b99343027873eaec4bb776273e61e3ede3bb1c844
+olean SHA256 f40e29b5055f61c1deba31effae0d87501a6ae8c36704398c48c5905205b27fb
+Strict 3.448s / 2348436KiB, audit 2.288s, K 5.920s / 2026520KiB
+theorem actual_witness_joint_top1858
+    {K T F N : Type*} [Field K] [Infinite K] [Fintype T] [Fintype F] [Fintype N]
+    (J : T → (F→K) →ₗ[K] (N→K)) (hJ : ∀ w,Function.Injective (J w)) :
+    ∃ P : (N→K) →ₗ[K] (F→K), ∀ w, Function.Bijective (P.comp (J w))
+
