@@ -1,0 +1,1606 @@
+
+=== EarlyActivePerm0338 SHA 67412c0e6657961cf13a38003b14fd0e17a8c32de1fb03218b7f0599e3a6d137 ===
+import PureCanonicalActive2253
+import OuterShiftBudget2033
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+/-- One physical donor goes intact to each receiver of an arbitrary legal
+permutation. Only its actually used width class is constrained at that
+receiver; all tangent points are supplied by the existing active packet
+construction. -/
+theorem grid_of_active_permutation0338 {a b c r : ℕ} {J : Type} [Fintype J] [DecidableEq J]
+    (ha : 3≤a) (M : Fin a → ℕ) (hR : (∑ i,M i)=r)
+    (d : Fin a → J) (w : J → ℕ) (ρ : Fin a ≃ Fin a)
+    (hLeg : ∀ i,i≠ρ i ∧ finRotate a i≠ρ i)
+    (hpacket : ∀ i,w (d i)+1≤M i) (bm : ∀ g,M g≤b)
+    (ct : ∀ g,M g+M ((finRotate a).symm g)<c)
+    (full : ∀ g,b≤M g+M ((finRotate a).symm g))
+    (hwidth : ∀ i,w (d i)=M i+M (finRotate a i)-b)
+    (hsize : ∀ g,2*w (d (ρ.symm g))+1≤c-(M g+M ((finRotate a).symm g)))
+    (hslot : ∀ g,
+      let i := ρ.symm g
+      let t := c-(M g+M ((finRotate a).symm g))
+      (w (d i)+1)*((M i+t-1)/t)≤b-M g)
+    (hx : ∀ g,
+      let i := ρ.symm g
+      let t := c-(M g+M ((finRotate a).symm g))
+      (((b-M g)*t : ℕ):ℤ)-((r-M g-M ((finRotate a).symm g) : ℕ):ℤ) ≤
+        ((w (d i)*M i : ℕ):ℤ)) : GridSpan a b c r := by
+  let Q := thirdShiftQuota102 ρ M d
+  let plan := thirdShiftPhysicalPlan102 ρ M d (fun j => w j+1)
+    (fun i g => i≠g ∧ finRotate a i≠g) hLeg (fun _ => Nat.succ_pos _) hpacket
+  apply grid_of_canonical_pure_physical_plan_active2253 ha M (roster_of_count102 M hR)
+    d Q w plan bm ct full
+  · intro i
+    have hf : b≤M i+M (finRotate a i) := by
+      simpa only [Equiv.symm_apply_apply,Nat.add_comm] using full (finRotate a i)
+    rw [hwidth]
+    have hm := bm (finRotate a i)
+    omega
+  · intro g j hj
+    have hh : j=d (ρ.symm g) := by
+      by_contra h
+      change 0 < (if d (ρ.symm g)=j then M (ρ.symm g) else 0) at hj
+      simp [Ne.symm h] at hj
+    subst j
+    exact hsize g
+  · intro g
+    have ht : 0<c-(M g+M ((finRotate a).symm g)) := Nat.sub_pos_of_lt (ct g)
+    rw [third_shift_weighted_slot102 ρ M d w g ht]
+    exact hslot g
+  · intro g
+    rw [hR,third_shift_weighted_delivery102 ρ M d w]
+    exact hx g
+
+#print axioms grid_of_active_permutation0338
+end RectangularH3.EarlyTransport46
+
+
+=== EarlyActiveGate0338 SHA 35f37a783fee96d04ad9c47b0157110a7fa8c0105af74f0e89895bc2600c9b58 ===
+import EarlyActivePerm0338
+import ThirdOfficialAfterRestored387Ends
+
+namespace RectangularH3.Backwards107
+open scoped BigOperators
+open EarlyTransport46
+
+def activeWidth0338 {a : ℕ} (M : Fin a→ℕ) (b : ℕ) (i : Fin a) : ℕ :=
+  M i+M (finRotate a i)-b
+
+/-- Actual arithmetic one-packet-per-source active-permutation gate.
+There is no geometry or field rank hypothesis in this witness. -/
+def ActivePermutationGate0338 (a b c r : ℕ) : Prop :=
+  ∃ M : Fin a→ℕ, ∃ ρ : Fin a ≃ Fin a,
+    (∑ i,M i)=r ∧
+    (∀ i,i≠ρ i ∧ finRotate a i≠ρ i) ∧
+    (∀ i,activeWidth0338 M b i+1≤M i) ∧
+    (∀ g,M g≤b) ∧
+    (∀ g,M g+M ((finRotate a).symm g)<c) ∧
+    (∀ g,b≤M g+M ((finRotate a).symm g)) ∧
+    (∀ g,2*activeWidth0338 M b (ρ.symm g)+1≤c-(M g+M ((finRotate a).symm g))) ∧
+    (∀ g,let i:=ρ.symm g
+         let t:=c-(M g+M ((finRotate a).symm g))
+         (activeWidth0338 M b i+1)*((M i+t-1)/t)≤b-M g) ∧
+    (∀ g,let i:=ρ.symm g
+         let t:=c-(M g+M ((finRotate a).symm g))
+         (((b-M g)*t : ℕ):ℤ)-((r-M g-M ((finRotate a).symm g):ℕ):ℤ)≤
+           ((activeWidth0338 M b i*M i : ℕ):ℤ))
+
+theorem grid_of_active_gate0338 {a b c r : ℕ} (ha : 3≤a)
+    (H : ActivePermutationGate0338 a b c r) : GridSpan a b c r := by
+  obtain ⟨M,ρ,hR,hleg,hp,hm,ht,hfull,hs,hslot,hx⟩:=H
+  exact grid_of_active_permutation0338 ha M hR (fun i=>i) (activeWidth0338 M b)
+    ρ hleg hp hm ht hfull (fun _=>rfl) hs hslot hx
+
+def activePermutationHit0338 : Scope :=
+  fun a b c => ActivePermutationGate0338 a b c (expected a b c)
+
+theorem valid_active_permutation0338 : Valid activePermutationHit0338 := by
+  intro a b c hs hp
+  exact grid_of_active_gate0338 (by have:=hs.first;omega) hp
+
+#print axioms grid_of_active_gate0338
+#print axioms valid_active_permutation0338
+end RectangularH3.Backwards107
+
+
+=== FirstAxis72736P1104Live0338 SHA e8df5c12a0700f330ded92ed1992d110b45fc99bd95908bbef259a0959b9be87 ===
+import OfficialAfterA17FifthD9AndD71104
+
+namespace RectangularH3.Backwards107
+
+/-- Candidate exact a=7 right endpoint in the unchanged 1104 prefix. -/
+theorem first_axis_seven_27_36_point1104_live0338 :
+    Strict 7 27 36 ∧ scopeAfterA17FifthD9AndD71104 7 27 36 ∧
+      Cap scopeAfterA17FifthD9AndD71104 7 27 36 := by
+  have hcap (P : Scope) : Cap P 7 27 36 := fun _ _ => by decide +kernel
+  have hr : expected 7 27 36 = 101 := by decide
+  refine ⟨⟨by decide,by decide,by decide,by decide⟩,?_,hcap _⟩
+  norm_num [scopeAfterA17FifthD9AndD71104,case3aD7FixedRankHit1031,scopeAfterThirdWingA17FifthD91031,scopeAfterCase3aD9A17Fourth1031,case3aD9FixedRankHit1031,thirdWingA17FifthD9Hit1031,scopeAfterThirdWingA17Fourth1015,thirdWingA17FourthHit1015,scopeAfterCase3aTwoOddA17Third1000,sharedSpineCase3aTwoOddResidualHit1000,scopeAfterThirdWingA17Third0959,thirdWingA17ThirdHit0959,scopeAfterCase3aTwoAndHighInteger0941,sharedSpineCase3aHighIntegerHit0941,sharedSpineCase3aHighHit0848,scopeAfterCase3aTwoInteger0941,sharedSpineCase3aTwoIntegerHit0941,scopeAfterCase3aLowIntegerCombined0925,scopeBeforeCase3aLowIntegerCombined0925,sharedSpineCase3aLowIntegerHit0925,scopeAfterThirdWingA17First0925,thirdWingA17SecondHit0925,thirdWingA17FirstHit0910,deficit,
+    scopeBeforeCase3a0848,thirdWingA16FifthHit0828,scopeAfterWingA16Fourth0828,scopeAfterWingA16Third0808,thirdWingA16FourthHit0808,scopeAfterWingA16Second0749,thirdWingA16ThirdHit0749,scopeAfterWingA16First0734,scopeAfterAllPencilSpare0702,thirdWingA16FirstHit0718,thirdWingA16SecondHit0734,hcap,hr,afterHit,full,finiteNegative387HitNext,
+    thirdMatchingResidueHitNext,thirdPencilHitNext,thirdSpareOwnerHitNext,sixOneActualHit,
+    thirdG9PureHitNext,thirdArchiveBinaryHitNext,thirdWideNonFourHitNext,thirdDirectFourHitNext,
+    thirdAllFourHitNext,thirdArchiveOutsideHitNext,archiveWingConstructiveHitNext,
+    thirdWingG9PureHit2305,thirdWingThinA14FirstHit2329,thirdWingThinA14SecondHit2348,
+    thirdWingThinA15FirstHit0004,thirdWingThinA15SecondHit0004,thirdWingThinA15ThirdHit0024,
+    centeredSevenPairedHit0115,bandCheapHit0158,allPencilSpareHit0243,
+    ShortPencil.Wide.Certified,ShortPencil.Wide.Gate,ShortPencil.Wide.slots,
+    Packet.Multi.Spare.Slice,allBoundaryMatchingHit0702,Boundary.Matching.Covers,
+    Boundary.Matching.Gate,Boundary.Matching.maxOwners,L,Upper]
+
+
+
+#print axioms first_axis_seven_27_36_point1104_live0338
+end RectangularH3.Backwards107
+
+
+=== FirstAxis72736OldEarly0338 SHA 715782b5e2b7d034d33cba2ed594887aeccfd9b18a967dba58fbc25963e2c381 ===
+import FirstAxis447CutPureRoster1858
+import FirstAxis72736P1104Live0338
+namespace RectangularH3.Backwards107
+
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+
+
+theorem first_axis_seven_27_36_old_early0338 :
+    Strict 7 27 36 ∧ scopeAfterAdaptiveBalanced2258 7 27 36 ∧
+      Cap scopeAfterAdaptiveBalanced2258 7 27 36 := by
+  obtain ⟨hs,h0,_⟩ := first_axis_seven_27_36_point1104_live0338
+  have hr : expected 7 27 36 = 101 := by decide +kernel
+  have hcap (P : Scope) : Cap P 7 27 36 := fun _ _ => by decide +kernel
+  have h39 : ¬ higherWideSqrtHit1828 7 27 36 := by
+    intro h
+    exact (by decide : ¬ 350 ≤ 27) h.1
+  have h40 : ¬ sharedSpineCase3aHighHit0848 7 27 36 := by
+    norm_num [sharedSpineCase3aHighHit0848,L,deficit,hr]
+  have h41 : ¬ higherStaticBudgetHit2018 7 27 36 := by
+    rintro ⟨k,n,B,hk,_,hn,_,_,_,_,hbound,_,_,_,_⟩
+    norm_num [deficit,hr,L] at hbound
+    omega
+  have h42 : ¬ wingA17Next5Hit2018 7 27 36 := by norm_num [wingA17Next5Hit2018]
+  have h43 : ¬ wingA17Next6Hit2018 7 27 36 := by norm_num [wingA17Next6Hit2018]
+  have h44 : ¬ wingA17LastHit2232 7 27 36 := by norm_num [wingA17LastHit2232]
+  have h45 : ¬ balancedQuotaHit2232 7 27 36 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 7) h.1
+  have h46 : ¬ d8PaperHit2232 7 27 36 := by norm_num [d8PaperHit2232,hr]
+  have h47 : ¬ adaptiveBalancedQuotaHit2258 7 27 36 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 7) h.1
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h47⟩
+  refine ⟨?_,hcap _,h46⟩
+  refine ⟨?_,hcap _,h45⟩
+  refine ⟨?_,hcap _,h44⟩
+  refine ⟨?_,hcap _,h43⟩
+  refine ⟨?_,hcap _,h42⟩
+  refine ⟨?_,hcap _,h41⟩
+  refine ⟨?_,hcap _,h40⟩
+  exact ⟨h0,hcap _,h39⟩
+
+#print axioms first_axis_seven_27_36_old_early0338
+end RectangularH3.Backwards107
+
+
+=== OddT4NotCyclic0338 SHA e62a656e54e529296c0e39ec0acb72743a45cbac77def9a0339fc8ccb19c793f ===
+import CyclicShiftNativeGate0338
+import Plateau
+import Mathlib.Tactic.Linarith
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+open scoped Nat BigOperators
+
+theorem odd_t4_a7_rank_ten0338 {m : ℕ} (hm : 13≤m) (hu : m≤45) :
+    expected 7 (2*m+1) (2*m+10)=7*m+10 := by
+  unfold expected
+  rw [show 7+(2*m+1)+(2*m+10)-2=4*m+16 by omega]
+  apply (ceil_eq_iff (show 0<4*m+16 by omega) (show 0<7*m+10 by omega)).mpr
+  rw [show 7*m+10-1=7*m+9 by omega]
+  constructor <;> nlinarith only [hm,hu]
+
+/-- For this nonmaximum odd fourth-diagonal rank, the old all-width size
+gate allows only widths ≤2. The odd-cycle sum forces a width-one seam
+where the insufficient weighted packet capacity contradicts m≥13.
+This disproves the simpler gate, not GridSpan. -/
+theorem odd_t4_a7_no_cyclic0338 {m : ℕ} (hm : 13≤m) (hu : m≤45) :
+    ¬cyclicShiftNativeHit0338 7 (2*m+1) (2*m+10) := by
+  rintro ⟨M,H⟩
+  have hR := odd_t4_a7_rank_ten0338 hm hu
+  have htot := H.total
+  rw [hR] at htot
+  let D : Fin 7→ℕ := cyclicWidth0338 (2*m+1) M
+  have hpair (i : Fin 7) : M i+M (finRotate 7 i)=2*m+1+D i := by
+    have hf := H.full (finRotate 7 i)
+    rw [Equiv.symm_apply_apply] at hf
+    change M i+M (finRotate 7 i)=2*m+1+(M i+M (finRotate 7 i)-(2*m+1))
+    omega
+  have hD (i : Fin 7) : D i≤2 := by
+    have hs := H.size (finRotate 7 i) i
+    rw [Equiv.symm_apply_apply] at hs
+    change 2*D i+1≤2*m+10-(M (finRotate 7 i)+M i) at hs
+    rw [Nat.add_comm (M (finRotate 7 i)) (M i),hpair i] at hs
+    omega
+  have h0 : M 0+M 1=2*m+1+D 0 := by simpa only [show finRotate 7 0=1 by decide] using hpair 0
+  have h1 : M 1+M 2=2*m+1+D 1 := by simpa only [show finRotate 7 1=2 by decide] using hpair 1
+  have h2 : M 2+M 3=2*m+1+D 2 := by simpa only [show finRotate 7 2=3 by decide] using hpair 2
+  have h3 : M 3+M 4=2*m+1+D 3 := by simpa only [show finRotate 7 3=4 by decide] using hpair 3
+  have h4 : M 4+M 5=2*m+1+D 4 := by simpa only [show finRotate 7 4=5 by decide] using hpair 4
+  have h5 : M 5+M 6=2*m+1+D 5 := by simpa only [show finRotate 7 5=6 by decide] using hpair 5
+  have h6 : M 6+M 0=2*m+1+D 6 := by simpa only [show finRotate 7 6=0 by decide] using hpair 6
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one] at htot
+  change M 0+(M 1+(M 2+(M 3+(M 4+(M 5+M 6)))))=7*m+10 at htot
+  have d0:=hD 0
+  have d1:=hD 1
+  have d2:=hD 2
+  have d3:=hD 3
+  have d4:=hD 4
+  have d5:=hD 5
+  have d6:=hD 6
+  have low0 : 1≤D 0 := by omega
+  have low1 : 1≤D 1 := by omega
+  have low2 : 1≤D 2 := by omega
+  have low3 : 1≤D 3 := by omega
+  have low4 : 1≤D 4 := by omega
+  have low5 : 1≤D 5 := by omega
+  have low6 : 1≤D 6 := by omega
+  have bound0 : m+1≤M 0 ∧ M 0≤m+2 := by omega
+  have bound1 : m+1≤M 1 ∧ M 1≤m+2 := by omega
+  have bound2 : m+1≤M 2 ∧ M 2≤m+2 := by omega
+  have bound3 : m+1≤M 3 ∧ M 3≤m+2 := by omega
+  have bound4 : m+1≤M 4 ∧ M 4≤m+2 := by omega
+  have bound5 : m+1≤M 5 ∧ M 5≤m+2 := by omega
+  have bound6 : m+1≤M 6 ∧ M 6≤m+2 := by omega
+  have hb (i : Fin 7) : m+1≤M i ∧ M i≤m+2 := by
+    fin_cases i <;> assumption
+  have hOne : ∃ i,D i=1 := by
+    by_contra! hn
+    have e0:=hn 0
+    have e1:=hn 1
+    have e2:=hn 2
+    have e3:=hn 3
+    have e4:=hn 4
+    have e5:=hn 5
+    have e6:=hn 6
+    omega
+  obtain ⟨i,hi⟩:=hOne
+  let g := finRotate 7 i
+  let j := (thirdRotate102 7).symm g
+  have hpg := hpair i
+  rw [hi] at hpg
+  have hMg : M g=m+1 := by dsimp [g];have := (hb i).1;have := (hb (finRotate 7 i)).1;omega
+  have hMi : M i=m+1 := by have := (hb i).1; dsimp [g] at hMg;omega
+  have hDel := H.delivery g
+  change ((((2*m+1-M g)*(2*m+10-(M g+M ((finRotate 7).symm g))) : ℕ):ℤ)-
+    ((expected 7 (2*m+1) (2*m+10)-M g-M ((finRotate 7).symm g):ℕ):ℤ))≤
+      ((D j*M j : ℕ):ℤ) at hDel
+  have hBack : (finRotate 7).symm g=i := Equiv.symm_apply_apply _ _
+  rw [hBack,hMg,hMi,hR,show 2*m+1-(m+1)=m by omega,
+      show 2*m+10-(m+1+(m+1))=8 by omega,
+      show 7*m+10-(m+1)-(m+1)=5*m+8 by omega] at hDel
+  have hBound : D j*M j≤2*(m+2) := Nat.mul_le_mul (hD j) (hb j).2
+  have hB : ((D j*M j:ℕ):ℤ) ≤ ((2*(m+2):ℕ):ℤ) := by exact_mod_cast hBound
+  push_cast at hB hDel
+  omega
+
+#print axioms odd_t4_a7_rank_ten0338
+#print axioms odd_t4_a7_no_cyclic0338
+end RectangularH3.Backwards107
+
+
+=== OddT4A7L10Window0338 SHA 74da1316715d1f51e4b65e0060160effb9c4281416ef0479b630de7443566acd ===
+import EarlyActiveGate0338
+import Plateau
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+namespace RectangularH3.EarlyTransport46
+open RectangularH3.Backwards107
+open scoped BigOperators Nat
+private def u : Fin 7 → ℕ := fun i => (#[0,4,3,0,5,2,3] : Array ℕ)[i.val]!
+private def M (m : ℕ) (i : Fin 7) : ℕ := m-1+u i
+private def d : Fin 7 → Fin 5 := fun i => (#[1,4,0,2,4,2,0] : Array (Fin 5))[i.val]!
+private def ρ : Fin 7 ≃ Fin 7 where
+  toFun i := (#[4,0,5,6,3,1,2] : Array (Fin 7))[i.val]!
+  invFun i := (#[1,5,6,4,0,2,3] : Array (Fin 7))[i.val]!
+  left_inv := by decide +kernel
+  right_inv := by decide +kernel
+
+private theorem legal : ∀ i,i≠ρ i ∧ finRotate 7 i≠ρ i := by decide +kernel
+
+/-- Every inequality consumed by the active donor permutation is purely
+arithmetic in the affine owner sizes. No physical rank check is enumerated. -/
+private def budget (m : ℕ) : Prop :=
+  (∑ i,M m i)=7*m+10 ∧
+  (∀ i,(d i).val+1≤M m i) ∧
+  (∀ g,M m g≤2*m+1) ∧
+  (∀ g,M m g+M m ((finRotate 7).symm g)<2*m+10) ∧
+  (∀ g,2*m+1≤M m g+M m ((finRotate 7).symm g)) ∧
+  (∀ i,(d i).val=M m i+M m (finRotate 7 i)-(2*m+1)) ∧
+  (∀ g,2*(d (ρ.symm g)).val+1≤2*m+10-(M m g+M m ((finRotate 7).symm g))) ∧
+  (∀ g,let i := ρ.symm g
+       let t := 2*m+10-(M m g+M m ((finRotate 7).symm g))
+       ((d i).val+1)*((M m i+t-1)/t)≤2*m+1-M m g) ∧
+  (∀ g,let i := ρ.symm g
+       let t := 2*m+10-(M m g+M m ((finRotate 7).symm g))
+       ((((2*m+1-M m g)*t : ℕ):ℤ)-((7*m+10-M m g-M m ((finRotate 7).symm g):ℕ):ℤ))≤
+          (((d i).val*M m i:ℕ):ℤ))
+
+private theorem certs (x : Fin 14) : budget (13+x.val) := by
+  unfold budget
+  revert x
+  decide +kernel
+
+private theorem rank_exact (m : ℕ) (hm : 13≤m) (hu : m≤26) :
+    expected 7 (2*m+1) (2*m+10)=7*m+10 := by
+  unfold expected
+  rw [show 7+(2*m+1)+(2*m+10)-2=4*m+16 by omega]
+  apply (ceil_eq_iff (show 0<4*m+16 by omega) (show 0<7*m+10 by omega)).mpr
+  rw [show 7*m+10-1=7*m+9 by omega]
+  constructor <;> nlinarith only [hm,hu]
+
+/-- The same actual cyclic packet allocation specializes on this whole
+rank stratum interval; a single physical construction is used. -/
+theorem active_hit_odd_t4_a7l10_window0338 {m : ℕ} (hm : 13≤m) (hu : m≤26) :
+    activePermutationHit0338 7 (2*m+1) (2*m+10) := by
+  unfold activePermutationHit0338
+  rw [rank_exact m hm hu]
+  let x : Fin 14 := ⟨m-13,by omega⟩
+  have he : 13+x.val=m := by dsimp [x]; omega
+  have hb := certs x
+  rw [he] at hb
+  obtain ⟨hR,hp,hmB,hct,hfull,hw,hs,hslot,hx⟩ := hb
+  have hd (i : Fin 7) : activeWidth0338 (M m) (2*m+1) i=(d i).val :=
+    (hw i).symm
+  refine ⟨M m,ρ,hR,legal,?_,hmB,hct,hfull,?_,?_,?_⟩
+  · simpa only [hd] using hp
+  · simpa only [hd] using hs
+  · simpa only [hd] using hslot
+  · simpa only [hd] using hx
+
+theorem grid_odd_t4_a7l10_window0338 {m : ℕ} (hm : 13≤m) (hu : m≤26) :
+    GridSpan 7 (2*m+1) (2*m+10) (expected 7 (2*m+1) (2*m+10)) :=
+  grid_of_active_gate0338 (by decide) (active_hit_odd_t4_a7l10_window0338 hm hu)
+#print axioms active_hit_odd_t4_a7l10_window0338
+#print axioms grid_odd_t4_a7l10_window0338
+end RectangularH3.EarlyTransport46
+
+
+=== FirstAxis72736P37Live0338 SHA 9ec9752b2bbcf03dd4af50b07312ae96c1e1c7a54389163829627172117c4523 ===
+import FirstAxis72736OldEarly0338
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+theorem seven_27_36_p37_live0338 :
+    Strict 7 27 36 ∧ scopeAfterG29D2425660203 7 27 36 ∧
+      Cap scopeAfterG29D2425660203 7 27 36 := by
+  obtain ⟨hs,h0,_⟩ := first_axis_seven_27_36_old_early0338
+  have hr : expected 7 27 36 = 101 := by decide +kernel
+  have hcap (P : Scope) : Cap P 7 27 36 := fun _ _ => by decide +kernel
+  have h48 : ¬ secondActualHit2258 7 27 36 := by
+    norm_num [secondActualHit2258,oddSecondActualHit2258,integerSecondActualHit2258,L,deficit,hr]
+  have h49 : ¬ remainderActualHit2258 7 27 36 := by
+    norm_num [remainderActualHit2258,L,deficit,hr]
+  have h50 : ¬ smallSecondActualHit2320 7 27 36 := by
+    norm_num [smallSecondActualHit2320,L,deficit,hr]
+  have h51 : ¬ oddPencilActualHit2320 7 27 36 := by
+    unfold oddPencilActualHit2320 OddGate2320
+    simp only [hr]
+    rintro (⟨_,hc,_,_,_,_,_,_,_,_,_⟩ |
+      ⟨_,_,t,u,ht,he,ha,hm,hB,hu,hrank⟩ |
+      ⟨_,_,t,u,ht,he,ha,hm,hB,hu,hrank⟩)
+    · norm_num at hc
+    · norm_num [L] at hB ha
+      omega
+    · norm_num [L] at hB ha
+      omega
+  have h52 : ¬ mixedPencilActualHit2342 7 27 36 := by
+    unfold mixedPencilActualHit2342 MixedThreeGate2342
+    simp only [hr]
+    rintro (⟨_,_,hc,_,_,_,_,_,_,_,_⟩ |
+      ⟨_,_,_,t,u,ht,he,ha,hm,hB,hU,hrank⟩ |
+      ⟨_,_,_,t,u,ht,he,ha,hm,hB,hU,hrank⟩)
+    · norm_num at hc
+    · norm_num [L] at hB ha
+      omega
+    · norm_num [L] at hB ha
+      omega
+  have h53 : ¬ d2Literal458Hit2342 7 27 36 := by unfold d2Literal458Hit2342; decide +kernel
+  have h54 : ¬ d2FirstPressureHit0005 7 27 36 := by unfold d2FirstPressureHit0005; decide +kernel
+  have h55 : ¬ d2SixElevenHit0005 7 27 36 := by unfold d2SixElevenHit0005; decide +kernel
+  have h56 : ¬ fixedBandHit0027 7 27 36 := by unfold fixedBandHit0027; decide +kernel
+  have h57 : ¬ fixedG29Hit0203 7 27 36 := by unfold fixedG29Hit0203; decide +kernel
+  have h58 : ¬ fixedD242566Hit0203 7 27 36 := by unfold fixedD242566Hit0203; decide +kernel
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h58⟩
+  refine ⟨?_,hcap _,h57⟩
+  refine ⟨?_,hcap _,h56⟩
+  refine ⟨?_,hcap _,h55⟩
+  refine ⟨?_,hcap _,h54⟩
+  refine ⟨?_,hcap _,h53⟩
+  refine ⟨?_,hcap _,h52⟩
+  refine ⟨?_,hcap _,h51⟩
+  refine ⟨?_,hcap _,h50⟩
+  refine ⟨?_,hcap _,h49⟩
+  exact ⟨h0,hcap _,h48⟩
+
+#print axioms seven_27_36_p37_live0338
+end RectangularH3.Backwards107
+
+
+=== OddT4A7L10Grouped0338 SHA efac5f9a4b343c6982034a7e3135a02b0059a0c7ff9822b6c13ed39193338903 ===
+import OddT4NotCyclic0338
+import PureCanonicalActive2253
+import ThirdPurePlanOfGroupedNext
+import OuterShiftBudget2033
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+private def U (i : Fin 7) : ℕ := (#[0,4,3,0,5,2,3] : Array ℕ)[i.val]!
+private def M (m : ℕ) (i : Fin 7) : ℕ := m-1+U i
+private def d (i : Fin 7) : Fin 5 := (#[1,4,0,2,4,2,0] : Array (Fin 5))[i.val]!
+private def A (m : ℕ) (i g : Fin 7) : ℕ :=
+  if i=0 ∧ g=4 then m-1
+  else if i=1 ∧ g=0 then m+3
+  else if i=2 ∧ g=5 then m+2
+  else if i=3 ∧ g=6 then m-7
+  else if i=3 ∧ g=1 then 6
+  else if i=4 ∧ g=3 then m+4
+  else if i=5 ∧ g=4 then 3
+  else if i=5 ∧ g=1 then m-2
+  else if i=6 ∧ g=2 then m+2
+  else 0
+
+private def Q (m : ℕ) (j : Fin 5) (g : Fin 7) : ℕ :=
+  ∑ i : Fin 7, if d i=j then A m i g else 0
+
+private theorem col (m : ℕ) (j : Fin 5) (g : Fin 7) :
+    (∑ i : {i : Fin 7 // d i=j}, A m i.val g)=Q m j g := by
+  classical
+  rw [←Finset.subtype_univ (fun i : Fin 7 => d i=j),
+    Finset.sum_subtype_eq_sum_filter (A m · g),Finset.sum_filter]
+  rfl
+
+private def budget (m : ℕ) : Prop :=
+  (∑ i,M m i)=7*m+10 ∧
+  (∀ i,(∑ g,A m i g)=M m i) ∧
+  (∀ i g,A m i g=0 ∨ (d i).val+1≤A m i g) ∧
+  (∀ i g,0<A m i g → i≠g ∧ finRotate 7 i≠g) ∧
+  (∀ g,M m g≤2*m+1) ∧
+  (∀ g,M m g+M m ((finRotate 7).symm g)<2*m+10) ∧
+  (∀ g,2*m+1≤M m g+M m ((finRotate 7).symm g)) ∧
+  (∀ i,2*m+1-M m (finRotate 7 i)+(d i).val=M m i) ∧
+  (∀ g j,0<Q m j g → 2*j.val+1≤2*m+10-(M m g+M m ((finRotate 7).symm g))) ∧
+  (∀ g,let t:=2*m+10-(M m g+M m ((finRotate 7).symm g))
+    (∑ j : Fin 5,(j.val+1)*((Q m j g+t-1)/t))≤2*m+1-M m g) ∧
+  (∀ g,let t:=2*m+10-(M m g+M m ((finRotate 7).symm g))
+    ((((2*m+1-M m g)*t : ℕ):ℤ)-((7*m+10-M m g-M m ((finRotate 7).symm g):ℕ):ℤ))≤
+      ∑ j : Fin 5,(j.val*Q m j g : ℕ))
+
+private theorem certs (x : Fin 6) : budget (27+x.val) := by
+  unfold budget
+  revert x
+  decide +kernel
+
+/-- One shared affine grouped allocation across the next interval.
+The width-two donor 3 is split (6,m−7) and donor 5 is split (3,m−2).
+Width-two shares are charged once in the target's combined Q. -/
+theorem grid_odd_t4_a7l10_grouped0338 {m : ℕ} (hm : 27≤m) (hu : m≤32) :
+    GridSpan 7 (2*m+1) (2*m+10) (expected 7 (2*m+1) (2*m+10)) := by
+  rw [odd_t4_a7_rank_ten0338 (by omega) (by omega)]
+  let x : Fin 6 := ⟨m-27,by omega⟩
+  have he : 27+x.val=m := by dsimp [x]; omega
+  have hb := certs x
+  rw [he] at hb
+  obtain ⟨hr,hrow,hsizes,hlegal,hM,hct,hfull,hclass,hsize,hK,hX⟩ := hb
+  let p := purePlans98_of_grouped_next d (A m) (M m) (Q m) Fin.val
+    (fun i g => i≠g ∧ finRotate 7 i≠g) hrow (col m) hsizes hlegal
+  apply grid_of_canonical_pure_physical_plan_active2253 (by decide) (M m)
+    (roster_of_count102 (M m) hr) d (Q m) Fin.val p hM hct hfull hclass hsize hK
+  intro g
+  rw [hr]
+  exact hX g
+
+#print axioms grid_odd_t4_a7l10_grouped0338
+end RectangularH3.EarlyTransport46
+
+
+=== RankTopAppend0338 SHA 5f9efffd839748ab1de101be173bdc156b8a841e62a1101b22cc9a9c51439553 ===
+import RankTopCutList0258
+
+namespace RectangularH3.Backwards107
+
+/-- A list of genuine right-endpoint obligations, with exactly the
+original cut predicates and the original rank window. -/
+def OrderedRankTopInputs0338 (hits : List Scope) : Prop :=
+  ∀ a b r : ℕ, 4≤a → a≤b → 0<r → r<a*b →
+    smallRankLow0225 a b r≤smallRankHigh0225 a b r →
+    (∀ hit ∈ hits, ¬hit a b (smallRankHigh0225 a b r)) →
+    GridSpan a b (smallRankHigh0225 a b r) r
+
+theorem rank_top_window_strict0338 {a b r : ℕ}
+    (ha : 4≤a) (hb : a≤b) (hr : 0<r) (hE : r<a*b)
+    (hne : smallRankLow0225 a b r≤smallRankHigh0225 a b r) :
+    Strict a b (smallRankHigh0225 a b r) ∧
+    expected a b (smallRankHigh0225 a b r)=r := by
+  have hlo : b+1≤smallRankHigh0225 a b r :=
+    (le_max_left _ _).trans hne
+  have hup : smallRankHigh0225 a b r≤Upper a b-1 := min_le_left _ _
+  have hUpPos : 0<Upper a b := by
+    unfold Upper
+    have h1 : 0<a-1 := by omega
+    have h2 : 0<b-1 := by omega
+    exact Nat.mul_pos h1 h2
+  have hs : Strict a b (smallRankHigh0225 a b r) :=
+    ⟨ha,hb,by omega,by omega⟩
+  refine ⟨hs,(small_deficit_plateau_interval0143 hs hr hE).mpr ?_⟩
+  exact ⟨(le_max_right _ _).trans hne,min_le_right _ _⟩
+
+/-- A Valid cut can be appended without reopening the previous geometric
+proofs.  Its own GridSpan proof is actually consumed. -/
+theorem ordered_rank_top_append_iff0338 (hits : List Scope) {hit : Scope}
+    (hv : Valid hit) :
+    OrderedRankTopInputs0338 hits ↔ OrderedRankTopInputs0338 (hits ++ [hit]) := by
+  constructor
+  · intro h a b r ha hb hr hE hne hcuts
+    exact h a b r ha hb hr hE hne (fun q hq => hcuts q (List.mem_append_left _ hq))
+  · intro h a b r ha hb hr hE hne hcuts
+    by_cases hh : hit a b (smallRankHigh0225 a b r)
+    · obtain ⟨hs,he⟩ := rank_top_window_strict0338 ha hb hr hE hne
+      have hg := hv hs hh
+      change GridSpan a b (smallRankHigh0225 a b r)
+        (expected a b (smallRankHigh0225 a b r)) at hg
+      rwa [he] at hg
+    · apply h a b r ha hb hr hE hne
+      intro q hq
+      rcases List.mem_append.mp hq with hp | hp
+      · exact hcuts q hp
+      · have he : q=hit := List.mem_singleton.mp hp
+        subst q
+        exact hh
+
+theorem ordered_cut_fold_append0338 (hits : List Scope) (hit : Scope) :
+    (hits ++ [hit]).foldl afterHit full = afterHit (hits.foldl afterHit full) hit := by
+  rw [List.foldl_append]
+  rfl
+
+theorem ordered_rank_top_scope_exact0338 {a b c r : ℕ}
+    (hs : Strict a b c) (hr : 0<r) (hE : r<a*b) (hc : expected a b c=r)
+    (htop : c=smallRankHigh0225 a b r) (hits : List Scope) :
+    ((hits.foldl afterHit full) a b c ∧ Cap (hits.foldl afterHit full) a b c) ↔
+      ∀ hit ∈ hits, ¬hit a b c := by
+  have hf := rank_top_foldl_scope_iff0258 hs hr hE hc htop full hits
+  have hCap := rank_top_cap_any0225 hs hr hE hc htop (hits.foldl afterHit full)
+  simpa [hCap,full] using hf
+
+#print axioms ordered_rank_top_append_iff0338
+#print axioms ordered_cut_fold_append0338
+#print axioms ordered_rank_top_scope_exact0338
+end RectangularH3.Backwards107
+
+
+=== Band91LiveP270338 SHA 37051ff99aad4c730e80bdd8909d3de14ca6a4041c0acd6205f3d493482139b6 ===
+import Noncyclic7914CutP260258
+import Band91LiveP260225
+namespace RectangularH3.Backwards107
+theorem band91_live_p27_0338 :
+    Strict 13 13 91 ∧ scopeAfterNoncyclic79140258 13 13 91 ∧
+      Cap scopeAfterNoncyclic79140258 13 13 91 := by
+  obtain ⟨hs,hp,hc⟩ := band91_live_p26_0225
+  have hn : ¬noncyclic7914Hit0258 13 13 91 := by
+    rintro ⟨ha,hb,hc'⟩
+    omega
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hnext => hc hu hnext.1⟩
+#print axioms band91_live_p27_0338
+end RectangularH3.Backwards107
+
+
+=== P27GlobalRankTop0338 SHA b4f7293d2c643970d290a8c2b4e57d11ad5c2ff551868781dd4cb724b497211b ===
+import RankTopAppend0338
+import P26GlobalRankTop0258
+import Noncyclic7914CutP260258
+
+namespace RectangularH3.Backwards107
+
+def p27OrderedHits0338 : List Scope :=
+  p26OrderedHits0258 ++ [noncyclic7914Hit0258]
+
+theorem p27_cut_list_readback0338 :
+    p27OrderedHits0338.foldl afterHit full = scopeAfterNoncyclic79140258 := by
+  unfold p27OrderedHits0338
+  rw [ordered_cut_fold_append0338,p26_cut_list_readback0258]
+  rfl
+
+theorem rank_step_recovery_p27_0338 :
+    RankStepRecovery0225 scopeAfterNoncyclic79140258 :=
+  rank_step_recovery_after_hit0225 rank_step_recovery_p26_0225 valid_noncyclic7914_0258
+
+theorem p27_rank_top_scope_exact0338 {a b c r : ℕ}
+    (hs : Strict a b c) (hr : 0<r) (hE : r<a*b) (hc : expected a b c=r)
+    (htop : c=smallRankHigh0225 a b r) :
+    (scopeAfterNoncyclic79140258 a b c ∧ Cap scopeAfterNoncyclic79140258 a b c) ↔
+      ∀ hit ∈ p27OrderedHits0338, ¬hit a b c := by
+  rw [←p27_cut_list_readback0338]
+  exact ordered_rank_top_scope_exact0338 hs hr hE hc htop p27OrderedHits0338
+
+def P27AllRankTopInputs0338 : Prop :=
+  OrderedRankTopInputs0338 p27OrderedHits0338
+
+/-- Genuine consumption of the P26 result and the 90th Valid.
+No prior cut expansion or geometry replay. -/
+theorem official_p27_iff_all_rank_tops0338 :
+    H3Exact ↔ P27AllRankTopInputs0338 :=
+  official_p26_iff_all_rank_tops0258.trans
+    (ordered_rank_top_append_iff0338 p26OrderedHits0258 valid_noncyclic7914_0258)
+
+#print axioms p27_cut_list_readback0338
+#print axioms rank_step_recovery_p27_0338
+#print axioms p27_rank_top_scope_exact0338
+#print axioms official_p27_iff_all_rank_tops0338
+end RectangularH3.Backwards107
+
+
+=== Band95CompactE0258G05Part00Split00 SHA 8599bde86692076674a8c802fd6aa48be08bd0005ddc59454d718053c9aef632 ===
+import Band95CompactE0258G04
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded58To60Mark0To31920.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N58T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N58T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N58T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N58T0.target", "RectangularH3.BandCoordinate.Mixed1522.N58T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N58T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N58T0.β", "RectangularH3.BandCoordinate.Mixed1522.N58T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N58T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N58T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N58T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N58T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N58T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N58T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N58T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N58T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N58T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N58T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N58T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N58T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N58T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N58T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N58T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N58T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N58T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded58To60Mark0To31920Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row58_marks0to3_1920._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row58_marks0to3_1920"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded58To60Mark3To61920.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N58T3.Idx", "RectangularH3.BandCoordinate.Mixed1522.N58T3.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N58T3.qTape", "RectangularH3.BandCoordinate.Mixed1522.N58T3.target", "RectangularH3.BandCoordinate.Mixed1522.N58T3.uTape", "RectangularH3.BandCoordinate.Mixed1522.N58T3.vTape", "RectangularH3.BandCoordinate.Mixed1522.N58T3.β", "RectangularH3.BandCoordinate.Mixed1522.N58T3.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N58T3.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N58T3.quotient", "RectangularH3.BandCoordinate.Mixed1522.N58T3.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N58T3.aNat", "RectangularH3.BandCoordinate.Mixed1522.N58T3.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N58T3.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N58T3.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N58T3.aCast", "RectangularH3.BandCoordinate.Mixed1522.N58T3.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N58T3.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N58T3.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N58T3.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N58T3.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N58T3.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N58T3.vCast", "RectangularH3.BandCoordinate.Mixed1522.N58T3.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N58T3.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded58To60Mark3To61920Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row58_marks3to6_1920._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row58_marks3to6_1920"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandLowerRows58To601920.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.liftRow", "RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.all_rows._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.all_rows._proof_1_6", "_private.BandLowerRows58To601920.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.sameLeftFirst._proof_1_1", "_private.BandLowerRows58To601920.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.sameLeftSecond._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.all_rows._proof_1_5", "_private.BandLowerRows58To601920.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.sameLeftFirst", "_private.BandLowerRows58To601920.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.sameLeftSecond", "RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.LowerRows58v1920.liftRow
+
+
+=== Band95CompactE0258G05Part00 SHA 756a3708914f416833b90db0482900bef96291a8cff985b5fe58e42ea79f7f1d ===
+import Band95CompactE0258G05Part00Split00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded0To1Mark2To121552.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.R0T2.Idx", "RectangularH3.BandCoordinate.Mixed1522.R0T2.qTape", "RectangularH3.BandCoordinate.Mixed1522.R0T2.target", "RectangularH3.BandCoordinate.Mixed1522.R0T2.uTape", "RectangularH3.BandCoordinate.Mixed1522.R0T2.vTape", "RectangularH3.BandCoordinate.Mixed1522.R0T2.β", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1", "RectangularH3.BandCoordinate.Mixed1522.R0T2.coordinate", "RectangularH3.BandCoordinate.Mixed1522.R0T2.leftRow", "RectangularH3.BandCoordinate.Mixed1522.R0T2.quotient", "RectangularH3.BandCoordinate.Mixed1522.R0T2.vWeight", "RectangularH3.BandCoordinate.Mixed1522.R0T2.aNat", "RectangularH3.BandCoordinate.Mixed1522.R0T2.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.R0T2.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.R0T2.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.R0T2.aCast", "RectangularH3.BandCoordinate.Mixed1522.R0T2.vCast", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1_1", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1_10", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1_2", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1_3", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1_4", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1_5", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1_6", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1_7", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1_8", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point._proof_1_9", "_private.BandFolded0To1Mark2To121552.0.RectangularH3.BandCoordinate.Mixed1522.R0T2.packedD0Point", "RectangularH3.BandCoordinate.Mixed1522.R0T2.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded0To1Mark2To121552Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row0_marks2to12_1552._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row0_marks2to12_1552"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandMixedFoldedEntry1522.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_first_left_inverse_two_marks1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandInverseRowZero1552.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_left_inverse_row_zero_full1552._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.band_left_inverse_row_zero_full1552._proof_1_3", "_private.BandInverseRowZero1552.0.RectangularH3.BandCoordinate.Mixed1522.sameLeft0", "RectangularH3.BandCoordinate.Mixed1522.band_left_inverse_row_zero_full1552._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.band_left_inverse_row_zero_full1552._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.band_left_inverse_row_zero_full1552"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRows0To11624.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.Rows0.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.Rows0.all_rows._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.Rows0.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.Rows0.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.Rows0.liftRow", "RectangularH3.BandCoordinate.Mixed1522.Rows0.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.Rows0.all_rows._proof_1_4", "_private.BandRows0To11624.0.RectangularH3.BandCoordinate.Mixed1522.Rows0.sameLeft._proof_1_1", "_private.BandRows0To11624.0.RectangularH3.BandCoordinate.Mixed1522.Rows0.sameLeft", "RectangularH3.BandCoordinate.Mixed1522.Rows0.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded1To2Mark0To21552.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.R1T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.R1T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.R1T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.R1T0.target", "RectangularH3.BandCoordinate.Mixed1522.R1T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.R1T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.R1T0.β", "RectangularH3.BandCoordinate.Mixed1522.R1T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.R1T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.R1T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.R1T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.R1T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.R1T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.R1T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.R1T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.R1T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.R1T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.R1T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.R1T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.R1T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded1To2Mark0To21552Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row1_marks0to2_1552._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row1_marks0to2_1552"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.band_inverse_row1_marks0to2_1552
+
+
+=== P27RankTopLeaves0338 SHA e7a077f5de3fec443f64ec47042ac9aa356273aaf48d63c03d7f604ec32f6e70 ===
+import P27GlobalRankTop0338
+import ReducedLeafInputs0013
+
+namespace RectangularH3.Backwards107
+
+/-- The original 13-leaf predicates are evaluated at the actual right
+endpoint, not at the point before moving to that endpoint. -/
+def p27RankTopGuard0338 (a b c : ℕ) : Prop :=
+  scopeAfterNoncyclic79140258 a b c ∧
+  c=smallRankHigh0225 a b (expected a b c)
+
+abbrev P27RankTopLeafInputs0338 : Prop :=
+  ReducedLeafInputs0013 p27RankTopGuard0338
+
+theorem p27_all_rank_tops_iff_rank_top_leaves0338 :
+    P27AllRankTopInputs0338 ↔ P27RankTopLeafInputs0338 := by
+  constructor
+  · intro h
+    have step {a b c : ℕ} (hs : Strict a b c) (hg : p27RankTopGuard0338 a b c) :
+        Goal a b c := by
+      let r := expected a b c
+      have hRange : 0<r ∧ r<a*b := strict_rank_range0143 hs
+      have hwin := (strict_rank_window_all0258 hs.first hs.ordered₁
+        hRange.1 hRange.2).mp ⟨hs,rfl⟩
+      have hcap := rank_top_cap_any0225 hs hRange.1 hRange.2 rfl hg.2
+        scopeAfterNoncyclic79140258
+      have hcuts := (p27_rank_top_scope_exact0338 hs hRange.1 hRange.2 rfl hg.2).mp
+        ⟨hg.1,hcap⟩
+      have hg' := h a b r hs.first hs.ordered₁ hRange.1 hRange.2
+        (hwin.1.trans hwin.2) (by rw [←hg.2]; exact hcuts)
+      change GridSpan a b c r
+      rwa [←hg.2] at hg'
+    exact ⟨fun hs hg _ => step hs hg,
+      fun hs hg _ => step hs hg,
+      fun hs hg _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ => step hs hg⟩
+  · intro h a b r ha hb hr hE hne hcuts
+    obtain ⟨hs,he⟩ := rank_top_window_strict0338 ha hb hr hE hne
+    have hp := ((p27_rank_top_scope_exact0338 hs hr hE he rfl).mpr hcuts).1
+    have hguard : p27RankTopGuard0338 a b (smallRankHigh0225 a b r) :=
+      ⟨hp,by rw [he]⟩
+    have hg := grid_of_reduced_leaf_inputs0013 h hs hguard
+    rwa [he] at hg
+
+theorem official_p27_iff_rank_top_leaves0338 :
+    H3Exact ↔ P27RankTopLeafInputs0338 :=
+  official_p27_iff_all_rank_tops0338.trans p27_all_rank_tops_iff_rank_top_leaves0338
+
+#print axioms p27_all_rank_tops_iff_rank_top_leaves0338
+#print axioms official_p27_iff_rank_top_leaves0338
+end RectangularH3.Backwards107
+
+
+=== FiveBottomRank0338 SHA 115a1797c5b3490de67a506ce3c53d411f65e85dbdd809d0e4ebb803648714bd ===
+import Plateau
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+namespace RectangularH3
+open scoped Nat
+
+theorem expected_five_bottom_even0338 {m : ℕ} (hm : 5≤m) :
+    expected 5 (2*m) (2*m+1)=5*m-2 := by
+  unfold expected
+  rw [show 5+2*m+(2*m+1)-2=4*m+4 by omega]
+  apply (ceil_eq_iff (show 0<4*m+4 by omega) (show 0<5*m-2 by omega)).mpr
+  rw [show 5*m-2-1=5*m-3 by omega]
+  have h2 : 5*m-2+2=5*m := by omega
+  have h3 : 5*m-3+3=5*m := by omega
+  constructor
+  · nlinarith only [hm,h3]
+  · nlinarith only [hm,h2]
+
+theorem expected_five_bottom_odd0338 {m : ℕ} (hm : 5≤m) :
+    expected 5 (2*m+1) (2*m+2)=5*m+1 := by
+  unfold expected
+  rw [show 5+(2*m+1)+(2*m+2)-2=4*m+6 by omega]
+  apply (ceil_eq_iff (show 0<4*m+6 by omega) (show 0<5*m+1 by omega)).mpr
+  rw [show 5*m+1-1=5*m by omega]
+  constructor <;> nlinarith only [hm]
+#print axioms expected_five_bottom_even0338
+#print axioms expected_five_bottom_odd0338
+end RectangularH3
+
+
+=== SmallDeficitSpareAxes0338 SHA 7d0770a9ab03bc76dae7f57d8174258126a48d3a90c60042e713f39aaf218990 ===
+import SmallDeficitSpareSlack0258
+import OfficialAfterAllPencilSpare0243
+
+namespace RectangularH3.Backwards107
+
+/-- The two accepted owner axes, tested with the same literal ceiling slack. -/
+theorem spare_axes_slack_iff0338 {a b c : ℕ} (hs : Strict a b c) :
+    (Packet.Multi.Spare.Slice a b c (expected a b c) ∨
+      Packet.Multi.Spare.Slice b a c (expected a b c)) ↔
+    ((expected a b c%a)*L b c≤expected a b c*(L a b+c)-a*b*c ∨
+      (expected a b c%b)*L a c≤expected a b c*(L a b+c)-a*b*c) := by
+  have ha : 0<a := by have := hs.first; omega
+  have hb : 0<b := by have := hs.first; have := hs.ordered₁; omega
+  have hD₀ : a+b+c-2=L a b+c := by unfold L; have := hs.first; omega
+  have hD₁ : a+L b c=L a b+c := by unfold L; have := hs.first; have := hs.ordered₁; omega
+  have hD₂ : b+L a c=L a b+c := by unfold L; have := hs.first; have := hs.ordered₁; omega
+  obtain ⟨_,_,hceil,_⟩ := Packet.Multi.Spare.ceiling_bounds hs
+  rw [hD₀,Nat.mul_comm (L a b+c)] at hceil
+  rw [spare_owner_slack_iff0258 ha (by rwa [hD₁] : a*b*c≤expected a b c*(a+L b c)),
+    spare_owner_slack_iff0258 hb
+      (by rwa [hD₂,Nat.mul_comm b a] : b*a*c≤expected a b c*(b+L a c)),
+    hD₁,hD₂,Nat.mul_comm b a]
+
+theorem spare_top_axes_iff0338 {a b c : ℕ} (hs : Strict a b c)
+    (htop : c=smallRankHigh0225 a b (expected a b c)) (hUnsat : deficit a b c≠L a b) :
+    (Packet.Multi.Spare.Slice a b c (expected a b c) ∨
+      Packet.Multi.Spare.Slice b a c (expected a b c)) ↔
+    ((expected a b c%a)*L b c≤(expected a b c*L a b)%deficit a b c ∨
+      (expected a b c%b)*L a c≤(expected a b c*L a b)%deficit a b c) := by
+  rw [spare_axes_slack_iff0338 hs,rank_top_spare_slack0258 hs htop hUnsat]
+
+theorem grid_from_rank_top_spare_residue0338 {a b c : ℕ} (hs : Strict a b c)
+    (htop : c=smallRankHigh0225 a b (expected a b c)) (hUnsat : deficit a b c≠L a b)
+    (h : (expected a b c%a)*L b c≤(expected a b c*L a b)%deficit a b c ∨
+        (expected a b c%b)*L a c≤(expected a b c*L a b)%deficit a b c) :
+    GridSpan a b c (expected a b c) :=
+  allPencilSpareHit_valid_0243 hs (.inr ((spare_top_axes_iff0338 hs htop hUnsat).mpr h))
+
+theorem spare_hit_zero_rank_mod0338 {a b c : ℕ} (hs : Strict a b c)
+    (h : expected a b c%a=0 ∨ expected a b c%b=0) :
+    allPencilSpareHit0243 a b c := by
+  apply Or.inr
+  apply (spare_axes_slack_iff0338 hs).mpr
+  rcases h with h | h
+  · exact Or.inl (by simp [h])
+  · exact Or.inr (by simp [h])
+
+theorem spare_hit_deficit_divisor0338 {a b c : ℕ} (hs : Strict a b c)
+    (h : deficit a b c%a=0 ∨ deficit a b c%b=0) :
+    allPencilSpareHit0243 a b c := by
+  have hr := (strict_rank_range0143 hs).2
+  have hER : deficit a b c+expected a b c=a*b := by unfold deficit; omega
+  have hm (k : ℕ) (hk : (a*b)%k=0) (hE : deficit a b c%k=0) :
+      expected a b c%k=0 := by
+    have he := congrArg (·%k) hER
+    rw [Nat.add_mod,hE,zero_add,Nat.mod_mod,hk] at he
+    exact he
+  apply spare_hit_zero_rank_mod0338 hs
+  rcases h with h | h
+  · exact Or.inl (hm a (by simp) h)
+  · exact Or.inr (hm b (by simp) h)
+
+theorem grid_deficit_axis_divisor0338 {a b c : ℕ} (hs : Strict a b c)
+    (h : deficit a b c%a=0 ∨ deficit a b c%b=0) : GridSpan a b c (expected a b c) :=
+  allPencilSpareHit_valid_0243 hs (spare_hit_deficit_divisor0338 hs h)
+
+#print axioms spare_axes_slack_iff0338
+#print axioms spare_top_axes_iff0338
+#print axioms grid_from_rank_top_spare_residue0338
+#print axioms spare_hit_zero_rank_mod0338
+#print axioms spare_hit_deficit_divisor0338
+#print axioms grid_deficit_axis_divisor0338
+end RectangularH3.Backwards107
+
+
+=== FirstAxis7EvenFiveRank0338 SHA f5e0d36f66e23d8051bef1bfd53bd342f8190d1a478992acc108d5d67a5d5a96 ===
+import Plateau
+import Mathlib.Tactic.Linarith
+namespace RectangularH3
+open scoped Nat
+
+theorem expected_seven_even_five0338 {m : ℕ} (hm : 41≤m) :
+    expected 7 (2*m) (2*m+10)=7*m+9 := by
+  unfold expected
+  rw [show 7+2*m+(2*m+10)-2=4*m+15 by omega]
+  apply (ceil_eq_iff (show 0<4*m+15 by omega) (show 0<7*m+9 by omega)).mpr
+  rw [show 7*m+9-1=7*m+8 by omega]
+  constructor <;> nlinarith only [hm]
+
+theorem seven_even_five_strict0338 {m : ℕ} (hm : 41≤m) :
+    Strict 7 (2*m) (2*m+10) := by
+  refine ⟨by decide,by omega,by omega,?_⟩
+  unfold Upper
+  omega
+
+#print axioms expected_seven_even_five0338
+#print axioms seven_even_five_strict0338
+end RectangularH3
+
+
+=== Band95CompactE0258G05Split00 SHA 09f20e0f9e4c4e3fee99d0ec19358fddc2bbb0d8037d5b628230f893e948f457 ===
+import Band95CompactE0258G05Part00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded1To2Mark2To121624.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N1T2.Idx", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N1T2.qTape", "RectangularH3.BandCoordinate.Mixed1522.N1T2.target", "RectangularH3.BandCoordinate.Mixed1522.N1T2.uTape", "RectangularH3.BandCoordinate.Mixed1522.N1T2.vTape", "RectangularH3.BandCoordinate.Mixed1522.N1T2.β", "RectangularH3.BandCoordinate.Mixed1522.N1T2.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N1T2.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N1T2.quotient", "RectangularH3.BandCoordinate.Mixed1522.N1T2.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N1T2.aNat", "RectangularH3.BandCoordinate.Mixed1522.N1T2.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N1T2.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N1T2.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N1T2.aCast", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N1T2.vCast", "RectangularH3.BandCoordinate.Mixed1522.N1T2.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N1T2.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded1To2Mark2To121624Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row1_marks2to12_1624._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row1_marks2to12_1624"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRows1To21703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.all_rows._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.all_rows._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.liftRow", "_private.BandRows1To21703.0.RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.sameLeft._proof_1_1", "_private.BandRows1To21703.0.RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.sameLeftOld._proof_1_1", "_private.BandRows1To21703.0.RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.sameLeft", "_private.BandRows1To21703.0.RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.sameLeftOld", "RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.Rows1v1703.liftRow
+
+
+=== FirstAxis78292P1104Live0338 SHA 8fc526d66be71fc9410307ce62e6052bf96d2615c0dc776cddba0047d9b20860 ===
+import OfficialAfterA17FifthD9AndD71104
+
+namespace RectangularH3.Backwards107
+
+/-- Candidate exact a=7 right endpoint in the unchanged 1104 prefix. -/
+theorem first_axis_seven_82_92_point1104_live0338 :
+    Strict 7 82 92 ∧ scopeAfterA17FifthD9AndD71104 7 82 92 ∧
+      Cap scopeAfterA17FifthD9AndD71104 7 82 92 := by
+  have hcap (P : Scope) : Cap P 7 82 92 := fun _ _ => by decide +kernel
+  have hr : expected 7 82 92 = 296 := by decide
+  refine ⟨⟨by decide,by decide,by decide,by decide⟩,?_,hcap _⟩
+  norm_num [scopeAfterA17FifthD9AndD71104,case3aD7FixedRankHit1031,scopeAfterThirdWingA17FifthD91031,scopeAfterCase3aD9A17Fourth1031,case3aD9FixedRankHit1031,thirdWingA17FifthD9Hit1031,scopeAfterThirdWingA17Fourth1015,thirdWingA17FourthHit1015,scopeAfterCase3aTwoOddA17Third1000,sharedSpineCase3aTwoOddResidualHit1000,scopeAfterThirdWingA17Third0959,thirdWingA17ThirdHit0959,scopeAfterCase3aTwoAndHighInteger0941,sharedSpineCase3aHighIntegerHit0941,sharedSpineCase3aHighHit0848,scopeAfterCase3aTwoInteger0941,sharedSpineCase3aTwoIntegerHit0941,scopeAfterCase3aLowIntegerCombined0925,scopeBeforeCase3aLowIntegerCombined0925,sharedSpineCase3aLowIntegerHit0925,scopeAfterThirdWingA17First0925,thirdWingA17SecondHit0925,thirdWingA17FirstHit0910,deficit,
+    scopeBeforeCase3a0848,thirdWingA16FifthHit0828,scopeAfterWingA16Fourth0828,scopeAfterWingA16Third0808,thirdWingA16FourthHit0808,scopeAfterWingA16Second0749,thirdWingA16ThirdHit0749,scopeAfterWingA16First0734,scopeAfterAllPencilSpare0702,thirdWingA16FirstHit0718,thirdWingA16SecondHit0734,hcap,hr,afterHit,full,finiteNegative387HitNext,
+    thirdMatchingResidueHitNext,thirdPencilHitNext,thirdSpareOwnerHitNext,sixOneActualHit,
+    thirdG9PureHitNext,thirdArchiveBinaryHitNext,thirdWideNonFourHitNext,thirdDirectFourHitNext,
+    thirdAllFourHitNext,thirdArchiveOutsideHitNext,archiveWingConstructiveHitNext,
+    thirdWingG9PureHit2305,thirdWingThinA14FirstHit2329,thirdWingThinA14SecondHit2348,
+    thirdWingThinA15FirstHit0004,thirdWingThinA15SecondHit0004,thirdWingThinA15ThirdHit0024,
+    centeredSevenPairedHit0115,bandCheapHit0158,allPencilSpareHit0243,
+    ShortPencil.Wide.Certified,ShortPencil.Wide.Gate,ShortPencil.Wide.slots,
+    Packet.Multi.Spare.Slice,allBoundaryMatchingHit0702,Boundary.Matching.Covers,
+    Boundary.Matching.Gate,Boundary.Matching.maxOwners,L,Upper]
+
+
+
+#print axioms first_axis_seven_82_92_point1104_live0338
+end RectangularH3.Backwards107
+
+
+=== SevenFiveDelivery0338 SHA 2abaa9a85869ab1be09904efcb1eb2bb1f62575802b579090ed4b689363bee35 ===
+import OuterShiftBudget2033
+import ThirdFourFiniteDelivery102
+namespace RectangularH3.EarlyTransport46
+
+theorem seven_five_numeric_delivery0338 {m U V D Z : ℕ}
+    (hm : 41≤m) (hu : U≤2) (hv : V≤2) (hcharge : 5≤D+U+V) :
+    (((2*m-(m+U))*(2*m+10-((m+U)+(m+V))) : ℕ):ℤ) -
+      (((7*m+9)-(m+U)-(m+V) : ℕ):ℤ) ≤ ((D*(m+Z):ℕ):ℤ) := by
+  simp only [Nat.cast_mul,Nat.cast_sub (show m+U≤2*m by omega),
+    Nat.cast_sub (show (m+U)+(m+V)≤2*m+10 by omega),
+    Nat.cast_sub (show m+V≤7*m+9-(m+U) by omega),
+    Nat.cast_sub (show m+U≤7*m+9 by omega)]
+  push_cast
+  have hcast : 5-(U:ℤ)-V≤(D:ℤ) := by omega
+  have hp := mul_le_mul_of_nonneg_left hcast (show (0:ℤ)≤m by positivity)
+  have hterm : (0:ℤ)≤(U:ℤ)*(10-U-V) := mul_nonneg (by positivity) (by omega)
+  have hhUV : (U:ℤ)+V≤9 := by omega
+  have hmon : (0:ℤ)≤(D:ℤ)*(Z:ℤ) := mul_nonneg (by positivity) (by positivity)
+  nlinarith only [hp,hterm,hhUV,hmon]
+#print axioms seven_five_numeric_delivery0338
+end RectangularH3.EarlyTransport46
+
+
+=== Band95CompactE0258G05 SHA 3aad5242dd0e366262db9c6be5d001db7bee08bd71fb40b7a9ad64813f86471b ===
+import Band95CompactE0258G05Split00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded2To4Mark0To121552.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.R2T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.R2T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.R2T0.target", "RectangularH3.BandCoordinate.Mixed1522.R2T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.R2T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.R2T0.β", "RectangularH3.BandCoordinate.Mixed1522.R2T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.R2T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.R2T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.R2T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.R2T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.R2T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.R2T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.R2T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.R2T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_13", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_14", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_15", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_16", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_17", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_18", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_19", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_20", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_21", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_22", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_23", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_24", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.R2T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.R2T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.R2T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded2To4Mark0To121552Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row2_marks0to12_1552._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row2_marks0to12_1552"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRows2To41703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.Rows2v1703.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.Rows2v1703.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.Rows2v1703.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.Rows2v1703.liftRow", "_private.BandRows2To41703.0.RectangularH3.BandCoordinate.Mixed1522.Rows2v1703.sameLeft._proof_1_1", "_private.BandRows2To41703.0.RectangularH3.BandCoordinate.Mixed1522.Rows2v1703.sameLeft", "RectangularH3.BandCoordinate.Mixed1522.Rows2v1703.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded4To6Mark0To11624.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N4T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N4T0.keepCol._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N4T0.keepCol._proof_2", "RectangularH3.BandCoordinate.Mixed1522.N4T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N4T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N4T0.target", "RectangularH3.BandCoordinate.Mixed1522.N4T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N4T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N4T0.β", "RectangularH3.BandCoordinate.Mixed1522.N4T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N4T0.keepCol._proof_3", "RectangularH3.BandCoordinate.Mixed1522.N4T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N4T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N4T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N4T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N4T0.keepCol", "RectangularH3.BandCoordinate.Mixed1522.N4T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N4T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N4T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N4T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N4T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N4T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N4T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N4T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N4T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded4To6Mark0To11624Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row4_marks0to1_1624._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row4_marks0to1_1624"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.band_inverse_row4_marks0to1_1624
+
+
+=== FirstAxis7EvenFiveShift0338 SHA 8819580d016e878472f9a8b68fe1f683d27eadf27eb01d0a38b9f3ee561cc020 ===
+import SevenFiveDelivery0338
+import OuterShiftBudget2033
+import ThirdFourFiniteDelivery102
+import Coverage
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+def sevenFiveExtra0338 (i : Fin 7) : ℕ :=
+  if i.val=3 ∨ i.val=6 then 2 else 1
+
+def sevenFiveWidth0338 (i : Fin 7) : ℕ :=
+  sevenFiveExtra0338 i+sevenFiveExtra0338 (finRotate 7 i)
+
+theorem sevenFiveCount0338 : (∑ i : Fin 7,sevenFiveExtra0338 i)=9 := by decide +kernel
+theorem sevenFiveBounds0338 (i : Fin 7) :
+    1≤sevenFiveExtra0338 i ∧ sevenFiveExtra0338 i≤2 := by
+  have h : ∀ i : Fin 7, 1≤sevenFiveExtra0338 i ∧ sevenFiveExtra0338 i≤2 := by decide +kernel
+  exact h i
+theorem sevenFiveWidthBounds0338 (i : Fin 7) :
+    2≤sevenFiveWidth0338 i ∧ sevenFiveWidth0338 i≤3 := by
+  have h : ∀ i : Fin 7, 2≤sevenFiveWidth0338 i ∧ sevenFiveWidth0338 i≤3 := by decide +kernel
+  exact h i
+theorem sevenFivePairBounds0338 (g : Fin 7) :
+    2≤sevenFiveExtra0338 g+sevenFiveExtra0338 ((finRotate 7).symm g) ∧
+    sevenFiveExtra0338 g+sevenFiveExtra0338 ((finRotate 7).symm g)≤3 := by
+  have h : ∀ g : Fin 7, 2≤sevenFiveExtra0338 g+sevenFiveExtra0338 ((finRotate 7).symm g) ∧
+      sevenFiveExtra0338 g+sevenFiveExtra0338 ((finRotate 7).symm g)≤3 := by decide +kernel
+  exact h g
+theorem sevenFiveFourCharge0338 (g : Fin 7) :
+    5≤sevenFiveWidth0338 ((thirdRotate102 7).symm g)+
+      sevenFiveExtra0338 g+sevenFiveExtra0338 ((finRotate 7).symm g) := by
+  have h : ∀ g : Fin 7, 5≤sevenFiveWidth0338 ((thirdRotate102 7).symm g)+
+    sevenFiveExtra0338 g+sevenFiveExtra0338 ((finRotate 7).symm g) := by decide +kernel
+  exact h g
+
+theorem grid_seven_even_five_shift0338 {m : ℕ} (hm : 41≤m) :
+    GridSpan 7 (2*m) (2*m+10) (7*m+9) := by
+  let M (i : Fin 7) := m+sevenFiveExtra0338 i
+  let w := sevenFiveWidth0338
+  have hR : (∑ i,M i)=7*m+9 := by
+    simp only [M,Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,sevenFiveCount0338]
+    rfl
+  apply grid_of_outer_shift_budget2033 (by decide : 4≤7) M hR id w
+  · intro i
+    have h := sevenFiveWidthBounds0338 i
+    have h' := sevenFiveBounds0338 i
+    change sevenFiveWidth0338 i+1≤m+sevenFiveExtra0338 i
+    omega
+  · intro g
+    have h := sevenFiveBounds0338 g
+    dsimp [M]
+    omega
+  · intro g
+    have h := sevenFivePairBounds0338 g
+    dsimp [M]
+    omega
+  · intro g
+    dsimp [M]
+    omega
+  · intro i
+    dsimp [M,w,sevenFiveWidth0338]
+    omega
+  · intro g i
+    have h := sevenFivePairBounds0338 g
+    have h' := sevenFiveWidthBounds0338 i
+    dsimp [M,w]
+    omega
+  · intro g
+    let i := (thirdRotate102 7).symm g
+    let t := 2*m+10-(M g+M ((finRotate 7).symm g))
+    change (w i+1)*((M i+t-1)/t)≤2*m-M g
+    have ht : 7≤t := by have h := sevenFivePairBounds0338 g; dsimp [t,M]; omega
+    have hMi : M i≤m+2 := by have h := sevenFiveBounds0338 i; dsimp [M]; omega
+    have hw : w i+1≤4 := by have h := sevenFiveWidthBounds0338 i; dsimp [w]; omega
+    have hcap : m-2≤2*m-M g := by have h := sevenFiveBounds0338 g; dsimp [M]; omega
+    have hc := directFour_ceil_width102 (by decide : 0<7) ht hMi
+    refine (Nat.mul_le_mul hw hc).trans ?_
+    exact (show 4*((m+2+7-1)/7)≤m-2 by omega).trans hcap
+  · intro g
+    let i := (thirdRotate102 7).symm g
+    let U := sevenFiveExtra0338 g
+    let V := sevenFiveExtra0338 ((finRotate 7).symm g)
+    let D := w i
+    have hU := sevenFiveBounds0338 g
+    have hV := sevenFiveBounds0338 ((finRotate 7).symm g)
+    have hUV := sevenFivePairBounds0338 g
+    have hD := sevenFiveWidthBounds0338 i
+    have hcharge := sevenFiveFourCharge0338 g
+    change 5≤D+U+V at hcharge
+    change (((2*m-(m+U))*(2*m+10-((m+U)+(m+V))) : ℕ):ℤ) -
+      (((7*m+9)-

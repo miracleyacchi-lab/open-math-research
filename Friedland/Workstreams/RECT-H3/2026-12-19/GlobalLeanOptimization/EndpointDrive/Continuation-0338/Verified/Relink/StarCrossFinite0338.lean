@@ -1,0 +1,187 @@
+import Packed5WideSound
+import ModularLift
+import Mathlib.Data.Complex.Basic
+namespace RectangularH3.StarBlocks0338.CrossFinite
+open Matrix Packed5
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+def X : Tree := (.fork (.fork (.fork (.fork (.leaf 8716)
+ (.leaf 13449))
+ (.leaf 12369))
+ (.fork (.leaf 16668)
+ (.leaf 18713)))
+ (.fork (.fork (.fork (.leaf 12820)
+ (.leaf 6372))
+ (.leaf 10458))
+ (.fork (.leaf 12880)
+ (.leaf 75))))
+def Y : Tree := (.fork (.fork (.fork (.fork (.leaf 36)
+ (.leaf 34))
+ (.leaf 2))
+ (.fork (.leaf 26)
+ (.leaf 34)))
+ (.fork (.fork (.fork (.leaf 17)
+ (.leaf 26))
+ (.leaf 12))
+ (.fork (.leaf 3)
+ (.leaf 26))))
+def Z : Tree := (.fork (.fork (.fork (.fork (.leaf 18)
+ (.leaf 18))
+ (.leaf 17))
+ (.fork (.leaf 19)
+ (.leaf 26)))
+ (.fork (.fork (.fork (.leaf 18)
+ (.leaf 24))
+ (.leaf 34))
+ (.fork (.leaf 34)
+ (.leaf 32))))
+def A : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 563091720909057)
+ (.leaf 281685447946435))
+ (.leaf 1126107173367808))
+ (.fork (.leaf 563019814015108)
+ (.leaf 1126109287284804)))
+ (.fork (.fork (.fork (.leaf 4504733498745025)
+ (.leaf 2253483440873539))
+ (.leaf 9008857112125440))
+ (.fork (.leaf 4504157973135620)
+ (.leaf 9008874291986564))))
+ (.fork (.fork (.fork (.fork (.leaf 36600752713598984)
+ (.leaf 54324811308041752))
+ (.leaf 73201225992077312))
+ (.fork (.leaf 36609616722822176)
+ (.leaf 37154835444793888)))
+ (.fork (.fork (.fork (.leaf 292806019560572424)
+ (.leaf 434598489322750488))
+ (.leaf 585609805738082304))
+ (.fork (.leaf 292876929470695456)
+ (.leaf 297238683508016160)))))
+def R : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 201374691796484307)
+ (.leaf 293338995113672740))
+ (.leaf 55182567741063426))
+ (.fork (.leaf 147322699101798483)
+ (.leaf 311643387701563424)))
+ (.fork (.fork (.fork (.leaf 54056392889204992)
+ (.leaf 81429925966495809))
+ (.leaf 346823568942235683))
+ (.fork (.leaf 311357718688768225)
+ (.leaf 329924553407016970))))
+ (.fork (.fork (.fork (.fork (.leaf 329125689095948065)
+ (.leaf 54060788788756608))
+ (.leaf 441460541928507408))
+ (.fork (.leaf 63685504789250778)
+ (.leaf 512443651183182028)))
+ (.fork (.fork (.fork (.leaf 432451143113639936)
+ (.leaf 489539069328785555))
+ (.leaf 604117477254889562))
+ (.fork (.leaf 54093777428166416)
+ (.leaf 147212728611669011)))))
+def W : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 226239248619022293432765268652904645861912246257710918318792727056760193027)
+ (.leaf 452312855324075857662591570655667881356956535850109431207231423619245572100))
+ (.leaf 82820957806991341160369968268373204401141870273675053968139504712679426))
+ (.fork (.leaf 226156427662860806655056087255630209328486589049089150820592241375986073603)
+ (.leaf 452340462309874396069331575151207430566287829775837166068979911701525725184)))
+ (.fork (.fork (.fork (.leaf 82820956161486783839163560737994689117980684731316402582108938375790592)
+ (.leaf 110441421933459187266867706502909336936424010409604001762716243162300417))
+ (.leaf 452395676279414592155510166777057422810229761942401490980722311270206832643))
+ (.fork (.leaf 452340462309463019923871291751236687114500465836672839332497463263537168385)
+ (.leaf 452368069295672934445419424510977376341156755428997687701305941874488385538))))
+ (.fork (.fork (.fork (.fork (.leaf 452368069294438856256504612174905458940623392675054230372314577059012706305)
+ (.leaf 82820956161486789969145724201547400292433425825449892970013287417643008))
+ (.leaf 678469286354873066785750780054513290454154201281946042106998822606269857792))
+ (.fork (.leaf 82834436957673053059728661027224157249640640489456464346364947069952002)
+ (.leaf 678579710928073937211172535103259763469506459291296267828467060431223005188)))
+ (.fork (.fork (.fork (.leaf 678469272874899733210427889565652493254497769318943969952636423174476529664)
+ (.leaf 678552097202288581378591644819629666134494009336635877021709502898491113475))
+ (.leaf 904653317632716125289408570994525588802500317594645509032646137204634050562))
+ (.fork (.leaf 82820956161537000656039809537360425739396308468801318298078418789482496)
+ (.leaf 226156427662860655998484455811806018368649577965844684204317111034216202243)))))
+def C : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 1)
+ (.leaf 281474976710656))
+ (.leaf 16777216))
+ (.fork (.leaf 4096)
+ (.leaf 68719476736)))
+ (.fork (.fork (.fork (.leaf 64)
+ (.leaf 18014398509481984))
+ (.leaf 1073741824))
+ (.fork (.leaf 262144)
+ (.leaf 4398046511104))))
+ (.fork (.fork (.fork (.fork (.leaf 8)
+ (.leaf 2251799813685248))
+ (.leaf 134217728))
+ (.fork (.leaf 32768)
+ (.leaf 549755813888)))
+ (.fork (.fork (.fork (.leaf 512)
+ (.leaf 144115188075855872))
+ (.leaf 8589934592))
+ (.fork (.leaf 2097152)
+ (.leaf 35184372088832)))))
+def D : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 904818959546684703860299576664252862820010799781190028994829216334003372039)
+ (.leaf 1357159421856147774000984751417602958660410637702508079676102246702208090120))
+ (.leaf 1130864959267585334686594810362097735134936564557154886186424541966502019079))
+ (.fork (.leaf 678662531885880928558466628770527115635381446437124103182691591074552528903)
+ (.leaf 1357104207884962023122281124348437774540893169878603380321702016323942449160)))
+ (.fork (.fork (.fork (.leaf 1130947780222512743250862515895880805107167684444581728148236446575922020357)
+ (.leaf 1357104207884962123543643688003869287169766234959689996192575973232671236103))
+ (.leaf 678607317913461099478582986742474297221606627917252111975522684934574587908))
+ (.fork (.leaf 678662531885058276713432295084655969318131781540743583316693326007577378822)
+ (.leaf 1131030601179085656390845864151958652761928324530566439900215963134459936774))))
+ (.fork (.fork (.fork (.fork (.leaf 1809444676933177681818795573612142915907664800033987996151920768439931715590)
+ (.leaf 1357214645935256694556821496114561022853560222694971642644631600249511698437))
+ (.leaf 1357214656046882149072688760173968541910068680901167589763684554463726624776))
+ (.fork (.leaf 2261785139242640701742666865089348044661823747168005551005770743359561900038)
+ (.leaf 1130947783592094700511497408904039544983283964314653140122203232893199794181)))
+ (.fork (.fork (.fork (.leaf 1809444666823609007565948309839709581528301670805460481196049884654929494023)
+ (.leaf 1583288242531564387023142793338103317503047524525453698214335668987887673350))
+ (.leaf 1357159421856147673555092530988032586019931530530903148653553861973120172040))
+ (.fork (.leaf 2261840346474251161966907121668663487487336176055650445420881338563056189450)
+ (.leaf 1357131808129128390171774771694918269839368942446117026176113383177292128260)))))
+
+/-- The row is (first coordinate, local B coordinate, local C coordinate),
+and columns are the five first-block C velocities then five second-block B velocities. -/
+def crossNat (i j : Fin 20) : ℕ :=
+  if j.val<10 then
+    if j.val%2=i.val%2 then entry X (j.val/2) (i.val/4)*entry Y (j.val/2) ((i.val/2)%2) else 0
+  else
+    if (j.val-10)%2=(i.val/2)%2 then
+      entry X (5+(j.val-10)/2) (i.val/4)*entry Z (5+(j.val-10)/2) (i.val%2) else 0
+
+theorem actual_read : ∀ i j : Fin 20, entry A i j=crossNat i j%5 := by decide +kernel
+
+theorem packed_words : ∀ i : Fin 20, W.at i=pack 8192 20 (entry R i) := by decide +kernel
+theorem packed_rows : ∀ i : Fin 20, checkWideRow A W C D 20 20 i=true := by decide +kernel
+theorem packed_id : ∀ i j : Fin 20, entry C i j=if i.val=j.val then 1 else 0 := by decide +kernel
+
+theorem cross_mod_surj : Function.Surjective
+    (Matrix.mulVec (fun i j : Fin 20 => (crossNat i j : ZMod 5))) := by
+  let _ : Fact (Nat.Prime 5) := ⟨by decide⟩
+  let _ : Fact (1 < (5 : ℕ)) := ⟨by decide⟩
+  have he : ((fun i j : Fin 20 => (crossNat i j : ZMod 5)) : Matrix (Fin 20) (Fin 20) (ZMod 5))=
+      matrix A 20 20 := by
+    ext i j
+    change (crossNat i j : ZMod 5)=(entry A i j : ZMod 5)
+    rw [actual_read,ZMod.natCast_mod]
+  rw [he]
+  apply Matrix.mulVec_surjective_iff_exists_right_inverse.mpr
+  exact ⟨matrix R 20 20,(mul_of_wide (by decide : 20*49<8192) packed_words packed_rows).trans (matrix_delta packed_id)⟩
+
+theorem cross_complex_surj : Function.Surjective
+    (Matrix.mulVec (fun i j : Fin 20 => (crossNat i j : ℂ))) := by
+  let _ : Fact (Nat.Prime 5) := ⟨by decide⟩
+  let _ : Fact (1 < (5 : ℕ)) := ⟨by decide⟩
+  let A₀ : Matrix (Fin 20) (Fin 20) ℤ := fun i j=>crossNat i j
+  have hmod : A₀.map (Int.castRingHom (ZMod 5))=
+       ((fun i j : Fin 20 => (crossNat i j : ZMod 5)) : Matrix (Fin 20) (Fin 20) (ZMod 5)) := by
+    ext i j
+    change ((crossNat i j : ℤ) : ZMod 5) = (crossNat i j : ZMod 5)
+    simp
+  have hC : A₀.map (Int.castRingHom ℂ)=
+       ((fun i j : Fin 20 => (crossNat i j : ℂ)) : Matrix (Fin 20) (Fin 20) ℂ) := by
+    ext i j
+    change ((crossNat i j : ℤ) : ℂ) = (crossNat i j : ℂ)
+    simp
+  rw [←hC]
+  exact int_matrix_surjective_of_mod A₀ (hmod ▸ cross_mod_surj)
+
+#print axioms actual_read
+#print axioms cross_complex_surj
+end RectangularH3.StarBlocks0338.CrossFinite

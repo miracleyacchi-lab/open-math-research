@@ -1,0 +1,2084 @@
+(m+U)-(m+V) : ℕ):ℤ) ≤ ((D*(m+sevenFiveExtra0338 i):ℕ):ℤ)
+    exact seven_five_numeric_delivery0338 hm hU.2 hV.2 hcharge
+
+#print axioms grid_seven_even_five_shift0338
+end RectangularH3.EarlyTransport46
+
+
+=== CyclicShiftNativeGate0338 SHA 74b44e0d6fac81845bc597b1d280b1cba61c5af77e8aa2c7e013bf4ea3286b4d ===
+import OuterShiftBudget2033
+import ThirdOfficialAfterRestored387Ends
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+/-- Actual forward owner overlap width. -/
+def cyclicWidth0338 {a : ℕ} (b : ℕ) (M : Fin a → ℕ) (i : Fin a) : ℕ :=
+  M i + M (finRotate a i) - b
+
+/-- A numerical cyclic delivery condition. The single owner word M is
+used in every source, receiver, forward pair, and backwards offset. -/
+structure CyclicShiftNativeGate0338 (a b c r : ℕ) (M : Fin a → ℕ) : Prop where
+  total : (∑ i,M i)=r
+  room : ∀ g,M g<b
+  ct : ∀ g,M g+M ((finRotate a).symm g)<c
+  full : ∀ g,b≤M g+M ((finRotate a).symm g)
+  size : ∀ g i,2*cyclicWidth0338 b M i+1≤c-(M g+M ((finRotate a).symm g))
+  slot : ∀ g,
+    let i := (thirdRotate102 a).symm g
+    let t := c-(M g+M ((finRotate a).symm g))
+    (cyclicWidth0338 b M i+1)*((M i+t-1)/t)≤b-M g
+  delivery : ∀ g,
+    let i := (thirdRotate102 a).symm g
+    let t := c-(M g+M ((finRotate a).symm g))
+    (((b-M g)*t : ℕ):ℤ)-((r-M g-M ((finRotate a).symm g) : ℕ):ℤ) ≤
+      ((cyclicWidth0338 b M i*M i : ℕ):ℤ)
+
+/-- This is an actual GridSpan outlet, not a postulated row-rank condition. -/
+theorem grid_of_cyclic_shift_native_gate0338 {a b c r : ℕ} (ha : 4≤a)
+    {M : Fin a → ℕ} (h : CyclicShiftNativeGate0338 a b c r M) :
+    GridSpan a b c r := by
+  apply grid_of_outer_shift_budget2033 ha M h.total id (cyclicWidth0338 b M)
+  · intro i
+    have hh := h.full (finRotate a i)
+    have hm := h.room (finRotate a i)
+    rw [Equiv.symm_apply_apply] at hh
+    dsimp [cyclicWidth0338]
+    omega
+  · exact fun g => (h.room g).le
+  · exact h.ct
+  · exact h.full
+  · intro i
+    rfl
+  · exact h.size
+  · exact h.slot
+  · exact h.delivery
+
+#print axioms grid_of_cyclic_shift_native_gate0338
+end RectangularH3.EarlyTransport46
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+def cyclicShiftNativeHit0338 (a b c : ℕ) : Prop :=
+  ∃ M : Fin a → ℕ, CyclicShiftNativeGate0338 a b c (expected a b c) M
+
+theorem valid_cyclic_shift_native0338 : Valid cyclicShiftNativeHit0338 := by
+  rintro a b c hs ⟨M,h⟩
+  exact grid_of_cyclic_shift_native_gate0338 hs.first h
+
+#print axioms valid_cyclic_shift_native0338
+end RectangularH3.Backwards107
+
+
+=== FirstAxis78292OldEarly0338 SHA 88a4a24fddfcab7bb62c5d5289ef1ecbc8fe61560b2f494e603d94c89573080b ===
+import FirstAxis447CutPureRoster1858
+import FirstAxis78292P1104Live0338
+namespace RectangularH3.Backwards107
+
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+
+
+theorem first_axis_seven_82_92_old_early0338 :
+    Strict 7 82 92 ∧ scopeAfterAdaptiveBalanced2258 7 82 92 ∧
+      Cap scopeAfterAdaptiveBalanced2258 7 82 92 := by
+  obtain ⟨hs,h0,_⟩ := first_axis_seven_82_92_point1104_live0338
+  have hr : expected 7 82 92 = 296 := by decide +kernel
+  have hcap (P : Scope) : Cap P 7 82 92 := fun _ _ => by decide +kernel
+  have h39 : ¬ higherWideSqrtHit1828 7 82 92 := by
+    intro h
+    exact (by decide : ¬ 350 ≤ 82) h.1
+  have h40 : ¬ sharedSpineCase3aHighHit0848 7 82 92 := by
+    norm_num [sharedSpineCase3aHighHit0848,L,deficit,hr]
+  have h41 : ¬ higherStaticBudgetHit2018 7 82 92 := by
+    rintro ⟨k,n,B,hk,_,hn,_,_,_,_,hbound,_,_,_,_⟩
+    norm_num [deficit,hr,L] at hbound
+    omega
+  have h42 : ¬ wingA17Next5Hit2018 7 82 92 := by norm_num [wingA17Next5Hit2018]
+  have h43 : ¬ wingA17Next6Hit2018 7 82 92 := by norm_num [wingA17Next6Hit2018]
+  have h44 : ¬ wingA17LastHit2232 7 82 92 := by norm_num [wingA17LastHit2232]
+  have h45 : ¬ balancedQuotaHit2232 7 82 92 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 7) h.1
+  have h46 : ¬ d8PaperHit2232 7 82 92 := by norm_num [d8PaperHit2232,hr]
+  have h47 : ¬ adaptiveBalancedQuotaHit2258 7 82 92 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 7) h.1
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h47⟩
+  refine ⟨?_,hcap _,h46⟩
+  refine ⟨?_,hcap _,h45⟩
+  refine ⟨?_,hcap _,h44⟩
+  refine ⟨?_,hcap _,h43⟩
+  refine ⟨?_,hcap _,h42⟩
+  refine ⟨?_,hcap _,h41⟩
+  refine ⟨?_,hcap _,h40⟩
+  exact ⟨h0,hcap _,h39⟩
+
+#print axioms first_axis_seven_82_92_old_early0338
+end RectangularH3.Backwards107
+
+
+=== FirstAxis78292OldLate0338 SHA 5ca8866d0b89824234b78f379c1d585bd0fec2cfbdb7aaffd6d5e57dfacb2eb7 ===
+import FirstAxis78292OldEarly0338
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+theorem first_axis_seven_82_92_old_late0338 :
+    Strict 7 82 92 ∧ scopeAfterG29D2425660203 7 82 92 ∧
+      Cap scopeAfterG29D2425660203 7 82 92 := by
+  obtain ⟨hs,h0,_⟩ := first_axis_seven_82_92_old_early0338
+  have hr : expected 7 82 92 = 296 := by decide +kernel
+  have hcap (P : Scope) : Cap P 7 82 92 := fun _ _ => by decide +kernel
+  have h48 : ¬ secondActualHit2258 7 82 92 := by
+    norm_num [secondActualHit2258,oddSecondActualHit2258,integerSecondActualHit2258,L,deficit,hr]
+  have h49 : ¬ remainderActualHit2258 7 82 92 := by
+    norm_num [remainderActualHit2258,L,deficit,hr]
+  have h50 : ¬ smallSecondActualHit2320 7 82 92 := by
+    norm_num [smallSecondActualHit2320,L,deficit,hr]
+  have h51 : ¬ oddPencilActualHit2320 7 82 92 := by
+    unfold oddPencilActualHit2320 OddGate2320
+    simp only [hr]
+    rintro (⟨_,hc,_,_,_,_,_,_,_,_,_⟩ |
+      ⟨_,hc,_,_,_,_,_,_,_,_,_⟩ |
+      ⟨_,_,t,u,ht,he,ha,hm,hB,hu,hrank⟩)
+    · norm_num at hc
+    · norm_num at hc
+    · norm_num [L] at hB ha
+      omega
+  have h52 : ¬ mixedPencilActualHit2342 7 82 92 := by
+    unfold mixedPencilActualHit2342 MixedThreeGate2342
+    simp only [hr]
+    rintro (⟨_,_,hc,_,_,_,_,_,_,_,_⟩ |
+      ⟨_,_,hc,_,_,_,_,_,_,_,_,_⟩ |
+      ⟨_,_,_,t,u,ht,he,ha,hm,hB,hU,hrank⟩)
+    · norm_num at hc
+    · norm_num at hc
+    · norm_num [L] at hB ha
+      omega
+  have h53 : ¬ d2Literal458Hit2342 7 82 92 := by unfold d2Literal458Hit2342; decide +kernel
+  have h54 : ¬ d2FirstPressureHit0005 7 82 92 := by unfold d2FirstPressureHit0005; decide +kernel
+  have h55 : ¬ d2SixElevenHit0005 7 82 92 := by unfold d2SixElevenHit0005; decide +kernel
+  have h56 : ¬ fixedBandHit0027 7 82 92 := by unfold fixedBandHit0027; decide +kernel
+  have h57 : ¬ fixedG29Hit0203 7 82 92 := by unfold fixedG29Hit0203; decide +kernel
+  have h58 : ¬ fixedD242566Hit0203 7 82 92 := by unfold fixedD242566Hit0203; decide +kernel
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h58⟩
+  refine ⟨?_,hcap _,h57⟩
+  refine ⟨?_,hcap _,h56⟩
+  refine ⟨?_,hcap _,h55⟩
+  refine ⟨?_,hcap _,h54⟩
+  refine ⟨?_,hcap _,h53⟩
+  refine ⟨?_,hcap _,h52⟩
+  refine ⟨?_,hcap _,h51⟩
+  refine ⟨?_,hcap _,h50⟩
+  refine ⟨?_,hcap _,h49⟩
+  exact ⟨h0,hcap _,h48⟩
+
+#print axioms first_axis_seven_82_92_old_late0338
+end RectangularH3.Backwards107
+
+
+=== CyclicShiftCutP270338 SHA 9afcf7940dfb8545261871d4f335a45a3bce1fc5043abc4ee8e818bed5a198cb ===
+import Noncyclic7914CutP260258
+import CyclicShiftNativeGate0338
+namespace RectangularH3.Backwards107
+
+def scopeAfterCyclicShift0338 : Scope :=
+  afterHit scopeAfterNoncyclic79140258 cyclicShiftNativeHit0338
+
+theorem official_after_cyclic_shift_0338 :
+    H3Exact ↔ Ends scopeAfterCyclicShift0338 :=
+  official_after_noncyclic7914_0258.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_cyclic_shift_native0338)).trans all_iff_ends)
+#print axioms official_after_cyclic_shift_0338
+end RectangularH3.Backwards107
+
+
+=== P28GlobalRankTop0338 SHA ad2d8bc08e5da0d624f5db8f25fcab8166781460ea50c16efe61aec3c0c72b81 ===
+import P27GlobalRankTop0338
+import CyclicShiftCutP270338
+
+namespace RectangularH3.Backwards107
+
+def p28OrderedHits0338 : List Scope :=
+  p27OrderedHits0338 ++ [cyclicShiftNativeHit0338]
+
+theorem p28_cut_list_readback0338 :
+    p28OrderedHits0338.foldl afterHit full = scopeAfterCyclicShift0338 := by
+  unfold p28OrderedHits0338
+  rw [ordered_cut_fold_append0338,p27_cut_list_readback0338]
+  rfl
+
+theorem rank_step_recovery_p28_0338 :
+    RankStepRecovery0225 scopeAfterCyclicShift0338 :=
+  rank_step_recovery_after_hit0225 rank_step_recovery_p27_0338 valid_cyclic_shift_native0338
+
+theorem p28_rank_top_scope_exact0338 {a b c r : ℕ}
+    (hs : Strict a b c) (hr : 0<r) (hE : r<a*b) (hc : expected a b c=r)
+    (htop : c=smallRankHigh0225 a b r) :
+    (scopeAfterCyclicShift0338 a b c ∧ Cap scopeAfterCyclicShift0338 a b c) ↔
+      ∀ hit ∈ p28OrderedHits0338, ¬hit a b c := by
+  rw [←p28_cut_list_readback0338]
+  exact ordered_rank_top_scope_exact0338 hs hr hE hc htop p28OrderedHits0338
+
+def P28AllRankTopInputs0338 : Prop :=
+  OrderedRankTopInputs0338 p28OrderedHits0338
+
+theorem official_p28_iff_all_rank_tops0338 :
+    H3Exact ↔ P28AllRankTopInputs0338 :=
+  official_p27_iff_all_rank_tops0338.trans
+    (ordered_rank_top_append_iff0338 p27OrderedHits0338 valid_cyclic_shift_native0338)
+
+theorem p28_hit_count0338 : p28OrderedHits0338.length=91 := by rfl
+
+#print axioms p28_cut_list_readback0338
+#print axioms rank_step_recovery_p28_0338
+#print axioms p28_rank_top_scope_exact0338
+#print axioms official_p28_iff_all_rank_tops0338
+#print axioms p28_hit_count0338
+end RectangularH3.Backwards107
+
+
+=== FirstAxis78292P40338 SHA 00b3e226345afb8d27326cf84cf15760d2b96c94d38ccb1134ee64ea5697ef3a ===
+import FirstAxis78292OldLate0338
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+/-- Exact non-vacuity check for the new candidate on the latest accepted P4.
+The proof does not assume GridSpan or any numerical witness. -/
+theorem first_axis_seven_82_92_p4_live0338 : Strict 7 82 92 ∧
+    scopeAfterFirstAxis4471858 7 82 92 ∧ Cap scopeAfterFirstAxis4471858 7 82 92 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_seven_82_92_old_late0338
+  have hD : ¬fixedD242772Hit0203 7 82 92 := by unfold fixedD242772Hit0203; decide +kernel
+  have hE : ¬thirdG9EvenWideHitP371300 7 82 92 := by
+    rintro ⟨u,q,v,t,_,_,ht,_,_,_,ha,_,_,_,_,_,_,_⟩
+    omega
+  have hO : ¬thirdG9OddWideHit1444 7 82 92 := by
+    rintro ⟨u,q,v,t,_,_,ht,_,_,_,ha,_,_,_,_,_,_,_,_,_⟩
+    omega
+  have hM : ¬thirdG9MixedHit1702 7 82 92 := by
+    rintro ⟨u,q,v,t,_,_,ht,_,_,_,ha,_,_,_,_,_,_,_,_,_⟩
+    omega
+  have hCent : ¬centered157Hit1818 7 82 92 := by unfold centered157Hit1818; decide +kernel
+  have hC (P : Scope) : Cap P 7 82 92 := fun _ _ => by decide +kernel
+  have h0 : scopeAfterP38WideG9Centered1571818 7 82 92 :=
+    ⟨⟨⟨⟨⟨hp,hc,hD⟩,hC _,hE⟩,hC _,hO⟩,hC _,hM⟩,hC _,hCent⟩
+  have h1n : ¬centeredPureQuotaPairHit1858 7 82 92 := by
+    unfold centeredPureQuotaPairHit1858; decide +kernel
+  have h1 : scopeAfterCenteredPureQuotaPair1858 7 82 92 := ⟨h0,hC _,h1n⟩
+  have h2n : ¬evenPureQuotaHit1858 7 82 92 := by
+    rintro ⟨n,m0,m1,q0,q1,hA,hN⟩
+    have hmin := hN.minPairs
+    omega
+  have h2 : scopeAfterEvenPureQuota1858 7 82 92 := ⟨h1,hC _,h2n⟩
+  have h3n : ¬pureNumericRosterHit1858 7 82 92 := by
+    rintro ⟨w⟩
+    exact (by decide : ¬8≤7) w.ha
+  have h3 : scopeAfterPureNumericRoster1858 7 82 92 := ⟨h2,hC _,h3n⟩
+  have h4n : ¬firstAxis447Hit1858 7 82 92 := by unfold firstAxis447Hit1858; decide +kernel
+  exact ⟨hs,⟨h3,hC _,h4n⟩,hC _⟩
+
+
+#print axioms first_axis_seven_82_92_p4_live0338
+end RectangularH3.Backwards107
+
+
+=== CommonBlockOpen0338 SHA ac01446d35e951f4789b96c800fbed594019374e63add0c0697acac66c6716ca ===
+import ProjectedTangent
+import Mathlib.Algebra.MvPolynomial.Funext
+
+namespace RectangularH3.StarBlocks0338
+open Matrix MvPolynomial
+open scoped BigOperators
+
+/-- A finite family of matrices over the same free polynomial variables
+can be made simultaneously surjective, provided each has an actual
+surjective evaluation on that same affine parameter space. -/
+theorem common_surjective_eval {Z J : Type*} [Fintype J]
+    {R C : J → Type*} [∀ j,Fintype (R j)] [∀ j,Fintype (C j)]
+    (A : ∀ j, Matrix (R j) (C j) (MvPolynomial Z ℂ))
+    (h : ∀ j, ∃ v : Z→ℂ, Function.Surjective ((A j).map (eval v)).mulVec) :
+    ∃ v : Z→ℂ, ∀ j, Function.Surjective ((A j).map (eval v)).mulVec := by
+  classical
+  let : Infinite ℂ := Infinite.of_injective (fun n : ℕ => (n : ℂ)) Nat.cast_injective
+  choose w hw using h
+  choose B hB using fun j => Matrix.mulVec_surjective_iff_exists_right_inverse.mp (hw j)
+  let B' (j : J) := (B j).map (MvPolynomial.C : ℂ →+* MvPolynomial Z ℂ)
+  let D (j : J) := ((A j)*B' j).det
+  have hread (v : Z→ℂ) (j : J) : eval v (D j)=
+      (((A j).map (eval v))*B j).det := by
+    change eval v (((A j)*B' j).det)=_
+    rw [(eval v).map_det]
+    change ((A j*B' j).map (eval v)).det=_
+    rw [Matrix.map_mul]
+    have hBB : (B' j).map (eval v)=B j := by ext i k; simp [B']
+    rw [hBB]
+  have hD (j : J) : D j≠0 := by
+    intro hz
+    have hh := hread (w j) j
+    rw [hz,map_zero,hB j,Matrix.det_one] at hh
+    exact zero_ne_one hh
+  have hProd : (∏ j,D j)≠0 := Finset.prod_ne_zero_iff.mpr fun j _=>hD j
+  obtain ⟨v,hv⟩ : ∃ v : Z→ℂ, eval v (∏ j,D j)≠0 := by
+    by_contra! hh
+    exact hProd (MvPolynomial.funext fun u=>(hh u).trans (map_zero _).symm)
+  refine ⟨v,fun j => ?_⟩
+  have hvD : eval v (D j)≠0 := by
+    rw [map_prod] at hv
+    exact Finset.prod_ne_zero_iff.mp hv j (Finset.mem_univ _)
+  have hinv : Function.Surjective (((A j).map (eval v))*B j).mulVec :=
+    Matrix.mulVec_surjective_iff_isUnit.mpr
+      ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr (hread v j ▸ hvD)))
+  intro t
+  obtain ⟨u,hu⟩ := hinv t
+  exact ⟨(B j).mulVec u,(Matrix.mulVec_mulVec _ _ _).trans hu⟩
+
+#print axioms common_surjective_eval
+end RectangularH3.StarBlocks0338
+
+
+=== FirstAxis78292P240338 SHA adb1a18927dda1eb7eea6bdc070070ad29e132302da88395c2d2f82f6a6c0506 ===
+import FirstAxis10BelowSplitCut2113
+import FirstAxis78292P40338
+import OddFourShortShiftCut2159
+import OfficialAfterBelowQSymbolic2159
+import Odd5AfterBelowTwoCut2253
+import EvenSmallShortCut0058
+namespace RectangularH3.Backwards107
+theorem first_axis_seven_82_92_p12_live0338 :
+    Strict 7 82 92 ∧ scopeAfterFirstAxis10BelowSplit2113 7 82 92 ∧
+      Cap scopeAfterFirstAxis10BelowSplit2113 7 82 92 := by
+  obtain ⟨hs,h4,hc4⟩ := first_axis_seven_82_92_p4_live0338
+  have hcap (P : Scope) : Cap P 7 82 92 := fun _ _ => by decide +kernel
+  have h5 : scopeAfterFirstAxis4692033 7 82 92 := ⟨h4,hc4,by unfold firstAxis469Hit2033; decide⟩
+  have n6 : ¬firstAxis7ShortShiftHit2033 7 82 92 := by rintro ⟨m,_,ha,_,_⟩; omega
+  have h6 : scopeAfterFirstAxis7ShortShift2033 7 82 92 := ⟨h5,hcap _,n6⟩
+  have n7 : ¬evenShortShiftHit2033 7 82 92 := by rintro ⟨m,ha,_,_,_,_⟩; omega
+  have h7 : scopeAfterEvenShortShift2033 7 82 92 := ⟨h6,hcap _,n7⟩
+  have n8 : ¬evenT2ShiftHit2113 7 82 92 := by rintro ⟨m,ha,_,_,_,_⟩; omega
+  have h8 : scopeAfterEvenT2Shift2113 7 82 92 := ⟨h7,hcap _,n8⟩
+  have h9 : scopeAfterFirstAxis5562113 7 82 92 := ⟨h8,hcap _,by unfold firstAxis556Hit2113; decide⟩
+  have n10 : ¬odd7ShortShiftHit2113 7 82 92 := by rintro ⟨m,_,ha,_,_⟩; omega
+  have h10 : scopeAfterOdd7ShortShift2113 7 82 92 := ⟨h9,hcap _,n10⟩
+  have n11 : ¬firstAxis9BelowSplitHit2113 7 82 92 := by rintro ⟨m,_,_,ha,_,_⟩; omega
+  have h11 : scopeAfterFirstAxis9BelowSplit2113 7 82 92 := ⟨h10,hcap _,n11⟩
+  have n12 : ¬firstAxis10BelowSplitHit2113 7 82 92 := by rintro ⟨m,_,_,ha,_,_⟩; omega
+  exact ⟨hs,⟨h11,hcap _,n12⟩,hcap _⟩
+
+#print axioms first_axis_seven_82_92_p12_live0338
+
+
+theorem first_axis_seven_82_92_p13_live0338 :
+    Strict 7 82 92 ∧ scopeAfterBelowQSymbolic2159 7 82 92 ∧
+      Cap scopeAfterBelowQSymbolic2159 7 82 92 := by
+  obtain ⟨hs,h12,hc12⟩ := first_axis_seven_82_92_p12_live0338
+  have hno : ¬belowQSymbolicHit2159 7 82 92 := by
+    rintro ⟨h,m,hh,_,_,_,ha,_,_⟩
+    omega
+  exact ⟨hs,⟨h12,hc12,hno⟩,fun hu hn => hc12 hu hn.1⟩
+#print axioms first_axis_seven_82_92_p13_live0338
+
+theorem first_axis_seven_82_92_p16_live0338 : Strict 7 82 92 ∧ scopeAfterOddFourShortShift2159 7 82 92 ∧
+    Cap scopeAfterOddFourShortShift2159 7 82 92 := by
+  obtain ⟨hs,h13,hc13⟩ := first_axis_seven_82_92_p13_live0338
+  have hcap (P : Scope) : Cap P 7 82 92 := fun _ _ => by decide +kernel
+  have n14 : ¬odd6ShortShiftHit2159 7 82 92 := by rintro ⟨m,_,_,_,_⟩; omega
+  have h14 : scopeAfterOdd6ShortShift2159 7 82 92 := ⟨h13,hc13,n14⟩
+  have n15 : ¬oddShortTailHit2159 7 82 92 := by rintro ⟨h,e,m,_,_,_,_,_,_,_,_⟩; omega
+  have h15 : scopeAfterOddShortTail2159 7 82 92 := ⟨h14,hcap _,n15⟩
+  have n16 : ¬oddFourShortShiftHit2159 7 82 92 := by rintro ⟨h,m,_,_,_,_,_,_⟩; omega
+  exact ⟨hs,⟨h15,hcap _,n16⟩,hcap _⟩
+#print axioms first_axis_seven_82_92_p16_live0338
+
+theorem first_axis_seven_82_92_p19_live0338 : Strict 7 82 92 ∧ scopeAfterOdd5ShortShift2253 7 82 92 ∧
+    Cap scopeAfterOdd5ShortShift2253 7 82 92 := by
+  obtain ⟨hs,h16,hc16⟩ := first_axis_seven_82_92_p16_live0338
+  have n17 : ¬fourShortShiftHit2253 7 82 92 := by unfold fourShortShiftHit2253; decide
+  have h17 : scopeAfterFourShortShift2253 7 82 92 := ⟨h16,hc16,n17⟩
+  have hc17 : Cap scopeAfterFourShortShift2253 7 82 92 := fun hu hi => hc16 hu hi.1
+  have n18 : ¬belowTwoSymbolicHit2253 7 82 92 := by rintro ⟨h,m,hh,_,_,_,ha,_,_⟩; omega
+  have h18 : scopeAfterBelowTwoSymbolic2253 7 82 92 := ⟨h17,hc17,n18⟩
+  have hc18 : Cap scopeAfterBelowTwoSymbolic2253 7 82 92 := fun hu hi => hc17 hu hi.1
+  have n19 : ¬odd5ShortShiftHit2253 7 82 92 := by rintro ⟨m,hm,_,hb,hc⟩; omega
+  exact ⟨hs,⟨h18,hc18,n19⟩,fun hu hi => hc18 hu hi.1⟩
+#print axioms first_axis_seven_82_92_p19_live0338
+
+theorem first_axis_seven_82_92_p21_live0338 : Strict 7 82 92 ∧ scopeAfterOddT2Residual67132253 7 82 92 ∧
+    Cap scopeAfterOddT2Residual67132253 7 82 92 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_seven_82_92_p19_live0338
+  have hn20 : ¬belowThree15Hit2333 7 82 92 := by
+    rintro ⟨m,hm,hM,ha,hb,hc⟩
+    omega
+  have h20 : scopeAfterBelowThree15_2333 7 82 92 := ⟨hp,hc,hn20⟩
+  have hc20 : Cap scopeAfterBelowThree15_2333 7 82 92 := fun hu hi => hc hu hi.1
+  have hn21 : ¬oddT2Residual6713Hit2253 7 82 92 := by
+    unfold oddT2Residual6713Hit2253
+    decide
+  exact ⟨hs,⟨h20,hc20,hn21⟩,fun hu hi => hc20 hu hi.1⟩
+#print axioms first_axis_seven_82_92_p21_live0338
+
+theorem first_axis_seven_82_92_p22_live0338 : Strict 7 82 92 ∧ scopeAfterOddSevenT42333 7 82 92 ∧
+    Cap scopeAfterOddSevenT42333 7 82 92 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_seven_82_92_p21_live0338
+  have hn : ¬oddSevenT4Hit2333 7 82 92 := by
+    rintro ⟨m,hm,ha,hb,hc⟩
+    omega
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hi => hc hu hi.1⟩
+
+#print axioms first_axis_seven_82_92_p22_live0338
+
+theorem first_axis_seven_82_92_p24_live0338 :
+    Strict 7 82 92 ∧ scopeAfterEvenSmallShort0058 7 82 92 ∧
+      Cap scopeAfterEvenSmallShort0058 7 82 92 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_seven_82_92_p22_live0338
+  have hn23 : ¬firstAxis557Hit0058 7 82 92 := by unfold firstAxis557Hit0058; decide
+  have h23 : scopeAfterFirstAxis5570058 7 82 92 := ⟨hp,hc,hn23⟩
+  have hc23 : Cap scopeAfterFirstAxis5570058 7 82 92 := fun hu hi => hc hu hi.1
+  have hn24 : ¬evenSmallShortHit0058 7 82 92 := by
+    rintro ⟨m,hb,h|h⟩ <;> have hh := h.1 <;> omega
+  exact ⟨hs,⟨h23,hc23,hn24⟩,fun hu hi => hc23 hu hi.1⟩
+#print axioms first_axis_seven_82_92_p24_live0338
+end RectangularH3.Backwards107
+
+
+=== SevenFiveCyclicWitness0338 SHA 54c82a481ab028c57407b7b9c27aa4e5afca5f98a4897cb78001a19253f33190 ===
+import CyclicShiftNativeGate0338
+import FirstAxis7EvenFiveShift0338
+import FirstAxis7EvenFiveRank0338
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+theorem seven_five_native_gate0338 {m : ℕ} (hm : 41≤m) :
+    ∃ M : Fin 7 → ℕ, CyclicShiftNativeGate0338 7 (2*m) (2*m+10) (7*m+9) M := by
+  let M (i : Fin 7) := m+sevenFiveExtra0338 i
+  have hR : (∑ i,M i)=7*m+9 := by
+    simp only [M,Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,sevenFiveCount0338]
+    rfl
+  have hW (i : Fin 7) : cyclicWidth0338 (2*m) M i=sevenFiveWidth0338 i := by
+    dsimp [M,cyclicWidth0338,sevenFiveWidth0338]
+    omega
+  refine ⟨M,⟨hR,?_,?_,?_,?_,?_,?_⟩⟩
+  · intro g
+    have h := sevenFiveBounds0338 g
+    dsimp [M]
+    omega
+  · intro g
+    have h := sevenFivePairBounds0338 g
+    dsimp [M]
+    omega
+  · intro g
+    dsimp [M]
+    omega
+  · intro g i
+    rw [hW]
+    have h := sevenFivePairBounds0338 g
+    have h' := sevenFiveWidthBounds0338 i
+    dsimp [M]
+    omega
+  · intro g
+    let i := (thirdRotate102 7).symm g
+    let t := 2*m+10-(M g+M ((finRotate 7).symm g))
+    change (cyclicWidth0338 (2*m) M i+1)*((M i+t-1)/t)≤2*m-M g
+    rw [hW]
+    have ht : 7≤t := by have h := sevenFivePairBounds0338 g; dsimp [t,M]; omega
+    have hMi : M i≤m+2 := by have h := sevenFiveBounds0338 i; dsimp [M]; omega
+    have hw : sevenFiveWidth0338 i+1≤4 := by have h := sevenFiveWidthBounds0338 i; omega
+    have hcap : m-2≤2*m-M g := by have h := sevenFiveBounds0338 g; dsimp [M]; omega
+    have hc := directFour_ceil_width102 (by decide : 0<7) ht hMi
+    refine (Nat.mul_le_mul hw hc).trans ?_
+    exact (show 4*((m+2+7-1)/7)≤m-2 by omega).trans hcap
+  · intro g
+    let i := (thirdRotate102 7).symm g
+    let U := sevenFiveExtra0338 g
+    let V := sevenFiveExtra0338 ((finRotate 7).symm g)
+    let D := sevenFiveWidth0338 i
+    have hU := sevenFiveBounds0338 g
+    have hV := sevenFiveBounds0338 ((finRotate 7).symm g)
+    have hcharge := sevenFiveFourCharge0338 g
+    change 5≤D+U+V at hcharge
+    change (((2*m-M g)*(2*m+10-(M g+M ((finRotate 7).symm g))) : ℕ):ℤ) -
+      (((7*m+9)-M g-M ((finRotate 7).symm g) : ℕ):ℤ) ≤
+        ((cyclicWidth0338 (2*m) M i*M i:ℕ):ℤ)
+    rw [hW]
+    change (((2*m-(m+U))*(2*m+10-((m+U)+(m+V))) : ℕ):ℤ) -
+      (((7*m+9)-(m+U)-(m+V) : ℕ):ℤ) ≤ ((D*(m+sevenFiveExtra0338 i):ℕ):ℤ)
+    exact seven_five_numeric_delivery0338 hm hU.2 hV.2 hcharge
+
+#print axioms seven_five_native_gate0338
+end RectangularH3.EarlyTransport46
+
+namespace RectangularH3.Backwards107
+theorem seven_five_cyclic_hit0338 {m : ℕ} (hm : 41≤m) :
+    cyclicShiftNativeHit0338 7 (2*m) (2*m+10) := by
+  unfold cyclicShiftNativeHit0338
+  rw [expected_seven_even_five0338 hm]
+  exact EarlyTransport46.seven_five_native_gate0338 hm
+#print axioms seven_five_cyclic_hit0338
+end RectangularH3.Backwards107
+
+
+=== FirstAxis78292P27Live0338 SHA 7a0444ab9dd0a1894bf77a75f81237eccb933d50f76f233e99b47b08c9a04b33 ===
+import FirstAxis78292P240338
+import Noncyclic7914CutP260258
+namespace RectangularH3.Backwards107
+
+theorem first_axis_seven_82_92_p26_live0338 :
+    Strict 7 82 92 ∧ scopeAfterLowerOddBoundary0225 7 82 92 ∧
+      Cap scopeAfterLowerOddBoundary0225 7 82 92 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_seven_82_92_p24_live0338
+  have hn : ¬evenOwnerTwoAltHit0143 7 82 92 := by
+    rintro ⟨h,m,_,_,ha,_,_,_⟩
+    omega
+  have hp25 : scopeAfterEvenOwnerTwoAlt0143 7 82 92 := ⟨hp,hc,hn⟩
+  have hc25 : Cap scopeAfterEvenOwnerTwoAlt0143 7 82 92 := fun hu hnext=>hc hu hnext.1
+  have hn26 : ¬lowerOddBoundaryHit0225 7 82 92 := by
+    rintro ⟨h,m,_,he,ha,hb,_⟩
+    omega
+  exact ⟨hs,⟨hp25,hc25,hn26⟩,fun hu hnext=>hc25 hu hnext.1⟩
+
+theorem first_axis_seven_82_92_p27_live0338 :
+    Strict 7 82 92 ∧ scopeAfterNoncyclic79140258 7 82 92 ∧ Cap scopeAfterNoncyclic79140258 7 82 92 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_seven_82_92_p26_live0338
+  have hn : ¬noncyclic7914Hit0258 7 82 92 := by unfold noncyclic7914Hit0258; decide
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hi => hc hu hi.1⟩
+#print axioms first_axis_seven_82_92_p26_live0338
+#print axioms first_axis_seven_82_92_p27_live0338
+end RectangularH3.Backwards107
+
+
+=== StarBlocksAssembly0338 SHA be73823a1e5cd1983af8a6198c5c759cb4ce6b43ffc845128664b3f80dba542a ===
+import ProjectedTangent
+
+namespace RectangularH3.StarBlocks0338
+open Matrix
+open scoped BigOperators
+
+variable {K : Type*} [Field K]
+variable {R C D : Type*} [Fintype R] [Fintype C] [DecidableEq C] [Fintype D]
+
+/-- Embed velocities on a selected set of columns by summing their delta vectors. -/
+def insertVel (e : D → C) (v : D → K) : C → K :=
+  fun c => ∑ d, if e d=c then v d else 0
+
+omit [Fintype R] in
+theorem mulVec_insertVel (A : Matrix R C K) (e : D → C) (v : D → K) (i : R) :
+    A.mulVec (insertVel e v) i=∑ d, A i (e d)*v d := by
+  classical
+  simp only [Matrix.mulVec, dotProduct, insertVel, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro d _
+  simp only [mul_ite, mul_zero]
+  rw [Finset.sum_eq_single (e d)]
+  · simp
+  · intro c _ hc
+    simp [Ne.symm hc]
+  · simp
+
+omit [Fintype R] [DecidableEq C] in
+/-- A finite sequence of corrections, each vanishing on the earlier levels. -/
+theorem surjective_of_level_corrections (A : Matrix R C K) (level : R → ℕ) (N : ℕ)
+    (hb : ∀ i, level i<N)
+    (hc : ∀ n : ℕ, ∀ T : R → K, ∃ q : C → K,
+      (∀ i, level i=n → A.mulVec q i=T i) ∧
+      ∀ i, level i<n → A.mulVec q i=0) :
+    Function.Surjective A.mulVec := by
+  intro T
+  suffices H : ∀ n : ℕ, ∃ q : C → K, ∀ i, level i<n → A.mulVec q i=T i by
+    obtain ⟨q,hq⟩ := H N
+    exact ⟨q,funext fun i => hq i (hb i)⟩
+  intro n
+  induction n with
+  | zero => exact ⟨0,fun i hi => (Nat.not_lt_zero _ hi).elim⟩
+  | succ n ih =>
+    obtain ⟨v,hv⟩ := ih
+    obtain ⟨w,hw,hz⟩ := hc n (fun i => T i-A.mulVec v i)
+    refine ⟨v+w,fun i hi => ?_⟩
+    rw [Matrix.mulVec_add,Pi.add_apply]
+    by_cases he : level i=n
+    · rw [hw i he]
+      ring
+    · rw [hz i (by omega),hv i (by omega),add_zero]
+
+omit [Fintype R] in
+/-- Rectangular block-diagonal surjectivity with only downward coupling.
+There is no determinant of a growing size in this combinatorial assembly. -/
+theorem surjective_of_block_columns
+    {J : Type*} [Fintype J] [DecidableEq J]
+    (A : Matrix R C K) (tag : R → J) (level : J → ℕ) (N : ℕ)
+    (hb : ∀ j, level j<N)
+    (Cols : J → Type*) [∀ j, Fintype (Cols j)]
+    (col : ∀ j, Cols j → C)
+    (hdiag : ∀ j, Function.Surjective
+      (A.submatrix (fun i : {i : R // tag i=j} => i.val) (col j)).mulVec)
+    (hz : ∀ i j, tag i≠j → level (tag i)≤level j → ∀ c, A i (col j c)=0) :
+    Function.Surjective A.mulVec := by
+  classical
+  apply surjective_of_level_corrections A (fun i => level (tag i)) N (fun i => hb (tag i))
+  intro n T
+  choose q hq using fun (j : J) => hdiag j (fun i => T i.val)
+  let Vel : J → C → K := fun j => if level j=n then insertVel (col j) (q j) else 0
+  refine ⟨∑ j, Vel j, ?_, ?_⟩
+  · intro i hi
+    rw [← Matrix.mulVecLin_apply, map_sum, Finset.sum_apply]
+    rw [Finset.sum_eq_single (tag i)]
+    · simp only [Vel,hi,if_pos,Matrix.mulVecLin_apply]
+      rw [mulVec_insertVel]
+      exact congrFun (hq (tag i)) ⟨i,rfl⟩
+    · intro j _ hneq
+      by_cases hj : level j=n
+      · simp only [Vel,hj,if_pos,Matrix.mulVecLin_apply,mulVec_insertVel]
+        apply Finset.sum_eq_zero
+        intro c _
+        rw [hz i j (Ne.symm hneq) (by omega),zero_mul]
+      · simp [Vel,hj]
+    · simp
+  · intro i hi
+    rw [← Matrix.mulVecLin_apply, map_sum, Finset.sum_apply]
+    apply Finset.sum_eq_zero
+    intro j _
+    by_cases hj : level j=n
+    · simp only [Vel,hj,if_pos,Matrix.mulVecLin_apply,mulVec_insertVel]
+      apply Finset.sum_eq_zero
+      intro c _
+      rw [hz i j (fun h=>by rw [h] at hi;omega) (by omega),zero_mul]
+    · simp [Vel,hj]
+
+#print axioms mulVec_insertVel
+#print axioms surjective_of_level_corrections
+#print axioms surjective_of_block_columns
+end RectangularH3.StarBlocks0338
+
+
+=== P28NonemptyCut0338 SHA 43dec056a9a7a115306cf7432e92ce5c0a0d9ea8fccfa3cbe6515e836e70e558 ===
+import FirstAxis78292P27Live0338
+import SevenFiveCyclicWitness0338
+import CyclicShiftCutP270338
+import SmallDeficitCanonical0225
+
+namespace RectangularH3.Backwards107
+
+theorem p28_cyclic_new_rank_top_example0338 :
+    Strict 7 82 92 ∧ expected 7 82 92=296 ∧
+    92=smallRankHigh0225 7 82 296 ∧
+    scopeAfterNoncyclic79140258 7 82 92 ∧ Cap scopeAfterNoncyclic79140258 7 82 92 ∧
+    cyclicShiftNativeHit0338 7 82 92 ∧ ¬scopeAfterCyclicShift0338 7 82 92 := by
+  obtain ⟨hs,hp,hcap⟩ := first_axis_seven_82_92_p27_live0338
+  have h : cyclicShiftNativeHit0338 7 82 92 := by
+    exact seven_five_cyclic_hit0338 (m:=41) (by decide)
+  exact ⟨hs,by decide +kernel,by decide +kernel,hp,hcap,h,fun hc=>hc.2.2 h⟩
+
+#print axioms p28_cyclic_new_rank_top_example0338
+end RectangularH3.Backwards107
+
+
+=== ActiveShiftCutP280338 SHA ba16e696d278bd4e45a4369bac1b47058ac6dc1123836aea4fbbd2dbb869f0f6 ===
+import CyclicShiftCutP270338
+import EarlyActiveGate0338
+namespace RectangularH3.Backwards107
+def scopeAfterActiveShift0338 : Scope :=
+  afterHit scopeAfterCyclicShift0338 activePermutationHit0338
+
+theorem official_after_active_shift_0338 :
+    H3Exact ↔ Ends scopeAfterActiveShift0338 :=
+  official_after_cyclic_shift_0338.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_active_permutation0338)).trans all_iff_ends)
+#print axioms official_after_active_shift_0338
+end RectangularH3.Backwards107
+
+
+=== P29GlobalRankTop0338 SHA 4c70f04b99ce0378ebbd184395fcff31e5d9486c7a7507470bc91785505f0212 ===
+import P28GlobalRankTop0338
+import ActiveShiftCutP280338
+
+namespace RectangularH3.Backwards107
+
+def p29OrderedHits0338 : List Scope :=
+  p28OrderedHits0338 ++ [activePermutationHit0338]
+
+theorem p29_cut_list_readback0338 :
+    p29OrderedHits0338.foldl afterHit full = scopeAfterActiveShift0338 := by
+  unfold p29OrderedHits0338
+  rw [ordered_cut_fold_append0338,p28_cut_list_readback0338]
+  rfl
+
+theorem rank_step_recovery_p29_0338 :
+    RankStepRecovery0225 scopeAfterActiveShift0338 :=
+  rank_step_recovery_after_hit0225 rank_step_recovery_p28_0338 valid_active_permutation0338
+
+theorem p29_rank_top_scope_exact0338 {a b c r : ℕ}
+    (hs : Strict a b c) (hr : 0<r) (hE : r<a*b) (hc : expected a b c=r)
+    (htop : c=smallRankHigh0225 a b r) :
+    (scopeAfterActiveShift0338 a b c ∧ Cap scopeAfterActiveShift0338 a b c) ↔
+      ∀ hit ∈ p29OrderedHits0338, ¬hit a b c := by
+  rw [←p29_cut_list_readback0338]
+  exact ordered_rank_top_scope_exact0338 hs hr hE hc htop p29OrderedHits0338
+
+def P29AllRankTopInputs0338 : Prop :=
+  OrderedRankTopInputs0338 p29OrderedHits0338
+
+theorem official_p29_iff_all_rank_tops0338 :
+    H3Exact ↔ P29AllRankTopInputs0338 :=
+  official_p28_iff_all_rank_tops0338.trans
+    (ordered_rank_top_append_iff0338 p28OrderedHits0338 valid_active_permutation0338)
+
+theorem p29_hit_count0338 : p29OrderedHits0338.length=92 := by rfl
+
+#print axioms p29_cut_list_readback0338
+#print axioms rank_step_recovery_p29_0338
+#print axioms p29_rank_top_scope_exact0338
+#print axioms official_p29_iff_all_rank_tops0338
+#print axioms p29_hit_count0338
+end RectangularH3.Backwards107
+
+
+=== FirstAxis72736P40338 SHA 6f8aeffaa445d08f74d2232b282a4cf56a0d818e18851107965b80ccfaf387bf ===
+import FirstAxis72736P37Live0338
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+/-- Exact non-vacuity check for the new candidate on the latest accepted P4.
+The proof does not assume GridSpan or any numerical witness. -/
+theorem seven_27_36_p4_live0338 : Strict 7 27 36 ∧
+    scopeAfterFirstAxis4471858 7 27 36 ∧ Cap scopeAfterFirstAxis4471858 7 27 36 := by
+  obtain ⟨hs,hp,hc⟩ := seven_27_36_p37_live0338
+  have hD : ¬fixedD242772Hit0203 7 27 36 := by unfold fixedD242772Hit0203; decide +kernel
+  have hE : ¬thirdG9EvenWideHitP371300 7 27 36 := by
+    rintro ⟨u,q,v,t,_,_,ht,_,_,_,ha,_,_,_,_,_,_,_⟩
+    omega
+  have hO : ¬thirdG9OddWideHit1444 7 27 36 := by
+    rintro ⟨u,q,v,t,_,_,ht,_,_,_,ha,_,_,_,_,_,_,_,_,_⟩
+    omega
+  have hM : ¬thirdG9MixedHit1702 7 27 36 := by
+    rintro ⟨u,q,v,t,_,_,ht,_,_,_,ha,_,_,_,_,_,_,_,_,_⟩
+    omega
+  have hCent : ¬centered157Hit1818 7 27 36 := by unfold centered157Hit1818; decide +kernel
+  have hC (P : Scope) : Cap P 7 27 36 := fun _ _ => by decide +kernel
+  have h0 : scopeAfterP38WideG9Centered1571818 7 27 36 :=
+    ⟨⟨⟨⟨⟨hp,hc,hD⟩,hC _,hE⟩,hC _,hO⟩,hC _,hM⟩,hC _,hCent⟩
+  have h1n : ¬centeredPureQuotaPairHit1858 7 27 36 := by
+    unfold centeredPureQuotaPairHit1858; decide +kernel
+  have h1 : scopeAfterCenteredPureQuotaPair1858 7 27 36 := ⟨h0,hC _,h1n⟩
+  have h2n : ¬evenPureQuotaHit1858 7 27 36 := by
+    rintro ⟨n,m0,m1,q0,q1,hA,hN⟩
+    have hmin := hN.minPairs
+    omega
+  have h2 : scopeAfterEvenPureQuota1858 7 27 36 := ⟨h1,hC _,h2n⟩
+  have h3n : ¬pureNumericRosterHit1858 7 27 36 := by
+    rintro ⟨w⟩
+    exact (by decide : ¬8≤7) w.ha
+  have h3 : scopeAfterPureNumericRoster1858 7 27 36 := ⟨h2,hC _,h3n⟩
+  have h4n : ¬firstAxis447Hit1858 7 27 36 := by unfold firstAxis447Hit1858; decide +kernel
+  exact ⟨hs,⟨h3,hC _,h4n⟩,hC _⟩
+
+
+#print axioms seven_27_36_p4_live0338
+end RectangularH3.Backwards107
+
+
+=== FirstAxis72736P240338 SHA 5f8f7380b2505186fa9dd860bf79b5b8cc06e8db4bacfd5058e610a0473f35b1 ===
+import FirstAxis10BelowSplitCut2113
+import FirstAxis72736P40338
+import OddFourShortShiftCut2159
+import OfficialAfterBelowQSymbolic2159
+import Odd5AfterBelowTwoCut2253
+import EvenSmallShortCut0058
+namespace RectangularH3.Backwards107
+theorem seven_27_36_p12_live0338 :
+    Strict 7 27 36 ∧ scopeAfterFirstAxis10BelowSplit2113 7 27 36 ∧
+      Cap scopeAfterFirstAxis10BelowSplit2113 7 27 36 := by
+  obtain ⟨hs,h4,hc4⟩ := seven_27_36_p4_live0338
+  have hcap (P : Scope) : Cap P 7 27 36 := fun _ _ => by decide +kernel
+  have h5 : scopeAfterFirstAxis4692033 7 27 36 := ⟨h4,hc4,by unfold firstAxis469Hit2033; decide⟩
+  have n6 : ¬firstAxis7ShortShiftHit2033 7 27 36 := by rintro ⟨m,_,ha,_,_⟩; omega
+  have h6 : scopeAfterFirstAxis7ShortShift2033 7 27 36 := ⟨h5,hcap _,n6⟩
+  have n7 : ¬evenShortShiftHit2033 7 27 36 := by rintro ⟨m,ha,_,_,_,_⟩; omega
+  have h7 : scopeAfterEvenShortShift2033 7 27 36 := ⟨h6,hcap _,n7⟩
+  have n8 : ¬evenT2ShiftHit2113 7 27 36 := by rintro ⟨m,ha,_,_,_,_⟩; omega
+  have h8 : scopeAfterEvenT2Shift2113 7 27 36 := ⟨h7,hcap _,n8⟩
+  have h9 : scopeAfterFirstAxis5562113 7 27 36 := ⟨h8,hcap _,by unfold firstAxis556Hit2113; decide⟩
+  have n10 : ¬odd7ShortShiftHit2113 7 27 36 := by rintro ⟨m,_,ha,_,_⟩; omega
+  have h10 : scopeAfterOdd7ShortShift2113 7 27 36 := ⟨h9,hcap _,n10⟩
+  have n11 : ¬firstAxis9BelowSplitHit2113 7 27 36 := by rintro ⟨m,_,_,ha,_,_⟩; omega
+  have h11 : scopeAfterFirstAxis9BelowSplit2113 7 27 36 := ⟨h10,hcap _,n11⟩
+  have n12 : ¬firstAxis10BelowSplitHit2113 7 27 36 := by rintro ⟨m,_,_,ha,_,_⟩; omega
+  exact ⟨hs,⟨h11,hcap _,n12⟩,hcap _⟩
+
+#print axioms seven_27_36_p12_live0338
+
+
+theorem seven_27_36_p13_live0338 :
+    Strict 7 27 36 ∧ scopeAfterBelowQSymbolic2159 7 27 36 ∧
+      Cap scopeAfterBelowQSymbolic2159 7 27 36 := by
+  obtain ⟨hs,h12,hc12⟩ := seven_27_36_p12_live0338
+  have hno : ¬belowQSymbolicHit2159 7 27 36 := by
+    rintro ⟨h,m,hh,_,_,_,ha,_,_⟩
+    omega
+  exact ⟨hs,⟨h12,hc12,hno⟩,fun hu hn => hc12 hu hn.1⟩
+#print axioms seven_27_36_p13_live0338
+
+theorem seven_27_36_p16_live0338 : Strict 7 27 36 ∧ scopeAfterOddFourShortShift2159 7 27 36 ∧
+    Cap scopeAfterOddFourShortShift2159 7 27 36 := by
+  obtain ⟨hs,h13,hc13⟩ := seven_27_36_p13_live0338
+  have hcap (P : Scope) : Cap P 7 27 36 := fun _ _ => by decide +kernel
+  have n14 : ¬odd6ShortShiftHit2159 7 27 36 := by rintro ⟨m,_,_,_,_⟩; omega
+  have h14 : scopeAfterOdd6ShortShift2159 7 27 36 := ⟨h13,hc13,n14⟩
+  have n15 : ¬oddShortTailHit2159 7 27 36 := by rintro ⟨h,e,m,_,_,_,_,_,_,_,_⟩; omega
+  have h15 : scopeAfterOddShortTail2159 7 27 36 := ⟨h14,hcap _,n15⟩
+  have n16 : ¬oddFourShortShiftHit2159 7 27 36 := by rintro ⟨h,m,_,_,_,_,_,_⟩; omega
+  exact ⟨hs,⟨h15,hcap _,n16⟩,hcap _⟩
+#print axioms seven_27_36_p16_live0338
+
+theorem seven_27_36_p19_live0338 : Strict 7 27 36 ∧ scopeAfterOdd5ShortShift2253 7 27 36 ∧
+    Cap scopeAfterOdd5ShortShift2253 7 27 36 := by
+  obtain ⟨hs,h16,hc16⟩ := seven_27_36_p16_live0338
+  have n17 : ¬fourShortShiftHit2253 7 27 36 := by unfold fourShortShiftHit2253; decide
+  have h17 : scopeAfterFourShortShift2253 7 27 36 := ⟨h16,hc16,n17⟩
+  have hc17 : Cap scopeAfterFourShortShift2253 7 27 36 := fun hu hi => hc16 hu hi.1
+  have n18 : ¬belowTwoSymbolicHit2253 7 27 36 := by rintro ⟨h,m,hh,_,_,_,ha,_,_⟩; omega
+  have h18 : scopeAfterBelowTwoSymbolic2253 7 27 36 := ⟨h17,hc17,n18⟩
+  have hc18 : Cap scopeAfterBelowTwoSymbolic2253 7 27 36 := fun hu hi => hc17 hu hi.1
+  have n19 : ¬odd5ShortShiftHit2253 7 27 36 := by rintro ⟨m,hm,_,hb,hc⟩; omega
+  exact ⟨hs,⟨h18,hc18,n19⟩,fun hu hi => hc18 hu hi.1⟩
+#print axioms seven_27_36_p19_live0338
+
+theorem seven_27_36_p21_live0338 : Strict 7 27 36 ∧ scopeAfterOddT2Residual67132253 7 27 36 ∧
+    Cap scopeAfterOddT2Residual67132253 7 27 36 := by
+  obtain ⟨hs,hp,hc⟩ := seven_27_36_p19_live0338
+  have hn20 : ¬belowThree15Hit2333 7 27 36 := by
+    rintro ⟨m,hm,hM,ha,hb,hc⟩
+    omega
+  have h20 : scopeAfterBelowThree15_2333 7 27 36 := ⟨hp,hc,hn20⟩
+  have hc20 : Cap scopeAfterBelowThree15_2333 7 27 36 := fun hu hi => hc hu hi.1
+  have hn21 : ¬oddT2Residual6713Hit2253 7 27 36 := by
+    unfold oddT2Residual6713Hit2253
+    decide
+  exact ⟨hs,⟨h20,hc20,hn21⟩,fun hu hi => hc20 hu hi.1⟩
+#print axioms seven_27_36_p21_live0338
+
+theorem seven_27_36_p22_live0338 : Strict 7 27 36 ∧ scopeAfterOddSevenT42333 7 27 36 ∧
+    Cap scopeAfterOddSevenT42333 7 27 36 := by
+  obtain ⟨hs,hp,hc⟩ := seven_27_36_p21_live0338
+  have hn : ¬oddSevenT4Hit2333 7 27 36 := by
+    rintro ⟨m,hm,ha,hb,hc⟩
+    omega
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hi => hc hu hi.1⟩
+
+#print axioms seven_27_36_p22_live0338
+
+theorem seven_27_36_p24_live0338 :
+    Strict 7 27 36 ∧ scopeAfterEvenSmallShort0058 7 27 36 ∧
+      Cap scopeAfterEvenSmallShort0058 7 27 36 := by
+  obtain ⟨hs,hp,hc⟩ := seven_27_36_p22_live0338
+  have hn23 : ¬firstAxis557Hit0058 7 27 36 := by unfold firstAxis557Hit0058; decide
+  have h23 : scopeAfterFirstAxis5570058 7 27 36 := ⟨hp,hc,hn23⟩
+  have hc23 : Cap scopeAfterFirstAxis5570058 7 27 36 := fun hu hi => hc hu hi.1
+  have hn24 : ¬evenSmallShortHit0058 7 27 36 := by
+    rintro ⟨m,hb,h|h⟩ <;> have hh := h.1 <;> omega
+  exact ⟨hs,⟨h23,hc23,hn24⟩,fun hu hi => hc23 hu hi.1⟩
+#print axioms seven_27_36_p24_live0338
+end RectangularH3.Backwards107
+
+
+=== FirstAxis72736P27Live0338 SHA 30651f4ab1389c118d95ff4cd4d92038635712ad5e5d74d7af14d170b8c5657d ===
+import FirstAxis72736P240338
+import Noncyclic7914CutP260258
+namespace RectangularH3.Backwards107
+
+theorem seven_27_36_p26_live0338 :
+    Strict 7 27 36 ∧ scopeAfterLowerOddBoundary0225 7 27 36 ∧
+      Cap scopeAfterLowerOddBoundary0225 7 27 36 := by
+  obtain ⟨hs,hp,hc⟩ := seven_27_36_p24_live0338
+  have hn : ¬evenOwnerTwoAltHit0143 7 27 36 := by
+    rintro ⟨h,m,_,_,ha,_,_,_⟩
+    omega
+  have hp25 : scopeAfterEvenOwnerTwoAlt0143 7 27 36 := ⟨hp,hc,hn⟩
+  have hc25 : Cap scopeAfterEvenOwnerTwoAlt0143 7 27 36 := fun hu hnext=>hc hu hnext.1
+  have hn26 : ¬lowerOddBoundaryHit0225 7 27 36 := by
+    rintro ⟨h,m,_,he,ha,hb,_⟩
+    omega
+  exact ⟨hs,⟨hp25,hc25,hn26⟩,fun hu hnext=>hc25 hu hnext.1⟩
+
+theorem seven_27_36_p27_live0338 :
+    Strict 7 27 36 ∧ scopeAfterNoncyclic79140258 7 27 36 ∧ Cap scopeAfterNoncyclic79140258 7 27 36 := by
+  obtain ⟨hs,hp,hc⟩ := seven_27_36_p26_live0338
+  have hn : ¬noncyclic7914Hit0258 7 27 36 := by unfold noncyclic7914Hit0258; decide
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hi => hc hu hi.1⟩
+#print axioms seven_27_36_p26_live0338
+#print axioms seven_27_36_p27_live0338
+end RectangularH3.Backwards107
+
+
+=== P29NonemptyCut0338 SHA 3faa9e4c8dfa1b403e72ecb457fd0461a1789b27d7431a52ea3a4887cd399221 ===
+import FirstAxis72736P27Live0338
+import OddT4NotCyclic0338
+import OddT4A7L10Window0338
+import ActiveShiftCutP280338
+import SmallDeficitCanonical0225
+
+namespace RectangularH3.Backwards107
+
+theorem p29_active_new_rank_top_example0338 :
+    Strict 7 27 36 ∧ expected 7 27 36=101 ∧
+    36=smallRankHigh0225 7 27 101 ∧
+    scopeAfterCyclicShift0338 7 27 36 ∧ Cap scopeAfterCyclicShift0338 7 27 36 ∧
+    activePermutationHit0338 7 27 36 ∧ ¬scopeAfterActiveShift0338 7 27 36 := by
+  obtain ⟨hs,hp,hcap⟩ := seven_27_36_p27_live0338
+  have hn : ¬cyclicShiftNativeHit0338 7 27 36 :=
+    odd_t4_a7_no_cyclic0338 (m:=13) (by decide) (by decide)
+  have hp28 : scopeAfterCyclicShift0338 7 27 36 := ⟨hp,hcap,hn⟩
+  have ha : activePermutationHit0338 7 27 36 :=
+    EarlyTransport46.active_hit_odd_t4_a7l10_window0338 (m:=13) (by decide) (by decide)
+  exact ⟨hs,by decide +kernel,by decide +kernel,hp28,fun hu hnext => hcap hu hnext.1,
+    ha,fun hc=>hc.2.2 ha⟩
+
+#print axioms p29_active_new_rank_top_example0338
+end RectangularH3.Backwards107
+
+
+=== StarProjectedPacked0338 SHA 5ecb980d1b4896e6df3855a621eee5ff721ef74d20303e6447f44c455e30baa9 ===
+import SparseTangentPacked2033
+
+namespace RectangularH3.StarBlocks0338
+open Matrix Packed5 SparseTangentPacked2033
+open scoped BigOperators
+
+private theorem pack_sum {ι} (s : Finset ι) (g : ι → ℕ → ℕ) (n : ℕ) :
+    pack 8192 n (fun j => ∑ t ∈ s,g t j)=∑ t ∈ s,pack 8192 n (g t) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [pack_const_zero]
+  | @insert a s ha ih => simp only [Finset.sum_insert ha,pack_add,ih]
+
+private theorem proj_wide_eq {a b c r n : ℕ} (X Y Z B W : Tree) (i : Fin a) (j : Fin b) (k : Fin c)
+    (hW : ∀ p : Fin (r*(a+(b+c))), W.at p = pack 8192 n (entry B p)) :
+    wide a b c r X Y Z W i j k=pack 8192 n (digit a b c r X Y Z B i j k) := by
+  unfold wide digit
+  rw [pack_sum]
+  apply Finset.sum_congr rfl
+  intro t _
+  simp only [arm,pack_add,pack_mul,hW]
+
+private theorem proj_digit_bound {a b c r : ℕ} (hr : r≤24)
+    (X Y Z B : Tree) (i : Fin a) (j : Fin b) (k : Fin c) (l : ℕ) :
+    digit a b c r X Y Z B i j k l <8192 := by
+  have hf (D : Tree) (t u : ℕ) : fx D t u≤4 := by unfold fx; omega
+  have he (p : ℕ) : entry B p l≤7 := by unfold entry; omega
+  suffices digit a b c r X Y Z B i j k l≤∑ _ : Fin r,(336 : ℕ) by simp at this;omega
+  apply Finset.sum_le_sum
+  intro t _
+  have h1 := Nat.mul_le_mul (Nat.mul_le_mul (hf Y t j) (hf Z t k)) (he (colId a b c r (t,.inl i)))
+  have h2 := Nat.mul_le_mul (Nat.mul_le_mul (hf X t i) (hf Z t k)) (he (colId a b c r (t,.inr (.inl j))))
+  have h3 := Nat.mul_le_mul (Nat.mul_le_mul (hf X t i) (hf Y t j)) (he (colId a b c r (t,.inr (.inr k))))
+  dsimp only [arm]
+  omega
+
+/-- Row-restricted tangent certificates, with the authentic product read
+from the actual tangent entries, not from a detached literal matrix. -/
+def projCheck {a b c r n : ℕ} (row : Fin n → TensorIndex a b c)
+    (X Y Z W Q : Tree) (u : Fin n) : Bool :=
+  let q := row u
+  wide a b c r X Y Z W q.1 q.2.1 q.2.2 == pack 8192 n (rhs Q u)
+
+theorem proj_digit_mod {a b c r n : ℕ} (hr : r≤24)
+    (row : Fin n → TensorIndex a b c) (X Y Z B W Q : Tree) (u l : Fin n)
+    (hW : ∀ p : Fin (r*(a+(b+c))), W.at p = pack 8192 n (entry B p))
+    (h : projCheck (r:=r) row X Y Z W Q u =true) :
+    digit a b c r X Y Z B (row u).1 (row u).2.1 (row u).2.2 l % 5 =
+      if u.val=l.val then 1 else 0 := by
+  have hp := eq_of_beq h
+  change wide a b c r X Y Z W (row u).1 (row u).2.1 (row u).2.2=pack 8192 n (rhs Q u) at hp
+  rw [proj_wide_eq X Y Z B W _ _ _ hW] at hp
+  have hh := pack_inj_bounded (by decide : 0<8192)
+    (fun z _ => proj_digit_bound hr X Y Z B _ _ _ z)
+    (fun z _ => show rhs Q u z <8192 by unfold rhs; split <;> omega)
+    hp l l.isLt
+  rw [hh]
+  unfold rhs
+  split <;> omega
+
+
+#print axioms proj_digit_mod
+end RectangularH3.StarBlocks0338
+
+
+=== CyclicGateSlotBound0338 SHA f87ea60467e0998358d4c25605b658e58e6b77e6834dc7b02f0cbe1b542adebf ===
+import CyclicShiftNativeGate0338
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+/-- The uniform slot field, summed over the actual permutations, imposes
+a global budget independent of the particular cyclic owner word. -/
+theorem permutation_native_slot_budget0338 {a b c r : ℕ} {M : Fin a → ℕ}
+    (ρ : Fin a ≃ Fin a) (hR : (∑ i,M i)=r)
+    (hroom : ∀ g,M g≤b) (hpos : ∀ i,0<M i)
+    (hct : ∀ g,M g+M ((finRotate a).symm g)<c)
+    (hfullPrev : ∀ g,b≤M g+M ((finRotate a).symm g))
+    (hslot : ∀ g,
+      let i:=ρ.symm g
+      let t:=c-(M g+M ((finRotate a).symm g))
+      (cyclicWidth0338 b M i+1)*((M i+t-1)/t)≤b-M g) :
+    3*r+a ≤ 2*(a*b) := by
+  have hfull (i : Fin a) : b ≤ M i + M (finRotate a i) := by
+    have hf := hfullPrev (finRotate a i)
+    rw [Equiv.symm_apply_apply] at hf
+    omega
+  have hrow (g : Fin a) :
+      M (ρ.symm g) +
+        M (finRotate a (ρ.symm g)) + M g + 1 ≤ 2*b := by
+    let i := ρ.symm g
+    let t := c-(M g+M ((finRotate a).symm g))
+    have ht : 0<t := Nat.sub_pos_of_lt (hct g)
+    have hm : 0<M i := hpos i
+    have hq : 1 ≤ (M i+t-1)/t := by
+      apply (Nat.le_div_iff_mul_le ht).mpr
+      omega
+    have hs := hslot g
+    change (cyclicWidth0338 b M i+1)*((M i+t-1)/t)≤b-M g at hs
+    have hw : cyclicWidth0338 b M i+1≤b-M g := by
+      calc
+        _ = (cyclicWidth0338 b M i+1)*1 := by simp
+        _ ≤ (cyclicWidth0338 b M i+1)*((M i+t-1)/t) := Nat.mul_le_mul_left _ hq
+        _ ≤ _ := hs
+    change M i+M (finRotate a i)+M g+1≤2*b
+    have hf := hfull i
+    have hg := hroom g
+    unfold cyclicWidth0338 at hw
+    omega
+  have hsum1 : (∑ g : Fin a, M (ρ.symm g))=r :=
+    (Equiv.sum_comp ρ.symm M).trans hR
+  have hsum2 : (∑ g : Fin a, M (finRotate a (ρ.symm g)))=r := by
+    calc
+      _ = ∑ i : Fin a, M (finRotate a i) :=
+        Equiv.sum_comp ρ.symm (fun i=>M (finRotate a i))
+      _ = ∑ i : Fin a, M i := Equiv.sum_comp (finRotate a) M
+      _ = r := hR
+  have hs : (∑ g : Fin a, (M (ρ.symm g)+
+      M (finRotate a (ρ.symm g))+M g+1)) ≤
+        (∑ g : Fin a, 2*b) := Finset.sum_le_sum (fun g _=> hrow g)
+  have hh : r+r+r+a ≤ a*(2*b) := by
+    simpa only [Finset.sum_add_distrib, hsum1, hsum2, hR, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_id, mul_one] using hs
+  have he : a*(2*b)=2*(a*b) := by ac_rfl
+  rw [he] at hh
+  omega
+
+theorem cyclic_native_slot_budget0338 {a b c r : ℕ} {M : Fin a → ℕ}
+    (h : CyclicShiftNativeGate0338 a b c r M) :
+    3*r+a ≤ 2*(a*b) := by
+  apply permutation_native_slot_budget0338 (thirdRotate102 a) h.total
+    (fun g=>(h.room g).le) ?_ h.ct h.full h.slot
+  intro i
+  have hf:=h.full (finRotate a i)
+  rw [Equiv.symm_apply_apply] at hf
+  have hm:=h.room (finRotate a i)
+  omega
+
+#print axioms permutation_native_slot_budget0338
+#print axioms cyclic_native_slot_budget0338
+end RectangularH3.EarlyTransport46
+
+
+=== ActiveGateSlotBound0338 SHA 9ff7c8935d8041ace4d41eb9772fca0c108239a42333450ff88f8375cc4fa790 ===
+import CyclicGateSlotBound0338
+import EarlyActiveGate0338
+
+namespace RectangularH3.Backwards107
+open scoped BigOperators
+open EarlyTransport46
+
+theorem active_native_slot_budget0338 {a b c r : ℕ}
+    (H : ActivePermutationGate0338 a b c r) : 3*r+a≤2*(a*b) := by
+  obtain ⟨M,ρ,hR,hleg,hp,hm,ht,hfull,hs,hslot,hx⟩ := H
+  have hpos : ∀ i,0<M i := by
+    intro i
+    have h := hp i
+    omega
+  exact permutation_native_slot_budget0338 (M:=M) ρ hR hm hpos ht hfull hslot
+
+theorem not_active_shift_of_density0338 {a b c : ℕ}
+    (hd : 2*(a*b) < 3*expected a b c+a) :
+    ¬activePermutationHit0338 a b c := by
+  intro h
+  have hbudget := active_native_slot_budget0338 h
+  omega
+
+theorem not_active_shift_of_small_deficit0338 {a b c : ℕ}
+    (ha : 9≤a) (hR : expected a b c≤a*b)
+    (he : deficit a b c≤3*b) : ¬activePermutationHit0338 a b c := by
+  apply not_active_shift_of_density0338
+  have hab : 9*b≤a*b := Nat.mul_le_mul_right b ha
+  have hsum : a*b-expected a b c+expected a b c=a*b := Nat.sub_add_cancel hR
+  unfold deficit at he
+  omega
+
+#print axioms active_native_slot_budget0338
+#print axioms not_active_shift_of_density0338
+#print axioms not_active_shift_of_small_deficit0338
+end RectangularH3.Backwards107
+
+
+=== StarProjectedSparse0338 SHA 2f0957d8a0bf3f812c7f374129dbe5f124585059b828c1a3cdd82e6c68d75c06 ===
+import StarProjectedPacked0338
+namespace RectangularH3.StarBlocks0338
+open Matrix Packed5 SparseTangentPacked2033
+open scoped BigOperators
+
+theorem mod_surj_proj_sparse {a b c r n : ℕ} (hr : r≤24)
+    (row : Fin n → TensorIndex a b c) (X Y Z B W Q : Tree)
+    (hW : ∀ p : Fin (r*(a+(b+c))), W.at p = pack 8192 n (entry B p))
+    (hrows : ∀ u : Fin n,projCheck (r:=r) row X Y Z W Q u=true) :
+    Function.Surjective ((tangentMatrix
+      (fun t : Fin r => fun i : Fin a => (fx X t i : ZMod 5))
+      (fun t : Fin r => fun j : Fin b => (fx Y t j : ZMod 5))
+      (fun t : Fin r => fun k : Fin c => (fx Z t k : ZMod 5))).submatrix row id).mulVec := by
+  let _ : Fact (1 < (5 : ℕ)) := ⟨by decide⟩
+  let x : Fin r → Fin a → ZMod 5 := fun t i => fx X t i
+  let y : Fin r → Fin b → ZMod 5 := fun t i => fx Y t i
+  let z : Fin r → Fin c → ZMod 5 := fun t i => fx Z t i
+  let A : Matrix (Fin n) (ArmIndex a b c r) (ZMod 5) := (tangentMatrix x y z).submatrix row id
+  let R : Matrix (ArmIndex a b c r) (Fin n) (ZMod 5) := fun p l=>entry B (colId a b c r p) l
+  have hprod : A * R=1 := by
+    ext u l
+    change (tangentMatrix x y z).mulVec (fun s=>R s l) (row u)=
+      (1 : Matrix (Fin n) (Fin n) (ZMod 5)) u l
+    rcases he : row u with ⟨i,j,k⟩
+    rw [tangentMatrix_action,Matrix.one_apply]
+    have h := proj_digit_mod hr row X Y Z B W Q u l hW (hrows u)
+    rw [he] at h
+    calc
+      _ = (digit a b c r X Y Z B i j k l : ZMod 5) := by
+        simp only [digit,Nat.cast_sum,arm,Nat.cast_add,Nat.cast_mul,R,x,y,z]
+        apply Finset.sum_congr rfl
+        intro t _
+        ring
+      _ = _ := by rw [←ZMod.natCast_mod _ 5,h];simp [Fin.val_inj]
+  change Function.Surjective A.mulVec
+  exact Matrix.mulVec_surjective_iff_exists_right_inverse.mpr ⟨R,hprod⟩
+
+theorem complex_surj_proj_sparse {a b c r n : ℕ} (hr : r≤24)
+    (row : Fin n → TensorIndex a b c) (X Y Z B W Q : Tree)
+    (hW : ∀ p : Fin (r*(a+(b+c))), W.at p=pack 8192 n (entry B p))
+    (hrows : ∀ u : Fin n,projCheck (r:=r) row X Y Z W Q u=true) :
+    Function.Surjective ((tangentMatrix
+      (fun t : Fin r => fun i : Fin a => (fx X t i : ℂ))
+      (fun t : Fin r => fun j : Fin b => (fx Y t j : ℂ))
+      (fun t : Fin r => fun k : Fin c => (fx Z t k : ℂ))).submatrix row id).mulVec := by
+  let _ : Fact (Nat.Prime 5) := ⟨by decide⟩
+  let _ : Fact (1 < (5 : ℕ)) := ⟨by decide⟩
+  let A : Matrix (Fin n) (ArmIndex a b c r) ℤ :=
+    (tangentMatrix (fun t i => (fx X t i : ℤ))
+      (fun t j => (fx Y t j : ℤ)) (fun t k => (fx Z t k : ℤ))).submatrix row id
+  have hmod := mod_surj_proj_sparse hr row X Y Z B W Q hW hrows
+  have hAmod : A.map (Int.castRingHom (ZMod 5)) =
+      (tangentMatrix (fun t i => (fx X t i : ZMod 5))
+        (fun t j => (fx Y t j : ZMod 5)) (fun t k => (fx Z t k : ZMod 5))).submatrix row id := by
+    unfold A
+    rw [←Matrix.submatrix_map,tangentMatrix_map]
+    simp
+  have hAcomplex : A.map (Int.castRingHom ℂ)=
+      (tangentMatrix (fun t i => (fx X t i : ℂ))
+        (fun t j => (fx Y t j : ℂ)) (fun t k => (fx Z t k : ℂ))).submatrix row id := by
+    unfold A
+    rw [←Matrix.submatrix_map,tangentMatrix_map]
+    simp
+  rw [←hAcomplex]
+  exact int_matrix_surjective_of_mod A (hAmod ▸ hmod)
+
+#print axioms mod_surj_proj_sparse
+#print axioms complex_surj_proj_sparse
+end RectangularH3.StarBlocks0338
+
+
+=== Band91LiveP280338 SHA 175170e0e523d853a539bb19fdfb53bfbec786688a2d1dd47fcef92a85fee06b ===
+import CyclicShiftCutP270338
+import Band91LiveP270338
+import CyclicGateSlotBound0338
+namespace RectangularH3.Backwards107
+
+theorem not_cyclic_shift_of_density0338 {a b c : ℕ}
+    (hd : 2*(a*b) < 3*expected a b c+a) :
+    ¬cyclicShiftNativeHit0338 a b c := by
+  rintro ⟨M,h⟩
+  have hbudget := EarlyTransport46.cyclic_native_slot_budget0338 h
+  omega
+
+
+/-- On the high-rank small-deficit branch a≥9, the cyclic cut cannot fire. -/
+theorem not_cyclic_shift_of_small_deficit0338 {a b c : ℕ}
+    (ha : 9≤a) (hR : expected a b c≤a*b)
+    (he : deficit a b c≤3*b) : ¬cyclicShiftNativeHit0338 a b c := by
+  apply not_cyclic_shift_of_density0338
+  have hab : 9*b≤a*b := Nat.mul_le_mul_right b ha
+  have hsum : a*b-expected a b c+expected a b c=a*b := Nat.sub_add_cancel hR
+  unfold deficit at he
+  omega
+
+theorem band91_live_p28_0338 :
+    Strict 13 13 91 ∧ scopeAfterCyclicShift0338 13 13 91 ∧
+      Cap scopeAfterCyclicShift0338 13 13 91 := by
+  obtain ⟨hs,hp,hc⟩ := band91_live_p27_0338
+  have hn : ¬cyclicShiftNativeHit0338 13 13 91 := by
+    apply not_cyclic_shift_of_density0338
+    rw [show expected 13 13 91 = 134 by decide]
+    decide
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hnext=>hc hu hnext.1⟩
+
+#print axioms not_cyclic_shift_of_density0338
+#print axioms not_cyclic_shift_of_small_deficit0338
+#print axioms band91_live_p28_0338
+end RectangularH3.Backwards107
+
+
+=== Band91LiveP290338 SHA 67b265f6ac92c474737393c479bc64ccd5e2f6d5e86527f1c501d20640d1e6ab ===
+import ActiveShiftCutP280338
+import Band91LiveP280338
+import ActiveGateSlotBound0338
+namespace RectangularH3.Backwards107
+
+theorem band91_live_p29_0338 :
+    Strict 13 13 91 ∧ scopeAfterActiveShift0338 13 13 91 ∧
+      Cap scopeAfterActiveShift0338 13 13 91 := by
+  obtain ⟨hs,hp,hc⟩:=band91_live_p28_0338
+  have hn : ¬activePermutationHit0338 13 13 91 := by
+    apply not_active_shift_of_density0338
+    rw [show expected 13 13 91=134 by decide]
+    decide
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hnext=>hc hu hnext.1⟩
+
+#print axioms band91_live_p29_0338
+end RectangularH3.Backwards107
+
+
+=== StarCrossFinite0338 SHA c1859c0dd66c2d1a644c33e54fb5448c59ea057ba252927d1256396e7cb7cd83 ===
+import Packed5WideSound
+import ModularLift
+import Mathlib.Data.Complex.Basic
+namespace RectangularH3.StarBlocks0338.CrossFinite
+open Matrix Packed5
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+def X : Tree := (.fork (.fork (.fork (.fork (.leaf 8716)
+ (.leaf 13449))
+ (.leaf 12369))
+ (.fork (.leaf 16668)
+ (.leaf 18713)))
+ (.fork (.fork (.fork (.leaf 12820)
+ (.leaf 6372))
+ (.leaf 10458))
+ (.fork (.leaf 12880)
+ (.leaf 75))))
+def Y : Tree := (.fork (.fork (.fork (.fork (.leaf 36)
+ (.leaf 34))
+ (.leaf 2))
+ (.fork (.leaf 26)
+ (.leaf 34)))
+ (.fork (.fork (.fork (.leaf 17)
+ (.leaf 26))
+ (.leaf 12))
+ (.fork (.leaf 3)
+ (.leaf 26))))
+def Z : Tree := (.fork (.fork (.fork (.fork (.leaf 18)
+ (.leaf 18))
+ (.leaf 17))
+ (.fork (.leaf 19)
+ (.leaf 26)))
+ (.fork (.fork (.fork (.leaf 18)
+ (.leaf 24))
+ (.leaf 34))
+ (.fork (.leaf 34)
+ (.leaf 32))))
+def A : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 563091720909057)
+ (.leaf 281685447946435))
+ (.leaf 1126107173367808))
+ (.fork (.leaf 563019814015108)
+ (.leaf 1126109287284804)))
+ (.fork (.fork (.fork (.leaf 4504733498745025)
+ (.leaf 2253483440873539))
+ (.leaf 9008857112125440))
+ (.fork (.leaf 4504157973135620)
+ (.leaf 9008874291986564))))
+ (.fork (.fork (.fork (.fork (.leaf 36600752713598984)
+ (.leaf 54324811308041752))
+ (.leaf 73201225992077312))
+ (.fork (.leaf 36609616722822176)
+ (.leaf 37154835444793888)))
+ (.fork (.fork (.fork (.leaf 292806019560572424)
+ (.leaf 434598489322750488))
+ (.leaf 585609805738082304))
+ (.fork (.leaf 292876929470695456)
+ (.leaf 297238683508016160)))))
+def R : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 201374691796484307)
+ (.leaf 293338995113672740))
+ (.leaf 55182567741063426))
+ (.fork (.leaf 147322699101798483)
+ (.leaf 311643387701563424)))
+ (.fork (.fork (.fork (.leaf 54056392889204992)
+ (.leaf 81429925966495809))
+ (.leaf 346823568942235683))
+ (.fork (.leaf 311357718688768225)
+ (.leaf 329924553407016970))))
+ (.fork (.fork (.fork (.fork (.leaf 329125689095948065)
+ (.leaf 54060788788756608))
+ (.leaf 441460541928507408))
+ (.fork (.leaf 63685504789250778)
+ (.leaf 512443651183182028)))
+ (.fork (.fork (.fork (.leaf 432451143113639936)
+ (.leaf 489539069328785555))
+ (.leaf 604117477254889562))
+ (.fork (.leaf 54093777428166416)
+ (.leaf 147212728611669011)))))
+def W : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 226239248619022293432765268652904645861912246257710918318792727056760193027)
+ (.leaf 452312855324075857662591570655667881356956535850109431207231423619245572100))
+ (.leaf 82820957806991341160369968268373204401141870273675053968139504712679426))
+ (.fork (.leaf 226156427662860806655056087255630209328486589049089150820592241375986073603)
+ (.leaf 452340462309874396069331575151207430566287829775837166068979911701525725184)))
+ (.fork (.fork (.fork (.leaf 82820956161486783839163560737994689117980684731316402582108938375790592)
+ (.leaf 110441421933459187266867706502909336936424010409604001762716243162300417))
+ (.leaf 452395676279414592155510166777057422810229761942401490980722311270206832643))
+ (.fork (.leaf 452340462309463019923871291751236687114500465836672839332497463263537168385)
+ (.leaf 452368069295672934445419424510977376341156755428997687701305941874488385538))))
+ (.fork (.fork (.fork (.fork (.leaf 452368069294438856256504612174905458940623392675054230372314577059012706305)
+ (.leaf 82820956161486789969145724201547400292433425825449892970013287417643008))
+ (.leaf 678469286354873066785750780054513290454154201281946042106998822606269857792))
+ (.fork (.leaf 82834436957673053059728661027224157249640640489456464346364947069952002)
+ (.leaf 678579710928073937211172535103259763469506459291296267828467060431223005188)))
+ (.fork (.fork (.fork (.leaf 678469272874899733210427889565652493254497769318943969952636423174476529664)
+ (.leaf 678552097202288581378591644819629666134494009336635877021709502898491113475))
+ (.leaf 904653317632716125289408570994525588802500317594645509032646137204634050562))
+ (.fork (.leaf 82820956161537000656039809537360425739396308468801318298078418789482496)
+ (.leaf 226156427662860655998484455811806018368649577965844684204317111034216202243)))))
+def C : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 1)
+ (.leaf 281474976710656))
+ (.leaf 16777216))
+ (.fork (.leaf 4096)
+ (.leaf 68719476736)))
+ (.fork (.fork (.fork (.leaf 64)
+ (.leaf 18014398509481984))
+ (.leaf 1073741824))
+ (.fork (.leaf 262144)
+ (.leaf 4398046511104))))
+ (.fork (.fork (.fork (.fork (.leaf 8)
+ (.leaf 2251799813685248))
+ (.leaf 134217728))
+ (.fork (.leaf 32768)
+ (.leaf 549755813888)))
+ (.fork (.fork (.fork (.leaf 512)
+ (.leaf 144115188075855872))
+ (.leaf 8589934592))
+ (.fork (.leaf 2097152)
+ (.leaf 35184372088832)))))
+def D : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 904818959546684703860299576664252862820010799781190028994829216334003372039)
+ (.leaf 1357159421856147774000984751417602958660410637702508079676102246702208090120))
+ (.leaf 1130864959267585334686594810362097735134936564557154886186424541966502019079))
+ (.fork (.leaf 678662531885880928558466628770527115635381446437124103182691591074552528903)
+ (.leaf 1357104207884962023122281124348437774540893169878603380321702016323942449160)))
+ (.fork (.fork (.fork (.leaf 1130947780222512743250862515895880805107167684444581728148236446575922020357)
+ (.leaf 1357104207884962123543643688003869287169766234959689996192575973232671236103))
+ (.leaf 678607317913461099478582986742474297221606627917252111975522684934574587908))
+ (.fork (.leaf 678662531885058276713432295084655969318131781540743583316693326007577378822)
+ (.leaf 1131030601179085656390845864151958652761928324530566439900215963134459936774))))
+ (.fork (.fork (.fork (.fork (.leaf 1809444676933177681818795573612142915907664800033987996151920768439931715590)
+ (.leaf 1357214645935256694556821496114561022853560222694971642644631600249511698437))
+ (.leaf 1357214656046882149072688760173968541910068680901167589763684554463726624776))
+ (.fork (.leaf 2261785139242640701742666865089348044661823747168005551005770743359561900038)
+ (.leaf 1130947783592094700511497408904039544983283964314653140122203232893199794181)))
+ (.fork (.fork (.fork (.leaf 1809444666823609007565948309839709581528301670805460481196049884654929494023)
+ (.leaf 1583288242531564387023142793338103317503047524525453698214335668987887673350))
+ (.leaf 1357159421856147673555092530988032586019931530530903148653553861973120172040))
+ (.fork (.leaf 2261840346474251161966907121668663487487336176055650445420881338563056189450)
+ (.leaf 1357131808129128390171774771694918269839368942446117026176113383177292128260)))))
+
+/-- The row is (first coordinate, local B coordinate, local C coordinate),
+and columns are the five first-block C velocities then five second-block B velocities. -/
+def crossNat (i j : Fin 20) : ℕ :=
+  if j.val<10 then
+    if j.val%2=i.val%2 then entry X (j.val/2) (i.val/4)*entry Y (j.val/2) ((i.val/2)%2) else 0
+  else
+    if (j.val-10)%2=(i.val/2)%2 then
+      entry X (5+(j.val-10)/2) (i.val/4)*entry Z (5+(j.val-10)/2) (i.val%2) else 0
+
+theorem actual_read : ∀ i j : Fin 20, entry A i j=crossNat i j%5 := by decide +kernel
+
+theorem packed_words : ∀ i : Fin 20, W.at i=pack 8192 20 (entry R i) := by decide +kernel
+theorem packed_rows : ∀ i : Fin 20, checkWideRow A W C D 20 20 i=true := by decide +kernel
+theorem packed_id : ∀ i j : Fin 20, entry C i j=if i.val=j.val then 1 else 0 := by decide +kernel
+
+theorem cross_mod_surj : Function.Surjective
+    (Matrix.mulVec (fun i j : Fin 20 => (crossNat i j : ZMod 5))) := by
+  let _ : Fact (Nat.Prime 5) := ⟨by decide⟩
+  let _ : Fact (1 < (5 : ℕ)) := ⟨by decide⟩
+  have he : ((fun i j : Fin 20 => (crossNat i j : ZMod 5)) : Matrix (Fin 20) (Fin 20) (ZMod 5))=
+      matrix A 20 20 := by
+    ext i j
+    change (crossNat i j : ZMod 5)=(entry A i j : ZMod 5)
+    rw [actual_read,ZMod.natCast_mod]
+  rw [he]
+  apply Matrix.mulVec_surjective_iff_exists_right_inverse.mpr
+  exact ⟨matrix R 20 20,(mul_of_wide (by decide : 20*49<8192) packed_words packed_rows).trans (matrix_delta packed_id)⟩
+
+theorem cross_complex_surj : Function.Surjective
+    (Matrix.mulVec (fun i j : Fin 20 => (crossNat i j : ℂ))) := by
+  let _ : Fact (Nat.Prime 5) := ⟨by decide⟩
+  let _ : Fact (1 < (5 : ℕ)) := ⟨by decide⟩
+  let A₀ : Matrix (Fin 20) (Fin 20) ℤ := fun i j=>crossNat i j
+  have hmod : A₀.map (Int.castRingHom (ZMod 5))=
+       ((fun i j : Fin 20 => (crossNat i j : ZMod 5)) : Matrix (Fin 20) (Fin 20) (ZMod 5)) := by
+    ext i j
+    change ((crossNat i j : ℤ) : ZMod 5) = (crossNat i j : ZMod 5)
+    simp
+  have hC : A₀.map (Int.castRingHom ℂ)=
+       ((fun i j : Fin 20 => (crossNat i j : ℂ)) : Matrix (Fin 20) (Fin 20) ℂ) := by
+    ext i j
+    change ((crossNat i j : ℤ) : ℂ) = (crossNat i j : ℂ)
+    simp
+  rw [←hC]
+  exact int_matrix_surjective_of_mod A₀ (hmod ▸ cross_mod_surj)
+
+#print axioms actual_read
+#print axioms cross_complex_surj
+end RectangularH3.StarBlocks0338.CrossFinite
+
+
+=== FirstAxis7EvenFiveTop0338 SHA f7a0253728501b53556f8585a3e04d3a652800b0d05009c9c2a935799b7b4d9b ===
+import FirstAxis7EvenFiveRank0338
+import SmallDeficitCanonical0225
+namespace RectangularH3.Backwards107
+theorem seven_even_five_rank_top0338 {m : ℕ} (hm : 41≤m) :
+    2*m+10=smallRankHigh0225 7 (2*m) (expected 7 (2*m) (2*m+10)) := by
+  rw [expected_seven_even_five0338 hm]
+  unfold smallRankHigh0225 L Upper
+  have hE : 7*(2*m)-(7*m+9)=7*m-9 := by omega
+  rw [hE,show 7+2*m-2=2*m+5 by omega]
+  have hPos : 0<7*m-9 := by omega
+  have hRe : (7*m-9)+9=7*m := by omega
+  have h₁ : (7*m+9)*(2*m+5)≥(2*m+10)*(7*m-9) := by nlinarith only [hm,hRe]
+  have h₂ : (7*m+9)*(2*m+5)<(2*m+11)*(7*m-9) := by nlinarith only [hm,hRe]
+  have hdiv : (7*m+9)*(2*m+5)/(7*m-9)=2*m+10 :=
+    Nat.le_antisymm (Nat.lt_succ_iff.mp ((Nat.div_lt_iff_lt_mul hPos).mpr (by simpa only [Nat.add_assoc] using h₂)))
+      ((Nat.le_div_iff_mul_le hPos).mpr h₁)
+  rw [hdiv,min_eq_right]
+  omega
+#print axioms seven_even_five_rank_top0338
+end RectangularH3.Backwards107
+
+
+=== StarPhysical0338 SHA 00ad767ddf5a034e9e228926ce46632de9fee753f7e5d8ffa4dfc107886cd98a ===
+import StarBlocksAssembly0338
+
+namespace RectangularH3.StarBlocks0338
+open Matrix
+open scoped BigOperators
+
+abbrev B (b n : ℕ) := Fin b ⊕ (Fin n × Fin 2)
+abbrev S (r n : ℕ) := Fin r ⊕ (Fin n × Fin 5)
+abbrev TIdx (b c n : ℕ) := Fin 5 × B b n × B c n
+abbrev AIdx (b c r n : ℕ) := S r n × (Fin 5 ⊕ (B b n ⊕ B c n))
+abbrev Pair (n : ℕ) := {p : Fin n × Fin n // p.1≠p.2}
+abbrev Tag (n : ℕ) := Unit ⊕ (Fin n ⊕ Pair n)
+
+def tag {b c n : ℕ} (i : TIdx b c n) : Tag n :=
+  match i.2.1,i.2.2 with
+  | .inl _,.inl _ => .inl ()
+  | .inl _,.inr (q,_) => .inr (.inl q)
+  | .inr (p,_),.inl _ => .inr (.inl p)
+  | .inr (p,_),.inr (q,_) => if h : p=q then .inr (.inl p) else .inr (.inr ⟨(p,q),h⟩)
+
+def level {n : ℕ} : Tag n → ℕ
+  | .inl _ => 2
+  | .inr (.inl _) => 1
+  | .inr (.inr _) => 0
+
+abbrev LocRows (b c : ℕ) :=
+  Fin 5 × ((Fin b × Fin 2) ⊕ ((Fin 2 × Fin c) ⊕ (Fin 2 × Fin 2)))
+abbrev LocCols (b c r : ℕ) :=
+  (Fin r ⊕ Fin 5) × (Fin 5 ⊕ ((Fin b ⊕ Fin 2) ⊕ (Fin c ⊕ Fin 2)))
+abbrev CrossRows := Fin 5 × Fin 2 × Fin 2
+abbrev CrossCols := (Fin 5 × Fin 2) ⊕ (Fin 5 × Fin 2)
+
+def Rows (b c : ℕ) {n : ℕ} : Tag n → Type
+  | .inl _ => TensorIndex 5 b c
+  | .inr (.inl _) => LocRows b c
+  | .inr (.inr _) => CrossRows
+
+def Cols (b c r : ℕ) {n : ℕ} : Tag n → Type
+  | .inl _ => ArmIndex 5 b c r
+  | .inr (.inl _) => LocCols b c r
+  | .inr (.inr _) => CrossCols
+
+instance (b c n : ℕ) (j : Tag n) : Fintype (Rows b c j) := by
+  rcases j with ⟨⟩|j|j
+  · exact inferInstanceAs (Fintype (TensorIndex 5 b c))
+  · exact inferInstanceAs (Fintype (LocRows b c))
+  · exact inferInstanceAs (Fintype CrossRows)
+
+instance (b c r n : ℕ) (j : Tag n) : Fintype (Cols b c r j) := by
+  rcases j with ⟨⟩|j|j
+  · exact inferInstanceAs (Fintype (ArmIndex 5 b c r))
+  · exact inferInstanceAs (Fintype (LocCols b c r))
+  · exact inferInstanceAs (Fintype CrossCols)
+
+def blk {b n : ℕ} (i : Fin n) : Fin b ⊕ Fin 2 → B b n
+  | .inl j => .inl j
+  | .inr j => .inr (i,j)
+
+def row {b c n : ℕ} : (j : Tag n) → Rows b c j → TIdx b c n
+  | .inl (), (a,b,c) => (a,.inl b,.inl c)
+  | .inr (.inl j), (a,.inl (b,c)) => (a,.inl b,.inr (j,c))
+  | .inr (.inl j), (a,.inr (.inl (b,c))) => (a,.inr (j,b),.inl c)
+  | .inr (.inl j), (a,.inr (.inr (b,c))) => (a,.inr (j,b),.inr (j,c))
+  | .inr (.inr j), (a,b,c) => (a,.inr (j.val.1,b),.inr (j.val.2,c))
+
+def col {b c r n : ℕ} : (j : Tag n) → Cols b c r j → AIdx b c r n
+  | .inl (), (t,.inl i) => (.inl t,.inl i)
+  | .inl (), (t,.inr (.inl k)) => (.inl t,.inr (.inl (.inl k)))
+  | .inl (), (t,.inr (.inr k)) => (.inl t,.inr (.inr (.inl k)))
+  | .inr (.inl _), (.inl t,.inl i) => (.inl t,.inl i)
+  | .inr (.inl j), (.inl t,.inr (.inl k)) => (.inl t,.inr (.inl (blk j k)))
+  | .inr (.inl j), (.inl t,.inr (.inr k)) => (.inl t,.inr (.inr (blk j k)))
+  | .inr (.inl j), (.inr t,.inl i) => (.inr (j,t),.inl i)
+  | .inr (.inl j), (.inr t,.inr (.inl k)) => (.inr (j,t),.inr (.inl (blk j k)))
+  | .inr (.inl j), (.inr t,.inr (.inr k)) => (.inr (j,t),.inr (.inr (blk j k)))
+  | .inr (.inr j), .inl (t,k) => (.inr (j.val.1,t),.inr (.inr (.inr (j.val.2,k))))
+  | .inr (.inr j), .inr (t,k) => (.inr (j.val.2,t),.inr (.inl (.inr (j.val.1,k))))
+
+theorem row_tag {b c n : ℕ} (j : Tag n) (u : Rows b c j) : tag (row j u)=j := by
+  rcases j with ⟨⟩|j|j
+  · rcases u with ⟨a,b,c⟩; rfl
+  · rcases u with ⟨a,⟨b,c⟩|⟨b,c⟩|⟨b,c⟩⟩ <;> simp [row,tag]
+  · rcases u with ⟨a,b,c⟩
+    have h := j.property
+    simp [row,tag,h]
+
+theorem row_covers {b c n : ℕ} (i : TIdx b c n) (j : Tag n)
+    (h : tag i=j) : ∃ u : Rows b c j, row j u=i := by
+  rcases i with ⟨a,x|⟨p,x⟩,y|⟨q,y⟩⟩
+  · subst j
+    exact ⟨(a,x,y),rfl⟩
+  · subst j
+    exact ⟨(a,.inl (x,y)),rfl⟩
+  · subst j
+    exact ⟨(a,.inr (.inl (x,y))),rfl⟩
+  · by_cases he : p=q
+    · subst q
+      simp [tag] at h
+      subst j
+      exact ⟨(a,.inr (.inr (x,y))),rfl⟩
+    · simp [tag,he] at h
+      subst j
+      exact ⟨(a,x,y),rfl⟩
+
+variable {K : Type*} [Semiring K]
+
+structure Marks (b c r n : ℕ) (K : Type*) where
+  x0 : Fin r → Fin 5 → K
+  y0 : Fin r → Fin b → K
+  z0 : Fin r → Fin c → K
+  x1 : Fin n → Fin 5 → Fin 5 → K
+  y1 : Fin n → Fin 5 → (Fin b ⊕ Fin 2) → K
+  z1 : Fin n → Fin 5 → (Fin c ⊕ Fin 2) → K
+
+def gx {b c r n} (P : Marks b c r n K) : S r n → Fin 5 → K
+  | .inl t => P.x0 t
+  | .inr (j,t) => P.x1 j t
+
+def gy {b c r n} (P : Marks b c r n K) : S r n → B b n → K
+  | .inl t,.inl k => P.y0 t k
+  | .inl _,.inr _ => 0
+  | .inr (j,t),.inl k => P.y1 j t (.inl k)
+  | .inr (j,t),.inr (i,k) => if i=j then P.y1 j t (.inr k) else 0
+
+def gz {b c r n} (P : Marks b c r n K) : S r n → B c n → K
+  | .inl t,.inl k => P.z0 t k
+  | .inl _,.inr _ => 0
+  | .inr (j,t),.inl k => P.z1 j t (.inl k)
+  | .inr (j,t),.inr (i,k) => if i=j then P.z1 j t (.inr k) else 0
+
+def phys {b c r n} (P : Marks b c r n K) : Matrix (TIdx b c n) (AIdx b c r n) K :=
+  fun (a,i,j) (t,s) =>
+    match s with
+    | .inl a' => if a'=a then gy P t i * gz P t j else 0
+    | .inr (.inl i') => if i'=i then gx P t a * gz P t j else 0
+    | .inr (.inr j') => if j'=j then gx P t a * gy P t i else 0
+
+/-- Core columns affect only the core; within a star exactly one local strip
+may be affected; a cross column affects only its own off-diagonal block at
+level zero. This is the actual structural zero criterion. -/
+theorem physical_zero {b c r n} (P : Marks b c r n K) (i : TIdx b c n) (j : Tag n)
+    (hne : tag i≠j) (hlev : level (tag i)≤level j) (s : Cols b c r j) :
+    phys P i (col j s)=0 := by
+  rcases j with ⟨⟩|j|j
+  · change ArmIndex 5 b c r at s
+    rcases s with ⟨t,k|k|k⟩
+    all_goals rcases i with ⟨a,b'|⟨p,b'⟩,c'|⟨q,c'⟩⟩
+    all_goals simp [phys,col,gx,gy,gz,tag,level] at *
+  · change LocCols b c r at s
+    rcases s with ⟨t|t,k|k|k⟩ <;> try rcases k with k|k
+    all_goals rcases i with ⟨a,b'|⟨p,b'⟩,c'|⟨q,c'⟩⟩
+    all_goals simp [phys,col,gx,gy,gz,blk,tag,level] at *
+    all_goals try split_ifs at * <;> simp_all
+    all_goals (intros; subst_vars; simp_all)
+  · change CrossCols at s
+    rcases s with ⟨t,k⟩|⟨t,k⟩
+    all_goals rcases i with ⟨a,b'|⟨p,b'⟩,c'|⟨q,c'⟩⟩
+    all_goals simp [phys,col,gx,gy,gz,tag,level] at *
+    all_goals (try split_ifs at *; simp_all [Subtype.ext_iff,Prod.ext_iff])
+
+    all_goals (intros; subst_vars; simp_all)
+
+/-- The diagonal block conditions refer to literal entries of the one common
+supported marks configuration; no separate local witnesses are merged here. -/
+theorem physical_surjective {K : Type*} [Field K] {b c r n} (P : Marks b c r n K)
+    (h : ∀ j : Tag n, Function.Surjective
+      ((phys P).submatrix (row j) (col j)).mulVec) :
+    Function.Surjective (phys P).mulVec := by
+  classical
+  apply surjective_of_block_columns (phys P) tag level 3 (by rintro (⟨⟩|_|_) <;> simp [level]) (Cols b c r) col
+  · intro j T
+    obtain ⟨v,hv⟩ := h j (fun u => T ⟨row j u,row_tag j u⟩)
+    refine ⟨v,funext fun i => ?_⟩
+    have hh : tag i.val=j := i.property
+    have hcover := row_covers i.val j hh
+    obtain ⟨u,hu⟩ := hcover
+    have hVu := congrFun hv u
+    change (∑ s, phys P (row j u) (col j s)*v s)=_ at hVu
+    change (∑ s, phys P i.val (col j s)*v s)=_
+    calc
+      _ = ∑ s, phys P (row j u) (col j s)*v s := congrArg (fun i => ∑ s, phys P i (col j s)*v s) hu.symm
+      _ = T ⟨row j u,row_tag j u⟩ := hVu
+      _ = T i := congrArg T (Subtype.ext hu)
+  · exact physical_zero P
+
+#print axioms physical_zero
+#print axioms physical_surjective
+end RectangularH3.StarBlocks0338
+
+
+=== X2MixedNativeOrbit0338 SHA 11cee1a6209c3e7781ffa9fd0e253e54db1d8068597886c11fbeee40da6dc6ca ===
+import X2MixedNativeLocalWitness2253
+import X2CotypeNativeGuard1444
+namespace RectangularH3.X2
+open Matrix
+open scoped BigOperators
+
+variable {K B T J A D U E H V₁ V₂ V₃ N : Type*} [Field K]
+  [Fintype B] [Fintype T] [DecidableEq B] [DecidableEq T] [Fintype A]
+  [Fintype V₁] [Fintype V₂] [Fintype V₃]
+local notation "F" => (B ⊕ T)
+local notation "Slot" => CotypeOwnerSlot1444 B T J A D U E H V₁ V₂ V₃
+
+/-- The actual source cofactor on the mixed raw chart. None retains the
+literal anchor (and never requires an inhabitant of the extra type). -/
+def x2MixedOwnerSource0338 (t : Slot→K) (star : Option T) (e : F ≃ A ⊕ (D ⊕ U) ⊕ E) :
+    Matrix F F K :=
+  (cotypeFullOutSource1444 (cotypeBasicLift1444 (fun b j => t (.w b j)))
+    (fun i j => t (.wp i j))
+    (cotypeBasicCleared1419 (fun b => t (.slope (.inl b)))
+      (star.elim (t .anchor) (fun j => t (.slope (.inr j)))))
+    (fun i j => t (.outRest i j)) (fun i j => t (.rest i j))).submatrix id e
+
+theorem x2_mixed_owner_assignment_action0338 (t : Slot→K) (star : Option T)
+    (e : F ≃ A ⊕ (D ⊕ U) ⊕ E)
+    (Next : Matrix N V₁ K) (Out : Matrix N V₂ K) (Own : Matrix N V₃ K)
+    (hs : ∀ b : B, t (.slope (.inl b))≠star.elim (t .anchor) (fun j=>t (.slope (.inr j))))
+    (π : Equiv.Perm B) :
+    let p := Equiv.sumCongr π (Equiv.refl T)
+    let t' := cotypeOwnerAssignment1444 π t
+    (x2MixedOwnerSource0338 t star e).det≠0 →
+      (x2MixedOwnerSource0338 t' star e).det≠0 ∧
+      cotypeMixedOwnerFrame2253 t' star e Next Out Own =
+        (cotypeMixedOwnerFrame2253 t star e Next Out Own).submatrix id p.symm := by
+  intro p t' h
+  have hAnc : star.elim (t' .anchor) (fun j=>t' (.slope (.inr j))) =
+      star.elim (t .anchor) (fun j=>t (.slope (.inr j))) := by cases star <;> rfl
+  obtain ⟨_,hd,hJ⟩ := x2_cotype_full_out_orbit1444
+    (fun b => t (.slope (.inl b))) (star.elim (t .anchor) (fun j=>t (.slope (.inr j)))) hs
+    (fun i j => t (.w i j)) (fun i j => t (.wp i j))
+    (fun i j => t (.outRest i j)) (fun i j => t (.rest i j))
+    e Next Out Own (fun i j => t (.nxtCoef i j)) (fun i j => t (.outCoef i j))
+    (fun i j => t (.ownCoef i j)) π
+  cases star
+  · exact ⟨hd h,hJ⟩
+  · exact ⟨hd h,hJ⟩
+
+#print axioms x2_mixed_owner_assignment_action0338
+end RectangularH3.X2
+
+
+=== X2OrdinaryBankWitness0338 SHA e065f04c4151dc0bcfeee86ee7295074aa97a54d5836382ca3018d2cfad778a2 ===
+import X2PaperAmbientReceiver0225
+import X2JointFrameAvoidance0245
+namespace RectangularH3.X2
+open Module Submodule Matrix MvPolynomial LinearMap RectangularH3.EarlyTransport46
+variable {K : Type} [Field K] [Infinite K]
+
+/-- True simultaneous three physical banks on the same original variables;
+the labels u, next u, out u remain literal. -/
+theorem x2_ordinary_bank_witness0338 {a b R : ℕ} (ha : 0<a) (G : Equiv.Perm (Fin a))
+    (u : Fin a)
+    (hn : u≠finRotate a u) (ho : u≠(G.trans (finRotate a)) u)
+    (hno : finRotate a u≠(G.trans (finRotate a)) u)
+    (hD : ∀v,2≤balancedOwner100 a R v+balancedOwner100 a R (finRotate a v)-b)
+    (hDout : ∀v,balancedOwner100 a R v+balancedOwner100 a R (finRotate a v)-b <
+        b-balancedOwner100 a R ((G.trans (finRotate a)) v)) :
+    let M := balancedOwner100 a R
+    let next := finRotate a
+    let out := G.trans next
+    ∃ x : (Σ v : Fin a,Fin b × Fin (M v))→K,
+      let U v := ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) v).map (eval x)).mulVecLin.range
+      (∀ v,finrank K (U v)=M v) ∧
+      U u ⊔ U (next u)=⊤ ∧ U u ⊔ U (out u)=⊤ ∧
+      Disjoint (U u⊓U (next u)) (U u⊓U (out u)) := by
+  classical
+  intro M next out
+  obtain ⟨hm,hPair,_⟩ := x2_paper_floor_cotype2159 ha G hD hDout
+  let H := Fin b→K
+  have hH : finrank K H=b := (Module.finrank_fintype_fun_eq_card K).trans (Fintype.card_fin _)
+  have hExists (v : Fin a) : ∃ U : Submodule K H, finrank K U=M v := by
+    obtain ⟨U,_,hU,_⟩ := extend_prescribed_intersections_0245 (⊥ : Submodule K H)
+      (fun _ : Unit => (⊥ : Submodule K H)) (M v) (by
+        intro k
+        change finrank K ↥((⊥ : Submodule K H) ⊔ ⊥)+M v≤finrank K H
+        rw [sup_bot_eq,finrank_bot,zero_add,hH]
+        exact hm v)
+    exact ⟨U,by simpa only [finrank_bot,zero_add] using hU⟩
+  choose U₀ hU₀ using hExists
+  let U := U₀ u
+  have hU : finrank K U=M u := hU₀ u
+  obtain ⟨V,hV⟩ := U.exists_isCompl
+  have hfV := Submodule.finrank_add_eq_of_isCompl hV
+  rw [hU,hH] at hfV
+  have hVle : finrank K V≤M (next u) := by
+    have hp := hPair u (next u)
+    change b≤M u+M (next u) at hp
+    omega
+  obtain ⟨VN,hVsub,hVN,_⟩ := extend_prescribed_intersections_0245 V
+    (fun _ : Unit => (⊥ : Submodule K H)) (M (next u)-finrank K V) (by
+      intro k
+      change finrank K ↥(V⊔(⊥ : Submodule K H))+(M (next u)-finrank K V)≤finrank K H
+      rw [sup_bot_eq,Nat.add_sub_of_le hVle,hH]
+      exact hm (next u))
+  have hNd : finrank K VN=M (next u) := by rwa [Nat.add_sub_of_le hVle] at hVN
+  have hNt : VN⊔U=⊤ := by
+    apply top_unique
+    rw [←hV.symm.sup_eq_top]
+    exact sup_le_sup_right hVsub U
+  obtain ⟨VO,hOt,hOd,_,_,hDis⟩ :=
+    x2_paper_same_receiver_banks2159 ha G u U VN hNt hD hDout hU hNd
+  let UU v := if v=u then U else if v=next u then VN else if v=out u then VO else U₀ v
+  have hUUu : UU u=U := by unfold UU; rw [if_pos rfl]
+  have hUUn : UU (next u)=VN := by unfold UU; rw [if_neg (Ne.symm hn),if_pos rfl]
+  have hUUo : UU (out u)=VO := by unfold UU; rw [if_neg (Ne.symm ho),if_neg (Ne.symm hno),if_pos rfl]
+  have hDim (v : Fin a) : finrank K (UU v)=M v := by
+    by_cases hi:v=u
+    · subst v; rw [hUUu]; exact hU
+    by_cases hn':v=next u
+    · subst v; rw [hUUn]; exact hNd
+    by_cases ho':v=out u
+    · subst v; rw [hUUo]; exact hOd
+    have h : UU v=U₀ v := by unfold UU; rw [if_neg hi,if_neg hn',if_neg ho']
+    rw [h]
+    exact hU₀ v
+  obtain ⟨x,hx⟩ := x2_ambient_literal_read0225 UU hDim
+  refine ⟨x,?_,?_,?_,?_⟩
+  · intro v
+    change finrank K ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) v).map (eval x)).mulVecLin.range = _
+    rw [hx]
+    exact hDim v
+  · change ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) u).map (eval x)).mulVecLin.range ⊔
+      ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (next u)).map (eval x)).mulVecLin.range = _
+    rw [hx,hx,hUUu,hUUn,sup_comm]
+    exact hNt
+  · change ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) u).map (eval x)).mulVecLin.range ⊔
+      ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (out u)).map (eval x)).mulVecLin.range = _
+    rw [hx,hx,hUUu,hUUo,sup_comm]
+    exact hOt
+  · change Disjoint
+      (((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) u).map (eval x)).mulVecLin.range ⊓
+      ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (next u)).map (eval x)).mulVecLin.range)
+      (((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) u).map (eval x)).mulVecLin.range ⊓
+      ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (out u)).map (eval x)).mulVecLin.range)
+    rw [hx,hx,hx,hUUu,hUUn,hUUo]
+    exact hDis
+#print axioms x2_ordinary_bank_witness0338
+end RectangularH3.X2
+
+
+=== X2OrdinaryNoneSelectedWitness0338 SHA 6972f71fa257d5d16cef640751652e1dd9a4c48ab1b313391a07f52d54afbaa9 ===
+import X2OrdinaryMixedBlockOpen0258
+import X2ActualNoneReceiverTarget0225
+import X2OrdinaryBankWitness0338
+import Mathlib.Data.Complex.Basic
+namespace RectangularH3.X2
+open Matrix MvPolynomial LinearMap Module Submodule RectangularH3.EarlyTransport46
+variable {a b R : ℕ} {J₀ S : Type} [Fintype S]
+variable {B Q T W WP OC EC WC : Fin a→Type}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+variable [∀u,DecidableEq (B u)] [∀u,DecidableEq (Q u)] [∀u,DecidableEq (T u)]
+variable [∀u,Fintype (W u)] [∀u,Fintype (WP u)] [∀u,Fintype (OC u)] [∀u,Fintype (EC u)]
+local notation "F" => Site0203 B Q T
+local notation "M" => balancedOwner100 a R
+local notation "Ω" => (Σ v : Fin a,Fin b × Fin (M v))
+local notation "VB" => (fun (m n : ℕ) => ((Fin b ↪ (Fin m ⊕ Fin n)) × (Fin m ⊕ Fin n)))
+
+/-- Literal independent selected B_u columns of the same mixed raw ring,
+in the ordinary unpointed case. No prechosen abstract hY input. -/
+theorem x2_ordinary_none_selected_witness0338
+    (ha : 0<a) (G : Equiv.Perm (Fin a)) (u : Fin a)
+    (hn : u≠finRotate a u) (ho : u≠(G.trans (finRotate a)) u)
+    (hno : finRotate a u≠(G.trans (finRotate a)) u)
+    (hD : ∀v,2≤M v+M (finRotate a v)-b)
+    (hDout : ∀v,M v+M (finRotate a v)-b < b-M ((G.trans (finRotate a)) v))
+    (star : ∀v,Option (Q v⊕T v)) (hNone : star u=none) [IsEmpty (WP u)]
+    (e : ∀v,F v ≃ W v ⊕ (WP v⊕OC v) ⊕ EC v)
+    (hBasic : Fintype.card (W u)≤Fintype.card (B u))
+    (hA : Fintype.card (W u)=M u+M (finRotate a u)-b)
+    (hO : Fintype.card (WP u⊕OC u)=M u+M ((G.trans (finRotate a)) u)-b)
+    (hM : M u=Fintype.card (F u)) (pick : S↪B u) :
+    let next := finRotate a
+    let out := G.trans next
+    let V₁ v := VB (M v) (M (next v))
+    let V₂ v := VB (M v) (M (out v))
+    let Slots v := CotypeOwnerSlot1444 (B v) (Q v⊕T v) J₀ (W v) (WP v) (OC v) (EC v)
+      (WC v) (V₁ v) (V₂ v) (Fin (M v))
+    let Raw := Ω ⊕ (Σv,Slots v)
+    let O (v : Fin a) := x2LiteralOwnerMatrix0225 (K:=ℂ) (m:=M) (b:=b) v
+    let N v := cotypeUniversalIntersection1352 (O v) (O (next v))
+    let D v := cotypeUniversalIntersection1352 (O v) (O (out v))
+    let orig := x2CotypeMixedNativeOrigin2253 (WC:=WC) (J₀:=J₀) star e N D O
+    let Y : Matrix (Fin b) S (MvPolynomial Raw ℂ) := fun i l => orig (.y u (.inl (pick l)) i)
+    ∃ t : Raw→ℂ, Function.Injective (Y.map (eval t)).mulVecLin := by
+  classical
+  let _ : Infinite ℂ := Infinite.of_injective (fun n : ℕ=>(n:ℂ)) Nat.cast_injective
+  intro next out V₁ V₂ Slots Raw O N D orig Y
+  obtain ⟨x,hDim,hN,hO',hDis⟩ := x2_ordinary_bank_witness0338 (K:=ℂ) ha G u hn ho hno hD hDout
+  obtain ⟨v,hv,_,_,_,_,_,_⟩ := x2_actual_none_receiver_target0225 (H:=WC u) (J:=J₀)
+    (fun _=>0) (fun _=>0) (fun _=>0) 0 (e u) hBasic (O u) (O (next u)) (O (out u)) x
+    hN hO' hDis
+    (by rw [hDim,hDim,Module.finrank_fintype_fun_eq_card,Fintype.card_fin]; exact hA)
+    (by rw [hDim,hDim,Module.finrank_fintype_fun_eq_card,Fintype.card_fin]; exact hO)
+    (by rw [hDim]; exact hM)
+  let vals (j : Fin a) : Slots j→ℂ := fun l=>if h:j=u then v (h ▸ l) else 0
+  let t : Raw→ℂ := Sum.elim x (fun q=>vals q.1 q.2)
+  let C := cotypeStarlessOwnerFrame2253 v (e u) ((N u).map (eval x))
+    ((D u).map (eval x)) ((O u).map (eval x))
+  have hY : Y.map (eval t)=C.submatrix _root_.id (Sum.inl ∘ pick) := by
+    ext i l
+    change eval t (orig (.y u (.inl (pick l)) i))=_
+    rw [congrFun (x2_cotype_mixed_native_origin_read2253 star e N D O t) _]
+    change cotypeMixedOwnerFrame2253 (vals u) (star u) (e u) ((N u).map (eval x))
+      ((D u).map (eval x)) ((O u).map (eval x)) i (.inl (pick l)) = _
+    have hval : vals u=v := by funext l; simp [vals]
+    rw [hval,hNone]
+    rfl
+  refine ⟨t,?_⟩
+  rw [hY]
+  exact Matrix.mulVec_injective_iff.mpr ((Matrix.mulVec_injective_iff.mp hv).comp _
+    (Sum.inl_injective.comp pick.injective))
+#print axioms x2_ordinary_none_selected_witness0338
+end RectangularH3.X2
+
+
+=== X2CenteredInteriorBudget0338 SHA 715237b51fbbc97e5b56b03865a2421c0359c7a2152b75bb65c4fd59596babd6 ===
+import Target
+import X2ActualOwnerBudget0258
+import Mathlib.Tactic.Linarith
+
+namespace RectangularH3.X2
+open RectangularH3.EarlyTransport46
+open scoped Nat
+
+/-- A lower margin of nine already supplies the actual two-owner floor
+budget. No finite range enumeration and no abstract owner replacement. -/
+theorem x2_rank_lower_margin0338 {a b c : ℕ}
+    (ha : 10≤a) (hab : a≤b) (hc : L a b+9≤c) :
+    a*(b+2)≤2*expected a b c := by
+  let D:=L a b+c
+  have hL : L a b+2=a+b := by unfold L; omega
+  have hd : 0<D := by dsimp[D]; omega
+  have hDen : a+b+c-2=D := by dsimp[D]; omega
+  have hM : 9*(b-2)≥4*L a b := by omega
+  have hT : (c-L a b)*(b-2)≥4*L a b := le_trans hM
+    (Nat.mul_le_mul_right _ (by omega))
+  have hcs : c-L a b+L a b=c := by omega
+  have hbs : b-2+2=b := by omega
+  have hCore : (b+2)*D≤2*b*c := by
+    have hA : (c-L a b)*b=(c-L a b)*(b-2)+2*(c-L a b) := by
+      rw [Nat.mul_comm 2 (c-L a b),←Nat.mul_add,hbs]
+    have hB : c*b=(c-L a b)*b+L a b*b := by
+      rw [←Nat.add_mul,hcs]
+    dsimp[D]
+    nlinarith
+  have hr : a*b*c≤D*expected a b c := by
+    change a*b*c≤D*(a*b*c ⌈/⌉ (a+b+c-2))
+    rw [hDen]
+    exact (_root_.ceilDiv_le_iff_le_mul hd).mp le_rfl
+  have h1 : a*(b+2)*D≤2*a*b*c := by
+    calc
+      _ = a*((b+2)*D) := by ring
+      _ ≤ a*(2*b*c) := Nat.mul_le_mul_left a hCore
+      _ = 2*a*b*c := by ring
+  have h2 : 2*a*b*c≤(2*expected a b c)*D := by nlinarith
+  exact (Nat.mul_le_mul_right_iff hd).mp (h1.trans h2)
+
+/-- A twelve-unit upper margin supplies the strict common out-plane
+budget, using the exact ceiling of the original rank. -/
+theorem x2_rank_upper_margin0338 {a b c : ℕ}
+    (ha : 10≤a) (hab : a≤b) (hc : c+12≤2*L a b) :
+    (2*expected a b c)/a+(expected a b c)/a+2<2*b := by
+  let D:=L a b+c
+  let R:=expected a b c
+  have hL : L a b+2=a+b := by unfold L; omega
+  have hd : 0<D := by dsimp[D]; omega
+  have hDen : a+b+c-2=D := by dsimp[D]; omega
+  have hX : (2*a+3)*(3*L a b-12)<12*a*b := by
+    have h1 : 3*L a b-12+18=3*(a+b) := by omega
+    have h2 : (6*a-9)*a≤(6*a-9)*b := Nat.mul_le_mul_left _ hab
+    have h3 : 6*a-9+9=6*a := by omega
+    have h4 : (6*a-9)*a+9*a=6*a*a := by rw [←Nat.add_mul,h3]
+    have h5 : (6*a-9)*b+9*b=6*a*b := by rw [←Nat.add_mul,h3]
+    have h6 : (2*a+3)*(3*L a b-12)+(2*a+3)*18=(2*a+3)*(3*(a+b)) := by
+      rw [←Nat.mul_add,h1]
+    nlinarith
+  have hY : (2*a+3)*D< a*b*(2*L a b-c) := by
+    have hDle : D≤3*L a b-12 := by dsimp[D]; omega
+    have hS : 12≤2*L a b-c := by omega
+    calc
+      _ ≤ (2*a+3)*(3*L a b-12) := Nat.mul_le_mul_left _ hDle
+      _ < 12*a*b := hX
+      _ ≤ a*b*(2*L a b-c) := by
+        simpa only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using Nat.mul_le_mul_left (a*b) hS
+  have hceil : R*D<a*b*c+D := by
+    have hR : R=a*b*c ⌈/⌉ D := by dsimp[R,expected]; rw [hDen]
+    have hc0 (s : Nat) : R≤s ↔ a*b*c≤D*s := by
+      rw [hR]
+      exact _root_.ceilDiv_le_iff_le_mul hd
+    by_cases h0 : R=0
+    · rw [h0,zero_mul]; omega
+    have hp : D*(R-1)<a*b*c := by
+      apply Nat.lt_of_not_ge
+      intro h
+      have := (hc0 (R-1)).mpr h
+      omega
+    have hE : D*(R-1)+D=D*R := by rw [←Nat.mul_succ]; congr 1; omega
+    rw [Nat.mul_comm R D]
+    omega
+  have hS : 2*L a b-c+c=2*L a b := by omega
+  have hZ : (3*R+2*a)*D<2*a*b*D := by
+    have hEq : a*b*(2*L a b-c)+a*b*c=2*a*b*L a b := by
+      rw [←Nat.mul_add,hS]
+      ring
+    dsimp[D] at *
+    nlinarith
+  have hR : 3*R+2*a<2*a*b := (Nat.mul_lt_mul_right hd).mp hZ
+  have hQ₁ : ((2*R)/a)*a≤2*R := Nat.div_mul_le_self _ _
+  have hQ₂ : (R/a)*a≤R := Nat.div_mul_le_self _ _
+  have hQ : (((2*R)/a+R/a+2)*a) < (2*b)*a := by nlinarith
+  exact (Nat.mul_lt_mul_right (by omega : 0<a)).mp hQ
+
+theorem x2_centered_interior_owner_budget0338 {a b c : ℕ}
+    (ha : 10≤a) (hab : a≤b) (hl : L a b+9≤c) (hu : c+12≤2*L a b)
+    (G : Equiv.Perm (Fin a)) :
+    let M:=balancedOwner100 a (expected a b c)
+    let d:=fun u=>M u+M (finRotate a u)-b
+    (∀u,2≤d u) ∧ (∀u,d u<b-M ((G.trans (finRotate a)) u)) := by
+  intro M d
+  have hD := x2_rank_lower_margin0338 ha hab hl
+  have hU := x2_rank_upper_margin0338 ha hab hu
+  have h := x2_actual_owner_budget0258 (by omega : 0<a) G (R:=expected a b c) hD
+  exact ⟨h.1,h.2.2 hU⟩
+
+#print axioms x2_rank_lower_margin0338
+#print axioms x2_rank_upper_margin0338
+#print axioms x2_centered_interior_owner_budget0338
+end RectangularH3.X2
+
+
+=== X2MarkedExtendedFrame0338 SHA b282d0e0378fe7f2dc5a5c3aa596e008af68ea371e8126a80a6b0063e0c49560 ===
+import X2ExceptionalBasicImage1140
+import X2ExceptionalOwnerExact1140
+import Mathlib.LinearAlgebra.Isomorphisms
+namespace RectangularH3.X2
+open Submodule LinearMap Module
+variable {k E H V A : Type*} [Field k] [Infinite k]
+  [AddCommGroup E] [Module k E] [FiniteDimensional k E]
+  [AddCommGroup H] [Module k H] [FiniteDimensional k H]
+  [AddCommGroup V] [Module k V] [FiniteDimensional k V] [Finite A]
+
+/-- Same exceptional secondary projection retains (77), maximal basic
+image, and an arbitrary finite bank of enlarged physical stripe tests. -/
+theorem x2_marked_extended_frame0338
+    (Ui : Submodule k H) (P : H →ₗ[k] V)
+    (W W₀ Wstar S B : Submodule k E) (m : ℕ)
+    (tests : A → Submodule k E)
+    (hP : Function.Surjective (P.comp Ui.subtype))
+    (hDim : finrank k (E ⧸ W) ≤ finrank k (H ⧸ Ui))
+    (hV : finrank k V = finrank k E - m) (hS : S ≤ Wstar) (hSB : S ≤ B)
+    (hW : Disjoint S W) (h0 : Disjoint S W₀)
+    (hWL : finrank k W+m ≤ finrank k E)
+    (h0L : finrank k W₀+m ≤ finrank k E)
+    (hstarL : finrank k Wstar+m ≤ finrank k E)
+    (hm : finrank k S ≤ m)
+    (hTests : ∀ i, finrank k (S ⊔ tests i : Submodule k E)+(m-finrank k S) ≤ finrank k E) :
+    ∃ J : E →ₗ[k] H, Function.Injective J ∧
+      Function.Surjective (P.comp J) ∧ finrank k (LinearMap.ker (P.comp J)) = m ∧
+      LinearMap.ker (Ui.mkQ.comp J) = W ∧
+      Disjoint (LinearMap.ker (P.comp J)) W ∧
+      LinearMap.ker (P.comp J) ⊓ W₀ = ⊥ ∧
+      LinearMap.ker (P.comp J) ⊓ Wstar = S ∧
+      finrank k (B.map (P.comp J)) = min (finrank k V) (finrank k B - finrank k S) ∧
+      ∀ i, LinearMap.ker (P.comp J) ⊓ tests i = S ⊓ tests i := by
+  classical
+  let Ts : Option Bool ⊕ A → Submodule k E := Sum.elim
+    (fun o => match o with
+      | none => W
+      | some false => W₀
+      | some true => Wstar) tests
+  let _ : Nonempty (Option Bool ⊕ A) := ⟨.inl none⟩
+  have hT : ∀ i, finrank k (S ⊔ Ts i : Submodule k E)+(m-finrank k S)≤finrank k E := by
+    rintro (i|i)
+    · rcases i with _|b
+      · change finrank k (S⊔W : Submodule k E)+(m-finrank k S)≤finrank k E
+        have := Submodule.finrank_add_le_finrank_add_finrank S W
+        omega
+      · cases b
+        · change finrank k (S⊔W₀ : Submodule k E)+(m-finrank k S)≤finrank k E
+          have := Submodule.finrank_add_le_finrank_add_finrank S W₀
+          omega
+        · change finrank k (S⊔Wstar : Submodule k E)+(m-finrank k S)≤finrank k E
+          rw [sup_of_le_right hS]
+          omega
+    · exact hTests i
+  obtain ⟨N,hSN,hr,hI,hB⟩ := x2_exceptional_basic_image1140 S B Ts (m-finrank k S) hT
+  have hN : finrank k N=m := by omega
+  have hq := N.finrank_quotient_add_finrank
+  have h2 := (B.map N.mkQ).finrank_quotient_add_finrank
+  have h3 := (N⊔B : Submodule k E).finrank_quotient_add_finrank
+  rw [(Submodule.quotientQuotientEquivQuotientSup N B).finrank_eq] at h2
+  rw [sup_of_le_right hSB] at hB
+  have hBW : N⊓W=S⊓W := hI (.inl none)
+  have hB₀ : N⊓W₀=S⊓W₀ := hI (.inl (some false))
+  have hBs : N⊓Wstar=S⊓Wstar := hI (.inl (some true))
+  have hdimS : finrank k S≤finrank k B := Submodule.finrank_mono hSB
+  have hB' : finrank k (B.map N.mkQ)=min (finrank k V) (finrank k B-finrank k S) := by omega
+  have hNW : Disjoint N W := disjoint_iff.mpr (hBW.trans hW.eq_bot)
+  let e : (E⧸N) ≃ₗ[k] V := LinearEquiv.ofFinrankEq _ _ (by omega)
+  let Y := e.toLinearMap.comp N.mkQ
+  have hker : LinearMap.ker Y=N := by
+    change LinearMap.ker (e.toLinearMap.comp N.mkQ)=N
+    rw [LinearMap.ker_comp_of_ker_eq_bot _ e.ker,N.ker_mkQ]
+  have hW' : ∀ x∈W,Y x=0 → x=0 := by
+    intro x hx hy
+    have hz : x∈LinearMap.ker Y := hy
+    rw [hker] at hz
+    exact Submodule.disjoint_def.mp hNW x hz hx
+  obtain ⟨J,hJ,hY,hQ⟩ := x2_exceptional_owner_exact1140 Ui W P Y hP hDim hW'
+  have hYS : Function.Surjective Y := e.surjective.comp N.mkQ_surjective
+  refine ⟨J,hJ,hY.symm ▸ hYS,?_,hQ,?_,?_,?_,?_,?_⟩
+  · rw [hY,hker,hN]
+  · simpa [hY,hker] using hNW
+  · simpa [hY,hker] using hB₀.trans h0.eq_bot
+  · simpa [hY,hker] using hBs.trans (inf_of_le
