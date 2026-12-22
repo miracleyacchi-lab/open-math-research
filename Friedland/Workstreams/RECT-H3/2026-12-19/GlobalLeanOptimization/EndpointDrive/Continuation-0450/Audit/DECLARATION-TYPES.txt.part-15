@@ -1,0 +1,1894 @@
+ularH3.BandCoordinate.Mixed1522.N10T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N10T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N10T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N10T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N10T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N10T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N10T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded10To12Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row10_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row10_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.band_inverse_row10_marks0to6_1703
+
+
+=== StarEvenLocalRows010411 SHA 58a23fbf3d5d7e164722a0e8422ff3f6496beceef7defb3663d8289a5880544d ===
+import StarEvenLocalData0411
+import StarRowRange0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_01 (i : Fin 48) : projCheck (r:=23) row X Y Z W Q ⟨48+i.val,by have := i.isLt;omega⟩=true :=
+  projRange_sound (r:=23) row X Y Z W Q (by decide) 48 48 (by decide)
+    (by decide +kernel) i
+
+#print axioms rows_01
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenCoreRows060411 SHA 73cedab233b26ea0e3fd4da71182100662f371f35900715053864f47ee0ea07a ===
+import StarEvenCoreData0411
+import StarRowRange0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_06 (i : Fin 48) : projCheck (r:=18) row X Y Z W Q ⟨288+i.val,by have := i.isLt;omega⟩=true :=
+  projRange_sound (r:=18) row X Y Z W Q (by decide) 288 48 (by decide)
+    (by decide +kernel) i
+
+#print axioms rows_06
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenLocalWords090411 SHA dac0c79e4e7d6f7c3966d8e1204b006b5ba9ca8bb25c286b29367f29b74fa187 ===
+import StarEvenLocalData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_09 (i : Fin 48) : W.at (432+i.val)=pack 8192 190 (entry R (432+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_09
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenCoreWords040411 SHA 168b6c082817acfa6153eb0aea60998d395535a2c6d2e548bf3c26d7d6b87a4f ===
+import StarEvenCoreData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_04 (i : Fin 48) : W.at (192+i.val)=pack 8192 360 (entry R (192+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_04
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenMarks0450 SHA 8178ba29435ee937eea49ef7e3c4637492f4dc5111b91b0fbed6038d86ae089d ===
+import StarLocalRead0411
+import StarProjectedSparse0338
+namespace RectangularH3.StarBlocks0338
+open Matrix Packed5 SparseTangentPacked2033
+noncomputable section
+def evenNativeX : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 2258)
+ (.leaf 6362))
+ (.leaf 8728))
+ (.fork (.fork (.leaf 17692)
+ (.leaf 18136))
+ (.leaf 8274)))
+ (.fork (.fork (.fork (.leaf 6228)
+ (.leaf 17618))
+ (.leaf 17496))
+ (.fork (.fork (.leaf 4368)
+ (.leaf 14402))
+ (.leaf 12451))))
+ (.fork (.fork (.fork (.fork (.leaf 4896)
+ (.leaf 16994))
+ (.leaf 18178))
+ (.fork (.fork (.leaf 4305)
+ (.leaf 784))
+ (.leaf 13011)))
+ (.fork (.fork (.fork (.leaf 154)
+ (.leaf 17411))
+ (.leaf 16921))
+ (.fork (.leaf 5218)
+ (.leaf 674)))))
+
+def evenNativeY : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 8758052)
+ (.leaf 74468))
+ (.leaf 864347))
+ (.fork (.fork (.leaf 2901284)
+ (.leaf 75841633))
+ (.leaf 4760786)))
+ (.fork (.fork (.fork (.leaf 149795)
+ (.leaf 441452699))
+ (.leaf 2363672))
+ (.fork (.fork (.leaf 7083584)
+ (.leaf 562937956))
+ (.leaf 8753233))))
+ (.fork (.fork (.fork (.fork (.leaf 4605131)
+ (.leaf 9218057))
+ (.leaf 8700108))
+ (.fork (.fork (.leaf 6342755)
+ (.leaf 419768035))
+ (.leaf 336467)))
+ (.fork (.fork (.fork (.leaf 4334748)
+ (.leaf 544082201))
+ (.leaf 110817))
+ (.fork (.leaf 6886929)
+ (.leaf 7188708)))))
+
+def evenNativeZ : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 627291)
+ (.leaf 71405858))
+ (.leaf 4796960))
+ (.fork (.fork (.leaf 6952064)
+ (.leaf 4623270099))
+ (.leaf 360484)))
+ (.fork (.fork (.fork (.leaf 19994124)
+ (.leaf 4838736977))
+ (.leaf 39945216))
+ (.fork (.fork (.leaf 23892675)
+ (.leaf 327436500))
+ (.leaf 57148611))))
+ (.fork (.fork (.fork (.fork (.leaf 55681762)
+ (.leaf 70105217))
+ (.leaf 74200260))
+ (.fork (.fork (.leaf 23704080)
+ (.leaf 1108100760))
+ (.leaf 67941064)))
+ (.fork (.fork (.fork (.leaf 69843033)
+ (.leaf 3293577496))
+ (.leaf 56989796))
+ (.fork (.leaf 71410788)
+ (.leaf 18878473)))))
+
+def evenX (t : Fin 23) (i : Fin 5) : ℂ := fx evenNativeX t i
+def evenY (t : Fin 23) (i : Fin 10) : ℂ := fx evenNativeY t i
+def evenZ (t : Fin 23) (i : Fin 11) : ℂ := fx evenNativeZ t i
+
+def evenP : Marks 8 9 18 1 ℂ := oneFrom evenX evenY evenZ
+
+
+#print axioms evenP
+end
+end RectangularH3.StarBlocks0338
+
+
+=== StarEvenNativeAxes0450 SHA 333a3cc16cceba1e227a9c0729a22eec9e7ad2ae13b6b56ddee007b17ce1239c ===
+import StarLocalRead0411
+import StarEvenCoreData0411
+import StarEvenMarks0450
+
+namespace RectangularH3.StarBlocks0338
+open Matrix Packed5 SparseTangentPacked2033
+noncomputable section
+
+theorem even_X_word (t : Fin 18) : evenNativeX.at t=EvenCore.X.at t := by
+  revert t
+  decide +kernel
+
+theorem even_Y_word (t : Fin 18) : evenNativeY.at t=EvenCore.Y.at t := by
+  revert t
+  decide +kernel
+
+theorem even_Z_word (t : Fin 18) : evenNativeZ.at t=EvenCore.Z.at t := by
+  revert t
+  decide +kernel
+
+theorem even_core_nat_read :
+    (∀ (t : Fin 18) (i : Fin 5), fx evenNativeX (finSumFinEquiv (.inl t : Fin 18 ⊕ Fin 5)) i = fx EvenCore.X t i) ∧
+    (∀ (t : Fin 18) (i : Fin 8), fx evenNativeY (finSumFinEquiv (.inl t : Fin 18 ⊕ Fin 5)) (sumCoord 8 (.inl i)) = fx EvenCore.Y t i) ∧
+    (∀ (t : Fin 18) (i : Fin 9), fx evenNativeZ (finSumFinEquiv (.inl t : Fin 18 ⊕ Fin 5)) (sumCoord 9 (.inl i)) = fx EvenCore.Z t i) := by
+  refine ⟨?_,?_,?_⟩
+  · intro t i
+    change fx evenNativeX t i = fx EvenCore.X t i
+    unfold fx entry
+    rw [even_X_word]
+  · intro t i
+    change fx evenNativeY t i = fx EvenCore.Y t i
+    unfold fx entry
+    rw [even_Y_word]
+  · intro t i
+    change fx evenNativeZ t i = fx EvenCore.Z t i
+    unfold fx entry
+    rw [even_Z_word]
+
+#print axioms even_core_nat_read
+
+end
+end RectangularH3.StarBlocks0338
+
+
+=== StarEvenNativeLocalAxes0450 SHA 5ef1e43f68779fbed608c39e0a2ff23fb908088ff9f742004c22d4938d878eb6 ===
+import StarEvenMarks0450
+import StarEvenLocalData0411
+namespace RectangularH3.StarBlocks0338
+open Packed5 SparseTangentPacked2033
+
+theorem even_native_local_axes : evenNativeX=EvenLocal.X ∧ evenNativeY=EvenLocal.Y ∧ evenNativeZ=EvenLocal.Z := ⟨rfl,rfl,rfl⟩
+
+#print axioms even_native_local_axes
+end RectangularH3.StarBlocks0338
+
+
+=== StarEvenNativeLocalRows0450 SHA 4937c6da96aa46458bc027dc71adc7ebc5a356fad5e4260c96f8defed65b833b ===
+import StarLocalRead0411
+import StarEvenLocalData0411
+
+namespace RectangularH3.StarBlocks0338
+open Matrix Packed5 SparseTangentPacked2033
+noncomputable section
+
+theorem even_local_row_norm (u : Fin 190) : EvenLocal.rids[u.val]! =
+    rowId 5 10 11 (localRowIndex ((localRowEquiv 8 9).symm u)) := by
+  revert u
+  decide +kernel
+
+theorem even_local_rows : ∀ i : LocRows 8 9, EvenLocal.row (localRowEquiv 8 9 i)=localRowIndex i := by
+  intro i
+  unfold EvenLocal.row
+  rw [even_local_row_norm,(localRowEquiv 8 9).symm_apply_apply,(rowId 5 10 11).symm_apply_apply]
+
+#print axioms even_local_rows
+
+end
+end RectangularH3.StarBlocks0338
+
+
+=== StarEvenNativeZero0450 SHA eecd269d1ef7dc9248929da1da25e07ae46b802c180b98d45a8477fe444a74d2 ===
+import StarLocalRead0411
+import StarEvenMarks0450
+
+namespace RectangularH3.StarBlocks0338
+open Matrix Packed5 SparseTangentPacked2033
+noncomputable section
+
+theorem even_zero_nat :
+    (∀ (t : Fin 18) (i : Fin 2), fx evenNativeY (finSumFinEquiv (.inl t : Fin 18 ⊕ Fin 5)) (sumCoord 8 (.inr i))=0) ∧
+    (∀ (t : Fin 18) (i : Fin 2), fx evenNativeZ (finSumFinEquiv (.inl t : Fin 18 ⊕ Fin 5)) (sumCoord 9 (.inr i))=0) := by decide +kernel
+
+
+#print axioms even_zero_nat
+
+end
+end RectangularH3.StarBlocks0338
+
+
+=== StarRangeJoin0450 SHA 061e879a33774b239ccec7f336fde505468b0bd2a51c6b755fcd325342864187 ===
+import StarRowRange0450
+namespace RectangularH3.StarBlocks0338
+
+theorem rangeNat_get (P : ℕ → Prop) (u off cnt : ℕ)
+    (hlo : off≤u) (hhi : u<off+cnt)
+    (h : ∀ i : Fin cnt,P (off+i.val)) : P u := by
+  let j : Fin cnt := ⟨u-off,by omega⟩
+  have he : off+j.val=u := by dsimp [j];omega
+  exact he ▸ h j
+
+theorem rangeFin_get {n : ℕ} (P : Fin n → Prop) (u : Fin n) (off cnt : ℕ)
+    (hc : off+cnt≤n) (hlo : off≤u.val) (hhi : u.val<off+cnt)
+    (h : ∀ i : Fin cnt,P ⟨off+i.val,by have := i.isLt;omega⟩) : P u := by
+  let j : Fin cnt := ⟨u.val-off,by omega⟩
+  have he : (⟨off+j.val,by have := j.isLt;omega⟩ : Fin n)=u := by
+    apply Fin.ext
+    dsimp [j]
+    omega
+  exact he ▸ h j
+
+#print axioms rangeNat_get
+#print axioms rangeFin_get
+end RectangularH3.StarBlocks0338
+
+
+=== StarEvenNativeCoreRowsPart00450 SHA 52ce62e013e44f85a6a96a99cd4c1c11cb75fad2e40ab9d368c109ea08e4a5ef ===
+import StarLocalRead0411
+import StarEvenCoreData0411
+
+namespace RectangularH3.StarBlocks0338
+open Matrix Packed5 SparseTangentPacked2033
+noncomputable section
+
+theorem even_core_row_part0 (i : Fin 120) : EvenCore.rids[0+i.val]! = (⟨0+i.val,by have := i.isLt;omega⟩ : Fin 360) := by
+  revert i
+  decide +kernel
+
+#print axioms even_core_row_part0
+end
+end RectangularH3.StarBlocks0338
+
+
+=== StarEvenCoreWords030411 SHA fd22dc81e0e03b24678a645ebca9a675ca0b42ffa15e0a31988665c19a9511f1 ===
+import StarEvenCoreData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_03 (i : Fin 48) : W.at (144+i.val)=pack 8192 360 (entry R (144+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_03
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarFullRowSurj0450 SHA 9371df90f728befa956ba698236c6a78a018794f766f16d4b79b96d1639a2fd3 ===
+import StarGenericGrid0411
+namespace RectangularH3.StarBlocks0338
+open Matrix
+
+theorem full_row_surj {F R C R' : Type*} [Field F] [Finite R'] [Fintype C]
+    (A : Matrix R C F) (f : R'→R) (e : R' ≃ R)
+    (h : Function.Surjective (A.submatrix f id).mulVec) : Function.Surjective A.mulVec := by
+  classical
+  have hi : Function.Injective f := by
+    intro i j hij
+    by_contra hne
+    obtain ⟨v,hv⟩ := h (fun k => if k=i then 1 else 0)
+    have he : (A.submatrix f id).mulVec v i=(A.submatrix f id).mulVec v j := by
+      change A.mulVec v (f i)=A.mulVec v (f j)
+      rw [hij]
+    rw [hv] at he
+    have hn : j ≠ i := fun hj => hne hj.symm
+    simp [hn] at he
+  have hs : Function.Surjective f := (Finite.injective_iff_surjective_of_equiv e).mp hi
+  intro t
+  obtain ⟨v,hv⟩ := h (t ∘ f)
+  refine ⟨v,?_⟩
+  funext i
+  obtain ⟨j,rfl⟩ := hs i
+  have he := congrFun hv j
+  change A.mulVec v (f j)=t (f j) at he
+  exact he
+
+#print axioms full_row_surj
+end RectangularH3.StarBlocks0338
+
+
+=== StarEvenCoreWords080411 SHA 6681ccc6ed2ce0cb4440703d87692774d150561853774d22f0103e605687aa76 ===
+import StarEvenCoreData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_08 (i : Fin 12) : W.at (384+i.val)=pack 8192 360 (entry R (384+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_08
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenCoreRows070411 SHA 0ac7292fcfd3d680e2b3d66b0ed9277eccbd7b2b6d465bed1cb7684e8cab76f4 ===
+import StarEvenCoreData0411
+import StarRowRange0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_07 (i : Fin 24) : projCheck (r:=18) row X Y Z W Q ⟨336+i.val,by have := i.isLt;omega⟩=true :=
+  projRange_sound (r:=18) row X Y Z W Q (by decide) 336 24 (by decide)
+    (by decide +kernel) i
+
+#print axioms rows_07
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenLocalWords050411 SHA 43ea6dab6a1ad78fe57835f3ae2bdf36d221ec477cb3862ede75fc7d759a884d ===
+import StarEvenLocalData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_05 (i : Fin 48) : W.at (240+i.val)=pack 8192 190 (entry R (240+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_05
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenCoreRows030411 SHA 3721c76ca680a296b88457ea33734661364754cdd47ea23c24275d8389a33826 ===
+import StarEvenCoreData0411
+import StarRowRange0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_03 (i : Fin 48) : projCheck (r:=18) row X Y Z W Q ⟨144+i.val,by have := i.isLt;omega⟩=true :=
+  projRange_sound (r:=18) row X Y Z W Q (by decide) 144 48 (by decide)
+    (by decide +kernel) i
+
+#print axioms rows_03
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenLocalWords100411 SHA 5511473300e2d72f76c065d81bc06c8e79394b5f54250b19e9c046b2dbdaac9b ===
+import StarEvenLocalData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_10 (i : Fin 48) : W.at (480+i.val)=pack 8192 190 (entry R (480+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_10
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== Band95CompactE0258G07Part01Split00 SHA c55c2b8467b91cd28b03abb0287b4ab5760799d6fa524632dcdc5f5ac5f4bce2 ===
+import Band95CompactE0258G07Part00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded10To12Mark6To121703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N10T6.Idx", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N10T6.qTape", "RectangularH3.BandCoordinate.Mixed1522.N10T6.target", "RectangularH3.BandCoordinate.Mixed1522.N10T6.uTape", "RectangularH3.BandCoordinate.Mixed1522.N10T6.vTape", "RectangularH3.BandCoordinate.Mixed1522.N10T6.β", "RectangularH3.BandCoordinate.Mixed1522.N10T6.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N10T6.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N10T6.quotient", "RectangularH3.BandCoordinate.Mixed1522.N10T6.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N10T6.aNat", "RectangularH3.BandCoordinate.Mixed1522.N10T6.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N10T6.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N10T6.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N10T6.aCast", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N10T6.vCast", "RectangularH3.BandCoordinate.Mixed1522.N10T6.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N10T6.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded10To12Mark6To121703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row10_marks6to12_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row10_marks6to12_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRows10To121703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.all_rows._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.all_rows._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.liftRow", "_private.BandRows10To121703.0.RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.sameLeft._proof_1_1", "_private.BandRows10To121703.0.RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.sameLeftFirst._proof_1_1", "_private.BandRows10To121703.0.RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.sameLeft", "_private.BandRows10To121703.0.RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.Rows10v1703.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded12To14Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N12T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N12T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N12T0.target", "RectangularH3.BandCoordinate.Mixed1522.N12T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N12T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N12T0.β", "RectangularH3.BandCoordinate.Mixed1522.N12T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N12T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N12T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N12T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N12T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N12T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N12T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N12T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N12T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N12T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N12T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N12T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.N12T0.β
+
+
+=== StarEvenLocalWords030411 SHA 06d531f52bdb71fecb2de994e1bf477420343a8f8375770510203b6c04205d3a ===
+import StarEvenLocalData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_03 (i : Fin 48) : W.at (144+i.val)=pack 8192 190 (entry R (144+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_03
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenCoreRows000411A10450 SHA 73aa80bfb24a663a50c1a17e8f6b179dc84d6c2110a6687f22eeb781708740d4 ===
+import StarEvenCoreData0411
+import StarRowRange0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_00A1 (i : Fin 12) : projCheck (r:=18) row X Y Z W Q ⟨12+i.val,by have := i.isLt;omega⟩=true :=
+  projRange_sound (r:=18) row X Y Z W Q (by decide) 12 12 (by decide)
+    (by decide +kernel) i
+
+#print axioms rows_00A1
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenLocalWords020411 SHA fb4d0cecbc7282e87baf697943937f48e3adab7ad443f3f79d0decc103fdb292 ===
+import StarEvenLocalData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_02 (i : Fin 48) : W.at (96+i.val)=pack 8192 190 (entry R (96+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_02
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenLocalWords120411 SHA 44e7585c8022f5eec70699787ba4a8c5d5b7fa6261478a2cf2960fae9be60419 ===
+import StarEvenLocalData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_12 (i : Fin 22) : W.at (576+i.val)=pack 8192 190 (entry R (576+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_12
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenCoreWords070411 SHA 91270da492a8ecc0c8b9a86298fa944b1da22ac3a2158ed80ae3360180076f68 ===
+import StarEvenCoreData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_07 (i : Fin 48) : W.at (336+i.val)=pack 8192 360 (entry R (336+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_07
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== Band95CompactE0258G07Part01 SHA fcce1e6c6f4e47afdb2d55c898353c153e39fc7c195faac18939ea80ecc7831c ===
+import Band95CompactE0258G07Part01Split00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded12To14Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row12_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row12_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded12To14Mark6To121703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N12T6.Idx", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N12T6.qTape", "RectangularH3.BandCoordinate.Mixed1522.N12T6.target", "RectangularH3.BandCoordinate.Mixed1522.N12T6.uTape", "RectangularH3.BandCoordinate.Mixed1522.N12T6.vTape", "RectangularH3.BandCoordinate.Mixed1522.N12T6.β", "RectangularH3.BandCoordinate.Mixed1522.N12T6.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N12T6.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N12T6.quotient", "RectangularH3.BandCoordinate.Mixed1522.N12T6.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N12T6.aNat", "RectangularH3.BandCoordinate.Mixed1522.N12T6.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N12T6.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N12T6.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N12T6.aCast", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N12T6.vCast", "RectangularH3.BandCoordinate.Mixed1522.N12T6.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N12T6.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded12To14Mark6To121703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row12_marks6to12_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row12_marks6to12_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRows12To141703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.all_rows._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.all_rows._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.liftRow", "_private.BandRows12To141703.0.RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.sameLeft._proof_1_1", "_private.BandRows12To141703.0.RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.sameLeftFirst._proof_1_1", "_private.BandRows12To141703.0.RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.sameLeft", "_private.BandRows12To141703.0.RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.Rows12v1703.liftRow
+
+
+=== StarEvenLocalWords010411 SHA b1bd422ed035f412eaa268c6bb9403c26b898505e2ac6753a112f6c1e46ead0e ===
+import StarEvenLocalData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_01 (i : Fin 48) : W.at (48+i.val)=pack 8192 190 (entry R (48+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_01
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenCoreRows040411 SHA 549e119fb42a58540434e10ffd9827143a1d8b2f6216d8f2363377f2aca65ebb ===
+import StarEvenCoreData0411
+import StarRowRange0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_04 (i : Fin 48) : projCheck (r:=18) row X Y Z W Q ⟨192+i.val,by have := i.isLt;omega⟩=true :=
+  projRange_sound (r:=18) row X Y Z W Q (by decide) 192 48 (by decide)
+    (by decide +kernel) i
+
+#print axioms rows_04
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenCoreRows050411 SHA c348d20209a92a2dfdc83a7b6292af7fb235e18ceaab23fcd2e809b54cdac636 ===
+import StarEvenCoreData0411
+import StarRowRange0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_05 (i : Fin 48) : projCheck (r:=18) row X Y Z W Q ⟨240+i.val,by have := i.isLt;omega⟩=true :=
+  projRange_sound (r:=18) row X Y Z W Q (by decide) 240 48 (by decide)
+    (by decide +kernel) i
+
+#print axioms rows_05
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenCoreRows010411 SHA 52d2192a0dbdfb07032ed50212b461b7e884fd1574d71c4112366c2e96d449c2 ===
+import StarEvenCoreData0411
+import StarRowRange0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_01 (i : Fin 48) : projCheck (r:=18) row X Y Z W Q ⟨48+i.val,by have := i.isLt;omega⟩=true :=
+  projRange_sound (r:=18) row X Y Z W Q (by decide) 48 48 (by decide)
+    (by decide +kernel) i
+
+#print axioms rows_01
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenCoreWords050411 SHA 04b8c5647c7b4645fea9ff4471d0a8863b155a6b6a3dd8452b2ecfa30fcb5adb ===
+import StarEvenCoreData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_05 (i : Fin 48) : W.at (240+i.val)=pack 8192 360 (entry R (240+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_05
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== Band95CompactE0258G07 SHA 5f496216cc7d754128620c43eeb1898cce086d48e10e894e0457eba3d28b9222 ===
+import Band95CompactE0258G07Part01
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded14To16Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N14T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N14T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N14T0.target", "RectangularH3.BandCoordinate.Mixed1522.N14T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N14T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N14T0.β", "RectangularH3.BandCoordinate.Mixed1522.N14T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N14T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N14T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N14T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N14T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N14T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N14T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N14T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N14T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N14T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N14T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N14T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded14To16Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row14_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row14_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.band_inverse_row14_marks0to6_1703
+
+
+=== StarEvenLocalRows020411 SHA 3f7e11d6240f37f704221b938cf0c9546bc13e9fe0921a732ad641ef540ae106 ===
+import StarEvenLocalData0411
+import StarRowRange0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_02 (i : Fin 48) : projCheck (r:=23) row X Y Z W Q ⟨96+i.val,by have := i.isLt;omega⟩=true :=
+  projRange_sound (r:=23) row X Y Z W Q (by decide) 96 48 (by decide)
+    (by decide +kernel) i
+
+#print axioms rows_02
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenLocalWords070411 SHA 88ff5d2c776add58a999361130b5d7facb2e4289cb2dafe9557bcb66436405af ===
+import StarEvenLocalData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_07 (i : Fin 48) : W.at (336+i.val)=pack 8192 190 (entry R (336+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_07
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenLocalWords040411 SHA 1220ea1ea8421437f4e4b297b871f152a1912f94345a5d27b162b34126664a55 ===
+import StarEvenLocalData0411
+import StarFastPacking0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem words_04 (i : Fin 48) : W.at (192+i.val)=pack 8192 190 (entry R (192+i.val)) := by
+  apply wide_input_fast
+  revert i
+  decide +kernel
+
+#print axioms words_04
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenLocalWitness0411 SHA 252768b18bd5273ffe6d55133de3b7713e61c96ffc523481e29a0da273c60ad5 ===
+import StarEvenLocalWords000411
+import StarEvenLocalWords010411
+import StarEvenLocalWords020411
+import StarEvenLocalWords030411
+import StarEvenLocalWords040411
+import StarEvenLocalWords050411
+import StarEvenLocalWords060411
+import StarEvenLocalWords070411
+import StarEvenLocalWords080411
+import StarEvenLocalWords090411
+import StarEvenLocalWords100411
+import StarEvenLocalWords110411
+import StarEvenLocalWords120411
+import StarEvenLocalRows000411
+import StarEvenLocalRows010411
+import StarEvenLocalRows020411
+import StarEvenLocalRows030411
+import StarRangeJoin0450
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem all_words (u : Fin 598) : W.at u=pack 8192 190 (entry R u) := by
+  have hu:=u.isLt
+  by_cases h0 : u.val<48
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 0 48 (by omega) (by omega) words_00
+  by_cases h1 : u.val<96
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 48 48 (by omega) (by omega) words_01
+  by_cases h2 : u.val<144
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 96 48 (by omega) (by omega) words_02
+  by_cases h3 : u.val<192
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 144 48 (by omega) (by omega) words_03
+  by_cases h4 : u.val<240
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 192 48 (by omega) (by omega) words_04
+  by_cases h5 : u.val<288
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 240 48 (by omega) (by omega) words_05
+  by_cases h6 : u.val<336
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 288 48 (by omega) (by omega) words_06
+  by_cases h7 : u.val<384
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 336 48 (by omega) (by omega) words_07
+  by_cases h8 : u.val<432
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 384 48 (by omega) (by omega) words_08
+  by_cases h9 : u.val<480
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 432 48 (by omega) (by omega) words_09
+  by_cases h10 : u.val<528
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 480 48 (by omega) (by omega) words_10
+  by_cases h11 : u.val<576
+  · exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 528 48 (by omega) (by omega) words_11
+  exact rangeNat_get (fun t => W.at t=pack 8192 190 (entry R t)) u.val 576 22 (by omega) (by omega) words_12
+theorem all_rows (u : Fin 190) : projCheck (r:=23) row X Y Z W Q u=true := by
+  have hu:=u.isLt
+  by_cases h0 : u.val<48
+  · exact rangeFin_get (fun t => projCheck (r:=23) row X Y Z W Q t=true) u 0 48 (by decide) (by omega) (by omega) rows_00
+  by_cases h1 : u.val<96
+  · exact rangeFin_get (fun t => projCheck (r:=23) row X Y Z W Q t=true) u 48 48 (by decide) (by omega) (by omega) rows_01
+  by_cases h2 : u.val<144
+  · exact rangeFin_get (fun t => projCheck (r:=23) row X Y Z W Q t=true) u 96 48 (by decide) (by omega) (by omega) rows_02
+  exact rangeFin_get (fun t => projCheck (r:=23) row X Y Z W Q t=true) u 144 46 (by decide) (by omega) (by omega) rows_03
+theorem complex_witness : Function.Surjective ((tangentMatrix (fun t : Fin 23 => fun i : Fin 5 => (fx X t i : ℂ)) (fun t : Fin 23 => fun j : Fin 10 => (fx Y t j : ℂ)) (fun t : Fin 23 => fun j : Fin 11 => (fx Z t j : ℂ))).submatrix row id).mulVec :=
+  complex_surj_proj_sparse (by decide) row X Y Z R W Q all_words all_rows
+
+#print axioms complex_witness
+end RectangularH3.StarBlocks0338.EvenLocal
+
+
+=== StarEvenLocalSeed0450 SHA 3f0cb3ac477e053cddced809253fe0097ad64ab3eb0e0a7f39c1ede8afd18f1b ===
+import StarGenericGrid0411
+import StarEvenNativeZero0450
+import StarEvenNativeLocalRows0450
+import StarEvenNativeLocalAxes0450
+import StarEvenLocalWitness0411
+namespace RectangularH3.StarBlocks0338
+open Matrix Packed5 SparseTangentPacked2033
+noncomputable section
+
+theorem even_local_seed : Function.Surjective ((phys evenP).submatrix (row (.inr (.inl 0))) (col (.inr (.inl 0)))).mulVec := by
+  unfold evenP
+  rw [one_local_read evenX evenY evenZ (by intro t i; simpa only [evenY,Nat.cast_zero] using congrArg (fun q : ℕ => (q : ℂ)) (even_zero_nat.1 t i)) (by intro t i; simpa only [evenZ,Nat.cast_zero] using congrArg (fun q : ℕ => (q : ℂ)) (even_zero_nat.2 t i))]
+  let M := tangentMatrix evenX evenY evenZ
+  have he : ((M.submatrix EvenLocal.row id).submatrix (localRowEquiv 8 9) (localColEquiv 8 9 18)) =
+      M.submatrix localRowIndex (localColEquiv 8 9 18) := by
+    ext i j
+    change M (EvenLocal.row (localRowEquiv 8 9 i)) (localColEquiv 8 9 18 j) =
+      M (localRowIndex i) (localColEquiv 8 9 18 j)
+    rw [even_local_rows]
+  change Function.Surjective (M.submatrix localRowIndex (localColEquiv 8 9 18)).mulVec
+  rw [←he]
+  apply submatrix_equiv_surj _ (localRowEquiv 8 9) (localColEquiv 8 9 18)
+  unfold M evenX evenY evenZ
+  rw [even_native_local_axes.1,even_native_local_axes.2.1,even_native_local_axes.2.2]
+  exact EvenLocal.complex_witness
+
+
+#print axioms even_local_seed
+
+end
+end RectangularH3.StarBlocks0338
+
+
+=== StarEvenCoreRows000411A0450 SHA 9a92e395a872162afd2ec642952a9490b37da9d8d7afc8ef6135f5c00d46afad ===
+import StarEvenCoreRows000411A00450
+import StarEvenCoreRows000411A10450
+import StarRangeJoin0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_00A (i : Fin 24) : projCheck (r:=18) row X Y Z W Q ⟨0+i.val,by have := i.isLt;omega⟩=true := by
+  have hu:=i.isLt
+  by_cases hi : i.val<12
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) ⟨0+i.val,by omega⟩ 0 12 (by decide) (by change 0≤0+i.val;omega) (by change 0+i.val<0+12;omega) rows_00A0
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) ⟨0+i.val,by omega⟩ 12 12 (by decide) (by change 12≤0+i.val;omega) (by change 0+i.val<12+12;omega) rows_00A1
+
+#print axioms rows_00A
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenCoreRows000411 SHA 84256a724adedb7df5dd75f840cfef0c7c5cb3483ab245a40908554d35f9df92 ===
+import StarEvenCoreRows000411A0450
+import StarEvenCoreRows000411B0450
+import StarRangeJoin0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem rows_00 (i : Fin 48) : projCheck (r:=18) row X Y Z W Q ⟨0+i.val,by have := i.isLt;omega⟩=true := by
+  have hu:=i.isLt
+  by_cases hi : i.val<24
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) ⟨0+i.val,by omega⟩ 0 24 (by decide) (by change 0≤0+i.val;omega) (by change 0+i.val<0+24;omega) rows_00A
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) ⟨0+i.val,by omega⟩ 24 24 (by decide) (by change 24≤0+i.val;omega) (by change 0+i.val<24+24;omega) rows_00B
+
+#print axioms rows_00
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenCoreWitness0411 SHA 66ee61aeb3a26dc3a28ae1ca5394aa952ce26bf32c338d8daf3364c4c08dd36e ===
+import StarEvenCoreWords000411
+import StarEvenCoreWords010411
+import StarEvenCoreWords020411
+import StarEvenCoreWords030411
+import StarEvenCoreWords040411
+import StarEvenCoreWords050411
+import StarEvenCoreWords060411
+import StarEvenCoreWords070411
+import StarEvenCoreWords080411
+import StarEvenCoreRows000411
+import StarEvenCoreRows010411
+import StarEvenCoreRows020411
+import StarEvenCoreRows030411
+import StarEvenCoreRows040411
+import StarEvenCoreRows050411
+import StarEvenCoreRows060411
+import StarEvenCoreRows070411
+import StarRangeJoin0450
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+theorem all_words (u : Fin 396) : W.at u=pack 8192 360 (entry R u) := by
+  have hu:=u.isLt
+  by_cases h0 : u.val<48
+  · exact rangeNat_get (fun t => W.at t=pack 8192 360 (entry R t)) u.val 0 48 (by omega) (by omega) words_00
+  by_cases h1 : u.val<96
+  · exact rangeNat_get (fun t => W.at t=pack 8192 360 (entry R t)) u.val 48 48 (by omega) (by omega) words_01
+  by_cases h2 : u.val<144
+  · exact rangeNat_get (fun t => W.at t=pack 8192 360 (entry R t)) u.val 96 48 (by omega) (by omega) words_02
+  by_cases h3 : u.val<192
+  · exact rangeNat_get (fun t => W.at t=pack 8192 360 (entry R t)) u.val 144 48 (by omega) (by omega) words_03
+  by_cases h4 : u.val<240
+  · exact rangeNat_get (fun t => W.at t=pack 8192 360 (entry R t)) u.val 192 48 (by omega) (by omega) words_04
+  by_cases h5 : u.val<288
+  · exact rangeNat_get (fun t => W.at t=pack 8192 360 (entry R t)) u.val 240 48 (by omega) (by omega) words_05
+  by_cases h6 : u.val<336
+  · exact rangeNat_get (fun t => W.at t=pack 8192 360 (entry R t)) u.val 288 48 (by omega) (by omega) words_06
+  by_cases h7 : u.val<384
+  · exact rangeNat_get (fun t => W.at t=pack 8192 360 (entry R t)) u.val 336 48 (by omega) (by omega) words_07
+  exact rangeNat_get (fun t => W.at t=pack 8192 360 (entry R t)) u.val 384 12 (by omega) (by omega) words_08
+theorem all_rows (u : Fin 360) : projCheck (r:=18) row X Y Z W Q u=true := by
+  have hu:=u.isLt
+  by_cases h0 : u.val<48
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) u 0 48 (by decide) (by omega) (by omega) rows_00
+  by_cases h1 : u.val<96
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) u 48 48 (by decide) (by omega) (by omega) rows_01
+  by_cases h2 : u.val<144
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) u 96 48 (by decide) (by omega) (by omega) rows_02
+  by_cases h3 : u.val<192
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) u 144 48 (by decide) (by omega) (by omega) rows_03
+  by_cases h4 : u.val<240
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) u 192 48 (by decide) (by omega) (by omega) rows_04
+  by_cases h5 : u.val<288
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) u 240 48 (by decide) (by omega) (by omega) rows_05
+  by_cases h6 : u.val<336
+  · exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) u 288 48 (by decide) (by omega) (by omega) rows_06
+  exact rangeFin_get (fun t => projCheck (r:=18) row X Y Z W Q t=true) u 336 24 (by decide) (by omega) (by omega) rows_07
+theorem complex_witness : Function.Surjective ((tangentMatrix (fun t : Fin 18 => fun i : Fin 5 => (fx X t i : ℂ)) (fun t : Fin 18 => fun j : Fin 8 => (fx Y t j : ℂ)) (fun t : Fin 18 => fun j : Fin 9 => (fx Z t j : ℂ))).submatrix row id).mulVec :=
+  complex_surj_proj_sparse (by decide) row X Y Z R W Q all_words all_rows
+
+#print axioms complex_witness
+end RectangularH3.StarBlocks0338.EvenCore
+
+
+=== StarEvenCoreSeed0450 SHA fc963bd8639b8ba90126392486e74e68d1a38ef05e602584cb10044f5b40423c ===
+import StarGenericGrid0411
+import StarEvenNativeAxes0450
+import StarFullRowSurj0450
+import StarEvenCoreWitness0411
+namespace RectangularH3.StarBlocks0338
+open Matrix Packed5 SparseTangentPacked2033
+noncomputable section
+
+theorem even_core_seed : Function.Surjective ((phys evenP).submatrix (row (.inl ())) (col (.inl ()))).mulVec := by
+  unfold evenP
+  rw [one_core_read]
+  have hx : (fun t : Fin 18 => fun i : Fin 5 => evenX (finSumFinEquiv (.inl t : Fin 18 ⊕ Fin 5)) i) =
+      (fun t : Fin 18 => fun i : Fin 5 => (fx EvenCore.X t i : ℂ)) := by
+    funext t i
+    exact congrArg (fun q : ℕ => (q : ℂ)) (even_core_nat_read.1 t i)
+  have hy : (fun t : Fin 18 => fun i : Fin 8 => evenY (finSumFinEquiv (.inl t : Fin 18 ⊕ Fin 5)) (sumCoord 8 (.inl i))) =
+      (fun t : Fin 18 => fun i : Fin 8 => (fx EvenCore.Y t i : ℂ)) := by
+    funext t i
+    exact congrArg (fun q : ℕ => (q : ℂ)) (even_core_nat_read.2.1 t i)
+  have hz : (fun t : Fin 18 => fun i : Fin 9 => evenZ (finSumFinEquiv (.inl t : Fin 18 ⊕ Fin 5)) (sumCoord 9 (.inl i))) =
+      (fun t : Fin 18 => fun i : Fin 9 => (fx EvenCore.Z t i : ℂ)) := by
+    funext t i
+    exact congrArg (fun q : ℕ => (q : ℂ)) (even_core_nat_read.2.2 t i)
+  rw [hx,hy,hz]
+  let M := tangentMatrix (fun t : Fin 18 => fun i : Fin 5 => (fx EvenCore.X t i : ℂ))
+    (fun t : Fin 18 => fun i : Fin 8 => (fx EvenCore.Y t i : ℂ))
+    (fun t : Fin 18 => fun i : Fin 9 => (fx EvenCore.Z t i : ℂ))
+  change Function.Surjective M.mulVec
+  exact full_row_surj M EvenCore.row (rowId 5 8 9).symm EvenCore.complex_witness
+
+#print axioms even_core_seed
+end
+end RectangularH3.StarBlocks0338
+
+
+=== StarEvenExit0411 SHA 6cc87593b46736cf5e8b866751bd5d7f4f500a0a3987f028167ebbdd9bd14534 ===
+import StarEvenCoreSeed0450
+import StarEvenLocalSeed0450
+import StarCrossRead0411
+import FiveBottomRank0338
+namespace RectangularH3.StarBlocks0338
+open Matrix Packed5 SparseTangentPacked2033
+noncomputable section
+
+theorem even_star_grid {n : ℕ} : GridSpan 5 (8+n*2) (9+n*2) (18+n*5) :=
+  grid_of_star_seeds evenP even_core_seed even_local_seed (crossFrom 8 9 18) (actual_cross_seed 8 9 18)
+
+theorem even_five_bottom_grid {m : ℕ} (hm : 5≤m) : GridSpan 5 (2*m) (2*m+1) (expected 5 (2*m) (2*m+1)) := by
+  rw [expected_five_bottom_even0338 hm]
+  have h := even_star_grid (n:=m-4)
+  convert h using 1 <;> omega
+
+#print axioms even_star_grid
+#print axioms even_five_bottom_grid
+end
+end RectangularH3.StarBlocks0338
+
+
+=== FiveBottomEvenValid0411 SHA facb7b19c3b2fd9fceab52f545ca40dabaa7fbc6ab86bb8e34abe7f105b8f106 ===
+import StarEvenExit0411
+import ThirdOfficialAfterRestored387Ends
+
+namespace RectangularH3.Backwards107
+
+def fiveBottomEvenHit0411 (a b c : ℕ) : Prop :=
+  ∃ m : ℕ, 5≤m ∧ a=5 ∧ b=2*m ∧ c=2*m+1
+
+theorem valid_five_bottom_even0411 : Valid fiveBottomEvenHit0411 := by
+  rintro a b c hs ⟨m,hm,rfl,rfl,rfl⟩
+  exact StarBlocks0338.even_five_bottom_grid hm
+
+#print axioms valid_five_bottom_even0411
+end RectangularH3.Backwards107
+
+
+=== EvenFiveCutP310450 SHA c761cac9f2ad4cf816c73becf199cb4f46cb266caa63c9bf3a8030d4bb2a7996 ===
+import OddFiveCutP300411
+import FiveBottomEvenValid0411
+namespace RectangularH3.Backwards107
+def scopeAfterEvenFiveBottom0450 : Scope :=
+  afterHit scopeAfterOddFiveBottom0411 fiveBottomEvenHit0411
+
+theorem official_after_even_five_bottom_0450 :
+    H3Exact ↔ Ends scopeAfterEvenFiveBottom0450 :=
+  official_after_odd_five_bottom_0411.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_five_bottom_even0411)).trans all_iff_ends)
+#print axioms official_after_even_five_bottom_0450
+end RectangularH3.Backwards107
+
+
+=== Five78ExcludedP310450 SHA 1d74fc0165551d62487534222a31aefaf97a797b208f27c6dd99faa18020de22 ===
+import Five78Excluded11040450
+import OddFiveCutP300411
+namespace RectangularH3.Backwards107
+
+theorem no_five_7_8_p31_0450 : ¬scopeAfterOddFiveBottom0411 5 7 8 := by
+  intro hp
+  exact no_five_7_8_point1104_0450 (hp.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1)
+
+#print axioms no_five_7_8_p31_0450
+end RectangularH3.Backwards107
+
+
+=== ActiveCyclicInclusion0338 SHA 6ccaef6662ac6a06c13102fa577a8c7a7133a715fae30c95f9cccd3e937f9e1f ===
+import CyclicShiftNativeGate0338
+import EarlyActiveGate0338
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+
+/-- The arbitrary active-permutation region really contains the fixed
+cyclic route in the strict problem domain. -/
+theorem cyclic_hit_implies_active_hit0338 {a b c : ℕ} (hs : Strict a b c) :
+    cyclicShiftNativeHit0338 a b c → activePermutationHit0338 a b c := by
+  rintro ⟨M,h⟩
+  unfold activePermutationHit0338 ActivePermutationGate0338
+  refine ⟨M,thirdRotate102 a,h.total,third_rotate_legal102 hs.first,?_,
+    fun g => (h.room g).le,h.ct,h.full,?_,h.slot,h.delivery⟩
+  · intro i
+    have hf := h.full (finRotate a i)
+    rw [Equiv.symm_apply_apply] at hf
+    have hm := h.room (finRotate a i)
+    unfold activeWidth0338
+    omega
+  · intro g
+    exact h.size g ((thirdRotate102 a).symm g)
+
+#print axioms cyclic_hit_implies_active_hit0338
+end RectangularH3.Backwards107
+
+
+=== Band91LiveP320450 SHA 16bf61ec002f52f4631ffdeffc66f28151580501e8d548df5ee16ba2499f359d ===
+import EvenFiveCutP310450
+import Band91LiveP310411
+namespace RectangularH3.Backwards107
+
+theorem band91_live_p32_0450 :
+    Strict 13 13 91 ∧ scopeAfterEvenFiveBottom0450 13 13 91 ∧
+       Cap scopeAfterEvenFiveBottom0450 13 13 91 := by
+  obtain ⟨hs,hp,hc⟩:=band91_live_p31_0411
+  have hnon : ¬fiveBottomEvenHit0411 13 13 91 := by
+    rintro ⟨m,hm,ha,hb,hc⟩
+    omega
+  exact ⟨hs,⟨hp,hc,hnon⟩,fun hu hnext=>hc hu hnext.1⟩
+
+#print axioms band91_live_p32_0450
+end RectangularH3.Backwards107
+
+
+=== P32GlobalRankTop0450 SHA 41d3587ac1ee90af459277e70f89df8e596bcea64e95681c94f0d2ad0cc71482 ===
+import P31GlobalRankTop0411
+import EvenFiveCutP310450
+
+namespace RectangularH3.Backwards107
+
+def p32OrderedHits0450 : List Scope :=
+  p31OrderedHits0411 ++ [fiveBottomEvenHit0411]
+
+theorem p32_cut_list_readback0450 :
+    p32OrderedHits0450.foldl afterHit full = scopeAfterEvenFiveBottom0450 := by
+  unfold p32OrderedHits0450
+  rw [ordered_cut_fold_append0338,p31_cut_list_readback0411]
+  rfl
+
+theorem rank_step_recovery_p32_0450 :
+    RankStepRecovery0225 scopeAfterEvenFiveBottom0450 :=
+  rank_step_recovery_after_hit0225 rank_step_recovery_p31_0411 valid_five_bottom_even0411
+
+theorem p32_rank_top_scope_exact0450 {a b c r : ℕ}
+    (hs : Strict a b c) (hr : 0<r) (hE : r<a*b) (hc : expected a b c=r)
+    (htop : c=smallRankHigh0225 a b r) :
+    (scopeAfterEvenFiveBottom0450 a b c ∧ Cap scopeAfterEvenFiveBottom0450 a b c) ↔
+      ∀ hit ∈ p32OrderedHits0450, ¬hit a b c := by
+  rw [←p32_cut_list_readback0450]
+  exact ordered_rank_top_scope_exact0338 hs hr hE hc htop p32OrderedHits0450
+
+def P32AllRankTopInputs0450 : Prop :=
+  OrderedRankTopInputs0338 p32OrderedHits0450
+
+theorem official_p32_iff_all_rank_tops0450 :
+    H3Exact ↔ P32AllRankTopInputs0450 :=
+  official_p31_iff_all_rank_tops0411.trans
+    (ordered_rank_top_append_iff0338 p31OrderedHits0411 valid_five_bottom_even0411)
+
+theorem p32_hit_count0450 : p32OrderedHits0450.length=95 := by rfl
+
+#print axioms p32_cut_list_readback0450
+#print axioms rank_step_recovery_p32_0450
+#print axioms p32_rank_top_scope_exact0450
+#print axioms official_p32_iff_all_rank_tops0450
+theorem official_p32_iff_rank_top_leaves0450 :
+    H3Exact ↔ OrderedRankTopLeafInputs0411 p32OrderedHits0450 :=
+  official_p32_iff_all_rank_tops0450.trans (ordered_rank_tops_iff_rank_top_leaves0411 _)
+#print axioms official_p32_iff_rank_top_leaves0450
+#print axioms p32_hit_count0450
+end RectangularH3.Backwards107
+
+
+=== OddFiveAllRankTop0450 SHA f601785170e5920fad4146ca3f7e20b711050a114dbecd37dbe6cc77f88edb70 ===
+import Five78ExcludedP310450
+import P31SmallDeficitResidual0450
+namespace RectangularH3.Backwards107
+
+theorem no_five_odd_bottom_rank_top_p31_0450 {b c : ℕ}
+    (hs : Strict 5 b c) (hb : b%2=1) (hc : c=b+1)
+    (htop : c=smallRankHigh0225 5 b (expected 5 b c)) :
+    ¬scopeAfterOddFiveBottom0411 5 b c := by
+  intro hp
+  by_cases hbig : 10≤b
+  · let m:=b/2
+    have hm : 5≤m := by dsimp [m]; omega
+    exact hp.2.2 ⟨m,hm,rfl,by dsimp [m];omega,by dsimp [m];omega⟩
+  · have hcases : b=5 ∨ b=7 ∨ b=9 := by have:=hs.ordered₁;omega
+    rcases hcases with rfl|rfl|rfl <;> subst c
+    · have hr := strict_rank_range0143 hs
+      have hcap := rank_top_cap_any0225 hs hr.1 hr.2 rfl htop scopeAfterOddFiveBottom0411
+      have hn := (p31_rank_top_scope_exact0411 hs hr.1 hr.2 rfl htop).mp ⟨hp,hcap⟩
+      have hmem : firstAxis556Hit2113 ∈ p31OrderedHits0411 := by
+        unfold p31OrderedHits0411 p30OrderedHits0411 p29OrderedHits0338 p28OrderedHits0338 p27OrderedHits0338
+        simp only [List.mem_append,List.mem_singleton]
+        left;left;left;left;left
+        unfold p26OrderedHits0258
+        repeat first | exact List.mem_cons_self | apply List.mem_cons_of_mem
+      exact hn _ hmem rfl
+    · exact no_five_7_8_p31_0450 hp
+    · have hh := p31_small_deficit_unsaturated0450 hs htop hp (by decide +kernel)
+      have he : deficit 5 9 (9+1)=2*L 5 9 := by decide +kernel
+      obtain ⟨s,hs,hL,h|h⟩ := hh <;> omega
+
+#print axioms no_five_odd_bottom_rank_top_p31_0450
+end RectangularH3.Backwards107
+
+
+=== P32NonemptyCut0450 SHA 11c2552037262ca25053d11408de4c5b79af40976d6dbba28846194dfb1d90bd ===
+import Five1011P31Live0450
+import EvenFiveCutP310450
+
+namespace RectangularH3.Backwards107
+theorem p32_even_five_new_rank_top_example0450 :
+    Strict 5 10 11 ∧ expected 5 10 11=23 ∧ 11=smallRankHigh0225 5 10 23 ∧
+      scopeAfterOddFiveBottom0411 5 10 11 ∧ Cap scopeAfterOddFiveBottom0411 5 10 11 ∧
+      fiveBottomEvenHit0411 5 10 11 ∧ ¬scopeAfterEvenFiveBottom0450 5 10 11 := by
+  obtain ⟨hs,hr,ht,hp,hcap⟩ := five_10_11_p31_live0450
+  have hg : fiveBottomEvenHit0411 5 10 11 := ⟨5,by decide,by decide,by decide,by decide⟩
+  exact ⟨hs,hr,ht,hp,hcap,hg,fun hc=>hc.2.2 hg⟩
+#print axioms p32_even_five_new_rank_top_example0450
+end RectangularH3.Backwards107
+
+
+=== P32FiniteRankBoxConsumer0450 SHA 2cd1952abd17739ceeb014c79ea8254ef9b5ec70f08b555fe137a2bae45170ac ===
+import P32GlobalRankTop0450
+import FiniteRankBoxConsumer0450
+namespace RectangularH3.Backwards107
+theorem official_p32_iff_bounded_rank_inputs0450 :
+    H3Exact ↔
+      RemainingUnboundedLeafInputs0450 (orderedRankTopGuard0411 p32OrderedHits0450) ∧
+      FiniteRankBoxInputs0450 p32OrderedHits0450 :=
+  official_p32_iff_rank_top_leaves0450.trans
+    ((reduced_leaf_boxes_iff0450 _).trans
+      (and_congr_right fun _ => finite_rank_box_inputs_iff0450 _))
+#print axioms official_p32_iff_bounded_rank_inputs0450
+end RectangularH3.Backwards107
+
+
+=== FiveBottomClosed0450 SHA 3f5da85e9edb2f19816069af83d7a2c5954be1a08f8b7378df28c2e17bc5d3fe ===
+import P32GlobalRankTop0450
+import SmallDeficitFiveWindow0258
+import SmallDeficitFirstFour0258
+import SmallDeficitLowerClamp0258
+
+namespace RectangularH3.Backwards107
+
+theorem no_five_bottom_p32_0450 {b c : ℕ}
+    (hb : 10≤b) (hc : c=b+1) : ¬scopeAfterEvenFiveBottom0450 5 b c := by
+  intro h
+  let m := b/2
+  have hm : 5≤m := by dsimp [m]; omega
+  have hpar : b%2=0 ∨ b%2=1 := by omega
+  rcases hpar with he|ho
+  · have hbe : b=2*m := by dsimp [m]; omega
+    exact h.2.2 ⟨m,hm,rfl,hbe,by omega⟩
+  · have hbo : b=2*m+1 := by dsimp [m]; omega
+    exact h.1.2.2 ⟨m,hm,rfl,hbo,by omega⟩
+
+/-- Hence the lower-clamped small-deficit plateau cannot survive at either
+    first axis for b≥10. a=4 uses the already accepted original Spare cut. -/
+theorem no_lower_clamp_small_deficit_p32_0450 {a b c : ℕ}
+    (hs : Strict a b c) (hSmall : deficit a b c≤3*b)
+    (hTop : c=smallRankHigh0225 a b (expected a b c))
+    (hLo : smallRankLow0225 a b (expected a b c)=b+1)
+    (hb : 10≤b) : ¬scopeAfterEvenFiveBottom0450 a b c := by
+  have ha := small_deficit_lower_clamped_first_axes0258 hs hSmall hLo
+  have ha45 : a=4 ∨ a=5 := by have := hs.first; omega
+  rcases ha45 with rfl|rfl
+  · intro hp
+    have hh := small_deficit_four_lower_spare_hit0258 hs hLo
+    have hr := strict_rank_range0143 hs
+    have hc := rank_top_cap_any0225 hs hr.1 hr.2 rfl hTop scopeAfterEvenFiveBottom0450
+    have hn := (p32_rank_top_scope_exact0450 hs hr.1 hr.2 rfl hTop).mp ⟨hp,hc⟩
+    have hm : allPencilSpareHit0243 ∈ p32OrderedHits0450 := by
+      unfold p32OrderedHits0450 p31OrderedHits0411 p30OrderedHits0411 p29OrderedHits0338 p28OrderedHits0338 p27OrderedHits0338
+      simp only [List.mem_append,List.mem_singleton]
+      left; left; left; left; left; left
+      unfold p26OrderedHits0258
+      repeat first | exact List.mem_cons_self | apply List.mem_cons_of_mem
+    exact hn _ hm hh
+  · exact no_five_bottom_p32_0450 hb (five_lower_clamp_singleton0258 hs hLo)
+
+#print axioms no_five_bottom_p32_0450
+#print axioms no_lower_clamp_small_deficit_p32_0450
+end RectangularH3.Backwards107
+
+
+=== P28TopSpareResidue0338 SHA 484a0bc13a2f0dc919ce0b54ac4327e513b740884771a15f5099649249add2f1 ===
+import P28GlobalRankTop0338
+import SmallDeficitSpareAxes0338
+
+namespace RectangularH3.Backwards107
+
+/-- The actual latest rank-top residual cannot satisfy either of the
+accepted genuine Spare tests. This is an exclusion from existing cuts. -/
+theorem p28_top_spare_residue_strict0338 {a b c : ℕ} (hs : Strict a b c)
+    (htop : c=smallRankHigh0225 a b (expected a b c))
+    (hp : scopeAfterCyclicShift0338 a b c) (hUnsat : deficit a b c≠L a b) :
+    (expected a b c*L a b)%deficit a b c < (expected a b c%a)*L b c ∧
+    (expected a b c*L a b)%deficit a b c < (expected a b c%b)*L a c ∧
+      0<deficit a b c%a ∧ 0<deficit a b c%b := by
+  have hr := strict_rank_range0143 hs
+  have hc := rank_top_cap_any0225 hs hr.1 hr.2 rfl htop scopeAfterCyclicShift0338
+  have hn := (p28_rank_top_scope_exact0338 hs hr.1 hr.2 rfl htop).mp ⟨hp,hc⟩
+  have hmem : allPencilSpareHit0243 ∈ p28OrderedHits0338 := by
+    unfold p28OrderedHits0338 p27OrderedHits0338
+    simp only [List.mem_append,List.mem_singleton]
+    left
+    left
+    unfold p26OrderedHits0258
+    repeat first | exact List.mem_cons_self | apply List.mem_cons_of_mem
+  have hno := hn _ hmem
+  refine ⟨?_,?_,?_,?_⟩
+  · by_contra! he
+    exact hno (Or.inr ((spare_top_axes_iff0338 hs htop hUnsat).mpr (.inl he)))
+  · by_contra! he
+    exact hno (Or.inr ((spare_top_axes_iff0338 hs htop hUnsat).mpr (.inr he)))
+  · by_contra! he
+    exact hno (spare_hit_deficit_divisor0338 hs (.inl (by omega)))
+  · by_contra! he
+    exact hno (spare_hit_deficit_divisor0338 hs (.inr (by omega)))
+
+#print axioms p28_top_spare_residue_strict0338
+end RectangularH3.Backwards107
+
+
+=== X2MarkedPhysicalRecord0450 SHA 997817ba6b9b8a96e082470965b43890aa61e96f51ef1b46117651465edd5a02 ===
+import X2MarkedActualShort0338
+namespace RectangularH3.X2
+open LinearMap Module Submodule TensorProduct
+open scoped BigOperators
+
+variable {k B Qi Ti C Qj Tj I J H : Type*}
+  [Field k] [Fintype B] [Fintype Qi] [Fintype Ti]
+  [Fintype C] [Fintype Qj] [Fintype Tj]
+  [DecidableEq B] [DecidableEq Qi] [DecidableEq Ti]
+  [DecidableEq C] [DecidableEq Qj] [DecidableEq Tj]
+  [Fintype I] [Fintype J] [DecidableEq J]
+  [AddCommGroup H] [Module k H]
+local notation "Fi" => B⊕(Qi⊕Ti)
+local notation "Fj" => C⊕(Qj⊕Tj)
+
+/-- Only the actual physical fields consumed by the native slot readback.
+No independent abstract admission or dominance assumption is hidden here.
+All vectors, owner intersections and (78) are tied to Jp,Jj and the fixed P. -/
+structure MarkedShortPhysical0450
+    (d r dj rj m dNext dOut : ℕ)
+    (Ui Ug : Submodule k H) (P : H→ₗ[k](I→k))
+    (sl : Fi→k) (sj : Fj→k) (sI sJ : k) (starJ : Tj) where
+  Jp : (Fi→k)→ₗ[k]H
+  Jj : (Fj→k)→ₗ[k]H
+  Di : LiteralDonor0134 k B (Qi⊕Ti) I J
+  z' : Fj→J→k
+  w : (Fin (d-r)⊕Fin r)→B→k
+  v : (Fin (dj-rj)⊕Fin rj)→C→k
+  Next : Submodule k H
+  Out : Submodule k H
+  N : Submodule k (Fi→k)
+  hJpRange : Jp.range=Ui
+  hNextDim : finrank k Next=dNext
+  hOutDim : finrank k Out=dOut
+  hUiNext : Ui⊔Next=⊤
+  hOutUi : Out⊔Ui=⊤
+  hOutUg : Out⊔Ug=⊤
+  hWi : finrank k (span k (Set.range (nativeBasicLift0203 (K:=k) (B:=B) (E:=Qi⊕Ti) ∘ w)))=d
+  hN : finrank k N=m
+  hSN : (span k (Set.range (nativeBasicLift0203 (K:=k) (B:=B) (E:=Qi⊕Ti) ∘
+        (fun l : Fin (d-r)=>w (.inl l))))).map
+          (coordinateDiagonal (slopeDiagonal0113 sl sI))≤N
+  hNW : Disjoint N (span k (Set.range (nativeBasicLift0203 (K:=k) (B:=B) (E:=Qi⊕Ti) ∘ w)))
+  hNextKer : (Next.mkQ.comp Jp).ker=span k (Set.range (nativeBasicLift0203 (K:=k) (B:=B) (E:=Qi⊕Ti) ∘ w))
+  hOutKer : (Out.mkQ.comp Jp).ker=N
+  hYi : Di.y=(P.comp Jp)∘literalCoordinate0330
+  hSi : Di.slope=sl
+  hVi : Di.speed=sl
+  hV : LinearIndependent k v
+  hJjI : Function.Injective Jj
+  hYj : Function.Surjective (P.comp Jj)
+  hJjUi : Jj.range⊔Ui=⊤
+  hJjUg : Jj.range⊔Ug=⊤
+  hJNext : (Ui.mkQ.comp Jj).ker=span k (Set.range (nativeBasicLift0203 (K:=k) (B:=C) (E:=Qj⊕Tj) ∘ v))
+  hJOut : (P.ker.mkQ.comp Jj).ker=(P.comp Jj).ker
+  hJW : Disjoint (P.comp Jj).ker (span k (Set.range (nativeBasicLift0203 (K:=k) (B:=C) (E:=Qj⊕Tj) ∘ v)))
+  hJS : span k (Set.range ((ownerWave0453 (Q:=Qj) (S:=Tj) (fun l=>sj (.inl l))
+      (sj (.inr (.inr starJ))) ∘ v) ∘ (Sum.inl : Fin (dj-rj)→Fin (dj-rj)⊕Fin rj)))≤(P.comp Jj).ker
+  hBasic : finrank k ((nativeBasicLift0203 (K:=k) (B:=C) (E:=Qj⊕Tj)).range.map (P.comp Jj)) =
+    min (finrank k (I→k)) (Fintype.card C-(dj-rj))
+  hH0 : let Dj : LiteralDonor0134 k C (Qj⊕Tj) I J := ⟨sj,sj,(P.comp Jj)∘ownerCoordinate0453,z'⟩
+    finrank k (span k (Set.range (literalCoreColumn0134 Di Dj w (fun l : Fin (d-r)=>w (.inl l))
+      sJ v (fun l : Fin rj=>v (.inr l))))) =
+      Fintype.card (PrimaryMark0134 B Ti (Fin (d-r)⊕Fin r) (Fin (d-r)))+
+      Fintype.card (SecondaryMark0134 Qj Tj (Fin (dj-rj)⊕Fin rj) (Fin rj))
+
+end RectangularH3.X2
+
+
+=== X2MarkedPhysicalComplete0450 SHA 4d8870db901244befd21668d4fb826eeb37daea248b937c43df4d4bc874035e6 ===
+import X2MarkedPhysicalRecord0450
+import X2MarkedShortTops0411
+namespace RectangularH3.X2
+open LinearMap Module Submodule TensorProduct
+open scoped BigOperators
+variable {k B Qi Ti C Qj Tj I J H : Type*}
+  [Field k] [Infinite k] [Fintype B] [Fintype Qi] [Fintype Ti]
+  [DecidableEq B] [DecidableEq Qi] [DecidableEq Ti]
+  [Fintype C] [Fintype Qj] [Fintype Tj] [Subsingleton Tj]
+  [DecidableEq C] [DecidableEq Qj] [DecidableEq Tj]
+  [Fintype I] [Fintype J] [DecidableEq J]
+  [AddCommGroup H] [Module k H] [FiniteDimensional k H]
+local notation "Fi" => B ⊕ (Qi ⊕ Ti)
+local notation "Fj" => C ⊕ (Qj ⊕ Tj)
+local notation "Ej" => (Fj → k)
+
+omit [DecidableEq B] [DecidableEq Qi] [DecidableEq Ti] [Subsingleton Tj] [DecidableEq C] [DecidableEq Qj] [DecidableEq Tj] [Fintype I] [Fintype J] [DecidableEq J] in
+theorem x2_complete_marked_short_physical0450
+    (d r dj rj m dNext dOut : ℕ) (hrj : rj≤dj)
+    (Ui Ug : Submodule k H) (P : H→ₗ[k](I→k))
+    (sl : Fi→k) (sj : Fj→k) (sI sJ : k) (starj : Tj)
+    (hsj : Function.Injective sj)
+    (hPU : P.ker=Ug) (hGap : finrank k Ui≤finrank k Ug+1)
+    (hNextDim : dNext=d+(finrank k H-finrank k Ui))
+    (hOutDim : dOut=m+(finrank k H-finrank k Ui))
+    (hDimj : finrank k Ej-dj=finrank k (H⧸Ui))
+    (Jp : (Fi→k)→ₗ[k]H) (Jj : Ej→ₗ[k]H)
+    (Di : LiteralDonor0134 k B (Qi⊕Ti) I J) (z' : Fj→J→k)
+    (w : (Fin (d-r)⊕Fin r)→B→k) (v : (Fin (dj-rj)⊕Fin rj)→C→k)
+    (Next : Submodule k H) (N : Submodule k (Fi→k)) :
+    let Wi := span k (Set.range (nativeBasicLift0203 (K:=k) (B:=B) (E:=Qi⊕Ti) ∘ w))
+    let WPi := span k (Set.range (nativeBasicLift0203 (K:=k) (B:=B) (E:=Qi⊕Ti) ∘
+      (fun l : Fin (d-r)=>w (.inl l))))
+    let liftj := nativeBasicLift0203 (K:=k) (B:=C) (E:=Qj⊕Tj)
+    let Wj := span k (Set.range (liftj ∘ v))
+    let Wsj := span k (Set.range (ownerWave0453 (Q:=Qj) (S:=Tj) (fun l=>sj (.inl l))
+      (sj (.inr (.inr starj))) ∘ v))
+    let Sj := span k (Set.range ((ownerWave0453 (Q:=Qj) (S:=Tj) (fun l=>sj (.inl l))
+      (sj (.inr (.inr starj))) ∘ v) ∘ (Sum.inl : Fin (dj-rj)→Fin (dj-rj)⊕Fin rj)))
+    Function.Injective Jp → Jp.range=Ui → finrank k Next=dNext →
+    finrank k Wi=d → finrank k N=m →
+    WPi.map (coordinateDiagonal (slopeDiagonal0113 sl sI))≤N → Disjoint N Wi →
+    (Next.mkQ.comp Jp).ker=Wi →
+    (finrank k Ug<finrank k Ui→∃ x∈N,P (Jp x)≠0) →
+    Di.y=(P.comp Jp)∘literalCoordinate0330 → Di.slope=sl → Di.speed=sl →
+    LinearIndependent k v → Function.Injective Jj → Function.Surjective (P.comp Jj) →
+    (Ui.mkQ.comp Jj).ker=Wj → (P.ker.mkQ.comp Jj).ker=(P.comp Jj).ker →
+    Disjoint (P.comp Jj).ker Wj → (P.comp Jj).ker⊓Wsj=Sj →
+    finrank k (liftj.range.map (P.comp Jj)) =
+      min (finrank k (I→k)) (finrank k liftj.range-finrank k Sj) →
+    (let Dj : LiteralDonor0134 k C (Qj⊕Tj) I J := ⟨sj,sj,(P.comp Jj)∘ownerCoordinate0453,z'⟩;
+      finrank k (span k (Set.range (literalCoreColumn0134 Di Dj w (fun l : Fin (d-r)=>w (.inl l))
+        sJ v (fun l : Fin rj=>v (.inr l))))) =
+        Fintype.card (PrimaryMark0134 B Ti (Fin (d-r)⊕Fin r) (Fin (d-r)))+
+        Fintype.card (SecondaryMark0134 Qj Tj (Fin (dj-rj)⊕Fin rj) (Fin rj))) →
+    Nonempty (MarkedShortPhysical0450 (J:=J) d r dj rj m dNext dOut Ui Ug P sl sj sI sJ starj) := by
+  intro Wi WPi liftj Wj Wsj Sj hJpI hJpR hnd hd hm hSN hNW hnK hnz hYi hSi hVi
+    hv hJ hY hJNext hJOut hJW hJWs hB hH₀
+  have hLift : Function.Injective liftj := fun x y h=>funext (fun b=>congrFun h (.inl b))
+  have hWj : finrank k Wj=dj := by
+    rw [finrank_span_eq_card (hv.map' liftj (LinearMap.ker_eq_bot.mpr hLift))]
+    simp only [Fintype.card_sum,Fintype.card_fin,Nat.sub_add_cancel hrj]
+  obtain ⟨hi,hji,hjg,Out,hOD,hOutK,hOutUi,hOutUg⟩ :=
+    x2_marked_short_tops0411 Ui Ug Next P Jp Jj _ N Wj d m dNext dOut dj
+      hPU hGap hJpI hJpR hnK hd hm hnd hNextDim hOutDim hnz hJ hY hJNext hWj hDimj
+  have hSDim : finrank k Sj=dj-rj := by
+    have hSepS (l : C) : sj (.inl l)≠sj (.inr (.inr starj)) :=
+      fun h=>Sum.inl_ne_inr (hsj h)
+    have hL := x2_starless_wave_independent2253 sj (sj (.inr (.inr starj)))
+      (v ∘ (Sum.inl : Fin (dj-rj)→Fin (dj-rj)⊕Fin rj)) (hv.comp _ Sum.inl_injective) hSepS
+    change finrank k (span k (Set.range (ownerWave0453 (Q:=Qj) (S:=Tj) (fun l=>sj (.inl l))
+      (sj (.inr (.inr starj))) ∘ (v ∘ Sum.inl : Fin (dj-rj)→C→k))))=_
+    rw [finrank_span_eq_card hL]
+    exact Fintype.card_fin _
+  have hLdim : finrank k liftj.range=Fintype.card C :=
+    (LinearMap.finrank_range_of_inj hLift).trans (Module.finrank_fintype_fun_eq_card k)
+  have hBexact : finrank k (liftj.range.map (P.comp Jj)) =
+      min (finrank k (I→k)) (Fintype.card C-(dj-rj)) := by
+    change finrank k (liftj.range.map (P.comp Jj)) =
+      min (finrank k (I→k)) (finrank k liftj.range-finrank k Sj) at hB
+    rwa [hLdim,hSDim] at hB
+  have hJS : Sj≤(P.comp Jj).ker := le_trans (le_of_eq hJWs.symm) inf_le_left
+  exact ⟨{
+    Jp:=Jp
+    Jj:=Jj
+    Di:=Di
+    z':=z'
+    w:=w
+    v:=v
+    Next:=Next
+    Out:=Out
+    N:=N
+    hJpRange:=hJpR
+    hNextDim:=hnd
+    hOutDim:=hOD
+    hUiNext:=hi
+    hOutUi:=hOutUi
+    hOutUg:=hOutUg
+    hWi:=hd
+    hN:=hm
+    hSN:=hSN
+    hNW:=hNW
+    hNextKer:=hnK
+    hOutKer:=hOutK
+    hYi:=hYi
+    hSi:=hSi
+    hVi:=hVi
+    hV:=hv
+    hJjI:=hJ
+    hYj:=hY
+    hJjUi:=hji
+    hJjUg:=hjg
+    hJNext:=hJNext
+    hJOut:=hJOut
+    hJW:=hJW
+    hJS:=hJS
+    hBasic:=hBexact
+    hH0:=hH₀ }⟩
+
+#print axioms x2_complete_marked_short_physical0450
+end RectangularH3.X2
+
+
+=== X2MarkedPhysicalBuild0450 SHA f7092af97cb4334c06ee03d67f1d1efadfad4fc7d1df556ca6a4f39929252bc7 ===
+import X2MarkedPhysicalComplete0450
+namespace RectangularH3.X2
+open LinearMap Module Submodule TensorProduct
+open scoped BigOperators
+variable {k B Qi Ti C Qj Tj I J H : Type*}
+  [Field k] [Infinite k] [Fintype B] [Fintype Qi] [Fintype Ti]
+  [DecidableEq B] [DecidableEq Qi] [DecidableEq Ti]
+  [Fintype C] [Fintype Qj] [Fintype Tj] [Subsingleton Tj]
+  [DecidableEq C] [DecidableEq Qj] [DecidableEq Tj]
+  [Fintype I] [Fintype J] [DecidableEq J]
+  [AddCommGroup H] [Module k H] [FiniteDimensional k H]
+local notation "Fi" => B ⊕ (Qi ⊕ Ti)
+local notation "Fj" => C ⊕ (Qj ⊕ Tj)
+local notation "Ej" => (Fj → k)
+
+theorem x2_build_marked_short_physical0450
+    (d r m dNext dOut dj rj : ℕ) (hr : r≤d) (hrj : rj≤dj)
+    (hbudget : 2*d-r≤Fintype.card B) (hgt : d<Fintype.card B)
+    (hCap : d+m≤Fintype.card Fi) (hSmall : d-r≤m)
+    (hjBudget : 2*dj-rj≤Fintype.card C) (hjgt : dj<Fintype.card C)
+    (sl : Fi→k) (sᵢ₀ sᵢ₁ : k) (hs : Function.Injective sl)
+    (h₀ : ∀ l : B,sl (.inl l)≠sᵢ₀) (ha : sᵢ₀≠sᵢ₁)
+    (routine : Qi→J→k) (basicSecondary : C→J→k)
+    (Ui Ug : Submodule k H) (P : H→ₗ[k](I→k))
+    (hPU : P.ker=Ug) (hGap : finrank k Ui≤finrank k Ug+1)
+    (hP : Function.Surjective (P.comp Ui.subtype))
+    (hUi : finrank k Ui=finrank k (Fi→k))
+    (hK : 1+d≤finrank k (I→k))
+    (hShort : Fintype.card B+Fintype.card Ti+Fintype.card (Qj⊕Tj)≤Fintype.card J)
+    (hW : d≤dNext) (hN : m≤dOut)
+    (hNextDim : dNext=d+(finrank k H-finrank k Ui))
+    (hOutDim : dOut=m+(finrank k H-finrank k Ui))
+    (hPos : finrank k Ug<finrank k Ui→d-r<m)
+    (sj : Fj→k) (sj₀ : k) (starj : Tj)
+    (hsj : Function.Injective sj) (hsep : ∀ c : C,sj (.inl c)≠sj₀)
+    (hAj : sj₀≠sj (.inr (.inr starj)))
+    (hRoomj : dj+1≤finrank k (I→k)) (hKj : finrank k (I→k)≤finrank k Ej)
+    (hSmallj : dj-rj≤finrank k Ej-finrank k (I→k))
+    (hDimj : finrank k Ej-dj=finrank k (H⧸Ui)) :
+    Nonempty (MarkedShortPhysical0450 (J:=J) d r dj rj m dNext dOut Ui Ug P sl sj sᵢ₁ sj₀ starj) := by
+  have hNext : finrank k Ui+(dNext-d)≤finrank k H := by
+    have hu := Submodule.finrank_le Ui
+    omega
+  have hOut : finrank k Ui+(dOut-m)≤finrank k H := by
+    have hu := Submodule.finrank_le Ui
+    omega
+  obtain ⟨a,b,Del,z',Di,Ψ,Next,Out,N,
+    hb,hd,hm,hSN,hNW,_,_,hnz,hnd,_,_,_,hnK,_,
+    hDel,hz,hkill,hzb,hYi,hS,hD,hRi,hLead⟩ :=
+    actual_short_primary_77_2113 (U:=Qj⊕Tj)
+      d r m dNext dOut hr hbudget hgt hCap hSmall sl sᵢ₀ sᵢ₁ hs h₀ ha
+      routine basicSecondary Ui P hP hUi hK hShort hW hN hNext hOut (finrank k Ug<finrank k Ui) hPos
+  let w := massStripeW1352 (k:=k) a b
+  let wp := fun t : Fin (d-r)=>w (.inl t)
+  obtain ⟨a',b',Jj,hb',hbp',hJ,hY,hQ,hJW,_,hJWs,hB,hH₀⟩ :=
+    x2_plain_marked_geometric_H00338 Di w wp Ui P dj rj hrj hjBudget hjgt
+      sj sj z' sj₀ starj hsj hsep hAj hP hRoomj hKj hSmallj hDimj.le
+      Del.mkQ hz hkill hLead
+  have hJOut : (P.ker.mkQ.comp Jj).ker=(P.comp Jj).ker := by
+    ext x
+    change P.ker.mkQ (Jj x)=0 ↔ P (Jj x)=0
+    exact Submodule.Quotient.mk_eq_zero P.ker
+  let Jp := Ui.subtype.comp Ψ.toLinearMap
+  have hJpI : Function.Injective Jp := Subtype.val_injective.comp Ψ.injective
+  have hJpR : Jp.range=Ui := by
+    ext x
+    constructor
+    · rintro ⟨w,rfl⟩
+      exact (Ψ w).2
+    · intro hx
+      refine ⟨Ψ.symm ⟨x,hx⟩,?_⟩
+      exact congrArg Subtype.val (Ψ.apply_symm_apply ⟨x,hx⟩)
+  let v := massStripeW1352 (k:=k) a' b'
+  have hv : LinearIndependent k v := mass_stripe_primary_independent1352 a' b' hb'
+  exact x2_complete_marked_short_physical0450 d r dj rj m dNext dOut hrj Ui Ug P sl sj sᵢ₁ sj₀ starj
+    hsj hPU hGap hNextDim hOutDim hDimj Jp Jj Di z' w v Next N
+    hJpI hJpR hnd hd hm hSN hNW hnK hnz hYi hS hD hv hJ hY hQ hJOut hJW hJWs hB hH₀
+
+#print axioms x2_build_marked_short_physical0450
+end RectangularH3.X2
+
+
+=== X2OrdinaryNoneBlockGeneric0338 SHA d170a6045700b4a1267e6d1852545305292dedbdf00ae627af5fb175ca1c0e64 ===
+import X2OrdinaryNoneSelectedWitness0338
+namespace RectangularH3.X2
+open Matrix MvPolynomial LinearMap Module Submodule RectangularH3.EarlyTransport46 RectangularH3.Contact
+variable {a b R : ℕ} {J₀ S : Type} [Fintype S] [DecidableEq S]
+variable {B Q T W WP OC EC WC : Fin a→Type}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+variable [∀u,DecidableEq (B u)] [∀u,DecidableEq (Q u)] [∀u,DecidableEq (T u)]
+variable [∀u,Fintype (W u)] [∀u,Fintype (WP u)] [∀u,Fintype (OC u)] [∀u,Fintype (EC u)]
+local notation "F" => Site0203 B Q T
+local notation "M" => balancedOwner100 a R
+local notation "Ω" => (Σ v : Fin a,Fin b × Fin (M v))
+local notation "VB" => (fun (m n : ℕ) => ((Fin b ↪ (Fin m ⊕ Fin n)) × (Fin m ⊕ Fin n)))
+
+theorem x2_ordinary_none_block_generic0338
+    (ha : 0<a) (G : Equiv.Perm (Fin a)) (g u : Fin a)
+    (hgu : u≠g) (hgn : finRotate a u≠g) (hgo : (G.trans (finRotate a)) u≠g)
+    (hn : u≠finRotate a u) (ho : u≠(G.trans (finRotate a)) u)
+    (hno : finRotate a u≠(G.trans (finRotate a)) u)
+    (hD : ∀v,2≤M v+M (finRotate a v)-b)
+    (hDout : ∀v,M v+M (finRotate a v)-b < b-M ((G.trans (finRotate a)) v))
+    (star : ∀v,Option (Q v⊕T v)) (hNone : star u=none) [IsEmpty (WP u)]
+    (e : ∀v,F v ≃ W v ⊕ (WP v⊕OC v) ⊕ EC v)
+    (hBasic : Fintype.card (W u)≤Fintype.card (B u))
+    (hA : Fintype.card (W u)=M u+M (finRotate a u)-b)
+    (hO : Fintype.card (WP u⊕OC u)=M u+M ((G.trans (finRotate a)) u)-b)
+    (hM : M u=Fintype.card (F u)) (pick : S↪B u)
+    (p : Fin b ≃ Fin (M g) ⊕ S) :
+    let next := finRotate a
+    let out := G.trans next
+    let V₁ v := VB (M v) (M (next v))
+    let V₂ v := VB (M v) (M (out v))
+    let Slots v := CotypeOwnerSlot1444 (B v) (Q v⊕T v) J₀ (W v) (WP v) (OC v) (EC v)
+      (WC v) (V₁ v) (V₂ v) (Fin (M v))
+    let Raw := Ω ⊕ (Σv,Slots v)
+    let O (v : Fin a) := x2LiteralOwnerMatrix0225 (K:=ℂ) (m:=M) (b:=b) v
+    let N v := cotypeUniversalIntersection1352 (O v) (O (next v))
+    let D v := cotypeUniversalIntersection1352 (O v) (O (out v))
+    let orig := x2CotypeMixedNativeOrigin2253 (WC:=WC) (J₀:=J₀) star e N D O
+    let Y : Matrix (Fin b) S (MvPolynomial Raw ℂ) := fun i l => orig (.y u (.inl (pick l)) i)
+    let U : Matrix (Fin b) (Fin (M g)) (MvPolynomial Raw ℂ) := (O g).map (rename Sum.inl)
+    Generic (fun t : Raw→ℂ => eval t (((Matrix.fromCols U Y).submatrix p.symm _root_.id).det)≠0) := by
+
+  classical
+  intro next out V₁ V₂ Slots Raw O N D orig Y U
+  exact x2_ordinary_mixed_block_open0258 b M next out g u hgu hgn hgo star e pick p
+    (x2_ordinary_none_selected_witness0338 ha G u hn ho hno hD hDout star hNone e hBasic hA hO hM pick)
+
+#print axioms x2_ordinary_none_block_generic0338
+end RectangularH3.X2
+
+
+=== X2OrdinaryPointedBlockGeneric0338 SHA df79611b2b303e17fdbfce046fe953b7606c12faa77f39941f8c5f64e4a89daa ===
+import X2OrdinaryPointedSelectedWitness0338
+import X2PointedSourceExplicit0338
+namespace RectangularH3.X2
+open Matrix MvPolynomial LinearMap Module Submodule RectangularH3.EarlyTransport46 RectangularH3.Contact
+variable {a b R : ℕ} {J₀ S : Type} [Fintype S] [DecidableEq S]
+variable {B Q T W WP OC EC WC : Fin a→Type}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u

@@ -1,0 +1,1147 @@
+ ===
+import Band95CompactE0258G06Part01Split00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRowGroup0To81703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.rows_0_8_1703._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.rows_0_8_1703._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.rows_0_8_1703._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.rows_0_8_1703._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.rows_0_8_1703._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.rows_0_8_1703._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.rows_0_8_1703._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.rows_0_8_1703._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.rows_0_8_1703._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.rows_0_8_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded100To102Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N100T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N100T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N100T0.target", "RectangularH3.BandCoordinate.Mixed1522.N100T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N100T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N100T0.β", "RectangularH3.BandCoordinate.Mixed1522.N100T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N100T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N100T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N100T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N100T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N100T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N100T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N100T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N100T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N100T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N100T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N100T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded100To102Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row100_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row100_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded100To102Mark6To121703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N100T6.Idx", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N100T6.qTape", "RectangularH3.BandCoordinate.Mixed1522.N100T6.target", "RectangularH3.BandCoordinate.Mixed1522.N100T6.uTape", "RectangularH3.BandCoordinate.Mixed1522.N100T6.vTape", "RectangularH3.BandCoordinate.Mixed1522.N100T6.β", "RectangularH3.BandCoordinate.Mixed1522.N100T6.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N100T6.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N100T6.quotient", "RectangularH3.BandCoordinate.Mixed1522.N100T6.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N100T6.aNat", "RectangularH3.BandCoordinate.Mixed1522.N100T6.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N100T6.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N100T6.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N100T6.aCast", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N100T6.vCast", "RectangularH3.BandCoordinate.Mixed1522.N100T6.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N100T6.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.N100T6.β
+
+
+=== StarFastPacking0450 SHA b255a3082351977be91ea34aed8134a5cb1d59b45041b5e469ad466d2084bb45 ===
+import StarProjectedPacked0338
+
+namespace RectangularH3.StarBlocks0338
+open Packed5 SparseTangentPacked2033
+
+/-- Equivalent radix conversion, reading the already shortened word.
+This implements exactly the existing packed certificate, with no change
+to the actual matrix or to the soundness hypotheses. -/
+def widenWord (step base : ℕ) : ℕ → ℕ → ℕ
+  | 0,_ => 0
+  | n+1,w => w % base +8192*widenWord step base n (w >>> step)
+
+theorem widenWord_eq_pack (step base n w : ℕ) :
+    widenWord step base n w = pack 8192 n (fun j => (w >>> (step*j)) % base) := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih =>
+    rw [widenWord,pack,ih]
+    have he : (fun j : ℕ => ((w >>> step) >>> (step*j)) % base) =
+        (fun j : ℕ => (w >>> (step*(j+1))) % base) := by
+      funext j
+      rw [←Nat.shiftRight_add,Nat.mul_add,Nat.mul_one,Nat.add_comm step]
+    rw [he]
+    simp
+
+theorem wide_input_fast (B W : Tree) (n p : ℕ)
+    (h : W.at p=widenWord 3 8 n (B.at p)) :
+    W.at p=pack 8192 n (entry B p) := by
+  rw [h,widenWord_eq_pack]
+  rfl
+
+theorem pack_diag (n u : ℕ) (hu : u<n) :
+    pack 8192 n (fun j=>if u=j then 1 else 0)=8192^u := by
+  induction n generalizing u with
+  | zero => omega
+  | succ n ih =>
+    cases u with
+    | zero =>
+      rw [pack]
+      have he : (fun j : ℕ => if (0 : ℕ)=j+1 then 1 else 0)=(fun _ => 0) := by
+        funext j
+        simp
+      rw [he,pack_const_zero]
+      simp
+    | succ u =>
+      have h : u<n := by omega
+      rw [pack]
+      have he : (fun j : ℕ => if u+1=j+1 then 1 else 0)=(fun j=>if u=j then 1 else 0) := by
+        funext j
+        simp
+      change (if u+1=0 then 1 else 0)+8192*pack 8192 n (fun j : ℕ=>if u+1=j+1 then 1 else 0)=8192^(u+1)
+      rw [he,ih u h,Nat.pow_succ]
+      simp [Nat.mul_comm]
+
+/-- Sum in index order without constructing a Finset. -/
+def sumFinNat : (r : ℕ) → (Fin r → ℕ) → ℕ
+  | 0,_ => 0
+  | r+1,f => f 0 + sumFinNat r (fun t => f t.succ)
+
+theorem sumFinNat_eq_sum (r : ℕ) (f : Fin r → ℕ) :
+    sumFinNat r f = ∑ t : Fin r, f t := by
+  induction r with
+  | zero => simp [sumFinNat]
+  | succ r ih => rw [sumFinNat,Fin.sum_univ_succ,ih]
+
+def wideFast (a b c r : ℕ) (X Y Z W : Tree)
+    (i : Fin a) (j : Fin b) (k : Fin c) : ℕ :=
+  sumFinNat r (arm X Y Z W.at i j k)
+
+theorem wideFast_eq (a b c r : ℕ) (X Y Z W : Tree)
+    (i : Fin a) (j : Fin b) (k : Fin c) :
+    wideFast a b c r X Y Z W i j k=wide a b c r X Y Z W i j k := by
+  rw [wideFast,wide,sumFinNat_eq_sum]
+
+def projCheckFast {a b c r n : ℕ} (row : Fin n → TensorIndex a b c)
+    (X Y Z W Q : Tree) (u : Fin n) : Bool :=
+  let q := row u
+  wideFast a b c r X Y Z W q.1 q.2.1 q.2.2 ==
+    8192^u.val + 5*widenWord 10 1024 n (Q.at u)
+
+theorem projCheckFast_sound {a b c r n : ℕ} (row : Fin n → TensorIndex a b c)
+    (X Y Z W Q : Tree) (u : Fin n)
+    (h : projCheckFast (r:=r) row X Y Z W Q u=true) :
+    projCheck (r:=r) row X Y Z W Q u=true := by
+  unfold projCheckFast at h
+  unfold projCheck
+  unfold rhs
+  rw [pack_add,pack_mul,pack_diag n u u.isLt,←widenWord_eq_pack]
+  dsimp only at h ⊢
+  rw [←wideFast_eq]
+  exact h
+
+#print axioms wide_input_fast
+#print axioms projCheckFast_sound
+end RectangularH3.StarBlocks0338
+
+
+=== Five1011P30Live0450 SHA 9a6872b6bc858f9b74616030d0b5d16ee939381962302be812230f5dd456a5d9 ===
+import Five1011P27Live0450
+import PairBudget0411
+import GroupedShiftCutP290411
+import SmallDeficitCanonical0225
+
+namespace RectangularH3.Backwards107
+theorem five_10_11_p30_live0450 :
+    Strict 5 10 11 ∧ expected 5 10 11=23 ∧ 11=smallRankHigh0225 5 10 23 ∧
+      scopeAfterGroupedShift0411 5 10 11 ∧ Cap scopeAfterGroupedShift0411 5 10 11 := by
+  obtain ⟨hs,hp,hcap⟩ := five_10_11_p27_live0450
+  have hh : 2*expected 5 10 11 < 5*10 := by decide +kernel
+  have hp28 : scopeAfterCyclicShift0338 5 10 11 :=
+    ⟨hp,hcap,cyclic_under_half_not_hit0411 hh⟩
+  have hc28 : Cap scopeAfterCyclicShift0338 5 10 11 := fun hu hn=>hcap hu hn.1
+  have hp29 : scopeAfterActiveShift0338 5 10 11 :=
+    ⟨hp28,hc28,active_under_half_not_hit0411 hh⟩
+  have hc29 : Cap scopeAfterActiveShift0338 5 10 11 := fun hu hn=>hc28 hu hn.1
+  exact ⟨hs,by decide +kernel,by decide +kernel,⟨hp29,hc29,grouped_under_half_not_hit0411 hh⟩,
+    fun hu hn=>hc29 hu hn.1⟩
+#print axioms five_10_11_p30_live0450
+end RectangularH3.Backwards107
+
+
+=== Five1011P31Live0450 SHA 065c12cc7b46e4e619bfecd0e6ac52d2bec926c1daad34b1c1e69b92cf9d7992 ===
+import Five1011P30Live0450
+import OddFiveCutP300411
+namespace RectangularH3.Backwards107
+theorem five_10_11_p31_live0450 :
+    Strict 5 10 11 ∧ expected 5 10 11=23 ∧ 11=smallRankHigh0225 5 10 23 ∧
+      scopeAfterOddFiveBottom0411 5 10 11 ∧ Cap scopeAfterOddFiveBottom0411 5 10 11 := by
+  obtain ⟨hs,hr,ht,hp,hcap⟩ := five_10_11_p30_live0450
+  have hn : ¬fiveBottomOddHit0411 5 10 11 := by
+    rintro ⟨m,_,_,hb,_⟩
+    omega
+  exact ⟨hs,hr,ht,⟨hp,hcap,hn⟩,fun hu hi=>hcap hu hi.1⟩
+#print axioms five_10_11_p31_live0450
+end RectangularH3.Backwards107
+
+
+=== Band95CompactE0258G06 SHA 9c9938f174a5fdcb8b20b8c4b3a193da0985b79ec2a46249a24de43226387367 ===
+import Band95CompactE0258G06Part01
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded100To102Mark6To121703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row100_marks6to12_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row100_marks6to12_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRows100To1021703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.all_rows._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.all_rows._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.liftRow", "_private.BandRows100To1021703.0.RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.sameLeft._proof_1_1", "_private.BandRows100To1021703.0.RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.sameLeftFirst._proof_1_1", "_private.BandRows100To1021703.0.RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.sameLeft", "_private.BandRows100To1021703.0.RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.Rows100v1703.liftRow
+
+
+=== ExactLargeDeficit0450 SHA dee82dd8680ccb6f107aea34558fea2c573e8b43c6eea938761204da905cbfcd ===
+import SmallDeficitExactE0258
+import SmallDeficitCanonical0225
+
+namespace RectangularH3.Backwards107
+
+/-- Exact c-budget, not a cutoff chosen by enumeration. In the other eleven
+    leaves c must satisfy this bound whenever E exceeds 3b. -/
+theorem large_deficit_c_budget_iff0450 {a b c : ℕ} (hs : Strict a b c) :
+    3*b < deficit a b c ↔ c ≤ a*b*L a b/(3*b+1)-L a b := by
+  have hc : 0<c := by have := hs.ordered₂; omega
+  have hD : 0<L a b+c := by omega
+  have hb : 0<3*b+1 := by omega
+  rw [deficit_eq_floor0258 hs]
+  constructor
+  · intro h
+    have h₁ : (3*b+1)*(L a b+c)≤a*b*L a b :=
+      (Nat.le_div_iff_mul_le hD).mp (by omega)
+    have h₂ : L a b+c≤a*b*L a b/(3*b+1) :=
+      (Nat.le_div_iff_mul_le hb).mpr (by rwa [Nat.mul_comm])
+    omega
+  · intro h
+    have h₁ : L a b+c≤a*b*L a b/(3*b+1) := by omega
+    have h₂ := (Nat.le_div_iff_mul_le hb).mp h₁
+    have h₃ : 3*b+1≤a*b*L a b/(L a b+c) :=
+      (Nat.le_div_iff_mul_le hD).mpr (by rwa [Nat.mul_comm])
+    omega
+
+theorem large_deficit_rank_budget_iff0450 {a b c : ℕ} (hs : Strict a b c) :
+    3*b < deficit a b c ↔ expected a b c < (a-3)*b := by
+  have hA : a*b=(a-3)*b+3*b := by
+    rw [←Nat.add_mul]
+    congr 1
+    have := hs.first
+    omega
+  have hR := (strict_rank_range0143 hs).2
+  unfold deficit
+  omega
+
+#print axioms large_deficit_c_budget_iff0450
+#print axioms large_deficit_rank_budget_iff0450
+end RectangularH3.Backwards107
+
+
+=== StarEvenLocalData0411 SHA 729ab7ec2a4e8d3e0921fb1ef6018f3e4c884be28a8a1ac984a7cb37d9601b2a ===
+import StarProjectedSparse0338
+namespace RectangularH3.StarBlocks0338.EvenLocal
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+def X : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 2258)
+ (.leaf 6362))
+ (.leaf 8728))
+ (.fork (.fork (.leaf 17692)
+ (.leaf 18136))
+ (.leaf 8274)))
+ (.fork (.fork (.fork (.leaf 6228)
+ (.leaf 17618))
+ (.leaf 17496))
+ (.fork (.fork (.leaf 4368)
+ (.leaf 14402))
+ (.leaf 12451))))
+ (.fork (.fork (.fork (.fork (.leaf 4896)
+ (.leaf 16994))
+ (.leaf 18178))
+ (.fork (.fork (.leaf 4305)
+ (.leaf 784))
+ (.leaf 13011)))
+ (.fork (.fork (.fork (.leaf 154)
+ (.leaf 17411))
+ (.leaf 16921))
+ (.fork (.leaf 5218)
+ (.leaf 674)))))
+
+def Y : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 8758052)
+ (.leaf 74468))
+ (.leaf 864347))
+ (.fork (.fork (.leaf 2901284)
+ (.leaf 75841633))
+ (.leaf 4760786)))
+ (.fork (.fork (.fork (.leaf 149795)
+ (.leaf 441452699))
+ (.leaf 2363672))
+ (.fork (.fork (.leaf 7083584)
+ (.leaf 562937956))
+ (.leaf 8753233))))
+ (.fork (.fork (.fork (.fork (.leaf 4605131)
+ (.leaf 9218057))
+ (.leaf 8700108))
+ (.fork (.fork (.leaf 6342755)
+ (.leaf 419768035))
+ (.leaf 336467)))
+ (.fork (.fork (.fork (.leaf 4334748)
+ (.leaf 544082201))
+ (.leaf 110817))
+ (.fork (.leaf 6886929)
+ (.leaf 7188708)))))
+
+def Z : Tree := (.fork (.fork (.fork (.fork (.fork (.leaf 627291)
+ (.leaf 71405858))
+ (.leaf 4796960))
+ (.fork (.fork (.leaf 6952064)
+ (.leaf 4623270099))
+ (.leaf 360484)))
+ (.fork (.fork (.fork (.leaf 19994124)
+ (.leaf 4838736977))
+ (.leaf 39945216))
+ (.fork (.fork (.leaf 23892675)
+ (.leaf 327436500))
+ (.leaf 57148611))))
+ (.fork (.fork (.fork (.fork (.leaf 55681762)
+ (.leaf 70105217))
+ (.leaf 74200260))
+ (.fork (.fork (.leaf 23704080)
+ (.leaf 1108100760))
+ (.leaf 67941064)))
+ (.fork (.fork (.fork (.leaf 69843033)
+ (.leaf 3293577496))
+ (.leaf 56989796))
+ (.fork (.leaf 71410788)
+ (.leaf 18878473)))))
+
+def R : Tree := (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1230345151505236428133088231289970131111823257693827425674057137646009796970542796540049606924811823446627950107151435191589191307501263558861338527548840325789105022617112))
+ (.leaf 0))
+ (.fork (.leaf 1595607434236238290417477395191395291149003917765378647931781584489453007970715412568798614108376798340492885948049249084136298886807679297388464878261672845839312164571396)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 491698901550498102737795475364989244910872646096198198829427418101622943174238779857882559639676618512498967130172453951194720291161416336528556208853829539420412110223563))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2132588348772251856138731155689963302905041190513561908216656930050123528168512631802678969890334347511463062333993740089239956407983453793470994126277405814657256054400722))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 1043567965167736363064379147613948451860106000802171606393771509334149533657588546964814436447775709031988309378695597212433905242913663267928773054730665469625085166878720))
+ (.fork (.leaf 0)
+ (.leaf 2055044945216384938938343785136459052653638992576160514521479649396144234024960894880751088570154336344779210764038123899905504521668572693757942397847547146775835641381064)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1587443453367728206685662622950307728742902503295513260860529717372674217076174691758600201289681514781337888239731283815994341307754818982884359250810567809072747728869633))
+ (.leaf 0))
+ (.fork (.leaf 975621899448454030373891266036884737282249559091434768211574867617802541178309274695270263508662387758161775415619915614069728047864657013419590106853925471861811449954304)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1027006174670381374094234938075180387167989799889866662205258745519034323342212261005724124926288434348057628843068107600436014257610378277032167509592768924946051650027520))
+ (.leaf 2206295686188367786989642824575431265279702651348146087970261283178598976365723172560262516834117303533340574800210143128822695586066872002212911641606756217488117998889089))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 577831145554384773733878016060078021211289721105283089957902237567813503564095470459771632078663995814019401290968658938455588607290025031277476715178221001612136550799114))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2173937815083178921418838742939634951094368049821256634752926593546225623507905075510530501542955460174385199700991807433542380062798228455920483813421099720118988046087328))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1525625247535705109518987283230262832821439083166007842471108611197548739361859490706498796757633153827662469766976719671484405860275909736359098147547287952779020662210560))))
+ (.fork (.fork (.fork (.fork (.leaf 1480620671581677389557737202094072562402081599082115757444950060718515613657026353288029740287911263454646905850534929968006789269473658819820566940434428755551446556999680)
+ (.leaf 2138097624986371236630738951682703861557242654081531829261618274974878630924475331743737868157635130040267015212732273703470282689606683004400403671650815883959329531954753))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 1723320936666969117696978225834827091883985425910917477902764108304441605017924773380702691843924485909965437017870952112344275345437161741996483047830145896758703557493963)
+ (.leaf 1571918321032611048877875016207475468559762266003383990537121157809266347670030140669974314161792337385083473931722163497226730941193052479542374222736910270373841995313156)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 2084574871311836273263729230939125941057673637264026641541775929330700477984256870818693223543009935023203778633565596258353324041493650838509278556953668842086283757078660)
+ (.leaf 2130424378490927264450613042771158048947084343308648131378044583879901403484659222162616693597737088772695971785915119572422917386040338081206241795574364577636150653335705))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1002750315542039972603244751407254259180080053657082978872283985830132284324185703743249012817374007625297361539425347238417917643125202875913189961890454780961065120451))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2060954885554943328316723207094559538373648131459158246668517697684313552996641208371314783339674355123755858383287424498265657203312372787530970388853334125890973047211008))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1027749042736664690052595061449342888881602433003245251226075325585632173979726993159439095163588007888436324566416229009512770841857756710296785128777407945096802584827019)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 976896565618455434705407298364571207809416347684206513080586194985392000581466754288751565950036235874687755162130279559364629025367674810412612653836876495654425416695808)
+ (.leaf 695375049937370856531485184039086447086382050951426136049360112660102968010067282248493340047755559638234120916424157357321385015610199006419693797122371348014918217635356)))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 984584391781839451599075384927252444796996391572352073639516218149760253647203146800361018836898456529065118585248397174802582491775013026435711524282454206766496115336393))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1724953531288786184831864222108673081775274548492634131117343608487149009689872917302618910149460041834277353809245238840405861732466236006967108529784620966072287979209760)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1038348994782522794178996240562647521310908862446317680727690802502879911036007653079821727328974507304956154933864853222304567085303030683985332406207229420639460515983458))
+ (.leaf 0))
+ (.fork (.leaf 271729276295557256042306520602953907057136129145251564440694800567931805862311671203382413641801383226206987972169620255787834674558537508750233049973410334553472298385408)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1481575587686442919066254635062033636130735362009424168252784077028491471172235072600010849516205919287118830715623479491171100748931915467411383256176108962323914863789720))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 981709870087118917320844440868120608040369048305283954947383958553468305653995301318886713264931930152410387820613304766361659196926699705872110048786010119232805883445338)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1103902469836044365839275905721050736127016357868854888574185456716445778893601827153344162959179247529755952652203251384521840885252990425512189761882534819954497870665803))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1716685664345414545920450699894349350885894583082974078918017269495068233326728307140460959507950713790982350377548304603853998801877778487256877479082572833555740790620160)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 92719245611274532903138829367946559320184794791801609092202299559811686878861460664189285774895486100790116587723267318916176764278560001609267034489035375378882794397963))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1095529196266255719324797460905938092441546842758836164506537823101476081791262802143666535177043333807790291387457253479458471678633613396981583213546920037515617302038620))
+ (.leaf 0))
+ (.fork (.leaf 1958259765276749844590680470808172272882396066246851875430193388928826490349118588656152502235232892145512811662609646152391813799430680549482957589050168506918902211839004)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 698467871478392028741552812783850427413529766255829215484272253995475754073603316796442640227539156307429357041344899393566105104515121770748909557486604095543560542725848))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1648699167698031134641941388061036216289874378453349414314670214257588029606498778373745003082116298310243105066171788220685385972405815235637537896540454393962807965005004))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 1098465449615855779823888414894012835079083162364950902917444392601136973314448377789780721843036492312106869155709951487145823783754452186964703200582230335401334577837211)
+ (.leaf 25592313811291511853772524317605089592637044146048091722349643078579261015869987094856551201983494462082555900338932174024769457036708165131364700466839191425078750347264))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 265541959198919764873179536304486078812423458140332870594394901404696272688200091915693531825409885447380941031710745137658062312434676537368149301047068194296807068840016))
+ (.leaf 1030350726082345952046793401331058694482631922541538369913347386133214383909094265023438232578294783464269034308907897522533861895420666527984508884065773725707643345960960))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 498315996855919157099220471613282203745786704543096329827806186031377683425183833174411442829960155170668282031760727139551291723811347966583997436119026454502343985894481)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 188851531589282081266615113309110314237832520417690513928263657485199441059687193764575371650536331405136392751649290540489408091306577231172404212663550712649865533358228))
+ (.leaf 1178427195997979936634774103511482453177245032762832830430740932743744635125164788012273489766888469918553466234724250942143006524490547427239016012704923977977324628456018))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 680778804680347065252419015326950546738515134444036583679330960934359398026191162101499387195522741186282425900011587955949237743987512875520608062222987990733706529603584)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 2069580579133558200639215518216894406467328994729870821450445601205792762461801478659971810167651709782470709961281402449990129231729898582987022165474944123281553612440282))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1578819817920324875283130897844321236992847080960333517264606440320578326219888247368881360847178801706470674862009368771703580080991715370683676845510138071845849161385244))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0))))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1536304041463181148638609697202367833342788899101569627599456169378142275920604228571175907169256342671104727897362094985954689242726072607594916610251445411172081992270036))
+ (.leaf 1224894523085156421089656179507908865182543271506261986886505932203913485909309123417740795650373927047358535285059644937678062520795451389308766915062761323000721888544833))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 1472350380823153710910781912294214461156002946908773167625065962660882693620290965707831055005887147747703837052507834998150715294643338112414755899060660793988700377710592)
+ (.leaf 1526853788491315958816211367560031161777231431003641270606387335558400430196325078298851862010479005765489694139389293427764047924545959485137032270739409634549956788426778))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2143981173446133043788400595018706019662038943432714907444289085930404751766889581109647027608321665794620821346634258045725387420895746323244620012981135673951549229680668))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2053508054385495099479293938126610056547791574813087306240721591206727741990404040622456781390094371775755433484604803812941948189385538580602722098999643026730550840525056))
+ (.leaf 1519425838291420257083388786132961782830005597361072985411098693151950946289676351655590201864239087622961988028655969295064857392213464492469754357691192798991488156434432))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1226081715209899630194952296103724551487292779899157388228309794393804096154564072797577577243446473096905838305474829964917149367637818291512214738478669977371948284379136))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1512895116134841534166555639843759242355106631116555868041136357354042853155237779825880769137225657362382052541119112767186126890565390936992705930420954691878635075567755))))
+ (.fork (.fork (.fork (.fork (.leaf 679357520876034148960275337572568320904690117292742608513947821859595255436991805401443905453647606798108887214092229819396742719585301875043399903602289975274182377866266)
+ (.leaf 1163473420196559169817577493149645667123765945196164897981768748291183037988849089107803631909561871180998018932333965975528678724340355070766611116734176793990852556732569))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1962507106113168664833288146023458312240668261636392800447054612546847833922417923459011183393448559851697097593610556309393350373711327083922362241978048534775350755669594))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 725709328968293954660237052493799253668609682510615953390883667599444205509500884509000757984912912654168058041445144122156058364116875875130137953541318828810491200022019))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1540278676633853875803153622183813863048215914248924026049014113300151094394172171289404561000795362889687678284735731166092401660642778740152104832234223957321681136097482))
+ (.leaf 0))
+ (.fork (.leaf 553151180061786025569840712799203965018888288635097672756857415612782396432356589164751503455303215065100705753799804903573814557556356059379630814229959365029254066601984)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 1026755996144140861700424616429088804199633093998849664259238516665348168742013190508132649762520768907315669594879511129987598321218136881531865897882406647047370498705689))
+ (.fork (.leaf 0)
+ (.leaf 990731742513619318914489001526216516733544461026947601490986242257920701917622870968221582590128798808081008063326327088706441509013128743065122243880494347627248267146308)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 16576598018244610249049354713700013747566687122655750359138376272930536010108625950871716814346251621690291369220774203704937520558075879421963922701387730398057203052553))
+ (.leaf 0))
+ (.fork (.leaf 570016504285864767467067368167809285764890874398957453485091633163648863478261481821626099040045418041583051211425265258387988337476412256049776665913931353877274457645793)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 215370734507192651523567661094378882692140746252400145629713542683637605856296375681905133858536334045262080842510003406031474830863402067396777300316984197647431649857569))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 91656853540981719532758559310401687911307046108502255310254396641681827574558674825413228764344182162732321545402773531821581992081257830814788763873491408177342144413849))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 2010599084269234791471061496945360038340650954219767442875276729367776289320044971847756444313414472665645261663766281558200374361502002279229969573410123020449590234054656))
+ (.fork (.leaf 0)
+ (.leaf 34145449900634676199183591881102132892429744109151736446320501155726065501631016338975942962486979927622657269352316038954720552521322119421469979226331900114598953371395)))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 72106147109573791151471429710767267115948037078162863273945755462050151891691025278811353154549762712530512930424441974798938283453709228014096014259218900687725236470411))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 10556226165687357622909944196700010946156362236762927327257011434217907549258373792078462303923283080980033699237439185007419843254684921764452784537863016209237202813091))
+ (.leaf 695534124677338378424440052756925297032082032253153010215901188301445417743447675482995098359201231371867938990136309743686835338597433757239141822972374011444669135716352))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 492801552255709975576523689867408999343239718717329773875108209614701564242000008587187967925061277182867110969535706131800157230638064630014262512739675117423551366299648))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 191931013822848961057488442530288451405502522123904781745489843377088148864234629800260698891654293589823197149727050857638179820847716044396705781494082762309378314638563)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 2116368329058495385491682156353354605749918520169313781040045970918579972023759245548060177653014568459540464849516897315244896454308563472646839911868942153665064830239386)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 32613634760398953448808028038115623112138924880141365673313961132527817775126369038435953643396534174100601871827927496372096133203282173430525482268961561091226941011104))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1216178797927470670991091914687772458347016128738862308560990089124988442518339142880050859203973596733456147986685926651597449651446861228743167548845955548596746483730011))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 8866504094587456592728130901953707337714236775003197825318774818984451339486735641973466882725946426132712324258587461221735845727431832061986390036747344178275961943259))
+ (.leaf 1520439101322776793925105262265328256404420433311413831661184497359568306367766020141884844367440895892668280112871567378897147312777756961603958492911629582719065853838408))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 1057130436994441149129076701248141684133272800249111329583292973539354338428354932770308845049867489927327004538298114868769562856082996241521461414686784934890781498408960)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 577947005920602951788939187804939642805758403241078942420305823350548181260942883466899276612771533107902260754529479117432278610112480184221483819159327328059949347776771))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 2207106736358962602065370283600768850468684904039791729322555481581864966410105511880069739148582523729577402747952547289047954498325636246063072583578238427909503309578240)
+ (.leaf 1173768978694201139144212822579935819836694415891762575949543660664625133026000043819782645644765675990874360679736858653892781854575114700192354496127850937598305814824204))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 741120023235356319030840717374272355660588898511918739164247251270943968830696494210036056813579429679558337162029758424486860997123180417668439483101621556965382536822784))
+ (.leaf 0))
+ (.fork (.leaf 1958705398204329210272413523332365590759182735449998090779728064633475116584073842181299924756055965344317694144562346030393906308409724150617964891609276364352951964993299)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 975142067382857152481415738134861346582032588324130477892007906787690819184295272033042785188660734716386891672552729226519962646113520630182512892122649328473046828318803))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 984083637477339150185623235294161818744970809719794441131936620337599544134217046120572084872322998765288786042116670088370572733159296547257145899092363070048380834021376)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 2055989766924718616837428693999782821752213946617894030924107094391335101356526410464354989634566288141668920316924097425971829399235590167586588088873854766627073714301009)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1542142882063498317570655705460297793380250705564581686467129681681664428948449301548231023524138896673913868291132622042665128802126591479061379228945943396983201618835098))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 83167694306463145044027237136174111618961433593394482646413659169204275143972170463602400678023907529660295036880020084090089806697736483028008295156041443904396449588225)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 676048220928642509837819242938442235880642853786861725040132265249723165285265729355731894261745463906771602559171853625464083229421258834533615047396693801246809334480896)
+ (.leaf 1528845743245949302369427662240357752833244952659544995559879169319087231390499257374314775314429447745547167442710845186640704227401804861780559492866758703183849676941000))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1942695156722681423275988029770387350841903478849610267074512378729590742990203259900395424236057085814965713900849524668949701849295212257416555783210338837753954914342481))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 136824570479588967762801838881189882103310692818650293472086558249715811482241971457270760031495988587372792396869442990140275293710544982874683252683956780854948492357848)))))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2130894280992496141872686717279815840268392607947272706096077622052219329432111531408024376362488274860993873612576698497018439614808273525983353882696739081958442939237401))
+ (.leaf 0))
+ (.fork (.leaf 604221241432079012349446362402384234862482926253155192074338088479898740825025734640015805720783209673561317294247403348286270851770783403793226964554075445650539546789060)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 1459628211916800351232457984033007088832602208915847406039805525433590319157191924058602970175148645570707907043142211014238036914819164499576799669948460015340450568208384)
+ (.leaf 204988379482662069748100468814846920997601612081227459531055217416114325074380137737867055621648589332358482878600309325478263788379486049541577807883440391644432791651876))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 83029366738286372867524597066446362378393409163000339180165787598321175574402668560720200069630857951038490668930783677282868615005227620657934830765143739856096201938963)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 577462642183631009469414270699126572969572123142791775442091604248783520899522138842909358759499727261859934028073190136646261463319676678601129930564252715938402621761225))
+ (.leaf 1527902658959298277868665992843825465091788894217009501277399340844847335983007691218588203217724230644759480390607639616241850477570410064275114587116528656591010746335232))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2114864235827660976398616743092876232058692809172560368942217965097266177600598360148461079109093727596884040680436539205719030189688254751634556999676284638829736693334016))
+ (.leaf 1957882199099211063073300357622642733096431665881961952714674484838168085937447505407263483074134611093213404837889752283005445364659085158796304071238496129684581546501280))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2144132860677403071399639922040816243269036865557710681919789154854303804751774731630821016978785071366222337732585323647331286613018291883312358221048292680384963188162772))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1483422236811192677619643229187945714342207513801466667369886356836307725301129877069190556197051934782616842943279827933791364833823272929899447351439755580717955062760579))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2011884145979641651720831848601506246523967779026320201310511328662859061400332024780513825113440052247718907530145912372363211067475834140345129877212800102487625067659427))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1097816543845860105813433655151269199460153108174896089796308980496770977258694671046275833101135833779969050819364258287559947744390357535883744160670938235602425578782720))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1154997543877457174425071546915791033908849457047686958579069236874251949373143874328070241581261208753744133830890215362583031709596591439407766745784750423090479500240452))
+ (.leaf 0))
+ (.fork (.leaf 2077626263119382270167242413486252836018649505550279059239879228474872952469999871166798494556515895166105873189632957230399147484550209296260748419016000394487406201405440)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 1992949147573078911663700930852377990630724376490296407162402172063177857410221128555027480238440883678556258272129762838694220563142863118382590430757528393748758458091296)
+ (.leaf 2121501569722625262065846964088496357707056825880424534268195229578289410511249231955709036233701934473811998202217347020663725923217551799279191663857855169555650260874756)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 1933050548565185388260597864883250575390241113744465737395940106216472068206118775985368924941627304061293507064104386335167768532078282703202689247442901354150846302468)
+ (.leaf 76777124534175308323419880431902470028571260397533830949362419539989260511337667634854166995573580846095859414765560728986291595409294876431515256166683031676832696247576))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 734189332713267622350050211763519310834622820124770736094863997346626945281032756318586501177076056493330179259796952383542577527135608396466930606494876963628861253273233))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 26700269803305377323806266543795804370337317581181661445879397551418322043926986959728635157879016891769285934483379800890809520445614146522231671197239699609500613092632))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1219020132044921568097360509400444759835423821135819357086805491015446866438546779302253912115062631872299036660577874541758968951590259243964422002035837769652145675319363)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 128477644878798925514488873905907210773310262730145381941681859971676213571404261155492801826387115922605255268950111400902112849932099412054185654941064483885156191436800))
+ (.fork (.leaf 0)
+ (.leaf 2145985162435863314708014952448323402132004113745015293245082195794948774006440736894910462326365012943274119001589351393485060472326339916144353954483132057476203340177444)))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1592671113492337782782470737238215417194625814014625946256593142508116839081749595385332193272616761835261529069841024734522730074657198989516272567271905188760670246814804))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 211493560613121684435160486571622059954589516409332196945158205401232008216341731614024715500685997213018384303892403420860721421411818555929002354870764789927737215812689)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2087296423230470882665401732200355488532815067241064934444300791028347955050366217449419501651581530247549958680675613508028442235358466381504164695770011314774577521985156))
+ (.leaf 2129620476523199581442555249503862702834514979951403252742901158422087970477701342661532993956836157194463999662517982808766047224805226484804449974182272359756130462728192))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 487334151424891676452977890110141323728488381611816107592623807790558139505831165418908245345610478328669605152803683382635475067320083694056339428695945737701305958940891))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 259747973802181337754237290065083319638957519616389271994046935066084852585377164677433045238639706309466197837474873484600153014097063616033019413183611073573106115003529)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1587128831776472130823939234309846259424967691269764707133545662140003482538701599972761633697753781700100543490527398787304624094975842399437506004375714434880395208073483))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2063687498302473880094557974317972992304218568127556225490038420663143380571793947306885468061304243001226454926505622345960683840760567536836174507453925325342669185554132))
+ (.leaf 0))
+ (.fork (.leaf 1232234727657092739972597872245981571423043031717425270743962824399918100812142567786229368498216967396414785051079543894534221959446075330644740016923763776044168449995274)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 2182460571688704326542622549455909883957535991696195617276308053115591089128140784161550998698195866400443092282574711991025979560682320489879556167197167484191737244549120)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1632387149647411482455798774928531966270528866112846942645619247695590550930581901819503208134618051160907755021935839791967369567257197058240966122216306725496383938245402))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 604073877396490293983717946649388696153745166864388806559874780653431616298787169346165741714834819465278422529572518488565008340447277241877383794869079487114467243720704)
+ (.leaf 681603868907494615603685505868274004934706012378366185533744841099391017342311825568629610658150100110220017103665625270061511331113606673043319190385309662968136142567131))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 2063712953771802646812636264191585687123318172489442523252276450917874366465429423250695095298091708999259962730039870485080993137578546896353486538087489062067981860882010)
+ (.leaf 212453204541600942112347797172984542913983307236703965344060621028193954630880486563732741218612206745660241788674822656786054741912654121245415604856770109237394682150912))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1573999396585828058298750329159555769927948904743478464397000171003762270042087241903241142333331744310496864833541023009895880027983858672404133661692860766250271764649179))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 190941028762985945116458242474014727134503461915179112865875045721594322126775384159079207588070898630404690890977912144066552360583818835183726456843648107444249322061824)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 181153894521680491191387631020189594949591420096888770064120739838004668502494698047665897322282448327822744782627806352140886478929886812485875731067351501969920262161099))
+ (.leaf 251149592155326814940072240066750934715607285647077443357199534253426847226501651189209350924825392840200159190319085212833957483769129516174003102564412922680679665535187))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 1240101162077447543377192978468294402105423271481961182095471214357946441596444167119359373758155346098723983627193448894748043324770743223172099851955611240506130092261376)
+ (.leaf 567335345133654141121568919907808138722674840597405594839149915579477271329239116575475909577115775176865881852572233489819248946137969882486081750686987236761235301210331))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 499586612104406564480530492050143138845051426914931162399129661135632332626788105810697776350438744014955355738764701987163462660301975160791871123010125489288094482023708))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 2123104795463627202305842229456635274595944617804448543657439728738269243716900238211139907235614582816942788635738394693598170560319939580953477360619838723569370956077282))))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2144554908813886657835419828151387518208117530023076310974772839129230094072310848229073817740229416301885894651061219207723923510216946804611468775478497135048750172746912))
+ (.leaf 1058156572642008291930045962455930963900620024555798172291447233321661916370061726927719563153385052540066163039641774301870778662428465014991251598821622137398516722466824))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 486990417443465538524798100974661619682436862353185080340230277520646097380699510840403356563834303181383334540879467621904957493601565885315625374572395379075776506005786))
+ (.leaf 0))
+ (.fork (.leaf 2024200242687380582736751331206398362115165616115840620216848971942785480952843666275756968124119115681256009778335401767939170761310995701440286375650228284685849729171456)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1225993255344792800587016980966503492134780415655175174095447446311184894759198030315829226372870232027595370047779165229202618100559711428804476808040590948764897293927491))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1957776732263284437416147246933487292388921242936100729164203316310596045431710394957514014571945475050073813955034495858790950554693253690820952756430186001931325859246283)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 490916409475840572589812174923209672243198979704987292537197608868314201804222923544927335369542152596096319968714759042788845723764535655238419671768245886426067076425826))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1218231664062363322862601050266522232710464303067771618218142860350109601636561041238773763604560211715538975907881594658533287222562479183486005022816682639201387931500544)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2056845283010822550044478431442012062459248049932927324373107546994041736422764736052769708241932224730208084729845150388209686200304127474793209125435048323037899461230592))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 136045196119519005226332013439859391038405930280415107940407145742878067558796884379326987630950502284462337373527328359261155659748492182900722324053048718539864075765898))))
+ (.fork (.fork (.fork (.fork (.leaf 743478272025307222301410347083218958534814847567568190550152428830864334153818088641109909996203594406709322256713315168458659474781917597853420797040230598632176907196041)
+ (.leaf 1934218512034237025056850281163642220889447045498898877104227277101749604615502321882780690504374730625709903150987409167281174760493139447628041483503664170387312256289060))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 2123919703450967505072985677672136576409938237684794542600743653038148169921105769143476182682535777175616587059720623885656561135364091893983698993105511441353809473053699))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1042107952929292524105269426979343638759552522079363359259519995443798983446591129641372528256062578341382418146737766954214811075153396903335534202105716481064687396198483))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 492621937156082290580697550678082376956566774961241302703505711594632419379172103335742864489416916792485065155764202377237790093887204709525102972431006681981764902060032))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2173952426684500488257867987868254725418388030876260780245864016294112167100248577737009617272362477456391785790079574391320572369785402560297653272534102410300743572271635))
+ (.leaf 1662965397976052958416643353749970145309503476234395055436932193145559674239824263015960859776846128975665454217814741757971787011187952263601982018579203029085888933003264))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 981247797942705067384682963302221202299994351468084189211283108377341625052888894312781702817267422599819707610951512674874131863225720575679141688787561461924863744747523))
+ (.fork (.leaf 0)
+ (.leaf 1482259029649757007562992906487004739928455978558797722393645285166524913329338262452169179705458742074876253841260441442890749258599851594042202622191853835466154149263620)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1179723180028977667232247749958535597914988012270507764224765209277341389310240460351258750833666414132888327031168366884048015160862845371567282821739915741227596783552513))
+ (.leaf 0))
+ (.fork (.leaf 2177134646387404313370314070204242260769637010961920219601796317963353149909371507437849449103320609569855995807726136114297308075068932815656670123948547059588212956869138)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 2054130628210185491644500610715360767262927475370499460257324188844277982074027898320225714194912614240767106730233498359999122052967348043378072341486601005355850751016960)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 749167047824268427038612801605457701169109097064117608443176238257217797335160125574803098629017008068997236697250582965670486162092520159174948482761040372733265628938763))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1631303555498682336510718982223047966265126010274580767461807365632579334932790933574773916835465382764779247779172634465847807623522879788517014191820341887996987915409162)))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1577562362911558699945028312423527992679226653834070832458356107030176330872854749204760474983525182277039569817436366015127833511834348734164616182222543476450127845803288))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1226125023702149658721814698011046317156708577505968565950287895118414985194605050429680942533925023973291424970439986661087928516437856313368998883784633235846088332673024))))
+ (.fork (.fork (.fork (.fork (.leaf 991198449518415745964243168797390625923623313860890020679889191695944575134525311197897496889584660759576361565657279569202703935210897294099692560205036113790327203037184)
+ (.leaf 687115720736974041151151424973673021703907584870794858904703298669184928446825998042108304654884547807669085300505360555481759657153596776572050626060680881375097651789836))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 688813111583091232993304866002099570055105529256829833741715344974082135899264587593641006573469683443933493108657351256779460959046596189596258992860532979450423725098252)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 970176504565794153823469557780768791052452244014091683200161812085826663716172678321837833195267275505432007615775659811269612990479838596739748580639334324195701377241816)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2117372255689616204779916394209263325154042264722214892016936605867619987816508620144885250368259547473580695033618505676986803425487400411188656052451279921064154976335003))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1467504854846319579087604850821359139731651596548602461901640404954078332015008123198181858278286805320659454193011484895990096875051926240814573734858202848691703069610784))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1642167754841255045989139098460594408851772686772822142831281647242934506831933435718304437665784148811733554469123688121635389947341148732458953071056537661813098596283552))
+ (.leaf 2136303331232598757744357150478779487199064861009330629431240407019799143370373778233681148181733339836393371063830481814855152374425797592261886920934864227858796178131200))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 76470749719054414136198923799252088925282785219100274348317160763197929647599180508593770829597093102030403821396317863924913879763161018805384657782925424147986405916672)
+ (.leaf 697306913054643690308413901718722511092134127847298791609713249051753154914619067720726202699452416337582300590744575828859934785549273535447605920420214754463759923755156))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1638432256482880132085781139568106193296097810345062354604226874513695983491167749017894582180237103187587303791135592017197698497370420689735418981396783428622003420926233))
+ (.leaf 0))
+ (.fork (.leaf 2175042834109529203130989246917215784306438569691041935020909926265503510225501415963643216563336086717049306248420222972901374274628052820055417983942335509384529591664640)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 1647364154745958040803980522416278319234387007962969519584948570711437330403254448774945359792829033825692877646392387119368063767579506929598196513288236212680022279847936))
+ (.leaf 0))
+ (.fork (.leaf 567054497865195258124137227651097277891783474116710574062597387160450449551193929893624958193287569110975375276196140736918465849252983980694999740071787141494812543325467)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 205098760558444491660110658030091061194804725035496965198033100861020370080780118301977652208057501670664597191625999595290533386796471528306903389707102855250692908070411))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 2064717737580606762298360430363584890130771838402581749594153627132294194306484155667105807297888563577088402720016777807529184941066591887352480118763783158526879035555840)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 2072193313921562797312845965627844756822788889948992224582956305661449362447088077960984876739331279092587283700597980237754257361556218175954184137153588305785454344866084))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 91815576069227455470777530256401680951423133516922177687448957478785846312917090391067061365995496365250699415503411518901723612412633883092794442535323550029610062329500)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 2147797660501887532454949962507472481535810899956522975488098500718832095215599218415643490733147211685038123627684324849940148158173774858525986262161574141804203967774720))
+ (.fork (.leaf 0)
+ (.leaf 1027021557600794092313936164568442500272176122452349673841748302326349566610502455193504609909112888884254616190666906577392611376212490818032116624661662038505498547472084))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 668463447268613500800873692723815852318118483298622283771652854679414619220395629028905850376215247102980012473617303071646037948660145069505006748922629292233262729643292))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 1026565731930667767390531931133763145140124818463007213189218382793921317558930476932220058394416559613735767015689365026477868800652795807080400285270237299217653328819777))))))))))
+
+def W : Tree := (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 85474263583762629313331262493185134546377815355351425786817650560295330691515873436679125905856060486649439289065507626838568214194381624070592125107945988488765543203931126560112354349455350347219926576087456792846435724830713191548923127949373725483722434189258067283148727701125517561816271108353462979694861368010711712521921526502993260362842563269785125169465413333348646790262519993419281158487689507816367830588067204546989750915083805527901843532286933962413387419326628235578438593779765298619376188309728467939468028767986041009508048022086460079486774550243007679996626903398103831201327667533739383854465673985491288854155445533542751021109070586758728049699538509240509550894734533491610464942771697257815512017490568990973952))
+ (.leaf 0))
+ (.fork (.leaf 128190531774614012411855468555235207205463114357431884130185200149600632059826554511271591056110152356120920556043429696378850760417563893011059570968338156502384511621130691212710762507353294459941101212661314395898605241111449986412818069831017125703917674689556155265522927644355402466460356911042385371464428846397453406840329406039133334269621515763098246744710843941473960699009481376687123422246142666592421447210023836615403503033907806328246487910447979989291370160674213873547232957495163664451486265082347493930219905043621948261247985064062243788501406349591197479458174320108887932726975939846747303901876175414238556604552100867149770979379396112203399203081568421328050663434954096965099567095163199587741221340653054322540548)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 42726700150496853098219338084316660547526863255007743037919788880716486623643610352409767681884407826661998080216044773269307764397714727969379140527907829935287718589683534269791642239917157701114079828986724361632865710579215783977687492661151787401155376560629715318331956671468622935961620772179657433869807383253181738040736363719234449787067545710890618352937854789682489534362367922013178651983364680493246421142109009339275158475357461692928125527043191743019255153667977061302630409826424344098542099130029555014347674916521958930130911627803281425974734219047372550728149778399242596278821156305902865922230223034413292169573085573288198161685856828932780521884128672991550244366323478203265777973098130953166662387002624536748035))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 170922446313317728085192685892968792360407846615508266106149266674045487114762748253486598023194464717509168766053196219344400461574741117546686118179114854827752862262386781699244752153841551230046261050772646138652572789884195453957330093828887675076640226242405765925301828082278652363287560532748714543793545787410673031332627745504356660085622044514748527179556538163042221637342470176224019710253435632734269687924749788369800315971025464149039772799725629277968903792392530297038145139623213914619923156930716260662437940172150765248214601617201042928677726898551702868426188922116848350940489753329871573225685193627005355411528703521480014125890816226771920998064155919728172804854512510394469372883410216770591930666311203950706690))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 85458615962555423270120721152973662395061954258539574869550844571055567096115214589011565001932542467204623037495582343708196153728572788499051794147400339184672108186919039623439089113332518026787431048089626307761496106969035249163954907711815753522650329579046153624759999322924399088777718137826852800636208027530779464524112997219000174300886415270805939349128296317381359715408387437454369152497310892302361175322573487499816975310923859113044788795778475162738352038645897198885625951693100525455170484369119033385394749025156769250703369243028256824494459829857528544502247287652919610018548254262972745385131819732766512238110464775786251867315605286113971370296114639772112600437530259435149812303427868761639974959936174886486016))
+ (.fork (.leaf 0)
+ (.leaf 170917229378245670249452233923054178055077042538840137493796725150486357668764596194232467657142991490620975768446572387331368437931414561166566912867638744054766410970354118277302981318180536447830583255535062629467608938840848050758072642889365921921426952062156945156139120630569182327170626764580768948068122446115731043432415324233484830148635067654142016111690410351397446397300183389492937317634167817451915618439313434406430167048443694997089200202543418248625779787778659007049338891929837974383154814418668899117897837928663905063505692760455927056586634214882388255230163801857910616490679920444221233649030295267048474528330177574503815381386396334068430295795106388161343165319305080592337948610602188464888838164664721896120320)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 128190531137858884722217730748407177307087310931082637207042902453594328757915944438049735093645828800790071749640107303128857462146774723935209291973475551142732852932647724993241628512710215799334000150817550059362456942796509056543254004549948929740619033403614482293045009877402980726185880280121777276701753874508507803810475627364892316408546498362689252784356755250033584143827901151763728426496670975727412726157824747438205087441894677499529105313195418072365453730685155507995704316733623029956097553565296429032851817672529888372226046664369951675448072247211169604450722388524560454163487172530669853548621757814100191760120145980607954932786616493221706639056696939815172062687329125940954631382914106018048795569013054003740673))
+ (.leaf 0))
+ (.fork (.leaf 85453399664316250487772836370293877794301453287352447162836070071842569869340328301114784704266829995385214271707273506031437629512963021939467030422075676322982670792994994823763886915576230404985459217729715625814167435953775361201964872799007801882663072436148534724965516544854053105562926766395343226839030882977102202526630679928622471010262245871563654799991661931782990336778970943625763422249697532552141985224112670252617991842138407953732523598808067362467255351102476160604169180939856405643344159575269179156471621029440826865439622415464659838985451695950880189689973385139630002163733167466914317980399956457078463642460552315300537731774631117814319852616455241136277505847315159018291398573800667217730999637935310759788544)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 85458614689045148917536138896100784987146789760327940617627849452201391573248973239757567469473373829467461712155431852745508586363932872609426525812176932818303673069957901141544005234608624518205085542170772181688293104114002581537758109742569907564575890916784653640565625872318199973011974339328357045108622272906250306704591390008177719692720532982512709743588348113282760153853360467521680749000607880974938293241549651380998853789521421739623988253196353498341809816145846493250640440499019638867368461179164216861401626572797044719924330011258868647132683770534538070617856733955774452537577867850494883624065232693805965451312973169984853624261591284939957982097323704040023069646286205185105979078288808173706973445312546273755136))
+ (.leaf 170927663248078908261644622250241916730032739106879289365295427733385986810668971686133255330452236111965482167941544383282506560534505074181681089611658716834329577852573766735761276443365859922440469316952948803509600755366162935136933210424965218376312388400211056889392913653366016731990875383194465000152547617288931224490773864054587373417066911923054403511492502667861109643432932362435141211262433647524655128145124288570311571802172566477171288710729883287013253282961068329647560532782050850228733637201848256774357808480181691094130029086111280027295678597099648084891291481173331598627201660098298945603712748380145529967804235427844268271059028409418983774986899075973027488908806464550693716757370106375829536524814931208437761))
+ (.fork (.leaf 0)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 42731917722324076569055511022995554738920093444332876739373077759140133717745944268181285558761414017147935004182425661197133399139366918301909186640843796767891336305429845646632402716979010943906923568782633747718504374146356011327758458631162063922182262735999390507209379610595434626643525380454836530936434886151360710284878854757431838698922589718376078291322221623360070376618101742611764939211732637821138238564879451882919188195890643352091057813175884282007834773887135015633741489032456023733312519400036334965298748711560650172347165448806675488531196624188113014393775447021948918046593514341878741565936683628399137932340750278105782428132787505132218686979560946750551945167871524242079650458665158664762330970547145559515138))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 170927660701213703514947469963997885829059748560097341219510696720398197946486976643207818663855221722473303406261811931123198082993657043206543507841722239417021174548977956413353580464102734016380361258787153980780949327047873511814503331651165377596605337392168461423534495895825873500507610104420951902731998877352001932134021640577533831611056206308230514241481364988209382361262179235744353672621531725441289085649620832860457548491504198936273008868499480622084483054951391002285957746818597861267382237716811980395731169847821458479996972251375215220366325502681614857710917634592353880590543113236688066865758728595502174909070052125619210898162893272740585163161590824649147965657510699032264597956590409218450915861124167348813824))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 128185315476219391312630142061935339472472498235539528986511502568571416483323925515457465974228786102201232807118091311954627217484574173118179817084312456836595018694491806006449976702494780148102145965414650124805084332961668630125104916930860317328608603851860895729994999480363691286520941737380574644787857531686306502134925579101180191984405780359017194133181119244692955377518676879563753467864250730149695207130335327121165159232466428225093994586623285570463503501606557759166841048212082192776213211029329081553596148070644082474209919512808065417646823845998950761289234492694070313233492121948784762611968956007306792230058938285592402394995655898306273147463726247817409099930114267852171426252202505958629580162058771639566336))))
+ (.fork (.fork (.fork (.fork (.leaf 128180101088012547715452676460003869848399159395030268022189671511377001450805713810746543229688642189416699777313977360574871834705824852177549386976440645970720133493718312850994728912330491691204669408201989725277571922932023757444946397716024300343987853449930307237147134117826600297253653023204604766037835121631010819872343261132077698556958193342886618196147848751297469193776707852698246906703698365856501702302522887402562827928440678159383420459502635051925198751288549614112154797139694012639417341928012735949557861386122571483530274957096651722355760044495474055095527349293728353358074780509207173580126517047588671996123576547099837960557875424117100850005739830535052621718738020350090751436944939530573506189621644568297472)
+ (.leaf 170922446949839716503672260061787644730934458756058717268369543349194304865940297600713129001581747307519277841233169653689353672882971133108157740178185112952896843838143524347215717866054063404975620985497191002362272090013653129843536642696654429007284167990886613827247238567012205125876801563441560575995280541166868201237853060263698622997688071722442325999171781761444927728861633761907125798270085319652595928099322453622647627296933264133511544866902577248985446978628645776308538810095071132376427331614620257167768604526097732759719305688515440198674611877765637857954958692892159945316628556114611092088962197686390192265258220928459311581934788751580750598971204986236825007432245049611555147987529760987862477184187115992252417))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 128200963734337230285755390802874714703319610455519563583316784370619124109620123119945468368130264261852182734881725580535603139363121339802199381957084315643668237676848811404118122806328741270990225141605361652858189153033638558135466824667028545976613760333117851303927751213027515735269238931194767303484814276633647963692224103531412114106661518306448110315090270424974704122190999576114271005634401936664470264531133315108814877419699168447115958006410746791634683113065950038000720389337576412739771627062330477457869109087553916475028025294841137182915771684233473077888302427896760122942023919864284235950134098574214945942194877306899922504013566030153819341154958165357115246979730587661217994211219144984271633717589015613415427)
+ (.leaf 128190529864503973306045150189120951676907246653483760822957371785837799444396871830807073918257025270346293490697776982799908369356199774125055179356374269070107575252120522081055403145373166263668639468223051677345461439223912620278743910401927800931265289441159968957963008866408571202488271262179157041213405800858276294828625987877860708659317762431337651753629849015667948553992493896233508019162759775006583364618049361999227628166804790928131359932055774638174346604852065597706080536986598018124155899298388667425530858995967384839077642349839749326815788366662014017460629297896596706676061668978668418891513152182902729211330144698452482203937444597365403037817818965480423159561940182483902299692832144676906930657024496329818116)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 170917231924877716755157575547884638245049832147444189262152088902825645390468304343745291018899656687123379319316586401211917945315394000237514655034233639817683355204543256357275226545438997906702154653688581113789745341781805273383180793342772320625782571547611712488758324917445043409508911707384522029750395351962729951276498813555380219404601036445707961856365657611809423912577825251540298783713629780774870564119828638209852597097699097541989329944782313284096467754300314949604559916463577968992280370567941641372381406430380483399257064850108183137625938598993635585002871121462506951426149169323965877359271759407766157004175337213516721467637183228653546786356929978858835129090107519893158371507936800425519644386285490196709380)
+ (.leaf 170922446313162270279924445452748249007274893815780032209821889900147655312165508639084984422919022520033570005448872241190506453821252506628895207412380283275196499784369332479013571767043015241598699710967926113034490425996903091361505867143819874231519398036170695114847214833277097906560650735638012991436733863664758243207434073581850804320420105594503902922357894147615007853009786215657896206177294912458481352846674063413952844117294172086885514870582431261190373225120747507971463792432018378769740362765163630052813067889797970918014848658773058496309275848056327116561425979486376629793536272396380184107766961157526974705834162867464733112177673699186690219639011936211161170305748887227145045237082038740292594854129122576195585))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 77719418296422088845764867698729993064641451807910987627346267399340816531183981236230012779501835961906191330836920400651045030614677645775733288797185794300118860610980892233156718230332519487166708573494432808636205297458122345170468345279883547341194788284014949250979924682911610244151006260605639965862274970175028058513506037540558503876202600661554410373001998893654878420396827821020188552436211316479304330134302671424660684912432671572153286443169099804060245380056397315614003649303440261347086225180214956138906872695522276101620033195546513640148404274937296650168271645177675428846438073980033971224872328223700694993922590602305235588128075172041385922589635267749465116347889097391456795920476549873782749134851))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 170917230014767687133105617885036716911130483279518591913549318488281362012876438499886836083388948336046113597333808401847087910755281342143468043615616142895603654346182955725899678508802148236498171470904088066165594513752897964111300156999217560004440541080959275341678481454859752609221473654244057332737976493543027030685960001332449579903960612490705484794510308318443472221244181465562474074411263068748796026434866501150208735442800096129297103532055348977240276591358566882346803849041280432316161053112260916269857823149432031414566644585470407324004113001729997374838625890407683765200215487855665727697752728544539844813352273658274142794281282825100141148720026452665442360583612337663712564117552870631651632054156090241187840))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 85458614689122849359050539516914762781261413615186202633266128301513567343122320530851210981835050351754102297632980025555432773597913886082672258717057605684835705775652166693675026643069326862645983626556981249558282362558720031360584346407009525949579673919235744443743690687682122528125838575612636374923941752951057267624422550526047668181795754377568989060870999010570084603252223762785285211888154466856349254918040099451944564756392370144144572562468990221349774325751252917144004556698020309029400821749209538553893782684605876176769625995941684414387100217123070681729853854926667174717554120361727310894021051965585827387501454694943073535534226862858547272290472091956348029817736869674976373739229649440839287873351486023933955)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 85453399664393998361977485207609183116091109186173861168657693137869225074600485841921289523684690976128957980517464999490923792595919104452817237840185801343623583664394653614743811980916363502467538210224333788200565906803297204755968483363746031261914047571986836086783264101068948752570097251713388971231857116358336898040830959229168386527441422686736173818141490648413373656286942688386805430072176763681375158405577925906123008655375263179360137657897233689450596602902700753789692171586808253591649214406705263928413660513082105507659640645787793679019383681934918745322048651609553507882805754047351983641157968251586336694076233856444460519091896509869309398242394655400805559256656386549587252342756676956360897789317023176589312)
+ (.leaf 42742349045214361954555550620369092580161561225489220527075314401336945331473100845326072446341510248430366997882390901557661346842222313183901996165317130015353197005480704355360247190813927711934986216787817220254720092692577226806017341807022864594524215436363111686573496848715657295671773686031789562635570352915780240046950643724163709327958278266319191721455127750323961268951098625240204657198144070498791581968947738696464146267868941591014949324146102893976616212946614961775615319939669565348948023421071260763500999197430766676791858025514093455065873565800292075714982532584466179755790560081105835805076881893182926804345731227968900263757916758032829642756195093367363383118705216677978115088394454884173144924761848901820420)))))))
+ (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 85453400301071444585726430765714852958967104077048157929383964719083610562311359026071457506298576088381896177697801338269178008246567189571858164059833676226287324056389740589497544479614942885288420847725856451413034214622200147275439358618516776781147944595827840992805861606163291651305116975266644076501812093179898903172436819687529952692032821848210922785381361677930537279328881801123318721429204475027461346898791712966919599312164795588544707241753354428442562835727124875531212731838447805305929909741058605949425804877392870671877316449959807786044267228792185458667586586850905612497814984449932098992553034778224678167097190792442354475539973525032356852194432443242100743216590932268108298911728218781320751109223784172756993))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 128200963734492650137458740047771583120113892237695638364727934905350831646731245268665038285342472435702694545329751778218113379987646594253748732497262760844969191041090217275495601970635152942565596959963673083690431781216176484136319307062320788491460293255080054243828199463550238867754175534014658651542478275014600358473603717268323192712968823659378752199131495844169182580031233144814089601144426474572138777075924978535771722389417234949901356236439835329439962010568266956605306397939185879913456469502191121390578749117408852702942053696957167973343174378592092092487063187266687113828892557131003660054357881394133174042469704428363180529703378201226345955225985483604274226682922013795082504711656005106937998650719870988091392)))
+ (.fork (.fork (.fork (.leaf 0)
+ (.leaf 85458615326033463308707765985100404629698944156884325427704997663396701052757249531489890779131080218081944992166627774641878857554534623409483491357496530525802586459009941844731103787109074657871335948989060858004545737364832992221488682474127967717062216720431784385591112881840640354561820470934045107980779601007922564352364966222490697127700988648368820028505954191896154655606475984841931791508130145576112426518163582502724543586199883203742491907599659261440093552286629541294514717632162937776002643830102061188663824619922173846378120776561535785132680874643338701351407096694768675499051867886088669032195674932835428250180092841858599066292531933037962188877776338598847208548235842922714625414841540308760206937375285518041090))
+ (.leaf 0))
+ (.fork (.leaf 20865192956691124759383845966929419642203995734006618973342896133798637290402977767968912479405331542943084663139630053946895514404427256063242553174970574242024180651934449315093904897557039639087480424247244001091292452347675535182079112285726026848013215064730912195311752778945357010412506385477170307587310316050431805141574207388610543457602053887865196118635778575281662281160836610153219996785676570358598939416724140899553910785628049235182774880798399838245591923571690796186351960205713504697047514842190930749812078865568512054543425092644628755802556768447042648994679346291285257816049422417390459235871129623141855090311247491913666889401845007237169622930800115902217561849527039614654973336352556945359090270414837907456)
+ (.leaf 0))))
+ (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 128180101088090267130274487291821412074931482309666739596837203583398093778170715966093700768356403494271459117027370019199101674912209934973552953728563534521430554492537556704775673939327507583725626449611909109678129430786940390978479410300416645061298545986978814898253908911185004950357365589058477254043660894091011330972383478338472833774635671199186492512113043901179254479158635050915533739558083810130381978943981221293597795223683718597483837339864859843694885661392236416239937622410635264227747781562191026149187190211976491926405995306452800823304875967616100795914491594924273127883712798437728926438812016246374123643508071414585651461366772327925631469906657021918455294127940306537583923150474150900519786741773293192241152))
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 0)))
+ (.fork (.fork (.leaf 0)
+ (.leaf 0))
+ (.fork (.leaf 0)
+ (.leaf 85453400300838286341260150166299860525975170978864054224021959641735927100842488279918706946240769998193997081430173538147691631434837905585132456082521081417328876511383538043894537949362796348507467134434472903297252426607852573742864200210637537714912019124986826927505764035630701452133909157287934445744382235286827205469804020901118311930971229569781008959751093695994864277404721956887287459012892320078951197686169480082011953045462251067506334273732230226920858334905268517118856642906373378110517367666916173324373852353723445895260288139908709827446447798028195590265351578990327679586651920552075174555122590288601238964348609758304005675620803514734091327070577312734435895776786063926963691160759513951807576612142949112766466)))))
+ (.fork (.fork (.fork (.fork (.fork (.leaf 0)
+ (.leaf 85463831624117159312478727779449045492217302799711035008163720936538078727431009833752321244053019013072063734683653705619903085113596803532354258088541280092216576019263489315251959159095585712863

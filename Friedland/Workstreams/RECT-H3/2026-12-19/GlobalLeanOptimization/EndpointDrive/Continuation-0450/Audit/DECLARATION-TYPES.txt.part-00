@@ -1,0 +1,1762 @@
+
+=== OddSevenGroupedT5Shape0450 SHA e3d1762807121a0b813467383b0bc5e1b59f88f149a449ca8cf9c975b54e9353 ===
+import EarlyGroupedGate0411
+
+namespace RectangularH3.EarlyTransport46.OddSevenGroupedT50450
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+def U (i : Fin 7) : ℕ := (#[3,1,1,3,1,3,1] : Array ℕ)[i.val]!
+def d (i : Fin 7) : Fin 4 := (#[3,1,3,3,3,3,3] : Array (Fin 4))[i.val]!
+def W (i g : Fin 7) : ℕ := ((#[#[0,0,3,0,1,0,0],#[0,0,0,4,0,0,0],#[2,0,0,0,0,0,2],#[0,0,0,0,0,3,1],#[1,0,3,0,0,0,0],#[0,4,0,0,0,0,0],#[0,0,0,2,2,0,0]] : Array (Array ℕ))[i.val]!)[g.val]!
+def dst (i : Fin 7) : Fin 7 := (#[2,3,0,5,0,1,3] : Array (Fin 7))[i.val]!
+def M (n s : ℕ) (i : Fin 7) : ℕ := 4*n+s+U i
+def A (n s : ℕ) (i g : Fin 7) : ℕ :=
+  n*W i g+(if g=dst i then s+U i else 0)
+
+def QW (j : Fin 4) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,0,0],#[0,0,0,4,0,0,0],#[0,0,0,0,0,0,0],#[3,4,6,2,3,3,3]] : Array (Array ℕ))[j.val]!)[g.val]!
+def QS (j : Fin 4) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,0,0],#[0,0,0,1,0,0,0],#[0,0,0,0,0,0,0],#[2,1,1,1,0,1,0]] : Array (Array ℕ))[j.val]!)[g.val]!
+def QC (j : Fin 4) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,0,0],#[0,0,0,1,0,0,0],#[0,0,0,0,0,0,0],#[2,3,3,1,0,3,0]] : Array (Array ℕ))[j.val]!)[g.val]!
+def T (g : Fin 7) : ℕ := 10-(d ((finRotate 7).symm g)).val
+
+theorem W_rows : ∀ i, (∑ g,W i g)=4 := by decide +kernel
+theorem U_total : (∑ i,U i)=13 := by decide +kernel
+theorem U_bound : ∀ i,U i≤3 := by decide +kernel
+theorem U_pair : ∀ i,U i+U (finRotate 7 i)=1+(d i).val := by decide +kernel
+theorem dst_pos : ∀ i,0<W i (dst i) := by decide +kernel
+theorem W_legal : ∀ i g,0<W i g → i≠g ∧ finRotate 7 i≠g := by decide +kernel
+theorem coeff_exact : ∀ j g,
+    (∑ i, if d i=j then W i g else 0)=QW j g ∧
+    (∑ i : Fin 7, if d i=j ∧ g=dst i then (1:ℕ) else 0)=QS j g ∧
+    (∑ i, if d i=j ∧ g=dst i then U i else 0)=QC j g := by decide +kernel
+theorem quota_active : ∀ j g,
+    (QW j g=0 → QS j g=0 ∧ QC j g=0) ∧
+    (0<QW j g → 2*j.val+1≤T g) := by decide +kernel
+
+theorem quota_formula (n s : ℕ) (j : Fin 4) (g : Fin 7) :
+    groupedQuota0411 d (A n s) j g=n*QW j g+s*QS j g+QC j g := by
+  unfold groupedQuota0411
+  have term (i : Fin 7) :
+      (if d i=j then A n s i g else 0)=
+        n*(if d i=j then W i g else 0)+
+        s*(if d i=j ∧ g=dst i then 1 else 0)+(if d i=j ∧ g=dst i then U i else 0) := by
+    by_cases hD : d i=j <;> by_cases hG : g=dst i <;> simp [A,hD,hG,add_assoc]
+  simp_rw [term,Finset.sum_add_distrib,←Finset.mul_sum]
+  rw [(coeff_exact j g).1,(coeff_exact j g).2.1,(coeff_exact j g).2.2]
+
+theorem total (n s : ℕ) : (∑ i,M n s i)=7*(4*n+s)+13 := by
+  simp [M,Finset.sum_add_distrib,U_total,Finset.sum_const]
+
+theorem row (n s : ℕ) (i : Fin 7) : (∑ g,A n s i g)=M n s i := by
+  unfold A
+  rw [Finset.sum_add_distrib,←Finset.mul_sum,W_rows]
+  rw [Nat.mul_comm n 4]
+  simp [M,Finset.sum_ite_eq',add_assoc]
+
+theorem A_support (n s : ℕ) (i g : Fin 7) (h : 0<A n s i g) : 0<W i g := by
+  by_contra! hz
+  have hn : W i g=0 := by omega
+  have hne : g≠dst i := by
+    intro he
+    rw [he] at hn
+    exact (Nat.ne_of_gt (dst_pos i)) hn
+  simp [A,hn,hne] at h
+
+theorem chunks {n s : ℕ} (hn : 32≤n) (i g : Fin 7) :
+    A n s i g=0 ∨ (d i).val+1≤A n s i g := by
+  by_cases h : A n s i g=0
+  · exact Or.inl h
+  right
+  have hw := A_support n s i g (Nat.pos_of_ne_zero h)
+  have hmul : n*1≤n*W i g := Nat.mul_le_mul_left _ (by omega)
+  have hd := (d i).isLt
+  unfold A
+  omega
+
+theorem legal (n s : ℕ) (i g : Fin 7) (h : 0<A n s i g) :
+    i≠g ∧ finRotate 7 i≠g := W_legal i g (A_support n s i g h)
+
+theorem owner_bound {n s : ℕ} (hn : 32≤n) (g : Fin 7) :
+    M n s g≤2*(4*n+s)+1 := by
+  have := U_bound g
+  unfold M
+  omega
+
+theorem pair (n s : ℕ) (g : Fin 7) :
+    M n s g+M n s ((finRotate 7).symm g)=
+      2*(4*n+s)+1+(d ((finRotate 7).symm g)).val := by
+  have h := U_pair ((finRotate 7).symm g)
+  rw [Equiv.apply_symm_apply] at h
+  unfold M
+  omega
+
+theorem room (n s : ℕ) (g : Fin 7) :
+    M n s g+M n s ((finRotate 7).symm g)<2*(4*n+s)+11 := by
+  have hd := (d ((finRotate 7).symm g)).isLt
+  rw [pair]
+  omega
+
+theorem full (n s : ℕ) (g : Fin 7) :
+    2*(4*n+s)+1≤M n s g+M n s ((finRotate 7).symm g) := by
+  rw [pair]
+  omega
+
+theorem t_exact (n s : ℕ) (g : Fin 7) :
+    2*(4*n+s)+11-(M n s g+M n s ((finRotate 7).symm g))=T g := by
+  rw [pair]
+  unfold T
+  omega
+
+theorem class_exact {n s : ℕ} (hn : 32≤n) (i : Fin 7) :
+    2*(4*n+s)+1-M n s (finRotate 7 i)+(d i).val=M n s i := by
+  have h := U_pair i
+  have hb := owner_bound (s:=s) hn (finRotate 7 i)
+  unfold M at *
+  omega
+
+theorem actual_size (n s : ℕ) (g : Fin 7) (j : Fin 4)
+    (h : 0<groupedQuota0411 d (A n s) j g) :
+    2*j.val+1≤2*(4*n+s)+11-(M n s g+M n s ((finRotate 7).symm g)) := by
+  rw [t_exact]
+  apply (quota_active j g).2
+  by_contra! hz
+  have hz' : QW j g=0 := by omega
+  obtain ⟨hs,hc⟩ := (quota_active j g).1 hz'
+  rw [quota_formula,hz',hs,hc] at h
+  simp at h
+
+#print axioms quota_formula
+#print axioms class_exact
+#print axioms actual_size
+end RectangularH3.EarlyTransport46.OddSevenGroupedT50450
+
+
+=== OddSevenGroupedT3Shape0450 SHA b7edee26f7ea7df61b85a9d3d5923eba7960f0fe251a00ffccb03aab0e030792 ===
+import EarlyGroupedGate0411
+
+namespace RectangularH3.EarlyTransport46.OddSevenGroupedT30450
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+def U (i : Fin 7) : ℕ := (#[2,1,0,2,1,2,1] : Array ℕ)[i.val]!
+def d (i : Fin 7) : Fin 3 := (#[2,0,1,2,2,2,2] : Array (Fin 3))[i.val]!
+def W (i g : Fin 7) : ℕ := ((#[#[0,0,1,6,0,2,0],#[0,0,0,0,0,9,0],#[0,6,0,0,0,2,1],#[0,0,7,0,0,2,0],#[0,0,4,0,0,0,5],#[5,0,0,4,0,0,0],#[0,2,2,0,5,0,0]] : Array (Array ℕ))[i.val]!)[g.val]!
+def dst (i : Fin 7) : Fin 7 := (#[2,5,1,2,2,0,1] : Array (Fin 7))[i.val]!
+def M (n s : ℕ) (i : Fin 7) : ℕ := 9*n+s+U i
+def A (n s : ℕ) (i g : Fin 7) : ℕ :=
+  n*W i g+(if g=dst i then s+U i else 0)
+
+def QW (j : Fin 3) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,9,0],#[0,6,0,0,0,2,1],#[5,2,14,10,5,4,5]] : Array (Array ℕ))[j.val]!)[g.val]!
+def QS (j : Fin 3) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,1,0],#[0,1,0,0,0,0,0],#[1,1,3,0,0,0,0]] : Array (Array ℕ))[j.val]!)[g.val]!
+def QC (j : Fin 3) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,1,0],#[0,0,0,0,0,0,0],#[2,1,5,0,0,0,0]] : Array (Array ℕ))[j.val]!)[g.val]!
+def T (g : Fin 7) : ℕ := 8-(d ((finRotate 7).symm g)).val
+
+theorem W_rows : ∀ i, (∑ g,W i g)=9 := by decide +kernel
+theorem U_total : (∑ i,U i)=9 := by decide +kernel
+theorem U_bound : ∀ i,U i≤3 := by decide +kernel
+theorem U_pair : ∀ i,U i+U (finRotate 7 i)=1+(d i).val := by decide +kernel
+theorem dst_pos : ∀ i,0<W i (dst i) := by decide +kernel
+theorem W_legal : ∀ i g,0<W i g → i≠g ∧ finRotate 7 i≠g := by decide +kernel
+theorem coeff_exact : ∀ j g,
+    (∑ i, if d i=j then W i g else 0)=QW j g ∧
+    (∑ i : Fin 7, if d i=j ∧ g=dst i then (1:ℕ) else 0)=QS j g ∧
+    (∑ i, if d i=j ∧ g=dst i then U i else 0)=QC j g := by decide +kernel
+theorem quota_active : ∀ j g,
+    (QW j g=0 → QS j g=0 ∧ QC j g=0) ∧
+    (0<QW j g → 2*j.val+1≤T g) := by decide +kernel
+
+theorem quota_formula (n s : ℕ) (j : Fin 3) (g : Fin 7) :
+    groupedQuota0411 d (A n s) j g=n*QW j g+s*QS j g+QC j g := by
+  unfold groupedQuota0411
+  have term (i : Fin 7) :
+      (if d i=j then A n s i g else 0)=
+        n*(if d i=j then W i g else 0)+
+        s*(if d i=j ∧ g=dst i then 1 else 0)+(if d i=j ∧ g=dst i then U i else 0) := by
+    by_cases hD : d i=j <;> by_cases hG : g=dst i <;> simp [A,hD,hG,add_assoc]
+  simp_rw [term,Finset.sum_add_distrib,←Finset.mul_sum]
+  rw [(coeff_exact j g).1,(coeff_exact j g).2.1,(coeff_exact j g).2.2]
+
+theorem total (n s : ℕ) : (∑ i,M n s i)=7*(9*n+s)+9 := by
+  simp [M,Finset.sum_add_distrib,U_total,Finset.sum_const]
+
+theorem row (n s : ℕ) (i : Fin 7) : (∑ g,A n s i g)=M n s i := by
+  unfold A
+  rw [Finset.sum_add_distrib,←Finset.mul_sum,W_rows]
+  rw [Nat.mul_comm n 9]
+  simp [M,Finset.sum_ite_eq',add_assoc]
+
+theorem A_support (n s : ℕ) (i g : Fin 7) (h : 0<A n s i g) : 0<W i g := by
+  by_contra! hz
+  have hn : W i g=0 := by omega
+  have hne : g≠dst i := by
+    intro he
+    rw [he] at hn
+    exact (Nat.ne_of_gt (dst_pos i)) hn
+  simp [A,hn,hne] at h
+
+theorem chunks {n s : ℕ} (hn : 3≤n) (i g : Fin 7) :
+    A n s i g=0 ∨ (d i).val+1≤A n s i g := by
+  by_cases h : A n s i g=0
+  · exact Or.inl h
+  right
+  have hw := A_support n s i g (Nat.pos_of_ne_zero h)
+  have hmul : n*1≤n*W i g := Nat.mul_le_mul_left _ (by omega)
+  have hd := (d i).isLt
+  unfold A
+  omega
+
+theorem legal (n s : ℕ) (i g : Fin 7) (h : 0<A n s i g) :
+    i≠g ∧ finRotate 7 i≠g := W_legal i g (A_support n s i g h)
+
+theorem owner_bound {n s : ℕ} (hn : 3≤n) (g : Fin 7) :
+    M n s g≤2*(9*n+s)+1 := by
+  have := U_bound g
+  unfold M
+  omega
+
+theorem pair (n s : ℕ) (g : Fin 7) :
+    M n s g+M n s ((finRotate 7).symm g)=
+      2*(9*n+s)+1+(d ((finRotate 7).symm g)).val := by
+  have h := U_pair ((finRotate 7).symm g)
+  rw [Equiv.apply_symm_apply] at h
+  unfold M
+  omega
+
+theorem room (n s : ℕ) (g : Fin 7) :
+    M n s g+M n s ((finRotate 7).symm g)<2*(9*n+s)+9 := by
+  have hd := (d ((finRotate 7).symm g)).isLt
+  rw [pair]
+  omega
+
+theorem full (n s : ℕ) (g : Fin 7) :
+    2*(9*n+s)+1≤M n s g+M n s ((finRotate 7).symm g) := by
+  rw [pair]
+  omega
+
+theorem t_exact (n s : ℕ) (g : Fin 7) :
+    2*(9*n+s)+9-(M n s g+M n s ((finRotate 7).symm g))=T g := by
+  rw [pair]
+  unfold T
+  omega
+
+theorem class_exact {n s : ℕ} (hn : 3≤n) (i : Fin 7) :
+    2*(9*n+s)+1-M n s (finRotate 7 i)+(d i).val=M n s i := by
+  have h := U_pair i
+  have hb := owner_bound (s:=s) hn (finRotate 7 i)
+  unfold M at *
+  omega
+
+theorem actual_size (n s : ℕ) (g : Fin 7) (j : Fin 3)
+    (h : 0<groupedQuota0411 d (A n s) j g) :
+    2*j.val+1≤2*(9*n+s)+9-(M n s g+M n s ((finRotate 7).symm g)) := by
+  rw [t_exact]
+  apply (quota_active j g).2
+  by_contra! hz
+  have hz' : QW j g=0 := by omega
+  obtain ⟨hs,hc⟩ := (quota_active j g).1 hz'
+  rw [quota_formula,hz',hs,hc] at h
+  simp at h
+
+#print axioms quota_formula
+#print axioms class_exact
+#print axioms actual_size
+end RectangularH3.EarlyTransport46.OddSevenGroupedT30450
+
+
+=== OddSevenGroupedT3Short0450 SHA ed60547ad3cc34489aca30868c6960305de8a75b217de72de33b1bb176e33210 ===
+import EarlyGroupedGate0411
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+/-- Three common affine allocations, one per rank stratum of the short
+third diagonal. Only their arithmetic gate membership is checked. -/
+private def M (m : ℕ) (i : Fin 7) : ℕ :=
+  if m≤6 then m+(#[1,1,1,1,1,1,1] : Array ℕ)[i.val]! else
+  if m≤19 then m+(#[2,1,2,1,1,1,0] : Array ℕ)[i.val]! else
+  m+(#[2,1,0,2,1,2,1] : Array ℕ)[i.val]!
+
+private def d (m : ℕ) (i : Fin 7) : Fin 3 :=
+  if m≤6 then (#[1,1,1,1,1,1,1] : Array (Fin 3))[i.val]! else
+  if m≤19 then (#[2,2,2,1,1,0,1] : Array (Fin 3))[i.val]! else
+  (#[2,0,1,2,2,2,2] : Array (Fin 3))[i.val]!
+
+private def alloc0 (m : ℕ) (i g : Fin 7) : ℕ :=
+  if i=0 ∧ g=2 then (m-3)+4 else
+  if i=1 ∧ g=5 then (m-3)+4 else
+  if i=2 ∧ g=4 then (m-3)+4 else
+  if i=3 ∧ g=1 then (m-3)+4 else
+  if i=4 ∧ g=6 then (m-3)+4 else
+  if i=5 ∧ g=0 then (m-3)+4 else
+  if i=6 ∧ g=3 then (m-3)+4 else
+  0
+
+private def alloc1 (m : ℕ) (i g : Fin 7) : ℕ :=
+  if i=0 ∧ g=3 then 5 else
+  if i=0 ∧ g=4 then (m-7)+4 else
+  if i=1 ∧ g=0 then 5 else
+  if i=1 ∧ g=5 then (m-7)+3 else
+  if i=2 ∧ g=6 then (m-7)+9 else
+  if i=3 ∧ g=0 then (m-7)+3 else
+  if i=3 ∧ g=2 then 3 else
+  if i=3 ∧ g=6 then 2 else
+  if i=4 ∧ g=2 then 2 else
+  if i=4 ∧ g=3 then 4 else
+  if i=4 ∧ g=6 then (m-7)+2 else
+  if i=5 ∧ g=1 then (m-7)+8 else
+  if i=6 ∧ g=1 then (m-7)+2 else
+  if i=6 ∧ g=2 then 3 else
+  if i=6 ∧ g=5 then 2 else
+  0
+
+private def alloc2 (m : ℕ) (i g : Fin 7) : ℕ :=
+  if i=0 ∧ g=2 then (m-20)+12 else
+  if i=0 ∧ g=6 then 10 else
+  if i=1 ∧ g=0 then (m-20)+21 else
+  if i=2 ∧ g=4 then (m-20)+20 else
+  if i=3 ∧ g=1 then (m-20)+7 else
+  if i=3 ∧ g=5 then 15 else
+  if i=4 ∧ g=0 then (m-20)+21 else
+  if i=5 ∧ g=3 then (m-20)+22 else
+  if i=6 ∧ g=2 then (m-20)+21 else
+  0
+
+private def A (m : ℕ) (i g : Fin 7) : ℕ :=
+  if m≤6 then alloc0 m i g else if m≤19 then alloc1 m i g else alloc2 m i g
+
+private theorem cert0 (x : Fin 4) :
+    GroupedBudget0411 (2*(3+x.val)+1) (2*(3+x.val)+9)
+      (expected 7 (2*(3+x.val)+1) (2*(3+x.val)+9))
+      (M (3+x.val)) (d (3+x.val)) (A (3+x.val)) := by
+  unfold GroupedBudget0411 groupedQuota0411
+  revert x
+  decide +kernel
+
+private theorem cert1 (x : Fin 13) :
+    GroupedBudget0411 (2*(7+x.val)+1) (2*(7+x.val)+9)
+      (expected 7 (2*(7+x.val)+1) (2*(7+x.val)+9))
+      (M (7+x.val)) (d (7+x.val)) (A (7+x.val)) := by
+  unfold GroupedBudget0411 groupedQuota0411
+  revert x
+  decide +kernel
+
+private theorem cert2 (x : Fin 7) :
+    GroupedBudget0411 (2*(20+x.val)+1) (2*(20+x.val)+9)
+      (expected 7 (2*(20+x.val)+1) (2*(20+x.val)+9))
+      (M (20+x.val)) (d (20+x.val)) (A (20+x.val)) := by
+  unfold GroupedBudget0411 groupedQuota0411
+  revert x
+  decide +kernel
+
+theorem grouped_hit_odd_seven_t3_short0450 {m : ℕ} (hm : 3≤m) (hu : m≤26) :
+    activeGroupedHit0411 7 (2*m+1) (2*m+9) := by
+  by_cases h6 : m≤6
+  · let x : Fin 4 := ⟨m-3,by omega⟩
+    have he : 3+x.val=m := by dsimp [x];omega
+    have h := cert0 x
+    rw [he] at h
+    exact ⟨M m,3,d m,A m,h⟩
+  by_cases h19 : m≤19
+  · let x : Fin 13 := ⟨m-7,by omega⟩
+    have he : 7+x.val=m := by dsimp [x];omega
+    have h := cert1 x
+    rw [he] at h
+    exact ⟨M m,3,d m,A m,h⟩
+  let x : Fin 7 := ⟨m-20,by omega⟩
+  have he : 20+x.val=m := by dsimp [x];omega
+  have h := cert2 x
+  rw [he] at h
+  exact ⟨M m,3,d m,A m,h⟩
+
+theorem grid_odd_seven_t3_short0450 {m : ℕ} (hm : 3≤m) (hu : m≤26) :
+    GridSpan 7 (2*m+1) (2*m+9) (expected 7 (2*m+1) (2*m+9)) :=
+  grid_of_active_grouped_gate0411 (by decide) (grouped_hit_odd_seven_t3_short0450 hm hu)
+
+#print axioms grouped_hit_odd_seven_t3_short0450
+#print axioms grid_odd_seven_t3_short0450
+end RectangularH3.EarlyTransport46
+
+
+=== OddSevenGroupedT5Budget0450 SHA ec2d49284dcbca7278d53ee324a55908e7b5d1ef2ab2ecc04521be2a64940038 ===
+import OddSevenGroupedT5Shape0450
+
+namespace RectangularH3.EarlyTransport46.OddSevenGroupedT50450
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+private theorem slot0 (n s : ℕ) (hn : 32≤n) (hs : s<4) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n s) j 0+T 0-1)/T 0))≤
+      2*(4*n+s)+1-M n s 0 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+7-1)/7)+(2*((n*0+s*0+0+7-1)/7)+(3*((n*0+s*0+0+7-1)/7)+(4*((n*3+s*2+2+7-1)/7))))≤2*(4*n+s)+1-(4*n+s+3)
+  omega
+
+private theorem slot1 (n s : ℕ) (hn : 32≤n) (hs : s<4) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n s) j 1+T 1-1)/T 1))≤
+      2*(4*n+s)+1-M n s 1 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+7-1)/7)+(2*((n*0+s*0+0+7-1)/7)+(3*((n*0+s*0+0+7-1)/7)+(4*((n*4+s*1+3+7-1)/7))))≤2*(4*n+s)+1-(4*n+s+1)
+  omega
+
+private theorem slot2 (n s : ℕ) (hn : 32≤n) (hs : s<4) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n s) j 2+T 2-1)/T 2))≤
+      2*(4*n+s)+1-M n s 2 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+9-1)/9)+(2*((n*0+s*0+0+9-1)/9)+(3*((n*0+s*0+0+9-1)/9)+(4*((n*6+s*1+3+9-1)/9))))≤2*(4*n+s)+1-(4*n+s+1)
+  omega
+
+private theorem slot3 (n s : ℕ) (hn : 32≤n) (hs : s<4) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n s) j 3+T 3-1)/T 3))≤
+      2*(4*n+s)+1-M n s 3 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+7-1)/7)+(2*((n*4+s*1+1+7-1)/7)+(3*((n*0+s*0+0+7-1)/7)+(4*((n*2+s*1+1+7-1)/7))))≤2*(4*n+s)+1-(4*n+s+3)
+  omega
+
+private theorem slot4 (n s : ℕ) (hn : 32≤n) (hs : s<4) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n s) j 4+T 4-1)/T 4))≤
+      2*(4*n+s)+1-M n s 4 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+7-1)/7)+(2*((n*0+s*0+0+7-1)/7)+(3*((n*0+s*0+0+7-1)/7)+(4*((n*3+s*0+0+7-1)/7))))≤2*(4*n+s)+1-(4*n+s+1)
+  omega
+
+private theorem slot5 (n s : ℕ) (hn : 32≤n) (hs : s<4) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n s) j 5+T 5-1)/T 5))≤
+      2*(4*n+s)+1-M n s 5 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+7-1)/7)+(2*((n*0+s*0+0+7-1)/7)+(3*((n*0+s*0+0+7-1)/7)+(4*((n*3+s*1+3+7-1)/7))))≤2*(4*n+s)+1-(4*n+s+3)
+  omega
+
+private theorem slot6 (n s : ℕ) (hn : 32≤n) (hs : s<4) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n s) j 6+T 6-1)/T 6))≤
+      2*(4*n+s)+1-M n s 6 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+7-1)/7)+(2*((n*0+s*0+0+7-1)/7)+(3*((n*0+s*0+0+7-1)/7)+(4*((n*3+s*0+0+7-1)/7))))≤2*(4*n+s)+1-(4*n+s+1)
+  omega
+
+private theorem delivery0 (n s : ℕ) (_hn : 32≤n) (_hs : s<4) :
+    (2*(4*n+s)+1-M n s 0)*T 0≤7*(4*n+s)+13-M n s 0-
+      M n s ((finRotate 7).symm 0)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n s) j 0 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(4*n+s)+1-(4*n+s+3))*7≤
+    7*(4*n+s)+13-(4*n+s+3)-(4*n+s+1)+(0*(n*0+s*0+0)+(1*(n*0+s*0+0)+(2*(n*0+s*0+0)+(3*(n*3+s*2+2)))))
+  omega
+
+private theorem delivery1 (n s : ℕ) (_hn : 32≤n) (_hs : s<4) :
+    (2*(4*n+s)+1-M n s 1)*T 1≤7*(4*n+s)+13-M n s 1-
+      M n s ((finRotate 7).symm 1)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n s) j 1 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(4*n+s)+1-(4*n+s+1))*7≤
+    7*(4*n+s)+13-(4*n+s+1)-(4*n+s+3)+(0*(n*0+s*0+0)+(1*(n*0+s*0+0)+(2*(n*0+s*0+0)+(3*(n*4+s*1+3)))))
+  omega
+
+private theorem delivery2 (n s : ℕ) (_hn : 32≤n) (hs : s<4) :
+    (2*(4*n+s)+1-M n s 2)*T 2≤7*(4*n+s)+13-M n s 2-
+      M n s ((finRotate 7).symm 2)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n s) j 2 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(4*n+s)+1-(4*n+s+1))*9≤
+    7*(4*n+s)+13-(4*n+s+1)-(4*n+s+1)+(0*(n*0+s*0+0)+(1*(n*0+s*0+0)+(2*(n*0+s*0+0)+(3*(n*6+s*1+3)))))
+  omega
+
+private theorem delivery3 (n s : ℕ) (_hn : 32≤n) (hs : s<4) :
+    (2*(4*n+s)+1-M n s 3)*T 3≤7*(4*n+s)+13-M n s 3-
+      M n s ((finRotate 7).symm 3)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n s) j 3 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(4*n+s)+1-(4*n+s+3))*7≤
+    7*(4*n+s)+13-(4*n+s+3)-(4*n+s+1)+(0*(n*0+s*0+0)+(1*(n*4+s*1+1)+(2*(n*0+s*0+0)+(3*(n*2+s*1+1)))))
+  omega
+
+private theorem delivery4 (n s : ℕ) (_hn : 32≤n) (hs : s<4) :
+    (2*(4*n+s)+1-M n s 4)*T 4≤7*(4*n+s)+13-M n s 4-
+      M n s ((finRotate 7).symm 4)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n s) j 4 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(4*n+s)+1-(4*n+s+1))*7≤
+    7*(4*n+s)+13-(4*n+s+1)-(4*n+s+3)+(0*(n*0+s*0+0)+(1*(n*0+s*0+0)+(2*(n*0+s*0+0)+(3*(n*3+s*0+0)))))
+  omega
+
+private theorem delivery5 (n s : ℕ) (_hn : 32≤n) (hs : s<4) :
+    (2*(4*n+s)+1-M n s 5)*T 5≤7*(4*n+s)+13-M n s 5-
+      M n s ((finRotate 7).symm 5)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n s) j 5 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(4*n+s)+1-(4*n+s+3))*7≤
+    7*(4*n+s)+13-(4*n+s+3)-(4*n+s+1)+(0*(n*0+s*0+0)+(1*(n*0+s*0+0)+(2*(n*0+s*0+0)+(3*(n*3+s*1+3)))))
+  omega
+
+private theorem delivery6 (n s : ℕ) (_hn : 32≤n) (hs : s<4) :
+    (2*(4*n+s)+1-M n s 6)*T 6≤7*(4*n+s)+13-M n s 6-
+      M n s ((finRotate 7).symm 6)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n s) j 6 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(4*n+s)+1-(4*n+s+1))*7≤
+    7*(4*n+s)+13-(4*n+s+1)-(4*n+s+3)+(0*(n*0+s*0+0)+(1*(n*0+s*0+0)+(2*(n*0+s*0+0)+(3*(n*3+s*0+0)))))
+  omega
+
+
+theorem slot (n s : ℕ) (hn : 32≤n) (hs : s<4) (g : Fin 7) :
+    let t := 2*(4*n+s)+11-(M n s g+M n s ((finRotate 7).symm g))
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n s) j g+t-1)/t))≤
+      2*(4*n+s)+1-M n s g := by
+  dsimp only
+  rw [t_exact]
+  fin_cases g
+  · exact slot0 n s hn hs
+  · exact slot1 n s hn hs
+  · exact slot2 n s hn hs
+  · exact slot3 n s hn hs
+  · exact slot4 n s hn hs
+  · exact slot5 n s hn hs
+  · exact slot6 n s hn hs
+
+theorem delivery_nat (n s : ℕ) (hn : 32≤n) (hs : s<4) (g : Fin 7) :
+    (2*(4*n+s)+1-M n s g)*T g≤7*(4*n+s)+13-M n s g-
+      M n s ((finRotate 7).symm g)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n s) j g := by
+  fin_cases g
+  · exact delivery0 n s hn hs
+  · exact delivery1 n s hn hs
+  · exact delivery2 n s hn hs
+  · exact delivery3 n s hn hs
+  · exact delivery4 n s hn hs
+  · exact delivery5 n s hn hs
+  · exact delivery6 n s hn hs
+
+theorem delivery (n s : ℕ) (hn : 32≤n) (hs : s<4) (g : Fin 7) :
+    let t := 2*(4*n+s)+11-(M n s g+M n s ((finRotate 7).symm g))
+    ((((2*(4*n+s)+1-M n s g)*t : ℕ):ℤ)-
+      ((7*(4*n+s)+13-M n s g-M n s ((finRotate 7).symm g):ℕ):ℤ))≤
+        ∑ j : Fin 4,(j.val*groupedQuota0411 d (A n s) j g : ℕ) := by
+  dsimp only
+  rw [t_exact]
+  have h := delivery_nat n s hn hs g
+  have hi := Int.ofNat_le.mpr h
+  simp only [Nat.cast_add] at hi
+  omega
+
+theorem grouped_budget (n s : ℕ) (hn : 32≤n) (hs : s<4) :
+    GroupedBudget0411 (2*(4*n+s)+1) (2*(4*n+s)+11) (7*(4*n+s)+13)
+      (M n s) d (A n s) :=
+  ⟨total n s,row n s,chunks hn,legal n s,owner_bound hn,room n s,full n s,
+    class_exact hn,actual_size n s,slot n s hn hs,delivery n s hn hs⟩
+
+#print axioms grouped_budget
+end RectangularH3.EarlyTransport46.OddSevenGroupedT50450
+
+
+=== OddSevenGroupedT5Exit0450 SHA 0ce44348bc0493247910eb4c3f83e62a81ae8e065c319cffc50d64c2555ac2b0 ===
+import OddSevenGroupedT5Budget0450
+import Plateau
+import Mathlib.Tactic.Linarith
+
+namespace RectangularH3.EarlyTransport46
+open scoped Nat
+open RectangularH3.Backwards107
+
+theorem expected_odd_seven_t5_0450 {m : ℕ} (hm : 128≤m) :
+    expected 7 (2*m+1) (2*m+11)=7*m+13 := by
+  unfold expected
+  rw [show 7+(2*m+1)+(2*m+11)-2=4*m+17 by omega]
+  apply (ceil_eq_iff (show 0<4*m+17 by omega) (show 0<7*m+13 by omega)).mpr
+  rw [show 7*m+13-1=7*m+12 by omega]
+  constructor <;> nlinarith only [hm]
+
+/-- Every m≥128, not a selected congruence class. Write m=4n+s with
+0≤s<4. The same physical grouped allocation realizes all residues. -/
+theorem grouped_hit_odd_seven_t5_0450 {m : ℕ} (hm : 128≤m) :
+    activeGroupedHit0411 7 (2*m+1) (2*m+11) := by
+  let n := m/4
+  let s := m%4
+  have hn : 32≤n := by dsimp [n]; omega
+  have hs : s<4 := by dsimp [s]; omega
+  have he : 4*n+s=m := by dsimp [n,s]; omega
+  have h := OddSevenGroupedT50450.grouped_budget n s hn hs
+  rw [he] at h
+  unfold activeGroupedHit0411 ActiveGroupedGate0411
+  rw [expected_odd_seven_t5_0450 hm]
+  exact ⟨OddSevenGroupedT50450.M n s,4,OddSevenGroupedT50450.d,
+    OddSevenGroupedT50450.A n s,h⟩
+
+theorem grid_odd_seven_t5_0450 {m : ℕ} (hm : 128≤m) :
+    GridSpan 7 (2*m+1) (2*m+11) (expected 7 (2*m+1) (2*m+11)) :=
+  grid_of_active_grouped_gate0411 (by decide) (grouped_hit_odd_seven_t5_0450 hm)
+
+#print axioms grid_odd_seven_t5_0450
+#print axioms grouped_hit_odd_seven_t5_0450
+end RectangularH3.EarlyTransport46
+
+
+=== OddSevenT5EmptyP310450 SHA 49f2c6ddab44a31be25a668e46fd41e29cbf9877d9acfa307a859af8bc81598c ===
+import OddSevenGroupedT5Exit0450
+import OddFiveCutP300411
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+
+/-- Actual P31 is already an afterHit of the grouped scope. The infinite
+fifth-diagonal branch is therefore literally absent, with no Cap premise. -/
+theorem no_odd_seven_t5_p31_0450 {m : ℕ} (hm : 128≤m) :
+    ¬ scopeAfterOddFiveBottom0411 7 (2*m+1) (2*m+11) := by
+  intro h
+  exact h.1.2.2 (grouped_hit_odd_seven_t5_0450 hm)
+
+theorem no_odd_seven_t5_shape_p31_0450 {b c : ℕ}
+    (hb : 257≤b) (ho : b%2=1) (hc : c=b+10) :
+    ¬ scopeAfterOddFiveBottom0411 7 b c := by
+  let m := b/2
+  have hm : 128≤m := by dsimp [m];omega
+  have he : b=2*m+1 := by dsimp [m];omega
+  have hf : c=2*m+11 := by omega
+  rw [he,hf]
+  exact no_odd_seven_t5_p31_0450 hm
+
+#print axioms no_odd_seven_t5_p31_0450
+#print axioms no_odd_seven_t5_shape_p31_0450
+end RectangularH3.Backwards107
+
+
+=== OddSevenGroupedT3Budget0450 SHA 7446f3caa38f45be53c70e98de3f3ae67512a2a2a7fa11d71e89d33933d6c4fb ===
+import OddSevenGroupedT3Shape0450
+
+namespace RectangularH3.EarlyTransport46.OddSevenGroupedT30450
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+private theorem slot0 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (∑ j : Fin 3,(j.val+1)*((groupedQuota0411 d (A n s) j 0+T 0-1)/T 0))≤
+      2*(9*n+s)+1-M n s 0 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+6-1)/6)+(2*((n*0+s*0+0+6-1)/6)+(3*((n*5+s*1+2+6-1)/6)))≤2*(9*n+s)+1-(9*n+s+2)
+  omega
+
+private theorem slot1 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (∑ j : Fin 3,(j.val+1)*((groupedQuota0411 d (A n s) j 1+T 1-1)/T 1))≤
+      2*(9*n+s)+1-M n s 1 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+6-1)/6)+(2*((n*6+s*1+0+6-1)/6)+(3*((n*2+s*1+1+6-1)/6)))≤2*(9*n+s)+1-(9*n+s+1)
+  omega
+
+private theorem slot2 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (∑ j : Fin 3,(j.val+1)*((groupedQuota0411 d (A n s) j 2+T 2-1)/T 2))≤
+      2*(9*n+s)+1-M n s 2 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+8-1)/8)+(2*((n*0+s*0+0+8-1)/8)+(3*((n*14+s*3+5+8-1)/8)))≤2*(9*n+s)+1-(9*n+s+0)
+  omega
+
+private theorem slot3 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (∑ j : Fin 3,(j.val+1)*((groupedQuota0411 d (A n s) j 3+T 3-1)/T 3))≤
+      2*(9*n+s)+1-M n s 3 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+7-1)/7)+(2*((n*0+s*0+0+7-1)/7)+(3*((n*10+s*0+0+7-1)/7)))≤2*(9*n+s)+1-(9*n+s+2)
+  omega
+
+private theorem slot4 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (∑ j : Fin 3,(j.val+1)*((groupedQuota0411 d (A n s) j 4+T 4-1)/T 4))≤
+      2*(9*n+s)+1-M n s 4 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+6-1)/6)+(2*((n*0+s*0+0+6-1)/6)+(3*((n*5+s*0+0+6-1)/6)))≤2*(9*n+s)+1-(9*n+s+1)
+  omega
+
+private theorem slot5 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (∑ j : Fin 3,(j.val+1)*((groupedQuota0411 d (A n s) j 5+T 5-1)/T 5))≤
+      2*(9*n+s)+1-M n s 5 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*9+s*1+1+6-1)/6)+(2*((n*2+s*0+0+6-1)/6)+(3*((n*4+s*0+0+6-1)/6)))≤2*(9*n+s)+1-(9*n+s+2)
+  omega
+
+private theorem slot6 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (∑ j : Fin 3,(j.val+1)*((groupedQuota0411 d (A n s) j 6+T 6-1)/T 6))≤
+      2*(9*n+s)+1-M n s 6 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change 1*((n*0+s*0+0+6-1)/6)+(2*((n*1+s*0+0+6-1)/6)+(3*((n*5+s*0+0+6-1)/6)))≤2*(9*n+s)+1-(9*n+s+1)
+  omega
+
+private theorem delivery0 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (2*(9*n+s)+1-M n s 0)*T 0≤7*(9*n+s)+9-M n s 0-
+      M n s ((finRotate 7).symm 0)+∑ j : Fin 3,j.val*groupedQuota0411 d (A n s) j 0 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(9*n+s)+1-(9*n+s+2))*6≤
+    7*(9*n+s)+9-(9*n+s+2)-(9*n+s+1)+(0*(n*0+s*0+0)+(1*(n*0+s*0+0)+(2*(n*5+s*1+2))))
+  omega
+
+private theorem delivery1 (n s : ℕ) (_hn : 3≤n) (hs : s<9) :
+    (2*(9*n+s)+1-M n s 1)*T 1≤7*(9*n+s)+9-M n s 1-
+      M n s ((finRotate 7).symm 1)+∑ j : Fin 3,j.val*groupedQuota0411 d (A n s) j 1 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(9*n+s)+1-(9*n+s+1))*6≤
+    7*(9*n+s)+9-(9*n+s+1)-(9*n+s+2)+(0*(n*0+s*0+0)+(1*(n*6+s*1+0)+(2*(n*2+s*1+1))))
+  omega
+
+private theorem delivery2 (n s : ℕ) (_hn : 3≤n) (hs : s<9) :
+    (2*(9*n+s)+1-M n s 2)*T 2≤7*(9*n+s)+9-M n s 2-
+      M n s ((finRotate 7).symm 2)+∑ j : Fin 3,j.val*groupedQuota0411 d (A n s) j 2 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(9*n+s)+1-(9*n+s+0))*8≤
+    7*(9*n+s)+9-(9*n+s+0)-(9*n+s+1)+(0*(n*0+s*0+0)+(1*(n*0+s*0+0)+(2*(n*14+s*3+5))))
+  omega
+
+private theorem delivery3 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (2*(9*n+s)+1-M n s 3)*T 3≤7*(9*n+s)+9-M n s 3-
+      M n s ((finRotate 7).symm 3)+∑ j : Fin 3,j.val*groupedQuota0411 d (A n s) j 3 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(9*n+s)+1-(9*n+s+2))*7≤
+    7*(9*n+s)+9-(9*n+s+2)-(9*n+s+0)+(0*(n*0+s*0+0)+(1*(n*0+s*0+0)+(2*(n*10+s*0+0))))
+  omega
+
+private theorem delivery4 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (2*(9*n+s)+1-M n s 4)*T 4≤7*(9*n+s)+9-M n s 4-
+      M n s ((finRotate 7).symm 4)+∑ j : Fin 3,j.val*groupedQuota0411 d (A n s) j 4 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(9*n+s)+1-(9*n+s+1))*6≤
+    7*(9*n+s)+9-(9*n+s+1)-(9*n+s+2)+(0*(n*0+s*0+0)+(1*(n*0+s*0+0)+(2*(n*5+s*0+0))))
+  omega
+
+private theorem delivery5 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (2*(9*n+s)+1-M n s 5)*T 5≤7*(9*n+s)+9-M n s 5-
+      M n s ((finRotate 7).symm 5)+∑ j : Fin 3,j.val*groupedQuota0411 d (A n s) j 5 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(9*n+s)+1-(9*n+s+2))*6≤
+    7*(9*n+s)+9-(9*n+s+2)-(9*n+s+1)+(0*(n*9+s*1+1)+(1*(n*2+s*0+0)+(2*(n*4+s*0+0))))
+  omega
+
+private theorem delivery6 (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    (2*(9*n+s)+1-M n s 6)*T 6≤7*(9*n+s)+9-M n s 6-
+      M n s ((finRotate 7).symm 6)+∑ j : Fin 3,j.val*groupedQuota0411 d (A n s) j 6 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (2*(9*n+s)+1-(9*n+s+1))*6≤
+    7*(9*n+s)+9-(9*n+s+1)-(9*n+s+2)+(0*(n*0+s*0+0)+(1*(n*1+s*0+0)+(2*(n*5+s*0+0))))
+  omega
+
+theorem slot (n s : ℕ) (hn : 3≤n) (hs : s<9) (g : Fin 7) :
+    let t := 2*(9*n+s)+9-(M n s g+M n s ((finRotate 7).symm g))
+    (∑ j : Fin 3,(j.val+1)*((groupedQuota0411 d (A n s) j g+t-1)/t))≤
+      2*(9*n+s)+1-M n s g := by
+  dsimp only
+  rw [t_exact]
+  fin_cases g
+  · exact slot0 n s hn hs
+  · exact slot1 n s hn hs
+  · exact slot2 n s hn hs
+  · exact slot3 n s hn hs
+  · exact slot4 n s hn hs
+  · exact slot5 n s hn hs
+  · exact slot6 n s hn hs
+
+theorem delivery_nat (n s : ℕ) (hn : 3≤n) (hs : s<9) (g : Fin 7) :
+    (2*(9*n+s)+1-M n s g)*T g≤7*(9*n+s)+9-M n s g-
+      M n s ((finRotate 7).symm g)+∑ j : Fin 3,j.val*groupedQuota0411 d (A n s) j g := by
+  fin_cases g
+  · exact delivery0 n s hn hs
+  · exact delivery1 n s hn hs
+  · exact delivery2 n s hn hs
+  · exact delivery3 n s hn hs
+  · exact delivery4 n s hn hs
+  · exact delivery5 n s hn hs
+  · exact delivery6 n s hn hs
+
+theorem delivery (n s : ℕ) (hn : 3≤n) (hs : s<9) (g : Fin 7) :
+    let t := 2*(9*n+s)+9-(M n s g+M n s ((finRotate 7).symm g))
+    ((((2*(9*n+s)+1-M n s g)*t : ℕ):ℤ)-
+      ((7*(9*n+s)+9-M n s g-M n s ((finRotate 7).symm g):ℕ):ℤ))≤
+        ∑ j : Fin 3,(j.val*groupedQuota0411 d (A n s) j g : ℕ) := by
+  dsimp only
+  rw [t_exact]
+  have h := delivery_nat n s hn hs g
+  have hi := Int.ofNat_le.mpr h
+  simp only [Nat.cast_add] at hi
+  omega
+
+theorem grouped_budget (n s : ℕ) (hn : 3≤n) (hs : s<9) :
+    GroupedBudget0411 (2*(9*n+s)+1) (2*(9*n+s)+9) (7*(9*n+s)+9)
+      (M n s) d (A n s) :=
+  ⟨total n s,row n s,chunks hn,legal n s,owner_bound hn,room n s,full n s,
+    class_exact hn,actual_size n s,slot n s hn hs,delivery n s hn hs⟩
+
+#print axioms grouped_budget
+end RectangularH3.EarlyTransport46.OddSevenGroupedT30450
+
+
+=== OddSevenGroupedT3Exit0450 SHA 93b8373e5643f1dfdf4fbdc6dd33897d51dbd2e9ec7e7cecc49c9490ba73402c ===
+import OddSevenGroupedT3Budget0450
+import Plateau
+import Mathlib.Tactic.Linarith
+
+namespace RectangularH3.EarlyTransport46
+open scoped Nat
+open RectangularH3.Backwards107
+
+theorem expected_odd_seven_t3_0450 {m : ℕ} (hm : 27≤m) :
+    expected 7 (2*m+1) (2*m+9)=7*m+9 := by
+  unfold expected
+  rw [show 7+(2*m+1)+(2*m+9)-2=4*m+15 by omega]
+  apply (ceil_eq_iff (show 0<4*m+15 by omega) (show 0<7*m+9 by omega)).mpr
+  rw [show 7*m+9-1=7*m+8 by omega]
+  constructor <;> nlinarith only [hm]
+
+theorem grouped_hit_odd_seven_t3_0450 {m : ℕ} (hm : 27≤m) :
+    activeGroupedHit0411 7 (2*m+1) (2*m+9) := by
+  let n := m/9
+  let s := m%9
+  have hn : 3≤n := by dsimp [n]; omega
+  have hs : s<9 := by dsimp [s]; omega
+  have he : 9*n+s=m := by dsimp [n,s]; omega
+  have h := OddSevenGroupedT30450.grouped_budget n s hn hs
+  rw [he] at h
+  unfold activeGroupedHit0411 ActiveGroupedGate0411
+  rw [expected_odd_seven_t3_0450 hm]
+  exact ⟨OddSevenGroupedT30450.M n s,3,OddSevenGroupedT30450.d,
+    OddSevenGroupedT30450.A n s,h⟩
+
+theorem grid_odd_seven_t3_0450 {m : ℕ} (hm : 27≤m) :
+    GridSpan 7 (2*m+1) (2*m+9) (expected 7 (2*m+1) (2*m+9)) :=
+  grid_of_active_grouped_gate0411 (by decide) (grouped_hit_odd_seven_t3_0450 hm)
+
+#print axioms grid_odd_seven_t3_0450
+#print axioms grouped_hit_odd_seven_t3_0450
+end RectangularH3.EarlyTransport46
+
+
+=== OddSevenT3EmptyP310450 SHA afe1b841bfe654b2dc60162862849be296a335d4ad2b0a5571a6db6c5ce0a1bc ===
+import OddSevenGroupedT3Exit0450
+import OddFiveCutP300411
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+
+theorem no_odd_seven_t3_p31_0450 {m : ℕ} (hm : 27≤m) :
+    ¬ scopeAfterOddFiveBottom0411 7 (2*m+1) (2*m+9) := by
+  intro h
+  exact h.1.2.2 (grouped_hit_odd_seven_t3_0450 hm)
+
+theorem no_odd_seven_t3_shape_p31_0450 {b c : ℕ}
+    (hb : 55≤b) (ho : b%2=1) (hc : c=b+8) :
+    ¬ scopeAfterOddFiveBottom0411 7 b c := by
+  let m := b/2
+  have hm : 27≤m := by dsimp [m];omega
+  have he : b=2*m+1 := by dsimp [m];omega
+  have hf : c=2*m+9 := by omega
+  rw [he,hf]
+  exact no_odd_seven_t3_p31_0450 hm
+
+#print axioms no_odd_seven_t3_p31_0450
+#print axioms no_odd_seven_t3_shape_p31_0450
+end RectangularH3.Backwards107
+
+
+=== OddSevenT3FullEmptyP310450 SHA 0410483b45582fa9a54c48c7734f2dc61d35336e1e47c85074645284c2b046c7 ===
+import OddSevenGroupedT3Short0450
+import OddSevenT3EmptyP310450
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+
+theorem no_odd_seven_t3_full_p31_0450 {m : ℕ} (hm : 3≤m) :
+    ¬ scopeAfterOddFiveBottom0411 7 (2*m+1) (2*m+9) := by
+  by_cases hu : m≤26
+  · intro h
+    exact h.1.2.2 (grouped_hit_odd_seven_t3_short0450 hm hu)
+  · exact no_odd_seven_t3_p31_0450 (by omega)
+
+theorem no_odd_seven_t3_strict_p31_0450 {b c : ℕ}
+    (hS : Strict 7 b c) (ho : b%2=1) (hc : c=b+8) :
+    ¬ scopeAfterOddFiveBottom0411 7 b c := by
+  let m := b/2
+  have hb : 7≤b := hS.ordered₁
+  have hm : 3≤m := by dsimp [m];omega
+  have he : b=2*m+1 := by dsimp [m];omega
+  have hf : c=2*m+9 := by omega
+  rw [he,hf]
+  exact no_odd_seven_t3_full_p31_0450 hm
+
+#print axioms no_odd_seven_t3_full_p31_0450
+#print axioms no_odd_seven_t3_strict_p31_0450
+end RectangularH3.Backwards107
+
+
+=== OddSevenGroupedT5Short0450 SHA 01287edb9528af048ee08326be9c8bc74387ec69fbbdff3977f3c01a28852c9f ===
+import EarlyGroupedGate0411
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+/-- Three common affine allocations, one per rank stratum of the short
+third diagonal. Only their arithmetic gate membership is checked. -/
+private def M (m : ℕ) (i : Fin 7) : ℕ :=
+  if m≤5 then m+(#[0,2,1,1,2,1,2] : Array ℕ)[i.val]! else
+  if m≤10 then m+(#[1,1,1,2,2,1,2] : Array ℕ)[i.val]! else
+  m+(#[1,1,1,1,3,2,2] : Array ℕ)[i.val]!
+
+private def d (m : ℕ) (i : Fin 7) : Fin 5 :=
+  if m≤5 then (#[1,2,1,2,2,2,1] : Array (Fin 5))[i.val]! else
+  if m≤10 then (#[1,1,2,3,2,2,2] : Array (Fin 5))[i.val]! else
+  (#[1,1,1,3,4,3,2] : Array (Fin 5))[i.val]!
+
+private def alloc0 (m : ℕ) (i g : Fin 7) : ℕ :=
+  if i=0 ∧ g=4 then (m-4)+2 else
+  if i=0 ∧ g=6 then 2 else
+  if i=1 ∧ g=0 then (m-4)+6 else
+  if i=2 ∧ g=5 then (m-4)+5 else
+  if i=3 ∧ g=2 then (m-4)+5 else
+  if i=4 ∧ g=0 then (m-4)+3 else
+  if i=4 ∧ g=3 then 3 else
+  if i=5 ∧ g=3 then (m-4)+5 else
+  if i=6 ∧ g=1 then (m-4)+3 else
+  if i=6 ∧ g=5 then 3 else
+  0
+
+private def alloc1 (m : ℕ) (i g : Fin 7) : ℕ :=
+  if i=0 ∧ g=2 then 2 else
+  if i=0 ∧ g=3 then 2 else
+  if i=0 ∧ g=4 then (m-6)+3 else
+  if i=1 ∧ g=0 then (m-6)+7 else
+  if i=2 ∧ g=1 then (m-6)+7 else
+  if i=3 ∧ g=0 then 4 else
+  if i=3 ∧ g=5 then (m-6)+4 else
+  if i=4 ∧ g=3 then 4 else
+  if i=4 ∧ g=6 then (m-6)+4 else
+  if i=5 ∧ g=2 then (m-6)+4 else
+  if i=5 ∧ g=3 then 3 else
+  if i=6 ∧ g=1 then 5 else
+  if i=6 ∧ g=2 then (m-6)+3 else
+  0
+
+private def alloc2 (m : ℕ) (i g : Fin 7) : ℕ :=
+  if i=0 ∧ g=2 then 5 else
+  if i=0 ∧ g=4 then 2 else
+  if i=0 ∧ g=6 then (m-11)+5 else
+  if i=1 ∧ g=3 then (m-11)+4 else
+  if i=1 ∧ g=5 then 8 else
+  if i=2 ∧ g=0 then 7 else
+  if i=2 ∧ g=5 then 2 else
+  if i=2 ∧ g=6 then (m-11)+3 else
+  if i=3 ∧ g=1 then (m-11)+12 else
+  if i=4 ∧ g=2 then (m-11)+6 else
+  if i=4 ∧ g=3 then 8 else
+  if i=5 ∧ g=0 then (m-11)+6 else
+  if i=5 ∧ g=4 then 7 else
+  if i=6 ∧ g=1 then 5 else
+  if i=6 ∧ g=2 then 3 else
+  if i=6 ∧ g=3 then (m-11)+5 else
+  0
+
+private def A (m : ℕ) (i g : Fin 7) : ℕ :=
+  if m≤5 then alloc0 m i g else if m≤10 then alloc1 m i g else alloc2 m i g
+
+private theorem cert0 (x : Fin 2) :
+    GroupedBudget0411 (2*(4+x.val)+1) (2*(4+x.val)+11)
+      (expected 7 (2*(4+x.val)+1) (2*(4+x.val)+11))
+      (M (4+x.val)) (d (4+x.val)) (A (4+x.val)) := by
+  unfold GroupedBudget0411 groupedQuota0411
+  revert x
+  decide +kernel
+
+private theorem cert1 (x : Fin 5) :
+    GroupedBudget0411 (2*(6+x.val)+1) (2*(6+x.val)+11)
+      (expected 7 (2*(6+x.val)+1) (2*(6+x.val)+11))
+      (M (6+x.val)) (d (6+x.val)) (A (6+x.val)) := by
+  unfold GroupedBudget0411 groupedQuota0411
+  revert x
+  decide +kernel
+
+private theorem cert2 (x : Fin 12) :
+    GroupedBudget0411 (2*(11+x.val)+1) (2*(11+x.val)+11)
+      (expected 7 (2*(11+x.val)+1) (2*(11+x.val)+11))
+      (M (11+x.val)) (d (11+x.val)) (A (11+x.val)) := by
+  unfold GroupedBudget0411 groupedQuota0411
+  revert x
+  decide +kernel
+
+theorem grouped_hit_odd_seven_t5_short0450 {m : ℕ} (hm : 4≤m) (hu : m≤22) :
+    activeGroupedHit0411 7 (2*m+1) (2*m+11) := by
+  by_cases h6 : m≤5
+  · let x : Fin 2 := ⟨m-4,by omega⟩
+    have he : 4+x.val=m := by dsimp [x];omega
+    have h := cert0 x
+    rw [he] at h
+    exact ⟨M m,5,d m,A m,h⟩
+  by_cases h19 : m≤10
+  · let x : Fin 5 := ⟨m-6,by omega⟩
+    have he : 6+x.val=m := by dsimp [x];omega
+    have h := cert1 x
+    rw [he] at h
+    exact ⟨M m,5,d m,A m,h⟩
+  let x : Fin 12 := ⟨m-11,by omega⟩
+  have he : 11+x.val=m := by dsimp [x];omega
+  have h := cert2 x
+  rw [he] at h
+  exact ⟨M m,5,d m,A m,h⟩
+
+theorem grid_odd_seven_t5_short0450 {m : ℕ} (hm : 4≤m) (hu : m≤22) :
+    GridSpan 7 (2*m+1) (2*m+11) (expected 7 (2*m+1) (2*m+11)) :=
+  grid_of_active_grouped_gate0411 (by decide) (grouped_hit_odd_seven_t5_short0450 hm hu)
+
+#print axioms grouped_hit_odd_seven_t5_short0450
+#print axioms grid_odd_seven_t5_short0450
+end RectangularH3.EarlyTransport46
+
+
+=== OddSevenGroupedT5Mid230450Budget SHA 0850f63162ef2cc7ea397d39449d209f674972e42f550b62ab0cff6f62ef259b ===
+import EarlyGroupedGate0411
+
+namespace RectangularH3.EarlyTransport46.OddSevenGroupedT5Mid230450
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+def U (i : Fin 7) : ℕ := (#[1,1,3,2,2,1,2] : Array ℕ)[i.val]!
+def d (i : Fin 7) : Fin 5 := (#[1,3,4,3,2,2,2] : Array (Fin 5))[i.val]!
+def W (i g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,0,1],#[0,0,0,0,0,1,0],#[0,1,0,0,0,0,0],#[1,0,0,0,0,0,0],#[0,0,0,0,0,0,1],#[0,0,0,0,1,0,0],#[0,0,1,0,0,0,0]] : Array (Array ℕ))[i.val]!)[g.val]!
+def C (i g : Fin 7) : ℕ := ((#[#[0,0,0,22,0,0,2],#[0,0,0,0,0,24,0],#[0,26,0,0,0,0,0],#[6,0,0,0,0,0,19],#[0,0,0,22,0,0,3],#[21,0,0,0,3,0,0],#[0,0,12,0,13,0,0]] : Array (Array ℕ))[i.val]!)[g.val]!
+def M (n : ℕ) (i : Fin 7) : ℕ := 23+n+U i
+def A (n : ℕ) (i g : Fin 7) : ℕ := n*W i g+C i g
+def QW (j : Fin 5) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,0,0],#[0,0,0,0,0,0,1],#[0,0,1,0,1,0,1],#[1,0,0,0,0,1,0],#[0,1,0,0,0,0,0]] : Array (Array ℕ))[j.val]!)[g.val]!
+def QC (j : Fin 5) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,0,0],#[0,0,0,22,0,0,2],#[21,0,12,22,16,0,3],#[6,0,0,0,0,24,19],#[0,26,0,0,0,0,0]] : Array (Array ℕ))[j.val]!)[g.val]!
+def T (g : Fin 7) : ℕ := 10-(d ((finRotate 7).symm g)).val
+
+theorem W_rows : ∀ i, (∑ g,W i g)=1 := by decide +kernel
+theorem C_rows : ∀ i, (∑ g,C i g)=23+U i := by decide +kernel
+theorem U_total : (∑ i,U i)=12 := by decide +kernel
+theorem U_bound : ∀ i,U i≤3 := by decide +kernel
+theorem U_pair : ∀ i,U i+U (finRotate 7 i)=1+(d i).val := by decide +kernel
+theorem edge : ∀ i g,(0<W i g ∨ 0<C i g) →
+    ((d i).val+1≤C i g) ∧ (i≠g ∧ finRotate 7 i≠g) := by decide +kernel
+theorem coeff_exact : ∀ j g,
+    (∑ i, if d i=j then W i g else 0)=QW j g ∧
+    (∑ i, if d i=j then C i g else 0)=QC j g := by decide +kernel
+theorem quota_active : ∀ j g,
+    (0<QW j g ∨ 0<QC j g) → 2*j.val+1≤T g := by decide +kernel
+
+theorem quota_formula (n : ℕ) (j : Fin 5) (g : Fin 7) :
+    groupedQuota0411 d (A n) j g=n*QW j g+QC j g := by
+  unfold groupedQuota0411
+  have term (i : Fin 7) :
+      (if d i=j then A n i g else 0)=
+        n*(if d i=j then W i g else 0)+(if d i=j then C i g else 0) := by
+    by_cases hD : d i=j <;> simp [A,hD]
+  simp_rw [term,Finset.sum_add_distrib,←Finset.mul_sum]
+  rw [(coeff_exact j g).1,(coeff_exact j g).2]
+
+theorem total (n : ℕ) : (∑ i,M n i)=7*(23+n)+12 := by
+  simp [M,Finset.sum_add_distrib,U_total,Finset.sum_const]
+
+theorem row (n : ℕ) (i : Fin 7) : (∑ g,A n i g)=M n i := by
+  unfold A
+  rw [Finset.sum_add_distrib,←Finset.mul_sum,W_rows,C_rows]
+  simp only [Nat.mul_one,M]
+  omega
+
+theorem A_support (n : ℕ) (i g : Fin 7) (h : 0<A n i g) : 0<W i g ∨ 0<C i g := by
+  by_contra! hz
+  have hw : W i g=0 := by omega
+  have hc : C i g=0 := by omega
+  simp [A,hw,hc] at h
+
+theorem chunks (n : ℕ) (i g : Fin 7) :
+    A n i g=0 ∨ (d i).val+1≤A n i g := by
+  by_cases h : A n i g=0
+  · exact Or.inl h
+  right
+  have hC := (edge i g (A_support n i g (Nat.pos_of_ne_zero h))).1
+  unfold A
+  omega
+
+theorem legal (n : ℕ) (i g : Fin 7) (h : 0<A n i g) :
+    i≠g ∧ finRotate 7 i≠g := (edge i g (A_support n i g h)).2
+
+theorem owner_bound (n : ℕ) (g : Fin 7) :
+    M n g≤2*(23+n)+1 := by
+  have := U_bound g
+  unfold M
+  omega
+
+theorem pair (n : ℕ) (g : Fin 7) :
+    M n g+M n ((finRotate 7).symm g)=
+      2*(23+n)+1+(d ((finRotate 7).symm g)).val := by
+  have h := U_pair ((finRotate 7).symm g)
+  rw [Equiv.apply_symm_apply] at h
+  unfold M
+  omega
+
+theorem room (n : ℕ) (g : Fin 7) : M n g+M n ((finRotate 7).symm g)<2*(23+n)+11 := by
+  have hd := (d ((finRotate 7).symm g)).isLt
+  rw [pair]
+  omega
+
+theorem full (n : ℕ) (g : Fin 7) :
+    2*(23+n)+1≤M n g+M n ((finRotate 7).symm g) := by
+  rw [pair]
+  omega
+
+theorem t_exact (n : ℕ) (g : Fin 7) :
+    2*(23+n)+11-(M n g+M n ((finRotate 7).symm g))=T g := by
+  rw [pair]
+  unfold T
+  omega
+
+theorem class_exact (n : ℕ) (i : Fin 7) :
+    2*(23+n)+1-M n (finRotate 7 i)+(d i).val=M n i := by
+  have h := U_pair i
+  have hb := owner_bound n (finRotate 7 i)
+  unfold M at *
+  omega
+
+theorem actual_size (n : ℕ) (g : Fin 7) (j : Fin 5)
+    (h : 0<groupedQuota0411 d (A n) j g) :
+    2*j.val+1≤2*(23+n)+11-(M n g+M n ((finRotate 7).symm g)) := by
+  rw [t_exact]
+  apply quota_active j g
+  by_contra! hz
+  have hw : QW j g=0 := by omega
+  have hc : QC j g=0 := by omega
+  rw [quota_formula,hw,hc] at h
+  simp at h
+
+#print axioms quota_formula
+#print axioms class_exact
+#print axioms actual_size
+end RectangularH3.EarlyTransport46.OddSevenGroupedT5Mid230450
+
+
+namespace RectangularH3.EarlyTransport46.OddSevenGroupedT5Mid230450
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+private theorem slot0 (n : ℕ) (_hu : n≤51) :
+    (∑ j : Fin 5,(j.val+1)*((groupedQuota0411 d (A n) j 0+T 0-1)/T 0))≤
+      2*(23+n)+1-M n 0 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*((n*0+0+8-1)/8)+(2*((n*0+0+8-1)/8)+(3*((n*0+21+8-1)/8)+(4*((n*1+6+8-1)/8)+(5*((n*0+0+8-1)/8)))))≤2*(23+n)+1-(23+n+1)
+  omega
+
+private theorem slot1 (n : ℕ) (_hu : n≤51) :
+    (∑ j : Fin 5,(j.val+1)*((groupedQuota0411 d (A n) j 1+T 1-1)/T 1))≤
+      2*(23+n)+1-M n 1 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*((n*0+0+9-1)/9)+(2*((n*0+0+9-1)/9)+(3*((n*0+0+9-1)/9)+(4*((n*0+0+9-1)/9)+(5*((n*1+26+9-1)/9)))))≤2*(23+n)+1-(23+n+1)
+  omega
+
+private theorem slot2 (n : ℕ) (_hu : n≤51) :
+    (∑ j : Fin 5,(j.val+1)*((groupedQuota0411 d (A n) j 2+T 2-1)/T 2))≤
+      2*(23+n)+1-M n 2 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*((n*0+0+7-1)/7)+(2*((n*0+0+7-1)/7)+(3*((n*1+12+7-1)/7)+(4*((n*0+0+7-1)/7)+(5*((n*0+0+7-1)/7)))))≤2*(23+n)+1-(23+n+3)
+  omega
+
+private theorem slot3 (n : ℕ) (_hu : n≤51) :
+    (∑ j : Fin 5,(j.val+1)*((groupedQuota0411 d (A n) j 3+T 3-1)/T 3))≤
+      2*(23+n)+1-M n 3 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*((n*0+0+6-1)/6)+(2*((n*0+22+6-1)/6)+(3*((n*0+22+6-1)/6)+(4*((n*0+0+6-1)/6)+(5*((n*0+0+6-1)/6)))))≤2*(23+n)+1-(23+n+2)
+  omega
+
+private theorem slot4 (n : ℕ) (_hu : n≤51) :
+    (∑ j : Fin 5,(j.val+1)*((groupedQuota0411 d (A n) j 4+T 4-1)/T 4))≤
+      2*(23+n)+1-M n 4 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*((n*0+0+7-1)/7)+(2*((n*0+0+7-1)/7)+(3*((n*1+16+7-1)/7)+(4*((n*0+0+7-1)/7)+(5*((n*0+0+7-1)/7)))))≤2*(23+n)+1-(23+n+2)
+  omega
+
+private theorem slot5 (n : ℕ) (_hu : n≤51) :
+    (∑ j : Fin 5,(j.val+1)*((groupedQuota0411 d (A n) j 5+T 5-1)/T 5))≤
+      2*(23+n)+1-M n 5 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*((n*0+0+8-1)/8)+(2*((n*0+0+8-1)/8)+(3*((n*0+0+8-1)/8)+(4*((n*1+24+8-1)/8)+(5*((n*0+0+8-1)/8)))))≤2*(23+n)+1-(23+n+1)
+  omega
+
+private theorem slot6 (n : ℕ) (_hu : n≤51) :
+    (∑ j : Fin 5,(j.val+1)*((groupedQuota0411 d (A n) j 6+T 6-1)/T 6))≤
+      2*(23+n)+1-M n 6 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*((n*0+0+8-1)/8)+(2*((n*1+2+8-1)/8)+(3*((n*1+3+8-1)/8)+(4*((n*0+19+8-1)/8)+(5*((n*0+0+8-1)/8)))))≤2*(23+n)+1-(23+n+2)
+  omega
+
+private theorem delivery0 (n : ℕ) (_hu : n≤51) :
+    (2*(23+n)+1-M n 0)*T 0≤7*(23+n)+12-M n 0-
+      M n ((finRotate 7).symm 0)+∑ j : Fin 5,j.val*groupedQuota0411 d (A n) j 0 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(23+n)+1-(23+n+1))*8≤
+    7*(23+n)+12-(23+n+1)-(23+n+2)+(0*(n*0+0)+(1*(n*0+0)+(2*(n*0+21)+(3*(n*1+6)+(4*(n*0+0))))))
+  omega
+
+private theorem delivery1 (n : ℕ) (_hu : n≤51) :
+    (2*(23+n)+1-M n 1)*T 1≤7*(23+n)+12-M n 1-
+      M n ((finRotate 7).symm 1)+∑ j : Fin 5,j.val*groupedQuota0411 d (A n) j 1 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(23+n)+1-(23+n+1))*9≤
+    7*(23+n)+12-(23+n+1)-(23+n+1)+(0*(n*0+0)+(1*(n*0+0)+(2*(n*0+0)+(3*(n*0+0)+(4*(n*1+26))))))
+  omega
+
+private theorem delivery2 (n : ℕ) (_hu : n≤51) :
+    (2*(23+n)+1-M n 2)*T 2≤7*(23+n)+12-M n 2-
+      M n ((finRotate 7).symm 2)+∑ j : Fin 5,j.val*groupedQuota0411 d (A n) j 2 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(23+n)+1-(23+n+3))*7≤
+    7*(23+n)+12-(23+n+3)-(23+n+1)+(0*(n*0+0)+(1*(n*0+0)+(2*(n*1+12)+(3*(n*0+0)+(4*(n*0+0))))))
+  omega
+
+private theorem delivery3 (n : ℕ) (_hu : n≤51) :
+    (2*(23+n)+1-M n 3)*T 3≤7*(23+n)+12-M n 3-
+      M n ((finRotate 7).symm 3)+∑ j : Fin 5,j.val*groupedQuota0411 d (A n) j 3 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(23+n)+1-(23+n+2))*6≤
+    7*(23+n)+12-(23+n+2)-(23+n+3)+(0*(n*0+0)+(1*(n*0+22)+(2*(n*0+22)+(3*(n*0+0)+(4*(n*0+0))))))
+  omega
+
+private theorem delivery4 (n : ℕ) (_hu : n≤51) :
+    (2*(23+n)+1-M n 4)*T 4≤7*(23+n)+12-M n 4-
+      M n ((finRotate 7).symm 4)+∑ j : Fin 5,j.val*groupedQuota0411 d (A n) j 4 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(23+n)+1-(23+n+2))*7≤
+    7*(23+n)+12-(23+n+2)-(23+n+2)+(0*(n*0+0)+(1*(n*0+0)+(2*(n*1+16)+(3*(n*0+0)+(4*(n*0+0))))))
+  omega
+
+private theorem delivery5 (n : ℕ) (_hu : n≤51) :
+    (2*(23+n)+1-M n 5)*T 5≤7*(23+n)+12-M n 5-
+      M n ((finRotate 7).symm 5)+∑ j : Fin 5,j.val*groupedQuota0411 d (A n) j 5 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(23+n)+1-(23+n+1))*8≤
+    7*(23+n)+12-(23+n+1)-(23+n+2)+(0*(n*0+0)+(1*(n*0+0)+(2*(n*0+0)+(3*(n*1+24)+(4*(n*0+0))))))
+  omega
+
+private theorem delivery6 (n : ℕ) (_hu : n≤51) :
+    (2*(23+n)+1-M n 6)*T 6≤7*(23+n)+12-M n 6-
+      M n ((finRotate 7).symm 6)+∑ j : Fin 5,j.val*groupedQuota0411 d (A n) j 6 := by
+  simp_rw [quota_formula]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(23+n)+1-(23+n+2))*8≤
+    7*(23+n)+12-(23+n+2)-(23+n+1)+(0*(n*0+0)+(1*(n*1+2)+(2*(n*1+3)+(3*(n*0+19)+(4*(n*0+0))))))
+  omega
+
+theorem slot (n : ℕ) (hu : n≤51) (g : Fin 7) :
+    let t := 2*(23+n)+11-(M n g+M n ((finRotate 7).symm g))
+    (∑ j : Fin 5,(j.val+1)*((groupedQuota0411 d (A n) j g+t-1)/t))≤
+       2*(23+n)+1-M n g := by
+  dsimp only
+  rw [t_exact]
+  fin_cases g
+  · exact slot0 n hu
+  · exact slot1 n hu
+  · exact slot2 n hu
+  · exact slot3 n hu
+  · exact slot4 n hu
+  · exact slot5 n hu
+  · exact slot6 n hu
+
+theorem delivery_nat (n : ℕ) (hu : n≤51) (g : Fin 7) :
+    (2*(23+n)+1-M n g)*T g≤7*(23+n)+12-M n g-
+      M n ((finRotate 7).symm g)+∑ j : Fin 5,j.val*groupedQuota0411 d (A n) j g := by
+  fin_cases g
+  · exact delivery0 n hu
+  · exact delivery1 n hu
+  · exact delivery2 n hu
+  · exact delivery3 n hu
+  · exact delivery4 n hu
+  · exact delivery5 n hu
+  · exact delivery6 n hu
+
+theorem delivery (n : ℕ) (hu : n≤51) (g : Fin 7) :
+    let t := 2*(23+n)+11-(M n g+M n ((finRotate 7).symm g))
+    ((((2*(23+n)+1-M n g)*t : ℕ):ℤ)-
+      ((7*(23+n)+12-M n g-M n ((finRotate 7).symm g):ℕ):ℤ))≤
+         ∑ j : Fin 5,(j.val*groupedQuota0411 d (A n) j g : ℕ) := by
+  dsimp only
+  rw [t_exact]
+  have h := delivery_nat n hu g
+  have hi := Int.ofNat_le.mpr h
+  simp only [Nat.cast_add] at hi
+  omega
+
+theorem grouped_budget (n : ℕ) (hu : n≤51) :
+    GroupedBudget0411 (2*(23+n)+1) (2*(23+n)+11) (7*(23+n)+12)
+      (M n) d (A n) :=
+  ⟨total n,row n,chunks n,legal n,owner_bound n,room n,full n,
+    class_exact n,actual_size n,slot n hu,delivery n hu⟩
+
+#print axioms grouped_budget
+end RectangularH3.EarlyTransport46.OddSevenGroupedT5Mid230450
+
+
+=== OddSevenGroupedT5Mid750450Budget SHA 784f85b175c5acf3bee7c24bb5f215d3750e16d867a4efeb4393f4632f47f026 ===
+import OddSevenGroupedT5Mid230450Budget
+import Plateau
+import Mathlib.Tactic.Linarith
+import EarlyGroupedGate0411
+
+namespace RectangularH3.EarlyTransport46.OddSevenGroupedT5Mid750450
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+def U (i : Fin 7) : ℕ := (#[1,1,2,2,2,2,2] : Array ℕ)[i.val]!
+def d (i : Fin 7) : Fin 4 := (#[1,2,3,3,3,3,2] : Array (Fin 4))[i.val]!
+def W (i g : Fin 7) : ℕ := ((#[#[0,0,1,0,0,0,1],#[0,0,0,2,0,0,0],#[0,2,0,0,0,0,0],#[0,0,0,0,0,0,1],#[2,0,0,0,0,0,0],#[0,0,0,0,1,0,0],#[0,0,1,0,0,1,0]] : Array (Array ℕ))[i.val]!)[g.val]!
+def WN (i g : Fin 7) : ℕ := ((#[#[0,0,0,0,1,0,0],#[0,0,0,0,0,0,1],#[1,0,0,0,0,0,0],#[0,0,0,0,0,0,0],#[0,1,0,0,0,0,0],#[0,0,0,0,0,0,0],#[0,0,0,1,0,0,0]] : Array (Array ℕ))[i.val]!)[g.val]!
+def C (i g : Fin 7) : ℕ := ((#[#[0,0,3,7,55,8,3],#[6,0,0,3,0,7,60],#[56,4,0,0,17,0,0],#[0,0,38,0,0,35,4],#[12,56,5,4,0,0,0],#[0,54,18,0,5,0,0],#[0,0,11,55,7,4,0]] : Array (Array ℕ))[i.val]!)[g.val]!
+def M (n : ℕ) (i : Fin 7) : ℕ := 75+n+U i
+def A (n : ℕ) (i g : Fin 7) : ℕ := n*W i g+C i g-n*WN i g
+def QW (j : Fin 4) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,0,0],#[0,0,1,0,0,0,1],#[0,0,1,2,0,1,0],#[2,2,0,0,1,0,1]] : Array (Array ℕ))[j.val]!)[g.val]!
+def QN (j : Fin 4) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,0,0],#[0,0,0,0,1,0,0],#[0,0,0,1,0,0,1],#[1,1,0,0,0,0,0]] : Array (Array ℕ))[j.val]!)[g.val]!
+def QC (j : Fin 4) (g : Fin 7) : ℕ := ((#[#[0,0,0,0,0,0,0],#[0,0,3,7,55,8,3],#[6,0,11,58,7,11,60],#[68,114,61,4,22,35,4]] : Array (Array ℕ))[j.val]!)[g.val]!
+def T (g : Fin 7) : ℕ := 10-(d ((finRotate 7).symm g)).val
+
+theorem W_rows : ∀ i, (∑ g,W i g)=(∑ g,WN i g)+1 := by decide +kernel
+theorem C_rows : ∀ i, (∑ g,C i g)=75+U i := by decide +kernel
+theorem U_total : (∑ i,U i)=12 := by decide +kernel
+theorem U_bound : ∀ i,U i≤2 := by decide +kernel
+theorem U_pair : ∀ i,U i+U (finRotate 7 i)=1+(d i).val := by decide +kernel
+theorem edge : ∀ i g,(0<W i g ∨ 0<C i g) →
+    (52*WN i g+(d i).val+1≤C i g) ∧ (i≠g ∧ finRotate 7 i≠g) := by decide +kernel
+theorem sub_bound : ∀ i g,52*WN i g≤C i g := by decide +kernel
+theorem coeff_exact : ∀ j g,
+    (∑ i, if d i=j then W i g else 0)=QW j g ∧
+    (∑ i, if d i=j then WN i g else 0)=QN j g ∧
+    (∑ i, if d i=j then C i g else 0)=QC j g := by decide +kernel
+theorem quota_active : ∀ j g,
+    (0<QW j g ∨ 0<QC j g) → 2*j.val+1≤T g := by decide +kernel
+
+theorem A_balance (n : ℕ) (hu : n≤52) (i g : Fin 7) :
+    A n i g+n*WN i g=n*W i g+C i g := by
+  have h := sub_bound i g
+  have hmul := Nat.mul_le_mul_right (WN i g) hu
+  unfold A
+  omega
+
+theorem quota_formula (n : ℕ) (hu : n≤52) (j : Fin 4) (g : Fin 7) :
+    groupedQuota0411 d (A n) j g=n*QW j g+QC j g-n*QN j g := by
+  unfold groupedQuota0411
+  have term (i : Fin 7) :
+      (if d i=j then A n i g else 0)+n*(if d i=j then WN i g else 0)=
+        n*(if d i=j then W i g else 0)+(if d i=j then C i g else 0) := by
+    by_cases hD : d i=j
+    · simpa [hD] using A_balance n hu i g
+    · simp [hD]
+  have h := Finset.sum_congr (rfl : (Finset.univ : Finset (Fin 7))=Finset.univ) (fun i _ => term i)
+  simp_rw [Finset.sum_add_distrib,←Finset.mul_sum] at h
+  rw [(coeff_exact j g).1,(coeff_exact j g).2.1,(coeff_exact j g).2.2] at h
+  omega
+
+theorem total (n : ℕ) : (∑ i,M n i)=7*(75+n)+12 := by
+  simp [M,Finset.sum_add_distrib,U_total,Finset.sum_const]
+
+theorem row (n : ℕ) (hu : n≤52) (i : Fin 7) : (∑ g,A n i g)=M n i := by
+  have h := Finset.sum_congr (rfl : (Finset.univ : Finset (Fin 7))=Finset.univ)
+    (fun g _ => A_balance n hu i g)
+  simp_rw [Finset.sum_add_distrib,←Finset.mul_sum] at h
+  rw [W_rows,C_rows,Nat.mul_add,Nat.mul_one] at h
+  unfold M
+  omega
+
+theorem A_support (n : ℕ) (i g : Fin 7) (h : 0<A n i g) : 0<W i g ∨ 0<C i g := by
+  by_contra! hz
+  have hw : W i g=0 := by omega
+  have hc : C i g=0 := by omega
+  simp [A,hw,hc] at h
+
+theorem chunks (n : ℕ) (hu : n≤52) (i g : Fin 7) :
+    A n i g=0 ∨ (d i).val+1≤A n i g := by
+  by_cases h : A n i g=0
+  · exact Or.inl h
+  right
+  have hC := (edge i g (A_support n i g (Nat.pos_of_ne_zero h))).1
+  have hmul := Nat.mul_le_mul_right (WN i g) hu
+  unfold A
+  omega
+
+theorem legal (n : ℕ) (i g : Fin 7) (h : 0<A n i g) :
+    i≠g ∧ finRotate 7 i≠g := (edge i g (A_support n i g h)).2
+
+theorem owner_bound (n : ℕ) (g : Fin 7) :
+    M n g≤2*(75+n)+1 := by
+  have := U_bound g
+  unfold M
+  omega
+
+theorem pair (n : ℕ) (g : Fin 7) :
+    M n g+M n ((finRotate 7).symm g)=
+      2*(75+n)+1+(d ((finRotate 7).symm g)).val := by
+  have h := U_pair ((finRotate 7).symm g)
+  rw [Equiv.apply_symm_apply] at h
+  unfold M
+  omega
+
+theorem room (n : ℕ) (g : Fin 7) : M n g+M n ((finRotate 7).symm g)<2*(75+n)+11 := by
+  have hd := (d ((finRotate 7).symm g)).isLt
+  rw [pair]
+  omega
+
+theorem full (n : ℕ) (g : Fin 7) :
+    2*(75+n)+1≤M n g+M n ((finRotate 7).symm g) := by
+  rw [pair]
+  omega
+
+theorem t_exact (n : ℕ) (g : Fin 7) :
+    2*(75+n)+11-(M n g+M n ((finRotate 7).symm g))=T g := by
+  rw [pair]
+  unfold T
+  omega
+
+theorem class_exact (n : ℕ) (i : Fin 7) :
+    2*(75+n)+1-M n (finRotate 7 i)+(d i).val=M n i := by
+  have h := U_pair i
+  have hb := owner_bound n (finRotate 7 i)
+  unfold M at *
+  omega
+
+theorem actual_size (n : ℕ) (hu : n≤52) (g : Fin 7) (j : Fin 4)
+    (h : 0<groupedQuota0411 d (A n) j g) :
+    2*j.val+1≤2*(75+n)+11-(M n g+M n ((finRotate 7).symm g)) := by
+  rw [t_exact]
+  apply quota_active j g
+  by_contra! hz
+  have hw : QW j g=0 := by omega
+  have hc : QC j g=0 := by omega
+  rw [quota_formula n hu,hw,hc] at h
+  simp at h
+
+#print axioms quota_formula
+#print axioms class_exact
+#print axioms actual_size
+end RectangularH3.EarlyTransport46.OddSevenGroupedT5Mid750450
+
+
+namespace RectangularH3.EarlyTransport46.OddSevenGroupedT5Mid750450
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+private theorem slot0 (n : ℕ) (_hu : n≤52) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n) j 0+T 0-1)/T 0))≤
+      2*(75+n)+1-M n 0 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*(((n*0+0-n*0)+8-1)/8)+(2*(((n*0+0-n*0)+8-1)/8)+(3*(((n*0+6-n*0)+8-1)/8)+(4*(((n*2+68-n*1)+8-1)/8))))≤2*(75+n)+1-(75+n+1)
+  omega
+
+private theorem slot1 (n : ℕ) (_hu : n≤52) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n) j 1+T 1-1)/T 1))≤
+      2*(75+n)+1-M n 1 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*(((n*0+0-n*0)+9-1)/9)+(2*(((n*0+0-n*0)+9-1)/9)+(3*(((n*0+0-n*0)+9-1)/9)+(4*(((n*2+114-n*1)+9-1)/9))))≤2*(75+n)+1-(75+n+1)
+  omega
+
+private theorem slot2 (n : ℕ) (_hu : n≤52) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n) j 2+T 2-1)/T 2))≤
+      2*(75+n)+1-M n 2 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*(((n*0+0-n*0)+8-1)/8)+(2*(((n*1+3-n*0)+8-1)/8)+(3*(((n*1+11-n*0)+8-1)/8)+(4*(((n*0+61-n*0)+8-1)/8))))≤2*(75+n)+1-(75+n+2)
+  omega
+
+private theorem slot3 (n : ℕ) (_hu : n≤52) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n) j 3+T 3-1)/T 3))≤
+      2*(75+n)+1-M n 3 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*(((n*0+0-n*0)+7-1)/7)+(2*(((n*0+7-n*0)+7-1)/7)+(3*(((n*2+58-n*1)+7-1)/7)+(4*(((n*0+4-n*0)+7-1)/7))))≤2*(75+n)+1-(75+n+2)
+  omega
+
+private theorem slot4 (n : ℕ) (_hu : n≤52) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n) j 4+T 4-1)/T 4))≤
+      2*(75+n)+1-M n 4 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*(((n*0+0-n*0)+7-1)/7)+(2*(((n*0+55-n*1)+7-1)/7)+(3*(((n*0+7-n*0)+7-1)/7)+(4*(((n*1+22-n*0)+7-1)/7))))≤2*(75+n)+1-(75+n+2)
+  omega
+
+private theorem slot5 (n : ℕ) (_hu : n≤52) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n) j 5+T 5-1)/T 5))≤
+      2*(75+n)+1-M n 5 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*(((n*0+0-n*0)+7-1)/7)+(2*(((n*0+8-n*0)+7-1)/7)+(3*(((n*1+11-n*0)+7-1)/7)+(4*(((n*0+35-n*0)+7-1)/7))))≤2*(75+n)+1-(75+n+2)
+  omega
+
+private theorem slot6 (n : ℕ) (_hu : n≤52) :
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n) j 6+T 6-1)/T 6))≤
+      2*(75+n)+1-M n 6 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change 1*(((n*0+0-n*0)+7-1)/7)+(2*(((n*1+3-n*0)+7-1)/7)+(3*(((n*0+60-n*1)+7-1)/7)+(4*(((n*1+4-n*0)+7-1)/7))))≤2*(75+n)+1-(75+n+2)
+  omega
+
+private theorem delivery0 (n : ℕ) (_hu : n≤52) :
+    (2*(75+n)+1-M n 0)*T 0≤7*(75+n)+12-M n 0-
+      M n ((finRotate 7).symm 0)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n) j 0 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(75+n)+1-(75+n+1))*8≤
+    7*(75+n)+12-(75+n+1)-(75+n+2)+(0*((n*0+0-n*0))+(1*((n*0+0-n*0))+(2*((n*0+6-n*0))+(3*((n*2+68-n*1))))))
+  omega
+
+private theorem delivery1 (n : ℕ) (_hu : n≤52) :
+    (2*(75+n)+1-M n 1)*T 1≤7*(75+n)+12-M n 1-
+      M n ((finRotate 7).symm 1)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n) j 1 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(75+n)+1-(75+n+1))*9≤
+    7*(75+n)+12-(75+n+1)-(75+n+1)+(0*((n*0+0-n*0))+(1*((n*0+0-n*0))+(2*((n*0+0-n*0))+(3*((n*2+114-n*1))))))
+  omega
+
+private theorem delivery2 (n : ℕ) (_hu : n≤52) :
+    (2*(75+n)+1-M n 2)*T 2≤7*(75+n)+12-M n 2-
+      M n ((finRotate 7).symm 2)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n) j 2 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(75+n)+1-(75+n+2))*8≤
+    7*(75+n)+12-(75+n+2)-(75+n+1)+(0*((n*0+0-n*0))+(1*((n*1+3-n*0))+(2*((n*1+11-n*0))+(3*((n*0+61-n*0))))))
+  omega
+
+private theorem delivery3 (n : ℕ) (_hu : n≤52) :
+    (2*(75+n)+1-M n 3)*T 3≤7*(75+n)+12-M n 3-
+      M n ((finRotate 7).symm 3)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n) j 3 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(75+n)+1-(75+n+2))*7≤
+    7*(75+n)+12-(75+n+2)-(75+n+2)+(0*((n*0+0-n*0))+(1*((n*0+7-n*0))+(2*((n*2+58-n*1))+(3*((n*0+4-n*0))))))
+  omega
+
+private theorem delivery4 (n : ℕ) (_hu : n≤52) :
+    (2*(75+n)+1-M n 4)*T 4≤7*(75+n)+12-M n 4-
+      M n ((finRotate 7).symm 4)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n) j 4 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(75+n)+1-(75+n+2))*7≤
+    7*(75+n)+12-(75+n+2)-(75+n+2)+(0*((n*0+0-n*0))+(1*((n*0+55-n*1))+(2*((n*0+7-n*0))+(3*((n*1+22-n*0))))))
+  omega
+
+private theorem delivery5 (n : ℕ) (_hu : n≤52) :
+    (2*(75+n)+1-M n 5)*T 5≤7*(75+n)+12-M n 5-
+      M n ((finRotate 7).symm 5)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n) j 5 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(75+n)+1-(75+n+2))*7≤
+    7*(75+n)+12-(75+n+2)-(75+n+2)+(0*((n*0+0-n*0))+(1*((n*0+8-n*0))+(2*((n*1+11-n*0))+(3*((n*0+35-n*0))))))
+  omega
+
+private theorem delivery6 (n : ℕ) (_hu : n≤52) :
+    (2*(75+n)+1-M n 6)*T 6≤7*(75+n)+12-M n 6-
+      M n ((finRotate 7).symm 6)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n) j 6 := by
+  simp_rw [quota_formula n _hu]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_succ, Fin.sum_univ_one]
+  change (2*(75+n)+1-(75+n+2))*7≤
+    7*(75+n)+12-(75+n+2)-(75+n+2)+(0*((n*0+0-n*0))+(1*((n*1+3-n*0))+(2*((n*0+60-n*1))+(3*((n*1+4-n*0))))))
+  omega
+
+theorem slot (n : ℕ) (hu : n≤52) (g : Fin 7) :
+    let t := 2*(75+n)+11-(M n g+M n ((finRotate 7).symm g))
+    (∑ j : Fin 4,(j.val+1)*((groupedQuota0411 d (A n) j g+t-1)/t))≤
+       2*(75+n)+1-M n g := by
+  dsimp only
+  rw [t_exact]
+  fin_cases g
+  · exact slot0 n hu
+  · exact slot1 n hu
+  · exact slot2 n hu
+  · exact slot3 n hu
+  · exact slot4 n hu
+  · exact slot5 n hu
+  · exact slot6 n hu
+
+theorem delivery_nat (n : ℕ) (hu : n≤52) (g : Fin 7) :
+    (2*(75+n)+1-M n g)*T g≤7*(75+n)+12-M n g-
+      M n ((finRotate 7).symm g)+∑ j : Fin 4,j.val*groupedQuota0411 d (A n) j g := by
+  fin_cases g
+  · exact delivery0 n hu
+  · exact delivery1 n hu
+  · exact delivery2 n hu
+  · exact delivery3 n hu
+  · exact delivery4 n hu
+  · exact delivery5 n hu
+  · exact delivery6 n hu
+
+theorem delivery (n : ℕ) (hu : n≤52) (g : Fin 7) :
+    let t := 2*(75+n)+11-(M n g+M n ((finRotate 7).symm g))
+    ((((2*(75+n)+1-M n g)*t : ℕ):ℤ)-
+      ((7*(75+n)+12-M n g-M n ((finRotate 7).symm g):ℕ):ℤ))≤
+         ∑ j : Fin 4,(j.val*groupedQuota0411 d (A n) j g : ℕ) := by
+  dsimp only
+  rw [t_exact]
+  have h := delivery_nat n hu g
+  have hi := Int.ofNat_le.mpr h
+  simp only [Nat.cast_add] at hi
+  omega
+
+theorem grouped_budget (n : ℕ) (hu : n≤52) :
+    GroupedBudget0411 (2*(75+n)+1) (2*(75+n)+11) (7*(75+n)+12)
+      (M n) d (A n) :=
+  ⟨total n,row n hu,chunks n hu,legal n,owner_bound n,room n,full n,
+    class_exact n,actual_size n hu,slot n hu,delivery n hu⟩
+
+#print axioms grouped_budget
+end RectangularH3.EarlyTransport46.OddSevenGroupedT5Mid750450
+
+
+namespace RectangularH3.EarlyTransport46
+open scoped Nat
+open RectangularH3.Backwards107
+
+theorem expected_odd_seven_t5_mid0450 {m : ℕ} (hm : 23≤m) (hu : m≤127) :
+    expected 7 (2*m+1) (2*m+11)=7*m+12 := by
+  unfold expected
+  rw [show 7+(2*m+1)+(2*m+11)-2=4*m+17 by omega]
+  apply (ceil_eq_iff (show 0<4*m+17 by omega) (show 0<7*m+12 by omega)).mpr
+  rw [show 7*m+12-1=7*m+11 by omega]
+  constructor <;> nlinarith only [hm,hu]
+
+theorem grouped_hit_odd_seven_t5_mid0450 {m : ℕ} (hm : 23≤m) (hu : m≤74) :
+    activeGroupedHit0411 7 (2*m+1) (2*m+11) := by
+  let n := m-23
+  have hn : n≤51 := by dsimp [n];omega
+  have he : 23+n=m := by dsimp [n];omega
+  have h := OddSevenGroupedT5Mid230450.grouped_budget n hn
+  rw [he] at h
+  unfold activeGroupedHit0411 ActiveGroupedGate0411
+  rw [expected_odd_seven_t5_mid0450 hm (by omega)]
+  exact ⟨OddSevenGroupedT5Mid230450.M n,5,OddSevenGroupedT5Mid230450.d,
+    OddSevenGroupedT5Mid230450.A n,h⟩
+
+theorem grid_odd_seven_t5_mid0450 {m : ℕ} (hm : 23≤m) (hu : m≤74) :
+    GridSpan 7 (2*m+1) (2*m+11) (expected 7 (2*m+1) (2*m+11)) :=
+  grid_of_active_grouped_gate0411 (by decide) (grouped_hit_odd_seven_t5_mid0450 hm hu)
+
+#print axioms expected_odd_seven_t5_mid0450
+#print axioms grouped_hit_odd_seven_t5_mid0450
+#print axioms grid_odd_seven_t5_mid0450
+end RectangularH3.EarlyTransport46
+
+
+namespace RectangularH3.EarlyTransport46
+open scoped Nat
+open RectangularH3.Backwards107
+
+theorem grouped_hit_odd_seven_t5_high_mid0450 {m : ℕ} (hm : 75≤m) (hu : m≤127) :
+    activeGroupedHit0411 7 (2*m+1) (2*m+11) := by
+  let n := m-75
+  have hn : n≤52 := by dsimp [n];omega
+  have he : 75+n=m := by dsimp [n];omega
+  have h := OddSevenGroupedT5Mid750450.grouped_budget n hn
+  rw [he] at h
+  unfold activeGroupedHit0411 ActiveGroupedGate0411
+  rw [expected_odd_seven_t5_mid0450 (by omega) hu]
+  exact ⟨OddSevenGroupedT5Mid750450.M n,4,OddSevenGroupedT5Mid750450.d,
+    OddSevenGroupedT5Mid750450.A n,h⟩
+
+theorem grid_odd_seven_t5_high_mid0450 {m : ℕ} (hm : 75≤m) (hu : m≤127) :
+    GridSpan 7 (2*m+1) (2*m+11) (expected 7 (2*m+1) (2*m+11)) :=
+  grid_of_active_grouped_gate0411 (by decide) (grouped_hit_odd_seven_t5_high_mid0450 hm hu)
+
+#print axioms grouped_hit_odd_seven_t5_high_mid0450
+#print axioms grid_odd_seven_t5_high_mid0450
+end RectangularH3.EarlyTransport46
+
+
+=== OddSevenT5FullExceptThreeP310450 SHA 9cf2e9598d9f86cdf06f7711c40fb4733e6621fd1c24394ed0f2ab758d75f954 ===
+import OddSevenT5EmptyP310450
+import OddSevenGroupedT5Short0450
+import OddSevenGroupedT5Mid750450Budget
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+
+theorem grid_odd_seven_t5_except_three_0450 {m : ℕ} (hm : 4≤m) :
+    GridSpan 7 (2*m+1) (2*m+11) (expected 7 (2*m+1) (2*m+11)) := by
+  by_cases h22 : m≤22
+  · exact grid_odd_seven_t5_short0450 hm h22
+  by_cases h74 : m≤74
+  · exact grid_odd_seven_t5_mid0450 (by omega) h74
+  by_cases h127 : m≤127
+  · exact grid_odd_seven_t5_high_mid0450 (by omega) h127
+  exact grid_odd_seven_t5_0450 (by omega)
+
+theorem no_odd_seven_t5_full_except_three_p31_0450 {m : ℕ} (hm : 4≤m) :
+    ¬ scopeAfterOddFiveBottom0411 7 (2*m+1) (2*m+11) := by
+  by_cases h22 : m≤22
+  · intro h
+    exact h.1.2.2 (grouped_hit_odd_seven_t5_short0450 hm h22)
+  by_cases h74 : m≤74
+  · intro h
+    exact h.1.2.2 (grouped_hit_odd_seven_t5_mid0450 (by omega) h74)
+  by_cases h127 : m≤127
+  · intro h
+    exact h.1.2.2 (grouped_hit_odd_seven_t5_high_mid0450 (by omega) h127)
+  exact no_odd_seven_t5_p31_0450 (by omega)
+
+theorem odd_seven_t5_p31_only_three_0450 {b c : ℕ} (hb : 7≤b) (ho : b%2=1)
+    (hc : c=b+10) (hP : scopeAfterOddFiveBottom0411 7 b c) :
+    b=7 ∧ c=17 := by
+  let m := b/2
+  have hm : 3≤m := by dsimp [m];omega
+  have he : b=2*m+1 := by dsimp [m];omega
+  have hf : c=2*m+11 := by omega
+  have hm3 : m=3 := by
+    by_contra h
+    have hm4 : 4≤m := by omega
+    rw [he,hf] at hP
+    exact no_odd_seven_t5_full_except_three_p31_0450 hm4 hP
+  omega
+
+#print axioms grid_odd_seven_t5_except_three_0450
+#print axioms no_odd_seven_t5_full_except_three_p31_0450
+#print axioms odd_seven_t5_p31_only_three_0450
+end RectangularH3.Backwards107
+
+
+=== StarEvenCoreWPart00411 SHA fb18c057ccbce7c28c15c1c35993bdb230ed15b7a60296dbe277d54f5e80f691 ===
+import StarProjectedSparse0338
+namespace RectangularH3.StarBlocks0338.EvenCore
+open Packed5 SparseTangentPacked2033
+set_option maxRecDepth 4000
+set_option maxHeartbeats 0
+def WPart0 : Tree := (.fork (.fork (.fork (.fork (.fork (.fork (.fork (.leaf 24219436238370101837127930203126041542490677298775191717449782135546840081213516994009383421942619458336566604773645989321979146259097660117772920294672443400576409750588024573823610489549509404504463848189689922042902031262751363552503123511371618401685307483776241816191719970043308062849130048693763117661800892240568937701798596999231343354773318041461351509139592981729195491026200964674203809768428506279751549126119620336170082340050992686447858327989022416281763280505022789850129189911481728995470232113735548532845831661474749151905929614662360218724226782662847242833492812435775877267510405841212654194925009891916933303135849959482527424792423162586151932755780136590776338078629486589459996073332054997259823782864406022692487310180587386068507495034914317172812704813277748392909909151559348491080394690584250880139557737116347092864398412177546505440456297487668808521017915205930875151329004682421645797770070661216558871358148535434789632330454934330685903232972982052415761326281925462329376834963078063763555954131573213147590386284647948347792146500511563876102897048942451876530393246217091280800518898904590804013341604200893526016134181474605922421055092667017651733031303805042119167229701950187112405602810720128157947976216922073662732302970535030117269259027147836212156317809716359657491691166139018648986502548673358728550621430276807155449726705560895780021449126144903249920)
+ (.leaf 16148261808351753736391506992283168712228601583742479385726653725369545938202615898958327624191422440690309450623126566242061767391066569524893364911049255102685136129714186321766700262472811703219258573834906867140351971854703345491230762639182174512235601569043047038745006256479778598736002963912000534263210626409953247492487422066397565201748339193036250069575336812123315675287222063898098883116641847538113344252631113874844101118178706704887881476645007029894343738208922520271893846673585180680552155143099514926186813715871613189681057384287017332756708149427909887490300551520567417176794383508560299219963392663271666715833156889163162396332661222027038449049355468328884772809397920024961182536865627990311297773702348486341473063121845321844049225425942707866592429779998391715127060463357749698684507047307275689641250651259519313461924517478032341499835055536779582885254806286100114746157292615997968688891721477944172122495056477975035617302853908729734139239379764691712298717036760821992654894949462603113816744989641276564737859051881342476443356243050981034705315015740175800700932997032769763484800725637831364016562135940007685687803325043644125353691533840131780494435888733788854852701857142461045563146990560618608222498619769180440726903543080234546236167775584590687697659277883889479751198760709031738592508794888072955623451866194444611925130632615588009550925531231926878208))
+ (.fork (.leaf 32292582011994230316285059139705018060965649684056394637384944574777872177606241971433966921993779629002969581447473702370059440897670993089657927018260039418809520666963017481942392913191512555012664478385842491482186165223985080151353813070647224246017324992208742834036315070709955745128739292233990160222053115078251729979468096750337937303968050888096725373524279415086679787237771572617789285066552864984758537753656835638718827012782219565153940399700667596483189843489359954366125253008556785237026497257403418580004475245508489742465002336630022217610817579416126926504004132106539993724903861460360469988413294067409141828850435328811142507571471023449898594204682006225534938423208799697892326756302432893143283709409181121419767521697920526293293097185187300069498527571802109991450647834566451243818005835362468938339433440218371541365884766811290513834456139620504952838392094780684879493106647865474860662666478768724325222255634328757626052744299015444355698006131311543949714497023619719546257401969359922050856492870261813256283263429513394512866728944660086842612737115341813815022585542891013748540149292990360210902031717385508027500549255940229364739183617098914564520797116027177042763560614128269477015392135057258876074429775941910964223306105422641799871622546574287433680231689327973303901294425015040228691465115731551478545215243011701234013492819437727068965667888425013895168)
+ (.leaf 8072160522883270821374890559017459923519978727650991405077011217026804993132036041716784926750685131304644238495339395919843602047494664614403181954909503234555671773600575254783830501895305819048219191410464816705748246888857058001471377390143234853558259609559662169425849098672501647579927322815389423762566085297183939519453729768130329533456073534765184352324200888510288005219133448559491708606002449983945018620013728259868722415019641101524212541479187014176593020274540119028808130293263774079455271076577238043051288475693297554751242751612385072325586735334257522280179247288825864180569975445254502286732818309843940295061203011652514992796138297688717335393150524501715065734472962441687134758254350959285234022308738824376917047579530859603295989740022410183852627375078633691845184435152231737424263074928049088207677065996794996176763945325445590896439829505835738648985019852686695431508526920504837432020987661124612070222921701680992027160490768424067227266764057055187202200692707579589542151948411589015822732630557333286642308973655382132260124674284725875580052105829915285521720089611282186131242254628363693087080724073915797258268343466437705295854999410509927876960606569757047295326714262697265180410588823970662369967648476747325455035127614331798539302470606379417593710707562054693718953832051060248370358651842446868990567152380558585641880471721947463423989808169106808836)))
+ (.fork (.fork (.leaf 16147276437252913285109870657571887779489762429305737370764313560206486405410185059055448466097459742479440902942375875011599911117755607436750164811542318702919780554288417433188576355199661311570923721618506694714267165062344348436911722581478045576911271610325195294595848431304456163426270486331030216833493327618646061814007752880213320991376071609419804131126887309146431945274604566736673924989081648156740624023867703315526315006805131334788513818878745980010036145420205791716139698966282919954787289567527427560477006163952614258319799196555891733384926930800675760471403367298114790971257272214721207686236563136047504431505400007568162176036796235157671707384571009443248311741797302660267911604122108129402267884499583940450292680281676198885136264763446117744588058322231236781637455010843777982349103925148532367524750791721711541168487174764806709165783697993369012534188196063635282268402290896644442021065520065157745645955699836306404785968314286810711965024974863623031883215967572109545036550465197234681426642842693348012952156819938623393305952409742920977583995398277908357434829131505121939570146698257519060800454090395410979932238767904557605100475231259040828094419285238422373951839958852037870805298285326031183382269290718135494614784691944324049921710702732857062973911942260874079616839859692937836153568167467949729787452634440396452517423728647342830467037940153831153665)
+ (.leaf 0))
+ (.leaf 32292582012038276252483395175379570799769986025450697054080057104371046334955178513841514865867760423630382292655548346456299092732874091505220019566119552349437967843020132298596297826526855801070118542442641576515359143131746391615109752756853515149138289640259301845253079514327619591057651623512878341985897789597638312721832031134719675209643963035314408908670143010530954129178642707115700980568789658693099292678976116703287744814880925370210360240715622868610212489455414915157102204637081008917317506705660884813313746873655663432156566723059564123545098263417996511817078855840797125715802591551446408234442169010378650826558105322638470044397433367622566096538246783751541516478975983284660649673767305871892933392979444967550117072715940218360611069540180296012670005392848421361878894128571138120696936505393797835520891825610029053465483012927243608222079242682648180561792830242343967008495882729397250097606275119530109468204794164013996474875750806638956834664016258276969658759149118390746064779233128011854694954155644926980437861363827972747642997681539659062529570395337386268386373675788212070357290530526032295713805961669469381713161019725584005945578352973615872350833091253611205044031037815768587745354963787510800722618475450881104900629435216065474990358367047421745254814621619976158791341685018287441563045579081077030881286138259198941962989629847698743906924039101034299393)))
+ (.fork (.fork (.fork (.leaf 32290611269855285690830195740288644640839527545929164902937060244432086626557695749087838929177494971210726750333716320415457564610717655621098940671579535517046248277854024914519520497134317287408699403882017591054701907864135803115712013192557743796540675856895380071939374055643653426874752792534018115470882749263233896607341856727578132212372795287798143877749549440749762409059595783375379038608434408786402772654858786075611076391285156947409867659186176737535330285281550325585270092316370594407748243440552306973628444300548212894038078074272058657167225861909681949590710881734162493370805655496245989526554959239187608100078482919462582160476398023264825654601533646390561885576877061400680203645363277714618843547767017131294408271649980109198228749205595764545052767098235063519062709096778579299181978823464147962651737933795977622894769075564376060358258778373011250963683985128968770754692509124950723937518182122715702407704363237706164365398635789700303530139647247070307457065555311257312703663062621245100265840225671654189454460721404813578126565621457704249906982031237977540406651174273263048132643119457195287027950018687847392716483882470912071667058750471300995176065360096586357382344865913424225280303943641166516979482038328279022189170574016914842686123054106321465464875272275752184987984659147019156265281332667423283996075768340324181451077489091422739646050567578602995712)
+ (.leaf 2956353895005423197401976939043507014693916724177295537536287843217620871792606187609769961380036743262955536011030515593830642036368523818251391989602822556377207390221201771872499904563518010237247077412273020378820339288099867112639002495024321481216763611983090653970850141690115990956132303929179312363242638956963500531336013493454859469070286570872769913500545236128214702475081919440541732221729451549443596044159859316567784898416355816984687562356690958337571674151952741415658709651384586507715071743844647733642796045935616167220509930902941640457585977435426969538292498627161210266782643606165901347496873297164495190358893934237051464366890328367539502635153270197901536080069635684184696738633638716647434621181181726631854183020573441415371903760492897253673388491717663081099790724044585679576756552706962152484796356887129690401752203539879417589688457493033374486283913464156940485841386439316493321659485127654222305293421869531040791975562836595688725409780344095593587323089252474439025610783117376530596011759411347529770371562202995459045976038105589168782325475092841271812143109025117581746962594299678817022465844868557105145529687615068648494518562328679943893027589027655447820165146896542099587992953158268430379994291767919628850542120869512650598667510458429940607539888087898137553072975355923115063643062752391297685538050896512917242331767969962878400762862068858880))
+ (.leaf 8073145653383625413549815636414567546589047922559292405502316236717054510374900517772279253511183521002203110745435970344111058935154668515969360786657150608217542302239428775697333397355493643785348738365233066086995701478434710529644105143285875741803912743606056994787708988313253863143472815361746969301820164089795318490581386917570378426046810888946715287249916921536535523917863091535503545697100880357013420064016192500466938511646880722353852285835030939988228257918284340799898789083404117099692088382534424401124086897125035453270011408614655182719512496826029300829506188208022257175199705553858685391479650121245147989875137680326327664780161311209546162259111616786806309799322391858826848013281899043072184148748370773833309029431467939846378969656276431953512741258488669242116328804032476000669468890773422648925474175907520298026107033142799573540275507206234928157282846329605963722422725300358310655353255722025253804491535648959665090245630595090093989391242817468206674894038976114663599282806362585652676960476654542261203104466517803186324419476230695359595867783054715696342565530651768598536234456654328225060650384094316837737516668450840727637349599509135758788019866264321282911511839908628701533948143591920268790543933716584961970469283652639439753017175780235406531128414569311090918569350026826897830754990950043271383495418970405284176348950567419537435533870571200733187))
+ (.fork (.fork (.leaf 8076101766709507740040465676637358006679012316613184162882344972003071058897282697842212109091543570057767650571612945278288237609873978637600747135053857404233397924145757666202058231577542869430553690429765029726942326782913877188944985609184366704702581536829116085597300261931123611909622921310729946370346315451466636377112072237210231309245932766104362758868822896711199910899799945426456206282360379873530471864103364727104357010738250889722484835195575639515040896135704187884194877233817852420379229901397077475358100025402241069829548361769944040834907027671986994720146291298826403012190203926715970830899563430834837624033262974005883727115663720042861327932408383351804489128498088739238825238587463911506545676988822625944066329241097982790979184978269883783444538930256918385434854802510209527584651915944803680175980633679130897884832345848005133382605654405832040142451594724936551556354982466460715094375634310551987869077212880056441580150974322106970779036412948455977016538761768273724724766180935793273779512052544143473666760777412795984782519929244502063303833766995824666055119650896727790905548012767549094687784107762830654753206198739502022971428270541457100677808604108313572785160146914198737514845271242397995928608956119681739895919138749310031165716385075717376959366298939442545384904209944569411739220673435314405425411006095085433074447625619355946152628519726668087297)
+ (.leaf 8074131024453092349466719859870932405835551295786009823598334408666520249803599091367869484556067180841225299084993270419359356171530358685881722892636649785765263902204420182978353668498825653561474137738471028873246080291266930557825697888897735795328737076295436191386704405539774615056308475344397543586999475961514034759649774436971904273790820958969721546784549059216209610387634687919767207966409932106300408877592846055819343102125381786815797967694843236856518918370977027792728310551170305106315455858536027544346538052904759429646473494656196165218099677896173035553831468420931996215303824075847538293167447302816162439571365599563842218659522937075212857865670358063368211831631656303407446238394269652123217798031571786502556221990774097997643035661338986741968135773598091757908481192054159022220638103254144800891366553121010948363572679208586490772839614541225817309578756879303639096025103306909038540632894458698718885542395653078754467151522221141322758056264631352258530868700423181905705399607964652434016690613875917806241959306018851201459073808038700223201028690967026341536687748544862573679633311942925639139800565392836012606464046581595899907757839712467951787182060674308867030485283597324447406287847128157048985236321607335418783482095876825769459528155893055003961332673767628956139799610477150679941642019853472887956884264037403037358063546048935762343768886888168980481))
+ (.leaf 16147276316997723460726263030602217191845675643334824294787930974624154930424526117317824599337849194928932647122501283043117429694590288683959859433642213874120814706925433231899090441465869082090830797774976517880854634368215260135845510179806061308155570976038667131078937348077740632385547574918170606362474080251288597740358189420152271361371456868007806966375153026739313175460983826978736921915063065355714645696206246714482076701842588195253790722618373228669447261806219140794748060347203324613430836430433143604322374277218982557120919207610364777057468603111062209000293538461639238301457818909490415824054277495127509927956675667878440651732376212546215541115406483002200108073295136641800624259137200991639926191032740371833597410343354512774403202038504547014083427888531601788900354187424258581447528637479178679005078270826302021367417887086541009960007608046940374709261411925456178194805749080245608863158544963373214682043626916366846054055643519191814688280130902933863627805099902073232142703646375529375728085065834760657054003812966198043131739292890102479380391467523505844899693941555363602583989328791403246171105347295964326743410814985238887894843793193225113426110349170563399297241745097522514209856222504948036057294923120009358757307690628404694491023718193931320106778521605600989277086485478296088441025609056278233849768486917328904177786106684722541788848107378553389058))))
+ (.fork (.fork (.fork (.fork (.leaf 32292582012008915282463023192857240795175680100293273279944060235479267927325050432799345883627528390019897752748343293783582503570038644836928834314316942755869505775089694296781346709531228681910970058207125908893542216399362513661467793989235637488459828983015617048206498283976579820761655617562964743341671345228883951794851486529785179427040828213390385629664514924521315376410718028441728227511025270408417416636466032018556765393457422613134047220172752883945654936525007516085231628409715131076539190769103313160030826576285535688301994761789733012833253127296011856826798217918746738541440102976103065481822939773672558513066993490766984107613870756996328807581756939024804895457065301389422919562670408095081971975619597297424931010001714006698616950072960632751725945273386280365634743109192800316807841834301839831397423471476747695325518475851771956220327786806646871171637441571651530699415305503759611569867208851006049700726704900253168365679855236629097901043876384630174134355210234435578712665875962591954910911435624203943324541649942503017282735623433616825008044592302511929708668924035451762947321260519295078703612640186788352506900992788934885152949675223856729892013912445909348684933545731999420654002265622335336630450471363207346492677391583613256244185997661287183029191417691577776338443825956560414611926781862584771671869996939703768842509363513809083697725819016099954690)
+ (.leaf 24219436599267825248320880278367599745174990364232269909482406279674482639094236886348799421212675956091248680704875712900241408212771086384311986439583754304550974940188715008854807234635918463406327431928866265182105489562555534522045257186339105658006565615256888745868020715324664842498451371427777774391024709848189237329247398983754403522317421816366742591908604779295936023167562328221228753088453393333477714338270784608334262439182844441299766063686085422014515771879766220055163374021056326001429737976940453884999492241224463292856838349802504745613490587269934916646855987459911278594244695808197169907391159391672564336360135707979090623039148235037580957378640851398156224953100095132540284156350005215234357243054416598942537428610229228148759308192339882063261208924751076802502983919326043564144822708164680021175654565391429749393566051737453287282780516704096875643412762886409563491629748220730413232360847018091810324177996817227682916928278170623682180136723889501726308077963940769977827847235713495582943605025817902451077632950612921417129961511822694714941607018592195529961617094251151257487538658861297584999814532993964809634391227628991820237262129058588686599550461309653481811424476687073835165368252013231887917581260734066884582488907979300240633233955775750113481521103593018716313584375993863237403286089611611749003071477300645914259488718722524714434916746561348198403))
+ (.leaf 0))
+ (.fork (.fork (.leaf 242204220906218573174597733919879020410864672802652719553658228032360106712420153759262744428127989779829889062665400788424167090698154629499230021550475447227892514022296051093709158673606685364927310706213693957869916740310995082438764678733759660705099760184082575137351474898851432306803283831049571600207574209249243605515131683317975106418036630488265378154155565998553242762688667941459297171154187651294449217104592432067901513878895973790787452938255849058040791406522044388137558663320011004129895073447835249794393253523362816625044603462516583959886727751046857750110566720361283593021377153475830384015254881537801576169816761099278798321811657536193465324387903523016662698410582330882375389543713641733912098811386634946061340916972083233914917156325357367930339699188096670424070501626917630172961487450170407149881244495891096417767820966505383686785414860445250992495227873030632456041117515289336436928379918798846613458065509683842207451239864874742666759176038344217385063874983069639288287213409436701807535963489083636864170652557306891136438333866026151436196791491527895244443684786482661084308320184114726433756907315365817690711405668644911745591080197151359949425559884418097418539343501766635988524280064965644183104692127161091286463864732776890312245250659797099366398435822677069451360
