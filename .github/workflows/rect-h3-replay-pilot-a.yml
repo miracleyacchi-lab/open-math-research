@@ -1,0 +1,39 @@
+name: Rectangular H3 isolated Lean replay pilot A
+on:
+  push:
+    branches:
+      - research/rect-h3-global-lean-plan-20261219
+    paths:
+      - 'Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-1057/CI/ACTIVATE-A'
+permissions:
+  contents: read
+concurrency:
+  group: rect-h3-portable-pilot-a
+  cancel-in-progress: false
+jobs:
+  pilot-a:
+    if: >-
+      github.repository == 'miracleyacchi-lab/open-math-research' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/research/rect-h3-global-lean-plan-20261219'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-1057/CI/pilot-a.sh
+            /Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-1057/CI/process_metrics.py
+            /Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-1057/CI/verify-pins.py
+            /Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-1057/CI/pilot-A*
+            /Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-1057/CI/ThirdG8RankDP0027.*
+            /Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-1057/CI/ACTIVATE-A
+      - name: Replay exact accepted proof on the standard runner
+        shell: bash
+        run: |
+          D='Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-1057/CI'
+          test "$(cat "$D/ACTIVATE-A")" = '8b83ce6ee11fbbb11663cd1a94f751628792b1e1'
+          bash "$D/pilot-a.sh"
