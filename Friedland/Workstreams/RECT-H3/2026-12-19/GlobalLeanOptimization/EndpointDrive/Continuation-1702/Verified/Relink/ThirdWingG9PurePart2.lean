@@ -1,0 +1,7 @@
+import ThirdWingG9PurePart2_22_27
+import ThirdWingG9PurePart2_23_52
+import ThirdWingG9PurePart2_24_46
+
+#print axioms RectangularH3.EarlyTransport46.wing_g9_22_27_actual
+#print axioms RectangularH3.EarlyTransport46.wing_g9_23_52_actual
+#print axioms RectangularH3.EarlyTransport46.wing_g9_24_46_actual
