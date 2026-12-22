@@ -1,0 +1,2 @@
+Archive SHA256 b684add4a43efa257e0f7a9db2784b7013d51905b5d3c2ea668990eb09783a5f
+9 additional paired providers, 45 retained exact declarations, 125 diagnostic names removed, raw new 235384 vs old6163184. D26 same P26 object 804f7795… strict2.301s/3418916KiB. D27 actual strict interpreter OOM 2.481s/3432908KiB, audit/K/fresh unstarted. 6937 predecessor mains/11715 companions, exact full BAND carriers retained. Not an official cut.
