@@ -1,0 +1,1654 @@
+
+=== EarlyGroupedGate0411 SHA b4586d14612e689a21a32a8dd6f518c12c7ea27378c9e4bf2b2f8463c84af7c3 ===
+import PureCanonicalActive2253
+import ThirdPurePlanOfGroupedNext
+import OuterShiftBudget2033
+import ThirdOfficialAfterRestored387Ends
+
+namespace RectangularH3.Backwards107
+open scoped BigOperators
+open EarlyTransport46
+
+/-- All label allocations of a single actual width are grouped once, per
+receiver. The index j.val is the width itself, not an arbitrary class name;
+there is exactly one class for each width value. -/
+def groupedQuota0411 {a n : ℕ} (d : Fin a → Fin n) (A : Fin a → Fin a → ℕ)
+    (j : Fin n) (g : Fin a) : ℕ :=
+  ∑ i : Fin a, if d i=j then A i g else 0
+
+theorem grouped_quota_exact0411 {a n : ℕ} (d : Fin a → Fin n) (A : Fin a → Fin a → ℕ)
+    (j : Fin n) (g : Fin a) :
+    (∑ i : {i : Fin a // d i=j}, A i.val g)=groupedQuota0411 d A j g := by
+  classical
+  rw [←Finset.subtype_univ (fun i : Fin a => d i=j),
+    Finset.sum_subtype_eq_sum_filter (A · g),Finset.sum_filter]
+  rfl
+
+/-- Fully arithmetic grouped-packet gate. Each edge denotes all distinct
+original marks assigned to that destination. Row sums conserve all source
+labels, and the target width totals are definitionally derived from these
+same assignments. A nonzero edge pays its actual packet minimum. -/
+def GroupedBudget0411 {a n : ℕ} (b c r : ℕ) (M : Fin a→ℕ)
+    (d : Fin a→Fin n) (A : Fin a→Fin a→ℕ) : Prop :=
+  (∑ i,M i)=r ∧
+  (∀ i,(∑ g,A i g)=M i) ∧
+  (∀ i g,A i g=0 ∨ (d i).val+1≤A i g) ∧
+  (∀ i g,0<A i g → i≠g ∧ finRotate a i≠g) ∧
+  (∀ g,M g≤b) ∧
+  (∀ g,M g+M ((finRotate a).symm g)<c) ∧
+  (∀ g,b≤M g+M ((finRotate a).symm g)) ∧
+  (∀ i,b-M (finRotate a i)+(d i).val=M i) ∧
+  (∀ g j,0<groupedQuota0411 d A j g → 2*j.val+1≤c-(M g+M ((finRotate a).symm g))) ∧
+  (∀ g,let t:=c-(M g+M ((finRotate a).symm g))
+    (∑ j : Fin n,(j.val+1)*((groupedQuota0411 d A j g+t-1)/t))≤b-M g) ∧
+  (∀ g,let t:=c-(M g+M ((finRotate a).symm g))
+    ((((b-M g)*t : ℕ):ℤ)-((r-M g-M ((finRotate a).symm g):ℕ):ℤ))≤
+      ∑ j : Fin n,(j.val*groupedQuota0411 d A j g : ℕ))
+
+def ActiveGroupedGate0411 (a b c r : ℕ) : Prop :=
+  ∃ M : Fin a→ℕ, ∃ n : ℕ, ∃ d : Fin a→Fin n, ∃ A : Fin a→Fin a→ℕ,
+    GroupedBudget0411 b c r M d A
+
+/-- Arbitrary number of receivers per source; every finite class is
+compiled to actual physical packets by the accepted route compiler. -/
+theorem grid_of_grouped_budget0411 {a b c r n : ℕ} (ha : 3≤a)
+    (M : Fin a→ℕ) (d : Fin a→Fin n) (A : Fin a→Fin a→ℕ)
+    (h : GroupedBudget0411 b c r M d A) : GridSpan a b c r := by
+  obtain ⟨hr,hrow,hsizes,hlegal,hM,hct,hfull,hclass,hsize,hK,hX⟩ := h
+  let p := purePlans98_of_grouped_next d A M (groupedQuota0411 d A) Fin.val
+    (fun i g => i≠g ∧ finRotate a i≠g) hrow (grouped_quota_exact0411 d A) hsizes hlegal
+  apply grid_of_canonical_pure_physical_plan_active2253 ha M
+    (roster_of_count102 M hr) d (groupedQuota0411 d A) Fin.val p hM hct hfull hclass hsize hK
+  intro g
+  rw [hr]
+  exact hX g
+
+theorem grid_of_active_grouped_gate0411 {a b c r : ℕ} (ha : 3≤a)
+    (H : ActiveGroupedGate0411 a b c r) : GridSpan a b c r := by
+  obtain ⟨M,n,d,A,h⟩ := H
+  exact grid_of_grouped_budget0411 ha M d A h
+
+def activeGroupedHit0411 : Scope :=
+  fun a b c => ActiveGroupedGate0411 a b c (expected a b c)
+
+theorem valid_active_grouped0411 : Valid activeGroupedHit0411 := by
+  intro a b c hs hp
+  exact grid_of_active_grouped_gate0411 (by have:=hs.first;omega) hp
+
+#print axioms grouped_quota_exact0411
+#print axioms grid_of_grouped_budget0411
+#print axioms valid_active_grouped0411
+end RectangularH3.Backwards107
+
+
+=== GroupedWindow0411 SHA f2c4e5f0da3a6508c4e19bfae8d7884bd626921a08ae3ffef21169b0f4eb86b6 ===
+import EarlyGroupedGate0411
+import OddT4NotCyclic0338
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+private def U (i : Fin 7) : ℕ := (#[0,4,3,0,5,2,3] : Array ℕ)[i.val]!
+private def M (m : ℕ) (i : Fin 7) : ℕ := m-1+U i
+private def d (i : Fin 7) : Fin 5 := (#[1,4,0,2,4,2,0] : Array (Fin 5))[i.val]!
+private def A (m : ℕ) (i g : Fin 7) : ℕ :=
+  if i=0 ∧ g=4 then m-1
+  else if i=1 ∧ g=0 then m+3
+  else if i=2 ∧ g=5 then m+2
+  else if i=3 ∧ g=6 then m-7
+  else if i=3 ∧ g=1 then 6
+  else if i=4 ∧ g=3 then m+4
+  else if i=5 ∧ g=4 then 3
+  else if i=5 ∧ g=1 then m-2
+  else if i=6 ∧ g=2 then m+2
+  else 0
+
+
+/-- The grouped budget is a literal arithmetic witness to the new gate.
+The geometry of this interval was already independently accepted. Only
+membership in the new exact predicate is checked here. -/
+private theorem grouped_budget (x : Fin 6) :
+    GroupedBudget0411 (2*(27+x.val)+1) (2*(27+x.val)+10) (7*(27+x.val)+10)
+      (M (27+x.val)) d (A (27+x.val)) := by
+  unfold GroupedBudget0411 groupedQuota0411
+  revert x
+  decide +kernel
+
+theorem grouped_hit_odd_t4_a7l10_0411 {m : ℕ} (hm : 27≤m) (hu : m≤32) :
+    activeGroupedHit0411 7 (2*m+1) (2*m+10) := by
+  unfold activeGroupedHit0411 ActiveGroupedGate0411
+  rw [odd_t4_a7_rank_ten0338 (by omega) (by omega)]
+  let x : Fin 6 := ⟨m-27,by omega⟩
+  have he : 27+x.val=m := by dsimp [x]; omega
+  have hb := grouped_budget x
+  rw [he] at hb
+  exact ⟨M m,5,d,A m,hb⟩
+
+#print axioms grouped_hit_odd_t4_a7l10_0411
+end RectangularH3.EarlyTransport46
+
+
+=== ActiveWidthModel0411 SHA 1365c6e8f8525f10be17560e9f18941a1bb4b1c06aeb30fd8e6e9a9d37602004 ===
+import EarlyActiveGate0338
+
+namespace RectangularH3.Backwards107
+open scoped BigOperators Nat
+open EarlyTransport46
+
+/-- On the odd seven-cycle the adjacent owner sums determine every
+owner count, without an additional existential choice. -/
+def widthOwner0411 (d : Fin 7→ℕ) (i : Fin 7) : ℕ :=
+  (55+d i+d (i+2)+d (i+4)+d (i+6)-
+    (d (i+1)+d (i+3)+d (i+5)))/2
+
+/-- A necessary edge test. Dropping the slot inequality only enlarges the
+graph, so impossibility of matching in this graph suffices. -/
+def widthEdge0411 (d : Fin 7→ℕ) (i g : Fin 7) : Bool :=
+  let M := widthOwner0411 d
+  let t := 64-(M g+M ((finRotate 7).symm g))
+  decide (i≠g ∧ finRotate 7 i≠g ∧
+    2*d i+1≤t ∧
+    (55-M g)*t≤199-M g-M ((finRotate 7).symm g)+d i*M i)
+
+theorem active_75564_forces_match0411 (h : activePermutationHit0338 7 55 64) :
+    ∃ d : Fin 7→ℕ, ∃ ρ : Fin 7 ≃ Fin 7,
+      (∀ i,d i≤4) ∧ (∑ i,d i)=13 ∧
+      ∀ g,widthEdge0411 d (ρ.symm g) g=true := by
+  have hR0 : expected 7 55 64=199 := by decide +kernel
+  obtain ⟨M,ρ,hR,hleg,hpacket,hM,hct,hfull,hs,hslot,hx⟩ := h
+  rw [hR0] at hR
+  let d : Fin 7→ℕ := activeWidth0338 M 55
+  have hpair (i : Fin 7) : M i+M (finRotate 7 i)=55+d i := by
+    have h := hfull (finRotate 7 i)
+    rw [Equiv.symm_apply_apply] at h
+    change M i+M (finRotate 7 i)=55+(M i+M (finRotate 7 i)-55)
+    omega
+  have hD (i : Fin 7) : d i≤4 := by
+    have h := hs (ρ i)
+    rw [Equiv.symm_apply_apply] at h
+    have hF := hfull (ρ i)
+    change 2*d i+1≤64-(M (ρ i)+M ((finRotate 7).symm (ρ i))) at h
+    omega
+  have hp0 : M 0+M 1=55+d 0 := by simpa only [show finRotate 7 0=1 by decide] using hpair 0
+  have hp1 : M 1+M 2=55+d 1 := by simpa only [show finRotate 7 1=2 by decide] using hpair 1
+  have hp2 : M 2+M 3=55+d 2 := by simpa only [show finRotate 7 2=3 by decide] using hpair 2
+  have hp3 : M 3+M 4=55+d 3 := by simpa only [show finRotate 7 3=4 by decide] using hpair 3
+  have hp4 : M 4+M 5=55+d 4 := by simpa only [show finRotate 7 4=5 by decide] using hpair 4
+  have hp5 : M 5+M 6=55+d 5 := by simpa only [show finRotate 7 5=6 by decide] using hpair 5
+  have hp6 : M 6+M 0=55+d 6 := by simpa only [show finRotate 7 6=0 by decide] using hpair 6
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one] at hR
+  change M 0+(M 1+(M 2+(M 3+(M 4+(M 5+M 6)))))=199 at hR
+  have hsum : (∑ i,d i)=13 := by
+    rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+        Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+    change d 0+(d 1+(d 2+(d 3+(d 4+(d 5+d 6)))))=13
+    omega
+  have hm0 : M 0=widthOwner0411 d 0 := by
+    change M 0=(55+d 0+d 2+d 4+d 6-(d 1+d 3+d 5))/2
+    omega
+  have hm1 : M 1=widthOwner0411 d 1 := by
+    change M 1=(55+d 1+d 3+d 5+d 0-(d 2+d 4+d 6))/2
+    omega
+  have hm2 : M 2=widthOwner0411 d 2 := by
+    change M 2=(55+d 2+d 4+d 6+d 1-(d 3+d 5+d 0))/2
+    omega
+  have hm3 : M 3=widthOwner0411 d 3 := by
+    change M 3=(55+d 3+d 5+d 0+d 2-(d 4+d 6+d 1))/2
+    omega
+  have hm4 : M 4=widthOwner0411 d 4 := by
+    change M 4=(55+d 4+d 6+d 1+d 3-(d 5+d 0+d 2))/2
+    omega
+  have hm5 : M 5=widthOwner0411 d 5 := by
+    change M 5=(55+d 5+d 0+d 2+d 4-(d 6+d 1+d 3))/2
+    omega
+  have hm6 : M 6=widthOwner0411 d 6 := by
+    change M 6=(55+d 6+d 1+d 3+d 5-(d 0+d 2+d 4))/2
+    omega
+  have he : M=widthOwner0411 d := by
+    funext i
+    fin_cases i <;> assumption
+  refine ⟨d,ρ,hD,hsum,?_⟩
+  intro g
+  have hl := hleg (ρ.symm g)
+  rw [Equiv.apply_symm_apply] at hl
+  have hh := hs g
+  change 2*d (ρ.symm g)+1≤64-(M g+M ((finRotate 7).symm g)) at hh
+  have hd := hx g
+  change ((((55-M g)*(64-(M g+M ((finRotate 7).symm g)))) : ℕ):ℤ)-
+    ((expected 7 55 64-M g-M ((finRotate 7).symm g):ℕ):ℤ) ≤
+       ((d (ρ.symm g)*M (ρ.symm g):ℕ):ℤ) at hd
+  rw [hR0] at hd
+  have hn : (55-M g)*(64-(M g+M ((finRotate 7).symm g)))≤
+      199-M g-M ((finRotate 7).symm g)+d (ρ.symm g)*M (ρ.symm g) := by omega
+  unfold widthEdge0411
+  apply decide_eq_true
+  rw [←he]
+  exact ⟨hl.1,hl.2,hh,hn⟩
+
+#print axioms active_75564_forces_match0411
+end RectangularH3.Backwards107
+
+
+=== HallMask0411 SHA 76cfe1526748586c6d77edd5c483023fa899346c2cf7b789b4690c7846b8af1c ===
+import ActiveWidthModel0411
+
+namespace RectangularH3.Backwards107
+open scoped BigOperators
+
+def widthPrefixSum0411 (d0 d1 d2 d3 d4 d5 : Fin 5) : ℕ :=
+  d0.val+d1.val+d2.val+d3.val+d4.val+d5.val
+
+def widthVector0411 (d0 d1 d2 d3 d4 d5 : Fin 5) : Fin 7→ℕ :=
+  fun i => (#[d0.val,d1.val,d2.val,d3.val,d4.val,d5.val,
+    13-widthPrefixSum0411 d0 d1 d2 d3 d4 d5] : Array ℕ)[i.val]!
+
+def hallMaskSet0411 (mask : ℕ) : Finset (Fin 7) :=
+  Finset.univ.filter (fun i => mask.testBit i.val=true)
+
+/-- The lower seven bits encode receiving owners S and the next seven
+encode a donor superset T. A strictly smaller donor set containing every
+legal incoming neighbor of S is a deterministic Hall obstruction.
+No matching search is trusted. -/
+def HallCertificate0411 (d : Fin 7→ℕ) (code : ℕ) : Prop :=
+  (hallMaskSet0411 (code/128)).card<(hallMaskSet0411 code).card ∧
+    ∀ i g : Fin 7, code.testBit g.val=true → widthEdge0411 d i g=true →
+      (code/128).testBit i.val=true
+
+theorem hall_certificate_no_match0411 {d : Fin 7→ℕ} {code : ℕ}
+    (hc : HallCertificate0411 d code)
+    (ρ : Fin 7≃Fin 7) (hρ : ∀ g,widthEdge0411 d (ρ.symm g) g=true) : False := by
+  classical
+  have hs : (hallMaskSet0411 code).image ρ.symm ⊆ hallMaskSet0411 (code/128) := by
+    intro i hi
+    obtain ⟨g,hg,rfl⟩ := Finset.mem_image.mp hi
+    have ht : code.testBit g.val=true := (Finset.mem_filter.mp hg).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,hc.2 (ρ.symm g) g ht (hρ g)⟩
+  have hl := Finset.card_le_card hs
+  rw [Finset.card_image_of_injective _ ρ.symm.injective] at hl
+  exact (not_lt_of_ge hl) hc.1
+
+/-- Recover the exact width vector from its first six entries using the
+sum constraint. No seventh width is independently enumerated. -/
+theorem width_vector_complete0411 {d : Fin 7→ℕ}
+    (hD : ∀ i,d i≤4) (hs : (∑ i,d i)=13) :
+    ∃ d0 d1 d2 d3 d4 d5 : Fin 5,
+      9≤widthPrefixSum0411 d0 d1 d2 d3 d4 d5 ∧
+      widthPrefixSum0411 d0 d1 d2 d3 d4 d5≤13 ∧
+      d=widthVector0411 d0 d1 d2 d3 d4 d5 := by
+  let d0 : Fin 5 := ⟨d 0,by have:=hD 0;omega⟩
+  let d1 : Fin 5 := ⟨d 1,by have:=hD 1;omega⟩
+  let d2 : Fin 5 := ⟨d 2,by have:=hD 2;omega⟩
+  let d3 : Fin 5 := ⟨d 3,by have:=hD 3;omega⟩
+  let d4 : Fin 5 := ⟨d 4,by have:=hD 4;omega⟩
+  let d5 : Fin 5 := ⟨d 5,by have:=hD 5;omega⟩
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one] at hs
+  change d 0+(d 1+(d 2+(d 3+(d 4+(d 5+d 6)))))=13 at hs
+  have hl := hD 6
+  refine ⟨d0,d1,d2,d3,d4,d5,?_,?_,?_⟩
+  · change 9≤d 0+d 1+d 2+d 3+d 4+d 5
+    omega
+  · change d 0+d 1+d 2+d 3+d 4+d 5≤13
+    omega
+  · funext i
+    fin_cases i
+    · rfl
+    · rfl
+    · rfl
+    · rfl
+    · rfl
+    · rfl
+    · change d 6=13-(d 0+d 1+d 2+d 3+d 4+d 5)
+      omega
+
+#print axioms hall_certificate_no_match0411
+#print axioms width_vector_complete0411
+end RectangularH3.Backwards107
+
+
+=== HallRotation0411 SHA 1cfe39c9c8d5b041950bb907ba7e154f70e30b6442511da25f5a17b0381c3cc5 ===
+import HallMask0411
+
+namespace RectangularH3.Backwards107
+open scoped BigOperators
+
+def rotateWidth0411 (d : Fin 7→ℕ) (k : Fin 7) : Fin 7→ℕ := fun i => d (i+k)
+
+private theorem next_rotate (i k : Fin 7) :
+    finRotate 7 (i+k)=finRotate 7 i+k := by
+  revert i k
+  decide +kernel
+
+private theorem prev_rotate (i k : Fin 7) :
+    (finRotate 7).symm (i+k)=(finRotate 7).symm i+k := by
+  revert i k
+  decide +kernel
+
+private theorem owner_rotate (d : Fin 7→ℕ) (k i : Fin 7) :
+    widthOwner0411 (rotateWidth0411 d k) i=widthOwner0411 d (i+k) := by
+  unfold widthOwner0411 rotateWidth0411
+  congr 2 <;> simp only [add_assoc,add_comm]
+
+private theorem edge_rotate (d : Fin 7→ℕ) (k i g : Fin 7)
+    (h : widthEdge0411 d (i+k) (g+k)=true) :
+    widthEdge0411 (rotateWidth0411 d k) i g=true := by
+  unfold widthEdge0411 at h ⊢
+  apply decide_eq_true
+  have h' := of_decide_eq_true h
+  simp only [owner_rotate,prev_rotate] at h' ⊢
+  obtain ⟨hl,hl',hs,hd⟩ := h'
+  refine ⟨?_,?_,hs,hd⟩
+  · intro he
+    exact hl (by rw [he])
+  · intro he
+    exact hl' (by rw [next_rotate,he])
+
+/-- Rotation preserves all literal owner labels and matching; it is used
+only to select a maximal first width for the arithmetic contradiction. -/
+theorem width_match_rotate0411 {d : Fin 7→ℕ} (ρ : Fin 7≃Fin 7)
+    (h : ∀ g,widthEdge0411 d (ρ.symm g) g=true) (k : Fin 7) :
+    ∃ ρ' : Fin 7≃Fin 7, ∀ g,widthEdge0411 (rotateWidth0411 d k) (ρ'.symm g) g=true := by
+  let e : Fin 7≃Fin 7 := Equiv.addRight k
+  let ρ' := (e.trans ρ).trans e.symm
+  refine ⟨ρ',?_⟩
+  intro g
+  apply edge_rotate d k
+  have hEq : ρ'.symm g+k=ρ.symm (g+k) := by
+    change e (e.symm (ρ.symm (e g)))=ρ.symm (e g)
+    rw [Equiv.apply_symm_apply]
+  rw [hEq]
+  exact h (g+k)
+
+theorem width_match_max_front0411 {d : Fin 7→ℕ}
+    (hD : ∀ i,d i≤4) (hs : (∑ i,d i)=13)
+    (ρ : Fin 7≃Fin 7) (hρ : ∀ g,widthEdge0411 d (ρ.symm g) g=true) :
+    ∃ d' : Fin 7→ℕ, ∃ ρ' : Fin 7≃Fin 7,
+      (∀ i,d' i≤d' 0) ∧ 2≤d' 0 ∧ d' 0≤4 ∧ (∑ i,d' i)=13 ∧
+      ∀ g,widthEdge0411 d' (ρ'.symm g) g=true := by
+  classical
+  obtain ⟨k,hk,hMax⟩ := Finset.exists_max_image Finset.univ d Finset.univ_nonempty
+  let d' := rotateWidth0411 d k
+  have hfirst : d' 0=d k := by simp [d',rotateWidth0411]
+  have hdom (i : Fin 7) : d' i≤d' 0 := by
+    rw [hfirst]
+    exact hMax _ (Finset.mem_univ _)
+  have hsum : (∑ i,d' i)=13 := by
+    unfold d' rotateWidth0411
+    rw [←hs]
+    exact Fintype.sum_equiv (Equiv.addRight k) _ _ (fun _=>rfl)
+  have hlow : 2≤d' 0 := by
+    by_contra! hn
+    have hf : ∀ i : Fin 7,d' i≤1 := fun i=>by have:=hdom i;omega
+    have hle : (∑ i,d' i)≤∑ i : Fin 7,(1:ℕ) := Finset.sum_le_sum (fun i _=>hf i)
+    simp [hsum] at hle
+  obtain ⟨ρ',hρ'⟩ := width_match_rotate0411 ρ hρ k
+  exact ⟨d',ρ',hdom,hlow,(by rw [hfirst]; exact hD k),hsum,hρ'⟩
+
+#print axioms width_match_max_front0411
+end RectangularH3.Backwards107
+
+
+=== HallBool0411 SHA 9f067e0fedd3cd4fbf695c2a1b73843c573302a470f6a80f6ce9626e49f6705d ===
+import HallMask0411
+
+namespace RectangularH3.Backwards107
+
+theorem ofFn_all_true0411 {n : ℕ} {f : Fin n→Bool}
+    (h : (List.ofFn f).all id=true) (i : Fin n) : f i=true :=
+  (List.all_eq_true.mp h) (f i) (List.mem_ofFn.mpr ⟨i,rfl⟩)
+
+def hallEdgeCheck0411 (d : Fin 7→ℕ) (code : ℕ) (i g : Fin 7) : Bool :=
+  if code.testBit g.val then
+    if (code/128).testBit i.val then true else !(widthEdge0411 d i g)
+  else true
+
+def hallCheck0411 (d : Fin 7→ℕ) (code : ℕ) : Bool :=
+  decide ((hallMaskSet0411 (code/128)).card<(hallMaskSet0411 code).card) &&
+    (List.ofFn fun i : Fin 7 =>
+      (List.ofFn fun g : Fin 7 => hallEdgeCheck0411 d code i g).all id).all id
+
+theorem hall_check_sound0411 {d : Fin 7→ℕ} {code : ℕ} (h : hallCheck0411 d code=true) :
+    HallCertificate0411 d code := by
+  unfold hallCheck0411 at h
+  obtain ⟨hc,he⟩ := Bool.and_eq_true_iff.mp h
+  refine ⟨of_decide_eq_true hc,?_⟩
+  intro i g hg hEdge
+  have h' := ofFn_all_true0411 (ofFn_all_true0411 he i) g
+  unfold hallEdgeCheck0411 at h'
+  rw [hg] at h'
+  cases ht : (code/128).testBit i.val with
+  | false => simp [ht,hEdge] at h'
+  | true => rfl
+
+/-- A bounded digit enumeration is separate from proof construction.
+The recursive Boolean aggregate is verified by the kernel, not native
+execution. -/
+def hallPrefixCheck0411 (d0 d1 d2 d3 d4 d5 : Fin 5) (code : ℕ) : Bool :=
+  if 9≤widthPrefixSum0411 d0 d1 d2 d3 d4 d5 ∧
+      widthPrefixSum0411 d0 d1 d2 d3 d4 d5≤13
+  then hallCheck0411 (widthVector0411 d0 d1 d2 d3 d4 d5) code
+  else true
+
+theorem hall_prefix_check_sound0411 {d0 d1 d2 d3 d4 d5 : Fin 5} {code : ℕ}
+    (h : hallPrefixCheck0411 d0 d1 d2 d3 d4 d5 code=true)
+    (hl : 9≤widthPrefixSum0411 d0 d1 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 d0 d1 d2 d3 d4 d5≤13) :
+    HallCertificate0411 (widthVector0411 d0 d1 d2 d3 d4 d5) code := by
+  apply hall_check_sound0411
+  simpa only [hallPrefixCheck0411,if_pos (And.intro hl hu)] using h
+
+#print axioms hall_prefix_check_sound0411
+end RectangularH3.Backwards107
+
+
+=== HallSplit4120411 SHA 14c62afd39e1f2872a44740eed21e355b0f819b0d58897f178a8ba18a1f09598 ===
+import HallBool0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0x40000000000000400040000000004000400400000000000000000000000000000000040000000000004051014000000000110144240000001001044403800000000000000000400000000000040010000000000010010004000000100040048030004001000401000040000000000000400100000000001004001000000100010004805000400400040100004000401000400040000000000000400100040000010211004003400040040004010000400040108090004000000400400040000000
+
+private def code (d3 d4 d5 : Fin 5) : ℕ :=
+  Nat.shiftRight codebook (14*(((d3.val*5+d4.val)*5+d5.val))) % 16384
+
+private theorem verified : (List.ofFn fun d3 : Fin 5 => (List.ofFn fun d4 : Fin 5 => (List.ofFn fun d5 : Fin 5 => hallPrefixCheck0411 4 1 2 d3 d4 d5 (code d3 d4 d5)).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d3 d4 d5 : Fin 5) :
+    9≤widthPrefixSum0411 4 1 2 d3 d4 d5 →
+    widthPrefixSum0411 4 1 2 d3 d4 d5≤13 →
+    HallCertificate0411 (widthVector0411 4 1 2 d3 d4 d5) (code d3 d4 d5) :=
+  hall_prefix_check_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d3) d4) d5)
+
+theorem hall_split_412_0411 (d3 d4 d5 : Fin 5) 
+    (hl : 9≤widthPrefixSum0411 4 1 2 d3 d4 d5)
+    (hu : widthPrefixSum0411 4 1 2 d3 d4 d5≤13) :
+    ∃ c, HallCertificate0411 (widthVector0411 4 1 2 d3 d4 d5) c := by
+  exact ⟨code d3 d4 d5,checked d3 d4 d5 hl hu⟩
+
+#print axioms hall_split_412_0411
+end RectangularH3.Backwards107
+
+
+=== HallThreshold0411 SHA be0aac6e19183f73f0efbf13dce029773ee39710910d1c85189ba6a4103fc67d ===
+import HallBool0411
+
+namespace RectangularH3.Backwards107
+open scoped BigOperators Nat
+
+/-- The sum-13 width ledger gives a cheap exact owner formula. -/
+def cheapOwner0411 (d : Fin 7→ℕ) (i : Fin 7) : ℕ :=
+  34-(d (i+1)+d (i+3)+d (i+5))
+
+def cheapDemand0411 (d : Fin 7→ℕ) (g : Fin 7) : ℕ :=
+  let e := d ((finRotate 7).symm g)
+  (55-cheapOwner0411 d g)*(9-e)-(144-e)
+
+def cheapWeight0411 (d : Fin 7→ℕ) (i : Fin 7) : ℕ :=
+  d i*cheapOwner0411 d i
+
+/-- Adjacent-owner equality and the fast formula are exact for every
+width vector in the original sum and bound, not just the certificate list. -/
+theorem cheap_owner_exact0411 {d : Fin 7→ℕ} (hD : ∀ i,d i≤4) (hs : (∑ i,d i)=13) :
+    (∀ i,widthOwner0411 d i=cheapOwner0411 d i) ∧
+    (∀ g,cheapOwner0411 d g+cheapOwner0411 d ((finRotate 7).symm g)=55+d ((finRotate 7).symm g)) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one] at hs
+  change d 0+(d 1+(d 2+(d 3+(d 4+(d 5+d 6)))))=13 at hs
+  have hd0:=hD 0
+  have hd1:=hD 1
+  have hd2:=hD 2
+  have hd3:=hD 3
+  have hd4:=hD 4
+  have hd5:=hD 5
+  have hd6:=hD 6
+  have he0 : widthOwner0411 d 0=cheapOwner0411 d 0 := by
+    change (55+d 0+d 2+d 4+d 6-(d 1+d 3+d 5))/2=34-(d 1+d 3+d 5)
+    omega
+  have he1 : widthOwner0411 d 1=cheapOwner0411 d 1 := by
+    change (55+d 1+d 3+d 5+d 0-(d 2+d 4+d 6))/2=34-(d 2+d 4+d 6)
+    omega
+  have he2 : widthOwner0411 d 2=cheapOwner0411 d 2 := by
+    change (55+d 2+d 4+d 6+d 1-(d 3+d 5+d 0))/2=34-(d 3+d 5+d 0)
+    omega
+  have he3 : widthOwner0411 d 3=cheapOwner0411 d 3 := by
+    change (55+d 3+d 5+d 0+d 2-(d 4+d 6+d 1))/2=34-(d 4+d 6+d 1)
+    omega
+  have he4 : widthOwner0411 d 4=cheapOwner0411 d 4 := by
+    change (55+d 4+d 6+d 1+d 3-(d 5+d 0+d 2))/2=34-(d 5+d 0+d 2)
+    omega
+  have he5 : widthOwner0411 d 5=cheapOwner0411 d 5 := by
+    change (55+d 5+d 0+d 2+d 4-(d 6+d 1+d 3))/2=34-(d 6+d 1+d 3)
+    omega
+  have he6 : widthOwner0411 d 6=cheapOwner0411 d 6 := by
+    change (55+d 6+d 1+d 3+d 5-(d 0+d 2+d 4))/2=34-(d 0+d 2+d 4)
+    omega
+  have hp0 : cheapOwner0411 d 0+cheapOwner0411 d ((finRotate 7).symm 0)=55+d ((finRotate 7).symm 0) := by
+    change 34-(d 1+d 3+d 5)+(34-(d 0+d 2+d 4))=55+d 6
+    omega
+  have hp1 : cheapOwner0411 d 1+cheapOwner0411 d ((finRotate 7).symm 1)=55+d ((finRotate 7).symm 1) := by
+    change 34-(d 2+d 4+d 6)+(34-(d 1+d 3+d 5))=55+d 0
+    omega
+  have hp2 : cheapOwner0411 d 2+cheapOwner0411 d ((finRotate 7).symm 2)=55+d ((finRotate 7).symm 2) := by
+    change 34-(d 3+d 5+d 0)+(34-(d 2+d 4+d 6))=55+d 1
+    omega
+  have hp3 : cheapOwner0411 d 3+cheapOwner0411 d ((finRotate 7).symm 3)=55+d ((finRotate 7).symm 3) := by
+    change 34-(d 4+d 6+d 1)+(34-(d 3+d 5+d 0))=55+d 2
+    omega
+  have hp4 : cheapOwner0411 d 4+cheapOwner0411 d ((finRotate 7).symm 4)=55+d ((finRotate 7).symm 4) := by
+    change 34-(d 5+d 0+d 2)+(34-(d 4+d 6+d 1))=55+d 3
+    omega
+  have hp5 : cheapOwner0411 d 5+cheapOwner0411 d ((finRotate 7).symm 5)=55+d ((finRotate 7).symm 5) := by
+    change 34-(d 6+d 1+d 3)+(34-(d 5+d 0+d 2))=55+d 4
+    omega
+  have hp6 : cheapOwner0411 d 6+cheapOwner0411 d ((finRotate 7).symm 6)=55+d ((finRotate 7).symm 6) := by
+    change 34-(d 0+d 2+d 4)+(34-(d 6+d 1+d 3))=55+d 5
+    omega
+  constructor <;> intro i <;> fin_cases i <;> assumption
+
+theorem cheap_edge_need0411 {d : Fin 7→ℕ} (hD : ∀ i,d i≤4) (hs : (∑ i,d i)=13)
+    {i g : Fin 7} (he : widthEdge0411 d i g=true) :
+    cheapDemand0411 d g≤cheapWeight0411 d i := by
+  obtain ⟨hm,hp⟩ := cheap_owner_exact0411 hD hs
+  unfold widthEdge0411 at he
+  have hd := (of_decide_eq_true he).2.2.2
+  simp only [hm,hp] at hd
+  have hb : 64-(55+d ((finRotate 7).symm g))=9-d ((finRotate 7).symm g) := by omega
+  have hr : 199-cheapOwner0411 d g-cheapOwner0411 d ((finRotate 7).symm g)=
+      144-d ((finRotate 7).symm g) := by have:=hp g;omega
+  rw [hb,hr] at hd
+  change (55-cheapOwner0411 d g)*(9-d ((finRotate 7).symm g))-(144-d ((finRotate 7).symm g))≤d i*cheapOwner0411 d i
+  omega
+
+def thresholdDemandSet0411 (d : Fin 7→ℕ) (t : ℕ) : Finset (Fin 7) :=
+  Finset.univ.filter (fun g => t≤cheapDemand0411 d g)
+def thresholdWeightSet0411 (d : Fin 7→ℕ) (t : ℕ) : Finset (Fin 7) :=
+  Finset.univ.filter (fun i => t≤cheapWeight0411 d i)
+
+def thresholdCount70411 (f : Fin 7→ℕ) (t : ℕ) : ℕ :=
+  (if t≤f 0 then 1 else 0)+(if t≤f 1 then 1 else 0)+
+  (if t≤f 2 then 1 else 0)+(if t≤f 3 then 1 else 0)+
+  (if t≤f 4 then 1 else 0)+(if t≤f 5 then 1 else 0)+(if t≤f 6 then 1 else 0)
+
+theorem threshold_count_exact0411 (f : Fin 7→ℕ) (t : ℕ) :
+    (Finset.univ.filter (fun i => t≤f i)).card=thresholdCount70411 f t := by
+  rw [Finset.card_filter,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+    Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  simp only [thresholdCount70411,
+    add_assoc,
+    show (0:Fin 6).succ=(1:Fin 7) by decide,
+    show (0:Fin 5).succ.succ=(2:Fin 7) by decide,
+    show (0:Fin 4).succ.succ.succ=(3:Fin 7) by decide,
+    show (0:Fin 3).succ.succ.succ.succ=(4:Fin 7) by decide,
+    show (0:Fin 2).succ.succ.succ.succ.succ=(5:Fin 7) by decide,
+    show (0:Fin 1).succ.succ.succ.succ.succ.succ=(6:Fin 7) by decide]
+
+def thresholdCheck0411 (d : Fin 7→ℕ) (t : ℕ) : Bool :=
+  decide (thresholdCount70411 (cheapWeight0411 d) t<thresholdCount70411 (cheapDemand0411 d) t)
+
+theorem threshold_no_match0411 {d : Fin 7→ℕ} (hD : ∀ i,d i≤4) (hs : (∑ i,d i)=13)
+    {t : ℕ} (hc : thresholdCheck0411 d t=true)
+    (ρ : Fin 7≃Fin 7) (hρ : ∀ g,widthEdge0411 d (ρ.symm g) g=true) : False := by
+  classical
+  have hsub : (thresholdDemandSet0411 d t).image ρ.symm⊆thresholdWeightSet0411 d t := by
+    intro i hi
+    obtain ⟨g,hg,rfl⟩ := Finset.mem_image.mp hi
+    have ht : t≤cheapDemand0411 d g := (Finset.mem_filter.mp hg).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,ht.trans (cheap_edge_need0411 hD hs (hρ g))⟩
+  have hle := Finset.card_le_card hsub
+  rw [Finset.card_image_of_injective _ ρ.symm.injective] at hle
+  have hlt : (thresholdWeightSet0411 d t).card<(thresholdDemandSet0411 d t).card := by
+    unfold thresholdWeightSet0411 thresholdDemandSet0411
+    rw [threshold_count_exact0411,threshold_count_exact0411]
+    exact of_decide_eq_true hc
+  exact (not_lt_of_ge hle) hlt
+
+-- Scores ≤255 encode a threshold. Larger scores encode a full Hall
+-- certificate for the few exceptional shape vectors.
+def combinedCheck0411 (d : Fin 7→ℕ) (code : ℕ) : Bool :=
+  if code<256 then thresholdCheck0411 d code else hallCheck0411 d (code-256)
+
+theorem combined_no_match0411 {d : Fin 7→ℕ} (hD : ∀ i,d i≤4) (hs : (∑ i,d i)=13)
+    {code : ℕ} (hc : combinedCheck0411 d code=true)
+    (ρ : Fin 7≃Fin 7) (hρ : ∀ g,widthEdge0411 d (ρ.symm g) g=true) : False := by
+  by_cases hn : code<256
+  · exact threshold_no_match0411 hD hs (by simpa only [combinedCheck0411,if_pos hn] using hc) ρ hρ
+  · exact hall_certificate_no_match0411
+      (hall_check_sound0411 (by simpa only [combinedCheck0411,if_neg hn] using hc)) ρ hρ
+
+def combinedPrefixCheck0411 (d0 d1 d2 d3 d4 d5 : Fin 5) (code : ℕ) : Bool :=
+  if 9≤widthPrefixSum0411 d0 d1 d2 d3 d4 d5 ∧
+      widthPrefixSum0411 d0 d1 d2 d3 d4 d5≤13
+  then combinedCheck0411 (widthVector0411 d0 d1 d2 d3 d4 d5) code
+  else true
+
+theorem combined_prefix_check_sound0411 {d0 d1 d2 d3 d4 d5 : Fin 5} {code : ℕ}
+    (h : combinedPrefixCheck0411 d0 d1 d2 d3 d4 d5 code=true)
+    (hl : 9≤widthPrefixSum0411 d0 d1 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 d0 d1 d2 d3 d4 d5≤13) :
+    combinedCheck0411 (widthVector0411 d0 d1 d2 d3 d4 d5) code=true := by
+  simpa only [combinedPrefixCheck0411,if_pos (And.intro hl hu)] using h
+
+#print axioms combined_no_match0411
+#print axioms combined_prefix_check_sound0411
+end RectangularH3.Backwards107
+
+
+=== HallThresholdFlat0411 SHA 06ef7061e10b25dfcf8f869406552b595a904176e20bfb755bfabe21cbbb6c9c ===
+import HallThreshold0411
+
+namespace RectangularH3.Backwards107
+
+-- Scalar evaluation with the seven original indexed values written once;
+-- this is definitionally equal to the indexed count.
+def thresholdFlat0411 (d0 d1 d2 d3 d4 d5 : Fin 5) (t : ℕ) : Bool :=
+  let x0 := d0.val
+  let x1 := d1.val
+  let x2 := d2.val
+  let x3 := d3.val
+  let x4 := d4.val
+  let x5 := d5.val
+  let x6 := 13-widthPrefixSum0411 d0 d1 d2 d3 d4 d5
+  let M0 := 34-(x1+x3+x5)
+  let M1 := 34-(x2+x4+x6)
+  let M2 := 34-(x3+x5+x0)
+  let M3 := 34-(x4+x6+x1)
+  let M4 := 34-(x5+x0+x2)
+  let M5 := 34-(x6+x1+x3)
+  let M6 := 34-(x0+x2+x4)
+  let W0 := x0*M0
+  let N0 := (55-M0)*(9-x6)-(144-x6)
+  let W1 := x1*M1
+  let N1 := (55-M1)*(9-x0)-(144-x0)
+  let W2 := x2*M2
+  let N2 := (55-M2)*(9-x1)-(144-x1)
+  let W3 := x3*M3
+  let N3 := (55-M3)*(9-x2)-(144-x2)
+  let W4 := x4*M4
+  let N4 := (55-M4)*(9-x3)-(144-x3)
+  let W5 := x5*M5
+  let N5 := (55-M5)*(9-x4)-(144-x4)
+  let W6 := x6*M6
+  let N6 := (55-M6)*(9-x5)-(144-x5)
+  decide ((if t≤W0 then 1 else 0)+(if t≤W1 then 1 else 0)+(if t≤W2 then 1 else 0)+(if t≤W3 then 1 else 0)+(if t≤W4 then 1 else 0)+(if t≤W5 then 1 else 0)+(if t≤W6 then 1 else 0)<(if t≤N0 then 1 else 0)+(if t≤N1 then 1 else 0)+(if t≤N2 then 1 else 0)+(if t≤N3 then 1 else 0)+(if t≤N4 then 1 else 0)+(if t≤N5 then 1 else 0)+(if t≤N6 then 1 else 0))
+
+theorem threshold_flat_eq0411 (d0 d1 d2 d3 d4 d5 : Fin 5) (t : ℕ) :
+    thresholdFlat0411 d0 d1 d2 d3 d4 d5 t =
+      thresholdCheck0411 (widthVector0411 d0 d1 d2 d3 d4 d5) t := by
+  rfl
+
+def flatPrefixCheck0411 (d0 d1 d2 d3 d4 d5 : Fin 5) (code : ℕ) : Bool :=
+  if 9≤widthPrefixSum0411 d0 d1 d2 d3 d4 d5 ∧
+      widthPrefixSum0411 d0 d1 d2 d3 d4 d5≤13
+  then if code<256 then thresholdFlat0411 d0 d1 d2 d3 d4 d5 code
+    else hallCheck0411 (widthVector0411 d0 d1 d2 d3 d4 d5) (code-256)
+  else true
+
+theorem flat_prefix_sound0411 {d0 d1 d2 d3 d4 d5 : Fin 5} {code : ℕ}
+    (h : flatPrefixCheck0411 d0 d1 d2 d3 d4 d5 code=true)
+    (hl : 9≤widthPrefixSum0411 d0 d1 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 d0 d1 d2 d3 d4 d5≤13) :
+    combinedCheck0411 (widthVector0411 d0 d1 d2 d3 d4 d5) code=true := by
+  simpa only [flatPrefixCheck0411,if_pos (And.intro hl hu),threshold_flat_eq0411,combinedCheck0411] using h
+
+#print axioms flat_prefix_sound0411
+end RectangularH3.Backwards107
+
+
+=== HallFlatMax410411 SHA 22e16abf024a65844a9290471a912c3b002bf2fd431c7341f2d5643a88429470 ===
+import HallThresholdFlat0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0x500000000000000000000000000000000000000000000000000000000000000000000000002100000000000002700420000000000000000000000000000000000000000000000000000003d00000000000003100620000000003d007200f4000000000000000000000000000000000003f000000000000048005200000000029006200e4000002100720124020800000000000000000500000000000003f004200000000048005200140000021005200c401c8005004200f402080050000000000000000000000000000000000000000000000000000000000000000000000000410000000000000510082000000000000000000000000000000000000000000000000000000030000000000000210072000000000270042000c000000000000000000000000000000000000300000000000003d004200000000031007200d80000048006c0084001800000000000000003f000000000000048005200000000044006201040000021006200e4020803f00820084024804100000000000003f000a000000000480052000c0000003008801040028021004201f801c8005007e000c001804100000000000000000000000000000000000000000000000000000000005900000000000004100820000000000500920164000000000000000000000000000000000000900000000000005900420000000002100820084000000c00420124004800000000000000002800000000000002100500000000003d004201240000044006c00840140048008800f4010802800000000000002800520000000002100500104000005900420084014002900620084014002f009001440108028000000000000028005200140000021005001040028005004200f401080050052006c014002f000001200048028000000000000000000000000000000000000000000039000000000000028005e00000000029006200a00000005005000bc01c800000000000000004100000000000003900720000000001b005000840000021005e00a002080210042006c01c804100000000000002f005000000000036005e0124000001a004200840140029006200a00178028005200bc014002f00000000000004100620104000002100720124020803100720084014002f006200a00178049000000bc01c80280000000000000270062010401c8039004200f40208005007201040108028000000a001c802f0000000001c8041000000000000000000000000000059000000000000051008200000000028005e00a0000003f005000bc02c8005007e008401c8051000000000000059007200000000009008200240000015005000a00048021008200a002080510042002400a803900000000000002f005001240000003005e0084001803d004200a00140021007200bc0140028000000d800480210000000000000210072010401c805100820084020803900920084014002f000000bc0208028000000000288051000000000000005004200f402080050082000c00180410000016400480280000000001c8041000000000000059000000000000000
+
+private def code (d2 d3 d4 d5 : Fin 5) : ℕ :=
+  Nat.shiftRight codebook (15*((((d2.val*5+d3.val)*5+d4.val)*5+d5.val))) % 32768
+
+private theorem verified : (List.ofFn fun d2 : Fin 5 => (List.ofFn fun d3 : Fin 5 => (List.ofFn fun d4 : Fin 5 => (List.ofFn fun d5 : Fin 5 => flatPrefixCheck0411 4 1 d2 d3 d4 d5 (code d2 d3 d4 d5)).all id).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d2 d3 d4 d5 : Fin 5) :
+    9≤widthPrefixSum0411 4 1 d2 d3 d4 d5 →
+    widthPrefixSum0411 4 1 d2 d3 d4 d5≤13 →
+    combinedCheck0411 (widthVector0411 4 1 d2 d3 d4 d5) (code d2 d3 d4 d5)=true :=
+  flat_prefix_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d2) d3) d4) d5)
+
+theorem hall_max_41_0411 (d2 d3 d4 d5 : Fin 5) 
+    (hl : 9≤widthPrefixSum0411 4 1 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 4 1 d2 d3 d4 d5≤13) :
+    ∃ c, combinedCheck0411 (widthVector0411 4 1 d2 d3 d4 d5) c=true := by
+  exact ⟨code d2 d3 d4 d5,checked d2 d3 d4 d5 hl hu⟩
+
+#print axioms hall_max_41_0411
+end RectangularH3.Backwards107
+
+
+=== HallFlatMax2All0411 SHA 714c6b80dee474b0fdf6e44ee225c6853ac488162e092d3a258d6c9f99d4e2d2 ===
+import HallThresholdFlat0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0xa00140009005000a00108015005000000140021006c00a00108000004200000000009007a000001080000000000000000000050008401e8021004200000248000000000a001080000042000000000000000000001080000000000000000000000000000000150240000002c8000000000000000000004200000000000000000000000000000000000000000000000000000000000000000140028004200a00140000004200000000028005e00000140000000000000000000005000000000000000000000000000000000a00108000004200000000000000000000140000000000000000000000000000000000000000000000000000000000000000004200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009005000000140000000000000000000005000000000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+private def lift5 (d : Fin 3) : Fin 5 := ⟨d.val,by have:=d.isLt;omega⟩
+
+private def code (d1 d2 d3 d4 d5 : Fin 3) : ℕ :=
+  Nat.shiftRight codebook (15*(((((d1.val*3+d2.val)*3+d3.val)*3+d4.val)*3+d5.val))) % 32768
+
+private theorem verified : (List.ofFn fun d1 : Fin 3 => (List.ofFn fun d2 : Fin 3 => (List.ofFn fun d3 : Fin 3 => (List.ofFn fun d4 : Fin 3 => (List.ofFn fun d5 : Fin 3 => flatPrefixCheck0411 2 (lift5 d1) (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5) (code d1 d2 d3 d4 d5)).all id).all id).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d1 d2 d3 d4 d5 : Fin 3) :
+    9≤widthPrefixSum0411 2 (lift5 d1) (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5) →
+    widthPrefixSum0411 2 (lift5 d1) (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5)≤13 →
+    combinedCheck0411 (widthVector0411 2 (lift5 d1) (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5)) (code d1 d2 d3 d4 d5)=true :=
+  flat_prefix_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d1) d2) d3) d4) d5)
+
+theorem hall_max_2all_0411 (d1 d2 d3 d4 d5 : Fin 5) (h1 : d1.val≤2) (h2 : d2.val≤2) (h3 : d3.val≤2) (h4 : d4.val≤2) (h5 : d5.val≤2)
+    (hl : 9≤widthPrefixSum0411 2 d1 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 2 d1 d2 d3 d4 d5≤13) :
+    ∃ c, combinedCheck0411 (widthVector0411 2 d1 d2 d3 d4 d5) c=true := by
+  let u1 : Fin 3 := ⟨d1.val,by omega⟩
+  have e1 : lift5 u1=d1 := Fin.ext rfl
+  let u2 : Fin 3 := ⟨d2.val,by omega⟩
+  have e2 : lift5 u2=d2 := Fin.ext rfl
+  let u3 : Fin 3 := ⟨d3.val,by omega⟩
+  have e3 : lift5 u3=d3 := Fin.ext rfl
+  let u4 : Fin 3 := ⟨d4.val,by omega⟩
+  have e4 : lift5 u4=d4 := Fin.ext rfl
+  let u5 : Fin 3 := ⟨d5.val,by omega⟩
+  have e5 : lift5 u5=d5 := Fin.ext rfl
+  have h := checked u1 u2 u3 u4 u5
+  simp only [e1, e2, e3, e4, e5] at h
+  exact ⟨code u1 u2 u3 u4 u5,h hl hu⟩
+
+#print axioms hall_max_2all_0411
+end RectangularH3.Backwards107
+
+
+=== HallFlatMax300411 SHA 723cc5d07b1e6639fa67d1222273dd655cdacf703d323146e52032beb4a5c27d ===
+import HallThresholdFlat0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0x180090000003c00180090012008400180030012003c00180090000000c0018009001e000c004800f00ea000c001800f001e000c00480000006016400180090006002401080150006000c01080000006002400000000012003c00180090012003c00a80000006003c00000000012000000000000000000c004800f0012003c00a80030012003c004800f0012003c00a8000001e000c004800f001e00540018021001e00240140000001e005400000000042000c010800f002a000c0108000001200a00000000001e000000000000034000c0048000000600840000000002a000000000000000000000000000006002400780030012003c00480090012003c02080000012003c0000000000600240018015001e00240140000001e00a000000000012000000000000006000c0108000001200a00000000008200000000000000000000000000000600240000000002a000000000000000000000000000000000000000000012003c00480030012003c00480000012003c00000000006000000000000012002400a8000001e005400000000012000000000000000000000000000012003c0000000001e00000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000
+private def lift5 (d : Fin 4) : Fin 5 := ⟨d.val,by have:=d.isLt;omega⟩
+
+private def code (d2 d3 d4 d5 : Fin 4) : ℕ :=
+  Nat.shiftRight codebook (15*((((d2.val*4+d3.val)*4+d4.val)*4+d5.val))) % 32768
+
+private theorem verified : (List.ofFn fun d2 : Fin 4 => (List.ofFn fun d3 : Fin 4 => (List.ofFn fun d4 : Fin 4 => (List.ofFn fun d5 : Fin 4 => flatPrefixCheck0411 3 0 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5) (code d2 d3 d4 d5)).all id).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d2 d3 d4 d5 : Fin 4) :
+    9≤widthPrefixSum0411 3 0 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5) →
+    widthPrefixSum0411 3 0 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5)≤13 →
+    combinedCheck0411 (widthVector0411 3 0 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5)) (code d2 d3 d4 d5)=true :=
+  flat_prefix_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d2) d3) d4) d5)
+
+theorem hall_max_30_0411 (d2 d3 d4 d5 : Fin 5) (h2 : d2.val≤3) (h3 : d3.val≤3) (h4 : d4.val≤3) (h5 : d5.val≤3)
+    (hl : 9≤widthPrefixSum0411 3 0 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 3 0 d2 d3 d4 d5≤13) :
+    ∃ c, combinedCheck0411 (widthVector0411 3 0 d2 d3 d4 d5) c=true := by
+  let u2 : Fin 4 := ⟨d2.val,by omega⟩
+  have e2 : lift5 u2=d2 := Fin.ext rfl
+  let u3 : Fin 4 := ⟨d3.val,by omega⟩
+  have e3 : lift5 u3=d3 := Fin.ext rfl
+  let u4 : Fin 4 := ⟨d4.val,by omega⟩
+  have e4 : lift5 u4=d4 := Fin.ext rfl
+  let u5 : Fin 4 := ⟨d5.val,by omega⟩
+  have e5 : lift5 u5=d5 := Fin.ext rfl
+  have h := checked u2 u3 u4 u5
+  simp only [e2, e3, e4, e5] at h
+  exact ⟨code u2 u3 u4 u5,h hl hu⟩
+
+#print axioms hall_max_30_0411
+end RectangularH3.Backwards107
+
+
+=== HallFlatMax310411 SHA 3a0715370fb0952714d9b56fe3673b23c77613ad524e8406425c0e97710fd383 ===
+import HallThresholdFlat0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0x90000000000180090000008402080090006008400180090000000000180090000000c010800f00b200d801080030088000c004800f000001100188009000600e40208021006200840208021000600240208000001201d400180090012003c010801b0012000c01080000012003c000000000000000004800f00000024010800f00060104010800900060024007800f0000000c014000f0012008401080030072008401400280012003c0140000004200a00208021008200840140021004200a00178000001e00a000000000042000c010800f002a000c0108000001200bc0000000001e00000000000000000240208009000600a00140009006200a002080490006002401c8000000600bc0108003004200a00140021005e00a00140000001200840000000008200840208021004200a00178000008200a000000000082000000000000006000c0108000001200a000000000082000000000000000000000000000006002400480030006002400480030006002401c80000006002400000000012003c004801a0012003c01080000012008400000000006000000000000012002401c8000001e00a000000000092000000000000000000000000000012003c0000000001e00000000000000000000000000000000000000000
+private def lift5 (d : Fin 4) : Fin 5 := ⟨d.val,by have:=d.isLt;omega⟩
+
+private def code (d2 d3 d4 d5 : Fin 4) : ℕ :=
+  Nat.shiftRight codebook (15*((((d2.val*4+d3.val)*4+d4.val)*4+d5.val))) % 32768
+
+private theorem verified : (List.ofFn fun d2 : Fin 4 => (List.ofFn fun d3 : Fin 4 => (List.ofFn fun d4 : Fin 4 => (List.ofFn fun d5 : Fin 4 => flatPrefixCheck0411 3 1 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5) (code d2 d3 d4 d5)).all id).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d2 d3 d4 d5 : Fin 4) :
+    9≤widthPrefixSum0411 3 1 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5) →
+    widthPrefixSum0411 3 1 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5)≤13 →
+    combinedCheck0411 (widthVector0411 3 1 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5)) (code d2 d3 d4 d5)=true :=
+  flat_prefix_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d2) d3) d4) d5)
+
+theorem hall_max_31_0411 (d2 d3 d4 d5 : Fin 5) (h2 : d2.val≤3) (h3 : d3.val≤3) (h4 : d4.val≤3) (h5 : d5.val≤3)
+    (hl : 9≤widthPrefixSum0411 3 1 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 3 1 d2 d3 d4 d5≤13) :
+    ∃ c, combinedCheck0411 (widthVector0411 3 1 d2 d3 d4 d5) c=true := by
+  let u2 : Fin 4 := ⟨d2.val,by omega⟩
+  have e2 : lift5 u2=d2 := Fin.ext rfl
+  let u3 : Fin 4 := ⟨d3.val,by omega⟩
+  have e3 : lift5 u3=d3 := Fin.ext rfl
+  let u4 : Fin 4 := ⟨d4.val,by omega⟩
+  have e4 : lift5 u4=d4 := Fin.ext rfl
+  let u5 : Fin 4 := ⟨d5.val,by omega⟩
+  have e5 : lift5 u5=d5 := Fin.ext rfl
+  have h := checked u2 u3 u4 u5
+  simp only [e2, e3, e4, e5] at h
+  exact ⟨code u2 u3 u4 u5,h hl hu⟩
+
+#print axioms hall_max_31_0411
+end RectangularH3.Backwards107
+
+
+=== HallFlatMax430411 SHA 075a62d7519781d7613dbac66e50d0bdda16ca03209d5dff2ad98768574f8ade ===
+import HallThresholdFlat0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0x540000000000000000000000000000000000000000000000000000000000000000000000000e400000000000014401c8000000000000000000000000000000000000000000000000000000240000000000000c401880000000005401c80090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000000000002400000000000000c00480000000000000000000000000000000000000000000000000000003c0000000000000e401c80000000000c020800f0000000000000000000000000000000000000c00000000000003c00480000000002401c80090000000c004800f0006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006800000000000000000000000000000000000000000000000000000000000000000000000005400000000000006800a80000000000000000000000000000000000000000000000000000005400000000000008401400000000006801080150000000000000000000000000000000000002400000000000008401400000000006c01400210000005401080280012000000000000000002400000000000000c00480000000005401080090000006c01400210006006800a80150012002400000000000000000000000000000000000000000000000000000000000000000000000008400000000000009c01080000000000000000000000000000000000000000000000000000003c00000000000008402080000000006c010800f0000000000000000000000000000000000003c0000000000000a001400000000008401780280000003c010802f001e000000000000000010400000000000012401c80000000008401400210000008401780280082009c01080280082010400000000000014401880000000000c01c80090000006801080210006008401c802800920144010800f001e010400000000000000000000000000000000000000000000000000000000008400000000000009c01080000000008401380210000000000000000000000000000000000002400000000000003c00480000000005401080090000002400a800f0012000000000000000005400000000000003c00a80000000008401400150000003c0108028001e00b40048021002a005400000000000010401c800000000024020800f0000005401400280012009c0108028008200e40138009002a00e400000000000005401c80090000000c004800f0006006800a801500120024010800f001e01040000021001200540000000
+
+private def code (d2 d3 d4 d5 : Fin 5) : ℕ :=
+  Nat.shiftRight codebook (15*((((d2.val*5+d3.val)*5+d4.val)*5+d5.val))) % 32768
+
+private theorem verified : (List.ofFn fun d2 : Fin 5 => (List.ofFn fun d3 : Fin 5 => (List.ofFn fun d4 : Fin 5 => (List.ofFn fun d5 : Fin 5 => flatPrefixCheck0411 4 3 d2 d3 d4 d5 (code d2 d3 d4 d5)).all id).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d2 d3 d4 d5 : Fin 5) :
+    9≤widthPrefixSum0411 4 3 d2 d3 d4 d5 →
+    widthPrefixSum0411 4 3 d2 d3 d4 d5≤13 →
+    combinedCheck0411 (widthVector0411 4 3 d2 d3 d4 d5) (code d2 d3 d4 d5)=true :=
+  flat_prefix_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d2) d3) d4) d5)
+
+theorem hall_max_43_0411 (d2 d3 d4 d5 : Fin 5) 
+    (hl : 9≤widthPrefixSum0411 4 3 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 4 3 d2 d3 d4 d5≤13) :
+    ∃ c, combinedCheck0411 (widthVector0411 4 3 d2 d3 d4 d5) c=true := by
+  exact ⟨code d2 d3 d4 d5,checked d2 d3 d4 d5 hl hu⟩
+
+#print axioms hall_max_43_0411
+end RectangularH3.Backwards107
+
+
+=== HallFlatMax440411 SHA 2161544371d51b190f830ec736408e221150c8d7f8570ca090467b44831cb178 ===
+import HallThresholdFlat0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0x2c80000000000000000000000000000000000000000000000000000000000000000000000001c80000000000002880390000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000480000000000000000000000000000000000000000000000000000000000000000000000002080000000000002880410000000000000000000000000000000000000000000000000000000a80000000000001c8039000000000048041002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a800000000000000000000000000000000000000000000000000000000000000000000000014000000000000010802800000000000000000000000000000000000000000000000000000014000000000000014002f00000000010802800500000000000000000000000000000000000004800000000000010802800000000014002f0042000000a802800500024000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002800000000000000000000000000000000000000000000000000000000000000000000000020800000000000002804100000000000000000000000000000000000000000000000000000014000000000000017802800000000002802f00500000000000000000000000000000000000020800000000000014002f000000000178049005000000028028005e010400000000000000002880000000000002880390000000001080280042000001c802f0050014400280410050010402c80000000000000000000000000000000000000000000000000000000000000000000000000280000000000000500050000000000000000000000000000000000000000000000000000000480000000000000280510000000000500050012000000000000000000000000000000000000a80000000000001400210000000000280280042000000480050050005400000000000000001c800000000000020803900000000014002f005000000028028005e00e40050005004200e401c80000000000002c8039000000000048041002a000000a80280050002400280410050010402880050012005401c8000
+
+private def code (d2 d3 d4 d5 : Fin 5) : ℕ :=
+  Nat.shiftRight codebook (15*((((d2.val*5+d3.val)*5+d4.val)*5+d5.val))) % 32768
+
+private theorem verified : (List.ofFn fun d2 : Fin 5 => (List.ofFn fun d3 : Fin 5 => (List.ofFn fun d4 : Fin 5 => (List.ofFn fun d5 : Fin 5 => flatPrefixCheck0411 4 4 d2 d3 d4 d5 (code d2 d3 d4 d5)).all id).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d2 d3 d4 d5 : Fin 5) :
+    9≤widthPrefixSum0411 4 4 d2 d3 d4 d5 →
+    widthPrefixSum0411 4 4 d2 d3 d4 d5≤13 →
+    combinedCheck0411 (widthVector0411 4 4 d2 d3 d4 d5) (code d2 d3 d4 d5)=true :=
+  flat_prefix_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d2) d3) d4) d5)
+
+theorem hall_max_44_0411 (d2 d3 d4 d5 : Fin 5) 
+    (hl : 9≤widthPrefixSum0411 4 4 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 4 4 d2 d3 d4 d5≤13) :
+    ∃ c, combinedCheck0411 (widthVector0411 4 4 d2 d3 d4 d5) c=true := by
+  exact ⟨code d2 d3 d4 d5,checked d2 d3 d4 d5 hl hu⟩
+
+#print axioms hall_max_44_0411
+end RectangularH3.Backwards107
+
+
+=== HallFlatMax320411 SHA 1712d2cce410375732024ebaf0bd5fc6cb9a98772f749082033c575cb237057e ===
+import HallThresholdFlat0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0x90000000000180090000000c001800900000000000000900000000004800f0000000c017800f0006000c0048009000000000018009000000240108015000600bc01080030006002400480150000003c00180090012003c00a801a0012003c001801a0012002400a800000000000000000f00000000004800f0000000c010800f001e000c004800f00000000004800f0000002401400150006008401400090006002400780150000000c014000f001200840108003004200a001400210012003c0140000001e000c004800f001e0054001801a001e00240108000001e005400000000000000000480090000000c017800900ea00a0017800900b2000c0048009000000240140015000600a00140009006c00a00140021000600240140000000600bc0108003004200a0014001b005e00a00140000001200840000000000600240018015001e00240108000001e00a000000000012000000000000000000c0048003001e000c00480030088000c00480030006000c00480000006002400780090006002400780150006002401080000006002400000000012003c004801b0012003c01400000012008400000000006000000000000012002400a8000001e00540000000001200000000000000000000000000
+private def lift5 (d : Fin 4) : Fin 5 := ⟨d.val,by have:=d.isLt;omega⟩
+
+private def code (d2 d3 d4 d5 : Fin 4) : ℕ :=
+  Nat.shiftRight codebook (15*((((d2.val*4+d3.val)*4+d4.val)*4+d5.val))) % 32768
+
+private theorem verified : (List.ofFn fun d2 : Fin 4 => (List.ofFn fun d3 : Fin 4 => (List.ofFn fun d4 : Fin 4 => (List.ofFn fun d5 : Fin 4 => flatPrefixCheck0411 3 2 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5) (code d2 d3 d4 d5)).all id).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d2 d3 d4 d5 : Fin 4) :
+    9≤widthPrefixSum0411 3 2 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5) →
+    widthPrefixSum0411 3 2 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5)≤13 →
+    combinedCheck0411 (widthVector0411 3 2 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5)) (code d2 d3 d4 d5)=true :=
+  flat_prefix_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d2) d3) d4) d5)
+
+theorem hall_max_32_0411 (d2 d3 d4 d5 : Fin 5) (h2 : d2.val≤3) (h3 : d3.val≤3) (h4 : d4.val≤3) (h5 : d5.val≤3)
+    (hl : 9≤widthPrefixSum0411 3 2 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 3 2 d2 d3 d4 d5≤13) :
+    ∃ c, combinedCheck0411 (widthVector0411 3 2 d2 d3 d4 d5) c=true := by
+  let u2 : Fin 4 := ⟨d2.val,by omega⟩
+  have e2 : lift5 u2=d2 := Fin.ext rfl
+  let u3 : Fin 4 := ⟨d3.val,by omega⟩
+  have e3 : lift5 u3=d3 := Fin.ext rfl
+  let u4 : Fin 4 := ⟨d4.val,by omega⟩
+  have e4 : lift5 u4=d4 := Fin.ext rfl
+  let u5 : Fin 4 := ⟨d5.val,by omega⟩
+  have e5 : lift5 u5=d5 := Fin.ext rfl
+  have h := checked u2 u3 u4 u5
+  simp only [e2, e3, e4, e5] at h
+  exact ⟨code u2 u3 u4 u5,h hl hu⟩
+
+#print axioms hall_max_32_0411
+end RectangularH3.Backwards107
+
+
+=== HallFlatMax330411 SHA b71ee8efde288d6c58cc4387fe657317ffea8d0c3e634e4e2bd6efbd8e0bb331 ===
+import HallThresholdFlat0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0x900000000001800900000000000000000000000000000f00000000004800f0000000c004800f0000000000000090000000000780090000002402080090006002400780090000000000180030000003c00480030012003c00480030012003c004800300000000000000000000000000000900000000001800900000068001800900000000000000f00000000004800f0000000c014000f001e000c004800f000000000048009000000240140009000600a001400090006002400780090000000c00480030012003c00480030012003c00480030012003c004800000000000000000900000000001800900000084020800900120084001800900000000004800f0000000c014000f004200a0014000f0042000c004800f000000240208009000600a00140009008200a002080390006002401c80000006002400480030012003c00480030012003c02080000012003c00000000000000000180030000003c00180030012008400180030006003c00180030000000c004800f001e000c004800f0042000c004800f0006000c00480000006002400780090006002400780090006002401c80000006002400000000012003c00480030012003c00480000012003c0000000000600000000000
+private def lift5 (d : Fin 4) : Fin 5 := ⟨d.val,by have:=d.isLt;omega⟩
+
+private def code (d2 d3 d4 d5 : Fin 4) : ℕ :=
+  Nat.shiftRight codebook (15*((((d2.val*4+d3.val)*4+d4.val)*4+d5.val))) % 32768
+
+private theorem verified : (List.ofFn fun d2 : Fin 4 => (List.ofFn fun d3 : Fin 4 => (List.ofFn fun d4 : Fin 4 => (List.ofFn fun d5 : Fin 4 => flatPrefixCheck0411 3 3 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5) (code d2 d3 d4 d5)).all id).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d2 d3 d4 d5 : Fin 4) :
+    9≤widthPrefixSum0411 3 3 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5) →
+    widthPrefixSum0411 3 3 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5)≤13 →
+    combinedCheck0411 (widthVector0411 3 3 (lift5 d2) (lift5 d3) (lift5 d4) (lift5 d5)) (code d2 d3 d4 d5)=true :=
+  flat_prefix_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d2) d3) d4) d5)
+
+theorem hall_max_33_0411 (d2 d3 d4 d5 : Fin 5) (h2 : d2.val≤3) (h3 : d3.val≤3) (h4 : d4.val≤3) (h5 : d5.val≤3)
+    (hl : 9≤widthPrefixSum0411 3 3 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 3 3 d2 d3 d4 d5≤13) :
+    ∃ c, combinedCheck0411 (widthVector0411 3 3 d2 d3 d4 d5) c=true := by
+  let u2 : Fin 4 := ⟨d2.val,by omega⟩
+  have e2 : lift5 u2=d2 := Fin.ext rfl
+  let u3 : Fin 4 := ⟨d3.val,by omega⟩
+  have e3 : lift5 u3=d3 := Fin.ext rfl
+  let u4 : Fin 4 := ⟨d4.val,by omega⟩
+  have e4 : lift5 u4=d4 := Fin.ext rfl
+  let u5 : Fin 4 := ⟨d5.val,by omega⟩
+  have e5 : lift5 u5=d5 := Fin.ext rfl
+  have h := checked u2 u3 u4 u5
+  simp only [e2, e3, e4, e5] at h
+  exact ⟨code u2 u3 u4 u5,h hl hu⟩
+
+#print axioms hall_max_33_0411
+end RectangularH3.Backwards107
+
+
+=== HallFlatMax400411 SHA ff68105535c3d0beb1e4d131196eeaec90819f0c0a6f14d77d2afded5bee8e51 ===
+import HallThresholdFlat0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0x280000000000000500050000000000000000000000000000000000000000000000000000000d000000000000013802100000000016802700340000000000000000000000000000000000048000000000000022001a0000000001480310072000001080390088016800000000000000000280000000000001f8021000000000240029000a00000108029006200e40028021007a0144002800000000000002800a00000000029005a000a0000002804b000a00280050021008800c400500050034021c00280000000000000000000000000000000000000000000000000000000002880000000000001c803900000000005004100c6000000000000000000000000000000000000180000000000002880030000000001380210006000000d80270042000c00000000000000000480000000000003480030000000002200610012000001080310072018c029007e0088000c00480000000000001f800500000000024002900060000028804400b2001402d002100c200e4002803f00d2000c0288000000000000048005000a00000018063000a000c00280030012001400500210006018c00280000120000c00480000000000000000000000000000000000000000000480000000000002c80390000000000280410092000000280050092002400000000000000000a8000000000000018009000000000098039002a000000600210082000c002800c0026002400a800000000000010802800000000022002100120000009803900b2018c0258041022000840140048002600240108000000000000108028000a0000028802100a200140028039007a00840028029003400840140000009000240108000000000000108028000a002800500210088000c00480050026018c00280000034000c01400000000002400a80000000000000000000000000001c8000000000000188039000000000108028004200000028029005000e40050005005000c401c80000000000001c8031000000000018039001e000000d001b0042000c0108021003600e40208021001e003c01c80000000000001b002f0092000001080360082018c022001a004200a00140029005000bc01780000052003c0140000000000000138031009201040188021007a01240028031007200840140000005000e40178000000000c401c800000000000005002700880144005003900d8018c00280000072000c0108000000000c401c80000000000001c8000000000000000000000000000288039000000000048041002a000000a802800500024002803f0050010402c80050012005401c80000000000000a8039001200000018009001e000c00d0015002a00240048021001e003c02080000042002400a800000000000010802f00b2018c04380030012000c00a803d002a00240140000005e003c0140000000000540048000000000000028021007a010400280410006000c020800000a200240140000000000e402080000000000002880000000000000000050034018c002800000b4000c00480000000002400a80000000000001c8000000000000000000000000000000000
+
+private def code (d2 d3 d4 d5 : Fin 5) : ℕ :=
+  Nat.shiftRight codebook (15*((((d2.val*5+d3.val)*5+d4.val)*5+d5.val))) % 32768
+
+private theorem verified : (List.ofFn fun d2 : Fin 5 => (List.ofFn fun d3 : Fin 5 => (List.ofFn fun d4 : Fin 5 => (List.ofFn fun d5 : Fin 5 => flatPrefixCheck0411 4 0 d2 d3 d4 d5 (code d2 d3 d4 d5)).all id).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d2 d3 d4 d5 : Fin 5) :
+    9≤widthPrefixSum0411 4 0 d2 d3 d4 d5 →
+    widthPrefixSum0411 4 0 d2 d3 d4 d5≤13 →
+    combinedCheck0411 (widthVector0411 4 0 d2 d3 d4 d5) (code d2 d3 d4 d5)=true :=
+  flat_prefix_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d2) d3) d4) d5)
+
+theorem hall_max_40_0411 (d2 d3 d4 d5 : Fin 5) 
+    (hl : 9≤widthPrefixSum0411 4 0 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 4 0 d2 d3 d4 d5≤13) :
+    ∃ c, combinedCheck0411 (widthVector0411 4 0 d2 d3 d4 d5) c=true := by
+  exact ⟨code d2 d3 d4 d5,checked d2 d3 d4 d5 hl hu⟩
+
+#print axioms hall_max_40_0411
+end RectangularH3.Backwards107
+
+
+=== HallFlatMax420411 SHA de81d651087af88c1312ff83eb8fddcbf7f7dcc34024062654abfbf243436d03 ===
+import HallThresholdFlat0411
+
+namespace RectangularH3.Backwards107
+set_option maxRecDepth 10000
+private def codebook : ℕ := 0x4200000000000000000000000000000000000000000000000000000000000000000000000005e00000000000006c00bc0000000000000000000000000000000000000000000000000000009000000000000005e00a00000000006c00bc02c8000000000000000000000000000000000012000000000000009000680000000005200a001c8000004200bc028805a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c6000000000000000000000000000000000000000000000000000000000000000000000000006000000000000042000c0000000000000000000000000000000000000000000000000000001200000000000006c00bc0000000008800d8004800000000000000000000000000000000000060000000000000a200840000000006200bc020800000c600d80108003000000000000000002a0000000000000d2000c0000000001201840098000000600bc01c806c0120000c0048003002a00000000000000000000000000000000000000000000000000000000000000000000000007a00000000000008800f40000000000000000000000000000000000000000000000000000002a00000000000007a00840000000002600f400a8000000000000000000000000000000000001200000000000004200a00000000006c00840108000002600f40108009000000000000000005000000000000005000a00000000007a00840248000003400840108028008800f40108028005000000000000005000840000000008800a000480000026050002c80630034006c0108028004200f400a8009005000000000000000000000000000000000000000000000000000000000005e00000000000006200e40000000005000c40178000000000000000000000000000000000001e00000000000005000bc0000000003600e40140000001e006c017800f000000000000000005000000000000005e00a00000000004200a00108000006200bc0140028005200c4014002f005000000000000005e00a00000000006c00bc0208000007200840108028006200e4014002f005000c40178028005e00000000000005e00a002c8000004200bc0288059007200d80108028004200c4014002f00500000017800f005000000000000000000000000000000000000000000002a00000000000005e00d800000000050010401780000012008401b0015000000000000000001200000000000001e00240000000002a00bc0048000001e00a001780090042002400a800f001200000000000005000840000000001200a000a8000002a00a00140009007200d80140028004200f40048015005000000000000006c00bc01c8000000600d8010800300880084014002f005000e40178028005e000001b0009004200000000000004200bc02c805100b4000c0048003002a00f400a800900500000017800f005000000000015001200000000000
+
+private def code (d2 d3 d4 d5 : Fin 5) : ℕ :=
+  Nat.shiftRight codebook (15*((((d2.val*5+d3.val)*5+d4.val)*5+d5.val))) % 32768
+
+private theorem verified : (List.ofFn fun d2 : Fin 5 => (List.ofFn fun d3 : Fin 5 => (List.ofFn fun d4 : Fin 5 => (List.ofFn fun d5 : Fin 5 => flatPrefixCheck0411 4 2 d2 d3 d4 d5 (code d2 d3 d4 d5)).all id).all id).all id).all id = true := by decide +kernel
+
+private theorem checked (d2 d3 d4 d5 : Fin 5) :
+    9≤widthPrefixSum0411 4 2 d2 d3 d4 d5 →
+    widthPrefixSum0411 4 2 d2 d3 d4 d5≤13 →
+    combinedCheck0411 (widthVector0411 4 2 d2 d3 d4 d5) (code d2 d3 d4 d5)=true :=
+  flat_prefix_sound0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (ofFn_all_true0411 (verified) d2) d3) d4) d5)
+
+theorem hall_max_42_0411 (d2 d3 d4 d5 : Fin 5) 
+    (hl : 9≤widthPrefixSum0411 4 2 d2 d3 d4 d5)
+    (hu : widthPrefixSum0411 4 2 d2 d3 d4 d5≤13) :
+    ∃ c, combinedCheck0411 (widthVector0411 4 2 d2 d3 d4 d5) c=true := by
+  exact ⟨code d2 d3 d4 d5,checked d2 d3 d4 d5 hl hu⟩
+
+#print axioms hall_max_42_0411
+end RectangularH3.Backwards107
+
+
+=== Active75564NoMatchFlat0411 SHA 570b690e1c34950976c2aaa283ecafc057b7a270b15f98cf037f289a035b33c4 ===
+import HallRotation0411
+import HallFlatMax2All0411
+import HallFlatMax300411
+import HallFlatMax310411
+import HallFlatMax320411
+import HallFlatMax330411
+import HallFlatMax400411
+import HallFlatMax410411
+import HallFlatMax420411
+import HallFlatMax430411
+import HallFlatMax440411
+
+namespace RectangularH3.Backwards107
+
+theorem no_active_75564_0411 : ¬ activePermutationHit0338 7 55 64 := by
+  intro h
+  obtain ⟨d,ρ,hD,hs,hρ⟩ := active_75564_forces_match0411 h
+  obtain ⟨d',ρ',hmax,hlo,hhi,hs',hρ'⟩ := width_match_max_front0411 hD hs ρ hρ
+  have hD' (i : Fin 7) : d' i≤4 := (hmax i).trans hhi
+  obtain ⟨d0,d1,d2,d3,d4,d5,hl,hu,hd⟩ := width_vector_complete0411 hD' hs'
+  rw [hd] at hlo
+  change 2≤d0.val at hlo
+  have h1 := hmax 1
+  rw [hd] at h1
+  change d1.val≤d0.val at h1
+  have h2 := hmax 2
+  rw [hd] at h2
+  change d2.val≤d0.val at h2
+  have h3 := hmax 3
+  rw [hd] at h3
+  change d3.val≤d0.val at h3
+  have h4 := hmax 4
+  rw [hd] at h4
+  change d4.val≤d0.val at h4
+  have h5 := hmax 5
+  rw [hd] at h5
+  change d5.val≤d0.val at h5
+
+  have hc : ∃ code, combinedCheck0411 (widthVector0411 d0 d1 d2 d3 d4 d5) code=true := by
+    fin_cases d0
+    · change 2≤0 at hlo; omega
+    · change 2≤1 at hlo; omega
+    · exact hall_max_2all_0411 d1 d2 d3 d4 d5 h1 h2 h3 h4 h5 hl hu
+    · fin_cases d1
+      · exact hall_max_30_0411 d2 d3 d4 d5 h2 h3 h4 h5 hl hu
+      · exact hall_max_31_0411 d2 d3 d4 d5 h2 h3 h4 h5 hl hu
+      · exact hall_max_32_0411 d2 d3 d4 d5 h2 h3 h4 h5 hl hu
+      · exact hall_max_33_0411 d2 d3 d4 d5 h2 h3 h4 h5 hl hu
+      · change 4≤3 at h1; omega
+    · fin_cases d1
+      · exact hall_max_40_0411 d2 d3 d4 d5 hl hu
+      · exact hall_max_41_0411 d2 d3 d4 d5 hl hu
+      · exact hall_max_42_0411 d2 d3 d4 d5 hl hu
+      · exact hall_max_43_0411 d2 d3 d4 d5 hl hu
+      · exact hall_max_44_0411 d2 d3 d4 d5 hl hu
+
+  obtain ⟨code,hc⟩ := hc
+  exact combined_no_match0411 hD' hs' (by rw [hd]; exact hc) ρ' hρ'
+
+#print axioms no_active_75564_0411
+end RectangularH3.Backwards107
+
+
+=== GroupedShortA7T40411 SHA d638709f9d6de019a509248379cdb45482e3b3f5065d94100b3c82cd8939c8bf ===
+import EarlyGroupedGate0411
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators Nat
+open RectangularH3.Backwards107
+
+/-- The short fourth-diagonal intervals use actual labelled allocations.
+The 6..12 interval shares one affine owner count and one grouped edge
+map with grouped splits; only the three earlier points require distinct allocation tables. -/
+private def M (m : ℕ) (i : Fin 7) : ℕ :=
+  if m=3 then (#[4,4,4,4,4,4,4] : Array ℕ)[i.val]! else
+  if m=4 then (#[5,6,5,5,5,5,5] : Array ℕ)[i.val]! else
+  if m=5 then (#[7,6,7,6,6,6,5] : Array ℕ)[i.val]! else
+  m+(#[1,2,1,2,1,2,0] : Array ℕ)[i.val]!
+
+private def d (m : ℕ) (i : Fin 7) : Fin 3 :=
+  if m=3 then (#[1,1,1,1,1,1,1] : Array (Fin 3))[i.val]! else
+  if m=4 then (#[2,2,1,1,1,1,1] : Array (Fin 3))[i.val]! else
+  if m=5 then (#[2,2,2,1,1,0,1] : Array (Fin 3))[i.val]! else
+  (#[2,2,2,2,2,1,0] : Array (Fin 3))[i.val]!
+
+private def A (m : ℕ) (i g : Fin 7) : ℕ :=
+  if m=3 then ((#[#[0,0,0,4,0,0,0],#[0,0,0,0,0,0,4],#[0,0,0,0,4,0,0],#[0,4,0,0,0,0,0],#[0,0,4,0,0,0,0],#[4,0,0,0,0,0,0],#[0,0,0,0,0,4,0]] : Array (Array ℕ))[i.val]!)[g.val]! else
+  if m=4 then ((#[#[0,0,0,0,0,0,5],#[0,0,0,3,3,0,0],#[0,0,0,0,0,5,0],#[0,0,5,0,0,0,0],#[5,0,0,0,0,0,0],#[5,0,0,0,0,0,0],#[0,0,0,0,0,5,0]] : Array (Array ℕ))[i.val]!)[g.val]! else
+  if m=5 then ((#[#[0,0,0,0,0,0,7],#[0,0,0,0,6,0,0],#[0,0,0,0,0,3,4],#[2,0,0,0,0,4,0],#[0,6,0,0,0,0,0],#[0,0,0,6,0,0,0],#[0,0,0,5,0,0,0]] : Array (Array ℕ))[i.val]!)[g.val]! else
+  if i=0 ∧ g=4 then m-3 else
+  if i=0 ∧ g=6 then 4 else
+  if i=1 ∧ g=0 then m-3 else
+  if i=1 ∧ g=6 then 5 else
+  if i=2 ∧ g=5 then 3 else
+  if i=2 ∧ g=6 then m-2 else
+  if i=3 ∧ g=0 then m-1 else
+  if i=3 ∧ g=5 then 3 else
+  if i=4 ∧ g=1 then 4 else
+  if i=4 ∧ g=2 then m-3 else
+  if i=5 ∧ g=1 then 3 else
+  if i=5 ∧ g=3 then m-1 else
+  if i=6 ∧ g=2 then m else 0
+
+private theorem short_budget (x : Fin 10) :
+    GroupedBudget0411 (2*(3+x.val)+1) (2*(3+x.val)+10)
+       (expected 7 (2*(3+x.val)+1) (2*(3+x.val)+10))
+       (M (3+x.val)) (d (3+x.val)) (A (3+x.val)) := by
+  unfold GroupedBudget0411 groupedQuota0411
+  revert x
+  decide +kernel
+
+theorem grouped_hit_odd_t4_a7_short0411 {m : ℕ} (hm : 3≤m) (hu : m≤12) :
+    activeGroupedHit0411 7 (2*m+1) (2*m+10) := by
+  let x : Fin 10 := ⟨m-3,by omega⟩
+  have he : 3+x.val=m := by dsimp [x]; omega
+  have hb := short_budget x
+  rw [he] at hb
+  exact ⟨M m,3,d m,A m,hb⟩
+
+theorem grid_odd_t4_a7_short0411 {m : ℕ} (hm : 3≤m) (hu : m≤12) :
+    GridSpan 7 (2*m+1) (2*m+10) (expected 7 (2*m+1) (2*m+10)) :=
+  grid_of_active_grouped_gate0411 (by decide) (grouped_hit_odd_t4_a7_short0411 hm hu)
+
+#print axioms grouped_hit_odd_t4_a7_short0411
+#print axioms grid_odd_t4_a7_short0411
+end RectangularH3.EarlyTransport46
+
+
+=== EmptyA7OddT4P300411 SHA f38c47ac046dcef5de884701061e90d20e075166df97c2ff72b2c4157b559415 ===
+import GroupedShiftCutP290411
+import GroupedShortA7T40411
+import GroupedAffine33450411
+import OddT4A7L10Window0338
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+
+/-- The entire odd-second-axis fourth-diagonal branch at a=7 is absent
+from the actual cumulative P30 scope. The large-width end uses its
+accepted ancestor cut, not another geometric proof. -/
+theorem no_odd_seven_t4_p30_0411 {m : ℕ} (hm : 3≤m) :
+    ¬ scopeAfterGroupedShift0411 7 (2*m+1) (2*m+10) := by
+  intro h30
+  by_cases h12 : m≤12
+  · exact h30.2.2 (grouped_hit_odd_t4_a7_short0411 hm h12)
+  have h29 : scopeAfterActiveShift0338 7 (2*m+1) (2*m+10) := h30.1
+  by_cases h26 : m≤26
+  · exact h29.2.2 (active_hit_odd_t4_a7l10_window0338 (by omega) h26)
+  by_cases h45 : m≤45
+  · exact h30.2.2 (grouped_hit_odd_t4_a7l10_27_45_0411 (by omega) h45)
+  have h28 : scopeAfterCyclicShift0338 7 (2*m+1) (2*m+10) := h29.1
+  have h27 : scopeAfterNoncyclic79140258 7 (2*m+1) (2*m+10) := h28.1
+  have h26' : scopeAfterLowerOddBoundary0225 7 (2*m+1) (2*m+10) := h27.1
+  have h25 : scopeAfterEvenOwnerTwoAlt0143 7 (2*m+1) (2*m+10) := h26'.1
+  have h24 : scopeAfterEvenSmallShort0058 7 (2*m+1) (2*m+10) := h25.1
+  have h23 : scopeAfterFirstAxis5570058 7 (2*m+1) (2*m+10) := h24.1
+  have h22 : scopeAfterOddSevenT42333 7 (2*m+1) (2*m+10) := h23.1
+  exact h22.2.2 ⟨m,by omega,rfl,rfl,rfl⟩
+
+theorem no_odd_seven_t4_shape_p30_0411 {b c : ℕ}
+    (hs : Strict 7 b c) (hb : b%2=1) (hc : c=b+9) :
+    ¬ scopeAfterGroupedShift0411 7 b c := by
+  have hB : 7≤b := hs.ordered₁
+  let m := b/2
+  have hm : 3≤m := by dsimp [m]; omega
+  have he : b=2*m+1 := by dsimp [m]; omega
+  have hf : c=2*m+10 := by omega
+  rw [he,hf]
+  exact no_odd_seven_t4_p30_0411 hm
+
+#print axioms no_odd_seven_t4_p30_0411
+#print axioms no_odd_seven_t4_shape_p30_0411
+end RectangularH3.Backwards107
+
+
+=== EmptyA7OddT4P310411 SHA 152dcdbed497a6f22d76ea94c0dc9377d8af06f55a866668e4f78a0e7fd7ac0f ===
+import OddFiveCutP300411
+import EmptyA7OddT4P300411
+
+namespace RectangularH3.Backwards107
+
+theorem no_odd_seven_t4_shape_p31_0411 {b c : ℕ}
+    (hs : Strict 7 b c) (hb : b%2=1) (hc : c=b+9) :
+    ¬ scopeAfterOddFiveBottom0411 7 b c :=
+  fun h => no_odd_seven_t4_shape_p30_0411 hs hb hc h.1
+
+#print axioms no_odd_seven_t4_shape_p31_0411
+end RectangularH3.Backwards107
+
+
+=== OrderedRankTopPartition0411 SHA f06eae9ae25063291be8cd950b922447e1b22551e75463268bafcbeb343be2a9 ===
+import P29GlobalRankTop0338
+import ReducedLeafInputs0013
+
+namespace RectangularH3.Backwards107
+
+/-- The original 13-leaf predicates are evaluated at the actual right
+endpoint, not at the point before moving to that endpoint. -/
+def orderedRankTopGuard0411 (hits : List Scope) (a b c : ℕ) : Prop :=
+  (hits.foldl afterHit full) a b c ∧
+  c=smallRankHigh0225 a b (expected a b c)
+
+abbrev OrderedRankTopLeafInputs0411 (hits : List Scope) : Prop :=
+  ReducedLeafInputs0013 (orderedRankTopGuard0411 hits)
+
+theorem ordered_rank_tops_iff_rank_top_leaves0411 (hits : List Scope) :
+    OrderedRankTopInputs0338 hits ↔ OrderedRankTopLeafInputs0411 hits := by
+  constructor
+  · intro h
+    have step {a b c : ℕ} (hs : Strict a b c) (hg : orderedRankTopGuard0411 hits a b c) :
+        Goal a b c := by
+      let r := expected a b c
+      have hRange : 0<r ∧ r<a*b := strict_rank_range0143 hs
+      have hwin := (strict_rank_window_all0258 hs.first hs.ordered₁
+        hRange.1 hRange.2).mp ⟨hs,rfl⟩
+      have hcap := rank_top_cap_any0225 hs hRange.1 hRange.2 rfl hg.2
+        (hits.foldl afterHit full)
+      have hcuts := (ordered_rank_top_scope_exact0338 hs hRange.1 hRange.2 rfl hg.2 hits).mp
+        ⟨hg.1,hcap⟩
+      have hg' := h a b r hs.first hs.ordered₁ hRange.1 hRange.2
+        (hwin.1.trans hwin.2) (by rw [←hg.2]; exact hcuts)
+      change GridSpan a b c r
+      rwa [←hg.2] at hg'
+    exact ⟨fun hs hg _ => step hs hg,
+      fun hs hg _ => step hs hg,
+      fun hs hg _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ => step hs hg,
+      fun hs hg _ _ _ _ _ _ => step hs hg⟩
+  · intro h a b r ha hb hr hE hne hcuts
+    obtain ⟨hs,he⟩ := rank_top_window_strict0338 ha hb hr hE hne
+    have hp := ((ordered_rank_top_scope_exact0338 hs hr hE he rfl hits).mpr hcuts).1
+    have hguard : orderedRankTopGuard0411 hits a b (smallRankHigh0225 a b r) :=
+      ⟨hp,by rw [he]⟩
+    have hg := grid_of_reduced_leaf_inputs0013 h hs hguard
+    rwa [he] at hg
+
+theorem official_p29_iff_rank_top_leaves0411 :
+    H3Exact ↔ OrderedRankTopLeafInputs0411 p29OrderedHits0338 :=
+  official_p29_iff_all_rank_tops0338.trans (ordered_rank_tops_iff_rank_top_leaves0411 _)
+
+#print axioms ordered_rank_tops_iff_rank_top_leaves0411
+#print axioms official_p29_iff_rank_top_leaves0411
+end RectangularH3.Backwards107
+
+
+=== StarGenericOpen0411 SHA ee42c02556badce4b16f5fd6f975602aa1781c9430022ea2bf2c2153a6680ff1 ===
+import StarPhysical0338
+import CommonBlockOpen0338
+
+namespace RectangularH3.StarBlocks0338
+open Matrix MvPolynomial
+open scoped BigOperators
+
+abbrev Vars (b c r n : ℕ) :=
+  S r n × (Fin 5 ⊕ ((Fin b ⊕ Fin 2) ⊕ (Fin c ⊕ Fin 2)))
+
+noncomputable def genericMarks (b c r n : ℕ) : Marks b c r n (MvPolynomial (Vars b c r n) ℂ) where
+  x0 t i := X (.inl t,.inl i)
+  y0 t k := X (.inl t,.inr (.inl (.inl k)))
+  z0 t k := X (.inl t,.inr (.inr (.inl k)))
+  x1 j t i := X (.inr (j,t),.inl i)
+  y1 j t k := X (.inr (j,t),.inr (.inl k))
+  z1 j t k := X (.inr (j,t),.inr (.inr k))
+
+def actualMarks {b c r n : ℕ} (v : Vars b c r n → ℂ) : Marks b c r n ℂ where
+  x0 t i := v (.inl t,.inl i)
+  y0 t k := v (.inl t,.inr (.inl (.inl k)))
+  z0 t k := v (.inl t,.inr (.inr (.inl k)))
+  x1 j t i := v (.inr (j,t),.inl i)
+  y1 j t k := v (.inr (j,t),.inr (.inl k))
+  z1 j t k := v (.inr (j,t),.inr (.inr k))
+
+def chart {b c r n} (P : Marks b c r n ℂ) : Vars b c r n → ℂ
+  | (.inl t,.inl i) => P.x0 t i
+  | (.inl t,.inr (.inl (.inl k))) => P.y0 t k
+  | (.inl _,.inr (.inl (.inr _))) => 0
+  | (.inl t,.inr (.inr (.inl k))) => P.z0 t k
+  | (.inl _,.inr (.inr (.inr _))) => 0
+  | (.inr (j,t),.inl i) => P.x1 j t i
+  | (.inr (j,t),.inr (.inl k)) => P.y1 j t k
+  | (.inr (j,t),.inr (.inr k)) => P.z1 j t k
+
+theorem actual_chart {b c r n} (P : Marks b c r n ℂ) : actualMarks (chart P)=P := by
+  cases P
+  rfl
+
+theorem phys_eval {b c r n} (v : Vars b c r n → ℂ) :
+    (phys (genericMarks b c r n)).map (eval v)=phys (actualMarks v) := by
+  classical
+  ext ⟨a,b'|⟨p,b'⟩,c'|⟨q,c'⟩⟩ ⟨t|⟨s,t⟩,k|k|k⟩ <;>
+    simp [phys,gx,gy,gz,Matrix.map_apply,genericMarks,actualMarks]
+  all_goals split_ifs <;> simp
+
+theorem common_physical {b c r n} (h : ∀ j : Tag n, ∃ P : Marks b c r n ℂ,
+    Function.Surjective ((phys P).submatrix (row j) (col j)).mulVec) :
+    ∃ P : Marks b c r n ℂ, Function.Surjective (phys P).mulVec := by
+  let A (j : Tag n) := (phys (genericMarks b c r n)).submatrix (row j) (col j)
+  have hh (j : Tag n) : ∃ v : Vars b c r n → ℂ, Function.Surjective ((A j).map (eval v)).mulVec := by
+    obtain ⟨P,hP⟩ := h j
+    refine ⟨chart P,?_⟩
+    have he : (A j).map (eval (chart P))=(phys P).submatrix (row j) (col j) := by
+      change ((phys (genericMarks b c r n)).submatrix _ _).map _=_
+      rw [←Matrix.submatrix_map,phys_eval,actual_chart]
+    rwa [he]
+  obtain ⟨v,hv⟩ := common_surjective_eval A hh
+  refine ⟨actualMarks v,physical_surjective _ (fun j=>?_ )⟩
+  have he : (A j).map (eval v)=(phys (actualMarks v)).submatrix (row j) (col j) := by
+    change ((phys (genericMarks b c r n)).submatrix _ _).map _=_
+    rw [←Matrix.submatrix_map,phys_eval]
+  exact he ▸ hv j
+
+#print axioms common_physical
+end RectangularH3.StarBlocks0338
+
+
+=== StarGenericGrid0411 SHA 5d2569a58357b33b27e55728620d91d348c1dc3df62db7b2732b28683f184a10 ===
+import StarGenericOpen0411
+
+namespace RectangularH3.StarBlocks0338
+open Matrix
+open scoped BigOperators
+
+def bEquiv (b n : ℕ) : B b n ≃ Fin (b+n*2) :=
+  (Equiv.sumCongr (Equiv.refl _) finProdFinEquiv).trans finSumFinEquiv
+
+def sEquiv (r n : ℕ) : S r n ≃ Fin (r+n*5) :=
+  (Equiv.sumCongr (Equiv.refl _) finProdFinEquiv).trans finSumFinEquiv
+
+theorem submatrix_equiv_surj {F R C R' C' : Type*} [Field F] [Fintype C] [Fintype C']
+    (A : Matrix R C F) (e : R'≃R) (f : C'≃C) (h : Function.Surjective A.mulVec) :
+    Function.Surjective (A.submatrix e f).mulVec := by
+  intro t
+  obtain ⟨v,hv⟩ := h (t ∘ e.symm)
+  refine ⟨v ∘ f,?_⟩
+  rw [Matrix.submatrix_mulVec_equiv]
+  have hf : (v ∘ f) ∘ f.symm = v := by funext x;simp
+  rw [hf,hv]
+  funext x
+  simp
+
+theorem grid_of_physical {b c r n} (P : Marks b c r n ℂ)
+    (h : Function.Surjective (phys P).mulVec) :
+    GridSpan 5 (b+n*2) (c+n*2) (r+n*5) := by
+  let eb := (bEquiv b n).symm
+  let ec := (bEquiv c n).symm
+  let er := (sEquiv r n).symm
+  let et := Equiv.prodCongr (Equiv.refl (Fin 5)) (Equiv.prodCongr eb ec)
+  let ea := Equiv.prodCongr er (Equiv.sumCongr (Equiv.refl (Fin 5)) (Equiv.sumCongr eb ec))
+  let X t i := gx P (er t) i
+  let Y t j := gy P (er t) (eb j)
+  let Z t k := gz P (er t) (ec k)
+  have he : (phys P).submatrix et ea=tangentMatrix X Y Z := by
+    ext ⟨i,j,k⟩ ⟨t,s|s|s⟩ <;>
+      simp [et,ea,X,Y,Z,phys,tangentMatrix,Matrix.submatrix_apply]
+  apply grid_of_complex
+  refine complexSpan_of_tangent_matrix X Y Z ?_
+  exact he ▸ submatrix_equiv_surj (phys P) et ea h
+
+theorem grid_of_common_star {b c r n} (h : ∀ j : Tag n,∃ P : Marks b c r n ℂ,
+    Function.Surjective ((phys P).submatrix (row j) (col j)).mulVec) :
+    GridSpan 5 (b+n*2) (c+n*2) (r+n*5) := by
+  obtain ⟨P,hP⟩ := common_physical h
+  exact grid_of_physical P hP
+
+#print axioms grid_of_physical
+#print axioms grid_of_common_star
+end RectangularH3.StarBlocks0338
+
+
+=== FirstAxis75564P1104Live0411 SHA a8ee9280e2aed98c7eddfacbfb0eca7cf4662373631ac21704b0b608a3ce3b9b ===
+import OfficialAfterA17FifthD9AndD71104
+
+namespace RectangularH3.Backwards107
+
+/-- Candidate exact a=7 right endpoint in the unchanged 1104 prefix. -/
+theorem seven_55_64_point1104_live0411 :
+    Strict 7 55 64 ∧ scopeAfterA17FifthD9AndD71104 7 55 64 ∧
+      Cap scopeAfterA17FifthD9AndD71104 7 55 64 := by
+  have hcap (P : Scope) : Cap P 7 55 64 := fun _ _ => by decide +kernel
+  have hr : expected 7 55 64 = 199 := by decide
+  refine ⟨⟨by decide,by decide,by decide,by decide⟩,?_,hcap _⟩
+  norm_num [scopeAfterA17FifthD9AndD71104,case3aD7FixedRankHit1031,scopeAfterThirdWingA17FifthD91031,scopeAfterCase3aD9A17Fourth1031,case3aD9FixedRankHit1031,thirdWingA17FifthD9Hit1031,scopeAfterThirdWingA17Fourth1015,thirdWingA17FourthHit1015,scopeAfterCase3aTwoOddA17Third1000,sharedSpineCase3aTwoOddResidualHit1000,scopeAfterThirdWingA17Third0959,thirdWingA17ThirdHit0959,scopeAfterCase3aTwoAndHighInteger0941,sharedSpineCase3aHighIntegerHit0941,sharedSpineCase3aHighHit0848,scopeAfterCase3aTwoInteger0941,sharedSpineCase3aTwoIntegerHit0941,scopeAfterCase3aLowIntegerCombined0925,scopeBeforeCase3aLowIntegerCombined0925,sharedSpineCase3aLowIntegerHit0925,scopeAfterThirdWingA17First0925,thirdWingA17SecondHit0925,thirdWingA17FirstHit0910,deficit,
+    scopeBeforeCase3a0848,thirdWingA16FifthHit0828,scopeAfterWingA16Fourth0828,scopeAfterWingA16Third0808,thirdWingA16FourthHit0808,scopeAfterWingA16Second0749,thirdWingA16ThirdHit0749,scopeAfterWingA16First0734,scopeAfterAllPencilSpare0702,thirdWingA16FirstHit0718,thirdWingA16SecondHit0734,hcap,hr,afterHit,full,finiteNegative387HitNext,
+    thirdMatchingResidueHitNext,thirdPencilHitNext,thirdSpareOwnerHitNext,sixOneActualHit,
+    thirdG9PureHitNext,thirdArchiveBinaryHitNext,thirdWideNonFourHitNext,thirdDirectFourHitNext,
+    thirdAllFourHitNext,thirdArchiveOutsideHitNext,archiveWingConstructiveHitNext,
+    thirdWingG9PureHit2305,thirdWingThinA14FirstHit2329,thirdWingThinA14SecondHit2348,
+    thirdWingThinA15FirstHit0004,thirdWingThinA15SecondHit0004,thirdWingThinA15ThirdHit0024,
+    centeredSevenPairedHit0115,bandCheapHit0158,allPencilSpareHit0243,
+    ShortPencil.Wide.Certified,ShortPencil.Wide.Gate,ShortPencil.Wide.slots,
+    Packet.Multi.Spare.Slice,allBoundaryMatchingHit0702,Boundary.Matching.Covers,
+    Boundary.Matching.Gate,Boundary.Matching.maxOwners,L,Upper]
+
+
+
+#print axioms seven_55_64_point1104_live0411
+end RectangularH3.Backwards107
+
+
+=== FirstAxis75564OldEarly0411 SHA 65fcc8174c8f0e44104767b265a06dcc2511e4da9fac388f536ae57f5b3c098f ===
+import FirstAxis447CutPureRoster1858
+import FirstAxis75564P1104Live0411
+namespace RectangularH3.Backwards107
+
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+
+
+theorem seven_55_64_old_early0411 :
+    Strict 7 55 64 ∧ scopeAfterAdaptiveBalanced2258 7 55 64 ∧
+      Cap scopeAfterAdaptiveBalanced2258 7 55 64 := by
+  obtain ⟨hs,h0,_⟩ := seven_55_64_point1104_live0411
+  have hr : expected 7 55 64 = 199 := by decide +kernel
+  have hcap (P : Scope) : Cap P 7 55 64 := fun _ _ => by decide +kernel
+  have h39 : ¬ higherWideSqrtHit1828 7 55 64 := by
+    intro h
+    exact (by decide : ¬ 350 ≤ 55) h.1
+  have h40 : ¬ sharedSpineCase3aHighHit0848 7 55 64 := by
+    norm_num [sharedSpineCase3aHighHit0848,L,deficit,hr]
+  have h41 : ¬ higherStaticBudgetHit2018 7 55 64 := by
+    rintro ⟨k,n,B,hk,_,hn,_,_,_,_,hbound,_,_,_,_⟩
+    norm_num [deficit,hr,L] at hbound
+    omega
+  have h42 : ¬ wingA17Next5Hit2018 7 55 64 := by norm_num [wingA17Next5Hit2018]
+  have h43 : ¬ wingA17Next6Hit2018 7 55 64 := by norm_num [wingA17Next6Hit2018]
+  have h44 : ¬ wingA17LastHit2232 7 55 64 := by norm_num [wingA17LastHit2232]
+  have h45 : ¬ balancedQuotaHit2232 7 55 64 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 7) h.1
+  have h46 : ¬ d8PaperHit2232 7 55 64 := by norm_num [d8PaperHit2232,hr]
+  have h47 : ¬ adaptiveBalancedQuotaHit2258 7 55 64 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 7) h.1
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h47⟩
+  refine ⟨?_,hcap _,h46⟩
+  refine ⟨?_,hcap _,h45⟩
+  refine ⟨?_,hcap _,h44⟩
+  refine ⟨?_,hcap _,h43⟩
+  refine ⟨?_,hcap _,h42⟩
+  refine ⟨?_,hcap _,h41⟩
+  refine ⟨?_,hcap _,h40⟩
+  exact ⟨h0,hcap _,h39⟩
+
+#print axioms seven_55_64_old_early0411
+end RectangularH3.Backwards107
+
+
+=== FirstAxis75564OldLate0411 SHA 4cca0707d2b08f3d804363b20e7b6f3661ad667ff5833ceae88b1ae9b64b47f6 ===
+import FirstAxis75564OldEarly0411
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+theorem seven_55_64_old_late0411 :
+    Strict 7 55 64 ∧ scopeAfterG29D2425660203 7 55 64 ∧
+      Cap scopeAfterG29D2425660203 7 55 64 := by
+  obtain ⟨hs,h0,_⟩ := seven_55_64_old_early0411
+  have hr : expected 7 55 64 = 199 := by decide +kernel
+  have hcap (P : Scope) : Cap P 7 55 64 := fun _ _ => by decide +kernel
+  have h48 : ¬ secondActualHit2258 7 55 64 := by
+    norm_num [secondActualHit2258,oddSecondActualHit2258,integerSecondActualHit2258,L,deficit,hr]
+  have h49 : ¬ remainderActualHit2258 7 55 64 := by
+    norm_num [remainderActualHit2258,L,deficit,hr]
+  have h50 : ¬ smallSecondActualHit2320 7 55 64 := by
+    norm_num [smallSecondActualHit2320,L,deficit,hr]
+  have h51 : ¬ oddPencilActualHit2320 7 55 64 := by
+    unfold oddPencilActualHit2320 OddGate2320
+    simp only [hr]
+    rintro (⟨_,hc,_,_,_,_,_,_,_,_,_⟩ |
+      ⟨_,hc,w1,w2,h3,ho,hw,hnum,hbal,hw2,hlast⟩ |
+      ⟨_,_,t,u,ht,he,ha,hm,hB,hu,hrank⟩)
+    · norm_num at hc
+    · norm_num [L] at hbal
+      omega
+    · norm_num [L] at hB ha
+      omega
+  have h52 : ¬ mixedPencilActualHit2342 7 55 64 := by
+    unfold mixedPencilActualHit2342 MixedThreeGate2342
+    simp only [hr]
+    rintro (⟨_,_,hc,_,_,_,_,_,_,_,_⟩ |
+      ⟨_,_,hc,w1,w2,h3,ho,hw,hnum,hbal,hw2,hlast⟩ |
+      ⟨_,_,_,t,u,ht,he,ha,hm,hB,hU,hrank⟩)
+    · norm_num at hc
+    · norm_num [L] at hbal
+      omega
+    · norm_num [L] at hB ha
+      omega
+  have h53 : ¬ d2Literal458Hit2342 7 55 64 := by unfold d2Literal458Hit2342; decide +kernel
+  have h54 : ¬ d2FirstPressureHit0005 7 55 64 := by unfold d2FirstPressureHit0005; decide +kernel
+  have h55 : ¬ d2SixElevenHit0005 7 55 64 := by unfold d2SixElevenHit0005; decide +kernel
+  have h56 : ¬ fixedBandHit0027 7 55 64 := by unfold fixedBandHit0027; decide +kernel
+  have h57 : ¬ fixedG29Hit0203 7 55 64 := by unfold fixedG29Hit0203; decide +kernel
+  have h58 : ¬ fixedD242566Hit0203 7 55 64 := by unfold fixedD242566Hit0203; decide +kernel
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h58⟩
+  refine ⟨?_,hcap _,h57⟩
+  refine ⟨?_,hcap _,h56⟩
+  refine ⟨?_,hcap _,h55⟩
+  refine ⟨?_,hcap _,h54⟩
+  refine ⟨?_,hcap _,h53⟩
+  refine ⟨?_,hcap _,h52⟩
+  refine ⟨?_,hcap _,h51⟩
+  refine ⟨?_,hcap _,h50⟩
+  refine ⟨?_,hcap _,h49⟩
+  exact ⟨h0,hcap _,h48⟩
+
+#print axioms seven_55_64_old_late0411
+end RectangularH3.Backwards107
+
+
+=== FirstAxis75564P40411 SHA 5246a2a11c16e487be4efb8b9524052190f54d6abdb5006a1e9dfa3b4aa50ca2 ===
+import FirstAxis75564OldLate0411
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+/-- Exact non-vacuity check for the new candidate on the latest accepted P4.
+The proof does not assume GridSpan or any numerical witness. -/
+theorem seven_55_64_p4_live0411 : Strict 7 55 64 ∧
+    scopeAfterFirstAxis4471858 7 55 64 ∧ Cap scopeAfterFirstAxis4471858 7 55 64 := by
+  obtain ⟨hs,hp,hc⟩ := seven_55_64_old_late0411
+  have hD : ¬fixedD242772Hit0203 7 55 64 := by unfold fixedD242772Hit0203; decide +kernel
+  have hE : ¬thirdG9EvenWideHitP371300 7 55 64 := by
+    rintro ⟨u,q,v,t,_,_,ht,_,_,_,ha,_,_,_,_,_,_,_⟩
+    omega
+  have hO : ¬thirdG9OddWideHit1444 7 55 64 := by
+    rintro ⟨u,q,v,t,_,_,ht,_,_,_,ha,_,_,_,_,_,_,_,_,_⟩
+    omega
+  have hM : ¬thirdG9MixedHit1702 7 55 64 := by
+    rintro ⟨u,q,v,t,_,_,ht,_,_,_,ha,_,_,_,_,_,_,_,_,_⟩
+    omega
+  have hCent : ¬centered157Hit1818 7 55 64 := by unfold centered157Hit1818; decide +kernel
+  have hC (P : Scope) : Cap P 7 55 64 := fun _ _ => by decide +kernel
+  have h0 : scopeAfterP38WideG9Centered1571818 7 55 64 :=
+    ⟨⟨⟨⟨⟨hp,hc,hD⟩,hC _,hE⟩,hC _,hO⟩,hC _,hM⟩,hC _,hCent⟩
+  have h1n : ¬centeredPureQuotaPairHit1858 7 55 64 := by
+    unfold centeredPureQuotaPairHit1858; decide +kernel
+  have h1 : scopeAfterCenteredPureQuotaPair1858 7 55 64 := ⟨h0,hC _,h1n⟩
+  have h2n : ¬evenPureQuotaHit1858 7 55 64 := by
+    rintro ⟨n,m0,m1,q0,q1,hA,hN⟩
+    have hmin := hN.minPairs
+    omega
+  have h2 : scopeAfterEvenPureQuota1858 7 55 64 := ⟨h1,hC _,h2n⟩
+  have h3n : ¬pureNumericRosterHit1858 7 55 64 := by
+    rintro ⟨w⟩
+    exact (by decide : ¬8≤7) w.ha
+  have h3 : scopeAfterPureNumericRoster1858 7 55 64 := ⟨h2,hC _,h3n⟩
+  have h4n : ¬firstAxis447Hit1858 7 55 64 := by unfold firstAxis447Hit1858; decide +kernel
+  exact ⟨hs,⟨h3,hC _,h4n⟩,hC _⟩
+
+
+#print axioms seven_55_64_p4_live0411
+end RectangularH3.Backwards107
+
+
+=== Band95CompactE0258G06Part00Split00 SHA bd35ceb7931229dded7c15c4804804d7b9c406791e61ab0cac830fc8381a647c ===
+import Band95CompactE0258G05
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded4To6Mark1To121624.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N4T1.Idx", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N4T1.qTape", "RectangularH3.BandCoordinate.Mixed1522.N4T1.target", "RectangularH3.BandCoordinate.Mixed1522.N4T1.uTape", "RectangularH3.BandCoordinate.Mixed1522.N4T1.vTape", "RectangularH3.BandCoordinate.Mixed1522.N4T1.β", "RectangularH3.BandCoordinate.Mixed1522.N4T1.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N4T1.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N4T1.quotient", "RectangularH3.BandCoordinate.Mixed1522.N4T1.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N4T1.aNat", "RectangularH3.BandCoordinate.Mixed1522.N4T1.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N4T1.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N4T1.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N4T1.aCast", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_13", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_14", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_15", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_16", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_17", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_18", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_19", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_20", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_21", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_22", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N4T1.vCast", "RectangularH3.BandCoordinate.Mixed1522.N4T1.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N4T1.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded4To6Mark1To121624Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row4_marks1to12_1624._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row4_marks1to12_1624"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value?
