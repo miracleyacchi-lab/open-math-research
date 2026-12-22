@@ -1,0 +1,2088 @@
+
+=== LowerOddOldGate0143 SHA e1d9683f160abce9eee71aa6d8b2eb4f5a62a112a3b930aad767a6616f5b6ee7 ===
+import LowerOddRank0143
+import PencilOddGate2320
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+
+/-- Where m reaches h(h−1), the old swapped OddPencil takes over exactly. -/
+theorem odd_lower_old_gate0143 {h m : ℕ} (hh : 3≤h) (hm : h*(h-1)≤m)
+    (hab : 2*h+1≤2*m+1) :
+    OddGate2320 (2*h+1) (2*m+2*h) (2*m+1)
+      (expected (2*h+1) (2*m+1) (2*m+2*h)) := by
+  let a:=2*h+1
+  let b:=2*m+1
+  let c:=2*m+2*h
+  let r:=a*m+(h+1)
+  rw [EarlyTransport46.LowerOdd0143.expected_odd_even_boundary0143 hh]
+  change OddGate2320 a c b r
+  refine ⟨by dsimp [a,c];omega, by dsimp [b];omega,a,h+1,
+    by dsimp [a];omega,by dsimp [a];omega,le_rfl,?_,?_,by dsimp [a];omega,?_⟩
+  · rw [show b/2=m by dsimp [b]; omega]
+    dsimp [r]
+    rw [Nat.mul_comm m a]
+  · have hL : (L a c:ℤ)=(a:ℤ)+c-2 := by
+      unfold L
+      push_cast [Nat.cast_sub (show 2≤a+c by dsimp [a,c];omega)]
+      rfl
+    apply Int.ofNat_le.mp
+    push_cast
+    rw [hL]
+    dsimp [a,c,r]
+    nlinarith
+  · rw [show a-(h+1)=h by dsimp [a];omega,
+        show c-(h+1)=2*m+(h-1) by dsimp [c];omega,
+        show r-(h+1)=a*m by dsimp [r];omega,
+        Nat.mul_add,show h*(2*m)=(2*h)*m by ring]
+    dsimp [a]
+    rw [Nat.add_mul,Nat.one_mul]
+    omega
+
+#print axioms odd_lower_old_gate0143
+end RectangularH3.Backwards107
+
+
+=== LowerOddShape0143 SHA d1961fd1d8452ee00c485b65f4c082efcdca695112e5b38c349fc563270d6322 ===
+import ThirdCyclicShiftPlan102
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+namespace RectangularH3.EarlyTransport46.LowerOdd0143
+open scoped BigOperators
+
+abbrev A (h : ℕ) := 2*h+1
+abbrev G (h : ℕ) := Fin (A h)
+def U {h : ℕ} (i : G h) : ℕ := if i.val%2=0 then 1 else 0
+def Iend (h : ℕ) : G h := ⟨2*h, by unfold A; omega⟩
+def Ione (h : ℕ) (hh : 3≤h) : G h := ⟨1, by unfold A; omega⟩
+def D {h : ℕ} (i : G h) : Fin 2 := if i=Iend h then 1 else 0
+def rho (h : ℕ) : G h ≃ G h := (finRotate (A h)).trans (finRotate (A h))
+
+theorem next_val {h : ℕ} (hh : 3≤h) (i : G h) : (finRotate (A h) i).val=(i.val+1)%(A h) := by
+  let _ : NeZero (A h) := ⟨by unfold A; omega⟩
+  rw [finRotate_apply,Fin.val_add,Fin.val_one',Nat.mod_eq_of_lt (show 1<A h by unfold A;omega)]
+
+theorem rho_val {h : ℕ} (hh : 3≤h) (i : G h) : (rho h i).val=(i.val+2)%(A h) := by
+  simp only [rho,Equiv.trans_apply,next_val hh]
+  rw [Nat.mod_add_mod]
+
+theorem rho_legal {h : ℕ} (hh : 3≤h) (i : G h) :
+    i≠rho h i ∧ finRotate (A h) i≠rho h i := by
+  have hi := i.isLt
+  have n1 := next_val hh i
+  have n2 := rho_val hh i
+  unfold A at hi n1 n2
+  have h1 : (i.val+1)%(2*h+1)=if i.val+1<2*h+1 then i.val+1 else i.val+1-(2*h+1) := by
+    split_ifs with hc
+    · exact Nat.mod_eq_of_lt hc
+    · rw [Nat.mod_eq_sub_mod (by omega),Nat.mod_eq_of_lt (by omega)]
+  have h2 : (i.val+2)%(2*h+1)=if i.val+2<2*h+1 then i.val+2 else i.val+2-(2*h+1) := by
+    split_ifs with hc
+    · exact Nat.mod_eq_of_lt hc
+    · rw [Nat.mod_eq_sub_mod (by omega),Nat.mod_eq_of_lt (by omega)]
+  rw [h1] at n1
+  rw [h2] at n2
+  constructor
+  · intro e
+    have he := congrArg Fin.val e
+    change i.val=(rho h i).val at he
+    rw [n2] at he
+    split_ifs at he <;> omega
+  · intro e
+    have he := congrArg Fin.val e
+    change (finRotate (A h) i).val=(rho h i).val at he
+    rw [n1,n2] at he
+    split_ifs at he <;> omega
+
+theorem rho_end {h : ℕ} (hh : 3≤h) : rho h (Iend h)=Ione h hh := by
+  apply Fin.ext
+  rw [rho_val hh]
+  change (2*h+2)%(2*h+1)=1
+  rw [Nat.mod_eq_sub_mod (by omega),show 2*h+2-(2*h+1)=1 by omega,Nat.mod_eq_of_lt (by omega)]
+
+theorem next_end {h : ℕ} (hh : 3≤h) : finRotate (A h) (Iend h)=0 := by
+  apply Fin.ext
+  rw [next_val hh]
+  change (2*h+1)%(2*h+1)=0
+  exact Nat.mod_self _
+
+theorem width_pair {h : ℕ} (hh : 3≤h) (i : G h) :
+    U i+U (finRotate (A h) i)=1+(D i).val := by
+  unfold U D
+  by_cases he : i=Iend h
+  · subst i
+    rw [next_end hh]
+    simp [Iend]
+  · have hi := i.isLt
+    have hn : i.val≠2*h := fun eq => he (Fin.ext eq)
+    have ht : i.val+1<A h := by unfold A at *; omega
+    rw [if_neg he,next_val hh,Nat.mod_eq_of_lt ht]
+    have hz := (show (0:Fin 2).val=0 by rfl)
+    rw [hz,Nat.add_zero]
+    split_ifs <;> omega
+
+theorem U_le {h : ℕ} (i : G h) : U i≤1 := by unfold U; split_ifs <;> omega
+
+def evenEquiv (h : ℕ) : Fin (h+1) ≃ {g : G h // g.val%2=0} where
+  toFun i := ⟨⟨2*i.val,by unfold A; have := i.isLt;omega⟩,by simp⟩
+  invFun g := ⟨g.val.val/2,by have := g.val.isLt; unfold A at *;omega⟩
+  left_inv i := by apply Fin.ext;change (2*i.val)/2=i.val;omega
+  right_inv g := by
+    apply Subtype.ext
+    apply Fin.ext
+    have hg := g.property
+    change 2*(g.val.val/2)=g.val.val
+    omega
+
+def oddRestEquiv (h : ℕ) : Fin (h-1) ≃ {g : G h // g.val≠1 ∧ g.val%2=1} where
+  toFun i := ⟨⟨2*i.val+3,by unfold A; have := i.isLt;omega⟩,by
+    change 2*i.val+3≠1 ∧ (2*i.val+3)%2=1
+    omega⟩
+  invFun g := ⟨(g.val.val-3)/2,by
+    have hl := g.val.isLt
+    have hg := g.property
+    unfold A at hl
+    omega⟩
+  left_inv i := by apply Fin.ext;change (2*i.val+3-3)/2=i.val;omega
+  right_inv g := by
+    apply Subtype.ext
+    apply Fin.ext
+    have hg := g.property
+    change 2*((g.val.val-3)/2)+3=g.val.val
+    omega
+
+theorem U_total (h : ℕ) : (∑ i : G h,U i)=h+1 := by
+  classical
+  unfold U
+  calc
+    _ = ∑ _ : {g : G h // g.val%2=0}, 1 := by
+      rw [←Finset.subtype_univ (fun g : G h => g.val%2=0),
+        Finset.sum_subtype_eq_sum_filter (fun _ : G h => 1),Finset.sum_filter]
+    _ = ∑ _ : Fin (h+1), (1:ℕ) := Fintype.sum_equiv (evenEquiv h).symm _ _ (fun _=>rfl)
+    _ = _ := by simp
+
+#print axioms width_pair
+#print axioms rho_legal
+#print axioms U_total
+#print axioms oddRestEquiv
+end RectangularH3.EarlyTransport46.LowerOdd0143
+
+
+=== BelowThree15ValidSplit0225 SHA 9993638ac91b152f670fdbcf9c18caa53e1a5577ffb6c940a855891a09f2a52a ===
+import BelowThree15Grid2333
+namespace RectangularH3.Backwards107
+open EarlyTransport46.BelowThree15
+
+def belowThree15Hit2333 : Nat → Nat → Nat → Prop := fun a b c =>
+  ∃ m : ℕ, 8≤m ∧ m≤10 ∧ a=15 ∧ b=2*m ∧ c=2*m+14
+
+theorem valid_below_three15_2333 : ∀ {a b c : Nat}, Strict a b c → belowThree15Hit2333 a b c → GridSpan a b c (expected a b c) := by
+  rintro a b c _ ⟨m,hl,hu,rfl,rfl,rfl⟩
+  let p : Fin 3 := ⟨m-8,by omega⟩
+  have hp : p.val+8=m := by dsimp [p]; omega
+  have hr : expected 15 (2*m) (2*m+14)=15*m+3 := by
+    simpa only [hp] using below_three15_expected2333 p
+  change GridSpan 15 (2*m) (2*m+14) (expected 15 (2*m) (2*m+14))
+  rw [hr]
+  exact grid_below_three15_2333 hl hu
+
+
+#print axioms valid_below_three15_2333
+end RectangularH3.Backwards107
+
+
+=== BelowThree15Cut2333 SHA 02acf8e2d3144790967f6df0508b1614a70b54b5a02117b5fb54790bd54086f8 ===
+import Odd5AfterBelowTwoCut2253
+import BelowThree15ValidSplit0225
+
+namespace RectangularH3.Backwards107
+
+abbrev scopeAfterBelowThree15_2333 := afterHit scopeAfterOdd5ShortShift2253 belowThree15Hit2333
+
+theorem official_after_below_three15_2333 :
+    H3Exact ↔ Ends scopeAfterBelowThree15_2333 :=
+  official_after_odd5_short_shift2253.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_below_three15_2333)).trans all_iff_ends)
+
+#print axioms official_after_below_three15_2333
+#check official_after_below_three15_2333
+end RectangularH3.Backwards107
+
+
+=== OddT2Actual6713AfterBelowThreeCut2333 SHA 6be96fcec88a9b30b996434ac3df07c42d5f1d3f38df8f2ff28efa46d35f481c ===
+import OddT2Actual67132253
+import BelowThree15Cut2333
+
+namespace RectangularH3.Backwards107
+
+def oddT2Residual6713Hit2253 : Scope := fun a b c => a=6 ∧ b=7 ∧ c=13
+
+theorem valid_odd_t2_residual_6713_2253 : Valid oddT2Residual6713Hit2253 := by
+  rintro a b c _ ⟨rfl,rfl,rfl⟩
+  change GridSpan 6 7 13 (expected 6 7 13)
+  rw [show expected 6 7 13=23 by decide +kernel]
+  exact EarlyTransport46.OddT2Actual67132253.grid_6_7_13_2253
+
+abbrev scopeAfterOddT2Residual67132253 := afterHit scopeAfterBelowThree15_2333 oddT2Residual6713Hit2253
+
+theorem official_after_odd_t2_residual_6713_2253 :
+    H3Exact ↔ Ends scopeAfterOddT2Residual67132253 :=
+  official_after_below_three15_2333.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_odd_t2_residual_6713_2253)).trans all_iff_ends)
+
+#print axioms valid_odd_t2_residual_6713_2253
+#print axioms official_after_odd_t2_residual_6713_2253
+#check official_after_odd_t2_residual_6713_2253
+end RectangularH3.Backwards107
+
+
+=== OddSevenT4AfterOddT2ResidualCut2333 SHA 527c019b2805298a23d54184cbcf4c71810311d4d6aef195499d1889b1fb0bb7 ===
+import OddSevenT4Active2253
+import OddT2Actual6713AfterBelowThreeCut2333
+
+namespace RectangularH3.Backwards107
+
+def oddSevenT4Hit2333 : Scope := fun a b c =>
+  ∃ m : ℕ, 46≤m ∧ a=7 ∧ b=2*m+1 ∧ c=2*m+10
+
+theorem valid_odd_seven_t4_2333 : Valid oddSevenT4Hit2333 := by
+  rintro a b c _ ⟨m,hm,rfl,rfl,rfl⟩
+  change GridSpan 7 (2*m+1) (2*m+10) (expected 7 (2*m+1) (2*m+10))
+  rw [expected_odd_seven_t4_2253 hm]
+  exact EarlyTransport46.grid_odd_seven_t4_2253 hm
+
+abbrev scopeAfterOddSevenT42333 := afterHit scopeAfterOddT2Residual67132253 oddSevenT4Hit2333
+
+theorem official_after_odd_seven_t4_2333 : H3Exact ↔ Ends scopeAfterOddSevenT42333 :=
+  official_after_odd_t2_residual_6713_2253.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_odd_seven_t4_2333)).trans all_iff_ends)
+
+#print axioms valid_odd_seven_t4_2333
+#print axioms official_after_odd_seven_t4_2333
+#check official_after_odd_seven_t4_2333
+end RectangularH3.Backwards107
+
+
+=== FirstAxis557Cut0058 SHA 3be10109f6a96d00d4457f4fdb97e41c058181ec8cb3835c45c3f21101c15229 ===
+import OddSevenT4AfterOddT2ResidualCut2333
+import FirstAxis557Grid2333
+
+namespace RectangularH3.Backwards107
+
+def firstAxis557Hit0058 : Scope := fun a b c => a=5 ∧ b=5 ∧ c=7
+
+theorem valid_first_axis_557_0058 : Valid firstAxis557Hit0058 := by
+  rintro a b c _ ⟨rfl,rfl,rfl⟩
+  change GridSpan 5 5 7 (expected 5 5 7)
+  rw [show expected 5 5 7=12 by decide +kernel]
+  exact FirstAxis557.grid_5_5_7_2333
+
+abbrev scopeAfterFirstAxis5570058 := afterHit scopeAfterOddSevenT42333 firstAxis557Hit0058
+
+theorem official_after_first_axis_557_0058 : H3Exact ↔ Ends scopeAfterFirstAxis5570058 :=
+  official_after_odd_seven_t4_2333.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_first_axis_557_0058)).trans all_iff_ends)
+
+#print axioms valid_first_axis_557_0058
+#print axioms official_after_first_axis_557_0058
+#check official_after_first_axis_557_0058
+end RectangularH3.Backwards107
+
+
+=== EvenSmallShortCut0058 SHA 37e9797791a091b9fd541875e4d40785c364483ba2c762a2faa58538254f224f ===
+import FirstAxis557Cut0058
+import EvenShortSmall0058
+import EarlyEvenSmallRank0058
+
+namespace RectangularH3.Backwards107
+
+def evenSmallShortHit0058 : Scope := fun a b c =>
+  ∃ m : Nat, b=2*m ∧ ((a=5 ∧ 9≤m ∧ c=2*m+4) ∨ (a=6 ∧ 7≤m ∧ c=2*m+5))
+
+theorem valid_even_small_short0058 : Valid evenSmallShortHit0058 := by
+  rintro a b c _ ⟨m,rfl,h⟩
+  rcases h with ⟨rfl,hm,rfl⟩ | ⟨rfl,hm,rfl⟩
+  · change GridSpan 5 (2*m) (2*m+4) (expected 5 (2*m) (2*m+4))
+    rw [expected_even_five_short0058 (by omega : 8≤m)]
+    exact EarlyTransport46.grid_even_short_small0058 (a:=5) (by decide) (by omega)
+  · change GridSpan 6 (2*m) (2*m+5) (expected 6 (2*m) (2*m+5))
+    rw [expected_even_six_short0058 hm]
+    exact EarlyTransport46.grid_even_short_small0058 (a:=6) (by decide) hm
+
+abbrev scopeAfterEvenSmallShort0058 := afterHit scopeAfterFirstAxis5570058 evenSmallShortHit0058
+
+theorem official_after_even_small_short0058 : H3Exact ↔ Ends scopeAfterEvenSmallShort0058 :=
+  official_after_first_axis_557_0058.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_even_small_short0058)).trans all_iff_ends)
+
+#print axioms valid_even_small_short0058
+#print axioms official_after_even_small_short0058
+#check official_after_even_small_short0058
+end RectangularH3.Backwards107
+
+
+=== LowerOddAllocation0143 SHA 3ba8dd6ba9bc27d96b586ff96e93afeed13afde6f3843533306619bd4cd17916 ===
+import LowerOddShape0143
+import ThirdPurePlanOfGroupedNext
+
+namespace RectangularH3.EarlyTransport46.LowerOdd0143
+open scoped BigOperators
+
+def M (h m : ℕ) (i : G h) : ℕ := m+U i
+def chunk {h : ℕ} (m : ℕ) (hh : 3≤h) (g : G h) : ℕ :=
+  if g=Ione h hh then m+1-(h-1)*(h-1) else if g.val%2=1 then h-1 else 0
+def alloc {h : ℕ} (m : ℕ) (hh : 3≤h) (i g : G h) : ℕ :=
+  if i=Iend h then chunk m hh g else if g=rho h i then M h m i else 0
+def Q {h : ℕ} (m : ℕ) (hh : 3≤h) (j : Fin 2) (g : G h) : ℕ :=
+  ∑ i : {i : G h // D i=j}, alloc m hh i.val g
+
+theorem chunk_sum {h m : ℕ} (hh : 3≤h) (hm : h*(h-1)≤m+1) :
+    (∑ g, chunk m hh g)=m+1 := by
+  classical
+  have hform (g : G h) : chunk m hh g=(if g=Ione h hh then m+1-(h-1)*(h-1) else 0)+
+      (if g.val≠1 ∧ g.val%2=1 then h-1 else 0) := by
+    by_cases hg : g=Ione h hh
+    · subst g
+      simp [chunk,Ione]
+    · have hval : g.val≠1 := fun eq => hg (Fin.ext eq)
+      simp [chunk,hg,hval]
+  simp_rw [hform]
+  rw [Finset.sum_add_distrib]
+  simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  have hRest : (∑ g : G h, if g.val≠1 ∧ g.val%2=1 then h-1 else 0) = (h-1)*(h-1) := by
+    calc
+      _ = ∑ _ : {g : G h // g.val≠1 ∧ g.val%2=1}, (h-1) := by
+        rw [←Finset.subtype_univ (fun g : G h => g.val≠1 ∧ g.val%2=1),
+          Finset.sum_subtype_eq_sum_filter (fun _ : G h => h-1),Finset.sum_filter]
+      _ = ∑ _ : Fin (h-1), (h-1) := Fintype.sum_equiv (oddRestEquiv h).symm (fun _ => h-1) (fun _ => h-1) (fun _=>rfl)
+      _ = _ := by simp
+  rw [hRest]
+  have hle : (h-1)*(h-1)≤h*(h-1) := Nat.mul_le_mul_right _ (by omega)
+  omega
+
+theorem alloc_row {h m : ℕ} (hh : 3≤h) (hm : h*(h-1)≤m+1) (i : G h) :
+    (∑ g, alloc m hh i g)=M h m i := by
+  classical
+  by_cases hi : i=Iend h
+  · subst i
+    unfold alloc
+    simp only [if_true]
+    rw [chunk_sum hh hm]
+    simp [M,U,Iend]
+  · unfold alloc
+    simp only [hi,if_false,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+
+theorem D_one {h : ℕ} (i : G h) : D i=1 ↔ i=Iend h := by
+  unfold D
+  split_ifs <;> simp_all
+
+theorem D_zero {h : ℕ} (i : G h) : D i=0 ↔ i≠Iend h := by
+  unfold D
+  split_ifs <;> simp_all
+
+theorem q_one {h m : ℕ} (hh : 3≤h) (g : G h) : Q m hh 1 g=chunk m hh g := by
+  classical
+  unfold Q
+  let T := {i : G h // D i=1}
+  let r : T := ⟨Iend h, (D_one _).2 rfl⟩
+  rw [Finset.sum_eq_single r]
+  · simp [alloc,r]
+  · intro i _ hi
+    exact False.elim (hi (Subtype.ext ((D_one _).1 i.property)))
+  · intro hf
+    exact False.elim (hf (Finset.mem_univ _))
+
+theorem q_zero {h m : ℕ} (hh : 3≤h) (g : G h) :
+    Q m hh 0 g=if (rho h).symm g=Iend h then 0 else M h m ((rho h).symm g) := by
+  classical
+  unfold Q
+  let T := {i : G h // D i=0}
+  let u := (rho h).symm g
+  have hu (i : G h) : g=rho h i ↔ i=u := by
+    constructor
+    · intro e
+      change i=(rho h).symm g
+      rw [e,Equiv.symm_apply_apply]
+    · intro e
+      rw [e]
+      exact (Equiv.apply_symm_apply _ _).symm
+  by_cases hU : u=Iend h
+  · rw [if_pos hU]
+    apply Finset.sum_eq_zero
+    intro i _
+    have hn : i.val≠Iend h := (D_zero _).1 i.property
+    have hv : g≠rho h i.val := fun he => hn ((hu _).1 he |>.trans hU)
+    simp [alloc,hn,hv]
+  · rw [if_neg hU,Finset.sum_eq_single (⟨u,(D_zero _).2 hU⟩ : T)]
+    · simp [alloc,hU,u]
+    · intro i _ hi
+      have hn : i.val≠Iend h := (D_zero _).1 i.property
+      have hv : g≠rho h i.val := fun he => hi (Subtype.ext ((hu _).1 he))
+      simp [alloc,hn,hv]
+    · intro hf
+      exact False.elim (hf (Finset.mem_univ _))
+
+theorem chunk_bounds {h m : ℕ} (hh : 3≤h) (hm : h*(h-1)≤m+1) (g : G h) :
+    chunk m hh g≤m+1 ∧
+      (g.val%2=1 → h-1≤chunk m hh g) ∧
+      (g.val%2=0 → chunk m hh g=0) := by
+  have he : h*(h-1)=(h-1)*(h-1)+(h-1) := by
+    calc
+      _ = ((h-1)+1)*(h-1) := by rw [show h-1+1=h by omega]
+      _ = _ := by simp [Nat.add_mul]
+  unfold chunk
+  by_cases hg : g=Ione h hh
+  · subst g
+    simp only [if_true, Ione, Nat.reduceMod, one_ne_zero, false_implies, and_true, true_implies]
+    omega
+  · rw [if_neg hg]
+    split_ifs with hp <;> omega
+
+theorem alloc_chunks {h m : ℕ} (hh : 3≤h) (hm : h*(h-1)≤m+1) (hM : 2≤m)
+    (i g : G h) : alloc m hh i g=0 ∨ (D i).val+1≤alloc m hh i g := by
+  classical
+  by_cases hi : i=Iend h
+  · subst i
+    rw [show D (Iend h)=1 by exact (D_one _).2 rfl]
+    change alloc m hh (Iend h) g=0 ∨ 2≤alloc m hh (Iend h) g
+    rw [show alloc m hh (Iend h) g=chunk m hh g by simp [alloc]]
+    have hb := chunk_bounds hh hm g
+    by_cases he : g.val%2=1
+    · exact Or.inr (by have := hb.2.1 he; omega)
+    · exact Or.inl (hb.2.2 (by omega))
+  · have hD := (D_zero _).2 hi
+    simp only [alloc,hi,if_false,hD]
+    split_ifs
+    · exact Or.inr (by dsimp [M]; omega)
+    · exact Or.inl rfl
+
+theorem alloc_legal {h m : ℕ} (hh : 3≤h) (hm : h*(h-1)≤m+1) (i g : G h)
+    (hp : 0<alloc m hh i g) : i≠g ∧ finRotate (A h) i≠g := by
+  by_cases hi : i=Iend h
+  · subst i
+    simp only [alloc,if_true] at hp
+    have hab := chunk_bounds hh hm g
+    have ho : g.val%2≠0 := fun he => by rw [hab.2.2 he] at hp; omega
+    constructor
+    · intro he
+      exact ho (by rw [←he]; simp [Iend])
+    · intro he
+      rw [next_end hh] at he
+      exact ho (by rw [←he]; rfl)
+  · simp only [alloc,hi,if_false] at hp
+    by_cases hg : g=rho h i
+    · rw [hg]
+      exact rho_legal hh i
+    · rw [if_neg hg] at hp
+      omega
+
+#print axioms alloc_row
+#print axioms q_zero
+#print axioms q_one
+#print axioms alloc_chunks
+#print axioms alloc_legal
+end RectangularH3.EarlyTransport46.LowerOdd0143
+
+
+=== EvenOwnerTwoAltCut0143 SHA 80416f6279485a4128da88ed5726b492045a045f23090ba2043a4329e9ddaa22 ===
+import EvenSmallShortCut0058
+import EvenTwoValid0143
+
+namespace RectangularH3.Backwards107
+
+abbrev scopeAfterEvenOwnerTwoAlt0143 := afterHit scopeAfterEvenSmallShort0058 evenOwnerTwoAltHit0143
+
+theorem official_after_even_owner_two_alt0143 : H3Exact ↔ Ends scopeAfterEvenOwnerTwoAlt0143 :=
+  official_after_even_small_short0058.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_even_owner_two_alt0143)).trans all_iff_ends)
+
+#print axioms official_after_even_owner_two_alt0143
+end RectangularH3.Backwards107
+
+
+=== LowerOddScope0143 SHA 1939ed61ed5aad5d2127f50881f3e49c3bb33456b6e13af6602ffacf0b9fd3d9 ===
+import LowerOddOldGate0143
+import EvenSmallShortCut0058
+namespace RectangularH3.Backwards107
+
+theorem odd_lower_p24_width0143 {h m : ℕ} (hh : 3≤h)
+    (hs : Strict (2*h+1) (2*m+1) (2*m+2*h))
+    (hp : scopeAfterEvenSmallShort0058 (2*h+1) (2*m+1) (2*m+2*h)) :
+    m<h*(h-1) := by
+  by_contra! hm
+  have h37 : scopeAfterG29D2425660203 (2*h+1) (2*m+1) (2*m+2*h) :=
+    hp.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1
+  have hhit : oddPencilActualHit2320 (2*h+1) (2*m+1) (2*m+2*h) :=
+    Or.inr (Or.inl (odd_lower_old_gate0143 hh hm hs.ordered₁))
+  exact h37.1.1.1.1.1.1.1.2.2 hhit
+
+#print axioms odd_lower_p24_width0143
+end RectangularH3.Backwards107
+
+
+=== FirstAxis711161104Live0143 SHA 3cd841b80709c0aa66b00e40c1d52b6d95e5f49bd3c8b0da13a33301294cb355 ===
+import OfficialAfterA17FifthD9AndD71104
+
+namespace RectangularH3.Backwards107
+
+/-- Candidate exact a=6 residual in the unchanged 1104 prefix. -/
+theorem first_axis_71116_point1104_live0143 :
+    Strict 7 11 16 ∧ scopeAfterA17FifthD9AndD71104 7 11 16 ∧
+      Cap scopeAfterA17FifthD9AndD71104 7 11 16 := by
+  have hcap (P : Scope) : Cap P 7 11 16 := fun _ _ => by decide +kernel
+  have hr : expected 7 11 16 = 39 := by decide
+  refine ⟨⟨by decide,by decide,by decide,by decide⟩,?_,hcap _⟩
+  norm_num [scopeAfterA17FifthD9AndD71104,case3aD7FixedRankHit1031,scopeAfterThirdWingA17FifthD91031,scopeAfterCase3aD9A17Fourth1031,case3aD9FixedRankHit1031,thirdWingA17FifthD9Hit1031,scopeAfterThirdWingA17Fourth1015,thirdWingA17FourthHit1015,scopeAfterCase3aTwoOddA17Third1000,sharedSpineCase3aTwoOddResidualHit1000,scopeAfterThirdWingA17Third0959,thirdWingA17ThirdHit0959,scopeAfterCase3aTwoAndHighInteger0941,sharedSpineCase3aHighIntegerHit0941,sharedSpineCase3aHighHit0848,scopeAfterCase3aTwoInteger0941,sharedSpineCase3aTwoIntegerHit0941,scopeAfterCase3aLowIntegerCombined0925,scopeBeforeCase3aLowIntegerCombined0925,sharedSpineCase3aLowIntegerHit0925,scopeAfterThirdWingA17First0925,thirdWingA17SecondHit0925,thirdWingA17FirstHit0910,deficit,
+    scopeBeforeCase3a0848,thirdWingA16FifthHit0828,scopeAfterWingA16Fourth0828,scopeAfterWingA16Third0808,thirdWingA16FourthHit0808,scopeAfterWingA16Second0749,thirdWingA16ThirdHit0749,scopeAfterWingA16First0734,scopeAfterAllPencilSpare0702,thirdWingA16FirstHit0718,thirdWingA16SecondHit0734,hcap,hr,afterHit,full,finiteNegative387HitNext,
+    thirdMatchingResidueHitNext,thirdPencilHitNext,thirdSpareOwnerHitNext,sixOneActualHit,
+    thirdG9PureHitNext,thirdArchiveBinaryHitNext,thirdWideNonFourHitNext,thirdDirectFourHitNext,
+    thirdAllFourHitNext,thirdArchiveOutsideHitNext,archiveWingConstructiveHitNext,
+    thirdWingG9PureHit2305,thirdWingThinA14FirstHit2329,thirdWingThinA14SecondHit2348,
+    thirdWingThinA15FirstHit0004,thirdWingThinA15SecondHit0004,thirdWingThinA15ThirdHit0024,
+    centeredSevenPairedHit0115,bandCheapHit0158,allPencilSpareHit0243,
+    ShortPencil.Wide.Certified,ShortPencil.Wide.Gate,ShortPencil.Wide.slots,
+    Packet.Multi.Spare.Slice,allBoundaryMatchingHit0702,Boundary.Matching.Covers,
+    Boundary.Matching.Gate,Boundary.Matching.maxOwners,L,Upper]
+
+
+
+#print axioms first_axis_71116_point1104_live0143
+end RectangularH3.Backwards107
+
+
+=== FirstAxis71116OldEarly0143 SHA 95bb3141e5be4b9ef0fa8b577e1d63c175d3e6232a7157cac2334d0d9f6b2270 ===
+import FirstAxis447CutPureRoster1858
+import FirstAxis711161104Live0143
+namespace RectangularH3.Backwards107
+
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+
+
+theorem first_axis_71116_old_early0143 :
+    Strict 7 11 16 ∧ scopeAfterAdaptiveBalanced2258 7 11 16 ∧
+      Cap scopeAfterAdaptiveBalanced2258 7 11 16 := by
+  obtain ⟨hs,h0,_⟩ := first_axis_71116_point1104_live0143
+  have hr : expected 7 11 16 = 39 := by decide +kernel
+  have hcap (P : Scope) : Cap P 7 11 16 := fun _ _ => by decide +kernel
+  have h39 : ¬ higherWideSqrtHit1828 7 11 16 := by
+    intro h
+    exact (by decide : ¬ 350 ≤ 11) h.1
+  have h40 : ¬ sharedSpineCase3aHighHit0848 7 11 16 := by
+    norm_num [sharedSpineCase3aHighHit0848,L,deficit,hr]
+  have h41 : ¬ higherStaticBudgetHit2018 7 11 16 := by
+    rintro ⟨k,n,B,hk,_,hn,_,_,_,_,hbound,_,_,_,_⟩
+    norm_num [deficit,hr,L] at hbound
+    omega
+  have h42 : ¬ wingA17Next5Hit2018 7 11 16 := by norm_num [wingA17Next5Hit2018]
+  have h43 : ¬ wingA17Next6Hit2018 7 11 16 := by norm_num [wingA17Next6Hit2018]
+  have h44 : ¬ wingA17LastHit2232 7 11 16 := by norm_num [wingA17LastHit2232]
+  have h45 : ¬ balancedQuotaHit2232 7 11 16 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 7) h.1
+  have h46 : ¬ d8PaperHit2232 7 11 16 := by norm_num [d8PaperHit2232,hr]
+  have h47 : ¬ adaptiveBalancedQuotaHit2258 7 11 16 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 7) h.1
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h47⟩
+  refine ⟨?_,hcap _,h46⟩
+  refine ⟨?_,hcap _,h45⟩
+  refine ⟨?_,hcap _,h44⟩
+  refine ⟨?_,hcap _,h43⟩
+  refine ⟨?_,hcap _,h42⟩
+  refine ⟨?_,hcap _,h41⟩
+  refine ⟨?_,hcap _,h40⟩
+  exact ⟨h0,hcap _,h39⟩
+
+#print axioms first_axis_71116_old_early0143
+end RectangularH3.Backwards107
+
+
+=== FirstAxis71116OldLate0143 SHA c16e9cfcfcab8b197a8b4efc8ead7e5b06c653a5819e7792c8f20fd3f77d1d1c ===
+import FirstAxis71116OldEarly0143
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+theorem first_axis_71116_old_late0143 :
+    Strict 7 11 16 ∧ scopeAfterG29D2425660203 7 11 16 ∧
+      Cap scopeAfterG29D2425660203 7 11 16 := by
+  obtain ⟨hs,h0,_⟩ := first_axis_71116_old_early0143
+  have hr : expected 7 11 16 = 39 := by decide +kernel
+  have hcap (P : Scope) : Cap P 7 11 16 := fun _ _ => by decide +kernel
+  have h48 : ¬ secondActualHit2258 7 11 16 := by
+    norm_num [secondActualHit2258,oddSecondActualHit2258,integerSecondActualHit2258,L,deficit,hr]
+  have h49 : ¬ remainderActualHit2258 7 11 16 := by
+    norm_num [remainderActualHit2258,L,deficit,hr]
+  have h50 : ¬ smallSecondActualHit2320 7 11 16 := by
+    norm_num [smallSecondActualHit2320,L,deficit,hr]
+  have h51 : ¬ oddPencilActualHit2320 7 11 16 := by
+    unfold oddPencilActualHit2320 OddGate2320
+    simp only [hr]
+    rintro (⟨_,hcodd,_,_,_,_,_,_,_,_,_⟩ |
+      ⟨_,_,t,u,ht,he,ha,hm,hB,hu,hrank⟩ |
+      ⟨_,_,t,u,ht,he,ha,hm,hB,hu,hrank⟩)
+    · norm_num at hcodd
+    · norm_num [L] at hB hm
+      have ht7 : t=7 := by omega
+      subst t
+      have hu4 : u≤4 := by omega
+      interval_cases u <;> norm_num at hrank
+    · norm_num [L] at hB hm
+      have ht11 : t=11 := by omega
+      subst t
+      have hu6 : u≤6 := by omega
+      interval_cases u <;> norm_num at hrank
+  have h52 : ¬ mixedPencilActualHit2342 7 11 16 := by
+    unfold mixedPencilActualHit2342 MixedThreeGate2342
+    simp only [hr]
+    rintro (⟨_,_,hcodd,_,_,_,_,_,_,_,_,_⟩ |
+      ⟨_,_,_,t,u,ht,he,ha,hm,hB,hU,hrank⟩ |
+      ⟨_,_,_,t,u,ht,he,ha,hm,hB,hU,hrank⟩)
+    · norm_num at hcodd
+    · norm_num [L] at hB hm hrank
+      have ht7 : t=7 := by omega
+      subst t
+      omega
+    · norm_num [L] at hB hm hrank
+      have ht11 : t=11 := by omega
+      subst t
+      omega
+  have h53 : ¬ d2Literal458Hit2342 7 11 16 := by unfold d2Literal458Hit2342; decide +kernel
+  have h54 : ¬ d2FirstPressureHit0005 7 11 16 := by unfold d2FirstPressureHit0005; decide +kernel
+  have h55 : ¬ d2SixElevenHit0005 7 11 16 := by unfold d2SixElevenHit0005; decide +kernel
+  have h56 : ¬ fixedBandHit0027 7 11 16 := by unfold fixedBandHit0027; decide +kernel
+  have h57 : ¬ fixedG29Hit0203 7 11 16 := by unfold fixedG29Hit0203; decide +kernel
+  have h58 : ¬ fixedD242566Hit0203 7 11 16 := by unfold fixedD242566Hit0203; decide +kernel
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h58⟩
+  refine ⟨?_,hcap _,h57⟩
+  refine ⟨?_,hcap _,h56⟩
+  refine ⟨?_,hcap _,h55⟩
+  refine ⟨?_,hcap _,h54⟩
+  refine ⟨?_,hcap _,h53⟩
+  refine ⟨?_,hcap _,h52⟩
+  refine ⟨?_,hcap _,h51⟩
+  refine ⟨?_,hcap _,h50⟩
+  refine ⟨?_,hcap _,h49⟩
+  exact ⟨h0,hcap _,h48⟩
+
+#print axioms first_axis_71116_old_late0143
+end RectangularH3.Backwards107
+
+
+=== Band91LiveP25Early0143 SHA 25f89350a12c442a7554cb7c48869c438b6bda6de904af1ff6a41ab158e23223 ===
+import EvenOwnerTwoAltCut0143
+import Band91LiveP240058
+namespace RectangularH3.Backwards107
+theorem band91_live_p25_early0143 :
+    Strict 13 13 91 ∧ scopeAfterEvenOwnerTwoAlt0143 13 13 91 ∧
+      Cap scopeAfterEvenOwnerTwoAlt0143 13 13 91 := by
+  obtain ⟨hs,hp,hc⟩ := band91_live_p24_0058
+  have hn : ¬evenOwnerTwoAltHit0143 13 13 91 := by
+    rintro ⟨h,m,hh,hm,ha,hb,hc,hr⟩
+    omega
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hnext => hc hu hnext.1⟩
+#print axioms band91_live_p25_early0143
+end RectangularH3.Backwards107
+
+
+=== FirstAxis71116P40143 SHA 8e5c48cb22a9f919eea76f4a2c2468e1a46054317b5315f5273a952cce87d5db ===
+import FirstAxis71116OldLate0143
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+/-- Exact non-vacuity check for the new candidate on the latest accepted P4.
+The proof does not assume GridSpan or any numerical witness. -/
+theorem first_axis_71116_p4_live2253 : Strict 7 11 16 ∧
+    scopeAfterFirstAxis4471858 7 11 16 ∧ Cap scopeAfterFirstAxis4471858 7 11 16 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_71116_old_late0143
+  have hD : ¬fixedD242772Hit0203 7 11 16 := by unfold fixedD242772Hit0203; decide +kernel
+  have hG : ¬thirdG9WideBudget1818 7 11 16 := by
+    rintro ⟨u,q,v,t,h⟩
+    have hn := h.tmin
+    have ha := h.amin
+    omega
+  have hCent : ¬centered157Hit1818 7 11 16 := by unfold centered157Hit1818; decide +kernel
+  have hC (P : Scope) : Cap P 7 11 16 := fun _ _ => by decide +kernel
+  have h0 : scopeAfterP38WideG9Centered1571818 7 11 16 :=
+    (g9_wide_budget_native_scope_exact1818 hs).mpr ⟨⟨hp,hc,hD⟩,hC _,hG,hCent⟩
+  have h1n : ¬centeredPureQuotaPairHit1858 7 11 16 := by
+    unfold centeredPureQuotaPairHit1858; decide +kernel
+  have h1 : scopeAfterCenteredPureQuotaPair1858 7 11 16 := ⟨h0,hC _,h1n⟩
+  have h2n : ¬evenPureQuotaHit1858 7 11 16 := by
+    rintro ⟨n,m0,m1,q0,q1,hA,hN⟩
+    have hmin := hN.minPairs
+    omega
+  have h2 : scopeAfterEvenPureQuota1858 7 11 16 := ⟨h1,hC _,h2n⟩
+  have h3n : ¬pureNumericRosterHit1858 7 11 16 := by
+    rintro ⟨w⟩
+    exact (by decide : ¬8≤7) w.ha
+  have h3 : scopeAfterPureNumericRoster1858 7 11 16 := ⟨h2,hC _,h3n⟩
+  have h4n : ¬firstAxis447Hit1858 7 11 16 := by unfold firstAxis447Hit1858; decide +kernel
+  exact ⟨hs,⟨h3,hC _,h4n⟩,hC _⟩
+
+
+#print axioms first_axis_71116_p4_live2253
+end RectangularH3.Backwards107
+
+
+=== FirstAxis71116P240143 SHA acbe0247fc88e12cfd91c5d9f9ef10ce32ee84b6cb1f32d006d8b200f46f00d6 ===
+import FirstAxis10BelowSplitCut2113
+import FirstAxis71116P40143
+import OddFourShortShiftCut2159
+import OfficialAfterBelowQSymbolic2159
+import Odd5AfterBelowTwoCut2253
+import EvenSmallShortCut0058
+namespace RectangularH3.Backwards107
+theorem first_axis_71116_p12_live2253 :
+    Strict 7 11 16 ∧ scopeAfterFirstAxis10BelowSplit2113 7 11 16 ∧
+      Cap scopeAfterFirstAxis10BelowSplit2113 7 11 16 := by
+  obtain ⟨hs,h4,hc4⟩ := first_axis_71116_p4_live2253
+  have hcap (P : Scope) : Cap P 7 11 16 := fun _ _ => by decide +kernel
+  have h5 : scopeAfterFirstAxis4692033 7 11 16 := ⟨h4,hc4,by unfold firstAxis469Hit2033; decide⟩
+  have n6 : ¬firstAxis7ShortShiftHit2033 7 11 16 := by rintro ⟨m,_,ha,_,_⟩; omega
+  have h6 : scopeAfterFirstAxis7ShortShift2033 7 11 16 := ⟨h5,hcap _,n6⟩
+  have n7 : ¬evenShortShiftHit2033 7 11 16 := by rintro ⟨m,ha,_,_,_,_⟩; omega
+  have h7 : scopeAfterEvenShortShift2033 7 11 16 := ⟨h6,hcap _,n7⟩
+  have n8 : ¬evenT2ShiftHit2113 7 11 16 := by rintro ⟨m,ha,_,_,_,_⟩; omega
+  have h8 : scopeAfterEvenT2Shift2113 7 11 16 := ⟨h7,hcap _,n8⟩
+  have h9 : scopeAfterFirstAxis5562113 7 11 16 := ⟨h8,hcap _,by unfold firstAxis556Hit2113; decide⟩
+  have n10 : ¬odd7ShortShiftHit2113 7 11 16 := by rintro ⟨m,_,ha,_,_⟩; omega
+  have h10 : scopeAfterOdd7ShortShift2113 7 11 16 := ⟨h9,hcap _,n10⟩
+  have n11 : ¬firstAxis9BelowSplitHit2113 7 11 16 := by rintro ⟨m,_,_,ha,_,_⟩; omega
+  have h11 : scopeAfterFirstAxis9BelowSplit2113 7 11 16 := ⟨h10,hcap _,n11⟩
+  have n12 : ¬firstAxis10BelowSplitHit2113 7 11 16 := by rintro ⟨m,_,_,ha,_,_⟩; omega
+  exact ⟨hs,⟨h11,hcap _,n12⟩,hcap _⟩
+
+#print axioms first_axis_71116_p12_live2253
+
+
+theorem first_axis_71116_p13_live2253 :
+    Strict 7 11 16 ∧ scopeAfterBelowQSymbolic2159 7 11 16 ∧
+      Cap scopeAfterBelowQSymbolic2159 7 11 16 := by
+  obtain ⟨hs,h12,hc12⟩ := first_axis_71116_p12_live2253
+  have hno : ¬belowQSymbolicHit2159 7 11 16 := by
+    rintro ⟨h,m,hh,_,_,_,ha,_,_⟩
+    omega
+  exact ⟨hs,⟨h12,hc12,hno⟩,fun hu hn => hc12 hu hn.1⟩
+#print axioms first_axis_71116_p13_live2253
+
+theorem first_axis_71116_p16_live2253 : Strict 7 11 16 ∧ scopeAfterOddFourShortShift2159 7 11 16 ∧
+    Cap scopeAfterOddFourShortShift2159 7 11 16 := by
+  obtain ⟨hs,h13,hc13⟩ := first_axis_71116_p13_live2253
+  have hcap (P : Scope) : Cap P 7 11 16 := fun _ _ => by decide +kernel
+  have n14 : ¬odd6ShortShiftHit2159 7 11 16 := by rintro ⟨m,_,_,_,_⟩; omega
+  have h14 : scopeAfterOdd6ShortShift2159 7 11 16 := ⟨h13,hc13,n14⟩
+  have n15 : ¬oddShortTailHit2159 7 11 16 := by rintro ⟨h,e,m,_,_,_,_,_,_,_,_⟩; omega
+  have h15 : scopeAfterOddShortTail2159 7 11 16 := ⟨h14,hcap _,n15⟩
+  have n16 : ¬oddFourShortShiftHit2159 7 11 16 := by rintro ⟨h,m,_,_,_,_,_,_⟩; omega
+  exact ⟨hs,⟨h15,hcap _,n16⟩,hcap _⟩
+#print axioms first_axis_71116_p16_live2253
+
+theorem first_axis_71116_p19_live2333 : Strict 7 11 16 ∧ scopeAfterOdd5ShortShift2253 7 11 16 ∧
+    Cap scopeAfterOdd5ShortShift2253 7 11 16 := by
+  obtain ⟨hs,h16,hc16⟩ := first_axis_71116_p16_live2253
+  have n17 : ¬fourShortShiftHit2253 7 11 16 := by unfold fourShortShiftHit2253; decide
+  have h17 : scopeAfterFourShortShift2253 7 11 16 := ⟨h16,hc16,n17⟩
+  have hc17 : Cap scopeAfterFourShortShift2253 7 11 16 := fun hu hi => hc16 hu hi.1
+  have n18 : ¬belowTwoSymbolicHit2253 7 11 16 := by rintro ⟨h,m,hh,_,_,_,ha,_,_⟩; omega
+  have h18 : scopeAfterBelowTwoSymbolic2253 7 11 16 := ⟨h17,hc17,n18⟩
+  have hc18 : Cap scopeAfterBelowTwoSymbolic2253 7 11 16 := fun hu hi => hc17 hu hi.1
+  have n19 : ¬odd5ShortShiftHit2253 7 11 16 := by rintro ⟨m,hm,_,hb,hc⟩; omega
+  exact ⟨hs,⟨h18,hc18,n19⟩,fun hu hi => hc18 hu hi.1⟩
+#print axioms first_axis_71116_p19_live2333
+
+theorem first_axis_71116_p21_live0013 : Strict 7 11 16 ∧ scopeAfterOddT2Residual67132253 7 11 16 ∧
+    Cap scopeAfterOddT2Residual67132253 7 11 16 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_71116_p19_live2333
+  have hn20 : ¬belowThree15Hit2333 7 11 16 := by
+    rintro ⟨m,hm,hM,ha,hb,hc⟩
+    omega
+  have h20 : scopeAfterBelowThree15_2333 7 11 16 := ⟨hp,hc,hn20⟩
+  have hc20 : Cap scopeAfterBelowThree15_2333 7 11 16 := fun hu hi => hc hu hi.1
+  have hn21 : ¬oddT2Residual6713Hit2253 7 11 16 := by
+    unfold oddT2Residual6713Hit2253
+    decide
+  exact ⟨hs,⟨h20,hc20,hn21⟩,fun hu hi => hc20 hu hi.1⟩
+#print axioms first_axis_71116_p21_live0013
+
+theorem first_axis_71116_p22_live0013 : Strict 7 11 16 ∧ scopeAfterOddSevenT42333 7 11 16 ∧
+    Cap scopeAfterOddSevenT42333 7 11 16 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_71116_p21_live0013
+  have hn : ¬oddSevenT4Hit2333 7 11 16 := by
+    rintro ⟨m,hm,ha,hb,hc⟩
+    omega
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hi => hc hu hi.1⟩
+
+#print axioms first_axis_71116_p22_live0013
+
+theorem first_axis_71116_p24_live0143 :
+    Strict 7 11 16 ∧ scopeAfterEvenSmallShort0058 7 11 16 ∧
+      Cap scopeAfterEvenSmallShort0058 7 11 16 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_71116_p22_live0013
+  have hn23 : ¬firstAxis557Hit0058 7 11 16 := by unfold firstAxis557Hit0058; decide
+  have h23 : scopeAfterFirstAxis5570058 7 11 16 := ⟨hp,hc,hn23⟩
+  have hc23 : Cap scopeAfterFirstAxis5570058 7 11 16 := fun hu hi => hc hu hi.1
+  have hn24 : ¬evenSmallShortHit0058 7 11 16 := by
+    rintro ⟨m,hb,h|h⟩ <;> have hh := h.1 <;> omega
+  exact ⟨hs,⟨h23,hc23,hn24⟩,fun hu hi => hc23 hu hi.1⟩
+#print axioms first_axis_71116_p24_live0143
+end RectangularH3.Backwards107
+
+
+=== LowerOddPhysical0143 SHA 64d82299d0e403c02e5b6b4aab756211dc4c79b885ae5ef550118b0e34d85b2a ===
+import LowerOddRank0143
+import LowerOddAllocation0143
+import OuterShiftBudget2033
+import Plateau
+
+namespace RectangularH3.EarlyTransport46.LowerOdd0143
+open scoped BigOperators Nat
+
+theorem M_total (h m : ℕ) : (∑ i : G h,M h m i)=(2*h+1)*m+(h+1) := by
+  simp only [M,Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,
+    Fintype.card_fin,nsmul_eq_mul,U_total,A]
+  rfl
+
+theorem prev_pair_bounds {h : ℕ} (hh : 3≤h) (g : G h) :
+    1≤U g+U ((finRotate (A h)).symm g) ∧ U g+U ((finRotate (A h)).symm g)≤2 := by
+  have hpair := width_pair hh ((finRotate (A h)).symm g)
+  rw [Equiv.apply_symm_apply] at hpair
+  have hl := (D ((finRotate (A h)).symm g)).isLt
+  omega
+
+theorem M_near_bounds {h m : ℕ} (g : G h) : m≤M h m g ∧ M h m g≤m+1 := by
+  dsimp [M]
+  have := U_le g
+  omega
+
+theorem hmin {h m : ℕ} (hh : 3≤h) (hm : h*(h-1)≤m+1) : 5≤m := by
+  have h6 : 3*2≤h*(h-1) := Nat.mul_le_mul hh (by omega)
+  omega
+
+theorem slots {h m : ℕ} (hh : 3≤h) (hm : h*(h-1)≤m+1) (g : G h) :
+    let t := 2*m+2*h-(M h m g+M h m ((finRotate (A h)).symm g))
+    (∑ j : Fin 2, (j.val+1)*((Q m hh j g+t-1)/t))≤(2*m+1)-M h m g := by
+  let t := 2*m+2*h-(M h m g+M h m ((finRotate (A h)).symm g))
+  have hM : 5≤m := hmin hh hm
+  have hsum := prev_pair_bounds hh g
+  have ht : 2*h-2≤t := by dsimp [t,M]; omega
+  have h4 : 4≤t := by omega
+  have hpos : 0<t := by omega
+  have hcap : m≤(2*m+1)-M h m g := by have := (M_near_bounds (m:=m) g).2;omega
+  have q0 : Q m hh 0 g≤m+1 := by
+    rw [q_zero hh]
+    split_ifs
+    · omega
+    · exact (M_near_bounds _).2
+  have q1 : Q m hh 1 g≤m+1 := by rw [q_one hh];exact (chunk_bounds hh hm g).1
+  change (∑ j : Fin 2, (j.val+1)*((Q m hh j g+t-1)/t))≤(2*m+1)-M h m g
+  rw [Fin.sum_univ_two]
+  simp only [Fin.val_zero,Fin.val_one,zero_add,one_mul]
+  apply Nat.le_trans _ hcap
+  have h0 := directFour_ceil_width102 (f:=4) (by decide) h4 q0
+  have h1 := directFour_ceil_width102 (f:=4) (by decide) h4 q1
+  by_cases hg : g=Ione h hh
+  · have hzero : Q m hh 0 g=0 := by
+      rw [q_zero hh, hg, ←rho_end hh, Equiv.symm_apply_apply,if_pos rfl]
+    rw [hzero,zero_add,Nat.div_eq_of_lt (show t-1<t by omega),zero_add]
+    omega
+  · by_cases hp : g.val%2=0
+    · have hzero : Q m hh 1 g=0 := by rw [q_one hh]; exact (chunk_bounds hh hm g).2.2 hp
+      rw [hzero,zero_add,Nat.div_eq_of_lt (show t-1<t by omega),Nat.mul_zero,add_zero]
+      omega
+    · have hval : Q m hh 1 g=h-1 := by rw [q_one hh]; simp [chunk,hg,show g.val%2=1 by omega]
+      have hd : (Q m hh 1 g+t-1)/t<2 :=
+        (Nat.div_lt_iff_lt_mul hpos).2 (by rw [hval];omega)
+      omega
+
+theorem weighted {h m : ℕ} (hh : 3≤h) (hm : h*(h-1)≤m+1) (g : G h) :
+    (((((2*m+1)-M h m g)*(2*m+2*h-(M h m g+M h m ((finRotate (A h)).symm g)))) : ℕ) : ℤ) -
+      ((((∑ i : G h,M h m i)-M h m g-M h m ((finRotate (A h)).symm g)) : ℕ) : ℤ) ≤
+        ∑ j : Fin 2, (j.val*Q m hh j g : ℕ) := by
+  rw [M_total,Fin.sum_univ_two]
+  simp only [Fin.val_zero,Fin.val_one,one_mul,zero_mul,zero_add]
+  let u := U g
+  let v := U ((finRotate (A h)).symm g)
+  let r := (2*h+1)*m+(h+1)
+  have hu : u≤1 := U_le _
+  have hv : v≤1 := U_le _
+  have huv : 1≤u+v := (prev_pair_bounds hh g).1
+  have hm5 : 5≤m := hmin hh hm
+  have hmul : 7*m≤(2*h+1)*m := Nat.mul_le_mul_right _ (by omega)
+  change ((((2*m+1)-(m+u))*(2*m+2*h-((m+u)+(m+v))) : ℕ) : ℤ) -
+    (((r-(m+u)-(m+v)) : ℕ) : ℤ) ≤ (Q m hh 1 g:ℤ)
+  simp only [Nat.cast_mul,Nat.cast_sub (show m+u≤2*m+1 by omega),
+    Nat.cast_sub (show (m+u)+(m+v)≤2*m+2*h by omega),
+    Nat.cast_sub (show m+v≤r-(m+u) by dsimp [r];omega),
+    Nat.cast_sub (show m+u≤r by dsimp [r];omega)]
+  dsimp only [r]
+  push_cast
+  by_cases hU : u=0
+  · have hV : v=1 := by omega
+    have hp : g.val%2=1 := by
+      unfold u U at hU
+      split_ifs at hU; omega
+    have hQ : (h-1:ℕ)≤Q m hh 1 g := by rw [q_one hh];exact (chunk_bounds hh hm g).2.1 hp
+    have hQZ : (h:ℤ)-1≤(Q m hh 1 g:ℤ) := by
+      rw [←Nat.cast_one,←Nat.cast_sub (show 1≤h by omega)]
+      exact_mod_cast hQ
+    simp only [hU,hV,Nat.cast_zero,Nat.cast_one]
+    nlinarith only [hQZ]
+  · have hu1 : u=1 := by omega
+    have hQ : (0:ℤ)≤(Q m hh 1 g:ℤ) := by positivity
+    have hhZ : (3:ℤ)≤h := by omega
+    have hmZ : (5:ℤ)≤m := by omega
+    rcases (show v=0 ∨ v=1 by omega) with hv0|hv1
+    · simp only [hu1,hv0,Nat.cast_zero,Nat.cast_one]
+      nlinarith only [hQ,hhZ,hmZ]
+    · simp only [hu1,hv1,Nat.cast_one]
+      nlinarith only [hQ,hhZ,hmZ]
+
+/-- Same-original-label odd-odd lower seam. The one width-one source is
+split over odd target owners; its remainder goes to the only receiver with
+no width-zero load. No abstract Hall budget substitutes for real packets. -/
+theorem grid_odd_even_boundary0143 {h m : ℕ} (hh : 3≤h) (hm : h*(h-1)≤m+1) :
+    GridSpan (2*h+1) (2*m+1) (2*m+2*h) ((2*h+1)*m+(h+1)) := by
+  let plan := purePlans98_of_grouped_next D (alloc m hh) (M h m) (Q m hh) Fin.val
+    (fun i g => i≠g ∧ finRotate (A h) i≠g)
+    (alloc_row hh hm) (fun _ _ => rfl) (alloc_chunks hh hm (by have := hmin hh hm;omega))
+    (alloc_legal hh hm)
+  apply grid_of_canonical_pure_physical_plan101 (by omega : 3≤2*h+1) (M h m)
+    (roster_of_count102 (M h m) (M_total h m)) D (Q m hh) Fin.val plan
+  · intro g
+    have := (M_near_bounds (m:=m) g).2
+    omega
+  · intro g
+    have hg := prev_pair_bounds hh g
+    change m+U g + (m+U ((finRotate (A h)).symm g)) < 2*m+2*h
+    omega
+  · intro g
+    have hg := prev_pair_bounds hh g
+    change 2*m+1 ≤ m+U g + (m+U ((finRotate (A h)).symm g))
+    omega
+  · intro i
+    have hp := width_pair hh i
+    have hU := U_le (finRotate (A h) i)
+    change 2*m+1-(m+U (finRotate (A h) i))+(D i).val = m+U i
+    omega
+  · intro g j
+    have hg := prev_pair_bounds hh g
+    have hj := j.isLt
+    change 2*j.val+1 ≤ 2*m+2*h-(m+U g + (m+U ((finRotate (A h)).symm g)))
+    omega
+  · exact slots hh hm
+  · exact weighted hh hm
+
+#print axioms slots
+#print axioms weighted
+#print axioms grid_odd_even_boundary0143
+end RectangularH3.EarlyTransport46.LowerOdd0143
+
+
+=== SmallDeficitCanonical0225 SHA 9270b95f310308451fa455c1a1d29c150b53202a04fe6f5f7a7efd407275be61 ===
+import SmallDeficitPlateau0143
+import StrictRankRange0143
+import ThirdOfficialAfterRestored387Ends
+
+namespace RectangularH3.Backwards107
+
+theorem small_deficit_rank_budget0225 {a b c : Nat} (hs : Strict a b c)
+    (hE : deficit a b c≤3*b) :
+    (a-3)*b≤expected a b c ∧ expected a b c<a*b := by
+  have ha:=hs.first
+  have hab : a*b=(a-3)*b+3*b := by
+    rw [←Nat.add_mul]
+    congr 1
+    omega
+  have h := (strict_rank_range0143 hs).2
+  unfold deficit at hE
+  exact ⟨by omega,h⟩
+
+def smallRankLow0225 (a b r : Nat) : Nat :=
+  max (b+1) ((r-1)*L a b/(a*b-r+1)+1)
+
+def smallRankHigh0225 (a b r : Nat) : Nat :=
+  min (Upper a b-1) (r*L a b/(a*b-r))
+
+theorem small_deficit_rank_window0225 {Q : Scope} {a b c r : Nat}
+    (ha : 4≤a) (hb : a≤b) (hr : 0<r) (hE : r<a*b) :
+    (Strict a b c ∧ expected a b c=r ∧ deficit a b c≤3*b ∧ Q a b c) ↔
+      ((a-3)*b≤r ∧ smallRankLow0225 a b r≤c ∧ c≤smallRankHigh0225 a b r ∧ Q a b c) := by
+  constructor
+  · rintro ⟨hs,hc,hdef,hQ⟩
+    have hR := (small_deficit_rank_budget0225 hs hdef).1
+    obtain ⟨hl,hu⟩ := (small_deficit_plateau_interval0143 hs hr hE).mp hc
+    exact ⟨by omega,max_le (by have:=hs.ordered₂; omega) hl,
+      le_min (by have:=hs.upper; omega) hu,hQ⟩
+  · rintro ⟨hR,hl,hu,hQ⟩
+    have hbc : b+1≤c := (le_max_left _ _).trans hl
+    have hUc : c≤Upper a b-1 := hu.trans (min_le_left _ _)
+    have hs : Strict a b c := ⟨ha,hb,by omega,by omega⟩
+    have hc := (small_deficit_plateau_interval0143 hs hr hE).mpr
+      ⟨(le_max_right _ _).trans hl, hu.trans (min_le_right _ _)⟩
+    have hab : a*b=(a-3)*b+3*b := by
+      rw [←Nat.add_mul]
+      congr 1
+      omega
+    have hdef : deficit a b c≤3*b := by unfold deficit; omega
+    exact ⟨hs,hc,hdef,hQ⟩
+
+theorem small_deficit_empty_rank_window0225 {a b c r : Nat}
+    (hs : Strict a b c) (hc : expected a b c=r) (hdef : deficit a b c≤3*b)
+    (hempty : smallRankHigh0225 a b r < smallRankLow0225 a b r) : False := by
+  have hR := strict_rank_range0143 hs
+  rw [hc] at hR
+  obtain ⟨_,hl,hu,_⟩ := (small_deficit_rank_window0225 (Q:=full)
+    hs.first hs.ordered₁ hR.1 hR.2).mp ⟨hs,hc,hdef,trivial⟩
+  omega
+
+theorem span_at_of_grid0225 {a b c : Nat} (h : Goal a b c) : SpanAt a b c := by
+  obtain ⟨x,y,z,hspan⟩ := h
+  exact ⟨fun t i => ((x t i).val : ℂ), fun t j => ((y t j).val : ℂ),
+    fun t k => ((z t k).val : ℂ), hspan⟩
+
+/-- Exclusions supply actual geometry or a strict same-rank successor;
+    nothing is assumed about the successor's scope membership. -/
+def RankStepRecovery0225 (P : Scope) : Prop :=
+  ∀ a b c, Strict a b c → ¬P a b c →
+    Goal a b c ∨ (c+1<Upper a b ∧ expected a b (c+1)=expected a b c)
+
+theorem rank_step_recovery_full0225 : RankStepRecovery0225 full := by
+  intro a b c _ hp
+  exact (hp trivial).elim
+
+theorem rank_step_recovery_after_hit0225 {P hit : Scope}
+    (hP : RankStepRecovery0225 P) (hHit : Valid hit) :
+    RankStepRecovery0225 (afterHit P hit) := by
+  intro a b c hs hskip
+  by_cases hp : P a b c
+  · by_cases hh : hit a b c
+    · exact Or.inl (hHit hs hh)
+    · have hnc : ¬Cap P a b c := fun hc => hskip ⟨hp,hc,hh⟩
+      unfold Cap at hnc
+      push Not at hnc
+      exact Or.inr ⟨hnc.1,hnc.2.2⟩
+  · exact hP a b c hs hp
+
+theorem rank_top_cap_any0225 {a b c r : Nat} (hs : Strict a b c)
+    (hr : 0<r) (hE : r<a*b) (hc : expected a b c=r)
+    (htop : c=smallRankHigh0225 a b r) (P : Scope) : Cap P a b c := by
+  intro hc1 _ he
+  have hb := hs.ordered₂
+  have hs1 : Strict a b (c+1) := ⟨hs.first,hs.ordered₁,by omega,hc1⟩
+  have hu := ((small_deficit_plateau_interval0143 hs1 hr hE).mp (he.trans hc)).2
+  have hle : c+1≤smallRankHigh0225 a b r := le_min (by omega) hu
+  omega
+
+theorem grid_from_rank_top_under_cuts0225 {P : Scope} (hP : RankStepRecovery0225 P)
+    {a b c r : Nat} (hs : Strict a b c) (hr : 0<r) (hE : r<a*b)
+    (hc : expected a b c=r)
+    (hG : P a b (smallRankHigh0225 a b r) → Cap P a b (smallRankHigh0225 a b r) →
+      GridSpan a b (smallRankHigh0225 a b r) r) : Goal a b c := by
+  let top := smallRankHigh0225 a b r
+  have ht : c≤top :=
+    le_min (by have := hs.upper; omega)
+      (((small_deficit_plateau_interval0143 hs hr hE).mp hc).2)
+  obtain ⟨_,hsTop,hrTop⟩ := small_deficit_rank_plateau_endpoint0143 hs hr hE hc
+  change Strict a b top at hsTop
+  change expected a b top=r at hrTop
+  have hCap : Cap P a b top := rank_top_cap_any0225 hsTop hr hE hrTop rfl P
+  have hFullCap : Cap full a b top := rank_top_cap_any0225 hsTop hr hE hrTop rfl full
+  have run (n : Nat) : ∀ d, Strict a b d → expected a b d=r → d+n=top → Goal a b d := by
+    induction n with
+    | zero =>
+      intro d hsd hrd hd
+      have hdt : d=top := by omega
+      subst d
+      by_cases hp : P a b top
+      · change GridSpan a b top (expected a b top)
+        rw [hrd]
+        exact hG hp hCap
+      · rcases hP a b top hsd hp with hh | ⟨hu,he⟩
+        · exact hh
+        · exact (hFullCap hu trivial he).elim
+    | succ n ih =>
+      intro d hsd hrd hd
+      have hb := hsd.ordered₂
+      have hu := hsTop.upper
+      have hs1 : Strict a b (d+1) := ⟨hsd.first,hsd.ordered₁,by omega,by omega⟩
+      obtain ⟨hlo,_⟩ := (small_deficit_plateau_interval0143 hsd hr hE).mp hrd
+      obtain ⟨_,hhi⟩ := (small_deficit_plateau_interval0143 hsTop hr hE).mp hrTop
+      have hrd1 := (small_deficit_plateau_interval0143 hs1 hr hE).mpr
+        ⟨by omega,by omega⟩
+      have hspan := span_at_of_grid0225 (ih (d+1) hs1 hrd1 (by omega))
+      exact grid_on_smaller_critical_plateau (by omega) (hrd.trans hrd1.symm) hspan
+  exact run (top-c) c hs hc (by omega)
+
+#print axioms small_deficit_rank_budget0225
+#print axioms small_deficit_rank_window0225
+#print axioms small_deficit_empty_rank_window0225
+#print axioms span_at_of_grid0225
+#print axioms rank_step_recovery_full0225
+#print axioms rank_step_recovery_after_hit0225
+#print axioms rank_top_cap_any0225
+#print axioms grid_from_rank_top_under_cuts0225
+end RectangularH3.Backwards107
+
+
+=== SmallDeficitLegacyFoundation0225 SHA fdd3fb6e6ca2074d6932d16a8601db7e667b56bcee6c84a9f602667245f0cc56 ===
+import SmallDeficitCanonical0225
+import OfficialAfterAllBoundaryMatching0702
+
+namespace RectangularH3.Backwards107
+theorem rank_step_recovery_foundation0225 : RankStepRecovery0225 scopeAfterAllPencilSpare0702 := by
+  have h0 := rank_step_recovery_full0225
+  have h1 := rank_step_recovery_after_hit0225 h0 valid_finite_negative_387_next
+  have h2 := rank_step_recovery_after_hit0225 h1 thirdMatchingResidueValid_next
+  have h3 := rank_step_recovery_after_hit0225 h2 thirdPencilHit_valid_next
+  have h4 := rank_step_recovery_after_hit0225 h3 thirdSpareOwnerValid_next
+  have h5 := rank_step_recovery_after_hit0225 h4 sixOneActualHit_valid
+  have h6 := rank_step_recovery_after_hit0225 h5 thirdG9PureHit_valid
+  have h7 := rank_step_recovery_after_hit0225 h6 thirdArchiveBinaryHit_valid
+  have h8 := rank_step_recovery_after_hit0225 h7 thirdWideNonFourHit_valid
+  have h9 := rank_step_recovery_after_hit0225 h8 thirdDirectFourHit_valid
+  have h10 := rank_step_recovery_after_hit0225 h9 thirdAllFourHit_valid
+  have h11 := rank_step_recovery_after_hit0225 h10 thirdArchiveOutsideHit_valid_next
+  have h12 := rank_step_recovery_after_hit0225 h11 archiveWingConstructiveHit_valid_next
+  have h13 := rank_step_recovery_after_hit0225 h12 valid_third_wing_g9_pure_2305
+  have h14 := rank_step_recovery_after_hit0225 h13 valid_third_wing_a14_first_2329
+  have h15 := rank_step_recovery_after_hit0225 h14 valid_third_wing_a14_second_2348
+  have h16 := rank_step_recovery_after_hit0225 h15 valid_third_wing_a15_first_0004
+  have h17 := rank_step_recovery_after_hit0225 h16 valid_third_wing_a15_second_0004
+  have h18 := rank_step_recovery_after_hit0225 h17 valid_third_wing_a15_third_0024
+  have h19 := rank_step_recovery_after_hit0225 h18 valid_centered_seven_paired_0115
+  have h20 := rank_step_recovery_after_hit0225 h19 bandCheapHit_valid_0158
+  have h21 := rank_step_recovery_after_hit0225 h20 allPencilSpareHit_valid_0243
+  exact h21
+
+#print axioms rank_step_recovery_foundation0225
+end RectangularH3.Backwards107
+
+
+=== SmallDeficitLegacy11040225 SHA 6f167a07fff904a7f7463fa76738e7bd58b2eefa1db881d4a613b0e23d7bb723 ===
+import SmallDeficitLegacyFoundation0225
+import OfficialAfterA17FifthD9AndD71104
+
+namespace RectangularH3.Backwards107
+theorem rank_step_recovery_1104_0225 : RankStepRecovery0225 scopeAfterA17FifthD9AndD71104 := by
+  have h0 := rank_step_recovery_foundation0225
+  have h1 := rank_step_recovery_after_hit0225 h0 all_boundary_matching_valid_0702
+  have h2 := rank_step_recovery_after_hit0225 h1 valid_third_wing_a16_first_0718
+  have h3 := rank_step_recovery_after_hit0225 h2 valid_third_wing_a16_second_0734
+  have h4 := rank_step_recovery_after_hit0225 h3 valid_third_wing_a16_third_0749
+  have h5 := rank_step_recovery_after_hit0225 h4 valid_third_wing_a16_fourth_0808
+  have h6 := rank_step_recovery_after_hit0225 h5 valid_third_wing_a16_fifth_0828
+  have h7 := rank_step_recovery_after_hit0225 h6 valid_third_wing_a17_first_0910
+  have h8 := rank_step_recovery_after_hit0225 h7 valid_third_wing_a17_second_0925
+  have h9 := rank_step_recovery_after_hit0225 h8 case3a_low_integer_grid_0925
+  have h10 := rank_step_recovery_after_hit0225 h9 case3a_two_integer_grid_0941
+  have h11 := rank_step_recovery_after_hit0225 h10 valid_case3a_high_integer_0941
+  have h12 := rank_step_recovery_after_hit0225 h11 valid_third_wing_a17_third_0959
+  have h13 := rank_step_recovery_after_hit0225 h12 case3a_two_odd_residual_grid_1000
+  have h14 := rank_step_recovery_after_hit0225 h13 valid_third_wing_a17_fourth_1015
+  have h15 := rank_step_recovery_after_hit0225 h14 valid_case3a_d9_fixed_rank_1031
+  have h16 := rank_step_recovery_after_hit0225 h15 valid_third_wing_a17_fifth_d9_1031
+  have h17 := rank_step_recovery_after_hit0225 h16 valid_case3a_d7_fixed_rank_1031
+  exact h17
+
+#print axioms rank_step_recovery_1104_0225
+end RectangularH3.Backwards107
+
+
+=== SmallDeficitP25Lineage0225 SHA 4e15a9e114ab225401b9875be12a0fa04b2d07b8c22c90ac42ea65a7e6f0b6f4 ===
+import SmallDeficitLegacy11040225
+import EvenOwnerTwoAltCut0143
+
+namespace RectangularH3.Backwards107
+theorem rank_step_recovery_p25_0225 : RankStepRecovery0225 scopeAfterEvenOwnerTwoAlt0143 := by
+  have h0 := rank_step_recovery_1104_0225
+  have h1 := rank_step_recovery_after_hit0225 h0 valid_higher_wide_sqrt_1828
+  have h2 := rank_step_recovery_after_hit0225 h1 valid_case3a_high_split_minimum_0925
+  have h3 := rank_step_recovery_after_hit0225 h2 valid_higher_static_budget_2018
+  have h4 := rank_step_recovery_after_hit0225 h3 valid_wing_a17_next5_2018
+  have h5 := rank_step_recovery_after_hit0225 h4 valid_wing_a17_next6_2018
+  have h6 := rank_step_recovery_after_hit0225 h5 valid_wing_a17_last_2232
+  have h7 := rank_step_recovery_after_hit0225 h6 valid_balanced_quota_hit_2232
+  have h8 := rank_step_recovery_after_hit0225 h7 valid_d8_paper2232
+  have h9 := rank_step_recovery_after_hit0225 h8 valid_adaptive_balanced_quota_2258
+  have h10 := rank_step_recovery_after_hit0225 h9 valid_second_actual_2258
+  have h11 := rank_step_recovery_after_hit0225 h10 valid_remainder_actual_2258
+  have h12 := rank_step_recovery_after_hit0225 h11 valid_small_second_actual_2320
+  have h13 := rank_step_recovery_after_hit0225 h12 valid_odd_pencil_actual_2320
+  have h14 := rank_step_recovery_after_hit0225 h13 valid_mixed_pencil_actual_2342
+  have h15 := rank_step_recovery_after_hit0225 h14 valid_d2_literal_458_2342
+  have h16 := rank_step_recovery_after_hit0225 h15 valid_d2_first_pressure_0005
+  have h17 := rank_step_recovery_after_hit0225 h16 valid_d2_six_eleven_0005
+  have h18 := rank_step_recovery_after_hit0225 h17 valid_fixed_band_0027
+  have h19 := rank_step_recovery_after_hit0225 h18 valid_fixed_g29_0203
+  have h20 := rank_step_recovery_after_hit0225 h19 valid_fixed_d2_42566_0203
+  have h21 := rank_step_recovery_after_hit0225 h20 valid_fixed_d2_42772_0203
+  have h22 := rank_step_recovery_after_hit0225 h21 valid_third_g9_even_wide_p37_1300
+  have h23 := rank_step_recovery_after_hit0225 h22 valid_third_g9_odd_wide1444
+  have h24 := rank_step_recovery_after_hit0225 h23 valid_third_g9_mixed1702
+  have h25 := rank_step_recovery_after_hit0225 h24 valid_centered157_1818
+  have h26 := rank_step_recovery_after_hit0225 h25 centered_pure_quota_pair_valid_1858
+  have h27 := rank_step_recovery_after_hit0225 h26 valid_even_pure_quota_1858
+  have h28 := rank_step_recovery_after_hit0225 h27 valid_pure_numeric_roster1858
+  have h29 := rank_step_recovery_after_hit0225 h28 valid_first_axis_447_1858
+  have h30 := rank_step_recovery_after_hit0225 h29 valid_first_axis_469_2033
+  have h31 := rank_step_recovery_after_hit0225 h30 valid_first_axis7_short_shift2033
+  have h32 := rank_step_recovery_after_hit0225 h31 valid_even_short_shift2033
+  have h33 := rank_step_recovery_after_hit0225 h32 valid_even_t2_shift2113
+  have h34 := rank_step_recovery_after_hit0225 h33 valid_first_axis_556_2113
+  have h35 := rank_step_recovery_after_hit0225 h34 valid_odd7_short_shift2113
+  have h36 := rank_step_recovery_after_hit0225 h35 valid_first_axis9_below_split2113
+  have h37 := rank_step_recovery_after_hit0225 h36 valid_first_axis10_below_split2113
+  have h38 := rank_step_recovery_after_hit0225 h37 valid_below_q_symbolic2159
+  have h39 := rank_step_recovery_after_hit0225 h38 valid_odd6_short_shift2159
+  have h40 := rank_step_recovery_after_hit0225 h39 valid_odd_short_tail2159
+  have h41 := rank_step_recovery_after_hit0225 h40 valid_odd_four_short_shift2159
+  have h42 := rank_step_recovery_after_hit0225 h41 valid_four_short_shift2253
+  have h43 := rank_step_recovery_after_hit0225 h42 valid_below_two_symbolic2253
+  have h44 := rank_step_recovery_after_hit0225 h43 valid_odd5_short_shift2253
+  have h45 := rank_step_recovery_after_hit0225 h44 valid_below_three15_2333
+  have h46 := rank_step_recovery_after_hit0225 h45 valid_odd_t2_residual_6713_2253
+  have h47 := rank_step_recovery_after_hit0225 h46 valid_odd_seven_t4_2333
+  have h48 := rank_step_recovery_after_hit0225 h47 valid_first_axis_557_0058
+  have h49 := rank_step_recovery_after_hit0225 h48 valid_even_small_short0058
+  have h50 := rank_step_recovery_after_hit0225 h49 valid_even_owner_two_alt0143
+  exact h50
+
+#print axioms rank_step_recovery_p25_0225
+end RectangularH3.Backwards107
+
+
+=== LowerOddValid0225 SHA 858403e030184e636e7f467daaa75f3a598b99c71f124c241f07f3d953f108ef ===
+import LowerOddPhysical0143
+import ThirdOfficialAfterRestored387Ends
+namespace RectangularH3.Backwards107
+
+/-- Only the intersection of the new construction and the uncovered side of
+the old OddPencil gate is used as a cut. -/
+def lowerOddBoundaryHit0225 : Scope := fun a b c =>
+  ∃ h m : ℕ, 3≤h ∧ m+1=h*(h-1) ∧ a=2*h+1 ∧ b=2*m+1 ∧ c=2*m+2*h
+
+theorem valid_lower_odd_boundary0225 : Valid lowerOddBoundaryHit0225 := by
+  rintro a b c _ ⟨h,m,hh,hm,rfl,rfl,rfl⟩
+  change GridSpan (2*h+1) (2*m+1) (2*m+2*h) (expected (2*h+1) (2*m+1) (2*m+2*h))
+  rw [EarlyTransport46.LowerOdd0143.expected_odd_even_boundary0143 hh]
+  exact EarlyTransport46.LowerOdd0143.grid_odd_even_boundary0143 hh hm.ge
+
+#print axioms valid_lower_odd_boundary0225
+end RectangularH3.Backwards107
+
+
+=== FirstAxis71116P25Live0225 SHA f276b31dda500335f252a562107ce5d9a6c2bcb7993ef1b921f602e555de6971 ===
+import FirstAxis71116P240143
+import EvenOwnerTwoAltCut0143
+namespace RectangularH3.Backwards107
+theorem first_axis_71116_p25_live0225 :
+    Strict 7 11 16 ∧ scopeAfterEvenOwnerTwoAlt0143 7 11 16 ∧
+      Cap scopeAfterEvenOwnerTwoAlt0143 7 11 16 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_71116_p24_live0143
+  have hn : ¬evenOwnerTwoAltHit0143 7 11 16 := by
+    rintro ⟨h,m,hh,hm,ha,hb,hc,hr⟩
+    omega
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hi => hc hu hi.1⟩
+#print axioms first_axis_71116_p25_live0225
+end RectangularH3.Backwards107
+
+
+=== SmallDeficitP25TopR20225 SHA 73c3e808cd5e3977c3dc5fed5e0df3346f5f9cbc17affb72938923f2c4e6ba36 ===
+import SmallDeficitP25Lineage0225
+import OfficialP25EarlyReduced0143
+
+namespace RectangularH3.Backwards107
+
+def SmallDeficitRankTopInputs0225 (P : Scope) : Prop :=
+  ∀ a b r : Nat, 4≤a → a≤b → 0<r → r<a*b → (a-3)*b≤r →
+    smallRankLow0225 a b r≤smallRankHigh0225 a b r →
+    P a b (smallRankHigh0225 a b r) → Cap P a b (smallRankHigh0225 a b r) →
+    GridSpan a b (smallRankHigh0225 a b r) r
+
+/-- Same geometrical obligation, indexed once by rank rather than all live
+    points of its interval. Excluded arithmetic tops are recovered from the
+    actual accepted cut history, never from H3Exact or Ends. -/
+theorem small_deficit_p25_iff_rank_top0225 :
+    (∀ {a b c : Nat}, Strict a b c → p25EarlyGuard0143 a b c →
+      deficit a b c≤3*b → Goal a b c) ↔
+    SmallDeficitRankTopInputs0225 scopeAfterEvenOwnerTwoAlt0143 := by
+  constructor
+  · intro h a b r ha hb hr hE hBudget hne hp hCap
+    have hwindow := (small_deficit_rank_window0225
+      (Q:=p25EarlyGuard0143) (c:=smallRankHigh0225 a b r) ha hb hr hE).mpr
+        ⟨hBudget,hne,le_rfl,hp,hCap⟩
+    obtain ⟨hs,hEq,hdef,hq⟩ := hwindow
+    have hg : GridSpan a b (smallRankHigh0225 a b r)
+        (expected a b (smallRankHigh0225 a b r)) := h hs hq hdef
+    simpa only [hEq] using hg
+  · intro h a b c hs hq hdef
+    let r := expected a b c
+    have hRange : 0<r ∧ r<a*b := strict_rank_range0143 hs
+    obtain ⟨hBudget,hl,hu,_⟩ :=
+      (small_deficit_rank_window0225 (Q:=p25EarlyGuard0143) hs.first hs.ordered₁ hRange.1 hRange.2).mp
+        ⟨hs,(rfl : expected a b c=r),hdef,hq⟩
+    apply grid_from_rank_top_under_cuts0225 rank_step_recovery_p25_0225 hs hRange.1 hRange.2 (rfl : expected a b c=r)
+    exact h a b r hs.first hs.ordered₁ hRange.1 hRange.2 hBudget (hl.trans hu)
+
+#print axioms small_deficit_p25_iff_rank_top0225
+end RectangularH3.Backwards107
+
+
+=== T4EvenArithmetic0143 SHA 006201a7ee50f6c1e9ac4d7a58e17e2598fd5001ed1a6e0f66dbaa3191331054 ===
+import EarlyBoundsArithmetic0143
+import T4EvenQuota0143
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+
+/-- At t=4 the exact maximum-rank threshold is quadratic.  For odd-odd
+the residue is 2; in either even parity it is 4. -/
+theorem early_four_exact0143 {a b : ℕ} (ha : 4≤a) (hab : a≤b) :
+    expected a b (a+b+2)=(a*(2*b+4)+3)/4 ↔
+      (if b%2=0 ∨ a%2=0 then a*a-a else 2*(a*a)-a)<b := by
+  have h := early_rounding_exact0058 (a:=a) (b:=b) (t:=4) ha hab (by decide)
+  rw [earlyDelta_eq0143,show a+b-2+4=a+b+2 by omega,
+    show a+b+(a+b+2)-2=2*(a+b) by omega,
+    show a*4*(2*a-4+4)=8*(a*a) by rw [show 2*a-4+4=2*a by omega]; ring] at h
+  rw [h]
+  have hb : b%2=0 ∨ b%2=1 := by omega
+  rcases hb with h0|h1
+  · rw [if_pos (Or.inl h0)]
+    simp only [earlyDelta0143,h0,mul_zero,zero_add]
+    have hD : (a*4+3)%4+1=4 := by omega
+    rw [hD]
+    omega
+  · have ha : a%2=0 ∨ a%2=1 := by omega
+    rcases ha with hA|hA
+    · rw [if_pos (Or.inr hA)]
+      simp only [earlyDelta0143,h1]
+      have hD : (a*(2*1+4)+3)%4+1=4 := by omega
+      rw [hD]
+      omega
+    · rw [if_neg (by omega)]
+      simp only [earlyDelta0143,h1]
+      have hD : (a*(2*1+4)+3)%4+1=2 := by omega
+      rw [hD]
+      omega
+
+theorem early_four_even_hits0143 {a b : ℕ} (ha : 8≤a) (hab : a≤b)
+    (he : b%2=0 ∨ a%2=0) (hb : a*a-a<b) :
+    let c := a+b+2
+    (∃ m : ℕ, expected a b c=a*m) ∨
+      (∃ h m : ℕ, a=2*h ∧ EvenPureQuota1858 h b c (expected a b c)
+        (m+1) (m+2) (m+1) (m+2)) := by
+  let m:=b/2
+  have hb2:b=2*m+b%2 := by dsimp [m];omega
+  have hr := (early_four_exact0143 (by omega) hab).mpr (by rwa [if_pos he])
+  have hr' : expected a b (a+b+2)=a*m+(a*(2*(b%2)+4)+3)/4 := by
+    rw [hr]
+    rw [show a*(2*b+4)+3=(a*(2*(b%2)+4)+3)+(a*m)*4 by
+      conv_lhs => rw [hb2]
+      ring, Nat.add_mul_div_right _ _ (by decide : 0<4)]
+    omega
+  by_cases hp : b%2=0
+  · have hdiv : expected a b (a+b+2)=a*(m+1) := by
+      rw [hr',hp]
+      norm_num
+      rw [show a*4+3=3+a*4 by omega,Nat.add_mul_div_right _ _ (by decide : 0<4)]
+      ring
+    exact Or.inl ⟨m+1,hdiv⟩
+  · have hp1 : b%2=1 := by omega
+    let h:=a/2
+    have hae : a=2*h := by have := he.resolve_left hp; dsimp [h]; omega
+    have hh : 4≤h := by omega
+    have hmin : 56≤a*a-a := by
+      have hm := Nat.mul_le_mul ha (show 7≤a-1 by omega)
+      rwa [Nat.mul_sub_left_distrib,Nat.mul_one] at hm
+    have hm : 14≤m := by omega
+    have hR : expected a b (a+b+2)=2*h*m+3*h := by
+      rw [hr',hp1,hae]
+      norm_num
+      rw [show (2*h)*6+3=3+(3*h)*4 by ring,Nat.add_mul_div_right _ _ (by decide : 0<4)]
+      omega
+    right
+    refine ⟨h,m,hae,?_⟩
+    rw [hR,show a+b+2=2*m+2*h+3 by omega,show b=2*m+1 by omega]
+    exact early_even_owner_t4_quota0143 hh hm
+
+#print axioms early_four_exact0143
+#print axioms early_four_even_hits0143
+end RectangularH3.Backwards107
+
+
+=== OuterOddT4Quota0143 SHA 7a6c7d4e9a91f14f85ed0ebce22f514a5e39cfe40d510f33cf9d09f285a75e2c ===
+import OuterOddT4Shape2333
+import ThirdShiftCapacity102
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+namespace RectangularH3.EarlyTransport46.OuterOddT4
+open scoped BigOperators
+
+def recv (h x y z : ℕ) (g:Fin (A h)) : Nat := if g.val=0 then x else if g.val≤h then y else z
+theorem sum_recv (h x y z : ℕ) : (∑ g:Fin (A h),recv h x y z g)=x+h*y+h*z := by
+  let f : Fin (h+h+1) → Nat := recv h x y z
+  change (∑ g, f g)=x+h*y+h*z
+  rw [Fin.sum_univ_succ,Fin.sum_univ_add]
+  have h0 : f 0=x := by simp[f,recv]
+  have h1 (i:Fin h) : f (Fin.castAdd h i).succ=y := by
+    change (if i.val+1=0 then x else if i.val+1≤h then y else z)=y
+    have hn : i.val+1 ≠ 0 := Nat.succ_ne_zero _
+    have hy : i.val+1 ≤ h := Nat.succ_le_of_lt i.isLt
+    rw [if_neg hn, if_pos hy]
+  have h2 (i:Fin h) : f (i.addNat h).succ=z := by
+    change (if i.val+h+1=0 then x else if i.val+h+1≤h then y else z)=z
+    have hn : i.val+h+1 ≠ 0 := Nat.succ_ne_zero _
+    have hz : ¬ i.val+h+1 ≤ h := by omega
+    rw [if_neg hn, if_neg hz]
+  simp [h0,h1,h2,Nat.add_assoc]
+
+def Q (h m : ℕ) (j:Fin 2) (g:Fin (A h)) :=
+  if j.val=0 then recv h h 6 (m-6) g else recv h (m+2-8*h) (m-4) 14 g
+
+theorem qsum {h m : ℕ} (hm:4999≤m) (hh:h≤23) (j:Fin 2) :
+    (∑ g,Q h m j g)=if j.val=0 then h*(m+1) else (h+1)*(m+2) := by
+  fin_cases j
+  · simp only [Q,if_true]
+    rw [sum_recv]
+    apply Int.ofNat_inj.mp
+    push_cast [Nat.cast_sub (show 6≤m by omega)]
+    ring
+  · simp only [Q,one_ne_zero,if_false]
+    rw [sum_recv]
+    apply Int.ofNat_inj.mp
+    push_cast [Nat.cast_sub (show 4≤m by omega), Nat.cast_sub (show 8*h≤m+2 by omega)]
+    ring
+
+#print axioms sum_recv
+#print axioms qsum
+end RectangularH3.EarlyTransport46.OuterOddT4
+
+
+=== OuterOddT4Budget0143 SHA 82b220da913bbcd43a704331415e7054e963578e53a27a65f1f75469242413c6 ===
+import OuterOddT4Quota0143
+
+namespace RectangularH3.EarlyTransport46.OuterOddT4
+
+/-- Nat form of the exact third-arm cost with all subtractions guarded. -/
+theorem odd_t4_x_nat0143 {h m u v q0 q1 : Nat}
+    (ha : 12≤h) (hb : h≤23) (hm : 4999≤m)
+    (hu : u≤3) (hv : v≤3)
+    (hc : (u+v=2 ∧ q0=6 ∧ q1=m-4) ∨
+          (u+v=4 ∧ 1≤u ∧ ((q0=h ∧ q1=m+2-8*h) ∨ (q0=m-6 ∧ q1=14)))) :
+    (2*m+1-(m+u))*(2*m+(h+h+1)+3-((m+u)+(m+v))) ≤
+      q0+3*q1+((h+h+1)*m+3*h+2-(m+u)-(m+v)) := by
+  have hbig : 25*m≤(h+h+1)*m := Nat.mul_le_mul_right m (by omega)
+  have hmul : (h+h+1)*m = 2*h*m+m := by ring
+  have hrem : (h+h+1)*m+3*h+2 ≥ (m+u)+(m+v) := by omega
+  rcases hc with ⟨hp,rfl,rfl⟩ | ⟨hp,hu',hq⟩
+  · have ht : 2*m+(h+h+1)+3-((m+u)+(m+v))=2*h+2 := by omega
+    rw [ht]
+    have hk := Nat.mul_le_mul_right (2*h+2) (show 2*m+1-(m+u)≤m+1 by omega)
+    apply hk.trans
+    have hf : (m+1)*(2*h+2)=2*h*m+2*m+2*h+2 := by ring
+    rw [hf]
+    omega
+  · have ht : 2*m+(h+h+1)+3-((m+u)+(m+v))=2*h := by omega
+    rw [ht]
+    have hk := Nat.mul_le_mul_right (2*h) (show 2*m+1-(m+u)≤m by omega)
+    apply hk.trans
+    have hf : m*(2*h)=2*h*m := by ring
+    rw [hf]
+    rcases hq with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> omega
+
+#print axioms odd_t4_x_nat0143
+end RectangularH3.EarlyTransport46.OuterOddT4
+
+
+=== LowerOddBoundaryCutP250225 SHA fbd19902a7770973d83851f712ea1880ca02b5d906bb5452a4ee964bf43aae1c ===
+import EvenOwnerTwoAltCut0143
+import LowerOddValid0225
+namespace RectangularH3.Backwards107
+def scopeAfterLowerOddBoundary0225 : Scope :=
+  afterHit scopeAfterEvenOwnerTwoAlt0143 lowerOddBoundaryHit0225
+
+theorem official_after_lower_odd_boundary0225 :
+    H3Exact ↔ Ends scopeAfterLowerOddBoundary0225 :=
+  official_after_even_owner_two_alt0143.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_lower_odd_boundary0225)).trans all_iff_ends)
+
+#print axioms official_after_lower_odd_boundary0225
+end RectangularH3.Backwards107
+
+
+=== T4EvenScope0143 SHA db3ca50251897e2a3db8f867f4f04d7f1c5282c3f897bbfd519fe05e9f276e33 ===
+import EvenSmallShortCut0058
+import T4EvenArithmetic0143
+import OuterSpareArithmetic2333
+
+namespace RectangularH3.Backwards107
+/-- On either even parity of the fourth early diagonal old cuts already
+exclude the whole region above the exact quadratic b threshold. -/
+theorem early_four_even_p24_bound0143 {a b : ℕ} (hs : Strict a b (a+b+2))
+    (ha : 8≤a) (he : b%2=0 ∨ a%2=0) (hp : scopeAfterEvenSmallShort0058 a b (a+b+2)) :
+    b≤a*a-a := by
+  by_contra! hn
+  obtain h|h := early_four_even_hits0143 ha hs.ordered₁ he hn
+  · obtain ⟨m,hm⟩ := h
+    have h37 : scopeAfterG29D2425660203 a b (a+b+2) := hp.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1
+    have h1104 : scopeAfterA17FifthD9AndD71104 a b (a+b+2) := h37.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1
+    have hhit : allPencilSpareHit0243 a b (a+b+2) :=
+      Or.inr (Or.inl (spare_of_expected_owner_multiple2333 hs hm))
+    exact h1104.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.2.2 hhit
+  · obtain ⟨h,m,hA,hq⟩ := h
+    have hP2 : scopeAfterEvenPureQuota1858 a b (a+b+2) := hp.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1
+    exact hP2.2.2 ⟨h,m+1,m+2,m+1,m+2,by omega,hq⟩
+
+#print axioms early_four_even_p24_bound0143
+end RectangularH3.Backwards107
+
+
+=== OfficialP26EarlyReduced0225 SHA 357e6c4e0fabc8b4d0848bb7f2d7f8654b121d37daca6a7ddad3f2ffe59cfeea ===
+import LowerOddBoundaryCutP250225
+import ReducedLeafInputs0013
+
+namespace RectangularH3.Backwards107
+
+def p26EarlyGuard0225 (a b c : Nat) : Prop :=
+  scopeAfterLowerOddBoundary0225 a b c ∧
+  Cap scopeAfterLowerOddBoundary0225 a b c
+
+/-- Exact remaining obligations on the real P26 lower-odd root, with overlapping early
+and smallDeficit handled first. This is an equivalence, not a proof of the
+geometric inputs. -/
+theorem official_p26_early_reduced0225 : H3Exact ↔ ReducedLeafInputs0013 p26EarlyGuard0225 := by
+  constructor
+  · intro h
+    have hE := official_after_lower_odd_boundary0225.mp h
+    constructor <;> intro a b c hs hq <;> intros <;>
+      exact hE a b c hs hq.1 hq.2
+  · intro p
+    apply official_after_lower_odd_boundary0225.mpr
+    intro a b c hs hp hc
+    exact grid_of_reduced_leaf_inputs0013 p hs ⟨hp,hc⟩
+#print axioms official_p26_early_reduced0225
+end RectangularH3.Backwards107
+
+
+=== Band91LiveP260225 SHA d408b2c567a91365c4f37269067a6c991f38b4d6d863d774c960ce891a011f58 ===
+import LowerOddBoundaryCutP250225
+import Band91LiveP25Early0143
+namespace RectangularH3.Backwards107
+theorem band91_live_p26_0225 :
+    Strict 13 13 91 ∧ scopeAfterLowerOddBoundary0225 13 13 91 ∧
+      Cap scopeAfterLowerOddBoundary0225 13 13 91 := by
+  obtain ⟨hs,hp,hc⟩ := band91_live_p25_early0143
+  have hn : ¬lowerOddBoundaryHit0225 13 13 91 := by
+    rintro ⟨h,m,hh,hm,ha,hb,hc'⟩
+    omega
+  exact ⟨hs,⟨hp,hc,hn⟩,fun hu hnext => hc hu hnext.1⟩
+#print axioms band91_live_p26_0225
+end RectangularH3.Backwards107
+
+
+=== OuterOddT4ActualRoster0143 SHA c8cb926e9a147ac3facdf9732365558373b507938065b445b58a5b8241e0d38c ===
+import OuterOddT4Budget0143
+namespace RectangularH3.EarlyTransport46.OuterOddT4
+open scoped BigOperators
+
+theorem outer_odd_t4_roster0143 {h m : ℕ} (hle:12≤h)(hhi:h≤23)(hm:4999≤m) :
+    Nonempty (PureNumericRoster1858 (A h) (2*m+1) (2*m+A h+3) (A h*m+3*h+2)) := by
+  classical
+  obtain ⟨hY,hW,hPrev,hSum,hClass⟩ := outer_odd_t4_shape2333 hle hhi
+  let M (i : Fin (A h)) := m+Y h i
+  have hAr : A h=h+h+1 := rfl
+  have hR : (∑ i,M i)=A h*m+3*h+2 := by
+    simp only [M,Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,hSum]
+    rfl
+  have hw (j:Fin 2): w j≤3 := by have := j.isLt; dsimp [w]; omega
+  have wn (j:Fin 2): 12≤n h j ∧ n h j≤24 := by unfold n; split_ifs <;> omega
+  have hQ (j:Fin 2)(g:Fin (A h)) : Q h m j g≤m := by
+    unfold Q recv
+    split_ifs <;> omega
+  have hQmin (j:Fin 2)(g:Fin (A h)) : 2*(2*(w j+1)-1)≤Q h m j g := by
+    fin_cases j <;> norm_num [Q,w,recv] <;> split_ifs <;> omega
+  have hQtot (j:Fin 2): 12*m≤∑ g,Q h m j g := by
+    rw [qsum hm hhi]
+    split_ifs
+    · exact (Nat.mul_le_mul_right m hle).trans (Nat.mul_le_mul_left h (by omega))
+    · exact (Nat.mul_le_mul_right m (by omega : 12≤h+1)).trans (Nat.mul_le_mul_left (h+1) (by omega))
+  have hBal (j:Fin 2) :
+      (∑ i : Fin (n h j), M ((classEquiv h hle hhi j i).val))=∑ g,Q h m j g := by
+    calc
+      _ = ∑ i : {g : Fin (A h) // D h g = j}, M i.val :=
+        Fintype.sum_equiv (classEquiv h hle hhi j) _ _ (fun _=>rfl)
+      _ = _ := by
+        simp only [M,Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,(hClass j).1,(hClass j).2,qsum hm hhi]
+        fin_cases j <;> norm_num [n] <;> ring
+  have hp0 (g:Fin (A h)) : Y h g + Y h ((finRotate (A h)).symm g) = 2 ∨
+      (Y h g + Y h ((finRotate (A h)).symm g) = 4 ∧ 1≤Y h g) := by
+    have hhg := hPrev g
+    dsimp only at hhg
+    split_ifs at hhg
+    · exact Or.inl hhg
+    · exact Or.inr hhg
+  have hT (g:Fin (A h)) : A h-1≤2*m+A h+3-(M g+M ((finRotate (A h)).symm g)) := by
+    rcases hp0 g with hx|⟨hx,_⟩ <;> dsimp only [M] <;> omega
+  have hPair (g:Fin (A h)) : 2*m+1≤M g+M ((finRotate (A h)).symm g) := by
+    rcases hp0 g with hx|⟨hx,_⟩ <;> dsimp only [M] <;> omega
+  refine ⟨⟨by omega,2,M,hR,D h,Q h m,n h,w,fun _=>m+3,fun _=>m,
+    classEquiv h hle hhi,?_,?_,?_,hQ,hBal,?_,hQmin,?_,?_,?_,?_,hPair,?_,?_,?_,?_⟩⟩
+  · intro j;have := (wn j).1;omega
+  · intro j;have := (wn j).2;omega
+  · intro j i;have := hY (classEquiv h hle hhi j i).val;dsimp only [M];omega
+  · intro j i
+    have hn := wn j
+    have hpos : 0<n h j := by omega
+    have hd : (A h+n h j-1)/n h j < 6 := (Nat.div_lt_iff_lt_mul hpos).mpr (by omega)
+    have hw' := hw j
+    have hk := Nat.mul_le_mul (show (A h+n h j-1)/n h j+1≤6 by omega) (show 2*(w j+1)-1≤7 by omega)
+    dsimp only [M]
+    omega
+  · intro j
+    have hn := wn j
+    have hs := Nat.mul_le_mul (show A h+n h j-1≤70 by omega) (show 2*(w j+1)-1≤7 by have := hw j;omega)
+    have ht := hQtot j
+    omega
+  · intro j
+    have hn := wn j
+    have hs := Nat.mul_le_mul (show A h+n h j-1≤70 by omega) (show 2*(w j+1)-1≤7 by have := hw j;omega)
+    have ht := hQtot j
+    omega
+  · intro g;have := hY g;dsimp only [M];omega
+  · intro g
+    have ht:=hT g
+    omega
+  · intro i
+    have he := hW i
+    dsimp only [M]
+    omega
+  · intro g j
+    have ht:=hT g
+    have hw' := hw j
+    omega
+  · intro g
+    let T := 2*m+A h+3-(M g+M ((finRotate (A h)).symm g))
+    have ht : 24≤T := by have := hT g;omega
+    have h0:=directFour_ceil_width102 (by decide : 0<24) ht (show Q h m 0 g≤m+1 from (hQ 0 g).trans (by omega))
+    have h1:=directFour_ceil_width102 (by decide : 0<24) ht (show Q h m 1 g≤m+1 from (hQ 1 g).trans (by omega))
+    have hg := hY g
+    change (∑ j,(w j+1)*((Q h m j g+T-1)/T))≤2*m+1-M g
+    rw [Fin.sum_univ_two]
+    norm_num [w]
+    dsimp only [M]
+    omega
+  · intro g
+    let u := Y h g
+    let v := Y h ((finRotate (A h)).symm g)
+    have hu : u≤3 := hY g
+    have hv : v≤3 := hY _
+    have hcase : (u+v=2 ∧ Q h m 0 g=6 ∧ Q h m 1 g=m-4) ∨
+      (u+v=4 ∧ 1≤u ∧ ((Q h m 0 g=h ∧ Q h m 1 g=m+2-8*h) ∨
+        (Q h m 0 g=m-6 ∧ Q h m 1 g=14))) := by
+      have hp := hPrev g
+      dsimp only at hp
+      by_cases hg : 1≤g.val ∧ g.val≤h
+      · rw [if_pos hg] at hp
+        have hn : g.val≠0 := by omega
+        exact Or.inl ⟨hp,by simp [Q,recv,hn,hg.2],by simp [Q,recv,hn,hg.2]⟩
+      · rw [if_neg hg] at hp
+        refine Or.inr ⟨hp.1,hp.2,?_⟩
+        by_cases hg0 : g.val=0
+        · exact Or.inl ⟨by simp [Q,recv,hg0],by simp [Q,recv,hg0]⟩
+        · have hn : ¬g.val≤h := by omega
+          exact Or.inr ⟨by simp [Q,recv,hg0,hn],by simp [Q,recv,hg0,hn]⟩
+    have hx := odd_t4_x_nat0143 hle hhi hm hu hv hcase
+    rw [hR,Fin.sum_univ_two]
+    norm_num [w]
+    have hz : (((2*m+1-(m+u))*(2*m+(h+h+1)+3-((m+u)+(m+v))):Nat):ℤ) ≤
+      ((Q h m 0 g+3*Q h m 1 g+((h+h+1)*m+3*h+2-(m+u)-(m+v)):Nat):ℤ) := by exact_mod_cast hx
+    push_cast at hz
+    simpa only [u,v,M,hAr,finRotate_symm_apply] using hz
+
+theorem outer_odd_t4_actual_grid0143 {h m : ℕ} (hle:12≤h)(hhi:h≤23)(hm:4999≤m) :
+    GridSpan (A h) (2*m+1) (2*m+A h+3) (A h*m+3*h+2) :=
+  grid_of_pure_numeric_roster1858 (outer_odd_t4_roster0143 hle hhi hm).some
+
+#print axioms outer_odd_t4_roster0143
+#print axioms outer_odd_t4_actual_grid0143
+end RectangularH3.EarlyTransport46.OuterOddT4
+
+
+=== OuterOddT4Outlet0143 SHA 2d272377fc9233cd029c8fcaf0d1668a28f8d62dd7af1bdd154acc77bba0b191 ===
+import OuterOddT4ActualRoster0143
+import OuterShortExactRank2333
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+open scoped Nat
+
+theorem outer_odd_t4_grid0143 {a b c : Nat}
+    (ha:25≤a)(ha':a≤47)(hb:400*a≤b)
+    (hc:c=L a b+4)(hoa:a%2=1)(hob:b%2=1) :
+    GridSpan a b c (expected a b c) := by
+  let h:=a/2
+  let m:=b/2
+  have haEq : a=OuterOddT4.A h := by dsimp [h,OuterOddT4.A];omega
+  have hbEq : b=2*m+1 := by dsimp [m];omega
+  have hcEq : c=2*m+OuterOddT4.A h+3 := by unfold L at hc;omega
+  have hm : 4999≤m := by dsimp [m];omega
+  have hh : 12≤h := by dsimp [h];omega
+  have hh' : h≤23 := by dsimp [h];omega
+  have hr:=outer_short_exact_rank2333 ha ha' hb (by decide:1≤(4:ℕ)) (by decide:4≤(4:ℕ))
+  have hL : L a b=a+b-2 := rfl
+  rw [←hL,←hc] at hr
+  have hr' : expected a b c=OuterOddT4.A h*m+3*h+2 := by
+    rw [hr]
+    rw [show a*(2*b+4)+3=1+(OuterOddT4.A h*m+3*h+2)*4 by
+      rw [haEq,hbEq]
+      unfold OuterOddT4.A
+      ring, Nat.add_mul_div_right _ _ (by decide:0<4)]
+    omega
+  rw [hr',haEq,hbEq,hcEq]
+  exact OuterOddT4.outer_odd_t4_actual_grid0143 hh hh' hm
+#print axioms outer_odd_t4_grid0143
+end RectangularH3.Backwards107
+
+
+=== OuterOddT4Valid0225 SHA fb48a639c093e006d24b62fe98459790d387e50d53cc57aa3ec06eac8e6813f7 ===
+import OuterOddT4Outlet0143
+import ThirdOfficialAfterRestored387Ends
+
+namespace RectangularH3.Backwards107
+
+def outerOddT4Hit0225 : Scope := fun a b c =>
+  25≤a ∧ a≤47 ∧ 400*a≤b ∧ c=L a b+4 ∧ a%2=1 ∧ b%2=1
+
+theorem valid_outer_odd_t4_0225 : Valid outerOddT4Hit0225 := by
+  intro a b c _ h
+  obtain ⟨ha,ha',hb,hc,ho,ho'⟩ := h
+  exact outer_odd_t4_grid0143 ha ha' hb hc ho ho'
+
+#print axioms valid_outer_odd_t4_0225
+end RectangularH3.Backwards107
+
+
+=== SmallDeficitP26Top0225 SHA 570043a42e84134fb42bc222f05c0d4e4859f12f38c30a577f3594ee5cf0ee10 ===
+import SmallDeficitP25TopR20225
+import LowerOddBoundaryCutP250225
+
+namespace RectangularH3.Backwards107
+
+def p26Guard0225 (a b c : Nat) : Prop :=
+  scopeAfterLowerOddBoundary0225 a b c ∧ Cap scopeAfterLowerOddBoundary0225 a b c
+
+theorem rank_step_recovery_p26_0225 : RankStepRecovery0225 scopeAfterLowerOddBoundary0225 :=
+  rank_step_recovery_after_hit0225 rank_step_recovery_p25_0225 valid_lower_odd_boundary0225
+
+/-- Same geometrical obligation, indexed once by rank rather than all live
+    points of its interval. Excluded arithmetic tops are recovered from the
+    actual accepted cut history, never from H3Exact or Ends. -/
+theorem small_deficit_p26_iff_rank_top0225 :
+    (∀ {a b c : Nat}, Strict a b c → p26Guard0225 a b c →
+      deficit a b c≤3*b → Goal a b c) ↔
+    SmallDeficitRankTopInputs0225 scopeAfterLowerOddBoundary0225 := by
+  constructor
+  · intro h a b r ha hb hr hE hBudget hne hp hCap
+    have hwindow := (small_deficit_rank_window0225
+      (Q:=p26Guard0225) (c:=smallRankHigh0225 a b r) ha hb hr hE).mpr
+        ⟨hBudget,hne,le_rfl,hp,hCap⟩
+    obtain ⟨hs,hEq,hdef,hq⟩ := hwindow
+    have hg : GridSpan a b (smallRankHigh0225 a b r)
+        (expected a b (smallRankHigh0225 a b r)) := h hs hq hdef
+    simpa only [hEq] using hg
+  · intro h a b c hs hq hdef
+    let r := expected a b c
+    have hRange : 0<r ∧ r<a*b := strict_rank_range0143 hs
+    obtain ⟨hBudget,hl,hu,_⟩ :=
+      (small_deficit_rank_window0225 (Q:=p26Guard0225) hs.first hs.ordered₁ hRange.1 hRange.2).mp
+        ⟨hs,(rfl : expected a b c=r),hdef,hq⟩
+    apply grid_from_rank_top_under_cuts0225 rank_step_recovery_p26_0225 hs hRange.1 hRange.2 (rfl : expected a b c=r)
+    exact h a b r hs.first hs.ordered₁ hRange.1 hRange.2 hBudget (hl.trans hu)
+
+#print axioms rank_step_recovery_p26_0225
+#print axioms small_deficit_p26_iff_rank_top0225
+end RectangularH3.Backwards107
+
+
+=== EarlyBoundaryEven0225 SHA 28d178ebae5ca7c0ba039821c2d256f96117098c4b8db70c2797a856c7449d66 ===
+import OfficialAfterAllPencilSpare0243
+import OuterSpareArithmetic2333
+import Plateau
+
+namespace RectangularH3.Backwards107
+
+theorem expected_even_boundary0225 {a b c m : ℕ} (hc : 0<c) (hL : c=L a b)
+    (hm : 0<m) (hr : a*b=2*m) :
+    expected a b c=m := by
+  have hD : a+b+c-2=2*c := by unfold L at hL; omega
+  unfold expected
+  rw [hD,ceil_eq_iff (by omega : 0<2*c) hm]
+  constructor
+  · calc
+      _ = c*(2*(m-1)) := by ring
+      _ < c*(a*b) := Nat.mul_lt_mul_of_pos_left (by omega) hc
+      _ = a*b*c := by ring
+  · calc
+      _ = c*(a*b) := by ring
+      _ = (2*c)*m := by rw [hr]; ring
+      _ ≤ _ := Nat.le_refl _
+
+theorem early_boundary_even_actual_hit0225 {a b c : ℕ} (hs : Strict a b c)
+    (hl : c=L a b) (hp : b%2=0 ∨ a%2=0) : allPencilSpareHit0243 a b c := by
+  have ha := hs.first
+  have hb := hs.ordered₁
+  have hc := hs.ordered₂
+  rcases hp with he|he
+  · let k := b/2
+    have hb2 : b=2*k := by dsimp [k]; omega
+    have hk : 0<a*k := Nat.mul_pos (by omega) (by omega)
+    have hR : expected a b c=a*k := expected_even_boundary0225 (by omega) hl hk (by rw [hb2]; ring)
+    exact Or.inr (Or.inl (spare_of_expected_owner_multiple2333 hs hR))
+  · let k := a/2
+    have ha2 : a=2*k := by dsimp [k]; omega
+    have hk : 0<b*k := Nat.mul_pos (by omega) (by omega)
+    have hR : expected a b c=b*k := expected_even_boundary0225 (by omega) hl hk (by rw [ha2]; ring)
+    obtain ⟨_,_,hceil,_⟩ := Packet.Multi.Spare.ceiling_bounds hs
+    change a*b*c≤(a+b+c-2)*expected a b c at hceil
+    rw [hR,show a+b+c-2=b+L a c by unfold L; omega] at hceil
+    have hdiv : b*(a*c)≤b*(b*k+k*L a c) := by
+      calc
+        _ = a*b*c := by ring
+        _ ≤ (b+L a c)*(b*k) := hceil
+        _ = _ := by ring
+    apply Or.inr
+    apply Or.inr
+    change a*c≤expected a b c+(expected a b c/b)*L a c
+    rw [hR,Nat.mul_div_cancel_left k (by omega : 0<b)]
+    exact Nat.le_of_mul_le_mul_left hdiv (by omega)
+
+#print axioms early_boundary_even_actual_hit0225
+end RectangularH3.Backwards107
+
+
+=== D8ActualGridConsumer1624 SHA b0fd2b1e0e3c7142909e7abb1d5383bff1b2367a80700f5d4ec8cc9893ee78be ===
+import D8ArmH1552
+import D8ArmPhysical1552
+import D8CoordKernel1522
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/D8ActualGridConsumer1624.olean"⟩
+  let selected : List String := ["RectangularH3.D8Arm1552.ArmValid1624", "RectangularH3.D8Arm1552.instFactPrimeOfNatNat_d8ActualGridConsumer1624", "RectangularH3.D8Arm1552.instFactPrimeOfNatNat_d8ActualGridConsumer1624._proof_1", "RectangularH3.D8Arm1552.smallIndex1624._proof_1"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.D8Arm1552.instFactPrimeOfNatNat_d8ActualGridConsumer1624
+
+
+=== OfficialAfterThirdWingA17FifthD9Transferred1031 SHA c173e76c55394117ad112f671208d5706b3b00ebf632a12075e9d014c8aa8d84 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterA17FourthAndCase3aD91031
+import ThirdWingThinA17Part04
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialAfterThirdWingA17FifthD9Transferred1031.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_third_wing_a17_fifth_d9_1031", "RectangularH3.Backwards107.scopeAfterThirdWingA17FifthD91031", "RectangularH3.Backwards107.thirdWingA17FifthD9Hit1031", "RectangularH3.Backwards107.valid_third_wing_a17_fifth_d9_1031", "_private.OfficialAfterThirdWingA17FifthD9Transferred1031.0.RectangularH3.Backwards107.a17_fifth_live_d9_transfer_1031"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a17_fifth_d9_1031
+
+
+=== OfficialA17Next52018 SHA ce3137fb4cd3b144491877d8f4378b115944e7b68c8eb87432820010bee98519 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterHigherAndCase3aHigh1920
+import OfficialAfterHigherStaticBudget2018
+import ThirdWingThinA17Part05
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialA17Next52018.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_a17_next5_2018", "RectangularH3.Backwards107.scopeAfterA17Next52018", "RectangularH3.Backwards107.valid_wing_a17_next5_2018", "RectangularH3.Backwards107.valid_wing_a17_next5_2018._proof_1_1", "RectangularH3.Backwards107.wingA17Next5Hit2018"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_a17_next5_2018
+
+
+=== OfficialA17Next62018 SHA 90d0fc6edece650b34337342f2df7282d1358edb6bab7ec21dfa63bead44d7e6 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialA17Next52018
+import ThirdWingThinA17Part06
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialA17Next62018.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_a17_next6_2018", "RectangularH3.Backwards107.scopeAfterA17Next62018", "RectangularH3.Backwards107.valid_wing_a17_next6_2018", "RectangularH3.Backwards107.valid_wing_a17_next6_2018._proof_1_1", "RectangularH3.Backwards107.wingA17Next6Hit2018", "_private.OfficialA17Next62018.0.RectangularH3.Backwards107.keep_after_a17next6_2123"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_a17_next6_2018
+
+
+=== OfficialA17Last2232 SHA 62fdcbc2f2a502219fb761f550fe60a88dec2a6c8d3ac47741b3508a230b80da ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialA17Next62018
+import ThirdWingThinA17Part07
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialA17Last2232.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_a17_last_2232", "RectangularH3.Backwards107.scopeAfterA17Last2232", "RectangularH3.Backwards107.valid_wing_a17_last_2232", "RectangularH3.Backwards107.wingA17LastHit2232", "_private.OfficialA17Last2232.0.RectangularH3.Backwards107.keep_after_last_2232"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info

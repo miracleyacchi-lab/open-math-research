@@ -1,0 +1,2 @@
+# 01:43 再開規律
+基準SHA 30d09c64ddbb37979ed92f1d99c34d07d08299ed。P24の370保存SHAと実P24 object 3e329f297bff6a80096e8a0a33cd6f4a7c076bfcb175c85e8309f4e2040dcf18、BAND完結16群/28 pairedモジュールをSHA照合のみで保全。現実のP24を固定し、新公式切断はrootが順序管理する。旧物理BAND91 42/42、4/4とGridSpanを再計算しない。Lean4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474, -j1 -M3350 warningAsError strict/audit22s K17s、MemAvailable4450000KiB床、単一dispatcher/共有ロック、標準3公理のみ。16:45 UTC時点で旧B候補18票を隔離.withdrawnへ移した。元ソース/objectは変更しない。Aの残15群、実合成が主要経路。公式提出、PR、CI/課金/上限変更なし。入力の検証と署名を確認し、条件付き定理を無条件と数えない。

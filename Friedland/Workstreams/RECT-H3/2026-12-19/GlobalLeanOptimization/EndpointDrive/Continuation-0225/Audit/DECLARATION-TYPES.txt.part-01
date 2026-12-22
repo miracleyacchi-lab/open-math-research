@@ -1,0 +1,1759 @@
+ => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_a17_last_2232
+
+
+=== BalancedQuotaLiteral2232 SHA c2dd3de54e7b208c9605d08b8372099c5e45bfb67afda1408837121065273595 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialBalancedQuotas2232
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BalancedQuotaLiteral2232.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.balanced_117_696_814_grid_2232", "RectangularH3.Backwards107.balanced_117_696_814_hit_2232", "RectangularH3.Backwards107.balanced_117_696_814_hit_2232._proof_1_1", "RectangularH3.Backwards107.balanced_117_696_814_live_p22_2232", "RectangularH3.Backwards107.balanced_117_696_814_live_p22_2232._proof_1_1", "RectangularH3.Backwards107.balanced_117_696_814_live_p22_2232._proof_1_2", "RectangularH3.Backwards107.balanced_117_696_814_live_p22_2232._proof_1_3", "RectangularH3.Backwards107.balanced_117_696_814_live_p22_2232._proof_1_4", "RectangularH3.Backwards107.balanced_117_696_814_live_p22_2232._proof_1_5", "RectangularH3.Backwards107.balanced_117_696_814_live_p22_2232._proof_1_6", "RectangularH3.Backwards107.balanced_117_696_814_live_p23_2232", "RectangularH3.Backwards107.balanced_117_696_814_live_p23_2232._proof_1_1", "_private.BalancedQuotaLiteral2232.0.RectangularH3.Backwards107.keep_balanced_fixed_2232", "_private.BalancedQuotaLiteral2232.0.RectangularH3.Backwards107.keep_balanced_fixed_2232._proof_1_1"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.balanced_117_696_814_live_p23_2232
+
+
+=== AdaptiveQuotaLiteral2258 SHA 9402cbc54fdd9b8d39fa91d6df02874ff997dfa54f58fbf32a882150568dad0f ===
+import BalancedQuotaLiteral2232
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAdaptiveBalancedQuota2258
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/AdaptiveQuotaLiteral2258.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.adaptive_235_696_933_grid_2258", "RectangularH3.Backwards107.adaptive_235_696_933_hit_2258", "RectangularH3.Backwards107.adaptive_235_696_933_hit_2258._proof_1_1", "RectangularH3.Backwards107.adaptive_235_696_933_live_p22_2258", "RectangularH3.Backwards107.adaptive_235_696_933_live_p22_2258._proof_1_1", "RectangularH3.Backwards107.adaptive_235_696_933_live_p22_2258._proof_1_2", "RectangularH3.Backwards107.adaptive_235_696_933_live_p22_2258._proof_1_3", "RectangularH3.Backwards107.adaptive_235_696_933_live_p22_2258._proof_1_4", "RectangularH3.Backwards107.adaptive_235_696_933_live_p22_2258._proof_1_5", "RectangularH3.Backwards107.adaptive_235_696_933_live_p23_2258", "RectangularH3.Backwards107.adaptive_235_696_933_live_p23_2258._proof_1_1", "RectangularH3.Backwards107.adaptive_235_696_933_live_p25_2258", "RectangularH3.Backwards107.adaptive_235_696_933_live_p25_2258._proof_1_1", "RectangularH3.Backwards107.adaptive_235_696_933_not_old_quota_2258", "RectangularH3.Backwards107.adaptive_235_696_933_not_old_quota_2258._proof_1_1", "_private.AdaptiveQuotaLiteral2258.0.RectangularH3.Backwards107.keep_fixed_adaptive_2258", "_private.AdaptiveQuotaLiteral2258.0.RectangularH3.Backwards107.keep_fixed_adaptive_2258._proof_1_1"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.adaptive_235_696_933_not_old_quota_2258
+
+
+=== AdaptiveRemainderLive2258 SHA 1808be052eaa12108a7090fdc6218d15b94e9249f79c5308f5738da38b37e5f7 ===
+import AdaptiveQuotaLiteral2258
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAdaptiveRemainder2258
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/AdaptiveRemainderLive2258.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.band_still_live_remainder_2258._proof_1_1", "RectangularH3.Backwards107.band_still_live_remainder_2258._proof_1_2", "RectangularH3.Backwards107.g29_still_live_remainder_2258._proof_1_1", "RectangularH3.Backwards107.g29_still_live_remainder_2258._proof_1_2", "RectangularH3.Backwards107.remainder_14_18_159_excluded_2258", "RectangularH3.Backwards107.remainder_14_18_159_grid_2258", "RectangularH3.Backwards107.remainder_14_18_159_hit_2258", "RectangularH3.Backwards107.remainder_14_18_159_hit_2258._proof_1_1", "RectangularH3.Backwards107.remainder_14_18_159_live_2258", "RectangularH3.Backwards107.remainder_14_18_159_live_2258._proof_1_1", "RectangularH3.Backwards107.remainder_14_18_159_live_2258._proof_1_2", "RectangularH3.Backwards107.remainder_14_18_159_live_2258._proof_1_3", "RectangularH3.Backwards107.remainder_14_18_159_live_2258._proof_1_4", "RectangularH3.Backwards107.remainder_14_18_159_live_2258._proof_1_5", "RectangularH3.Backwards107.remainder_14_18_159_live_2258._proof_1_6", "RectangularH3.Backwards107.remainder_14_18_159_live_2258._proof_1_7", "RectangularH3.Backwards107.remainder_14_18_159_live_before_cut_2258", "RectangularH3.Backwards107.remainder_14_18_159_live_before_cut_2258._proof_1_1", "_private.AdaptiveRemainderLive2258.0.RectangularH3.Backwards107.still_live_remainder_2258"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.remainder_14_18_159_live_before_cut_2258
+
+
+=== P34LiveAndExactD20027 SHA 2cf8603f105a0ffd96870b3ecd7f7c5b081a8341a0f50b23276ad51d2b19a3cd ===
+import D2ExactP320005
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAdaptiveBalancedQuota2258
+import OfficialAdaptiveRemainder2258
+import OfficialBalancedQuotas2232
+import OfficialD2FirstPressure0005
+import OfficialD2SecondPressure0005
+import OfficialMixedThree2342
+import OfficialOddPencil2320
+import OfficialSmallSecond2320
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/P34LiveAndExactD20027.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.D2P33Candidates0027", "RectangularH3.Backwards107.D2P34Candidates0027", "RectangularH3.Backwards107.band_live_p34_0027._proof_1_1", "RectangularH3.Backwards107.g29_live_p34_0027._proof_1_1", "RectangularH3.Backwards107.p33_second_exact_three_0027", "RectangularH3.Backwards107.p34_second_exact_two_0027"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.p34_second_exact_two_0027
+
+
+=== P35ExactD2AndG290113 SHA cdaeacb4d2a95c290feaa6b7fd6a0f6072c0c2e0eead0d55c30d53e346896838 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialBandAfterP340027
+import P34LiveAndExactD20027
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/P35ExactD2AndG290113.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.g29_live_p35_0113._proof_1_1", "RectangularH3.Backwards107.p35_second_exact_two_0113", "RectangularH3.Backwards107.p35_second_exact_two_0113._proof_1_1", "RectangularH3.Backwards107.p35_second_ranks_0113", "RectangularH3.Backwards107.p35_second_ranks_0113._proof_1_1", "RectangularH3.Backwards107.p35_second_ranks_0113._proof_1_2"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.p35_second_ranks_0113
+
+
+=== OfficialCenteredPureQuotaPair1858 SHA 6bde0c720289507f16d034f1293f004599c5b66fed300782fa5bf1333df55c42 ===
+import Centered32PureQuotaGrid1858
+import Centered34PureQuotaGrid1858
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterP38WideG9Centered1571818
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialCenteredPureQuotaPair1858.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.centeredPureQuotaPairHit1858", "RectangularH3.Backwards107.centered_pure_quota_pair_valid_1858", "RectangularH3.Backwards107.official_after_centered_pure_quota_pair_1858", "RectangularH3.Backwards107.scopeAfterCenteredPureQuotaPair1858"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_centered_pure_quota_pair_1858
+
+
+=== OfficialEvenPureQuota1858 SHA 44cc31b14e38afbbeff0a26cd18dc3ea1ca7ddf1be185fe06fff959a9a12a3d2 ===
+import EvenPureQuotaPhysical1858
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialCenteredPureQuotaPair1858
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialEvenPureQuota1858.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_1", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_10", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_11", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_12", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_13", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_14", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_15", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_2", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_3", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_4", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_5", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_6", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_7", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_8", "RectangularH3.Backwards107.centered_32_52_92_even_pure_quota_hit1858._proof_1_9", "RectangularH3.Backwards107.evenPureQuotaHit1858", "RectangularH3.Backwards107.even_pure_quota_new_live_cut1858._proof_1_1", "RectangularH3.Backwards107.official_after_even_pure_quota_1858", "RectangularH3.Backwards107.scopeAfterEvenPureQuota1858", "RectangularH3.Backwards107.valid_even_pure_quota_1858"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_even_pure_quota_1858
+
+
+=== OfficialPureNumericRoster1858 SHA f20de0c76f20ded15ff9b26b0c433dfdbbef4709a766c0530f3ec7a21d85ce7e ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialEvenPureQuota1858
+import PureNumericRoster1858
+
+open Lean Elab Command
+set_option Elab.async false
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-scope-0058/AltCanonical/OfficialPureNumericRoster1858.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.odd9_pure_roster_actual_hit1858._proof_1_1", "RectangularH3.Backwards107.official_after_pure_numeric_roster_1858", "RectangularH3.Backwards107.pureNumericRosterHit1858", "RectangularH3.Backwards107.scopeAfterPureNumericRoster1858", "RectangularH3.Backwards107.valid_pure_numeric_roster1858"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_pure_numeric_roster_1858
+
+
+=== EarlyBoundaryEvenScope0225 SHA 400f1c69c66afd087b4b1e9304a016de9b3124dabaf87bfdbbb8f298c6f3a76a ===
+import EvenSmallShortCut0058
+import EarlyBoundaryEven0225
+namespace RectangularH3.Backwards107
+
+theorem early_boundary_p24_both_odd0225 {a b c : ℕ} (hs : Strict a b c)
+    (hl : c=L a b) (hp : scopeAfterEvenSmallShort0058 a b c) :
+    a%2=1 ∧ b%2=1 := by
+  have h37 : scopeAfterG29D2425660203 a b c :=
+    hp.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1
+  have h1104 : scopeAfterA17FifthD9AndD71104 a b c :=
+    h37.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1
+  have hn : ¬allPencilSpareHit0243 a b c :=
+    h1104.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.2.2
+  have ne : ¬(b%2=0 ∨ a%2=0) := fun he => hn (early_boundary_even_actual_hit0225 hs hl he)
+  omega
+
+#print axioms early_boundary_p24_both_odd0225
+end RectangularH3.Backwards107
+
+
+=== EarlyLowerOddP26Width0225 SHA 0d7a62b51e24b928c4545a6ad762adb6b4057f69c2b6e79bf2558353fde97ae1 ===
+import LowerOddBoundaryCutP250225
+import LowerOddScope0143
+namespace RectangularH3.Backwards107
+theorem odd_lower_p26_width0225 {h m : ℕ} (hh : 3≤h)
+    (hs : Strict (2*h+1) (2*m+1) (2*m+2*h))
+    (hp : scopeAfterLowerOddBoundary0225 (2*h+1) (2*m+1) (2*m+2*h)) :
+    m+1<h*(h-1) := by
+  have hu := odd_lower_p24_width0143 hh hs hp.1.1
+  by_contra! hn
+  exact hp.2.2 ⟨h,m,hh,by omega,rfl,rfl,rfl⟩
+#print axioms odd_lower_p26_width0225
+end RectangularH3.Backwards107
+
+
+=== OuterT4PureHit0225 SHA 7647bd1a67e8aeb3a2d361763bee69fb6fdf733aec27ab619476dc706f9d2f23 ===
+import OfficialPureNumericRoster1858
+import OuterOddT4Outlet0143
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+open scoped Nat
+
+theorem outer_odd_t4_pure_hit0225 {a b c : Nat}
+    (ha:25≤a)(ha':a≤47)(hb:400*a≤b)
+    (hc:c=L a b+4)(hoa:a%2=1)(hob:b%2=1) :
+    pureNumericRosterHit1858 a b c := by
+  let h:=a/2
+  let m:=b/2
+  have haEq : a=OuterOddT4.A h := by dsimp [h,OuterOddT4.A];omega
+  have hbEq : b=2*m+1 := by dsimp [m];omega
+  have hcEq : c=2*m+OuterOddT4.A h+3 := by unfold L at hc;omega
+  have hm : 4999≤m := by dsimp [m];omega
+  have hh : 12≤h := by dsimp [h];omega
+  have hh' : h≤23 := by dsimp [h];omega
+  have hr:=outer_short_exact_rank2333 ha ha' hb (by decide:1≤(4:ℕ)) (by decide:4≤(4:ℕ))
+  have hL : L a b=a+b-2 := rfl
+  rw [←hL,←hc] at hr
+  have hr' : expected a b c=OuterOddT4.A h*m+3*h+2 := by
+    rw [hr]
+    rw [show a*(2*b+4)+3=1+(OuterOddT4.A h*m+3*h+2)*4 by
+      rw [haEq,hbEq]
+      unfold OuterOddT4.A
+      ring, Nat.add_mul_div_right _ _ (by decide:0<4)]
+    omega
+  unfold pureNumericRosterHit1858
+  rw [hr',haEq,hbEq,hcEq]
+  exact OuterOddT4.outer_odd_t4_roster0143 hh hh' hm
+
+#print axioms outer_odd_t4_pure_hit0225
+end RectangularH3.Backwards107
+
+
+=== OuterT4P26Project0225 SHA 164f7f51f8fb14b1caa4a8d4696fe47d629a6c08c5232c7d18b687c0a5bee4b2 ===
+import LowerOddBoundaryCutP250225
+import OuterT4PureHit0225
+import T4EvenScope0143
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+open scoped Nat
+
+theorem outer_t4_p26_empty0225 {a b c : Nat}
+    (hs : Strict a b c) (ha:25≤a) (ha':a≤47) (hb:400*a≤b)
+    (hc:c=L a b+4) : ¬scopeAfterLowerOddBoundary0225 a b c := by
+  intro hp
+  by_cases he : b%2=0 ∨ a%2=0
+  · have hc' : c=a+b+2 := by unfold L at hc; have := hs.ordered₁; omega
+    have hp24 : scopeAfterEvenSmallShort0058 a b c := hp.1.1
+    rw [hc'] at hs hp24
+    have hb0 := early_four_even_p24_bound0143 hs (by omega) he hp24
+    have hprod : a*a≤399*a := Nat.mul_le_mul_right a (by omega)
+    omega
+  · have hoa : a%2=1 := by omega
+    have hob : b%2=1 := by omega
+    have hP3 : scopeAfterPureNumericRoster1858 a b c := hp.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1
+    exact hP3.2.2 (outer_odd_t4_pure_hit0225 ha ha' hb hc hoa hob)
+
+#print axioms outer_t4_p26_empty0225
+end RectangularH3.Backwards107
+
+
+=== OuterPositiveThroughFourP260225 SHA f60fc8fe4eb6e4b925b5f64f2604f59666e4f0fa736e985167a4479ee29203f4 ===
+import OuterT4P26Project0225
+import OuterT12P220013
+
+namespace RectangularH3.Backwards107
+
+/-- Only the positive part of the early OUTER diagonal. No new cut: every
+    excluded point is certified by a true ancestor Hit of the real P26 scope. -/
+theorem outer_positive_through_four_p26_0225 {a b c : Nat}
+    (hs : Strict a b c) (ha : 25≤a) (ha' : a≤47) (hb : 400*a≤b)
+    (h1 : L a b<c) (h4 : c≤L a b+4) : ¬scopeAfterLowerOddBoundary0225 a b c := by
+  intro hp
+  by_cases h3 : c≤L a b+3
+  · exact outer_through_three_p22_0013 hs ha ha' hb h1 h3 hp.1.1.1.1
+  · exact outer_t4_p26_empty0225 hs ha ha' hb (by omega) hp
+
+#print axioms outer_positive_through_four_p26_0225
+end RectangularH3.Backwards107
+
+
+=== OfficialAfterThirdWingA16First0718 SHA cc9656097dfd24e6687e273779a88eb79f57cc88e7f6bace3e077d9f2065b9d7 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterAllBoundaryMatching0702
+import ThirdWingThinA16Part00
+
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialAfterThirdWingA16First0718.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.allBoundaryMatchingHit0702.eq_1", "RectangularH3.Backwards107.official_after_third_wing_a16_first_ends_0718", "RectangularH3.Backwards107.thirdWingA16FirstHit0718", "RectangularH3.Backwards107.valid_third_wing_a16_first_0718", "RectangularH3.Boundary.Matching.Covers.eq_1", "RectangularH3.Boundary.Matching.Gate.eq_1", "RectangularH3.Boundary.Matching.maxOwners.eq_1"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a16_first_ends_0718
+
+
+=== OfficialAfterThirdWingA16Second0734 SHA 02bada0632d18b513252600b100b3402a18f6243859d1caf1eb2f55477ab04b4 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterThirdWingA16First0718
+import ThirdWingThinA16Part01
+
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialAfterThirdWingA16Second0734.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_third_wing_a16_second_ends_0734", "RectangularH3.Backwards107.scopeAfterWingA16First0734", "RectangularH3.Backwards107.thirdWingA16FirstHit0718.eq_1", "RectangularH3.Backwards107.thirdWingA16SecondHit0734", "RectangularH3.Backwards107.valid_third_wing_a16_second_0734"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a16_second_ends_0734
+
+
+=== OfficialAfterThirdWingA16Third0749 SHA 3ac08745d689b2099d64843e5f43de55462ca7c818cacd29887b2eccdb4c526b ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterThirdWingA16Second0734
+import ThirdWingThinA16Part02
+
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialAfterThirdWingA16Third0749.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_third_wing_a16_third_ends_0749", "RectangularH3.Backwards107.scopeAfterWingA16Second0749", "RectangularH3.Backwards107.thirdWingA16SecondHit0734.eq_1", "RectangularH3.Backwards107.thirdWingA16ThirdHit0749", "RectangularH3.Backwards107.valid_third_wing_a16_third_0749"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a16_third_ends_0749
+
+
+=== OfficialAfterThirdWingA16Fourth0808 SHA 71a838061b10fdf7d55ee2833312c0f648c855efc3012fb63b66add3321016b0 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterThirdWingA16Third0749
+import ThirdWingThinA16Part03
+
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialAfterThirdWingA16Fourth0808.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_third_wing_a16_fourth_ends_0808", "RectangularH3.Backwards107.scopeAfterWingA16Third0808", "RectangularH3.Backwards107.thirdWingA16FourthHit0808", "RectangularH3.Backwards107.thirdWingA16ThirdHit0749.eq_1", "RectangularH3.Backwards107.valid_third_wing_a16_fourth_0808"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a16_fourth_ends_0808
+
+
+=== OfficialAfterThirdWingA16Fifth0828 SHA 520764f6576279dffd89247021b03ca23da8c2394fe29936b8fb0b23c49c4f28 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterThirdWingA16Fourth0808
+import ThirdWingThinA16Part04
+
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialAfterThirdWingA16Fifth0828.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_third_wing_a16_fifth_ends_0828", "RectangularH3.Backwards107.scopeAfterWingA16Fourth0828", "RectangularH3.Backwards107.thirdWingA16FifthHit0828", "RectangularH3.Backwards107.thirdWingA16FourthHit0808.eq_1", "RectangularH3.Backwards107.valid_third_wing_a16_fifth_0828"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a16_fifth_ends_0828
+
+
+=== OfficialAfterThirdWingA17First0910 SHA 0063df86b26ca825ee6c04e74387a36ccbf424d58d01907e41e06a0a9876a92b ===
+import Case3aRootReduction0848
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import ThirdWingThinA17Part00
+
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialAfterThirdWingA17First0910.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_third_wing_a17_first_ends_0910", "RectangularH3.Backwards107.thirdWingA16FifthHit0828.eq_1", "RectangularH3.Backwards107.thirdWingA17FirstHit0910", "RectangularH3.Backwards107.valid_third_wing_a17_first_0910"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a17_first_ends_0910
+
+
+=== OfficialAfterThirdWingA17Second0925 SHA f1c3694310c728d9d5754da7a00f519931a13d1fb407b9a3ae1b7a41d8f707a3 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterThirdWingA17First0910
+import ThirdWingThinA17Part01
+
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialAfterThirdWingA17Second0925.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_third_wing_a17_second_ends_0925", "RectangularH3.Backwards107.scopeAfterThirdWingA17First0925", "RectangularH3.Backwards107.thirdWingA17FirstHit0910.eq_1", "RectangularH3.Backwards107.thirdWingA17SecondHit0925", "RectangularH3.Backwards107.valid_third_wing_a17_second_0925"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a17_second_ends_0925
+
+
+=== OfficialAfterThirdWingA17Third0959 SHA 85c40cc1f55fc326a30b436d14a751a6a3214ad33de7beb7753be8c267be3f3d ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterCase3aTwoAndHighInteger0941
+import ThirdWingThinA17Part02
+
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialAfterThirdWingA17Third0959.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_third_wing_a17_third_0959", "RectangularH3.Backwards107.scopeAfterThirdWingA17Third0959", "RectangularH3.Backwards107.thirdWingA17ThirdHit0959", "RectangularH3.Backwards107.valid_third_wing_a17_third_0959"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a17_third_0959
+
+
+=== OfficialAfterThirdWingA17Fourth1015 SHA d69b309e04cfeacf0315e87bb14efaca2ce7b15c7025ea55632e1ff9fbf136c8 ===
+import Lean.AddDecl
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+import OfficialAfterA17ThirdAndCase3aTwoOdd1000
+import ThirdWingThinA17Part03
+
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/OfficialAfterThirdWingA17Fourth1015.olean"⟩
+  let selected : List String := ["RectangularH3.Backwards107.official_after_third_wing_a17_fourth_1015", "RectangularH3.Backwards107.scopeAfterThirdWingA17Fourth1015", "RectangularH3.Backwards107.thirdWingA17FourthHit1015", "RectangularH3.Backwards107.thirdWingA17ThirdHit0959.eq_1", "RectangularH3.Backwards107.valid_third_wing_a17_fourth_1015"]
+  let mut remaining := d.constants.filter (fun c => selected.contains c.name.toString)
+  unless remaining.size == selected.length do
+    throwError "selected name count mismatch"
+  while !remaining.isEmpty do
+    let mut next := #[]
+    for c in remaining do
+      let env ← getEnv
+      if env.contains c.name then
+        throwError "unexpected already imported declaration {c.name}"
+      if c.getUsedConstantsAsSet.toList.all (fun n => env.contains n) then
+        let dec : Declaration ← match c with
+          | .thmInfo info => pure (.thmDecl info)
+          | .defnInfo info =>
+            if info.safety == .safe then pure (.defnDecl info)
+            else throwError "non-safe definition {c.name}"
+          | .opaqueInfo info =>
+            if !info.isUnsafe then pure (.opaqueDecl info)
+            else throwError "non-safe opaque {c.name}"
+          | _ => throwError "unsupported declaration {c.name}; no axioms"
+        liftCoreM <| Lean.addDecl dec
+        let some checked := (← getEnv).find? c.name
+          | throwError "kernel did not register {c.name}"
+        unless checked.type == c.type && checked.levelParams == c.levelParams &&
+            checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+          throwError "kernel declaration differs {c.name}"
+        match c, checked with
+        | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+        | _, _ => throwError "kernel kind differs {c.name}"
+      else next := next.push c
+    if next.size == remaining.size then
+      throwError "unavailable true proof dependency for {next.map (·.name)}"
+    remaining := next
+  let _ := reg
+
+
+#print axioms RectangularH3.Backwards107.official_after_third_wing_a17_fourth_1015
+
+
+=== EarlyOddFiveBoundary0225 SHA 59ade2614d6b0a0a7acdb0ee4254ed47342198ba815b11e7c804289c42c74e97 ===
+import PencilOddGate2320
+import Plateau
+
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+
+theorem early_odd_five_boundary_old_hit0225 {m : ℕ} (hm : 2≤m) :
+    OddGate2320 5 (2*m+4) (2*m+1) (expected 5 (2*m+1) (2*m+4)) := by
+  have hr : expected 5 (2*m+1) (2*m+4)=5*m+3 := by
+    unfold expected
+    rw [show 5+(2*m+1)+(2*m+4)-2=2*(2*m+4) by omega,
+      ceil_eq_iff (by omega : 0<2*(2*m+4)) (by omega : 0<5*m+3)]
+    constructor
+    · calc
+        _ = (2*m+4)*(2*((5*m+3)-1)) := by ring
+        _ < (2*m+4)*(5*(2*m+1)) := Nat.mul_lt_mul_of_pos_left (by omega) (by omega)
+        _ = _ := by ring
+    · calc
+        _ = (2*m+4)*(5*(2*m+1)) := by ring
+        _ ≤ (2*m+4)*(2*(5*m+3)) := Nat.mul_le_mul_left _ (by omega)
+        _ = _ := by ring
+  rw [hr]
+  refine ⟨by omega,by omega,5,3,by decide,by decide,by decide,?_,?_,by decide,?_⟩
+  · omega
+  · unfold L
+    omega
+  · omega
+
+#print axioms early_odd_five_boundary_old_hit0225
+end RectangularH3.Backwards107
+
+
+=== X2CotypePhysicalTargetPoint1419 SHA 88733822f61ae48eafb457cb220e4310ea69cff90ac7e845dd88fbbfe94fff0e ===
+import X2CotypeIntersectionNumerator1352
+import Mathlib.Data.Matrix.ColumnRowPartitioned
+import X2NearPivot0922
+
+namespace RectangularH3.X2
+open Matrix MvPolynomial Module
+open scoped Matrix
+
+variable {K N I J : Type*} [Field K]
+  [Fintype N] [DecidableEq N] [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
+
+private theorem cotype_pick_full_rows1352 {L : Type*} [Fintype L] (D : Matrix N L K)
+    (h : Function.Surjective D.mulVec) :
+    ∃ p : N ↪ L, (D.submatrix id p).det ≠ 0 := by
+  classical
+  have hR : D.rank = finrank K (N → K) := by
+    change finrank K (LinearMap.range D.mulVecLin) = _
+    rw [LinearMap.range_eq_top.mpr h,finrank_top]
+  have hdR : D.transpose.rank = finrank K (N → K) := by
+    rwa [Matrix.rank_transpose]
+  have hk := LinearMap.finrank_range_add_finrank_ker D.transpose.mulVecLin
+  change finrank K (LinearMap.range D.transpose.mulVecLin) = _ at hdR
+  have hk₀ : finrank K (LinearMap.ker D.transpose.mulVecLin) = 0 := by omega
+  have hi : Function.Injective D.transpose.mulVec := LinearMap.ker_eq_bot.mp
+    (Submodule.finrank_eq_zero.mp hk₀)
+  let P : Matrix N L (MvPolynomial (Fin 3) K) := D.map C
+  have hP : P.map (eval 0) = D := by ext i j; exact eval_C _
+  obtain ⟨pick,hpick⟩ := near_minor_pivot_of_kernel0922 P (by rwa [hP])
+  have he := (eval (0 : Fin 3 → K)).map_det (P.submatrix id pick)
+  rw [he] at hpick
+  have hsub : (P.submatrix id pick).map (eval 0) = D.submatrix id pick := by
+    ext i j
+    exact congrFun (congrFun hP i) (pick j)
+  exact ⟨pick,by simpa only [RingHom.mapMatrix_apply,hsub] using hpick⟩
+
+/-- At every admissible cotype point the universal polynomial target
+bank reads as the entire fixed actual pair intersection, without
+forcing this pair's nonzero pivot on another local witness. -/
+theorem cotype_physical_target_point1419 {σ : Type*}
+    (A : Matrix N I (MvPolynomial σ K)) (B : Matrix N J (MvPolynomial σ K))
+    (x : σ → K)
+    (h : LinearMap.range (A.map (eval x)).mulVecLin ⊔
+      LinearMap.range (B.map (eval x)).mulVecLin = ⊤) :
+    LinearMap.range ((cotypeUniversalIntersection1352 A B).map (eval x)).mulVecLin =
+      LinearMap.range (A.map (eval x)).mulVecLin ⊓ LinearMap.range (B.map (eval x)).mulVecLin := by
+  rw [cotype_universal_intersection_eval1352]
+  let A₀ := A.map (eval x)
+  let B₀ := B.map (eval x)
+  have h₀ : Function.Surjective (fromCols A₀ B₀).mulVec := by
+    intro y
+    have hy : y ∈ LinearMap.range A₀.mulVecLin ⊔ LinearMap.range B₀.mulVecLin := by
+      rw [h]
+      exact Submodule.mem_top
+    obtain ⟨_,⟨a,rfl⟩,_,⟨b,rfl⟩,he⟩ := Submodule.mem_sup.mp hy
+    exact ⟨Sum.elim a b,by rw [fromCols_mulVec_sumElim]; exact he⟩
+  have h₁ : Function.Surjective (fromCols A₀ (-B₀)).mulVec := by
+    intro y
+    obtain ⟨v,hv⟩ := h₀ y
+    refine ⟨Sum.elim (v ∘ Sum.inl) (-(v ∘ Sum.inr)),?_⟩
+    rw [fromCols_mulVec_sumElim,Matrix.neg_mulVec_neg,← fromCols_mulVec]
+    exact hv
+  obtain ⟨p,hp⟩ := cotype_pick_full_rows1352 _ h₁
+  exact cotype_universal_intersection_exact1352 A₀ B₀ p hp
+
+#print axioms cotype_physical_target_point1419
+end RectangularH3.X2
+
+
+=== X2PaperAmbientReceiver0225 SHA e9e8d31b40da18bf7f8fc6a314b8d8169b11285e9e94499a0f9a6ba048949a27 ===
+import X2PaperSameReceiverBanks2159
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+namespace RectangularH3.X2
+open Module Submodule LinearMap Matrix MvPolynomial RectangularH3.EarlyTransport46
+
+universe u v
+
+/-- The literal original coordinate entry X ⟨g,i,j⟩, independent of the
+rank tests on these entries. Definitionally the same polynomial as in
+cotypeOwnerRaw1352, with no dependency on the former rank-test module. -/
+noncomputable def x2LiteralOwnerMatrix0225 {K : Type u} [Field K]
+    {G : Type v} {b : ℕ} {m : G → ℕ} (g : G) :
+    Matrix (Fin b) (Fin (m g)) (MvPolynomial (Σ u : G, Fin b × Fin (m u)) K) :=
+  Matrix.of fun i j => X ⟨g,i,j⟩
+
+/-- Evaluation of actual selected owner banks uses only the original
+coefficient table, basis coordinates, and polynomial variable evaluation.
+No pivot, generic-open or physical (77) rank-test theorem is imported. -/
+theorem x2_ambient_literal_read0225 {K : Type u} {G : Type v} [Field K]
+    {b : ℕ} {m : G → ℕ} (U : G → Submodule K (Fin b → K))
+    (hU : ∀u,finrank K (U u)=m u) :
+    ∃ x : (Σ u : G, Fin b × Fin (m u)) → K,
+      ∀ u, ((x2LiteralOwnerMatrix0225 u).map (eval x)).mulVecLin.range=U u := by
+  classical
+  let E (u : G) : (Fin (m u) → K) ≃ₗ[K] U u :=
+    LinearEquiv.ofFinrankEq _ _ ((Module.finrank_fintype_fun_eq_card K).trans
+      ((Fintype.card_fin (m u)).trans (hU u).symm))
+  let L (u : G) := (U u).subtype.comp (E u).toLinearMap
+  let x : (Σ u : G, Fin b × Fin (m u)) → K := fun q => (L q.1).toMatrix' q.2.1 q.2.2
+  refine ⟨x,fun u => ?_⟩
+  have hMap : (x2LiteralOwnerMatrix0225 u).map (eval x) = (L u).toMatrix' := by
+    ext i j
+    change (eval x) (X (⟨u,i,j⟩ : Σ g : G, Fin b × Fin (m g))) = x ⟨u,i,j⟩
+    exact eval_X _
+  have hL : (L u).toMatrix'.mulVecLin = L u := by
+    apply LinearMap.ext
+    intro v
+    exact LinearMap.toMatrix'_mulVec (L u) v
+  rw [hMap,hL]
+  ext y
+  constructor
+  · rintro ⟨v,rfl⟩
+    exact (E u v).property
+  · intro hy
+    obtain ⟨v,hv⟩ := (E u).surjective ⟨y,hy⟩
+    exact ⟨v,congrArg Subtype.val hv⟩
+
+variable {K : Type} [Field K]
+
+/-- At the original five physical planes, install fresh g.Out and its
+pairwise actual intersections in the same ambient coefficients. -/
+theorem x2_paper_ambient_receiver0225 {a b R : ℕ} (ha : 0<a)
+    (G : Equiv.Perm (Fin a)) (idx : Fin 6↪Fin a)
+    (hNext : idx 4=finRotate a (idx 3))
+    (hOut : idx 5=(G.trans (finRotate a)) (idx 3))
+    (X : Fin 5→Submodule K (Fin b→K))
+    (hSpan : X 4 ⊔ X 3=⊤) :
+    let M := balancedOwner100 a R
+    let d := fun g=>M g+M (finRotate a g)-b
+    let out := G.trans (finRotate a)
+    let _g := idx 3
+    (∀ u,2≤d u) → (∀ u,d u<b-M (out u)) →
+    (∀ u : Fin 5,finrank K (X u)=M (idx u.castSucc)) →
+    ∃ (x : (Σ u : Fin a, Fin b × Fin (M u))→K) (GO : Submodule K (Fin b→K)),
+      (∀ u : Fin 5,((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (idx u.castSucc)).map (eval x)).mulVecLin.range=X u) ∧
+      ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (idx 5)).map (eval x)).mulVecLin.range=GO ∧
+      GO⊔X 3=⊤ ∧ finrank K GO=M (idx 5) ∧
+      Disjoint (X 3⊓X 4) (X 3⊓GO) := by
+  classical
+  intro M d out g hD hDout hX
+  have hg : finrank K (X 3)=M g := hX 3
+  have hGN : finrank K (X 4)=M (finRotate a g) := by
+    have h := hX 4
+    change finrank K (X 4)=M (idx 4) at h
+    rwa [hNext] at h
+  obtain ⟨GO,hGO,hDGO,hGNdim,hGOdim,hDis⟩ :=
+    x2_paper_same_receiver_banks2159 ha G g (X 3) (X 4) hSpan hD hDout hg hGN
+  let X₆ : Fin 6→Submodule K (Fin b→K) := Fin.lastCases GO X
+  have hX₆cast (i : Fin 5) : X₆ i.castSucc=X i := by
+    change Fin.lastCases GO X i.castSucc=X i
+    exact Fin.lastCases_castSucc i
+  have hX₆last : X₆ (Fin.last 5)=GO := by
+    change Fin.lastCases GO X (Fin.last 5)=GO
+    exact Fin.lastCases_last
+  have hX₆ (u : Fin 6) : finrank K (X₆ u)=M (idx u) := by
+    refine Fin.lastCases ?_ (fun i=>?_) u
+    · change finrank K GO=M (idx 5)
+      rw [hOut]
+      exact hDGO
+    · rw [hX₆cast]
+      exact hX i
+  obtain ⟨hM,_,_⟩ := x2_paper_floor_cotype2159 ha G hD hDout
+  let Xall (u : Fin a) : Submodule K (Fin b→K) :=
+    if hu : u∈Set.range idx then X₆ hu.choose else
+      Submodule.span K (Set.range (fun l : Fin (M u) =>
+        Pi.basisFun K (Fin b) (Fin.castLE (hM u) l)))
+  have hXa (u : Fin a) : finrank K (Xall u)=M u := by
+    unfold Xall
+    by_cases hu : u∈Set.range idx
+    · rw [dif_pos hu,hX₆,hu.choose_spec]
+    · rw [dif_neg hu]
+      exact (finrank_span_eq_card
+        ((Pi.basisFun K (Fin b)).linearIndependent.comp _ (Fin.castLE_injective (hM u)))).trans
+        (Fintype.card_fin _)
+  obtain ⟨x,hx₁⟩ := x2_ambient_literal_read0225 Xall hXa
+  have hx (u : Fin 6) :
+      ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (idx u)).map (eval x)).mulVecLin.range=X₆ u := by
+    rw [hx₁]
+    have hu : idx u∈Set.range idx := ⟨u,rfl⟩
+    unfold Xall
+    rw [dif_pos hu,idx.injective hu.choose_spec]
+  have hx' (u : Fin 5) :
+      ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (idx u.castSucc)).map (eval x)).mulVecLin.range=X u := by
+    exact (hx u.castSucc).trans (hX₆cast u)
+  refine ⟨x,GO,hx',?_,hGO,?_,hDis⟩
+  · exact (hx (Fin.last 5)).trans hX₆last
+  · rw [hOut]
+    exact hDGO
+
+#print axioms x2_ambient_literal_read0225
+#print axioms x2_paper_ambient_receiver0225
+end RectangularH3.X2
+
+
+=== X2StarlessShortAmbient0225 SHA b41853a30551fcc73782b138cae1a761313e2a5485e0c6e0243d3a699e933fda ===
+import X2StarlessShortOutNext0058
+import X2PaperAmbientReceiver0225
+import Mathlib.Tactic.FinCases
+
+namespace RectangularH3.X2
+open LinearMap Module Submodule TensorProduct Matrix MvPolynomial RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+variable {k B Qi Ti C Qj Tj I J U UC : Type}
+  [Field k] [Infinite k] [Fintype B] [Fintype Qi] [Fintype Ti]
+  [DecidableEq B] [DecidableEq Qi] [DecidableEq Ti]
+  [Fintype C] [Fintype Qj] [Fintype Tj] [IsEmpty Tj]
+  [Fintype U] [Fintype UC] [Fintype I] [Fintype J] [DecidableEq J]
+local notation "Fi" => B ⊕ (Qi ⊕ Ti)
+local notation "Fj" => C ⊕ (Qj ⊕ Tj)
+local notation "Ej" => (Fj → k)
+
+/-- The literal (77) + short H₀ witness in the single original six-owner
+ambient coefficient table. No owner chart is changed by transport. -/
+theorem x2_starless_short_ambient0225
+    {a b R : ℕ} (ha₀ : 0<a) (G : Equiv.Perm (Fin a)) (idx : Fin 6↪Fin a)
+    (hNext : idx 4=finRotate a (idx 3))
+    (hOut : idx 5=(G.trans (finRotate a)) (idx 3))
+    (hD : ∀ u,2≤balancedOwner100 a R u+balancedOwner100 a R (finRotate a u)-b)
+    (hDout : ∀ u,balancedOwner100 a R u+balancedOwner100 a R (finRotate a u)-b
+      < b-balancedOwner100 a R ((G.trans (finRotate a)) u))
+    (d r m dNext dOut : ℕ) (hr : r≤d)
+    (hbudget : 2*d-r≤Fintype.card B) (hgt : d<Fintype.card B)
+    (hCap : d+m≤Fintype.card Fi) (hSmall : d-r≤m)
+    (sl : Fi→k) (sᵢ₀ sᵢ₁ : k) (hs : Function.Injective sl)
+    (h₀ : ∀ l : B,sl (.inl l)≠sᵢ₀) (ha : sᵢ₀≠sᵢ₁)
+    (routine : Qi→J→k) (basicSecondary : C→J→k)
+    (Ui Ug : Submodule k (Fin b→k)) (P : (Fin b→k)→ₗ[k](I→k))
+    (hPU : P.ker=Ug)
+    (hP : Function.Surjective (P.comp Ui.subtype))
+    (hUi : finrank k Ui=finrank k (Fi→k))
+    (hK : 1+d≤finrank k (I→k))
+    (hShort : Fintype.card B+Fintype.card Ti+Fintype.card (Qj⊕Tj)≤Fintype.card J)
+    (hW : d≤dNext) (hN : m≤dOut)
+    (hNextDim : dNext=d+(finrank k (Fin b→k)-finrank k Ui))
+    (hOutDim : dOut=m+(finrank k (Fin b→k)-finrank k Ui))
+    (hPos : finrank k Ug<finrank k Ui→d-r<m)
+    (sj dj : Fj→k) (sj₀ : k) (v : U→C→k) (vc : UC→C→k)
+    (hv : LinearIndependent k v) (hsep : ∀ c : C,sj (.inl c)≠sj₀)
+    (hRoom : Fintype.card U+1≤finrank k (I→k)) (hKj : finrank k (I→k)≤finrank k Ej) :
+    let M := balancedOwner100 a R
+    Fintype.card Fj=M (idx 0) → finrank k Ui=M (idx 1) → dNext=M (idx 2) →
+    finrank k Ug=M (idx 3) → dOut=M (idx 4) →
+    Fintype.card U=M (idx 0)+M (idx 1)-b →
+    let liftj : (C→k) → Ej := fun f => Sum.elim f (fun _ => 0)
+    let Wj := span k (Set.range (liftj ∘ v))
+    let Dj₀ := coordinateDiagonal (slopeDiagonal0113 sj sj₀)
+    ∃ (a₀ : (Fin (d-r)⊕Fin r)↪B) (b₀ : (Fin (d-r)⊕Fin r)→B)
+      (Del : Submodule k (J→k)) (z' : C⊕(Qj⊕Tj)→J→k)
+      (Di : LiteralDonor0134 k B (Qi⊕Ti) I J) (Ψ : (Fi→k) ≃ₗ[k] Ui)
+      (Next Out : Submodule k (Fin b→k)) (N : Submodule k (Fi→k)) (Jj : Ej→ₗ[k] (Fin b→k)),
+      let w := massStripeW1352 (k:=k) a₀ b₀
+      let wp := fun t : Fin (d-r) => w (.inl t)
+      let lift := nativeBasicLift0203 (K:=k) (B:=B) (E:=Qi⊕Ti)
+      let W := span k (Set.range (lift ∘ w))
+      let WP := span k (Set.range (lift ∘ wp))
+      let W₀ := W.map (coordinateDiagonal (slopeDiagonal0113 sl sᵢ₀))
+      let Wstar := W.map (coordinateDiagonal (slopeDiagonal0113 sl sᵢ₁))
+      let S := WP.map (coordinateDiagonal (slopeDiagonal0113 sl sᵢ₁))
+      let Jp := Ui.subtype.comp Ψ.toLinearMap
+      let Dj : LiteralDonor0134 k C (Qj⊕Tj) I J := ⟨sj,dj,(P.comp Jj)∘ownerCoordinate0453,z'⟩
+      let X : Fin 5→Submodule k (Fin b→k) := ![Jj.range,Ui,Next,Ug,Out]
+      (∀ t,b₀ t∉Set.range a₀) ∧ finrank k W=d ∧ finrank k N=m ∧
+      S≤N ∧ Disjoint N W ∧ N⊓W₀=⊥ ∧ N⊓Wstar=S ∧
+      (finrank k Ug<finrank k Ui→∃ x∈N,P (Jp x)≠0) ∧
+      finrank k Next=dNext ∧ finrank k Out=dOut ∧
+      Next ⊓ Ui=W.map Jp ∧ Out ⊓ Ui=N.map Jp ∧
+      (Next.mkQ.comp Jp).ker=W ∧ (Out.mkQ.comp Jp).ker=N ∧
+      Ui ⊔ Next=⊤ ∧ Out ⊔ Ui=⊤ ∧ Out ⊔ Ug=⊤ ∧
+      Del=span k (Set.range (z'∘Sum.inr)) ∧
+      LinearIndependent k (z'∘Sum.inr) ∧
+      (∀ u : Qj⊕Tj,Del.mkQ (z' (.inr u))=0) ∧
+      (∀ c : C,z' (.inl c)=basicSecondary c) ∧
+      Di.y=(P.comp Jp)∘literalCoordinate0330 ∧ Di.slope=sl ∧ Di.speed=sl ∧
+      (∀ q : Qi,Di.z (.inr (.inl q))=routine q) ∧
+      Function.Injective Jj ∧ Function.Surjective (P.comp Jj) ∧
+      Jj.range ⊔ Ui=⊤ ∧ Jj.range ⊔ Ug=⊤ ∧
+      (Ui.mkQ.comp Jj).ker=Wj ∧ (P.ker.mkQ.comp Jj).ker=(P.comp Jj).ker ∧
+      Disjoint (P.comp Jj).ker Wj ∧ Disjoint (P.comp Jj).ker (Wj.map Dj₀) ∧
+      (finrank k (span k (Set.range (literalCoreColumn0134 Di Dj w wp sj₀ v vc))) =
+        Fintype.card (PrimaryMark0134 B Ti (Fin (d-r)⊕Fin r) (Fin (d-r)))+
+          Fintype.card (SecondaryMark0134 Qj Tj U UC)) ∧
+      ∃ (x : (Σ u : Fin a, Fin b × Fin (M u))→k) (GO : Submodule k (Fin b→k)),
+        (∀ u : Fin 5,((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (idx u.castSucc)).map (eval x)).mulVecLin.range=X u) ∧
+        ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (idx 5)).map (eval x)).mulVecLin.range=GO ∧
+        GO⊔Ug=⊤ ∧ finrank k GO=M (idx 5) ∧ Disjoint (Ug⊓Out) (Ug⊓GO) := by
+  classical
+  intro M hCardj hDi hDn hDg hDo hUc liftj Wj Dj₀
+  have hGap : finrank k Ui≤finrank k Ug+1 := by
+    rw [hDi,hDg]
+    have hi := (balanced_owner_bounds100 ha₀ (R:=R) (idx 1)).2
+    have hg := (balanced_owner_bounds100 ha₀ (R:=R) (idx 3)).1
+    change balancedOwner100 a R (idx 1)≤balancedOwner100 a R (idx 3)+1
+    omega
+  have hLift : Function.Injective
+      (nativeBasicLift0203 (K:=k) (B:=C) (E:=Qj⊕Tj)) := by
+    intro f g hf
+    funext c
+    exact congrFun hf (.inl c)
+  have hv' : LinearIndependent k (liftj ∘ v) :=
+    hv.map' (nativeBasicLift0203 (K:=k) (B:=C) (E:=Qj⊕Tj)) (LinearMap.ker_eq_bot.mpr hLift)
+  have hWjdim : finrank k Wj=Fintype.card U := finrank_span_eq_card hv'
+  have hDim : finrank k (Ej ⧸ Wj)=finrank k ((Fin b→k) ⧸ Ui) := by
+    have h₁ := Wj.finrank_quotient_add_finrank
+    have h₂ := Ui.finrank_quotient_add_finrank
+    rw [hWjdim,Module.finrank_fintype_fun_eq_card,hCardj,hUc] at h₁
+    rw [hDi,Module.finrank_fintype_fun_eq_card,Fintype.card_fin] at h₂
+    obtain ⟨_,hPair,_⟩ := x2_paper_floor_cotype2159 ha₀ G hD hDout
+    have hPairji : b≤M (idx 0)+M (idx 1) := hPair (idx 0) (idx 1)
+    omega
+  obtain ⟨a₀,b₀,Del,z',Di,Ψ,Next,Out,N,Jj,
+    hb,hd,hm,hSN,hNW,hN0,hNs,hnz,hnd,hod,hnI,hoI,hnK,hoK,hnT,hoT,hSpan,
+    hDel,hz,hkill,hzb,hYi,hS,hD',hRi,hJ,hY,hJNextTop,hJOutTop,hJNext,hJOut,hJW,hJW₀,hH₀⟩ :=
+    x2_starless_short_actual_outnext0058 d r m dNext dOut hr hbudget hgt hCap hSmall
+      sl sᵢ₀ sᵢ₁ hs h₀ ha routine basicSecondary Ui Ug P hPU hGap hP hUi hK hShort hW hN
+      hNextDim hOutDim hPos sj dj sj₀ v vc hv hsep hRoom hKj hDim
+  let X : Fin 5→Submodule k (Fin b→k) := ![Jj.range,Ui,Next,Ug,Out]
+  have hDj : finrank k Jj.range=M (idx 0) := by
+    rw [LinearMap.finrank_range_of_inj hJ,Module.finrank_fintype_fun_eq_card]
+    exact hCardj
+  have hX (u : Fin 5) : finrank k (X u)=M (idx u.castSucc) := by
+    fin_cases u
+    · exact hDj
+    · exact hDi
+    · exact hnd.trans hDn
+    · exact hDg
+    · exact hod.trans hDo
+  obtain ⟨x,GO,hx,hxGO,hGO,hDGO,hDis⟩ :=
+    x2_paper_ambient_receiver0225 ha₀ (R:=R) G idx hNext hOut X hSpan hD hDout hX
+  exact ⟨a₀,b₀,Del,z',Di,Ψ,Next,Out,N,Jj,hb,hd,hm,hSN,hNW,hN0,hNs,hnz,hnd,hod,
+    hnI,hoI,hnK,hoK,hnT,hoT,hSpan,hDel,hz,hkill,hzb,hYi,hS,hD',hRi,hJ,hY,
+    hJNextTop,hJOutTop,hJNext,hJOut,hJW,hJW₀,hH₀,x,GO,hx,hxGO,hGO,hDGO,hDis⟩
+
+#print axioms x2_starless_short_ambient0225
+end RectangularH3.X2
+
+
+=== X2ReceiverOnAmbientRaw0225 SHA c4f9af45fbce7d99ae55644bc796199a5b3b792898482a69660f59b17883b9cf ===
+import X2FixedReceiverTarget2113
+import X2PaperOriginalLabels2159
+import X2PaperAmbientReceiver0225
+
+namespace RectangularH3.X2
+open Module Submodule LinearMap Matrix MvPolynomial RectangularH3.EarlyTransport46
+
+variable {K B T J A D U C WC : Type} [Field K]
+  [Fintype B] [Fintype T] [Fintype A] [Fintype D] [Fintype U] [Fintype C]
+  [DecidableEq B] [DecidableEq T]
+
+/-- Realize the g frame on one original six-plane ambient point.
+The five pre-existing physical planes j,i,p,g,i.Out are unchanged.
+The sixth actual bank g.Out is supplied by the original floor cotype.
+The source and scalar slots of g are retained while choosing its
+target, before the separately checked fixed SY/Pg normalization. -/
+theorem x2_receiver_on_ambient_raw0225 {a b R : ℕ} (_ha : 0<a)
+    (G : Equiv.Perm (Fin a)) (idx : Fin 6↪Fin a)
+    (hNext : idx 4=finRotate a (idx 3))
+    (hOut : idx 5=(G.trans (finRotate a)) (idx 3))
+    (X : Fin 5→Submodule K (Fin b→K))
+    (hSpan : X 4 ⊔ X 3=⊤)
+    (eps : (B⊕T) ≃ A ⊕ (D⊕U) ⊕ C) (star : T)
+    :
+    let M := balancedOwner100 a R
+    let d := fun g=>M g+M (finRotate a g)-b
+    let out := G.trans (finRotate a)
+    let g := idx 3
+    let V₃ := Fin (M (idx 3))
+    let V₁ := Fin (M (idx 4))
+    let V₂ := Fin (M (idx 5))
+    let N := Fin b
+    let CN := ((N ↪ (V₃ ⊕ V₁)) × (V₃⊕V₁))
+    let CO := ((N ↪ (V₃ ⊕ V₂)) × (V₃⊕V₂))
+    let Slot := CotypeOwnerSlot1444 B T J A D U C WC CN CO V₃
+    ∀ (x : (Σ u : Fin a, Fin b × Fin (M u))→K) (GO : Submodule K (Fin b→K)) (t : Slot→K),
+    (∀ u : Fin 5,((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (idx u.castSucc)).map (eval x)).mulVecLin.range=X u) →
+    ((x2LiteralOwnerMatrix0225 (m:=M) (b:=b) (idx 5)).map (eval x)).mulVecLin.range=GO →
+    GO⊔X 3=⊤ → finrank K GO=M (idx 5) → Disjoint (X 3⊓X 4) (X 3⊓GO) →
+    (∀ u : Fin 5,finrank K (X u)=M (idx u.castSucc)) →
+    Fintype.card A=d g →
+    Fintype.card (D⊕U)=M g+M (out g)-b →
+    M g=Fintype.card (B⊕T) →
+    (cotypeOwnerSource1444 t star eps).det≠0 →
+    ∃ v : Slot→K,
+      let Own := x2LiteralOwnerMatrix0225 (K:=K) (m:=M) (b:=b) (idx 3)
+      let Next := x2LiteralOwnerMatrix0225 (K:=K) (m:=M) (b:=b) (idx 4)
+      let Out := x2LiteralOwnerMatrix0225 (K:=K) (m:=M) (b:=b) (idx 5)
+      let Jg := (cotypeOwnerFrame1444 v star eps
+        ((cotypeUniversalIntersection1352 Own Next).map (eval x))
+        ((cotypeUniversalIntersection1352 Own Out).map (eval x)) (Own.map (eval x))).mulVecLin
+      Function.Injective Jg ∧ Jg.range=X 3 ∧
+      cotypeOwnerSource1444 v star eps=cotypeOwnerSource1444 t star eps ∧
+      (∀ l,v (.slope l)=t (.slope l)) ∧ (∀ l,v (.speed l)=t (.speed l)) ∧
+      (∀ l j,v (.third l j)=t (.third l j)) ∧ v .anchor=t .anchor := by
+  intro M d out g V₃ V₁ V₂ N CN CO Slot x GO t hx' hxO hGO hDGO₀ hDis hX hA hB hCard hDet
+  have hg : finrank K (X 3)=M g := hX 3
+  have hGN : finrank K (X 4)=M (finRotate a g) := by
+    have h := hX 4
+    change finrank K (X 4)=M (idx 4) at h
+    rwa [hNext] at h
+  have hDGO : finrank K GO=M (out g) := hDGO₀.trans (congrArg M hOut)
+  let Own := x2LiteralOwnerMatrix0225 (K:=K) (m:=M) (b:=b) (idx 3)
+  let Next := x2LiteralOwnerMatrix0225 (K:=K) (m:=M) (b:=b) (idx 4)
+  let Out := x2LiteralOwnerMatrix0225 (K:=K) (m:=M) (b:=b) (idx 5)
+  have hOwn : (Own.map (eval x)).mulVecLin.range=X 3 := hx' 3
+  have hNxt : (Next.map (eval x)).mulVecLin.range=X 4 := hx' 4
+  have hO : (Out.map (eval x)).mulVecLin.range=GO := hxO
+  obtain ⟨v,hv,hRange,hSource,hSlope,hSpeed,hThird,hAnchor⟩ :=
+    x2_fixed_receiver_target2113 t star eps Own Next Out x hDet
+      (by rw [hOwn,hNxt,sup_comm]; exact hSpan)
+      (by rw [hOwn,hO,sup_comm]; exact hGO)
+      (by rw [hOwn,hNxt,hO]; exact hDis)
+      (by rw [hOwn,hNxt,hg,hGN,Module.finrank_fintype_fun_eq_card,Fintype.card_fin]; exact hA)
+      (by rw [hOwn,hO,hg,hDGO,Module.finrank_fintype_fun_eq_card,Fintype.card_fin]; exact hB)
+      (by rw [hOwn,hg]; exact hCard)
+  let Jg := (cotypeOwnerFrame1444 v star eps
+    ((cotypeUniversalIntersection1352 Own Next).map (eval x))
+    ((cotypeUniversalIntersection1352 Own Out).map (eval x)) (Own.map (eval x))).mulVecLin
+  have hJg : Jg.range=X 3 := hRange.trans hOwn
+  exact ⟨v,hv,hJg,hSource,hSlope,hSpeed,hThird,hAnchor⟩
+
+#print axioms x2_receiver_on_ambient_raw0225
+end RectangularH3.X2
+
+
+=== X2ShortPhysicalH0OnRaw0225 SHA ce7c74eee0a6ca2ce19602675b4c4abaad1cc0cd411b4bdd0750ee806c038731 ===
+import X2MixedReceiverThirdOnRaw0143
+import X2MixedH0FinrankToRaw0143
+namespace RectangularH3.X2
+open Matrix MvPolynomial TensorProduct LinearMap Module Submodule RectangularH3.X1
+open scoped BigOperators
+variable {K G I₀ J₀ I Iphys J Ω : Type*} [Field K] [DecidableEq G] [DecidableEq J₀]
+universe uW
+variable {B Q T WP OC EC V₁ V₂ V₃ : G → Type*}
+variable {W WC : G → Type uW}
+variable [∀g,Fintype (B g)] [∀g,Fintype (Q g)] [∀g,Fintype (T g)]
+variable [∀g,DecidableEq (B g)] [∀g,DecidableEq (Q g)] [∀g,DecidableEq (T g)]
+variable [∀g,Fintype (W g)] [∀g,Fintype (V₁ g)] [∀g,Fintype (V₂ g)] [∀g,Fintype (V₃ g)]
+variable [Fintype I₀] [Fintype J₀] [Fintype I] [Fintype Iphys] [Fintype J]
+variable [∀u,Fintype (WP u)] [∀u,Fintype (WC u)]
+local notation "F" => Site0203 B Q T
+local notation "Slots" => (fun g => CotypeOwnerSlot1444 (B g) (Q g ⊕ T g) J₀ (W g) (WP g) (OC g) (EC g) (WC g) (V₁ g) (V₂ g) (V₃ g))
+local notation "Raw" => (Ω ⊕ (Σg,Slots g))
+
+theorem x2_short_physical_H0_on_raw0225
+    (star : ∀u,Option (Q u ⊕ T u)) (e : ∀u,F u ≃ W u ⊕ (WP u ⊕ OC u) ⊕ EC u)
+    (Next : ∀u,Matrix I₀ (V₁ u) (MvPolynomial Ω K))
+    (Out : ∀u,Matrix I₀ (V₂ u) (MvPolynomial Ω K))
+    (Own : ∀u,Matrix I₀ (V₃ u) (MvPolynomial Ω K))
+    (t : Raw→K) (g p i j : G) (hgp : g≠p)
+    (hig : i≠g) (hip : i≠p) (hjg : j≠g) (hjp : j≠p)
+    (SY : YTopSplit0203 K B Q T g I₀ I)
+    (eZ : J₀ ≃ (F g ⊕ F p) ⊕ J)
+    (P : (I₀→K) →ₗ[K] (Iphys→K)) (hP : Function.Surjective P)
+    (Di : LiteralDonor0134 K (B i) (Q i ⊕ T i) Iphys J)
+    (Dj : LiteralDonor0134 K (B j) (Q j ⊕ T j) Iphys J)
+    (z : ∀u,F u→J→K) (hzi : z i=Di.z) (hzj : z j=Dj.z) :
+    let SZ := cotypeOriginalThirdSplit1702 (K:=K) g p eZ
+    let R := decodeNative0203 (x2CotypeMixedNativeChart2253 star e
+      (fun x u=>(Next u).map (eval x)) (fun x u=>(Out u).map (eval x))
+      (fun x u=>(Own u).map (eval x)) t)
+    Function.Bijective (frameTop0203 SY (nativeYMarked0203 R g)) →
+    P.ker=(nativeYMarked0203 R g).range →
+    (∀u, Function.Injective (R.donor u).slope) →
+    (∀u (l : B u), (R.donor u).slope (.inl l)≠R.anchor u) →
+    (∀u (l : T u), (R.donor u).slope (.inr (.inr l))≠R.anchor u) →
+    (R.donor i).slope=Di.slope → (R.donor i).speed=Di.speed → P ∘ (R.donor i).y=Di.y →
+    (R.donor j).slope=Dj.slope → (R.donor j).speed=Dj.speed → P ∘ (R.donor j).y=Dj.y →
+    finrank K (span K (Set.range (literalCoreColumn0134 Di Dj (R.w i) (R.wp i) (R.anchor j) (R.w j) (R.wc j)))) =
+      Fintype.card (coreMark0134 (B:=B) (Q:=Q) (T:=T) (W:=W) (WP:=WP) (WC:=WC) i j) →
+    ∃ u : Raw→K, u ∘ Sum.inl=t ∘ Sum.inl ∧
+      (((nativeProfileMatrix0245 g p i j SY SZ (∅ : Finset (rawBasic0134 (B:=B)))).map
+        (bind₁ (x2CotypeMixedNativeOrigin2253 star e Next Out Own))).map (eval u)).rank =
+          Fintype.card (coreMark0134 (B:=B) (Q:=Q) (T:=T) (W:=W) (WP:=WP) (WC:=WC) i j) := by
+  classical
+  intro SZ R hY hKer hSl hB hT hSi hVi hYi hSj hVj hYj hRank
+  let N := fun x u=>(Next u).map (eval x)
+  let O := fun x u=>(Out u).map (eval x)
+  let M := fun x u=>(Own u).map (eval x)
+  obtain ⟨t',ht',hKeep,hZ,hThird⟩ := x2_mixed_receiver_third_on_raw0143 star e N O M t g p hgp eZ z
+  let A := decodeNative0203 (x2CotypeMixedNativeChart2253 star e N O M t')
+  have hYG : nativeYMarked0203 A g=nativeYMarked0203 R g := by
+    unfold nativeYMarked0203
+    rw [(hKeep g).1]
+  let hp : NativePivotGuard0203 A g p SY SZ := by
+    refine ⟨?_,hZ,?_,?_,?_⟩
+    · rwa [hYG]
+    · intro u
+      rw [(hKeep u).2.1]
+      exact hSl u
+    · intro u l
+      rw [(hKeep u).2.1,(hKeep u).2.2.2.2.2.2]
+      exact hB u l
+    · intro u l
+      rw [(hKeep u).2.1,(hKeep u).2.2.2.2.2.2]
+      exact hT u l
+  let qZ := actualNormalizedQuot0203 SZ (nativeZUsed0203 A g p) hp.zTop
+  have qi : qZ ∘ (A.donor i).z=Di.z := by
+    funext l
+    exact (hThird i hig hip l).trans (congrFun hzi l)
+  have qj : qZ ∘ (A.donor j).z=Dj.z := by
+    funext l
+    exact (hThird j hjg hjp l).trans (congrFun hzj l)
+  have hi : (A.donor i).project P qZ=Di := by
+    change LiteralDonor0134.mk (A.donor i).slope (A.donor i).speed (P ∘ (A.donor i).y) (qZ ∘ (A.donor i).z) = Di
+    rw [(hKeep i).1,(hKeep i).2.1,(hKeep i).2.2.1,hSi,hVi,hYi,qi]
+  have hj : (A.donor j).project P qZ=Dj := by
+    change LiteralDonor0134.mk (A.donor j).slope (A.donor j).speed (P ∘ (A.donor j).y) (qZ ∘ (A.donor j).z) = Dj
+    rw [(hKeep j).1,(hKeep j).2.1,(hKeep j).2.2.1,hSj,hVj,hYj,qj]
+  have hA : finrank K (span K (Set.range (literalCoreColumn0134 ((A.donor i).project P qZ)
+      ((A.donor j).project P qZ) (A.w i) (A.wp i) (A.anchor j) (A.w j) (A.wc j)))) =
+      Fintype.card (coreMark0134 (B:=B) (Q:=Q) (T:=T) (W:=W) (WP:=WP) (WC:=WC) i j) := by
+    rw [hi,hj,(hKeep i).2.2.2.1,(hKeep i).2.2.2.2.1,(hKeep j).2.2.2.2.2.2,
+      (hKeep j).2.2.2.1,(hKeep j).2.2.2.2.2.1]
+    exact hRank
+  obtain ⟨u,hu,hU⟩ := x2_mixed_H0_finrank_to_raw0143 star e Next Out Own (t' ∘ Sum.inl)
+    (fun _=>True) g p i j trivial trivial trivial SY SZ A hp
+    (fun v _=>⟨fun s=>t' (.inr ⟨v,s⟩),fun _ _=>rfl,fun _=>rfl,fun _=>rfl,
+      fun _ _=>rfl,fun _ _=>rfl,fun _ _=>rfl,fun _ _=>rfl,rfl⟩)
+    P hP (hKer.trans (congrArg LinearMap.range hYG.symm)) hA
+  exact ⟨u,hu.trans ht',hU⟩
+
+#print axioms x2_short_physical_H0_on_raw0225
+end RectangularH3.X2
+
+
+=== X2ActualNoneReceiverSource0225 SHA 843ae46edd69594da8166ecb18fc7b5c77bd98e856d3f7efacb33a1e107c1a89 ===
+import X2CotypeFixedStarlessOwner2253
+import X2JointFrameAvoidance0245
+
+namespace RectangularH3.X2
+open Matrix Module Submodule LinearMap
+
+variable {K B T J A D U E H N V₁ V₂ V₃ : Type} [Field K] [Infinite K]
+  [Fintype B] [Fintype T] [DecidableEq B] [DecidableEq T]
+  [Fintype A] [Fintype D] [IsEmpty D] [Fintype U] [Fintype E]
+local notation "F" => (B ⊕ T)
+local notation "CN" => ((N ↪ (V₃ ⊕ V₁)) × (V₃⊕V₁))
+local notation "CO" => ((N ↪ (V₃ ⊕ V₂)) × (V₃⊕V₂))
+local notation "Slot" => CotypeOwnerSlot1444 B T J A D U E H CN CO V₃
+
+/-- A full source for the literal none owner, with its exact fixed slot
+equivalence. The source W is supported on original basic coordinates;
+the outgoing source complement is genuinely disjoint and of the required
+dimension. There is no extra-point selector, even if the whole extra
+roster is empty. -/
+theorem x2_actual_none_receiver_source0225
+    (s d : F→K) (z : F→J→K) (anchor : K)
+    (e : F ≃ A ⊕ (D ⊕ U) ⊕ E) (hBasic : Fintype.card A≤Fintype.card B) :
+    ∃ t : Slot→K, (cotypeStarlessOwnerSource2253 t e).det≠0 ∧
+      (∀ l,t (.slope l)=s l) ∧ (∀ l,t (.speed l)=d l) ∧
+      (∀ l j,t (.third l j)=z l j) ∧ t .anchor=anchor := by
+  classical
+  obtain ⟨a : A ↪ B⟩ := Function.Embedding.nonempty_of_card_le hBasic
+  let ā : A ↪ F := a.trans ⟨Sum.inl,Sum.inl_injective⟩
+  let WB : Matrix B A K := fun i j => (Pi.single (a j) (1 : K) : B → K) i
+  let WL := cotypeBasicLift1444 (T:=T) WB
+  have hCols : WL.col = fun j => Pi.basisFun K F (ā j) := by
+    funext j l
+    cases l <;> simp [WL,cotypeBasicLift1444,Matrix.col,WB,Pi.basisFun_apply,Pi.single_apply,ā]
+  have hLI : LinearIndependent K WL.col := by
+    rw [hCols]
+    exact (Pi.basisFun K F).linearIndependent.comp _ ā.injective
+  let W := Submodule.span K (Set.range WL.col)
+  have hW : finrank K W = Fintype.card A := finrank_span_eq_card hLI
+  have hF : finrank K (F→K) = Fintype.card A+Fintype.card U+Fintype.card E := by
+    rw [Module.finrank_fintype_fun_eq_card,Fintype.card_congr e]
+    simp only [Fintype.card_sum,Fintype.card_eq_zero,zero_add,Nat.add_assoc]
+  obtain ⟨O,_,hO,hInf⟩ := extend_prescribed_intersections_0245
+    (⊥ : Submodule K (F→K)) (fun _ : Unit => W) (Fintype.card U) (by
+      intro i
+      change finrank K ↥((⊥ : Submodule K (F→K)) ⊔ W)+Fintype.card U≤finrank K (F→K)
+      rw [bot_sup_eq,hW,hF]
+      omega)
+  have hDis : Disjoint W O := by
+    apply Disjoint.symm
+    rw [disjoint_iff]
+    simpa only [bot_inf_eq] using hInf ()
+  have hOut : Fintype.card D + Fintype.card U = finrank K O := by
+    simpa only [finrank_bot,Fintype.card_eq_zero,zero_add] using hO.symm
+  let WP : Matrix A D K := 0
+  let WC : Matrix A H K := 0
+  obtain ⟨RO,RR,hS,_,_⟩ := x2_cotype_starless_source2253 WB WP
+    (cotypeBasicCleared1419 (s ∘ Sum.inl) anchor) W O hLI
+    (fun j=>subset_span ⟨j,rfl⟩) hDis e hOut
+  let t : Slot→K := x2CotypeLiteralSourceSlots1741 s d z anchor WB WP WC RO RR
+  exact ⟨t,hS,fun _=>rfl,fun _=>rfl,fun _ _=>rfl,rfl⟩
+
+#print axioms x2_actual_none_receiver_source0225
+end RectangularH3.X2
+
+
+=== X2ShortH0FromThreeSlots0225 SHA 7cf7cfd62fa0982a8952550568a32a23031542f704cda1758c0be4ccfeecf3e2 ===
+import X2ShortPhysicalH0OnRaw0225
+namespace RectangularH3.X2
+open Matrix MvPolynomial TensorProduct LinearMap Module Submodule RectangularH3.X1
+open scoped BigOperators
+variable {K G I₀ J₀ I Iphys J Ω : Type*} [Field K] [DecidableEq G] [DecidableEq J₀]
+universe uW
+variable {B Q T WP OC EC V₁ V₂ V₃ : G → Type*}
+variable {W WC : G → Type uW}
+variable [∀g,Fintype (B g)] [∀g,Fintype (Q g)] [∀g,Fintype (T g)]
+variable [∀g,DecidableEq (B g)] [∀g,DecidableEq (Q g)] [∀g,DecidableEq (T g)]
+variable [∀g,Fintype (W g)] [∀g,Fintype (V₁ g)] [∀g,Fintype (V₂ g)] [∀g,Fintype (V₃ g)]
+variable [Fintype I₀] [Fintype J₀] [Fintype I] [Fintype Iphys] [Fintype J]
+variable [∀u,Fintype (WP u)] [∀u,Fintype (WC u)]
+local notation "F" => Site0203 B Q T
+local notation "Slots" => (fun g => CotypeOwnerSlot1444 (B g) (Q g ⊕ T g) J₀ (W g) (WP g) (OC g) (EC g) (WC g) (V₁ g) (V₂ g) (V₃ g))
+local notation "Raw" => (Ω ⊕ (Σg,Slots g))
+
+/-- Insert the three given actual cofactor slot tables into a single literal
+raw point. Other owners use only the specified original scalar tables,
+not fictitious independent configurations or assumed pivot witnesses.
+This consumes the physical angle-frame and H₀ rank readback on these
+exact three banks and installs the same original g/p third pivot. -/
+theorem x2_short_H0_from_three_slots0225
+    (star : ∀u,Option (Q u ⊕ T u)) (e : ∀u,F u ≃ W u ⊕ (WP u ⊕ OC u) ⊕ EC u)
+    (Next : ∀u,Matrix I₀ (V₁ u) (MvPolynomial Ω K))
+    (Out : ∀u,Matrix I₀ (V₂ u) (MvPolynomial Ω K))
+    (Own : ∀u,Matrix I₀ (V₃ u) (MvPolynomial Ω K))
+    (x : Ω→K) (g p i j : G) (hgp : g≠p)
+    (hij : i≠j) (hig : i≠g) (hip : i≠p) (hjg : j≠g) (hjp : j≠p)
+    (vi : Slots i→K) (vj : Slots j→K) (vg : Slots g→K)
+    (s₀ : ∀u,F u→K) (a₀ : G→K)
+    (hSi : ∀l,vi (.slope l)=s₀ i l) (hSj : ∀l,vj (.slope l)=s₀ j l)
+    (hSg : ∀l,vg (.slope l)=s₀ g l)
+    (hAi : vi .anchor=a₀ i) (hAj : vj .anchor=a₀ j) (hAg : vg .anchor=a₀ g)
+    (hS : ∀u,Function.Injective (s₀ u))
+    (hB : ∀u (l : B u),s₀ u (.inl l)≠a₀ u)
+    (hT : ∀u (l : T u),s₀ u (.inr (.inr l))≠a₀ u)
+    (SY : YTopSplit0203 K B Q T g I₀ I) (eZ : J₀ ≃ (F g ⊕ F p) ⊕ J)
+    (P : (I₀→K)→ₗ[K](Iphys→K)) (hP : Function.Surjective P)
+    (Di : LiteralDonor0134 K (B i) (Q i ⊕ T i) Iphys J)
+    (Dj : LiteralDonor0134 K (B j) (Q j ⊕ T j) Iphys J)
+    (z : ∀u,F u→J→K) (hzi : z i=Di.z) (hzj : z j=Dj.z) :
+    let Frame (u : G) (v : Slots u→K) := cotypeMixedOwnerFrame2253 v (star u) (e u)
+      ((Next u).map (eval x)) ((Out u).map (eval x)) ((Own u).map (eval x))
+    let Jg := (Frame g vg).mulVecLin
+    let w (u : G) (v : Slots u→K) (l : W u) (b : B u) := v (.w b l)
+    let wp (l : WP i) (b : B i) := ∑ j' : W i,vi (.w b j')*vi (.wp j' l)
+    let wc (l : WC j) (b : B j) := ∑ j' : W j,vj (.w b j')*vj (.wc j' l)
+    Function.Bijective (frameTop0203 SY Jg) → P.ker=Jg.range →
+    (fun l=>vi (.slope l))=Di.slope → (fun l=>vi (.speed l))=Di.speed →
+      P ∘ (fun l row=>Frame i vi row l)=Di.y →
+    (fun l=>vj (.slope l))=Dj.slope → (fun l=>vj (.speed l))=Dj.speed →
+      P ∘ (fun l row=>Frame j vj row l)=Dj.y →
+    finrank K (span K (Set.range (literalCoreColumn0134 Di Dj (w i vi) wp (vj .anchor) (w j vj) wc))) =
+      Fintype.card (coreMark0134 (B:=B) (Q:=Q) (T:=T) (W:=W) (WP:=WP) (WC:=WC) i j) →
+    ∃ t : Raw→K, t ∘ Sum.inl=x ∧
+      (((nativeProfileMatrix0245 g p i j SY (cotypeOriginalThirdSplit1702 (K:=K) g p eZ)
+        (∅ : Finset (rawBasic0134 (B:=B)))).map
+        (bind₁ (x2CotypeMixedNativeOrigin2253 star e Next Out Own))).map (eval t)).rank =
+          Fintype.card (coreMark0134 (B:=B) (Q:=Q) (T:=T) (W:=W) (WP:=WP) (WC:=WC) i j) := by
+  classical
+  intro Frame Jg w wp wc hTop hKer hi₁ hi₂ hi₃ hj₁ hj₂ hj₃ hRank
+  let fallback (u : G) : Slots u → K
+    | .slope l => s₀ u l
+    | .speed l => s₀ u l
+    | .anchor => a₀ u
+    | _ => 0
+  let v (u : G) : Slots u→K :=
+    if h : u=i then h.symm ▸ vi else
+    if h : u=j then h.symm ▸ vj else
+    if h : u=g then h.symm ▸ vg else fallback u
+  have hiv : v i=vi := by simp [v]
+  have hjv : v j=vj := by simp [v,hij.symm]
+  have hgv : v g=vg := by simp [v,hig.symm,hjg.symm]
+  have hsv (u : G) (l : F u) : v u (.slope l)=s₀ u l := by
+    by_cases h : u=i
+    · subst u; rw [hiv]; exact hSi l
+    by_cases h' : u=j
+    · subst u; rw [hjv]; exact hSj l
+    by_cases h'' : u=g
+    · subst u; rw [hgv]; exact hSg l
+    simp only [v,dif_neg h,dif_neg h',dif_neg h'',fallback]
+  have hav (u : G) : v u .anchor=a₀ u := by
+    by_cases h : u=i
+    · subst u; rw [hiv]; exact hAi
+    by_cases h' : u=j
+    · subst u; rw [hjv]; exact hAj
+    by_cases h'' : u=g
+    · subst u; rw [hgv]; exact hAg
+    simp only [v,dif_neg h,dif_neg h',dif_neg h'',fallback]
+  let t₀ : Raw→K := Sum.elim x (fun q=>v q.1 q.2)
+  let R := decodeNative0203 (x2CotypeMixedNativeChart2253 star e
+    (fun y u=>(Next u).map (eval y)) (fun y u=>(Out u).map (eval y))
+    (fun y u=>(Own u).map (eval y)) t₀)
+  have hRead (u : G) (l : F u) (row : I₀) : (R.donor u).y l row=Frame u (v u) row l := rfl
+  have hYG : nativeYMarked0203 R g=Jg := by
+    apply LinearMap.ext
+    intro y
+    funext row
+    change (Fintype.linearCombination K (R.donor g).y) y row = (Frame g vg).mulVec y row
+    simp only [Fintype.linearCombination_apply,Matrix.mulVec,dotProduct,
+      Finset.sum_apply,Pi.smul_apply,smul_eq_mul,hRead,hgv,mul_comm]
+  have hYi : P ∘ (R.donor i).y=Di.y := by
+    change P ∘ (fun l row=>Frame i (v i) row l)=Di.y
+    rw [hiv]; exact hi₃
+  have hYj : P ∘ (R.donor j).y=Dj.y := by
+    change P ∘ (fun l row=>Frame j (v j) row l)=Dj.y
+    rw [hjv]; exact hj₃
+  have hiSlope : (R.donor i).slope=Di.slope := by
+    change (fun l=>v i (.slope l))=Di.slope
+    rw [hiv]; exact hi₁
+  have hiSpeed : (R.donor i).speed=Di.speed := by
+    change (fun l=>v i (.speed l))=Di.speed
+    rw [hiv]; exact hi₂
+  have
