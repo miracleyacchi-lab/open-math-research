@@ -1,0 +1,130 @@
+受理済み宣言の原ヘッダ（ローカル変数・定義の参照元は各相対パス）
+
+RectangularH3.ThirdG9.g9_odd_wide_grid1444
+Verified/G9/ThirdG9OddWideGrid1444.lean
+theorem g9_odd_wide_grid1444 {a b c R u q v t L : ℕ}
+    (hR : R=u+(t-q)+v*t) (hc : c=u+1+v)
+    (ht : 6≤t) (hq : 1≤q) (hqt : q≤t-2) (hv : (L-t+1)/2≤v)
+    (ha : 2*t+1≤a) (hab : a≤b) (htR : t≤R)
+    (hL : L+2=a+b) (hFour : 4*t≤L)
+    (hGap : R+t*(L-t+1)=a*b) (hCritical : a*b*c≤R*(L+c))
+    (hOdd : ((t-1)*(L-t))%2=1) (hu : u%2=0) (hm : 2≤u/2) :
+    GridSpan a b c R
+
+RectangularH3.Backwards107.valid_third_g9_odd_wide1444
+Verified/G9/ThirdG9OddWideValid1444.lean
+theorem valid_third_g9_odd_wide1444 : ∀ {a b c},
+    Strict a b c → thirdG9OddWideHit1444 a b c → GridSpan a b c (expected a b c)
+
+RectangularH3.LowDeficit.higher_actual_t0_raw_open1759
+Verified/Relink/HigherActualT0RawOpen1759Light1828Thin1419.lean
+theorem higher_actual_t0_raw_open1759
+    {Z : Type} {a b r k B E f n : ℕ}
+    (hka : k = 3+n) (hbB : k+B=b)
+    (hCoreA : 3+2*n < a) (hkT : k ≤ B/3)
+    (hCap : (a-1)*k ≤ (a-(3+2*n))*(B/3))
+    (hE2 : 2*B ≤ E) (hE3 : E ≤ 3*B)
+    (hDim : r+E = a*b) (hEF : (a-1)+(b-1)+f = E)
+    (hRoom : 2*k+E < 2*((a-1)+(b-1)))
+    (ha : 2 ≤ a) (hb : 2 ≤ b) (pa : Fin a) (pb : Fin b)
+    (vars : ((Fin r × Fin a) ⊕ (Fin r × Fin b)) ↪ Z)
+    (Q : MvPolynomial (Fin k × Fin E × Fin f) ℂ)
+    (hQ : Q ≠ 0) :
+    Nonempty (HigherActualRawGS1732 pa pb vars Q)
+
+RectangularH3.Backwards107.valid_higher_wide_sqrt_1828
+Verified/Relink/HigherWideSqrtValidDirect1444.lean
+theorem valid_higher_wide_sqrt_1828 :
+    ∀ {a b c : ℕ}, Strict a b c → higherWideSqrtHit1828 a b c →
+      GridSpan a b c (expected a b c)
+
+RectangularH3.X2.x2_cotype_native_hInv1444
+Verified/Central/X2CotypeNativeGuard1444.lean
+theorem x2_cotype_native_hInv1444 {V : G → Type*}
+    (star : ∀g,Q g ⊕ T g)
+    (e : ∀g,F g ≃ W g ⊕ (WP g ⊕ OC g) ⊕ EC g)
+    (Next : (Ω → K) → ∀g, Matrix I₀ (V₁ g) K)
+    (Out : (Ω → K) → ∀g, Matrix I₀ (V₂ g) K)
+    (Own : (Ω → K) → ∀g, Matrix I₀ (V₃ g) K)
+    (g p : G) (SY : YTopSplit0203 K B Q T g I₀ I)
+    (SZ : ZTopSplit0203 K B Q T g p J₀ J)
+    (Pnext : (Ω → K) → ∀u,(I₀ → K) →ₗ[K] (V u → K))
+    (t : Raw → K) (ht : cotypeNativeGuard1444 star e Next Out Own g p SY SZ Pnext t)
+    (π : ∀g,Equiv.Perm (B g)) :
+    ∃ t', t' ∘ Sum.inl = t ∘ Sum.inl ∧ cotypeNativeGuard1444 star e Next Out Own g p SY SZ Pnext t' ∧
+      x2CotypeNativeChart1444 star e Next Out Own t' =
+        x2CotypeNativeChart1444 star e Next Out Own t ∘ (nativeCoordPerm0203 π).symm
+
+RectangularH3.X2.actual_rado_maximal_basic1444
+Verified/Central/X2OriginalMaximalBasicHall1444.lean
+theorem actual_rado_maximal_basic1444
+    (A : X2RawReceiver0134 K G I₀ J₀ B Q T W WP WC)
+    (g p i j : G) (SY : YTopSplit0203 K B Q T g I₀ I) (SZ : ZTopSplit0203 K B Q T g p J₀ J)
+    (h : NativePivotGuard0203 A g p SY SZ)
+    (k : ℕ) (active : G → Bool) (f : (G → ℕ) → ℕ)
+    (roster : Finset (rawBasic0134 (B:=B)))
+    (hg : ∀ l∈roster,l.1≠g) (hp : ∀ l∈roster,l.1≠p) (hi : ∀ l∈roster,l.1≠i) :
+    let R := normalizedPhysicalRow0203 A g p SY SZ h
+    let H0 := Submodule.span K (Set.range (R.core i j))
+    let δ := finrank K ((I×J→K) ⧸ H0)
+    let cap := ownerCounts0113 Sigma.fst roster
+    (∀ u,active u=false → cap u=0) →
+    (∑ u : G, if active u then k else 0) ≤ δ →
+    (∀ s,s⊆roster → literalAugProfile0245 R i j s = f (ownerCounts0113 Sigma.fst s)) →
+    (∀ u,active u=true → ∃ s : Finset (rawBasic0134 (B:=B)),
+      s⊆roster ∧ (∀ l∈s,l.1=u) ∧ s.card=k ∧ δ ≤ literalAugProfile0245 R i j s) →
+    ∃ s : Finset (rawBasic0134 (B:=B)), s⊆roster ∧ s.card = min δ roster.card ∧
+      ∃ A' : X2RawReceiver0134 K G I₀ J₀ B Q T W WP WC,
+      ∃ h' : NativePivotGuard0203 A' g p SY SZ,
+      let R' := normalizedPhysicalRow0203 A' g p SY SZ h'
+      let col
+
+RectangularH3.SharedSpine.Literal.actual_case3a_grid_from_native_point
+Verified/Recovery/SharedSpineCase3aGridFromNativePoint.lean
+theorem actual_case3a_grid_from_native_point
+    {a b c μ w m p H s j : ℕ} {n q I : Type} [Fintype q] [Fintype I]
+    (hs : Strict a b c) (ha : 13 ≤ a)
+    (hF : L a b + 10 ≤ deficit a b c) (hHalf : 2*(deficit a b c-b) ≤ b) :
+    let r := expected a b c
+    let E := deficit a b c
+    let f := E-L a b
+    let k := halfK b (E-b) (a-2) f
+    ∀
+    (x : Fin r → Fin a → ℂ) (y : Fin r → Fin b → ℂ) (z : Fin r → Fin c → ℂ)
+    (pa : Fin r → Fin a) (pb : Fin r → Fin b)
+    (_hx : ∀ i, x i (pa i) ≠ 0) (_hy : ∀ i, y i (pb i) ≠ 0)
+    (N : RawIndex a b c → ℂ)
+    (er : Fin μ ⊕ n ≃ RawArm a b c r) (ec : Fin μ ⊕ q ≃ RawIndex a b c)
+    (_hPivot : ((originalNormalMatrix x y z).submatrix
+      (fun i => er (.inl i)) (fun j => ec (.inl j))).det ≠ 0)
+    (_hN : originalNormalMatrix x y z *ᵥ N = 0)
+    (_hMax : ∀ (x' : Fin r → Fin a → ℂ) (y' : Fin r → Fin b → ℂ) (z' : Fin r → Fin c → ℂ),
+      (originalNormalMatrix x' y' z').rank ≤ μ)
+    (_hMaxNormal : ∀ (x' : Fin r → Fin a → ℂ) (y' : Fin r → Fin b → ℂ)
+      (z' : Fin r → Fin c → ℂ) (N' : RawIndex a b c → ℂ),
+      (originalNormalMatrix x' y' z').rank = μ → originalNormalMatrix x' y' z' *ᵥ N' = 0 →
+      finrank ℂ (LinearMap.range (rawNormal N')) ≤ p)
+    (_hp : finrank ℂ (LinearMap.range (rawNormal N)) = p)
+    (keep : Fin w ↪ Fin r) (_ow : {i : Fin r // i ∉ Set.range keep})
+    (bU : ∀ i, Basis I ℂ (rawPairZeroChart (pa i) (pb i)))
+    (localRows : ∀ i : {i : Fin r // i ∉ Set.range keep}, Fin w → rawPairZeroChart (pa i.val) (pb i.val))
+    (_hOut : ∀ i : {i : Fin r // i ∉ Set.range keep},
+      Matrix.det (Matrix.of (fun t l : Fin w =>
+        rawNormal N (z (keep l)) (pairD (x i.val) (localRows i t).val.1
+          (y i.val) (localRows i t).val.2))) ≠ 0)
+    (_hW : ∀ i, (actual_static_support_restriction N (x i) (y i) (fun t => (bU i t).val)).rank = w)
+    (_hMaxW : ∀ (x' : Fin r → Fin a → ℂ) (y' : Fin r → Fin b → ℂ) (z' : Fin r → Fin c → ℂ)
+      (N' : RawIndex a b c → ℂ), (∀ i, x' i (pa i) ≠ 0) → (∀ i, y' i (pb i) ≠ 0) →
+      (originalNormalMatrix x' y' z').rank = μ → originalNormalMatrix x' y' z' *ᵥ N' = 0 →
+      finrank ℂ (LinearMap.range (rawNormal N')) = p →
+      ∀ i, (actual_static_support_restriction N' (x' i) (y' i) (fun t => (bU i t).val)).rank ≤ w)
+    (_hw : 0 < w) (_hDepth : m+j+w = (a-1)+(b-1))
+    (_hpw : p = w+s) (_hEH : E = p+H)
+    (_hSchubert : k*(m+j)*s ≤ p*H)
+    (_hRadial : finrank ℂ (radialSpan x y) = r)
+    (_hV : ∀ i, finrank ℂ (LinearMap.range (((radialSpan x y).mkQ.comp
+      (pairDLinear (x i) (y i))).comp (rawPairZeroChart (pa i) (pb i)).subtype)) = (a-1)+(b-1))
+    (_hRad : ∀ i, finrank ℂ ((actualRawJ (x i) (y i) (z i) (rawNormal N)
+      (rawPairZeroChart (pa i) (pb i))).map (((radialSpan x y).mkQ.comp
+      (pairDLinear (x i) (y i))).comp (rawPairZeroChart (pa i) (pb i)).subtype)) = m) ,
+    GridSpan a b c r
