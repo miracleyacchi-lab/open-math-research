@@ -1,0 +1,12 @@
+import ThirdG9OddActualPairLocal1328
+import ThirdG9MixedSpecialTagExact1616
+import ThirdG9OddOrdinaryTag1300
+import ThirdG9OddNativeEdge1328
+import ThirdG9OddRetainedSelector1328
+import ThirdG9OddIncomingClean1300
+import ThirdG9MixedReceiverRows1521
+import ThirdG9MixedSpecialRank1521
+import ThirdG9MixedOrdinaryBookRank1616
+import ThirdG9OddNativePairHeads1328
+
+theorem mixed_pair_header1741 : True := trivial
