@@ -1,0 +1,7 @@
+# P30 native/fresh実同値受理（非空実残存の監査別）
+前根 fe79120611e5c227877e5c3fa7d94c62ff805c04 P29。
+P30 = scopeAfterGroupedShift0411 = afterHit scopeAfterActiveShift0338 activeGroupedHit0411。
+RectangularH3.Backwards107.official_after_grouped_shift_0411 : H3Exact ↔ Ends scopeAfterGroupedShift0411。
+source 7793312cbc89fc5d5fa5daf1bb384a8596b4047c121c3330b21de9dcaf1171f7、native/fresh olean a477b3d7f6e1b280247e2f4a4b490037c000f0c76c881304be0cd03cc6283fb9。6795 mains, 11715 companions, frontier 0。P30 delta archive SHA256 39b8ad3eeb03abeccf1eba383f73f131f1e71af073984725814ee32074e81057。
+actual Valid activeGroupedHit0411 を正式消費。P30GlobalRankTop0411: 93祖先、P30AllRankTopInputs0411 とその13葉の厳密同値。7,55,64;199のP28所属+Cap、真右端、grouped hitが受理済み。P29 nonactive証明進行中。実新規非空性はこれを受理してから報告する。
+全域H3Exactの無条件証明は未完成。第4版等の原本は変更なし。
