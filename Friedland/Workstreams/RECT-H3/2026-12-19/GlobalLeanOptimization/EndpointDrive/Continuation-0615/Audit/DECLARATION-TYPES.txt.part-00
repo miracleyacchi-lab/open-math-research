@@ -1,0 +1,1600 @@
+
+=== M3Rotate0615 SHA 6513a4ad8e8bbc5ec1c57467395e898363ae1d43af79cbce27fe374fa97f66ef ===
+import M3FiniteCheck0534
+
+namespace RectangularH3.Backwards107.M3Check0534
+open scoped BigOperators Nat
+open EarlyTransport46
+
+private theorem next_rotate (i k : Fin 7) :
+    finRotate 7 (i+k)=finRotate 7 i+k := by
+  revert i k
+  decide +kernel
+
+private theorem prev_rotate (i k : Fin 7) :
+    (finRotate 7).symm (i+k)=(finRotate 7).symm i+k := by
+  revert i k
+  decide +kernel
+
+theorem budget_rotate0615 {n : ℕ} {M : Fin 7→ℕ} {d : Fin 7→Fin n}
+    {A : Fin 7→Fin 7→ℕ} (h : GroupedBudget0411 7 17 29 M d A) (k : Fin 7) :
+    GroupedBudget0411 7 17 29 (fun i=>M (i+k)) (fun i=>d (i+k))
+      (fun i g=>A (i+k) (g+k)) := by
+  obtain ⟨hR,hrow,hchunk,hleg,hM,hct,hfull,hclass,hsize,hslot,hX⟩ := h
+  have hq (j : Fin n) (g : Fin 7) :
+      groupedQuota0411 (fun i=>d (i+k)) (fun i g=>A (i+k) (g+k)) j g=
+      groupedQuota0411 d A j (g+k) := by
+    unfold groupedQuota0411
+    exact Fintype.sum_equiv (Equiv.addRight k) _ _ (fun _=>rfl)
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  · rw [←hR]
+    exact Fintype.sum_equiv (Equiv.addRight k) _ _ (fun _=>rfl)
+  · intro i
+    change (∑ g,A (i+k) (g+k))=M (i+k)
+    rw [←hrow (i+k)]
+    exact Fintype.sum_equiv (Equiv.addRight k) _ _ (fun _=>rfl)
+  · exact fun i g=>hchunk (i+k) (g+k)
+  · intro i g hh
+    obtain ⟨h1,h2⟩:=hleg (i+k) (g+k) hh
+    refine ⟨?_,?_⟩
+    · intro he
+      exact h1 (by rw [he])
+    · intro he
+      exact h2 (by rw [next_rotate,he])
+  · exact fun g=>hM (g+k)
+  · intro g
+    simpa only [prev_rotate] using hct (g+k)
+  · intro g
+    simpa only [prev_rotate] using hfull (g+k)
+  · intro i
+    simpa only [next_rotate] using hclass (i+k)
+  · intro g j hh
+    simp only [hq] at hh
+    simpa only [prev_rotate] using hsize (g+k) j hh
+  · intro g
+    simp only [hq]
+    simpa only [prev_rotate] using hslot (g+k)
+  · intro g
+    simp only [hq]
+    simpa only [prev_rotate] using hX (g+k)
+
+theorem budget_max_front0615 {n : ℕ} {M : Fin 7→ℕ} {d : Fin 7→Fin n}
+    {A : Fin 7→Fin 7→ℕ} (h : GroupedBudget0411 7 17 29 M d A) :
+    ∃ M' : Fin 7→ℕ, ∃ d' : Fin 7→Fin n, ∃ A' : Fin 7→Fin 7→ℕ,
+      GroupedBudget0411 7 17 29 M' d' A' ∧ ∀ i,(d' i).val≤(d' 0).val := by
+  classical
+  obtain ⟨k,hk,hmax⟩ := Finset.exists_max_image Finset.univ (fun i:Fin 7 => (d i).val) Finset.univ_nonempty
+  refine ⟨fun i=>M (i+k),fun i=>d (i+k),fun i g=>A (i+k) (g+k),budget_rotate0615 h k,?_⟩
+  intro i
+  simpa only [zero_add] using hmax (i+k) (Finset.mem_univ _)
+
+#print axioms budget_max_front0615
+end RectangularH3.Backwards107.M3Check0534
+
+
+=== M3FlatClass0615 SHA bf5bcb9e4629f478e9c5a8ea4167bbc7360d740792d22ed34621af3216862bf5 ===
+import M3FiniteCheck0534
+namespace RectangularH3.Backwards107.M3Check0534
+open scoped BigOperators Nat
+open EarlyTransport46
+
+def flatCheap0615 (x0 x1 x2 x3 x4 x5 x6 : ℕ) : Bool :=
+  let M0 := 8-(x1+x3+x5)
+  let M1 := 8-(x2+x4+x6)
+  let M2 := 8-(x3+x5+x0)
+  let M3 := 8-(x4+x6+x1)
+  let M4 := 8-(x5+x0+x2)
+  let M5 := 8-(x6+x1+x3)
+  let M6 := 8-(x0+x2+x4)
+  let N0 := (7-M0)*(17-(M0+M6))-(29-M0-M6)
+  let N1 := (7-M1)*(17-(M1+M0))-(29-M1-M0)
+  let N2 := (7-M2)*(17-(M2+M1))-(29-M2-M1)
+  let N3 := (7-M3)*(17-(M3+M2))-(29-M3-M2)
+  let N4 := (7-M4)*(17-(M4+M3))-(29-M4-M3)
+  let N5 := (7-M5)*(17-(M5+M4))-(29-M5-M4)
+  let N6 := (7-M6)*(17-(M6+M5))-(29-M6-M5)
+  decide (M0≤7 ∧ M1≤7 ∧ M2≤7 ∧ M3≤7 ∧ M4≤7 ∧ M5≤7 ∧ M6≤7 ∧
+    (0<M0 → x0+1≤M0) ∧ (0<M1 → x1+1≤M1) ∧ (0<M2 → x2+1≤M2) ∧ (0<M3 → x3+1≤M3) ∧ (0<M4 → x4+1≤M4) ∧ (0<M5 → x5+1≤M5) ∧ (0<M6 → x6+1≤M6) ∧
+    N0+N1+N2+N3+N4+N5+N6≤x0*M0+x1*M1+x2*M2+x3*M3+x4*M4+x5*M5+x6*M6)
+
+theorem flatCheap_sound0615 (w : Fin 7→ℕ) (h : ownerValid w) :
+    flatCheap0615 (w 0) (w 1) (w 2) (w 3) (w 4) (w 5) (w 6)=true := by
+  obtain ⟨hM,_,_,hedge,htotal⟩:=h
+  have hp (i : Fin 7) : 0<owner w i → w i+1≤owner w i := by
+    intro hi
+    obtain ⟨g,hg⟩:=hedge i hi
+    exact hg.2.2.2
+  simp only [Fin.sum_univ_succ] at htotal
+  unfold flatCheap0615
+  apply decide_eq_true
+  refine ⟨hM 0,hM 1,hM 2,hM 3,hM 4,hM 5,hM 6,hp 0,hp 1,hp 2,hp 3,hp 4,hp 5,hp 6,?_⟩
+  change need (owner w) 0 + need (owner w) 1 + need (owner w) 2 + need (owner w) 3 + need (owner w) 4 + need (owner w) 5 + need (owner w) 6≤w 0*owner w 0 + w 1*owner w 1 + w 2*owner w 2 + w 3*owner w 3 + w 4*owner w 4 + w 5*owner w 5 + w 6*owner w 6
+  change need (owner w) 0+(need (owner w) 1+(need (owner w) 2+(need (owner w) 3+(need (owner w) 4+(need (owner w) 5+(need (owner w) 6))))))≤w 0*owner w 0+(w 1*owner w 1+(w 2*owner w 2+(w 3*owner w 3+(w 4*owner w 4+(w 5*owner w 5+(w 6*owner w 6)))))) at htotal
+  omega
+
+def words0615 (mx : ℕ) : ℕ → ℕ → List (List ℕ)
+  | 0,total => if total=0 then [[]] else []
+  | n+1,total => (List.range (min mx total+1)).flatMap
+       fun x => (words0615 mx n (total-x)).map (fun l=>x::l)
+
+theorem words_complete0615 (mx : ℕ) (l : List ℕ) (h : ∀ x∈l,x≤mx) :
+    l ∈ words0615 mx l.length l.sum := by
+  induction l with
+  | nil => simp [words0615]
+  | cons x xs ih =>
+    have hx := h x (List.mem_cons_self)
+    have hxs : ∀ y∈xs,y≤mx := fun y hy=>h y (List.mem_cons_of_mem x hy)
+    simp only [List.length_cons,List.sum_cons,words0615,List.mem_flatMap]
+    refine ⟨x,?_,?_⟩
+    · simp only [List.mem_range]
+      omega
+    · rw [Nat.add_sub_cancel_left]
+      exact List.mem_map.mpr ⟨xs,ih hxs,rfl⟩
+
+def ownerWord0615 (l : List ℕ) : Bool :=
+  flatCheap0615 (l[0]?.getD 0) (l[1]?.getD 0) (l[2]?.getD 0) (l[3]?.getD 0)
+    (l[4]?.getD 0) (l[5]?.getD 0) (l[6]?.getD 0)
+
+def candidates0615 : List (List ℕ) := [
+  [2,0,0,1,2,2,2],
+  [2,0,0,2,2,1,2],
+  [2,0,1,2,1,1,2],
+  [2,1,0,0,2,2,2],
+  [2,1,0,1,1,2,2],
+  [2,1,0,1,2,1,2],
+  [2,1,0,1,2,2,1],
+  [2,1,0,2,2,1,1],
+  [2,1,1,0,1,2,2],
+  [2,1,1,1,1,1,2],
+  [2,1,1,1,2,1,1],
+  [2,1,1,2,1,0,2],
+  [2,1,1,2,1,1,1],
+  [2,1,1,2,2,0,1],
+  [2,1,2,1,0,1,2],
+  [2,1,2,2,0,0,2],
+  [2,1,2,2,1,0,1],
+  [2,2,0,0,1,2,2],
+  [2,2,0,0,2,2,1],
+  [2,2,0,1,2,1,1],
+  [2,2,1,0,0,2,2],
+  [2,2,1,0,1,1,2],
+  [2,2,1,0,1,2,1],
+  [2,2,1,1,0,1,2],
+  [2,2,1,1,1,1,1],
+  [2,2,1,1,2,1,0],
+  [2,2,1,2,1,0,1],
+  [2,2,1,2,2,0,0],
+  [2,2,2,0,0,1,2],
+  [2,2,2,1,0,0,2],
+  [2,2,2,1,0,1,1],
+  [2,2,2,1,1,0,1],
+  [2,2,2,2,0,0,1],
+  [2,2,2,2,1,0,0],
+  [3,2,1,1,1,0,1]]
+
+def classified0615 (m : ℕ) : Bool :=
+  (words0615 m 6 (9-m)).all fun xs=>
+      !ownerWord0615 (m::xs) || candidates0615.contains (m::xs)
+
+#print axioms flatCheap_sound0615
+#print axioms words_complete0615
+end RectangularH3.Backwards107.M3Check0534
+
+
+=== M3ClassMax240615 SHA 65f4cddd8697b30884074c9a4ffb87d6a46ff784eedbf9672a2f58e023d58f20 ===
+import M3FlatClass0615
+namespace RectangularH3.Backwards107.M3Check0534
+set_option maxRecDepth 10000
+theorem classified_max2_0615 : classified0615 2=true := by decide +kernel
+theorem classified_max4_0615 : classified0615 4=true := by decide +kernel
+#print axioms classified_max2_0615
+#print axioms classified_max4_0615
+end RectangularH3.Backwards107.M3Check0534
+
+
+=== M3Canonical0615 SHA 9b7b6d1abf090b15a08cf7da69151d4a8cd7bb5b8911049541ae30cf4fa9096e ===
+import M3Rotate0615
+import M3ClassMax240615
+namespace RectangularH3.Backwards107.M3Check0534
+set_option maxRecDepth 10000
+theorem classified_max3_0615 : classified0615 3=true := by decide +kernel
+#print axioms classified_max3_0615
+end RectangularH3.Backwards107.M3Check0534
+
+namespace RectangularH3.Backwards107.M3Check0534
+open scoped BigOperators Nat
+
+def word0615 (w : Fin 7→ℕ) : List ℕ := [w 0,w 1,w 2,w 3,w 4,w 5,w 6]
+
+theorem word_get0615 (w : Fin 7→ℕ) (i : Fin 7) :
+    ((word0615 w)[i.val]?).getD 0=w i := by
+  fin_cases i <;> rfl
+
+theorem word_rotate0615 (w : Fin 7→ℕ) (k : Fin 7) :
+    word0615 (fun i=>w (i+k))=(word0615 w).drop k.val++(word0615 w).take k.val := by
+  fin_cases k <;> rfl
+
+theorem classify_word0615 (w : Fin 7→ℕ) (hD : ∀ i,w i≤4)
+    (hSum : (∑ i,w i)=9) (hValid : ownerValid w)
+    (hmax : ∀ i,w i≤w 0) : word0615 w ∈ candidates0615 := by
+  let xs := [w 1,w 2,w 3,w 4,w 5,w 6]
+  have hx : ∀ x∈xs,x≤w 0 := by
+    intro x hx
+    simp [xs] at hx
+    rcases hx with rfl|rfl|rfl|rfl|rfl|rfl
+    · exact hmax 1
+    · exact hmax 2
+    · exact hmax 3
+    · exact hmax 4
+    · exact hmax 5
+    · exact hmax 6
+
+  have hS := hSum
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one] at hS
+  change w 0+(w 1+(w 2+(w 3+(w 4+(w 5+w 6)))))=9 at hS
+  have hxs : xs.sum=9-w 0 := by
+    simp [xs]
+    omega
+  have hl : 2≤w 0 := by
+    by_contra! hn
+    have hsum : (∑ i,w i)≤∑ i : Fin 7,(1:ℕ) := Finset.sum_le_sum
+      (fun i _=>by have:=hmax i;omega)
+    simp [hSum] at hsum
+  have hu := hD 0
+  have hC : classified0615 (w 0)=true := by
+    have hcases : w 0=2 ∨ w 0=3 ∨ w 0=4 := by omega
+    rcases hcases with he|he|he
+    · rw [he];exact classified_max2_0615
+    · rw [he];exact classified_max3_0615
+    · rw [he];exact classified_max4_0615
+  have hm := words_complete0615 (w 0) xs hx
+  rw [hxs] at hm
+  change xs∈words0615 (w 0) 6 (9-w 0) at hm
+  have hc := List.all_eq_true.mp hC xs hm
+  have ho : ownerWord0615 (w 0::xs)=true := flatCheap_sound0615 w hValid
+  change (!ownerWord0615 (w 0::xs) || candidates0615.contains (w 0::xs))=true at hc
+  rw [ho] at hc
+  apply List.contains_iff_mem.mp
+  simpa [word0615,xs] using hc
+
+def canon0615 : List (List ℕ) := [
+  [2,1,1,2,1,1,1],
+  [2,2,0,1,2,1,1],
+  [2,2,1,0,1,2,1],
+  [2,2,1,1,1,1,1],
+  [2,2,1,1,2,1,0],
+  [2,2,1,2,1,0,1],
+  [2,2,1,2,2,0,0],
+  [2,2,2,1,0,1,1],
+  [2,2,2,1,1,0,1],
+  [2,2,2,2,0,0,1],
+  [2,2,2,2,1,0,0],
+  [3,2,1,1,1,0,1]]
+
+theorem canon_complete0615 :
+    candidates0615.all (fun l=>(List.finRange 7).any
+      (fun k=>canon0615.contains (l.drop k.val++l.take k.val)))=true := by decide +kernel
+
+theorem budget_canonical0615 {n : ℕ} {M : Fin 7→ℕ} {d : Fin 7→Fin n}
+    {A : Fin 7→Fin 7→ℕ} (h : GroupedBudget0411 7 17 29 M d A) :
+    ∃ M' : Fin 7→ℕ, ∃ d' : Fin 7→Fin n, ∃ A' : Fin 7→Fin 7→ℕ,
+      GroupedBudget0411 7 17 29 M' d' A' ∧
+      word0615 (fun i=>(d' i).val)∈canon0615 := by
+  obtain ⟨M',d',A',h',hMax⟩:=budget_max_front0615 h
+  obtain ⟨hD,hS,_,hValid⟩:=owner_necessary h'
+  let w : Fin 7→ℕ := fun i=>(d' i).val
+  have hw : word0615 w∈candidates0615 := classify_word0615 w hD hS hValid hMax
+  have hc := List.all_eq_true.mp canon_complete0615 (word0615 w) hw
+  obtain ⟨k,_,hk⟩:=List.any_eq_true.mp hc
+  refine ⟨fun i=>M' (i+k),fun i=>d' (i+k),fun i g=>A' (i+k) (g+k),budget_rotate0615 h' k,?_⟩
+  change word0615 (fun i=>w (i+k))∈canon0615
+  rw [word_rotate0615]
+  exact List.contains_iff_mem.mp hk
+
+#print axioms classify_word0615
+#print axioms budget_canonical0615
+end RectangularH3.Backwards107.M3Check0534
+
+
+=== M3TwoCapsBound0615 SHA 44c3e26afb89dd6c848260bd58a9fd0dafc9a9684da47412df342350a39e0abf ===
+import M3FiniteCheck0534
+namespace RectangularH3.Backwards107.M3Check0534
+open scoped BigOperators Nat
+
+def packetMass0615 (W : Fin 7→ℕ) (ρ : Fin 7→Fin 7) (g : Fin 7) : ℕ :=
+  ∑ i, if ρ i=g then W i else 0
+
+theorem two_caps_bound0615 (N W : Fin 7→ℕ) (ρ : Fin 7→Fin 7)
+    (p q : Fin 7) (C : ℕ) (hpq : p≠q) (hN : ∀ g,g≠p→g≠q→N g≤C) :
+    (∑ g,min (N g) (packetMass0615 W ρ g))≤
+      min (N p) (packetMass0615 W ρ p)+min (N q) (packetMass0615 W ρ q)+
+        ∑ i,if ρ i≠p ∧ ρ i≠q ∧ 0<W i then C else 0 := by
+  classical
+  let U (g : Fin 7) := min (N g) (packetMass0615 W ρ g)
+  let B (g : Fin 7) := ∑ i : Fin 7,if ρ i=g ∧ g≠p ∧ g≠q ∧ 0<W i then C else 0
+  have hlocal (g : Fin 7) (hgp : g≠p) (hgq : g≠q) : U g≤B g := by
+    by_cases hm : packetMass0615 W ρ g=0
+    · simp [U,hm]
+    have hex : ∃ i : Fin 7, 0<(if ρ i=g then W i else 0) := by
+      by_contra! hn
+      have hz (i : Fin 7) : (if ρ i=g then W i else 0)=0 := Nat.eq_zero_of_le_zero (hn i)
+      apply hm
+      exact Finset.sum_eq_zero (fun i _=>hz i)
+    obtain ⟨i,hi⟩:=hex
+    have he : ρ i=g := by by_contra! hne; simp [hne] at hi
+    have hw : 0<W i := by simpa [he] using hi
+    calc
+      U g ≤ N g := min_le_left _ _
+      _ ≤ C := hN g hgp hgq
+      _ ≤ B g := by
+        have hh := Finset.single_le_sum
+          (f:=fun i : Fin 7=>if ρ i=g ∧ g≠p ∧ g≠q ∧ 0<W i then C else 0)
+          (fun i _=>Nat.zero_le _) (Finset.mem_univ i)
+        simpa [he,hgp,hgq,hw,B] using hh
+  have hpt (g : Fin 7) : U g≤(if g=p then U p else 0)+(if g=q then U q else 0)+B g := by
+    by_cases hp : g=p
+    · subst g
+      simp [hpq]
+    by_cases hq : g=q
+    · subst g
+      simp [Ne.symm hpq]
+    · simpa [hp,hq] using hlocal g hp hq
+  have hB : (∑ g : Fin 7,B g)=
+      ∑ i : Fin 7,if ρ i≠p ∧ ρ i≠q ∧ 0<W i then C else 0 := by
+    unfold B
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.sum_eq_single (ρ i)]
+    · simp
+    · intro g _ hne
+      have h : ρ i≠g := Ne.symm hne
+      simp [h]
+    · simp
+  change (∑ g,U g)≤_
+  calc
+    _ ≤ ∑ g : Fin 7,((if g=p then U p else 0)+(if g=q then U q else 0)+B g) :=
+      Finset.sum_le_sum (fun g _=>hpt g)
+    _ = U p+U q+(∑ g : Fin 7,B g) := by
+      simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+    _ = _ := by rw [hB]
+
+#print axioms two_caps_bound0615
+end RectangularH3.Backwards107.M3Check0534
+
+
+=== M3TwoCaps0615 SHA 5814bc3429fbfd2ec5fb278608df4f1e0eb3f67aa9ded1c8dc8ac696e2620e16 ===
+import M3TwoCapsBound0615
+namespace RectangularH3.Backwards107.M3Check0534
+open scoped BigOperators Nat
+theorem high_total_two_caps0615 (w : Fin 7→ℕ) (ρ : Fin 7→Fin 7)
+    (p q : Fin 7) (C : ℕ) (hpq : p≠q)
+    (hN : ∀ g,g≠p→g≠q→need (owner w) g≤C) (h : highFeasible w ρ) :
+    (∑ g,need (owner w) g)≤lowTotal (owner w) w+
+      (min (need (owner w) p) (highMass (owner w) w ρ p)+
+       min (need (owner w) q) (highMass (owner w) w ρ q)+
+       ∑ i : Fin 7,if ρ i≠p ∧ ρ i≠q ∧ 0<(if 2≤w i then w i*owner w i else 0)
+         then C else 0) := by
+  let W (i : Fin 7) := if 2≤w i then w i*owner w i else 0
+  let N := need (owner w)
+  have hW (g : Fin 7) : packetMass0615 W ρ g=highMass (owner w) w ρ g := by
+    unfold packetMass0615 highMass W
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases hw : 2≤w i <;> by_cases hg : ρ i=g <;> simp [hw,hg]
+  have hbound := two_caps_bound0615 N W ρ p q C hpq hN
+  simp only [hW,N,W] at hbound
+  have hres := h.2.2
+  change (∑ g,residual (owner w) w ρ g)≤lowTotal (owner w) w at hres
+  have hsplit : ∀ g,need (owner w) g=residual (owner w) w ρ g+
+      min (need (owner w) g) (highMass (owner w) w ρ g) := by
+    intro g
+    unfold residual
+    exact (Nat.sub_add_min_cancel _ _).symm
+  calc
+    (∑ g,need (owner w) g) =
+      (∑ g,residual (owner w) w ρ g)+∑ g,min (need (owner w) g) (highMass (owner w) w ρ g) := by
+        rw [←Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl (fun g _=>hsplit g)
+    _ ≤ _ := Nat.add_le_add hres hbound
+
+#print axioms high_total_two_caps0615
+end RectangularH3.Backwards107.M3Check0534
+
+namespace RectangularH3.Backwards107.M3Check0534
+open scoped BigOperators Nat
+
+def wordVector0615 (l : List ℕ) : Fin 7→ℕ := fun i=>l[i.val]?.getD 0
+
+def routeCode0615 (p q g : Fin 7) : Fin 3 :=
+  if g=p then 0 else if g=q then 1 else 2
+
+theorem routeCode_zero0615 (p q g : Fin 7) :
+    routeCode0615 p q g=0 ↔ g=p := by
+  by_cases hp : g=p
+  · simp [routeCode0615,hp]
+  · by_cases hq : g=q <;> simp [routeCode0615,hp,hq]
+
+theorem routeCode_one0615 (p q g : Fin 7) (hpq : p≠q) :
+    routeCode0615 p q g=1 ↔ g=q := by
+  by_cases hp : g=p
+  · subst g
+    simp [routeCode0615,hpq]
+  · by_cases hq : g=q
+    · subst g
+      simp [routeCode0615,hp]
+    · simp [routeCode0615,hp,hq]
+
+theorem routeCode_two0615 (p q g : Fin 7) :
+    routeCode0615 p q g=2 ↔ g≠p ∧ g≠q := by
+  by_cases hp : g=p
+  · simp [routeCode0615,hp]
+  · by_cases hq : g=q
+    · subst g
+      simp [routeCode0615,hp]
+    · simp [routeCode0615,hp,hq]
+
+#print axioms routeCode_zero0615
+#print axioms routeCode_one0615
+#print axioms routeCode_two0615
+end RectangularH3.Backwards107.M3Check0534
+
+
+=== M3Profiles00615 SHA 94b0827f38edb7dad0b44cd44ced171ba9d218eacce770db0977a0b4b9e910c2 ===
+import M3TwoCaps0615
+namespace RectangularH3.Backwards107.M3Check0534
+open scoped BigOperators Nat
+
+private def v0 : Fin 7→ℕ := wordVector0615 [2,1,1,2,1,1,1]
+
+private theorem unsplit0 : unsplit v0 := by decide +kernel
+private theorem capOther0 : ∀ g : Fin 7,g≠2→g≠0→need (owner v0) g≤6 := by decide +kernel
+private theorem needSum0 : (∑ g,need (owner v0) g)=37 := by decide +kernel
+private theorem lowSum0 : lowTotal (owner v0) v0=20 := by decide +kernel
+
+private theorem mass0 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v0) v0 ρ g = (if ρ 0=g then 8 else 0) + (if ρ 3=g then 10 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 8 else 0)+((if 2≤1 ∧ ρ 1=g then 5 else 0)+((if 2≤1 ∧ ρ 2=g then 3 else 0)+((if 2≤2 ∧ ρ 3=g then 10 else 0)+((if 2≤1 ∧ ρ 4=g then 4 else 0)+((if 2≤1 ∧ ρ 5=g then 4 else 0)+((if 2≤1 ∧ ρ 6=g then 4 else 0)))))))=_
+  simp
+
+private theorem outside0 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠2 ∧ ρ i≠0 ∧ 0<(if 2≤v0 i then v0 i*owner v0 i else 0) then 6 else 0) =
+      (if ρ 0≠2 ∧ ρ 0≠0 then 6 else 0) + (if ρ 3≠2 ∧ ρ 3≠0 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠2 ∧ ρ 0≠0 ∧ 0<8 then 6 else 0)+((if ρ 1≠2 ∧ ρ 1≠0 ∧ 0<0 then 6 else 0)+((if ρ 2≠2 ∧ ρ 2≠0 ∧ 0<0 then 6 else 0)+((if ρ 3≠2 ∧ ρ 3≠0 ∧ 0<10 then 6 else 0)+((if ρ 4≠2 ∧ ρ 4≠0 ∧ 0<0 then 6 else 0)+((if ρ 5≠2 ∧ ρ 5≠0 ∧ 0<0 then 6 else 0)+((if ρ 6≠2 ∧ ρ 6≠0 ∧ 0<0 then 6 else 0)))))))=_
+  simp
+
+private theorem capCheck0 : ∀ z0 z3 : Fin 3,
+    20+(min 15 ((if z0=0 then 8 else 0) + (if z3=0 then 10 else 0))+
+        min 6 ((if z0=1 then 8 else 0) + (if z3=1 then 10 else 0))+
+        ((if z0=2 then 6 else 0) + (if z3=2 then 6 else 0)))<37 := by decide +kernel
+
+theorem profile0_0615 : unsplit (wordVector0615 [2,1,1,2,1,1,1]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,1,1,2,1,1,1]) ρ := by
+  refine ⟨unsplit0,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v0 ρ 2 0 6 (by decide) capOther0 hρ
+  rw [needSum0,lowSum0,mass0 ρ 2,mass0 ρ 0,outside0] at hh
+  change 37≤20+(min 15 ((if ρ 0=2 then 8 else 0) + (if ρ 3=2 then 10 else 0))+
+    min 6 ((if ρ 0=0 then 8 else 0) + (if ρ 3=0 then 10 else 0))+
+    ((if ρ 0≠2 ∧ ρ 0≠0 then 6 else 0) + (if ρ 3≠2 ∧ ρ 3≠0 then 6 else 0))) at hh
+  have hbad := capCheck0 (routeCode0615 2 0 (ρ 0)) (routeCode0615 2 0 (ρ 3))
+  have hpq : (2:Fin 7)≠0 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile0_0615
+
+private def v1 : Fin 7→ℕ := wordVector0615 [2,2,0,1,2,1,1]
+
+private theorem unsplit1 : unsplit v1 := by decide +kernel
+private theorem capOther1 : ∀ g : Fin 7,g≠3→g≠0→need (owner v1) g≤6 := by decide +kernel
+private theorem needSum1 : (∑ g,need (owner v1) g)=38 := by decide +kernel
+private theorem lowSum1 : lowTotal (owner v1) v1=11 := by decide +kernel
+
+private theorem mass1 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v1) v1 ρ g = (if ρ 0=g then 8 else 0) + (if ρ 1=g then 10 else 0) + (if ρ 4=g then 10 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 8 else 0)+((if 2≤2 ∧ ρ 1=g then 10 else 0)+((if 2≤0 ∧ ρ 2=g then 0 else 0)+((if 2≤1 ∧ ρ 3=g then 3 else 0)+((if 2≤2 ∧ ρ 4=g then 10 else 0)+((if 2≤1 ∧ ρ 5=g then 4 else 0)+((if 2≤1 ∧ ρ 6=g then 4 else 0)))))))=_
+  simp; omega
+
+private theorem outside1 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠3 ∧ ρ i≠0 ∧ 0<(if 2≤v1 i then v1 i*owner v1 i else 0) then 6 else 0) =
+      (if ρ 0≠3 ∧ ρ 0≠0 then 6 else 0) + (if ρ 1≠3 ∧ ρ 1≠0 then 6 else 0) + (if ρ 4≠3 ∧ ρ 4≠0 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠3 ∧ ρ 0≠0 ∧ 0<8 then 6 else 0)+((if ρ 1≠3 ∧ ρ 1≠0 ∧ 0<10 then 6 else 0)+((if ρ 2≠3 ∧ ρ 2≠0 ∧ 0<0 then 6 else 0)+((if ρ 3≠3 ∧ ρ 3≠0 ∧ 0<0 then 6 else 0)+((if ρ 4≠3 ∧ ρ 4≠0 ∧ 0<10 then 6 else 0)+((if ρ 5≠3 ∧ ρ 5≠0 ∧ 0<0 then 6 else 0)+((if ρ 6≠3 ∧ ρ 6≠0 ∧ 0<0 then 6 else 0)))))))=_
+  simp; omega
+
+private theorem capCheck1 : ∀ z0 z1 z4 : Fin 3,
+    11+(min 18 ((if z0=0 then 8 else 0) + (if z1=0 then 10 else 0) + (if z4=0 then 10 else 0))+
+        min 6 ((if z0=1 then 8 else 0) + (if z1=1 then 10 else 0) + (if z4=1 then 10 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0) + (if z4=2 then 6 else 0)))<38 := by decide +kernel
+
+theorem profile1_0615 : unsplit (wordVector0615 [2,2,0,1,2,1,1]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,2,0,1,2,1,1]) ρ := by
+  refine ⟨unsplit1,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v1 ρ 3 0 6 (by decide) capOther1 hρ
+  rw [needSum1,lowSum1,mass1 ρ 3,mass1 ρ 0,outside1] at hh
+  change 38≤11+(min 18 ((if ρ 0=3 then 8 else 0) + (if ρ 1=3 then 10 else 0) + (if ρ 4=3 then 10 else 0))+
+    min 6 ((if ρ 0=0 then 8 else 0) + (if ρ 1=0 then 10 else 0) + (if ρ 4=0 then 10 else 0))+
+    ((if ρ 0≠3 ∧ ρ 0≠0 then 6 else 0) + (if ρ 1≠3 ∧ ρ 1≠0 then 6 else 0) + (if ρ 4≠3 ∧ ρ 4≠0 then 6 else 0))) at hh
+  have hbad := capCheck1 (routeCode0615 3 0 (ρ 0)) (routeCode0615 3 0 (ρ 1)) (routeCode0615 3 0 (ρ 4))
+  have hpq : (3:Fin 7)≠0 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile1_0615
+
+private def v2 : Fin 7→ℕ := wordVector0615 [2,2,1,0,1,2,1]
+
+private theorem unsplit2 : unsplit v2 := by decide +kernel
+private theorem capOther2 : ∀ g : Fin 7,g≠4→g≠0→need (owner v2) g≤6 := by decide +kernel
+private theorem needSum2 : (∑ g,need (owner v2) g)=38 := by decide +kernel
+private theorem lowSum2 : lowTotal (owner v2) v2=11 := by decide +kernel
+
+private theorem mass2 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v2) v2 ρ g = (if ρ 0=g then 8 else 0) + (if ρ 1=g then 10 else 0) + (if ρ 5=g then 10 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 8 else 0)+((if 2≤2 ∧ ρ 1=g then 10 else 0)+((if 2≤1 ∧ ρ 2=g then 4 else 0)+((if 2≤0 ∧ ρ 3=g then 0 else 0)+((if 2≤1 ∧ ρ 4=g then 3 else 0)+((if 2≤2 ∧ ρ 5=g then 10 else 0)+((if 2≤1 ∧ ρ 6=g then 4 else 0)))))))=_
+  simp; omega
+
+private theorem outside2 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠4 ∧ ρ i≠0 ∧ 0<(if 2≤v2 i then v2 i*owner v2 i else 0) then 6 else 0) =
+      (if ρ 0≠4 ∧ ρ 0≠0 then 6 else 0) + (if ρ 1≠4 ∧ ρ 1≠0 then 6 else 0) + (if ρ 5≠4 ∧ ρ 5≠0 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠4 ∧ ρ 0≠0 ∧ 0<8 then 6 else 0)+((if ρ 1≠4 ∧ ρ 1≠0 ∧ 0<10 then 6 else 0)+((if ρ 2≠4 ∧ ρ 2≠0 ∧ 0<0 then 6 else 0)+((if ρ 3≠4 ∧ ρ 3≠0 ∧ 0<0 then 6 else 0)+((if ρ 4≠4 ∧ ρ 4≠0 ∧ 0<0 then 6 else 0)+((if ρ 5≠4 ∧ ρ 5≠0 ∧ 0<10 then 6 else 0)+((if ρ 6≠4 ∧ ρ 6≠0 ∧ 0<0 then 6 else 0)))))))=_
+  simp; omega
+
+private theorem capCheck2 : ∀ z0 z1 z5 : Fin 3,
+    11+(min 18 ((if z0=0 then 8 else 0) + (if z1=0 then 10 else 0) + (if z5=0 then 10 else 0))+
+        min 6 ((if z0=1 then 8 else 0) + (if z1=1 then 10 else 0) + (if z5=1 then 10 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0) + (if z5=2 then 6 else 0)))<38 := by decide +kernel
+
+theorem profile2_0615 : unsplit (wordVector0615 [2,2,1,0,1,2,1]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,2,1,0,1,2,1]) ρ := by
+  refine ⟨unsplit2,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v2 ρ 4 0 6 (by decide) capOther2 hρ
+  rw [needSum2,lowSum2,mass2 ρ 4,mass2 ρ 0,outside2] at hh
+  change 38≤11+(min 18 ((if ρ 0=4 then 8 else 0) + (if ρ 1=4 then 10 else 0) + (if ρ 5=4 then 10 else 0))+
+    min 6 ((if ρ 0=0 then 8 else 0) + (if ρ 1=0 then 10 else 0) + (if ρ 5=0 then 10 else 0))+
+    ((if ρ 0≠4 ∧ ρ 0≠0 then 6 else 0) + (if ρ 1≠4 ∧ ρ 1≠0 then 6 else 0) + (if ρ 5≠4 ∧ ρ 5≠0 then 6 else 0))) at hh
+  have hbad := capCheck2 (routeCode0615 4 0 (ρ 0)) (routeCode0615 4 0 (ρ 1)) (routeCode0615 4 0 (ρ 5))
+  have hpq : (4:Fin 7)≠0 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile2_0615
+end RectangularH3.Backwards107.M3Check0534
+
+
+=== M3Profiles120615 SHA d0a7076fb8e34b72268181ca8f08059d1128c3e45a684be9d238b9c904eb208d ===
+import M3TwoCaps0615
+namespace RectangularH3.Backwards107.M3Check0534
+open scoped BigOperators Nat
+
+private def v3 : Fin 7→ℕ := wordVector0615 [2,2,1,1,1,1,1]
+
+private theorem unsplit3 : unsplit v3 := by decide +kernel
+private theorem capOther3 : ∀ g : Fin 7,g≠0→g≠3→need (owner v3) g≤6 := by decide +kernel
+private theorem needSum3 : (∑ g,need (owner v3) g)=34 := by decide +kernel
+private theorem lowSum3 : lowTotal (owner v3) v3=20 := by decide +kernel
+
+private theorem mass3 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v3) v3 ρ g = (if ρ 0=g then 8 else 0) + (if ρ 1=g then 10 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 8 else 0)+((if 2≤2 ∧ ρ 1=g then 10 else 0)+((if 2≤1 ∧ ρ 2=g then 4 else 0)+((if 2≤1 ∧ ρ 3=g then 4 else 0)+((if 2≤1 ∧ ρ 4=g then 4 else 0)+((if 2≤1 ∧ ρ 5=g then 4 else 0)+((if 2≤1 ∧ ρ 6=g then 4 else 0)))))))=_
+  simp
+
+private theorem outside3 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠0 ∧ ρ i≠3 ∧ 0<(if 2≤v3 i then v3 i*owner v3 i else 0) then 6 else 0) =
+      (if ρ 0≠0 ∧ ρ 0≠3 then 6 else 0) + (if ρ 1≠0 ∧ ρ 1≠3 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠0 ∧ ρ 0≠3 ∧ 0<8 then 6 else 0)+((if ρ 1≠0 ∧ ρ 1≠3 ∧ 0<10 then 6 else 0)+((if ρ 2≠0 ∧ ρ 2≠3 ∧ 0<0 then 6 else 0)+((if ρ 3≠0 ∧ ρ 3≠3 ∧ 0<0 then 6 else 0)+((if ρ 4≠0 ∧ ρ 4≠3 ∧ 0<0 then 6 else 0)+((if ρ 5≠0 ∧ ρ 5≠3 ∧ 0<0 then 6 else 0)+((if ρ 6≠0 ∧ ρ 6≠3 ∧ 0<0 then 6 else 0)))))))=_
+  simp
+
+private theorem capCheck3 : ∀ z0 z1 : Fin 3,
+    20+(min 6 ((if z0=0 then 8 else 0) + (if z1=0 then 10 else 0))+
+        min 6 ((if z0=1 then 8 else 0) + (if z1=1 then 10 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0)))<34 := by decide +kernel
+
+theorem profile3_0615 : unsplit (wordVector0615 [2,2,1,1,1,1,1]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,2,1,1,1,1,1]) ρ := by
+  refine ⟨unsplit3,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v3 ρ 0 3 6 (by decide) capOther3 hρ
+  rw [needSum3,lowSum3,mass3 ρ 0,mass3 ρ 3,outside3] at hh
+  change 34≤20+(min 6 ((if ρ 0=0 then 8 else 0) + (if ρ 1=0 then 10 else 0))+
+    min 6 ((if ρ 0=3 then 8 else 0) + (if ρ 1=3 then 10 else 0))+
+    ((if ρ 0≠0 ∧ ρ 0≠3 then 6 else 0) + (if ρ 1≠0 ∧ ρ 1≠3 then 6 else 0))) at hh
+  have hbad := capCheck3 (routeCode0615 0 3 (ρ 0)) (routeCode0615 0 3 (ρ 1))
+  have hpq : (0:Fin 7)≠3 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile3_0615
+
+private def v4 : Fin 7→ℕ := wordVector0615 [2,2,1,1,2,1,0]
+
+private theorem unsplit4 : unsplit v4 := by decide +kernel
+private theorem capOther4 : ∀ g : Fin 7,g≠6→g≠0→need (owner v4) g≤6 := by decide +kernel
+private theorem needSum4 : (∑ g,need (owner v4) g)=39 := by decide +kernel
+private theorem lowSum4 : lowTotal (owner v4) v4=13 := by decide +kernel
+
+private theorem mass4 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v4) v4 ρ g = (if ρ 0=g then 8 else 0) + (if ρ 1=g then 10 else 0) + (if ρ 4=g then 8 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 8 else 0)+((if 2≤2 ∧ ρ 1=g then 10 else 0)+((if 2≤1 ∧ ρ 2=g then 4 else 0)+((if 2≤1 ∧ ρ 3=g then 4 else 0)+((if 2≤2 ∧ ρ 4=g then 8 else 0)+((if 2≤1 ∧ ρ 5=g then 5 else 0)+((if 2≤0 ∧ ρ 6=g then 0 else 0)))))))=_
+  simp; omega
+
+private theorem outside4 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠6 ∧ ρ i≠0 ∧ 0<(if 2≤v4 i then v4 i*owner v4 i else 0) then 6 else 0) =
+      (if ρ 0≠6 ∧ ρ 0≠0 then 6 else 0) + (if ρ 1≠6 ∧ ρ 1≠0 then 6 else 0) + (if ρ 4≠6 ∧ ρ 4≠0 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠6 ∧ ρ 0≠0 ∧ 0<8 then 6 else 0)+((if ρ 1≠6 ∧ ρ 1≠0 ∧ 0<10 then 6 else 0)+((if ρ 2≠6 ∧ ρ 2≠0 ∧ 0<0 then 6 else 0)+((if ρ 3≠6 ∧ ρ 3≠0 ∧ 0<0 then 6 else 0)+((if ρ 4≠6 ∧ ρ 4≠0 ∧ 0<8 then 6 else 0)+((if ρ 5≠6 ∧ ρ 5≠0 ∧ 0<0 then 6 else 0)+((if ρ 6≠6 ∧ ρ 6≠0 ∧ 0<0 then 6 else 0)))))))=_
+  simp; omega
+
+private theorem capCheck4 : ∀ z0 z1 z4 : Fin 3,
+    13+(min 15 ((if z0=0 then 8 else 0) + (if z1=0 then 10 else 0) + (if z4=0 then 8 else 0))+
+        min 8 ((if z0=1 then 8 else 0) + (if z1=1 then 10 else 0) + (if z4=1 then 8 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0) + (if z4=2 then 6 else 0)))<39 := by decide +kernel
+
+theorem profile4_0615 : unsplit (wordVector0615 [2,2,1,1,2,1,0]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,2,1,1,2,1,0]) ρ := by
+  refine ⟨unsplit4,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v4 ρ 6 0 6 (by decide) capOther4 hρ
+  rw [needSum4,lowSum4,mass4 ρ 6,mass4 ρ 0,outside4] at hh
+  change 39≤13+(min 15 ((if ρ 0=6 then 8 else 0) + (if ρ 1=6 then 10 else 0) + (if ρ 4=6 then 8 else 0))+
+    min 8 ((if ρ 0=0 then 8 else 0) + (if ρ 1=0 then 10 else 0) + (if ρ 4=0 then 8 else 0))+
+    ((if ρ 0≠6 ∧ ρ 0≠0 then 6 else 0) + (if ρ 1≠6 ∧ ρ 1≠0 then 6 else 0) + (if ρ 4≠6 ∧ ρ 4≠0 then 6 else 0))) at hh
+  have hbad := capCheck4 (routeCode0615 6 0 (ρ 0)) (routeCode0615 6 0 (ρ 1)) (routeCode0615 6 0 (ρ 4))
+  have hpq : (6:Fin 7)≠0 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile4_0615
+
+private def v5 : Fin 7→ℕ := wordVector0615 [2,2,1,2,1,0,1]
+
+private theorem unsplit5 : unsplit v5 := by decide +kernel
+private theorem capOther5 : ∀ g : Fin 7,g≠5→g≠6→need (owner v5) g≤6 := by decide +kernel
+private theorem needSum5 : (∑ g,need (owner v5) g)=39 := by decide +kernel
+private theorem lowSum5 : lowTotal (owner v5) v5=13 := by decide +kernel
+
+private theorem mass5 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v5) v5 ρ g = (if ρ 0=g then 8 else 0) + (if ρ 1=g then 10 else 0) + (if ρ 3=g then 8 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 8 else 0)+((if 2≤2 ∧ ρ 1=g then 10 else 0)+((if 2≤1 ∧ ρ 2=g then 4 else 0)+((if 2≤2 ∧ ρ 3=g then 8 else 0)+((if 2≤1 ∧ ρ 4=g then 5 else 0)+((if 2≤0 ∧ ρ 5=g then 0 else 0)+((if 2≤1 ∧ ρ 6=g then 4 else 0)))))))=_
+  simp; omega
+
+private theorem outside5 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠5 ∧ ρ i≠6 ∧ 0<(if 2≤v5 i then v5 i*owner v5 i else 0) then 6 else 0) =
+      (if ρ 0≠5 ∧ ρ 0≠6 then 6 else 0) + (if ρ 1≠5 ∧ ρ 1≠6 then 6 else 0) + (if ρ 3≠5 ∧ ρ 3≠6 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠5 ∧ ρ 0≠6 ∧ 0<8 then 6 else 0)+((if ρ 1≠5 ∧ ρ 1≠6 ∧ 0<10 then 6 else 0)+((if ρ 2≠5 ∧ ρ 2≠6 ∧ 0<0 then 6 else 0)+((if ρ 3≠5 ∧ ρ 3≠6 ∧ 0<8 then 6 else 0)+((if ρ 4≠5 ∧ ρ 4≠6 ∧ 0<0 then 6 else 0)+((if ρ 5≠5 ∧ ρ 5≠6 ∧ 0<0 then 6 else 0)+((if ρ 6≠5 ∧ ρ 6≠6 ∧ 0<0 then 6 else 0)))))))=_
+  simp; omega
+
+private theorem capCheck5 : ∀ z0 z1 z3 : Fin 3,
+    13+(min 15 ((if z0=0 then 8 else 0) + (if z1=0 then 10 else 0) + (if z3=0 then 8 else 0))+
+        min 8 ((if z0=1 then 8 else 0) + (if z1=1 then 10 else 0) + (if z3=1 then 8 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0) + (if z3=2 then 6 else 0)))<39 := by decide +kernel
+
+theorem profile5_0615 : unsplit (wordVector0615 [2,2,1,2,1,0,1]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,2,1,2,1,0,1]) ρ := by
+  refine ⟨unsplit5,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v5 ρ 5 6 6 (by decide) capOther5 hρ
+  rw [needSum5,lowSum5,mass5 ρ 5,mass5 ρ 6,outside5] at hh
+  change 39≤13+(min 15 ((if ρ 0=5 then 8 else 0) + (if ρ 1=5 then 10 else 0) + (if ρ 3=5 then 8 else 0))+
+    min 8 ((if ρ 0=6 then 8 else 0) + (if ρ 1=6 then 10 else 0) + (if ρ 3=6 then 8 else 0))+
+    ((if ρ 0≠5 ∧ ρ 0≠6 then 6 else 0) + (if ρ 1≠5 ∧ ρ 1≠6 then 6 else 0) + (if ρ 3≠5 ∧ ρ 3≠6 then 6 else 0))) at hh
+  have hbad := capCheck5 (routeCode0615 5 6 (ρ 0)) (routeCode0615 5 6 (ρ 1)) (routeCode0615 5 6 (ρ 3))
+  have hpq : (5:Fin 7)≠6 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile5_0615
+end RectangularH3.Backwards107.M3Check0534
+
+namespace RectangularH3.Backwards107.M3Check0534
+open scoped BigOperators Nat
+
+private def v6 : Fin 7→ℕ := wordVector0615 [2,2,1,2,2,0,0]
+
+private theorem unsplit6 : unsplit v6 := by decide +kernel
+private theorem capOther6 : ∀ g : Fin 7,g≠6→g≠0→need (owner v6) g≤6 := by decide +kernel
+private theorem needSum6 : (∑ g,need (owner v6) g)=40 := by decide +kernel
+private theorem lowSum6 : lowTotal (owner v6) v6=4 := by decide +kernel
+
+private theorem mass6 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v6) v6 ρ g = (if ρ 0=g then 8 else 0) + (if ρ 1=g then 10 else 0) + (if ρ 3=g then 8 else 0) + (if ρ 4=g then 10 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 8 else 0)+((if 2≤2 ∧ ρ 1=g then 10 else 0)+((if 2≤1 ∧ ρ 2=g then 4 else 0)+((if 2≤2 ∧ ρ 3=g then 8 else 0)+((if 2≤2 ∧ ρ 4=g then 10 else 0)+((if 2≤0 ∧ ρ 5=g then 0 else 0)+((if 2≤0 ∧ ρ 6=g then 0 else 0)))))))=_
+  simp; omega
+
+private theorem outside6 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠6 ∧ ρ i≠0 ∧ 0<(if 2≤v6 i then v6 i*owner v6 i else 0) then 6 else 0) =
+      (if ρ 0≠6 ∧ ρ 0≠0 then 6 else 0) + (if ρ 1≠6 ∧ ρ 1≠0 then 6 else 0) + (if ρ 3≠6 ∧ ρ 3≠0 then 6 else 0) + (if ρ 4≠6 ∧ ρ 4≠0 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠6 ∧ ρ 0≠0 ∧ 0<8 then 6 else 0)+((if ρ 1≠6 ∧ ρ 1≠0 ∧ 0<10 then 6 else 0)+((if ρ 2≠6 ∧ ρ 2≠0 ∧ 0<0 then 6 else 0)+((if ρ 3≠6 ∧ ρ 3≠0 ∧ 0<8 then 6 else 0)+((if ρ 4≠6 ∧ ρ 4≠0 ∧ 0<10 then 6 else 0)+((if ρ 5≠6 ∧ ρ 5≠0 ∧ 0<0 then 6 else 0)+((if ρ 6≠6 ∧ ρ 6≠0 ∧ 0<0 then 6 else 0)))))))=_
+  simp; omega
+
+private theorem capCheck6 : ∀ z0 z1 z3 z4 : Fin 3,
+    4+(min 18 ((if z0=0 then 8 else 0) + (if z1=0 then 10 else 0) + (if z3=0 then 8 else 0) + (if z4=0 then 10 else 0))+
+        min 8 ((if z0=1 then 8 else 0) + (if z1=1 then 10 else 0) + (if z3=1 then 8 else 0) + (if z4=1 then 10 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0) + (if z3=2 then 6 else 0) + (if z4=2 then 6 else 0)))<40 := by decide +kernel
+
+theorem profile6_0615 : unsplit (wordVector0615 [2,2,1,2,2,0,0]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,2,1,2,2,0,0]) ρ := by
+  refine ⟨unsplit6,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v6 ρ 6 0 6 (by decide) capOther6 hρ
+  rw [needSum6,lowSum6,mass6 ρ 6,mass6 ρ 0,outside6] at hh
+  change 40≤4+(min 18 ((if ρ 0=6 then 8 else 0) + (if ρ 1=6 then 10 else 0) + (if ρ 3=6 then 8 else 0) + (if ρ 4=6 then 10 else 0))+
+    min 8 ((if ρ 0=0 then 8 else 0) + (if ρ 1=0 then 10 else 0) + (if ρ 3=0 then 8 else 0) + (if ρ 4=0 then 10 else 0))+
+    ((if ρ 0≠6 ∧ ρ 0≠0 then 6 else 0) + (if ρ 1≠6 ∧ ρ 1≠0 then 6 else 0) + (if ρ 3≠6 ∧ ρ 3≠0 then 6 else 0) + (if ρ 4≠6 ∧ ρ 4≠0 then 6 else 0))) at hh
+  have hbad := capCheck6 (routeCode0615 6 0 (ρ 0)) (routeCode0615 6 0 (ρ 1)) (routeCode0615 6 0 (ρ 3)) (routeCode0615 6 0 (ρ 4))
+  have hpq : (6:Fin 7)≠0 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile6_0615
+
+private def v7 : Fin 7→ℕ := wordVector0615 [2,2,2,1,0,1,1]
+
+private theorem unsplit7 : unsplit v7 := by decide +kernel
+private theorem capOther7 : ∀ g : Fin 7,g≠4→g≠5→need (owner v7) g≤6 := by decide +kernel
+private theorem needSum7 : (∑ g,need (owner v7) g)=39 := by decide +kernel
+private theorem lowSum7 : lowTotal (owner v7) v7=13 := by decide +kernel
+
+private theorem mass7 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v7) v7 ρ g = (if ρ 0=g then 8 else 0) + (if ρ 1=g then 10 else 0) + (if ρ 2=g then 8 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 8 else 0)+((if 2≤2 ∧ ρ 1=g then 10 else 0)+((if 2≤2 ∧ ρ 2=g then 8 else 0)+((if 2≤1 ∧ ρ 3=g then 5 else 0)+((if 2≤0 ∧ ρ 4=g then 0 else 0)+((if 2≤1 ∧ ρ 5=g then 4 else 0)+((if 2≤1 ∧ ρ 6=g then 4 else 0)))))))=_
+  simp; omega
+
+private theorem outside7 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠4 ∧ ρ i≠5 ∧ 0<(if 2≤v7 i then v7 i*owner v7 i else 0) then 6 else 0) =
+      (if ρ 0≠4 ∧ ρ 0≠5 then 6 else 0) + (if ρ 1≠4 ∧ ρ 1≠5 then 6 else 0) + (if ρ 2≠4 ∧ ρ 2≠5 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠4 ∧ ρ 0≠5 ∧ 0<8 then 6 else 0)+((if ρ 1≠4 ∧ ρ 1≠5 ∧ 0<10 then 6 else 0)+((if ρ 2≠4 ∧ ρ 2≠5 ∧ 0<8 then 6 else 0)+((if ρ 3≠4 ∧ ρ 3≠5 ∧ 0<0 then 6 else 0)+((if ρ 4≠4 ∧ ρ 4≠5 ∧ 0<0 then 6 else 0)+((if ρ 5≠4 ∧ ρ 5≠5 ∧ 0<0 then 6 else 0)+((if ρ 6≠4 ∧ ρ 6≠5 ∧ 0<0 then 6 else 0)))))))=_
+  simp; omega
+
+private theorem capCheck7 : ∀ z0 z1 z2 : Fin 3,
+    13+(min 15 ((if z0=0 then 8 else 0) + (if z1=0 then 10 else 0) + (if z2=0 then 8 else 0))+
+        min 8 ((if z0=1 then 8 else 0) + (if z1=1 then 10 else 0) + (if z2=1 then 8 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0) + (if z2=2 then 6 else 0)))<39 := by decide +kernel
+
+theorem profile7_0615 : unsplit (wordVector0615 [2,2,2,1,0,1,1]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,2,2,1,0,1,1]) ρ := by
+  refine ⟨unsplit7,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v7 ρ 4 5 6 (by decide) capOther7 hρ
+  rw [needSum7,lowSum7,mass7 ρ 4,mass7 ρ 5,outside7] at hh
+  change 39≤13+(min 15 ((if ρ 0=4 then 8 else 0) + (if ρ 1=4 then 10 else 0) + (if ρ 2=4 then 8 else 0))+
+    min 8 ((if ρ 0=5 then 8 else 0) + (if ρ 1=5 then 10 else 0) + (if ρ 2=5 then 8 else 0))+
+    ((if ρ 0≠4 ∧ ρ 0≠5 then 6 else 0) + (if ρ 1≠4 ∧ ρ 1≠5 then 6 else 0) + (if ρ 2≠4 ∧ ρ 2≠5 then 6 else 0))) at hh
+  have hbad := capCheck7 (routeCode0615 4 5 (ρ 0)) (routeCode0615 4 5 (ρ 1)) (routeCode0615 4 5 (ρ 2))
+  have hpq : (4:Fin 7)≠5 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile7_0615
+
+private def v8 : Fin 7→ℕ := wordVector0615 [2,2,2,1,1,0,1]
+
+private theorem unsplit8 : unsplit v8 := by decide +kernel
+private theorem capOther8 : ∀ g : Fin 7,g≠6→g≠4→need (owner v8) g≤6 := by decide +kernel
+private theorem needSum8 : (∑ g,need (owner v8) g)=38 := by decide +kernel
+private theorem lowSum8 : lowTotal (owner v8) v8=11 := by decide +kernel
+
+private theorem mass8 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v8) v8 ρ g = (if ρ 0=g then 10 else 0) + (if ρ 1=g then 8 else 0) + (if ρ 2=g then 10 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 10 else 0)+((if 2≤2 ∧ ρ 1=g then 8 else 0)+((if 2≤2 ∧ ρ 2=g then 10 else 0)+((if 2≤1 ∧ ρ 3=g then 4 else 0)+((if 2≤1 ∧ ρ 4=g then 4 else 0)+((if 2≤0 ∧ ρ 5=g then 0 else 0)+((if 2≤1 ∧ ρ 6=g then 3 else 0)))))))=_
+  simp; omega
+
+private theorem outside8 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠6 ∧ ρ i≠4 ∧ 0<(if 2≤v8 i then v8 i*owner v8 i else 0) then 6 else 0) =
+      (if ρ 0≠6 ∧ ρ 0≠4 then 6 else 0) + (if ρ 1≠6 ∧ ρ 1≠4 then 6 else 0) + (if ρ 2≠6 ∧ ρ 2≠4 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠6 ∧ ρ 0≠4 ∧ 0<10 then 6 else 0)+((if ρ 1≠6 ∧ ρ 1≠4 ∧ 0<8 then 6 else 0)+((if ρ 2≠6 ∧ ρ 2≠4 ∧ 0<10 then 6 else 0)+((if ρ 3≠6 ∧ ρ 3≠4 ∧ 0<0 then 6 else 0)+((if ρ 4≠6 ∧ ρ 4≠4 ∧ 0<0 then 6 else 0)+((if ρ 5≠6 ∧ ρ 5≠4 ∧ 0<0 then 6 else 0)+((if ρ 6≠6 ∧ ρ 6≠4 ∧ 0<0 then 6 else 0)))))))=_
+  simp; omega
+
+private theorem capCheck8 : ∀ z0 z1 z2 : Fin 3,
+    11+(min 18 ((if z0=0 then 10 else 0) + (if z1=0 then 8 else 0) + (if z2=0 then 10 else 0))+
+        min 6 ((if z0=1 then 10 else 0) + (if z1=1 then 8 else 0) + (if z2=1 then 10 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0) + (if z2=2 then 6 else 0)))<38 := by decide +kernel
+
+theorem profile8_0615 : unsplit (wordVector0615 [2,2,2,1,1,0,1]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,2,2,1,1,0,1]) ρ := by
+  refine ⟨unsplit8,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v8 ρ 6 4 6 (by decide) capOther8 hρ
+  rw [needSum8,lowSum8,mass8 ρ 6,mass8 ρ 4,outside8] at hh
+  change 38≤11+(min 18 ((if ρ 0=6 then 10 else 0) + (if ρ 1=6 then 8 else 0) + (if ρ 2=6 then 10 else 0))+
+    min 6 ((if ρ 0=4 then 10 else 0) + (if ρ 1=4 then 8 else 0) + (if ρ 2=4 then 10 else 0))+
+    ((if ρ 0≠6 ∧ ρ 0≠4 then 6 else 0) + (if ρ 1≠6 ∧ ρ 1≠4 then 6 else 0) + (if ρ 2≠6 ∧ ρ 2≠4 then 6 else 0))) at hh
+  have hbad := capCheck8 (routeCode0615 6 4 (ρ 0)) (routeCode0615 6 4 (ρ 1)) (routeCode0615 6 4 (ρ 2))
+  have hpq : (6:Fin 7)≠4 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile8_0615
+end RectangularH3.Backwards107.M3Check0534
+
+
+=== M3NoGrouped0615 SHA ebde5a2c565c55836d5e58aaf3c97d51ebf5a2bf76353e23adb00f58f65a9ee6 ===
+import M3Canonical0615
+import M3Profiles00615
+import M3Profiles120615
+namespace RectangularH3.Backwards107.M3Check0534
+open scoped BigOperators Nat
+
+private def v9 : Fin 7→ℕ := wordVector0615 [2,2,2,2,0,0,1]
+
+private theorem unsplit9 : unsplit v9 := by decide +kernel
+private theorem capOther9 : ∀ g : Fin 7,g≠5→g≠6→need (owner v9) g≤6 := by decide +kernel
+private theorem needSum9 : (∑ g,need (owner v9) g)=40 := by decide +kernel
+private theorem lowSum9 : lowTotal (owner v9) v9=4 := by decide +kernel
+
+private theorem mass9 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v9) v9 ρ g = (if ρ 0=g then 8 else 0) + (if ρ 1=g then 10 else 0) + (if ρ 2=g then 8 else 0) + (if ρ 3=g then 10 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 8 else 0)+((if 2≤2 ∧ ρ 1=g then 10 else 0)+((if 2≤2 ∧ ρ 2=g then 8 else 0)+((if 2≤2 ∧ ρ 3=g then 10 else 0)+((if 2≤0 ∧ ρ 4=g then 0 else 0)+((if 2≤0 ∧ ρ 5=g then 0 else 0)+((if 2≤1 ∧ ρ 6=g then 4 else 0)))))))=_
+  simp; omega
+
+private theorem outside9 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠5 ∧ ρ i≠6 ∧ 0<(if 2≤v9 i then v9 i*owner v9 i else 0) then 6 else 0) =
+      (if ρ 0≠5 ∧ ρ 0≠6 then 6 else 0) + (if ρ 1≠5 ∧ ρ 1≠6 then 6 else 0) + (if ρ 2≠5 ∧ ρ 2≠6 then 6 else 0) + (if ρ 3≠5 ∧ ρ 3≠6 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠5 ∧ ρ 0≠6 ∧ 0<8 then 6 else 0)+((if ρ 1≠5 ∧ ρ 1≠6 ∧ 0<10 then 6 else 0)+((if ρ 2≠5 ∧ ρ 2≠6 ∧ 0<8 then 6 else 0)+((if ρ 3≠5 ∧ ρ 3≠6 ∧ 0<10 then 6 else 0)+((if ρ 4≠5 ∧ ρ 4≠6 ∧ 0<0 then 6 else 0)+((if ρ 5≠5 ∧ ρ 5≠6 ∧ 0<0 then 6 else 0)+((if ρ 6≠5 ∧ ρ 6≠6 ∧ 0<0 then 6 else 0)))))))=_
+  simp; omega
+
+private theorem capCheck9 : ∀ z0 z1 z2 z3 : Fin 3,
+    4+(min 18 ((if z0=0 then 8 else 0) + (if z1=0 then 10 else 0) + (if z2=0 then 8 else 0) + (if z3=0 then 10 else 0))+
+        min 8 ((if z0=1 then 8 else 0) + (if z1=1 then 10 else 0) + (if z2=1 then 8 else 0) + (if z3=1 then 10 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0) + (if z2=2 then 6 else 0) + (if z3=2 then 6 else 0)))<40 := by decide +kernel
+
+theorem profile9_0615 : unsplit (wordVector0615 [2,2,2,2,0,0,1]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,2,2,2,0,0,1]) ρ := by
+  refine ⟨unsplit9,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v9 ρ 5 6 6 (by decide) capOther9 hρ
+  rw [needSum9,lowSum9,mass9 ρ 5,mass9 ρ 6,outside9] at hh
+  change 40≤4+(min 18 ((if ρ 0=5 then 8 else 0) + (if ρ 1=5 then 10 else 0) + (if ρ 2=5 then 8 else 0) + (if ρ 3=5 then 10 else 0))+
+    min 8 ((if ρ 0=6 then 8 else 0) + (if ρ 1=6 then 10 else 0) + (if ρ 2=6 then 8 else 0) + (if ρ 3=6 then 10 else 0))+
+    ((if ρ 0≠5 ∧ ρ 0≠6 then 6 else 0) + (if ρ 1≠5 ∧ ρ 1≠6 then 6 else 0) + (if ρ 2≠5 ∧ ρ 2≠6 then 6 else 0) + (if ρ 3≠5 ∧ ρ 3≠6 then 6 else 0))) at hh
+  have hbad := capCheck9 (routeCode0615 5 6 (ρ 0)) (routeCode0615 5 6 (ρ 1)) (routeCode0615 5 6 (ρ 2)) (routeCode0615 5 6 (ρ 3))
+  have hpq : (5:Fin 7)≠6 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile9_0615
+
+private def v10 : Fin 7→ℕ := wordVector0615 [2,2,2,2,1,0,0]
+
+private theorem unsplit10 : unsplit v10 := by decide +kernel
+private theorem capOther10 : ∀ g : Fin 7,g≠6→g≠0→need (owner v10) g≤6 := by decide +kernel
+private theorem needSum10 : (∑ g,need (owner v10) g)=40 := by decide +kernel
+private theorem lowSum10 : lowTotal (owner v10) v10=4 := by decide +kernel
+
+private theorem mass10 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v10) v10 ρ g = (if ρ 0=g then 8 else 0) + (if ρ 1=g then 10 else 0) + (if ρ 2=g then 8 else 0) + (if ρ 3=g then 10 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤2 ∧ ρ 0=g then 8 else 0)+((if 2≤2 ∧ ρ 1=g then 10 else 0)+((if 2≤2 ∧ ρ 2=g then 8 else 0)+((if 2≤2 ∧ ρ 3=g then 10 else 0)+((if 2≤1 ∧ ρ 4=g then 4 else 0)+((if 2≤0 ∧ ρ 5=g then 0 else 0)+((if 2≤0 ∧ ρ 6=g then 0 else 0)))))))=_
+  simp; omega
+
+private theorem outside10 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠6 ∧ ρ i≠0 ∧ 0<(if 2≤v10 i then v10 i*owner v10 i else 0) then 6 else 0) =
+      (if ρ 0≠6 ∧ ρ 0≠0 then 6 else 0) + (if ρ 1≠6 ∧ ρ 1≠0 then 6 else 0) + (if ρ 2≠6 ∧ ρ 2≠0 then 6 else 0) + (if ρ 3≠6 ∧ ρ 3≠0 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠6 ∧ ρ 0≠0 ∧ 0<8 then 6 else 0)+((if ρ 1≠6 ∧ ρ 1≠0 ∧ 0<10 then 6 else 0)+((if ρ 2≠6 ∧ ρ 2≠0 ∧ 0<8 then 6 else 0)+((if ρ 3≠6 ∧ ρ 3≠0 ∧ 0<10 then 6 else 0)+((if ρ 4≠6 ∧ ρ 4≠0 ∧ 0<0 then 6 else 0)+((if ρ 5≠6 ∧ ρ 5≠0 ∧ 0<0 then 6 else 0)+((if ρ 6≠6 ∧ ρ 6≠0 ∧ 0<0 then 6 else 0)))))))=_
+  simp; omega
+
+private theorem capCheck10 : ∀ z0 z1 z2 z3 : Fin 3,
+    4+(min 18 ((if z0=0 then 8 else 0) + (if z1=0 then 10 else 0) + (if z2=0 then 8 else 0) + (if z3=0 then 10 else 0))+
+        min 8 ((if z0=1 then 8 else 0) + (if z1=1 then 10 else 0) + (if z2=1 then 8 else 0) + (if z3=1 then 10 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0) + (if z2=2 then 6 else 0) + (if z3=2 then 6 else 0)))<40 := by decide +kernel
+
+theorem profile10_0615 : unsplit (wordVector0615 [2,2,2,2,1,0,0]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [2,2,2,2,1,0,0]) ρ := by
+  refine ⟨unsplit10,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v10 ρ 6 0 6 (by decide) capOther10 hρ
+  rw [needSum10,lowSum10,mass10 ρ 6,mass10 ρ 0,outside10] at hh
+  change 40≤4+(min 18 ((if ρ 0=6 then 8 else 0) + (if ρ 1=6 then 10 else 0) + (if ρ 2=6 then 8 else 0) + (if ρ 3=6 then 10 else 0))+
+    min 8 ((if ρ 0=0 then 8 else 0) + (if ρ 1=0 then 10 else 0) + (if ρ 2=0 then 8 else 0) + (if ρ 3=0 then 10 else 0))+
+    ((if ρ 0≠6 ∧ ρ 0≠0 then 6 else 0) + (if ρ 1≠6 ∧ ρ 1≠0 then 6 else 0) + (if ρ 2≠6 ∧ ρ 2≠0 then 6 else 0) + (if ρ 3≠6 ∧ ρ 3≠0 then 6 else 0))) at hh
+  have hbad := capCheck10 (routeCode0615 6 0 (ρ 0)) (routeCode0615 6 0 (ρ 1)) (routeCode0615 6 0 (ρ 2)) (routeCode0615 6 0 (ρ 3))
+  have hpq : (6:Fin 7)≠0 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile10_0615
+
+private def v11 : Fin 7→ℕ := wordVector0615 [3,2,1,1,1,0,1]
+
+private theorem unsplit11 : unsplit v11 := by decide +kernel
+private theorem capOther11 : ∀ g : Fin 7,g≠6→g≠3→need (owner v11) g≤6 := by decide +kernel
+private theorem needSum11 : (∑ g,need (owner v11) g)=40 := by decide +kernel
+private theorem lowSum11 : lowTotal (owner v11) v11=15 := by decide +kernel
+
+private theorem mass11 (ρ : Fin 7→Fin 7) (g : Fin 7) :
+    highMass (owner v11) v11 ρ g = (if ρ 0=g then 15 else 0) + (if ρ 1=g then 10 else 0) := by
+  unfold highMass
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  change (if 2≤3 ∧ ρ 0=g then 15 else 0)+((if 2≤2 ∧ ρ 1=g then 10 else 0)+((if 2≤1 ∧ ρ 2=g then 4 else 0)+((if 2≤1 ∧ ρ 3=g then 4 else 0)+((if 2≤1 ∧ ρ 4=g then 4 else 0)+((if 2≤0 ∧ ρ 5=g then 0 else 0)+((if 2≤1 ∧ ρ 6=g then 3 else 0)))))))=_
+  simp
+
+private theorem outside11 (ρ : Fin 7→Fin 7) :
+    (∑ i : Fin 7,if ρ i≠6 ∧ ρ i≠3 ∧ 0<(if 2≤v11 i then v11 i*owner v11 i else 0) then 6 else 0) =
+      (if ρ 0≠6 ∧ ρ 0≠3 then 6 else 0) + (if ρ 1≠6 ∧ ρ 1≠3 then 6 else 0) := by
+  rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]
+  -- Literal scalar readback, including the positive-mass condition.
+  change (if ρ 0≠6 ∧ ρ 0≠3 ∧ 0<15 then 6 else 0)+((if ρ 1≠6 ∧ ρ 1≠3 ∧ 0<10 then 6 else 0)+((if ρ 2≠6 ∧ ρ 2≠3 ∧ 0<0 then 6 else 0)+((if ρ 3≠6 ∧ ρ 3≠3 ∧ 0<0 then 6 else 0)+((if ρ 4≠6 ∧ ρ 4≠3 ∧ 0<0 then 6 else 0)+((if ρ 5≠6 ∧ ρ 5≠3 ∧ 0<0 then 6 else 0)+((if ρ 6≠6 ∧ ρ 6≠3 ∧ 0<0 then 6 else 0)))))))=_
+  simp
+
+private theorem capCheck11 : ∀ z0 z1 : Fin 3,
+    15+(min 18 ((if z0=0 then 15 else 0) + (if z1=0 then 10 else 0))+
+        min 6 ((if z0=1 then 15 else 0) + (if z1=1 then 10 else 0))+
+        ((if z0=2 then 6 else 0) + (if z1=2 then 6 else 0)))<40 := by decide +kernel
+
+theorem profile11_0615 : unsplit (wordVector0615 [3,2,1,1,1,0,1]) ∧
+    ¬∃ρ,highFeasible (wordVector0615 [3,2,1,1,1,0,1]) ρ := by
+  refine ⟨unsplit11,?_⟩
+  rintro ⟨ρ,hρ⟩
+  have hh := high_total_two_caps0615 v11 ρ 6 3 6 (by decide) capOther11 hρ
+  rw [needSum11,lowSum11,mass11 ρ 6,mass11 ρ 3,outside11] at hh
+  change 40≤15+(min 18 ((if ρ 0=6 then 15 else 0) + (if ρ 1=6 then 10 else 0))+
+    min 6 ((if ρ 0=3 then 15 else 0) + (if ρ 1=3 then 10 else 0))+
+    ((if ρ 0≠6 ∧ ρ 0≠3 then 6 else 0) + (if ρ 1≠6 ∧ ρ 1≠3 then 6 else 0))) at hh
+  have hbad := capCheck11 (routeCode0615 6 3 (ρ 0)) (routeCode0615 6 3 (ρ 1))
+  have hpq : (6:Fin 7)≠3 := by decide
+  simp only [routeCode_zero0615,routeCode_one0615 _ _ _ hpq,routeCode_two0615] at hbad
+  exact (Nat.not_lt_of_ge hh) hbad
+
+#print axioms profile11_0615
+end RectangularH3.Backwards107.M3Check0534
+
+namespace RectangularH3.Backwards107.M3Check0534
+
+theorem canon_bad0615 (l : List ℕ) (hl : l∈canon0615) :
+    unsplit (wordVector0615 l) ∧ ¬∃ρ,highFeasible (wordVector0615 l) ρ := by
+  simp [canon0615] at hl
+  rcases hl with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact profile0_0615
+  · exact profile1_0615
+  · exact profile2_0615
+  · exact profile3_0615
+  · exact profile4_0615
+  · exact profile5_0615
+  · exact profile6_0615
+  · exact profile7_0615
+  · exact profile8_0615
+  · exact profile9_0615
+  · exact profile10_0615
+  · exact profile11_0615
+
+theorem no_budget_7717_0615 {n : ℕ} {M : Fin 7→ℕ} {d : Fin 7→Fin n}
+    {A : Fin 7→Fin 7→ℕ} (h : GroupedBudget0411 7 17 29 M d A) : False := by
+  obtain ⟨M',d',A',h',hc⟩:=budget_canonical0615 h
+  let w : Fin 7→ℕ := fun i=>(d' i).val
+  have he : wordVector0615 (word0615 w)=w := by
+    funext i
+    exact word_get0615 w i
+  have hn := canon_bad0615 (word0615 w) hc
+  rw [he] at hn
+  obtain ⟨_,_,he',_⟩:=owner_necessary h'
+  exact hn.2 (high_necessary h' he' hn.1)
+
+#print axioms no_budget_7717_0615
+end RectangularH3.Backwards107.M3Check0534
+
+namespace RectangularH3.Backwards107
+
+theorem no_grouped_7717_0615 : ¬activeGroupedHit0411 7 7 17 := by
+  rintro ⟨M,n,d,A,h⟩
+  have hr : expected 7 7 17=29 := by decide +kernel
+  rw [hr] at h
+  exact M3Check0534.no_budget_7717_0615 h
+
+#print axioms no_grouped_7717_0615
+end RectangularH3.Backwards107
+
+
+=== Seven7717P33Live0615 SHA 4be04474cb1841c45a37f8b78e0757b9c7fc7a39402c527854616dfadfe889f8 ===
+import Seven7717P27Live0534
+import M3NoGrouped0615
+import ActiveCyclicInclusion0338
+import G9FullCutP330615
+
+namespace RectangularH3.Backwards107
+
+theorem seven_7_17_p32_live0615 :
+    Strict 7 7 17 ∧ expected 7 7 17=29 ∧ 17=smallRankHigh0225 7 7 29 ∧
+      scopeAfterEvenFiveBottom0450 7 7 17 ∧ Cap scopeAfterEvenFiveBottom0450 7 7 17 := by
+  obtain ⟨hs,hr,ht,hp,hcap⟩ := seven_7_17_p27_rank_top0534
+  have hG := no_grouped_7717_0615
+  have hA : ¬activePermutationHit0338 7 7 17 := fun h=>hG (active_hit_implies_grouped_0534 h)
+  have hC : ¬cyclicShiftNativeHit0338 7 7 17 := fun h=>hA (cyclic_hit_implies_active_hit0338 hs h)
+  have h28 : scopeAfterCyclicShift0338 7 7 17 := ⟨hp,hcap,hC⟩
+  have hc28 : Cap scopeAfterCyclicShift0338 7 7 17 := fun hu hn=>hcap hu hn.1
+  have h29 : scopeAfterActiveShift0338 7 7 17 := ⟨h28,hc28,hA⟩
+  have hc29 : Cap scopeAfterActiveShift0338 7 7 17 := fun hu hn=>hc28 hu hn.1
+  have h30 : scopeAfterGroupedShift0411 7 7 17 := ⟨h29,hc29,hG⟩
+  have hc30 : Cap scopeAfterGroupedShift0411 7 7 17 := fun hu hn=>hc29 hu hn.1
+  have hO : ¬fiveBottomOddHit0411 7 7 17 := by rintro ⟨m,_,ha,_,_⟩;omega
+  have h31 : scopeAfterOddFiveBottom0411 7 7 17 := ⟨h30,hc30,hO⟩
+  have hc31 : Cap scopeAfterOddFiveBottom0411 7 7 17 := fun hu hn=>hc30 hu hn.1
+  have hE : ¬fiveBottomEvenHit0411 7 7 17 := by rintro ⟨m,_,ha,_,_⟩;omega
+  exact ⟨hs,hr,ht,⟨h31,hc31,hE⟩,fun hu hn=>hc31 hu hn.1⟩
+
+theorem seven_7_17_p33_live0615 :
+    Strict 7 7 17 ∧ expected 7 7 17=29 ∧ 17=smallRankHigh0225 7 7 29 ∧
+      scopeAfterGapTwoOdd0534 7 7 17 ∧ Cap scopeAfterGapTwoOdd0534 7 7 17 := by
+  obtain ⟨hs,hr,ht,hp,hc⟩ := seven_7_17_p32_live0615
+  have hn : ¬fiveGapTwoOddHit0534 7 7 17 := by rintro ⟨m,_,ha,_,_⟩;omega
+  exact ⟨hs,hr,ht,⟨hp,hc,hn⟩,fun hu hnext=>hc hu hnext.1⟩
+
+
+theorem seven_7_17_p34_live0615 :
+    Strict 7 7 17 ∧ expected 7 7 17=29 ∧ 17=smallRankHigh0225 7 7 29 ∧
+      scopeAfterG9FullRankTop0615 7 7 17 ∧ Cap scopeAfterG9FullRankTop0615 7 7 17 := by
+  obtain ⟨hs,hr,ht,hp,hc⟩ := seven_7_17_p33_live0615
+  have hn : ¬thirdG9FullRankTopHit0615 7 7 17 := by
+    rintro ⟨_,_,t,ht,ha,_,_⟩
+    omega
+  exact ⟨hs,hr,ht,⟨hp,hc,hn⟩,fun hu hn=>hc hu hn.1⟩
+
+
+
+#print axioms seven_7_17_p34_live0615
+#print axioms seven_7_17_p32_live0615
+#print axioms seven_7_17_p33_live0615
+end RectangularH3.Backwards107
+
+
+=== Five1214P1104Live0615 SHA e7086f635e18325c61370ba586bc72d14dea7047947739c496fe3d59ca493ca0 ===
+import OfficialAfterA17FifthD9AndD71104
+
+namespace RectangularH3.Backwards107
+
+/-- Candidate exact a=7 right endpoint in the unchanged 1104 prefix. -/
+theorem five_12_14_point1104_live0615 :
+    Strict 5 12 14 ∧ scopeAfterA17FifthD9AndD71104 5 12 14 ∧
+      Cap scopeAfterA17FifthD9AndD71104 5 12 14 := by
+  have hcap (P : Scope) : Cap P 5 12 14 := fun _ _ => by decide +kernel
+  have hr : expected 5 12 14 = 29 := by decide
+  refine ⟨⟨by decide,by decide,by decide,by decide⟩,?_,hcap _⟩
+  norm_num [scopeAfterA17FifthD9AndD71104,case3aD7FixedRankHit1031,scopeAfterThirdWingA17FifthD91031,scopeAfterCase3aD9A17Fourth1031,case3aD9FixedRankHit1031,thirdWingA17FifthD9Hit1031,scopeAfterThirdWingA17Fourth1015,thirdWingA17FourthHit1015,scopeAfterCase3aTwoOddA17Third1000,sharedSpineCase3aTwoOddResidualHit1000,scopeAfterThirdWingA17Third0959,thirdWingA17ThirdHit0959,scopeAfterCase3aTwoAndHighInteger0941,sharedSpineCase3aHighIntegerHit0941,sharedSpineCase3aHighHit0848,scopeAfterCase3aTwoInteger0941,sharedSpineCase3aTwoIntegerHit0941,scopeAfterCase3aLowIntegerCombined0925,scopeBeforeCase3aLowIntegerCombined0925,sharedSpineCase3aLowIntegerHit0925,scopeAfterThirdWingA17First0925,thirdWingA17SecondHit0925,thirdWingA17FirstHit0910,deficit,
+    scopeBeforeCase3a0848,thirdWingA16FifthHit0828,scopeAfterWingA16Fourth0828,scopeAfterWingA16Third0808,thirdWingA16FourthHit0808,scopeAfterWingA16Second0749,thirdWingA16ThirdHit0749,scopeAfterWingA16First0734,scopeAfterAllPencilSpare0702,thirdWingA16FirstHit0718,thirdWingA16SecondHit0734,hcap,hr,afterHit,full,finiteNegative387HitNext,
+    thirdMatchingResidueHitNext,thirdPencilHitNext,thirdSpareOwnerHitNext,sixOneActualHit,
+    thirdG9PureHitNext,thirdArchiveBinaryHitNext,thirdWideNonFourHitNext,thirdDirectFourHitNext,
+    thirdAllFourHitNext,thirdArchiveOutsideHitNext,archiveWingConstructiveHitNext,
+    thirdWingG9PureHit2305,thirdWingThinA14FirstHit2329,thirdWingThinA14SecondHit2348,
+    thirdWingThinA15FirstHit0004,thirdWingThinA15SecondHit0004,thirdWingThinA15ThirdHit0024,
+    centeredSevenPairedHit0115,bandCheapHit0158,allPencilSpareHit0243,
+    ShortPencil.Wide.Certified,ShortPencil.Wide.Gate,ShortPencil.Wide.slots,
+    Packet.Multi.Spare.Slice,allBoundaryMatchingHit0702,Boundary.Matching.Covers,
+    Boundary.Matching.Gate,Boundary.Matching.maxOwners,L,Upper]
+
+
+
+#print axioms five_12_14_point1104_live0615
+end RectangularH3.Backwards107
+
+
+=== Band95CompactE0258G11Part00 SHA bfb5e95d954b4600429684a72bfa742f0e21c5945332510c567d7f335793e57c ===
+import Band95CompactE0258G11Part00RailPre00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded36To38Mark6To121703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row36_marks6to12_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row36_marks6to12_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRows36To381703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.all_rows._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.all_rows._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.liftRow", "_private.BandRows36To381703.0.RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.sameLeft._proof_1_1", "_private.BandRows36To381703.0.RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.sameLeftFirst._proof_1_1", "_private.BandRows36To381703.0.RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.sameLeft", "_private.BandRows36To381703.0.RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.Rows36v1703.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded38To40Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N38T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N38T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N38T0.target", "RectangularH3.BandCoordinate.Mixed1522.N38T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N38T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N38T0.β", "RectangularH3.BandCoordinate.Mixed1522.N38T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N38T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N38T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N38T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N38T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N38T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N38T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N38T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N38T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N38T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N38T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N38T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded38To40Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row38_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row38_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.band_inverse_row38_marks0to6_1703
+
+
+=== Five1214OldEarly0615 SHA d9d529952adcfb4068dcba4f7eb11cc0c0e225bb66c299cc32a877bc26c4a94b ===
+import FirstAxis447CutPureRoster1858
+import Five1214P1104Live0615
+namespace RectangularH3.Backwards107
+
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+
+
+theorem five_12_14_old_early0615 :
+    Strict 5 12 14 ∧ scopeAfterAdaptiveBalanced2258 5 12 14 ∧
+      Cap scopeAfterAdaptiveBalanced2258 5 12 14 := by
+  obtain ⟨hs,h0,_⟩ := five_12_14_point1104_live0615
+  have hr : expected 5 12 14 = 29 := by decide +kernel
+  have hcap (P : Scope) : Cap P 5 12 14 := fun _ _ => by decide +kernel
+  have h39 : ¬ higherWideSqrtHit1828 5 12 14 := by
+    intro h
+    exact (by decide : ¬ 350 ≤ 12) h.1
+  have h40 : ¬ sharedSpineCase3aHighHit0848 5 12 14 := by
+    norm_num [sharedSpineCase3aHighHit0848,L,deficit,hr]
+  have h41 : ¬ higherStaticBudgetHit2018 5 12 14 := by
+    rintro ⟨k,n,B,hk,_,hn,_,_,_,_,hbound,_,_,_,_⟩
+    norm_num [deficit,hr,L] at hbound
+    omega
+  have h42 : ¬ wingA17Next5Hit2018 5 12 14 := by norm_num [wingA17Next5Hit2018]
+  have h43 : ¬ wingA17Next6Hit2018 5 12 14 := by norm_num [wingA17Next6Hit2018]
+  have h44 : ¬ wingA17LastHit2232 5 12 14 := by norm_num [wingA17LastHit2232]
+  have h45 : ¬ balancedQuotaHit2232 5 12 14 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 5) h.1
+  have h46 : ¬ d8PaperHit2232 5 12 14 := by norm_num [d8PaperHit2232,hr]
+  have h47 : ¬ adaptiveBalancedQuotaHit2258 5 12 14 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 5) h.1
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h47⟩
+  refine ⟨?_,hcap _,h46⟩
+  refine ⟨?_,hcap _,h45⟩
+  refine ⟨?_,hcap _,h44⟩
+  refine ⟨?_,hcap _,h43⟩
+  refine ⟨?_,hcap _,h42⟩
+  refine ⟨?_,hcap _,h41⟩
+  refine ⟨?_,hcap _,h40⟩
+  exact ⟨h0,hcap _,h39⟩
+
+#print axioms five_12_14_old_early0615
+end RectangularH3.Backwards107
+
+
+=== Five1214OldLate0615 SHA 292edc03731b2054cc4af2e1a61439a6bf928df2ab85e70882f9f894de595c6a ===
+import Five1214OldEarly0615
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide
+set_option maxRecDepth 4000
+theorem five_12_14_old_late0615 :
+    Strict 5 12 14 ∧ scopeAfterG29D2425660203 5 12 14 ∧
+      Cap scopeAfterG29D2425660203 5 12 14 := by
+  obtain ⟨hs,h0,_⟩ := five_12_14_old_early0615
+  have hr : expected 5 12 14 = 29 := by decide +kernel
+  have hcap (P : Scope) : Cap P 5 12 14 := fun _ _ => by decide +kernel
+  have h48 : ¬ secondActualHit2258 5 12 14 := by
+    norm_num [secondActualHit2258,oddSecondActualHit2258,integerSecondActualHit2258,L,deficit,hr]
+  have h49 : ¬ remainderActualHit2258 5 12 14 := by
+    norm_num [remainderActualHit2258,L,deficit,hr]
+  have h50 : ¬ smallSecondActualHit2320 5 12 14 := by
+    norm_num [smallSecondActualHit2320,L,deficit,hr]
+  have h51 : ¬ oddPencilActualHit2320 5 12 14 := by
+    unfold oddPencilActualHit2320 OddGate2320
+    simp only [hr]
+    rintro (⟨_,hc,t,u,ht,ho,ha,hm,hB,hu,hrank⟩ |
+      ⟨_,hc,t,u,ht,ho,ha,hm,hB,hu,hrank⟩ |
+      ⟨_,_,t,u,ht,he,ha,hm,hB,hu,hrank⟩)
+    · norm_num at hc
+    · norm_num at hc
+    · norm_num [L] at hB he hm
+      omega
+  have h52 : ¬ mixedPencilActualHit2342 5 12 14 := by
+    unfold mixedPencilActualHit2342 MixedThreeGate2342
+    simp only [hr]
+    rintro (⟨_,_,hc,t,u,ht,ho,ha,hm,hB,hU,hrank⟩ |
+      ⟨_,_,hc,t,u,ht,ho,ha,hm,hB,hU,hrank⟩ |
+      ⟨_,_,_,t,u,ht,he,ha,hm,hB,hU,hrank⟩)
+    · norm_num at hc
+    · norm_num at hc
+    · norm_num [L] at hB he hm
+      omega
+  have h53 : ¬ d2Literal458Hit2342 5 12 14 := by unfold d2Literal458Hit2342; decide +kernel
+  have h54 : ¬ d2FirstPressureHit0005 5 12 14 := by unfold d2FirstPressureHit0005; decide +kernel
+  have h55 : ¬ d2SixElevenHit0005 5 12 14 := by unfold d2SixElevenHit0005; decide +kernel
+  have h56 : ¬ fixedBandHit0027 5 12 14 := by unfold fixedBandHit0027; decide +kernel
+  have h57 : ¬ fixedG29Hit0203 5 12 14 := by unfold fixedG29Hit0203; decide +kernel
+  have h58 : ¬ fixedD242566Hit0203 5 12 14 := by unfold fixedD242566Hit0203; decide +kernel
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h58⟩
+  refine ⟨?_,hcap _,h57⟩
+  refine ⟨?_,hcap _,h56⟩
+  refine ⟨?_,hcap _,h55⟩
+  refine ⟨?_,hcap _,h54⟩
+  refine ⟨?_,hcap _,h53⟩
+  refine ⟨?_,hcap _,h52⟩
+  refine ⟨?_,hcap _,h51⟩
+  refine ⟨?_,hcap _,h50⟩
+  refine ⟨?_,hcap _,h49⟩
+  exact ⟨h0,hcap _,h48⟩
+
+#print axioms five_12_14_old_late0615
+end RectangularH3.Backwards107
+
+
+=== Band95CompactE0258G11Part01RailPre00 SHA d29eac3bbb3908fff69282c02f607e7e9706d46f26fc2e655a2026be24f90535 ===
+import Band95CompactE0258G11Part00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded38To40Mark6To121703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N38T6.Idx", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N38T6.qTape", "RectangularH3.BandCoordinate.Mixed1522.N38T6.target", "RectangularH3.BandCoordinate.Mixed1522.N38T6.uTape", "RectangularH3.BandCoordinate.Mixed1522.N38T6.vTape", "RectangularH3.BandCoordinate.Mixed1522.N38T6.β", "RectangularH3.BandCoordinate.Mixed1522.N38T6.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N38T6.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N38T6.quotient", "RectangularH3.BandCoordinate.Mixed1522.N38T6.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N38T6.aNat", "RectangularH3.BandCoordinate.Mixed1522.N38T6.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N38T6.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N38T6.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N38T6.aCast", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N38T6.vCast", "RectangularH3.BandCoordinate.Mixed1522.N38T6.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N38T6.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded38To40Mark6To121703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row38_marks6to12_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row38_marks6to12_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRows38To401703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.all_rows._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.all_rows._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.liftRow", "_private.BandRows38To401703.0.RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.sameLeft._proof_1_1", "_private.BandRows38To401703.0.RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.sameLeftFirst._proof_1_1", "_private.BandRows38To401703.0.RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.sameLeft", "_private.BandRows38To401703.0.RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.Rows38v1703.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded40To42Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N40T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N40T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N40T0.target", "RectangularH3.BandCoordinate.Mixed1522.N40T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N40T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N40T0.β", "RectangularH3.BandCoordinate.Mixed1522.N40T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N40T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N40T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N40T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N40T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N40T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N40T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N40T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N40T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N40T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N40T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N40T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.N40T0.β
+
+
+=== G9EvenFullRosterGrid0615 SHA 6295b3084665cc742e48308920007f7a3ebfee6d3f3a91f9e5e85b1e1883ec1c ===
+import ThirdG9EvenWideGrid1237
+
+namespace RectangularH3.ThirdG9
+open Matrix MvPolynomial
+noncomputable section
+
+/-- The exact-divisible wide branch has no shortened special donor.
+Use the original physical special slot as a full t-owner, with
+zero Step A payment, retaining the exact Step B stock. -/
+theorem g9_even_full_roster_grid0615 {a b c R u v t L : ℕ}
+    (hR : R=u+t+v*t) (hc : c=u+1+v)
+    (ht : 6≤t) (ha : 2*t+1≤a) (hab : a≤b) (htR : t≤R)
+    (hL : L+2=a+b) (hFour : 4*t≤L)
+    (hGap : R+t*(L-t+1)=a*b) (hCritical : a*b*c≤R*(L+c))
+    (hEven : ((t-1)*(L-t))%2=0) : GridSpan a b c R := by
+  classical
+  let own := g9NativePhysicalOwners0331 hR hc
+  let key := g9NativeChronologicalKey0453 hR
+  let J := G9NativeOrderedEdges1034 own key
+  let picks : J → G9WeightedPick2342
+      (fun i => Pi.single (own i) 1) (fun i => (key i).val) :=
+    g9_native_weighted_pick1034 own key
+  let l := fun e : J => (picks e).earlier
+  let k := fun e : J => (picks e).later
+  let rev := fun e : J => (picks e).reverse
+  let P := g9NativeSpecialReceiver0922 hc
+  have hR0 : R=u+(t-0)+v*t := by simpa using hR
+  obtain ⟨assigned,star,target,hStar,hTotal,hAssign,hDon,_hPaid,hSel,hCover,hNative⟩ :=
+    g9_even_concrete_native_provenance1237 (q:=0) hR0 hc (by omega)
+      (by omega) (by omega) (by omega) htR hL hFour hGap hCritical hEven
+      l k rev (fun _ => 0) (by intro d; omega) none
+      (fun _ _ => Or.inl rfl) (by simp)
+  have hL' : (L:ℤ)=(a:ℤ)+b-2 := by omega
+  have hGap' : (R:ℤ)+(t:ℤ)*((L:ℤ)-t+1)=(a:ℤ)*b := by
+    have h := congrArg (fun x : ℕ => (x:ℤ)) hGap
+    push_cast [Nat.cast_sub (by omega : t≤L)] at h
+    exact h
+  have hZ := g9_actual_special_budget0245 (a:ℤ) (b:ℤ) (L:ℤ) (t:ℤ) 0 (R:ℤ) hL' hGap'
+  have hEq : (R:ℤ)-t=((a:ℤ)-t)*((b:ℤ)-t) := by simpa using hZ
+  have hEqN : R-t=(a-t)*(b-t) := by
+    have he : ((R-t:ℕ):ℤ)=(((a-t)*(b-t):ℕ):ℤ) := by
+      push_cast [Nat.cast_sub htR,Nat.cast_sub (by omega : t≤a),Nat.cast_sub (by omega : t≤b)]
+      exact hEq
+    exact_mod_cast he
+  have hr : R=t+(a-t)*(b-t) := by omega
+  have hLocal : ∀ j : Fin c,
+      ∃ p : G9SameOriginalRaw0412 a b R → ℂ,
+        Function.Surjective ((g9OriginalRawBlock0453 own (g9LiteralMaskedExtra0857 target)
+          l k rev (g9LiteralBinReceivers0857 id j)
+          (Subtype.val : G9LiteralBinColumns0857 (a:=a) (b:=b) id own star l j →
+            G9Col0412 a b c R J)).map (eval p)).mulVec := by
+    intro j
+    by_cases hj : u≤j.val
+    swap
+    · let p : Fin u := ⟨j.val, by omega⟩
+      have hEqJ : g9NativeSingletonReceiver0922 hc p=j := Fin.ext rfl
+      have hBin : g9LiteralBinReceivers0857 id j={j} := by
+        ext i
+        simp [g9LiteralBinReceivers0857]
+      rw [hBin,←hEqJ]
+      exact g9_native_ordinary_paid_hlocal1207 hR hc (by omega) (by omega) ha hab hL
+        (by omega) hGap hEven p star target (assigned p) (hDon p) (hTotal p)
+        (fun i hi => (hAssign p i).mp hi) (fun i hi => (hStar i _ (by rw [hi]; simp)).1)
+    by_cases hjP : j=P
+    · subst j
+      let sp : Fin t ↪ Fin R :=
+        ⟨g9NativeSpecialLabel0945 hR, by
+          intro x y he
+          unfold g9NativeSpecialLabel0945 at he
+          exact Sum.inl.inj (Sum.inr.inj ((g9NativeMarkEquiv0331 u t v t R hR).injective he))⟩
+      have hOwn : ∀ i, own (sp i)=P := fun i => (g9_native_special_stock_label0945 hR hc i).1
+      have hBin : g9LiteralBinReceivers0857 id P={P} := by
+        ext i
+        simp [g9LiteralBinReceivers0857]
+      exact g9_full_owner_native_bin_hlocal0922 id own star target l k rev P sp hBin hOwn
+        (by omega) (by omega) hr
+    · have hupper := j.isLt
+      have hj' : u<j.val := by
+        by_contra h
+        apply hjP
+        apply Fin.ext
+        change j.val=u
+        omega
+      let d : Fin v := ⟨j.val-u-1,by omega⟩
+      have he : g9_native_t_donor0453 hc d=j := by
+        apply Fin.ext
+        change u+1+(j.val-u-1)=j.val
+        omega
+      have hNative' := hNative d
+      dsimp only at hNative'
+      rw [he] at hNative'
+      exact hNative'
+  exact g9_grid_of_literal_original_locals0857 own (g9LiteralMaskedExtra0857 target)
+    (fun i => (key i).val) picks (g9LiteralBinReceivers0857 id)
+    (fun _ => Subtype.val) hSel hCover hLocal
+
+#print axioms g9_even_full_roster_grid0615
+end
+end RectangularH3.ThirdG9
+
+
+=== Five1214P40615 SHA 9b7a954aeae05df31033da6ca067ecb

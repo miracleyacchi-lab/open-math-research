@@ -1,0 +1,44 @@
+長方形H3 Lean化・0534開始／06:02終了報告対応 継続指示（2026-12-23 JST）
+
+最終目標：OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1.H3 の任意許容整数に対する無条件完全証明。第4版・統合稿・V24・元Target・祖先Cap・既受理原物固定。局所補題の増殖でなく、最終全称入力の閉鎖から逆算する。
+
+1. 正規根
+保存 c89b3ac05ced7c9a98aedbe657b6c41bb5318515、親63fa8780d760b677d730aae6266a075787344a27、研究ブランチ research/rect-h3-global-lean-plan-20261219。
+https://github.com/miracleyacchi-lab/open-math-research/tree/c89b3ac05ced7c9a98aedbe657b6c41bb5318515/Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-0534
+RectangularH3.Backwards107.official_after_gap_two_odd_0534 : H3Exact ↔ Ends scopeAfterGapTwoOdd0534。
+P33=afterHit scopeAfterEvenFiveBottom0450 fiveGapTwoOddHit0534、Hit=∃m≥2,a=5,b=2m+1,c=2m+3。expected=5m+2、実旧残存(5,13,15;32)。gap_two_odd_grid、Valid、物理core/local、全行照合は受理済み。再検証禁止。
+root native/fresh SHA a59b040f820a6a0235bf0cfb52c5978fc09db6e6645fa819bffce1e1143eb0eb、6925 main/11715 companion/frontier0、delta35 SHA aba79d3d6995965ac39b32a18f3daabb3b3b93e1c2627a7165d6fb133d492824、manifest 86863af849a971a25a0be25d5ef675ff46554f0fc0ef36f0319cbbac721a7e64。
+official_p33_iff_all_rank_tops0534 : H3Exact ↔ P33AllRankTopInputs0534、official_p33_iff_rank_top_leaves0534 : H3Exact ↔ OrderedRankTopLeafInputs0411 p33OrderedHits0534、96祖先、object9d65a8bc65f830ad497d85cf0bcdcd8016b345828411d8cf69ba0ea77698d333。
+第一入口 official_p33_iff_gap_filtered_rank_boxes0534 : H3Exact ↔ RemainingUnboundedLeafInputs0450 (orderedRankTopGuard0411 p33OrderedHits0534) ∧ P33GapFilteredBoxInputs0534、object9ffdcf550f5faa8047c2b358854582873cae2b2cdbb4f024ab75773379f06b1b。最新consumerを実消費し、新cut後も更新。真右端以外でCapを消さない。
+
+2. 中央X.2：最優先、全受信者の共通rawから元接行列へ
+受理済み x2_actual_marked_short_hall_original0534 (object fb38a9baf5e7e39f9c62fc306d778c201e4799addb8fd05018a11e709ef834ea)、x2_actual_marked_short_hall_original_generic0534 (source2ed9eb3be22ec9117adc25999b40b5ae15b6add3146cb91f3602b646f84e78c8、object b9ee845d0f9d71be65e399982c11caa3e6ec895b9b6587d57a6781d73b9f147c) を固定。六相異ラベル、marked i,j、none g、元(74)(78)(X1)、short pc_i+eps_i+q_j+eps_j≤card J、δ≤roster.card、同じe/eZの下で固定SYと固定s⊆roster、元Raw上Generic(∃hp NativePivotGuard, span core ⊔ span fixed ordinary=⊤)。外部物理record・抽象rank仮定は消えたが、全枝ではない。
+担当A：X2OriginalChartLabels0534 の実型失敗を原ログから特定し、全owner共通B/Q/T、e、star、各gのeZを元整数台帳から供給。元d=M+Mnext−b,o=M+Mout−b,q=y/d,rem=y%d,eps=(rem≠0),r=if rem=0 then d else rem,pc=M−q−eps。W=Fin(d−r)⊕Fin r,WP=Fin(d−r),WC=Fin r,OC=Fin(o−(d−r)),EC=Fin(M−(d+o))。元ラベルの実等価、各card、原第三軸分割を保持。p=g−1をidx2と同一視しない。e/eZは局所ごとに恣意的に変えない。六相異の補集合、2k+2=a,2k+1=a,2k=a等の衝突、starless i/j、pointed g、長枝、正次元、w/r=0、空WPを原条件で網羅する分岐表を作り、各行に実Generic出口を接続。短枝と長枝の境界は元V24 §8.38–8.50の実条件から導く。中心内部と境界帯も分離。
+担当B：basic不足 δ>roster.card を優先。ActualMaximalBasic の min(δ,roster.card) 選択案は元Hall envelopeから証明し、例外全K飽和を追加仮定しない。ActualSourceShear、ActualExtraShear、PrimaryExtraDeformR2の実型・依存を確認。primary i のqをbasic ontoと仮定しない。全owner投影P∘Yの実全射から余剰方向のlift、保護列追加0、C(λ)=I+λN、λ=0でdet非零、λ=1で希望余剰minor非零を証明し、有限非零積で共通λを選ぶ。C⁻¹によるbasic支持固定、cofactor source、det S/det S′のtarget補正、Y′=Y*Cを同じ元rawに読戻す。これは未受理研究案なので成立しない場合は実障害を記録し別経路へ。各ownerの独立λや任意extra-yを貼り合わせない。
+(77)のSource77RankIff/Source77RawOpen/OutgoingKernel/MarkedComplementOpenを実消費。D0は実raw.anchor、共通点で勝手に0としない。RoutineCollapseはcore/通常列不変を実証明してから使う。受理済み x2_mixed_marked_complement_open0450、short_routine_shift1818、short_all_slope_guard1818 を確認し、未受理の元row読戻しと区別。
+全receiverについて固定選択s_g、SY_g、同じ元Raw上の非零多項式を得て、有限積の非零性とℂ上評価存在を証明。局所Genericの量化順序を保持し、共通e/star/owner配置の存在を先に供給。全受信者の同時条件を原row tableへ接続し、hall_physical_whole_det1858 の同一M,d,L、hGuard0/hD/hDiag/hOff/hLocal/hReadを実供給。特に h0=eval 0 (d*M.det)≠0 と hRead（全非零パラメータ・分母非零で実物理行列への評価一致）を元接行列に対して証明。局所spanを全体GridSpanと数えない。最終GridSpan→Valid→正規根のcutまたは全称葉へ。旧77重複は受理済み薄い互換providerと正確なoverlayを再利用、R7 K timeoutを再走しない。
+
+3. smallDeficit
+no_lower_clamp_small_deficit_p32_all0534 (9857bb9c170b62b49f3575fe3f109e5088d3cf06214f903a42494fa4777a2327) と p32_small_deficit_exact_arithmetic0534 (9b313d0fa90547dbf5b76fbfa1e15a6a62741b8cc149b478aa873911fc1d7b89) をP33へ射影。下端clamp全幅空性は完成。真右端残域 E=L+s または2L+s、0<s<L、c=rL/E、(rL)%E<(r%a)*L b c および <(r%b)*L a c、0<E%a,0<E%b、E≤3b。a5奇数gap2全幅はP33で除外済み。次はa5偶数gap2、他のa5非飽和差、a6以上をこの必要条件と旧Hitで分類。新規候補は真右端かつ全96祖先否定を先に確認。今回の5×5×7 coreと5×7×9 localの共通星組立を一般化できるか検討し、既存cross witness/共通非零openを再利用。有限体探索失敗74/75を数学的不可能性としない。商剰余によるアフィン・周期族、共通支持、Matching/BANDを比較し、a固定での全幅閉鎖、次いで一般aを目指す。個別証明書より全称出口を優先。
+
+4. early/firstAxes
+(7,7,17;29) はP27 Scope+Cap・真右端まで受理。P33 live未確定、c−L=5なのでearly外。M3Necessary0534/M3FiniteCheck0534のowner_necessary/high_necessary/check_sound/active_hit_implies_groupedを実消費。幅w≤4、Σw=9、M_i=8−(w_(i+1)+w_(i+3)+w_(i+5))、M≤7、ΣM=29。回転同値の配送・合法辺・予算・幅条件の不変性をLeanで証明し、外部84配置/12回転類/18900高幅配置を健全に縮約する。回転代表の完全性を証明し、幅分類による不等式排除を先行。必要な残りのみ小型Bool shardに分割、3125候補の22秒停止構成は再走禁止。Grouped不存在→P28/P30等の実Hit否定→P33所属を型付きで接続。Grouped不存在はH3反例でない。live確定後のみ実GridSpanの既存証人照合または新証明書。
+a9 odd b≥223,c=b+10 は no_odd_nine_t3_shape_p33_0534 により既存P30 cut内。再計算禁止。m≤110を一括除外しない。a7既受理t3/t4/t5、a5底辺と新gap2を固定。残る偶奇対角、c≤L、t4などを真右端で分類し、grid_of_grouped_budget0411等の実予算・合法辺・active width・ceil slot・signed deliveryを保つ共通係数族へ。firstAxes/earlyの全称出口を最優先し、既存Hit被覆は新cutと数えない。
+
+5. BAND91：資源障害のみ、公式接続を完了
+GridSpan 13 13 91 134/Valid、42窓4終端61carrier固定。band91_live_p33_0534 object5a4e473aa6ee5c82ab8147fb2a614c069eb3b5ec355fc253dec881902c1cc8d6。
+E95最終50/106群、195/368元module、2880/7565必要decl、残56群（分割で変動）。計画SHA e9034e46eaa69fd02af0477493ad2aff02cae0e66c38d21c2981f1708d7841ea、Operations/E95-RESUME-0534.tar.gz.parts.sha256 と最新snapshotを照合。次 Band95CompactE0258G11Part00 の未起動48decl tail。G11Part00RailPre00の31+33分割両方受理済み（69c684...、e712141...）、再走禁止。事前分割19群は実run_cmd境界と原body・選択名・provider順を維持。単一大run_cmd148decl群等は同型と決めつけず、失敗時のみ意味保存分割を検討。
+P33/D27 actual union7088/common6774、E static6826/P33-only6663、11715 companions。36406072→22767472Bは完了部分のファイル容量でRSSではない。全E paired→実header-only/RSS→P33 exact再生→最新累積BAND91 cut native/fresh→97以上の祖先・rank-top・13葉・gap-filtered箱更新。途中の新cutを失わない。E失敗時のみF比較。単一dispatcherで数学queueと公平に進め、残56群の処理を継続する。物理証明書の再生成不要。
+
+6. 有限3箱と無限6葉の全称閉鎖
+P33GapFilteredBoxInputs0534 の正確な型を直接消費：
+∀ a b r,4≤a→a≤b→0<r→FiniteRankBox0450 a b r→expected a b (L a b+5)≤r→r<(a−3)*b→smallRankLow0225 a b r≤smallRankHigh0225 a b r→(∀hit∈p33OrderedHits0534,¬hit a b (smallRankHigh0225 a b r))→(∀t,6≤t→2*t+1≤a→a*b−r=t*(L a b−t+1)→(r−smallRankHigh0225 a b r)%(t−1)=0)→GridSpan a b (smallRankHigh0225 a b r) r。
+箱A 13≤a≤24,b≤64,r≤1343、箱B 25≤a≤47,b<4a,r≤8227、箱C 25≤a≤47,4a≤b<400a,r≤827155。exact rank候補上界A133369、B3640071、C39876755413は外部集計でlive件数ではない。箱C全件走査禁止。rank_top_threshold_iff0534、centered/upper境界 r<expected(a,b,2L−5)、braid/projective境界 r<expected(a,b,L+b+1)を使う。
+G9 exact gapでt≥6,2t+1≤a,L≤cなら (r−c)%(t−1)=0。既存wideG9三cutの消費であり新cutでない。零剰余のドナー予算を直接解析し、既存証人で埋まるか、別の幾何が必要かを判定。狭幅、小t、gap不一致を残す。箱AのsmallLower/smallUpper34/35は共通支持とS/Rの既受理算術を実消費し、区間単位の証明を目指す。箱B centered/upper47はX.2/117鍵の残存実証拠、箱C braid/projectiveは共有星・商・satellite parkingの一般化。各箱を証明済み区間・空区間・未解決区間に型付きで分割。有限判定は健全性と閉Bool計算を分離。
+13葉：early c≤L+4、smallDeficit E≤3b、firstAxes 4≤a≤12、largeFirst a≥48、smallWide 13≤a≤24,b≥65、outer 25≤a≤47,b≥400a（以上無限6葉）；smallLower、smallUpper34、smallUpper35（箱A）、centered、upper47（箱B）、braid、projective（箱C）。元葉境界と重複を維持。largeFirst HIGHER/Case3a、outer late高欠損、smallWide G9予算外/G8/G2を既受理成果から逆算し、未解決全称入口を具体化。有限箱に無限葉を混入しない。現時点0/13。今回の優先は少なくとも一つの全称葉閉鎖と中央全receiver出口であり、cut件数のみを目標にしない。
+
+7. 担当・検証・保存
+6担当：中央実入力/全枝1、中央Hall/非basic/全行列1、smallDeficit1、early/firstAxes1、E95/累積根1、有限箱/他無限葉/全域統合1。中央共通chartと非basicを優先しつつE95連続処理を維持。単一dispatcher/guard/runner。Lean4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474、-j1 -M3350、warningAsError、strict/audit22秒、K17秒、MemAvailable4450000KiB床、標準3公理propext/Classical.choice/Quot.soundのみ。sorry/admit、新規公理、未検査注入、上限緩和、課金、CI変更、公式提出・PR禁止。研究ブランチのみ。旧原本上書き禁止。既受理SHA照合、同一失敗構成の再試行禁止。失敗の型/資源/環境/数学を区別。source/olean/input SHA、strict/audit/Kログ、受理票、実閉包、companion、失敗理由、再開手順を最大3件束でGitHub保存・遠隔読戻し。新公式根ごと空選択fresh同SHA。独立再生は同Lean kernelであり別実装検証器ではない。受理件数を証明率に換算しない。
+次回報告は最新公式型/SHA/祖先数、中央全枝表と同一raw全receiver/非basic/h0/hReadの実到達点、smallDeficit全称族、(7,7,17)の真所属、他無限葉、3箱の実縮約、E95群数・header/RSS・累積cut、13葉閉鎖数、全rank-top充足状況を明記。最終H3Exactから元公式H3まで実消費するまで完全証明としない。指示理解から中間・最終報告までの全文をUTF-8の.txtで添付すること。
+
+本指示は0534開始・06:02終了報告全文（保存c89b3ac...）に基づく。新規一般化・担当配分は研究提案で未検証。GitHub独立再検証・Lean新規実行は行っていない。再開時に固定SHA・実定理型・受理票を照合すること。

@@ -1,0 +1,1846 @@
+ullFree0203 (Rec t) g p i j SY SZ hp ∅).rank =
+      finrank ℂ H0+finrank ℂ (⊥ : Submodule ℂ ((I×J→ℂ) ⧸ H0)) at he
+    rw [finrank_bot,add_zero,hCore] at he
+    exact he.symm
+  have hδ : finrank ℂ ((I×J→ℂ) ⧸ H0)=Fintype.card I*Fintype.card J-h0 := by
+    have h := H0.finrank_quotient_add_finrank
+    rw [hR,Module.finrank_fintype_fun_eq_card,Fintype.card_prod] at h
+    omega
+  let cap := ownerCounts0113 Sigma.fst roster
+  have hOrd' (u : G) (hu : active u=true) : ∃ s : Finset (rawBasic0134 (B:=B)),
+      s⊆roster ∧ (∀ l∈s,l.1=u) ∧ s.card=Fintype.card S ∧
+        Function.Surjective (Fintype.linearCombination ℂ (fun l : s=>R.freeBasicY l)) := by
+    obtain ⟨l,rfl⟩ := hActive u hu
+    exact hOrd l
+  have hEnv (x : G→ℕ) (hx : ∀u,x u≤cap u) :
+      min (finrank ℂ ((I×J→ℂ) ⧸ H0) : ℤ) (∑u:G,(x u:ℤ)) ≤ (f x : ℤ) := by
+    have hh := literal_X2_envelope_one_minor1300 R i j (Fintype.card S) active f roster
+      hExcluded (hδ.symm ▸ hBudget) hProf hOrd' hEx x hx
+    exact_mod_cast hh
+  obtain ⟨s,hs,hCard⟩ := Finset.exists_subset_card_eq (min_le_right (finrank ℂ ((I×J→ℂ) ⧸ H0)) roster.card)
+  have hcδ : s.card≤finrank ℂ ((I×J→ℂ) ⧸ H0) := hCard.le.trans (min_le_left _ _)
+  have hCap (u : G) : ownerCounts0113 Sigma.fst s u≤cap u :=
+    Finset.card_le_card (Finset.filter_subset_filter _ hs)
+  have hProf' (q : Finset (rawBasic0134 (B:=B))) (hq : q⊆s) :
+      (finrank ℂ ↑(q.sup (fun l=>((freeThirdColumn0134 (J:=J) (R.freeBasicY l)).range).map H0.mkQ)) : ℤ) =
+        (f (ownerCounts0113 Sigma.fst q) : ℤ) := by
+    rw [← literal_profile_quotient_read0245 R i j q]
+    exact_mod_cast hProf q (hq.trans hs)
+  obtain ⟨z,hLin,_⟩ := x2_original_free_third_values0134 H0
+    (fun l=>freeThirdColumn0134 (J:=J) (R.freeBasicY l)) Sigma.fst cap
+    (fun x=>(f x:ℤ)) s hcδ hCap hProf' hEnv
+  obtain ⟨t',ht',hA',hp',hRow⟩ := x2_mixed_install_normalized_basic_on_raw0450 star e NB OB MB t g p
+    SY SZ s z (fun l=>hg l (hs l.property)) (fun l=>hp₀ l (hs l.property)) hp
+  let R' := normalizedPhysicalRow0203 (Rec t') g p SY SZ hp'
+  have hCore' : R'.core i j=R.core i j := by
+    change (normalizedPhysicalRow0203 (Rec t') g p SY SZ hp').core i j=_
+    rw [hRow]
+    exact basic_install_same_core0245 R s z i j (fun l=>hi l (hs l.property))
+  have hL : (fun l : s=>ordinary0134 (R'.donor l.val.1) (.inl l.val.2)) =
+      fun l : s=>freeThirdColumn0134 (R.freeBasicY l) (z l) := by
+    funext l r
+    rw [show R'=R.installBasicZ0245 s z from hRow]
+    change (R.freeBasicY l r.1) *
+      ((R.installBasicZ0245 s z).donor l.val.1).z (.inl l.val.2) r.2 =
+      (R.freeBasicY l r.1) * z l r.2
+    simp [X2RawReceiver0134.installBasicZ0245,l.property]
+  have hActual : Rec t' = (Rec t).installBasicZ0245 s (fun l=>SZ.symm (0,z l)) := hA'
+  refine ⟨t,hp,ht,hI,hN,hO,hDis,s,hs,hCard,t',hp',ht',hCore',?_,?_,?_,?_,?_,?_,?_,?_⟩
+  · intro u; rw [hActual]; rfl
+  · intro u; rw [hActual]; rfl
+  · rw [hActual]; rfl
+  · rw [hActual]; rfl
+  · rw [hActual]; rfl
+  · rw [hActual]; rfl
+  · rw [hL];exact hLin
+  · rw [hL]
+    have hm := finrank_span_eq_card hLin
+    rwa [Fintype.card_coe,hCard] at hm
+#print axioms x2_mixed_maximal_basic_actual0534
+end RectangularH3.X2
+
+
+=== X2OriginalChartLabels0534 SHA d5e89ea2196d7dfc6aebb5399b9b4356d6eec920f7d352c98666648731e58867 ===
+import X2OriginalMarkedLedger0534
+namespace RectangularH3.X2
+open RectangularH3.EarlyTransport46
+
+/-- Choose one original canonical B/Q/T ledger, one owner frame family
+e and one marked label table. Every receiver uses this same family.
+The third split is on the actual two predecessor owners, with its
+literal remaining number of third coordinates. -/
+theorem x2_original_chart_labels0534 {a b R : ℕ} (ha : 0<a)
+    (G : Equiv.Perm (Fin a)) (y : Fin a→ℕ) :
+    let M:=balancedOwner100 a R
+    let d:=fun u=>M u+M (finRotate a u)-b
+    let out:=G.trans (finRotate a)
+    let o:=fun u=>M u+M (out u)-b
+    let q:=fun u=>y u/d u
+    let rem:=fun u=>y u%d u
+    let eps:=fun u=>if rem u=0 then 0 else 1
+    let r:=fun u=>if rem u=0 then d u else rem u
+    let pc:=fun u=>M u-q u-eps u
+    let B:=fun u=>Fin (pc u)
+    let Q:=fun u=>Fin (q u)
+    let T:=fun u=>Fin (eps u)
+    let W:=fun u=>Fin (d u-r u)⊕Fin (r u)
+    let WP:=fun u=>Fin (d u-r u)
+    let OC:=fun u=>Fin (o u-(d u-r u))
+    let EC:=fun u=>Fin (M u-(d u+o u))
+    (∀u,2≤d u) → (∀u,d u<b-M (G u)) → (∀u,d u<b-M (out u)) →
+    (∀u,b-M (G u)+3≤pc u) → (∀u,0<rem u→2*d u-rem u≤pc u) →
+    ∃ (_e : ∀u,Site0203 B Q T u ≃ W u⊕(WP u⊕OC u)⊕EC u)
+      (star : ∀u,Option (Q u⊕T u)),
+      (∀u,Fintype.card (Site0203 B Q T u)=M u) ∧
+      (∀u,Subsingleton (T u)) ∧
+      (∀u,star u=none→eps u=0) ∧
+      (∀u,0<rem u→∃ t : T u,star u=some (.inr t)) ∧
+      (∀u,rem u=0→star u=none) ∧
+      ∀ (g p : Fin a) (c : ℕ), finRotate a p=g → M p+M g≤c →
+        Nonempty (Fin c ≃ (Site0203 B Q T g⊕Site0203 B Q T p)⊕Fin (c-b-d p)) := by
+  classical
+  intro M d out o q rem eps r pc B Q T W WP OC EC hD hK hOut hBasic hMass
+  have hDims := x2_original_native_dims0450 ha G y hD hK hOut hBasic hMass
+  obtain ⟨_,hPair,_⟩ := x2_paper_floor_cotype2159 ha G hD hOut
+  let e (u : Fin a) : Site0203 B Q T u ≃ W u⊕(WP u⊕OC u)⊕EC u :=
+    Classical.choice (hDims.2.1 u)
+  let star (u : Fin a) : Option (Q u⊕T u) :=
+    if h : rem u=0 then none else some (.inr ⟨0,by change 0<(if rem u=0 then 0 else 1);simp [h]⟩)
+  have hSites (u : Fin a) : Fintype.card (Site0203 B Q T u)=M u := by
+    have hs := (hDims.1 u).2.2.2.2
+    change pc u+q u+eps u=M u at hs
+    simpa only [Site0203,B,Q,T,Fintype.card_sum,Fintype.card_fin,Nat.add_assoc] using hs
+  refine ⟨e,star,hSites,?_,?_,?_,?_,?_⟩
+  · intro u
+    have he : eps u≤1 := by change (if rem u=0 then 0 else 1)≤1; split <;> omega
+    constructor
+    intro x z
+    apply Fin.ext
+    have hx := x.isLt
+    have hz := z.isLt
+    change x.val<eps u at hx
+    change z.val<eps u at hz
+    omega
+  · intro u hu
+    by_cases h : rem u=0
+    · change (if rem u=0 then 0 else 1)=0
+      rw [if_pos h]
+    · simp [star,h] at hu
+  · intro u hu
+    have hn : rem u≠0 := Nat.ne_of_gt hu
+    let t : T u := ⟨0,by change 0<(if rem u=0 then 0 else 1);simp [hn]⟩
+    exact ⟨t,by simp [star,hn,t]⟩
+  · intro u hu
+    simp [star,hu]
+  · intro g p c hp hC
+    exact x2_paper_original_third_split2159 g p hp hSites (hPair p g) hC
+
+#print axioms x2_original_chart_labels0534
+end RectangularH3.X2
+
+
+=== X2MixedFullOwnerProjection0615 SHA 0c3739265d3e58ef2e416487d6dd83c9c1b94d9381dce7634fcd70e139df9217 ===
+import X2MixedOwnerKernel0338
+import X2CotypeActualBanks1949
+import X2ActualNormalizedReceiver0203
+namespace RectangularH3.X2
+open Matrix MvPolynomial Module LinearMap Submodule
+variable {G J₀ I J : Type}
+variable {B Q T A D OC EC C : G → Type}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+  [∀u,DecidableEq (B u)] [∀u,DecidableEq (Q u)] [∀u,DecidableEq (T u)]
+  [∀u,Fintype (A u)]
+variable {b : ℕ} {m : G → ℕ}
+local notation "F" => Site0203 B Q T
+local notation "Ω" => CotypeCoord1352 G b m
+local notation "UType[" u "," v "]" => ((Fin b ↪ (Fin (m u) ⊕ Fin (m v))) × (Fin (m u) ⊕ Fin (m v)))
+
+
+/-- All full owner frames on this very actual mixed raw are the actual
+ambient owner banks. Hence every owner other than g projects onto the
+receiver quotient, including primary i when its BASIC image is not
+onto. No ordinary/basic determinant or arbitrary extra image required. -/
+theorem x2_mixed_full_owner_projection0615
+    (next out : G → G) (star : ∀u,Option (Q u ⊕ T u))
+    (e : ∀u,F u ≃ A u ⊕ (D u ⊕ OC u) ⊕ EC u)
+    (hc : ∀u,Fintype.card (F u) = m u) (g p : G)
+    (SY : YTopSplit0203 ℂ B Q T g (Fin b) I)
+    (SZ : ZTopSplit0203 ℂ B Q T g p J₀ J)
+    (t : Ω ⊕ (Σu,CotypeOwnerSlot1444 (B u) (Q u ⊕ T u) J₀
+      (A u) (D u) (OC u) (EC u) (C u) UType[u,next u] UType[u,out u] (Fin (m u))) → ℂ) :
+    let x := t ∘ Sum.inl
+    let O := fun u => cotypeOwnerRaw1352 (K:=ℂ) (m:=m) (b:=b) u
+    let N := fun u => cotypeUniversalIntersection1352 (O u) (O (next u))
+    let D' := fun u => cotypeUniversalIntersection1352 (O u) (O (out u))
+    let NB := fun (x : Ω → ℂ) u => (N u).map (eval x)
+    let OB := fun (x : Ω → ℂ) u => (D' u).map (eval x)
+    let MB := fun (x : Ω → ℂ) u => (O u).map (eval x)
+    let Rec := decodeNative0203 (x2CotypeMixedNativeChart2253 star e NB OB MB t)
+    let U := fun u => (cotypeOwnerEval1352 x u).mulVecLin.range
+    (∀u,Function.Injective (cotypeOwnerEval1352 x u).mulVec) →
+    (∀u,U u ⊔ U (next u)=⊤) →
+    (∀u,U u ⊔ U (out u)=⊤) →
+    (∀u,Function.Injective (nativeFullY0203 (Rec.donor u))) →
+    (∀u,u≠g→U u ⊔ U g=⊤) →
+    ∀ hp : NativePivotGuard0203 Rec g p SY SZ,
+      ∀u,u≠g→ Function.Surjective ((actualNormalizedQuot0203 SY
+        (nativeYMarked0203 Rec g) hp.yTop).comp (nativeFullY0203 (Rec.donor u))) := by
+  classical
+  intro x O N D' NB OB MB Rec U hi hn ho hy hpairs hp
+  have hRange (u : G) : (nativeFullY0203 (Rec.donor u)).range=U u := by
+    obtain ⟨hm,hU,hNext,hOut,_⟩ := x2_cotype_actual_banks1949 x u (next u) (out u) hi (hn u) (ho u)
+    have hrN : (NB x u).mulVecLin.range ≤ (MB x u).mulVecLin.range := by
+      rw [hNext,hm]
+      exact inf_le_left
+    have hrO : (OB x u).mulVecLin.range ≤ (MB x u).mulVecLin.range := by
+      rw [hOut,hm]
+      exact inf_le_left
+    let v := fun j => t (.inr ⟨u,j⟩)
+    have hR : (nativeFullY0203 (Rec.donor u)).range ≤ (MB x u).mulVecLin.range :=
+      x2_mixed_owner_frame_range0338 v (star u) (e u) (NB x u) (OB x u) (MB x u) hrN hrO
+    rw [hm] at hR
+    apply Submodule.eq_of_le_of_finrank_le hR
+    rw [hU,LinearMap.finrank_range_of_inj (hy u),Module.finrank_fintype_fun_eq_card,hc u]
+  let P := actualNormalizedQuot0203 SY (nativeYMarked0203 Rec g) hp.yTop
+  have hFull : nativeYMarked0203 Rec g = nativeFullY0203 (Rec.donor g) := by
+    apply LinearMap.ext
+    intro v
+    funext r
+    simp only [nativeYMarked0203,nativeFullY0203,Fintype.linearCombination_apply,
+      Matrix.mulVecLin_apply,Matrix.mulVec,dotProduct,Matrix.of_apply,Finset.sum_apply,
+      Pi.smul_apply,smul_eq_mul,mul_comm]
+  have hKer : P.ker=U g := by
+    change (actualNormalizedQuot0203 SY (nativeYMarked0203 Rec g) hp.yTop).ker=U g
+    rw [actual_normalized_quot_ker0203,hFull,hRange]
+  intro u hu z
+  obtain ⟨w,hw⟩ := actual_normalized_quot_onto0203 SY (nativeYMarked0203 Rec g) hp.yTop z
+  have hMem : w ∈ U u ⊔ U g := by rw [hpairs u hu]; exact Submodule.mem_top
+  obtain ⟨v,hv,r,hr,hvr⟩ := Submodule.mem_sup.mp hMem
+  rw [←hRange u] at hv
+  obtain ⟨f,hf⟩ := hv
+  have hr0 : P r=0 := by
+    rw [←hKer] at hr
+    exact hr
+  refine ⟨f,?_⟩
+  change P (nativeFullY0203 (Rec.donor u) f)=z
+  rw [hf,←hw,←hvr,map_add,hr0,add_zero]
+#print axioms x2_mixed_full_owner_projection0615
+end RectangularH3.X2
+
+
+=== X2OriginalExtraRoster0615 SHA 6aee661d571f11445d9bd5d4ddc7d2c4322c36d3d6e7a8ee08e9e80ef1d52b61 ===
+import X2MarkedOriginalRosterCounts0534
+import EarlyBalancedOwners100
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+namespace RectangularH3.X2
+open RectangularH3.X1 RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+variable {a R : ℕ} {B Q T : Fin a → Type*}
+  [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+
+/-- Exact available original labels: basic roster omits g,p,i.
+The extra roster omits g,p,j, and the primary i contributes only Q.
+A marked ordinary owner contributes BOTH Q and its available T.
+Together these rosters use every site counted in (75), exactly once.
+Thus the genuine budget (75), with nonnegative slack, proves the
+basic-plus-extra capacity without an artificial basic-only inequality. -/
+theorem x2_original_extra_roster_capacity0615
+    (ha : 0<a) (g p i j : Fin a) (hgp : g≠p) (hig : i≠g) (hip : i≠p)
+    (hjg : j≠g) (hjp : j≠p) (hji : j≠i)
+    (hM : ∀u,Fintype.card (B u)+Fintype.card (Q u)+Fintype.card (T u)=balancedOwner100 a R u)
+    (δ σ : ℕ) :
+    let basic := (Finset.univ : Finset (rawBasic0134 (B:=B))).filter
+      (fun l=>l.1≠g ∧ l.1≠p ∧ l.1≠i)
+    let extra := (Finset.univ : Finset (Σ u, Q u⊕T u)).filter
+      (fun l=>l.1≠g ∧ l.1≠p ∧ l.1≠j ∧ (l.1≠i ∨ l.2.isLeft))
+    let M := balancedOwner100 a R
+    let N := R-M g-M p
+    basic.card+extra.card+Fintype.card (B i)+Fintype.card (T i)+
+      Fintype.card (Q j)+Fintype.card (T j)=N ∧
+    (δ= N-Fintype.card (B i)-Fintype.card (T i)-Fintype.card (Q j)-Fintype.card (T j)-σ →
+      δ≤basic.card+extra.card) := by
+  classical
+  intro basic extra M N
+  let P (u : Fin a) : Finset (B u) := if u≠g∧u≠p∧u≠i then Finset.univ else ∅
+  let A (u : Fin a) : Finset (Q u⊕T u) :=
+    if u = g ∨ u = p ∨ u = j then ∅
+    else if u=i then Finset.univ.map ⟨Sum.inl,Sum.inl_injective⟩ else Finset.univ
+  have hb : basic=Finset.univ.sigma P := by
+    ext l
+    by_cases h : l.1≠g∧l.1≠p∧l.1≠i <;> simp [basic,P,h]
+  have he : extra=Finset.univ.sigma A := by
+    ext l
+    rcases l with ⟨u,l⟩
+    by_cases h : u=g∨u=p∨u=j
+    · rcases h with h|h|h <;> subst u <;> simp [extra,A]
+    · have h' : u≠g∧u≠p∧u≠j := by tauto
+      by_cases hi : u=i
+      · subst u
+        cases l <;> simp [extra,A,hig,hip,Ne.symm hji]
+      · simp [extra,A,h',hi]
+  have hPer (u : Fin a) :
+      (P u).card+(A u).card+
+        (if u=g then M g else 0)+(if u=p then M p else 0)+
+        (if u=i then Fintype.card (B i)+Fintype.card (T i) else 0)+
+        (if u=j then Fintype.card (Q j)+Fintype.card (T j) else 0)=M u := by
+    have h := hM u
+    change Fintype.card (B u)+Fintype.card (Q u)+Fintype.card (T u)=M u at h
+    by_cases hg : u=g
+    · subst u
+      simp [P,A,hgp,Ne.symm hig,Ne.symm hjg]
+    · by_cases hp : u=p
+      · subst u
+        simp [P,A,Ne.symm hgp,Ne.symm hip,Ne.symm hjp]
+      · by_cases hi : u=i
+        · subst u
+          simp [P,A,hig,hip,Ne.symm hji]
+          omega
+        · by_cases hj : u=j
+          · subst u
+            simp [P,A,hjg,hjp,hji]
+            omega
+          · simp [P,A,hg,hp,hi,hj]
+            omega
+  have hSum := Finset.sum_congr (rfl : (Finset.univ : Finset (Fin a))=Finset.univ)
+    (fun u _ => hPer u)
+  simp only [Finset.sum_add_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true] at hSum
+  rw [balanced_owner_total100 ha] at hSum
+  rw [hb,he,Finset.card_sigma,Finset.card_sigma]
+  change _ + _ + _ + _ + _ + _ = R-M g-M p ∧ _
+  constructor
+  · omega
+  · intro hδ
+    omega
+
+#print axioms x2_original_extra_roster_capacity0615
+end RectangularH3.X2
+
+
+=== X2ActualPrimaryExtraDeform0534 SHA d39ea5bb5acb3d0025a7cad332c2796defd9159a2795070c412dfd13dc2725a7 ===
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.LinearAlgebra.StdBasis
+namespace RectangularH3.X2
+open Matrix MvPolynomial LinearMap
+open scoped BigOperators
+variable {K B T N I : Type*} [Field K] [Fintype B] [Fintype T]
+  [DecidableEq B] [DecidableEq T]
+local notation "F" => (B⊕T)
+
+/-- The primary q carry needs full owner projection onto, NOT basic
+projection onto. The desired residual columns can be reached at parameter
+1 even if their frame is singular there. At parameter 0 the domain
+change is identity, so its determinant is a nonzero polynomial.
+All basic-supported vectors and protected extra columns stay fixed
+throughout the deformation. -/
+theorem x2_actual_primary_extra_deform0534
+    (Y : Matrix N F K) (P : (N→K)→ₗ[K](I→K))
+    (hP : Function.Surjective (P.comp Y.mulVecLin))
+    (keep : Finset T) (y : T→I→K)
+    (hKeep : ∀ q∈keep,y q=P (Y.col (.inr q))) :
+    ∃ Cmat : Matrix F F (MvPolynomial Unit K),
+      eval 0 Cmat.det≠0 ∧
+      (∀ t : Unit→K,∀ x:F→K,(∀ q:T,x (.inr q)=0)→(Cmat.map (eval t)).mulVec x=x) ∧
+      (∀ t : Unit→K,∀ q∈keep,(Y*(Cmat.map (eval t))).col (.inr q)=Y.col (.inr q)) ∧
+      (∀ q,P ((Y*(Cmat.map (eval (1 : Unit→K)))).col (.inr q))=y q) := by
+  classical
+  let v (q : T) : F→K := if q∈keep then 0 else (hP (y q-P (Y.col (.inr q)))).choose
+  have hv (q:T) : P (Y.mulVec (v q))=y q-P (Y.col (.inr q)) := by
+    by_cases hq:q∈keep
+    · rw [show v q=0 from if_pos hq,hKeep q hq,Matrix.mulVec_zero,map_zero,sub_self]
+    · simpa only [v,if_neg hq,LinearMap.comp_apply,Matrix.mulVecLin_apply] using
+        (hP (y q-P (Y.col (.inr q)))).choose_spec
+  let Z : Matrix F F K := fun i j=>Sum.elim (fun _=>0) (fun q=>v q i) j
+  let Cmat : Matrix F F (MvPolynomial Unit K) := 1 + (X () : MvPolynomial Unit K) • (Z.map (C : K →+* MvPolynomial Unit K))
+  have he (t : Unit→K) : Cmat.map (eval t)=1+t () • Z := by
+    ext i j
+    change eval t ((1 : Matrix F F (MvPolynomial Unit K)) i j+X ()*C (Z i j)) =
+      (1 : Matrix F F K) i j+t ()*Z i j
+    rw [map_add,map_mul,eval_X,eval_C]
+    congr 1
+    by_cases hij : i=j <;> simp [Matrix.one_apply,hij]
+  have hZ (x:F→K) (hx : ∀ q:T,x (.inr q)=0) : Z.mulVec x=0 := by
+    funext i
+    change ∑ l:F,Z i l*x l=0
+    apply Finset.sum_eq_zero
+    rintro (l|q) _
+    · simp [Z]
+    · rw [hx,mul_zero]
+  have hC (t : Unit→K) (x:F→K) (hx : ∀ q:T,x (.inr q)=0) :
+      (Cmat.map (eval t)).mulVec x=x := by
+    rw [he,Matrix.add_mulVec,Matrix.one_mulVec,Matrix.smul_mulVec,hZ x hx,smul_zero,add_zero]
+  have hCol (t : Unit→K) (q:T) :
+      (Cmat.map (eval t)).col (.inr q)=Pi.basisFun K F (.inr q)+t () • v q := by
+    rw [he]
+    funext i
+    by_cases hi : i=.inr q <;> simp [Pi.basisFun_apply,Z,hi] <;> rfl
+  have hRead (q:T) : Y.mulVec (Pi.basisFun K F (.inr q))=Y.col (.inr q) := by
+    funext i
+    simp [Matrix.mulVec,dotProduct,Pi.basisFun_apply,Pi.single_apply]
+  refine ⟨Cmat,?_,hC,?_,?_⟩
+  · rw [(eval (0 : Unit→K)).map_det]
+    change (Cmat.map (eval 0)).det≠0
+    rw [he]
+    simp
+  · intro t q hq
+    change Y.mulVec ((Cmat.map (eval t)).col (.inr q))=_
+    rw [hCol,show v q=0 from if_pos hq,smul_zero,add_zero,hRead]
+  · intro q
+    change P (Y.mulVec ((Cmat.map (eval (1 : Unit→K))).col (.inr q)))=_
+    rw [hCol]
+    change P (Y.mulVec (Pi.basisFun K F (.inr q)+(1:K) • v q))=_
+    rw [one_smul,Matrix.mulVec_add,map_add,hRead,hv,add_sub_cancel]
+#print axioms x2_actual_primary_extra_deform0534
+end RectangularH3.X2
+
+
+=== X2ActualFullOwnerRankGeneric0615 SHA 198b75f215fc47ba6f506000a0f2e9dccc4fa25a3fafc1dcd66b2ca2f9d55491 ===
+import X2MixedActualLocalSeed0338
+import X2MixedNativeYOpen0338
+import X2CotypeCommonPhysical1352
+namespace RectangularH3.X2
+open Matrix MvPolynomial LinearMap Module Submodule RectangularH3.EarlyTransport46 RectangularH3.Contact
+variable {a b R : ℕ} {J₀ : Type}
+variable {B Q T W WP OC EC WC : Fin a→Type}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+variable [∀u,DecidableEq (B u)] [∀u,DecidableEq (Q u)] [∀u,DecidableEq (T u)]
+variable [∀u,Fintype (W u)] [∀u,Fintype (WP u)] [∀u,Fintype (OC u)] [∀u,Fintype (EC u)]
+local notation "F" => Site0203 B Q T
+local notation "M" => balancedOwner100 a R
+local notation "Ω" => (Σ v : Fin a,Fin b × Fin (M v))
+local notation "VB" => (fun (m n : ℕ) => ((Fin b ↪ (Fin m ⊕ Fin n)) × (Fin m ⊕ Fin n)))
+
+/-- Genuine Generic full-owner Y injection AND actual all-pair
+ambient rank on the same original raw; independent of which receiver
+has which Hall branch. This open is used to choose extra directions
+from the full quotient, not from the possibly deficient basic image. -/
+theorem x2_actual_full_owner_rank_generic0615
+    (ha : 0<a) (G : Equiv.Perm (Fin a))
+    (hn : ∀u,u≠finRotate a u) (ho : ∀u,u≠(G.trans (finRotate a)) u)
+    (hno : ∀u,finRotate a u≠(G.trans (finRotate a)) u)
+    (hD : ∀v,2≤M v+M (finRotate a v)-b)
+    (hDout : ∀v,M v+M (finRotate a v)-b < b-M ((G.trans (finRotate a)) v))
+    (star : ∀v,Option (Q v⊕T v)) (hNone : ∀u,star u=none→IsEmpty (WP u))
+    (e : ∀v,F v ≃ W v ⊕ (WP v⊕OC v) ⊕ EC v)
+    (hA : ∀u,Fintype.card (W u)=M u+M (finRotate a u)-b)
+    (hO : ∀u,Fintype.card (WP u⊕OC u)=M u+M ((G.trans (finRotate a)) u)-b)
+    (hM : ∀u,M u=Fintype.card (F u))
+    (hDcap : ∀u,Fintype.card (WP u)≤Fintype.card (W u))
+    (hBcap : ∀u,Fintype.card (W u)+Fintype.card (WP u)≤Fintype.card (B u))
+ :
+    let next := finRotate a
+    let out := G.trans next
+    let V₁ v := VB (M v) (M (next v))
+    let V₂ v := VB (M v) (M (out v))
+    let Slots v := CotypeOwnerSlot1444 (B v) (Q v⊕T v) J₀ (W v) (WP v) (OC v) (EC v)
+      (WC v) (V₁ v) (V₂ v) (Fin (M v))
+    let Raw := Ω ⊕ (Σv,Slots v)
+    let O (v : Fin a) := x2LiteralOwnerMatrix0225 (K:=ℂ) (m:=M) (b:=b) v
+    let N v := cotypeUniversalIntersection1352 (O v) (O (next v))
+    let D v := cotypeUniversalIntersection1352 (O v) (O (out v))
+    let NB := fun (x : Ω → ℂ) v => (N v).map (eval x)
+    let OB := fun (x : Ω → ℂ) v => (D v).map (eval x)
+    let MB := fun (x : Ω → ℂ) v => (O v).map (eval x)
+    let Rec := fun t : Raw→ℂ => decodeNative0203 (x2CotypeMixedNativeChart2253 star e NB OB MB t)
+
+    Generic (fun t : Raw→ℂ =>
+      (∀u,Function.Injective (nativeFullY0203 ((Rec t).donor u))) ∧
+      (∀u,Function.Injective (cotypeOwnerEval1352 (t ∘ Sum.inl) u).mulVec) ∧
+      ∀u v,u≠v→(cotypeOwnerEval1352 (t ∘ Sum.inl) u).mulVecLin.range ⊔
+        (cotypeOwnerEval1352 (t ∘ Sum.inl) v).mulVecLin.range=⊤) := by
+  classical
+  let _ : Infinite ℂ := Infinite.of_injective (fun n : ℕ=>(n:ℂ)) Nat.cast_injective
+  intro next out V₁ V₂ Slots Raw O N D NB OB MB Rec
+  obtain ⟨hm,hPair,hTri⟩ := x2_paper_floor_cotype2159 ha G hD hDout
+  have hLoc (u : Fin a) : ∃ t : Raw→ℂ,Function.Injective (nativeFullY0203 ((Rec t).donor u)) ∧
+      (x2MixedOwnerSource0338 (fun j=>t (.inr ⟨u,j⟩)) (star u) (e u)).det≠0 := by
+    obtain ⟨t,hY,hS⟩ := x2_mixed_actual_local_seed0338 ha G u (hn u) (ho u) (hno u)
+      hD hDout star (hNone u) e (hA u) (hO u) (hM u) (hDcap u) (hBcap u)
+    refine ⟨t,?_,hS⟩
+    let orig := x2CotypeMixedNativeOrigin2253 (WC:=WC) (J₀:=J₀) star e N D O
+    have he : (Matrix.of (fun i l => orig (.y u l i))).map (eval t) =
+        Matrix.of (fun i l=>((Rec t).donor u).y l i) := by
+      ext i l
+      change eval t (orig (.y u l i))=_
+      exact congrFun (x2_cotype_mixed_native_origin_read2253 star e N D O t) (.y u l i)
+    change Function.Injective (Matrix.of (fun i l=>((Rec t).donor u).y l i)).mulVec
+    rw [←he]
+    exact hY
+  have hNY := x2_mixed_native_y_open0338 star e N D O
+    (fun u => ⟨(hLoc u).choose,(hLoc u).choose_spec.1⟩)
+  let U (x : Ω → ℂ) (u : Fin a) := (cotypeOwnerEval1352 x u).mulVecLin.range
+  let H (x : Ω → ℂ) :=
+    (∀ u,Function.Injective (cotypeOwnerEval1352 x u).mulVec) ∧
+    (∀ u v,u≠v → U x u ⊔ U x v = ⊤) ∧
+    (∀ u,Disjoint (U x u⊓U x (next u)) (U x u⊓U x (out u)))
+  have hC : Generic H := x2_cotype_common_physical1352 next out hm (fun u v _=>hPair u v) hn ho hno hTri
+  have hLift : Generic (fun t : Raw → ℂ => H (t ∘ Sum.inl)) := by
+    obtain ⟨f,hf,hfH⟩ := hC
+    refine ⟨rename Sum.inl f,?_ ,fun t ht => hfH (t ∘ Sum.inl) ?_⟩
+    · intro hz
+      apply hf
+      apply (rename_injective Sum.inl Sum.inl_injective (R:=ℂ))
+      rwa [map_zero]
+    · rwa [MvPolynomial.eval_rename] at ht
+  exact (hNY.and hLift).mono (fun _ h=>⟨h.1,h.2.1,h.2.2.1⟩)
+#print axioms x2_actual_full_owner_rank_generic0615
+end RectangularH3.X2
+
+
+=== X2ActualSourceShear0534 SHA bc380dedfd7d11cea5c8572cb50d48d3fb33922671b5d654a88a6b559db8dbb8 ===
+import X2MixedNativeOrbit0338
+namespace RectangularH3.X2
+open Matrix LinearMap
+open scoped BigOperators
+variable {K B T J A D U E H V₁ V₂ V₃ N : Type*} [Field K]
+  [Fintype B] [Fintype T] [DecidableEq B] [DecidableEq T] [Fintype A]
+  [Fintype V₁] [Fintype V₂] [Fintype V₃]
+local notation "F" => (B⊕T)
+local notation "Slot" => CotypeOwnerSlot1444 B T J A D U E H V₁ V₂ V₃
+
+/-- Literal raw realization of a change of the unused nonbasic columns.
+Both inverse changes fix every basic-supported source vector, so the
+W and shifted marked W' columns remain exactly the old ones. The true
+source complement and target coefficients are transformed, not arbitrary
+Y coordinates inserted outside the cofactor chart. -/
+theorem x2_actual_source_shear0534
+    (t : Slot→K) (star : Option T) (e : F≃A⊕(D⊕U)⊕E)
+    (Next : Matrix N V₁ K) (Out : Matrix N V₂ K) (Own : Matrix N V₃ K)
+    (C Cinv : Matrix F F K) (hInv : C*Cinv=1)
+    (hFix : ∀ v:F→K,(∀ q:T,v (.inr q)=0)→Cinv.mulVec v=v)
+    (hS : (x2MixedOwnerSource0338 t star e).det≠0) :
+    ∃ t' : Slot→K,
+      (∀ l,t' (.slope l)=t (.slope l)) ∧
+      (∀ l,t' (.speed l)=t (.speed l)) ∧
+      (∀ l j,t' (.third l j)=t (.third l j)) ∧
+      (∀ b a,t' (.w b a)=t (.w b a)) ∧
+      (∀ a d,t' (.wp a d)=t (.wp a d)) ∧
+      (∀ a c,t' (.wc a c)=t (.wc a c)) ∧ t' .anchor=t .anchor ∧
+      (x2MixedOwnerSource0338 t' star e).det≠0 ∧
+      cotypeMixedOwnerFrame2253 t' star e Next Out Own=
+        cotypeMixedOwnerFrame2253 t star e Next Out Own * C := by
+  classical
+  let S := x2MixedOwnerSource0338 t star e
+  let S' := Cinv*S
+  have hCi : Cinv.det≠0 := by
+    have hd := congrArg Matrix.det hInv
+    rw [Matrix.det_mul,Matrix.det_one] at hd
+    exact fun h=>by rw [h,mul_zero] at hd;exact zero_ne_one hd
+  have hS' : S'.det≠0 := by
+    change (Cinv*S).det≠0
+    rw [Matrix.det_mul]
+    exact mul_ne_zero hCi hS
+  let c := S.det/S'.det
+  let t' : Slot→K
+    | .outRest l u => S' l (e.symm (.inr (.inl (.inr u))))
+    | .rest l z => S' l (e.symm (.inr (.inr z)))
+    | .nxtCoef l a => c*t (.nxtCoef l a)
+    | .outCoef l a => c*t (.outCoef l a)
+    | .ownCoef l a => c*t (.ownCoef l a)
+    | s => t s
+  have hs (l : F) (hl : ∀ q:T,S (.inr q) l=0) : S'.col l=S.col l :=
+    hFix (S.col l) hl
+  let L : Matrix F A K := cotypeBasicLift1444 (T:=T) (fun b a=>t (.w b a))
+  let WP : Matrix A D K := fun a d=>t (.wp a d)
+  let Dg : Matrix F F K := Matrix.diagonal (cotypeBasicCleared1419 (T:=T)
+    (fun b=>t (.slope (.inl b))) (star.elim (t .anchor) (fun q=>t (.slope (.inr q)))))
+  have hSame : x2MixedOwnerSource0338 t' star e=S' := by
+    ext i l
+    rcases he : e l with (a|((d|u)|z))
+    · have hCol : S.col l=(cotypeBasicLift1444 (T:=T) (fun b a=>t (.w b a))).col a := by
+        funext j
+        change (cotypeFullOutSource1444 _ _ _ _ _) j (e l)=_
+        rw [he]
+        rfl
+      have hSCol : S'.col l=S.col l := hs l (fun q=>congrFun hCol (.inr q))
+      have hOld : (x2MixedOwnerSource0338 t' star e).col l=S.col l := by
+        rw [hCol]
+        funext j
+        change (cotypeFullOutSource1444 _ _ _ _ _) j (e l)=_
+        rw [he]
+        rfl
+      exact congrFun (hOld.trans hSCol.symm) i
+    · have hCol : S.col l=(Dg*(L*WP)).col d := by
+        funext j
+        change (cotypeFullOutSource1444 _ _ _ _ _) j (e l)=_
+        rw [he]
+        rfl
+      have hSCol : S'.col l=S.col l := hs l (fun q=>by
+        rw [show S (.inr q) l=S.col l (.inr q) from rfl,hCol]
+        change (Dg*(L*WP)) (.inr q) d=0
+        dsimp only [Dg]
+        rw [Matrix.diagonal_mul,Matrix.mul_apply]
+        simp [L,cotypeBasicLift1444])
+      have hOld : (x2MixedOwnerSource0338 t' star e).col l=S.col l := by
+        rw [hCol]
+        funext j
+        change (cotypeFullOutSource1444 _ _ _ _ _) j (e l)=_
+        rw [he]
+        cases star <;> rfl
+      exact congrFun (hOld.trans hSCol.symm) i
+    · change (cotypeFullOutSource1444 _ _ _ _ _) i (e l)=_
+      rw [he]
+      change S' i (e.symm (.inr (.inl (.inr u))))=S' i l
+      rw [←he,e.symm_apply_apply]
+    · change (cotypeFullOutSource1444 _ _ _ _ _) i (e l)=_
+      rw [he]
+      change S' i (e.symm (.inr (.inr z)))=S' i l
+      rw [←he,e.symm_apply_apply]
+  let Target := (cotypeTarget1419 Next Out Own (fun v a=>t (.nxtCoef v a))
+    (fun v a=>t (.outCoef v a)) (fun v a=>t (.ownCoef v a))).submatrix _root_.id e
+  let Target' := (cotypeTarget1419 Next Out Own (fun v a=>t' (.nxtCoef v a))
+    (fun v a=>t' (.outCoef v a)) (fun v a=>t' (.ownCoef v a))).submatrix _root_.id e
+  have hT : Target'=c • Target := by
+    ext i l
+    rcases he : e l with (a|(a|a))
+    · change (cotypeTarget1419 _ _ _ _ _ _) i (e l)=c*(cotypeTarget1419 _ _ _ _ _ _) i (e l)
+      rw [he]
+      change (∑ u:V₁,Next i u*(c*t (.nxtCoef u a)))=c*(∑ u:V₁,Next i u*t (.nxtCoef u a))
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun _ _=>by ring)
+    · change (cotypeTarget1419 _ _ _ _ _ _) i (e l)=c*(cotypeTarget1419 _ _ _ _ _ _) i (e l)
+      rw [he]
+      change (∑ u:V₂,Out i u*(c*t (.outCoef u a)))=c*(∑ u:V₂,Out i u*t (.outCoef u a))
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun _ _=>by ring)
+    · change (cotypeTarget1419 _ _ _ _ _ _) i (e l)=c*(cotypeTarget1419 _ _ _ _ _ _) i (e l)
+      rw [he]
+      change (∑ u:V₃,Own i u*(c*t (.ownCoef u a)))=c*(∑ u:V₃,Own i u*t (.ownCoef u a))
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun _ _=>by ring)
+  let Y := cotypeMixedOwnerFrame2253 t star e Next Out Own
+  let Y' := cotypeMixedOwnerFrame2253 t' star e Next Out Own
+  have hY : Y*S=S.det • Target := by
+    change Target*S.adjugate*S=S.det • Target
+    rw [Matrix.mul_assoc,Matrix.adjugate_mul,Matrix.mul_smul,Matrix.mul_one]
+  have hY' : Y'*S'=S'.det • Target' := by
+    have hYY : Y'=Target'*(x2MixedOwnerSource0338 t' star e).adjugate := rfl
+    rw [hYY,hSame,Matrix.mul_assoc,Matrix.adjugate_mul,Matrix.mul_smul,Matrix.mul_one]
+  have hEq : Y'*S'=(Y*C)*S' := by
+    rw [hY',hT,smul_smul]
+    have hd : S'.det*c=S.det := by dsimp [c]; field_simp
+    rw [hd]
+    change S.det • Target = (Y*C)*(Cinv*S)
+    rw [Matrix.mul_assoc,←Matrix.mul_assoc C Cinv S,hInv,Matrix.one_mul,hY]
+  have hRight := congrArg (fun Z : Matrix N F K=>Z*S'.adjugate) hEq
+  simp only [Matrix.mul_assoc,Matrix.mul_adjugate,Matrix.mul_smul,Matrix.mul_one] at hRight
+  have hEnd : Y'=Y*C := by
+    ext i l
+    have h := congrFun (congrFun hRight i) l
+    change S'.det*Y' i l=S'.det*(Y*C) i l at h
+    exact mul_left_cancel₀ hS' h
+  exact ⟨t',fun _=>rfl,fun _=>rfl,fun _ _=>rfl,fun _ _=>rfl,fun _ _=>rfl,fun _ _=>rfl,
+    rfl,hSame.symm ▸ hS',hEnd⟩
+#print axioms x2_actual_source_shear0534
+end RectangularH3.X2
+
+
+=== X2CommonMarkedLedgerAtlas0615 SHA c78279777ff3a907df373871a84db16bf731b3116ed18fab3eaa03b4dd17901f ===
+import X2OriginalChartLabels0534
+import X2ActualMarkedShortHallGeneric0534
+
+namespace RectangularH3.X2
+open Matrix MvPolynomial TensorProduct LinearMap Module Submodule RectangularH3.X1 RectangularH3.Contact RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+/-- Fix a single actual original chart and a single third-axis split per
+receiver BEFORE selecting any local Hall witnesses. This theorem handles
+all marked-i,j, unmarked-g, six-distinct, short basic-sufficient
+receivers in that one chart. Other receiver branches are not claimed.
+The predecessor is the actual finRotate inverse, not idx 2. -/
+theorem x2_common_marked_ledger_atlas0615
+    {a b c R : ℕ} (ha : 0<a) (G : Equiv.Perm (Fin a)) (y δ : Fin a→ℕ)
+    (hn : ∀u,u≠finRotate a u) (ho : ∀u,u≠(G.trans (finRotate a)) u)
+    (hno : ∀u,finRotate a u≠(G.trans (finRotate a)) u) :
+    let M:=balancedOwner100 a R
+    let next:=finRotate a
+    let prev:=next.symm
+    let out:=G.trans next
+    let d:=fun u=>M u+M (next u)-b
+    let o:=fun u=>M u+M (out u)-b
+    let q:=fun u=>y u/d u
+    let rem:=fun u=>y u%d u
+    let eps:=fun u=>if rem u=0 then 0 else 1
+    let r:=fun u=>if rem u=0 then d u else rem u
+    let pc:=fun u=>M u-q u-eps u
+    let ell:=fun g=>c-b-d (prev g)
+    let K:=fun g=>b-M g
+    let B:=fun u=>Fin (pc u)
+    let Q:=fun u=>Fin (q u)
+    let T:=fun u=>Fin (eps u)
+    let F:=Site0203 B Q T
+    let W:=fun u=>Fin (d u-r u)⊕Fin (r u)
+    let WP:=fun u=>Fin (d u-r u)
+    let WC:=fun u=>Fin (r u)
+    let OC:=fun u=>Fin (o u-(d u-r u))
+    let EC:=fun u=>Fin (M u-(d u+o u))
+    let CN:=fun (m n : ℕ)=>((Fin b ↪ (Fin m⊕Fin n)) × (Fin m⊕Fin n))
+    let V₁:=fun u=>CN (M u) (M (next u))
+    let V₂:=fun u=>CN (M u) (M (out u))
+    let V₃:=fun u=>Fin (M u)
+    let CR:=Σ u : Fin a,Fin b × Fin (M u)
+    let Raw:=CR ⊕ (Σu,CotypeOwnerSlot1444 (B u) (Q u⊕T u) (Fin c)
+      (W u) (WP u) (OC u) (EC u) (WC u) (V₁ u) (V₂ u) (V₃ u))
+    let O:=fun u=>x2LiteralOwnerMatrix0225 (K:=ℂ) (m:=M) (b:=b) u
+    let NN:=fun u=>cotypeUniversalIntersection1352 (O u) (O (next u))
+    let OO:=fun u=>cotypeUniversalIntersection1352 (O u) (O (out u))
+    let NB:=fun x u=>(NN u).map (eval x)
+    let OB:=fun x u=>(OO u).map (eval x)
+    let MB:=fun x u=>(O u).map (eval x)
+    (∀u,2≤d u) → (∀u,d u<b-M (G u)) → (∀u,d u<b-M (out u)) →
+    (∀u,b-M (G u)+3≤pc u) → (∀u,0<rem u→2*d u-rem u≤pc u) →
+    (∀g,M (prev g)+M g≤c) →
+    ∃ (e : ∀u,F u≃W u⊕(WP u⊕OC u)⊕EC u)
+      (star : ∀u,Option (Q u⊕T u))
+      (eZ : ∀g,Fin c≃(F g⊕F (prev g))⊕Fin (ell g)),
+    (∀u,star u=none→eps u=0) ∧
+    (∀u,0<rem u→∃ t:T u,star u=some (.inr t)) ∧
+    (∀u,rem u=0→star u=none) ∧
+    let Rec:=fun t : Raw→ℂ=>decodeNative0203 (x2CotypeMixedNativeChart2253 star e NB OB MB t)
+    ∀ (idx : Fin 6↪Fin a),
+      let i:=idx 1
+      let j:=idx 0
+      let g:=idx 3
+      let p:=prev g
+      let roster:=(Finset.univ : Finset (rawBasic0134 (B:=B))).filter (fun l=>l.1≠g ∧ l.1≠p ∧ l.1≠i)
+      next j=i → out j=g → next i=idx 2 → out i=idx 4 →
+      next g=idx 4 → out g=idx 5 → G i=g →
+      g≠p → i≠p → j≠p →
+      0<rem i → 0<rem j → rem g=0 →
+      pc i+eps i+q j+eps j≤ell g →
+      ((pc i+eps i)*(d i+1)-r i)+(q j*(d j+1)+eps j*(r j+1))+δ g=K g*ell g →
+      (a-4)*K g+pc j≤δ g →
+      pc j+(K g-min (K g) (pc j-(d j-r j)))*ell g≤δ g →
+      δ g≤roster.card →
+      let SZ:=cotypeOriginalThirdSplit1702 (K:=ℂ) g p (eZ g)
+      ∃ SY : YTopSplit0203 ℂ B Q T g (Fin b) (Fin (K g)),
+        ∃ s:Finset (rawBasic0134 (B:=B)),s⊆roster ∧
+        Generic (fun t : Raw→ℂ => ∃ hp : NativePivotGuard0203 (Rec t) g p SY SZ,
+          let R := normalizedPhysicalRow0203 (Rec t) g p SY SZ hp
+          span ℂ (Set.range (R.core i j)) ⊔
+            span ℂ (Set.range (fun l:s=>ordinary0134 (R.donor l.val.1) (.inl l.val.2)))=⊤) := by
+  classical
+  intro M next prev out d o q rem eps r pc ell K B Q T F W WP WC OC EC CN V₁ V₂ V₃ CR Raw O NN OO NB OB MB
+    hD hK hOut hBasic hMass hC
+  obtain ⟨e,star,_hSites,hT,hNone,hMarked,hStarless,hZ⟩ :=
+    x2_original_chart_labels0534 ha G y hD hK hOut hBasic hMass
+  let eZ (g : Fin a) : Fin c≃(F g⊕F (prev g))⊕Fin (ell g) :=
+    Classical.choice (hZ g (prev g) c (next.apply_symm_apply g) (hC g))
+  refine ⟨e,star,eZ,hNone,hMarked,hStarless,?_⟩
+  intro Rec idx i j g p roster hjN hjO hiN hiO hgN hgO hGi hgp hip hjp hi hj hg
+    hShort h78 hX1a hX1b hEnough SZ
+  obtain ⟨si,hsi⟩ := hMarked i hi
+  obtain ⟨sj,hsj⟩ := hMarked j hj
+  let _ : Subsingleton (T j) := hT j
+  exact x2_actual_marked_short_hall_original_generic0534
+    (B:=B) (Q:=Q) (T:=T) (IZ:=Fin (K g)) (J₀:=Fin c) (J:=Fin (ell g))
+    ha G idx hjN hjO hiN hiO hgN hgO hGi p (next.apply_symm_apply g) hgp hip hjp
+    si sj star hsi hsj (hStarless g hg) hn ho hno y (δ g)
+    hD hK hOut hBasic hMass (fun u=>Fintype.card_fin _) (fun u=>Fintype.card_fin _)
+    (fun u=>Fintype.card_fin _) hNone (Fintype.card_fin _)
+    (by simpa only [Fintype.card_fin] using hShort)
+    (by simpa only [Fintype.card_fin] using h78) hX1a
+    (by simpa only [Fintype.card_fin] using hX1b) hEnough e (eZ g)
+#print axioms x2_common_marked_ledger_atlas0615
+end RectangularH3.X2
+
+
+=== X2ActualInvertibleSource0615 SHA a6429a340f26a2553229a9856b9f3c0d95d320ebfda3f17ab63e1628e1735371 ===
+import X2ActualSourceShear0534
+namespace RectangularH3.X2
+open Matrix
+variable {K B T J A D U E H V₁ V₂ V₃ N : Type*} [Field K]
+  [Fintype B] [Fintype T] [DecidableEq B] [DecidableEq T] [Fintype A]
+  [Fintype V₁] [Fintype V₂] [Fintype V₃]
+local notation "F" => (B⊕T)
+local notation "Slot" => CotypeOwnerSlot1444 B T J A D U E H V₁ V₂ V₃
+
+/-- Consume a genuine invertible extra deformation and fix the source
+basic vectors. The inverse also fixes each basic-supported vector.
+The literal cofactor realization preserves the marked W and W′ source. -/
+theorem x2_actual_invertible_source0615
+    (t : Slot→K) (star : Option T) (e : F≃A⊕(D⊕U)⊕E)
+    (Next : Matrix N V₁ K) (Out : Matrix N V₂ K) (Own : Matrix N V₃ K)
+    (C : Matrix F F K) (hC : C.det≠0)
+    (hFix : ∀ v:F→K,(∀ q:T,v (.inr q)=0)→C.mulVec v=v)
+    (hS : (x2MixedOwnerSource0338 t star e).det≠0) :
+    ∃ t' : Slot→K,
+      (∀ l,t' (.slope l)=t (.slope l)) ∧
+      (∀ l,t' (.speed l)=t (.speed l)) ∧
+      (∀ l j,t' (.third l j)=t (.third l j)) ∧
+      (∀ b a,t' (.w b a)=t (.w b a)) ∧
+      (∀ a d,t' (.wp a d)=t (.wp a d)) ∧
+      (∀ a c,t' (.wc a c)=t (.wc a c)) ∧ t' .anchor=t .anchor ∧
+      (x2MixedOwnerSource0338 t' star e).det≠0 ∧
+      cotypeMixedOwnerFrame2253 t' star e Next Out Own=
+        cotypeMixedOwnerFrame2253 t star e Next Out Own * C := by
+  classical
+  have hUnit : IsUnit C.det := isUnit_iff_ne_zero.mpr hC
+  have hInv : C*C⁻¹=1 := Matrix.mul_nonsing_inv _ hUnit
+  have hInv' : C⁻¹*C=1 := Matrix.nonsing_inv_mul _ hUnit
+  have hFix' (v:F→K) (hv:∀q:T,v (.inr q)=0) : C⁻¹.mulVec v=v := by
+    calc
+      C⁻¹.mulVec v = C⁻¹.mulVec (C.mulVec v) := by rw [hFix v hv]
+      _ = v := by rw [Matrix.mulVec_mulVec,hInv',Matrix.one_mulVec]
+  exact x2_actual_source_shear0534 t star e Next Out Own C C⁻¹ hInv hFix' hS
+#print axioms x2_actual_invertible_source0615
+end RectangularH3.X2
+
+
+=== X2CommonMarkedFamilyPoint0615 SHA 952ac97920cdfd5275a26e13721d25cfd1b4171f5ee7b16e367bbaa25b92c3eb ===
+import X2CommonMarkedLedgerAtlas0615
+
+namespace RectangularH3.X2
+open Matrix MvPolynomial TensorProduct LinearMap Module Submodule RectangularH3.X1 RectangularH3.Contact RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+/-- Actual finite family of receivers covered by the marked-short
+basic-sufficient geometry. The common e/star/third splits are fixed
+first, then label selections and top coordinates. The finite product
+of their actual rank polynomials yields ONE original raw point where
+every receiver in this covered family spans. Uncovered receiver
+branches are not asserted. -/
+theorem x2_common_marked_family_point0615
+    {a b c R : ℕ} {L : Type} [Fintype L] (ha : 0<a) (G : Equiv.Perm (Fin a)) (y δ : Fin a→ℕ) (idx : L→Fin 6↪Fin a)
+    (hn : ∀u,u≠finRotate a u) (ho : ∀u,u≠(G.trans (finRotate a)) u)
+    (hno : ∀u,finRotate a u≠(G.trans (finRotate a)) u) :
+    let M:=balancedOwner100 a R
+    let next:=finRotate a
+    let prev:=next.symm
+    let out:=G.trans next
+    let d:=fun u=>M u+M (next u)-b
+    let o:=fun u=>M u+M (out u)-b
+    let q:=fun u=>y u/d u
+    let rem:=fun u=>y u%d u
+    let eps:=fun u=>if rem u=0 then 0 else 1
+    let r:=fun u=>if rem u=0 then d u else rem u
+    let pc:=fun u=>M u-q u-eps u
+    let ell:=fun g=>c-b-d (prev g)
+    let K:=fun g=>b-M g
+    let B:=fun u=>Fin (pc u)
+    let Q:=fun u=>Fin (q u)
+    let T:=fun u=>Fin (eps u)
+    let F:=Site0203 B Q T
+    let W:=fun u=>Fin (d u-r u)⊕Fin (r u)
+    let WP:=fun u=>Fin (d u-r u)
+    let WC:=fun u=>Fin (r u)
+    let OC:=fun u=>Fin (o u-(d u-r u))
+    let EC:=fun u=>Fin (M u-(d u+o u))
+    let CN:=fun (m n : ℕ)=>((Fin b ↪ (Fin m⊕Fin n)) × (Fin m⊕Fin n))
+    let V₁:=fun u=>CN (M u) (M (next u))
+    let V₂:=fun u=>CN (M u) (M (out u))
+    let V₃:=fun u=>Fin (M u)
+    let CR:=Σ u : Fin a,Fin b × Fin (M u)
+    let Raw:=CR ⊕ (Σu,CotypeOwnerSlot1444 (B u) (Q u⊕T u) (Fin c)
+      (W u) (WP u) (OC u) (EC u) (WC u) (V₁ u) (V₂ u) (V₃ u))
+    let O:=fun u=>x2LiteralOwnerMatrix0225 (K:=ℂ) (m:=M) (b:=b) u
+    let NN:=fun u=>cotypeUniversalIntersection1352 (O u) (O (next u))
+    let OO:=fun u=>cotypeUniversalIntersection1352 (O u) (O (out u))
+    let NB:=fun x u=>(NN u).map (eval x)
+    let OB:=fun x u=>(OO u).map (eval x)
+    let MB:=fun x u=>(O u).map (eval x)
+    (∀u,2≤d u) → (∀u,d u<b-M (G u)) → (∀u,d u<b-M (out u)) →
+    (∀u,b-M (G u)+3≤pc u) → (∀u,0<rem u→2*d u-rem u≤pc u) →
+    (∀g,M (prev g)+M g≤c) →
+    let i:=fun l=>idx l 1
+    let j:=fun l=>idx l 0
+    let g:=fun l=>idx l 3
+    let p:=fun l=>prev (g l)
+    let roster:=fun l=>(Finset.univ : Finset (rawBasic0134 (B:=B))).filter
+      (fun s=>s.1≠g l ∧ s.1≠p l ∧ s.1≠i l)
+    (∀l,next (j l)=i l) → (∀l,out (j l)=g l) →
+    (∀l,next (i l)=idx l 2) → (∀l,out (i l)=idx l 4) →
+    (∀l,next (g l)=idx l 4) → (∀l,out (g l)=idx l 5) → (∀l,G (i l)=g l) →
+    (∀l,g l≠p l) → (∀l,i l≠p l) → (∀l,j l≠p l) →
+    (∀l,0<rem (i l)) → (∀l,0<rem (j l)) → (∀l,rem (g l)=0) →
+    (∀l,pc (i l)+eps (i l)+q (j l)+eps (j l)≤ell (g l)) →
+    (∀l,((pc (i l)+eps (i l))*(d (i l)+1)-r (i l))+
+      (q (j l)*(d (j l)+1)+eps (j l)*(r (j l)+1))+δ (g l)=K (g l)*ell (g l)) →
+    (∀l,(a-4)*K (g l)+pc (j l)≤δ (g l)) →
+    (∀l,pc (j l)+(K (g l)-min (K (g l)) (pc (j l)-(d (j l)-r (j l))))*ell (g l)≤δ (g l)) →
+    (∀l,δ (g l)≤(roster l).card) →
+    ∃ (e : ∀u,F u≃W u⊕(WP u⊕OC u)⊕EC u)
+      (star : ∀u,Option (Q u⊕T u))
+      (eZ : ∀g,Fin c≃(F g⊕F (prev g))⊕Fin (ell g)),
+    (∀u,star u=none→eps u=0) ∧
+    (∀u,0<rem u→∃ t:T u,star u=some (.inr t)) ∧
+    (∀u,rem u=0→star u=none) ∧
+    let Rec:=fun t : Raw→ℂ=>decodeNative0203 (x2CotypeMixedNativeChart2253 star e NB OB MB t)
+    let SZ:=fun l=>cotypeOriginalThirdSplit1702 (K:=ℂ) (g l) (p l) (eZ (g l))
+    ∃ SY : ∀l,YTopSplit0203 ℂ B Q T (g l) (Fin b) (Fin (K (g l))),
+      ∃ s : L→Finset (rawBasic0134 (B:=B)), (∀l,s l⊆roster l) ∧
+        let Good:=fun (t : Raw→ℂ) l=> ∃ hp : NativePivotGuard0203 (Rec t) (g l) (p l) (SY l) (SZ l),
+          let R := normalizedPhysicalRow0203 (Rec t) (g l) (p l) (SY l) (SZ l) hp
+          span ℂ (Set.range (R.core (i l) (j l))) ⊔
+            span ℂ (Set.range (fun x : s l=>ordinary0134 (R.donor x.val.1) (.inl x.val.2)))=⊤
+        Generic (fun t : Raw→ℂ=>∀l,Good t l) ∧
+        ∃ t : Raw→ℂ,∀l,Good t l := by
+  classical
+  let _ : Infinite ℂ := Infinite.of_injective (fun n : ℕ=>(n:ℂ)) Nat.cast_injective
+  intro M next prev out d o q rem eps r pc ell K B Q T F W WP WC OC EC CN V₁ V₂ V₃ CR Raw O NN OO NB OB MB
+    hD hK hOut hBasic hMass hC i j g p roster hjN hjO hiN hiO hgN hgO hGi hgp hip hjp hi hj hg
+    hShort h78 hX1a hX1b hEnough
+  obtain ⟨e,star,eZ,hNone,hMarked,hStarless,hEach⟩ :=
+    x2_common_marked_ledger_atlas0615 (b:=b) (c:=c) (R:=R) ha G y δ hn ho hno hD hK hOut hBasic hMass hC
+  refine ⟨e,star,eZ,hNone,hMarked,hStarless,?_⟩
+  intro Rec SZ
+  have hLocal (l : L) :
+      ∃ SY : YTopSplit0203 ℂ B Q T (g l) (Fin b) (Fin (K (g l))),
+        ∃ s:Finset (rawBasic0134 (B:=B)),s⊆roster l ∧
+        Generic (fun t : Raw→ℂ=>∃ hp : NativePivotGuard0203 (Rec t) (g l) (p l) SY (SZ l),
+          let R := normalizedPhysicalRow0203 (Rec t) (g l) (p l) SY (SZ l) hp
+          span ℂ (Set.range (R.core (i l) (j l))) ⊔
+            span ℂ (Set.range (fun x:s=>ordinary0134 (R.donor x.val.1) (.inl x.val.2)))=⊤) :=
+    hEach (idx l) (hjN l) (hjO l) (hiN l) (hiO l) (hgN l) (hgO l) (hGi l)
+      (hgp l) (hip l) (hjp l) (hi l) (hj l) (hg l) (hShort l) (h78 l) (hX1a l) (hX1b l) (hEnough l)
+  choose SY s hS hG using hLocal
+  have hCommon := generic_forall hG
+  exact ⟨SY,s,hS,hCommon,hCommon.nonempty⟩
+
+#print axioms x2_common_marked_family_point0615
+end RectangularH3.X2
+
+
+=== X2ActualResidualDeform0615 SHA 886df62829ed22e243c8ada35e65dbba88285aea20866a7759a97207a9a93f70 ===
+import X2ActualPrimaryExtraDeform0534
+import X2ExactPureResidualCarry1521
+import ContactOpen
+import Mathlib.LinearAlgebra.Matrix.ToLin
+
+namespace RectangularH3.X2
+open Matrix MvPolynomial Module Submodule LinearMap RectangularH3.Contact RectangularH3.X1
+open scoped BigOperators
+variable {K G N I J L : Type*} [Field K] [Infinite K]
+  [Fintype G] [Fintype N] [Fintype I] [Fintype J] [Fintype L]
+variable {B E : G→Type*} [∀u,Fintype (B u)] [∀u,Fintype (E u)]
+  [∀u,DecidableEq (B u)] [∀u,DecidableEq (E u)]
+
+private theorem range_sum_elim0615 {U V Z : Type*} (f : U→Z) (g : V→Z) :
+    Set.range (Sum.elim f g) = Set.range f ∪ Set.range g := by
+  ext x
+  constructor
+  · rintro ⟨l,rfl⟩
+    cases l with
+    | inl l => exact Or.inl ⟨l,rfl⟩
+    | inr l => exact Or.inr ⟨l,rfl⟩
+  · rintro (⟨l,rfl⟩|⟨l,rfl⟩)
+    · exact ⟨Sum.inl l,rfl⟩
+    · exact ⟨Sum.inr l,rfl⟩
+
+/-- Fill the exact residual quotient by original unused nonbasic labels.
+All owners use ONE parameter. The frozen basic/core columns can therefore
+be retained even when a requested complete extra-column frame at 1 would
+be singular. The determinant guards come from 0, not from that rank witness. -/
+theorem x2_actual_residual_deform0615
+    (Y : ∀u,Matrix N (B u⊕E u) K)
+    (P : (N→K)→ₗ[K](I→K))
+    (fixed : L→I×J→K)
+    (free : Finset (Σu,E u))
+    (hFree : finrank K ((I×J→K) ⧸ span K (Set.range fixed)) ≤ free.card)
+    (hOnto : ∀ l∈free,Function.Surjective (P.comp (Y l.1).mulVecLin)) :
+    ∃ s : Finset (Σu,E u),s⊆free ∧
+      ∃ z : s→J→K,∃ Cmat : ∀u,Matrix (B u⊕E u) (B u⊕E u) K,
+      (∀u,(Cmat u).det≠0) ∧
+      (∀u x,(∀ q:E u,x (.inr q)=0)→(Cmat u).mulVec x=x) ∧
+      (∀u q,(⟨u,q⟩ : Σu,E u)∉s→(Y u*Cmat u).col (.inr q)=(Y u).col (.inr q)) ∧
+      span K (Set.range fixed) ⊔
+        span K (Set.range (fun l:s=>freeThirdColumn0134
+          (P ((Y l.val.1*Cmat l.val.1).col (.inr l.val.2))) (z l)))=⊤ := by
+  classical
+  obtain ⟨s,hs,_,y,z,_,hSpan⟩ :=
+    exact_pure_residual_carry1521 (span K (Set.range fixed)) free hFree
+  let keep (u:G) := (Finset.univ : Finset (E u)).filter (fun q=>(⟨u,q⟩ : Σu,E u)∉s)
+  let want (u:G) (q:E u) : I→K :=
+    if h : (⟨u,q⟩ : Σu,E u)∈s then y ⟨⟨u,q⟩,h⟩ else P ((Y u).col (.inr q))
+  have hLoc (u:G) : ∃ D : Matrix (B u⊕E u) (B u⊕E u) (MvPolynomial Unit K),
+      eval (0 : Unit→K) D.det≠0 ∧
+      (∀ t : Unit→K,∀ x,(∀ q:E u,x (.inr q)=0)→(D.map (eval t)).mulVec x=x) ∧
+      (∀ t : Unit→K,∀ q, (⟨u,q⟩ : Σu,E u)∉s→(Y u*(D.map (eval t))).col (.inr q)=(Y u).col (.inr q)) ∧
+      (∀ q,P ((Y u*(D.map (eval (1 : Unit→K)))).col (.inr q))=want u q) := by
+    by_cases h : ∃q:E u,(⟨u,q⟩ : Σu,E u)∈s
+    · obtain ⟨q,hq⟩ := h
+      obtain ⟨D,hD,hBasic,hKeep,hY⟩ := x2_actual_primary_extra_deform0534 (Y u) P
+        (hOnto _ (hs hq)) (keep u) (want u) (fun q hq=>dif_neg (Finset.mem_filter.mp hq).2)
+      exact ⟨D,hD,hBasic,fun t q hq=>hKeep t q (Finset.mem_filter.mpr ⟨Finset.mem_univ q,hq⟩),hY⟩
+    · refine ⟨1,?_,?_,?_,?_⟩
+      · rw [Matrix.det_one,map_one];exact one_ne_zero
+      · intro t x _
+        rw [Matrix.map_one _ (map_zero _) (map_one _),Matrix.one_mulVec]
+      · intro t q _
+        rw [Matrix.map_one _ (map_zero _) (map_one _),Matrix.mul_one]
+      · intro q
+        rw [Matrix.map_one _ (map_zero _) (map_one _),Matrix.mul_one]
+        simp only [want,dif_neg (fun hq=>h ⟨q,hq⟩)]
+  choose D hD hBasic hKeep hY using hLoc
+  let proj (u:G) := P.toMatrix' * Y u
+  let Ypol (u:G) := (proj u).map (C : K→+* MvPolynomial Unit K) * D u
+  have hYP (t:Unit→K) (u:G) : (Ypol u).map (eval t)=P.toMatrix'*(Y u*(D u).map (eval t)) := by
+    have hMap : ((proj u).map (C : K→+* MvPolynomial Unit K)).map (eval t)=proj u := by
+      ext i j
+      simp [Matrix.map_apply]
+    rw [show Ypol u=(proj u).map (C : K→+* MvPolynomial Unit K)*D u from rfl,
+      Matrix.map_mul,hMap]
+    change (P.toMatrix' * Y u)*(D u).map (eval t)=P.toMatrix'*(Y u*(D u).map (eval t))
+    rw [Matrix.mul_assoc]
+  have hCol (t:Unit→K) (u:G) (q:E u) :
+      ((Ypol u).map (eval t)).col (.inr q)=P ((Y u*(D u).map (eval t)).col (.inr q)) := by
+    rw [hYP]
+    change P.toMatrix'.mulVec ((Y u*(D u).map (eval t)).col (.inr q))=_
+    exact LinearMap.toMatrix'_mulVec P _
+  let A : Matrix (I×J) (L⊕s) (MvPolynomial Unit K) := fun r l=>
+    Sum.elim (fun k=>C (fixed k r))
+      (fun k=>(Ypol k.val.1) r.1 (.inr k.val.2)*C (z k r.2)) l
+  have hCols (t : Unit→K) :
+      span K (Set.range (A.map (eval t)).col) =
+        span K (Set.range fixed) ⊔ span K (Set.range (fun l:s=>
+          freeThirdColumn0134 (P ((Y l.val.1*(D l.val.1).map (eval t)).col (.inr l.val.2))) (z l))) := by
+    have he (l : L⊕s) : (A.map (eval t)).col l = Sum.elim fixed
+        (fun l:s=>freeThirdColumn0134 (P ((Y l.val.1*(D l.val.1).map (eval t)).col (.inr l.val.2))) (z l)) l := by
+      cases l with
+      | inl l =>
+        funext r
+        exact eval_C _
+      | inr l =>
+        funext r
+        change eval t ((Ypol l.val.1) r.1 (.inr l.val.2)*C (z l r.2)) = _
+        rw [map_mul,eval_C]
+        change (((Ypol l.val.1).map (eval t)).col (.inr l.val.2)) r.1*z l r.2 = _
+        rw [hCol]
+        rfl
+    rw [show (A.map (eval t)).col = _ from funext he,range_sum_elim0615,Submodule.span_union]
+  have hOne : span K (Set.range (A.map (eval (1 : Unit→K))).col)=⊤ := by
+    rw [hCols]
+    have hE : (fun l:s=>freeThirdColumn0134 (P ((Y l.val.1*(D l.val.1).map (eval (1 : Unit→K))).col (.inr l.val.2))) (z l)) =
+      fun l:s=>freeThirdColumn0134 (y l) (z l) := by
+      funext l
+      rw [hY]
+      simp only [want,dif_pos l.property]
+    rw [hE]
+    exact hSpan
+  have hSurj : Function.Surjective (A.map (eval (1 : Unit→K))).mulVec := by
+    change Function.Surjective ⇑(A.map (eval (1 : Unit→K))).mulVecLin
+    apply LinearMap.range_eq_top.mp
+    rwa [Matrix.range_mulVecLin]
+  have hG := generic_surjective A ⟨1,hSurj⟩
+  have hInv : Generic (fun t : Unit→K=>∀u,eval t (D u).det≠0) :=
+    generic_forall (fun u=>⟨(D u).det,fun h=>hD u (by rw [h,map_zero]),fun _ h=>h⟩)
+  obtain ⟨t,ht,hdet⟩ := (hG.and hInv).nonempty
+  refine ⟨s,hs,z,fun u=>(D u).map (eval t),?_,fun u=>hBasic u t,fun u=>hKeep u t,?_⟩
+  · intro u
+    change ((D u).map (eval t)).det≠0
+    have h := hdet u
+    rw [(eval t).map_det] at h
+    exact h
+  · have hT : span K (Set.range (A.map (eval t)).col)=⊤ := by
+      rw [←Matrix.range_mulVecLin]
+      exact LinearMap.range_eq_top.mpr (show Function.Surjective ⇑(A.map (eval t)).mulVecLin from ht)
+    rw [hCols] at hT
+    exact hT
+
+#print axioms x2_actual_residual_deform0615
+end RectangularH3.X2
+
+
+=== X2FixedBasicResidualGeneric0615 SHA f5050609d8a55a0ab9e286b8daa0a12557da0cc4b918ed2cd6d7464ae92f34f8 ===
+import X2NativeFixedBasicRank0534
+import Mathlib.LinearAlgebra.Isomorphisms
+import X2MixedPivotOpen0338
+import X2CotypeMixedNativeOrigin2253
+import X2CotypeRawOpen1352
+import Mathlib.Algebra.MvPolynomial.Monad
+
+namespace RectangularH3.X2
+open Matrix Module Submodule RectangularH3.X1
+variable {K G I J : Type*} [Field K]
+variable {B Q T W WP WC : G→Type*}
+variable [∀u,Fintype (B u)] [Fintype I] [Fintype J]
+
+/-- Exact residual quotient after inserting the genuine selected basic
+columns. Independence is the actual Hall/Rado conclusion modulo H0,
+not an assumed dimension of the whole receiver. -/
+theorem x2_fixed_basic_remaining0615
+    (R : X2RawReceiver0134 K G I J B Q T W WP WC)
+    (i j : G) (s : Finset (rawBasic0134 (B:=B))) :
+    let H := span K (Set.range (R.core i j))
+    let y := fun l:s=>ordinary0134 (R.donor l.val.1) (.inl l.val.2)
+    LinearIndependent K (H.mkQ ∘ y) →
+    finrank K ((I×J→K) ⧸ span K (Set.range (nativeFixedBasicMat0534 R i j s).col)) =
+      finrank K ((I×J→K) ⧸ H)-s.card := by
+  classical
+  intro H y hLI
+  let S := span K (Set.range y)
+  have hSpan : span K (Set.range (nativeFixedBasicMat0534 R i j s).col)=H⊔S := by
+    apply le_antisymm
+    · apply Submodule.span_le.mpr
+      rintro _ ⟨l,rfl⟩
+      cases l with
+      | inl l => exact (show H≤H⊔S from le_sup_left) (Submodule.subset_span ⟨l,rfl⟩)
+      | inr l => exact (show S≤H⊔S from le_sup_right) (Submodule.subset_span ⟨l,rfl⟩)
+    · apply sup_le <;> apply Submodule.span_le.mpr
+      · rintro _ ⟨l,rfl⟩
+        exact Submodule.subset_span ⟨.inl l,rfl⟩
+      · rintro _ ⟨l,rfl⟩
+        exact Submodule.subset_span ⟨.inr l,rfl⟩
+  have hMap : S.map H.mkQ=span K (Set.range (H.mkQ ∘ y)) := by
+    rw [show S=span K (Set.range y) from rfl,Submodule.map_span,Set.range_comp]
+  rw [hSpan,←(Submodule.quotientQuotientEquivQuotientSup H S).finrank_eq,
+    Submodule.finrank_quotient,hMap,finrank_span_eq_card hLI,Fintype.card_coe]
+#print axioms x2_fixed_basic_remaining0615
+end RectangularH3.X2
+
+namespace RectangularH3.X2
+open MvPolynomial Matrix Module Submodule RectangularH3.X1 RectangularH3.Contact
+variable {K G I₀ J₀ I J Ω : Type*} [Field K]
+variable {B Q T W WP OC EC WC V₁ V₂ V₃ : G→Type*}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+  [∀u,DecidableEq (B u)] [∀u,DecidableEq (Q u)] [∀u,DecidableEq (T u)]
+  [∀u,Fintype (W u)] [∀u,Fintype (WP u)] [∀u,Fintype (WC u)]
+  [∀u,Fintype (V₁ u)] [∀u,Fintype (V₂ u)] [∀u,Fintype (V₃ u)]
+  [Fintype I₀] [Fintype J₀] [Fintype I] [Fintype J]
+local notation "F" => Site0203 B Q T
+local notation "Slots" => (fun u=>CotypeOwnerSlot1444 (B u) (Q u⊕T u) J₀
+  (W u) (WP u) (OC u) (EC u) (WC u) (V₁ u) (V₂ u) (V₃ u))
+local notation "Raw" => (Ω⊕(Σ u,Slots u))
+
+/-- The actual marked/ordinary receiver witness yields a true nonzero
+rank minor on the common ORIGINAL raw space, not just on the space of
+arbitrary independent native columns. The selected original label set
+is fixed at the witness and retained when choosing the later common point. -/
+theorem x2_mixed_fixed_basic_lower_generic0615
+    (star : ∀u,Option (Q u⊕T u)) (e : ∀u,F u≃W u⊕(WP u⊕OC u)⊕EC u)
+    (Next : ∀u,Matrix I₀ (V₁ u) (MvPolynomial Ω K))
+    (Out : ∀u,Matrix I₀ (V₂ u) (MvPolynomial Ω K))
+    (Own : ∀u,Matrix I₀ (V₃ u) (MvPolynomial Ω K))
+    (g p i j : G) (SY : YTopSplit0203 K B Q T g I₀ I)
+    (SZ : ZTopSplit0203 K B Q T g p J₀ J)
+    (s : Finset (rawBasic0134 (B:=B))) (need : ℕ) :
+    let _orig := x2CotypeMixedNativeOrigin2253 (WC:=WC) (J₀:=J₀) star e Next Out Own
+    let Read t := decodeNative0203 (x2CotypeMixedNativeChart2253 star e
+      (fun x u=>(Next u).map (eval x)) (fun x u=>(Out u).map (eval x))
+      (fun x u=>(Own u).map (eval x)) t)
+    Generic (fun t : Raw→K=>NativePivotGuard0203 (Read t) g p SY SZ) →
+    (∃ t : Raw→K, ∃ hp : NativePivotGuard0203 (Read t) g p SY SZ,
+      let R := normalizedPhysicalRow0203 (Read t) g p SY SZ hp
+      finrank K ((I×J→K) ⧸ span K (Set.range (nativeFixedBasicMat0534 R i j s).col))≤need) →
+      Generic (fun t : Raw→K=>∃ hp : NativePivotGuard0203 (Read t) g p SY SZ,
+        let R := normalizedPhysicalRow0203 (Read t) g p SY SZ hp
+        finrank K ((I×J→K) ⧸ span K (Set.range (nativeFixedBasicMat0534 R i j s).col))≤need) := by
+  classical
+  intro orig Read hG hWitness
+  obtain ⟨t₀,hp₀,hS⟩ := hWitness
+  let M := (nativeFixedBasicPoly0534 g p i j SY SZ s).map (bind₁ orig)
+  have hRank (t : Raw→K) (hp : NativePivotGuard0203 (Read t) g p SY SZ) :
+      (M.map (eval t)).rank=(nativeFixedBasicMat0534 (normalizedPhysicalRow0203 (Read t) g p SY SZ hp) i j s).rank := by
+    let y : NativeCoord0203 G I₀ J₀ B Q T W WP WC→K := fun l=>eval t (orig l)
+    have hData : decodeNative0203 y=Read t :=
+      congrArg decodeNative0203 (x2_cotype_mixed_native_origin_read2253 star e Next Out Own t)
+    have hp' : NativePivotGuard0203 (decodeNative0203 y) g p SY SZ := hData.symm ▸ hp
+    have he : M.map (eval t) = (nativeFixedBasicPoly0534 g p i j SY SZ s).map (eval y) := by
+      ext r c
+      exact eval₂Hom_bind₁ (RingHom.id K) t orig (nativeFixedBasicPoly0534 g p i j SY SZ s r c)
+    rw [he,native_fixed_basic_rank_read0534 y g p i j SY SZ hp'
+      ((native_y_det_iff0245 y g SY).mpr hp'.yTop)
+      ((native_z_det_iff0245 y g p SZ).mpr hp'.zTop) s]
+    have hAlign (a r : X2RawReceiver0134 K G I₀ J₀ B Q T W WP WC) (h : a=r)
+        (ha : NativePivotGuard0203 a g p SY SZ) (hr : NativePivotGuard0203 r g p SY SZ) :
+        normalizedPhysicalRow0203 a g p SY SZ ha=normalizedPhysicalRow0203 r g p SY SZ hr := by
+      subst r
+      rfl
+    rw [hAlign _ _ hData hp' hp]
+  have h0 : finrank K (I×J→K)-need≤(M.map (eval t₀)).rank := by
+    rw [hRank t₀ hp₀,Matrix.rank_eq_finrank_span_cols]
+    have h := (span K (Set.range (nativeFixedBasicMat0534 (normalizedPhysicalRow0203 (Read t₀) g p SY SZ hp₀) i j s).col)).finrank_quotient_add_finrank
+    omega
+  apply ((generic_rank_at_least_witness_0113 M t₀).and hG).mono
+  intro t h
+  refine ⟨h.2,?_⟩
+  have hLe := h0.trans h.1
+  rw [hRank t h.2,Matrix.rank_eq_finrank_span_cols] at hLe
+  have hD := (span K (Set.range (nativeFixedBasicMat0534 (normalizedPhysicalRow0203 (Read t) g p SY SZ h.2) i j s).col)).finrank_quotient_add_finrank
+  omega
+#print axioms x2_mixed_fixed_basic_lower_generic0615
+end RectangularH3.X2
+
+
+=== X2NativeExtraInstall0615 SHA 397f236f5be15847aa5a8bcd9db4056e2a6ecf28424aa443d834896c855c2fcf ===
+import X2ActualInvertibleSource0615
+import X2MixedNativeLocalWitness2253
+namespace RectangularH3.X2
+open Matrix Module LinearMap
+open scoped BigOperators
+variable {K G I₀ J₀ I J Ω : Type*} [Field K]
+variable {B Q T W WP OC EC WC V₁ V₂ V₃ : G→Type*}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+  [∀u,DecidableEq (B u)] [∀u,DecidableEq (Q u)] [∀u,DecidableEq (T u)]
+  [∀u,Fintype (W u)] [∀u,Fintype (V₁ u)] [∀u,Fintype (V₂ u)] [∀u,Fintype (V₃ u)]
+local notation "F" => Site0203 B Q T
+local notation "Slots" => (fun u=>CotypeOwnerSlot1444 (B u) (Q u⊕T u) J₀
+  (W u) (WP u) (OC u) (EC u) (WC u) (V₁ u) (V₂ u) (V₃ u))
+local notation "Raw" => (Ω⊕(Σu,Slots u))
+
+/-- Install the complete selected residual extra family on one original
+raw point, preserving ambient, both receiver pivots, and all coefficient
+banks. The new y's are exactly the permitted cofactor frame changes.
+Third slots are the actual independent raw variables, not extra y variables. -/
+theorem x2_native_extra_install0615
+    (star : ∀u,Option (Q u⊕T u)) (e : ∀u,F u≃W u⊕(WP u⊕OC u)⊕EC u)
+    (Next : (Ω→K)→∀u,Matrix I₀ (V₁ u) K)
+    (Out : (Ω→K)→∀u,Matrix I₀ (V₂ u) K)
+    (Own : (Ω→K)→∀u,Matrix I₀ (V₃ u) K)
+    (t : Raw→K) (g p : G) (SY : YTopSplit0203 K B Q T g I₀ I) (SZ : ZTopSplit0203 K B Q T g p J₀ J)
+    (C : ∀u,Matrix (F u) (F u) K)
+    (zNew : ∀u,F u→J₀→K) :
+    let x := t ∘ Sum.inl
+    let loc (u:G) : Slots u→K := fun s=>t (.inr ⟨u,s⟩)
+    let A := decodeNative0203 (x2CotypeMixedNativeChart2253 star e Next Out Own t)
+    let Y := fun u=>cotypeMixedOwnerFrame2253 (loc u) (star u) (e u) (Next x u) (Out x u) (Own x u)
+    let A' : X2RawReceiver0134 K G I₀ J₀ B Q T W WP WC :=
+      { A with donor := fun u=>{ A.donor u with y := (Y u*C u).col, z := zNew u } }
+    (∀u,(x2MixedOwnerSource0338 (loc u) (star u) (e u)).det≠0) →
+    (∀u,(C u).det≠0) →
+    (∀u v,(∀ q:Q u⊕T u,v (.inr q)=0)→(C u).mulVec v=v) →
+    (Y g * C g = Y g) →
+    zNew g=(A.donor g).z → zNew p=(A.donor p).z →
+    NativePivotGuard0203 A g p SY SZ →
+    ∃ t' : Raw→K, t'∘Sum.inl=x ∧
+      ∃ _hp' : NativePivotGuard0203 (decodeNative0203 (x2CotypeMixedNativeChart2253 star e Next Out Own t')) g p SY SZ,
+      decodeNative0203 (x2CotypeMixedNativeChart2253 star e Next Out Own t')=A' := by
+  classical
+  intro x loc A Y A' hS hC hFix hG hzG hzP hp
+  have hy (u:G) : (A.donor u).y=(Y u).col := rfl
+  have hYMarked : nativeYMarked0203 A' g=nativeYMarked0203 A g := by
+    unfold nativeYMarked0203
+    rw [show (A'.donor g).y=(Y g*C g).col from rfl,hG,←hy]
+  have hZUsed : nativeZUsed0203 A' g p=nativeZUsed0203 A g p := by
+    unfold nativeZUsed0203
+    rw [show (A'.donor g).z=zNew g from rfl,show (A'.donor p).z=zNew p from rfl,hzG,hzP]
+  have hpA : NativePivotGuard0203 A' g p SY SZ := by
+    refine ⟨?_,?_,hp.slopeDistinct,hp.anchorOffBasic,hp.anchorOffStar⟩
+    · rw [hYMarked];exact hp.yTop
+    · rw [hZUsed];exact hp.zTop
+  have hOwner (u:G) (_h : True) : ∃ v : Slots u→K,
+      (∀ l j,cotypeMixedOwnerFrame2253 v (star u) (e u) (Next x u) (Out x u) (Own x u) j l = (A'.donor u).y l j) ∧
+      (∀ l,v (.slope l)=(A'.donor u).slope l) ∧
+      (∀ l,v (.speed l)=(A'.donor u).speed l) ∧
+      (∀ l j,v (.third l j)=(A'.donor u).z l j) ∧
+      (∀ l b,v (.w b l)=A'.w u l b) ∧
+      (∀ l b,∑ k:W u,v (.w b k)*v (.wp k l)=A'.wp u l b) ∧
+      (∀ l b,∑ k:W u,v (.w b k)*v (.wc k l)=A'.wc u l b) ∧
+      v .anchor=A'.anchor u := by
+    obtain ⟨v,hs,hv,hz,hw,hwp,hwc,ha,hd,hFrame⟩ :=
+      x2_actual_invertible_source0615 (loc u) (star u) (e u) (Next x u) (Out x u) (Own x u)
+        (C u) (hC u) (hFix u) (hS u)
+    let v' : Slots u→K
+      | .third l j=>zNew u l j
+      | s=>v s
+    refine ⟨v',?_,hs,hv,fun _ _=>rfl,(fun l b=>hw b l),?_,?_,ha⟩
+    · intro l j
+      change cotypeMixedOwnerFrame2253 v (star u) (e u) (Next x u) (Out x u) (Own x u) j l=(Y u*C u) j l
+      rw [hFrame]
+    · intro l b
+      change ∑ k:W u,v (.w b k)*v (.wp k l)=∑ k:W u,loc u (.w b k)*loc u (.wp k l)
+      simp only [hw,hwp]
+    · intro l b
+      change ∑ k:W u,v (.w b k)*v (.wc k l)=∑ k:W u,loc u (.w b k)*loc u (.wc k l)
+      simp only [hw,hwc]
+  obtain ⟨t',ht',_,hp',hr⟩ := x2_mixed_native_local_witness2253 star e Next Out Own x
+    (fun _=>True) g p trivial SY SZ A' hpA hOwner
+  let Rec := decodeNative0203 (x2CotypeMixedNativeChart2253 star e Next Out Own t')
+  have hd : Rec.donor=A'.donor := funext (fun u=>(hr u trivial).1)
+  have hw : Rec.w=A'.w := funext (fun u=>(hr u trivial).2.1)
+  have hwp : Rec.wp=A'.wp := funext (fun u=>(hr u trivial).2.2.1)
+  have hwc : Rec.wc=A'.wc := funext (fun u=>(hr u trivial).2.2.2.1)
+  have ha : Rec.anchor=A'.anchor := funext (fun u=>(hr u trivial).2.2.2.2)
+  have hEq : Rec=A' := by
+    cases hA : Rec
+    cases hB : A'
+    simp only [hA,hB] at hd hw hwp hwc ha
+    subst_vars
+    rfl
+  exact ⟨t',ht',hp',hEq⟩
+#print axioms x2_native_extra_install0615
+end RectangularH3.X2
+
+
+=== X2PhysicalShiftLayout0615 SHA fe34e234c683ecaf87260657c8a6d628a19947b2e6d2cd71504c078f621c2967 ===
+import Mathlib.Logic.Equiv.Fin.Rotate
+import Mathlib.Data.Fin.Basic
+import Mathlib.Algebra.Group.Fin.Basic
+import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fintype.Fin
+namespace RectangularH3.X2
+
+private theorem shift_offset_add0615 {a : ℕ} [NeZero a] (m n : ℕ) :
+    Fin.ofNat a m+Fin.ofNat a n=Fin.ofNat a (m+n) := by
+  apply Fin.ext
+  change (m%a+n%a)%a=(m+n)%a
+  rw [Nat.mod_add_mod,Nat.add_mod_mod]
+
+/-- Exact six owner layout for the genuine cyclic shift. The receiver's
+third predecessor is j+k, not idx 2 unless k=2. Collision equalities
+are excluded only where the original six-label physical constructor
+needs distinct labels. -/
+theorem x2_physical_shift_layout0615 {a k : ℕ} [NeZero a]
+    (ha : 7≤a) (hk : 2≤k) (hka : k+3≤a)
+    (h0 : 2*k+2≠a) (h1 : 2*k+1≠a) (h2 : 2*k≠a)
+    (G : Equiv.Perm (Fin a)) (hG : ∀u,G u=u+Fin.ofNat a k) (g : Fin a) :
+    ∃ (idx : Fin 6↪Fin a) (p : Fin a),
+      idx 3=g ∧ finRotate a (idx 0)=idx 1 ∧
+      (G.trans (finRotate a)) (idx 0)=idx 3 ∧
+      finRotate a (idx 1)=idx 2 ∧
+      (G.trans (finRotate a)) (idx 1)=idx 4 ∧
+      finRotate a (idx 3)=idx 4 ∧
+      (G.trans (finRotate a)) (idx 3)=idx 5 ∧ G (idx 1)=idx 3 ∧
+      finRotate a p=idx 3 ∧ idx 3≠p ∧ idx 1≠p ∧ idx 0≠p ∧
+      (∀u,u≠finRotate a u) ∧
+      (∀u,u≠(G.trans (finRotate a)) u) ∧
+      (∀u,finRotate a u≠(G.trans (finRotate a)) u) := by
+  let z := (2*k+2)%a
+  have hz : z<a := Nat.mod_lt _ (by omega)
+  have hz0 : z≠0 ∧ z≠1 ∧ z≠2 ∧ z≠k+1 ∧ z≠k+2 := by
+    dsimp [z] at ⊢
+    by_cases h : 2*k+2<a
+    · rw [Nat.mod_eq_of_lt h]
+      omega
+    · rw [Nat.mod_eq_sub_mod (by omega : a≤2*k+2),
+        Nat.mod_eq_of_lt (by omega : 2*k+2-a<a)]
+      omega
+  let s (t : Fin 6) : ℕ := if t.val=5 then z else if 3≤t.val then k+t.val-2 else t.val
+  have hs (t : Fin 6) : s t<a := by
+    dsimp [s]
+    split
+    · exact hz
+    · split <;> omega
+  let u : Fin 6↪Fin a := ⟨fun t=>⟨s t,hs t⟩,by
+    intro x y he
+    have hxy : s x=s y := congrArg Fin.val he
+    apply Fin.ext
+    dsimp [s] at hxy
+    split at hxy <;> split at hxy <;> (try split at hxy) <;> (try split at hxy) <;> omega⟩
+  let j := g-Fin.ofNat a (k+1)
+  let idx : Fin 6↪Fin a := ⟨fun t=>j+u t,fun _ _ h=>u.injective (add_left_cancel h)⟩
+  have hr (t : Fin 6) : idx t=j+Fin.ofNat a (s t) := by
+    apply congrArg (j+·)
+    apply Fin.ext
+    exact (Nat.mod_eq_of_lt (hs t)).symm
+  have hJ : idx 0=j := by
+    rw [hr 0]
+    change j+0=j
+    exact add_zero _
+  have hI : idx 1=j+1 := hr 1
+  have hNext : idx 2=j+Fin.ofNat a 2 := hr 2
+  have hReceiver : idx 3=j+Fin.ofNat a (k+1) := hr 3
+  have hOut : idx 4=j+Fin.ofNat a (k+2) := hr 4
+  have hFar : idx 5=j+Fin.ofNat a (2*k+2) := by
+    rw [hr 5]
+    apply congrArg (j+·)
+    apply Fin.ext
+    change z%a=(2*k+2)%a
+    exact Nat.mod_eq_of_lt hz
+  let p := j+Fin.ofNat a k
+  have hRot (u : Fin a) : finRotate a u=u+1 := finRotate_apply u
+  have hFarEq (u : Fin a) : (G.trans (finRotate a)) u=u+Fin.ofNat a (k+1) := by
+    rw [Equiv.trans_apply,hRot,hG,add_assoc]
+    exact congrArg (u+·) (shift_offset_add0615 k 1)
+  have hAdd (m n : ℕ) : j+Fin.ofNat a m+Fin.ofNat a n=j+Fin.ofNat a (m+n) := by
+    rw [add_assoc,shift_offset_add0615]
+  have hNe (m n : ℕ) (hm : m<a) (hn : n<a) (h : m≠n) :
+      Fin.ofNat a m ≠ Fin.ofNat a n := by
+    intro he
+    have hv := congrArg Fin.val he
+    change m%a=n%a at hv
+    rw [Nat.mod_eq_of_lt hm,Nat.mod_eq_of_lt hn] at hv
+    exact h hv
+  refine ⟨idx,p,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  · rw [hReceiver]
+    exact sub_add_cancel _ _
+  · rw [hRot,hJ,hI]
+  · rw [hFarEq,hJ,hReceiver]
+  · rw [hRot,hI,hNext]
+    exact hAdd 1 1
+  · rw [hFarEq,hI,hOut]
+    calc
+      _=j+Fin.ofNat a (1+(k+1)) := hAdd 1 (k+1)
+      _=_ := by congr 2; omega
+  · rw [hRot,hReceiver,hOut]
+    exact hAdd (k+1) 1
+  · rw [hFarEq,hReceiver,hFar]
+    rw [hAdd (k+1) (k+1)]
+    congr 2; omega
+  · rw [hG,hI,hReceiver]
+    calc
+      _=j+Fin.ofNat a (1+k) := hAdd 1 k
+      _=_ := by congr 2; omega
+  · rw [hRot,hReceiver]
+    exact hAdd k 1
+  · rw [hReceiver]
+    intro h
+    exact hNe (k+1) k (by omega) (by omega) (by omega) (add_left_cancel h)
+  · rw [hI]
+    intro h
+    exact hNe 1 k (by omega) (by omega) (by omega) (add_left_cancel h)
+  · rw [hJ]
+    intro h
+    exact hNe 0 k (by omega) (by omega) (by omega)
+      (add_left_cancel (show j+0=j+Fin.ofNat a k by simpa only [add_zero] using h))
+  · intro v h
+    rw [hRot] at h
+    exact hNe 0 1 (by omega) (by omega) (by omega)
+      (add_left_cancel (show v+0=v+1 by simpa only [add_zero] using h))
+  · intro v h
+    rw [hFarEq] at h
+    exact hNe 0 (k+1) (by omega) (by omega) (by omega)
+      (add_left_cancel (show v+0=v+Fin.ofNat a (k+1) by simpa only [add_zero] using h))
+  · intro v h
+    rw [hRot,hFarEq] at h
+    exact hNe 1 (k+1) (by omega) (by omega) (by omega) (add_left_cancel h)
+
+/-- Under the allowed shift bounds the exact repeated sixth offset
+coincides with one of the first five precisely in one of the three
+modular collision equalities; no artificial extra collision is introduced. -/
+theorem x2_shift_collision_exact0615 {a k : ℕ} (hk : 2≤k) (hka : k+3≤a) :
+    let z := (2*k+2)%a
+    (z=0∨z=1∨z=2∨z=k+1∨z=k+2) ↔
+      (2*k+2=a∨2*k+1=a∨2*k=a) := by
+  intro z
+  dsimp [z]
+  by_cases h : 2*k+2<a
+  · rw [Nat.mod_eq_of_lt h]
+    omega
+  · rw [Nat.mod_eq_sub_mod (by omega : a≤2*k+2),
+      Nat.mod_eq_of_lt (by omega : 2*k+2-a<a)]
+    omega
+
+#print axioms x2_physical_shift_layout0615
+#print axioms x2_shift_collision_exact0615
+end RectangularH3.X2
+
+
+=== X2NativeResidualCarry0615 SHA e3ddc737d33f09f5ce23a81789bd65e465967a5b44c7f76d7a739cbdc3551082 ===
+import X2ActualResidualDeform0615
+import X2NativeExtraInstall0615
+import X2NativeFixedBasicRank0534
+
+namespace RectangularH3.X2
+open scoped BigOperators
+variable {K G I J : Type*} [Field K]
+variable {B Q T W WP WC : G→Type*} [∀u,Fintype (B u)]
+
+/-- The true (54)/(69) core uses only the basic and star slots of
+the primary donor, and the complete secondary donor. No primary
+routine q value occurs in it. All other owners' extras are unused. -/
+theorem x2_literal_core_extra_preserve0615
+    (R R' : X2RawReceiver0134 K G I J B Q T W WP WC)
+    (i j : G)
+    (hSlope : ∀u,(R'.donor u).slope=(R.donor u).slope)
+    (hSpeed : ∀u,(R'.donor u).speed=(R.donor u).speed)
+    (hY : ∀u b,(R'.donor u).y (.inl b)=(R.donor u).y (.inl b))
+    (hZ : ∀u b,(R'.donor u).z (.inl b)=(R.donor u).z (.inl b))
+    (hIy : ∀ t:T i,(R'.donor i).y (.inr (.inr t))=(R.donor i).y (.inr (.inr t)))
+    (hIz : ∀ t:T i,(R'.donor i).z (.inr (.inr t))=(R.donor i).z (.inr (.inr t)))
+    (hJy : (R'.donor j).y=(R.donor j).y) (hJz : (R'.donor j).z=(R.donor j).z)
+    (hW : R'.w=R.w) (hWp : R'.wp=R.wp) (hWc : R'.wc=R.wc) (hA : R'.anchor=R.anchor) :
+    R'.core i j=R.core i j ∧
+      ∀u b,ordinary0134 (R'.donor u) (.inl b)=ordinary0134 (R.donor u) (.inl b) := by
+  constructor
+  · funext m r
+    rcases m with (l|l)
+    · cases l with
+      | basicOrd b=> simp only [X2RawReceiver0134.core,literalCoreColumn0134,primaryColumn0134,ordinary0134,hY,hZ]
+      | specialOrd q=> simp only [X2RawReceiver0134.core,literalCoreColumn0134,primaryColumn0134,ordinary0134,hIy,hIz]
+      | basicDiff b w=> simp only [X2RawReceiver0134.core,literalCoreColumn0134,primaryColumn0134,
+          primaryDifference0134,hSlope,hSpeed,hY,hZ,hW]
+      | specialDiff q w=> simp only [X2RawReceiver0134.core,literalCoreColumn0134,primaryColumn0134,
+          primaryDifference0134,hSlope,hSpeed,hY,hIz,hWp]
+    · cases l with
+      | routineOrd q=> simp only [X2RawReceiver0134.core,literalCoreColumn0134,secondaryColumn0134,ordinary0134,hJy,hJz]
+      | specialOrd q=> simp only [X2RawReceiver0134.core,literalCoreColumn0134,secondaryColumn0134,ordinary0134,hJy,hJz]
+      | routineDiff q w=> simp only [X2RawReceiver0134.core,literalCoreColumn0134,secondaryColumn0134,
+          secondaryDifference0134,hSlope,hJy,hJz,hW,hA]
+      | specialDiff q w=> simp only [X2RawReceiver0134.core,literalCoreColumn0134,secondaryColumn0134,
+          secondaryDifference0134,hSlope,hJy,hJz,hWc]
+  · intro u b
+    funext r
+    simp only [ordinary0134,hY,hZ]
+#print axioms x2_literal_core_extra_preserve0615
+end RectangularH3.X2
+
+
+namespace RectangularH3.X2
+open Matrix Module Submodule LinearMap RectangularH3.X1
+open scoped BigOperators
+variable {K G I₀ J₀ I J Ω : Type*} [Field K] [Fintype G]
+variable {B Q T W WP OC EC WC V₁ V₂ V₃ : G→Type*}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+  [∀u,DecidableEq (B u)] [∀u,DecidableEq (Q u)] [∀u,DecidableEq (T u)]
+  [∀u,Fintype (W u)] [∀u,Fintype (WP u)] [∀u,Fintype (WC u)]
+  [∀u,Fintype (V₁ u)] [∀u,Fintype (V₂ u)] [∀u,Fintype (V₃ u)]
+  [Fintype I₀] [Fintype I] [Fintype J]
+local notation "F" => Site0203 B Q T
+local notation "Slots" => (fun u=>CotypeOwnerSlot1444 (B u) (Q u⊕T u) J₀
+  (W u) (WP u) (OC u) (EC u) (WC u) (V₁ u) (V₂ u) (V₃ u))
+local notation "Raw" => (Ω⊕(Σu,Slots u))
+
+private theorem native_frame_congr0615 {V A T' F' : Type*}
+    [AddCommGroup V] [Module K V] [AddCommGroup A] [Module K A]
+    [AddCommGroup T'] [Module K T'] [AddCommGroup F'] [Module K F']
+    (S : V ≃ₗ[K] A × T') (L M : F' →ₗ[K] V) (he : L=M)
+    (h : Function.Bijective (frameTop0203 S L))
+    (h' : Function.Bijective (frameTop0203 S M)) :
+    actualNormalizedQuot0203 S L h=actualNormalizedQuot0203 S M h' := by
+  subst M
+  rfl
+
+variable [Infinite K]
+
+/-- From the true maximal selected basic state, fill the entire residual
+with original unused extra labels on the SAME original raw chart.
+No extra on g,p,j or the primary star is changed. The third factors are
+the original independent raw slots, not a separate receiver record. -/
+theorem x2_native_residual_carry0615
+    (star : ∀u,Option (Q u⊕T u)) (e : ∀u,F u≃W u⊕(WP u⊕OC u)⊕EC u)
+    (Next : (Ω→K)→∀u,Matrix I₀ (V₁ u) K)
+    (Out : (Ω→K)→∀u,Matrix I₀ (V₂ u) K)
+    (Own : (Ω→K)→∀u,Matrix I₀ (V₃ u) K)
+    (t : Raw→K) (g p i j : G) (SY : YTopSplit0203 K B Q T g I₀ I) (SZ : ZTopSplit0203 K B Q T g p J₀ J)
+    (sBasic : Finset (rawBasic0134 (B:=B))) (free : Finset (Σu,Q u⊕T u))
+    (hg : ∀ l∈free,l.1≠g) (hp₀ : ∀ l∈free,l.1≠p) (hj : ∀l∈free,l.1≠j)
+    (hi : ∀ r:T i,(⟨i,Sum.inr r⟩ : Σu,Q u⊕T u)∉free) :
+    let x := t ∘ Sum.inl
+    let loc (u:G) : Slots u→K := fun s=>t (.inr ⟨u,s⟩)
+    let A := decodeNative0203 (x2CotypeMixedNativeChart2253 star e Next Out Own t)
+    let Y := fun u=>cotypeMixedOwnerFrame2253 (loc u) (star u) (e u) (Next x u) (Out x u) (Own x u)
+    ∀ hp : NativePivotGuard0203 A g p SY SZ,
+    let P := actualNormalizedQuot0203 SY (nativeYMarked0203 A g) hp.yTop
+    let R := normalizedPhysicalRow0203 A g p SY SZ hp
+    let fixed := nativeFixedBasicMat0534 R i j sBasic
+    (∀u,(x2MixedOwnerSource0338 (loc u) (star u) (e u)).det≠0) →
+    (∀ l∈free,Function.Surjective (P.comp (Y l.1).mulVecLin)) →
+    finrank K ((I×J→K) ⧸ span K (Set.range fixed.col)) ≤ free.card →
+    ∃ s : Finset (Σu,Q u⊕T u),s⊆free ∧
+      ∃ t' : Raw→K,t'∘Sum.inl=x ∧
+      ∃ hp' : NativePivotGuard0203 (decodeNative0203 (x2CotypeMixedNativeChart2253 star e Next Out Own t')) g p SY SZ,
+      let R' := normalizedPhysicalRow0203 (decodeNative0203 (x2CotypeMixedNativeChart2253 star e Next Out Own t')) g p SY SZ hp'
+      R'.core i j=R.core i j ∧
+      (∀u b,ordinary0134 (R'.donor u) (.inl b)=ordinary0134 (R.donor u) (.inl b)) ∧
+      span K (Set.range (nativeFixedBasicMat0534 R' i j sBasic).col) ⊔
+        span K (Set.range (fun l:s=>ordinary0134 (R'.donor l.val.1) (.inr l.val.2)))=⊤ := by
+  classical
+  intro x loc A Y hp P R fixed hS hOnto hNeed
+  let Z := actualNormalizedQuot0203 SZ (nativeZUsed0203 A g p) hp.zTop
+  obtain ⟨s,hs,z,Cmat,hDet,hFix,hKeep,hSp⟩ :=
+    x2_actual_residual_deform0615 Y P fixed.col free hNeed hOnto
+  let zNew (u:G) (l:F u) : J₀→K :=
+    l.elim (fun b=>(A.donor u).z (.inl b))
+      (fun q=>if h:(⟨u,q⟩ : Σu,Q u⊕T u)∈s then SZ.symm (0,z ⟨⟨u,q⟩,h⟩)
+        else (A.donor u).z (.inr q))
+  have hy (u:G) : (A.donor u).y=(Y u).col := rfl
+  have hYbasic (u:G) (b:B u) : (Y u*Cmat u).col (.inl b)=(Y u).col (.inl b) := by
+    have hb : (Cmat u).mulVec (Pi.single (.inl b) 1)=Pi.single (.inl b) 1 :=
+      hFix u _ (fun q=>by simp)
+    rw [Matrix.mulVec_single_one] at hb
+    change (Y u).mulVec ((Cmat u).col (.inl b))=_
+    rw [hb,Matrix.mulVec_single_one]
+  have hGkeep (q:Q g⊕T g) : (⟨g,q⟩ : Σu,Q u⊕T u)∉s :=
+    fun h=>hg _ (hs h) rfl
+  have hPkeep (q:Q p⊕T p) : (⟨p,q⟩ : Σu,Q u⊕T u)∉s :=
+    fun h=>hp₀ _ (hs h) rfl
+  have hJkeep (q:Q j⊕T j) : (⟨j,q⟩ : Σu,Q u⊕T u)∉s :=
+    fun h=>hj _ (hs h) rfl
+  have hIkeep (q:T i) : (⟨i,Sum.inr q⟩ : Σu,Q u⊕T u)∉s :=
+    fun h=>hi q (hs h)
+  have hYG : Y g*Cmat g=Y g := by
+    ext r l
+    cases l with
+    | inl b=> exact congrFun (hYbasic g b) r
+    | inr q=>exact congrFun (hKeep g q (hGkeep q)) r
+  have hZkeep (u:G) (h : ∀ q:Q u⊕T u,(⟨u,q⟩ : Σu,Q u⊕T u)∉s) :
+      zNew u=(A.donor u).z := by
+    funext l
+    cases l with
+    | inl b=>rfl
+    | inr q=>exact dif_neg (h q)
+  obtain ⟨t',ht',hp',hRead⟩ := x2_native_extra_install0615 star e Next Out Own t g p SY SZ Cmat zNew
+    hS hDet hFix hYG (hZkeep g hGkeep) (hZkeep p hPkeep) hp
+  let A' := decodeNative0203 (x2CotypeMixedNativeChart2253 star e Next Out Own t')
+  let R' := normalizedPhysicalRow0203 A' g p SY SZ hp'
+  change A' = { A with donor := fun u=>{ A.donor u with y := (Y u*Cmat u).col, z := zNew u } } at hRead
+  have hY' (u:G) : (A'.donor u).y=(Y u*Cmat u).col := by
+    rw [hRead]
+  have hZ' (u:G) : (A'.donor u).z=zNew u := by
+    rw [hRead]
+  have hYG' : nativeYMarked0203 A' g=nativeYMarked0203 A g := by
+    unfold nativeYMarked0203
+    rw [hY',hYG,←hy]
+  have hZG' : nativeZUsed0203 A' g p=nativeZUsed0203 A g p := by
+    unfold nativeZUsed0203
+    rw [hZ' g,hZ' p,hZkeep g hGkeep,hZkeep p hPkeep]
+  have hP : actualNormalizedQuot0203 SY (nativeYMarked0203 A' g) hp'.yTop=P :=
+    native_frame_congr0615 SY _ _ hYG' _ _
+  have hZ : actualNormalizedQuot0203 SZ (nativeZUsed0203 A' g p) hp'.zTop=Z :=
+    native_frame_congr0615 SZ _ _ hZG' _ _
+  have hRY (u:G) (l:F u) : (R'.donor u).y l=P ((Y u*Cmat u).col l) := by
+    change actualNormalizedQuot0203 SY (nativeYMarked0203 A' g) hp'.yTop ((A'.donor u).y l)=_
+    rw [hP,hY']
+  have hRZ (u:G) (l:F u) : (R'.donor u).z l=Z (zNew u l) := by
+    change actualNormalizedQuot0203 SZ (nativeZUsed0203 A' g p) hp'.zTop ((A'.donor u).z l)=_
+    rw [hZ,hZ']
+  have hRY0 (u:G) (l:F u) : (R.donor u).y l=P ((Y u).col l) := rfl
+  have hRZ0 (u:G) (l:F u) : (R.donor u).z l=Z ((A.donor u).z l) := rfl
+  have hSlope (u:G) : (R'.donor u).slope=(R.donor u).slope := by
+    change (A'.donor u).slope=(A.donor u).slope
+    rw [hRead]
+  have hSpeed (u:G) : (R'.donor u).speed=(R.donor u).speed := by
+    change (A'.donor u).speed=(A.donor u).speed
+    rw [hRead]
+  have hYb (u:G) (b:B u) : (R'.donor u).y (.inl b)=(R.donor u).y (.inl b) := by
+    rw [hRY,hRY0,hYbasic]
+  have hZb (u:G) (b:B u) : (R'.donor u).z (.inl b)=(R.donor u).z (.inl b) := by
+    rw [hRZ,hRZ0]
+    rfl
+  have hIy (q:T i) : (R'.donor i).y (.inr (.inr q))=(R.donor i).y (.inr (.inr q)) := by
+    rw [hRY,hRY0,hKeep i _ (hIkeep q)]
+  have hIz (q:T i) : (R'.donor i).z (.inr (.inr q))=(R.donor i).z (.inr (.inr q)) := by
+    rw [hRZ,hRZ0]
+    exact congrArg Z (dif_neg (hIkeep q))
+  have hJy : (R'.donor j).y=(R.donor j).y := by
+    funext l
+    cases l with
+    | inl b=>exact hYb j b
+    | inr q=>rw [hRY,hRY0,hKeep j q (hJkeep q)]
+  have hJz : (R'.donor j).z=(R.donor j).z := by
+    funext l
+    rw [hRZ,hRZ0,hZkeep j hJkeep]
+  have hW : R'.w=R.w := by change A'.w=A.w;rw [hRead]
+  have hWp : R'.wp=R.wp := by change A'.wp=A.wp;rw [hRead]
+  have hWc : R'.wc=R.wc := by change A'.wc=A.wc;rw [hRead]
+  have ha : R'.anchor=R.anchor := by change A'.anchor=A.anchor;rw [hRead]
+  obtain ⟨hCore,hOrd⟩ := x2_literal_core_extra_preserve0615 R R' i j hSlope hSpeed hYb hZb hIy hIz hJy hJz hW hWp hWc ha
+  have hFixed : nativeFixedBasicMat0534 R' i j sBasic=fixed := by
+    ext r l
+    cases l with
+    | inl l=>exact congrFun (congrFun hCore l) r
+    | inr l=>exact congrFun (hOrd l.val.1 l.val.2) r
+  have hExt (l:s) : ordinary0134 (R'.donor l.val.1) (.inr l.val.2)=
+      freeThirdColumn0134 (P ((Y l.val.1*Cmat l.val.1).col (.inr l.val.2))) (z l) := by
+    funext r
+    change (R'.donor l.val.1).y (.inr l.val.2) r.1*(R'.donor l.val.1).z (.inr l.val.2) r.2=_
+    rw [hRY,hRZ]
+    have h : Z (zNew l.val.1 (.inr l.val.2))=z l := by
+      change Z (if h:l.val∈s then SZ.symm (0,z ⟨l.val,h⟩) else (A.donor l.val.1).z (.inr l.val.2))=_
+      rw [dif_pos l.property]
+      unfold Z actualNormalizedQuot0203
+      rw [LinearMap.comp_apply,LinearEquiv.coe_coe,SZ.apply_symm_apply]
+      simp
+    rw [h]
+    rfl
+  refine ⟨s,hs,t',ht',hp',hCore,hOrd,?_⟩
+  rw [hFixed,show (fun l:s=>ordinary0134 (R'.donor l.val.1) (.inr l.val.2)) = _ from funext hExt]
+  exact hSp
+
+#print axioms x2_native_residual_carry0615
+end RectangularH3.X2
+
+
+=== X2MixedMaximalBasicRankWitness0615 SHA 5e2dc7084dcc6efabca3765b36ded402cc8d64177a23f2de2b538327648e2ebd ===
+import X2MixedHallActualProfile0450
+import X2HallEnvelopeOneOrd1300
+import X2MixedInstallBasicRaw0450
+import X2FixedBasicResidualGeneric0615
+namespace RectangularH3.X2
+open Matrix MvPolynomial Module
+open scoped BigOperators
+open RectangularH3.X1 RectangularH3.Contact
+variable {G J₀ I J S L : Type} [Fintype G] [DecidableEq G] [Fintype J₀] [Fintype I] [Fintype J]
+variable [Fintype S] [DecidableEq S] [Fintype L]
+variable {B Q T A D OC EC C : G → Type}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+  [∀u,DecidableEq (B u)] [∀u,DecidableEq (Q u)] [∀u,DecidableEq (T u)]
+  [∀u,Fintype (A u)] [∀u,Fintype (D u)] [∀u,Fintype (C u)]
+variable {b : ℕ} {m : G → ℕ}
+local notation "F" => Site0203 B Q T
+local notation "Ω" => CotypeCoord1352 G b m
+local notation "UType[" u "," v "]" => ((Fin b ↪ (Fin (m u) ⊕ Fin (m v))) × (Fin (m u) ⊕ Fin (m v)))
+local notation "Raw[" n "," o "]" => (Ω ⊕ (Σu,CotypeOwnerSlot1444 (B u) (Q u ⊕ T u) J₀
+      (A u) (D u) (OC u) (EC u) (C u) UType[u,n u] UType[u,o u] (Fin (m u))))
+
+/-- Consume the actual common raw rank and selected-column witnesses,
+not an assumed all-Hall function. This is the genuine maximal basic bank; it may be strictly smaller than the quotient.
+No full basic-only capacity assumption is needed. -/
+theorem x2_mixed_maximal_basic_rank_witness0615
+    (next out : G→G) (star : ∀u,Option (Q u⊕T u))
+    (e : ∀u,F u≃A u⊕(D u⊕OC u)⊕EC u)
+    (hc : ∀u,Fintype.card (F u)=m u)
+    (g p i j : G) (SY : YTopSplit0203 ℂ B Q T g (Fin b) I)
+    (SZ : ZTopSplit0203 ℂ B Q T g p J₀ J)
+    (roster : Finset (rawBasic0134 (B:=B)))
+    (owner : L→G) (pick : ∀l,S↪B (owner l)) (ρ : Fin b≃Fin (m g)⊕S)
+    (hPick : ∀ l h,(⟨owner l,pick l h⟩ : rawBasic0134 (B:=B)) ∈ roster)
+    (active : G→Bool)
+    (hActive : ∀ u,active u=true → ∃ l,owner l=u)
+    (hExcluded : ∀ u,u≠j → active u=false → ownerCounts0113 Sigma.fst roster u=0)
+    (hg : ∀ l∈roster,l.1≠g) (hp₀ : ∀ l∈roster,l.1≠p) (hi : ∀ l∈roster,l.1≠i) :
+    let O := fun u=>cotypeOwnerRaw1352 (K:=ℂ) (m:=m) (b:=b) u
+    let N := fun u=>cotypeUniversalIntersection1352 (O u) (O (next u))
+    let D' := fun u=>cotypeUniversalIntersection1352 (O u) (O (out u))
+    let NB := fun (x : Ω→ℂ) u => (N u).map (eval x)
+    let OB := fun (x : Ω→ℂ) u => (D' u).map (eval x)
+    let MB := fun (x : Ω→ℂ) u => (O u).map (eval x)
+    let Pnext := fun (x : Ω→ℂ) u=>cotypeNeighborQuot1702 x (next u)
+    let Guard := x2MixedNativeGuard0338 (WC:=C) star e NB OB MB g p SY SZ Pnext
+    let orig := x2CotypeMixedNativeOrigin2253 (WC:=C) (J₀:=J₀) star e N D' O
+    let _Read := fun t : Raw[next,out]→ℂ => fun l=>eval t (orig l)
+    let Rec := fun t : Raw[next,out]→ℂ=>decodeNative0203 (x2CotypeMixedNativeChart2253 star e NB OB MB t)
+    let Y (l : L) : Matrix (Fin b) S (MvPolynomial (Raw[next,out]) ℂ) := fun i h=>orig (.y (owner l) (.inl (pick l h)) i)
+    let Ug := (O g).map (rename Sum.inl)
+    let h0 := Fintype.card (coreMark0134 (B:=B) (Q:=Q) (T:=T) (W:=A) (WP:=D) (WC:=C) i j)
+    let P0 := (nativeProfileMatrix0245 g p i j SY SZ ∅).map (bind₁ orig)
+    let jRoster := roster.filter (fun h=>h.1=j)
+    let Pj := (nativeProfileMatrix0245 g p i j SY SZ jRoster).map (bind₁ orig)
+    let U (t : Raw[next,out]→ℂ) u := (cotypeOwnerEval1352 (t ∘ Sum.inl) u).mulVecLin.range
+    Generic Guard →
+    Generic (fun t : Raw[next,out]→ℂ =>
+      (∀u,Function.Injective (cotypeOwnerEval1352 (t ∘ Sum.inl) u).mulVec) ∧
+      (∀u,U t u⊔U t (next u)=⊤) ∧
+      (∀u,U t u⊔U t (out u)=⊤) ∧
+      (∀u,Disjoint (U t u⊓U t (next u)) (U t u⊓U t (out u)))) →
+    (∃ t,h0 ≤ (P0.map (eval t)).rank) →
+    (∃ t,h0+jRoster.card ≤ (Pj.map (eval t)).rank) →
+    (∀ l,Generic (fun t => eval t (((Matrix.fromCols Ug (Y l)).submatrix ρ.symm _root_.id).det)≠0)) →
+    (∑ u : G,if active u then Fintype.card S else ownerCounts0113 Sigma.fst roster u) ≤
+      Fintype.card I * Fintype.card J-h0 →
+    (need : ℕ) → Fintype.card I*Fintype.card J-h0≤roster.card+need →
+    ∃ s : Finset (rawBasic0134 (B:=B)),s⊆roster ∧
+      ∃ t' : Raw[next,out]→ℂ, ∃ hp' : NativePivotGuard0203 (Rec t') g p SY SZ,
+        finrank ℂ ((I×J→ℂ) ⧸ Submodule.span ℂ (Set.range
+          (nativeFixedBasicMat0534 (normalizedPhysicalRow0203 (Rec t') g p SY SZ hp') i j s).col))≤need := by
+  classical
+  let _ : Infinite ℂ := Infinite.of_injective (fun n : ℕ=>(n:ℂ)) Nat.cast_injective
+  intro O N D' NB OB MB Pnext Guard orig Read Rec Y Ug h0 P0 jRoster Pj U hG hAmb hRank hJRank hDet hBudget need hEnough
+  obtain ⟨f,hP⟩ := x2_mixed_hall_actual_profile0450 next out star e hc g p i j SY SZ roster owner pick ρ hPick
+    hG hAmb hRank hJRank hDet
+  obtain ⟨t,hp,ht,hI,hN,hO,hDis,hCore,hProf,hEx,hOrd⟩ := hP.nonempty
+  let R := normalizedPhysicalRow0203 (Rec t) g p SY SZ hp
+  let H0 := Submodule.span ℂ (Set.range (R.core i j))
+  have hR : finrank ℂ H0=h0 := by
+    have he := augmented_freeThird_rank_readback0134 (R.core i j) R.freeBasicY (∅ : Finset (rawBasic0134 (B:=B)))
+    change (normalizedFullFree0203 (Rec t) g p i j SY SZ hp ∅).rank =
+      finrank ℂ H0+finrank ℂ (⊥ : Submodule ℂ ((I×J→ℂ) ⧸ H0)) at he
+    rw [finrank_bot,add_zero,hCore] at he
+    exact he.symm
+  have hδ : finrank ℂ ((I×J→ℂ) ⧸ H0)=Fintype.card I*Fintype.card J-h0 := by
+    have h := H0.finrank_quotient_add_finrank
+    rw [hR,Module.finrank_fintype_fun_eq_card,Fintype.card_prod] at h
+    omega
+  let cap := ownerCounts0113 Sigma.fst roster
+  have hOrd' (u : G) (hu : active u=true) : ∃ s : Finset (rawBasic0134 (B:=B)),
+      s⊆roster ∧ (∀ l∈s,l.1=u) ∧ s.card=Fintype.card S ∧
+        Function.Surjective (Fintype.linearCombination ℂ (fun l : s=>R.freeBasicY l)) := by
+    obtain ⟨l,rfl⟩ := hActive u hu
+    exact hOrd l
+  have hEnv (x : G→ℕ) (hx : ∀u,x u≤cap u) :
+      min (finrank ℂ ((I×J→ℂ) ⧸ H0) : ℤ) (∑u:G,(x u:ℤ)) ≤ (f x : ℤ) := by
+    have hh := literal_X2_envelope_one_minor1300 R i j (Fintype.card S) active f roster
+      hExcluded (hδ.symm ▸ hBudget) hProf hOrd' hEx x hx
+    exact_mod_cast hh
+  obtain ⟨s,hs,hCard⟩ := Finset.exists_subset_card_eq (min_le_right (finrank ℂ ((I×J→ℂ) ⧸ H0)) roster.card)
+  have hcδ : s.card≤finrank ℂ ((I×J→ℂ) ⧸ H0) := hCard.le.trans (min_le_left _ _)
+  have hCap (u : G) : ownerCounts0113 Sigma.fst s u≤cap u :=
+    Finset.card_le_card (Finset.filter_subset_filter _ hs)
+  have hProf' (q : Finset (rawBasic0134 (B:=B))) (hq : q⊆s) :
+      (finrank ℂ ↑(q.sup (fun l=>((freeThirdColumn0134 (J:=J) (R.freeBasicY l)).range).map H0.mkQ)) : ℤ) =
+        (f (ownerCounts0113 Sigma.fst q) : ℤ) := by
+    rw [← literal_profile_quotient_read0245 R i j q]
+    exact_mod_cast hProf q (hq.trans hs)
+  obtain ⟨z,hLin,_⟩ := x2_original_free_third_values0134 H0
+    (fun l=>freeThirdColumn0134 (J:=J) (R.freeBasicY l)) Sigma.fst cap
+    (fun x=>(f x:ℤ)) s hcδ hCap hProf' hEnv
+  obtain ⟨t',ht',hA',hp',hRow⟩ := x2_mixed_install_normalized_basic_on_raw0450 star e NB OB MB t g p
+    SY SZ s z (fun l=>hg l (hs l.property)) (fun l=>hp₀ l (hs l.property)) hp
+  let R' := normalizedPhysicalRow0203 (Rec t') g p SY SZ hp'
+  have hCore' : R'.core i j=R.core i j := by
+    change (normalizedPhysicalRow0203 (Rec t') g p SY SZ hp').core i j=_
+    rw [hRow]
+    exact basic_install_same_core0245 R s z i j (fun l=>hi l (hs l.property))
+  have hL : (fun l : s=>ordinary0134 (R'.donor l.val.1) (.inl l.val.2)) =
+      fun l : s=>freeThirdColumn0134 (R.freeBasicY l) (z l) := by
+    funext l r
+    rw [show R'=R.installBasicZ0245 s z from hRow]
+    change (R.freeBasicY l r.1) *
+      ((R.installBasicZ0245 s z).donor l.val.1).z (.inl l.val.2) r.2 =
+      (R.freeBasicY l r.1) * z l r.2
+    simp [X2RawReceiver0134.installBasicZ0245,l.property]
+  have hLin' : LinearIndependent ℂ (H0.mkQ ∘ fun l:s=>ordinary0134 (R'.donor l.val.1) (.inl l.val.2)) := by
+    rw [hL];exact hLin
+  have hE : Submodule.span ℂ (Set.range (R'.core i j))=H0 := by rw [hCore']
+  have hLin'' : LinearIndependent ℂ ((Submodule.span ℂ (Set.range (R'.core i j))).mkQ ∘
+      fun l:s=>ordinary0134 (R'.donor l.val.1) (.inl l.val.2)) := by
+    rw [hE]
+    exact hLin'
+  have hDim := x2_fixed_basic_remaining0615 R' i j s hLin''
+  rw [hE] at hDim
+  refine ⟨s,hs,t',hp',?_⟩
+  rw [hDim,hCard,hδ]
+  omega
+#print axioms x2_mixed_maximal_basic_rank_witness0615
+end RectangularH3.X2
+
+
+=== X2ActualMarkedShortFullExit0615 SHA 8c6bedc7096fc981eecb2ad80e22590be810c2e170bfcc1938ac76703f53fe49 ===
+import X2MixedHallActualProfile0450
+import X2HallEnvelopeOneOrd1300
+import X2MixedMaximalBasicRankWitness0615
+import X2FixedBasicResidualGeneric0615
+import X2MixedFullOwnerProjection0615
+import X2ActualMarkedH0Exceptional0534
+import X2MixedActualFullGuard0411
+import X2MarkedSameRawExceptional0450
+import X2OrdinaryNoneBlockGeneric0338
+import X2OrdinaryPointedBlockGeneric0338
+import X2NativeResidualCarry0615
+import X2ActualFullOwnerRankGeneric0615
+
+namespace RectangularH3.X2
+open Matrix MvPolynomial Module
+open scoped BigOperators
+open RectangularH3.X1 RectangularH3.Contact
+variable {G J₀ I J S L : Type} [Fintype G] [DecidableEq G] [Fintype J₀] [Fintype I] [Fintype J]
+variable [Fintype S] [DecidableEq S] [Fintype L]
+variable {B Q T A D OC EC C : G → Type}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+  [∀u,DecidableEq (B u)] [∀u,DecidableEq (Q u)] [∀u,DecidableEq (T u)]
+  [∀u,Fintype (A u)] [∀u,Fintype (D u)] [∀u,Fintype (C u)]
+variable {b : ℕ} {m : G → ℕ}
+local notation "F" => Site0203 B Q T
+local notation "Ω" => CotypeCoord1352 G b m
+local notation "UType[" u "," v "]" => ((Fin b ↪ (Fin (m u) ⊕ Fin (m v))) × (Fin (m u) ⊕ Fin (m v)))
+local notation "Raw[" n "," o "]" => (Ω ⊕ (Σu,CotypeOwnerSlot1444 (B u) (Q u ⊕ T u) J₀
+      (A u) (D u) (OC u) (EC u) (C u) UType[u,n u] UType[u,o u] (Fin (m u))))
+
+/-- Consume the actual common raw rank and selected-column witnesses,
+not an assumed all-Hall function. This is the genuine maximal basic bank; it may be strictly smaller than the quotient.
+No full basic-only capacity assumption is needed. -/
+theorem x2_mixed_maximal_basic_carry_inputs0615
+    (next out : G→G) (star : ∀u,Option (Q u⊕T u))
+    (e : ∀u,F u≃A u⊕(D u⊕OC u)⊕EC u)
+    (hc : ∀u,Fintype.card (F u)=m u)
+    (g p i j : G) (SY : YTopSplit0203 ℂ B Q T g (Fin b) I)
+    (SZ : ZTopSplit0203 ℂ B Q T g p J₀ J)
+    (roster : Finset (rawBasic0134 (B:=B)))
+    (owner : L→G) (pick : ∀l,S↪B (owner l)) (ρ : Fin b≃Fin (m g)⊕S)
+    (hPick : ∀ l h,(⟨owner l,pick l h⟩ : rawBasic0134 (B:=B)) ∈ roster)
+    (active : G→Bool)
+    (hActive : ∀ u,active u=true → ∃ l,owner l=u)
+    (hExcluded : ∀ u,u≠j → active u=false → ownerCounts0113 Sigma.fst roster u=0)
+    (hg : ∀ l∈roster,l.1≠g) (hp₀ : ∀ l∈roster,l.1≠p) (hi : ∀ l∈roster,l.1≠i)
+    (free : Finset (Σu,Q u⊕T u)) (hFreeG : ∀ l∈free,l.1≠g) :
+    let O := fun u=>cotypeOwnerRaw1352 (K:=ℂ) (m:=m) (b:=b) u
+    let N := fun u=>cotypeUniversalIntersection1352 (O u) (O (next u))
+    let D' := fun u=>cotypeUniversalIntersection1352 (O u) (O (out u))
+    let NB := fun (x : Ω→ℂ) u => (N u).map (eval x)
+    let OB := fun (x : Ω→ℂ) u => (D' u).map (eval x)
+    let MB := fun (x : Ω→ℂ) u => (O u).map (eval x)
+    let Pnext := fun (x : Ω→ℂ) u=>cotypeNeighborQuot1702 x (next u)
+    let Guard := x2MixedNativeGuard0338 (WC:=C) star e NB OB MB g p SY SZ Pnext
+    let orig := x2CotypeMi
