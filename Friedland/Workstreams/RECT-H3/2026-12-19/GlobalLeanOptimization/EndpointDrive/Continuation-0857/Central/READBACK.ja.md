@@ -9,3 +9,7 @@
 - §8.42のVandermonde列まで再実装する必要はない。既受理 LongGeometry-0245.tar.gz（5a3d74468aab48433379d3fe5faa12269beed33fc03fa17dfc641ce8013d103f）の segment_coordinates_unique_0245、segment_long_exact_coordinates_0245、colored_segment_fixed_input_0245、segment_rotation_transports_{short,long}_0245 と既受理の long_budget_exact_0330 を実消費する。未供給なのは、それらの入力を同一の near bank と物理標点で供給して全区間の原点階数へ結ぶ部分。
 - 原 Geometry/Source/X2QuarticPhysicalCancel0245.lean は未受理候補。必要な入力型は hF : F.ker = Submodule.span ℂ (Set.range (y ∘ pn)) と hW : (∑ j, w j • y (p j)) ∈ F.ker。この F は hY の P と同一と仮定しない。hW を誤って P-kernel から推論しない。
 - 今回の受理結果：X2LiteralNearRows0857、X2LiteralNearIndex0857、X2LiteralNearRead0857、X2LiteralNearMatrix0857 の4件は厳格・独立検証・標準3公理を通過。h0・全実hRead、無条件GridSpanと公式除外は今回なし。
+
+## (54) hCancel の最小依存
+V24 §7.77印刷頁297–298：Fi = P_(i+1) Yi、Wi = ker Fi。Wi 内の w のみ元接列を θ で割れる。§8.44印刷頁369：Fi の全射性と w∈ker Fi を保てば、Wi の特殊な形を指定できる。Fi の P_(i+1) は受信先 g の P_g とは別。
+同時に保存された quartic_owner_compensator0857（ロスター担当）は hNative（実 y を所有者フレームへ戻す）、hIncidence（Next.mkQ.comp F の核）、hNext（実 pn ラベルの全 span）、hW（W所属）を消費して、真の複素数全元座標上の hCancel を供給する。受信先の商でだけ消えることは不十分。今回の near_numbered_owner_kernel0857 の目的は (71) の実番号付き行の同じ Horner 抽出子を W とすること。最終幾何ではこの W の零延長を用い、同じ F の物理交差核に実現する。既受理の arbitrary hY interpolation は指定係数銀行ならどんな y でもよい、という主張ではない。

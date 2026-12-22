@@ -23,3 +23,7 @@ g9_pair_augmented_onto_original0857 は一本の橋の非零δにおいて、左
 厳格3.157秒・3,117,972 KiB、独立3.349秒・2,689,184 KiB、許容3公理のみ。
 
 終端読戻しも受理：g9_raw_weighted_entry0857 により earlier/later/reverse と extra が元の G2 weighted special fibre の成分そのもの。g9_grid_of_literal_original_locals0857 は実 hsel/hcover/hLocal をそのまま既存同一raw消費 → 余法線hzero → 元 GridSpan に接続する。ここで未供給仮定は局所階数と実配分であり、終端の同一性ではない。厳格2.372秒・3,107,944 KiB、独立3.424秒・2,688,956 KiB、許容3公理のみ。読戻しのために原典 Git blob a9f36f029158aa34270cbc5fb295ae7350142ef6 の ThirdG9PhysicalGridTransport を二相復元し、旧原証明の書換・既合格再走はしなかった。
+
+full t-owner の単独スライスについて実証人を追加：g9_full_owner_singleton_hlocal0857。
+元所有者を各頭座標の単位対に置き、同じ原ロスターにおける未使用外部ラベルを各尾座標対へ置く。頭座標を含む全行は二種の元所有者腕、尾×尾の各行は対応する元radialで実単位列を作る。選択関数の腕・radialの包含とタグの単射を明示し、局所階数そのものは仮定しない。残る入力は元所有者と尾ペアのタグ、および元の選択関数に含まれること。full owner の外部個数は前提 r=t+(a−t)(b−t) から供給予定。一般の単独受信先や対の hRank が消えたわけではない。
+厳格3.144秒・3,056,896 KiB、独立3.282秒・2,633,100 KiB、許容3公理のみ。
