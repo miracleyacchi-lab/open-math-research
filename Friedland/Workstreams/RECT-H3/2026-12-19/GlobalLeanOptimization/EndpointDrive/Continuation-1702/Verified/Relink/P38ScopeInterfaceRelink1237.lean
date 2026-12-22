@@ -1,0 +1,4 @@
+import ThirdOfficialAfterRestored387Ends
+
+#print axioms RectangularH3.Backwards107.afterHit_iff
+#print axioms RectangularH3.Backwards107.all_iff_ends
