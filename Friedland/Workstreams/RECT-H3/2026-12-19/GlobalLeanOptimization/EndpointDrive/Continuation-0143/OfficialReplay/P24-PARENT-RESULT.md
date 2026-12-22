@@ -1,0 +1,9 @@
+# P24 — proper early even t=1 families, actual P23 consumed
+Exact official equivalence: `RectangularH3.Backwards107.official_after_even_small_short0058 : H3Exact ↔ Ends scopeAfterEvenSmallShort0058`, where scopeAfterEvenSmallShort0058 := afterHit scopeAfterFirstAxis5570058 evenSmallShortHit0058.
+Hit is exactly b=2m and either a=5,m≥9,c=2m+4 or a=6,m≥7,c=2m+5. In each case exact expected rank is am+2. The cutoff m≥9 on a=5 leaves out m=8 (old coverage, no genuine new case). Anchor (5,18,22;47) has verified real P23 Strict, Scope and Cap, and is removed. This does not claim separate exact live examples for both subfamilies.
+Actual physical witness `RectangularH3.EarlyTransport46.grid_even_short_small0058` uses receiver U+V≤1 throughout the same cyclic roster. This supplies all singleton-class widths and own physical slots down to t≥3, rather than the previous t≥4 sufficient threshold. Only the exact Hit is integrated.
+Native/fresh identical olean 3e329f297bff6a80096e8a0a33cd6f4a7c076bfcb175c85e8309f4e2040dcf18; source 9dd251df130aa062b36a8f562082d42c0e9681f9f9b08b67b4670d43908e8e89.
+Native strict/audit wall=2.668 peakKiB=3446612 exit=0; wall=2.172 peakKiB=3410668 exit=0; independent wall=2.698 peakKiB=3092600 exit=0.
+Fresh strict/audit wall=2.703 peakKiB=3448616 exit=0; wall=2.527 peakKiB=3411136 exit=0; independent wall=2.589 peakKiB=3093492 exit=0.
+All three named declarations (Valid, official root, real nonemptiness) use only propext, Classical.choice, Quot.sound.
+Exact graph 2be576c9ee188e0c479a7a965746742e65f45aa38da57def58e86f1a3ccc99cb; companion list 682884925c46e54a66c42ca0d2fe40143fb8430ba94bfa92408fbced4b32d956; scanned headers 686f7fba2c4c1253f52da08391b4974d038b510c1beb5b22e5992f73c92e3a4a. Main 6878, companions 11715, frontier 0; exact dependency delta and paired receipts in PARENT.json and ACCEPTANCE.tsv.

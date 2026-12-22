@@ -1,0 +1,9 @@
+# Lean4.33.1 proof-term replayの実検査
+現計画の再構成ソース60本を静的監査。全てLean.readModuleDataから元ConstantInfo選択、set_option Elab.async false、Lean.addDecl dec、型/universe/value?/kind一致照合。直接setEnv/modifyEnv、addDeclCore呼出し、axiomDecl、sorryAx、unsafe defは存在しない。新しい宣言種別はtheorem、安全def、safe opaqueのみ。他の種別や既に環境にある名前、未解決の依存を拒む。元のproof inputは742個のSHA固定。完全な受理は実strict/audit/leancheckerの終了票が必要。
+Lean.AddDecl.leanのaddDeclCoreの同期分岐はdoAddAndCommit→addDeclAux→ofExceptKernelException。エラーfallbackは例外を再throwするためstrict成功にはならず、さらに新kind/value一致と公理監査を要求する。legacy (isModule false) なのでmodule public exportによるtheorem-as-axiomは用いない。LeanChecker.leanのreplayFromImportsは実target .oleanの全module data partsをreadModuleDataPartsし、その実imports環境にtargetのconstant mapをenv.replayする。Lean.Replay.leanのreplayConstantは参照順にtheorem/def/opaqueをDeclaration化してenv.addDeclCoreへ送り、生成constructor/recursorを照合する。Kは別プロセスのLeanカーネル再生であり、別実装の外部検証器とは主張しない。guarded_verify.shは各moduleのstrict22s・別audit22s（指定定理の公理白リスト）・leanchecker -v 17sのすべてexit0後のみ4SHA受理票を記録。K-only、strict-only、タイムアウト、未起動は分離。全受理compactのmodule dataを保持する実最終rootとfresh graphは別義務。
+固定ツールチェーンソース/guard SHA:
+7e6e74107d8f0116dff7cde2de3e60ed556bbab3ca56309311ea90dfc931bd40  h3-toolchain-0330/lean-4.33.1-linux/src/lean/Lean/AddDecl.lean
+5ea88ea9b6c374ad74b8c6f5d36117cec00ec64202aff37f7cff0c6765fb746d  h3-toolchain-0330/lean-4.33.1-linux/src/lean/Lean/Replay.lean
+eb5dee411837629f09c5c18d63cc833d30335a46048bc586642742e90aa65d5f  h3-toolchain-0330/lean-4.33.1-linux/src/lean/LeanChecker.lean
+e4d80c8faa8f582c41db415cd7330315f2624a23131389ae193ddc3ba5913a3e  h3-publish-0330/Operations/guarded_verify.sh
+
