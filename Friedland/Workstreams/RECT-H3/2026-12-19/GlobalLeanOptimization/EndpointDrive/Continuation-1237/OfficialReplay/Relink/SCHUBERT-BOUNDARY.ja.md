@@ -1,0 +1,4 @@
+# 限定再リンク: PairDimensionを持ち込まない物理Schubert消費側
+固定原ソース (1207時点存在) の `Continuation-0808/Verified/SharedSpineCase3aSchubertAtLiteralSupport/SharedSpineCase3aSchubertAtLiteralSupport.lean`、内容SHA-256 `e92c57fd35df1c793623b0c7cac7ff80c011ee198b8cf2c48fd55dc6e51bfb06` に基づく。
+原宣言 `RectangularH3.SharedSpine.Literal.actual_case3a_schubert_at_literal_support` の型・証明本体は変更しない。別モジュールは `SharedSpineCase3aSchubertAtLiteralSupportRelink1237`。3本の受理済み原依存から同じ宣言が検査できるので、この消費側について `SharedSpineActualPairDimension` の不要importだけを削除した。旧モジュールと同時ロードしない。厳格2.887秒（2,526,020 KiB）、公理監査1.610秒（2,479,320 KiB）、独立4.068秒（2,187,900 KiB）。標準3公理。
+これは新配置の証明ではない。HIGHER側の使用元 `HigherActualSchubertFromRawOpen1759` は、さらに `HigherActualNativeSamePoint1759` の推移的な3先端（HeightSlots、JoinedKernel、T0RecordLoads）を要し、Case3a側では固定P最大点供給の別閉包が残る。この別モジュールを原ハッシュ選択へ混ぜないため、原P38の17先端には数えない。
