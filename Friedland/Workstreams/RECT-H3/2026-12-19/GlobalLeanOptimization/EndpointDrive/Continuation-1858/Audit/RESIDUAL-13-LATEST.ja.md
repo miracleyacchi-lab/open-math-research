@@ -23,10 +23,13 @@ Cap P a b c := c+1<Upper a b → P a b (c+1) → expected a b (c+1) ≠ expected
 | centered | 25≤a≤47、b<4a、L+5≤c、c+6≤2L | A: 祖先7幅＋(25,76,157;1166) を保持。この回に実 P0∧Cap の (32,50,90;848)、(34,50,100;935) を真に追加除外。A: 一クラス偶数owner配置の全 scalar 条件は新一般cutで消費済み。追加非空証人 (32,52,92;880)。D: 同条件を外れる中央での X.2 全Hall / 同じ物理読戻し。 |
 | upper47 | 25≤a≤47、b<4a、2L≤c+5 | D: 117鍵の外部有限field検査の正確さと、標数0／同一原配置の全階数を接続する義務。既存中央固定GridSpanからのサイズ輸送で上側全域を得ない。 |
 
-E（今回の対象以外）: 1818旧環境のP37/P38復元・裸 Lean の除去は既完。今回は凍結親からの二つの新しい本物の切断と無条件GridSpanであり、旧復元を新証明に数えない。
+E（今回の対象以外）: 1818旧環境のP37/P38復元・裸 Lean の除去は既完。今回は凍結親からの三つの新しい本物の切断と無条件GridSpanであり、旧復元を新証明に数えない。
 非重複監査: 旧7つのCENTERED固定点と(25,76,157)はいずれも同rank前幅なし。旧Pencil/Spareの「早側追加」候補を、祖先 allPencilSpareHit0243 が同じゲート全域を既に消費しているため停止。旧BAND c=95 rank135 は92–95のみ、b=13 c=91 rank134への投影には使用不可。
 
 照合原本:
 - Coverage.lean source SHA-256 fd0e2f5c2f8577bdd7264132f9f69882a16fef4372f99a88347c0105890b8679、selected object 1934c9ab8dcd0b4fa7c88afd2a62e5d1e4cef8ecc0598c2abd399ef13410445c。
 - Friedland V24 PDF SHA-256 62cc2b8926c81905e6f73a6e9d20e2b5d079504a39cccad86a96ef0c82669cad、実 §8.15/8.17/8.21/8.22の条件を比較。grepで切った原文は証明受理ではない。
 - UPPER47の原再現は cf7fead66f3c891e021facbb4968b831714183a4、PROJECTIVE局所監査は 06b7f694486b80849549c2ae9a6abdffea925999、BRAID外部算術は 0edc65dfb4d4329e23e6a72c08c2eb4eca78646d。この監査の外部資料はLean/Kの代用にしない。
+
+P3の一般純数値ロスター判定は各葉に共通に適用される（葉の全域証明ではない）。BAND91の実carryは19:29時点5/42、終端0/4。
+FIRSTAXES補足: (4,4,7;9) は `first_axis_447_live_after_pure_roster1858` で実P3∧Capまで受理。物理法5証明書は未合格、公式cutなし。次の有限入力である。

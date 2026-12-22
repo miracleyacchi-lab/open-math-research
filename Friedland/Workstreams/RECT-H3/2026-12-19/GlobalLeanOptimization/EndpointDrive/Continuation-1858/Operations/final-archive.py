@@ -1,0 +1,31 @@
+from pathlib import Path
+import hashlib,tarfile,json,csv,shutil,subprocess
+R=Path.cwd(); P=R/'h3-publish-1858';Q=R/'h3-dispatch-1858';out=P/'Operations';
+assert (Q/'STOP').exists(); E=[json.loads(x) for x in (Q/'events.jsonl').read_text().splitlines()];d={x['id'] for x in E if x['status']!='dispatched'}; assert not {x['id']for x in E if x['status']=='dispatched'}-d
+subprocess.run(['python3',str(out/'snapshot-resume.py'),str(Q),str(out/'Resume')],check=True)
+for name in ['EVENTS.jsonl','TICKET-STATUS.json','QUEUE-SUMMARY.json']:
+ shutil.copy2(out/'Resume'/name,out/name)
+# Preserve exact held/unstarted tickets, scripts and never count them as accepted.
+with tarfile.open(out/'REPLAY-SCRIPTS-AND-HELD.tar.gz','w:gz',compresslevel=5) as t:
+ for f in sorted((Q/'inbox').glob('*.held*')):t.add(f,arcname=str(f.relative_to(R)))
+ for base in ['h3-root-1858','h3-scope-1858','h3-common-1858','h3-hall-1858','h3-g9-1858','h3-recover-1858','h3-link-1858']:
+  d=R/base
+  for f in sorted(d.rglob('*')):
+   if not f.is_file() or f.is_symlink() or 'objects' in f.parts or '.git' in f.parts:continue
+   if f.suffix=='.py' or f.name.endswith(('.src.txt','.imports.json','.lean.r1-failed','.lean.r2-failed','.lean.old-route','.strict.log.r1-failed','.strict.log.r2-failed')) or f.name in ['STATUS.ja.md','STATUS-1858-FIRSTAXIS.md','SOURCE-SHA256SUMS','ACCEPTANCE.tsv','QUEUE.tsv','QUEUE-1858.tsv']:
+    t.add(f,arcname=str(f.relative_to(R)))
+ for d in [R/'h3-root-1858/QuotaBound',R/'h3-root-1858/ConstantQuota',R/'h3-recover-1858/Braid26106']:
+  for f in d.glob('*.lean'):t.add(f,arcname=str(f.relative_to(R)))
+# exact text summary and large files all split per connector limit
+subprocess.run(['python3',str(out/'finalize-metrics.py')],check=True,stdout=(out/'MEASURED-SUMMARY.txt').open('w'))
+files=[]
+for p in [out/'REPLAY-SCRIPTS-AND-HELD.tar.gz',*sorted((out/'Resume').glob('*.tar.gz')),out/'EVENTS.jsonl',out/'TICKET-STATUS.json',P/'METRICS.tsv',P/'CHECKPOINTS.tsv']:
+ if p.stat().st_size<=92000:
+  files.append(p.relative_to(P).as_posix());continue
+ b=p.read_bytes();rows=[]
+ for j in range(0,len(b),92000):
+  f=p.with_name(p.name+f'.part-{j//92000:02}');f.write_bytes(b[j:j+92000]);rel=f.relative_to(P).as_posix();files.append(rel);rows.append(f'{hashlib.sha256(f.read_bytes()).hexdigest()}  {rel}')
+ m=p.with_name(p.name+'.parts.sha256');m.write_text('\n'.join(rows)+'\n');files.append(m.relative_to(P).as_posix())
+files+=['Operations/MEASURED-SUMMARY.txt','Operations/QUEUE-SUMMARY.json','STATUS.ja.md','Audit/RESIDUAL-13-LATEST.ja.md','OfficialReplay/NEXT.ja.md','Operations/final-archive.py']
+(out/'final-meta.paths').write_text('\n'.join(files)+'\n')
+print('Final metadata file count:',len(files))
