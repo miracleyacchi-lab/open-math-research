@@ -1,0 +1,8 @@
+# P25 — exact even-owner t2 cut
+`RectangularH3.Backwards107.official_after_even_owner_two_alt0143 : H3Exact ↔ Ends scopeAfterEvenOwnerTwoAlt0143`
+The cut is exactly a=2h, b=2m, c=2m+2h, h≥2, m≥7, and (2h−1)(2h−2)<4m.
+The original alternating width-one marked roster proves unconditionally GridSpan (2h) (2m) (2m+2h) ((2h)*m+h). The same strict arithmetic threshold is equivalent to equality of this nominal rank with the actual expected rank; Valid was independently paired before the consumer. The wider first axis overlaps old P8; (4,14,18;30) is a genuine new removed point. It had exact Strict, Scope and Cap on P24 and, when the BAND parent is used, remains live by the same point and disjoint a=4≠13.
+The inherited root EvenSmallShortCut0058 is consumed at identical object 3e329f297bff6a80096e8a0a33cd6f4a7c076bfcb175c85e8309f4e2040dcf18. Native/fresh source 0308cd0322a8f06fb3780a178243594a1847262bedc5d9ebb5e1bded8b3ce4f6, identical olean be5790eface341376879809936f321d661b2f0d645dec10b44d19b391834b9c4, allowlist propext/Classical.choice/Quot.sound.
+Native strict/audit wall=2.562 peakKiB=3446320 exit=0; wall=2.271 peakKiB=3411584 exit=0; K wall=2.960 peakKiB=3092956 exit=0.
+Fresh strict/audit wall=2.861 peakKiB=3444904 exit=0; wall=2.616 peakKiB=3411252 exit=0; K wall=3.177 peakKiB=3093588 exit=0.
+Exact graph 36fcc3ab29eebe1c6677fb0bed299ca80f82a9180a21390d01f333735b5e1790, companion manifest 682884925c46e54a66c42ca0d2fe40143fb8430ba94bfa92408fbced4b32d956; source-selected delta headers 9852a12afa89c2357feafe091f13cbc39eb155b666686386237b46695e3d9e26. Individual paired receipts, parent graph identity and hashes are preserved in the exact delta manifest.
