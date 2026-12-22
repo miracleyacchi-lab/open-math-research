@@ -1,0 +1,9 @@
+# 最新P22（公式cut1）の再開
+RectangularH3.Backwards107.official_after_odd_seven_t4_2333 : H3Exact ↔ Ends scopeAfterOddSevenT42333。object49ab91219c6a44b79cea9777bbcb5adf3c3318ae554747e82f54c04695f5385e。旧P21全SHA一致+8本体、6846/11715、空選択 replay厳格/独立/K/公理監査受理。P22-PARENT, ACCEPTANCE, RESULT, exact delta partsを確認。別機械のツールチェーン新規復元は未実施。
+実幾何の残存入力は official_p22_reduced0013 : H3Exact ↔ ReducedLeafInputs0013 p22Guard0013 で厳密に縮約。p22Guard0013 := Scope最新P22 ∧ Cap最新P22、祖先Cap含む。early/smallDeficitを先に置く、firstAxesは7≤a≤12、他葉にlate/high E、projectiveに上限幅を加える。全13葉入力未供給。原公式H3Exact未完成。
+BAND91: P22実生存は band91_live_p22_0013。W0–31・33–41の実carryはpaired、41/42と終端3/4。W32のみ残る（以下の最終追記を優先）。第3区画 b=2真のFin0終端→第3零性→全4区画hblockを band91_grid_of_four_coeff_blocks1858に渡し、mod1009原conormal核零からGridSpan 13 13 91 134→singleton供給→最新公式rootを実消費する。旧BAND95再検証なし。実K未合格や未起動は数えない。
+中央: StarKillLiteral・OrdinaryReceiverProjection・CanonicalStarlessProjection実paired。SecondaryCanonical R1は型エラー、R2明示changeの修正版未起動。次の元H0/全Hall同時成立・原(77)hstar/hRead。条件付き補題を全実幾何と混同しない。
+OUTER: exact rank, Spare arithmetic, t2奇/t3の旧1104/P22 scope否定paired。t1・even t2は巨大P16合成失敗後の数値証人に分離、t4偶奇ロスター未完成。原早期切断の空性で新cutではない。5,5,7の生存は保留、生成なし。全域未完成、公式提出なし。厳格制約固定。受理済み原本の再走なし。
+
+【最終追記】42/42実carry・4/4零終端は全てpaired。RectangularH3.LowDeficit.BAND.band91_grid2333 : GridSpan 13 13 91 134（72ceb280…）およびband91_singleton_grid_supply0013（e4079495…）受理、P22 live（9ce900de…）も正式受理。物理側は再検証不要。未受理はP22とのnative Band91Cut0013 strictメモリ例外3432512KiB、K未実施。新規P23は成立していない。次は本当に依存を減らす構造的経路を選び公式消費→strict/K/fresh→保存。既出の巨大和集合を同じ条件で再走しない。最終物理843追加研究本体の受理SHA/既存封印mapとnative候補LP/receipt/失敗ログをOperationsのBAND-NATIVE-PREFLIGHT-0013に保存。標準の新規巨大importなし。既受理674のbinaryヘッダも保存。
+OUTER t=1..3 のP22全空性 outer_through_three_p22_0013 は受理済み、再検証しない。t4の偶奇実予算は未完。中央Secondary R3 strictのみ、K停止。13葉は official_p22_reduced0013 の実同値の各入力を必要最小限で埋める。公式rootはP22のみ。
