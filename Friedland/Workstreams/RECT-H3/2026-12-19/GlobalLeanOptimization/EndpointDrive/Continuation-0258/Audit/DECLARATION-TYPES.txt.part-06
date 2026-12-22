@@ -1,0 +1,605 @@
+ctangularH3.BandCoordinate.Mixed1522.N56T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N56T0.β", "RectangularH3.BandCoordinate.Mixed1522.N56T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N56T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N56T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N56T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N56T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N56T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N56T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N56T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N56T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N56T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N56T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded56To58Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row56_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row56_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandLowerRows56To581828.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.LowerRows56v1828.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows56v1828.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows56v1828.liftRow", "RectangularH3.BandCoordinate.Mixed1522.LowerRows56v1828.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows56v1828.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows56v1828.all_rows._proof_1_3", "_private.BandLowerRows56To581828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows56v1828.sameLeftFirst._proof_1_1", "_private.BandLowerRows56To581828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows56v1828.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.LowerRows56v1828.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.LowerRows56v1828.liftRow
+
+
+=== X2ShortNativeFloorDims0258 SHA a65bb98b025cd269c1a57f10bb4b252e0b9ad7a65d2379fc93b1d467581cc493 ===
+import X2PaperOriginalLabels2159
+namespace RectangularH3.X2
+open RectangularH3.EarlyTransport46
+
+theorem x2_short_native_floor_dims0258 {a b R : ℕ} (ha : 0<a) (G : Equiv.Perm (Fin a))
+    (i j g : Fin a) (hjN : finRotate a j=i) (hjO : (G.trans (finRotate a)) j=g) :
+    let M:=balancedOwner100 a R
+    let d:=fun u=>M u+M (finRotate a u)-b
+    let out:=G.trans (finRotate a)
+    let m:=M i+M (out i)-b
+    let K:=b-M g
+    (∀u,2≤d u) → (∀u,d u<b-M (out u)) →
+      d i≤M (finRotate a i) ∧ m≤M (out i) ∧
+      M (finRotate a i)=d i+(b-M i) ∧ M (out i)=m+(b-M i) ∧
+      d j+1≤K ∧ K≤M j ∧ d j=M j+M i-b := by
+  intro M d out m K hD hDout
+  obtain ⟨hM,hPair,_⟩ := x2_paper_floor_cotype2159 ha G hD hDout
+  have hb := hM i
+  have hN := hPair i (finRotate a i)
+  have hO := hPair i (out i)
+  have hJ := hPair j g
+  have hJout := hDout j
+  change d j < b - M ((G.trans (finRotate a)) j) at hJout
+  rw [hjO] at hJout
+  have hdj : d j=M j+M i-b := by change M j+M (finRotate a j)-b=_; rw [hjN]
+  dsimp only [d,m,K,M,out] at *
+  omega
+#print axioms x2_short_native_floor_dims0258
+end RectangularH3.X2
+
+
+=== X2ShortNativeSlots0258 SHA b413caf3192b2f68ddf8d75b6c8b1faee11a53a0e01dd2a7ed7d5c4f1bacffad ===
+import X2PaperOriginalLabels2159
+namespace RectangularH3.X2
+open RectangularH3.EarlyTransport46
+
+theorem x2_short_native_slots0258 {a b R : ℕ} (ha : 0<a)
+    (G : Equiv.Perm (Fin a)) {F : Fin a → Type*} [∀u,Fintype (F u)]
+    (hF : ∀u,Fintype.card (F u)=balancedOwner100 a R u) (r : Fin a→ℕ) :
+    let M := balancedOwner100 a R
+    let d := fun u=>M u+M (finRotate a u)-b
+    let out := G.trans (finRotate a)
+    let o := fun u=>M u+M (out u)-b
+    (∀u,2≤d u) → (∀u,d u<b-M (out u)) →
+    (∀u,r u≤d u) → (∀u,d u-r u≤o u) →
+    let W := fun u=>Fin (d u-r u) ⊕ Fin (r u)
+    let WP := fun u=>Fin (d u-r u)
+    let OC := fun u=>Fin (o u-(d u-r u))
+    let EC := fun u=>Fin (M u-(d u+o u))
+    ∃ _e : ∀u,F u ≃ W u ⊕ (WP u ⊕ OC u) ⊕ EC u,
+      (∀u,Fintype.card (W u)=d u) ∧
+      (∀u,Fintype.card (WP u)+Fintype.card (OC u)=o u) ∧
+      (∀u,r u=d u → Fintype.card (OC u)+(b-M (out u))=Fintype.card (F u)) := by
+  classical
+  intro M d out o hD hDout hr hs W WP OC EC
+  obtain ⟨hM,hPair,hTriple⟩ := x2_paper_floor_cotype2159 ha G hD hDout
+  have hBudget (u : Fin a) : d u+o u≤M u := by
+    have hn := hPair u (finRotate a u)
+    have ho := hPair u (out u)
+    have ht := hTriple u
+    change M u+M (finRotate a u)+M (out u)≤2*b at ht
+    change (M u+M (finRotate a u)-b)+(M u+M (out u)-b)≤M u
+    dsimp only [M,out] at hn ho ht ⊢
+    omega
+  have hW (u : Fin a) : Fintype.card (W u)=d u := by
+    simp only [W,Fintype.card_sum,Fintype.card_fin]
+    have h := hr u
+    omega
+  have hO (u : Fin a) : Fintype.card (WP u)+Fintype.card (OC u)=o u := by
+    simp only [WP,OC,Fintype.card_fin]
+    have h := hs u
+    omega
+  refine ⟨fun u=>Fintype.equivOfCardEq ?_,hW,hO,?_⟩
+  · simp only [Fintype.card_sum,hW,hF,EC,Fintype.card_fin]
+    have hb := hBudget u
+    have ho := hO u
+    change M u = d u + ((Fintype.card (WP u)+Fintype.card (OC u)) + (M u-(d u+o u)))
+    rw [ho]
+    omega
+  · intro u h
+    have ho := hO u
+    have hu := hM (out u)
+    have hp := hPair u (out u)
+    simp only [WP,Fintype.card_fin] at ho
+    have hz : d u-r u=0 := by omega
+    have hOC : Fintype.card (OC u)=o u := by omega
+    rw [hF,hOC]
+    change (M u+M (out u)-b)+(b-M (out u))=M u
+    dsimp only [M,out] at hu hp ⊢
+    omega
+#print axioms x2_short_native_slots0258
+end RectangularH3.X2
+
+
+=== X2OrdinaryComplementBlock0258 SHA 0fd34eca01b3b7419fb8335a80125ba6348ec108faef461bfdba3bd3641c979d ===
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.Data.Matrix.ColumnRowPartitioned
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+namespace RectangularH3.X2
+open Matrix Module Submodule LinearMap
+variable {K N A S I : Type*} [Field K]
+variable [Fintype N] [Fintype A] [Fintype S] [DecidableEq N] [DecidableEq (A ⊕ S)]
+
+omit [DecidableEq N] in
+theorem x2_ordinary_complement_block0258
+    (Y : Matrix N S K) (hY : Function.Injective Y.mulVecLin) (e : N ≃ A ⊕ S) :
+    ∃ G : Matrix N A K, ((Matrix.fromCols G Y).submatrix e.symm _root_.id).det ≠ 0 := by
+  classical
+  obtain ⟨U,hU⟩ := Y.mulVecLin.range.exists_isCompl
+  have hYS : finrank K Y.mulVecLin.range=Fintype.card S := by
+    rw [LinearMap.finrank_range_of_inj hY,Module.finrank_fintype_fun_eq_card]
+  have hdim := Submodule.finrank_add_eq_of_isCompl hU
+  rw [hYS,Module.finrank_fintype_fun_eq_card,Fintype.card_congr e,Fintype.card_sum] at hdim
+  have hUA : finrank K U=Fintype.card A := by omega
+  let E : (A→K) ≃ₗ[K] U := LinearEquiv.ofFinrankEq _ _
+    ((Module.finrank_fintype_fun_eq_card K).trans hUA.symm)
+  let L := U.subtype.comp E.toLinearMap
+  let G := LinearMap.toMatrix' L
+  have hG : G.mulVecLin=L := by
+    apply LinearMap.ext
+    intro z
+    exact LinearMap.toMatrix'_mulVec L z
+  let M := (Matrix.fromCols G Y).submatrix e.symm _root_.id
+  have hsurj : Function.Surjective M.mulVec := by
+    intro z
+    let v : N→K := z ∘ e
+    have hv : v ∈ Y.mulVecLin.range ⊔ U := by rw [hU.sup_eq_top]; exact trivial
+    obtain ⟨w,hw,u,hu,he⟩ := Submodule.mem_sup.mp hv
+    obtain ⟨s,hs⟩ := hw
+    obtain ⟨a,ha⟩ := E.surjective ⟨u,hu⟩
+    have hLa : G.mulVec a=u := by
+      change G.mulVecLin a=u
+      rw [hG]
+      exact congrArg Subtype.val ha
+    have hf : (Matrix.fromCols G Y).mulVec (Sum.elim a s)=v := by
+      rw [Matrix.fromCols_mulVec_sumElim,hLa]
+      change u + Y.mulVecLin s = v
+      rw [hs,add_comm]
+      exact he
+    refine ⟨Sum.elim a s,?_⟩
+    funext r
+    change (Matrix.fromCols G Y).mulVec (Sum.elim a s) (e.symm r)=z r
+    rw [hf]
+    exact congrArg z (e.apply_symm_apply r)
+  exact ⟨G,isUnit_iff_ne_zero.mp ((Matrix.isUnit_iff_isUnit_det M).mp (Matrix.mulVec_surjective_iff_isUnit.mp hsurj))⟩
+
+omit [Fintype N] [DecidableEq N] in
+theorem x2_ordinary_block_projection0258
+    (G : Matrix N A K) (Y : Matrix N S K) (e : N ≃ A ⊕ S)
+    (P : (N→K)→ₗ[K](I→K)) (hp : Function.Surjective P)
+    (hker : P.ker=G.mulVecLin.range)
+    (hd : ((Matrix.fromCols G Y).submatrix e.symm _root_.id).det ≠ 0) :
+    Function.Surjective (P.comp Y.mulVecLin) := by
+  let M := (Matrix.fromCols G Y).submatrix e.symm _root_.id
+  have hM : Function.Surjective M.mulVec := Matrix.mulVec_surjective_iff_isUnit.mpr
+    ((Matrix.isUnit_iff_isUnit_det M).mpr (isUnit_iff_ne_zero.mpr hd))
+  intro z
+  obtain ⟨w,hw⟩ := hp z
+  obtain ⟨v,hv⟩ := hM (w ∘ e.symm)
+  have h : (Matrix.fromCols G Y).mulVec v=w := by
+    funext r
+    have hr := congrFun hv (e r)
+    change (Matrix.fromCols G Y).mulVec v (e.symm (e r))=w (e.symm (e r)) at hr
+    simpa only [e.symm_apply_apply] using hr
+  have hz : P (G.mulVecLin (v ∘ Sum.inl))=0 :=
+    LinearMap.mem_ker.mp (hker.symm ▸ LinearMap.mem_range_self G.mulVecLin (v ∘ Sum.inl))
+  rw [Matrix.fromCols_mulVec] at h
+  have hP := congrArg P h
+  change P (G.mulVecLin (v ∘ Sum.inl) + Y.mulVecLin (v ∘ Sum.inr)) = P w at hP
+  rw [map_add,hz,zero_add,hw] at hP
+  exact ⟨v ∘ Sum.inr,hP⟩
+#print axioms x2_ordinary_complement_block0258
+#print axioms x2_ordinary_block_projection0258
+end RectangularH3.X2
+
+
+=== X2ShortReceiverFixedSplit0258 SHA 67d590984af73cb50299e62ac665210d4f97c5839baad5e1ce6ee2f379877f23 ===
+import X2NormalizedQuotient0203
+import Mathlib.LinearAlgebra.Dimension.Finite
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Data.Complex.Basic
+namespace RectangularH3.X2
+open Module
+
+theorem x2_short_receiver_fixed_split0258 {b n : ℕ} {F I : Type*} [Fintype F] [Fintype I]
+    (SY : (Fin b→ℂ) ≃ₗ[ℂ] (F→ℂ) × (I→ℂ))
+    (hlo : Fintype.card I≤n) (hhi : n≤b) :
+    ∃ (Ui Ug : Submodule ℂ (Fin b→ℂ))
+      (P : (Fin b→ℂ) →ₗ[ℂ] (I→ℂ)) (Jref : (F→ℂ) →ₗ[ℂ] (Fin b→ℂ)),
+      P.ker=Ug ∧ Function.Surjective (P.comp Ui.subtype) ∧
+      finrank ℂ Ui=n ∧ finrank ℂ Ug=Fintype.card F ∧
+      Jref.range=Ug ∧ Function.Bijective (frameTop0203 SY Jref) := by
+  classical
+  let A := F→ℂ
+  let Z := I→ℂ
+  let Jref : A→ₗ[ℂ](Fin b→ℂ) := SY.symm.toLinearMap.comp (LinearMap.inl ℂ A Z)
+  let P : (Fin b→ℂ)→ₗ[ℂ]Z := (LinearMap.snd ℂ A Z).comp SY.toLinearMap
+  have hDim := SY.finrank_eq
+  simp only [Module.finrank_prod,Module.finrank_fintype_fun_eq_card,Fintype.card_fin] at hDim
+  have hN : n-Fintype.card I≤finrank ℂ A := by
+    dsimp [A]
+    rw [Module.finrank_fintype_fun_eq_card]
+    omega
+  obtain ⟨w, hw⟩ := exists_linearIndependent_of_le_finrank hN
+  let L := Fintype.linearCombination ℂ w
+  let U := SY.symm.toLinearMap.comp (L.prodMap (LinearMap.id : Z→ₗ[ℂ]Z))
+  have hU : Function.Injective U := by
+    intro x y h
+    have hh := SY.symm.injective h
+    change (L x.1,x.2)=(L y.1,y.2) at hh
+    have h₁ : L x.1=L y.1 := congrArg (fun a : A × Z=>a.1) hh
+    have h₂ : x.2=y.2 := congrArg (fun a : A × Z=>a.2) hh
+    exact Prod.ext (hw.fintypeLinearCombination_injective h₁) h₂
+  have hJ : Function.Injective Jref := by
+    intro x y h
+    have hh := SY.symm.injective h
+    change (x,(0:Z))=(y,0) at hh
+    exact congrArg Prod.fst hh
+  refine ⟨U.range,Jref.range,P,Jref,?_,?_,?_,?_,rfl,?_⟩
+  · ext x
+    rw [LinearMap.mem_ker,LinearMap.mem_range]
+    change (SY x).2=0 ↔ ∃ z, SY.symm (z,0)=x
+    constructor
+    · intro h
+      exact ⟨(SY x).1,by rw [← h]; exact SY.symm_apply_apply x⟩
+    · rintro ⟨z,rfl⟩
+      exact congrArg Prod.snd (SY.apply_symm_apply (z,0))
+  · intro z
+    refine ⟨⟨SY.symm (0,z),⟨(0,z),?_⟩⟩,?_⟩
+    · change SY.symm (L 0,z)=SY.symm (0,z)
+      rw [map_zero]
+    · exact congrArg Prod.snd (SY.apply_symm_apply (0,z))
+  · rw [LinearMap.finrank_range_of_inj hU,Module.finrank_prod]
+    change finrank ℂ (Fin (n-Fintype.card I)→ℂ)+finrank ℂ (I→ℂ)=n
+    simp only [Module.finrank_fintype_fun_eq_card,Fintype.card_fin]
+    omega
+  · rw [LinearMap.finrank_range_of_inj hJ]
+    exact Module.finrank_fintype_fun_eq_card ℂ
+  · have he : frameTop0203 SY Jref=LinearMap.id := by
+      apply LinearMap.ext
+      intro z
+      exact congrArg Prod.fst (SY.apply_symm_apply (z,0))
+    rw [he]
+    exact Function.bijective_id
+#print axioms x2_short_receiver_fixed_split0258
+end RectangularH3.X2
+
+
+=== X2OrdinaryMixedBlockOpen0258 SHA e58c5b834a7cb7e67a444d13d50d74ffdabd4ea356b09fd38629fc42952c3de1 ===
+import X2OrdinaryComplementBlock0258
+import X2PaperAmbientReceiver0225
+import X2CotypeMixedNativeOrigin2253
+import ContactOpen
+import X2CotypeIntersectionNumerator1352
+import X2MixedNativeLocalWitness2253
+namespace RectangularH3.X2
+open Matrix MvPolynomial RectangularH3.Contact
+variable {K G S J₀ : Type} [Field K] [DecidableEq G] [Fintype S] [DecidableEq S]
+variable {B Q T W WP OC EC WC : G→Type}
+variable [∀u,Fintype (B u)] [∀u,Fintype (Q u)] [∀u,Fintype (T u)]
+variable [∀u,DecidableEq (B u)] [∀u,DecidableEq (Q u)] [∀u,DecidableEq (T u)]
+variable [∀u,Fintype (W u)]
+
+theorem x2_ordinary_mixed_block_open0258
+    (b : ℕ) (m : G→ℕ) (next out : G→G) (g u : G)
+    (hgu : u≠g) (hgn : next u≠g) (hgo : out u≠g)
+    (star : ∀v,Option (Q v⊕T v))
+    (e : ∀v,Site0203 B Q T v ≃ W v ⊕ (WP v⊕OC v) ⊕ EC v)
+    (pick : S↪B u) (p : Fin b ≃ Fin (m g) ⊕ S) :
+    let Ω := Σ v : G, Fin b × Fin (m v)
+    let V₁ v := ((Fin b ↪ (Fin (m v) ⊕ Fin (m (next v)))) × (Fin (m v) ⊕ Fin (m (next v))))
+    let V₂ v := ((Fin b ↪ (Fin (m v) ⊕ Fin (m (out v)))) × (Fin (m v) ⊕ Fin (m (out v))))
+    let Raw := Ω ⊕ (Σv,CotypeOwnerSlot1444 (B v) (Q v⊕T v) J₀ (W v) (WP v) (OC v) (EC v)
+      (WC v) (V₁ v) (V₂ v) (Fin (m v)))
+    let O (v : G) := x2LiteralOwnerMatrix0225 (K:=K) (m:=m) (b:=b) v
+    let N v := cotypeUniversalIntersection1352 (O v) (O (next v))
+    let D v := cotypeUniversalIntersection1352 (O v) (O (out v))
+    let orig := x2CotypeMixedNativeOrigin2253 (WC:=WC) (J₀:=J₀) star e N D O
+    let Y : Matrix (Fin b) S (MvPolynomial Raw K) := fun i l => orig (.y u (.inl (pick l)) i)
+    let U : Matrix (Fin b) (Fin (m g)) (MvPolynomial Raw K) := (O g).map (rename Sum.inl)
+    (∃ t₀ : Raw→K, Function.Injective (Y.map (eval t₀)).mulVecLin) →
+    Generic (fun t : Raw→K => eval t (((Matrix.fromCols U Y).submatrix p.symm _root_.id).det)≠0) := by
+  classical
+  intro Ω V₁ V₂ Raw O N D orig Y U hw
+  obtain ⟨t₀,hY⟩ := hw
+  obtain ⟨Ug,hUg⟩ := x2_ordinary_complement_block0258 (Y.map (eval t₀)) hY p
+  let x₀ : Ω→K := t₀ ∘ Sum.inl
+  let x₁ (q : Ω) := if h:q.1=g then Ug q.2.1 (h ▸ q.2.2) else x₀ q
+  let t : Raw→K := Sum.elim x₁ (t₀ ∘ Sum.inr)
+  have hk (v : G) (hv:v≠g) : (O v).map (eval x₁)=(O v).map (eval x₀) := by
+    ext i j
+    change eval x₁ (X ⟨v,i,j⟩)=eval x₀ (X ⟨v,i,j⟩)
+    simp only [eval_X,x₁,dif_neg hv]
+  have hU : U.map (eval t)=Ug := by
+    ext i j
+    change eval t (rename Sum.inl (X (⟨g,i,j⟩ : Ω)))=Ug i j
+    rw [eval_rename,eval_X]
+    change x₁ ⟨g,i,j⟩=Ug i j
+    simp only [x₁,dif_pos rfl]
+  have hn : (N u).map (eval x₁)=(N u).map (eval x₀) := by
+    change (cotypeUniversalIntersection1352 (O u) (O (next u))).map (eval x₁)=_
+    rw [cotype_universal_intersection_eval1352,cotype_universal_intersection_eval1352,
+      hk u hgu,hk (next u) hgn]
+  have ho : (D u).map (eval x₁)=(D u).map (eval x₀) := by
+    change (cotypeUniversalIntersection1352 (O u) (O (out u))).map (eval x₁)=_
+    rw [cotype_universal_intersection_eval1352,cotype_universal_intersection_eval1352,
+      hk u hgu,hk (out u) hgo]
+  let v (s : CotypeOwnerSlot1444 (B u) (Q u⊕T u) J₀ (W u) (WP u) (OC u) (EC u)
+      (WC u) (V₁ u) (V₂ u) (Fin (m u))) := t₀ (.inr ⟨u,s⟩)
+  have hY' : Y.map (eval t)=Y.map (eval t₀) := by
+    ext i l
+    change eval t (orig (.y u (.inl (pick l)) i))=eval t₀ (orig (.y u (.inl (pick l)) i))
+    rw [congrFun (x2_cotype_mixed_native_origin_read2253 star e N D O t) _,
+      congrFun (x2_cotype_mixed_native_origin_read2253 star e N D O t₀) _]
+    change cotypeMixedOwnerFrame2253 v (star u) (e u) ((N u).map (eval x₁))
+        ((D u).map (eval x₁)) ((O u).map (eval x₁)) i (.inl (pick l)) =
+      cotypeMixedOwnerFrame2253 v (star u) (e u) ((N u).map (eval x₀))
+        ((D u).map (eval x₀)) ((O u).map (eval x₀)) i (.inl (pick l))
+    rw [hn,ho,hk u hgu]
+  let M := (Matrix.fromCols U Y).submatrix p.symm _root_.id
+  have hm : M.map (eval t)=(Matrix.fromCols Ug (Y.map (eval t₀))).submatrix p.symm _root_.id := by
+    have hf : (Matrix.fromCols U Y).map (eval t)=Matrix.fromCols (U.map (eval t)) (Y.map (eval t)) := by
+      ext i l
+      cases l <;> rfl
+    change ((Matrix.fromCols U Y).map (eval t)).submatrix p.symm _root_.id = _
+    rw [hf,hU,hY']
+  have hp : eval t M.det ≠ 0 := by
+    rw [(eval t).map_det]
+    change (M.map (eval t)).det≠0
+    rw [hm]
+    exact hUg
+  refine ⟨M.det,fun h=>hp (by rw [h,map_zero]),fun _ h=>h⟩
+#print axioms x2_ordinary_mixed_block_open0258
+end RectangularH3.X2
+
+
+=== X2Cycle2PrimaryReceiverRoom0258 SHA 25f532a341815222fee712bc7da6cadc4caa27cea0b8c0f6ddc84f8e855a8eff ===
+import X2PaperOriginalLabels2159
+namespace RectangularH3.X2
+open RectangularH3.EarlyTransport46
+
+theorem x2_cycle2_primary_receiver_room0258 {a b R : ℕ} (ha : 0<a)
+    (G : Equiv.Perm (Fin a)) (j i p g o z : Fin a)
+    (hj : finRotate a j=i) (hi : finRotate a i=p) (hp : finRotate a p=g)
+    (_hg : finRotate a g=o) (ho : finRotate a o=z)
+    (hjO : (G.trans (finRotate a)) j=g) (hiO : (G.trans (finRotate a)) i=o)
+    (hpO : (G.trans (finRotate a)) p=z) :
+    let M := balancedOwner100 a R
+    let d := fun u=>M u+M (finRotate a u)-b
+    (∀u,2≤d u) → (∀u,d u<b-M ((G.trans (finRotate a)) u)) → d i+1≤b-M g := by
+  intro M d hD hOut
+  have dJ : d j=M j+M i-b := by change M j+M (finRotate a j)-b=_; rw [hj]
+  have dI : d i=M i+M p-b := by change M i+M (finRotate a i)-b=_; rw [hi]
+  have dP : d p=M p+M g-b := by change M p+M (finRotate a p)-b=_; rw [hp]
+  have qJ := hOut j
+  have qI := hOut i
+  have qP := hOut p
+  change d j < b-M ((G.trans (finRotate a)) j) at qJ
+  change d i < b-M ((G.trans (finRotate a)) i) at qI
+  change d p < b-M ((G.trans (finRotate a)) p) at qP
+  rw [hjO] at qJ
+  rw [hiO] at qI
+  rw [hpO] at qP
+  have lowJ := hD j
+  have lowI := hD i
+  have lowP := hD p
+  have B (u : Fin a) : R/a≤M u ∧ M u≤R/a+1 := balanced_owner_bounds100 ha (R:=R) u
+  have Adj (u : Fin a) : (2*R)/a≤M u+M (finRotate a u) ∧ M u+M (finRotate a u)≤(2*R)/a+1 := balanced_owner_pair_bounds100 ha (R:=R) u
+  obtain ⟨bj,bj'⟩ := B j
+  obtain ⟨bi,bi'⟩ := B i
+  obtain ⟨bp,bp'⟩ := B p
+  obtain ⟨bg,bg'⟩ := B g
+  obtain ⟨bo,bo'⟩ := B o
+  obtain ⟨bz,bz'⟩ := B z
+  have AP := (Adj p).2
+  have AJ := (Adj j).1
+  have AO := (Adj o).1
+  rw [hp] at AP
+  rw [hj] at AJ
+  rw [ho] at AO
+  omega
+#print axioms x2_cycle2_primary_receiver_room0258
+end RectangularH3.X2
+
+
+=== X2StarlessSelectedBasicFrame0258 SHA d4a88ef1d8bf3996d670319ae7f87e498fb97609fb0faeae35ce30b682c214ac ===
+import X2JointFrameAvoidance0245
+import X2ExceptionalFrame0134
+namespace RectangularH3.X2
+open LinearMap Module Submodule
+variable {k E H V : Type*} [Field k] [Infinite k]
+  [AddCommGroup E] [Module k E] [FiniteDimensional k E]
+  [AddCommGroup H] [Module k H] [FiniteDimensional k H]
+  [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+
+theorem x2_starless_selected_basic_frame0258
+    (Ui : Submodule k H) (P : H→ₗ[k] V) (W BK : Submodule k E)
+    (hP : Function.Surjective (P.comp Ui.subtype))
+    (hDim : finrank k (E ⧸ W)=finrank k (H ⧸ Ui))
+    (hK : finrank k V≤finrank k E) (hW : finrank k W≤finrank k V)
+    (hBK : finrank k BK=finrank k V) :
+    ∃ F : E→ₗ[k] H, Function.Injective F ∧ Function.Surjective (P.comp F) ∧
+      (Ui.mkQ.comp F).ker=W ∧ Disjoint (P.comp F).ker W ∧
+      Function.Surjective ((P.comp F).comp BK.subtype) := by
+  let tests (t : Bool) := if t then BK else W
+  have hTest (t : Bool) : finrank k ↥((⊥ : Submodule k E) ⊔ tests t) +
+      (finrank k E-finrank k V) ≤ finrank k E := by
+    rw [bot_sup_eq]
+    cases t
+    · change finrank k W + (finrank k E-finrank k V) ≤ _
+      omega
+    · change finrank k BK + (finrank k E-finrank k V) ≤ _
+      omega
+  obtain ⟨N,_,hN,hInf⟩ := extend_prescribed_intersections_0245
+    (⊥ : Submodule k E) tests (finrank k E-finrank k V) hTest
+  have hNW : Disjoint N W := disjoint_iff.mpr ((hInf false).trans (bot_inf_eq _))
+  have hNB : Disjoint N BK := disjoint_iff.mpr ((hInf true).trans (bot_inf_eq _))
+  have hNV : finrank k (E ⧸ N)=finrank k V := by
+    have h := N.finrank_quotient_add_finrank
+    simp only [finrank_bot,zero_add] at hN
+    omega
+  let e := LinearEquiv.ofFinrankEq (E ⧸ N) V hNV
+  let Y := e.toLinearMap.comp N.mkQ
+  have hY : Function.Surjective Y := e.surjective.comp N.mkQ_surjective
+  have hKY : Y.ker=N := by
+    ext x
+    change e (N.mkQ x)=0 ↔ x∈N
+    rw [e.map_eq_zero_iff]
+    exact Submodule.Quotient.mk_eq_zero N
+  have hYI (Z : Submodule k E) (hZ : Disjoint N Z) : Function.Injective (Y.comp Z.subtype) := by
+    apply LinearMap.ker_eq_bot.mp
+    rw [Submodule.eq_bot_iff]
+    intro x hx
+    have hxy : (x:E)∈Y.ker := hx
+    exact Subtype.ext (Submodule.disjoint_def.mp hZ _ (hKY ▸ hxy) x.2)
+  obtain ⟨l,hl⟩ := (P.comp Ui.subtype).exists_rightInverse_of_surjective
+    (LinearMap.range_eq_top.mpr hP)
+  let lift : W→ₗ[k] Ui := l.comp (Y.comp W.subtype)
+  have hLift : (P.comp Ui.subtype).comp lift=Y.comp W.subtype := by
+    ext x
+    exact LinearMap.congr_fun hl (Y (x:E))
+  obtain ⟨F,hFI,hFY,_,hFInt,_⟩ := exceptional_donor_frame_0134 Ui P Y W ⊥ lift
+    hP hLift (hYI W hNW) hDim bot_le
+  have hNext : (Ui.mkQ.comp F).ker=W := by
+    ext x
+    change (Submodule.Quotient.mk (F x) : H ⧸ Ui)=0 ↔ x∈W
+    rw [Submodule.Quotient.mk_eq_zero Ui]
+    constructor
+    · intro hx
+      have hx' : F x∈Ui⊓F.range := ⟨hx,⟨x,rfl⟩⟩
+      rw [hFInt] at hx'
+      obtain ⟨y,hy,hxy⟩ := hx'
+      exact hFI hxy ▸ hy
+    · intro hx
+      have hx' : F x∈W.map F := ⟨x,hx,rfl⟩
+      rw [← hFInt] at hx'
+      exact hx'.1
+  refine ⟨F,hFI,by rw [hFY]; exact hY,hNext,?_,?_⟩
+  · rw [hFY,hKY]; exact hNW
+  · rw [hFY]
+    apply LinearMap.range_eq_top.mp
+    apply Submodule.eq_of_le_of_finrank_le le_top
+    rw [LinearMap.finrank_range_of_inj (hYI BK hNB),finrank_top,hBK]
+#print axioms x2_starless_selected_basic_frame0258
+end RectangularH3.X2
+
+
+=== X2ActualOwnerBudget0258 SHA 8422f9638b6f5e44b0c1b4a35c431e90a86a0a6cf30591861114704c03a72ebd ===
+import X2PaperOriginalLabels2159
+namespace RectangularH3.X2
+open RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+/-- These are the original balanced owners, not separately rounded local blocks.
+The strict uniform upper bound is sufficient, not used as an equivalence. -/
+theorem x2_actual_owner_budget0258 {a b R : ℕ} (ha : 0<a)
+    (G : Equiv.Perm (Fin a)) (hD : a*(b+2)≤2*R) :
+    let M:=balancedOwner100 a R
+    let d:=fun u=>M u+M (finRotate a u)-b
+    let out:=G.trans (finRotate a)
+    (∀u,2≤d u) ∧
+    ((∀u,d u<b-M (out u)) ↔ (∀u,M u+M (finRotate a u)+M (out u)<2*b)) ∧
+    ((2*R)/a+R/a+2<2*b → (∀u,d u<b-M (out u))) := by
+  intro M d out
+  have hq : b+2≤(2*R)/a := (Nat.le_div_iff_mul_le ha).2 (by rwa [Nat.mul_comm])
+  have hpair (u : Fin a) : (2*R)/a≤M u+M (finRotate a u) ∧
+      M u+M (finRotate a u)≤(2*R)/a+1 :=
+    balanced_owner_pair_bounds100 ha (R:=R) u
+  have hd (u : Fin a) : 2≤d u := by
+    have hh := (hpair u).1
+    change 2≤M u+M (finRotate a u)-b
+    omega
+  refine ⟨hd,?_,?_⟩
+  · constructor <;> intro h u
+    · have h1 := h u
+      have h2 := hd u
+      change 2≤M u+M (finRotate a u)-b at h2
+      change M u+M (finRotate a u)-b < b-M (out u) at h1
+      omega
+    · have h1 := h u
+      have h2 := hd u
+      change 2≤M u+M (finRotate a u)-b at h2
+      change M u+M (finRotate a u)-b < b-M (out u)
+      omega
+  · intro h u
+    have h1 := (hpair u).2
+    have h2 := (balanced_owner_bounds100 ha (R:=R) (out u)).2
+    have h3 := hd u
+    change M (out u)≤R/a+1 at h2
+    change 2≤M u+M (finRotate a u)-b at h3
+    change M u+M (finRotate a u)-b<b-M (out u)
+    omega
+#print axioms x2_actual_owner_budget0258
+end RectangularH3.X2

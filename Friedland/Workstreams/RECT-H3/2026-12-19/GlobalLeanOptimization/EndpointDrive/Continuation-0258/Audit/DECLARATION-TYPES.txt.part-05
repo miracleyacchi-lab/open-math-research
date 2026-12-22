@@ -1,0 +1,1247 @@
+nd? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded116To118Mark6To121703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N116T6.Idx", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N116T6.qTape", "RectangularH3.BandCoordinate.Mixed1522.N116T6.target", "RectangularH3.BandCoordinate.Mixed1522.N116T6.uTape", "RectangularH3.BandCoordinate.Mixed1522.N116T6.vTape", "RectangularH3.BandCoordinate.Mixed1522.N116T6.β", "RectangularH3.BandCoordinate.Mixed1522.N116T6.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N116T6.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N116T6.quotient", "RectangularH3.BandCoordinate.Mixed1522.N116T6.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N116T6.aNat", "RectangularH3.BandCoordinate.Mixed1522.N116T6.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N116T6.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N116T6.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N116T6.aCast", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N116T6.vCast", "RectangularH3.BandCoordinate.Mixed1522.N116T6.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N116T6.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded116To118Mark6To121703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row116_marks6to12_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row116_marks6to12_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRows116To1181703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.all_rows._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.all_rows._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.liftRow", "_private.BandRows116To1181703.0.RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.sameLeft._proof_1_1", "_private.BandRows116To1181703.0.RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.sameLeftFirst._proof_1_1", "_private.BandRows116To1181703.0.RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.sameLeft", "_private.BandRows116To1181703.0.RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.Rows116v1703.liftRow
+
+
+=== FirstAxis7914P26Live0258 SHA 93d519bcae188d4b93330224f4bec410dc4d4e200f08ada3fbb87ecd8ddf7831 ===
+import FirstAxis7914P240258
+import LowerOddBoundaryCutP250225
+namespace RectangularH3.Backwards107
+
+theorem first_axis_7914_p26_live0258 :
+    Strict 7 9 14 ∧ scopeAfterLowerOddBoundary0225 7 9 14 ∧
+      Cap scopeAfterLowerOddBoundary0225 7 9 14 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_7914_p24_live0258
+  have hn : ¬evenOwnerTwoAltHit0143 7 9 14 := by
+    rintro ⟨h,m,_,_,ha,_,_,_⟩
+    omega
+  have hp25 : scopeAfterEvenOwnerTwoAlt0143 7 9 14 := ⟨hp,hc,hn⟩
+  have hc25 : Cap scopeAfterEvenOwnerTwoAlt0143 7 9 14 := fun hu hnext=>hc hu hnext.1
+  have hn26 : ¬lowerOddBoundaryHit0225 7 9 14 := by
+    rintro ⟨h,m,_,he,ha,hb,_⟩
+    have hh : h=3 := by omega
+    have hm : m=4 := by omega
+    subst h
+    subst m
+    norm_num at he
+  exact ⟨hs,⟨hp25,hc25,hn26⟩,fun hu hnext=>hc25 hu hnext.1⟩
+
+#print axioms first_axis_7914_p26_live0258
+end RectangularH3.Backwards107
+
+
+=== OuterOddT4LowAxisExact0258 SHA 47590c22ee6dd108748f8aec1b585903d13e96260a4f842373ab8dd3c826fe34 ===
+import OuterOddT4LowAxisRoster0258
+import T4EvenArithmetic0143
+
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+open scoped Nat
+
+/-- Actual raw roster on every odd maximum-rank fourth diagonal, with no
+upper bound on the first axis and no fixed OUTER width bound. -/
+theorem odd_t4_max_low_axis_roster0258 {a b c : ℕ}
+    (ha:9≤a)(hab:a≤b)(hb:2*(a*a)-a<b)
+    (hc:c=L a b+4)(hoa:a%2=1)(hob:b%2=1) :
+    Nonempty (PureNumericRoster1858 a b c (expected a b c)) := by
+  let h:=a/2
+  let m:=b/2
+  have haEq : a=OuterOddT4.A h := by dsimp [h,OuterOddT4.A];omega
+  have hbEq : b=2*m+1 := by dsimp [m];omega
+  have hcEq : c=2*m+OuterOddT4.A h+3 := by unfold L at hc;omega
+  have hh : 4≤h := by dsimp [h];omega
+  have hs : 2*(a*a)=8*(h*h)+6*h+1+a := by rw [haEq];unfold OuterOddT4.A;ring
+  have hh2 : 4*h≤h*h := Nat.mul_le_mul_right h hh
+  have hm : 14*h+12≤m := by omega
+  have hc0 : c=a+b+2 := by unfold L at hc;omega
+  have hr := (early_four_exact0143 (by omega : 4≤a) hab).mpr (by rw [if_neg (by omega)];exact hb)
+  rw [←hc0] at hr
+  have hr' : expected a b c=OuterOddT4.A h*m+3*h+2 := by
+    rw [hr]
+    rw [show a*(2*b+4)+3=1+(OuterOddT4.A h*m+3*h+2)*4 by
+      rw [haEq,hbEq]
+      unfold OuterOddT4.A
+      ring, Nat.add_mul_div_right _ _ (by decide:0<4)]
+    omega
+  rw [hr',haEq,hbEq,hcEq]
+  exact OuterOddT4.outer_odd_t4_low_axis_roster0258 hh hm
+
+theorem grid_odd_t4_max_low_axis0258 {a b c : ℕ}
+    (ha:9≤a)(hab:a≤b)(hb:2*(a*a)-a<b)
+    (hc:c=L a b+4)(hoa:a%2=1)(hob:b%2=1) :
+    GridSpan a b c (expected a b c) :=
+  grid_of_pure_numeric_roster1858 (odd_t4_max_low_axis_roster0258 ha hab hb hc hoa hob).some
+
+#print axioms odd_t4_max_low_axis_roster0258
+#print axioms grid_odd_t4_max_low_axis0258
+end RectangularH3.Backwards107
+
+
+=== P26LowerClampOnlyFive0258 SHA 9e1d7395e9febed520119201f4f14869a3fb3318668c4f6d486ea9a00a5f2fbd ===
+import SmallDeficitLowerClamp0258
+import SmallDeficitFiveWindow0258
+import SmallDeficitFirstFour0258
+import P26RankTopCutList0258
+
+namespace RectangularH3.Backwards107
+
+/-- The possible lower-clamped rank tops on the exact P26 small-deficit
+    leaf have only first axis 5. This is not a finiteness assertion in b. -/
+theorem p26_top_lower_clamped_only_five0258 {a b c : Nat} (hs : Strict a b c)
+    (hSmall : deficit a b c≤3*b)
+    (htop : c=smallRankHigh0225 a b (expected a b c))
+    (hLo : smallRankLow0225 a b (expected a b c)=b+1)
+    (hp : scopeAfterLowerOddBoundary0225 a b c) : a=5 := by
+  have ha := hs.first
+  have hf := small_deficit_lower_clamped_first_axes0258 hs hSmall hLo
+  by_contra! hn
+  have h4 : a=4 := by omega
+  subst a
+  have hR := strict_rank_range0143 hs
+  have hnHit := (p26_rank_top_scope_exact0258 hs hR.1 hR.2 rfl htop).mp
+    ⟨hp,rank_top_cap_any0225 hs hR.1 hR.2 rfl htop _⟩
+  have hmem : allPencilSpareHit0243 ∈ p26OrderedHits0258 := by
+    unfold p26OrderedHits0258
+    repeat first | exact List.mem_cons_self | apply List.mem_cons_of_mem
+  exact hnHit _ hmem (small_deficit_four_lower_spare_hit0258 hs hLo)
+
+theorem p26_top_lower_clamped_actual_family0258 {a b c : Nat} (hs : Strict a b c)
+    (hSmall : deficit a b c≤3*b)
+    (htop : c=smallRankHigh0225 a b (expected a b c))
+    (hLo : smallRankLow0225 a b (expected a b c)=b+1)
+    (hp : scopeAfterLowerOddBoundary0225 a b c) : a=5 ∧ 10≤b ∧ c=b+1 := by
+  have ha := p26_top_lower_clamped_only_five0258 hs hSmall htop hLo hp
+  subst a
+  have hc := five_lower_clamp_singleton0258 hs hLo
+  refine ⟨rfl,?_,hc⟩
+  rw [hc] at hs htop hp
+  have hR := strict_rank_range0143 hs
+  have hn := (p26_rank_top_scope_exact0258 hs hR.1 hR.2 rfl htop).mp
+    ⟨hp,rank_top_cap_any0225 hs hR.1 hR.2 rfl htop _⟩
+  have hA : firstAxis556Hit2113 ∈ p26OrderedHits0258 := by
+    unfold p26OrderedHits0258
+    repeat first | exact List.mem_cons_self | apply List.mem_cons_of_mem
+  have hM : allBoundaryMatchingHit0702 ∈ p26OrderedHits0258 := by
+    unfold p26OrderedHits0258
+    repeat first | exact List.mem_cons_self | apply List.mem_cons_of_mem
+  by_contra! h
+  have hb := hs.ordered₁
+  have hB : b=5 ∨ b=6 ∨ b=7 ∨ b=8 ∨ b=9 := by omega
+  rcases hB with rfl|rfl|rfl|rfl|rfl
+  · exact hn _ hA rfl
+  all_goals
+    apply hn _ hM
+    left
+    unfold Boundary.Matching.Gate Boundary.Matching.maxOwners L
+    decide +kernel
+
+#print axioms p26_top_lower_clamped_only_five0258
+#print axioms p26_top_lower_clamped_actual_family0258
+end RectangularH3.Backwards107
+
+
+=== Band95CompactE0258G03Part01Split00 SHA b0a41a875ee4773fcd44e9b048beeaa806993ead7dd069dfe2e054322faa63b8 ===
+import Band95CompactE0258G03Part00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded118To120Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N118T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N118T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N118T0.target", "RectangularH3.BandCoordinate.Mixed1522.N118T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N118T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N118T0.β", "RectangularH3.BandCoordinate.Mixed1522.N118T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N118T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N118T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N118T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N118T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N118T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N118T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N118T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N118T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N118T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N118T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N118T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded118To120Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row118_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row118_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded118To120Mark6To121703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N118T6.Idx", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N118T6.qTape", "RectangularH3.BandCoordinate.Mixed1522.N118T6.target", "RectangularH3.BandCoordinate.Mixed1522.N118T6.uTape", "RectangularH3.BandCoordinate.Mixed1522.N118T6.vTape", "RectangularH3.BandCoordinate.Mixed1522.N118T6.β", "RectangularH3.BandCoordinate.Mixed1522.N118T6.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N118T6.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N118T6.quotient", "RectangularH3.BandCoordinate.Mixed1522.N118T6.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N118T6.aNat", "RectangularH3.BandCoordinate.Mixed1522.N118T6.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N118T6.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N118T6.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N118T6.aCast", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N118T6.vCast", "RectangularH3.BandCoordinate.Mixed1522.N118T6.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N118T6.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded118To120Mark6To121703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row118_marks6to12_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row118_marks6to12_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.band_inverse_row118_marks6to12_1703
+
+
+=== P26SmallDeficitPhysicalInputs0258 SHA 1b1505693e93569bc81db04166c5a2f50406e1cbda9c08721c6a77aba183c897 ===
+import P26RankTopCutList0258
+import SmallDeficitSaturation0258
+import SmallDeficitP26Top0225
+
+namespace RectangularH3.Backwards107
+
+/-- Actual outstanding geometry on the P26 small-deficit leaf. The two
+    width parameters remain unbounded. Only the real arithmetic top and
+    the 89 definitionally original Hit predicates are used. -/
+def P26SmallDeficitPhysicalInputs0258 : Prop :=
+  ∀ a b e : Nat, 4≤a → a≤b → L a b≤e → e<a*b → e≤3*b →
+    e≤a*b*L a b/(L a b+(b+1)) →
+    let r := a*b-e
+    let c := smallRankHigh0225 a b r
+    smallRankLow0225 a b r≤c →
+    (∀ hit ∈ p26OrderedHits0258, ¬hit a b c) →
+    GridSpan a b c r
+
+theorem p26_small_deficit_field_iff_physical_inputs0258 :
+    (∀ {a b c : Nat}, Strict a b c → p26Guard0225 a b c →
+      deficit a b c≤3*b → Goal a b c) ↔ P26SmallDeficitPhysicalInputs0258 := by
+  rw [small_deficit_p26_iff_rank_top0225]
+  constructor
+  · intro h a b e ha hb hLe hE hSmall _hMax
+    let r := a*b-e
+    let c := smallRankHigh0225 a b r
+    have hEpos : 0<e := by unfold L at hLe; omega
+    have hRp : 0<r := by dsimp [r]; omega
+    have hRt : r<a*b := by dsimp [r]; omega
+    have hab : a*b=(a-3)*b+3*b := by rw [←Nat.add_mul]; congr 1; omega
+    have hBudget : (a-3)*b≤r := by dsimp [r]; omega
+    change smallRankLow0225 a b r≤c →
+      (∀ hit ∈ p26OrderedHits0258, ¬hit a b c) → GridSpan a b c r
+    intro hNonempty hNoHits
+    have ⟨hs,hr,_,_⟩ := (small_deficit_rank_window0225 (Q:=full) ha hb hRp hRt).mpr
+      ⟨hBudget,hNonempty,le_rfl,trivial⟩
+    have ⟨hp,hCap⟩ := (p26_rank_top_scope_exact0258 hs hRp hRt hr rfl).mpr hNoHits
+    exact h a b r ha hb hRp hRt hBudget hNonempty hp hCap
+  · intro h a b r ha hb hRp hRt hBudget hNonempty hp hCap
+    let c := smallRankHigh0225 a b r
+    obtain ⟨hs,hr,hSmall,_⟩ := (small_deficit_rank_window0225 (Q:=full) ha hb hRp hRt).mpr
+      ⟨hBudget,hNonempty,le_rfl,trivial⟩
+    let e := a*b-r
+    have he : deficit a b c=e := by unfold deficit; exact congrArg (a*b-·) hr
+    have hBound := deficit_strict_range0258 hs
+    rw [he] at hBound hSmall
+    have hEq : a*b-e=r := by dsimp [e]; omega
+    have hNoHits := (p26_rank_top_scope_exact0258 hs hRp hRt hr rfl).mp ⟨hp,hCap⟩
+    have hg := h a b e ha hb hBound.1 (by dsimp [e]; omega) hSmall hBound.2
+    dsimp only at hg
+    rw [hEq] at hg
+    exact hg hNonempty hNoHits
+
+#print axioms p26_small_deficit_field_iff_physical_inputs0258
+end RectangularH3.Backwards107
+
+
+=== Band95CompactE0258G03Part01 SHA ff93901db6d036c4be02557cc64067d013ac0dbfb587a9793bffb3c9bae2f5b0 ===
+import Band95CompactE0258G03Part01Split00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandRows118To1201703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.all_rows._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.all_rows._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.liftRow", "_private.BandRows118To1201703.0.RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.sameLeft._proof_1_1", "_private.BandRows118To1201703.0.RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.sameLeftFirst._proof_1_1", "_private.BandRows118To1201703.0.RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.sameLeft", "_private.BandRows118To1201703.0.RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.Rows118v1703.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandGroupLower104To1201828.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_13", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_14", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_15", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_16", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.rowsLower104to120_1828"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded42To44Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N42T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N42T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N42T0.target", "RectangularH3.BandCoordinate.Mixed1522.N42T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N42T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N42T0.β", "RectangularH3.BandCoordinate.Mixed1522.N42T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N42T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N42T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N42T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N42T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N42T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N42T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N42T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N42T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N42T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N42T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N42T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded42To44Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row42_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row42_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandLowerRows42To441828.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.LowerRows42v1828.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows42v1828.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows42v1828.liftRow", "RectangularH3.BandCoordinate.Mixed1522.LowerRows42v1828.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows42v1828.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows42v1828.all_rows._proof_1_3", "_private.BandLowerRows42To441828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows42v1828.sameLeftFirst._proof_1_1", "_private.BandLowerRows42To441828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows42v1828.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.LowerRows42v1828.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.LowerRows42v1828.liftRow
+
+
+=== OuterOddT4LowAxisP26Scope0258 SHA 66023b9c91f0c331995b5449c670c0f362d9fb981d913c738313650e8944cc3e ===
+import LowerOddBoundaryCutP250225
+import OuterOddT4LowAxisExact0258
+
+namespace RectangularH3.Backwards107
+
+theorem early_four_p26_odd_low_bound0258 {a b c : ℕ}
+    (hs : Strict a b c) (ha : 9≤a) (hc : c=L a b+4)
+    (hoa : a%2=1) (hob : b%2=1) (hp : scopeAfterLowerOddBoundary0225 a b c) :
+    b≤2*(a*a)-a := by
+  by_contra! hb
+  have hP3 : scopeAfterPureNumericRoster1858 a b c :=
+    hp.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1
+  exact hP3.2.2 (odd_t4_max_low_axis_roster0258 ha hs.ordered₁ hb hc hoa hob)
+
+#print axioms early_four_p26_odd_low_bound0258
+end RectangularH3.Backwards107
+
+
+=== Band95CompactE0258G03 SHA 91af1cc8d1c273732a9d0eb811420952f52192672eed4fac97ea9e0770ed5f90 ===
+import Band95CompactE0258G03Part01
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded44To46Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N44T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N44T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N44T0.target", "RectangularH3.BandCoordinate.Mixed1522.N44T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N44T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N44T0.β", "RectangularH3.BandCoordinate.Mixed1522.N44T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N44T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N44T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N44T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N44T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N44T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N44T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N44T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N44T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N44T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N44T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N44T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded44To46Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row44_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row44_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.band_inverse_row44_marks0to6_1703
+
+
+=== Band95CompactE0258G04Part00 SHA da1d9a19ed5407c6c8ae800c7d527e6c7b3e773d0dcbe0af716b9e3bd0cafe24 ===
+import Band95CompactE0258G03
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandLowerRows44To461828.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.LowerRows44v1828.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows44v1828.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows44v1828.liftRow", "RectangularH3.BandCoordinate.Mixed1522.LowerRows44v1828.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows44v1828.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows44v1828.all_rows._proof_1_3", "_private.BandLowerRows44To461828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows44v1828.sameLeftFirst._proof_1_1", "_private.BandLowerRows44To461828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows44v1828.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.LowerRows44v1828.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded46To48Mark0To31854.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N46T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N46T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N46T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N46T0.target", "RectangularH3.BandCoordinate.Mixed1522.N46T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N46T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N46T0.β", "RectangularH3.BandCoordinate.Mixed1522.N46T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N46T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N46T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N46T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N46T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N46T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N46T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N46T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N46T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N46T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N46T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N46T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N46T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N46T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N46T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N46T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N46T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N46T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded46To48Mark0To31854Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row46_marks0to3_1854._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row46_marks0to3_1854"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded46To48Mark3To61854.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N46T3.Idx", "RectangularH3.BandCoordinate.Mixed1522.N46T3.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N46T3.qTape", "RectangularH3.BandCoordinate.Mixed1522.N46T3.target", "RectangularH3.BandCoordinate.Mixed1522.N46T3.uTape", "RectangularH3.BandCoordinate.Mixed1522.N46T3.vTape", "RectangularH3.BandCoordinate.Mixed1522.N46T3.β", "RectangularH3.BandCoordinate.Mixed1522.N46T3.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N46T3.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N46T3.quotient", "RectangularH3.BandCoordinate.Mixed1522.N46T3.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N46T3.aNat", "RectangularH3.BandCoordinate.Mixed1522.N46T3.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N46T3.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N46T3.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N46T3.aCast", "RectangularH3.BandCoordinate.Mixed1522.N46T3.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N46T3.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N46T3.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N46T3.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N46T3.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N46T3.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N46T3.vCast", "RectangularH3.BandCoordinate.Mixed1522.N46T3.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N46T3.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded46To48Mark3To61854Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row46_marks3to6_1854._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row46_marks3to6_1854"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandLowerRows46To481854.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.liftRow", "RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.all_rows._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.all_rows._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.all_rows._proof_1_6", "_private.BandLowerRows46To481854.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.sameLeftFirst._proof_1_1", "_private.BandLowerRows46To481854.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.sameLeftSecond._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.all_rows._proof_1_5", "_private.BandLowerRows46To481854.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.sameLeftFirst", "_private.BandLowerRows46To481854.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.sameLeftSecond", "RectangularH3.BandCoordinate.Mixed1522.LowerRows46v1854.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded48To50Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N48T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N48T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N48T0.target", "RectangularH3.BandCoordinate.Mixed1522.N48T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N48T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N48T0.β", "RectangularH3.BandCoordinate.Mixed1522.N48T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N48T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N48T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N48T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N48T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N48T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N48T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N48T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N48T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N48T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N48T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N48T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded48To50Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row48_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row48_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandLowerRows48To501828.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.LowerRows48v1828.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows48v1828.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows48v1828.liftRow", "RectangularH3.BandCoordinate.Mixed1522.LowerRows48v1828.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows48v1828.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows48v1828.all_rows._proof_1_3", "_private.BandLowerRows48To501828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows48v1828.sameLeftFirst._proof_1_1", "_private.BandLowerRows48To501828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows48v1828.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.LowerRows48v1828.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.LowerRows48v1828.liftRow
+
+
+=== P26MatchingBudgetExcluded0258 SHA 5a93ed0fbe6e953cbbaf46544b0480b5d33c0024c9744c1e5091888ee6632c00 ===
+import P26NoDivisibleDeficit0258
+import MatchingMinimalOwner0258
+namespace RectangularH3.Backwards107
+open scoped Nat
+theorem p26_matching_owner_budget_excluded0258 {a b c : ℕ}
+    (hs : Strict a b c) (hp : scopeAfterLowerOddBoundary0225 a b c) :
+    expected a b c < c*(deficit a b c ⌈/⌉ L a b) := by
+  by_contra! h
+  exact p26_no_matching_hit0258 hp (matching_hit_minimal_owners0258 hs h)
+#print axioms p26_matching_owner_budget_excluded0258
+end RectangularH3.Backwards107
+
+
+=== Band95CompactE0258G04Part01Split00 SHA fa518e0e6bd0428af50177e497c6af2e8bccd81ac31003b707414c32eda1c70d ===
+import Band95CompactE0258G04Part00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded50To52Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N50T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N50T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N50T0.target", "RectangularH3.BandCoordinate.Mixed1522.N50T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N50T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N50T0.β", "RectangularH3.BandCoordinate.Mixed1522.N50T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N50T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N50T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N50T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N50T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N50T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N50T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N50T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N50T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N50T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N50T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N50T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded50To52Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row50_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row50_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandLowerRows50To521828.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.LowerRows50v1828.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows50v1828.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows50v1828.liftRow", "RectangularH3.BandCoordinate.Mixed1522.LowerRows50v1828.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows50v1828.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows50v1828.all_rows._proof_1_3", "_private.BandLowerRows50To521828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows50v1828.sameLeftFirst._proof_1_1", "_private.BandLowerRows50To521828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows50v1828.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.LowerRows50v1828.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded52To54Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N52T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N52T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N52T0.target", "RectangularH3.BandCoordinate.Mixed1522.N52T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N52T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N52T0.β", "RectangularH3.BandCoordinate.Mixed1522.N52T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N52T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N52T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N52T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N52T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N52T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N52T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N52T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N52T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N52T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N52T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N52T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.N52T0.β
+
+
+=== Noncyclic7914CutP260258 SHA f42411ece473fd6617f51215bf745a627e3fc2daa8d3ce2463bed3f6fc7a2f1a ===
+import LowerOddBoundaryCutP250225
+import FirstAxis7914XorValid0258
+namespace RectangularH3.Backwards107
+def scopeAfterNoncyclic79140258 : Scope :=
+  afterHit scopeAfterLowerOddBoundary0225 noncyclic7914Hit0258
+
+theorem official_after_noncyclic7914_0258 :
+    H3Exact ↔ Ends scopeAfterNoncyclic79140258 :=
+  official_after_lower_odd_boundary0225.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_noncyclic7914_0258)).trans all_iff_ends)
+#print axioms official_after_noncyclic7914_0258
+end RectangularH3.Backwards107
+
+
+=== Band95CompactE0258G04Part01 SHA 310c443a0a021599f4692b0ead08ca0ef414820d654d33c15e0e86d9b63ba02c ===
+import Band95CompactE0258G04Part01Split00
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded52To54Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row52_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row52_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandLowerRows52To541828.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.LowerRows52v1828.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows52v1828.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows52v1828.liftRow", "RectangularH3.BandCoordinate.Mixed1522.LowerRows52v1828.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows52v1828.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows52v1828.all_rows._proof_1_3", "_private.BandLowerRows52To541828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows52v1828.sameLeftFirst._proof_1_1", "_private.BandLowerRows52To541828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows52v1828.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.LowerRows52v1828.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded54To56Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N54T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N54T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N54T0.target", "RectangularH3.BandCoordinate.Mixed1522.N54T0.uTape", "RectangularH3.BandCoordinate.Mixed1522.N54T0.vTape", "RectangularH3.BandCoordinate.Mixed1522.N54T0.β", "RectangularH3.BandCoordinate.Mixed1522.N54T0.coordinate", "RectangularH3.BandCoordinate.Mixed1522.N54T0.leftRow", "RectangularH3.BandCoordinate.Mixed1522.N54T0.quotient", "RectangularH3.BandCoordinate.Mixed1522.N54T0.vWeight", "RectangularH3.BandCoordinate.Mixed1522.N54T0.aNat", "RectangularH3.BandCoordinate.Mixed1522.N54T0.folded_matches_target1522._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N54T0.folded_matches_target1522._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N54T0.vCast._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N54T0.aCast", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_10", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_11", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_12", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_3", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_4", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_5", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_6", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_7", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_8", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0._proof_1_9", "RectangularH3.BandCoordinate.Mixed1522.N54T0.vCast", "RectangularH3.BandCoordinate.Mixed1522.N54T0.packedD0", "RectangularH3.BandCoordinate.Mixed1522.N54T0.folded_matches_target1522"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded54To56Mark0To61703Entry.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.band_inverse_row54_marks0to6_1703._proof_1", "RectangularH3.BandCoordinate.Mixed1522.band_inverse_row54_marks0to6_1703"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandLowerRows54To561828.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.LowerRows54v1828.liftRow._proof_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows54v1828.liftRow._proof_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows54v1828.liftRow", "RectangularH3.BandCoordinate.Mixed1522.LowerRows54v1828.all_rows._proof_1_1", "RectangularH3.BandCoordinate.Mixed1522.LowerRows54v1828.all_rows._proof_1_2", "RectangularH3.BandCoordinate.Mixed1522.LowerRows54v1828.all_rows._proof_1_3", "_private.BandLowerRows54To561828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows54v1828.sameLeftFirst._proof_1_1", "_private.BandLowerRows54To561828.0.RectangularH3.BandCoordinate.Mixed1522.LowerRows54v1828.sameLeftFirst", "RectangularH3.BandCoordinate.Mixed1522.LowerRows54v1828.all_rows"]
+  for name in selected do
+    let some c := d.constants.find? (fun x => x.name.toString == name)
+      | throwError "required constant {name} absent"
+    let env ← getEnv
+    if env.contains c.name then
+      throwError "unexpected already imported declaration {c.name}"
+    let dec : Declaration ← match c with
+      | .thmInfo info => pure (.thmDecl info)
+      | .defnInfo info =>
+        if info.safety == .safe then pure (.defnDecl info)
+        else throwError "non-safe definition {c.name}"
+      | .opaqueInfo info =>
+        if !info.isUnsafe then pure (.opaqueDecl info)
+        else throwError "non-safe opaque {c.name}"
+      | _ => throwError "unsupported declaration {c.name}; no axioms"
+    liftCoreM <| Lean.addDecl dec
+    let some checked := (← getEnv).find? c.name
+      | throwError "kernel did not register {c.name}"
+    unless checked.type == c.type && checked.levelParams == c.levelParams &&
+        checked.value? (allowOpaque := true) == c.value? (allowOpaque := true) do
+      throwError "kernel declaration differs {c.name}"
+    match c, checked with
+    | .thmInfo _, .thmInfo _ | .defnInfo _, .defnInfo _ | .opaqueInfo _, .opaqueInfo _ => pure ()
+    | _, _ => throwError "kernel kind differs {c.name}"
+  let _ := reg
+
+
+#print axioms RectangularH3.BandCoordinate.Mixed1522.LowerRows54v1828.liftRow
+
+
+=== Band95CompactE0258G04 SHA 6f55f183efdcfe0c51a86c4cde83e2b803a7cdf46c3cf660027ba579ebf2ef0b ===
+import Band95CompactE0258G04Part01
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd do
+  let (d, reg) ← liftIO <| Lean.readModuleData ⟨"/workspace/scratch/2ad3bf610b58/h3-g9-0058/FreshClosureEvenSmallP23/FreshFinal/objects/BandFolded56To58Mark0To61703.olean"⟩
+  let selected : List String := ["RectangularH3.BandCoordinate.Mixed1522.N56T0.Idx", "RectangularH3.BandCoordinate.Mixed1522.N56T0.packedD0._proof_1", "RectangularH3.BandCoordinate.Mixed1522.N56T0.qTape", "RectangularH3.BandCoordinate.Mixed1522.N56T0.target", "RectangularH3.BandCoordinate.Mixed1522.N56T0.uTape", "Re
