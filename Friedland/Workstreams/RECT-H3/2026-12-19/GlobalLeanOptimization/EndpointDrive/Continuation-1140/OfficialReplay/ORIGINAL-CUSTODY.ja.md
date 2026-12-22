@@ -1,0 +1,11 @@
+# 原オブジェクトの回収状況
+回収対象は既受理原本と同じもの。型が似た別証明や診断用ラッパーを元の名前に置き換えない。
+初期21入口の旧SHAは FRONTIER-21.tsv。Early側の共通前提は EARLY-CROSS-LANE-GATES.tsv および Recovery/Early の経路表。
+旧P37/P38と旧入力マニフェストの名前・ハッシュを一覧化した。
+
+未回収の4原本（MISSING-ORIGINAL-PINS.tsv）の調査範囲：
+ローカル展開済みファイル、既取得Gitツリー3件、ローカルアーカイブ642件のメンバー名照合。該当の原Leanソースまたはオブジェクトは見つからなかった。原証明が数学的に存在しないという結論ではない。SharedSpineActualPairDimension の照合先は Continuation-0808 の SharedSpineCase3aSchubertAtLiteralSupport/receipt.json の入力マニフェスト（保存Gitツリーには中身がない）または旧実行環境の SharedSpine オブジェクト群。FiveCore 3原本は Continuation-1920 の Endpoints/ResidualScope のKERNEL-SELECTED-OBJECTSの入力出所（旧FiveCore/POLESのオブジェクト群）。元の環境または元の完全なアーカイブから先にバイトで回収する。この4件はP38直接未復元数とは別の推移上の入口であり、数を足さない。
+
+旧 Early/CENTERED 系では、別レーンで634候補アーカイブをインデックス化し、201はSHA同一の重複、433内容を読んだ。32個の原橋・前提とCacheAuditの対象原オブジェクトを発見できなかったため、固定Git blobと一致する元ソースだけで順序付き復元。調査集合が重なるので別計数同士の和は取らない。
+
+既存1,573研究オブジェクト（567,939,704バイト）を空ディレクトリへ、すべてのSHAを読み直して再配置。4.073秒 wall、検査込み。標準境界100、直接未復元21の旧チェックポイントでの部分復元試験。新規マシンへのダウンロード・標準Mathlib全再インストールを含まない。通常モードが未完閉包を拒否しディレクトリを作らないことも検証。未完閉包でP38を走らせない。

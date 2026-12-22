@@ -1,0 +1,2432 @@
+[
+  {
+    "ticket": "alloc-ThirdG9NativeSpecialHeadTag1057",
+    "lane": "alloc",
+    "module": "ThirdG9NativeSpecialHeadTag1057",
+    "candidate_source_sha256": "f78c32573c325b7304c4e93d0d9380100b2a643dbc9369191cb25c4d60082f87",
+    "ticket_source_sha256": "f78c32573c325b7304c4e93d0d9380100b2a643dbc9369191cb25c4d60082f87",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -17,
+    "attempt_s": 14.48,
+    "external_wait_s": 0.006,
+    "hold_s": 14.422,
+    "id": "alloc-ThirdG9NativeSpecialHeadTag1057",
+    "object_sha256": "8dd9061db7dce75f5ea675ff0910eeb5570ab4164afab5244d4235944d662668",
+    "queue_s": 136.15,
+    "returncode": 0,
+    "source_sha256": "f78c32573c325b7304c4e93d0d9380100b2a643dbc9369191cb25c4d60082f87",
+    "t": 1797907770.4809904
+  },
+  {
+    "ticket": "alloc-ThirdG9NativeSpecialPhysicalLocal1057-r2",
+    "lane": "alloc",
+    "module": "ThirdG9NativeSpecialPhysicalLocal1057",
+    "candidate_source_sha256": "86867c61289173e30a16a4bd93d2f811f9af75d7e2ad3914584ae45c7435ede2",
+    "ticket_source_sha256": "86867c61289173e30a16a4bd93d2f811f9af75d7e2ad3914584ae45c7435ede2",
+    "declared_deps": [
+      "ThirdG9PureSingletonTail1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -39,
+    "resume": "blocked",
+    "gated_by": [
+      "ThirdG9PureSingletonTail1057"
+    ]
+  },
+  {
+    "ticket": "alloc-ThirdG9NativeSpecialPhysicalLocal1057-r3",
+    "lane": "alloc",
+    "module": "ThirdG9NativeSpecialPhysicalLocal1057",
+    "candidate_source_sha256": "86867c61289173e30a16a4bd93d2f811f9af75d7e2ad3914584ae45c7435ede2",
+    "ticket_source_sha256": "86867c61289173e30a16a4bd93d2f811f9af75d7e2ad3914584ae45c7435ede2",
+    "declared_deps": [
+      "ThirdG9PureSingletonTail1057"
+    ],
+    "status": "not-accepted",
+    "priority": -59,
+    "attempt_s": 4.113,
+    "external_wait_s": 0.004,
+    "hold_s": 4.058,
+    "id": "alloc-ThirdG9NativeSpecialPhysicalLocal1057-r3",
+    "queue_s": 17.217,
+    "returncode": 1,
+    "source_sha256": "86867c61289173e30a16a4bd93d2f811f9af75d7e2ad3914584ae45c7435ede2",
+    "t": 1797908017.370711
+  },
+  {
+    "ticket": "alloc-ThirdG9NativeSpecialPhysicalLocal1057",
+    "lane": "alloc",
+    "module": "ThirdG9NativeSpecialPhysicalLocal1057",
+    "candidate_source_sha256": "86867c61289173e30a16a4bd93d2f811f9af75d7e2ad3914584ae45c7435ede2",
+    "ticket_source_sha256": "86867c61289173e30a16a4bd93d2f811f9af75d7e2ad3914584ae45c7435ede2",
+    "declared_deps": [
+      "ThirdG9PureSingletonTail1057",
+      "ThirdG9NativeSpecialHeadTag1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -36,
+    "resume": "blocked",
+    "gated_by": [
+      "ThirdG9PureSingletonTail1057"
+    ]
+  },
+  {
+    "ticket": "alloc-ThirdG9PureSingletonConormal1057",
+    "lane": "alloc",
+    "module": "ThirdG9PureSingletonConormal1057",
+    "candidate_source_sha256": "0dac2f8fd6c2217a6fc0310aa5426ad3d3fa2f9984cf4133ff334eff08eca050",
+    "ticket_source_sha256": "0dac2f8fd6c2217a6fc0310aa5426ad3d3fa2f9984cf4133ff334eff08eca050",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -17,
+    "attempt_s": 15.055,
+    "external_wait_s": 0.006,
+    "hold_s": 14.981,
+    "id": "alloc-ThirdG9PureSingletonConormal1057",
+    "object_sha256": "6bd4513043cfa769a0496427f29a99b1c8936452f0173ddc55ef017fd681a30c",
+    "queue_s": 77.144,
+    "returncode": 0,
+    "source_sha256": "0dac2f8fd6c2217a6fc0310aa5426ad3d3fa2f9984cf4133ff334eff08eca050",
+    "t": 1797907712.0438657
+  },
+  {
+    "ticket": "alloc-ThirdG9PureSingletonTail1057-r1",
+    "lane": "alloc",
+    "module": "ThirdG9PureSingletonTail1057",
+    "candidate_source_sha256": "44a685b4186df3b515b2a3a3921af9ddb8f224e1c6744afb93f423fc7d74ff92",
+    "ticket_source_sha256": "44a685b4186df3b515b2a3a3921af9ddb8f224e1c6744afb93f423fc7d74ff92",
+    "declared_deps": [
+      "ThirdG9PureSingletonConormal1057"
+    ],
+    "status": "not-accepted",
+    "priority": -37,
+    "attempt_s": 5.046,
+    "external_wait_s": 0.005,
+    "hold_s": 4.989,
+    "id": "alloc-ThirdG9PureSingletonTail1057-r1",
+    "queue_s": 2.549,
+    "returncode": 1,
+    "source_sha256": "44a685b4186df3b515b2a3a3921af9ddb8f224e1c6744afb93f423fc7d74ff92",
+    "t": 1797907942.8605514
+  },
+  {
+    "ticket": "alloc-ThirdG9PureSingletonTail1057-r2",
+    "lane": "alloc",
+    "module": "ThirdG9PureSingletonTail1057",
+    "candidate_source_sha256": "ae982f5a433f15697b22a6bb1452623f98ff7f739dedd1829551ac33f1789f35",
+    "ticket_source_sha256": "ae982f5a433f15697b22a6bb1452623f98ff7f739dedd1829551ac33f1789f35",
+    "declared_deps": [],
+    "status": "not-accepted",
+    "priority": -40,
+    "attempt_s": 4.798,
+    "external_wait_s": 0.004,
+    "hold_s": 4.745,
+    "id": "alloc-ThirdG9PureSingletonTail1057-r2",
+    "queue_s": 9.611,
+    "returncode": 1,
+    "source_sha256": "ae982f5a433f15697b22a6bb1452623f98ff7f739dedd1829551ac33f1789f35",
+    "t": 1797907986.1024332
+  },
+  {
+    "ticket": "alloc-ThirdG9PureSingletonTail1057-r3",
+    "lane": "alloc",
+    "module": "ThirdG9PureSingletonTail1057",
+    "candidate_source_sha256": "512df70034ba99c4c84065de8d616f46fa9a78c569f1f2f8979ca82b2c262ed3",
+    "ticket_source_sha256": "512df70034ba99c4c84065de8d616f46fa9a78c569f1f2f8979ca82b2c262ed3",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -60,
+    "attempt_s": 15.328,
+    "external_wait_s": 0.005,
+    "hold_s": 15.265,
+    "id": "alloc-ThirdG9PureSingletonTail1057-r3",
+    "object_sha256": "3c13911808da742f0f65b77edb33d3025a733346a9f1c94b8334fce5a0373049",
+    "queue_s": 1.727,
+    "returncode": 0,
+    "source_sha256": "512df70034ba99c4c84065de8d616f46fa9a78c569f1f2f8979ca82b2c262ed3",
+    "t": 1797908013.0956085
+  },
+  {
+    "ticket": "alloc-ThirdG9PureSingletonTail1057",
+    "lane": "alloc",
+    "module": "ThirdG9PureSingletonTail1057",
+    "candidate_source_sha256": "44a685b4186df3b515b2a3a3921af9ddb8f224e1c6744afb93f423fc7d74ff92",
+    "ticket_source_sha256": "973676c9d2b2e1d10ecaf271400d9b5a0ec0005e42853cdac1805a9f02323444",
+    "declared_deps": [
+      "ThirdG9PureSingletonConormal1057"
+    ],
+    "status": "not-accepted",
+    "priority": -17,
+    "attempt_s": 5.561,
+    "external_wait_s": 0.005,
+    "hold_s": 5.498,
+    "id": "alloc-ThirdG9PureSingletonTail1057",
+    "queue_s": 101.136,
+    "returncode": 1,
+    "source_sha256": "973676c9d2b2e1d10ecaf271400d9b5a0ec0005e42853cdac1805a9f02323444",
+    "t": 1797907726.5445359
+  },
+  {
+    "ticket": "centered-CenteredCacheAudit",
+    "lane": "centered",
+    "module": "CenteredCacheAudit",
+    "candidate_source_sha256": "24a23eb808ee97b1ba246fd2963f00146c78f11c0278561dfecb5f419424307e",
+    "ticket_source_sha256": "24a23eb808ee97b1ba246fd2963f00146c78f11c0278561dfecb5f419424307e",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": 13,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "early-CenteredAbstractFront104",
+    "lane": "early",
+    "module": "CenteredAbstractFront104",
+    "candidate_source_sha256": "1be679677f5e8fd1b3cb68400afcabee8194ba11920ea28cc0b2a68522fbe539",
+    "ticket_source_sha256": "1be679677f5e8fd1b3cb68400afcabee8194ba11920ea28cc0b2a68522fbe539",
+    "declared_deps": [
+      "CenteredGlobalFront101"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 9.235,
+    "external_wait_s": 0.005,
+    "hold_s": 9.17,
+    "id": "early-CenteredAbstractFront104",
+    "object_sha256": "245599060d38dda977f27c7279619c593731620bb879cbc8ebf6bc2a48b61f19",
+    "queue_s": 169.705,
+    "returncode": 0,
+    "source_sha256": "1be679677f5e8fd1b3cb68400afcabee8194ba11920ea28cc0b2a68522fbe539",
+    "t": 1797907603.065823
+  },
+  {
+    "ticket": "early-CenteredAmbientGrid97",
+    "lane": "early",
+    "module": "CenteredAmbientGrid97",
+    "candidate_source_sha256": "dbe796b4349a9f4e6ad66d277b03d6d8e50717bd41a6e7aece990a3bb98d39f4",
+    "ticket_source_sha256": "dbe796b4349a9f4e6ad66d277b03d6d8e50717bd41a6e7aece990a3bb98d39f4",
+    "declared_deps": [
+      "CenteredMixed96"
+    ],
+    "status": "accepted",
+    "priority": -13,
+    "attempt_s": 8.717,
+    "external_wait_s": 0.005,
+    "hold_s": 8.656,
+    "id": "early-CenteredAmbientGrid97",
+    "object_sha256": "6f90d6afeb36b2ee4e3750a06456b15af09b672612ff625a6ebcb6a33df2b043",
+    "queue_s": 107.474,
+    "returncode": 0,
+    "source_sha256": "dbe796b4349a9f4e6ad66d277b03d6d8e50717bd41a6e7aece990a3bb98d39f4",
+    "t": 1797907540.3173852
+  },
+  {
+    "ticket": "early-CenteredBasis85",
+    "lane": "early",
+    "module": "CenteredBasis85",
+    "candidate_source_sha256": "54b5f4a6df59a0e2439fde11810d63160207d1b2fe6579dce3f2f873be5ac038",
+    "ticket_source_sha256": "54b5f4a6df59a0e2439fde11810d63160207d1b2fe6579dce3f2f873be5ac038",
+    "declared_deps": [
+      "CenteredBlockSpan84"
+    ],
+    "status": "accepted",
+    "priority": -13,
+    "attempt_s": 9.467,
+    "external_wait_s": 0.005,
+    "hold_s": 9.36,
+    "id": "early-CenteredBasis85",
+    "object_sha256": "51c45374199a10b9b0ab31daa59223623f962c19eee6f73b52a57e53d552742b",
+    "queue_s": 82.149,
+    "returncode": 0,
+    "source_sha256": "54b5f4a6df59a0e2439fde11810d63160207d1b2fe6579dce3f2f873be5ac038",
+    "t": 1797907515.7453659
+  },
+  {
+    "ticket": "early-CenteredBlockSpan84",
+    "lane": "early",
+    "module": "CenteredBlockSpan84",
+    "candidate_source_sha256": "545e8cde5ae4b60642b3d60ee43d16083f74fdab40754c87f78620e5aef884aa",
+    "ticket_source_sha256": "545e8cde5ae4b60642b3d60ee43d16083f74fdab40754c87f78620e5aef884aa",
+    "declared_deps": [
+      "CenteredBlockSupport83"
+    ],
+    "status": "accepted",
+    "priority": -13,
+    "attempt_s": 9.471,
+    "external_wait_s": 0.004,
+    "hold_s": 9.411,
+    "id": "early-CenteredBlockSpan84",
+    "object_sha256": "58ee43d15531a6b5f5de08b24d67ce0fcf2f3e606e743fb000b00b19883c5d45",
+    "queue_s": 64.125,
+    "returncode": 0,
+    "source_sha256": "545e8cde5ae4b60642b3d60ee43d16083f74fdab40754c87f78620e5aef884aa",
+    "t": 1797907497.7272642
+  },
+  {
+    "ticket": "early-CenteredBlockSupport83",
+    "lane": "early",
+    "module": "CenteredBlockSupport83",
+    "candidate_source_sha256": "98f3c9cb44f12bdd72c26dd9ffa0747cbbe607cfc4806d289d59d684485008b6",
+    "ticket_source_sha256": "98f3c9cb44f12bdd72c26dd9ffa0747cbbe607cfc4806d289d59d684485008b6",
+    "declared_deps": [
+      "CenteredPacketOutput82"
+    ],
+    "status": "accepted",
+    "priority": -13,
+    "attempt_s": 9.242,
+    "external_wait_s": 0.007,
+    "hold_s": 9.183,
+    "id": "early-CenteredBlockSupport83",
+    "object_sha256": "1f47a96080c4d5ab2dae8dd2f51425f2f3ad41f356e1b47c02b3ae0999e6f43b",
+    "queue_s": 35.533,
+    "returncode": 0,
+    "source_sha256": "98f3c9cb44f12bdd72c26dd9ffa0747cbbe607cfc4806d289d59d684485008b6",
+    "t": 1797907468.911846
+  },
+  {
+    "ticket": "early-CenteredFront100",
+    "lane": "early",
+    "module": "CenteredFront100",
+    "candidate_source_sha256": "9f9ceacfdab16bb719f9fbba4a33851d4ad43da27be61d64e36d24ffd166b42b",
+    "ticket_source_sha256": "9f9ceacfdab16bb719f9fbba4a33851d4ad43da27be61d64e36d24ffd166b42b",
+    "declared_deps": [
+      "CenteredTwoFactor99",
+      "CenteredAmbientGrid97"
+    ],
+    "status": "accepted",
+    "priority": -13,
+    "attempt_s": 9.044,
+    "external_wait_s": 0.005,
+    "hold_s": 8.946,
+    "id": "early-CenteredFront100",
+    "object_sha256": "04bf95597a8e3bf539a30c1366f82f5af2029986118b74221b2fc14dbc51e7b9",
+    "queue_s": 125.467,
+    "returncode": 0,
+    "source_sha256": "9f9ceacfdab16bb719f9fbba4a33851d4ad43da27be61d64e36d24ffd166b42b",
+    "t": 1797907558.6385205
+  },
+  {
+    "ticket": "early-CenteredGlobalFront101",
+    "lane": "early",
+    "module": "CenteredGlobalFront101",
+    "candidate_source_sha256": "28a901e5b72d20b67818d41bf9f1b7a8cea923d1faf347780b05810e30459904",
+    "ticket_source_sha256": "28a901e5b72d20b67818d41bf9f1b7a8cea923d1faf347780b05810e30459904",
+    "declared_deps": [
+      "CenteredFront100"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 10.287,
+    "external_wait_s": 0.005,
+    "hold_s": 10.231,
+    "id": "early-CenteredGlobalFront101",
+    "object_sha256": "20803390f601a73cfb7424d907b9c3791adb291ff59d1863155e23d9e11fb9c4",
+    "queue_s": 142.235,
+    "returncode": 0,
+    "source_sha256": "28a901e5b72d20b67818d41bf9f1b7a8cea923d1faf347780b05810e30459904",
+    "t": 1797907576.6535242
+  },
+  {
+    "ticket": "early-CenteredIncoming105",
+    "lane": "early",
+    "module": "CenteredIncoming105",
+    "candidate_source_sha256": "d8b578807a787e11883af3e0e935304ab367c1ee49ab3cb79738bfbfa6ba3090",
+    "ticket_source_sha256": "d8b578807a787e11883af3e0e935304ab367c1ee49ab3cb79738bfbfa6ba3090",
+    "declared_deps": [
+      "CenteredPlanFront103"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 10.039,
+    "external_wait_s": 0.005,
+    "hold_s": 9.977,
+    "id": "early-CenteredIncoming105",
+    "object_sha256": "8389ef91f3661e0679c8ce9a9163beac08e4bb89aeabbfaa184a98385887b465",
+    "queue_s": 254.642,
+    "returncode": 0,
+    "source_sha256": "d8b578807a787e11883af3e0e935304ab367c1ee49ab3cb79738bfbfa6ba3090",
+    "t": 1797907688.8103378
+  },
+  {
+    "ticket": "early-CenteredMixed96",
+    "lane": "early",
+    "module": "CenteredMixed96",
+    "candidate_source_sha256": "c04c78fb2a37c8a08c6711f5afd2e5d806ecf3ef38e0990e8e1e0501c8d1ca4f",
+    "ticket_source_sha256": "c04c78fb2a37c8a08c6711f5afd2e5d806ecf3ef38e0990e8e1e0501c8d1ca4f",
+    "declared_deps": [
+      "CenteredBasis85"
+    ],
+    "status": "accepted",
+    "priority": -13,
+    "attempt_s": 9.892,
+    "external_wait_s": 0.006,
+    "hold_s": 9.835,
+    "id": "early-CenteredMixed96",
+    "object_sha256": "efbcac4693b76eea2654e9101f796df691c31957b95429ebf33ab42ffc63667f",
+    "queue_s": 93.988,
+    "returncode": 0,
+    "source_sha256": "c04c78fb2a37c8a08c6711f5afd2e5d806ecf3ef38e0990e8e1e0501c8d1ca4f",
+    "t": 1797907528.0042827
+  },
+  {
+    "ticket": "early-CenteredPacketOutput82",
+    "lane": "early",
+    "module": "CenteredPacketOutput82",
+    "candidate_source_sha256": "fc722fbf20175b60136a88b79a200290f24e37b88a90a8a848c67b3072241e5b",
+    "ticket_source_sha256": "fc722fbf20175b60136a88b79a200290f24e37b88a90a8a848c67b3072241e5b",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -13,
+    "attempt_s": 8.824,
+    "external_wait_s": 0.005,
+    "hold_s": 8.765,
+    "id": "early-CenteredPacketOutput82",
+    "object_sha256": "a177ec30a2a11037ad17b97ae5e3b078868943601d0ad5cfbe92f470e94c3a71",
+    "queue_s": 18.705,
+    "returncode": 0,
+    "source_sha256": "fc722fbf20175b60136a88b79a200290f24e37b88a90a8a848c67b3072241e5b",
+    "t": 1797907451.6551332
+  },
+  {
+    "ticket": "early-CenteredPlanFront103",
+    "lane": "early",
+    "module": "CenteredPlanFront103",
+    "candidate_source_sha256": "29bdb5309c28da2eb85503af05e5009f36d47b0032be98345e35e79c6deb5998",
+    "ticket_source_sha256": "29bdb5309c28da2eb85503af05e5009f36d47b0032be98345e35e79c6deb5998",
+    "declared_deps": [
+      "CenteredGlobalFront101"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 10.232,
+    "external_wait_s": 0.005,
+    "hold_s": 10.17,
+    "id": "early-CenteredPlanFront103",
+    "object_sha256": "7c7dfec47a3d0079817d8b92514ffc8a01251236da8e40431d9d6ea89d93a549",
+    "queue_s": 184.805,
+    "returncode": 0,
+    "source_sha256": "29bdb5309c28da2eb85503af05e5009f36d47b0032be98345e35e79c6deb5998",
+    "t": 1797907619.1693316
+  },
+  {
+    "ticket": "early-CenteredPlanGrid106",
+    "lane": "early",
+    "module": "CenteredPlanGrid106",
+    "candidate_source_sha256": "6461796adb8ca6923306fe58fd1fd328fc1697f7ab54218c7a1b7e8624a9a014",
+    "ticket_source_sha256": "6461796adb8ca6923306fe58fd1fd328fc1697f7ab54218c7a1b7e8624a9a014",
+    "declared_deps": [
+      "CenteredAbstractFront104",
+      "CenteredIncoming105"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 9.395,
+    "external_wait_s": 0.005,
+    "hold_s": 9.312,
+    "id": "early-CenteredPlanGrid106",
+    "object_sha256": "c6cf9f869c0f67d85dba8df9f65a67f5c579ee8231566bf27b6421374e92d75b",
+    "queue_s": 314.927,
+    "returncode": 0,
+    "source_sha256": "6461796adb8ca6923306fe58fd1fd328fc1697f7ab54218c7a1b7e8624a9a014",
+    "t": 1797907748.4538066
+  },
+  {
+    "ticket": "early-CenteredReceiving107",
+    "lane": "early",
+    "module": "CenteredReceiving107",
+    "candidate_source_sha256": "19dc33fe1fd106dcaed88722f321ae7dd9bc4e478f9b0d14981e4c0d9bb2f12c",
+    "ticket_source_sha256": "19dc33fe1fd106dcaed88722f321ae7dd9bc4e478f9b0d14981e4c0d9bb2f12c",
+    "declared_deps": [
+      "CenteredPlanGrid106"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "early-CenteredTwoFactor99",
+    "lane": "early",
+    "module": "CenteredTwoFactor99",
+    "candidate_source_sha256": "5d6ea908c35abe8b99bd2727ef4d8743bf1066ac4661fc551ecc520b14564b8d",
+    "ticket_source_sha256": "5d6ea908c35abe8b99bd2727ef4d8743bf1066ac4661fc551ecc520b14564b8d",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -13,
+    "attempt_s": 9.082,
+    "external_wait_s": 0.005,
+    "hold_s": 9.009,
+    "id": "early-CenteredTwoFactor99",
+    "object_sha256": "120fa7ef893c2c56d68d2668723a4b7548ea29a1bdc68de2836a30d4eeda4060",
+    "queue_s": 1.328,
+    "returncode": 0,
+    "source_sha256": "5d6ea908c35abe8b99bd2727ef4d8743bf1066ac4661fc551ecc520b14564b8d",
+    "t": 1797907434.5357325
+  },
+  {
+    "ticket": "early-EarlyActualPlanLadder97",
+    "lane": "early",
+    "module": "EarlyActualPlanLadder97",
+    "candidate_source_sha256": "4ad10c1d728103b0c6bdfac10f1ee328ef4ad21584c6d8b7e8e131b0f8657209",
+    "ticket_source_sha256": "4ad10c1d728103b0c6bdfac10f1ee328ef4ad21584c6d8b7e8e131b0f8657209",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "early-EarlyCanonicalPureLadder99",
+    "lane": "early",
+    "module": "EarlyCanonicalPureLadder99",
+    "candidate_source_sha256": "b333642ee13d08f6428417b7642c0a24560865d80364c2ef53b8ba555d37cf07",
+    "ticket_source_sha256": "b333642ee13d08f6428417b7642c0a24560865d80364c2ef53b8ba555d37cf07",
+    "declared_deps": [
+      "EarlyPlanCenterPremises99",
+      "EarlyMomentPlanLadder98"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyPlanCenterPremises99",
+      "EarlyMomentPlanLadder98"
+    ]
+  },
+  {
+    "ticket": "early-EarlyCanonicalPurePhysical101",
+    "lane": "early",
+    "module": "EarlyCanonicalPurePhysical101",
+    "candidate_source_sha256": "c25427ff5264913704bd9a66246b63c067193cf7ccafa2d46bbe0fd8250db1ee",
+    "ticket_source_sha256": "c25427ff5264913704bd9a66246b63c067193cf7ccafa2d46bbe0fd8250db1ee",
+    "declared_deps": [
+      "EarlyPurePlanCompletion100",
+      "EarlyPositiveTicketOrigin99",
+      "EarlyTicketLadderOrigin100"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyPurePlanCompletion100",
+      "EarlyPositiveTicketOrigin99",
+      "EarlyTicketLadderOrigin100"
+    ]
+  },
+  {
+    "ticket": "early-EarlyCyclicHeads98",
+    "lane": "early",
+    "module": "EarlyCyclicHeads98",
+    "candidate_source_sha256": "edf03fe953061c086997d8c9bebda6f77590745f928ae4f635a3e80d26114cc7",
+    "ticket_source_sha256": "edf03fe953061c086997d8c9bebda6f77590745f928ae4f635a3e80d26114cc7",
+    "declared_deps": [
+      "EarlyFixedMomentExterior98",
+      "EarlyGenuineMixedSlots97"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyGenuineMixedSlots97"
+    ]
+  },
+  {
+    "ticket": "early-EarlyCyclicMomentChart97",
+    "lane": "early",
+    "module": "EarlyCyclicMomentChart97",
+    "candidate_source_sha256": "9ecc975a87a72cb624553e8782a9a0b5c9f5bb0e1488a93cbf15502f08fab56f",
+    "ticket_source_sha256": "9ecc975a87a72cb624553e8782a9a0b5c9f5bb0e1488a93cbf15502f08fab56f",
+    "declared_deps": [
+      "EarlyCyclicPivotPlan97"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 13.455,
+    "external_wait_s": 0.017,
+    "hold_s": 13.343,
+    "id": "early-EarlyCyclicMomentChart97",
+    "object_sha256": "7b263f4397f7be61d839ececab2ada5c6b5f30a8198084f12f04241449076768",
+    "queue_s": 379.43,
+    "returncode": 0,
+    "source_sha256": "9ecc975a87a72cb624553e8782a9a0b5c9f5bb0e1488a93cbf15502f08fab56f",
+    "t": 1797907817.0208683
+  },
+  {
+    "ticket": "early-EarlyCyclicPivotPlan97",
+    "lane": "early",
+    "module": "EarlyCyclicPivotPlan97",
+    "candidate_source_sha256": "9c942f0132f99bccdde86cf1b4ec0ef3909751c114dd149b25c0e8d7a509b807",
+    "ticket_source_sha256": "9c942f0132f99bccdde86cf1b4ec0ef3909751c114dd149b25c0e8d7a509b807",
+    "declared_deps": [
+      "CenteredPlanGrid106"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 10.171,
+    "external_wait_s": 0.851,
+    "hold_s": 9.265,
+    "id": "early-EarlyCyclicPivotPlan97",
+    "object_sha256": "82339467d6a04154b5d0087b856534bbd05b93e1990f47f1455faeeea2a430e9",
+    "queue_s": 357.874,
+    "returncode": 0,
+    "source_sha256": "9c942f0132f99bccdde86cf1b4ec0ef3909751c114dd149b25c0e8d7a509b807",
+    "t": 1797907792.175732
+  },
+  {
+    "ticket": "early-EarlyFixedMomentExterior98",
+    "lane": "early",
+    "module": "EarlyFixedMomentExterior98",
+    "candidate_source_sha256": "6dd3981c1e6821d3d6d81b0ae3e1cc3b1f9dac0ae7837ebc536476f10cbdc59e",
+    "ticket_source_sha256": "6dd3981c1e6821d3d6d81b0ae3e1cc3b1f9dac0ae7837ebc536476f10cbdc59e",
+    "declared_deps": [
+      "EarlyCyclicMomentChart97"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 8.624,
+    "external_wait_s": 0.005,
+    "hold_s": 8.562,
+    "id": "early-EarlyFixedMomentExterior98",
+    "object_sha256": "79201fe7841e9b2fcf3633b163c69c7defa102295ea28d1bd13c70bb504d07f7",
+    "queue_s": 562.141,
+    "returncode": 0,
+    "source_sha256": "6dd3981c1e6821d3d6d81b0ae3e1cc3b1f9dac0ae7837ebc536476f10cbdc59e",
+    "t": 1797907994.8896587
+  },
+  {
+    "ticket": "early-EarlyFullConsecutivePackets96",
+    "lane": "early",
+    "module": "EarlyFullConsecutivePackets96",
+    "candidate_source_sha256": "4f4c19205922106aa1b357579b1456808ba0723bf01dbf89db15caddc0888eab",
+    "ticket_source_sha256": "4f4c19205922106aa1b357579b1456808ba0723bf01dbf89db15caddc0888eab",
+    "declared_deps": [
+      "EarlySpecifiedPrefixJoin96"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlySpecifiedPrefixJoin96"
+    ]
+  },
+  {
+    "ticket": "early-EarlyFullPrefixPackets96",
+    "lane": "early",
+    "module": "EarlyFullPrefixPackets96",
+    "candidate_source_sha256": "b8e370513b459661b58565f1ff009aeb228d1bdb0b0e2d94e956abaf2efd8786",
+    "ticket_source_sha256": "b8e370513b459661b58565f1ff009aeb228d1bdb0b0e2d94e956abaf2efd8786",
+    "declared_deps": [
+      "EarlySpecifiedPrefixJoin96"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlySpecifiedPrefixJoin96"
+    ]
+  },
+  {
+    "ticket": "early-EarlyGenuineMixedSlots97",
+    "lane": "early",
+    "module": "EarlyGenuineMixedSlots97",
+    "candidate_source_sha256": "ba6f8866bf0d2a00c78a5f2966e38e189c307e972590ce54281172279115904e",
+    "ticket_source_sha256": "ba6f8866bf0d2a00c78a5f2966e38e189c307e972590ce54281172279115904e",
+    "declared_deps": [
+      "CenteredReceiving107"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "CenteredReceiving107"
+    ]
+  },
+  {
+    "ticket": "early-EarlyHallPacketPlan96",
+    "lane": "early",
+    "module": "EarlyHallPacketPlan96",
+    "candidate_source_sha256": "9d168e57386ccb0739c627ca61d109d74ff80a49493d5278f5ca414d969a382c",
+    "ticket_source_sha256": "9d168e57386ccb0739c627ca61d109d74ff80a49493d5278f5ca414d969a382c",
+    "declared_deps": [
+      "EarlyFullPrefixPackets96",
+      "EarlyPhysicalPacketPlan96"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyFullPrefixPackets96",
+      "EarlyPhysicalPacketPlan96"
+    ]
+  },
+  {
+    "ticket": "early-EarlyMomentPlanLadder98",
+    "lane": "early",
+    "module": "EarlyMomentPlanLadder98",
+    "candidate_source_sha256": "8cf8923714e0bd2bdd75b7546386f70633cee15a299eebddedcd07ba31dcd2ca",
+    "ticket_source_sha256": "8cf8923714e0bd2bdd75b7546386f70633cee15a299eebddedcd07ba31dcd2ca",
+    "declared_deps": [
+      "EarlyActualPlanLadder97"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyActualPlanLadder97"
+    ]
+  },
+  {
+    "ticket": "early-EarlyPhysicalMulticlass96",
+    "lane": "early",
+    "module": "EarlyPhysicalMulticlass96",
+    "candidate_source_sha256": "f69b566852dc15023da00b7a43ad9e57b2d0815d2efa7ba927c89e8647be62f1",
+    "ticket_source_sha256": "f69b566852dc15023da00b7a43ad9e57b2d0815d2efa7ba927c89e8647be62f1",
+    "declared_deps": [
+      "EarlyFullConsecutivePackets96"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyFullConsecutivePackets96"
+    ]
+  },
+  {
+    "ticket": "early-EarlyPhysicalPacketCenters98",
+    "lane": "early",
+    "module": "EarlyPhysicalPacketCenters98",
+    "candidate_source_sha256": "418f838820ef39f63ab7f88c7977938d3a44fc38f87315f9c7d9e51c01d6cf76",
+    "ticket_source_sha256": "418f838820ef39f63ab7f88c7977938d3a44fc38f87315f9c7d9e51c01d6cf76",
+    "declared_deps": [
+      "EarlyActualPlanLadder97"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyActualPlanLadder97"
+    ]
+  },
+  {
+    "ticket": "early-EarlyPhysicalPacketPlan96",
+    "lane": "early",
+    "module": "EarlyPhysicalPacketPlan96",
+    "candidate_source_sha256": "1ec0d1b31999e755c1d1e0fe78e19874ddd519b4c3e9067b586236a91de6c4d5",
+    "ticket_source_sha256": "1ec0d1b31999e755c1d1e0fe78e19874ddd519b4c3e9067b586236a91de6c4d5",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "early-EarlyPlanCenterPremises99",
+    "lane": "early",
+    "module": "EarlyPlanCenterPremises99",
+    "candidate_source_sha256": "19565824efd10ed7d5a7273ede27cc16d90a478a66fe113fc5c6248914ff80cb",
+    "ticket_source_sha256": "19565824efd10ed7d5a7273ede27cc16d90a478a66fe113fc5c6248914ff80cb",
+    "declared_deps": [
+      "EarlyPhysicalPacketCenters98"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyPhysicalPacketCenters98"
+    ]
+  },
+  {
+    "ticket": "early-EarlyPositiveTicketOrigin99",
+    "lane": "early",
+    "module": "EarlyPositiveTicketOrigin99",
+    "candidate_source_sha256": "80daa1a1c8ce276581429847b9709ff351592fee72826c12cc2d7398e7bd5214",
+    "ticket_source_sha256": "80daa1a1c8ce276581429847b9709ff351592fee72826c12cc2d7398e7bd5214",
+    "declared_deps": [
+      "EarlyCanonicalPureLadder99",
+      "EarlyPureSlotLadderMatch98"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyCanonicalPureLadder99",
+      "EarlyPureSlotLadderMatch98"
+    ]
+  },
+  {
+    "ticket": "early-EarlyPureCyclicAmbient98",
+    "lane": "early",
+    "module": "EarlyPureCyclicAmbient98",
+    "candidate_source_sha256": "9702663f23d66529813ba11eedcd14b2fa4e43022e20385e14d452b5518ff751",
+    "ticket_source_sha256": "9702663f23d66529813ba11eedcd14b2fa4e43022e20385e14d452b5518ff751",
+    "declared_deps": [
+      "EarlyCyclicHeads98"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyCyclicHeads98"
+    ]
+  },
+  {
+    "ticket": "early-EarlyPureNumericGrid102",
+    "lane": "early",
+    "module": "EarlyPureNumericGrid102",
+    "candidate_source_sha256": "3e346c34aa5d012833cbcc5fb4b4c164068c365e3b2c0955fdabbf80bb82138f",
+    "ticket_source_sha256": "3e346c34aa5d012833cbcc5fb4b4c164068c365e3b2c0955fdabbf80bb82138f",
+    "declared_deps": [
+      "EarlyCanonicalPurePhysical101",
+      "EarlyPurePlanNumericBook102"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyCanonicalPurePhysical101",
+      "EarlyPurePlanNumericBook102"
+    ]
+  },
+  {
+    "ticket": "early-EarlyPureNumericPlan101",
+    "lane": "early",
+    "module": "EarlyPureNumericPlan101",
+    "candidate_source_sha256": "b1a9c57dbe3578880afc586e453ce3243379af8ccb780f90f3e4b06f92261840",
+    "ticket_source_sha256": "b1a9c57dbe3578880afc586e453ce3243379af8ccb780f90f3e4b06f92261840",
+    "declared_deps": [
+      "EarlyThirdGapFrame96"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyThirdGapFrame96"
+    ]
+  },
+  {
+    "ticket": "early-EarlyPurePlanCompletion100",
+    "lane": "early",
+    "module": "EarlyPurePlanCompletion100",
+    "candidate_source_sha256": "933e9de5c3d71e342c275bfa5a5f307432f8cd4456d849b4af5cdb1618c28b98",
+    "ticket_source_sha256": "933e9de5c3d71e342c275bfa5a5f307432f8cd4456d849b4af5cdb1618c28b98",
+    "declared_deps": [
+      "EarlyPureCyclicAmbient98"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyPureCyclicAmbient98"
+    ]
+  },
+  {
+    "ticket": "early-EarlyPurePlanNumericBook102",
+    "lane": "early",
+    "module": "EarlyPurePlanNumericBook102",
+    "candidate_source_sha256": "c3741d09c15fdc4e40a4686940d83bd834e6d79e1d3a94f63e2aa4c74611028e",
+    "ticket_source_sha256": "c3741d09c15fdc4e40a4686940d83bd834e6d79e1d3a94f63e2aa4c74611028e",
+    "declared_deps": [
+      "EarlyPureNumericPlan101"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyPureNumericPlan101"
+    ]
+  },
+  {
+    "ticket": "early-EarlyPureSlotLadderMatch98",
+    "lane": "early",
+    "module": "EarlyPureSlotLadderMatch98",
+    "candidate_source_sha256": "bf0f5c268e004058d428796b2316f067833306c1a94a7d86a61116c78e365140",
+    "ticket_source_sha256": "bf0f5c268e004058d428796b2316f067833306c1a94a7d86a61116c78e365140",
+    "declared_deps": [
+      "EarlyActualPlanLadder97"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyActualPlanLadder97"
+    ]
+  },
+  {
+    "ticket": "early-EarlySpecifiedPrefixJoin96",
+    "lane": "early",
+    "module": "EarlySpecifiedPrefixJoin96",
+    "candidate_source_sha256": "0f8fe003494c7a383fc644218ecf6ff274ddda6f6b2ef93fed943358d05d4e9a",
+    "ticket_source_sha256": "0f8fe003494c7a383fc644218ecf6ff274ddda6f6b2ef93fed943358d05d4e9a",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "early-EarlyThirdAnalyticBalance100",
+    "lane": "early",
+    "module": "EarlyThirdAnalyticBalance100",
+    "candidate_source_sha256": "f0eae5f652d815a31eaa2b775b60e1ad7444b002065d6da9930b3286cce4c33a",
+    "ticket_source_sha256": "f0eae5f652d815a31eaa2b775b60e1ad7444b002065d6da9930b3286cce4c33a",
+    "declared_deps": [
+      "EarlyThirdBudgetIdentity100"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyThirdBudgetIdentity100"
+    ]
+  },
+  {
+    "ticket": "early-EarlyThirdBudgetIdentity100",
+    "lane": "early",
+    "module": "EarlyThirdBudgetIdentity100",
+    "candidate_source_sha256": "143e6ea52bbc5bd33e7f237ffa605e6e9f803d2f47175db0a3499fb91406c0b3",
+    "ticket_source_sha256": "143e6ea52bbc5bd33e7f237ffa605e6e9f803d2f47175db0a3499fb91406c0b3",
+    "declared_deps": [
+      "EarlyPureNumericGrid102"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyPureNumericGrid102"
+    ]
+  },
+  {
+    "ticket": "early-EarlyThirdGapFrame96",
+    "lane": "early",
+    "module": "EarlyThirdGapFrame96",
+    "candidate_source_sha256": "9733a067f9af6a16139aea56a3d7b4532913239212623f92cb71c5f0c93be302",
+    "ticket_source_sha256": "9733a067f9af6a16139aea56a3d7b4532913239212623f92cb71c5f0c93be302",
+    "declared_deps": [
+      "EarlyHallPacketPlan96",
+      "EarlyPhysicalMulticlass96"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyHallPacketPlan96",
+      "EarlyPhysicalMulticlass96"
+    ]
+  },
+  {
+    "ticket": "early-EarlyThirdGridFromQuotas100",
+    "lane": "early",
+    "module": "EarlyThirdGridFromQuotas100",
+    "candidate_source_sha256": "bbb18699934694584b16e00f74803091695b9da0bcb3a003fb15f68cb6e81234",
+    "ticket_source_sha256": "bbb18699934694584b16e00f74803091695b9da0bcb3a003fb15f68cb6e81234",
+    "declared_deps": [
+      "EarlyThirdReceiverCeiling100"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyThirdReceiverCeiling100"
+    ]
+  },
+  {
+    "ticket": "early-EarlyThirdGroupBalance100",
+    "lane": "early",
+    "module": "EarlyThirdGroupBalance100",
+    "candidate_source_sha256": "d4f11e66678d616a6c6478ba03933283015c0b98510f5fc5f58e4e280626f5b6",
+    "ticket_source_sha256": "d4f11e66678d616a6c6478ba03933283015c0b98510f5fc5f58e4e280626f5b6",
+    "declared_deps": [
+      "EarlyThirdAnalyticBalance100"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyThirdAnalyticBalance100"
+    ]
+  },
+  {
+    "ticket": "early-EarlyThirdReceiverCeiling100",
+    "lane": "early",
+    "module": "EarlyThirdReceiverCeiling100",
+    "candidate_source_sha256": "8413670479ada4222bf6b530ac77531417678d7c90fa8c6a44ef13fadd8593bc",
+    "ticket_source_sha256": "8413670479ada4222bf6b530ac77531417678d7c90fa8c6a44ef13fadd8593bc",
+    "declared_deps": [
+      "EarlyPureNumericGrid102"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyPureNumericGrid102"
+    ]
+  },
+  {
+    "ticket": "early-EarlyTicketLadderOrigin100",
+    "lane": "early",
+    "module": "EarlyTicketLadderOrigin100",
+    "candidate_source_sha256": "c4025ddbcffc68849d9fae2e93a79b0c614ea40f401f9da0e243315e652bbadd",
+    "ticket_source_sha256": "c4025ddbcffc68849d9fae2e93a79b0c614ea40f401f9da0e243315e652bbadd",
+    "declared_deps": [
+      "EarlyPureSlotLadderMatch98"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyPureSlotLadderMatch98"
+    ]
+  },
+  {
+    "ticket": "early-ThirdAllocationPacketDispatchNext",
+    "lane": "early",
+    "module": "ThirdAllocationPacketDispatchNext",
+    "candidate_source_sha256": "a1c2acb2a3db30d90db566ef18068a0eb79c455ca33c48ae093955e2d1d65e4d",
+    "ticket_source_sha256": "a1c2acb2a3db30d90db566ef18068a0eb79c455ca33c48ae093955e2d1d65e4d",
+    "declared_deps": [
+      "ThirdGridReceiptBridgeNext"
+    ],
+    "status": "not-dispatched",
+    "priority": 7,
+    "resume": "blocked",
+    "gated_by": [
+      "ThirdGridReceiptBridgeNext"
+    ]
+  },
+  {
+    "ticket": "early-ThirdGridGeometryNext",
+    "lane": "early",
+    "module": "ThirdGridGeometryNext",
+    "candidate_source_sha256": "f83e5762eeac58faa4cf2953e7d56bcd99754c6a320a63fc26570835de45d30d",
+    "ticket_source_sha256": "f83e5762eeac58faa4cf2953e7d56bcd99754c6a320a63fc26570835de45d30d",
+    "declared_deps": [
+      "EarlyCanonicalPurePhysical101"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "EarlyCanonicalPurePhysical101"
+    ]
+  },
+  {
+    "ticket": "early-ThirdGridReceiptBridgeNext",
+    "lane": "early",
+    "module": "ThirdGridReceiptBridgeNext",
+    "candidate_source_sha256": "c03ae6f241defc04d7e066b2c6a4c137397f502a341acfd7d6c4524a6ef6f801",
+    "ticket_source_sha256": "c03ae6f241defc04d7e066b2c6a4c137397f502a341acfd7d6c4524a6ef6f801",
+    "declared_deps": [
+      "ThirdGridGeometryNext"
+    ],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "blocked",
+    "gated_by": [
+      "ThirdGridGeometryNext"
+    ]
+  },
+  {
+    "ticket": "local-V24ResidualRoute1140",
+    "lane": "local",
+    "module": "V24ResidualRoute1140",
+    "candidate_source_sha256": "a249865b59af4a5d21c1e50540ecf922b017b19c959998eaf2fd2dea1dd2c234",
+    "ticket_source_sha256": "a249865b59af4a5d21c1e50540ecf922b017b19c959998eaf2fd2dea1dd2c234",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": -27,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "minor-X2ActualStarSplit1057-StarR2-856ff07f8d",
+    "lane": "minor",
+    "module": "X2ActualStarSplit1057",
+    "candidate_source_sha256": "856ff07f8d885bfe4ccd3864258f06ef9a44f844cd10b4c99cb877731e13da8d",
+    "ticket_source_sha256": "856ff07f8d885bfe4ccd3864258f06ef9a44f844cd10b4c99cb877731e13da8d",
+    "declared_deps": [],
+    "status": "not-accepted",
+    "priority": -9,
+    "attempt_s": 3.427,
+    "external_wait_s": 0.006,
+    "hold_s": 3.315,
+    "id": "minor-X2ActualStarSplit1057-StarR2-856ff07f8d",
+    "queue_s": 16.091,
+    "returncode": 1,
+    "source_sha256": "856ff07f8d885bfe4ccd3864258f06ef9a44f844cd10b4c99cb877731e13da8d",
+    "t": 1797907420.863314
+  },
+  {
+    "ticket": "minor-X2ActualStarSplit1057-StarR3-dce44dac34",
+    "lane": "minor",
+    "module": "X2ActualStarSplit1057",
+    "candidate_source_sha256": "dce44dac346334d05e94fe3795e14732df9c22907db5c0021a73c100187967fa",
+    "ticket_source_sha256": "dce44dac346334d05e94fe3795e14732df9c22907db5c0021a73c100187967fa",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": -26,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "minor-X2ActualStarSplit1057-StarSplitReady-de4ee93c3b",
+    "lane": "minor",
+    "module": "X2ActualStarSplit1057",
+    "candidate_source_sha256": "de4ee93c3b609d5c322de4f02c9829370a4e9521ed71f7175c55c87458138119",
+    "ticket_source_sha256": "de4ee93c3b609d5c322de4f02c9829370a4e9521ed71f7175c55c87458138119",
+    "declared_deps": [],
+    "status": "not-accepted",
+    "priority": -7,
+    "attempt_s": 2.557,
+    "external_wait_s": 0.005,
+    "hold_s": 2.5,
+    "id": "minor-X2ActualStarSplit1057-StarSplitReady-de4ee93c3b",
+    "queue_s": 34.858,
+    "returncode": 1,
+    "source_sha256": "de4ee93c3b609d5c322de4f02c9829370a4e9521ed71f7175c55c87458138119",
+    "t": 1797907354.9306376
+  },
+  {
+    "ticket": "minor-X2ExceptionalBasicImage1140-ExceptionalBasic-7a946b191d",
+    "lane": "minor",
+    "module": "X2ExceptionalBasicImage1140",
+    "candidate_source_sha256": "7a946b191d10a4e81a4620657e0f592c347cb0fd555460bf6e22a95527ae17c6",
+    "ticket_source_sha256": "7a946b191d10a4e81a4620657e0f592c347cb0fd555460bf6e22a95527ae17c6",
+    "declared_deps": [
+      "X2JointFrameAvoidance0245"
+    ],
+    "status": "not-dispatched",
+    "priority": -28,
+    "resume": "blocked",
+    "gated_by": [
+      "X2JointFrameAvoidance0245"
+    ]
+  },
+  {
+    "ticket": "minor-X2ExceptionalOwnerExact1140-Exceptional-4c3360e942",
+    "lane": "minor",
+    "module": "X2ExceptionalOwnerExact1140",
+    "candidate_source_sha256": "4c3360e9421f454d35b313dda4956bb247fdceb36069fdde89eb730f3ad026cf",
+    "ticket_source_sha256": "4c3360e9421f454d35b313dda4956bb247fdceb36069fdde89eb730f3ad026cf",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -9,
+    "attempt_s": 8.813,
+    "external_wait_s": 0.005,
+    "hold_s": 8.753,
+    "id": "minor-X2ExceptionalOwnerExact1140-Exceptional-4c3360e942",
+    "object_sha256": "a8d195c33637a5a17c33c3e74b85c9063b4cc7b06b099a374261badbd821f30f",
+    "queue_s": 139.094,
+    "returncode": 0,
+    "source_sha256": "4c3360e9421f454d35b313dda4956bb247fdceb36069fdde89eb730f3ad026cf",
+    "t": 1797907549.350036
+  },
+  {
+    "ticket": "minor-X2JointFrameAvoidance0245-ExceptionalBasic-ee88d7b738",
+    "lane": "minor",
+    "module": "X2JointFrameAvoidance0245",
+    "candidate_source_sha256": "ee88d7b738b09b12fe581a65a643631e19c82dbfbc07c02e12ad462bf13f52b8",
+    "ticket_source_sha256": "ee88d7b738b09b12fe581a65a643631e19c82dbfbc07c02e12ad462bf13f52b8",
+    "declared_deps": [],
+    "status": "not-accepted",
+    "priority": -28,
+    "attempt_s": 2.5,
+    "external_wait_s": 0.005,
+    "hold_s": 2.438,
+    "id": "minor-X2JointFrameAvoidance0245-ExceptionalBasic-ee88d7b738",
+    "queue_s": 59.801,
+    "returncode": 1,
+    "source_sha256": "ee88d7b738b09b12fe581a65a643631e19c82dbfbc07c02e12ad462bf13f52b8",
+    "t": 1797907997.570448
+  },
+  {
+    "ticket": "minor-X2MassPairTransverse0245-Mass-9c45a827e4",
+    "lane": "minor",
+    "module": "X2MassPairTransverse0245",
+    "candidate_source_sha256": "9c45a827e4589e9e003134fdec2f83e325321149af51c5590dcee1698dabafc9",
+    "ticket_source_sha256": "9c45a827e4589e9e003134fdec2f83e325321149af51c5590dcee1698dabafc9",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -5,
+    "attempt_s": 10.709,
+    "external_wait_s": 0.005,
+    "hold_s": 10.641,
+    "id": "minor-X2MassPairTransverse0245-Mass-9c45a827e4",
+    "object_sha256": "483f5fd5ad281598a55f721ebb226e21c884dff5d7808f90434dc876b5fc18fb",
+    "queue_s": 49.719,
+    "returncode": 0,
+    "source_sha256": "9c45a827e4589e9e003134fdec2f83e325321149af51c5590dcee1698dabafc9",
+    "t": 1797907378.039598
+  },
+  {
+    "ticket": "minor-X2NativeFixedReceiverDonor1057-RawOwner-3ab32ca2e0",
+    "lane": "minor",
+    "module": "X2NativeFixedReceiverDonor1057",
+    "candidate_source_sha256": "3ab32ca2e0a1db20ba6a74c787489f4cc31b9ff90b82bdea56fc080cba14f8b0",
+    "ticket_source_sha256": "3ab32ca2e0a1db20ba6a74c787489f4cc31b9ff90b82bdea56fc080cba14f8b0",
+    "declared_deps": [],
+    "status": "not-accepted",
+    "priority": -6,
+    "attempt_s": 2.505,
+    "external_wait_s": 0.005,
+    "hold_s": 2.443,
+    "id": "minor-X2NativeFixedReceiverDonor1057-RawOwner-3ab32ca2e0",
+    "queue_s": 41.687,
+    "returncode": 1,
+    "source_sha256": "3ab32ca2e0a1db20ba6a74c787489f4cc31b9ff90b82bdea56fc080cba14f8b0",
+    "t": 1797907361.752811
+  },
+  {
+    "ticket": "minor-X2NativeFixedReceiverDonor1057-RawR2-1ec7fb29ce",
+    "lane": "minor",
+    "module": "X2NativeFixedReceiverDonor1057",
+    "candidate_source_sha256": "1ec7fb29ce83c69481a019e04c427c46628cf0e5fd85b6e58c2fd937141a9a65",
+    "ticket_source_sha256": "1ec7fb29ce83c69481a019e04c427c46628cf0e5fd85b6e58c2fd937141a9a65",
+    "declared_deps": [],
+    "status": "not-accepted",
+    "priority": -9,
+    "attempt_s": 3.184,
+    "external_wait_s": 0.005,
+    "hold_s": 3.124,
+    "id": "minor-X2NativeFixedReceiverDonor1057-RawR2-1ec7fb29ce",
+    "queue_s": 126.807,
+    "returncode": 1,
+    "source_sha256": "1ec7fb29ce83c69481a019e04c427c46628cf0e5fd85b6e58c2fd937141a9a65",
+    "t": 1797907531.3954964
+  },
+  {
+    "ticket": "minor-X2NativeFixedReceiverDonor1057-RawR3-71c4af7b6e",
+    "lane": "minor",
+    "module": "X2NativeFixedReceiverDonor1057",
+    "candidate_source_sha256": "71c4af7b6e7455b92f7d548fccfc897c9f7a31565edb9a1878b3f3c0db16db75",
+    "ticket_source_sha256": "71c4af7b6e7455b92f7d548fccfc897c9f7a31565edb9a1878b3f3c0db16db75",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": -27,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "minor-X2PhysicalH0Frame1034-FrameReady-b372a09807",
+    "lane": "minor",
+    "module": "X2PhysicalH0Frame1034",
+    "candidate_source_sha256": "b372a098073243d6eb7f29dadc3d429af56e33e37a805fbe0b1b4fc38edc562e",
+    "ticket_source_sha256": "b372a098073243d6eb7f29dadc3d429af56e33e37a805fbe0b1b4fc38edc562e",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -9,
+    "attempt_s": 9.281,
+    "external_wait_s": 0.005,
+    "hold_s": 9.225,
+    "id": "minor-X2PhysicalH0Frame1034-FrameReady-b372a09807",
+    "object_sha256": "9ceaa3789433c848fff617e89be8b2412eab4d9447b4aa43a0acca437e2525d9",
+    "queue_s": 10.145,
+    "returncode": 0,
+    "source_sha256": "b372a098073243d6eb7f29dadc3d429af56e33e37a805fbe0b1b4fc38edc562e",
+    "t": 1797907336.8981593
+  },
+  {
+    "ticket": "roster-X2EpsilonSameMinor1140",
+    "lane": "roster",
+    "module": "X2EpsilonSameMinor1140",
+    "candidate_source_sha256": "24b26ed107fccf462e5d02fce0e287fc4087178844329b08dc258db129abff7b",
+    "ticket_source_sha256": "24b26ed107fccf462e5d02fce0e287fc4087178844329b08dc258db129abff7b",
+    "declared_deps": [],
+    "status": "not-accepted",
+    "priority": -8,
+    "attempt_s": 1.961,
+    "external_wait_s": 0.006,
+    "hold_s": 1.901,
+    "id": "roster-X2EpsilonSameMinor1140",
+    "queue_s": 148.523,
+    "returncode": 1,
+    "source_sha256": "24b26ed107fccf462e5d02fce0e287fc4087178844329b08dc258db129abff7b",
+    "t": 1797907517.9152896
+  },
+  {
+    "ticket": "roster-X2EpsilonSameMinor1140R1",
+    "lane": "roster",
+    "module": "X2EpsilonSameMinor1140",
+    "candidate_source_sha256": "e6616721f6ec5e5a55b802b2869130e6ec94c8696c5b721e535de68cdb562e2a",
+    "ticket_source_sha256": "e6616721f6ec5e5a55b802b2869130e6ec94c8696c5b721e535de68cdb562e2a",
+    "declared_deps": [
+      "X2QuarticSlopeGuard0245"
+    ],
+    "status": "not-dispatched",
+    "priority": -8,
+    "resume": "blocked",
+    "gated_by": [
+      "X2QuarticSlopeGuard0245"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaAffineDefs1140",
+    "lane": "roster",
+    "module": "X2EtaAffineDefs1140",
+    "candidate_source_sha256": "e2069e78235180f8a97f2ae325b45ae6daed6b3d644fca7c8da7bc8aa1c39860",
+    "ticket_source_sha256": "e2069e78235180f8a97f2ae325b45ae6daed6b3d644fca7c8da7bc8aa1c39860",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 15.156,
+    "external_wait_s": 0.004,
+    "hold_s": 15.099,
+    "id": "roster-X2EtaAffineDefs1140",
+    "object_sha256": "caa681762dec4a14c10ae8d9d31a40da30fab52cfa1b9f8abec7990b0efe422e",
+    "queue_s": 8.909,
+    "returncode": 0,
+    "source_sha256": "e2069e78235180f8a97f2ae325b45ae6daed6b3d644fca7c8da7bc8aa1c39860",
+    "t": 1797907352.2103305
+  },
+  {
+    "ticket": "roster-X2EtaAffineMatrix1140",
+    "lane": "roster",
+    "module": "X2EtaAffineMatrix1057",
+    "candidate_source_sha256": "b8adb8b93115ab6bff4215be805425dfff699268523192dcfa0fa7b701933827",
+    "ticket_source_sha256": "b8adb8b93115ab6bff4215be805425dfff699268523192dcfa0fa7b701933827",
+    "declared_deps": [
+      "X2EtaPhysicalObservation1057"
+    ],
+    "status": "not-accepted",
+    "priority": -9,
+    "attempt_s": 20.044,
+    "external_wait_s": 0.005,
+    "hold_s": 19.809,
+    "id": "roster-X2EtaAffineMatrix1140",
+    "queue_s": 7.0,
+    "returncode": 1,
+    "source_sha256": "b8adb8b93115ab6bff4215be805425dfff699268523192dcfa0fa7b701933827",
+    "t": 1797907302.7213118
+  },
+  {
+    "ticket": "roster-X2EtaAffineMatrix1140R1",
+    "lane": "roster",
+    "module": "X2EtaAffineMatrix1057",
+    "candidate_source_sha256": "343962d56f514dba811440254d7fe963bedadbfd092c3252cd3e838ad83059a4",
+    "ticket_source_sha256": "343962d56f514dba811440254d7fe963bedadbfd092c3252cd3e838ad83059a4",
+    "declared_deps": [
+      "X2EtaAffineDefs1140"
+    ],
+    "status": "not-accepted",
+    "priority": -10,
+    "attempt_s": 4.024,
+    "external_wait_s": 0.005,
+    "hold_s": 3.966,
+    "id": "roster-X2EtaAffineMatrix1140R1",
+    "queue_s": 26.889,
+    "returncode": 1,
+    "source_sha256": "343962d56f514dba811440254d7fe963bedadbfd092c3252cd3e838ad83059a4",
+    "t": 1797907359.0973554
+  },
+  {
+    "ticket": "roster-X2EtaAffineMatrix1140R2",
+    "lane": "roster",
+    "module": "X2EtaAffineMatrix1057",
+    "candidate_source_sha256": "a940875abd80207564febc431a5139978d867bf5f1837ecccda933ad7f16b0a7",
+    "ticket_source_sha256": "a940875abd80207564febc431a5139978d867bf5f1837ecccda933ad7f16b0a7",
+    "declared_deps": [
+      "X2EtaAffineDefs1140"
+    ],
+    "status": "not-accepted",
+    "priority": -10,
+    "attempt_s": 4.18,
+    "external_wait_s": 0.005,
+    "hold_s": 4.125,
+    "id": "roster-X2EtaAffineMatrix1140R2",
+    "queue_s": 38.303,
+    "returncode": 1,
+    "source_sha256": "a940875abd80207564febc431a5139978d867bf5f1837ecccda933ad7f16b0a7",
+    "t": 1797907425.2120895
+  },
+  {
+    "ticket": "roster-X2EtaAffineMatrix1140R3",
+    "lane": "roster",
+    "module": "X2EtaAffineMatrix1057",
+    "candidate_source_sha256": "99161d31742b55b0aef380707ff891a2e5304924eeb306a8f59cb00a3361c422",
+    "ticket_source_sha256": "99161d31742b55b0aef380707ff891a2e5304924eeb306a8f59cb00a3361c422",
+    "declared_deps": [
+      "X2EtaAffineDefs1140"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 16.695,
+    "external_wait_s": 0.005,
+    "hold_s": 16.629,
+    "id": "roster-X2EtaAffineMatrix1140R3",
+    "object_sha256": "289a49dac0a701ed381a56796f9f6f3adb2e38fc751bfed143419aed969a85fd",
+    "queue_s": 140.361,
+    "returncode": 0,
+    "source_sha256": "99161d31742b55b0aef380707ff891a2e5304924eeb306a8f59cb00a3361c422",
+    "t": 1797907593.5903254
+  },
+  {
+    "ticket": "roster-X2EtaPhysicalInjective1140",
+    "lane": "roster",
+    "module": "X2EtaPhysicalInjective1057",
+    "candidate_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "ticket_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "declared_deps": [
+      "X2EtaRestoreLiteral1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaRestoreLiteral1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaPhysicalInjective1140R1",
+    "lane": "roster",
+    "module": "X2EtaPhysicalInjective1057",
+    "candidate_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "ticket_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "declared_deps": [
+      "X2EtaRestoreLiteral1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaRestoreLiteral1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaPhysicalInjective1140R2",
+    "lane": "roster",
+    "module": "X2EtaPhysicalInjective1057",
+    "candidate_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "ticket_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "declared_deps": [
+      "X2EtaRestoreLiteral1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaRestoreLiteral1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaPhysicalInjective1140R3",
+    "lane": "roster",
+    "module": "X2EtaPhysicalInjective1057",
+    "candidate_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "ticket_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "declared_deps": [
+      "X2EtaRestoreLiteral1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaRestoreLiteral1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaPhysicalInjective1140R4",
+    "lane": "roster",
+    "module": "X2EtaPhysicalInjective1057",
+    "candidate_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "ticket_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "declared_deps": [
+      "X2EtaRestoreLiteral1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaRestoreLiteral1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaPhysicalInjective1140R5",
+    "lane": "roster",
+    "module": "X2EtaPhysicalInjective1057",
+    "candidate_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "ticket_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "declared_deps": [
+      "X2EtaRestoreLiteral1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaRestoreLiteral1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaPhysicalInjective1140R6",
+    "lane": "roster",
+    "module": "X2EtaPhysicalInjective1057",
+    "candidate_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "ticket_source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "declared_deps": [
+      "X2EtaRestoreLiteral1057"
+    ],
+    "status": "accepted",
+    "priority": -39,
+    "attempt_s": 16.541,
+    "external_wait_s": 0.006,
+    "hold_s": 16.478,
+    "id": "roster-X2EtaPhysicalInjective1140R6",
+    "object_sha256": "597b51b53dad616974e423875322d90cbbf65f958bb9194089dab42406fe4940",
+    "queue_s": 43.755,
+    "returncode": 0,
+    "source_sha256": "d9ae3874a41fb83c32562dd5bb436157d99d6ea529fcf7dd7721bb520ed531a9",
+    "t": 1797907959.5788703
+  },
+  {
+    "ticket": "roster-X2EtaRestoreLiteral1140",
+    "lane": "roster",
+    "module": "X2EtaRestoreLiteral1057",
+    "candidate_source_sha256": "c5a65e430a0510890b19cdcfc949b9acea8d7579fdcaf88aa33188100e042e9e",
+    "ticket_source_sha256": "c5a65e430a0510890b19cdcfc949b9acea8d7579fdcaf88aa33188100e042e9e",
+    "declared_deps": [
+      "X2EtaSelectExactPivot1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaSelectExactPivot1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaRestoreLiteral1140R1",
+    "lane": "roster",
+    "module": "X2EtaRestoreLiteral1057",
+    "candidate_source_sha256": "c5a65e430a0510890b19cdcfc949b9acea8d7579fdcaf88aa33188100e042e9e",
+    "ticket_source_sha256": "c5a65e430a0510890b19cdcfc949b9acea8d7579fdcaf88aa33188100e042e9e",
+    "declared_deps": [
+      "X2EtaSelectExactPivot1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaSelectExactPivot1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaRestoreLiteral1140R2",
+    "lane": "roster",
+    "module": "X2EtaRestoreLiteral1057",
+    "candidate_source_sha256": "c5a65e430a0510890b19cdcfc949b9acea8d7579fdcaf88aa33188100e042e9e",
+    "ticket_source_sha256": "c5a65e430a0510890b19cdcfc949b9acea8d7579fdcaf88aa33188100e042e9e",
+    "declared_deps": [
+      "X2EtaSelectExactPivot1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaSelectExactPivot1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaRestoreLiteral1140R3",
+    "lane": "roster",
+    "module": "X2EtaRestoreLiteral1057",
+    "candidate_source_sha256": "c5a65e430a0510890b19cdcfc949b9acea8d7579fdcaf88aa33188100e042e9e",
+    "ticket_source_sha256": "c5a65e430a0510890b19cdcfc949b9acea8d7579fdcaf88aa33188100e042e9e",
+    "declared_deps": [
+      "X2EtaSelectExactPivot1057"
+    ],
+    "status": "not-accepted",
+    "priority": -26,
+    "attempt_s": 3.664,
+    "external_wait_s": 0.009,
+    "hold_s": 3.512,
+    "id": "roster-X2EtaRestoreLiteral1140R3",
+    "queue_s": 2.723,
+    "returncode": 1,
+    "source_sha256": "c5a65e430a0510890b19cdcfc949b9acea8d7579fdcaf88aa33188100e042e9e",
+    "t": 1797907730.5250354
+  },
+  {
+    "ticket": "roster-X2EtaRestoreLiteral1140R4",
+    "lane": "roster",
+    "module": "X2EtaRestoreLiteral1057",
+    "candidate_source_sha256": "fff210f135c28c6d25d4567bbe76e49a68e53a703495a6159627c05f5e05aaa4",
+    "ticket_source_sha256": "fff210f135c28c6d25d4567bbe76e49a68e53a703495a6159627c05f5e05aaa4",
+    "declared_deps": [
+      "X2EtaSelectExactPivot1057"
+    ],
+    "status": "not-accepted",
+    "priority": -38,
+    "attempt_s": 4.186,
+    "external_wait_s": 0.004,
+    "hold_s": 4.129,
+    "id": "roster-X2EtaRestoreLiteral1140R4",
+    "queue_s": 10.397,
+    "returncode": 1,
+    "source_sha256": "fff210f135c28c6d25d4567bbe76e49a68e53a703495a6159627c05f5e05aaa4",
+    "t": 1797907829.2472324
+  },
+  {
+    "ticket": "roster-X2EtaRestoreLiteral1140R5",
+    "lane": "roster",
+    "module": "X2EtaRestoreLiteral1057",
+    "candidate_source_sha256": "339d8aee1cd45f9fd848cd27c6db359b284042f1c0acf4cd173fe82db66be5a3",
+    "ticket_source_sha256": "339d8aee1cd45f9fd848cd27c6db359b284042f1c0acf4cd173fe82db66be5a3",
+    "declared_deps": [
+      "X2EtaSelectExactPivot1057"
+    ],
+    "status": "not-accepted",
+    "priority": -38,
+    "attempt_s": 3.945,
+    "external_wait_s": 0.005,
+    "hold_s": 3.891,
+    "id": "roster-X2EtaRestoreLiteral1140R5",
+    "queue_s": 2.099,
+    "returncode": 1,
+    "source_sha256": "339d8aee1cd45f9fd848cd27c6db359b284042f1c0acf4cd173fe82db66be5a3",
+    "t": 1797907858.0485985
+  },
+  {
+    "ticket": "roster-X2EtaRestoreLiteral1140R6",
+    "lane": "roster",
+    "module": "X2EtaRestoreLiteral1057",
+    "candidate_source_sha256": "41a8a253fe2df57618b79813ad6693454c31fe8d73479b7aa92ccac8a490f63e",
+    "ticket_source_sha256": "41a8a253fe2df57618b79813ad6693454c31fe8d73479b7aa92ccac8a490f63e",
+    "declared_deps": [
+      "X2EtaSelectExactPivot1057"
+    ],
+    "status": "accepted",
+    "priority": -39,
+    "attempt_s": 16.374,
+    "external_wait_s": 0.005,
+    "hold_s": 16.315,
+    "id": "roster-X2EtaRestoreLiteral1140R6",
+    "object_sha256": "b85464968b5836c454a57ffd213d3e97d40077fd19ef11488a02ca9b2b3cda53",
+    "queue_s": 21.965,
+    "returncode": 0,
+    "source_sha256": "41a8a253fe2df57618b79813ad6693454c31fe8d73479b7aa92ccac8a490f63e",
+    "t": 1797907937.6226234
+  },
+  {
+    "ticket": "roster-X2EtaSelectExactPivot1140",
+    "lane": "roster",
+    "module": "X2EtaSelectExactPivot1057",
+    "candidate_source_sha256": "86ec1e273f0a6cb2e59e744468044f74f6ec5675fe4b18205e768c9b539e5a8e",
+    "ticket_source_sha256": "86ec1e273f0a6cb2e59e744468044f74f6ec5675fe4b18205e768c9b539e5a8e",
+    "declared_deps": [
+      "X2EtaAffineMatrix1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -9,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaAffineMatrix1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaSelectExactPivot1140R1",
+    "lane": "roster",
+    "module": "X2EtaSelectExactPivot1057",
+    "candidate_source_sha256": "86ec1e273f0a6cb2e59e744468044f74f6ec5675fe4b18205e768c9b539e5a8e",
+    "ticket_source_sha256": "86ec1e273f0a6cb2e59e744468044f74f6ec5675fe4b18205e768c9b539e5a8e",
+    "declared_deps": [
+      "X2EtaAffineMatrix1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -10,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaAffineMatrix1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaSelectExactPivot1140R2",
+    "lane": "roster",
+    "module": "X2EtaSelectExactPivot1057",
+    "candidate_source_sha256": "86ec1e273f0a6cb2e59e744468044f74f6ec5675fe4b18205e768c9b539e5a8e",
+    "ticket_source_sha256": "86ec1e273f0a6cb2e59e744468044f74f6ec5675fe4b18205e768c9b539e5a8e",
+    "declared_deps": [
+      "X2EtaAffineMatrix1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -10,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaAffineMatrix1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2EtaSelectExactPivot1140R3",
+    "lane": "roster",
+    "module": "X2EtaSelectExactPivot1057",
+    "candidate_source_sha256": "86ec1e273f0a6cb2e59e744468044f74f6ec5675fe4b18205e768c9b539e5a8e",
+    "ticket_source_sha256": "86ec1e273f0a6cb2e59e744468044f74f6ec5675fe4b18205e768c9b539e5a8e",
+    "declared_deps": [
+      "X2EtaAffineMatrix1057"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 16.93,
+    "external_wait_s": 0.006,
+    "hold_s": 16.814,
+    "id": "roster-X2EtaSelectExactPivot1140R3",
+    "object_sha256": "0fa42c0bd025ded1748ed62d493295ab5f7d98236dd40c832bb36f1cadbc1b5b",
+    "queue_s": 182.827,
+    "returncode": 0,
+    "source_sha256": "86ec1e273f0a6cb2e59e744468044f74f6ec5675fe4b18205e768c9b539e5a8e",
+    "t": 1797907636.3313992
+  },
+  {
+    "ticket": "roster-X2NativeLiteralConormal1140",
+    "lane": "roster",
+    "module": "X2NativeLiteralConormal1057",
+    "candidate_source_sha256": "06afb415cdbf2d95a250eea7f2538ea05115775ae93fe0d4932224faae763b9a",
+    "ticket_source_sha256": "06afb415cdbf2d95a250eea7f2538ea05115775ae93fe0d4932224faae763b9a",
+    "declared_deps": [
+      "X2NativeMatrixStarts1057"
+    ],
+    "status": "accepted",
+    "priority": -8,
+    "attempt_s": 18.96,
+    "external_wait_s": 0.006,
+    "hold_s": 18.896,
+    "id": "roster-X2NativeLiteralConormal1140",
+    "object_sha256": "99f7737c380797f2a6e0fe5685f9e2869cfdd2b0128edac5341661fbabf16bff",
+    "queue_s": 65.965,
+    "returncode": 0,
+    "source_sha256": "06afb415cdbf2d95a250eea7f2538ea05115775ae93fe0d4932224faae763b9a",
+    "t": 1797907417.2290225
+  },
+  {
+    "ticket": "roster-X2NativeMatrixStarts1140",
+    "lane": "roster",
+    "module": "X2NativeMatrixStarts1057",
+    "candidate_source_sha256": "bc31bee4a17ed22638f2d298a37ac2fa1244a3830175ae3f7981b69ec6167549",
+    "ticket_source_sha256": "bc31bee4a17ed22638f2d298a37ac2fa1244a3830175ae3f7981b69ec6167549",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -8,
+    "attempt_s": 19.907,
+    "external_wait_s": 0.004,
+    "hold_s": 19.809,
+    "id": "roster-X2NativeMatrixStarts1140",
+    "object_sha256": "37934f241e5b70e693799b2701edf9e868e9493cb2344f020e5f0eff74b298f1",
+    "queue_s": 45.931,
+    "returncode": 0,
+    "source_sha256": "bc31bee4a17ed22638f2d298a37ac2fa1244a3830175ae3f7981b69ec6167549",
+    "t": 1797907398.1055322
+  },
+  {
+    "ticket": "roster-X2NativeTraceTransport1140",
+    "lane": "roster",
+    "module": "X2NativeTraceTransport1057",
+    "candidate_source_sha256": "a65e3186bacf30f473e3f4d0f123022f000db9b4505e540bb880f200878ca12c",
+    "ticket_source_sha256": "a65e3186bacf30f473e3f4d0f123022f000db9b4505e540bb880f200878ca12c",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -9,
+    "attempt_s": 24.675,
+    "external_wait_s": 0.005,
+    "hold_s": 24.595,
+    "id": "roster-X2NativeTraceTransport1140",
+    "object_sha256": "1316351db42dcd07855660f98ff36c5a53082e23487da331d7262da6f61bce9c",
+    "queue_s": 26.98,
+    "returncode": 0,
+    "source_sha256": "a65e3186bacf30f473e3f4d0f123022f000db9b4505e540bb880f200878ca12c",
+    "t": 1797907327.4915175
+  },
+  {
+    "ticket": "roster-X2NearActualChronology1034",
+    "lane": "roster",
+    "module": "X2NearActualChronology1034",
+    "candidate_source_sha256": "866d310299156d39569d1c2b06f18e68ce2e278e453e31c4bdafef372d94b200",
+    "ticket_source_sha256": "866d310299156d39569d1c2b06f18e68ce2e278e453e31c4bdafef372d94b200",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "roster-X2NearActualNodeValues1034",
+    "lane": "roster",
+    "module": "X2NearActualNodeValues1034",
+    "candidate_source_sha256": "d51da6f0c4b001fbe5bfa3f7bba128046bc8e86e3821095a24423f40ee7bbf9d",
+    "ticket_source_sha256": "d51da6f0c4b001fbe5bfa3f7bba128046bc8e86e3821095a24423f40ee7bbf9d",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": -7,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "roster-X2NearEpsilonLiteral1140",
+    "lane": "roster",
+    "module": "X2NearEpsilonLiteral1140",
+    "candidate_source_sha256": "f57a8ab5b882901c5aeda2172d0fa0b73916b6dbafc924dcd91a0a909b9bba66",
+    "ticket_source_sha256": "f57a8ab5b882901c5aeda2172d0fa0b73916b6dbafc924dcd91a0a909b9bba66",
+    "declared_deps": [],
+    "status": "not-accepted",
+    "priority": -8,
+    "attempt_s": 5.312,
+    "external_wait_s": 0.004,
+    "hold_s": 5.257,
+    "id": "roster-X2NearEpsilonLiteral1140",
+    "queue_s": 51.499,
+    "returncode": 1,
+    "source_sha256": "f57a8ab5b882901c5aeda2172d0fa0b73916b6dbafc924dcd91a0a909b9bba66",
+    "t": 1797907367.1963797
+  },
+  {
+    "ticket": "roster-X2NearEpsilonLiteral1140R1",
+    "lane": "roster",
+    "module": "X2NearEpsilonLiteral1140",
+    "candidate_source_sha256": "250b185606c9c04756999311c370653da7a0eaa9c4e92424168c019bcfaad6d3",
+    "ticket_source_sha256": "250b185606c9c04756999311c370653da7a0eaa9c4e92424168c019bcfaad6d3",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -9,
+    "attempt_s": 18.968,
+    "external_wait_s": 0.005,
+    "hold_s": 18.911,
+    "id": "roster-X2NearEpsilonLiteral1140R1",
+    "object_sha256": "50af2e672a164237c1ad5e1e16bff6ebcaf111cd5756e059b52b738bcb9191f4",
+    "queue_s": 86.188,
+    "returncode": 0,
+    "source_sha256": "250b185606c9c04756999311c370653da7a0eaa9c4e92424168c019bcfaad6d3",
+    "t": 1797907488.0650835
+  },
+  {
+    "ticket": "roster-X2NearEpsilonScaling1140",
+    "lane": "roster",
+    "module": "X2NearEpsilonScaling1140",
+    "candidate_source_sha256": "8ee829cedadda7b90b65bed732bf21cf81904958c99f245bb500368b6d435f23",
+    "ticket_source_sha256": "8ee829cedadda7b90b65bed732bf21cf81904958c99f245bb500368b6d435f23",
+    "declared_deps": [
+      "X2NearEpsilonLiteral1140"
+    ],
+    "status": "not-accepted",
+    "priority": -8,
+    "attempt_s": 5.415,
+    "external_wait_s": 0.006,
+    "hold_s": 5.337,
+    "id": "roster-X2NearEpsilonScaling1140",
+    "queue_s": 202.081,
+    "returncode": 1,
+    "source_sha256": "8ee829cedadda7b90b65bed732bf21cf81904958c99f245bb500368b6d435f23",
+    "t": 1797907608.7061384
+  },
+  {
+    "ticket": "roster-X2NearSameEtaWitness1140",
+    "lane": "roster",
+    "module": "X2NearSameEtaWitness1140",
+    "candidate_source_sha256": "7df51b759f8cc4a4e39002449443596d3c3ed199cfd4a94cd514434bf7633274",
+    "ticket_source_sha256": "7df51b759f8cc4a4e39002449443596d3c3ed199cfd4a94cd514434bf7633274",
+    "declared_deps": [
+      "X2EtaPhysicalInjective1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaPhysicalInjective1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2NearSameEtaWitness1140R5",
+    "lane": "roster",
+    "module": "X2NearSameEtaWitness1140",
+    "candidate_source_sha256": "7df51b759f8cc4a4e39002449443596d3c3ed199cfd4a94cd514434bf7633274",
+    "ticket_source_sha256": "7df51b759f8cc4a4e39002449443596d3c3ed199cfd4a94cd514434bf7633274",
+    "declared_deps": [
+      "X2EtaPhysicalInjective1057"
+    ],
+    "status": "not-dispatched",
+    "priority": -38,
+    "resume": "blocked",
+    "gated_by": [
+      "X2EtaPhysicalInjective1057"
+    ]
+  },
+  {
+    "ticket": "roster-X2NearSameEtaWitness1140R6",
+    "lane": "roster",
+    "module": "X2NearSameEtaWitness1140",
+    "candidate_source_sha256": "7df51b759f8cc4a4e39002449443596d3c3ed199cfd4a94cd514434bf7633274",
+    "ticket_source_sha256": "7df51b759f8cc4a4e39002449443596d3c3ed199cfd4a94cd514434bf7633274",
+    "declared_deps": [
+      "X2EtaPhysicalInjective1057"
+    ],
+    "status": "accepted",
+    "priority": -39,
+    "attempt_s": 21.356,
+    "external_wait_s": 0.023,
+    "hold_s": 21.25,
+    "id": "roster-X2NearSameEtaWitness1140R6",
+    "object_sha256": "6cad9ba63aa47169dbadefb13fc1dbf9b6bbfd53fa49b46c6dabf6265c0114cc",
+    "queue_s": 60.475,
+    "returncode": 0,
+    "source_sha256": "7df51b759f8cc4a4e39002449443596d3c3ed199cfd4a94cd514434bf7633274",
+    "t": 1797907981.114651
+  },
+  {
+    "ticket": "roster-X2NearSamePhysicalRead1140",
+    "lane": "roster",
+    "module": "X2NearSamePhysicalRead1140",
+    "candidate_source_sha256": "640ece764d48aa1ec0dacf84112944030cb6cc564b6ca1e03853d9a3686bf102",
+    "ticket_source_sha256": "640ece764d48aa1ec0dacf84112944030cb6cc564b6ca1e03853d9a3686bf102",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": -8,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "roster-X2QuarticSlopeGuard1140",
+    "lane": "roster",
+    "module": "X2QuarticSlopeGuard0245",
+    "candidate_source_sha256": "e057920b7271974abef8f5ef7589712b2b7004b0903a41f75655ad382f9a10d5",
+    "ticket_source_sha256": "e057920b7271974abef8f5ef7589712b2b7004b0903a41f75655ad382f9a10d5",
+    "declared_deps": [],
+    "status": "not-dispatched",
+    "priority": -8,
+    "resume": "ready-at-cutoff",
+    "gated_by": []
+  },
+  {
+    "ticket": "spine-SharedSpineActualAllLocalCommonChart",
+    "lane": "spine",
+    "module": "SharedSpineActualAllLocalCommonChart",
+    "candidate_source_sha256": "9b4326e05473cb2a44a045f12d67602cfdec7d6eb840c18d0cc5d3f01df5ebeb",
+    "ticket_source_sha256": "9b4326e05473cb2a44a045f12d67602cfdec7d6eb840c18d0cc5d3f01df5ebeb",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -25,
+    "attempt_s": 7.214,
+    "external_wait_s": 0.005,
+    "hold_s": 7.153,
+    "id": "spine-SharedSpineActualAllLocalCommonChart",
+    "object_sha256": "0a4e6d122c5aef80f98c552c9129afe2f532b57523bab797275474984c044ea0",
+    "queue_s": 24.473,
+    "returncode": 0,
+    "source_sha256": "9b4326e05473cb2a44a045f12d67602cfdec7d6eb840c18d0cc5d3f01df5ebeb",
+    "t": 1797907651.5358384
+  },
+  {
+    "ticket": "spine-SharedSpineActualCommonLocalAndOutside",
+    "lane": "spine",
+    "module": "SharedSpineActualCommonLocalAndOutside",
+    "candidate_source_sha256": "bed0e9641a657e9d62d294b7a84b4e4429c6f0a5e353526fa15b57f0125bfb2c",
+    "ticket_source_sha256": "bed0e9641a657e9d62d294b7a84b4e4429c6f0a5e353526fa15b57f0125bfb2c",
+    "declared_deps": [
+      "SharedSpineActualOutsideMinorPolynomial",
+      "SharedSpineActualAllLocalCommonChart"
+    ],
+    "status": "accepted",
+    "priority": -25,
+    "attempt_s": 9.166,
+    "external_wait_s": 0.005,
+    "hold_s": 9.066,
+    "id": "spine-SharedSpineActualCommonLocalAndOutside",
+    "object_sha256": "aa00b84ac4514942b0850a3cb24b98c0e4ec902fa27787256dbd374283acee59",
+    "queue_s": 40.668,
+    "returncode": 0,
+    "source_sha256": "bed0e9641a657e9d62d294b7a84b4e4429c6f0a5e353526fa15b57f0125bfb2c",
+    "t": 1797907669.6850107
+  },
+  {
+    "ticket": "spine-SharedSpineActualContactCoefficient",
+    "lane": "spine",
+    "module": "SharedSpineActualContactCoefficient",
+    "candidate_source_sha256": "84ed8c477b1bf95dc30c89400120fc071ebb132648dcc0f3fb6a36e8e3868aa2",
+    "ticket_source_sha256": "84ed8c477b1bf95dc30c89400120fc071ebb132648dcc0f3fb6a36e8e3868aa2",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -23,
+    "attempt_s": 10.914,
+    "external_wait_s": 0.004,
+    "hold_s": 10.853,
+    "id": "spine-SharedSpineActualContactCoefficient",
+    "object_sha256": "f0c4be8a9d13714bbd624f878b3d71e9d95c8f19eaa7dcb2d5c572ec5d3ad701",
+    "queue_s": 13.91,
+    "returncode": 0,
+    "source_sha256": "84ed8c477b1bf95dc30c89400120fc071ebb132648dcc0f3fb6a36e8e3868aa2",
+    "t": 1797907803.2664318
+  },
+  {
+    "ticket": "spine-SharedSpineActualContactSamePointInputs",
+    "lane": "spine",
+    "module": "SharedSpineActualContactSamePointInputs",
+    "candidate_source_sha256": "dd645d33b8484384d21af463aa266311b9f3189f6877c70be41529370ca1eb19",
+    "ticket_source_sha256": "dd645d33b8484384d21af463aa266311b9f3189f6877c70be41529370ca1eb19",
+    "declared_deps": [
+      "SharedSpineActualNativeMaximal"
+    ],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 8.086,
+    "external_wait_s": 0.004,
+    "hold_s": 8.011,
+    "id": "spine-SharedSpineActualContactSamePointInputs",
+    "object_sha256": "7925e64ce32168a8766171939b531a712551dedc28ada5831cb69de88889a2e4",
+    "queue_s": 72.513,
+    "returncode": 0,
+    "source_sha256": "dd645d33b8484384d21af463aa266311b9f3189f6877c70be41529370ca1eb19",
+    "t": 1797907895.264072
+  },
+  {
+    "ticket": "spine-SharedSpineActualLocalSupportChartTransfer",
+    "lane": "spine",
+    "module": "SharedSpineActualLocalSupportChartTransfer",
+    "candidate_source_sha256": "98c55d6369becfeb1b59b1b4b3a6f0c3af4e1281aafe557588b30b232d25e98c",
+    "ticket_source_sha256": "98c55d6369becfeb1b59b1b4b3a6f0c3af4e1281aafe557588b30b232d25e98c",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -20,
+    "attempt_s": 7.141,
+    "external_wait_s": 0.008,
+    "hold_s": 7.077,
+    "id": "spine-SharedSpineActualLocalSupportChartTransfer",
+    "object_sha256": "c4cdd4c295074f396e33ab8a4de0aaf24fdbdf2af6541291cbc530ad5c71adf2",
+    "queue_s": 69.185,
+    "returncode": 0,
+    "source_sha256": "98c55d6369becfeb1b59b1b4b3a6f0c3af4e1281aafe557588b30b232d25e98c",
+    "t": 1797907755.809983
+  },
+  {
+    "ticket": "spine-SharedSpineActualNativeMaximal",
+    "lane": "spine",
+    "module": "SharedSpineActualNativeMaximal",
+    "candidate_source_sha256": "0a02c34be1931c0d7a03256f8540987132616a7cdd6917cb39260a8b24284c43",
+    "ticket_source_sha256": "0a02c34be1931c0d7a03256f8540987132616a7cdd6917cb39260a8b24284c43",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 7.513,
+    "external_wait_s": 0.005,
+    "hold_s": 7.414,
+    "id": "spine-SharedSpineActualNativeMaximal",
+    "object_sha256": "1c30a111a81a8c55c31132862760c35ef9f5c9c7944a83be71c7eb8ab192cef9",
+    "queue_s": 64.789,
+    "returncode": 0,
+    "source_sha256": "0a02c34be1931c0d7a03256f8540987132616a7cdd6917cb39260a8b24284c43",
+    "t": 1797907886.9661524
+  },
+  {
+    "ticket": "spine-SharedSpineActualOutsideMinor",
+    "lane": "spine",
+    "module": "SharedSpineActualOutsideMinor",
+    "candidate_source_sha256": "9480d5ffc463c2845d6b50b5dde6d4c14c27bced95266bf13bc180d27b7b6b53",
+    "ticket_source_sha256": "9480d5ffc463c2845d6b50b5dde6d4c14c27bced95266bf13bc180d27b7b6b53",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -13,
+    "attempt_s": 7.936,
+    "external_wait_s": 0.005,
+    "hold_s": 7.878,
+    "id": "spine-SharedSpineActualOutsideMinor",
+    "object_sha256": "07d68262ff63ff09c06a03a17b52a952c23157d0a808a6cfeaa54a32437cca6e",
+    "queue_s": 10.588,
+    "returncode": 0,
+    "source_sha256": "9480d5ffc463c2845d6b50b5dde6d4c14c27bced95266bf13bc180d27b7b6b53",
+    "t": 1797907442.652593
+  },
+  {
+    "ticket": "spine-SharedSpineActualOutsideMinorPolynomial",
+    "lane": "spine",
+    "module": "SharedSpineActualOutsideMinorPolynomial",
+    "candidate_source_sha256": "9dbf417152c188c3749a566fb21854a5081e86122fedcd2ce64bb606d8f4d1bd",
+    "ticket_source_sha256": "9dbf417152c188c3749a566fb21854a5081e86122fedcd2ce64bb606d8f4d1bd",
+    "declared_deps": [
+      "SharedSpineActualOutsideRows"
+    ],
+    "status": "accepted",
+    "priority": -25,
+    "attempt_s": 8.393,
+    "external_wait_s": 0.006,
+    "hold_s": 8.33,
+    "id": "spine-SharedSpineActualOutsideMinorPolynomial",
+    "object_sha256": "4478d6213f714060f0c3bb94a44300a73dd9d0035369c532536479989b6f2871",
+    "queue_s": 31.877,
+    "returncode": 0,
+    "source_sha256": "9dbf417152c188c3749a566fb21854a5081e86122fedcd2ce64bb606d8f4d1bd",
+    "t": 1797907660.1225145
+  },
+  {
+    "ticket": "spine-SharedSpineActualOutsideRelabel",
+    "lane": "spine",
+    "module": "SharedSpineActualOutsideRelabel",
+    "candidate_source_sha256": "0347e4029a7a30e1eb7178308b75731caf1fb86ecc96f7cb650661b0f64c6d26",
+    "ticket_source_sha256": "0347e4029a7a30e1eb7178308b75731caf1fb86ecc96f7cb650661b0f64c6d26",
+    "declared_deps": [
+      "SharedSpineActualOutsideVandermonde"
+    ],
+    "status": "accepted",
+    "priority": -11,
+    "attempt_s": 7.716,
+    "external_wait_s": 0.005,
+    "hold_s": 7.606,
+    "id": "spine-SharedSpineActualOutsideRelabel",
+    "object_sha256": "ff2f9c056a15c42370c139bf085b5a6b9981869c677de0b6597558bb835e30ae",
+    "queue_s": 73.874,
+    "returncode": 0,
+    "source_sha256": "0347e4029a7a30e1eb7178308b75731caf1fb86ecc96f7cb650661b0f64c6d26",
+    "t": 1797907505.7237427
+  },
+  {
+    "ticket": "spine-SharedSpineActualOutsideRows",
+    "lane": "spine",
+    "module": "SharedSpineActualOutsideRows",
+    "candidate_source_sha256": "853ae312c46ee4b242ed952530a3c056e5e4d9a257beeb70144e1509cea37409",
+    "ticket_source_sha256": "853ae312c46ee4b242ed952530a3c056e5e4d9a257beeb70144e1509cea37409",
+    "declared_deps": [
+      "SharedSpineActualThirdSpanGuard",
+      "SharedSpineActualOutsideRelabel"
+    ],
+    "status": "accepted",
+    "priority": -25,
+    "attempt_s": 7.584,
+    "external_wait_s": 0.004,
+    "hold_s": 7.531,
+    "id": "spine-SharedSpineActualOutsideRows",
+    "object_sha256": "5315e08a90b873ac82ae00768bf991e060d496bb1857c36ef2d0d321d0c390f4",
+    "queue_s": 16.689,
+    "returncode": 0,
+    "source_sha256": "853ae312c46ee4b242ed952530a3c056e5e4d9a257beeb70144e1509cea37409",
+    "t": 1797907644.1209402
+  },
+  {
+    "ticket": "spine-SharedSpineActualOutsideVandermonde",
+    "lane": "spine",
+    "module": "SharedSpineActualOutsideVandermonde",
+    "candidate_source_sha256": "05cbafa83233a9c156129b8c7a12a789ede5899efbccd526b31092b35ea93190",
+    "ticket_source_sha256": "05cbafa83233a9c156129b8c7a12a789ede5899efbccd526b31092b35ea93190",
+    "declared_deps": [
+      "SharedSpineActualOutsideMinor"
+    ],
+    "status": "accepted",
+    "priority": -12,
+    "attempt_s": 7.64,
+    "external_wait_s": 0.004,
+    "hold_s": 7.585,
+    "id": "spine-SharedSpineActualOutsideVandermonde",
+    "object_sha256": "bd11726bd6f96ab7fb3250ad547888242bb14e9fc44b0c5c93524696c62dbd26",
+    "queue_s": 27.71,
+    "returncode": 0,
+    "source_sha256": "05cbafa83233a9c156129b8c7a12a789ede5899efbccd526b31092b35ea93190",
+    "t": 1797907459.479865
+  },
+  {
+    "ticket": "spine-SharedSpineActualRawConormalRankMv",
+    "lane": "spine",
+    "module": "SharedSpineActualRawConormalRankMv",
+    "candidate_source_sha256": "c206ca741688c2cdc91f66471b215b2fc0bbb21dcde6de4e528bdc29b96abb73",
+    "ticket_source_sha256": "c206ca741688c2cdc91f66471b215b2fc0bbb21dcde6de4e528bdc29b96abb73",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -22,
+    "attempt_s": 8.507,
+    "external_wait_s": 0.005,
+    "hold_s": 8.411,
+    "id": "spine-SharedSpineActualRawConormalRankMv",
+    "object_sha256": "fd9e2218f61919b66a4995629ddbf0a561f445e0096ccadd626741976c2baac9",
+    "queue_s": 32.808,
+    "returncode": 0,
+    "source_sha256": "c206ca741688c2cdc91f66471b215b2fc0bbb21dcde6de4e528bdc29b96abb73",
+    "t": 1797907720.799392
+  },
+  {
+    "ticket": "spine-SharedSpineActualSelectedCase3aPoint",
+    "lane": "spine",
+    "module": "SharedSpineActualSelectedCase3aPoint",
+    "candidate_source_sha256": "6074370f99c7cc1aea2461ce7bc913acae9cec516e2bacc2458a1785d4e5887f",
+    "ticket_source_sha256": "6074370f99c7cc1aea2461ce7bc913acae9cec516e2bacc2458a1785d4e5887f",
+    "declared_deps": [
+      "SharedSpineActualOutsideMinorPolynomial",
+      "SharedSpineActualCommonLocalAndOutside"
+    ],
+    "status": "accepted",
+    "priority": -25,
+    "attempt_s": 8.69,
+    "external_wait_s": 0.005,
+    "hold_s": 8.625,
+    "id": "spine-SharedSpineActualSelectedCase3aPoint",
+    "object_sha256": "8e0b7cda0d4900358475dfd80fe39ab7c7974e688adaa8c4b4eee72c2b284767",
+    "queue_s": 50.043,
+    "returncode": 0,
+    "source_sha256": "6074370f99c7cc1aea2461ce7bc913acae9cec516e2bacc2458a1785d4e5887f",
+    "t": 1797907678.582417
+  },
+  {
+    "ticket": "spine-SharedSpineActualThirdSpanGuard",
+    "lane": "spine",
+    "module": "SharedSpineActualThirdSpanGuard",
+    "candidate_source_sha256": "4668450dfc5a8c431f095f114bef194696333e43fd31d062c46a035bd8e3ea3e",
+    "ticket_source_sha256": "4668450dfc5a8c431f095f114bef194696333e43fd31d062c46a035bd8e3ea3e",
+    "declared_deps": [
+      "SharedSpineActualOutsideVandermonde"
+    ],
+    "status": "accepted",
+    "priority": -10,
+    "attempt_s": 7.284,
+    "external_wait_s": 0.004,
+    "hold_s": 7.223,
+    "id": "spine-SharedSpineActualThirdSpanGuard",
+    "object_sha256": "b75ded56ed80fc3f0ce03bca30c55bb8823839f71dcddd335eea9118aef0cf27",
+    "queue_s": 134.713,
+    "returncode": 0,
+    "source_sha256": "4668450dfc5a8c431f095f114bef194696333e43fd31d062c46a035bd8e3ea3e",
+    "t": 1797907566.128439
+  },
+  {
+    "ticket": "spine-SharedSpineActualTwoMaximaExist",
+    "lane": "spine",
+    "module": "SharedSpineActualTwoMaximaExist",
+    "candidate_source_sha256": "378f04b647a988fb5dc9ef9066765dbd0a97e06b0eaa0491559c0c9ead781d3c",
+    "ticket_source_sha256": "378f04b647a988fb5dc9ef9066765dbd0a97e06b0eaa0491559c0c9ead781d3c",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -23,
+    "attempt_s": 7.777,
+    "external_wait_s": 0.005,
+    "hold_s": 7.725,
+    "id": "spine-SharedSpineActualTwoMaximaExist",
+    "object_sha256": "6392a55fdd41f67b7274151679dd2eaeaad2f16ec390569ce460252abdb0e147",
+    "queue_s": 9.518,
+    "returncode": 0,
+    "source_sha256": "378f04b647a988fb5dc9ef9066765dbd0a97e06b0eaa0491559c0c9ead781d3c",
+    "t": 1797907696.7792962
+  },
+  {
+    "ticket": "spine-SharedSpineCase3aFormula4AtNativePoint",
+    "lane": "spine",
+    "module": "SharedSpineCase3aFormula4AtNativePoint",
+    "candidate_source_sha256": "9ffa87da99d839d7dfc19884905e968c2d9c1006a04b65605ec182e69b50200d",
+    "ticket_source_sha256": "9ffa87da99d839d7dfc19884905e968c2d9c1006a04b65605ec182e69b50200d",
+    "declared_deps": [
+      "SharedSpineCase3aOutsideSpanOnContactPoint",
+      "SharedSpineSameContactCharge"
+    ],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 15.524,
+    "external_wait_s": 0.004,
+    "hold_s": 15.468,
+    "id": "spine-SharedSpineCase3aFormula4AtNativePoint",
+    "object_sha256": "19a55ceb46dd33e1269697ea3b67b480d2f27d514356d24048ba82eda88d6eb6",
+    "queue_s": 90.885,
+    "returncode": 0,
+    "source_sha256": "9ffa87da99d839d7dfc19884905e968c2d9c1006a04b65605ec182e69b50200d",
+    "t": 1797907921.0631588
+  },
+  {
+    "ticket": "spine-SharedSpineCase3aLiteralWitnesses",
+    "lane": "spine",
+    "module": "SharedSpineCase3aLiteralWitnesses",
+    "candidate_source_sha256": "10e5523048c36a2c82fd934b92694fd9f94f8edc2e05667a928daa28dc6643db",
+    "ticket_source_sha256": "10e5523048c36a2c82fd934b92694fd9f94f8edc2e05667a928daa28dc6643db",
+    "declared_deps": [
+      "SharedSpineCase3aOriginalMaxConormal",
+      "SharedSpineActualLocalSupportChartTransfer",
+      "SharedSpineActualOutsideRows",
+      "SharedSpineActualOutsideMinorPolynomial"
+    ],
+    "status": "accepted",
+    "priority": -23,
+    "attempt_s": 11.165,
+    "external_wait_s": 0.005,
+    "hold_s": 11.107,
+    "id": "spine-SharedSpineCase3aLiteralWitnesses",
+    "object_sha256": "a6d7bd6f9de299ce712dfbceabbbd07fbbe5c56492894883e3b6957327f155ea",
+    "queue_s": 91.171,
+    "returncode": 0,
+    "source_sha256": "10e5523048c36a2c82fd934b92694fd9f94f8edc2e05667a928daa28dc6643db",
+    "t": 1797907781.8202324
+  },
+  {
+    "ticket": "spine-SharedSpineCase3aOriginalMaxConormal",
+    "lane": "spine",
+    "module": "SharedSpineCase3aOriginalMaxConormal",
+    "candidate_source_sha256": "baa1aaf41bf8ceaaf1a3d552de42aa2b2348a259e83be3a0411ad5dba2f3a1b1",
+    "ticket_source_sha256": "baa1aaf41bf8ceaaf1a3d552de42aa2b2348a259e83be3a0411ad5dba2f3a1b1",
+    "declared_deps": [
+      "SharedSpineActualTwoMaximaExist",
+      "SharedSpineActualRawConormalRankMv"
+    ],
+    "status": "accepted",
+    "priority": -21,
+    "attempt_s": 8.101,
+    "external_wait_s": 0.004,
+    "hold_s": 8.045,
+    "id": "spine-SharedSpineCase3aOriginalMaxConormal",
+    "object_sha256": "53684017eb09017e69b79f329fe81a3aadf1e428e0a7b24de312223aade430ad",
+    "queue_s": 51.222,
+    "returncode": 0,
+    "source_sha256": "baa1aaf41bf8ceaaf1a3d552de42aa2b2348a259e83be3a0411ad5dba2f3a1b1",
+    "t": 1797907738.8068457
+  },
+  {
+    "ticket": "spine-SharedSpineCase3aOutsideSpanOnContactPoint",
+    "lane": "spine",
+    "module": "SharedSpineCase3aOutsideSpanOnContactPoint",
+    "candidate_source_sha256": "f1e5b0cec958068badd1f78d79683792890128b41077102273d8c09fb799922d",
+    "ticket_source_sha256": "f1e5b0cec958068badd1f78d79683792890128b41077102273d8c09fb799922d",
+    "declared_deps": [
+      "SharedSpineActualContactSamePointInputs",
+      "SharedSpineActualContactCoefficient"
+    ],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 9.921,
+    "external_wait_s": 0.004,
+    "hold_s": 9.865,
+    "id": "spine-SharedSpineCase3aOutsideSpanOnContactPoint",
+    "object_sha256": "205c32bb2df5bddbaf9e9a568ceac86c443e0acc684580bd6290cbd9a03c09f5",
+    "queue_s": 80.79,
+    "returncode": 0,
+    "source_sha256": "f1e5b0cec958068badd1f78d79683792890128b41077102273d8c09fb799922d",
+    "t": 1797907905.358888
+  },
+  {
+    "ticket": "spine-SharedSpineChargeReduction",
+    "lane": "spine",
+    "module": "SharedSpineChargeReduction",
+    "candidate_source_sha256": "6e1c37f5d4938f29eaa3eacd400813814dc92bf7d2c246e2f7a17e92a93bef68",
+    "ticket_source_sha256": "6e1c37f5d4938f29eaa3eacd400813814dc92bf7d2c246e2f7a17e92a93bef68",
+    "declared_deps": [
+      "SharedSpineExactArithmetic"
+    ],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 9.94,
+    "external_wait_s": 0.005,
+    "hold_s": 9.883,
+    "id": "spine-SharedSpineChargeReduction",
+    "object_sha256": "bc8d99c86482d2b0327b7f2ffd91dd7438c02a2594fedf7b8a77c517047cae5d",
+    "queue_s": 14.778,
+    "returncode": 0,
+    "source_sha256": "6e1c37f5d4938f29eaa3eacd400813814dc92bf7d2c246e2f7a17e92a93bef68",
+    "t": 1797907839.368979
+  },
+  {
+    "ticket": "spine-SharedSpineContactCharge",
+    "lane": "spine",
+    "module": "SharedSpineContactCharge",
+    "candidate_source_sha256": "39442c580149ae31610a8ce2c98ca112a3487bdfef15699a4004c36f597747ff",
+    "ticket_source_sha256": "39442c580149ae31610a8ce2c98ca112a3487bdfef15699a4004c36f597747ff",
+    "declared_deps": [
+      "SharedSpineChargeReduction"
+    ],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 7.651,
+    "external_wait_s": 0.005,
+    "hold_s": 7.587,
+    "id": "spine-SharedSpineContactCharge",
+    "object_sha256": "e2a87afaf91fc2132f7e84ee4cc95ba8731ab6705616f98900237100e6a2fd99",
+    "queue_s": 43.561,
+    "returncode": 0,
+    "source_sha256": "39442c580149ae31610a8ce2c98ca112a3487bdfef15699a4004c36f597747ff",
+    "t": 1797907865.873481
+  },
+  {
+    "ticket": "spine-SharedSpineExactArithmetic",
+    "lane": "spine",
+    "module": "SharedSpineExactArithmetic",
+    "candidate_source_sha256": "5c44a7a3327e3b20ccaa2ae06213a58266cb0c9457b154e531b5d35dcdac8da1",
+    "ticket_source_sha256": "5c44a7a3327e3b20ccaa2ae06213a58266cb0c9457b154e531b5d35dcdac8da1",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 7.658,
+    "external_wait_s": 0.006,
+    "hold_s": 7.567,
+    "id": "spine-SharedSpineExactArithmetic",
+    "object_sha256": "04fb843aa8573d4284a9dc6271411a780c1885acccac107b55ae128e9e3546ae",
+    "queue_s": 2.575,
+    "returncode": 0,
+    "source_sha256": "5c44a7a3327e3b20ccaa2ae06213a58266cb0c9457b154e531b5d35dcdac8da1",
+    "t": 1797907824.8858275
+  },
+  {
+    "ticket": "spine-SharedSpineExactMovement",
+    "lane": "spine",
+    "module": "SharedSpineExactMovement",
+    "candidate_source_sha256": "f20e517c46f79b39191a4fbdb55e42c9aa6dee049a6cb186b833534d78e6c308",
+    "ticket_source_sha256": "f20e517c46f79b39191a4fbdb55e42c9aa6dee049a6cb186b833534d78e6c308",
+    "declared_deps": [
+      "SharedSpineContactCharge"
+    ],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 6.225,
+    "external_wait_s": 0.004,
+    "hold_s": 6.174,
+    "id": "spine-SharedSpineExactMovement",
+    "object_sha256": "268a2b73bae58744c232c984ee5d70c7f3e10038255504eae0816516d1914551",
+    "queue_s": 51.403,
+    "returncode": 0,
+    "source_sha256": "f20e517c46f79b39191a4fbdb55e42c9aa6dee049a6cb186b833534d78e6c308",
+    "t": 1797907872.2848618
+  },
+  {
+    "ticket": "spine-SharedSpineOutsideFlag",
+    "lane": "spine",
+    "module": "SharedSpineOutsideFlag",
+    "candidate_source_sha256": "f7ad05f3a573db39f9f85aba22ac93ef1b17b928425152c9780a9b0feffd09ac",
+    "ticket_source_sha256": "f7ad05f3a573db39f9f85aba22ac93ef1b17b928425152c9780a9b0feffd09ac",
+    "declared_deps": [],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 6.568,
+    "external_wait_s": 0.007,
+    "hold_s": 6.507,
+    "id": "spine-SharedSpineOutsideFlag",
+    "object_sha256": "f77e716f61ae2fe2e9a27c3e875927999a8e196ff2965cc9a8af181eaf09940a",
+    "queue_s": 24.909,
+    "returncode": 0,
+    "source_sha256": "f7ad05f3a573db39f9f85aba22ac93ef1b17b928425152c9780a9b0feffd09ac",
+    "t": 1797907846.1291456
+  },
+  {
+    "ticket": "spine-SharedSpineSameContactCharge",
+    "lane": "spine",
+    "module": "SharedSpineSameContactCharge",
+    "candidate_source_sha256": "c0e503dbda6a95092b67698a7df4797c223910e748e178f5f35a6ed5cafc7465",
+    "ticket_source_sha256": "c0e503dbda6a95092b67698a7df4797c223910e748e178f5f35a6ed5cafc7465",
+    "declared_deps": [
+      "SharedSpineSameFlag",
+      "SharedSpineExactMovement"
+    ],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 6.731,
+    "external_wait_s": 0.004,
+    "hold_s": 6.677,
+    "id": "spine-SharedSpineSameContactCharge",
+    "object_sha256": "abb546d6f3da6af8574cb92b24d27b0ae3fdde901948dc91a5b8cc664968d96a",
+    "queue_s": 57.804,
+    "returncode": 0,
+    "source_sha256": "c0e503dbda6a95092b67698a7df4797c223910e748e178f5f35a6ed5cafc7465",
+    "t": 1797907879.1960967
+  },
+  {
+    "ticket": "spine-SharedSpineSameFlag",
+    "lane": "spine",
+    "module": "SharedSpineSameFlag",
+    "candidate_source_sha256": "14d4af527289a9c9c00ab5f1fb2d3d87e1bbb4d0534b7cd5dfec441dc842e4d1",
+    "ticket_source_sha256": "14d4af527289a9c9c00ab5f1fb2d3d87e1bbb4d0534b7cd5dfec441dc842e4d1",
+    "declared_deps": [
+      "SharedSpineOutsideFlag"
+    ],
+    "status": "accepted",
+    "priority": -40,
+    "attempt_s": 7.592,
+    "external_wait_s": 0.005,
+    "hold_s": 7.527,
+    "id": "spine-SharedSpineSameFlag",
+    "object_sha256": "9d03692af0788123a46a4874cc24b40fcad047ad0de40ad6ed06ccacec2fdd0d",
+    "queue_s": 31.679,
+    "returncode": 0,
+    "source_sha256": "14d4af527289a9c9c00ab5f1fb2d3d87e1bbb4d0534b7cd5dfec441dc842e4d1",
+    "t": 1797907853.9239638
+  }
+]
