@@ -1,0 +1,12 @@
+# 2113 再開位置（最終STATUS・実受理票優先）
+- P11 RectangularH3.Backwards107.official_after_first_axis9_below_split2113 : H3Exact ↔ Ends scopeAfterFirstAxis9BelowSplit2113。object b337cb85f8a9722cf4d6472052b3a5a604df390d0ecdf303374a39da692e69eb、6756本体/11715付属。P8/P9/P10/P11のexact deltaの親連鎖と各PARENT/ACCEPTANCE/RESULTを必ず使う。旧P7を再実行しない。全根は空選択で同一SHA確認済み。
+- 奇数a=7のm≥17、偶数幅のt=2のgate、(5,5,6;11)、実分割a=9 m=5…12を凍結。a=9の残m13…30に単一ロスターを安易に拡張しない。Audit/BELOW-Q-SYMBOLIC.ja.md のa=4h+1多ドナー候補は未Lean、具体的Fin上の列和／法的搬送の義務から再開。t=3重複および定数偶数t=0,4の既Spare条件は幾何を再実装しない。
+- BAND91の実carry W13, W23, W34を追加受理。W13 (28,29)→(30,31)、W23(50,51)→(52,53)、W34(74,75)→(76,77)。W0〜13,W22〜23,W33〜34の18/42、終端1/4。残W14〜21,W24〜32,W35〜41、同じ支持区画outside条件を維持。W14/24/35の実supplierを各キューから再開。最新P11のliveは band91_live_after_below9_2113 が受理済み。真のband91_grid_of_four_coeff_blocks1858のhblockを4つ供給するまで公式除外なし。旧BAND95と混同しない。
+- 中央X.2はCapacityOneRaw、実owner slot、NativeRankR3、同じ固定Yの実出射selection、actual_short_primary_77_2113、scaled/unscaledの実係数を受理した。Generic guardを別チャートの局所標点と混ぜない。最終消費hall_physical_whole_det1858の各行hDiag/hOff/hLocal/hReadはまだ全部揃っていない。元MassNative bank→同一raw/e/SY/SZへの実入場、例外付き全Hilbert/Hall、全ロスターのh0/hReadのみを進める。局所の係数読戻しと全物理行列を区別する。
+- 13葉を全域閉鎖した定理は0。最新Scope/CapのAudit/RESIDUAL-13-LATEST.ja.mdに従い、祖先の証明済み切断を再走しない。
+- 単一dispatcher/共有guard、Lean4.33.1、固定Mathlib、-j1 -M3350、warningAsError、strict/audit22秒、独立17秒、MemAvailable床4450000KiB、標準三公理のみ。未受理のsource、未起動ticketはOperations/Resumeに区別して保存。公式提出/PRなし。
+
+【最終root更新】上記P11からP12へ移行済み。official_after_first_axis10_below_split2113 : H3Exact ↔ Ends scopeAfterFirstAxis10BelowSplit2113、object aa89133ea88b5ccd336b27215e075a827f51983d887b1684b77eabfa569176c1、6762本体/11715付属。P12 archive・PARENT・ACCEPTANCE・RESULT参照。a10 5≤m≤7再検証不要。a4 (4,4),(4,5) のP4空性と奇数単クラス→Spare受理を固定。
+最新P12のBAND91所属は RectangularH3.Backwards107.band91_live_after_below10_2113 : Strict 13 13 91 ∧ scopeAfterFirstAxis10BelowSplit2113 13 13 91 ∧ Cap scopeAfterFirstAxis10BelowSplit2113 13 13 91 も受理（object 0fa269797e96a6b02156fba9d7f6bfde8dccba588b70cfb9cc64a8edf28e4b39）。次のcutが成立する場合のみ再移送。
+【中央最終追記】MassGuardCanonR5の x2_mass_one_raw_generic_guard2113 が実全owner anchored bank→同一raw Genericまで受理（obj67d9c145…）。旧衝突importは再試行不要。次は真正j plain H0、正Y(N)を含む元全ラベルの実容量・同一g frame admission、各literal rank witness・全Hall・hLocal/dcol/Mcol/h0/hReadの実供給。新しいGeneric一般理論を増やさない。ActualShortPrimary77とscaled/unscaledを実接行列で消費。全域／公式cut未達。
+【BAND最終確定】W14 actual carryも厳格・独立受理。正式19/42、終端1/4。W15〜21、W24〜32、W35〜41、残23窓と3終端。W14 (30,31)→(32,33) Post、W23/W34のPostを固定。W24/35既生成の実supplier・35行一括読戻しを消費、未合格fused試験を受理扱いしない。W15の新規投入はまだしない方針で封印した。現行P12 live受理。
