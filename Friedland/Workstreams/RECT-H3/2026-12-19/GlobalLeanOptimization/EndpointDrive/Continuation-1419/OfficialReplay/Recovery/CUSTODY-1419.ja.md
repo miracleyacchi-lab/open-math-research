@@ -1,0 +1,6 @@
+# 14:19時点で再照合した原証拠
+- 基準 55a760ae2f34b42b1949c29d2e28619c3e128570。原387公式化の受理票は固定GitからUTF-8で再読し、Git blob 6e389802c79b57c4770c4c0b22a661023e1e3ac0 と原 source SHA 2f5d17312088a73028f1f8623fdfc1d9b0833a7fd5a3273285bf04186fc956d0 を同定。手元の .lean に同じSHAを確認した。合格済みの原 .olean SHA 4a0c2ec64ad4a464ba0fad15cccf89b6825e1ca3046ed1d32888ac9ba2fb7fcc は受理票の記録であり、当該本体の回収を意味しない。
+- 受理票の直接入力である原 ThirdHistoricalNegative387RestoredClosed.olean SHA ffb9bee7b65b867ca7225f86e99aca039f09b8448d320f5dac855aa567207812、および Plateau.olean SHA c7fc6689e772842e4ae82a28c444d6e9169eb1481b9f6adf6c19b13353e293e6 は別々の証拠として照合（前者は legacy223 の旧原オブジェクト）。下位全importが揃ったことではない。
+- 原 ThirdFiniteOverlapRecovered.olean SHA 7c5913b81bcbe97f74c6aef89cd4edab1c1e2182902de37e68aafff45023cfe8 を旧 exact 維持。別版の a97cc6… と同名差替はしない。
+- 既探索の局所アーカイブ642件・69束の全走査は繰り返していない。ローカルのpromisorなGitメタデータにたまたま入っていた142commitについて、未取得blobをネットワークから追わず、4対象名の追加/削除・改名候補となるtree pathだけを照合した（LOCAL-HISTORY-FRONTIER.json）。新しい名前付き候補0。Gitの全履歴・保存元全体に存在しないという結論ではない。別実行環境のバックアップは探索していない。この時点で探索を止め、原行の復元と実証人の別配線を続行。
+- 元 EarlyThirdAnalyticBalance100 / EarlyThirdReceiverCeiling100 の旧 .log と、1207の新規オブジェクトは、同じソースSHAでも旧選択と同一であるとは扱わない。
