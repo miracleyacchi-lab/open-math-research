@@ -1,0 +1,6 @@
+# 原公式根と今回の別経路
+基準は55a760ae2f34b42b1949c29d2e28619c3e128570。既受理P37本体、元のStrict∧Scope∧祖先Cap、expected、D2/G9偶数Valid・一括消費・追加Capなし第2欠損消費は維持。
+- 17件の元先端は本質的な新ギャップの数ではない。OfficialReplay/Recovery/CUSTODY-1419.ja.md は原受理票・手元の原ソース・直接入力のハッシュ照合を記録する。元387トップの .olean を取得したという意味ではない。Closed/Plateauの元本体を個別に持っていても推移closureを満たすまでは起動不可。
+- 原P37/P38と別配線を全量二重構築しない。12公開宣言を重複する二Scope供給元を同時に読まない。元P38三宣言と公式同値は今ターン未起動。第2欠損消滅の元分類（hclass）の実供給はまだない。
+- HIGHER別配線は原生産者本文に従い、同じraw cells/marked roster/gauged reference/owner normalization を実際に通して higher_actual_normalized_to_GS_packet1732 を検証。分離した既受理 RawGS型を使い、元型定義が重複する古い packet module を読まない。実normalized入力に必要なrank/onto・固定マークと全Qの生産者は別の義務。条件付きの staticGrid を再証明しない。
+- 現在の原P37と原Scopeの全閉包が揃った時だけ、元公式cutとCENTEREDの元58述語の実照合を開始する。独立標準3公理の監査後にだけ新しい累積公式除外とする。
