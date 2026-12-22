@@ -1,0 +1,3 @@
+import SharedSpineCase3aSchubertAtLiteralSupportRelink1237
+
+#print axioms RectangularH3.SharedSpine.Literal.actual_case3a_schubert_at_literal_support
