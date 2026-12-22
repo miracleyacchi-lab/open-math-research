@@ -1,0 +1,1 @@
+`OfficialAfterG9EvenWide1237.lean` は原P37を直接消費する新しい合成候補。P37の完全推移閉包がないためstrict/Kとも未起動。宣言の目的型は `RectangularH3.Backwards107.official_after_g9_even_wide_1237 : H3Exact ↔ Ends (afterHit scopeAfterG29D2425660203 thirdG9EvenWideHit1237)`。祖先Capを保持する。これだけでP37またはP38を上書きしない。最新根の閉包とG9の閉包をハッシュ付きで合成後、同じ設定で実証する。候補(13,351,409)は整数Hit条件の非空性を示す確認値にすぎず、P37上のScope・Capを主張しない。
