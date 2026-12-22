@@ -1,0 +1,75 @@
+{
+  "j": {
+    "kind": "raw-pass",
+    "key": {
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+      "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "module": "ThirdOfficialAfterRestored387Ends",
+      "source": "2f5d17312088a73028f1f8623fdfc1d9b0833a7fd5a3273285bf04186fc956d0",
+      "inputs": {
+        "OfficialCore107.pin.lean": "6ab678e9ce5c8601e0bb7bbc9df381de91152c41e9cf64f8d9f56471c4f58f48",
+        "Reuse107.pin.lean": "3a296524ad25fc3d056f05c7387fa27ee42d0938aa1ba04a59b20678e7ba9e00",
+        "ThirdHistoricalNegative387RestoredClosed.olean": "ffb9bee7b65b867ca7225f86e99aca039f09b8448d320f5dac855aa567207812",
+        "Plateau.olean": "c7fc6689e772842e4ae82a28c444d6e9169eb1481b9f6adf6c19b13353e293e6"
+      },
+      "recipe": "a6ea648453851d521efd532048c5f04a2d600b603cf334c7ef60e58f4e49dba2",
+      "decls": [
+        "RectangularH3.Backwards107.official_after_finite_negative_387_ends_next"
+      ],
+      "position": "ThirdGap:official-H3-Ends-exclude-387",
+      "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+    },
+    "strict": {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M3350",
+        "-DwarningAsError=true",
+        "-o",
+        "ThirdOfficialAfterRestored387Ends.olean",
+        "ThirdOfficialAfterRestored387Ends.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.573
+    },
+    "axioms": {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M3350",
+        "-DwarningAsError=true",
+        "AxiomAudit.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.574
+    },
+    "kernel": {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "ThirdOfficialAfterRestored387Ends"
+      ],
+      "exit": 0,
+      "seconds": 3.576
+    },
+    "sha256": {
+      "AxiomAudit.lean": "73f49b23e72de68057f66ffc7fac49cc1602fcfbfcfdef7875790abfc38a2aad",
+      "ThirdOfficialAfterRestored387Ends.lean": "2f5d17312088a73028f1f8623fdfc1d9b0833a7fd5a3273285bf04186fc956d0",
+      "ThirdOfficialAfterRestored387Ends.olean": "4a0c2ec64ad4a464ba0fad15cccf89b6825e1ca3046ed1d32888ac9ba2fb7fcc",
+      "axioms.log": "7eb782086b1b01a0bd84b59393c13a71e31b67eb2f549025f01868913938cf39",
+      "inputs/OfficialCore107.pin.lean": "6ab678e9ce5c8601e0bb7bbc9df381de91152c41e9cf64f8d9f56471c4f58f48",
+      "inputs/Plateau.olean": "c7fc6689e772842e4ae82a28c444d6e9169eb1481b9f6adf6c19b13353e293e6",
+      "inputs/Reuse107.pin.lean": "3a296524ad25fc3d056f05c7387fa27ee42d0938aa1ba04a59b20678e7ba9e00",
+      "inputs/ThirdHistoricalNegative387RestoredClosed.olean": "ffb9bee7b65b867ca7225f86e99aca039f09b8448d320f5dac855aa567207812",
+      "kernel.log": "1e2fa26ca9c7872e07910e76f2d950f10447175588dd310703e00e6a961a60c2",
+      "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+      "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "regenerate.txt": "a6ea648453851d521efd532048c5f04a2d600b603cf334c7ef60e58f4e49dba2",
+      "strict.log": "d43f48051a7789793e9688a2b96bded010551930323930b1cfbd0949a690bb13"
+    }
+  },
+  "path": "Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/PaperV4EvidenceAudit/Continuation-02/Implementation-08/ActualCompletion/Continuation-1851/Continuation-1904/Continuation-1925/Continuation-1932/Continuation-1944/Verified/ThirdOfficialAfterRestored387Ends/receipt.json",
+  "git": "6e389802c79b57c4770c4c0b22a661023e1e3ac0",
+  "reference": "55a760ae2f34b42b1949c29d2e28619c3e128570"
+}
