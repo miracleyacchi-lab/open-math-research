@@ -1,0 +1,9 @@
+import ThirdOfficialAfterRestored387Ends
+import Case3aLocalStandardMinimum0925
+
+namespace RectangularH3.Backwards107
+theorem valid_case3a_high_split_minimum_0925 : Valid sharedSpineCase3aHighHit0848 :=
+  @case3a_local_grid_minimum_0925
+
+#print axioms valid_case3a_high_split_minimum_0925
+end RectangularH3.Backwards107
