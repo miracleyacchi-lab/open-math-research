@@ -1,0 +1,1 @@
+Lean4.33.1、Mathlib0df444a360eaa60ab8c11dca51a86af692955474、-j1 -M3350、warningAsError、strict/audit22秒、独立leanchecker17秒、MemAvailable4450000KiB床、単一共有ロック、標準propext/Classical.choice/Quot.soundのみ。既受理証拠はSHA照合、既受理計算の再走なし。独立Kは同じLean実装による再生。正式最新root fresh同一SHA合格。公式提出/PR/外部AI連絡/有料CIなし。研究ブランチのみ。
