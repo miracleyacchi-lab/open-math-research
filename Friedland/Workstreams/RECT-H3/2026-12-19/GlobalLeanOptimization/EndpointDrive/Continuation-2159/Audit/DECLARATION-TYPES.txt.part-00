@@ -1,0 +1,2000 @@
+=== X2FixedExceptionalActualReceiver2113 / h3-hall-2159/AugPhysical/X2FixedExceptionalActualReceiver2113.lean / SHA256 6aa7ca57af3f3362e741669f101e9b41257944286d259d27aac6812c83bdbf68 ===
+import X2AugmentedLeadingFixedY2113
+import X2SameYOwnerIntersection0245
+import X2SelectProjectedOutgoing2113
+
+namespace RectangularH3.X2
+open Submodule Module LinearMap RectangularH3.X1
+open scoped Classical
+
+variable {k H F Q T C Q' S I J R WPi Wj WCj : Type*} [Field k] [Infinite k]
+  [AddCommGroup H] [Module k H] [FiniteDimensional k H]
+  [Fintype F] [Fintype Q] [Fintype T] [Fintype C] [Fintype I] [Fintype J] [Fintype R]
+
+/-- Actual augmented H₀ for a fixed exceptional donor. Choose its
+saturation Y first, then construct one primary lift and its physical
+Next/Out. Out also spans with the true receiver Ug (it is g.Next);
+neither the saturated Y nor any exceptional donor column is replaced. -/
+theorem x2_fixed_exceptional_actual_receiver2113
+    (Ui Ug : Submodule k H) (P : H →ₗ[k] (I→k))
+    (hK : P.ker = Ug) (hP : Function.Surjective (P.comp Ui.subtype))
+    (hdim : finrank k Ui = finrank k (F⊕(Q⊕T)→k))
+    (D : LiteralDonor0134 k F (Q⊕T) I J) (D' : LiteralDonor0134 k C (Q'⊕S) I J)
+    (wp : WPi → F → k) (v : Wj → C → k) (vc : WCj → C → k) (s₀ : k)
+    (a : R ↪ F) (b : R → F) (hb : ∀ r,b r∉Set.range a)
+    (l₀ : F) (h₀ : l₀∉Set.range a) (t : J ↪ F)
+    (hs : Function.Injective (D.slope ∘ Sum.inl))
+    (hv : ∀ f,D.speed (.inl f)=D.slope (.inl f))
+    (hz : ∀ j,D.z (.inl (t j))=Pi.basisFun k J j)
+    (s : Finset C)
+    (hquot : finrank k ((I→k) ⧸ Submodule.span k
+      (Set.range (fun l : s => D'.y (.inl l.val)))) ≤ finrank k (Option R→k))
+    (W₀ Wstar S₀ N₀ : Submodule k (F⊕(Q⊕T)→k))
+    (m dNext : ℕ)
+    (hN₀ : finrank k N₀=m) (hSN : S₀≤N₀) (hN0 : N₀⊓W₀=⊥) (hNS : N₀⊓Wstar=S₀)
+    (h0L : finrank k W₀ + m ≤ finrank k (F⊕(Q⊕T)→k))
+    (hstarL : finrank k Wstar + m ≤ finrank k (F⊕(Q⊕T)→k))
+    (hDiff : finrank k Ui ≤ finrank k Ug + 1)
+    (hPos : finrank k Ug < finrank k Ui → finrank k S₀ < m ∧ finrank k S₀ < finrank k (I→k)) :
+    let W := Submodule.span k (Set.range (fun r : R =>
+      Sum.elim (massStripeW1352 a b r) (fun _ : Q⊕T => (0:k))))
+    Disjoint N₀ W →
+    finrank k W + m ≤ finrank k (F⊕(Q⊕T)→k) →
+    finrank k W ≤ dNext →
+    finrank k Ui + (dNext-finrank k W) ≤ finrank k H →
+    ∃ (Ψ : (F⊕(Q⊕T)→k) ≃ₗ[k] Ui) (Next Out : Submodule k H)
+      (N : Submodule k (F⊕(Q⊕T)→k)),
+      let X := Ui.subtype.comp Ψ.toLinearMap
+      let A := { D with y := fun l => P (X (Pi.basisFun k (F⊕(Q⊕T)) l)) }
+      finrank k Next=dNext ∧ (Next.mkQ.comp X).ker=W ∧
+      finrank k N=m ∧ S₀≤N ∧ Disjoint N W ∧ N⊓W₀=⊥ ∧ N⊓Wstar=S₀ ∧
+      finrank k Out=m+(finrank k H - finrank k Ui) ∧
+      (Out.mkQ.comp X).ker=N ∧ Out⊔Ui=⊤ ∧ Out⊔Ug=⊤ ∧
+      Submodule.span k (Set.range (literalCoreColumn0134 A D' (massStripeW1352 a b) wp s₀ v vc)) ⊔
+        s.sup (fun l => (freeThirdColumn0134 (J:=J) (D'.y (.inl l))).range) = ⊤ := by
+  classical
+  intro W hNW hWL hW hNext
+  have hSize : finrank k (I→k) ≤ finrank k (F⊕(Q⊕T)→k) := by
+    rw [← hdim]
+    exact LinearMap.finrank_le_finrank_of_surjective hP
+  obtain ⟨Y,hY,hSat⟩ :=
+    x2_augmented_leading_fixed_Y2113 D D' wp v vc s₀ a b hb l₀ h₀ t hs hv hz s hSize hquot
+  obtain ⟨Ψ,Next,_,hΨ,hNd,_,_,_,hNk,_⟩ :=
+    same_actual_Y_and_owner_intersections_0245 Ui P Y W N₀ dNext m
+      hY hP hdim hW (le_of_eq hN₀) hNext
+      (by rw [hN₀,Nat.sub_self,add_zero]; exact Submodule.finrank_le Ui)
+  let X := Ui.subtype.comp Ψ.toLinearMap
+  have hX : Function.Injective X := Subtype.val_injective.comp Ψ.injective
+  have hXRange : X.range = Ui := by
+    change (Ui.subtype.comp Ψ.toLinearMap).range = Ui
+    rw [LinearMap.range_comp,LinearEquiv.range,Submodule.map_top,Submodule.range_subtype]
+  obtain ⟨N,O,hN,hSN',hNW',hN0',hNS',hO,hOK,hUI,hUG⟩ :=
+    x2_select_projected_outgoing2113 Ui Ug X hX hXRange P hK Y hΨ hY
+      W W₀ Wstar S₀ N₀ m hN₀ hSN hNW hN0 hNS hWL h0L hstarL hDiff hPos
+  refine ⟨Ψ,Next,O,N,hNd,hNk,hN,hSN',hNW',hN0',hNS',hO,hOK,hUI,hUG,?_⟩
+  have hRead (l : F⊕(Q⊕T)) :
+      P (X (Pi.basisFun k (F⊕(Q⊕T)) l)) = Y (Pi.basisFun k (F⊕(Q⊕T)) l) :=
+    congrArg (fun L : (F⊕(Q⊕T)→k) →ₗ[k] (I→k) => L (Pi.basisFun k (F⊕(Q⊕T)) l)) hΨ
+  have hEq : (fun l : F⊕(Q⊕T) => P (X (Pi.basisFun k (F⊕(Q⊕T)) l))) = (fun l => Y (Pi.basisFun k (F⊕(Q⊕T)) l)) := funext hRead
+  change Submodule.span k (Set.range (literalCoreColumn0134 ({D with y := fun l => P (X (Pi.basisFun k (F⊕(Q⊕T)) l))} : LiteralDonor0134 k F (Q⊕T) I J) D' (massStripeW1352 a b) wp s₀ v vc)) ⊔ s.sup (fun l => (freeThirdColumn0134 (J:=J) (D'.y (.inl l))).range) = ⊤
+  rw [hEq]
+  exact hSat
+
+#print axioms x2_fixed_exceptional_actual_receiver2113
+end RectangularH3.X2
+
+
+=== BelowQRank2159 / h3-recover-2159/RankR2/BelowQRank2159.lean / SHA256 b66f51925865b2c6e56a63f3f48245287b84a31d42ed806d5410772702f4b3f6 ===
+import Plateau
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+namespace RectangularH3
+open scoped Nat
+
+theorem expected_below_q_symbolic_2159 {h m : ℕ} (hh : 2≤h) (hm : 2*h+1≤m)
+    (hu : m≤2*h*h+2*h) :
+    expected (4*h+1) (2*m) (2*m+4*h)= (4*h+1)*m+h ↔
+      (h-1)*(8*h-1)<5*m := by
+  let N : ℕ := (4*h+1)*(2*m)*(2*m+4*h)
+  let D : ℕ := 4*m+8*h-1
+  let R : ℕ := (4*h+1)*m+h
+  have hd : 0<D := by dsimp [D]; omega
+  have hr : 0<R := by dsimp [R]; omega
+  have hD : 4*h+1+2*m+(2*m+4*h)-2=D := by dsimp [D]; omega
+  unfold expected
+  rw [hD,ceil_eq_iff hd hr]
+  change (D*(R-1)<N ∧ N≤D*R) ↔ _
+  have hzD : (D:ℤ)=4*(m:ℤ)+8*(h:ℤ)-1 := by
+    dsimp [D]
+    push_cast [Nat.cast_sub (show 1≤4*m+8*h by omega)]
+    rfl
+  have hzR : (R:ℤ)=(4*(h:ℤ)+1)*(m:ℤ)+(h:ℤ) := by dsimp [R]
+  have hzN : (N:ℤ)=(4*(h:ℤ)+1)*(2*(m:ℤ))*(2*(m:ℤ)+4*(h:ℤ)) := by dsimp [N]
+  have upE : (D:ℤ)*(R:ℤ)-(N:ℤ)=8*(h:ℤ)*(h:ℤ)-(h:ℤ)-(m:ℤ) := by rw [hzD,hzR,hzN]; ring
+  have lowE : (N:ℤ)-(D:ℤ)*((R:ℤ)-1)=5*(m:ℤ)-((h:ℤ)-1)*(8*(h:ℤ)-1) := by rw [hzD,hzR,hzN]; ring
+  have huZ : (m:ℤ)≤2*(h:ℤ)*(h:ℤ)+2*(h:ℤ) := by exact_mod_cast hu
+  have hp : 0≤(h:ℤ)*(2*(h:ℤ)-1) := mul_nonneg (by positivity) (by omega)
+  have hUp : N≤D*R := by
+    have hz : (N:ℤ)≤(D:ℤ)*(R:ℤ) := by nlinarith only [upE,huZ,hp]
+    exact_mod_cast hz
+  have lhs : (D*(R-1)<N) ↔ (D:ℤ)*((R:ℤ)-1)<(N:ℤ) := by
+    rw [← Int.ofNat_lt, Nat.cast_mul, Nat.cast_sub (show 1≤R by omega), Nat.cast_one]
+  have rhs : ((h-1)*(8*h-1)<5*m) ↔ ((h:ℤ)-1)*(8*(h:ℤ)-1)<5*(m:ℤ) := by
+    rw [← Int.ofNat_lt, Nat.cast_mul, Nat.cast_sub (show 1≤h by omega),
+      Nat.cast_sub (show 1≤8*h by omega), Nat.cast_mul, Nat.cast_mul]
+    norm_num
+  rw [lhs,rhs]
+  exact ⟨fun h₀ => by linarith only [h₀.1,lowE],fun h₀ => ⟨by linarith only [h₀,lowE],hUp⟩⟩
+#print axioms expected_below_q_symbolic_2159
+end RectangularH3
+
+
+=== EvenT2RankGate2159 / h3-root-2159/P8Rank/EvenT2RankGate2159.lean / SHA256 1e0c1e8ad9633ba5b4b276bac6944f7557bd81d3faa4568cb9fd6ea33768d5cb ===
+import Plateau
+import Mathlib.Tactic.Ring
+namespace RectangularH3
+open scoped Nat
+
+theorem even_t2_rank_gate2159 {a m : ℕ} (ha : 7≤a) (hm : 7≤m) :
+  expected a (2*m) (2*m+a)=a*m+(a+1)/2 ↔
+  (a%2=0 ∧ (a-2)*(a-1)<4*m) ∨ (a%2=1 ∧ (a-1)*(a-1)<2*m) := by
+  let q := (a+1)/2
+  let D := 4*m+2*a-2
+  have hq : 1≤q := by dsimp [q]; omega
+  have hD : 0<D := by dsimp [D]; omega
+  have hDen : a+2*m+(2*m+a)-2=D := by dsimp [D]; omega
+  have hDsum : D=4*m+2*(a-1) := by dsimp [D]; omega
+  have hN : a*(2*m)*(2*m+a)=a*m*(D+2) := by
+    have hh : 2*(2*m+a)=D+2 := by dsimp [D]; omega
+    calc
+      _ = a*m*(2*(2*m+a)) := by ring
+      _ = a*m*(D+2) := by rw [hh]
+  have hU : 2*(a*m)≤q*D := by
+    have hl := Nat.mul_le_mul_right m (show 2*a≤4*q by dsimp [q]; omega)
+    have hu := Nat.mul_le_mul_left q (show 4*m≤D by dsimp [D]; omega)
+    calc
+      _ = (2*a)*m := by ring
+      _ ≤ (4*q)*m := hl
+      _ = q*(4*m) := by ring
+      _ ≤ q*D := hu
+  have hR : 0<a*m+q := by omega
+  change expected a (2*m) (2*m+a)=a*m+q ↔ _
+  unfold expected
+  rw [hDen,hN,ceil_eq_iff hD hR]
+  rw [show a*m+q-1=a*m+(q-1) by omega]
+  have hL : D*(a*m+(q-1))<a*m*(D+2) ↔ (q-1)*D<2*(a*m) := by
+    rw [Nat.mul_add,Nat.mul_add]
+    have e : D*(a*m)=a*m*D := by ring
+    rw [e,Nat.mul_comm D (q-1),Nat.mul_comm (a*m) 2]
+    omega
+  have hUpper : a*m*(D+2)≤D*(a*m+q) := by
+    rw [Nat.mul_add,Nat.mul_add]
+    have e : D*(a*m)=a*m*D := by ring
+    rw [e,Nat.mul_comm D q,Nat.mul_comm (a*m) 2]
+    omega
+  rw [hL,and_iff_left hUpper]
+  have eD : (q-1)*D=(q-1)*(4*m)+(q-1)*(2*(a-1)) := by rw [hDsum,Nat.mul_add]
+  rw [eD]
+  by_cases he : a%2=0
+  · have ha' : a=2*(q-1)+2 := by dsimp [q]; omega
+    have hl : 2*(a*m)=(q-1)*(4*m)+4*m := by rw [ha']; ring
+    have ht : (q-1)*(2*(a-1))=(a-2)*(a-1) := by
+      rw [show a-2=2*(q-1) by omega]; ring
+    rw [hl,ht]
+    simp only [he,true_and,zero_ne_one,false_and,or_false]
+    omega
+  · have ho : a%2=1 := by omega
+    have ha' : a=2*(q-1)+1 := by dsimp [q]; omega
+    have hl : 2*(a*m)=(q-1)*(4*m)+2*m := by rw [ha']; ring
+    have ht : (q-1)*(2*(a-1))=(a-1)*(a-1) := by
+      calc
+        _ = (2*(q-1))*(a-1) := by ring
+        _ = _ := by rw [show 2*(q-1)=a-1 by omega]
+    rw [hl,ht]
+    simp only [ho,one_ne_zero,false_and,true_and,false_or]
+    omega
+#print axioms even_t2_rank_gate2159
+end RectangularH3
+
+
+=== X2CotypeHallRankEnvelope2113 / h3-hall-2159/HallRankEnvelopeR3/X2CotypeHallRankEnvelope2113.lean / SHA256 9e022ead343a7a9f079c063607c282081ff3ded7c11fd1b92e113d8bdbd21199 ===
+import X2ConstrainedEligibleProfile2113
+import X2CotypeNativeGuard1444
+import X2CotypeNativeOrigin1444
+
+namespace RectangularH3.X2
+open Matrix MvPolynomial RectangularH3.X1 RectangularH3.Contact
+
+variable {K G I₀ J₀ I J Ω L : Type*} [Field K] [Infinite K]
+variable [Fintype G] [DecidableEq G] [Fintype L]
+variable {B Q T W WP OC EC WC V₁ V₂ V₃ V : G → Type*}
+variable [∀g,Fintype (B g)] [∀g,Fintype (Q g)] [∀g,Fintype (T g)]
+variable [∀g,DecidableEq (B g)] [∀g,DecidableEq (Q g)] [∀g,DecidableEq (T g)]
+variable [∀g,Fintype (W g)] [∀g,Fintype (V₁ g)] [∀g,Fintype (V₂ g)] [∀g,Fintype (V₃ g)]
+variable [Fintype I₀] [Fintype J₀] [Fintype I] [Fintype J]
+variable [∀u,Fintype (WP u)] [∀u,Fintype (WC u)]
+variable [DecidableEq (rawBasic0134 (B:=B))]
+
+local notation "F" => Site0203 B Q T
+local notation "Slots" =>
+  (fun g => CotypeOwnerSlot1444 (B g) (Q g ⊕ T g) J₀ (W g) (WP g) (OC g) (EC g)
+    (WC g) (V₁ g) (V₂ g) (V₃ g))
+local notation "Raw" => (Ω ⊕ (Σ g, Slots g))
+
+/-- Use the actual cofactor chart, its proven eligible relabel action, and
+concrete absolute rank witnesses. Intersect *all* witness opens with the
+same native guard and count-covariance condition. The normalized Hall
+rank bounds then hold jointly at one original raw point. -/
+theorem x2_cotype_hall_rank_envelope2113
+    (star : ∀u,Q u ⊕ T u) (e : ∀u,F u ≃ W u ⊕ (WP u ⊕ OC u) ⊕ EC u)
+    (Next : ∀u,Matrix I₀ (V₁ u) (MvPolynomial Ω K))
+    (Out : ∀u,Matrix I₀ (V₂ u) (MvPolynomial Ω K))
+    (Own : ∀u,Matrix I₀ (V₃ u) (MvPolynomial Ω K))
+    (Pnext : (Ω → K) → ∀u,(I₀ → K) →ₗ[K] (V u → K))
+    (g p i j : G) (SY : YTopSplit0203 K B Q T g I₀ I)
+    (SZ : ZTopSplit0203 K B Q T g p J₀ J)
+    (roster : Finset (rawBasic0134 (B:=B)))
+    (s : L → Finset (rawBasic0134 (B:=B))) :
+    let N := fun x u => (Next u).map (eval x)
+    let O := fun x u => (Out u).map (eval x)
+    let M := fun x u => (Own u).map (eval x)
+    let Guard : (Raw → K) → Prop := cotypeNativeGuard1444 star e N O M g p SY SZ Pnext
+    let origin := x2CotypeNativeOrigin1444 (WC:=WC) (J₀:=J₀) star e Next Out Own
+    let Read (t : Raw → K) := fun l => eval t (origin l)
+    let P (s₀ : Finset (rawBasic0134 (B:=B))) :=
+      (nativeProfileMatrix0245 g p i j SY SZ s₀).map (bind₁ origin)
+    let h0 := Fintype.card (coreMark0134 (B:=B) (Q:=Q) (T:=T)
+      (W:=W) (WP:=WP) (WC:=WC) i j)
+    Generic Guard →
+    (∃ t, h0 ≤ ((P ∅).map (eval t)).rank) →
+    (∀ l, ∃ t, Fintype.card I * Fintype.card J ≤ ((P (s l)).map (eval t)).rank) →
+    ∃ f : (G→ℕ)→ℕ, Generic (fun t =>
+      ∃ _ht : Guard t, ∃ hp : NativePivotGuard0203 (decodeNative0203 (Read t)) g p SY SZ,
+        (normalizedFullFree0203 (decodeNative0203 (Read t)) g p i j SY SZ hp ∅).rank = h0 ∧
+        (∀ l, (normalizedFullFree0203 (decodeNative0203 (Read t))
+          g p i j SY SZ hp (s l)).rank = Fintype.card I * Fintype.card J) ∧
+        ∀ s₀, s₀ ⊆ roster → literalAugProfile0245
+          (normalizedPhysicalRow0203 (decodeNative0203 (Read t)) g p SY SZ hp) i j s₀ =
+          f (ownerCounts0113 Sigma.fst s₀)) := by
+  classical
+  intro N O M Guard origin Read P h0 hG hRank hAug
+  have hRead (t : Raw → K) : Read t = x2CotypeNativeChart1444 star e N O M t :=
+    x2_cotype_native_origin_read1444 star e Next Out Own t
+  have hPhys (t : Raw → K) (ht : Guard t) :
+      NativePivotGuard0203 (decodeNative0203 (Read t)) g p SY SZ := by
+    rw [hRead t]
+    exact ht.2.2.1
+  have hInv (t : Raw → K) (ht : Guard t) (π : ∀u,Equiv.Perm (B u))
+      (_ : ∀ u b,(⟨u,b⟩ : rawBasic0134 (B:=B))∉roster → π u b=b) :
+      ∃ t', Guard t' ∧ Read t' = Read t ∘ (nativeCoordPerm0203 π).symm := by
+    obtain ⟨t',_,ht',hEq⟩ := x2_cotype_native_hInv1444 star e N O M g p SY SZ Pnext t ht π
+    rw [← hRead t,← hRead t'] at hEq
+    exact ⟨t',ht',hEq⟩
+  obtain ⟨f,hCnt⟩ := native_constrained_eligible_profile2113 origin g p i j SY SZ Guard hG roster hInv hPhys
+  have hEval (t : Raw → K) (ht : Guard t) (s₀ : Finset (rawBasic0134 (B:=B))) :
+      ((P s₀).map (eval t)).rank =
+        (normalizedFullFree0203 (decodeNative0203 (Read t)) g p i j SY SZ (hPhys t ht) s₀).rank := by
+    have he : (P s₀).map (eval t) =
+        (nativeProfileMatrix0245 g p i j SY SZ s₀).map (eval (Read t)) := by
+      ext r c
+      exact eval₂Hom_bind₁ (RingHom.id K) t origin (nativeProfileMatrix0245 g p i j SY SZ s₀ r c)
+    rw [he]
+    exact native_profile_rank_read0245 _ g p i j SY SZ (hPhys t ht)
+      ((native_y_det_iff0245 _ g SY).mpr (hPhys t ht).yTop)
+      ((native_z_det_iff0245 _ g p SZ).mpr (hPhys t ht).zTop) s₀
+  obtain ⟨t₀,h₀⟩ := hRank
+  have hg₀ := (generic_rank_at_least_witness_0113 (P ∅) t₀).mono
+    (fun _ h => h₀.trans h)
+  have hgAll (l : L) : Generic (fun t => Fintype.card I * Fintype.card J ≤ ((P (s l)).map (eval t)).rank) := by
+    obtain ⟨tₗ,hₗ⟩ := hAug l
+    exact (generic_rank_at_least_witness_0113 (P (s l)) tₗ).mono (fun _ h => hₗ.trans h)
+  refine ⟨f,((hCnt.and hg₀).and (generic_forall hgAll)).mono ?_⟩
+  rintro t ⟨⟨⟨ht,hct⟩,hlo⟩,hall⟩
+  let hp := hPhys t ht
+  refine ⟨ht,hp,?_,fun l => ?_,hct⟩
+  · rw [hEval t ht ∅] at hlo
+    apply Nat.le_antisymm _ hlo
+    have hr := Matrix.rank_le_card_width (normalizedFullFree0203 (decodeNative0203 (Read t)) g p i j SY SZ hp ∅)
+    simpa only [h0,AllAugMarks0203,coreMark0134,Fintype.card_sum,Fintype.card_prod,Fintype.card_coe,
+      Finset.card_empty,zero_mul,add_zero] using hr
+  · have hl := hall l
+    rw [hEval t ht (s l)] at hl
+    apply Nat.le_antisymm _ hl
+    exact le_trans (Matrix.rank_le_card_height _) (by rw [Fintype.card_prod])
+
+#print axioms x2_cotype_hall_rank_envelope2113
+end RectangularH3.X2
+
+
+=== BelowQResidues2159 / h3-recover-2159/ResiduesR3/BelowQResidues2159.lean / SHA256 ab5a72adf9b56ff9b2ebea07ee4a658e898289d907e95af08bf5a1a7bef1e9e4 ===
+import ThirdAllocationArithmeticBridgeNext
+import ThirdCyclicShiftPlan102
+import Mathlib.Tactic.SplitIfs
+namespace RectangularH3.EarlyTransport46
+abbrev BelowIx2159 (h : ℕ) := Fin (4*h+1)
+def belowBit2159 (n : ℕ) : ℕ := if 0<n ∧ n%4=0 then 1 else 0
+def belowPair2159 (h n : ℕ) : ℕ := belowBit2159 n + belowBit2159 (if n+1<4*h+1 then n+1 else 0)
+def belowPrevPair2159 (h n : ℕ) : ℕ := belowBit2159 n + belowBit2159 (if n=0 then 4*h else n-1)
+def belowPrimary2159 (h n : ℕ) : ℕ := if n=0 then 2 else if n=4*h then 3 else if n+3<4*h+1 then n+3 else n+3-(4*h+1)
+def belowRho2159 (h : ℕ) (hh : 2≤h) : BelowIx2159 h ≃ BelowIx2159 h :=
+  (thirdRotate102 (4*h+1)).trans (Equiv.swap ⟨2,by omega⟩ ⟨3,by omega⟩)
+
+theorem below_pair_eq_one_2159 {h n : ℕ} (hn : n<4*h+1) :
+    belowPair2159 h n=1 ↔ (0<n ∧ n%4=0) ∨ n%4=3 := by
+  unfold belowPair2159
+  split_ifs <;> simp only [belowBit2159] <;> split_ifs <;> omega
+
+theorem below_pair_le_one_2159 {h n : ℕ} (_hn : n<4*h+1) : belowPair2159 h n≤1 := by
+  unfold belowPair2159
+  split_ifs <;> simp only [belowBit2159] <;> split_ifs <;> omega
+
+theorem below_prev_pair_zero_2159 {h n : ℕ} (hh : 2≤h) (_hn : n<4*h+1) :
+    belowPrevPair2159 h n=0 ↔ n=1 ∨ n%4=2 ∨ n%4=3 := by
+  by_cases h0 : n=0
+  · subst n
+    simp [belowPrevPair2159,belowBit2159, show 0<4*h by omega]
+  by_cases h1 : n=1
+  · subst n
+    simp [belowPrevPair2159,belowBit2159]
+  have hp : 0<n-1 := by omega
+  have hm : (n-1)%4=(n%4+3)%4 := by omega
+  have hmod : n%4=0 ∨ n%4=1 ∨ n%4=2 ∨ n%4=3 := by omega
+  rcases hmod with hmod|hmod|hmod|hmod <;>
+    simp [belowPrevPair2159,belowBit2159,h0,h1,show 0<n by omega,hp,hm,hmod]
+
+theorem below_primary_hit_2159 {h n : ℕ} (hh : 2≤h) (hn : n<4*h+1) :
+    (belowPrevPair2159 h (belowPrimary2159 h n)=0 ∧ belowPrimary2159 h n≠2) ↔ belowPair2159 h n=1 := by
+  rw [below_pair_eq_one_2159 hn, below_prev_pair_zero_2159 hh (by unfold belowPrimary2159; split_ifs <;> omega)]
+  unfold belowPrimary2159
+  split_ifs <;> omega
+
+theorem below_primary_fin_val_2159 {h : ℕ} (hh : 2≤h) (i : BelowIx2159 h) :
+    (belowRho2159 h hh i).val=belowPrimary2159 h i.val := by
+  have hi := i.isLt
+  have hr (j : BelowIx2159 h) : (finRotate (4*h+1) j).val=(j.val+1)%(4*h+1) := allocRotateValue_next (by omega) j
+  have ht : (thirdRotate102 (4*h+1) i).val=(i.val+3)%(4*h+1) := by
+    simp only [thirdRotate102,Equiv.trans_apply]
+    rw [hr,hr,hr,Nat.mod_add_mod]
+    change (((i.val+1)%(4*h+1))+2)%(4*h+1)=_
+    rw [Nat.mod_add_mod]
+  have ht' : (thirdRotate102 (4*h+1) i).val=
+      if i.val+3<4*h+1 then i.val+3 else i.val+3-(4*h+1) := by
+    rw [ht]
+    split_ifs with hx
+    · exact Nat.mod_eq_of_lt hx
+    · rw [Nat.mod_eq_sub_mod (by omega : 4*h+1≤i.val+3)]
+      exact Nat.mod_eq_of_lt (by omega)
+  have h2 : thirdRotate102 (4*h+1) i = (⟨2,by omega⟩ : BelowIx2159 h) ↔ i.val=4*h := by
+    constructor
+    · intro e
+      have hv := congrArg Fin.val e
+      change (thirdRotate102 (4*h+1) i).val=2 at hv
+      rw [ht'] at hv
+      split_ifs at hv <;> omega
+    · intro e
+      apply Fin.ext
+      change (thirdRotate102 (4*h+1) i).val=2
+      rw [ht']
+      split_ifs <;> omega
+  have h3 : thirdRotate102 (4*h+1) i = (⟨3,by omega⟩ : BelowIx2159 h) ↔ i.val=0 := by
+    constructor
+    · intro e
+      have hv := congrArg Fin.val e
+      change (thirdRotate102 (4*h+1) i).val=3 at hv
+      rw [ht'] at hv
+      split_ifs at hv <;> omega
+    · intro e
+      apply Fin.ext
+      change (thirdRotate102 (4*h+1) i).val=3
+      rw [ht']
+      split_ifs <;> omega
+  unfold belowRho2159 belowPrimary2159
+  simp only [Equiv.trans_apply,Equiv.swap_apply_def,h2,h3]
+  by_cases hz : i.val=0
+  · simp [hz,show h≠0 by omega]
+  by_cases hf : i.val=4*h
+  · simp [hf,show h≠0 by omega]
+  simp only [hz,hf,ite_false]
+  exact ht'
+
+theorem below_next_val_2159 {h : ℕ} (hh : 2≤h) (i : BelowIx2159 h) :
+    (finRotate (4*h+1) i).val = if i.val+1<4*h+1 then i.val+1 else 0 := by
+  have hi := i.isLt
+  rw [allocRotateValue_next (by omega : 3≤4*h+1)]
+  split_ifs with hx
+  · exact Nat.mod_eq_of_lt hx
+  · rw [show i.val+1=4*h+1 by omega,Nat.mod_self]
+
+theorem below_prev_val_2159 {h : ℕ} (hh : 2≤h) (g : BelowIx2159 h) :
+    ((finRotate (4*h+1)).symm g).val = if g.val=0 then 4*h else g.val-1 := by
+  let i := (finRotate (4*h+1)).symm g
+  have hi := i.isLt
+  have he : (finRotate (4*h+1) i).val=g.val := congrArg Fin.val (Equiv.apply_symm_apply _ _)
+  rw [below_next_val_2159 hh] at he
+  change i.val = _
+  split_ifs at he with hh' <;> split_ifs <;> omega
+
+theorem below_primary_legal_2159 {h : ℕ} (hh : 2≤h) (i : BelowIx2159 h) :
+    i≠belowRho2159 h hh i ∧ finRotate (4*h+1) i≠belowRho2159 h hh i := by
+  have hi := i.isLt
+  constructor <;> intro e <;> have hv := congrArg Fin.val e
+  · rw [below_primary_fin_val_2159 hh] at hv
+    unfold belowPrimary2159 at hv
+    split_ifs at hv <;> omega
+  · rw [below_next_val_2159 hh,below_primary_fin_val_2159 hh] at hv
+    unfold belowPrimary2159 at hv
+    split_ifs at hv <;> omega
+#print axioms below_primary_fin_val_2159
+#print axioms below_primary_hit_2159
+#print axioms below_primary_legal_2159
+end RectangularH3.EarlyTransport46
+
+
+=== X2PaperFloorRoster2159 / h3-common-2159/FloorRoster/X2PaperFloorRoster2159.lean / SHA256 c96a1843331a489e4e4a9112e55142d22939796f3fba3d1987eeca100a469ccb ===
+import EarlyBalancedOwners100
+import Mathlib.Data.Nat.ModEq
+
+namespace RectangularH3.X2
+open RectangularH3.EarlyTransport46
+
+/-- The original §8.36 two adjacent balanced plane sizes control
+i.Out=g.Next. The natural dimensions here are literal intersection
+dimensions; the strict comparison is only needed when Ui is larger. -/
+theorem x2_paper_floor_outgoing2159 {a b R : ℕ} (ha : 0 < a)
+    (i g : Fin a) (hPair : b ≤ balancedOwner100 a R i +
+      balancedOwner100 a R (finRotate a i))
+    (hOut : b ≤ balancedOwner100 a R i +
+      balancedOwner100 a R (finRotate a g)) :
+    let M := balancedOwner100 a R
+    let d := M i + M (finRotate a i) - b
+    let o := M i + M (finRotate a g) - b
+    M i ≤ M g + 1 ∧ d ≤ o+1 ∧ (M g < M i → d≤o) := by
+  intro M d o
+  have hi := balanced_owner_bounds100 ha (R:=R) i
+  have hg := balanced_owner_bounds100 ha (R:=R) g
+  have hin := balanced_owner_bounds100 ha (R:=R) (finRotate a i)
+  have hgn := balanced_owner_bounds100 ha (R:=R) (finRotate a g)
+  have hip := balanced_owner_pair_bounds100 ha (R:=R) i
+  have hgp := balanced_owner_pair_bounds100 ha (R:=R) g
+  dsimp [M,d,o]
+  omega
+
+/-- Literal §8.37 cut: p=M−q−e, q=y/d, r=y%d,
+e=1 iff r>0. The (74) test is not strengthened in the zero-remainder
+case. It supplies both guarded bank budgets and the strict spare
+dimension used only when i.Out must also serve g.Next. -/
+theorem x2_paper_floor_marked_inputs2159 {a b R y : ℕ} (ha : 0 < a)
+    (i g : Fin a)
+    (hPair : b ≤ balancedOwner100 a R i + balancedOwner100 a R (finRotate a i))
+    (hOut : b ≤ balancedOwner100 a R i + balancedOwner100 a R (finRotate a g)) :
+    let M := balancedOwner100 a R
+    let d := M i + M (finRotate a i) - b
+    let o := M i + M (finRotate a g) - b
+    let q := y/d
+    let r := y%d
+    let e := if r=0 then 0 else 1
+    let p := M i-q-e
+    let K := b-M g
+    let single := if r=0 then d else r
+    2≤d →
+    d<K →
+    d < b-M (finRotate a g) →
+    K+3≤p →
+    (0<r → 2*d-r≤p) →
+    p+q+e=M i ∧ y=q*d+r ∧ r<d ∧ (e=0 ↔ r=0) ∧
+      single≤d ∧ 2*d-single≤p ∧ d<p ∧ d-single≤o ∧
+      d+o≤M i ∧ M i≤M g+1 ∧
+      (M g < M i → d-single<o ∧ d-single<K) := by
+  intro M d o q r e p K single hD hK hOther hBasic hMarked
+  obtain ⟨hGap,hOutD,hPositive⟩ := x2_paper_floor_outgoing2159 ha i g hPair hOut
+  change M i ≤ M g+1 at hGap
+  change d ≤ o+1 at hOutD
+  change M g < M i → d≤o at hPositive
+  have hr : r < d := Nat.mod_lt y (by omega)
+  have hy : y = q*d+r := by
+    change y = (y/d)*d+y%d
+    simpa only [Nat.mul_comm, Nat.add_comm] using (Nat.mod_add_div y d).symm
+  have hCap : d+o≤M i := by
+    change d+(M i+M (finRotate a g)-b)≤M i
+    omega
+  have hp : p+q+e=M i := by
+    change M i-q-e+q+e=M i
+    change K+3≤M i-q-e at hBasic
+    omega
+  refine ⟨hp,hy,hr,?_,?_,?_,by omega,?_,hCap,hGap,?_⟩
+  · by_cases h : r=0 <;> simp [e,h]
+  · by_cases h : r=0
+    · simp [single,h]
+    · simp only [single,if_neg h]
+      exact hr.le
+  · by_cases h : r=0
+    · simp only [single,if_pos h]
+      omega
+    · simp only [single,if_neg h]
+      exact hMarked (by omega)
+  · by_cases h : r=0
+    · simp [single,h]
+    · simp only [single,if_neg h]
+      omega
+  · intro h
+    have ho := hPositive h
+    by_cases hz : r=0
+    · simp only [single,if_pos hz,Nat.sub_self]
+      omega
+    · simp only [single,if_neg hz]
+      omega
+
+#print axioms x2_paper_floor_outgoing2159
+#print axioms x2_paper_floor_marked_inputs2159
+end RectangularH3.X2
+
+
+=== BelowQDonors2159 / h3-recover-2159/DonorsR3/BelowQDonors2159.lean / SHA256 ce95ccd08c6e19367f4024752828616f546936551b01c1a420a7c093d3b08752 ===
+import BelowQResidues2159
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.BigOperators.Fin
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators
+abbrev BelowDonor2159 (h : ℕ) := {i : BelowIx2159 h // belowPair2159 h i.val=1}
+private def belowDonorMap2159 (h : ℕ) (x : Fin h × Fin 2) : BelowDonor2159 h :=
+  ⟨⟨4*(x.1.val+1)-1+x.2.val, by have := x.1.isLt; have := x.2.isLt; omega⟩,
+    (below_pair_eq_one_2159 (by have := x.1.isLt; have := x.2.isLt; omega)).2 (by
+      change (0<4*(x.1.val+1)-1+x.2.val ∧ (4*(x.1.val+1)-1+x.2.val)%4=0) ∨ (4*(x.1.val+1)-1+x.2.val)%4=3
+      have hx := x.2.isLt
+      omega)⟩
+noncomputable def belowDonorEquiv2159 (h : ℕ) : Fin h × Fin 2 ≃ BelowDonor2159 h :=
+  Equiv.ofBijective (belowDonorMap2159 h) ⟨by
+    intro x y he
+    have hv := congrArg (fun i : BelowDonor2159 h => i.val.val) he
+    change 4*(x.1.val+1)-1+x.2.val=4*(y.1.val+1)-1+y.2.val at hv
+    have hx := x.2.isLt
+    have hy := y.2.isLt
+    exact Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega)),by
+    rintro ⟨⟨n,hn⟩,hb⟩
+    change belowPair2159 h n=1 at hb
+    rcases (below_pair_eq_one_2159 hn).1 hb with hz|hz
+    · let j : Fin h := ⟨n/4-1,by omega⟩
+      refine ⟨(j,1),Subtype.ext (Fin.ext ?_)⟩
+      change 4*(n/4-1+1)-1+1=n
+      omega
+    · let j : Fin h := ⟨n/4,by omega⟩
+      refine ⟨(j,0),Subtype.ext (Fin.ext ?_)⟩
+      change 4*(n/4+1)-1+0=n
+      omega⟩
+
+theorem below_donor_bit_2159 (h : ℕ) (x : Fin h × Fin 2) :
+    belowBit2159 ((belowDonorEquiv2159 h x).val.val)=x.2.val := by
+  change belowBit2159 (4*(x.1.val+1)-1+x.2.val)=x.2.val
+  have hx := x.2.isLt
+  unfold belowBit2159
+  split_ifs <;> omega
+
+theorem below_remnant_sum_2159 (h : ℕ) :
+    (∑ i : BelowDonor2159 h, (h+belowBit2159 i.val.val))=h*(2*h+1) := by
+  classical
+  rw [← Fintype.sum_equiv (belowDonorEquiv2159 h) (fun x => h+belowBit2159 ((belowDonorEquiv2159 h x).val.val)) (fun i : BelowDonor2159 h => h+belowBit2159 i.val.val) (fun _=>rfl)]
+  simp only [below_donor_bit_2159,Fintype.sum_prod_type,Fin.sum_univ_two,Fin.val_zero,Fin.val_one,
+    Nat.add_zero,Finset.sum_const,Finset.card_univ,Fintype.card_fin,Nat.nsmul_eq_mul]
+  congr 1; omega
+
+theorem below_bit_total_2159 (h : ℕ) : (∑ i : BelowIx2159 h,belowBit2159 i.val)=h := by
+  let z : BelowIx2159 h := ⟨0,by omega⟩
+  have hi (i : BelowIx2159 h) : belowBit2159 i.val+(if i=z then 1 else 0)=
+      (i.val+1+3)/4-(i.val+3)/4 := by
+    have hz : i=z ↔ i.val=0 := ⟨fun e=>congrArg Fin.val e,fun e=>Fin.ext e⟩
+    rw [if_congr hz rfl rfl]
+    unfold belowBit2159
+    split_ifs <;> omega
+  have hs := Finset.sum_congr (s₁:=Finset.univ) rfl (fun i _=>hi i)
+  rw [Finset.sum_add_distrib] at hs
+  have htel : (∑ i : BelowIx2159 h, ((i.val+1+3)/4-(i.val+3)/4))=h+1 := by
+    rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => (i+1+3)/4-(i+3)/4) (4*h+1)]
+    rw [Finset.sum_range_tsub (f:=fun i : ℕ=>(i+3)/4)
+      (fun _ _ hij => Nat.div_le_div_right (by omega)) (4*h+1)]
+    omega
+  have hz : (∑ i : BelowIx2159 h, if i=z then (1:ℕ) else 0)=1 := by simp
+  rw [hz,htel] at hs
+  omega
+#print axioms below_bit_total_2159
+#print axioms below_remnant_sum_2159
+end RectangularH3.EarlyTransport46
+
+
+=== BelowQBudgetArithmetic2159 / h3-recover-2159/BudgetR2/BelowQBudgetArithmetic2159.lean / SHA256 9b444993c006d5e7374ec5c9da259107c73cd167f9fbc075fd96f45a36a31847 ===
+import ThirdShiftCapacity102
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+namespace RectangularH3.EarlyTransport46
+open scoped Nat
+
+theorem below_special_slot_arith_2159 {h m : ℕ} (hh : 2≤h) (hm : 2*h+1≤m) :
+    (m+4*h-1)/(4*h)+2*((h*(2*h+1)+4*h-1)/(4*h))≤m := by
+  have hp : 0<4*h := by omega
+  have ha : 2*h+1≤4*((h+2)/2) := by omega
+  have hprod : h*(2*h+1)≤(4*h)*((h+2)/2) := by
+    calc
+      _ ≤ h*(4*((h+2)/2)) := Nat.mul_le_mul_left h ha
+      _ = _ := by ring
+  have hq : (h*(2*h+1)+4*h-1)/(4*h)≤(h+2)/2 := by
+    rw [←Nat.ceilDiv_eq_add_pred_div]
+    exact (_root_.ceilDiv_le_iff_le_mul hp).2 hprod
+  have hmprod : m≤(4*h)*(m-h-2) := by
+    exact (show m≤8*(m-h-2) by omega).trans
+      (Nat.mul_le_mul_right (m-h-2) (by omega))
+  have hq0 : (m+4*h-1)/(4*h)≤m-h-2 := by
+    rw [←Nat.ceilDiv_eq_add_pred_div]
+    exact (_root_.ceilDiv_le_iff_le_mul hp).2 hmprod
+  omega
+
+theorem below_regular_slot_arith_2159 {m t q0 q1 : ℕ} (hm : 5≤m) (ht : 7≤t)
+    (hq0 : q0≤m) (hq1 : q1≤m) :
+    (q0+t-1)/t+2*((q1+t-1)/t)≤m-1 := by
+  have h0 := directFour_ceil_width102 (by decide : 0<7) ht (show q0≤m+1 by omega)
+  have h1 := directFour_ceil_width102 (by decide : 0<7) ht (show q1≤m+1 by omega)
+  omega
+
+theorem below_signed_arith_2159 {h m U V : ℕ} (hh : 2≤h) (hm : 2*h+1≤m) (hS : U+V≤1) :
+    (((2*m-(m+U))*(2*m+4*h-((m+U)+(m+V))) : ℕ):ℤ) -
+      ((((4*h+1)*m+h)-(m+U)-(m+V) : ℕ):ℤ) ≤
+      if U+V=0 then ((m-h:ℕ):ℤ) else 0 := by
+  have hAm₂ : 3*m≤(4*h+1)*m := Nat.mul_le_mul_right m (by omega)
+  simp only [Nat.cast_mul,Nat.cast_sub (show m+U≤2*m by omega),
+    Nat.cast_sub (show (m+U)+(m+V)≤2*m+4*h by omega),
+    Nat.cast_sub (show m+V≤(4*h+1)*m+h-(m+U) by omega),
+    Nat.cast_sub (show m+U≤(4*h+1)*m+h by omega),Nat.cast_sub (show h≤m by omega)]
+  push_cast
+  by_cases hz : U+V=0
+  · have hU : U=0 := by omega
+    have hV : V=0 := by omega
+    rw [if_pos hz]
+    simp [hU,hV]; ring_nf; omega
+  · have hsum : (U:ℤ)+V=1 := by omega
+    have hnonneg : 0≤(U:ℤ)*(4*(h:ℤ)-1) := mul_nonneg (by positivity) (by omega)
+    have hmult := congrArg (fun x : ℤ => (m:ℤ)*x) hsum
+    have hmult' := congrArg (fun x : ℤ => (U:ℤ)*x) hsum
+    simp only [hz,if_false]
+    nlinarith only [hsum,hnonneg,hmult,hmult',show (2:ℤ)≤h by omega]
+#print axioms below_special_slot_arith_2159
+#print axioms below_regular_slot_arith_2159
+#print axioms below_signed_arith_2159
+end RectangularH3.EarlyTransport46
+
+
+=== X2PaperPhysicalOutgoing2159 / h3-common-2159/PhysicalOutgoingR2/X2PaperPhysicalOutgoing2159.lean / SHA256 e99ac2403eba0a96630a83fd0f3a38f4e5852254c53c9726f013066c4ce42519 ===
+import X2PaperFloorRoster2159
+import X2ConcreteOutNext2033
+import X2SelectOutgoingKernelGNext2033
+
+namespace RectangularH3.X2
+open Module Submodule LinearMap RectangularH3.EarlyTransport46
+
+variable {k E H V : Type*} [Field k] [Infinite k]
+  [AddCommGroup E] [Module k E] [FiniteDimensional k E]
+  [AddCommGroup H] [Module k H] [FiniteDimensional k H]
+  [AddCommGroup V] [Module k V]
+
+/-- Use the original floor owner sizes, not a postulated strict
+outgoing-rank guard. After the real Y is chosen, the one exact
+(77) kernel is extended so its physical Out is also g.Next.
+At the positive size difference there is an actual x in that same N
+with Y x≠0. The r=0 case uses WP=0, with no requirement for a
+fictitious star coordinate; Dstar can then be the zero map. -/
+theorem x2_paper_physical_outgoing2159 {a b R y : ℕ} (ha : 0<a)
+    (i g : Fin a)
+    (hPair : b≤balancedOwner100 a R i+balancedOwner100 a R (finRotate a i))
+    (hOut : b≤balancedOwner100 a R i+balancedOwner100 a R (finRotate a g))
+    (Ui Ug : Submodule k H) (J : E→ₗ[k] H) (hJ : Function.Injective J) (hJU : J.range=Ui)
+    (P : H→ₗ[k] V) (hPU : P.ker=Ug) (Y : E→ₗ[k] V) (hY : Function.Surjective Y)
+    (hJY : P.comp J=Y)
+    (W WP N₀ : Submodule k E) (D₀ Dstar : E→ₗ[k] E) :
+    let M := balancedOwner100 a R
+    let d := M i+M (finRotate a i)-b
+    let o := M i+M (finRotate a g)-b
+    let K := b-M g
+    let r := y%d
+    let single := if r=0 then d else r
+    let q := y/d
+    let e := if r=0 then 0 else 1
+    let p := M i-q-e
+    let W₀ := W.map D₀
+    let Wstar := W.map Dstar
+    let S := WP.map Dstar
+    2≤d → d<K → d<b-M (finRotate a g) → K+3≤p → (0<r → 2*d-r≤p) →
+    finrank k Ui=M i → finrank k Ug=M g → finrank k E=M i → finrank k V=K →
+    finrank k W=d → finrank k WP=d-single →
+    finrank k N₀=o → S≤N₀ → Disjoint N₀ W → N₀⊓W₀=⊥ → N₀⊓Wstar=S →
+    ∃ (N : Submodule k E) (Out : Submodule k H),
+      finrank k N=o ∧ S≤N ∧ Disjoint N W ∧ N⊓W₀=⊥ ∧ N⊓Wstar=S ∧
+      (finrank k Ug<finrank k Ui → ∃ x∈N,Y x≠0) ∧
+      finrank k Out=o+(finrank k H-finrank k Ui) ∧
+      (Out.mkQ.comp J).ker=N ∧ Out⊔Ui=⊤ ∧ Out⊔Ug=⊤ := by
+  intro M d o K r single q e p W₀ Wstar S hD hK hOther hBasic hMarked hUi hUg hE hV hW hWP
+    hN₀ hSN hNW hN0 hNS
+  obtain ⟨_,_,_,_,_,_,_,_,hCap,hDiff,hPos⟩ :=
+    x2_paper_floor_marked_inputs2159 (y:=y) ha i g hPair hOut hD hK hOther hBasic hMarked
+  change d+o≤M i at hCap
+  change M i≤M g+1 at hDiff
+  change M g<M i → d-single<o ∧ d-single<K at hPos
+  have hWL : finrank k W+o ≤ finrank k E := by rw [hW,hE]; exact hCap
+  have h0L : finrank k W₀+o ≤ finrank k E :=
+    (Nat.add_le_add_right (Submodule.finrank_map_le _ _) _).trans hWL
+  have hstarL : finrank k Wstar+o ≤ finrank k E :=
+    (Nat.add_le_add_right (Submodule.finrank_map_le _ _) _).trans hWL
+  have hS : finrank k S≤d-single := (Submodule.finrank_map_le _ _).trans_eq hWP
+  have hFinish (N : Submodule k E) (hN : finrank k N=o)
+      (hRank : finrank k Ui≤finrank k Ug+finrank k (N.map Y)) :
+      ∃ Out : Submodule k H, finrank k Out=o+(finrank k H-finrank k Ui) ∧
+        (Out.mkQ.comp J).ker=N ∧ Out⊔Ui=⊤ ∧ Out⊔Ug=⊤ := by
+    obtain ⟨O,hd,hRead,hSpanI,hSpanG⟩ :=
+      x2_concrete_out_next2033 Ui Ug N J hJ hJU P hPU Y hJY hRank
+    rw [hN] at hd
+    exact ⟨O,hd,hRead,hSpanI,hSpanG⟩
+  by_cases hLE : finrank k Ui≤finrank k Ug
+  · obtain ⟨O,hd,hRead,hSpanI,hSpanG⟩ := hFinish N₀ hN₀ (hLE.trans (Nat.le_add_right _ _))
+    exact ⟨N₀,O,hN₀,hSN,hNW,hN0,hNS,fun h=>((not_lt_of_ge hLE) h).elim,hd,hRead,hSpanI,hSpanG⟩
+  · have hlt : M g<M i := by rw [←hUg,←hUi]; omega
+    obtain ⟨hSO,hSK⟩ := hPos hlt
+    have hSV : finrank k S < finrank k V := hV.symm ▸ hS.trans_lt hSK
+    have hSS : S≤Wstar := hNS ▸ (inf_le_right : N₀⊓Wstar≤Wstar)
+    have hS0 : Disjoint S W₀ := (disjoint_iff.mpr hN0).mono_left hSN
+    obtain ⟨N,hN,hS',hW',h0',hstar',x,hx,hxY⟩ :=
+      select_outgoing_kernel_77_gnext2033 W W₀ Wstar S o Y hY hSV hSS (hNW.mono_left hSN) hS0
+        hWL h0L hstarL (hS.trans_lt hSO)
+    have hRankN : 0 < finrank k (N.map Y) := Module.finrank_pos_iff_exists_ne_zero.mpr
+      ⟨⟨Y x,⟨x,hx,rfl⟩⟩,fun h => hxY (congrArg Subtype.val h)⟩
+    obtain ⟨O,hd,hRead,hSpanI,hSpanG⟩ := hFinish N hN (by omega)
+    exact ⟨N,O,hN,hS',hW',h0',hstar',fun _=>⟨x,hx,hxY⟩,hd,hRead,hSpanI,hSpanG⟩
+
+#print axioms x2_paper_physical_outgoing2159
+end RectangularH3.X2
+
+
+=== BelowQ1320321104Live2159 / h3-root-2159/Scope132032/BelowQ1320321104Live2159.lean / SHA256 7cfb10fcd84093e1395b0781ebbf05a1292409dfcfd0b4f8cd5049498f8ae0ac ===
+import OfficialAfterA17FifthD9AndD71104
+
+namespace RectangularH3.Backwards107
+
+/-- Candidate exact a=13 residual in the unchanged 1104 prefix. -/
+theorem below_q_132032_point1104_live2159 :
+    Strict 13 20 32 ∧ scopeAfterA17FifthD9AndD71104 13 20 32 ∧
+      Cap scopeAfterA17FifthD9AndD71104 13 20 32 := by
+  have hcap (P : Scope) : Cap P 13 20 32 := fun _ _ => by decide +kernel
+  have hr : expected 13 20 32 = 133 := by decide
+  refine ⟨⟨by decide,by decide,by decide,by decide⟩,?_,hcap _⟩
+  norm_num [scopeAfterA17FifthD9AndD71104,case3aD7FixedRankHit1031,scopeAfterThirdWingA17FifthD91031,scopeAfterCase3aD9A17Fourth1031,case3aD9FixedRankHit1031,thirdWingA17FifthD9Hit1031,scopeAfterThirdWingA17Fourth1015,thirdWingA17FourthHit1015,scopeAfterCase3aTwoOddA17Third1000,sharedSpineCase3aTwoOddResidualHit1000,scopeAfterThirdWingA17Third0959,thirdWingA17ThirdHit0959,scopeAfterCase3aTwoAndHighInteger0941,sharedSpineCase3aHighIntegerHit0941,sharedSpineCase3aHighHit0848,scopeAfterCase3aTwoInteger0941,sharedSpineCase3aTwoIntegerHit0941,scopeAfterCase3aLowIntegerCombined0925,scopeBeforeCase3aLowIntegerCombined0925,sharedSpineCase3aLowIntegerHit0925,scopeAfterThirdWingA17First0925,thirdWingA17SecondHit0925,thirdWingA17FirstHit0910,deficit,
+    scopeBeforeCase3a0848,thirdWingA16FifthHit0828,scopeAfterWingA16Fourth0828,scopeAfterWingA16Third0808,thirdWingA16FourthHit0808,scopeAfterWingA16Second0749,thirdWingA16ThirdHit0749,scopeAfterWingA16First0734,scopeAfterAllPencilSpare0702,thirdWingA16FirstHit0718,thirdWingA16SecondHit0734,hcap,hr,afterHit,full,finiteNegative387HitNext,
+    thirdMatchingResidueHitNext,thirdPencilHitNext,thirdSpareOwnerHitNext,sixOneActualHit,
+    thirdG9PureHitNext,thirdArchiveBinaryHitNext,thirdWideNonFourHitNext,thirdDirectFourHitNext,
+    thirdAllFourHitNext,thirdArchiveOutsideHitNext,archiveWingConstructiveHitNext,
+    thirdWingG9PureHit2305,thirdWingThinA14FirstHit2329,thirdWingThinA14SecondHit2348,
+    thirdWingThinA15FirstHit0004,thirdWingThinA15SecondHit0004,thirdWingThinA15ThirdHit0024,
+    centeredSevenPairedHit0115,bandCheapHit0158,allPencilSpareHit0243,
+    ShortPencil.Wide.Certified,ShortPencil.Wide.Gate,ShortPencil.Wide.slots,
+    Packet.Multi.Spare.Slice,allBoundaryMatchingHit0702,Boundary.Matching.Covers,
+    Boundary.Matching.Gate,Boundary.Matching.maxOwners,L,Upper]
+
+
+
+#print axioms below_q_132032_point1104_live2159
+end RectangularH3.Backwards107
+
+
+=== X2PaperOriginalLabels2159 / h3-common-2159/OriginalLabelsR3/X2PaperOriginalLabels2159.lean / SHA256 d546be01d31943c7182594fbca1d771c67bbb3b9b7867dc9c9de0c037629e15a ===
+import X2PaperFloorRoster2159
+import Mathlib.Data.Fintype.EquivFin
+
+namespace RectangularH3.X2
+open RectangularH3.EarlyTransport46
+
+/-- The §8.37 basic, ordinary-extra and starred labels exhaust the
+original M_i physical sites. A star in the generalized raw source can
+be selected from an existing extra precisely when y_i>0. The
+zero-send owner has neither ordinary extras nor stars. -/
+theorem x2_paper_original_labels2159 (M d y : ℕ) (hd : 0<d)
+    (hPos : 0 < M-y/d-(if y%d=0 then 0 else 1)) :
+    let q := y/d
+    let r := y%d
+    let e := if r=0 then 0 else 1
+    let p := M-q-e
+    let single := if r=0 then d else r
+    Fintype.card (Fin p ⊕ (Fin q ⊕ Fin e))=M ∧
+      (Nonempty (Fin q⊕Fin e) ↔ 0<y) ∧
+      (Nonempty (Fin e) ↔ 0<r) ∧
+      (r=0 → d-single=0) ∧
+      (y=0 → q=0 ∧ e=0 ∧ p=M) := by
+  intro q r e p single
+  have hr : r<d := Nat.mod_lt y hd
+  have hy : r+d*q=y := Nat.mod_add_div y d
+  change 0<M-q-e at hPos
+  have hp : p+q+e=M := by
+    change M-q-e+q+e=M
+    omega
+  refine ⟨by simp only [Fintype.card_sum,Fintype.card_fin]; omega,?_,?_,?_,?_⟩
+  · constructor
+    · rintro ⟨x|x⟩
+      · have hq : 0<q := Nat.zero_lt_of_lt x.isLt
+        have hDQ : 1≤d*q := Nat.mul_pos hd hq
+        omega
+      · have he : 0<e := Nat.zero_lt_of_lt x.isLt
+        have hR : r≠0 := by intro hz; simp [e,hz] at he
+        omega
+    · intro h
+      by_cases hq : q=0
+      · have hR : r≠0 := by rw [hq,Nat.mul_zero,add_zero] at hy; omega
+        exact ⟨.inr ⟨0,by simp [e,hR]⟩⟩
+      · exact ⟨.inl ⟨0,Nat.pos_of_ne_zero hq⟩⟩
+  · constructor
+    · rintro ⟨x⟩
+      have he : 0<e := Nat.zero_lt_of_lt x.isLt
+      have hn : r≠0 := by intro h; simp [e,h] at he
+      exact Nat.pos_of_ne_zero hn
+    · intro h
+      exact ⟨⟨0,by simp [e,Nat.ne_of_gt h]⟩⟩
+  · intro h
+    simp [single,h]
+  · intro h
+    have hq : q=0 := by change y/d=0; rw [h,Nat.zero_div]
+    have hr₀ : r=0 := by change y%d=0; rw [h,Nat.zero_mod]
+    simp [p,e,hq,hr₀]
+
+/-- The deleted third axes in §8.36 are exactly the original two
+consecutive owners g and p=g−1, not additional formal directions.
+Fin c splits into those literal site indices and exactly ℓ_g axes. -/
+theorem x2_paper_original_third_split2159 {a b R c : ℕ}
+    (g p : Fin a) (hp : finRotate a p=g)
+    {F : Fin a → Type*} [∀u,Fintype (F u)]
+    (hCard : ∀ u,Fintype.card (F u)=balancedOwner100 a R u)
+    (hPair : b ≤ balancedOwner100 a R p+balancedOwner100 a R g)
+    (hC : balancedOwner100 a R p+balancedOwner100 a R g ≤ c) :
+    let ℓ := c-b-(balancedOwner100 a R p+
+      balancedOwner100 a R (finRotate a p)-b)
+    Nonempty (Fin c ≃ (F g ⊕ F p) ⊕ Fin ℓ) := by
+  intro ℓ
+  have hℓ : ℓ+balancedOwner100 a R g+balancedOwner100 a R p=c := by
+    dsimp [ℓ]
+    rw [hp]
+    omega
+  refine ⟨Fintype.equivOfCardEq ?_⟩
+  simp only [Fintype.card_fin,Fintype.card_sum,hCard]
+  omega
+
+/-- The existing balanced floor owner is exactly the original
+§8.36 decomposition R=a m+h, with the same remainder coordinate. -/
+theorem x2_paper_owner_decomposition2159 {a R : ℕ} (ha : 0<a) (i : Fin a) :
+    balancedOwner100 a R i =
+      R/a + (((i.val+1)*(R%a))/a-(i.val*(R%a))/a) := by
+  have hMul (v : ℕ) : v*R/a=v*(R/a)+(v*(R%a))/a := by
+    have hFact : v*R=a*(v*(R/a))+v*(R%a) := by
+      calc
+        v*R=v*(a*(R/a)+R%a) := congrArg (v*·) (by rw [Nat.add_comm,Nat.mod_add_div])
+        _=a*(v*(R/a))+v*(R%a) := by ring
+    rw [hFact,Nat.mul_add_div ha]
+  have hm : i.val*(R%a)/a ≤ (i.val+1)*(R%a)/a :=
+    Nat.div_le_div_right (Nat.mul_le_mul_right _ (Nat.le_succ _))
+  change ((i.val+1)*R)/a-(i.val*R)/a=_
+  calc
+    _ = ((i.val+1)*(R/a)+((i.val+1)*(R%a))/a) -
+        (i.val*(R/a)+(i.val*(R%a))/a) :=
+      congrArg₂ (·-·) (hMul (i.val+1)) (hMul i.val)
+    _ = _ := by
+      rw [show (i.val+1)*(R/a)=i.val*(R/a)+R/a by simp [Nat.add_mul]]
+      rw [Nat.add_assoc,Nat.add_sub_add_left,Nat.add_sub_assoc hm]
+
+/-- §8.49's strict d_i<K_{i+k+1}, together with the balanced original
+owners and d_i≥2, supplies the actual plane-size, pair and triple
+capacity gates of the existing cotype chart. -/
+theorem x2_paper_floor_cotype2159 {a b R : ℕ} (ha : 0<a) (g : Equiv.Perm (Fin a)) :
+    let M := balancedOwner100 a R
+    let d := fun u=> M u + M (finRotate a u)-b
+    let out := g.trans (finRotate a)
+    (∀ u,2≤d u) →
+    (∀ u,d u<b-M (out u)) →
+    (∀ u,M u≤b) ∧ (∀u v,b≤M u+M v) ∧
+      ∀u,M u+M (finRotate a u)+M (out u)≤2*b := by
+  intro M d out hD hOut
+  have hPair (u v : Fin a) : b≤M u+M v := by
+    have hn := balanced_owner_bounds100 ha (R:=R) (finRotate a u)
+    have hv := balanced_owner_bounds100 ha (R:=R) v
+    have hd := hD u
+    change 2≤M u+M (finRotate a u)-b at hd
+    change R/a≤M (finRotate a u) ∧ M (finRotate a u)≤R/a+1 at hn
+    change R/a≤M v ∧ M v≤R/a+1 at hv
+    omega
+  refine ⟨fun u=>?_,hPair,fun u=>?_⟩
+  · have h := hOut (out.symm u)
+    rw [Equiv.apply_symm_apply] at h
+    omega
+  · have h := hOut u
+    change M u+M (finRotate a u)-b < b-M (out u) at h
+    have hp := hPair u (finRotate a u)
+    omega
+
+#print axioms x2_paper_original_labels2159
+#print axioms x2_paper_original_third_split2159
+#print axioms x2_paper_owner_decomposition2159
+#print axioms x2_paper_floor_cotype2159
+end RectangularH3.X2
+
+
+=== BelowQAllocation2159 / h3-recover-2159/AllocationR2/BelowQAllocation2159.lean / SHA256 1800de86cbb7db72fe132ecf5561f7b450f54bc4a550e261f205b753bc6d1ebe ===
+import BelowQDonors2159
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+def belowClass2159 (h : ℕ) (i : BelowIx2159 h) : Fin 2 :=
+  ⟨belowPair2159 h i.val,by have := below_pair_le_one_2159 i.isLt; omega⟩
+def belowSpecial2159 (h : ℕ) (hh : 2≤h) : BelowIx2159 h := ⟨2,by omega⟩
+def belowM2159 (h m : ℕ) (i : BelowIx2159 h) := m+belowBit2159 i.val
+def belowBase2159 (h m : ℕ) (j : Fin 2) := if j=1 then m-h else m
+def belowAlloc2159 (h m : ℕ) (hh : 2≤h) (i g : BelowIx2159 h) : ℕ :=
+  (if g=belowRho2159 h hh i then belowBase2159 h m (belowClass2159 h i) else 0) +
+  (if g=belowSpecial2159 h hh ∧ belowClass2159 h i=1 then h+belowBit2159 i.val else 0)
+def belowQ2159 (h m : ℕ) (hh : 2≤h) (j : Fin 2) (g : BelowIx2159 h) : ℕ :=
+  (if belowClass2159 h ((belowRho2159 h hh).symm g)=j then belowBase2159 h m j else 0) +
+  (if g=belowSpecial2159 h hh ∧ j=1 then h*(2*h+1) else 0)
+
+theorem below_class_one_2159 {h : ℕ} (i : BelowIx2159 h) :
+    belowClass2159 h i=1 ↔ belowPair2159 h i.val=1 := by
+  exact ⟨fun e=>congrArg Fin.val e,fun e=>Fin.ext e⟩
+
+theorem below_zero_bit_2159 {h : ℕ} (i : BelowIx2159 h) (hi : belowClass2159 h i≠1) :
+    belowBit2159 i.val=0 := by
+  have hp : belowPair2159 h i.val≠1 := fun e => hi ((below_class_one_2159 i).2 e)
+  have hle := below_pair_le_one_2159 i.isLt
+  unfold belowPair2159 at hp hle
+  omega
+
+theorem below_allocation_row_2159 {h m : ℕ} (hh : 2≤h) (hm : h≤m) (i : BelowIx2159 h) :
+    (∑ g,belowAlloc2159 h m hh i g)=belowM2159 h m i := by
+  unfold belowAlloc2159 belowM2159 belowBase2159
+  rw [Finset.sum_add_distrib]
+  by_cases hi : belowClass2159 h i=1
+  · simp only [hi, and_true,if_true,Finset.sum_ite_eq',Finset.mem_univ]
+    omega
+  · simp only [hi,and_false,if_false,Finset.sum_ite_eq',Finset.mem_univ,Finset.sum_const_zero,add_zero]
+    rw [below_zero_bit_2159 i hi,add_zero]
+    rfl
+
+theorem below_allocation_col_2159 {h m : ℕ} (hh : 2≤h) (j : Fin 2) (g : BelowIx2159 h) :
+    (∑ i : {i : BelowIx2159 h // belowClass2159 h i=j}, belowAlloc2159 h m hh i.val g)=belowQ2159 h m hh j g := by
+  classical
+  let T := {i : BelowIx2159 h // belowClass2159 h i=j}
+  let ρ := belowRho2159 h hh
+  let u := ρ.symm g
+  have he (i : T) : g=ρ i.val ↔ i.val=u := by
+    constructor
+    · intro e
+      change i.val=ρ.symm g
+      rw [e,Equiv.symm_apply_apply]
+    · intro e
+      rw [e]
+      exact (Equiv.apply_symm_apply _ _).symm
+  unfold belowAlloc2159 belowQ2159
+  rw [Finset.sum_add_distrib]
+  have hp : (∑ i : T, if g=ρ i.val then belowBase2159 h m (belowClass2159 h i.val) else 0)=
+      if belowClass2159 h u=j then belowBase2159 h m j else 0 := by
+    by_cases hu : belowClass2159 h u=j
+    · rw [if_pos hu,Finset.sum_eq_single (⟨u,hu⟩ : T)]
+      · change (if g=ρ u then belowBase2159 h m (belowClass2159 h u) else 0)=_
+        rw [hu,show ρ u=g from Equiv.apply_symm_apply _ _,if_pos rfl]
+      · intro i _ hi
+        exact if_neg (fun e=>hi (Subtype.ext ((he i).1 e)))
+      · intro hx
+        exact False.elim (hx (Finset.mem_univ _))
+    · rw [if_neg hu]
+      apply Finset.sum_eq_zero
+      intro i _
+      apply if_neg
+      intro e
+      have h1 := i.property
+      rw [(he i).1 e] at h1
+      exact hu h1
+  rw [hp]
+  congr 1
+  by_cases hg : g=belowSpecial2159 h hh
+  · by_cases hj : j=1
+    · subst j
+      simp only [hg,true_and,if_true]
+      have hs (i : T) : belowClass2159 h i.val=1 := i.property
+      simp only [hs,if_true]
+      let et : T ≃ BelowDonor2159 h :=
+        { toFun := fun i=>⟨i.val, (below_class_one_2159 i.val).1 i.property⟩
+          invFun := fun i=>⟨i.val, (below_class_one_2159 i.val).2 i.property⟩
+          left_inv := fun _=>Subtype.ext rfl
+          right_inv := fun _=>Subtype.ext rfl }
+      exact (Fintype.sum_equiv et _ _ (fun _=>rfl)).trans (below_remnant_sum_2159 h)
+    · simp [hg,hj,show ∀ i:T,belowClass2159 h i.val≠1 by intro i e; exact hj (i.property.symm.trans e)]
+  · simp [hg]
+
+theorem below_allocation_chunks_2159 {h m : ℕ} (hh : 2≤h) (hm : 2*h+1≤m) (i g : BelowIx2159 h) :
+    belowAlloc2159 h m hh i g=0 ∨ (belowClass2159 h i).val+1≤belowAlloc2159 h m hh i g := by
+  have hd := (belowClass2159 h i).isLt
+  unfold belowAlloc2159 belowBase2159
+  split_ifs <;> omega
+
+theorem below_allocation_legal_2159 {h m : ℕ} (hh : 2≤h) (i g : BelowIx2159 h)
+    (hp : 0<belowAlloc2159 h m hh i g) : i≠g ∧ finRotate (4*h+1) i≠g := by
+  by_cases hg : g=belowRho2159 h hh i
+  · rw [hg]
+    exact below_primary_legal_2159 hh i
+  have he : g=belowSpecial2159 h hh ∧ belowClass2159 h i=1 := by
+    by_contra hnot
+    simp [belowAlloc2159,hg,hnot] at hp
+  have hv : g.val=2 := congrArg Fin.val he.1
+  have hi := i.isLt
+  have hc := (below_pair_eq_one_2159 i.isLt).1 ((below_class_one_2159 i).1 he.2)
+  constructor
+  · intro e
+    have hh' := congrArg Fin.val e
+    omega
+  · intro e
+    have hh' := congrArg Fin.val e
+    rw [below_next_val_2159 hh,hv] at hh'
+    split_ifs at hh'; omega
+#print axioms below_allocation_row_2159
+#print axioms below_allocation_col_2159
+#print axioms below_allocation_chunks_2159
+#print axioms below_allocation_legal_2159
+end RectangularH3.EarlyTransport46
+
+
+=== BelowQ132032P37Live2159 / h3-root-2159/Scope132032P37R2/BelowQ132032P37Live2159.lean / SHA256 fba5035b727a4d2a5641cf44e313c82d65eaec1d09c4b3c753cc15c717b3b8c9 ===
+import FirstAxis447CutPureRoster1858
+import BelowQ1320321104Live2159
+
+namespace RectangularH3.Backwards107
+open ShortPencil.Wide EarlyTransport46
+open scoped BigOperators
+set_option maxRecDepth 4000
+
+
+theorem below_q_132032_p37_live2159 :
+    Strict 13 20 32 ∧ scopeAfterG29D2425660203 13 20 32 ∧
+      Cap scopeAfterG29D2425660203 13 20 32 := by
+  obtain ⟨hs,h0,_⟩ := below_q_132032_point1104_live2159
+  have hr : expected 13 20 32 = 133 := by decide +kernel
+  have hcap (P : Scope) : Cap P 13 20 32 := fun _ _ => by decide +kernel
+  have h39 : ¬ higherWideSqrtHit1828 13 20 32 := by
+    intro h
+    exact (by decide : ¬ 350 ≤ 20) h.1
+  have h40 : ¬ sharedSpineCase3aHighHit0848 13 20 32 := by
+    norm_num [sharedSpineCase3aHighHit0848,L,deficit,hr]
+  have h41 : ¬ higherStaticBudgetHit2018 13 20 32 := by
+    rintro ⟨k,n,B,_,_,_,_,_,_,_,_,_,hbound,_,_⟩
+    norm_num [deficit,hr,L] at hbound
+  have h42 : ¬ wingA17Next5Hit2018 13 20 32 := by norm_num [wingA17Next5Hit2018]
+  have h43 : ¬ wingA17Next6Hit2018 13 20 32 := by norm_num [wingA17Next6Hit2018]
+  have h44 : ¬ wingA17LastHit2232 13 20 32 := by norm_num [wingA17LastHit2232]
+  have h45 : ¬ balancedQuotaHit2232 13 20 32 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 13) h.1
+  have h46 : ¬ d8PaperHit2232 13 20 32 := by norm_num [d8PaperHit2232,hr]
+  have h47 : ¬ adaptiveBalancedQuotaHit2258 13 20 32 := by
+    intro h
+    exact (by decide : ¬ 25 ≤ 13) h.1
+  have h48 : ¬ secondActualHit2258 13 20 32 := by
+    norm_num [secondActualHit2258,oddSecondActualHit2258,integerSecondActualHit2258,L,deficit,hr]
+  have h49 : ¬ remainderActualHit2258 13 20 32 := by
+    norm_num [remainderActualHit2258,L,deficit,hr]
+  have h50 : ¬ smallSecondActualHit2320 13 20 32 := by
+    norm_num [smallSecondActualHit2320,L,deficit,hr]
+  have h51 : ¬ oddPencilActualHit2320 13 20 32 := by
+    unfold oddPencilActualHit2320 OddGate2320
+    simp only [hr]
+    rintro (⟨_,_,t,u,_,hodd,_,hslot,hneed,_,_⟩ | ⟨_,hp,_⟩ | ⟨_,hp,hj⟩)
+    · norm_num [L] at hslot hneed
+      omega
+    · norm_num at hp
+    · obtain ⟨t,u,_,_,ht,_,hneed,_,_⟩ := hj
+      norm_num [L] at hneed
+      omega
+  have h52 : ¬ mixedPencilActualHit2342 13 20 32 := by
+    unfold mixedPencilActualHit2342 MixedThreeGate2342
+    simp only [hr]
+    rintro (⟨_,_,_,t,u,_,hodd,_,hslot,hneed,_,_⟩ | ⟨_,_,hp,_⟩ | ⟨_,_,hp,hj⟩)
+    · norm_num [L] at hslot hneed
+      omega
+    · norm_num at hp
+    · obtain ⟨t,u,_,_,ht,_,hneed,_,_⟩ := hj
+      norm_num [L] at hneed
+      omega
+  have h53 : ¬ d2Literal458Hit2342 13 20 32 := by unfold d2Literal458Hit2342; decide +kernel
+  have h54 : ¬ d2FirstPressureHit0005 13 20 32 := by unfold d2FirstPressureHit0005; decide +kernel
+  have h55 : ¬ d2SixElevenHit0005 13 20 32 := by unfold d2SixElevenHit0005; decide +kernel
+  have h56 : ¬ fixedBandHit0027 13 20 32 := by unfold fixedBandHit0027; decide +kernel
+  have h57 : ¬ fixedG29Hit0203 13 20 32 := by unfold fixedG29Hit0203; decide +kernel
+  have h58 : ¬ fixedD242566Hit0203 13 20 32 := by unfold fixedD242566Hit0203; decide +kernel
+  refine ⟨hs,?_,hcap _⟩
+  refine ⟨?_,hcap _,h58⟩
+  refine ⟨?_,hcap _,h57⟩
+  refine ⟨?_,hcap _,h56⟩
+  refine ⟨?_,hcap _,h55⟩
+  refine ⟨?_,hcap _,h54⟩
+  refine ⟨?_,hcap _,h53⟩
+  refine ⟨?_,hcap _,h52⟩
+  refine ⟨?_,hcap _,h51⟩
+  refine ⟨?_,hcap _,h50⟩
+  refine ⟨?_,hcap _,h49⟩
+  refine ⟨?_,hcap _,h48⟩
+  refine ⟨?_,hcap _,h47⟩
+  refine ⟨?_,hcap _,h46⟩
+  refine ⟨?_,hcap _,h45⟩
+  refine ⟨?_,hcap _,h44⟩
+  refine ⟨?_,hcap _,h43⟩
+  refine ⟨?_,hcap _,h42⟩
+  refine ⟨?_,hcap _,h41⟩
+  refine ⟨?_,hcap _,h40⟩
+  exact ⟨h0,hcap _,h39⟩
+
+
+
+
+#print axioms below_q_132032_p37_live2159
+end RectangularH3.Backwards107
+
+
+=== X2FixedReceiverTarget2113 / h3-common-2159/ReceiverTarget/X2FixedReceiverTarget2113.lean / SHA256 acbb1b19d7105bae1cd067c91e578c73269f08fd6f1f63c670bfaf64d34e7fd0 ===
+import X2CotypeTargetIntersection1949
+import X2CotypeOwnerRankTarget1949
+import X2CotypeOwnerFrameRange1858
+import X2CotypePhysicalTargetPoint1419
+
+namespace RectangularH3.X2
+open Matrix MvPolynomial Module LinearMap Submodule
+
+variable {K B T J A D E U WC N V₁ V₂ V₃ Ω : Type} [Field K]
+  [Fintype B] [Fintype T] [Fintype A] [Fintype D] [Fintype U] [Fintype E]
+  [Fintype N] [Fintype V₁] [Fintype V₂] [Fintype V₃]
+  [DecidableEq B] [DecidableEq T] [DecidableEq N]
+  [DecidableEq V₁] [DecidableEq V₂] [DecidableEq V₃]
+
+local notation "F" => (B⊕T)
+local notation "CN" => ((N ↪ (V₃ ⊕ V₁)) × (V₃ ⊕ V₁))
+local notation "CO" => ((N ↪ (V₃ ⊕ V₂)) × (V₃ ⊕ V₂))
+local notation "Slot" => CotypeOwnerSlot1444 B T J A D U E WC CN CO V₃
+
+/-- Supply the physical g frame at the unchanged local H₀ ambient
+point. Start with one original source slot bank; only target coefficients
+are selected, and the resulting injective frame spans exactly Ug. -/
+theorem x2_fixed_receiver_target2113
+    (t : Slot → K) (star : T) (e : F ≃ A ⊕ (D ⊕ U) ⊕ E)
+    (Own : Matrix N V₃ (MvPolynomial Ω K))
+    (Next : Matrix N V₁ (MvPolynomial Ω K))
+    (Out : Matrix N V₂ (MvPolynomial Ω K))
+    (x : Ω → K) (hs : (cotypeOwnerSource1444 t star e).det ≠ 0) :
+    let Ug := LinearMap.range (Own.map (eval x)).mulVecLin
+    let UN := LinearMap.range (Next.map (eval x)).mulVecLin
+    let UO := LinearMap.range (Out.map (eval x)).mulVecLin
+    let NB := (cotypeUniversalIntersection1352 Own Next).map (eval x)
+    let OB := (cotypeUniversalIntersection1352 Own Out).map (eval x)
+    Ug ⊔ UN = ⊤ → Ug ⊔ UO = ⊤ → Disjoint (Ug ⊓ UN) (Ug ⊓ UO) →
+    Fintype.card A = finrank K Ug + finrank K UN - finrank K (N → K) →
+    Fintype.card (D⊕U) = finrank K Ug + finrank K UO - finrank K (N → K) →
+    finrank K Ug = Fintype.card F →
+    ∃ v : Slot → K,
+      let Gmat := cotypeOwnerFrame1444 v star e NB OB (Own.map (eval x))
+      Function.Injective Gmat.mulVecLin ∧ Gmat.mulVecLin.range = Ug ∧
+      cotypeOwnerSource1444 v star e = cotypeOwnerSource1444 t star e ∧
+      (∀ l,v (.slope l) = t (.slope l)) ∧ (∀ l,v (.speed l) = t (.speed l)) ∧
+      (∀ l j,v (.third l j) = t (.third l j)) ∧ v .anchor = t .anchor := by
+  intro Ug UN UO NB OB hn ho hdis ha hd hm
+  have he : finrank K Ug = Fintype.card A + Fintype.card (D⊕U) + Fintype.card E := by
+    rw [hm,Fintype.card_congr e]
+    simp only [Fintype.card_sum,Nat.add_assoc]
+  obtain ⟨c,hc,hcn,hco,hce⟩ :=
+    x2_cotype_target_intersection1949 Ug UN UO hdis hn ho ha hd he
+  have hNB : NB.mulVecLin.range = Ug ⊓ UN := cotype_physical_target_point1419 Own Next x hn
+  have hOB : OB.mulVecLin.range = Ug ⊓ UO := cotype_physical_target_point1419 Own Out x ho
+  obtain ⟨X,Y,Z,hf⟩ := x2_cotype_owner_rank_target1949 t star e NB OB (Own.map (eval x)) hs c hc
+    (by rw [hNB]; exact hcn) (by rw [hOB]; exact hco) hce
+  let v := x2SetCotypeOwnerTarget1444 t X Y Z
+  let Gmat := cotypeOwnerFrame1444 v star e NB OB (Own.map (eval x))
+  have hI : Function.Injective Gmat.mulVecLin := hf
+  have hR : Gmat.mulVecLin.range ≤ Ug :=
+    x2_cotype_owner_frame_range1858 v star e NB OB _ (by rw [hNB]; exact inf_le_left)
+      (by rw [hOB]; exact inf_le_left)
+  have hD : finrank K Gmat.mulVecLin.range = finrank K Ug := by
+    rw [LinearMap.finrank_range_of_inj hI,Module.finrank_fintype_fun_eq_card,hm]
+  refine ⟨v,hI,Submodule.eq_of_le_of_finrank_le hR hD.ge,rfl,fun _ => rfl,fun _ => rfl,
+    fun _ _ => rfl,rfl⟩
+
+#print axioms x2_fixed_receiver_target2113
+end RectangularH3.X2
+
+
+=== BelowQ131932NoRoster2159 / h3-root-2159/NoRosterR2/BelowQ131932NoRoster2159.lean / SHA256 183847429274393b15b045ec4981c7988f11037fafa5c4ce51b64d7549a4c36e ===
+import PureNumericRoster1858
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+theorem below_q_13_20_32_no_roster_2159 : ¬ Nonempty (PureNumericRoster1858 13 20 32 133) := by
+  classical
+  rintro ⟨p⟩
+  let w (i : Fin 13) := p.w (p.d i)
+  let M := p.M
+  let s := finRotate 13
+  have hR : (∑ i,M i)=133 := p.hR
+  have hrot : (∑ i : Fin 13,M (s i))=133 :=
+    (Fintype.sum_equiv s _ _ (fun _=>rfl)).trans hR
+  have hp (i : Fin 13) : M i+M (s i)=20+w i := by
+    have hh : 20≤M i+M (s i) := by
+      simpa only [M,s,Equiv.symm_apply_apply,Nat.add_comm] using p.full (s i)
+    have hw : w i=M i+M (s i)-20 := p.weights i
+    omega
+  have hW : (∑ i,w i)=6 := by
+    have hh := Finset.sum_congr (s₁:=Finset.univ) rfl (fun i _=>hp i)
+    simp only [Finset.sum_add_distrib,hR,hrot,Finset.sum_const,Finset.card_univ,Fintype.card_fin,Nat.nsmul_eq_mul] at hh
+    omega
+  have hclass (j : Fin p.k) (f : Fin 13 → ℕ) :
+      (∑ u, f (p.cls j u).val) ≤ ∑ i, f i := by
+    calc
+      _ = ∑ i : {i : Fin 13 // p.d i=j}, f i.val := Fintype.sum_equiv (p.cls j) _ _ (fun _=>rfl)
+      _ ≤ _ := by
+        rw [← Finset.subtype_univ (fun i : Fin 13 => p.d i=j),Finset.sum_subtype_eq_sum_filter,Finset.sum_filter]
+        exact Finset.sum_le_sum (fun i _=>by split_ifs <;> omega)
+  have hwidth (j : Fin p.k) : p.w j≤1 := by
+    have hb := hclass j w
+    have hc : (∑ u : Fin (p.n j),w (p.cls j u).val)=p.n j*p.w j := by
+      calc
+        _ = ∑ _u : Fin (p.n j),p.w j := by
+          apply Finset.sum_congr rfl
+          intro u _
+          change p.w (p.d (p.cls j u).val)=p.w j
+          rw [(p.cls j u).property]
+        _ = _ := by simp
+    rw [hc,hW] at hb
+    have hn := p.hn j
+    by_contra! hbad
+    have ht := Nat.mul_le_mul hn (show 2≤p.w j by omega)
+    omega
+  obtain ⟨j,hj⟩ : ∃ j,p.w j=1 := by
+    by_contra! hz
+    have h0 (i : Fin 13) : w i=0 := by
+      have ha := hwidth (p.d i)
+      have hb := hz (p.d i)
+      change p.w (p.d i)=0
+      omega
+    simp [h0] at hW
+  have hsq (i : Fin 13) : (w i:ℤ)*((M i:ℤ)-M (s i))=
+      ((M i:ℤ)-10)^2-((M (s i):ℤ)-10)^2 := by
+    have hz : (M i:ℤ)+M (s i)=20+(w i:ℤ) := by exact_mod_cast hp i
+    have hh := congrArg (fun q:ℤ => q*((M i:ℤ)-M (s i))) hz
+    nlinarith only [hh]
+  have hWeighted : (∑ i, (w i*M i)) = ∑ i, (w i*M (s i)) := by
+    have hs := Finset.sum_congr (s₁:=Finset.univ) rfl (fun i _=>hsq i)
+    simp only [mul_sub,Finset.sum_sub_distrib] at hs
+    have hr : (∑ i : Fin 13, ((M (s i):ℤ)-10)^2)=∑ i : Fin 13, ((M i:ℤ)-10)^2 :=
+      Fintype.sum_equiv s _ _ (fun _=>rfl)
+    rw [hr,sub_self] at hs
+    have hz : ((∑ i, (w i*M i) : ℕ):ℤ)=((∑ i, (w i*M (s i)) : ℕ):ℤ) := by
+      simpa only [Nat.cast_sum,Nat.cast_mul] using sub_eq_zero.mp hs
+    exact_mod_cast hz
+  have h63 : (∑ i, (w i*M i))=63 := by
+    have he (i : Fin 13) : w i*(M i+M (s i))=21*w i := by
+      rw [hp]
+      have hh : w i=0 ∨ w i=1 := by have := hwidth (p.d i); change p.w (p.d i)=0 ∨ p.w (p.d i)=1; omega
+      rcases hh with e|e <;> simp [e]
+    have hs := Finset.sum_congr (s₁:=Finset.univ) rfl (fun i _=>he i)
+    simp only [Nat.mul_add,Finset.sum_add_distrib,← Finset.mul_sum,hW,←hWeighted] at hs
+    omega
+  have hb := hclass j (fun i => w i*M i)
+  have heu : (∑ u : Fin (p.n j), (w (p.cls j u).val*M (p.cls j u).val))=∑ u : Fin (p.n j),M (p.cls j u).val := by
+    apply Finset.sum_congr rfl
+    intro u _
+    change p.w (p.d (p.cls j u).val)*M (p.cls j u).val=M (p.cls j u).val
+    rw [(p.cls j u).property,hj,one_mul]
+  change (∑ u : Fin (p.n j), (w (p.cls j u).val*M (p.cls j u).val)) ≤ ∑ i, (w i*M i) at hb
+  rw [heu,h63] at hb
+  change (∑ u : Fin (p.n j),p.M (p.cls j u).val)≤63 at hb
+  rw [p.balance j] at hb
+  have h78 : 78≤∑ g,p.Q j g := by
+    have hh : (∑ _g : Fin 13, (6:ℕ))≤∑ g,p.Q j g := by
+      apply Finset.sum_le_sum
+      intro g _
+      simpa only [hj] using p.hminQ j g
+    simpa using hh
+  omega
+#print axioms below_q_13_20_32_no_roster_2159
+end RectangularH3.EarlyTransport46
+
+
+=== BelowQ132032P12Live2159 / h3-root-2159/Scope132032P12/BelowQ132032P12Live2159.lean / SHA256 61329e0da945e92e8ee76b388b1b765e8b97f44a47c6f7e831e3ce89a2a82bc8 ===
+import BelowQ132032P37Live2159
+import BelowQ131932NoRoster2159
+import FirstAxis10BelowSplitCut2113
+namespace RectangularH3.Backwards107
+open EarlyTransport46
+theorem below_q_132032_p12_live2159 : Strict 13 20 32 ∧
+    scopeAfterFirstAxis10BelowSplit2113 13 20 32 ∧ Cap scopeAfterFirstAxis10BelowSplit2113 13 20 32 := by
+  obtain ⟨hs,hp,hc⟩ := below_q_132032_p37_live2159
+  have hr : expected 13 20 32=133 := by decide +kernel
+  have hC (P : Scope) : Cap P 13 20 32 := fun _ _ => by decide +kernel
+  have hD : ¬fixedD242772Hit0203 13 20 32 := by unfold fixedD242772Hit0203; decide +kernel
+  have hG : ¬thirdG9WideBudget1818 13 20 32 := by
+    rintro ⟨u,q,v,t,h⟩
+    have hn := h.tmin
+    have ha := h.amin
+    have ht : t=6 := by omega
+    subst t
+    have hg := h.gap
+    norm_num [hr,L] at hg
+  have hCent : ¬centered157Hit1818 13 20 32 := by unfold centered157Hit1818; decide +kernel
+  have h0 : scopeAfterP38WideG9Centered1571818 13 20 32 :=
+    (g9_wide_budget_native_scope_exact1818 hs).mpr ⟨⟨hp,hc,hD⟩,hC _,hG,hCent⟩
+  have h1n : ¬centeredPureQuotaPairHit1858 13 20 32 := by
+    unfold centeredPureQuotaPairHit1858; decide +kernel
+  have h1 : scopeAfterCenteredPureQuotaPair1858 13 20 32 := ⟨h0,hC _,h1n⟩
+  have h2n : ¬evenPureQuotaHit1858 13 20 32 := by
+    rintro ⟨n,m0,m1,q0,q1,hA,hN⟩
+    omega
+  have h2 : scopeAfterEvenPureQuota1858 13 20 32 := ⟨h1,hC _,h2n⟩
+  have h3n : ¬pureNumericRosterHit1858 13 20 32 := by
+    intro h
+    rw [pureNumericRosterHit1858,hr] at h
+    exact below_q_13_20_32_no_roster_2159 h
+  have h3 : scopeAfterPureNumericRoster1858 13 20 32 := ⟨h2,hC _,h3n⟩
+  have h4n : ¬firstAxis447Hit1858 13 20 32 := by unfold firstAxis447Hit1858; decide +kernel
+  have hp4 : scopeAfterFirstAxis4471858 13 20 32 := ⟨h3,hC _,h4n⟩
+  have hn5 : ¬firstAxis469Hit2033 13 20 32 := by unfold firstAxis469Hit2033; decide +kernel
+  have hp5 : scopeAfterFirstAxis4692033 13 20 32 := ⟨hp4,hC _,hn5⟩
+  have hn6 : ¬firstAxis7ShortShiftHit2033 13 20 32 := by rintro ⟨m,_,ha,_,_⟩; omega
+  have hp6 : scopeAfterFirstAxis7ShortShift2033 13 20 32 := ⟨hp5,hC _,hn6⟩
+  have hn7 : ¬evenShortShiftHit2033 13 20 32 := by
+    rintro ⟨m,_,_,hb,_,hR⟩
+    have hm : m=10 := by omega
+    subst m
+    norm_num [hr] at hR
+  have hp7 : scopeAfterEvenShortShift2033 13 20 32 := ⟨hp6,hC _,hn7⟩
+  have hn8 : ¬evenT2ShiftHit2113 13 20 32 := by rintro ⟨m,_,_,hb,hc,_⟩; omega
+  have hp8 : scopeAfterEvenT2Shift2113 13 20 32 := ⟨hp7,hC _,hn8⟩
+  have hn9 : ¬firstAxis556Hit2113 13 20 32 := by unfold firstAxis556Hit2113; decide +kernel
+  have hp9 : scopeAfterFirstAxis5562113 13 20 32 := ⟨hp8,hC _,hn9⟩
+  have hn10 : ¬odd7ShortShiftHit2113 13 20 32 := by rintro ⟨m,_,ha,_,_⟩; omega
+  have hp10 : scopeAfterOdd7ShortShift2113 13 20 32 := ⟨hp9,hC _,hn10⟩
+  have hn11 : ¬firstAxis9BelowSplitHit2113 13 20 32 := by rintro ⟨m,_,_,ha,_,_⟩; omega
+  have hp11 : scopeAfterFirstAxis9BelowSplit2113 13 20 32 := ⟨hp10,hC _,hn11⟩
+  have hn12 : ¬firstAxis10BelowSplitHit2113 13 20 32 := by rintro ⟨m,_,_,ha,_,_⟩; omega
+  exact ⟨hs,⟨hp11,hC _,hn12⟩,hC _⟩
+#print axioms below_q_132032_p12_live2159
+end RectangularH3.Backwards107
+
+
+=== BelowQPhysical2159 / h3-recover-2159/PhysicalR3/BelowQPhysical2159.lean / SHA256 f79c8b5e2af846680cef6968292d4ab0568f0ec8f39477fbe9f4c430ac278a80 ===
+import BelowQAllocation2159
+import BelowQBudgetArithmetic2159
+import ThirdPurePlanOfGroupedNext
+import OuterShiftBudget2033
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+theorem grid_below_q_symbolic_2159 {h m : ℕ} (hh : 2≤h) (hm : 2*h+1≤m)
+    (hu : m≤2*h*h+2*h) : GridSpan (4*h+1) (2*m) (2*m+4*h) ((4*h+1)*m+h) := by
+  let a := 4*h+1
+  let z := belowSpecial2159 h hh
+  let ρ := belowRho2159 h hh
+  let M := belowM2159 h m
+  let d := belowClass2159 h
+  let Q := belowQ2159 h m hh
+  let S (g : BelowIx2159 h) := belowPrevPair2159 h g.val
+  let t (g : BelowIx2159 h) := 2*m+4*h-(M g+M ((finRotate a).symm g))
+  have hbit (i : BelowIx2159 h) : belowBit2159 i.val≤1 := by unfold belowBit2159; split_ifs <;> omega
+  have hM (i : BelowIx2159 h) : M i=m+belowBit2159 i.val := rfl
+  have hS (g : BelowIx2159 h) : S g=belowBit2159 g.val+belowBit2159 ((finRotate a).symm g).val := by
+    unfold S belowPrevPair2159 a
+    rw [below_prev_val_2159 hh]
+  have hSn (g : BelowIx2159 h) : belowPair2159 h ((finRotate a).symm g).val=S g := by
+    unfold belowPair2159
+    rw [←below_next_val_2159 hh,Equiv.apply_symm_apply,hS]
+    exact Nat.add_comm _ _
+  have hSle (g : BelowIx2159 h) : S g≤1 :=
+    hSn g ▸ below_pair_le_one_2159 ((finRotate a).symm g).isLt
+  have ht (g : BelowIx2159 h) : t g=4*h-S g := by
+    unfold t
+    rw [hM,hM,hS]
+    omega
+  have htotal : (∑ i,M i)=a*m+h := by
+    simp only [M,belowM2159,Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,
+      Fintype.card_fin,Nat.nsmul_eq_mul,below_bit_total_2159,a,BelowIx2159]
+  have hzS : S z=0 := by
+    change belowPrevPair2159 h 2=0
+    exact (below_prev_pair_zero_2159 hh (by omega)).2 (by decide)
+  have hzBit : belowBit2159 z.val=0 := by change belowBit2159 2=0; decide
+  have hgClass (g : BelowIx2159 h) : d (ρ.symm g)=1 ↔ S g=0 ∧ g≠z := by
+    let i := ρ.symm g
+    have hv : belowPrimary2159 h i.val=g.val := by
+      rw [←below_primary_fin_val_2159 hh]
+      exact congrArg Fin.val (Equiv.apply_symm_apply ρ g)
+    have hp := below_primary_hit_2159 hh i.isLt
+    rw [hv] at hp
+    change (S g=0 ∧ g.val≠2 ↔ belowPair2159 h i.val=1) at hp
+    rw [below_class_one_2159]
+    exact hp.symm.trans (and_congr_right (fun _ => ⟨fun hn he => hn (congrArg Fin.val he),
+      fun hn he => hn (Fin.ext he)⟩))
+  have hdZ : d (ρ.symm z)=0 := by
+    have hn : d (ρ.symm z)≠1 := fun he => ((hgClass z).1 he).2 rfl
+    have hh' := (d (ρ.symm z)).isLt
+    apply Fin.ext
+    have hn' : (d (ρ.symm z)).val≠1 := fun he => hn (Fin.ext he)
+    change (d (ρ.symm z)).val=0
+    omega
+  have hQz0 : Q 0 z=m := by
+    change (if d (ρ.symm z)=0 then belowBase2159 h m 0 else 0)+(if z=z ∧ (0:Fin 2)=1 then h*(2*h+1) else 0)=m
+    simp [hdZ,belowBase2159]
+  have hQz1 : Q 1 z=h*(2*h+1) := by
+    change (if d (ρ.symm z)=1 then belowBase2159 h m 1 else 0)+(if z=z ∧ (1:Fin 2)=1 then h*(2*h+1) else 0)=h*(2*h+1)
+    simp [hdZ]
+  have hQregular (g : BelowIx2159 h) (hg : g≠z) (j : Fin 2) : Q j g≤m := by
+    change (if d (ρ.symm g)=j then (if j=1 then m-h else m) else 0) +
+      (if g=z ∧ j=1 then h*(2*h+1) else 0)≤m
+    simp only [hg,false_and,if_false,add_zero]
+    split_ifs <;> omega
+  have hQpositive (g : BelowIx2159 h) (hg : S g=0) : m-h≤Q 1 g := by
+    by_cases hz : g=z
+    · subst g
+      rw [hQz1]
+      have he : 2*h*h+2*h = h*(2*h+1)+h := by ring
+      omega
+    · have he := (hgClass g).2 ⟨hg,hz⟩
+      change m-h≤(if d (ρ.symm g)=1 then (if (1:Fin 2)=1 then m-h else m) else 0) +
+        (if g=z ∧ (1:Fin 2)=1 then h*(2*h+1) else 0)
+      simp [he,hz]
+  let plan := purePlans98_of_grouped_next d (belowAlloc2159 h m hh) M Q Fin.val
+    (fun i g => i≠g ∧ finRotate a i≠g)
+    (below_allocation_row_2159 hh (by omega)) (below_allocation_col_2159 hh)
+    (below_allocation_chunks_2159 hh hm) (below_allocation_legal_2159 hh)
+  apply grid_of_canonical_pure_physical_plan101 (by dsimp [a]; omega : 3≤a) M
+    (roster_of_count102 M htotal) d Q Fin.val plan
+  · intro g
+    rw [hM]
+    have := hbit g
+    omega
+  · intro g
+    have hg := hSle g
+    rw [hS] at hg
+    rw [hM,hM]
+    omega
+  · intro g
+    rw [hM,hM]
+    omega
+  · intro i
+    have hi := hbit (finRotate (4*h+1) i)
+    change 2*m-(m+belowBit2159 (finRotate (4*h+1) i).val)+belowPair2159 h i.val=m+belowBit2159 i.val
+    unfold belowPair2159
+    rw [←below_next_val_2159 hh]
+    omega
+  · intro g j
+    change 2*j.val+1≤t g
+    rw [ht]
+    have := hSle g
+    have := j.isLt
+    omega
+  · intro g
+    change (∑ j : Fin 2,(j.val+1)*((Q j g+t g-1)/t g))≤2*m-M g
+    rw [Fin.sum_univ_two]
+    simp only [Fin.val_zero,Fin.val_one,zero_add,one_mul]
+    change (Q 0 g+t g-1)/t g+2*((Q 1 g+t g-1)/t g)≤2*m-M g
+    by_cases hz : g=z
+    · subst g
+      rw [hQz0,hQz1,ht,hzS,Nat.sub_zero,hM,hzBit]
+      rw [show 2*m-(m+0)=m by omega]
+      exact below_special_slot_arith_2159 hh hm
+    · have hcap : m-1≤2*m-M g := by rw [hM]; have := hbit g; omega
+      exact (below_regular_slot_arith_2159 (by omega) (by rw [ht]; have := hSle g; omega)
+        (hQregular g hz 0) (hQregular g hz 1)).trans hcap
+  · intro g
+    rw [htotal,Fin.sum_univ_two]
+    simp only [Fin.val_zero,Fin.val_one, zero_mul,one_mul,zero_add]
+    change ((((2*m-M g)*t g:ℕ)):ℤ)-((a*m+h-M g-M ((finRotate a).symm g):ℕ):ℤ)≤(Q 1 g:ℤ)
+    have hb := below_signed_arith_2159 hh hm (show belowBit2159 g.val+belowBit2159 ((finRotate a).symm g).val≤1 by rw [←hS]; exact hSle g)
+    rw [←hS] at hb
+    have hfin : (if S g=0 then ((m-h:ℕ):ℤ) else 0)≤(Q 1 g:ℤ) := by
+      split_ifs with hg
+      · exact_mod_cast hQpositive g hg
+      · exact Int.natCast_nonneg (Q 1 g)
+    have hx' : (((2*m-M g)*t g : ℕ):ℤ)-((a*m+h-M g-M ((finRotate a).symm g):ℕ):ℤ)≤(if S g=0 then ((m-h:ℕ):ℤ) else 0) := by
+      simpa only [t,hM,a] using hb
+    exact hx'.trans hfin
+#print axioms grid_below_q_symbolic_2159
+end RectangularH3.EarlyTransport46
+
+
+=== OfficialAfterBelowQSymbolic2159 / h3-root-2159/BelowQCut/OfficialAfterBelowQSymbolic2159.lean / SHA256 c491546d781cda0e012c51d5eb7408334c292c55561dc602d3e6eefda06c4db7 ===
+import BelowQPhysical2159
+import BelowQRank2159
+import BelowQ132032P12Live2159
+import FirstAxis10BelowSplitCut2113
+namespace RectangularH3.Backwards107
+
+def belowQSymbolicHit2159 : Scope := fun a b c =>
+  ∃ h m : ℕ, 2≤h ∧ 2*h+1≤m ∧ m≤2*h*h+2*h ∧ (h-1)*(8*h-1)<5*m ∧
+    a=4*h+1 ∧ b=2*m ∧ c=2*m+4*h
+
+theorem valid_below_q_symbolic2159 : Valid belowQSymbolicHit2159 := by
+  rintro a b c _ ⟨h,m,hh,hm,hu,hr,rfl,rfl,rfl⟩
+  change GridSpan (4*h+1) (2*m) (2*m+4*h) (expected (4*h+1) (2*m) (2*m+4*h))
+  rw [(expected_below_q_symbolic_2159 hh hm hu).mpr hr]
+  exact EarlyTransport46.grid_below_q_symbolic_2159 hh hm hu
+
+abbrev scopeAfterBelowQSymbolic2159 :=
+  afterHit scopeAfterFirstAxis10BelowSplit2113 belowQSymbolicHit2159
+
+theorem official_after_below_q_symbolic2159 : H3Exact ↔ Ends scopeAfterBelowQSymbolic2159 :=
+  official_after_first_axis10_below_split2113.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_below_q_symbolic2159)).trans all_iff_ends)
+
+theorem below_q_symbolic_nonempty2159 : Strict 13 20 32 ∧
+    scopeAfterFirstAxis10BelowSplit2113 13 20 32 ∧ Cap scopeAfterFirstAxis10BelowSplit2113 13 20 32 ∧
+      ¬scopeAfterBelowQSymbolic2159 13 20 32 := by
+  obtain ⟨hs,hp,hc⟩ := below_q_132032_p12_live2159
+  refine ⟨hs,hp,hc,fun he => he.2.2 ?_⟩
+  exact ⟨3,10,by decide,by decide,by decide,by decide,rfl,rfl,rfl⟩
+#print axioms valid_below_q_symbolic2159
+#print axioms official_after_below_q_symbolic2159
+#print axioms below_q_symbolic_nonempty2159
+end RectangularH3.Backwards107
+
+
+=== X2SameReceiverTop2159 / h3-common-2159/ReceiverTop/X2SameReceiverTop2159.lean / SHA256 0df6309c0ff60da4cd75a3fe9f43a448c711fea96ff058ec0be2823c44965a80 ===
+import X2PhysicalProjectionAlign2033
+
+namespace RectangularH3.X2
+open LinearMap
+
+variable {K H Top Tail F V : Type*} [Field K]
+  [AddCommGroup H] [Module K H] [AddCommGroup Top] [Module K Top]
+  [AddCommGroup Tail] [Module K Tail] [AddCommGroup F] [Module K F]
+  [AddCommGroup V] [Module K V]
+
+/-- With SY fixed by the finite physical witness family, changing the
+actual g frame within the same Ug to fit its source/outgoing banks
+does not invalidate the pivot. The actual original P_g is identified
+with the new normalized quotient, not a free choice of projection. -/
+theorem x2_same_receiver_top_and_quot2159
+    (SY : H ≃ₗ[K] Top × Tail) (Jref Jg : F →ₗ[K] H)
+    (hRef : Function.Bijective (frameTop0203 SY Jref))
+    (hJg : Function.Injective Jg) (hU : Jref.range=Jg.range)
+    (Pg : H→ₗ[K] V) (hPg : Function.Surjective Pg) (hKer : Pg.ker=Jref.range) :
+    ∃ hp : Function.Bijective (frameTop0203 SY Jg),
+      ∃ A : Tail ≃ₗ[K] V, A.toLinearMap.comp (actualNormalizedQuot0203 SY Jg hp)=Pg := by
+  have hp : Function.Bijective (frameTop0203 SY Jg) := by
+    constructor
+    · intro x y hxy
+      have hx : Jg x ∈ Jref.range := hU.symm ▸ (show Jg x ∈ Jg.range from ⟨x,rfl⟩)
+      have hy : Jg y ∈ Jref.range := hU.symm ▸ (show Jg y ∈ Jg.range from ⟨y,rfl⟩)
+      obtain ⟨x',hx⟩ := hx
+      obtain ⟨y',hy⟩ := hy
+      have hh : frameTop0203 SY Jref x'=frameTop0203 SY Jref y' := by
+        change (SY (Jref x')).1=(SY (Jref y')).1
+        rw [hx,hy]
+        exact hxy
+      exact hJg (hx.symm.trans ((congrArg Jref (hRef.1 hh)).trans hy))
+    · intro z
+      obtain ⟨x,hx⟩ := hRef.2 z
+      have hMem : Jref x ∈ Jg.range := hU ▸ (show Jref x ∈ Jref.range from ⟨x,rfl⟩)
+      obtain ⟨y,hy⟩ := hMem
+      refine ⟨y,?_⟩
+      change (SY (Jg y)).1=z
+      rw [hy]
+      exact hx
+  exact ⟨hp,x2_physical_projection_align2033 SY Jg hp Pg hPg (hKer.trans hU)⟩
+
+#print axioms x2_same_receiver_top_and_quot2159
+end RectangularH3.X2
+
+
+=== Odd6ShortShift2159 / h3-g9-2159/Odd6ShortShift2159.lean / SHA256 c43186145c0987451fbfb4d02e88757ec8fa16edfe2fbfa752ca6e7107c88416 ===
+import OuterShiftBudget2033
+
+namespace RectangularH3.EarlyTransport46
+open scoped BigOperators
+
+private def odd6u2159 (i : Fin 6) : ℕ :=
+  if i.val=0 then 0 else 1
+private def odd6d2159 (i : Fin 6) : Fin 2 :=
+  (#[0,1,1,1,1,0] : Array (Fin 2))[i.val]!
+
+private theorem odd6u_bound2159 : ∀ i,odd6u2159 i≤1 := by decide +kernel
+private theorem odd6u_sum2159 : (∑ i,odd6u2159 i)=5 := by decide +kernel
+private theorem odd6d_exact2159 : ∀ i,
+    (odd6d2159 i).val=odd6u2159 i+odd6u2159 (finRotate 6 i)-1 := by decide +kernel
+private theorem odd6prev2159 : ∀ g : Fin 6, 1≤odd6u2159 g+odd6u2159 ((finRotate 6).symm g) := by decide +kernel
+private theorem odd6case2159 : ∀ g : Fin 6,
+    let i := (thirdRotate102 6).symm g
+    let U := odd6u2159 g
+    let V := odd6u2159 ((finRotate 6).symm g)
+    let D := (odd6d2159 i).val
+    (U=0 ∧ V=1 ∧ D=1 ∧ odd6u2159 i=1) ∨ (U=1 ∧ V=0 ∧ D=1) ∨ (U=1 ∧ V=1) := by decide +kernel
+
+private theorem odd6_signed_budget2159 (m U V D u : ℕ)
+    (hs : (U=0 ∧ V=1 ∧ D=1 ∧ u=1) ∨ (U=1 ∧ V=0 ∧ D=1) ∨ (U=1 ∧ V=1)) :
+    ((m:ℤ)+1-U)*(6-(U:ℤ)-V) - (4*(m:ℤ)+5-U-V) ≤ (D:ℤ)*((m:ℤ)+u) := by
+  rcases hs with ⟨rfl,rfl,rfl,rfl⟩ | ⟨rfl,rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · norm_num
+    ring_nf
+    omega
+  · norm_num
+    have hu : (0:ℤ) ≤ u := by positivity
+    linarith
+  · norm_num
+    have hh : (0:ℤ)≤(D:ℤ)*((m:ℤ)+u) := by positivity
+    linarith
+
+theorem grid_6_odd_short_shift2159 {m : ℕ} (hm : 5≤m) :
+    GridSpan 6 (2*m+1) (2*m+6) (6*m+5) := by
+  let u := odd6u2159
+  let M (i : Fin 6) := m+u i
+  let d := odd6d2159
+  let w (j : Fin 2) := j.val
+  have hu : ∀ i,u i≤1 := odd6u_bound2159
+  have hur : (∑ i,u i)=5 := odd6u_sum2159
+  have hR : (∑ i,M i)=6*m+5 := by
+    simp only [M,Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,
+      Fintype.card_fin,nsmul_eq_mul,hur]
+    rfl
+  apply grid_of_outer_shift_budget2033 (by decide : 4≤6) M hR d w
+  · intro i
+    have hi := (d i).isLt
+    change (d i).val+1≤m+u i
+    omega
+  · intro g
+    have hg := hu g
+    dsimp [M]
+    omega
+  · intro g
+    have hg := hu g
+    have hp := hu ((finRotate 6).symm g)
+    dsimp [M]
+    omega
+  · intro g
+    have hh := odd6prev2159 g
+    change 1≤u g+u ((finRotate 6).symm g) at hh
+    dsimp [M]
+    omega
+  · intro i
+    have h := odd6d_exact2159 i
+    change (d i).val=(m+u i)+(m+u (finRotate 6 i))-(2*m+1)
+    change (d i).val=u i+u (finRotate 6 i)-1 at h
+    omega
+  · intro g j
+    have hg := hu g
+    have hp := hu ((finRotate 6).symm g)
+    have hj := j.isLt
+    dsimp [M,w]
+    omega
+  · intro g
+    let i := (thirdRotate102 6).symm g
+    let t := 2*m+6-(M g+M ((finRotate 6).symm g))
+    change ((d i).val+1)*((M i+t-1)/t)≤2*m+1-M g
+    have ht : 4≤t := by
+      have hg := hu g
+      have hp := hu ((finRotate 6).symm g)
+      dsimp [t,M]
+      omega
+    have hMi : M i≤m+1 := by have hi:=hu i; dsimp [M]; omega
+    have hc := directFour_ceil_width102 (by decide : 0<4) ht hMi
+    have hmul := Nat.mul_le_mul (show (d i).val+1≤2 by have := (d i).isLt; omega) hc
+    have hcap : m≤2*m+1-M g := by have hg:=hu g; dsimp [M]; omega
+    refine hmul.trans ?_
+    exact (show 2*((m+1+4-1 )/4)≤m by omega).trans hcap
+  · intro g
+    let i := (thirdRotate102 6).symm g
+    let U := u g
+    let V := u ((finRotate 6).symm g)
+    let D := (d i).val
+    have hU : U≤1 := hu g
+    have hV : V≤1 := hu ((finRotate 6).symm g)
+    have hs : (U=0 ∧ V=1 ∧ D=1 ∧ u i=1) ∨ (U=1 ∧ V=0 ∧ D=1) ∨ (U=1 ∧ V=1) := odd6case2159 g
+    change (((2*m+1-(m+U))*(2*m+6-((m+U)+(m+V))) : ℕ):ℤ) -
+      (((6*m+5)-(m+U)-(m+V) : ℕ):ℤ) ≤ ((D*(m+u i):ℕ):ℤ)
+    simp only [Nat.cast_mul,Nat.cast_sub (show m+U≤2*m+1 by omega),
+      Nat.cast_sub (show (m+U)+(m+V)≤2*m+6 by omega),
+      Nat.cast_sub (show m+V≤6*m+5-(m+U) by omega),
+      Nat.cast_sub (show m+U≤6*m+5 by omega)]
+    push_cast
+    have H := odd6_signed_budget2159 m U V D (u i) hs
+    linarith only [H]
+
+#print axioms grid_6_odd_short_shift2159
+end RectangularH3.EarlyTransport46
+
+
+=== Odd6ShortRank2159 / h3-g9-2159/Odd6ShortRank2159.lean / SHA256 863dd829db3a73ced8e0c27159d0ed8d7d7b510e1cf06c9f5a28a48753061a64 ===
+import Plateau
+import Mathlib.Tactic.Linarith
+namespace RectangularH3
+open scoped Nat
+theorem expected_6_odd_short_shift2159 {m : ℕ} (hm : 5 ≤ m) :
+    expected 6 (2*m+1) (2*m+6) = 6*m+5 := by
+  unfold expected
+  rw [show 6+(2*m+1)+(2*m+6)-2 = 4*m+11 by omega]
+  apply (ceil_eq_iff (by omega) (by omega)).2
+  rw [show 6*m+5-1=6*m+4 by omega]
+  constructor <;> nlinarith
+#print axioms expected_6_odd_short_shift2159
+end RectangularH3
+
+
+=== X2PaperZeroSendOutgoing2159 / h3-common-2159/ZeroSendR5/X2PaperZeroSendOutgoing2159.lean / SHA256 7fdbdd87babb16990e7d359f5f1ed3fe00e0c6e1d8d64ac5529ff8be3f245374 ===
+import X2PaperFloorRoster2159
+import X2ConcreteOutNext2033
+import X2SelectOutgoingKernelGNext2033
+
+namespace RectangularH3.X2
+open Module Submodule LinearMap RectangularH3.EarlyTransport46
+variable {k E H V : Type*} [Field k] [Infinite k]
+  [AddCommGroup E] [Module k E] [FiniteDimensional k E]
+  [AddCommGroup H] [Module k H] [FiniteDimensional k H]
+  [AddCommGroup V] [Module k V]
+
+/-- Original zero-send owner: q=e=0, so there is no star label
+and no WP plane. Select the actual ordinary outgoing kernel while
+retaining the chosen physical primary lift and common receiver map.
+This discharges the auxiliary starter N₀ as well as the positivity
+branch; no arbitrary replacement of the actual Y is made. -/
+theorem x2_paper_zero_send_outgoing2159 {a b R : ℕ} (ha : 0<a)
+    (i g : Fin a)
+    (hPair : b≤balancedOwner100 a R i+balancedOwner100 a R (finRotate a i))
+    (hOut : b≤balancedOwner100 a R i+balancedOwner100 a R (finRotate a g))
+    (Ui Ug : Submodule k H) (J : E→ₗ[k] H) (hJ : Function.Injective J) (hJU : J.range=Ui)
+    (P : H→ₗ[k] V) (hPU : P.ker=Ug) (Y : E→ₗ[k] V) (hY : Function.Surjective Y)
+    (hJY : P.comp J=Y) (W : Submodule k E) (D₀ : E→ₗ[k] E) :
+    let M := balancedOwner100 a R
+    let d := M i+M (finRotate a i)-b
+    let o := M i+M (finRotate a g)-b
+    let K := b-M g
+    2≤d → d<K → d<b-M (finRotate a g) → K+3≤M i →
+    finrank k Ui=M i → finrank k Ug=M g → finrank k E=M i → finrank k V=K →
+    finrank k W=d →
+    ∃ (N : Submodule k E) (Out : Submodule k H),
+      finrank k N=o ∧ Disjoint N W ∧ N⊓W.map D₀=⊥ ∧
+      (finrank k Ug<finrank k Ui → ∃ x∈N,Y x≠0) ∧
+      finrank k Out=o+(finrank k H-finrank k Ui) ∧
+      (Out.mkQ.comp J).ker=N ∧ Out⊔Ui=⊤ ∧ Out⊔Ug=⊤ := by
+  intro M d o K hD hK hOther hBasic hUi hUg hE hV hW
+  have hBasic₀ : K+3≤M i-0/d-(if 0%d=0 then 0 else 1) := by simpa using hBasic
+  have hMark₀ : 0<0%d → 2*d-0%d≤M i-0/d-(if 0%d=0 then 0 else 1) := by simp
+  obtain ⟨_,_,_,_,_,_,_,_,hCap,hDiff,hPos⟩ :=
+    x2_paper_floor_marked_inputs2159 (y:=0) ha i g hPair hOut hD hK hOther hBasic₀ hMark₀
+  change d+o≤M i at hCap
+  have hWL : finrank k W+o≤finrank k E := by rw [hW,hE]; exact hCap
+  have h0L : finrank k (W.map D₀)+o≤finrank k E :=
+    (Nat.add_le_add_right (Submodule.finrank_map_le _ _) _).trans hWL
+  let F : Bool→Submodule k E := fun e=> if e then W else W.map D₀
+  obtain ⟨N₀,_,hN₀,hInf⟩ := extend_prescribed_intersections_0245 (⊥ : Submodule k E) F o (by
+    intro e
+    cases e
+    · change finrank k (⊥ ⊔ W.map D₀ : Submodule k E)+o≤finrank k E
+      rw [bot_sup_eq]
+      exact h0L
+    · change finrank k (⊥ ⊔ W : Submodule k E)+o≤finrank k E
+      rw [bot_sup_eq]
+      exact hWL)
+  simp only [finrank_bot,zero_add] at hN₀
+  have hNw : Disjoint N₀ W := disjoint_iff.mpr (by simpa [F] using hInf true)
+  have hN0 : N₀⊓W.map D₀=⊥ := by simpa [F] using hInf false
+  change M i≤M g+1 at hDiff
+  have hSmall (h : finrank k Ug<finrank k Ui) : 0<o ∧ 0<finrank k V := by
+    rw [hUi,hUg] at h
+    have h' := hPos h
+    change d-(if 0%d=0 then d else 0%d)<o ∧
+      d-(if 0%d=0 then d else 0%d)<K at h'
+    simpa [hV] using h'
+  have hPick :
+      ∃ N : Submodule k E, finrank k N=o ∧ Disjoint N W ∧ N⊓W.map D₀=⊥ ∧
+        (finrank k Ug<finrank k Ui → ∃ x∈N,Y x≠0) := by
+    by_cases h : finrank k Ug<finrank k Ui
+    · obtain ⟨hO,hV'⟩ := hSmall h
+      obtain ⟨N,hN,_,hW',h0',_,x,hx,hYx⟩ :=
+        select_outgoing_kernel_77_gnext2033 W (W.map D₀) ⊥ ⊥ o Y hY
+          (by simpa only [finrank_bot] using hV') le_rfl (by simp) (by simp)
+          hWL h0L (by rw [finrank_bot,zero_add,hE]; omega) (by simpa only [finrank_bot] using hO)
+      exact ⟨N,hN,hW',h0',fun _=>⟨x,hx,hYx⟩⟩
+    · exact ⟨N₀,hN₀,hNw,hN0,fun h'=> (h h').elim⟩
+  obtain ⟨N,hN,hNW,hN0',hYN⟩ := hPick
+  have hRank : finrank k Ui≤finrank k Ug+finrank k (N.map Y) := by
+    by_cases h : finrank k Ug<finrank k Ui
+    · obtain ⟨x,hx,hYx⟩ := hYN h
+      have hr : 0<finrank k (N.map Y) := Module.finrank_pos_iff_exists_ne_zero.mpr
+        ⟨⟨Y x,⟨x,hx,rfl⟩⟩,fun hh=>hYx (congrArg Subtype.val hh)⟩
+      omega
+    · omega
+  obtain ⟨O,hd,hNO,hI,hG⟩ := x2_concrete_out_next2033 Ui Ug N J hJ hJU P hPU Y hJY hRank
+  rw [hN] at hd
+  exact ⟨N,O,hN,hNW,hN0',hYN,hd,hNO,hI,hG⟩
+
+#print axioms x2_paper_zero_send_outgoing2159
+end RectangularH3.X2
+
+
+=== Odd6ShortShiftCut2159 / h3-g9-2159/Odd6CutR2/Odd6ShortShiftCut2159.lean / SHA256 02ccfc9553c0ee93e5f0517b8d09df0ad4c630e33b405b5810c8b940016e0afa ===
+import Odd6ShortShift2159
+import Odd6ShortRank2159
+import FirstAxis61116P13Live2159
+
+namespace RectangularH3.Backwards107
+
+def odd6ShortShiftHit2159 : Scope := fun a b c =>
+  ∃ m : ℕ, 5≤m ∧ a=6 ∧ b=2*m+1 ∧ c=2*m+6
+
+theorem valid_odd6_short_shift2159 : Valid odd6ShortShiftHit2159 := by
+  rintro a b c _ ⟨m,hm,rfl,rfl,rfl⟩
+  change GridSpan 6 (2*m+1) (2*m+6) (expected 6 (2*m+1) (2*m+6))
+  rw [expected_6_odd_short_shift2159 hm]
+  exact EarlyTransport46.grid_6_odd_short_shift2159 hm
+
+abbrev scopeAfterOdd6ShortShift2159 := afterHit scopeAfterBelowQSymbolic2159 odd6ShortShiftHit2159
+
+theorem official_after_odd6_short_shift2159 : H3Exact ↔ Ends scopeAfterOdd6ShortShift2159 :=
+  official_after_below_q_symbolic2159.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_odd6_short_shift2159)).trans all_iff_ends)
+
+theorem odd6_short_shift_nonempty2159 :
+    Strict 6 11 16 ∧ scopeAfterBelowQSymbolic2159 6 11 16 ∧
+      Cap scopeAfterBelowQSymbolic2159 6 11 16 ∧ ¬scopeAfterOdd6ShortShift2159 6 11 16 := by
+  obtain ⟨hs,hp,hc⟩ := first_axis_61116_p13_live2159
+  exact ⟨hs,hp,hc,fun h => h.2.2 ⟨5,by decide,rfl,rfl,rfl⟩⟩
+
+#print axioms valid_odd6_short_shift2159
+#print axioms official_after_odd6_short_shift2159
+#print axioms odd6_short_shift_nonempty2159
+end RectangularH3.Backwards107
+
+
+=== X2FreshReceiverOut2113 / h3-common-2159/FreshReceiverOutR6/X2FreshReceiverOut2113.lean / SHA256 94ab39bf2f11c9f630c80fa842a895e4929e6ea7ed961aa8a8d28825235a17e6 ===
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Dimension.Constructions
+
+namespace RectangularH3.X2
+open Module Submodule LinearMap
+variable {K H : Type*} [Field K]
+  [AddCommGroup H] [Module K H] [FiniteDimensional K H]
+
+/-- A direct finite-dimensional construction for the fresh receiver
+Out. Two ordinary complements suffice; no simultaneous generic
+avoidance theorem or unrelated physical helper is imported. -/
+theorem x2_fresh_receiver_out2113 (Ug GNext : Submodule K H)
+    (d : ℕ) (hCap : finrank K (Ug ⊓ GNext : Submodule K H)+d≤finrank K Ug) :
+    ∃ GOut : Submodule K H, GOut⊔Ug=⊤ ∧
+      finrank K GOut=d+(finrank K H-finrank K Ug) ∧
+      finrank K (Ug⊓GOut : Submodule K H)=d ∧
+      Disjoint (Ug⊓GNext) (Ug⊓GOut) := by
+  let C : Submodule K Ug := GNext.comap Ug.subtype
+  have hC : finrank K C=finrank K (Ug⊓GNext : Submodule K H) := by
+    rw [← Submodule.finrank_map_subtype_eq Ug C]
+    change finrank K ((GNext.comap Ug.subtype).map Ug.subtype)=_
+    rw [Submodule.map_comap_subtype]
+  obtain ⟨D,hCD⟩ := Submodule.exists_isCompl C
+  have hD := Submodule.finrank_add_eq_of_isCompl hCD
+  have hdD : d≤finrank K D := by omega
+  let v : Fin d → D := (Module.finBasis K D) ∘ Fin.castLE hdD
+  have hv : LinearIndependent K v :=
+    (Module.finBasis K D).linearIndependent.comp _ (Fin.castLE_injective hdD)
+  let S₀ := Submodule.span K (Set.range v)
+  let Sg := S₀.map D.subtype
+  let S := Sg.map Ug.subtype
+  have hS₀ : finrank K S₀=d := by
+    change finrank K (Submodule.span K (Set.range v))=d
+    rw [finrank_span_eq_card hv,Fintype.card_fin]
+  have hS : finrank K S=d := by
+    change finrank K ((S₀.map D.subtype).map Ug.subtype)=d
+    rw [Submodule.finrank_map_subtype_eq,Submodule.finrank_map_subtype_eq,hS₀]
+  have hSU : S≤Ug := by
+    rintro x ⟨u,_,rfl⟩
+    exact u.property
+  have hCS : Disjoint (Ug⊓GNext) S := by
+    apply Submodule.disjoint_def.mpr
+    intro x hx hs
+    obtain ⟨u,hu,rfl⟩ := hs
+    obtain ⟨v',_,rfl⟩ := hu
+    have hmem : (v' : Ug) ∈ C := hx.2
+    have hz := Submodule.disjoint_def.mp hCD.disjoint (v' : Ug) hmem v'.property
+    exact congrArg Subtype.val hz
+  obtain ⟨Z,hUZ⟩ := Submodule.exists_isCompl Ug
+  let Out := S⊔Z
+  have hOU : Out⊔Ug=⊤ := by
+    apply top_unique
+    rw [← hUZ.sup_eq_top]
+    exact sup_le le_sup_right (le_sup_right.trans le_sup_left)
+  have hRead : Ug⊓Out=S := by
+    apply le_antisymm
+    · intro x hx
+      obtain ⟨s,hs,z,hz,rfl⟩ := Submodule.mem_sup.mp hx.2
+      have hzU : z∈Ug := by
+        have h := Ug.sub_mem hx.1 (hSU hs)
+        simpa only [add_sub_cancel_left] using h
+      have hz₀ := Submodule.disjoint_def.mp hUZ.disjoint z hzU hz
+      simpa only [hz₀,add_zero] using hs
+    · exact le_inf hSU le_sup_left
+  have hDOut : finrank K Out=d+(finrank K H-finrank K Ug) := by
+    have hVol := Submodule.finrank_sup_add_finrank_inf_eq Out Ug
+    rw [hOU,finrank_top,inf_comm Out Ug,hRead,hS] at hVol
+    have hUle := Submodule.finrank_le Ug
+    omega
+  refine ⟨Out,hOU,hDOut,?_,?_⟩
+  · rwa [hRead]
+  · rwa [hRead]
+
+#print axioms x2_fresh_receiver_out2113
+end RectangularH3.X2
+
+
+=== Band91LiveAfterOdd62159 / h3-root-2159/BandLiveP14/Band91LiveAfterOdd62159.lean / SHA256 27970aecf81c71cfe98f5cf5a4f4b5ccd73eb523a1aaf49ca61b5407e776394a ===
+import Odd6ShortShiftCut2159
+import Band91LiveAfterBelow102113
+namespace RectangularH3.Backwards107
+theorem band91_live_after_odd6_2159 : Strict 13 13 91 ∧
+  scopeAfterOdd6ShortShift2159 13 13 91 ∧ Cap scopeAfterOdd6ShortShift2159 13 13 91 := by
+  obtain ⟨hs,hp,hc⟩ := band91_live_after_below10_2113
+  have hn : ¬belowQSymbolicHit2159 13 13 91 := by
+    rintro ⟨h,m,_,_,_,_,_,hb,_⟩
+    omega
+  have hcap (P : Scope) : Cap P 13 13 91 := fun _ _ => by decide +kernel
+  have hP13 : scopeAfterBelowQSymbolic2159 13 13 91 := ⟨hp,hc,hn⟩
+  have hn14 : ¬odd6ShortShiftHit2159 13 13 91 := by
+    rintro ⟨m,hm,ha,_,_⟩
+    omega
+  exact ⟨hs,⟨hP13,hcap _,hn14⟩,hcap _⟩
+#print axioms band91_live_after_odd6_2159
+end RectangularH3.Backwards107
+
+
+=== X2PaperSixOwnerEmbedding2159 / h3-common-2159/K2LabelsR3/X2PaperSixOwnerEmbedding2159.lean / SHA256 3568be035efb74fb49e3b566c9550543c6baaf1b60c47541a14a2c01804172fb ===
+import Mathlib.Logic.Equiv.Fin.Rotate
+import Mathlib.Algebra.Group.Equiv.Basic
+
+namespace RectangularH3.X2
+
+/-- Original k=2 order j,i,p,g,i.Out,g.Out = j+(0,1,2,3,4,6)
+with p=g−1. These six physical owner names are distinct even across
+the cyclic seam. No relabeling changes the receiver or adjacent bank. -/
+theorem x2_paper_six_owner_embedding2159 {a : ℕ} [NeZero a] (ha : 7≤a)
+    (j : Fin a) :
+    ∃ e : Fin 6 ↪ Fin a,
+      e 0=j ∧ e 1=j+1 ∧ e 2=j+2 ∧ e 3=j+3 ∧ e 4=j+4 ∧ e 5=j+6 := by
+  let s (t : Fin 6) : ℕ := if t.val=5 then 6 else t.val
+  have hs (t : Fin 6) : s t<a := by
+    dsimp [s]
+    split <;> omega
+  let u : Fin 6 ↪ Fin a := ⟨fun t=> ⟨s t,hs t⟩,by
+    intro x y h
+    have hxy : s x=s y := congrArg Fin.val h
+    apply Fin.ext
+    dsimp [s] at hxy
+    split at hxy <;> split at hxy <;> omega⟩
+  let e : Fin 6 ↪ Fin a := ⟨fun t=>j+u t,fun _ _ h=>u.injective (add_left_cancel h)⟩
+  have hr (t : Fin 6) : u t=Fin.ofNat a (s t) := by
+    apply Fin.ext
+    exact (Nat.mod_eq_of_lt (hs t)).symm
+  refine ⟨e,?_,?_,?_,?_,?_,?_⟩
+  · change j+u 0=j
+    exact (congrArg (j+·) (hr 0)).trans (add_zero _)
+  · change j+u 1 = j+1
+    exact congrArg (j+·) (hr 1)
+  · change j+u 2 = j+2
+    exact congrArg (j+·) (hr 2)
+  · change j+u 3 = j+3
+    exact congrArg (j+·) (hr 3)
+  · change j+u 4 = j+4
+    exact congrArg (j+·) (hr 4)
+  · change j+u 5 = j+6
+    exact congrArg (j+·) (hr 5)
+
+#print axioms x2_paper_six_owner_embedding2159
+end RectangularH3.X2
+
+
+=== X2PaperSameReceiverBanks2159 / h3-common-2159/PaperReceiverR2/X2PaperSameReceiverBanks2159.lean / SHA256 b2371bae38621d2cf69ae1949bdabd7c754e7b269bac8d2bb3bc534cd6cdbcc8 ===
+import X2PaperOriginalLabels2159
+import X2FreshReceiverOut2113
+
+namespace RectangularH3.X2
+open Module Submodule RectangularH3.EarlyTransport46
+
+variable {K : Type*} [Field K]
+
+/-- Keep the same physical Ug and g.Next already chosen by i.
+The original floor roster now supplies the entire capacity for the
+fresh g.Out, including the literal owner size and both dimensions.
+The only remaining allocation issue is that g.Out must be a
