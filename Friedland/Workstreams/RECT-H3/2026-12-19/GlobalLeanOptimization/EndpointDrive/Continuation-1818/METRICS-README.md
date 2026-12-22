@@ -1,0 +1,2 @@
+# Final metrics exact fragments
+Early standalone METRICS.tsv is not the final full table if split. The final 166 distinct paired receipt rows are the concatenation of METRICS.tsv.part-* in numeric order; verify METRICS.tsv.parts.sha256. Joined SHA256 72764b3d0cfcc91a15a982776ab0bd9b85b98d9a439b60edadbc3bbae53641e7. Central combined same-object K-only retry stored separately; fresh root replay is duplicate same output, not new proof.
