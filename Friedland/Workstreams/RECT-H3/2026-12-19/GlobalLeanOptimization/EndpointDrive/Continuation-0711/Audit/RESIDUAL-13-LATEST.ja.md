@@ -19,3 +19,5 @@
 P34NormalizedUnboundedInputs0615 は全無限6葉の真残存条件にwide exact gap不成立を付与し、smallDeficitの厳密非飽和・剰余条件を型に組み込み、P34現根から公式同値で受理。元(13葉)全称の閉鎖はまだ0。条件が強いことは残存義務の縮小であってGridSpanの供給そのものではない。
 
 P35は実公式同値: afterHit(P34, a5 even gap2)。累積98番目の切断を実消費済み。P35GlobalRankTopの旧リスト方式は資源停止から再走禁止。0711にScopeRankTopInputsとDirectUnboundedInputs/DirectFiniteRankBoxInputsへの実無条件同値を受理、真右端の全祖先Capは正準定義から消費。旧P34の97祖先と厳密追加算術は保持。explicit interior/gap-free合成のみ資源停止。
+
+最終追記：P36 = scopeAfterSeven77170711。m3(7,7,17;29)の無条件GridSpan→実Valid→E95実compact P35公式cut→fresh同一SHAを受理。従ってP36では同点除外済み。P35名付き個別所属はなおOOM（旧P34実所属＋P35増分論理は受理）。official_p36_iff_direct_unbounded_and_boxes0711は実無条件同値。BAND91追加はE95全完了後も実header-only OOM、公式除外しない。中央全g入力未完、a5 gap4旧hit分類進展、未解決領域全般を閉じていない。13葉閉鎖0。新規cut1。

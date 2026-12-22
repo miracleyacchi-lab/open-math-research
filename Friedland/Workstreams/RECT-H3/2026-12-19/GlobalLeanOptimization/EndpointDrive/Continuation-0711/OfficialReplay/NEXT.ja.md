@@ -1,0 +1,11 @@
+# 最新正準根 P36 (0711)
+RectangularH3.Backwards107.official_after_seven7717_0711 : H3Exact ↔ Ends scopeAfterSeven77170711
+scopeAfterSeven77170711 = afterHit scopeAfterGapTwoEven0615 seven7717Hit0711; seven7717Hit0711 a b c := a=7 ∧ b=7 ∧ c=17。
+source 1ab5583eb45d895133d3e07807fd3c0fb978e9b9d3d7242c3c7983049a785af1、native/fresh object 0539171d4424e70f26fe734ee2240981d6f2e2e26289453c12d67ca7643aa73b。6754 mains/11715 companions/frontier0。delta 1152303121dfdba2aa7224e83ec61608484d31929f3bc6072a1b729d870f8e48。closure17ca1b32002f53b253f7ab5519e78bb0c99a14132fcdec9ec06ed7b46c29659d、companions682884925c46e54a66c42ca0d2fe40143fb8430ba94bfa92408fbced4b32d956。
+旧P35 E95 actual compact replay/delta parentを保持。E95 final custody SHA69fd5f8bac0a84f0cf327f75110ee52adbd512373d5290067505e2cc8528d23a、全106群・全7565宣言。まず固定コミットの E95-FINAL-CUSTODY-0711.tar.gz.parts.sha256 と P36-EXACT-DELTA.tar.gz.parts.sha256 の全bytesを結合・照合。旧65群は0615保存/既存証拠から原SHAを回収。選択実manifestを使う。旧P35 full selectionとE compactを混在させない。新根は空選択実再生と同一SHA確認済み。ただし別ツールチェーン再構築を意味しない。
+P36DirectConsumer0711 object e0184694ffa7848c89b3ab7a35909a2d94d5659cf8825d8d64c7a61d4b329ac6:
+official_p36_iff_direct_rank_tops0711 : H3Exact ↔ ScopeRankTopInputs0711 scopeAfterSeven77170711
+official_p36_iff_direct_unbounded_and_boxes0711 : H3Exact ↔ DirectUnboundedInputs0711 P36DirectGuard0711 ∧ DirectFiniteRankBoxInputs0711 scopeAfterSeven77170711。
+次の切断は rank_step_recovery_after_hit0225 と scope_rank_top_guard_after_hit0711 に実Validを供給し、99祖先リストを再展開しない。Scope/Cap/Strict/expected/旧不等式は変更禁止。
+BAND91はE後も actual header-only OOMでnative/fresh未起動。F候補9665/9719必要、機械的再構築しない。F-COMPAREに従う。旧P34/P35/P36の根を落とさない。m3旧Grouped不成立を再検証しない。中央short_full_actual_table0711は全g hFullが条件。covered marked-short family actual hKill と同じ raw、残る他枝と top-strip/θρ復元を実供給。a5全幅 deficit≤3b/旧gap3,4 hit固定。P35/P36候補(5,10,14)はP37祖先のみ実所属、それ以降の合成OOM。実live前の有限探索なし。
+STOPを確認し、未起動ticketは今回のOperations/DEFERRED-AT-P36.txt等を照合して必要なものだけ再登録。既受理はハッシュ検証のみ。
