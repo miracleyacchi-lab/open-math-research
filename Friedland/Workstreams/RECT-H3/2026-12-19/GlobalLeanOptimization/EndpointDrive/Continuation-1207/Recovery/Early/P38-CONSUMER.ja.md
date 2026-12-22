@@ -1,0 +1,16 @@
+# P38の原消費者：ステージ済み・未投入
+Continuation-0857/OfficialReplay/OfficialD242772AfterP370203.lean の元ソースを
+コピーした（SHA-256 01dfd0ddb502740556ac58b5e0e412a2799b4fd49bc9688c74deef43011db2b2）。
+名前付き監査宣言は元の valid_fixed_d2_42772_0203,
+official_after_g29_and_d2_both_0203, no_second_deficit_after_g29_and_d2_both_0203 の3件。
+直import は OfficialD2AfterG290203 と GF5ShardF42772Grid のみ。
+独立の固定D2点は原 olean ffaf01477828a3f954206fe59ca77a85eade53b77df117e58342c23fea3670d1 を
+既存受理票の照合で再使用。再計算しない。
+
+ThirdGridReceiptBridgeNext を原ソースで受理しただけではP38は起動できない。
+同原物の歴史ピン 1cdd4fb8b07f73aec0cbef2f1fae82df82845be51c739db9e1d3df60aa4e098f
+と新規三相受理 olean を別途照合し、ルート担当がP37/P38両方の選択閉包を
+同じヘッダとピンで更新する。他の直接・推移欠損もすべてゼロとなってからのみ、
+原固定標準集合・順序を変えずに元P38を厳格22秒／独立17秒／名前付き公理監査へ投入。
+承認済みの通常の共有ディスパッチのみ。部分コピー・条件付き接続・解析上の
+閉包数減少はP38受理でも公式除外でもない。
