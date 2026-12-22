@@ -1,0 +1,79 @@
+{
+  "kind": "raw-pass",
+  "key": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lake_manifest": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean_toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "module": "OfficialAfterCenteredSevenWidths0115",
+    "source": "7294d51f2b0a6be2383b7e1a615e4b034ec0e4ce0571015f1f87910d5acb3a53",
+    "inputs": {
+      "OfficialAfterThirdWingA15Third0024.olean": "2601e3a6400fad15615157c77ffc1a7d6388c0cfdb63d5d04de22c1957b2e10a",
+      "CenteredPaired25_26_80Selection.olean": "7757c96367afb95b0060c6b80b397f93851c42f33e2652df5a3bf8c302ab26d0",
+      "CenteredPaired42_73_193Selection.olean": "30759cedf8e0f1684118d2d697e95801ef85595c86b6ae2858b73c88e11d3160",
+      "CenteredPaired42_74_196Selection.olean": "f8e3944ccd545c34780217200c9709d9c6dd485d945825ed46044d1e85b45963",
+      "CenteredPaired41_43_138Selection.olean": "a5623de92da2affa483eb553617b79585eeef7554d82d3ff0d14d2df20372be7",
+      "CenteredPaired41_58_166Selection.olean": "ec12385731cf8a19e7c2833ef68b499ba308242b4af49918a1e0a3743ea51cfd",
+      "CenteredPaired41_77_199Selection.olean": "d72196348a552e8f2c7d34ac0fc40371c47114b06ee684d9a49aff56a67f2002",
+      "CenteredPaired42_55_161Selection.olean": "dcfd6b7d1f5003986ba178309f8a224bef165bb29bbbe4c61ca99756f98be7ad"
+    },
+    "recipe": "d939158b2ffa86f896ad0bc3ee8fa9fdd2dd0b7252ed9fa82ea41ad2217525ab",
+    "decls": [
+      "RectangularH3.Backwards107.valid_centered_seven_paired_0115",
+      "RectangularH3.Backwards107.official_after_centered_seven_paired_ends_0115"
+    ],
+    "position": "Centered:official-root-seven-accepted-leaves",
+    "runner": "09f05a1efd4696e39fa1dd8c7c2f8da2c84b86d143bb8565b009fecc6eeda98b"
+  },
+  "strict": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "-o",
+      "OfficialAfterCenteredSevenWidths0115.olean",
+      "OfficialAfterCenteredSevenWidths0115.lean"
+    ],
+    "exit": 0,
+    "seconds": 9.559
+  },
+  "axioms": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M3350",
+      "-DwarningAsError=true",
+      "AxiomAudit.lean"
+    ],
+    "exit": 0,
+    "seconds": 2.937
+  },
+  "kernel": {
+    "argv": [
+      "leanchecker",
+      "-v",
+      "OfficialAfterCenteredSevenWidths0115"
+    ],
+    "exit": 0,
+    "seconds": 3.683
+  },
+  "sha256": {
+    "AxiomAudit.lean": "ed69b2abbe35c292fe0b33c3d51da5609586517a4569896e78c2fe5cfe21929a",
+    "OfficialAfterCenteredSevenWidths0115.lean": "7294d51f2b0a6be2383b7e1a615e4b034ec0e4ce0571015f1f87910d5acb3a53",
+    "OfficialAfterCenteredSevenWidths0115.olean": "53ef942848ac4bca4909890a24163afed39c2440ae6c722fe75398c547aafdf4",
+    "axioms.log": "3f1f030188e2d5aee1c167d003e600f4debeacf55008d40c5c77a9e7a00e327f",
+    "inputs/CenteredPaired25_26_80Selection.olean": "7757c96367afb95b0060c6b80b397f93851c42f33e2652df5a3bf8c302ab26d0",
+    "inputs/CenteredPaired41_43_138Selection.olean": "a5623de92da2affa483eb553617b79585eeef7554d82d3ff0d14d2df20372be7",
+    "inputs/CenteredPaired41_58_166Selection.olean": "ec12385731cf8a19e7c2833ef68b499ba308242b4af49918a1e0a3743ea51cfd",
+    "inputs/CenteredPaired41_77_199Selection.olean": "d72196348a552e8f2c7d34ac0fc40371c47114b06ee684d9a49aff56a67f2002",
+    "inputs/CenteredPaired42_55_161Selection.olean": "dcfd6b7d1f5003986ba178309f8a224bef165bb29bbbe4c61ca99756f98be7ad",
+    "inputs/CenteredPaired42_73_193Selection.olean": "30759cedf8e0f1684118d2d697e95801ef85595c86b6ae2858b73c88e11d3160",
+    "inputs/CenteredPaired42_74_196Selection.olean": "f8e3944ccd545c34780217200c9709d9c6dd485d945825ed46044d1e85b45963",
+    "inputs/OfficialAfterThirdWingA15Third0024.olean": "2601e3a6400fad15615157c77ffc1a7d6388c0cfdb63d5d04de22c1957b2e10a",
+    "kernel.log": "c4594bda57cc89db4333e2fe19717174a87a8da9634696b5df935cc9fe45f34a",
+    "lake-manifest.json": "a8f7a59ad4f2d872ce304f94bb81425ada5364d101015174853a3f47845a0225",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "regenerate.txt": "d939158b2ffa86f896ad0bc3ee8fa9fdd2dd0b7252ed9fa82ea41ad2217525ab",
+    "strict.log": "3f1f030188e2d5aee1c167d003e600f4debeacf55008d40c5c77a9e7a00e327f"
+  }
+}
