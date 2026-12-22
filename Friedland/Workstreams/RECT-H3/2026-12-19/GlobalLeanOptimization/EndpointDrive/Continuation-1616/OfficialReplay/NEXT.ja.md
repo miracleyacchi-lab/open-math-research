@@ -1,0 +1,4 @@
+1. 原SIX_ONE CriticalGrid、OfficialAfterSpareSixOne、OfficialAfterG9Pure、Case3aValidMinimum0925 のSHAを照合して再利用。再検証不要。
+2. 次は原BinaryThird9919108。旧ファイル626510バイト、旧strict/Kは現在22/17上限超の記録。保持した原literalと9分割FastRows、既存健全性を利用し不必要な数学再証明なし。次の実OfficialAfterArchiveBinary。
+3. OFFICIAL-ANCESTOR-SOURCES.tsvおよびNATIVE-FRONTIERを用い、元P37へ後段依存を追加。原本と正規分割を混在させない。祖先が揃った後にP37とp37_second_remainingを実消費しP38 union、奇数広幅Valid、CENTERED実所属を検証。未受理のものは新規公式除外にしない。
+4. ATTACHMENT-EXACTの部品結合、個別SHA確認。RESUME-CUSTODYの部品結合とarchive SHA確認後に展開。CHECKPOINTS/各SealsはBATCH.jsonの個別ソース・オブジェクト・strict/KログSHAも照合。全推移閉包の空環境再現はP37/P38最終受理時に必要、今回は未実施。
