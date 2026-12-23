@@ -3867,6 +3867,69 @@
       "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
       "classification": "accepted proof/source delta",
       "stage": "delta-394-P67-eight-four-official-separate-0031"
+    },
+    {
+      "archive": "HighP60-AG-delta.tar.gz",
+      "sha256": "5adba7ddd98feb3d7cf6bec5447d2279cb8c160dc7d3e982c6e5de143a2ebf96",
+      "bytes": 600540,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-395-HighP60-AG-delta"
+    },
+    {
+      "archive": "THIRD-P67-True-Roster-NonOverlap-and-RowSum.delta.tar.gz",
+      "sha256": "0d2af297d6ad604183a79b960474d4bc8467bcc444b0f0ba4fa19413ded2d2b0",
+      "bytes": 814486,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-396-THIRD-P67-True-Roster-NonOverlap-and-RowSum.delta"
+    },
+    {
+      "archive": "F53-finite-2135-delta.tar.gz",
+      "sha256": "ae6a9e351fdb224ca855601e019e67551acf3e312d700a16346deb165a341264",
+      "bytes": 1593668,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-397-F53-finite-2135-delta"
+    },
+    {
+      "archive": "F54-finite-2135-delta.tar.gz",
+      "sha256": "ab9c69dc24d2c00a99f51a2a270b3d65bc6e1e941152d45d23ea19505a5bd3fb",
+      "bytes": 4162606,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-398-F54-finite-2135-delta"
+    },
+    {
+      "archive": "F55-finite-2135-delta.tar.gz",
+      "sha256": "145f6fac89549f7be220a6012fa61e97f98d9e0b5664858411a6699b8f66b7df",
+      "bytes": 1390320,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-399-F55-finite-2135-delta"
+    },
+    {
+      "archive": "A6-ORIGINAL-MINIMUM-STAGING-0142.tar.gz",
+      "sha256": "23b046038fd09d873c1e74bdf56254a2890fb6a96ddf34aa641a4aa9b82e973d",
+      "bytes": 155033,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "source custody only; verification pending",
+      "stage": "delta-400-A6-ORIGINAL-MINIMUM-STAGING-0142"
+    },
+    {
+      "archive": "REMAINDER-M2VerifiedCkpt009-2135-delta.tar.gz",
+      "sha256": "dfc4c1efffc55b1ddcf6a86f6cb7b5d116d94cf142885fdf42b2afa6483fb8a4",
+      "bytes": 167411,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-401-REMAINDER-M2VerifiedCkpt009-2135-delta"
     }
   ],
   "provider_index": {
@@ -3905,7 +3968,7 @@
     "Revision 10: P66 root and current exact-scope separate checks are complete. Validate both archive SHA and header/pin SHA, F46 provider replay, then actual root/recovery/shortest type/three axioms/independent K. M2 prefix rank and exact physical prefix C are independently accepted but whole 23-arm route remains to prove.",
     "Revision 11: restore P67 official+recovery using P66 isolated base, EARLY physical 24 archives and 168-member verified custody, P67 official separate-check archive. P67 current shortest must be constructed and tested separately before claiming latest shortest."
   ],
-  "proof_status": "P67 130cut / 0 of 9. New a8 c=b+4 all-width Valid, exact root/recovery independent K and separated root-only replay accepted and remote preserved. P67 shortest combined time limit, separated route pending. P66 shortest exact isolated proof remains accepted. Third exact donor family Valid and concrete GridSpan (7,3072,3102;10796) passed with true P66 guard; P67 scope transport pending official next. M2 exact prefix44x39 rank and physical C44 rows accepted, staircase support, 9/23 required physical arms; final GridSpan pending. High two-block 16 width144/3600, 31 width1/7874 exact rows; bank8/8, true P66 scope and new donor gate nonhit accepted, no full GridSpan. No full offline base zero restore. No whole input completely closed.",
+  "proof_status": "P67 130cut / 0 of 9. P67 official root and Recovery independent K, separated real import; P67 shortest split still pending. P68 candidate exact donor family Valid with true current P67 survivor (7,3072,3102;10796), family independent reimport and K from separate directory, official root and Recovery pending. M2 exact prefix physical C, staircase support, actual 9/23 necessary physical arms, raw glue accepted separately; no unconditional final GridSpan before all required arms. High real 16 width 200/3600, 31 width 1/7874; 56 row K timeout split 48+8 passed; 200 cumulative bridge still pending. Finite F53 all hV and F54 physical WC, F55 gcd≥3 roster transported to old P66; no new cut. A6 original evidence custody only. No full offline base-zero restore.",
   "excluded_preview_or_duplicate_files": [
     "HIGH-2135-accepted.tar.gz",
     "THIRD-2135-RawMoving-A.tar.gz",
@@ -3975,10 +4038,10 @@
     "P67_official_kernel_s": 2.819,
     "P67_recovery_kernel_s": 2.659
   },
-  "revision": 11,
+  "revision": 12,
   "prior_manifest": {
-    "sha256": "110ad9031cf43ade389e8ae27f1cced5233eb097ae6f0aa2f1bbdfcde029a525",
-    "commit": "7920af135fdef6f187aca0f47144727ed6d423db"
+    "sha256": "877c732e10bb92fb30a7aca2f2022e37a80a6085896f600a774041a68df737a8",
+    "commit": "7490e8605ceb30663c82322e1bf4c2df14191db7"
   },
   "previous_shortest_root": {
     "module": "P66SqrtSevenOneRosterScopeKernel2227",
