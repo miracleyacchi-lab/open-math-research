@@ -1,0 +1,471 @@
+長方形H3：新チャットへの自己完結引継書（2026-12-23 17:16 JST開始）
+【この文書を新チャットに渡したときの継続指示】
+Friedland長方形H3を完全Lean化する。公式最終定理の無条件証明・厳格/公理/独立Kを得るまで公式提出・PRなし。旧チャットや旧Dotを削除しない。旧受理は再走せず同一SHAと正規依存を確認して再利用。数学作業と保存を並行。九全称入力の実閉鎖を評価し、局所補題数を達成率にしない。P50の原定義・祖先Cap・原配置・ラベル・座標順を変更しない。
+repo: miracleyacchi-lab/open-math-research
+branch: research/rect-h3-global-lean-plan-20261219
+基準SHA: 3a4d84c75f8e945eac5ae8aceb9b815e18592399
+前回記録: Friedland/Workstreams/RECT-H3/2026-12-19/GlobalLeanOptimization/EndpointDrive/Continuation-1630-1223
+今回保存場所: 同EndpointDrive/Continuation-1716-1223。最終報告の固定コミットを用い、ブランチの別版を無断混在させない。
+P50=scopeAfterFiveM181140、公式同値 113cut固定:
+RectangularH3.Backwards107.official_after_fiveM18_1140 : H3Exact ↔ Ends scopeAfterFiveM181140
+原source SHA eca4ad903998b8defe179a3e533cbb3e2eb696a119eb36e4ffc25785f2176bc1、原object SHA 6fb85dc897c87b93314993f38795783a0b9392ca656f94327aef2c5ca1b38ef4。
+Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474、全package pin Operations/mathlib-lake-manifest.json。-j1 -M3350 -DwarningAsError=true、strict/audit22秒、K17秒、MemAvailable床4450000KiB、単一検証lock、許容公理 [propext, Classical.choice, Quot.sound]。上限緩和、無断CI課金、追加公理/sorry、main mergeは禁止。
+V24・第4版・統合稿固定。ユーザーのLibraryの元PDF Friedland-V24(1).pdf SHA 62cc2b8926c81905e6f73a6e9d20e2b5d079504a39cccad86a96ef0c82669cad、元ZIP Friedland-V24-Source(1).zip SHA 5ec0549b371e496b3f69171b69ebed100e652fa76ae17002d4a47abf81dc62f9、展開 Friedland-V24.tex SHA 786e66283a4e056daf832f70ff8357bc6cdc0aef5854fef35bb4fde2e1412ab7、simple/X.tex SHA 6e13013a5b6dc7918b0f8f73084d2b84230e3a1485cb447cc3b0e4b68687673f。今回実再取得・SHA照合済。新チャットで同じLibraryファイルを選ぶ。公開repoへ重複添付しない。
+【原定義・公式型（元ソース抽出、再証明不要）】
+公式名 OMA.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1.H3。上流定義抽出は2026-12-16/paper/LeanWave15/Alignment/OfficialH3Extract.lean (公式merged blob e14cfa345c4ce68b585750a8d302e50e45d18b4e)。ExactScopeAlignment.leanの FriedlandRectH3Alignment.paper_target_eq : RectangularH3.H3Exact = UpstreamH3 := rfl を保持。標点を一度選択してから任意Tに対し速度が存在する。
+def L (a b : Nat) : Nat := a + b - 2
+
+def Upper (a b : Nat) : Nat := (a - 1) * (b - 1)
+
+structure Strict (a b c : Nat) : Prop where
+  first : 4 ≤ a
+  ordered₁ : a ≤ b
+  ordered₂ : b < c
+  upper : c < Upper a b
+
+
+
+def expected (a b c : Nat) : Nat :=
+  a * b * c ⌈/⌉ (a + b + c - 2)
+
+def deficit (a b c : Nat) : Nat := a * b - expected a b c
+
+def ComplexSpan (a b c r : Nat) : Prop :=
+  ∃ x : Fin r → Fin a → ℂ, ∃ y : Fin r → Fin b → ℂ, ∃ z : Fin r → Fin c → ℂ,
+    ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+      ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+        ∀ i j k, T i j k = ∑ t, (u t i * (y t j * z t k) +
+          x t i * (v t j * z t k) + x t i * (y t j * w t k))
+
+def GridSpan (a b c r : Nat) : Prop :=
+  let D := 2 * (a * b * c) + 1
+  ∃ x : Fin r → Fin a → Fin D, ∃ y : Fin r → Fin b → Fin D, ∃ z : Fin r → Fin c → Fin D,
+    ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+      ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+        ∀ i j k, T i j k = ∑ t, (u t i * (((y t j).val : ℂ) * ((z t k).val : ℂ)) +
+          ((x t i).val : ℂ) * (v t j * ((z t k).val : ℂ)) +
+          ((x t i).val : ℂ) * (((y t j).val : ℂ) * w t k))
+
+/-- The literal official H3 target, not a generic-rank paraphrase. -/
+def H3Exact : Prop :=
+  ∀ a b c : Nat, 4 ≤ a → a ≤ b → b < c → c < (a-1)*(b-1) →
+    let r := a*b*c ⌈/⌉ (a+b+c-2)
+    let D := 2*(a*b*c)+1
+    ∃ x : Fin r → Fin a → Fin D, ∃ y : Fin r → Fin b → Fin D,
+    ∃ z : Fin r → Fin c → Fin D,
+      ∀ T : Fin a → Fin b → Fin c → ℂ, ∃ u : Fin r → Fin a → ℂ,
+        ∃ v : Fin r → Fin b → ℂ, ∃ w : Fin r → Fin c → ℂ,
+          ∀ i j k, T i j k = ∑ t, (u t i*(((y t j).val : ℂ)*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(v t j*((z t k).val : ℂ)) +
+            ((x t i).val : ℂ)*(((y t j).val : ℂ)*w t k))
+
+
+
+abbrev Scope := Nat → Nat → Nat → Prop
+abbrev Goal (a b c : Nat) := GridSpan a b c (expected a b c)
+def All (P : Scope) : Prop :=
+  ∀ a b c, Strict a b c → P a b c → Goal a b c
+
+/-- End of a consecutive critical-rank plateau within P. The P check is
+essential if a carved-out format interrupts a plateau. -/
+def Cap (P : Scope) (a b c : Nat) : Prop :=
+  c + 1 < Upper a b → P a b (c+1) → expected a b (c+1) ≠ expected a b c
+
+def Ends (P : Scope) : Prop :=
+  ∀ a b c, Strict a b c → P a b c → Cap P a b c → Goal a b c
+
+
+
+def afterHit (P hit : Scope) : Scope :=
+  fun a b c => P a b c ∧ Cap P a b c ∧ ¬hit a b c
+
+def Valid (hit : Scope) : Prop := ∀ {a b c}, Strict a b c → hit a b c → Goal a b c
+
+
+def smallRankLow0225 (a b r : Nat) : Nat :=
+  max (b+1) ((r-1)*L a b/(a*b-r+1)+1)
+
+def smallRankHigh0225 (a b r : Nat) : Nat :=
+  min (Upper a b-1) (r*L a b/(a*b-r))
+
+
+
+def RankStepRecovery0225 (P : Scope) : Prop :=
+  ∀ a b c, Strict a b c → ¬P a b c →
+    Goal a b c ∨ (c+1<Upper a b ∧ expected a b (c+1)=expected a b c)
+
+
+
+def ScopeRankTopGuard0711 (P : Scope) (a b c : ℕ) : Prop :=
+  P a b c ∧ c = smallRankHigh0225 a b (expected a b c)
+
+def ScopeRankTopInputs0711 (P : Scope) : Prop :=
+  ∀ a b c, Strict a b c → ScopeRankTopGuard0711 P a b c → Goal a b c
+
+
+【最短全称閉鎖経路・正確な六無限葉と三有限箱】
+原P50 rank_step_recovery_p50_1520 : RankStepRecovery0225 scopeAfterFiveM181140 は旧受理（旧K-onlyと同じ巨大閉包の現strict統合OOMを区別）。原source Continuation-1550-1223/Verified/Relink/P50OriginalRankRecovery1520.lean。同じOOMを再試行しない。
+direct_unbounded_rank_jump_six_three_consume1550 (P : Scope) (hrec : RankStepRecovery0225 P) : DirectUnboundedInputs0711 (ScopeRankTopGuard0711 P) ↔ DirectUnboundedRankJumpSixThree1550 P は以前受理済。有限側 direct_finite_box_iff_mixed_collision_residual1442 (P : Scope) : DirectFiniteRankBoxInputs0711 P ↔ DirectFiniteMixedCollisionResidual1442 P も旧受理。六葉＋三箱の全称を本当に供給して実P50根に合成、Ends P、H3Exact、上流H3を導出する。
+原最新直接義務:
+def DirectUnboundedRankJumpSixThree1550 (P : Scope) : Prop :=
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → c≤L a b+4 →
+    ¬shortEarlyClosedHit1442 a b c → earlyRankJump1520 a b c →
+    ¬sixShortTwoHit1520 a b c → ¬sixShortThreeHit1550 a b c → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → deficit a b c≤3*b → L a b+5≤c →
+    ¬band91Hit0013 a b c → ¬fiveGap5SevenHit1338 a b c → ¬halfRemainderHit1520 a b c → ¬evenTwoRowSlackHit1520 a b c → ¬oddTwoRowSlackHit1550 a b c →
+    GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 7≤a → a≤12 →
+    3*c<(a-3)*L a b → (a≤8→c+6≤2*L a b) → (a=9→c<2*L a b) → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 48≤a → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 13≤a → a≤24 → 65≤b →
+    GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 25≤a → a≤47 → 400*a≤b →
+    GridSpan a b c (expected a b c))
+
+
+def DirectFiniteRankBox0711 (a b r : ℕ) : Prop :=
+  (13≤a ∧ a≤24 ∧ b≤64 ∧ r≤1343) ∨
+  (25≤a ∧ a≤47 ∧ b<4*a ∧ b≤187 ∧ r≤8227) ∨
+  (25≤a ∧ a≤47 ∧ 4*a≤b ∧ b<400*a ∧ b≤18799 ∧ r≤827155)
+
+
+def DirectFiniteMixedCollisionResidual1442 (P : Scope) : Prop :=
+  ∀ a b r : ℕ, 4≤a → a≤b → 0<r → r<a*b →
+    smallRankLow0225 a b r≤smallRankHigh0225 a b r →
+    DirectFiniteRankBox0711 a b r →
+    L a b+5≤smallRankHigh0225 a b r →
+    3*b<a*b-r →
+    P a b (smallRankHigh0225 a b r) →
+    ¬mixedShortHit0853 a b (smallRankHigh0225 a b r) →
+    ¬mixedCollisionShortHit1225 a b (smallRankHigh0225 a b r) →
+    GridSpan a b (smallRankHigh0225 a b r) r
+
+
+有限式の3つの∨が箱A/B/Cの正確な型。全称rank-window、P、mixedShortHit と mixedCollisionShortHit 補集合を保持。Cap PとCap fullは異なる。九入力全域0/9、今回新領域の部分閉鎖は別。P50の累積root更新なし。
+13分類（旧Coverage.partitionは重複可）：early c≤L+4、smallDeficit E≤3b、firstAxes a≤12（direct leaf 7≤a≤12 とtrim）、largeFirst 48≤a、smallWide 13≤a≤24,65≤b、outer 25≤a≤47,400a≤b、smallLower/smallUpper34/smallUpper35=箱A、centered/upper47=箱B、braid/projective=箱C。正確な型と追加条件は上の原定義。
+A: smallWide/箱A,B,C hOther, V24 §8.4,8.6–8.7,X.2/X.3 (§8.51)。短門受理済、長門原raw全所有者、非整列/星なし別。FullExit0→OriginalGeneric0→Family→Out/Physical/Grid。同じy,Ui,W/W′/WC,P/Q,原ラベル、共通guardと全Hall、h0/hRead。
+B: largeFirst/outer/箱A hP/hU、V24 §7.8/7.18–23/7.50,59–63, §8.15/17,9.3。原Hの全record、Γ/F/P/K・λ変形、同一可動Z・rank open。NativeLambda, JointCount, ZRestrictedの実仮定。558幅hcheck固定。
+C: smallDeficit二葉(L+5≤c)、V24 §6.79,6.142–146。元r/物理Galeの予算、q1とq>1真供給。旧BAND91・D2・五gap七形式、半余りと偶奇2行slack固定。一般余り・他a/gap残り。
+D: early/firstAxes、V24 §5.4–7,6.58,8.8,§8.57–69/付録U。実rank jump基点→幅輸送、奇偶保持。6,20,21;56前回無条件（360行・W376・Q360再走禁止）、b+2/+3全域済。今回の偶幅tail・奇幅原証明復元は後述。
+E: a4 paired・半整除の元幾何、V24 §6.12–24。RootRoster/FactorEval/ScaleTail→同一P1/P2 paired interpolation、原物理raw/共通αと擾乱→GridSpan→両Q消費。
+F: 半整除箱A hHalfとlargeFirst/outer共通、V24 §6.155–161。元全s-plane Q_g/ζ, 旧G/P/Y、同一Π/Γsource、filled/aligned/underfill。mixed_power_physical1630、epsilon_tangent_grid1550の真hV/hW/hC/hRank。実Eq24と全配置消滅・rankを区別。
+【復元手順】
+1. 旧チャットと旧Dotを保全。今回固定commitからOperations/bootstrap_p50.pyを取得、空のNEW_WORKSPACEに python bootstrap_p50.py NEW_WORKSPACE。元P50manifest/standalone source/objectとguard/targetsを取得、part SHA・元pin一致。root standalone一致は全閉包再生ではない。
+2. pinのLean release/Mathlib標準cacheを新環境内のみ復元。cd NEW_WORKSPACE; bash h3-recovery-1630/restore-standard-1630.sh。Operations/mathlib-lake-manifest.json、実package pin、標準3905本及び11715 companionハッシュを ACTUAL-FINAL-CLOSURE/COMPANIONS に照合。異版は隔離。旧中央のUnionの旧SHA不一致はP50標準一致と別。
+3. 今回Recovery/P50-RESEARCH-LEDGER、HISTORICAL-RECEIPT-INDEX、VERIFIED-REMOTE-MEMBERS、REMOTE-ARCHIVE-INDEX、VERIFIED-PARTSを固定commitから取得。分割ファイルは .parts.sha256 で全part確認・順に結合。targetは元ACTUAL-FINAL-CLOSURE.tsvのmoduleと期待SHA、source hash判明なら付加。restore_exact_v2.py --index ... --archive-index ... --parts-index ... --receipt-index ... --target ... --out EMPTY_DIR。全閉包は未確認。bulk取得はOperations/p50_bulk.py, legacy_bulk.py（固定旧treeのGit blob、原archive/member SHA）、metadata.py, inventory.py, merge_inventory.pyを参照。旧封印二重upload不要。
+4. binary import DAG逆到達で検証対象に必要な閉包だけ抽出。unique first-provider（同名異版禁止）をsingle research dir + canonical STD-LEAN-PATH順で選択、module_flag/imports/companion保持。欠落原SHAを必要時のみ再構築。新互換証明なら旧受理票の流用でなくstrict/audit/K。P50 full replay未確認。各laneのfirst-provider表、source/object/log/receipt、archive locatorsを参照。
+5. 新規proofフォルダ M.lean, M.audit-decls。H3_LEAN_SHARED_LOCKを単一設定。LEAN_PATH、LEAN_KERNEL_PATH照合し bash guarded_verify.sh /path/to/lean/bin M /path/to/stage。各strict/audit/K制限と原許容公理を保持。新規受理は最大3件単位で封印、固定hashのremote readback。失敗ログ・未投入source・再開点も保存。研究branchへの非force保存のみ。
+6. H3Exact上流まで独立検証されるまでは完成ではない。公式提出・PR・旧チャット削除・Dot初期化をしない。
+
+【17:35 最新凍結結果・必ずここを優先】
+# 長方形H3 17:16開始分：安全移行と数学作業
+基準3a4d84c75f8e945eac5ae8aceb9b815e18592399。P50公式根
+RectangularH3.Backwards107.official_after_fiveM18_1140 : H3Exact ↔ Ends scopeAfterFiveM181140
+113cut固定。九全称入力全域0/9、公式cut増分0、公式提出/PRなし。H3Exactは未完成。旧チャット/Dotは保全。
+## 保全
+- V24 PDF/ZIPおよび原TeXを原SHA一致再取得。V24原本を別版にしない。
+- P50標準3905本体＋11715 companions すべて現環境原SHA確認。研究2970のうち2227現ファイル原SHA一致、2件は遠隔archive member原SHA確認のみ、378直接候補未照合、363未特定。合計741は原object復元未確認。全研究閉包再生を主張しない。702旧封印は旧aggregate/part（該当時）SHA照合、79 legacyは9 archive原aggregate/part SHA、70固定Git blob+原対象member SHA（一部旧part集約SHA記録不在）。物理復元と旧証明新検証は別。
+- 隔離10研究module/20 source-object exact。MigrationProbe1716 は既受理の真mixed_power_physical1630をその型で直接消費し新規運用probe。strict1.830s 2569204KiB、audit1.743s 2550764KiB、K2.004s 2249008KiB許容3公理。旧証明の全再検証ではない。初回defProp警告、次のtheorem無型構文失敗も保存。P50 standalone bootstrap別フォルダ成功、full replayではない。
+- 6担当の作業状態、原archive locators、入力first-provider、検証source/olean/log/receipts、未投入/失敗を保存。新規local-only/未index差分は内容SHAで重複除去し、旧remote/archive参照を優先。同名異版隔離。新旧受理と原SHA復元を別集計。
+## 数学
+- D: RectangularH3.WidthStep.grid_six_short_one_even_tail1716 {b : ℕ} (hb : 20 ≤ b) (he : b % 2 = 0) : GridSpan 6 b (b+1) (expected 6 b (b+1)) と Valid、同一Qのearly leaf削減。無条件領域。奇幅原証書全取得、真条件36/67現strict/K、残31とFinalCached、奇幅輸送。旧GF2 12原SHA復元。
+- C: strict_unit_remainder_slack_grid1550/strict_unit_remainder_grid1550、strict_residue_remainder_slack_grid1716/strict_residue_remainder_grid1716、無条件GridSpan/Validと実Q第二葉の二族削減同値を受理。全条件はC report。旧14原SHA一致復元。joint D consumer未投入、旧閉包不足を維持。
+- B: 13新受理。実nativeλ、共有contact count、拡大Zの独立test、全所有者同一raw max Γ/support/min-g。hRaw 全実record・原E-dual readback/hU全上界は未供給。旧4 scalar exact復元。
+- E: 25新受理。実V24§6.18–20 paired interpolation・元FiniteChecks、same native mark §6.21、初期P2/partner §6.22、§6.24分解の逆共通rank未供給。PairFrame-r2未投入、forward perturbation及びreverse α共通rank残。GridSpan未。
+- F: 15新受理。same actual all-plane Q/ζ、original source zero extension→Eq24 tail_zero実消費、aligned実接続、hW/hC（quantified同一Φ hRead条件付き）。native hRead/hV修正版未検証、hRank/hHalf未閉鎖。
+- A: 原234+2、追加103/105のold依存復元。EarlyBalancedOwners100旧原SHA一致回復。Canonical FullExit import Aesop初期化失敗は正規標準pathで解消。現在唯一のhBasicG算術修正（未合格）、Union標準旧pinとの差は新互換閉包として検証する必要。残2元archive物のsource/object未回収。新Gridなし。
+## 時間・証跡
+77の現strict/audit/K受理票（D歴史原証明の現受理含む。旧exact復元を含めない）、純strict276.775秒、audit140.707秒、K272.865秒。待機イベント和1673.690秒、保持和701.428秒、壁時計ではない。ピーク3283480/3233976/2886552KiB。基準の22/17秒制約・単一ロック維持。D原Slice3のK17.071秒停止は4行分割で解消。新しい公式根は存在しない。
+操作プログラム・台帳・全receiptはOperations,Recovery,Seals,Audit,Verified。HANDOFF.ja.txt が新チャット引継書。今回の固定commitを最終報告で示す。完全復元未確認のため、旧チャットを保全して新チャット側で実再開を確認してから移行する。
+
+{
+  "standard": {
+    "main:exact": 3905,
+    "companion:exact": 11715
+  },
+  "research": {
+    "EXACT_LOCAL": 2227,
+    "DIRECT_CANDIDATE_UNREAD": 378,
+    "UNLOCATED": 363,
+    "REMOTE_MEMBER_SHA_VERIFIED": 2
+  },
+  "research_with_receipt": 1572,
+  "research_verified_archive_member": 2191,
+  "local_proof_file_rows": 1560,
+  "local_distinct_sha": 1162,
+  "archive_read_members": 17458,
+  "p50_bulk_archives_exact": 702,
+  "p50_bulk_objects_exact": 1564,
+  "legacy_bulk_objects_exact": 597,
+  "legacy_bulk_archives_checked": 79
+}
+
+{
+  "rows": 3361,
+  "unique_local_additions": 600,
+  "raw_new_bytes": 29682735,
+  "compressed_bytes": 7768621,
+  "status": {
+    "REMOTE_OR_NEW_SEAL": 2661,
+    "LOCAL_UNINDEXED_DIFFERENTIAL": 619,
+    "DIRECT_GIT_BLOB_MATCH": 81
+  },
+  "excluded_credential_like_count": 0
+}
+
+【各担当 最小残存義務・型・入力SHA・再開位置】
+
+===== A =====
+# A中央X.2 / 1716 STATUS（2026-12-23 JST）
+基準: d1e45efc5e4aff5beaab23bdcc9b913345866571 (1550) 原成果＋1630復元。P50固定、今回の新規公式cutなし。
+旧中央3553 DAGから234/234研究依存の原SHA回復、1225追加2本。同1015後続Family/Out/Grid差分104研究＋1237原1本の103/105を回復（6 legacy-common原SHA一致含む）。未回収2件：X2ShortActualRowTable0411, X2ShortFullMenu0711。
+同2件はContinuation-0711 CHECKPOINTS.tsv の roster-06.tar.gz SHA541d884f9d7e5c70c5f6ff04d45d4ea2a9ad9ad75ff2761e49e2ee1026e22353 に記録。現固定tree及びpath履歴にpart00/000・parts.sha256見つからず、個別原ソースも未回収。環境・保存不足であり数学的反例ではない。未探索別refや原環境から回復が必要。
+原archive/member SHA一致の搬送のみ、元の幾何証明の再実行なし。全part Git blob pins BLOB-ARCHIVE-PARTS.tsv / DELTA-BLOB-ARCHIVE-PARTS.tsv。172原archiveを新stage Archivesに保持。ARCHIVES-LOCAL-SHA256.tsv。
+raw8並列28/234で停止、隔離git read-only blob-fetch小試験6part19.581秒、batchで234+2全回復、差分103/105。実測batch-recover.log/delta-recover.log。手順recover.py/batch_recover.py/delta_recover.py。リモートGit書込みなし。
+EarlyBalancedOwners100の欠落原objのみ旧source 7dfdd577…で正規再構成。旧object c31da60e0ed4e92021de68cc658717daaaf692ae16e73ab2b368198b374b4c24完全一致。strict2.266s/1764356KiB、audit1.027s/1721548、K1.929s/1482016、標準3。新数学成果ではない。
+FullExit-INPUTS.tsv 3545実provider、228研究overlay、唯一旧標準差 Mathlib.Algebra.Module.Submodule.Union 旧d5706c67314b08bae7464f3be33c8bef725ab7b2cc3d833715dc68cb4a3ea740 →現2cafce15b674151b81a5c4a5ed3be23dc0967addffdd491e33767ba24dd8beec。新互換閉包試験。FullExit-INPUT-COMPANIONS.tsv と FullExitCanonical1/FIRST-PROVIDER.tsv 全3545及び全companionの実SHA一致保存。Lagrangeは親が取得 SHA20a711a061f5314c9228a4033e28f22ecc0a74e5b974768c1158428c119d4edb 旧一致。
+FullExit0単一hardlink全overlay → Aesop private init未知宣言でimport失敗0.941s/2025116KiB。数学判定前。
+FullExitCanonical1 research-only overlay＋正規std pathでAesop障害解消、strict7.314s/2569184KiB、2つのomega算術失敗（120と152）。Canonical2はこの2件だけ明示修正、結果下記。
+次の唯一の出口 RectangularH3.X2.x2_long_marked_full_exit1550（同一raw、marked i,j、全Hall、実carry。条件付き幾何consumer）。型は各FullExit source全文に固定。次 h3-xinput-1630/L2-OriginalGeneric0/X2LongAlignedMarkedOriginalGeneric1550.lean、続いてDrafts/X2CommonMixedAlignedLongShift1630.lean、X2GridOfMixedAlignedLong1630.lean（すべて未検証）。OriginalGenericにはLagrange原SHA一致と最新FullExit受理物を合併。全長門・星無し・非整列の完全解決ではない。
+非整列 underfill 候補（未検証） Drafts/X2LongUnderfillTail1716.lean SHA8ee509ac718cee5cfa72dcc64819f270827f50d9ad84ace0338630328ce29a9f。既受理 interval_full_carry_actual1338 の全長P（P=q*l+v,v>0）をJ区間切らずに利用、JP≤Kl。核を最後の未使用尾部および残り行へ制限する写像が単射：forward support＋tailゼロ→最終区間ゼロ→backward→全座標ゼロ。次 actual_root_roster1405、実線形check、tail card Kl−JP、rank-nullityで列独立。全行階数を列独立と混同しない。未受理。
+## 検証ログとSHA
+EarlyBalancedOwners100
+- EarlyBalancedOwners100/EarlyBalancedOwners100.accepted 5a137c7921595ffd4abcb99ada25def9ffe11c1db52b2abb62964890693c7f4c
+- EarlyBalancedOwners100/EarlyBalancedOwners100.guard.tsv 1f0106573a06d1a998e386c6b58b5c3c8e1b67ee52f8b58e67f873f80b02b18d
+- EarlyBalancedOwners100/EarlyBalancedOwners100.kernel.log 8fc356f3b34df52c380c1200171263359b16c1540ab45b16e1debfc824dfc4c0
+    wall=1.929 peakKiB=1482016 exit=0
+- EarlyBalancedOwners100/EarlyBalancedOwners100.lean 7dfdd577c685fe21b996fa546da3df5e8b6183e456b630ae60b4a6317284c66b
+- EarlyBalancedOwners100/EarlyBalancedOwners100.olean c31da60e0ed4e92021de68cc658717daaaf692ae16e73ab2b368198b374b4c24
+- EarlyBalancedOwners100/EarlyBalancedOwners100.strict.log 180ae19c3ee2924299a1e81f5def557519ef1891f02495e1552d4d15ea132c91
+    wall=2.266 peakKiB=1764356 exit=0
+    wall=1.027 peakKiB=1721548 exit=0
+    acceptance receipt present
+FullExit0
+- FullExit0/X2LongMarkedFullExit1550.guard.tsv dd34a521a71f6e0ed818e8cdf45f0da9e6c1fbab76a3d237ff022cce0127d2b8
+- FullExit0/X2LongMarkedFullExit1550.lean b1eb1decb1a6686b7e611fb374fd6378b8bdefbf5e108cf8ce556a9eda20e224
+- FullExit0/X2LongMarkedFullExit1550.strict.log 25c5f0d3daa33b2ffca0c575a002113dbe9a6366df35e660552176e3a3c1d1b6
+    X2LongMarkedFullExit1550.lean:1:0: error: (interpreter) unknown declaration '_private.Aesop.Util.Basic.0.Aesop.initFn._@.Aesop.Util.Basic.4267802711._hygCtx._hyg.4'
+    wall=0.941 peakKiB=2025116 exit=1
+    acceptance receipt absent
+FullExitCanonical1
+- FullExitCanonical1/FIRST-PROVIDER.tsv 71852976cccb8c4721ec8737ab3b30a8ec7067b37f5b37b1772324bf03b59771
+- FullExitCanonical1/X2LongMarkedFullExit1550.guard.tsv ad08560655510f5e333d7983fdf3cb70fecc443ac631840eead8cf5ce759a6be
+- FullExitCanonical1/X2LongMarkedFullExit1550.lean b1eb1decb1a6686b7e611fb374fd6378b8bdefbf5e108cf8ce556a9eda20e224
+- FullExitCanonical1/X2LongMarkedFullExit1550.strict.log 20f6dfa6816f88b0bf3365cc1a27af099db85651ff4a83b01b3b380703ac2329
+    X2LongMarkedFullExit1550.lean:120:4: error: omega could not prove the goal:
+    X2LongMarkedFullExit1550.lean:152:54: error: omega could not prove the goal:
+    wall=7.314 peakKiB=2569184 exit=1
+    acceptance receipt absent
+FullExitCanonical2
+- FullExitCanonical2/FIRST-PROVIDER.tsv 71852976cccb8c4721ec8737ab3b30a8ec7067b37f5b37b1772324bf03b59771
+- FullExitCanonical2/X2LongMarkedFullExit1550.guard.tsv c376e5920569576bb949325f2fc59047854d33ac3e5ad91d0cc695f96bed534a
+- FullExitCanonical2/X2LongMarkedFullExit1550.lean 89dab9a97fc18df0512be38b70ab243f6bbf5457e482e3a88936baa16807a4c5
+- FullExitCanonical2/X2LongMarkedFullExit1550.strict.log e34664b45d05d1829882d47d2392e5695cf4a84aa1080cd2775d3c2855bf2dc9
+    X2LongMarkedFullExit1550.lean:119:6: error: Type mismatch: After simplification, term
+    X2LongMarkedFullExit1550.lean:120:4: error: 'change' tactic failed, pattern
+    wall=6.829 peakKiB=2565868 exit=1
+    acceptance receipt absent
+RESTORE-1716.tsv: 3dc0497700eca038110d9024af886ac1f4f3ea400524acf19e984387aa1fb36c
+DELTA-RESTORE-1716.tsv: 7cd0bcb91b044cb774e3684ae436d63977a3fcbf64b8e2c86cbf2cbb4348ce8e
+BLOB-ARCHIVE-PARTS.tsv: 0fae192596c768f103603d8f154f3d6a19590d1ffee7e5c553fec7ca10e8f7c1
+DELTA-BLOB-ARCHIVE-PARTS.tsv: 8ac78a13755af8e854d90e1af6f9f3ab22aa7a6b70d101f2acb81edf5e2c5868
+FullExit-INPUTS.tsv: 0972158a33825d48149bfb6b06aa5c71d77b6f7309a039b133aaa18c5ce0194e
+FullExit-INPUT-COMPANIONS.tsv: 2434b9306e5b3f8e17580ac75d948ccebbcba77e62154732808dd2a012b89924
+OriginalGeneric-INPUTS.tsv: f16ddd706f74f9c7284151199e7074b5f8439b4bd083f5a3dd68c3509f2f4e5d
+Family-INPUTS.tsv: 2a5488440144cf0844805c674c53fd2887431ef9d3d962abb72a00ac434afda9
+Grid-INPUTS.tsv: 68895c6605447cc1423b3e3ebb156591f25a1d7473f3ee0334ebc4aab91ee36d
+ARCHIVES-LOCAL-SHA256.tsv: 61854ce41a048841a76bc5300e3d99e4b49983adba9d7712f7bbcbcf73a3bbc0
+
+===== B =====
+# 17:16作業（担当B）実証明と移行
+P50・箱A558幅hcheck・既受理原本固定、公式cut増分0。H3Exact未完。旧1630環境健在。単一lock h3-recovery-1630/lean.lock、-j1 -M3350 warningAsError、strict/audit22s、K17s、MemAvailable4450000KiB、標準3を維持。
+
+## 原λ・(32) 実消費
+- RectangularH3.PaperPencil.paper_native_lambda_reach1520: 同じ原K_i,Γ,F,P、実support range=P、Γ最大rank、その層のsupport最大、各交差次元g共通、D0予算、任意非零Qλに対し、実Γ′ & F′ & V、同じΓ rank/実kernel、V rank=|H|、元 support と range 一致、全λ Plücker消滅、Qλ非零を同一点で得る。前回NativeGraph/Base/Jets/NormalLower/Rowsを実消費。受理source9ee7aff… object36202d5… strict3.915s/2448360KiB audit1.679/2404796 K3.673/2111456。
+- paper_actual_raw_contact_count1550: hE,hH,hQ、∀q_raw≠0,∃実A,Nonempty(PaperRawMaxContact1550 mark A),eval A q_raw≠0 から |D|+|I||J||G|≤|H||Z|+|I||W||G|。任意非零のjoint Qをλ固定→raw q、同じAでQλ非零→上記実λ到達→実Pi=min g次元選択→旧SharedContactCountを実適用。先に別々の仮想K_iを選んでいない。V24 (32) 1-owner cell costの実消費。受理sourcea9155d0… objectd495f88… strict3.311s/2476020KiB audit1.671/2407984 K3.294/2116168。hRaw（元実cellの全非零記録の実max rank/g同一点供給）は未証明。m≤b−kの直和(31)、d≤L−2の二所有者2g(31)、m>b−kの共有一回を(32) rational Kへ接続する別算術は残る。いずれも公式除外なし。
+
+## hU / 同一拡大Z
+paper_restricted_enlarged_bound1550: P0≤Z、p0≤cと原D0下界(hD0)から Dred=元D0のZへの商投影で 1+rw≤rank Dred+c dim Z。補助線形リトラクションはrank比較にのみ使用、物理方向とは主張しない。
+paper_actual_enlarged_restricted_tests1550: 実F(t),T_i,R0（元F0と初期P0→Z包含、全tで各rank≤基点、実無限UでSdim上界）、原D0の実方向全称hCurvesを供給すれば、元P0方向の制限一致を満たす実DZを選び、同じ物理Z上のD個線形テストを全値に対し同時任意指定できる。V24 (48)の下界と実微分テスト。拡大後のp≤cを仮定しない。受理source59fabbc… objecta3bdbf4… strict4.613s/2453032KiB audit2.109/2397360 K5.112。上界q≤pz−dim(Σ Zi⊗Si)の実Zi延長・実微分消滅、拡大Z Plückerλの実到達、§7.59–62の順次交わりと実carry、§7.63のB1/B2/B3 countが未供給。hCurves自体は次の共通max rank/g選択＋追加rank probesを実F曲線に供給する必要あり。ZRestricted-r2..r6の型/API失敗を保存。r7は同じ定理を基底座標テスト（実range DredのfinBasisと射影、原線形写像のrange証人x）で閉じた。
+
+## 元実rawの同時rank選択
+- PaperLiteralGammaFamily1550: 元x,y,Γの完全raw pair-normal equations＋ΓF=0の1行列（全元ラベル）、map/readback、原literal kernelと実K_iのGamma-kernelの線形同型。SharedSpineRawPairPivotの旧原ソース復元により旧P50 object SHA3b56a898...一致、再検証なし。
+- PaperLiteralGammaRank1550: 元pair/Γ/Fのラベル置換でliteral行列が行/列置換、support/restriction rankの保存、restriction rank+dim(K_i∩P)=support rank。本物の対称性。
+- PaperActualKernelJoin1550: 原max rank affine polynomial matrixの同一族で両実端点F0,F1通過するpoly kernel section。0,1での最大rankと真のkernelを使い、別々の局所存在を貼り合わせない。
+- PaperActualKernelGuard1550: 同じ元多項式kernel族、最大rank層、各非零testを実証人で満たした2点を上記実kernel sectionで接続。一つの原pivotと両元testの有限根排除によりproduct非零の同一点。PaperActualKernelRanks1550: 有限rank probesを元testと同一族で同時成立させる。
+- PaperRawPairKernelProbes1716: 元raw変数S=((r×a)⊕(r×b))⊕(O×r)、F変数r×ab、一つのliteral Γ/F多項式行列とsupport/owner restriction probesの厳密eval readback。
+- PaperRawPairKernelPerm1716: 同じraw u & Fをlabel permし、実行列rank、実kernel、support、i 所有者restriction rankが同時保存される。PaperRawPairKernelMax1716: 任意 q の最大rankkernel実hitを保ったまま、同層全体でsupport最大p、同p層全体のowner restriction最大wを全rラベル同時に達成する。実p/wが有限最大に存在することをNat.findGreatestとwidthで証明、元permで最大ownerの証人を各labelへ戻して同一kernel test productに消費。単なる条件付き一般rank同等ではない。ここまでは受理済。
+- PaperRawLiteralKernelRead1716/RawMaxNativeContact1716: 現在guarded queue。Literal rank最大が実固定raw K_i 上のΓ rank最大となるrank-nullity、実support/range readback、同層p最大、uniform g=p−w、hMinを元全pair座標に直接供給する最終鎖。受理までは条件付き・未証明として扱う。
+
+## V24原TeX（h3-migration-1716/V24/extract/Friedland-V24.tex、親が原PDF/ZIP SHA復元）照合と次の最小実義務
+§7.18–21補題7.8、§7.22–23、§7.49–50、§7.58–63の原文を実読。残るhRawは、P50祖先の固定t0高次枝を全(30)へ無断拡張しない。任意Hの実pure row chain (7.19–20)、(a−P0)T≥(a−1)kとTH≤BのH-slot(7.21)、共通λにより異なる追加行のC cell valuesの自由指定、同一実核基底/商ゲージ/行ごとのY0基底によるraw非零を供給する。選んだ特殊rawの一般性を仮定せず、radial annihilatorの実E本基底Cのfull-rank pivotを固定し、special rawとmax literal rank rawをaffine lineで結ぶ。radial matrixは種点ですでにmax r、旧polynomial kernel frameでCを同じ実部分空間内に延長できる。Cと元基底補完/row gaugeのq_pullbackは種点非零、literalΓ/F最大pivotは終点非零、有限根排除で同時点を得る（F=0を選べる）。その後C基底を同じ元literal kernel blockに入れ、全max p/owner wを今回のkernel-product法に供給する。商基底Cの正確な物理dual isom とhCells、任意Hでの同一raw Q pullbackはまだ未証明。
+§7.50: 実D_i+D_j制限rankと共有2セルの独立性、原全recordの微分像の余次元Σρ_st ≤ k(k−1)(E−2L+2)を同じ標点ラベルで示し、各D_iを保つ同じ一つのBによる差F Bを供給する。旧H=3に依存しない一般出口が必要。§7.58前半のhCurvesは実F(t)方向上でS_iとSの最大rank/階数を同じ元raw族で供給する追加probeが必要。§7.59–62の物理交差鎖はそれと独立に残る。
+ 
+## 移行
+Report/OLD-HEIGHT-ROOT-CLOSURE.tsv：原P50 DAGを先に逆追跡し、HigherActualPureCoreAppend1159Relink1328=9研究/3832標準全SHA一致、HigherActualCanonicalScalar1552Light1828Relink1328=3/9研究・3043標準全SHA一致、HigherActualSamePPolynomial1624Relink1328=48/57研究・3418標準全SHA一致（17:28実測）。親のP50-Bulk/objects、1630のB-objects/Spine1159、legacyのfirst-provider一致、同名異版なし。6 light scalar原ソース1828 Verifiedを隔離したExactScalarで旧SHA復元試行中。57研究の残9はContactOpen, HigherFixedGaugeRetainedPullback1600, HigherRetainedPrivateGauge1159, HigherRetainedNormalTarget1139, HigherRetainedPrescribedPlanes1139, HigherRetainedSharedVectors1104, HigherActualRetainedRecordCharge0959, HigherActualCrossDoubleCost0941, HigherRawRetainedChartGuard1353。全標準閉包exact、全研究閉包の成否は最新pinsを確認。旧1630のHeightFibreDraft/PaperActualHeightAnchor1550.leanは原依存復元後に検証予定、未受理。
+Report/NEW-IMPORT-PINS.tsv：各新規受理モジュールの使用LEAN_PATHのfirst-provider直入力SHAとcompanion SHA。Report/PRIOR-NATIVE-INPUT-PINS.tsv：旧受理BATCH再利用(21nodes/263rows)。全受理のsource/object/strict/audit/K log/receipt SHAはACCEPTANCE-1716.tsv。公式根を更新していない。原受理再検証・旧558幅再走なし。
+
+## 17:32:47追記
+RawNative最終受理。paper_raw_gamma_rank_read1716、paper_raw_gamma_rank_compare1716：固定同じ物理K_iで原literal全行列rank差とΓ|K_i実rank差の同値。paperRawFRead_gamma_zero1716、paperRawFRead_support1716、paperRawFWrite1716：元literal F解↔実Γ核、実support行列/linearCombination同一。標準3、strict3.188/audit1.899/K受理（原log・receipt参照）。RawPhysical-r0 は数学型全体と標準3を3.404sで通したが、先頭補助宣言の [Fintype O] unused lintのみ不受理。omit修正版r1は17:32共有lockへ投入済、K合格を待つ。
+旧Scalar exact recovery：HigherZeroScalarBasisLight1828 obj9952e1…、HigherReserveActualSlotsLight1828 obj9ca0cc…がP50旧SHA一致。HigherActualCanonicalScalar1552Light1828Relink1328の研究閉包5/9 exact（標準3043/3043）、他4個は逐次回復待ち。高さ連鎖の実PaperActualOwnerChain1405の旧純核closureは9/9 exact（標準3832/3832）。高さanchor closureは48/57研究（標準3418/3418）で残9。Report/HEIGHT-ROOT-FINAL-STATUS.tsvの原pins、first-providerを参照。旧受理再検証なし。新受理12、公式cut0。
+
+## 17:33:12最終新規受理
+paper_raw_max_native_contact1716（RawPhysical）が strict/独立K/標準3公理で正式受理。source586d7347a127abd17fa5383c6213759644300141649021d9e65d49090c939b6d、objectf9fb78869ad2ea3d3c09e745f95e6b32b33000a601a10d9e91e6978919d339f0、strict3.074s/2442956KiB、audit2.096/2399620、K4.237/2106404。任意の元max literal kernel族のq-hitから同じ原raw u,実K_i,Γ,F,P、元q非零、Γの実最大rank、同Γ層のsupport最大、全元label共通g=p−w、同じ層の他実Γ/F/同pにおける交差次元の下界gを直接供給した。ここはもはや仮定ではない（ただし元対の非圧縮pair dual座標）。E次元radial dual frameとの可逆読戻し、原cell q pullback/実純積核の任意H支配性、原d,k,LのhD/費用を供給する正規化が次の実義務。旧t0広幅枝を(30)全域に勝手に拡張しない。今回新規受理13モジュール、公式cut0。
+17:33:49旧復元更新：HigherActualZeroScalarRecordLight1828 f6830f3854c1a0d956a2270575c65d31dda40b6a38fc1cef6d4c8231d7b06a48、HigherActualT0ScalarLabelsLight1828 a04c414f27760a82a98bc00a39cc7b83b85d31e1ea114b37c2e714b0e2e9e505 も旧P50 hash一致。高さscalar 7/9研究exact、SlotPlacement/SlotRecordが残2（旧回復待機は別記）。新証明13、公式cut0。
+
+===== C =====
+# C 17:16継続・安全移行
+P50固定。旧1630受理3 modules/4 declarationsを原source/olean/log/receipt SHA照合のみで再利用。今回新作業h3-small-1716、親の唯一lock h3-recovery-1630/lean.lock、Lean4.33.1、同じMathlib 0df444a…、strict/audit22s K17s -M3350 warningAsError、floor4450000KiB、標準3公理。旧DirectPacking不一致objectは隔離のまま、受理経路に含めない。
+## 再開内容
+元1630 Stage未起動4 source+audit-declsの同一コピー。旧14 colour providerの欠損ソースの正確な同一コピー、旧receipt再利用のため strict物理復元後、P50期待object SHAとの完全一致だけを許可。新受理とは別。旧研究51のうち34固定、17欠損（3不要・14必要）から開始。原は h3-small-1630/Recovery/LegacySourceCandidates と P50-LEGACY-RESEARCH-NEEDED.tsv を参照。順序は restore-colour-exact.sh に記載。rebuild-one.sh が不一致時停止し、誤objectを利用しない。原全Closureの事前調査では AxisGraphGaleColourCounts1338 は54 research names（standard module別・sourceまたはP50 manifestで確認）。
+新C全入力と first-provider の監査は audit-research-closure.py。run-new.shに入力順序固定。正確な標準pathは h3-recovery-1630/P50/contents/h3-root-1140/FiveM18Fresh/STANDARD-PATH-ORDER.txt。親の標準3905/11715 exact hash復元標識を利用。旧受理3モジュール原receiptの sha256sum -c 全12項目OKを確認。
+## 最新D第二葉
+元DirectUnboundedRankJumpSixThree1550 source/accepted oleanは1630で原SHA回収済み。実累積D closureは source traversalだけでも451 research namesを識別、物理欠損多数（WidthSixAllThree1550、DirectUnboundedRankJump1550、ThirdOfficialAfterRestored387Endsなど）。閉包未復元なら実累積D consumer未受理・公式cut0とする。UnitRemainderLeaf1550は原Scope/Goal/Validの定義展開そのままの∀ a b c型、実Gridから直接第二葉単独の同値を供給する。新実累積consumerは旧定義defeq checkを含めたまま。最新のD全6葉保持、第二葉のみ¬unitRemainderHit1550追加。新仮定または公式根の変更無し。
+
+## 17:23までの受理差分
+旧14/14 colour provider strict物理再生と原object SHA一致。今回旧受理復元14、新数学成果に数えない。RESTORE-METRICS.tsv（純strict総76.534s、待機イベント総263.545s、peak最大2389020 KiB）、LegacyRebuiltの各source/olean/compare/strict/guard/receiptを保存。全54/54のcolour研究閉包が原SHA一致、Source/header既知。
+**新受理1** RectangularH3.AxisGraph.unit_remainder_colour_budget1550 {a b m s k : ℕ} (ha : 4≤a) (hk : 3≤k) (hs : 2≤s) (hm : k+3≤m) (hsm : s≤m) (htb : k*m+1≤b) (he : s*(k*m+1)≤L a b+k*s) : MultiColourBudget1338 a b (k*s) (k*m+1) k。
+元実NativeCountsと受理multi_colour_budget_of_counts1338を実消費。source 039355c1de9a02899d5d42bb9dc5f490bf4786384169dbba998630c2a3219205、object d820def4ef6eb2df156da82180aef3aa45de3533f8fa57abff2de17e6e026a61。strict2.248s/2597660KiB、audit1.758/2575828、K2.410/2273160、3公理。待機24.093s、実保持6.542s。Stageのsource/olean/strict/K/receipt。
+V24親回収PDFの第6.142–146節を再確認。定理6.79 (20) は d=E−L、E=md+s0、g=gcd(d,s0)、j=d/g、q=s0/g、N=jm+q、u=min(a−3,b−d−1) とし、D=d/s0(q=1)又は2d/s0(q>1)、u≥s0、m−1+j+q≤b、r≥N+D−1等。原証明は共有番号Q、同じm−1商、Radoと行列独立、重複除去を用いる。Cの別実幾何（色バランスと整数周期）q=1は明示した追加予算条件下であり、紙面(20)全域ではない。q>1残域も同一実Galeの追加条件があるときのみ。
+
+## 17:24 q=1実無条件出口完了
+**新受理2** RectangularH3.AxisGraph.strict_unit_remainder_slack_grid1550 および strict_unit_remainder_grid1550。source 1ca75d2d4f6787a2c5e2b25c01cc6d0ba2ed7f080b8a1a062252a43f4246aa0d、object 562c611e4f7b80ff401ac9b8bc1f27de95e4a4d735568faab04085aa61eb28a6。strict2.763s/2620160KiB、audit1.833/2576868、K2.819/2274872。幾何追加仮定無し。元Strict、3≤k、2≤s、k+3≤m、s≤m、km+1≤b、deficit=L+ks、s(km+1)≤L+ks、kR≤(km+1)(R−c) に対し GridSpan a b c R。等号E=s(km+1)なら後者を元budgetから供給する exact theorem。実MultiColourBudget→marked_gale_multi1338、旧実gale_subset2258、unit_marked_direct1630 一行物理残余、元共通原点 grid_of_gale_variable_period1225 を消費。
+**新受理3** RectangularH3.Backwards107.valid_unit_remainder1550 と small_deficit_leaf_without_unit_remainder_iff1550（Q : ℕ→ℕ→ℕ→Prop）。source 06d3d6ddc19d2a264fd4f33056c8c9dad6f8dc806c6fdaa963b25d0bd14cb0e8、object 2d849966337dd0d3c0ff8c51b74b33cf22fd99b20255598d9e0edc87e272afd1。strict1.869/2599860、audit1.734/2576212、K2.553/2274112。無条件実Grid→原展開型Valid→任意Qの正確な小欠損第二葉（E≤3b）から¬unitRemainderHit1550を追加した同値。原D累積6葉の巨大旧依存はまだ未復元、P50公式更新なし。
+## 17:25–27 q>1の追加一般出口
+親了承の下でV24の同一多行Gale残余 (p=q>1) に限る追加予算枝を実装。d=ks、t=km+p、2≤p<k、k+p+2≤m、p*s≤m、s≥2、t≤b、s*t≤E。元visits(m−p*s)からn_g=p+k*x_g、D_g=m−x_g−1、Σn=t、ΣD=(ks)*m+p*s−ks−1≤L−1。同一物理MultiColourBudget型と実各色費用を供給。kR≤t*h、p*(h%k)<k があると完全period幅tと端数一行幅mの容量C= floor(h/k)*t+(h%k)*mに R≤C。証明は kC+p*(h%k)=t*h とp*(h%k)<kから整数丸め矛盾。p*(h%k)≥k の場合は本枝の主張外。原6.79 (20)全域とはしない。sはpaper gcd g、pはreduced remainder q に対応し、exact E=s*t なら原商 m と一致する。共通商の全域支配・全共有番号入替等の元仮定を省略した主張ではなく、既存別実構成の追加予算十分条件。
+**新受理4** RectangularH3.AxisGraph.residue_remainder_native_counts1716 と residue_remainder_colour_budget1716：同一条件から実 MultiColourBudget1338 a b (k*s) (k*m+p) k。source6f2e7c5d83e2e6268109b2b721df98da056fa79282805ed1ed9be921fbc9e8ce、object21c1aea9d1e9f3629d02cda8c70192fb3c2b78f7f3c2314c9209a84b137bc95d。
+**新受理5** RectangularH3.AxisGraph.residue_remainder_period_budget1716 {r h m k p : ℕ} (_hk : 0<k) (hbudget : k*r≤(k*m+p)*h) (hround : p*(h%k)<k) : ∃ q : ℕ,∃ w rows : Fin q→ℕ, (∑ t,w t=r) ∧ (∑ t,rows t=h) ∧ ∀ t,(w t≤m ∧ rows t=1) ∨ (w t≤k*m+p ∧ rows t=k)。source f77426b98368f6034b5ce7e282b9124d5b892731368e5b5f89428a32d9716512、object70003fb19d0d217eed1d9803f263869abd75ec550cdea09779b4c44b95f5eafd。
+**新受理6** RectangularH3.AxisGraph.strict_residue_remainder_slack_grid1716 と strict_residue_remainder_grid1716、source27179e79f42c73ba4c844698d2a1ed9eff4732c3c306b8c3094df2da5a8f94ab、object b4230b5490adbd3214caee40f3a39ead512561cdf30f266f515aa15692a6f6bf。正確な型：
+  theorem strict_residue_remainder_slack_grid1716 {a b c m s k p : ℕ}
+    (hs : Strict a b c) (hk : 3≤k) (hs3 : 2≤s) (hp2 : 2≤p) (hpk : p<k) (hm : k+p+2≤m) (hsm : p*s≤m)
+    (htb : k*m+p≤b) (hE : deficit a b c=L a b+k*s)
+    (he : s*(k*m+p)≤L a b+k*s)
+    (hbudget : k*expected a b c≤(k*m+p)*(expected a b c-c))
+    (hround : p*((expected a b c-c)%k)<k) :
+    GridSpan a b c (expected a b c)
+exact theorem strict_residue_remainder_grid1716ではheが等号、hbudgetを削除（元budgetから導出）、hround維持。
+**新受理7** RectangularH3.Backwards107.valid_residue_remainder1716、small_deficit_leaf_without_both_remainders_iff1716 (Q : ℕ→ℕ→ℕ→Prop)：前者は原Validの展開型。後者は (∀ a b c, Strict a b c → Q a b c → deficit a b c≤3*b → GridSpan a b c (expected a b c)) ↔ 同じ型に¬unitRemainderHit1550、¬residueRemainderHit1716を追加したもの。source35fa13df69f50732f829d960a373aa9fde9d7b14440548286d0fbf8fc4cb7980、objecte4dd2e1ed29b6240d23cade631a3817369d3df64617ad67b79fbd3182f3dccae。NEW-METRICS.tsvに7module全strict/audit/K、待機、peak、標準3公理。全stage source/olean/receipt/log exact保存。
+## 元D実累積消費と安全移行
+D受理SixOneEvenLeaf1716（担当Dの原receipt）を含む新 pending 実消費 DirectUnboundedRankJumpSixThreeTailRemainders1716.lean、source e2ce9019e61b1959c82b78140818af8ca0e5893108a0cf2c1da753e3d9ae4142。既存D DirectUnboundedRankJumpSixThree1550から第一葉に¬sixShortOneEvenTailHit1716、第二葉に¬unitRemainderHit1550、¬residueRemainderHit1716を加え、他4葉・RankStepRecovery・元Scope/Valid exact defeq確認を保持。正準累積 consumerはまだ未起動。親P50-Bulk objectsを含めると旧Dの調査可能451 names中284 exact、167 missing（D-CLOSURE-SUMMARY.txt、DirectUnboundedRankJumpSixThree1550-research-inputs.tsv。根全閉包件数ではない）。未回収old D immediate DirectUnboundedRankJump1550、WidthSixAllThree1550 等。根の旧実証明は不変。P50新公式cut 0。
+局所物理q1+q>1実一般領域GridSpan/Valid/直接小欠損第二葉実消費は完成。公式根未接続と区別。第一/第二欠損・旧7点・他既受理を再検証しない。
+Q1 local migration archive C-Q1-EXACT-RESEARCH-1716.tar.gz sha d913ccc0127177d01ab4d0dc6d07208fe1951f50adecdaae9613ef22b5ee2a61（60/60 exact）。新combined C-Q1-QGT1-EXACT-RESEARCH-1716.tar.gz sha 6744c7987925782719f348082c1a6cde649e230a87ec5449132b4638f728f207（64/64 exact）。原全object/source first-provider, receipts, SHA, standard path order。旧Git封印の重複アップロード不要、親に原archive locatorsと新規受理差分のみ提示する。Q1-LOCATORS.tsvに原source SHA、archive path/member/hash、親確認1630 batch locators、旧復元archive member index要照合を区別。全標準cacheは親のexact manifestsに従う。
+
+17:29改訂：親 VERIFIED-REMOTE-MEMBERS.tsv.gz の全archive/member hash indexとの照合でQ1-LOCATORS.tsvを120 unique source/object records（一file一locator選択）へ更新。remote index verified 63（1630 prior readback51 + full archive frozen SHA12）、old fixed source/old local exact archive38、current1716 new differential17、prior1630 candidate only2（FourCounts.olean/GaleCells.olean）。この2旧原SHA物理完全一致objectと原source/receipt/logも Delta/PriorUnindexed に安全移行用追加（数学新規受理ではない）。不明candidateをremote verifiedと誤称しない。旧60全体の二重アップロードは回避し、C新規実証明7modulesと新復元14+prior未index2の必要差分のみ。
+
+===== D =====
+# 17:16 D: 実幅帰納・原奇幅基点
+前回1630の 6,20,21;56 actual GridSpan と全360行/W376/Q360を固定、再検証なし。b+2/+3も固定。P50公式根変更なし。Lean4.33.1, Mathlib固定, -j1 -M3350 warningAsError, strict/audit22s, 独立K17s, 単一lock, MemAvailable4450000KiB, 標準3公理。
+## 無条件偶幅tailの成立
+```lean
+RectangularH3.WidthStep.grid_six_short_one_even_tail1716 {b : ℕ}
+   (hb : 20≤b) (he : b%2=0) :
+   GridSpan 6 b (b+1) (expected 6 b (b+1))
+```
+Check/WidthSixOneEven1716.lean。旧width_short_strict_step1405実例外幾何を消費し、元基点GridSpan 6 20 21 56と真rank=3b−4を強帰納で結合。旧PencilGateの広い依存を引かず尾部のみを即時証明。b<20のrank=3b−3算術も受理。同一Qへの公式消費は未実施。
+source SHA 28dda7f807b4574abeb6f70e4607302f93aec9a2584ff409135cf2e8783ebd28
+object SHA 0f1c9bf8769c7947118449453d2b304757ab9b15b50bad262ebdbfe4d406c082
+strict SHA adea874d47764e4906c6c3c27383f9572cde28aceb85ab6e47c3e6b00ac7ec51
+K SHA f6f983886a765a6155030e1043ead46613d2f35bbb3b41bf5576d121aec3105b
+strict4.053s/2681348KiB, audit2.041s/2624144KiB, K2.696s/2316712KiB, 標準3公理。
+旧WidthExceptionGrid1405/WidthStableRank1225の原BATCH.direct_inputs/replay_inputsを逆到達、55旧archive object、69 first-provider entries。旧receipt/source/object/log SHA一致、再K無し。Plateau旧object SHA c7fc6689…strict再構成一致。FIRST-PROVIDER.tsv、PLAN.json。
+## 奇幅基点：原archive完全回収
+原 commit 1c1baab72cc94d1bec494002a380ccb9787b7d1f
+Friedland/LeanArchive/2026-12-16/Wave11/FinalChecks/PARTS.json
+Parts/checked-short-through-six.tar.gz.part000..021, 全体2,199,588 bytes / SHA 1265b917d0ac2b22e8c5533ca3942eed75cf6129c28c77826810905eacb074e2。
+原replay logの全ファイル列挙・SHA256SUMS一致。元wit-6-21-22.json、Base/Cache/Transpose、9 Slice、FinalCachedをそのまま回収。原 theorem RectangularH3.QuotientBinary.seed_6_21_22 : GridSpan 6 21 22 59。旧strict log 3公理。ただし現K未実施、受理扱いしない。旧GF2 support 12件(PackedGF2..KernelBool)はP50 manifestの期待旧object SHA完全一致で原sourceから厳格再構成、旧K再走なし。旧Batch hold16.795s。原KernelBoolはEq.refl trueのみ出力、Lean kernelの定義等号判定による証明、native_decideなし。現在の新規再構成(旧sourceだが現objectの独立受理) ReducedRowsから再開中。
+元archiveにoleansはないので、真実の欠落証拠の代わりに仮定を導入せず、全original source＋固定witを現制約で厳格・K検証する。seed探索なし。前回6,20,21は再走しない。
+## 公式early接続
+原WidthEarlyRankJump1520、WidthSixAllThree1550ソースを固定コミットから読み取り。真QはScopeRankTopGuard0711 P、追加Capなし。原earlyRankJump1520 := L a b<c ∨ b<a+2 ∨ expected a b c≠expected a (b-2) (c-2)+a。a6,d1のrank跳躍はb20/21、最初b6/7。小幅初期PencilGateの旧依存22件は今回未回収、既受理P50除外への接続も未実施。奇幅基点が通った場合の全b≥20 tailはCheck/WidthSixOneOdd1716.leanに保存（未検証）。C側のDirectUnboundedRankJumpSixThree1550本体451名の原閉包未回復、公式累積除外とは区別。
+17:29時点：SixOneEvenLeaf1716の真early leaf（元Qをそのまま保持し追加Capなし）受理。sixShortOneEvenTailHit1716 a b c := a=6∧20≤b∧b%2=0∧c=b+1。valid_six_short_one_even_tail1716 と early_leaf_without_six_short_one_even_tail_iff1716 Q。Cの単一pending合成は DirectUnboundedRankJumpSixThreeTailRemainders1716（旧D根の全依存待ち）。
+奇幅原ReducedRows/ReducedPartsRows/CachedReduced/WordParity/FastPartsの5ソース、Base現checkOld、Cache実リテラル受理。Base strict9.767s/1255700KiB、K3.672s/899764。Cache strict8.753s/2734768KiB、K2.395s/2257236。旧と同じソースだが現オブジェクトのใหม่strict/audit/K受理・原オブジェクトSHAの記録なし。旧SHA一致復元と区別。Transpose/Slice0再開。
+## 17:34:33: 奇幅証書現在位置
+全旧入力、5新規再構成core、Base/Cache/Transpose受理。Slice0〜2は原8行モジュールそのまま厳格・K受理。Kそれぞれ16.997,15.359,16.954秒（各17秒内）。Slice3原はstrict/audit合格後K17.071s exit124、数学的失敗ではない。RejectedFullSlices/ShortSeed6_21_22Slice3に原失敗ソース/ログ/未独立objectを隔離。二つ4行Half0/Half1を旧宣言・証明文字列そのままで分割し双方厳格/audit/K合格。元Slice3名import-only合成も厳格/K合格。真prefix32/67（q=0..31の四条件全部）。Slice4以降は同じK上限の実測を踏まえ4行単位に分ける。Slice4Half0検証中、最終更新は下欄。
+新規公式cut0、条件付きだけでなく真無条件の偶幅tail GridSpanと実一般Q early leaf除外を供給。累積P50は未合成。
+## 17:35最終凍結
+Slice4Half0 (q=32..35) strict/audit/K受理。奇幅真証明36/67、残31 q（Slice4Half1, Slice4 import-only, Slice5〜7各8q, Slice8末尾3q）・FinalCached・奇幅tail。現GridSpan(6,21,22;59)は未完成。今回はoriginal sourceとliteral完全回収、旧support exact12、旧width閉包exact55、原証明を現strict/Kで再構成する実受理が成果。原Slice3K停止→half分割受理を区別。新投入停止。Check/ACCEPTANCE.tsv とDIRECT-INPUTS.tsv、FIRST-PROVIDER.tsv、ODD-LEGACY-FIRST-PROVIDER.tsv、RESUME.ja.mdを保存。既合格偶幅tail無条件と真Q early leafを保持、公式cut0。親のみGit。
+
+===== E =====
+# E: a4 paired-only 17:16
+P50 = scopeAfterFiveM181140、Q = ScopeRankTopGuard0711 P50。元b<10、広幅通常（c15/c17含む）、先行原受理物は固定。既往1630の11受理、復元原SHA物の再検査なし。
+公式目標は
+  (hs : Strict 4 b c) (hp : scopeAfterFiveM181140 4 b c)
+  (hb : 10 ≤ b) (hP : Four.V24.Paired1225 b c) :
+  GridSpan 4 b c (expected 4 b c)
+と two Q iff の実消費。今回は未完成、公式cutなし。
+
+## 今回の無仮定実証人（元paired算術の条件下）
+§6.18–20 の実重根補間は終了。RootRoster-r2/FourPairedRootRoster1630、FactorEval-r2、ScaleTail-r1、FactorTests-r1 の実L/B/R像・重複ラベル、中央単根と右Wの実依存ラベル、LeftData-r1(q≥2)/RightData-r2(q=1)の同じロスターと末尾δ制限、FullTests/CovNonzero-r2/OriginalChain、ActualInterpolation-r1、V24Actual-r2を実消費。
+特に paired_v24_actual_interpolation1716 は b=k+D+1、0<δ≤D、D+3≤k,l、l<b+D、kl=(b+D)(D+2)+δ、2δ+l≤3D+3 から同じ非零・単射 t : Fin(b+D−δ)→ℂ、sel:Fin δ↪Fin(b+D−δ)、通常ζと追加ξ、末尾制限単射を作り、全D+2区間の通常/追加検査と最後列の追加検査から全X₀の零を返す。q=1/ q≥2とも外部の像仮定を残さない。
+paired_v24_finite_checks1716 は実有限列 Fin k と共通元ロスター、W_j=q+1/q+2、ΣW≤b、追加ξは同じ t(sel s)、最後のFin(k−1)列を消費する。
+§6.21 paired_short_mark_budget1716, paired_predecessor_roster1716, paired_native_marks1716 は幅N_jから実N_j−1短縮を行い、δの不足はD個の短縮内で賄う。同じ b−δ 座標における元row/mark/pre、通常YとD個の非零重量、元momentを実供給。paired_predecessor_map1716 は同じ有限x・元momentで先行行から実P2目標を供給。paired_long_mark_poly1716 と paired_short_mark_poly1716 は原係数の有限A0または短幅x=0での恒等式を供給。
+§6.22 paired_adjusted_mark1716 は原donor重量を消した相方用の同一 pairedY 核と同傾き除算禁止を証明。paired_partner_maps1716 は元P1/P2を保持したうえで相方軸上に目標第1印、P1 y_i+ρ tailを同一写像で設定。
+§6.24 paired_reverse_decomposition1716 は αP1|ker P2 の真の全射を仮定した際に実B0補元を構成、P2*S=0、αP1*S=I、原B0/Q0読戻しを保証。この全射そのものは未供給。
+
+## 残義務（次の実装入口）
+1. §6.21–22 前進方向の実rank。ShortBudget/NativeMarks/V24Actual/FiniteChecksの同一t,Y,wを使い、P1初期二通常行と各markの非定数係数、P2の初期imageを保持した相反係数目標、短幅polyを実構成。A0の共通分母を払った係数rank（A0→∞での通常行）、ε順序で先行mark差分消滅、ρ末尾、η相方差分の同じ有限実非零小行列式。原式 paired_monomial_reciprocal_action1550、paired_cross_first_order1550、paired_partner_maps1716、paired_adjusted_mark1716 を消費。単純根経路へ戻さない。現時点では初期/先行/各rankの有限計算の鎖が未成立。
+2. §6.23–24 逆rankの実入力。既受理の逆側算術 n*d'≥K*L'+δ, a0≤..., 既受理の ordinary schedule を正確に使用し、rank a0 の同一 P2 因子化上で通常 K L' rankと第2通常n行rankを同時に供給。各評価で n−1≥2(D+1) を使う D+1 等軸対と差商の非定数性から通常残りd'−1行を mod im P2 で独立にする実証人。追加 δ 独立列と α_s 独立、(α_s P1)|ker P2 の全射は同一rawで成立させる。最後のB0/partner軸は paired_reverse_decomposition1716 消費。固定B0内の摂動とdonor実補正は既受理 pencilCorrection_kernel1225, pencilCorrection_fixed1225, pencilCorrection_map1225 を再利用（γ_s を変数、0で元ベクトルを非零倍）。元Q0への純積枠 generic_pencil_real_pair_frame_roster1302 を再利用。原paired frameを一度だけ増設。
+3. 両方向の実rankは同一制約付きraw（同じdonor/partner slope、原B0とbs、同一P1/P2）で非零積を取る。独立のP1/P2存在を貼り合わせない。実投影 tangent rank/first-order rankへ戻し、tangent_affine_grid1520 で GridSpan、two Q iffに実供給。
+論文V24 §6.18–24は移行取得PDFから再照合（V24-HASHES.tsv）。他枝追加/旧受理の再検証/公式cutなし。V24-SECTIONS-6.18-24.txt は参照抽出。計算制約・旧原本・共有lock維持。
+
+P2Initial-r1: paired_predecessor_keep_initial1716 全受理。任意の同じ有限xについて前駆行係数が全射なら、元のPinitの全非前駆行を厳密保持し、各実marked reciprocal係数を同じP2で指定する。前進実rankではこの定理を使用し、零初期P2の補助定理だけで済ませない。
+
+PairFrame-r1 (paired_pair_frame_injective1716): 数学項の elaboration は完了し3標準公理のみだが warningAsError の未使用simp引数2個により strict exit1、K未起動。PairFrame-r2 は未投入の最小修正版（同2個の除去のみ）。次回に必要なら1回のみ正規投入。受理に数えない。
+
+最終受理 25対、純strict/audit/K [63.208, 46.461, 56.869]s、peak RSS [3283480, 3228512, 2881200]KiB。guard待機はMETRICSで別。新無条件GridSpan=0、公式cut=0。停止時点STATES.tsv参照。
+
+===== F =====
+# F・§6.155–161 偶数約数枝の再開
+
+原資料は `h3-migration-1716/V24/extract/Friedland-V24.tex` 2370行以降、(23)–(25)。特に計算核 `w∘Sum.inl` は同じ J 上、`priorTest1550` の補償係数も同じ点にあること。既受理の再走なし。
+
+## 今回追加した実接続
+- 既存 underfill AlignedFrame の hOrd を修正：元の定数 Fin 0,1 について omega を実行してから finite cases で同じ式を返す。原証人に基づく AlignedSource、AlignedJoin も接続。
+- 真正接列の零次から各原側面の own/paired 余接を零にする `physical_own_plane1716`。同一 Φ・同一 Q の二方向の contraction（`physical_pair_Q_contraction1716`, `physical_pair_Q_frame_contraction1716`）、全 g の ζ は同一物理 z の局所枠座標（`physical_all_plane_Q1716`）。
+- `physical_eq24_read1716`, `physical_eq24_source_read1716`：実接列の Eq.24 を同じ Y,t,v の original markedMoment に運ぶ。後者は source 埋込み J に沿う零延長で全物理点を維持する。
+- `physical_dependency_source_velocity1716`：source J 上で同じ速度ならば、他平面の速度を変えても元の列の結合は変わらない。
+- `physical_eq24_tail_zero1716`：同じ P,Y,ζ,元 prior 値で既受理 `joint_eq24_tail_zero1550` を実消費する。hW、同一物理普通列の消滅、追加尾テスト、hTail は引数に残る。単に同型型を宣言したものではない。
+- 受理区分は各 .accepted と .strict.log/.kernel.log。候補・診断は受理と混ぜない。
+
+## 旧依存復元
+Tail は `EvenDivisorPrefixKernel1442` が参照する旧 `X2GenericRankOrbits0113` を取り戻した。A分担の原アーカイブ `h3-xinput-1716/Archives/Continuation-0113--Archives--Audit-0113.tar.gz` から正確な `Audit/Source/X2GenericRankOrbits0113.lean`（b8e48d05…）と原object（af7fc5cc…）のみ `ExactExtra` に選び、ContactOpen は既受理 8fff6d48…。中央の別版モジュールを一律上書きしない。旧F 13 source の原復元は `h3-recovery-1630/F-source-recovery-1706.tsv`。
+
+## 最小の未供給事項
+1. 箱Aの元の全原rosterで §6.156 の Q_g（pairMatrix の image=ker）、(24) の source と receiver の正確な cyclic label、真の t,Y,Z を選び、同じ raw ring 上で全ての局所開を交差。各受信先の先に殺す第三座標も同一点で一致させる。
+2. hV/hW の原列、特に prior compensation を含む hC、および aligned/contiguous/境界等で本当に必要な全局所 rank を運び hRank。hC は同じ原接列の像で必要であり、任意の独立 quotient での消滅のみで代用しない。
+3. `epsilon_tangent_grid1550` にすべてを実供給し `hHalf`。本回には unconditional GridSpan/公式cut はない。
+
+## リプレイ
+各受理ディレクトリの LEAN_PATH 順、先勝ち IMPORTS.tsv と SHA256SUMS を照合。ルート移行時は先頭 workspace 絶対パスだけ付け替える。ファイルの再受理を要求するのではなく受理済み objects/receipts を復元。未受理だけ次で試す（project workspace topから）。
+```bash
+D="$PWD/h3-root-1716/Divisor86" # submodule Tail/Aligned等の場合は実directory
+S="$PWD/h3-recovery-1630"
+export LEAN_PATH="$(cat "$D/LEAN_PATH")"
+export LEAN_KERNEL_PATH="$LEAN_PATH"
+export H3_LEAN_SHARED_LOCK="$S/lean.lock"
+bash "$S/guarded_verify.sh" "$PWD/h3-toolchain-0330/lean-4.33.1-linux/bin" MODULE "$D"
+```
+必要な同ディレクトリ既受理依存のみ `$D:` を LEAN_PATH 冒頭へ加える。旧.olean 同名があれば先勝ち実選択を確認する。失敗logは判定の情報に限り、sorryAxが出た失敗を受理にしない。
+
+## 17:33–35追加
+- `original_third_frame1716` は実 z_i の一次独立からその順のまま第三枠を完成。任意の局所開のみから古い z_i の一次独立を断定していない。
+- `physical_mixed_value1716` は一次係数の値恒等式。補償の像の証明では逆向きが必要なので、既受理の「零なら零」の結論を逆用しない。
+- `physical_prior_correction_column1716` は双対消滅を元の像への所属へ戻して各 hC 列を供給。`physical_prior_WC1716` は全原ラベル W を行列に結合し actual hW と hC を導く。全 prior 読戻し hRead は同じ Φ に量化する。`physical_native_prior_WC1716` はその hRead を全原 Q/ζ と通常腕から構成する。
+- `physical_source_V_kernel1716` R0 は行 index `b` と次元 `b` の shadow による型不一致のみ。候補ソースでは `jb` に変更。未受理として次回の最小検証へ。失敗ファイルを残す。
+- 次段階は原 priorTest の全 receiver 共通非零開、hRank の物理合成。局所式、物理 hW/hC、第三枠補完を検証したことは hRank/full hHalf の証明ではない。
+- `physical_native_prior_WC1716` R0 は普通腕の方向 match に `ArmIndex _ _ _ _` の遅延型変数が残ったため失敗。候補ソースでは `ArmIndex a B c r` と明示しベクトル変数を `ee` に改名済。共有cutoffに従い未再実行。最初にこれと hV 修正版だけ検証し、hRankへ。受理済みの `physical_prior_WC1716` は hRead を引数に取るので、native版の受理と混同しない。
+
+【現検証純時間】
+lane	new_pairs	strict_s	audit_s	K_s	guard_wait_event_sum_s	guard_hold_sum_s	strict_peakKiB	audit_peakKiB	K_peakKiB
+B	13	40.908	25.221	52.267	314.565	120.416	2476020	2407984	2116168
+C	7	16.447	12.241	19.300	136.486	48.923	2649992	2577592	2281380
+D	17	118.256	27.891	106.081	50.503	254.698	2734768	2634612	2374696
+E	25	63.208	46.461	56.869	685.971	170.071	3283480	3228512	2881200
+F	15	37.956	28.893	38.348	486.166	107.319	3271784	3233976	2886552
+TOTAL	77	276.775	140.707	272.865	1673.690	701.428	3283480	3233976	2886552
+
+
+LOCAL-CUSTODY-LEDGERのTHIS_COMMITは最終報告の固定SHAで解決する。CUSTODY-DIFFはSHAをmember名とする。Operations/restore_custody.pyを用いて新空環境の原相対パスに再構成。既存の異なるファイルを上書きしない。A-ARCHIVE-MEMBERS は補助archive SHA台帳。新規受理SealsはACCEPTANCE.tsv記載batchを使用。旧遠隔封印は再アップロードしない。
