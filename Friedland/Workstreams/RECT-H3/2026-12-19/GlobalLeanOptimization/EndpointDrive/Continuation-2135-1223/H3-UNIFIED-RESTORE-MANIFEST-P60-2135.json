@@ -1,6 +1,6 @@
 {
   "format": "H3 unified restore manifest v1",
-  "checkpoint": "P67 / 130cut / 0 of 9 inputs",
+  "checkpoint": "P68 / 131cut / 0 of 9 inputs",
   "research_branch": "miracleyacchi-lab/open-math-research:research/rect-h3-global-lean-plan-20261219",
   "fixed_toolchain": {
     "lean": "4.33.1",
@@ -16,27 +16,18 @@
     "proof_builder": "doCheck=true and exact type + axioms; distinct from ordinary frontend"
   },
   "official_root": {
-    "module": "P67EightFourOfficialStep0031",
-    "theorem": "RectangularH3.Backwards107.official_after_eight_four_all_0031",
-    "type": "H3Exact ↔ Ends scopeAfterEightFourAll0031",
-    "sha256": "b9db4eacda3a5ccff6c38673a61be4cae24dafc1aeddd764f23440ae084f26cb",
-    "recovery_module": "EightFourCutP67Kernel0031",
-    "recovery_sha256": "3703b2c04efcf6085180c627b1f9832e9099701a4ddcce0f647949863fa3b4e5",
-    "checked": "split strict generator/doCheck true, exact type/3 axioms, official15.293s/K8.894s recovery13.663s/K8.555s; true P66 survivor (8,16,20;61); a8,c=b+4 all-width Valid consumed."
+    "module": "P68ThirdDonorOfficialStep0031",
+    "theorem": "RectangularH3.Backwards107.official_after_third_exact_donor_0031",
+    "type": "H3Exact ↔ Ends scopeAfterThirdExactDonor0031",
+    "sha256": "3ae81572410f4959246edaec434d59deb82ae8536fbbd52f19d7b004f5320e92",
+    "recovery_module": "ExactDonorCutP68Kernel0031",
+    "recovery_theorem": "RectangularH3.Backwards107.rank_step_recovery_after_third_exact_donor_0031",
+    "recovery_type": "RankStepRecovery0225 scopeAfterThirdExactDonor0031",
+    "recovery_sha256": "ef709b23436146ce970e48060f26b145c80bc6a9fd5d8adbf0bf995a16b378b4",
+    "checked": "strict generator/doCheck true, exact type/3 axioms, official17.318s/K8.322s, Recovery15.017s/K8.916s; true P67 survivor (7,3072,3102;10796), whole exact donor gate unconditional Valid consumed. Remote archive readback passed; isolated root replay pending."
   },
   "shortest_root": {
-    "module": "P67SqrtSevenOneRosterScopeKernel0031",
-    "theorem": "RectangularH3.Backwards107.official_p67_iff_sqrt_seven_one_finite_roster_scope_0031",
-    "type": "H3Exact ↔ DirectUnboundedRankSqrtSevenOne2227 scopeAfterEightFourAll0031 ∧ DirectFiniteRosterLongResidual2227 scopeAfterEightFourAll0031",
-    "sha256": "14ab9f0ce83a8bf7d8f8945d1199dd86f73744d7d320c500ce60a830c03a0f12",
-    "checked": "split strict generator / doCheck=true 8.875s, real exact type and standard 3 axioms import 19.054s, independent K8.604s; separate exact type/3 axioms14.027s/K2.525s",
-    "capsule_commit": "c6a733863f5f2dcaac2359fbe8ebfe04ca37866f",
-    "capsule_sha256": "731cc32023cd1dfc6ca9427b574b13eec7d7ace2a1ac6287904afc00b80facaf",
-    "restore_archive": "P67-current-exact-scope-separate-check-0031.tar.gz",
-    "restore_sha256": "f57c25c1f7b5ed77c4759ee7b35129b2c9c03ca9dfb67429ba641b3d477d73a7",
-    "headers": 9249,
-    "header_sha256": "7e0b7f09cf2b8db4b42d0891b15d8238715401dd46b4a58ed8a0e42853353d90",
-    "pin_sha256": "91771544a06600b500825e278e3b3d2c83f1625e5fb24cacd17f139f74626d14"
+    "status": "P68 actual scope shortest pending; P67 exact shortest remains independent K and isolated import verified but refers only to P67 scope."
   },
   "base_archives": [
     {
@@ -4058,6 +4049,69 @@
       "verification": "local sealed and agent remote readback exact SHA verified by root",
       "classification": "accepted proof/source delta; refer per-member statuses",
       "stage": "delta-414-REMAINDER-M2VerifiedCkpt013-2135-delta"
+    },
+    {
+      "archive": "THIRD-P68-Original-49-and-Paid-Wide.delta.tar.gz",
+      "sha256": "ce740e117f193b723077827c76d81dac492dd2fad15e59e1d4c5bae9032a0111",
+      "bytes": 5922483,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta; refer individual member statuses",
+      "stage": "delta-415-THIRD-P68-Original-49-and-Paid-Wide.delta"
+    },
+    {
+      "archive": "F59-finite-2135-delta.tar.gz",
+      "sha256": "2b870f50cbdd40990465318b8fbe5df351a9e730b68d4832bbccbff5dcafea96",
+      "bytes": 2560615,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta; refer individual member statuses",
+      "stage": "delta-416-F59-finite-2135-delta"
+    },
+    {
+      "archive": "P68-exact-donor-official-0031.tar.gz",
+      "sha256": "5fd5f0512212b9213acabedb013a35578d66bfce33f11bd0e7a4533929d83f21",
+      "bytes": 1391817,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta; refer individual member statuses",
+      "stage": "delta-417-P68-exact-donor-official-0031"
+    },
+    {
+      "archive": "EARLY-a6-fourth-large-2227.tar.gz",
+      "sha256": "b70aba5c31f7d3e6c90bbe5e6e2250f0b1735cf180668dd4e6a8417d033d329d",
+      "bytes": 329603,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta; refer individual member statuses",
+      "stage": "delta-418-EARLY-a6-fourth-large-2227"
+    },
+    {
+      "archive": "EARLY-a6-finite-donor-0-2227.tar.gz",
+      "sha256": "a88723704a04721a01cebff79e4ad87928caf1d49ffa355d761b69663c3e2332",
+      "bytes": 132664,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta; refer individual member statuses",
+      "stage": "delta-419-EARLY-a6-finite-donor-0-2227"
+    },
+    {
+      "archive": "EARLY-a5-gap6-packet-4-2227.tar.gz",
+      "sha256": "4070dbce5346408d813d661700e948c3bb958a460e133261d1ea051196bedf79",
+      "bytes": 209901,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta; refer individual member statuses",
+      "stage": "delta-420-EARLY-a5-gap6-packet-4-2227"
+    },
+    {
+      "archive": "EARLY-general-early-zero-one-2227.tar.gz",
+      "sha256": "0b64fb11a96435e5d7d4174bd8ae1759348a7a11a31bf3d71e0d6db0c670530d",
+      "bytes": 306220,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "local sealed and agent remote readback exact SHA verified by root",
+      "classification": "accepted proof/source delta; refer individual member statuses",
+      "stage": "delta-421-EARLY-general-early-zero-one-2227"
     }
   ],
   "provider_index": {
@@ -4096,7 +4150,7 @@
     "Revision 10: P66 root and current exact-scope separate checks are complete. Validate both archive SHA and header/pin SHA, F46 provider replay, then actual root/recovery/shortest type/three axioms/independent K. M2 prefix rank and exact physical prefix C are independently accepted but whole 23-arm route remains to prove.",
     "Revision 11: restore P67 official+recovery using P66 isolated base, EARLY physical 24 archives and 168-member verified custody, P67 official separate-check archive. P67 current shortest must be constructed and tested separately before claiming latest shortest."
   ],
-  "proof_status": "P67 130cut / 0 of 9. P67 official root, Recovery, actual current-scope shortest theorem all verified independently and isolated real import. P68 candidate exact donor family Valid with true P67 survivor (7,3072,3102;10796), full official iff proof doCheck/K accepted but Recovery and isolated replay pending, not yet a cut. M2 same physical C44x39 and exact raw glue, 10/23 required physical arms (0–8,65), faster physical arm proof path accepted, no full GridSpan before required 23 arms. High true P67 (48,48,1039;2113) Scope/Cap accepted; real two-block 16 width 200/3600, 31 width9/7874 pieces; geometric strong/weak branch shortcut under development. Finite F53..58 accepted physical, arithmetic and exception local proofs, no finite all-domain closure. Early A6 80-case source custody only; pending verification. No full offline base-zero restore.",
+  "proof_status": "P68 131cut / 0 of 9. P68 true survivor and full exact-donor gate unconditional Valid consumed into official iff and Recovery; checked exact type/3 axioms and independent K, both GitHub capsule and Library archive readback verified. P68 isolated actual import and current-scope shortest pending. P67 actual shortest and root independent isolated verification preserved. M2 10/23 required physical arms, same C44x39 and raw glue accepted; no final GridSpan. High true P67 48 Scope/Cap and exact donor nonhit, P68 scope transport pending; 16 width200/3600, 31 width9/7874 pieces, exact strong/weak geometrical shortcut under development. Third original same raw equation (48) and all-layer (49) accepted, (50) final contradiction pending. Finite F53..59 local and arithmetic proofs, including exact P67 3 boxes scope-divisors equivalence, no entire domain closure. Early A6 80-case coverage source custody, large fourth band actual accepted; further generalizations pending. No full offline base-zero restore.",
   "excluded_preview_or_duplicate_files": [
     "HIGH-2135-accepted.tar.gz",
     "THIRD-2135-RawMoving-A.tar.gz",
@@ -4168,26 +4222,24 @@
     "P67_shortest_import_s": 14.027,
     "P67_shortest_kernel_s": 2.525
   },
-  "revision": 13,
+  "revision": 14,
   "prior_manifest": {
-    "sha256": "12205fc87b0f768092c8b3c878f3d8f1c487317b37709a2ccc2fd51a5438ced2",
-    "commit": "394911a3458901370a6a164ae16b2e49a5fcf24c"
+    "sha256": "0df3cb2d5a8e63c7efb669088e43953578c96d4524e902a2e89e951064ec01e8",
+    "commit": "d5b2a693b956cf43fa368d2066d195d36d608ade"
   },
   "previous_shortest_root": {
-    "module": "P66SqrtSevenOneRosterScopeKernel2227",
-    "theorem": "RectangularH3.Backwards107.official_p66_iff_sqrt_seven_one_finite_roster_scope_2227",
-    "type": "H3Exact ↔ DirectUnboundedRankSqrtSevenOne2227 scopeAfterRosterMixedLong2227 ∧ DirectFiniteRosterLongResidual2227 scopeAfterRosterMixedLong2227",
-    "sha256": "f53938639103c96b32226325773e9af909c11f95f3b8909b5ead6d5a89a75e90",
-    "checked": "strict generator/doCheck19.622s, exact type/3 axioms, independent K10.625s; restored exact type/3 axioms15.596s/K2.978s. Stronger explicit first-leaf refinement remains pending.",
-    "capsule_commit": "9eb046ba248de6ce9002d17df7b2c9f465d9d2fe",
-    "capsule_sha256": "d9a6368c32d529a8ef59248a7afdea21acdfc1aea92e6909b0ebd9006354a234",
-    "archive": "P66-sqrt-roster-actual-scope-2227.tar.gz",
-    "archive_sha256": "73eee2fad6f96a83456be50eeb4901f20ef654a77bf4e168193f107ecb8e8055",
-    "restore_archive": "P66-current-exact-scope-separate-check-2227.tar.gz",
-    "restore_archive_sha256": "57bfe80e97eecda07f7a97b7c1f13f2a3df200ea269bad7a17bd5c435444e054",
-    "headers": 9226,
-    "header_sha256": "0aa887d88c324fbaf4a44c13fe09f7ed8c01d6b1cec1912de8cc601da21f371e",
-    "pin_sha256": "6717dd09ea3b0c57ad4b580eadb46700fb44d39020f4536343df3d37eea9b8c0"
+    "module": "P67SqrtSevenOneRosterScopeKernel0031",
+    "theorem": "RectangularH3.Backwards107.official_p67_iff_sqrt_seven_one_finite_roster_scope_0031",
+    "type": "H3Exact ↔ DirectUnboundedRankSqrtSevenOne2227 scopeAfterEightFourAll0031 ∧ DirectFiniteRosterLongResidual2227 scopeAfterEightFourAll0031",
+    "sha256": "14ab9f0ce83a8bf7d8f8945d1199dd86f73744d7d320c500ce60a830c03a0f12",
+    "checked": "split strict generator / doCheck=true 8.875s, real exact type and standard 3 axioms import 19.054s, independent K8.604s; separate exact type/3 axioms14.027s/K2.525s",
+    "capsule_commit": "c6a733863f5f2dcaac2359fbe8ebfe04ca37866f",
+    "capsule_sha256": "731cc32023cd1dfc6ca9427b574b13eec7d7ace2a1ac6287904afc00b80facaf",
+    "restore_archive": "P67-current-exact-scope-separate-check-0031.tar.gz",
+    "restore_sha256": "f57c25c1f7b5ed77c4759ee7b35129b2c9c03ca9dfb67429ba641b3d477d73a7",
+    "headers": 9249,
+    "header_sha256": "7e0b7f09cf2b8db4b42d0891b15d8238715401dd46b4a58ed8a0e42853353d90",
+    "pin_sha256": "91771544a06600b500825e278e3b3d2c83f1625e5fb24cacd17f139f74626d14"
   },
   "previous_provider_index": {
     "entries": 26953,
@@ -4215,13 +4267,13 @@
     "commit": "5b79534594a736a487d73d1f3e8ab99bf9040809"
   },
   "previous_official_root": {
-    "module": "P66RosterOfficialStep2227",
-    "theorem": "RectangularH3.Backwards107.official_after_roster_mixed_long_2227",
-    "type": "H3Exact ↔ Ends scopeAfterRosterMixedLong2227",
-    "sha256": "5ef48af97babb3aa94aa7eb121bbee87a1f463c0c5c685315352f5f47b384f26",
-    "recovery_module": "RosterMixedLongCutP66Kernel2227",
-    "recovery_sha256": "bfa55a7f24c6d90dae509646aca86a8bf903b40b4f99c22372cc7a5f5ec96148",
-    "checked": "split strict generator/doCheck true, exact type/3 axioms, official14.745s/K8.856s, recovery15.002s/K9.025s. True P65 survivor (26,588,764;8489); F46 unconditional roster valid, also third example (7,150,201;593) belongs to same hit."
+    "module": "P67EightFourOfficialStep0031",
+    "theorem": "RectangularH3.Backwards107.official_after_eight_four_all_0031",
+    "type": "H3Exact ↔ Ends scopeAfterEightFourAll0031",
+    "sha256": "b9db4eacda3a5ccff6c38673a61be4cae24dafc1aeddd764f23440ae084f26cb",
+    "recovery_module": "EightFourCutP67Kernel0031",
+    "recovery_sha256": "3703b2c04efcf6085180c627b1f9832e9099701a4ddcce0f647949863fa3b4e5",
+    "checked": "split strict generator/doCheck true, exact type/3 axioms, official15.293s/K8.894s recovery13.663s/K8.555s; true P66 survivor (8,16,20;61); a8,c=b+4 all-width Valid consumed."
   },
   "p61_root_capsule": {
     "archive": "P61-MiniGit.tar.gz",
@@ -4489,5 +4541,12 @@
     "sha256": "a232a8bd4f497943dbfef5d4fa1d03cdf54568d033d13241d5cfe7450104b92a",
     "member": "P67-Exact-Six-And-Finite-Roster-ResidualLedger.ja.txt",
     "member_sha256": "f818771263391a8279fb94e5d39cc0d261fe2c0464a68a8f0eecba43645a6dfe"
+  },
+  "p68_root_capsule": {
+    "path": "P68-CheckedRoot-Capsule.json",
+    "commit": "b981154f703e7bff1f1d5c6f672f6d3776a446d6",
+    "sha256": "b57abb4f5b5a288419adb1fd5b4a29b63d41dd3af7b010127fe88239ffbd50ae",
+    "archive": "P68-exact-donor-official-0031.tar.gz",
+    "archive_sha256": "5fd5f0512212b9213acabedb013a35578d66bfce33f11bd0e7a4533929d83f21"
   }
 }
