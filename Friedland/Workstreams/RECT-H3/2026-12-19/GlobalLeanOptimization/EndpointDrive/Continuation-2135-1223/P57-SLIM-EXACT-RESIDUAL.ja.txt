@@ -1,0 +1,78 @@
+P57・120cut・0/9。22:17以後の受理差分。
+P57CrossSlotAlignedSlimKernel2135.olean SHA256 51f938dd2a769436ae513faf784bf54b42dc55a1c7bc5783cd2d81f2cc2bfda0。official_p57_iff_exact_cross_slot_finite_aligned_slim_2135 : H3Exact ↔ DirectUnboundedRankCrossSlotEight2135 scopeAfterEightFiveAll2135 ∧ DirectFiniteAlignedLongResidual2135 scopeAfterEightFiveAll2135。新経路doCheck=true・3公理・正確型15.789s/4252200KiB、独立K8.179s/3847140KiB。元P57公式根・別dir復元済み。
+P57-final-aligned-slim-2135-integration-delta.tar.gz SHA256 d87b39446bd87b87e907b643e0215add0f78241a99cc839ed79be5785a28a31d（Library保存・遠隔から実再取得byte一致）。新P57 shortest別dir実import/Kは次回確認。
+P57 公式根の実消費型。九入力の全域閉鎖は 0/9。
+ScopeRankTopGuardは当該scopeの所属と真rank右端の積。局所族の除外は全葉閉鎖に数えない。
+
+-- Exact exported declaration. Native kernel verified.
+import EightFiveAllCutP57Kernel2135
+import RankCrossSlotEightFiniteAlignedSlimKernel2135
+namespace RectangularH3.Backwards107
+theorem official_p57_iff_exact_cross_slot_finite_aligned_slim_2135 : H3Exact ↔ DirectUnboundedRankCrossSlotEight2135 scopeAfterEightFiveAll2135 ∧ DirectFiniteAlignedLongResidual2135 scopeAfterEightFiveAll2135 :=
+  official_after_eight_five_all_2135.trans (ends_iff_rank_cross_slot_eight_aligned_slim_2135 scopeAfterEightFiveAll2135 rank_step_recovery_after_eight_five_all_2135)
+end RectangularH3.Backwards107
+
+def DirectUnboundedRankCrossSlotEight2135 (P : Scope) : Prop :=
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → c≤L a b+4 →
+    ¬shortEarlyClosedHit1442 a b c → earlyCross2135 a b c →
+    ¬sixShortTwoHit1520 a b c → ¬sixShortThreeHit1550 a b c → ¬sixShortOneAllHit2101 a b c → ¬sevenShortOneEvenHit2101 a b c → ¬sevenShortThreeEvenHit2101 a b c → ¬sevenShortFourEvenHit2135 a b c → ¬eightShortFiveAllHit2135 a b c → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → deficit a b c≤3*b → L a b+5≤c →
+    ¬band91Hit0013 a b c → ¬fiveGap5SevenHit1338 a b c → ¬halfRemainderHit1520 a b c → ¬evenTwoRowSlackHit1520 a b c → ¬oddTwoRowSlackHit1550 a b c → ¬unitRemainderHit1550 a b c → ¬partialRemainderHit2101 a b c → ¬freePeriodRemainderHit2135 a b c → ¬twoSlotPeriodHit2135 a b c →
+    GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 7≤a → a≤12 →
+    3*c<(a-3)*L a b → (a≤8→c+6≤2*L a b) → (a=9→c<2*L a b) → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 48≤a → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 13≤a → a≤24 → 65≤b →
+    GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 25≤a → a≤47 → 400*a≤b →
+    GridSpan a b c (expected a b c))
+
+def earlyCross2135 (a b c : ℕ) : Prop :=
+  L a b<c ∨ b<a+2 ∨
+  let B:=b-2
+  let d:=c-b
+  let S:=a*(2*B+d-a+2)
+  let K:=a*((a-2)^2-d^2)
+  let D:=a+B+(B+d)-2
+  ∃ t : ℕ, 0<t ∧ (S+t)%4=0 ∧ t*D<K ∧ K≤t*(D+4)
+
+def DirectFiniteRankBox0711 (a b r : ℕ) : Prop :=
+  (13≤a ∧ a≤24 ∧ b≤64 ∧ r≤1343) ∨
+  (25≤a ∧ a≤47 ∧ b<4*a ∧ b≤187 ∧ r≤8227) ∨
+  (25≤a ∧ a≤47 ∧ 4*a≤b ∧ b<400*a ∧ b≤18799 ∧ r≤827155)
+
+def DirectFiniteAlignedLongResidual2135 (P : Scope) : Prop :=
+  ∀ a b r : ℕ, 4≤a → a≤b → 0<r → r<a*b →
+    smallRankLow0225 a b r≤smallRankHigh0225 a b r →
+    DirectFiniteRankBox0711 a b r →
+    L a b+5≤smallRankHigh0225 a b r →
+    3*b<a*b-r →
+    P a b (smallRankHigh0225 a b r) →
+    ¬mixedShortHit0853 a b (smallRankHigh0225 a b r) →
+    ¬mixedCollisionShortHit1225 a b (smallRankHigh0225 a b r) →
+    ¬alignedMixedLongHit2135 a b (smallRankHigh0225 a b r) →
+    GridSpan a b (smallRankHigh0225 a b r) r
+
+def freePeriodRemainderHit2135 : ℕ → ℕ → ℕ → Prop := fun a b c =>
+  ∃ d m k p S : ℕ, 0<k ∧ 0<p ∧ p<k ∧ 2*k+1≤d ∧ k+p+3≤m ∧ S≤m ∧
+    d*p≤k*S ∧ d+1≤b ∧ k*m+p≤b ∧ deficit a b c=L a b+d ∧
+    d*m+S≤L a b+d ∧ k*expected a b c≤(k*m+p)*(expected a b c-c)
+
+def twoSlotPeriodHit2135 : ℕ → ℕ → ℕ → Prop := fun a b c =>
+  ∃ d m k p : ℕ, 0<k ∧ 0<d ∧ d+1≤b ∧ deficit a b c=L a b+d ∧
+    k*expected a b c≤(k*m+p)*(expected a b c-c) ∧
+    AxisGraph.twoSlotClassGate2135 a b d (k*m+p) k ∧
+    let j:=(expected a b c-c)%k
+    j=0 ∨ AxisGraph.twoSlotClassGate2135 a b d (j*m+p*j/k) j
+
+
+残り：第1葉は既受理族を除いた earlyCross（短幅の開始点・他軸・真rank飛び）。第2葉はhalf/even/odd/unit/2101partial/free/two-slot等既受理の補集合での実GridSpan。第3葉は7≤a≤12でH0/商・moving実曲線・owner幾何。第4〜6葉は元の高欠損各領域。有限A/B/Cは同じrank-window右端・真Scope・E>3bと両mixed否定かつaligned ordinary-long否定が残る。
+
+CAPSULE SHA256 f0f02f2e66dbb99cdce4a65dceb528cec58e326238f6daff9262cb605f93c20c
+BASE64_BEGIN
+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
+BASE64_END
