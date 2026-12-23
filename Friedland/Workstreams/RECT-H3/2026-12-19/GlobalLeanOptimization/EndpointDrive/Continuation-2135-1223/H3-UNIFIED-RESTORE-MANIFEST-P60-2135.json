@@ -22,10 +22,10 @@
     "sha256": "eecf51403c5dab0398ae05643110a2c1cc2e4263e86ea1f4dc183b38f3c0a17c"
   },
   "shortest_root": {
-    "module": "P60SqrtCompleteAlignedSlimKernel2135",
-    "theorem": "RectangularH3.Backwards107.official_p60_iff_exact_sqrt_complete_finite_aligned_slim_2135",
-    "type": "H3Exact ↔ DirectUnboundedRankSqrtComplete2135 scopeAfterSevenAllAndColour2135 ∧ DirectFiniteAlignedLongResidual2135 scopeAfterSevenAllAndColour2135",
-    "sha256": "806a320a77a27fe746944a6c9a3410c00af834ff03e43aa0ee2db7dcf93e32ca"
+    "module": "P60SqrtCompletePaddedSlimKernel2135",
+    "theorem": "RectangularH3.Backwards107.official_p60_iff_exact_sqrt_complete_finite_padded_slim_2135",
+    "type": "H3Exact ↔ DirectUnboundedRankSqrtComplete2135 scopeAfterSevenAllAndColour2135 ∧ DirectFinitePaddedLongResidual2135 scopeAfterSevenAllAndColour2135",
+    "sha256": "ba3a21c7840d74c42ebe6ffc5eee196440798831bf7e4b6c5c809d59ac23ce11"
   },
   "base_archives": [
     {
@@ -1078,33 +1078,332 @@
       "member_manifests": [
         "THIRD/SHA256SUMS"
       ]
+    },
+    {
+      "archive": "EARLY-a4-strip-2227.tar.gz",
+      "sha256": "929108b9a4c959630750f8530b0a6b377b74c4349946c0121bb4eae603b1a12b",
+      "bytes": 178247,
+      "stage": "delta-092-EARLY-a4-strip-2227",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 14,
+      "member_manifests": []
+    },
+    {
+      "archive": "EARLY-a7-common-2227.tar.gz",
+      "sha256": "e048b5ed782dcefcf600344e6e1da10e0eb1bc60b550078614aae422194333a7",
+      "bytes": 283005,
+      "stage": "delta-093-EARLY-a7-common-2227",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 43,
+      "member_manifests": []
+    },
+    {
+      "archive": "EARLY-a7-orbit39-2227.tar.gz",
+      "sha256": "1db5a9bc14a5ab9733f97e316b0003401c6f6e534b99a83ab6e25e0c6ebb5317",
+      "bytes": 290064,
+      "stage": "delta-094-EARLY-a7-orbit39-2227",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 22,
+      "member_manifests": []
+    },
+    {
+      "archive": "EARLY-a7-orbit70-core-2227.tar.gz",
+      "sha256": "07c4ccd5383ec7ba032d07452074f4ff6ebdfe33bc8890074580ce989e6c84ff",
+      "bytes": 452344,
+      "stage": "delta-095-EARLY-a7-orbit70-core-2227",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 42,
+      "member_manifests": []
+    },
+    {
+      "archive": "EARLY-a7-short-2227.tar.gz",
+      "sha256": "fa2eb4c93510ccf6adcde8ea6ca72443ddbc25b41ee5ea9e33670725d882f863",
+      "bytes": 181813,
+      "stage": "delta-096-EARLY-a7-short-2227",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 19,
+      "member_manifests": []
+    },
+    {
+      "archive": "EARLY-seven-sqrt-inputs-2227.tar.gz",
+      "sha256": "3422c80eea46ecdd9e7bfc5634baf70c91cf2d4e1bb5331998917f2771baf2f1",
+      "bytes": 142310,
+      "stage": "delta-097-EARLY-seven-sqrt-inputs-2227",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 10,
+      "member_manifests": []
+    },
+    {
+      "archive": "F10-finite-2135-delta.tar.gz",
+      "sha256": "756a7417303552b2e80cac7cdd4e3bd1dbb691e5ff7ff9fb345d3301661865eb",
+      "bytes": 1360140,
+      "stage": "delta-098-F10-finite-2135-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 53,
+      "member_manifests": [
+        "F10/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "F11-finite-2135-delta.tar.gz",
+      "sha256": "6bf2d6238c115f4823dc56f15d9d1111ad1caa8e1dcb02f095474ffe9711a039",
+      "bytes": 21756,
+      "stage": "delta-099-F11-finite-2135-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 38,
+      "member_manifests": [
+        "F11/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "F12-finite-2135-delta.tar.gz",
+      "sha256": "c687c238448471cb7f1a5a7d6f153a18691eca2576237aa8b7256ac7e3b5e55b",
+      "bytes": 507582,
+      "stage": "delta-100-F12-finite-2135-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 68,
+      "member_manifests": [
+        "F12/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "F13-finite-2135-delta.tar.gz",
+      "sha256": "f83aa80ab9f4e034caa5864c6678a26139b1a0d5c9fb4aeed0ad340e611e3db2",
+      "bytes": 174733,
+      "stage": "delta-101-F13-finite-2135-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 50,
+      "member_manifests": [
+        "F13/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "F14-finite-2135-delta.tar.gz",
+      "sha256": "fbe6d66b41edcfe45766cbef0ccef39d1ec869741bec7fe7f3b21f0fc91861ea",
+      "bytes": 103496,
+      "stage": "delta-102-F14-finite-2135-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 66,
+      "member_manifests": [
+        "F14/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "F15-finite-2135-delta.tar.gz",
+      "sha256": "7502694b4cd7aef06aaf535040e73ab7450c0e199b1bb8ccdefa43dc8c9896c1",
+      "bytes": 210899,
+      "stage": "delta-103-F15-finite-2135-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 71,
+      "member_manifests": [
+        "F15/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "HighP60-A-delta.tar.gz",
+      "sha256": "c87fd62e3e5c865c1ee38e3ca1b721a235ee7cad71f45f0077ee20c1fe1eccab",
+      "bytes": 91005,
+      "stage": "delta-104-HighP60-A-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 14,
+      "member_manifests": [
+        "HIGH/meta-A/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "HighP60-B-delta.tar.gz",
+      "sha256": "0f532f88d0c84548ba490520bb36521c8b50df4c5405b143f9109cce7eed294e",
+      "bytes": 278941,
+      "stage": "delta-105-HighP60-B-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 21,
+      "member_manifests": [
+        "HIGH/meta-B/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "HighP60-C-delta.tar.gz",
+      "sha256": "aa97da82c9b2427fc07315f8c8b7e95f9164e2dd96d451505994fd6d84891088",
+      "bytes": 575380,
+      "stage": "delta-106-HighP60-C-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 38,
+      "member_manifests": [
+        "HIGH/meta-C/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "HighP60-D-delta.tar.gz",
+      "sha256": "4de4510122146bdc7ca555cf359d1d75f74c3f5a83679c566feac399d37d67c5",
+      "bytes": 315732,
+      "stage": "delta-107-HighP60-D-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 22,
+      "member_manifests": [
+        "HIGH/meta-D/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "M2Shared-Final-P60-2227-delta.tar.gz",
+      "sha256": "c9946126fab15831b7995d435d252d2e3734e3bcd04a8384ff7670ee360a4657",
+      "bytes": 182605,
+      "stage": "delta-108-M2Shared-Final-P60-2227-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 20,
+      "member_manifests": [
+        "./SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "P60-finite-actual-guards-2227-integration-delta.tar.gz",
+      "sha256": "7da1f411dd7e1be1e480f0b28894af7a42d153e01d6e89f0b255e22cc00b890b",
+      "bytes": 634487,
+      "stage": "delta-109-P60-finite-actual-guards-2227-integration-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 111,
+      "member_manifests": [
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "P60-sqrt-padded-remote-restore-2227-integration-delta.tar.gz",
+      "sha256": "0a439c707b85c7aa5bbcd8f91e9a4b3d0e15755d45ae6eee81071ca0639e71e8",
+      "bytes": 3330962,
+      "stage": "delta-110-P60-sqrt-padded-remote-restore-2227-integration-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 20,
+      "member_manifests": [
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "P60-sqrt-padded-slim-2135-integration-delta.tar.gz",
+      "sha256": "ca590a829cc8233c8318919b44a92bd0a6639458cb348f248bcc413560007447",
+      "bytes": 162224,
+      "stage": "delta-111-P60-sqrt-padded-slim-2135-integration-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 115,
+      "member_manifests": [
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "REMAINDER-GaleLift-2135-delta.tar.gz",
+      "sha256": "a5e2a83cf037663e02c076d522058742b51320ac067789b72bfcdc57c6320d75",
+      "bytes": 145783,
+      "stage": "delta-112-REMAINDER-GaleLift-2135-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 23,
+      "member_manifests": []
+    },
+    {
+      "archive": "REMAINDER-M2Physical-2135-delta.tar.gz",
+      "sha256": "99862bb22bc5dec1c68e234c3f70b4e404bd4852b790157719bc05d5520e34fd",
+      "bytes": 5557413,
+      "stage": "delta-113-REMAINDER-M2Physical-2135-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 49,
+      "member_manifests": []
+    },
+    {
+      "archive": "THIRD-P60-Physical-Owner-Flag.delta.tar.gz",
+      "sha256": "aa5e9ac40a30907404b4999b893baf4bf4602a02c53567b1c7eaa2f69f5fda34",
+      "bytes": 356194,
+      "stage": "delta-114-THIRD-P60-Physical-Owner-Flag.delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 35,
+      "member_manifests": [
+        "THIRD/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "THIRD-P60-Physical-Phi-Rows-Positive.delta.tar.gz",
+      "sha256": "463dbf46cedfd2ebcd06e09f7da3aea609ed72355ff476c49ad51fc9ff18177e",
+      "bytes": 259969,
+      "stage": "delta-115-THIRD-P60-Physical-Phi-Rows-Positive.delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 31,
+      "member_manifests": [
+        "THIRD/SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "M2Shared-Data-Row00-P60-2227-delta.tar.gz",
+      "sha256": "6d3515b4502a975ff900433a8e8d7ebad962a239d989d00c15f89c0367ec9d91",
+      "bytes": 992551,
+      "stage": "delta-116-M2Shared-Data-Row00-P60-2227-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 35,
+      "member_manifests": [
+        "./SHA256SUMS"
+      ]
+    },
+    {
+      "archive": "M2Shared-Rows01-04-P60-2227-delta.tar.gz",
+      "sha256": "78065a16020dc06c89ecf97e1d5055e8542a9d38364573f0242a7c8db287d05c",
+      "bytes": 53388,
+      "stage": "delta-117-M2Shared-Rows01-04-P60-2227-delta",
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization, full bytes SHA256 match to original agent receipt",
+      "members": 32,
+      "member_manifests": [
+        "./SHA256SUMS"
+      ]
     }
   ],
   "provider_index": {
-    "entries": 26930,
-    "coverage": "26930/26930 SHA location pins, 41/41 new compared to P56 exact archive members restored; 26,930 isolated overlay exact SHA",
+    "entries": 26943,
+    "coverage": "26943/26943 exact providers, old 26929 SHA checked + new14 from 7 remote exact archives",
     "provider_pins": {
-      "member": "P60-Sqrt-PROVIDER-PINS.tsv",
-      "sha256": "97790206dcc938af5abeffbfe6aafa16082e8d0c55391e285171bd1bf313459b"
+      "member": "P60-Padded-PROVIDER-PINS.tsv",
+      "sha256": "e33e644f59af66a5bfe91bd142a3145ab3bb2c95a577e1d44f706d90140a6338"
     },
     "custody": {
-      "member": "P60-UNIFIED-PROVIDER-CUSTODY.tsv",
-      "sha256": "22114d723df0950f88608bb5808ab5dd354364b2713dc9ae9a037c723e3b97fd"
+      "member": "P60-Padded-UNIFIED-CUSTODY.tsv",
+      "sha256": "82f7618d37c1834fb59e3691cf1d6418c090d1012be06304c5ede75024af70d2"
     },
     "new_members": {
-      "member": "P60-Sqrt-NEW-CUSTODY.tsv",
-      "sha256": "1da172186d1b31212ccf0a9c3049512ca413b436f4158f0405e111e8a6621ab5"
+      "member": "P60-Padded-NEW-MEMBERS.tsv",
+      "sha256": "5e0efeb0b21c9a83ba85be6a0f82a752399f1f2d6c7c43de2638a4e761695c3f"
     },
-    "older_recovery": "COORD-P53-Custody-2135.tar.gz (P50-2009-REMOTE-MEMBERS.tsv, P50-2009-REMOTE-PARTS.tsv, P53-EXTRA-REMOTE-MEMBERS.tsv, P53-EXTRA-REMOTE-PARTS.tsv); COORD-P56-AlignedCustody-2135.tar.gz (P56 exact provider/member ledger); no wildcard checkout or guessed missing input"
+    "custody_archive": "P60-sqrt-padded-remote-restore-2227-integration-delta.tar.gz",
+    "custody_archive_sha256": "0a439c707b85c7aa5bbcd8f91e9a4b3d0e15755d45ae6eee81071ca0639e71e8",
+    "previous_custody_archive": "P60-UNIFIED-CUSTODY-INDEX-2135.tar.gz"
   },
   "restore_steps": [
     "Acquire archives by exact filename from personal ChatGPT Library; hash each against this manifest before extraction. Original research branch contains fixed git blob locators for historical proofs. Do not follow a moving branch instead of exact recorded hash.",
     "Restore P50 base in an EMPTY directory via its included README and restore.sh, using the three pinned base archives. Do not rerun accepted 476/476. Keep prior working directory intact.",
     "Generate restore_catalog.tsv from delta_archives with columns archive,sha256,stage. Extract each verified archive to an isolated stage; never overwrite source or accepted files.",
     "Run restore_exact_overlay.py --pins P60-Sqrt-PROVIDER-PINS.tsv --dest <new-empty-overlay-dir> --base-restored <fresh-P50-dir> --archive-dir <verified-download-dir> --catalog restore_catalog.tsv and, only for exact historical locators, --members/--parts/--fetch-remote. All missing/mismatched SHA must fail closed. First obtain and hash-check custody_index_archive; use its catalog_from_manifest.py to generate TSV.",
-    "Use the overlay providers and pinned Lean4.33.1 runtime to import actual root and actual shortest theorem, check precise types and allowed axiom set, and run independent leanchecker. The target root object must be a regular file in the isolated surface because the verifier enumerates regular files. No new proof is accepted from only an external finitefield/conditional calculation."
+    "Use the overlay providers and pinned Lean4.33.1 runtime to import actual root and actual shortest theorem, check precise types and allowed axiom set, and run independent leanchecker. The target root object must be a regular file in the isolated surface because the verifier enumerates regular files. No new proof is accepted from only an external finitefield/conditional calculation.",
+    "For revision 2 use the P60-Padded-PROVIDER-PINS.tsv and exact custody in P60-sqrt-padded-remote-restore-2227-integration-delta.tar.gz. The prior sqrt overlay remains verified and can be reused."
   ],
-  "proof_status": "P60 official and sqrt shortest independently accepted, separately restored actual import/type/allowed axioms/K also pass. P59 separately restored after SlotConvexBudget dependency correction. Full H3 unresolved, 0/9 closed. Full fresh offline P50 base extraction and all deltas end-to-end not done.",
+  "proof_status": "P60 official and exact sqrt+Padded shortest independently accepted and separately restored actual import/type/allowed axioms/K pass. P59 separately restored after dependency correction. Full H3 unresolved, 0/9 closed. M2 true live point shared 143x143 injectivity accepted, actual physical C/arms/dedicated and overall GridSpan not yet finished. Full fresh offline base extraction not done.",
   "excluded_preview_or_duplicate_files": [
     "HIGH-2135-accepted.tar.gz",
     "THIRD-2135-RawMoving-A.tar.gz",
@@ -1136,6 +1435,42 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
-    ]
+    ],
+    "P60_padded_shortest_import_s": 16.548,
+    "P60_padded_shortest_kernel_s": 2.434
+  },
+  "revision": 2,
+  "prior_manifest": {
+    "sha256": "0826edddb348d0d0a85e632baebd90394a3c82db25fceeab5c6ee0ff43808bf5",
+    "commit": "4a46718fa85a0dfa30685843b30c6c017f6c8da3"
+  },
+  "previous_shortest_root": {
+    "module": "P60SqrtCompleteAlignedSlimKernel2135",
+    "theorem": "RectangularH3.Backwards107.official_p60_iff_exact_sqrt_complete_finite_aligned_slim_2135",
+    "type": "H3Exact ↔ DirectUnboundedRankSqrtComplete2135 scopeAfterSevenAllAndColour2135 ∧ DirectFiniteAlignedLongResidual2135 scopeAfterSevenAllAndColour2135",
+    "sha256": "806a320a77a27fe746944a6c9a3410c00af834ff03e43aa0ee2db7dcf93e32ca"
+  },
+  "previous_provider_index": {
+    "entries": 26930,
+    "coverage": "26930/26930 SHA location pins, 41/41 new compared to P56 exact archive members restored; 26,930 isolated overlay exact SHA",
+    "provider_pins": {
+      "member": "P60-Sqrt-PROVIDER-PINS.tsv",
+      "sha256": "97790206dcc938af5abeffbfe6aafa16082e8d0c55391e285171bd1bf313459b"
+    },
+    "custody": {
+      "member": "P60-UNIFIED-PROVIDER-CUSTODY.tsv",
+      "sha256": "22114d723df0950f88608bb5808ab5dd354364b2713dc9ae9a037c723e3b97fd"
+    },
+    "new_members": {
+      "member": "P60-Sqrt-NEW-CUSTODY.tsv",
+      "sha256": "1da172186d1b31212ccf0a9c3049512ca413b436f4158f0405e111e8a6621ab5"
+    },
+    "older_recovery": "COORD-P53-Custody-2135.tar.gz (P50-2009-REMOTE-MEMBERS.tsv, P50-2009-REMOTE-PARTS.tsv, P53-EXTRA-REMOTE-MEMBERS.tsv, P53-EXTRA-REMOTE-PARTS.tsv); COORD-P56-AlignedCustody-2135.tar.gz (P56 exact provider/member ledger); no wildcard checkout or guessed missing input"
+  },
+  "padded_root_capsule": {
+    "archive": "P60-Padded-MiniGit.tar.gz",
+    "sha256": "4acd384dfb33e764d287c844412de0750ffac82bfd4a4494b70fe15a3a54dbc5",
+    "base64": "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",
+    "commit": "5b79534594a736a487d73d1f3e8ab99bf9040809"
   }
 }
