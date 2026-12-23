@@ -1,0 +1,277 @@
+h3-xinput-1442/S5-CommonExact1442/X2CommonMixedCollisionFullShift1442.lean
+
+theorem x2_common_mixed_collision_full_shift1442
+    {a b c R k : ℕ} [NeZero a] {L : Type} [Fintype L]
+    (ha : 7≤a) (hk : 2≤k) (hka : k+3≤a)
+    (hc : 2*k+2=a ∨ 2*k+1=a ∨ 2*k=a)
+    (G : Equiv.Perm (Fin a)) (hG : ∀u,G u=u+Fin.ofNat a k)
+    (y δ σ : Fin a→ℕ) (receivers : L→Fin a) :
+    let M:=balancedOwner100 a R
+    let next:=finRotate a
+    let prev:=next.symm
+    let out:=G.trans next
+    let d:=fun u=>M u+M (next u)-b
+    let o:=fun u=>M u+M (out u)-b
+    let q:=fun u=>y u/d u
+    let rem:=fun u=>y u%d u
+    let eps:=fun u=>if rem u=0 then 0 else 1
+    let r:=fun u=>if rem u=0 then d u else rem u
+    let pc:=fun u=>M u-q u-eps u
+    let ell:=fun g=>c-b-d (prev g)
+    let K:=fun g=>b-M g
+    let B:=fun u=>Fin (pc u)
+    let Q:=fun u=>Fin (q u)
+    let T:=fun u=>Fin (eps u)
+    let F:=Site0203 B Q T
+    let W:=fun u=>Fin (d u-r u)⊕Fin (r u)
+    let WP:=fun u=>Fin (d u-r u)
+    let WC:=fun u=>Fin (r u)
+    let OC:=fun u=>Fin (o u-(d u-r u))
+    let EC:=fun u=>Fin (M u-(d u+o u))
+    let CN:=fun (m n : ℕ)=>((Fin b ↪ (Fin m⊕Fin n)) × (Fin m⊕Fin n))
+    let V₁:=fun u=>CN (M u) (M (next u))
+    let V₂:=fun u=>CN (M u) (M (out u))
+    let V₃:=fun u=>Fin (M u)
+    let CR:=Σ u : Fin a,Fin b × Fin (M u)
+    let Raw:=CR ⊕ (Σu,CotypeOwnerSlot1444 (B u) (Q u⊕T u) (Fin c)
+      (W u) (WP u) (OC u) (EC u) (WC u) (V₁ u) (V₂ u) (V₃ u))
+    let O:=fun u=>x2LiteralOwnerMatrix0225 (K:=ℂ) (m:=M) (b:=b) u
+    let NN:=fun u=>cotypeUniversalIntersection1352 (O u) (O (next u))
+    let OO:=fun u=>cotypeUniversalIntersection1352 (O u) (O (out u))
+    let NB:=fun x u=>(NN u).map (eval x)
+    let OB:=fun x u=>(OO u).map (eval x)
+    let MB:=fun x u=>(O u).map (eval x)
+    (∀u,2≤d u) → (∀u,d u<b-M (G u)) → (∀u,d u<b-M (out u)) →
+    (∀u,b-M (G u)+3≤pc u) → (∀u,0<rem u→2*d u-rem u≤pc u) →
+    (∀g,M (prev g)+M g≤c) →
+    let g:=receivers
+    let i:=fun l=>G.symm (g l)
+    let j:=fun l=>prev (i l)
+    let p:=fun l=>prev (g l)
+    let roster:=fun l=>(Finset.univ : Finset (rawBasic0134 (B:=B))).filter
+      (fun s=>s.1≠g l ∧ s.1≠p l ∧ s.1≠i l)
+    let free:=fun l=>(Finset.univ : Finset (Σu,Q u⊕T u)).filter
+      (fun s=>s.1≠g l ∧ s.1≠p l ∧ s.1≠j l ∧ (s.1≠i l ∨ s.2.isLeft))
+    (∀l,pc (i l)+eps (i l)+q (j l)+eps (j l)≤ell (g l)) →
+    (∀l,((pc (i l)+eps (i l))*(d (i l)+1)-rem (i l))+
+      (q (j l)*(d (j l)+1)+eps (j l)*(r (j l)+1))+δ (g l)=K (g l)*ell (g l)) →
+    (∀l,0<rem (j l)→(a-4)*K (g l)+pc (j l)≤δ (g l)) →
+    (∀l,0<rem (j l)→pc (j l)+(K (g l)-min (K (g l)) (pc (j l)-(d (j l)-r (j l))))*ell (g l)≤δ (g l)) →
+    (∀l,rem (j l)=0→(a-3)*K (g l)≤δ (g l)) →
+    (∀l,δ (g l)=R-M (g l)-M (p l)-pc (i l)-eps (i l)-q (j l)-eps (j l)-σ (g l)) →
+    ∃ (e : ∀u,F u≃W u⊕(WP u⊕OC u)⊕EC u)
+      (star : ∀u,Option (Q u⊕T u))
+      (eZ : ∀g,Fin c≃(F g⊕F (prev g))⊕Fin (ell g)),
+    (∀u,star u=none → eps u=0) ∧
+    (∀u,0<rem u→∃ t:T u,star u=some (.inr t)) ∧
+    (∀u,rem u=0→star u=none) ∧
+    let Rec:=fun t : Raw→ℂ=>decodeNative0203 (x2CotypeMixedNativeChart2253 star e NB OB MB t)
+    let SZ:=fun l=>cotypeOriginalThirdSplit1702 (K:=ℂ) (g l) (p l) (eZ (g l))
+    ∃ SY : ∀l,YTopSplit0203 ℂ B Q T (g l) (Fin b) (Fin (K (g l))),
+      ∃ s : L→Finset (rawBasic0134 (B:=B)), (∀l,s l⊆roster l) ∧
+      ∃ se : L→Finset (Σu,Q u⊕T u), (∀l,se l⊆free l) ∧
+        let Good:=fun (t : Raw→ℂ) l=> ∃ hp : NativePivotGuard0203 (Rec t) (g l) (p l) (SY l) (SZ l),
+          let R := normalizedPhysicalRow0203 (Rec t) (g l) (p l) (SY l) (SZ l) hp
+          span ℂ (Set.range (nativeFixedBasicMat0534 R (i l) (j l) (s l)).col) ⊔
+            span ℂ (Set.range (fun x : se l=>ordinary0134 (R.donor x.val.1) (.inr x.val.2)))=⊤
+        Generic (fun t : Raw→ℂ=>∀l,Good t l) ∧
+        ∃ t : Raw→ℂ,∀l,Good t l 
+
+
+
+h3-xinput-1442/S5-GridExact1442/X2MixedCollisionShortGrid1442.lean
+
+theorem x2_grid_of_mixed_collision_short1442
+    {a b c R k : ℕ} [NeZero a] 
+    (ha : 7≤a) (hk : 2≤k) (hka : k+3≤a)
+    (hc : 2*k+2=a ∨ 2*k+1=a ∨ 2*k=a)
+    (G : Equiv.Perm (Fin a)) (hG : ∀u,G u=u+Fin.ofNat a k)
+    (y δ σ : Fin a→ℕ)  :
+    let M:=balancedOwner100 a R
+    let next:=finRotate a
+    let prev:=next.symm
+    let out:=G.trans next
+    let d:=fun u=>M u+M (next u)-b
+    let o:=fun u=>M u+M (out u)-b
+    let q:=fun u=>y u/d u
+    let rem:=fun u=>y u%d u
+    let eps:=fun u=>if rem u=0 then 0 else 1
+    let r:=fun u=>if rem u=0 then d u else rem u
+    let pc:=fun u=>M u-q u-eps u
+    let ell:=fun g=>c-b-d (prev g)
+    let K:=fun g=>b-M g
+    let B:=fun u=>Fin (pc u)
+    let Q:=fun u=>Fin (q u)
+    let T:=fun u=>Fin (eps u)
+    let _F:=Site0203 B Q T
+    let W:=fun u=>Fin (d u-r u)⊕Fin (r u)
+    let WP:=fun u=>Fin (d u-r u)
+    let WC:=fun u=>Fin (r u)
+    let OC:=fun u=>Fin (o u-(d u-r u))
+    let EC:=fun u=>Fin (M u-(d u+o u))
+    let CN:=fun (m n : ℕ)=>((Fin b ↪ (Fin m⊕Fin n)) × (Fin m⊕Fin n))
+    let V₁:=fun u=>CN (M u) (M (next u))
+    let V₂:=fun u=>CN (M u) (M (out u))
+    let V₃:=fun u=>Fin (M u)
+    let CR:=Σ u : Fin a,Fin b × Fin (M u)
+    let _Raw:=CR ⊕ (Σu,CotypeOwnerSlot1444 (B u) (Q u⊕T u) (Fin c)
+      (W u) (WP u) (OC u) (EC u) (WC u) (V₁ u) (V₂ u) (V₃ u))
+    let O:=fun u=>x2LiteralOwnerMatrix0225 (K:=ℂ) (m:=M) (b:=b) u
+    let NN:=fun u=>cotypeUniversalIntersection1352 (O u) (O (next u))
+    let OO:=fun u=>cotypeUniversalIntersection1352 (O u) (O (out u))
+    let _NB:=fun x u=>(NN u).map (eval x)
+    let _OB:=fun x u=>(OO u).map (eval x)
+    let _MB:=fun x u=>(O u).map (eval x)
+    (∀u,2≤d u) → (∀u,d u<b-M (G u)) → (∀u,d u<b-M (out u)) →
+    (∀u,b-M (G u)+3≤pc u) → (∀u,0<rem u→2*d u-rem u≤pc u) →
+    (∀g,M (prev g)+M g≤c) →
+    let g : Fin a→Fin a := id
+    let i:=fun l=>G.symm (g l)
+    let j:=fun l=>prev (i l)
+    let p:=fun l=>prev (g l)
+    let _roster:=fun l=>(Finset.univ : Finset (rawBasic0134 (B:=B))).filter
+      (fun s=>s.1≠g l ∧ s.1≠p l ∧ s.1≠i l)
+    let _free:=fun l=>(Finset.univ : Finset (Σu,Q u⊕T u)).filter
+      (fun s=>s.1≠g l ∧ s.1≠p l ∧ s.1≠j l ∧ (s.1≠i l ∨ s.2.isLeft))
+    (∀l,pc (i l)+eps (i l)+q (j l)+eps (j l)≤ell (g l)) →
+    (∀l,((pc (i l)+eps (i l))*(d (i l)+1)-rem (i l))+
+      (q (j l)*(d (j l)+1)+eps (j l)*(r (j l)+1))+δ (g l)=K (g l)*ell (g l)) →
+    (∀l,0<rem (j l)→(a-4)*K (g l)+pc (j l)≤δ (g l)) →
+    (∀l,0<rem (j l)→pc (j l)+(K (g l)-min (K (g l)) (pc (j l)-(d (j l)-r (j l))))*ell (g l)≤δ (g l)) →
+    (∀l,rem (j l)=0→(a-3)*K (g l)≤δ (g l)) →
+    (∀l,δ (g l)=R-M (g l)-M (p l)-pc (i l)-eps (i l)-q (j l)-eps (j l)-σ (g l)) →
+    GridSpan a b c R 
+
+
+
+h3-xinput-1442/S5-Hit0/MixedCollisionShortHit1225.lean
+
+def mixedCollisionShortHit1225 (a b c : ℕ) : Prop :=
+  ∃ ha : 7≤a,
+    letI : NeZero a := ⟨Nat.ne_of_gt (lt_of_lt_of_le (by decide : 0<7) ha)⟩
+    ∃ (k : ℕ) (G : Equiv.Perm (Fin a)) (y δ σ : Fin a→ℕ),
+    2≤k ∧ k+3≤a ∧ (2*k+2=a ∨ 2*k+1=a ∨ 2*k=a) ∧
+    (∀u,G u=u+Fin.ofNat a k) ∧
+    let R:=expected a b c
+    let M:=balancedOwner100 a R
+    let next:=finRotate a
+    let prev:=next.symm
+    let out:=G.trans next
+    let d:=fun u=>M u+M (next u)-b
+    let q:=fun u=>y u/d u
+    let rem:=fun u=>y u%d u
+    let eps:=fun u=>if rem u=0 then 0 else 1
+    let r:=fun u=>if rem u=0 then d u else rem u
+    let pc:=fun u=>M u-q u-eps u
+    let ell:=fun g=>c-b-d (prev g)
+    let K:=fun g=>b-M g
+    let i:=fun g=>G.symm g
+    let j:=fun g=>prev (i g)
+    let p:=prev
+    (∀u,2≤d u) ∧ (∀u,d u<b-M (G u)) ∧ (∀u,d u<b-M (out u)) ∧
+    (∀u,b-M (G u)+3≤pc u) ∧ (∀u,0<rem u→2*d u-rem u≤pc u) ∧
+    (∀g,M (prev g)+M g≤c) ∧
+    (∀g,pc (i g)+eps (i g)+q (j g)+eps (j g)≤ell g) ∧
+    (∀g,((pc (i g)+eps (i g))*(d (i g)+1)-rem (i g))+
+      (q (j g)*(d (j g)+1)+eps (j g)*(r (j g)+1))+δ g=K g*ell g) ∧
+    (∀g,0<rem (j g)→(a-4)*K g+pc (j g)≤δ g) ∧
+    (∀g,0<rem (j g)→pc (j g)+(K g-min (K g) (pc (j g)-(d (j g)-r (j g))))*ell g≤δ g) ∧
+    (∀g,rem (j g)=0→(a-3)*K g≤δ g) ∧
+    (∀g,δ g=R-M g-M (p g)-pc (i g)-eps (i g)-q (j g)-eps (j g)-σ g)
+
+
+
+h3-xinput-1442/S5-Arith0/MixedCollisionShortArithmeticGrid1442.lean
+
+theorem grid_of_mixed_collision_short_hit1442 {a b c : ℕ} (h : mixedCollisionShortHit1225 a b c) :
+    GridSpan a b c (expected a b c) 
+
+
+
+h3-xinput-1442/S5-TrueTop0/RankBoxMixedCollisionResidual1442.lean
+
+theorem direct_finite_mixed_iff_collision_residual1442 (P : Scope) :
+    DirectFiniteMixedResidual1140 P ↔ DirectFiniteMixedCollisionResidual1442 P 
+
+theorem direct_finite_box_iff_mixed_collision_residual1442 (P : Scope) :
+    DirectFiniteRankBoxInputs0711 P ↔ DirectFiniteMixedCollisionResidual1442 P :=
+  (direct_finite_box_iff_mixed_residual1140 P).trans
+    (direct_finite_mixed_iff_collision_residual1442 P)
+
+
+
+h3-xinput-1442/L1-PrimaryRead1/X2LongPrimaryLiteralRead1442.lean
+
+theorem x2_long_primary_literal_read1442
+    {k B E I J D : Type*} [Field k] [DecidableEq k] [Fintype B] [Fintype D]
+    (sl : B⊕E→k) (hs : Function.Injective sl) (u : ℕ)
+    (exp : D↪Fin (Fintype.card B))
+    (hpos : ∀ a,0<(exp a).val) (hdeg : ∀ a,u-1≤(exp a).val) :
+    ∃ coeff : ℕ→k, ∃ W : D→B→k,
+      LinearIndependent k W ∧ (∀ a,∑ j,W a j=0) ∧
+      ∀ (c : ℕ→I→k) (z : B⊕E→J→k),
+        let Y := fun h : B⊕E => ∑ i : Fin (Fintype.card B),
+          basicHorner0203 coeff (Fintype.card B) i (sl h) • c i.val
+        let A : LiteralDonor0134 k B E I J := ⟨sl,(fun h=>sl h^u),Y,z⟩
+        ∀ a h ij,
+          primaryDifference0134 A h (W a) ij +
+            (∑ j : B, if sl (.inl j)=sl h then
+              W a j * ((u:k) * (sl h)^(u-1)) else 0) * ordinary0134 A h ij
+            = (∑ l ∈ Finset.range u, (sl h)^(u-1-l) * c ((exp a).val-l) ij.1) * z h ij.2 
+
+
+
+h3-xinput-1442/L1-AlignedSchedule3/X2LongAlignedLiteralSchedule1442.lean
+
+theorem long_pair_axis1442 {K l : ℕ} (X : Fin K × Fin l→ℂ) (s : ℕ) (z : Fin l→ℂ) :
+    longPair1442 X (fun ij=>longAxisBasis1442 s ij.1 * z ij.2) =
+      ∑ j,longAxisPad1442 X s j * z j 
+
+theorem x2_long_aligned_literal_schedule1442
+    {p e l q w m : ℕ} (hq : 0<q) (hw : 0<w) (_hwq : w≤q)
+    (hK : w+m*q≤p)
+    (sl : Fin p⊕Fin e→ℂ) (hs : Function.Injective sl)
+    (z : Fin p⊕Fin e→Fin l→ℂ) :
+    let K:=w+m*q
+    ∃ A : LiteralDonor0134 ℂ (Fin p) (Fin e) (Fin K) (Fin l),
+      ∃ coeff : ℕ→ℂ, ∃ W : Fin m→Fin p→ℂ,
+      A.slope=sl ∧ A.speed=(fun h=>sl h^q) ∧ A.z=z ∧
+      A.y=(fun h=>∑ i : Fin p,basicHorner0203 coeff p i (sl h) • longAxisBasis1442 i.val) ∧
+      LinearIndependent ℂ W ∧ (∀ a,∑ j,W a j=0) ∧
+      ∀ X : Fin K × Fin l→ℂ,
+        (∀ h,longPair1442 X (ordinary0134 A h)=0) →
+        (∀ a h,longPair1442 X (primaryDifference0134 A h (W a))=0) →
+        ∀ (a : Fin m) h,
+          (∑ s ∈ Finset.range q,(sl h)^s *
+            (∑ j,longAxisPad1442 X (w+a.val*q+s) j * z h j))=0 
+
+
+
+h3-xinput-1442/L1-AlignedFull2/X2LongAlignedFullLiteral1442.lean
+
+theorem x2_long_aligned_full_literal1442
+    {p e l q w m : ℕ} (hl : 0<l) (hq : 0<q) (hw : 0<w) (hwq : w≤q)
+    (hP : p+e=q*l) (hK : w+m*q≤p) :
+    let K := w+m*q
+    ∃ A : LiteralDonor0134 ℂ (Fin p) (Fin e) (Fin K) (Fin l),
+      ∃ W : Fin m→Fin p→ℂ,
+      Function.Injective A.slope ∧ (∀ h,A.slope h≠0) ∧
+      LinearIndependent ℂ W ∧ (∀ a,∑ j,W a j=0) ∧
+      ∀ X : Fin K×Fin l→ℂ,
+        (∀ h,longPair1442 X (ordinary0134 A h)=0) →
+        (∀ a h,longPair1442 X (primaryDifference0134 A h (W a))=0) →
+        X=0 
+
+theorem x2_long_aligned_full_span1442
+    {p e l q w m : ℕ} (hl : 0<l) (hq : 0<q) (hw : 0<w) (hwq : w≤q)
+    (hP : p+e=q*l) (hK : w+m*q≤p) :
+    let K := w+m*q
+    ∃ A : LiteralDonor0134 ℂ (Fin p) (Fin e) (Fin K) (Fin l),
+      ∃ W : Fin m→Fin p→ℂ,
+      Function.Injective A.slope ∧ (∀ h,A.slope h≠0) ∧
+      LinearIndependent ℂ W ∧ (∀ a,∑ j,W a j=0) ∧
+      Submodule.span ℂ (Set.range (ordinary0134 A)) ⊔
+        Submodule.span ℂ (Set.range (fun ah : Fin m×(Fin p⊕Fin e)=>
+          primaryDifference0134 A ah.2 (W ah.1))) = ⊤ 
+
+

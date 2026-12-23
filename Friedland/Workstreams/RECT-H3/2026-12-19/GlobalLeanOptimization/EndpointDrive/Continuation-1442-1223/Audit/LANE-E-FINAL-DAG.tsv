@@ -1,0 +1,22 @@
+rowID	module	depends exact accepted inputs	final consumer	actual state
+A4-06	FourContigFromRoster1442	FourActualChainTest1405;FourContiguousScheduleFromTest1405	actual root-free contiguous row schedule (accepted 14:53)	ACCEPTED ContigFromRoster
+A4-06	FourScheduleFromRoster1442	FourWholeCheckFromRoster1405;FourContigFromRoster1442;FourOneSideFromSchedule1405	whole/contig actual budget+epsilon rank under one root roster	ScheduleFromRoster:not-accepted
+A4-06	FourScheduleRank1405	FourActualRootRoster1405;FourScheduleFromRoster1442	one actual final root join (not duplicate ContigScheduleFinal)	UNSUBMITTED / DEPENDENCY WAIT
+A4-07	FourOneSideRank1405	FourEpsilonRank1405;FourOrdinaryPaperBasis1405;FourPaperMarkedFrame1405	ideal test -> actual free P, Y,w	ACCEPTED OneSideRank
+A4-07	FourDesiredRankSchedule1405	FourEpsilonRank1405;FourMarkBudget1405;FourDesiredCheck1405	actual row schedule kill -> ideal rank	ACCEPTED DesiredRankSchedule
+A4-07	FourOneSideFromSchedule1405	FourDesiredRankSchedule1405;FourOneSideRank1405	actual row schedule -> actual free P,Y,w	ACCEPTED OneSideFromSchedule
+A4-07	FourActualPairFrame1405	FourQuotientGeneric1405;FourReceiverSpan1405	actual same P rank+pair frame+receiver y span	ACCEPTED ActualPairFrame-r1
+A4-07	FourV24SideMatrix1442	FourMarkedFrameCore1405	actual plane matrix and map	ACCEPTED SideMatrix-r2
+A4-07	FourV24SideBase1442	FourTwoPlaneSlice1405;ProjectedTangent	original target tangent at own canonical Z -> own slices/pair anni	SideBase-r3:withdrawn;SideBase:not-accepted;SideBase-r2:not-accepted;SideBase-r1:not-accepted
+A4-07	FourV24SideWitness1442	FourV24SideMatrix1442;FourV24SideBase1442;FourQuotientConormalConsume1405;FourEpsilonReadback1405;FourV24SideMoment1442	actual same source/receiver witness -> literal physical side surj	UNSUBMITTED / DEPENDENCY WAIT
+A4-07	FourV24WeightCorrection1442	FourV24PencilCorrection1225	polynomial kernel weights equal native weights at known source witness	ACCEPTED CorrectWeight-r2
+A4-07	FourV24SideGeneric1442	FourV24SideMatrix1442;FourV24WeightCorrection1442;ContactColumns	actual side rank Generic on single raw t,y,z	ACCEPTED SideGeneric-r1
+A4-07	FourV24RawWitness1442	FourV24SideGeneric1442;FourV24SideWitness1442	actual original labelled witness -> same raw Generic; distinct all slopes	UNSUBMITTED / DEPENDENCY WAIT
+A4-07	FourV24PhysicalMark1442	EvenDivisorPaperPhysical1302	original M dep=0, N dep=actual completed−ordinary diagonal on correct receiving plane	ACCEPTED PhysicalMark
+A4-07	FourV24PlaneLift1442	ProjectedTangent	actual 2-plane tangent/ordinary columns -> full tensor coordinates	ACCEPTED PlaneLift-r1
+A4-07	FourV24PhysicalSide1442	FourV24PhysicalMark1442;FourV24PlaneLift1442;FourV24SideMatrix1442;FourV24SideMoment1442;ContactColumns	conormal M/NV zero -> receiving-plane zero via literal side rank	PhysicalSide:not-accepted;PhysicalSide-r1:withdrawn
+A4-07	FourV24PhysicalGrid1442	FourV24PhysicalSide1442;WidthFirstOrder1302	both actual side rank at one raw -> full MT first-order -> GridSpan	UNSUBMITTED / DEPENDENCY WAIT
+A4-07	FourV24ActualOneSideGeneric1442	FourScheduleRank1405;FourActualPairFrame1405;FourV24RawWitness1442	integer ordinary true budget -> actual same raw side Generic	UNSUBMITTED / DEPENDENCY WAIT
+A4-01	FourV24OrdinaryGrid1442	FourV24ActualOneSideGeneric1442;FourV24PhysicalGrid1442	both true budgets -> common raw -> GridSpan (even/balanced odd)	UNSUBMITTED / DEPENDENCY WAIT
+A4-03	paired delta>0 §6.17–24	separate exact Paired1225; source original PDF pages 37–43	paired repeated root 2 left kernels, actual extra δ conormal, same P2 partial rank, GridSpan; not supplied	UNSUBMITTED / DEPENDENCY WAIT
+A4-07	FourV24SideMoment1442	FourMarkedFrameCore1405	exact completed moment finite sum reorder, shared by SideWitness and PhysicalSide (split, not duplicated)	ACCEPTED SideMoment

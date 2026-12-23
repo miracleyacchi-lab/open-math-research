@@ -1,0 +1,16 @@
+# F（半整除）14:42開始分
+P50/113cutを変更しない。V24 §6.159–161の実消費に限定。既受理のpartial_receiver_surj1405、aligned_interval_test1405、interval_prefix_tail_zero1405、ordinary_two_drop1405、no_two_values_residual_bound1405、residual_line_budget1405を再走せず使用。
+
+- EvenDivisorPencilChain1405、EvenDivisorPencilCoeff1405：元のシフトペンシルの係数作用、端点行を保持した作用行恒等式と有限係数行列の単射を実供給。
+- EvenDivisorPencilAllSlope1442：係数作用の全射から複素数の全有限傾きと無限遠の全射。有限個の傾きだけを検査する近似ではない。
+- EvenDivisorPencilGeneric1442：上記のシフト実証人を元PCoords1302の同一自由商へ戻し、一つの非零多項式で P全射、任意cに対して Q−cP全射。k>0,k<B。追加点の個別選択なし。
+- EvenDivisorOneDrop1405：非零残余線形spaceに対し一個の実条件で次元を1落とす。既受理二条件dropと共通直線上界をEvenDivisorTailDrop1442の有限帰納へ実消費。初期予算dim(D₀)≤2N、既往の全試験、各prefixで(span,GP)、全次点比較の下でD_N=⊥。条件付きの消費であり、元物理配置の全供給は未完。
+- EvenDivisorGenericFibre1442：同一全raw上の有限非零積から前半変数選択後の後半genericを実供給。eval₂Homの左右特殊化の恒等式を使用。標点別の存在証人を貼り合わせることを避ける。
+- EvenDivisorNormalPrefix1442：実残余space Dの基底で、先行二条件をその文字通りの多項式係数行列に戻す。未処理slotは零。基底・係数・実評価を同一配置として保持。
+- 後続の正確な未供給：prefixSolutionの実kernel readback・rank-nullity、全prefix最大点、次点置換の実kernel同一性、全通常normal pair span・third-factor GPを同じrawへ引戻し（次点のgenericは固定marked prefix後、Dがmarked prefixに依存してもよい）、partial receiver実非零条件と初期次元予算の同時供給、元§6.161 Eq24の実接列→GridSpan→hHalf。全ての最終受理はACCEPTANCE/receiptで確認し、未検証sourceを証明済みとしない。元配置の全marker hHit等は別義務。
+- TailPrefix候補は固定marked prefixを保持するFixedPrefixTail経路に絞り未起動撤回。旧受理の再走なし。今回の半整除全域GridSpan・公式cutはまだない。
+- 15:04追加：EvenDivisorThirdGP1442 generic_all_third_gp1442 全てのat-most-l 部分集合の真third-factor独立を同一raw上の有限非零条件積から供給（選択座標基底の具体的証人）。EvenDivisorPrefixMem1442は原prefix核の所属条件をそのまま読戻し、CoordinateRank1442の任意基底における座標rank-nullityを抽出して厳格/独立受理。具体的なDへの型照合で二度のwhnf停止を記録、旧同形再走ではなくrank-nullity分離、同じ必要な消費を試みる。generic_prefix_max1442本体の受理は最終票を確認。
+- 15:05追加：EvenDivisorNormalSpan1442 generic_all_normal_spans1442（任意ceil(k/2)部分集合の実P,Q二行が全スカラー座標を生成）と EvenDivisorPrefixGuard1442 generic_prefix_guard1442（全prefix normal spans∧GPを一つの原商・通常標点rawの非零条件に統合し、商を先に選ぶfibre）を厳格・監査・独立受理。残余解空間はmarked prefix選択に依存できるので、次はTailJoinでmarked prefixを固定し、固定したDに対し追加標点のみで最大prefixを選ぶことが必須。PrefixK具体型のrank-nullity消費、FixedPrefixGuard/FixedPrefixTail/ActualTailの後続を停止時票で確認。
+- 15:05:55：EvenDivisorPrefixKernel1442 のr4は具体的Dへの coordinate_rank_nullity1442 の実型適用でwhnf 200000 heartbeat停止、20.580秒・2,692,356KiB。数学的反例ではない。抽象座標rank-nullityと元prefix所属は受理済み、具体Dの型適用・generic最大prefixは未受理。同じ形の再試行を停止。次は actual map の座標basisを明示型で事前固定し、補助typeclassの展開を切る（時間/メモリ上限を変えない）。尾部の固定prefix guardはこの停止と独立に先行可能なので TailJoin のみに真依存を縮約。
+- 15:06:54 最終guard：EvenDivisorTailJoin1442 原先行ラベルと追加標点のFin連結（元順序保持）、EvenDivisorFixedPrefixGuard1442 generic_fixed_prefix_guard1442 が厳格・監査・独立受理。自由商→実marked prefix→追加点の順にgeneric条件を供給し、全normal spans/GPを同じ座標へ読み戻す。これで固定prefix後に追加点genericを選べる条件自体は無条件。実Dを固定後の最大prefix比較と原marked予算/物理接列への消費は別義務。
+- 15:07:30 最終受理：EvenDivisorMarkedRankOpen1442。generic_mark_prefix_rank1442 {l q v k J:ℕ}(hl:0<l)(hq:0<q)(hv:0<v)(hvl:v<l)(hJ:0<J)(hLen:J*(q*l+v)≤k*l): Generic (fun p:MarkRaw1442 (q*l+v) l→ℂ=>Function.Surjective (prefixTest1405 k l (q*l+v) J (markT1442 p) (markZ1442 p)))。同じflat列の実多項式評価から受理済みpartial_receiver_surjを消費。mark_prefix_dim_budget1442: この同じprefixTestが全射、k*l≤J*m+2*Nならそのkernel finrank≤2*N。どちらも標準3・strict4.405秒/3256660KiB、監査2.346秒/3220352KiB、K受理。物理marked space Dをこのkernelへ実対応させること、実marked/ordinary同時配置、最大prefix比較・Eq24最終GridSpanは別義務。v=0は既受理aligned routeでありこの定理の範囲外。半整除全域の無条件GridSpanは未完。
