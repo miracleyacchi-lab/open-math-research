@@ -1,0 +1,35 @@
+import X2Primitive0933G04
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/TopFamilyR4/X2ShortTopFamily0812.olean" ["RectangularH3.X2.ShortTopMark0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/PhysicalFamilyR3/X2ShortPhysicalFamily0812.olean" ["RectangularH3.X2.shortPhysicalColumn0812._proof_1", "RectangularH3.X2.shortVel0812", "RectangularH3.X2.shortTilt0812", "RectangularH3.X2.shortPhysicalColumn0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2QuarticPhysicalRow0245.olean" ["RectangularH3.X2.quarticNativeRow0245._proof_1", "RectangularH3.X2.quarticNativeRow0245._proof_2", "RectangularH3.X2.quarticNativeRow0245", "RectangularH3.X2.quarticPhysicalRead0245._proof_1", "RectangularH3.X2.quarticPhysicalRead0245._proof_2", "RectangularH3.X2.quarticPhysicalRead0245"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/ProjectionR3/X2ShortProjection0812.olean" ["RectangularH3.X2.shortPairCoordinates0812._proof_1", "RectangularH3.X2.shortPairCoordinates0812._proof_2", "RectangularH3.X2.shortPairCoordinates0812._proof_3", "RectangularH3.X2.shortPairCoordinates0812", "RectangularH3.X2.shortProjection0812._proof_1", "RectangularH3.X2.shortProjection0812._proof_2", "RectangularH3.X2.shortProjection0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/PolynomialFamilyR3/X2ShortPolynomialFamily0812.olean" ["RectangularH3.X2.shortResidualPoly0812._proof_1", "RectangularH3.X2.shortResidualPoly0812._proof_2", "RectangularH3.X2.shortResidualPoly0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/PhysicalFamilyR3/X2ShortPhysicalFamily0812.olean" ["RectangularH3.X2.shortSiteX0812", "RectangularH3.X2.shortSiteY0812", "RectangularH3.X2.shortSiteZ0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/TopFamilyR4/X2ShortTopFamily0812.olean" ["RectangularH3.X2.shortTopColumn0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/PolynomialFamilyR3/X2ShortPolynomialFamily0812.olean" ["RectangularH3.X2.shortTopPoly0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-hall-1741/Physical54/X2ShortPhysicalSecant1702.olean" ["RectangularH3.X2.short_physical_secant1702"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/PhysicalFamilyR3/X2ShortPhysicalFamily0812.olean" ["RectangularH3.X2.short_physical_column_mem0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/PolynomialFamilyR3/X2ShortPolynomialFamily0812.olean" ["RectangularH3.X2.short_residual_poly_read0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/ProjectionR3/X2ShortProjection0812.olean" ["RectangularH3.X2.short_pair_coordinates_tmul0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2QuarticPhysicalRow0245.olean" ["RectangularH3.X2.quartic_physical_read_pure_0245"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-hall-1818/Row54R5/X2ShortPhysicalSecantRow1741.olean" ["RectangularH3.X2.short_physical_secant_row1741"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/ResidualRead/X2ShortResidualRead0812.olean" ["RectangularH3.X2.short_diff_projection0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/ProjectionR3/X2ShortProjection0812.olean" ["RectangularH3.X2.short_projection_pure0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/TableReadR3/X2ShortTableRead0812.olean" ["RectangularH3.X2.short_table_physical_read0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/TopFamilyR4/X2ShortTopFamily0812.olean" ["RectangularH3.X2.short_top_column_mem0812.match_1_1", "RectangularH3.X2.short_top_column_mem0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/ProjectionR3/X2ShortProjection0812.olean" ["RectangularH3.X2.shortHeadInsert0812._proof_1", "RectangularH3.X2.shortHeadInsert0812._proof_2", "RectangularH3.X2.shortHeadInsert0812", "RectangularH3.X2.short_head_insert_pure0812", "RectangularH3.X2.short_head_insert_reconstruct0812", "RectangularH3.X2.short_projection_kernel_of_strips0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/TopKernelR2/X2ShortTopKernel0812.olean" ["RectangularH3.X2.short_top_kernel0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/PolynomialFamilyR3/X2ShortPolynomialFamily0812.olean" ["RectangularH3.X2.short_top_poly_read0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/AxisGrid/X2ShortAxisGrid0812.olean" ["RectangularH3.X2.short_grid_of_actual_axis0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xhall-0812/PhysicalExitR3/X2ShortPhysicalExit0812.olean" ["RectangularH3.X2.short_grid_of_native_all_full0812"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2CotypeBasicSlopeClear1419.olean" ["RectangularH3.X2.cotypeBasicDelta1419", "RectangularH3.X2.cotypeBasicCleared1419"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2CotypeFullOutOrbit1444.olean" ["RectangularH3.X2.cotypeBasicLift1444"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2CotypeFullOutSource1444.olean" ["RectangularH3.X2.cotypeFullOutSource1444"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2CotypeTargetAction1419.olean" ["RectangularH3.X2.cotypeTarget1419"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2NativeParameterAction0203.olean" ["RectangularH3.X2.NativeCoord0203.casesOn"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2CotypeNativeCoordinates1419.olean" ["RectangularH3.X2.x2CotypeNativeCoordinates1419.match_1", "RectangularH3.X2.x2CotypeNativeCoordinates1419"]
+
+#print axioms RectangularH3.X2.x2CotypeNativeCoordinates1419
