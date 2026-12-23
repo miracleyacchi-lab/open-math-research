@@ -1,0 +1,12 @@
+rowID	V24印刷頁・節	証明分岐	P50最終葉の型	既受理供給・旧資料	最小未供給	最終consumer・採否
+A4-01	p29 §6.7, p36 §6.16	長枝偶数r=2m	∀ b c, Strict 4 b c → scopeAfterFiveM181140 4 b c → c=smallRankHigh0225 4 b (expected 4 b c) → expected 4 b c%2=0 → GridSpan 4 b c (expected 4 b c)	旧ActualBudget28/ActualGrid28/ActualEven28 ソース; FourP42FirstExcess1015・FourP40Bounds1015 individually accepted; combined FourP42Residual1015-r1 OOM; P50Scope accepted	実同一二平面商・通常2行＋D差商、補題6.14	§6.15→6.16→6.15主定理; 実旧閉包60欠落、全旧復元しない
+A4-02	p36 §6.16	長枝奇数 r=2m+1; k*l≤(D+2)m	同上のodd balanced-budget枝	旧OddParams29/OddReduction29ソース; P50 no_first_excess	偶数枝と共通6.14、逆側b≥k+D-1の読戻し	odd_gateは現行未受理; 6.16 consumer
+A4-03	p37–43 §§6.17–6.24	奇数反側不足 δ>0	同上のodd unbalanced-budget枝	旧PairSurface32/PairHome36ソース; P50 no_first_excess	重複傾きδ, 追加方向・同一有理 chart, paired row marker	PairSurface32 conditional, 旧全148欠落再生しない
+A4-04	p30 §6.8	補題6.11商の積核支配	A4-01/02/03の共通幾何入口	現行のGeneric有限積・masked rawは一般有限非零条件に再利用可	2×b→kの商のrank1核基底と非零小行列式同時実現	補題6.12・6.14→6.15、独立定理のみ先行
+A4-05	p31 §6.9	補題6.12実接線の差商	A4-01/02の共通幾何入口	近年unconditional GridSpan出口grid_of_gale1920, 旧ActualDiff28未回収	二平面の元接行列の核関係と一次係数の正確な値、固定配置の同時選択	紙面補題3.5/4.1
+A4-06	p32–33 §§6.11–6.13	整数区間・共通左核	同じ m,d,k,l の全称区間検査	共通Generic, 既受理finite rank transports	独立rootのM(T)左核と区間逆代入、切れ目s保持	6.14の入力として再構成候補
+A4-07	p34–35 §§6.14–6.15	通常2行・D微分行、補間	同じP50偶/均衡奇一般枝	旧ActualPencil28/ActualThird28/ActualGrid28ソース断片	monic評価基底P_s、印係数行、epsilon極限非零、商readback	6.16。大規模旧復元ではなく共通数学を狙う
+A4-08	p44 定理6.15	全a4を覆う定理	∀ b c, Strict 4 b c → P50 4 b c → Cap P50 4 b c → GridSpan 4 b c (expected 4 b c)	既受理FourP42FirstExcess1015・FourP40Bounds1015（combined FourP42Residual未受理）/four_9_17_p49_actual1140, b9c15旧cut	真top化・全分岐A4-01/02/03。現行全称未完成	Valid fourAxisHit then afterHit_iff, Cap祖先保持
+A4-09	c17専用代替（論文6.16 even、p36）	固定4,9,17,22	 GridSpan 4 9 17 22	cross_four_one_row1140, c15 7-native cross5/2, P49真live	8-native跨ぎ8/12、period9/13の共通raw、5Γ実行形成	grid_of_gale1920。旧60欠落復元より短いので局所代替採用
+A4-10	旧a4残存一般用容量（論文6.11–13とは別経路）	period s+residual	真top・E=L+sで (R-c)E≥Rs	旧four_p44_uniform_period_deficit1059固定（uniform1行は不足）	行割当n_j・幅d_j・δ_j、cross rank同時実現	整数容量は幾何でない。任意a4を推論しない
+A4-11	V24 §6.52、§6.61、§6.79	一般Gale余りs=E mod d	P50 a4真topの一般d=E-L≥3	6.52要求a-4≥d+sまたはs（s>0の該当条件）、a4では零以外の余りに適用不能	偶・奇Pencil系の独立代表および明示行列証人、6.52の前提外で適用しない	§6.14/6.15の証明が主経路、variable-periodは代替出口のみ
