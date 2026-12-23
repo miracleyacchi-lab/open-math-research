@@ -1,0 +1,102 @@
+長方形H3 再起動後・P50健全性確認 2026-12-23 20:12 JST
+開始時 remote research/rect-h3-global-lean-plan-20261219 = 7694df87a0a67da54e182d229a53ea3af06e4797。
+旧作業環境の3361パスはすべて原SHA一致。削除・初期化・旧ファイル変更なし。
+LibraryのH3-P50-Restore.zipを取得、別ディレクトリに基底＋102差分を再構成。runtime/Mathlibは旧環境の標準依存をハッシュ照合して再利用。
+復旧ZIP SHA256 b9741968a07e8d7683ae9a69211cbac1295695c5dc15bb62a5903d991f826cd6
+H3-P50-Lean-runtime.tar.zst（旧保存記録）31fb2084a46bbfdd35b5f0a06221a5acaf0d7645028e596a73abca4ddd9d6278
+H3-P50-Mathlib-2918.zip（旧保存記録）bcfc64d141636013a09e5b9a20fee8cb76ace8e57e2345cd7dc9e52c4049946d
+取得：所有者のChatGPT Libraryに上記正確なファイル名で保存。新環境全復元では3ファイルを同じ場所に置き、Restore.zipのREADMEとrestore.shの指示を使用。
+復旧原本一致2959/2970、再構築11/2970（復旧差分91原本+11再構築）。標準3905+11715、ir.sig1639、研究チェックポイント3361、旧受理77×5すべてSHA一致。V24 PDF/ZIPとも旧SHA一致。
+原P50 source eca4ad903998b8defe179a3e533cbb3e2eb696a119eb36e4ffc25785f2176bc1; object 6fb85dc897c87b93314993f38795783a0b9392ca656f94327aef2c5ca1b38ef4。
+P50 113cut固定、H3Exact ↔ Ends（証明すべき未解消の全称九入力）。公式提出なし。
+Lean4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474。
+root strict: timeout22 lean --load-dynlib=n.so -j1 -M3350 -DwarningAsError=true Root.lean; root K: timeout17 leanchecker -v FiveM18CutP491140。共通lock、MemAvailable床4450000。
+元の476影響対象から既受理176を除外し、差分300の再検証中。既受理74直接依存を重複計算しない。新規D奇幅原点の残行のみ別stageに投入。
+以下は実測ログと再現検証スクリプト。
+COUNTS {'delta_source': 102, 'delta_object': 102, 'research': 2970, 'standard': 3905, 'companion': 11715, 'custody': 3361, 'acceptance': 385, 'ir_sig': 1639} EXISTING_WORKSPACE {'same': 3361} MISMATCHES 0
+RectangularH3.Backwards107.official_after_fiveM18_1140 :
+  RectangularH3.H3Exact ↔ RectangularH3.Backwards107.Ends RectangularH3.Backwards107.scopeAfterFiveM181140
+'RectangularH3.Backwards107.official_after_fiveM18_1140' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall=3.563 peakKiB=3420468 exit=0
+replaying FiveM18CutP491140
+wall=2.783 peakKiB=3100656 exit=0
+ebc3ed1175f118dd51be1f99476d43c9091fcc03398acbf2928665c4bd9db2cb  RECOVERY.tsv
+91bf50b936f895ab17f6b39c126376c8ddb97812da4dd2e2e6b720458ee14ec1  SHA256SUMS
+75b5002a20a36819005807f210c3323f1b6c78f7d97dbe285499cfe1e0dea3a0  dot/new/LOCAL-CUSTODY-LEDGER.tsv.gz
+ec058759b8c7829aedde00f17d445c31231f48b30e6d03d032b76ca44ed6cebc  dot/new/ACCEPTANCE.tsv
+from pathlib import Path as P
+import hashlib,csv,gzip,os,sys
+root=P(__file__).resolve().parent; old=root.parent.parent
+def rows(f):
+ with (gzip.open(f,'rt') if str(f).endswith('.gz') else open(f)) as g:
+  yield from csv.DictReader(g,delimiter='\t')
+def sha(p):
+ if not p.is_file(): return 'missing'
+ h=hashlib.sha256()
+ with p.open('rb') as f:
+  for b in iter(lambda:f.read(1<<20),b''):h.update(b)
+ return h.hexdigest()
+delta={r['module']:r for r in rows(root/'RECOVERY.tsv')}
+assert len(delta)==102
+assert sum(r['actual']==r['original'] for r in delta.values())==91
+bad=[]; count={}; existing={}
+def check(p,h,k):
+ a=sha(p);count[k]=count.get(k,0)+1
+ if a!=h:bad.append((k,str(p),h,a))
+for n,r in delta.items():
+ check(root/'rebuilt'/f'{n}.lean',r['source_sha256'],'delta_source')
+ check(root/'rebuilt'/f'{n}.olean',r['actual'],'delta_object')
+for f in (root/'h3-recovery-1630'/'P50').glob('*/*/*/*tsv'):
+ for r in rows(f):
+  n,h=r['module'],r['sha256']
+  if r.get('kind')=='research':
+   p=root/('rebuilt' if n in delta else 'research')/(n+'.olean')
+   check(p,delta[n]['actual'] if n in delta else h,'research')
+   if n in delta:assert delta[n]['original']==h
+  else:check(old/r['provider'],h,'standard' if 'kind' in r else 'companion')
+for r in rows(root/'dot/new/LOCAL-CUSTODY-LEDGER.tsv.gz'):
+ n=r['original_workspace_path'];h=r['sha256'];check(root/'dot/workspace'/n,h,'custody')
+ s=sha(old/n);existing['same' if s==h else 'missing' if s=='missing' else 'different']=existing.get('same' if s==h else 'missing' if s=='missing' else 'different',0)+1
+for r in rows(root/'dot/new/ACCEPTANCE.tsv'):
+ for k in ('source','object','strict','kernel','receipt'):check(root/'dot/evidence'/r['module']/(k+'_sha256'),r[k+'_sha256'],'acceptance')
+for p in (root/'lean/lib/lean').rglob('*.ir.sig'):
+ check(old/'h3-toolchain-0330/lean-4.33.1-linux/lib/lean'/p.relative_to(root/'lean/lib/lean'),sha(p),'ir_sig')
+print('COUNTS',count,'EXISTING_WORKSPACE',existing,'MISMATCHES',len(bad),flush=True)
+with (root/'mismatches.tsv').open('w') as g:
+ for r in bad:g.write('\t'.join(r)+'\n')
+if bad:sys.exit(1)
+from pathlib import Path
+import hashlib,re,subprocess,time,os,fcntl,sys
+root=Path(__file__).resolve().parent
+base=root.parent.parent
+log=root/'delta-logs';log.mkdir(exist_ok=True)
+proof=root/'proof'
+already=set((proof/'verified.txt').read_text().split())
+affected=set((proof/'affected.txt').read_text().split())
+verified=set()
+failed=set()
+lock=base/'h3-recovery-1630/lean.lock'
+binp=base/'h3-toolchain-0330/lean-4.33.1-linux/bin'
+os.environ['PATH']=str(binp)+':'+os.environ['PATH']
+os.environ['LEAN_PATH']=':'.join([str(root/'rebuilt'),str(root/'research'),(base/'h3-recovery-1630/STD-LEAN-PATH').read_text().strip()])
+metrics=base/'h3-recovery-1630/process_metrics.py'
+def check(ns):
+ if not ns:return
+ key=hashlib.sha256(' '.join(ns).encode()).hexdigest()[:16]
+ p=log/(key+'.log')
+ cmd=['timeout','17']+(['lean','-j1','-M3350','--run','Replay.lean'] if len(ns)>1 else ['leanchecker','-v'])+ns
+ with lock.open('a') as L:
+  fcntl.flock(L,fcntl.LOCK_EX)
+  while int(re.search(r'MemAvailable:\s+(\d+)',Path('/proc/meminfo').read_text())[1])<4450000:time.sleep(2)
+  r=subprocess.run(['python3',str(metrics)]+cmd,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+ p.write_bytes((' '.join(cmd)+'\n').encode()+r.stdout+('\nexit='+str(r.returncode)+'\n').encode())
+ if r.returncode and len(ns)>1:
+  i=len(ns)//2;check(ns[:i]);check(ns[i:])
+ elif r.returncode:failed.update(ns);print('FAIL',ns,flush=True)
+ else:verified.update(ns);print('OK',len(ns),ns[0],flush=True)
+ (root/'delta-verified.txt').write_text('\n'.join(sorted(verified))+'\n')
+ (root/'delta-failed.txt').write_text('\n'.join(sorted(failed))+'\n')
+for line in (proof/'checks.txt').read_text().splitlines():
+ check([n for n in line.split() if n in affected and n not in already and n not in verified])
+print('FINAL',len(verified),len(failed),'unrun',len(affected-already-verified-failed),flush=True)
+if failed:sys.exit(1)
