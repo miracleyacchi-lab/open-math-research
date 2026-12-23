@@ -1,53 +1,72 @@
-# 長方形H3：10:15 指示からの継続
+# 長方形H3 2026-12-23 10:15開始分
+基準51dfb2bc8dba3d02e9f4600dcc0b0408d37de628。研究ブランチ research/rect-h3-global-lean-plan-20261219 のみ。第4版・統合稿・V24・P40原source/object/受理票固定。Lean4.33.1、固定Mathlib 0df444a360eaa60ab8c11dca51a86af692955474、-j1 -M3350、warningAsError、strict/audit22s、独立K17s、単一共有lock、MemAvailable4450000 KiB床、標準3公理 propext/Classical.choice/Quot.sound を維持。Kは同じLean実装の独立再生。公式提出・PR・有料CIなし。
+## 1. 公式根：P40→P41→P42→P43 の3実切断
+### P41 a5広幅第一欠損
+RectangularH3.Five.S1.grid_five_first_excess_family1015 {n : ℕ} (hn:3≤n) : GridSpan 5 (n+1) (4*n-4) (4*n)。
+既受理a4原Fin4のAnn制約回収、追加末尾radial、同じstar成分消滅と原支持。実GaleDirect→uniform period→真rank-top→同階数区間へ輸送。
+RectangularH3.Backwards107.grid_five_first_excess1015 {b c : ℕ} (hs:Strict 5 b c)(hb:17≤b)(he:deficit 5 b c=L 5 b+1): GridSpan 5 b c (expected 5 b c)。
+fiveFirstExcessHit1015 a b c := a=5 ∧ 17≤b ∧ deficit a b c=L a b+1。valid_five_first_excess1015 : Valid fiveFirstExcessHit1015、object c29d5800a0c73f42e8795fea07017a48c48b131f1f65b3f9184fa0852a6e5185。
+RectangularH3.Backwards107.official_after_five_first_excess1015 : H3Exact ↔ Ends scopeAfterFiveFirstExcess1015、scopeAfterFiveFirstExcess1015 := afterHit scopeAfterFourFirstExcess0933 fiveFirstExcessHit1015。
+source3a81de5e6ea76c3c08cbc0624d5b11bd6c40aa24ed14335074928ce8eab0b2f9、object c7493d231439bed0efdc8ba6ffddded5dbd715cd29227d8a1190f3b639b136a2。native strict3.155s/3433624、audit2.773/3400596、K4.076/3085212、標準3。6799 main/11715 companion/frontier0へ空選択同一SHA、fresh strict2.187/3435936、audit2.133/3403044、K2.942/3087416。archive SHA 8f1a5d15b0b8565c6f4d05c14a691201933eb0d5570c6453ea9159ae5aaf6408。真P40の非空性は別途実証中（例5,17,60;64のP30まで実合格）。
+### P42 a4短幅第一欠損
+RectangularH3.Four.S1.grid_four_first_excess_short_family1015 {n:ℕ}(hn:4≤n)(hhi:n≤8): GridSpan 4 (n+1) (3*n-2) (3*n)。
+既受理s1 rawと同じn本first mark＋4本second markを選択、starの4 distinct moment独立、同じ原行・2 period被覆を実供給。
+RectangularH3.Backwards107.grid_four_first_excess_short1015 {b c}(hs:Strict 4 b c)(hb:5≤b)(hb10:b<10)(he:deficit 4 b c=L 4 b+1):GridSpan 4 b c(expected 4 b c)。
+fourFirstExcessShortHit1015 a b c := a=4∧5≤b∧b<10∧deficit a b c=L a b+1。valid_four_first_excess_short1015 : Valid fourFirstExcessShortHit1015。
+RectangularH3.Backwards107.official_after_four_first_excess_short1015 : H3Exact ↔ Ends scopeAfterFourFirstExcessShort1015、scopeAfterFourFirstExcessShort1015 := afterHit scopeAfterFiveFirstExcess1015 fourFirstExcessShortHit1015。
+sourcefd237b4f93eea100b7150874477eb6dabaa1cb93ef8ef89ed39295541c8a6ceb、object7e0023f525c7082ca736e7c90e19a7eadf3adb75a0d0c21c4a10fd188d4b0ca2。native strict3.341/3437068、audit2.713/3404260、K exit0。6804 main/11715 companion/frontier0 fresh同一SHA、strict3.115/3436380、audit2.315/3404200、K2.886/3088268。archive SHA677297e1600bb4a82119b73fddb86f4dd75924b4f6d4ce921d728411abd1531e。
+実非空性：four_6_13_p41_live1015 : Strict 4 6 13 ∧ scopeAfterFiveFirstExcess1015 4 6 13 ∧ Cap scopeAfterFiveFirstExcess1015 4 6 13 ∧ expected 4 6 13=15 ∧ deficit 4 6 13=L 4 6+1。strict3.593s/3441788,audit3.474/3405956,K14.670/3095452、標準3、object6aa7c3493a3b91701f37dbce39e3ec2b485e9b567146d22e8c6da692db8a8b8e。Scope-onlyで同じ元hit four_6_13_short_hit1015、four_6_13_not_p42_scope1015 を別途受理（FirstExcessConcreteCut1015）。元P41の実Scope+Capと同一点の具体Hit/新Scope否定の受理により真非空。旧full-root単一合成版はK17.089 timeoutで受理扱いしない。
+### P43 任意aの第一欠損広幅
+RectangularH3.GeneralS1.grid_general_first_excess_family1015 {q n : ℕ} (hq:3≤q)(hn:3≤n): GridSpan (q+1) (n+1) (q*n-q) (q*n)。
+実帰納 exists_owner_support1015, owner_support_extend1015, gale_of_owner_support1015。追加末尾標点のq重みradialと選択自身のstarless条件で全末尾消滅、旧支持を同一配置へ保持。外部数値探索なし。grid family object26ea5f637292f7dd81ae2409bcfeee9068de2fb51aee046775866db60e7365d6。
+RectangularH3.Backwards107.grid_general_first_excess1015 {a b c : ℕ} (hs:Strict a b c)(ha:4≤a)(hb:(a-1)*(a-1)<b)(he:deficit a b c=L a b+1):GridSpan a b c (expected a b c)。
+generalFirstExcessHit1015 a b c := 6≤a ∧ (a-1)*(a-1)<b ∧ deficit a b c=L a b+1。valid_general_first_excess1015 : Valid generalFirstExcessHit1015、strict3.717/2848380、audit2.308/2781044、K3.938/2472284、標準3、object49cf754516ad98852a650295fbf89a31f13129e3d72d64062fa1c7b26a661978。
+最新P43 = RectangularH3.Backwards107.official_after_general_first_excess1015 : H3Exact ↔ Ends scopeAfterGeneralFirstExcess1015。
+scopeAfterGeneralFirstExcess1015 := afterHit scopeAfterFourFirstExcessShort1015 generalFirstExcessHit1015。
+source edaf15609ab07fc88da5af5e29de2a2b690ebd2508534730834a0f02e36c87f8、object cd435f8bac4a15c45d1bb2300ee210b8dd4f9f2dea69637d06da2a6c85299cab。native strict3.315/3438340、audit2.948/3404240、K4.602/3090092。6808 main/11715 companion/frontier0 空選択fresh同一SHA、strict2.646/3437484、audit2.523/3405392、K2.733/3089380。archive SHA4831ac8f23cc80dfc6155819a861914b91a33be4e779d951c8cd4f52b1cc011f。既受理累積103→106形式的cut。3増分を具体形式数に換算しない。P43一般Hitの実P42交差非空は未供給。H3Exact全域は未完成。
+## 2. 最終入力への実公式同値と軽量境界
+RectangularH3.Backwards107.official_after_general_first_excess_iff_direct_rank_tops1015 : H3Exact ↔ ScopeRankTopInputs0711 scopeAfterGeneralFirstExcess1015。
+official_after_general_first_excess_iff_direct_boxes1015 : H3Exact ↔ DirectUnboundedInputs0711 (ScopeRankTopGuard0711 scopeAfterGeneralFirstExcess1015) ∧ DirectFiniteRankBoxInputs0711 scopeAfterGeneralFirstExcess1015。
+general_first_excess_direct_guard_increment1015 {a b c}(hs:Strict a b c) : ScopeRankTopGuard0711 scopeAfterGeneralFirstExcess1015 a b c ↔ ScopeRankTopGuard0711 scopeAfterFourFirstExcessShort1015 a b c ∧ ¬generalFirstExcessHit1015 a b c。strict2.939/3438468、audit3.090/3406540、K11.029/3095076、標準3。
+さらに真右端で元106Hitの全否定を使う実公式同値 RectangularH3.Backwards107.official_after_general_first_excess_iff_flat_rank_tops1015 : H3Exact ↔ P43FlatRankTopInputs1015。
+P43FlatRankTopInputs1015 := ∀ a b c, Strict a b c → c=smallRankHigh0225 a b (expected a b c) → (∀ H∈p43OfficialCutList1015, ¬H a b c) → GridSpan a b c (expected a b c)。
+p43_official_scope_exact_fold1015: scopeAfterGeneralFirstExcess1015 = p43OfficialCutList1015.foldl afterHit full。真rank-topの正当なCap full供給、元Scopeの106条件の順序と意味をrfl照合。strict3.922/3448840、audit2.955/3406600、K11.893/3095264、標準3。source77c80ac105eb26e8c60f0c968b60fda44c92b4b78ff6b64454411672acff7e74、object9a16c44643d8daac94835cb04c98ca1bd4d25f4ba7180d5dab2369a3f88800d6。
+Scope-onlyは旧元定義を実kernelで226単位再登録、各prop/type/value/inductive/recursor比較。P43 scope-only真rank-top consumer strict2.571/2573940、audit2.024/2549252、K2.594/2249644、標準3。通常公式root full約3438468KiBのRSSと比べ約863,544KiB削減。純Scope用途で旧巨大proofをimport不要。別同名環境を混合しない。詳細 Audit/EXACT-SCOPE-AND-ROOT-1015.ja.md。
+P40実proof 2,890 research metadataを監査、元実到達53,826宣言、Scope実219宣言。必要decl限定root suffix pilot 595要求中280までstrict/audit/K受理、G07はkernel memory exception（strict3.268/3431888 exit1、K未実施）で停止。同形のG08以降撤回、元P40 untouched。実root alternative未完成、50MB raw削減はRSS保証ではない。新規切断P41/P42/P43は元正規root native/fresh受理。これとcompact診断を混同しない。
+## 3. 中央X.2の混合短門非衝突の真正無条件出口
+Familyの型付き実分解→Out→Physical→Gridを同一raw/ledger/全gで接続。原strict/audit済のFamily/Outに対するK前停止は実到達header選択 55,858重複ファイル列挙→3,601到達本体等へ減らして同一SHAの独立再生のみを行い受理。K Family2.089s/2023172、Out1.979/2011208。源の変更・K制約緩和なし。
+RectangularH3.X2.x2_grid_of_mixed_short1015 は旧論文整数台帳の全非衝突短門条件から GridSpan を返し、実Family/Out/Physical/Gridの証人を直接消費。
+RectangularH3.Backwards107.grid_of_mixed_short_hit1015 : ∀ {a b c : ℕ}, mixedShortHit0853 a b c → GridSpan a b c (expected a b c)。
+RectangularH3.Backwards107.valid_mixed_short1015 : Valid mixedShortHit0853。物理証人の未供給仮定なし。strict2.092/2906320、audit2.339/2875912、K4.387/2573480、標準3、source51029d37519e4504e8d75065982e9900b1ae8a578f166c67772c0cc5698e4027、objecte364ff21555aed0d78f8a83b81423a238c37811b48786a9a03110d482432006c。
+実P42との native公式consumer MixedCutP421015: 7141 main/共有4137 SHA差0/追加337 raw229478664B（約218.85MiB）、exact provider差0の新規試験でstrict2.500s/RSS3499284、interpreter memory exception exit134・独立K未実施。混合公式cut増分0、無条件Valid原本固定。旧allMarked→mixedの純算術包含 all_marked_short_hit_implies_mixed1015 : ∀ {a b c}, allMarkedShortHit0812 a b c → mixedShortHit0853 a b c を元allMarked definitionのみSHA一致再登録し、rem_i>0 と rem_j>0 で(78)のr/rem一致と分枝条件を実証明。strict2.350/2587996、audit1.973/2548740、K2.758/2252484。将来mixed公式cutが成立すれば旧allMarked別cutが不要。この包含自体を公式除外と数えない。衝突 2k,2k+1,2k+2=a、長門と短長混在の同一raw全rank・補間は未供給。
+## 4. 中央整数配分と実残存監査
+x2_132053_old_grouped_hit1015 : activeGroupedHit0411 13 20 53、x2_132054_old_grouped_hit1015 : activeGroupedHit0411 13 20 54 を具体合法M,d,Aで実供給。x2_132053_not_p40_scope1015 : ¬scopeAfterFourFirstExcess0933 13 20 53、x2_132054_not_p40_scope1015 : ¬scopeAfterFourFirstExcess0933 13 20 54。元Grouped既除外、追加公式cut0。strict2.635/3436848、audit2.369/3402540、K3.330/3085376、標準3。これらのGridSpan再走なし。
+全剰余率の共通phase床表、grid_of_all_phase_short1015 {a b c}(h:allPhaseShortHit1015 a b c):GridSpan a b c(expected a b c) を無条件受理。旧2/3〜3/4の制限を外す。7 breakpoint実被覆 phase_break_cover1015 {a R p}(ha:0<a)(hp:p<a):∃ j:Fin 7,∀ n:Fin 7,(p+n.val*R)/a=(phaseBreak1015 a R j+n.val*R)/a と phase_word_break_cover1015 をstrict/audit/K受理。7床値は全位相で同一原読み戻し、7計算の可変palette→全owner条件の最終Validは検証中。新公式cut未接続。
+## 5. 低次元・早期・外側枝
+a4: four_p42_excess_residual1015 の真right-top＋E=L+s,s>0から3≤s、four_p42_small_top1015 のb<10なら(b,c)=(9,15)∨(9,17)が受理。幅上界（4s(s+2)、2s>Lならb+3≤2s）の既合格結果維持。残s≥3一般Galeが未証明、s=1単純period拡張では支配条件不足。旧一般even-longの実依存候補を調査、148欠落の一括復元なし。
+a5: five_p40_gap_five_narrow1015, five_p40_interior1015 受理。gap5必要9形式、b5,c10旧Grouped全否定を実証明、最終実Scopeは別。b17,c60の旧Grouped否定・祖先P30まで受理。一般第一欠損広幅はP41以降で除外。その他第一/第二帯残s≥3の全称閉鎖は未了。一般短幅候補は検証継続。
+D: VariableActiveBudget1015、VariableActiveRank1015 を受理し、t=c−L≥6の同一raw/Active rosterの一般算術と真rank式を供給。variable_active_zero_grid1015 {a m p t s}(ha:7≤a)(hp:p≤1)(ht:6≤t)(ht':t≤2*a-6)(hs:2*p+t=4*s)(hm:a*t*(2*a-4+t)+4*(a*a)≤m):GridSpan a (2*m+p) (2*m+p+a-2+t) (expected …)。さらにvariable_active_two_grid1015, variable_active_three_grid1015 同型で t≤2a−12、2p+t=4s+2 / +3。exact-rank版は旧Active Hitを供給、既存cutであり新cutでない。OuterVariableRank1015 : 25≤a≤47,400a≤2m+p,6≤t≤8,p≤1 ⇒ 4a²≤mとexact rankを供給。P42EarlyAncestors1015はscope-only実祖先受理。全early/firstAxes/largeFirst/smallWide/outer未閉鎖。論文の可変packet長を使い粗い2*w+1≤e制約を実slot条件へ下げる残課題、短第三辺の真の角/帯商の非零小行列条件を保留。
+## 6. 全域の残存評価
+全称13葉閉鎖0（新たな一般GridSpan/公式cutは上記）。6無限入力＋3有限箱の元型をP43実公式direct consumerに保持。箱A 13≤a≤24,b≤64,r≤1343、B 25≤a≤47,b<4a,b≤187,r≤8227、C 25≤a≤47,4a≤b<400a,b≤18799,r≤827155。候補上界をlive数としない。ScopeRankTopGuardと元Strict全条件、祖先Cap、実105→106cutを維持。中央mixedは数学的に受理、公式未接続。BAND91既受理42窓/4終端/GridSpan/Valid維持、再計算なし、公式未接続。全域H3Exact未完成、公式提出なし。
 
-基準コミット a3715976397b019def670ff2ec782719052c0f31。作業開始時の公式根は official_after_a17_third_and_case3a_two_odd_1000。第4版・統合稿・既合格成果は固定。通常 Lean 4.33.1、-M3350、独立 leanchecker、許容公理 propext / Classical.choice / Quot.sound。公式提出なし。担当は同一6体（各独立検証と実装を別に記録）。
-
-## 新規公式除外
-
-```lean
-RectangularH3.Backwards107.official_after_third_wing_a17_fourth_1015 :
-  H3Exact ↔ Ends scopeAfterThirdWingA17Fourth1015
-```
-
-a=17 の (b,c;R)=(52,70;452),(53,71;461),(54,72;469) は実幾何の無条件GridSpanまで合格し、直前の Scope と Cap に実際に属したことも検証。この定理は奇数側を含むD2除外・A17第三群・旧低欠損整数余裕・高欠損整数余裕を保持する。幾何厳格13.466秒／独立12.068秒、公式厳格4.584秒／独立4.253秒、公式RSS 3,376,468／2,937,768 KiB。標準3公理のみ。
-
-## 高欠損Case 3a：公式統合は未合格
-
-凍結済み Valid と幾何、DirectFour後の既合格公式同値は変更しない。既合格 DirectFour＋高欠損から、10:15基準の最新D2＋A17第三群と凍結Validの和への静的差分は追加215オブジェクト・96.411 MiB、旧ラッパー1件減。AllFour後と比較すると追加178件・85.156 MiB。これはオブジェクトの生容量であり実測RSSではない。ファイル別ハッシュ、推移的入力、A5の直接消費型を記録した。
-
-- 小型の公式消費側・集約後段・切断順変更：afterHit_factor_1015, afterHit_swap_1015, afterHit_absorb_1015, official_add_valid_1015, official_add_aggregated_valid_1015 は厳格2.978秒・独立3.227秒・公理2.622秒。Capを弱めない。同じScopeの再構成は可能だが、これだけでは実証拠のimport和を縮小しない。
-- 実際の最新D2＋A17第三群の消費側 official_high_after_d2_1015 は、凍結Validを与える3 import の小型ソースでも通常 -M3350 の interpreter メモリ例外、ピーク3,479,780 KiB。独立未実施、追加の数学的仮定なし。現在のA17第四群を含む最終根でも全高欠損を除外していない。
-- DirectFourの次のA5検査：Thin Aから旧ThirdFiveActualCapacity103とThirdFiveGridAssembly103を除いても、実消費側はメモリ例外。Thin Bはさらに中間canonicalを省き、同じ実GridSpanのa=5,b≥40 rank-Fourを小さい入力で供給する。実消費・成果の区別は末尾と各receiptを参照。
-
-## 小欠損
-
-`case3a_f789_live_after_d2_1015` は (13,36,360),(13,38,375),(13,40,391) がD2を除外した直後の公式Scope・Capに属することを証明。厳格4.678秒／独立3.736秒／監査2.826秒。端点のGridSpanではない。
-
-`case3a_integer_miss_tail_width_1015` は f>0、E=L+f、c≤C=⌊RL/E⌋で、j=C-c, d=(RL)%E, s=L%f として、整数余裕不成立 iff d<(R−C)s かつ j≤⌊((R−C)s−d−1)/(E−s)⌋。空の場合も明示。厳格2.625秒／独立3.177秒／監査2.278秒。対象は最新Scope・Capとの交差のみ。f=2再検証は停止。旧116モジュール、-M4600の全再走は行っていない。
-
-## BAND / HIGHER / G29
-
-個別のログとハッシュは以下の確定結果を参照。BANDのA全体、対の核完全性、実スライスの核復元は、局所係数や自由行の単位行列を与えただけでは確定しない。HIGHERの固定物理商での正しい微分式は可動Zの正則性・記録支配性仮定とは区別する。G29は同一の実行列・境界・Padéが共に合格した場合のみ時点を進める。
-
-### 高欠損：細いB案の実消費は合格
-
-```lean
-RectangularH3.Backwards107.official_high_after_direct_four_a5_thinB_1015 :
-  H3Exact ↔ Ends (afterHit
-    (afterHit scopeAfterDirectFourBeforeAllFour0959 sharedSpineCase3aHighHit0848)
-    thirdA5Ge40ThinHit1015)
-```
-
-ここで新しい hit は a=5, b≥40, c=a+b+1, rank-Four。これは凍結の高欠損Validを消費済みのDirectFour根に、実A5幾何を実際に足した無条件公式同値。旧A5容量・組立・canonicalラッパーは不要（置換差612,928 B、静的）。B案のA5局所証明は厳格3.335秒・独立5.687秒、peak 3,148,000 KiB。実消費は厳格2.840秒、独立4.333秒、公理監査2.885秒、ピーク3,446,816 KiB。同じ -M3350、標準3公理のみ。Thin A は3,434,056 KiBで interpreter メモリ例外、独立未実施。実際のimport順・経路の差を比較した。先のA5未達からは前進したが、この公式同値で b<40、a=4、最新A17とD2の依存を同時に消費してはいない。
-
-BANDの前回cutoff直後の3件を原証跡から採取。窓0の実A行10全30列、窓1のスライス4行11全34列を合成した。今回の追加証拠として実Aの行8列1–7、初期実スライス0–2の既合格行0・1の同一配置への結合、窓1のスライス3・4の自由座標200成分とその結合を厳格・独立で検証した。`BandWindow1FreshFreeIdentity1015` は厳格3.267秒・独立3.139秒。残る hA は412成分（行8列8–29、行9全列、行12–23全列）。`pair_actual_reconstruction_iff1015` は hPair が文字どおりの対行列AN=0と実先頭135列の単射性に同値であることを厳格2.972秒・独立3.123秒で確認。既合格のANは対の(0,0)だけで、他の4,589成分と単射性が残る。hKの窓1自由座標仮定 hF は埋まったが、各A/AN/LAの実照合 hA/hN/hL は別であり、無条件窓間搬送は未成立。保存窓0のAN・逆行列・左下135成分は再検証しない。
-
-HIGHERは同じ物理商における `higher_literal_border_first_jet1015`（厳格5.363秒・独立3.060秒）、`higher_actual_word_flag_first_jet1015`（4.036秒・2.987秒）を検証。実入力としてhMとhMXを要求し、固定Zから一般の可動Zを仮定しない。平方根の無割引分枝では `higher_sqrt_forces_proper_support1015` と `higher_sqrt_actual_flag_eq_support1015`（2.272秒・2.852秒）によりE<cを証明し、元の真正接触のproper-support同一性からZ=Pを供給できる。独立な可動Zの証明はそこで不要だが、正規化された実記録の支配性・運動コスト・真正接触の下界とファイバー次元は未供給。一般cosetへの結論、HIGHERの無条件GridSpanとは数えない。
-
-G29の360→392は22/22、実行列境界・Padéの一致まで検証した。`first_three_hundred_ninety_two_actual_joined` は厳格2.931秒／独立3.823秒、`packed_prefix392_physical` は2.598秒／3.879秒。窓全体は厳格123.716秒／独立99.170秒、ロック待機349.863秒／保持231.776秒、ピーク3,301,020／2,846,684 KiB。16秒watchdogがRows832で終了表示の記録だけを切った。元の厳格・独立終了0、source stamp、残存する同一オブジェクトをハッシュ照合して採取し、再実行せず。第一行列に残るのは i=392,…,2081 の1,690件の物理モーメント一致（32刻み53窓相当）。非特異性は依然として末尾一致を仮定する。34/38は固定。392→424は受理済み状態から生成0.266秒、未検証。密PLU・旧右バンク・独立冪は停止のまま。
-
-### 小欠損代表 (13,40,391;460) の実配置
-
-一つの巨大なJacobianではなく、23ブロックに同じ物理チャートを使い、10配色の18×18行列だけを調べる実証ルートを構成した。`RectangularH3.Case3aD9.scaled_read` で全係数の実複素Cauchy読戻しを確認（厳格5.241秒／独立5.199秒）。最初の配色 `scaled_injective0` は決定論的な mod 101 証明書で厳格5.177秒／独立4.980秒・標準3公理。全10色の単一モジュール照合は、V2でカーネルメモリ上限、V3でinterpreter例外（ピーク3,432,076 KiB）。いずれも独立未実施、数学的反例ではない。色1–9は分離して未検証、GridSpanと公式除外は未合格。再生成器、固定データ、失敗ログを保存し、合格した色0と同じ係数の再検証は不要。
-
-最終追補：`RectangularH3.Case3aD9.grid_13_40_391_of_scaled_1015 (hI : ∀ g : G, Function.Injective (scaled g).mulVec) : GridSpan 13 40 391 460` が厳格・独立に合格。実配置23ブロックの消費側はこの単射性条件だけを要求し、色0は合格済み。残り色1–9を分割検証してこの条件を供給し、固定ランク射影と公式消費側を通すまで無条件GridSpanではない。以前のPending/D9にある写しは旧段階であり、Verified/D9の新しいsource・receiptを優先する。
+## 10:40–10:43 最終追記：実非空・第4新切断・最新P44
+1) P41真非空性が完全確定。RectangularH3.Backwards107.five_17_60_p40_direct1015 : Strict 5 17 60 ∧ expected 5 17 60=64 ∧ 60=smallRankHigh0225 5 17 64 ∧ scopeAfterFourFirstExcess0933 5 17 60 ∧ Cap scopeAfterFourFirstExcess0933 5 17 60。strict2.749/3449460、audit2.461、K13.987/3096748、3公理、object0c0fe33e8ed69956d34bbc21e306e68f0baeb7c6e57267ffbfd929c039f8d422。FirstExcessConcreteCut1015で同じ元fiveFirstExcessHit1015 5 17 60 および ¬scopeAfterFiveFirstExcess1015 5 17 60 を受理。従ってP41,P42双方の旧実残存非空が確定。旧点(5,5,10;14)では旧祖先/NoGroupedのみ受理、最新Scopeは未確定、外部tangent探索なし。
+2) 任意短幅・容量付き第一欠損が実無条件化。RectangularH3.GeneralS1.grid_general_first_excess_capacity1015 {q n k : ℕ} (hq:3≤q)(hn:4≤n)(hk:k≤q*n)(hcap:q*n≤k*(n+4)) : GridSpan (q+1) (n+1) (q*n-k) (q*n)。実ExpandedGaleの旧Fin4選択行と4追加second marksを一般末尾へ同一零延長、選択式と新radial重み差非零が末尾を消し、元選択支持を保持。k periodsの容量分割、各period≤n+4、Fintype注入による存在を実供給。object12d3e57d54ccba3c7c163679ce972e15c7fa6e4c9239b08d0eef812fc3070ed5。
+RectangularH3.Backwards107.grid_general_first_excess_short1015 {a b c : ℕ} (hs:Strict a b c)(ha:5≤a)(he:deficit a b c=L a b+1)(hc:c≤expected a b c)(hcap:expected a b c≤(expected a b c-c)*(b+3)):GridSpan a b c (expected a b c)。
+generalFirstExcessShortHit1015 a b c := 5≤a ∧ b≤(a−1)*(a−1) ∧ deficit a b c=L a b+1 ∧ c≤expected a b c ∧ expected a b c≤(expected a b c-c)*(b+3)。valid_general_first_excess_short1015 : Valid generalFirstExcessShortHit1015、strict3.712/2839876、audit2.268、K4.241、3公理、object f66f5277ef63ccb4f4caa6fdc1d327da30ab80d1860554be4252da7bc8408c7f。P43広幅と非交差。これを実消費した新正準P44:
+RectangularH3.Backwards107.official_after_general_first_excess_short1015 : H3Exact ↔ Ends scopeAfterGeneralFirstExcessShort1015。
+scopeAfterGeneralFirstExcessShort1015 := afterHit scopeAfterGeneralFirstExcess1015 generalFirstExcessShortHit1015。
+source66d56b804e181bc63b3bafb8ff714db32c31eccbf03ae09885966c9c131c29fb、object98259eab3388b9f179ea87e88252368195da3ccc9d465139f6f385d1bc56589d。native strict3.048/3439484、audit2.796/3406712、K4.766/3090576。6813 main/11715 companion/frontier0 空選択fresh同一SHA、strict2.812/3439560、audit2.645/3406588、K3.694/3090744、標準3。archive SHA095b04fe74883ee3576bf8ef5d6160332057413a62105b9545616b0fae9f532c。新公式切断4（P41–P44）、累積107hit。P41・P42の真非空性を実供給、P43・P44の旧実Scope/Capとの非空交差は未供給。全域H3Exact未完。P44は容量条件付き領域の無条件GridSpanであり、第一欠損全域を閉じたとは言わない。
+P44 Direct: official_after_general_first_excess_short_iff_direct_rank_tops1015 : H3Exact ↔ ScopeRankTopInputs0711 scopeAfterGeneralFirstExcessShort1015、official_after_general_first_excess_short_iff_direct_boxes1015 : H3Exact ↔ DirectUnboundedInputs0711 (ScopeRankTopGuard0711 scopeAfterGeneralFirstExcessShort1015) ∧ DirectFiniteRankBoxInputs0711 scopeAfterGeneralFirstExcessShort1015、general_first_excess_short_direct_guard_increment1015。strict3.088/3439400、audit3.284/3407500、K13.981/3097240。
+Scope-only P44RankTopScope1015（107原Hitの同順fold/noHit/真rank-top iff/direct guard）strict/audit/K受理。P43までの元exact definition-only再登録を再走しない。
+3) 中央7breakpoint→全称真rank-top受理。RectangularH3.Backwards107.valid_short_break_top1015 : ∀ {a b c : ℕ}, Strict a b c → shortBreakTopHit1015 a b c → GridSpan a b c (expected a b c)。全剰余率、共通palette、7位相原ledger条件だけから元全owner供給・全phase真top輸送を実消費。strict2.258/2757788、audit2.251/2724904、K2.824/2424708、標準3、object77a79f4f7fc00626b5c1b7e5fbe2fd09bb8d4063ad2e84e696a210722b36ce7d。TransportR1元strict/audit後K17.041停止は実3983到達module/10985伴随へhardlink exact選択（121dir18463出現から14480余分削減）で同一object独立K1.225s/2229868を受理した。数学再証明なし。中央mixed ValidはallMarkedを包含するので別旧allMarked cut証明を公式へ二重投入不要だが、mixedの現公式合成は未受理。
+4) D全4剰余の実一般GridSpanと旧Active消費を受理。variable_active_one_grid1015 (2p+t=4s+1) も受理し全剰余が完成。RectangularH3.Backwards107.p43_variable_all_no_scope1015 {a m p t : ℕ} (ha:7≤a)(hp:p≤1)(ht:6≤t)(ht':t≤2*a-12)(hm:a*t*(2*a-4+t)+4*(a*a)≤m) : ¬scopeAfterGeneralFirstExcess1015 a (2*m+p) (2*m+p+a-2+t)。
+p43_variable_all_no_scope_of_rank1015 は m≥4a²＋exact rank、同じ非Scope。
+p43_outer_through_eight_no_scope1015 {a b c : ℕ}(ha:25≤a)(ha':a≤47)(hb:400*a≤b)(hc:L a b+6≤c)(hc':c≤L a b+8): ¬scopeAfterGeneralFirstExcess1015 a b c。OUTER第6〜8対角全parity・全幅を現実Scopeから排除する実定理。strict6.589/2750204、audit1.752/2555500、K6.109/2268548、標準3、object0d6b33dfb66272409ab2e6067197b80f4542ebe5182c4b409c66a717bfe3427a。旧Activeによる既除外なので新公式cut0、P44も祖先射影で保持。幅外/第9対角以降/非正seam/全early・firstAxes・largeFirst等は未閉鎖。
+P44実flat公式同値も合格：RectangularH3.Backwards107.official_after_general_first_excess_short_iff_flat_rank_tops1015 : H3Exact ↔ P44FlatRankTopInputs1015。
+P44FlatRankTopInputs1015 := ∀ a b c, Strict a b c → c=smallRankHigh0225 a b (expected a b c) → (∀ H∈p44OfficialCutList1015, ¬H a b c) → GridSpan a b c (expected a b c)。p44OfficialCutList1015 := p43OfficialCutList1015 ++ [generalFirstExcessShortHit1015]。p44_official_scope_exact_fold1015 と p44_official_flat_guard1015 を実公式根へ消費。strict4.064s/3445596KiB、audit3.165/3406836、K14.269/3097900、標準3公理。sourceb63a68bf1d43e8f6e1edd1a607f05e9b51ed20628dcd7d9b9809b85d159b937b、object1ec565eed9f11f0b592190d63a8c16f925c7bb9d4e86d77b070f7e66f01d8815。P44RankTopScope1015軽量版strict2.187/2573596、audit2.207/2549280、K2.406/2249660、標準3。旧P44root object98259eab...とは別の公式同値interface。Scope-only約872,000KiBの実RSS差を記録、全公式proofの削減とはしない。
+B追加2点：x2_131646_old_grouped_hit1015 : activeGroupedHit0411 13 16 46、x2_132149_old_grouped_hit1015 : activeGroupedHit0411 13 21 49 は具体旧Group ledgerにより strict7.036/2850924、audit2.963/2769528、K7.542/2515228、3公理、objectc9ed26aa6eafc76e2b2193c26d7b985a2b6931dc06fddcd28eada7f156af8dfa 受理。旧Grouped Hitが真、P44からの除外は旧Scope条件の消費であり新cutではない。第3候補(13,22,55;179)は限定探索で証人なしにとどまり非Hit/実live未証明。
+B最終旧2点の実P40消費も10:43:42合格：x2_131646_not_p40_scope1015 : ¬scopeAfterFourFirstExcess0933 13 16 46、x2_132149_not_p40_scope1015 : ¬scopeAfterFourFirstExcess0933 13 21 49。strict3.102/3435800、audit3.510/3401228、K4.752/3085780、3公理、objectf43f6618e57aee4a16aa1c0681280960d8b2ffc669d522dea15a628e39587162。計4旧Grouped既除外点を現P44祖先が保持。新cutとは数えない。
+## 10:44 封印・実測
+Distinct sealed paired module receipts 102（dispatcher accepted103に4 fresh同一object再生を含むため4を除き、元strict/audit不変のexact K-only3を加算）。strict純397.229s・audit263.932s・K585.447s、ピーク3475472/3409740/3097900 KiB。dispatcher not-accepted 45試行（exit1=37、timeout124=4、134=4。exit1には型・lint・kernel memoryが混在し、すべて数学失敗ではない）。共有holdイベント和1547.422s、外部lock待イベント和45.127s、first-to-last actual wall1633.900s。metadata純読取・手動K-only・外部数値候補は区別。E/B/C/D/Aの各STATUSと原ログ、accepted receipts、実source/olean、全入力SHA、最新公式rootの空選択manifestを封印。未起動ticketは各担当とCompactRootの退避記録に保持。手動K-only3は元strict/audit同一SHAで実独立受理（Family/Out/Transport）。11MB重複resumeをbyte SHA照合で縮約、全1642ファイルの再構成manifest、987同一byte別archive参照、655新規resume本体、SHA de21814ad2383ecf2c1bb641bfa5e15d050ca182318880f421fb8448b7368242。元の証跡を削除しない。研究ブランチ固定commitから全新規ファイル実byte読戻しを確認する。公式提出なし、任意許容寸法のH3Exact未完。
+担当が事前退避したwithdrawn/pausedファイル38件はOperations/DEFERRED-ALL-1015.tsvに別記。TICKET-STATUSではnot-dispatched 30件、担当固有Diagnosticsを含む退避ファイル数とは別。新optional pending撤回0は最終dispatcher時点のみ、既退避件数とは別。
