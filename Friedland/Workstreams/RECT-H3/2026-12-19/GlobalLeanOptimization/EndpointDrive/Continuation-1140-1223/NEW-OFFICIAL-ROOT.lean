@@ -1,9 +1,9 @@
-import Five510CutP461059
-import BalancedExact1140
+import BalancedExactCutP471140
+import FourB9Valid1059
 namespace RectangularH3.Backwards107
-def scopeAfterBalancedExact1140 : Scope := afterHit scopeAfterFive5101059 balancedExactHit1140
-theorem official_after_balanced_exact1140 : H3Exact ↔ Ends scopeAfterBalancedExact1140 :=
-  official_after_five510_1059.trans
-    ((all_iff_ends.symm.trans (afterHit_iff valid_balanced_exact1140)).trans all_iff_ends)
-#print axioms official_after_balanced_exact1140
+def scopeAfterFourB9C151140 : Scope := afterHit scopeAfterBalancedExact1140 fourB9C15MultirowHit1059
+theorem official_after_four_b9_c15_1140 : H3Exact ↔ Ends scopeAfterFourB9C151140 :=
+  official_after_balanced_exact1140.trans
+    ((all_iff_ends.symm.trans (afterHit_iff valid_four_b9_c15_multirow1059)).trans all_iff_ends)
+#print axioms official_after_four_b9_c15_1140
 end RectangularH3.Backwards107
