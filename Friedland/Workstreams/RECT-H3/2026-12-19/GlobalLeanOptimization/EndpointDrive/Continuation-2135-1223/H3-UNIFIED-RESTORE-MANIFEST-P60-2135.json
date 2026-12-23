@@ -1,6 +1,6 @@
 {
   "format": "H3 unified restore manifest v1",
-  "checkpoint": "P63 / 126cut / 0 of 9 inputs",
+  "checkpoint": "P64 / 127cut / 0 of 9 inputs",
   "research_branch": "miracleyacchi-lab/open-math-research:research/rect-h3-global-lean-plan-20261219",
   "fixed_toolchain": {
     "lean": "4.33.1",
@@ -16,16 +16,16 @@
     "proof_builder": "doCheck=true and exact type + axioms; distinct from ordinary frontend"
   },
   "official_root": {
-    "module": "P63SevenOfficialStep2227",
-    "theorem": "RectangularH3.Backwards107.official_after_seven_below_seam_2227",
-    "type": "H3Exact ↔ Ends scopeAfterSevenBelowSeam2227",
-    "sha256": "b6d62d2b6600797d91d0aa202dec02f1857130ba32716820d78ac122cbb67947",
-    "recovery_module": "SevenBelowSeamCutP63Kernel2227",
-    "recovery_sha256": "8231a16c102c2e7cb7bf093078a3778549b8000226c45306b08661e010811ece",
-    "checked": "split transparent scope, generator strict/doCheck=true, exact types, allowed 3 axioms, independent K 8.488 s and 9.095 s; true P62 Scope/Cap/Hit (7,70,72;240), all a≤7,c≤L Valid consumed."
+    "module": "P64FourFourthOfficialStep2227",
+    "theorem": "RectangularH3.Backwards107.official_after_four_fourth_all_2227",
+    "type": "H3Exact ↔ Ends scopeAfterFourFourthAll2227",
+    "sha256": "12e1cf1e6757c28a36b8fe9491ecd9068f72a7ac4cb57cdc7dc8dc49dfdc3d9c",
+    "recovery_module": "FourFourthAllCutP64Kernel2227",
+    "recovery_sha256": "229e1b6537f420e4ea149b7ecff52cad06a48458886d8f3862f7316db621583b",
+    "checked": "split strict generator/doCheck=true, exact types and allowed three axioms. Official 15.090s/K8.325s; recovery 12.773s/K8.331s. True P63 Scope/Cap/Hit (4,19,25;42); a=4,c=b+6 all-width unconditional Valid consumed."
   },
   "shortest_root": {
-    "status": "P63 final native shortest initial attempted union detected duplicate Scope imports after 7.377s (not OOM or mathematical refutation). Selected exact two scope facts from compact source into canonical environment is the redesigned pending route. Prior P62 exact shortest and its separate K remain valid for P62. P63 exact official root/recovery separately restored."
+    "status": "P64 all-first-leaf a≥5 generic iff strict/axioms/K8.551s accepted, actual P64 scoped shortest pending. P63 generic exact scope separately accepted, stronger explicit nonresidual refinement pending; no extrapolation to P64."
   },
   "base_archives": [
     {
@@ -2733,6 +2733,357 @@
       "verification": "fresh remote materialization complete byte match; sealed local SHA checked by root",
       "classification": "accepted proof/source; consult STATUS",
       "stage": "delta-268-REMAINDER-M2B4WideData-2135-delta"
+    },
+    {
+      "archive": "EARLY-a4-fourth-positive-all-2227.tar.gz",
+      "sha256": "65613f35c19753c282b677462c98eafb30928b1a83dcdbf4c5ae52cb7f98f673",
+      "bytes": 14034,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-269-EARLY-a4-fourth-positive-all-2227"
+    },
+    {
+      "archive": "EARLY-a4fourbatch-07-2227.tar.gz",
+      "sha256": "bc6e01a0db9a9d250cb06750f2dd6efec79da6fa51d5012ce76ee0e813bf3d88",
+      "bytes": 132852,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-270-EARLY-a4fourbatch-07-2227"
+    },
+    {
+      "archive": "EARLY-a8-16core-2227.tar.gz",
+      "sha256": "64787891086e9e587095030807ab308f93c077e4da1b33227a6378076ee455ae",
+      "bytes": 7126651,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-271-EARLY-a8-16core-2227"
+    },
+    {
+      "archive": "EARLY-a8-16rows-00-2227.tar.gz",
+      "sha256": "b7cbd5d9d4ff214e5e7074a071cf355db5f4c74f450ee91549c4f7ce083fa6ff",
+      "bytes": 8873,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-272-EARLY-a8-16rows-00-2227"
+    },
+    {
+      "archive": "EARLY-a8-16rows-01-2227.tar.gz",
+      "sha256": "e2923f99273d310c51779d871dec34aa6dbd519d8ae84b12d397991c47b278aa",
+      "bytes": 8923,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-273-EARLY-a8-16rows-01-2227"
+    },
+    {
+      "archive": "EARLY-a8-16rows-02-2227.tar.gz",
+      "sha256": "c172b40feaf2d8dc05904becca358f2ace80a0f19c1b1c8d3a4e75f39d68df52",
+      "bytes": 8883,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-274-EARLY-a8-16rows-02-2227"
+    },
+    {
+      "archive": "EARLY-a8-seven-inputs-2227.tar.gz",
+      "sha256": "e47d98c2f30c89a691b060bcb39d8594d0f4751724ddb8d4242da19dc69c3b1d",
+      "bytes": 18332,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-275-EARLY-a8-seven-inputs-2227"
+    },
+    {
+      "archive": "EARLY-a8-seven-restore-2227.tar.gz",
+      "sha256": "f0eaa9ab815af30b1a6129f8d301a0a086b23598fa30de64a2cda968fafdee07",
+      "bytes": 7315,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-276-EARLY-a8-seven-restore-2227"
+    },
+    {
+      "archive": "EARLY-a8-small-9-11-2227.tar.gz",
+      "sha256": "9d4cf2648bb2f95c14d3bb70a21da3bcbc0b7b061b5b50a18ba0a511cb77498c",
+      "bytes": 613659,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-277-EARLY-a8-small-9-11-2227"
+    },
+    {
+      "archive": "EARLY-a8-small-9-13-2227.tar.gz",
+      "sha256": "640d80742e227fbd6acacc02e2d68af49d08c7d7ed7d7adb119aa8c439a2bd0c",
+      "bytes": 756360,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-278-EARLY-a8-small-9-13-2227"
+    },
+    {
+      "archive": "EARLY-ternrows-14-2227.tar.gz",
+      "sha256": "c3836fbe315c2e82a16451f2aa137de31565f98f49637a46004a14d9a2476079",
+      "bytes": 6303,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-279-EARLY-ternrows-14-2227"
+    },
+    {
+      "archive": "EARLY-ternrows-15-2227.tar.gz",
+      "sha256": "2137f84c70cec362dd85a5eb53e66396a1a817ded6f7798dee33081d4fae11a4",
+      "bytes": 8657,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "source custody and/or accepted proof; consult individual STATUS",
+      "stage": "delta-280-EARLY-ternrows-15-2227"
+    },
+    {
+      "archive": "HighP60-V-delta.tar.gz",
+      "sha256": "5b43da6d0cdcaf90727adb6cc5d07878fb560dd232b68e8938d40ceb481cd80d",
+      "bytes": 407926,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-281-HighP60-V-delta"
+    },
+    {
+      "archive": "HighP60-W-delta.tar.gz",
+      "sha256": "e8f8458f0c4088886887feca182fe51cea04260d2e70522687dbb41c1cd9f850",
+      "bytes": 230924,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-282-HighP60-W-delta"
+    },
+    {
+      "archive": "HighP60-X-delta.tar.gz",
+      "sha256": "8772d01120947a20fed0a23ed3b9d031bf4f505805e47d4b0b5ce16901ca07e9",
+      "bytes": 8874686,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-283-HighP60-X-delta"
+    },
+    {
+      "archive": "THIRD-P60-Fixed-48-Uniform-True-Z.delta.tar.gz",
+      "sha256": "655e70401b3311c56dde2c02e7eabeee21795fa7291b6122df3a3cf5f2ab8a28",
+      "bytes": 2585429,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-284-THIRD-P60-Fixed-48-Uniform-True-Z.delta"
+    },
+    {
+      "archive": "F33-finite-2135-delta.tar.gz",
+      "sha256": "74ebf312a40080906cb6cac650ebf18e47a430fed1dcb6da2e090cded137ac1f",
+      "bytes": 1504091,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-285-F33-finite-2135-delta"
+    },
+    {
+      "archive": "F34-finite-2135-delta.tar.gz",
+      "sha256": "7cff28fc25c86f154b06643c07b3b3c00da9cb0b370785134388a00f76f7ed22",
+      "bytes": 2143466,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-286-F34-finite-2135-delta"
+    },
+    {
+      "archive": "F35-finite-2135-delta.tar.gz",
+      "sha256": "61c42a934dbdc2b06d6123c15f8eaa036de739afaa7aca50d418440dbc7ba4f3",
+      "bytes": 1946585,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-287-F35-finite-2135-delta"
+    },
+    {
+      "archive": "F36-finite-2135-delta.tar.gz",
+      "sha256": "39de192aca3160ede842c8b5241c7f06a8dfa1d3d78310d1c1bb31c6950aebbc",
+      "bytes": 1152184,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-288-F36-finite-2135-delta"
+    },
+    {
+      "archive": "F37-finite-2135-delta.tar.gz",
+      "sha256": "27565b73861a17cc083467e9b60b51f6916d3408e9c5d008552b26da77d55275",
+      "bytes": 290629,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-289-F37-finite-2135-delta"
+    },
+    {
+      "archive": "F38-finite-2135-delta.tar.gz",
+      "sha256": "6bdb75514cefa1f1f864675056d96cb41e1d8b29410d1f9c8a4e3672ec6837dc",
+      "bytes": 331843,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-290-F38-finite-2135-delta"
+    },
+    {
+      "archive": "REMAINDER-M2MixedCompress-2135-delta.tar.gz",
+      "sha256": "5d8ae158813a16a0eaca82436e059e36ebf7c3a3df0abcb79362f666000ad2ea",
+      "bytes": 144638,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-291-REMAINDER-M2MixedCompress-2135-delta"
+    },
+    {
+      "archive": "P63-first-refiner-ELF-patch-2227.tar.gz",
+      "sha256": "e065ba5b6b84d9c22e3acc1b483e8d8ecb9979e51aca2a0cc6cf3c969a9f23a7",
+      "bytes": 8656233,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-292-P63-first-refiner-ELF-patch-2227"
+    },
+    {
+      "archive": "P63-exact-scope-generic-2227-integration-delta.tar.gz",
+      "sha256": "ecee1d75a5ca75faf4c0086aea0460d86bd2aeb0db625d1748bb60f2916ea2ca",
+      "bytes": 48873,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-293-P63-exact-scope-generic-2227-integration-delta"
+    },
+    {
+      "archive": "P63-current-exact-scope-separate-check-2227.tar.gz",
+      "sha256": "8ec00265469c2fd877fb009b9318ca6e89fa043ce086d757a153c5ac0a4e4d8c",
+      "bytes": 206207,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-294-P63-current-exact-scope-separate-check-2227"
+    },
+    {
+      "archive": "P63-three-true-candidate-guards-2227.tar.gz",
+      "sha256": "1a56d8cc91842b44a84a3cbe1d6f4c228b3c435c5d88e175205fd03f1e083ff5",
+      "bytes": 1124593,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-295-P63-three-true-candidate-guards-2227"
+    },
+    {
+      "archive": "P64-four-fourth-official-live-2227.tar.gz",
+      "sha256": "8ef286d10f26d1decabb8c1074a879517a8afad5d68b69f09721a3b938447b60",
+      "bytes": 759582,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-296-P64-four-fourth-official-live-2227"
+    },
+    {
+      "archive": "REMAINDER-M2B11Closed-2135-delta.tar.gz",
+      "sha256": "bd9d532ec4722f4eac041de20d388abc098a03b6d7be73ba8bfb6dd19d007be0",
+      "bytes": 144548,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-297-REMAINDER-M2B11Closed-2135-delta"
+    },
+    {
+      "archive": "REMAINDER-M2Arm05-2135-delta.tar.gz",
+      "sha256": "771720de34cab22819f50818eb9a2bb028a4f23acc8fff407c38c89c2c644079",
+      "bytes": 408032,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-298-REMAINDER-M2Arm05-2135-delta"
+    },
+    {
+      "archive": "REMAINDER-M2Nat75Numeric-2135-delta.tar.gz",
+      "sha256": "b29b5aaa72ab45faae6e6a89274e97b22f381773363da2501bd621e8717e8172",
+      "bytes": 555817,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-299-REMAINDER-M2Nat75Numeric-2135-delta"
+    },
+    {
+      "archive": "THIRD-P60-Common-Chart-Original-Pairs.delta.tar.gz",
+      "sha256": "702a3a7a54c1dd7b82cc3fb9163ce10f4df4bc2a539908f05022d61a8e28618d",
+      "bytes": 805940,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-300-THIRD-P60-Common-Chart-Original-Pairs.delta"
+    },
+    {
+      "archive": "EARLY-a8-seven-scope-screen-2227.tar.gz",
+      "sha256": "e690cf2838d96cbdc3b91266e80acb08a23904926ca18335213e962ae9ed4d3b",
+      "bytes": 62743,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-301-EARLY-a8-seven-scope-screen-2227"
+    },
+    {
+      "archive": "EARLY-a5-first-classifier-2227.tar.gz",
+      "sha256": "ddcaff0cd8efed86557ed1b596f35a14e7cfe43eea5256c29017ec5919005973",
+      "bytes": 66909,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-302-EARLY-a5-first-classifier-2227"
+    },
+    {
+      "archive": "F39-finite-2135-delta.tar.gz",
+      "sha256": "8e87dcaff06c539d6560f68cded629a0f9cc53c3b9521c15f5d013ddc9168a97",
+      "bytes": 1003617,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-303-F39-finite-2135-delta"
+    },
+    {
+      "archive": "F40-finite-2135-delta.tar.gz",
+      "sha256": "915caa65a2b562f5612e9b12880832dbbe41bc266eda81f9014151d9d816aa07",
+      "bytes": 1059981,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-304-F40-finite-2135-delta"
+    },
+    {
+      "archive": "F41-finite-2135-delta.tar.gz",
+      "sha256": "c7296536a5a9e551ac4141b8b2772928c9de10428693cac189c033ec64713835",
+      "bytes": 401373,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-305-F41-finite-2135-delta"
+    },
+    {
+      "archive": "F42-finite-2135-delta.tar.gz",
+      "sha256": "a2073a794c3f5883bf2dbf64d153add8b5c5c49d9d6f8aafedc3ffd685ee79b5",
+      "bytes": 289552,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-306-F42-finite-2135-delta"
+    },
+    {
+      "archive": "EARLY-a4-p64-physical-members-2227.tar.gz",
+      "sha256": "a9b392fd217fff7fd70799fde44017928bf4d6b87ee9ad235fce57983f29d596",
+      "bytes": 16953,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "fresh remote materialization full-byte SHA match recorded; parent verified sealed local archive SHA",
+      "classification": "accepted proof/source delta",
+      "stage": "delta-307-EARLY-a4-p64-physical-members-2227"
     }
   ],
   "provider_index": {
@@ -2765,9 +3116,10 @@
     "Revision 4: retain all earlier archives and pinned provider index; apply additional accepted/source deltas by SHA256, then import their exact types. Explicit P61 seven-one variant is optional and does not replace the already separately restored P61 root; use its own archive and frontend archive.",
     "Revision 5: verify each P62 segment archive and its extracted segment SHA, concatenate in numeric offset order (see p62_split_engine) and verify whole SHA BEFORE extraction. Add P62 recovery/Valid and exact shortest archives, use the exact exported split type statements, run actual type/axiom audit and independent leanchecker. Do not replace previous P61 pins with an unverified list.",
     "Revision 6: use P62 exact-remote-restore archive and pinned provider/custody indexes as certified baseline. Add P63 below-seam and split-official archives with exact member SHA; verify latest P63 separate overlay and final shortest before claiming complete. M2 dedicated 00–12 final delta archive is a local accepted proof chain, not an H3 cut.",
-    "Revision 7: P63 official-only separate-check archive validates the actual P63 root/recovery using certified P62 baseline and new exact members. Retain proof of prior P62 shortest and wait for P63 shortest. M2 dedicated final replay receipt separately confirms both final declared types and K after fixed toolchain PATH correction."
+    "Revision 7: P63 official-only separate-check archive validates the actual P63 root/recovery using certified P62 baseline and new exact members. Retain proof of prior P62 shortest and wait for P63 shortest. M2 dedicated final replay receipt separately confirms both final declared types and K after fixed toolchain PATH correction.",
+    "Revision 8: P63 exact-scope-generic delta and P63-current-exact-scope-separate-check verify the actual P63 scope. For P64 add four-fourth official/live and EARLY 231-member custody archive, hash-check all referenced 34 remote archives before root replay. Do not claim current P64 shortest or isolated overlay until verified."
   ],
-  "proof_status": "P63 126cut / 0 of 9. P63 official/recovery accepted, remote preserved and actual separate-directory root type/3axiom/K passed; P63 shortest import collision (not a mathematical failure) pending minimization. P62 exact root+shortest provider overlay fully verified. First leaf a≤7,c≤L consumed in official P63. M2 shared143 left inverse, all 13 dedicated groups plus final injection/quotient theorem accepted and separately restored exact types/3axioms/K. Actual arms 5/76; real C equality pending; B4 split assembled accepted, B8 split pending. Third/high local geometry and finite roster still not whole residual; no full fresh offline base creation.",
+  "proof_status": "P64 127cut / 0 of 9. P64 official and recovery accepted exact type/axioms/independent K, remote preserved. P64 separate root/shortest pending. P63 generic actual scope residual equivalence accepted and separately restored, stronger explicit first leaf pending. M2 shared143, all13 dedicated and all11 B labels accepted; actual 6/76 arms with 75 only numeric, real C88/143, no whole GridSpan. Third/high and finite local or conditional physical outputs remain incomplete. Full fresh offline base creation not performed. No official submission.",
   "excluded_preview_or_duplicate_files": [
     "HIGH-2135-accepted.tar.gz",
     "THIRD-2135-RawMoving-A.tar.gz",
@@ -2817,19 +3169,30 @@
     "P63_official_kernel_s": 2.431,
     "P63_serialized_recovery_type_s": 0.962,
     "M2_dedicated_root_import_s": 3.034,
-    "M2_dedicated_root_kernel_s": 2.503
+    "M2_dedicated_root_kernel_s": 2.503,
+    "P63_generic_shortest_import_s": 14.965,
+    "P63_generic_shortest_kernel_s": 2.317
   },
-  "revision": 7,
+  "revision": 8,
   "prior_manifest": {
-    "sha256": "66defa08b49c39016b97beb1bd045cb1049890cb7762fd31eb920999c5fc9a70",
-    "commit": "7304096b889411422e5a3522872d8ea00c877a50"
+    "sha256": "19172c356fbcb6bf78081a7ccf9370fcc6380f5a790472e9606640d7249fa7c8",
+    "commit": "8c4da7cc5e07a11d1cb5e0c86fcb61b19132ef52"
   },
   "previous_shortest_root": {
-    "module": "P62SqrtSevenOnePaddedKernel2227",
-    "theorem": "RectangularH3.Backwards107.official_p62_iff_exact_sqrt_seven_one_finite_padded_2227",
-    "type": "H3Exact ↔ DirectUnboundedRankSqrtSevenOne2227 scopeAfterPaddedMixedLong2227 ∧ DirectFinitePaddedLongResidual2135 scopeAfterPaddedMixedLong2227",
-    "sha256": "a2d08064c2603bc539cde5306dafb2aea544fa503948eeb44071b93eac7d85ac",
-    "checked": "strict generator, doCheck=true, exact type and permitted three axioms 17.355 s; K 8.519 s"
+    "module": "P63SqrtSevenOnePaddedScopeKernel2227",
+    "theorem": "RectangularH3.Backwards107.official_p63_iff_sqrt_seven_one_finite_padded_scope_2227",
+    "type": "H3Exact ↔ DirectUnboundedRankSqrtSevenOne2227 scopeAfterSevenBelowSeam2227 ∧ DirectFinitePaddedLongResidual2135 scopeAfterSevenBelowSeam2227",
+    "sha256": "a54f09f841f5d5df5a62bf573dfa7927bc709a5010a7a4c733bc512ccc048297",
+    "checked": "strict generator/doCheck=true 17.934s, exact type/three axioms, independent K8.940s. Separate directory exact-type/axiom test 14.965s, K2.317s. Strong above-seven/no-four explicit refinement still pending.",
+    "archive": "P63-exact-scope-generic-2227-integration-delta.tar.gz",
+    "archive_sha256": "ecee1d75a5ca75faf4c0086aea0460d86bd2aeb0db625d1748bb60f2916ea2ca",
+    "capsule_commit": "5107f20dd105a439eeb160462cfa20f8b02c6478",
+    "capsule_sha256": "f5fce4ea92b8342dae593ec46952b72f0ebbafa44497a3f90779141cbe8e8def",
+    "restore_archive": "P63-current-exact-scope-separate-check-2227.tar.gz",
+    "restore_archive_sha256": "8ec00265469c2fd877fb009b9318ca6e89fa043ce086d757a153c5ac0a4e4d8c",
+    "headers": 9164,
+    "header_sha256": "dd5671ce5bbdda87fe9e8c51092c28a85e685b5838d65bc5d9147a9ba55285f1",
+    "delta_pin_sha256": "0e2d0934d7f96eb1d03fd5aec3e6cd93900858d2f10bf24fb3adea848beaeeef"
   },
   "previous_provider_index": {
     "entries": 26953,
@@ -2857,13 +3220,13 @@
     "commit": "5b79534594a736a487d73d1f3e8ab99bf9040809"
   },
   "previous_official_root": {
-    "module": "P62PaddedOfficialStep2227",
-    "theorem": "RectangularH3.Backwards107.official_after_padded_mixed_long_2227",
-    "type": "H3Exact ↔ Ends scopeAfterPaddedMixedLong2227",
-    "sha256": "a7d6eebe5c71bef409cb11523cba155631d2d3537d990f2a8763625025345bf0",
-    "recovery_module": "PaddedMixedLongCutP62Kernel2227",
-    "recovery_sha256": "529e615db744dbdf9f33263b864a05cfe1d9c77ff3854ab0bef72b06afd97b61",
-    "checked": "split transparent scope, exact types, generator strict/doCheck=true, allowed three axioms, independent K 8.553 s and 8.418 s; true surviving (25,366,466;4988)"
+    "module": "P63SevenOfficialStep2227",
+    "theorem": "RectangularH3.Backwards107.official_after_seven_below_seam_2227",
+    "type": "H3Exact ↔ Ends scopeAfterSevenBelowSeam2227",
+    "sha256": "b6d62d2b6600797d91d0aa202dec02f1857130ba32716820d78ac122cbb67947",
+    "recovery_module": "SevenBelowSeamCutP63Kernel2227",
+    "recovery_sha256": "8231a16c102c2e7cb7bf093078a3778549b8000226c45306b08661e010811ece",
+    "checked": "split transparent scope, generator strict/doCheck=true, exact types, allowed 3 axioms, independent K 8.488 s and 9.095 s; true P62 Scope/Cap/Hit (7,70,72;240), all a≤7,c≤L Valid consumed."
   },
   "p61_root_capsule": {
     "archive": "P61-MiniGit.tar.gz",
@@ -2956,7 +3319,7 @@
     ],
     "verification": "5 parts fresh remote materialized, member byte matches, offset reassembly whole SHA match"
   },
-  "provider_index_status": "P62 full exact root+shortest 26952 provider; P63 separate official root/recovery verified using 8094 headers and 24 new members plus 9 exact matches. P63 shortest separate overlay still pending; do not use P62 shortest as P63.",
+  "provider_index_status": "P62 full exact provider pins retained, then P63 official-only isolated and P63 generic shortest isolated overlay passed. P64 exact root and recovery accepted, new overlay root/shortest separate trial pending.",
   "p63_root_capsule": {
     "path": "P63-CheckedRoot-Capsule.json",
     "commit": "14b6a3f77267e752ffd954d661a958268d2bb3b3",
@@ -2971,5 +3334,41 @@
     "new_members": 24,
     "base_matches": 9,
     "verified": "P62 isolated provider base plus 33 exact remote objects, official exact type + 3 axioms 14.070s, recovery K2.151s, official iff K2.431s, serialized recovery type 0.962s. Separate P63 shortest replay pending."
+  },
+  "p62_shortest_verified": {
+    "module": "P62SqrtSevenOnePaddedKernel2227",
+    "theorem": "RectangularH3.Backwards107.official_p62_iff_exact_sqrt_seven_one_finite_padded_2227",
+    "type": "H3Exact ↔ DirectUnboundedRankSqrtSevenOne2227 scopeAfterPaddedMixedLong2227 ∧ DirectFinitePaddedLongResidual2135 scopeAfterPaddedMixedLong2227",
+    "sha256": "a2d08064c2603bc539cde5306dafb2aea544fa503948eeb44071b93eac7d85ac",
+    "checked": "strict generator, doCheck=true, exact type and permitted three axioms 17.355 s; K 8.519 s"
+  },
+  "p63_generic_shortest_verified": {
+    "module": "P63SqrtSevenOnePaddedScopeKernel2227",
+    "theorem": "RectangularH3.Backwards107.official_p63_iff_sqrt_seven_one_finite_padded_scope_2227",
+    "type": "H3Exact ↔ DirectUnboundedRankSqrtSevenOne2227 scopeAfterSevenBelowSeam2227 ∧ DirectFinitePaddedLongResidual2135 scopeAfterSevenBelowSeam2227",
+    "sha256": "a54f09f841f5d5df5a62bf573dfa7927bc709a5010a7a4c733bc512ccc048297",
+    "checked": "strict generator/doCheck=true 17.934s, exact type/three axioms, independent K8.940s. Separate directory exact-type/axiom test 14.965s, K2.317s. Strong above-seven/no-four explicit refinement still pending.",
+    "archive": "P63-exact-scope-generic-2227-integration-delta.tar.gz",
+    "archive_sha256": "ecee1d75a5ca75faf4c0086aea0460d86bd2aeb0db625d1748bb60f2916ea2ca",
+    "capsule_commit": "5107f20dd105a439eeb160462cfa20f8b02c6478",
+    "capsule_sha256": "f5fce4ea92b8342dae593ec46952b72f0ebbafa44497a3f90779141cbe8e8def",
+    "restore_archive": "P63-current-exact-scope-separate-check-2227.tar.gz",
+    "restore_archive_sha256": "8ec00265469c2fd877fb009b9318ca6e89fa043ce086d757a153c5ac0a4e4d8c",
+    "headers": 9164,
+    "header_sha256": "dd5671ce5bbdda87fe9e8c51092c28a85e685b5838d65bc5d9147a9ba55285f1",
+    "delta_pin_sha256": "0e2d0934d7f96eb1d03fd5aec3e6cd93900858d2f10bf24fb3adea848beaeeef"
+  },
+  "p64_root_capsule": {
+    "path": "P64-CheckedRoot-Capsule.json",
+    "commit": "3db8dcd4fed95d24414aee8a155243ecb242639c",
+    "sha256": "08cdd37962229e12516658ce4a44e7a6cefa95869ef8445835e6f46985e9afb2"
+  },
+  "p64_physical_custody": {
+    "archive": "EARLY-a4-p64-physical-members-2227.tar.gz",
+    "sha256": "a9b392fd217fff7fd70799fde44017928bf4d6b87ee9ad235fce57983f29d596",
+    "receipt_tsv_sha256": "a2ffa820225a2de648f68be80741f0c177316f1d3a1b612d8bc37701eaf6809e",
+    "source_modules": 33,
+    "member_receipts": 231,
+    "remote_archives": 34
   }
 }
