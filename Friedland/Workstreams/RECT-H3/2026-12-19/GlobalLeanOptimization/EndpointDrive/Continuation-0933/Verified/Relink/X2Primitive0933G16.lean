@@ -1,0 +1,33 @@
+import X2Primitive0933G15
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2OrdinaryFullFree0245.olean" ["RectangularH3.X2.literal_ordinary_profile_saturates0245"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2HallOrdinaryOneWitness1237.olean" ["RectangularH3.X2.literal_hall_ordinary_face_of_one1237"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2ActualExchangeSets0245.olean" ["RectangularH3.X2.actual_roster_exchange0245._proof_1_1", "RectangularH3.X2.actual_roster_exchange0245._proof_1_2", "_private.X2ActualExchangeSets0245.0.RectangularH3.X2.actual_basic_fibre_pack0245._simp_1_1", "_private.X2ActualExchangeSets0245.0.RectangularH3.X2.actual_basic_fibre_pack0245", "_private.X2ActualExchangeSets0245.0.RectangularH3.X2.actual_owner_count_insert0245", "RectangularH3.X2.actual_roster_exchange0245"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2ActualExchangeRanks0245.olean" ["RectangularH3.X2.literal_rank_exchange0245"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2HallEnvelopeOneOrd1300.olean" ["RectangularH3.X2.literal_X2_envelope_one_minor1300"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2FixedBasicResidualGeneric0615.olean" ["RectangularH3.X2.x2_fixed_basic_remaining0615"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2LiteralDonor0134.olean" ["RectangularH3.X2.ownerSitePerm0134"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2NativeParameterAction0203.olean" ["_private.X2NativeParameterAction0203.0.RectangularH3.X2.nativeRename0203.match_1", "_private.X2NativeParameterAction0203.0.RectangularH3.X2.nativeRename0203", "RectangularH3.X2.nativeCoordPerm0203._proof_1", "RectangularH3.X2.nativeCoordPerm0203._proof_2", "RectangularH3.X2.nativeCoordPerm0203"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2LiteralDonor0134.olean" ["RectangularH3.X2.LiteralDonor0134.relabel"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2AugmentedRawRank0134.olean" ["RectangularH3.X2.X2RawReceiver0134.relabel._proof_1"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2RawCoordinateRelabel0113.olean" ["RectangularH3.X2.coordRelabel._proof_1", "RectangularH3.X2.coordRelabel._proof_2", "RectangularH3.X2.coordRelabel._proof_3", "RectangularH3.X2.coordRelabel._proof_4", "RectangularH3.X2.coordRelabel._proof_5", "RectangularH3.X2.coordRelabel"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2AugmentedRawRank0134.olean" ["RectangularH3.X2.X2RawReceiver0134.relabel"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2NormalizedFullFreeAction0203.olean" ["RectangularH3.X2.pack_basic_relabel0203._simp_1_1", "RectangularH3.X2.pack_basic_relabel0203._simp_1_2", "RectangularH3.X2.pack_basic_relabel0203"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2EligibleBasicAction1300.olean" ["_private.X2EligibleBasicAction1300.0.RectangularH3.X2.eligible_perm_finset1300", "RectangularH3.X2.actual_eligible_basic_action1300"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2NativeParameterAction0203.olean" ["RectangularH3.X2.decode_native_coordinate_action0203"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2GenericRankOrbits0113.olean" ["RectangularH3.X2.rank_attains_max_0113"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2GuardedRelativeRank0113.olean" ["RectangularH3.X2.generic_relative_rank_on_guard_0113"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2NormalizedQuotient0203.olean" ["RectangularH3.X2.actual_pivot_guard_orbit0203"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2ActualNormalizedReceiver0203.olean" ["_private.X2ActualNormalizedReceiver0203.0.RectangularH3.X2.frame_family_orbit0203", "_private.X2ActualNormalizedReceiver0203.0.RectangularH3.X2.native_y_marked_frame_orbit0203", "_private.X2ActualNormalizedReceiver0203.0.RectangularH3.X2.native_z_used_frame_orbit0203", "RectangularH3.X2.native_pivot_guard_action0203"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2H0LiteralBanks0134.olean" ["RectangularH3.X2.primaryMarkPerm0134._proof_1", "RectangularH3.X2.primaryMarkPerm0134._proof_2", "RectangularH3.X2.primaryMarkPerm0134"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2LiteralDonor0134.olean" ["RectangularH3.X2.literal_ordinary_relabel0134", "RectangularH3.X2.coordRelabel_apply_forward0134", "RectangularH3.X2.literal_slope_relabel_apply0134", "RectangularH3.X2.literal_speed_relabel_apply0134", "RectangularH3.X2.literal_y_relabel_apply0134", "RectangularH3.X2.literal_z_relabel_apply0134", "RectangularH3.X2.ownerSitePerm_basic0134", "RectangularH3.X2.literal_primary_difference_relabel0134"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2H0LiteralBanks0134.olean" ["RectangularH3.X2.primary_bank_relabel0134"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2LiteralDonor0134.olean" ["RectangularH3.X2.literal_secondary_difference_relabel0134"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2H0LiteralBanks0134.olean" ["RectangularH3.X2.secondary_bank_relabel0134", "RectangularH3.X2.literal_core_columns_relabel0134", "_private.X2H0LiteralBanks0134.0.RectangularH3.X2.span_eq_of_renaming0134", "RectangularH3.X2.literal_core_span_relabel0134"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2AugmentedRawRank0134.olean" ["RectangularH3.X2.core_span_orbit0134"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2ActualFullFreeOrbit0134.olean" ["RectangularH3.X2.free_basic_y_orbit0134", "RectangularH3.X2.augmented_full_free_rank_orbit0134"]
+run_cmd x2Replay0933 "/workspace/scratch/2ad3bf610b58/h3-xinput-0615/ActualFullOverlay/X2NormalizedQuotient0203.olean" ["RectangularH3.X2.normalized_quot_frame_orbit0203"]
+
+#print axioms RectangularH3.X2.normalized_quot_frame_orbit0203
