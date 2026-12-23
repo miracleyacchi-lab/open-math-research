@@ -1,0 +1,32 @@
+import P40ScopeReplayKernel1015
+open Lean Elab Command
+set_option Elab.async false
+
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/ThirdOfficialAfterRestored387Ends.olean" ["RectangularH3.Backwards107.Scope", "RectangularH3.Backwards107.Cap", "RectangularH3.Backwards107.afterHit"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-four-0933/FourS1Valid/FourS1Valid0933.olean" ["RectangularH3.Backwards107.fourFirstExcessHit0933"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/Five812Valid0853.olean" ["RectangularH3.Backwards107.five812Hit0853"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/Five1216Valid0853.olean" ["RectangularH3.Backwards107.five1216Hit0853"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/Five1014Valid0812.olean" ["RectangularH3.Backwards107.five1014Hit0812"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/FiveGapTwoEvenValid0615.olean" ["RectangularH3.Backwards107.fiveGapTwoEvenHit0615"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/FiveGapTwoOddValid0534.olean" ["RectangularH3.Backwards107.fiveGapTwoOddHit0534"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/FiveBottomEvenValid0411.olean" ["RectangularH3.Backwards107.fiveBottomEvenHit0411"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/FiveBottomOddValid0411.olean" ["RectangularH3.Backwards107.fiveBottomOddHit0411"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/EarlyGroupedGate0411.olean" ["RectangularH3.Backwards107.groupedQuota0411", "RectangularH3.Backwards107.GroupedBudget0411", "RectangularH3.Backwards107.ActiveGroupedGate0411", "RectangularH3.Backwards107.activeGroupedHit0411"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/EarlyActiveGate0338.olean" ["RectangularH3.Backwards107.activeWidth0338", "RectangularH3.Backwards107.ActivePermutationGate0338", "RectangularH3.Backwards107.activePermutationHit0338"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/CyclicShiftNativeGate0338.olean" ["RectangularH3.EarlyTransport46.cyclicWidth0338"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/ThirdCyclicShiftPlan102.olean" ["RectangularH3.EarlyTransport46.thirdRotate102"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/CyclicShiftNativeGate0338.olean" ["RectangularH3.EarlyTransport46.CyclicShiftNativeGate0338", "RectangularH3.Backwards107.cyclicShiftNativeHit0338"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/FirstAxis7914XorValid0258.olean" ["RectangularH3.Backwards107.noncyclic7914Hit0258"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/LowerOddValid0225.olean" ["RectangularH3.Backwards107.lowerOddBoundaryHit0225"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/EvenTwoValid0143.olean" ["RectangularH3.Backwards107.evenOwnerTwoAltHit0143"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/EvenSmallShortCut0058.olean" ["RectangularH3.Backwards107.evenSmallShortHit0058"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/FirstAxis557Cut0058.olean" ["RectangularH3.Backwards107.firstAxis557Hit0058"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/OddSevenT4AfterOddT2ResidualCut2333.olean" ["RectangularH3.Backwards107.oddSevenT4Hit2333"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/OddT2Actual6713AfterBelowThreeCut2333.olean" ["RectangularH3.Backwards107.oddT2Residual6713Hit2253"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/BelowThree15ValidSplit0225.olean" ["RectangularH3.Backwards107.belowThree15Hit2333"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/Odd5AfterBelowTwoCut2253.olean" ["RectangularH3.Backwards107.odd5ShortShiftHit2253"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/BelowTwoCut2253.olean" ["RectangularH3.Backwards107.belowTwoSymbolicHit2253"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/FourShortCut2253.olean" ["RectangularH3.Backwards107.fourShortShiftHit2253"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/OddFourShortShiftCut2159.olean" ["RectangularH3.Backwards107.oddFourShortShiftHit2159"]
+run_cmd x2Replay1015 "/workspace/scratch/2ad3bf610b58/h3-root-0853/Five812Fresh/FreshFinal/objects/OfficialAfterOddShortTail2159.olean" ["RectangularH3.Backwards107.oddShortTailHit2159"]
+#print axioms RectangularH3.Backwards107.oddShortTailHit2159
