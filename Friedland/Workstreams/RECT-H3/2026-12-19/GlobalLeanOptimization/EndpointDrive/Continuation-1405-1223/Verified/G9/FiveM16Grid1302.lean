@@ -1,0 +1,11 @@
+import FiveM16Plan1302
+import M16W4D1Q11N3L3Witness1225
+import M16W4D9Q11N20L2Witness1225
+import M16W14D1Q36N3L0Witness1225
+import M16W14D9Q36N20L9Witness1225
+
+namespace RectangularH3.FiveM16Plan1302
+theorem grid_5_32_37_1302 : GridSpan 5 32 37 83 :=
+  grid_of_masks1302 M16W4D1Q11N3L31225.masked_witness M16W4D9Q11N20L21225.masked_witness M16W14D1Q36N3L01225.masked_witness M16W14D9Q36N20L91225.masked_witness
+#print axioms grid_5_32_37_1302
+end RectangularH3.FiveM16Plan1302
