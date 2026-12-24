@@ -1,0 +1,44 @@
+field	担当	V24（添付指示上の参照、実照合中）	P70実ソース型（現P71への移送未確認）	status
+U1_base	1	8.1 / 6.81	∀ a b c r s, dU1 a b c r s → (c ≤ s) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U1_six	1	7.32, 3718–3950	∀ a b c r s, dU1 a b c r s → (¬(c ≤ s)) → (¬(a ≤ 4)) → (a ≤ 24) → (a = 6) → (b,c,r) ∈ rest63 → Hard a b c r → out70 a b c r s	P71ではa=6全幅公式同値に接続済み。P70欄型への接続は基底取得後確認
+U1_low	1	7.32, 3718–3950	∀ a b c r s, dU1 a b c r s → (¬(c ≤ s)) → (¬(a ≤ 4)) → (a ≤ 24) → (¬(a = 6)) → b ≤ 4*(a*a) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U1_near100	1	5473–5514	∀ a b c r s, dU1 a b c r s → (¬(c ≤ s)) → (¬(a ≤ 4)) → (¬(a ≤ 24)) → (100*a ≤ b) → b ≤ 4*(a*a) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U1_near3500	1	5473–5480, 5515–5718	∀ a b c r s, dU1 a b c r s → (¬(c ≤ s)) → (¬(a ≤ 4)) → (¬(a ≤ 24)) → (¬(100*a ≤ b)) → (3500 ≤ a) → b ≤ 4*(a*a) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U1_nearHuge	1	5720–5740, 8.17	∀ a b c r s, dU1 a b c r s → (¬(c ≤ s)) → (¬(a ≤ 4)) → (¬(a ≤ 24)) → (¬(100*a ≤ b)) → (¬(3500 ≤ a)) → (20000 ≤ b) → b ≤ 4*(a*a) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U1_nearRest	1	6322–6429, V.5	∀ a b c r s, dU1 a b c r s → (¬(c ≤ s)) → (¬(a ≤ 4)) → (¬(a ≤ 24)) → (¬(100*a ≤ b)) → (¬(3500 ≤ a)) → (¬(20000 ≤ b)) → b ≤ 4*(a*a) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U2_general	2	2921–3143	∀ a b c r s, dU2 a b c r s → (11 ≤ a) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U2_nineTen	2	2921–3143	∀ a b c r s, dU2 a b c r s → (¬(11 ≤ a)) → (9 ≤ a ∧ 198 ≤ b) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U2_four	2	8.1	∀ a b c r s, dU2 a b c r s → (¬(11 ≤ a)) → (¬(9 ≤ a ∧ 198 ≤ b)) → (a ≤ 4) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U2_small	2	2921–2926, 3144–3160, 4910–5266	∀ a b c r s, dU2 a b c r s → (¬(11 ≤ a)) → (¬(9 ≤ a ∧ 198 ≤ b)) → (¬(a ≤ 4)) → (a ≤ 8) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U2_short910	2	2921–2926, 3144–3160, 4910–5266	∀ a b c r s, dU2 a b c r s → (¬(11 ≤ a)) → (¬(9 ≤ a ∧ 198 ≤ b)) → (¬(a ≤ 4)) → (¬(a ≤ 8)) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U3_tabSmall	3	7.32, 3718–3950	∀ a b c r s, dU3 a b c r s → (a ≤ 11) → (b ≤ 40) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U3_smallUpper	3	4918–4952, 3425–3505	∀ a b c r s, dU3 a b c r s → (a ≤ 11) → (¬(b ≤ 40)) → (2*s ≤ c+5) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U3_smallCentre	3	4953–5266, U.2–4	∀ a b c r s, dU3 a b c r s → (a ≤ 11) → (¬(b ≤ 40)) → (¬(2*s ≤ c+5)) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U3_short12	3	7.32, 3718–3950	∀ a b c r s, dU3 a b c r s → (¬(a ≤ 11)) → (b ≤ 40) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U3_upper12	3	4505–4513, T.1	∀ a b c r s, dU3 a b c r s → (¬(a ≤ 11)) → (¬(b ≤ 40)) → (2*s ≤ c+5) → (b ≤ 64) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U3_upper12wide	3	3551以下 7.27	∀ a b c r s, dU3 a b c r s → (¬(a ≤ 11)) → (¬(b ≤ 40)) → (2*s ≤ c+5) → (¬(b ≤ 64)) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U3_tabT	3	4899–4906, T.2–3	∀ a b c r s, dU3 a b c r s → (¬(a ≤ 11)) → (¬(b ≤ 40)) → (¬(2*s ≤ c+5)) → (b ≤ 999) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U3_smallD	3	4895–4904, T.4	∀ a b c r s, dU3 a b c r s → (¬(a ≤ 11)) → (¬(b ≤ 40)) → (¬(2*s ≤ c+5)) → (¬(b ≤ 999)) → (2*(r/a) < b+14) → c-s ≤ 31 → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U3_largeD	3	4795–4894	∀ a b c r s, dU3 a b c r s → (¬(a ≤ 11)) → (¬(b ≤ 40)) → (¬(2*s ≤ c+5)) → (¬(b ≤ 999)) → (¬(2*(r/a) < b+14)) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U4_wide100	4	5473–5718	∀ a b c r s, dU4 a b c r s → (100*a ≤ b) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U4_wide3500	4	5473–5480, 5515–5718	∀ a b c r s, dU4 a b c r s → (¬(100*a ≤ b)) → (3500 ≤ a) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U4_huge	4	5720–5740, 8.17	∀ a b c r s, dU4 a b c r s → (¬(100*a ≤ b)) → (¬(3500 ≤ a)) → (20000 ≤ b) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U4_upper	4	6163–6284	∀ a b c r s, dU4 a b c r s → (¬(100*a ≤ b)) → (¬(3500 ≤ a)) → (¬(20000 ≤ b)) → (2*s ≤ c+5) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U4_central164	4	6163–6173, 6285–6390	∀ a b c r s, dU4 a b c r s → (¬(100*a ≤ b)) → (¬(3500 ≤ a)) → (¬(20000 ≤ b)) → (¬(2*s ≤ c+5)) → (164 ≤ a) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U4_central30	4	6163–6173, 6285–6390	∀ a b c r s, dU4 a b c r s → (¬(100*a ≤ b)) → (¬(3500 ≤ a)) → (¬(20000 ≤ b)) → (¬(2*s ≤ c+5)) → (¬(164 ≤ a)) → (30*a ≤ b) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U4_centralX	4	6391–6429, 13589以降	∀ a b c r s, dU4 a b c r s → (¬(100*a ≤ b)) → (¬(3500 ≤ a)) → (¬(20000 ≤ b)) → (¬(2*s ≤ c+5)) → (¬(164 ≤ a)) → (¬(30*a ≤ b)) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U5_upper	6	3551以下 7.27	∀ a b c r s, dU5 a b c r s → (2*s ≤ c+5) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U5_tabT	6	4899–4906, T.2–3	∀ a b c r s, dU5 a b c r s → (¬(2*s ≤ c+5)) → (b ≤ 999) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U5_smallD	6	4895–4904, T.4	∀ a b c r s, dU5 a b c r s → (¬(2*s ≤ c+5)) → (¬(b ≤ 999)) → (2*(r/a) < b+14) → c-s ≤ 31 → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U5_largeD	6	4795–4894	∀ a b c r s, dU5 a b c r s → (¬(2*s ≤ c+5)) → (¬(b ≤ 999)) → (¬(2*(r/a) < b+14)) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U6_upper	4	5271–5398	∀ a b c r s, dU6 a b c r s → (2*s ≤ c+5) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U6_smallD	4	5399–5430	∀ a b c r s, dU6 a b c r s → (¬(2*s ≤ c+5)) → (2*(r/a) < b+14) → (c-s ≤ 30 ∧ 2*b ≤ (30*a-1)*(2*a+26)) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U6_balanced	4	5431–5467	∀ a b c r s, dU6 a b c r s → (¬(2*s ≤ c+5)) → (¬(2*(r/a) < b+14)) → (100*(c-s) ≤ 37*b) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+U6_skew	4	5431–5467	∀ a b c r s, dU6 a b c r s → (¬(2*s ≤ c+5)) → (¬(2*(r/a) < b+14)) → (¬(100*(c-s) ≤ 37*b)) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+FA_shortA	5	7.32, 3718–3950	∀ a b c r s, dFA a b c r s → (Strict a b c ∧ expected a b c = r) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+FB_upper	5	6163–6284	∀ a b c r s, dFB a b c r s → (2*s ≤ c+5) → (Strict a b c ∧ expected a b c = r) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+FB_centralX	5	6391–6429, 13589以降	∀ a b c r s, dFB a b c r s → (¬(2*s ≤ c+5)) → (Strict a b c ∧ expected a b c = r) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+FC_wide100	5	5473–5718	∀ a b c r s, dFC a b c r s → (100*a ≤ b) → (Strict a b c ∧ expected a b c = r) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+FC_upper	5	6163–6284	∀ a b c r s, dFC a b c r s → (¬(100*a ≤ b)) → (2*s ≤ c+5) → (Strict a b c ∧ expected a b c = r) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+FC_central30	5	6163–6173, 6285–6390	∀ a b c r s, dFC a b c r s → (¬(100*a ≤ b)) → (¬(2*s ≤ c+5)) → (30*a ≤ b) → (Strict a b c ∧ expected a b c = r) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
+FC_centralX	5	6391–6429, 13589以降	∀ a b c r s, dFC a b c r s → (¬(100*a ≤ b)) → (¬(2*s ≤ c+5)) → (¬(30*a ≤ b)) → (Strict a b c ∧ expected a b c = r) → Hard a b c r → out70 a b c r s	P71差分照合・実装中、未閉鎖
