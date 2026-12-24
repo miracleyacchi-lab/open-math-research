@@ -1,0 +1,52 @@
+Latest accepted necessary proof direction, NOT an iff or a finished H3Exact.
+W := widthScoped0141 scopeAfterPureNatHigh0314
+RectangularH3.Backwards107.official_p71_mpr_requiring_only_u6_below_end_strip1348 : DirectUnboundedP71OnlyU6EndTrim1345 W ∧ FiniteExceptNativeAny1057 (HardPhysicalRankKeyP71 W CurrentP71.hard) → H3Exact
+object SHA 60c2fc8af1ca728ac95385443925e013ddc62bd5bd7de094ffe08ba3902912ce
+Exact native source definition from actual checked/independently K-verified archive (no new proof run):
+import SevenEightPreserveLatestF1057
+namespace RectangularH3.Backwards107
+def DirectUnboundedP71OnlyU6EndTrim1345 (P : Scope) : Prop :=
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → c≤L a b+4 → a≠5 →
+    ¬shortEarlyClosedHit1442 a b c → earlySqrtResidual2135 a b c →
+    ¬sixShortTwoHit1520 a b c → ¬sixShortThreeHit1550 a b c → ¬sixShortOneAllHit2101 a b c → ¬sevenOneAllWidthsHit2227 a b c → ¬sevenShortThreeEvenHit2101 a b c → ¬sevenFourAllWidthsHit2135 a b c → ¬eightShortFiveAllHit2135 a b c → (7≤a ∧ (L a b<c ∨ 8≤a) ∧ earlyFirstAxisSharp0208 a b c) → (a ≠ 7 ∨ (c=b+6 ∧ b%2=1 ∧ 17≤b ∧ b≤31)) → CurrentP71.hard a b c (expected a b c) → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → deficit a b c≤3*b → L a b+5≤c →
+    ¬band91Hit0013 a b c → ¬fiveGap5SevenHit1338 a b c → ¬halfRemainderHit1520 a b c → ¬evenTwoRowSlackHit1520 a b c → ¬oddTwoRowSlackHit1550 a b c → ¬unitRemainderHit1550 a b c → ¬partialRemainderHit2101 a b c → ¬freePeriodRemainderHit2135 a b c → ¬twoSlotPeriodHit2135 a b c → ¬hybridRowPeriodHit2135 a b c → ¬arbitraryColourPlanHit2135 a b c → ¬effectiveFloorRawPeriodHit560185 a b c →
+    CurrentP71.hard a b c (expected a b c) → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 7≤a → a≤12 →
+    3*c<(a-3)*L a b → (a≤8→c+6≤2*L a b) → (a=9→c<2*L a b) → CurrentP71.hard a b c (expected a b c) → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 48≤a → ¬PaperPencil.highAllNatGate0218 a b c (expected a b c) → CurrentP71.hard a b c (expected a b c) → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 13≤a → a≤24 → 65≤b → ¬PaperPencil.highAllNatGate0218 a b c (expected a b c) →
+    CurrentP71.hard a b c (expected a b c) → GridSpan a b c (expected a b c)) ∧
+  (∀ {a b c}, Strict a b c → ScopeRankTopGuard0711 P a b c → L a b+5≤c →
+    3*b<deficit a b c → 25≤a → a≤47 → 400*a≤b → ¬PaperPencil.highAllNatGate0218 a b c (expected a b c) →
+    CurrentP71.hard a b c (expected a b c) → (2*L a b≤c+5 ∨ c-L a b<b) → GridSpan a b c (expected a b c))
+
+end RectangularH3.Backwards107
+
+Unchanged actual finite predicates and three boxes:
+def HardPhysicalRankKeyP71 (P : Scope) (G : ℕ→ℕ→ℕ→ℕ→Prop) : Scope :=
+ fun a b r=>P a b (smallRankHigh0225 a b r) ∧ G a b (smallRankHigh0225 a b r) r
+
+def FiniteExceptNativeAny1057 (Q:ℕ→ℕ→ℕ→Prop): Prop :=
+ ∀ a b r:ℕ, literalFiniteWindow0031 a b r → Q a b r →
+   (a.gcd r≤2 → ¬mixedCollisionShortHit1225 a b (smallRankHigh0225 a b r)) →
+   ¬rosterOneMarkedHit0031 a b (smallRankHigh0225 a b r) →
+   ¬rosterEitherMarkedHit1007 a b (smallRankHigh0225 a b r) →
+   ¬rosterAnyMarkLongHit1019 a b (smallRankHigh0225 a b r) →
+   GridSpan a b (smallRankHigh0225 a b r) r
+
+Use root.mpr; prove 6 conjuncts and finite forall separately. Source type copies from actual checked/restored modules, not a new theorem.
+
+
+Original finite window and precise disjunctive boxes (verified source declarations, preserved third coordinate r):
+def DirectFiniteRankBox0711 (a b r : ℕ) : Prop :=
+  (13≤a ∧ a≤24 ∧ b≤64 ∧ r≤1343) ∨
+  (25≤a ∧ a≤47 ∧ b<4*a ∧ b≤187 ∧ r≤8227) ∨
+  (25≤a ∧ a≤47 ∧ 4*a≤b ∧ b<400*a ∧ b≤18799 ∧ r≤827155)
+
+def literalFiniteWindow0031 (a b r:ℕ) :Prop :=
+  4≤a ∧ a≤b ∧ 0<r ∧ r<a*b ∧ smallRankLow0225 a b r≤smallRankHigh0225 a b r ∧
+  DirectFiniteRankBox0711 a b r ∧ L a b+5≤smallRankHigh0225 a b r ∧ 3*b<a*b-r
