@@ -1,0 +1,10 @@
+長方形H3・再添付受領（2026-12-24 10:14 JST）
+H3-R43(1).zip（元Residual43＋Pencil43差分、19,185,513 B）
+SHA256 cbf7f19bce9f90b8c24c481c158c66bc8a625a1c9597b190fdaf2981753b9ac9
+ZIP全378 member CRC正常、展開サイズ63,085,735 B。
+同梱SHA256SUMS 365/365、EXTRA.sha256 11/11の実照合合格。先に受領したH3-P43(1).zipのPencil43.leanとPencil43.oleanは新ZIP内とバイト一致。
+固定済みV24原本および同梱 archive/Friedland-V24.tex：SHA256 786e66283a4e056daf832f70ff8357bc6cdc0aef5854fef35bb4fde2e1412ab7、実cmp一致。
+同梱Dot_H3_20261224_Pencil43_6teams.txtは最初の指示TXTと改行を正規化して全372行一致。
+このZIPはP70時点の受領資料であり、P71の現行公式根・最短同値を巻き戻さない。元P70型、Hard/九入力の現行への厳密な移送、実import・型・公理・独立Kは担当6の検証中。43欄がすべて現P71に生存するとは主張しない。
+復元手順：空の別dir（大容量展開が必要な場合は容量のある一時領域）にZIPを安全展開し、sha256sum -c SHA256SUMS および sha256sum -c EXTRA.sha256 を実行。既受理の固定Lean/Mathlib/研究依存の必要な範囲と同梱suppを利用。全展開を再走しない。-M6500は元の手順に由来、現環境では-M3350を維持し、OOM時は同一再走せず依存分割。
+現P71 134cut、0/9。a=6第一葉全幅は新しい公式同値で実消費済み。
