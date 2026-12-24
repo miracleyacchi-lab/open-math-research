@@ -1,6 +1,6 @@
 {
   "format": "H3 unified restore manifest v1",
-  "checkpoint": "P70 / 133cut / 0 of 9 inputs",
+  "checkpoint": "P71 / 134cut / 0 of 9 inputs",
   "research_branch": "miracleyacchi-lab/open-math-research:research/rect-h3-global-lean-plan-20261219",
   "fixed_toolchain": {
     "lean": "4.33.1",
@@ -16,15 +16,17 @@
     "proof_builder": "doCheck=true and exact type + axioms; distinct from ordinary frontend"
   },
   "official_root": {
-    "module": "AfterM2EffectiveOfficialStep0219",
-    "theorem": "RectangularH3.Backwards107.official_after_m2_effective_floor_0219",
-    "type": "H3Exact ↔ Ends scopeAfterM2EffectiveFloor0219",
-    "sha256": "effad2b2423881d30674ea7d0b136e3afb5bb5bdf6f03cdb137b75630b861243",
-    "recovery_module": "AfterM2EffectiveRecovery0219",
-    "recovery_theorem": "RectangularH3.Backwards107.rank_step_recovery_after_m2_effective_floor_0219",
-    "recovery_type": "RankStepRecovery0225 scopeAfterM2EffectiveFloor0219",
-    "recovery_sha256": "543e2734b1bb9ae41899b650e2cd2b46e4c73dc10f7553f86fe86cf843c83d0f",
-    "checked": "strict generator/doCheck true, exact type/standard 3 axioms. Official18.138s/K11.138s, Recovery15.733s/K12.044s; P69 true (5,60,185;224), all 23 original physical arms and same 224 marks, unconditional Raw/Hit/GridSpan plus effective-floor whole Valid consumed. GitHub/Library exact remote readback; isolated root real import/type/3 axioms and both independent K passed."
+    "theorem": "RectangularH3.Backwards107.official_after_high_nat_physical_0314",
+    "type": "H3Exact ↔ Ends scopeAfterPureNatHigh0314",
+    "sha256": "4e919e7aba158955b279bc259ce7a19896948abaffa42a513c501aadeaab74b0",
+    "recovery_theorem": "rank_step_recovery_after_high_nat_physical_0314",
+    "recovery_sha256": "ef867d5652934b312e46c4398bd41ec42910fe2b497a1672ebef0434f0c2370c",
+    "checked": "official doCheck15.488/K10.269; Recovery doCheck13.910/K10.701; 3 axioms, exact type, true P70 point (48,48,1064;2117) and all highNat gate Valid; remote exact archive readback and separate restore archive preserved",
+    "archive": "P71-high-full-nat-official-0324.tar.gz",
+    "archive_sha256": "72f6e8ca712bc5886c3a3fe9578bb945c061cac1c8cbcaec56ffb8d2bfc6731e",
+    "restore_archive": "P71-high-full-nat-official-separate-0324.tar.gz",
+    "restore_sha256": "47343de208bb35a50e23da6d44924300bbe781e8d3db49d7b23ea96cdbd0fbed",
+    "capsule_commit": "16b9ff42a7f85c70926e219253945f66ca55b3f3"
   },
   "shortest_root": {
     "module": "P70SqrtSevenOneRosterScopeKernel0219",
@@ -6348,6 +6350,114 @@
       "verification": "sealed source & actual remote readback exact SHA",
       "classification": "proof/source or custody; refer member status",
       "stage": "delta-668-EARLY-seven-third-original-1-2227"
+    },
+    {
+      "archive": "P71-high-full-nat-official-0324.tar.gz",
+      "sha256": "72f6e8ca712bc5886c3a3fe9578bb945c061cac1c8cbcaec56ffb8d2bfc6731e",
+      "bytes": 486228,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "proof/archive per member status",
+      "stage": "delta-669-P71-high-full-nat-official-0324"
+    },
+    {
+      "archive": "P71-successor-true-window-and-F72-real-ports-0335.tar.gz",
+      "sha256": "bf0b3942df12d59c0e4f687feda2ba500f46818b7705f2ef6b2b5bbf87bc9320",
+      "bytes": 83830,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "proof/archive per member status",
+      "stage": "delta-670-P71-successor-true-window-and-F72-real-ports-0335"
+    },
+    {
+      "archive": "REMAINDER-M2VerifiedCkpt035-2135-delta.tar.gz",
+      "sha256": "d9974a5b04584c5f471201251442b5e6bb142c2a6da707d41e2cf80d787207f5",
+      "bytes": 400007,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "source/accepted per member status",
+      "stage": "delta-671-REMAINDER-M2VerifiedCkpt035-2135-delta"
+    },
+    {
+      "archive": "REMAINDER-M2VerifiedCkpt036-2135-delta.tar.gz",
+      "sha256": "be0aba97afd572aa71243dff3b84ece4b046583d6fa035a86fd883f4baf94688",
+      "bytes": 318911,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "source/accepted per member status",
+      "stage": "delta-672-REMAINDER-M2VerifiedCkpt036-2135-delta"
+    },
+    {
+      "archive": "EARLY-a6-third-raw-4-2227.tar.gz",
+      "sha256": "4aa197f7c0d00b576f0f45fb64edb10471794539357ceb81f41d72123369a8e1",
+      "bytes": 196993,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "source/accepted per member status",
+      "stage": "delta-673-EARLY-a6-third-raw-4-2227"
+    },
+    {
+      "archive": "HighP60-AY-delta.tar.gz",
+      "sha256": "ddb2b6b635c644e3578bd01e0853cdc0caa03e7b10ebdec4032887c31dee40ca",
+      "bytes": 1520763,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "source/accepted per member status",
+      "stage": "delta-674-HighP60-AY-delta"
+    },
+    {
+      "archive": "HighWork-2347-unverified.tar.gz",
+      "sha256": "927d13ac2512be2630af611f7a9671810499376666cd0c18cff7694eba672ebf",
+      "bytes": 37849,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "source/accepted per member status",
+      "stage": "delta-675-HighWork-2347-unverified"
+    },
+    {
+      "archive": "HighWork-2332-unverified.tar.gz",
+      "sha256": "e2e51b5173e8dcf1b8e78599168c7688946415fbe1e11911d9e1326dc178ca1e",
+      "bytes": 22254,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "source/accepted per member status",
+      "stage": "delta-676-HighWork-2332-unverified"
+    },
+    {
+      "archive": "F94-finite-2135-delta.tar.gz",
+      "sha256": "49787af683cd31eac95acd0698027c2ec296f7ee16a7ccc31e60360dbd633e08",
+      "bytes": 363116,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "source/accepted per member status",
+      "stage": "delta-677-F94-finite-2135-delta"
+    },
+    {
+      "archive": "F93-finite-2135-delta.tar.gz",
+      "sha256": "39e7a9df4aee38d992a5b01c2ff74c4e1936d474766b9fad27322aa13ec06466",
+      "bytes": 247455,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "source/accepted per member status",
+      "stage": "delta-678-F93-finite-2135-delta"
+    },
+    {
+      "archive": "F92-finite-2135-delta.tar.gz",
+      "sha256": "1d110eb464ef662f1d465431b218582fd106051c317901ba1e02fbb35d06eb4c",
+      "bytes": 233345,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "source/accepted per member status",
+      "stage": "delta-679-F92-finite-2135-delta"
+    },
+    {
+      "archive": "P71-high-full-nat-official-separate-0324.tar.gz",
+      "sha256": "47343de208bb35a50e23da6d44924300bbe781e8d3db49d7b23ea96cdbd0fbed",
+      "bytes": 214147,
+      "location": "ChatGPT Library / exact filename",
+      "verification": "actual sealed and remote readback bytes SHA checked",
+      "classification": "isolated root verification",
+      "stage": "delta-680-P71-high-full-nat-official-separate-0324"
     }
   ],
   "provider_index": {
@@ -6386,7 +6496,7 @@
     "Revision 10: P66 root and current exact-scope separate checks are complete. Validate both archive SHA and header/pin SHA, F46 provider replay, then actual root/recovery/shortest type/three axioms/independent K. M2 prefix rank and exact physical prefix C are independently accepted but whole 23-arm route remains to prove.",
     "Revision 11: restore P67 official+recovery using P66 isolated base, EARLY physical 24 archives and 168-member verified custody, P67 official separate-check archive. P67 current shortest must be constructed and tested separately before claiming latest shortest."
   ],
-  "proof_status": "P70 133cut / 0 of 9. P70 official iff/Recovery/canonical shortest and latest stronger all-axis first, M2, finite single and §7.83 common width complement precise nine-input equivalence all independently verified and isolated actual import; external bytes matched. New high general physical Nat Valid integrated into canonical old mathlib environment using 198 original declarations/eight checked part archives; 1064 unconditional GridSpan, valid gate hit P69 exact live, concrete P70 no-M2 K passed. Combined true P70 Scope/Cap/Hit frontend and exact type/3 axioms passed but independent K17.123s timeout, split only; no cut. High infinite square at E=4a−1 independently proven, no duplicate cuts. Third canonical all lambda curve AN0317 original path and expanded Z/D labels/Plucker zero for every direction accepted, external and isolated exact K; now density and real strong counting, weak (49) not sufficient. Second general P/Q floor density theorem, capacity recursive iff, actual common Vandermonde 2-block, global Cauchy/regularization/owner cuts local accepted, original actual chart & wide branch not closed. Finite F82/83 precise collision necessary window, F84/85 bounded edge equivalence, F86 unconditional one-marked physical current residual iff isolated, F87–91 exact affine marked budget/maximum fixed point/five upper bounds; full evaluator completeness and whole boxes pending. Early a4/5 paid, all-axis strict width bound actual P70, a6 80 candidate width and physical seeds, a7 fourth all valid, first narrow candidates not yet all nonhit/physical. Disk low, compressed readback copies coalesced only after exact content, attr and old timestamp audit; no original evidence deletion or offline base-zero restore.",
+  "proof_status": "P71 / 134cut / 0 of 9. P71 official and Recovery accepted before quota interruption, actual files retained, original proof/Recovery remote archive and separate restore archive bytes verified. Latest sharp first/high3/M2/widthScoped/single finite iff locally strict+independent K accepted and capsule GitHub readback, not 9-input closure. Previous P70 metadata preserved. Additional proof records from all six via exact archived readbacks included; after quota interruption 6 GPT-6.2 Ultra restarted. Further local accepted late results await external archival. Complete offline restore not performed. Very low working-disk free; no original delete.",
   "excluded_preview_or_duplicate_files": [
     "HIGH-2135-accepted.tar.gz",
     "THIRD-2135-RawMoving-A.tar.gz",
@@ -6471,10 +6581,10 @@
     "P70_shortest_import_s": 14.636,
     "P70_shortest_kernel_s": 2.566
   },
-  "revision": 23,
+  "revision": 24,
   "prior_manifest": {
-    "sha256": "ea5ad26a6a3e2f8cd44ec8a47ee03157f8d810f92e21568209ebe1c3af88774f",
-    "commit": "b2a4650ef337f7fca7a6794e33170e7834af643d"
+    "sha256": "9037def9ee58a78063e351ec13542f1306e504f996b183a407326b9feffe773c",
+    "commit": "d5fa78de0797799d739fb59a990535a0c5477166"
   },
   "previous_shortest_root": {
     "status": "P69 exact shortest and separate root restore pending after priority M2 proof slot. P68 actual shortest and isolated real verification remain accepted, not presented as P69."
@@ -6505,15 +6615,15 @@
     "commit": "5b79534594a736a487d73d1f3e8ab99bf9040809"
   },
   "previous_official_root": {
-    "module": "P69ThirdGroupOfficialStep0141",
-    "theorem": "RectangularH3.Backwards107.official_after_exact_multi_group_0141",
-    "type": "H3Exact ↔ Ends scopeAfterExactMultiGroup0141",
-    "sha256": "58c3e28d7eb99dbff90c2280a029b945d89f0ad43975608512508915f704207c",
-    "recovery_module": "ExactGroupCutP69Kernel0141",
-    "recovery_theorem": "RectangularH3.Backwards107.rank_step_recovery_after_exact_multi_group_0141",
-    "recovery_type": "RankStepRecovery0225 scopeAfterExactMultiGroup0141",
-    "recovery_sha256": "e9820d2043613acaaa11616c4941aebf51921f0f2210dc29835934b06296865b",
-    "checked": "strict generator/doCheck=true and exact type/standard 3 axioms. Official15.857s/K8.885s; Recovery13.186s/K9.081s; P68 true (4,17,25;39), real new group Hit and whole-gate Valid consumed. GitHub and Library byte readback passed; isolated replay pending."
+    "module": "AfterM2EffectiveOfficialStep0219",
+    "theorem": "RectangularH3.Backwards107.official_after_m2_effective_floor_0219",
+    "type": "H3Exact ↔ Ends scopeAfterM2EffectiveFloor0219",
+    "sha256": "effad2b2423881d30674ea7d0b136e3afb5bb5bdf6f03cdb137b75630b861243",
+    "recovery_module": "AfterM2EffectiveRecovery0219",
+    "recovery_theorem": "RectangularH3.Backwards107.rank_step_recovery_after_m2_effective_floor_0219",
+    "recovery_type": "RankStepRecovery0225 scopeAfterM2EffectiveFloor0219",
+    "recovery_sha256": "543e2734b1bb9ae41899b650e2cd2b46e4c73dc10f7553f86fe86cf843c83d0f",
+    "checked": "strict generator/doCheck true, exact type/standard 3 axioms. Official18.138s/K11.138s, Recovery15.733s/K12.044s; P69 true (5,60,185;224), all 23 original physical arms and same 224 marks, unconditional Raw/Hit/GridSpan plus effective-floor whole Valid consumed. GitHub/Library exact remote readback; isolated root real import/type/3 axioms and both independent K passed."
   },
   "p61_root_capsule": {
     "archive": "P61-MiniGit.tar.gz",
@@ -6988,20 +7098,11 @@
     "note": "unconditional all t, no F3 row import. Current P70 scope nonhit and actual expected type bridge pending; no new cut."
   },
   "strongest_scope_equivalence": {
-    "module": "P70SharpNineTrue7830313",
-    "theorem": "RectangularH3.Backwards107.official_p70_iff_true_first_second_m2_width_783_finite_single0313",
-    "type": "H3Exact ↔ DirectUnboundedSharpFirstCurrent0259 (widthScoped0141 scopeAfterM2EffectiveFloor0219) ∧ LiteralCurrentFiniteSingle0245 (widthScoped0141 scopeAfterM2EffectiveFloor0219)",
-    "object_sha256": "44b93a44317536fe0569a6de1aa817cb48b726d558125dc9aa636c5a13f624c6",
-    "checked": "doCheck true2.409s / actual proof and exact type1.636s / 3 axioms14.849s / independent K11.124s; isolated 9361 real headers actual type/3 axioms16.116s/K2.567s. All-axis first residual bound, M2 physical nonhit, finite single veto, and all 9 inputs exact V24 §7.83 width complement. No entire input closed.",
-    "capsule_commit": "80cc2ebb6f6257926eb6dcbb7cd42be03e93b813",
-    "capsule_sha256": "821ed9c8928f46bf028e5489094212e1b979f8cdc7887fe9169b53b76f47d031",
-    "archive": "P70-sharp-all-nine-plus-width-0319.tar.gz",
-    "archive_sha256": "3b42dffeac09428b66df2ffc6e9f6952a1b5d8d5584ad7395b07c1668692bdbd",
-    "isolated_restore_archive": "P70-sharp-all-nine-plus-width-0319-separate.tar.gz",
-    "isolated_restore_sha256": "00d9bcaf3af84eff8778089335dde9ad46318ea03e3bf1f25ec2731f07681395",
-    "headers": 9361,
-    "header_sha256_prefix": "5d18ba53",
-    "pins_sha256_prefix": "41783b9c"
+    "theorem": "official_p71_iff_sharp_first_three_high_second_width_finite0330",
+    "type": "H3Exact ↔ DirectUnboundedSharpFirstAllHigh0306 (widthScoped0141 scopeAfterPureNatHigh0314) ∧ LiteralCurrentFiniteSingle0245 (widthScoped0141 scopeAfterPureNatHigh0314)",
+    "object_sha256": "07600b82e8cc3934885404b23fdd1ca97631d8a1f8390a1f61ab011c34c1d1c2",
+    "checked": "doCheck true 2.227s; 3 standard axioms; independent K16.185s; exact SHA of all 20 evidence members checked; GitHub capsule readback. Independent separate replay of this exact strongest theorem not yet established.",
+    "capsule_commit": "16b9ff42a7f85c70926e219253945f66ca55b3f3"
   },
   "p70_physical_first_second_strong": {
     "decl": "official_p70_iff_first_without_five_second_physical_finite_roster0237",
@@ -7119,5 +7220,21 @@
     "isolated_type_axiom_s": 1.95,
     "isolated_K_s": 4.741,
     "note": "canonical 0317 only; exact λ all directions on original Γ/F/expanded Z. Nonzero density & true strong (49)(50) physical counting still distinct."
+  },
+  "previous_strongest_scope_equivalence": {
+    "module": "P70SharpNineTrue7830313",
+    "theorem": "RectangularH3.Backwards107.official_p70_iff_true_first_second_m2_width_783_finite_single0313",
+    "type": "H3Exact ↔ DirectUnboundedSharpFirstCurrent0259 (widthScoped0141 scopeAfterM2EffectiveFloor0219) ∧ LiteralCurrentFiniteSingle0245 (widthScoped0141 scopeAfterM2EffectiveFloor0219)",
+    "object_sha256": "44b93a44317536fe0569a6de1aa817cb48b726d558125dc9aa636c5a13f624c6",
+    "checked": "doCheck true2.409s / actual proof and exact type1.636s / 3 axioms14.849s / independent K11.124s; isolated 9361 real headers actual type/3 axioms16.116s/K2.567s. All-axis first residual bound, M2 physical nonhit, finite single veto, and all 9 inputs exact V24 §7.83 width complement. No entire input closed.",
+    "capsule_commit": "80cc2ebb6f6257926eb6dcbb7cd42be03e93b813",
+    "capsule_sha256": "821ed9c8928f46bf028e5489094212e1b979f8cdc7887fe9169b53b76f47d031",
+    "archive": "P70-sharp-all-nine-plus-width-0319.tar.gz",
+    "archive_sha256": "3b42dffeac09428b66df2ffc6e9f6952a1b5d8d5584ad7395b07c1668692bdbd",
+    "isolated_restore_archive": "P70-sharp-all-nine-plus-width-0319-separate.tar.gz",
+    "isolated_restore_sha256": "00d9bcaf3af84eff8778089335dde9ad46318ea03e3bf1f25ec2731f07681395",
+    "headers": 9361,
+    "header_sha256_prefix": "5d18ba53",
+    "pins_sha256_prefix": "41783b9c"
   }
 }
